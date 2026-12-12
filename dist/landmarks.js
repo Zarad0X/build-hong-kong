@@ -199,5 +199,17 @@ window.HK_LANDMARKS = [
       ["展館樓層及廣場導覽","https://www.hkpm.org.hk/files/guide-map/HKPM_GuideMap_2024_V.24-1723445296.pdf"],
       ["主樓屋頂輪廓","https://www.openstreetmap.org/way/791245504"]],
     azimuth:1.04, focusZoom:17.04, pinBearing:-16
+  },
+  {
+    id:"icc", name:"環球貿易廣場", short:"環球貿易廣場 ICC", english:"International Commerce Centre", district:"西九龍", year:2010,
+    coordinates:[114.160226,22.303379], heading:-47.61, height:484, breadth:62, color:"#9db1bd",
+    shape:"484 米塔身以斜疊玻璃包覆，四角內凹並隨樓身向上收分。九龍站一側的龍尾雨棚連接車廊和下層中庭。",
+    credit:"Kohn Pedersen Fox · 王歐陽 · Arup · 新鴻基地產",
+    sources:[["KPF 建築師資料","https://www.kpf.com/project/international-commerce-centre"],
+      ["高度、結構及工程介紹","https://www.arup.com/en-us/projects/international-commerce-center/"],
+      ["幕牆模組和龍尾","https://www.archdaily.com/250681/international-commerce-centre-kpf"],
+      ["實景、剖面與九龍站總平面","https://www.architecturalrecord.com/articles/7887-international-commerce-centre"],
+      ["塔身平面與方向","https://www.openstreetmap.org/way/25590249"]],
+    azimuth:-.59, focusZoom:16.38, pinBearing:-18
   }
 ];

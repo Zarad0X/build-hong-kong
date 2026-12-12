@@ -23,7 +23,11 @@
     bc:[["plaza","廣場立面"],["entrance","戲院入口"],["foyer","售票大堂"],["orbit","整幢"]],
     ifc:[["harbour","維港側整幢"],["crown","鏤空塔冠"],["entrance","金融街入口"]],
     victoria:[["overview","網球區"],["court","主場細節"],["exterior","看台外側"]],
-    tko:[["waterfront","海濱全段"],["bridge","鋼拱與橋面"],["west","西岸長廊"]]
+    tko:[["waterfront","海濱全段"],["bridge","鋼拱與橋面"],["west","西岸長廊"]],
+    k11:[["salisbury","梳士巴利道入口"],["harbour","海濱退台"],["portal","通往海濱的通道"],["roof","天台花園"],["arthouse","Art House 入口"]],
+    mandarin:[["connaught","干諾道立面"],["arrival","酒店正門"],["chater","遮打道與天橋"],["roof","天台"]],
+    kaitak:[["orbit","閉合屋頂"],["harbour","南看台玻璃幕牆"],["entrance","北面門廊"],["facade","珠光鋁板"],["roof","開頂結構"]],
+    coliseum:[["piazza","紅館廣場"],["entrance","玻璃前廳"],["station","紅磡站一側"],["roof","屋頂與四面"]]
   };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
@@ -130,6 +134,7 @@
       ["西九龍",[114.1618,22.3020]],
       ["油麻地",[114.1737,22.3088]],
       ["尖沙咀",[114.1748,22.29655]],
+      ["啟德",[114.2011,22.3269]],
       ["中環",[114.1507,22.2816]],
       ["灣仔",[114.1769,22.2778]],
       ["銅鑼灣",[114.1876,22.2798]],
@@ -160,7 +165,11 @@
     // Forecourts and street scenery are visible but are not building targets.
     const landscape=new Set(["promenade","clock_promenade","expo_promenade","entrance_forecourt",
       "square_paving","museum_edges_and_art_park","paterson_and_great_george_streets","studio_only_road_extension",
-      "victoria_park_paths","victoria_small_fixtures","tko_scenery","tko_fittings"]);
+      "victoria_park_paths","victoria_small_fixtures","tko_scenery","tko_fittings",
+      "mandarin_streets","mandarin_street_fittings","mandarin_studio_roads",
+      "k11_promenade","k11_water_preview","k11_arthouse_preview",
+      "kai_tak_pedestrian_edges","kai_tak_forecourt_fittings",
+      "coliseum_piazza_and_podium","coliseum_piazza_fittings","coliseum_station_approach"]);
     lighting(scene);
     for(const place of landmarks){
       const model=window.buildHongKongLandmark(place.id);
@@ -424,7 +433,7 @@
       if(model) scene.remove(model);
       if(!models.has(spec.id)) models.set(spec.id,window.buildHongKongLandmark(spec.id));
       model=models.get(spec.id);place=spec;
-      key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria";
+      key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria"||spec.id==="coliseum";
       renderer.shadowMap.needsUpdate=key.castShadow;
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);

@@ -89,5 +89,55 @@ window.HK_LANDMARKS = [
       ["橋身與兩岸航拍","https://www.archina.com/index.php?a=show&g=portal&id=10462&m=index"],
       ["地圖輪廓","https://www.openstreetmap.org/way/1068263999"]],
     azimuth:-.275, focusZoom:16.98, pinBearing:17
+  },
+  {
+    id:"k11", name:"K11 MUSEA", english:"K11 MUSEA · Victoria Dockside", district:"尖沙咀", year:2019,
+    coordinates:[114.1747875,22.2944025], heading:-3, height:37, breadth:178, color:"#b4a58a",
+    shape:"石材與玻璃沿海濱逐級退台，綠牆和花園包住兩翼，中間的通道把梳士巴利道連向海濱。",
+    credit:"KPF · Ronald Lu & Partners · James Corner Field Operations",
+    sources:[["建築師圖與照片","https://www.kpf.com/project/victoria-dockside"],
+      ["入口、綠牆和露天空間","https://www.k11musea.com/zh-cn/art-and-culture/architecture/"],
+      ["海濱通道","https://www.leighorange.com/project/visual-corridor-artwork-victoria-dockside/"],
+      ["Art House 大堂設計","https://www.oft.studio/projects/cozy-cottage-design-new-retail"],
+      ["海濱金立方","https://www.oma.com/projects/kube"],
+      ["地圖輪廓","https://www.openstreetmap.org/way/1044263638"]],
+    azimuth:-2.63, focusZoom:16.9, pinBearing:12
+  },
+  {
+    id:"mandarin", name:"香港文華東方酒店", short:"文華東方酒店", english:"Mandarin Oriental, Hong Kong", district:"中環", year:1963,
+    coordinates:[114.15941,22.28194], heading:16.18, height:91, breadth:61, color:"#c2b9a9",
+    shape:"米白色石材橫帶包住客房窗，黑石門廊面向干諾道；遮打道一側的有蓋天橋接往太子大廈。",
+    credit:"John Howarth · Leigh & Orange · 干諾道中 5 號",
+    sources:[["酒店外觀與地址","https://www.mandarinoriental.com/en/hong-kong/victoria-harbour/gallery"],
+      ["建築師項目檔案","https://www.leighorange.com/wp-content/uploads/2026/08/Commercial-Lifestyle_20260920.pdf#page=34"],
+      ["石材立面與窗格","https://commons.wikimedia.org/wiki/Category:Exterior_of_Mandarin_Oriental,_Hong_Kong"],
+      ["基座與酒店塔身","https://www.openstreetmap.org/way/42293822"],
+      ["遮打道行人天橋","https://www.openstreetmap.org/way/242113674"]],
+    azimuth:-2.57, focusZoom:17.1, pinBearing:-19
+  },
+  {
+    id:"kaitak", name:"啟德主場館", english:"Kai Tak Stadium", district:"啟德", year:2025,
+    coordinates:[114.19735565,22.32221305], heading:0, height:67.4, breadth:282, color:"#8c9ad0",
+    shape:"幻彩鋁外殼包圍可開合屋頂，場館南端的大幅玻璃把視線引向維港。",
+    credit:"Populous · 關善明建築師事務所 · Arup",
+    sources:[["主場館官方資料","https://www.kaitaksportspark.com.hk/tc/venues-spaces/kai-tak-stadium"],
+      ["建築師照片","https://populous.com/showcases/kai-tak-sports-park"],
+      ["幕牆與開合屋頂","https://www.arup.com/en-us/projects/kai-tak-stadium/"],
+      ["屋頂開口尺寸","https://www.sbp.de/en/project/kai-tak-sports-park/"],
+      ["地圖輪廓","https://www.openstreetmap.org/way/609099609"]],
+    azimuth:2.45, focusZoom:15.7, pinBearing:30
+  },
+  {
+    id:"coliseum", name:"香港體育館（紅館）", short:"紅磡體育館", english:"Hong Kong Coliseum", district:"紅磡", year:1983,
+    coordinates:[114.182050775,22.3014132], heading:5.43, height:29.1, breadth:175, color:"#d4c9b0",
+    shape:"倒金字塔下方是四色玻璃入口，廣場上的鋼架雨棚與樓梯連往紅磡站。",
+    credit:"香港政府工務司署 · 暢運道 9 號",
+    sources:[["紅館資料","https://www.lcsd.gov.hk/tc/hkc/aboutus/abouthongkongcoliseum.html"],
+      ["四面入口與廣場實景","https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Hong+Kong+Coliseum"],
+      ["入口雨棚與看台實景","https://fpf.ccidahk.gov.hk/en/location/detail.php?id=34"],
+      ["工務司署透視圖","https://www.mplus.org.hk/tc/collection/objects/photograph-perspective-drawing-hong-kong-coliseum-19721983-hong-kong-ca15-1/"],
+      ["建築剖面","https://visuallexicon.wordpress.com/2017/10/10/hong-kong-coliseum/"],
+      ["地圖輪廓","https://www.openstreetmap.org/way/33613733"]],
+    azimuth:-.79, focusZoom:17.2, pinBearing:8
   }
 ];

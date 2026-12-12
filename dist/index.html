@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111c23">
+  <meta name="description" content="從維港地圖探索五座香港地標的可旋轉 3D 模型。">
+  <title>Build Hong Kong · 香港地標 3D 地圖</title>
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="icon.png">
+  <script defer src="vendor/maplibre-gl.js"></script>
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="landmarks.js"></script>
+  <script defer src="map-style.js"></script>
+  <script defer src="bank-of-china.js"></script>
+  <script defer src="models.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<div class="layout">
+  <header class="masthead">
+    <span class="masthead-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <div>
+      <h1>Build<br class="desktop-break"> Hong Kong</h1>
+      <p>香港地標 3D 地圖</p>
+    </div>
+  </header>
+  <aside class="catalog" aria-label="地標目錄">
+    <div class="catalog-header">
+      <h2>地標</h2>
+      <span id="landmark-count"></span>
+    </div>
+    <div class="places" id="places"></div>
+    <p class="caption">依公開圖紙與照片建模，細部為近似。</p>
+  </aside>
+  <main class="atlas" aria-label="維多利亞港三維地圖">
+    <div id="map"></div>
+    <div class="map-scrim" aria-hidden="true"></div>
+    <header class="scene-heading">
+      <p>VICTORIA HARBOUR</p>
+      <h2>維多利亞港</h2>
+    </header>
+    <div class="map-actions" aria-label="地圖視角">
+      <button type="button" id="overview" class="utility" aria-label="回到維港全覽">全覽</button>
+      <button type="button" id="mode" class="utility" aria-pressed="true" aria-label="切換 2D 或 3D 地圖">3D</button>
+    </div>
+    <div id="map-message" class="map-message" role="status">正在載入地圖</div>
+    <section id="detail" class="detail" hidden aria-live="polite">
+      <div class="place-text">
+        <p id="detail-meta"></p>
+        <h2 id="detail-name"></h2>
+        <p id="detail-shape"></p>
+      </div>
+      <div class="detail-actions">
+        <button type="button" id="inspect" class="inspect">查看單體</button>
+        <button type="button" id="close-detail" class="small-close" aria-label="關閉建築詳情">×</button>
+      </div>
+    </section>
+  </main>
+</div>
+<dialog id="inspector" aria-labelledby="model-name">
+  <div class="model-panel">
+    <header class="model-header">
+      <div>
+        <p class="model-brow">單體模型</p>
+        <h2 id="model-name"></h2>
+        <p id="model-credit"></p>
+      </div>
+      <button type="button" id="close-model" class="small-close" aria-label="關閉單體模型">×</button>
+    </header>
+    <div id="model-stage" class="model-stage" aria-label="可旋轉建築模型">
+      <p id="model-message" class="map-message" role="status" hidden></p>
+    </div>
+    <footer class="model-footer">
+      <span id="model-usage">拖曳旋轉 · 滾動縮放</span>
+      <label class="separation" id="separation-control" hidden>
+        <span>展開塔體</span>
+        <input id="separation" type="range" min="0" max="100" value="0">
+      </label>
+      <div id="model-sources" class="sources" aria-label="建築資料來源"></div>
+    </footer>
+  </div>
+</dialog>
+</body>
+</html>

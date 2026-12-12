@@ -1,0 +1,42 @@
+window.HK_LANDMARKS = [
+  {
+    id:"boc", name:"中銀大廈", english:"Bank of China Tower", district:"中環", year:1990,
+    coordinates:[114.1615688,22.2792677], heading:15.9, height:367.4, breadth:74, color:"#9ad5ec",
+    shape:"四個三角塔體逐級退台，銀色斜框貫穿玻璃幕牆。",
+    credit:"貝聿銘 · Pei Cobb Freed & Partners",
+    sources:[["設計圖與照片","https://pcf-prod.typeco.de/projects/bank-of-china-tower/"],["高度資料","https://bocgroup.com/en/aboutus/corpprofile/boctower.html"],["地圖輪廓","https://www.openstreetmap.org/way/25604760"]],
+    azimuth:-2.63, focusZoom:16.05, pinBearing:36
+  },
+  {
+    id:"hsbc", name:"滙豐總行大廈", short:"滙豐總行", english:"HSBC Main Building", district:"中環", year:1986,
+    coordinates:[114.1595368,22.2802849], heading:14.7, height:178.8, breadth:74, color:"#d2e0df",
+    shape:"外露鋼柱與懸掛桁架托起辦公樓層，地面留作穿行廣場。",
+    credit:"Norman Foster · Foster Associates",
+    sources:[["結構與施工檔案","https://history.hsbc.com/collections/snapshots/housing-the-bank/taking-shape-1986-hong-kong-head-office"],["高度資料","https://www.skyscrapercenter.com/building/hong-kong-and-shanghai-bank/2408"],["地圖輪廓","https://www.openstreetmap.org/way/295407347"]],
+    azimuth:-.62, focusZoom:16.5, pinBearing:-39
+  },
+  {
+    id:"hkcec", name:"香港會議展覽中心新翼", short:"會展中心新翼", english:"HKCEC · Waterfront Wing", district:"灣仔", year:1997,
+    coordinates:[114.1730014,22.2833682], heading:172, height:48, breadth:260, color:"#a7c7d4",
+    shape:"三道起伏的金屬屋面展向維港，下方是弧形玻璃大廳。",
+    credit:"Skidmore, Owings & Merrill",
+    sources:[["設計與照片","https://www.som.com/projects/hong-kong-convention-and-exhibition-centre/"],["地圖位置","https://www.openstreetmap.org/way/26490011"]],
+    azimuth:.52, focusZoom:15.95, pinBearing:17
+  },
+  {
+    id:"clock", name:"尖沙咀鐘樓", english:"Former KCR Clock Tower", district:"尖沙咀", year:1915,
+    coordinates:[114.1695378,22.2935926], heading:40.9, height:51, breadth:14, color:"#e5a784",
+    shape:"紅磚塔身與花崗岩基座之上，是八角形鐘亭和圓頂。",
+    credit:"前九廣鐵路尖沙咀總站",
+    sources:[["古蹟及高度資料","https://www.amo.gov.hk/en/historic-buildings/monuments/kowloon/monuments_43/index.html"],["地圖輪廓","https://www.openstreetmap.org/way/37664321"]],
+    azimuth:-.42, focusZoom:17.8, pinBearing:13
+  },
+  {
+    id:"mplus", name:"M+ 博物館", english:"M+ Museum", district:"西九文化區", year:2021,
+    coordinates:[114.1591515,22.3008309], heading:-4, height:94, breadth:153, color:"#a9c5a9",
+    shape:"懸挑的展館基座與狹長的上部塔樓組成倒 T 形，南側幕牆朝向維港。",
+    credit:"Herzog & de Meuron · TFP Farrells · Arup",
+    sources:[["設計與照片","https://www.mplus.org.hk/en/the-building/design/"],["體量尺寸","https://www.mplus.org.hk/en/the-building/facts-stats/"],["地圖輪廓","https://www.openstreetmap.org/way/549702815"]],
+    azimuth:.48, focusZoom:16.1, pinBearing:22
+  }
+];

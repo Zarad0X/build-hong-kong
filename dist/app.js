@@ -15,7 +15,8 @@
   const presetsByPlace={
     hsbc:[["orbit","斜視"],["north","北立面"],["side","側面退台"],["plaza","地面通道"]],
     donki:[["arch","百德新街拱門"],["entrance","左側入口"],["corner","記利佐治街角"],["orbit","整幢"]],
-    bc:[["plaza","廣場立面"],["entrance","戲院入口"],["foyer","售票大堂"],["orbit","整幢"]]
+    bc:[["plaza","廣場立面"],["entrance","戲院入口"],["foyer","售票大堂"],["orbit","整幢"]],
+    ifc:[["harbour","維港側整幢"],["crown","鏤空塔冠"],["entrance","金融街入口"]]
   };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
@@ -132,7 +133,7 @@
       new maplibregl.Marker({element:el,anchor:"center"}).setLngLat(ll).addTo(map);
       map.on("zoom",()=>{el.hidden=map.getZoom()>15.65;});
     }
-    const offsets={boc:[31,8],hsbc:[-28,-10],hkcec:[44,-7],clock:[40,-6],mplus:[20,-12],donki:[22,-8],bc:[22,-9]};
+    const offsets={boc:[31,8],hsbc:[-28,-10],hkcec:[44,-7],clock:[40,-6],mplus:[20,-12],donki:[22,-8],bc:[22,-9],ifc:[-12,-10]};
     for(const place of landmarks){
       const wrapper=element("div","map-pin");
       const button=element("button","pin",place.short||place.name);
@@ -331,8 +332,9 @@
           if(view==="corner"){theta=-.73;phi=1.62;distance=38;eyeLevel.fov=46;}
         }
       }
-      if(place.id==="bc"){
-        const shot=model.userData.bcViews[view];
+      const documentedView=model.userData.bcViews?.[view]??model.userData.ifcViews?.[view];
+      if(documentedView){
+        const shot=documentedView;
         target.set(...shot.target);
         theta=shot.theta;
         phi=shot.phi;

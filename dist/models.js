@@ -198,7 +198,7 @@
     return group;
   }
 
-  const builders = {boc:window.buildBankOfChina,hsbc:window.buildHsbcMain,hkcec:buildConventionCentre,clock:buildClock,mplus:buildMPlus,donki:window.buildPearlCityDonki,bc:window.buildBroadwayCinematheque};
+  const builders = {boc:window.buildBankOfChina,hsbc:window.buildHsbcMain,hkcec:buildConventionCentre,clock:buildClock,mplus:buildMPlus,donki:window.buildPearlCityDonki,bc:window.buildBroadwayCinematheque,ifc:window.buildTwoIFC};
   window.buildHongKongLandmark = id => {
     const result = builders[id]();
     result.name=id;

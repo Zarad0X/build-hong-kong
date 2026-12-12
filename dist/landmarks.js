@@ -56,5 +56,14 @@ window.HK_LANDMARKS = [
     credit:"EDGE Design Institute · 眾坊街 3 號",
     sources:[["戲院官方資料","https://www.cinema.com.hk/en/cinema/8"],["原改建圖及照片","https://www.edgedesign.com.hk/1995-broadway-cinematheque-1"],["廣場立面照片","https://www.discoverhongkong.com/eng/neighbourhoods/west-kowloon/walking-tour-through-west-kowloon-artistic-neighbourhoods.html"],["入口與大堂實景","https://commons.wikimedia.org/wiki/Category:Broadway_Cinematheque"],["建築輪廓","https://www.openstreetmap.org/way/160323956"]],
     azimuth:-.63, focusZoom:17.85, pinBearing:-61
+  },
+  {
+    id:"ifc", name:"國際金融中心二期", short:"IFC 二期", english:"Two International Finance Centre", district:"中環", year:2003,
+    coordinates:[114.159275,22.28530], pinCoordinates:[114.159411,22.285605],
+    heading:29.9, height:412, breadth:113, color:"#bad5dd",
+    shape:"412 米塔身逐段收分，內凹轉角襯托微弧玻璃幕牆，白色鋁鰭在頂部圍成鏤空塔冠。",
+    credit:"César Pelli & Associates · Rocco Design Architects · Arup",
+    sources:[["建築師圖與實景","https://pcparch.com/work/ifc-hong-kong"],["幕牆與塔冠詳圖","https://architecture-history.org/books/Curtain%20Walls%20-%20Recent%20Developments%20by%20Cesar%20Pelli%20and%20Associates.pdf#page=54"],["結構平面及剖面","https://www.irbnet.de/daten/iconda/CIB10120.pdf#page=2"],["高度資料","https://www.skyscrapercenter.com/building/two-international-finance-centre/205"],["地圖輪廓","https://www.openstreetmap.org/way/25589595"]],
+    azimuth:2.53, focusZoom:15.75, pinBearing:-30
   }
 ];

@@ -283,5 +283,19 @@ window.HK_LANDMARKS = [
       ["園林及大殿現況","https://scholars.cityu.edu.hk/ws/portalfiles/portal/316851636/308451688.pdf#page=7"],
       ["大殿輪廓","https://www.openstreetmap.org/way/264463013"]],
     azimuth:-.69, focusZoom:16.85, pinBearing:9
+  },
+  {
+    id:"mhh", name:"美荷樓", short:"美荷樓", english:"Mei Ho House", district:"石硤尾", year:1954,
+    coordinates:[114.16369107,22.33401137], heading:39.9853, height:22, breadth:64, color:"#e29c72",
+    shape:"兩翼各長 52 米，以中央連廊構成 H 形。橙色端牆保留第 41 座字樣，開放式走廊沿前後兩院伸展。地下及一樓設美荷樓生活館。",
+    credit:"工務局 · 建築設計及研究所有限公司（活化） · 巴域街 70 號",
+    sources:[["歷史建築與活化項目","https://www.heritage.gov.hk/tc/about-us/revitalisation-scheme/mei-ho-house/index.html"],
+      ["原建築測繪平面與立面","https://www.heritage.gov.hk/filemanager/heritage/sc/content_56/Resource_kit_Mei_Ho_House.pdf#page=38"],
+      ["保育方案與新中座平面","https://www.amo.gov.hk/filemanager/amo/common/form/MHH-HIA.pdf#page=70"],
+      ["竣工外觀及公共走廊","https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/heritage_2021.pdf#page=136"],
+      ["庭院、茶座及花槽實景","https://fpf.ccidahk.gov.hk/tc/location/detail.php?id=1654"],
+      ["生活館現況及示範單位","https://www.yha.org.hk/zh/our-services/mei-ho-house-revitalisation-project/exhibition/"],
+      ["地圖輪廓","https://www.openstreetmap.org/way/151356145"]],
+    azimuth:.63, focusZoom:17.65, pinBearing:-10
   }
 ];

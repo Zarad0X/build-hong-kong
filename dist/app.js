@@ -38,7 +38,9 @@
     hku:[["front","般咸道側立面"],["overview","四個內院俯瞰"],["clock","遮打鐘樓與角塔"],["court","棕櫚庭院"],["entry","正門花崗石樓梯"],["hall","陸佑堂"],["night","夜間燈光"]],
     wheel:[["harbour","維港側全景"],["rotate","摩天輪運轉"],["cabin","吊艙與雙輪緣"],["deck","登艙月台"],["park","海濱公園"],["carousel","經典旋轉木馬"],["piers","中環九、十號碼頭"],["night","夜間燈光"]],
     wts:[["overview","全祠佈局"],["street","龍翔道牌坊"],["entrance","嗇色園山門"],["forecourt","金華分蹟與石階"],["main","大殿和參神平台"],
-      ["ridge","大殿屋脊與斗栱"],["altar","大殿內部"],["dragonwall","九龍壁"],["five","三聖堂與五行軸"],["garden","從心苑"]]
+      ["ridge","大殿屋脊與斗栱"],["altar","大殿內部"],["dragonwall","九龍壁"],["five","三聖堂與五行軸"],["garden","從心苑"]],
+    mhh:[["overview","H 形全景"],["street","巴域街立面"],["courtyard","前院與中座"],["corridor","公共走廊"],
+      ["terrace","東側花槽與台階"],["rear","後院茶座"],["roof","天台俯瞰"],["exhibit","生活館示範單位"],["night","夜間庭院"]]
   };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
@@ -196,7 +198,8 @@
       "hku_main_night_lighting","hku_main_interior_lighting","hku_main_loke_yew_hall","hku_main_granite_stair_hall",
       "wheel_waterfront_context","wheel_vitality_park","wheel_queue_and_ticket_kiosks",
       "wheel_boarding_deck","wheel_led_night_display","wheel_rim_leds",
-      "wts_terraces","wts_planting","wts_altar_interior"]);
+      "wts_terraces","wts_planting","wts_altar_interior","mei_ho_site","mei_ho_gardens",
+      "mei_ho_furnishings","mei_ho_street_and_hill","mei_ho_museum","mei_ho_lighting"]);
     lighting(scene);
     for(const place of landmarks){
       const model=window.buildHongKongLandmark(place.id,"map");
@@ -481,7 +484,7 @@
       if(!models.has(spec.id)) models.set(spec.id,window.buildHongKongLandmark(spec.id));
       model=models.get(spec.id);place=spec;
       key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria"||spec.id==="coliseum"||spec.id==="cultural"||
-        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel"||spec.id==="wts";
+        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel"||spec.id==="wts"||spec.id==="mhh";
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
       scene.add(model);

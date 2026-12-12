@@ -14,6 +14,7 @@
   const viewStrip=document.getElementById("model-views");
   const presetsByPlace={
     hsbc:[["orbit","斜視"],["north","北立面"],["side","側面退台"],["plaza","地面通道"]],
+    hkcec:[["harbour","維港立面"],["roof","飛翼屋頂"],["promenade","金紫荊廣場"]],
     donki:[["arch","百德新街拱門"],["entrance","左側入口"],["corner","記利佐治街角"],["orbit","整幢"]],
     bc:[["plaza","廣場立面"],["entrance","戲院入口"],["foyer","售票大堂"],["orbit","整幢"]],
     ifc:[["harbour","維港側整幢"],["crown","鏤空塔冠"],["entrance","金融街入口"]]
@@ -59,7 +60,7 @@
       button.setAttribute("aria-pressed","false");
       const thumbnail=element("span","thumbnail");
       const img=element("img");
-      img.src=`thumbs/${place.id}.png${place.id==="hsbc"?"?v=2":place.id==="donki"?"?v=3":""}`;
+      img.src=`thumbs/${place.id}.png${place.thumbnailVersion?`?v=${place.thumbnailVersion}`:place.id==="hsbc"?"?v=2":place.id==="donki"?"?v=3":""}`;
       img.alt="";
       thumbnail.append(img);
       const labels=element("span");
@@ -332,7 +333,7 @@
           if(view==="corner"){theta=-.73;phi=1.62;distance=38;eyeLevel.fov=46;}
         }
       }
-      const documentedView=model.userData.bcViews?.[view]??model.userData.ifcViews?.[view];
+      const documentedView=model.userData.detailViews?.[view]??model.userData.bcViews?.[view]??model.userData.ifcViews?.[view];
       if(documentedView){
         const shot=documentedView;
         target.set(...shot.target);

@@ -30,30 +30,6 @@
     return mesh;
   }
 
-  function surface(group,name,material,rows,cols,sample) {
-    const vertices=[], uv=[], indices=[];
-    for (let row=0;row<=rows;row++) {
-      for (let col=0;col<=cols;col++) {
-        const u=col/cols,t=row/rows;
-        vertices.push(...sample(u,t));
-        uv.push(u,t);
-        if(row<rows&&col<cols) {
-          const k=row*(cols+1)+col;
-          indices.push(k,k+cols+1,k+1,k+1,k+cols+1,k+cols+2);
-        }
-      }
-    }
-    const geometry=new T.BufferGeometry();
-    geometry.setAttribute("position",new T.Float32BufferAttribute(vertices,3));
-    geometry.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
-    geometry.setIndex(indices);
-    geometry.computeVertexNormals();
-    const mesh=new T.Mesh(geometry,material);
-    mesh.name=name;
-    group.add(mesh);
-    return mesh;
-  }
-
   function gridMaterial(palette,columns,rows,thick=.12) {
     const canvas=document.createElement("canvas");
     canvas.width=512; canvas.height=512;
@@ -72,59 +48,6 @@
     map.colorSpace=T.SRGBColorSpace;
     map.anisotropy=8;
     return material(0xffffff,{ map, roughness:.58, side:T.DoubleSide });
-  }
-
-  function buildConventionCentre() {
-    const group=new T.Group();
-    const stone=material(0xb0aca0);
-    const rim=material(0xc8d4d5,{roughness:.4});
-    const glazed=gridMaterial(["#456674","#6c9aad","#567f8c","#78a1ab"],46,10);
-    const roof=material(0x9db0b9,{side:T.DoubleSide,roughness:.45});
-    const roofShade=material(0x879faa,{side:T.DoubleSide,roughness:.53});
-    const flat=material(0xa5b6bf);
-    box(group,"harbour_podium",stone,199,5,150,0,2.5,1);
-    box(group,"conference_wing",flat,166,16,59,0,13,-32);
-    const harbourEdge=(u,r)=>[r*112*Math.cos(u*Math.PI),r*77*Math.sin(u*Math.PI)+3];
-    surface(group,"curved_glass_hall",glazed,3,64,(u,t)=>{
-      const [x,z]=harbourEdge(u,1);
-      return [x,5+27*t,z];
-    });
-    surface(group,"hall_canopy",roofShade,8,64,(u,t)=>{
-      const [x,z]=harbourEdge(u,.001+.999*t);
-      return [x,31.92,z];
-    });
-    box(group,"inland_hall",glazed,196,24,35,0,17,-13);
-    for (const t of [.03,.36,.70,.97]){
-      for(let i=0;i<36;i++){
-        const [x0,z0]=harbourEdge(i/36,1),[x1,z1]=harbourEdge((i+1)/36,1);
-        beam(group,"curtain_wall_ring",rim,.31,v(x0,6+26*t,z0),v(x1,6+26*t,z1));
-      }
-    }
-    for(let tier=0;tier<3;tier++){
-      const width=[122,105,84][tier], depth=[105,67,32][tier], offset=[-27,-8,15][tier];
-      const profile=(u,t)=>{
-        const span=2*u-1, arch=Math.sqrt(Math.max(0,1-span*span));
-        const x=width*span*(.62+.38*Math.sin(t*Math.PI/2));
-        const z=offset+depth*t*(.2+.8*arch);
-        const y=30+tier*3+(9.2+tier*1.4)*arch*(.35+.65*Math.sin(Math.PI*t)) - 3.9*t + 4.8*span*span*t;
-        return [x,y,z];
-      };
-      surface(group,"swept_aluminium_roof",tier===1?roofShade:roof,26,42,profile);
-      for(let s=0;s<=12;s++){
-        const u=s/12;
-        for(let j=0;j<14;j++){
-          const p=profile(u,j/14),q=profile(u,(j+1)/14);
-          p[1]+=.11;q[1]+=.11;
-          beam(group,"roof_seam",rim,.20,v(...p),v(...q));
-        }
-      }
-      for(let i=0;i<46;i++){
-        const p=profile(i/46,1),q=profile((i+1)/46,1);
-        beam(group,"roof_leading_edge",rim,.76,v(...p),v(...q));
-      }
-    }
-    group.scale.set(.73,1,1.65);
-    return group;
   }
 
   function buildClock() {
@@ -198,7 +121,7 @@
     return group;
   }
 
-  const builders = {boc:window.buildBankOfChina,hsbc:window.buildHsbcMain,hkcec:buildConventionCentre,clock:buildClock,mplus:buildMPlus,donki:window.buildPearlCityDonki,bc:window.buildBroadwayCinematheque,ifc:window.buildTwoIFC};
+  const builders = {boc:window.buildBankOfChina,hsbc:window.buildHsbcMain,hkcec:window.buildHKCECWaterfrontWing,clock:buildClock,mplus:buildMPlus,donki:window.buildPearlCityDonki,bc:window.buildBroadwayCinematheque,ifc:window.buildTwoIFC};
   window.buildHongKongLandmark = id => {
     const result = builders[id]();
     result.name=id;

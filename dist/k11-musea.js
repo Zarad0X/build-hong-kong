@@ -529,9 +529,9 @@ window.buildK11Musea=function buildK11Musea(){
       [45,44],[27,53],[7,54],[-47,54],[-55,46],[-82,45]],
     [[-78,-1],[-56,-14],[-34,-20],[-14,-19],[-4,-12],[9,-9],[12,6],[27,16],
       [44,32],[39,45],[22,51],[-12,51],[-48,50],[-55,42],[-77,42]],
-    [[-75.5,1.6],[-60,-10],[-43,-15],[-27,-14],[-18,-7],[-19,8],[-20,20],[-10,27],
+    [[-75.5,1.6],[-60,-10],[-43,-17],[-26,-19],[-6,-18],[8,-12],[11,-1],[5,15],[5,22],
       [20,32],[33,42],[17,50],[-37,51],[-50,47],[-57,41],[-76,41]],
-    [[-71,4],[-60,-5],[-51,-8],[-34,-8],[-29,-2],[-30,13],[-32,21],[-43,29],[-59,31],[-72,36]]
+    [[-71,4],[-62,-4],[-54,-6],[-48,-3],[-47,12],[-48,22],[-52,28],[-61,32],[-72,36]]
   ];
   const upperEast=[
     baseEast,
@@ -554,10 +554,10 @@ window.buildK11Musea=function buildK11Musea(){
   });
   const westRoof=contour(upperWest.at(-1),3.8);
   const eastRoof=contour(upperEast.at(-1),3.35);
-  volume(gardens,flush,westRoof,34.45,35.39);
+  volume(gardens,flush,westRoof,34.45,35.39,[],paver);
   cladding(gardens,westRoof,34.50,.98);
   volume(gardens,paver,eastRoof,29.94,30.31);
-  edgeRail(gardens,contour(shrink(upperWest.at(-1),-50,13,.8,.8),3),35.40);
+  edgeRail(gardens,contour(shrink(upperWest.at(-1),-61,13,.65,.65),3),35.40);
   edgeRail(gardens,contour(shrink(upperEast.at(-1),68,-9,.8,.8),3),30.31);
 
   function blankShop(p,x,y,z,w,h,angle,caption,color="#f1e4c8"){
@@ -1039,37 +1039,30 @@ window.buildK11Musea=function buildK11Musea(){
     mesh(water,seaGeometry,new T.MeshBasicMaterial({map:ripple,transparent:true,depthWrite:false,side:T.DoubleSide}));
   }
 
-  // Roofscape around the Artus seam. Low lawns and glasshouses, rather than
-  // the residences, form the upper edge of the retail landmark.
-  const upperPaving=contour([[-19,-13],[-4,-12],[11,-7],[12,4],[29,16],[39,32],
-    [34,38],[20,35],[1,23],[-18,19]],3.2);
-  volume(gardens,paver,upperPaving,25.47,25.77);
-  const lawn=contour([[-13,-4],[-4,-7],[5,-4],[8,3],[10,14],[7,22],[-1,20],[-5,13],[-10,7]],4.8);
-  volume(gardens,turf,lawn,25.75,25.91);
-  const lawnEdge=lawn.map(([x,z])=>[x*.98,z*.98]);
-  face(gardens,coping,lawnEdge,25.80,25.96);
-  for(const shape of [
-    [[-17,-10],[-12,-10],[-14,-3],[-16,5],[-13,11],[-17,12],[-20,4]],
-    [[12,4],[16,10],[26,17],[23,21],[16,16],[12,12]],
-    [[16,24],[21,25],[30,32],[29,36],[20,32]],
-    [[-3,25],[5,25],[10,26],[15,29],[11,32],[2,30]],
-    [[-68,7],[-62,3],[-63,10],[-65,15],[-70,18],[-70,13]],
-    [[-69,23],[-62,27],[-57,29],[-58,32],[-64,35],[-72,33]]
-  ]){
-    const y=shape[0][0]<-60?35.48:25.79;
-    const ring=contour(shape,2.2);
-    volume(gardens,soil,ring,y,y+.23);
-    face(gardens,coping,ring,y,y+.18);
-    hedge(gardens,ring,y+.37,.32);
-  }
-  for(const [x,z,w,angle] of [[-12,-9,4.3,-.46],[-16,8,3.5,1.14],[-2,23,3.7,-.25],
-      [10,11,3.2,1.42],[18,20,3.4,-.51],[25,28,2.7,-.43],[-42,21,2.8,-.42],[-59,28,2.6,.21]]){
-    const y=x< -35?35.44:25.80;
-    box(gardens,flush,x,y+.18,z,w-.17,.33,.40,angle);
-    box(gardens,topRail,x,y+.36,z,w,.091,.51,angle);
-  }
-  const topEdge=contour([[-69,5],[-59,-3],[-49,-5],[-36,-5],[-34,6],[-35,14],[-42,24],[-57,27],[-66,31]],2);
-  volume(gardens,paver,topEdge,35.29,35.46);
+  // Roof layouts are registered to the LandsD/Esri coastal alignment and the
+  // landscape architect's overhead and 8/F planting plan (IFLA, 2021, pp. 373–374).
+  // The open lawn and the Nature Discovery Park sit on different sides of the portal.
+  const bohemian=group("k11_7f_bohemian_garden",gardens);
+  const nature=group("k11_8f_nature_discovery_park",gardens);
+  const bohoY=30.31,natureY=35.43;
+  const bohoEdge=contour([[-47,-8],[-39,-16],[-28,-20],[-9,-19],[8,-15],[12,-7],
+    [8,4],[4,9],[4,18],[-10,22],[-23,21],[-39,21],[-46,13]],2.1);
+  volume(bohemian,paver,bohoEdge,29.78,bohoY);
+  edgeRail(bohemian,bohoEdge,bohoY,(x,z)=>!(x<-42&&z>-7&&z<12)&&!(z>19&&x>-25&&x<-11));
+  const lawnCenter=[-21.7,1.0],lawnRadii=[19.7,6.55];
+  const lawn=ellipse(...lawnCenter,...lawnRadii);
+  const lawnBorder=ellipse(...lawnCenter,lawnRadii[0]+.42,lawnRadii[1]+.37);
+  volume(bohemian,coping,lawnBorder,bohoY,bohoY+.145,[lawn]);
+  volume(bohemian,turf,lawn,bohoY,bohoY+.087);
+
+  const natureEdge=contour([[48,-25],[56,-29],[68,-28],[76,-23],[76,-13],[81,-7],[81,11],
+    [76,17],[66,17],[59,14],[54,15],[48,10],[46,1],[46,-8]],2.8);
+  volume(gardens,deeperGlass,natureEdge,30.22,35.06,[],deck);
+  grid(gardens,natureEdge,30.31,34.85);
+  volume(nature,stone,natureEdge,35.06,natureY,[],paver);
+  cladding(nature,natureEdge,35.09,.34);
+  edgeRail(nature,natureEdge,natureY,(x,z)=>!(z<-23&&x>55&&x<67));
+
   const terraceTimberMap=texture(512,512,(ctx,w,h)=>{
     const rng=random(887);
     ctx.fillStyle="#6c5945";ctx.fillRect(0,0,w,h);
@@ -1088,57 +1081,117 @@ window.buildK11Musea=function buildK11Musea(){
     }
   });
   const terraceTimber=mat(0xbdad93,{map:terraceTimberMap,bumpMap:terraceTimberMap,bumpScale:.018});
-  function deckPath(points,width,y){
+  function deckPath(p,points,width,y,finish=terraceTimber){
     const curve=new T.SplineCurve(points.map(([x,z])=>new T.Vector2(x,z)));
     const path=curve.getPoints(23).map(q=>[q.x,q.y]);
-    strip(gardens,path,width+.12,y-.02,y+.009,brightMetal);
-    strip(gardens,path,width,y+.007,y+.042,terraceTimber);
+    strip(p,path,width+.12,y-.02,y+.009,brightMetal);
+    strip(p,path,width,y+.007,y+.042,finish);
   }
-  deckPath([[-68,12.3],[-63,12.1],[-57,13.4],[-51,13.7],[-45,13.5],[-39.1,12.9]],1.97,35.47);
-  deckPath([[-57,13.4],[-55.7,19.25],[-53.5,22.8],[-49.0,25.1]],1.41,35.47);
-  deckPath([[-16,-9],[-9,-11],[-.9,-9.57],[7,-4.79],[9.9,1.72]],1.43,25.81);
-  for(const [x,z,w,d,a] of [[-62,3,8,2.85,.56],[-57,5.3,8,2.56,.56],[-51,7.3,8,2.55,.56],
-      [-43,16,5.4,1.8,.62],[-42,20,5.4,1.82,.6],[-56,25,5,3.4,-.32],[-65,19,3.8,6.1,.23]]){
-    box(gardens,coping,x,35.6,z,w,.31,d,a);
-    box(gardens,terraceTimber,x,35.738,z,w+.10,.092,d+.09,a);
-    box(gardens,soil,x,35.796,z,w-.20,.047,d-.21,a);
-    const f=local(gardens,x,z,a);
-    const rows=Math.max(2,Math.floor(d/.58));
-    for(let row=0;row<rows;row++){
-      const zz=(row+.5)*d/rows-d*.5;
-      f.box(wallLeaf,0,35.822,zz,w-.26,.044,.18);
-      for(let col=-w*.44;col<w*.47;col+=.31+leaves()*.2){
-        const q=f.point(col,35.87+leaves()*.09,zz+(leaves()-.5)*.12);
-        sprig(gardens,q.x,q.y,q.z,.21+leaves()*.18,.16+leaves()*.09,.196+leaves()*.18,row%3,a+leaves()*2.8);
+  // The Ovals and the playground flank the landward edge of the Bohemian Lawn.
+  const playSurface=mat(0x537b6e,{roughness:1});
+  volume(bohemian,playSurface,ellipse(-17.6,-12.73,13.6,5.21),bohoY,bohoY+.031);
+  function ovalShelter(x,z,rx,rz){
+    const rings=[0,1].map(s=>ellipse(x,z,rx+s*.12,rz+s*.12));
+    for(let i=0;i<48;i++){
+      const [x0,z0]=rings[0][i],[x1,z1]=rings[0][(i+1)%48];
+      const [xx,zz]=rings[1][i];
+      const y=bohoY+3.47+.31*Math.sin(i*Math.PI/24);
+      const y1=bohoY+3.47+.31*Math.sin((i+1)*Math.PI/24);
+      beam(bohemian,brightMetal,v(x0,y,z0),v(x1,y1,z1),.119,.115);
+      if(i%4===0){
+        beam(bohemian,warmMetal,v(xx,y-.23,zz),v(x0,y,z0),.056,.049);
+        sprig(bohemian,x0,y+.061,z0,.31,.28,.33,0,i*.738);
+      }
+      if(i%12===0) beam(bohemian,warmMetal,v(x+(x0-x)*.81,bohoY,z+(z0-z)*.81),v(x0,y,z0),.124,.128,cylinder);
+    }
+  }
+  ovalShelter(-24.7,-12.25,4.45,3.04);
+  ovalShelter(-12.4,-12.88,5.08,2.85);
+  deckPath(bohemian,[[-43,-4],[-42,-10],[-37,-14],[-30,-16]],1.56,bohoY+.02);
+  deckPath(bohemian,[[-42,4],[-39,8.2],[-29,10.1],[-17,10.55],[-7,9.3],[-2,7]],1.47,bohoY+.015);
+  // Planters sit outside the oval so the turf itself remains a clear event lawn.
+  function bed(p,outline,y,dense=true){
+    const edge=contour(outline,.88);
+    volume(p,soil,edge,y-.04,y+.239);
+    face(p,coping,edge,y,y+.20);
+    hedge(p,edge,y+.315,dense?.39:.26);
+    const minX=Math.min(...edge.map(([x])=>x)),maxX=Math.max(...edge.map(([x])=>x));
+    const minZ=Math.min(...edge.map(([,z])=>z)),maxZ=Math.max(...edge.map(([,z])=>z));
+    const step=dense?1.16:1.73;
+    for(let z=minZ+.41;z<maxZ;z+=step){
+      for(let x=minX+.39;x<maxX;x+=step){
+        const px=x+(leaves()-.5)*step*.42,pz=z+(leaves()-.5)*step*.42;
+        let inside=false;
+        for(let i=0;i<edge.length;i++){
+          const [ax,az]=edge[i], [bx,bz]=edge.at(i-1);
+          if((az>pz)!==(bz>pz)&&px<(bx-ax)*(pz-az)/(bz-az)+ax) inside=!inside;
+        }
+        if(!inside) continue;
+        const r=.31+leaves()*.29,kind=leaves()>.6?2:0;
+        inst(p,twig,foliage[kind+1],px,y+.24+r*.33,pz,r,r*.38,r*.84,leaves()*7);
+        sprig(p,px,y+.31+r*.25,pz,r*1.08,r*.63,r,kind,leaves()*7);
       }
     }
   }
-  function arbor(x,y,z,w,d,angle){
-    const f=local(gardens,x,z,angle);
-    f.box(warmMetal,0,y-.085,0,w+.17,.17,d+.15);
-    for(let xx=-w*.5;xx<w*.5+.2;xx+=1.24){
-      for(const side of [-1,1]){
-        const a=f.point(xx,y,side*d*.5),b=f.point(xx,y+2.15,side*d*.5);
-        const c=f.point(xx,y+2.70,side*d*.44),d1=f.point(xx,y+2.98,side*d*.30),e=f.point(xx,y+3.08,0);
-        for(const [u,v] of [[a,b],[b,c],[c,d1],[d1,e]]) beam(gardens,brightMetal,u,v,.107,.107);
-        const end=f.point(xx-.52,y+2.88,side*d*.34);
-        beam(gardens,warmMetal,f.point(xx,y+.81,side*d*.5),end,.064,.064);
-      }
-    }
-    for(const [yy,zz] of [[2.18,-.5],[2.18,.5],[2.78,-.38],[2.78,.38],[3.08,0],[1.22,-.5],[1.22,.5]]){
-      f.box(warmMetal,0,y+yy,d*zz,w+.17,.069,.077);
-      for(let i=0;i<5;i++){
-        const point=f.point((leaves()-.5)*w,y+yy+leaves()*.1,d*zz);
-        sprig(gardens,point.x,point.y,point.z,.31,.34,.30,2,angle);
+  for(const outline of [
+    [[-45,-9],[-40,-14],[-37,-13],[-42,-7],[-43,-3]],
+    [[-45,6],[-43,12],[-37,16],[-31,16],[-32,12],[-39,10]],
+    [[-28,12.3],[-18,12.8],[-11,12.3],[-10,16],[-18,17.2],[-27,16.8]],
+    [[-6,11],[-1,9.5],[1.4,5],[3.9,5.2],[3.3,11.7],[-3,15.1]],
+    [[-7,-16],[-1,-15],[3,-11],[1,-8],[-2,-10],[-6,-10]]
+  ]) bed(bohemian,outline,bohoY,false);
+  const bohoTrees=[
+    [-43.5,-8.0,3.35],[-43.2,9.3,2.8],[-38.4,13.9,3.4],
+    [-26.1,14.2,2.9],[-13.5,14.7,3.21],[-2.1,12.1,2.67],[-1.9,-13.1,2.75]
+  ];
+  for(const [x,z,h] of bohoTrees) tree(bohemian,x,bohoY+.17,z,h,Math.round(211+x*4-z));
+
+  // LAAB's long greenhouse runs across the farm from the narrow north walk.
+  // Low growing beds are to its west; the planted loop and deck are on the east.
+  const greenhouse={x:61.2,z:-.3,angle:-Math.PI/2+.06,w:13.8,d:5.15};
+  deckPath(nature,[[52.6,-22],[51.4,-16.4],[51.0,-11],[50.9,-6],[50.7,1.2],[52.3,7.4],[55.4,11.3]],1.75,natureY+.02);
+  deckPath(nature,[[48.5,-11.2],[53.5,-11.1],[59.1,-9.5],[64.4,-7.8],[69.8,-7.8],[74.4,-5.6]],
+    1.59,natureY+.02,paver);
+  deckPath(nature,[[65.0,9.7],[70.8,12.2],[76.0,8.9],[75.4,3.1],[72.6,1.0],[69.3,1.9]],
+    1.57,natureY+.015,paver);
+  const beds=[
+    [53.0,-3.7,6.9,1.13,-1.52],[54.8,-3.6,7.2,1.16,-1.52],[56.45,-3.5,7.04,1.08,-1.52],
+    [52.95,4.12,5.74,1.18,-1.54],[54.75,4.05,5.59,1.17,-1.54],[56.45,4.03,5.63,1.10,-1.54]
+  ];
+  for(const [x,z,w,d,angle] of beds){
+    const y=natureY;
+    const f=local(nature,x,z,angle);
+    f.box(terraceTimber,0,y+.115,0,w,.23,d);
+    f.box(soil,0,y+.254,0,w-.155,.049,d-.18);
+    for(let i=0;i<Math.floor(w/.43);i++){
+      const xx=-w*.44+i*.43;
+      for(const b of [-.23,.23]){
+        const q=f.point(xx,y+.31+leaves()*.11,b+(leaves()-.5)*.17);
+        sprig(nature,q.x,q.y,q.z,.19+leaves()*.12,.18+leaves()*.15,.19+leaves()*.11,i%3,i*.63);
       }
     }
   }
-  arbor(-52,30.0,37.8,15.6,5.2,.11);
+  for(const path of [
+    [[48,-15],[47.9,-8],[50,-7.8],[51,-12],[50.6,-16]],
+    [[48.9,-21.7],[53.8,-25.6],[63.9,-26.3],[68.6,-25],[66.8,-22],[59.8,-22],[54.1,-21]],
+    [[64.8,-17.5],[69.8,-20.4],[74.7,-18.6],[75.4,-12.7],[72.6,-10.7],[66.1,-11]],
+    [[65.6,-5.4],[69.6,-6.4],[73.8,-4.3],[73.6,-.05],[69.4,1.0],[65.6,3.0],[64.8,.21]],
+    [[71.2,4.8],[74.2,4.3],[75.6,7.2],[73.6,10.1],[69.6,8.9]],
+    [[76.8,-5.6],[79.5,-4.4],[79.9,9.2],[75.8,14.1],[67.3,14],[69.2,11.9],[74.8,11.6],[77.0,8.5]],
+    [[55.9,9.45],[59.3,8.6],[62.8,10.3],[63.9,12.4],[57.2,13.1]],
+  ]) bed(nature,path,natureY);
+  const natureTrees=[
+    [50.6,-21.8,2.9],[57.1,-25.0,3.2],[64.0,-25.1,2.82],
+    [71.3,-18.1,3.42],[73.4,-13.5,3.9],[69.1,-3.5,3.4],
+    [75.1,7.6,3.48],[77.2,-2.7,3.36],[67.5,12.72,2.90],[57.7,10.8,2.90],
+    [49.1,-12.2,2.88]
+  ];
+  for(const [x,z,h] of natureTrees) tree(nature,x,natureY+.18,z,h,Math.round(511+x*3+z),x>74&&z<0?"palm":"broadleaf");
   {
     // LAAB Conservatory: thin steel mullions, partially opened sliding
     // walls, a low asymmetric roof pitch, and growing benches inside.
-    const x=-49.3,y=35.52,z=9.24,angle=.42,w=13.80,d=4.60;
-    const f=local(gardens,x,z,angle);
+    const {x,z,angle,w,d}=greenhouse, y=natureY+.12;
+    const f=local(nature,x,z,angle);
     const pitch=b=>y+2.85-b*.115;
     const greenhouseGlass=mat(0xa1beb9,{metalness:.27,roughness:.15,transparent:true,
       opacity:.42,depthWrite:false,side:T.DoubleSide});
@@ -1151,20 +1204,20 @@ window.buildK11Musea=function buildK11Musea(){
     const roofGlass=new T.BufferGeometry();
     roofGlass.setAttribute("position",new T.Float32BufferAttribute(roofPositions,3));
     roofGlass.setIndex([0,1,2,0,2,3]);roofGlass.computeVertexNormals();
-    mesh(gardens,roofGlass,greenhouseGlass);
+    mesh(nature,roofGlass,greenhouseGlass);
     for(const side of [-1,1]){
       const b=side*d*.5;
       f.box(warmMetal,0,pitch(b),b,w+.18,.115,.134);
       f.box(brightMetal,0,y+.075,b,w+.13,.049,.197);
       for(let a=-w*.5;a<w*.5+.09;a+=w/10){
         f.box(glassFrame,a,(pitch(b)+y)*.5,b,.051,pitch(b)-y,.113);
-        beam(gardens,glassFrame,f.point(a,pitch(-b)-.052,-b),f.point(a,pitch(b)-.052,b),.051,.054);
+        beam(nature,glassFrame,f.point(a,pitch(-b)-.052,-b),f.point(a,pitch(b)-.052,b),.051,.054);
       }
       for(const a of [-5.73,-4.45,-3.06,2.73,4.28,5.65]){
         f.panel(transparentGlass,a,(pitch(b)+y)*.5,b+(a>0?.047:0),1.36,pitch(b)-y-.13);
         f.box(brightMetal,a+.538,y+1.23,b+.079,.027,.17,.052);
       }
-      beam(gardens,glassFrame,f.point(side*w*.5,pitch(-d*.5),-d*.5),f.point(side*w*.5,pitch(d*.5),d*.5),.089,.098);
+      beam(nature,glassFrame,f.point(side*w*.5,pitch(-d*.5),-d*.5),f.point(side*w*.5,pitch(d*.5),d*.5),.089,.098);
       for(const b1 of [-1.53,0,1.53]) f.box(glassFrame,side*w*.5,(y+pitch(b1))*.5,b1,.11,pitch(b1)-y,.063);
     }
     for(const a of [-4.7,0,4.6]){
@@ -1173,24 +1226,11 @@ window.buildK11Musea=function buildK11Musea(){
       f.box(soil,a,y+.88,-.91,1.92,.087,.54);
       for(let k=0;k<9;k++){
         const q=f.point(a-.83+k*.199,y+.956,-.86+Math.sin(k)*.19);
-        sprig(gardens,q.x,q.y,q.z,.15,.17,.17,k%3,k);
+        sprig(nature,q.x,q.y,q.z,.15,.17,.17,k%3,k);
       }
     }
     const plaque=f.point(-5.16,y+1.67,2.381);
-    blankShop(gardens,plaque.x,plaque.y,plaque.z,2.98,.35,angle,"NATURE DISCOVERY PARK");
-  }
-  for(const [x,y,z,h,kind] of [
-    [-66,35.47,11,4,"palm"],[-65,35.44,26,3.43,"palm"],[-57,35.45,20,2.7],[-71,35.46,14,2.8],
-    [-73,30.02,7,3.52,"palm"],[-49,30.02,33,3.35],[-42,30.02,37,3.55],
-    [-11,25.77,16.8,3.6],[-9,25.77,10.5,3.9],[-14,25.77,-2,4.5],[-15,25.77,-7,4.2],
-    [13,25.77,12,3.4],[23,25.77,22,3.5],[30,25.77,31,3.35],[34,25.77,35,2.6],
-    [61,30.35,-20,3.4],[72,30.35,14,3.2]
-  ]) tree(gardens,x,y,z,h,Math.round(x+102),kind);
-  for(const [x,z,y,w,h,d] of [[-39,5,34.9,4.4,1.1,3.2],[-30,16,29.7,11.5,1.3,6.5],
-      [14,39,25.25,10.9,.8,7.6],[65,-13,31.1,6.9,1.7,8.1],[-55,-1,35.4,4.9,.91,3.7]]){
-    box(gardens,flush,x,y,z,w,h,d);
-    box(gardens,stone,x,y+h*.5-.06,z,w+.3,.24,d+.36);
-    for(let i=-w*.4;i<w*.43;i+=.48) box(gardens,glassFrame,x+i,y,z+d*.501,.12,h*.47,.034);
+    blankShop(nature,plaque.x,plaque.y,plaque.z,2.98,.35,angle,"NATURE DISCOVERY PARK");
   }
 
   // The 4/F cinema foyer is isolated for the inspector. The compact view
@@ -1391,7 +1431,8 @@ window.buildK11Musea=function buildK11Musea(){
     entrance:{target:[-68.4,6.9,-15.6],theta:-2.64,phi:1.726,distance:19.7,fieldOfView:59},
     harbour:{target:[5,12,27],theta:.29,phi:1.18,span:114,frameWidth:228},
     portal:{target:[55.05,7.0,11],theta:.21,phi:1.648,distance:33.1,fieldOfView:59,exposure:1.25},
-    roof:{target:[-31,27,18],theta:-.65,phi:.55,span:69,frameWidth:124},
+    roof:{target:[-21.5,30.2,-1],theta:-.14,phi:.43,span:54,frameWidth:75},
+    nature:{target:[62.5,35.3,-5],theta:.63,phi:.46,span:47,frameWidth:66},
     arthouse:{target:[.23,1.95,-2.41],theta:-.035,phi:1.571,distance:10.25,fieldOfView:72,exposure:.77}
   };
   root.userData.setPreviewView=view=>{

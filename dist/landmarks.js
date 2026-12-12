@@ -92,7 +92,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"k11", name:"K11 MUSEA", english:"K11 MUSEA · Victoria Dockside", district:"尖沙咀", year:2019,
-    coordinates:[114.1747875,22.2944025], heading:-3, height:39, breadth:178, color:"#b4a58a", thumbnailVersion:4,
+    coordinates:[114.1747875,22.2944025], heading:-3, height:42, breadth:178, color:"#b4a58a", thumbnailVersion:5,
     shape:"石材與玻璃沿海濱逐級退台，綠牆和花園包住兩翼，中間的通道把梳士巴利道連向海濱。",
     credit:"KPF · Ronald Lu & Partners · James Corner Field Operations",
     sources:[["建築師圖與照片","https://www.kpf.com/project/victoria-dockside"],

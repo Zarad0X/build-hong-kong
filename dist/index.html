@@ -7,7 +7,7 @@
   <meta name="description" content="從維港地圖探索香港地標的可旋轉 3D 模型。">
   <title>Build Hong Kong · 香港地標 3D 地圖</title>
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <link rel="icon" type="image/png" href="icon.png">
   <script defer src="vendor/maplibre-gl.js"></script>
   <script defer src="vendor/three.min.js"></script>
@@ -21,7 +21,7 @@
   <script defer src="hkcec.js"></script>
   <script defer src="mplus.js"></script>
   <script defer src="models.js?v=7"></script>
-  <script defer src="app.js?v=8"></script>
+  <script defer src="app.js?v=9"></script>
 </head>
 <body>
 <div class="layout">
@@ -48,6 +48,10 @@
       <h2>維多利亞港</h2>
     </header>
     <div class="map-actions" aria-label="地圖視角">
+      <div class="map-rotation" id="map-rotation" role="group" aria-label="旋轉地圖" hidden>
+        <button type="button" class="utility rotate-map" data-bearing-step="30" aria-label="向左旋轉地圖 30 度" title="向左旋轉（30°）"><span aria-hidden="true">↶</span></button>
+        <button type="button" class="utility rotate-map" data-bearing-step="-30" aria-label="向右旋轉地圖 30 度" title="向右旋轉（30°）"><span aria-hidden="true">↷</span></button>
+      </div>
       <button type="button" id="overview" class="utility" aria-label="回到維港全覽">全覽</button>
       <button type="button" id="mode" class="utility" aria-pressed="true" aria-label="切換 2D 或 3D 地圖">3D</button>
     </div>

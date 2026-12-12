@@ -7,6 +7,7 @@
   const mapMessage=document.getElementById("map-message");
   const detail=document.getElementById("detail");
   const mode=document.getElementById("mode");
+  const mapRotation=document.getElementById("map-rotation");
   const dialog=document.getElementById("inspector");
   const stage=document.getElementById("model-stage");
   const slider=document.getElementById("separation");
@@ -194,6 +195,53 @@
     };
   }
 
+  function addMapRotation() {
+    const canvas=map.getCanvas();
+    const container=map.getContainer();
+    let drag;
+    function finishRotation(){
+      if(!drag) return;
+      const pointerId=drag.id;
+      drag=undefined;
+      container.classList.remove("is-rotating");
+      if(canvas.hasPointerCapture(pointerId)) canvas.releasePointerCapture(pointerId);
+    }
+    canvas.addEventListener("pointerdown",event=>{
+      if(event.pointerType!=="mouse"||event.button!==1) return;
+      event.preventDefault();
+      map.stop();
+      canvas.setPointerCapture(event.pointerId);
+      drag={id:event.pointerId,x:event.clientX,y:event.clientY,bearing:map.getBearing(),pitch:map.getPitch()};
+      container.classList.add("is-rotating");
+    });
+    canvas.addEventListener("pointermove",event=>{
+      if(drag?.id!==event.pointerId) return;
+      if(!(event.buttons&4)){finishRotation();return;}
+      const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+      const bearing=drag.bearing+dx*.8;
+      const pitch=is3D?T.MathUtils.clamp(drag.pitch-dy*.5,map.getMinPitch(),map.getMaxPitch()):0;
+      map.jumpTo({bearing,pitch});
+    });
+    for(const type of ["pointerup","pointercancel","lostpointercapture"]){
+      canvas.addEventListener(type,event=>{
+        if(drag?.id===event.pointerId) finishRotation();
+      });
+    }
+    // Prevent browser middle-click autoscroll and auxiliary activation on the canvas.
+    for(const type of ["mousedown","auxclick"]){
+      canvas.addEventListener(type,event=>{
+        if(event.button===1) event.preventDefault();
+      });
+    }
+    window.addEventListener("blur",finishRotation);
+    for(const control of mapRotation.querySelectorAll("[data-bearing-step]")){
+      control.addEventListener("click",()=>{
+        map.jumpTo({bearing:map.getBearing()+Number(control.dataset.bearingStep)});
+      });
+    }
+    mapRotation.hidden=false;
+  }
+
   function startMap() {
     try {
       map=new maplibregl.Map({
@@ -236,6 +284,7 @@
       ready=true;
       mapMessage.hidden=true;
       document.getElementById("map").dataset.ready="true";
+      addMapRotation();
       if(current) select(current.id); else overview(false);
     });
     map.on("error",event=>{

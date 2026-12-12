@@ -10,10 +10,10 @@ window.HK_LANDMARKS = [
   {
     id:"hsbc", name:"滙豐總行大廈", short:"滙豐總行", english:"HSBC Main Building", district:"中環", year:1986,
     coordinates:[114.1595368,22.2802849], heading:14.7, height:178.8, breadth:74, color:"#d2e0df",
-    shape:"外露鋼柱與懸掛桁架托起辦公樓層，地面留作穿行廣場。",
+    shape:"八組鋼桅柱托起五道懸掛桁架，南北三段退台，下方是架空的公共通道。",
     credit:"Norman Foster · Foster Associates",
-    sources:[["結構與施工檔案","https://history.hsbc.com/collections/snapshots/housing-the-bank/taking-shape-1986-hong-kong-head-office"],["高度資料","https://www.skyscrapercenter.com/building/hong-kong-and-shanghai-bank/2408"],["地圖輪廓","https://www.openstreetmap.org/way/295407347"]],
-    azimuth:-.62, focusZoom:16.5, pinBearing:-39
+    sources:[["Arup 結構圖","https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-1985-issue-4.pdf#page=4"],["Foster 原圖","https://www.moma.org/collection/works/361"],["滙豐施工照片","https://history.hsbc.com/collections/snapshots/housing-the-bank/taking-shape-1986-hong-kong-head-office"],["高度資料","https://www.skyscrapercenter.com/building/hong-kong-and-shanghai-bank/2408"],["地圖輪廓","https://www.openstreetmap.org/way/295407347"]],
+    azimuth:2.57, focusZoom:16.5, pinBearing:25
   },
   {
     id:"hkcec", name:"香港會議展覽中心新翼", short:"會展中心新翼", english:"HKCEC · Waterfront Wing", district:"灣仔", year:1997,

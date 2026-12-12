@@ -7,15 +7,16 @@
   <meta name="description" content="從維港地圖探索五座香港地標的可旋轉 3D 模型。">
   <title>Build Hong Kong · 香港地標 3D 地圖</title>
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <link rel="icon" type="image/png" href="icon.png">
   <script defer src="vendor/maplibre-gl.js"></script>
   <script defer src="vendor/three.min.js"></script>
-  <script defer src="landmarks.js"></script>
+  <script defer src="landmarks.js?v=2"></script>
   <script defer src="map-style.js"></script>
   <script defer src="bank-of-china.js"></script>
-  <script defer src="models.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="hsbc.js"></script>
+  <script defer src="models.js?v=2"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body>
 <div class="layout">
@@ -71,6 +72,12 @@
     </header>
     <div id="model-stage" class="model-stage" aria-label="可旋轉建築模型">
       <p id="model-message" class="map-message" role="status" hidden></p>
+    </div>
+    <div id="model-views" class="model-views" aria-label="滙豐大廈視角" hidden>
+      <button type="button" data-model-view="orbit" aria-pressed="true">斜視</button>
+      <button type="button" data-model-view="north" aria-pressed="false">北立面</button>
+      <button type="button" data-model-view="side" aria-pressed="false">側面退台</button>
+      <button type="button" data-model-view="plaza" aria-pressed="false">地面通道</button>
     </div>
     <footer class="model-footer">
       <span id="model-usage">拖曳旋轉 · 滾動縮放</span>

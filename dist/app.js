@@ -11,6 +11,8 @@
   const stage=document.getElementById("model-stage");
   const slider=document.getElementById("separation");
   const sources=document.getElementById("model-sources");
+  const viewStrip=document.getElementById("model-views");
+  const viewButtons=[...viewStrip.querySelectorAll("button")];
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
     const node=document.createElement(tag);
@@ -52,7 +54,7 @@
       button.setAttribute("aria-pressed","false");
       const thumbnail=element("span","thumbnail");
       const img=element("img");
-      img.src=`thumbs/${place.id}.png`;
+      img.src=`thumbs/${place.id}.png${place.id==="hsbc"?"?v=2":""}`;
       img.alt="";
       thumbnail.append(img);
       const labels=element("span");
@@ -240,6 +242,7 @@
   function createStudio() {
     const renderer=new T.WebGLRenderer({antialias:true,alpha:true});
     const camera=new T.OrthographicCamera(-1,1,1,-1,.05,4200);
+    const eyeLevel=new T.PerspectiveCamera(52,1,.15,650);
     const scene=new T.Scene();
     const models=new Map();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
@@ -251,20 +254,25 @@
     canvas.setAttribute("role","img");
     camera.up.set(0,1,0);
     lighting(scene);
-    let model, place, phi, theta, zoom, span, target, drag;
+    let model, place, phi, theta, zoom, span, target, drag, frameWidth, distance, activeCamera;
 
     function draw() {
       if(!model||!dialog.open) return;
       const w=stage.clientWidth,h=stage.clientHeight;
       if(!w||!h) return;
       renderer.setSize(w,h,false);
-      const height=Math.max(span,place.breadth*1.48/(w/h))/zoom;
-      camera.top=height/2;camera.bottom=-height/2;
-      camera.right=height/2*w/h;camera.left=-camera.right;
-      camera.updateProjectionMatrix();
-      camera.position.copy(target).add(vector().setFromSphericalCoords(950,phi,theta));
-      camera.lookAt(target);
-      renderer.render(scene,camera);
+      const height=Math.max(span,frameWidth/(w/h))/zoom;
+      if(activeCamera===eyeLevel){
+        eyeLevel.aspect=w/h;
+        eyeLevel.zoom=zoom;
+      } else {
+        camera.top=height/2;camera.bottom=-height/2;
+        camera.right=height/2*w/h;camera.left=-camera.right;
+      }
+      activeCamera.updateProjectionMatrix();
+      activeCamera.position.copy(target).add(vector().setFromSphericalCoords(distance,phi,theta));
+      activeCamera.lookAt(target);
+      renderer.render(scene,activeCamera);
     }
 
     function open(spec){
@@ -272,15 +280,33 @@
       if(!models.has(spec.id)) models.set(spec.id,window.buildHongKongLandmark(spec.id));
       model=models.get(spec.id);place=spec;
       model.userData.setSeparation?.(0);
+      canvas.setAttribute("aria-label",`${place.name}三維模型`);
+      scene.add(model);
+      setView("orbit");
+    }
+
+    function setView(view){
       const box=new T.Box3().setFromObject(model);
       const extent=box.getSize(vector());
       target=box.getCenter(vector());
-      span=Math.max(extent.y*1.19,Math.max(extent.x,extent.z)*.84);
-      theta=spec.azimuth;
-      phi=spec.height>120?1.42:1.10;
+      span=Math.max(extent.y*1.17,Math.max(extent.x,extent.z)*.84);
+      frameWidth=place.breadth*1.38;
+      distance=950;
+      activeCamera=camera;
+      theta=place.azimuth;
+      phi=place.height>120?1.42:1.10;
       zoom=1;
-      canvas.setAttribute("aria-label",`${place.name}三維模型`);
-      scene.add(model);
+      if(place.id==="hsbc"){
+        if(view==="north"){theta=Math.PI;phi=1.555;}
+        if(view==="side"){theta=Math.PI*.51;phi=1.43;}
+        if(view==="plaza"){
+          theta=2.92;phi=1.69;distance=51;
+          activeCamera=eyeLevel;
+          target.set(0,8.2,-1.5);
+        }
+      }
+      for(const button of viewButtons)
+        button.setAttribute("aria-pressed",String(button.dataset.modelView===view));
       draw();
     }
 
@@ -305,6 +331,7 @@
     },{passive:false});
     return {
       open,
+      setView,
       setSeparation(value){model?.userData.setSeparation?.(value);draw();}
     };
   }
@@ -320,6 +347,7 @@
       return a;
     }));
     document.getElementById("separation-control").hidden=current.id!=="boc";
+    viewStrip.hidden=current.id!=="hsbc";
     slider.value="0";
     dialog.showModal();
     const message=document.getElementById("model-message");
@@ -338,6 +366,8 @@
   dialog.addEventListener("click",event=>{if(event.target===dialog) dialog.close();});
   dialog.addEventListener("close",()=>modelOpener?.focus({preventScroll:true}));
   slider.addEventListener("input",()=>studio?.setSeparation(Number(slider.value)/100));
+  for(const button of viewButtons)
+    button.addEventListener("click",()=>studio?.setView(button.dataset.modelView));
   document.getElementById("close-detail").addEventListener("click",()=>showDetails(null));
   document.getElementById("overview").addEventListener("click",()=>overview(true));
   mode.addEventListener("click",()=>{
@@ -349,4 +379,9 @@
   });
   makeCatalog();
   startMap();
+  const requested=new URLSearchParams(location.search).get("building");
+  if(byId.has(requested)){
+    select(requested);
+    openInspector(placeControls.get(requested));
+  }
 })();

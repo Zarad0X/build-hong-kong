@@ -74,43 +74,6 @@
     return material(0xffffff,{ map, roughness:.58, side:T.DoubleSide });
   }
 
-  function buildHsbc() {
-    const group=new T.Group();
-    const steel=material(0xd5e0e3), darkSteel=material(0x84939a), stone=material(0xa2a7a0);
-    const body=gridMaterial(["#6d858f","#9bb4bc","#506e7b","#7899a4","#557077"],14,35,.18);
-    const modules=[{x:-23,w:16,h:143},{x:0,w:32,h:175},{x:23,w:16,h:115}];
-    box(group,"open_plaza",stone,70,1,62,0,.18);
-    for(const {x,w,h} of modules){
-      box(group,"suspended_offices",body,w,h-16,48,x,(h+16)/2,0);
-      box(group,"roof_frame",darkSteel,w+1,1.7,51,x,h,0);
-      for(let y=26;y<h-6;y+=16)
-        box(group,"mechanical_band",darkSteel,w+1,1.06,49.1,x,y,0);
-    }
-    for(const [x,h] of [[-31,150],[-15,178.8],[15,178.8],[31,126]]){
-      for(const z of [-25.2,25.2]){
-        for(const sign of [-1,1]) box(group,"paired_structural_mast",steel,1.45,h,1.54,x+sign*1.03,h/2,z);
-        for(let y=10;y<h-7;y+=8) box(group,"mast_lacing",darkSteel,3.2,.45,1.67,x,y,z);
-      }
-    }
-    for(const span of [[-31,-15,145],[-15,15,178],[15,31,122]]){
-      const [a,b,h]=span;
-      const x=(a+b)/2;
-      for(const y of [33,62,91,120,149]){
-        if(y>=h) continue;
-        for(const z of [-26.65,26.65]){
-          beam(group,"suspension_truss",steel,1.68,v(a,y+7,z),v(x,y,z));
-          beam(group,"suspension_truss",steel,1.68,v(x,y,z),v(b,y+7,z));
-          beam(group,"tie",darkSteel,.85,v(a,y+7,z),v(b,y+7,z));
-        }
-      }
-    }
-    for(const z of [-16,16]){
-      const ramp=box(group,"escalator",darkSteel,3.15,1,20,3,5.9,z);
-      ramp.rotation.x=z>0?.51:-.51;
-    }
-    return group;
-  }
-
   function buildConventionCentre() {
     const group=new T.Group();
     const stone=material(0xb0aca0);
@@ -235,7 +198,7 @@
     return group;
   }
 
-  const builders = {boc:window.buildBankOfChina,hsbc:buildHsbc,hkcec:buildConventionCentre,clock:buildClock,mplus:buildMPlus};
+  const builders = {boc:window.buildBankOfChina,hsbc:window.buildHsbcMain,hkcec:buildConventionCentre,clock:buildClock,mplus:buildMPlus};
   window.buildHongKongLandmark = id => {
     const result = builders[id]();
     result.name=id;

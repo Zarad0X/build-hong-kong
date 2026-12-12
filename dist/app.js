@@ -14,7 +14,7 @@
   const viewStrip=document.getElementById("model-views");
   const presetsByPlace={
     hsbc:[["orbit","斜視"],["north","北立面"],["side","側面退台"],["plaza","地面通道"]],
-    donki:[["arch","百德新街拱門"],["corner","記利佐治街角"],["orbit","整幢"]]
+    donki:[["arch","百德新街拱門"],["entrance","左側入口"],["corner","記利佐治街角"],["orbit","整幢"]]
   };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
@@ -279,14 +279,15 @@
       renderer.render(scene,activeCamera);
     }
 
-    function open(spec){
+    function open(spec,requestedView){
       if(model) scene.remove(model);
       if(!models.has(spec.id)) models.set(spec.id,window.buildHongKongLandmark(spec.id));
       model=models.get(spec.id);place=spec;
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
       scene.add(model);
-      setView(presetsByPlace[spec.id]?.[0][0]??"orbit");
+      const views=presetsByPlace[spec.id]??[];
+      setView(views.some(([id])=>id===requestedView)?requestedView:views[0]?.[0]??"orbit");
     }
 
     function setView(view){
@@ -324,6 +325,7 @@
           activeCamera=eyeLevel;
           target.set(...model.userData.donkiSpec.focus[view]);
           if(view==="arch"){theta=-1.41;phi=1.65;distance=smallScreen()?34:30;eyeLevel.fov=42;}
+          if(view==="entrance"){theta=-2.57;phi=1.585;distance=smallScreen()?5.95:5.35;eyeLevel.fov=53;}
           if(view==="corner"){theta=-.73;phi=1.62;distance=38;eyeLevel.fov=46;}
         }
       }
@@ -358,7 +360,7 @@
     };
   }
 
-  function openInspector(opener) {
+  function openInspector(opener,requestedView) {
     if(!current) return;
     modelOpener=opener;
     document.getElementById("model-name").textContent=current.name;
@@ -384,7 +386,7 @@
     const message=document.getElementById("model-message");
     try {
       studio ||= createStudio();
-      studio.open(current);
+      studio.open(current,requestedView);
       message.hidden=true;
     } catch {
       message.hidden=false;
@@ -408,9 +410,10 @@
   });
   makeCatalog();
   startMap();
-  const requested=new URLSearchParams(location.search).get("building");
+  const query=new URLSearchParams(location.search);
+  const requested=query.get("building");
   if(byId.has(requested)){
     select(requested);
-    openInspector(placeControls.get(requested));
+    openInspector(placeControls.get(requested),query.get("view"));
   }
 })();

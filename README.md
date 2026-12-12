@@ -27,4 +27,4 @@ MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供。授權文件見 `dis
 
 ## 銅鑼灣 DONKI
 
-從 [名珠城店單體](http://127.0.0.1:8765/?building=donki) 打開百德新街拱門及記利佐治街角兩個近景。幾何見 `dist/donki.js`。基座和住宅塔樓沿 OpenStreetMap 的珠城大廈輪廓定位，地圖標籤採用 DONKI 店舖點位。拱門採用品牌開幕時發布的外觀，街角另參考實景照片。上蓋屋面、局部室內與立面尺度為近似重建。
+從 [名珠城店單體](http://127.0.0.1:8765/?building=donki) 打開百德新街拱門、左側入口或記利佐治街角。左側入口可直接透過 `?building=donki&view=entrance` 開啟。幾何見 `dist/donki.js`。基座和住宅塔樓沿 OpenStreetMap 的珠城大廈輪廓定位，地圖標籤採用 DONKI 店舖點位。拱門採用品牌開幕時發布的外觀，街角另參考實景照片。上蓋屋面、局部室內與立面尺度為近似重建。

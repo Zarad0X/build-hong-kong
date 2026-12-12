@@ -34,7 +34,8 @@
     palace:[["plaza","博物館廣場"],["harbour","海濱立面"],["gate","朱紅正門"],["lobby","東中庭"],["south","南中庭樓梯"],["west","西中庭與觀景台"],["roof","屋頂"],["night","夜間燈光"]],
     icc:[["harbour","維港塔身"],["crown","樓頂與女兒牆"],["facade","幕牆與凹角"],["tail","龍尾雨棚"],["arrival","酒店車廊"],["atrium","九龍站中庭"],["night","夜間燈光"]],
     peak:[["ridge","山脊全景"],["north","維港側立面"],["plaza","廣場入口"],["deck","凌霄閣摩天台"],["track","山頂纜車斜軌"],["station","上站月台"],["night","夜間燈光"]],
-    taikwun:[["overview","建築群全景"],["parade","檢閱廣場與營房"],["hollywood","荷李活道警察總部"],["magistracy","中央裁判司署"],["prison","監獄操場"],["cast","藝方鑄鋁幕牆"],["steps","立方下的洗衣場石階"],["night","夜間燈光"]]
+    taikwun:[["overview","建築群全景"],["parade","檢閱廣場與營房"],["hollywood","荷李活道警察總部"],["magistracy","中央裁判司署"],["prison","監獄操場"],["cast","藝方鑄鋁幕牆"],["steps","立方下的洗衣場石階"],["night","夜間燈光"]],
+    hku:[["front","般咸道側立面"],["overview","四個內院俯瞰"],["clock","遮打鐘樓與角塔"],["court","棕櫚庭院"],["entry","正門花崗石樓梯"],["hall","陸佑堂"],["night","夜間燈光"]]
   };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
@@ -187,7 +188,9 @@
       "peak_public_plaza","peak_wooded_ridge","peak_tram_approach",
       "peak_inspection_detail","peak_atrium_internal_light","peak_night_lighting",
       "tai_kwun_stepped_heritage_site","tai_kwun_public_passages","tai_kwun_plaza_furnishings",
-      "tai_kwun_studio_streets","tai_kwun_night_lighting","tai_kwun_public_interiors"]);
+      "tai_kwun_studio_streets","tai_kwun_night_lighting","tai_kwun_public_interiors",
+      "hku_main_entrance_terrace","hku_main_balconies_and_planting","hku_main_studio_slope",
+      "hku_main_night_lighting","hku_main_interior_lighting","hku_main_loke_yew_hall","hku_main_granite_stair_hall"]);
     lighting(scene);
     for(const place of landmarks){
       const model=window.buildHongKongLandmark(place.id,"map");
@@ -454,7 +457,7 @@
       if(!models.has(spec.id)) models.set(spec.id,window.buildHongKongLandmark(spec.id));
       model=models.get(spec.id);place=spec;
       key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria"||spec.id==="coliseum"||spec.id==="cultural"||
-        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun";
+        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku";
       renderer.shadowMap.needsUpdate=key.castShadow;
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);

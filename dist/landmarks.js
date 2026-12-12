@@ -241,5 +241,19 @@ window.HK_LANDMARKS = [
       ["第四座古蹟最新工程紀錄","https://www.taikwun.hk/en/about/heritage-conservation/construction-updates"],
       ["建築群地理外框","https://www.openstreetmap.org/way/591035975"]],
     azimuth:-.63, focusZoom:17.25, pinBearing:-14
+  },
+  {
+    id:"hku", name:"香港大學本部大樓", short:"港大本部大樓", english:"HKU Main Building", district:"薄扶林", year:1912,
+    coordinates:[114.1378637,22.284166], heading:.96, height:36.1, breadth:84, color:"#b29c8a",
+    shape:"紅磚及花崗石立面以中央鐘樓和四座角塔為軸。陸佑堂沿中軸伸展，四個內院由拱廊和外翼樓圍合。",
+    credit:"Alfred Bryer（Leigh & Orange） · 香港大學 · 般咸道",
+    sources:[["法定古蹟沿革及庭院實景","https://www.amo.gov.hk/tc/heritage-trails/hku-heritage-sights-and-sites/hku-heritage/index.html"],
+      ["1910 年北立面和一樓原圖","https://www.alumni.hku.hk/gwhk/ch2.pdf#page=9"],
+      ["四院現況平面和陸佑堂","https://www.civil.hku.hk/cpd/laram/Innotech_Forum_Venue_New.pdf#page=1"],
+      ["正門花崗石梯實景","https://www.cedars.hku.hk/registration-and-induction/files/Registration_Route.pdf#page=2"],
+      ["陸佑堂室內實景","https://caes.hku.hk/conference2026/files/2026/05/LYH-1024x768.jpeg"],
+      ["港大文物與校園實景","https://www.giving.hku.hk/named-building/main-building"],
+      ["地圖輪廓及四個內院","https://www.openstreetmap.org/relation/2424275"]],
+    azimuth:-2.82, focusZoom:17.32, pinBearing:-15
   }
 ];

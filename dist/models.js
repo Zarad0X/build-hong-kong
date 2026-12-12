@@ -5,10 +5,10 @@
     bc:window.buildBroadwayCinematheque,ifc:window.buildTwoIFC,victoria:window.buildVictoriaTennis,
     tko:window.buildTkoSouthBridge,k11:window.buildK11Musea,mandarin:window.buildMandarinOriental,
     kaitak:window.buildKaiTakStadium,coliseum:window.buildHongKongColiseum,space:window.buildHongKongSpaceMuseum,
-    cultural:window.buildHongKongCulturalCentre
+    cultural:window.buildHongKongCulturalCentre,xiqu:window.buildXiquCentre
   };
-  window.buildHongKongLandmark = id => {
-    const result = builders[id]();
+  window.buildHongKongLandmark = (id, detail) => {
+    const result = builders[id](detail);
     result.name=id;
     return result;
   };

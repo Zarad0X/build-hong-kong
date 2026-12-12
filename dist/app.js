@@ -29,7 +29,8 @@
     kaitak:[["orbit","閉合屋頂"],["harbour","南看台玻璃幕牆"],["entrance","北面 F 閘"],["facade","珠光鋁板"],["garden","種植與台階"],["roofdetail","屋面與光伏"],["roof","開頂結構"]],
     coliseum:[["piazza","紅館廣場"],["entrance","綠閘大堂"],["bluegate","藍閘階梯"],["station","紅磡站一側"],["roof","屋頂與四面"]],
     space:[["salisbury","梳士巴利道立面"],["entrance","紅磚台階與入口"],["shell","蛋形穹頂"],["roof","西翼屋面"],["night","夜間掠光"]],
-    cultural:[["harbour","海濱立面"],["roof","雙翼屋頂"],["colonnade","斜柱廊"],["entrance","梳士巴利道入口"],["piazza","海濱廣場"],["night","夜間掠光"]]
+    cultural:[["harbour","海濱立面"],["roof","雙翼屋頂"],["colonnade","斜柱廊"],["entrance","梳士巴利道入口"],["piazza","海濱廣場"],["night","夜間掠光"]],
+    xiqu:[["canton","廣東道立面"],["gateway","月洞門"],["atrium","中庭與燈環"],["gallery","回廊與座席"],["roof","薄殼屋頂"],["fins","鋁片幕牆"],["night","夜間燈光"]]
   };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
@@ -173,10 +174,11 @@
       "kai_tak_pedestrian_edges","kai_tak_forecourt_fittings",
       "coliseum_piazza_and_podium","coliseum_piazza_fittings","coliseum_station_approach",
       "space_museum_site_plaza","space_museum_studio_streets","space_museum_shell_lighting",
-      "cultural_centre_piazza","cultural_centre_studio_waterfront","cultural_centre_architectural_lighting"]);
+      "cultural_centre_piazza","cultural_centre_studio_waterfront","cultural_centre_architectural_lighting",
+      "xiqu_canton_road_plaza","xiqu_marine_grade_fins","xiqu_inspection_detail","xiqu_atrium_fill","xiqu_night_lighting"]);
     lighting(scene);
     for(const place of landmarks){
-      const model=window.buildHongKongLandmark(place.id);
+      const model=window.buildHongKongLandmark(place.id,"map");
       const here=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates,0);
       const ratio=here.meterInMercatorCoordinateUnits()/metre;
       model.position.set((here.x-origin.x)/metre,.7,(here.y-origin.y)/metre);
@@ -439,7 +441,7 @@
       if(model) scene.remove(model);
       if(!models.has(spec.id)) models.set(spec.id,window.buildHongKongLandmark(spec.id));
       model=models.get(spec.id);place=spec;
-      key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria"||spec.id==="coliseum"||spec.id==="cultural";
+      key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria"||spec.id==="coliseum"||spec.id==="cultural"||spec.id==="xiqu";
       renderer.shadowMap.needsUpdate=key.castShadow;
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
@@ -491,7 +493,7 @@
       model.userData.setPreviewView?.(view);
       studioLights.forEach((light,i)=>{light.intensity=daylightIntensities[i]*(documentedView?.lightScale?.[i]??1);});
       const mediaPreview=place.id==="mplus"&&view==="media";
-      stage.classList.toggle("media-preview",mediaPreview||(view==="night"&&(place.id==="space"||place.id==="cultural")));
+      stage.classList.toggle("media-preview",mediaPreview||(view==="night"&&(place.id==="space"||place.id==="cultural"||place.id==="xiqu")));
       modelUsage.textContent=mediaPreview?"燈光示意 · 拖曳旋轉 · 滾動縮放":"拖曳旋轉 · 滾動縮放";
       renderer.toneMappingExposure=documentedView?.exposure??1.15;
       if(documentedView){

@@ -173,5 +173,18 @@ window.HK_LANDMARKS = [
       ["梳士巴利道入口","https://cdn.nolimits.hk/wp-content/uploads/2019/02/25162708/hkcc-accessible-route-web.pdf"],
       ["主樓輪廓","https://www.openstreetmap.org/way/37664345"]],
     azimuth:-.71, focusZoom:16.99, pinBearing:3
+  },
+  {
+    id:"xiqu", name:"戲曲中心", english:"Xiqu Centre", district:"西九文化區", year:2019,
+    coordinates:[114.167220,22.302170], heading:-4.08, height:58.26, breadth:96, color:"#a8b4b6",
+    shape:"銀色鋁片在四個街角拉開月洞門。抬高的大劇院罩住公共中庭，白色回廊環抱階梯座席與紅色燈環。",
+    credit:"Revery Architecture（Bing Thom） · 呂元祥建築師事務所 · 柯士甸道西 88 號",
+    sources:[["建築師實景及構造圖","https://reveryarchitecture.com/projects/xiqu-centre/"],
+      ["抬升劇院及幕牆","https://rlp.asia/en/project/xiqu-centre/"],
+      ["鋁片工程節點","https://www.usmodernist.org/AJ/A-2019-05.pdf#page=68"],
+      ["中庭座席及行人動線","https://webmedia.westkowloon.hk/documents/xc_atrium_floorplan_202408.pdf"],
+      ["建築師平面與剖面","https://www.archdaily.com/912940/xiqu-centre-revery-architecture"],
+      ["主樓輪廓","https://www.openstreetmap.org/way/545997140"]],
+    azimuth:.92, focusZoom:17.30, pinBearing:-12
   }
 ];

@@ -22,7 +22,8 @@
     donki:[["arch","百德新街拱門"],["entrance","左側入口"],["corner","記利佐治街角"],["orbit","整幢"]],
     bc:[["plaza","廣場立面"],["entrance","戲院入口"],["foyer","售票大堂"],["orbit","整幢"]],
     ifc:[["harbour","維港側整幢"],["crown","鏤空塔冠"],["entrance","金融街入口"]],
-    victoria:[["overview","網球區"],["court","主場細節"],["exterior","看台外側"]]
+    victoria:[["overview","網球區"],["court","主場細節"],["exterior","看台外側"]],
+    tko:[["waterfront","海濱全段"],["bridge","鋼拱與橋面"],["west","西岸長廊"]]
   };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
@@ -34,7 +35,7 @@
   const vector=(x,y,z)=>new T.Vector3(x,y,z);
   const baseBearing=-10;
   const basePitch=46;
-  const bounds=[[114.1559,22.2769],[114.1923,22.3120]];
+  const harbourBounds=[[114.1559,22.2769],[114.1923,22.3120]];
   const placeControls=new Map();
   let current=null;
   let is3D=true;
@@ -109,15 +110,17 @@
     });
   }
 
-  function overview(animate) {
+  function overview(allLandmarks) {
     showDetails(null);
     if(!ready) return;
+    const bounds=new maplibregl.LngLatBounds(harbourBounds);
+    if(allLandmarks) for(const place of landmarks) bounds.extend(place.coordinates);
     map.fitBounds(bounds,{
       bearing:is3D?baseBearing:0,
       pitch:is3D?basePitch:0,
       padding:smallScreen()?{top:65,bottom:63,left:48,right:49}:{top:85,bottom:62,left:97,right:64},
       maxZoom:14.05,
-      duration:duration(animate?900:0)
+      duration:duration(allLandmarks?900:0)
     });
   }
 
@@ -129,7 +132,8 @@
       ["尖沙咀",[114.1748,22.29655]],
       ["中環",[114.1507,22.2816]],
       ["灣仔",[114.1769,22.2778]],
-      ["銅鑼灣",[114.1876,22.2798]]
+      ["銅鑼灣",[114.1876,22.2798]],
+      ["將軍澳",[114.2577,22.3102]]
     ]){
       const el=element("div",harbour?"region-label harbour":"region-label",label);
       el.setAttribute("aria-hidden","true");
@@ -156,7 +160,7 @@
     // Forecourts and street scenery are visible but are not building targets.
     const landscape=new Set(["promenade","clock_promenade","expo_promenade","entrance_forecourt",
       "square_paving","museum_edges_and_art_park","paterson_and_great_george_streets","studio_only_road_extension",
-      "victoria_park_paths","victoria_small_fixtures"]);
+      "victoria_park_paths","victoria_small_fixtures","tko_scenery","tko_fittings"]);
     lighting(scene);
     for(const place of landmarks){
       const model=window.buildHongKongLandmark(place.id);
@@ -321,7 +325,7 @@
         style:window.HK_MAP_STYLE,
         center:[114.1654,22.2895],
         zoom:13.3,pitch:basePitch,bearing:baseBearing,
-        minZoom:11.6,maxZoom:19,maxPitch:67,antialias:true,
+        minZoom:10.6,maxZoom:19,maxPitch:67,antialias:true,
         maxBounds:[[114.02,22.19],[114.33,22.43]],
         attributionControl:false,
         locale:{

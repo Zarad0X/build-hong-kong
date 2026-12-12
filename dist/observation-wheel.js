@@ -766,12 +766,14 @@ window.buildObservationWheel=function buildObservationWheel(detail) {
       beam(quay,edgeConcrete,start,end,.315,.39,cube);
       handrail(quay,start,end,{material:darkBlue,spacing:1.72,h:1.089});
     }
-    for(const [s,joinX,joinZ,width] of [[-1,-65,-74.43,43.8],[1,58.18,-73.2,33.51]]){
+    for(const [s,shore,land,width] of [
+      [-1,[-65,-74.43],[-59.96,-30.63],43.8],[1,[58.18,-73.2],[65.06,-40.03],33.51]
+    ]){
       const pos=[],uv=[],color=[],ids=[];
       const cols=16,rows=8;
       for(let i=0;i<=cols;i++)for(let j=0;j<=rows;j++){
-        const u=i/cols,t=j/rows,x=joinX+s*width*u;
-        const z=joinZ+(s>0?.014*(x-joinX):14.8*u)+t*lerp(s>0?33.17:31.58,18.0,u);
+        const u=i/cols,t=j/rows,x=lerp(shore[0],land[0],t)+s*(width*u-.62);
+        const z=lerp(shore[1],land[1],t)+u*lerp(s>0?.49:14.8,-12.0,t);
         const a=(1-T.MathUtils.smoothstep(u,.12,1))*(1-T.MathUtils.smoothstep(t,.70,1)*T.MathUtils.smoothstep(u,0,.53));
         pos.push(x,-.038,z);uv.push(x/4.42,z/4.42);color.push(1,1,1,a);
         const k=i*(rows+1)+j;

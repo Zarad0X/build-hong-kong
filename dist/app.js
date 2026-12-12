@@ -24,10 +24,10 @@
     ifc:[["harbour","維港側整幢"],["crown","鏤空塔冠"],["entrance","金融街入口"]],
     victoria:[["overview","網球區"],["court","主場細節"],["exterior","看台外側"]],
     tko:[["waterfront","海濱全段"],["bridge","鋼拱與橋面"],["west","西岸長廊"]],
-    k11:[["salisbury","梳士巴利道入口"],["harbour","海濱退台"],["portal","通往海濱的通道"],["roof","天台花園"],["arthouse","Art House 入口"]],
-    mandarin:[["connaught","干諾道立面"],["arrival","酒店正門"],["chater","遮打道與天橋"],["roof","天台"]],
-    kaitak:[["orbit","閉合屋頂"],["harbour","南看台玻璃幕牆"],["entrance","北面門廊"],["facade","珠光鋁板"],["roof","開頂結構"]],
-    coliseum:[["piazza","紅館廣場"],["entrance","玻璃前廳"],["station","紅磡站一側"],["roof","屋頂與四面"]]
+    k11:[["salisbury","梳士巴利道立面"],["entrance","入口細節"],["harbour","海濱退台"],["portal","海濱通道"],["roof","天台花園"],["arthouse","Art House 入口"]],
+    mandarin:[["connaught","干諾道立面"],["arrival","酒店正門"],["facade","客房窗格"],["chater","遮打道與天橋"],["roof","天台"]],
+    kaitak:[["orbit","閉合屋頂"],["harbour","南看台玻璃幕牆"],["entrance","北面 F 閘"],["facade","珠光鋁板"],["garden","種植與台階"],["roofdetail","屋面與光伏"],["roof","開頂結構"]],
+    coliseum:[["piazza","紅館廣場"],["entrance","綠閘大堂"],["bluegate","藍閘階梯"],["station","紅磡站一側"],["roof","屋頂與四面"]]
   };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{

@@ -21,6 +21,10 @@ window.buildKaiTakStadium=()=>{
   const approach=group("kai_tak_north_entrance_canopy");
   const landscaping=group("kai_tak_pedestrian_edges");
   const landscapingDetail=group("kai_tak_forecourt_fittings",landscaping);
+  const plantingDetails=group("kai_tak_nursery_and_grasses",landscapingDetail);
+  const stairDetails=group("kai_tak_terrace_rail_and_nosings",landscaping);
+  const shellDetails=group("kai_tak_panel_returns",envelope);
+  const roofDetails=group("kai_tak_roof_maintenance",machinery);
   const leafEast=group("kai_tak_east_retractable_roof_leaf");
   const leafWest=group("kai_tak_west_retractable_roof_leaf");
   const roofSeal=group("kai_tak_closed_roof_seal");
@@ -34,10 +38,15 @@ window.buildKaiTakStadium=()=>{
   const material=(color,roughness=.8,metalness=0,rest={})=>
     new T.MeshStandardMaterial({color,roughness,metalness,...rest});
   const m={
-    substrate:material(0x333850,.87,.05),
-    shell:material(0xffffff,.48,.36,{vertexColors:true}),
-    perforation:material(0x272f48,.7,.14),
+    substrate:material(0xffffff,.76,.19,{vertexColors:true}),
+    shell:material(0xffffff,.49,.35,{vertexColors:true}),
+    folds:material(0xffffff,.55,.28,{vertexColors:true}),
+    perforation:material(0x303748,.71,.16),
+    grille:material(0x8392af,.52,.28),
     collar:material(0x53627e,.48,.36),
+    copperMotor:material(0x857c6a,.72,.22),
+    aluminiumPlate:material(0x99a1a8,.58,.20),
+    roofTube:material(0x71818c,.58,.28),
     roofEdge:material(0x93a1af,.46,.35),
     lightStrip:material(0xd9e5eb,.4,.23),
     roofSteel:material(0xaeb9c7,.72,.31),
@@ -58,7 +67,15 @@ window.buildKaiTakStadium=()=>{
     southTie:material(0xa2adb3,.65,.24),
     doorFrame:material(0x3f4a50,.55,.23),
     tallGlass:material(0x38515a,.35,.15,{vertexColors:true,emissive:0x233234,emissiveIntensity:.14}),
-    glazedDoors:material(0x344047,.52,.15),
+    glazedDoors:material(0x6d8c90,.25,.24,{transparent:true,opacity:.28,depthWrite:false,side:T.DoubleSide}),
+    gateFloor:material(0xa4927f,.82),
+    gateWall:material(0xa38564,.83,.08,{emissive:0x53371f,emissiveIntensity:.30}),
+    gateDevice:material(0x68413d,.78,.20),
+    gateDisplay:material(0x395b53,.62,.11,{emissive:0x255146,emissiveIntensity:.58}),
+    gateQueue:material(0x303335,.66,.26),
+    gateKick:material(0x454747,.66,.29),
+    soffitRib:material(0x99999a,.77,.19),
+    canopyDownlight:material(0xb9b5a7,.48,.15,{emissive:0x7a6a45,emissiveIntensity:.15}),
     lobbyGlow:material(0x9b7c56,.57,.1,{emissive:0x5a311a,emissiveIntensity:.31}),
     plinth:material(0x777c7d,.91),
     plinthInsert:material(0x63676a,.88,.12),
@@ -69,13 +86,18 @@ window.buildKaiTakStadium=()=>{
     paving:material(0xc8c8c6,.95,0,{vertexColors:true}),
     paverJoint:material(0x9da2a5,.93),
     curb:material(0xb8bcb9,.9),
+    stairNosing:material(0x646768,.84),
+    stairTactile:material(0xb0a489,.93),
+    planterLip:material(0xaea597,.9),
     lawn:material(0xffffff,.97,0,{vertexColors:true}),
+    pavingApron:material(0xa5a6a0,.95),
     planter:material(0x948879,.93),
     mulch:material(0x5c5444,.98),
-    foliage:material(0x668541,.96),
-    foliageLight:material(0x83964e,.97),
-    foliageDark:material(0x4e6942,.97),
-    bark:material(0x626051,.96),
+    foliage:material(0xffffff,.96,0,{vertexColors:true,side:T.DoubleSide}),
+    grass:material(0xffffff,.98,0,{vertexColors:true,side:T.DoubleSide}),
+    bark:material(0x696250,.96),
+    branchStake:material(0x8d8268,.92),
+    binding:material(0x42423a,.94),
     steelPost:material(0x737c82,.62,.3),
     concourseRail:material(0xb1b9bb,.53,.24),
     pitch:material(0xffffff,.97,0,{vertexColors:true}),
@@ -87,21 +109,86 @@ window.buildKaiTakStadium=()=>{
     tunnel:material(0x343238,.9)
   };
 
-  // A view-angle tint supplements the wide, quiet colour bands on the coated panels.
-  m.shell.onBeforeCompile=shader=>{
-    shader.fragmentShader=shader.fragmentShader.replace("#include <color_fragment>",`#include <color_fragment>
-      float ktAngle=abs(dot(normalize(vNormal),normalize(vViewPosition)));
-      float ktFlop=smoothstep(0.11,0.88,ktAngle);
-      diffuseColor.rgb*=mix(vec3(1.19,0.89,1.02),vec3(0.91,1.06,1.13),ktFlop);
+  // Fine local grains are filtered in screen space. Far views keep the broad
+  // colour and reflectance, while the joints and fine finish resolve up close.
+  function finish(mat,id,colour,roughness=""){
+    mat.onBeforeCompile=shader=>{
+      shader.vertexShader=shader.vertexShader
+        .replace("#include <common>",`#include <common>
+          varying vec3 vKtLocal;
+        `)
+        .replace("#include <begin_vertex>",`#include <begin_vertex>
+          vKtLocal=transformed;
+          #ifdef USE_INSTANCING
+            vKtLocal=(instanceMatrix*vec4(transformed,1.0)).xyz;
+          #endif
+        `);
+      shader.fragmentShader=shader.fragmentShader
+        .replace("#include <common>",`#include <common>
+          varying vec3 vKtLocal;
+          float ktSample(vec3 cell) {
+            return fract(sin(dot(mod(cell,217.0),vec3(19.19,51.71,37.29)))*14327.539);
+          }
+          float ktGrain(vec3 p,float scale) {
+            vec3 f=p*scale;
+            vec3 i=floor(f), a=fract(f);
+            vec3 u=a*a*(3.0-2.0*a);
+            vec3 footprint=fwidth(f);
+            float attenuation=1.0-smoothstep(0.32,1.35,max(max(footprint.x,footprint.y),footprint.z));
+            if(attenuation<0.003) return 0.0;
+            float g=mix(
+              mix(mix(ktSample(i),ktSample(i+vec3(1,0,0)),u.x),mix(ktSample(i+vec3(0,0,1)),ktSample(i+vec3(1,0,1)),u.x),u.z),
+              mix(mix(ktSample(i+vec3(0,1,0)),ktSample(i+vec3(1,1,0)),u.x),mix(ktSample(i+vec3(0,1,1)),ktSample(i+vec3(1,1,1)),u.x),u.z),u.y);
+            return (g-0.5)*attenuation;
+          }
+        `)
+        .replace("#include <color_fragment>",`#include <color_fragment>
+${colour}`);
+      if(roughness) shader.fragmentShader=shader.fragmentShader.replace("#include <roughnessmap_fragment>",
+        `#include <roughnessmap_fragment>
+${roughness}`);
+    };
+    mat.customProgramCacheKey=()=>id;
+  }
+  finish(m.shell,"kai_tak_pearlescent_panel",`
+    float ktFace=abs(dot(normalize(vNormal),normalize(vViewPosition)));
+    float ktGrazing=1.0-smoothstep(0.095,0.89,ktFace);
+    float ktSilk=ktGrain(vKtLocal*vec3(1.0,0.66,1.0),9.0);
+    float ktFlake=ktGrain(vKtLocal,26.0);
+    float ktBloom=smoothstep(-0.23,0.35,ktGrain(vKtLocal,0.15));
+    vec3 ktFlop=mix(vec3(0.91,1.04,1.10),vec3(1.27,0.90,1.065),ktGrazing);
+    diffuseColor.rgb*=ktFlop*(0.992+0.033*ktSilk+0.059*ktFlake+0.024*ktBloom);
+    `,`roughnessFactor=clamp(roughnessFactor+ktSilk*0.042+ktFlake*0.025,0.31,0.70);`);
+  finish(m.paving,"kai_tak_stone_aggregate",`
+    float ktChip=ktGrain(vKtLocal,42.0), ktFine=ktGrain(vKtLocal,11.5);
+    float ktCloud=ktGrain(vKtLocal,1.7);
+    diffuseColor.rgb*=1.0+ktChip*0.29+ktFine*0.15+ktCloud*0.11;
+    `,`roughnessFactor=clamp(roughnessFactor+ktFine*0.09,0.78,1.0);`);
+  finish(m.lawn,"kai_tak_lawn_edge",`
+    const float ktScale=2.5;
+    float ktTurf=ktGrain(vKtLocal,ktScale);
+    diffuseColor.rgb*=0.94+ktTurf*0.30+ktGrain(vKtLocal,16.5)*0.23;
+  `);
+  for(const sheet of [m.roofSteel,m.roofLeaf,m.leafCrown]){
+    finish(sheet,"kai_tak_roof_standing_seam",`
+      vec3 ktP=vKtLocal;
+      float ktSheet=ktGrain(ktP*vec3(2.3,1.0,0.12),4.1);
+      diffuseColor.rgb*=1.0+ktSheet*0.075+ktGrain(ktP,0.27)*0.07;
+      `,`roughnessFactor=clamp(roughnessFactor+ktSheet*0.11,0.48,0.93);`);
+  }
+  for(const pane of [m.panelGlass,m.southPane,m.tallGlass,m.glazedDoors]){
+    finish(pane,"kai_tak_glazing_reflection",`
+      float ktMirror=pow(1.0-abs(dot(normalize(vNormal),normalize(vViewPosition))),2.2);
+      float ktCloud=ktGrain(vKtLocal*vec3(0.22,1.21,0.22),0.39);
+      diffuseColor.rgb = diffuseColor.rgb*(0.93+0.22*ktCloud+ktMirror*0.20)
+        +vec3(0.032,0.053,0.066)*ktMirror;
     `);
-  };
-  m.shell.customProgramCacheKey=()=>"kai_tak_iridescent_coating";
+  }
 
   const faces=new Map();
   const batches=new Map();
   const unitCube=new T.BoxGeometry(1,1,1);
   const unitRound=new T.CylinderGeometry(1,1,1,10);
-  const ending=new T.IcosahedronGeometry(1,1);
   const q=new T.Quaternion();
   const yAxis=v(0,1,0);
   const buffer=(target,mat)=>{
@@ -273,26 +360,38 @@ window.buildKaiTakStadium=()=>{
           }
           continue;
         }
-        const seams=coords.map(([theta,height])=>shellPoint(theta,height,-.13));
-        tri(envelope,m.substrate,...seams);
-        const detail=coords.map(([theta,height])=>shellPoint(theta,height,.025).lerp(shellPoint(a,t,.025),.053));
-        const shade=coatedPanel(a,t,rand);
+        const seams=coords.map(([theta,height])=>shellPoint(theta,height,-.073));
+        const shade=coatedPanel(a,t,rand).multiplyScalar(.985+rand*.028);
+        tri(envelope,m.substrate,...seams,shade.clone().multiplyScalar(.47+.12*rand));
+        const inset=.020+.010*rand;
+        const offset=.022+.031*(rand-.5);
+        const center=shellPoint(a,t,offset);
+        const detail=coords.map(([theta,height],corner)=>
+          shellPoint(theta,height,offset+.032*(hash(i+j,corner+k)-.5)).lerp(center,inset));
         panelCount++;
         const perforated=j<23&&aperture.power<2.8&&rand<.48;
         if(perforated){
-          const notch=detail.map(point=>point.clone().lerp(shellPoint(a,t,.04),.21));
+          const notch=detail.map(point=>point.clone().lerp(center,.145));
           for(let l=0;l<3;l++){
-            const next=(l+1)%3;
+            const next=(l+1)%3,far=(l+2)%3;
             quad(envelope,m.shell,detail[l],detail[next],notch[next],notch[l],shade);
-            const side=notch[l].clone().lerp(notch[next],.5);
-            rod(envelope,m.collar,side,notch[(l+2)%3],.042,.061);
+            for(const span of [1/3,2/3]){
+              const from=notch[l].clone().lerp(notch[next],span);
+              const to=notch[l].clone().lerp(notch[far],span);
+              rod(shellDetails,m.grille,from,to,.039,.043);
+            }
           }
-          tri(envelope,m.perforation,...notch.map(p=>p.clone().lerp(shellPoint(a,t,-.34),.05)));
+          tri(envelope,m.perforation,...notch.map(point=>point.clone().lerp(shellPoint(a,t,-.27),.08)));
         } else if(j<15&&aperture.power<3.4&&rand>.82){
-          const apex=shellPoint(a,t,.19+.34*rand);
+          const apex=shellPoint(a,t,.15+.17*rand);
           for(let l=0;l<3;l++) tri(envelope,m.shell,detail[l],detail[(l+1)%3],apex,shade);
         } else {
           tri(envelope,m.shell,...detail,shade);
+          if(j<14&&rand<.13){
+            const [p,n]=detail;
+            const fold=p.clone().lerp(seams[0],.44),returnEnd=n.clone().lerp(seams[1],.44);
+            quad(shellDetails,m.folds,p,fold,returnEnd,n,shade.clone().multiplyScalar(.79+.13*rand));
+          }
         }
         if(aperture.power<1.25) rimTriangles.push([a,t]);
       }
@@ -473,6 +572,57 @@ window.buildKaiTakStadium=()=>{
       rod(machinery,m.solarRack,v(x0,y+.28,z1),v(x1,y+.28,z1),.07,.07);
       rod(machinery,m.solarRack,v(x0,y-.24,z0),v(x0,y+.28,z1),.072,.072);
       rod(machinery,m.solarRack,v(x0,y,z),v(x1,y,z),.033,.033);
+    }
+  }
+
+  // Roof maintenance fittings are visible in the roof study. In photographs the
+  // outer trench hides louvers, and the south solar banks are raised on rails.
+  for(const side of [-1,1]){
+    for(const end of [-1,1]){
+      const z=end*70.66,x=side*81.3,y=fixedY(x,z);
+      box(roofDetails,m.bearing,x,y+.31,z,3.58,.63,3.45);
+      box(roofDetails,m.roofTube,x-side*1.72,y+.48,z,1.26,.54,1.74);
+      box(roofDetails,m.copperMotor,x-side*2.28,y+.68,z,.88,.53,.73);
+      box(roofDetails,m.aluminiumPlate,x-side*.23,y+.68,z,3.12,.14,2.94);
+      const shaftA=v(x-side*1.32,y+.75,z),shaftB=v(x+side*.61,y+.75,z);
+      rod(roofDetails,m.concourseRail,shaftA,shaftB,.11,.11,true);
+      rod(roofDetails,m.roofTube,shaftA.clone().lerp(shaftB,.53),
+        shaftA.clone().lerp(shaftB,.65),.61,.61,true);
+      for(const shift of [-1.18,1.18]){
+        box(roofDetails,m.roofTube,x,y+.814,z+shift,2.7,.104,.13);
+        for(const t of [-1.36,.78]){
+          instance(roofDetails,m.aluminiumPlate,unitRound,
+            v(x+side*t,y+.918,z+shift),v(.063,.10,.063));
+        }
+      }
+    }
+    const a0=side===1?-.66:2.67;
+    for(let i=0;i<80;i++){
+      const a=a0+i*.0154;
+      const p=roofRing(a,.956),n=roofRing(a+.007,.956);
+      rod(roofDetails,m.roofTube,p.clone().add(v(0,.18,0)),n.clone().add(v(0,.18,0)),.045,.098);
+      if(i%4===0){
+        const foot=roofRing(a,.927),top=foot.clone().add(v(0,.91,0));
+        rod(roofDetails,m.roofTube,foot,top,.026,.026,true);
+        const adjoining=roofRing(a+.0616,.927).add(v(0,.91,0));
+        rod(roofDetails,m.concourseRail,top,adjoining,.029,.037,true);
+      }
+    }
+  }
+  for(let row=0;row<10;row++){
+    const z=78.8+row*4.20;
+    for(const side of [-1,1]){
+      const x=side*18.2;
+      for(let col=0;col<10;col++){
+        const sx=x+side*col*4.5;
+        if(Math.hypot(sx,z)>radius(Math.atan2(z,sx))*taper(1)-7.5) continue;
+        const y=fixedY(sx,z);
+        for(const dz of [-1.58,1.58]){
+          rod(roofDetails,m.solarRack,v(sx,y+.06,z+dz),v(sx,y+(dz>0?.71:.32),z+dz),.065,.095);
+          rod(roofDetails,m.solarRack,v(sx-1.91,y+.08,z+dz),v(sx+1.91,y+.08,z+dz),.087,.11);
+        }
+        rod(roofDetails,m.trench,v(sx,y+.20,z-1.47),v(sx,y+.31,z+1.47),.057,.077);
+      }
     }
   }
 
@@ -714,7 +864,7 @@ window.buildKaiTakStadium=()=>{
       rod(approach,m.canopyTrim,p.clone().add(v(0,.654,0)),e.clone().add(v(0,.654,0)),.032,.055);
     }
   }
-  const northPaving=[c(0xd0d0ca),c(0xb1b2ad),c(0x999f9e),c(0xb8bcb9),c(0x9ba3a4)];
+  const northPaving=[c(0xb6b2ac),c(0x969591),c(0x848583),c(0xa3a19b),c(0x90918d)];
   for(let i=-45;i<36;i++) for(let j=0;j<44;j++){
     const t=i*1.82,z=-241+j*2.82+(i%2)*1.41;
     const x=(t+.235*(z+179));
@@ -728,46 +878,149 @@ window.buildKaiTakStadium=()=>{
   slab(approach,m.silver,atriumInlay,northFloor+.018,northFloor+.115);
   slab(approach,m.podium,circle(-10.5,-182.5,5.55,5.55,52),northFloor+.116,northFloor+.155);
   const northGate=group("kai_tak_gate_f",approach);
+  const gateDetails=group("kai_tak_gate_f_fittings",northGate);
   const gateOrigin=v(-19,10.83,-128.37);
-  const signCanvas=document.createElement("canvas");
-  signCanvas.width=1024; signCanvas.height=128;
-  const ctx=signCanvas.getContext("2d");
-  ctx.fillStyle="#25292e";ctx.fillRect(0,0,1024,128);
-  ctx.fillStyle="#f4f4ee";
-  ctx.font="64px Arial";ctx.fillText("F",40,85);
-  ctx.font="31px sans-serif";ctx.fillText("閘",102,58);
-  ctx.font="22px Arial";ctx.fillText("GATE",101,91);
-  ctx.textAlign="center";
-  ctx.font="32px sans-serif";ctx.fillText("啟德主場館",568,55);
-  ctx.font="25px Arial";ctx.fillText("KAI TAK STADIUM",568,94);
-  const gateTexture=new T.CanvasTexture(signCanvas);
-  gateTexture.colorSpace=T.SRGBColorSpace;
-  gateTexture.anisotropy=4;
-  const gateSign=new T.Mesh(new T.PlaneGeometry(36.7,2.34),
-    new T.MeshStandardMaterial({map:gateTexture,roughness:.91}));
-  gateSign.position.copy(gateOrigin).add(v(0,0,-.06));
-  gateSign.rotation.y=Math.PI;
-  northGate.add(gateSign);
+  function graphic(width,height,draw){
+    const canvas=document.createElement("canvas");
+    canvas.width=width;canvas.height=height;
+    draw(canvas.getContext("2d"),width,height);
+    const texture=new T.CanvasTexture(canvas);
+    texture.colorSpace=T.SRGBColorSpace;
+    texture.anisotropy=4;
+    return texture;
+  }
+  function mountSign(target,texture,point,width,height,yaw=Math.PI){
+    const plaque=new T.Mesh(new T.PlaneGeometry(width,height),
+      material(0xffffff,.78,.04,{map:texture,emissive:0x222324,emissiveIntensity:.30}));
+    plaque.position.copy(point);
+    plaque.rotation.y=yaw;
+    target.add(plaque);
+  }
+  const text=(ctx,value,x,y,size,weight=500,align="left")=>{
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.scale(ctx.canvas.width===2048?.59:.78,1);
+    ctx.fillStyle="#efede6";ctx.textAlign=align;
+    ctx.font=`${weight} ${size}px "Arial", "PingFang HK", sans-serif`;
+    ctx.fillText(value,0,0);
+    ctx.restore();
+  };
+  const gateTexture=graphic(2048,256,(ctx,w,h)=>{
+    const coat=ctx.createLinearGradient(0,0,0,h);
+    coat.addColorStop(0,"#424146");coat.addColorStop(1,"#313236");
+    ctx.fillStyle=coat;ctx.fillRect(0,0,w,h);
+    for(const x of [172,1831]){
+      text(ctx,"F",x,195,127,600);
+      text(ctx,"閘",x+96,126,55,500);
+      text(ctx,"GATE",x+96,191,38,500);
+    }
+    text(ctx,"啟德主場館",1136,120,73,600,"center");
+    text(ctx,"KAI TAK STADIUM",1136,191,52,600,"center");
+    // The red bilingual signs flank the venue name in the photographed gate.
+    for(const x of [452,1710]){
+      ctx.fillStyle="#a72b25";ctx.fillRect(x-57,22,114,212);
+      ctx.fillStyle="#df3725";ctx.fillRect(x-52,28,104,201);
+      ctx.fillStyle="#f4e6cc";
+      for(const points of [
+        [[x-37.4,93],[x-18.4,64],[x-18.4,122]],
+        [[x-18.4,64],[x,93],[x+18.4,64]],
+        [[x-18.4,122],[x,93],[x+18.4,122]],
+        [[x+18.4,64],[x+37.4,93],[x+18.4,122]]
+      ]){
+        ctx.beginPath();ctx.moveTo(...points[0]);
+        points.slice(1).forEach(p=>ctx.lineTo(...p));ctx.fill();
+      }
+      text(ctx,"滙豐",x,157,24,650,"center");
+      text(ctx,"HSBC",x,192,28,650,"center");
+    }
+    ctx.fillStyle="#565356";
+    for(const seam of [90,432,534,835,1425,1616,1788,2024]) ctx.fillRect(seam,0,1.8,h);
+  });
+  mountSign(northGate,gateTexture,gateOrigin.clone().add(v(0,0,-.07)),36.7,2.34);
   box(northGate,m.underside,gateOrigin.x,gateOrigin.y,gateOrigin.z+.06,36.8,2.38,.23);
+  const levelSign=graphic(384,160,(ctx,w,h)=>{
+    ctx.fillStyle="#29292c";ctx.fillRect(0,0,w,h);
+    text(ctx,"啟德展館",14,59,35,600);
+    text(ctx,"KAI TAK GALLERY",15,110,22,550);
+    text(ctx,"2/F",309,111,30,600);
+  });
+  mountSign(gateDetails,levelSign,v(-41.4,9.64,-130.22),4.0,1.05);
+  box(gateDetails,m.underside,-41.4,9.64,-130.14,4.08,1.11,.11);
+  box(northGate,m.gateFloor,-19,6.94,-123.65,36.7,.14,8.9);
+  box(northGate,m.gateWall,-19,8.55,-123.8,36.7,3.57,.28);
+  box(northGate,m.gateWall,-19,10.0,-123.85,36.7,.32,8.45);
+  const threshold=gateOrigin.z-.26;
+  box(northGate,m.gateKick,-19,6.97,threshold,36.7,.082,.72);
   for(let i=0;i<16;i++){
     const x=gateOrigin.x-17.20+i*2.28;
-    box(northGate,m.glazedDoors,x,8.28,gateOrigin.z+.04,2.13,2.71,.18);
-    box(northGate,m.lobbyGlow,x,9.49,gateOrigin.z-.08,1.90,.15,.13);
-    const glassZ=gateOrigin.z+.12;
-    const transom=c(0x9caeb6).multiplyScalar(.71+.27*hash(i,95));
-    quad(northGate,m.tallGlass,v(x-1.04,12.05,glassZ),v(x-1.04,14.25,glassZ),
-      v(x+1.04,14.25,glassZ),v(x+1.04,12.05,glassZ),transom);
-    for(const offset of [-.99,0,.99]){
-      box(northGate,m.silver,x+offset,8.29,gateOrigin.z-.15,.063,2.68,.052);
-      if(offset!==0) box(northGate,m.doorFrame,x+offset,13.05,glassZ-.07,.102,2.28,.11);
+    const front=gateOrigin.z-.045,glassZ=gateOrigin.z+.12;
+    const transom=c(0xa7b8bd).multiplyScalar(.77+.21*hash(i,95));
+    quad(northGate,m.tallGlass,v(x-1.04,12.04,glassZ),v(x-1.04,14.25,glassZ),
+      v(x+1.04,14.25,glassZ),v(x+1.04,12.04,glassZ),transom);
+    for(const offset of [-.55,.55]){
+      const center=x+offset;
+      quad(northGate,m.glazedDoors,v(center-.49,7.12,front),v(center-.49,9.42,front),
+        v(center+.49,9.42,front),v(center+.49,7.12,front));
+      box(northGate,m.gateKick,center,7.08,front,1.02,.25,.108);
+      box(gateDetails,m.silver,center,6.855,front-.12,.98,.029,.22);
+      const handleX=center-Math.sign(offset)*.32;
+      rod(gateDetails,m.silver,v(handleX,7.98,front-.118),v(handleX,8.47,front-.118),.021,.021,true);
+      for(const y of [8.01,8.44])
+        rod(gateDetails,m.silver,v(handleX,y,front-.017),v(handleX,y,front-.118),.023,.023,true);
+      for(const top of [7.29,9.11])
+        box(gateDetails,m.doorFrame,center+Math.sign(offset)*.47,top,front-.021,.086,.104,.12);
+      box(gateDetails,m.lobbyGlow,center,8.52,front-.003,.91,.04,.042);
     }
-    box(northGate,m.silver,x+.096,8.16,gateOrigin.z-.174,.052,.44,.075);
-    box(northGate,m.steelPost,x-.74,7.30,gateOrigin.z-2.09,.27,.84,.28);
+    for(const offset of [-1.08,0,1.08]){
+      box(northGate,m.doorFrame,x+offset,8.29,front,.077,2.72,.097);
+      if(offset!==0) box(northGate,m.silver,x+offset,13.05,glassZ-.07,.083,2.28,.11);
+    }
+    box(northGate,m.doorFrame,x,9.55,front,2.18,.085,.091);
+    box(northGate,m.gateKick,x,8.32,front-.012,2.11,.046,.078);
+    box(gateDetails,m.gateDevice,x+.25,7.41,front+2.25,.34,.87,.49);
+    box(gateDetails,m.gateDisplay,x+.25,7.88,front+2.25,.284,.06,.38);
+    box(gateDetails,m.silver,x+.25,7.47,front+2.32,.74,.051,.055);
+    box(gateDetails,m.lobbyGlow,x,9.795,front+3.8,1.79,.058,.116);
+    box(gateDetails,m.lobbyGlow,x-1.00,8.51,front+4.36,.072,2.73,.063);
+    if(i%4===0) box(gateDetails,m.gateDevice,x,8.01,front+4.36,1.62,1.73,.085);
+    if(i%2===0){
+      const post=v(x-.86,northFloor,front-2.15);
+      instance(gateDetails,m.gateQueue,unitRound,post.clone().add(v(0,.037,0)),v(.23,.075,.23));
+      rod(gateDetails,m.gateQueue,post,post.clone().add(v(0,1.01,0)),.039,.039,true);
+      if(i<14) rod(gateDetails,m.gateQueue,post.clone().add(v(0,.936,0)),post.clone().add(v(4.56,.936,0)),.037,.071);
+    }
+  }
+
+  // Two short curved glazed returns, reflecting the entrance soffit and apron.
+  for(let i=0;i<20;i++){
+    const a=mix(Math.PI*.90,Math.PI*1.75,i/20),b=mix(Math.PI*.90,Math.PI*1.75,(i+1)/20);
+    const pos=(angle,y)=>v(4.0+Math.cos(angle)*3.4,y,-127.0+Math.sin(angle)*3.4);
+    quad(northGate,m.tallGlass,pos(a,6.95),pos(a,11.76),pos(b,11.76),pos(b,6.95),
+      c(0x829e97).multiplyScalar(.74+hash(i,43)*.26));
+    rod(northGate,m.doorFrame,pos(a,6.95),pos(a,11.9),.097,.091);
+    for(const y of [7.06,9.62,11.83]) rod(northGate,m.doorFrame,pos(a,y),pos(b,y),.095,.104);
+  }
+
+  // Recessed white soffit cassettes, access hatches and round uplight housings.
+  for(let x=-52;x<=33;x+=5.7){
+    for(const z of [-134,-139,-149]){
+      if(z<-141&&x>-30&&x<15) continue;
+      const y=northY(x,z);
+      instance(gateDetails,m.soffitRib,unitRound,v(x,y-.07,z),v(.125,.104,.125));
+      instance(gateDetails,m.canopyDownlight,unitRound,v(x,y-.126,z),v(.083,.027,.083));
+      rod(gateDetails,m.soffitRib,v(x-2.85,northY(x-2.85,z)-.031,z),
+        v(x+2.85,northY(x+2.85,z)-.031,z),.027,.039);
+    }
+  }
+  for(const x of [-35,4,27]){
+    const z=-136.5,y=northY(x,z)-.065;
+    box(gateDetails,m.ceiling,x,y,z,1.21,.045,.46);
+    for(let i=0;i<5;i++) box(gateDetails,m.soffitRib,x-.40+i*.20,y-.022,z,.046,.021,.34);
   }
 
   // Textured bands of stone paving, planters, stair treads and clipped side paths.
-  const promenadeSamples=180,pathRows=6;
-  const walkwayPaving=[c(0xc8c8c5),c(0xafb4b5),c(0xbcb6ad),c(0xd5d0c3),c(0xc1c3c2)];
+  const promenadeSamples=300,pathRows=11;
+  const walkwayPaving=[c(0xbdbab4),c(0xaaaca9),c(0xb2ada2),c(0xc6c0b4),c(0xb9b8b2)];
   function edgePoint(a,r){
     const south=Math.pow(Math.max(0,Math.sin(a)),14);
     const west=Math.pow(Math.max(0,-Math.cos(a)),5);
@@ -780,71 +1033,224 @@ window.buildKaiTakStadium=()=>{
     for(let j=0;j<pathRows;j++){
       const u=j/pathRows,w=(j+1)/pathRows;
       const tint=walkwayPaving[Math.floor(hash(i,j+17)*walkwayPaving.length)];
-      quad(landscaping,m.paving,edgePoint(a+.00063,u+.003),edgePoint(b-.00063,u+.003),
-        edgePoint(b-.00063,w-.003),edgePoint(a+.00063,w-.003),tint);
+      quad(landscaping,m.paving,edgePoint(a+.00012,u+.00064),edgePoint(b-.00012,u+.00064),
+        edgePoint(b-.00012,w-.00064),edgePoint(a+.00012,w-.00064),tint);
     }
     const outerA=edgePoint(a,1),outerB=edgePoint(b,1);
+    const subbase=v(0,-.023,0);
+    quad(landscaping,m.curb,edgePoint(a,0).add(subbase),edgePoint(b,0).add(subbase),
+      outerB.clone().add(subbase),outerA.clone().add(subbase));
     quad(landscaping,m.podium,outerA,outerB,outerB.clone().add(v(0,-.37,0)),outerA.clone().add(v(0,-.37,0)));
     rod(landscaping,m.curb,outerA,outerB,.21,.23);
-    if(i%13===0){
+    if(i%23===0){
       const base=edgePoint(a,.90);
       rod(landscapingDetail,m.steelPost,base,base.clone().add(v(0,7.9,0)),.12,.12,true);
       box(landscapingDetail,m.steelPost,base.x+.15,base.y+7.73,base.z,.56,.15,.97);
     }
   }
+  function terraceStep(i){
+    return {z:143.6+i*2.18,width:49-i*.72,y:.97-i*.084};
+  }
   for(let i=0;i<10;i++){
-    const z=143.6+i*2.18;
-    const width=49-i*.72;
-    const y=.97-i*.084;
-    const tint=walkwayPaving[i%2];
+    const {z,width,y}=terraceStep(i);
+    const tint=walkwayPaving[i%2].clone().multiplyScalar(.88+.11*hash(i,42));
     quad(landscaping,m.paving,v(-width,y,z),v(-width,y,z+2.17),
       v(width,y,z+2.17),v(width,y,z),tint);
     box(landscaping,m.curb,0,y-.092,z+2.06,width*2,.18,.20);
+    for(const offset of [.052,.103,.154]){
+      flat(stairDetails,m.stairNosing,-width+.08,width-.08,z+2.17-offset,z+2.19-offset,y+.005);
+    }
     for(let j=-10;j<=10;j++){
       const x=j*4.5;
-      if(Math.abs(x)<width-.5) box(landscaping,m.paverJoint,x,y+.012,z+1.04,.043,.025,1.98);
-    }
-  }
-  for(const sign of [-1,1]) for(let j=0;j<6;j++){
-    const x=sign*(125+j*.59),y=.92-j*.13;
-    box(landscaping,m.curb,x,y,-43,1.45,.18,60);
-  }
-  function tree(x,y,z,seed){
-    const h=3.6+2.65*hash(seed,2);
-    const rootP=v(x,y,z),top=v(x+.28,y+h,z-.10);
-    rod(landscapingDetail,m.bark,rootP,top,.12,.12,true);
-    for(let k=0;k<6;k++){
-      const a=(k/6+hash(seed,k)*.19)*TAU;
-      const pull=.68+.88*hash(seed,k+20);
-      const leaf=top.clone().add(v(Math.cos(a)*pull,(hash(seed,k+28)-.46)*2.3,Math.sin(a)*pull));
-      rod(landscapingDetail,m.bark,rootP.clone().lerp(top,.56),leaf,.054,.054,true);
-      instance(landscapingDetail,[m.foliage,m.foliageLight,m.foliageDark][k%3],ending,
-        leaf.clone().add(v(0,.5,0)),v(.85+pull*.57,1.1+hash(seed,k)*.73,.88+pull*.49),q.setFromAxisAngle(yAxis,a));
+      if(Math.abs(x)<width-.5) box(landscaping,m.paverJoint,x,y+.009,z+1.04,.037,.013,1.98);
     }
   }
   for(const sign of [-1,1]){
-    const green=sign<0?c(0x788453):c(0x7d8757);
-    const a=v(sign*44,.13,151),b=v(sign*51,.13,179),d=v(sign*86,.13,158),e=v(sign*102,.13,131);
+    for(let i=0;i<10;i++){
+      const {z,width,y}=terraceStep(i);
+      const x=sign*(width-.58);
+      const end=terraceStep(i+1);
+      const base=v(x,y,z+.33),top=base.clone().add(v(0,.92,0));
+      rod(stairDetails,m.steelPost,base,top,.027,.027,true);
+      rod(stairDetails,m.concourseRail,top,v(sign*(end.width-.58),end.y+.92,end.z+.33),.044,.044,true);
+    }
+    for(let j=0;j<6;j++){
+      const x=sign*(124+j*.61),y=.92-j*.13;
+      box(landscaping,m.curb,x,y,-43,.72,.165,60);
+      box(stairDetails,m.stairNosing,x+sign*.21,y+.09,-43,.043,.016,59.78);
+      for(const z of [-70,-47,-25,-15]){
+        const foot=v(x,y+.08,z),top=foot.clone().add(v(0,1.04,0));
+        if(j>=5) continue;
+        rod(stairDetails,m.steelPost,foot,top,.035,.035,true);
+        rod(stairDetails,m.concourseRail,top,top.clone().add(v(sign*.61,-.13,0)),.042,.042,true);
+      }
+    }
+    for(let i=0;i<22;i++){
+      const x=sign*(18.1+i*.155);
+      for(let j=0;j<4;j++) box(stairDetails,m.stairTactile,x,.968,143.68+j*.16,.103,.024,.117);
+    }
+  }
+
+  function leafPatch(target,mat,point,a,scale,aspect,lift,shade){
+    const axis=v(Math.cos(a),0,Math.sin(a)),side=v(-axis.z,0,axis.x);
+    const p=point.clone().addScaledVector(axis,-scale*.53);
+    const tip=point.clone().addScaledVector(axis,scale*.73).add(v(0,lift,0));
+    const bend=Math.sin(a*3.7+point.y)*scale*.36;
+    const left=point.clone().addScaledVector(side,scale*aspect).add(v(0,bend,0));
+    const right=point.clone().addScaledVector(side,-scale*aspect).add(v(0,-bend,0));
+    const ridge=point.clone().add(v(0,scale*.11+lift*.4,0));
+    tri(target,mat,p,left,ridge,shade);
+    tri(target,mat,left,tip,ridge,shade);
+    const lower=shade.clone().multiplyScalar(.87);
+    tri(target,mat,tip,right,ridge,lower);
+    tri(target,mat,right,p,ridge,lower);
+  }
+  const greens=[c(0x52643d),c(0x6d783f),c(0x748350),c(0x626f4c),c(0x838256),c(0x8f7950)];
+  const dryGreens=[c(0x71764b),c(0xa29861),c(0x9b8756),c(0x7d7951)];
+  function tree(x,y,z,seed,form){
+    const leafSparse=form==="sparse";
+    const narrow=form==="narrow";
+    const h=leafSparse?4.9+1.43*hash(seed,3):5.5+1.54*hash(seed,2);
+    const foot=v(x,y,z);
+    const elbow=foot.clone().add(v(.15,h*.46,-.12));
+    const top=foot.clone().add(v(.35,h,.11));
+    rod(landscapingDetail,m.bark,foot,elbow,.133,.116,true);
+    rod(landscapingDetail,m.bark,elbow,top,.095,.082,true);
+    for(let k=0;k<9;k++){
+      const a=(k*.618+hash(seed,k)*.17)*TAU;
+      const reach=(narrow?1.67:2.36)*(.63+.34*hash(seed,k+20));
+      const shoulder=elbow.clone().lerp(top,.33+.51*hash(seed,k+26));
+      const fork=shoulder.clone().add(v(Math.cos(a)*reach*.61,h*.19,Math.sin(a)*reach*.61));
+      rod(landscapingDetail,m.bark,shoulder,fork,.043,.045,true);
+      for(let j=0;j<4;j++){
+        const b=a+(j-1.4)*.62;
+        const spray=fork.clone().add(v(Math.cos(b)*reach*.53,.29+hash(seed+k,j)*.54,Math.sin(b)*reach*.53));
+        rod(landscapingDetail,m.bark,fork,spray,.021,.022);
+        if(leafSparse&&hash(k+seed,j)>.34) continue;
+        const hue=greens[Math.floor(hash(k+seed,j+12)*greens.length)];
+        for(let l=0;l<6;l++){
+          const tangent=(l/6+hash(k+l,seed)*.19)*TAU;
+          const d=.20+.38*hash(l+k,seed+j);
+          const leaf=spray.clone().add(v(Math.cos(tangent)*d,(hash(l,seed+j)-.5)*.46,Math.sin(tangent)*d));
+          leafPatch(landscapingDetail,m.foliage,leaf,tangent,.37+hash(j+l+k,seed)*.36,.52,.18,hue);
+          for(let n=0;n<3;n++){
+            const twig=leaf.clone().add(v(.2*(hash(l+n,j+k)-.45),.10+n*.10,-.16+n*.10));
+            leafPatch(plantingDetails,m.foliage,twig,tangent+n*.51,.10+.08*hash(n+seed,l),.33,.09,
+              hue.clone().multiplyScalar(.88+.23*hash(n+k,l)));
+          }
+        }
+      }
+    }
+    for(let i=0;i<3;i++){
+      const a=i/3*TAU+.52;
+      const bottom=foot.clone().add(v(Math.cos(a)*.97,.02,Math.sin(a)*.97));
+      const end=foot.clone().add(v(.082,y<1.5?2.04:1.82,-.048));
+      rod(plantingDetails,m.branchStake,bottom,end,.065,.064,true);
+      const tie=bottom.clone().lerp(end,.78);
+      rod(plantingDetails,m.binding,tie,end.clone().add(v(0,-.23,0)),.034,.029);
+    }
+  }
+
+  function tuft(x,y,z,seed,height){
+    for(let blade=0;blade<11;blade++){
+      const a=(blade/11+hash(seed,blade)*.23)*TAU;
+      const len=height*(.65+hash(seed+blade,1)*.57),dx=Math.cos(a),dz=Math.sin(a);
+      const d=.095+.18*hash(seed,blade+21);
+      const base=v(x+dx*d,y,z+dz*d);
+      const knee=base.clone().add(v(dx*len*.32,len*.71,dz*len*.32));
+      const tip=knee.clone().add(v(dx*len*.49,len*.25,dz*len*.49));
+      const width=.032+.024*hash(seed,blade+7);
+      const shade=dryGreens[Math.floor(hash(seed+blade,5)*dryGreens.length)];
+      const l=base.clone().add(v(-dz*width,0,dx*width));
+      const r=base.clone().add(v(dz*width,0,-dx*width));
+      quad(plantingDetails,m.grass,l,r,knee.clone().add(v(dz*width*.36,0,-dx*width*.36)),
+        knee.clone().add(v(-dz*width*.36,0,dx*width*.36)),shade);
+      tri(plantingDetails,m.grass,knee.clone().add(v(-dz*width*.36,0,dx*width*.36)),
+        knee.clone().add(v(dz*width*.36,0,-dx*width*.36)),tip,shade);
+    }
+  }
+
+  function bedSlab(mat,edge,y0,y1,x,z){
+    const center=v(x,y1,z);
+    for(let i=0;i<edge.length;i++){
+      const [x0,z0]=edge[i],[x1,z1]=edge[(i+1)%edge.length];
+      const a=v(x0,y1,z0),b=v(x1,y1,z1);
+      tri(landscaping,mat,center,b,a);
+      quad(landscaping,mat,v(x0,y0,z0),a,b,v(x1,y0,z1));
+    }
+  }
+
+  function plantingBed(x,y,z,angle,seed,width,depth,form){
+    const at=(u,w,dy)=>v(x+Math.cos(angle)*u+Math.sin(angle)*w,y+dy,z-Math.sin(angle)*u+Math.cos(angle)*w);
+    const skirting=Array.from({length:30},(_,i)=>{
+      const a=i/30*TAU;
+      const sn=Math.sin(a),cs=Math.cos(a);
+      const p=at(Math.sign(cs)*Math.abs(cs)**.59*width*.5,Math.sign(sn)*Math.abs(sn)**.59*depth*.5,0);
+      return [p.x,p.z];
+    });
+    bedSlab(m.planter,skirting,y-.14,y+.35,x,z);
+    const soil=skirting.map(([px,pz])=>[mix(x,px,.934),mix(z,pz,.892)]);
+    bedSlab(m.mulch,soil,y+.347,y+.37,x,z);
+    for(let i=0;i<skirting.length;i++){
+      const [x0,z0]=skirting[i],[x1,z1]=skirting[(i+1)%skirting.length];
+      rod(stairDetails,m.planterLip,v(x0,y+.35,z0),v(x1,y+.35,z1),.086,.092);
+    }
+    const stem=at((hash(seed,3)-.5)*width*.25,0,.38);
+    tree(stem.x,stem.y,stem.z,seed,form);
+    for(let i=0;i<17;i++){
+      const px=(hash(seed,i)-.5)*width*.82,pz=(hash(seed,i+17)-.5)*depth*.72;
+      const p=at(px,pz,.38);
+      const hue=greens[Math.floor(hash(i,seed)*greens.length)].clone();
+      if(i%5===0) hue.lerp(c(0x896849),.42);
+      for(let n=0;n<7;n++){
+        const a=n*.898,off=.11+.38*hash(n+seed,i);
+        const leaf=p.clone().add(v(off*Math.cos(a),.21+hash(n,i+seed)*.17,off*Math.sin(a)));
+        leafPatch(landscapingDetail,m.foliage,leaf,a,.35+hash(n+i,seed)*.22,.58,.11,hue);
+      }
+      if(i%3!==1) tuft(p.x+.13,p.y,p.z+.15,seed+i,.32+hash(seed,i)*.57);
+    }
+    // Straight drainage gratings occur beside the stone planter lips.
+    for(let i=-3;i<=3;i++){
+      const p=at(i*.133,depth*.5+.22,.005);
+      box(stairDetails,m.stairNosing,p.x,p.y,p.z,.064,.017,.27,angle);
+    }
+  }
+
+  for(const sign of [-1,1]){
+    const paving=[
+      [sign*42,153],[sign*50,169],[sign*72,164],
+      [sign*87,151],[sign*100,130],[sign*74,138]
+    ];
+    const apron=[
+      [sign*36,142],[sign*45,180],[sign*77,174],
+      [sign*101,151],[sign*110,127],[sign*103,118],
+      [sign*78,120],[sign*52,130]
+    ];
+    slab(landscaping,m.pavingApron,apron,-.12,.068);
+    slab(landscaping,m.pavingApron,paving,.057,.106);
+    const green=c(sign<0?0x788453:0x7d8757);
+    const a=v(sign*49,.115,151),b=v(sign*55,.115,165),d=v(sign*74,.115,159),e=v(sign*89,.115,143);
     tri(landscaping,m.lawn,a,b,d,green,sign<0);
     tri(landscaping,m.lawn,a,d,e,green.clone().multiplyScalar(.95),sign<0);
-    const lawnEdge=sign<0?m.planter:m.curb;
-    rod(landscaping,lawnEdge,b,d,.37,.43);
-    rod(landscaping,lawnEdge,d,e,.37,.43);
+    rod(landscaping,m.curb,b,d,.19,.26);
+    rod(landscaping,m.curb,d,e,.19,.26);
+    for(let i=0;i<28;i++){
+      const along=(i+.45)/28;
+      const edge=along<.58?b.clone().lerp(d,along/.58):d.clone().lerp(e,(along-.58)/.42);
+      edge.lerp(a,.057+hash(i,sign)*.073);
+      tuft(edge.x,edge.y,edge.z,sign*60+i,.21+hash(i,67)*.27);
+    }
   }
-  for(let i=0;i<13;i++){
-    const a=.18+i*.222;
-    if(distAngle(a,southAngle)<.57) continue;
+  for(let i=0;i<15;i++){
+    const a=.16+i*.194;
+    if(distAngle(a,southAngle)<.56) continue;
     const p=edgePoint(a,.89);
-    box(landscaping,m.planter,p.x,p.y+.18,p.z,8.85,.39,2.8,-a+Math.PI/2);
-    box(landscaping,m.mulch,p.x,p.y+.398,p.z,8.46,.067,2.42,-a+Math.PI/2);
-    tree(p.x,p.y+.44,p.z,i+9);
+    plantingBed(p.x,p.y,p.z,-a+Math.PI/2,i+9,8.2,2.85,i%4===0?"sparse":i%3===0?"narrow":"broad");
   }
-  for(const [x,z,angle] of [[-66,160,-.19],[61,162,.19],[-85,147,-.49],[82,145,.45],
-    [-67,-187,1.19],[61,-187,-1.29],[-82,-158,-.52],[70,-157,.49]]){
-    const y=z<0?7.09:.33;
-    box(landscaping,m.planter,x,y+.20,z,10.7,.46,3.4,angle);
-    box(landscaping,m.mulch,x,y+.463,z,10.36,.074,3.08,angle);
-    tree(x-.95,y+.50,z,x+z);
+  for(const [i,[x,z,angle]] of [[-64,156,-.19],[63,157,.19],[-81,144,-.49],[81,146,.45],
+    [-67,-187,1.19],[60,-187,-1.29],[-79,-158,-.52],[70,-157,.49],[-118,-30,1.57],[-118,11,1.57]].entries()){
+    const y=z<-100?northFloor+.02:z>130?.124:.125;
+    plantingBed(x,y,z,angle,31+i,9.2,3.29,i%3===0?"sparse":i%3===1?"narrow":"broad");
   }
 
   for(const [target,set] of faces){
@@ -880,17 +1286,24 @@ window.buildKaiTakStadium=()=>{
   root.userData.detailViews={
     orbit:{target:[-7,24,-32],theta:2.34,phi:1.01,span:293,frameWidth:391,exposure:1.07},
     harbour:{target:[9,25,54],theta:.23,phi:1.48,span:130,frameWidth:281,exposure:1.03},
-    entrance:{target:[-16,11.0,-129],theta:3.25,phi:1.60,distance:46,fieldOfView:57,exposure:1.11},
-    facade:{target:[106,22,16],theta:1.39,phi:1.63,distance:48,fieldOfView:53,exposure:1.10},
+    entrance:{target:[-14.6,10.17,-128.50],theta:2.55,phi:1.625,distance:14.0,fieldOfView:69,exposure:1.13},
+    facade:{target:[106,19.6,15.4],theta:1.32,phi:1.66,distance:42,fieldOfView:54,exposure:1.11},
+    garden:{target:[-59.8,5.9,148.8],theta:-.39,phi:1.58,distance:29.6,fieldOfView:61,exposure:1.12},
+    roofdetail:{target:[41,63,90],theta:.62,phi:.95,distance:102,fieldOfView:49,exposure:1.07},
     roof:{target:[0,37,-11],theta:2.48,phi:.74,span:270,frameWidth:345,exposure:1.04}
   };
   root.userData.setPreviewView=view=>{
     const open=view==="roof";
     structure.visible=interior.visible=open;
     roofSeal.visible=!open;
+    const groundStudy=view==="harbour"||view==="garden"||view==="entrance"||view==="facade";
+    shellDetails.visible=groundStudy;
+    stairDetails.visible=plantingDetails.visible=view==="harbour"||view==="garden"||view==="facade";
+    gateDetails.visible=view==="entrance";
+    roofDetails.visible=open||view==="roofdetail";
     leafEast.position.x=open?43.50:0;
     leafWest.position.x=open?-43.50:0;
   };
-  root.userData.setPreviewView("orbit");
+  root.userData.setPreviewView("map");
   return root;
 };

@@ -311,5 +311,23 @@ window.HK_LANDMARKS = [
       ["佛像修復後實景","https://commons.wikimedia.org/wiki/File:Tian_Tan_Buddha_2023081302.jpg"],
       ["壇台及石階地圖輪廓","https://www.openstreetmap.org/way/45659816"]],
     azimuth:.39, focusZoom:16.79, pinBearing:35
+  },
+  {
+    id:"taio", name:"大澳涌棚屋與大涌橋", short:"大澳棚屋", english:"Tai O Stilt Houses & Tai Chung Bridge", district:"大嶼山 · 大澳", year:1996,
+    coordinates:[113.8622244,22.2539419], pinCoordinates:[113.86212275,22.25389204], heading:-9.4873585,
+    height:12, breadth:290, color:"#81aeb8",
+    shape:"淺藍色吊橋把大澳街市街接到永安街。兩岸棚屋的木樁、棚頭和落水梯隨水巷延伸，橋頭可見街市街一號的山牆與弧形陽台。",
+    credit:"大涌橋 1996 年落成 · 棚屋依航照、現場照片與測繪研究重建",
+    sources:[
+      ["吊橋、引橋及橋頭實景","https://www.islands.gov.hk/en/explores-tai-o-tai-chung-bridge-tai-o-creek-pedestrian-bridge.php"],
+      ["棚屋、棚頭及落水梯","https://www.islands.gov.hk/en/explores-tai-o-tai-o-stilt-houses.php"],
+      ["街市街一號歷史建築評估","https://www.aab.gov.hk/filemanager/aab/en/content_4/20130627_en.pdf#page=6"],
+      ["地政總署大澳地形圖","https://www.landsd.gov.hk/doc/en/mapping/ehkg/MapPages/GeoPDF/IS08_TaiO.pdf"],
+      ["地政總署航照","https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"],
+      ["地政總署 5 米地形模型","https://data.gov.hk/en-data/dataset/hk-landsd-openmap-5m-grid-dtm"],
+      ["棚屋研究與測繪平面","https://ira.lib.polyu.edu.hk/handle/10397/112613"],
+      ["街道、橋梁與地圖輪廓","https://www.openstreetmap.org/way/507688251"]
+    ],
+    azimuth:-.91, focusZoom:17.35, pinBearing:-19
   }
 ];

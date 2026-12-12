@@ -53,7 +53,10 @@
       ["colonnade","三層拱廊"],["court","主樓內院"],["terraces","弧形露台與石階"],["tower","報時塔"],
       ["fire","舊九龍消防局"],["stable","舊馬廄"],["roof","全場俯瞰"],["night","夜間廣場"]],
     lippo:[["queensway","金鐘道雙塔"],["drake","德立街立面"],["cantilevers","懸挑與內凹幕牆"],["columns","架空巨柱"],
-      ["fountains","金鐘道水池與入口"],["lobby","玻璃大堂"],["skywalk","行人天橋"],["roof","雙塔屋頂"],["night","夜間金鐘道"]]
+      ["fountains","金鐘道水池與入口"],["lobby","玻璃大堂"],["skywalk","行人天橋"],["roof","雙塔屋頂"],["night","夜間金鐘道"]],
+    western:[["front","西港城全景"],["entrance","正門石拱"],["tram","電車街角"],["arcade","側牆紅白拱券"],
+      ["stairs","角塔石樓梯"],["cloth","布藝商場"],["hall","大舞臺"],["trusses","桁架與天窗"],
+      ["roof","角亭與瓦頂"],["cutaway","室內剖看"],["night","夜間街景"]]
   };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
@@ -221,7 +224,8 @@
       "central_market_streetscape","central_market_tram_and_street_fittings","central_market_footbridges",
       "central_market_market_furnishings","central_market_night_lights","central_market_studio_lights",
       "heritage_1881_streets","heritage_1881_lights","heritage_1881_fittings",
-      "lippo_queensway_context","lippo_fittings","lippo_footbridges","lippo_night_lighting","lippo_interior_lighting"]);
+      "lippo_queensway_context","lippo_fittings","lippo_footbridges","lippo_night_lighting","lippo_interior_lighting",
+      "western_street_context","western_lighting"]);
     lighting(scene);
     for(const place of landmarks){
       const model=window.buildHongKongLandmark(place.id,"map");
@@ -506,7 +510,7 @@
       if(!models.has(spec.id)) models.set(spec.id,window.buildHongKongLandmark(spec.id));
       model=models.get(spec.id);place=spec;
       key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria"||spec.id==="coliseum"||spec.id==="cultural"||
-        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel"||spec.id==="wts"||spec.id==="mhh"||spec.id==="tian"||spec.id==="taio"||spec.id==="cm"||spec.id==="heritage"||spec.id==="lippo";
+        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel"||spec.id==="wts"||spec.id==="mhh"||spec.id==="tian"||spec.id==="taio"||spec.id==="cm"||spec.id==="heritage"||spec.id==="lippo"||spec.id==="western";
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
       scene.add(model);

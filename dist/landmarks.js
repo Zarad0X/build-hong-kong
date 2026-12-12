@@ -47,5 +47,14 @@ window.HK_LANDMARKS = [
     credit:"名珠城店 · 百德新街 22–36 號",
     sources:[["門店官方資料","https://www.donki.com/en/store/shop_list.php?pref=53"],["開幕外觀存檔","https://ppih.co.jp/news/pdf/news_200623.pdf#page=2"],["入口實景","https://www.hongkong-ouchi.com/donki-cwb-daybefore/"],["轉角實景","https://www.leasinghub.com/building/jp-plaza-1108"],["珠城大廈輪廓","https://www.openstreetmap.org/way/171882806"]],
     azimuth:-.82, focusZoom:16.75, pinBearing:31
+  },
+  {
+    id:"bc", name:"百老匯電影中心", short:"百老匯電影中心 BC", english:"Broadway Cinematheque", district:"油麻地", year:1996,
+    coordinates:[114.168981,22.310665], pinCoordinates:[114.168909,22.310668],
+    heading:80.5, height:17, breadth:70, color:"#76aaa1",
+    shape:"駿發花園廣場旁，屋頂字牌、深凹木窗和柱廊圍出戲院入口與 Kubrick 書店。",
+    credit:"EDGE Design Institute · 眾坊街 3 號",
+    sources:[["戲院官方資料","https://www.cinema.com.hk/en/cinema/8"],["原改建圖及照片","https://www.edgedesign.com.hk/1995-broadway-cinematheque-1"],["廣場立面照片","https://www.discoverhongkong.com/eng/neighbourhoods/west-kowloon/walking-tour-through-west-kowloon-artistic-neighbourhoods.html"],["入口與大堂實景","https://commons.wikimedia.org/wiki/Category:Broadway_Cinematheque"],["建築輪廓","https://www.openstreetmap.org/way/160323956"]],
+    azimuth:-.63, focusZoom:17.85, pinBearing:-61
   }
 ];

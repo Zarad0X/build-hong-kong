@@ -14,7 +14,8 @@
   const viewStrip=document.getElementById("model-views");
   const presetsByPlace={
     hsbc:[["orbit","斜視"],["north","北立面"],["side","側面退台"],["plaza","地面通道"]],
-    donki:[["arch","百德新街拱門"],["entrance","左側入口"],["corner","記利佐治街角"],["orbit","整幢"]]
+    donki:[["arch","百德新街拱門"],["entrance","左側入口"],["corner","記利佐治街角"],["orbit","整幢"]],
+    bc:[["plaza","廣場立面"],["entrance","戲院入口"],["foyer","售票大堂"],["orbit","整幢"]]
   };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
@@ -26,7 +27,7 @@
   const vector=(x,y,z)=>new T.Vector3(x,y,z);
   const baseBearing=-10;
   const basePitch=46;
-  const bounds=[[114.1559,22.2769],[114.1875,22.3030]];
+  const bounds=[[114.1559,22.2769],[114.1875,22.3120]];
   const placeControls=new Map();
   const pinControls=new Map();
   let current=null;
@@ -120,6 +121,7 @@
     for(const [label,ll,harbour] of [
       ["維多利亞港",[114.1639,22.2898],true],
       ["西九龍",[114.1618,22.3020]],
+      ["油麻地",[114.1737,22.3088]],
       ["尖沙咀",[114.1748,22.29655]],
       ["中環",[114.1507,22.2816]],
       ["灣仔",[114.1769,22.2778]],
@@ -130,7 +132,7 @@
       new maplibregl.Marker({element:el,anchor:"center"}).setLngLat(ll).addTo(map);
       map.on("zoom",()=>{el.hidden=map.getZoom()>15.65;});
     }
-    const offsets={boc:[31,8],hsbc:[-28,-10],hkcec:[44,-7],clock:[40,-6],mplus:[20,-12],donki:[22,-8]};
+    const offsets={boc:[31,8],hsbc:[-28,-10],hkcec:[44,-7],clock:[40,-6],mplus:[20,-12],donki:[22,-8],bc:[22,-9]};
     for(const place of landmarks){
       const wrapper=element("div","map-pin");
       const button=element("button","pin",place.short||place.name);
@@ -327,6 +329,20 @@
           if(view==="arch"){theta=-1.41;phi=1.65;distance=smallScreen()?34:30;eyeLevel.fov=42;}
           if(view==="entrance"){theta=-2.57;phi=1.585;distance=smallScreen()?5.95:5.35;eyeLevel.fov=53;}
           if(view==="corner"){theta=-.73;phi=1.62;distance=38;eyeLevel.fov=46;}
+        }
+      }
+      if(place.id==="bc"){
+        const shot=model.userData.bcViews[view];
+        target.set(...shot.target);
+        theta=shot.theta;
+        phi=shot.phi;
+        if(shot.distance){
+          activeCamera=eyeLevel;
+          distance=shot.distance*(smallScreen()&&view==="entrance"?1.22:1);
+          eyeLevel.fov=shot.fieldOfView;
+        } else {
+          span=shot.span;
+          frameWidth=shot.frameWidth;
         }
       }
       for(const button of viewStrip.querySelectorAll("button"))

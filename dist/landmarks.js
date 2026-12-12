@@ -160,5 +160,18 @@ window.HK_LANDMARKS = [
       ["穹頂及西翼輪廓","https://www.openstreetmap.org/way/184731572"],
       ["館舍用地","https://www.openstreetmap.org/way/184731574"]],
     azimuth:2.51, focusZoom:17.43, pinBearing:4
+  },
+  {
+    id:"cultural", name:"香港文化中心", english:"Hong Kong Cultural Centre", district:"尖沙咀", year:1989,
+    coordinates:[114.170219,22.293742], heading:-4.62, height:42.3, breadth:128, color:"#c6a590",
+    shape:"音樂廳和大劇院的曲面屋頂在斜向天窗相接。粉色瓷磚外牆循着海濱廣場彎轉，下方是一列斜柱和玻璃門。",
+    credit:"香港文化中心 · 梳士巴利道 10 號",
+    sources:[["館方外觀及門廊實景","https://www.hkculturalcentre.gov.hk/en/hkcc/aboutus/asketchofthecentre.html"],
+      ["音樂廳剖面","https://www2.lcsd.gov.hk/en/tech/common/venue_drawing/hkcc-ch-dwg.pdf#page=2"],
+      ["大劇院剖面","https://www2.lcsd.gov.hk/en/tech/common/venue_drawing/hkcc-gt-dwg.pdf#page=2"],
+      ["場地平面","https://www.hkculturalcentre.gov.hk/en/hkcc/common/images/Maps/HKCC%20Site%20Map_202212.pdf"],
+      ["梳士巴利道入口","https://cdn.nolimits.hk/wp-content/uploads/2019/02/25162708/hkcc-accessible-route-web.pdf"],
+      ["主樓輪廓","https://www.openstreetmap.org/way/37664345"]],
+    azimuth:-.71, focusZoom:16.99, pinBearing:3
   }
 ];

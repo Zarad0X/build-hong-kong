@@ -28,7 +28,8 @@
     mandarin:[["connaught","干諾道立面"],["arrival","酒店正門"],["facade","客房窗格"],["chater","遮打道與天橋"],["roof","天台"]],
     kaitak:[["orbit","閉合屋頂"],["harbour","南看台玻璃幕牆"],["entrance","北面 F 閘"],["facade","珠光鋁板"],["garden","種植與台階"],["roofdetail","屋面與光伏"],["roof","開頂結構"]],
     coliseum:[["piazza","紅館廣場"],["entrance","綠閘大堂"],["bluegate","藍閘階梯"],["station","紅磡站一側"],["roof","屋頂與四面"]],
-    space:[["salisbury","梳士巴利道立面"],["entrance","紅磚台階與入口"],["shell","蛋形穹頂"],["roof","西翼屋面"],["night","夜間掠光"]]
+    space:[["salisbury","梳士巴利道立面"],["entrance","紅磚台階與入口"],["shell","蛋形穹頂"],["roof","西翼屋面"],["night","夜間掠光"]],
+    cultural:[["harbour","海濱立面"],["roof","雙翼屋頂"],["colonnade","斜柱廊"],["entrance","梳士巴利道入口"],["piazza","海濱廣場"],["night","夜間掠光"]]
   };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
@@ -171,7 +172,8 @@
       "k11_promenade","k11_water_preview","k11_arthouse_preview",
       "kai_tak_pedestrian_edges","kai_tak_forecourt_fittings",
       "coliseum_piazza_and_podium","coliseum_piazza_fittings","coliseum_station_approach",
-      "space_museum_site_plaza","space_museum_studio_streets","space_museum_shell_lighting"]);
+      "space_museum_site_plaza","space_museum_studio_streets","space_museum_shell_lighting",
+      "cultural_centre_piazza","cultural_centre_studio_waterfront","cultural_centre_architectural_lighting"]);
     lighting(scene);
     for(const place of landmarks){
       const model=window.buildHongKongLandmark(place.id);
@@ -437,7 +439,7 @@
       if(model) scene.remove(model);
       if(!models.has(spec.id)) models.set(spec.id,window.buildHongKongLandmark(spec.id));
       model=models.get(spec.id);place=spec;
-      key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria"||spec.id==="coliseum";
+      key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria"||spec.id==="coliseum"||spec.id==="cultural";
       renderer.shadowMap.needsUpdate=key.castShadow;
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
@@ -489,7 +491,7 @@
       model.userData.setPreviewView?.(view);
       studioLights.forEach((light,i)=>{light.intensity=daylightIntensities[i]*(documentedView?.lightScale?.[i]??1);});
       const mediaPreview=place.id==="mplus"&&view==="media";
-      stage.classList.toggle("media-preview",mediaPreview||(place.id==="space"&&view==="night"));
+      stage.classList.toggle("media-preview",mediaPreview||(view==="night"&&(place.id==="space"||place.id==="cultural")));
       modelUsage.textContent=mediaPreview?"燈光示意 · 拖曳旋轉 · 滾動縮放":"拖曳旋轉 · 滾動縮放";
       renderer.toneMappingExposure=documentedView?.exposure??1.15;
       if(documentedView){

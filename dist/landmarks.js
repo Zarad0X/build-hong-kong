@@ -297,5 +297,19 @@ window.HK_LANDMARKS = [
       ["生活館現況及示範單位","https://www.yha.org.hk/zh/our-services/mei-ho-house-revitalisation-project/exhibition/"],
       ["地圖輪廓","https://www.openstreetmap.org/way/151356145"]],
     azimuth:.63, focusZoom:17.65, pinBearing:-10
+  },
+  {
+    id:"tian", name:"天壇大佛", short:"天壇大佛", english:"Tian Tan Buddha", district:"大嶼山 · 昂坪", year:1993,
+    coordinates:[113.9050121,22.253963], heading:-137.153865, height:34, breadth:52.53, color:"#948170",
+    shape:"青銅坐佛在木魚峰的蓮座上結跏趺坐。268 級石階由山腳接上三層圓壇，外圈有六尊供養天人。",
+    credit:"寶蓮禪寺 · 伍秉堅建築師事務所 · 侯金惠雕塑",
+    sources:[["寶蓮禪寺佛像造型、鑄造及修復紀錄","https://www.plm.org.hk/eng/buddha.php"],
+      ["主殿剖面和施工照片","https://www.hkengineer.org.hk/upload/issue/13864/pdf/60ed3bac92279.pdf#page=37"],
+      ["佛身 26.4 米與木魚峰","https://www.islands.gov.hk/en/explores-tai-o-tian-tan-buddha-statue.php"],
+      ["地政總署 5 米地形資料","https://data.gov.hk/en-data/dataset/hk-landsd-openmap-5m-grid-dtm"],
+      ["昂坪廣場、地壇與大佛中軸","https://www.tourism.gov.hk/resources/tc_chi/paperreport_doc/legco/2008-01-09/PWSC_2007-08_67_tchi.pdf#page=9"],
+      ["佛像修復後實景","https://commons.wikimedia.org/wiki/File:Tian_Tan_Buddha_2023081302.jpg"],
+      ["壇台及石階地圖輪廓","https://www.openstreetmap.org/way/45659816"]],
+    azimuth:.39, focusZoom:16.79, pinBearing:35
   }
 ];

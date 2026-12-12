@@ -40,7 +40,9 @@
     wts:[["overview","全祠佈局"],["street","龍翔道牌坊"],["entrance","嗇色園山門"],["forecourt","金華分蹟與石階"],["main","大殿和參神平台"],
       ["ridge","大殿屋脊與斗栱"],["altar","大殿內部"],["dragonwall","九龍壁"],["five","三聖堂與五行軸"],["garden","從心苑"]],
     mhh:[["overview","H 形全景"],["street","巴域街立面"],["courtyard","前院與中座"],["corridor","公共走廊"],
-      ["terrace","東側花槽與台階"],["rear","後院茶座"],["roof","天台俯瞰"],["exhibit","生活館示範單位"],["night","夜間庭院"]]
+      ["terrace","東側花槽與台階"],["rear","後院茶座"],["roof","天台俯瞰"],["exhibit","生活館示範單位"],["night","夜間庭院"]],
+    tian:[["summit","木魚峰全景"],["approach","268 級石階"],["terraces","三層圓壇與蓮座"],["sculpture","青銅佛像"],
+      ["face","佛面與螺髮"],["palm","無畏印與掌紋"],["devas","六天母獻供"],["top","山坡與中軸俯瞰"],["piazza","昂坪廣場與地壇"],["night","夜間示意"]]
   };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
@@ -151,7 +153,8 @@
       ["中環",[114.1507,22.2816]],
       ["灣仔",[114.1769,22.2778]],
       ["銅鑼灣",[114.1876,22.2798]],
-      ["將軍澳",[114.2577,22.3102]]
+      ["將軍澳",[114.2577,22.3102]],
+      ["昂坪",[113.9084,22.2557]]
     ]){
       const el=element("div",harbour?"region-label harbour":"region-label",label);
       el.setAttribute("aria-hidden","true");
@@ -199,7 +202,8 @@
       "wheel_waterfront_context","wheel_vitality_park","wheel_queue_and_ticket_kiosks",
       "wheel_boarding_deck","wheel_led_night_display","wheel_rim_leds",
       "wts_terraces","wts_planting","wts_altar_interior","mei_ho_site","mei_ho_gardens",
-      "mei_ho_furnishings","mei_ho_street_and_hill","mei_ho_museum","mei_ho_lighting"]);
+      "mei_ho_furnishings","mei_ho_street_and_hill","mei_ho_museum","mei_ho_lighting","tian_muk_yue_terrain",
+      "tian_muk_yue_planting","tian_main_stair","tian_ngong_ping_piazza","tian_night"]);
     lighting(scene);
     for(const place of landmarks){
       const model=window.buildHongKongLandmark(place.id,"map");
@@ -365,7 +369,7 @@
         center:[114.1654,22.2895],
         zoom:13.3,pitch:basePitch,bearing:baseBearing,
         minZoom:10.6,maxZoom:19,maxPitch:67,antialias:true,
-        maxBounds:[[114.02,22.19],[114.33,22.43]],
+        maxBounds:[[113.79,22.16],[114.33,22.43]],
         attributionControl:false,
         locale:{
           "NavigationControl.ZoomIn":"放大","NavigationControl.ZoomOut":"縮小",
@@ -484,7 +488,7 @@
       if(!models.has(spec.id)) models.set(spec.id,window.buildHongKongLandmark(spec.id));
       model=models.get(spec.id);place=spec;
       key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria"||spec.id==="coliseum"||spec.id==="cultural"||
-        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel"||spec.id==="wts"||spec.id==="mhh";
+        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel"||spec.id==="wts"||spec.id==="mhh"||spec.id==="tian";
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
       scene.add(model);

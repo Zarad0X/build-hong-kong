@@ -21,7 +21,8 @@
     mplus:[["harbour","維港立面"],["podium","懸挑與入口"],["roof","天台花園"],["media","媒體幕牆"]],
     donki:[["arch","百德新街拱門"],["entrance","左側入口"],["corner","記利佐治街角"],["orbit","整幢"]],
     bc:[["plaza","廣場立面"],["entrance","戲院入口"],["foyer","售票大堂"],["orbit","整幢"]],
-    ifc:[["harbour","維港側整幢"],["crown","鏤空塔冠"],["entrance","金融街入口"]]
+    ifc:[["harbour","維港側整幢"],["crown","鏤空塔冠"],["entrance","金融街入口"]],
+    victoria:[["overview","網球區"],["court","主場細節"],["exterior","看台外側"]]
   };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
@@ -33,7 +34,7 @@
   const vector=(x,y,z)=>new T.Vector3(x,y,z);
   const baseBearing=-10;
   const basePitch=46;
-  const bounds=[[114.1559,22.2769],[114.1875,22.3120]];
+  const bounds=[[114.1559,22.2769],[114.1923,22.3120]];
   const placeControls=new Map();
   let current=null;
   let is3D=true;
@@ -51,6 +52,7 @@
     const rim=new T.DirectionalLight(0xb5e1ff,1.5);
     rim.position.set(135,190,-100);
     scene.add(key,rim);
+    return key;
   }
 
   function makeCatalog() {
@@ -153,7 +155,8 @@
     const candidates=[];
     // Forecourts and street scenery are visible but are not building targets.
     const landscape=new Set(["promenade","clock_promenade","expo_promenade","entrance_forecourt",
-      "square_paving","museum_edges_and_art_park","paterson_and_great_george_streets","studio_only_road_extension"]);
+      "square_paving","museum_edges_and_art_park","paterson_and_great_george_streets","studio_only_road_extension",
+      "victoria_park_paths","victoria_small_fixtures"]);
     lighting(scene);
     for(const place of landmarks){
       const model=window.buildHongKongLandmark(place.id);
@@ -383,7 +386,15 @@
     const canvas=renderer.domElement;
     canvas.setAttribute("role","img");
     camera.up.set(0,1,0);
-    lighting(scene);
+    const key=lighting(scene);
+    Object.assign(key.shadow.camera,{left:-112,right:112,top:108,bottom:-108,near:100,far:420});
+    key.shadow.camera.updateProjectionMatrix();
+    const shadowSize=smallScreen()?1536:3072;
+    key.shadow.mapSize.set(shadowSize,shadowSize);
+    key.shadow.bias=-.00014;
+    key.shadow.normalBias=.046;
+    renderer.shadowMap.type=T.PCFSoftShadowMap;
+    renderer.shadowMap.autoUpdate=false;
     let model, place, phi, theta, zoom, span, target, drag, frameWidth, distance, activeCamera;
 
     function draw() {
@@ -409,6 +420,8 @@
       if(model) scene.remove(model);
       if(!models.has(spec.id)) models.set(spec.id,window.buildHongKongLandmark(spec.id));
       model=models.get(spec.id);place=spec;
+      key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria";
+      renderer.shadowMap.needsUpdate=key.castShadow;
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
       scene.add(model);

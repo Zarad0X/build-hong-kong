@@ -1,5 +1,5 @@
 (() => {
-  const builders = {boc:window.buildBankOfChina,hsbc:window.buildHsbcMain,hkcec:window.buildHKCECWaterfrontWing,clock:window.buildTsimShaTsuiClockTower,mplus:window.buildMPlusMuseum,donki:window.buildPearlCityDonki,bc:window.buildBroadwayCinematheque,ifc:window.buildTwoIFC};
+  const builders = {boc:window.buildBankOfChina,hsbc:window.buildHsbcMain,hkcec:window.buildHKCECWaterfrontWing,clock:window.buildTsimShaTsuiClockTower,mplus:window.buildMPlusMuseum,donki:window.buildPearlCityDonki,bc:window.buildBroadwayCinematheque,ifc:window.buildTwoIFC,victoria:window.buildVictoriaTennis};
   window.buildHongKongLandmark = id => {
     const result = builders[id]();
     result.name=id;

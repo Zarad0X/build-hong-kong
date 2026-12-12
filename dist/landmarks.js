@@ -65,5 +65,17 @@ window.HK_LANDMARKS = [
     credit:"César Pelli & Associates · Rocco Design Architects · Arup",
     sources:[["建築師圖與實景","https://pcparch.com/work/ifc-hong-kong"],["幕牆與塔冠詳圖","https://architecture-history.org/books/Curtain%20Walls%20-%20Recent%20Developments%20by%20Cesar%20Pelli%20and%20Associates.pdf#page=54"],["結構平面及剖面","https://www.irbnet.de/daten/iconda/CIB10120.pdf#page=2"],["高度資料","https://www.skyscrapercenter.com/building/two-international-finance-centre/205"],["地圖輪廓","https://www.openstreetmap.org/way/25589595"]],
     azimuth:2.53, focusZoom:15.75, pinBearing:-30
+  },
+  {
+    id:"victoria", name:"維園網球區", english:"Victoria Park Tennis Centre", district:"銅鑼灣", year:1981,
+    coordinates:[114.18966065,22.2828654], heading:-35.7, height:17, breadth:157, color:"#549db7",
+    shape:"削角看台環抱藍色主場，兩側外場沿公園步道排列。",
+    credit:"維多利亞公園 · 興發街一號",
+    sources:[["維園平面圖","https://www.lcsd.gov.hk/en/parks/vp/download/stp_parkmap.pdf"],
+      ["主場座位圖","https://www.hktennisopen.hk/wp-content/uploads/2025/10/HKTS-VIP-Hospitality-Flyer-2025-2026_updated.pdf#page=14"],
+      ["場館航拍","https://commons.wikimedia.org/wiki/File:Victoria_Park_Tennis_and_Swimming.jpg"],
+      ["網球區輪廓","https://www.openstreetmap.org/way/962060333"],
+      ["球場尺寸","https://www.itftennis.com/media/7221/2024-rules-of-tennis-english.pdf#page=5"]],
+    azimuth:-.48, focusZoom:17.28, pinBearing:17
   }
 ];

@@ -120,7 +120,19 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
       ctx.fillRect(x+(y/12)%2*12,y,23,11);
     }
   });
-  const promenadeFloor=mat(0xa9aca1,{map:repeat(paving,14,14)});
+  const boardPaving=art(512,512,(ctx,w,h)=>{
+    const rng=random(310);
+    ctx.fillStyle="#8c8779";ctx.fillRect(0,0,w,h);
+    for(let y=0;y<h;y+=16) for(let x=-128;x<w;x+=128){
+      const n=Math.floor(174+rng()*28);
+      ctx.fillStyle=`rgb(${n},${n-2},${n-9})`;
+      const xx=x+(y/16%4)*32;
+      ctx.fillRect(xx,y,127,15.25);
+      ctx.fillStyle=rng()>.5?"#d2cbb438":"#4d47301c";
+      for(let i=0;i<6;i++) ctx.fillRect(xx,y+1+rng()*14,126,.47);
+    }
+  });
+  const promenadeFloor=mat(0xa9aca1,{map:repeat(boardPaving,14,18)});
   const podiumCeiling=mat(0x9b9281,{map:repeat(columnTexture,24,20)});
   const ceramicMap=art(96,640,(ctx,w,h)=>{
     const stripe=ctx.createLinearGradient(0,0,w,0);
@@ -138,7 +150,6 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
   const louvre=[0x394941,0x34433d,0x3c4941,0x303d37].map(c=>
     mat(c,{roughness:.40,metalness:.18}));
   const leafTones=[0x5b7853,0x718e53,0x42683e,0x6e8550,0x7d8054,0x4f704c].map(c=>mat(c));
-  const gardenTones=[0x789058,0x718453,0x66814e,0x8a934e,0x6d784f,0x7e7161,0x9b873c].map(c=>mat(c));
 
   const width=117;
   const depth=133;
@@ -157,9 +168,18 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
     return g;
   }
 
-  box(podium,facadeGreen,width-.27,11.90,depth-.22,0,22.19,0);
-  box(podium,podiumCeiling,width-.2,.34,depth-.17,0,canopyY+.07,0);
-  box(podium,roofStone,width+.3,.24,depth+.3,0,mediaBottom-.12,0);
+  const roofStair={x0:-9.35,x1:-.1,z0:37.8,z1:42.85};
+  function podiumPlate(material,w,h,d,y){
+    // Disjoint slabs retain the actual roof opening at every height beneath the top landing.
+    const cut=roofStair;
+    for(const [a,b,c,e] of [[-w/2,w/2,-d/2,cut.z0],[-w/2,cut.x0,cut.z0,cut.z1],
+      [cut.x1,w/2,cut.z0,cut.z1],[-w/2,w/2,cut.z1,d/2]]){
+      box(podium,material,b-a,h,e-c,(a+b)/2,y,(c+e)/2);
+    }
+  }
+  podiumPlate(facadeGreen,width-.27,11.90,depth-.22,22.19);
+  podiumPlate(podiumCeiling,width-.2,.34,depth-.17,canopyY+.07);
+  podiumPlate(roofStone,width+.3,.24,depth+.3,mediaBottom-.12);
   const glazingCuts=[
     [[-51,-26,19.80,24.55],[30,52,18.81,23.5]],
     [[-43,-28,19.80,25.15],[25,44,21.12,25.1]],
@@ -233,64 +253,210 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
   }
 
   const podiumFloorY=6.78;
-  box(base,concrete,93.0,6.7,101.8,0,3.35,0);
-  box(base,promenadeFloor,111.8,.28,129.3,0,podiumFloorY-.14,0);
-  const darkCeiling=mat(0x5d5a50,{map:repeat(columnTexture,6,2)});
-  const wallPanels=[
-    [[-40,-19], [16,30], [38,43]],
-    [[-50,-36],[-22,-8],[17,47]],
-    [[-43,-21],[-7,4],[23,42]],
-    [[-49,-31],[-17,-5],[21,37],[44,49]]
-  ];
-  const foyerCut=[[-16,14],[-7,16],[5,22],[-3,19]];
-  for(const [i,angle] of faceAngles.entries()){
-    const distance=i%2===0?44.6:41.25;
-    const f=side(base,"recessed_glass_and_concrete_entry",angle,distance);
-    const [doorLeft,doorRight]=foyerCut[i];
-    const limits=i%2===0?45:50;
-    const opaquePanels=wallPanels[i];
-    const frontStops=[-limits,...opaquePanels.flat(),limits].sort((a,b)=>a-b);
-    for(let n=0;n<frontStops.length-1;n++){
-      const left=frontStops[n],right=frontStops[n+1];
-      if(right-left<.05) continue;
-      const x=(left+right)/2;
-      if(opaquePanels.some(([a,b])=>x>a&&x<b)){
-        box(f,warmerConcrete,right-left,9.44,2.55,x,11.48,-.86);
-      }else{
-        plane(f,lobbyGlass,right-left,8.89,x,11.36,.205);
-        for(let s=left+.29;s<right;s+=1.69){
-          box(f,edge,.072,9.16,.19,s,11.35,.24);
-          if(s>=doorLeft&&s<=doorRight) box(f,steel,.05,1.24,.17,s+.43,8.06,.30);
+  const groundTimber=mat(0xafa48e,{map:repeat(boardPaving,8,8)});
+  const timberTrim=mat(0xa18461);
+  const shadowGlass=mat(0x354647,{roughness:.29,metalness:.11});
+  const brushed=mat(0x898e86,{roughness:.47,metalness:.38});
+  const offWhite=mat(0xb9bab0);
+  const terrazzo=mat(0x88857a);
+  const groundHalls=group("ground_floor_approaches",base);
+  const westEntry=side(groundHalls,"art_park_entrance_and_main_hall",-Math.PI/2,38.7);
+  const northEntry=side(groundHalls,"artist_square_entrance",Math.PI,42.65);
+  const eastEntry=side(groundHalls,"east_entrance_and_cinema",Math.PI/2,40.1);
+  const horizon=group("horizon_terrace_and_waterfront_entrance",base);
+  const ceilingY=canopyY-.16;
+  const roomH=ceilingY-podiumFloorY;
+  function floorBlock(p,m,x0,x1,z0,z1,y,thickness){
+    box(p,m,x1-x0,thickness,z1-z0,(x0+x1)/2,y-thickness/2,(z0+z1)/2);
+  }
+  function wallRun(p,m,a,b,y0,y1,depth){
+    const mid=a.map((x,i)=>(x+b[i])/2);
+    const angle=Math.atan2(a[1]-b[1],b[0]-a[0]);
+    const spin=new T.Quaternion().setFromAxisAngle(up,angle);
+    object(p,unitBox,m,v(mid[0],(y0+y1)/2,mid[1]),[Math.hypot(b[0]-a[0],b[1]-a[1]),y1-y0,depth],spin);
+  }
+  function crossWall(p,x0,x1,z,y0=podiumFloorY,y1=ceilingY,material=concrete){
+    wallRun(p,material,[x0,z],[x1,z],y0,y1,.62);
+  }
+  function sideWall(p,x,z0,z1,y0=podiumFloorY,y1=ceilingY,material=concrete){
+    wallRun(p,material,[x,z0],[x,z1],y0,y1,.64);
+  }
+  function glassFront(p,x0,x1,z,y0,y1,{door,spacing=1.68}={}){
+    const sill=y0+.105, lintel=y1-.13;
+    const doorStop=door??[];
+    const stops=[x0,...doorStop,x1];
+    for(let i=0;i<stops.length-1;i++){
+      const start=stops[i],end=stops[i+1],leaves=door&&i===1;
+      const count=leaves?4:Math.ceil((end-start)/spacing);
+      for(let j=0;j<count;j++){
+        const a=start+(end-start)*j/count,b=start+(end-start)*(j+1)/count;
+        if(leaves){
+          const top=sill+3.12;
+          plane(p,lobbyGlass,b-a-.094,top-sill,(a+b)/2,(top+sill)/2,z+.14);
+          box(p,recess,b-a-.045,.085,.09,(a+b)/2,top,z+.155);
+          box(p,recess,.052,top-sill,.09,b-.032,(sill+top)/2,z+.16);
+          cylinder(p,brushed,.035,.54,b-.24,sill+1.19,z+.24);
+          plane(p,lobbyGlass,b-a-.05,lintel-top,(a+b)/2,(lintel+top)/2,z);
+        }else{
+          plane(p,lobbyGlass,b-a-.055,lintel-sill,(a+b)/2,(sill+lintel)/2,z);
+          box(p,edge,b-a,.043,.07,(a+b)/2,sill+(lintel-sill)*.448,z+.034);
         }
-        box(f,edge,right-left,.105,.18,x,11.39,.27);
-        box(f,concrete,right-left,.20,.31,x,15.83,.15);
-        box(f,blackGlass,right-left,7.65,.31,x,10.61,-6.45);
-        box(f,darkCeiling,right-left,.37,6.2,x,15.58,-3.1);
-        for(let s=left+.65;s<right;s+=1.56)
-          box(f,lampWhite,.18,.052,4.63,s,15.382,-3.45);
+        box(p,recess,.066,lintel-sill,.11,a,(sill+lintel)/2,z+.018);
       }
     }
-    for(const [x,w] of [[-40,2.12],[-16,1.49],[22,1.88],[40,2.07]]){
-      box(f,concrete,w,9.52,1.51,x,11.55,8.04);
-    }
-    if(i===0||i===3) label(f,i===3?13:18,10.53,.41,5.9,2.20,"M+");
-    if(i===2) label(f,-12.5,10.72,.44,7.8,2.1,"M+","上／落客區   Pickup–Drop-off");
-    if(i===1) label(f,-29,10.58,.41,5.9,1.95,"M+");
-
-    const lampSet=group("market_inspired_pendant_lamps",f);
-    for(let j=0;j<10;j++){
-      const x=(doorLeft+doorRight)/2+(j-4.5)*1.86;
-      const z=6.80+(j%2)*2.63;
-      const endY=10.05+(j%3)*.23;
-      for(let k=0;k<3;k++){
-        const a=k/3*Math.PI*2;
-        beam(lampSet,warmerSteel,v(x+.95*Math.sin(a),15.95,z+.95*Math.cos(a)),
-          v(x,endY+.10,z),.023,.023,true);
-      }
-      object(lampSet,lampDome,warmerSteel,v(x,endY,z),[1,.78,1]);
-      cylinder(lampSet,lampWhite,.718,.064,x,endY-.02,z);
+    box(p,recess,.066,lintel-sill,.116,x1,(sill+lintel)/2,z+.019);
+    for(const y of [sill,lintel]) box(p,edge,x1-x0,.116,.168,(x0+x1)/2,y,z+.045);
+  }
+  function lightStrips(p,x0,x1,z0,z1,y){
+    const start=Math.ceil(x0/.95)*.95;
+    for(let a=start;a<x1;a+=.95){
+      box(p,recess,.162,.075,z1-z0,a,y,(z0+z1)/2);
+      box(p,lampWhite,.062,.025,z1-z0-.12,a,y-.044,(z0+z1)/2);
     }
   }
+  function suspendedLights(p,positions,y){
+    for(const [x,z,bottom,scale] of positions){
+      for(let k=0;k<3;k++){
+        const a=k/3*Math.PI*2;
+        beam(p,warmerSteel,v(x+scale*.94*Math.sin(a),y,z+scale*.94*Math.cos(a)),
+          v(x,bottom+.11,z),.027,.027,true);
+      }
+      object(p,lampDome,warmerSteel,v(x,bottom,z),[scale,scale*.76,scale]);
+      cylinder(p,lampWhite,scale*.707,.061,x,bottom-.026,z);
+    }
+  }
+  // Open the west forecourt and the two lower-level harbour approaches in the base.
+  floorBlock(base,concrete,-46.5,46.5,-51,37.5,podiumFloorY-.29,6.45);
+  floorBlock(base,concrete,-46.5,-15,37.5,52.5,podiumFloorY-.29,6.45);
+  floorBlock(base,concrete,8,46.5,37.5,52.5,podiumFloorY-.29,6.45);
+  floorBlock(base,promenadeFloor,-57.2,57.2,-63.3,43.2,podiumFloorY,.26);
+  floorBlock(base,promenadeFloor,-57.2,-16.3,43.2,64.65,podiumFloorY,.26);
+  floorBlock(base,promenadeFloor,9.7,57.2,43.2,64.65,podiumFloorY,.26);
+
+  // G/F: the Art Park doors sit between two projecting concrete volumes.
+  crossWall(westEntry,-61.5,1.8,13.1);
+  crossWall(westEntry,16.8,38.1,11.4);
+  crossWall(westEntry,38.1,58.7,7.45);
+  sideWall(westEntry,1.8,-9.7,13.1);
+  sideWall(westEntry,16.8,-7.0,11.4);
+  sideWall(westEntry,38.1,7.45,11.4);
+  glassFront(westEntry,1.8,16.8,-.15,podiumFloorY,14.6,{door:[4.3,13.7]});
+  label(westEntry,-1.9,9.84,13.48,4.74,1.84,"M+");
+  // The recessed lintel and return cheeks remain visible through the portico.
+  box(westEntry,warmerConcrete,15.76,1.16,13.88,9.28,15.51,6.58);
+  box(westEntry,offWhite,18.62,.182,14.07,8.87,15.94,15.0);
+  for(let i=0;i<6;i++) box(westEntry,edge,18.58,.012,.036,8.87,15.844,9.10+i*2.18);
+  lightStrips(westEntry,2.13,16.51,-.15,11.75,14.53);
+  lightStrips(westEntry,4.3,15.9,-8.8,-.18,14.65);
+  floorBlock(westEntry,terrazzo,1.52,20.2,-11.8,.14,podiumFloorY+.018,.061);
+  sideWall(westEntry,18.3,-11.8,-3.5,podiumFloorY,13.98,warmerConcrete);
+  crossWall(westEntry,3.0,10.8,-11.8,podiumFloorY,13.98,warmerConcrete);
+  box(westEntry,concrete,4.15,1.17,1.67,14.11,7.405,-7.8);
+  box(westEntry,offWhite,4.31,.106,1.78,14.11,7.999,-7.8);
+  box(westEntry,brushed,.105,1.33,.105,2.28,7.435,10.7);
+  const parkPortico=group("art_park_concrete_piers",westEntry);
+  for(const [x,z,w,d] of [[-16,18.1,2.72,1.8],[19.4,16.1,2.65,1.72],[41.65,13.55,2.03,1.85]]){
+    box(parkPortico,concrete,w,roomH,d,x,podiumFloorY+roomH/2,z);
+  }
+  suspendedLights(westEntry,[[5.1,8.4,10.1,.84],[9.8,9.7,10.3,.76],[13.8,8.7,9.95,.75],
+    [18.75,9.4,10.22,.64],[9.06,4.24,10.27,.58],[13.75,4.4,10.02,.66]],ceilingY);
+
+  // The north and east doors flank the main hall and have their own setbacks.
+  crossWall(northEntry,-54.9,-14.8,8.25);
+  crossWall(northEntry,14.8,55,13.15);
+  sideWall(northEntry,-14.8,-2.6,8.25);
+  sideWall(northEntry,14.8,-2.6,13.15);
+  glassFront(northEntry,-14.7,14.7,-2.6,podiumFloorY,15.31,{door:[-8.45,3.7],spacing:2.01});
+  box(northEntry,concrete,29.8,.64,12.6,0,15.73,3.46);
+  for(const u of [-17.5,17.9]) box(northEntry,concrete,2.4,roomH,1.92,u,podiumFloorY+roomH/2,17.28);
+  label(northEntry,19.2,9.6,13.52,4.4,1.69,"M+");
+  lightStrips(northEntry,-14.5,14.66,-.5,7.7,15.365);
+  suspendedLights(northEntry,[[-11.9,13.29,10.33,.92],[-5.26,14.88,9.95,1.03],
+    [2.26,12.2,10.51,.84],[7.7,15.5,10.21,.92],[12.65,11.82,10.1,.82],
+    [-8.6,8.84,10.59,.73],[-1.8,7.9,10.34,.83],[4.85,9.77,10.52,.63],
+    [10.25,7.8,9.99,.71]],ceilingY);
+  crossWall(eastEntry,-59.5,-33.3,9.7);
+  crossWall(eastEntry,-18.1,-13,11.2);
+  crossWall(eastEntry,17.1,26.5,12.6);
+  crossWall(eastEntry,48.0,62.2,9.6);
+  glassFront(eastEntry,-33.3,-18.1,4.35,podiumFloorY,14.8,{door:[-30.91,-21.25]});
+  glassFront(eastEntry,-13,17.1,-3.6,podiumFloorY,14.1,{door:[-4.8,7.3]});
+  glassFront(eastEntry,26.5,48,7.9,podiumFloorY,14.9);
+  for(const [u,depth] of [[-33.3,5.35],[-18.1,6.85],[-13,14.8],[17.1,16.2],[26.5,4.70],[48,1.7]]){
+    sideWall(eastEntry,u,4.35-depth,4.35+depth*.45);
+  }
+  for(const u of [-45.55,-18,23.28,52.4]) box(eastEntry,concrete,2.13,roomH,1.28,u,podiumFloorY+roomH/2,15.25);
+  lightStrips(eastEntry,-12.62,16.83,-3.6,4.22,14.24);
+
+  // South: a timber terrace cuts into the centre of the podium above the B1 entrance.
+  const south=side(groundHalls,"harbour_level_recesses",0,44.9);
+  crossWall(south,-49,-17.6,7.62);
+  crossWall(south,12.7,55.8,9.1);
+  sideWall(south,-17.6,-6.2,11.55);
+  sideWall(south,12.7,-6.2,13.15);
+  glassFront(south,-14.2,9.8,-6.2,podiumFloorY,15.3,{door:[-7.6,3.36]});
+  floorBlock(horizon,groundTimber,-16.3,9.7,43.2,49.7,6.69,.36);
+  const terraceTiers=group("horizon_terrace_timber_seating_and_steps",horizon);
+  for(let i=0;i<6;i++){
+    const z=49.7+2.25*i,y=6.67-.46*(i+1);
+    floorBlock(terraceTiers,concrete,-16.3,9.7,z,z+2.25,y,.56);
+    floorBlock(terraceTiers,groundTimber,-16.19,9.59,z+.06,z+2.20,y+.086,.085);
+    if(i%2===1) floorBlock(terraceTiers,timberTrim,-14.9,-3.03,z-.23,z+.45,y+.255,.17);
+    for(let j=0;j<3;j++){
+      const d=z+.75*j;
+      floorBlock(terraceTiers,groundTimber,5.59,9.69,d,d+.754,y+.083+.145*(2-j),.235);
+    }
+  }
+  for(const x of [-16.28,9.72]){
+    box(horizon,concrete,.75,3.18,13.74,x,5.26,55.75);
+    beam(horizon,edge,v(x,7.49,49.55),v(x,4.80,63.29),.049,.055,true);
+    for(let i=0;i<9;i++){
+      const zz=49.62+i*1.70;
+      cylinder(horizon,steel,.027,1.02,x,7.86-i*.338,zz);
+    }
+  }
+  floorBlock(horizon,concrete,-16.18,9.58,47.6,62.61,4.16,.72);
+  for(const x of [-15.18,8.63]){
+    box(horizon,concrete,1.38,4.32,7.15,x,2.21,56.46);
+    box(horizon,concrete,1.79,.54,13.49,x,4.17,55.66);
+  }
+  for(const [x,z,w,d] of [[-44.1,57.9,2.5,3.15],[-18.1,55.25,2.46,2.1],[13.4,56.0,2.25,1.91],[43.7,60.2,2.57,2.55]]){
+    box(horizon,concrete,w,roomH,d,x,podiumFloorY+roomH/2,z);
+  }
+  floorBlock(horizon,promenadeFloor,-39.2,34.7,50.4,70.4,.695,.27);
+  crossWall(horizon,-46.3,-14.95,51.35,.64,6.43,concrete);
+  crossWall(horizon,12.76,46.85,51.35,.64,6.43,concrete);
+  glassFront(horizon,-14.95,12.76,48.05,.65,6.34,{door:[-8.39,2.45],spacing:1.94});
+  crossWall(horizon,-12.8,10.8,36.95,.66,6.4,shadowGlass);
+  lightStrips(horizon,-13.5,10.8,47.74,53.05,6.41);
+  suspendedLights(horizon,[[-10.6,55.72,3.71,.61],[-3.89,54.30,3.62,.58],[2.24,54.25,3.46,.54],[9.1,55.52,3.74,.58]],6.37);
+
+  // Public access next to the Learning Hub. Model the visible approach flights and rail profiles.
+  function accessEscalator(p,x,z0,z1,y0,y1){
+    const run=z1-z0,w=2.03,steps=Math.ceil(Math.abs(run)/.43);
+    for(let i=0;i<steps;i++){
+      const a=i/steps,b=(i+1)/steps,za=z0+run*a,zb=z0+run*b;
+      const y=y0+(y1-y0)*a;
+      floorBlock(p,brushed,x-w/2,x+w/2,Math.min(za,zb),Math.max(za,zb)+.004,y,.164);
+      box(p,recess,w-.105,.02,.038,x,y+.01,za);
+    }
+    for(const s of [-1,1]){
+      const xx=x+s*(w/2+.074);
+      beam(p,brushed,v(xx,y0-.53,z0),v(xx,y1-.53,z1),.21,1.06);
+      beam(p,edge,v(xx,y0+1.01,z0-.05),v(xx,y1+1.01,z1),.086,.104,true);
+      for(let i=0;i<=7;i++){
+        const t=i/7,z=z0+run*t,y=y0+(y1-y0)*t;
+        cylinder(p,brushed,.021,1.02,xx,y+.51,z);
+      }
+    }
+  }
+  const escalators=group("art_park_public_escalator_approaches",base);
+  for(const [x,z] of [[-53.3,64.8],[-20.3,61.7]]){
+    for(const off of [-1.14,1.14]) accessEscalator(escalators,x+off,z,z-16.85,6.79,14.32);
+    box(escalators,concrete,5.86,.49,2.66,x,14.03,z-17.88);
+    for(const side of [-1,1]) box(escalators,concrete,.4,roomH,2.7,x+side*2.9,podiumFloorY+roomH/2,z-17.85);
+  }
+
   const stair=group("art_park_public_stairs",park);
   for(let i=0;i<30;i++){
     const h=.216*(i+1);
@@ -307,11 +473,11 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
   // The broad harbour and east landings follow the podium edge.
   box(park,promenadeFloor,146,.46,150,-.85,.21,1.3);
   box(park,promenadeFloor,111.1,.38,20.7,0,.47,70.2);
-  box(park,concrete,25.50,6.25,83.6,-55.90,3.39,-17.55);
-  box(park,promenadeFloor,25.66,.31,83.60,-55.90,6.625,-17.55);
+  box(park,concrete,29.9,6.25,88.5,-58.15,3.39,-19.35);
+  box(park,promenadeFloor,30.08,.31,88.5,-58.15,6.628,-19.35);
   const ramp=new T.BufferGeometry();
   ramp.setAttribute("position",new T.Float32BufferAttribute([
-    -79.1,.45,-59.35,-79.1,.45,24.25,-68.65,6.78,-59.35,-68.65,6.78,24.25
+    -81,.45,-63.6,-81,.45,24.67,-73.19,6.78,-63.6,-73.19,6.78,24.67
   ],3));
   ramp.setIndex([0,1,2,1,3,2]);
   ramp.computeVertexNormals();
@@ -342,65 +508,217 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
     tree(park,x,z,.83+base,h);
   }
 
-  function shapePatch(p,m,points,y,smooth=true){
-    const outline=new T.Shape();
-    outline.moveTo(points[0][0],-points[0][1]);
-    if(smooth) outline.splineThru(points.slice(1).concat([points[0]]).map(([x,z])=>new T.Vector2(x,-z)));
-    else for(const [x,z] of points.slice(1)) outline.lineTo(x,-z);
-    outline.closePath();
-    const item=mesh(p,new T.ShapeGeometry(outline,28),m,0,y);
-    item.rotation.x=-Math.PI/2;
-    return item;
+  const roofY=28.214;
+  const deckGroup=group("roof_promenade_and_visitable_paths",landscape);
+  const garden=group("mapped_roof_garden_planting_beds",landscape);
+  const roofDetails=group("roof_access_and_service_structures",landscape);
+  const deckMat=mat(0xb7b29f,{map:repeat(boardPaving,5.6,4.5)});
+  const bedKerb=mat(0x6f7664);
+  const metalRoof=mat(0x3c4d4a,{roughness:.49,metalness:.24});
+  const roofGlazing=mat(0x607476,{roughness:.33,metalness:.19});
+  const raisedTimber=mat(0xaca38b);
+  const darkRib=mat(0x273832,{roughness:.61});
+  const skirt=mat(0x303c33);
+  const plantPalette=[[0x586e4c,0x607b46,0x537344],[0x82964c,0x889b57,0x789050],
+    [0x814a50,0x763d4b,0x865057]].map(family=>family.map(c=>mat(c)));
+  const tuft=new T.BufferGeometry();
+  const leaves=[];
+  for(let i=0;i<9;i++){
+    const a=i*Math.PI*2/9, x=Math.cos(a), z=Math.sin(a);
+    const h=.72+(i%3)*.14;
+    leaves.push(-z*.14,0,x*.14,z*.14,0,-x*.14,x*.77,h,z*.77);
+    leaves.push(-z*.1+x*.24,.25,x*.1+z*.24,z*.1+x*.24,.25,-x*.1+z*.24,x*.91,h*.76,z*.91);
   }
-  const sandyRoof=mat(0xb4ac98,{map:repeat(paving,12,12),side:T.DoubleSide});
-  const roofPaving=mesh(landscape,new T.PlaneGeometry(116.72,132.6),sandyRoof,0,28.214,0);
-  roofPaving.rotation.x=-Math.PI/2;
-  for(const [x,z,w,d,k] of [
-    [-41,17,19,13,2],[-17,17,17,10,4],[8,16,18,10,1],[34,16,22,12,2],
-    [-43,36,15,14,4],[-18,34,15,14,1],[7,37,20,11,3],[37,35,19,18,0],
-    [-41,55,22,13,0],[-12,54,24,13,5],[15,55,18,10,1],[42,54,19,15,4],
-    [-41,-18,16,14,1],[-17,-15,20,12,0],[12,-18,25,12,3],[41,-15,19,13,2],
-    [-41,-44,20,24,4],[-9,-45,17,19,0],[16,-56,18,9,1],[39,-55,19,11,2]
-  ]){
-    const bends=[[-.49,-.09],[-.28,-.50],[.11,-.39],[.46,-.22],[.49,.12],[.22,.44],[-.11,.43],[-.46,.18]];
-    const island=bends.map(([u,t])=>[x+(u+(parkSeed()-.5)*.27)*w,z+(t+(parkSeed()-.5)*.29)*d]);
-    shapePatch(landscape,gardenTones[k],island,28.247);
-    const strip=island.map(([xx,zz])=>[x+(xx-x)*.64+.965,z+(zz-z)*.61-.59]);
-    shapePatch(landscape,gardenTones[(k+3)%gardenTones.length],strip,28.265);
-    for(let i=0;i<24;i++){
-      const a=i*2.388;
-      const radius=.17+parkSeed()*.78;
-      const dx=Math.cos(a)*w*.45*radius,dz=Math.sin(a)*d*.38*radius;
-      const r=.45+parkSeed()*.62;
-      object(landscape,leaf,leafTones[(i+k)%leafTones.length],
-        v(x+dx,28.45+r*.10,z+dz),[r,.29+r*.21,r*.91]);
+  tuft.setAttribute("position",new T.Float32BufferAttribute(leaves,3));
+  tuft.computeVertexNormals();
+  plantPalette.flat().forEach(m=>{m.side=T.DoubleSide;});
+  const turf=art(256,256,(ctx,w,h)=>{
+    const rng=random(905);
+    ctx.fillStyle="#c7c3ac";ctx.fillRect(0,0,w,h);
+    for(let i=0;i<4800;i++){
+      ctx.fillStyle=rng()>.48?"#f3eacd35":"#544c3239";
+      const size=.35+rng()*3.9;
+      ctx.fillRect(rng()*w,rng()*h,size,size*(.5+rng()));
+    }
+  });
+  const plantedColors=[0x697a49,0x607345,0x657850,0x7b653d,0x66533d,0x735744]
+    .map(c=>mat(c,{map:repeat(turf,5,5)}));
+  floorBlock(deckGroup,deckMat,-58,58,-66,roofStair.z0,roofY,.073);
+  floorBlock(deckGroup,deckMat,-58,roofStair.x0,roofStair.z0,roofStair.z1,roofY,.073);
+  floorBlock(deckGroup,deckMat,roofStair.x1,58,roofStair.z0,roofStair.z1,roofY,.073);
+  floorBlock(deckGroup,deckMat,-58,58,roofStair.z1,66,roofY,.073);
+
+  function curvedOutline(points){
+    const curve=new T.CatmullRomCurve3(points.map(([x,z])=>v(x,0,z)),true,"centripetal");
+    return curve.getPoints(points.length*3).slice(0,-1).map(c=>[
+      T.MathUtils.clamp(c.x,-57.63,57.63),T.MathUtils.clamp(c.z,-65.79,65.79)
+    ]);
+  }
+  function includesPoint(points,x,z){
+    let contained=false;
+    for(let i=0,j=points.length-1;i<points.length;j=i++){
+      const [ax,az]=points[i],[bx,bz]=points[j];
+      if((az>z)!==(bz>z) && x<(bx-ax)*(z-az)/(bz-az)+ax) contained=!contained;
+    }
+    return contained;
+  }
+  function plantingBed(name,points,k){
+    const smooth=curvedOutline(points);
+    const path=new T.Shape(smooth.map(([x,z])=>new T.Vector2(x,-z)));
+    if(name==="South pavilion garden"){
+      path.holes.push(new T.Path([[-46,37.8],[-12.6,37.8],[-12.6,57.2],[-46,57.2]]
+        .map(([x,z])=>new T.Vector2(x,-z))));
+    }
+    const geom=new T.ExtrudeGeometry(path,{depth:k%5===0?.34:.19,bevelEnabled:false,curveSegments:1});
+    const uv=geom.attributes.uv;
+    for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)/10.1,uv.getY(i)/10.1);
+    const bed=mesh(garden,geom,[plantedColors[k%plantedColors.length],bedKerb],0,roofY+.016,0);
+    bed.name=name;
+    bed.rotation.x=-Math.PI/2;
+    const minX=Math.min(...points.map(p=>p[0])),maxX=Math.max(...points.map(p=>p[0]));
+    const minZ=Math.min(...points.map(p=>p[1])),maxZ=Math.max(...points.map(p=>p[1]));
+    for(let z=minZ+.8;z<maxZ;z+=1.38) for(let x=minX+.8;x<maxX;x+=1.41){
+      const dx=x+(parkSeed()-.5)*.86,dz=z+(parkSeed()-.5)*.84;
+      if(!includesPoint(smooth,dx,dz)||!includesPoint(smooth,dx+.32,dz)||!includesPoint(smooth,dx-.32,dz)
+        ||!includesPoint(smooth,dx,dz+.32)||!includesPoint(smooth,dx,dz-.32)) continue;
+      const northLight=dx>16.9&&dx<39.7&&dz>-63.8&&dz<-23.6;
+      const towerClearance=Math.abs(dz)<5.9;
+      const serviceBlock=dx>-46.6&&dx<-11.6&&dz>36.4&&dz<57.5;
+      const access=dx>-10.1&&dx<.6&&dz>35.1&&dz<44.6;
+      const lift=dx>-48.5&&dx<-43.5&&dz>25.5&&dz<30.9;
+      if(northLight||towerClearance||serviceBlock||access||lift) continue;
+      const radius=.52+parkSeed()*.47;
+      const terrain=Math.sin(dx*.128+dz*.12+k*1.2)+.62*Math.sin(dz*.31-dx*.19+k*2.3);
+      const family=terrain>.84 ? (k%4===0?2:1) : terrain<-.94&&k>7 ? 2 : 0;
+      const shrub=plantPalette[family][Math.floor(parkSeed()*3)];
+      const height=.41+parkSeed()*.35;
+      object(garden,family===2?tuft:leaf,shrub,v(dx,roofY+.39,dz),[radius,height,radius*.91]);
+      if(parkSeed()>.37) object(garden,tuft,shrub,v(dx+.20,roofY+.32,dz-.19),[radius*.76,height+.17,radius*.75]);
     }
   }
-  const pavilion=group("low_roof_garden_pavilions",landscape);
-  box(pavilion,facadeGreen,19.7,3.25,12.24,-35.6,29.84,43.45);
-  box(pavilion,facadeGreen,14.05,3.50,15.6,32.8,29.96,-37.2);
-  box(pavilion,blackGlass,19.25,2.63,.19,-35.60,29.60,49.62);
-  const skylight=mat(0x657c77,{metalness:.15,roughness:.38});
-  const frame=group("north_garden_sawtooth_skylights",landscape);
-  for(let i=0;i<10;i++){
-    const x=-45.5+i*4.6;
-    const prism=mesh(frame,new T.PlaneGeometry(4.30,12.16),skylight,x,29.37,-52.8);
-    prism.rotation.x=-Math.PI/2+.14;
-    box(frame,roofStone,4.52,.24,12.33,x,28.39,-52.8);
-    beam(frame,edge,v(x-2.12,30.18,-46.74),v(x-2.12,28.48,-58.9),.19,.27);
-    beam(frame,edge,v(x+2.12,30.18,-46.74),v(x+2.12,28.48,-58.9),.19,.27);
+  const plantingOutlines=[
+    ["North west bank",[[-57.2,-65.4],[-32.9,-65.4],[-34.4,-61.9],[-38.3,-55.3],[-39.1,-45.5],[-40.9,-38.5],[-46.1,-31.3],[-48.1,-21.6],[-51.8,-13.6],[-57.1,-10.1]]],
+    ["North east bank",[[-32.2,-65.4],[57.2,-65.4],[57.2,-9.2],[52.4,-13.1],[41.8,-14.1],[36.7,-16.4],[29.9,-19.2],[23.9,-20.1],[16.4,-20.4],[11.7,-23.6],[9.5,-30.8],[8.5,-35.5],[2.9,-40.9],[-5.0,-42.7],[-12.1,-44.8],[-17.8,-47.9],[-21.8,-54.6],[-26.6,-60.0]]],
+    ["North west kidney",[[-32.8,-42.3],[-29.5,-42.8],[-26.6,-40.6],[-24.3,-35.3],[-23.4,-30.1],[-25.0,-26.9],[-28.6,-27.2],[-32.9,-29.0],[-35.3,-32.0],[-35.8,-35.7],[-34.7,-40.0]]],
+    ["North central island",[[-20.0,-44.4],[-16.9,-44.6],[-11.3,-41.6],[-5.4,-40.0],[-0.2,-38.5],[4.1,-35.3],[6.5,-32.0],[5.0,-29.2],[1.1,-27.2],[-5.2,-26.2],[-9.5,-23.7],[-12.6,-21.1],[-15.5,-20.6],[-17.3,-24.3],[-18.7,-28.8],[-19.8,-34.3],[-20.9,-40.0]]],
+    ["North small island",[[-31.1,-22.5],[-28.8,-24.3],[-26.8,-23.4],[-24.8,-21.1],[-24.3,-18.7],[-26.3,-16.2],[-29.2,-15.2],[-31.3,-16.9],[-32.2,-19.5]]],
+    ["North tower verge",[[-54.4,-6.6],[-49.9,-9.6],[-44.6,-11.5],[-41.8,-10.4],[-39.6,-9.2],[-37.1,-9.2],[-33.5,-11.1],[-29.3,-12.4],[-26.5,-11.0],[-24.5,-8.1],[-24.8,-6.2]]],
+    ["North central verge",[[-19.6,-7.4],[-17.5,-12.0],[-14.4,-14.3],[-10.3,-18.0],[-6.8,-17.4],[-2.5,-15.7],[0.4,-14.6],[3.8,-14.1],[6.8,-14.6],[11.5,-15.7],[15.3,-16.2],[19.1,-13.9],[20.5,-11.1],[21.4,-7.3]]],
+    ["North east tower verge",[[25.0,-7.1],[27.0,-10.6],[29.3,-13.4],[32.6,-13.6],[37.1,-10.8],[42.5,-9.6],[47.9,-11.5],[52.6,-11.3],[54.9,-7.8],[54.7,-6.2],[45.4,-6.2],[34.9,-6.6]]],
+    ["South low west beds",[[-53.8,7.1],[-24.1,7.1],[-24.8,11.3],[-27.5,14.3],[-30.8,15.3],[-34.2,13.8],[-36.4,11.5],[-39.6,9.4],[-42.7,9.6],[-45.7,11.1],[-49.1,12.0],[-52.2,10.4]]],
+    ["South tower islands",[[-19.3,5.5],[21.4,6.0],[20.9,11.8],[20.2,16.4],[18.4,18.5],[14.8,20.8],[8.1,22.0],[3.2,21.1],[-0.9,20.1],[-4.3,18.3],[-7.6,17.1],[-12.2,16.9],[-16.6,19.5],[-18.9,16.6],[-19.6,11.1]]],
+    ["South east tower verge",[[25.7,6.4],[54.0,6.4],[53.1,10.3],[49.7,13.1],[45.4,13.9],[40.0,11.7],[37.4,10.1],[33.3,11.0],[29.7,13.2],[26.8,13.2],[25.2,11.3]]],
+    ["West planting island",[[-51.5,19.0],[-49.7,15.5],[-46.4,15.0],[-43.4,16.9],[-41.0,18.3],[-37.6,17.3],[-34.2,17.4],[-32.6,20.1],[-33.7,22.7],[-36.5,24.3],[-43.2,25.1],[-48.1,25.0],[-50.4,23.0]]],
+    ["South east crescent",[[23.0,18.7],[27.0,18.7],[31.1,20.8],[36.2,22.7],[40.1,22.3],[45.4,19.4],[48.6,16.7],[51.1,16.9],[52.0,19.7],[50.0,23.4],[45.7,26.5],[40.9,29.2],[36.4,30.6],[31.9,30.2],[27.5,28.7],[23.2,25.7],[21.4,22.9]]],
+    ["South central island",[[4.7,27.8],[9.4,24.6],[12.4,23.9],[16.7,25.1],[20.5,27.8],[24.1,30.9],[25.0,34.3],[21.4,35.3],[17.1,35.1],[13.0,36.5],[8.8,37.2],[5.9,36.4],[4.3,34.1]]],
+    ["South pavilion garden",[[-51.3,36.0],[-47.9,33.2],[-44.3,34.8],[-40.1,36.4],[-34.4,36.4],[-31.7,35.3],[-31.1,32.0],[-27.5,29.2],[-22.9,27.6],[-17.3,28.5],[-13.0,30.6],[-9.7,31.1],[-5.4,29.2],[-3.1,28.1],[0.2,33.4],[-0.4,37.1],[-9.7,37.6],[-12.4,43.2],[-12.2,47.8],[-7.9,50.4],[-2.0,45.3],[-0.5,47.6],[-1.1,52.8],[-2.9,57.6],[-7.4,59.1],[-13.9,57.6],[-18.2,57.7],[-23.0,58.6],[-27.4,58.6],[-33.3,60.0],[-37.6,58.6],[-43.2,58.3],[-49.1,57.7],[-51.1,54.6],[-52.0,47.8],[-51.8,42.0]]],
+    ["South lower middle island",[[6.7,49.0],[8.8,46.3],[12.1,45.6],[14.6,48.6],[15.7,52.3],[16.2,56.7],[14.8,59.8],[12.2,60.5],[9.4,59.1],[7.4,56.2],[5.6,52.7]]],
+    ["South east middle island",[[36.0,35.7],[39.4,33.7],[43.7,33.2],[47.9,33.9],[50.8,36.5],[50.4,39.9],[48.8,43.0],[45.5,45.6],[41.8,46.7],[38.5,45.5],[36.0,42.3],[35.3,39.3]]],
+    ["South east large island",[[35.6,55.6],[39.4,52.0],[43.6,49.9],[47.7,49.7],[50.8,51.4],[52.6,54.4],[51.8,57.7],[48.8,59.8],[43.7,61.4],[38.7,61.2],[35.5,59.5],[34.6,58.1]]],
+    ["Harbour perimeter",[[-56.9,58.6],[-53.8,62.6],[-48.8,64.7],[-42.7,64.2],[-37.8,63.5],[-33.7,63.7],[-28.4,64.9],[-20.2,63.9],[-12.2,64.6],[-7.2,64.0],[-2.7,61.9],[1.3,60.5],[4.7,62.5],[9.9,64.4],[14.4,65.1],[18.9,64.2],[23.2,63.2],[27.9,63.0],[32.2,63.7],[37.3,64.7],[42.5,64.7],[49.0,64.2],[53.6,62.1],[55.6,59.5],[56.3,53.5],[55.6,46.5],[55.6,40.0],[55.1,33.0],[56.2,26.2],[56.9,18.1],[57.2,10.1],[57.4,64.0],[57.2,65.4],[-57.1,65.4]]],
+    ["West perimeter",[[-57.2,11.8],[-55.8,13.8],[-54.7,18.1],[-53.8,23.6],[-54.4,28.7],[-55.8,34.4],[-56.0,40.6],[-57.1,44.9],[-57.4,51.3]]],
+  ];
+  plantingOutlines.forEach(([name,points],i)=>plantingBed(name,points,i));
+
+  // L3 map outlines use metres from the centre of the 117 × 133 m podium.
+  // The roof uses one long north-east bank of sawtooth skylights.
+  const skylights=group("north_east_sawtooth_skylight_bank",roofDetails);
+  const skyWest=17.9,skyEast=39.1,skyNorth=-63.6,skySouth=-24.0;
+  floorBlock(skylights,skirt,skyWest-.25,skyEast+.25,skyNorth-.24,skySouth+.24,roofY+.55,.52);
+  const pitch=(skySouth-skyNorth)/12;
+  for(let i=0;i<12;i++){
+    const z=skyNorth+i*pitch;
+    const top=roofY+2.67, bottom=roofY+.52;
+    const verts=[skyWest,top,z,skyEast,top,z,skyEast,bottom,z+pitch,skyWest,bottom,z+pitch];
+    const slope=new T.BufferGeometry();
+    slope.setAttribute("position",new T.Float32BufferAttribute(verts,3));
+    slope.setIndex([0,2,1,0,3,2]);slope.computeVertexNormals();
+    mesh(skylights,slope,metalRoof);
+    box(skylights,roofGlazing,skyEast-skyWest,2.13,.067,(skyWest+skyEast)/2,(top+bottom)/2,z+.036);
+    box(skylights,steel,skyEast-skyWest+.25,.099,.161,(skyWest+skyEast)/2,top,z+.08);
+    for(let j=0;j<13;j++){
+      const x=skyWest+(skyEast-skyWest)*j/12;
+      beam(skylights,edge,v(x,bottom,z+pitch),v(x,top,z),.062,.069);
+      box(skylights,edge,.079,2.13,.119,x,(top+bottom)/2,z+.067);
+    }
   }
-  for(const [x,z,h] of [[-44,15,2.6],[-11,16,2.41],[12,17,2.81],[37,14,2.45],
-    [-20,39,2.60],[6,40,2.8],[30,39,2.81],[45,49,2.75],[-19,-19,2.64],[14,-22,2.96],[-36,-33,2.37]]){
-    tree(landscape,x,z,28.34,h);
+  for(const x of [skyWest-.17,skyEast+.17])
+    box(skylights,concrete,.35,1.24,skySouth-skyNorth,x,roofY+.62,(skyNorth+skySouth)/2);
+
+  // Toilets and two clerestory roofs read as separate parts of the southwest pavilion.
+  const amenities=group("south_west_roof_amenities",roofDetails);
+  floorBlock(amenities,terrazzo,-46,-12.6,37.8,57.2,roofY+.22,.21);
+  const toilets=side(amenities,"roof_toilets_entrance",Math.PI,37.47,roofY);
+  box(amenities,skirt,13.5,3.12,17.88,-30.96,roofY+1.56,47.15);
+  box(amenities,metalRoof,13.87,.185,18.42,-30.96,roofY+3.14,47.15);
+  for(const x of [27.93,34.02]){
+    plane(toilets,shadowGlass,1.61,2.25,x,1.45,.735);
+    box(toilets,edge,.075,2.26,.091,x,1.45,.823);
   }
-  const ventFrames=group("perimeter_terrace_railings",landscape);
+  box(toilets,concrete,13.69,.28,1.09,30.96,2.75,.41);
+  for(const [left,right] of [[-46.0,-37.5],[-24.27,-12.6]]){
+    const mid=(left+right)/2,w=right-left;
+    box(amenities,darkRib,w,1.63,18.24,mid,roofY+.81,47.4);
+    const textureGroup=group("amenity_longitudinal_skylights",amenities);
+    floorBlock(textureGroup,roofGlazing,left+.24,right-.23,40.19,54.78,roofY+1.81,.107);
+    for(let u=left+.25;u<=right-.20;u+=.96){
+      beam(textureGroup,metalRoof,v(u,roofY+1.9,39.96),v(u,roofY+1.9,54.86),.076,.092);
+    }
+    for(let z=40.2;z<55;z+=2.02) box(textureGroup,edge,w-.36,.093,.077,mid,roofY+1.91,z);
+    for(const z of [38.57,56.73]) box(amenities,roofStone,w,.29,1.68,mid,roofY+1.75,z);
+  }
+  const elevator=group("roof_garden_lift_from_art_park",roofDetails);
+  box(elevator,concrete,3.43,3.72,4.15,-46.35,roofY+1.87,27.95);
+  box(elevator,roofStone,3.66,.22,4.28,-46.35,roofY+3.75,27.92);
+  plane(elevator,shadowGlass,1.68,2.44,-46.35,roofY+1.29,30.05);
+  box(elevator,brushed,.049,2.44,.103,-46.35,roofY+1.29,30.101);
+  box(elevator,metalRoof,2.11,.186,.245,-46.35,roofY+2.66,30.15);
+  floorBlock(elevator,deckMat,-49.25,-43.38,29.96,32.18,roofY+.01,.09);
+
+  // The terrace opening is cut through the roof slab and lined. The visible stair descends below the parapet.
+  const roofAccess=group("south_roof_open_escalator_landing",roofDetails);
+  const ra=roofStair;
+  for(const z of [ra.z0,ra.z1]){
+    box(roofAccess,concrete,ra.x1-ra.x0+.32,5.7,.23,(ra.x0+ra.x1)/2,roofY-2.57,z);
+    box(roofAccess,metalRoof,ra.x1-ra.x0,.093,.117,(ra.x0+ra.x1)/2,roofY+.98,z);
+    for(let x=ra.x0+.22;x<ra.x1;x+=.77) box(roofAccess,edge,.043,.92,.052,x,roofY+.54,z);
+  }
+  for(const [x,top] of [[ra.x0,roofY-.11],[ra.x1,roofY-.18]])
+    box(roofAccess,concrete,.23,4.74,ra.z1-ra.z0,x,top-2.37,(ra.z0+ra.z1)/2);
+  floorBlock(roofAccess,recess,ra.x0,ra.x1,ra.z0,ra.z1,roofY-4.76,.2);
+  for(let i=0;i<19;i++){
+    const z=ra.z0+.44, x=ra.x0+.2+i*(ra.x1-ra.x0-.45)/19;
+    const y=roofY-3.7+i*.20;
+    floorBlock(roofAccess,brushed,x,x+.45,z,z+4.19,y,.235);
+  }
+  for(const z of [ra.z0+.32,ra.z1-.33]){
+    beam(roofAccess,steel,v(ra.x0+.18,roofY-2.69,z),v(ra.x1-.14,roofY+.92,z),.083,.085,true);
+  }
+
+  // Open timber pergola. Its crossed beams leave daylight visible between the members.
+  const pergola=group("harbour_view_pergola",roofDetails);
+  const pergolaX=26.45,pergolaZ=46.15;
+  floorBlock(pergola,deckMat,19.65,33.25,38.1,54.22,roofY+.025,.1);
+  for(const x of [-5.33,0,5.33]) for(const z of [-7.05,0,7.05]){
+    if(x===0&&z===0) continue;
+    box(pergola,raisedTimber,.285,3.20,.295,pergolaX+x,roofY+1.61,pergolaZ+z);
+  }
+  for(const z of [-7.05,0,7.05]) box(pergola,timberTrim,12.32,.309,.292,pergolaX,roofY+3.19,pergolaZ+z);
+  for(let x=-5.92;x<=5.93;x+=.61) box(pergola,raisedTimber,.202,.243,15.09,pergolaX+x,roofY+3.425,pergolaZ);
+  for(let z=-7.27;z<=7.28;z+=.735) box(pergola,timberTrim,12.27,.124,.148,pergolaX,roofY+3.53,pergolaZ+z);
+  for(const [x,z,length] of [[-34,62.37,7.1],[-5.25,61.77,4.55],[37.18,60.82,5.05],[-44.75,-42.07,4.58],[-18.17,-30.59,4.54]]){
+    box(roofDetails,concrete,length,.35,.48,x,roofY+.185,z);
+    box(roofDetails,timberTrim,length+.07,.073,.57,x,roofY+.392,z);
+  }
+  const terraceRails=group("roof_edge_parapets_and_railing",landscape);
   for(const [i,angle] of faceAngles.entries()){
-    const length=i%2===0?116.0:131.9,distance=i%2===0?65.88:58.04;
-    const f=side(ventFrames,"roof_garden_edge",angle,distance);
-    box(f,edge,length,.098,.112,0,29.29,0);
-    for(let x=-length/2+.48;x<length/2;x+=2.19)
-      box(f,edge,.065,1.07,.081,x,28.78,0);
+    const length=i%2===0?116.17:132.05,distance=i%2===0?66.13:58.02;
+    const f=side(terraceRails,"roof_edge",angle,distance);
+    box(f,roofStone,length,.17,.5,0,roofY+.063,.002);
+    for(const y of [.19,.68,1.22]) box(f,edge,length,.062,.094,0,roofY+y,0);
+    for(let x=-length/2+.13;x<length/2;x+=1.21){
+      box(f,edge,.044,1.17,.054,x,roofY+.612,0);
+    }
   }
 
   // Original preview artwork sampled onto LED modules. It appears only when
@@ -447,8 +765,8 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
   }
   root.userData.detailViews={
     harbour:{target:[0,44,2],theta:-.60,phi:1.315,span:147,frameWidth:192},
-    podium:{target:[-44.3,10.98,8.5],theta:-1.19,phi:1.676,distance:25.3,fieldOfView:60},
-    roof:{target:[0,28,35.8],theta:-.37,phi:.83,span:92,frameWidth:152},
+    podium:{target:[-42.7,10.23,13.25],theta:-1.91,phi:1.613,distance:32.6,fieldOfView:57,exposure:1.19},
+    roof:{target:[1.6,27,32.4],theta:.39,phi:.66,span:91,frameWidth:139},
     media:{target:[0,61.35,4.8],theta:.035,phi:1.559,span:78,frameWidth:120,exposure:.65}
   };
   root.userData.setPreviewView=view=>{facadeDisplay.visible=view==="media";};

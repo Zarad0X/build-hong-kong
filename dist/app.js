@@ -45,7 +45,10 @@
       ["face","佛面與螺髮"],["palm","無畏印與掌紋"],["devas","六天母獻供"],["top","山坡與中軸俯瞰"],["piazza","昂坪廣場與地壇"],["night","夜間示意"]],
     taio:[["bridge","大涌橋與橋頭"],["overview","兩岸棚屋"],["mechanism","門架、鎖鏈與欄杆"],
       ["creek","水面看吊橋"],["stilts","棚頭與落水梯"],["waterfront","上游水巷與小艇"],["market","街市街"],
-      ["lowtide","退潮時的木樁"],["aerial","河道俯瞰"],["night","夜間示意"]]
+      ["lowtide","退潮時的木樁"],["aerial","河道俯瞰"],["night","夜間示意"]],
+    cm:[["overview","四面全景"],["queens","皇后大道中入口"],["desvoeux","德輔道中與電車"],["jubilee","租庇利街圓角"],
+      ["oasis","中央天井"],["stairs","水磨石大樓梯"],["stalls","原有街市檔位"],["passage","二樓行人通道"],
+      ["roof","屋頂俯瞰"],["cutaway","樓層剖看"],["night","夜間街景"]]
   };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
@@ -209,7 +212,9 @@
       "mei_ho_furnishings","mei_ho_street_and_hill","mei_ho_museum","mei_ho_lighting","tian_muk_yue_terrain",
       "tian_muk_yue_planting","tian_main_stair","tian_ngong_ping_piazza","tian_night",
       "tai_o_context_buildings","tai_o_streets","tai_o_shore_and_tidal_mud","tai_o_planting",
-      "tai_o_boats","tai_o_night","tai_o_water"]);
+      "tai_o_boats","tai_o_night","tai_o_water",
+      "central_market_streetscape","central_market_tram_and_street_fittings","central_market_footbridges",
+      "central_market_market_furnishings","central_market_night_lights","central_market_studio_lights"]);
     lighting(scene);
     for(const place of landmarks){
       const model=window.buildHongKongLandmark(place.id,"map");
@@ -494,7 +499,7 @@
       if(!models.has(spec.id)) models.set(spec.id,window.buildHongKongLandmark(spec.id));
       model=models.get(spec.id);place=spec;
       key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria"||spec.id==="coliseum"||spec.id==="cultural"||
-        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel"||spec.id==="wts"||spec.id==="mhh"||spec.id==="tian"||spec.id==="taio";
+        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel"||spec.id==="wts"||spec.id==="mhh"||spec.id==="tian"||spec.id==="taio"||spec.id==="cm";
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
       scene.add(model);

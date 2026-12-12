@@ -329,5 +329,22 @@ window.HK_LANDMARKS = [
       ["街道、橋梁與地圖輪廓","https://www.openstreetmap.org/way/507688251"]
     ],
     azimuth:-.91, focusZoom:17.35, pinBearing:-19
+  },
+  {
+    id:"cm", name:"中環街市", short:"中環街市", english:"Central Market", district:"中環", year:1939,
+    coordinates:[114.1554199,22.28402725], heading:-37.83295, height:18, breadth:98.44, color:"#d6bd9d",
+    shape:"流線形圓角與帶狀鋼窗保留 1939 年街市的輪廓。皇后大道中一側接入一樓，德輔道中一側可上兩條行人天橋。中央天井旁保留水磨石大樓梯與六類舊檔。",
+    credit:"香港工務司署 · 市區重建局 · AGC Design 活化 · 德輔道中 80 號／皇后大道中 93 號",
+    sources:[
+      ["活化後的建築和街道實景","https://www.ura.org.hk/en/project/heritage-preservation-and-revitalisation/central-market"],
+      ["古物諮詢委員會歷史建築評估","https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/599_Appraisal_En.pdf"],
+      ["街道、步行系統和保育圖則","https://www.tpb.gov.hk/en/uploads/MPC/general/3-19_MainPaper.pdf"],
+      ["立面、剖面和三層軸測","https://static1.squarespace.com/static/591e6a001b631bff6312f919/t/644341135849fc12ad893e84/1682129263187/HKIPJ2022.pdf#page=60"],
+      ["水磨石樓梯及復修記錄","https://www.chinachemgroup.com/news/lifeplus-magazine/issue/02/central-markets-restoration/"],
+      ["天井、檔位和通道的營運方圖則","https://www.centralmarket.hk/data/data-local/download/Central%20Market%20Event%20Venue%20Application%20Form%20-%2020250731.pdf#page=9"],
+      ["屋頂俯拍與室內設計","https://www.archify.com/hk/archifynow/green-property-developers-environmental-design-green-building-central-market-shadow-design"],
+      ["地圖輪廓","https://www.openstreetmap.org/way/988672084"]
+    ],
+    azimuth:2.19, focusZoom:17.88, pinBearing:11
   }
 ];

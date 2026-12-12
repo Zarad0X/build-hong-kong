@@ -146,5 +146,18 @@ window.HK_LANDMARKS = [
       ["建築剖面","https://visuallexicon.wordpress.com/2017/10/10/hong-kong-coliseum/"],
       ["地圖輪廓","https://www.openstreetmap.org/way/33613733"]],
     azimuth:-.79, focusZoom:17.2, pinBearing:8
+  },
+  {
+    id:"space", name:"香港太空館", english:"Hong Kong Space Museum", district:"尖沙咀", year:1980,
+    coordinates:[114.171859,22.294258], heading:-4.15, height:25, breadth:93, color:"#d5c9b1",
+    shape:"蛋形穹頂坐在東翼的弧形平台上；西翼的內凹馬賽克外牆遮着入口、紅磚台階及無障礙斜道。",
+    credit:"李銘根 · 香港政府工務局 · 梳士巴利道 10 號",
+    sources:[["館舍與東西兩翼","https://hk.space.museum/tc/web/spm/about-us.html"],
+      ["館方外觀照片","https://hk.space.museum/image/homepage_banner/homepage001.jpg"],
+      ["紅磚台階及入口實景","https://www.discoverhongkong.com/content/dam/dhk/data/poi/media/h/hong-kong-space-museum/hong-kong-space-museum-01.jpg"],
+      ["入口與觸覺設施","https://hk.space.museum/tc/web/spm/visit-and-facilities.html"],
+      ["穹頂及西翼輪廓","https://www.openstreetmap.org/way/184731572"],
+      ["館舍用地","https://www.openstreetmap.org/way/184731574"]],
+    azimuth:2.51, focusZoom:17.43, pinBearing:4
   }
 ];

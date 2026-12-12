@@ -27,7 +27,8 @@
     k11:[["salisbury","梳士巴利道立面"],["entrance","入口細節"],["harbour","海濱退台"],["portal","海濱通道"],["roof","7樓波希米亞花園"],["nature","8樓自然探索公園"],["arthouse","Art House 入口"]],
     mandarin:[["connaught","干諾道立面"],["arrival","酒店正門"],["facade","客房窗格"],["chater","遮打道與天橋"],["roof","天台"]],
     kaitak:[["orbit","閉合屋頂"],["harbour","南看台玻璃幕牆"],["entrance","北面 F 閘"],["facade","珠光鋁板"],["garden","種植與台階"],["roofdetail","屋面與光伏"],["roof","開頂結構"]],
-    coliseum:[["piazza","紅館廣場"],["entrance","綠閘大堂"],["bluegate","藍閘階梯"],["station","紅磡站一側"],["roof","屋頂與四面"]]
+    coliseum:[["piazza","紅館廣場"],["entrance","綠閘大堂"],["bluegate","藍閘階梯"],["station","紅磡站一側"],["roof","屋頂與四面"]],
+    space:[["salisbury","梳士巴利道立面"],["entrance","紅磚台階與入口"],["shell","蛋形穹頂"],["roof","西翼屋面"],["night","夜間掠光"]]
   };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
@@ -169,7 +170,8 @@
       "mandarin_streets","mandarin_street_fittings","mandarin_studio_roads",
       "k11_promenade","k11_water_preview","k11_arthouse_preview",
       "kai_tak_pedestrian_edges","kai_tak_forecourt_fittings",
-      "coliseum_piazza_and_podium","coliseum_piazza_fittings","coliseum_station_approach"]);
+      "coliseum_piazza_and_podium","coliseum_piazza_fittings","coliseum_station_approach",
+      "space_museum_site_plaza","space_museum_studio_streets","space_museum_shell_lighting"]);
     lighting(scene);
     for(const place of landmarks){
       const model=window.buildHongKongLandmark(place.id);
@@ -400,6 +402,8 @@
     canvas.setAttribute("role","img");
     camera.up.set(0,1,0);
     const key=lighting(scene);
+    const studioLights=scene.children.filter(node=>node.isLight);
+    const daylightIntensities=studioLights.map(node=>node.intensity);
     Object.assign(key.shadow.camera,{left:-112,right:112,top:108,bottom:-108,near:100,far:420});
     key.shadow.camera.updateProjectionMatrix();
     const shadowSize=smallScreen()?1536:3072;
@@ -483,18 +487,20 @@
       }
       const documentedView=model.userData.detailViews?.[view]??model.userData.bcViews?.[view]??model.userData.ifcViews?.[view];
       model.userData.setPreviewView?.(view);
+      studioLights.forEach((light,i)=>{light.intensity=daylightIntensities[i]*(documentedView?.lightScale?.[i]??1);});
       const mediaPreview=place.id==="mplus"&&view==="media";
-      stage.classList.toggle("media-preview",mediaPreview);
+      stage.classList.toggle("media-preview",mediaPreview||(place.id==="space"&&view==="night"));
       modelUsage.textContent=mediaPreview?"燈光示意 · 拖曳旋轉 · 滾動縮放":"拖曳旋轉 · 滾動縮放";
       renderer.toneMappingExposure=documentedView?.exposure??1.15;
       if(documentedView){
-        const shot=documentedView;
+        const mobile=smallScreen();
+        const shot=mobile&&documentedView.mobile?{...documentedView,...documentedView.mobile}:documentedView;
         target.set(...shot.target);
         theta=shot.theta;
         phi=shot.phi;
         if(shot.distance){
           activeCamera=eyeLevel;
-          distance=shot.distance*(smallScreen()&&view==="entrance"?1.22:1);
+          distance=shot.distance*(mobile&&view==="entrance"&&!documentedView.mobile?1.22:1);
           eyeLevel.fov=shot.fieldOfView;
         } else {
           span=shot.span;

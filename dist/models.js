@@ -4,7 +4,7 @@
     clock:window.buildTsimShaTsuiClockTower,mplus:window.buildMPlusMuseum,donki:window.buildPearlCityDonki,
     bc:window.buildBroadwayCinematheque,ifc:window.buildTwoIFC,victoria:window.buildVictoriaTennis,
     tko:window.buildTkoSouthBridge,k11:window.buildK11Musea,mandarin:window.buildMandarinOriental,
-    kaitak:window.buildKaiTakStadium,coliseum:window.buildHongKongColiseum
+    kaitak:window.buildKaiTakStadium,coliseum:window.buildHongKongColiseum,space:window.buildHongKongSpaceMuseum
   };
   window.buildHongKongLandmark = id => {
     const result = builders[id]();

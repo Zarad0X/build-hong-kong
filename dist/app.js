@@ -35,7 +35,8 @@
     icc:[["harbour","維港塔身"],["crown","樓頂與女兒牆"],["facade","幕牆與凹角"],["tail","龍尾雨棚"],["arrival","酒店車廊"],["atrium","九龍站中庭"],["night","夜間燈光"]],
     peak:[["ridge","山脊全景"],["north","維港側立面"],["plaza","廣場入口"],["deck","凌霄閣摩天台"],["track","山頂纜車斜軌"],["station","上站月台"],["night","夜間燈光"]],
     taikwun:[["overview","建築群全景"],["parade","檢閱廣場與營房"],["hollywood","荷李活道警察總部"],["magistracy","中央裁判司署"],["prison","監獄操場"],["cast","藝方鑄鋁幕牆"],["steps","立方下的洗衣場石階"],["night","夜間燈光"]],
-    hku:[["front","般咸道側立面"],["overview","四個內院俯瞰"],["clock","遮打鐘樓與角塔"],["court","棕櫚庭院"],["entry","正門花崗石樓梯"],["hall","陸佑堂"],["night","夜間燈光"]]
+    hku:[["front","般咸道側立面"],["overview","四個內院俯瞰"],["clock","遮打鐘樓與角塔"],["court","棕櫚庭院"],["entry","正門花崗石樓梯"],["hall","陸佑堂"],["night","夜間燈光"]],
+    wheel:[["harbour","維港側全景"],["rotate","摩天輪運轉"],["cabin","吊艙與雙輪緣"],["deck","登艙月台"],["park","海濱公園"],["carousel","經典旋轉木馬"],["piers","中環九、十號碼頭"],["night","夜間燈光"]]
   };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
@@ -190,7 +191,9 @@
       "tai_kwun_stepped_heritage_site","tai_kwun_public_passages","tai_kwun_plaza_furnishings",
       "tai_kwun_studio_streets","tai_kwun_night_lighting","tai_kwun_public_interiors",
       "hku_main_entrance_terrace","hku_main_balconies_and_planting","hku_main_studio_slope",
-      "hku_main_night_lighting","hku_main_interior_lighting","hku_main_loke_yew_hall","hku_main_granite_stair_hall"]);
+      "hku_main_night_lighting","hku_main_interior_lighting","hku_main_loke_yew_hall","hku_main_granite_stair_hall",
+      "wheel_waterfront_context","wheel_vitality_park","wheel_queue_and_ticket_kiosks",
+      "wheel_boarding_deck","wheel_led_night_display","wheel_rim_leds"]);
     lighting(scene);
     for(const place of landmarks){
       const model=window.buildHongKongLandmark(place.id,"map");
@@ -432,12 +435,16 @@
     renderer.shadowMap.type=T.PCFSoftShadowMap;
     renderer.shadowMap.autoUpdate=false;
     let model, place, phi, theta, zoom, span, target, drag, frameWidth, distance, activeCamera;
+    let frameWidthPx=0,frameHeightPx=0,motionFrame=0;
 
     function draw() {
       if(!model||!dialog.open) return;
       const w=stage.clientWidth,h=stage.clientHeight;
       if(!w||!h) return;
-      renderer.setSize(w,h,false);
+      if(w!==frameWidthPx||h!==frameHeightPx){
+        renderer.setSize(w,h,false);
+        frameWidthPx=w;frameHeightPx=h;
+      }
       const height=Math.max(span,frameWidth/(w/h))/zoom;
       if(activeCamera===eyeLevel){
         eyeLevel.aspect=w/h;
@@ -452,12 +459,26 @@
       renderer.render(scene,activeCamera);
     }
 
+    function animatePreview(animate){
+      cancelAnimationFrame(motionFrame);
+      if(!animate||reduceMotion) return;
+      let start;
+      function renderFrame(now){
+        if(!dialog.open)return;
+        start??=now;
+        animate((now-start)/1000);
+        draw();
+        motionFrame=requestAnimationFrame(renderFrame);
+      }
+      motionFrame=requestAnimationFrame(renderFrame);
+    }
+
     function open(spec,requestedView){
       if(model) scene.remove(model);
       if(!models.has(spec.id)) models.set(spec.id,window.buildHongKongLandmark(spec.id));
       model=models.get(spec.id);place=spec;
       key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria"||spec.id==="coliseum"||spec.id==="cultural"||
-        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku";
+        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel";
       renderer.shadowMap.needsUpdate=key.castShadow;
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
@@ -530,6 +551,7 @@
       for(const button of viewStrip.querySelectorAll("button"))
         button.setAttribute("aria-pressed",String(button.dataset.modelView===view));
       draw();
+      animatePreview(documentedView?.animate&&model.userData.advancePreview);
     }
 
     new ResizeObserver(draw).observe(stage);

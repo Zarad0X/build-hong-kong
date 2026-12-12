@@ -255,5 +255,19 @@ window.HK_LANDMARKS = [
       ["港大文物與校園實景","https://www.giving.hku.hk/named-building/main-building"],
       ["地圖輪廓及四個內院","https://www.openstreetmap.org/relation/2424275"]],
     azimuth:-2.82, focusZoom:17.32, pinBearing:-15
+  },
+  {
+    id:"wheel", name:"香港摩天輪", short:"香港摩天輪", english:"Hong Kong Observation Wheel", district:"中環海濱", year:2014,
+    coordinates:[114.16174555,22.28530348], heading:70.27, height:60, breadth:62, color:"#b9c2c3",
+    shape:"兩道白色輪緣夾住 42 個吊艙。登艙月台與紅色售票亭位於輪下，海濱步道連往中環九、十號碼頭。",
+    credit:"Dutch Wheels · POMA · 民光街 33 號",
+    sources:[["摩天輪及海濱公園","https://www.hkow.hk/zh-hk"],
+      ["製造商尺寸與營運實景","https://www.dutchwheels.com/en/portfolio/hong-kong-observation-wheel"],
+      ["雙輪緣、支架與吊艙工程圖","https://www.hfc.org.hk/filemanager/files/TFHK_20140519_ppt_item4.pdf#page=9"],
+      ["月台及海濱用地平面","https://www.hfc.org.hk/filemanager/files/TFHK_20160525_ppt_item5.pdf#page=37"],
+      ["水晶吊艙","https://www.aia.com.hk/zh-hk/aia-alta/privilege-observation-wheel-crystal-gondola"],
+      ["夜間燈光","https://www.geg.asia/aboutus"],
+      ["基座地圖定位","https://www.openstreetmap.org/way/323202868"]],
+    azimuth:2.62, focusZoom:17.25, pinBearing:16
   }
 ];

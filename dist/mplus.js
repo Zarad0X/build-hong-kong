@@ -344,9 +344,9 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
   label(westEntry,-1.9,9.84,13.48,4.74,1.84,"M+");
   // The recessed lintel and return cheeks remain visible through the portico.
   box(westEntry,warmerConcrete,15.76,1.16,13.88,9.28,15.51,6.58);
-  box(westEntry,offWhite,18.62,.182,14.07,8.87,15.94,15.0);
-  for(let i=0;i<6;i++) box(westEntry,edge,18.58,.012,.036,8.87,15.844,9.10+i*2.18);
-  lightStrips(westEntry,2.13,16.51,-.15,11.75,14.53);
+  box(westEntry,offWhite,18.62,.23,14.07,8.87,16.08,15.0);
+  for(let i=0;i<6;i++) box(westEntry,edge,18.58,.012,.036,8.87,15.962,9.10+i*2.18);
+  lightStrips(westEntry,2.13,16.51,-.15,11.75,14.894);
   lightStrips(westEntry,4.3,15.9,-8.8,-.18,14.65);
   floorBlock(westEntry,terrazzo,1.52,20.2,-11.8,.14,podiumFloorY+.018,.061);
   sideWall(westEntry,18.3,-11.8,-3.5,podiumFloorY,13.98,warmerConcrete);

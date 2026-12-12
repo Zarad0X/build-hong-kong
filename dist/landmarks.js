@@ -80,7 +80,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"tko", name:"將軍澳海濱南橋與長廊", short:"將軍澳海濱南橋", english:"Tseung Kwan O Southern Bridge", district:"將軍澳", year:2024,
-    coordinates:[114.2637196,22.30117605], heading:28.5, height:26, breadth:272, color:"#a6c6ce",
+    coordinates:[114.2637196,22.30117605], heading:28.5, height:26, breadth:272, color:"#a6c6ce", thumbnailVersion:2,
     shape:"斜向鋼拱跨過 S 形橋面，坡道與樓梯接上兩岸海濱，西岸保留觀景台、步道及單車徑。",
     credit:"將軍澳東邊水道 · 土木工程拓展署",
     sources:[["橋梁尺度與工程","https://www.neccontract.com/projects/tseung-kwan-o-promenade-southern-bridge-hong-kong"],

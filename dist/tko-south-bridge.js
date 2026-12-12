@@ -32,7 +32,7 @@
       stone:surface(0xb2aa99), cap:surface(0xc5c1b1), weathered:surface(0x858272), concrete:surface(0xada99b),
       westDeck:surface(0xbba280), walkway:surface(0xcaba9e), darkPaver:surface(0x8b8071),
       burgundy:matte(0x644148), railWhite:matte(0xcbc8b6), green:surface(0x396b5a), stripe:surface(0xd4ddc9),
-      soil:surface(0x645b44), land:surface(0x5e6a50), lawn:surface(0x566c42),
+      land:surface(0x5e6a50), lawn:surface(0x566c42),
       wood:matte(0x8a6950), bark:matte(0x594e3d), rockBase:surface(0x8c8678),
       marker:surface(0xcda857), rubber:surface(0x323b3a), whiteLamp:matte(0xe9e7d9)
     };
@@ -130,10 +130,10 @@
         return {p:path.getPointAt(q),n:normal(path.getTangentAt(q)),s:q*length};
       });
     }
-    function strip(group,material,rows,lo,hi,dy=0,repeat=1){
+    function strip(group,material,rows,lo,hi,dy=0,repeat=1,phase=0){
       const length=rows.at(-1).s||1;
       for(let j=1;j<rows.length;j++){
-        const a=rows[j-1],b=rows[j],u0=a.s/length*repeat,u1=b.s/length*repeat;
+        const a=rows[j-1],b=rows[j],u0=a.s/length*repeat+phase,u1=b.s/length*repeat+phase;
         quad(group,material,sidePoint(a,lo,dy),sidePoint(b,lo,dy),sidePoint(b,hi,dy),sidePoint(a,hi,dy),
           [[u0,0],[u1,0],[u1,1],[u0,1]]);
       }
@@ -156,6 +156,58 @@
       const tile=new T.Mesh(geometry,material);
       tile.rotation.x=-PI/2;tile.position.y=y;group.add(tile);
       return outline.map(([x,z])=>V(x,y,z));
+    }
+
+    // Project the two endpoints inward along the bank. Use the same mask for paving,
+    // revetment and furniture so the shoreline fades as a single continuous scene.
+    function bankFade(rows,length){
+      const ends=[rows[0],rows.at(-1)].map((row,i)=>{
+        const direction=V(row.n.z,0,-row.n.x).multiplyScalar(i?-1:1);
+        return new T.Vector4(row.p.x,row.p.z,direction.x,direction.z);
+      });
+      function opacity(p){
+        const distance=({x,y,z,w})=>(p.x-x)*z+(p.z-y)*w;
+        return ends.reduce((a,end)=>a*T.MathUtils.smoothstep(distance(end),1,length),1);
+      }
+      return {ends,length,opacity,materials:new Map()};
+    }
+    function feathered(material,fade){
+      if(fade.materials.has(material)) return fade.materials.get(material);
+      const inland=material===m.land;
+      const soft=material.clone();
+      soft.transparent=true;
+      soft.alphaTest=.012;
+      soft.customProgramCacheKey=()=>`tko-bank-${inland}`;
+      soft.onBeforeCompile=shader=>{
+        shader.uniforms.bankStart={value:fade.ends[0]};
+        shader.uniforms.bankEnd={value:fade.ends[1]};
+        shader.uniforms.bankFadeLength={value:fade.length};
+        shader.vertexShader=shader.vertexShader
+          .replace("#include <common>","#include <common>\nvarying vec2 bankPosition; varying float bankInset;")
+          .replace("#include <begin_vertex>",`#include <begin_vertex>
+            vec4 bankVertex = vec4(transformed, 1.0);
+            #ifdef USE_INSTANCING
+              bankVertex = instanceMatrix * bankVertex;
+            #endif
+            bankPosition = bankVertex.xz;
+            bankInset = uv.y;
+          `);
+        shader.fragmentShader=shader.fragmentShader
+          .replace("#include <common>",`#include <common>
+            varying vec2 bankPosition; varying float bankInset;
+            uniform vec4 bankStart, bankEnd;
+            uniform float bankFadeLength;
+          `)
+          .replace("#include <alphatest_fragment>",`
+            float d0 = dot(bankPosition-bankStart.xy, bankStart.zw);
+            float d1 = dot(bankPosition-bankEnd.xy, bankEnd.zw);
+            diffuseColor.a *= smoothstep(1.0,bankFadeLength,d0) * smoothstep(1.0,bankFadeLength,d1);
+            ${inland?"diffuseColor.a *= 1.0 - smoothstep(0.22, 0.99, bankInset);":""}
+            #include <alphatest_fragment>
+          `);
+      };
+      fade.materials.set(material,soft);
+      return soft;
     }
 
     // The plan of the deck is derived from the surveyed OpenStreetMap centreline.
@@ -285,12 +337,12 @@
       const a=eastLanding[i],b=eastLanding[(i+1)%eastLanding.length];
       quad(ramps,m.fascia,yPlus(a,-.4),yPlus(b,-.4),b,a);
     }
-    function railing(group,rows,at,palette,omit=()=>false){
+    function railing(group,rows,at,palette,omit=()=>false,postSpacing=()=>.15){
       for(let i=1;i<rows.length;i++){
         const a=rows[i-1],b=rows[i];
         if(omit(a)||omit(b)) continue;
         for(const y of [.10,.96,1.04]) rod(group,palette,sidePoint(a,at,y),sidePoint(b,at,y),y===1.04?.035:.019);
-        const length=b.s-a.s, pairs=Math.max(1,Math.ceil(length/.15));
+        const length=b.s-a.s, pairs=Math.max(1,Math.ceil(length/postSpacing(a)));
         for(let k=0;k<pairs;k++){
           const t=(k+.43)/pairs;
           const p=sidePoint(a,at).lerp(sidePoint(b,at),t);
@@ -354,21 +406,34 @@
       }
     }
 
-    const westCoast=sample([[-62.0,2.42,-103],[-61.6,2.42,-75],[-62.1,2.42,-55.5],[-64.7,2.42,-41],
+    const westCoast=sample([[-63.8,2.42,-192],[-63.0,2.42,-157],[-62.5,2.42,-128],
+      [-62.0,2.42,-103],[-61.6,2.42,-75],[-62.1,2.42,-55.5],[-64.7,2.42,-41],
       [-68.9,2.42,-27],[-73.6,2.42,-15],[-80.37,2.42,-3],[-87.5,2.42,7],[-97.2,2.42,16],[-108.6,2.42,25],
-      [-122.17,2.42,33],[-142.35,2.42,43]],1.11);
-    const eastCoast=sample([[59.3,2.37,-61],[60.2,2.37,-37],[60.9,2.37,-16.5],[60.56,2.37,3.0],
-      [59.8,2.37,21],[60.9,2.37,39],[62.4,2.37,56],[65.9,2.37,74.5]],1.10);
-    function revetment(rows,dir,thickness){
+      [-122.17,2.42,33],[-142.35,2.42,43],[-175.0,2.42,59.9],[-207,2.42,76.2],[-227,2.42,86.8]],1.35);
+    const eastCoast=sample([[56.5,2.37,-144],[57.49,2.37,-116],[58.39,2.37,-86],[59.3,2.37,-61],
+      [60.2,2.37,-37],[60.9,2.37,-16.5],[60.56,2.37,3.0],
+      [59.8,2.37,21],[60.9,2.37,39],[62.4,2.37,56],[65.9,2.37,74.5],
+      [70.2,2.37,91],[78.5,2.37,110],[88.9,2.37,130],[97.66,2.37,144.8]],1.35);
+    const banks=[
+      {rows:westCoast,dir:1,walk:m.westPavers,fade:bankFade(westCoast,65),rockWidth:8.95,detail:[-105,44]},
+      {rows:eastCoast,dir:-1,walk:m.eastPavers,fade:bankFade(eastCoast,57),rockWidth:9.9,detail:[-64,77]}
+    ];
+    for(const bank of banks){
+      bank.walkways=named("bank_paving",prom);
+      bank.landscape=named("bank_shore",scenery);
+      bank.fittings=named("bank_fittings",fittings);
+      for(const group of [bank.walkways,bank.landscape,bank.fittings]) group.userData.bankFade=bank.fade;
+    }
+    function revetment({rows,dir,rockWidth,landscape,detail}){
       // Each block sits on a layered shore profile rather than an upright wall.
       for(let j=1;j<rows.length;j++){
         const a=rows[j-1],b=rows[j];
-        quad(scenery,m.rockBase,sidePoint(a,0,-.12),sidePoint(b,0,-.12),
-          sidePoint(b,dir*thickness,-2.52),sidePoint(a,dir*thickness,-2.52));
+        quad(landscape,m.rockBase,sidePoint(a,0,-.12),sidePoint(b,0,-.12),
+          sidePoint(b,-dir*rockWidth,-2.52),sidePoint(a,-dir*rockWidth,-2.52));
       }
       const rocks=[0x9e9b90,0xb1a897,0xb9b3a3,0x8e8e82,0xa5a292,0x928978].map(c=>matte(c,{flatShading:true}));
       const forms=Array.from({length:4},(_,j)=>{
-        const geom=new T.IcosahedronGeometry(1,1),a=geom.attributes.position;
+        const geom=new T.IcosahedronGeometry(1,j<3?1:0),a=geom.attributes.position;
         for(let i=0;i<a.count;i++){
           const x=a.getX(i),y=a.getY(i),z=a.getZ(i);
           const noise=1+.19*Math.sin(4.7*x+j)*Math.cos(5.2*z+2*y+j*1.7)+.09*Math.sin(7*y-6*z);
@@ -377,33 +442,32 @@
       });
       for(let i=0;i<rows.length-1;i++){
         const row=rows[i];
-        for(let j=0;j<6;j++){
-          const along=(j+.44+random()*.34)*thickness/6;
+        const detailed=row.p.z>=detail[0]&&row.p.z<=detail[1];
+        for(let j=detailed?0:i%2;j<6;j+=detailed?1:2){
+          const along=(j+.44+random()*.34)*rockWidth/6;
           const h=mix(-.36,-2.60,(j+.15)/6);
-          const p=sidePoint(row,dir*along,h+(random()-.5)*.49);
-          p.lerp(sidePoint(rows[i+1],dir*along,h),random()*.70);
-          const scale=.54+random()*.57;
+          const p=sidePoint(row,-dir*along,h+(random()-.5)*.49);
+          p.lerp(sidePoint(rows[i+1],-dir*along,h),random()*.70);
+          const scale=.57+random()*.56;
           const dimensions=V(scale*(.91+random()*.55),scale*(.55+random()*.44),scale*(.88+random()*.39));
           p.y=Math.min(p.y,2.32-dimensions.y*.88);
           const stone=rocks[Math.floor(random()*rocks.length)];
-          instance(scenery,stone,forms[(j+i*3)%forms.length],p,dimensions,random()*PI*2);
+          instance(landscape,stone,forms[detailed?(j+i*3)%3:3],p,dimensions,random()*PI*2);
         }
       }
     }
-    revetment(westCoast,-1,8.95);
-    revetment(eastCoast,1,9.90);
-    for(const [bank,dir,walk] of [[westCoast,1,m.westPavers],[eastCoast,-1,m.eastPavers]]){
-      strip(prom,walk,bank,dir*.07,dir*7.12,.025,dir===1?1.45:bank.at(-1).s/15.7);
-      strip(prom,m.cap,bank,-dir*.16,dir*.165,.064);
-      curb(prom,m.weathered,bank,-dir*.16,-.31,.065);
-      strip(scenery,m.lawn,bank,dir*7.12,dir*11.66,.023);
-      strip(scenery,m.land,bank,dir*11.66,dir*35.6,.013);
-      curb(scenery,m.soil,bank,dir*35.6,-2.42,.013);
-      for(const row of [bank[0],bank.at(-1)]){
-        const a=sidePoint(row,0),b=sidePoint(row,dir*35.6);
-        quad(scenery,m.soil,yPlus(a,-2.34),yPlus(b,-2.34),b,a);
-      }
-      railing(fittings,bank,dir*.32,m.burgundy,r=>dir===1&&r.p.z>-15.95&&r.p.z<11.26);
+    for(const bank of banks){
+      const {rows,dir,walk,walkways,landscape,fittings,detail}=bank;
+      revetment(bank);
+      const period=dir===1?125:15.7;
+      const start=rows.find(row=>row.p.z>=(dir===1?-103:-61)).s;
+      strip(walkways,walk,rows,dir*.07,dir*7.12,.025,rows.at(-1).s/period,-start/period);
+      strip(walkways,m.cap,rows,-dir*.16,dir*.165,.064);
+      curb(walkways,m.weathered,rows,-dir*.16,-.31,.065);
+      strip(landscape,m.lawn,rows,dir*7.12,dir*11.66,.023);
+      strip(landscape,m.land,rows,dir*11.66,dir*39,.013);
+      railing(fittings,rows,dir*.32,m.burgundy,r=>dir===1&&r.p.z>-15.95&&r.p.z<11.26,
+        r=>r.p.z>=detail[0]&&r.p.z<=detail[1] ? .15 : .24);
     }
     // Inside the west curve the footway splits around a narrow planted island and reconnects to the deck.
     const branch=sample([[-66.34,2.46,-55.3],[-69.12,2.46,-36.6],[-73.21,2.46,-25.62],[-76.1,2.46,-18.72],
@@ -419,16 +483,20 @@
       [73.01,-6.70],[66.67,-3.5],[61.18,-6.66]],2.423);
     rod(prom,m.cap,eastJoin[1],eastJoin[2],.048);
 
-    const westCycle=sample([[-71.42,2.448,-102.94],[-70.81,2.448,-79.6],[-70.48,2.448,-65.42],[-72.07,2.448,-49.72],
+    const westCycle=sample([[-73.8,2.448,-198],[-72.9,2.448,-155],[-72.1,2.448,-127],
+      [-71.42,2.448,-102.94],[-70.81,2.448,-79.6],[-70.48,2.448,-65.42],[-72.07,2.448,-49.72],
       [-74.82,2.448,-37.67],[-79.02,2.448,-26.38],[-85.64,2.448,-13.87],[-93.11,2.448,-3.35],
-      [-103.8,2.448,7.76],[-113.5,2.448,15.38],[-128.79,2.448,24.47],[-149.55,2.448,35.63]],.80);
-    const eastCycle=sample([[73.85,2.399,-61.15],[76.3,2.399,-38.0],[78.86,2.399,-19.6],[79.63,2.399,-7.4],
-      [81.67,2.399,17.39],[84.56,2.399,34.37],[87.02,2.399,48.21],[90.62,2.399,63.86],[92.40,2.399,70.83]],.80);
-    function cycleway(rows){
-      strip(prom,m.green,rows,-1.97,1.97,.028,rows.at(-1).s/8);
-      for(const side of [-1,1]) strip(prom,m.stripe,rows,side*1.785,side*1.829,.039);
+      [-103.8,2.448,7.76],[-113.5,2.448,15.38],[-128.79,2.448,24.47],[-149.55,2.448,35.63],
+      [-175.9,2.448,49.8],[-205,2.448,65.6],[-239,2.448,84.6]],.80);
+    const eastCycle=sample([[66.5,2.399,-148],[68.59,2.399,-117],[71.53,2.399,-87],
+      [73.85,2.399,-61.15],[76.3,2.399,-38.0],[78.86,2.399,-19.6],[79.63,2.399,-7.4],
+      [81.67,2.399,17.39],[84.56,2.399,34.37],[87.02,2.399,48.21],[90.62,2.399,63.86],[92.40,2.399,70.83],
+      [99.14,2.399,89.61],[111.05,2.399,111.96],[126.95,2.399,135.45],[136.4,2.399,149]],.80);
+    function cycleway(rows,{walkways,fittings,fade}){
+      strip(walkways,m.green,rows,-1.97,1.97,.028,rows.at(-1).s/8);
+      for(const side of [-1,1]) strip(walkways,m.stripe,rows,side*1.785,side*1.829,.039);
       for(let j=2;j<rows.length-2;j+=6){
-        strip(prom,m.stripe,rows.slice(j,j+3),-.028,.028,.042);
+        strip(walkways,m.stripe,rows.slice(j,j+3),-.028,.028,.042);
       }
       function cycleSymbol(row,sign){
         const p=sidePoint(row,sign*.95,.046),t=V(row.n.z,0,-row.n.x).multiplyScalar(sign),n=row.n.clone().multiplyScalar(sign);
@@ -445,11 +513,13 @@
         const a=at(1.56,0),b=at(1.18,-.24),c=at(1.18,.24),d=at(.86,0);
         rod(fittings,m.stripe,b,a,.035);rod(fittings,m.stripe,a,c,.035);rod(fittings,m.stripe,d,a,.028);
       }
-      for(const index of [12,Math.floor(rows.length*.56),rows.length-15]) for(const sign of [-1,1]) cycleSymbol(rows[index],sign);
+      for(let i=25;i<rows.length;i+=61){
+        if(fade.opacity(rows[i].p)>.55) for(const sign of [-1,1]) cycleSymbol(rows[i],sign);
+      }
     }
-    cycleway(westCycle);cycleway(eastCycle);
+    cycleway(westCycle,banks[0]);cycleway(eastCycle,banks[1]);
 
-    function lamp(p,height,direction){
+    function lamp(p,height,direction,fittings){
       rod(fittings,m.stainless,p,yPlus(p,height),height<4?.044:.061);
       const a=yPlus(p,height),b=a.clone().addScaledVector(direction,.59);
       b.y+=.075;
@@ -458,15 +528,18 @@
       box(fittings,m.metalDark,c.x,c.y,c.z,.31,.104,.25);
       box(fittings,m.whiteLamp,c.x,c.y-.058,c.z,.245,.024,.186);
     }
-    for(const [x,z] of [[-71,-81],[-70,-59],[-74,-36],[-82,-14],[-100,9],[-120,23],[-138,34],
-      [70,-53],[72,-28],[73,-9],[77,20],[83,42],[88,63]]){
-      lamp(V(x,2.47,z),4.67,V(Math.sign(x)<0?1:-1,0,-.09).normalize());
+    const bankAt=x=>banks[x<0?0:1];
+    for(const [x,z] of [[-71.6,-150],[-71,-126],[-71,-103],[-71,-81],[-70,-59],[-74,-36],[-82,-14],
+      [-100,9],[-120,23],[-138,34],[-160,45],[-184,57],[-208,69],
+      [65,-119],[66.7,-97],[68.7,-75],[70,-53],[72,-28],[73,-9],[77,20],[83,42],[88,63],[96,91],[105,112]]){
+      lamp(V(x,2.47,z),4.67,V(x<0?1:-1,0,-.09).normalize(),bankAt(x).fittings);
     }
     for(const x of [-63,-37,-11,15,41,67]){
       const row=deckAt(x),p=sidePoint(row,2.78,.08);
-      lamp(p,3.13,row.n.clone().multiplyScalar(-1));
+      lamp(p,3.13,row.n.clone().multiplyScalar(-1),fittings);
     }
     const timberBench=(x,z,rot)=>{
+      const {fittings}=bankAt(x);
       const dir=V(Math.cos(rot),0,-Math.sin(rot));
       const n=V(Math.sin(rot),0,Math.cos(rot));
       for(const s of [-1,1]){
@@ -484,39 +557,48 @@
     const leafColors=[0x556b42,0x476449,0x455e3c,0x687f4b,0x718453,0x54724b].map(c=>matte(c));
     const leafCluster=new T.IcosahedronGeometry(1,2);
     const shrubGeometry=new T.IcosahedronGeometry(1,1);
-    function tree(x,z,h,r){
-      const y=2.44;
-      rod(scenery,m.bark,V(x,y,z),V(x+.14,y+h*.63,z-.13),.14+r*.028);
+    function tree(x,z,h,r,canopy=leafCluster){
+      const bank=bankAt(x),{landscape}=bank;
+      const y=bank.rows[0].p.y+.025;
+      rod(landscape,m.bark,V(x,y,z),V(x+.14,y+h*.63,z-.13),.14+r*.028);
       for(let i=0;i<7;i++){
         const a=i*2.399+random()*.27,radius=r*(.50+random()*.28),
           cx=x+Math.cos(a)*r*.57,cz=z+Math.sin(a)*r*.56,cy=y+h*(.53+random()*.31);
-        rod(scenery,m.bark,V(x,y+h*.42,z),V(cx,cy,cz),.054);
-        instance(scenery,leafColors[(i+Math.floor(random()*3))%6],leafCluster,V(cx,cy,cz),V(radius,radius*.73,radius*.91),a);
+        rod(landscape,m.bark,V(x,y+h*.42,z),V(cx,cy,cz),.054);
+        instance(landscape,leafColors[(i+Math.floor(random()*3))%6],canopy,V(cx,cy,cz),V(radius,radius*.73,radius*.91),a);
       }
-      instance(scenery,leafColors[3],leafCluster,V(x,y+h*.87,z),V(r*.62,r*.43,r*.67),.1);
+      instance(landscape,leafColors[3],canopy,V(x,y+h*.87,z),V(r*.62,r*.43,r*.67),.1);
     }
     for(const [x,z,h,r] of [[-84.5,-92,6.1,2.7],[-82.1,-75,5.84,2.55],[-84.2,-56,5.72,2.25],[-85.3,-42,6.31,2.7],
       [-95.4,-27,5.92,2.70],[-98.4,-17,4.61,2.05],[-107.1,-2,6.62,3.15],[-119.2,9,5.85,2.57],[-131.5,16,5.55,2.91],
       [-144.4,26,6.65,2.78],[-148.9,28,5.41,2.36],[83,-53,5.53,2.19],[88,-39,5.06,2.57],
       [88.2,-20,6.4,2.7],[88.44,-3.6,5.4,2.5],[89.11,14.1,6.1,2.7],[90.32,32.5,5.66,2.31],[92.44,51.53,5.46,2.41],[95.5,66.25,5.85,2.6]]) tree(x,z,h,r);
-    for(const [bank,side] of [[westCoast,1],[eastCoast,-1]]) for(let i=4;i<bank.length-4;i+=2){
-      const at=bank[i];
-      for(let k=0;k<4;k++){
-        const p=sidePoint(at,side*(13.9+3.35*random()),.27);
-        const r=.31+random()*.67;
-        p.x+=(random()-.5)*1.16;p.z+=(random()-.5)*2.1;
-        instance(scenery,leafColors[(i+k)%6],shrubGeometry,p,V(r,r*.49,r*.77),random()*PI);
+    for(const {rows,dir,landscape,detail,fade} of banks){
+      for(let i=8;i<rows.length-8;i+=11){
+        const row=rows[i];
+        if((row.p.z>=detail[0]&&row.p.z<=detail[1])||fade.opacity(row.p)<.15) continue;
+        const p=sidePoint(row,dir*(20+random()*7));
+        tree(p.x,p.z,4.9+random()*1.6,2.18+random()*.7,shrubGeometry);
+      }
+      for(let i=4;i<rows.length-4;i+=2){
+        const at=rows[i];
+        for(let k=0;k<4;k++){
+          const p=sidePoint(at,dir*(13.9+3.35*random()),.27);
+          const r=.31+random()*.67;
+          p.x+=(random()-.5)*1.16;p.z+=(random()-.5)*2.1;
+          instance(landscape,leafColors[(i+k)%6],shrubGeometry,p,V(r,r*.49,r*.77),random()*PI);
+        }
       }
     }
 
     const waterMap=texture(576,576,(ctx,w,h)=>{
       const data=ctx.createImageData(w,h);
+      const smooth=T.MathUtils.smoothstep;
       for(let y=0;y<h;y++) for(let x=0;x<w;x++){
         const u=x/w,v=y/h;
         const low=.63*Math.sin(u*26+v*32)*Math.cos(v*41-u*16)+.38*Math.sin(u*14-v*47);
         const ripple=(.55*Math.sin(u*442+v*455+6*Math.sin(u*52-v*49))+.43*Math.sin(v*661-u*195+10*Math.sin(v*61+u*43)));
-        const d=((u-.51)/.54)**8+((v-.50)/.54)**8;
-        const alpha=Math.round(255*Math.min(1,Math.max(0,(1-d)*2.7)));
+        const alpha=255*smooth(Math.min(u,1-u),0,.14)*smooth(Math.min(v,1-v),0,.28);
         const n=(y*w+x)*4,grain=(random()-.5)*4;
         data.data[n]=26+low*5+ripple*2+grain;
         data.data[n+1]=74+low*9+ripple*3+grain;
@@ -525,32 +607,55 @@
       }
       ctx.putImageData(data,0,0);
     });
-    // Let the backdrop follow the channel rather than washing around the back of the promenade.
-    const channel=[[-58,52,-275],[-55,52,-156],[-53,51,-104],[-52.7,50.3,-71],[-52.8,50.6,-49],
-      [-58.2,51.3,-27],[-65.65,50.85,-13],[-72.51,50.9,-2],[-81.65,50.07,11],[-93.28,50.04,24],
-      [-119.3,50.94,37],[-134.21,51.58,45],[-173.6,52.78,65],[-207,61,88],[-307,130,170],[-430,188,240]];
+    // Overlap the foot of both revetments, then feather the studio water into the backdrop.
+    function shoreX(rows,z){
+      const found=rows.findIndex(row=>row.p.z>=z);
+      const i=found===-1?rows.length-1:Math.max(1,found);
+      const a=rows[i-1].p,b=rows[i].p;
+      return mix(a.x,b.x,(z-a.z)/(b.z-a.z));
+    }
+    const waterStart=-252,waterEnd=220;
+    const channel=Array.from({length:60},(_,i)=>{
+      const v=i/59,z=mix(waterStart,waterEnd,v);
+      return [V(shoreX(westCoast,z)-24,.026,z),V(shoreX(eastCoast,z)+24,.026,z),v];
+    });
     const waterMaterial=new T.MeshBasicMaterial({map:waterMap,side:T.DoubleSide,transparent:true,depthWrite:false});
-    const uv=(x,z)=>[(x+421)/736,(z+320)/622];
     for(let i=1;i<channel.length;i++){
-      const [ax,bx,z]=channel[i-1], [cx,dx,next]=channel[i];
-      quad(water,waterMaterial,V(ax,.026,z),V(cx,.026,next),V(dx,.026,next),V(bx,.026,z),
-        [uv(ax,z),uv(cx,next),uv(dx,next),uv(bx,z)]);
+      const [a,b,u0]=channel[i-1],[c,d,u1]=channel[i];
+      quad(water,waterMaterial,a,c,d,b,[[0,u0],[0,u1],[1,u1],[1,u0]]);
     }
 
+    // Draw translucent ground bands before their road markings and objects.
+    const shoreOrder=new Map([[m.rockBase,1],[m.land,1],[m.lawn,1],[m.westPavers,2],[m.eastPavers,2],
+      [m.cap,2],[m.weathered,2],[m.green,3],[m.stripe,4]]);
     for(const [group,set] of faces) for(const [material,data] of set){
       const geometry=new T.BufferGeometry();
       geometry.setAttribute("position",new T.Float32BufferAttribute(data.pos,3));
       geometry.setAttribute("uv",new T.Float32BufferAttribute(data.uv,2));geometry.computeVertexNormals();
-      group.add(new T.Mesh(geometry,material));
+      const fade=group.userData.bankFade;
+      const mesh=new T.Mesh(geometry,fade?feathered(material,fade):material);
+      if(fade) mesh.renderOrder=shoreOrder.get(material)??2;
+      if(fade&&group.parent===prom){
+        mesh.raycast=function(raycaster,hits){
+          const start=hits.length;
+          T.Mesh.prototype.raycast.call(this,raycaster,hits);
+          for(let i=hits.length-1;i>=start;i--){
+            if(fade.opacity(root.worldToLocal(hits[i].point.clone()))<.25) hits.splice(i,1);
+          }
+        };
+      }
+      group.add(mesh);
     }
     for(const [group,set] of instances) for(const [material,items] of set) for(const [geometry,matrices] of items){
-      const modeled=new T.InstancedMesh(geometry,material,matrices.length);
+      const fade=group.userData.bankFade;
+      const modeled=new T.InstancedMesh(geometry,fade?feathered(material,fade):material,matrices.length);
+      if(fade) modeled.renderOrder=5;
       matrices.forEach((transform,i)=>modeled.setMatrixAt(i,transform));
       modeled.computeBoundingBox();modeled.computeBoundingSphere();group.add(modeled);
     }
     root.userData.setPreviewView=()=>{water.visible=true;};
     root.userData.detailViews={
-      waterfront:{target:[-22,4.3,-10],theta:-.32,phi:.93,span:175,frameWidth:286,exposure:1.02},
+      waterfront:{target:[-24,4.3,-16],theta:-.39,phi:.88,span:217,frameWidth:341,exposure:1.02},
       bridge:{target:[.5,8.75,1.2],theta:.16,phi:1.14,span:96,frameWidth:172,exposure:1.02},
       west:{target:[-76.7,2.72,-9.2],theta:1.0,phi:.87,span:71,frameWidth:104,exposure:1.05}
     };

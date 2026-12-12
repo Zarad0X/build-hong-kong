@@ -186,5 +186,18 @@ window.HK_LANDMARKS = [
       ["建築師平面與剖面","https://www.archdaily.com/912940/xiqu-centre-revery-architecture"],
       ["主樓輪廓","https://www.openstreetmap.org/way/545997140"]],
     azimuth:.92, focusZoom:17.30, pinBearing:-12
+  },
+  {
+    id:"palace", name:"香港故宮文化博物館", short:"香港故宮文化博物館", english:"Hong Kong Palace Museum", district:"西九文化區", year:2022,
+    coordinates:[114.155140,22.301579], heading:-.27, height:46.6, breadth:79, color:"#bca082",
+    shape:"層層外挑的金色鋁板圍合朱紅大門。三座中庭沿樓層疊升，分別望向廣場、維港和西面海濱。",
+    credit:"許李嚴建築師事務所有限公司 · 博物館道 8 號",
+    sources:[["館方建築介紹","https://www.hkpm.org.hk/en/about/the-building"],
+      ["落成外觀照片及建築平剖面","https://www.archdaily.com/993693/hong-kong-palace-museum-rocco-design-architects-associates"],
+      ["三座中庭及懸挑工程","https://www.arup.com/projects/hong-kong-palace-museum/"],
+      ["曲面鋁板外牆","https://www.wahtungfacade.com/en/projects/%E6%95%85%E5%AE%AE%E6%96%87%E5%8C%96%E5%8D%9A%E7%89%A9%E9%A4%A8-"],
+      ["展館樓層及廣場導覽","https://www.hkpm.org.hk/files/guide-map/HKPM_GuideMap_2024_V.24-1723445296.pdf"],
+      ["主樓屋頂輪廓","https://www.openstreetmap.org/way/791245504"]],
+    azimuth:1.04, focusZoom:17.04, pinBearing:-16
   }
 ];

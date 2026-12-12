@@ -32,7 +32,8 @@
     cultural:[["harbour","海濱立面"],["roof","雙翼屋頂"],["colonnade","斜柱廊"],["entrance","梳士巴利道入口"],["piazza","海濱廣場"],["night","夜間掠光"]],
     xiqu:[["canton","廣東道立面"],["gateway","月洞門"],["atrium","中庭與燈環"],["gallery","回廊與座席"],["roof","薄殼屋頂"],["fins","鋁片幕牆"],["night","夜間燈光"]],
     palace:[["plaza","博物館廣場"],["harbour","海濱立面"],["gate","朱紅正門"],["lobby","東中庭"],["south","南中庭樓梯"],["west","西中庭與觀景台"],["roof","屋頂"],["night","夜間燈光"]],
-    icc:[["harbour","維港塔身"],["crown","樓頂與女兒牆"],["facade","幕牆與凹角"],["tail","龍尾雨棚"],["arrival","酒店車廊"],["atrium","九龍站中庭"],["night","夜間燈光"]]
+    icc:[["harbour","維港塔身"],["crown","樓頂與女兒牆"],["facade","幕牆與凹角"],["tail","龍尾雨棚"],["arrival","酒店車廊"],["atrium","九龍站中庭"],["night","夜間燈光"]],
+    peak:[["ridge","山脊全景"],["north","維港側立面"],["plaza","廣場入口"],["deck","凌霄閣摩天台"],["track","山頂纜車斜軌"],["station","上站月台"],["night","夜間燈光"]]
   };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
@@ -181,7 +182,9 @@
       "palace_museum_public_plaza","palace_museum_formed_panels","palace_museum_studio_context",
       "palace_museum_inspection_detail","palace_museum_atrium_lighting","palace_museum_night_lighting",
       "icc_station_podium","icc_station_studio_context","icc_inspection_detail",
-      "icc_architectural_night","icc_station_internal_lighting"]);
+      "icc_architectural_night","icc_station_internal_lighting",
+      "peak_public_plaza","peak_wooded_ridge","peak_tram_approach",
+      "peak_inspection_detail","peak_atrium_internal_light","peak_night_lighting"]);
     lighting(scene);
     for(const place of landmarks){
       const model=window.buildHongKongLandmark(place.id,"map");
@@ -448,7 +451,7 @@
       if(!models.has(spec.id)) models.set(spec.id,window.buildHongKongLandmark(spec.id));
       model=models.get(spec.id);place=spec;
       key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria"||spec.id==="coliseum"||spec.id==="cultural"||
-        spec.id==="xiqu"||spec.id==="palace";
+        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak";
       renderer.shadowMap.needsUpdate=key.castShadow;
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);

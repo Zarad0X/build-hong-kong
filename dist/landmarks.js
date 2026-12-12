@@ -211,5 +211,20 @@ window.HK_LANDMARKS = [
       ["實景、剖面與九龍站總平面","https://www.architecturalrecord.com/articles/7887-international-commerce-centre"],
       ["塔身平面與方向","https://www.openstreetmap.org/way/25590249"]],
     azimuth:-.59, focusZoom:16.38, pinBearing:-18
+  },
+  {
+    id:"peak", name:"山頂凌霄閣", short:"凌霄閣 · 山頂纜車", english:"The Peak Tower", district:"太平山頂", year:1996,
+    coordinates:[114.14998585,22.2712551], heading:5.5, height:34.0, breadth:68.84, color:"#b6bbbc",
+    shape:"銀色碗形外殼從峽口兩側上翹，頂層分為主露台和東西兩座高台。第六代山頂纜車沿東側斜軌駛進上站。",
+    credit:"Terry Farrell & Partners · 翻新工程 2006 · 山頂道 128 號",
+    sources:[["Farrells 建築師實景","https://farrells.com/project/peak-tower/"],
+      ["現有摩天台與纜車沿革","https://www.thepeak.com.hk/en/heritage/history-of-the-peak-tower"],
+      ["2006 年擴建剖面與三座露台","https://www.hkengineer.org.hk/issue/vol34-oct2006/cover_story/"],
+      ["露台平面及工程照片","https://www.building.hk/feature/2007_0618peaktower.pdf#page=5"],
+      ["第六代車身照片及軌道資料","https://oitaf2024.com/wp-content/uploads/2024/07/OITAF-Congress-2024_Samuel-LEE_presentation-powerpoint-LOW.pdf#page=18"],
+      ["凌霄閣平面定位","https://www.openstreetmap.org/way/143716612"],
+      ["山頂斜坡軌線","https://www.openstreetmap.org/way/4338940"],
+      ["山脊高程取樣","https://elevation3d.arcgis.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer"]],
+    azimuth:.98, focusZoom:17.4, pinBearing:15
   }
 ];

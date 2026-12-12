@@ -36,7 +36,9 @@
     peak:[["ridge","山脊全景"],["north","維港側立面"],["plaza","廣場入口"],["deck","凌霄閣摩天台"],["track","山頂纜車斜軌"],["station","上站月台"],["night","夜間燈光"]],
     taikwun:[["overview","建築群全景"],["parade","檢閱廣場與營房"],["hollywood","荷李活道警察總部"],["magistracy","中央裁判司署"],["prison","監獄操場"],["cast","藝方鑄鋁幕牆"],["steps","立方下的洗衣場石階"],["night","夜間燈光"]],
     hku:[["front","般咸道側立面"],["overview","四個內院俯瞰"],["clock","遮打鐘樓與角塔"],["court","棕櫚庭院"],["entry","正門花崗石樓梯"],["hall","陸佑堂"],["night","夜間燈光"]],
-    wheel:[["harbour","維港側全景"],["rotate","摩天輪運轉"],["cabin","吊艙與雙輪緣"],["deck","登艙月台"],["park","海濱公園"],["carousel","經典旋轉木馬"],["piers","中環九、十號碼頭"],["night","夜間燈光"]]
+    wheel:[["harbour","維港側全景"],["rotate","摩天輪運轉"],["cabin","吊艙與雙輪緣"],["deck","登艙月台"],["park","海濱公園"],["carousel","經典旋轉木馬"],["piers","中環九、十號碼頭"],["night","夜間燈光"]],
+    wts:[["overview","全祠佈局"],["street","龍翔道牌坊"],["entrance","嗇色園山門"],["forecourt","金華分蹟與石階"],["main","大殿和參神平台"],
+      ["ridge","大殿屋脊與斗栱"],["altar","大殿內部"],["dragonwall","九龍壁"],["five","三聖堂與五行軸"],["garden","從心苑"]]
   };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
@@ -193,7 +195,8 @@
       "hku_main_entrance_terrace","hku_main_balconies_and_planting","hku_main_studio_slope",
       "hku_main_night_lighting","hku_main_interior_lighting","hku_main_loke_yew_hall","hku_main_granite_stair_hall",
       "wheel_waterfront_context","wheel_vitality_park","wheel_queue_and_ticket_kiosks",
-      "wheel_boarding_deck","wheel_led_night_display","wheel_rim_leds"]);
+      "wheel_boarding_deck","wheel_led_night_display","wheel_rim_leds",
+      "wts_terraces","wts_planting","wts_altar_interior"]);
     lighting(scene);
     for(const place of landmarks){
       const model=window.buildHongKongLandmark(place.id,"map");
@@ -478,8 +481,7 @@
       if(!models.has(spec.id)) models.set(spec.id,window.buildHongKongLandmark(spec.id));
       model=models.get(spec.id);place=spec;
       key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria"||spec.id==="coliseum"||spec.id==="cultural"||
-        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel";
-      renderer.shadowMap.needsUpdate=key.castShadow;
+        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel"||spec.id==="wts";
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
       scene.add(model);
@@ -550,6 +552,7 @@
       }
       for(const button of viewStrip.querySelectorAll("button"))
         button.setAttribute("aria-pressed",String(button.dataset.modelView===view));
+      renderer.shadowMap.needsUpdate=key.castShadow;
       draw();
       animatePreview(documentedView?.animate&&model.userData.advancePreview);
     }

@@ -7,7 +7,7 @@
     kaitak:window.buildKaiTakStadium,coliseum:window.buildHongKongColiseum,space:window.buildHongKongSpaceMuseum,
     cultural:window.buildHongKongCulturalCentre,xiqu:window.buildXiquCentre,palace:window.buildHongKongPalaceMuseum,
     icc:window.buildInternationalCommerceCentre,peak:window.buildPeakTower,taikwun:window.buildTaiKwun,
-    hku:window.buildHKUMain,wheel:window.buildObservationWheel
+    hku:window.buildHKUMain,wheel:window.buildObservationWheel,wts:window.buildWongTaiSin
   };
   window.buildHongKongLandmark = (id, detail) => {
     const result = builders[id](detail);

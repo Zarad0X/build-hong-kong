@@ -25,10 +25,10 @@ window.HK_LANDMARKS = [
   },
   {
     id:"clock", name:"尖沙咀鐘樓", english:"Former KCR Clock Tower", district:"尖沙咀", year:1915,
-    coordinates:[114.1695378,22.2935926], heading:40.9, height:51, breadth:14, color:"#e5a784",
-    shape:"紅磚塔身與花崗岩基座之上，是八角形鐘亭和圓頂。",
-    credit:"前九廣鐵路尖沙咀總站",
-    sources:[["古蹟及高度資料","https://www.amo.gov.hk/en/historic-buildings/monuments/kowloon/monuments_43/index.html"],["地圖輪廓","https://www.openstreetmap.org/way/37664321"]],
+    coordinates:[114.1695378,22.2935926], heading:40.9, height:51, breadth:25, color:"#e5a784", thumbnailVersion:2,
+    shape:"紅磚與花崗石塔身上有四面羅馬數字鐘盤，八角鐘亭和避雷針俯瞰海旁水池。",
+    credit:"A. B. Hubback · 前九廣鐵路尖沙咀總站",
+    sources:[["法定古蹟資料","https://www.amo.gov.hk/en/historic-buildings/monuments/kowloon/monuments_43/index.html"],["歷史圖則及立面","https://www.amo.gov.hk/filemanager/amo/common/download-area/pamphlet/clock_tower.pdf#page=3"],["鐘盤及鐘亭資料","https://www.hkculturalcentre.gov.hk/en/hkcc/TSTClockTower/AmazingFacts.html"],["水池及塔身實景","https://commons.wikimedia.org/wiki/File:Former_Kowloon-Canton_Railway_Clock_Tower,_Tsim_Sha_Tsui_(Hong_Kong).jpg"],["地圖輪廓","https://www.openstreetmap.org/way/37664321"]],
     azimuth:-.42, focusZoom:17.8, pinBearing:13
   },
   {

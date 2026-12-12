@@ -63,6 +63,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .rotate-map:last-child { border-left: 0; border-radius: 0 8px 8px 0; }
 .rotate-map:focus-visible { position: relative; z-index: 1; }
 #map.is-rotating .maplibregl-canvas { cursor: grabbing; }
+#map.has-building-hover:not(.is-rotating) .maplibregl-canvas:not(:active) { cursor: pointer; }
 .map-message { position: absolute; z-index: 2; inset: 50% auto auto 50%; transform: translate(-50%, -50%); min-width: min(300px, 75%); text-align: center; padding: 14px; background: var(--panel-deep); border: 1px solid var(--line); border-radius: 8px; color: var(--muted); }
 .maplibregl-ctrl-bottom-right { z-index: 2; }
 .maplibregl-ctrl-top-right { top: 75px; right: 13px; }
@@ -74,12 +75,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .maplibregl-ctrl.maplibregl-ctrl-attrib { background: #14232ee6; color: var(--text); }
 .maplibregl-ctrl-attrib a { color: #c2d2d9; }
 .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button { filter: invert(.7); }
-.pin { pointer-events: auto; --pin-dot: var(--gold); color: var(--text); display: flex; align-items: center; gap: 7px; white-space: nowrap; padding: 5px 8px 5px 6px; line-height: 1;
-  background: #13262de9; border: 1px solid #647074; border-radius: 6px; box-shadow: 0 2px 12px #0007; font-size: .79rem; font-weight: 630; }
-.pin::before { content:""; width: 7px; height: 7px; border-radius: 1px; background: var(--pin-dot); flex: none; transform: rotate(45deg); }
-.pin:hover, .pin[aria-pressed="true"] { color: var(--gold-dark); border-color: var(--gold); background: var(--gold); --pin-dot: var(--gold-dark); }
-.map-pin.active { z-index: 2; }
-.map-pin::after { content:""; position:absolute; bottom:-7px; left:50%; width:1px; height:7px; background: #d9ad7c; }
 .region-label { color: #98b4bf; font-size: clamp(.68rem,1.1vw,.84rem); letter-spacing: .17em; font-weight: 600; background: transparent; opacity: .83; pointer-events: none; white-space: nowrap; text-shadow: 0 1px 4px #061418; }
 .region-label.harbour { color: #839fab; font-size: clamp(.75rem,1.4vw,1.02rem); letter-spacing: .39em; }
 .detail { position: absolute; z-index: 2; bottom: 49px; left: 28px; display: flex; gap: 18px; align-items: flex-end; width: min(470px,calc(100% - 56px)); 
@@ -124,7 +119,6 @@ dialog::backdrop { background: #071017ab; backdrop-filter: blur(5px); }
   .map-actions { top: 13px; right: 12px; }
   .rotate-map { width: 36px; }
   .maplibregl-ctrl-top-right { top: 56px; right: 2px; }
-  .pin { font-size: .69rem; padding: 4px 5px 4px 4px; gap: 4px; }
   .catalog { padding: 19px 17px 23px; gap: 9px; }
   .catalog-header { border: 0; margin: 0 4px; padding: 0 0 5px; }
   .place { grid-template-columns: 50px minmax(0,1fr) auto; min-height: 60px; }

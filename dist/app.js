@@ -17,6 +17,7 @@
   const presetsByPlace={
     hsbc:[["orbit","斜視"],["north","北立面"],["side","側面退台"],["plaza","地面通道"]],
     hkcec:[["harbour","維港立面"],["roof","飛翼屋頂"],["promenade","金紫荊廣場"]],
+    clock:[["tower","整座鐘樓"],["clock","鐘盤與鐘亭"],["pools","水池步道"]],
     mplus:[["harbour","維港立面"],["podium","懸挑與入口"],["roof","天台花園"],["media","媒體幕牆"]],
     donki:[["arch","百德新街拱門"],["entrance","左側入口"],["corner","記利佐治街角"],["orbit","整幢"]],
     bc:[["plaza","廣場立面"],["entrance","戲院入口"],["foyer","售票大堂"],["orbit","整幢"]],
@@ -34,7 +35,6 @@
   const basePitch=46;
   const bounds=[[114.1559,22.2769],[114.1875,22.3120]];
   const placeControls=new Map();
-  const pinControls=new Map();
   let current=null;
   let is3D=true;
   let ready=false;
@@ -82,11 +82,8 @@
 
   function showDetails(place) {
     current=place;
-    for(const [id,control] of [...placeControls,...pinControls]) {
+    for(const [id,control] of placeControls)
       control.setAttribute("aria-pressed",String(id===place?.id));
-      if(control.parentElement?.classList.contains("map-pin"))
-        control.parentElement.classList.toggle("active",id===place?.id);
-    }
     detail.hidden=!place;
     if(!place) return;
     document.getElementById("detail-meta").textContent=`${place.district} · ${place.year}`;
@@ -122,7 +119,7 @@
     });
   }
 
-  function addLabels() {
+  function addRegionLabels() {
     for(const [label,ll,harbour] of [
       ["維多利亞港",[114.1639,22.2898],true],
       ["西九龍",[114.1618,22.3020]],
@@ -137,20 +134,6 @@
       new maplibregl.Marker({element:el,anchor:"center"}).setLngLat(ll).addTo(map);
       map.on("zoom",()=>{el.hidden=map.getZoom()>15.65;});
     }
-    const offsets={boc:[31,8],hsbc:[-28,-10],hkcec:[44,-7],clock:[40,-6],mplus:[20,-12],donki:[22,-8],bc:[22,-9],ifc:[-12,-10]};
-    for(const place of landmarks){
-      const wrapper=element("div","map-pin");
-      const button=element("button","pin",place.short||place.name);
-      button.type="button";
-      button.setAttribute("aria-pressed","false");
-      button.setAttribute("aria-label",`定位${place.name}`);
-      button.style.setProperty("--pin-dot",place.color);
-      button.addEventListener("click",event=>{event.stopPropagation();select(place.id);});
-      wrapper.append(button);
-      new maplibregl.Marker({element:wrapper,anchor:"bottom",offset:offsets[place.id]})
-        .setLngLat(place.pinCoordinates??place.coordinates).addTo(map);
-      pinControls.set(place.id,button);
-    }
   }
 
   function landmarkLayer() {
@@ -163,6 +146,14 @@
       .multiply(new T.Matrix4().makeRotationX(Math.PI/2));
     const scene=new T.Scene();
     const camera=new T.Camera();
+    const raycaster=new T.Raycaster();
+    const inverseProjection=new T.Matrix4();
+    const flatLandmarks=new T.Matrix4().makeScale(1,.012,1);
+    const near=vector(),far=vector(),projected=vector();
+    const candidates=[];
+    // Forecourts and street scenery are visible but are not building targets.
+    const landscape=new Set(["promenade","clock_promenade","expo_promenade","entrance_forecourt",
+      "square_paving","museum_edges_and_art_park","paterson_and_great_george_streets","studio_only_road_extension"]);
     lighting(scene);
     for(const place of landmarks){
       const model=window.buildHongKongLandmark(place.id);
@@ -172,9 +163,56 @@
       model.rotation.y=-T.MathUtils.degToRad(place.heading);
       model.scale.multiplyScalar(ratio);
       scene.add(model);
+      model.updateMatrixWorld(true);
+      const meshes=[];
+      const bounds=new T.Box3();
+      function collect(part){
+        if(!part.visible||landscape.has(part.name)) return;
+        if(part.isMesh){
+          meshes.push(part);
+          bounds.expandByObject(part);
+        }
+        for(const child of part.children) collect(child);
+      }
+      collect(model);
+      candidates.push({place,meshes,bounds,center:bounds.getCenter(vector())});
     }
     let renderer;
-    return {
+    let rendered=false;
+    function pick(point,padding=0){
+      if(!rendered) return null;
+      const canvas=map.getCanvas();
+      const x=2*point.x/canvas.clientWidth-1;
+      const y=1-2*point.y/canvas.clientHeight;
+      near.set(x,y,-1).applyMatrix4(inverseProjection);
+      far.set(x,y,1).applyMatrix4(inverseProjection);
+      const direction=far.sub(near);
+      raycaster.far=direction.length();
+      raycaster.set(near,direction.normalize());
+      let nearest=Infinity,place=null;
+      for(const target of candidates){
+        if(!raycaster.ray.intersectsBox(target.bounds)) continue;
+        const hit=raycaster.intersectObjects(target.meshes,false)[0];
+        if(hit&&hit.distance<nearest){
+          nearest=hit.distance;
+          place=target.place;
+        }
+      }
+      if(!place&&padding){
+        // Small landmarks can fall between screen pixels in the full harbour view.
+        let closest=padding*padding;
+        for(const target of candidates){
+          projected.copy(target.center).applyMatrix4(camera.projectionMatrix);
+          if(Math.abs(projected.z)>1) continue;
+          const dx=(projected.x-x)*canvas.clientWidth/2;
+          const dy=(projected.y-y)*canvas.clientHeight/2;
+          const distance=dx*dx+dy*dy;
+          if(distance<closest){closest=distance;place=target.place;}
+        }
+      }
+      return place;
+    }
+    const layer={
       id:"landmark-models",
       type:"custom",
       renderingMode:"3d",
@@ -186,13 +224,44 @@
         renderer.toneMappingExposure=1.12;
       },
       render(gl,matrix){
-        if(map.getPitch()<2) return;
         camera.projectionMatrix.fromArray(matrix).multiply(sceneToWorld);
+        if(!is3D&&map.getPitch()<2) camera.projectionMatrix.multiply(flatLandmarks);
+        inverseProjection.copy(camera.projectionMatrix).invert();
+        rendered=true;
         renderer.resetState();
         renderer.render(scene,camera);
       },
       onRemove(){renderer?.dispose();}
     };
+    return {layer,pick};
+  }
+
+  function addMapSelection(pick){
+    const canvas=map.getCanvas();
+    const container=map.getContainer();
+    let hoverFrame=0;
+    function clearHover(){
+      cancelAnimationFrame(hoverFrame);
+      hoverFrame=0;
+      container.classList.remove("has-building-hover");
+    }
+    map.on("mousemove",event=>{
+      if(hoverFrame||map.isMoving()||event.originalEvent.buttons) return;
+      hoverFrame=requestAnimationFrame(()=>{
+        hoverFrame=0;
+        container.classList.toggle("has-building-hover",Boolean(pick(event.point,3)));
+      });
+    });
+    map.on("movestart",clearHover);
+    canvas.addEventListener("mouseleave",clearHover);
+    map.on("click",event=>{
+      if(event.originalEvent.target!==canvas||dialog.open) return;
+      const place=pick(event.point,smallScreen()?10:3);
+      if(!place) return;
+      clearHover();
+      showDetails(place);
+      openInspector(canvas);
+    });
   }
 
   function addMapRotation() {
@@ -274,9 +343,11 @@
     },6500);
     map.on("load",()=>{
       clearTimeout(loadTimer);
-      addLabels();
+      addRegionLabels();
       try {
-        map.addLayer(landmarkLayer());
+        const {layer,pick}=landmarkLayer();
+        map.addLayer(layer);
+        addMapSelection(pick);
       } catch {
         mapMessage.textContent="地圖已載入。請從地標目錄開啟單體模型。";
         return;

@@ -346,5 +346,22 @@ window.HK_LANDMARKS = [
       ["地圖輪廓","https://www.openstreetmap.org/way/988672084"]
     ],
     azimuth:2.19, focusZoom:17.88, pinBearing:11
+  },
+  {
+    id:"heritage", name:"1881 Heritage（前水警總部）", short:"1881 Heritage", english:"Former Marine Police Headquarters", district:"尖沙咀", year:1884,
+    coordinates:[114.16998349,22.29545424], heading:-5.40, height:25, breadth:99, color:"#e4c3a1",
+    shape:"白色拱廊的前水警總部位於高台。兩層弧形露台由梳士巴利道的海圖廣場往上連接主樓。西側為圓形報時塔，東南側保留紅磚舊九龍消防局及宿舍。",
+    credit:"前水警總部 1884 · 2009 年由 A+T Design 參與活化 · 廣東道 2A 號",
+    sources:[
+      ["古蹟圖則及報時塔、馬廄近照","https://www.amo.gov.hk/en/heritage-trails/maritime-silk-road-trail/theme-2/former-marine-police-headquarters-compound/index.html"],
+      ["古物古蹟辦事處測繪平面","https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_51.pdf"],
+      ["已建平台、景觀及立面對照圖","https://www.tpb.gov.hk/en/papers/MPC/TWK/A_K1_260/A_K1_260_Plans.pdf#page=6"],
+      ["營運方各層圖與海圖廣場","https://www.1881heritage.com/floorplan.php"],
+      ["活化建築師項目與實景","https://www.atdesign.hk/project/1881-heritage-tsim-sha-shui-kowloon-retail-conservation-monument/"],
+      ["舊九龍消防局與宿舍歷史建築評估","https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/360_Appraisal_En.pdf"],
+      ["實景照片與各層動線","https://fpf.ccidahk.gov.hk/en/location/detail.php?id=1546"],
+      ["地政總署航空影像","https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"]
+    ],
+    azimuth:.575, focusZoom:17.57, pinBearing:-11
   }
 ];

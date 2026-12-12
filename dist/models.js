@@ -8,7 +8,7 @@
     cultural:window.buildHongKongCulturalCentre,xiqu:window.buildXiquCentre,palace:window.buildHongKongPalaceMuseum,
     icc:window.buildInternationalCommerceCentre,peak:window.buildPeakTower,taikwun:window.buildTaiKwun,
     hku:window.buildHKUMain,wheel:window.buildObservationWheel,wts:window.buildWongTaiSin,mhh:window.buildMeiHoHouse,
-    tian:window.buildTianTanBuddha,taio:window.buildTaiO,cm:window.buildCentralMarket
+    tian:window.buildTianTanBuddha,taio:window.buildTaiO,cm:window.buildCentralMarket,heritage:window.buildHeritage1881
   };
   window.buildHongKongLandmark = (id, detail) => {
     const result = builders[id](detail);

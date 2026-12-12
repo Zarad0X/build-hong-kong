@@ -12,7 +12,10 @@
   const slider=document.getElementById("separation");
   const sources=document.getElementById("model-sources");
   const viewStrip=document.getElementById("model-views");
-  const viewButtons=[...viewStrip.querySelectorAll("button")];
+  const presetsByPlace={
+    hsbc:[["orbit","斜視"],["north","北立面"],["side","側面退台"],["plaza","地面通道"]],
+    donki:[["arch","百德新街拱門"],["corner","記利佐治街角"],["orbit","整幢"]]
+  };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
     const node=document.createElement(tag);
@@ -23,7 +26,7 @@
   const vector=(x,y,z)=>new T.Vector3(x,y,z);
   const baseBearing=-10;
   const basePitch=46;
-  const bounds=[[114.1559,22.2769],[114.1759,22.3030]];
+  const bounds=[[114.1559,22.2769],[114.1875,22.3030]];
   const placeControls=new Map();
   const pinControls=new Map();
   let current=null;
@@ -54,7 +57,7 @@
       button.setAttribute("aria-pressed","false");
       const thumbnail=element("span","thumbnail");
       const img=element("img");
-      img.src=`thumbs/${place.id}.png${place.id==="hsbc"?"?v=2":""}`;
+      img.src=`thumbs/${place.id}.png${place.id==="hsbc"?"?v=2":place.id==="donki"?"?v=3":""}`;
       img.alt="";
       thumbnail.append(img);
       const labels=element("span");
@@ -90,7 +93,7 @@
     showDetails(place);
     if(!ready) return;
     map.flyTo({
-      center:place.coordinates,
+      center:place.pinCoordinates??place.coordinates,
       zoom:smallScreen()?place.focusZoom-.34:place.focusZoom,
       pitch:is3D?50:0,
       bearing:is3D?place.pinBearing:0,
@@ -119,14 +122,15 @@
       ["西九龍",[114.1618,22.3020]],
       ["尖沙咀",[114.1748,22.29655]],
       ["中環",[114.1507,22.2816]],
-      ["灣仔",[114.1769,22.2778]]
+      ["灣仔",[114.1769,22.2778]],
+      ["銅鑼灣",[114.1876,22.2798]]
     ]){
       const el=element("div",harbour?"region-label harbour":"region-label",label);
       el.setAttribute("aria-hidden","true");
       new maplibregl.Marker({element:el,anchor:"center"}).setLngLat(ll).addTo(map);
       map.on("zoom",()=>{el.hidden=map.getZoom()>15.65;});
     }
-    const offsets={boc:[31,8],hsbc:[-28,-10],hkcec:[44,-7],clock:[40,-6],mplus:[20,-12]};
+    const offsets={boc:[31,8],hsbc:[-28,-10],hkcec:[44,-7],clock:[40,-6],mplus:[20,-12],donki:[22,-8]};
     for(const place of landmarks){
       const wrapper=element("div","map-pin");
       const button=element("button","pin",place.short||place.name);
@@ -137,7 +141,7 @@
       button.addEventListener("click",event=>{event.stopPropagation();select(place.id);});
       wrapper.append(button);
       new maplibregl.Marker({element:wrapper,anchor:"bottom",offset:offsets[place.id]})
-        .setLngLat(place.coordinates).addTo(map);
+        .setLngLat(place.pinCoordinates??place.coordinates).addTo(map);
       pinControls.set(place.id,button);
     }
   }
@@ -282,16 +286,22 @@
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
       scene.add(model);
-      setView("orbit");
+      setView(presetsByPlace[spec.id]?.[0][0]??"orbit");
     }
 
     function setView(view){
-      const box=new T.Box3().setFromObject(model);
+      const box=new T.Box3();
+      model.updateWorldMatrix(true,true);
+      model.traverseVisible(part=>{
+        if(!part.isMesh||part.name==="studio_only_road_extension") return;
+        box.expandByObject(part);
+      });
       const extent=box.getSize(vector());
       target=box.getCenter(vector());
       span=Math.max(extent.y*1.17,Math.max(extent.x,extent.z)*.84);
       frameWidth=place.breadth*1.38;
       distance=950;
+      eyeLevel.fov=52;
       activeCamera=camera;
       theta=place.azimuth;
       phi=place.height>120?1.42:1.10;
@@ -305,7 +315,19 @@
           target.set(0,8.2,-1.5);
         }
       }
-      for(const button of viewButtons)
+      if(place.id==="donki"){
+        model.userData.setStreetCloseup(view!=="orbit");
+        if(view==="orbit"){
+          phi=1.26;
+          span=extent.y*1.38;
+        } else {
+          activeCamera=eyeLevel;
+          target.set(...model.userData.donkiSpec.focus[view]);
+          if(view==="arch"){theta=-1.41;phi=1.65;distance=smallScreen()?34:30;eyeLevel.fov=42;}
+          if(view==="corner"){theta=-.73;phi=1.62;distance=38;eyeLevel.fov=46;}
+        }
+      }
+      for(const button of viewStrip.querySelectorAll("button"))
         button.setAttribute("aria-pressed",String(button.dataset.modelView===view));
       draw();
     }
@@ -347,7 +369,16 @@
       return a;
     }));
     document.getElementById("separation-control").hidden=current.id!=="boc";
-    viewStrip.hidden=current.id!=="hsbc";
+    const views=presetsByPlace[current.id]??[];
+    viewStrip.replaceChildren(...views.map(([id,label])=>{
+      const button=element("button",null,label);
+      button.type="button";
+      button.dataset.modelView=id;
+      button.setAttribute("aria-pressed","false");
+      button.addEventListener("click",()=>studio?.setView(id));
+      return button;
+    }));
+    viewStrip.hidden=!views.length;
     slider.value="0";
     dialog.showModal();
     const message=document.getElementById("model-message");
@@ -366,8 +397,6 @@
   dialog.addEventListener("click",event=>{if(event.target===dialog) dialog.close();});
   dialog.addEventListener("close",()=>modelOpener?.focus({preventScroll:true}));
   slider.addEventListener("input",()=>studio?.setSeparation(Number(slider.value)/100));
-  for(const button of viewButtons)
-    button.addEventListener("click",()=>studio?.setView(button.dataset.modelView));
   document.getElementById("close-detail").addEventListener("click",()=>showDetails(null));
   document.getElementById("overview").addEventListener("click",()=>overview(true));
   mode.addEventListener("click",()=>{

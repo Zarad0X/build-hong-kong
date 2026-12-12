@@ -38,5 +38,14 @@ window.HK_LANDMARKS = [
     credit:"Herzog & de Meuron · TFP Farrells · Arup",
     sources:[["設計與照片","https://www.mplus.org.hk/en/the-building/design/"],["體量尺寸","https://www.mplus.org.hk/en/the-building/facts-stats/"],["地圖輪廓","https://www.openstreetmap.org/way/549702815"]],
     azimuth:.48, focusZoom:16.1, pinBearing:22
+  },
+  {
+    id:"donki", name:"銅鑼灣 DON DON DONKI", short:"銅鑼灣 DONKI", english:"DON DON DONKI · Pearl City", district:"銅鑼灣", year:2020,
+    coordinates:[114.185835,22.280999], pinCoordinates:[114.1857147,22.2812616],
+    heading:-19.15, height:108, breadth:96, color:"#f4c443",
+    shape:"百德新街的黃色拱門，轉到記利佐治街則是商場外樓梯和大屏幕。",
+    credit:"名珠城店 · 百德新街 22–36 號",
+    sources:[["門店官方資料","https://www.donki.com/en/store/shop_list.php?pref=53"],["開幕外觀存檔","https://ppih.co.jp/news/pdf/news_200623.pdf#page=2"],["轉角實景","https://www.leasinghub.com/building/jp-plaza-1108"],["珠城大廈輪廓","https://www.openstreetmap.org/way/171882806"]],
+    azimuth:-.82, focusZoom:16.75, pinBearing:31
   }
 ];

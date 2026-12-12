@@ -98,30 +98,7 @@
     return group;
   }
 
-  function buildMPlus() {
-    const group=new T.Group();
-    const green=material(0x294139), edge=material(0x4f675b);
-    const glass=gridMaterial(["#263a36","#344c48","#55716b","#476660"],31,7);
-    const ceramic=gridMaterial(["#283930","#344b3e","#395446","#3b5144","#32493e"],48,28,.25);
-    const base=gridMaterial(["#54605a","#6a776b","#637167","#768379"],30,9,.10);
-    const roof=material(0x777e6f);
-    box(group,"public_platform",roof,143,1.5,117,0,.75);
-    box(group,"recessed_public_level",glass,101,9,72,0,5.7,0);
-    box(group,"cantilevered_podium",base,143,20,111,0,20,0);
-    box(group,"podium_roof",roof,143,1.0,111,0,30.5,0);
-    box(group,"main_tower",ceramic,110,63,19,0,62.5,18.5);
-    box(group,"tower_edge_west",green,.68,63,19.5,-55,62.5,18.5);
-    box(group,"tower_edge_east",green,.68,63,19.5,55,62.5,18.5);
-    box(group,"roof_coping",edge,110,1.35,19,0,93.325,18.5);
-    const screen=gridMaterial(["#284038","#48695d","#517461","#3c5d50","#557663"],46,33,.16);
-    box(group,"harbour_media_facade",screen,108,61,.47,0,62.35,28.20);
-    for(const x of [-51,-34,34,51]){
-      for(const z of [-31,31]) box(group,"colonnade",edge,2.3,8.7,2.25,x,5.35,z);
-    }
-    return group;
-  }
-
-  const builders = {boc:window.buildBankOfChina,hsbc:window.buildHsbcMain,hkcec:window.buildHKCECWaterfrontWing,clock:buildClock,mplus:buildMPlus,donki:window.buildPearlCityDonki,bc:window.buildBroadwayCinematheque,ifc:window.buildTwoIFC};
+  const builders = {boc:window.buildBankOfChina,hsbc:window.buildHsbcMain,hkcec:window.buildHKCECWaterfrontWing,clock:buildClock,mplus:window.buildMPlusMuseum,donki:window.buildPearlCityDonki,bc:window.buildBroadwayCinematheque,ifc:window.buildTwoIFC};
   window.buildHongKongLandmark = id => {
     const result = builders[id]();
     result.name=id;

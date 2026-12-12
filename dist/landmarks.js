@@ -33,10 +33,10 @@ window.HK_LANDMARKS = [
   },
   {
     id:"mplus", name:"M+ 博物館", english:"M+ Museum", district:"西九文化區", year:2021,
-    coordinates:[114.1591515,22.3008309], heading:-4, height:94, breadth:153, color:"#a9c5a9",
-    shape:"懸挑的展館基座與狹長的上部塔樓組成倒 T 形，南側幕牆朝向維港。",
+    coordinates:[114.1591515,22.3008309], heading:-4, height:94, breadth:153, color:"#a9c5a9", thumbnailVersion:2,
+    shape:"深綠陶瓦包覆倒 T 形展館，懸挑下是公共入口，面海百葉內嵌 LED 媒體幕牆。",
     credit:"Herzog & de Meuron · TFP Farrells · Arup",
-    sources:[["設計與照片","https://www.mplus.org.hk/en/the-building/design/"],["體量尺寸","https://www.mplus.org.hk/en/the-building/facts-stats/"],["地圖輪廓","https://www.openstreetmap.org/way/549702815"]],
+    sources:[["博物館設計與陶瓦","https://www.mplus.org.hk/en/the-building/design/"],["建築師圖與照片","https://www.herzogdemeuron.com/projects/415-m-plus/"],["建築尺寸","https://www.mplus.org.hk/en/the-building/facts-stats/"],["媒體幕牆系統","https://iart.ch/en/work/mplus"],["地圖輪廓","https://www.openstreetmap.org/way/549702815"]],
     azimuth:.48, focusZoom:16.1, pinBearing:22
   },
   {

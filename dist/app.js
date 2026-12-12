@@ -12,9 +12,11 @@
   const slider=document.getElementById("separation");
   const sources=document.getElementById("model-sources");
   const viewStrip=document.getElementById("model-views");
+  const modelUsage=document.getElementById("model-usage");
   const presetsByPlace={
     hsbc:[["orbit","斜視"],["north","北立面"],["side","側面退台"],["plaza","地面通道"]],
     hkcec:[["harbour","維港立面"],["roof","飛翼屋頂"],["promenade","金紫荊廣場"]],
+    mplus:[["harbour","維港立面"],["podium","懸挑與入口"],["roof","天台花園"],["media","媒體幕牆"]],
     donki:[["arch","百德新街拱門"],["entrance","左側入口"],["corner","記利佐治街角"],["orbit","整幢"]],
     bc:[["plaza","廣場立面"],["entrance","戲院入口"],["foyer","售票大堂"],["orbit","整幢"]],
     ifc:[["harbour","維港側整幢"],["crown","鏤空塔冠"],["entrance","金融街入口"]]
@@ -334,6 +336,11 @@
         }
       }
       const documentedView=model.userData.detailViews?.[view]??model.userData.bcViews?.[view]??model.userData.ifcViews?.[view];
+      model.userData.setPreviewView?.(view);
+      const mediaPreview=place.id==="mplus"&&view==="media";
+      stage.classList.toggle("media-preview",mediaPreview);
+      modelUsage.textContent=mediaPreview?"燈光示意 · 拖曳旋轉 · 滾動縮放":"拖曳旋轉 · 滾動縮放";
+      renderer.toneMappingExposure=documentedView?.exposure??1.15;
       if(documentedView){
         const shot=documentedView;
         target.set(...shot.target);

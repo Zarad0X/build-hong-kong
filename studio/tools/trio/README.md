@@ -134,3 +134,19 @@ node "$T/south-reel.cjs" "$HOST" | ffmpeg -loglevel error -f image2pipe -vcodec 
 ```
 
 在目錄點選和 URL 定位會走不同的程式路徑。兩者都要測，特別是新增地標。舊版首次測試把藝術館和酒店漏填的 focusZoom 傳到 flyTo，出現 failed to invert matrix。補上參數並在 links 加入全目錄有限值檢查。新街區保留雙外觀快取，測七處點選及跨區再入。
+
+### 尖沙咀海濱東段（2026-12-13）
+
+由含 Playwright 的獨立工作目錄執行。下列變數分別指向驗收工具、打包後的本機網站及基準版 `0ce8d3a` 的靜態網站。兩版均服務同一根路徑，網址以斜線結尾。截圖、相機資料和互動頁留在工作目錄。
+
+```sh
+CHECK=1 EAST=1 node "$TOOLS/atlas.cjs" "$NEW" final tst avenue regent rosewood k11
+MOBILE=1 CHECK=1 EAST=1 node "$TOOLS/atlas.cjs" "$NEW" phone tst avenue regent rosewood k11
+EAST=1 node "$TOOLS/links.cjs" "$NEW" final
+TST=1 SPECS=1 node "$TOOLS/shoot.cjs" new "$NEW" tst,harbour,dockside,plan,night avenue regent rosewood
+TST=1 SOUTH=1 REPLAY=1 node "$TOOLS/shoot.cjs" old "$OLD" tst,harbour,dockside,plan,night
+REPLAY=1 node "$TOOLS/atlas.cjs" "$OLD" old tst avenue regent rosewood
+EAST=1 node "$TOOLS/compare.cjs" .
+```
+
+舊版沒有三處新單體，圖像只做街區四個相機與地圖四個相機的前後比較。舊版使用新版相機參數。地圖測試需連到圖磚服務。街區與目錄的入口分別為海濱按鈕和地標清單，回歸時要分開操作。

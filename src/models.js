@@ -1,5 +1,6 @@
 (() => {
   const builders = {
+    avenue:window.buildAvenueOfStars,rosewood:window.buildRosewood,regent:window.buildRegent,
     tst:window.buildTstDistrict,hkmoa:window.buildArtMuseum,peninsula:window.buildPeninsula,boc:window.buildBankOfChina,hsbc:window.buildHsbcMain,hkcec:window.buildHKCECWaterfrontWing,
     clock:window.buildTsimShaTsuiClockTower,mplus:window.buildMPlusMuseum,donki:window.buildPearlCityDonki,
     bc:window.buildBroadwayCinematheque,ifc:window.buildTwoIFC,victoria:window.buildVictoriaTennis,

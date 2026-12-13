@@ -50,6 +50,9 @@ Generated from `src/landmarks.js`. Improvements to these are welcome too.
 | 天壇大佛 | Tian Tan Buddha | 大嶼山 · 昂坪 | `tian` |
 | 大澳涌棚屋與大涌橋 | Tai O Stilt Houses & Tai Chung Bridge | 大嶼山 · 大澳 | `taio` |
 | 中環街市 | Central Market | 中環 | `cm` |
+| 星光大道 | Avenue of Stars | 尖沙咀 | `avenue` |
+| 香港麗晶酒店 | Regent Hong Kong | 尖沙咀 | `regent` |
+| 香港瑰麗酒店 | Rosewood Hong Kong | 尖沙咀 | `rosewood` |
 | 香港藝術館 | Hong Kong Museum of Art | 尖沙咀 | `hkmoa` |
 | 香港半島酒店 | The Peninsula Hong Kong | 尖沙咀 | `peninsula` |
 | 1881 Heritage（前水警總部） | Former Marine Police Headquarters | 尖沙咀 | `heritage` |

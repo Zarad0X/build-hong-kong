@@ -2,13 +2,13 @@
 // Coordinates reduced from © OpenStreetMap contributors, the LCSD plan and
 // LandsD imagery. The apron is datum 0. Water in the pier frame is 2.48 m lower.
 window.tstSite={
-  id:"tst",name:"尖沙咀海濱",credit:"天星碼頭　·　鐘樓　·　文化中心　·　太空館　·　藝術館　·　半島酒店　·　1881",
-  coordinates:[114.170219,22.293742],height:115,breadth:501,azimuth:-.27,
-  members:["ferry","clock","cultural","space","peninsula","heritage","hkmoa"],
+  id:"tst",name:"尖沙咀海濱",credit:"天星碼頭　·　鐘樓　·　文化中心　·　太空館　·　藝術館　·　半島酒店　·　1881　·　星光大道　·　麗晶酒店　·　K11 MUSEA　·　瑰麗酒店",
+  coordinates:[114.170219,22.293742],height:273,breadth:896,azimuth:-.27,
+  members:["ferry","clock","cultural","space","peninsula","heritage","hkmoa","avenue","regent","k11","rosewood"],
   sources:[["場地平面","https://www.hkculturalcentre.gov.hk/en/hkcc/common/images/Maps/HKCC%20Site%20Map_202212.pdf"],
     ["藝術館外牆","https://www.devb.gov.hk/en/home/my_blog/index_id_373.html"],
     ["© OpenStreetMap 貢獻者","https://www.openstreetmap.org/copyright"]],
-  views:[["harbour","海濱全景"],["pier","天星碼頭"],["terminus","巴士總站"],["bus","候車月台"],["pools","鐘樓水池"],["deck","觀景台"],
+  views:[["harbour","海濱全景"],["dockside","東段全景"],["stars","星光大道"],["regent","麗晶酒店"],["k11","K11 MUSEA"],["rosewood","瑰麗酒店"],["garden","梳士巴利花園"],["west","西段全景"],["pier","天星碼頭"],["terminus","巴士總站"],["bus","候車月台"],["pools","鐘樓水池"],["deck","觀景台"],
     ["quay","九龍公眾碼頭"],["walk","海濱長廊"],["gallery","有蓋通道"],["museum","太空館"],["art","藝術館海旁"],["entry","藝術館入口"],["salisbury","梳士巴利道"],["hotel","半島車庭"],["heritage","1881 古蹟群"],["plan","俯瞰街區"],["night","維港夜色"]]
 };
 
@@ -65,7 +65,8 @@ window.buildTstGround=function(atlas){
     const obj=new T.Mesh(geo,[m,side]);root.add(obj);return obj;
   }
   const deckEdge=[[-79.6,29.7],[-77.9,35.3],[-73.8,43.6],[-69.4,51.1],[-64.1,57.2],[-57.8,63.7],[-49.7,69.5],[-41,73.6],[-35.2,75.6],[-29.4,76.8],[-20.5,78],[25.1,74.9],[60.5,72]];
-  const land=[[-196,-47],[-192,-119],[-100,-141],[-96,-233],[16,-248],[57,-199],[107,-204],[224,-221],[227,-115],[233,-95],[248,-73],[247,-24],[265,5],[264.5,55.2],[190.5,61.2],[190.4,62.5],[163.8,64.5],[163.3,63.5],[81.6,70.2],[72,80.9],[61.4,81.54],
+  const land=[[-196,-47],[-192,-119],[-100,-141],[-96,-233],[16,-248],[57,-199],[107,-211],[224,-221],[230,-137],[346,-142],[446,-164],[562,-211],[646,-242],[645,-212],[622,-148],[617,-147],[618,-136],[608,-106],[599,-87],[590,-75],[529,-2],[459.63,3.52],
+    [455.6,50.86],[329.98,60.59],[324.81,-4.73],[309.7,-3.78],[310.1,2.16],[272.89,45.46],[264.5,55.2],[190.5,61.2],[190.4,62.5],[163.8,64.5],[163.3,63.5],[81.6,70.2],[72,80.9],[61.4,81.54],
     ...deckEdge.slice().reverse(),[-82,30.4],[-89.6,27.9],[-100.1,25.2],[-108,21.8],[-118,32],[-130,35.7],[-145,13],[-169,-15],[-185,-31]];
   slab(paving,land,-2.76,-.049,wall);
   // The elevated promenade forms the canopy of the lower public landing.
@@ -342,16 +343,59 @@ window.buildTstGround=function(atlas){
   arcade(139,-14.46,140,10,5,4.11);
   arcade(107,2,107.8,28,6,4.1);
   // Salisbury Road, Canton Road, Kowloon Park Drive and Nathan Road.
+  // Salisbury Garden and the link from the museum apron to Victoria Dockside.
+  // Continue the stone apron to the boardwalk at the KUBE court.
+  const eastCourt=[[456,-17],[516,-31],[565,-79],[597,-79],[551,-15],[532,2],[456,6]];
+  slab(paving,eastCourt,-2.65,.017,wall);
+  rail([[460,6],[530,2]],.017,true);
+  path(granite,[[459,4],[526,-1],[549,-20],[593,-73]],.033,1.57,.034);
+  garden(ring(523,-8,4.21,4.21),[[523,-8,6.68]]);
+  garden([[475,2.3],[475,-.35],[508,-2.6],[508,.21]],[]);
+  const lawn=ring(262,-12,14.32,25.28);
+  garden(lawn,[[252,-23,7.1],[253,-2,6.5],[263,-32,8.1]]);
+  for(const r of [11.6,12.4,13.9,16.42]){
+    const loop=ring(259,25,r,r*.82);
+    path(r===13.9?granite:band,loop.concat([loop[0]]),.017,r===13.9?1.15:.154,.043);
+  }
+  garden([[279,23],[280,-35],[288,-44],[293,-41],[290,-19],[291,8]],[[282,14,7],[284,1,8.3],[284,-9,7.7],[285,-18,9],[285,-28,6]]);
+  garden([[236,-44],[240,-70],[257,-81],[271,-77],[265,-50]],[[242,-57,8],[244,-67,10],[252,-73,8.7],[261,-63,6.7],[260,-54,7]]);
+  for(let i=0;i<7;i++){
+    const x=306+i*3.1,z=-80+i*4.7;
+    garden(ring(x,z,2.8,2.51),[[x,z,8.2+rand()*2.9]]);
+  }
+  for(let i=0;i<10;i++)box(ochre,282+i*1.04,.067,-114-i*.08,.55,.029,19.8,.077);
+  for(let i=0;i<11;i++){
+    const x=338+i*14,z=-137-(x-338)*.31;
+    tree(x,z,6.6+rand()*3.8);
+  }
+  rail([[272.89,45.46],[310.1,2.16],[309.7,-3.78],[324.81,-4.73],[329.98,60.59]],0,true);
+  path(kerb,[[257,47],[278,26],[298,1],[294,-43],[292,-77],[278,-97]],-.012,4.03,.091);
+  for(let i=0;i<9;i++){
+    const x=249+i*2.38;
+    for(let j=0;j<4;j++)box(timber,x,.49,40.41+.159*j,2.24,.089,.121);
+    for(const s of [-1,1])box(iron,x+s*.84,.21,40.64,.111,.47,.58);
+  }
+  // Divided carriageway, tree pits and pedestrian refuges beside the drive.
+  path(kerb,[[232,-109],[301,-115],[348,-119],[382,-124],[432,-135],[486,-154],[532,-178],[609,-213]],.118,.82,.18);
+  path(band,[[298,-86],[312,-92],[350,-96],[374,-101]],.04,.18,.063);
+  garden([[314,-18],[321,-19],[326,-54],[309,-72],[300,-63]],[[317,-26,6],[315,-35,8],[312,-43,7],[315,-55,9],[308,-61,8]]);
+  for(let i=0;i<8;i++){
+    const x=233+i*12.2;
+    tree(x,-125-i*1.09,5.96+rand()*2.7);
+    if(i%2===0)beacon(x,0,-96-i*1.07,.078);
+  }
+  for(let i=0;i<7;i++)tree(366+i*7.26,-84-i*3.52,5.36+rand()*2.16);
   const spine=x=>-82-.077*(x+57);
   const streets=[
     [[-70,-93.84],[223,spine(223)-13]],
     [[-69,-90],[-77,-143],[-88,-211],[-91,-232]],
     [[43.87,-99],[38.17,-127],[30.67,-195],[24,-245]],
     [[216.53,-111],[211.39,-196.56],[209,-225]],
-    [[-172,-120],[-80,-140]]
+    [[-172,-120],[-80,-140]],
+    [[222,-109],[301,-115],[348,-119],[382,-124],[432,-135],[486,-154],[532,-178],[615,-216]]
   ];
   for(const [i,ps] of streets.entries()){
-    const width=[12.1,11.5,14.6,16.67,6.8][i];
+    const width=[12.1,11.5,14.6,16.67,6.8,20.66][i];
     path(road,ps,-.015,width,.121);
     for(let j=1;j<ps.length;j++){
       const [x,z]=ps[j-1],[u,d]=ps[j],a=Math.atan2(z-d,u-x),len=Math.hypot(u-x,d-z);
@@ -476,7 +520,8 @@ window.buildTstGround=function(atlas){
   hk.finish();
   let water;
   if(!atlas){
-    water=window.taiOReflectiveWater(T,root,-2.476,830,460,{center:[-5,132],resolution:[1024,640],bodyTint:"#91cde1",reflectionStrength:1.43,rippleStrength:.8,landFade:true});
+    water=window.taiOReflectiveWater(T,root,-2.476,1250,790,{center:[212,28],resolution:[1024,640],bodyTint:"#91cde1",reflectionStrength:1.43,rippleStrength:.8,dockside:true});
+    water.surface.renderOrder=99;
   }else{
     const traffic=window.buildStarFerryPier("streets");
     traffic.rotation.y=-36.95*pi/180;traffic.position.set(-168.84,-2.48,-13.14);
@@ -484,18 +529,19 @@ window.buildTstGround=function(atlas){
     const view=traffic.userData.facade.view;
     root.userData.streetEye=view.eye;
     root.userData.alignStreet=()=>view.toLocal.copy(traffic.matrixWorld).invert();
-    const surface=new T.Mesh(new T.PlaneGeometry(790,340).rotateX(-pi/2),new T.ShaderMaterial({
+    const surface=new T.Mesh(new T.PlaneGeometry(1240,660).rotateX(-pi/2),new T.ShaderMaterial({
       transparent:true,depthWrite:false,
       vertexShader:"varying vec2 p; void main(){p=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
       fragmentShader:`varying vec2 p;void main(){
-        float f=(1.-smoothstep(238.,381.,abs(p.x)))*(1.-smoothstep(42.,168.,abs(p.y)));
+        float f=(1.-smoothstep(452.,612.,abs(p.x)))*(1.-smoothstep(161.,319.,abs(p.y)));
+        f*=smoothstep(-85.,-47.,p.y+clamp((p.x-280.)*1.48,0.,278.));
         float a=sin(p.y*4.6+sin(p.x*.52+p.y*.9))*cos(p.y*2.1-p.x*.24);
         float rip=pow(abs(a),6.)*(1.-smoothstep(.45,2.5,fwidth(p.y)));
         float haze=.5+.5*sin(p.x*.054+cos(p.y*.044)+p.y*.047);
         gl_FragColor=vec4(mix(vec3(.082,.239,.264),vec3(.129,.358,.385),haze)+.21*rip,f*.84);
       }`
     }));
-    surface.position.set(0,-2.48,119);surface.renderOrder=-1;root.add(surface);
+    surface.position.set(212,-2.48,36);surface.renderOrder=-1;root.add(surface);
   }
   root.userData.dusk=night=>{
     water?.setLevel(-2.476,night);
@@ -520,7 +566,14 @@ window.buildTstDistrict=function(){
   }
   root.userData.tick=parts.clock.userData.tick;
   root.userData.detailViews={
-    harbour:{target:[6,24,-48],theta:-.22,phi:1.127,span:351,frameWidth:593,mobile:{theta:-1.05,phi:1.04,span:617,frameWidth:442}},
+    harbour:{target:[202,68,-53],theta:-.154,phi:1.205,span:552,frameWidth:1022,mobile:{theta:-1.03,phi:.86,span:946,frameWidth:668}},
+    dockside:{target:[454,110,-49],theta:-.33,phi:1.25,span:448,frameWidth:579,mobile:{span:488,frameWidth:405}},
+    stars:{target:[359,3.8,87.7],theta:-1.31,phi:1.66,distance:24,fieldOfView:51},
+    regent:{target:[394,27,30],theta:-.54,phi:1.38,distance:153,fieldOfView:43},
+    k11:{target:[470,18,-36],theta:.27,phi:1.42,distance:120,fieldOfView:54},
+    rosewood:{target:[568,122,-113],theta:.83,phi:1.323,span:353,frameWidth:248},
+    garden:{target:[268,4,-13],theta:.41,phi:.874,distance:105,fieldOfView:53},
+    west:{target:[6,24,-48],theta:-.22,phi:1.127,span:351,frameWidth:593,mobile:{theta:-1.05,phi:1.04,span:617,frameWidth:442}},
     pier:{target:[-147,7,5],theta:-.92,phi:1.28,distance:181,fieldOfView:38,mobile:{distance:212,fieldOfView:46}},
     terminus:{target:[-136,3,-29],theta:2.33,phi:.855,distance:64,fieldOfView:56},
     bus:{target:[-126.88,2.19,-33.39],theta:2.483,phi:1.576,distance:32,fieldOfView:49},
@@ -535,8 +588,8 @@ window.buildTstDistrict=function(){
     salisbury:{target:[113,12,-106],theta:-1.335,phi:1.417,distance:82,fieldOfView:47},
     hotel:{target:[162,13,-145],theta:.046,phi:1.86,distance:36,fieldOfView:56},
     heritage:{target:[-20,9,-158],theta:.45,phi:1.12,distance:94,fieldOfView:58},
-    plan:{target:[4,3,-72],theta:0,phi:.014,span:394,frameWidth:557,mobile:{theta:1.57,span:566,frameWidth:370}},
-    night:{target:[7,24,-48],theta:-.28,phi:1.246,span:303,frameWidth:586,exposure:1.11,lightScale:[.34,.22,.25]}
+    plan:{target:[215,3,-72],theta:0,phi:.014,span:522,frameWidth:988,mobile:{theta:1.57,span:967,frameWidth:414}},
+    night:{target:[218,75,-48],theta:-.303,phi:1.29,span:561,frameWidth:1023,exposure:1.11,lightScale:[.34,.22,.25]}
   };
   root.userData.setPreviewView=view=>{
     const night=view==="night";

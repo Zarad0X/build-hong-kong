@@ -26,12 +26,15 @@
     "街區",
     "peninsula",
     "hkmoa",
-    "heritage"
+    "heritage",
+    "avenue",
+    "regent",
+    "rosewood"
   ],
   "method": "每棟各精度單獨建立 makeHKFinishes(root,detail)，以 glass 註冊穩定鍵名。按實物調反射強度和分格，以 masonry 排板，spray 使用固定種子。模型自有紋理，卸載跟隨材質釋放。 satin 為金屬加隨角度變化的亮暗帶，lettering 在本地生成門楣或基座標字。",
   "limit": "適用固定建築。天際線為程序生成。只核現有 Three.js 着色器片段，升版須檢查。透明玻璃與燈光另核曝光。",
   "retest": "對照三棟近景、直幅及地圖旋轉，查材質回復、日夜切換、快取釋放和 WebGL 錯誤。",
-  "decision": "2026-12-13 在三棟外觀及單體對照後採用。M+ 降低反射避免壓過陶瓦。保留各棟獨有構件，回退可停用該材質的着色器注入並保留玻璃鍵名。 滙豐鋼構與會展鋁面分開調節，鐘樓金屬輪緣降低反射。 ICC 車廊用較低反射，保留玻璃後的空間。文華東方窗簾配合實體內退，凌霄閣林冠需再看沿軌視線。 街區各棟要在設好朝向、標高後更新 toLocal。天窗與穹頂接縫沿表面建模，避免遠景和單體的網格方向不同。 新增街區背景建築後要重看既有機位，星光行曾遮住巴士站。折面按開口裁切，藝術館及半島酒店共用 kowloon-parts.js 的框架和批次。",
+  "decision": "2026-12-13 在三棟外觀及單體對照後採用。M+ 降低反射避免壓過陶瓦。保留各棟獨有構件，回退可停用該材質的着色器注入並保留玻璃鍵名。 滙豐鋼構與會展鋁面分開調節，鐘樓金屬輪緣降低反射。 ICC 車廊用較低反射，保留玻璃後的空間。文華東方窗簾配合實體內退，凌霄閣林冠需再看沿軌視線。 街區各棟要在設好朝向、標高後更新 toLocal。天窗與穹頂接縫沿表面建模，避免遠景和單體的網格方向不同。 新增街區背景建築後要重看既有機位，星光行曾遮住巴士站。折面按開口裁切，藝術館及半島酒店共用 kowloon-parts.js 的框架和批次。 反射水面與透明招牌同框時，檢查場景的 renderOrder。麗晶噴泉和餐廳玻璃可作對照，別套用到所有水面。",
   "cases": [
     {
       "id": "mplus",
@@ -189,6 +192,36 @@
       "evidence": [
         "studio/landmarks/heritage.md",
         "studio/evidence/south-details.png",
+        "studio/tools/trio/atlas.cjs"
+      ]
+    },
+    {
+      "id": "avenue",
+      "outcome": "pass",
+      "result": "2026-12-13 星光大道完成飾面與夜景對照。相機靠近長棧道兩端時，單一中心點會低估優先級。只對指定折線計算各段投影，沿用兩份外觀快取。",
+      "evidence": [
+        "studio/landmarks/avenue.md",
+        "studio/evidence/east-details.png",
+        "studio/tools/trio/atlas.cjs"
+      ]
+    },
+    {
+      "id": "regent",
+      "outcome": "pass",
+      "result": "2026-12-13 香港麗晶酒店完成飾面與夜景對照。鏡面渲染早於透明材質時，玻璃、噴泉和店名會消失。僅在這批場景延後水面繪製，復測噴泉、餐廳和夜景。",
+      "evidence": [
+        "studio/landmarks/regent.md",
+        "studio/evidence/east-details.png",
+        "studio/tools/trio/atlas.cjs"
+      ]
+    },
+    {
+      "id": "rosewood",
+      "outcome": "pass",
+      "result": "2026-12-13 香港瑰麗酒店完成飾面與夜景對照。高塔置於畫面邊緣容易切去塔冠。核對完整塔冠及底座，再用入口、窗框和塔頂特寫核對近景。",
+      "evidence": [
+        "studio/landmarks/rosewood.md",
+        "studio/evidence/east-details.png",
         "studio/tools/trio/atlas.cjs"
       ]
     }

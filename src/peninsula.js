@@ -1,6 +1,6 @@
 // OSM 120833435 and 152073879. +Z faces Salisbury Road, datum at the drive.
 window.buildPeninsula=function(detail){
-  const {T,pi,root,body,street,frame,base:b,pavement:g,far,studio,hk,m,v,rand,material,put,line,quad,tri,rail,tree,shrub,finish}=kowloonParts(detail,"peninsula");
+  const {T,pi,root,body,street,frame,base:b,pavement:g,far,studio,hk,m,v,rand,material,put,line,quad,tri,car,rail,tree,shrub,finish}=kowloonParts(detail,"peninsula");
   const ivory=m.cream,stone=m.pale,white=m.highlight,reveal=m.shade,dark=m.iron,brass=m.brass;
   const stone2=material("#c7bcaa"),green=material("#154638",.39),blue=material("#32679a"),linen=material("#f9f5e6");
   const water=material("#47817b",.32),spray=material("#d3eceb",.32,{transparent:true,opacity:.64,depthWrite:false});
@@ -369,46 +369,7 @@ window.buildPeninsula=function(detail){
       b.cyl(brass,side*(20+j*.881),1.07,30.6,.118,.069);
     }
   }
-  function car(x,z,a){
-    const f=frame(x,z,a);
-    hk.contact(body,x,.081,z,7.23,3.09,.92);
-    f.box(dark,0,.345,0,5.94,.205,1.932);
-    const shape=[[-3,.72,.97],[-2.79,.956,1.04],[-2.33,1.006,1.122],[-1.23,.979,1.142],[-.56,.852,1.621],[.1,.817,1.698],[1.276,.843,1.67],[1.97,.936,1.221],[2.72,.983,1.044],[2.95,.787,.921]];
-    for(let i=1;i<shape.length;i++){
-      const cut=([u,w,h],s)=>[[u,.343,.93*s*w],[u,.91,s*w],[u,1.059,.985*s*w],[u,h,.869*s*w],[u,h+.049,0]].map(q=>f.at(...q));
-      for(const s of [-1,1]){
-        const A=cut(shape[i-1],s),B=cut(shape[i],s);
-        for(let k=0;k<4;k++)quad(k===2&&i>=4&&i<=7||k===3&&(i===4||i===7)?m.glass:green,A[k],B[k],B[k+1],A[k+1]);
-        line(m.silver,A[2],B[2],.018);
-        if(i===4||i===7)line(green,A[2],B[3],.062);
-        if(i===9||i===1)for(let k=0;k<2;k++){
-          const a=i===1?A:B;
-          quad(green,a[k],a[k+1],a[k+1].clone().setZ(f.at(shape[i===1?0:9][0],0,0).z),a[k].clone().setZ(f.at(shape[i===1?0:9][0],0,0).z));
-        }
-      }
-    }
-    f.box(green,-1.99,1.084,0,1.948,.111,1.958);
-
-    for(const s of [-1,1]){
-      for(const d of [-1.95,1.886]){
-        for(const [k,r,mat] of [[.891,.407,m.seal],[1.01,.266,m.silver],[1.048,.165,dark],[1.061,.141,m.silver]]){
-          f.beam(mat,[d,.49,k*s],[d,.49,(k+.109)*s],r);
-        }
-      }
-      f.box(m.silver,0,.484,1.003*s,5.66,.048,.033);
-      f.box(m.silver,.44,1.062,.935*s,3.402,.046,.049);
-      f.beam(green,[.236,1.091,s*.854],[.236,1.68,s*.724],.058);
-      f.box(red,2.932,.86,.72*s,.071,.231,.17);
-      f.box(m.glow,-2.98,.891,.718*s,.102,.178,.484);
-      f.box(m.silver,-.881,1.161,s*1.069,.281,.143,.283);
-      for(const k of [-.022,.374])f.box(m.silver,k,1.015,s*1.023,.211,.046,.041);
-    }
-    f.box(dark,-2.994,.824,0,.076,.656,.883);
-    for(let i=-8;i<=8;i++)f.box(m.silver,-3.046,.825,i*.049,.047,.614,.024);
-    f.box(m.silver,-3.023,1.167,0,.131,.087,.894);
-    f.ball(m.silver,-2.864,1.312,0,.037,.093,.061);
-  }
-  car(10.27,18.57,.38);car(-12.21,20.45,2.48);
+  car(10.27,18.57,.38,green);car(-12.21,20.45,2.48,green);
   g.box(m.paver,0,-.07,1.27,90.42,.196,74.76);
   if(studio){
     g.box(m.granite,0,-.19,39.57,90.42,.43,4.07);

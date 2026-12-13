@@ -4,7 +4,7 @@ const { chromium } = require("playwright"),
   assert = require("node:assert/strict");
 const out = path.resolve(
   process.argv[2] || ".",
-  process.env.SOUTH
+  process.env.EAST ? "east-before-after" : process.env.SOUTH
     ? "south-before-after"
     : process.env.TST
       ? "tst-before-after"
@@ -14,7 +14,14 @@ const out = path.resolve(
           ? "harbour-before-after"
           : "trio-before-after",
 );
-const series = process.env.SOUTH
+const series = process.env.EAST
+  ? [
+      ["tst", "尖沙咀海濱", {dockside: "維港東段", harbour: "全景", plan: "平面", night: "夜景", map: "地圖"}],
+      ["avenue", "星光大道", {map: "地圖近景"}],
+      ["regent", "香港麗晶酒店", {map: "地圖近景"}],
+      ["rosewood", "香港瑰麗酒店", {map: "地圖近景"}],
+    ]
+  : process.env.SOUTH
   ? [
       [
         "tst",
@@ -240,7 +247,7 @@ menu('#places',data,([id,title,views])=>menu('#angles',views,([v,label,a,b])=>{e
   try {
     const p = await b.newPage({ viewport: { width: 1648, height: 1750 } });
     // Keep the PNG evidence intact and encode just the portable comparison.
-    if (process.env.SOUTH) {
+    if (process.env.SOUTH || process.env.EAST) {
       for (const [, , shots] of data)
         for (const row of shots)
           for (const j of [2, 3]) {
@@ -286,7 +293,7 @@ menu('#places',data,([id,title,views])=>menu('#angles',views,([v,label,a,b])=>{e
         await p.locator("#angles button").nth(j).click();
         assert((await p.locator("a").getAttribute("href")).includes(data[i][0]));
         await p.evaluate(() => Promise.all([...document.images].map((im) => im.decode())));
-        if (process.env.TST || process.env.SOUTH)
+        if (process.env.TST || process.env.SOUTH || process.env.EAST)
           assert(
             await p.evaluate(() => document.images[0].naturalHeight === document.images[1].naturalHeight),
           );

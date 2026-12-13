@@ -58,6 +58,28 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
       clip.set(base.position.x,base.position.y,base.position.z,1).applyMatrix4(projection);
       // In a dense block, a small landmark under the centre of the screen
       // should not lose its close exterior to two larger neighbours off-axis.
+      // A long promenade can be in close view hundreds of metres from its origin.
+      // Project the nearest point on each span, retaining the same cache budget.
+      const path=base.userData.lodPath;
+      if(path){
+        let best=Infinity,px=0,py=0,pw=0;
+        for(const [x,z] of path){
+          clip.set(x,0,z,1).applyMatrix4(base.matrixWorld).applyMatrix4(projection);
+          if(pw>0&&clip.w>0){
+            const dx=clip.x-px,dy=clip.y-py;
+            const t=T.MathUtils.clamp(-(px*dx+py*dy)/(dx*dx+dy*dy||1),0,1);
+            const a=px+t*dx,b=py+t*dy,w=pw+t*(clip.w-pw),score=(a*a+b*b)/(w*w);
+            if(score<best){
+              best=score;
+              focus=1/(1+2.4*score);
+              pixels=span*.5*base.scale.x*width*Math.hypot(e[0],e[8])/w;
+            }
+          }
+          px=clip.x;py=clip.y;pw=clip.w;
+        }
+        if(best<Infinity)return;
+        clip.set(base.position.x,base.position.y,base.position.z,1).applyMatrix4(projection);
+      }
       focus=1/(1+2.4*(clip.x**2+clip.y**2)/Math.max(.001,clip.w**2));
       pixels=span*.5*base.scale.x*width*Math.hypot(e[0],e[8])/Math.max(.001,clip.w);
     }

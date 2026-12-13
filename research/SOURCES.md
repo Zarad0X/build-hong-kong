@@ -448,3 +448,44 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [塔樓輪廓](<https://www.openstreetmap.org/way/152073879>)
 
 相片網址見 sources.json。航拍只用於比對輪廓，參看 [Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer)。
+
+## 星光大道 · `avenue`
+
+- [景觀設計及平面](<https://www.fieldoperations.net/project/avenue-of-the-stars>)
+- [曲面花架結構](<https://www.eocengineers.com/projects/avenue-of-stars-salisbury-gardens-398/>)
+- [海旁小亭](<https://www.e-architect.com/hong-kong/harbour-kiosk-by-the-entrance-to-the-avenue-of-stars-hong-kong>)
+- [棧道走線](<https://www.openstreetmap.org/way/667356811>)
+- [OpenStreetMap 667673539](<https://www.openstreetmap.org/way/667673539>)
+- [OpenStreetMap 1103355691](<https://www.openstreetmap.org/way/1103355691>)
+- [Esri World Imagery 航拍對位](<https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer>)
+- [外觀參考 1](<https://www.eocengineers.com/cdn-cgi/image/format%3Davif/wp-content/uploads/2022/09/Avenue-of-Stars_Large_1.jpg>)
+- [外觀參考 2](<https://images.squarespace-cdn.com/content/v1/5260d046e4b0c0ba62540470/1548849524157-VLTT6IW5D5JH6EWFSHDR/Trellis.jpg>)
+- [外觀參考 3](<https://cdn.i-scmp.com/sites/default/files/styles/1020x680/public/d8/images/methode/2020/03/31/3651fae0-5506-11ea-8948-c9a8d8f9b667_image_hires_060254.jpg?itok=hDdrHeix&v=1585605789>)
+- [外觀參考 4](<https://www.ourchinastory.com/images/content/hong-kong/2022/04/%E7%95%B6%E4%BB%A3%E4%B8%AD%E5%9C%8B-%E9%A3%9B%E5%87%A1%E9%A6%99%E6%B8%AF-%E7%95%B6%E5%B9%B4%E4%BB%8A%E6%97%A5%E8%B5%B0%E9%80%B2%E6%98%9F%E5%85%89%E5%A4%A7%E9%81%93%E8%BF%BD%E8%B9%A4%E6%9D%8E%E5%B0%8F%E9%BE%8D%E6%A2%85%E8%89%B7%E8%8A%B36_x1.jpg>)
+- [外觀參考 5](<https://lovelifehkg.com/documents/img/2019/01/avenue-of-stars-2019-02.jpg>)
+
+## 香港麗晶酒店 · `regent`
+
+- [酒店外觀與噴泉入口](<https://hongkong.regenthotels.com/wp-content/uploads/sites/266/2025/10/Regent-Hong-Kong-Fact-Sheet-EN-2025-1.pdf#page=2>)
+- [酒店資料](<https://hongkong.regenthotels.com/>)
+- [地界與平台](<https://www.openstreetmap.org/way/184694956>)
+- [客房折線](<https://www.openstreetmap.org/way/100220083>)
+- [OpenStreetMap 184733408](<https://www.openstreetmap.org/way/184733408>)
+- [Esri World Imagery 航拍對位](<https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer>)
+- [外觀參考 1](<https://aws-a.medias-ccifi.org/fileadmin/_processed_/b/c/csm_Regent_31cef9dcb2.jpg>)
+- [外觀參考 2](<https://i.insider.com/65d6643cf533b039a885cc7a?auto=webp&format=jpeg&width=800>)
+- [外觀參考 3](<https://kitlindacat.com/wp-content/uploads/2023/04/regent-hong-kong_2.jpg?w=800>)
+- [外觀參考 4](<https://d1ef7ke0x2i9g8.cloudfront.net/hong-kong/_1200x630_crop_center-center_82_none/The-Beat-Stays_-Regent-Hong-Kong-a-Welcome-Return-of-Serenity-and-Luxury-1.jpg?mtime=1724223400>)
+
+## 香港瑰麗酒店 · `rosewood`
+
+- [建築師設計及立面](<https://www.kpf.com/project/rosewood-hong-kong>)
+- [發展項目及樓高](<https://www.k11atelier.com/hk/victoria-dockside/premises-info/>)
+- [塔樓平面](<https://www.openstreetmap.org/way/668219664>)
+- [OpenStreetMap 693489168](<https://www.openstreetmap.org/way/693489168>)
+- [Esri World Imagery 航拍對位](<https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer>)
+- [外觀參考 1](<https://www.cathaypacific.com/content/dam/focal-point/cx/inspiration/2019/12/Avenue-of-Star_CEDAR-CATHAY-TST-DERRY-AINSWORTH-HI-RES-0170.renditionimage.900.900.jpg>)
+- [外觀參考 2](<https://s3.amazonaws.com/images.skyscrapercenter.com/thumbs/68812_500x650.jpg>)
+- [外觀參考 3](<https://i.pinimg.com/originals/92/86/49/928649ae955b0a9afe1fb5b6858ecfcf.jpg>)
+- [外觀參考 4](<https://www.hommesmalaysia.com/_next/image?q=75&url=https%3A%2F%2Fwww.datocms-assets.com%2F95287%2F1710912923-victoria-dockside_02-scaled-jpg.webp%3Fauto%3Dformat%252Ccompress%26cs%3Dsrgb&w=1920>)
+- [外觀參考 5](<https://ak-d.tripcdn.com/images/1mi2m224x98m2kbz2B315_Q90.jpg?proc=source%2Ftrip>)

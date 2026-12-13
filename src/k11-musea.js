@@ -12,6 +12,8 @@ window.buildK11Musea=function buildK11Musea(detail){
     return result;
   };
   const finish=window.makeHKFinishes(root,detail),{far,atlas}=finish;
+  const connected=far||atlas||detail==="district";
+  root.userData.toLocal=finish.toLocal;
   const architecture=group("k11_musea_podium");
   const envelope=group("k11_envelope",architecture);
   const entries=group("k11_retail_and_entrances",architecture);
@@ -989,7 +991,10 @@ window.buildK11Musea=function buildK11Musea(detail){
       light.position.set(x,y,z);lanterns.add(light);
     }
   }
-  const plaza=contour([[-96,-8],[-71,-27],[-43,-37],[-9,-40],[29,-39],[31,-61],[54,-66],
+  const plaza=contour(connected?[
+    [-96,-8],[-71,-27],[-43,-37],[-9,-40],[29,-39],[31,-61],[54,-66],[74,-66],[76,-28],
+    [88,7],[67,51],[54,74],[-15,76],[-16,57],[-54,54],[-95,50]
+  ]:[[-96,-8],[-71,-27],[-43,-37],[-9,-40],[29,-39],[31,-61],[54,-66],
     [79,-66],[83,-42],[88,-17],[102,12],[70,55],[54,74],[-15,76],[-28,64],[-72,62],[-96,58]],3.2);
   const ellipse=(x,z,rx,rz)=>Array.from({length:48},(_,i)=>{
     const a=i*Math.PI/24;
@@ -1072,17 +1077,19 @@ window.buildK11Musea=function buildK11Musea(detail){
     });
   }
   // The Avenue of Stars is a continuous shore path and an outer boardwalk.
-  strip(promenade,seasidePoints,4.2,-1.12,.14,coping);
-  strip(promenade,railCourse,6.33,-.61,.13,paver);
-  strip(promenade,railCourse,6.70,-.76,-.58,flush);
-  promenadeRails(seasidePoints.slice(2),promenade);
-  promenadeRails(railCourse,promenade);
-  for(let i=0;i<21;i++){
-    const x=-14.8+i*4.26,z=143.4-i*4.43;
-    box(promenade,dark,x,-1.6,z,1.20,2.1,1.42,.82);
-    if(i%2===0){
-      box(promenade,topRail,x-1.17,.48,z-1.19,1.72,.14,.53,.82);
-      box(promenade,boardwalkMetal,x-1.17,.25,z-1.19,.25,.46,.33,.82);
+  if(!connected){
+    strip(promenade,seasidePoints,4.2,-1.12,.14,coping);
+    strip(promenade,railCourse,6.33,-.61,.13,paver);
+    strip(promenade,railCourse,6.70,-.76,-.58,flush);
+    promenadeRails(seasidePoints.slice(2),promenade);
+    promenadeRails(railCourse,promenade);
+    for(let i=0;i<21;i++){
+      const x=-14.8+i*4.26,z=143.4-i*4.43;
+      box(promenade,dark,x,-1.6,z,1.20,2.1,1.42,.82);
+      if(i%2===0){
+        box(promenade,topRail,x-1.17,.48,z-1.19,1.72,.14,.53,.82);
+        box(promenade,boardwalkMetal,x-1.17,.25,z-1.19,.25,.46,.33,.82);
+      }
     }
   }
   volume(publicSpace,paver,[[-88,-17],[-69,-28],[-42,-37],[-11,-42],[20,-39],[27,-34],[-9,-39],[-43,-35],[-72,-25]],-.13,.21);
@@ -2014,7 +2021,7 @@ window.buildK11Musea=function buildK11Musea(detail){
     fill.position.set(-5.45,3.15,2.51);
     p.add(fill);
   }
-  if(!far&&!atlas)cinema();
+  if(!connected)cinema();
 
   for(const {p,m,pos,uv,idx} of fasciaMeshes.values()){
     const geometry=new T.BufferGeometry();
@@ -2051,7 +2058,7 @@ window.buildK11Musea=function buildK11Musea(detail){
   };
   root.userData.setPreviewView=view=>{
     const night=view==="night";
-    lanterns.visible=night;
+    lanterns.visible=night&&!connected;
     finish.strength.value=night?.12:1;
     corridorMetal.emissiveIntensity=night?.56:.43;
     lit.emissiveIntensity=night?1.6:.35;
@@ -2059,7 +2066,7 @@ window.buildK11Musea=function buildK11Musea(detail){
     architecture.visible=!interior;
     promenade.visible=!interior;
     artHouse.visible=interior;
-    water.visible=view==="harbour"||night;
+    water.visible=!connected&&(view==="harbour"||night);
     for(const group of leafDetailGroups.values()) group.visible=view!=="map"&&!interior;
   };
   root.userData.setPreviewView(atlas?"salisbury":"map");

@@ -348,6 +348,34 @@ window.HK_LANDMARKS = [
     azimuth:2.19, focusZoom:17.88, pinBearing:11
   },
   {
+    id:"avenue",name:"星光大道",english:"Avenue of Stars",district:"尖沙咀",year:2004,
+    coordinates:[114.17474305,22.29304131],heading:0,height:9,breadth:418,azimuth:.39,focusZoom:16.52,pinBearing:21,color:"#c2a173",
+    shape:"從藝術館東側沿海上棧道繞過麗晶酒店，經手印扶欄、曲面花架和木格小亭，轉向維港東面。",
+    credit:"James Corner Field Operations · 2019 年重開",
+    sources:[["景觀設計及平面","https://www.fieldoperations.net/project/avenue-of-the-stars"],
+      ["曲面花架結構","https://www.eocengineers.com/projects/avenue-of-stars-salisbury-gardens-398/"],
+      ["海旁小亭","https://www.e-architect.com/hong-kong/harbour-kiosk-by-the-entrance-to-the-avenue-of-stars-hong-kong"],
+      ["棧道走線","https://www.openstreetmap.org/way/667356811"]]
+  },
+  {
+    id:"regent",name:"香港麗晶酒店",english:"Regent Hong Kong",district:"尖沙咀",year:1980,
+    coordinates:[114.17404406,22.29343657],heading:-3.667,height:64,breadth:135,azimuth:-.56,focusZoom:17.61,pinBearing:-16,color:"#b2b3aa",
+    shape:"客房沿折線逐段退台，白色窗間牆繞過轉角。沿接駁橋進入噴泉車庭，另一面是臨海玻璃餐廳和泳池平台。",
+    credit:"1980 年開業 · 盧志榮參與重新設計 · 2023 年重開",
+    sources:[["酒店外觀與噴泉入口","https://hongkong.regenthotels.com/wp-content/uploads/sites/266/2025/10/Regent-Hong-Kong-Fact-Sheet-EN-2025-1.pdf#page=2"],
+      ["酒店資料","https://hongkong.regenthotels.com/"],["地界與平台","https://www.openstreetmap.org/way/184694956"],
+      ["客房折線","https://www.openstreetmap.org/way/100220083"]]
+  },
+  {
+    id:"rosewood",name:"香港瑰麗酒店",english:"Rosewood Hong Kong",district:"尖沙咀",year:2019,
+    coordinates:[114.175743,22.29489184],heading:-3.667,height:273,breadth:69,azimuth:.61,focusZoom:16.74,pinBearing:28,color:"#9b9286",
+    shape:"維港邊的高塔以石柱托起，深色金屬豎框沿不同高度的塔身上升。酒店、住宅及 K11 ATELIER 辦公空間共用這座塔樓。",
+    credit:"Kohn Pedersen Fox · Victoria Dockside",
+    sources:[["建築師設計及立面","https://www.kpf.com/project/rosewood-hong-kong"],
+      ["發展項目及樓高","https://www.k11atelier.com/hk/victoria-dockside/premises-info/"],
+      ["塔樓平面","https://www.openstreetmap.org/way/668219664"]]
+  },
+  {
     id:"hkmoa", name:"香港藝術館", english:"Hong Kong Museum of Art", district:"尖沙咀", year:1991,
     coordinates:[114.1719859,22.2935354], heading:-4.12, height:38, breadth:142, azimuth:.444, focusZoom:17.45, pinBearing:17, color:"#b7bcc7",
     shape:"錯縫折面沿展廳外牆起伏。朝海的深窗框、懸挑的玻璃走廊與頂層展廳，連接藝術館與維港兩岸的景色。",

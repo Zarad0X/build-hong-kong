@@ -151,6 +151,10 @@ const mobile = !!process.env.MOBILE,
           peninsula: [0, 61, -17],
           hkmoa: [3, 20, 19],
           heritage: [-1, 19, 1],
+          avenue: [-34, 0, 4],
+          regent: [0, 30, 14],
+          rosewood: [0, 98, 20],
+          k11: [16, 23, 5],
           ferry: [47, 6, 33],
           clock: [0, 23, 0],
           cultural: [-10, 19, -10],
@@ -170,6 +174,7 @@ const mobile = !!process.env.MOBILE,
             },
             [name, pt],
           );
+          if (mobile) await p.waitForTimeout(490);
           console.log(name, x, y);
           if (mobile) await p.touchscreen.tap(x, y);
           else await p.mouse.click(x, y);
@@ -239,6 +244,9 @@ const mobile = !!process.env.MOBILE,
           peninsula: [0, 61, -17],
           hkmoa: [3, 20, 19],
           heritage: [-1, 19, 1],
+          avenue: [-34, 0, 4],
+          regent: [0, 30, 14],
+          rosewood: [0, 98, 20],
           ferry: [47.76, 7, 43],
           cultural: [10, 20, -20],
           space: [18, 11, 1],
@@ -320,8 +328,21 @@ const mobile = !!process.env.MOBILE,
       await p.waitForFunction((id) => qa.visible().includes(id), id);
       assert.equal(await p.evaluate((id) => qa.builds[id], id), 1);
     }
+    if (check && process.env.EAST) {
+      // Zoom in on both ends. A single marker at the elbow is outside the frame.
+      for (const [east, south] of [[279.3, 63.5], [643, -184]]) {
+        await p.evaluate(([x, z]) => qa.map.jumpTo({
+          center: [114.170219 + x / 103005, 22.293742 - z / 111319.49],
+          zoom: 19.1,
+        }), [east, south]);
+        await p.waitForFunction(() => qa.visible().includes("avenue"), null, { timeout: 6500 });
+        console.log("boardwalk", east, await p.evaluate(() => qa.visible()));
+      }
+    }
     if (check) {
-      for (const id of process.env.SOUTH
+      for (const id of process.env.EAST
+        ? ["avenue", "regent", "rosewood", "k11", "clock", "boc", "avenue"]
+        : process.env.SOUTH
         ? ["peninsula", "heritage", "hkmoa", "clock", "boc", "ifc", "peninsula"]
         : process.env.TST
           ? ["ferry", "space", "cultural", "clock", "boc", "ifc", "ferry"]

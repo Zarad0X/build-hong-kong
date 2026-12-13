@@ -65,6 +65,7 @@ window.taiOReflectiveWater = (T, root, level, width, depth, options={}) => {
         float alpha=min(smoothstep(0.,.125,localUv.x),smoothstep(0.,.125,1.-localUv.x))
           *min(smoothstep(0.,.145,localUv.y),smoothstep(0.,.145,1.-localUv.y));
         ${options.landFade?"alpha*=smoothstep(-74.,-28.,p.y);":""}
+        ${options.dockside?"alpha*=smoothstep(-52.,-12.,p.y+clamp((p.x-492.)*1.48,0.,278.));":""}
         gl_FragColor=vec4(mixed,mix(1.,alpha,shoreline));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

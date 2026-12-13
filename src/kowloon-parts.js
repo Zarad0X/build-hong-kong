@@ -4,7 +4,7 @@ window.kowloonParts=function(detail,name){
   const T=THREE,root=new T.Group(),hk=makeHKFinishes(root,detail),far=hk.far;
   const studio=!far&&!hk.atlas&&detail!=="district";
   root.userData.toLocal=hk.toLocal;
-  const pi=Math.PI,v=(x,y,z)=>new T.Vector3(x,y,z),rand=hk.rng(name==="hkmoa"?37664699:120833435);
+  const pi=Math.PI,v=(x,y,z)=>new T.Vector3(x,y,z),rand=hk.rng(({hkmoa:37664699,rosewood:668219664,regent:184694956,avenue:667356811})[name]||120833435);
   const unit=new T.BoxGeometry(),column=new T.CylinderGeometry(1,1,1,far?8:14),sphere=new T.IcosahedronGeometry(1,far?0:1);
   const up=v(0,1,0),dummy=new T.Object3D(),sets=new Map(),faces=new Map();
   const material=(color,roughness=.79,extra={})=>new T.MeshStandardMaterial({color,roughness,side:T.DoubleSide,...extra});
@@ -86,6 +86,64 @@ window.kowloonParts=function(detail,name){
     }
     hk.contact(f.p,...f.at(x,y+.02,z).toArray(),h*1.47,h*1.26,.66);
   }
+  // A continuous rectangular ribbon, including the narrow edge and underside.
+  function sweep(mat,at,across,n){
+    let a;
+    for(let i=0;i<=n;i++){
+      const t=i/n,c=at(t),[u,w]=across(t);
+      const b=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([l,d])=>c.clone().addScaledVector(u,l).addScaledVector(w,d));
+      if(a)for(let j=0;j<4;j++)quad(mat,a[j],a[(j+1)%4],b[(j+1)%4],b[j]);
+      if(i===0||i===n)quad(mat,...b);
+      a=b;
+    }
+  }
+  function ellipse(f,x,z,rx,rz,n=48){
+    return Array.from({length:n},(_,i)=>{
+      const a=2*pi*i/n,q=f.at(x+Math.cos(a)*rx,0,z+Math.sin(a)*rz);
+      return [q.x,q.z];
+    });
+  }
+  const tail=material("#aa2921");
+  function car(x,z,a,paint,y=0){
+    const dark=m.iron,red=tail;
+    const f=frame(x,z,a,body,y);
+    hk.contact(body,x,y+.081,z,7.23,3.09,.92);
+    f.box(dark,0,.345,0,5.94,.205,1.932);
+    const shape=[[-3,.72,.97],[-2.79,.956,1.04],[-2.33,1.006,1.122],[-1.23,.979,1.142],[-.56,.852,1.621],[.1,.817,1.698],[1.276,.843,1.67],[1.97,.936,1.221],[2.72,.983,1.044],[2.95,.787,.921]];
+    for(let i=1;i<shape.length;i++){
+      const cut=([u,w,h],s)=>[[u,.343,.93*s*w],[u,.91,s*w],[u,1.059,.985*s*w],[u,h,.869*s*w],[u,h+.049,0]].map(q=>f.at(...q));
+      for(const s of [-1,1]){
+        const A=cut(shape[i-1],s),B=cut(shape[i],s);
+        for(let k=0;k<4;k++)quad(k===2&&i>=4&&i<=7||k===3&&(i===4||i===7)?m.glass:paint,A[k],B[k],B[k+1],A[k+1]);
+        line(m.silver,A[2],B[2],.018);
+        if(i===4||i===7)line(paint,A[2],B[3],.062);
+        if(i===9||i===1)for(let k=0;k<2;k++){
+          const a=i===1?A:B;
+          quad(paint,a[k],a[k+1],f.at(shape[i===1?0:9][0],a[k+1].y-y,0),f.at(shape[i===1?0:9][0],a[k].y-y,0));
+        }
+      }
+    }
+    f.box(paint,-1.99,1.084,0,1.948,.111,1.958);
+
+    for(const s of [-1,1]){
+      for(const d of [-1.95,1.886]){
+        for(const [k,r,mat] of [[.891,.407,m.seal],[1.01,.266,m.silver],[1.048,.165,dark],[1.061,.141,m.silver]]){
+          f.beam(mat,[d,.49,k*s],[d,.49,(k+.109)*s],r);
+        }
+      }
+      f.box(m.silver,0,.484,1.003*s,5.66,.048,.033);
+      f.box(m.silver,.44,1.062,.935*s,3.402,.046,.049);
+      f.beam(paint,[.236,1.091,s*.854],[.236,1.68,s*.724],.058);
+      f.box(red,2.932,.86,.72*s,.071,.231,.17);
+      f.box(m.glow,-2.98,.891,.718*s,.102,.178,.484);
+      f.box(m.silver,-.881,1.161,s*1.069,.281,.143,.283);
+      for(const k of [-.022,.374])f.box(m.silver,k,1.015,s*1.023,.211,.046,.041);
+    }
+    f.box(dark,-2.994,.824,0,.076,.656,.883);
+    for(let i=-8;i<=8;i++)f.box(m.silver,-3.046,.825,i*.049,.047,.614,.024);
+    f.box(m.silver,-3.023,1.167,0,.131,.087,.894);
+    f.ball(m.silver,-2.864,1.312,0,.037,.093,.061);
+  }
   function finish(){
     for(const {g,mat,p,poses} of sets.values()){
       const mesh=new T.InstancedMesh(g,mat,poses.length);
@@ -107,5 +165,5 @@ window.kowloonParts=function(detail,name){
     };
     return root;
   }
-  return {T,pi,root,body,street,frame,base,pavement,far,studio,hk,m,v,rand,material,put,line,quad,tri,slab,edges,rail,tree,shrub,finish};
+  return {T,pi,root,body,street,frame,base,pavement,far,studio,hk,m,v,rand,material,put,line,quad,tri,slab,edges,rail,tree,shrub,sweep,ellipse,car,finish};
 };

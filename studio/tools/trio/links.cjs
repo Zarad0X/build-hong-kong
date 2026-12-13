@@ -26,7 +26,9 @@ const [host, prefix] = process.argv.slice(2);
           .waitFor({ timeout: 5000 });
         assert(await p.locator("#model-message").isHidden());
       };
-      for (const [id, v] of process.env.SOUTH
+      for (const [id, v] of process.env.EAST
+        ? [["avenue", "prints"], ["rosewood", "drive"], ["regent", "fountain"], ["tst", "dockside"]]
+        : process.env.SOUTH
         ? [
             ["peninsula", "fountain"],
             ["heritage", "shops"],
@@ -76,7 +78,9 @@ const [host, prefix] = process.argv.slice(2);
             throw Error("Incomplete camera for " + place.id);
         }
       });
-      for (const [id, v] of process.env.SOUTH
+      for (const [id, v] of process.env.EAST
+        ? [["regent", "pool"], ["rosewood", "crown"], ["avenue", "trellis"], ["tst", "stars"]]
+        : process.env.SOUTH
         ? [
             ["hkmoa", "folds"],
             ["heritage", "banyan"],
@@ -115,8 +119,11 @@ const [host, prefix] = process.argv.slice(2);
                   ["k11", "greenhouse"],
                 ]) {
         await p.locator("#close-model").click();
-        await p.locator('[data-landmark="' + id + '"]').click();
-        await p.locator("#inspect").click({ timeout: 5000 });
+        if (id === "tst") await p.locator("#waterfront").click();
+        else {
+          await p.locator('[data-landmark="' + id + '"]').click();
+          await p.locator("#inspect").click({ timeout: 5000 });
+        }
         await p.locator('button[data-model-view="' + v + '"]').click({ timeout: 5000 });
         await wait(v);
       }

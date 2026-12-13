@@ -405,9 +405,11 @@ window.buildK11Musea=function buildK11Musea(){
     }
     sprig(p,x,y+h*.17,z,w*1.26,h*1.05,d*1.29,i%2===1?1:0,angle);
   }
-  function hedge(p,points,y,density,mask=()=>true){
+  function hedge(p,points,y,density,mask=()=>true,continuous=false){
+    let nextPlant=0;
     edges(points,e=>{
-      for(let k=0;k<e.l;k+=density){
+      let k=nextPlant;
+      for(;k<e.l;k+=density){
         const f=k/e.l;
         const x=T.MathUtils.lerp(e.x,e.xx,f),z=T.MathUtils.lerp(e.z,e.zz,f);
         if(!mask(x,z,e)) continue;
@@ -417,6 +419,7 @@ window.buildK11Musea=function buildK11Musea(){
           sprig(p,x+e.nx*(d+.17),y-.13,z+e.nz*(d+.17),.36,.48,.32,2,Math.atan2(e.nx,e.nz));
         }
       }
+      if(continuous) nextPlant=k-e.l;
     });
   }
   function edgeRail(p,points,base,mask=()=>true){
@@ -1049,6 +1052,8 @@ window.buildK11Musea=function buildK11Musea(){
   // the lawn, green roofs and tree planters within each of the two terraces.
   const bohemian=group("k11_7f_bohemian_garden",gardens);
   const nature=group("k11_8f_nature_discovery_park",gardens);
+  const playGarden=group("k11_7f_playground_planting",bohemian);
+  const cafeGarden=group("k11_7f_cafe_planting",bohemian);
   const bohoY=30.31,natureY=35.43;
   const bohoEdge=contour([[-48,-6],[-39,-12],[-31,-17],[-12,-20],[14,-21],[23,-19],
     [23,-10],[21,-1],[17,1],[9,1],[9,27],[6,32],[-11,33],[-36,34],[-45,31],[-48,23]],2.05);
@@ -1175,15 +1180,11 @@ window.buildK11Musea=function buildK11Musea(){
   }
   ovalShelter(-34.7,-8.1,3.57,4.55);
   ovalShelter(-39.4,-1.8,2.71,4.10);
-  bed(bohemian,ellipse(14.5,-6.02,3.91,2.29),bohoY,false,.29);
   deckPath(bohemian,[[-44,-3.6],[-42,-8.4],[-40,-11.9],[-35,-14.8],[-25,-17.8],[-14,-19]],1.62,bohoY+.02);
   const lawnWalk=contour([[-36.05,1.4],[-33.66,-3.56],[-24.38,-5.83],[-13.21,-6.37],[-3.81,-5.78],
     [3.61,-3.99],[6.76,-.51],[7.35,3.63],[3.04,8.67],[-6.19,11.4],[-19.49,11.77],
     [-29.63,10.13],[-34.88,6.7]],3.3);
   volume(bohemian,terraceTimber,lawnWalk,bohoY,bohoY+.04,[lawn]);
-  deckPath(bohemian,[[5.5,-9.15],[8.5,-11.2],[13.4,-10.7],[17.3,-9.25],[19.18,-6.2],
-    [16.33,-3.0],[11.65,-2.93],[7.26,-.56]],
-    1.63,bohoY+.015);
   const leafLitterMap=texture(256,256,(ctx,w,h)=>{
     const rng=random(1014);
     ctx.fillStyle="#626434";ctx.fillRect(0,0,w,h);
@@ -1201,10 +1202,10 @@ window.buildK11Musea=function buildK11Musea(){
     const edge=contour(outline,.88);
     const top=y+rise;
     const woodland=p===nature;
-    volume(p,woodland?gardenSoil:soil,edge,y-.04,top);
+    volume(p,woodland||dense?gardenSoil:soil,edge,y-.04,top);
     face(p,coping,edge,y,top-.039);
     band(p,coping,edge,[top-.035,.035],[top+.016,.052]);
-    hedge(p,edge,top+.076,dense?.44:.58);
+    hedge(p,edge,top+.076,dense?.44:.58,undefined,true);
     const minX=Math.min(...edge.map(([x])=>x)),maxX=Math.max(...edge.map(([x])=>x));
     const minZ=Math.min(...edge.map(([,z])=>z)),maxZ=Math.max(...edge.map(([,z])=>z));
     const step=woodland?.88:dense?1.16:1.73;
@@ -1242,21 +1243,61 @@ window.buildK11Musea=function buildK11Musea(){
     [[-47,8.6],[-43.8,10.2],[-42.7,14.9],[-44.0,20.2],[-46.2,21.1]],
     [[-44.5,20],[-41.6,21.2],[-40.4,24.8],[-43.9,25.7],[-46,22.0]],
     [[-32.3,18.0],[-28.4,16.1],[-25.6,16.7],[-26.0,19.0],[-29.0,20.5],[-32,20.4]],
-    [[-6.3,-7.4],[.6,-8.1],[4.9,-8.9],[6.7,-7.6],[4.6,-4.95],[1.3,-5.58],[-5.2,-5.45]],
-    [[-19.77,-10.7],[-17.84,-11.03],[-16.42,-9.56],[-16.76,-8.1],[-18.76,-8.45]],
-    [[9.05,-17.82],[11.68,-17.32],[11.59,-13.24],[10.12,-12.39],[9.09,-13.34]]
+    [[-19.77,-10.7],[-17.84,-11.03],[-16.42,-9.56],[-16.76,-8.1],[-18.76,-8.45]]
   ]) bed(bohemian,outline,bohoY,false);
+
+  // The playground approach runs under a glazed gallery. The planting
+  // wraps its lawn-side edge, then forks around the small oval island.
+  const gallery=local(playGarden,1.22,-7.34,.078);
+  const galleryWidth=11.54,galleryDepth=2.70;
+  const galleryGlass=mat(0x779ca4,{transparent:true,opacity:.73,depthWrite:false,metalness:.24,roughness:.31});
+  for(const side of [-1,1]){
+    const inner=gallery.point(-galleryWidth/2,bohoY+2.97,0);
+    const outer=gallery.point(-galleryWidth/2,bohoY+2.67,side*galleryDepth/2);
+    const farInner=gallery.point(galleryWidth/2,bohoY+2.97,0);
+    const farOuter=gallery.point(galleryWidth/2,bohoY+2.67,side*galleryDepth/2);
+    const slope=Math.atan2(.30,galleryDepth/2);
+    const glass=new T.BoxGeometry(galleryWidth,.046,Math.hypot(galleryDepth/2,.30));
+    const center=inner.clone().lerp(farOuter,.5);
+    const angle=new T.Euler(side*slope,.078,0,"YXZ");
+    inst(playGarden,glass,galleryGlass,center.x,center.y,center.z,1,1,1,0,new T.Quaternion().setFromEuler(angle));
+    beam(playGarden,glassFrame,outer,farOuter,.064,.07);
+    if(side===1) beam(playGarden,glassFrame,inner,farInner,.066,.084);
+    for(let bay=0;bay<=8;bay++){
+      const a=(bay/8-.5)*galleryWidth;
+      const outside=gallery.point(a,bohoY+2.67,side*galleryDepth/2);
+      beam(playGarden,brightMetal,gallery.point(a,bohoY+2.97,0),outside,.045,.044);
+      if(bay<8) beam(playGarden,brightMetal,outside,
+        gallery.point(a+galleryWidth/8,bohoY+2.97,0),.028,.029);
+      if(bay%2===0) beam(playGarden,glassFrame,gallery.point(a,bohoY+.035,side*galleryDepth/2),
+        outside,.07,.075);
+    }
+  }
+  bed(playGarden,[[-4.75,-5.80],[-1.50,-5.73],[2.65,-5.70],[6.3,-5.43],[8.86,-4.1],
+    [10.0,-3.98],[11.22,-4.55],[11.2,-3.52],[9.15,-2.75],[7.06,-3.42],
+    [4.57,-4.01],[.25,-4.67],[-3.6,-4.78]],bohoY,true,.34);
+  bed(playGarden,ellipse(14.05,-5.49,2.82,1.61),bohoY,true,.32);
+  deckPath(playGarden,[[7.78,-3.85],[10.16,-3.52],[12.12,-3.09],[14.73,-3.31],
+    [17.51,-4.27],[17.71,-6.13],[15.99,-7.86],[13.07,-8.01],[10.77,-6.67]],1.22,bohoY+.013,paver);
+  bed(playGarden,[[13.55,-1.99],[16.75,-2.36],[18.76,-3.28],[19.37,-4.98],
+    [19.65,-8.87],[20.6,-11.19],[21.5,-10.86],[21.15,-4.00],
+    [20.25,-2.13],[17.1,-1.1],[13.37,-1.18]],bohoY,true,.29);
+  bed(playGarden,[[8.36,-17.37],[11.49,-17.03],[11.53,-13.0],[10.22,-12.00],[8.91,-13.39]],bohoY,true,.34);
   const bohoTrees=[
     [-42.7,-7.6,2.85],[-31.2,-16.95,2.51],[-24.9,-18.4,2.08],
-    [-44.3,15.3,3.20],[-42.7,23.0,3.44],[-29.0,18.3,3.18],[10.27,-15.17,2.86],
-    [4.32,-6.41,3.44],[-18.23,-9.68,2.64]
+    [-44.3,15.3,3.20],[-42.7,23.0,3.44],[-18.23,-9.68,2.64]
   ];
   for(const [x,z,h] of bohoTrees) tree(bohemian,x,bohoY+.23,z,h,Math.round(211+x*4-z));
-  // The lawn photograph shows two separate trunks close to its eastern tip.
-  for(const [x,z,height,seed] of [[-.86,2.22,4.43,152],[2.34,1.38,3.87,183]]){
-    tree(bohemian,x,bohoY+.076,z,height,seed,"broadleaf",1.12);
+  for(const [x,z,h,rise] of [[10.32,-15.42,2.86,.34],[3.92,-4.97,3.55,.34],
+    [-.56,-5.12,3.02,.34],[20.30,-6.59,2.55,.29]]){
+    tree(playGarden,x,bohoY+rise,z,h,Math.round(211+x*4-z));
+  }
+  // The oblique photo shows that the two lawn trees are staggered in depth.
+  const lawnTrees=group("k11_7f_east_lawn_trees",bohemian);
+  for(const [x,z,height,seed,spread] of [[-.61,2.91,4.62,152,1.33],[2.16,.52,3.62,183,.89]]){
+    tree(lawnTrees,x,bohoY+.076,z,height,seed,"broadleaf",spread);
     for(const angle of [0,2.094,4.188]){
-      beam(bohemian,warmMetal,v(x+Math.cos(angle)*.67,bohoY+.10,z+Math.sin(angle)*.67),
+      beam(lawnTrees,warmMetal,v(x+Math.cos(angle)*.67,bohoY+.10,z+Math.sin(angle)*.67),
         v(x,bohoY+1.12,z),.036,.036,cylinder);
     }
   }
@@ -1282,24 +1323,33 @@ window.buildK11Musea=function buildK11Musea(){
   plantedRoof(bohemian,[[1.15,8.15],[7.15,8.2],[7.15,18.95],[2.25,18.95],[1.15,17.6]],bohoY,2.51);
   const cafeLawn=contour([[-7.0,22.65],[-5.55,20.6],[-1.7,19.85],[2.2,20.45],[3.7,22.1],
     [2.81,23.85],[2.1,26.2],[-1.15,26.65],[-4.4,25.9],[-6.78,26.1]],1.25);
-  lawnInset(bohemian,cafeLawn,bohoY+.075);
-  bed(bohemian,[[2.65,20.4],[4.86,19.7],[5.29,22.0],[4.7,26.4],[2.9,26.8],[3.2,24.4],[3.75,22.3]],bohoY,false);
-  bed(bohemian,[[-6.65,25.4],[-4.35,25.83],[-1.9,26.45],[-2.1,27.42],[-6.9,27.34],[-7.6,26.0]],bohoY,false);
-  lawnInset(bohemian,ellipse(-36.4,19.88,2.54,3.04),bohoY+.039);
-  round(bohemian,brightMetal,-36.4,bohoY+.73,19.88,.49,.09);
-  round(bohemian,warmMetal,-36.4,bohoY+.44,19.88,.12,.53);
+  lawnInset(cafeGarden,cafeLawn,bohoY+.075);
+  bed(cafeGarden,[[2.65,20.4],[4.86,19.7],[5.29,22.0],[4.7,26.4],[2.9,26.8],[3.2,24.4],[3.75,22.3]],bohoY,true);
+  bed(cafeGarden,[[-6.65,25.4],[-4.35,25.83],[-1.9,26.45],[-2.1,27.42],[-6.9,27.34],[-7.6,26.0]],bohoY,true);
+  const tableLawn=contour([[-36.1,16.65],[-34.1,16.55],[-32.28,18.18],[-31.34,21.21],
+    [-31.79,23.18],[-33.91,23.02],[-35.99,21.25],[-36.72,18.63]],1.17);
+  lawnInset(cafeGarden,tableLawn,bohoY+.039);
+  round(cafeGarden,brightMetal,-33.95,bohoY+.73,19.96,.74,.09);
+  round(cafeGarden,warmMetal,-33.95,bohoY+.44,19.96,.12,.53);
   for(let i=0;i<7;i++){
     const angle=i*Math.PI*2/7;
-    box(bohemian,coping,-36.4+1.58*Math.cos(angle),bohoY+.27,19.88+2.0*Math.sin(angle),.40,.36,.43,angle);
+    box(cafeGarden,coping,-33.95+1.48*Math.cos(angle),bohoY+.27,19.96+2.13*Math.sin(angle),.40,.36,.43,angle);
   }
   for(let i=0;i<5;i++){
     const z=11.4+i*.86,top=bohoY+.11+(4-i)*.105;
     for(const [x,w] of [[-38.3,7.2],[-27.8,4.3]]){
       box(bohemian,deck,x,(top+bohoY)/2,z,w,top-bohoY,.82);
-      box(bohemian,coping,x,top+.014,z+.32,w,.033,.106);
-      for(const offset of [-w*.26,w*.14]) planting(bohemian,x+offset,top+.12,z,.35,.32,.27);
+      box(bohemian,deeperGlass,x,top+.028,z-.10,w-.20,.027,.55);
+      box(bohemian,coping,x,top+.053,z+.27,w,.072,.123);
+      for(const offset of [-w*.28,w*.15]){
+        round(cafeGarden,soil,x+offset,top+.126,z,.24,.20);
+        planting(cafeGarden,x+offset,top+.29,z,.41,.43,.39);
+      }
     }
   }
+  bed(cafeGarden,[[-29.08,18.35],[-27.23,17.95],[-26.13,19.88],[-27.04,21.33],[-29.66,20.14]],
+    bohoY,true,.38);
+  tree(cafeGarden,-27.81,bohoY+.38,19.56,3.54,210,"broadleaf",1.24);
   const cafeOutline=contour([[-34.2,22.1],[-32.2,19.2],[-25.2,17.5],[-18.2,18.1],[-12.1,18.3],
     [-6.4,15.1],[-.3,14.1],[-.1,15.3],[-8.2,21.1],[-10.8,22.9],[-9.55,26.45],[-33.3,26.45]],.72);
   volume(bohemian,terraceTimber,cafeOutline,bohoY,bohoY+.04);
@@ -1339,22 +1389,48 @@ window.buildK11Musea=function buildK11Musea(){
   const seatingDeck=contour([[-41.7,28.57],[-34.4,28.75],[-21,28.9],[-5.2,28.8],[5.9,28.16],
     [5.55,30.54],[-3.95,31.3],[-22,31.6],[-37.6,31.44],[-40.75,30.47]],.47);
   volume(bohemian,terraceTimber,seatingDeck,bohoY-.04,bohoY+.036);
-  for(const [x,z,height] of [[-36.8,29.64,2.53],[-28.8,29.95,2.40],[-20.8,30.05,2.91],
-    [-13.45,29.94,2.57],[-5.75,29.70,2.94]]){
-    const planter=contour([[x-.89,z-.8],[x+.84,z-.8],[x+.93,z+.63],[x-.89,z+.63]],.13);
-    bed(bohemian,planter,bohoY,false,.36);
-    tree(bohemian,x,bohoY+.344,z,height,Math.round(739+x*3));
-    box(bohemian,coping,x+1.37,bohoY+.39,z,1.05,.13,.58);
+  for(const [x,z,height,wing] of [[-35.62,29.63,2.65,3.2],[-27.06,29.82,2.87,0],
+    [-19.05,29.90,3.13,2.74],[-13.46,29.90,2.75,0],[-4.13,29.62,3.29,3.68]]){
+    const planter=[[x-.91,z-.89],[x+.84,z-.89],[x+.93,z+.36],[x+.93+wing,z+.36],
+      [x+.93+wing,z+.96],[x-.94,z+.96]];
+    bed(cafeGarden,planter,bohoY,true,.43);
+    tree(cafeGarden,x,bohoY+.43,z-.14,height,Math.round(739+x*3),"broadleaf",1.18);
+    if(wing) box(cafeGarden,coping,x+1.8,bohoY+.31,z-.34,1.29,.09,.79);
   }
-  const harbourRoof=contour([[-10.4,40.3],[19.9,40.3],[22.4,42.1],
-    [21.5,46.5],[18.5,48.1],[-10.4,48.1]],.72);
-  volume(lowerTerraces,flush,harbourRoof,30.08,31.31,[],deck);
-  const harbourPlanting=contour([[-9.45,44.62],[18.7,44.62],[21.1,43],[21.44,45.75],
-    [18.55,47.45],[-9.43,47.5]],.52);
-  bed(lowerTerraces,harbourPlanting,31.31,false,.31);
-  for(const [x,z,h] of [[-8.3,46.23,1.91],[-3.12,46.16,2.04],[3.3,46.07,1.71],
-    [9.63,46.31,2.05],[15.08,46.02,1.83],[19.2,45.74,1.70]]){
-    tree(lowerTerraces,x,31.61,z,h,Math.round(701+x*2));
+  // The long harbour terrace below the café is visible in the district
+  // aerial. Two paths separate its skylight, central planting and edge beds.
+  const harbourTerrace=group("k11_harbour_terrace_planting",lowerTerraces);
+  const harbourY=31.31;
+  const harbourRoof=contour([[-25.6,36.9],[-16.4,36.8],[-16.2,38.4],[-6,38.3],
+    [-6,37.1],[20.9,37.4],[23.2,40.5],[21.7,45.9],[18.9,49.44],[-22.9,49.74],
+    [-26.0,46.04]],1.10);
+  volume(harbourTerrace,flush,harbourRoof,30.08,harbourY,[],coping);
+  const harbourPlanting=[[-12.8,40.76],[-8.0,40.76],[-8.0,44.1],[15.96,44.1],[15.96,42.67],
+    [19.67,42.67],[20.23,45.88],[18.60,47.63],[7.4,47.61],[7.4,46.95],
+    [-8.8,47.10],[-8.8,47.85],[-13.18,47.85]];
+  bed(harbourTerrace,harbourPlanting,harbourY,true,.38);
+  for(const outline of [
+    [[-24.87,40.83],[-22.82,40.1],[-21.59,40.55],[-21.56,44.21],[-24.49,44.52]],
+    [[-23.55,46.23],[-21.38,45.3],[-16.05,45.26],[-16.07,47.65],[-21.68,48.22]],
+    [[-14.18,37.44],[-7.3,37.42],[-7.3,38.53],[-14.18,38.61]],
+    [[-4.30,37.55],[3.95,37.55],[3.95,38.62],[-4.30,38.62]],
+    [[7.3,37.97],[14.15,38.08],[14.15,39.45],[7.3,39.30]],
+    [[16.35,39.15],[19.42,39.61],[20.36,41.29],[18.97,41.66],[16.40,41.62]]
+  ]) bed(harbourTerrace,outline,harbourY,true,.31);
+  for(const [x,z,h,kind] of [[-23.25,42.11,2.19],[-21.76,46.97,2.03],[-11.22,45.80,2.33],
+    [-5.41,45.71,2.37],[.13,45.68,2.66,"palm"],[5.63,45.88,2.05],
+    [11.78,46.29,2.41],[17.74,45.47,2.19],[18.83,40.77,2.11]]){
+    tree(harbourTerrace,x,harbourY+.38,z,h,Math.round(701+x*2),kind);
+  }
+  const roofGlazing=mat(0x566e6c,{map:glassMap,metalness:.29,roughness:.32});
+  box(harbourTerrace,stone,-.76,harbourY+.132,41.83,23.16,.264,3.24);
+  for(let i=0;i<12;i++){
+    const x=-11.4+i*1.93;
+    box(harbourTerrace,roofGlazing,x,harbourY+.287,41.83,1.84,.091,2.73);
+    box(harbourTerrace,glassFrame,x-.94,harbourY+.342,41.83,.061,.061,2.81);
+  }
+  for(const z of [40.44,41.83,43.22]){
+    box(harbourTerrace,brightMetal,-.76,harbourY+.352,z,23.17,.050,.064);
   }
   for(const outline of [
     [[-68.8,7],[-66.05,5.6],[-65,12],[-66.8,17.3],[-68.45,19.45]],
@@ -1395,21 +1471,28 @@ window.buildK11Musea=function buildK11Musea(){
   const farm=group("k11_8f_east_crop_garden",nature);
   volume(farm,turf,farmEdge,natureY,natureY+.086);
   band(farm,gardenWall,farmEdge,[natureY+.067,.102],[natureY+.186,-.052]);
-  const crops=[
-    [67.88,-3.85,8.02,.79,-1.53],[69.78,-4.61,9.16,.81,-1.55],
-    [71.76,-4.49,8.95,.82,-1.53],[73.73,-5.36,7.56,.84,-1.52],
-    [75.58,-6.05,5.07,.73,-1.48],[75.03,-1.58,1.97,.72,-1.52]
+  const cropRows=[
+    [67.75,-4.46,-1.53,.98,[2.38,2.32,1.58]],
+    [69.78,-4.82,-1.55,1.04,[2.67,2.58,2.06]],
+    [71.75,-4.72,-1.53,1.03,[2.56,2.51,1.96]],
+    [73.71,-5.36,-1.52,.99,[2.31,2.41,1.91]],
+    [75.56,-5.52,-1.48,.89,[2.25,1.91]]
   ];
-  for(const [row,[x,z,w,d,angle]] of crops.entries()){
-    const f=local(farm,x,z,angle), y=natureY+.082;
-    f.box(terraceTimber,0,y+.087,0,w,.174,d);
-    f.box(soil,0,y+.172,0,w-.15,.028,d-.154);
-    for(let a=-w*.43;a<=w*.43;a+=.37) for(const b of [-.19,.18]){
-      const kind=(row+Math.floor((a+w/2)*.92))%3;
-      const q=f.point(a,y+.27+leaves()*.08,b+(leaves()-.5)*.07);
-      const r=.13+leaves()*.08;
-      inst(farm,twig,foliage[kind+1],q.x,q.y,q.z,r*.8,r*.51,r*.77,a);
-      sprig(farm,q.x,q.y+.035,q.z,r*1.17,r*1.34,r*1.01,kind,a);
+  for(const [row,[x,z,angle,depth,sections]] of cropRows.entries()){
+    const f=local(farm,x,z,angle), y=natureY+.086, gap=.46;
+    let edge=-(sections.reduce((sum,width)=>sum+width,0)+gap*(sections.length-1))/2;
+    for(const [index,width] of sections.entries()){
+      const center=edge+width/2;
+      f.box(gardenWall,center,y+.044,0,width,.088,depth);
+      f.box(soil,center,y+.091,0,width-.105,.018,depth-.116);
+      for(let a=edge+.19;a<edge+width-.15;a+=.31) for(const b of [-.23,.20]){
+        const kind=(row+index)%3;
+        const q=f.point(a,y+.18+leaves()*.13,b+(leaves()-.5)*.09);
+        const radius=.13+leaves()*.10;
+        inst(farm,twig,foliage[kind+1],q.x,q.y,q.z,radius*.8,radius*.62,radius*.77,a);
+        sprig(farm,q.x,q.y+.035,q.z,radius*1.17,radius*1.34,radius*1.01,kind,a);
+      }
+      edge+=width+gap;
     }
   }
 
@@ -1480,10 +1563,17 @@ window.buildK11Musea=function buildK11Musea(){
     [79.29,4.82],[73.43,6.42],[68.94,8.34],[63.72,10.53],[57.14,12.28],[53.82,12.92],
     [53.83,11.39],[58.46,9.4],[62.04,7.17],[58.26,6.79]];
   bed(nature,harbourBorder,natureY,false,.30);
+  const skylightGarden=group("k11_8f_skylight_planting",nature);
+  bed(skylightGarden,[[77.58,-14.63],[78.74,-13.26],[80.46,-11.16],[81.93,-9.0],
+    [81.21,-8.03],[79.89,-8.59],[78.81,-10.76],[76.78,-12.96]],natureY,true,.34);
+  bed(skylightGarden,[[78.92,1.44],[79.64,1.91],[83.43,1.96],[82.74,3.29],[79.23,3.48]],
+    natureY,true,.27);
   for(const [x,z,h,kind] of [
-    [55.8,11.6,2.55],[60.9,9.3,2.79],[64.81,7.83,3.24,"palm"],[68.92,6.90,2.3],
-    [73.34,5.79,2.85],[77.31,4.45,2.47],[80.93,-10.33,2.51],[77.1,-14.76,2.76]
+    [55.8,11.6,2.55],[60.59,9.06,2.91],[64.52,7.96,3.61,"palm"],[68.69,6.74,2.73],
+    [73.34,5.79,2.85],[77.31,4.45,2.47]
   ]) tree(nature,x,natureY+.29,z,h,Math.round(511+x*3+z),kind,.87);
+  tree(skylightGarden,79.53,natureY+.34,-11.1,2.66,783,"broadleaf",.98);
+  tree(skylightGarden,81.36,natureY+.27,2.41,2.28,829,"broadleaf",.88);
 
   {
     // LAAB Conservatory: thin steel mullions, partially opened sliding

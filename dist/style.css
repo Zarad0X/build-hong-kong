@@ -149,7 +149,7 @@ dialog::backdrop { background: #071017ab; backdrop-filter: blur(5px); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0s !important; } }
 
-.model-views { display: flex; flex-wrap: wrap; gap: 7px; padding: 11px 23px 0; }
+.model-views { max-height:min(25vh,210px); overflow-y:auto; flex-shrink:0; align-content:flex-start; display: flex; flex-wrap: wrap; gap: 7px; padding: 11px 23px 0; }
 .model-views button { border: 1px solid #41555e; border-radius: 7px; background: #1b2c35; padding: 5px 10px; min-height: 32px; font-size: .83rem; }
 .model-views button:hover { background: #253b46; }
 .model-views button[aria-pressed="true"] { border-color: #aa8556; color: var(--gold); }

@@ -2,6 +2,8 @@
 // +Z faces Salisbury Road. The atlas aligns the main facade with the Lands Department orthophoto.
 window.buildHeritage1881=(detail="studio")=>{
   const T=window.THREE,map=detail==="map",root=new T.Group();
+  const hk=makeHKFinishes(root,detail),connected=map||hk.atlas||detail==="district";
+  root.userData.toLocal=hk.toLocal;
   const group=(name,parent=root)=>{
     const child=new T.Group();child.name=name;parent.add(child);return child;
   };
@@ -16,7 +18,7 @@ window.buildHeritage1881=(detail="studio")=>{
   const boxGeo=new T.BoxGeometry(1,1,1),columnGeo=new T.CylinderGeometry(1,1,1,map?8:18);
   const globe=new T.SphereGeometry(1,map?12:28,map?8:18),cluster=new T.IcosahedronGeometry(1,map?0:1);
   const mould=new T.LatheGeometry([[.91,0],[1,.05],[.76,.12],[.62,.20],[.79,.36],[.67,.49],[.39,.66],[.37,.79],[.64,.90],[.79,.93],[.83,1]]
-    .map(([x,y])=>new T.Vector2(x,y-.5)),map?6:11);
+    .map(([x,y])=>new T.Vector2(x,y-.5)),map?6:8);
   const faces=new Map(),sets=new Map(),obj=new T.Object3D();
   function random(seed){
     return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
@@ -215,11 +217,16 @@ window.buildHeritage1881=(detail="studio")=>{
     }
   }
   function point(p,x,y,z,intensity,distance,color="#ffd39a"){
-    if(map)return;
+    if(connected)return;
     const lamp=new T.PointLight(color,intensity,distance,2);
     lamp.position.set(x,y,z);p.add(lamp);
   }
-  const data={T,map,group,buildings,site,landscape,streets,fittings,lights,v,levels,position,lerp,tau,m,random,
+  hk.glass("heritage",m.darkGlass,.49,26,1.32);
+  hk.glass("balustrades",m.glass,.36,19,1.1);
+  for(const s of [m.brass,m.steel,m.silver])hk.satin(s,.47);
+  for(const [s,w,h,t] of [[m.blocks,.82,.36,1],[m.pavers,.58,.45,2],[m.stone,1.04,.41,1],[m.granite,.68,.31,1],[m.brick,.254,.088,1]])hk.masonry(s,w,h,t);
+  m.blocks.color.set("#f5eddf");m.stone.color.set("#f9efdf");m.pavers.color.set("#eee6d8");
+  const data={T,map,hk,connected,group,buildings,site,landscape,streets,fittings,lights,v,levels,position,lerp,tau,m,random,
     mat,tex,frame,box,cyl,sphere,beam,face,flatPoly,wall,solid,rect,ellipse,outline,ring,trace,panel,rail,point,inst,
     columnGeo,boxGeo,globe,cluster,mould};
   const terraceAudit=window.buildHeritage1881Terraces(data);
@@ -242,6 +249,10 @@ window.buildHeritage1881=(detail="studio")=>{
       mobile:{target:[-1,8,20],phi:.94,span:152}},
     piazza:{target:[0,9.3,25.3],theta:.026,phi:1.63,distance:51,fieldOfView:63,
       mobile:{target:[.9,9,28.1],distance:54,fieldOfView:63}},
+    chart:{target:[8.87,.09,51.13],theta:.07,phi:.441,distance:18,fieldOfView:47},
+    shops:{target:[11,2.99,36.45],theta:-.53,phi:1.657,distance:9.35,fieldOfView:52},
+    cascade:{target:[.03,10.48,15.83],theta:.027,phi:1.755,distance:9.73,fieldOfView:60},
+    banyan:{target:[-10.75,8.22,54.4],theta:.81,phi:1.452,distance:23,fieldOfView:54},
     headquarters:{target:[-.52,16.93,6.1],theta:-.23,phi:1.58,distance:41.3,fieldOfView:52,
       mobile:{target:[-.1,16.0,6.1],theta:-.34,distance:43.5,fieldOfView:64}},
     colonnade:{target:[3,14.35,4.2],theta:-1.13,phi:1.575,distance:17.8,fieldOfView:51,
@@ -261,7 +272,14 @@ window.buildHeritage1881=(detail="studio")=>{
     night:{target:[-.2,8.2,28],theta:.24,phi:1.54,distance:60.5,fieldOfView:58,
       mobile:{theta:.20,distance:64,fieldOfView:62}}
   };
-  root.userData.setPreviewView=key=>{lights.visible=key==="night";};
+  hk.finish();
+  root.userData.setPreviewView=key=>{
+    const dark=lights.visible=key==="night";
+    hk.strength.value=dark?.14:1;
+    m.darkGlass.emissive.setHex(dark?0x99542a:0);
+    m.opal.emissiveIntensity=dark?2.81:.55;
+    m.white.emissive.setHex(dark?0x402511:0);
+  };
   root.userData.setPreviewView("overview");
   root.userData.heritageAudit={levels,position,terraces:terraceAudit,buildings:buildingAudit};
   return root;

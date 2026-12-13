@@ -432,3 +432,20 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [石階地圖輪廓](<https://www.openstreetmap.org/way/995500381>)
 
 來源索引另有 69 筆檔名與網址對照。
+
+## 香港藝術館 · `hkmoa`
+
+- [發展局 · 改建設計與現場照片](<https://www.devb.gov.hk/en/home/my_blog/index_id_373.html>)
+- [建築署 · 平面及立面](<https://www.archdaily.com/944097/expansion-and-renovation-of-the-hong-kong-museum-of-art-architectural-services-department>)
+- [建築輪廓](<https://www.openstreetmap.org/way/37664699>)
+
+相片網址見 sources.json。航拍只用於比對輪廓，參看 [Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer)。
+
+## 半島酒店 · `peninsula`
+
+- [半島酒店資料](<https://www.peninsula.com/-/media/news-room/2025/phk/hotel-factsheet_en.pdf>)
+- [酒店外觀與車庭](<https://www.peninsula.com/-/media/01-hong-kong-property/meetings-and-events-factsheet-14012024.pdf#page=2>)
+- [酒店主樓輪廓](<https://www.openstreetmap.org/way/120833435>)
+- [塔樓輪廓](<https://www.openstreetmap.org/way/152073879>)
+
+相片網址見 sources.json。航拍只用於比對輪廓，參看 [Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer)。

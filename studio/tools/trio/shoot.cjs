@@ -60,9 +60,12 @@ const { chromium } = require("playwright"),
         .evaluateAll((a) => a.map((i) => i.dataset.modelView));
       for (const name of list.length ? list : views) {
         const data = await p.evaluate(
-          ({ name, over }) => {
+          ({ name, over, force }) => {
             const btn = document.querySelector('[data-model-view="' + name + '"]');
-            if (!btn && over) {
+            if (btn && over && force) {
+              obj.userData.detailViews[name] = over;
+              btn.click();
+            } else if (!btn && over) {
               const views = (obj.userData.detailViews ??= obj.userData.ifcViews || {});
               const first = document.querySelector("[data-model-view]");
               views[first.dataset.modelView] = over;
@@ -77,7 +80,11 @@ const { chromium } = require("playwright"),
             });
             return [n, canvas.toDataURL("image/png").split(",")[1]];
           },
-          { name, over: process.env.REPLAY ? JSON.parse(fs.readFileSync(id + "-views.json"))[name] : null },
+          {
+            name,
+            force: !!process.env.SOUTH,
+            over: process.env.REPLAY ? JSON.parse(fs.readFileSync(id + "-views.json"))[name] : null,
+          },
         );
         console.log(id, name, data[0]);
         fs.writeFileSync(prefix + "-" + id + "-" + name + ".png", Buffer.from(data[1], "base64"));

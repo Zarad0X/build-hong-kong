@@ -1,7 +1,7 @@
 {
   "type": "asset",
   "status": "shared",
-  "title": "十三棟地標按投影寬度及畫面中心選擇近景外觀",
+  "title": "十六棟地標按投影寬度及畫面中心選擇近景外觀",
   "tags": [
     "boc",
     "中银",
@@ -25,10 +25,13 @@
     "space",
     "cultural",
     "tst",
-    "街區"
+    "街區",
+    "peninsula",
+    "hkmoa",
+    "heritage"
   ],
   "method": "保留地圖簡模，按投影尺寸延遲生成一份靜態外觀。中景僅借材質，近景同步換模型、包圍盒與拾取清單。以逆投影恢復地圖相機位置，石材網格回到建築局部座標。 按模型的代表寬度設獨立回差，共用兩份精細外觀快取，只回收遠景閒置項。 同幀先排投影優先次序，優先保留已啟用的近景。鐘樓按分鐘更新，動態群組需單獨排除合批。 密集地區將投影中心距離納入排序，避免兩座大體量鄰樓佔滿快取。",
-  "limit": "中景仍借用精細材質，不能按模型隱藏狀態回收。只驗十三棟與現有投影。昂貴外觀首次生成可能造成短暫停頓。",
+  "limit": "中景仍借用精細材質，不能按模型隱藏狀態回收。只驗十六棟與現有投影。昂貴外觀首次生成可能造成短暫停頓。",
   "retest": "重跑 studio/tools/trio 的 atlas 和 links 及中銀 map-lod.cjs、verify.cjs。留意低階真機和新增近鄰地標的同時可見數。",
   "cases": [
     {
@@ -202,7 +205,37 @@
         "studio/evidence/tst-map.png",
         "studio/tools/trio/atlas.cjs"
       ]
+    },
+    {
+      "id": "peninsula",
+      "outcome": "pass",
+      "result": "2026-12-13 半島酒店完成街區及單體地圖拾取、視角及兩份外觀快取重入。",
+      "evidence": [
+        "studio/landmarks/peninsula.md",
+        "studio/evidence/south-map.png",
+        "studio/tools/trio/atlas.cjs"
+      ]
+    },
+    {
+      "id": "hkmoa",
+      "outcome": "pass",
+      "result": "2026-12-13 香港藝術館完成街區及單體地圖拾取、視角及兩份外觀快取重入。",
+      "evidence": [
+        "studio/landmarks/hkmoa.md",
+        "studio/evidence/south-map.png",
+        "studio/tools/trio/atlas.cjs"
+      ]
+    },
+    {
+      "id": "heritage",
+      "outcome": "pass",
+      "result": "2026-12-13 1881 Heritage完成街區及單體地圖拾取、視角及兩份外觀快取重入。",
+      "evidence": [
+        "studio/landmarks/heritage.md",
+        "studio/evidence/south-map.png",
+        "studio/tools/trio/atlas.cjs"
+      ]
     }
   ],
-  "decision": "2026-12-13 四棟切換後重返、地圖實際點選和中銀回歸均通過。僅供提供 facade 和靜態 mapExterior 的模型使用。退回時移除該棟 levels 登記，保留同步遠景。 擴至七棟後重跑中銀回差、前一組三棟驗收及新三棟跨區切換。原外觀原則上維持靜態，鐘樓兩針用 liveTransform 例外處理。 文華東方在 390 px 視窗降到 72 px 門檻後已復測。要查實際近景可見和拾取清單，僅有生成記錄不足。 尖沙咀以共同地面獨立載入巴士總站，移出視野 24 秒回收。保留兩棟精細外觀上限，街景不參與拾取。回退時一併移除街區入口和 focus 加權。"
+  "decision": "2026-12-13 四棟切換後重返、地圖實際點選和中銀回歸均通過。僅供提供 facade 和靜態 mapExterior 的模型使用。退回時移除該棟 levels 登記，保留同步遠景。 擴至七棟後重跑中銀回差、前一組三棟驗收及新三棟跨區切換。原外觀原則上維持靜態，鐘樓兩針用 liveTransform 例外處理。 文華東方在 390 px 視窗降到 72 px 門檻後已復測。要查實際近景可見和拾取清單，僅有生成記錄不足。 尖沙咀以共同地面獨立載入巴士總站，移出視野 24 秒回收。保留兩棟精細外觀上限，街景不參與拾取。回退時一併移除街區入口和 focus 加權。 目錄 flyTo 需驗 focusZoom、pinBearing 和 azimuth。僅測地圖連結會漏掉目錄跳轉失效。七處地標聚集時重測全景點選。"
 }

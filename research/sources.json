@@ -9068,6 +9068,85 @@
       "measurement_notes_heading": "灣仔合和中心核對資料"
     },
     {
+      "id": "hkmoa",
+      "name_zh": "香港藝術館",
+      "name_en": "Hong Kong Museum of Art",
+      "status": "published",
+      "longitude": 114.1719859,
+      "latitude": 22.2935354,
+      "model_heading_degrees": -4.12,
+      "sources": [
+        {
+          "label": "發展局 · 改建設計與現場照片",
+          "url": "https://www.devb.gov.hk/en/home/my_blog/index_id_373.html",
+          "kind": "page"
+        },
+        {
+          "label": "建築署 · 平面及立面",
+          "url": "https://www.archdaily.com/944097/expansion-and-renovation-of-the-hong-kong-museum-of-art-architectural-services-department",
+          "kind": "page"
+        },
+        {
+          "label": "建築輪廓",
+          "url": "https://www.openstreetmap.org/way/37664699",
+          "kind": "map"
+        }
+      ],
+      "acquisition_scripts": [],
+      "workspace_paths": [],
+      "backup_archives": [],
+      "file_urls": [],
+      "additional_image_or_page_urls": [
+        "https://oss.gooood.cn/uploads/2021/07/003-RENOVATION-AND-EXTENSION-OF-THE-HONG-KONG-MUSEUM-OF-ART-by-Architectural-Services-Department-Hong-Kong-SAR-Government.jpg",
+        "https://destinasian.com/_next/image?q=75&url=https%3A%2F%2Fstaging.destinasian.com%2Fwp-content%2Fuploads%2FSheraton-Hong-Kong-Hotel-Towers-Victoria-Harbour-View.jpg&w=3840",
+        "https://www.kmb.hk/minisite/hk1/images/day/1/4.jpg",
+        "https://media.timeout.com/images/106147702/image.jpg"
+      ],
+      "tile_recipes": []
+    },
+    {
+      "id": "peninsula",
+      "name_zh": "香港半島酒店",
+      "name_en": "The Peninsula Hong Kong",
+      "status": "published",
+      "longitude": 114.171777,
+      "latitude": 22.295195,
+      "model_heading_degrees": -4.58,
+      "sources": [
+        {
+          "label": "半島酒店資料",
+          "url": "https://www.peninsula.com/-/media/news-room/2025/phk/hotel-factsheet_en.pdf",
+          "kind": "pdf"
+        },
+        {
+          "label": "酒店外觀與車庭",
+          "url": "https://www.peninsula.com/-/media/01-hong-kong-property/meetings-and-events-factsheet-14012024.pdf#page=2",
+          "kind": "pdf"
+        },
+        {
+          "label": "酒店主樓輪廓",
+          "url": "https://www.openstreetmap.org/way/120833435",
+          "kind": "map"
+        },
+        {
+          "label": "塔樓輪廓",
+          "url": "https://www.openstreetmap.org/way/152073879",
+          "kind": "map"
+        }
+      ],
+      "acquisition_scripts": [],
+      "workspace_paths": [],
+      "backup_archives": [],
+      "file_urls": [],
+      "additional_image_or_page_urls": [
+        "https://www.pci-china.com/Uploads/editor/image/2023-11-15/1700015316513886.png",
+        "https://upload.wikimedia.org/wikipedia/commons/e/e1/The_Peninsula_Hong_Kong_%28full_view%29.jpg",
+        "https://destinasian.com/_next/image?q=75&url=https%3A%2F%2Fstaging.destinasian.com%2Fwp-content%2Fuploads%2F2023%2F06%2FThe-Peninsula-Hong-Kong-1.jpg&w=3840",
+        "https://sojournplanet.com/storage/images/sights/images/6JA8149pwmltzd44YgLQNU8pf1vmXr4EM6Qcxgi2.webp"
+      ],
+      "tile_recipes": []
+    },
+    {
       "id": "duddell",
       "name_zh": "都爹利街石階及煤氣路燈",
       "name_en": "Duddell Street Steps and Gas Lamps",

@@ -171,10 +171,10 @@ window.buildStarFerrySetting=k=>{
   car(52.24,-32.73,.202);car(51.37,-26.59,.221);
   if(k.connected){
     // Convert east/south street positions to pier coordinates.
-    for(const [x,side,kind] of [[-46,1,0],[-22,1,1],[15,-1,0],[56,1,0],[72,-1,3],[113,-1,0],[150,1,0],[164,1,0],[210,-1,1]]){
+    for(const [x,side,kind] of [[-46,1,0],[-22,1,1],[15,-1,0],[56,1,0],[72,-1,3],[113,-1,0],[150,1,0],[164,1,0],[210,-1,1],[-38,2,0],[4,3,0],[61,2,1],[104,3,0],[128,2,0],[151,3,3],[172,2,0]]){
       const ang=spec.heading*pi/180,c=Math.cos(ang),s=Math.sin(ang);
-      const X=x+168.84,Z=-82-.077*(x+57)+side*3.23+13.14;
-      const args=[c*X+s*Z,-s*X+c*Z,ang-side*pi/2+.077];
+      const X=x+168.84,Z=-82-.077*(x+57)+(side>1?-13+(side-2.5)*5:side*3.23)+13.14;
+      const args=[c*X+s*Z,-s*X+c*Z,ang-(side>1?-1:side)*pi/2+.077];
       if(kind)bus(...args,kind);else car(...args);
     }
   }

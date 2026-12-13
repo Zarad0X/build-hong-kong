@@ -1,5 +1,5 @@
 window.buildHeritage1881Terraces=({
-  T,map,group,site,landscape,streets,fittings,lights,v,levels,position,lerp,tau,m,random,tex,mat,frame,box,cyl,sphere,beam,
+  T,map,hk,connected,group,site,landscape,streets,fittings,lights,v,levels,position,lerp,tau,m,random,tex,mat,frame,box,cyl,sphere,beam,
   face,flatPoly,wall,solid,rect,ellipse,outline,ring,trace,panel,rail,point,inst,columnGeo,cluster
 })=>{
   const lower=group("heritage_1881_grand_piazza",site);
@@ -44,7 +44,7 @@ window.buildHeritage1881Terraces=({
       [[-4.39,3.51],[-3.68,2.86],[-3.2,3.63],[-3.80,4.07],[-4.23,4.1]],
       [[4.2,1.33],[4.77,.87],[5.17,1.31],[4.58,2.07]]
     ];
-    g.save();g.beginPath();g.arc(w*.5,h*.5,w*.485,0,tau);g.clip();
+    g.save();g.beginPath();g.arc(w*.5,h*.5,w*.458,0,tau);g.clip();
     g.strokeStyle="#88918c45";g.lineWidth=.7;
     for(let x=33;x<w;x+=32){
       g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();
@@ -53,18 +53,30 @@ window.buildHeritage1881Terraces=({
     const at=(x,z)=>[(x/13+.5)*w,(z/13+.5)*h];
     for(const land of shapes){
       g.beginPath();land.forEach(([x,z],i)=>i?g.lineTo(...at(x,z)):g.moveTo(...at(x,z)));g.closePath();
-      g.fillStyle="#7d918b65";g.fill();g.strokeStyle="#718880ba";g.lineWidth=1.8;g.stroke();
+      g.fillStyle="#65928da1";g.fill();g.strokeStyle="#416962";g.lineWidth=1.8;g.stroke();
     }
-    g.fillStyle="#5668639f";g.font="17px Georgia";g.textAlign="center";
+    g.fillStyle="#364744";g.font="17px Georgia";g.textAlign="center";
     for(const [label,x,z] of [["KOWLOON",.1,-1.9],["HONG KONG ISLAND",.12,2.30],["Victoria Harbour",.3,.1],["尖沙咀",-1.05,-.87]]){
       g.fillText(label,...at(x,z));
     }
+    g.translate(387,341);g.fillStyle="#4c6d63";
+    for(let i=0;i<8;i++){
+      g.rotate(tau/8);g.beginPath();g.moveTo(-5,0);g.lineTo(0,i%2?31:18);g.lineTo(4,0);g.fill();
+    }
     g.restore();
   });
-  {
-    const pic=new T.Mesh(new T.PlaneGeometry(11.63,11.63),new T.MeshBasicMaterial({map:seaMap,transparent:true,depthWrite:false,
+  for(const [i,[x,z,r]] of chartCenters.entries()){
+    const pic=new T.Mesh(new T.PlaneGeometry(2*r,2*r),new T.MeshBasicMaterial({map:seaMap,transparent:true,depthWrite:false,
       polygonOffset:true,polygonOffsetFactor:-2,color:"#eee1c7"}));
-    pic.rotation.x=-Math.PI/2;pic.position.set(mapCenter[0],.083,mapCenter[1]);inlays.add(pic);
+    pic.rotation.x=-Math.PI/2;pic.position.set(x,.091,z);pic.rotation.z=[0,-1.05,1.03,Math.PI][i];inlays.add(pic);
+    if(!map){
+      for(let j=0;j<96;j++){
+        const a=tau*j/96;
+        box(inlays,m.brass,x+(r-.16)*Math.sin(a),.084,z+(r-.16)*Math.cos(a),.026,.014,j%4?.09:.21,a);
+      }
+      ring(inlays,m.brass,x,z,r+.65,r+.65,.034,.072,.087);
+      if(i===0)hk.masonry(mapStone,.64,.41,2);
+    }
   }
   for(const [a,b] of [[0,1],[0,2],[1,3],[2,3]]){
     const [x,z,r]=chartCenters[a],[u,w,rad]=chartCenters[b];
@@ -113,6 +125,17 @@ window.buildHeritage1881Terraces=({
   floorBand(front2,second);
   const shopSignsG={3:"1881",12:"HERITAGE"};
   const shopSigns1={2:"1881 HERITAGE",5:"HERITAGE HALL"};
+  const bouquet=hk.spray(1881,39),leaf=mat("#91b657",.95,{side:T.DoubleSide,vertexColors:true});
+  const flowers=["#ba4059","#f4d7aa","#d96577"].map(t=>mat(t,.83));
+  const foliage=random(18814);
+  function basket(p,q,r){
+    inst(p,cluster,m.leaves[3],q,v(r,.7*r,r));
+    inst(p,bouquet,leaf,q,v(1.61*r,1.33*r,1.66*r),foliage()*tau);
+    for(let j=0;j<9;j++){
+      const a=2.4*j,h=.41+foliage()*.45;
+      inst(p,cluster,flowers[j%3],q.clone().add(v(Math.cos(a)*r*h,r*(1.14-h),Math.sin(a)*r*h)),v(.047,.04,.044));
+    }
+  }
   function shopFront(x1,x2,outer,bottom,top,index){
     const [x,z]=arcPoint(x1,outer),[a,b]=arcPoint(x2,outer);
     const angle=Math.atan2(z-b,a-x),len=Math.hypot(a-x,b-z),height=top-bottom;
@@ -159,6 +182,28 @@ window.buildHeritage1881Terraces=({
         group.box(m.woodDark,edge*openingWidth*.362,darkGap+.60,.030,openingWidth*.17,1.20,.069);
         group.box(m.opal,edge*openingWidth*.361,darkGap+1.216,.075,openingWidth*.11,.026,.045);
       }
+      for(const s of [-1,1]){
+        const t=s*(u-.34);
+        group.box(m.white,t,backdrop,.17,.37,height-.32,.31);
+        group.box(m.stone,t,bottom+.23,.24,.53,.46,.49);
+        for(const [a,h,w] of [[.08,.09,.59],[.17,.067,.55],[.35,.148,.48],[.49,.055,.58]])group.box(m.bright,t,archSpring+a,.22,w,h,.48);
+        for(let j=0;j<4;j++)group.box(m.stone,t,archSpring-.27-j*.45,.334,.399,.046,.074);
+        group.box(m.brass,s*.128,bottom+1.26,.15,.041,.65,.082);
+        group.box(m.iron,s*openingWidth*.2,bottom+1.23,.06,.047,2.46,.15);
+        group.box(m.brass,s*openingWidth*.372,bottom+2.01,.087,openingWidth*.22,.063,.137);
+        group.box(m.opal,s*openingWidth*.37,bottom+1.92,.081,openingWidth*.18,.046,.1);
+        if(index%2===0){
+          const q=group.at(t,bottom+.37,.72);
+          cyl(podium,m.iron,q.x,q.y,q.z,.228,.61);cyl(podium,m.brass,q.x,q.y+.28,q.z,.244,.062);
+          basket(podium,q.clone().add(v(0,.442,0)),.335);
+        }
+      }
+      if(arched)for(let j=1;j<14;j++){
+        const a=j*Math.PI/14;
+        beam(podium,j===7?m.bright:m.stone,group.at(Math.cos(a)*openingWidth*.5,archSpring+.722*Math.sin(a),.156),
+          group.at(Math.cos(a)*(openingWidth*.5+.22),archSpring+.94*Math.sin(a),.156),j===7?.21:.07,.194);
+      }
+      group.box(m.brass,0,bottom+.133,.14,openingWidth,.074,.08);
       const name=(outer?shopSignsG:shopSigns1)[index];
       if(name)panel(group,0,top-.69,.091,openingWidth*.72,.25,[name],{serif:true,ink:"#d9c6a4",background:"#35413b"});
       const p=group.at(0,bottom+2.44,.46);
@@ -191,6 +236,7 @@ window.buildHeritage1881Terraces=({
       const [x,z]=line[i-1],[a,b]=line[i];
       beam(landscape,balconyGreen,v(x,y+.135,z-.54),v(a,y+.135,b-.54),.211,.48);
       if(!map)for(let k=0;k<6;k++){
+        if(k%2===0)basket(landscape,v(lerp(x,a,k/6),y+.89,lerp(z,b,k/6)-.146),.29);
         const t=(k+.5)/6,r=.044+rng()*.112;
         inst(landscape,cluster,m.leaves[(i+k)%m.leaves.length],v(lerp(x,a,t),y+.28,lerp(z,b,t)-.54),v(r*1.72,r,r*1.08),t*12.3);
       }
@@ -236,16 +282,36 @@ window.buildHeritage1881Terraces=({
     const w=Math.hypot(a-x,b-z);
     for(let j=0;j<7;j++)for(let k=0;k<3;k++){
       const h=(Y-second-.54)/7,l=lerp(-w*.5,w*.5,(k+.50)/3);
-      f.box(goldenStone,l,second+.28+(j+.5)*h,(rng()-.42)*.030,w/3-.023,h-.018,.236);
+      f.box(goldenStone,l,second+.28+(j+.5)*h,(rng()-.42)*.093,w/3-.034,h-.027,.261);
+    }
+    if(!map)for(let j=0;j<7;j++){
+      const y=second+.28+(j+.47)*(Y-second-.54)/7;
+      for(let k=0;k<13;k++)f.box(j<3?m.rubble:goldenStone,(k/13-.46)*w,y+.067*foliage(),.105,w/13,.327+foliage()*.169,.12+foliage()*.15);
     }
     f.box(m.stone,0,Y-.076,0,w+.08,.14,.32);
+  }
+  if(!map){
+    const wet=mat("#6d7d73",.17,{side:T.DoubleSide,transparent:true,opacity:.13,depthWrite:false});
+    for(let i=1;i<stoneFace.length;i++){
+      const [x,z]=stoneFace[i-1],[a,b]=stoneFace[i];
+      for(let j=0;j<34;j++){
+        const t=j/34,d=lerp(x,a,t),r=lerp(z,b,t)+.162;
+        const h=second+.132+foliage()*.08;
+        beam(hotel,wet,v(d,h,r+.17),v(d,Y-.24,r),.068+foliage()*.031,.014);
+        inst(hotel,cluster,m.white,v(d,h,r+.25),v(.086,.042,.112));
+      }
+    }
+    const f=frame(hotel,0,18.32);
+    f.box(m.granite,0,second+.49,0,1.72,.98,.84);
+    f.box(m.brass,0,second+.99,0,1.73,.052,.86);
+    panel(f,0,second+.57,.428,1.46,.43,["1881","H E R I T A G E"],{serif:true,ink:"#584434"});
   }
   const pondAway=stoneFace.map(([x,z])=>[x,z+.20]);
   const pond=stoneFace.map(([x,z])=>[x*.95,z+1.57]);
   solid(hotel,m.water,m.greenStone,[...pondAway,...pond.toReversed()],second+.024,second+.132);
   trace(hotel,m.stone,pond,second+.139,.24,.124);
   if(!map){
-    for(const [x,z] of pondAway)beam(hotel,glassBlue,v(x,second+.13,z),v(x,second+2.33,z-.066),.18,.043);
+
     for(const s of [-1,1]){
       const px=s*10.8;
       box(hotel,m.stone,px,second+1.98,15.08,1.36,4.03,.88,Math.PI*.035*s);
@@ -347,12 +413,13 @@ window.buildHeritage1881Terraces=({
         for(let b=0;b<3;b++){
           const tips=limb.clone().add(v((r()-.52)*radius*.55,r()*height*.20,(r()-.51)*radius*.58));
           beam(p,m.bark,limb,tips,height*.005,height*.006,columnGeo);
-          const nLeaf=15;
+          const nLeaf=11;
           for(let k=0;k<nLeaf;k++){
             const w=(.075+r()*.129)*radius,s=(k*2.39996)+twist;
             const a=r()*radius*.42;
             const q=tips.clone().add(v(a*Math.cos(s),(.09-r()*.20)*height,a*Math.sin(s)));
-            inst(p,cluster,m.leaves[(i+b+k)%m.leaves.length],q,v(w,w*(.37+r()*.49),w*(.75+r()*.34)),s);
+            inst(p,cluster,m.leaves[(i+b+k)%m.leaves.length],q,v(w*.77,w*(.26+r()*.32),w*.71),s);
+            inst(p,bouquet,leaf,q,v(w*1.34,w*1.17,w*1.39),s);
           }
         }
       }else{
@@ -440,6 +507,17 @@ window.buildHeritage1881Terraces=({
   ring(roundPlanter,m.bright,gx,gz,G+.34,G+.34,.43,tower-.16,tower+.05);
   ring(roundPlanter,m.stone,gx,gz,G+.21,G+.21,.39,tower-.65,tower-.34);
   rail(roundPlanter,ellipse(gx,gz,G-.12,G-.12,0,tau,map?18:36),tower+.045,"glass");
+  if(!map){
+    for(let i=0;i<56;i++){
+      const a=tau*i/56;
+      basket(roundPlanter,v(gx+5.95*Math.cos(a),tower+.51,gz+5.95*Math.sin(a)),.48);
+      const f=frame(roundPlanter,gx+G*Math.sin(a),gz+G*Math.cos(a),a);
+      f.box(m.white,0,tower-.29,.17,.297,.43,.41);
+      for(let j=0;j<4;j++)f.box(m.bright,0,tower-.69-j*.09,.08,.276-.035*j,.089,.32-j*.031);
+      f.box(m.granite,0,3.79,0,.019,7.51,.063);
+    }
+    for(const h of [.21,.42,2.45,5.21,7.27])ring(roundPlanter,m.stone,gx,gz,G+.088,G+.088,.156,h,h+.128);
+  }
   const helixStart=.26,helixEnd=4.62;
   const helixN=map?23:49,helixY=.13,helixRise=tower-.21;
   const railing=[[],[]];
@@ -595,7 +673,7 @@ window.buildHeritage1881Terraces=({
     for(const z of [73.4,82.02])point(lights,29.45,2.44,z,34,11.0);
   }
 
-  if(!map){
+  if(!connected){
     function roadway(points,w,y){
       for(let i=1;i<points.length;i++){
         const [x,z]=points[i-1],[a,b]=points[i],f=frame(streets,(x+a)*.5,(z+b)*.5,Math.atan2(z-b,a-x));

@@ -348,7 +348,25 @@ window.HK_LANDMARKS = [
     azimuth:2.19, focusZoom:17.88, pinBearing:11
   },
   {
-    id:"heritage", name:"1881 Heritage（前水警總部）", short:"1881 Heritage", english:"Former Marine Police Headquarters", district:"尖沙咀", year:1884,
+    id:"hkmoa", name:"香港藝術館", english:"Hong Kong Museum of Art", district:"尖沙咀", year:1991,
+    coordinates:[114.1719859,22.2935354], heading:-4.12, height:38, breadth:142, azimuth:.444, focusZoom:17.45, pinBearing:17, color:"#b7bcc7",
+    shape:"錯縫折面沿展廳外牆起伏。朝海的深窗框、懸挑的玻璃走廊與頂層展廳，連接藝術館與維港兩岸的景色。",
+    credit:"建築署 · 1991 年遷入現址 · 2019 年擴建重開",
+    sources:[["發展局 · 改建設計與現場照片","https://www.devb.gov.hk/en/home/my_blog/index_id_373.html"],
+      ["建築署 · 平面及立面","https://www.archdaily.com/944097/expansion-and-renovation-of-the-hong-kong-museum-of-art-architectural-services-department"],
+      ["建築輪廓","https://www.openstreetmap.org/way/37664699"]]
+  },
+  {
+    id:"peninsula", name:"香港半島酒店", english:"The Peninsula Hong Kong", district:"尖沙咀", year:1928,
+    coordinates:[114.171777,22.295195], heading:-4.58, height:115, breadth:84, azimuth:-.397, focusZoom:17.39, pinBearing:-15, color:"#d8c6a6",
+    shape:"兩翼圍合噴泉車庭，藍白條紋簷篷沿露台轉折。後方塔樓用深色玻璃分隔，頂部設有雙直升機坪。",
+    credit:"嘉道理家族 · 1928 年開業 · 1994 年擴建",
+    sources:[["半島酒店資料","https://www.peninsula.com/-/media/news-room/2025/phk/hotel-factsheet_en.pdf"],
+      ["酒店外觀與車庭","https://www.peninsula.com/-/media/01-hong-kong-property/meetings-and-events-factsheet-14012024.pdf#page=2"],
+      ["酒店主樓輪廓","https://www.openstreetmap.org/way/120833435"],["塔樓輪廓","https://www.openstreetmap.org/way/152073879"]]
+  },
+  {
+    id:"heritage", thumbnailVersion:2, name:"1881 Heritage（前水警總部）", short:"1881 Heritage", english:"Former Marine Police Headquarters", district:"尖沙咀", year:1884,
     coordinates:[114.16998349,22.29545424], heading:-5.40, height:25, breadth:99, color:"#e4c3a1",
     shape:"白色拱廊的前水警總部位於高台。兩層弧形露台由梳士巴利道的海圖廣場往上連接主樓。西側為圓形報時塔，東南側保留紅磚舊九龍消防局及宿舍。",
     credit:"前水警總部 1884 · 2009 年由 A+T Design 參與活化 · 廣東道 2A 號",

@@ -116,3 +116,21 @@ node "$T/links.cjs" "$HOST" qa
 REPLAY=1 node "$T/atlas.cjs" "$OLD" old tst ferry cultural space
 node "$T/compare.cjs" .
 ```
+
+### 梳士巴利道與藝術館
+
+2026-12-13 以 1cf58e3 作 OLD。T 為此工具資料夾的絕對路徑，HOST 是打包網站，兩個 URL 均以斜線結尾。從空的輸出目錄執行。SOUTH 使用相同的相機重放新舊街區，保留藝術館原先的背景外牆和半島原址。對照中只有地圖及街區有這兩個原址。
+
+```sh
+export SOUTH=1 TST=1
+SPECS=1 node "$T/shoot.cjs" new "$HOST" peninsula heritage hkmoa tst
+REPLAY=1 node "$T/shoot.cjs" old "$OLD" heritage,piazza,fire,colonnade,shops,banyan,chart,cascade,night tst,art,entry,harbour,plan,salisbury,heritage,hotel,night
+CHECK=1 node "$T/atlas.cjs" "$HOST" final tst peninsula hkmoa heritage
+MOBILE=1 CHECK=1 node "$T/atlas.cjs" "$HOST" phone tst peninsula hkmoa heritage
+node "$T/links.cjs" "$HOST" qa
+REPLAY=1 node "$T/atlas.cjs" "$OLD" old tst heritage peninsula hkmoa
+node "$T/compare.cjs" .
+node "$T/south-reel.cjs" "$HOST" | ffmpeg -loglevel error -f image2pipe -vcodec mjpeg -r 24 -i - -vcodec libx264 -pix_fmt yuv420p -crf 17 -movflags +faststart south-preview.mp4
+```
+
+在目錄點選和 URL 定位會走不同的程式路徑。兩者都要測，特別是新增地標。舊版首次測試把藝術館和酒店漏填的 focusZoom 傳到 flyTo，出現 failed to invert matrix。補上參數並在 links 加入全目錄有限值檢查。新街區保留雙外觀快取，測七處點選及跨區再入。

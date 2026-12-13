@@ -2,14 +2,14 @@
 // Coordinates reduced from © OpenStreetMap contributors, the LCSD plan and
 // LandsD imagery. The apron is datum 0. Water in the pier frame is 2.48 m lower.
 window.tstSite={
-  id:"tst",name:"尖沙咀海濱",credit:"天星碼頭　·　鐘樓　·　香港文化中心　·　香港太空館",
-  coordinates:[114.170219,22.293742],height:51,breadth:501,azimuth:-.27,
-  members:["ferry","clock","cultural","space"],
+  id:"tst",name:"尖沙咀海濱",credit:"天星碼頭　·　鐘樓　·　文化中心　·　太空館　·　藝術館　·　半島酒店　·　1881",
+  coordinates:[114.170219,22.293742],height:115,breadth:501,azimuth:-.27,
+  members:["ferry","clock","cultural","space","peninsula","heritage","hkmoa"],
   sources:[["場地平面","https://www.hkculturalcentre.gov.hk/en/hkcc/common/images/Maps/HKCC%20Site%20Map_202212.pdf"],
     ["藝術館外牆","https://www.devb.gov.hk/en/home/my_blog/index_id_373.html"],
     ["© OpenStreetMap 貢獻者","https://www.openstreetmap.org/copyright"]],
   views:[["harbour","海濱全景"],["pier","天星碼頭"],["terminus","巴士總站"],["bus","候車月台"],["pools","鐘樓水池"],["deck","觀景台"],
-    ["quay","九龍公眾碼頭"],["walk","海濱長廊"],["gallery","有蓋通道"],["museum","太空館"],["plan","俯瞰街區"],["night","維港夜色"]]
+    ["quay","九龍公眾碼頭"],["walk","海濱長廊"],["gallery","有蓋通道"],["museum","太空館"],["art","藝術館海旁"],["entry","藝術館入口"],["salisbury","梳士巴利道"],["hotel","半島車庭"],["heritage","1881 古蹟群"],["plan","俯瞰街區"],["night","維港夜色"]]
 };
 
 window.buildTstGround=function(atlas){
@@ -65,7 +65,7 @@ window.buildTstGround=function(atlas){
     const obj=new T.Mesh(geo,[m,side]);root.add(obj);return obj;
   }
   const deckEdge=[[-79.6,29.7],[-77.9,35.3],[-73.8,43.6],[-69.4,51.1],[-64.1,57.2],[-57.8,63.7],[-49.7,69.5],[-41,73.6],[-35.2,75.6],[-29.4,76.8],[-20.5,78],[25.1,74.9],[60.5,72]];
-  const land=[[-196,-47],[-192,-73],[-79,-82],[-54,-89],[78,-100],[217,-110],[233,-95],[248,-73],[247,-24],[265,5],[264.5,55.2],[190.5,61.2],[190.4,62.5],[163.8,64.5],[163.3,63.5],[81.6,70.2],[72,80.9],[61.4,81.54],
+  const land=[[-196,-47],[-192,-119],[-100,-141],[-96,-233],[16,-248],[57,-199],[107,-204],[224,-221],[227,-115],[233,-95],[248,-73],[247,-24],[265,5],[264.5,55.2],[190.5,61.2],[190.4,62.5],[163.8,64.5],[163.3,63.5],[81.6,70.2],[72,80.9],[61.4,81.54],
     ...deckEdge.slice().reverse(),[-82,30.4],[-89.6,27.9],[-100.1,25.2],[-108,21.8],[-118,32],[-130,35.7],[-145,13],[-169,-15],[-185,-31]];
   slab(paving,land,-2.76,-.049,wall);
   // The elevated promenade forms the canopy of the lower public landing.
@@ -151,11 +151,11 @@ window.buildTstGround=function(atlas){
   const avenue=[[-174,-52],[-147,-20],[-120,10],[-96,10],[-84,15],[-72,25],[-43,51],[-24,66],[-8,69],[25,69.9],[60,67.1],[73,64],[80,60]];
   path(granite,avenue,-.014,4.75,.078);
   for(const s of [-1,1])path(band,avenue.map(([x,z])=>[x,z+s*1.88]),.031,.108,.019);
-  const north=[[-191,-66],[-82,-75],[-57,-82],[217,-103],[231,-96],[244,-77]];
+  const north=[[-190,-56],[-163,-64],[-82,-75],[-57,-82],[217,-103],[231,-96],[244,-77]];
   path(road,north,-.005,13.1,.115);
   for(const dz of [5.72,5.94,-5.72,-5.94])path(ochre,north.map(([x,z])=>[x,z+dz]),.061,.097,.025);
   for(let x=-166;x<208;x+=6.48){
-    const z=x<-82?-66-.083*(x+191):-82-.077*(x+57);
+    const z=x<-163?-56-.296*(x+190):x<-82?-64-.136*(x+163):-82-.077*(x+57);
     box(paint,x,.061,z,3.22,.025,.132,.077);
     if(x>179&&x<=185.48)for(let i=0;i<7;i++)box(ochre,192+i*.93,.071,-101,.48,.033,11.52,.077);
   }
@@ -196,7 +196,7 @@ window.buildTstGround=function(atlas){
   garden([[-82,-5],[-73,-12],[-59,-8],[-65,0],[-76,6]],[[-72,-5,7],[-77,-1,6]]);
   garden([[104,-76],[130,-85],[143,-83],[128,-72],[117,-61]],[ [117,-73,8],[123,-74,6],[130,-79,7]]);
   for(const [x,z] of [[-59,-65],[-50,-65],[-42,-67],[-32,-68],[-20,-68],[-13,-70],[46,-80],[55,-80],[69,-83],[84,-84],[97,-85],[213,-83],[219,-74],[224,-63],[224,-51],[224,-37],[93,28],[93,42],[102,53],[81,43],[77,31]])garden(ring(x,z,2.78,2.41),[[x,z,6+rand()*3]]);
-  for(const [x,z] of [[100,14],[110,44],[89,49],[81,13],[114,-56],[229,-29],[233,-22],[251,4],[255,15],[250,38],[230,51]]){
+  for(const [x,z] of [[100,14],[110,44],[89,49],[81,13],[114,-56],[229,-29],[233,-22],[251,4],[255,15],[252,38],[230,51]]){
     garden(ring(x,z,2.18,2.13),[[x,z,4.2+rand()*2.2]]);
   }
   const seat=(x,y,z,a=0)=>{
@@ -341,44 +341,126 @@ window.buildTstGround=function(atlas){
   arcade(121,-13.2,205.6,-19.93,19,4.29);
   arcade(139,-14.46,140,10,5,4.11);
   arcade(107,2,107.8,28,6,4.1);
-  // Hong Kong Museum of Art as context only. The folds are real alternating
-  // facets with a varying setback, avoiding a flat grey slab at the harbour.
-  const quay=[[123,54],[162,51],[212,46],[217,43],[247,25],[254,20],[218,-8],[191,6],[150,9],[117,12],[113,31]];
-  slab(kerb,quay,-.06,5.08,glass);
-  const shell=[[123,54],[166,50.4],[162,12],[129,15],[114,30]];
-  const eastHall=[[191,48],[212,46],[217,43],[247,25],[254,20],[218,-8],[191,6]];
-  const silver=stone("#b8babc",.72);
-  function folded(poly,h){
-    slab(white,poly,5.06,h,silver);
-    const pts=[];
-    for(let i=0;i<poly.length;i++){
-      const [x,z]=poly[i],[a,b]=poly[(i+1)%poly.length],len=Math.hypot(a-x,b-z);
-      const cols=Math.ceil(len/1.79),rows=Math.ceil((h-5.1)/1.11);
-      const at=(j,k,d)=>[x+(a-x)*j/cols+(z-b)*d/len,5.1+(h-5.1)*k/rows,z+(b-z)*j/cols+(a-x)*d/len];
-      for(let j=0;j<cols;j++)for(let k=0;k<rows;k++){
-        const rise=.143+.116*Math.sin((j+k)*.47);
-        const q=at(j,k,.036),w=at(j+1,k,.036),s=at(j+1,k+1,.036),t=at(j,k+1,.036),e=at(j+.42,k+.43,rise+.055);
-        pts.push(...q,...w,...e,...w,...s,...e,...s,...t,...e,...t,...q,...e);
-      }
-      const angle=-Math.atan2(b-z,a-x);
-      for(let j=0;j<cols;j++){
-        const q=at(j,0,.072);
-        box(zinc,q[0],2.53,q[2],.088,5.08,.12,angle);
+  // Salisbury Road, Canton Road, Kowloon Park Drive and Nathan Road.
+  const spine=x=>-82-.077*(x+57);
+  const streets=[
+    [[-70,-93.84],[223,spine(223)-13]],
+    [[-69,-90],[-77,-143],[-88,-211],[-91,-232]],
+    [[43.87,-99],[38.17,-127],[30.67,-195],[24,-245]],
+    [[216.53,-111],[211.39,-196.56],[209,-225]],
+    [[-172,-120],[-80,-140]]
+  ];
+  for(const [i,ps] of streets.entries()){
+    const width=[12.1,11.5,14.6,16.67,6.8][i];
+    path(road,ps,-.015,width,.121);
+    for(let j=1;j<ps.length;j++){
+      const [x,z]=ps[j-1],[u,d]=ps[j],a=Math.atan2(z-d,u-x),len=Math.hypot(u-x,d-z);
+      const at=(t,h,q)=>v(x+t*Math.cos(a)+q*Math.sin(a),h,z-t*Math.sin(a)+q*Math.cos(a));
+      for(const side of [-1,1]){
+        for(const off of [.21,.43])line(ochre,at(0,.062,side*(width/2-off)),at(len,.062,side*(width/2-off)),.067,.082);
+        for(let t=4;t<len-4;t+=6.4)line(paint,at(t,.062,side*width*.163),at(t+2.84,.062,side*width*.163),.056,.098);
+        if(i>0&&i<4){
+          const pos=t=>at(t,.058,side*(width/2+.34));
+          line(kerb,pos(1),pos(len-1),.27,.19);
+          for(let t=14;t<len-5;t+=13){
+            const q=at(t,0,side*(width/2+1.87));
+            if(i===1&&side>0||i===3&&side>0||i===2&&side<0)garden(ring(q.x,q.z,1.19,1.53),[[q.x,q.z,5.7+rand()*3.3]]);
+            else beacon(q.x,0,q.z,a);
+          }
+        }
       }
     }
-    const geo=new T.BufferGeometry();
-    geo.setAttribute("position",new T.Float32BufferAttribute(pts,3));geo.computeVertexNormals();
-    root.add(new T.Mesh(geo,white));
   }
-  folded(shell,25.1);folded(eastHall,26.3);
-  block([[158,10],[191,7],[195,46],[162,49]],glass,21.54,5.03);
-  box(glass,178,14.43,44.03,28.84,18.76,14.81,.086);
-  for(let j=0;j<21;j++)box(zinc,164.56+j*1.382,14.51,52.69-j*.119,.092,18.74,.181,.086);
-  for(let j=0;j<6;j++)box(iron,178.44,5.23+j*3.69,51.59,28.87,.16,.18,.086);
-  box(white,178.37,23.92,44.13,29.92,.36,16.64,.086);
-  block([[132,47],[159,45],[156,19],[133,23]],glass,30.04,25.02);
-  block([[198,40],[222,34],[241,20],[217,2],[196,11]],glass,30.55,26.26);
-  for(const [x,z,h] of [[145,32,30.05],[215,21,30.55],[80,-41,13.61],[82,3,10.41]]){
+  for(const [lo,hi] of [[-55,29],[57,200]]){
+    path(kerb,[[lo,spine(lo)-6.64],[hi,spine(hi)-6.64]],.14,.74,.28);
+    for(let t=lo+3;t<hi;t+=2.8)box(iron,t,.69,spine(t)-6.64,.07,1.08,.08);
+    for(const h of [.61,1.21])path(zinc,[[lo,spine(lo)-6.64],[hi,spine(hi)-6.64]],h,.055,.067);
+  }
+  const stop=stone("#b53227"),go=stone("#36aa70");
+  for(const x of [-56,29,55,191]){
+    const z=spine(x)-6.55;
+    for(let k=-3;k<=3;k++)box(ochre,x+k*1.09,.093,z-.077*k,.56,.036,24.18,.077);
+    for(const side of [1,-1]){
+      const u=x+side*5,d=z+side*13.37;
+      box(paint,u,.09,z+side*6.45,.31,.033,11.7,.077);
+      line(zinc,v(u,0,d),v(u,3.89,d),.076);
+      box(black,u,3.23,d,.46,1.21,.34);
+      for(let j=-1;j<=1;j++)line(j===side?j>0?stop:go:iron,v(u,3.23+j*.34,d-.201),v(u,3.23+j*.34,d+.201),.129);
+      box(ochre,u,1.13,d,.185,.28,.24);
+      for(let k=0;k<5;k++)walker(x+rand()*4-2,0,d+side*(.43+1.67*rand()),side>0?pi:0,k%2);
+    }
+  }
+  for(const x of [-50,-35,-14,14,63,76,94,119,138,180,199]){
+    const z=spine(x)-14.68;
+    beacon(x,0,z,.075);seat(x+1.62,0,z-.21,.074);
+    if(x<118||x>180)garden(ring(x-2.53,z,1.46,1.19),[[x-2.53,z,5.3+rand()*1.6]]);
+    for(let i=0;i<4;i++)walker(x+rand()*7,0,z-rand()*2.41,pi/2,0);
+  }
+  for(let x of [145,150,155,161,194,201,207]){
+    const z=55-(x-145)*.084;
+    garden(ring(x,z,2.25,1.31),[[x,z,5.26+rand()*2.21]]);
+    if(x%2)seat(x,0,z+1.69,.076);
+  }
+  for(let i=0;i<45;i++){
+    const x=135+rand()*98,z=58-(x-145)*.076+rand()*1.8;
+    walker(x,0,z,pi*(i%2+.5),0);
+  }
+  for(let x of [123,125,128,142,165,171,177,191,193,195,206,211,220,227,242]){
+    walker(x,0,-8.5+rand()*5,pi*.74,1);
+  }
+  for(const [x,z,w,d,n] of [[-179,-91,4,26,4],[51,-157,4,32,5],[111,-158,3.5,31,6]]){
+    garden(ring(x,z,w,d),Array.from({length:n},(_,j)=>[x+Math.sin(j),z+d*((j+.5)*2/n-1),6+rand()*2.61]));
+  }
+  for(let x of [42,211]){
+    const z=spine(x)-6.64;
+    for(let i=-4;i<=4;i++){
+      const u=x+i*1.15;
+      box(ochre,u,.1,z,10,.03,.095,.87);
+      box(ochre,u,.1,z,10,.03,.095,-.72);
+    }
+  }
+  // Neighbouring buildings use measured footprints and simplified elevations.
+  const blue=stone("#49616c",.36),sill=stone("#b8ada4"),ivory=stone("#dcd8c8");
+  hk.glass("street",blue,.39,56,2.12);
+  function frontage(x,z,yaw,w,d,h,steps,kind){
+    const c=Math.cos(yaw),s=Math.sin(yaw);
+    const unit=(m,u,y,t,W,H,D)=>box(m,x+c*u+s*t,y,z-s*u+c*t,W,H,D,yaw);
+    unit(kind?ivory:sill,0,h/2,0,w,h,d);
+    for(let i=0;i<4;i++){
+      const width=i%2?d:w,r=(i%2?w:d)/2,a=yaw+i*pi/2;
+      const on=(m,u,y,offset,W,H,D)=>box(m,x+Math.cos(a)*u+Math.sin(a)*(r+offset),y,z-Math.sin(a)*u+Math.cos(a)*(r+offset),W,H,D,a);
+      for(let j=0;j<steps;j++){
+        const dh=h/steps,mid=(j+.54)*dh;
+        on(j<3?glass:blue,0,mid,.046,width-.41,dh*(j<3?.78:.59),.114);
+        on(j<3?band:kerb,0,mid-dh*.323,.14,width+.37,.18,.36);
+        if(j>2&&kind)on(ivory,0,mid+dh*.31,.19,width+.54,.21,.52);
+      }
+      const n=Math.floor(width/(kind?2.76:2.14));
+      for(let j=0;j<=n;j++){
+        const t=(j/n-.5)*(width-.39);
+        on(kind?kerb:zinc,t,h/2,.14,j%4?.091:.29,h,.22);
+        if(j<n)on(black,t+width/n*.52,4.63,.12,.046,8.9,.17);
+      }
+      on(kerb,0,h+.43,0,width+.3,.97,.42);
+      on(iron,0,4.13,.29,width+.3,.29,.99);
+    }
+    for(let j=0;j<Math.floor(w/5);j++){
+      const t=(j+.5)*5-w/2;
+      unit(zinc,t,h+.77,0,3.72,1.52,4.37);
+      unit(black,t,h+1.57,0,3.45,.11,4.12);
+      for(let k=-4;k<=4;k++)unit(sill,t,h+1.69,k*.42,3.61,.087,.107);
+    }
+  }
+  frontage(83.1,-125.68,.077,39.45,16,53.56,16,1);
+  frontage(79.1,-178.87,.077,39.45,16,53.56,16,1);
+  frontage(93.31,-153.81,.077,15.64,37.76,53.56,16,1);
+  frontage(73.38,-152.41,.077,24.22,37.45,13.39,4,1);
+  frontage(-124,-103.17,.222,88.71,43.97,53.81,18,0);
+  for(const [x,z,a,label,width,y] of [[83.79,-117.16,.077,"THE SALISBURY    YMCA",20,8.96],[-119,-81.1,.222,"星  光  行     STAR  HOUSE",28,8.82]]){
+    box(iron,x,y,z,width+2,2.09,.43,a);
+    hk.lettering(root,label,width,1.63,x+.27*Math.sin(a),y,z+.27*Math.cos(a),a,"#f8e2b5","Georgia");
+  }
+  for(const [x,z,h] of [[80,-41,13.61],[82,3,10.41]]){
     for(let i=0;i<4;i++){
       box(iron,x+i*2.67-4,h+.61,z,2.42,1.21,4.36,.083);
       box(kerb,x+i*2.67-4,h+1.29,z,2.48,.15,4.46,.083);
@@ -386,7 +468,6 @@ window.buildTstGround=function(atlas){
       for(let j=0;j<6;j++)box(zinc,x+i*2.67-4,h+1.46,z,1.76,.038,.029,j*pi/6);
     }
   }
-  hk.lettering(root,"香港藝術館    HONG KONG MUSEUM OF ART",22.67,1.38,144,7.72,52.85,.084,"#2c3940","Arial");
   for(const {g,m,poses} of batches.values()){
     const mesh=new T.InstancedMesh(g,m,poses.length);
     poses.forEach((tr,i)=>mesh.setMatrixAt(i,tr));mesh.computeBoundingBox();root.add(mesh);
@@ -439,9 +520,9 @@ window.buildTstDistrict=function(){
   }
   root.userData.tick=parts.clock.userData.tick;
   root.userData.detailViews={
-    harbour:{target:[2,8,-3],theta:-.255,phi:1.02,span:268,frameWidth:555,mobile:{theta:-.95,phi:.88,span:546,frameWidth:425}},
+    harbour:{target:[6,24,-48],theta:-.22,phi:1.127,span:351,frameWidth:593,mobile:{theta:-1.05,phi:1.04,span:617,frameWidth:442}},
     pier:{target:[-147,7,5],theta:-.92,phi:1.28,distance:181,fieldOfView:38,mobile:{distance:212,fieldOfView:46}},
-    terminus:{target:[-136,3,-29],theta:2.68,phi:1.12,distance:75,fieldOfView:45},
+    terminus:{target:[-136,3,-29],theta:2.33,phi:.855,distance:64,fieldOfView:56},
     bus:{target:[-126.88,2.19,-33.39],theta:2.483,phi:1.576,distance:32,fieldOfView:49},
     pools:{target:[-67,15,18],theta:.874,phi:1.666,distance:79,fieldOfView:49},
     deck:{target:[-69,15.5,17],theta:.87,phi:1.669,distance:101.5,fieldOfView:54},
@@ -449,8 +530,13 @@ window.buildTstDistrict=function(){
     walk:{target:[61,7,66],theta:1.666,phi:1.633,distance:78,fieldOfView:46},
     gallery:{target:[174,2,-17.36],theta:-1.491,phi:1.574,distance:47,fieldOfView:61},
     museum:{target:[165,9,-54],theta:2.44,phi:1.204,distance:122,fieldOfView:40,mobile:{distance:169,fieldOfView:53}},
-    plan:{target:[4,3,-3],theta:0,phi:.014,span:303,frameWidth:549,mobile:{theta:1.57,span:553,frameWidth:285}},
-    night:{target:[-70,9,9],theta:-.49,phi:1.309,span:179,frameWidth:348,exposure:1.11,lightScale:[.34,.22,.25]}
+    art:{target:[181,16,24],theta:.286,phi:1.319,distance:168,fieldOfView:36,mobile:{distance:203,fieldOfView:56}},
+    entry:{target:[177,8,1],theta:2.68,phi:1.764,distance:17,fieldOfView:56},
+    salisbury:{target:[113,12,-106],theta:-1.335,phi:1.417,distance:82,fieldOfView:47},
+    hotel:{target:[162,13,-145],theta:.046,phi:1.86,distance:36,fieldOfView:56},
+    heritage:{target:[-20,9,-158],theta:.45,phi:1.12,distance:94,fieldOfView:58},
+    plan:{target:[4,3,-72],theta:0,phi:.014,span:394,frameWidth:557,mobile:{theta:1.57,span:566,frameWidth:370}},
+    night:{target:[7,24,-48],theta:-.28,phi:1.246,span:303,frameWidth:586,exposure:1.11,lightScale:[.34,.22,.25]}
   };
   root.userData.setPreviewView=view=>{
     const night=view==="night";

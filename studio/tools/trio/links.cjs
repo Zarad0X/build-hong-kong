@@ -26,31 +26,38 @@ const [host, prefix] = process.argv.slice(2);
           .waitFor({ timeout: 5000 });
         assert(await p.locator("#model-message").isHidden());
       };
-      for (const [id, v] of process.env.TST
+      for (const [id, v] of process.env.SOUTH
         ? [
-            ["ferry", "arrival"],
-            ["space", "lobby"],
-            ["cultural", "landing"],
-            ["tst", "deck"],
+            ["peninsula", "fountain"],
+            ["heritage", "shops"],
+            ["hkmoa", "entrance"],
+            ["tst", "art"],
           ]
-        : process.env.RIDGE
+        : process.env.TST
           ? [
-              ["peak", "ride"],
-              ["icc", "show"],
-              ["mandarin", "taxi"],
+              ["ferry", "arrival"],
+              ["space", "lobby"],
+              ["cultural", "landing"],
+              ["tst", "deck"],
             ]
-          : process.env.HARBOUR
+          : process.env.RIDGE
             ? [
-                ["hsbc", "stephen"],
-                ["hkcec", "flower"],
-                ["clock", "dial"],
+                ["peak", "ride"],
+                ["icc", "show"],
+                ["mandarin", "taxi"],
               ]
-            : [
-                ["ifc", "canopy"],
-                ["k11", "arches"],
-                ["k11", "marquee"],
-                ["mplus", "tiles"],
-              ]) {
+            : process.env.HARBOUR
+              ? [
+                  ["hsbc", "stephen"],
+                  ["hkcec", "flower"],
+                  ["clock", "dial"],
+                ]
+              : [
+                  ["ifc", "canopy"],
+                  ["k11", "arches"],
+                  ["k11", "marquee"],
+                  ["mplus", "tiles"],
+                ]) {
         await p.goto(host + "?building=" + id + "&view=" + v, { waitUntil: "domcontentloaded" });
         await wait(v);
         console.log(mobile, id, v);
@@ -61,37 +68,52 @@ const [host, prefix] = process.argv.slice(2);
         {},
         { timeout: 45000 },
       );
-      for (const [id, v] of process.env.TST
+      await p.evaluate(() => {
+        for (const place of HK_LANDMARKS) {
+          if (
+            ![place.focusZoom, place.pinBearing, place.azimuth, ...place.coordinates].every(Number.isFinite)
+          )
+            throw Error("Incomplete camera for " + place.id);
+        }
+      });
+      for (const [id, v] of process.env.SOUTH
         ? [
-            ["clock", "night"],
-            ["ferry", "grille"],
-            ["space", "ceramic"],
-            ["cultural", "valley"],
-            ["ferry", "gate"],
+            ["hkmoa", "folds"],
+            ["heritage", "banyan"],
+            ["peninsula", "lions"],
+            ["heritage", "cascade"],
           ]
-        : process.env.RIDGE
+        : process.env.TST
           ? [
-              ["peak", "station"],
-              ["icc", "seam"],
-              ["boc", "street"],
-              ["mandarin", "night"],
-              ["peak", "portal"],
+              ["clock", "night"],
+              ["ferry", "grille"],
+              ["space", "ceramic"],
+              ["cultural", "valley"],
+              ["ferry", "gate"],
             ]
-          : process.env.HARBOUR
+          : process.env.RIDGE
             ? [
-                ["hsbc", "night"],
-                ["hkcec", "eaves"],
+                ["peak", "station"],
+                ["icc", "seam"],
                 ["boc", "street"],
-                ["clock", "night"],
-                ["hsbc", "stairs"],
+                ["mandarin", "night"],
+                ["peak", "portal"],
               ]
-            : [
-                ["ifc", "night"],
-                ["k11", "tickets"],
-                ["boc", "street"],
-                ["mplus", "pergola"],
-                ["k11", "greenhouse"],
-              ]) {
+            : process.env.HARBOUR
+              ? [
+                  ["hsbc", "night"],
+                  ["hkcec", "eaves"],
+                  ["boc", "street"],
+                  ["clock", "night"],
+                  ["hsbc", "stairs"],
+                ]
+              : [
+                  ["ifc", "night"],
+                  ["k11", "tickets"],
+                  ["boc", "street"],
+                  ["mplus", "pergola"],
+                  ["k11", "greenhouse"],
+                ]) {
         await p.locator("#close-model").click();
         await p.locator('[data-landmark="' + id + '"]').click();
         await p.locator("#inspect").click({ timeout: 5000 });

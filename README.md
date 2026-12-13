@@ -109,6 +109,6 @@ MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供。授權文件見 `dis
 
 ### 尖沙咀海濱
 
-[街區模型](https://zarad0x.github.io/build-hong-kong/?building=tst)與[地圖定位](https://zarad0x.github.io/build-hong-kong/?map=tst)共用天星碼頭、鐘樓、香港文化中心、香港太空館和沿岸街道。用地圖左上角的「尖沙咀海濱」進入，或在四棟的檢視器中切換。街區沿用原有地標，總數仍為 36。香港藝術館及行政樓作背景。車輛、行人和燈光為示意。
+[街區模型](https://zarad0x.github.io/build-hong-kong/?building=tst)與[地圖定位](https://zarad0x.github.io/build-hong-kong/?map=tst)共用天星碼頭、鐘樓、香港文化中心、香港太空館、[香港藝術館](studio/landmarks/hkmoa.md)、[半島酒店](studio/landmarks/peninsula.md)、[1881 Heritage](studio/landmarks/heritage.md) 和沿岸街道。用地圖左上角的「尖沙咀海濱」進入，或在七處地標的檢視器中切換。全圖共 38 處。街區另有星光行、港青及行政樓的簡化背景。車輛、行人和燈光為示意。
 
 [街區模型生成器](dist/tsim-sha-tsui.js)使用文化中心經緯度作原點，+X 向東、+Z 向南，局部單位為米。平面參看 [LCSD 場地圖](https://www.hkculturalcentre.gov.hk/en/hkcc/common/images/Maps/HKCC%20Site%20Map_202212.pdf)與 [OpenStreetMap 貢獻者](https://www.openstreetmap.org/copyright)，藝術館外牆參看[發展局介紹](https://www.devb.gov.hk/en/home/my_blog/index_id_373.html)。碼頭以通道標高接廣場，海面在 −2.48 m，下層平台 −1.22 m，上層觀景台 3.96 m。這些是配準用的估值。操作及回歸測試見[驗收說明](studio/tools/trio/README.md)。

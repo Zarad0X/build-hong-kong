@@ -480,7 +480,13 @@ window.buildHeritage1881Buildings=({
             facade.box(m.darkGlass,u,base+1.31,.174,clear,2.48,.039);
             facade.box(m.woodDark,u,base+2.56,.195,clear+.165,.144,.097);
             for(const off of [-1,0,1])facade.box(m.wood,u+off*(clear-.034)/2,base+1.31,.204,.076,2.52,.073);
-            if(!map)facade.box(m.opal,u,base+2.01,.125,.44,.033,.109);
+            if(!map){
+              for(let j=-3;j<=3;j++)facade.box(m.wood,u+j*clear*.123,base+1.35,.237,.034,2.32,.063);
+              for(let h of [.24,.77,2.05,2.45])facade.box(m.woodDark,u,base+h,.248,clear,.069,.079);
+              for(let x of [-.13,.13])facade.box(m.brass,u+x,base+1.24,.314,.039,.447,.077);
+              facade.box(m.opal,u,base+2.71,.279,.39,.113,.185);
+              for(let t of [-1,1])facade.box(m.bright,u+t*(clear/2+.061),base+2.55,.23,.216,.24,.18);
+            }
           }else{
             joinery(facade,u,sill,.182,clear,h,false);
             facade.box(m.white,u,sill-.045,.172,clear+.205,.13,.24);

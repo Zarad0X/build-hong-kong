@@ -148,6 +148,9 @@ const mobile = !!process.env.MOBILE,
           ),
         );
         for (const [name, pt] of Object.entries({
+          peninsula: [0, 61, -17],
+          hkmoa: [3, 20, 19],
+          heritage: [-1, 19, 1],
           ferry: [47, 6, 33],
           clock: [0, 23, 0],
           cultural: [-10, 19, -10],
@@ -233,6 +236,9 @@ const mobile = !!process.env.MOBILE,
           peak: [0, 17, 0],
           icc: [0, 34, 0],
           mandarin: [0, 27, 0],
+          peninsula: [0, 61, -17],
+          hkmoa: [3, 20, 19],
+          heritage: [-1, 19, 1],
           ferry: [47.76, 7, 43],
           cultural: [10, 20, -20],
           space: [18, 11, 1],
@@ -315,13 +321,15 @@ const mobile = !!process.env.MOBILE,
       assert.equal(await p.evaluate((id) => qa.builds[id], id), 1);
     }
     if (check) {
-      for (const id of process.env.TST
-        ? ["ferry", "space", "cultural", "clock", "boc", "ifc", "ferry"]
-        : process.env.RIDGE
-          ? ["peak", "icc", "mandarin", "ifc", "clock", "peak"]
-          : process.env.HARBOUR
-            ? ["hsbc", "ifc", "hkcec", "k11", "boc", "clock", "hsbc"]
-            : ["mplus", "ifc", "k11", "boc", "mplus"]) {
+      for (const id of process.env.SOUTH
+        ? ["peninsula", "heritage", "hkmoa", "clock", "boc", "ifc", "peninsula"]
+        : process.env.TST
+          ? ["ferry", "space", "cultural", "clock", "boc", "ifc", "ferry"]
+          : process.env.RIDGE
+            ? ["peak", "icc", "mandarin", "ifc", "clock", "peak"]
+            : process.env.HARBOUR
+              ? ["hsbc", "ifc", "hkcec", "k11", "boc", "clock", "hsbc"]
+              : ["mplus", "ifc", "k11", "boc", "mplus"]) {
         await p.evaluate(
           (id) =>
             qa.map.jumpTo({

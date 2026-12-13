@@ -1,6 +1,7 @@
 // Original material studies for the BOC Tower. All colour art and reflection
 // fields are generated locally. The skyline is illustrative, not a photo.
-window.makeBocMaterials = function(T,map,random){
+window.makeBocMaterials = function(T,map,random,exterior=false){
+  const mapView=exterior?{eye:new T.Vector3(),toLocal:new T.Matrix4(),strength:{value:0}}:null;
   const standard=(color,options={})=>new T.MeshStandardMaterial({color,roughness:.68,...options});
   const tex=(w,h,draw,data=false)=>{
     const cv=document.createElement("canvas");cv.width=w;cv.height=h;
@@ -43,8 +44,10 @@ window.makeBocMaterials = function(T,map,random){
       x+=b+1;
     }
   });
-  if(sky)sky.mapping=T.EquirectangularReflectionMapping;
-  const env=sky?{envMap:sky,envMapIntensity:.56}:{};
+  if(sky&&!exterior)sky.mapping=T.EquirectangularReflectionMapping;
+  // In the shared MapLibre framebuffer sample the skyline directly. Avoid
+  // generating a second PMREM cube atlas on the first map zoom.
+  const env=sky&&!exterior?{envMap:sky,envMapIntensity:.56}:{};
   const metal=standard(0xd8dcdb,{metalness:.48,roughness:.31,...env});
   const night={value:0};
   const frames=standard(0xe7e9e7,{metalness:.33,roughness:.28,...env});
@@ -82,29 +85,31 @@ window.makeBocMaterials = function(T,map,random){
   if(!map){
     // Parallax in an orthographic inspection view. Sample an artistic distant
     // city cylinder, in addition to the physically based sky specular term.
-    const city=sky.clone();city.mapping=T.UVMapping;city.needsUpdate=true;
+    const city=exterior?sky:sky.clone();city.mapping=T.UVMapping;city.needsUpdate=true;
     glass.cityTexture=city;
     glass.onBeforeCompile=s=>{
+      if(mapView)Object.assign(s.uniforms,{bocEye:{value:mapView.eye},bocStrength:mapView.strength});
       Object.assign(s.uniforms,{bocCity:{value:city},bocNight:night});
       s.vertexShader="varying vec3 bocWorld;\n"+s.vertexShader.replace("#include <begin_vertex>",
         "#include <begin_vertex>\n bocWorld=(modelMatrix*vec4(position,1.)).xyz;");
-      s.fragmentShader="uniform sampler2D bocCity;uniform float bocNight;varying vec3 bocWorld;\n"+s.fragmentShader.replace("#include <opaque_fragment>",`
+      s.fragmentShader=(mapView?"uniform vec3 bocEye;uniform float bocStrength;":"")+"uniform sampler2D bocCity;uniform float bocNight;varying vec3 bocWorld;\n"+s.fragmentShader.replace("#include <opaque_fragment>",`
         vec3 vn = inverseTransformDirection(normal,viewMatrix);
-        vec3 ray = isOrthographic ? -vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]) : normalize(bocWorld-cameraPosition);
+        vec3 ray = ${mapView?"normalize(bocWorld-bocEye)":"isOrthographic ? -vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]) : normalize(bocWorld-cameraPosition)"};
         vec3 rr=reflect(ray,vn);
         vec2 cell=floor(vMapUv*vec2(36.,39.));
         float n=fract(sin(dot(cell,vec2(23.28,91.72)))*2751.73);
         vec2 cityUv=vec2(.5+atan(rr.z,rr.x)*.159155+dot(bocWorld.xz,vec2(-rr.z,rr.x))*.0011,
-          clamp(.461+.00091*bocWorld.y+.26*rr.y,.18,.88));
+          clamp(.461+.00091*bocWorld.y+${mapView?".13":".26"}*rr.y,.18,.88));
         vec3 skyline=texture2D(bocCity,cityUv+vec2(n,-n)*.00065).rgb;
         vec3 reflected=skyline*vec3(.53,.76,.92)*(.72+.07*n);
         float sideTone=.69+.35*dot(vn,vec3(-.65,.0,.65));
         vec3 daylight=outgoingLight*.41+reflected*(.56+.48*diffuseColor.g)*sideTone;
+        ${mapView?"daylight+=vec3(.014,.024,.035)*(.8+.2*vn.x);":""}
         float offices=step(.84,n)*step(.5,mod(cell.y,3.));
         vec2 ft=fract(vMapUv*vec2(36.,39.));
         float mask=smoothstep(.02,.11,min(min(ft.x,1.-ft.x),min(ft.y,1.-ft.y)));
         vec3 evening=vec3(.006,.016,.040)+skyline*.036+mask*offices*mix(vec3(.52,.30,.11),vec3(.32,.55,.72),step(.934,n))*.78;
-        outgoingLight=mix(daylight,evening,bocNight);
+        outgoingLight=${mapView?"mix(outgoingLight,daylight,bocStrength)":"mix(daylight,evening,bocNight)"};
         #include <opaque_fragment>`);
     };
   }
@@ -122,12 +127,13 @@ window.makeBocMaterials = function(T,map,random){
   const granite=standard(0xc8b8a9,{map:stoneMap,roughness:.54});
   // World-space ashlar courses continue through irregular arch spandrels.
   if(!map)granite.onBeforeCompile=s=>{
-    s.vertexShader="varying vec3 blockPos;\n"+s.vertexShader.replace("#include <project_vertex>",`
+    if(mapView)s.uniforms.bocToLocal={value:mapView.toLocal};
+    s.vertexShader=(mapView?"uniform mat4 bocToLocal;":"")+"varying vec3 blockPos;\n"+s.vertexShader.replace("#include <project_vertex>",`
       vec4 blockLocal=vec4(transformed,1.);
       #ifdef USE_INSTANCING
         blockLocal=instanceMatrix*blockLocal;
       #endif
-      blockPos=(modelMatrix*blockLocal).xyz;
+      blockPos=(${mapView?"bocToLocal*":""}modelMatrix*blockLocal).xyz;
       #include <project_vertex>`);
     s.fragmentShader="varying vec3 blockPos;\n"+s.fragmentShader.replace("#include <map_fragment>",`
       vec2 uvStone=vec2(abs(blockPos.z)>abs(blockPos.x)?blockPos.x:blockPos.z,blockPos.y);
@@ -143,7 +149,7 @@ window.makeBocMaterials = function(T,map,random){
   const polished=standard(0x3c4246,{map:stoneMap,roughness:.25,...env});
   const lobbyGlass=standard(0x375264,{roughness:.16,metalness:.52,...env,transparent:true,opacity:.54,depthWrite:false});
   const roof=standard(0x88afc3,{map:panes,metalness:.34,roughness:.22,...env,side:T.DoubleSide});
-  return {tex,standard,metal,frames,mullion,seam,black,light,neon,glass,roof,granite,polished,lobbyGlass,env,
+  return {mapView,tex,standard,metal,frames,mullion,seam,black,light,neon,glass,roof,granite,polished,lobbyGlass,env,
     twilight(on){
       night.value=Number(on);neon.color.set(on?0xf2fdff:0xc2ccd2);
       frames.emissive.set(on?0x7d98ac:0);light.color.set(on?0xffcf86:0xffecc5);

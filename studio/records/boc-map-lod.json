@@ -1,0 +1,10 @@
+{
+  "type":"asset",
+  "status":"verified",
+  "title":"中銀地圖按投影寬度切換玻璃與近景外觀",
+  "tags":["boc","中银","LOD","地图","反射","縮放","map","性能"],
+  "method":"保留地圖簡模，按投影尺寸延遲生成一份靜態外觀。中景僅借材質，近景同步換模型、包圍盒與拾取清單。以逆投影恢復地圖相機位置，石材網格回到建築局部座標。",
+  "limit":"僅驗證中銀 52 m 塔身和現有地圖矩陣。門廊和植被簡化，反射為示意。多棟共用前須設快取預算及釋放，不能逐棟永久保留兩份模型。",
+  "retest":"重跑 map-lod.cjs 和 verify.cjs，檢查中景反射、近景窗格、入口、旋轉、回差、點選和離開重返。另測低階手機首次縮放。",
+  "cases":[{"id":"boc","outcome":"pass","result":"2026-12-13 桌面 Chrome 及手機模擬通過三檔切換和點選，反覆靠近只生成一次近景。","evidence":["dist/boc-map-lod.js","studio/landmarks/boc.md","studio/evidence/boc-map-lod.png","research/workspace/work/boc-v2/map-lod.cjs"]}]
+}

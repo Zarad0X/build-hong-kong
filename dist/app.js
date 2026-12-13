@@ -248,6 +248,7 @@
       "hopewell_street_context","hopewell_night_lighting","hopewell_distant_skyline","hopewell_rotating_dining_room","hopewell_17f_lift_lobby"]);
     lighting(scene);
     const isScenery=name=>landscape.has(name);
+    let bocLod;
     function addLandmark(place){
       const model=window.buildHongKongLandmark(place.id,"map");
       const here=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates,0);
@@ -260,7 +261,11 @@
       const meshes=window.batchLandmarkForMap(model,isScenery);
       const bounds=new T.Box3();
       for(const mesh of meshes) bounds.expandByObject(mesh);
-      candidates.push({place,meshes,bounds,center:bounds.getCenter(vector())});
+      const target={place,meshes,bounds,center:bounds.getCenter(vector())};
+      candidates.push(target);
+      if(place.id==="boc")bocLod=window.createBocMapLod({
+        scene,base:model,target,isScenery,repaint:()=>map.triggerRepaint()
+      });
     }
     // Build nearest landmarks first and yield between them so the map stays responsive.
     function buildAll(done){
@@ -332,11 +337,12 @@
         camera.projectionMatrix.fromArray(matrix).multiply(sceneToWorld);
         if(!is3D&&map.getPitch()<2) camera.projectionMatrix.multiply(flatLandmarks);
         inverseProjection.copy(camera.projectionMatrix).invert();
+        bocLod?.update(camera.projectionMatrix,inverseProjection,map.getCanvas().clientWidth,is3D);
         rendered=true;
         renderer.resetState();
         renderer.render(scene,camera);
       },
-      onRemove(){renderer?.dispose();}
+      onRemove(){bocLod?.stop();renderer?.dispose();}
     };
     return {layer,pick,buildAll};
   }
@@ -423,7 +429,7 @@
         style:window.HK_MAP_STYLE,
         center:[114.1654,22.2895],
         zoom:13.3,pitch:basePitch,bearing:baseBearing,
-        minZoom:10.6,maxZoom:19,maxPitch:67,antialias:true,
+        minZoom:10.6,maxZoom:20.5,maxPitch:67,antialias:true,
         maxBounds:[[113.79,22.16],[114.33,22.43]],
         attributionControl:false,
         locale:{
@@ -462,7 +468,13 @@
       ready=true;
       mapMessage.hidden=true;
       addMapRotation();
-      if(current) select(current.id); else overview(false);
+      if(current) select(current.id);
+      else if(query.get("map")==="boc"){
+        // Link directly to the harbour-side approach without opening the inspector.
+        const width=map.getCanvas().clientWidth;
+        map.jumpTo({center:byId.get("boc").coordinates,bearing:-143,pitch:64,
+          zoom:T.MathUtils.clamp(19+Math.log2(width/960),17.3,19.35)});
+      }else overview(false);
       buildAll(()=>{document.getElementById("map").dataset.ready="true";});
     });
     map.on("error",event=>{
@@ -744,9 +756,9 @@
     if(!ready) return;
     map.easeTo({pitch:is3D?basePitch:0,bearing:is3D?baseBearing:0,duration:duration(650)});
   });
+  const query=new URLSearchParams(location.search);
   makeCatalog();
   startMap();
-  const query=new URLSearchParams(location.search);
   const requested=query.get("building");
   if(byId.has(requested)){
     select(requested);

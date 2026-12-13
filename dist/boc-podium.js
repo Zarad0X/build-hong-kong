@@ -1,6 +1,6 @@
 // Lower street at -Z, raised vehicle court at +Z. The side gardens connect
 // these two levels. Entrance finishes are reconstructed from photographs.
-window.buildBocPodium=function({T,map,m,g,v,box,cyl,bar,mesh,panel,add,random}){
+window.buildBocPodium=function({T,map,exterior,m,g,v,box,cyl,bar,mesh,panel,add,random}){
   const pi=Math.PI, group=g("granite_base"),court=g("garden_road_portal",group);
   const back=g("upper_vehicle_entrance",group),grounds=g("boc_gardens",group);
   const {black,granite,polished,frames,metal,mullion,light,lobbyGlass,seam,standard,tex}=m;
@@ -12,9 +12,9 @@ window.buildBocPodium=function({T,map,m,g,v,box,cyl,bar,mesh,panel,add,random}){
   const pool=standard(0x436264,{roughness:.17,metalness:.38,...m.env});
   const basalt=material(0x4e4e47),mist=standard(0xc2deda,{transparent:true,opacity:.68,roughness:.21});
   const foliage=[0x23452f,0x395c38,0x506d3a,0x658445,0x819a4c].map(c=>material(c));
-  const leaf=new T.IcosahedronGeometry(1,map?0:1),twig=material(0x60503e);
+  const leaf=new T.IcosahedronGeometry(1,map||exterior?0:1),twig=material(0x60503e);
   const spray=new T.IcosahedronGeometry(1,0);
-  const rock=new T.DodecahedronGeometry(1,1);
+  const rock=new T.DodecahedronGeometry(1,exterior?0:1);
   const bark=rock.attributes.position;
   for(let i=0;i<bark.count;i++){
     const x=bark.getX(i),y=bark.getY(i),z=bark.getZ(i);
@@ -46,9 +46,10 @@ window.buildBocPodium=function({T,map,m,g,v,box,cyl,bar,mesh,panel,add,random}){
   function bush(p,x,y,z,r,t){
     add(p,leaf,foliage[t],v(x,y,z),v(r,r*.72,r*.93),rot(0,random()*pi,.2));
     if(map)return;
-    for(let j=0;j<12;j++){
-      const a=j*2.4,s=r*(.28+random()*.30),rad=.81*r*Math.sqrt(j/12);
-      add(p,r<.91?spray:leaf,foliage[Math.min(4,t+(j%3))],v(x+Math.sin(a)*rad,y+.36*r*(1-j/12),z+Math.cos(a)*rad),v(s,s*.82,s),rot(random(),a,0));
+    const clusters=exterior?5:12;
+    for(let j=0;j<clusters;j++){
+      const a=j*2.4,s=r*(.28+random()*.30),rad=.81*r*Math.sqrt(j/clusters);
+      add(p,r<.91?spray:leaf,foliage[Math.min(4,t+(j%3))],v(x+Math.sin(a)*rad,y+.36*r*(1-j/clusters),z+Math.cos(a)*rad),v(s,s*.82,s),rot(random(),a,0));
     }
   }
   function tree(x,y,z,h){
@@ -59,7 +60,7 @@ window.buildBocPodium=function({T,map,m,g,v,box,cyl,bar,mesh,panel,add,random}){
       const a=2.4*i+.15,r=h*(.09+.19*random()),tip=v(x+Math.cos(a)*r,y+h*(.62+.23*random()),z+Math.sin(a)*r);
       bar(p,twig,root.clone().lerp(v(x,y+h,z),.37),tip,.069,.069,null,true);
       bush(p,tip.x,tip.y,tip.z,h*(map?.235:.165),i%3);
-      if(!map)for(let j=0;j<42;j++){
+      if(!map&&!exterior)for(let j=0;j<42;j++){
         const a=random()*pi*2,b=.5-random(),u=h*.15*Math.sqrt(1-b*b*4),s=h*(.017+random()*.052);
         add(p,spray,foliage[Math.floor(random()*3)+(b>0?2:0)],
           v(tip.x+Math.cos(a)*u,tip.y+b*h*.28,tip.z+Math.sin(a)*u),v(s,s*.63,s*.9),rot(a,b,random()));
@@ -120,6 +121,7 @@ window.buildBocPodium=function({T,map,m,g,v,box,cyl,bar,mesh,panel,add,random}){
       x+=dx+12;
     }
   });
+  const mapWindow=exterior?new T.MeshBasicMaterial({map:lowWindows,color:0xe6f3f6}):null;
   const grille=standard(0xb4b0a7,{map:grillMap});
   box(group,black,50,7.2,50,0,22.6,0);
   for(let side=0;side<4;side++){
@@ -155,7 +157,12 @@ window.buildBocPodium=function({T,map,m,g,v,box,cyl,bar,mesh,panel,add,random}){
     for(let i=-4;i<=4;i++){
       const x=i*4.66;
       box(face,lobbyGlass,4.27,6.62,.12,x,14.76,-24.73);
-      if(!map){
+      if(exterior){
+        // A single atlas batch across the whole podium, with a distinct crop per bay.
+        const u=(i+4)*.195;
+        panel(face,mapWindow,[v(x+2.09,11.585,-24.2),v(x-2.09,11.585,-24.2),
+          v(x-2.09,18.015,-24.2),v(x+2.09,18.015,-24.2)],[u,0,u+.22,0,u+.22,1,u,1]);
+      }else if(!map){
         const pane=lowWindows.clone();pane.repeat.set(.22,1);pane.offset.x=(i+4)*.195;pane.needsUpdate=true;
         const mat=new T.MeshBasicMaterial({map:pane,color:0xe6f3f6});
         box(face,mat,4.18,6.43,.042,x,14.8,-24.18);
@@ -232,6 +239,19 @@ window.buildBocPodium=function({T,map,m,g,v,box,cyl,bar,mesh,panel,add,random}){
       const a=i*pi/17;
       bar(court,mullion,v(6.48*Math.cos(a),spring+6.48*Math.sin(a),-26.39),v(7*Math.cos(a),spring+7*Math.sin(a),-26.39),.019,.019);
     }
+  }
+  if(exterior){
+    // Recess the portal without adding indoor lights to the entire map scene.
+    box(court,black,8.2,9,.25,0,4,-13);
+    box(court,stone,7.5,.18,13,0,.412,-19.45);
+    for(let i=0;i<8;i++)box(court,grey,7.4,.01,.04,0,.505,-25+i*1.5);
+    for(const x of [-3.52,3.52]){
+      box(court,green,.25,5.6,12,x,2.8,-19.3);
+      box(court,light,.11,.13,11.4,x*.95,3.96,-19.3);
+      for(let j=0;j<3;j++)box(court,pale,.46,3.45,.76,x,2.18,-22.55+j*4.28);
+    }
+    contact(court,0,.52,-16.8,14,15);
+  }else if(!map){
     // Barrel-vaulted pedestrian passage and paired escalators.
     const hall=g("barrel_vault",court);
     const paving=tex(512,1024,(ctx,w,h)=>{

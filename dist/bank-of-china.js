@@ -2,12 +2,13 @@
 // The structural tiers are inferred from PCF's axonometric and elevations.
 window.buildBankOfChina=function(detail){
   const T=window.THREE,map=detail==="map",root=new T.Group(),pi=Math.PI;
+  const exterior=detail==="mapExterior";
   let seed=198905;
   const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
   const v=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
   const g=(name,parent=root)=>{const o=new T.Group();o.name=name;parent.add(o);return o;};
-  const m=window.makeBocMaterials(T,map,random);
-  const unit=new T.BoxGeometry(),rod=new T.CylinderGeometry(1,1,1,map?6:16);
+  const m=window.makeBocMaterials(T,map,random,exterior);
+  const unit=new T.BoxGeometry(),rod=new T.CylinderGeometry(1,1,1,map?6:exterior?10:16);
   const batches=new Map(),tmp=new T.Object3D(),up=v(0,1,0),q=new T.Quaternion();
   function add(p,geo,mat,pos,scale,rot=q){
     const key=[p.id,geo.id,mat.id].join("/");
@@ -55,7 +56,7 @@ window.buildBankOfChina=function(detail){
       panel(parent,m.glass,y.map((h,i)=>point(i<2?0:1,h,depth)),
         y.flatMap((h,i)=>[i<2?0:L/52,(h-base)/tier]),name);
     }
-    if(!main&&!map){
+    if(!main&&!map&&!exterior){
       // Concealed faces exist only while separating. No coplanar double rendering.
       const back=g("split_face",p);back.visible=false;infill.push(back);
       sheet(back,()=>base,low,-.045,"inner_glazing");
@@ -188,12 +189,17 @@ window.buildBankOfChina=function(detail){
     for(const x of [-7.7,7.7])box(crown,m.metal,2.43,.21,1.68,x,307.17,z);
     for(let j=0;j<8;j++)box(crown,m.mullion,12-j*1.5,.20,.42,0,307+j,7.5-j);
   }
-  window.buildBocPodium({T,map,m,g,v,box,cyl,bar,mesh,panel,add,random});
+  window.buildBocPodium({T,map,exterior,m,g,v,box,cyl,bar,mesh,panel,add,random});
   for(const {p,geo,mat,ms} of batches.values()){
     const node=new T.InstancedMesh(geo,mat,ms.length);
     ms.forEach((matrix,i)=>node.setMatrixAt(i,matrix));
     node.castShadow=node.receiveShadow=!map&&!mat.transparent&&!mat.isMeshBasicMaterial;
     p.add(node);
+  }
+  if(map||exterior){
+    // The static map can borrow just the high-resolution surfaces at mid range.
+    root.userData.facade={glass:m.glass,roof:m.roof,view:m.mapView};
+    return root;
   }
   root.userData.setSeparation=value=>{
     for(const {p,dir} of shafts)p.position.copy(dir).multiplyScalar(value*42);

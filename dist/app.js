@@ -56,7 +56,10 @@
       ["fountains","金鐘道水池與入口"],["lobby","玻璃大堂"],["skywalk","行人天橋"],["roof","雙塔屋頂"],["night","夜間金鐘道"]],
     western:[["front","西港城全景"],["entrance","正門石拱"],["tram","電車街角"],["arcade","側牆紅白拱券"],
       ["stairs","角塔石樓梯"],["cloth","布藝商場"],["hall","大舞臺"],["trusses","桁架與天窗"],
-      ["roof","角亭與瓦頂"],["cutaway","室內剖看"],["night","夜間街景"]]
+      ["roof","角亭與瓦頂"],["cutaway","室內剖看"],["night","夜間街景"]],
+    choi:[["courts","停車場天台球場"],["overview","全邨十一座"],["roofs","屋邨佈局俯瞰"],["facade","丹鳳樓彩色立面"],
+      ["windows","窗格與通花磚"],["game","籃球架與球場線"],["garden","天台休憩花園"],["parking","紫薇路停車場"],["portal","金碧樓邨口"],
+      ["market","金碧街市"],["night","夜間球場"]]
   };
   const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
@@ -225,7 +228,8 @@
       "central_market_market_furnishings","central_market_night_lights","central_market_studio_lights",
       "heritage_1881_streets","heritage_1881_lights","heritage_1881_fittings",
       "lippo_queensway_context","lippo_fittings","lippo_footbridges","lippo_night_lighting","lippo_interior_lighting",
-      "western_street_context","western_lighting"]);
+      "western_street_context","western_lighting","choi_hung_context","choi_hung_planting",
+      "choi_hung_estate_roads","choi_hung_ground_lanes","choi_hung_street_fixtures","choi_hung_night_lighting"]);
     lighting(scene);
     for(const place of landmarks){
       const model=window.buildHongKongLandmark(place.id,"map");
@@ -456,6 +460,8 @@
     canvas.setAttribute("role","img");
     camera.up.set(0,1,0);
     const key=lighting(scene);
+    const defaultKeyPosition=key.position.clone();
+    scene.add(key.target);
     const studioLights=scene.children.filter(node=>node.isLight);
     const daylightIntensities=studioLights.map(node=>node.intensity);
     Object.assign(key.shadow.camera,{left:-112,right:112,top:108,bottom:-108,near:100,far:420});
@@ -510,7 +516,7 @@
       if(!models.has(spec.id)) models.set(spec.id,window.buildHongKongLandmark(spec.id));
       model=models.get(spec.id);place=spec;
       key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria"||spec.id==="coliseum"||spec.id==="cultural"||
-        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel"||spec.id==="wts"||spec.id==="mhh"||spec.id==="tian"||spec.id==="taio"||spec.id==="cm"||spec.id==="heritage"||spec.id==="lippo"||spec.id==="western";
+        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel"||spec.id==="wts"||spec.id==="mhh"||spec.id==="tian"||spec.id==="taio"||spec.id==="cm"||spec.id==="heritage"||spec.id==="lippo"||spec.id==="western"||spec.id==="choi";
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
       scene.add(model);
@@ -581,6 +587,13 @@
           frameWidth=shot.frameWidth;
         }
       }
+      const estate=place.id==="choi";
+      const wide=estate&&(view==="overview"||view==="roofs");
+      const reach=wide?272:estate?92:112;
+      key.target.position.set(estate?target.x:0,0,estate?target.z:0);
+      key.position.copy(defaultKeyPosition).add(key.target.position);
+      Object.assign(key.shadow.camera,{left:-reach,right:reach,top:reach-4,bottom:4-reach,near:wide?28:100,far:wide?660:420});
+      key.shadow.camera.updateProjectionMatrix();
       for(const button of viewStrip.querySelectorAll("button"))
         button.setAttribute("aria-pressed",String(button.dataset.modelView===view));
       renderer.shadowMap.needsUpdate=key.castShadow;

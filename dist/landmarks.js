@@ -394,5 +394,19 @@ window.HK_LANDMARKS = [
       ["地政總署地形圖","https://static.csdi.gov.hk/csdi-webpage/apidoc/TopographicMapAPI"]
     ],
     azimuth:.56, focusZoom:18.05, pinBearing:6
+  },
+  {
+    id:"choi", name:"彩虹邨", english:"Choi Hung Estate", district:"黃大仙", year:1964,
+    coordinates:[114.206526,22.335055], heading:-33.17, height:57.4, breadth:470, color:"#c6c4b2",
+    shape:"八座高樓及三座折角低樓圍出屋邨街道、學校和街市。停車場天台有兩片籃球場、兩片羽毛球場和休憩花園，東邊丹鳳樓的粉彩窗牆隨樓層變色。",
+    credit:"巴馬丹拿 · 1962–64 年分期落成 · 模型取材自重建前的屋邨",
+    sources:[
+      ["地政總署建築物輪廓、屋頂和地面標高","https://portal.csdi.gov.hk/csdi-webpage/metadata/landsd_rcd_1637211194312_35158/html"],
+      ["原設計團隊的屋邨圖則及檔案","https://www.mplus.org.hk/en/collection/archives/drawings-and-photographic-materials-choi-hung-estate-19591964-clear-water-bay-road-wong-tai-sin-hong-kong-ca71-2/"],
+      ["規劃署停車場位置和出入口照片","https://www.tpb.gov.hk/en/papers/MPC/K/A_K_18/A_K_18_plans.pdf#page=3"],
+      ["屋邨出入口、球場與金碧街市實景","https://tyr-jour.hkbu.edu.hk/2023/12/12/a-glimpse-inside-hong-kongs-iconic-choi-hung-estate-amidst-redevelopment-talks/"],
+      ["地政總署航空影像","https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"]
+    ],
+    azimuth:-.54, focusZoom:16.05, pinBearing:-34
   }
 ];

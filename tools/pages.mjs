@@ -41,7 +41,10 @@ async function sync() {
   }
   const original = await readFile(page, "utf8");
   let text = original;
-  for (const pattern of counts) {
+  // The current portfolio copy deliberately omits a numeric landmark count.
+  const numbered = counts.some(pattern => text.match(pattern));
+  assert(text.includes("/build-hong-kong/"), "Check the atlas link in the project page");
+  if (numbered) for (const pattern of counts) {
     assert.equal(text.match(pattern)?.length, 1, "Review the changed landmark count wording in " + project);
     text = text.replace(pattern, String(ids.length));
   }
@@ -77,11 +80,13 @@ async function check() {
   }
   await Promise.all(Array.from({length:5}, worker));
   const text = (await download("/projects/build-hong-kong/")).toString();
-  for (const pattern of counts) {
+  assert(text.includes("/build-hong-kong/"), "Missing atlas link on the project page");
+  const numbered = counts.some(pattern => text.match(pattern));
+  if (numbered) for (const pattern of counts) {
     const values = text.match(pattern);
     assert(values?.every(n => Number(n) === ids.length), "Check the landmark count on the project page");
   }
-  console.log(base + "/build-hong-kong/ matches all " + files.length + " files and the project lists " + ids.length + " landmarks.");
+  console.log(base + "/build-hong-kong/ matches all " + files.length + " files. Project link verified. Registry size: " + ids.length);
 }
 
 if (mode === "sync") await sync();

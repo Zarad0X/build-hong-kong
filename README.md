@@ -39,9 +39,9 @@ MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供。授權文件見 `dis
 [正式地圖](https://zarad0x.github.io/build-hong-kong/) 和 [專案介紹](https://zarad0x.github.io/projects/build-hong-kong/) 由 [個人網站倉庫](https://github.com/Zarad0X/Zarad0X.github.io) 的 `main` 分支透過 Astro 和 GitHub Pages 發佈。每次更新地圖、模型或互動都要同步這兩處。
 
 1. 在本倉庫更新並測試 `dist/`，將源碼推送到 `main`。首次使用先執行 `npm install`。
-2. 取得個人網站最新的 `main`。假設該倉庫在相鄰的 `build-hong-kong-pages/`，從本倉庫執行 `npm run pages:sync -- ../build-hong-kong-pages`。指令會重新打包到 `site/`，同步到個人站的 `public/build-hong-kong/`，並更新 `src/content/projects/build-hong-kong/index.md` 的地標數量。若這兩處有待處理的變更，指令會停下。
+2. 取得個人網站最新的 `main`。假設該倉庫在相鄰的 `build-hong-kong-pages/`，從本倉庫執行 `npm run pages:sync -- ../build-hong-kong-pages`。指令會重新打包到 `site/`，同步到個人站的 `public/build-hong-kong/`，若 `src/content/projects/build-hong-kong/index.md` 仍列地標數量則一併更新，保留未列數量的新版介紹。若這兩處有待處理的變更，指令會停下。
 3. 檢查個人網站的差異，僅提交和推送上述兩處的相關變更。同步指令只寫本機檔案。研究資料、草稿及備份留在私有倉庫或工作區。
-4. 個人站的 Astro 部署成功後，從本倉庫執行 `npm run pages:check`，重新打包並逐檔比對正式網址，核對專案介紹中的地標數量。再從正式地圖打開本次改動的地標，測試相關操作。
+4. 個人站的 Astro 部署成功後，從本倉庫執行 `npm run pages:check`，重新打包並逐檔比對正式網址，核對專案介紹的地圖連結與可選地標數量。再從正式地圖打開本次改動的地標，測試相關操作。
 
 ## 其他靜態部署
 
@@ -59,6 +59,10 @@ MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供。授權文件見 `dis
 - [地標來源索引](research/SOURCES.md) 按地標列出圖紙、照片、航拍和地圖頁面。[JSON 索引](research/sources.json) 也記錄可核對到原始檔名的下載網址和採集程式。
 - [建模筆記](research/MODEL-NOTES.md) 記錄採用的尺寸和對照照片。[工作檔](research/workspace/work/) 包含採集、建模、驗證腳本及未發佈的都爹利街模型。
 - [Google Drive 備份目錄](https://drive.google.com/drive/folders/1qqc6KFqw9oDm9GCz5UjuFSwVS4d24VzW) 用於存放大型圖像、測繪資料、歷次部署包和全部工作區檔案。備份附路徑及校驗清單和恢復說明。
+
+## 中銀大廈
+
+從[維港方向](https://zarad0x.github.io/build-hong-kong/?building=boc)打開四座三角塔體，可拖動滑桿拆解。十二個鏡位涵蓋玻璃斜面、交叉鋁框、雙桅、[北面石拱門](https://zarad0x.github.io/build-hong-kong/?building=boc&view=arch)、拱頂通道、疊水庭園、南面車廊及夜景。參閱[同角度對照](studio/evidence/boc-comparison.png)與[量測和限制](studio/landmarks/boc.md)。
 
 ## 滙豐總行單體
 

@@ -1,0 +1,12 @@
+{
+  "type": "lesson",
+  "status": "verified",
+  "title": "中銀塔體拆解要分開處理可見幕牆和內藏切面",
+  "tags": ["中银", "拆解", "幕墙", "分解", "split", "z-fighting"],
+  "method": "按相鄰塔體的斜頂線裁出外露玻璃，封閉部分跟隨各自塔體，僅分離時顯示。交叉鋁框中央用一塊連續蓋板，避免四組邊縫在同一位置重疊。",
+  "limit": "適用於分段線性切面。單體要保留可移動群組，地圖靜態合併後不支援移動。反射是程序化示意。",
+  "retest": "從正立面和斜角對照，測試 0、50、100% 及復位後的內面可見性、塔冠歸屬、快取重開和真實地圖點選。",
+  "cases": [
+    {"id":"boc","outcome":"pass","result":"2026-12-13 打包版桌面及手機模擬通過分離和復位。","evidence":["dist/bank-of-china.js","studio/evidence/boc-comparison.png","research/workspace/work/boc-v2/verify.cjs"]}
+  ]
+}

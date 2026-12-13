@@ -1,156 +1,218 @@
-window.buildBankOfChina = function buildBankOfChina() {
-  const T = window.THREE;
-  const tower = new T.Group();
-  // 52 m square and overall height follow the architect and owner.
-  // Section drawing and axonometry guide approximate intermediate sloping cuts.
-  const spec = {
-    side: 52, podium: 15, top: 315, antenna: 367.4,
-    cuts: [
-      {name:"north_shaft", edge:86, apex:115, tint:0x4c7892},
-      {name:"east_shaft", edge:202, apex:230, tint:0x396986},
-      {name:"south_shaft", edge:286, apex:315, tint:0x6896af},
-      {name:"west_shaft", edge:143, apex:172, tint:0x547b94},
-    ]
-  };
-  const mat = (color, roughness=.65) => new T.MeshStandardMaterial({color,roughness});
-  const aluminium = mat(0xd7e1e3,.38);
-  const roofMat = mat(0x7094a9,.56);
-  const granite = mat(0xa9a39c);
-  const plinth = mat(0x8d9a9f,.87);
-  const darkGlass = mat(0x3d5967,.36);
-  const water = mat(0x326d7a,.32);
-  const units = new T.BoxGeometry(1,1,1);
-  const up = new T.Vector3(0,1,0);
-  function addBox(parent,name,size,pos,material) {
-    const mesh = new T.Mesh(units,material);
-    mesh.name = name;
-    mesh.scale.set(...size);
-    mesh.position.set(...pos);
-    parent.add(mesh);
-    return mesh;
+// Bank of China Tower, Central. Local -Z is the lower, harbour-side street.
+// The structural tiers are inferred from PCF's axonometric and elevations.
+window.buildBankOfChina=function(detail){
+  const T=window.THREE,map=detail==="map",root=new T.Group(),pi=Math.PI;
+  let seed=198905;
+  const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  const v=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
+  const g=(name,parent=root)=>{const o=new T.Group();o.name=name;parent.add(o);return o;};
+  const m=window.makeBocMaterials(T,map,random);
+  const unit=new T.BoxGeometry(),rod=new T.CylinderGeometry(1,1,1,map?6:16);
+  const batches=new Map(),tmp=new T.Object3D(),up=v(0,1,0),q=new T.Quaternion();
+  function add(p,geo,mat,pos,scale,rot=q){
+    const key=[p.id,geo.id,mat.id].join("/");
+    if(!batches.has(key))batches.set(key,{p,geo,mat,ms:[]});
+    tmp.position.copy(pos);tmp.scale.copy(scale);tmp.quaternion.copy(rot);tmp.updateMatrix();
+    batches.get(key).ms.push(tmp.matrix.clone());
   }
-  function bar(parent,a,b,material,w=1.4,depth=.65) {
-    const d = b.clone().sub(a);
-    if (d.lengthSq()<1e-5) return;
-    const mesh = addBox(parent,"frame_member",[w,d.length(),depth],a.clone().lerp(b,.5).toArray(),material);
-    mesh.quaternion.setFromUnitVectors(up,d.normalize());
+  const box=(p,mat,w,h,d,x,y,z,rot)=>add(p,unit,mat,v(x,y,z),v(w,h,d),rot);
+  const cyl=(p,mat,r,h,x,y,z)=>add(p,rod,mat,v(x,y,z),v(r,h,r));
+  function bar(p,mat,a,b,w,d=w,n=null,round=false){
+    const axis=b.clone().sub(a),len=axis.length();
+    if(len<.0001)return;
+    axis.normalize();
+    const rot=new T.Quaternion();
+    if(n)rot.setFromRotationMatrix(new T.Matrix4().makeBasis(axis.clone().cross(n).normalize(),axis,n));
+    else rot.setFromUnitVectors(up,axis);
+    add(p,round?rod:unit,mat,a.clone().lerp(b,.5),v(w,len,d),rot);
   }
-  function polygon(parent,name,points,material,uv) {
-    const geometry = new T.BufferGeometry();
-    geometry.setAttribute("position",new T.Float32BufferAttribute(points.flatMap(p=>p.toArray()),3));
-    if (uv) geometry.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
-    geometry.setIndex(points.length===4?[0,1,2,0,2,3]:[0,1,2]);
-    geometry.computeVertexNormals();
-    const mesh = new T.Mesh(geometry,material);
-    mesh.name=name;
-    parent.add(mesh);
-    return mesh;
+  function mesh(p,geo,mat,name){
+    const node=new T.Mesh(geo,mat);node.name=name||"";
+    node.castShadow=node.receiveShadow=!map&&!mat.transparent&&!mat.isMeshBasicMaterial;
+    p.add(node);return node;
   }
-  const v=(x,y,z)=>new T.Vector3(x,y,z);
-
-  function glassMaterial(tint) {
-    const tex=document.createElement("canvas");
-    tex.width=512; tex.height=512;
-    const ctx=tex.getContext("2d");
-    for (let row=0;row<16;row++) {
-      for (let col=0;col<16;col++) {
-        const shade=106 + ((97*row+71*col+19*row*col)%24);
-        ctx.fillStyle=`rgb(${shade},${shade+20},${shade+31})`;
-        ctx.fillRect(col*32,row*32,32,32);
-      }
-      ctx.fillStyle="#263d4d";
-      ctx.fillRect(0,row*32,512,2.6);
-    }
-    ctx.fillStyle="#38596b";
-    for (let col=0;col<16;col++) ctx.fillRect(col*32,0,2.1,512);
-    const texture=new T.CanvasTexture(tex);
-    texture.wrapS=texture.wrapT=T.RepeatWrapping;
-    texture.colorSpace=T.SRGBColorSpace;
-    texture.anisotropy=Math.min(8,8);
-    return new T.MeshStandardMaterial({color:tint,map:texture,roughness:.41,side:T.DoubleSide});
+  function panel(p,mat,pts,uv,name){
+    const geo=new T.BufferGeometry();
+    geo.setAttribute("position",new T.Float32BufferAttribute(pts.flatMap(o=>o.toArray()),3));
+    geo.setIndex(pts.length===4?[0,1,2,0,2,3]:[0,1,2]);
+    geo.setAttribute("uv",new T.Float32BufferAttribute(uv??[0,0,0,1,1,1,1,0].slice(0,2*pts.length),2));
+    geo.computeVertexNormals();return mesh(p,geo,mat,name);
   }
-
-  // SDK-style building elements. All shafts share the same plan and facade routines.
-  function facade(parent,a,b,ya,yb,base,material,outer) {
-    const length=b.distanceTo(a);
-    const normal=new T.Vector3(b.z-a.z,0,a.x-b.x).normalize();
-    const point=(t,y,offset=0)=>a.clone().lerp(b,t).setY(y).addScaledVector(normal,offset);
-    const topAt=t=>ya+(yb-ya)*t;
-    polygon(parent,"curtain_wall",[point(0,base),point(1,base),point(1,yb),point(0,ya)],material,
-      [0,base/64,length/52,base/64,length/52,yb/64,0,ya/64]);
-    for (const t of [0,1]) bar(parent,point(t,base,.24),point(t,topAt(t),.24),aluminium,outer?2.65:1.4,1.16);
-    bar(parent,point(0,ya,.23),point(1,yb,.23),aluminium,1.65,.9);
-
-    function clippedBrace(t0,y0,t1,y1) {
-      const d0=topAt(t0)-y0, d1=topAt(t1)-y1;
-      if (d0<0&&d1<0) return;
-      if (d0<0 || d1<0) {
-        const factor=d0/(d0-d1);
-        const cutT=t0+(t1-t0)*factor,cutY=y0+(y1-y0)*factor;
-        if (d0<0) {t0=cutT;y0=cutY;} else {t1=cutT;y1=cutY;}
-      }
-      bar(parent,point(t0,y0,.28),point(t1,y1,.28),aluminium,outer?1.65:1.16,.88);
-    }
-    const pitch=outer?55:56;
-    const start=outer?base:base+27.5;
-    for (let y=start;y<Math.max(ya,yb);y+=pitch) {
-      clippedBrace(0,y,1,y+pitch);
-      clippedBrace(1,y,0,y+pitch);
-    }
-  }
-
-  const half=spec.side/2;
+  const tier=52.5,base=26.25,half=26,center=v();
   const corners=[v(-half,0,-half),v(half,0,-half),v(half,0,half),v(-half,0,half)];
-  const center=v(0,0,0);
-  const shafts=spec.cuts.map((cut,i)=>{
-    const a=corners[i], b=corners[(i+1)%4];
-    const group=new T.Group();
-    group.name=cut.name;
-    const glass=glassMaterial(cut.tint);
-    facade(group,a,b,cut.edge,cut.edge,spec.podium,glass,true);
-    facade(group,b,center,cut.edge,cut.apex,spec.podium,glass,false);
-    facade(group,center,a,cut.apex,cut.edge,spec.podium,glass,false);
-    const top=polygon(group,"sloped_roof",[
-      b.clone().setY(cut.edge),a.clone().setY(cut.edge),center.clone().setY(cut.apex)
-    ],roofMat);
-    top.material.side=T.DoubleSide;
-    tower.add(group);
-    return { group, direction:a.clone().add(b).normalize() };
-  });
-  const tallest=shafts[2].group;
-  for (const x of [-7.2,7.2]) {
-    bar(tallest,v(x,300,9),v(x,329,9),aluminium,1.05,.98);
-    bar(tallest,v(x,329,9),v(x,spec.antenna,9),aluminium,.54,.54);
-  }
-  bar(tallest,v(-7.2,327,9),v(7.2,327,9),aluminium,.83,.62);
-  bar(tallest,v(-7.2,315,9),v(7.2,327,9),aluminium,.70,.60);
-
-  const base=new T.Group();
-  base.name="schematic_entrance_plaza";
-  addBox(base,"promenade",[74,2.7,72],[0,-1.3,0],plinth);
-  addBox(base,"podium",[53.2,15,53.2],[0,7.5,0],granite);
-  for (const angle of [0,Math.PI/2,Math.PI,3*Math.PI/2]) {
-    const row=new T.Group();
-    row.rotation.y=angle;
-    base.add(row);
-    for (let i=-5;i<=5;i++) {
-      addBox(row,"lobby_glazing",[3.2,7.4,.46],[4.2*i,6,26.8],darkGlass);
-      addBox(row,"clerestory",[3.2,2.45,.4],[4.2*i,12.1,26.82],darkGlass);
+  const tops=[1,3,5,2].map(k=>base+tier*k);
+  const shafts=[],infill=[];
+  function curtain(p,a,b,ha,hb,other){
+    const main=other===undefined,L=a.distanceTo(b);
+    const n=v(b.z-a.z,0,a.x-b.x).normalize();
+    const point=(u,h,d=0)=>a.clone().lerp(b,u).setY(h).addScaledVector(n,d);
+    const high=u=>ha+(hb-ha)*u;
+    const low=u=>main?base:Math.min(high(u),other(u));
+    const offset=(A,x)=>A.clone().addScaledVector(n,x);
+    function sheet(parent,bottom,top,depth,name){
+      const y=[bottom(0),top(0),top(1),bottom(1)];
+      if(y[1]-y[0]<.001&&y[2]-y[3]<.001)return;
+      panel(parent,m.glass,y.map((h,i)=>point(i<2?0:1,h,depth)),
+        y.flatMap((h,i)=>[i<2?0:L/52,(h-base)/tier]),name);
     }
-    addBox(row,"cornice",[53.8,.65,1.6],[0,15.0,26.5],aluminium);
+    if(!main&&!map){
+      // Concealed faces exist only while separating. No coplanar double rendering.
+      const back=g("split_face",p);back.visible=false;infill.push(back);
+      sheet(back,()=>base,low,-.045,"inner_glazing");
+      for(let y=base;y<low(.5)-1;y+=tier){
+        const u=ha>hb?1:0;
+        bar(back,m.metal,point(u,y,.08),point(1-u,y+tier/2,.08),.98,.18,n);
+        if(y+tier<=low(u)+.1)bar(back,m.metal,point(1-u,y+tier/2,.08),point(u,y+tier,.08),.98,.18,n);
+      }
+      bar(back,m.metal,point(0,base,.04),point(0,low(0),.04),1,.25,n);
+      bar(back,m.metal,point(1,base,.04),point(1,low(1),.04),1,.25,n);
+    }
+    if(low(.5)>=high(.5))return;
+    sheet(p,low,high,0,"curtain_wall");
+    if(!map){
+      const divisions=main?36:26;
+      for(let j=1;j<divisions;j++){
+        const u=j/divisions;
+        bar(p,m.mullion,point(u,low(u),.045),point(u,high(u),.045),.057,.105,n);
+      }
+      for(let j=1;j<5.51*39;j++){
+        const y=base+j*tier/39;
+        if(y>=Math.max(ha,hb)||y<=Math.min(low(0),low(1)))continue;
+        let s=0,e=1;
+        if(high(0)<y)s=(y-ha)/(hb-ha);
+        if(high(1)<y)e=(y-ha)/(hb-ha);
+        if(low(0)>y)s=(y-low(0))/(low(1)-low(0));
+        if(low(1)>y)e=(y-low(0))/(low(1)-low(0));
+        if(e>s)bar(p,m.mullion,point(s,y,.04),point(e,y,.04),j%3?.052:.095,.086,n);
+      }
+    }
+    // Silver covers, folded returns, twin edge gaskets and a recessed joint.
+    function cover(u,y,t,h,w,edge=false){
+      const A=point(u,y),B=point(t,h),dir=B.clone().sub(A).normalize();
+      const across=dir.clone().cross(n);
+      bar(p,m.frames,offset(A,.22),offset(B,.22),w,.38,n);
+      if(map)return;
+      const rib=(shift,z,width,d,mat)=>{
+        const delta=across.clone().multiplyScalar(shift).addScaledVector(n,z);
+        bar(p,mat,A.clone().add(delta),B.clone().add(delta),width,d,n);
+      };
+      rib(0,.42,.043,.026,m.seam);
+      for(const side of [-1,1]){
+        rib(side*(w/2-.094),.417,.041,.028,m.mullion);
+        rib(side*(w/2-.028),.414,.052,.056,m.neon);
+        rib(side*(w/2+.028),.12,.07,.21,m.seam);
+      }
+      if(edge)return;
+      const distance=A.distanceTo(B);
+      for(let k=1;k<Math.round(distance/3.1);k++){
+        const mid=offset(A.clone().lerp(B,k/Math.round(distance/3.1)),.416);
+        bar(p,m.mullion,mid.clone().addScaledVector(across,-w*.455),mid.clone().addScaledVector(across,w*.455),.018,.014,n);
+      }
+    }
+    if(!main)cover(0,low(0),1,low(1),1.05,true);
+    for(const u of [0,1])cover(u,low(u),u,high(u),main?2.1:1.24,true);
+    cover(0,ha,1,hb,1.13,true);
+    if(main){
+      for(let y=base;y<ha-.1;y+=tier){
+        cover(0,y,1,y+tier,1.34);
+        cover(1,y,0,y+tier,1.34);
+        if(!map){
+          // The crossing has a single flush cover. Stop the side seals at it.
+          const mid=y+tier*.5;
+          const diamond=(h,d)=>[point(.5-h/L,mid,d),point(.5,mid+h*tier/L,d),point(.5+h/L,mid,d),point(.5,mid-h*tier/L,d)];
+          panel(p,m.frames,diamond(.953,.451),null,"brace_crossing");
+          const pts=diamond(.93,.459);
+          for(let j=0;j<4;j++){
+            const end=pts[j].clone().lerp(pts[(j+1)%4],.5);
+            bar(p,m.seam,point(.5,mid,.459),end,.042,.012,n);
+          }
+        }
+        if(!map&&y>base){
+          bar(p,m.black,point(.328,y,.12),point(.672,y,.12),.89,.20,n);
+          for(let i=-2;i<=2;i++)bar(p,m.mullion,point(.328,y+i*.155,.24),point(.672,y+i*.155,.24),.036,.05,n);
+        }
+      }
+    }else{
+      const c=ha>hb?0:1,r=1-c;
+      for(let y=low(r);y<high(r)-.1;y+=tier){
+        cover(c,y+tier/2,r,y+tier,1.17);
+        if(y+tier<high(r)-1)cover(r,y+tier,c,y+tier*1.5,1.17);
+      }
+    }
   }
-  for (const sign of [-1,1]) {
-    polygon(base,"reflecting_pool",[
-      v(sign*27,.075,22),v(sign*36,.075,22),v(sign*36,.075,-25)
-    ],new T.MeshStandardMaterial({color:water.color,roughness:.32,side:T.DoubleSide}));
+  function skylight(p,a,b,h){
+    const A=a.clone().setY(h),B=b.clone().setY(h),C=v(0,h+tier/2,0);
+    const normal=C.clone().sub(A).cross(B.clone().sub(A)).normalize();
+    const at=(u,t,lift=0)=>A.clone().lerp(B,u).lerp(C,t).addScaledVector(normal,lift);
+    panel(p,m.roof,[A,C,B],[0,0,.5,.7,1,0],"sloping_glass");
+    if(map)return;
+    for(let j=1;j<26;j++){
+      const t=j/26;
+      bar(p,m.metal,at(0,t,.09),at(1,t,.09),.087,.13,normal);
+    }
+    for(let j=1;j<36;j++){
+      const u=j/36,t=Math.min(u,1-u)*2;
+      bar(p,m.metal,at(u,0,.12),at(u<.5?0:1,t,.12),j%3?.075:.145,.16,normal);
+    }
+    for(let side=0;side<=1;side++)bar(p,m.frames,at(side,0,.19),at(side,1,.19),.89,.31,normal);
+    bar(p,m.metal,at(0,0,.18),at(1,0,.18),.84,.44,normal);
   }
-  for (let i=0;i<6;i++) {
-    addBox(base,"entry_step",[24,.18,1.45],[0,.09+i*.17,36-i*1.39],granite);
+  const names=["north","east","south","west"];
+  for(let i=0;i<4;i++){
+    const a=corners[i],b=corners[(i+1)%4],h=tops[i],p=g(names[i]+"_shaft");
+    shafts.push({p,dir:a.clone().add(b).normalize()});
+    curtain(p,a,b,h,h);
+    curtain(p,b,center,h,h+tier/2,u=>tops[(i+1)%4]+u*tier/2);
+    curtain(p,center,a,h+tier/2,h,u=>tops[(i+3)%4]+(1-u)*tier/2);
+    skylight(p,a,b,h);
   }
-  tower.add(base);
-
-  tower.userData.setSeparation = amount => {
-    for (const {group,direction} of shafts) group.position.copy(direction).multiplyScalar(amount * 42);
+  const crown=g("twin_masts",shafts[2].p);
+  const r=8.45,z=8.58;
+  for(const s of [-1,1]){
+    const x=s*r;
+    for(const [lo,hi,radius] of [[305,318,.55],[318,341,.398],[341,359,.305],[359,367.4,.223]])
+      cyl(crown,m.frames,radius,hi-lo,x,(lo+hi)/2,z);
+    if(!map)for(let y=308;y<367;y+=3.3){
+      cyl(crown,m.mullion,y<318?.62:y<341?.45:.34,.127,x,y,z);
+      if(y<321)cyl(crown,m.metal,.097,3.3,x-s*.71,y+1.65,z);
+    }
+    bar(crown,m.frames,v(x,306.5,z),v(-x,323.55,z),.36,.36,null,true);
+    if(!map){
+      for(let i=0;i<19;i++)box(crown,m.metal,.65,.07,.091,x-s*.51,308+i*.73,z);
+      const beacon=new T.MeshBasicMaterial({color:0xff6642});
+      cyl(crown,beacon,.25,.33,x,367.22,z);
+    }
+  }
+  for(const y of [306.5,323.55])bar(crown,m.frames,v(-r,y,z),v(r,y,z),.412,.412,null,true);
+  if(!map){
+    for(const x of [-7.7,7.7])box(crown,m.metal,2.43,.21,1.68,x,307.17,z);
+    for(let j=0;j<8;j++)box(crown,m.mullion,12-j*1.5,.20,.42,0,307+j,7.5-j);
+  }
+  window.buildBocPodium({T,map,m,g,v,box,cyl,bar,mesh,panel,add,random});
+  for(const {p,geo,mat,ms} of batches.values()){
+    const node=new T.InstancedMesh(geo,mat,ms.length);
+    ms.forEach((matrix,i)=>node.setMatrixAt(i,matrix));
+    node.castShadow=node.receiveShadow=!map&&!mat.transparent&&!mat.isMeshBasicMaterial;
+    p.add(node);
+  }
+  root.userData.setSeparation=value=>{
+    for(const {p,dir} of shafts)p.position.copy(dir).multiplyScalar(value*42);
+    for(const part of infill)part.visible=value>0;
   };
-  return tower;
+  root.userData.setPreviewView=view=>m.twilight(view==="night");
+  root.userData.detailViews={
+    orbit:{target:[0,180,0],theta:-2.63,phi:1.42,span:403,frameWidth:162},
+    harbour:{target:[0,181,0],theta:pi,phi:1.565,span:400,frameWidth:163},
+    facet:{target:[1,114,-12],theta:-2.61,phi:1.31,span:120,frameWidth:95},
+    upward:{target:[0,104,-22],theta:pi,phi:2.54,distance:115,fieldOfView:53,mobile:{fieldOfView:66}},
+    joint:{target:[0,52.5,-26],theta:-2.58,phi:1.46,distance:19,fieldOfView:43},
+    crown:{target:[0,309,11],theta:2.24,phi:.79,span:125,frameWidth:100},
+    street:{target:[0,11,-22],theta:-2.96,phi:1.707,distance:49,fieldOfView:35,mobile:{distance:74}},
+    arch:{target:[-6.2,5.45,-26],theta:-2.41,phi:1.704,distance:27,fieldOfView:35,mobile:{distance:42,theta:-2.6,target:[-7.65,5.5,-26]}},
+    hall:{target:[0,4.07,-6],theta:pi,phi:1.657,distance:17.16,fieldOfView:48,lightScale:[.62,.16,.14],exposure:.93},
+    pool:{target:[33,4.5,5],theta:-2.92,phi:1.54,distance:22.4,fieldOfView:45,mobile:{theta:-2.91,distance:24}},
+    south:{target:[0,13,23],theta:.38,phi:1.46,distance:57,fieldOfView:35,mobile:{distance:77}},
+    night:{target:[0,180,0],theta:-2.45,phi:1.50,span:403,frameWidth:162,lightScale:[.16,.12,.18],exposure:1.02}
+  };
+  return root;
 };

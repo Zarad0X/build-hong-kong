@@ -15,6 +15,7 @@
   const viewStrip=document.getElementById("model-views");
   const modelUsage=document.getElementById("model-usage");
   const presetsByPlace={
+    boc:[["orbit","四座塔體"],["harbour","維港正立面"],["facet","斜撐與幕牆"],["upward","街角仰望"],["joint","鋁框節點"],["crown","塔冠雙桅"],["street","北側廣場"],["arch","石拱門"],["hall","拱頂門廳"],["pool","疊水庭園"],["south","南面車廊"],["night","夜景"]],
     hsbc:[["orbit","斜視"],["north","北立面"],["side","側面退台"],["plaza","地面通道"]],
     hkcec:[["harbour","維港立面"],["roof","飛翼屋頂"],["promenade","金紫荊廣場"]],
     clock:[["tower","整座鐘樓"],["clock","鐘盤與鐘亭"],["pools","水池步道"]],
@@ -210,7 +211,7 @@
     const near=vector(),far=vector(),projected=vector();
     const candidates=[];
     // Forecourts and street scenery are visible but are not building targets.
-    const landscape=new Set(["promenade","clock_promenade","expo_promenade","entrance_forecourt",
+    const landscape=new Set(["boc_gardens","promenade","clock_promenade","expo_promenade","entrance_forecourt",
       "square_paving","museum_edges_and_art_park","paterson_and_great_george_streets","studio_only_road_extension",
       "victoria_park_paths","victoria_small_fixtures","tko_scenery","tko_fittings",
       "mandarin_streets","mandarin_street_fittings","mandarin_studio_roads",
@@ -652,7 +653,11 @@
       const bridge=place.id==="tsingma";
       const bridgeShadow=bridge&&!["orbit","elevation","night","tsingyi"].includes(view);
       if(bridge)key.castShadow=renderer.shadowMap.enabled=bridgeShadow;
-      const reach=hopewellShadow?(view==="overlook"?136:view==="hillside"?84:46):bridgeShadow?(view==="section"?37:view==="rail"?46:153):garden?(view==="garden"?144:47):ferry?(["harbour","roof","night"].includes(view)?108:47):wide?272:estate?92:112;
+      const boc=place.id==="boc";
+      const lowBoc=boc&&["street","arch","pool","south"].includes(view);
+      if(boc)key.castShadow=renderer.shadowMap.enabled=lowBoc;
+      key.shadow.normalBias=lowBoc ? .016 : .046;
+      const reach=lowBoc?59:hopewellShadow?(view==="overlook"?136:view==="hillside"?84:46):bridgeShadow?(view==="section"?37:view==="rail"?46:153):garden?(view==="garden"?144:47):ferry?(["harbour","roof","night"].includes(view)?108:47):wide?272:estate?92:112;
       key.target.position.set(estate||bridgeShadow||garden||ferry||hopewellShadow?target.x:0,
         bridgeShadow||hopewellShadow?target.y:0,estate||bridgeShadow||garden||ferry||hopewellShadow?target.z:0);
       key.position.copy(defaultKeyPosition).add(key.target.position);
@@ -687,7 +692,7 @@
     return {
       open,
       setView,
-      setSeparation(value){model?.userData.setSeparation?.(value);draw();}
+      setSeparation(value){model?.userData.setSeparation?.(value);renderer.shadowMap.needsUpdate=key.castShadow;draw();}
     };
   }
 

@@ -1,10 +1,10 @@
 window.HK_LANDMARKS = [
   {
     id:"boc", name:"中銀大廈", english:"Bank of China Tower", district:"中環", year:1990,
-    coordinates:[114.1615688,22.2792677], heading:15.9, height:367.4, breadth:74, color:"#9ad5ec",
-    shape:"四個三角塔體逐級退台，銀色斜框貫穿玻璃幕牆。",
+    coordinates:[114.1615688,22.2792677], heading:15.9, height:367.4, breadth:96, thumbnailVersion:2, color:"#9ad5ec",
+    shape:"四座三角柱逐級收窄，銀色斜撐越過斜面天窗，雙桅立於塔冠。",
     credit:"貝聿銘 · Pei Cobb Freed & Partners",
-    sources:[["設計圖與照片","https://pcf-prod.typeco.de/projects/bank-of-china-tower/"],["高度資料","https://bocgroup.com/en/aboutus/corpprofile/boctower.html"],["地圖輪廓","https://www.openstreetmap.org/way/25604760"]],
+    sources:[["設計圖與照片","https://pcf-prod.typeco.de/projects/bank-of-china-tower/"],["高度資料","https://www.bochk.com/en/aboutus/corpprofile/boctower.html"],["幕牆工程","https://www.permasteelisagroup.com/historic-project/bank-of-china-tower/"],["地圖輪廓","https://www.openstreetmap.org/way/25604760"]],
     azimuth:-2.63, focusZoom:16.05, pinBearing:36
   },
   {

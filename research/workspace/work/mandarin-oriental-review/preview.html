@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Mandarin Oriental reference review</title>
+<style>body{margin:0;background:#1d303d}canvas{display:block;width:100vw;height:100vh}</style>
+<script src="../build-hong-kong/dist/vendor/three.min.js"></script>
+<script src="../build-hong-kong/dist/mandarin-oriental.js"></script></head><body><script>
+const s=new THREE.Scene(), landmark=buildMandarinOriental();
+const key=new THREE.DirectionalLight(0xffead0,2.3);
+const rim=new THREE.DirectionalLight(0xb5e1ff,1.5);
+key.position.set(-100,230,170);rim.position.set(135,190,-100);
+s.add(landmark,new THREE.HemisphereLight(0xd8edff,0x717f86,2.45),key,rim);
+s.background=new THREE.Color(0x1d303d);
+const r=new THREE.WebGLRenderer({antialias:true,alpha:false});
+r.toneMapping=THREE.ACESFilmicToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;
+r.setPixelRatio(window.devicePixelRatio||1);
+r.setSize(innerWidth,innerHeight,false);
+document.body.append(r.domElement);
+window.review=(view)=>{
+  const shot=landmark.userData.detailViews[view];
+  landmark.userData.setPreviewView(view);
+  const target=new THREE.Vector3(...shot.target),aspect=innerWidth/innerHeight;
+  const span=Math.max(shot.span||0,(shot.frameWidth||0)/aspect);
+  const camera=shot.distance?new THREE.PerspectiveCamera(shot.fieldOfView,aspect,.15,650):
+    new THREE.OrthographicCamera(-span*aspect/2,span*aspect/2,span/2,-span/2,.05,4200);
+  camera.position.copy(target).add(new THREE.Vector3().setFromSphericalCoords(shot.distance||950,shot.phi,shot.theta));
+  camera.lookAt(target);r.toneMappingExposure=shot.exposure??1.12;r.render(s,camera);
+};
+window.photoQa=landmark;
+review(new URLSearchParams(location.search).get("view")||"connaught");
+</script></body></html>

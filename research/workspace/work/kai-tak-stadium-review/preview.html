@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Kai Tak Stadium model review</title>
+<style>
+  html,body{width:100%;height:100%;margin:0;overflow:hidden}
+  body{background:radial-gradient(ellipse at 50% 38%,#273d48 0%,#172a34 58%,#10212c 100%)}
+  canvas{display:block;width:100%;height:100%}
+</style>
+</head>
+<body>
+<script src="../build-hong-kong/dist/vendor/three.min.js"></script>
+<script src="../build-hong-kong/dist/kai-tak-stadium.js"></script>
+<script>
+const T=THREE,scene=new T.Scene(),model=buildKaiTakStadium();
+scene.add(model,new T.HemisphereLight(0xd8edff,0x717f86,2.45));
+const key=new T.DirectionalLight(0xffead0,2.3),rim=new T.DirectionalLight(0xb5e1ff,1.5);
+key.position.set(-100,230,170);
+rim.position.set(135,190,-100);
+scene.add(key,rim);
+const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+renderer.outputColorSpace=T.SRGBColorSpace;
+renderer.toneMapping=T.ACESFilmicToneMapping;
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+document.body.append(renderer.domElement);
+const extra={
+  plan:{target:[0,20,-17],theta:0,phi:.001,span:425,frameWidth:350},
+  north:{target:[0,19,-39],theta:3.14,phi:1.43,span:135,frameWidth:294},
+  east:{target:[0,22,0],theta:1.57,phi:1.32,span:145,frameWidth:320},
+  west:{target:[0,20,-5],theta:-1.52,phi:1.40,span:138,frameWidth:310},
+  southeast:{target:[0,25,-23],theta:.58,phi:.96,span:286,frameWidth:360}
+};
+window.showView=(view,override)=>{
+  const shot=override??model.userData.detailViews[view]??extra[view];
+  const w=innerWidth,h=innerHeight,distance=shot.distance??950;
+  const target=new T.Vector3(...shot.target);
+  const height=Math.max(shot.span,shot.frameWidth/(w/h));
+  const camera=shot.distance?new T.PerspectiveCamera(shot.fieldOfView,w/h,.15,650):
+    new T.OrthographicCamera(-height*w/h/2,height*w/h/2,height/2,-height/2,.05,4200);
+  model.userData.setPreviewView(view);
+  if(view==="plan")document.body.style.background="#192b34";
+  else document.body.style.background="";
+  camera.position.copy(target).add(new T.Vector3().setFromSphericalCoords(distance,shot.phi,shot.theta));
+  camera.lookAt(target);
+  renderer.setSize(w,h);
+  renderer.toneMappingExposure=shot.exposure??1.03;
+  renderer.render(scene,camera);
+  return renderer.info.render;
+};
+window.review={model,scene,renderer,THREE:T};
+window.showView(new URLSearchParams(location.search).get("view")??"orbit");
+</script>
+</body>
+</html>

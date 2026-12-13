@@ -1,0 +1,426 @@
+# Build Hong Kong 資料索引
+
+按地標列出建築師、營運方、政府圖則、實景相冊與地圖資料。原始頁碼及定位資訊跟隨條目保存。
+
+- [可供程式讀取的索引](sources.json) 包含地標 ID、朝向、原始連結、可對應到檔名的網址、採集腳本及備份分卷。
+- [建模及驗證筆記](MODEL-NOTES.md) 記錄量測控制點、採用的尺寸、照片近似與驗證範圍。
+- [建模與採集工作檔](workspace/work) 保留相對路徑。使用歷史腳本前，核對 Chrome、Playwright、Python 與輸入檔位置。
+- `file_urls` 由本地採集記錄建立一對一對照。相冊的其他可用圖片記在 `additional_image_or_page_urls`。網站內容可能隨時間更新，索引不保證第三方深連結長期有效。
+
+用地標 ID 找來源，例如 K11 MUSEA。
+
+```sh
+jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' research/sources.json
+```
+
+## 中銀大廈 · `boc`
+
+- [設計圖與照片](<https://pcf-prod.typeco.de/projects/bank-of-china-tower/>)
+- [高度資料](<https://bocgroup.com/en/aboutus/corpprofile/boctower.html>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/25604760>)
+
+## 滙豐總行大廈 · `hsbc`
+
+- [Arup 結構圖](<https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-1985-issue-4.pdf#page=4>)
+- [Foster 原圖](<https://www.moma.org/collection/works/361>)
+- [滙豐施工照片](<https://history.hsbc.com/collections/snapshots/housing-the-bank/taking-shape-1986-hong-kong-head-office>)
+- [高度資料](<https://www.skyscrapercenter.com/building/hong-kong-and-shanghai-bank/2408>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/295407347>)
+
+## 香港會議展覽中心新翼 · `hkcec`
+
+- [SOM 設計與照片](<https://www.som.com/projects/hong-kong-convention-and-exhibition-centre/>)
+- [原新翼平面](<https://www.usmodernist.org/WORLD/WA-1998-71.pdf#page=94>)
+- [中庭擴建](<https://www.wongouyang.com/projects/hong-kong-convention-and-exhibition-centre/>)
+- [海濱實景](<https://www.eoc.org.hk/s/thewayweare/en/Photo.asp?ID=20>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/26490011>)
+
+## 尖沙咀鐘樓 · `clock`
+
+- [法定古蹟資料](<https://www.amo.gov.hk/en/historic-buildings/monuments/kowloon/monuments_43/index.html>)
+- [歷史圖則及立面](<https://www.amo.gov.hk/filemanager/amo/common/download-area/pamphlet/clock_tower.pdf#page=3>)
+- [鐘盤及鐘亭資料](<https://www.hkculturalcentre.gov.hk/en/hkcc/TSTClockTower/AmazingFacts.html>)
+- [水池及塔身實景](<https://commons.wikimedia.org/wiki/File:Former_Kowloon-Canton_Railway_Clock_Tower,_Tsim_Sha_Tsui_(Hong_Kong).jpg>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/37664321>)
+
+## M+ 博物館 · `mplus`
+
+- [樓層與天台平面](<https://webmedia.mplus.org.hk/documents/202611-mplus-map-en.pdf#page=7>)
+- [出入口與天台通道](<https://webmedia.westkowloon.hk/documents/mplus-access-guide-202610-en-tagged-20261023.pdf#page=12>)
+- [海景廊架](<https://webmedia.mplus.org.hk/documents/individual-venue-fact-sheet-combined-en_SNN8qmi.pdf#page=10>)
+- [博物館設計與陶瓦](<https://www.mplus.org.hk/en/the-building/design/>)
+- [建築師圖與照片](<https://www.herzogdemeuron.com/projects/415-m-plus/>)
+- [建築尺寸](<https://www.mplus.org.hk/en/the-building/facts-stats/>)
+- [媒體幕牆系統](<https://iart.ch/en/work/mplus>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/549702815>)
+
+## 銅鑼灣 DON DON DONKI · `donki`
+
+- [門店官方資料](<https://www.donki.com/en/store/shop_list.php?pref=53>)
+- [開幕外觀存檔](<https://ppih.co.jp/news/pdf/news_200623.pdf#page=2>)
+- [入口實景](<https://www.hongkong-ouchi.com/donki-cwb-daybefore/>)
+- [轉角實景](<https://www.leasinghub.com/building/jp-plaza-1108>)
+- [珠城大廈輪廓](<https://www.openstreetmap.org/way/171882806>)
+
+## 百老匯電影中心 · `bc`
+
+- [戲院官方資料](<https://www.cinema.com.hk/en/cinema/8>)
+- [原改建圖及照片](<https://www.edgedesign.com.hk/1995-broadway-cinematheque-1>)
+- [廣場立面照片](<https://www.discoverhongkong.com/eng/neighbourhoods/west-kowloon/walking-tour-through-west-kowloon-artistic-neighbourhoods.html>)
+- [入口與大堂實景](<https://commons.wikimedia.org/wiki/Category:Broadway_Cinematheque>)
+- [建築輪廓](<https://www.openstreetmap.org/way/160323956>)
+
+## 國際金融中心二期 · `ifc`
+
+- [建築師圖與實景](<https://pcparch.com/work/ifc-hong-kong>)
+- [幕牆與塔冠詳圖](<https://architecture-history.org/books/Curtain%20Walls%20-%20Recent%20Developments%20by%20Cesar%20Pelli%20and%20Associates.pdf#page=54>)
+- [結構平面及剖面](<https://www.irbnet.de/daten/iconda/CIB10120.pdf#page=2>)
+- [高度資料](<https://www.skyscrapercenter.com/building/two-international-finance-centre/205>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/25589595>)
+
+## 維園網球區 · `victoria`
+
+- [維園平面圖](<https://www.lcsd.gov.hk/en/parks/vp/download/stp_parkmap.pdf>)
+- [主場座位圖](<https://www.hktennisopen.hk/wp-content/uploads/2025/10/HKTS-VIP-Hospitality-Flyer-2025-2026_updated.pdf#page=14>)
+- [場館航拍](<https://commons.wikimedia.org/wiki/File:Victoria_Park_Tennis_and_Swimming.jpg>)
+- [網球區輪廓](<https://www.openstreetmap.org/way/962060333>)
+- [球場尺寸](<https://www.itftennis.com/media/7221/2024-rules-of-tennis-english.pdf#page=5>)
+
+## 將軍澳海濱南橋與長廊 · `tko`
+
+- [橋梁尺度與工程](<https://www.neccontract.com/projects/tseung-kwan-o-promenade-southern-bridge-hong-kong>)
+- [主跨及斜坡設計](<https://www.hewson-consulting.com/projects/tseung-kwan-o-southern-footbridge-2/>)
+- [南橋實景](<https://www.youtube.com/watch?v=s0IUhoYbsCY>)
+- [橋身與兩岸航拍](<https://www.archina.com/index.php?a=show&g=portal&id=10462&m=index>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/1068263999>)
+
+## K11 MUSEA · `k11`
+
+- [建築師圖與照片](<https://www.kpf.com/project/victoria-dockside>)
+- [入口、綠牆和露天空間](<https://www.k11musea.com/zh-cn/art-and-culture/architecture/>)
+- [石灰岩飾面](<https://stonebyportugal.com/en/projetos/k11-musea-2/>)
+- [7樓波希米亞花園](<https://www.laab.pro/en/work/bohemian-garden/>)
+- [退台花園與草坪](<https://www.fieldoperations.net/project/k11-musea>)
+- [8樓溫室與種植台](<https://www.laab.pro/en/work/nature-discovery-park/>)
+- [天台種植平面及航拍](<https://www.iflaapr.com/sites/default/files/content-files/2021%20LA%20%26%20Luminary%20Awards/IFLA%20LA%20Awards%202021%20e-publication_compressed.pdf#page=188>)
+- [海濱通道](<https://www.leighorange.com/project/visual-corridor-artwork-victoria-dockside/>)
+- [Art House 大堂設計](<https://www.oft.studio/projects/cozy-cottage-design-new-retail>)
+- [海濱金立方](<https://www.oma.com/projects/kube>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/1044263638>)
+- [景觀設計方提交的平面、航拍與完工照片](<https://iflaapr.org/sites/default/files/content-files/2021%20LA%20%26%20Luminary%20Awards/IFLA%20LA%20Awards%202021%20e-publication_compressed.pdf#page=188>)
+- [香港旅發局波希米亞花園照片](<https://www.discoverhongkong.com/tc/place-to-go/travel.guide-k11-musea.html>)
+
+## 香港文華東方酒店 · `mandarin`
+
+- [酒店外觀與地址](<https://www.mandarinoriental.com/en/hong-kong/victoria-harbour/gallery>)
+- [建築師項目檔案](<https://www.leighorange.com/wp-content/uploads/2026/08/Commercial-Lifestyle_20260920.pdf#page=34>)
+- [石階、地氈及門廊燈飾照片](<https://princeoftravel.com/reviews/mandarin-oriental-hong-kong/>)
+- [石材立面與窗格](<https://commons.wikimedia.org/wiki/Category:Exterior_of_Mandarin_Oriental,_Hong_Kong>)
+- [基座與酒店塔身](<https://www.openstreetmap.org/way/42293822>)
+- [遮打道行人天橋](<https://www.openstreetmap.org/way/242113674>)
+
+來源索引另有 13 筆檔名與網址對照。
+
+## 啟德主場館 · `kaitak`
+
+- [主場館官方資料](<https://www.kaitaksportspark.com.hk/tc/venues-spaces/kai-tak-stadium>)
+- [建築師照片](<https://populous.com/showcases/kai-tak-sports-park>)
+- [幕牆與開合屋頂](<https://www.arup.com/en-us/projects/kai-tak-stadium/>)
+- [屋頂開口尺寸](<https://www.sbp.de/en/project/kai-tak-sports-park/>)
+- [F 閘與入口實景](<https://commons.wikimedia.org/wiki/File:Kai_tak_stadium_entrance.jpg>)
+- [官方閘口平面](<https://hksevens.com/assets/uploads/uploads/images/250312_KTS-Map-General-Ticket-app-v2.8.pdf>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/609099609>)
+
+## 香港體育館（紅館） · `coliseum`
+
+- [紅館資料](<https://www.lcsd.gov.hk/tc/hkc/aboutus/abouthongkongcoliseum.html>)
+- [四面入口與廣場實景](<https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Hong+Kong+Coliseum>)
+- [入口雨棚與看台實景](<https://fpf.ccidahk.gov.hk/en/location/detail.php?id=34>)
+- [工務司署透視圖](<https://www.mplus.org.hk/tc/collection/objects/photograph-perspective-drawing-hong-kong-coliseum-19721983-hong-kong-ca15-1/>)
+- [建築剖面](<https://visuallexicon.wordpress.com/2017/10/10/hong-kong-coliseum/>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/33613733>)
+
+來源索引另有 3 筆檔名與網址對照。
+
+## 香港太空館 · `space`
+
+- [館舍與東西兩翼](<https://hk.space.museum/tc/web/spm/about-us.html>)
+- [館方外觀照片](<https://hk.space.museum/image/homepage_banner/homepage001.jpg>)
+- [紅磚台階及入口實景](<https://www.discoverhongkong.com/content/dam/dhk/data/poi/media/h/hong-kong-space-museum/hong-kong-space-museum-01.jpg>)
+- [入口與觸覺設施](<https://hk.space.museum/tc/web/spm/visit-and-facilities.html>)
+- [穹頂及西翼輪廓](<https://www.openstreetmap.org/way/184731572>)
+- [館舍用地](<https://www.openstreetmap.org/way/184731574>)
+
+來源索引另有 21 筆檔名與網址對照。
+
+## 香港文化中心 · `cultural`
+
+- [館方外觀及門廊實景](<https://www.hkculturalcentre.gov.hk/en/hkcc/aboutus/asketchofthecentre.html>)
+- [音樂廳剖面](<https://www2.lcsd.gov.hk/en/tech/common/venue_drawing/hkcc-ch-dwg.pdf#page=2>)
+- [大劇院剖面](<https://www2.lcsd.gov.hk/en/tech/common/venue_drawing/hkcc-gt-dwg.pdf#page=2>)
+- [場地平面](<https://www.hkculturalcentre.gov.hk/en/hkcc/common/images/Maps/HKCC%20Site%20Map_202212.pdf>)
+- [梳士巴利道入口](<https://cdn.nolimits.hk/wp-content/uploads/2019/02/25162708/hkcc-accessible-route-web.pdf>)
+- [主樓輪廓](<https://www.openstreetmap.org/way/37664345>)
+- [主樓、劇院和廣場平面](<https://www.lcsd.gov.hk/en/hkcc/common/b5/hiring/files/HKCC%20Site%20Map%20%28Jun%202024%29.pdf#page=1>)
+- [音樂廳剖面](<https://www.lcsd.gov.hk/en/tech/common/venue_drawing/hkcc-ch-dwg.pdf#page=2>)
+- [大劇院剖面](<https://www.lcsd.gov.hk/en/tech/common/venue_drawing/hkcc-gt-dwg.pdf#page=2>)
+- [館方外觀相冊](<https://www.lcsd.gov.hk/en/hkcc/aboutus/asketchofthecentre.html>)
+
+來源索引另有 11 筆檔名與網址對照。
+
+## 戲曲中心 · `xiqu`
+
+- [建築師實景及構造圖](<https://reveryarchitecture.com/projects/xiqu-centre/>)
+- [抬升劇院及幕牆](<https://rlp.asia/en/project/xiqu-centre/>)
+- [鋁片工程節點](<https://www.usmodernist.org/AJ/A-2019-05.pdf#page=68>)
+- [中庭座席及行人動線](<https://webmedia.westkowloon.hk/documents/xc_atrium_floorplan_202408.pdf>)
+- [建築師平面與剖面](<https://www.archdaily.com/912940/xiqu-centre-revery-architecture>)
+- [主樓輪廓](<https://www.openstreetmap.org/way/545997140>)
+
+來源索引另有 7 筆檔名與網址對照。
+
+## 香港故宮文化博物館 · `palace`
+
+- [館方建築介紹](<https://www.hkpm.org.hk/en/about/the-building>)
+- [落成外觀照片及建築平剖面](<https://www.archdaily.com/993693/hong-kong-palace-museum-rocco-design-architects-associates>)
+- [三座中庭及懸挑工程](<https://www.arup.com/projects/hong-kong-palace-museum/>)
+- [曲面鋁板外牆](<https://www.wahtungfacade.com/en/projects/%E6%95%85%E5%AE%AE%E6%96%87%E5%8C%96%E5%8D%9A%E7%89%A9%E9%A4%A8->)
+- [展館樓層及廣場導覽](<https://www.hkpm.org.hk/files/guide-map/HKPM_GuideMap_2024_V.24-1723445296.pdf>)
+- [主樓屋頂輪廓](<https://www.openstreetmap.org/way/791245504>)
+- [環評附圖，PDF 第 41–46 頁](<https://www.epd.gov.hk/eia/files/applications/en/pp_237/eia_1820/progress/action_170812/HKPM.pdf#page=42>)
+
+來源索引另有 9 筆檔名與網址對照。
+
+## 環球貿易廣場 · `icc`
+
+- [KPF 建築師資料](<https://www.kpf.com/project/international-commerce-centre>)
+- [高度、結構及工程介紹](<https://www.arup.com/en-us/projects/international-commerce-center/>)
+- [幕牆模組和龍尾](<https://www.archdaily.com/250681/international-commerce-centre-kpf>)
+- [實景、剖面與九龍站總平面](<https://www.architecturalrecord.com/articles/7887-international-commerce-centre>)
+- [塔身平面與方向](<https://www.openstreetmap.org/way/25590249>)
+
+來源索引另有 16 筆檔名與網址對照。
+
+## 山頂凌霄閣 · `peak`
+
+- [Farrells 建築師實景](<https://farrells.com/project/peak-tower/>)
+- [現有摩天台與纜車沿革](<https://www.thepeak.com.hk/en/heritage/history-of-the-peak-tower>)
+- [2006 年擴建剖面與三座露台](<https://www.hkengineer.org.hk/issue/vol34-oct2006/cover_story/>)
+- [露台平面及工程照片](<https://www.building.hk/feature/2007_0618peaktower.pdf#page=5>)
+- [第六代車身照片及軌道資料](<https://oitaf2024.com/wp-content/uploads/2024/07/OITAF-Congress-2024_Samuel-LEE_presentation-powerpoint-LOW.pdf#page=18>)
+- [凌霄閣平面定位](<https://www.openstreetmap.org/way/143716612>)
+- [山頂斜坡軌線](<https://www.openstreetmap.org/way/4338940>)
+- [山脊高程取樣](<https://elevation3d.arcgis.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer>)
+- [OSM 1117280223](<https://www.openstreetmap.org/way/1117280223>)
+- [營運方工程簡報，第六代纜車及軌道規格](<https://oitaf2024.com/wp-content/uploads/2024/07/OITAF-Congress-2024_Samuel-LEE_presentation-powerpoint-LOW.pdf#page=22>)
+
+來源索引另有 9 筆檔名與網址對照。
+
+## 大館（前中區警署建築群） · `taikwun`
+
+- [落成樓層平面、剖面與實景](<https://www.herzogdemeuron.com/projects/296-tai-kwun-centre-for-heritage-art/>)
+- [大館各座歷史建築與照片](<https://app.taikwun.hk/en/about/heritage-conservation/buildings>)
+- [古蹟導覽與各入口](<https://www.taikwun.hk/en/map-and-directory>)
+- [警察總部北立面](<https://www.taikwun.hk/tactile-audio-interactive-experience/en-US/police-headquarters-block-north-elevation-the-making-of-authority-in-architecture>)
+- [營房四層拱廊](<https://www.taikwun.hk/tactile-audio-interactive-experience/en-US/barrack-block-witnessing-the-polices-early-development>)
+- [鑄鋁幕牆工程及構件尺寸](<https://www.arup.com/globalassets/downloads/arup-journal/arup-journal-2020-issue-2.pdf#page=6>)
+- [第四座古蹟最新工程紀錄](<https://www.taikwun.hk/en/about/heritage-conservation/construction-updates>)
+- [建築群地理外框](<https://www.openstreetmap.org/way/591035975>)
+- [古物諮詢委員會 2026 年 2 月工程進度](<https://www.aab.gov.hk/filemanager/aab/common/212meeting/aab_17_2025-26-a-en.pdf#page=1>)
+
+來源索引另有 49 筆檔名與網址對照。
+
+## 香港大學本部大樓 · `hku`
+
+- [法定古蹟沿革及庭院實景](<https://www.amo.gov.hk/tc/heritage-trails/hku-heritage-sights-and-sites/hku-heritage/index.html>)
+- [1910 年北立面和一樓原圖](<https://www.alumni.hku.hk/gwhk/ch2.pdf#page=9>)
+- [四院現況平面和陸佑堂](<https://www.civil.hku.hk/cpd/laram/Innotech_Forum_Venue_New.pdf#page=1>)
+- [正門花崗石梯實景](<https://www.cedars.hku.hk/registration-and-induction/files/Registration_Route.pdf#page=2>)
+- [陸佑堂室內實景](<https://caes.hku.hk/conference2026/files/2026/05/LYH-1024x768.jpeg>)
+- [港大文物與校園實景](<https://www.giving.hku.hk/named-building/main-building>)
+- [地圖輪廓及四個內院](<https://www.openstreetmap.org/relation/2424275>)
+- [香港古物古蹟辦事處港大古蹟資料與內院照片](<https://www.amo.gov.hk/en/heritage-trails/hku-heritage-sights-and-sites/hku-heritage/index.html>)
+
+來源索引另有 24 筆檔名與網址對照。
+
+## 香港摩天輪 · `wheel`
+
+- [摩天輪及海濱公園](<https://www.hkow.hk/zh-hk>)
+- [製造商尺寸與營運實景](<https://www.dutchwheels.com/en/portfolio/hong-kong-observation-wheel>)
+- [雙輪緣、支架與吊艙工程圖](<https://www.hfc.org.hk/filemanager/files/TFHK_20140519_ppt_item4.pdf#page=9>)
+- [月台及海濱用地平面](<https://www.hfc.org.hk/filemanager/files/TFHK_20160525_ppt_item5.pdf#page=37>)
+- [水晶吊艙](<https://www.aia.com.hk/zh-hk/aia-alta/privilege-observation-wheel-crystal-gondola>)
+- [夜間燈光](<https://www.geg.asia/aboutus>)
+- [基座地圖定位](<https://www.openstreetmap.org/way/323202868>)
+- [第九號公共碼頭雨棚](<https://www.canon.com.hk/en/club/article/itemDetail.do?itemId=10316>)
+- [第十號公共碼頭現況照片](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Public_Pier_10,_Central_2025.jpg>)
+
+來源索引另有 10 筆檔名與網址對照。
+
+## 嗇色園黃大仙祠 · `wts`
+
+- [嗇色園歷史與殿宇](<https://www2.siksikyuen.org.hk/en/aboutssy/history>)
+- [軸線、牌坊、屋脊及殿內照片](<https://www.eduhk.hk/religious-buildings/ssy-teachers.html>)
+- [園區平面](<https://www.tichk.org/sites/default/files/2021-03/2018_12_03c.pdf#page=2>)
+- [雲龍階石的彩繪](<https://www.youtube.com/watch?v=TKKSouWYZaM>)
+- [從心苑蓮池觀音](<https://www2.siksikyuen.org.hk/religious-affairs/news/content/2024/01/30/6ab212ca-fa8e-4538-9f76-042191b91c85>)
+- [園林及大殿現況](<https://scholars.cityu.edu.hk/ws/portalfiles/portal/316851636/308451688.pdf#page=7>)
+- [大殿輪廓](<https://www.openstreetmap.org/way/264463013>)
+
+## 美荷樓 · `mhh`
+
+- [歷史建築與活化項目](<https://www.heritage.gov.hk/tc/about-us/revitalisation-scheme/mei-ho-house/index.html>)
+- [原建築測繪平面與立面](<https://www.heritage.gov.hk/filemanager/heritage/sc/content_56/Resource_kit_Mei_Ho_House.pdf#page=38>)
+- [保育方案與新中座平面](<https://www.amo.gov.hk/filemanager/amo/common/form/MHH-HIA.pdf#page=70>)
+- [竣工外觀及公共走廊](<https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/heritage_2021.pdf#page=136>)
+- [庭院、茶座及花槽實景](<https://fpf.ccidahk.gov.hk/tc/location/detail.php?id=1654>)
+- [生活館現況及示範單位](<https://www.yha.org.hk/zh/our-services/mei-ho-house-revitalisation-project/exhibition/>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/151356145>)
+- [活化地下、低層和標準層圖則](<https://www.amo.gov.hk/filemanager/amo/common/form/MHH-HIA.pdf#page=69>)
+
+## 天壇大佛 · `tian`
+
+- [寶蓮禪寺佛像造型、鑄造及修復紀錄](<https://www.plm.org.hk/eng/buddha.php>)
+- [主殿剖面和施工照片](<https://www.hkengineer.org.hk/upload/issue/13864/pdf/60ed3bac92279.pdf#page=37>)
+- [佛身 26.4 米與木魚峰](<https://www.islands.gov.hk/en/explores-tai-o-tian-tan-buddha-statue.php>)
+- [地政總署 5 米地形資料](<https://data.gov.hk/en-data/dataset/hk-landsd-openmap-5m-grid-dtm>)
+- [昂坪廣場、地壇與大佛中軸](<https://www.tourism.gov.hk/resources/tc_chi/paperreport_doc/legco/2008-01-09/PWSC_2007-08_67_tchi.pdf#page=9>)
+- [佛像修復後實景](<https://commons.wikimedia.org/wiki/File:Tian_Tan_Buddha_2023081302.jpg>)
+- [壇台及石階地圖輪廓](<https://www.openstreetmap.org/way/45659816>)
+- [224759250](<https://www.openstreetmap.org/way/224759250>)
+- [1445426652](<https://www.openstreetmap.org/way/1445426652>)
+
+## 大澳涌棚屋與大涌橋 · `taio`
+
+- [吊橋、引橋及橋頭實景](<https://www.islands.gov.hk/en/explores-tai-o-tai-chung-bridge-tai-o-creek-pedestrian-bridge.php>)
+- [棚屋、棚頭及落水梯](<https://www.islands.gov.hk/en/explores-tai-o-tai-o-stilt-houses.php>)
+- [街市街一號歷史建築評估](<https://www.aab.gov.hk/filemanager/aab/en/content_4/20130627_en.pdf#page=6>)
+- [地政總署大澳地形圖](<https://www.landsd.gov.hk/doc/en/mapping/ehkg/MapPages/GeoPDF/IS08_TaiO.pdf>)
+- [地政總署航照](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+- [地政總署 5 米地形模型](<https://data.gov.hk/en-data/dataset/hk-landsd-openmap-5m-grid-dtm>)
+- [棚屋研究與測繪平面](<https://ira.lib.polyu.edu.hk/handle/10397/112613>)
+- [街道、橋梁與地圖輪廓](<https://www.openstreetmap.org/way/507688251>)
+
+## 中環街市 · `cm`
+
+- [活化後的建築和街道實景](<https://www.ura.org.hk/en/project/heritage-preservation-and-revitalisation/central-market>)
+- [古物諮詢委員會歷史建築評估](<https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/599_Appraisal_En.pdf>)
+- [街道、步行系統和保育圖則](<https://www.tpb.gov.hk/en/uploads/MPC/general/3-19_MainPaper.pdf>)
+- [立面、剖面和三層軸測](<https://static1.squarespace.com/static/591e6a001b631bff6312f919/t/644341135849fc12ad893e84/1682129263187/HKIPJ2022.pdf#page=60>)
+- [水磨石樓梯及復修記錄](<https://www.chinachemgroup.com/news/lifeplus-magazine/issue/02/central-markets-restoration/>)
+- [天井、檔位和通道的營運方圖則](<https://www.centralmarket.hk/data/data-local/download/Central%20Market%20Event%20Venue%20Application%20Form%20-%2020250731.pdf#page=9>)
+- [屋頂俯拍與室內設計](<https://www.archify.com/hk/archifynow/green-property-developers-environmental-design-green-building-central-market-shadow-design>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/988672084>)
+- [保留檔位數量、組別與活化審議紀錄](<https://www.tpb.gov.hk/en/meetings/MPC/Minutes/m565mpc_e.pdf#page=30>)
+
+來源索引另有 15 筆檔名與網址對照。
+
+## 1881 Heritage（前水警總部） · `heritage`
+
+- [古蹟圖則及報時塔、馬廄近照](<https://www.amo.gov.hk/en/heritage-trails/maritime-silk-road-trail/theme-2/former-marine-police-headquarters-compound/index.html>)
+- [古物古蹟辦事處測繪平面](<https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_51.pdf>)
+- [已建平台、景觀及立面對照圖](<https://www.tpb.gov.hk/en/papers/MPC/TWK/A_K1_260/A_K1_260_Plans.pdf#page=6>)
+- [營運方各層圖與海圖廣場](<https://www.1881heritage.com/floorplan.php>)
+- [活化建築師項目與實景](<https://www.atdesign.hk/project/1881-heritage-tsim-sha-shui-kowloon-retail-conservation-monument/>)
+- [舊九龍消防局與宿舍歷史建築評估](<https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/360_Appraisal_En.pdf>)
+- [實景照片與各層動線](<https://fpf.ccidahk.gov.hk/en/location/detail.php?id=1546>)
+- [地政總署航空影像](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+- [2025 年城規會綜合發展區檢討](<https://www.tpb.gov.hk/uploads/page/meetings/20250523/2025_CDA_Review_MPC_Appendix.pdf#page=15>)
+
+來源索引另有 12 筆檔名與網址對照。
+
+## 力寶中心 · `lippo`
+
+- [Wong & Ouyang 的落成相片](<https://www.wongouyang.com/projects/lippo-centre/>)
+- [Paul Rudolph Institute 的全套圖紙及落成照片](<https://www.paulrudolph.institute/198406-lippo>)
+- [M+ 收藏的首層平面及行人系統](<https://www.mplus.org.hk/en/collection/objects/first-floor-plan-bond-centre-now-lippo-centre-19841988-queensway-admiralty-hong-kong-ca16-7-5/>)
+- [第四層平面與柱網](<https://www.mplus.org.hk/en/collection/objects/fourth-floor-plan-bond-centre-now-lippo-centre-19841988-queensway-admiralty-hong-kong-ca16-7-10/>)
+- [一座中層幕牆凹口](<https://www.mplus.org.hk/en/collection/objects/twenty-first-to-twenty-third-floor-plan-tower-one-bond-centre-now-lippo-centre-19841988-queensway-admiralty-hong-kong-ca16-7-16/>)
+- [二座中層幕牆凹口](<https://www.mplus.org.hk/en/collection/objects/twenty-second-to-twenty-fifth-floor-plan-tower-two-bond-centre-now-lippo-centre-19841988-queensway-admiralty-hong-kong-ca16-7-29/>)
+- [海濱側入口、大堂和水池構造草圖](<https://www.mplus.org.hk/en/collection/archives/drawings-bond-centre-now-lippo-centre-19841988-queensway-admiralty-hong-kong-ca8-7-1/>)
+- [地政總署地形圖及建築輪廓](<https://static.csdi.gov.hk/csdi-webpage/apidoc/TopographicMapAPI>)
+
+來源索引另有 14 筆檔名與網址對照。
+
+## 西港城 · `western`
+
+- [古物古蹟辦事處古蹟檔案及屋頂照片](<https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_42/index.html>)
+- [古蹟範圍與街道的 1:500 測繪圖](<https://www.epd.gov.hk/eia/files/applications/en/pp_991/dir_6172/profile/2254%20Western%20Market_PP_Final_ENG%20text_20250627_FULL%20clean.pdf#page=37>)
+- [市區重建局保育記錄、弧拱與室內照片](<https://www.ura.org.hk/en/project/heritage-preservation-and-revitalisation/western-market>)
+- [大舞臺的宴會廳、窗花和鋼桁架照片](<https://www.clubone.com.hk/tgs.html>)
+- [地政總署地形圖](<https://static.csdi.gov.hk/csdi-webpage/apidoc/TopographicMapAPI>)
+- [市區重建局翻修前航拍](<https://www.ura.org.hk/f/publication/8640/Operating%20Review.pdf#page=29>)
+
+來源索引另有 27 筆檔名與網址對照。
+
+## 彩虹邨 · `choi`
+
+- [地政總署建築物輪廓、屋頂和地面標高](<https://portal.csdi.gov.hk/csdi-webpage/metadata/landsd_rcd_1637211194312_35158/html>)
+- [原設計團隊的屋邨圖則及檔案](<https://www.mplus.org.hk/en/collection/archives/drawings-and-photographic-materials-choi-hung-estate-19591964-clear-water-bay-road-wong-tai-sin-hong-kong-ca71-2/>)
+- [規劃署停車場位置和出入口照片](<https://www.tpb.gov.hk/en/papers/MPC/K/A_K_18/A_K_18_plans.pdf#page=3>)
+- [屋邨出入口、球場與金碧街市實景](<https://tyr-jour.hkbu.edu.hk/2023/12/12/a-glimpse-inside-hong-kongs-iconic-choi-hung-estate-amidst-redevelopment-talks/>)
+- [地政總署航空影像](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+
+來源索引另有 57 筆檔名與網址對照。
+
+## 青馬大橋 · `tsingma`
+
+- [路政署橋跨、橋塔及雙層橋面資料](<https://www.hyd.gov.hk/tc/information_corner/hyd_factsheets/doc/C_Tsing_Ma_Bridge.pdf>)
+- [工程團隊的索塔立面與橋面剖面](<https://www.wcu.edu/pmi/1997/97CO02.PDF#page=3>)
+- [橋樑設計顧問日夜實景照片](<https://yee.co.uk/tsing-ma-bridge-hong-kong/>)
+- [地政總署地形及航拍](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+- [地政總署五米數碼地面模型](<https://portal.csdi.gov.hk/csdi-webpage/dataset/landsd_rcd_1638158088368_93806>)
+- [地政總署地形圖](<https://static.csdi.gov.hk/csdi-webpage/apidoc/TopographicMapAPI>)
+
+來源索引另有 49 筆檔名與網址對照。
+
+## 南蓮園池 · `nanlian`
+
+- [教育局圓滿閣、子午橋與各木構建築資料](<https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/pshe/references-and-resources/ethics-and-religious-studies/Nan_Lian_Garden/3iv.pdf>)
+- [志蓮淨苑文化部的園池軸線和佈局說明](<https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/pshe/references-and-resources/ethics-and-religious-studies/Nan_Lian_Garden/data1.pdf#page=5>)
+- [發展局樹木與景觀地圖](<https://www.greening.gov.hk/filemanager/greening/en/content_94/Kln4_20150202_d.pdf#page=10>)
+- [施工方的園池、木構與瀑布實景](<https://www.hiphing.com.hk/en/projects/details.php?id=6>)
+- [地政總署地形與航拍](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+- [OpenStreetMap 園區、連橋及遊徑](<https://www.openstreetmap.org/way/86041251>)
+- [五米高程](<https://portal.csdi.gov.hk/csdi-webpage/dataset/landsd_rcd_1638158088368_93806>)
+
+來源索引另有 333 筆檔名與網址對照。
+
+## 尖沙咀天星碼頭 · `ferry`
+
+- [海濱事務委員會的現有碼頭照片與平剖面底圖](<https://www.hfc.org.hk/filemanager/files/TFKLN_20110531_ppt_item3b.pdf#page=6>)
+- [經營方的北星號船身尺度與照片](<https://www.eeb.gov.hk/sites/default/files/en/node5762/0236_StarFerry_FR_ES_ENG.pdf#page=9>)
+- [既有登船通道、浮躉與船艙實景](<https://railtravelstation.com/star-ferry-the-star-ferry-company-central-to-tsim-sha-tsui-by-star-ferry-lower-deck/>)
+- [地政總署地形與航拍](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+- [兩翼碼頭的開放歷史](<https://www.cityintime.hk/en/article/tsim-sha-tsui-clock-tower-ca-1937/>)
+- [地政總署數碼地圖](<https://static.csdi.gov.hk/csdi-webpage/apidoc/TopographicMapAPI>)
+
+來源索引另有 224 筆檔名與網址對照。
+
+## 合和中心 · `hopewell`
+
+- [業主立面與樓層表](<https://hopewellcentre.com/eng/pdf/HC_Brochure.pdf#page=7>)
+- [典型辦公層與兩部觀景升降機](<https://www.hopewellcentre.com/eng/pdf/HC_Floorplan_Office_Eng.pdf>)
+- [屋宇署的首層公共通道圖](<https://www.bd.gov.hk/doc/tc/resources/codes-and-references/public-open-space/HK/HKE95-map.pdf>)
+- [塔冠、圓池與現況航拍](<https://www.discoverhongkong.com/eng/place-to-go/travel.guide-hopewell-centre.html>)
+- [結構設計與高差](<https://www.istructe.org/journal/volumes/volume-59-(published-in-1981)/issue-1/hopewell-centre,-hong-kong/>)
+- [地圖圓塔輪廓](<https://www.openstreetmap.org/way/88391069>)
+- [62樓餐廳實景](<https://www.discoverhongkong.com/eng/place-to-go/travel.guide-the-grand-buffet.html>)
+- [7 樓高程](<https://www.tpb.gov.hk/en/papers/MPC/HK/A-H5-412/A-H5-412B%20Appendix-b.pdf#page=36>)
+- [CTBUH 高度](<https://www.skyscrapercenter.com/building/id/1325>)
+- [2026 年皇后大道東入口照片](<https://commons.wikimedia.org/wiki/File:HK_WC_灣仔_Wan_Chai_合和中心_Hopewell_Centre_mall_ground_floor_entrance_January_2026_N13P_01.jpg>)
+
+來源索引另有 197 筆檔名與網址對照。
+
+## 都爹利街石階及煤氣路燈 · `duddell`
+
+模型開發中。
+
+- [古物古蹟辦事處紀錄與完工照](<https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_08/index.html>)
+- [路政署文物影響評估，第 25–27 頁的踏步、石欄與煤氣燈量測](<https://www.amo.gov.hk/filemanager/amo/common/form/HIA_Report_Duddell_Street.pdf#page=25>)
+- [修復記錄，第 177–185 頁的石牆掃描、石欄與燈具](<https://www.amo.gov.hk/filemanager/amo/common/form/2022_AMO_Summit-EN.pdf#page=177>)
+- [香港電影服務統籌科實景相冊](<https://fpf.ccidahk.gov.hk/en/location/detail.php?id=146>)
+- [燈具製造商的 Rochester 型號記錄](<https://williamsugghistory.co.uk/lighting/street-lamps/rochester-littleton-2/>)
+- [石階地圖輪廓](<https://www.openstreetmap.org/way/995500381>)
+
+來源索引另有 69 筆檔名與網址對照。

@@ -27,7 +27,11 @@ MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供。授權文件見 `dis
 
 `dist/` 已包含靜態網頁、程序化 3D 模型、地形、縮圖和前端函式庫，可以直接由靜態伺服器提供。以 Git 倉庫接入 Cloudflare Pages 時，將輸出目錄選為 `dist`，建置指令留空。底圖仍由 OpenFreeMap 提供。
 
-考證用的航拍、圖紙、下載快取和迭代截圖存放於本機工作區。模型使用的參考連結隨地標資料保留。
+## 建模資料與工作區
+
+- [地標來源索引](research/SOURCES.md) 按地標列出圖紙、照片、航拍和地圖頁面。[JSON 索引](research/sources.json) 也記錄可核對到原始檔名的下載網址和採集程式。
+- [建模筆記](research/MODEL-NOTES.md) 記錄採用的尺寸和對照照片。[工作檔](research/workspace/work/) 包含採集、建模、驗證腳本及未發佈的都爹利街模型。
+- [Google Drive 備份目錄](https://drive.google.com/drive/folders/1qqc6KFqw9oDm9GCz5UjuFSwVS4d24VzW) 用於存放大型圖像、測繪資料、歷次部署包和全部工作區檔案。備份附路徑及校驗清單和恢復說明。
 
 ## 滙豐總行單體
 

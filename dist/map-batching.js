@@ -8,6 +8,8 @@
 // Anything whose look depends on draw order or on its own model matrix
 // (transparent or custom-shader materials, render hooks, sheared transforms)
 // is left exactly where the generator put it.
+// Batches are also split by part size, and each model lists them smallest first
+// in userData.sizedParts, so the map can skip parts far below one pixel.
 (() => {
   "use strict";
   const T=window.THREE;
@@ -44,6 +46,28 @@
     if(geometry.drawRange.start!==0||geometry.drawRange.count!==Infinity) return false;
     return true;
   }
+
+  // Largest edge of a part's bounding box in model metres. Parts are grouped by
+  // this so the map can skip the ones that are far smaller than a pixel.
+  const classes=[.6,1.2,2.5,5,10];
+  const smallBatch=3000;
+  const extent=new T.Vector3();
+  function span(geometry,matrix){
+    if(!geometry.boundingBox) geometry.computeBoundingBox();
+    geometry.boundingBox.getSize(extent);
+    const [x,y,z]=axes(matrix);
+    return Math.max(extent.x*Math.sqrt(x),extent.y*Math.sqrt(y),extent.z*Math.sqrt(z));
+  }
+  function featureSize(node,local){
+    if(!node.isInstancedMesh) return span(node.geometry,local);
+    let size=0;
+    for(let i=0;i<node.count;i++){
+      node.getMatrixAt(i,scratch);
+      size=Math.max(size,span(node.geometry,scratch.premultiply(local)));
+    }
+    return size;
+  }
+  const sizeClass=size=>{let i=0;while(i<classes.length&&size>=classes[i])i++;return i;};
 
   function signature(geometry){
     const parts=[geometry.index?"i":"n"];
@@ -110,6 +134,8 @@
     const toLocal=new T.Matrix4().copy(model.matrixWorld).invert();
     const shared=new Map();
     const pickable=[];
+    const sized=[];
+    const keep=(mesh,size)=>{sized.push({mesh,size});};
 
     function visit(node,scenery,ordered){
       if(!node.visible) return;
@@ -132,23 +158,27 @@
           } else eligible=true;
           if(eligible){
             const tinted=Boolean(node.isInstancedMesh&&node.instanceColor);
-            const key=[node.geometry.id,node.material.id,node.renderOrder,scenery?1:0,flipped?1:0].join("_");
+            const size=featureSize(node,local),tier=sizeClass(size);
+            const key=[node.geometry.id,node.material.id,node.renderOrder,scenery?1:0,flipped?1:0,tier].join("_");
             let group=shared.get(key);
             if(!group) shared.set(key,group={geometry:node.geometry,material:node.material,
-              renderOrder:node.renderOrder,scenery,flipped,entries:[],tinted:false});
+              renderOrder:node.renderOrder,scenery,flipped,tier,entries:[],tinted:false});
             group.tinted||=tinted;
-            group.entries.push({mesh:node,matrix:local});
+            group.entries.push({mesh:node,matrix:local,size});
             return;
           }
         }
         if(!scenery) pickable.push(node);
+        if(!node.children.length&&node.layers.mask===1&&node.geometry?.attributes?.position&&!node.isSkinnedMesh)
+          keep(node,featureSize(node,new T.Matrix4().multiplyMatrices(toLocal,node.matrixWorld)));
       }
       for(const child of node.children) visit(child,scenery,ordered);
     }
     for(const child of model.children) visit(child,isScenery(model.name),false);
 
     let mirrored;
-    function place(mesh,group){
+    function place(mesh,group,entries){
+      keep(mesh,entries.reduce((most,entry)=>Math.max(most,entry.size),0));
       mesh.renderOrder=group.renderOrder;
       mesh.matrixAutoUpdate=false;
       if(group.flipped){
@@ -163,24 +193,43 @@
     }
     const singles=new Map();
 
+    const pool=(group,layout,entry)=>{
+      const key=[group.material.id,group.renderOrder,group.scenery?1:0,group.flipped?1:0,group.tier,layout].join("_");
+      let single=singles.get(key);
+      if(!single) singles.set(key,single={...group,entries:[]});
+      single.entries.push(entry);
+    };
     for(const group of shared.values()){
       const {entries}=group;
       if(group.flipped) for(const entry of entries) entry.matrix.premultiply(mirror);
+      // A handful of small copies costs less as plain triangles than as its own draw.
+      const layout=!group.tinted&&signature(group.geometry);
+      let vertices=0;
+      for(const {mesh} of entries) vertices+=group.geometry.attributes.position.count*(mesh.isInstancedMesh?mesh.count:1);
+      if(layout&&vertices<=smallBatch&&(entries.length>1||entries[0].mesh.isInstancedMesh)){
+        for(const {mesh,matrix,size} of entries){
+          if(!mesh.isInstancedMesh){pool(group,layout,{mesh,matrix,size});continue;}
+          for(let i=0;i<mesh.count;i++){
+            mesh.getMatrixAt(i,scratch);
+            pool(group,layout,{mesh,matrix:scratch.clone().premultiply(matrix),size});
+          }
+        }
+        continue;
+      }
       if(entries.length===1){
-        const {mesh,matrix}=entries[0];
+        const {mesh,matrix,size}=entries[0];
         if(mesh.isInstancedMesh){
+          keep(mesh,size);
           if(!group.scenery) pickable.push(mesh);
           continue;
         }
         const layout=signature(mesh.geometry);
-        const key=layout&&[group.material.id,group.renderOrder,group.scenery?1:0,group.flipped?1:0,layout].join("_");
-        if(!key){
+        if(!layout){
+          keep(mesh,size);
           if(!group.scenery) pickable.push(mesh);
           continue;
         }
-        let single=singles.get(key);
-        if(!single) singles.set(key,single={...group,entries:[]});
-        single.entries.push({mesh,matrix});
+        pool(group,layout,{mesh,matrix,size});
         continue;
       }
       // A plain mesh may only join an instanced draw when its transform has no shear.
@@ -189,9 +238,9 @@
         if(entry.mesh.isInstancedMesh||unsheared(entry.matrix)) instanced.push(entry);
         else rest.push(entry);
       }
-      for(const {mesh} of rest) if(!group.scenery) pickable.push(mesh);
+      for(const {mesh,size} of rest){keep(mesh,size);if(!group.scenery) pickable.push(mesh);}
       if(instanced.length<2){
-        for(const {mesh} of instanced) if(!group.scenery) pickable.push(mesh);
+        for(const {mesh,size} of instanced){keep(mesh,size);if(!group.scenery) pickable.push(mesh);}
         continue;
       }
       let count=0;
@@ -218,19 +267,22 @@
       }
       batch.instanceMatrix.needsUpdate=true;
       if(batch.instanceColor) batch.instanceColor.needsUpdate=true;
-      place(batch,group);
+      place(batch,group,instanced);
     }
 
     for(const single of singles.values()){
       if(single.entries.length<2){
+        keep(single.entries[0].mesh,single.entries[0].size);
         if(!single.scenery) pickable.push(single.entries[0].mesh);
         continue;
       }
       const baked=bake(single.entries,single.material);
       for(const {mesh} of single.entries) mesh.removeFromParent();
-      place(baked,single);
+      place(baked,single,single.entries);
     }
     model.updateMatrixWorld(true);
+    // Smallest first, so a single cursor can hide and restore parts as the view changes.
+    model.userData.sizedParts=sized.sort((a,b)=>a.size-b.size);
     return pickable;
   };
 })();

@@ -5,6 +5,8 @@
   const landmarks=window.HK_LANDMARKS;
   const byId=new Map(landmarks.map(item=>[item.id,item]));
   const mapMessage=document.getElementById("map-message");
+  const progress=document.getElementById("build-progress");
+  const hoverName=document.getElementById("hover-name");
   const detail=document.getElementById("detail");
   const mode=document.getElementById("mode");
   const mapRotation=document.getElementById("map-rotation");
@@ -139,6 +141,8 @@
     current=place;
     for(const [id,control] of placeControls)
       control.setAttribute("aria-pressed",String(id===place?.id));
+    // The list scrolls on its own beside the map on wide screens.
+    if(place&&!smallScreen()) placeControls.get(place.id)?.scrollIntoView({block:"nearest"});
     detail.hidden=!place;
     if(!place) return;
     document.getElementById("detail-meta").textContent=`${place.district} · ${place.year}`;
@@ -265,6 +269,24 @@
     lighting(scene);
     const isScenery=name=>landscape.has(name);
     const lods=[],cache=window.createExteriorCache(release);
+    // Parts of the distant models that would cover well under a pixel are not drawn.
+    // They are switched by layer, leaving each generator's own visibility flags alone.
+    // A part returns before it reaches the size at which it was dropped.
+    const details=[],detailPoint=new T.Vector4();
+    const dropBelow=.4,restoreAt=.5;
+    function cullDetail(projection,width){
+      const e=projection.elements;
+      const perMetre=.5*width*Math.hypot(e[0],e[8]),depthPerMetre=Math.hypot(e[3],e[7],e[11]);
+      for(const item of details){
+        const {parts}=item;
+        detailPoint.set(item.centre.x,item.centre.y,item.centre.z,1).applyMatrix4(projection);
+        // Scale at the nearest point of the landmark, in CSS pixels per metre.
+        const depth=detailPoint.w-item.radius*depthPerMetre;
+        const scale=depth>1e-9?perMetre/depth:Infinity;
+        while(item.hidden<parts.length&&parts[item.hidden].size*scale<dropBelow) parts[item.hidden++].mesh.layers.mask=0;
+        while(item.hidden>0&&parts[item.hidden-1].size*scale>=restoreAt) parts[--item.hidden].mesh.layers.mask=1;
+      }
+    }
     // Reference span in metres, then middle and high thresholds in CSS pixels.
     const levels={ferry:[116,61,139],cultural:[126,67,142],space:[91,47,111],peak:[69,42,105],icc:[62,36,86],mandarin:[52,35,72],clock:[9,11,16],hkcec:[174,108,215],hsbc:[55,38,92],mplus:[117,76,165],ifc:[57,34,80],k11:[170,115,244]};
     function addLandmark(place){
@@ -282,7 +304,10 @@
       for(const mesh of meshes) bounds.expandByObject(mesh);
       const target={place,meshes,bounds,center:bounds.getCenter(vector())};
       candidates.push(target);
-      const options={scene,base:model,target,isScenery,repaint:()=>map.triggerRepaint(),cache};
+      const whole=new T.Box3().setFromObject(model).getBoundingSphere(new T.Sphere());
+      details.push({parts:model.userData.sizedParts,centre:whole.center,radius:whole.radius,hidden:0});
+      // Close exteriors are built once the view settles, so a zoom or flight is not interrupted.
+      const options={scene,base:model,target,isScenery,repaint:()=>map.triggerRepaint(),cache,busy:()=>map.isMoving()};
       if(place.id==="boc")lods.push(window.createBocMapLod(options));
       else if(levels[place.id])lods.push(window.createLandmarkLod(options,levels[place.id]));
     }
@@ -296,10 +321,13 @@
       const queue=[...landmarks].sort((a,b)=>distance(a)-distance(b));
       const first=current&&queue.indexOf(current);
       if(first>0) queue.unshift(...queue.splice(first,1));
+      const total=queue.length;
       function step(){
         const started=performance.now();
         do addLandmark(queue.shift());
         while(queue.length&&performance.now()-started<8);
+        progress.hidden=!queue.length;
+        progress.firstElementChild.style.transform=`scaleX(${1-queue.length/total})`;
         map.triggerRepaint();
         if(queue.length) requestAnimationFrame(step);
         else done();
@@ -393,6 +421,7 @@
           ground.userData.streetEye.copy(ground.userData.facade.view.eye);
         }
         const width=map.getCanvas().clientWidth;
+        cullDetail(camera.projectionMatrix,width);
         // Three Central towers can be in view at once. Rank first to avoid
         // loading and evicting the same hidden mid-distance glazing in a loop.
         for(const lod of lods)lod.measure(camera.projectionMatrix,width,is3D);
@@ -418,12 +447,20 @@
       cancelAnimationFrame(hoverFrame);
       hoverFrame=0;
       container.classList.remove("has-building-hover");
+      hoverName.hidden=true;
     }
     map.on("mousemove",event=>{
       if(hoverFrame||map.isMoving()||event.originalEvent.buttons) return;
       hoverFrame=requestAnimationFrame(()=>{
         hoverFrame=0;
-        container.classList.toggle("has-building-hover",Boolean(pick(event.point,3)));
+        const place=pick(event.point,3);
+        container.classList.toggle("has-building-hover",Boolean(place));
+        hoverName.hidden=!place;
+        if(!place) return;
+        hoverName.textContent=place.short||place.name;
+        // Keep the name beside the pointer and inside the map.
+        const flip=event.point.x>canvas.clientWidth-190;
+        hoverName.style.transform=`translate(${Math.round(event.point.x+(flip?-14:16))}px,${Math.round(event.point.y+18)}px)${flip?" translateX(-100%)":""}`;
       });
     });
     map.on("movestart",clearHover);
@@ -530,6 +567,7 @@
       }
       ready=true;
       mapMessage.hidden=true;
+      map.on("moveend",()=>map.triggerRepaint());
       addMapRotation();
       if(current) select(current.id);
       else if(query.get("map")==="tst"||query.get("building")==="tst")focusWaterfront();

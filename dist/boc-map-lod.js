@@ -1,7 +1,7 @@
 // One lazy, static exterior per map. The middle level borrows its glazing,
 // keeping the coarse mesh and pick list until thin metalwork is resolvable.
 window.createBocMapLod=options=>window.createLandmarkLod(options,[52,30,78]);
-window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache},[span,mid,close]){
+window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,busy},[span,mid,close]){
   const T=window.THREE;
   const coarse={meshes:target.meshes,bounds:target.bounds,center:target.center};
   const original=base.userData.facade;
@@ -66,7 +66,7 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache},[s
     if(pixels>0)base.userData.tick?.();
     if(!selected){stop();if(level)change(0);return}
     if(!enhanced){
-      if(pixels>=mid*.70&&!failed&&pending===null&&cache.available())pending=idle(prepare,{timeout:220});
+      if(pixels>=mid*.70&&!failed&&pending===null&&cache.available()&&!busy?.())pending=idle(prepare,{timeout:220});
       if(pixels<mid*.60)stop();
       return;
     }

@@ -104,6 +104,16 @@ dialog::backdrop { background: #071017ab; backdrop-filter: blur(5px); }
 .separation input { max-width: 108px; accent-color: var(--gold); }
 .sources { display: flex; flex-wrap: wrap; gap: 12px; margin-left: auto; }
 .sources a { color: #d3e4e9; font-size: .78rem; text-underline-offset: 3px; }
+.build-progress { position: absolute; z-index: 3; inset: 0 0 auto 0; height: 2px; pointer-events: none; }
+.build-progress i { display: block; height: 100%; background: var(--gold); transform-origin: left; transform: scaleX(0); transition: transform .2s ease-out; }
+.hover-name { position: absolute; z-index: 2; top: 0; left: 0; pointer-events: none; white-space: nowrap; padding: 5px 9px; font-size: .8rem; font-weight: 650; letter-spacing: .04em;
+  background: #111f28f2; border: 1px solid #54656b; border-radius: 7px; box-shadow: 0 6px 18px #09121a99; }
+/* On a wide screen the map stays put and the landmark list scrolls beside it. */
+@media (min-width: 761px) {
+  .layout { height: max(100svh, 650px); min-height: 0; grid-template-rows: auto minmax(0, 1fr); }
+  .atlas { height: auto; }
+  .catalog { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #33464f transparent; }
+}
 @media (max-height: 750px) and (min-width: 761px) { .masthead { padding-top: 25px; padding-bottom: 25px; gap: 17px; } .catalog { gap: 9px; } .catalog-header { padding-top: 13px; } .place { min-height: 57px; } .thumbnail { height: 46px; } .caption { margin-top: 8px; } }
 @media (max-width: 1080px) { :root { --side-width: 286px; } .place { grid-template-columns: 49px minmax(0,1fr) auto; gap: 8px; } .thumbnail { width:49px; } .place-name { font-size:.89rem; } .place-year { font-size:.68rem; } }
 @media (max-width: 760px) {

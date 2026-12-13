@@ -13,7 +13,7 @@ const [mode, checkout] = process.argv.slice(2);
 const bundle = /^(?:landmarks\.[a-f0-9]{10}\.js|style\.[a-f0-9]{10}\.css)$/;
 
 globalThis.window = {};
-await import("../dist/landmarks.js");
+await import("../src/landmarks.js");
 const ids = window.HK_LANDMARKS.map(place => place.id);
 assert(ids.length && new Set(ids).size === ids.length, "Invalid landmark registry");
 const files = ["index.html", "icon.png", ...(await readdir(site)).filter(name => bundle.test(name))];

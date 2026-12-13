@@ -1,5 +1,5 @@
 """Loft the Wing's survey profiles into four reusable 33x33 control nets.
-Blender -b --factory-startup -P studio/tools/roof-loft.py -- dist/hkcec-roofs.js
+Blender -b --factory-startup -P studio/tools/roof-loft.py -- src/hkcec-roofs.js
 """
 import bpy,sys,json,subprocess,math
 from pathlib import Path

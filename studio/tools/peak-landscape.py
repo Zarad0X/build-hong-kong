@@ -4,7 +4,7 @@ Rebuild intermediate relief samples and three split granite forms in model axes.
 import bpy, bmesh, json, math, random
 from pathlib import Path
 
-dist = Path(__file__).resolve().parents[2] / "dist"
+dist = Path(__file__).resolve().parents[2] / "src"
 source = (dist / "peak-tower.js").read_text()
 grid = json.loads(source.split("peakTowerElevation = ",1)[1].split(";",1)[0])
 w,h = len(grid[0]), len(grid)

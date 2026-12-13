@@ -7,6 +7,6 @@
   "limit": "適用於分段線性切面。單體要保留可移動群組，地圖靜態合併後不支援移動。反射是程序化示意。",
   "retest": "從正立面和斜角對照，測試 0、50、100% 及復位後的內面可見性、塔冠歸屬、快取重開和真實地圖點選。",
   "cases": [
-    {"id":"boc","outcome":"pass","result":"2026-12-13 打包版桌面及手機模擬通過分離和復位。","evidence":["dist/bank-of-china.js","studio/evidence/boc-comparison.png","research/workspace/work/boc-v2/verify.cjs"]}
+    {"id":"boc","outcome":"pass","result":"2026-12-13 打包版桌面及手機模擬通過分離和復位。","evidence":["src/bank-of-china.js","studio/evidence/boc-comparison.png","studio/tools/archive/boc-v2/verify.cjs"]}
   ]
 }

@@ -11,11 +11,11 @@
 本地打包版一次 Chrome / Metal 取樣。三角面按場景網格和實例計數，含遮擋部分。首次計時只涵蓋生成器，沒有計入合批、編譯或顯示。桌面 1372 × 890、手機模擬 390 × 844，預熱後各旋轉 15 次的中位渲染間隔約 16.5–17 ms。結果會隨負載改變，低階真機與冷啟動卡頓仍待測。主腳本未壓縮由 1,643,579 增至 1,727,195 bytes。沒有可核實的 token 比例。
 
 - 地圖實際點選、35 個視角按鈕、縮放重返、2D/3D、跨四棟地圖快取上限兩份、單體快取三份後重開、日夜及戲院切換均在桌面和手機模擬通過。中銀獨立重跑 map-lod.cjs 和 verify.cjs，含回差、分解、門廊和拾取。本次地圖保留靜態精細外觀，單體另有局部場景及光影。
-- 共用 [makeHKFinishes](../../../dist/architectural-finishes.js) 採米制局部座標。各模型自有材質與程序生成紋理，註冊玻璃鍵名須在遠近一致，掛在材質上的 skyline 由 release 回收。模型只取參考圖的造型資訊。玻璃反射、植被、夜景和未有詳圖的細節為近似，地圖相機與單體分別校準。局部 Y 向上，原點及標高見各棟筆記。
+- 共用 [makeHKFinishes](../../../src/architectural-finishes.js) 採米制局部座標。各模型自有材質與程序生成紋理，註冊玻璃鍵名須在遠近一致，掛在材質上的 skyline 由 release 回收。模型只取參考圖的造型資訊。玻璃反射、植被、夜景和未有詳圖的細節為近似，地圖相機與單體分別校準。局部 Y 向上，原點及標高見各棟筆記。
 - [K11 肋架](../k11-arch.py)為本專案製作。Blender 5.2.3 生成 1,328 頂點、2,652 面並轉軸輸出同步 JS，重建時在倉庫根目錄執行下列指令。網頁只依賴現有 Three.js。若需回退，保留已驗收的生成檔或使用遠景柱梁分支。
 
 ```sh
-blender -b --factory-startup -P studio/tools/k11-arch.py -- dist/k11-arch.js
+blender -b --factory-startup -P studio/tools/k11-arch.py -- src/k11-arch.js
 ```
 
 ## 重跑
@@ -67,8 +67,8 @@ unset HARBOUR
 兩項原創 Blender 資產在倉庫根目錄重建，已用 5.2.3 LTS 驗證。第二條命令另需 Node.js。只發佈生成的幾何與高度修正。瀏覽器無須 Blender 或額外模型下載。
 
 ```sh
-blender -b --factory-startup -P studio/tools/guardians.py -- dist/hsbc-bronze.js
-blender -b --factory-startup -P studio/tools/roof-loft.py -- dist/hkcec-roofs.js
+blender -b --factory-startup -P studio/tools/guardians.py -- src/hsbc-bronze.js
+blender -b --factory-startup -P studio/tools/roof-loft.py -- src/hkcec-roofs.js
 ```
 
 ## 凌霄閣、ICC、香港文華東方酒店 · 2026-12-13
@@ -100,7 +100,7 @@ unset RIDGE
 
 ## 尖沙咀海濱 · 2026-12-13
 
-基準 d2065c5。地圖以新版相機回放，單體用 1408 × 789 畫布，避免按鈕換行改變投影。[定稿三組對照](../../evidence/tst-before-after.png)及[街區地圖](../../evidence/tst-map.png)。桌面與手機模擬均測試四棟投影點選、12 個街區機位、41 個單體機位、暫停和重開。手機指 390 × 844 的 Chrome 觸控模擬，低階真機仍待驗。中銀另跑 research/workspace/work/boc-v2 的 map-lod.cjs 與 verify.cjs。
+基準 d2065c5。地圖以新版相機回放，單體用 1408 × 789 畫布，避免按鈕換行改變投影。[定稿三組對照](../../evidence/tst-before-after.png)及[街區地圖](../../evidence/tst-map.png)。桌面與手機模擬均測試四棟投影點選、12 個街區機位、41 個單體機位、暫停和重開。手機指 390 × 844 的 Chrome 觸控模擬，低階真機仍待驗。中銀另跑 studio/tools/archive/boc-v2 的 map-lod.cjs 與 verify.cjs。
 
 T 為本目錄絕對路徑，HOST 與 OLD 分別指向新舊 site/，網址末尾保留斜線。先用 Blender 重建截面時須在倉庫根目錄執行，其他指令在空白輸出資料夾執行。
 

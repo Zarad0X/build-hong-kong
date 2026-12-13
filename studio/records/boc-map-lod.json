@@ -39,10 +39,10 @@
       "outcome": "pass",
       "result": "2026-12-13 桌面 Chrome 及手機模擬通過三檔切換和點選，反覆靠近只生成一次近景。",
       "evidence": [
-        "dist/boc-map-lod.js",
+        "src/boc-map-lod.js",
         "studio/landmarks/boc.md",
         "studio/evidence/boc-map-lod.png",
-        "research/workspace/work/boc-v2/map-lod.cjs"
+        "studio/tools/archive/boc-v2/map-lod.cjs"
       ]
     },
     {

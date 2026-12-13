@@ -8,7 +8,7 @@
   "retest": "同鏡位核對成像、主體點選和周邊誤點，分開記錄網格數與實際幀時間。",
   "decision": "沿用已合併到 main 的既有地圖實作。ad13c43 盤點確認跨地標減少網格。出現視覺或拾取問題時先排除該構件，重測受影響地標並保留已驗證版本。",
   "cases": [
-    {"id":"boc","outcome":"pass","result":"基準盤點的地圖網格由 238 個減至 11 個。","evidence":["dist/map-batching.js","dist/app.js","studio/evidence/hk-36-audit.csv"]},
-    {"id":"mplus","outcome":"pass","result":"基準盤點的地圖網格由 236 個減至 103 個。","evidence":["dist/map-batching.js","studio/evidence/hk-36-audit.csv"]}
+    {"id":"boc","outcome":"pass","result":"基準盤點的地圖網格由 238 個減至 11 個。","evidence":["src/map-batching.js","src/app.js","studio/evidence/hk-36-audit.csv"]},
+    {"id":"mplus","outcome":"pass","result":"基準盤點的地圖網格由 236 個減至 103 個。","evidence":["src/map-batching.js","studio/evidence/hk-36-audit.csv"]}
   ]
 }

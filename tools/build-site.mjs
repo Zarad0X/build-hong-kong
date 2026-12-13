@@ -1,4 +1,4 @@
-// Packs dist/ into a deployable folder: every landmark script is minified and joined
+// Packs src/ into a deployable folder: every landmark script is minified and joined
 // into one file in page order, so the browser makes one request instead of seventy.
 // The generators, textures and thumbnails are not altered.
 //
@@ -11,14 +11,14 @@ import {fileURLToPath} from "node:url";
 import {transform} from "esbuild";
 
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const source=path.join(root,"dist");
+const source=path.join(root,"src");
 const output=path.resolve(process.argv[2]??path.join(root,"site"));
 const stamp=text=>createHash("sha256").update(text).digest("hex").slice(0,10);
 
 let page=await readFile(path.join(source,"index.html"),"utf8");
 const tag=/[ \t]*<script defer src="(?!vendor\/)([^"?]+)(?:\?[^"]*)?"><\/script>\n/g;
 const scripts=[...page.matchAll(tag)].map(match=>match[1]);
-if(!scripts.length) throw new Error("No landmark scripts found in dist/index.html");
+if(!scripts.length) throw new Error("No landmark scripts found in src/index.html");
 
 const parts=[];
 for(const name of scripts){
@@ -38,7 +38,7 @@ page=page.replace(tag,()=>{
   return `  <script defer src="${bundleName}"></script>\n`;
 });
 const styleTag=/<link rel="stylesheet" href="style\.css[^"]*">/;
-if(!styleTag.test(page)) throw new Error("Stylesheet link not found in dist/index.html");
+if(!styleTag.test(page)) throw new Error("Stylesheet link not found in src/index.html");
 page=page.replace(styleTag,`<link rel="stylesheet" href="${cssName}">`);
 
 await rm(output,{recursive:true,force:true});

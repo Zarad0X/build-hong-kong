@@ -7,6 +7,6 @@
   "limit": "此處的左右以面對店舖時為準。其他商場要重新按街名和時間核實入口。",
   "retest": "從街角與左側入口兩個鏡位看進去，確認通道不被立面或牆體封死。",
   "cases": [
-    {"id":"donki","outcome":"pass","result":"依使用者現場經驗補出左側通道與入口，現有生成器和專用視角已保留。","evidence":["dist/donki.js","research/workspace/work/check-donki-entry.cjs"]}
+    {"id":"donki","outcome":"pass","result":"依使用者現場經驗補出左側通道與入口，現有生成器和專用視角已保留。","evidence":["src/donki.js","studio/tools/archive/check-donki-entry.cjs"]}
   ]
 }

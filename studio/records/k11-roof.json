@@ -23,8 +23,8 @@
       "result": "Sites 第 44 版修正植栽與花槽，23 個控制點及桌面與手機各 8 個視角通過。",
       "evidence": [
         "research/MODEL-NOTES.md",
-        "research/workspace/work/k11-roof-review/survey/verify.cjs",
-        "dist/k11-musea.js"
+        "studio/tools/archive/k11-roof-review/survey/verify.cjs",
+        "src/k11-musea.js"
       ]
     },
     {

@@ -1,10 +1,22 @@
 {
   "name": "build-hong-kong",
+  "version": "0.1.0",
   "private": true,
+  "description": "An interactive 3D atlas of Hong Kong, modelled procedurally one place at a time.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zarad0X/build-hong-kong.git"
+  },
+  "homepage": "https://zarad0x.github.io/build-hong-kong/",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "start": "python3 -m http.server 8765 --bind 127.0.0.1 --directory dist",
+    "start": "python3 -m http.server 8765 --bind 127.0.0.1 --directory src",
     "build": "node tools/build-site.mjs",
+    "test": "node --test tools/studio.test.mjs",
     "pages:sync": "npm run build && node tools/pages.mjs sync",
     "pages:check": "npm run build && node tools/pages.mjs check",
     "studio": "node tools/studio.mjs"

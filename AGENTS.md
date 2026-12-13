@@ -4,7 +4,7 @@
 
 ## 開工前
 
-1. 查工作樹和遠端進度，保留未完成的改動。以本私有倉庫的 `dist/` 為準。舊 Sites 版本及 `research/workspace/` 是歷史材料，避免用舊檔整批覆蓋。
+1. 查工作樹和遠端進度，保留未完成的改動。以本倉庫的 `src/` 為準，這是手寫源碼，無需建置即可執行。舊 Sites 版本和 `studio/tools/archive/` 是歷史材料，避免用舊檔整批覆蓋。
 2. 執行 `npm run studio -- find <地標ID> <問題關鍵詞>`，再用 `npm run studio -- show <記錄名>` 看適用條件、實例和限制。只讀此次相關的記錄。查 [來源索引](research/SOURCES.md) 和既有地標檔案，優先複用已核實資料。
 3. 按[製作手冊](studio/PLAYBOOK.md)選方法。規則結構用參數建模，複雜曲面與雕飾可用 Blender，Three.js 負責互動。先核實資產能否打包和載入。用 `npm run studio -- init <地標ID>` 建立工作筆記，已有檔案直接續寫。小修可只補相關段落。
 
@@ -17,5 +17,5 @@
 ## 收工與迭代
 
 - 把可重現的糾錯、失敗條件與可複用資產寫回[經驗庫](studio/EVOLUTION.md)，同一問題補舊記錄。執行 `npm run studio -- check` 和 `npm run studio -- review`。候選項經過跨地標測試、檢視差異後再升級。保留失敗證據和退回方法。
-- 正式入口是[個人網站](https://zarad0x.github.io/build-hong-kong/)。改動地圖、模型或互動後，依 [README 發佈流程](README.md#同步到個人網站)同步個人網站倉庫並核對上線結果。只改文件、研究記錄或工具時無需重發。
-- `studio/`、研究資料、備份、原始圖像和私有連結留在私有端。只公開經確認可發佈的運行檔。僅要求討論或記錄決策時，不直接重做模型。
+- 正式入口是[個人網站](https://zarad0x.github.io/build-hong-kong/)。改動地圖、模型或互動後，維護者依[發佈流程](docs/publishing.md)同步個人網站倉庫並核對上線結果。只改文件、研究記錄或工具時無需重發。貢獻者只需提交 PR，按[貢獻指南](CONTRIBUTING.md)附截圖和檢查結果。
+- 本倉庫是公開的。第三方圖紙、照片、原始圖像、備份、本機路徑和私有連結不可提交，來源只記連結。各地標的說明寫進 [docs/landmark-notes.md](docs/landmark-notes.md)，README 維持短入口。僅要求討論或記錄決策時，不直接重做模型。

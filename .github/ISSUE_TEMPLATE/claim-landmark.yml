@@ -1,0 +1,37 @@
+name: Claim a landmark
+description: Say which place you plan to build or rework, so nobody duplicates it.
+title: "Landmark: "
+labels: ["landmark"]
+body:
+  - type: input
+    id: place
+    attributes:
+      label: Place
+      description: Name in Chinese and English, and the district.
+      placeholder: 怡和大廈 Jardine House, Central
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: New or existing
+      options:
+        - New landmark
+        - Rework of an existing landmark
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What you intend to include (tower only, podium, street, interior views) and the year you are depicting.
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources you plan to use
+      description: Links to drawings, official pages, map outlines or photo sets. Links only.
+  - type: input
+    id: when
+    attributes:
+      label: Rough timing
+      description: A claim with no activity for a month may be released to someone else.

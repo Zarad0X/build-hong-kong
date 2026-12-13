@@ -22,9 +22,9 @@
       "result": "23 時 59 分到翌日零時三檔更新通過，沒有持續動畫。",
       "evidence": [
         "studio/tools/trio/minute.cjs",
-        "dist/map-batching.js",
-        "dist/clock.js",
-        "dist/app.js"
+        "src/map-batching.js",
+        "src/clock.js",
+        "src/app.js"
       ]
     }
   ]

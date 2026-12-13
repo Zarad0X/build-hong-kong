@@ -7,6 +7,6 @@
   "limit": "風格與材料按具體建築決定。離線 Cycles 對照實驗只說明渲染潛力，無法代表網頁版畫面。",
   "retest": "對照維港全景、入口、屋頂近景和獨立側面，檢查幾何本身在中性光下是否仍可信。",
   "cases": [
-    {"id":"mplus","outcome":"pass","result":"使用者認可補足幾何細節的版本，指定為後續建築的完成度下限。","evidence":["studio/evidence/mplus-geometry-refined.png","dist/mplus.js","research/workspace/work/mplus-realism/render.py"]}
+    {"id":"mplus","outcome":"pass","result":"使用者認可補足幾何細節的版本，指定為後續建築的完成度下限。","evidence":["studio/evidence/mplus-geometry-refined.png","src/mplus.js","studio/tools/archive/mplus-realism/render.py"]}
   ]
 }

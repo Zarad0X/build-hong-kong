@@ -1,4 +1,4 @@
-"""Blender -b --factory-startup -P studio/tools/k11-arch.py -- dist/k11-arch.js
+"""Blender -b --factory-startup -P studio/tools/k11-arch.py -- src/k11-arch.js
 Produce one reusable bronze gallery rib. Metres, X along passage, Z up.
 """
 import bpy, math, sys, json

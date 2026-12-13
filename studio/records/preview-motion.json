@@ -20,7 +20,7 @@
       "outcome": "pass",
       "result": "2026-12-13 兩個機位與六軸逐 0.1 秒取樣檢查通過。",
       "evidence": [
-        "dist/app.js",
+        "src/app.js",
         "studio/tools/trio/playback.cjs",
         "studio/landmarks/peak.md"
       ]
@@ -30,7 +30,7 @@
       "outcome": "pass",
       "result": "2026-12-13 匯演相位可暫停與恢復，切回靜態夜景停止更新。",
       "evidence": [
-        "dist/app.js",
+        "src/app.js",
         "studio/tools/trio/playback.cjs",
         "studio/landmarks/icc.md"
       ]

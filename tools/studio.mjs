@@ -34,7 +34,7 @@ async function load() {
         assert(["pass","fail","partial"].includes(c.outcome), "Invalid outcome");
         assert(Array.isArray(c.evidence) && c.evidence.length, "Missing evidence");
         for (const path of c.evidence) {
-          assert(nonempty(path) && /^(studio|dist|research|tools)\//.test(path) && !path.split("/").includes(".."), "Invalid evidence path");
+          assert(nonempty(path) && /^(studio|src|research|tools)\//.test(path) && !path.split("/").includes(".."), "Invalid evidence path");
           assert((await stat(join(root,path))).isFile(), "Not a file: " + path);
         }
       }

@@ -7,6 +7,6 @@
   "limit": "既有程式接收南蓮園池的場景物件與地形函數，不能獨立呼叫。其他項目需替換地塊、物種和密度。",
   "retest": "檢查路徑淨空、根部著地、臨水邊界、近景葉片和遠景重複感。",
   "cases": [
-    {"id":"nanlian","outcome":"pass","result":"現有園林植栽生成器已分組使用，僅作抽取部件的參考。","evidence":["dist/nan-lian-planting.js","research/workspace/work/nan-lian-review/check.cjs"]}
+    {"id":"nanlian","outcome":"pass","result":"現有園林植栽生成器已分組使用，僅作抽取部件的參考。","evidence":["src/nan-lian-planting.js","studio/tools/archive/nan-lian-review/check.cjs"]}
   ]
 }

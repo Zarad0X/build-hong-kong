@@ -1,0 +1,18 @@
+name: Correct a landmark
+description: Something is in the wrong place, the wrong shape or missing.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: input
+    id: place
+    attributes:
+      label: Landmark
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and what is it really like
+      description: A link to the view (`?building=<id>&view=<view>`) and a photo or source link help a lot.
+    validations:
+      required: true

@@ -1,5 +1,5 @@
 """Rebuild the two reclining lions. Local +X from haunch to muzzle, +Z up.
-Blender -b --factory-startup -P studio/tools/guardians.py -- dist/hsbc-bronze.js
+Blender -b --factory-startup -P studio/tools/guardians.py -- src/hsbc-bronze.js
 """
 import bpy, bmesh, sys, base64, struct, math
 from mathutils import Vector, Matrix

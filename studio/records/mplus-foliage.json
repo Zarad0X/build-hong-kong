@@ -22,7 +22,7 @@
       "evidence": [
         "studio/evidence/mplus-distance-study.png",
         "studio/evidence/hk-36-audit.csv",
-        "dist/mplus.js"
+        "src/mplus.js"
       ]
     },
     {

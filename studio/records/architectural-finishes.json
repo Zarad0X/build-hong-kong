@@ -38,7 +38,7 @@
       "outcome": "pass",
       "result": "雙尺寸地圖拾取、近遠切換、2D/3D 及 9 個單體視角通過。",
       "evidence": [
-        "dist/architectural-finishes.js",
+        "src/architectural-finishes.js",
         "studio/landmarks/mplus.md",
         "studio/tools/trio/atlas.cjs",
         "studio/tools/trio/README.md",
@@ -50,7 +50,7 @@
       "outcome": "pass",
       "result": "雙尺寸地圖拾取、近遠切換、2D/3D 及 10 個單體視角通過。",
       "evidence": [
-        "dist/architectural-finishes.js",
+        "src/architectural-finishes.js",
         "studio/landmarks/ifc.md",
         "studio/tools/trio/atlas.cjs",
         "studio/tools/trio/README.md",
@@ -62,7 +62,7 @@
       "outcome": "pass",
       "result": "雙尺寸地圖拾取、近遠切換、2D/3D 及 16 個單體視角通過。",
       "evidence": [
-        "dist/architectural-finishes.js",
+        "src/architectural-finishes.js",
         "studio/landmarks/k11.md",
         "studio/tools/trio/atlas.cjs",
         "studio/tools/trio/README.md",

@@ -21,7 +21,7 @@
 
 ## 2. 建立可追溯的尺度
 
-1. 固定目標年份及包含的街區範圍。先按 ID 查 [資料索引](../research/SOURCES.md)、[量測筆記](../research/MODEL-NOTES.md) 和 [登記資料](../dist/landmarks.js)。歷史 Sites 連結是舊版證據。
+1. 固定目標年份及包含的街區範圍。先按 ID 查 [資料索引](../research/SOURCES.md)、[量測筆記](../research/MODEL-NOTES.md) 和 [登記資料](../src/landmarks.js)。歷史 Sites 連結是舊版證據。
 2. 用業主與建築師圖則、竣工圖、修復報告核尺寸。可查[地政總署三維製圖](https://www.landsd.gov.hk/sc/survey-mapping/mapping/3d-mapping.html)、[單體化模型](https://portal.csdi.gov.hk/csdi-webpage/dataset/landsd_rcd_1671676915450_88604)和正射航拍核位置及標高。先核資料年代、精度、座標系和使用條件。設計圖與現況衝突時記下採用依據。
 3. 設米制局部原點、樓層和標高基準。登記點採 WGS84 經度在前。地圖場景的 X 向東、Y 向上、Z 向南，現有程式對局部模型繞 Y 軸轉 `-heading` 度。勿重複旋轉或把絕對海拔當作樓層高度。
 4. 以分散的牆角、柱線和樓梯定平面，另留未參與擬合的點驗證。分層查屋頂與街道。量得的偏差寫米數或像素及影像尺寸，附來源精度。無可靠比例時保留估計，避免填造實測數字。
@@ -60,7 +60,7 @@
 
 當前流程與未來升級分開處理。
 
-**現有生成器**　[models.js](../dist/models.js) 的 `buildHongKongLandmark(id, detail)` 同步回傳 Group。地圖傳 `"map"`，單體預設省略第二個參數。生成器腳本先於 `models.js` 在 [index.html](../dist/index.html) 載入。按需要更新登記、同 ID 縮圖、[app.js](../dist/app.js) 的視角、可點選範圍與陰影。新增腳本沿用打包器可識別的標籤格式。用 `?building=<id>&view=<view>` 驗直達。
+**現有生成器**　[models.js](../src/models.js) 的 `buildHongKongLandmark(id, detail)` 同步回傳 Group。地圖傳 `"map"`，單體預設省略第二個參數。生成器腳本先於 `models.js` 在 [index.html](../src/index.html) 載入。按需要更新登記、同 ID 縮圖、[app.js](../src/app.js) 的視角、可點選範圍與陰影。新增腳本沿用打包器可識別的標籤格式。用 `?building=<id>&view=<view>` 驗直達。
 
 **Blender 混合試點**　保留可編輯的來源與重建腳本。對一件特徵構件測試高模到低模、UV、[烘焙](https://docs.blender.org/manual/en/latest/render/cycles/baking.html?highlight=bake)和 GLB 匯出。用已知長度和非對稱標記核對單位、上下、正反、原點、材質和貼圖。大檔寫私有備份路徑與雜湊。
 
@@ -72,7 +72,7 @@
 
 依[驗收表](templates/landmark.md)逐項留下證據。測試原始頁和打包頁。桌面與手機分別試目錄、真實模型點選、旋轉、縮放、全部新增視角、關閉重開和深連結。測過手機模擬要標明，不能當作真機幀率。切換超過三個單體後再打開首個，核對快取釋放、動態狀態和材質。
 
-入口方向錯、樓層或樹木錯位、可見穿模、主結構與實景不符、切換後失效等問題應先修復。在證據不足之處保留近似說明。確認後按 [README](../README.md#同步到個人網站) 發佈，並將有用的經驗寫回庫中。
+入口方向錯、樓層或樹木錯位、可見穿模、主結構與實景不符、切換後失效等問題應先修復。在證據不足之處保留近似說明。確認後按 [發佈流程](../docs/publishing.md)發佈，並將有用的經驗寫回庫中。
 
 後續產品方向包括實景與同角度模型對照、可走訪的入口與室內、地形及街區連接、日夜切換、分層剖切及爆炸圖、搜尋分類、歷史時期和雙語展示。按具體任務選擇，不把整份願望清單當作每棟的前置條件。
 

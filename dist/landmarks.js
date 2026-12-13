@@ -451,5 +451,22 @@ window.HK_LANDMARKS = [
       ["兩翼碼頭的開放歷史","https://www.cityintime.hk/en/article/tsim-sha-tsui-clock-tower-ca-1937/"]
     ],
     azimuth:-.42, focusZoom:17.11, pinBearing:34
+  },
+  {
+    id:"hopewell", name:"合和中心", english:"Hopewell Centre", district:"灣仔", year:1980,
+    coordinates:[114.1715879,22.2746705], pinCoordinates:[114.17157,22.27465],
+    heading:29.45, height:222, breadth:113, color:"#bdb4a2",
+    shape:"皇后大道東與堅尼地道分別接入地下及17樓。圓塔的外置觀景升降機通往56樓，62樓設環形旋轉餐廳，塔冠上方藏着圓形泳池。",
+    credit:"胡應湘 · 雲麥郭楊建築師事務所 · Arup",
+    sources:[
+      ["業主立面與樓層表","https://hopewellcentre.com/eng/pdf/HC_Brochure.pdf#page=7"],
+      ["典型辦公層與兩部觀景升降機","https://www.hopewellcentre.com/eng/pdf/HC_Floorplan_Office_Eng.pdf"],
+      ["屋宇署的首層公共通道圖","https://www.bd.gov.hk/doc/tc/resources/codes-and-references/public-open-space/HK/HKE95-map.pdf"],
+      ["塔冠、圓池與現況航拍","https://www.discoverhongkong.com/eng/place-to-go/travel.guide-hopewell-centre.html"],
+      ["結構設計與高差","https://www.istructe.org/journal/volumes/volume-59-(published-in-1981)/issue-1/hopewell-centre,-hong-kong/"],
+      ["地圖圓塔輪廓","https://www.openstreetmap.org/way/88391069"],
+      ["62樓餐廳實景","https://www.discoverhongkong.com/eng/place-to-go/travel.guide-the-grand-buffet.html"]
+    ],
+    azimuth:-2.52, focusZoom:16.35, pinBearing:22, locationNote:"皇后大道東183號 · 堅尼地道17號"
   }
 ];

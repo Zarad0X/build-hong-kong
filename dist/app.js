@@ -59,6 +59,10 @@
       ["roof","角亭與瓦頂"],["cutaway","室內剖看"],["night","夜間街景"]],
     ferry:[["harbour","維港側兩翼"],["street","梳士巴利道入口"],["terminal","雨棚下的兩條航線"],["roof","兩翼屋頂"],
       ["hall","一樓候船通道"],["berth","雙層浮躉與跳板"],["vessel","北星號船身"],["lower","下層船艙"],["cabin","上層船艙"],["departure","離開泊位"],["night","碼頭夜景"]],
+    hopewell:[["overlook","灣仔圓塔"],["street","皇后大道東入口"],["escalators","入口扶手電梯"],
+      ["hillside","前後街道高差"],["kennedy","堅尼地道17樓入口"],["lobby","17樓升降機大堂"],
+      ["lift","雙玻璃觀景升降機"],["cabin","觀景電梯近景"],["crown","環帶塔冠"],["roof","天台圓池"],
+      ["restaurant","62樓旋轉餐廳"],["revolve","旋轉座席"],["night","環形夜景"]],
     nanlian:[["garden","園池全景"],["lotus","蓮池與子午橋"],["pavilion","圓滿閣斗栱"],["zi","子橋近景"],["waterfall","蓮池跌水"],
       ["tea","蒼塘與松茶榭"],["fragrance","香海軒四合院"],["mill","水車磨坊"],["gate","烏頭門與影壁"],["link","平橋與志蓮山門"],["night","蓮池夜景"]],
     tsingma:[["orbit","兩岸與大橋"],["elevation","全橋立面"],["mawan","馬灣人工島"],["tsingyi","青衣引橋"],
@@ -236,7 +240,8 @@
       "lippo_queensway_context","lippo_fittings","lippo_footbridges","lippo_night_lighting","lippo_interior_lighting",
       "western_street_context","western_lighting","choi_hung_context","choi_hung_planting",
       "choi_hung_estate_roads","choi_hung_ground_lanes","choi_hung_street_fixtures","choi_hung_night_lighting",
-      "tsingma_landscape","tsingma_lighting","tsingma_scene_traffic","nan_lian_street_context","nan_lian_planting","nan_lian_night_lights","star_ferry_street_context","star_ferry_harbour_water","star_ferry_night_lighting"]);
+      "tsingma_landscape","tsingma_lighting","tsingma_scene_traffic","nan_lian_street_context","nan_lian_planting","nan_lian_night_lights","star_ferry_street_context","star_ferry_harbour_water","star_ferry_night_lighting",
+      "hopewell_street_context","hopewell_night_lighting","hopewell_distant_skyline","hopewell_rotating_dining_room","hopewell_17f_lift_lobby"]);
     lighting(scene);
     for(const place of landmarks){
       const model=window.buildHongKongLandmark(place.id,"map");
@@ -599,14 +604,18 @@
       const ferry=place.id==="ferry";
       if(ferry&&view==="departure")key.castShadow=renderer.shadowMap.enabled=false;
       else if(ferry)key.castShadow=renderer.shadowMap.enabled=true;
+      const hopewell=place.id==="hopewell";
+      const hopewellShadow=hopewell&&["overlook","street","escalators","hillside","kennedy","crown","roof"].includes(view);
+      if(hopewell)key.castShadow=renderer.shadowMap.enabled=hopewellShadow;
       const garden=place.id==="nanlian";
       const estate=place.id==="choi";
       const wide=estate&&(view==="overview"||view==="roofs");
       const bridge=place.id==="tsingma";
       const bridgeShadow=bridge&&!["orbit","elevation","night","tsingyi"].includes(view);
       if(bridge)key.castShadow=renderer.shadowMap.enabled=bridgeShadow;
-      const reach=bridgeShadow?(view==="section"?37:view==="rail"?46:153):garden?(view==="garden"?144:47):ferry?(["harbour","roof","night"].includes(view)?108:47):wide?272:estate?92:112;
-      key.target.position.set(estate||bridgeShadow||garden||ferry?target.x:0,bridgeShadow?target.y:0,estate||bridgeShadow||garden||ferry?target.z:0);
+      const reach=hopewellShadow?(view==="overlook"?136:view==="hillside"?84:46):bridgeShadow?(view==="section"?37:view==="rail"?46:153):garden?(view==="garden"?144:47):ferry?(["harbour","roof","night"].includes(view)?108:47):wide?272:estate?92:112;
+      key.target.position.set(estate||bridgeShadow||garden||ferry||hopewellShadow?target.x:0,
+        bridgeShadow||hopewellShadow?target.y:0,estate||bridgeShadow||garden||ferry||hopewellShadow?target.z:0);
       key.position.copy(defaultKeyPosition).add(key.target.position);
       Object.assign(key.shadow.camera,{left:-reach,right:reach,top:reach-4,bottom:4-reach,near:bridgeShadow?16:wide?28:100,far:bridgeShadow?590:wide?660:420});
       key.shadow.camera.updateProjectionMatrix();

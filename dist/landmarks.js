@@ -437,5 +437,19 @@ window.HK_LANDMARKS = [
       ["OpenStreetMap 園區、連橋及遊徑","https://www.openstreetmap.org/way/86041251"]
     ],
     azimuth:-.57, focusZoom:16.77, pinBearing:-14
+  },
+  {
+    id:"ferry", name:"尖沙咀天星碼頭", english:"Tsim Sha Tsui Star Ferry Pier", district:"尖沙咀", year:1958,
+    coordinates:[114.16858,22.29386], pinCoordinates:[114.1684650,22.2935691], heading:36.95, height:14, breadth:120, color:"#648978",
+    shape:"兩條雙層指狀碼頭伸入維港，西翼往中環，東翼往灣仔。可查看雨棚下的入口、候船層、雙層浮躉，以及北星號的綠白船身、開放船艙與雙向木座椅。",
+    credit:"西翼 1957 年啟用 · 1958 年兩翼全開 · 北星號全長 35.63 米",
+    sources:[
+      ["海濱事務委員會的現有碼頭照片與平剖面底圖","https://www.hfc.org.hk/filemanager/files/TFKLN_20110531_ppt_item3b.pdf#page=6"],
+      ["經營方的北星號船身尺度與照片","https://www.eeb.gov.hk/sites/default/files/en/node5762/0236_StarFerry_FR_ES_ENG.pdf#page=9"],
+      ["既有登船通道、浮躉與船艙實景","https://railtravelstation.com/star-ferry-the-star-ferry-company-central-to-tsim-sha-tsui-by-star-ferry-lower-deck/"],
+      ["地政總署地形與航拍","https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"],
+      ["兩翼碼頭的開放歷史","https://www.cityintime.hk/en/article/tsim-sha-tsui-clock-tower-ca-1937/"]
+    ],
+    azimuth:-.42, focusZoom:17.11, pinBearing:34
   }
 ];

@@ -408,5 +408,19 @@ window.HK_LANDMARKS = [
       ["地政總署航空影像","https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"]
     ],
     azimuth:-.54, focusZoom:16.05, pinBearing:-34
+  },
+  {
+    id:"tsingma", name:"青馬大橋", english:"Tsing Ma Bridge", district:"青衣・馬灣", year:1997,
+    coordinates:[114.074050687675,22.351118269567], heading:-16.77084359, height:210, breadth:2160, color:"#9faea3",
+    shape:"1,377 米主跨橫越馬灣海峽。上層雙向六線，下層的兩條鐵路軌道和遮蔽車道穿過鋼桁架。馬灣側跨有吊索，青衣側接四段由橋墩承托的引橋。",
+    credit:"青嶼幹線 · 1997 年通車 · 主橋 2,160 米",
+    sources:[
+      ["路政署橋跨、橋塔及雙層橋面資料","https://www.hyd.gov.hk/tc/information_corner/hyd_factsheets/doc/C_Tsing_Ma_Bridge.pdf"],
+      ["工程團隊的索塔立面與橋面剖面","https://www.wcu.edu/pmi/1997/97CO02.PDF#page=3"],
+      ["橋樑設計顧問日夜實景照片","https://yee.co.uk/tsing-ma-bridge-hong-kong/"],
+      ["地政總署地形及航拍","https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"],
+      ["地政總署五米數碼地面模型","https://portal.csdi.gov.hk/csdi-webpage/dataset/landsd_rcd_1638158088368_93806"]
+    ],
+    azimuth:.34, focusZoom:13.95, pinBearing:-17
   }
 ];

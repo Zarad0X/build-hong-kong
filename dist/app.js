@@ -57,6 +57,8 @@
     western:[["front","西港城全景"],["entrance","正門石拱"],["tram","電車街角"],["arcade","側牆紅白拱券"],
       ["stairs","角塔石樓梯"],["cloth","布藝商場"],["hall","大舞臺"],["trusses","桁架與天窗"],
       ["roof","角亭與瓦頂"],["cutaway","室內剖看"],["night","夜間街景"]],
+    tsingma:[["orbit","兩岸與大橋"],["elevation","全橋立面"],["mawan","馬灣人工島"],["tsingyi","青衣引橋"],
+      ["tower","橋塔近景"],["saddle","主纜與索鞍"],["road","上層公路"],["under","橋底桁架"],["rail","下層鐵路與車道"],["section","雙層剖面"],["night","夜間燈光"]],
     choi:[["courts","停車場天台球場"],["overview","全邨十一座"],["roofs","屋邨佈局俯瞰"],["facade","丹鳳樓彩色立面"],
       ["windows","窗格與通花磚"],["game","籃球架與球場線"],["garden","天台休憩花園"],["parking","紫薇路停車場"],["portal","金碧樓邨口"],
       ["market","金碧街市"],["night","夜間球場"]]
@@ -229,7 +231,8 @@
       "heritage_1881_streets","heritage_1881_lights","heritage_1881_fittings",
       "lippo_queensway_context","lippo_fittings","lippo_footbridges","lippo_night_lighting","lippo_interior_lighting",
       "western_street_context","western_lighting","choi_hung_context","choi_hung_planting",
-      "choi_hung_estate_roads","choi_hung_ground_lanes","choi_hung_street_fixtures","choi_hung_night_lighting"]);
+      "choi_hung_estate_roads","choi_hung_ground_lanes","choi_hung_street_fixtures","choi_hung_night_lighting",
+      "tsingma_landscape","tsingma_lighting","tsingma_scene_traffic"]);
     lighting(scene);
     for(const place of landmarks){
       const model=window.buildHongKongLandmark(place.id,"map");
@@ -516,7 +519,7 @@
       if(!models.has(spec.id)) models.set(spec.id,window.buildHongKongLandmark(spec.id));
       model=models.get(spec.id);place=spec;
       key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria"||spec.id==="coliseum"||spec.id==="cultural"||
-        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel"||spec.id==="wts"||spec.id==="mhh"||spec.id==="tian"||spec.id==="taio"||spec.id==="cm"||spec.id==="heritage"||spec.id==="lippo"||spec.id==="western"||spec.id==="choi";
+        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel"||spec.id==="wts"||spec.id==="mhh"||spec.id==="tian"||spec.id==="taio"||spec.id==="cm"||spec.id==="heritage"||spec.id==="lippo"||spec.id==="western"||spec.id==="choi"||spec.id==="tsingma";
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
       scene.add(model);
@@ -536,6 +539,7 @@
       span=Math.max(extent.y*1.17,Math.max(extent.x,extent.z)*.84);
       frameWidth=place.breadth*1.38;
       distance=950;
+      camera.far=4200;
       eyeLevel.fov=52;
       eyeLevel.far=650;
       activeCamera=camera;
@@ -585,14 +589,18 @@
         } else {
           span=shot.span;
           frameWidth=shot.frameWidth;
+          if(shot.distanceScale){distance=shot.distanceScale;camera.far=distance+4000;}
         }
       }
       const estate=place.id==="choi";
       const wide=estate&&(view==="overview"||view==="roofs");
-      const reach=wide?272:estate?92:112;
-      key.target.position.set(estate?target.x:0,0,estate?target.z:0);
+      const bridge=place.id==="tsingma";
+      const bridgeShadow=bridge&&!["orbit","elevation","night","tsingyi"].includes(view);
+      if(bridge)key.castShadow=renderer.shadowMap.enabled=bridgeShadow;
+      const reach=bridgeShadow?(view==="section"?37:view==="rail"?46:153):wide?272:estate?92:112;
+      key.target.position.set(estate||bridgeShadow?target.x:0,bridgeShadow?target.y:0,estate||bridgeShadow?target.z:0);
       key.position.copy(defaultKeyPosition).add(key.target.position);
-      Object.assign(key.shadow.camera,{left:-reach,right:reach,top:reach-4,bottom:4-reach,near:wide?28:100,far:wide?660:420});
+      Object.assign(key.shadow.camera,{left:-reach,right:reach,top:reach-4,bottom:4-reach,near:bridgeShadow?16:wide?28:100,far:bridgeShadow?590:wide?660:420});
       key.shadow.camera.updateProjectionMatrix();
       for(const button of viewStrip.querySelectorAll("button"))
         button.setAttribute("aria-pressed",String(button.dataset.modelView===view));

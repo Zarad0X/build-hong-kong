@@ -136,13 +136,14 @@ window.buildStarFerryTerminal=k=>{
     }
     for(let j=0;j<Math.ceil(spacing/9.35);j++){
       const p=along(a,b,(j+.34)/Math.ceil(spacing/9.35),0).addScaledVector(n,-.55);
+      if(Math.abs(p.x-48.1)<3.94||Math.abs(p.x+26.1)<3.73)continue;
       box(passage,m.pierWhite,p.x,(base+5.12)*.5,p.z,.33,5.12-base,.35,yaw);
       box(passage,m.pierGreen,p.x,base+.31,p.z,.343,.62,.359,yaw);
       if(!map){
         box(passage,m.coldLamp,p.x,4.94,p.z+2.9,1.29,.057,.111,yaw);
         box(passage,m.iron,p.x,5.018,p.z+2.9,1.37,.043,.153,yaw);
         for(const x of [-.108,0,.108]){
-          box(passage,m.yellow,p.x+x,base+.056,p.z+2.65,spacing*.46,.022,.037,yaw);
+          box(passage,m.yellow,p.x,base+.056,p.z+2.65+x,spacing*.46,.022,.037,yaw);
         }
       }
     }
@@ -164,10 +165,13 @@ window.buildStarFerryTerminal=k=>{
       box(p,m.roof,x,1.13,-.26,.24,2.40,.23);
     }
     if(!map){
+      box(p,m.pierGreen,0,.231,-.35,w-.41,.462,.159);
+      box(p,m.railWhite,0,.457,-.48,w-.4,.082,.287);
+      box(p,m.coldLamp,0,1.894,-.421,w-.49,.057,.106);
       box(p,m.zinc,0,2.16,-.28,w-.28,.45,.18);
-      sign(p,[zh,en],0,2.165,-.375,w-.31,.40,{angle:pi,bg:c,star:zh==="天星小輪有限公司",ink:"#f6efce"});
+      sign(p,[zh,en],0,2.165,-.411,w-.31,.40,{angle:pi,bg:c,star:zh==="天星小輪有限公司",ink:"#f6efce"});
       for(let i=0;i<5;i++){
-        const z=.006,x=(i-2)*w*.163;
+        const z=-.235,x=(i-2)*w*.163;
         box(p,m.glassDark,x,1.05,z,.15+w*.149,1.55,.089);
         box(p,m.steel,x-w*.078,1.07,-.09,.042,1.63,.046);
         if(i!==2||!en.startsWith("THE")){
@@ -186,10 +190,33 @@ window.buildStarFerryTerminal=k=>{
     box(p,m.pierWhite,-4.19,1.45,.10,.29,2.9,.54);
     box(p,m.pierWhite,4.2,1.45,.10,.29,2.9,.54);
     box(p,m.iron,0,2.77,.1,8.64,.196,.36);
-    sign(p,["往"+zh+"（上層）","TO "+english+" · UPPER DECK"],0,2.52,-.096,6.78,.66,
-      {angle:pi,ink:"#f6f4e7",bg:"#447f9d",star:true});
+
     sign(p,["往"+zh+"（下層）","TO "+english+" · LOWER DECK"],0,2.18,2.08,5.71,.38,{angle:pi,ink:"#eeeece",bg:"#365e5e"});
     sign(p,["出口","EXIT"],3.63,2.7,-.187,1.07,.39,{angle:pi,ink:"#effbe8",bg:"#557963"});
+    if(!map){
+      // The route fascia sits below the soffit, in front of the girder.
+      for(const s of [-1,1]){
+        box(p,m.pierGreen,4.19*s,.476,-.02,.337,.922,.377);
+        box(p,m.pierWhite,4.19*s,1.011,-.029,.352,.072,.409);
+        box(p,m.pierGreen,3.62*s,.42,.24,.82,.823,.17);
+        for(let j=0;j<3;j++)cylinder(p,m.steel,s*(2.74+j*.19),.51,-.28,.048,1.00);
+        box(p,m.pierGreen,3.01*s,.99,-.28,.643,.063,.139);
+      }
+      box(p,m.darkGreen,0,2.207,-.408,6.98,.592,.124);
+      sign(p,["往"+zh+"（上層）","TO "+english+"   UPPER DECK"],0,2.207,-.478,6.86,.53,{angle:pi,bg:"#34789a",star:true});
+      for(let i=-2;i<=2;i++){
+        box(p,m.iron,1.31*i,2.557,-.67,1.14,.083,.213);
+        box(p,m.coldLamp,1.31*i,2.502,-.67,1.06,.028,.132);
+      }
+      for(const s of [-1,1]){
+        box(p,m.slab,3.72*s,1.035,.48,1.02,2.07,.25);
+        box(p,m.pierGreen,3.72*s,.503,.298,1.02,1.004,.129);
+        box(p,m.iron,3.72*s,1.537,.303,.775,.826,.092);
+        sign(p,["天星小輪","STAR FERRY"],3.72*s,1.76,.243,.708,.282,{angle:pi,star:true});
+        for(let j=0;j<7;j++)box(p,j===1?m.yellow:m.cream,3.72*s,1.54-j*.05,.237,.7,.035,.024);
+      }
+      for(let i=0;i<6;i++)for(let j=0;j<4;j++)box(p,m.gold,(j-1.5)*.092,.074,-.9-i*.46,.032,.026,.404);
+    }
     const yaw=eastWing?-.105:.10;
     stair(concourse,x+1.14,z+3.88,3.32,base,upper,8.85,yaw);
     for(let j=0;j<4;j++){
@@ -210,6 +237,12 @@ window.buildStarFerryTerminal=k=>{
     }
     for(const [x,z] of [[-31,-19],[-16,-16],[-1,-14],[14,-12],[28,-10],[43,-9],[57,-9]]){
       lamp(lights,x,4.86,z,43,"#e9f5e6",14);
+    }
+    for(let i=0;i<22;i++){
+      const x=-33+i*4.49,z=zBack(x)+.83,len=16+Math.max(0,x)*.076;
+      box(cover,m.edge,x,roof+.016,z+len/2,.074,.037,len);
+      box(cover,m.pale,x+.073,roof+.036,z+len/2,.085,.043,len);
+      for(let j=0;j<4;j++)box(cover,m.zinc,x,roof+.068,z+2+j*3.92,.22,.078,.094);
     }
     for(const x of [-18,-11,-4,5,13,23,34,43,54]){
       const p=local("",cover,x,roof,zBack(x)+8,.11);
@@ -346,6 +379,54 @@ window.buildStarFerryTerminal=k=>{
     }
     if(!map){
       const walk=group(`star_ferry_${name}_waiting_lane_details`,service);
+      const brass=M("#dabc70",.51,{metalness:.35}),grit=M("#858980",.93,{map:m.slab.map,bumpMap:m.slab.map,bumpScale:.016});
+      const length=opening[0]-root-4.89,mid=root+3.84+length*.5;
+      box(walk,grit,x,upper+.02,mid,3.08,.021,length);
+      for(let j=0;j<Math.floor(length/.51);j++)for(let u=0;u<4;u++){
+        box(walk,brass,x+(u-1.5)*.091,upper+.042,root+4.1+j*.51,.031,.019,.462);
+      }
+      for(const side of [-1,1]){
+        const X=x+side*2.94;
+        box(walk,m.pierGreen,X,upper+.52,mid,.164,1.04,length);
+        for(const h of [1.08,1.17])box(walk,m.cream,X,upper+h,mid,.177,.052,length);
+        for(let j=0;j<4;j++){
+          const u=x+side*(2.11+.13*j);
+          beam(walk,j===2?m.black:m.iron,v(u,roof-.594,mid-length/2),v(u,roof-.594,mid+length/2),.032,.032,tube);
+        }
+        const n=Math.ceil(length/3.19),step=length/n;
+        for(let j=0;j<n;j++){
+          const z=root+3.84+step*j;
+          box(walk,m.weather,X,upper+2.04,z,.312,2.08,.353);
+          box(walk,m.pierGreen,X,upper+.58,z,.324,1.16,.359);
+          box(walk,m.steel,X,roof-.65,z,1.93,.082,.092);
+          for(let k=0;k<4;k++){
+            box(walk,j%3?m.edge:m.pale,X-.163*side,upper+1.44+rand()*1.6,z+rand()*.27-.135,.008,.24*rand(),.061);
+          }
+          for(const h of [1.31,2.82])box(walk,m.railWhite,X,upper+h,z+step*.5,.073,.076,step);
+          const Z=z+step*.5;
+          for(const e of [-1,1])box(walk,m.railWhite,X,upper+2.061,Z+e*1.01,.069,1.504,.055);
+          for(let t=0;t<5;t++){
+            const a=t*2*pi/5,b=a+4*pi/5;
+            beam(walk,m.railWhite,v(X,upper+2.078+.663*Math.cos(a),Z+.77*Math.sin(a)),
+              v(X,upper+2.078+.663*Math.cos(b),Z+.77*Math.sin(b)),.049,.042);
+          }
+          if(j%3===0){
+            const u=x+side*2.54;
+            for(const t of [-1,1]){
+              box(walk,m.blackRubber,u,upper+.084,Z+t*.72,.476,.156,.17);
+              cylinder(walk,m.pierGreen,u,upper+.593,Z+t*.72,.052,1.117);
+            }
+            for(const h of [.246,.71,1.075])box(walk,m.pierGreen,u,upper+h,Z,.088,.069,1.51);
+            box(walk,m.darkGreen,u,upper+.646,Z,.083,.72,.68);
+            sign(walk,["★","天 星 小 輪"],u-side*.046,upper+.65,Z,.638,.52,{angle:-side*pi/2,bg:"#1e543f",ink:"#fff3dc"});
+          }
+          if(side>0){
+            box(walk,m.iron,x,roof-.678,z,4.81,.147,.174);
+            box(walk,m.zinc,x,roof-.815,z,1.74,.134,.271);
+            for(const k of [-1,1])box(walk,m.coldLamp,x,roof-.906,z+.076*k,1.58,.061,.049);
+          }
+        }
+      }
       for(const y of [base,upper]){
         for(const X of [x-1.62,x+1.64]){
           rails(walk,[X,root+4],[X,opening[0]-.33],y+.02,.97,m.pierGreen,{step:1.56});
@@ -495,5 +576,5 @@ window.buildStarFerryTerminal=k=>{
       lamp(lights,x,5.02,z,30,"#d9ece3",13);
     }
   }
-  return {setView(id){if(mooring)mooring.visible=id!=="departure"&&id!=="vessel"&&id!=="berth";}};
+  return {setView(id){if(mooring)mooring.visible=id!=="arrival"&&id!=="departure"&&id!=="vessel"&&id!=="berth";}};
 };

@@ -2,9 +2,11 @@
  * The museum footprint and the exposed shell line are from OSM 37664428,
  * 184731572 and 184731574. The envelope and arrivals follow the museum's
  * photographs, archival exterior views and plan-aligned aerial imagery. */
-window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(){
+window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(detail){
   const T=window.THREE;
   const root=new T.Group();
+  const hk=window.makeHKFinishes(root,detail);
+  root.userData.toLocal=hk.toLocal;
   const v=(x,y,z)=>new T.Vector3(x,y,z);
   const TAU=Math.PI*2;
   const lerp=T.MathUtils.lerp;
@@ -97,15 +99,6 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(){
       ctx.fillStyle=`rgb(${tint},${tint+.5},${tint-6.0})`;
       ctx.fillRect(x+.25,y+.22,4.74,4.77);
     }
-    // Older diagonal shell joints remain subtly visible through the ceramic facing.
-    for(const slope of [-1,1]){
-      for(let x=-w;x<2*w;x+=107){
-        ctx.strokeStyle="rgba(79,86,78,.31)";ctx.lineWidth=1.48;
-        ctx.beginPath();ctx.moveTo(x,0);ctx.bezierCurveTo(x+slope*93,h*.32,x+slope*195,h*.67,x+slope*257,h);ctx.stroke();
-        ctx.strokeStyle="rgba(252,243,230,.25)";ctx.lineWidth=.84;
-        ctx.beginPath();ctx.moveTo(x+1.7,0);ctx.bezierCurveTo(x+1.7+slope*93,h*.32,x+1.7+slope*195,h*.67,x+1.7+slope*257,h);ctx.stroke();
-      }
-    }
     for(let i=0;i<20000;i++){
       ctx.fillStyle=i%3?"#e4e9db21":"#657b7030";
       ctx.fillRect(rand()*w,rand()*h,.86+rand()*3.3,.86+rand()*2.2);
@@ -133,6 +126,9 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(){
     asphalt:mat(0x495152,.96), roadWhite:mat(0xc6c2ab,.82), yolk:mat(0xc3a249,.86),
     trunk:mat(0x5c4b3b,.92), shrubs:[0x344b32,0x44653c,0x64804b,0x7b8749,0x4c673b,0x52735a].map(c=>mat(c,.86,{side:T.DoubleSide}))
   };
+  m.glazing.forEach((mat,i)=>hk.glass("entry"+i,mat,.48,16,1.39));
+  for(const metal of [m.steel,m.trim,m.gunmetal])hk.satin(metal,.48);
+  hk.masonry(m.coping,1.24,.42,2);hk.masonry(m.wall,1.13,.44,1);
   function batch(parent,geometry,material,position,size,angle=0,axis=null){
     const id=parent.id+"/"+geometry.id+"/"+material.id;
     if(!batches.has(id)) batches.set(id,{parent,geometry,material,transforms:[]});
@@ -239,6 +235,38 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(){
       const b=idx.getX(i+1);idx.setX(i+1,idx.getX(i+2));idx.setX(i+2,b);
     }
     idx.needsUpdate=true;egg.geometry.computeVertexNormals();
+  }
+  if(!hk.far){
+    // Twin diagonal seal bands follow the aspherical ceramic surface. Work
+    // on mesh edges so a straight chord never falls inside the dome.
+    const grout=mat(0xb5b3a7,.9),lip=mat(0xe1daca,.73);
+    const rim=(i,j,h)=>{
+      const k=j*(steps+1)+(i+steps*3)%steps;
+      return shellCoords[k].clone().addScaledVector(v(0,0,0).fromBufferAttribute(normal,k),h);
+    };
+    for(const sign of [-1,1])for(let i=0;i<steps;i+=4){
+      for(let j=0;j<61;j++){
+        const r=(a,j)=>rim(Math.floor(a),j,.009).lerp(rim(Math.ceil(a),j,.009),a%1===0?0:.5);
+        const w=.027*(1-j*.011);
+        beam(shell,grout,r(i+sign*j/2,j),r(i+sign*(j+1)/2,j+1),w,w,cube);
+      }
+    }
+    for(let i=0;i<steps;i++){
+      for(const j of [1,61])beam(shell,lip,rim(i,j,.027),rim(i+1,j,.027),.043,.072,cube);
+      const at=(k,d,y)=>{
+        const [x,z]=lower[k%steps],u=v(x-center[0],0,z-center[1]).normalize();
+        return v(x,y,z).addScaledVector(u,d);
+      };
+      for(const d of [.08,.19,.54])beam(drum,m.trim,at(i,d,1.265),at(i+1,d,1.265),.024,.035,cube);
+      if(i%2===0)beam(drum,m.steel,at(i,.09,1.272),at(i,.54,1.272),.037,.027,cube);
+      if(i%8===0)for(let j=0;j<8;j++){
+        const q=at(i,1.94,.641);
+        box(drum,j===0?m.gunmetal:m.steel,q.x,.637+.01*(j>0),q.z+(j?j*.054-.22:0),.48,.023,j?.016:.42);
+      }
+    }
+    cylinder(shell,m.steel,apex[0],baseY+rise+.011,apex[1],.725,.061);
+    cylinder(shell,m.cream,apex[0],baseY+rise+.052,apex[1],.617,.037);
+    for(let i=0;i<12;i++)cylinder(shell,m.trim,apex[0]+.64*Math.cos(i*TAU/12),baseY+rise+.061,apex[1]+.64*Math.sin(i*TAU/12),.025,.035);
   }
   const bedOutline=lower.filter((_,i)=>i%2===0);
   const offset=(ring,n)=>ring.map(([x,z])=>{
@@ -383,6 +411,40 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(){
     box(doors,m.trim,-39.3+i*1.92,5.62,-3.1,.083,.075,4.1);
     if(i%2===0)box(doors,m.warm,-39.23+i*1.92,5.548,-4.55,.135,.045,.124);
   }
+  if(!hk.far){
+    for(let j=0;j<13;j++){
+      const x=-39.8+2.51*j;
+      for(const h of [1.17,2.34,4.61])box(doors,h===2.34?m.cream:m.trim,x,h,-3.486,2.32,.047,.047);
+      for(const side of [-1,1]){
+        box(doors,m.gunmetal,x+side*1.068,2.19,-3.54,.061,2.19,.071);
+        box(doors,m.steel,x+side*.559,3.078,-3.55,.312,.136,.081);
+        for(const h of [1.89,2.38])box(doors,m.steel,x+side*.128,h,-3.586,.033,.041,.185);
+        for(let i=0;i<4;i++)box(doors,m.cream,x+side*(.23+i*.21),2.19,-3.558,.061,.066,.02);
+      }
+    }
+    for(const [x,text] of [[-19.72,"出口  EXIT"],[-14.7,"入口  ENTRANCE"],[-12.19,"入口  ENTRANCE"]]){
+      box(doors,m.trim,x,3.63,-3.531,2.12,.374,.088);
+      hk.lettering(doors,text,1.72,.243,x,3.63,-3.581,Math.PI,"#fff5ce","Arial");
+      box(doors,m.warm,x,3.862,-3.58,1.72,.04,.077);
+      hk.contact(doors,x,1.064,-4.32,3.46,1.39,.84);
+    }
+    for(let j=0;j<25;j++){
+      const x=-39.24+j*1.39;
+      for(let i=0;i<3;i++)box(doors,m.trim,x,5.594,-4.23+i*.094,1.224,.054,.049);
+      box(doors,m.warm,x,5.564,-3.83,.547,.051,.111);
+    }
+    box(doors,m.brick,-19.57,.501,-7.94,3.01,.83,2.45);
+    for(let j=0;j<19;j++){
+      const z=-13.21+j*.441;
+      for(let i=0;i<4;i++)box(doors,m.yolk,-12.72+i*.105,.921,z,.051,.022,.349);
+    }
+    for(let j=0;j<4;j++)for(let i=0;i<58;i++)cylinder(doors,m.yolk,-15.68+i*.146,.922,-13.44+j*.113,.025,.02);
+    for(const x of [-15.65,-7.56]){
+      for(let i=0;i<6;i++)cylinder(doors,m.steel,x,1.39,-12.94+i*.968,.036,.985);
+      for(const y of [1.07,1.51,1.88])box(doors,m.steel,x,y,-10.515,.048,.052,4.91);
+    }
+    hk.contact(doors,-22.2,.155,-12.9,15.8,2.96,.81);
+  }
   const bilingual=texture(1024,300,(ctx,w,h)=>{
     ctx.textAlign="center";ctx.fillStyle="#27302b";
     ctx.font="650 137px 'PingFang HK', 'Heiti TC', sans-serif";
@@ -400,8 +462,8 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(){
     ctx.font="26px 'Helvetica Neue', sans-serif";ctx.fillText("展覽廳  ·  EXHIBITION HALL",w*.5,110,w-22);
   },false);
   const directions=new T.MeshBasicMaterial({map:entryName,transparent:true,depthWrite:false});
-  box(doors,m.gunmetal,-15.82,5.15,-3.45,7.80,.89,.15);
-  sheet(doors,directions,-15.82,5.15,-3.534,7.37,.92,Math.PI);
+  box(doors,m.gunmetal,-12.91,5.15,-3.45,5.36,.89,.15);
+  sheet(doors,directions,-12.91,5.15,-3.534,5.14,.92,Math.PI);
 
   const site=[[ -45.25,-4.98],[-10.89,-27.81],[2.46,-28.53],[34.86,-27.03],
     [45.29,-12.72],[45.88,27.0],[29.64,38.75],[.61,38.79],[-4.93,33.45],[-5.01,21.15],
@@ -582,7 +644,11 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(){
     for(const [i,transform] of data.transforms.entries())m.setMatrixAt(i,transform);
     m.computeBoundingBox();m.computeBoundingSphere();data.parent.add(m);
   }
+  hk.finish();
   root.userData.detailViews={
+    lobby:{target:[-13.65,3.18,-3.66],theta:2.98,phi:1.641,distance:8.08,fieldOfView:47},
+    ceramic:{target:[30,5,-16],theta:2.70,phi:1.49,distance:10.81,fieldOfView:56},
+    ramp:{target:[-22,2.15,-12],theta:-2.08,phi:1.53,distance:16.8,fieldOfView:56},
     salisbury:{target:[-1.4,8,-4],theta:2.51,phi:1.12,span:61,frameWidth:110,exposure:1.06},
     entrance:{target:[-15.45,3.42,-8.40],theta:2.62,phi:1.59,distance:17.45,fieldOfView:61,exposure:1.09,
       mobile:{target:[-18.66,3.48,-8.53],distance:23.0,fieldOfView:62}},
@@ -593,7 +659,10 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(){
   };
   root.userData.setPreviewView=view=>{
     night.visible=view==="night";
-    staging.visible=view==="salisbury"||view==="entrance"||view==="night";
+    for(const pane of m.glazing)pane.emissive.setHex(view==="night"?0x593716:0);
+    m.warm.emissiveIntensity=view==="night"?1.92:.24;
+    staging.visible=detail!=="district"&&(view==="salisbury"||view==="entrance"||view==="night");
+    hk.strength.value=view==="night"?.19:1;
   };
   root.userData.setPreviewView("map");
   return root;

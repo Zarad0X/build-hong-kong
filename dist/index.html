@@ -7,11 +7,11 @@
   <meta name="description" content="從維港地圖探索香港地標的可旋轉 3D 模型。">
   <title>Build Hong Kong · 香港地標 3D 地圖</title>
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <link rel="icon" type="image/png" href="icon.png">
   <script defer src="vendor/maplibre-gl.js"></script>
   <script defer src="vendor/three.min.js"></script>
-  <script defer src="landmarks.js?v=41"></script>
+  <script defer src="landmarks.js?v=42"></script>
   <script defer src="map-style.js"></script>
   <script defer src="architectural-finishes.js?v=2"></script>
   <script defer src="boc-materials.js"></script>
@@ -33,8 +33,9 @@
   <script defer src="mandarin-oriental.js?v=3"></script>
   <script defer src="kai-tak-stadium.js?v=2"></script>
   <script defer src="hong-kong-coliseum.js?v=2"></script>
-  <script defer src="space-museum.js"></script>
-  <script defer src="cultural-centre.js"></script>
+  <script defer src="space-museum.js?v=2"></script>
+  <script defer src="hkcc-profiles.js"></script>
+  <script defer src="cultural-centre.js?v=2"></script>
   <script defer src="xiqu-centre.js"></script>
   <script defer src="palace-museum.js"></script>
   <script defer src="icc.js?v=2"></script>
@@ -50,7 +51,7 @@
   <script defer src="tian-tan-buddha.js"></script>
   <script defer src="tai-o-layout.js"></script>
   <script defer src="tai-o-houses.js"></script>
-  <script defer src="tai-o-water.js?v=2"></script>
+  <script defer src="tai-o-water.js?v=3"></script>
   <script defer src="tai-o.js"></script>
   <script defer src="central-market-interior.js"></script>
   <script defer src="central-market.js"></script>
@@ -78,19 +79,20 @@
   <script defer src="nan-lian-architecture.js"></script>
   <script defer src="nan-lian-planting.js"></script>
   <script defer src="nan-lian.js"></script>
-  <script defer src="star-ferry-vessel.js"></script>
-  <script defer src="star-ferry-terminal.js"></script>
-  <script defer src="star-ferry-setting.js"></script>
-  <script defer src="star-ferry.js"></script>
+  <script defer src="star-ferry-vessel.js?v=2"></script>
+  <script defer src="star-ferry-terminal.js?v=2"></script>
+  <script defer src="star-ferry-setting.js?v=2"></script>
+  <script defer src="star-ferry.js?v=2"></script>
   <script defer src="hopewell-centre-terrain.js"></script>
   <script defer src="hopewell-centre-tower.js"></script>
   <script defer src="hopewell-centre-podium.js"></script>
   <script defer src="hopewell-centre-interiors.js"></script>
   <script defer src="hopewell-centre.js"></script>
-  <script defer src="boc-map-lod.js?v=2"></script>
+  <script defer src="boc-map-lod.js?v=3"></script>
   <script defer src="map-batching.js?v=2"></script>
-  <script defer src="models.js?v=39"></script>
-  <script defer src="app.js?v=42"></script>
+  <script defer src="tsim-sha-tsui.js"></script>
+  <script defer src="models.js?v=40"></script>
+  <script defer src="app.js?v=43"></script>
 </head>
 <body>
 <div class="layout">
@@ -116,6 +118,7 @@
       <p>HONG KONG</p>
       <h2>香港地圖</h2>
     </header>
+    <button type="button" id="waterfront" class="utility" aria-haspopup="dialog">尖沙咀海濱 <span aria-hidden="true">↗</span></button>
     <div class="map-actions" aria-label="地圖視角">
       <div class="map-rotation" id="map-rotation" role="group" aria-label="旋轉地圖" hidden>
         <button type="button" class="utility rotate-map" data-bearing-step="30" aria-label="向左旋轉地圖 30 度" title="向左旋轉（30°）"><span aria-hidden="true">↶</span></button>

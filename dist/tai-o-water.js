@@ -64,6 +64,7 @@ window.taiOReflectiveWater = (T, root, level, width, depth, options={}) => {
         mixed+=vec3(.55,.46,.32)*spec*.24+vec3(.06,.09,.08)*pow(abs(c*d),8.)*.081;
         float alpha=min(smoothstep(0.,.125,localUv.x),smoothstep(0.,.125,1.-localUv.x))
           *min(smoothstep(0.,.145,localUv.y),smoothstep(0.,.145,1.-localUv.y));
+        ${options.landFade?"alpha*=smoothstep(-74.,-28.,p.y);":""}
         gl_FragColor=vec4(mixed,mix(1.,alpha,shoreline));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -72,6 +73,7 @@ window.taiOReflectiveWater = (T, root, level, width, depth, options={}) => {
     transparent:true,
     depthWrite:false
   });
+  material.addEventListener("dispose",()=>target.dispose());
   const surface=new T.Mesh(geometry,material);
   surface.name="tai_o_tidal_water_surface";
   surface.position.set(center[0],level,center[1]);

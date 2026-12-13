@@ -42,6 +42,9 @@ const { chromium } = require("playwright"),
     for (const str of ids) {
       const [id, ...list] = str.split(",");
       await p.goto(host + "?building=" + id, { waitUntil: "domcontentloaded" });
+      await p.waitForFunction(() => window.obj, {}, { timeout: 16000 });
+      if (process.env.TST && !process.env.THUMB && !mobile)
+        await p.addStyleTag({ content: ".model-stage#model-stage{height:789px!important}" });
       if (process.env.THUMB)
         await p.addStyleTag({
           content:

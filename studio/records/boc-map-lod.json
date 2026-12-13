@@ -1,7 +1,7 @@
 {
   "type": "asset",
   "status": "shared",
-  "title": "十棟地標按投影寬度選擇玻璃與近景外觀",
+  "title": "十三棟地標按投影寬度及畫面中心選擇近景外觀",
   "tags": [
     "boc",
     "中银",
@@ -20,10 +20,15 @@
     "clock",
     "peak",
     "icc",
-    "mandarin"
+    "mandarin",
+    "ferry",
+    "space",
+    "cultural",
+    "tst",
+    "街區"
   ],
-  "method": "保留地圖簡模，按投影尺寸延遲生成一份靜態外觀。中景僅借材質，近景同步換模型、包圍盒與拾取清單。以逆投影恢復地圖相機位置，石材網格回到建築局部座標。 按模型的代表寬度設獨立回差，共用兩份精細外觀快取，只回收遠景閒置項。 同幀先排投影優先次序，優先保留已啟用的近景。鐘樓按分鐘更新，動態群組需單獨排除合批。",
-  "limit": "中景仍借用精細材質，不能按模型隱藏狀態回收。只驗十棟與現有投影。昂貴外觀首次生成可能造成短暫停頓。",
+  "method": "保留地圖簡模，按投影尺寸延遲生成一份靜態外觀。中景僅借材質，近景同步換模型、包圍盒與拾取清單。以逆投影恢復地圖相機位置，石材網格回到建築局部座標。 按模型的代表寬度設獨立回差，共用兩份精細外觀快取，只回收遠景閒置項。 同幀先排投影優先次序，優先保留已啟用的近景。鐘樓按分鐘更新，動態群組需單獨排除合批。 密集地區將投影中心距離納入排序，避免兩座大體量鄰樓佔滿快取。",
+  "limit": "中景仍借用精細材質，不能按模型隱藏狀態回收。只驗十三棟與現有投影。昂貴外觀首次生成可能造成短暫停頓。",
   "retest": "重跑 studio/tools/trio 的 atlas 和 links 及中銀 map-lod.cjs、verify.cjs。留意低階真機和新增近鄰地標的同時可見數。",
   "cases": [
     {
@@ -140,7 +145,64 @@
         "studio/evidence/ridge-before-after.png",
         "studio/tools/trio/atlas.cjs"
       ]
+    },
+    {
+      "id": "clock",
+      "outcome": "fail",
+      "result": "早期按寬度排序，鐘樓近景被碼頭與文化中心擠出。",
+      "evidence": [
+        "studio/tools/trio/atlas.cjs",
+        "studio/tools/trio/README.md"
+      ]
+    },
+    {
+      "id": "ferry",
+      "outcome": "fail",
+      "result": "將 streets 改用地圖材質後，誤跳過巴士總站。測試新增可見車輛數檢查。",
+      "evidence": [
+        "studio/tools/trio/atlas.cjs",
+        "studio/tools/trio/README.md"
+      ]
+    },
+    {
+      "id": "clock",
+      "outcome": "pass",
+      "result": "2026-12-13 中心加權後，兩個視窗均可在鐘樓定位換入精細外觀。",
+      "evidence": [
+        "studio/evidence/tst-map.png",
+        "studio/tools/trio/atlas.cjs"
+      ]
+    },
+    {
+      "id": "ferry",
+      "outcome": "pass",
+      "result": "2026-12-13 桌面及手機模擬地圖近景、街區拾取、縮放及重開通過。",
+      "evidence": [
+        "studio/landmarks/ferry.md",
+        "studio/evidence/tst-map.png",
+        "studio/tools/trio/atlas.cjs"
+      ]
+    },
+    {
+      "id": "cultural",
+      "outcome": "pass",
+      "result": "2026-12-13 桌面及手機模擬地圖近景、街區拾取、縮放及重開通過。",
+      "evidence": [
+        "studio/landmarks/cultural.md",
+        "studio/evidence/tst-map.png",
+        "studio/tools/trio/atlas.cjs"
+      ]
+    },
+    {
+      "id": "space",
+      "outcome": "pass",
+      "result": "2026-12-13 桌面及手機模擬地圖近景、街區拾取、縮放及重開通過。",
+      "evidence": [
+        "studio/landmarks/space.md",
+        "studio/evidence/tst-map.png",
+        "studio/tools/trio/atlas.cjs"
+      ]
     }
   ],
-  "decision": "2026-12-13 四棟切換後重返、地圖實際點選和中銀回歸均通過。僅供提供 facade 和靜態 mapExterior 的模型使用。退回時移除該棟 levels 登記，保留同步遠景。 擴至七棟後重跑中銀回差、前一組三棟驗收及新三棟跨區切換。原外觀原則上維持靜態，鐘樓兩針用 liveTransform 例外處理。 文華東方在 390 px 視窗降到 72 px 門檻後已復測。要查實際近景可見和拾取清單，僅有生成記錄不足。"
+  "decision": "2026-12-13 四棟切換後重返、地圖實際點選和中銀回歸均通過。僅供提供 facade 和靜態 mapExterior 的模型使用。退回時移除該棟 levels 登記，保留同步遠景。 擴至七棟後重跑中銀回差、前一組三棟驗收及新三棟跨區切換。原外觀原則上維持靜態，鐘樓兩針用 liveTransform 例外處理。 文華東方在 390 px 視窗降到 72 px 門檻後已復測。要查實際近景可見和拾取清單，僅有生成記錄不足。 尖沙咀以共同地面獨立載入巴士總站，移出視野 24 秒回收。保留兩棟精細外觀上限，街景不參與拾取。回退時一併移除街區入口和 focus 加權。"
 }

@@ -1,9 +1,11 @@
 /* Hong Kong Cultural Centre. Coordinates are metres from the main auditoria.
  * The two cable roofs follow the LCSD sections and the valley visible in the
  * orthoimagery. OSM 37664345 locates the splayed perimeter at plaza level. */
-window.buildHongKongCulturalCentre=function buildHongKongCulturalCentre(){
+window.buildHongKongCulturalCentre=function buildHongKongCulturalCentre(detail){
   const T=window.THREE;
   const root=new T.Group();
+  const hk=window.makeHKFinishes(root,detail),connected=hk.atlas||detail==="district";
+  root.userData.toLocal=hk.toLocal;
   const v=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
   const group=(name,p=root)=>{const g=new T.Group();g.name=name;p.add(g);return g;};
   const concert=group("cultural_concert_hall");
@@ -99,6 +101,11 @@ window.buildHongKongCulturalCentre=function buildHongKongCulturalCentre(){
   const smoothPaving=mat(0xd1c5bb,.91,{map:walkMap,bumpMap:walkMap,bumpScale:.014});
   const soil=mat(0x56523d,.98),turf=mat(0x687846,.96);
   const lamp=mat(0xf5e5bf,.39,{emissive:0xffce88,emissiveIntensity:.30});
+  hk.glass("lobby",glass,.45,42,1.37);hk.glass("lights",litGlass,.34,35,1.72);
+  hk.glass("entrance",glazing,.35,14,1.42);
+  hk.masonry(stone,.26,.135,2);hk.masonry(baseStone,.26,.135,2);
+  hk.masonry(cap,1.23,.42,2);
+  for(const m of [bronze,metal,copper])hk.satin(m,.46);
   function batch(p,g,m,pos,size,angle=0,axis=null){
     const id=p.id+"/"+g.id+"/"+m.id;
     if(!batches.has(id)) batches.set(id,{p,g,m,items:[]});
@@ -193,6 +200,43 @@ window.buildHongKongCulturalCentre=function buildHongKongCulturalCentre(){
       for(const k of [0,1]) beam(seam,roofEdge,glazedValley((i-1)/49,k),glazedValley(t,k),.119,.136,cube);
     }
   }
+  if(!hk.far){
+    const flashing=mat(0xbaa090,.52,{metalness:.18}),joint=mat(0x94786a,.81);
+    const roll=(f,section,m,n)=>{
+      grid(seam,m,(u,t)=>{
+        const [d,h]=section[Math.round(t*(section.length-1))];
+        const forward=f(Math.min(u+.0005,1)).sub(f(Math.max(0,u-.0005))).setY(0).normalize();
+        return f(u).add(v(-forward.z*d,h,forward.x*d));
+      },n,section.length-1,(u,t)=>[u*45,t]);
+    };
+    for(const [wing,start,end,n] of [[wingWest,0,westCut,42],[wingEast,eastCut,1,39]]){
+      roll(t=>wing(lerp(start,end,t),0),window.hkccProfiles.coping,flashing,108);
+      roll(t=>wing(lerp(end,start,t),1),window.hkccProfiles.coping,flashing,108);
+      // Lines of drainage run with the fall. The section of each run
+      // follows the actual spline rather than a chord between eaves.
+      for(let j=1;j<n;j++){
+        const s=j/n;
+        const f=t=>wing(lerp(start,end,t),s);
+        const segments=50;
+        for(let i=0;i<segments;i++){
+          const a=f(i/segments),b=f((i+1)/segments);
+          beam(seam,j%5?flashing:joint,a,b,.044,.052,cube);
+          if(j%5===0)beam(seam,cap,a.add(v(0,.046,0)),b.add(v(0,.046,0)),.061,.051,cube);
+        }
+      }
+      for(let j=1;j<26;j++){
+        const t=lerp(start,end,j/26);
+        beam(seam,joint,wing(t,0),wing(t,1),.03,.03,cube);
+      }
+    }
+    for(const s of [0,.5,1])roll(t=>glazedValley(t,s),window.hkccProfiles.cap,s===.5?metal:bronze,49);
+    for(let j=0;j<=49;j++){
+      const a=glazedValley(j/49,0),b=glazedValley(j/49,1);
+      beam(seam,metal,a.clone().add(v(0,.061,0)),b.clone().add(v(0,.061,0)),.056,.067,cube);
+      for(const t of [.09,.91])batch(seam,cylinder,copper,a.clone().lerp(b,t).add(v(0,.105,0)),v(.042,.036,.042));
+      if(j%4===0)beam(seam,bronze,a.add(v(0,-.17,0)),b.add(v(0,-.17,0)),.135,.22,cube);
+    }
+  }
   function frontWing(p,roof,start,end){
     const edge=u=>roof(lerp(start,end,u),0);
     strip(p,stone,u=>edge(u).setY(7.57),edge,76,[2.53,2.61]);
@@ -221,7 +265,7 @@ window.buildHongKongCulturalCentre=function buildHongKongCulturalCentre(){
   const eastBack=u=>wingEast(lerp(eastCut,1,u),1);
   strip(concert,stone,u=>{const p=westBack(u);return p.setY(northVestibule(p.x)?Math.min(p.y-.45,13.35):6.94);},westBack,105,[2.58,2.58]);
   strip(theatre,stone,u=>eastBack(u).setY(5.11),eastBack,77,[2.63,2.53]);
-  prism(concert,dark,[[-54.8,-47.3],[-21.8,-46],[-16.3,-12.7],[-50.8,-22.7]],.0,4.23);
+  prism(concert,dark,[[-54.8,-47.3],[-21.8,-46],[-16.3,-16.3],[-50.8,-27.7]],.0,4.23);
   prism(theatre,dark,[[22,53.0],[56,53.0],[56,-25],[47.9,-32],[5.2,9.25]],.0,4.23);
 
   // The plastered piers splay outward at grade. Real openings are retained
@@ -232,6 +276,8 @@ window.buildHongKongCulturalCentre=function buildHongKongCulturalCentre(){
   const straightSouth=curve([[19.97,57.55],[38,57.55],[59.15,57.55]]);
   function plinth(path,bays,flare,openStart=false,openEnd=false){
     const at=(u,y,d)=>point(path,u,y).add(offset(path,u,d));
+    grid(columnade,smoothPaving,(u,s)=>at(u,.062,lerp(-3.74,4.46,s)),bays*4,2,(u,s)=>[u*bays,s*2]);
+    for(const d of [-3.35,-.48,.07])strip(columnade,granite,u=>at(u,.072,d),u=>at(u,.072,d+.12),bays*4);
     const upper=7.57;
     const fasciaBase=u=>lerp(4.52,7.14,Math.max(openStart?1-Math.min(1,u*bays):0,openEnd?1-Math.min(1,(1-u)*bays):0));
     strip(columnade,baseStone,u=>at(u,fasciaBase(u),flare*(1-fasciaBase(u)/upper)),
@@ -257,6 +303,17 @@ window.buildHongKongCulturalCentre=function buildHongKongCulturalCentre(){
       }
       const c=at(i/bays,.1,-3.612),d=c.clone().setY(4.46);
       beam(columnade,bronze,c,d,.09,.10,cube);
+      if(!hk.far){
+        for(const h of [.39,1.02,2.14,3.27,4.26])beam(columnade,bronze,at(a,h,-3.58),at(b,h,-3.58),.04,.068,cube);
+        for(const k of [.43,.5,.57]){
+          const t=lerp(a,b,k);
+          beam(columnade,k===.5?bronze:metal,at(t,k===.5?.14:.91,-3.54),at(t,k===.5?4.44:1.43,-3.54),.031);
+        }
+        const pos=at(mid,4.405,-1.95);
+        batch(columnade,cylinder,lamp,pos,v(.117,.043,.117));
+        const foot=at(mid,.09,flare);
+        hk.contact(columnade,foot.x,.092,foot.z,3.84,3.66,.58);
+      }
       const door=at(b-.001,.09,-3.59);
       beam(columnade,metal,door.clone().setY(.97),door.clone().setY(1.40),.054);
       const s=at(mid,4.42,-1.95);
@@ -353,9 +410,43 @@ window.buildHongKongCulturalCentre=function buildHongKongCulturalCentre(){
   roundTile(foyer,-30.76,-51.34,.86,15.29);
   const canopyOutline=[[-48.8,-62.72],[-2.18,-62.72],[-2.18,-58.83],[1.32,-57.66],
     [1.32,-52.15],[-48.8,-52.15]];
-  prism(foyer,stone,canopyOutline,3.80,4.94,cap);
+  // Cut the staircase through the podium. Keep the full fascia over
+  // the first riser and an open landing all the way to the glazed doors.
+  prism(foyer,stone,[[-48.8,-62.72],[-2.18,-62.72],[-2.18,-60.89],[-48.8,-60.89]],3.80,4.94,cap);
+  prism(foyer,stone,[[-48.8,-60.89],[-35.65,-60.89],[-35.65,-52.15],[-48.8,-52.15]],3.80,4.94,cap);
+  prism(foyer,stone,[[-10.85,-60.89],...canopyOutline.slice(2,5),[-10.85,-52.15]],3.80,4.94,cap);
+  if(!hk.far){
+    for(const x of [-35.68,-10.82]){
+      for(let j=0;j<9;j++)box(foyer,bronze,x,5.48,-60.97+j*1.09,.059,1.12,.07);
+      for(const y of [5.1,5.53,6.03])box(foyer,metal,x,y,-56.56,.083,.072,9.02);
+    }
+    for(let j=0;j<28;j++){
+      const x=nStart+(j+.5)*(nEnd-nStart)/28;
+      box(foyer,bronze,x,7.03,-51.14,.053,4.75,.12);
+      for(const side of [-1,1]){
+        box(foyer,metal,x+.13*side,5.71,-51.309,.037,.62,.049);
+        for(const y of [5.47,5.95])box(foyer,copper,x+.13*side,y,-51.216,.05,.049,.2);
+      }
+      box(foyer,cap,x,5.59,-51.22,1.39,.054,.025);
+      if(j%3===1)box(foyer,lamp,x,7.67,-51.18,.88,.092,.08);
+    }
+    for(const [x,label] of [[-29.3,"音樂廳   CONCERT HALL"],[-17.7,"大劇院   GRAND THEATRE"]]){
+      box(foyer,bronze,x,7.18,-51.28,5.25,.59,.2);
+      hk.lettering(foyer,label,4.76,.41,x,7.18,-51.39,Math.PI,"#fff0cb","Arial");
+    }
+    for(let i=0;i<33;i++){
+      const x=-47.2+i*1.301;
+      for(let j=0;j<8;j++)beam(foyer,copper,overhang(i/32,j/8).add(v(0,-.415,0)),overhang(i/32,(j+1)/8).add(v(0,-.415,0)),.05,.083,cube);
+      box(foyer,lamp,x,3.771,-61.68,.61,.072,.14);
+    }
+    for(let i=0;i<18;i++){
+      const y=.154+(i+1)*.234,z=-62.19+i*.63;
+      for(let j=0;j<10;j++)box(foyer,baseStone,stairsX-10.75+j*2.39,y+.004,z+.32,.016,.012,.58);
+      for(const x of [-34.97,-23.38,-11.58])box(foyer,granite,x,y+.014,z+.32,.162,.023,.598);
+    }
+  }
   strip(foyer,metal,u=>v(lerp(-48.8,-2.18,u),4.92,-62.73),u=>v(lerp(-48.8,-2.18,u),5.01,-62.73),18);
-  const overhang=(u,s)=>{
+  function overhang(u,s){
     const z=lerp(-63.74,-51.81,s)+1.24*Math.cos(u*Math.PI*2)*(1-s);
     return v(lerp(-47.7,-5.0,u),11.39+2.16*u*u+1.18*s+.41*Math.sin(Math.PI*s),z);
   };
@@ -613,6 +704,7 @@ window.buildHongKongCulturalCentre=function buildHongKongCulturalCentre(){
   }
   const glow=(color,intensity,x,y,z,tx,ty,tz,distance,angle)=>{
     const light=new T.SpotLight(color,intensity,distance,angle,.96,2);
+    if(detail==="district")light.intensity*=.57;
     light.position.set(x,y,z);light.target.position.set(tx,ty,tz);night.add(light,light.target);
   };
   glow(0xffebd1,3800,-50.0,1.45,-9.3,-45,19,-19,48,.98);
@@ -639,15 +731,21 @@ window.buildHongKongCulturalCentre=function buildHongKongCulturalCentre(){
       mobile:{target:[-16.2,8.18,3.15],distance:42,fieldOfView:56}},
     entrance:{target:[-23.9,6.65,-56.32],theta:-2.89,phi:1.65,distance:26.7,fieldOfView:56,
       mobile:{target:[-24.2,6.85,-56.16],theta:-2.84,distance:35.7,fieldOfView:62}},
+    valley:{target:[20,20,-17],theta:-.96,phi:.68,distance:26,fieldOfView:48},
+    landing:{target:[-18.1,6.42,-51.12],theta:2.997,phi:1.64,distance:7.49,fieldOfView:62},
+    arcade:{target:[-32.1,2.32,-14.79],theta:-1.961,phi:1.62,distance:11,fieldOfView:59},
     piazza:{target:[-39.0,14.28,34.72],theta:-.56,phi:1.07,span:83,frameWidth:111},
     night:{target:[-10.65,20.5,17.3],theta:-.77,phi:1.43,span:89,frameWidth:171,
       exposure:1.11,lightScale:[.27,.082,.20]}
   };
   let clock;
   root.userData.setPreviewView=view=>{
-    setting.visible=view==="piazza"||view==="harbour"||view==="night";
+    setting.visible=!connected&&(view==="piazza"||view==="harbour"||view==="night");
+    hk.strength.value=view==="night"?.16:1;
     night.visible=view==="night";
-    inspectionLeaves.visible=view!=="map";
+    lamp.emissiveIntensity=view==="night"?1.42:.30;
+    glass.emissive.setHex(view==="night"?0x402005:0);
+    inspectionLeaves.visible=connected||view!=="map";
     if(setting.visible&&!clock){
       clock=window.buildTsimShaTsuiClockTower();
       clock.position.set(-71.30,.033,10.88);

@@ -97,3 +97,22 @@ REPLAY=1 node "$T/shoot.cjs" old "$OLD" peak,ride,entry icc,seam,dropoff mandari
 node "$T/compare.cjs" .
 unset RIDGE
 ```
+
+## 尖沙咀海濱 · 2026-12-13
+
+基準 d2065c5。地圖以新版相機回放，單體用 1408 × 789 畫布，避免按鈕換行改變投影。[定稿三組對照](../../evidence/tst-before-after.png)及[街區地圖](../../evidence/tst-map.png)。桌面與手機模擬均測試四棟投影點選、12 個街區機位、41 個單體機位、暫停和重開。手機指 390 × 844 的 Chrome 觸控模擬，低階真機仍待驗。中銀另跑 research/workspace/work/boc-v2 的 map-lod.cjs 與 verify.cjs。
+
+T 為本目錄絕對路徑，HOST 與 OLD 分別指向新舊 site/，網址末尾保留斜線。先用 Blender 重建截面時須在倉庫根目錄執行，其他指令在空白輸出資料夾執行。
+
+```sh
+blender -b --factory-startup -P studio/tools/harbour-roofs.py
+# 換至輸出資料夾後
+export TST=1
+SPECS=1 node "$T/shoot.cjs" new "$HOST" tst ferry cultural space
+REPLAY=1 node "$T/shoot.cjs" old "$OLD" ferry,hall,gate,grille,shops,lower cultural,landing,entrance,valley,roof,colonnade space,entrance,lobby,ceramic,salisbury,night
+CHECK=1 node "$T/atlas.cjs" "$HOST" final tst ferry cultural space clock
+MOBILE=1 CHECK=1 node "$T/atlas.cjs" "$HOST" phone tst ferry cultural space clock
+node "$T/links.cjs" "$HOST" qa
+REPLAY=1 node "$T/atlas.cjs" "$OLD" old tst ferry cultural space
+node "$T/compare.cjs" .
+```

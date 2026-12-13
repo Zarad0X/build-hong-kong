@@ -227,6 +227,12 @@ window.buildStarFerryVessel=k=>{
       box(p,finish,x,y+.445,z+(i-1.5)*.102,width,.046,.091);
     for(const s of [-1,1]){
       const X=x+s*width*.415;
+      for(let j=0;j<3;j++){
+        const Z=z-facing*(.13+j*.029);
+        box(p,m.gold,X,y+.62+j*.069,Z+facing*.032,.033,.028,.018);
+      }
+      box(p,m.zinc,X,y+.643,z-facing*.236,.068,.28,.048);
+      box(p,m.iron,X,y+.046,z,.093,.047,.409);
       for(const a of [-1,1])box(p,m.iron,X,y+.218,z+a*.148,.047,.419,.044);
       box(p,m.iron,X,y+.59,z-facing*.07,.049,.391,.057);
       beam(p,m.iron,v(X,y+.46,z-facing*.08),v(X,y+.75,z-facing*.23),.04,.039);
@@ -240,6 +246,17 @@ window.buildStarFerryVessel=k=>{
       for(let i=0;i<11;i++)for(const d of [-1,1]){
         const z=d*(2.22+i*1.00),W=top?2.60:2.49;
         bench(interior,s*1.98,level+sheer(z)*.94,z,W,finish,d*(i%3===0?1:-1));
+      }
+      for(let j=0;j<8;j++){
+        const z=-10.5+j*3;
+        cylinder(interior,m.iron,s*.92,level+2,z,.017,.31);
+        beam(interior,m.gold,v(s*.92,level+1.86,z-1.51),v(s*.92,level+1.86,z+1.51),.019,.019,tube);
+        if(j%2===0&&j!==2){
+          const x=s*1.94;
+          box(interior,m.darkGreen,x,level+1.935,z,1.52,.277,.041);
+          sign(interior,"救生衣  LIFEJACKETS",x,level+1.935,z-.026,1.438,.211,{angle:pi});
+          for(const d of [-1,1])cylinder(interior,m.iron,x+.59*d,level+2.103,z,.016,.14);
+        }
       }
       for(const z of [-12.7,-7.96,-3.29,3.23,7.92,12.63])
         cylinder(interior,m.cream,s*1.42,level+1.12,z,.053,2.22);
@@ -381,16 +398,19 @@ window.buildStarFerryVessel=k=>{
     if(id==="vessel"){shuttle.position.x-=7.9;shuttle.position.z+=3.0;}
     wake.visible=id==="departure"&&!map;
     if(wake.userData.amount)wake.userData.amount.value=0;
+    if(id==="arrival")advance(0);
   }
   function advance(seconds){
-    if(selected!=="departure"||map)return;
-    const t=seconds%17;
+    if(map||!["departure","arrival"].includes(selected))return;
+    const phase=(seconds+(selected==="arrival"?23.25:0))%38;
+    const t=clamp(phase<=17?phase:34-phase,0,12.8);
+    wake.visible=phase<=17&&t>.05;
     const f=smooth(t,0,12.8),ease=smooth(t,0,8.7);
     shuttle.position.set(ferry.x-22.5*ease,.035*Math.sin(t*2.36),ferry.z+70*f);
     shuttle.rotation.set(.007*Math.sin(t*1.35),-.34*Math.sin(f*pi),-.016*Math.sin(t*.96)*ease);
     wake.position.set(shuttle.position.x,.062,shuttle.position.z);
     wake.rotation.y=shuttle.rotation.y;
-    wake.userData.amount.value=smooth(t,.50,3.4)*(1-.65*smooth(t,12.9,16.75));
+    wake.userData.amount.value=smooth(t,.50,3.4)*(1-smooth(t,10.1,12.8));
   }
   setView("harbour");
   return {setView,advance};

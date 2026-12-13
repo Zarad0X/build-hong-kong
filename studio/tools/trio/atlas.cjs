@@ -113,6 +113,95 @@ const mobile = !!process.env.MOBILE,
           .screenshot({ path: prefix + "-map-" + id + ".png" });
         continue;
       }
+      if (id === "tst") {
+        await p.waitForFunction(
+          () =>
+            document.querySelector("#map").dataset.ready === "true" &&
+            qa.list.clock.scene.getObjectByName("tst_common_ground")?.visible,
+          null,
+          { timeout: 60000 },
+        );
+        await p.locator(".atlas").scrollIntoViewIfNeeded();
+        const vehicles = await p.evaluate(() => {
+          let count = 0;
+          qa.list.clock.scene.getObjectByName("tst_common_ground").traverseVisible((o) => {
+            if (o.name === "star_ferry_bus_terminus_vehicle" && o.children.length) count++;
+          });
+          return count;
+        });
+        assert(vehicles >= 4, "Bus interchange missing from the common street layer");
+        await p.waitForTimeout(850);
+        await p
+          .locator("#map canvas")
+          .first()
+          .screenshot({ path: prefix + "-map-tst.png" });
+        await p.screenshot({ path: prefix + "-overview.png" });
+        fs.writeFileSync(
+          prefix + "-tst.json",
+          JSON.stringify(
+            await p.evaluate(() => ({
+              zoom: qa.map.getZoom(),
+              center: qa.map.getCenter(),
+              bearing: qa.map.getBearing(),
+              pitch: qa.map.getPitch(),
+            })),
+          ),
+        );
+        for (const [name, pt] of Object.entries({
+          ferry: [47, 6, 33],
+          clock: [0, 23, 0],
+          cultural: [-10, 19, -10],
+          space: [18, 16, -2],
+        })) {
+          const [x, y] = await p.evaluate(
+            ([name, [x, h, z]]) => {
+              const item = qa.list[name].target.place,
+                c = maplibregl.MercatorCoordinate.fromLngLat(item.coordinates);
+              const v = new THREE.Vector3(x, h, z)
+                .applyAxisAngle(new THREE.Vector3(0, 1, 0), (-item.heading * Math.PI) / 180)
+                .multiplyScalar(c.meterInMercatorCoordinateUnits())
+                .add(new THREE.Vector3(c.x, 0, c.y));
+              const q = new THREE.Vector3(v.x, v.z, v.y).applyMatrix4(new THREE.Matrix4().fromArray(qa.proj));
+              const r = qa.map.getCanvas().getBoundingClientRect();
+              return [r.x + ((1 + q.x) * r.width) / 2, r.y + ((1 - q.y) * r.height) / 2];
+            },
+            [name, pt],
+          );
+          console.log(name, x, y);
+          if (mobile) await p.touchscreen.tap(x, y);
+          else await p.mouse.click(x, y);
+          await p.locator("dialog[open]").waitFor({ timeout: 6000 });
+          assert.equal(
+            await p.locator("#model-name").textContent(),
+            await p.evaluate((name) => qa.list[name].target.place.name, name),
+          );
+          assert(await p.locator("#model-message").isHidden());
+          await p.locator("#close-model").click();
+        }
+        await p.locator("#waterfront").click();
+        await p.screenshot({ path: prefix + "-tst-panel.png" });
+        for (const v of await p.locator("[data-model-view]").all()) {
+          await v.click();
+          assert.equal(await v.getAttribute("aria-pressed"), "true");
+        }
+        await p.locator(".district-link").first().click();
+        await p.locator('[data-model-view="arrival"]').click();
+        const ship = () => p.evaluate(() => qa.model.getObjectByName("star_ferry_northern_star").position.z);
+        const z = await ship();
+        await p.locator("[data-playback]").click();
+        await p.waitForTimeout(760);
+        await p.locator("[data-playback]").click();
+        const z1 = await ship();
+        assert(z1 < z);
+        await p.waitForTimeout(290);
+        assert.equal(z1, await ship());
+        await p.locator(".district-link").click();
+        await p.locator('[data-model-view="pools"]').click();
+        assert(await p.locator("#model-message").isHidden());
+        await p.locator("#close-model").click();
+        console.log("district, click, pause and return passed");
+        continue;
+      }
       await p.waitForFunction(
         (id) => document.querySelector("#map").dataset.ready === "true" && qa.visible().includes(id),
         id,
@@ -144,6 +233,9 @@ const mobile = !!process.env.MOBILE,
           peak: [0, 17, 0],
           icc: [0, 34, 0],
           mandarin: [0, 27, 0],
+          ferry: [47.76, 7, 43],
+          cultural: [10, 20, -20],
+          space: [18, 11, 1],
           hsbc: [0, 38, -26],
           hkcec: [-7, 18, 46],
           clock: [0, 20, 0],
@@ -223,11 +315,13 @@ const mobile = !!process.env.MOBILE,
       assert.equal(await p.evaluate((id) => qa.builds[id], id), 1);
     }
     if (check) {
-      for (const id of process.env.RIDGE
-        ? ["peak", "icc", "mandarin", "ifc", "clock", "peak"]
-        : process.env.HARBOUR
-          ? ["hsbc", "ifc", "hkcec", "k11", "boc", "clock", "hsbc"]
-          : ["mplus", "ifc", "k11", "boc", "mplus"]) {
+      for (const id of process.env.TST
+        ? ["ferry", "space", "cultural", "clock", "boc", "ifc", "ferry"]
+        : process.env.RIDGE
+          ? ["peak", "icc", "mandarin", "ifc", "clock", "peak"]
+          : process.env.HARBOUR
+            ? ["hsbc", "ifc", "hkcec", "k11", "boc", "clock", "hsbc"]
+            : ["mplus", "ifc", "k11", "boc", "mplus"]) {
         await p.evaluate(
           (id) =>
             qa.map.jumpTo({

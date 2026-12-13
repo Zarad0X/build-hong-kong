@@ -1,0 +1,461 @@
+// One site, oriented east (+X) and south (+Z) about the Cultural Centre.
+// Coordinates reduced from © OpenStreetMap contributors, the LCSD plan and
+// LandsD imagery. The apron is datum 0. Water in the pier frame is 2.48 m lower.
+window.tstSite={
+  id:"tst",name:"尖沙咀海濱",credit:"天星碼頭　·　鐘樓　·　香港文化中心　·　香港太空館",
+  coordinates:[114.170219,22.293742],height:51,breadth:501,azimuth:-.27,
+  members:["ferry","clock","cultural","space"],
+  sources:[["場地平面","https://www.hkculturalcentre.gov.hk/en/hkcc/common/images/Maps/HKCC%20Site%20Map_202212.pdf"],
+    ["藝術館外牆","https://www.devb.gov.hk/en/home/my_blog/index_id_373.html"],
+    ["© OpenStreetMap 貢獻者","https://www.openstreetmap.org/copyright"]],
+  views:[["harbour","海濱全景"],["pier","天星碼頭"],["terminus","巴士總站"],["bus","候車月台"],["pools","鐘樓水池"],["deck","觀景台"],
+    ["quay","九龍公眾碼頭"],["walk","海濱長廊"],["gallery","有蓋通道"],["museum","太空館"],["plan","俯瞰街區"],["night","維港夜色"]]
+};
+
+window.buildTstGround=function(atlas){
+  const T=window.THREE,root=new T.Group(),v=(x,y,z)=>new T.Vector3(x,y,z);
+  root.name="tst_common_ground";
+  const hk=window.makeHKFinishes(root,atlas?"mapExterior":"district");
+  const rand=hk.rng(184574181),pi=Math.PI,up=v(0,1,0),temp=new T.Object3D(),batches=new Map();
+  const cube=new T.BoxGeometry(),tube=new T.CylinderGeometry(1,1,1,10);
+  const stone=(color,roughness=.85,extra={})=>new T.MeshStandardMaterial({color,roughness,side:T.DoubleSide,...extra});
+  const granite=stone("#a49d8c"),kerb=stone("#d7d3c4"),band=stone("#756d62"),paving=stone("#c9beaa");
+  const road=stone("#4f5558"),paint=stone("#ece3ce"),ochre=stone("#d9ae44");
+  const zinc=stone("#a4afb3",.46,{metalness:.38}),iron=stone("#3f5157",.48),timber=stone("#936443"),black=stone("#243136");
+  const sand=stone("#e3d0bb"),rose=stone("#cb9f8d"),white=stone("#ece8d9"),glass=stone("#456975",.31);
+  const panes=stone("#91b6bd",.29,{transparent:true,opacity:.43,depthWrite:false});
+  const wall=stone("#797873"),grass=stone("#637849"),rubber=stone("#303638");
+  const lamp=stone("#fff3ce",.32,{emissive:0xffca82,emissiveIntensity:.25});
+  hk.glass("east",glass,.45,36,1.5);hk.glass("cover",panes,.28,12,1.3);
+  for(const m of [zinc,iron])hk.satin(m,.44);
+  for(const [m,w,h,k] of [[paving,.84,.42,1],[granite,.67,.34,2],[kerb,1.22,.37,2],[rose,.27,.139,2],[wall,2.3,.8,1],[sand,1.3,.64,2]])hk.masonry(m,w,h,k);
+  function put(g,m,pos,size,rot=0){
+    const key=g.id+"."+m.id;
+    if(!batches.has(key))batches.set(key,{g,m,poses:[]});
+    temp.position.copy(pos);temp.scale.copy(size);
+    if(typeof rot==="number")temp.rotation.set(0,rot,0);else temp.quaternion.copy(rot);
+    temp.updateMatrix();batches.get(key).poses.push(temp.matrix.clone());
+  }
+  function box(m,x,y,z,w,h,d,a=0){put(cube,m,v(x,y,z),v(w,h,d),a)}
+  function line(m,a,b,r,d){
+    const dir=b.clone().sub(a),len=dir.length();
+    if(len<.001)return;
+    put(d?cube:tube,m,a.clone().lerp(b,.5),v(r,len,d||r),new T.Quaternion().setFromUnitVectors(up,dir.normalize()));
+  }
+  function path(m,ps,y,w,h){
+    for(let i=1;i<ps.length;i++){
+      const [x,z]=ps[i-1],[a,b]=ps[i];
+      box(m,(x+a)/2,y,(z+b)/2,Math.hypot(a-x,b-z)+.016,h,w,-Math.atan2(b-z,a-x));
+    }
+  }
+  function slab(m,points,bottom,top,side=m){
+    const a=points.map(([x,z])=>new T.Vector2(x,z)),n=a.length;
+    const ix=T.ShapeUtils.triangulateShape(a,[]).flat(),coords=[];
+    for(const y of [top,bottom])for(const [x,z] of points)coords.push(x,y,z);
+    for(let i=0;i<ix.length;i+=3)[ix[i],ix[i+2]]=[ix[i+2],ix[i]];
+    const count=ix.length;
+    for(let i=0;i<n;i++){
+      const b=(i+1)%n;
+      ix.push(i,b,b+n,b+n,i+n,i);
+    }
+    const g=new T.BufferGeometry();
+    g.setAttribute("position",new T.Float32BufferAttribute(coords,3));g.setIndex(ix);
+    const geo=g.toNonIndexed();g.dispose();geo.computeVertexNormals();
+    geo.addGroup(0,count,0);geo.addGroup(count,ix.length-count,1);
+    const obj=new T.Mesh(geo,[m,side]);root.add(obj);return obj;
+  }
+  const deckEdge=[[-79.6,29.7],[-77.9,35.3],[-73.8,43.6],[-69.4,51.1],[-64.1,57.2],[-57.8,63.7],[-49.7,69.5],[-41,73.6],[-35.2,75.6],[-29.4,76.8],[-20.5,78],[25.1,74.9],[60.5,72]];
+  const land=[[-196,-47],[-192,-73],[-79,-82],[-54,-89],[78,-100],[217,-110],[233,-95],[248,-73],[247,-24],[265,5],[264.5,55.2],[190.5,61.2],[190.4,62.5],[163.8,64.5],[163.3,63.5],[81.6,70.2],[72,80.9],[61.4,81.54],
+    ...deckEdge.slice().reverse(),[-82,30.4],[-89.6,27.9],[-100.1,25.2],[-108,21.8],[-118,32],[-130,35.7],[-145,13],[-169,-15],[-185,-31]];
+  slab(paving,land,-2.76,-.049,wall);
+  // The elevated promenade forms the canopy of the lower public landing.
+  const outer=[[-88.3,32.8],[-74.2,83],[-70.6,87.5],[-67.2,89.7],[-60.8,91.6],[61.3,81.5]];
+  const pier=[...deckEdge,...outer.slice().reverse()];
+  slab(granite,pier,-1.73,-1.22,wall);
+  slab(paving,pier,3.47,3.96,kerb);
+  path(iron,outer,3.52,.18,.12);path(kerb,outer,3.94,.32,.21);
+  path(granite,deckEdge,3.91,.32,.22);
+  path(wall,deckEdge,-.66,.23,1.41);
+  function rail(ps,y,coastal=false){
+    for(let j=1;j<ps.length;j++){
+      const [x,z]=ps[j-1],[a,b]=ps[j],w=Math.hypot(a-x,b-z),n=Math.ceil(w/1.89);
+      const q=(u,h)=>v(x+u*(a-x),y+h,z+u*(b-z));
+      for(let i=0;i<n;i++){
+        const t=i/n;
+        line(zinc,q(t,.01),q(t,1.13),.047);
+        line(iron,q(t,.006),q(t,.1),.089);
+        if(!atlas&&coastal)for(let l=1;l<9;l++)line(zinc,q(t+l/(9*n),.18),q(t+l/(9*n),.92),.013);
+      }
+      for(const h of [.18,.46,.71,.93,1.13])line(zinc,q(0,h),q(1,h),h>1?.047:.024);
+    }
+  }
+  rail(outer,4.02,true);rail(deckEdge,3.96);
+  rail([[-108,21.8],[-100,25.2],[-89.6,27.9],[-88.3,32.8]],0,true);
+  const east=[[61.3,81.5],[72,80.9],[81.6,70.2],[163.3,63.5],[163.8,64.5],[190.4,62.5],[190.5,61.2],[264.5,55.2]];
+  rail(east,.03,true);path(kerb,east,.002,.67,.125);
+  path(granite,[[63,71],[82,65],[166,58],[191,56],[258,50]],-.005,1.26,.108);
+  for(const offset of [1.48,4.6,7.7,10.8]){
+    const p=east.slice(2).map(([x,z])=>[x,z-offset]);
+    path(band,p,-.018,.095,.082);
+  }
+  for(let i=0;i<32;i++){
+    const x=83+i*5.59,z=69.64-(x-83)*.082;
+    box(band,x,-.004,z-4.78,.089,.104,8.83,.081);
+    if(i%2===0){
+      box(iron,x,.035,z-.28,.6,.062,.33,.08);
+      for(let j=0;j<8;j++)box(zinc,x-.24+j*.068,.072,z-.28,.027,.018,.27,.08);
+    }
+  }
+  for(let i=0;i<16;i++){
+    const x=-60+i*7.64,z=91.1-(x+60)*.082;
+    for(const dz of [-1.4,-8.27]){
+      box(kerb,x,1.07,z+dz,.48,4.85,.6,.08);
+      box(granite,x,-.98,z+dz,.64,.52,.71,.08);
+      box(white,x,3.16,z+dz,.93,.54,.72,.08);
+    }
+    box(white,x,3.27,z-4.79,.38,.4,9.31,.082);
+    box(lamp,x,3.032,z-4.9,.166,.054,2.59,.08);
+    for(const s of [-1,1]){
+      box(rubber,x+s*1.65,-2.02,z+.47,.38,2.62,.47,.08);
+      box(ochre,x+s*1.65,-.89,z+.473,.39,.15,.48,.08);
+    }
+    if(i%2===0)box(black,x,3.33,z+.47,2.55,.62,.09,.08);
+    if(!atlas&&i%2===0)hk.lettering(root,"九龍公眾碼頭    "+(1+i/2),2.28,.38,x,3.33,z+.54,.08,"#fff5dc","Arial");
+    box(ochre,x,-1.195,z+.01,7.62,.046,.19,.082);
+    if(i%3===0)for(const off of [0,1]){
+      const q=v(x+off*1.41,-1.18,z-.63);
+      line(iron,q,q.clone().setY(-.78),.14);line(iron,q.clone().setY(-.79),q.clone().setY(-.74),.214);
+    }
+  }
+  for(let i=0;i<8;i++){
+    const x=-87.1+i*1.78,z=34.86+i*6.31;
+    box(kerb,x,1.08,z,.57,4.86,.52,.26);
+    box(rubber,x-1.09,-2,z,.41,2.52,.44,.26);
+    if(i>3)box(kerb,x+6,1.08,z,.57,4.86,.52,.26);
+  }
+  function stair(x,z,a,w,n,rise,base=0){
+    const run=n*.345,at=(d,h,off)=>v(x+Math.cos(a)*d+Math.sin(a)*off,h+base,z-Math.sin(a)*d+Math.cos(a)*off);
+    for(let i=0;i<n;i++){
+      const h=rise*(i+1)/n,q=at((i+.5)*.345,h/2,0),t=at(i*.345+.036,h+.007,0);
+      box(granite,q.x,q.y,q.z,.349,h,w,a);box(kerb,t.x,t.y,t.z,.069,.015,w,a);
+    }
+    for(const s of [-1,0,1]){
+      const d=s*(w*.5-.106);
+      line(zinc,at(0,.93,d),at(run,.93+rise,d),.047);
+      for(let i=0;i<=n;i+=3)line(iron,at(i*.345,rise*i/n,d),at(i*.345,rise*i/n+.93,d),.027);
+    }
+  }
+  stair(70.2,76.1,Math.PI+.081,5.3,26,3.96);
+  stair(-81.32,22.61,-1.834,3.7,26,3.96);
+  // Public passage. Strips and granite borders follow the footprint of the arcade.
+  const avenue=[[-174,-52],[-147,-20],[-120,10],[-96,10],[-84,15],[-72,25],[-43,51],[-24,66],[-8,69],[25,69.9],[60,67.1],[73,64],[80,60]];
+  path(granite,avenue,-.014,4.75,.078);
+  for(const s of [-1,1])path(band,avenue.map(([x,z])=>[x,z+s*1.88]),.031,.108,.019);
+  const north=[[-191,-66],[-82,-75],[-57,-82],[217,-103],[231,-96],[244,-77]];
+  path(road,north,-.005,13.1,.115);
+  for(const dz of [5.72,5.94,-5.72,-5.94])path(ochre,north.map(([x,z])=>[x,z+dz]),.061,.097,.025);
+  for(let x=-166;x<208;x+=6.48){
+    const z=x<-82?-66-.083*(x+191):-82-.077*(x+57);
+    box(paint,x,.061,z,3.22,.025,.132,.077);
+    if(x>179&&x<=185.48)for(let i=0;i<7;i++)box(ochre,192+i*.93,.071,-101,.48,.033,11.52,.077);
+  }
+  const ring=(x,z,w,d)=>Array.from({length:24},(_,i)=>[x+w*Math.cos(i*pi/12),z+d*Math.sin(i*pi/12)]);
+  const spray=hk.spray(311,28),ball=new T.IcosahedronGeometry(1,0);
+  const greens=["#405e39","#648339","#4b7335","#778942","#385d41"].map(c=>stone(c,.96));
+  const tips=greens.map(m=>stone(m.color.clone().multiplyScalar(1.37),.94,{vertexColors:true}));
+  function tree(x,z,h){
+    if(!atlas)hk.contact(root,x,.06,z,h*1.1,h,.65);
+    const a=v(x,0,z),b=v(x+.18,h*.65,z-.16);
+    line(timber,a,b,h*.027);
+    for(let i=0;i<11;i++){
+      const angle=2.4*i,r=h*(.102+rand()*.204),q=v(x+Math.cos(angle)*r,h*(.65+rand()*.34),z+Math.sin(angle)*r);
+      line(timber,b.clone().multiplyScalar(1).setY(h*.44),q,.067);
+      const m=(i+Math.floor(x*x))%5;
+      put(ball,greens[m],q,v(h*.234,h*.192,h*.212),angle);
+      put(spray,tips[m],q.clone().add(v(0,h*.088,0)),v(h*.282,h*.248,h*.274),angle);
+    }
+  }
+  function garden(outline,trees){
+    slab(kerb,outline,-.084,.26);
+    const mid=outline.reduce((a,[x,z])=>a.add(v(x,0,z)),v(0,0,0)).divideScalar(outline.length);
+    slab(grass,outline.map(([x,z])=>[.934*x+.066*mid.x,.934*z+.066*mid.z]),.262,.284);
+    for(const [x,z,h] of trees)tree(x,z,h);
+    for(let j=0;j<outline.length;j++){
+      const [x,z]=outline[j],[a,b]=outline[(j+1)%outline.length],n=Math.floor(Math.hypot(x-a,z-b)/.62);
+      for(let i=0;i<n;i++){
+        const p=v(x+(a-x)*i/n,.49,z+(b-z)*i/n).lerp(mid,.132);
+        const s=.32+rand()*.32;
+        put(ball,greens[i%5],p,v(.61,s,.56),i);
+        if(!atlas||i%2===0)put(spray,tips[i%5],p.clone().setY(.65),v(.69,s+.22,.69),i);
+      }
+    }
+  }
+  garden([[-67,30],[-64,41],[-58,51],[-54,55],[-47,48]],[]);
+  garden([[-48,60],[-40,65],[-29,69],[-22,70],[-42,53]],[]);
+  garden([[-99,-49],[-91,-22],[-84,-6],[-80,-16],[-78,-58]],[[-89,-27,8],[-84,-39,9],[-84,-50,7]]);
+  garden([[-82,-5],[-73,-12],[-59,-8],[-65,0],[-76,6]],[[-72,-5,7],[-77,-1,6]]);
+  garden([[104,-76],[130,-85],[143,-83],[128,-72],[117,-61]],[ [117,-73,8],[123,-74,6],[130,-79,7]]);
+  for(const [x,z] of [[-59,-65],[-50,-65],[-42,-67],[-32,-68],[-20,-68],[-13,-70],[46,-80],[55,-80],[69,-83],[84,-84],[97,-85],[213,-83],[219,-74],[224,-63],[224,-51],[224,-37],[93,28],[93,42],[102,53],[81,43],[77,31]])garden(ring(x,z,2.78,2.41),[[x,z,6+rand()*3]]);
+  for(const [x,z] of [[100,14],[110,44],[89,49],[81,13],[114,-56],[229,-29],[233,-22],[251,4],[255,15],[250,38],[230,51]]){
+    garden(ring(x,z,2.18,2.13),[[x,z,4.2+rand()*2.2]]);
+  }
+  const seat=(x,y,z,a=0)=>{
+    for(const s of [-1,1])box(iron,x+s*Math.cos(a)*1.09,y+.245,z-s*Math.sin(a)*1.09,.13,.49,.62,a);
+    for(let i=-2;i<=2;i++)box(timber,x+i*.135*Math.sin(a),y+.515,z+i*.135*Math.cos(a),2.74,.072,.116,a);
+    for(const h of [.71,.87])box(timber,x-.29*Math.sin(a),y+h,z-.29*Math.cos(a),2.74,.127,.061,a);
+    for(const s of [-1,1])box(iron,x+s*1.08*Math.cos(a)-.29*Math.sin(a),y+.627,z-s*1.08*Math.sin(a)-.29*Math.cos(a),.084,.57,.088,a);
+  };
+  function beacon(x,y,z,a){
+    const foot=v(x,y,z),high=v(x,y+4.66,z);
+    line(iron,foot,high,.061);line(zinc,foot,foot.clone().setY(y+.48),.123);
+    for(const s of [-1,1]){
+      const end=high.clone().add(v(.745*s*Math.cos(a),.11,.745*s*Math.sin(a)));
+      line(iron,high.clone().setY(y+4.21),end,.047);
+      line(zinc,end,end.clone().setY(y+4.86),.22);
+      line(lamp,end.clone().setY(y+4.67),end,.18);
+    }
+  }
+  for(let i=0;i<11;i++){
+    const x=-60+11.27*i,z=91.5-(x+60)*.083;
+    seat(x,3.96,z-5.46,.083);hk.contact(root,x,3.971,z-5.46,5.4,2.96,.72);
+    if(i%2===0)beacon(x+2.3,3.96,z-3.77,.083);
+    for(const d of [-3.15,3.15])box(band,x+d,3.974,z-4.73,.043,.033,8.65,.083);
+  }
+  for(let x=86;x<252;x+=12.54){
+    const z=69.72-(x-82)*.082;
+    hk.contact(root,x,.013,z-7.64,4.88,2.7,.78);seat(x,0,z-7.64,.083);beacon(x+3.6,0,z-7.11,.083);
+    box(iron,x-2.12,.48,z-7.77,.59,1.05,.59);
+    box(zinc,x-2.12,1.023,z-7.77,.62,.078,.62);
+  }
+  for(const [x,z] of [[-102,14],[-87,16],[-78,20],[83,23],[77,53],[108,-13],[115,-49],[154,-21],[184,-22],[221,-29]])beacon(x,0,z,0);
+  // Keep pedestrian groups clear of the stair openings and tactile route.
+  const clothes=[iron,timber,ochre,white,glass,rose,stone("#344259"),stone("#9b5146")];
+  const skin=stone("#c99672"),hair=stone("#302824"),float=stone("#ce4b24");
+  const head=new T.IcosahedronGeometry(1,1),hoop=new T.TorusGeometry(.304,.073,8,24);
+  function walker(x,y,z,a,pose){
+    const h=.9+rand()*.15,shirt=clothes[Math.floor(rand()*clothes.length)];
+    const at=(u,t,d)=>v(x+h*(u*Math.cos(a)+d*Math.sin(a)),y+t*h,z+h*(d*Math.cos(a)-u*Math.sin(a)));
+    const stride=pose===0?.24:0;
+    for(const side of [-1,1]){
+      const knee=at(side*.101,.49,.067+stride*.48*side),ankle=at(side*.129,.092,stride*side);
+      line(iron,at(side*.091,.884,0),knee,.086);
+      line(iron,knee,ankle,.069);
+      put(head,black,at(side*.129,.064,stride*side+.068),v(.084,.074,.155),a);
+      const elbow=at(side*.227,1.126,-stride*.71*side);
+      line(shirt,at(side*.172,1.364,0),elbow,.072);
+      line(skin,elbow,at(side*.182,pose===2?1.398:.904,pose===2?.297:.106-stride*side),.051);
+    }
+    put(head,shirt,at(0,1.142,0),v(.239,.381,.164).multiplyScalar(h),a);
+    put(head,skin,at(0,1.548,.023),v(.129,.169,.138).multiplyScalar(h),a);
+    put(head,hair,at(0,1.635,-.009),v(.139,.103,.148).multiplyScalar(h),a);
+    if(pose===2)put(cube,black,at(.01,1.43,.29),v(.246,.139,.093),a);
+    if(pose===0)put(head,timber,at(0,1.127,-.136),v(.162,.246,.11),a);
+    if(!atlas)hk.contact(root,x,y+.014,z,1.29,1.17,.81);
+  }
+  for(let i=0;i<11;i++){
+    const x=-56.1+i*10.32,z=91.11-(x+60)*.083;
+    for(const d of [-.6,.6])box(zinc,x+d,4.016,z-1.15,.09,.08,1.89,.083);
+    if(i%3===0){
+      box(iron,x,4.62,z-.39,.087,1.32,.071);
+      put(hoop,float,v(x,4.85,z-.533),v(1,1,1),.083);
+      for(let j=0;j<4;j++)box(white,x+Math.cos(j*pi/2)*.307,4.85+Math.sin(j*pi/2)*.307,z-.528,.14,.142,.158);
+    }
+    if(i===6)continue;
+    walker(x+1,3.97,z-1.55,.15,i%2+1);
+    if(i%2)walker(x+.31,3.97,z-1.76,.41,1);
+    if(i%3)walker(x+2.03,3.97,z-4.53,1.66,0);
+  }
+  for(const [x,z,a] of [[-91,8,1.35],[-89,9,1.66],[-79,13,2],[-74,24,2.71],[-73,24,-2.69],[-41,54,-.61],[-38,56,2.45],[-42,52,2.98],[-3,68,-2.32],[12,66,1.51],[73,73,2],[91,66,1.59],[94,66,1.59],[117,63,1.41],[130,64,-1.56],[162,62,.076],[166,62,.45],[207,59,1.65],[238,52,1.41],[124,-12,1.66],[148,-16,-1.4],[149,-16,1.65],[161,-17,1.74],[162,-17,1.5],[178,-17.5,1.35],[-38,-67,-1.5],[-25,-66,1.42],[-26,-65,1.41],[19,-78,1.52]]){
+    walker(x,z<0&&x>100?.067:.061,z,a,a<.6&&a>0?2:0);
+  }
+  for(const [u,w] of [[21.04,-42],[21.64,-43],[20.82,-47],[21.63,-48],[21.08,-51],[21.14,-52],[20.99,-52.72],[29.64,-45],[30,-46.2],[30.53,-48.6],[30.3,-49.68],[30,-50.4]]){
+    walker(-168.84+.799*u-.601*w,.255,-13.14+.601*u+.799*w,-.66,1);
+  }
+  for(let i=0;i<32;i++){
+    const x=-61+i*8.63,z=-82-.077*(x+57);
+    for(const k of [-1,1])box(paint,x,.069,z+k*3.19,2.83,.035,.13,.077);
+    if(i%3===1){
+      const a=v(x,.04,z+6.98),b=v(x,8.71,z+6.98);
+      line(zinc,a,b,.094);line(iron,a,a.clone().setY(.82),.167);
+      line(zinc,b,b.clone().add(v(0,.62,-2.13)),.057);
+      box(iron,x,9.38,z+4.43,.49,.136,1.04);
+      box(lamp,x,9.29,z+4.43,.413,.075,.91);
+    }
+  }
+  for(const x of [-66,-59,-52,-45,59,66,73,80,87,94,101,108,115,122]){
+    const z=-75-.077*(x+57);
+    rail([[x,z],[x+7,z-.539]],.06);
+  }
+  for(const [x,z] of [[-56,18],[-20,40],[184,34],[52,-45],[-81,-25],[106,-2],[137,-39],[192,-39],[-21,-43]]){
+    hk.contact(root,x,-.022,z,62,56,.31);
+  }
+  for(let j=0;j<8;j++){
+    const x=107+j*18.7,z=60.23-(x-107)*.082;
+    hk.contact(root,x,.004,z,14,8,.54);
+  }
+  // Low link block, administration and exhibition gallery. The arcade beneath
+  // the shared podium stays open between the two museums.
+  function block(poly,material,height,base=0){
+    slab(sand,poly,base,height,material);
+    path(kerb,[...poly,poly[0]],height,.25,.3);
+    for(let i=0;i<poly.length;i++){
+      const [x,z]=poly[i],[a,b]=poly[(i+1)%poly.length];
+      const len=Math.hypot(a-x,b-z),ang=-Math.atan2(b-z,a-x);
+      for(let j=0;j<Math.floor(len/2.8);j++){
+        const u=(j+.5)/Math.floor(len/2.8);
+        box(glass,x+(a-x)*u,base+2.17,z+(b-z)*u,2.4,3.27,.15,ang);
+        if(height>10)box(glass,x+(a-x)*u,height-2.8,z+(b-z)*u,2.54,1.21,.132,ang);
+      }
+    }
+  }
+  block([[47,-57],[66,-73],[97,-33],[79,-20],[76,-37],[66,-49],[59,-43]],rose,13.6);
+  block([[66,-9],[78,-10],[97,-21],[114,-17],[107,2],[97,10],[98,18],[69,21]],rose,10.4);
+  slab(sand,[[77,-21],[96,-34],[122,-35],[112,-27],[139,-29],[140,-27],[118,-8],[105,1],[76,-4]],5.17,5.97,rose);
+  for(let i=0;i<8;i++){
+    const x=78+i*6.38;
+    for(const z of [-24,-14])box(rose,x,2.61,z,.65,5.25,.65,.09);
+    box(zinc,x,6.48,-26,.07,1.13,.071);
+  }
+  for(const h of [6.11,6.68,7.03])box(zinc,100,h,-26,44.76,.064,.065);
+  const arcade=(x,z,u,w,n,d)=>{
+    const a=-Math.atan2(w-z,u-x),L=Math.hypot(u-x,w-z);
+    const at=(s,h,t)=>v(x+s*(u-x)+Math.sin(a)*t,h,z+s*(w-z)+Math.cos(a)*t);
+    for(let j=0;j<=n;j++){
+      const t=j/n;
+      for(const side of [-1,1]){
+        const s=side*(d*.5-.32);
+        line(zinc,at(t,.03,s),at(t,3.83,s),.094);
+        line(iron,at(t,2.86,s),at(t,3.81,s*.56),.047);
+        line(iron,at(t,.03,s),at(t,.33,s),.16);
+      }
+      line(white,at(t,3.79,-d*.5),at(t,3.79,d*.5),.15,.12);
+      if(j===n)break;
+      const c=at(t+.5/n,3.93,0);
+      box(panes,c.x,c.y,c.z,L/n-.025,.08,d,a);
+      box(lamp,c.x,3.66,c.z,1.12,.067,.114,a);
+      for(let k=-3;k<=3;k++)line(zinc,at(t,3.87,k*d/6),at(t+1/n,3.87,k*d/6),.037);
+    }
+    box(granite,(x+u)/2,0,(w+z)/2,L,.128,d+.47,a);
+    for(const s of [-1,1])line(ochre,at(0,.074,s*.118),at(1,.074,s*.118),.055,.067);
+  };
+  arcade(121,-13.2,205.6,-19.93,19,4.29);
+  arcade(139,-14.46,140,10,5,4.11);
+  arcade(107,2,107.8,28,6,4.1);
+  // Hong Kong Museum of Art as context only. The folds are real alternating
+  // facets with a varying setback, avoiding a flat grey slab at the harbour.
+  const quay=[[123,54],[162,51],[212,46],[217,43],[247,25],[254,20],[218,-8],[191,6],[150,9],[117,12],[113,31]];
+  slab(kerb,quay,-.06,5.08,glass);
+  const shell=[[123,54],[166,50.4],[162,12],[129,15],[114,30]];
+  const eastHall=[[191,48],[212,46],[217,43],[247,25],[254,20],[218,-8],[191,6]];
+  const silver=stone("#b8babc",.72);
+  function folded(poly,h){
+    slab(white,poly,5.06,h,silver);
+    const pts=[];
+    for(let i=0;i<poly.length;i++){
+      const [x,z]=poly[i],[a,b]=poly[(i+1)%poly.length],len=Math.hypot(a-x,b-z);
+      const cols=Math.ceil(len/1.79),rows=Math.ceil((h-5.1)/1.11);
+      const at=(j,k,d)=>[x+(a-x)*j/cols+(z-b)*d/len,5.1+(h-5.1)*k/rows,z+(b-z)*j/cols+(a-x)*d/len];
+      for(let j=0;j<cols;j++)for(let k=0;k<rows;k++){
+        const rise=.143+.116*Math.sin((j+k)*.47);
+        const q=at(j,k,.036),w=at(j+1,k,.036),s=at(j+1,k+1,.036),t=at(j,k+1,.036),e=at(j+.42,k+.43,rise+.055);
+        pts.push(...q,...w,...e,...w,...s,...e,...s,...t,...e,...t,...q,...e);
+      }
+      const angle=-Math.atan2(b-z,a-x);
+      for(let j=0;j<cols;j++){
+        const q=at(j,0,.072);
+        box(zinc,q[0],2.53,q[2],.088,5.08,.12,angle);
+      }
+    }
+    const geo=new T.BufferGeometry();
+    geo.setAttribute("position",new T.Float32BufferAttribute(pts,3));geo.computeVertexNormals();
+    root.add(new T.Mesh(geo,white));
+  }
+  folded(shell,25.1);folded(eastHall,26.3);
+  block([[158,10],[191,7],[195,46],[162,49]],glass,21.54,5.03);
+  box(glass,178,14.43,44.03,28.84,18.76,14.81,.086);
+  for(let j=0;j<21;j++)box(zinc,164.56+j*1.382,14.51,52.69-j*.119,.092,18.74,.181,.086);
+  for(let j=0;j<6;j++)box(iron,178.44,5.23+j*3.69,51.59,28.87,.16,.18,.086);
+  box(white,178.37,23.92,44.13,29.92,.36,16.64,.086);
+  block([[132,47],[159,45],[156,19],[133,23]],glass,30.04,25.02);
+  block([[198,40],[222,34],[241,20],[217,2],[196,11]],glass,30.55,26.26);
+  for(const [x,z,h] of [[145,32,30.05],[215,21,30.55],[80,-41,13.61],[82,3,10.41]]){
+    for(let i=0;i<4;i++){
+      box(iron,x+i*2.67-4,h+.61,z,2.42,1.21,4.36,.083);
+      box(kerb,x+i*2.67-4,h+1.29,z,2.48,.15,4.46,.083);
+      put(tube,black,v(x+i*2.67-4,h+1.39,z),v(.91,.12,.91));
+      for(let j=0;j<6;j++)box(zinc,x+i*2.67-4,h+1.46,z,1.76,.038,.029,j*pi/6);
+    }
+  }
+  hk.lettering(root,"香港藝術館    HONG KONG MUSEUM OF ART",22.67,1.38,144,7.72,52.85,.084,"#2c3940","Arial");
+  for(const {g,m,poses} of batches.values()){
+    const mesh=new T.InstancedMesh(g,m,poses.length);
+    poses.forEach((tr,i)=>mesh.setMatrixAt(i,tr));mesh.computeBoundingBox();root.add(mesh);
+  }
+  // Keep the waterfront on the map paintable without making it a pick target.
+  hk.finish();
+  let water;
+  if(!atlas){
+    water=window.taiOReflectiveWater(T,root,-2.476,830,460,{center:[-5,132],resolution:[1024,640],bodyTint:"#91cde1",reflectionStrength:1.43,rippleStrength:.8,landFade:true});
+  }else{
+    const traffic=window.buildStarFerryPier("streets");
+    traffic.rotation.y=-36.95*pi/180;traffic.position.set(-168.84,-2.48,-13.14);
+    root.add(traffic);
+    const view=traffic.userData.facade.view;
+    root.userData.streetEye=view.eye;
+    root.userData.alignStreet=()=>view.toLocal.copy(traffic.matrixWorld).invert();
+    const surface=new T.Mesh(new T.PlaneGeometry(790,340).rotateX(-pi/2),new T.ShaderMaterial({
+      transparent:true,depthWrite:false,
+      vertexShader:"varying vec2 p; void main(){p=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+      fragmentShader:`varying vec2 p;void main(){
+        float f=(1.-smoothstep(238.,381.,abs(p.x)))*(1.-smoothstep(42.,168.,abs(p.y)));
+        float a=sin(p.y*4.6+sin(p.x*.52+p.y*.9))*cos(p.y*2.1-p.x*.24);
+        float rip=pow(abs(a),6.)*(1.-smoothstep(.45,2.5,fwidth(p.y)));
+        float haze=.5+.5*sin(p.x*.054+cos(p.y*.044)+p.y*.047);
+        gl_FragColor=vec4(mix(vec3(.082,.239,.264),vec3(.129,.358,.385),haze)+.21*rip,f*.84);
+      }`
+    }));
+    surface.position.set(0,-2.48,119);surface.renderOrder=-1;root.add(surface);
+  }
+  root.userData.dusk=night=>{
+    water?.setLevel(-2.476,night);
+    hk.strength.value=night?.086:1;
+    lamp.emissiveIntensity=night?2.1:.25;
+    glass.emissive.setHex(night?0x553117:0);
+  };
+  return root;
+};
+
+window.buildTstDistrict=function(){
+  const T=window.THREE,root=new T.Group(),site=window.tstSite,parts={};
+  const ground=window.buildTstGround(false);
+  root.add(ground);
+  for(const id of site.members){
+    const spec=window.HK_LANDMARKS.find(p=>p.id===id),o=window.buildHongKongLandmark(id,"district");
+    const [x,z]=spec.coordinates,[cx,cz]=site.coordinates;
+    o.position.set((x-cx)*111319.49*Math.cos(cz*Math.PI/180),id==="ferry"?-o.userData.starFerry.base:id==="clock"?.061:0,(cz-z)*111319.49);
+    o.rotation.y=-spec.heading*Math.PI/180;
+    root.add(o);parts[id]=o;
+    o.updateMatrixWorld(true);o.userData.toLocal?.copy(o.matrixWorld).invert();
+  }
+  root.userData.tick=parts.clock.userData.tick;
+  root.userData.detailViews={
+    harbour:{target:[2,8,-3],theta:-.255,phi:1.02,span:268,frameWidth:555,mobile:{theta:-.95,phi:.88,span:546,frameWidth:425}},
+    pier:{target:[-147,7,5],theta:-.92,phi:1.28,distance:181,fieldOfView:38,mobile:{distance:212,fieldOfView:46}},
+    terminus:{target:[-136,3,-29],theta:2.68,phi:1.12,distance:75,fieldOfView:45},
+    bus:{target:[-126.88,2.19,-33.39],theta:2.483,phi:1.576,distance:32,fieldOfView:49},
+    pools:{target:[-67,15,18],theta:.874,phi:1.666,distance:79,fieldOfView:49},
+    deck:{target:[-69,15.5,17],theta:.87,phi:1.669,distance:101.5,fieldOfView:54},
+    quay:{target:[-29,6,84],theta:1.03,phi:1.428,distance:46,fieldOfView:41},
+    walk:{target:[61,7,66],theta:1.666,phi:1.633,distance:78,fieldOfView:46},
+    gallery:{target:[174,2,-17.36],theta:-1.491,phi:1.574,distance:47,fieldOfView:61},
+    museum:{target:[165,9,-54],theta:2.44,phi:1.204,distance:122,fieldOfView:40,mobile:{distance:169,fieldOfView:53}},
+    plan:{target:[4,3,-3],theta:0,phi:.014,span:303,frameWidth:549,mobile:{theta:1.57,span:553,frameWidth:285}},
+    night:{target:[-70,9,9],theta:-.49,phi:1.309,span:179,frameWidth:348,exposure:1.11,lightScale:[.34,.22,.25]}
+  };
+  root.userData.setPreviewView=view=>{
+    const night=view==="night";
+    ground.userData.dusk(night);
+    for(const o of Object.values(parts))o.userData.setPreviewView?.(night?"night":"district");
+  };
+  return root;
+};

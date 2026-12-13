@@ -106,3 +106,9 @@ MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供。授權文件見 `dis
 - [香港文華東方酒店](http://127.0.0.1:8765/?building=mandarin) 按地圖定位塔樓、基座及遮打道天橋。客房幕牆、屋頂和干諾道門廊依酒店發佈的照片與街景近似建模。
 - [啟德主場館](http://127.0.0.1:8765/?building=kaitak) 預設顯示閉合屋頂。「開頂結構」展示 87 × 141 米的開口、鋼桁架、看台與球場。外殼的個別鋁板、屋頂機械與座位分區為照片近似。
 - [香港體育館（紅館）](http://127.0.0.1:8765/?building=coliseum) 以公佈剖面校準倒金字塔和平台標高，按現場相片重建四色入口與廣場雨棚，向車站一側延伸至相接的平台。
+
+### 尖沙咀海濱
+
+[街區模型](https://zarad0x.github.io/build-hong-kong/?building=tst)與[地圖定位](https://zarad0x.github.io/build-hong-kong/?map=tst)共用天星碼頭、鐘樓、香港文化中心、香港太空館和沿岸街道。用地圖左上角的「尖沙咀海濱」進入，或在四棟的檢視器中切換。街區沿用原有地標，總數仍為 36。香港藝術館及行政樓作背景。車輛、行人和燈光為示意。
+
+[街區模型生成器](dist/tsim-sha-tsui.js)使用文化中心經緯度作原點，+X 向東、+Z 向南，局部單位為米。平面參看 [LCSD 場地圖](https://www.hkculturalcentre.gov.hk/en/hkcc/common/images/Maps/HKCC%20Site%20Map_202212.pdf)與 [OpenStreetMap 貢獻者](https://www.openstreetmap.org/copyright)，藝術館外牆參看[發展局介紹](https://www.devb.gov.hk/en/home/my_blog/index_id_373.html)。碼頭以通道標高接廣場，海面在 −2.48 m，下層平台 −1.22 m，上層觀景台 3.96 m。這些是配準用的估值。操作及回歸測試見[驗收說明](studio/tools/trio/README.md)。

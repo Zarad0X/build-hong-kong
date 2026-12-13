@@ -14,7 +14,9 @@
   const sources=document.getElementById("model-sources");
   const viewStrip=document.getElementById("model-views");
   const modelUsage=document.getElementById("model-usage");
+  const waterfront=window.tstSite;
   const presetsByPlace={
+    tst:waterfront.views,
     boc:[["orbit","四座塔體"],["harbour","維港正立面"],["facet","斜撐與幕牆"],["upward","街角仰望"],["joint","鋁框節點"],["crown","塔冠雙桅"],["street","北側廣場"],["arch","石拱門"],["hall","拱頂門廳"],["pool","疊水庭園"],["south","南面車廊"],["night","夜景"]],
     hsbc:[["orbit","斜視"],["north","北立面"],["side","側面退台"],["node","懸掛桁架"],["glazing","外牆窗格"],["roof","天台與吊臂"],["plaza","地面通道"],["stairs","中庭扶梯"],["stephen","銅獅 Stephen"],["stitt","銅獅 Stitt"],["night","德輔道夜景"]],
     hkcec:[["harbour","維港立面"],["roof","飛翼屋頂"],["eaves","翼尖與簷口"],["skylights","天窗與屋脊"],["promenade","金紫荊廣場"],["flower","金紫荊雕塑"],["foyer","弧形玻璃大堂"],["drive","博覽道雨棚"],["garden","中庭花園"],["night","海濱夜景"]],
@@ -29,8 +31,8 @@
     mandarin:[["connaught","干諾道立面"],["taxi","抵埗"],["lobby","門廳"],["suite","客房細部"],["night","入夜"],["arrival","酒店正門"],["facade","客房窗格"],["chater","遮打道與天橋"],["roof","天台"]],
     kaitak:[["orbit","閉合屋頂"],["harbour","南看台玻璃幕牆"],["entrance","北面 F 閘"],["facade","珠光鋁板"],["garden","種植與台階"],["roofdetail","屋面與光伏"],["roof","開頂結構"]],
     coliseum:[["piazza","紅館廣場"],["entrance","綠閘大堂"],["bluegate","藍閘階梯"],["station","紅磡站一側"],["roof","屋頂與四面"]],
-    space:[["salisbury","梳士巴利道立面"],["entrance","紅磚台階與入口"],["shell","蛋形穹頂"],["roof","西翼屋面"],["night","夜間掠光"]],
-    cultural:[["harbour","海濱立面"],["roof","雙翼屋頂"],["colonnade","斜柱廊"],["entrance","梳士巴利道入口"],["piazza","海濱廣場"],["night","夜間掠光"]],
+    space:[["salisbury","梳士巴利道立面"],["entrance","紅磚台階與入口"],["shell","蛋形穹頂"],["roof","西翼屋面"],["ceramic","穹頂接縫"],["lobby","天象廳入口"],["ramp","無障礙斜道"],["night","夜間掠光"]],
+    cultural:[["harbour","海濱立面"],["roof","雙翼屋頂"],["colonnade","斜柱廊"],["entrance","梳士巴利道入口"],["piazza","海濱廣場"],["valley","雙翼天窗"],["landing","大堂門廊"],["arcade","弧形柱廊"],["night","夜間掠光"]],
     xiqu:[["canton","廣東道立面"],["gateway","月洞門"],["atrium","中庭與燈環"],["gallery","回廊與座席"],["roof","薄殼屋頂"],["fins","鋁片幕牆"],["night","夜間燈光"]],
     palace:[["plaza","博物館廣場"],["harbour","海濱立面"],["gate","朱紅正門"],["lobby","東中庭"],["south","南中庭樓梯"],["west","西中庭與觀景台"],["roof","屋頂"],["night","夜間燈光"]],
     icc:[["harbour","維港塔身"],["show","光影匯演"],["seam","玻璃鱗片"],["hotel","酒店樓層"],["dropoff","車廊入口"],["crown","樓頂與女兒牆"],["facade","幕牆與凹角"],["tail","龍尾雨棚"],["arrival","酒店車廊"],["atrium","九龍站中庭"],["night","夜間燈光"]],
@@ -59,7 +61,7 @@
       ["stairs","角塔石樓梯"],["cloth","布藝商場"],["hall","大舞臺"],["trusses","桁架與天窗"],
       ["roof","角亭與瓦頂"],["cutaway","室內剖看"],["night","夜間街景"]],
     ferry:[["harbour","維港側兩翼"],["street","梳士巴利道入口"],["terminal","雨棚下的兩條航線"],["roof","兩翼屋頂"],
-      ["hall","一樓候船通道"],["berth","雙層浮躉與跳板"],["vessel","北星號船身"],["lower","下層船艙"],["cabin","上層船艙"],["departure","離開泊位"],["night","碼頭夜景"]],
+      ["shops","碼頭商舖"],["gate","灣仔航線閘口"],["hall","一樓候船通道"],["grille","星形窗花"],["berth","雙層浮躉與跳板"],["vessel","北星號船身"],["lower","下層船艙"],["cabin","上層船艙"],["arrival","渡輪靠岸"],["departure","離開泊位"],["night","碼頭夜景"]],
     hopewell:[["overlook","灣仔圓塔"],["street","皇后大道東入口"],["escalators","入口扶手電梯"],
       ["hillside","前後街道高差"],["kennedy","堅尼地道17樓入口"],["lobby","17樓升降機大堂"],
       ["lift","雙玻璃觀景升降機"],["cabin","觀景電梯近景"],["crown","環帶塔冠"],["roof","天台圓池"],
@@ -264,12 +266,13 @@
     const isScenery=name=>landscape.has(name);
     const lods=[],cache=window.createExteriorCache(release);
     // Reference span in metres, then middle and high thresholds in CSS pixels.
-    const levels={peak:[69,42,105],icc:[62,36,86],mandarin:[52,35,72],clock:[9,11,28],hkcec:[174,108,215],hsbc:[55,38,92],mplus:[117,76,165],ifc:[57,34,80],k11:[170,115,244]};
+    const levels={ferry:[116,61,139],cultural:[126,67,142],space:[91,47,111],peak:[69,42,105],icc:[62,36,86],mandarin:[52,35,72],clock:[9,11,16],hkcec:[174,108,215],hsbc:[55,38,92],mplus:[117,76,165],ifc:[57,34,80],k11:[170,115,244]};
     function addLandmark(place){
       const model=window.buildHongKongLandmark(place.id,"map");
       const here=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates,0);
       const ratio=here.meterInMercatorCoordinateUnits()/metre;
-      model.position.set((here.x-origin.x)/metre,.7,(here.y-origin.y)/metre);
+      const datum=place.id==="ferry"?-model.userData.starFerry.base:place.id==="clock"?.061:0;
+      model.position.set((here.x-origin.x)/metre,.7+datum*ratio,(here.y-origin.y)/metre);
       model.rotation.y=-T.MathUtils.degToRad(place.heading);
       model.scale.multiplyScalar(ratio);
       scene.add(model);
@@ -302,6 +305,36 @@
         else done();
       }
       step();
+    }
+    // The street layer has no pick meshes. Its metre frame is shared with
+    // the inspector, independent of the active pair of high-detail buildings.
+    const anchor=maplibregl.MercatorCoordinate.fromLngLat(waterfront.coordinates);
+    const siteScale=anchor.meterInMercatorCoordinateUnits()/metre;
+    const sitePoint=vector((anchor.x-origin.x)/metre,.7,(anchor.y-origin.y)/metre);
+    const siteBounds=new T.Box3(sitePoint.clone().add(vector(-246,-4,-111)),sitePoint.clone().add(vector(271,52,98)));
+    const siteFrustum=new T.Frustum(),siteEye=new T.Vector4();
+    let ground,pending,retire,needed=false;
+    function syncGround(){
+      needed=is3D&&map.getZoom()>=(ground?.visible?15.1:15.37)&&siteFrustum.setFromProjectionMatrix(camera.projectionMatrix).intersectsBox(siteBounds);
+      if(ground){
+        ground.visible=needed;
+        if(needed&&retire){clearTimeout(retire);retire=null;}
+        if(!needed&&!retire)retire=setTimeout(()=>{
+          if(!needed&&ground){scene.remove(ground);release(ground);ground=null;}
+          retire=null;
+        },24000);
+      }
+      if(!needed||ground||pending)return;
+      pending=setTimeout(()=>{
+        pending=null;
+        if(!needed)return;
+        ground=window.buildTstGround(true);
+        ground.position.copy(sitePoint);ground.scale.setScalar(siteScale);
+        scene.add(ground);ground.updateMatrixWorld(true);
+        ground.userData.facade.view.toLocal.copy(ground.matrixWorld).invert();
+        ground.userData.alignStreet();
+        map.triggerRepaint();
+      },0);
     }
     let renderer;
     let rendered=false,minuteTimer;
@@ -353,6 +386,12 @@
         camera.projectionMatrix.fromArray(matrix).multiply(sceneToWorld);
         if(!is3D&&map.getPitch()<2) camera.projectionMatrix.multiply(flatLandmarks);
         inverseProjection.copy(camera.projectionMatrix).invert();
+        syncGround();
+        if(ground?.visible){
+          siteEye.set(0,0,1,0).applyMatrix4(inverseProjection);
+          ground.userData.facade.view.eye.set(siteEye.x,siteEye.y,siteEye.z).divideScalar(siteEye.w);
+          ground.userData.streetEye.copy(ground.userData.facade.view.eye);
+        }
         const width=map.getCanvas().clientWidth;
         // Three Central towers can be in view at once. Rank first to avoid
         // loading and evicting the same hidden mid-distance glazing in a loop.
@@ -366,7 +405,7 @@
         renderer.resetState();
         renderer.render(scene,camera);
       },
-      onRemove(){clearTimeout(minuteTimer);for(const lod of lods)lod.stop();cache.clear();renderer?.dispose();}
+      onRemove(){clearTimeout(pending);clearTimeout(retire);if(ground)release(ground);clearTimeout(minuteTimer);for(const lod of lods)lod.stop();cache.clear();renderer?.dispose();}
     };
     return {layer,pick,buildAll};
   }
@@ -493,10 +532,12 @@
       mapMessage.hidden=true;
       addMapRotation();
       if(current) select(current.id);
-      else if(["boc","hsbc","hkcec","clock","mplus","ifc","k11","peak","icc","mandarin"].includes(query.get("map"))){
+      else if(query.get("map")==="tst"||query.get("building")==="tst")focusWaterfront();
+      else if(["boc","hsbc","hkcec","clock","mplus","ifc","k11","peak","icc","mandarin","cultural","ferry","space"].includes(query.get("map"))){
         const place=byId.get(query.get("map"));
         // Local X/Z offset, bearing, pitch and zoom for a 960 CSS pixel map.
         const [x,z,bearing,pitch,zoom]={
+          ferry:[12,42,62,53,17.91],cultural:[-8,13,32,53,17.84],space:[2,-6,-152,55,18.32],
           peak:[21,-3,-128,56,18.16],icc:[36,-4,-102,57,18.18],mandarin:[-6,14,-138,54,18.21],
           hsbc:[0,-18,-135,61,18.38],hkcec:[0,16,-152,54,17.82],clock:[11,0,-26,55,18.97],
           boc:[0,0,-143,64,19],ifc:[0,-16,-128,62,18.86],
@@ -523,6 +564,11 @@
     });
   }
 
+  function focusWaterfront(){
+    if(!ready)return;
+    if(!is3D){is3D=true;mode.textContent="3D";mode.setAttribute("aria-pressed","true");}
+    map.jumpTo({center:waterfront.coordinates,pitch:53,bearing:12,zoom:16.88+Math.log2(map.getCanvas().clientWidth/960),padding:{top:0,right:0,bottom:0,left:0}});
+  }
   function createStudio() {
     const renderer=new T.WebGLRenderer({antialias:true,alpha:true});
     const camera=new T.OrthographicCamera(-1,1,1,-1,.05,4200);
@@ -619,7 +665,7 @@
       models.delete(spec.id);
       models.set(spec.id,cached??window.buildHongKongLandmark(spec.id));
       for(const [id,old] of models){
-        if(models.size<=3) break;
+        if(models.size<=(models.has("tst")?2:3)) break;
         models.delete(id);
         release(old);
       }
@@ -677,11 +723,11 @@
       }
       const documentedView=model.userData.detailViews?.[view]??model.userData.bcViews?.[view]??model.userData.ifcViews?.[view];
       model.userData.setPreviewView?.(view);
-      studioLights.forEach((light,i)=>{light.intensity=daylightIntensities[i]*(documentedView?.lightScale?.[i]??1);});
+      studioLights.forEach((light,i)=>{light.intensity=daylightIntensities[i]*(documentedView?.lightScale?.[i]??(place===waterfront?[.62,1.17,.59][i]:1));});
       const mediaPreview=place.id==="mplus"&&view==="media";
       stage.classList.toggle("media-preview",mediaPreview||view==="night"||view==="show");
       modelUsage.textContent=documentedView?.note??(place.id==="clock"?"香港時間 · 每分鐘更新 · 拖曳旋轉":mediaPreview?"燈光示意 · 拖曳旋轉 · 滾動縮放":"拖曳旋轉 · 滾動縮放");
-      renderer.toneMappingExposure=documentedView?.exposure??1.15;
+      renderer.toneMappingExposure=documentedView?.exposure??(place===waterfront?1.04:1.15);
       if(documentedView){
         const mobile=smallScreen();
         const shot=mobile&&documentedView.mobile?{...documentedView,...documentedView.mobile}:documentedView;
@@ -714,17 +760,19 @@
       const boc=place.id==="boc";
       const lowBoc=boc&&["street","arch","pool","south"].includes(view);
       if(boc)key.castShadow=renderer.shadowMap.enabled=lowBoc;
-      const architectural=["mplus","ifc","k11","hsbc","hkcec","clock","peak","icc","mandarin"].includes(place.id);
-      const study=architectural&&!["media","arthouse","tickets","marquee","night","show","ride","portal"].includes(view);
+      const architectural=["tst","ferry","cultural","space","mplus","ifc","k11","hsbc","hkcec","clock","peak","icc","mandarin"].includes(place.id);
+      const study=architectural&&!["media","arthouse","tickets","marquee","night","show","ride","portal","departure","arrival"].includes(view);
       if(study)key.castShadow=renderer.shadowMap.enabled=true;
       else if(architectural)key.castShadow=renderer.shadowMap.enabled=false;
       key.shadow.normalBias=study?.022:lowBoc ? .016 : .046;
-      const reach=study?(documentedView?.distance?Math.min(67,documentedView.distance*1.3):Math.min(140,Math.max(span,frameWidth)*.68)):lowBoc?59:hopewellShadow?(view==="overlook"?136:view==="hillside"?84:46):bridgeShadow?(view==="section"?37:view==="rail"?46:153):garden?(view==="garden"?144:47):ferry?(["harbour","roof","night"].includes(view)?108:47):wide?272:estate?92:112;
+      const reach=place.id==="tst"&&!documentedView?.distance?291:study?(documentedView?.distance?Math.min(67,documentedView.distance*1.3):Math.min(140,Math.max(span,frameWidth)*.68)):lowBoc?59:hopewellShadow?(view==="overlook"?136:view==="hillside"?84:46):bridgeShadow?(view==="section"?37:view==="rail"?46:153):garden?(view==="garden"?144:47):ferry?(["harbour","roof","night"].includes(view)?108:47):wide?272:estate?92:112;
       key.target.position.set(estate||bridgeShadow||garden||ferry||hopewellShadow?target.x:0,
         bridgeShadow||hopewellShadow?target.y:0,estate||bridgeShadow||garden||ferry||hopewellShadow?target.z:0);
       if(study)key.target.position.copy(target);
-      key.position.copy(defaultKeyPosition).add(key.target.position);
-      Object.assign(key.shadow.camera,{left:-reach,right:reach,top:study?reach:reach-4,bottom:study?-reach:4-reach,near:bridgeShadow?16:wide?28:100,far:bridgeShadow?590:wide?660:420});
+      key.position.copy(defaultKeyPosition);
+      if(place===waterfront&&study)key.position.set(-176,175,145);
+      key.position.add(key.target.position);
+      Object.assign(key.shadow.camera,{left:-reach,right:reach,top:study?reach:reach-4,bottom:study?-reach:4-reach,near:place.id==="tst"?1:bridgeShadow?16:wide?28:100,far:place.id==="tst"?670:bridgeShadow?590:wide?660:420});
       key.shadow.camera.updateProjectionMatrix();
       for(const button of viewStrip.querySelectorAll("button"))
         button.setAttribute("aria-pressed",String(button.dataset.modelView===view));
@@ -759,8 +807,9 @@
     };
   }
 
-  function openInspector(opener,requestedView) {
-    if(!current) return;
+  function openInspector(opener,requestedView,spec=current) {
+    if(!spec)return;
+    const current=spec;
     modelOpener=opener;
     document.getElementById("model-name").textContent=current.name;
     document.getElementById("model-credit").textContent=current.credit;
@@ -779,9 +828,16 @@
       button.addEventListener("click",()=>studio?.setView(id));
       return button;
     }));
+    const jump=(spec,label,view)=>{
+      const btn=element("button","district-link",label);
+      btn.type="button";btn.addEventListener("click",()=>openInspector(opener,view,spec));
+      viewStrip.append(btn);
+    };
+    if(current===waterfront)for(const id of waterfront.members)jump(byId.get(id),"單體 · "+({clock:"鐘樓",cultural:"文化中心",space:"太空館",ferry:"天星碼頭"})[id]);
+    if(waterfront.members.includes(current.id))jump(waterfront,"尖沙咀海濱 ↗","harbour");
     viewStrip.hidden=!views.length;
     slider.value="0";
-    dialog.showModal();
+    if(!dialog.open)dialog.showModal();
     const message=document.getElementById("model-message");
     try {
       studio ||= createStudio();
@@ -810,7 +866,12 @@
   const query=new URLSearchParams(location.search);
   makeCatalog();
   startMap();
+  const districtButton=document.getElementById("waterfront");
+  districtButton.addEventListener("click",()=>{
+    showDetails(null);focusWaterfront();openInspector(districtButton,"harbour",waterfront);
+  });
   const requested=query.get("building");
+  if(requested==="tst")openInspector(districtButton,query.get("view"),waterfront);
   if(byId.has(requested)){
     select(requested);
     openInspector(placeControls.get(requested),query.get("view"));

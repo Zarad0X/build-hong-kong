@@ -1,6 +1,8 @@
 // The pier frame follows the long wings; positive Z points out into Victoria Harbour.
 window.buildStarFerryPier=(detail="studio")=>{
   const T=window.THREE,map=detail==="map",root=new T.Group();
+  const hk=window.makeHKFinishes(root,detail==="streets"?"mapExterior":detail),connected=hk.atlas||detail==="district";
+  root.userData.toLocal=hk.toLocal;
   const group=(name,parent=root)=>{const g=new T.Group();g.name=name;parent.add(g);return g;};
   const pier=group("star_ferry_pier_structure"),vessels=group("star_ferry_vessels"),ground=group("star_ferry_street_context"),
     sea=group("star_ferry_harbour_water"),lights=group("star_ferry_night_lighting");
@@ -89,6 +91,11 @@ window.buildStarFerryPier=(detail="studio")=>{
     redLamp:M("#d44c3b",.54,{emissive:"#c7200c",emissiveIntensity:.96}),
     greenLamp:M("#5cb078",.54,{emissive:"#37a25b",emissiveIntensity:1.24})
   };
+  hk.glass("saloon",m.glass,.34,12,1.15);
+  hk.glass("green",m.glassDark,.36,11,1.17);
+  hk.glass("landing",m.glassCool,.29,12,1.23);
+  hk.masonry(m.slab,1.32,.68,2);hk.masonry(m.plaza,.48,.24,1);
+  for(const metal of [m.zinc,m.steel,m.iron,m.awning])hk.satin(metal,.52);
   function local(name,parent,x,y,z,angle=0){
     const p=group(name,parent);p.position.set(x,y,z);p.rotation.y=angle;return p;
   }
@@ -177,15 +184,17 @@ window.buildStarFerryPier=(detail="studio")=>{
     const o=mesh(p,signs.get(key),new T.PlaneGeometry(w,h),false);
     o.position.set(x,y,z);o.rotation.y=angle;return o;
   }
+  let count=0;
   function lamp(p,x,y,z,intensity=36,color="#ffdd9a",dist=12){
-    if(map)return;
+    if(map||connected||(p===lights&&count++%4!==0))return;
     const a=new T.PointLight(color,intensity,dist,2);a.position.set(x,y,z);p.add(a);
   }
-  const k={T,map,root,pier,vessels,sea,ground,lights,group,local,v,up,pi,tau,spec,m,M,mix,clamp,smooth,texture,random,
+  const k={T,map,connected,hk,root,pier,vessels,sea,ground,lights,group,local,v,up,pi,tau,spec,m,M,mix,clamp,smooth,texture,random,
     cube,tube,solid,sphere,box,cylinder,beam,mesh,surface,polygon,prism,inst,sign,lamp};
-  const ship=window.buildStarFerryVessel(k);
-  const building=window.buildStarFerryTerminal(k);
-  const harbour=map?null:window.buildStarFerrySetting(k);
+  const streets=detail==="streets";
+  const ship=!streets&&window.buildStarFerryVessel(k);
+  const building=!streets&&window.buildStarFerryTerminal(k);
+  const harbour=map||(hk.atlas&&!streets)?null:window.buildStarFerrySetting(k);
   for(const {p,m,g,l} of batches.values()){
     const mesh=new T.InstancedMesh(g,m,l.length);
     l.forEach((a,i)=>mesh.setMatrixAt(i,a));mesh.castShadow=!map&&!m.transparent;mesh.receiveShadow=!map;p.add(mesh);
@@ -195,6 +204,7 @@ window.buildStarFerryPier=(detail="studio")=>{
     g.setAttribute("position",new T.Float32BufferAttribute(xyz,3));g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
     g.computeVertexNormals();mesh(p,m,g);
   }
+  if(streets){ground.userData.facade=root.userData.facade;return ground;}
   const warm=[.91,1.03,.83],soft=[.70,.66,.75],overcast=[.86,.90,.92],night=[.24,.20,.30];
   root.userData.detailViews={
     harbour:{target:[21.5,15.3,32.7],theta:-.42,phi:1.19,span:134,frameWidth:184,lightScale:overcast,
@@ -213,9 +223,13 @@ window.buildStarFerryPier=(detail="studio")=>{
       mobile:{theta:-.77,phi:1.30,distance:43,fieldOfView:63}},
     lower:{target:[34.90,2.65,72.55],theta:pi,phi:1.585,distance:8.8,fieldOfView:69,lightScale:soft,
       mobile:{distance:9.20,fieldOfView:75}},
-    cabin:{target:[35.85,5.10,69.2],theta:pi,phi:1.56,distance:15.1,fieldOfView:64,lightScale:soft,
+    cabin:{target:[34.89,5.10,69.2],theta:pi,phi:1.56,distance:14.01,fieldOfView:64,lightScale:soft,
       mobile:{distance:13.5,fieldOfView:71}},
-    departure:{target:[27,3.88,104],theta:-.94,phi:1.375,distance:65,fieldOfView:59,lightScale:overcast,animate:true,
+    arrival:{target:[22,5.73,96],theta:-1.02,phi:1.354,distance:92,fieldOfView:49,animate:true,controls:true,lightScale:overcast,mobile:{distance:103,fieldOfView:63}},
+    shops:{target:[-6.5,3.71,-8.42],theta:-2.79,phi:1.535,distance:6.01,fieldOfView:48},
+    gate:{target:[48.13,4.07,-10.37],theta:3.04,phi:1.564,distance:6.43,fieldOfView:49},
+    grille:{target:[50.5,7.51,29.85],theta:-2.24,phi:1.564,distance:3.81,fieldOfView:58},
+    departure:{target:[27,3.88,104],theta:-.94,phi:1.375,distance:65,fieldOfView:59,lightScale:overcast,animate:true,controls:true,
       mobile:{theta:-.75,distance:67,fieldOfView:65}},
     night:{target:[19,13.2,43.9],theta:-.75,phi:1.22,span:119,frameWidth:177,lightScale:night,exposure:1.12,
       mobile:{theta:-.51,phi:1.17,span:138,frameWidth:151}}
@@ -223,6 +237,9 @@ window.buildStarFerryPier=(detail="studio")=>{
   root.userData.starFerry=spec;
   root.userData.setPreviewView=id=>{
     lights.visible=!map&&id==="night";
+    hk.strength.value=id==="night"?.12:1;
+    m.glassDark.emissive.setHex(id==="night"?0x583915:0);
+    m.coldLamp.emissiveIntensity=id==="night"?1.6:.43;
     building.setView(id);
     ship.setView(id);harbour?.setView(id);
   };

@@ -18,12 +18,17 @@
     "clock",
     "peak",
     "icc",
-    "mandarin"
+    "mandarin",
+    "ferry",
+    "space",
+    "cultural",
+    "tst",
+    "街區"
   ],
   "method": "每棟各精度單獨建立 makeHKFinishes(root,detail)，以 glass 註冊穩定鍵名。按實物調反射強度和分格，以 masonry 排板，spray 使用固定種子。模型自有紋理，卸載跟隨材質釋放。 satin 為金屬加隨角度變化的亮暗帶，lettering 在本地生成門楣或基座標字。",
   "limit": "適用固定建築。天際線為程序生成。只核現有 Three.js 着色器片段，升版須檢查。透明玻璃與燈光另核曝光。",
   "retest": "對照三棟近景、直幅及地圖旋轉，查材質回復、日夜切換、快取釋放和 WebGL 錯誤。",
-  "decision": "2026-12-13 在三棟外觀及單體對照後採用。M+ 降低反射避免壓過陶瓦。保留各棟獨有構件，回退可停用該材質的着色器注入並保留玻璃鍵名。 滙豐鋼構與會展鋁面分開調節，鐘樓金屬輪緣降低反射。 ICC 車廊用較低反射，保留玻璃後的空間。文華東方窗簾配合實體內退，凌霄閣林冠需再看沿軌視線。",
+  "decision": "2026-12-13 在三棟外觀及單體對照後採用。M+ 降低反射避免壓過陶瓦。保留各棟獨有構件，回退可停用該材質的着色器注入並保留玻璃鍵名。 滙豐鋼構與會展鋁面分開調節，鐘樓金屬輪緣降低反射。 ICC 車廊用較低反射，保留玻璃後的空間。文華東方窗簾配合實體內退，凌霄閣林冠需再看沿軌視線。 街區各棟要在設好朝向、標高後更新 toLocal。天窗與穹頂接縫沿表面建模，避免遠景和單體的網格方向不同。",
   "cases": [
     {
       "id": "mplus",
@@ -121,6 +126,36 @@
       "evidence": [
         "studio/landmarks/mandarin.md",
         "studio/evidence/ridge-before-after.png",
+        "studio/tools/trio/atlas.cjs"
+      ]
+    },
+    {
+      "id": "ferry",
+      "outcome": "pass",
+      "result": "2026-12-13 星形窗花和黃銅引路條完成地圖及單體對照。",
+      "evidence": [
+        "studio/landmarks/ferry.md",
+        "studio/evidence/tst-before-after.png",
+        "studio/tools/trio/atlas.cjs"
+      ]
+    },
+    {
+      "id": "cultural",
+      "outcome": "pass",
+      "result": "2026-12-13 屋面曲線收邊和門廊完成地圖及單體對照。",
+      "evidence": [
+        "studio/landmarks/cultural.md",
+        "studio/evidence/tst-before-after.png",
+        "studio/tools/trio/atlas.cjs"
+      ]
+    },
+    {
+      "id": "space",
+      "outcome": "pass",
+      "result": "2026-12-13 穹頂雙向接縫和入口玻璃完成地圖及單體對照。",
+      "evidence": [
+        "studio/landmarks/space.md",
+        "studio/evidence/tst-before-after.png",
         "studio/tools/trio/atlas.cjs"
       ]
     }

@@ -150,7 +150,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"space", name:"香港太空館", english:"Hong Kong Space Museum", district:"尖沙咀", year:1980,
-    coordinates:[114.171859,22.294258], heading:-4.15, height:25, breadth:93, color:"#d5c9b1",
+    coordinates:[114.171859,22.294258], heading:-4.15, height:25, breadth:93, thumbnailVersion:2, color:"#d5c9b1",
     shape:"蛋形穹頂坐在東翼的弧形平台上；西翼的內凹馬賽克外牆遮着入口、紅磚台階及無障礙斜道。",
     credit:"李銘根 · 香港政府工務局 · 梳士巴利道 10 號",
     sources:[["館舍與東西兩翼","https://hk.space.museum/tc/web/spm/about-us.html"],
@@ -163,7 +163,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"cultural", name:"香港文化中心", english:"Hong Kong Cultural Centre", district:"尖沙咀", year:1989,
-    coordinates:[114.170219,22.293742], heading:-4.62, height:42.3, breadth:128, color:"#c6a590",
+    coordinates:[114.170219,22.293742], heading:-4.62, height:42.3, breadth:128, thumbnailVersion:2, color:"#c6a590",
     shape:"音樂廳和大劇院的曲面屋頂在斜向天窗相接。粉色瓷磚外牆循着海濱廣場彎轉，下方是一列斜柱和玻璃門。",
     credit:"香港文化中心 · 梳士巴利道 10 號",
     sources:[["館方外觀及門廊實景","https://www.hkculturalcentre.gov.hk/en/hkcc/aboutus/asketchofthecentre.html"],
@@ -440,7 +440,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"ferry", name:"尖沙咀天星碼頭", english:"Tsim Sha Tsui Star Ferry Pier", district:"尖沙咀", year:1958,
-    coordinates:[114.16858,22.29386], pinCoordinates:[114.1684650,22.2935691], heading:36.95, height:14, breadth:120, color:"#648978",
+    coordinates:[114.16858,22.29386], pinCoordinates:[114.1684650,22.2935691], heading:36.95, height:14, breadth:120, thumbnailVersion:2, color:"#648978",
     shape:"兩條雙層指狀碼頭伸入維港，西翼往中環，東翼往灣仔。可查看雨棚下的入口、候船層、雙層浮躉，以及北星號的綠白船身、開放船艙與雙向木座椅。",
     credit:"西翼 1957 年啟用 · 1958 年兩翼全開 · 北星號全長 35.63 米",
     sources:[

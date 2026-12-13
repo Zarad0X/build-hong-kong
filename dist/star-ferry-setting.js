@@ -32,34 +32,36 @@ window.buildStarFerrySetting=k=>{
       g.setAttribute(key,new T.Float32BufferAttribute(array,size));
     g.computeVertexNormals();mesh(shore,outside,g,false);
   }
-  apronGeometry(land);
-  for(let i=1;i<seawall.length;i++){
-    const a=seawall[i-1],b=seawall[i],dx=b[0]-a[0],dz=b[1]-a[1];
-    if(a[0]> -36&&b[0]<66.5)continue;
-    const n=v(-dz,0,dx).normalize(),rot=-Math.atan2(dz,dx);
-    const steps=Math.ceil(Math.hypot(dx,dz)/.92);
-    for(let j=0;j<steps;j++){
-      const t=(j+.5)/steps,x=mix(a[0],b[0],t),z=mix(a[1],b[1],t),W=Math.hypot(dx,dz)/steps;
-      box(shore,m.edge,x,(y-.96)*.5,z,W-.017,y+.96,.55,rot);
-      box(shore,m.pierWhite,x,y+.06,z,W+.01,.145,.59,rot);
-      if(x< -44||x>70){
-        beam(shore,m.steel,v(x,y+.094,z),v(x,y+1.118,z),.026,.027,tube);
-        for(const Y of [y+.48,y+1.12]){
-          beam(shore,m.steel,v(x-dx/steps*.50,Y,z-dz/steps*.50),
-            v(x+dx/steps*.5,Y,z+dz/steps*.5),.028,.028,tube);
+  if(!k.connected){
+    apronGeometry(land);
+    for(let i=1;i<seawall.length;i++){
+      const a=seawall[i-1],b=seawall[i],dx=b[0]-a[0],dz=b[1]-a[1];
+      if(a[0]> -36&&b[0]<66.5)continue;
+      const n=v(-dz,0,dx).normalize(),rot=-Math.atan2(dz,dx);
+      const steps=Math.ceil(Math.hypot(dx,dz)/.92);
+      for(let j=0;j<steps;j++){
+        const t=(j+.5)/steps,x=mix(a[0],b[0],t),z=mix(a[1],b[1],t),W=Math.hypot(dx,dz)/steps;
+        box(shore,m.edge,x,(y-.96)*.5,z,W-.017,y+.96,.55,rot);
+        box(shore,m.pierWhite,x,y+.06,z,W+.01,.145,.59,rot);
+        if(x< -44||x>70){
+          beam(shore,m.steel,v(x,y+.094,z),v(x,y+1.118,z),.026,.027,tube);
+          for(const Y of [y+.48,y+1.12]){
+            beam(shore,m.steel,v(x-dx/steps*.50,Y,z-dz/steps*.50),
+              v(x+dx/steps*.5,Y,z+dz/steps*.5),.028,.028,tube);
+          }
         }
+        if(j%3===1)box(shore,m.fender,x+n.x*.19,.11,z+n.z*.19,W-.11,.25,.11,rot);
       }
-      if(j%3===1)box(shore,m.fender,x+n.x*.19,.11,z+n.z*.19,W-.11,.25,.11,rot);
     }
-  }
-  const promenade=[[65.52,-24.03],[87.61,-46.46],[144,-44.97],[150,-11.81],[147.48,20.0],[120.47,11.44],
-    [102.14,-2.54],[88.08,-13.05],[76.51,-15.28],[65.52,-11.81]];
-  polygon(shore,m.plaza,promenade,y+.028,1.1);
-  for(const [x,z,a] of [[72.4,-27,.14],[82.0,-27,.14],[92.5,-29,.21],[109.2,-18,.16],[121.3,-13,.26],[139,-8,.44]]){
-    box(shore,m.slab,x,y+.186,z,3.6,.31,.71,a);
-    box(shore,m.deckWood,x,y+.396,z,3.44,.114,.62,a);
-  }
+    const promenade=[[65.52,-24.03],[87.61,-46.46],[144,-44.97],[150,-11.81],[147.48,20.0],[120.47,11.44],
+      [102.14,-2.54],[88.08,-13.05],[76.51,-15.28],[65.52,-11.81]];
+    polygon(shore,m.plaza,promenade,y+.028,1.1);
+    for(const [x,z,a] of [[72.4,-27,.14],[82.0,-27,.14],[92.5,-29,.21],[109.2,-18,.16],[121.3,-13,.26],[139,-8,.44]]){
+      box(shore,m.slab,x,y+.186,z,3.6,.31,.71,a);
+      box(shore,m.deckWood,x,y+.396,z,3.44,.114,.62,a);
+    }
 
+  }
   const busBase=[[14,-93],[36.5,-94],[52.0,-80],[57.9,-46],[62.9,-29],[57.7,-17],[48.3,-13.89],[21.74,-16.7],
     [-14.0,-22.92],[-16.08,-38.61],[-5.0,-68.66]];
   polygon(busStop,m.road,busBase,y+.013,.8);
@@ -85,11 +87,22 @@ window.buildStarFerrySetting=k=>{
     }
     box(p,m.awning,0,2.85,1.52,w+.07,.116,6.31);
     box(p,m.iron,0,2.785,1.52,w+.15,.073,6.53);
+    for(const s of [-1,1]){
+      const X=s*(w/2-.22);
+      for(let t=-d/2+.6;t<d/2-2;t+=2) cylinder(p,m.steel,X,.79,t,.034,1.1);
+      for(const h of [.65,1.31])box(p,m.steel,X,h,-.94,.055,.057,d-3.17);
+      box(p,m.coldLamp,s*.84,2.72,1.45,.095,.061,4.88);
+      for(let t=-1;t<=4.1;t+=1.25)box(p,m.zinc,0,2.934,t,w+.06,.039,.064);
+    }
+    box(p,m.iron,-.29,1.56,4.39,1.35,1.66,.14);
+    sign(p,["尖沙咀碼頭","STAR FERRY"],-.29,2.14,4.47,1.28,.36,{bg:"#9e4940"});
+    for(let j=0;j<11;j++)box(p,j%3?m.pale:m.glassCool,-.28,1.86-j*.094,4.47,1.16,.079,.021);
     box(p,m.deckWood,0,.521,1.82,w*.80,.128,1.03);
   }
 
   function bus(x,z,rot,kind){
-    const p=local("star_ferry_bus_terminus_vehicle",busStop,x,y,z,rot);
+    const p=local("star_ferry_bus_terminus_vehicle",busStop,x,y+.05,z,rot);
+    k.hk.contact(p,0,.05,0,4.89,16.36,.92);
     const mantles=["#bdb092","#a16054","#c2bb9f","#a68774","#92a297"].map(a=>M(a,.59,{metalness:.19}));
     const paint=mantles[kind%mantles.length],white=m.pierWhite,L=11.68,w=2.52;
     box(p,m.iron,0,.73,0,w-.145,1.12,L-.43);
@@ -118,11 +131,35 @@ window.buildStarFerrySetting=k=>{
       box(p,m.lamp,s*.823,.94,L*.5+.031,.36,.162,.117);
       box(p,m.redLamp,s*.867,.87,-L*.5-.032,.19,.176,.072);
     }
+    for(const s of [-1,1]){
+      box(p,m.iron,s*.971,1.11,5.912,.4,.091,.059);
+      box(p,m.coldLamp,s*.911,.95,5.949,.21,.11,.021);
+      box(p,m.black,s*1.11,.433,5.76,.108,.44,.11);
+      for(const z of [.89,4.58]){
+        box(p,m.darkGreen,1.282,1.63,z,.048,2.486,1.19);
+        for(const k of [-1,1])box(p,m.glassCool,1.315,1.814,z+k*.287,.025,2.01,.511);
+      }
+      for(let j=0;j<6;j++)box(p,m.iron,s*.408,4.528,-4.86+j*.114,.72,.058,.065);
+      for(let j=0;j<5;j++)box(p,m.dark,s*.79,1.617+j*.107,-5.871,.63,.058,.057);
+    }
+    box(p,m.iron,0,.571,5.84,2.54,.198,.18);
+    box(p,m.yellow,0,.734,5.96,.48,.16,.044);
+    box(p,m.glassDark,0,3.537,-5.796,w-.221,1.19,.114);
     box(p,white,0,1.39,-L*.5-.045,w-.58,.072,.063);
   }
   bus(4.76,-42.1,-.103,0);bus(14.77,-49.92,-.047,1);bus(24.7,-55.19,-.022,2);bus(34.36,-52.9,.012,3);
   function car(x,z,rot){
     const p=local("star_ferry_taxi",busStop,x,y,z,rot);
+    k.hk.contact(p,0,.073,0,3.53,6.9,.89);
+    for(const s of [-1,1]){
+      box(p,m.lamp,s*.579,.623,2.29,.439,.148,.089);
+      box(p,m.redLamp,s*.629,.616,-2.278,.349,.161,.084);
+      box(p,m.iron,s*.792,1.151,-.132,.05,.508,.073);
+      box(p,m.iron,s*.872,1.06,.844,.152,.13,.16);
+      box(p,m.zinc,s*.867,.459,0,.046,.053,3.77);
+    }
+    box(p,m.yellow,0,.591,-2.29,.481,.134,.032);
+    box(p,m.black,0,.619,2.29,.706,.19,.038);
     box(p,m.red,0,.58,0,1.74,.561,4.53);
     box(p,m.glassDark,0,1.094,-.21,1.55,.54,2.42);
     box(p,m.pale,0,1.387,-.33,1.52,.119,2.24);
@@ -132,6 +169,15 @@ window.buildStarFerrySetting=k=>{
       beam(p,m.blackRubber,v(s*.79,.35,z),v(s*.89,.35,z),.343,.343,solid);
   }
   car(52.24,-32.73,.202);car(51.37,-26.59,.221);
+  if(k.connected){
+    // Convert east/south street positions to pier coordinates.
+    for(const [x,side,kind] of [[-46,1,0],[-22,1,1],[15,-1,0],[56,1,0],[72,-1,3],[113,-1,0],[150,1,0],[164,1,0],[210,-1,1]]){
+      const ang=spec.heading*pi/180,c=Math.cos(ang),s=Math.sin(ang);
+      const X=x+168.84,Z=-82-.077*(x+57)+side*3.23+13.14;
+      const args=[c*X+s*Z,-s*X+c*Z,ang-side*pi/2+.077];
+      if(kind)bus(...args,kind);else car(...args);
+    }
+  }
   const grass=M("#718357",.94,{map:m.plaza.map,bumpMap:m.roof.bumpMap,bumpScale:.06});
   const fountain=local("star_ferry_forecourt_traffic_island",shore,42.84,y,-36.77,.083);
   const ring=(a,b)=>Array.from({length:45},(_,i)=>{
@@ -163,6 +209,7 @@ window.buildStarFerrySetting=k=>{
       }
     }
   }
+  if(k.connected)return null;
   const green=group("star_ferry_promenade_planting",ground);
   const leaves=["#526841","#667953","#6e8050","#415e45","#738254"].map(c=>M(c,.95));
   function broadTree(x,z,h,w){

@@ -49,13 +49,16 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache},[s
     Object.assign(target,level===2?enhanced.pick:coarse);
   }
 
-  let pixels=0;
+  let pixels=0,focus=1;
   function measure(projection,width,is3D){
     pixels=0;
     if(is3D&&frustum.setFromProjectionMatrix(projection).intersectsBox(coarse.bounds)){
       // Horizontal span in CSS pixels at the building datum.
       const e=projection.elements;
       clip.set(base.position.x,base.position.y,base.position.z,1).applyMatrix4(projection);
+      // In a dense block, a small landmark under the centre of the screen
+      // should not lose its close exterior to two larger neighbours off-axis.
+      focus=1/(1+2.4*(clip.x**2+clip.y**2)/Math.max(.001,clip.w**2));
       pixels=span*.5*base.scale.x*width*Math.hypot(e[0],e[8])/Math.max(.001,clip.w);
     }
   }
@@ -82,7 +85,7 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache},[s
     if(pending!==null)cancel(pending);
     pending=null;
   }
-  const api={measure,priority:()=>pixels/close*(level?1.12:1),
+  const api={measure,priority:()=>pixels*focus/close*(level?1.12:1),
     clockVisible:()=>!!base.userData.tick&&pixels>3,
     update,stop,inactive:()=>level===0,evict(){
     stop();

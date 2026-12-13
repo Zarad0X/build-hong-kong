@@ -1,7 +1,7 @@
 {
   "type": "asset",
   "status": "shared",
-  "title": "七棟地標按投影寬度選擇玻璃與近景外觀",
+  "title": "十棟地標按投影寬度選擇玻璃與近景外觀",
   "tags": [
     "boc",
     "中银",
@@ -17,10 +17,13 @@
     "快取",
     "hsbc",
     "hkcec",
-    "clock"
+    "clock",
+    "peak",
+    "icc",
+    "mandarin"
   ],
   "method": "保留地圖簡模，按投影尺寸延遲生成一份靜態外觀。中景僅借材質，近景同步換模型、包圍盒與拾取清單。以逆投影恢復地圖相機位置，石材網格回到建築局部座標。 按模型的代表寬度設獨立回差，共用兩份精細外觀快取，只回收遠景閒置項。 同幀先排投影優先次序，優先保留已啟用的近景。鐘樓按分鐘更新，動態群組需單獨排除合批。",
-  "limit": "中景仍借用精細材質，不能按模型隱藏狀態回收。只驗七棟與現有投影。昂貴外觀首次生成可能造成短暫停頓。",
+  "limit": "中景仍借用精細材質，不能按模型隱藏狀態回收。只驗十棟與現有投影。昂貴外觀首次生成可能造成短暫停頓。",
   "retest": "重跑 studio/tools/trio 的 atlas 和 links 及中銀 map-lod.cjs、verify.cjs。留意低階真機和新增近鄰地標的同時可見數。",
   "cases": [
     {
@@ -99,7 +102,45 @@
         "studio/tools/trio/atlas.cjs",
         "studio/tools/trio/README.md"
       ]
+    },
+    {
+      "id": "peak",
+      "outcome": "pass",
+      "result": "2026-12-13 桌面與手機模擬的地圖近景、點選、旋轉及 11 個單體機位通過。",
+      "evidence": [
+        "studio/landmarks/peak.md",
+        "studio/evidence/ridge-before-after.png",
+        "studio/tools/trio/atlas.cjs"
+      ]
+    },
+    {
+      "id": "icc",
+      "outcome": "pass",
+      "result": "2026-12-13 桌面與手機模擬的地圖近景、點選、旋轉及 11 個單體機位通過。",
+      "evidence": [
+        "studio/landmarks/icc.md",
+        "studio/evidence/ridge-before-after.png",
+        "studio/tools/trio/atlas.cjs"
+      ]
+    },
+    {
+      "id": "mandarin",
+      "outcome": "fail",
+      "result": "390 px 寬預設地圖近景在 93 px 門檻只顯示中景材質。",
+      "evidence": [
+        "studio/landmarks/mandarin.md"
+      ]
+    },
+    {
+      "id": "mandarin",
+      "outcome": "pass",
+      "result": "2026-12-13 桌面與手機模擬的地圖近景、點選、旋轉及 9 個單體機位通過。",
+      "evidence": [
+        "studio/landmarks/mandarin.md",
+        "studio/evidence/ridge-before-after.png",
+        "studio/tools/trio/atlas.cjs"
+      ]
     }
   ],
-  "decision": "2026-12-13 四棟切換後重返、地圖實際點選和中銀回歸均通過。僅供提供 facade 和靜態 mapExterior 的模型使用。退回時移除該棟 levels 登記，保留同步遠景。 擴至七棟後重跑中銀回差、前一組三棟驗收及新三棟跨區切換。原外觀原則上維持靜態，鐘樓兩針用 liveTransform 例外處理。"
+  "decision": "2026-12-13 四棟切換後重返、地圖實際點選和中銀回歸均通過。僅供提供 facade 和靜態 mapExterior 的模型使用。退回時移除該棟 levels 登記，保留同步遠景。 擴至七棟後重跑中銀回差、前一組三棟驗收及新三棟跨區切換。原外觀原則上維持靜態，鐘樓兩針用 liveTransform 例外處理。 文華東方在 390 px 視窗降到 72 px 門檻後已復測。要查實際近景可見和拾取清單，僅有生成記錄不足。"
 }

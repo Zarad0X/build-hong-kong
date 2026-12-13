@@ -141,6 +141,9 @@ const mobile = !!process.env.MOBILE,
         const c = maplibregl.MercatorCoordinate.fromLngLat(target.place.coordinates);
         const s = c.meterInMercatorCoordinateUnits();
         const [x, h, z] = {
+          peak: [0, 17, 0],
+          icc: [0, 34, 0],
+          mandarin: [0, 27, 0],
           hsbc: [0, 38, -26],
           hkcec: [-7, 18, 46],
           clock: [0, 20, 0],
@@ -220,9 +223,11 @@ const mobile = !!process.env.MOBILE,
       assert.equal(await p.evaluate((id) => qa.builds[id], id), 1);
     }
     if (check) {
-      for (const id of process.env.HARBOUR
-        ? ["hsbc", "ifc", "hkcec", "k11", "boc", "clock", "hsbc"]
-        : ["mplus", "ifc", "k11", "boc", "mplus"]) {
+      for (const id of process.env.RIDGE
+        ? ["peak", "icc", "mandarin", "ifc", "clock", "peak"]
+        : process.env.HARBOUR
+          ? ["hsbc", "ifc", "hkcec", "k11", "boc", "clock", "hsbc"]
+          : ["mplus", "ifc", "k11", "boc", "mplus"]) {
         await p.evaluate(
           (id) =>
             qa.map.jumpTo({

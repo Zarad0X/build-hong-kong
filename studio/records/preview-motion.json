@@ -1,0 +1,39 @@
+{
+  "type": "lesson",
+  "status": "verified",
+  "title": "動態機位須能停播、切換及在減少動態下主動播放",
+  "tags": [
+    "peak",
+    "icc",
+    "動畫",
+    "暂停",
+    "動態",
+    "播放",
+    "preview"
+  ],
+  "method": "detailViews 的 animate 及 controls 同時開啟。setPreviewView 設定靜態首幀，advancePreview 使用已播放秒數。由單體視窗管理唯一動畫循環，切鏡和關閉時取消。",
+  "limit": "僅適用單體示意，地圖採靜態版本。真實時計另見 clock-tick。",
+  "retest": "以 playback.cjs 跑兩種動態偏好，檢查暫停、繼續、離開、關閉及機位重入。",
+  "cases": [
+    {
+      "id": "peak",
+      "outcome": "pass",
+      "result": "2026-12-13 兩個機位與六軸逐 0.1 秒取樣檢查通過。",
+      "evidence": [
+        "dist/app.js",
+        "studio/tools/trio/playback.cjs",
+        "studio/landmarks/peak.md"
+      ]
+    },
+    {
+      "id": "icc",
+      "outcome": "pass",
+      "result": "2026-12-13 匯演相位可暫停與恢復，切回靜態夜景停止更新。",
+      "evidence": [
+        "dist/app.js",
+        "studio/tools/trio/playback.cjs",
+        "studio/landmarks/icc.md"
+      ]
+    }
+  ]
+}

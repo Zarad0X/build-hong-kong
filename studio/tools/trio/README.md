@@ -70,3 +70,30 @@ unset HARBOUR
 blender -b --factory-startup -P studio/tools/guardians.py -- dist/hsbc-bronze.js
 blender -b --factory-startup -P studio/tools/roof-loft.py -- dist/hkcec-roofs.js
 ```
+
+## 凌霄閣、ICC、香港文華東方酒店 · 2026-12-13
+
+以 b5a31da 為起點。[同機位截圖](../../evidence/ridge-before-after.png)取自 18 組對照，左舊右新。舊版原有視角先拍攝，再借用新相機重拍新增近景。單體 1408 × 789、地圖 1372 × 890 視窗、手機模擬 390 × 844。比較的是各版本的成品，包括模型、燈光、投影與材質。地圖使用相同地理相機，底圖圖磚可能隨載入時間有差異。
+
+| 地標 | 地圖遠景面數 | 近景面數 | 單體視角 | 注意事項 |
+|---|---:|---:|---:|---|
+| [凌霄閣](../../landmarks/peak.md) | 20,732 | 818,270 | 11 | 沿軌視線、坡面穿出門檻 |
+| [ICC](../../landmarks/icc.md) | 245,197 | 691,617 | 11 | 疊邊與凹角、入口、匯演回復 |
+| [文華東方](../../landmarks/mandarin.md) | 163,472 | 428,874 | 9 | 窗內景、手機進入近景的門檻 |
+
+沿用上文統計方式，面數包括遮擋和隱藏網格。打包版一次 Chrome / Metal 本機生成近景約 35–107 ms，ICC 須留意首次切換短暫停頓。未實測低階裝置、移動網絡和長時間耗電。手機用瀏覽器模擬。播放測試檢查兩種動態偏好、主動暫停及繼續、離開、關閉和取樣輪軸。匯演驗證相位變化，另核畫面。使用全新輸出目錄，T 指向本資料夾，OLD 和 NEW 以斜線結尾。
+
+```sh
+export RIDGE=1
+CHECK=1 node "$T/atlas.cjs" "$NEW" final peak icc mandarin
+MOBILE=1 CHECK=1 node "$T/atlas.cjs" "$NEW" phone peak icc mandarin
+node "$T/links.cjs" "$NEW" final
+node "$T/playback.cjs" "$NEW"
+SPECS=1 node "$T/shoot.cjs" new "$NEW" peak icc mandarin
+MOBILE=1 node "$T/shoot.cjs" mobile "$NEW" peak icc mandarin
+REPLAY=1 node "$T/atlas.cjs" "$OLD" old peak icc mandarin
+node "$T/shoot.cjs" old "$OLD" peak icc mandarin
+REPLAY=1 node "$T/shoot.cjs" old "$OLD" peak,ride,entry icc,seam,dropoff mandarin,taxi,suite,lobby
+node "$T/compare.cjs" .
+unset RIDGE
+```

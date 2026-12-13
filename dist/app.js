@@ -26,15 +26,15 @@
     victoria:[["overview","網球區"],["court","主場細節"],["exterior","看台外側"]],
     tko:[["waterfront","海濱全段"],["bridge","鋼拱與橋面"],["west","西岸長廊"]],
     k11:[["salisbury","梳士巴利道立面"],["entrance","入口細節"],["harbour","海濱退台"],["portal","海濱通道"],["roofplan","天台俯瞰"],["roof","7樓波希米亞花園"],["nature","8樓自然探索公園"],["threshold","入口門扇"],["folds","摺面天花"],["night","海濱夜廊"],["living","垂直綠牆"],["arches","花園拱廊"],["greenhouse","玻璃溫室"],["marquee","Art House 門楣"],["arthouse","戲院大堂"],["tickets","售票櫃檯"]],
-    mandarin:[["connaught","干諾道立面"],["arrival","酒店正門"],["facade","客房窗格"],["chater","遮打道與天橋"],["roof","天台"]],
+    mandarin:[["connaught","干諾道立面"],["taxi","抵埗"],["lobby","門廳"],["suite","客房細部"],["night","入夜"],["arrival","酒店正門"],["facade","客房窗格"],["chater","遮打道與天橋"],["roof","天台"]],
     kaitak:[["orbit","閉合屋頂"],["harbour","南看台玻璃幕牆"],["entrance","北面 F 閘"],["facade","珠光鋁板"],["garden","種植與台階"],["roofdetail","屋面與光伏"],["roof","開頂結構"]],
     coliseum:[["piazza","紅館廣場"],["entrance","綠閘大堂"],["bluegate","藍閘階梯"],["station","紅磡站一側"],["roof","屋頂與四面"]],
     space:[["salisbury","梳士巴利道立面"],["entrance","紅磚台階與入口"],["shell","蛋形穹頂"],["roof","西翼屋面"],["night","夜間掠光"]],
     cultural:[["harbour","海濱立面"],["roof","雙翼屋頂"],["colonnade","斜柱廊"],["entrance","梳士巴利道入口"],["piazza","海濱廣場"],["night","夜間掠光"]],
     xiqu:[["canton","廣東道立面"],["gateway","月洞門"],["atrium","中庭與燈環"],["gallery","回廊與座席"],["roof","薄殼屋頂"],["fins","鋁片幕牆"],["night","夜間燈光"]],
     palace:[["plaza","博物館廣場"],["harbour","海濱立面"],["gate","朱紅正門"],["lobby","東中庭"],["south","南中庭樓梯"],["west","西中庭與觀景台"],["roof","屋頂"],["night","夜間燈光"]],
-    icc:[["harbour","維港塔身"],["crown","樓頂與女兒牆"],["facade","幕牆與凹角"],["tail","龍尾雨棚"],["arrival","酒店車廊"],["atrium","九龍站中庭"],["night","夜間燈光"]],
-    peak:[["ridge","山脊全景"],["north","維港側立面"],["plaza","廣場入口"],["deck","凌霄閣摩天台"],["track","山頂纜車斜軌"],["station","上站月台"],["night","夜間燈光"]],
+    icc:[["harbour","維港塔身"],["show","光影匯演"],["seam","玻璃鱗片"],["hotel","酒店樓層"],["dropoff","車廊入口"],["crown","樓頂與女兒牆"],["facade","幕牆與凹角"],["tail","龍尾雨棚"],["arrival","酒店車廊"],["atrium","九龍站中庭"],["night","夜間燈光"]],
+    peak:[["ridge","山脊全景"],["ride","纜車上山"],["portal","駛入上站"],["entry","廣場門廊"],["lookout","觀景長廊"],["north","維港側立面"],["plaza","廣場入口"],["deck","凌霄閣摩天台"],["track","山頂纜車斜軌"],["station","上站月台"],["night","夜間燈光"]],
     taikwun:[["overview","建築群全景"],["parade","檢閱廣場與營房"],["hollywood","荷李活道警察總部"],["magistracy","中央裁判司署"],["prison","監獄操場"],["cast","藝方鑄鋁幕牆"],["steps","立方下的洗衣場石階"],["night","夜間燈光"]],
     hku:[["front","般咸道側立面"],["overview","四個內院俯瞰"],["clock","遮打鐘樓與角塔"],["court","棕櫚庭院"],["entry","正門花崗石樓梯"],["hall","陸佑堂"],["night","夜間燈光"]],
     wheel:[["harbour","維港側全景"],["rotate","摩天輪運轉"],["cabin","吊艙與雙輪緣"],["deck","登艙月台"],["park","海濱公園"],["carousel","經典旋轉木馬"],["piers","中環九、十號碼頭"],["night","夜間燈光"]],
@@ -264,7 +264,7 @@
     const isScenery=name=>landscape.has(name);
     const lods=[],cache=window.createExteriorCache(release);
     // Reference span in metres, then middle and high thresholds in CSS pixels.
-    const levels={clock:[9,11,28],hkcec:[174,108,215],hsbc:[55,38,92],mplus:[117,76,165],ifc:[57,34,80],k11:[170,115,244]};
+    const levels={peak:[69,42,105],icc:[62,36,86],mandarin:[52,35,72],clock:[9,11,28],hkcec:[174,108,215],hsbc:[55,38,92],mplus:[117,76,165],ifc:[57,34,80],k11:[170,115,244]};
     function addLandmark(place){
       const model=window.buildHongKongLandmark(place.id,"map");
       const here=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates,0);
@@ -493,10 +493,11 @@
       mapMessage.hidden=true;
       addMapRotation();
       if(current) select(current.id);
-      else if(["boc","hsbc","hkcec","clock","mplus","ifc","k11"].includes(query.get("map"))){
+      else if(["boc","hsbc","hkcec","clock","mplus","ifc","k11","peak","icc","mandarin"].includes(query.get("map"))){
         const place=byId.get(query.get("map"));
         // Local X/Z offset, bearing, pitch and zoom for a 960 CSS pixel map.
         const [x,z,bearing,pitch,zoom]={
+          peak:[21,-3,-128,56,18.16],icc:[36,-4,-102,57,18.18],mandarin:[-6,14,-138,54,18.21],
           hsbc:[0,-18,-135,61,18.38],hkcec:[0,16,-152,54,17.82],clock:[11,0,-26,55,18.97],
           boc:[0,0,-143,64,19],ifc:[0,-16,-128,62,18.86],
           mplus:[-4,12,37,54,18.02],k11:[-41,-4,142,57,18.72]
@@ -553,7 +554,7 @@
     let frameWidthPx=0,frameHeightPx=0,motionFrame=0;
 
     let clockTimer;
-    dialog.addEventListener("close",()=>clearTimeout(clockTimer));
+    dialog.addEventListener("close",()=>{clearTimeout(clockTimer);cancelAnimationFrame(motionFrame);});
     function draw() {
       if(!model||!dialog.open) return;
       if(model.userData.tick){
@@ -581,18 +582,34 @@
       renderer.render(scene,activeCamera);
     }
 
-    function animatePreview(animate){
+    function animatePreview(animate,controllable){
       cancelAnimationFrame(motionFrame);
-      if(!animate||reduceMotion) return;
-      let start;
+      viewStrip.querySelector("[data-playback]")?.remove();
+      if(!animate)return;
+      let previous,elapsed=0,playing=false;
+      const toggle=controllable?element("button"):null;
       function renderFrame(now){
-        if(!dialog.open)return;
-        start??=now;
-        animate((now-start)/1000);
+        if(!dialog.open||!playing)return;
+        elapsed+=Math.min(.15,(now-(previous??now))/1000);
+        previous=now;
+        animate(elapsed);
         draw();
         motionFrame=requestAnimationFrame(renderFrame);
       }
-      motionFrame=requestAnimationFrame(renderFrame);
+      function play(running){
+        playing=running;
+        previous=undefined;
+        cancelAnimationFrame(motionFrame);
+        if(toggle)toggle.textContent=playing?"暫停動畫":"播放動畫";
+        if(playing)motionFrame=requestAnimationFrame(renderFrame);
+      }
+      if(toggle){
+        toggle.type="button";
+        toggle.dataset.playback="";
+        toggle.addEventListener("click",()=>play(!playing));
+        viewStrip.append(toggle);
+      }
+      play(!reduceMotion);
     }
 
     // Keep the last three detailed models. Rebuild evicted entries on demand.
@@ -662,8 +679,8 @@
       model.userData.setPreviewView?.(view);
       studioLights.forEach((light,i)=>{light.intensity=daylightIntensities[i]*(documentedView?.lightScale?.[i]??1);});
       const mediaPreview=place.id==="mplus"&&view==="media";
-      stage.classList.toggle("media-preview",mediaPreview||view==="night");
-      modelUsage.textContent=place.id==="clock"?"香港時間 · 每分鐘更新 · 拖曳旋轉":mediaPreview?"燈光示意 · 拖曳旋轉 · 滾動縮放":"拖曳旋轉 · 滾動縮放";
+      stage.classList.toggle("media-preview",mediaPreview||view==="night"||view==="show");
+      modelUsage.textContent=documentedView?.note??(place.id==="clock"?"香港時間 · 每分鐘更新 · 拖曳旋轉":mediaPreview?"燈光示意 · 拖曳旋轉 · 滾動縮放":"拖曳旋轉 · 滾動縮放");
       renderer.toneMappingExposure=documentedView?.exposure??1.15;
       if(documentedView){
         const mobile=smallScreen();
@@ -697,9 +714,10 @@
       const boc=place.id==="boc";
       const lowBoc=boc&&["street","arch","pool","south"].includes(view);
       if(boc)key.castShadow=renderer.shadowMap.enabled=lowBoc;
-      const study=["mplus","ifc","k11","hsbc","hkcec","clock"].includes(place.id)&&!["media","arthouse","tickets","marquee","night"].includes(view);
+      const architectural=["mplus","ifc","k11","hsbc","hkcec","clock","peak","icc","mandarin"].includes(place.id);
+      const study=architectural&&!["media","arthouse","tickets","marquee","night","show","ride","portal"].includes(view);
       if(study)key.castShadow=renderer.shadowMap.enabled=true;
-      else if(["mplus","ifc","k11","hsbc","hkcec","clock"].includes(place.id))key.castShadow=renderer.shadowMap.enabled=false;
+      else if(architectural)key.castShadow=renderer.shadowMap.enabled=false;
       key.shadow.normalBias=study?.022:lowBoc ? .016 : .046;
       const reach=study?(documentedView?.distance?Math.min(67,documentedView.distance*1.3):Math.min(140,Math.max(span,frameWidth)*.68)):lowBoc?59:hopewellShadow?(view==="overlook"?136:view==="hillside"?84:46):bridgeShadow?(view==="section"?37:view==="rail"?46:153):garden?(view==="garden"?144:47):ferry?(["harbour","roof","night"].includes(view)?108:47):wide?272:estate?92:112;
       key.target.position.set(estate||bridgeShadow||garden||ferry||hopewellShadow?target.x:0,
@@ -712,7 +730,7 @@
         button.setAttribute("aria-pressed",String(button.dataset.modelView===view));
       renderer.shadowMap.needsUpdate=key.castShadow;
       draw();
-      animatePreview(documentedView?.animate&&model.userData.advancePreview);
+      animatePreview(documentedView?.animate&&model.userData.advancePreview,documentedView?.controls);
     }
 
     new ResizeObserver(draw).observe(stage);

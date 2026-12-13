@@ -110,7 +110,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"mandarin", name:"香港文華東方酒店", short:"文華東方酒店", english:"Mandarin Oriental, Hong Kong", district:"中環", year:1963,
-    coordinates:[114.15941,22.28194], heading:16.18, height:91, breadth:61, color:"#c2b9a9", thumbnailVersion:2,
+    coordinates:[114.15941,22.28194], heading:16.18, height:91, breadth:61, color:"#c2b9a9", thumbnailVersion:3,
     shape:"米白色石材橫帶包住客房窗，黑石門廊面向干諾道；遮打道一側的有蓋天橋接往太子大廈。",
     credit:"John Howarth · Leigh & Orange · 干諾道中 5 號",
     sources:[["酒店外觀與地址","https://www.mandarinoriental.com/en/hong-kong/victoria-harbour/gallery"],
@@ -202,7 +202,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"icc", name:"環球貿易廣場", short:"環球貿易廣場 ICC", english:"International Commerce Centre", district:"西九龍", year:2010,
-    coordinates:[114.160226,22.303379], heading:-47.61, height:484, breadth:62, color:"#9db1bd",
+    coordinates:[114.160226,22.303379], heading:-47.61, height:484, breadth:62, color:"#9db1bd", thumbnailVersion:2,
     shape:"484 米塔身以斜疊玻璃包覆，四角內凹並隨樓身向上收分。九龍站一側的龍尾雨棚連接車廊和下層中庭。",
     credit:"Kohn Pedersen Fox · 王歐陽 · Arup · 新鴻基地產",
     sources:[["KPF 建築師資料","https://www.kpf.com/project/international-commerce-centre"],
@@ -214,7 +214,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"peak", name:"山頂凌霄閣", short:"凌霄閣 · 山頂纜車", english:"The Peak Tower", district:"太平山頂", year:1996,
-    coordinates:[114.14998585,22.2712551], heading:5.5, height:34.0, breadth:68.84, color:"#b6bbbc",
+    coordinates:[114.14998585,22.2712551], heading:5.5, height:34.0, breadth:68.84, color:"#b6bbbc", thumbnailVersion:2,
     shape:"銀色碗形外殼從峽口兩側上翹，頂層分為主露台和東西兩座高台。第六代山頂纜車沿東側斜軌駛進上站。",
     credit:"Terry Farrell & Partners · 翻新工程 2006 · 山頂道 128 號",
     sources:[["Farrells 建築師實景","https://farrells.com/project/peak-tower/"],

@@ -85,27 +85,24 @@ window.buildInternationalCommerceCentre=function buildInternationalCommerceCentr
   const soil=mat(0x5d624c,.90),bark=mat(0x675943,.90);
   const luminous=new T.MeshBasicMaterial({color:0xffdfaa,side:T.DoubleSide});
   const litColors=[0xe7deb6,0xffdba5,0xd2e5df,0xb6c9d0,0xf9eee0].map(color=>new T.MeshBasicMaterial({color,side:T.DoubleSide}));
-  const curtain=mat(0xe5ebeb,.32,{metalness:.21,map:faceMap,vertexColors:true});
-  if(detail!=="map"){
-    curtain.onBeforeCompile=shader=>{
-      shader.vertexShader=shader.vertexShader.replace("#include <common>",
-        "#include <common>\nvarying vec3 vICCWorld;");
-      shader.vertexShader=shader.vertexShader.replace("#include <project_vertex>",
-        "vICCWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n#include <project_vertex>");
-      shader.fragmentShader=shader.fragmentShader.replace("#include <common>",
-        "#include <common>\nvarying vec3 vICCWorld;");
-      shader.fragmentShader=shader.fragmentShader.replace("#include <normal_fragment_maps>",`
-        #include <normal_fragment_maps>
-        vec3 worldN = inverseTransformDirection(normal, viewMatrix);
-        vec3 refl = reflect(normalize(vICCWorld - cameraPosition), worldN);
-        float sky = smoothstep(-0.24, .18, refl.y);
-        float lowCity = sin(atan(refl.z, refl.x) * 29.0 + .70) * sin(atan(refl.z,refl.x) * 47.0 - .4);
-        float horizon = exp(-abs(refl.y + .095) * 9.0);
-        diffuseColor.rgb *= mix(vec3(.78,.89,.94), vec3(1.11,1.16,1.17), sky) + .061*horizon*lowCity;
-      `);
-    };
-    curtain.customProgramCacheKey=()=> "icc-silver-reflection-v1";
-  }
+  const curtain=mat(0xa2baca,.32,{metalness:.21,map:faceMap,vertexColors:true});
+  const hk=window.makeHKFinishes(root,detail),{atlas,far}=hk;
+  hk.glass("shingle",curtain,.4,484,1.42);
+  hk.glass("lobby",glazing,.47,68,1.58);
+  hk.glass("tail",clearGlass,.35,55,2.01);
+  hk.glass("screens",guardGlass,.22,42,1.75);
+  for(const m of [bright,steel,metalPlate])hk.satin(m,.48);
+  hk.masonry(pavement,1.15,.59,2);
+  hk.masonry(concrete,2.4,1.25);
+  hk.masonry(floor,1.35,.68,2);
+  const gold=mat(0xbb9361,.32,{metalness:.35}),ink=mat(0x202e34,.38),gasket=mat(0x243648,.45);
+  hk.satin(gold,.68);
+  const lobbyPane=mat(0x809b9c,.24,{transparent:true,opacity:.17,depthWrite:false});
+  hk.glass("lobbyPane",lobbyPane,.18,50,1.36);
+  const bulbs=new T.MeshBasicMaterial({color:0xffedbf});
+  // Original harbour wave sequence, indexed by face and shingle course.
+  const display=group("icc_harbour_waves",night);
+  const phase={value:0};
   const bandMaterial=mat(0x657b84,.60,{vertexColors:true});
 
   function put(p,g,m,at,size,axis=null,angle=0){
@@ -201,6 +198,33 @@ window.buildInternationalCommerceCentre=function buildInternationalCommerceCentr
     [351.7,377.65,6],[377.65,395.7,4],[395.7,466.76,19]
   ];
   const shingleLevels=zones.flatMap(([a,b,n])=>Array.from({length:n},(_,i)=>[lerp(a,b,i/n),lerp(a,b,(i+1)/n)]));
+  if(!far&&!atlas){
+    const led=new T.ShaderMaterial({
+      uniforms:{phase},transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,
+      vertexShader:"varying vec2 cell;void main(){cell=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+      fragmentShader:`
+        uniform float phase;
+        varying vec2 cell;
+        void main(){
+          vec2 q=floor(cell);
+          float x=q.x*6.2831853/136.,y=q.y/100.;
+          float t=phase*.64;
+          float a=sin(x*3.+y*12.-t*1.35),b=cos(4.*x-y*17.+t);
+          float crest=sin(y*24.+a*1.83-t*2.5);
+          float tide=.5+.5*sin(y*13.+t*.8+b*1.3);
+          vec3 cool=mix(vec3(.04,.15,.55),vec3(.06,.85,.94),tide);
+          vec3 col=mix(cool,vec3(1.,.55,.19),smoothstep(.18,.95,b));
+          col=mix(col,vec3(1.,.92,.7),smoothstep(.85,1.,crest));
+          float beam=1.-smoothstep(.18,.45,abs(fract(cell.y)-.5));
+          float led=mix(beam,.56,smoothstep(.33,1.,fwidth(cell.y)));
+          gl_FragColor=vec4(col,(.18+.73*pow(.5+.5*crest,2.)+.16*tide)*led);
+          #include <colorspace_fragment>
+        }`
+    });
+    for(let f=0;f<4;f++)shingleLevels.forEach(([a,b],i)=>{
+      grid(display,led,(u,t)=>face(f,u*2-1,lerp(a,b,t),.61),8,1,(u,t)=>[34*(f+u),i+t]);
+    });
+  }
   const mechanical=[
     [73.7,77.7,.72],[112.05,114.52,.81],[168.74,172.93,.81],[175.2,180.62,.86],
     [262.79,266.79,.86],[270.1,275.96,.86],[349.61,351.58,.89],
@@ -230,7 +254,7 @@ window.buildInternationalCommerceCentre=function buildInternationalCommerceCentr
       for(let i=0;i<columns;i++){
         const a=-1+2*i/columns,b=-1+2*(i+1)/columns;
         const gap=.00145,n=rand(),g=.89+n*.14+.048*Math.sin((i+f*3)*.21+y0*.024);
-        const light=shadeFace*g;
+        const light=shadeFace*g*(.81+.24*n);
         const shadeY=.92+.072*mixZero((y0-38)/382);
         const col=[light*shadeY*.94,light*shadeY,light*shadeY*1.025];
         quad(glass,face(f,a+gap,ySpandrel+.035,nominal(ySpandrel)),face(f,b-gap,ySpandrel+.035,nominal(ySpandrel)),
@@ -238,7 +262,17 @@ window.buildInternationalCommerceCentre=function buildInternationalCommerceCentr
         quad(slabs,face(f,a+gap,y0+.029),face(f,b-gap,y0+.029),
           face(f,b-gap,ySpandrel,nominal(ySpandrel)-.016),face(f,a+gap,ySpandrel,nominal(ySpandrel)-.016),
           col.map(c=>c*(hotel?.84:.73)),[0,.03,1,.33]);
-        if(detail!=="map"&&i%2===0){
+        if(!far){
+          if(hotel){
+            const blind=.22+.71*n;
+            const edge=y1-.14-(y1-ySpandrel)*blind;
+            if(n>.54)grid(fine,guardGlass,(u,t)=>{
+              const y=lerp(edge,y1-.12,t);
+              return face(f,lerp(a+.002,b-.002,u),y,nominal(y)+.015);
+            },1,1);
+            if(i%2===0)beam(fine,gasket,face(f,a,ySpandrel,.127),face(f,a,y1,nominal(y1)+.05),.058,.074,cube);
+          }
+          if(i%2===0)beam(fine,gasket,face(f,a,y0+.06,.004),face(f,a,y1-.03,nominal(y1)+.007),.081,.073,cube);
           beam(fine,steel,face(f,a,y0+.056,.034),face(f,a,y1-.05,nominal(y1)+.035),.033,.053,cube);
         }
         const density=.115+.122*Math.cos(y0*.055+f*.4)**2+(hotel?.127:0);
@@ -251,8 +285,22 @@ window.buildInternationalCommerceCentre=function buildInternationalCommerceCentr
         }
         panelTotal++;
       }
+      if(!far){
+        // The lap is open underneath. Its return and gasket follow the local bow.
+        for(let j=0;j<6;j++){
+          const a=j/3-1,b=(j+1)/3-1;
+          const lap=(u,d)=>face(f,lerp(a,b,u),y1-.035,d);
+          strip(fine,gasket,u=>lap(u,.005),u=>lap(u,nominal(y1)),1);
+          beam(fine,bright,lap(0,nominal(y1)+.029),lap(1,nominal(y1)+.029),.058,.095,cube);
+          beam(fine,frame,face(f,a,ySpandrel,nominal(ySpandrel)),face(f,b,ySpandrel,nominal(ySpandrel)),.052,.085,cube);
+        }
+      }
       for(let k=0;k<4;k++){
         const [a,z]=notch(y0,k),[b,w]=notch(y0,k+1),[c,p]=notch(y1,k+1),[d,q]=notch(y1,k);
+        if(!far){
+          beam(fine,steel,turn(v(a,y0,z),f),turn(v(b,y0,w),f),.091,.123,cube);
+          beam(fine,frame,turn(v(a,y0,z),f),turn(v(d,y1,q),f),.087,.102,cube);
+        }
         const tint=shadeFace*(k===1||k===2?.58:.70);
         quad(cornerSkin,turn(v(a,y0,z),f),turn(v(b,y0,w),f),turn(v(c,y1,p),f),turn(v(d,y1,q),f),
           [tint*.9,tint,tint*1.04]);
@@ -282,6 +330,7 @@ window.buildInternationalCommerceCentre=function buildInternationalCommerceCentr
   // The curtains continue past the occupied floors as four separate blades.
   // The cut-down corners reveal the deck and maintenance framing behind them.
   const parapet=mat(0x92a8ad,.41,{map:faceMap,metalness:.29,transparent:true,opacity:.82,depthWrite:false});
+  hk.glass("parapet",parapet,.39,484,1.41);
   for(let f=0;f<4;f++){
     const get=(u,t)=>face(f,-1+2*u,lerp(466.76,484-.13*(2*u-1)**4,t),.136*t);
     grid(crown,parapet,get,35,9,(u,s)=>[u*32,s*4.2],"icc_open_roof_parapet_"+f);
@@ -310,6 +359,15 @@ window.buildInternationalCommerceCentre=function buildInternationalCommerceCentr
   slab(crown,shade,rooftop,469.04,474.72,roofGrey);
   for(const [x,z,w,d,h] of [[-2.8,-7.95,28.4,18.38,4.1],[-11.63,9.72,8.64,6.42,2.6],
     [6.57,8.77,9.73,7.05,3.12],[15.62,-7.24,4.73,8.32,2.37]]){
+    if(!far){
+      hk.contact(crown,x,474.75,z,w+6,d+6,.83);
+      for(const s of [-1,1]){
+        for(let j=0;j<10;j++)box(crown,steel,x,474.72+h*(.23+j*.055),z+s*(d/2+.083),w-.43,.045,.155);
+        box(crown,steel,x,474.91+h,z+s*d/2,w,.21,.084);
+        box(crown,steel,x+s*w/2,474.91+h,z,.094,.21,d);
+      }
+      for(let j=1;j<w;j++)box(crown,steel,x-w/2+j,474.802+h,z,.039,.035,d);
+    }
     box(crown,metalPlate,x,474.72+h*.5,z,w,h,d);
     box(crown,roofGrey,x,474.72+h,z,w+.19,.136,d+.14);
     for(let i=0;i<7;i++){
@@ -325,6 +383,14 @@ window.buildInternationalCommerceCentre=function buildInternationalCommerceCentr
     box(crown,shade,x,476.19,z,3.59,2.91,3.24);
     box(crown,metalPlate,x,477.67,z,3.75,.103,3.42);
     put(crown,tube,black,v(x,477.79,z),v(1.10,.17,1.10));
+    if(!far){
+      for(let i=0;i<6;i++){
+        const a=i*PI/3;
+        box(crown,steel,x+.56*Math.cos(a),477.892,z+.56*Math.sin(a),.83,.046,.32,-a-.32);
+      }
+      for(let j=0;j<9;j++)box(crown,frame,x,475.06+j*.26,z+1.638,3.45,.134,.126);
+      for(const r of [.46,.75,1.05])put(crown,new T.TorusGeometry(r,.025,4,28),bright,v(x,477.998,z),v(1,1,1),v(0,0,1));
+    }
     put(crown,tube,steel,v(x,477.92,z),v(.25,.17,.25));
     for(let j=0;j<10;j++){
       const a=j/10*PI*2;
@@ -336,6 +402,19 @@ window.buildInternationalCommerceCentre=function buildInternationalCommerceCentr
     beam(crown,steel,c,d,.18,.18);
   }
 
+  if(!far){
+    for(let f=0;f<4;f++){
+      const rail=(x,y,z=22.43)=>turn(v(x,y,z),f);
+      for(const y of [475.22,475.8])beam(crown,bright,rail(-22.43,y),rail(22.43,y),.037);
+      for(let i=0;i<24;i++){
+        const x=i*1.89-21.7;
+        beam(crown,steel,rail(x,474.72),rail(x,475.81),.047);
+        beam(crown,frame,rail(x,474.74,19.65),rail(x,474.74,21.8),.083,.103,cube);
+      }
+      for(const z of [19.92,21.51])beam(crown,steel,rail(-21.46,474.86,z),rail(21.46,474.86,z),.098,.14,cube);
+      for(let i=0;i<4;i++)beam(crown,metalPlate,rail(-19,475.02,18+i*.39),rail(19,475.02,18+i*.39),.138);
+    }
+  }
   // Three shorter facades turn out over the entrances. The longest turn is
   // the station roof: a full glazed section above the public concourse.
   const northCurve=[
@@ -373,6 +452,12 @@ window.buildInternationalCommerceCentre=function buildInternationalCommerceCentr
         const s=j/m,t=(j+1)/m;
         beam(parent,heavy?bright:steel,at(a,s,.024),at(a,t,.024),heavy?.096:.052,.088,cube);
         if(j%2===0)beam(parent,steel,at(a,s,.044),at(b,s,.044),.067,.073,cube);
+        if(!far&&long&&i%3===0){
+          beam(fine,white,at(a,s,-.49),at(a,t,-.49),.12,.12,cube);
+          beam(fine,bright,at(a,s,-.49),at(a,t,.015),.037);
+          beam(fine,frame,at(a,s,.014),at(a,s,-.49),.026);
+          if(j%3===0)beam(fine,bulbs,at(a,s,-.557),at(a,t,-.557),.027);
+        }
         if((i+j)%5===0&&long)beam(fine,frame,at(a,s,-.12),at(b,t,-.12),.035,.039,cube);
       }
     }
@@ -457,7 +542,7 @@ window.buildInternationalCommerceCentre=function buildInternationalCommerceCentr
     const point=(s,y,step=0)=>turn(v(s,y,at+step),f);
     for(let i=0;i<n;i++){
       const a=lerp(from,to,i/n),b=lerp(from,to,(i+1)/n);
-      grid(p,opaque?glazing:guardGlass,(u,s)=>point(lerp(a+.044,b-.044,u),lerp(base+.07,upper-.06,s)),1,1);
+      grid(p,opaque?glazing:f===3?lobbyPane:guardGlass,(u,s)=>point(lerp(a+.044,b-.044,u),lerp(base+.07,upper-.06,s)),1,1);
       beam(p,frame,point(a,base,.047),point(a,upper,.047),.093,.095,cube);
     }
     for(const y of [base,base+(upper-base)*.73,upper])beam(p,steel,point(from,y),point(to,y),.129,.104,cube);
@@ -474,13 +559,48 @@ window.buildInternationalCommerceCentre=function buildInternationalCommerceCentr
     }
   }
   const hotelBlade=(u,s)=>v(lerp(-29.24,-46.9,u),lerp(23.28,27.49,u)+Math.sin(PI*s)*.3,lerp(-13.34,13.34,s)*(1-.08*u));
-  for(const [dy,m] of [[0,steel],[-.29,white]]){
+  for(const [dy,m] of [[0,steel],[-.29,timber]]){
     grid(hotelSign,m,(u,s)=>hotelBlade(u,s).add(v(0,dy,0)),11,20);
   }
   for(const s of [0,1]){
     strip(hotelSign,frame,u=>hotelBlade(u,s),u=>hotelBlade(u,s).add(v(0,-.31,0)),13);
     const b=hotelBlade(.96,s).add(v(0,-.19,0));
     beam(hotelSign,bright,v(-30.13,28.67,b.z*.85),b,1.04,.53,cube);
+  }
+  if(!far){
+    for(let i=0;i<=50;i++){
+      const s=i/50;
+      beam(hotelSign,frame,hotelBlade(0,s).add(v(0,-.32,0)),hotelBlade(1,s).add(v(0,-.32,0)),.03,.039,cube);
+    }
+    for(let i=0;i<9;i++){
+      const at=s=>hotelBlade(i/9,s).add(v(0,-.34,0));
+      for(let j=0;j<12;j++){
+        beam(hotelSign,ink,at(j/12),at((j+1)/12),.048,.046,cube);
+        if(j%2)beam(hotelSign,bulbs,at((j+.25)/12),at((j+.63)/12),.078,.062,cube);
+      }
+    }
+    for(let j=-22;j<=22;j++){
+      const z=j*1.06;
+      box(lobby,gold,-25.15,22.27,z,.26,8.85,.096);
+      box(lobby,bulbs,-25.32,22.27,z,.023,7.9,.044);
+      if(Math.abs(j)>12)box(lobby,timber,-25.49,22.27,z,.26,8.85,.29);
+    }
+    for(let i=-11;i<12;i++){
+      box(hotelSign,timber,-25.57,19.8,i*1.06,.23,3.98,.136);
+      box(hotelSign,luminous,-25.62,20.87,i*1.06+.45,.096,1.51,.21);
+    }
+    for(const z of [-5.45,5.45]){
+      box(hotelSign,ink,-26.19,18.34,z,.88,.99,3.11);
+      box(hotelSign,gold,-26.19,18.88,z,.96,.091,3.22);
+    }
+    box(hotelSign,ink,-27.79,22.21,0,.39,1.11,16.01);
+    box(hotelSign,gold,-28.03,21.66,0,.19,.079,16.3);
+    box(hotelSign,ink,-28.63,17.858,0,2.25,.045,15.45);
+    for(const z of [-7.78,7.78]){
+      box(hotelSign,gold,-27.79,19.92,z,.48,4.22,.25);
+      for(let j=0;j<5;j++)box(hotelSign,steel,-27.85,19.92,z+Math.sign(z)*(.26+j*.14),.23,4.22,.048);
+    }
+    hk.contact(hotelSign,-29.1,17.861,0,14,43,.66);
   }
   for(let i=0;i<17;i++){
     const s=i/16;beam(hotelSign,frame,hotelBlade(0,s).add(v(0,-.192,0)),hotelBlade(1,s).add(v(0,-.192,0)),.118,.135,cube);
@@ -489,11 +609,15 @@ window.buildInternationalCommerceCentre=function buildInternationalCommerceCentr
       box(night,luminous,at.x,at.y,at.z,.75,.026,.18);
     }
   }
-  wallGlass(hotelSign,3,27.44,-12.73,12.73,arrivalY+.16,23.78,true);
+  wallGlass(hotelSign,3,27.44,-12.73,12.73,arrivalY+.16,23.78,far);
   for(let i=0;i<5;i++){
     const z=(i-2)*3.02;
-    box(hotelSign,frame,-27.56,arrivalY+1.98,z,.121,3.50,2.57);
-    box(hotelSign,guardGlass,-27.641,arrivalY+2.07,z,.053,3.19,2.32);
+    for(const side of [-1,1]){
+      box(hotelSign,gold,-27.65,19.78,z+side*1.26,.115,3.56,.102);
+      box(hotelSign,gold,-27.65,19.78+side*1.75,z,.13,.071,2.56);
+    }
+    box(hotelSign,frame,-27.68,19.78,z,.09,3.49,.038);
+    box(hotelSign,lobbyPane,-27.641,arrivalY+2.07,z,.053,3.19,2.32);
     for(const s of [-.35,.35]){
       beam(hotelSign,bright,v(-27.72,arrivalY+1.05,z+s),v(-27.72,arrivalY+1.78,z+s),.044);
     }
@@ -506,7 +630,7 @@ window.buildInternationalCommerceCentre=function buildInternationalCommerceCentr
     const a=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,side:T.DoubleSide}));
     a.position.set(...pos);a.rotation.y=yaw;parent.add(a);
   }
-  lettering(hotelSign,"THE RITZ-CARLTON",[-27.64,23.19,0],13.11,.92,-PI/2);
+  if(!far)hk.lettering(hotelSign,"T H E   R I T Z - C A R L T O N    ·    H O N G  K O N G",12.26,.64,-28.017,22.19,0,-PI/2);
   lettering(lobby,"環球貿易廣場 · ICC",[0,23.46,26.59],14.15,.89,0);
 
   for(const f of [0,1,2,3]){
@@ -553,6 +677,47 @@ window.buildInternationalCommerceCentre=function buildInternationalCommerceCentr
       grid(concourse,i%5===0?shade:glazing,(u,t)=>p(lerp(.033,.967,u),lerp(9.04,13.18,t),.12),1,1);
       beam(concourse,white,p(0,8.98,.16),p(0,13.23,.16),.077,.099,cube);
       beam(concourse,timber,p(0,13.32,.19),p(1,13.32,.19),.29,.152,cube);
+    }
+  }
+  if(!far){
+    const roof=(i,j,offset)=>canopyPoint(1,true,i/39,j/24,offset);
+    for(let i=14;i<39;i++)for(let j=2;j<=22;j++){
+      beam(fine,white,roof(i,j,-.31),roof(i+1,j,-.31),.068,.13,cube);
+      if(j%4===0)beam(fine,steel,roof(i,j,-.47),roof(i+1,j,-.47),.036);
+    }
+    for(let i=0;i<18;i++){
+      const x=34+i*2.47;
+      for(const s of [-1,1]){
+        const z=s*(21.46-.239*(x-31));
+        box(concourse,ink,x,14.25,z,2.54,1.39,.19,s*.23);
+        box(concourse,gold,x,14.92,z-s*.115,2.55,.09,.13,s*.23);
+        box(concourse,timber,x,15.94,z,2.56,1.94,.18,s*.23);
+        box(concourse,bulbs,x,13.54,z-s*.127,2.36,.087,.093,s*.23);
+        box(concourse,glazing,x,11.21,z,2.47,4.41,.096,s*.23);
+        box(concourse,gold,x,11.21,z-s*.088,.104,4.41,.113);
+      }
+    }
+    for(const z of [-8.53,8.53]){
+      for(let i=0;i<4;i++){
+        const x=44+i*5;
+        box(concourse,timber,x,9.36,z,2.43,.8,1.11);
+        box(concourse,white,x,9.77,z,2.57,.11,1.18);
+        box(concourse,soil,x,9.85,z,2.39,.09,.99);
+        for(let j=0;j<8;j++)put(concourse,leaf,greenery[(j+i)%5],v(x+.94*Math.sin(4*j),10.08,z+.23*Math.cos(j)),v(.41,.53,.36));
+        hk.contact(concourse,x,8.96,z,4.78,2.88,.78);
+      }
+    }
+    for(const x of [39.4,59.26]){
+      for(const z of [-4,4])beam(concourse,steel,v(x,20.83,z),v(x,x>44?27:32,z),.034);
+      box(concourse,ink,x,20.21,0,.24,1.34,11.88);
+      box(concourse,gold,x+.13,19.56,0,.05,.062,11.9);
+      lettering(concourse,"↑   九龍站   Kowloon Station      |      環球貿易廣場   ICC   ↑",[x+.132,20.2,0],10.85,1.12,PI/2,"#fff5da");
+    }
+    for(const s of [-1,1]){
+      if(s>0)for(let i=0;i<44;i++)box(concourse,steel,34.21,18.39,-21.51+i,.08,1.09,.053);
+      box(concourse,guardGlass,34.13,18.39,s*10.88,.06,1.04,21.66);
+      box(concourse,timber,34.17,18.95,s*10.88,.121,.121,21.66);
+      for(let i=0;i<15;i++)box(concourse,frame,35.2+i*2.38,8.964,s*4.01,2.36,.025,.10);
     }
   }
   function escalator(x,z,heading,length,rise,width=.98){
@@ -628,6 +793,17 @@ window.buildInternationalCommerceCentre=function buildInternationalCommerceCentr
   slab(context,white,oculus,arrivalY-.07,arrivalY+.779,roofGrey);
   top(context,glazing,round(124.97,1.42,7.94,7.03),arrivalY+.821,4.71);
   beam(context,white,v(125.0,arrivalY+.889,-5.67),v(125.0,arrivalY+.889,8.42),.40,.25,cube);
+  if(!far){
+    for(let i=-6;i<=6;i++){
+      const z=i*1.04,dx=7.93*Math.sqrt(1-(z/7.02)**2);
+      beam(context,bright,v(124.97-dx,18.71,1.42+z),v(124.97+dx,18.71,1.42+z),.065,.095,cube);
+    }
+    for(let i=0;i<54;i++){
+      const rim=(i,y)=>v(124.97+Math.cos(i*PI/27)*8.42,y,1.42+Math.sin(i*PI/27)*7.47);
+      beam(context,steel,rim(i,19.27),rim(i+1,19.27),.039);
+      if(i%2===0)beam(context,frame,rim(i,18.54),rim(i,19.27),.033);
+    }
+  }
   for(const [x,z,a] of [[-39.0,-20.43,.24],[-30.2,-26.87,.18],[-35.42,24.41,-.16],[-29.3,25.74,-.18],
     [51.1,-24.6,.21],[72.31,-20.45,.24],[87.4,14.92,-.27]]){
     const base=v(x,arrivalY,z),end=base.clone().add(v(0,4.88,0));
@@ -662,6 +838,10 @@ window.buildInternationalCommerceCentre=function buildInternationalCommerceCentr
   }
   root.userData.moduleCount=panelTotal;
   root.userData.detailViews={
+    show:{target:[0,252,0],theta:-.49,phi:1.54,span:507,frameWidth:136,exposure:1.13,lightScale:[.18,.16,.22],animate:true,controls:true,note:"原創燈光示意 · 拖曳旋轉 · 滾動縮放"},
+    seam:{target:[18.7,307.3,28.96],theta:1.079,phi:1.91,distance:14.7,fieldOfView:51},
+    hotel:{target:[12.6,429.9,27.3],theta:.67,phi:1.394,distance:22.1,fieldOfView:46},
+    dropoff:{target:[-27.4,20.26,.2],theta:-1.28,phi:1.66,distance:13.72,fieldOfView:42,mobile:{distance:21}},
     harbour:{target:[2.5,243.1,0],theta:-.59,phi:1.44,span:534,frameWidth:185},
     crown:{target:[.54,456.25,0],theta:-.64,phi:.83,span:85,frameWidth:88},
     facade:{target:[4.53,385.5,13.01],theta:.44,phi:1.41,distance:72.2,fieldOfView:53},
@@ -672,11 +852,16 @@ window.buildInternationalCommerceCentre=function buildInternationalCommerceCentr
       mobile:{target:[46.8,18.26,-1.8],theta:1.29,phi:1.544,distance:34.38,fieldOfView:64}},
     night:{target:[2.4,244,0],theta:-.68,phi:1.45,span:534,frameWidth:180,exposure:1.20,lightScale:[.47,.24,.36]}
   };
+  hk.finish();
+  root.userData.advancePreview=t=>{phase.value=t;};
   root.userData.setPreviewView=view=>{
-    context.visible=view!=="map";
-    fine.visible=view!=="map";
-    night.visible=view==="night";
-    fill.visible=view==="atrium"||view==="arrival"||view==="tail"||view==="night";
+    phase.value=0;
+    display.visible=view==="show";
+    hk.strength.value=(view==="night"||view==="show")?.05:1;
+    context.visible=atlas||view!=="map";
+    fine.visible=atlas||view!=="map";
+    night.visible=view==="night"||view==="show";
+    fill.visible=view==="dropoff"||view==="atrium"||view==="arrival"||view==="tail"||view==="night";
   };
   root.userData.setPreviewView("map");
   return root;

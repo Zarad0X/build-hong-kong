@@ -30,6 +30,7 @@ const peakTowerElevation = [
 
 window.buildPeakTower = function buildPeakTower(detail) {
   const T=window.THREE, root=new T.Group(), map=detail==="map";
+  const hk=window.makeHKFinishes(root,detail),{atlas}=hk;
   const v=(x,y,z)=>new T.Vector3(x,y,z);
   const {lerp,clamp,smoothstep}=T.MathUtils, PI=Math.PI;
   const cube=new T.BoxGeometry(1,1,1), post=new T.CylinderGeometry(1,1,1,8);
@@ -182,6 +183,13 @@ window.buildPeakTower = function buildPeakTower(detail) {
   const at=(x,z)=>v(x,belly(x,z),z);
   const xSeg=map?32:58,zSeg=map?8:19;
   const tint=new T.Color(),skin=silver.clone();
+  hk.glass("sky",windowTint,.58,34,1.2);
+  hk.glass("recess",shadowGlass,.43,34,1.2);
+  hk.glass("doors",glass,.45,34,1.8);
+  hk.glass("roof",teal,.47,34,1.6);
+  for(const m of [skin,brightSteel,cap,silverDark])hk.satin(m,.47);
+  hk.masonry(concrete,2.44,1.22,1);
+  hk.masonry(stone,1.24,.61,2);
   skin.vertexColors=true;skin.side=T.DoubleSide;
   silverDark.side=T.DoubleSide;cap.side=T.DoubleSide;
   for(let i=0;i<xSeg;i++){
@@ -215,6 +223,12 @@ window.buildPeakTower = function buildPeakTower(detail) {
     for(let i=0;i<xSeg;i++){
       const a=lerp(-half,half,i/xSeg),b=lerp(-half,half,(i+1)/xSeg);
       const bottomA=belly(a,z),bottomB=belly(b,z), yA=upper(a),yB=upper(b);
+      if(!map){
+        beam(inspection,brightSteel,line(a,yA,.025),line(b,yB,.025),.059,.119,cube);
+        beam(inspection,joint,line(a,bottomA,.02),line(b,bottomB,.02),.062,.11,cube);
+        beam(inspection,brightSteel,line(a,bottomA+.06,.053),line(b,bottomB+.06,.053),.034,.13,cube);
+        if(!atlas)beam(night,lamp,line(a,bottomA+.1,.054),line(b,bottomB+.1,.054),.027,.085,cube);
+      }
       const wing=Math.abs((a+b)*.5)>(s===1?21.2:27.1);
       tint.setScalar(.89+rand()*.11);
       if(wing){
@@ -334,6 +348,32 @@ window.buildPeakTower = function buildPeakTower(detail) {
   box(crown,white,.7,32.546,6.36,9.89,.19,8.72);
   box(crown,shadowGlass,5.557,31.71,7.14,.062,1.64,3.16);
 
+  if(!map){
+    // Split paving joints, edge drains and paired viewing barrels on the public deck.
+    for(const side of [-1,1]){
+      for(let i=0;i<32;i++){
+        const x=side*(i+.5);
+        box(crown,joint,x,30.80,-12.51,.98,.042,.16);
+        for(let k=0;k<10;k++)box(crown,brightSteel,x-.45+k*.1,30.826,-12.51,.037,.014,.152);
+        box(crown,brightSteel,x,30.80,-7.48,.014,.037,10.01);
+      }
+      for(const dx of [8,16.6,23.8,29]){
+        const x=side*dx,z=-11.73;
+        for(const [dy,r,h,m] of [[.05,.29,.09,steel],[.13,.17,.11,brightSteel],[.65,.088,1.0,steel],[1.16,.18,.14,brightSteel],[1.32,.096,.25,steel]]){
+          instance(crown,post,m,x,lowerY+dy,z,r,h,r);
+        }
+        box(crown,steel,x,32.22,z,.39,.14,.27);
+        for(const s of [-1,1]){
+          const a=v(x+s*.102,32.26,z+.26),b=v(x+s*.102,32.32,z-.23);
+          beam(crown,brightSteel,a,b,.089);
+          beam(crown,black,a,a.clone().add(v(0,-.007,.064)),.068);
+          beam(crown,shadowGlass,b,b.clone().add(v(0,.003,-.032)),.082);
+        }
+        hk.contact(crown,x,30.81,z,1.1,1.05,.56);
+      }
+    }
+    for(let j=0;j<8;j++)box(crown,joint,.47,31.88-j*.125,.514,8.3,.034,.064);
+  }
   const hvac=group("peak_roof_services",crown);
   for(const [x,z,w,d] of [[-25.7,5.74,4.25,6.28],[-17.1,6.35,12.0,5.2],
     [-8.64,6.89,3.67,4.2],[10.22,6.21,2.77,5.13],[21.6,6.35,12.14,5.11]]){
@@ -489,10 +529,37 @@ window.buildPeakTower = function buildPeakTower(detail) {
   box(pod,white,-20.23,4.14,13.48,19.65,.74,.33);
   facade(pod,13.41,-29.89,-10.58,.3,4.15,1,map?teal:glass,2.18);
   facade(pod,10.10,-10.43,12.88,.33,4.30,1,map?shadowGlass:glass,2.5);
-  sign(pod,"T H E   P E A K   T O W E R",-20.08,4.55,13.69,19.35,.93);
-  sign(pod,"凌 霄 閣",-20.03,3.84,13.60,4.16,.63,0,"#ffffff","#4a595c");
+  if(!map){
+    box(pod,shadowGlass,-20.1,1.94,10.4,19.5,3.84,.18);
+    box(pod,tramShade,-20.2,4.28,13.67,19.58,1.02,.036);
+    for(let j=0;j<17;j++){
+      const x=-29.46+j*1.166;
+      box(pod,brightSteel,x,2.01,13.49,.046,3.82,.109);
+      box(pod,brightSteel,x,3.71,14.23,.052,.057,1.47);
+      box(pod,glass,x+.55,3.74,14.23,1.093,.034,1.46);
+      box(pod,timber,x,1.89,10.57,.091,3.67,.12);
+      box(pod,lamp,x,3.46,11.6,.72,.045,.088);
+    }
+    box(pod,brightSteel,-20.1,3.71,14.98,19.97,.097,.085);
+    box(pod,steel,-20.1,2.86,13.63,19.59,.163,.155);
+    for(const x of [-28,-24.88,-20.61,-16.05,-11.86]){
+      beam(pod,steel,v(x,3.74,14.92),v(x,4.15,13.72),.025);
+      box(pod,steel,x,1.39,13.31,.13,2.82,.13);
+    }
+    hk.contact(pod,-20.2,.041,13.54,23,4.1,.8);
+  }
+  sign(pod,"T H E   P E A K   T O W E R",-20.08,4.55,13.69,15.75,.56);
+  sign(pod,"凌 霄 閣",-20.03,4.04,13.707,3.16,.39,0,"#ffffff","#4a595c");
   for(const x of [-22.83,-18.33,-13.83]){
-    box(pod,steel,x,1.35,13.50,1.72,2.69,.12);
+    if(!map){
+      for(const s of [-1,1]){
+        box(pod,brightSteel,x+.853*s,1.41,13.56,.079,2.79,.14);
+        box(pod,brightSteel,x+.057*s,1.35,13.64,.03,2.69,.058);
+        beam(pod,brightSteel,v(x+s*.141,.8,13.72),v(x+s*.141,1.58,13.72),.026);
+      }
+      box(pod,tramShade,x,.07,13.96,1.81,.044,1.03);
+      box(pod,cream,x,1.15,13.63,1.61,.032,.016);
+    }
     box(pod,glass,x,1.47,13.58,1.56,2.43,.047);
     box(pod,brightSteel,x+.581,1.40,13.64,.041,.48,.075);
   }
@@ -502,7 +569,7 @@ window.buildPeakTower = function buildPeakTower(detail) {
   }
   const trackZ=x=>13.03+.0132*x;
   const grade=x=>x<27?-.192-.055*x:-1.677-.138*(x-27)-.00055*(x-27)**2;
-  const westTrack=.48,eastTrack=112.4;
+  const westTrack=.48,eastTrack=102.4;
   for(const [x,w] of [[10.11,17.65],[23.71,9.55]]){
     box(pod,concrete,x,4.43,trackZ(x),w,.44,8.41);
     box(pod,concrete,x,1.42,trackZ(x)+4.15,w,6.45,.64);
@@ -522,7 +589,30 @@ window.buildPeakTower = function buildPeakTower(detail) {
     for(let i=0;i<5;i++)box(pod,steel,x,3.8+i*.19,z+1.37,2.21,.104,.072);
   }
 
+  const axles=[];
+  function alignTrain(x){
+    // Chord between the two outer axles. Adjust each bogie locally over the vertical curve.
+    const run=11.7/Math.hypot(1,(grade(x+11.7)-grade(x-11.7))/23.4);
+    const lo=grade(x-run),hi=grade(x+run),pitch=Math.atan2(hi-lo,run*2);
+    const y=.5*(lo+hi)+.368;
+    train.position.set(x,y,trackZ(x));
+    train.rotation.set(0,-Math.atan(.0132),pitch,"YXZ");
+    for(const [dx,axle] of axles){
+      const delta=grade(x+dx*Math.cos(pitch))+.368-y-dx*Math.sin(pitch);
+      axle.position.y=delta/Math.cos(pitch);
+    }
+  }
   if(!map){
+    // Raked edges, ceramic cladding joints and the rolled lip above the approach.
+    box(pod,steel,portalX+.52,4.59,portalZ,.20,.134,8.65);
+    box(pod,brightSteel,portalX+.62,4.51,portalZ,.15,.055,8.62);
+    for(const side of [-1,1]){
+      const z=portalZ+3.91*side;
+      for(let j=0;j<11;j++)box(pod,joint,portalX+.815,-2.28+j*.566,z,.027,.018,1.017);
+      box(pod,brightSteel,portalX+.822,.64,z-side*.479,.061,5.65,.069);
+      box(pod,tramShade,portalX+.83,.01,z,.062,1.28,.26);
+      for(const y of [-.33,-.065,.20])box(pod,cream,portalX+.874,y,z,.027,.063,.25);
+    }
     function linear(p,m,x0,x1,centerZ,w,offset,thickness=.16) {
       const z0=trackZ(x0)+centerZ,z1=trackZ(x1)+centerZ;
       const y0=grade(x0)+offset,y1=grade(x1)+offset;
@@ -588,8 +678,7 @@ window.buildPeakTower = function buildPeakTower(detail) {
     sign(rail,"下 山     TO CENTRAL",5.87,3.58,trackZ(5.8)+.85,3.21,.46,PI/2,"#f4ecdb","#214239");
     sign(rail,"山 頂     THE PEAK",27.93,3.64,trackZ(27.9)+2.22,3.37,.48,PI/2,"#f5ead0","#214239");
     const center=56.6,length=30.65,carWidth=2.72;
-    train.position.set(center,grade(center)+.362,trackZ(center));
-    train.rotation.set(.011,-.013,Math.atan2(grade(center+1)-grade(center-1),2));
+    alignTrain(center);
     const car=group("peak_tram_carbody",train);
     box(car,black,0,.27,0,length,.34,carWidth-.22);
     box(car,tramPaint,0,.84,0,length-.14,.96,carWidth);
@@ -634,13 +723,53 @@ window.buildPeakTower = function buildPeakTower(detail) {
       sign(car,"PEAK TRAM",x+s*.268,1.246,0,1.73,.32,s*PI/2,"#e2d5a6","#244536");
     }
     for(const x of [-11.7,-9.92,-5.53,5.53,9.92,11.7]){
-      beam(car,steel,v(x,.057,-1.16),v(x,.057,1.16),.084);
-      for(const s of [-1,1])instance(car,post,black,x,.043,s*.796,.285,.209,.285,
+      const axle=group("peak_running_gear",train);
+      axles.push([x,axle]);
+      beam(axle,steel,v(x,.057,-1.16),v(x,.057,1.16),.084);
+      for(const s of [-1,1])instance(axle,post,black,x,.043,s*.796,.285,.209,.285,
         new T.Quaternion().setFromAxisAngle(v(1,0,0),PI/2));
     }
     for(const x of [-12.4,-4.5,6.7,13.22]){
       box(car,silverDark,x,3.115,0,2.43,.162,1.98);
       for(let i=0;i<10;i++)box(car,brightSteel,x-1+i*.22,3.211,0,.06,.044,1.86);
+    }
+    for(const side of [-1,1]){
+      const x=side*15.45,z=side*1.387;
+      for(const dz of [-1,1]){
+        beam(car,steel,v(x,1.64,dz*.94),v(x,2.27,dz*.29),.017);
+        beam(car,black,v(x,2.44,dz*.76),v(x,2.13,dz*.09),.026);
+        box(car,brightSteel,x,.586,dz*1.08,.065,.09,.188);
+        box(car,red,x,.596,dz*1.08,.068,.076,.15);
+      }
+      for(let j=0;j<14;j++){
+        const dx=(j-6.5)*2.157;
+        box(car,cream,dx,.48,z,2.146,.037,.028);
+        box(car,tramPaint,dx,2.62,z,2.148,.066,.037);
+        box(car,brightSteel,dx+.946,2.011,z-.3*side,.033,1.35,.035);
+        box(car,lamp,dx,2.73,z-.51*side,1.52,.024,.087);
+        if(j%3===1)for(const sign of [-1,1]){
+          box(car,black,dx+.94*sign,1.55,z,.044,2.17,.041);
+          box(car,brightSteel,dx+.13*sign,1.14,z,.032,.29,.029);
+        }
+      }
+      for(let j=0;j<29;j++)box(car,brightSteel,j-14,3.094,z*.66,.04,.042,.36);
+    }
+    for(let i=0;i<26;i++){
+      const x=1.5+i*1.034,z=trackZ(x),y=grade(x);
+      for(const sign of [-1,1]){
+        box(rail,tramShade,x,1.46,z+sign*3.59,.085,5.29,.095);
+        for(const dy of [1.16,1.55,1.99,2.92,3.24])box(rail,steel,x,dy,z+sign*3.54,1.032,.027,.055);
+        box(rail,timber,x,2.45,z+sign*3.55,1.02,.095,.097);
+        box(rail,brightSteel,x,3.83,z+sign*3.13,.082,.65,.09);
+      }
+      box(rail,steel,x,4.037,z,.099,.18,7.48);
+      box(rail,lamp,x,3.933,z-2.19,.92,.037,.115);
+      box(rail,cream,x,y+1.05,z+1.96,.98,.035,.23);
+      for(let k=0;k<5;k++)box(rail,tramPaint,x-.39+k*.19,y+1.08,z+1.96,.038,.024,.145);
+    }
+    for(let x=30;x<eastTrack;x+=.69)for(const side of [-1,1]){
+      box(rail,black,x,grade(x)-.04,trackZ(x)+side*.7875,.19,.058,.34);
+      for(const dz of [-.13,.13])box(rail,steel,x,grade(x)+.01,trackZ(x)+side*.7875+dz,.068,.066,.071);
     }
     for(const x of [4.6,13.2,21.15,29.62]){
       const p=new T.PointLight("#ffe6bd",52,11,2);p.position.set(x,3.15,trackZ(x)+1.15);within.add(p);
@@ -648,10 +777,10 @@ window.buildPeakTower = function buildPeakTower(detail) {
   }
 
   function elevation(x,z){
-    const u=clamp((x+60)/5,0,34.99), q=clamp((z+65)/5,0,22.99);
+    const u=clamp((x+60)/2.5,0,69.99), q=clamp((z+65)/2.5,0,45.99);
     const i=Math.floor(u),j=Math.floor(q);
-    const a=peakTowerElevation[j],b=peakTowerElevation[j+1];
-    return lerp(lerp(a[i],a[i+1],u-i),lerp(b[i],b[i+1],u-i),q-j);
+    const a=window.peakRelief.cm[j],b=window.peakRelief.cm[j+1];
+    return lerp(lerp(a[i],a[i+1],u-i),lerp(b[i],b[i+1],u-i),q-j)*.01;
   }
   const forecourt=[[ -55,13],[-42,9],[-35,8],[-31,14],[-11,16],[25,17.5],
     [38,18.31],[46,22.19],[43,26.64],[30,28.85],[13,25.4],[-2.42,29.76],
@@ -685,15 +814,15 @@ window.buildPeakTower = function buildPeakTower(detail) {
       if(Math.abs(x+1)<30.1&&z>-10.2&&z<10.6){
         y=Math.min(y,-6.5);
       }
-      if(inCourt(x,z))return -.29;
-      if(x>-.2&&Math.abs(z-trackZ(x))<3.7){
+      if(inCourt(x,z)||(x>-32&&x<0&&z>=8&&z<19.2))return -.29;
+      if(x>-.2&&Math.abs(z-trackZ(x))<5.6){
         const distance=Math.abs(z-trackZ(x));
-        y=lerp(grade(x)-.39,y,smoothstep(distance,1.91,3.72));
+        y=lerp(grade(x)-.39,y,smoothstep(distance,3.12,5.6));
       }
       return y;
     }
     const turf=mat("#ffffff",.96,{vertexColors:true}), rock=mat("#ffffff",.96,{vertexColors:true});
-    const mottling=finish("#82857a",["#747a6d29","#353b3436","#d8d3bd36"]);
+    const mottling=finish("#d1c9b1",["#747a6d29","#353b3436","#d8d3bd36"]);
     turf.map=mottling;
     const earthColors=["#67734f","#737a59","#566744","#5d7047","#7b7e59"].map(c=>new T.Color(c));
     const cut=new T.Color("#606961"), vec2=(x,z)=>new T.Vector2(x,z);
@@ -701,7 +830,7 @@ window.buildPeakTower = function buildPeakTower(detail) {
       -9+54*Math.sign(Math.sin(angle))*Math.abs(Math.sin(angle))**.80);
     // Fan of rings shares vertices so lighting follows the slopes. The edge
     // rolls into shallow contour bands around the site to close the section.
-    const count=112,rings=30;
+    const count=280,rings=90;
     const xyz=[],indices=[],uv=[],colors=[];
     function vertex(x,y,z,color){
       xyz.push(x,y,z);uv.push(x/17,z/17);colors.push(color.r,color.g,color.b);
@@ -741,29 +870,56 @@ window.buildPeakTower = function buildPeakTower(detail) {
     }
 
     const wooded=group("peak_ridge_woodland",setting);
+    const blades=hk.spray(367,17);
+    const tips=["#507638","#879b48","#73944b","#547441","#779b5e"].map(c=>mat(c,.93,{side:T.DoubleSide,vertexColors:true}));
+    const granite=window.peakRelief.stone.map(coords=>{
+      const g=new T.BufferGeometry();
+      g.setAttribute("position",new T.Float32BufferAttribute(coords,3));
+      g.computeVertexNormals();
+      return g;
+    });
+    const strata=["#877f6d","#6e695c","#999582"].map(c=>mat(c,.94));
     function tree(p,x,y,z,h,type=0){
       const trunk=v(x,y,z),head=v(x+h*.048,y+h*.74,z-h*.037);
       beam(p,bark,trunk,head,h*.024);
-      const clusters=type===1?12:7;
+      const clusters=type===1?12:6;
+      const hue=Math.floor(rand()*5);
       for(let i=0;i<clusters;i++){
         const a=i*2.39996+(x+z)*.177,rad=h*(.08+.204*rand());
         const end=head.clone().add(v(Math.cos(a)*rad,h*(.04+.24*rand()),Math.sin(a)*rad));
         beam(p,bark,trunk.clone().lerp(head,.57+rand()*.25),end,h*.0087);
-        for(let j=0;j<(type===1?5:3);j++){
-          const l=h*(.073+.101*rand());
-          instance(p,type===1&&j===0?leaf:brush,green[(i+j+type)%green.length],end.x+(.5-rand())*h*.236,
+        instance(p,blades,tips[hue],end.x,end.y+h*.07,end.z,h*.252,h*.208,h*.252,a);
+        for(let j=0;j<(type===1?5:2);j++){
+          const l=h*(.104+.116*rand());
+          instance(p,type===1&&j===0?leaf:brush,green[(hue+j)%green.length],end.x+(.5-rand())*h*.236,
             end.y+(.5-rand())*h*.183,end.z+(.5-rand())*h*.227,l*(1.39+.58*rand()),l*.98,l*1.44,a);
         }
       }
     }
-    for(let i=0;i<592;i++){
+    for(let i=0;i<3900;i++){
       const x=lerp(-54,107,rand()),z=lerp(-60,42,rand());
       const r=((x-27)/84)**2+((z+9)/54)**2;
       if(r>.92||inCourt(x,z)||(x<34&&x>-33&&z>-13.2&&z<19.2)||
         (x>-.8&&Math.abs(z-trackZ(x))<4.0)||path.some(([a,b])=>Math.hypot(a-x,b-z)<3.1))continue;
-      const h=lerp(3.0,7.8,rand())*(1-.51*smoothstep(r,.68,.92));
+      const y=contextHeight(x,z),distance=Math.abs(z-trackZ(x));
+      if(i>=1480||x>30&&distance<10&&z>trackZ(x)){
+        const scale=Math.min(1.24+rand()*2.27,x>30?distance-2.11:4);
+        if((i%4===0||distance<6.6)&&y<0){
+          instance(wooded,granite[i%3],strata[(i>>3)%3],x,y-.43,z,scale,scale*.75,scale*.79,rand()*.8);
+        }else{
+          instance(wooded,blades,tips[i%5],x,y+.53,z,scale,scale*.77,scale,rand()*PI);
+        }
+        continue;
+      }
+      const h=Math.min(x>0?distance*1.24:13,lerp(4.3,10.8,rand())*(1-.56*smoothstep(r,.74,.95)));
       tree(wooded,x,contextHeight(x,z)-.07,z,h);
     }
+    // A final belt of crowns overlaps the end of the rail cutting from above.
+    for(let i=0;i<14;i++){
+      const x=96+rand()*8,z=trackZ(x)+(i%2?1:-1)*(6.43+rand()*1.9);
+      tree(wooded,x,Math.min(grade(x)+.74,contextHeight(x,z))-.32,z,6.8+rand()*1.53);
+    }
+    seed=271828;
     for(const [x,z,w,d] of [[-8.6,30.1,14.81,3.92],[-22.3,35.6,11.97,3.19],
       [-38.1,32.76,6.44,4.40],[-45.55,19.5,4.94,2.53],[1.66,25.57,5.31,2.49],[17.13,23.69,4.36,2.18]]){
       box(plaza,retaining,x,.254,z,w,.510,d);
@@ -804,6 +960,10 @@ window.buildPeakTower = function buildPeakTower(detail) {
   }
 
   root.userData.detailViews={
+    ride:{target:[44,-1.71,13.56],theta:1.576,phi:1.605,distance:64,fieldOfView:29,animate:true,controls:true,note:"上站路段示意 · 拖曳旋轉"},
+    portal:{target:[33,-.55,13.72],theta:1.433,phi:1.477,distance:23.1,fieldOfView:34,animate:true,controls:true,note:"進出月台示意 · 拖曳旋轉"},
+    entry:{target:[-20.07,2.2,13.54],theta:-.18,phi:1.557,distance:14.3,fieldOfView:38,mobile:{distance:22}},
+    lookout:{target:[15.84,31.99,-11.76],theta:-1.17,phi:1.45,distance:6.35,fieldOfView:42},
     ridge:{target:[17,5.0,-7],theta:2.57,phi:1.19,span:93,frameWidth:133},
     north:{target:[-.9,12.5,-1.0],theta:2.91,phi:1.48,span:59,frameWidth:86},
     plaza:{target:[-6.9,10,3.43],theta:-.41,phi:1.35,span:53,frameWidth:102},
@@ -815,13 +975,28 @@ window.buildPeakTower = function buildPeakTower(detail) {
     night:{target:[.3,11.2,-1.03],theta:2.82,phi:1.40,span:60,frameWidth:95,exposure:1.07,lightScale:[.41,.25,.31]}
   };
   root.userData.trackGeometry={gauge:1.575,length:eastTrack-westTrack};
+  let motorStart=0,motorEnd=85;
+  root.userData.advancePreview=seconds=>{
+    const duration=motorEnd<30?8:16;
+    const u=((seconds+motorStart)%(duration*2))/duration;
+    alignTrain(lerp(motorEnd,17,smoothstep(1-Math.abs(1-u),0,.95)));
+  };
   root.userData.setPreviewView=view=>{
-    setting.visible=!map&&["ridge","track","night","orbit"].includes(view);
-    rail.visible=!map;
+    motorStart=view==="portal"?3.7:5.2;
+    motorEnd=view==="portal"?27:61;
+    hk.strength.value=view==="night"?.12:1;
+    if(!map){
+      if(view==="ride"||view==="portal")root.userData.advancePreview(0);
+      else alignTrain(56.6);
+    }
+    setting.visible=!map&&(atlas||["ridge","track","night","orbit","ride","portal","entry"].includes(view));
+    rail.visible=!map&&view!=="plaza"&&view!=="north"&&view!=="deck"&&view!=="lookout";
+    plaza.visible=view!=="north"&&view!=="lookout";
     inspection.visible=!map;
     night.visible=!map&&view==="night";
     within.visible=!map&&["station","night","north"].includes(view);
   };
   root.userData.setPreviewView("map");
+  hk.finish();
   return root;
 };

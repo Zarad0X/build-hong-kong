@@ -140,7 +140,15 @@ const mobile = !!process.env.MOBILE,
           m = new THREE.Matrix4().fromArray(qa.proj);
         const c = maplibregl.MercatorCoordinate.fromLngLat(target.place.coordinates);
         const s = c.meterInMercatorCoordinateUnits();
-        const [x, h, z] = { mplus: [0, 54, 0], ifc: [0, 32, 0], k11: [-54, 15, -6], boc: [0, 26, 0] }[id];
+        const [x, h, z] = {
+          hsbc: [0, 38, -26],
+          hkcec: [-7, 18, 46],
+          clock: [0, 20, 0],
+          mplus: [0, 54, 0],
+          ifc: [0, 32, 0],
+          k11: [-54, 15, -6],
+          boc: [0, 26, 0],
+        }[id];
         const v = new THREE.Vector3(x, h, z).applyAxisAngle(
           new THREE.Vector3(0, 1, 0),
           (-target.place.heading * Math.PI) / 180,
@@ -212,9 +220,15 @@ const mobile = !!process.env.MOBILE,
       assert.equal(await p.evaluate((id) => qa.builds[id], id), 1);
     }
     if (check) {
-      for (const id of ["mplus", "ifc", "k11", "boc", "mplus"]) {
+      for (const id of process.env.HARBOUR
+        ? ["hsbc", "ifc", "hkcec", "k11", "boc", "clock", "hsbc"]
+        : ["mplus", "ifc", "k11", "boc", "mplus"]) {
         await p.evaluate(
-          (id) => qa.map.jumpTo({ center: HK_LANDMARKS.find((k) => k.id === id).coordinates, zoom: 18.2 }),
+          (id) =>
+            qa.map.jumpTo({
+              center: HK_LANDMARKS.find((k) => k.id === id).coordinates,
+              zoom: id === "clock" ? 19.5 : 18.2,
+            }),
           id,
         );
         await p.waitForFunction((id) => qa.visible().includes(id), id, { timeout: 6500 });

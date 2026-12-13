@@ -2,45 +2,87 @@ const { chromium } = require("playwright"),
   fs = require("fs"),
   path = require("path"),
   assert = require("node:assert/strict");
-const out = path.resolve(process.argv[2] || ".", "trio-before-after");
-const series = [
-  [
-    "mplus",
-    "M+ 博物館",
-    {
-      pergola: "天台廊架",
-      map: "地圖近景",
-      harbour: "維港立面",
-      tiles: "筒形陶瓦",
-      blades: "陶瓦百葉",
-      portico: "入口門廊",
-    },
-  ],
-  [
-    "ifc",
-    "國際金融中心二期",
-    {
-      entrance: "金融街入口",
-      map: "地圖近景",
-      harbour: "全塔",
-      facade: "轉角幕牆",
-      canopy: "玻璃雨棚",
-      fins: "塔冠金屬翼",
-    },
-  ],
-  [
-    "k11",
-    "K11 MUSEA",
-    {
-      arches: "七樓花園廊架",
-      map: "地圖近景",
-      salisbury: "梳士巴利道",
-      threshold: "沿街門面",
-      greenhouse: "八樓溫室",
-      arthouse: "K11 Art House",
-    },
-  ],
-];
+const out = path.resolve(
+  process.argv[2] || ".",
+  process.env.HARBOUR ? "harbour-before-after" : "trio-before-after",
+);
+const series = process.env.HARBOUR
+  ? [
+      [
+        "hsbc",
+        "滙豐總行大廈",
+        {
+          stephen: "德輔道銅獅",
+          map: "地圖近景",
+          orbit: "整幢",
+          node: "懸掛桁架",
+          stairs: "玻璃天花與扶梯",
+          roof: "屋頂吊臂",
+        },
+      ],
+      [
+        "hkcec",
+        "香港會議展覽中心",
+        {
+          flower: "金紫荊雕塑",
+          map: "地圖近景",
+          harbour: "維港立面",
+          skylights: "屋脊與天窗",
+          eaves: "翼尖與弧形玻璃",
+          drive: "博覽道雨棚",
+        },
+      ],
+      [
+        "clock",
+        "尖沙咀鐘樓",
+        {
+          pools: "水池步道",
+          map: "地圖近景",
+          tower: "全塔",
+          dial: "羅馬數字鐘盤",
+          belfry: "八角鐘亭",
+          door: "舊站門廊",
+        },
+      ],
+    ]
+  : [
+      [
+        "mplus",
+        "M+ 博物館",
+        {
+          pergola: "天台廊架",
+          map: "地圖近景",
+          harbour: "維港立面",
+          tiles: "筒形陶瓦",
+          blades: "陶瓦百葉",
+          portico: "入口門廊",
+        },
+      ],
+      [
+        "ifc",
+        "國際金融中心二期",
+        {
+          entrance: "金融街入口",
+          map: "地圖近景",
+          harbour: "全塔",
+          facade: "轉角幕牆",
+          canopy: "玻璃雨棚",
+          fins: "塔冠金屬翼",
+        },
+      ],
+      [
+        "k11",
+        "K11 MUSEA",
+        {
+          arches: "七樓花園廊架",
+          map: "地圖近景",
+          salisbury: "梳士巴利道",
+          threshold: "沿街門面",
+          greenhouse: "八樓溫室",
+          arthouse: "K11 Art House",
+        },
+      ],
+    ];
 const src = (f) => "data:image/png;base64," + fs.readFileSync(f + ".png", "base64");
 const data = series.map(([id, title, shots]) => [
   id,
@@ -101,6 +143,7 @@ menu('#places',data,([id,title,views])=>menu('#angles',views,([v,label,a,b])=>{e
       await p.locator("#places button").nth(i).click();
       for (let j = 0; j < 6; j++) {
         await p.locator("#angles button").nth(j).click();
+        assert((await p.locator("a").getAttribute("href")).includes(data[i][0]));
         await p.evaluate(() => Promise.all([...document.images].map((im) => im.decode())));
         assert(await p.evaluate(() => document.images[0].naturalWidth === document.images[1].naturalWidth));
       }

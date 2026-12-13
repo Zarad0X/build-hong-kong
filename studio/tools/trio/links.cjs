@@ -26,12 +26,18 @@ const [host, prefix] = process.argv.slice(2);
           .waitFor({ timeout: 5000 });
         assert(await p.locator("#model-message").isHidden());
       };
-      for (const [id, v] of [
-        ["ifc", "canopy"],
-        ["k11", "arches"],
-        ["k11", "marquee"],
-        ["mplus", "tiles"],
-      ]) {
+      for (const [id, v] of process.env.HARBOUR
+        ? [
+            ["hsbc", "stephen"],
+            ["hkcec", "flower"],
+            ["clock", "dial"],
+          ]
+        : [
+            ["ifc", "canopy"],
+            ["k11", "arches"],
+            ["k11", "marquee"],
+            ["mplus", "tiles"],
+          ]) {
         await p.goto(host + "?building=" + id + "&view=" + v, { waitUntil: "domcontentloaded" });
         await wait(v);
         console.log(mobile, id, v);
@@ -42,13 +48,21 @@ const [host, prefix] = process.argv.slice(2);
         {},
         { timeout: 45000 },
       );
-      for (const [id, v] of [
-        ["ifc", "night"],
-        ["k11", "tickets"],
-        ["boc", "street"],
-        ["mplus", "pergola"],
-        ["k11", "greenhouse"],
-      ]) {
+      for (const [id, v] of process.env.HARBOUR
+        ? [
+            ["hsbc", "night"],
+            ["hkcec", "eaves"],
+            ["boc", "street"],
+            ["clock", "night"],
+            ["hsbc", "stairs"],
+          ]
+        : [
+            ["ifc", "night"],
+            ["k11", "tickets"],
+            ["boc", "street"],
+            ["mplus", "pergola"],
+            ["k11", "greenhouse"],
+          ]) {
         await p.locator("#close-model").click();
         await p.locator('[data-landmark="' + id + '"]').click();
         await p.locator("#inspect").click({ timeout: 5000 });

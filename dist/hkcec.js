@@ -2,9 +2,10 @@
  * Local +z points toward the harbour. The three roof surfaces are interpreted
  * from SOM photographs, the published level-four plan and aerial views.
  */
-window.buildHKCECWaterfrontWing=function buildHKCECWaterfrontWing(){
+window.buildHKCECWaterfrontWing=function buildHKCECWaterfrontWing(detail){
   const T=window.THREE;
   const root=new T.Group();
+  const finish=window.makeHKFinishes(root,detail),{far,atlas}=finish;
   const group=(name,p=root)=>{
     const g=new T.Group();
     g.name=name;
@@ -100,6 +101,17 @@ window.buildHKCECWaterfrontWing=function buildHKCECWaterfrontWing(){
   const bark=mat(0x68604c);
   const gold=mat(0xc6912b,{metalness:.39,roughness:.35});
   const redGranite=mat(0x9c5751);
+  const graphite=mat(0x374a51,{metalness:.24}),warm=mat(0xffdf9a,{emissive:0xffdb93,emissiveIntensity:.48});
+  const ridge=mat(0x9caaae,{side:T.DoubleSide,metalness:.32,roughness:.49});
+  const trim=mat(0xd2d7d4,{metalness:.22,roughness:.42});
+  const brass=mat(0xefad3b,{metalness:.34,roughness:.37,side:T.DoubleSide});
+  const tuft=finish.spray(893,48);
+  const canopy=leaves.map(m=>mat(m.color,{vertexColors:true,side:T.DoubleSide}));
+  finish.glass("foyer",frontGlass,.43,45,2.82);
+  finish.glass("flank",glass,.58,42,3.3);
+  finish.glass("clerestory",roofGlass,.38,51,2.3);
+  finish.masonry(pale,2.44,1.22,2);finish.masonry(stone,1.2,.6,1);
+  [metal,brightMetal,ridge,silver,framing,trim,brass,gold].forEach(m=>finish.satin(m,.52));
   function surf(p,m,cols,rows,at,uvScale=1){
     const positions=[],uv=[],indices=[];
     for(let j=0;j<=rows;j++){
@@ -178,12 +190,53 @@ window.buildHKCECWaterfrontWing=function buildHKCECWaterfrontWing(){
   }
   function shell(name,profile,material){
     const patch=group(name,roofs);
-    surf(patch,material,64,48,profile);
+    surf(patch,material,far?38:108,far?30:84,profile);
+    if(!far){
+      // Triangular standing seams laid on the same loft as the raised vents.
+      const N=name.includes("outer")?39:name.includes("rear")?94:64;
+      const positions=[],indices=[];
+      const rows=atlas?32:52;
+      for(let n=1;n<N;n++){
+        const u=n/N;
+        for(let k=0;k<=rows;k++){
+          const t=k/rows,base=positions.length/3;
+          for(const d of [-1,0,1]){
+            const p=profile(u+d*.029/N,t);
+            positions.push(p.x,p.y+(d?.027:.113),p.z);
+          }
+          if(k)for(let r=0;r<2;r++){
+            const a=base+r;
+            indices.push(a-3,a,a-2,a-2,a,a+1);
+          }
+        }
+      }
+      const seams=new T.BufferGeometry();
+      seams.setAttribute("position",new T.Float32BufferAttribute(positions,3));seams.setIndex(indices);
+      seams.computeVertexNormals();mesh(patch,seams,ridge);
+      for(const side of [0,1]){
+        for(const edge of [u=>profile(u,side),u=>profile(side,u)]){
+          for(let k=0;k<72;k++){
+            const a=edge(k/72),b=edge((k+1)/72);
+            bar(patch,trim,a,b,.189,.183);
+            bar(patch,graphite,moveY(a.clone(),-.619),moveY(b.clone(),-.619),.121,.116);
+            bar(patch,ridge,moveY(a.clone(),-.88),moveY(b.clone(),-.88),.169,.197);
+            if(!(k%2))bar(patch,darkFrame,a,moveY(a.clone(),-.862),.056,.099);
+          }
+        }
+      }
+      for(let k=1;k<=26;k++){
+        const t=k/27;
+        for(let n=0;n<24;n++){
+          const a=moveY(profile(n/24,t),-.941),b=moveY(profile((n+1)/24,t),-.941);
+          bar(patch,silver,a,b,.165,.182);
+        }
+      }
+    }
     surf(patch,soffit,36,30,(u,t)=>moveY(profile(u,t),-.84));
     for(const edge of [(u,v)=>profile(u,0),(u,v)=>profile(u,1),(u,v)=>profile(0,u),(u,v)=>profile(1,u)])
       surf(patch,silver,46,1,(u,t)=>moveY(edge(u),-.92*t));
-    for(let s=1;s<5;s++){
-      const t=s/5;
+    for(let s=1;s<(far?5:12);s++){
+      const t=s/(far?5:12);
       for(let i=0;i<30;i++){
         const a=moveY(profile(i/30,t),.028),b=moveY(profile((i+1)/30,t),.028);
         bar(patch,gutter,a,b,.042,.055);
@@ -191,21 +244,35 @@ window.buildHKCECWaterfrontWing=function buildHKCECWaterfrontWing(){
     }
     return patch;
   }
+  const loft=(i,profile)=>far?profile:window.makeWingSurface(i,profile);
   for(const side of [-1,1]){
-    const outerProfile=(u,t)=>outer(side,side===1?u:1-u,t);
+    const outerProfile=loft(side<0?0:1,(u,t)=>outer(side,side===1?u:1-u,t));
     const wing=shell(side<0?"east_outer_wing":"west_outer_wing",outerProfile,metal);
-    surf(wing,gutter,4,32,(u,t)=>moveY(outer(side,.89+u*.017,.12+t*.79),.065));
+    surf(wing,gutter,4,32,(u,t)=>moveY(outerProfile(side>0?.89+u*.017:.11-u*.017,.12+t*.79),.133));
   }
-  const back=shell("rear_pair_of_rising_sails",upper,metal);
-  const front=shell("harbour_forehead_and_upswept_hood",hood,brightMetal);
-  for(const [parent,profile,width] of [[back,upper,.032],[front,hood,.047]]){
-    surf(parent,gutter,6,40,(u,t)=>moveY(profile(.5+(u-.5)*width,t),.041));
+  const rear=loft(2,upper),fore=loft(3,hood);
+  const back=shell("rear_pair_of_rising_sails",rear,metal);
+  const front=shell("harbour_forehead_and_upswept_hood",fore,brightMetal);
+  for(const [parent,profile,width] of [[back,rear,.032],[front,fore,.047]]){
+    const spine=(u,t)=>moveY(profile(.5+(u-.5)*width,t),.151);
+    surf(parent,gutter,6,48,spine);
+    if(!far)for(let j=0;j<48;j++){
+      for(const q of [0,.333,.666,1])bar(parent,trim,spine(q,j/48),spine(q,(j+1)/48),.113,.119);
+      if(j%2===0)bar(parent,graphite,spine(0,j/48),spine(1,j/48),.077,.084);
+    }
     for(const side of [-1,1]){
       for(let i=0;i<6;i++){
         const t=.23+i*.084;
         const center=parent===back?.375:.338;
-        surf(parent,roofGlass,4,4,(u,v)=>moveY(profile(.5+side*(center+(u-.5)*.058),
-          t+(v-.5)*.016+side*(u-.5)*.012),.077));
+        const vent=(u,v)=>moveY(profile(.5+side*(center+(u-.5)*.058),t+(v-.5)*.016+side*(u-.5)*.012),far?.085:.374);
+        surf(parent,roofGlass,8,4,vent);
+        if(!far){
+          for(const edge of [u=>vent(0,u),u=>vent(1,u),u=>vent(u,0),u=>vent(u,1)]){
+            surf(parent,ridge,8,1,(u,v)=>moveY(edge(u),-.47*v));
+            for(let j=0;j<8;j++)bar(parent,trim,edge(j/8),edge((j+1)/8),.131,.136);
+          }
+          for(let j=1;j<6;j++)bar(parent,trim,vent(j/6,0),vent(j/6,1),.074,.078);
+        }
       }
     }
   }
@@ -228,6 +295,8 @@ window.buildHKCECWaterfrontWing=function buildHKCECWaterfrontWing(){
     g.computeVertexNormals();
     return mesh(p,g,m);
   }
+  const glassPanel=mat(0x245060,{roughness:.26});
+  finish.glass("doors",glassPanel,.36,45,1.3);
   const shadeColors=[0x4c7686,0x456e80,0x537d89,0x447283,0x54818c,0x406a79].map(c=>new T.Color(c));
   // The harbour end is semicircular in plan and aligns with the curved hood
   // above. The taller entrance bays are set inside its horizontal stone bands.
@@ -272,6 +341,24 @@ window.buildHKCECWaterfrontWing=function buildHKCECWaterfrontWing(){
         if([2,4,6].includes(row)&&!main)
           bar(building,cream,lowA,lowB,.48,.36);
       }
+      if(!far){
+        const tangent=b.clone().sub(a).setY(0).normalize();
+        const normal=vec(-tangent.z,0,tangent.x).multiplyScalar(highFoyer?1:-1);
+        const pos=(p,y,r)=>p.clone().setY(y).addScaledVector(normal,r);
+        bar(building,silver,pos(a,1.06,.14),pos(a,a.y,.14),.087,.18);
+        for(let y=4.1;y<Math.min(a.y,b.y)-.1;y+=3.11){
+          bar(building,darkFrame,pos(a,y-.209,.067),pos(b,y-.209,.067),.055,.079);
+          if(main){
+            bar(building,trim,pos(a,y,-.76),pos(a,y,.27),.109,.126);
+            bar(building,framing,pos(a,y,-.76),pos(b,y,-.76),.064,.079);
+            if(y+3.11<a.y)bar(building,silver,pos(a,y,-.76),pos(a,y+3.11,0),.048,.048,true);
+          }
+        }
+        if(main){
+          bar(building,framing,pos(a,1.14,-.77),pos(a,a.y-.51,-.77),.18,.18,true);
+          if(col%3===0)bar(building,glow,pos(a,1.19,-.867),pos(a,a.y-.81,-.867),.075,.081);
+        }
+      }
       bar(building,hat,a.clone().setY(1.04),a,.18,.21);
       bar(building,darkFrame,a,b,.53,.34);
     }
@@ -291,6 +378,21 @@ window.buildHKCECWaterfrontWing=function buildHKCECWaterfrontWing(){
   for(const [y,h] of [[.3,.79],[7.1,.56],[13.4,.61],[19.8,.65]]){
     const tray=foyerOutline.map(([x,z])=>[x,z+(y>0?2.38:0)]);
     deck(building,pale,tray,y,y+h);
+  }
+  // Join the arc to the perimeter wings. Each landing follows its own
+  // height instead of relying on a rectangular hall poking through the skin.
+  for(const sign of [-1,1]){
+    const canopyEdge=u=>{
+      const p=harborPoint(.5+sign*(.157+.343*u));
+      const dir=p.clone().sub(vec(-7,p.y,61)).normalize();
+      return p.addScaledVector(dir,1.25);
+    };
+    surf(building,ridge,56,5,(u,v)=>{
+      const p=canopyEdge(u);
+      const q=p.clone().lerp(vec(-7,21.3,44),.51*v);
+      q.y=Math.min(p.y-.09,24)+2.62*v;
+      return q;
+    });
   }
   const galleries=group("curved_white_foyer_balconies",building);
   for(const [y,start,end,projection] of [[5.8,.084,.93,2.3],[11.8,.12,.87,2.85],[17.78,.225,.767,2.15]]){
@@ -315,14 +417,35 @@ window.buildHKCECWaterfrontWing=function buildHKCECWaterfrontWing(){
     const h=p.y-3.6;
     round(building,cream,.70,h,x,h*.5+1.0,z);
   }
-  box(building,deep,126,27.9,104,-5.4,16.27,-5);
-  box(building,deep,63,23.7,50,-7,27.83,45);
+  box(building,deep,114,21.94,104,-5.4,13.29,-5);
+  box(building,deep,54,19.4,50,-7,25.68,45);
   // Visible terraces and curtains behind the tall harbour windows.
   for(const y of [7.9,14.2,20.61,28.95]){
     for(let i=0;i<10;i++){
       const a=harborPoint(.20+i*.06),b=harborPoint(.20+(i+1)*.06);
       a.z-=4.3;b.z-=4.3;a.y=b.y=y;
       bar(building,glow,a,b,.091,.23);
+    }
+  }
+
+  if(!far){
+    for(let i=0;i<17;i++){
+      const x=(i-8)*2.8-7;
+      const z=61+50.6*Math.sqrt(1-((x+7)/74)**2)+.54;
+      const door=group("harbour_glazed_entrance",building);
+      door.position.set(x,1.09,z);door.rotation.y=.0095*(x+7);
+      box(door,deep,2.793,3.57,.14,0,1.8,0);
+      for(const s of [-1,1]){
+        box(door,glassPanel,1.29,2.875,.074,s*.676,1.47,.139);
+        for(const k of [.032,1.323])box(door,trim,.056,2.98,.083,s*k,1.49,.21);
+        box(door,silver,1.29,.18,.096,s*.676,.148,.201);
+        box(door,brass,.038,.79,.054,s*.143,1.26,.33);
+      }
+      box(door,trim,2.8,.12,.22,0,3,.15);
+      box(door,graphite,2.858,.51,.29,0,3.312,.08);
+      box(door,warm,2.77,.063,.09,0,3.584,.145);
+      if(i%4===0)finish.lettering(door,"HKCEC",1.575,.388,0,3.31,.239,0,"#e1edf1","Arial");
+      for(let k=0;k<3;k++)box(door,stone,2.875,.141,.374,0,-.063-k*.138,.41+k*.341);
     }
   }
 
@@ -387,17 +510,90 @@ window.buildHKCECWaterfrontWing=function buildHKCECWaterfrontWing(){
   for(let x=-13;x<14;x+=2.45)
     box(flowerSquare,pathMaterial,.135,.026,19.15,x,.811,1.0);
   box(flowerSquare,darkStone,7.05,.64,7.05,0,1.04,1.02);
-  const plinth=new T.CylinderGeometry(1.5,2.48,2.27,12);
+  const plinth=new T.CylinderGeometry(1.5,2.48,2.27,48);
+  const redMap=art(512,384,(c,w,h)=>{
+    const r=random(932);
+    c.fillStyle="#ad7566";c.fillRect(0,0,w,h);
+    for(let i=0;i<42000;i++){
+      c.fillStyle=i%3===0?"#ffe8b858":"#130c1283";
+      c.fillRect(r()*w,r()*h,r()*2.9,r()*2.4);
+    }
+    for(let i=0;i<8;i++){c.fillStyle="#190f155a";c.fillRect(0,h*i/8,w,1)}
+  });
+  redMap.wrapS=T.RepeatWrapping;redMap.repeat.x=4;
+  redGranite.map=redMap;redGranite.color.setHex(0xdbb7b1);
+  finish.satin(redGranite,.37);
   const granite=mesh(flowerSquare,plinth,redGranite);
   granite.position.set(0,2.455,1.02);
-  round(flowerSquare,gold,.30,1.80,0,4.26,1.02);
+  // The petal shells flare, curl back and gather into a lobed base.
+  const bulb=new T.SphereGeometry(1,far?10:24,far?7:14);
+  const flower=(m,x,y,z,w,h,d)=>instance(flowerSquare,bulb,m,vec(x,y,z+1.02),[w,h,d]);
+  round(flowerSquare,gold,1.02,.19,0,3.66,1.02);
+  flower(brass,0,3.79,0,.983,.326,.983);
+  round(flowerSquare,brass,.422,1.053,0,4.38,1.02);
+  for(let i=0;i<15;i++){
+    const a=i*2*Math.PI/15;
+    flower(gold,.751*Math.sin(a),3.875,.751*Math.cos(a),.213,.147,.213);
+  }
   for(let i=0;i<5;i++){
-    const a=i/5*Math.PI*2;
-    const petal=mesh(flowerSquare,new T.SphereGeometry(1,22,12),gold);
-    petal.scale.set(.62,1.66,.44);
-    petal.position.set(Math.sin(a)*.96,5.72,1.02+Math.cos(a)*.96);
-    petal.rotation.order="YXZ";
-    petal.rotation.set(.58,a,0);
+    const angle=i*Math.PI*.4+.166;
+    const radial=(r,y,offset)=>vec(Math.sin(angle)*r+offset*Math.cos(angle),y,1.02+Math.cos(angle)*r-offset*Math.sin(angle));
+    const petal=(u,t)=>{
+      const w=u*2-1;
+      const r=.233+1.491*Math.sin(t*2.26)+.195*w*w+.037*Math.cos(15*w)*t;
+      const y=4.74+2.806*t-1.08*t**7*w*w-.188*Math.sin(t*Math.PI)-.152*Math.cos(6*w)*t**5+.197*Math.cos(angle)*t;
+      return radial(r,y,w*(.17+.685*Math.sin(Math.PI*t*.714)));
+    };
+    surf(flowerSquare,brass,far?9:36,far?13:42,petal);
+    if(!far){
+      for(const at of [u=>petal(u,1),u=>petal(0,u),u=>petal(1,u)]){
+        for(let j=0;j<18;j++)bar(flowerSquare,gold,at(j/18),at((j+1)/18),.043,.043,true);
+      }
+      bar(flowerSquare,gold,radial(.355,3.94,0),radial(.43,4.854,0),.165,.165,true);
+      const end=radial(.648,6.28+.27*Math.sin(angle),0);
+      bar(flowerSquare,brass,radial(.184,4.76,0),end,.062,.062,true);
+      flower(gold,end.x,end.y,end.z-1.02,.16,.185,.16);
+    }
+  }
+  if(!far){
+    for(let k=0;k<12;k++){
+      const a=(k+.5)*Math.PI/6;
+      const plate=group("granite_joint",flowerSquare);
+      plate.position.set(0,0,1.02);plate.rotation.y=a;
+      bar(plate,darkStone,vec(0,1.35,2.42),vec(0,3.585,1.46),.025,.026);
+    }
+    round(flowerSquare,darkStone,2.55,.068,0,1.386,1.02);
+    round(flowerSquare,gold,1.524,.056,0,3.556,1.02);
+    for(const sign of [-1,1]){
+      const lettering=finish.lettering(flowerSquare,"永遠盛開的紫荊花",2.265,.386,0,2.575,1.02+sign*2.008,sign>0?0:Math.PI,"#fee19c");
+      lettering.rotation.order="YXZ";lettering.rotateX(-.406);
+    }
+    finish.contact(flowerSquare,0,.85,1,13,12,.65);
+    for(const sign of [-1,1]){
+      const x=8.7+sign*2.1,z=8;
+      round(flowerSquare,stone,.68,.52,x,1.04,z);
+      round(flowerSquare,silver,.123,13.2,x,7.85,z);
+      flower(brass,x,14.5,z-1.02,.165,.165,.165);
+      for(const m of [1.55,1.77,1.88])round(flowerSquare,trim,.148,.051,x,m,z);
+    }
+    const bollard=mat(0x636b6d);
+    for(let i=0;i<30;i++){
+      const a=i*Math.PI/15,b=(i+1)*Math.PI/15;
+      const at=(a,h)=>vec(Math.sin(a)*5.77,h,1.02+Math.cos(a)*5.77);
+      const p=at(a,1.18);
+      round(flowerSquare,bollard,.076,.756,p.x,p.y,p.z);
+      round(flowerSquare,trim,.088,.049,p.x,1.576,p.z);
+      bar(flowerSquare,bollard,at(a,1.428),at(b,1.428),.037,.037,true);
+    }
+    for(let i=8;i<17;i++){
+      const a=promo[i],b=promo[i+1],n=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/9);
+      for(let j=0;j<n;j++){
+        const x=T.MathUtils.lerp(a[0],b[0],j/n)*.947,z=T.MathUtils.lerp(a[1],b[1],j/n)*.934;
+        round(shore,graphite,.088,3.75,x,2.55,z);
+        round(shore,trim,.29,.091,x,4.47,z);
+        round(shore,warm,.214,.169,x,4.329,z);
+      }
+    }
   }
   const plantRandom=random(65);
   function landscapeTree(p,x,z,y,h) {
@@ -406,6 +602,14 @@ window.buildHKCECWaterfrontWing=function buildHKCECWaterfrontWing(){
       const angle=i*Math.PI*.73;
       const reach=plantRandom()*h*.32;
       const r=h*(.27+.095*plantRandom());
+      if(!far){
+        const xx=x+reach*Math.cos(angle),zz=z+reach*Math.sin(angle);
+        bar(p,bark,vec(x,y+h*.405,z),vec(xx,y+h*.73,zz),.068,.067,true);
+        for(let j=0;j<4;j++){
+          const a=2.39*j+angle;
+          instance(p,tuft,canopy[(i+j)%4],vec(xx+.658*r*Math.cos(a),y+h*.75+.42*r*Math.sin(a*5),zz+.665*r*Math.sin(a)),[r*.877,r*.921,r*.796]);
+        }
+      }
       instance(p,leaf,leaves[i%4],vec(x+reach*Math.cos(angle),y+h*(.65+.23*plantRandom()),z+reach*Math.sin(angle)),[r,r*.85,r]);
     }
   }
@@ -414,12 +618,14 @@ window.buildHKCECWaterfrontWing=function buildHKCECWaterfrontWing(){
     [39,124,4.7],[54,113,4.6],[61,103,4.7],[70,88,4.57],[84,60,4.1]]){
     box(shore,darkStone,4.20,.39,3.1,x,.85,z);
     box(shore,hedge,3.92,.19,2.81,x,1.11,z);
-    landscapeTree(shore,x,z,1.16,h);
+    landscapeTree(shore,x,z,1.16,h);finish.contact(shore,x,.702,z,9.1,8.9,.52);
   }
 
   const mezz=[[-48,-64],[51,-64],[44,-90],[36,-122],[-29,-124],[-42,-103]];
   const linkFloor=mat(0xa0a4a1);
   const linkGlass=mat(0x567b7e,{metalness:.13,roughness:.45});
+  finish.glass("link",linkGlass,.47,31,2.85);
+  finish.masonry(linkFloor,1.81,.89,1);
   deck(link,darkStone,mezz,.58,4.1);
   deck(link,linkGlass,mezz,4.1,25.65);
   for(const y of [6.25,12.65,18.66,24.8]) deck(link,pale,mezz,y,y+.58);
@@ -462,16 +668,77 @@ window.buildHKCECWaterfrontWing=function buildHKCECWaterfrontWing(){
       vec(i%2?-14.7:14.7,30+12.5*Math.sin(b*Math.PI),-122+b*58.4),.39,.43);
   }
 
+  if(!far){
+    for(const [r1,r2,arcs] of [[14.4,23.4,[[.04,1.37],[1.7,2.78],[3.13,4.44],[4.69,6.01]]],[6.8,11.1,[[.12,1.4],[1.72,3.02],[3.32,4.6],[4.87,6.13]]]]){
+      const arc=(r,a)=>vec(1+r*1.26*Math.cos(a),26.397,-94.4-r*.81*Math.sin(a));
+      for(const [lo,hi] of arcs){
+        for(let j=0;j<36;j++){
+          const a=lo+(hi-lo)*j/36,b=lo+(hi-lo)*(j+1)/36;
+          for(const r of [r1,r2])bar(gardenTop,stone,arc(r,a),arc(r,b),.223,.195);
+          const p=arc(r2-.761,a);
+          instance(gardenTop,tuft,canopy[j%4],p,[.89,.93,.85]);
+        }
+      }
+    }
+    for(const sign of [-1,1]){
+      const x=sign*31.9;
+      for(let j=0;j<7;j++){
+        const z=-109+5.5*j;
+        const xx=x*(.77+.036*j);
+        box(gardenTop,stone,3.5,.58,4.88,xx,26.55,z);
+        box(gardenTop,hedge,3.24,.38,4.69,xx,26.957,z);
+        for(let k=-2;k<3;k++)instance(gardenTop,tuft,canopy[(k+j+4)%4],vec(xx,27.12,z+k*.896),[1.51,1.21,1.03]);
+      }
+    }
+    for(let i=0;i<9;i++){
+      const z=3.5+i*3.69,x=-81.2+(z-14)**2*.0077;
+      for(let j=0;j<6;j++){
+        const t=j/6;
+        bar(entry,silver,vec(x-10.2*t,17.02-t*3.3,z),vec(x-10.2*t,16.36-t*3.3,z),.131,.14);
+      }
+      bar(entry,trim,vec(x,16.16,z),vec(x-10.2,12.93,z),.19,.185);
+      box(entry,trim,.88,.26,.91,x-8.7,1.02,z);
+      if(i===8)continue;
+      box(entry,deep,.279,5.1,3.696,-84.36,3.20,z+1.855);
+      for(let j=0;j<3;j++){
+        box(entry,glassPanel,.143,4.31,1.128,-84.575,2.908,z+.618+j*1.23);
+        box(entry,silver,.22,4.39,.084,-84.673,2.91,z+j*1.23);
+        box(entry,trim,.112,.92,.077,-84.778,1.942,z+1.091+j*1.23);
+      }
+      box(entry,glow,.145,.083,3.688,-84.601,5.486,z+1.845);
+    }
+    box(entry,graphite,.186,1.264,17.19,-91.74,13.21,17.97);
+    for(const zz of [10.88,14.57,18.26,21.95,25.64]){
+      box(entry,silver,.105,.47,.15,-91.536,13.435,zz);
+    }
+    finish.lettering(entry,"香港會議展覽中心  ·  HKCEC",15.63,1.196,-91.858,13.216,17.97,-Math.PI/2);
+  }
   for(const {p,g,m,transforms} of batches.values()){
     const object=new T.InstancedMesh(g,m,transforms.length);
     transforms.forEach((matrix,i)=>object.setMatrixAt(i,matrix));
     object.computeBoundingBox();
     p.add(object);
   }
+  finish.finish();
+  if(!far&&!atlas)root.userData.setPreviewView=view=>{
+    const night=view==="night";
+    finish.strength.value=night?.25:1;
+    for(const [m,c,k] of [[warm,0xffce7a,2],[glow,0xffd792,2.2],[frontGlass,0xffb750,.34],[glass,0x4786ac,.17],[brass,0xf9ae36,.55],[gold,0xf9aa23,.5],[ridge,0x537799,.24],[glassPanel,0xffb453,.31]]){
+      m.emissive.setHex(c);m.emissiveIntensity=night?k:m===warm?.48:m===glow?.25:0;
+    }
+  };
   root.userData.detailViews={
+    eaves:{target:[17,34,103],theta:1.05,phi:1.66,distance:51,fieldOfView:46},
+    skylights:{target:[-32.2,42.1,49.2],theta:-.74,phi:.85,distance:34,fieldOfView:42},
+    flower:{target:[-64,4.13,104],theta:-.186,phi:1.61,distance:12.8,fieldOfView:42,mobile:{distance:15.7}},
+    foyer:{target:[-4,10,111],theta:.631,phi:1.816,distance:31,fieldOfView:53},
+    drive:{target:[-84,7.1,16],theta:-1.364,phi:1.744,distance:25.124,mobile:{distance:34.9,phi:1.699},fieldOfView:54},
+    garden:{target:[1,29,-94],theta:2.86,phi:.689,span:70,frameWidth:96},
+    night:{target:[-9,19,78],theta:-.438,phi:1.525,distance:177,fieldOfView:38,lightScale:[.116,.182,.26],exposure:1.06,mobile:{distance:344}},
+
     harbour:{target:[-2,17,9],theta:-.71,phi:1.20,span:175,frameWidth:290},
     roof:{target:[-2,13,6],theta:-.15,phi:.34,span:301,frameWidth:208},
-    promenade:{target:[-34,15,76],theta:-.35,phi:1.56,distance:111,fieldOfView:58}
+    promenade:{target:[-34,15,76],theta:-.35,phi:1.56,distance:111,fieldOfView:58,mobile:{distance:171}}
   };
   return root;
 };

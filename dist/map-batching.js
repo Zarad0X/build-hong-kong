@@ -114,7 +114,7 @@
     function visit(node,scenery,ordered){
       if(!node.visible) return;
       scenery||=isScenery(node.name);
-      if(node.isGroup&&node.renderOrder!==0) ordered=true;
+      if(node.isGroup&&(node.renderOrder!==0||node.userData.liveTransform)) ordered=true;
       if(node.isMesh){
         if(!ordered&&batchable(node)){
           const local=new T.Matrix4().multiplyMatrices(toLocal,node.matrixWorld);

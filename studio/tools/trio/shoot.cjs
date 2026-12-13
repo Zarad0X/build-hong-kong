@@ -19,6 +19,7 @@ const { chromium } = require("playwright"),
     p.on("console", (m) => {
       if (m.type() === "error") console.log(m.text().slice(0, 600));
     });
+    if (process.env.HARBOUR) await p.clock.setFixedTime(new Date("2026-12-13T10:09:00+08:00"));
     await p.addInitScript(() => {
       Object.defineProperty(window, "maplibregl", {
         configurable: true,
@@ -59,7 +60,7 @@ const { chromium } = require("playwright"),
           ({ name, over }) => {
             const btn = document.querySelector('[data-model-view="' + name + '"]');
             if (!btn && over) {
-              const views = obj.userData.detailViews || obj.userData.ifcViews;
+              const views = (obj.userData.detailViews ??= obj.userData.ifcViews || {});
               const first = document.querySelector("[data-model-view]");
               views[first.dataset.modelView] = over;
               first.click();

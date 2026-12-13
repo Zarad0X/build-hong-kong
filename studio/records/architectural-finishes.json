@@ -12,12 +12,15 @@
     "混凝土",
     "植被",
     "materials",
-    "玻璃幕墙"
+    "玻璃幕墙",
+    "hsbc",
+    "hkcec",
+    "clock"
   ],
-  "method": "每棟各精度單獨建立 makeHKFinishes(root,detail)，以 glass 註冊穩定鍵名。按實物調反射強度和分格，以 masonry 排板，spray 使用固定種子。模型自有紋理，卸載跟隨材質釋放。",
+  "method": "每棟各精度單獨建立 makeHKFinishes(root,detail)，以 glass 註冊穩定鍵名。按實物調反射強度和分格，以 masonry 排板，spray 使用固定種子。模型自有紋理，卸載跟隨材質釋放。 satin 為金屬加隨角度變化的亮暗帶，lettering 在本地生成門楣或基座標字。",
   "limit": "適用固定建築。天際線為程序生成。只核現有 Three.js 着色器片段，升版須檢查。透明玻璃與燈光另核曝光。",
   "retest": "對照三棟近景、直幅及地圖旋轉，查材質回復、日夜切換、快取釋放和 WebGL 錯誤。",
-  "decision": "2026-12-13 在三棟外觀及單體對照後採用。M+ 降低反射避免壓過陶瓦。保留各棟獨有構件，回退可停用該材質的着色器注入並保留玻璃鍵名。",
+  "decision": "2026-12-13 在三棟外觀及單體對照後採用。M+ 降低反射避免壓過陶瓦。保留各棟獨有構件，回退可停用該材質的着色器注入並保留玻璃鍵名。 滙豐鋼構與會展鋁面分開調節，鐘樓金屬輪緣降低反射。",
   "cases": [
     {
       "id": "mplus",
@@ -53,6 +56,39 @@
         "studio/tools/trio/atlas.cjs",
         "studio/tools/trio/README.md",
         "studio/evidence/trio-before-after.png"
+      ]
+    },
+    {
+      "id": "hsbc",
+      "outcome": "pass",
+      "result": "2026-12-13 地圖遠近切換、直接點選、手機模擬及 11 個視角通過。",
+      "evidence": [
+        "studio/landmarks/hsbc.md",
+        "studio/evidence/harbour-before-after.png",
+        "studio/tools/trio/atlas.cjs",
+        "studio/tools/trio/README.md"
+      ]
+    },
+    {
+      "id": "hkcec",
+      "outcome": "pass",
+      "result": "2026-12-13 地圖遠近切換、直接點選、手機模擬及 10 個視角通過。",
+      "evidence": [
+        "studio/landmarks/hkcec.md",
+        "studio/evidence/harbour-before-after.png",
+        "studio/tools/trio/atlas.cjs",
+        "studio/tools/trio/README.md"
+      ]
+    },
+    {
+      "id": "clock",
+      "outcome": "pass",
+      "result": "2026-12-13 地圖遠近切換、直接點選、手機模擬及 9 個視角通過。",
+      "evidence": [
+        "studio/landmarks/clock.md",
+        "studio/evidence/harbour-before-after.png",
+        "studio/tools/trio/atlas.cjs",
+        "studio/tools/trio/README.md"
       ]
     }
   ]

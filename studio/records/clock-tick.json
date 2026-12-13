@@ -1,0 +1,31 @@
+{
+  "type": "lesson",
+  "status": "verified",
+  "title": "鐘樓指針在地圖合批後仍須按香港時間更新",
+  "tags": [
+    "clock",
+    "鐘樓",
+    "钟楼",
+    "時間",
+    "指針",
+    "liveTransform",
+    "合批",
+    "動畫"
+  ],
+  "method": "只標記會移動的父群組，合批時保留其子網格及變換。以當前時間排下一次分鐘邊界，時區固定 Asia/Hong_Kong，恢復顯示時重新對時。",
+  "limit": "限分鐘級更新。背景分頁可能延遲。計時器要在關閉和移除時取消。",
+  "retest": "用洛杉磯時區模擬香港跨午夜，核對地圖遠近及單體四面共 24 針落在 12 點，檢查合批後子網格仍在。",
+  "cases": [
+    {
+      "id": "clock",
+      "outcome": "pass",
+      "result": "23 時 59 分到翌日零時三檔更新通過，沒有持續動畫。",
+      "evidence": [
+        "studio/tools/trio/minute.cjs",
+        "dist/map-batching.js",
+        "dist/clock.js",
+        "dist/app.js"
+      ]
+    }
+  ]
+}

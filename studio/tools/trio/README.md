@@ -37,3 +37,36 @@ node "$T/compare.cjs" .
 ```
 
 atlas.cjs 寫出中心、方位、俯角和縮放。shoot.cjs 記錄相機目標、球面角、距離或投影跨度及直幅修正，單體畫布 788 × 480。這兩支程式用途不同，單體截圖會停用底圖，地圖測試使用正常網站。發佈後以正式網址重跑 atlas、links 和 roof。
+
+## 第二組 · 滙豐總行、會展中心新翼、尖沙咀鐘樓
+
+2026-12-13 以更新過單體視窗的 13ac206 為基準。使用相同的工具、瀏覽器設定與輸出目錄約定，另開空目錄避免覆蓋前次截圖。[單體對照](../../evidence/harbour-before-after.png)由原生 WebGL 截圖組成。比較圖以香港 10 時 09 分固定兩版單體指針，實際走時另測。單體畫布 1408 × 789，地圖沿用相同的中心、俯角、方位及縮放。單體有獨立燈光，地圖保留日間外觀。
+
+| 地標 | 遠景三角面 | 近景三角面 | 單體視角 | 對照重點 |
+|---|---:|---:|---:|---|
+| [滙豐](../../landmarks/hsbc.md) | 188,434 | 695,212 | 11 | 桁架、入口、兩頭銅獅 |
+| [會展](../../landmarks/hkcec.md) | 107,402 | 535,392 | 10 | 屋面、簷口、金紫荊 |
+| [鐘樓](../../landmarks/clock.md) | 67,244 | 322,182 | 9 | 鐘盤、花崗石、水池 |
+
+地圖使用 Chrome 桌面和 390 × 844 手機模擬。兩者均測試三棟點選、30 個按鈕、2D/3D、旋轉、縮放、跨地標回收及復位，另測近景直達和單體重開。首次生成近景可能有停頓，真機效能仍待測。minute.cjs 用洛杉磯瀏覽器時區，跨香港午夜檢查 3 份鐘樓共 24 枝指針，亦核對三棟幾何有限值、指標範圍、最高點和各一條行人動線。射線是抽樣，不能代表完整通行性。
+
+```sh
+export HARBOUR=1
+CHECK=1 node "$T/atlas.cjs" "$NEW" final hsbc hkcec clock
+MOBILE=1 CHECK=1 node "$T/atlas.cjs" "$NEW" finalph hsbc hkcec clock
+node "$T/links.cjs" "$NEW" final
+node "$T/minute.cjs" "$NEW"
+SPECS=1 node "$T/shoot.cjs" new "$NEW" hsbc hkcec clock
+MOBILE=1 node "$T/shoot.cjs" mob "$NEW" hsbc hkcec clock
+REPLAY=1 node "$T/atlas.cjs" "$OLD" old hsbc hkcec clock
+REPLAY=1 node "$T/shoot.cjs" old "$OLD" hsbc,stephen,orbit,node,stairs,roof hkcec,flower,harbour,skylights,eaves,drive clock,pools,tower,dial,belfry,door
+node "$T/compare.cjs" .
+unset HARBOUR
+```
+
+兩項原創 Blender 資產在倉庫根目錄重建，已用 5.2.3 LTS 驗證。第二條命令另需 Node.js。只發佈生成的幾何與高度修正。瀏覽器無須 Blender 或額外模型下載。
+
+```sh
+blender -b --factory-startup -P studio/tools/guardians.py -- dist/hsbc-bronze.js
+blender -b --factory-startup -P studio/tools/roof-loft.py -- dist/hkcec-roofs.js
+```

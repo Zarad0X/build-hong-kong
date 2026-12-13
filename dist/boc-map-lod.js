@@ -49,14 +49,19 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache},[s
     Object.assign(target,level===2?enhanced.pick:coarse);
   }
 
-  function update(projection,inverse,width,is3D){
-    let pixels=0;
+  let pixels=0;
+  function measure(projection,width,is3D){
+    pixels=0;
     if(is3D&&frustum.setFromProjectionMatrix(projection).intersectsBox(coarse.bounds)){
       // Horizontal span in CSS pixels at the building datum.
       const e=projection.elements;
       clip.set(base.position.x,base.position.y,base.position.z,1).applyMatrix4(projection);
       pixels=span*.5*base.scale.x*width*Math.hypot(e[0],e[8])/Math.max(.001,clip.w);
     }
+  }
+  function update(inverse,selected){
+    if(pixels>0)base.userData.tick?.();
+    if(!selected){stop();if(level)change(0);return}
     if(!enhanced){
       if(pixels>=mid*.70&&!failed&&pending===null&&cache.available())pending=idle(prepare,{timeout:220});
       if(pixels<mid*.60)stop();
@@ -65,6 +70,7 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache},[s
     // Distinct entry/exit thresholds avoid oscillation during wheel or pinch zoom.
     change(pixels>=(level===2?close*.82:close)?2:pixels>=(level?mid*.8:mid)?1:0);
     if(!level)return;
+    enhanced.model.userData.tick?.();
     const view=enhanced.facade.view;
     // MapLibre supplies a combined matrix. The camera centre is the inverse
     // image of (0,0,1,0), not the origin of Three's identity view matrix.
@@ -76,7 +82,9 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache},[s
     if(pending!==null)cancel(pending);
     pending=null;
   }
-  const api={update,stop,inactive:()=>level===0,evict(){
+  const api={measure,priority:()=>pixels/close*(level?1.12:1),
+    clockVisible:()=>!!base.userData.tick&&pixels>3,
+    update,stop,inactive:()=>level===0,evict(){
     stop();
     if(!enhanced)return;
     change(0);scene.remove(enhanced.model);
@@ -99,6 +107,6 @@ window.createExteriorCache=function(release,limit=2){
     }
     touch(model);return true;
   }
-  return {available,reserve,release,touch,discard:model=>models.delete(model),
+  return {limit,available,reserve,release,touch,discard:model=>models.delete(model),
     clear(){for(const model of models)model.evict();models.clear()}};
 };

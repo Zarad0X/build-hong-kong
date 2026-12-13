@@ -26,6 +26,8 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 
 ## 滙豐總行大廈 · `hsbc`
 
+- [兩頭銅獅的歷史及位置](<https://history.hsbc.com/exhibitions/roaring-to-life>)
+- [銅獅神態與修復](<https://www.about.hsbc.com.hk/-/media/hong-kong/en/news-and-media/201022-hsbc-unveils-the-lions-after-initial-cleaning-en.pdf>)
 - [Arup 結構圖](<https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-1985-issue-4.pdf#page=4>)
 - [Foster 原圖](<https://www.moma.org/collection/works/361>)
 - [滙豐施工照片](<https://history.hsbc.com/collections/snapshots/housing-the-bank/taking-shape-1986-hong-kong-head-office>)
@@ -34,6 +36,7 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 
 ## 香港會議展覽中心新翼 · `hkcec`
 
+- [金紫荊廣場與雕塑照片](<https://www.hkcec.com/en/node/16>)
 - [SOM 設計與照片](<https://www.som.com/projects/hong-kong-convention-and-exhibition-centre/>)
 - [原新翼平面](<https://www.usmodernist.org/WORLD/WA-1998-71.pdf#page=94>)
 - [中庭擴建](<https://www.wongouyang.com/projects/hong-kong-convention-and-exhibition-centre/>)

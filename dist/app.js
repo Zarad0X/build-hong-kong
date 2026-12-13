@@ -16,9 +16,9 @@
   const modelUsage=document.getElementById("model-usage");
   const presetsByPlace={
     boc:[["orbit","四座塔體"],["harbour","維港正立面"],["facet","斜撐與幕牆"],["upward","街角仰望"],["joint","鋁框節點"],["crown","塔冠雙桅"],["street","北側廣場"],["arch","石拱門"],["hall","拱頂門廳"],["pool","疊水庭園"],["south","南面車廊"],["night","夜景"]],
-    hsbc:[["orbit","斜視"],["north","北立面"],["side","側面退台"],["plaza","地面通道"]],
-    hkcec:[["harbour","維港立面"],["roof","飛翼屋頂"],["promenade","金紫荊廣場"]],
-    clock:[["tower","整座鐘樓"],["clock","鐘盤與鐘亭"],["pools","水池步道"]],
+    hsbc:[["orbit","斜視"],["north","北立面"],["side","側面退台"],["node","懸掛桁架"],["glazing","外牆窗格"],["roof","天台與吊臂"],["plaza","地面通道"],["stairs","中庭扶梯"],["stephen","銅獅 Stephen"],["stitt","銅獅 Stitt"],["night","德輔道夜景"]],
+    hkcec:[["harbour","維港立面"],["roof","飛翼屋頂"],["eaves","翼尖與簷口"],["skylights","天窗與屋脊"],["promenade","金紫荊廣場"],["flower","金紫荊雕塑"],["foyer","弧形玻璃大堂"],["drive","博覽道雨棚"],["garden","中庭花園"],["night","海濱夜景"]],
+    clock:[["tower","整座鐘樓"],["clock","鐘盤與鐘亭"],["dial","羅馬字鐘盤"],["belfry","八角鐘亭"],["door","舊站門廊"],["stone","磚石收口"],["pools","水池步道"],["fountain","噴泉與棕櫚"],["night","海旁夜色"]],
     mplus:[["harbour","維港立面"],["podium","懸挑與入口"],["portico","燈下門廊"],["tiles","筒形陶瓦"],["blades","陶瓦百葉"],["roof","天台花園"],["pergola","海景廊架"],["north","鋸齒天窗"],["media","媒體幕牆"]],
     donki:[["arch","百德新街拱門"],["entrance","左側入口"],["corner","記利佐治街角"],["orbit","整幢"]],
     bc:[["plaza","廣場立面"],["entrance","戲院入口"],["foyer","售票大堂"],["orbit","整幢"]],
@@ -113,7 +113,7 @@
       button.setAttribute("aria-pressed","false");
       const thumbnail=element("span","thumbnail");
       const img=element("img");
-      img.src=`thumbs/${place.id}.png${place.thumbnailVersion?`?v=${place.thumbnailVersion}`:place.id==="hsbc"?"?v=2":place.id==="donki"?"?v=3":""}`;
+      img.src=`thumbs/${place.id}.png${place.thumbnailVersion?`?v=${place.thumbnailVersion}`:place.id==="donki"?"?v=3":""}`;
       img.alt="";
       img.loading="lazy";
       img.decoding="async";
@@ -264,7 +264,7 @@
     const isScenery=name=>landscape.has(name);
     const lods=[],cache=window.createExteriorCache(release);
     // Reference span in metres, then middle and high thresholds in CSS pixels.
-    const levels={mplus:[117,76,165],ifc:[57,34,80],k11:[170,115,244]};
+    const levels={clock:[9,11,28],hkcec:[174,108,215],hsbc:[55,38,92],mplus:[117,76,165],ifc:[57,34,80],k11:[170,115,244]};
     function addLandmark(place){
       const model=window.buildHongKongLandmark(place.id,"map");
       const here=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates,0);
@@ -304,7 +304,7 @@
       step();
     }
     let renderer;
-    let rendered=false;
+    let rendered=false,minuteTimer;
     function pick(point,padding=0){
       if(!rendered) return null;
       const canvas=map.getCanvas();
@@ -354,12 +354,19 @@
         if(!is3D&&map.getPitch()<2) camera.projectionMatrix.multiply(flatLandmarks);
         inverseProjection.copy(camera.projectionMatrix).invert();
         const width=map.getCanvas().clientWidth;
-        for(const lod of lods)lod.update(camera.projectionMatrix,inverseProjection,width,is3D);
+        // Three Central towers can be in view at once. Rank first to avoid
+        // loading and evicting the same hidden mid-distance glazing in a loop.
+        for(const lod of lods)lod.measure(camera.projectionMatrix,width,is3D);
+        lods.sort((a,b)=>b.priority()-a.priority());
+        for(let i=lods.length-1;i>=0;i--)lods[i].update(inverseProjection,i<cache.limit);
+        if(!minuteTimer&&lods.some(l=>l.clockVisible())){
+          minuteTimer=setTimeout(()=>{minuteTimer=0;map.triggerRepaint()},60030-Date.now()%60000);
+        }
         rendered=true;
         renderer.resetState();
         renderer.render(scene,camera);
       },
-      onRemove(){for(const lod of lods)lod.stop();cache.clear();renderer?.dispose();}
+      onRemove(){clearTimeout(minuteTimer);for(const lod of lods)lod.stop();cache.clear();renderer?.dispose();}
     };
     return {layer,pick,buildAll};
   }
@@ -486,10 +493,11 @@
       mapMessage.hidden=true;
       addMapRotation();
       if(current) select(current.id);
-      else if(["boc","mplus","ifc","k11"].includes(query.get("map"))){
+      else if(["boc","hsbc","hkcec","clock","mplus","ifc","k11"].includes(query.get("map"))){
         const place=byId.get(query.get("map"));
         // Local X/Z offset, bearing, pitch and zoom for a 960 CSS pixel map.
         const [x,z,bearing,pitch,zoom]={
+          hsbc:[0,-18,-135,61,18.38],hkcec:[0,16,-152,54,17.82],clock:[11,0,-26,55,18.97],
           boc:[0,0,-143,64,19],ifc:[0,-16,-128,62,18.86],
           mplus:[-4,12,37,54,18.02],k11:[-41,-4,142,57,18.72]
         }[place.id];
@@ -499,7 +507,7 @@
         pt.x+=offset.x*unit;pt.y+=offset.z*unit;
         const width=map.getCanvas().clientWidth;
         map.jumpTo({center:pt.toLngLat(),bearing,pitch,
-          zoom:T.MathUtils.clamp(zoom+Math.log2(width/960),16.72,zoom+.35)});
+          zoom:T.MathUtils.clamp(zoom+Math.log2(width/960),place.id==="clock"?18.17:16.72,zoom+.35)});
       }else overview(false);
       buildAll(()=>{document.getElementById("map").dataset.ready="true";});
     });
@@ -544,8 +552,15 @@
     let model, place, phi, theta, zoom, span, target, drag, frameWidth, distance, activeCamera;
     let frameWidthPx=0,frameHeightPx=0,motionFrame=0;
 
+    let clockTimer;
+    dialog.addEventListener("close",()=>clearTimeout(clockTimer));
     function draw() {
       if(!model||!dialog.open) return;
+      if(model.userData.tick){
+        clearTimeout(clockTimer);
+        model.userData.tick();
+        clockTimer=setTimeout(draw,60030-Date.now()%60000);
+      }
       const w=stage.clientWidth,h=stage.clientHeight;
       if(!w||!h) return;
       if(w!==frameWidthPx||h!==frameHeightPx){
@@ -591,6 +606,7 @@
         models.delete(id);
         release(old);
       }
+      clearTimeout(clockTimer);
       model=models.get(spec.id);place=spec;
       key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria"||spec.id==="coliseum"||spec.id==="cultural"||
         spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel"||spec.id==="wts"||spec.id==="mhh"||spec.id==="tian"||spec.id==="taio"||spec.id==="cm"||spec.id==="heritage"||spec.id==="lippo"||spec.id==="western"||spec.id==="choi"||spec.id==="tsingma"||spec.id==="nanlian"||spec.id==="ferry";
@@ -647,7 +663,7 @@
       studioLights.forEach((light,i)=>{light.intensity=daylightIntensities[i]*(documentedView?.lightScale?.[i]??1);});
       const mediaPreview=place.id==="mplus"&&view==="media";
       stage.classList.toggle("media-preview",mediaPreview||view==="night");
-      modelUsage.textContent=mediaPreview?"燈光示意 · 拖曳旋轉 · 滾動縮放":"拖曳旋轉 · 滾動縮放";
+      modelUsage.textContent=place.id==="clock"?"香港時間 · 每分鐘更新 · 拖曳旋轉":mediaPreview?"燈光示意 · 拖曳旋轉 · 滾動縮放":"拖曳旋轉 · 滾動縮放";
       renderer.toneMappingExposure=documentedView?.exposure??1.15;
       if(documentedView){
         const mobile=smallScreen();
@@ -681,16 +697,16 @@
       const boc=place.id==="boc";
       const lowBoc=boc&&["street","arch","pool","south"].includes(view);
       if(boc)key.castShadow=renderer.shadowMap.enabled=lowBoc;
-      const study=["mplus","ifc","k11"].includes(place.id)&&!["media","arthouse","tickets","marquee","night"].includes(view);
+      const study=["mplus","ifc","k11","hsbc","hkcec","clock"].includes(place.id)&&!["media","arthouse","tickets","marquee","night"].includes(view);
       if(study)key.castShadow=renderer.shadowMap.enabled=true;
-      else if(["mplus","ifc","k11"].includes(place.id))key.castShadow=renderer.shadowMap.enabled=false;
+      else if(["mplus","ifc","k11","hsbc","hkcec","clock"].includes(place.id))key.castShadow=renderer.shadowMap.enabled=false;
       key.shadow.normalBias=study?.022:lowBoc ? .016 : .046;
       const reach=study?(documentedView?.distance?Math.min(67,documentedView.distance*1.3):Math.min(140,Math.max(span,frameWidth)*.68)):lowBoc?59:hopewellShadow?(view==="overlook"?136:view==="hillside"?84:46):bridgeShadow?(view==="section"?37:view==="rail"?46:153):garden?(view==="garden"?144:47):ferry?(["harbour","roof","night"].includes(view)?108:47):wide?272:estate?92:112;
       key.target.position.set(estate||bridgeShadow||garden||ferry||hopewellShadow?target.x:0,
         bridgeShadow||hopewellShadow?target.y:0,estate||bridgeShadow||garden||ferry||hopewellShadow?target.z:0);
       if(study)key.target.position.copy(target);
       key.position.copy(defaultKeyPosition).add(key.target.position);
-      Object.assign(key.shadow.camera,{left:-reach,right:reach,top:reach-4,bottom:4-reach,near:bridgeShadow?16:wide?28:100,far:bridgeShadow?590:wide?660:420});
+      Object.assign(key.shadow.camera,{left:-reach,right:reach,top:study?reach:reach-4,bottom:study?-reach:4-reach,near:bridgeShadow?16:wide?28:100,far:bridgeShadow?590:wide?660:420});
       key.shadow.camera.updateProjectionMatrix();
       for(const button of viewStrip.querySelectorAll("button"))
         button.setAttribute("aria-pressed",String(button.dataset.modelView===view));

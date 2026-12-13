@@ -81,7 +81,32 @@ window.makeHKFinishes=function(root,detail){
     `,{hkSky:{value:skyline},hkEye:{value:eye},hkStrength:strength,hkAtlas:{value:atlas},hkAmount:{value:amount},hkHeight:{value:height},hkPitch:{value:pitch}},
     "uniform bool hkAtlas;uniform float hkAmount,hkHeight,hkPitch,hkStrength;uniform sampler2D hkSky;uniform vec3 hkEye;");
   }
-  // Metric coursing continues around openings, independent of each box's UVs.
+  // Broad reflected bands on satin aluminium. Keep the underlying daylight
+  // shading on both sides of curved roofs and shaded steelwork.
+  function satin(material,weight=.28){
+    if(far)return;
+    shader(material,"hk-satin-v1",`
+      vec3 sn=inverseTransformDirection(normal,viewMatrix);
+      vec3 ray=isOrthographic?-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(hkWorld-(hkAtlas?hkEye:cameraPosition));
+      vec3 r=reflect(ray,sn);
+      float sky=smoothstep(-.16,.38,r.y);
+      float soft=.5+.5*cos(8.*r.x+3.*r.y-2.*r.z);
+      float edge=pow(1.-abs(dot(sn,ray)),2.);
+      vec3 glow=mix(vec3(.23,.31,.34),vec3(.84,.91,1.),sky);
+      float brushed=.982+.036*hkNoise(floor(hkPos.xz*vec2(48.,260.)+hkPos.y*151.));
+      outgoingLight*=brushed*mix(vec3(1.),.35+glow*(.72+.48*soft)+.37*edge,hkWeight);
+    `,{hkWeight:{value:weight},hkEye:{value:eye},hkAtlas:{value:atlas}},
+    "uniform float hkWeight;uniform vec3 hkEye;uniform bool hkAtlas;");
+  }
+  function lettering(group,text,w,h,x,y,z,angle,color="#f8dfa0",font="Georgia"){
+    const map=canvas(1536,160,(ctx,W,H)=>{
+      ctx.font='bold 112px '+font+',serif';ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.fillStyle=color;ctx.fillText(text,W/2,H*.54,W*.985);
+    });
+    const label=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,toneMapped:false}));
+    label.position.set(x,y,z);label.rotation.y=angle;group.add(label);return label;
+  }
+  // Metric coursing continues around openings independently of the box UVs.
   function masonry(m,w,h,type=0){
     if(far)return;
     shader(m,"hk-courses-"+type,`
@@ -133,5 +158,5 @@ window.makeHKFinishes=function(root,detail){
       o.castShadow=o.receiveShadow=![].concat(o.material).some(m=>m.transparent||m.isMeshBasicMaterial);
     });
   }
-  return {far,atlas,strength,glass,masonry,contact,spray,canvas,rng,finish};
+  return {far,atlas,toLocal,strength,glass,satin,lettering,masonry,contact,spray,canvas,rng,finish};
 };

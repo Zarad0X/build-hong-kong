@@ -3,9 +3,10 @@
  * aligned with OSM; the elevation is interpreted from the heritage drawings
  * and photographs. The stone tower is 44 m, plus its 7 m lightning conductor.
  */
-window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
+window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(detail){
   const T=window.THREE;
   const root=new T.Group();
+  const finish=window.makeHKFinishes(root,detail),{far,atlas}=finish;
   const group=(name,p=root)=>{
     const g=new T.Group();g.name=name;p.add(g);return g;
   };
@@ -55,23 +56,35 @@ window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
     const map=tex.clone();map.wrapS=map.wrapT=T.RepeatWrapping;map.repeat.set(x,y);
     map.needsUpdate=true;return map;
   }
-  const brickMap=art(768,768,(ctx,w,h)=>{
-    const random=rng(87);
-    ctx.fillStyle="#9a8371";ctx.fillRect(0,0,w,h);
-    for(let row=0,y=0;y<h;row++,y+=18){
-      for(let x=row%2?-28:0;x<w;x+=56){
-        const shade=Math.floor(random()*32);
-        ctx.fillStyle=`rgb(${147+shade},${81+shade*.74},${63+shade*.58})`;
-        ctx.fillRect(x+1,y+1,54.1,16.0);
-        ctx.fillStyle="#c38c6724";ctx.fillRect(x+2,y+2,52,1);
-        ctx.fillStyle="#38271f2d";ctx.fillRect(x+2,y+15,52,1.42);
+  // 16 stretchers by 48 courses. Integer tile boundaries keep the bond
+  // aligned from the shaded reveal onto the sunlit face.
+  function brickSurface(relief){
+    return art(far?512:1024,far?384:768,(ctx,w,h)=>{
+      const r=rng(87),H=h/48,W=w/16;
+      ctx.fillStyle=relief?"#383838":"#9e8c7c";ctx.fillRect(0,0,w,h);
+      for(let y=0;y<h;y+=H){
+        const row=y/H,offset=row%2*.5;
+        for(let j=0;j<16;j++){
+          const x=(j-offset)*W,a=137+r()*61,b=56+r()*29,c=39+r()*23;
+          const col=relief?"#cdcdcd":`rgb(${a},${b+(a-145)*.32},${c+(a-150)*.22})`;
+          for(const start of j===0&&offset?[x,x+w]:[x]){
+            ctx.fillStyle=col;ctx.beginPath();
+            ctx.roundRect(start+.025*W,y+.059*H,W*.95,H*.882,H*.096);ctx.fill();
+            ctx.fillStyle=relief?"#ebebeb":"#efca9c60";
+            ctx.fillRect(start+W*.054,y+.064*H,W*.87,H*.079);
+            ctx.fillStyle=relief?"#838383":"#4e1f144a";
+            ctx.fillRect(start+W*.042,y+H*.817,W*.908,.101*H);
+          }
+        }
       }
-    }
-    for(let i=0;i<27000;i++){
-      ctx.fillStyle=random()>.56?"#64493b24":"#d0a58434";
-      ctx.fillRect(random()*w,random()*h,.4+random()*1.8,.45+random()*1.8);
-    }
-  });
+      if(!far)for(let j=0;j<71000;j++){
+        ctx.fillStyle=r()>.52?"#fde3b72a":"#271f2148";
+        ctx.fillRect(r()*w,r()*h,.5+r()*2.88,.4+r()*1.79);
+      }
+    });
+  }
+  const brickMap=brickSurface(false),relief=far?null:brickSurface(true);
+  if(relief)relief.colorSpace=T.NoColorSpace;
   const graniteMap=art(512,512,(ctx,w,h)=>{
     const random=rng(330);
     ctx.fillStyle="#b9b7a9";ctx.fillRect(0,0,w,h);
@@ -91,8 +104,9 @@ window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
   const pale=material(0xcfccbb,{map:graniteMap});
   const groove=material(0x817f70,{map:graniteMap});
   const chalk=material(0xcbcabd,{roughness:.79});
-  const brick=material(0xe3c0a7,{map:tile(brickMap,2.26,9.10)});
-  const upperBrick=material(0xd5aa90,{map:tile(brickMap,.66,1.34)});
+  const clay=(x,y)=>material(0xe6e2d2,{map:tile(brickMap,x,y),...(far?{}:{bumpMap:tile(relief,x,y),bumpScale:.025})});
+  const brick=clay(1.94,8.2);
+  const upperBrick=clay(.558,.898);
   const brickArch=material(0xc29b81,{map:brickMap});
   const caseIron=material(0x272f33,{metalness:.34,roughness:.54});
   const handSteel=material(0x131d22,{metalness:.37,roughness:.46});
@@ -129,8 +143,43 @@ window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
   const spray=material(0xb3d5d8,{roughness:.32,transparent:true,opacity:.51,depthWrite:false});
   const plantBed=material(0x526448);
   const trunk=material(0x716e5d,{map:graniteMap});
-  const palmGreen=material(0x5b8650,{side:T.DoubleSide,roughness:.84,vertexColors:true});
+  const palmGreen=material(0x75915b,{side:T.DoubleSide,roughness:.84,vertexColors:true});
 
+  const brass=material(0xae9362,{roughness:.4,metalness:.39});
+  const ivory=material(0xebe7d8),lead=material(0x465357,{metalness:.26});
+  const deckLight=material(0xffe3ae,{emissive:0xfcb971,emissiveIntensity:.19});
+  const leafClump=finish.spray(293,41);
+  const shrub=material(0x748445,{side:T.DoubleSide,vertexColors:true});
+  finish.glass("clockWindow",glass,.39,41,1.034);
+  finish.satin(caseIron,.52);finish.satin(handSteel,.39);finish.satin(brass,.64);
+  if(!far){
+    // Vertical runoff, oxide and pale mineral streaks are continuous across
+    // the instanced blocks. Preserve the actual joints of the quoins.
+    const patina=(mat,clay)=>{
+      mat.customProgramCacheKey=()=>clay?"old-clay-2":"old-granite-2";
+      mat.onBeforeCompile=s=>{
+        s.uniforms.toTower={value:finish.toLocal};
+        s.vertexShader="varying vec3 masonryPoint;uniform mat4 toTower;\n"+s.vertexShader.replace("#include <project_vertex>",`
+          vec4 pt=vec4(transformed,1.);
+          #ifdef USE_INSTANCING
+            pt=instanceMatrix*pt;
+          #endif
+          masonryPoint=(toTower*modelMatrix*pt).xyz;
+          #include <project_vertex>`);
+        s.fragmentShader="varying vec3 masonryPoint;\n"+s.fragmentShader.replace("#include <opaque_fragment>",`
+          float h=masonryPoint.y, x=masonryPoint.x+masonryPoint.z;
+          float grains=sin(x*46.+.62*sin(h*4.2))*sin(x*17.62+h*.38);
+          float weather=.5+.23*sin(.94*h+3.73*x)+.16*sin(2.83*h+5.771*x)+.11*grains;
+          float trail=exp(-abs(h-30.83)*1.17)+exp(-abs(h-28.16)*2.1)+exp(-abs(h-1.33)*.82);
+          float edge=smoothstep(1.39,1.91,min(abs(masonryPoint.x),abs(masonryPoint.z)));
+          outgoingLight*=1.028-.36*trail*(.2+.82*weather)+.038*grains;
+          ${clay?"outgoingLight*=1.-edge*.26;outgoingLight+=vec3(.024,.014,.009)*smoothstep(.51,.96,weather);":"outgoingLight*=1.33-.27*weather;"}
+        #include <opaque_fragment>`);
+      };
+    };
+    patina(brick,true);patina(upperBrick,true);
+    for(const m of [...stoneColors,pale,moulding]){m.bumpMap=graniteMap;m.bumpScale=.011;patina(m,false)}
+  }
   function courses(p,members){
     for(const [w,bottom,height,m] of members) box(p,m,w,height,w,0,bottom+height/2,0);
   }
@@ -145,14 +194,14 @@ window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
     [31.52,7.51,.26,moulding],[31.77,7.66,.18,groove],[31.93,7.88,.19,pale],
     [32.13,8.06,.22,moulding],[32.31,7.80,.15,groove]
   ]) box(tower,m,w,h,w,0,y,0);
-  box(tower,material(0xd5aa90,{map:tile(brickMap,2.24,.64)}),6.82,2.08,6.82,0,33.46,0);
+  box(tower,clay(1.92,.578),6.82,2.08,6.82,0,33.46,0);
   courses(tower,[[7.07,34.49,.24,moulding],[7.33,34.73,.15,groove],[7.45,34.88,.22,pale],[7.21,35.10,.145,moulding]]);
 
   const faceAngles=[0,Math.PI/2,Math.PI,-Math.PI/2];
   const clockY=25.11;
   const roman=["XII","I","II","III","IIII","V","VI","VII","VIII","IX","X","XI"];
-  const dialTex=art(768,768,(ctx,w,h)=>{
-    const c=w/2,R=w*.471;
+  const dialTex=art(far?512:1536,far?512:1536,(ctx,w,h)=>{
+    const c=384,R=768*.471;ctx.scale(w/768,h/768);
     ctx.translate(c,c);
     ctx.beginPath();ctx.arc(0,0,R,0,Math.PI*2);ctx.clip();
     const blend=ctx.createLinearGradient(-R,-R,R,R);
@@ -177,6 +226,7 @@ window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
       ctx.save();ctx.rotate(i*Math.PI/6);ctx.fillStyle="#222f35";
       ctx.font="600 79px Georgia, serif";ctx.fillText(number,0,-R*.75,R*.28);ctx.restore();
     }
+    if(!far)return;
     ctx.lineWidth=8.6;ctx.lineJoin="round";ctx.strokeStyle="#e3e8de";
     for(let i=0;i<8;i++){
       ctx.save();ctx.rotate(i*Math.PI/4);ctx.beginPath();
@@ -191,12 +241,12 @@ window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
   }
   function makeHand(parent,length,wide,z){
     const hand=group("clock_hand",parent);
-    hand.position.z=z;
+    hand.userData.liveTransform=true;hand.position.z=z;
     const shape=new T.Shape();
     shape.moveTo(-wide*.49,-length*.23);shape.lineTo(-wide*.44,length*.62);
     shape.lineTo(-wide*.82,length*.76);shape.lineTo(0,length);shape.lineTo(wide*.82,length*.76);
     shape.lineTo(wide*.44,length*.62);shape.lineTo(wide*.49,-length*.23);shape.closePath();
-    mesh(hand,new T.ExtrudeGeometry(shape,{depth:.019,bevelEnabled:false}),handSteel);
+    mesh(hand,new T.ExtrudeGeometry(shape,{depth:.019,bevelEnabled:!far,bevelSegments:2,bevelSize:.004,bevelThickness:.004}),handSteel);
     return hand;
   }
   function dial(side){
@@ -207,9 +257,39 @@ window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
     ring(time,moulding,1.267,1.191,0,0,.075);
     ring(time,caseIron,1.209,1.178,0,0,.068);
     panel(time,dialMat,2.59,2.59,0,0,.066);
-    const minute=makeHand(time,1.06,.10,.108);
-    const hour=makeHand(time,.82,.146,.135);
-    const hub=mesh(time,new T.CircleGeometry(.117,24),handSteel,0,0,.162);
+    if(!far){
+      const porcelain=ivory.clone();porcelain.side=T.DoubleSide;
+      const rim=mesh(time,new T.LatheGeometry([[1.19,.041],[1.19,.085],[1.224,.102],[1.26,.105],[1.278,.087],[1.303,.081],[1.33,.059],[1.44,.058],[1.47,.071],[1.506,.052],[1.54,.015],[1.54,-.153]].map(([r,z])=>new T.Vector2(r,z)),120),porcelain,0,0,0);
+      rim.rotation.x=Math.PI/2;
+      for(const [r,t,m,z] of [[1.18,.031,caseIron,.087],[1.04,.011,caseIron,.083],[.753,.014,caseIron,.085],[1.443,.014,ivory,.067]]){
+        mesh(time,new T.TorusGeometry(r,t,7,120),m,0,0,z);
+      }
+      const polar=(r,a,z=.096)=>vec(r*Math.sin(a),r*Math.cos(a),z);
+      for(let n=0;n<60;n++){
+        const a=n*Math.PI/30;
+        line(time,caseIron,polar(1.047,a),polar(1.166,a),n%5?.013:.023,.022);
+        if(n%5===0)line(time,caseIron,polar(.78,a+Math.PI/12),polar(1.042,a+Math.PI/12),.014,.016);
+      }
+      for(let n=0;n<8;n++){
+        const a=n*Math.PI/4;
+        for(const sign of [-1,1]){
+          const mid=polar(.448,a+sign*Math.PI/8);
+          line(time,ivory,polar(.153,a),mid,.025,.025,true);
+          line(time,ivory,mid,polar(.723,a),.024,.024,true);
+        }
+      }
+      for(let n=0;n<16;n++){
+        const a=n*Math.PI/8;
+        line(time,groove,polar(1.314,a,.062),polar(1.467,a,.062),.006,.006);
+      }
+    }
+    const minute=makeHand(time,1.06,.10,.122);
+    const hour=makeHand(time,.82,.146,.154);
+    const hub=mesh(time,new T.CircleGeometry(.117,24),handSteel,0,0,.189);
+    if(!far){
+      mesh(time,new T.TorusGeometry(.085,.016,9,42),lead,0,0,.199);
+      mesh(time,new T.CircleGeometry(.036,18),brass,0,0,.201);
+    }
     hub.name="clock_hand_pivot";
     handPairs.push([minute,hour]);
   }
@@ -225,6 +305,11 @@ window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
         const x=direction*(3.52-half/2);
         const color=stoneColors[Math.floor(stoneRandom()*stoneColors.length)];
         box(side,color,half-.015,.604,.26,x,y+.299,3.482);
+        if(!far){
+          box(side,groove,half-.013,.022,.036,x,y+.605,3.58);
+          box(side,pale,half-.042,.015,.021,x,y+.571,3.609);
+          box(side,groove,.021,.59,.077,direction*(3.518-half),y+.301,3.55);
+        }
         if(course<12&&course%3!==0){
           const m=course%2===0?.20:-.21;
           box(side,groove,.017,.577,.012,x+direction*m,y+.296,3.618);
@@ -273,6 +358,24 @@ window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
       triangle.moveTo(-1.23,0);triangle.lineTo(1.23,0);triangle.lineTo(0,.52);triangle.closePath();
       mesh(side,new T.ExtrudeGeometry(triangle,{depth:.22,bevelEnabled:false}),pale,0,3.42,3.63);
       box(side,caseIron,.37,.27,.063,1.20,2.19,3.72);
+      if(!far){
+        finish.lettering(side,"鐘 樓",.326,.168,1.20,2.19,3.756,0,"#edd398");
+        for(const s of [-1,1]){
+          box(side,windowWood,.611,2.454,.074,s*.341,1.641,3.689);
+          for(const y of [.97,2.124]){
+            box(side,shadow,.48,.932,.041,s*.347,y,3.734);
+            box(side,windowWood,.421,.861,.041,s*.347,y,3.761);
+            for(let j=-1;j<=1;j++)box(side,caseIron,.009,.838,.013,s*.347+j*.104,y,3.787);
+          }
+          box(side,brass,.041,.324,.058,s*.091,1.606,3.846);
+          for(let j=0;j<6;j++){
+            box(side,moulding,.377,.444,.445,s*.91,.56+j*.447,3.555);
+            box(side,groove,.375,.009,.472,s*.91,.78+j*.447,3.556);
+          }
+          line(side,pale,vec(s*1.302,3.417,3.832),vec(0,3.992,3.832),.084,.176);
+        }
+        for(let j=0;j<3;j++)box(side,stoneColors[j],2.562-.18*j,.121,.872-.202*j,0,.061+j*.121,3.891-j*.061);
+      }
     }
     const dialSide=group("clock_face_elevation",clockLevels);
     dialSide.rotation.y=angle;
@@ -282,7 +385,8 @@ window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
   const octagon=new T.CylinderGeometry(1,1,1,8);
   const octave=new T.Quaternion().setFromAxisAngle(up,Math.PI/8);
   const oct=(m,r,y,h)=>put(capital,octagon,m,vec(0,y,0),[r,h,r],octave);
-  oct(upperBrick,2.90,35.90,1.37);
+  const drum=clay(4.43,.391);
+  oct(drum,2.90,35.90,1.37);
   oct(moulding,2.98,36.53,.19);
   oct(pale,3.045,36.67,.13);
   const faceRadius=2.36;
@@ -313,6 +417,22 @@ window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
       const uv=g.attributes.uv,pos=g.attributes.position;
       for(let i=0;i<uv.count;i++) uv.setXY(i,(pos.getX(i)+halfFacet)/(2*halfFacet),(pos.getY(i)-36.66)/3.22);
       mesh(facet,g,upperBrick);
+      if(!far){
+        for(const s of [-1,1]){
+          box(facet,brickArch,.107,1.55,.193,s*.549,37.746,-.027);
+          box(facet,windowWood,.062,1.493,.108,s*.451,37.739,-.061);
+        }
+        for(let i=0;i<9;i++){
+          const a=Math.PI*i/8;
+          line(facet,caseIron,vec(0,38.5,-.094),vec(.47*Math.cos(a),38.5+.47*Math.sin(a),-.094),.022,.021,true);
+        }
+        for(let i=0;i<15;i++)box(facet,lead,.851,.012,.096,0,37.154+i*.087,-.098);
+        for(let i=0;i<=12;i++){
+          const a=i*Math.PI/12;
+          const x=-Math.cos(a)*.685,z=.046+Math.sin(a)*.684;
+          for(const y of [36.925,37.312])round(facet,caseIron,.035,.054,x,y,z);
+        }
+      }
       box(facet,shadow,1.07,2.25,.092,0,38.02,-.20);
       for(let i=0;i<15;i++) box(facet,windowWood,.85,.033,.11,0,37.14+i*.087,-.130);
       for(let i=0;i<11;i++){
@@ -352,7 +472,7 @@ window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
   }
   for(const [r,y,h,m] of [
     [3.00,39.72,.19,moulding],[3.10,39.88,.16,groove],[3.23,40.00,.19,pale],
-    [3.06,40.17,.16,moulding],[2.43,40.85,1.28,upperBrick],
+    [3.06,40.17,.16,moulding],[2.43,40.85,1.28,drum],
     [2.37,41.46,.15,groove],[2.40,41.57,.16,pale],[2.28,41.71,.17,moulding]
   ]) oct(m,r,y,h);
   for(let n=0;n<8;n++){
@@ -398,6 +518,38 @@ window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
       line(staff,rod,p(y),vec(Math.cos(b)*.67,y,Math.sin(b)*.67),.017,.017,true);
   }
 
+  if(!far){
+    water.userData.dusk={value:false};
+    const view=root.userData.facade?.view;
+    // Reflect a simplified analytic elevation in the actual pool plane. The
+    // reflected point depends on the eye and is clipped at the tower corners.
+    water.customProgramCacheKey=()=>"clock-pool-2";
+    water.onBeforeCompile=s=>{
+      Object.assign(s.uniforms,{worldToTower:{value:finish.toLocal},mapEye:{value:view?.eye??vec(0,0,0)},onMap:{value:atlas},dusk:{value:false}});
+      s.uniforms.dusk=water.userData.dusk;
+      s.vertexShader="varying vec3 waterP;uniform mat4 worldToTower;\n"+s.vertexShader.replace("#include <project_vertex>",`
+        vec4 waterV=vec4(transformed,1.);
+        #ifdef USE_INSTANCING
+          waterV=instanceMatrix*waterV;
+        #endif
+        waterP=(worldToTower*modelMatrix*waterV).xyz;
+        #include <project_vertex>`);
+      s.fragmentShader="varying vec3 waterP;uniform mat4 worldToTower;uniform vec3 mapEye;uniform bool onMap,dusk;\n"+s.fragmentShader.replace("#include <opaque_fragment>",`
+        vec3 eye=(worldToTower*vec4(onMap?mapEye:cameraPosition,1.)).xyz;
+        vec3 ray=normalize(waterP-eye);
+        float wave=.017*sin(32.*waterP.x+sin(waterP.z*17.))+.009*cos(21.*waterP.z+waterP.x*14.);
+        ray.y=-ray.y+wave;ray.z+=wave*.56;
+        vec3 hit=waterP+ray*((3.52-waterP.x)/min(-.0001,ray.x));
+        vec3 tint=dusk?vec3(.09,.16,.22):vec3(.39,.588,.726);
+        if(ray.x<0. && hit.y>0. && hit.y<44. && abs(hit.z)<(hit.y<35.?3.53:2.44)){
+          tint=abs(hit.z)<1.92?vec3(.428,.143,.069):vec3(.52,.49,.41);
+          if(abs(length(hit.zy-vec2(0.,25.11))-1.19)<.26||hit.y>41.)tint=vec3(.79,.78,.66);
+        }
+        float scatter=.09*sin(14.*waterP.x+wave*52.)+.048*sin(24.*waterP.z);
+        outgoingLight=mix(outgoingLight,tint*(.73+scatter),.58*pow(1.-abs(ray.y),2.));
+        #include <opaque_fragment>`);
+    };
+  }
   box(plaza,walk,88.2,.20,23.2,35.85,-.106,0);
   for(const [from,to] of [[9.86,37.77],[45.0,73.21]]){
     const l=to-from,x=(from+to)/2;
@@ -411,6 +563,26 @@ window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
     for(let i=1;i<6;i++){
       const xx=from+l*i/6;
       round(plaza,groove,.079,.051,xx,.424,0);
+      if(!far){
+        const rngJet=rng(690+i),h=.73+.197*(i%3);
+        const drop=new T.SphereGeometry(1,6,4);
+        for(let k=0;k<25;k++){
+          const a=rngJet()*Math.PI*2,r=.085+rngJet()*.523,rise=h*(.45+.61*rngJet());
+          const at=t=>vec(xx+r*Math.cos(a)*t,.424+4*rise*t*(1-t),r*Math.sin(a)*t);
+          for(let j=0;j<9;j++){
+            const t=j/9;
+            const pos=at(t+j*.0002);
+            if(j<4)line(plaza,spray,pos,at(t+.116),.011,.012);
+            else put(plaza,drop,spray,pos,[.018,.036,.018]);
+          }
+        }
+        for(let j=0;j<5;j++){
+          const a=.174+j*.163;
+          const band=mesh(plaza,new T.RingGeometry(a,a+.019,44),spray,xx,.419,0);
+          band.rotation.x=-Math.PI/2;
+        }
+        continue;
+      }
       const jet=new T.ConeGeometry(.168+.032*(i%2),.78+.17*(i%3),8,1,true);
       mesh(plaza,jet,spray,xx,.82+.08*(i%3),0);
     }
@@ -418,10 +590,22 @@ window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
 
   const leaves={positions:[],colors:[],indices:[]};
   const frondRandom=rng(819);
-  for(let frond=0;frond<12;frond++){
-    const a=frond*(Math.PI*2/12)+.13*frondRandom();
+  const fronds=far?12:21;
+  for(let frond=0;frond<fronds;frond++){
+    const a=frond*2.39996+.14*frondRandom();
     const ux=Math.cos(a),uz=Math.sin(a),span=1.68+frondRandom()*1.18;
-    const centre=t=>vec(ux*t*span,.16+t*.95-t*t*1.52,uz*t*span);
+    const lift=far?0:1.3-2.1*(frond/fronds);
+    const centre=t=>vec(ux*t*span,.16+t*(1.49+lift)-t*t*2,uz*t*span);
+    if(!far){
+      for(let j=0;j<15;j++){
+        const a=centre(j/15),b=centre((j+1)/15),w=vec(-uz,0,ux).multiplyScalar(.036-.0016*j);
+        const idx=leaves.positions.length/3;
+        for(const p of [a.clone().sub(w),a.clone().add(w),b.clone().add(w),b.clone().sub(w)]){
+          leaves.positions.push(p.x,p.y,p.z);leaves.colors.push(1.07,.95,.44);
+        }
+        leaves.indices.push(idx,idx+1,idx+2,idx,idx+2,idx+3);
+      }
+    }
     for(let i=2;i<=14;i++){
       const t=i/15,p=centre(t);
       const length=.74*Math.sin(t*Math.PI)*(.82+frondRandom()*.37);
@@ -430,6 +614,7 @@ window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
         const base=p.clone();
         const chord=vec(ux,.12,uz).multiplyScalar(.09);
         const tip=p.clone().addScaledVector(direction,length);
+        if(!far)tip.y-=length*(.21+.34*t);
         const start=leaves.positions.length/3;
         for(const point of [base.clone().sub(chord),base.clone().add(chord),tip]){
           leaves.positions.push(point.x,point.y,point.z);
@@ -457,6 +642,40 @@ window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
       const q=new T.Quaternion().setFromAxisAngle(up,palmRandom()*Math.PI*2);
       const size=.82+palmRandom()*.30;
       put(plaza,frondGeometry,palmGreen,at(1),[size,size,size],q);
+      if(!far){
+        finish.contact(plaza,x,.009,z,4.86,4.75,.62);
+        for(let j=0;j<27;j++){
+          const p=at((j+.5)/28);
+          round(plaza,groove,.151-.00145*j,.031,p.x,p.y,p.z);
+        }
+        for(let k=0;k<6;k++)put(plaza,leafClump,shrub,vec(x+.471*Math.sin(k*1.047),.187,z+.477*Math.cos(k*1.047)),[.436,.409,.429]);
+        if(i%3===1){
+          const px=x+2.27,pz=z+side*1.25;
+          round(plaza,caseIron,.074,3.111,px,1.568,pz);
+          round(plaza,lead,.151,.551,px,.284,pz);
+          round(plaza,deckLight,.178,.261,px,3.238,pz);
+          round(plaza,caseIron,.268,.075,px,3.384,pz);
+        }
+      }
+    }
+  }
+  if(!far){
+    for(const side of [-1,1]){
+      for(let x=10;x<74;x+=1.04){
+        if(x>38&&x<45)continue;
+        box(plaza,groove,.025,.015,.411,x,.598,side*3.516);
+      }
+      for(let i=0;i<5;i++){
+        const xx=14.9+11.09*i,zz=side*8.39;
+        for(const dx of [-.67,.67])box(plaza,caseIron,.073,.399,.51,xx+dx,.215,zz);
+        for(let j=-3;j<=3;j++)box(plaza,windowWood,1.994,.056,.063,xx,.454,zz+.08*j);
+        for(let j=0;j<4;j++)box(plaza,windowWood,1.994,.07,.04,xx,.61+.084*j,zz+side*.28);
+        for(const dx of [-.67,.67])box(plaza,caseIron,.04,.49,.036,xx+dx,.661,zz+.293*side);
+      }
+    }
+    for(const x of [-4.51,4.51])for(const z of [-4.51,4.51]){
+      finish.contact(plaza,x*.75,.006,z*.75,5.22,5.22,.73);
+      box(plaza,lead,.49,.147,.353,x,.074,z);box(plaza,deckLight,.449,.07,.297,x,.152,z);
     }
   }
   for(const {p,geometry,mat,entries} of batches.values()){
@@ -468,8 +687,12 @@ window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
   const hongKongTime=new Intl.DateTimeFormat("en-GB",{
     timeZone:"Asia/Hong_Kong",hourCycle:"h23",hour:"numeric",minute:"numeric"
   });
-  root.userData.setPreviewView=()=>{
-    const time=hongKongTime.formatToParts(new Date());
+  let stamp;
+  root.userData.tick=(now=Date.now())=>{
+    const m=Math.floor(now/60000);
+    if(stamp===m)return;
+    stamp=m;
+    const time=hongKongTime.formatToParts(new Date(now));
     const hour=Number(time.find(part=>part.type==="hour").value);
     const minute=Number(time.find(part=>part.type==="minute").value);
     for(const [minuteHand,hourHand] of handPairs){
@@ -477,8 +700,37 @@ window.buildTsimShaTsuiClockTower=function buildTsimShaTsuiClockTower(){
       hourHand.rotation.z=-(hour%12+minute/60)*Math.PI/6;
     }
   };
-  root.userData.setPreviewView();
+  root.userData.tick();finish.finish();
+  if(!far&&!atlas){
+    // The Cultural Centre and Star Ferry previews embed the tower off-origin.
+    const shaft=tower.children.find(o=>o.isMesh);
+    shaft.onBeforeRender=()=>finish.toLocal.copy(root.matrixWorld).invert();
+  }
+  if(!far&&!atlas){
+    const lights=[];
+    for(const x of [-4.48,4.48])for(const z of [-4.48,4.48]){
+      const lamp=new T.PointLight(0xffb470,0,28,1.36);
+      lamp.position.set(x,2.74,z);root.add(lamp);lights.push(lamp);
+    }
+    root.userData.setPreviewView=view=>{
+      root.userData.tick();
+      const night=view==="night";
+      if(water.userData.dusk)water.userData.dusk.value=night;
+      dialMat.color.setHex(night?0xffdeb2:0xffffff);
+      for(const lamp of lights)lamp.intensity=night?8.4:0;
+      for(const [m,c,k] of [[brick,0xff6333,.126],[upperBrick,0xff6424,.33],[drum,0xff682d,.33],[deckLight,0xffbf57,3],[spray,0x6eabc9,.44],[pale,0xffedc7,.28],[moulding,0xffdcab,.23],[chalk,0xffe7bf,.42],[glass,0xffb655,.66],...stoneColors.map(m=>[m,0xffc783,.22])]){
+        m.emissive.setHex(c);m.emissiveIntensity=night?k:m===deckLight?.19:0;
+      }
+      finish.strength.value=night?.27:1;
+    };
+  }
   root.userData.detailViews={
+    dial:{target:[3.655,25.13,0],theta:1.81,phi:1.614,distance:5.09,fieldOfView:43,mobile:{distance:6.33}},
+    belfry:{target:[0,39.47,0],theta:.434,phi:1.348,distance:14.73,fieldOfView:44,mobile:{distance:16.5}},
+    door:{target:[-3.54,2.49,0],theta:-1.192,phi:1.698,distance:7.17,fieldOfView:42,mobile:{distance:9.43}},
+    stone:{target:[2.89,29.7,1.36],theta:.945,phi:1.932,distance:8.44,fieldOfView:46,mobile:{distance:10.6}},
+    fountain:{target:[32.4,1.395,0],theta:1.869,phi:1.503,distance:6.912,fieldOfView:45},
+    night:{target:[5,20.9,0],theta:1.572,phi:1.839,distance:69,fieldOfView:46,lightScale:[.14,.13,.21],exposure:1.08},
     tower:{target:[8,26,0],theta:1.04,phi:1.39,span:59,frameWidth:65},
     clock:{target:[0,35.7,0],theta:1.188,phi:1.47,span:34.5,frameWidth:29},
     pools:{target:[17,21.3,0],theta:1.59,phi:1.853,distance:69,fieldOfView:48}

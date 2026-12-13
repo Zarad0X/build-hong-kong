@@ -9,7 +9,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"hsbc", name:"滙豐總行大廈", short:"滙豐總行", english:"HSBC Main Building", district:"中環", year:1986,
-    coordinates:[114.1595368,22.2802849], heading:14.7, height:178.8, breadth:74, color:"#d2e0df",
+    coordinates:[114.1595368,22.2802849], heading:14.7, height:178.8, breadth:74, color:"#d2e0df", thumbnailVersion:3,
     shape:"八組鋼桅柱托起五道懸掛桁架，南北三段退台，下方是架空的公共通道。",
     credit:"Norman Foster · Foster Associates",
     sources:[["Arup 結構圖","https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-1985-issue-4.pdf#page=4"],["Foster 原圖","https://www.moma.org/collection/works/361"],["滙豐施工照片","https://history.hsbc.com/collections/snapshots/housing-the-bank/taking-shape-1986-hong-kong-head-office"],["高度資料","https://www.skyscrapercenter.com/building/hong-kong-and-shanghai-bank/2408"],["地圖輪廓","https://www.openstreetmap.org/way/295407347"]],
@@ -17,7 +17,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"hkcec", name:"香港會議展覽中心新翼", short:"會展中心新翼", english:"HKCEC · Waterfront Wing", district:"灣仔", year:1997,
-    coordinates:[114.1730014,22.2833682], heading:172, height:49, breadth:274, color:"#a7c7d4", thumbnailVersion:2,
+    coordinates:[114.1730014,22.2833682], heading:172, height:49, breadth:274, color:"#a7c7d4", thumbnailVersion:3,
     shape:"起伏的三層鋁屋面伸向維港，下方是弧形玻璃大堂和金紫荊廣場，南面接中庭擴建。",
     credit:"Skidmore, Owings & Merrill · Wong & Ouyang",
     sources:[["SOM 設計與照片","https://www.som.com/projects/hong-kong-convention-and-exhibition-centre/"],["原新翼平面","https://www.usmodernist.org/WORLD/WA-1998-71.pdf#page=94"],["中庭擴建","https://www.wongouyang.com/projects/hong-kong-convention-and-exhibition-centre/"],["海濱實景","https://www.eoc.org.hk/s/thewayweare/en/Photo.asp?ID=20"],["地圖輪廓","https://www.openstreetmap.org/way/26490011"]],
@@ -25,7 +25,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"clock", name:"尖沙咀鐘樓", english:"Former KCR Clock Tower", district:"尖沙咀", year:1915,
-    coordinates:[114.1695378,22.2935926], heading:40.9, height:51, breadth:25, color:"#e5a784", thumbnailVersion:2,
+    coordinates:[114.1695378,22.2935926], heading:40.9, height:51, breadth:25, color:"#e5a784", thumbnailVersion:3,
     shape:"紅磚與花崗石塔身上有四面羅馬數字鐘盤，八角鐘亭和避雷針俯瞰海旁水池。",
     credit:"A. B. Hubback · 前九廣鐵路尖沙咀總站",
     sources:[["法定古蹟資料","https://www.amo.gov.hk/en/historic-buildings/monuments/kowloon/monuments_43/index.html"],["歷史圖則及立面","https://www.amo.gov.hk/filemanager/amo/common/download-area/pamphlet/clock_tower.pdf#page=3"],["鐘盤及鐘亭資料","https://www.hkculturalcentre.gov.hk/en/hkcc/TSTClockTower/AmazingFacts.html"],["水池及塔身實景","https://commons.wikimedia.org/wiki/File:Former_Kowloon-Canton_Railway_Clock_Tower,_Tsim_Sha_Tsui_(Hong_Kong).jpg"],["地圖輪廓","https://www.openstreetmap.org/way/37664321"]],

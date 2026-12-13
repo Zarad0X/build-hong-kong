@@ -114,6 +114,9 @@
       const img=element("img");
       img.src=`thumbs/${place.id}.png${place.thumbnailVersion?`?v=${place.thumbnailVersion}`:place.id==="hsbc"?"?v=2":place.id==="donki"?"?v=3":""}`;
       img.alt="";
+      img.loading="lazy";
+      img.decoding="async";
+      img.width=img.height=52;
       thumbnail.append(img);
       const labels=element("span");
       labels.append(element("span","place-name",place.short||place.name),
@@ -243,7 +246,8 @@
       "tsingma_landscape","tsingma_lighting","tsingma_scene_traffic","nan_lian_street_context","nan_lian_planting","nan_lian_night_lights","star_ferry_street_context","star_ferry_harbour_water","star_ferry_night_lighting",
       "hopewell_street_context","hopewell_night_lighting","hopewell_distant_skyline","hopewell_rotating_dining_room","hopewell_17f_lift_lobby"]);
     lighting(scene);
-    for(const place of landmarks){
+    const isScenery=name=>landscape.has(name);
+    function addLandmark(place){
       const model=window.buildHongKongLandmark(place.id,"map");
       const here=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates,0);
       const ratio=here.meterInMercatorCoordinateUnits()/metre;
@@ -251,19 +255,31 @@
       model.rotation.y=-T.MathUtils.degToRad(place.heading);
       model.scale.multiplyScalar(ratio);
       scene.add(model);
-      model.updateMatrixWorld(true);
-      const meshes=[];
+      // Nothing in a map model moves after this point, so its meshes can share draw calls.
+      const meshes=window.batchLandmarkForMap(model,isScenery);
       const bounds=new T.Box3();
-      function collect(part){
-        if(!part.visible||landscape.has(part.name)) return;
-        if(part.isMesh){
-          meshes.push(part);
-          bounds.expandByObject(part);
-        }
-        for(const child of part.children) collect(child);
-      }
-      collect(model);
+      for(const mesh of meshes) bounds.expandByObject(mesh);
       candidates.push({place,meshes,bounds,center:bounds.getCenter(vector())});
+    }
+    // Build nearest landmarks first and yield between them so the map stays responsive.
+    function buildAll(done){
+      const centre=maplibregl.MercatorCoordinate.fromLngLat(map.getCenter(),0);
+      const distance=place=>{
+        const here=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates,0);
+        return (here.x-centre.x)**2+(here.y-centre.y)**2;
+      };
+      const queue=[...landmarks].sort((a,b)=>distance(a)-distance(b));
+      const first=current&&queue.indexOf(current);
+      if(first>0) queue.unshift(...queue.splice(first,1));
+      function step(){
+        const started=performance.now();
+        do addLandmark(queue.shift());
+        while(queue.length&&performance.now()-started<8);
+        map.triggerRepaint();
+        if(queue.length) requestAnimationFrame(step);
+        else done();
+      }
+      step();
     }
     let renderer;
     let rendered=false;
@@ -321,7 +337,7 @@
       },
       onRemove(){renderer?.dispose();}
     };
-    return {layer,pick};
+    return {layer,pick,buildAll};
   }
 
   function addMapSelection(pick){
@@ -432,19 +448,21 @@
     map.on("load",()=>{
       clearTimeout(loadTimer);
       addRegionLabels();
+      let buildAll;
       try {
-        const {layer,pick}=landmarkLayer();
-        map.addLayer(layer);
-        addMapSelection(pick);
+        const landmarkModels=landmarkLayer();
+        map.addLayer(landmarkModels.layer);
+        addMapSelection(landmarkModels.pick);
+        buildAll=landmarkModels.buildAll;
       } catch {
         mapMessage.textContent="地圖已載入。請從地標目錄開啟單體模型。";
         return;
       }
       ready=true;
       mapMessage.hidden=true;
-      document.getElementById("map").dataset.ready="true";
       addMapRotation();
       if(current) select(current.id); else overview(false);
+      buildAll(()=>{document.getElementById("map").dataset.ready="true";});
     });
     map.on("error",event=>{
       if((!ready || !vectorDataSeen) && event.sourceId==="openmaptiles"){
@@ -523,9 +541,30 @@
       motionFrame=requestAnimationFrame(renderFrame);
     }
 
+    // Each detailed model holds tens of megabytes of textures. Keep the last few and
+    // free the rest. A freed model is rebuilt from its generator when reopened.
+    function release(old){
+      const seen=new Set();
+      old.traverse(part=>{
+        if(!part.isMesh&&!part.isPoints&&!part.isLine) return;
+        seen.add(part.geometry);
+        for(const material of [].concat(part.material)){
+          seen.add(material);
+          for(const value of Object.values(material)) if(value?.isTexture&&!value.isRenderTargetTexture) seen.add(value);
+        }
+      });
+      for(const resource of seen) resource?.dispose?.();
+    }
     function open(spec,requestedView){
       if(model) scene.remove(model);
-      if(!models.has(spec.id)) models.set(spec.id,window.buildHongKongLandmark(spec.id));
+      const cached=models.get(spec.id);
+      models.delete(spec.id);
+      models.set(spec.id,cached??window.buildHongKongLandmark(spec.id));
+      for(const [id,old] of models){
+        if(models.size<=3) break;
+        models.delete(id);
+        release(old);
+      }
       model=models.get(spec.id);place=spec;
       key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria"||spec.id==="coliseum"||spec.id==="cultural"||
         spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel"||spec.id==="wts"||spec.id==="mhh"||spec.id==="tian"||spec.id==="taio"||spec.id==="cm"||spec.id==="heritage"||spec.id==="lippo"||spec.id==="western"||spec.id==="choi"||spec.id==="tsingma"||spec.id==="nanlian"||spec.id==="ferry";

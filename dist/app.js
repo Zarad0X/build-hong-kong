@@ -57,6 +57,8 @@
     western:[["front","西港城全景"],["entrance","正門石拱"],["tram","電車街角"],["arcade","側牆紅白拱券"],
       ["stairs","角塔石樓梯"],["cloth","布藝商場"],["hall","大舞臺"],["trusses","桁架與天窗"],
       ["roof","角亭與瓦頂"],["cutaway","室內剖看"],["night","夜間街景"]],
+    nanlian:[["garden","園池全景"],["lotus","蓮池與子午橋"],["pavilion","圓滿閣斗栱"],["zi","子橋近景"],["waterfall","蓮池跌水"],
+      ["tea","蒼塘與松茶榭"],["fragrance","香海軒四合院"],["mill","水車磨坊"],["gate","烏頭門與影壁"],["link","平橋與志蓮山門"],["night","蓮池夜景"]],
     tsingma:[["orbit","兩岸與大橋"],["elevation","全橋立面"],["mawan","馬灣人工島"],["tsingyi","青衣引橋"],
       ["tower","橋塔近景"],["saddle","主纜與索鞍"],["road","上層公路"],["under","橋底桁架"],["rail","下層鐵路與車道"],["section","雙層剖面"],["night","夜間燈光"]],
     choi:[["courts","停車場天台球場"],["overview","全邨十一座"],["roofs","屋邨佈局俯瞰"],["facade","丹鳳樓彩色立面"],
@@ -232,7 +234,7 @@
       "lippo_queensway_context","lippo_fittings","lippo_footbridges","lippo_night_lighting","lippo_interior_lighting",
       "western_street_context","western_lighting","choi_hung_context","choi_hung_planting",
       "choi_hung_estate_roads","choi_hung_ground_lanes","choi_hung_street_fixtures","choi_hung_night_lighting",
-      "tsingma_landscape","tsingma_lighting","tsingma_scene_traffic"]);
+      "tsingma_landscape","tsingma_lighting","tsingma_scene_traffic","nan_lian_street_context","nan_lian_planting","nan_lian_night_lights"]);
     lighting(scene);
     for(const place of landmarks){
       const model=window.buildHongKongLandmark(place.id,"map");
@@ -519,7 +521,7 @@
       if(!models.has(spec.id)) models.set(spec.id,window.buildHongKongLandmark(spec.id));
       model=models.get(spec.id);place=spec;
       key.castShadow=renderer.shadowMap.enabled=spec.id==="victoria"||spec.id==="coliseum"||spec.id==="cultural"||
-        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel"||spec.id==="wts"||spec.id==="mhh"||spec.id==="tian"||spec.id==="taio"||spec.id==="cm"||spec.id==="heritage"||spec.id==="lippo"||spec.id==="western"||spec.id==="choi"||spec.id==="tsingma";
+        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel"||spec.id==="wts"||spec.id==="mhh"||spec.id==="tian"||spec.id==="taio"||spec.id==="cm"||spec.id==="heritage"||spec.id==="lippo"||spec.id==="western"||spec.id==="choi"||spec.id==="tsingma"||spec.id==="nanlian";
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
       scene.add(model);
@@ -592,13 +594,14 @@
           if(shot.distanceScale){distance=shot.distanceScale;camera.far=distance+4000;}
         }
       }
+      const garden=place.id==="nanlian";
       const estate=place.id==="choi";
       const wide=estate&&(view==="overview"||view==="roofs");
       const bridge=place.id==="tsingma";
       const bridgeShadow=bridge&&!["orbit","elevation","night","tsingyi"].includes(view);
       if(bridge)key.castShadow=renderer.shadowMap.enabled=bridgeShadow;
-      const reach=bridgeShadow?(view==="section"?37:view==="rail"?46:153):wide?272:estate?92:112;
-      key.target.position.set(estate||bridgeShadow?target.x:0,bridgeShadow?target.y:0,estate||bridgeShadow?target.z:0);
+      const reach=bridgeShadow?(view==="section"?37:view==="rail"?46:153):garden?(view==="garden"?144:47):wide?272:estate?92:112;
+      key.target.position.set(estate||bridgeShadow||garden?target.x:0,bridgeShadow?target.y:0,estate||bridgeShadow||garden?target.z:0);
       key.position.copy(defaultKeyPosition).add(key.target.position);
       Object.assign(key.shadow.camera,{left:-reach,right:reach,top:reach-4,bottom:4-reach,near:bridgeShadow?16:wide?28:100,far:bridgeShadow?590:wide?660:420});
       key.shadow.camera.updateProjectionMatrix();

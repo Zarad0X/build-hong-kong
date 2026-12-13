@@ -422,5 +422,20 @@ window.HK_LANDMARKS = [
       ["地政總署五米數碼地面模型","https://portal.csdi.gov.hk/csdi-webpage/dataset/landsd_rcd_1638158088368_93806"]
     ],
     azimuth:.34, focusZoom:13.95, pinBearing:-17
+  },
+  {
+    id:"nanlian", name:"南蓮園池", english:"Nan Lian Garden", district:"鑽石山", year:2006,
+    coordinates:[114.20435,22.33942], heading:0, height:12, breadth:255, color:"#839451",
+    shape:"鑽石山的唐式迴遊園池。子橋與午橋跨過蓮池，接向湖心八角形圓滿閣。松溪往東引到蒼塘與松茶榭，沿岸可走到亭橋、水車磨坊和香海軒。北面平橋跨鳳德道接志蓮淨苑山門。",
+    credit:"志蓮淨苑設計 · 2006 年開放 · 園池佔地 3.5 公頃",
+    sources:[
+      ["教育局圓滿閣、子午橋與各木構建築資料","https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/pshe/references-and-resources/ethics-and-religious-studies/Nan_Lian_Garden/3iv.pdf"],
+      ["志蓮淨苑文化部的園池軸線和佈局說明","https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/pshe/references-and-resources/ethics-and-religious-studies/Nan_Lian_Garden/data1.pdf#page=5"],
+      ["發展局樹木與景觀地圖","https://www.greening.gov.hk/filemanager/greening/en/content_94/Kln4_20150202_d.pdf#page=10"],
+      ["施工方的園池、木構與瀑布實景","https://www.hiphing.com.hk/en/projects/details.php?id=6"],
+      ["地政總署地形與航拍","https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"],
+      ["OpenStreetMap 園區、連橋及遊徑","https://www.openstreetmap.org/way/86041251"]
+    ],
+    azimuth:-.57, focusZoom:16.77, pinBearing:-14
   }
 ];

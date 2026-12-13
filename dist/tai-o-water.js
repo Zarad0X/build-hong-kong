@@ -1,10 +1,10 @@
 // Render a planar reflection in the single-model studio. The atlas uses the basemap water.
-window.taiOReflectiveWater = (T, root, level, width, depth) => {
-  const target=new T.WebGLRenderTarget(848,568,{
+window.taiOReflectiveWater = (T, root, level, width, depth, options={}) => {
+  const {surfaceGeometry,center=[34,1],shoreline=true,reflectionStrength=1,bodyTint="#ffffff",rippleStrength=1,resolution=[848,568]}=options;
+  const target=new T.WebGLRenderTarget(...resolution,{
     type:T.HalfFloatType, depthBuffer:true, stencilBuffer:false, minFilter:T.LinearFilter
   });
-  const geometry=new T.PlaneGeometry(width,depth);
-  geometry.rotateX(-Math.PI/2);
+  const geometry=surfaceGeometry??new T.PlaneGeometry(width,depth).rotateX(-Math.PI/2);
   const projection=new T.Matrix4();
   const bias=new T.Matrix4().set(.5,0,0,.5, 0,.5,0,.5, 0,0,.5,.5, 0,0,0,1);
   const material=new T.ShaderMaterial({
@@ -12,8 +12,11 @@ window.taiOReflectiveWater = (T, root, level, width, depth) => {
       sceneReflection:{value:target.texture},
       reflectionMatrix:{value:projection},
       skyColor:{value:new T.Color("#476b77")},
-      rippleScale:{value:1.0},
-      dusk:{value:0.0}
+      rippleScale:{value:rippleStrength},
+      dusk:{value:0.0},
+      shoreline:{value:shoreline?1:0},
+      reflectionStrength:{value:reflectionStrength},
+      bodyTint:{value:new T.Color(bodyTint)}
     },
     vertexShader:`
       uniform mat4 reflectionMatrix;
@@ -33,6 +36,9 @@ window.taiOReflectiveWater = (T, root, level, width, depth) => {
       uniform vec3 skyColor;
       uniform float rippleScale;
       uniform float dusk;
+      uniform float shoreline;
+      uniform float reflectionStrength;
+      uniform vec3 bodyTint;
       varying vec3 pointOnWater;
       varying vec4 reflectedPoint;
       varying vec2 localUv;
@@ -52,13 +58,13 @@ window.taiOReflectiveWater = (T, root, level, width, depth) => {
         vec3 mirror=texture2D(sceneReflection,clamp(uv+distortion,vec2(.002),vec2(.998))).rgb;
         float sky=.56+.19*sin(p.x*.041+cos(p.y*.059)*1.27)+.18*sin(p.y*.11-p.x*.06);
         vec3 body=mix(vec3(.031,.073,.059),vec3(.083,.156,.143),clamp(sky,0.,1.));
-        body*=mix(1.,.29,dusk);
-        vec3 mixed=mix(body,mix(skyColor,mirror,.86),fresnel*.88+.12);
+        body*=bodyTint*mix(1.,.29,dusk);
+        vec3 mixed=mix(body,mix(skyColor,mirror,.86),min(.89, (fresnel*.88+.12)*reflectionStrength));
         float spec=pow(max(0.,dot(reflect(-normalize(vec3(-.46,.76,.55)),n),toEye)),104.);
         mixed+=vec3(.55,.46,.32)*spec*.24+vec3(.06,.09,.08)*pow(abs(c*d),8.)*.081;
         float alpha=min(smoothstep(0.,.125,localUv.x),smoothstep(0.,.125,1.-localUv.x))
           *min(smoothstep(0.,.145,localUv.y),smoothstep(0.,.145,1.-localUv.y));
-        gl_FragColor=vec4(mixed,alpha);
+        gl_FragColor=vec4(mixed,mix(1.,alpha,shoreline));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }
@@ -68,7 +74,7 @@ window.taiOReflectiveWater = (T, root, level, width, depth) => {
   });
   const surface=new T.Mesh(geometry,material);
   surface.name="tai_o_tidal_water_surface";
-  surface.position.set(34,level,1);
+  surface.position.set(center[0],level,center[1]);
   surface.renderOrder=-1;
   root.add(surface);
 
@@ -127,7 +133,7 @@ window.taiOReflectiveWater = (T, root, level, width, depth) => {
     setLevel:(level,night=false)=>{
       surface.position.y=level;
       material.uniforms.skyColor.value.set(night?"#182b37":"#496c79");
-      material.uniforms.rippleScale.value=night?.73:1;
+      material.uniforms.rippleScale.value=rippleStrength*(night?.73:1);
       material.uniforms.dusk.value=night?1:0;
     }
   };

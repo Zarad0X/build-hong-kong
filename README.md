@@ -23,7 +23,16 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
 
 MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供。授權文件見 `dist/vendor/`。
 
-## 部署
+## 同步到個人網站
+
+[正式地圖](https://zarad0x.github.io/build-hong-kong/) 和 [專案介紹](https://zarad0x.github.io/projects/build-hong-kong/) 由 [個人網站倉庫](https://github.com/Zarad0X/Zarad0X.github.io) 的 `main` 分支透過 Astro 和 GitHub Pages 發佈。每次更新地圖、模型或互動都要同步這兩處。
+
+1. 在本倉庫更新並測試 `dist/`，將源碼推送到 `main`。首次使用先執行 `npm install`。
+2. 取得個人網站最新的 `main`。假設該倉庫在相鄰的 `build-hong-kong-pages/`，從本倉庫執行 `npm run pages:sync -- ../build-hong-kong-pages`。指令會重新打包到 `site/`，同步到個人站的 `public/build-hong-kong/`，並更新 `src/content/projects/build-hong-kong/index.md` 的地標數量。若這兩處有待處理的變更，指令會停下。
+3. 檢查個人網站的差異，僅提交和推送上述兩處的相關變更。同步指令只寫本機檔案。研究資料、草稿及備份留在私有倉庫或工作區。
+4. 個人站的 Astro 部署成功後，從本倉庫執行 `npm run pages:check`，重新打包並逐檔比對正式網址，核對專案介紹中的地標數量。再從正式地圖打開本次改動的地標，測試相關操作。
+
+## 其他靜態部署
 
 `dist/` 已包含靜態網頁、程序化 3D 模型、地形、縮圖和前端函式庫，可以直接由靜態伺服器提供。以 Git 倉庫接入 Cloudflare Pages 時，將輸出目錄選為 `dist`，建置指令留空。底圖仍由 OpenFreeMap 提供。
 

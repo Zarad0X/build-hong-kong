@@ -1,0 +1,89 @@
+// Sync a reviewed build to a local checkout, or compare it to the deployed site.
+import {execFileSync} from "node:child_process";
+import {readFile, readdir, realpath, unlink, writeFile} from "node:fs/promises";
+import {join} from "node:path";
+import {fileURLToPath} from "node:url";
+import assert from "node:assert/strict";
+
+const base = "https://zarad0x.github.io";
+const atlas = "public/build-hong-kong";
+const project = "src/content/projects/build-hong-kong/index.md";
+const site = fileURLToPath(new URL("../site/", import.meta.url));
+const [mode, checkout] = process.argv.slice(2);
+const bundle = /^(?:landmarks\.[a-f0-9]{10}\.js|style\.[a-f0-9]{10}\.css)$/;
+
+globalThis.window = {};
+await import("../dist/landmarks.js");
+const ids = window.HK_LANDMARKS.map(place => place.id);
+assert(ids.length && new Set(ids).size === ids.length, "Invalid landmark registry");
+const files = ["index.html", "icon.png", ...(await readdir(site)).filter(name => bundle.test(name))];
+assert.equal(files.length, 4, "Expected one JS and one CSS bundle");
+for (const folder of ["thumbs", "vendor"]) {
+  for (const entry of await readdir(join(site, folder), {withFileTypes:true})) {
+    assert(entry.isFile() && !entry.name.startsWith("."), "Unexpected asset in " + folder);
+    files.push(folder + "/" + entry.name);
+  }
+}
+assert.deepEqual(files.filter(f => f.startsWith("thumbs/")).sort(), ids.map(id => "thumbs/" + id + ".png").sort());
+const counts = [/\b\d+(?= Hong Kong landmarks\b)/g, /(?<=Build Hong Kong places )\d+(?= landmarks\b)/g];
+
+async function sync() {
+  assert(checkout, "Pass the path to the Zarad0X.github.io checkout after --");
+  const root = await realpath(checkout);
+  const git = (...args) => execFileSync("git", args, {cwd:root, encoding:"utf8"}).trim();
+  assert.equal(git("rev-parse","--show-toplevel"), root);
+  assert.match(git("remote","get-url","origin"), /^(?:https:\/\/github\.com\/|git@github\.com:)Zarad0X\/Zarad0X\.github\.io(?:\.git)?$/i);
+  assert.equal(git("status","--porcelain","--untracked-files=all","--ignored","--",atlas,project), "", "Review pending website edits before syncing");
+  const dest = join(root, atlas);
+  const page = join(root, project);
+  for (const path of [dest, join(dest,"thumbs"), join(dest,"vendor"), page]) {
+    assert.equal(await realpath(path), path, "Unexpected symlink in website checkout");
+  }
+  const original = await readFile(page, "utf8");
+  let text = original;
+  for (const pattern of counts) {
+    assert.equal(text.match(pattern)?.length, 1, "Review the changed landmark count wording in " + project);
+    text = text.replace(pattern, String(ids.length));
+  }
+  const tracked = git("ls-files","--stage","--",atlas).split("\n");
+  assert(tracked.every(line => line.startsWith("100")), "Unexpected symlink or submodule in " + atlas);
+  for (const name of files) {
+    const bytes = await readFile(join(site,name));
+    const target = join(dest,name);
+    const old = await readFile(target).catch(err => { if (err.code !== "ENOENT") throw err; });
+    if (!old?.equals(bytes)) await writeFile(target, bytes);
+  }
+  for (const name of await readdir(dest)) {
+    if (bundle.test(name) && !files.includes(name)) await unlink(join(dest,name));
+  }
+  if (text !== original) await writeFile(page,text);
+  console.log(git("status","--short","--",atlas,project) || "Website checkout already matches.");
+}
+
+async function download(path) {
+  const res = await fetch(base + path, {signal:AbortSignal.timeout(30000)});
+  assert(res.ok, path + " returned HTTP " + res.status);
+  return Buffer.from(await res.arrayBuffer());
+}
+
+async function check() {
+  const queue = [...files];
+  async function worker() {
+    while (queue.length) {
+      const name = queue.shift();
+      const live = await download("/build-hong-kong/" + name);
+      assert(live.equals(await readFile(join(site,name))), "Live file differs: " + name);
+    }
+  }
+  await Promise.all(Array.from({length:5}, worker));
+  const text = (await download("/projects/build-hong-kong/")).toString();
+  for (const pattern of counts) {
+    const values = text.match(pattern);
+    assert(values?.every(n => Number(n) === ids.length), "Check the landmark count on the project page");
+  }
+  console.log(base + "/build-hong-kong/ matches all " + files.length + " files and the project lists " + ids.length + " landmarks.");
+}
+
+if (mode === "sync") await sync();
+else if (mode === "check") await check();
+else throw new Error("Use pages:sync or pages:check");

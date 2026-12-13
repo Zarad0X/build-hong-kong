@@ -1,12 +1,40 @@
 {
   "type": "lesson",
-  "status": "trial",
+  "status": "verified",
   "title": "M+ 遠景植被降低細分，保留單體原精度",
-  "tags": ["M+", "性能", "植被", "树木", "LOD", "foliage", "远景"],
-  "method": "局部對照把 leaf 的 IcosahedronGeometry(1,1) 改為 (1,0)，保持分佈、種子、鏡位、光照不變。正式實作應按投影尺寸切換，近景仍用原模型。",
-  "limit": "僅做本地正交渲染對照，未發佈。面數減少不能換算成幀率或 token 節省。小部分植被邊緣有視覺差異。",
+  "tags": [
+    "M+",
+    "性能",
+    "植被",
+    "树木",
+    "LOD",
+    "foliage",
+    "远景"
+  ],
+  "method": "局部對照把 leaf 的 IcosahedronGeometry(1,1) 改為 (1,0)，保持分佈、種子、鏡位、光照不變。正式實作應按投影尺寸切換，近景仍用原模型。 2026-12-13 已在遠景簡化，近景及單體增加獨立葉片與花床細節。",
+  "limit": "早期單變量試驗與本輪整體改模分開看，不能把差值全歸因於植被。手機模擬不代表真機。",
   "retest": "在實際地圖、手機和多個縮放級驗證樹冠輪廓、切換跳變、幀時間和開啟單體後的精度。",
   "cases": [
-    {"id":"mplus","outcome":"partial","result":"同模型生成面數由 440,220 降為 257,280，約減 41.6%。尚無正式地圖幀率數據。","evidence":["studio/evidence/mplus-distance-study.png","studio/evidence/hk-36-audit.csv","dist/mplus.js"]}
+    {
+      "id": "mplus",
+      "outcome": "partial",
+      "result": "同模型生成面數由 440,220 降為 257,280，約減 41.6%。尚無正式地圖幀率數據。",
+      "evidence": [
+        "studio/evidence/mplus-distance-study.png",
+        "studio/evidence/hk-36-audit.csv",
+        "dist/mplus.js"
+      ]
+    },
+    {
+      "id": "mplus",
+      "outcome": "pass",
+      "result": "本輪遠景 161,632 面，近景 687,242 面。地圖遠近切換和單體天台視角通過。",
+      "evidence": [
+        "studio/landmarks/mplus.md",
+        "studio/tools/trio/atlas.cjs",
+        "studio/tools/trio/README.md",
+        "studio/evidence/trio-before-after.png"
+      ]
+    }
   ]
 }

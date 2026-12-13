@@ -2,7 +2,7 @@
  * +X follows the harbour elevation, +Z faces the harbour. KPF / RLP plans
  * and as-built photographs inform the stepped façades and openings.
  */
-window.buildK11Musea=function buildK11Musea(){
+window.buildK11Musea=function buildK11Musea(detail){
   const T=window.THREE;
   const root=new T.Group();
   const group=(name,p=root)=>{
@@ -11,6 +11,7 @@ window.buildK11Musea=function buildK11Musea(){
     p.add(result);
     return result;
   };
+  const finish=window.makeHKFinishes(root,detail),{far,atlas}=finish;
   const architecture=group("k11_musea_podium");
   const envelope=group("k11_envelope",architecture);
   const entries=group("k11_retail_and_entrances",architecture);
@@ -211,7 +212,18 @@ window.buildK11Musea=function buildK11Musea(){
   const deeperGlass=mat(0x8eaaa6,{map:glassMap,metalness:.12,roughness:.34,emissive:0x667877,emissiveIntensity:.06});
   const amberGlass=mat(0xb28f6f,{map:glassMap,metalness:.1,roughness:.34,emissive:0xffb67a,emissiveIntensity:.07});
   const storefronts=mat(0x778889,{map:glassMap,metalness:.13,roughness:.3,emissive:0x687372,emissiveIntensity:.08});
-  const signBacking=mat(0x3b544c);
+  const signBacking=mat(0x345245,{metalness:.24,roughness:.33});
+  for(const [name,m,amount] of [["glazing",glazing,.49],["deep",deeperGlass,.42],["foyer",amberGlass,.24],["shops",storefronts,.48],["clear",transparentGlass,.38]])
+    finish.glass(name,m,amount,135);
+  finish.masonry(stone,1.78,.78,2);
+  finish.masonry(coping,1.78,.63,2);
+  finish.masonry(paver,1.26,.63,1);
+  const bronze=mat(0x956a43,{roughness:.33,metalness:.38});
+  const cream=mat(0xffdda0,{emissive:0xffb35b,emissiveIntensity:.68});
+  const shade=mat(0x233531);
+  const detailSeed=random(8442);
+  const ivy=finish.spray(21,atlas?11:23),ivyMat=[0x638234,0x8d9b50,0x395f35,0x92a74e].map(color=>mat(color,{side:T.DoubleSide,vertexColors:true}));
+
 
   // Contour rings use quadratic returns at the corners, keeping the surveyed
   // outline while capturing the stone fascia's visibly soft bends.
@@ -395,6 +407,7 @@ window.buildK11Musea=function buildK11Musea(){
   }
   const species=[0,1,2].map(sprays);
   function sprig(p,x,y,z,w,h,d,variant,rotation=0){
+    if(far)return;
     if(!leafDetailGroups.has(p)) leafDetailGroups.set(p,group("k11_studio_leaf_detail",p));
     inst(leafDetailGroups.get(p),species[variant],canopyLeaf,x,y,z,w,h,d,rotation);
   }
@@ -414,6 +427,12 @@ window.buildK11Musea=function buildK11Musea(){
         const x=T.MathUtils.lerp(e.x,e.xx,f),z=T.MathUtils.lerp(e.z,e.zz,f);
         if(!mask(x,z,e)) continue;
         const d=.02+leaves()*.39;
+        if(!far){
+          const drape=.24+.2*Math.sin(x*.56+z*.4)+.29*detailSeed();
+          const a=Math.atan2(e.nx,e.nz);
+          inst(p,ivy,ivyMat[Math.floor(detailSeed()*4)],x+e.nx*.41,y+.055,z+e.nz*.41,.48,.39,.41,a);
+          if(drape>.21)inst(p,ivy,ivyMat[Math.floor(detailSeed()*4)],x+e.nx*.51,y-.07-drape*.58,z+e.nz*.51,.253,drape,.26,a);
+        }
         planting(p,x+e.nx*d,y-.15+leaves()*.29,z+e.nz*d,.24+leaves()*.39,.21+leaves()*.46,.20+leaves()*.33);
         if((Math.floor(k/density)%7===3)&&e.l>4){
           sprig(p,x+e.nx*(d+.17),y-.13,z+e.nz*(d+.17),.36,.48,.32,2,Math.atan2(e.nx,e.nz));
@@ -518,6 +537,11 @@ window.buildK11Musea=function buildK11Musea(){
         const x=bx+(rand()-.5)*h*.14,y=by+rand()*h*.09,z=bz+(rand()-.5)*h*.14;
         const angle=rand()*6.28;
         inst(p,twig,foliage[(k+m+seed)%foliage.length],x,y,z,shape*.87*spread,shape*.63,shape*.83*spread,angle);
+        if(!far)for(let n=0;n<(atlas?2:3);n++){
+          const phi=angle+n*2.09;
+          inst(p,ivy,ivyMat[(m+n+k)%4],x+Math.sin(phi)*shape*.56*spread,y+shape*.22,z+Math.cos(phi)*shape*.56*spread,
+            shape*.85*spread,shape*.84,shape*.81*spread,phi);
+        }
         sprig(p,x,y+shape*.22,z,shape*1.33*spread,shape*.93,shape*1.39*spread,0,angle);
       }
     }
@@ -591,6 +615,12 @@ window.buildK11Musea=function buildK11Musea(){
     const h=top-bottom;
     a.box(foliageTrim,0,(top+bottom)/2,-.09,w,h,.30);
     a.panel(wallLeaf,0,(top+bottom)/2,.078,w,h);
+    if(!far)for(let i=0;i<w*h*1.34;i++){
+      const xx=(rand()-.5)*w,yy=bottom+rand()*h;
+      const tone=Math.sin(.72*xx+.5*yy)+Math.sin(yy*1.8+xx*.41);
+      const t=a.point(xx,yy,.21+tone*.059);
+      inst(p,ivy,ivyMat[tone>.76?1:tone<-.62?2:0],t.x,t.y,t.z,.47,.28+.41*rand(),.29,angle);
+    }
     for(let i=0;i<w*h*.75;i++){
       const xx=(rand()-.5)*w,yy=bottom+rand()*h;
       const stripes=Math.sin(xx*.44+yy*.68)+Math.cos(xx*.19+yy*1.33);
@@ -625,6 +655,16 @@ window.buildK11Musea=function buildK11Musea(){
     frame.box(brightMetal,0,y+height*.499,.289,width+.275,.091,.11);
     frame.box(style==="harbour"?deeperGlass:signBacking,0,y,.16,width,height,.27);
     for(let i=1;i<11;i++) frame.box(pin,(i/11-.5)*width,y,.302,.018,height-.08,.022);
+    if(!far){
+      for(let i=0;i<43;i++){
+        const a=(i-21)*width/43;
+        frame.box(i%4?shade:bronze,a,y,.302,.022,height-.14,.034);
+      }
+      for(const side of [-1,1]){
+        frame.box(brightMetal,side*(width*.5+.07),y,.291,.078,height+.11,.097);
+        for(let i=0;i<11;i++)frame.box(cream,side*width*.494,y+(i-5)*height/11,.343,.031,.078,.04);
+      }
+    }
     const normal=new T.Quaternion().setFromUnitVectors(north,v(Math.sin(angle),0,Math.cos(angle)));
     const glyphs=[
       ["10001","10010","10100","11000","10100","10010","10001"],
@@ -638,8 +678,8 @@ window.buildK11Musea=function buildK11Musea(){
           if(cell==="0") return;
           const xx=(g*6+c-8)*step,yy=y+(4.25-r)*step;
           const q=frame.point(xx,yy,.350),lamp=frame.point(xx,yy,.401);
-          inst(p,cylinder,brightMetal,q.x,q.y,q.z,step*.215,.104,step*.215,0,normal);
-          inst(p,cylinder,tinyLamp,lamp.x,lamp.y,lamp.z,step*.160,.037,step*.160,0,normal);
+          inst(p,cylinder,brightMetal,q.x,q.y,q.z,step*.277,.104,step*.277,0,normal);
+          inst(p,cylinder,tinyLamp,lamp.x,lamp.y,lamp.z,step*.207,.037,step*.207,0,normal);
         });
       });
     });
@@ -657,7 +697,39 @@ window.buildK11Musea=function buildK11Musea(){
     } else {
       const lobby=mode==="foyer";
       const threshold=lobby?-.86:-.12;
-      a.box(g,0,height*.5,threshold,w-.09,height-.14,.19);
+      if(far)a.box(g,0,height*.5,threshold,w-.09,height-.14,.19);
+      else{
+        // Keep the real glazing outboard of the display, inside the stone jambs.
+        const back=lobby?-4.14:-2.02;
+        const skin=lobby?-.646:-.084;
+        const n=Math.max(2,Math.ceil(w/1.5));
+        a.box(lobby?dark:g,0,height*.5,back,w-.09,height-.14,.14);
+        a.box(warmMetal,0,height-.16,back*.5,w,.16,-back);
+        a.box(paver,0,.071,back*.5,w,.137,-back);
+        for(const side of [-1,1])a.box(warmMetal,side*(w/2-.089),height*.5,back*.5,.14,height,-back);
+        for(let i=0;i<n;i++){
+          const u=w*((i+.5)/n-.5);
+          a.panel(transparentGlass,u,height*.5,skin,w/n-.048,height-.14);
+          a.box(brightMetal,u-w/n*.5,height*.5,skin+.021,.054,height-.05,.094);
+          a.box(cream,u,height-.258,back*.64,w/n-.24,.062,.08);
+          if(!lobby){
+            const h=.52+(i%3)*.24;
+            a.box(i%2?stone:bronze,u,h*.5+.144,-1.08,w/n*.59,h,.69);
+            a.box(coping,u,h+.18,-1.08,w/n*.63,.07,.74);
+            a.box(cream,u,3.98,-1.89,.033,6.79,.04);
+          }else{
+            a.box(bronze,u,4.25,back+.104,.10,8.18,.12);
+            a.box(lit,u,4.25,back+.19,.021,8.15,.034);
+            for(const b of [-1.25,-2.6,-3.66])a.box(cream,u,3.56,b,.14,.065,.095);
+          }
+        }
+        if(lobby){
+          a.box(warmMetal,0,3.644,-2.39,w,.14,3.29);
+          a.box(lit,0,3.556,-.793,w-.14,.035,.069);
+          for(let i=-2;i<=2;i++)for(let j=0;j<6;j++)
+            a.box(coping,(i+(j-2.5)/7)*w/7,1.54,-.553,.051,.042,.015);
+        }
+      }
       if(lobby){
         a.box(warmMetal,0,.09,-.06,w,.18,1.3);
         a.box(coping,0,height-.10,-.49,w,.28,1.03);
@@ -752,6 +824,30 @@ window.buildK11Musea=function buildK11Musea(){
       if((i+2*j)%4===0) beam(entries,glint,a,c,.022,.027);
     }
   }
+  if(!far){
+    const frame=local(entries,-68.7,-15.82,roadAngle);
+    // The pale bronze soffit beneath the projecting green marquee.
+    frame.box(warmMetal,0,8.395,-.83,14.46,.141,2.36);
+    for(let i=-23;i<=23;i++){
+      frame.box(bronze,i*.302,8.294,-.82,.043,.106,2.35);
+      if(i%3===0)frame.box(cream,i*.302,8.24,-.32,.078,.033,.14);
+    }
+    for(const sign of [-1,1]){
+      frame.box(cream,sign*6.99,8.401,-.02,.065,.094,.55);
+      frame.box(brightMetal,sign*7.136,11.55,.195,.123,6.434,.26);
+    }
+    for(let i=0;i<8;i++)frame.box(lit,0,8.53+i*.026,.157,13.78,.013,.094);
+  }
+  if(!far){
+    const trim=local(entries,-68.7,-15.82,roadAngle);
+    // The entrance carpet follows the door, leaving the road-side planter clear.
+    trim.box(gasket,0,.169,.37,7.48,.014,1.57);
+    for(let i=-31;i<=31;i++)trim.box(pin,i*.117,.183,.37,.026,.015,1.52);
+    for(const side of [-1,1]){
+      trim.box(bronze,3.76*side,.181,.37,.061,.024,1.57);
+      trim.box(bronze,0,.181,.37+side*.79,7.59,.024,.032);
+    }
+  }
   const moma=local(entries,-55.1,55.08,.81);
   moma.box(foliageTrim,0,6.1,.05,11.7,2.31,.17);
   {
@@ -764,7 +860,8 @@ window.buildK11Musea=function buildK11Musea(){
   const facets=[0x504739,0x6b6354,0x8f8067,0xb5a28a,0x716e66,0x9eab9f,0xacb7ae]
     .map(c=>new T.Color(c));
   const corridorMetal=mat(0xffffff,{vertexColors:true,metalness:.28,roughness:.45,side:T.DoubleSide,
-    emissive:0x6c5848,emissiveIntensity:.24});
+    emissive:0xb99e79,emissiveIntensity:.43});
+  finish.glass("folds",corridorMetal,.27,94);
   function tessellation(p,x,z,w,d,y,angle,cell=1.52){
     const f=local(p,x,z,angle);
     const pos=[],colors=[];
@@ -848,9 +945,35 @@ window.buildK11Musea=function buildK11Musea(){
       blankShop(portal,sign.x,sign.y,sign.z,.975,.605,angle,"K11");
       blankShop(portal,sub.x,sub.y,sub.z,.96,.33,angle,"M U S E A");
       lobby.box(brightMetal,xx,7.48,zz,1.91,.26,1.94);
+      if(!far){
+        const base=lobby.point(xx,0,zz);
+        finish.contact(portal,base.x,.16,base.z,4.8,4.7);
+        for(let i=0;i<39;i++){
+          const a=i*2.4,r=.999+.19*detailSeed(),h=.31+detailSeed()*.99;
+          const tip=lobby.point(xx+Math.sin(a)*r,7.39-h*.44,zz+Math.cos(a)*r);
+          inst(portal,ivy,ivyMat[i%4],tip.x,tip.y,tip.z,.315,h,.339,a);
+          if(!(i%5))beam(portal,foliageTrim,lobby.point(xx,7.56,zz),tip,.028,.035);
+        }
+        for(const side of [-1,1]){
+          lobby.box(cream,xx,7.375,zz+side*.963,1.91,.054,.063);
+          for(let i=-7;i<=7;i++)
+            lobby.box(i%4===0?bronze:pin,xx+side*.875,3.95,zz+i*.11,.025,6.66,.018);
+        }
+      }
       const q=lobby.point(xx,7.6,zz);
       for(let i=0;i<21;i++) planting(portal,q.x+(leaves()-.5)*2.23,7.2-leaves()*1.03,q.z+(leaves()-.5)*2.06,
         .21+leaves()*.22,.43+leaves()*.49,.23);
+    }
+    if(!far){
+      for(const sign of [-1,1]){
+        const h=sign*7.35;
+        lobby.box(lit,0,7.62,h,23.8,.056,.072);
+        lobby.box(bronze,0,7.69,h,23.8,.057,.109);
+      }
+      for(let i=0;i<75;i++){
+        const t=lobby.point((i-37)*.315,8.86,7.064);
+        inst(portal,ivy,ivyMat[i%4],t.x,t.y,t.z,.48,.4+detailSeed()*.49,.74,i);
+      }
     }
     for(let i=0;i<125;i++){
       const q=lobby.point((leaves()-.5)*23.5,9.41+leaves()*.32,2.6+leaves()*4.26);
@@ -858,6 +981,14 @@ window.buildK11Musea=function buildK11Musea(){
     }
   }
 
+  const lanterns=group("k11_evening");
+  lanterns.visible=false;
+  if(!atlas&&!far){
+    for(const [x,y,z,power,color] of [[53.2,6.28,31.5,71,0xffbb5d],[71.3,6.26,32.8,64,0xffcc89],[62.5,5.54,25.4,73,0xffeac1]]){
+      const light=new T.PointLight(color,power,12,2);
+      light.position.set(x,y,z);lanterns.add(light);
+    }
+  }
   const plaza=contour([[-96,-8],[-71,-27],[-43,-37],[-9,-40],[29,-39],[31,-61],[54,-66],
     [79,-66],[83,-42],[88,-17],[102,12],[70,55],[54,74],[-15,76],[-28,64],[-72,62],[-96,58]],3.2);
   const ellipse=(x,z,rx,rz)=>Array.from({length:48},(_,i)=>{
@@ -1251,28 +1382,36 @@ window.buildK11Musea=function buildK11Musea(){
   const gallery=local(playGarden,1.22,-7.34,.078);
   const galleryWidth=11.54,galleryDepth=2.70;
   const galleryGlass=mat(0x779ca4,{transparent:true,opacity:.73,depthWrite:false,metalness:.24,roughness:.31});
-  for(const side of [-1,1]){
-    const inner=gallery.point(-galleryWidth/2,bohoY+2.97,0);
-    const outer=gallery.point(-galleryWidth/2,bohoY+2.67,side*galleryDepth/2);
-    const farInner=gallery.point(galleryWidth/2,bohoY+2.97,0);
-    const farOuter=gallery.point(galleryWidth/2,bohoY+2.67,side*galleryDepth/2);
-    const slope=Math.atan2(.30,galleryDepth/2);
-    const glass=new T.BoxGeometry(galleryWidth,.046,Math.hypot(galleryDepth/2,.30));
-    const center=inner.clone().lerp(farOuter,.5);
-    const angle=new T.Euler(side*slope,.078,0,"YXZ");
-    inst(playGarden,glass,galleryGlass,center.x,center.y,center.z,1,1,1,0,new T.Quaternion().setFromEuler(angle));
-    beam(playGarden,glassFrame,outer,farOuter,.064,.07);
-    if(side===1) beam(playGarden,glassFrame,inner,farInner,.066,.084);
-    for(let bay=0;bay<=8;bay++){
-      const a=(bay/8-.5)*galleryWidth;
-      const outside=gallery.point(a,bohoY+2.67,side*galleryDepth/2);
-      beam(playGarden,brightMetal,gallery.point(a,bohoY+2.97,0),outside,.045,.044);
-      if(bay<8) beam(playGarden,brightMetal,outside,
-        gallery.point(a+galleryWidth/8,bohoY+2.97,0),.028,.029);
-      if(bay%2===0) beam(playGarden,glassFrame,gallery.point(a,bohoY+.035,side*galleryDepth/2),
-        outside,.07,.075);
+  // The curved bronze return is bevelled in Blender. Repeat a single rib
+  // along the registered axis and keep every foot on the existing 7/F deck.
+  const archMaterial=mat(0x86533b,{metalness:.31,roughness:.43});
+  const galleryArch=far?null:window.makeGardenRib(T);
+  for(let j=0;j<=8;j++){
+    const x=(j/8-.5)*galleryWidth;
+    const foot=gallery.point(x,bohoY+.037,0);
+    if(galleryArch)inst(playGarden,galleryArch,archMaterial,foot.x,foot.y,foot.z,1,1,1,.078);
+    else{
+      for(const side of [-1,1])gallery.box(archMaterial,x,bohoY+1.45,side*1.335,.14,2.82,.14);
+      gallery.box(archMaterial,x,bohoY+2.86,0,.14,.16,2.82);
+    }
+    if(j===8)continue;
+    const mid=x+galleryWidth/16;
+    for(const side of [-1,1]){
+      gallery.box(glassFrame,mid,bohoY+2.33,side*1.335,1.42,.084,.069);
+      if(!far){
+        gallery.box(galleryGlass,mid,bohoY+1.2,side*1.335,1.29,2.23,.027);
+        for(let i=-1;i<=1;i++)gallery.box(bronze,mid+i*.349,bohoY+1.19,side*1.34,.031,2.23,.048);
+      }
     }
   }
+  const glassPath=[[-1.335,2.36],[-1.289,2.59],[-1.159,2.784],[-.965,2.914],[-.735,2.96],
+    [.735,2.96],[.965,2.914],[1.159,2.784],[1.289,2.59],[1.335,2.36]];
+  for(let j=1;j<glassPath.length;j++){
+    const [a,b]=glassPath[j-1],[c,d]=glassPath[j],pt=gallery.point(0,bohoY+.037+(b+d)/2,(a+c)/2);
+    const rot=new T.Quaternion().setFromEuler(new T.Euler(-Math.atan2(d-b,c-a),.078,0,"YXZ"));
+    inst(playGarden,unit,galleryGlass,pt.x,pt.y,pt.z,galleryWidth,.034,Math.hypot(c-a,d-b),0,rot);
+  }
+  gallery.box(terraceTimber,0,bohoY+.026,0,galleryWidth,.048,2.55);
   bed(playGarden,[[-4.75,-5.80],[-1.50,-5.73],[2.65,-5.70],[6.3,-5.43],[8.86,-4.1],
     [10.0,-3.98],[11.22,-4.55],[11.2,-3.52],[9.15,-2.75],[7.06,-3.42],
     [4.57,-4.01],[.25,-4.67],[-3.6,-4.78]],bohoY,true,.34);
@@ -1312,6 +1451,16 @@ window.buildK11Musea=function buildK11Musea(){
     const z=points.reduce((sum,q)=>sum+q[1],0)/points.length;
     const inset=contour(shrink(points,x,z,.57,.66),.44);
     volume(p,plantedCap,inset,top-.012,top+.071);
+    if(!far){
+      // Shallow sedum plugs form irregular runs inside the existing coping.
+      // Keep their tops inside the surveyed parapet profile.
+      edges(inset,e=>{
+        for(let k=.23;k<e.l-.15;k+=.35){
+          const x=e.x+e.ux*k-e.nx*.21,z=e.z+e.uz*k-e.nz*.21;
+          inst(p,ivy,ivyMat[Math.floor(detailSeed()*4)],x,top+.076,z,.225,.059,.22,k);
+        }
+      });
+    }
     band(p,coping,outline,[top-.035,.028],[top+.14,.019]);
   }
   plantedRoof(bohemian,[[-27.9,-16.1],[-21.6,-16.62],[-21.45,-11.45],[-27.75,-10.95]],bohoY,2.43);
@@ -1581,8 +1730,24 @@ window.buildK11Musea=function buildK11Musea(){
     const {x,z,angle,w,d}=greenhouse, y=natureY+.12;
     const f=local(nature,x,z,angle);
     const pitch=b=>y+2.85-b*.115;
-    const greenhouseRoof=mat(0x655b49,{metalness:.38,roughness:.66,side:T.DoubleSide});
+    const greenhouseRoof=mat(0x856e58,{metalness:.28,roughness:.29,side:T.DoubleSide,transparent:true,opacity:.75,depthWrite:false});
+    finish.glass("conservatory",greenhouseRoof,.37,137);
     f.box(terraceTimber,0,y-.032,0,w+.25,.10,d+.18);
+    if(!far){
+      for(let i=-3;i<=3;i++){
+        const b=i*1.173;
+        f.box(bronze,0,pitch(b)+.049,b,w,.054,.063);
+        f.box(brightMetal,0,pitch(b)-.19,b,w,.054,.061);
+      }
+      for(const side of [-1,1]){
+        const b=d*.5*side;
+        f.box(bronze,0,pitch(b)-.245,b,w,.051,.125);
+        for(let j=-10;j<=10;j++){
+          const a=j*.61;
+          f.box(bronze,a,(pitch(b)+y)*.5,b,.034,pitch(b)-y,.139);
+        }
+      }
+    }
     const roofPositions=[];
     for(const [a,b] of [[-w/2,-d/2],[-w/2,d/2],[w/2,d/2],[w/2,-d/2]]){
       const point=f.point(a,pitch(b),b);
@@ -1779,6 +1944,12 @@ window.buildK11Musea=function buildK11Musea(){
       movie(-10.26,2.42,z,1.19,1.77,Math.PI*.5,n);
       movie(10.26,2.42,z,1.18,1.71,-Math.PI*.5,n+1);
     }
+    // Recessed brass floor studs and the line of fittings under the ticket desk.
+    for(let i=-7;i<=7;i++)for(const z of [.18,3.95,5.87]){
+      round(p,casing,i*1.21,.002,z,.046,.009);
+      round(p,bulbGlass,i*1.21,.009,z,.021,.007);
+    }
+    box(p,casing,1.47,.138,-2.689,11.89,.075,.036);
     const wheel=new T.TorusGeometry(1,.041,8,36);
     for(const [x,z,r] of [[1.34,-.61,1.19],[3.67,2.16,.73]]){
       const ring=mesh(p,wheel,brightMetal);
@@ -1794,6 +1965,48 @@ window.buildK11Musea=function buildK11Musea(){
         round(p,lamps,q.x,3.27,q.z,.043,.17);
       }
     }
+    // Recessed display cabinet, brass desk inlays and prismatic pendant glass.
+    for(let x=-4.19;x<7.36;x+=.621){
+      box(p,casing,x,.56,-2.735,.034,.79,.028);
+      box(p,trim,x+.055,.56,-2.732,.021,.79,.022);
+    }
+    for(const x of [-3.91,-1.92,.14,2.16,4.15,6.34]){
+      box(p,black,x,1.23,-3.457,.062,.19,.055);
+      box(p,casing,x,1.348,-3.466,.441,.354,.04);
+      box(p,black,x+.41,1.149,-3.12,.196,.123,.242);
+      box(p,led,x+.41,1.177,-2.993,.141,.063,.019);
+    }
+    for(const x of [-5.37,1.51,5.364,9.41]){
+      box(p,trim,x,2.41,-5.172,.235,2.55,.204);
+      for(const side of [-1,1])box(p,casing,x+side*.097,2.41,-5.056,.016,2.55,.039);
+    }
+    for(const x of [-6.43,-4.52,2.36,4.58,8.96])for(const y of [1.55,2.12,3.47]){
+      box(p,timber,x,y,-5.04,1.05,.058,.42);
+      box(p,lamps,x,y-.037,-4.91,.87,.013,.032);
+      for(let i=0;i<5;i++)box(p,[dark,trim,casing][i%3],x-.38+i*.18,y+.154,-5.005,.125,.244,.13);
+    }
+    for(let i=-10;i<=10;i++){
+      box(p,rafters,i*.94,4.159,1,.051,.121,12.54);
+      for(const z of [-4.39,-1.24,1.96,5.16])box(p,casing,i*.94,4.074,z,.119,.123,.143);
+    }
+    for(const [x,z,r] of [[1.34,-.61,1.19],[3.67,2.16,.73]]){
+      for(let i=0;i<48;i++){
+        const a=i*Math.PI/24,u=x+r*Math.cos(a),w=z+r*Math.sin(a);
+        const l=.081+.083*Math.sin(3*a)**2;
+        round(p,casing,u,3.105,w,.016,.08);
+        inst(p,twig,i%4===0?lamps:brightMetal,u,3.041-l*.4,w,.026,l,.026,a);
+      }
+      finish.contact(p,x,.009,z,4.55,3.71,.18);
+    }
+    for(const x of [-7.21,-4.1,2.91,6.91])finish.contact(p,x,.008,-2.91,5,2.71,.58);
+    for(let x=-8.2;x<9;x+=.286)box(p,casing,x,3.766,6.767,.019,.68,.018);
+    for(const x of [-8.89,8.94]){
+      box(p,trim,x,1.66,5.55,1.08,3.21,.51);
+      for(const y of [.34,1.06,1.75,2.45,3.12]){
+        box(p,casing,x,y,5.87,1.131,.073,.23);
+        box(p,lamps,x,y-.052,5.921,.91,.026,.012);
+      }
+    }
     const light=new T.PointLight(0xffbb7b,51,13,1.72);
     light.position.set(1.34,3.28,-.61);
     p.add(light);
@@ -1801,7 +2014,7 @@ window.buildK11Musea=function buildK11Musea(){
     fill.position.set(-5.45,3.15,2.51);
     p.add(fill);
   }
-  cinema();
+  if(!far&&!atlas)cinema();
 
   for(const {p,m,pos,uv,idx} of fasciaMeshes.values()){
     const geometry=new T.BufferGeometry();
@@ -1817,9 +2030,18 @@ window.buildK11Musea=function buildK11Musea(){
     batch.computeBoundingBox();
     p.add(batch);
   }
+  finish.finish();
   root.userData.detailViews={
+    night:{target:[60.1,5.1,24.4],theta:.32,phi:1.69,distance:22,fieldOfView:55,lightScale:[.24,.18,.29],exposure:1.28},
+    threshold:{target:[-68.6,3.36,-14.5],theta:-2.81,phi:1.692,distance:10.68,fieldOfView:49,mobile:{distance:13.8,phi:1.664}},
+    folds:{target:[62.4,6.35,29.12],theta:.48,phi:1.891,distance:11.9,fieldOfView:63},
+    living:{target:[-84,10.8,25],theta:-1.08,phi:1.36,distance:31,fieldOfView:51},
+    arches:{target:[1.1,31.93,-7.22],theta:1.28,phi:1.39,distance:12.5,fieldOfView:43},
+    greenhouse:{target:[61.28,36.62,-3.71],theta:1.81,phi:1.269,distance:15.55,fieldOfView:43,mobile:{distance:19.45,phi:1.125}},
+    tickets:{target:[1.26,1.82,-3.83],theta:-.44,phi:1.53,distance:6.65,fieldOfView:57,exposure:.83},
+    marquee:{target:[0,2.53,5.5],theta:.14,phi:1.68,distance:7.46,fieldOfView:53,exposure:.92},
     salisbury:{target:[1,14,11],theta:-2.63,phi:1.24,span:110,frameWidth:224},
-    entrance:{target:[-68.4,6.9,-15.6],theta:-2.64,phi:1.726,distance:19.7,fieldOfView:59},
+    entrance:{target:[-68.4,6.9,-15.6],theta:-2.64,phi:1.726,distance:19.7,fieldOfView:59,mobile:{distance:21.1,phi:1.71}},
     harbour:{target:[5,12,27],theta:.29,phi:1.18,span:114,frameWidth:228},
     portal:{target:[55.05,7.0,11],theta:.21,phi:1.648,distance:33.1,fieldOfView:59,exposure:1.25},
     roofplan:{target:[-1,25,1.5],theta:0,phi:.115,span:107,frameWidth:185,mobile:{span:135,frameWidth:181}},
@@ -1828,13 +2050,18 @@ window.buildK11Musea=function buildK11Musea(){
     arthouse:{target:[.23,1.95,-2.41],theta:-.035,phi:1.571,distance:10.25,fieldOfView:72,exposure:.77}
   };
   root.userData.setPreviewView=view=>{
-    const interior=view==="arthouse";
+    const night=view==="night";
+    lanterns.visible=night;
+    finish.strength.value=night?.12:1;
+    corridorMetal.emissiveIntensity=night?.56:.43;
+    lit.emissiveIntensity=night?1.6:.35;
+    const interior=["arthouse","tickets","marquee"].includes(view);
     architecture.visible=!interior;
     promenade.visible=!interior;
     artHouse.visible=interior;
-    water.visible=view==="harbour";
+    water.visible=view==="harbour"||night;
     for(const group of leafDetailGroups.values()) group.visible=view!=="map"&&!interior;
   };
-  root.userData.setPreviewView("map");
+  root.userData.setPreviewView(atlas?"salisbury":"map");
   return root;
 };

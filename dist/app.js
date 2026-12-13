@@ -19,13 +19,13 @@
     hsbc:[["orbit","斜視"],["north","北立面"],["side","側面退台"],["plaza","地面通道"]],
     hkcec:[["harbour","維港立面"],["roof","飛翼屋頂"],["promenade","金紫荊廣場"]],
     clock:[["tower","整座鐘樓"],["clock","鐘盤與鐘亭"],["pools","水池步道"]],
-    mplus:[["harbour","維港立面"],["podium","懸挑與入口"],["roof","天台花園"],["media","媒體幕牆"]],
+    mplus:[["harbour","維港立面"],["podium","懸挑與入口"],["portico","燈下門廊"],["tiles","筒形陶瓦"],["blades","陶瓦百葉"],["roof","天台花園"],["pergola","海景廊架"],["north","鋸齒天窗"],["media","媒體幕牆"]],
     donki:[["arch","百德新街拱門"],["entrance","左側入口"],["corner","記利佐治街角"],["orbit","整幢"]],
     bc:[["plaza","廣場立面"],["entrance","戲院入口"],["foyer","售票大堂"],["orbit","整幢"]],
-    ifc:[["harbour","維港側整幢"],["crown","鏤空塔冠"],["entrance","金融街入口"]],
+    ifc:[["harbour","維港側整幢"],["crown","鏤空塔冠"],["fins","塔冠鋁鰭"],["facade","退台與通風層"],["upward","街角仰望"],["skyline","弧面幕牆"],["entrance","金融街入口"],["canopy","玻璃雨棚"],["foot","大堂正門"],["night","金融街夜景"]],
     victoria:[["overview","網球區"],["court","主場細節"],["exterior","看台外側"]],
     tko:[["waterfront","海濱全段"],["bridge","鋼拱與橋面"],["west","西岸長廊"]],
-    k11:[["salisbury","梳士巴利道立面"],["entrance","入口細節"],["harbour","海濱退台"],["portal","海濱通道"],["roofplan","天台俯瞰"],["roof","7樓波希米亞花園"],["nature","8樓自然探索公園"],["arthouse","Art House 入口"]],
+    k11:[["salisbury","梳士巴利道立面"],["entrance","入口細節"],["harbour","海濱退台"],["portal","海濱通道"],["roofplan","天台俯瞰"],["roof","7樓波希米亞花園"],["nature","8樓自然探索公園"],["threshold","入口門扇"],["folds","摺面天花"],["night","海濱夜廊"],["living","垂直綠牆"],["arches","花園拱廊"],["greenhouse","玻璃溫室"],["marquee","Art House 門楣"],["arthouse","戲院大堂"],["tickets","售票櫃檯"]],
     mandarin:[["connaught","干諾道立面"],["arrival","酒店正門"],["facade","客房窗格"],["chater","遮打道與天橋"],["roof","天台"]],
     kaitak:[["orbit","閉合屋頂"],["harbour","南看台玻璃幕牆"],["entrance","北面 F 閘"],["facade","珠光鋁板"],["garden","種植與台階"],["roofdetail","屋面與光伏"],["roof","開頂結構"]],
     coliseum:[["piazza","紅館廣場"],["entrance","綠閘大堂"],["bluegate","藍閘階梯"],["station","紅磡站一側"],["roof","屋頂與四面"]],
@@ -195,6 +195,20 @@
     }
   }
 
+  function release(old){
+    const seen=new Set();
+    old.traverse(part=>{
+      if(!part.isMesh&&!part.isPoints&&!part.isLine) return;
+      if(part.isInstancedMesh)seen.add(part);
+      seen.add(part.geometry);
+      for(const material of [].concat(part.material)){
+        seen.add(material);
+        for(const value of Object.values(material)) if(value?.isTexture&&!value.isRenderTargetTexture) seen.add(value);
+      }
+    });
+    for(const resource of seen) resource?.dispose?.();
+  }
+
   function landmarkLayer() {
     const origin=maplibregl.MercatorCoordinate.fromLngLat([114.164,22.289],0);
     const metre=origin.meterInMercatorCoordinateUnits();
@@ -248,7 +262,9 @@
       "hopewell_street_context","hopewell_night_lighting","hopewell_distant_skyline","hopewell_rotating_dining_room","hopewell_17f_lift_lobby"]);
     lighting(scene);
     const isScenery=name=>landscape.has(name);
-    let bocLod;
+    const lods=[],cache=window.createExteriorCache(release);
+    // Reference span in metres, then middle and high thresholds in CSS pixels.
+    const levels={mplus:[117,76,165],ifc:[57,34,80],k11:[170,115,244]};
     function addLandmark(place){
       const model=window.buildHongKongLandmark(place.id,"map");
       const here=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates,0);
@@ -263,9 +279,9 @@
       for(const mesh of meshes) bounds.expandByObject(mesh);
       const target={place,meshes,bounds,center:bounds.getCenter(vector())};
       candidates.push(target);
-      if(place.id==="boc")bocLod=window.createBocMapLod({
-        scene,base:model,target,isScenery,repaint:()=>map.triggerRepaint()
-      });
+      const options={scene,base:model,target,isScenery,repaint:()=>map.triggerRepaint(),cache};
+      if(place.id==="boc")lods.push(window.createBocMapLod(options));
+      else if(levels[place.id])lods.push(window.createLandmarkLod(options,levels[place.id]));
     }
     // Build nearest landmarks first and yield between them so the map stays responsive.
     function buildAll(done){
@@ -337,12 +353,13 @@
         camera.projectionMatrix.fromArray(matrix).multiply(sceneToWorld);
         if(!is3D&&map.getPitch()<2) camera.projectionMatrix.multiply(flatLandmarks);
         inverseProjection.copy(camera.projectionMatrix).invert();
-        bocLod?.update(camera.projectionMatrix,inverseProjection,map.getCanvas().clientWidth,is3D);
+        const width=map.getCanvas().clientWidth;
+        for(const lod of lods)lod.update(camera.projectionMatrix,inverseProjection,width,is3D);
         rendered=true;
         renderer.resetState();
         renderer.render(scene,camera);
       },
-      onRemove(){bocLod?.stop();renderer?.dispose();}
+      onRemove(){for(const lod of lods)lod.stop();cache.clear();renderer?.dispose();}
     };
     return {layer,pick,buildAll};
   }
@@ -469,11 +486,20 @@
       mapMessage.hidden=true;
       addMapRotation();
       if(current) select(current.id);
-      else if(query.get("map")==="boc"){
-        // Link directly to the harbour-side approach without opening the inspector.
+      else if(["boc","mplus","ifc","k11"].includes(query.get("map"))){
+        const place=byId.get(query.get("map"));
+        // Local X/Z offset, bearing, pitch and zoom for a 960 CSS pixel map.
+        const [x,z,bearing,pitch,zoom]={
+          boc:[0,0,-143,64,19],ifc:[0,-16,-128,62,18.86],
+          mplus:[-4,12,37,54,18.02],k11:[-41,-4,142,57,18.72]
+        }[place.id];
+        const pt=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates);
+        const offset=vector(x,0,z).applyAxisAngle(vector(0,1,0),-T.MathUtils.degToRad(place.heading));
+        const unit=pt.meterInMercatorCoordinateUnits();
+        pt.x+=offset.x*unit;pt.y+=offset.z*unit;
         const width=map.getCanvas().clientWidth;
-        map.jumpTo({center:byId.get("boc").coordinates,bearing:-143,pitch:64,
-          zoom:T.MathUtils.clamp(19+Math.log2(width/960),17.3,19.35)});
+        map.jumpTo({center:pt.toLngLat(),bearing,pitch,
+          zoom:T.MathUtils.clamp(zoom+Math.log2(width/960),16.72,zoom+.35)});
       }else overview(false);
       buildAll(()=>{document.getElementById("map").dataset.ready="true";});
     });
@@ -554,20 +580,7 @@
       motionFrame=requestAnimationFrame(renderFrame);
     }
 
-    // Each detailed model holds tens of megabytes of textures. Keep the last few and
-    // free the rest. A freed model is rebuilt from its generator when reopened.
-    function release(old){
-      const seen=new Set();
-      old.traverse(part=>{
-        if(!part.isMesh&&!part.isPoints&&!part.isLine) return;
-        seen.add(part.geometry);
-        for(const material of [].concat(part.material)){
-          seen.add(material);
-          for(const value of Object.values(material)) if(value?.isTexture&&!value.isRenderTargetTexture) seen.add(value);
-        }
-      });
-      for(const resource of seen) resource?.dispose?.();
-    }
+    // Keep the last three detailed models. Rebuild evicted entries on demand.
     function open(spec,requestedView){
       if(model) scene.remove(model);
       const cached=models.get(spec.id);
@@ -668,10 +681,14 @@
       const boc=place.id==="boc";
       const lowBoc=boc&&["street","arch","pool","south"].includes(view);
       if(boc)key.castShadow=renderer.shadowMap.enabled=lowBoc;
-      key.shadow.normalBias=lowBoc ? .016 : .046;
-      const reach=lowBoc?59:hopewellShadow?(view==="overlook"?136:view==="hillside"?84:46):bridgeShadow?(view==="section"?37:view==="rail"?46:153):garden?(view==="garden"?144:47):ferry?(["harbour","roof","night"].includes(view)?108:47):wide?272:estate?92:112;
+      const study=["mplus","ifc","k11"].includes(place.id)&&!["media","arthouse","tickets","marquee","night"].includes(view);
+      if(study)key.castShadow=renderer.shadowMap.enabled=true;
+      else if(["mplus","ifc","k11"].includes(place.id))key.castShadow=renderer.shadowMap.enabled=false;
+      key.shadow.normalBias=study?.022:lowBoc ? .016 : .046;
+      const reach=study?(documentedView?.distance?Math.min(67,documentedView.distance*1.3):Math.min(140,Math.max(span,frameWidth)*.68)):lowBoc?59:hopewellShadow?(view==="overlook"?136:view==="hillside"?84:46):bridgeShadow?(view==="section"?37:view==="rail"?46:153):garden?(view==="garden"?144:47):ferry?(["harbour","roof","night"].includes(view)?108:47):wide?272:estate?92:112;
       key.target.position.set(estate||bridgeShadow||garden||ferry||hopewellShadow?target.x:0,
         bridgeShadow||hopewellShadow?target.y:0,estate||bridgeShadow||garden||ferry||hopewellShadow?target.z:0);
+      if(study)key.target.position.copy(target);
       key.position.copy(defaultKeyPosition).add(key.target.position);
       Object.assign(key.shadow.camera,{left:-reach,right:reach,top:reach-4,bottom:4-reach,near:bridgeShadow?16:wide?28:100,far:bridgeShadow?590:wide?660:420});
       key.shadow.camera.updateProjectionMatrix();

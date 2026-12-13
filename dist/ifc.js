@@ -3,7 +3,7 @@
  * The tower profile and curtain-wall details follow Pelli's study and facade
  * plates. Intermediate levels and the small podium section are photo estimates.
  */
-window.buildTwoIFC = function buildTwoIFC() {
+window.buildTwoIFC = function buildTwoIFC(detail) {
   const T=window.THREE;
   const root=new T.Group();
   const group=(name,parent=root)=>{
@@ -12,6 +12,7 @@ window.buildTwoIFC = function buildTwoIFC() {
     parent.add(item);
     return item;
   };
+  const finish=window.makeHKFinishes(root,detail),{far,atlas}=finish;
   const shaft=group("stepped_curved_curtain_wall");
   const crown=group("open_aluminium_crown");
   const base=group("finance_street_lobby");
@@ -30,12 +31,16 @@ window.buildTwoIFC = function buildTwoIFC() {
   const roofTrim=mat(0x889698,{roughness:.82});
   const roofDark=mat(0x414c4f,{roughness:.84});
   const glass=mat(0xffffff,{vertexColors:true,roughness:.31,metalness:.14});
+  const gaskets=mat(0x283843,{roughness:.56});
+  const lip=mat(0xc3c8c9,{metalness:.44,roughness:.26});
+  const enamel=mat(0x9fa7a5,{roughness:.29,metalness:.36});
+  finish.glass("shaft",glass,.48,412,1.51);
   const luminous=mat(0xffe6bd,{emissive:0xfac284,emissiveIntensity:.80});
   const boxUnit=new T.BoxGeometry(1,1,1);
   const planeUnit=new T.PlaneGeometry(1,1);
   const cylinder=new T.CylinderGeometry(1,1,1,12);
   const crownJoint=new T.SphereGeometry(1,10,8);
-  const leaves=new T.IcosahedronGeometry(1,2);
+  const leaves=new T.IcosahedronGeometry(1,far?0:1);
   const up=vec(0,1,0);
   const transform=new T.Object3D();
   const identity=new T.Quaternion();
@@ -89,7 +94,7 @@ window.buildTwoIFC = function buildTwoIFC() {
     [383.3,392,18.40,16.55]
   ];
   const louvers=[[108.0,114.1],[193.8,200.2],[271.1,277.3],[389.8,392]];
-  const angular=6;
+  const angular=far?4:9;
   const bays=18;
   const faceRotations=[0,Math.PI/2,Math.PI,Math.PI*1.5];
   const turn=(point,angle)=>point.clone().applyAxisAngle(up,angle);
@@ -127,6 +132,9 @@ window.buildTwoIFC = function buildTwoIFC() {
   // Render one merged mesh per surface material. Panels use subtly
   // correlated shades so the convex faces read continuously across the fins.
   const surface={positions:[],colors:[],indices:[]};
+  const darkBands={positions:[],colors:[],indices:[]},offices={positions:[],colors:[],indices:[]};
+  const litTone=[0xffe5b4,0xb7dcfc,0xfff2ce,0x97bdcd].map(c=>new T.Color(c));
+  const officeRng=random(73506);
   function quad(target,points,color) {
     const start=target.positions.length/3;
     for(const p of points){
@@ -149,7 +157,7 @@ window.buildTwoIFC = function buildTwoIFC() {
     g.computeVertexNormals();
     return mesh(parent,g,material);
   }
-  const faceReflectance=[0x789aaa,0x6b8799,0x6f8fa4,0x829fa9].map(color=>new T.Color(color));
+  const faceReflectance=[0x607d8d,0x546673,0x5e7989,0x617c87].map(color=>new T.Color(color));
   const spandrel=new T.Color(0x81939c);
   const jointTint=new T.Color(0x98a8ae);
   const mechanical=new T.Color(0x4d656d);
@@ -182,6 +190,16 @@ window.buildTwoIFC = function buildTwoIFC() {
           const b=turn(next.clone().add(delta),angle);
           if(!recessed&&i!==0&&i!==last-1){
             beam(shaft,silver,a,b,.119,.23);
+            if(!far){
+              const faceNormal=turn(vec(0,0,1),angle);
+              const shift=vec(0,0,0);
+              for(const side of [-1,1]){
+                shift.x=side*.078*Math.cos(angle);
+                shift.z=-side*.078*Math.sin(angle);
+                beam(shaft,gaskets,a.clone().add(shift),b.clone().add(shift),.036,.057);
+              }
+              beam(shaft,lip,a.clone().addScaledVector(faceNormal,.11),b.clone().addScaledVector(faceNormal,.11),.065,.093);
+            }
           }else if(part===0||part===2){
             beam(shaft,part===0?pearl:edge,a,b,part===0?.26:.078,.19);
           }
@@ -199,21 +217,41 @@ window.buildTwoIFC = function buildTwoIFC() {
             const panel=faceReflectance[face].clone().multiplyScalar((recessed ? .74 : 1)+wave);
             panel.lerp(haze,Math.max(0,(y-265)/1600));
             panel.multiplyScalar(.93+seeded()*.16);
+            const normal=lo[1].clone().sub(lo[0]).cross(up).normalize();
+            if(!far&&height>.5){
+              const line=(rise,offset,width,mat)=>{
+                const pt=i=>lo[i].clone().lerp(hi[i],rise).addScaledVector(normal,offset);
+                beam(shaft,mat,pt(0),pt(1),width,.071);
+              };
+              line(.989,.047,.072,lip);
+              if(!atlas)line(1-Math.min(.77/height,.31),.036,.045,gaskets);
+            }
             if(vent&&!recessed&&i>=1&&i<bays-1){
               let last=0;
               for(let k=.29;k<height;k+=.43){
                 const from=k/height,to=Math.min(from+.093/height,1);
-                strip(surface,lo,hi,mechanical,last,from);
-                strip(surface,lo,hi,slatTint,from,to);
+                strip(darkBands,lo,hi,mechanical,last,from);
+                strip(darkBands,lo,hi,slatTint,from,to);
+                if(!far){
+                  const a=lo[0].clone().lerp(hi[0],from).addScaledVector(normal,.102);
+                  const b=lo[1].clone().lerp(hi[1],from).addScaledVector(normal,.102);
+                  beam(shaft,rails,a,b,.059,.19);
+                }
                 last=to;
               }
-              if(last<1) strip(surface,lo,hi,mechanical,last,1);
+              if(last<1) strip(darkBands,lo,hi,mechanical,last,1);
             }else{
               const head=Math.min(.77,height*.31)/height;
               const joint=Math.min(.16,height*.11)/height;
               strip(surface,lo,hi,panel,0,1-head);
-              strip(surface,lo,hi,spandrel.clone().lerp(panel,.52),1-head,1-joint);
-              strip(surface,lo,hi,jointTint,1-joint,1);
+              if(!far&&!atlas&&height>2&&officeRng()<.34){
+                const point=(u,t)=>lo[0].clone().lerp(lo[1],u).lerp(hi[0].clone().lerp(hi[1],u),t).addScaledVector(normal,.019);
+                const high=.74-.25*officeRng(),c=litTone[Math.floor(officeRng()*4)].clone().multiplyScalar(.21+officeRng()*.63);
+                quad(offices,[point(.07,.18),point(.93,.18),point(.93,high),point(.07,high)],c);
+                quad(offices,[point(.1,high),point(.9,high),point(.9,high+.046),point(.1,high+.046)],c.clone().multiplyScalar(1.8));
+              }
+              strip(darkBands,lo,hi,spandrel.clone().lerp(panel,.52),1-head,1-joint);
+              strip(darkBands,lo,hi,jointTint,1-joint,1);
             }
           }
         }
@@ -234,6 +272,10 @@ window.buildTwoIFC = function buildTwoIFC() {
   }
   writeMesh(shaft,surface,glass).name="vision_spandrel_joints_and_vent_louvres";
 
+  writeMesh(shaft,darkBands,mat(0xdde2df,{vertexColors:true,metalness:.27,roughness:.4})).name="recessed_spandrels";
+  const evening=group("ifc_lit_offices");
+  if(offices.indices.length)writeMesh(evening,offices,new T.MeshBasicMaterial({vertexColors:true,toneMapped:false}));
+  evening.visible=false;
   // The public canopy is only on the Finance Street side. The translucent
   // multi-storey entrance over that face uses deeper support tubes.
   const lowGlass=[
@@ -258,6 +300,11 @@ window.buildTwoIFC = function buildTwoIFC() {
   const edgePaint=mat(0xb59f77);
   const planting=mat(0x535e51);
   const granite=mat(0x82867e);
+  lowGlass.forEach((material,i)=>finish.glass("base"+i,material,.62,330));
+  finish.glass("door",glassClear,.43,150);
+  finish.glass("canopy",glassCanopy,.32,150);
+  for(const m of [paleStone,granite,terrazzo])finish.masonry(m,1.24,.62,2);
+  finish.masonry(asphalt,4.52,2.65,2);
   const canopy=group("layered_glass_entrance_canopy",base);
   const mainLobby=group("finance_street_glass_lobby",base);
   const entry=group("entrance_bays",mainLobby);
@@ -328,13 +375,53 @@ window.buildTwoIFC = function buildTwoIFC() {
     }
   }
   const sign=texture(1100,139,(ctx,w,h)=>{
-    ctx.fillStyle="#c1c6bd";ctx.fillRect(0,0,w,h);
-    ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#455252";
+    ctx.fillStyle="#39444a";ctx.fillRect(0,0,w,h);
+    ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#ecd7a6";
     ctx.font="600 49px Arial";ctx.fillText("TWO INTERNATIONAL FINANCE CENTRE",w/2,h*.35);
     ctx.font="600 43px 'PingFang TC', sans-serif";ctx.fillText("國  際  金  融  中  心  二  期",w/2,h*.76);
   });
-  panel(entry,new T.MeshBasicMaterial({map:sign,toneMapped:false}),13.65,1.52,0,5.87,28.28);
+  panel(entry,new T.MeshBasicMaterial({map:sign,toneMapped:false}),13.65,1.52,0,5.87,28.68);
 
+  if(!far){
+    for(let j=1;j<6;j++){
+      const y=floorBands[j];
+      box(entry,grille,26.375,.147,8.79,0,y+.042,21.67);
+      box(entry,lip,26.44,.185,.13,0,y+.068,26.19);
+      box(entry,amber,26.25,.061,.11,0,y-.134,26.29);
+      for(let i=-6;i<=6;i++){
+        const x=i*1.94;
+        round(entry,pearl,.093,3.67,x,y+1.82,25.36);
+        box(entry,rails,1.57,.075,.042,x+.97,y+1.14,25.48);
+        box(entry,glassClear,1.84,1.074,.038,x+.97,y+.61,25.42);
+      }
+    }
+    const vestibule=group("finance_street_vestibule",entry);
+    box(vestibule,gaskets,13.74,1.59,.195,0,5.87,28.562);
+    for(const y of [5.08,6.659])box(vestibule,lip,13.79,.057,.234,0,y,28.58);
+    box(vestibule,granite,27,.16,9.55,0,1.056,23.94);
+    for(const x of [-3.62,0,3.62])for(const side of [-1,1]){
+      box(vestibule,lip,1.42,.145,.19,x+side*.75,1.244,28.23);
+      for(const y of [2.51,3.51])box(vestibule,lip,.054,.06,.24,x+side*.21,y,28.245);
+      for(let i=0;i<6;i++)box(vestibule,pearl,.055,.035,.023,x+side*(.19+i*.208),2.25,28.176);
+    }
+    for(let i=-7;i<=7;i++){
+      const x=i*1.79;
+      box(vestibule,amber,1.73,4.79,.14,x,3.63,14.14);
+      box(vestibule,rails,.11,4.89,.19,x+.84,3.63,14.19);
+      box(vestibule,grille,.079,.12,11.66,x,6.018,21.35);
+      for(let j=0;j<6;j++)box(vestibule,luminous,.23,.052,.24,x+.48,6.018,16.5+j*1.84);
+    }
+    for(const x of [-10.85,-5.87,5.87,10.85]){
+      round(vestibule,pearl,.315,5.04,x,3.61,20.41);
+      for(const y of [1.29,5.91])round(vestibule,edge,.348,.22,x,y,20.41);
+    }
+  }
+  if(!far&&!atlas){
+    for(const z of [-30.2,-18.8])for(const x of [-7.7,7.7]){
+      const bulb=new T.PointLight(z<-28?0x98dbff:0xffbe73,z<-28?49:82,17,1.8);
+      bulb.position.set(x,z<-28?5.61:8.13,z);evening.add(bulb);
+    }
+  }
   const coverLevels=[6.95,12.30,17.85,23.45,28.85];
   canopy.rotation.y=Math.PI;
   for(const [row,y] of coverLevels.entries()){
@@ -346,6 +433,26 @@ window.buildTwoIFC = function buildTwoIFC() {
       const x=-width/2+i*width/8;
       beam(canopy,pearl,vec(x,y,wallStart-.10),vec(x,y+.35,outer),row===0?.23:.15,.21);
       if(row>0) beam(canopy,silver,vec(x,y+.35,outer),vec(x,y-4.65,wallStart+.23),.073,.073,true);
+      if(!far){
+        for(const dz of [.38,projection*.48,projection-.26]){
+          const z=wallStart+dz,h=y+.35*dz/projection;
+          round(canopy,edge,.116,.19,x,h,z);
+          for(const s of [-1,1]){
+            if((i===0&&s<0)||(i===8&&s>0))continue;
+            beam(canopy,rails,vec(x,h-.09,z),vec(x+s*.38,h+.045,z+.035),.038,.046,true);
+            round(canopy,lip,.064,.08,x+s*.38,h+.046,z+.035);
+          }
+        }
+        beam(canopy,lip,vec(x,y-.26,wallStart+.12),vec(x,y+.127,outer-.12),.082,.12);
+        for(const z of [wallStart+.37,outer-.22])round(canopy,silver,.059,.51,x,y+.06,z);
+        if(i<8){
+          for(let n=1;n<(row?3:5);n++){
+            const t=n/(row?3:5);
+            box(canopy,edge,width/8,.054,.061,x+width/16,y+.35*t,wallStart+t*projection);
+          }
+          if(!row)for(let j=0;j<5;j++)box(canopy,luminous,.14,.038,.268,x+width/16,y-.15+j*.069,wallStart+.82+j*1.28);
+        }
+      }
       if(i===8) continue;
       const tile=mesh(canopy,new T.PlaneGeometry(width/8-.06,projection+.09),glassCanopy);
       tile.rotation.x=-Math.PI/2+Math.atan2(.35,projection);
@@ -384,6 +491,22 @@ window.buildTwoIFC = function buildTwoIFC() {
     box(roofShell,grille,3.20,.98,2.21,x,397.29,z);
     for(let i=0;i<5;i++) box(roofShell,edge,.075,.04,2.09,x-1.16+i*.55,397.80,z);
   }
+  if(!far){
+    const rail=group("crown_catwalks",roofShell);
+    for(const angle of faceRotations){
+      const p=group("roof_perimeter",rail);p.rotation.y=angle;
+      for(const y of [397.91,398.32])box(p,rails,19.58,.059,.075,0,y,9.76);
+      for(let j=-7;j<=7;j++)box(p,silver,.067,1.06,.077,1.38*j,397.86,9.76);
+      for(let k=0;k<3;k++)box(p,edge,18.5,.095,.18,0,393.3+k*.81,9.81);
+      for(let k=-3;k<=3;k++)box(p,grille,.096,3.73,.29,2.93*k,394.4,9.89);
+      box(p,roofGrey,19.31,.26,2.55,0,392.32,12.02);
+      for(let j=-8;j<=8;j++)box(p,roofTrim,.059,.055,2.52,j*1.17,392.48,12.02);
+    }
+    for(let i=-2;i<=2;i++){
+      box(rail,grille,.15,.29,16.38,2+i*.36,397.063,0);
+      for(const z of [-7,-3.46,0,3.46,7])box(rail,silver,.224,.061,.14,2+i*.36,397.236,z);
+    }
+  }
   const deckAntenna=group("maintenance_equipment",roofShell);
   round(deckAntenna,pearl,.10,6.0,-1.66,399.90,1.10);
   beam(deckAntenna,edge,vec(-3.1,400.9,1.1),vec(-.25,400.9,1.1),.06,.07,true);
@@ -414,7 +537,7 @@ window.buildTwoIFC = function buildTwoIFC() {
     const result=[];
     for(let i=0;i<8;i++){
       const a=i/8*Math.PI*2;
-      const point=vec(x+Math.cos(a)*w/2,y-drop,z-d/2+Math.sin(a)*d/2);
+      const point=vec(x+Math.cos(a)*(w*.89+.157)/2,y-drop,z-d/2+Math.sin(a)*d/2);
       result.push(turn(point,angle));
     }
     return result;
@@ -435,6 +558,14 @@ window.buildTwoIFC = function buildTwoIFC() {
           const bracketStart=turn(vec(f*10.3,height,finProfiles[row][1]-1.5),angle);
           const bracketEnd=turn(vec(f*8.4,height-1.64,9.48),angle);
           beam(crown,edge,bracketEnd,bracketStart,.09,.13,true);
+        }
+      }
+      if(!far)for(let j=1;j<rings.length;j++){
+        const ring=rings[j];
+        for(let k=0;k<8;k++){
+          const a=ring[k],b=ring[(k+1)%8];
+          beam(crown,enamel,a,b,.031,.042);
+          if(k===1||k===3)beam(crown,lip,rings[j-1][k],a,.041,.049);
         }
       }
       const tip=rings.at(-1);
@@ -507,6 +638,68 @@ window.buildTwoIFC = function buildTwoIFC() {
     box(forecourt,granite,5.75,.54,3.08,x,.67,z);
     box(forecourt,planting,5.36,.15,2.77,x,.98,z);
   }
+  if(!far){
+    finish.contact(forecourt,0,.953,-30.4,37,11);
+    for(let i=-5;i<=5;i++){
+      const x=i*3.34;
+      round(forecourt,rails,.16,.133,x,.51,-37.07);
+      round(forecourt,luminous,.14,.048,x,1.235,-37.07);
+      finish.contact(forecourt,x,.44,-37.07,.98,.72);
+    }
+    for(const x of [-8.35,8.35]){
+      for(let j=0;j<3;j++)round(forecourt,silver,.038,.93,x,1.016+j*.169,-39.26+j*.73);
+      beam(forecourt,lip,vec(x,1.48,-39.26),vec(x,1.82,-37.8),.046,.046,true);
+    }
+    for(const z of [-40.22,-40.49])box(forecourt,edgePaint,99,.015,.097,0,.138,z);
+  }
+  if(!far){
+    finish.masonry(landscapeWalk,1.22,.61,1);
+    finish.masonry(planting,1.41,.95,2);
+    for(const z of [-38.54,-37.49,-36.67]){
+      for(const x of [-19,19])box(forecourt,grille,8.39,.015,.097,x,.433,z);
+    }
+    for(const x of [-26.5,26.5]){
+      for(let j=0;j<6;j++){
+        const z=-37.55+j*.266;
+        box(forecourt,edgePaint,3.22,.022,.072,x,.44,z);
+      }
+    }
+    for(const x of [-4.37,0,4.37]){
+      box(entry,grille,3.92,.024,2.07,x,1.032,29.49);
+      for(let i=-12;i<=12;i++)box(entry,rails,.046,.022,1.99,x+i*.15,1.051,29.49);
+    }
+    for(let j=0;j<3;j++){
+      const z=29.38+j*.41;
+      box(entry,paleStone,26.31,.12,.425,0,.971,z);
+    }
+    for(let i=-7;i<=7;i++){
+      const x=i*1.765;
+      for(let j=1;j<6;j++){
+        const y=floorBands[j]+1.48;
+        box(entry,grille,1.68,2.59,.15,x,y,17.34);
+        box(entry,rails,.078,3.6,.12,x-.87,y,17.44);
+        if((j+i)%3)box(entry,amber,1.53,.23,.05,x,y+.95,17.44);
+      }
+    }
+  }
+  const canopyLeaves=finish.spray(3691,atlas?17:34);
+  const highlights=[0x678342,0x537742,0x91a650,0x3e6344].map(color=>mat(color,{vertexColors:true,side:T.DoubleSide}));
+  const leafRandom=random(276);
+  if(!far){
+    const bed=group("ifc_planter_borders",forecourt);
+    const flowers=[0xb54829,0xf1b04b,0xca5139,0xebdf9c].map(color=>mat(color));
+    const flowerHead=new T.IcosahedronGeometry(1,0);
+    for(const side of [-1,1]){
+      const x=side*16.46;
+      box(bed,granite,5.65,.335,1.27,x,1.082,-35.21);
+      box(bed,soil,5.46,.04,1.1,x,1.264,-35.21);
+      for(let i=0;i<52;i++){
+        const xx=x-2.59+5.18*(i%26)/25,z=-35.48+Math.floor(i/26)*.52;
+        put(bed,canopyLeaves,highlights[i%4],vec(xx,1.419,z),[.275,.255,.32]);
+        for(let j=0;j<3;j++)put(bed,flowerHead,flowers[(j+i)%4],vec(xx+leafRandom()*.14,1.54+leafRandom()*.1,z+.3*leafRandom()-.15),[.064,.057,.074]);
+      }
+    }
+  }
   const treeRandom=random(25778);
   function tree(p,x,y,z,h){
     round(p,stem,.17,h*.73,x,y+h*.367,z);
@@ -514,17 +707,35 @@ window.buildTwoIFC = function buildTwoIFC() {
       const a=j*Math.PI*.76;
       const span=treeRandom()*h*.375;
       const size=h*(.27+.135*treeRandom());
-      put(p,leaves,foliage[j%foliage.length],vec(x+Math.cos(a)*span,y+h*.64+treeRandom()*h*.41,z+Math.sin(a)*span),
-          [size,size*(.7+treeRandom()*.23),size]);
+      const tip=vec(x+Math.cos(a)*span,y+h*.64+treeRandom()*h*.41,z+Math.sin(a)*span);
+      put(p,leaves,foliage[j%foliage.length],tip,[size*.7,size*(.51+treeRandom()*.18),size*.73]);
+      if(!far){
+        beam(p,stem,vec(x,y+h*.31,z),tip,.056,.053,true);
+        for(let i=0;i<9;i++){
+          const u=i*2.4+j;
+          const end=tip.clone().add(vec(Math.cos(u)*size*.63,(leafRandom()-.4)*size,Math.sin(u)*size*.61));
+          put(p,canopyLeaves,highlights[(i+j)%4],end,[size*.64,size*.59,size*.64]);
+        }
+      }
     }
   }
   for(const [x,z,h] of [[-20.6,-33.0,5.25],[21.0,-32.9,5.4],[-21.6,-26.2,4.51],[25.7,-4.2,4.10]])
     tree(forecourt,x,1.02,z,h);
 
+  if(!far)for(const [x,z] of [[-19.5,-33.1],[21.6,-32.9],[-21.5,-26.2]]){
+    for(let k=0;k<49;k++){
+      const u=x+(k%7-3)*.74,w=z+(Math.floor(k/7)-3)*.369;
+      put(forecourt,canopyLeaves,highlights[k%4],vec(u,1.2+.09*leafRandom(),w),[.53,.41,.48]);
+    }
+    finish.contact(forecourt,x,.96,z,8.7,4.6);
+    for(const side of [-1,1])box(forecourt,paleStone,5.8,.11,.24,x,1.013,z+1.42*side);
+  }
   const mall=group("ifc_podium_connection",terrace);
   const wall=mat(0x9daaa8);
   const buttress=mat(0xb3b2a4);
   const shopGlass=mat(0x477073,{roughness:.41,metalness:.18});
+  finish.glass("mall",shopGlass,.53,216);
+  finish.masonry(buttress,1.5,.84,2);
   const dryGreen=mat(0x657d63,{roughness:.92});
   const slabHeight=22.6;
   box(mall,wall,55.2,21.91,58.0,-55.1,11.02,2.0);
@@ -548,6 +759,12 @@ window.buildTwoIFC = function buildTwoIFC() {
     for(const x of lengths){
       box(mall,edge,.085,1.07,.095,x,23.125,z);
       panel(mall,glassClear,3.78,.91,x-1.94,23.12,z,0);
+    }
+  }
+  if(!far)for(const z of [-27.39,31.26]){
+    for(const x of lengths){
+      box(mall,edge,.086,20.34,.088,x,11.34,z);
+      for(const y of [3.57,9.85,16.24,20.69])box(mall,silver,3.69,.058,.099,x,y,z);
     }
   }
   const glassSkylight=group("podium_roof_skylight",mall);
@@ -576,6 +793,24 @@ window.buildTwoIFC = function buildTwoIFC() {
     box(mall,soil,3.39,.062,3.29,x,23.074,z);
     tree(mall,x,23.12,z,3.30);
   }
+  if(!far){
+    finish.masonry(dryGreen,1.33,1.28,1);
+    for(const z of [-14.65,18.9]){
+      for(let j=0;j<71;j++){
+        const x=-70.4+j*.43;
+        for(const side of [-1,1]){
+          put(mall,canopyLeaves,highlights[(j+1)%4],vec(x,22.94,z+side*4.76),[.56,.42,.61]);
+        }
+      }
+    }
+    for(let i=-3;i<=3;i++){
+      const x=-53.3+i*4.13;
+      box(mall,edge,.091,.06,53,x,22.584,1);
+    }
+    for(const x of [-82.97,-27.16]){
+      for(let j=0;j<15;j++)box(mall,buttress,.22,19.57,.37,x,11.39,-25.2+j*3.92);
+    }
+  }
   // Join the tower to the adjacent terrace above the mall concourse.
   box(mall,wall,10.4,18.2,28.65,-31.75,9.30,10.0);
   box(mall,terrazzo,10.5,.52,28.75,-31.8,18.63,10.0);
@@ -587,11 +822,29 @@ window.buildTwoIFC = function buildTwoIFC() {
     result.computeBoundingBox();
     parent.add(result);
   }
+  finish.finish();
+  root.userData.setPreviewView=view=>{
+    const night=view==="night";
+    evening.visible=night;
+    finish.strength.value=night?.047:1;
+    amber.emissiveIntensity=night?2.35:.24;
+    pearl.emissive.set(night?0x2b4753:0);
+    silver.emissive.set(night?0x19343f:0);
+    luminous.emissiveIntensity=night?2.7:.8;
+    fins.material.emissive.set(night?0x9daeb3:0);
+  };
   root.userData.ifcSpec={architectureHeight:412,finCount:finCount*4,curtainRows:rows};
   root.userData.ifcViews={
+    night:{target:[-.9,16.3,-25],theta:-2.83,phi:1.783,distance:58,fieldOfView:46,lightScale:[.12,.18,.24],exposure:1.06},
+    fins:{target:[4,401,13],theta:.96,phi:1.137,distance:23,fieldOfView:47},
+    facade:{target:[12.9,196.6,25],theta:.71,phi:1.425,distance:26.4,fieldOfView:44},
+    foot:{target:[0,4.85,-28.3],theta:2.53,phi:1.739,distance:21.5,fieldOfView:43,mobile:{distance:29,phi:1.671,theta:2.74}},
+    canopy:{target:[0,12.59,-29.1],theta:-2.18,phi:1.95,distance:26,fieldOfView:52},
+    upward:{target:[0,124,0],theta:2.38,phi:2.56,distance:139,fieldOfView:58,far:750},
+    skyline:{target:[0,219,0],theta:.96,phi:1.35,span:293,frameWidth:104},
     harbour:{target:[-11,203,0],theta:2.53,phi:1.415,span:452,frameWidth:125},
     crown:{target:[0,382.8,0],theta:2.43,phi:.93,span:76,frameWidth:67},
-    entrance:{target:[-.9,12.85,-27.5],theta:2.82,phi:1.67,distance:48,fieldOfView:51}
+    entrance:{target:[-.9,12.85,-27.5],theta:2.82,phi:1.67,distance:48,fieldOfView:51,mobile:{distance:54,phi:1.695}}
   };
   return root;
 };

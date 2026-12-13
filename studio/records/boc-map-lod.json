@@ -1,10 +1,69 @@
 {
-  "type":"asset",
-  "status":"verified",
-  "title":"中銀地圖按投影寬度切換玻璃與近景外觀",
-  "tags":["boc","中银","LOD","地图","反射","縮放","map","性能"],
-  "method":"保留地圖簡模，按投影尺寸延遲生成一份靜態外觀。中景僅借材質，近景同步換模型、包圍盒與拾取清單。以逆投影恢復地圖相機位置，石材網格回到建築局部座標。",
-  "limit":"僅驗證中銀 52 m 塔身和現有地圖矩陣。門廊和植被簡化，反射為示意。多棟共用前須設快取預算及釋放，不能逐棟永久保留兩份模型。",
-  "retest":"重跑 map-lod.cjs 和 verify.cjs，檢查中景反射、近景窗格、入口、旋轉、回差、點選和離開重返。另測低階手機首次縮放。",
-  "cases":[{"id":"boc","outcome":"pass","result":"2026-12-13 桌面 Chrome 及手機模擬通過三檔切換和點選，反覆靠近只生成一次近景。","evidence":["dist/boc-map-lod.js","studio/landmarks/boc.md","studio/evidence/boc-map-lod.png","research/workspace/work/boc-v2/map-lod.cjs"]}]
+  "type": "asset",
+  "status": "shared",
+  "title": "中銀、M+、IFC 及 K11 按地圖投影寬度切換外觀",
+  "tags": [
+    "boc",
+    "中银",
+    "LOD",
+    "地图",
+    "反射",
+    "縮放",
+    "map",
+    "性能",
+    "mplus",
+    "ifc",
+    "k11",
+    "快取"
+  ],
+  "method": "保留地圖簡模，按投影尺寸延遲生成一份靜態外觀。中景僅借材質，近景同步換模型、包圍盒與拾取清單。以逆投影恢復地圖相機位置，石材網格回到建築局部座標。 按模型的代表寬度設獨立回差，共用兩份精細外觀快取，只回收遠景閒置項。",
+  "limit": "中景仍借用精細材質，不能按模型隱藏狀態回收。只驗四棟與現有投影。昂貴外觀首次生成可能造成短暫停頓。",
+  "retest": "重跑 studio/tools/trio 的 atlas 和 links 及中銀 map-lod.cjs、verify.cjs。留意低階真機和新增近鄰地標的同時可見數。",
+  "cases": [
+    {
+      "id": "boc",
+      "outcome": "pass",
+      "result": "2026-12-13 桌面 Chrome 及手機模擬通過三檔切換和點選，反覆靠近只生成一次近景。",
+      "evidence": [
+        "dist/boc-map-lod.js",
+        "studio/landmarks/boc.md",
+        "studio/evidence/boc-map-lod.png",
+        "research/workspace/work/boc-v2/map-lod.cjs"
+      ]
+    },
+    {
+      "id": "mplus",
+      "outcome": "pass",
+      "result": "雙尺寸地圖拾取、近遠切換、2D/3D 及 9 個單體視角通過。",
+      "evidence": [
+        "studio/landmarks/mplus.md",
+        "studio/tools/trio/atlas.cjs",
+        "studio/tools/trio/README.md",
+        "studio/evidence/trio-before-after.png"
+      ]
+    },
+    {
+      "id": "ifc",
+      "outcome": "pass",
+      "result": "雙尺寸地圖拾取、近遠切換、2D/3D 及 10 個單體視角通過。",
+      "evidence": [
+        "studio/landmarks/ifc.md",
+        "studio/tools/trio/atlas.cjs",
+        "studio/tools/trio/README.md",
+        "studio/evidence/trio-before-after.png"
+      ]
+    },
+    {
+      "id": "k11",
+      "outcome": "pass",
+      "result": "雙尺寸地圖拾取、近遠切換、2D/3D 及 16 個單體視角通過。",
+      "evidence": [
+        "studio/landmarks/k11.md",
+        "studio/tools/trio/atlas.cjs",
+        "studio/tools/trio/README.md",
+        "studio/evidence/trio-before-after.png"
+      ]
+    }
+  ],
+  "decision": "2026-12-13 四棟切換後重返、地圖實際點選和中銀回歸均通過。僅供提供 facade 和靜態 mapExterior 的模型使用。退回時移除該棟 levels 登記，保留同步遠景。"
 }

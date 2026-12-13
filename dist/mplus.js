@@ -2,13 +2,14 @@
  * Dimensions follow the museum's published data. H&dM photographs and
  * drawings inform the exterior, the entrance and the roof garden.
  */
-window.buildMPlusMuseum=function buildMPlusMuseum(){
+window.buildMPlusMuseum=function buildMPlusMuseum(detail){
   const T=window.THREE;
   const root=new T.Group();
   const group=(name,p=root)=>{
     const g=new T.Group();
     g.name=name;p.add(g);return g;
   };
+  const finish=window.makeHKFinishes(root,detail),{far,atlas}=finish;
   const podium=group("cantilevered_galleries_and_ceramic_fins");
   const tower=group("slender_tower_and_horizontal_louvres");
   const base=group("public_space_beneath_the_cantilever");
@@ -22,8 +23,7 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
   const unitPlane=new T.PlaneGeometry(1,1);
   const tube=new T.CylinderGeometry(1,1,1,12);
   const stemTube=new T.CylinderGeometry(1,1,1,8);
-  const stripTube=new T.CylinderGeometry(1,1,1,8,1,false,Math.PI*.5,Math.PI*2);
-  const leaf=new T.IcosahedronGeometry(1,1);
+  const leaf=new T.IcosahedronGeometry(1,far?0:1);
   const lampDome=new T.SphereGeometry(.76,16,8,0,Math.PI*2,0,Math.PI*.49);
   const sample=new T.Object3D();
   const identity=new T.Quaternion();
@@ -88,7 +88,7 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
   const hedge=mat(0x667354);
   const walkway=mat(0xc0bbae);
   const roofStone=mat(0xb2b0a1);
-  const blackGlass=mat(0x2b4447,{roughness:.38,metalness:.16});
+  const blackGlass=mat(0x233336,{roughness:.38,metalness:.16});
   const shutter=mat(0x384747,{roughness:.45,metalness:.16});
   const lobbyGlass=new T.MeshStandardMaterial({
     color:0x5b7777,roughness:.38,metalness:.15,opacity:.36,transparent:true,
@@ -98,7 +98,7 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
     const rng=random(11);
     ctx.fillStyle="#b6b3a7";ctx.fillRect(0,0,w,h);
     for(let i=0;i<14000;i++){
-      ctx.fillStyle=rng()>.55?"#ddd6bf32":"#6e685644";
+      ctx.fillStyle=rng()>.55?"#ddd6bf1a":"#6e68561f";
       ctx.fillRect(rng()*w,rng()*h,.75+rng()*2,2+rng()*5);
     }
     for(let x=2;x<w;x+=20){
@@ -109,8 +109,8 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
       ctx.fillStyle="#77736b2b";ctx.fillRect(0,y,w,.9);
     }
   });
-  const concrete=mat(0x9b998e,{map:repeat(columnTexture,1.6,1.2)});
-  const warmerConcrete=mat(0xa59f90,{map:repeat(columnTexture,1.4,1.0)});
+  const concrete=mat(0xd0c9ba,{map:repeat(columnTexture,1.6,1.2)});
+  const warmerConcrete=mat(0xd6cbb7,{map:repeat(columnTexture,1.4,1.0)});
   const paving=art(384,384,(ctx,w,h)=>{
     const rng=random(401);
     ctx.fillStyle="#686b66";ctx.fillRect(0,0,w,h);
@@ -134,21 +134,56 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
   });
   const promenadeFloor=mat(0xa9aca1,{map:repeat(boardPaving,14,18)});
   const podiumCeiling=mat(0x9b9281,{map:repeat(columnTexture,24,20)});
-  const ceramicMap=art(96,640,(ctx,w,h)=>{
-    const stripe=ctx.createLinearGradient(0,0,w,0);
-    stripe.addColorStop(0,"#667a6e");stripe.addColorStop(.23,"#b4c0ac");
-    stripe.addColorStop(.46,"#78897d");stripe.addColorStop(.70,"#435749");stripe.addColorStop(1,"#667a6e");
-    ctx.fillStyle=stripe;ctx.fillRect(0,0,w,h);
-    for(let i=0;i<19;i++){
-      const y=i*h/19;
-      ctx.fillStyle="#141d1bab";ctx.fillRect(0,y,w,2.2);
-      ctx.fillStyle="#cbd7bf5e";ctx.fillRect(0,y+2,w,1.0);
+  finish.glass("gallery",blackGlass,.255,94,1.96);
+  finish.glass("foyer",lobbyGlass,.56,86);
+  finish.masonry(concrete,2.48,1.49);
+  finish.masonry(warmerConcrete,2.48,1.49);
+  finish.masonry(promenadeFloor,.86,.43,1);
+  finish.masonry(podiumCeiling,1.22,2.44,2);
+  // Extruded glazed half-pipes have an open back, a dark inner lip and a
+  // return at the bottom. Shortened pipes retain the same course height.
+  function flutedSection(){
+    const n=far?4:atlas?7:12,pts=[],uv=[],idx=[];
+    for(let i=0;i<=n;i++){
+      const a=Math.PI*i/n;
+      for(const [y,r] of [[0,.99],[1,.99],[0,.80],[1,.80]]){
+        pts.push(Math.cos(a)*r,y-.5,Math.sin(a)*r);uv.push(i/n,y);
+      }
+      if(!i)continue;
+      const k=4*(i-1);
+      idx.push(k,k+1,k+5,k,k+5,k+4);
+      if(!far)idx.push(k+2,k+7,k+3,k+2,k+6,k+7,k,k+4,k+6,k,k+6,k+2,k+1,k+7,k+5,k+1,k+3,k+7);
     }
+    const geo=new T.BufferGeometry();
+    geo.setAttribute("position",new T.Float32BufferAttribute(pts,3));
+    geo.setAttribute("uv",new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();return geo;
+  }
+  const flutes=flutedSection();
+  const enamel=art(256,256,(ctx,w,h)=>{
+    const r=random(995);
+    ctx.fillStyle="#c3c8bc";ctx.fillRect(0,0,w,h);
+    for(let j=0;j<1900;j++){
+      ctx.fillStyle=j%2?"#e0dcb817":"#28382a12";
+      ctx.fillRect(r()*w,r()*h,1+r()*2,1+r()*38);
+    }
+    ctx.fillStyle="#101a16";ctx.fillRect(0,0,w,6);
+    ctx.fillStyle="#f0e4ca";ctx.fillRect(0,6,w,3);ctx.fillRect(0,h-3,w,2);
+    for(const x of [1,w-5])ctx.fillRect(x,0,3,h);
   });
-  const ribs=[0x304137,0x364537,0x384938,0x27372f,0x3c463a,0x344639].map(c=>
-    mat(c,{map:ceramicMap,roughness:.43,metalness:.15}));
-  const louvre=[0x394941,0x34433d,0x3c4941,0x303d37].map(c=>
-    mat(c,{roughness:.40,metalness:.18}));
+  const ceramic=new Map(),tones=[0x43524a,0x576358,0x4f5c51,0x45544a,0x5c6653,0x48594e];
+  function glaze(index,length,across=false){
+    const repeats=Math.max(1,Math.round(length/(across?.79:.61)));
+    const key=[index,repeats,across].join("/");
+    if(!ceramic.has(key)){
+      const tex=repeat(enamel,1,repeats);
+      if(across){tex.rotation=Math.PI/2;tex.repeat.set(1,repeats)}
+      ceramic.set(key,mat(tones[index],{map:tex,roughness:.245,metalness:.12,side:T.DoubleSide}));
+    }
+    return ceramic.get(key);
+  }
+  const lampRail=mat(0x87918b,{metalness:.55,roughness:.34});
+  const blade=new T.CylinderGeometry(.5,.5,1,atlas?6:8,1,false,Math.PI/8).rotateZ(Math.PI/2);
+  const lampsOff=mat(0xb9beb1,{roughness:.43});
   const leafTones=[0x5b7853,0x718e53,0x42683e,0x6e8550,0x7d8054,0x4f704c].map(c=>mat(c));
 
   const width=117;
@@ -193,13 +228,16 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
     const stations=Math.round(along/.54);
     for(let n=0;n<stations;n++){
       const x=(n+.5)*along/stations-along/2;
-      const color=ribs[(n*7+i*11+Math.floor(n/7))%ribs.length];
+      const tone=far?0:(n*7+i*11+Math.floor(n/7))%tones.length;
       const cut=glazingCuts[i].find(([min,max])=>x>min&&x<max);
       const lengths=cut?[[canopyY,cut[2]],[cut[3],mediaBottom]]:[[canopyY,mediaBottom]];
       for(const [bottom,top] of lengths){
-        const mid=(bottom+top)/2;
-        object(front,stripTube,color,v(x,mid,.218),[.205,top-bottom+.034,.219]);
-        if(i%2===0) object(front,stripTube,color,v(x,20.2,.373),[.197,7.82,.20]);
+          const split=21.56;
+        for(const [lo,hi,offset] of [[bottom,Math.min(top,split),.094],[Math.max(bottom,split),top,.31]]){
+          if(hi<=lo)continue;
+          object(front,flutes,glaze(tone,hi-lo),v(x,(lo+hi)*.5,offset),[.208,hi-lo-.017,.218]);
+          if(!far)box(front,edge,.074,hi-lo,.165,x,(lo+hi)*.5,offset-.075);
+        }
       }
     }
     for(const [x0,x1,y0,y1] of glazingCuts[i]){
@@ -235,13 +273,27 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
     }
     for(let row=0;row<count;row++){
       const y=mediaBottom+(row+.43)*increment;
-      const color=louvre[(row+i)%louvre.length];
+
       const pieces=isBroad?10:1;
       const w=along/pieces;
       for(let j=0;j<pieces;j++){
         const x=-along/2+(j+.5)*w;
-        box(elevation,color,w-.075,.197,.35,x,y,.22);
+        const tone=far?0:(row+3*i+j*7)%tones.length;
+        if(far)box(elevation,glaze(tone,w,true),w-.066,.195,.36,x,y,.22);
+        else{
+          object(elevation,blade,glaze(tone,w),v(x,y,.218),[w-.044,.218,.395]);
+          if(i===0){
+            box(elevation,lampRail,w-.05,.048,.091,x,y+.094,.355);
+            box(elevation,lampsOff,w-.07,.019,.032,x,y+.101,.404);
+          }
+        }
       }
+    }
+    if(!far)for(let j=0;j<=n;j++){
+      const x=(j/n-.5)*along;
+      box(elevation,edge,.071,65.6,.48,x,61.05,.15);
+      box(elevation,lampRail,.033,65.5,.048,x,61.05,.392);
+      if(!atlas)for(let y=29.38;y<93.8;y+=3.78)box(elevation,steel,.159,.15,.23,x,y,.305);
     }
     for(let i=0;i<16;i++) box(elevation,blackGlass,along-.66,.81,.078,0,31.52+i*3.80,-.07);
     box(elevation,edge,along,.28,.43,0,top-.14,.251);
@@ -259,6 +311,8 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
   const brushed=mat(0x898e86,{roughness:.47,metalness:.38});
   const offWhite=mat(0xb9bab0);
   const terrazzo=mat(0x88857a);
+  finish.masonry(groundTimber,2.45,.145,1);
+  finish.masonry(terrazzo,.76,.76,2);
   const groundHalls=group("ground_floor_approaches",base);
   const westEntry=side(groundHalls,"art_park_entrance_and_main_hall",-Math.PI/2,38.7);
   const northEntry=side(groundHalls,"artist_square_entrance",Math.PI,42.65);
@@ -295,7 +349,12 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
           plane(p,lobbyGlass,b-a-.094,top-sill,(a+b)/2,(top+sill)/2,z+.14);
           box(p,recess,b-a-.045,.085,.09,(a+b)/2,top,z+.155);
           box(p,recess,.052,top-sill,.09,b-.032,(sill+top)/2,z+.16);
-          cylinder(p,brushed,.035,.54,b-.24,sill+1.19,z+.24);
+          cylinder(p,brushed,.035,.78,b-.24,sill+1.19,z+.24);
+          if(!far){
+            for(const y of [.93,1.45])box(p,brushed,.05,.055,.11,b-.24,sill+y,z+.19);
+            for(let n=0;n<8;n++)box(p,offWhite,.05,.05,.014,a+(n+.5)*(b-a)/8,sill+1.37,z+.156);
+            box(p,brushed,b-a-.07,.113,.081,(a+b)/2,sill+.053,z+.148);
+          }
           plane(p,lobbyGlass,b-a-.05,lintel-top,(a+b)/2,(lintel+top)/2,z);
         }else{
           plane(p,lobbyGlass,b-a-.055,lintel-sill,(a+b)/2,(sill+lintel)/2,z);
@@ -323,6 +382,15 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
       }
       object(p,lampDome,warmerSteel,v(x,bottom,z),[scale,scale*.76,scale]);
       cylinder(p,lampWhite,scale*.707,.061,x,bottom-.026,z);
+      if(!far){
+        cylinder(p,warmerSteel,scale*.76,.049,x,bottom+.018,z);
+        cylinder(p,brushed,.093,.23,x,bottom+.409*scale,z);
+        cylinder(p,lampWhite,.142,.093,x,bottom-.068,z);
+        for(let k=0;k<3;k++){
+          const a=k/3*Math.PI*2;
+          cylinder(p,warmerSteel,.069,.101,x+scale*.94*Math.sin(a),y-.045,z+scale*.94*Math.cos(a));
+        }
+      }
     }
   }
   // Open the west forecourt and the two lower-level harbour approaches in the base.
@@ -360,6 +428,34 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
   }
   suspendedLights(westEntry,[[5.1,8.4,10.1,.84],[9.8,9.7,10.3,.76],[13.8,8.7,9.95,.75],
     [18.75,9.4,10.22,.64],[9.06,4.24,10.27,.58],[13.75,4.4,10.02,.66]],ceilingY);
+
+  if(!far){
+    const hall=group("art_park_recess_and_wayfinding",westEntry);
+    for(const [x,z] of [[1.95,13.18],[16.65,11.46],[19.4,17.0],[-16,19.08]]){
+      finish.contact(hall,x,6.798,z,6,4);
+    }
+    finish.contact(hall,9.28,6.804,1.8,28,18,.66);
+    for(let i=0;i<35;i++)box(hall,recess,.088,6.84,.118,2.92+i*.23,10.51,-11.36);
+    for(const x of [4.3,9,13.7]){
+      box(hall,brushed,.058,2.74,.058,x,11.8,-.01);
+      box(hall,lampWhite,.083,.024,1.28,x,13.43,-1.62);
+    }
+    box(hall,recess,3.4,.76,.084,14.56,9.17,-6.02);
+    label(hall,14.56,9.17,-5.966,3.29,.71,"M+","詢問處  Information");
+    for(const x of [2.57,15.94]){
+      box(hall,brushed,.59,1.16,.39,x,7.36,2.13);
+      box(hall,recess,.495,.09,.024,x,7.75,2.34);
+      box(hall,offWhite,.66,.04,.46,x,7.96,2.13);
+    }
+    for(const x of [3.2,7.8,12.4,16.5])for(const z of [14.2,18.1]){
+      cylinder(hall,brushed,.098,.035,x,15.95,z);
+      cylinder(hall,lampWhite,.062,.015,x,15.922,z);
+    }
+    for(const x of [3.45,7.72,12.05,16.08]){
+      const z=13.9+Math.cos(x)*.96;
+      suspendedLights(hall,[[x,z,10.4+Math.sin(x)*.24,.79]],15.95);
+    }
+  }
 
   // The north and east doors flank the main hall and have their own setbacks.
   crossWall(northEntry,-54.9,-14.8,8.25);
@@ -487,15 +583,23 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
     box(park,concrete,1.15,5.66,27.3,x,3.12,50.3);
   }
   const parkSeed=random(738);
+  const drift=random(8378),sprigs=finish.spray(98,atlas?13:32);
+  const fronds=[0x798447,0x496431,0x869453,0x95a24e,0x734136].map(c=>mat(c,{vertexColors:true,side:T.DoubleSide}));
   function tree(p,x,z,y,height){
     const bark=matTreeBark;
     cylinder(p,bark,.100,height*.68,x,y+height*.34,z);
     for(let i=0;i<6;i++){
       const a=i*2.40,range=parkSeed()*height*.42;
       const r=height*(.25+parkSeed()*.14);
-      object(p,leaf,leafTones[i%leafTones.length],
-        v(x+range*Math.cos(a),y+height*(.58+parkSeed()*.35),z+range*Math.sin(a)),
-        [r,r*.8,r]);
+      const tip=v(x+range*Math.cos(a),y+height*(.58+parkSeed()*.35),z+range*Math.sin(a));
+      object(p,leaf,leafTones[i%leafTones.length],tip,[r*.82,r*.72,r*.86]);
+      if(!far){
+        beam(p,bark,v(x,y+height*.28,z),tip,.042,.042,true);
+        for(let j=0;j<7;j++){
+          const t=j*2.4;
+          object(p,sprigs,fronds[(i+j)%4],tip.clone().add(v(.65*r*Math.sin(t),r*(drift()-.44),.65*r*Math.cos(t))),[r*.61,r*.54,r*.57]);
+        }
+      }
     }
   }
   const matTreeBark=mat(0x675e46);
@@ -508,6 +612,34 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
     tree(park,x,z,.83+base,h);
   }
 
+  if(!far){
+    const blades=finish.spray(180,14);
+    for(let j=0;j<111;j++){
+      const z=-62+j*.77;
+      for(const side of [0,1]){
+        const u=side?.92:.06;
+        object(park,blades,fronds[(j+side)%4],v(-81+u*7.81,.56+u*6.33,z),[.61,.56,.59]);
+      }
+    }
+    for(const [x,z] of [[-65,-18],[-65,-32],[-64,-49],[-56,69],[-53,75],[-35,75],[-21,75],[5,74.6],[18,74.6],[42,74.6],[56,72.5]]){
+      const y=x<-60?7.16:.82;
+      finish.contact(park,x,y+.014,z,4.47,3.33);
+      for(let j=0;j<14;j++)object(park,blades,fronds[j%3],v(x+1.36*Math.cos(j*2.4),y+.13,z+1.29*Math.sin(j*2.4)),[.49,.38,.47]);
+    }
+    for(const x of [-48,-32,24,47]){
+      box(park,concrete,4.15,.383,.57,x,.848,70.54);
+      for(let j=0;j<5;j++)box(park,timberTrim,4.19,.063,.10,x,1.076,70.31+j*.115);
+    }
+    finish.contact(park,0,.68,64,103,13,.58);
+    for(let j=0;j<3;j++){
+      const z=33+j*10.25;
+      for(const x of [-54,52])box(park,roofStone,.047,.027,10.24,x,6.787,z);
+    }
+    for(const x of [-46,-26,24,45])for(let i=0;i<5;i++){
+      cylinder(park,brushed,.085,.82,x+1.3*i,1.09,79.25);
+      cylinder(park,offWhite,.089,.034,x+1.3*i,1.456,79.25);
+    }
+  }
   const roofY=28.214;
   const deckGroup=group("roof_promenade_and_visitable_paths",landscape);
   const garden=group("mapped_roof_garden_planting_beds",landscape);
@@ -517,6 +649,9 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
   const metalRoof=mat(0x3c4d4a,{roughness:.49,metalness:.24});
   const roofGlazing=mat(0x607476,{roughness:.33,metalness:.19});
   const raisedTimber=mat(0xaca38b);
+  finish.glass("skylights",roofGlazing,.56,94);
+  finish.masonry(deckMat,2.17,.16,1);
+  finish.masonry(raisedTimber,.138,2.71,2);
   const darkRib=mat(0x273832,{roughness:.61});
   const skirt=mat(0x303c33);
   const plantPalette=[[0x586e4c,0x607b46,0x537344],[0x82964c,0x889b57,0x789050],
@@ -593,7 +728,12 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
       const shrub=plantPalette[family][Math.floor(parkSeed()*3)];
       const height=.41+parkSeed()*.35;
       object(garden,family===2?tuft:leaf,shrub,v(dx,roofY+.39,dz),[radius,height,radius*.91]);
-      if(parkSeed()>.37) object(garden,tuft,shrub,v(dx+.20,roofY+.32,dz-.19),[radius*.76,height+.17,radius*.75]);
+      const accent=parkSeed()>.37;
+      if(!far){
+        if(accent)object(garden,tuft,shrub,v(dx+.20,roofY+.32,dz-.19),[radius*.76,height+.17,radius*.75]);
+        const tone=family===2?4:family===1?3:Math.floor(drift()*3);
+        object(garden,sprigs,fronds[tone],v(dx,roofY+.49+height*.37,dz),[radius*1.03,height*1.2,radius],new T.Quaternion().setFromAxisAngle(up,drift()*6.28));
+      }
     }
   }
   const plantingOutlines=[
@@ -721,6 +861,34 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
     }
   }
 
+  if(!far){
+    const railCap=mat(0x84867a,{roughness:.29,metalness:.47});
+    for(const [i,angle] of faceAngles.entries()){
+      const length=i%2===0?116.17:132.05;
+      const f=side(terraceRails,"mesh_guard",angle,i%2===0?66.13:58.02);
+      for(let j=0;j<6;j++)box(f,edge,length,.014,.014,0,roofY+.28+j*.151,0);
+      box(f,railCap,length,.043,.144,0,roofY+1.269,0);
+    }
+    const joinery=group("pergola_joinery",pergola);
+    for(const x of [-5.33,0,5.33])for(const z of [-7.05,0,7.05]){
+      if(!x&&!z)continue;
+      const px=pergolaX+x,pz=pergolaZ+z;
+      box(joinery,metalRoof,.325,.218,.332,px,roofY+.137,pz);
+      box(joinery,metalRoof,.412,.045,.42,px,roofY+.051,pz);
+      for(const dz of [-.155,.155]){
+        box(joinery,steel,.19,.49,.023,px,roofY+3.09,pz+dz);
+        for(const h of [2.95,3.18])box(joinery,metalRoof,.042,.042,.052,px,roofY+h,pz+dz);
+      }
+      finish.contact(joinery,px,roofY+.03,pz,1.3,1.1);
+    }
+    for(let i=0;i<12;i++)for(const x of [skyWest,skyEast]){
+      const z=skyNorth+i*pitch;
+      box(skylights,edge,.15,.068,pitch,x,roofY+.58,z+pitch*.5);
+      box(skylights,steel,.125,2.21,.12,x,roofY+1.62,z);
+      beam(skylights,steel,v(x,roofY+.57,z+pitch),v(x,roofY+2.72,z),.109,.115);
+    }
+  }
+  if(!far&&!atlas){
   // Original preview artwork sampled onto LED modules. It appears only when
   // the media-facade view is selected in the single-building inspector.
   const ledCols=145,ledRows=122;
@@ -756,6 +924,7 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
   led.setAttribute("color",new T.Float32BufferAttribute(pixelColors,3));
   led.setIndex(pixelIndices);
   mesh(facadeDisplay,led,new T.MeshBasicMaterial({vertexColors:true,toneMapped:false}));
+  }
   facadeDisplay.visible=false;
 
   for(const {p,geometry,material,instances} of batches.values()){
@@ -763,12 +932,18 @@ window.buildMPlusMuseum=function buildMPlusMuseum(){
     instances.forEach((matrix,i)=>result.setMatrixAt(i,matrix));
     result.computeBoundingBox();p.add(result);
   }
+  finish.finish();
   root.userData.detailViews={
+    tiles:{target:[-15.4,21.54,66.64],theta:-.96,phi:1.75,distance:10.6,fieldOfView:46},
+    blades:{target:[-10,36.3,4.88],theta:.95,phi:1.39,distance:9.65,fieldOfView:47},
+    portico:{target:[-46.5,10.28,6.6],theta:-1.88,phi:1.69,distance:21.5,fieldOfView:52,mobile:{distance:27}},
+    pergola:{target:[26.4,29.2,46.1],theta:-.83,phi:1.27,distance:21.6,fieldOfView:46,mobile:{distance:30}},
+    north:{target:[23,28.7,-38.8],theta:2.38,phi:.72,span:49,frameWidth:66},
     harbour:{target:[0,44,2],theta:-.60,phi:1.315,span:147,frameWidth:192},
     podium:{target:[-42.7,10.23,13.25],theta:-1.91,phi:1.613,distance:32.6,fieldOfView:57,exposure:1.19},
     roof:{target:[1.6,27,32.4],theta:.39,phi:.66,span:91,frameWidth:139},
-    media:{target:[0,61.35,4.8],theta:.035,phi:1.559,span:78,frameWidth:120,exposure:.65}
+    media:{target:[0,61.35,4.8],theta:.035,phi:1.559,span:78,frameWidth:120,exposure:.65,lightScale:[.53,.45,.45]}
   };
-  root.userData.setPreviewView=view=>{facadeDisplay.visible=view==="media";};
+  root.userData.setPreviewView=view=>{facadeDisplay.visible=view==="media";finish.strength.value=view==="media"?.02:1;};
   return root;
 };

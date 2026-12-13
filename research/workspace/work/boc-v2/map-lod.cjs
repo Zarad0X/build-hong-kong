@@ -22,7 +22,7 @@ async function run(browser,mobile){
         const build=window.buildHongKongLandmark;
         window.buildHongKongLandmark=(id,mode)=>{
           const start=performance.now(),m=build(id,mode);
-          if(mode==='mapExterior'){
+          if(id==='boc'&&mode==='mapExterior'){
             audit.model=m;audit.builds++;audit.buildMs=performance.now()-start;
           }
           return m;

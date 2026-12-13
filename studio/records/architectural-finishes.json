@@ -1,0 +1,59 @@
+{
+  "type": "asset",
+  "status": "shared",
+  "title": "米制飾面、玻璃反射和葉片組",
+  "tags": [
+    "mplus",
+    "ifc",
+    "k11",
+    "玻璃",
+    "反射",
+    "石材",
+    "混凝土",
+    "植被",
+    "materials",
+    "玻璃幕墙"
+  ],
+  "method": "每棟各精度單獨建立 makeHKFinishes(root,detail)，以 glass 註冊穩定鍵名。按實物調反射強度和分格，以 masonry 排板，spray 使用固定種子。模型自有紋理，卸載跟隨材質釋放。",
+  "limit": "適用固定建築。天際線為程序生成。只核現有 Three.js 着色器片段，升版須檢查。透明玻璃與燈光另核曝光。",
+  "retest": "對照三棟近景、直幅及地圖旋轉，查材質回復、日夜切換、快取釋放和 WebGL 錯誤。",
+  "decision": "2026-12-13 在三棟外觀及單體對照後採用。M+ 降低反射避免壓過陶瓦。保留各棟獨有構件，回退可停用該材質的着色器注入並保留玻璃鍵名。",
+  "cases": [
+    {
+      "id": "mplus",
+      "outcome": "pass",
+      "result": "雙尺寸地圖拾取、近遠切換、2D/3D 及 9 個單體視角通過。",
+      "evidence": [
+        "dist/architectural-finishes.js",
+        "studio/landmarks/mplus.md",
+        "studio/tools/trio/atlas.cjs",
+        "studio/tools/trio/README.md",
+        "studio/evidence/trio-before-after.png"
+      ]
+    },
+    {
+      "id": "ifc",
+      "outcome": "pass",
+      "result": "雙尺寸地圖拾取、近遠切換、2D/3D 及 10 個單體視角通過。",
+      "evidence": [
+        "dist/architectural-finishes.js",
+        "studio/landmarks/ifc.md",
+        "studio/tools/trio/atlas.cjs",
+        "studio/tools/trio/README.md",
+        "studio/evidence/trio-before-after.png"
+      ]
+    },
+    {
+      "id": "k11",
+      "outcome": "pass",
+      "result": "雙尺寸地圖拾取、近遠切換、2D/3D 及 16 個單體視角通過。",
+      "evidence": [
+        "dist/architectural-finishes.js",
+        "studio/landmarks/k11.md",
+        "studio/tools/trio/atlas.cjs",
+        "studio/tools/trio/README.md",
+        "studio/evidence/trio-before-after.png"
+      ]
+    }
+  ]
+}

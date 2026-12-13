@@ -1,11 +1,15 @@
 // One lazy, static exterior per map. The middle level borrows its glazing,
 // keeping the coarse mesh and pick list until thin metalwork is resolvable.
-window.createBocMapLod=function({scene,base,target,isScenery,repaint}){
+window.createBocMapLod=options=>window.createLandmarkLod(options,[52,30,78]);
+window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache},[span,mid,close]){
   const T=window.THREE;
   const coarse={meshes:target.meshes,bounds:target.bounds,center:target.center};
   const original=base.userData.facade;
-  const surfaces=coarse.meshes.filter(mesh=>mesh.material===original.glass||mesh.material===original.roof)
-    .map(mesh=>({mesh,key:mesh.material===original.glass?"glass":"roof"}));
+  const keys=new Map(Object.entries(original.surfaces??original).map(([name,m])=>[m,name]));
+  const surfaces=[];
+  base.traverseVisible(mesh=>{
+    if(mesh.isMesh&&keys.has(mesh.material))surfaces.push({mesh,key:keys.get(mesh.material)});
+  });
   const frustum=new T.Frustum(),clip=new T.Vector4();
   const idle=window.requestIdleCallback?.bind(window)??(fn=>setTimeout(fn,16));
   const cancel=window.cancelIdleCallback?.bind(window)??clearTimeout;
@@ -13,8 +17,9 @@ window.createBocMapLod=function({scene,base,target,isScenery,repaint}){
 
   function prepare(){
     pending=null;
+    if(!cache.reserve(api))return;
     try{
-      const model=window.buildHongKongLandmark("boc","mapExterior");
+      const model=window.buildHongKongLandmark(target.place.id,"mapExterior");
       model.position.copy(base.position);
       model.quaternion.copy(base.quaternion);
       model.scale.copy(base.scale);
@@ -28,8 +33,8 @@ window.createBocMapLod=function({scene,base,target,isScenery,repaint}){
       scene.add(model);
       repaint();
     }catch(error){
-      failed=true;
-      console.warn("中銀大廈保留遠景模型",error);
+      cache.discard(api);failed=true;
+      console.warn(target.place.name+"保留遠景模型",error);
     }
   }
 
@@ -38,36 +43,62 @@ window.createBocMapLod=function({scene,base,target,isScenery,repaint}){
     level=next;
     base.visible=level!==2;
     enhanced.model.visible=level===2;
-    for(const {mesh,key} of surfaces)mesh.material=(level===1?enhanced.facade:original)[key];
+    const source=level===1?enhanced.facade:original;
+    for(const {mesh,key} of surfaces)mesh.material=(source.surfaces??source)[key];
+    if(level)cache.touch(api);
     Object.assign(target,level===2?enhanced.pick:coarse);
   }
 
   function update(projection,inverse,width,is3D){
     let pixels=0;
     if(is3D&&frustum.setFromProjectionMatrix(projection).intersectsBox(coarse.bounds)){
-      // Horizontal span in CSS pixels of the 52 m shaft at its foot.
+      // Horizontal span in CSS pixels at the building datum.
       const e=projection.elements;
       clip.set(base.position.x,base.position.y,base.position.z,1).applyMatrix4(projection);
-      pixels=26*base.scale.x*width*Math.hypot(e[0],e[8])/Math.max(.001,clip.w);
+      pixels=span*.5*base.scale.x*width*Math.hypot(e[0],e[8])/Math.max(.001,clip.w);
     }
     if(!enhanced){
-      if(pixels>=21&&!failed&&pending===null)pending=idle(prepare,{timeout:220});
-      if(pixels<18)stop();
+      if(pixels>=mid*.70&&!failed&&pending===null&&cache.available())pending=idle(prepare,{timeout:220});
+      if(pixels<mid*.60)stop();
       return;
     }
     // Distinct entry/exit thresholds avoid oscillation during wheel or pinch zoom.
-    change(pixels>=(level===2?64:78)?2:pixels>=(level?24:30)?1:0);
+    change(pixels>=(level===2?close*.82:close)?2:pixels>=(level?mid*.8:mid)?1:0);
     if(!level)return;
     const view=enhanced.facade.view;
     // MapLibre supplies a combined matrix. The camera centre is the inverse
     // image of (0,0,1,0), not the origin of Three's identity view matrix.
     clip.set(0,0,1,0).applyMatrix4(inverse);
     view.eye.set(clip.x,clip.y,clip.z).divideScalar(clip.w);
-    view.strength.value=T.MathUtils.smoothstep(pixels,22,45);
+    view.strength.value=T.MathUtils.smoothstep(pixels,mid*.73,mid*1.5);
   }
   function stop(){
     if(pending!==null)cancel(pending);
     pending=null;
   }
-  return {update,stop};
+  const api={update,stop,inactive:()=>level===0,evict(){
+    stop();
+    if(!enhanced)return;
+    change(0);scene.remove(enhanced.model);
+    cache.release(enhanced.model);enhanced=null;
+  }};
+  return api;
+};
+
+// Only inactive models may be displaced. A hidden model can still own a
+// material borrowed by the middle tier, so visibility alone is insufficient.
+window.createExteriorCache=function(release,limit=2){
+  const models=new Set();
+  const available=()=>models.size<limit||[...models].some(model=>model.inactive());
+  function touch(model){models.delete(model);models.add(model)}
+  function reserve(model){
+    if(models.size>=limit){
+      const old=[...models].find(m=>m.inactive());
+      if(!old)return false;
+      old.evict();models.delete(old);
+    }
+    touch(model);return true;
+  }
+  return {available,reserve,release,touch,discard:model=>models.delete(model),
+    clear(){for(const model of models)model.evict();models.clear()}};
 };

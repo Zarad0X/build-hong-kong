@@ -33,7 +33,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"mplus", name:"M+ 博物館", english:"M+ Museum", district:"西九文化區", year:2021,
-    coordinates:[114.1591515,22.3008309], heading:-4, height:94, breadth:153, color:"#a9c5a9", thumbnailVersion:3,
+    coordinates:[114.1591515,22.3008309], heading:-4, height:94, breadth:153, color:"#a9c5a9", thumbnailVersion:4,
     shape:"深綠陶瓦包覆倒 T 形展館，懸挑下是公共入口，面海百葉內嵌 LED 媒體幕牆。",
     credit:"Herzog & de Meuron · TFP Farrells · Arup",
     sources:[["樓層與天台平面","https://webmedia.mplus.org.hk/documents/202611-mplus-map-en.pdf#page=7"],["出入口與天台通道","https://webmedia.westkowloon.hk/documents/mplus-access-guide-202610-en-tagged-20261023.pdf#page=12"],["海景廊架","https://webmedia.mplus.org.hk/documents/individual-venue-fact-sheet-combined-en_SNN8qmi.pdf#page=10"],["博物館設計與陶瓦","https://www.mplus.org.hk/en/the-building/design/"],["建築師圖與照片","https://www.herzogdemeuron.com/projects/415-m-plus/"],["建築尺寸","https://www.mplus.org.hk/en/the-building/facts-stats/"],["媒體幕牆系統","https://iart.ch/en/work/mplus"],["地圖輪廓","https://www.openstreetmap.org/way/549702815"]],
@@ -60,7 +60,7 @@ window.HK_LANDMARKS = [
   {
     id:"ifc", name:"國際金融中心二期", short:"IFC 二期", english:"Two International Finance Centre", district:"中環", year:2003,
     coordinates:[114.159275,22.28530], pinCoordinates:[114.159411,22.285605],
-    heading:29.9, height:412, breadth:113, color:"#bad5dd",
+    heading:29.9, height:412, breadth:113, color:"#bad5dd", thumbnailVersion:2,
     shape:"412 米塔身逐段收分，內凹轉角襯托微弧玻璃幕牆，白色鋁鰭在頂部圍成鏤空塔冠。",
     credit:"César Pelli & Associates · Rocco Design Architects · Arup",
     sources:[["建築師圖與實景","https://pcparch.com/work/ifc-hong-kong"],["幕牆與塔冠詳圖","https://architecture-history.org/books/Curtain%20Walls%20-%20Recent%20Developments%20by%20Cesar%20Pelli%20and%20Associates.pdf#page=54"],["結構平面及剖面","https://www.irbnet.de/daten/iconda/CIB10120.pdf#page=2"],["高度資料","https://www.skyscrapercenter.com/building/two-international-finance-centre/205"],["地圖輪廓","https://www.openstreetmap.org/way/25589595"]],
@@ -92,7 +92,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"k11", name:"K11 MUSEA", english:"K11 MUSEA · Victoria Dockside", district:"尖沙咀", year:2019,
-    coordinates:[114.1747875,22.2944025], heading:-3, height:42, breadth:178, color:"#b4a58a", thumbnailVersion:5,
+    coordinates:[114.1747875,22.2944025], heading:-3, height:42, breadth:178, color:"#b4a58a", thumbnailVersion:6,
     shape:"石材與玻璃沿海濱逐級退台，綠牆和花園包住兩翼，中間的通道把梳士巴利道連向海濱。",
     credit:"KPF · Ronald Lu & Partners · James Corner Field Operations",
     sources:[["建築師圖與照片","https://www.kpf.com/project/victoria-dockside"],

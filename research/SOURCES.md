@@ -103,6 +103,8 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 
 ## K11 MUSEA · `k11`
 
+- [KPF 外牆綠化說明](<https://www.kpf.com/project/k11-musea>)
+- [KPF / RLP 建築及立面相片](<https://www.archdaily.com/927244/k11-musea-hong-kong-kpf-plus-rlp>)
 - [建築師圖與照片](<https://www.kpf.com/project/victoria-dockside>)
 - [入口、綠牆和露天空間](<https://www.k11musea.com/zh-cn/art-and-culture/architecture/>)
 - [石灰岩飾面](<https://stonebyportugal.com/en/projetos/k11-musea-2/>)

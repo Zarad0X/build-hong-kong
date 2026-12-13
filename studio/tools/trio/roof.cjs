@@ -201,7 +201,13 @@ const { chromium } = require("playwright"),
             };
           });
 
-          return { course, rays, legacy: window.raycastRoof() };
+          // Test the planted envelope itself, independent of seasonal leaf tips.
+          const screens = ["west_lower_planting", "west_upper_planting"].map(name => model.getObjectByName(name));
+          const west = [[16, 11], [39, 20], [16, 2], [39, 10], [29, 15], [16, 19]].map(([z, y]) => {
+            const ray = new T.Raycaster(new T.Vector3(-105, y, z), new T.Vector3(1, 0, 0));
+            return ray.intersectObjects(screens, false)[0]?.object.name ?? null;
+          });
+          return { course, rays, west, legacy: window.raycastRoof() };
         },
         { detail, probes },
       );
@@ -218,6 +224,7 @@ const { chromium } = require("playwright"),
         misses,
       );
       assert.deepEqual(data.course.flat(), []);
+      assert.deepEqual(data.west, ["west_lower_planting", "west_upper_planting", null, null, null, null]);
       if (misses.length) process.exitCode = 1;
     }
   } finally {

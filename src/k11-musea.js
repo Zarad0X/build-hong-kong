@@ -781,13 +781,15 @@ window.buildK11Musea=function buildK11Musea(detail){
         id++;
         const at=(j+.5)*step;
         const x=e.x+e.ux*at,z=e.z+e.uz*at;
+        const westSide=which==="west"&&e.nx<-.98;
+        if(westSide&&z>5.6&&z<23.6)continue;
         const harbourEntry=which==="west"&&harbour&&x>-3&&x<9;
         const salisburyEntry=which==="west"&&road&&x<-58&&x> -75;
         const portalEntry=which==="east"&&harbour&&x>73;
         const depth=which==="west"&&x<-84?.36:.19;
         const caption=harbourEntry?"MUSEA":portalEntry?"K11 MUSEA":"";
         const mode=harbourEntry||salisburyEntry||portalEntry?"foyer":
-          which==="west"&&((road&&id%3===0)||x< -84.4&&j%3!==0)?"green":
+          which==="west"&&road&&id%3===0?"green":
           e.nx>.7&&which==="east"&&z< -28?"service":"retail";
         shopFace(p,x-e.nx*depth,z-e.nz*depth,angle,Math.max(1,step-.67),8.63,mode,caption,id*145);
         const colx=e.x+e.ux*j*step,colz=e.z+e.uz*j*step;
@@ -805,9 +807,210 @@ window.buildK11Musea=function buildK11Musea(detail){
   logo(entries,-68.7,11.6,-15.82,14.2,6.12,roadAngle,"salisbury");
   logo(entries,3.4,10.75,58.6,13.1,5.9,0,"harbour");
   logo(entries,74.3,13.15,34.52,12.5,5.45,.45,"harbour");
-  wall(entries,-86.4,17.6,-Math.PI/2,19.5,2.96,17.06,1171);
-  wall(entries,-86.0,38.8,-Math.PI/2,17.6,3.05,15.35,1715);
-  wall(entries,-81.1,47.7,Math.PI*.19,9.33,.46,7.95,40212);
+  // West elevation, opposite the Regent. Along-wall distances increase
+  // towards the harbour. Both green faces return to the recessed podium.
+  const west=group("k11_west_gardens",entries);
+  function plantedScreen(start,w,base,top,depth,back,seed,high){
+    const rng=random(seed),tau=Math.PI*2;
+    // Broken sweeps of variegated foliage. Distances are metres so the two
+    // panels share a planting scale, not a repeated, stretched square tile.
+    const pattern=(x,y)=>{
+      const a=x+(high?4.13:0),b=y-(high?.59:.48)*a+.46*Math.sin(a*.63)+.22*Math.sin(a*1.13+y*.73);
+      const t=b*1.54+.59*Math.sin(a*.43+y*.24)+.23*Math.cos(a*1.32-y*.92);
+      const wave=Math.sin(t)+.43*Math.cos(.83*a-.43*b)+.19*Math.sin(2.9*b);
+      const fringe=.32*Math.sin(x*3.52-y*4.6)*Math.cos(x*1.92+y*3.15)+.12*Math.sin(x*6.3+7.6*y);
+      const vein=wave+fringe;
+      if(vein>1.18)return 4;
+      if(vein>.87)return 3;
+      if(vein>.43)return 0;
+      return Math.cos(2.28*b+.31*Math.cos(a))+.56*Math.sin(a*.74+.47*y)+fringe>.28?2:1;
+    };
+    const tones=[0x345923,0x547e2a,0x799833,0xa9b946,0xd6d26e];
+    const paint=tones.map(n=>[n>>16,(n>>8)&255,n&255]);
+    const h=top-base,n=far?9:atlas?16:43,W=Math.round(w*n),H=Math.round(h*n);
+    const map=texture(W,H,(ctx,W,H)=>{
+      const grain=random(seed+97),im=ctx.createImageData(W,H);
+      for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+        const x=i/n,y=(H-j)/n,u=x+.084*grain(),v=y+.1*grain();
+        const c=paint[pattern(u,v)],k=4*(j*W+i);
+        const l=.65+.51*grain()+.1*Math.sin(14*x+8*y)*Math.cos(y*23)+.078*Math.cos(6*x-9*y);
+        for(let q=0;q<3;q++)im.data[k+q]=c[q]*l;
+        im.data[k+3]=255;
+      }
+      ctx.putImageData(im,0,0);
+      if(!far&&!atlas)for(let i=0;i<w*h*85;i++){
+        const x=grain()*w,y=grain()*h,heading=.91+grain()*2.24;
+        const c=paint[pattern(x,y)],l=.89+grain()*.39;
+        ctx.fillStyle="rgb("+c.map(v=>Math.round(v*l)).join(",")+")";
+        ctx.beginPath();ctx.ellipse(x*n,H-y*n,n*.028,n*(.044+grain()*.056),heading,0,tau);ctx.fill();
+      }
+    });
+    map.wrapS=map.wrapT=T.ClampToEdgeWrapping;
+    const screenMat=mat(0xffffff,{map,bumpMap:map,bumpScale:.033,side:T.DoubleSide,roughness:.92});
+    const foot=u=>high?base+.13*Math.sin(6*u):base+.54*Math.cos(5.63*u+1.32)+.61*Math.sin(9.36*u-2.1)+.18*Math.cos(15*u);
+    const at=(u,t)=>{
+      const y=T.MathUtils.lerp(foot(u),top,t),x=u*w;
+      const roundEnd=Math.max(0,1-Math.min(x,w-x)/.78);
+      const relief=.087*Math.sin(x*1.7+y*.58)+.048*Math.sin(x*3.72-y*2.33);
+      const bow=high?.19*Math.sin(4.74*u)-2.98*t:.418*Math.cos(7.66*u+1.87)*(1-t);
+      return v(-depth-bow-relief+.61*roundEnd**2,y,start+x);
+    };
+    const nx=Math.ceil(w*(far?1.55:3.55)),ny=Math.ceil(h*(far?.82:2.56));
+    const points=[],uv=[],indices=[];
+    for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){
+      const u=i/nx,t=j/ny;
+      points.push(...at(u,t).toArray());uv.push(u,t);
+      if(i&&j){
+        const d=j*(nx+1)+i,c=d-1,b=d-nx-1,a=b-1;
+        indices.push(a,b,c,c,b,d);
+      }
+    }
+    const skin=new T.BufferGeometry();
+    skin.setAttribute("position",new T.Float32BufferAttribute(points,3));
+    skin.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
+    skin.setIndex(indices);skin.computeVertexNormals();
+    mesh(west,skin,screenMat).name=high?"west_upper_planting":"west_lower_planting";
+    // Fold the planting back to the stonework. The fascia and return are
+    // closed on all sides, including the undulating soffit above the drive.
+    const sides=[],returns=[];
+    function close(a,b,to,buffer){
+      const c=b.clone().setX(-to),d=a.clone().setX(-to);
+      buffer.push(...a.toArray(),...b.toArray(),...d.toArray(),...d.toArray(),...b.toArray(),...c.toArray());
+    }
+    for(let i=0;i<nx;i++){
+      const a=i/nx,b=(i+1)/nx;
+      close(at(a,0),at(b,0),back,sides);
+      const lip=at(a,1),soilDepth=-back-lip.x;
+      const step=w/nx;
+      box(west,stone,lip.x+soilDepth*.5,top+.069,lip.z+step*.5,soilDepth,.17,step+.005);
+      box(west,soil,lip.x+.76,top+.167,lip.z+step*.5,1.06,.027,step+.006);
+      if(!far||!(i%2)){
+        const sz=.18+.12*rng();
+        inst(west,twig,foliage[i%5],lip.x+.63,top+.24,lip.z,sz*1.91,sz,far?.83:.394,rng()*.31);
+        if(!far)inst(west,ivy,ivyMat[i%3],lip.x+.61,top+.35,lip.z,.59,.36,.44,rng()*6);
+      }
+      for(const t of [0,1]){
+        const l=at(a,t),r=at(b,t);
+        l.y+=t?.042:-.045;r.y+=t?.042:-.045;
+        beam(west,t?brightMetal:warmMetal,l,r,.085,.117);
+      }
+    }
+    for(const a of [0,1])for(let j=0;j<ny;j++){
+      const l=at(a,j/ny),r=at(a,(j+1)/ny);
+      close(l,r,back,returns);
+      if(!far&&j%3===1){
+        const d=-l.x-back;
+        box(west,striation,l.x+d*.5,l.y,l.z+(a?.012:-.012),d,.028,.034);
+      }
+    }
+    for(const [buffer,tone] of [[sides,0x574734],[returns,0xcabc9d]]){
+      const casing=new T.BufferGeometry();
+      casing.setAttribute("position",new T.Float32BufferAttribute(buffer,3));casing.computeVertexNormals();
+      mesh(west,casing,mat(tone,{side:T.DoubleSide}));
+    }
+    if(far)return;
+    // Fan-shaped clusters rooted in the same colour field as the textured
+    // substrate. Cupped blades and trailing tips break up the cut edges.
+    const verts=[],colours=[];
+    const palette=tones.map(n=>new T.Color(n));
+    function triangle(c,a,b,d,k){
+      verts.push(...a.toArray(),...b.toArray(),...d.toArray());
+      for(const factor of [.52*k,.96*k,1.22*k])colours.push(c.r*factor,c.g*factor,c.b*factor);
+    }
+    const count=Math.round(w*h*(atlas?6.2:11.2));
+    for(let i=0;i<count;i++){
+      const u=rng(),t=i%8===0?.006:rng(),p=at(u,t);
+      p.x-=.028;
+      const c=palette[pattern(u*w,t*h)],size=.104+.149*rng(),angle=tau*rng();
+      const blades=atlas?5:7;
+      for(let j=0;j<blades;j++){
+        const a=angle+tau*(j+.38*rng())/blades,r=size*(.42+.69*rng()),sy=Math.sin(a),sz=Math.cos(a);
+        const curl=t<.035?.82:.24;
+        const tip=p.clone().add(v(-r*.84,r*(sy-curl),r*sz));
+        const mid=p.clone().add(v(-r*.69,r*(sy*.54+.036),r*sz*.54));
+        const side=v(0,sz,-sy).multiplyScalar(.218*r);
+        const l=mid.clone().add(side),b=mid.clone().sub(side);
+        l.x+=r*.16;b.x+=r*.16;
+        triangle(c,p,l,tip,.83);triangle(c,p,tip,b,1.07);
+      }
+    }
+    const growth=new T.BufferGeometry();
+    growth.setAttribute("position",new T.Float32BufferAttribute(verts,3));
+    growth.setAttribute("color",new T.Float32BufferAttribute(colours,3));
+    growth.computeVertexNormals();mesh(west,growth,canopyLeaf);
+  }
+  plantedScreen(4.6,21.54,6.87,17.26,87.57,83.35,1171,false);
+  plantedScreen(32.38,12.52,12.75,23.56,86.38,77.34,1715,true);
+
+  // Stone returns and the recessed louvres below the higher garden.
+  const faceWest=local(west,-86.56,0,-Math.PI/2);
+  function pier(z,w,lo,hi,d){
+    const depth=d+9.43;
+    faceWest.box(stone,z,(lo+hi)/2,d-depth*.5,w,hi-lo,depth);
+    for(let y=lo+1.6;y<hi;y+=3.78)faceWest.box(flush,z,y,d+.021,w,.28,.052);
+    for(let y=lo+.91;y<hi;y+=1.29)faceWest.box(stoneJoint,z,y,d,w,.029,.021);
+    for(let q=z-w/2+1.69;q<z+w/2;q+=1.69)faceWest.box(stoneJoint,q,(lo+hi)/2,d,.018,hi-lo,.022);
+  }
+  pier(35.7,19.3,8.41,12.87,.51);
+  pier(29.21,6.28,12.86,17.21,-.39);
+  pier(29.21,6.28,17.21,23.53,-2.03);
+  for(const [h,d] of [[17.21,-.37],[23.53,-2.01]]){
+    faceWest.box(coping,29.21,h,d-.85,6.33,.13,1.91);
+    for(let i=0;i<17;i++)inst(west,twig,foliage[(i+1)%5],-86.56-d+.63,h+.21,26.39+i*.36,.39,.19,.33,i);
+  }
+  faceWest.box(glassFrame,35.74,10.26,.59,19.14,1.38,.074);
+  for(let k=0;k<12;k++)faceWest.box(warmMetal,35.74,9.64+k*.114,.662,19.16,.048,.104);
+  for(let k=0;k<18;k++)faceWest.box(brightMetal,26.3+k*1.112,10.26,.694,.032,1.39,.06);
+
+  // Low planting belt along the return from the recessed drive.
+  faceWest.box(flush,36.84,3.96,.03,23.82,.61,.89);
+  faceWest.box(soil,36.84,4.28,.13,23.75,.09,.66);
+  const bedSeed=random(883);
+  for(let i=0;i<64;i++){
+    const z=25.25+i*.368;
+    inst(west,twig,foliage[i%6],-86.84,4.52,z,.47,.44+bedSeed()*.28,.46,bedSeed());
+    if(!far)inst(west,ivy,ivyMat[i%3],-87.05,4.65,z,.6,.92,.54,i);
+  }
+  // Sheltered lane and recessed doors under the lower wall.
+  const drive=local(west,-86.42,17.38,-Math.PI/2);
+  drive.box(gasket,-2.78,4.32,-2.44,18.09,8.41,.26);
+  drive.box(pin,0,.193,-1.36,12.76,.038,.77);
+  drive.box(bronze,0,3.17,-1.57,12.76,.29,.41);
+  for(let j=-3;j<=3;j++){
+    drive.box(lit,j*1.85,3.012,-1.519,1.45,.034,.093);
+    drive.box(glassFrame,j*1.85,1.81,-1.74,.06,3.27,.107);
+  }
+  drive.box(flush,-9.38,4.29,-.32,4.84,8.41,.62);
+  for(let i=0;i<36;i++)drive.box(bronze,-11.7+i*.131,3.73,.03,.07,5.32,.18);
+  for(let i=0;i<10;i++)drive.box(bronze,-6.74+i*1.36,7.21,-.46,1.34,2.63,.441);
+  drive.box(paver,0,.125,.86,18.27,.132,6.11);
+  for(let s of [-1,1]){
+    const u=6.76*s;
+    drive.box(coping,u,3.59,.27,.85,6.86,.83);
+    drive.box(bronze,u,.51,.27,.926,.68,.91);
+    for(let j=0;j<5;j++)drive.box(stoneJoint,u,1.12+j*1.07,.693,.86,.025,.018);
+    for(const q of [1.6,4.8]){
+      const xx=q*s;
+      drive.box(storefronts,xx,1.83,-1.91,3.15,3.33,.176);
+      for(let k=-1;k<=1;k++)drive.box(bronze,xx+1.55*k,1.83,-1.78,.087,3.34,.16);
+      drive.box(warmMetal,xx,2.99,-1.76,3.16,.073,.12);
+      drive.box(brightMetal,xx+s*.17,1.53,-1.649,.047,1.28,.107);
+    }
+  }
+  for(let j=0;j<69;j++)drive.box(warmMetal,-6.47+j*.19,4.98,-1.82,.082,2.99,.2);
+  const plate=contour([[-84.46,9.52],[-89.32,9.52],[-90.19,10.48],[-90.19,24.36],[-89.31,25.19],[-84.46,25.19]],1.17);
+  volume(west,warmMetal,plate,3.43,3.63);
+  volume(west,coping,plate,3.63,3.91);
+  face(west,brightMetal,plate,3.67,3.74);
+  for(let i=0;i<15;i++){
+    drive.box(lit,i*.96-6.72,3.407,2.96,.122,.057,.122);
+    if(!far)drive.box(pin,i*.96-6.72,3.92,1.13,.014,.024,5.05);
+    if(!far)drive.box(warmMetal,i*.96-6.72,3.413,1.1,.051,.026,3.41);
+  }
+  for(let j=0;j<4;j++){
+    drive.box(bronze,(j-1.5)*2.47,.62,4.28,.165,.95,.17);
+    drive.box(brightMetal,(j-1.5)*2.47,1.024,4.28,.18,.066,.18);
+  }
   {
     // The patterned silver entrance screen beside the Salisbury Road entry.
     const entrance=local(entries,-68.1,-14.45,roadAngle);
@@ -850,12 +1053,14 @@ window.buildK11Musea=function buildK11Musea(detail){
       trim.box(bronze,0,.181,.37+side*.79,7.59,.024,.032);
     }
   }
-  const moma=local(entries,-55.1,55.08,.81);
+  // Align the sign with its chamfer. The reverse yaw left a dark blade projecting into the path.
+  const shopYaw=-Math.atan2(8,8.3);
+  const moma=local(entries,-55.69,54.46,shopYaw);
   moma.box(foliageTrim,0,6.1,.05,11.7,2.31,.17);
   {
     const name=moma.point(0,6.45,.152),subtitle=moma.point(0,5.69,.158);
-    blankShop(entries,name.x,name.y,name.z,8.08,1.61,.81,"MoMA");
-    blankShop(entries,subtitle.x,subtitle.y,subtitle.z,8.96,.71,.81,"Design Store");
+    blankShop(entries,name.x,name.y,name.z,8.08,1.61,shopYaw,"MoMA");
+    blankShop(entries,subtitle.x,subtitle.y,subtitle.z,8.96,.71,shopYaw,"Design Store");
   }
 
   // Triangulated stainless-steel and bronze ceiling panels at the Visual Corridor.
@@ -1101,23 +1306,24 @@ window.buildK11Musea=function buildK11Musea(detail){
       box(publicSpace,coping,T.MathUtils.lerp(a,x,f),-.010,T.MathUtils.lerp(b,z,f),2.26,.026,.082,Math.atan2(b-z,x-a));
     }
   }
-  for(const [x,z,w,d] of [[-94,0,1.55,13],[-92,13,1.44,13],[-93,24,1.59,7],[-94,42,1.79,15],
+  // Retain each original sampling length so clearing the drop-off does not
+  // shift the seeded planting sequence on the independently surveyed roof.
+  for(const [x,z,w,d,sample=Math.max(w,d)] of [[-94,0,1.55,13],[-92,9,1.44,5,13],[-93,27,1.59,7],[-94,40,1.79,17,15],
       [-78,-20.4,8.9,1.40],[-44,-32,13,1.8],[-26,-38,13,1.6],[6,-39,13,1.5],[20,-36,8,1.3]]){
     box(publicSpace,flush,x,.29,z,w,.36,d);
     box(publicSpace,soil,x,.46,z,w-.15,.032,d-.16);
     const alongRoad=w>d;
-    const length=Math.max(w,d);
-    for(let j=.14;j<length;j+=.42+leaves()*.32){
-      const dist=j-length*.5;
+    for(let j=.14;j<sample;j+=.42+leaves()*.32){
+      const dist=(j/sample-.5)*Math.max(w,d);
       const px=x+(alongRoad?dist:(leaves()-.5)*w*.65);
       const pz=z+(alongRoad?(leaves()-.5)*d*.6:dist);
       const yy=.518+leaves()*.11;
       planting(publicSpace,px,yy,pz,.257+leaves()*.21,.142+leaves()*.114,.26+leaves()*.14);
     }
-    const n=Math.max(1,Math.floor(Math.max(w,d)/4));
+    const n=Math.max(1,Math.floor(Math.max(w,d)/(w<2?2.91:4)));
     for(let j=0;j<n;j++){
       const f=(j+.5)/n-.5;
-      tree(publicSpace,x+f*(w-.8),.4,z+f*(d-.7),Math.max(w,d)*.28+2,j+Math.ceil(x+120),w<2?"palm":"broadleaf");
+      tree(publicSpace,x+f*(w-.8),.4,z+f*(d-.7),w<2?7.91+1.04*Math.cos(z+j*4.81):Math.max(w,d)*.28+2,j+Math.ceil(x+120),w<2?"palm":"broadleaf");
     }
   }
   for(let i=0;i<16;i++){
@@ -2042,7 +2248,7 @@ window.buildK11Musea=function buildK11Musea(detail){
     night:{target:[60.1,5.1,24.4],theta:.32,phi:1.69,distance:22,fieldOfView:55,lightScale:[.24,.18,.29],exposure:1.28},
     threshold:{target:[-68.6,3.36,-14.5],theta:-2.81,phi:1.692,distance:10.68,fieldOfView:49,mobile:{distance:13.8,phi:1.664}},
     folds:{target:[62.4,6.35,29.12],theta:.48,phi:1.891,distance:11.9,fieldOfView:63},
-    living:{target:[-84,10.8,25],theta:-1.08,phi:1.36,distance:31,fieldOfView:51},
+    living:{target:[-85,13.2,22.33],theta:-2.044,phi:1.338,distance:47,fieldOfView:43,mobile:{distance:68,fieldOfView:55}},
     arches:{target:[1.1,31.93,-7.22],theta:1.28,phi:1.39,distance:12.5,fieldOfView:43},
     greenhouse:{target:[61.28,36.62,-3.71],theta:1.81,phi:1.269,distance:15.55,fieldOfView:43,mobile:{distance:19.45,phi:1.125}},
     tickets:{target:[1.26,1.82,-3.83],theta:-.44,phi:1.53,distance:6.65,fieldOfView:57,exposure:.83},

@@ -63,13 +63,15 @@
     {
       "id": "k11",
       "outcome": "pass",
-      "result": "雙尺寸地圖拾取、近遠切換、2D/3D 及 16 個單體視角通過。",
+      "result": "雙尺寸地圖拾取、近遠切換、2D/3D 及 16 個單體視角通過。 2026-12-13 西側兩面植牆的斜紋和立體葉簇共用局部米制座標。側向射線驗證高低差及入口留空，另核對相同地圖角度。",
       "evidence": [
         "src/architectural-finishes.js",
         "studio/landmarks/k11.md",
         "studio/tools/trio/atlas.cjs",
         "studio/tools/trio/README.md",
-        "studio/evidence/trio-before-after.png"
+        "studio/evidence/trio-before-after.png",
+        "studio/tools/trio/roof.cjs",
+        "studio/evidence/k11-west-comparison.png"
       ]
     },
     {

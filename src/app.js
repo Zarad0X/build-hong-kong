@@ -586,7 +586,7 @@
           peak:[21,-3,-128,56,18.16],icc:[36,-4,-102,57,18.18],mandarin:[-6,14,-138,54,18.21],
           hsbc:[0,-18,-135,61,18.38],hkcec:[0,16,-152,54,17.82],clock:[11,0,-26,55,18.97],
           boc:[0,0,-143,64,19],ifc:[0,-16,-128,62,18.86],
-          mplus:[-4,12,37,54,18.02],k11:[-41,-4,142,57,18.72]
+          mplus:[-4,12,37,54,18.02],k11:query.get("view")==="living"?[-85,23,87,65,19.26]:[-41,-4,142,57,18.72]
         }[place.id];
         const pt=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates);
         const offset=vector(x,0,z).applyAxisAngle(vector(0,1,0),-T.MathUtils.degToRad(place.heading));

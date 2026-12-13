@@ -1,0 +1,12 @@
+{
+  "type": "asset",
+  "status": "verified",
+  "title": "力寶中心單體的程序化環境反射",
+  "tags": ["玻璃", "幕墙", "材质", "材質", "boc", "玻璃幕牆", "envMap", "PBR"],
+  "method": "查 reflections() 生成環境圖的做法及 skin、clear 等材料。地圖版省略環境圖，單體按表面類別調反射強度和粗糙度。",
+  "limit": "程序生成的天空和樓群屬示意。特定樓宇的反射內容、金屬度和色調要重校。此例仍依賴自身的材質和座標。",
+  "retest": "以一跨幕牆比較正視與掠射角、日夜切換，測試退出後另一棟的曝光、貼圖釋放與重開。",
+  "cases": [
+    {"id":"lippo","outcome":"pass","result":"現有力寶中心單體採用環境反射，基準盤點有 10 個材質使用 envMap。尚未抽成公共元件。","evidence":["dist/lippo-centre.js","studio/evidence/hk-36-audit.csv","research/workspace/work/lippo-centre-review/check.cjs"]}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "asset",
+  "status": "shared",
+  "title": "既有地圖靜態網格合併與點選清單",
+  "tags": ["地图", "性能", "map", "batch", "instancing", "mesh", "效能"],
+  "method": "沿用 app.js 的 batchLandmarkForMap(model,isScenery)。在生成器保留共用材質與幾何識別，分開主體和環境，使用回傳的網格清單作點選。",
+  "limit": "僅適用於建好後不再移動的地圖版本。單體動畫、透明排序、自訂著色器及特殊矩陣依原有排除規則處理。",
+  "retest": "同鏡位核對成像、主體點選和周邊誤點，分開記錄網格數與實際幀時間。",
+  "decision": "沿用已合併到 main 的既有地圖實作。ad13c43 盤點確認跨地標減少網格。出現視覺或拾取問題時先排除該構件，重測受影響地標並保留已驗證版本。",
+  "cases": [
+    {"id":"boc","outcome":"pass","result":"基準盤點的地圖網格由 238 個減至 11 個。","evidence":["dist/map-batching.js","dist/app.js","studio/evidence/hk-36-audit.csv"]},
+    {"id":"mplus","outcome":"pass","result":"基準盤點的地圖網格由 236 個減至 103 個。","evidence":["dist/map-batching.js","studio/evidence/hk-36-audit.csv"]}
+  ]
+}

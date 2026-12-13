@@ -2,6 +2,17 @@
 
 以維多利亞港為起點的香港地標 3D 地圖。可探索建築、海濱、橋梁和園林，在地圖上定位後近看各處的結構、材質與入口。地標名單和參考資料見 [地標資料](dist/landmarks.js)。
 
+## 製作與經驗庫
+
+從 [Agent 工作指引](AGENTS.md) 進入，依[製作手冊](studio/PLAYBOOK.md)選擇參數建模、Blender 和 Three.js 的分工。開工前先查[經驗與資產記錄](studio/EVOLUTION.md)，交付時用[單體驗收表](studio/templates/landmark.md)保留證據。可參閱[中銀大廈試點筆記](studio/landmarks/boc.md)及 [M+ 圖例與 36 個地標基準](studio/evidence/README.md)。
+
+```sh
+npm run studio -- find k11 屋顶
+npm run studio -- show k11-roof
+npm run studio -- check
+npm run studio -- review
+```
+
 ## 開啟
 
 ```sh

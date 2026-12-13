@@ -1,0 +1,12 @@
+{
+  "type": "lesson",
+  "status": "verified",
+  "title": "K11 屋頂植栽要同時核對平面、樓層及落點",
+  "tags": ["屋顶", "花园", "植被", "树木", "错层", "天台", "roof", "survey", "raycast"],
+  "method": "把航拍和分層平面配準，先定 7 樓與 8 樓的花槽、草坪、天窗及留空，再放樹。從上向下發射射線，同時核對表面高度和所屬群組。空地也設反例。",
+  "limit": "樓層編號和高度區間只對這幢建築有效。單張斜拍不能判定樹根落在哪一層。樹高和樹冠仍有估計。",
+  "retest": "同看屋頂俯視、兩個花園近景及側面，逐個核對已知點和不應有植物的區域。",
+  "cases": [
+    {"id":"k11","outcome":"pass","result":"Sites 第 44 版修正植栽與花槽，23 個控制點及桌面與手機各 8 個視角通過。","evidence":["research/MODEL-NOTES.md","research/workspace/work/k11-roof-review/survey/verify.cjs","dist/k11-musea.js"]}
+  ]
+}

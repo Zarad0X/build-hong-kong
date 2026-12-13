@@ -1,0 +1,12 @@
+{
+  "type": "lesson",
+  "status": "verified",
+  "title": "DONKI 正面招牌與左側進店通道分開建模",
+  "tags": ["入口", "侧门", "商铺", "門店", "street", "entrance"],
+  "method": "先從街角追蹤行人如何到達店門，再決定開洞、通道進深、門框和招牌。保留左側進店動線與人眼近景。",
+  "limit": "此處的左右以面對店舖時為準。其他商場要重新按街名和時間核實入口。",
+  "retest": "從街角與左側入口兩個鏡位看進去，確認通道不被立面或牆體封死。",
+  "cases": [
+    {"id":"donki","outcome":"pass","result":"依使用者現場經驗補出左側通道與入口，現有生成器和專用視角已保留。","evidence":["dist/donki.js","research/workspace/work/check-donki-entry.cjs"]}
+  ]
+}

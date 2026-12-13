@@ -1,0 +1,87 @@
+// Local, dependency-free field notes. Only "init" writes, never over an existing file.
+import assert from "node:assert/strict";
+import {readFile, readdir, stat, writeFile} from "node:fs/promises";
+import {fileURLToPath} from "node:url";
+import {join} from "node:path";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const read = path => readFile(join(root, path), "utf8");
+const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const nonempty = value => typeof value === "string" && value.trim().length > 0;
+const states = ["trial", "verified", "shared", "retired"];
+// A later failure supersedes an earlier pass on the same landmark.
+function latestOutcomes(r) {
+  return [...new Map(r.cases.map(c => [c.id, c.outcome])).values()];
+}
+const distinct = r => latestOutcomes(r).filter(o => o === "pass").length;
+
+async function load() {
+  const names = (await readdir(join(root,"studio/records"))).filter(n => n.endsWith(".json")).sort();
+  assert(names.length, "No records found");
+  return Promise.all(names.map(async name => {
+    const file = "studio/records/" + name;
+    try {
+      const r = JSON.parse(await read(file));
+      const key = name.slice(0, -5);
+      assert(slug.test(key), "Use a lowercase filename with hyphens");
+      assert(["lesson","asset"].includes(r.type), "Invalid type");
+      assert(states.includes(r.status), "Invalid status");
+      for (const field of ["title","method","limit","retest"]) assert(nonempty(r[field]), "Missing " + field);
+      assert(Array.isArray(r.tags) && r.tags.length && r.tags.every(nonempty), "Missing tags");
+      assert(Array.isArray(r.cases) && r.cases.length, "Missing cases");
+      for (const c of r.cases) {
+        assert(nonempty(c.id) && slug.test(c.id) && nonempty(c.result), "Missing landmark or result");
+        assert(["pass","fail","partial"].includes(c.outcome), "Invalid outcome");
+        assert(Array.isArray(c.evidence) && c.evidence.length, "Missing evidence");
+        for (const path of c.evidence) {
+          assert(nonempty(path) && /^(studio|dist|research|tools)\//.test(path) && !path.split("/").includes(".."), "Invalid evidence path");
+          assert((await stat(join(root,path))).isFile(), "Not a file: " + path);
+        }
+      }
+      if (r.status === "verified") assert(distinct(r) >= 1, "Need a passing case");
+      if (r.status === "shared") {
+        assert(distinct(r) >= 2, "Need passing cases on two distinct landmarks");
+        assert(latestOutcomes(r).every(o => o === "pass"), "Recheck unresolved cases before sharing");
+        assert(nonempty(r.decision), "Document the shared scope, review and rollback");
+      }
+      if (r.status === "retired") assert(nonempty(r.decision), "Document reason and fallback");
+      return {...r,key};
+    } catch (err) { throw new Error(file + " — " + err.message); }
+  }));
+}
+
+async function main([cmd = "find", ...args]) {
+  if (cmd === "init") {
+    assert(args.length === 1 && slug.test(args[0]), "Usage: init <landmark-id>");
+    const file = "studio/landmarks/" + args[0] + ".md";
+    const template = await read("studio/templates/landmark.md");
+    await writeFile(join(root,file), template.replaceAll("{{id}}",args[0]), {flag:"wx"});
+    console.log(file);
+    return;
+  }
+  const records = await load();
+  if (cmd === "check") {
+    console.log(records.length + " records OK. Evidence paths and structure checked. Visual review remains manual.");
+  } else if (cmd === "show") {
+    const record = records.find(r => r.key === args[0]);
+    assert(record, "Unknown record. Use find to list keys.");
+    console.log(JSON.stringify(record,null,2));
+  } else if (cmd === "find") {
+    const terms = args.map(t => t.toLowerCase());
+    const matches = records.map(r => {
+      const content = JSON.stringify(r).toLowerCase();
+      return {r, score:terms.filter(t => content.includes(t)).length};
+    }).filter(m => !terms.length || m.score).sort((a,b) => b.score-a.score);
+    for (const {r} of matches) console.log(r.key, "[" + r.status + "/" + r.type + "]", r.title);
+    if (!matches.length) console.log("No match. Try a landmark ID or a shorter term.");
+  } else if (cmd === "review") {
+    for (const r of records) {
+      if (r.status === "retired") continue;
+      const next = latestOutcomes(r).some(o => o !== "pass") ? "recheck" :
+        r.status === "shared" ? "maintain" : distinct(r) >= 2 ? "review for reuse" :
+        r.status === "trial" ? "review trial" : "one landmark";
+      console.log(r.key, "[" + next + "]", r.retest);
+    }
+  } else throw new Error("Use find [terms], show <key>, init <id>, check or review.");
+}
+main(process.argv.slice(2)).catch(err => { console.error(err.message); process.exitCode = 1; });

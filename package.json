@@ -6,7 +6,8 @@
     "start": "python3 -m http.server 8765 --bind 127.0.0.1 --directory dist",
     "build": "node tools/build-site.mjs",
     "pages:sync": "npm run build && node tools/pages.mjs sync",
-    "pages:check": "npm run build && node tools/pages.mjs check"
+    "pages:check": "npm run build && node tools/pages.mjs check",
+    "studio": "node tools/studio.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.24.0"

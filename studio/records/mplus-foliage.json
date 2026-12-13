@@ -1,0 +1,12 @@
+{
+  "type": "lesson",
+  "status": "trial",
+  "title": "M+ 遠景植被降低細分，保留單體原精度",
+  "tags": ["M+", "性能", "植被", "树木", "LOD", "foliage", "远景"],
+  "method": "局部對照把 leaf 的 IcosahedronGeometry(1,1) 改為 (1,0)，保持分佈、種子、鏡位、光照不變。正式實作應按投影尺寸切換，近景仍用原模型。",
+  "limit": "僅做本地正交渲染對照，未發佈。面數減少不能換算成幀率或 token 節省。小部分植被邊緣有視覺差異。",
+  "retest": "在實際地圖、手機和多個縮放級驗證樹冠輪廓、切換跳變、幀時間和開啟單體後的精度。",
+  "cases": [
+    {"id":"mplus","outcome":"partial","result":"同模型生成面數由 440,220 降為 257,280，約減 41.6%。尚無正式地圖幀率數據。","evidence":["studio/evidence/mplus-distance-study.png","studio/evidence/hk-36-audit.csv","dist/mplus.js"]}
+  ]
+}

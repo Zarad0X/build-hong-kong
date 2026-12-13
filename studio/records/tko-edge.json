@@ -1,0 +1,12 @@
+{
+  "type": "asset",
+  "status": "verified",
+  "title": "將軍澳海濱長廊的連續收邊和漸隱",
+  "tags": ["长廊", "海滨", "截断", "淡出", "fade", "promenade"],
+  "method": "參考 bankFade 和 feathered。先延長至自然邊界，再讓步道、護岸與街具依同一組端點漸隱。",
+  "limit": "現有函數依賴局部座標和著色器，尚未封裝成公共 API。不要讓可點選的主橋或實體建築一起消失。",
+  "retest": "從兩端和背面旋轉觀察透明排序、截面、接縫和點選，重新核對每段岸線長度。",
+  "cases": [
+    {"id":"tko","outcome":"pass","result":"已在南橋岸線模型應用連續漸隱，保留既有對照腳本。","evidence":["dist/tko-south-bridge.js","research/workspace/work/tko-feather-review/review.cjs"]}
+  ]
+}

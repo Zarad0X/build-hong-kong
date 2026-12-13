@@ -1,0 +1,12 @@
+{
+  "type": "asset",
+  "status": "verified",
+  "title": "南蓮園池樹冠、灌木、地被及景石的分組生成",
+  "tags": ["树木", "植被", "植物", "园林", "garden", "tree", "vegetation"],
+  "method": "查分組、種子、區域限制與高程函數如何共同定位植栽。按樹種拆出可控的樹冠輪廓、枝條與尺度參數。",
+  "limit": "既有程式接收南蓮園池的場景物件與地形函數，不能獨立呼叫。其他項目需替換地塊、物種和密度。",
+  "retest": "檢查路徑淨空、根部著地、臨水邊界、近景葉片和遠景重複感。",
+  "cases": [
+    {"id":"nanlian","outcome":"pass","result":"現有園林植栽生成器已分組使用，僅作抽取部件的參考。","evidence":["dist/nan-lian-planting.js","research/workspace/work/nan-lian-review/check.cjs"]}
+  ]
+}

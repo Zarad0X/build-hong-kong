@@ -236,6 +236,19 @@
     map.fitBounds(bounds,view);
   }
 
+  // The ground stays flat, but the hills are shaded so the Peak, Lion Rock and Lantau read as land with height.
+  function addRelief(){
+    map.addSource("relief",{type:"raster-dem",encoding:"terrarium",tileSize:256,maxzoom:11,
+      tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
+      attribution:"Terrain: Mapzen, AWS Open Data"});
+    map.addLayer({id:"relief",type:"hillshade",source:"relief",paint:{
+      "hillshade-illumination-anchor":"map","hillshade-illumination-direction":315,"hillshade-exaggeration":.42,
+      "hillshade-shadow-color":"#04101a","hillshade-highlight-color":"#4f717b","hillshade-accent-color":"#0c1e29"}},"waterway");
+    // The elevation data also carries the sea bed; the water is drawn again over it.
+    const sea=map.getStyle().layers.find(layer=>layer.id==="water");
+    map.addLayer({...sea,id:"water-over-relief"},"waterway");
+  }
+
   function addRegionLabels() {
     for(const [label,ll,harbour] of [
       ["維多利亞港",[114.1639,22.2898],true],
@@ -771,6 +784,7 @@
     map.on("load",()=>{
       clearTimeout(loadTimer);
       addRegionLabels();
+      addRelief();
       let buildAll,startCity;
       try {
         const landmarkModels=landmarkLayer();

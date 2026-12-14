@@ -10,7 +10,8 @@
     icc:window.buildInternationalCommerceCentre,peak:window.buildPeakTower,taikwun:window.buildTaiKwun,
     hku:window.buildHKUMain,wheel:window.buildObservationWheel,wts:window.buildWongTaiSin,mhh:window.buildMeiHoHouse,
     tian:window.buildTianTanBuddha,taio:window.buildTaiO,cm:window.buildCentralMarket,heritage:window.buildHeritage1881,
-    lippo:window.buildLippoCentre,western:window.buildWesternMarket,choi:window.buildChoiHung,tsingma:window.buildTsingMa,nanlian:window.buildNanLianGarden,ferry:window.buildStarFerryPier,hopewell:window.buildHopewellCentre
+    lippo:window.buildLippoCentre,western:window.buildWesternMarket,choi:window.buildChoiHung,tsingma:window.buildTsingMa,nanlian:window.buildNanLianGarden,ferry:window.buildStarFerryPier,hopewell:window.buildHopewellCentre,
+    "jardine":window.buildJardine
   };
   window.buildHongKongLandmark = (id, detail) => {
     const result = builders[id](detail);

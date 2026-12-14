@@ -73,3 +73,7 @@
 #### [香港瑰麗酒店](https://zarad0x.github.io/build-hong-kong/?building=rosewood&view=tower)
 
 重現瑰麗酒店與 K11 ATELIER 共用的塔樓，豎框隨不同高度的退台收窄，冠部有密排百葉。車庭設石柱、簷底燈、橢圓草坪和上層花園。柱距、房內簾幕、車道標高、屋面設備和門廊細節按照片及比例推算。草坪銅雕為抽象示意。 [模型記錄](../studio/landmarks/rosewood.md)
+
+## 怡和大廈
+
+[怡和大廈](https://zarad0x.github.io/build-hong-kong/#jardine)重現 1973 年落成的塔樓現況。四面共 1,748 個圓窗是按官方數字和照片逐個核對的：長邊 12 列、短邊 7 列、46 排，其中由上數第 31 排是百葉機電層。高度取 178.54 米。面板寬度、塔頂斜屋面和基座斜墩的尺寸是按照片估計；西立面和屋頂設備未核實。水池裏的銅雕是藝術品，沒有複製。依據與對照記錄見[工作筆記](../studio/landmarks/jardine.md)。

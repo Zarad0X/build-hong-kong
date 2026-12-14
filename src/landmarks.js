@@ -514,5 +514,27 @@ window.HK_LANDMARKS = [
       ["62樓餐廳實景","https://www.discoverhongkong.com/eng/place-to-go/travel.guide-the-grand-buffet.html"]
     ],
     azimuth:-2.52, focusZoom:16.35, pinBearing:22, locationNote:"皇后大道東183號 · 堅尼地道17號"
+  },
+  {
+    id:"jardine", name:"怡和大廈", english:"Jardine House", district:"中環", year:1973,
+    // The outline is OpenStreetMap way 42293714. The model's front (+Z) is the north face on
+    // Connaught Place, where the main entrance is, so the heading is the outline's turned by 180.
+    coordinates:[114.1591537,22.2830003], heading:-148.32,
+    height:178.54, breadth:50,
+    shape:"四面共 1,748 個圓窗，每個嵌在一塊方形鋁板中央。塔身立在向下收窄的白色斜墩上，頂部是一圈素面鋁板和低矮的斜屋面。",
+    credit:"木下一 James Kinoshita · Palmer & Turner · 1973 年落成，原名康樂大廈",
+    builtBy:"Zarad0X",
+    sources:[
+      ["圓窗數目與業主簡介","https://www.discoverhongkong.com/hk-tc/place-to-go/jardine-house.html"],
+      ["高度、層數與建築師","https://www.wikidata.org/wiki/Q6130456"],
+      ["歷史與外牆","https://zh.wikipedia.org/zh-hant/%E6%80%A1%E5%92%8C%E5%A4%A7%E5%BB%88"],
+      ["P&T 圖紙與照片檔案（M+）","https://www.mplus.org.hk/en/collection/archives/drawings-and-photographic-materials-jardine-house-19711973-connaught-place-central-hong-kong-ca71-6/"],
+      ["照片（維基共享資源）","https://commons.wikimedia.org/wiki/Category:Jardine_House"],
+      ["地圖輪廓","https://www.openstreetmap.org/way/42293714"]
+    ],
+    views:[["orbit","整幢"],["entrance","康樂廣場正門"],["windows","圓窗與鋁板"],["plant","百葉機電層"],["crown","塔頂與斜屋面"],["piers","斜墩基座"],["south","干諾道中立面"]],
+    scenery:["jardine_plaza","jardine_plaza_pool"],
+    shadows:true,
+    azimuth:.62, focusZoom:16.6, pinBearing:200
   }
 ];

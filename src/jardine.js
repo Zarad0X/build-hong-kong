@@ -246,6 +246,8 @@ window.buildJardine=detail=>{
     }
   }
   block(base,stone,width-.2,.4,depth-.2,0,baseHeight-.4,0);
+  // The tower's skin stops a hand's breadth above the base, leaving a line of shadow.
+  block(base,backing,width-.5,.14,depth-.5,0,baseHeight-.02,0);
   const glaze=({face,centre,reach})=>fold(lobby,lobbyGlass,at(face,centre-reach(lobbyFloor),lobbyFloor,-thick),at(face,centre+reach(lobbyFloor),lobbyFloor,-thick),at(face,centre+reach(head-drop),head-drop,-thick),at(face,centre-reach(head-drop),head-drop,-thick));
   if(far) portals.forEach(glaze);
   else{
@@ -322,6 +324,12 @@ window.buildJardine=detail=>{
       const bloom=new T.Mesh(new T.SphereGeometry(.82,14,8,0,Math.PI*2,0,Math.PI/2),standard("#c8423a",.8));
       bloom.position.set(Math.sign(x)*6.1,lobbyFloor+.45,doorway+2.1);bloom.scale.y=.45;
       doors.add(bowl,bloom);
+    }
+    // A pair of glazed doors in steel frames flanks the revolving doors.
+    for(const x of [-4.55,0,4.55]){
+      for(const edge of [-.62,.62]) block(doors,steel,.06,2.3,.08,x+edge,lobbyFloor,doorway+.05);
+      block(doors,steel,1.3,.07,.08,x,lobbyFloor+2.3,doorway+.05);
+      block(doors,steel,.05,.9,.05,x-.2,lobbyFloor+.75,doorway+.12);
     }
     hk.lettering(doors,"Jardine House",1.9,.24,-2.25,lobbyFloor+2.65,doorway+1.78,0,"#eef1f1","Helvetica, Arial");
     hk.lettering(doors,"1 CONNAUGHT PLACE",1.5,.13,5.1,lobbyFloor+1.75,doorway+.06,0,"#e8ecec","Helvetica, Arial");
@@ -417,6 +425,33 @@ window.buildJardine=detail=>{
   block(plaza,darkGranite,5.2,.7,13.5,bed.x,0,bed.z);
   block(plaza,hedge,4.4,.45,12.6,bed.x,.7,bed.z);
   clippedTree(bed.x,bed.z-3.6,2.1);clippedTree(bed.x,bed.z+3.4,1.8);
+
+  // Tall trees shade the north side of the pool, and a row of dark bowls with clipped
+  // shrubs stands along its west edge. Seen in photographs of the sculpture; placed by eye.
+  const canopy=standard("#355c2e",.92);
+  function shadeTree(x,z,height,spread){
+    post(plaza,bark,x,0,z,.28,height*.5);
+    const grow=hk.rng(Math.round(x*31+z*17));
+    for(let i=0;i<(far?3:7);i++){
+      const blob=new T.Mesh(crownGeometry,i%2?leaf:canopy);
+      const angle=i*2.4,reach=spread*(.15+grow()*.5);
+      blob.scale.set(spread*(.5+grow()*.25),spread*(.38+grow()*.18),spread*(.5+grow()*.25));
+      blob.position.set(x+Math.cos(angle)*reach,height*(.62+grow()*.3),z+Math.sin(angle)*reach);
+      plaza.add(blob);
+    }
+  }
+  shadeTree(-22.5,37.2,11,5.2);shadeTree(-14.8,37.8,12.5,5.8);shadeTree(-8.2,36.9,10.5,4.8);
+  for(const z of [27.2,29.3,31.4,33.5]){
+    const bowl=new T.Mesh(new T.CylinderGeometry(.62,.34,.42,far?10:18),darkGranite);
+    bowl.position.set(-8.4,.21,z);
+    const shrub=new T.Mesh(crownGeometry,hedge);
+    shrub.scale.set(.6,.42,.6);shrub.position.set(-8.4,.62,z);
+    plaza.add(bowl,shrub);
+  }
+  if(!far){
+    const bin=at(east,-1.3,0,12.2);
+    post(plaza,steel,bin.x,0,bin.z,.24,.85).name="jardine_litter_bin";
+  }
 
   // Bus stops on Connaught Road Central, south of the tower, where the map records them.
   // The stop is a tall pole with a flag sign and a route panel, as in a street photograph.

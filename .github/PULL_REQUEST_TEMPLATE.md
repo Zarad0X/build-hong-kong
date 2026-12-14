@@ -2,13 +2,18 @@
 
 <!-- Landmark id and name, or the bug / behaviour being changed. Link the related issue if there is one. -->
 
+## Stage
+
+<!-- For a landmark: Draft 初稿, Recognisable 可辨認, or a step towards Finished 定稿. See CONTRIBUTING.md. -->
+
 ## Evidence
 
-<!-- Screenshots: on the map and in the single-model viewer, at desktop and phone width. For a change to an existing landmark, the same camera before and after. -->
+<!-- From shots/<id>/ after `npm run inspect -- <id>`: sheet.png, map.png and viewer.png. For a change to an existing landmark, the same view before and after. Paste the tool's printed summary if it has warnings, and say why each is acceptable. -->
 
 ## Checklist
 
+- [ ] `npm run inspect -- <id>` reports no failures, and I opened the images and compared them with the real place
 - [ ] `npm test`, `npm run studio -- check` and `npm run build` pass
-- [ ] Opened the changed landmark from the map and from the list; views, deep link (`?building=<id>`) and reopening work
-- [ ] Sources are recorded as links; no third-party drawings, photographs or meshes are committed
-- [ ] Working notes in `studio/landmarks/<id>.md` say what was measured, what was estimated and what was not tested
+- [ ] Clicked the landmark on the map, tried each view, and looked at it at phone width
+- [ ] Sources are links in `src/landmarks.js`; no third-party drawings, photographs or meshes are committed
+- [ ] `studio/landmarks/<id>.md` says what was measured, what was estimated and what was not tested

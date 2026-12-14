@@ -18,7 +18,7 @@
 
 ## 百老匯電影中心
 
-從 [BC 單體](http://127.0.0.1:8765/?building=bc) 打開廣場立面、戲院入口、售票大堂或整幢視角。六邊形外殼以 OpenStreetMap 輪廓定位。臨廣場的立面、屋頂字牌、窗框、柱廊、Kubrick 書店及售票大堂參考 EDGE 改建圖、旅發局外觀照片及 2026 年室內照片。模型採用常設招牌，以原創圖樣替代換檔海報，外牆高度、天台設施及大堂細部為近似。
+從 [BC 單體](http://127.0.0.1:8765/?building=bc) 打開廣場立面、眾坊街角與海報、Kubrick 書店與柱廊、戲院入口、售票大堂、整幢、屋頂字牌與機房或油麻地夜色，並接入[地圖近景](https://zarad0x.github.io/build-hong-kong/?map=bc)。六邊形外殼以 OpenStreetMap 輪廓定位。冷白分格立面、深凹斜切木窗、白色馬賽克柱廊與墨綠燈箱、Kubrick 玻璃導演字帶、眾坊街巨幅原創海報與大王椰子花槽、駿發花園牌坊及 2026 年售票大堂參考 EDGE 改建圖、旅發局外觀及 2020–2026 年實景。模型保留常設店招並以原創圖樣替代換檔海報，細部尺寸屬近似。詳見[量測與驗收](../studio/landmarks/bc.md)。
 
 ## 國際金融中心二期
 
@@ -49,7 +49,12 @@
 - [K11 MUSEA](http://127.0.0.1:8765/?building=k11) 按建築師平面與地圖落位。模型描繪裙樓兩翼、海濱通道、金立方和相接的一段星光大道。Art House 視角重建四樓售票大堂局部。[西側綠牆地圖近景](https://zarad0x.github.io/build-hong-kong/?map=k11&view=living)可見面向麗晶酒店的兩面植牆、退台、入口雨棚和棕櫚樹列。斜向葉帶與下緣依照片比例重建。[單體近景](https://zarad0x.github.io/build-hong-kong/?building=k11&view=living)可旋轉查看側面。
 - [香港文華東方酒店](http://127.0.0.1:8765/?building=mandarin) 按地圖定位塔樓、基座及遮打道天橋。客房幕牆、屋頂和干諾道門廊依酒店發佈的照片與街景近似建模。
 - [啟德主場館](http://127.0.0.1:8765/?building=kaitak) 預設顯示閉合屋頂。「開頂結構」展示 87 × 141 米的開口、鋼桁架、看台與球場。外殼的個別鋁板、屋頂機械與座位分區為照片近似。
-- [香港體育館（紅館）](http://127.0.0.1:8765/?building=coliseum) 以公佈剖面校準倒金字塔和平台標高，按現場相片重建四色入口與廣場雨棚，向車站一側延伸至相接的平台。
+- [香港體育館（紅館）](http://127.0.0.1:8765/?building=coliseum) 以公佈剖面校準倒金字塔和平台標高，依現況實景重建白色立縫屋面與肋紋外殼、四色入口閘口、綠閘反光玻璃大堂與上翹樹形雨棚、西南旗杆列與樹群、暢運道落客側及紅磡站東側行人隧道口，並接入[地圖近景](https://zarad0x.github.io/build-hong-kong/?map=coliseum)與紅館夜景。詳見[量測與驗收](../studio/landmarks/coliseum.md)。
+- [戲曲中心](http://127.0.0.1:8765/?building=xiqu) 按 OSM 輪廓與建築師剖面配準 58.26 米穹頂與四角月洞門，重建斜向起伏銀灰鋁片、交叉白色帷幕肋條、半透發光朱紅／琥珀杏仁窗隙、廣東道木色台階、深紅穹頂內 19 排波浪銀白擋板及燈籠夜景，並接入[地圖近景](https://zarad0x.github.io/build-hong-kong/?map=xiqu)。詳見[量測與驗收](../studio/landmarks/xiqu.md)。
+- [香港故宮文化博物館](http://127.0.0.1:8765/?building=palace) 按 OSM 791245504 與許李嚴平剖面重建香檳金摺面鋁板、平滑底裙、鏽銅東中庭凸盒、九排銅釘朱紅正門、瓦當玻璃長廊與南中庭曲面扶欄大樓梯，遠景面數下降 95.5% 並接入[地圖近景](https://zarad0x.github.io/build-hong-kong/?map=palace)。詳見[量測與驗收](../studio/landmarks/palace.md)。
+- [力寶中心](http://127.0.0.1:8765/?building=lippo) 按地政總署輪廓與 Paul Rudolph／王歐陽圖則升級藍銀鏡面懸挑雙塔、三層金鐘道飛瀑水池、三環紅色標誌與發光門楣、暖光八角花崗石大堂坐凳及成片辦公室夜景，接入[地圖近景](https://zarad0x.github.io/build-hong-kong/?map=lippo)。詳見[量測與驗收](../studio/landmarks/lippo.md)。
+- [香港摩天輪](http://127.0.0.1:8765/?building=wheel) 按 OSM 323202868 與海濱事務委員會圖則升級三層地圖精度，保留 21 組全輻條桁架、亮漆朱紅與反光水藍窗吊艙、紅底白字發光 AIA 輪軸、經典旋轉木馬與中環九、十號公眾碼頭拱頂，接入[地圖近景](https://zarad0x.github.io/build-hong-kong/?map=wheel)。詳見[量測與驗收](../studio/landmarks/wheel.md)。
+- [合和中心](http://127.0.0.1:8765/?building=hopewell) 按 OSM 88391069 與業主樓層圖則升級三層地圖精度，補齊地圖近景停車場百葉、深石板藍反光圓塔與斜坡塔冠、皇后大道東 183 號深銅門楣與 HH 銘牌、空氣感山坡林木及三道金光塔冠夜景，保留雙觀景梯與 62 樓旋轉餐廳動畫，接入[地圖近景](https://zarad0x.github.io/build-hong-kong/?map=hopewell)。詳見[量測與驗收](../studio/landmarks/hopewell.md)。
 
 ### 尖沙咀海濱
 

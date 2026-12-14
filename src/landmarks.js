@@ -51,8 +51,8 @@ window.HK_LANDMARKS = [
   {
     id:"bc", name:"百老匯電影中心", short:"百老匯電影中心 BC", english:"Broadway Cinematheque", district:"油麻地", year:1996,
     coordinates:[114.168981,22.310665], pinCoordinates:[114.168909,22.310668],
-    heading:80.5, height:17, breadth:70, color:"#76aaa1",
-    shape:"駿發花園廣場旁，屋頂字牌、深凹木窗和柱廊圍出戲院入口與 Kubrick 書店。",
+    heading:80.5, height:17, breadth:70, color:"#dedfd9", thumbnailVersion:2,
+    shape:"駿發花園廣場旁，屋頂字牌、深凹木窗、白色馬賽克柱廊與眾坊街巨幅海報圍出戲院、Kubrick 書店及園林入口。",
     credit:"EDGE Design Institute · 眾坊街 3 號",
     sources:[["戲院官方資料","https://www.cinema.com.hk/en/cinema/8"],["原改建圖及照片","https://www.edgedesign.com.hk/1995-broadway-cinematheque-1"],["廣場立面照片","https://www.discoverhongkong.com/eng/neighbourhoods/west-kowloon/walking-tour-through-west-kowloon-artistic-neighbourhoods.html"],["入口與大堂實景","https://commons.wikimedia.org/wiki/Category:Broadway_Cinematheque"],["建築輪廓","https://www.openstreetmap.org/way/160323956"]],
     azimuth:-.63, focusZoom:17.85, pinBearing:-61
@@ -137,7 +137,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"coliseum", name:"香港體育館（紅館）", short:"紅磡體育館", english:"Hong Kong Coliseum", district:"紅磡", year:1983,
-    coordinates:[114.182050775,22.3014132], heading:5.43, height:29.1, breadth:175, color:"#d4c9b0", thumbnailVersion:2,
+    coordinates:[114.182050775,22.3014132], heading:5.43, height:29.1, breadth:175, color:"#dfe2de", thumbnailVersion:3,
     shape:"倒金字塔下方是四色玻璃入口，廣場上的鋼架雨棚與樓梯連往紅磡站。",
     credit:"香港政府工務司署 · 暢運道 9 號",
     sources:[["紅館資料","https://www.lcsd.gov.hk/tc/hkc/aboutus/abouthongkongcoliseum.html"],
@@ -176,7 +176,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"xiqu", name:"戲曲中心", english:"Xiqu Centre", district:"西九文化區", year:2019,
-    coordinates:[114.167220,22.302170], heading:-4.08, height:58.26, breadth:96, color:"#a8b4b6",
+    coordinates:[114.167220,22.302170], heading:-4.08, height:58.26, breadth:96, color:"#9ba6ab", thumbnailVersion:2,
     shape:"銀色鋁片在四個街角拉開月洞門。抬高的大劇院罩住公共中庭，白色回廊環抱階梯座席與紅色燈環。",
     credit:"Revery Architecture（Bing Thom） · 呂元祥建築師事務所 · 柯士甸道西 88 號",
     sources:[["建築師實景及構造圖","https://reveryarchitecture.com/projects/xiqu-centre/"],
@@ -189,8 +189,8 @@ window.HK_LANDMARKS = [
   },
   {
     id:"palace", name:"香港故宮文化博物館", short:"香港故宮文化博物館", english:"Hong Kong Palace Museum", district:"西九文化區", year:2022,
-    coordinates:[114.155140,22.301579], heading:-.27, height:46.6, breadth:79, color:"#bca082",
-    shape:"層層外挑的金色鋁板圍合朱紅大門。三座中庭沿樓層疊升，分別望向廣場、維港和西面海濱。",
+    coordinates:[114.155140,22.301579], heading:-.27, height:46.6, breadth:79, color:"#c9b090", thumbnailVersion:2,
+    shape:"外挑香檳金摺面鋁板配平滑底裙與鏽銅中庭方盒，門前九排銅釘朱紅大門承接博物館廣場，三座中庭沿樓層疊升。",
     credit:"許李嚴建築師事務所有限公司 · 博物館道 8 號",
     sources:[["館方建築介紹","https://www.hkpm.org.hk/en/about/the-building"],
       ["落成外觀照片及建築平剖面","https://www.archdaily.com/993693/hong-kong-palace-museum-rocco-design-architects-associates"],
@@ -258,7 +258,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"wheel", name:"香港摩天輪", short:"香港摩天輪", english:"Hong Kong Observation Wheel", district:"中環海濱", year:2014,
-    coordinates:[114.16174555,22.28530348], heading:70.27, height:60, breadth:62, color:"#b9c2c3",
+    coordinates:[114.16174555,22.28530348], heading:70.27, height:60, breadth:62, color:"#d6dbe0", thumbnailVersion:2,
     shape:"兩道白色輪緣夾住 42 個吊艙。登艙月台與紅色售票亭位於輪下，海濱步道連往中環九、十號碼頭。",
     credit:"Dutch Wheels · POMA · 民光街 33 號",
     sources:[["摩天輪及海濱公園","https://www.hkow.hk/zh-hk"],
@@ -412,7 +412,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"lippo", name:"力寶中心", short:"力寶中心", english:"Lippo Centre", district:"金鐘", year:1988,
-    coordinates:[114.16350010,22.27934708], heading:39.46, height:186, breadth:108, color:"#7ea4ae",
+    coordinates:[114.16350010,22.27934708], heading:39.46, height:186, breadth:108, color:"#5c8ea4", thumbnailVersion:2,
     shape:"在共用裙樓上，兩座藍綠玻璃塔的懸挑、凹口和退縮層彼此錯開。金鐘道沿三層水池和花崗岩階梯進入柱廊，穿過大堂可連接金鐘的行人天橋。",
     credit:"Paul Rudolph · 王歐陽（Wong & Ouyang） · 金鐘道 89 號",
     sources:[
@@ -501,7 +501,7 @@ window.HK_LANDMARKS = [
   {
     id:"hopewell", name:"合和中心", english:"Hopewell Centre", district:"灣仔", year:1980,
     coordinates:[114.1715879,22.2746705], pinCoordinates:[114.17157,22.27465],
-    heading:29.45, height:222, breadth:113, color:"#bdb4a2",
+    heading:29.45, height:222, breadth:113, color:"#d6d3ca", thumbnailVersion:2,
     shape:"皇后大道東與堅尼地道分別接入地下及17樓。圓塔的外置觀景升降機通往56樓，62樓設環形旋轉餐廳，塔冠上方藏着圓形泳池。",
     credit:"胡應湘 · 雲麥郭楊建築師事務所 · Arup",
     sources:[

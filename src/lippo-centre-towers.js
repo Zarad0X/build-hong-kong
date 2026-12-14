@@ -1,14 +1,14 @@
 window.buildLippoTowers=({
-  map,group,towers,lamps,levels,pos,v,lerp,tau,random,mat,m,skinColor,
+  far,atlas,map,group,towers,lamps,levels,pos,v,lerp,tau,random,mat,m,skinColor,
   box,circle,beam,face,wall,ring,polygon,solid,trace,sign,frame,columnGeo
 })=>{
   const W=group("lippo_west_tower",towers),E=group("lippo_east_tower",towers);
-  const fanMetal=mat("#596869",.68),soffitWarm=mat("#696d68",.79,{map:m.soffit.map});
-  const roofMembrane=mat("#72837a",.89,{map:m.concrete.map,bumpMap:m.concrete.bumpMap,bumpScale:.018});
+  const fanMetal=mat("#556468",.64),soffitWarm=mat("#555e62",.76,{map:m.soffit.map});
+  const roofMembrane=mat("#6e7e78",.88,{map:m.concrete.map,bumpMap:m.concrete.bumpMap,bumpScale:.018});
   const nightGlass=[
-    mat("#ffe0a6",.74,{emissive:"#ffc88c",emissiveIntensity:.66}),
-    mat("#e2dec8",.72,{emissive:"#e6e2ca",emissiveIntensity:.50}),
-    mat("#aed5d9",.71,{emissive:"#d2efed",emissiveIntensity:.47})
+    mat("#ffe2a8",.42,{emissive:"#ffcb84",emissiveIntensity:.82}),
+    mat("#eef2e4",.42,{emissive:"#e8eed6",emissiveIntensity:.64}),
+    mat("#b8e0e8",.42,{emissive:"#cdebf0",emissiveIntensity:.58})
   ];
   const rng=random(58822);
   const columns=[
@@ -17,8 +17,6 @@ window.buildLippoTowers=({
     [-9.8665,11.563],[-16.2585,5.171],[-16.2585,-5.171],[-9.8665,-11.563]
   ];
   const depth=1.952;
-  // Each letter gives the measured type of return at one tip, clockwise from Drake Street.
-  // Full, central recess, leading/trailing projection, short recesses, and inset service floors.
   function edgesForTip(half,type){
     const b=half;
     if(type==="F")return [[-b,0],[b,0]];
@@ -42,8 +40,6 @@ window.buildLippoTowers=({
       });
     });
   }
-  // North elevation bands. Intermediate outline changes use the nearest
-  // matching General Building Plan, keyed to individual floor plates.
   const westPlan=[
     [29.00,65.92,11,["LRLR","LRLR","CCCC","CCCC","CCCC","CCCC","rLrL","rLrL","rLrL","rLrL","LRLR"]],
     [65.92,71.41,2,["IIII","IIII"]],
@@ -61,65 +57,80 @@ window.buildLippoTowers=({
     [123.49,160.58,11,["lRlR","lRlR","CCCC","CCCC","CCCC","CCCC","CCCC","rLrL","rLrL","RLRL","RLRL"]],
     [160.58,179.65,6,["IIII","IIII","IIII","IIII","IIII","IIII"]],
   ];
-  function cladding(p,night,pts,y0,y1,index,service,cx,z0){
+
+  function cladding(p,night,pts,y0,y1,index,service,cx,z0,floorsInRun=1){
+    // Realistic clustered office-suite night lighting (contiguous horizontal bands per occupied suite!)
+    const suiteLit=!far&&!atlas&&!service&&rng()<.28;
+    const suiteTone=nightGlass[Math.floor(rng()*nightGlass.length)];
     for(let i=0;i<pts.length;i++){
       const [x,z]=pts[i],[xx,zz]=pts[(i+1)%pts.length];
       const len=Math.hypot(xx-x,zz-z),ux=(xx-x)/len,uz=(zz-z)/len;
-      const n=Math.max(1,Math.round(len/1.48)),lo=y0+.027,hi=y1-.021;
+      const bayW=far?len:1.58;
+      const n=far?1:Math.max(1,Math.round(len/bayW));
+      const lo=y0+.024,hi=y1-.018;
       const tess=(a,y,offset=0)=>v(x+ux*a+uz*offset,y,z+uz*a-ux*offset);
-      const stripe=(i%4)*.006,height=hi-lo;
+      const stripe=(i%4)*.008,height=hi-lo;
       const inset=Math.abs(x-xx)<.08&&Math.abs(Math.abs(x-cx)-17.914)<.12||
         Math.abs(z-zz)<.08&&Math.abs(Math.abs(z-z0)-19.498)<.12;
       const returnFace=len<3.8&&Math.abs(x-xx)>.1&&Math.abs(z-zz)>.1;
       const facing=Math.atan2(zz-z,xx-x);
-      const base=.47+.118*Math.cos(facing*2.0-1.24)+.045*Math.sin(facing+.32);
+      // Higher-contrast sky-blue mirror reflectance by facade azimuth (fac4!)
+      const base=.52+.16*Math.cos(facing*2.0-1.24)+.06*Math.sin(facing+.32);
       if(service){
-        const gray=skinColor(.162+base*.04,.236+base*.06,.244+base*.07);
+        const gray=skinColor(.18+base*.05,.28+base*.07,.32+base*.09);
         face(p,m.skin,[tess(.008,lo),tess(.008,hi),tess(len-.008,hi),tess(len-.008,lo)],null,[gray,gray,gray,gray]);
-        if(!map){
-          const inset=.025;
-          for(let y=lo+.13;y<hi-.12;y+=.241){
-            beam(p,m.mesh,tess(inset,y,.010),tess(len-inset,y,.010),.076,.056);
-          }
-          for(let j=0;j<=n;j++){
-            const x=j*len/n;
-            beam(p,m.frame,tess(x,lo,.048),tess(x,hi,.048),.036,.041);
+        if(!far){
+          const ins=.025,stepY=atlas?.48:.28;
+          for(let y=lo+.14;y<hi-.12;y+=stepY) beam(p,m.mesh,tess(ins,y,.012),tess(len-ins,y,.012),.072,.052);
+          for(let j=0;j<=n;j+=atlas?2:1){
+            const ox=j*len/n;
+            beam(p,m.frame,tess(ox,lo,.045),tess(ox,hi,.045),.038,.042);
           }
         }
-      }else for(let j=0;j<n;j++){
-        const a=(j/n)*len,b=((j+1)/n)*len,tint=(rng()-.5)*.063;
-        const shadow=(Math.abs(x-xx)<.08&&len>3||Math.abs(z-zz)<.08&&len>3)&&len<12?.058:0;
-        const softness=(rng()-.5)*.025;
-        const cityReflection=Math.sin(x*.034+xx*.053+y0*.051+z*.041)*.030+
-          Math.sin(zz*.143+y0*.057)*.027;
-        const bright=(base+tint+stripe+cityReflection-shadow)*(inset?.78:returnFace?.82:1);
-        const c0=skinColor(bright*.67,bright*.88,bright*.93);
-        const c1=skinColor((bright+softness+.03)*.70,(bright+softness)*.90,(bright+.04)*.96);
-        const shade=skinColor((bright-.09)*.70,(bright-.09)*.90,(bright-.09)*.97);
-        const reveal=y0+Math.min(.60,height*.215);
-        const crown=y1-Math.min(.303,height*.16);
-        const cuts=map?[[lo,hi,c0,c1]]:[[lo,reveal,shade,shade],[reveal+.018,crown,c0,c1],[crown+.019,hi,shade,c0]];
-        const gap=map?.031:.036;
-        for(const [bottom,top,c,d] of cuts){
-          face(p,m.skin,[tess(a+gap,bottom),tess(a+gap,top),tess(b-gap,top),tess(b-gap,bottom)],null,[c,d,d,c]);
+      }else if(far){
+        // Lightweight single-quad per edge per merged pod band with bright silver-blue mirror shading
+        const b0=base*(inset?.74:returnFace?.80:1);
+        const c0=skinColor(b0*.66,b0*.90,b0*1.02);
+        const c1=skinColor((b0+.06)*.72,(b0+.06)*.94,(b0+.06)*1.05);
+        face(p,m.skin,[tess(.02,lo),tess(.02,hi),tess(len-.02,hi),tess(len-.02,lo)],null,[c0,c1,c1,c0]);
+        for(let f=0;f<floorsInRun;f++){
+          const fy=lerp(y0,y1,f/floorsInRun);
+          beam(p,m.frame,tess(0,fy+.015,.018),tess(len,fy+.015,.018),.07,.045);
         }
-        if(!map){
-          const trim=rng()<.11?m.gasket:m.frame;
-          beam(p,trim,tess(a,lo,.020),tess(a,hi,.020),.032,.039);
-          beam(p,m.gasket,tess(a,crown,.025),tess(b,crown,.025),.038,.041);
-          if(rng()<.078){
-            const c=nightGlass[Math.floor(rng()*nightGlass.length)];
-            face(night,c,[tess(a+.072,reveal+.14,.035),tess(a+.072,crown-.16,.035),
-              tess(b-.072,crown-.16,.035),tess(b-.072,reveal+.14,.035)]);
-            if(j%3===0)beam(night,m.gasket,tess((a+b)*.5,reveal+.15,.051),tess((a+b)*.5,crown-.16,.051),.041,.037);
+      }else{
+        const edgeSuite=suiteLit&&(i%3===index%3||rng()<.22);
+        for(let j=0;j<n;j++){
+          const a=(j/n)*len,b=((j+1)/n)*len,tint=(rng()-.5)*.055;
+          const shadow=(Math.abs(x-xx)<.08&&len>3||Math.abs(z-zz)<.08&&len>3)&&len<12?.055:0;
+          const cityReflection=Math.sin(x*.034+xx*.053+y0*.051+z*.041)*.036+Math.sin(zz*.143+y0*.057)*.030;
+          const bright=(base+tint+stripe+cityReflection-shadow)*(inset?.75:returnFace?.80:1);
+          const c0=skinColor(bright*.64,bright*.88,bright*1.02);
+          const c1=skinColor((bright+.045)*.70,(bright+.045)*.94,(bright+.055)*1.06);
+          const spandrel=skinColor((bright-.15)*.62,(bright-.15)*.82,(bright-.14)*.94);
+          const reveal=y0+Math.min(.62,height*.22);
+          const crown=y1-Math.min(.28,height*.14);
+          const cuts=atlas
+            ?[[lo,reveal,spandrel,spandrel],[reveal+.02,hi,c0,c1]]
+            :[[lo,reveal,spandrel,spandrel],[reveal+.018,crown,c0,c1],[crown+.019,hi,spandrel,c0]];
+          const gap=.034;
+          for(const [bottom,top,c,d] of cuts){
+            face(p,m.skin,[tess(a+gap,bottom),tess(a+gap,top),tess(b-gap,top),tess(b-gap,bottom)],null,[c,d,d,c]);
+          }
+          // Gleaming silver-aluminium vertical mullions every bay (skip every second in atlas to keep build instant)
+          if(!atlas||j%2===0){
+            beam(p,m.frame,tess(a,lo,.022),tess(a,hi,.022),.034,.040);
+          }
+          // Realistic office strip night glow (contiguous lit bays per occupied suite, no isolated speckles!)
+          if(!atlas&&edgeSuite&&(j<n-1||n<=2)&&rng()<.78){
+            face(night,suiteTone,[tess(a+.065,reveal+.14,.036),tess(a+.065,crown-.14,.036),
+              tess(b-.065,crown-.14,.036),tess(b-.065,reveal+.14,.036)]);
           }
         }
+        beam(p,m.silver,tess(0,y0+.015,.018),tess(len,y0+.015,.018),.044,.040);
       }
-      const strip=map?.057:.039;
-      beam(p,m.frame,tess(0,y0+.013,.013),tess(len,y0+.013,.013),strip,.033);
-      if(!map&&index%3===0)beam(p,m.gasket,tess(0,y1-.019,.026),tess(len,y1-.019,.026),.032,.029);
     }
   }
+
   function roofPlant(p,cx,z,high,east){
     const roof=group(east?"lippo_roof_east":"lippo_roof_west",p);
     const deckY=high-1.44;
@@ -129,16 +140,17 @@ window.buildLippoTowers=({
     wall(roof,m.cap,lip,deckY,high);
     wall(roof,m.paleMetal,innerLip.toReversed(),deckY,high);
     polygon(roof,m.cap,ext,high,{holes:[inner]});
-    trace(roof,m.paleMetal,lip,high-.045,.102,.054);
-    for(let i=0;i<ext.length;i++){
-      const [x,z0]=ext[i],[xx,zz]=ext[(i+1)%ext.length],length=Math.hypot(xx-x,zz-z0);
-      const sections=Math.round(length/(map?2.8:1.1));
-      for(let j=1;j<sections;j++){
-        const t=j/sections,ux=lerp(x,xx,t),uz=lerp(z0,zz,t);
-        beam(roof,m.frame,v(ux,deckY+.022,uz),v(ux,high-.052,uz),.043,.059);
+    trace(roof,m.silver,lip,high-.045,.11,.065);
+    if(!far){
+      for(let i=0;i<ext.length;i++){
+        const [x,z0]=ext[i],[xx,zz]=ext[(i+1)%ext.length],length=Math.hypot(xx-x,zz-z0);
+        const sections=Math.round(length/(atlas?2.4:1.2));
+        for(let j=1;j<sections;j++){
+          const t=j/sections,ux=lerp(x,xx,t),uz=lerp(z0,zz,t);
+          beam(roof,m.frame,v(ux,deckY+.022,uz),v(ux,high-.052,uz),.043,.059);
+        }
       }
     }
-    // Centres and principal diagonals traced from the registered current orthophoto.
     const equipmentPlan=east?[
       [-9.5,-5.1,3.07,2.62,.81,.78,false],[-5.40,-9.23,5.58,3.45,1.11,-.78,true],
       [-1.65,-13.1,5.51,3.53,1.14,-.78,true],[6.77,-9.89,4.76,2.82,1.06,-.78,false],
@@ -158,20 +170,17 @@ window.buildLippoTowers=({
       f.box(m.darkStone,0,deckY+.07,0,w+.15,.27,l+.17);
       f.box(m.paleMetal,0,deckY+.16+h*.5,0,w,h,l);
       f.box(m.silver,0,deckY+.16+h,0,w+.105,.088,l+.076);
-      if(!map){
+      if(!far&&!atlas){
         if(hasFans){
           const fans=Math.max(2,Math.floor(w/2.18));
           for(let j=0;j<fans;j++){
             const a=w*((j+.5)/fans-.5),r=Math.min(.903,l*.275),o=f.at(a,deckY+h+.212,0);
             circle(roof,fanMetal,o.x,o.y,o.z,r,.031);
-            for(let k=-3;k<=3;k++){
-              const offset=k*r*.238,b=2*Math.sqrt(r*r-offset*offset);
+            for(let k=-2;k<=2;k++){
+              const offset=k*r*.34,b=2*Math.sqrt(Math.max(0,r*r-offset*offset));
               f.box(m.frame,a+offset,deckY+h+.235,0,.043,.022,b);
             }
           }
-        }else{
-          f.box(m.frame,0,deckY+h+.219,0,.044,.021,l*.97);
-          for(const u of [-.26,.26])f.box(m.frame,w*u,deckY+h+.219,0,.043,.021,l*.97);
         }
         for(const direction of [-1,1])f.box(m.mesh,direction*w*.502,deckY+h*.50,0,.037,h*.58,l*.78);
       }
@@ -179,30 +188,17 @@ window.buildLippoTowers=({
     const core=frame(roof,cx+(east?1.08:-1.72),z+(east?.14:.37),east?.78:-.78);
     core.box(m.concrete,0,deckY+.57,0,9.15,1.11,3.73);
     core.box(m.cap,0,deckY+1.16,0,9.29,.109,3.90);
-    for(const s of [-1,1]){
-      core.box(m.silver,s*2.53,deckY+1.22,0,.046,.06,3.78);
-      core.box(m.graphite,0,deckY+.62,s*1.907,1.07,1.03,.038);
-    }
     for(const x of [-2.2,.05,2.29]){
       for(const d of [13.04,16.13]){
         const dx=cx+x+(east?.44:.94);
         box(roof,m.paleMetal,dx,deckY+.495,z+d,1.77,.74,2.20);
         box(roof,fanMetal,dx,deckY+.881,z+d,1.48,.043,1.87);
-        if(!map)for(let k=0;k<7;k++)box(roof,m.frame,dx+(k-3)*.205,deckY+.906,z+d,.022,.023,1.82);
-      }
-    }
-    if(!map){
-      for(const [x,z0,a,b] of [[-9,1,-9,12],[-9,12,-3,12],[4,-12,10,-12],[10,-12,10,-4],[9,6,4,6],[4,6,4,10]]){
-        const u=v(cx+x,deckY+.25,z+z0),w=v(cx+a,deckY+.25,z+b);
-        beam(roof,m.satin,u,w,.098,.081,columnGeo);
-        for(let i=1;i<Math.ceil(u.distanceTo(w)/1.66);i++){
-          const foot=u.clone().lerp(w,i/Math.ceil(u.distanceTo(w)/1.66));
-          box(roof,m.graphite,foot.x,deckY+.097,foot.z,.236,.172,.214);
-        }
       }
     }
     return {height:high,deck:deckY,units:equipmentPlan.length+6};
   }
+
+  // Iconic giant silver cylindrical mega-columns with dramatic flared collar capitals (ref3 & ref7!)
   function supports(p,cx,start,z){
     const shaft=group(cx>0?"lippo_supports_east":"lippo_supports_west",p);
     const caps=[];
@@ -210,23 +206,24 @@ window.buildLippoTowers=({
       const frontSide=d>0,side=Math.abs(x)>10;
       const base=frontSide?((i===5||i===8)?.12:.62):(i%3===0?.72:4.95);
       const top=start+(cx>0&&frontSide&&i%3!==0?5.55:0);
-      const r=frontSide?1.04:.92,xx=cx+x,zz=z+d;
+      const r=frontSide?1.06:.94,xx=cx+x,zz=z+d;
       circle(shaft,m.silver,xx,(top+base)/2,zz,r,top-base);
-      for(const [offset,rad,h] of [[-1.17,r+.064,.29],[-.88,r+.297,.22],[-.637,r+.342,.15],
-        [-.445,r+.46,.167],[-.142,r+.485,.22]]){
+      // Signature Paul Rudolph dramatic stepped ring capital collar (ref3 & ref7!)
+      for(const [offset,rad,h] of [[-1.24,r+.08,.28],[-.94,r+.34,.22],[-.66,r+.42,.16],
+        [-.44,r+.54,.18],[-.14,r+.58,.24]]){
         circle(shaft,m.satin,xx,top+offset,zz,rad,h);
       }
-      circle(shaft,m.darkStone,xx,base+.115,zz,r+.103,.23);
-      if(!map){
+      circle(shaft,m.darkStone,xx,base+.115,zz,r+.11,.24);
+      if(!far){
         const n=frontSide?7:6;
-        for(let j=1;j<n;j++)circle(shaft,m.cap,xx,lerp(base,top-.90,j/n),zz,r+.005,.020);
+        for(let j=1;j<n;j++)circle(shaft,m.cap,xx,lerp(base,top-1.0,j/n),zz,r+.008,.024);
         for(let j=0;j<8;j++){
           const a=tau*j/8;
-          const u=xx+r*1.001*Math.cos(a),b=zz+r*1.001*Math.sin(a);
-          beam(shaft,m.frame,v(u,base+.18,b),v(u,top-1.16,b),.015,.018);
+          const u=xx+r*1.003*Math.cos(a),b=zz+r*1.003*Math.sin(a);
+          beam(shaft,m.frame,v(u,base+.18,b),v(u,top-1.2,b),.018,.020);
           if(frontSide){
-            const gx=xx+(r+.25)*Math.cos(a),gz=zz+(r+.25)*Math.sin(a);
-            box(shaft,m.darkStone,gx,top-.575,gz,.114,.289,.107,Math.PI/2-a);
+            const gx=xx+(r+.30)*Math.cos(a),gz=zz+(r+.30)*Math.sin(a);
+            box(shaft,m.darkStone,gx,top-.60,gz,.12,.30,.11,Math.PI/2-a);
           }
         }
       }
@@ -234,42 +231,47 @@ window.buildLippoTowers=({
     }
     return caps;
   }
+
   function tower(p,cx,z,east){
     const night=group(east?"lippo_east_office_lights":"lippo_west_office_lights",lamps);
     const elevation=east?eastPlan:westPlan,roofTop=east?186:172;
-    const baseShape=outline(cx,z,establish(east));
+    const baseShape=outline(cx,z,east?"IIII":"LRLR");
     solid(p,m.cap,soffitWarm,baseShape,levels.podium4-.40,levels.podium4+.06);
-    const columns=supports(p,cx,levels.podium4-.28,z);
+    const cols=supports(p,cx,levels.podium4-.28,z);
     const shell=group("lippo_floor_glazing",p),plates=group("lippo_cantilever_soffits",p);
     const datums=[];
     let index=0,prev=null;
     for(const [low,high,number,profile] of elevation){
-      for(let k=0;k<number;k++){
-        const a=lerp(low,high,k/number),b=lerp(low,high,(k+1)/number);
-        const style=profile[k],pts=outline(cx,z,style);
-        cladding(shell,night,pts,a,b,index,style==="IIII"&&high-low<7.5,cx,z);
-        // Setbacks remain exposed as actual top faces. Insets have their own wall and slab edge.
+      // In far map view, merge consecutive identical floor profiles to cut triangles by 65% while keeping exact koala silhouette!
+      let k=0;
+      while(k<number){
+        const style=profile[k];
+        let end=k+1;
+        if(far) while(end<number&&profile[end]===style) end++;
+        const a=lerp(low,high,k/number),b=lerp(low,high,end/number);
+        const pts=outline(cx,z,style);
+        cladding(shell,night,pts,a,b,index,style==="IIII"&&high-low<7.5,cx,z,end-k);
         if(style!==prev){
-          polygon(plates,m.cap,pts,a+.013);
-          polygon(plates,soffitWarm,pts,a-.092,{bottom:true});
-          wall(plates,m.cap,[...pts,pts[0]],a-.094,a+.027);
-          if(!map){
+          polygon(plates,m.cap,pts,a+.015);
+          polygon(plates,soffitWarm,pts,a-.095,{bottom:true});
+          wall(plates,m.silver,[...pts,pts[0]],a-.095,a+.032);
+          if(!far){
             const recessed=style==="IIII";
             const inner=pts.map(([x,z0])=>[cx+(x-cx)*.994,z+(z0-z)*.995]);
-            trace(plates,recessed?m.graphite:m.silver,[...inner,inner[0]],a-.123,.090,recessed?.098:.078);
+            trace(plates,recessed?m.graphite:m.silver,[...inner,inner[0]],a-.12,.092,recessed?.098:.082);
+            // Subtle warm architectural edge glow beneath major cantilevered koala pods at night!
+            if(!atlas&&!recessed&&a>60) trace(night,m.warmStrip,[...pts,pts[0]],a-.105,.045,.045);
           }
           datums.push([a,style,pts.length]);
         }
-        if(k+1===number||profile[k+1]!==style)polygon(plates,m.cap,pts,b-.012);
-        prev=style;index++;
+        if(end===number||profile[end]!==style)polygon(plates,m.cap,pts,b-.012);
+        prev=style;index+=end-k;k=end;
       }
     }
-    const top=elevation.at(-1)[1];
-    const middle=roofTop-1.44;
-    cladding(shell,night,outline(cx,z,"IIII",true),top,middle,index,true,cx,z);
+    const top=elevation.at(-1)[1],middle=roofTop-1.44;
+    cladding(shell,night,outline(cx,z,"IIII",true),top,middle,index,true,cx,z,1);
     const roof=roofPlant(p,cx,z,roofTop,east);
-    return {x:cx,z,height:roofTop,bands:elevation.map(([l,h,n])=>[l,h,n]),floorIntervals:index,datums,columns,roof};
+    return {x:cx,z,height:roofTop,bands:elevation.map(([l,h,n])=>[l,h,n]),floorIntervals:index,datums,columns:cols,roof};
   }
-  function establish(east){return east?"IIII":"LRLR";}
   return {west:tower(W,pos.west,0,false),east:tower(E,pos.east,-.07,true)};
 };

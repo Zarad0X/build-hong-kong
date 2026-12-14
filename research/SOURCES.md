@@ -148,6 +148,7 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [工務司署透視圖](<https://www.mplus.org.hk/tc/collection/objects/photograph-perspective-drawing-hong-kong-coliseum-19721983-hong-kong-ca15-1/>)
 - [建築剖面](<https://visuallexicon.wordpress.com/2017/10/10/hong-kong-coliseum/>)
 - [地圖輪廓](<https://www.openstreetmap.org/way/33613733>)
+- [現況外觀及廣場實景（Wikimedia Commons）](<https://commons.wikimedia.org/wiki/Category:Hong_Kong_Coliseum>)
 
 來源索引另有 3 筆檔名與網址對照。
 
@@ -185,6 +186,7 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [中庭座席及行人動線](<https://webmedia.westkowloon.hk/documents/xc_atrium_floorplan_202408.pdf>)
 - [建築師平面與剖面](<https://www.archdaily.com/912940/xiqu-centre-revery-architecture>)
 - [主樓輪廓](<https://www.openstreetmap.org/way/545997140>)
+- [外觀、中庭穹頂及夜景實景（Wikimedia Commons）](<https://commons.wikimedia.org/wiki/Category:Xiqu_Centre>)
 
 來源索引另有 7 筆檔名與網址對照。
 
@@ -197,6 +199,7 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [展館樓層及廣場導覽](<https://www.hkpm.org.hk/files/guide-map/HKPM_GuideMap_2024_V.24-1723445296.pdf>)
 - [主樓屋頂輪廓](<https://www.openstreetmap.org/way/791245504>)
 - [環評附圖，PDF 第 41–46 頁](<https://www.epd.gov.hk/eia/files/applications/en/pp_237/eia_1820/progress/action_170812/HKPM.pdf#page=42>)
+- [外觀、朱紅正門、廣場長廊與三座中庭實景（Wikimedia Commons）](<https://commons.wikimedia.org/wiki/Category:Hong_Kong_Palace_Museum>)
 
 來源索引另有 9 筆檔名與網址對照。
 
@@ -263,6 +266,7 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [基座地圖定位](<https://www.openstreetmap.org/way/323202868>)
 - [第九號公共碼頭雨棚](<https://www.canon.com.hk/en/club/article/itemDetail.do?itemId=10316>)
 - [第十號公共碼頭現況照片](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Public_Pier_10,_Central_2025.jpg>)
+- [維基共享資源香港摩天輪日夜景實景](<https://commons.wikimedia.org/wiki/Category:Hong_Kong_Observation_Wheel>)
 
 來源索引另有 10 筆檔名與網址對照。
 
@@ -348,6 +352,7 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [二座中層幕牆凹口](<https://www.mplus.org.hk/en/collection/objects/twenty-second-to-twenty-fifth-floor-plan-tower-two-bond-centre-now-lippo-centre-19841988-queensway-admiralty-hong-kong-ca16-7-29/>)
 - [海濱側入口、大堂和水池構造草圖](<https://www.mplus.org.hk/en/collection/archives/drawings-bond-centre-now-lippo-centre-19841988-queensway-admiralty-hong-kong-ca8-7-1/>)
 - [地政總署地形圖及建築輪廓](<https://static.csdi.gov.hk/csdi-webpage/apidoc/TopographicMapAPI>)
+- [維基共享資源力寶中心現況與瀑布實景](<https://commons.wikimedia.org/wiki/Category:Lippo_Centre,_Hong_Kong>)
 
 來源索引另有 14 筆檔名與網址對照。
 
@@ -417,6 +422,7 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [62樓餐廳實景](<https://www.discoverhongkong.com/eng/place-to-go/travel.guide-the-grand-buffet.html>)
 - [7 樓高程](<https://www.tpb.gov.hk/en/papers/MPC/HK/A-H5-412/A-H5-412B%20Appendix-b.pdf#page=36>)
 - [CTBUH 高度](<https://www.skyscrapercenter.com/building/id/1325>)
+- [維基共享資源合和中心外觀、入口與夜景實景](<https://commons.wikimedia.org/wiki/Category:Hopewell_Centre>)
 - [2026 年皇后大道東入口照片](<https://commons.wikimedia.org/wiki/File:HK_WC_灣仔_Wan_Chai_合和中心_Hopewell_Centre_mall_ground_floor_entrance_January_2026_N13P_01.jpg>)
 
 來源索引另有 197 筆檔名與網址對照。

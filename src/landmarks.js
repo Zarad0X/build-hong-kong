@@ -42,7 +42,7 @@ window.HK_LANDMARKS = [
   {
     id:"donki", name:"銅鑼灣 DON DON DONKI", short:"銅鑼灣 DONKI", english:"DON DON DONKI · Pearl City", district:"銅鑼灣", year:2020,
     coordinates:[114.185835,22.280999], pinCoordinates:[114.1857147,22.2812616],
-    heading:-19.15, height:108, breadth:96, color:"#f4c443",
+    heading:-19.15, height:108, breadth:96, closeUp:[96,30,78], color:"#f4c443",
     shape:"百德新街黃色拱門左邊是有頂通道，店門在通道內側。",
     credit:"名珠城店 · 百德新街 22–36 號",
     sources:[["門店官方資料","https://www.donki.com/en/store/shop_list.php?pref=53"],["開幕外觀存檔","https://ppih.co.jp/news/pdf/news_200623.pdf#page=2"],["入口實景","https://www.hongkong-ouchi.com/donki-cwb-daybefore/"],["轉角實景","https://www.leasinghub.com/building/jp-plaza-1108"],["珠城大廈輪廓","https://www.openstreetmap.org/way/171882806"]],
@@ -68,7 +68,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"victoria", name:"維園網球區", english:"Victoria Park Tennis Centre", district:"銅鑼灣", year:1981,
-    coordinates:[114.18966065,22.2828654], heading:-35.7, height:17, breadth:157, color:"#549db7",
+    coordinates:[114.18966065,22.2828654], heading:-35.7, height:17, breadth:157, closeUp:[157,30,78], color:"#549db7",
     shape:"削角看台環抱藍色主場，兩側外場沿公園步道排列。",
     credit:"維多利亞公園 · 興發街一號",
     sources:[["維園平面圖","https://www.lcsd.gov.hk/en/parks/vp/download/stp_parkmap.pdf"],
@@ -229,7 +229,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"taikwun", name:"大館（前中區警署建築群）", short:"大館", english:"Tai Kwun", district:"中環", year:2018,
-    coordinates:[114.154026,22.281277], heading:23.30, height:41.2, breadth:148, color:"#bca58e",
+    coordinates:[114.154026,22.281277], heading:23.30, height:41.2, breadth:148, closeUp:[148,30,78], color:"#bca58e",
     shape:"荷李活道的警察總部、營房和法院沿山勢圍住檢閱廣場。走過大館里，較高的監獄操場由石牆、舊監房及兩座鑄鋁外牆的新館圍合。",
     credit:"古蹟活化 · Herzog & de Meuron、Rocco Design、Purcell · 荷李活道 10 號",
     sources:[["落成樓層平面、剖面與實景","https://www.herzogdemeuron.com/projects/296-tai-kwun-centre-for-heritage-art/"],
@@ -332,7 +332,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"cm", name:"中環街市", short:"中環街市", english:"Central Market", district:"中環", year:1939,
-    coordinates:[114.1554199,22.28402725], heading:-37.83295, height:18, breadth:98.44, color:"#d6bd9d",
+    coordinates:[114.1554199,22.28402725], heading:-37.83295, height:18, breadth:98.44, closeUp:[98,30,78], color:"#d6bd9d",
     shape:"流線形圓角與帶狀鋼窗保留 1939 年街市的輪廓。皇后大道中一側接入一樓，德輔道中一側可上兩條行人天橋。中央天井旁保留水磨石大樓梯與六類舊檔。",
     credit:"香港工務司署 · 市區重建局 · AGC Design 活化 · 德輔道中 80 號／皇后大道中 93 號",
     sources:[
@@ -429,7 +429,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"western", name:"西港城", english:"Western Market", district:"上環", year:1906,
-    coordinates:[114.15036835,22.28731051], heading:15.24, height:18.4, breadth:53, color:"#9e5d4e",
+    coordinates:[114.15036835,22.28731051], heading:15.24, height:18.4, breadth:53, closeUp:[53,30,78], color:"#9e5d4e",
     shape:"前上環街市北座的四座紅磚角塔圍住中式筒瓦屋頂。德輔道中的電車沿東側轉彎。室內依翻修前照片重建布藝商場與架在桁架下的大舞臺。",
     credit:"1906 年落成 · 法定古蹟 · 模型取材自 2025 年翻修前資料",
     sources:[

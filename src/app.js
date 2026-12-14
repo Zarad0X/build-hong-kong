@@ -367,7 +367,8 @@
       if(place.id==="boc")lods.push(window.createBocMapLod(options));
       // The first landmarks have their thresholds in the table above; newer ones carry
       // them as `closeUp` in landmarks.js: [reference span in metres, mid pixels, close pixels].
-      else if(levels[place.id]??place.closeUp)lods.push(window.createLandmarkLod(options,levels[place.id]??place.closeUp));
+      // A generator that has not adopted makeHKFinishes has no finished exterior to swap in.
+      else if((levels[place.id]??place.closeUp)&&model.userData.facade)lods.push(window.createLandmarkLod(options,levels[place.id]??place.closeUp));
     }
     // The surrounding city is extruded here from the map's own building outlines, one
     // outline at a time, so that any outline standing where a model stands can be left out.

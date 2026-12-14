@@ -215,25 +215,18 @@
     });
   }
 
-  function overview(allLandmarks) {
+  // The overview is always the harbour: Yau Tsim Mong and the north shore of the island.
+  // Fitting every landmark from Tai O to Tseung Kwan O leaves the middle of the view at sea.
+  function overview(animate) {
     showDetails(null);
     if(!ready) return;
-    let bounds=new maplibregl.LngLatBounds(harbourBounds);
-    const view={
+    map.fitBounds(harbourBounds,{
       bearing:is3D?baseBearing:0,
       pitch:is3D?basePitch:0,
       padding:smallScreen()?{top:65,bottom:63,left:48,right:49}:{top:85,bottom:62,left:97,right:64},
       maxZoom:14.05,
-      duration:duration(allLandmarks?900:0)
-    };
-    if(allLandmarks){
-      const all=new maplibregl.LngLatBounds(harbourBounds);
-      for(const place of landmarks) all.extend(place.coordinates);
-      // From Tai O to Tseung Kwan O does not fit a narrow screen at the lowest zoom;
-      // clamping there would centre the view on open sea, so stay on the harbour.
-      if(map.cameraForBounds(all,view)?.zoom>=map.getMinZoom()) bounds=all;
-    }
-    map.fitBounds(bounds,view);
+      duration:duration(animate?900:0)
+    });
   }
 
   function addRegionLabels() {

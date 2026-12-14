@@ -533,8 +533,8 @@ window.HK_LANDMARKS = [
       ["《對環》銅雕照片","https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E6%80%A1%E5%92%8C%E5%A4%A7%E5%BB%88_Jardine_House_Double_Oval_November_2020_SS2.jpg"],
       ["地圖輪廓","https://www.openstreetmap.org/way/42293714"]
     ],
-    views:[["orbit","整幢"],["entrance","康樂廣場正門"],["windows","圓窗與鋁板"],["plant","百葉機電層"],["crown","塔頂與斜屋面"],["piers","斜墩基座"],["sculpture","《對環》銅雕"],["walkway","行人天橋"],["south","干諾道中立面"]],
-    scenery:["jardine_plaza","jardine_double_oval","jardine_walkway"],
+    views:[["orbit","整幢"],["entrance","康樂廣場正門"],["windows","圓窗與鋁板"],["plant","百葉機電層"],["crown","塔頂與斜屋面"],["piers","斜墩基座"],["sculpture","《對環》銅雕"],["south","干諾道中立面"]],
+    scenery:["jardine_plaza","jardine_double_oval"],
     shadows:true,
     azimuth:.62, focusZoom:16.6, pinBearing:200
   }

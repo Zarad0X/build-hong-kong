@@ -17,7 +17,7 @@ window.buildJardine=detail=>{
   const hk=window.makeHKFinishes(root,detail);
   const group=name=>{const part=new T.Group();part.name=name;root.add(part);return part;};
   const tower=group("jardine_tower"),base=group("jardine_base"),crown=group("jardine_crown");
-  const plaza=group("jardine_plaza"),art=group("jardine_double_oval"),walkway=group("jardine_walkway");
+  const plaza=group("jardine_plaza"),art=group("jardine_double_oval");
 
   const bay=3.8,storey=178.54/52,columns={long:12,short:7},corner=2.0;
   const width=columns.long*bay+2*corner,depth=columns.short*bay+2*corner;
@@ -26,7 +26,8 @@ window.buildJardine=detail=>{
   const parapet=2.0,roofRise=3.0,crownHeight=parapet+roofRise,baseHeight=178.54-crownHeight-(rows+plainRows)*storey;
   const firstRow=baseHeight+plainRows*storey,eave=firstRow+rows*storey;
   const joint=.045,recess=.38,outer=1.0,frame=.95,inner=.9;
-  const round=map?14:44;
+  // The map draws the same parts as the viewer, with fewer segments in each circle.
+  const round=map?16:44;
 
   // ---- Materials
   const aluminium=new T.MeshStandardMaterial({color:"#c6cacb",roughness:.48,metalness:.55});
@@ -92,7 +93,7 @@ window.buildJardine=detail=>{
   const perFloor=2*(columns.long+columns.short),total=perFloor*rows;
   const panels=instanced(tower,"jardine_window_panels",panelGeometry,aluminium,total);
   const reveals=instanced(tower,"jardine_window_reveals",revealGeometry,reveal,total);
-  const frames=map?null:instanced(tower,"jardine_window_frames",frameGeometry,backing,total);
+  const frames=instanced(tower,"jardine_window_frames",frameGeometry,backing,total);
   const panes=instanced(tower,"jardine_window_glass",paneGeometry,glass,total-perFloor);
   const vents=instanced(tower,"jardine_plant_louvres",paneGeometry,louvre,perFloor);
   let cursor=0,pane=0,vent=0;
@@ -102,7 +103,7 @@ window.buildJardine=detail=>{
       const along=(column-(face.count-1)/2)*bay;
       put(panels,cursor,face,along,y);
       put(reveals,cursor,face,along,y);
-      if(frames) put(frames,cursor,face,along,y);
+      put(frames,cursor,face,along,y);
       cursor++;
       if(row===louvred) put(vents,vent++,face,along,y);
       else put(panes,pane++,face,along,y);
@@ -178,7 +179,7 @@ window.buildJardine=detail=>{
   pierSpots.forEach(([face,along],index)=>put(piers,index,face,along,0));
 
   // The main entrance is in the middle of the north face: two doors, reached by eight granite risers.
-  if(!map){
+  {
     const doors=group("jardine_entrance");
     const doorway=depth/2-setback;
     for(const x of [-4.1,4.1]){
@@ -209,7 +210,7 @@ window.buildJardine=detail=>{
   // Henry Moore, Double Oval (1966), bronze, about 5.5 m long: two thick rings with oval
   // openings, one behind the other, on a stepped plinth in a shallow pool north-east of the
   // entrance. Shaped from two photographs of its south side; the far side is not verified.
-  function ringForm(across,tall,girth,swell,lean,deep,segments=map?20:56,sides=map?10:26){
+  function ringForm(across,tall,girth,swell,lean,deep,segments=map?32:56,sides=map?14:26){
     const points=[],indices=[];
     for(let i=0;i<=segments;i++){
       const turn=i/segments*Math.PI*2;
@@ -266,59 +267,6 @@ window.buildJardine=detail=>{
     pole.position.set(-(width/2+8.5),6.75,z);
     plaza.add(pole);
   }
-  // Bus stops along Connaught Road Central on the south side.
-  for(const x of [-37.9,-26,-11.8,-.1,6.2]){
-    const post=new T.Mesh(new T.CylinderGeometry(.05,.05,2.7,8),steel);
-    post.position.set(x,1.35,-23.6);
-    const sign=new T.Mesh(box,new T.MeshStandardMaterial({color:"#c7352e",roughness:.6}));
-    sign.scale.set(.5,.62,.05);sign.position.set(x,2.45,-23.6);
-    plaza.add(post,sign);
-  }
-
-  // The Central Elevated Walkway passes west of the tower and bridges to its west entrance,
-  // with stairs down to the plaza and to Connaught Road. Routes are from OpenStreetMap;
-  // the deck level, width and roof are estimates from photographs.
-  const deck=5.6,span=4.6;
-  const roofing=new T.MeshStandardMaterial({color:"#d5d8d6",roughness:.6});
-  const railGlass=new T.MeshStandardMaterial({color:"#7fa3ad",roughness:.2,metalness:.2,transparent:true,opacity:.42});
-  function bridge(x0,z0,x1,z1){
-    const length=Math.hypot(x1-x0,z1-z0),turn=Math.atan2(x1-x0,z1-z0);
-    const run=new T.Group();
-    run.position.set((x0+x1)/2,0,(z0+z1)/2);run.rotation.y=turn;
-    const floor=new T.Mesh(box,stone);floor.scale.set(span,.5,length);floor.position.y=deck-.25;
-    const roof=new T.Mesh(box,roofing);roof.scale.set(span+.5,.22,length);roof.position.y=deck+3.05;
-    run.add(floor,roof);
-    for(const side of [-1,1]){
-      const rail=new T.Mesh(box,railGlass);rail.scale.set(.05,1.15,length);rail.position.set(side*span/2,deck+.58,0);
-      run.add(rail);
-    }
-    for(let along=-length/2+2;along<=length/2-1.5;along+=9){
-      const column=new T.Mesh(box,stone);column.scale.set(.7,deck-.5,.7);column.position.set(0,(deck-.5)/2,along);
-      run.add(column);
-      if(map) continue;
-      for(const side of [-1,1]){
-        const post=new T.Mesh(box,steel);post.scale.set(.12,3,.12);post.position.set(side*span/2,deck+1.5,along);
-        run.add(post);
-      }
-    }
-    walkway.add(run);
-  }
-  function stair(x0,z0,x1,z1){
-    const steps=map?8:22,length=Math.hypot(x1-x0,z1-z0),turn=Math.atan2(x1-x0,z1-z0);
-    for(let step=0;step<steps;step++){
-      const tread=new T.Mesh(box,stone),t=(step+.5)/steps;
-      tread.scale.set(2.6,deck*(1-t),length/steps+.02);
-      tread.position.set(x0+(x1-x0)*t,deck*(1-t)/2,z0+(z1-z0)*t);
-      tread.rotation.y=turn;
-      walkway.add(tread);
-    }
-  }
-  bridge(42,-34,42,46);
-  bridge(width/2-setback+2.2,-7.4,39.7,-7.4);
-  bridge(44.3,9.3,60,9.3);
-  stair(41.8,20.5,32,20.9);
-  stair(39.6,-22,22.4,-23.1);
-
   // ---- Cameras for the viewer.
   root.userData.detailViews={
     entrance:{target:[0,5.5,depth/2-1],theta:.22,phi:1.5,distance:34,fieldOfView:58},
@@ -327,7 +275,6 @@ window.buildJardine=detail=>{
     crown:{target:[0,eave-4,0],theta:.62,phi:1.12,span:44,frameWidth:78},
     piers:{target:[width/2,baseHeight*.55,depth/2],theta:.85,phi:1.52,distance:40,fieldOfView:55},
     sculpture:{target:[-16.5,2.4,30.4],theta:3.5,phi:1.42,distance:15,fieldOfView:48},
-    walkway:{target:[40,deck,-4],theta:1.25,phi:1.2,distance:62,fieldOfView:50},
     south:{target:[0,90,0],theta:Math.PI,phi:1.5,span:196,frameWidth:70}
   };
   hk.finish();

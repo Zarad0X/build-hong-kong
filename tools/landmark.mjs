@@ -247,9 +247,11 @@ async function inspect(id){
     if(!picked) warnings.push(`${id}: could not find the model under the pointer on the map. If every group is listed in "scenery", nothing is left to click.`);
     await map("map-phone",true);
     // Close to the ground in front of the building, where the finished exterior has to hold up.
-    const front=(place.heading+180)*Math.PI/180,off=place.breadth*.75;
+    // A broad site is framed as if it were a single frontage, or the shot would not be close at all.
+    const frontage=Math.min(place.breadth,60);
+    const front=(place.heading+180)*Math.PI/180,off=place.breadth/2+frontage*.25;
     const near=[place.coordinates[0]+Math.sin(front)*off/(111320*Math.cos(place.coordinates[1]*Math.PI/180)),place.coordinates[1]+Math.cos(front)*off/110574];
-    await map("map-close",false,`#@${near[0].toFixed(6)},${near[1].toFixed(6)},${Math.min(19.6,Math.log2(72557/(place.breadth*1.5/800))).toFixed(2)},${Math.round(place.heading)},56`);
+    await map("map-close",false,`#@${near[0].toFixed(6)},${near[1].toFixed(6)},${Math.min(19.6,Math.log2(72557/(frontage*1.5/800))).toFixed(2)},${Math.round(place.heading)},56`);
     // Straight down with north up: does it sit on its plot, and does the front face the right street?
     const [lng,lat]=place.coordinates;
     const zoom=Math.min(19.6,Math.log2(72557/(place.breadth*2.4/800)));

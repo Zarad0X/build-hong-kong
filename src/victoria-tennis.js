@@ -3,8 +3,16 @@
   const T = window.THREE;
   const V = (x, y, z) => new T.Vector3(x, y, z);
 
-  window.buildVictoriaTennis = () => {
+  // detail: "map" is the distant model. It keeps every form and colour but draws each row of
+  // seats as two slabs, leaves out balusters, seat legs and tree branches, and uses coarser
+  // tubes and crowns. "mapExterior" replaces it when the map comes close and, like the viewer
+  // (no argument), carries every part and the surface finishes. What each choice rests on is
+  // in studio/landmarks/victoria.md.
+  window.buildVictoriaTennis = detail => {
+    const far = detail==="map";
     const model = new T.Group();
+    // Shadow flags are set per group at the end, so hk.finish() is not used here.
+    const hk = window.makeHKFinishes(model,detail);
     const centre = new T.Group();
     centre.name = "victoria_centre_court";
     const paths = new T.Group();
@@ -20,7 +28,7 @@
     const m = {
       concrete:matte(0x9eaaa6), riser:matte(0x657574), fascia:matte(0xcbd4d2),
       underside:matte(0x414e49), portal:matte(0x202f2f), metal:matte(0xb1c4c5,{metalness:.32,roughness:.53}),
-      structure:matte(0x738986), fillet:matte(0xe1e7de), yellow:matte(0xbba34d),
+      structure:matte(0x738986), steel:matte(0x738986), fillet:matte(0xe1e7de), yellow:matte(0xbba34d),
       walls:matte(0x17638c), apron:matte(0x176e9e),
       sideApron:matte(0x25789f), line:matte(0xe5ebdf),
       fence:matte(0x25473f), bitumen:matte(0x77756a), base:matte(0x3c5034),
@@ -29,6 +37,12 @@
       lamps:matte(0xf0ecdb), scoreboard:matte(0x161e21), blue:matte(0x1f6e87),
       greenSeats:matte(0x315950), blueSeats:matte(0x2d7095), endSeats:matte(0x3a6059)
     };
+    // Finishes take effect in the viewer and on the close map; from afar the plain colours stand in.
+    // Galvanised tube railings, painted steel masts and the green fence frames are metal.
+    hk.satin(m.metal,.3); hk.satin(m.steel,.2); hk.satin(m.fence,.16);
+    // Registered under one name in all three details, so the map can lend the distant model
+    // its reflection at middle distance.
+    hk.glass("victoria_glazing",m.glass,.4,8,2.6);
     const mix = (a,b,t) => [T.MathUtils.lerp(a[0],b[0],t),T.MathUtils.lerp(a[1],b[1],t)];
     let state = 719;
     const random = () => ((state = (Math.imul(state,1664525) + 1013904223) >>> 0) / 4294967296);
@@ -120,7 +134,7 @@
     const batches=new Map();
     const stamp=new T.Object3D();
     const cube=new T.BoxGeometry();
-    const shaft=new T.CylinderGeometry(1,1,1,7);
+    const shaft=far?new T.CylinderGeometry(1,1,1,4,1,true):new T.CylinderGeometry(1,1,1,7);
     const joint=new T.BoxGeometry();
     const seatProfile=new T.Shape().moveTo(-.44,-.48).lineTo(.44,-.48)
       .quadraticCurveTo(.5,-.48,.5,-.32).lineTo(.5,.30).quadraticCurveTo(.49,.50,.29,.50)
@@ -177,7 +191,8 @@
     const ringPoint=(a,b,s,t,u)=>mix(mix(a[s],a[(s+1)%8],u),mix(b[s],b[(s+1)%8],u),t);
     function rail(group,a,b,ya,yb,height=.98,spacing=1.14,levels=[.13,.53,1]) {
       const count=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/spacing);
-      for(let j=0;j<=count;j++) {
+      // The balusters are five centimetres thick: from afar only the rails themselves stay.
+      if(!far) for(let j=0;j<=count;j++) {
         const t=j/count, p=mix(a,b,t), y=T.MathUtils.lerp(ya,yb,t);
         strut(group,m.metal,lift(p,y),lift(p,y+height),.026);
       }
@@ -214,6 +229,20 @@
           const at=(i+.60)/rows;
           const a=hit(at,u0),b=hit(at,u1);
           const count=Math.floor(Math.hypot(a[0]-b[0],a[1]-b[1])/.51);
+          if(far) {
+            // From afar a row of seats reads as one band and its backs as another, in the mean
+            // of the seats' tints. Drawing the same random numbers keeps everything generated
+            // after the stands, the trees above all, identical in the three details.
+            let shade=0;
+            for(let j=0;j<count;j++) shade+=.84+random()*.25;
+            if(!count) continue;
+            const tint=new T.Color().setScalar(shade/count), trim=1-1/count;
+            const a2=hit((i+.83)/rows,u0), b2=hit((i+.83)/rows,u1);
+            const row=Math.atan2(b[0]-a[0],b[1]-a[1])-PI/2, backs=Math.atan2(b2[0]-a2[0],b2[1]-a2[1])-PI/2;
+            box(fixtures,seat,(a[0]+b[0])/2,y+.222,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1])*trim+.437,.074,.282,row,tint);
+            box(fixtures,seat,(a2[0]+b2[0])/2,y+.373,(a2[1]+b2[1])/2,Math.hypot(a2[0]-b2[0],a2[1]-b2[1])*trim+.427,.31,.072,backs,tint);
+            continue;
+          }
           for(let j=0;j<count;j++) {
             const q=(j+.5)/count;
             const p=mix(a,b,q), back=hit((i+.83)/rows,T.MathUtils.lerp(u0,u1,q));
@@ -302,9 +331,11 @@
         strut(fixtures,m.portal,[nx,y,z],[nx,y+1.08,z],.057);
         box(fixtures,m.metal,nx,y+1.096,z,.105,.038,.105);
       }
-      for(let j=0;j<12;j++) {
-        const u=-1+j/6, v=u+1/6, a=x+post*u,b=x+post*v, ya=height(u),yb=height(v);
-        quad(fixtures,net,[[a,y+.035,z],[b,y+.035,z],[b,y+yb,z],[a,y+ya,z]],[[j*2,0],[(j+1)*2,0],[(j+1)*2,2],[j*2,2]]);
+      // The top of the net sags in twelve steps; from afar two are enough.
+      const steps=far?2:12, cells=24/steps;
+      for(let j=0;j<steps;j++) {
+        const u=-1+j*2/steps, v=-1+(j+1)*2/steps, a=x+post*u,b=x+post*v, ya=height(u),yb=height(v);
+        quad(fixtures,net,[[a,y+.035,z],[b,y+.035,z],[b,y+yb,z],[a,y+ya,z]],[[j*cells,0],[(j+1)*cells,0],[(j+1)*cells,2],[j*cells,2]]);
         strut(fixtures,m.line,[a,y+ya,z],[b,y+yb,z],.027,true);
       }
       box(fixtures,m.line,x,y+.457,z,.051,.914,.033);
@@ -320,7 +351,7 @@
     }
     for(const sign of [-1,1]) {
       const x=sign*3.05;
-      strut(centre,m.structure,[x,8.03,-34.7],[x,12.73,-34.7],.205,true);
+      strut(centre,m.steel,[x,8.03,-34.7],[x,12.73,-34.7],.205,true);
       strut(fixtures,m.metal,[x,11.95,-34.95],[x+sign*.98,8.14,-36.2],.088,true);
     }
     box(centre,m.fascia,0,11.72,-34.77,9.2,3.96,1.02);
@@ -348,15 +379,17 @@
     function flood(x,z,height,turn,large) {
       const mast=large?.18:.095, baseY=large?.15:.083;
       box(fixtures,m.riser,x,.13,z,large?.8:.43,.26,large?.8:.43);
-      strut(fixtures,m.structure,[x,baseY,z],[x,height,z],mast);
+      strut(fixtures,m.steel,[x,baseY,z],[x,height,z],mast);
       const width=large?3.18:1.32, rows=large?3:2, columns=large?6:3;
-      box(fixtures,m.structure,x,height-.04,z,width,.12,.19,turn);
+      box(fixtures,m.steel,x,height-.04,z,width,.12,.19,turn);
+      // From afar the lamp housings merge into one bank behind the lamps.
+      if(far) box(fixtures,m.steel,x,height,z,width-(large?.16:.15),rows*(large?.37:.28)-(large?.07:.06),.23,turn);
       if(large) for(const s of [-1,1]) strut(fixtures,m.metal,[x,height-2.5,z],
         [x+s*1.35*Math.cos(turn),height-.04,z-s*1.35*Math.sin(turn)],.037);
       for(let a=0;a<columns;a++) for(let b=0;b<rows;b++) {
         const s=width*((a+.5)/columns-.5), y=height+(b-(rows-1)/2)*(large?.37:.28);
         const cx=x+Math.cos(turn)*s, cz=z-Math.sin(turn)*s;
-        box(fixtures,m.structure,cx,y,cz,large?.37:.29,large?.3:.22,.23,turn);
+        if(!far) box(fixtures,m.steel,cx,y,cz,large?.37:.29,large?.3:.22,.23,turn);
         box(fixtures,m.lamps,cx+Math.sin(turn)*.126,y,cz+Math.cos(turn)*.126,large?.31:.245,large?.25:.185,.038,turn);
       }
     }
@@ -465,14 +498,15 @@
     path([[-17.3,55.6],[-17.2,70.8]],3.6);
     path([[35.4,77],[35.4,70.5],[34.9,64.5],[36,60.5],[38.4,57.2]],2.85);
     // Circular paving junction on the approach from Hing Fat Street.
-    const junction=new T.Mesh(new T.CircleGeometry(8.7,64),matte(0xa39780));
+    const junction=new T.Mesh(new T.CircleGeometry(8.7,far?24:64),matte(0xa39780));
     junction.rotation.x=-PI/2; junction.position.set(47.3,.054,66.35); paths.add(junction);
     for(const radius of [8.41,6.8,4.74,2.55]) {
-      const course=new T.Mesh(new T.RingGeometry(radius-.075,radius+.075,64),m.kerb);
+      const course=new T.Mesh(new T.RingGeometry(radius-.075,radius+.075,far?24:64),m.kerb);
       course.rotation.x=-PI/2; course.position.set(47.3,.062,66.35); paths.add(course);
     }
 
-    const canopy=new T.IcosahedronGeometry(1,3);
+    // 320 facets a crown close up, 80 from afar: the same lumps, sampled more coarsely.
+    const canopy=new T.IcosahedronGeometry(1,far?1:3);
     const treeColor=[];
     const p=canopy.attributes.position;
     const color=new T.Color();
@@ -493,7 +527,7 @@
         const az=i*2.399+random()*.85;
         const cx=x+Math.cos(az)*r*.51,cz=z+Math.sin(az)*r*.51;
         const cy=base+r*(.31+random()*.44),w=r*(.53+random()*.23);
-        strut(paths,m.bark,[x,base*.69,z],[cx,cy,cz],.066+r*.012);
+        if(!far) strut(paths,m.bark,[x,base*.69,z],[cx,cy,cz],.066+r*.012);
         instance(paths,m.foliage,canopy,V(cx,cy,cz),V(w,w*.82,w*.93),az,undefined,shade);
       }
       instance(paths,m.foliage,canopy,V(x,base+r*.91,z),V(r*.73,r*.68,r*.73),random()*PI,undefined,shade);
@@ -513,7 +547,7 @@
       const turn=x<-76?PI/2:0;
       for(const dz of [-.22,.22]) box(paths,m.kerb,x,.47,z+dz,1.63,.1,.13,turn);
       box(paths,m.structure,x,.21,z,1.45,.42,.24,turn);
-      strut(paths,m.structure,[x+.73,.06,z+1.66],[x+.73,3.15,z+1.66],.064);
+      strut(paths,m.steel,[x+.73,.06,z+1.66],[x+.73,3.15,z+1.66],.064);
       box(paths,m.concrete,x+.73,3.17,z+1.66,.31,.1,.26);
     }
 

@@ -996,9 +996,10 @@
       setView(views.some(([id])=>id===requestedView)?requestedView:views[0]?.[0]??"orbit");
     }
 
-    const usage=matchMedia("(pointer: coarse)").matches?"單指旋轉 · 雙指平移與縮放 · 點兩下復位":"拖曳旋轉 · 右鍵拖曳平移 · 滾輪縮放 · 雙擊復位";
+    const usage=matchMedia("(pointer: coarse)").matches?"單指旋轉 · 雙指平移與縮放 · 點兩下對準該處":"拖曳旋轉 · 右鍵或 Shift 拖曳平移 · 滾輪縮放 · 雙擊對準該處";
     function setView(view){
       currentView=view;
+      cancelAnimationFrame(drift);cancelAnimationFrame(glide);
       const box=new T.Box3();
       model.updateWorldMatrix(true,true);
       model.traverseVisible(part=>{
@@ -1101,16 +1102,24 @@
     }
 
     new ResizeObserver(draw).observe(stage);
-    // One pointer turns the model. The right button, Shift or a second finger slides the view
-    // instead, and zooming holds whatever is under the pointer in place, so a doorway at the
-    // foot of a tower can be brought to the middle of the picture and looked at closely.
+    // The controls follow the usual model-viewer conventions:
+    //   drag to orbit (the model follows the hand, and keeps drifting briefly on release),
+    //   right, middle or Shift drag to slide the view, wheel or pinch to zoom at the pointer,
+    //   double-click a spot to bring it to the centre and move in, double-click empty space
+    //   or the reset button to return to the view's own framing.
     const pointers=new Map(),across=vector(),upward=vector();
-    let pinch=0;
+    const ray=new T.Raycaster(),aim=new T.Vector2();
+    let pinch=0,drift=0,glide=0,spin={x:0,y:0};
     const metresPerPixel=()=>{
       const h=stage.clientHeight||1;
       return activeCamera===eyeLevel?2*distance*Math.tan(T.MathUtils.degToRad(eyeLevel.fov)/2)/zoom/h
         :Math.max(span,frameWidth/(stage.clientWidth/h))/zoom/h;
     };
+    function settle(){cancelAnimationFrame(drift);cancelAnimationFrame(glide);drift=glide=0;}
+    function orbit(dx,dy){
+      theta-=dx*.007;
+      phi=T.MathUtils.clamp(phi-dy*.007,.06,1.78);
+    }
     function slide(dx,dy){
       activeCamera.updateMatrixWorld();
       across.setFromMatrixColumn(activeCamera.matrixWorld,0);
@@ -1122,13 +1131,35 @@
       const frame=canvas.getBoundingClientRect();
       const x=clientX-frame.left-frame.width/2,y=clientY-frame.top-frame.height/2;
       const before=metresPerPixel();
-      zoom=T.MathUtils.clamp(zoom*factor,.54,14);
+      zoom=T.MathUtils.clamp(zoom*factor,.5,16);
       const change=before-metresPerPixel();
       slide(x*change,-y*change);
     }
+    // Moves the centre of the view and the zoom together over a third of a second.
+    function glideTo(point,nextZoom){
+      settle();
+      const from=target.clone(),startZoom=zoom,started=performance.now();
+      const step=now=>{
+        const t=reduceMotion?1:Math.min(1,(now-started)/340),eased=1-(1-t)**3;
+        target.lerpVectors(from,point,eased);
+        zoom=startZoom+(nextZoom-startZoom)*eased;
+        draw();
+        glide=t<1?requestAnimationFrame(step):0;
+      };
+      glide=requestAnimationFrame(step);
+    }
+    function stepZoom(factor){
+      const frame=canvas.getBoundingClientRect();
+      settle();
+      zoomAt(factor,frame.left+frame.width/2,frame.top+frame.height/2);
+      draw();
+    }
     canvas.addEventListener("pointerdown",event=>{
+      settle();
       pointers.set(event.pointerId,{x:event.clientX,y:event.clientY,slide:event.button!==0||event.shiftKey});
       canvas.setPointerCapture(event.pointerId);
+      canvas.classList.toggle("is-sliding",event.button!==0||event.shiftKey);
+      spin={x:0,y:0};
       if(pointers.size===2){
         const [a,b]=[...pointers.values()];
         pinch=Math.hypot(a.x-b.x,a.y-b.y);
@@ -1150,21 +1181,62 @@
         const scale=metresPerPixel();
         slide(-dx*scale,dy*scale);
       }else{
-        theta-=dx*.011;
-        phi=T.MathUtils.clamp(phi+dy*.01,.18,1.82);
+        orbit(dx,dy);
+        spin={x:dx,y:dy};
       }
       draw();
     });
     for(const type of ["pointerup","pointercancel","lostpointercapture"])
-      canvas.addEventListener(type,event=>{pointers.delete(event.pointerId);pinch=0;});
+      canvas.addEventListener(type,event=>{
+        const pointer=pointers.get(event.pointerId);
+        if(!pointers.delete(event.pointerId)) return;
+        pinch=0;
+        canvas.classList.remove("is-sliding");
+        // A flick keeps turning and eases to rest.
+        if(type==="pointerup"&&!pointers.size&&!pointer.slide&&!reduceMotion&&Math.hypot(spin.x,spin.y)>5){
+          const coast=()=>{
+            spin.x*=.8;spin.y*=.8;
+            orbit(spin.x,spin.y);
+            draw();
+            drift=Math.hypot(spin.x,spin.y)>.25?requestAnimationFrame(coast):0;
+          };
+          drift=requestAnimationFrame(coast);
+        }
+      });
     canvas.addEventListener("contextmenu",event=>event.preventDefault());
     canvas.addEventListener("wheel",event=>{
       event.preventDefault();
-      zoomAt(Math.exp(-event.deltaY*.002),event.clientX,event.clientY);
+      settle();
+      // A trackpad pinch arrives as a wheel event with ctrlKey and small steps.
+      const step=T.MathUtils.clamp(event.deltaY,-160,160)*(event.ctrlKey?.012:event.deltaMode===1?.05:.0018);
+      zoomAt(Math.exp(-step),event.clientX,event.clientY);
       draw();
     },{passive:false});
-    // Back to the view's own framing.
-    canvas.addEventListener("dblclick",()=>{if(currentView) setView(currentView);});
+    canvas.addEventListener("dblclick",event=>{
+      const frame=canvas.getBoundingClientRect();
+      aim.set((event.clientX-frame.left)/frame.width*2-1,1-(event.clientY-frame.top)/frame.height*2);
+      activeCamera.updateMatrixWorld();
+      ray.setFromCamera(aim,activeCamera);
+      const hit=ray.intersectObject(model,true).find(({object})=>{
+        for(let node=object;node;node=node.parent) if(!node.visible) return false;
+        return true;
+      });
+      if(!hit){if(currentView) setView(currentView);return;}
+      const point=hit.point.clone();
+      roam.clampPoint(point,point);
+      glideTo(point,Math.min(16,Math.max(zoom*2,2.5)));
+    });
+    document.getElementById("zoom-in").addEventListener("click",()=>stepZoom(1.5));
+    document.getElementById("zoom-out").addEventListener("click",()=>stepZoom(1/1.5));
+    document.getElementById("reset-view").addEventListener("click",()=>{settle();if(currentView) setView(currentView);});
+    dialog.addEventListener("keydown",event=>{
+      if(!model||event.target.matches("input,button,a")&&!["+","=","-","0"].includes(event.key)) return;
+      const turn={ArrowLeft:[-28,0],ArrowRight:[28,0],ArrowUp:[0,-22],ArrowDown:[0,22]}[event.key];
+      if(turn){event.preventDefault();settle();orbit(...turn);draw();}
+      else if(event.key==="+"||event.key==="=") stepZoom(1.3);
+      else if(event.key==="-") stepZoom(1/1.3);
+      else if(event.key==="0"){settle();if(currentView) setView(currentView);}
+    });
     return {
       open,
       setView,

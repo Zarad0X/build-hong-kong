@@ -89,6 +89,8 @@ export async function openPage({width=1280,height=800,scale=1}={}){
   await send("Runtime.enable");
   const page={
     errors,
+    // Any other DevTools protocol command, for measurements.
+    send,
     async resize(w,h,ratio=1,mobile=false){
       await send("Emulation.setDeviceMetricsOverride",{width:w,height:h,deviceScaleFactor:ratio,mobile});
     },

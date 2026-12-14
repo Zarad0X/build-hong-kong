@@ -380,8 +380,15 @@
       model.rotation.y=turn;model.updateMatrixWorld(true);
       if(zoneBox.isEmpty()) return;
       const margin=6,x=model.position.x,z=model.position.z;
-      zones.push({x,z,cos:Math.cos(turn),sin:Math.sin(turn),
-        minX:zoneBox.min.x-x-margin,maxX:zoneBox.max.x-x+margin,minZ:zoneBox.min.z-z-margin,maxZ:zoneBox.max.z-z+margin});
+      const zone={x,z,cos:Math.cos(turn),sin:Math.sin(turn),
+        minX:zoneBox.min.x-x-margin,maxX:zoneBox.max.x-x+margin,minZ:zoneBox.min.z-z-margin,maxZ:zoneBox.max.z-z+margin};
+      zones.push(zone);
+      // A landmark built after the city around it was raised: redo the blocks that reach it.
+      const reach=Math.hypot(Math.max(-zone.minX,zone.maxX),Math.max(-zone.minZ,zone.maxZ));
+      for(let index=cityChunks.length-1;index>=0;index--){
+        const {centre,radius}=cityChunks[index];
+        if(Math.hypot(centre.x-x,centre.z-z)<radius+reach) dropChunk(index);
+      }
     }
     function covered(x,z){
       for(const zone of zones){
@@ -442,6 +449,15 @@
       for(const points of rings) for(const point of points) push(point.x,height,point.y,1.2);
       for(const face of T.ShapeUtils.triangulateShape(outer,rings.slice(1))) indices.push(roof+face[0],roof+face[1],roof+face[2]);
     }
+    function dropChunk(index){
+      const [gone]=cityChunks.splice(index,1);
+      city.remove(gone.mesh);gone.mesh.geometry.dispose();
+      for(const key of gone.keys) cityKeys.delete(key);
+      cityTriangles-=gone.triangles;
+      cityStale=true;
+      clearTimeout(cityTimer);
+      if(cityOn) cityTimer=setTimeout(scanCity,140);
+    }
     function finishBatch(){
       if(!batch?.indices.length){batch=null;return;}
       const geometry=new T.BufferGeometry();
@@ -452,7 +468,7 @@
       const mesh=new T.Mesh(geometry,cityMaterial);
       city.add(mesh);
       const triangles=batch.indices.length/3;
-      cityChunks.push({mesh,keys:batch.keys,triangles,centre:geometry.boundingSphere.center});
+      cityChunks.push({mesh,keys:batch.keys,triangles,centre:geometry.boundingSphere.center,radius:geometry.boundingSphere.radius});
       cityTriangles+=triangles;
       batch=null;
       // Far districts are let go once the total grows; they are rebuilt when revisited.
@@ -464,11 +480,7 @@
           const distance=(chunk.centre.x-cx)**2+(chunk.centre.z-cz)**2;
           if(distance>reach){reach=distance;farthest=index;}
         });
-        const [gone]=cityChunks.splice(farthest,1);
-        city.remove(gone.mesh);gone.mesh.geometry.dispose();
-        for(const key of gone.keys) cityKeys.delete(key);
-        cityTriangles-=gone.triangles;
-        cityStale=true;
+        dropChunk(farthest);
       }
       map.triggerRepaint();
     }
@@ -510,26 +522,50 @@
       map.on("moveend",scanCity);
       scanCity();
     }
-    // Build nearest landmarks first and yield between them so the map stays responsive.
+    // Landmarks in or near the view are built first, a few per frame, and `done` runs when
+    // they stand. The rest follow one at a time while the page is idle, nearest first, so
+    // the opening seconds are not spent building places on the far side of the territory.
     function buildAll(done){
-      const centre=maplibregl.MercatorCoordinate.fromLngLat(map.getCenter(),0);
-      const distance=place=>{
+      const queue=[...landmarks],total=queue.length;
+      const span=place=>{
+        const centre=maplibregl.MercatorCoordinate.fromLngLat(map.getCenter(),0);
         const here=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates,0);
-        return (here.x-centre.x)**2+(here.y-centre.y)**2;
+        return Math.hypot(here.x-centre.x,here.y-centre.y)/metre;
       };
-      const queue=[...landmarks].sort((a,b)=>distance(a)-distance(b));
-      const first=current&&queue.indexOf(current);
-      if(first>0) queue.unshift(...queue.splice(first,1));
-      const total=queue.length;
+      const inView=place=>{
+        const distance=span(place);
+        if(place===current||distance<1800) return true;
+        if(distance>14000) return false;
+        const canvas=map.getCanvas(),point=map.project(place.coordinates);
+        return point.x>-.35*canvas.clientWidth&&point.x<1.35*canvas.clientWidth&&point.y>-.35*canvas.clientHeight&&point.y<1.35*canvas.clientHeight;
+      };
+      const nearestFirst=list=>list.sort((a,b)=>(a===current?-1:b===current?1:span(a)-span(b)));
+      const urgent=nearestFirst(queue.filter(inView)),rest=queue.filter(place=>!urgent.includes(place));
+      const report=()=>{
+        const left=urgent.length+rest.length;
+        progress.hidden=!left;
+        progress.firstElementChild.style.transform=`scaleX(${1-left/total})`;
+        map.triggerRepaint();
+      };
+      const whenIdle=window.requestIdleCallback?work=>requestIdleCallback(work,{timeout:700}):work=>setTimeout(work,90);
+      function later(){
+        if(!rest.length) return;
+        whenIdle(()=>{
+          nearestFirst(rest);
+          // Building takes a frame or more. While the view is moving, whether by the visitor's
+          // hand or in the opening turn, only what is coming into sight is worth a dropped frame.
+          if(map.isMoving()&&!inView(rest[0])){setTimeout(later,250);return;}
+          addLandmark(rest.shift());
+          report();
+          later();
+        });
+      }
       function step(){
         const started=performance.now();
-        do addLandmark(queue.shift());
-        while(queue.length&&performance.now()-started<8);
-        progress.hidden=!queue.length;
-        progress.firstElementChild.style.transform=`scaleX(${1-queue.length/total})`;
-        map.triggerRepaint();
-        if(queue.length) requestAnimationFrame(step);
-        else done();
+        while(urgent.length&&performance.now()-started<8) addLandmark(urgent.shift());
+        report();
+        if(urgent.length) requestAnimationFrame(step);
+        else{done();later();}
       }
       step();
     }
@@ -560,6 +596,9 @@
         ground=window.buildTstGround(true);
         ground.position.copy(sitePoint);ground.scale.setScalar(siteScale);
         scene.add(ground);ground.updateMatrixWorld(true);
+        // Paving, kerbs, street furniture and trees: several hundred static meshes that
+        // share a few dozen materials. None of it is clickable.
+        window.batchLandmarkForMap(ground,()=>true);
         ground.userData.facade.view.toLocal.copy(ground.matrixWorld).invert();
         ground.userData.alignStreet();
         map.triggerRepaint();
@@ -767,7 +806,9 @@
     const loadTimer=setTimeout(()=>{
       if(!ready) mapMessage.textContent="正在等候地圖圖磚。單體模型可從地標目錄開啟。";
     },6500);
-    map.on("load",()=>{
+    // The models do not depend on the base map's tiles, so they start as soon as the style
+    // is in place instead of waiting for the first tiles to arrive.
+    const begin=()=>{
       clearTimeout(loadTimer);
       addRegionLabels();
       let buildAll,startCity;
@@ -817,11 +858,13 @@
       else{opening=true;map.jumpTo(openingView());}
       buildAll(()=>{
         document.getElementById("map").dataset.ready="true";
-        // Every model now knows the ground it covers, so the city can be raised around them.
+        // The models in view now know the ground they cover, so the city can be raised around them.
         startCity();
         if(opening) startTour();
       });
-    });
+    };
+    if(map.isStyleLoaded()) begin();
+    else map.once("style.load",begin);
     map.on("error",event=>{
       if((!ready || !vectorDataSeen) && event.sourceId==="openmaptiles"){
         mapMessage.hidden=false;

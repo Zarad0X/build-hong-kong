@@ -34,17 +34,52 @@
     return Math.abs(x-mean)<=1e-5*mean&&Math.abs(y-mean)<=1e-5*mean&&Math.abs(z-mean)<=1e-5*mean;
   }
 
-  function batchable(mesh){
-    const material=mesh.material,geometry=mesh.geometry;
+  function plainMaterial(material){
+    if(!material||Array.isArray(material)||material.isShaderMaterial) return false;
+    if(material.transparent||material.blending!==T.NormalBlending||!material.depthTest) return false;
+    // A custom shader may read the mesh's own matrix, so it is left alone unless its
+    // author has marked it as depending on world position only.
+    return material.userData.mergeable===true||(!Object.hasOwn(material,"onBeforeCompile")&&!Object.hasOwn(material,"customProgramCacheKey"));
+  }
+  function plainMesh(mesh){
+    const geometry=mesh.geometry;
     if(!mesh.isMesh||mesh.isSkinnedMesh||mesh.isBatchedMesh||mesh.children.length) return false;
     if(!mesh.frustumCulled||mesh.layers.mask!==1||mesh.customDepthMaterial||mesh.customDistanceMaterial) return false;
     if(Object.hasOwn(mesh,"onBeforeRender")||Object.hasOwn(mesh,"onAfterRender")) return false;
-    if(!material||Array.isArray(material)||material.isShaderMaterial) return false;
-    if(material.transparent||material.blending!==T.NormalBlending||!material.depthTest) return false;
-    if(Object.hasOwn(material,"onBeforeCompile")||Object.hasOwn(material,"customProgramCacheKey")) return false;
     if(!geometry?.attributes?.position||Object.keys(geometry.morphAttributes).length) return false;
-    if(geometry.drawRange.start!==0||geometry.drawRange.count!==Infinity) return false;
+    return geometry.drawRange.start===0&&geometry.drawRange.count===Infinity;
+  }
+  const batchable=mesh=>plainMesh(mesh)&&plainMaterial(mesh.material);
+
+  // A mesh with one material per face group costs one draw per group. When every group
+  // uses a plain material, each group can leave as its own small geometry and be baked
+  // with everything else that shares that material.
+  function splittable(mesh){
+    const {material,geometry}=mesh;
+    if(!Array.isArray(material)||mesh.isInstancedMesh||!plainMesh(mesh)||!geometry.groups.length) return false;
+    for(const group of geometry.groups) if(!plainMaterial(material[group.materialIndex])) return false;
     return true;
+  }
+  function slice(geometry,group){
+    const total=geometry.index?geometry.index.count:geometry.attributes.position.count;
+    const start=group.start,end=Math.min(total,start+group.count);
+    const part=new T.BufferGeometry();
+    const order=[],slot=new Map();
+    for(let i=start;i<end;i++){
+      const vertex=geometry.index?geometry.index.array[i]:i;
+      if(!slot.has(vertex)){slot.set(vertex,order.length);order.push(vertex);}
+    }
+    for(const [name,source] of Object.entries(geometry.attributes)){
+      const size=source.itemSize,values=new source.array.constructor(order.length*size);
+      order.forEach((vertex,index)=>{for(let k=0;k<size;k++) values[index*size+k]=source.array[vertex*size+k];});
+      part.setAttribute(name,new T.BufferAttribute(values,size,source.normalized));
+    }
+    if(geometry.index){
+      const indices=new (order.length>65535?Uint32Array:Uint16Array)(end-start);
+      for(let i=start;i<end;i++) indices[i-start]=slot.get(geometry.index.array[i]);
+      part.setIndex(new T.BufferAttribute(indices,1));
+    }
+    return part;
   }
 
   // Largest edge of a part's bounding box in model metres. Parts are grouped by
@@ -136,6 +171,7 @@
     const pickable=[];
     const sized=[];
     const keep=(mesh,size)=>{sized.push({mesh,size});};
+    const split=[];
 
     function visit(node,scenery,ordered){
       if(!node.visible) return;
@@ -168,6 +204,10 @@
             return;
           }
         }
+        if(!ordered&&splittable(node)&&signature(node.geometry)){
+          split.push({node,scenery});
+          return;
+        }
         if(!scenery) pickable.push(node);
         if(!node.children.length&&node.layers.mask===1&&node.geometry?.attributes?.position&&!node.isSkinnedMesh)
           keep(node,featureSize(node,new T.Matrix4().multiplyMatrices(toLocal,node.matrixWorld)));
@@ -199,6 +239,19 @@
       if(!single) singles.set(key,single={...group,entries:[]});
       single.entries.push(entry);
     };
+    for(const {node,scenery} of split){
+      const local=new T.Matrix4().multiplyMatrices(toLocal,node.matrixWorld);
+      const flipped=node.matrixWorld.determinant()<0;
+      if(flipped) local.premultiply(mirror);
+      for(const part of node.geometry.groups){
+        const geometry=slice(node.geometry,part),layout=signature(geometry);
+        const size=span(geometry,local);
+        // Stands in for a mesh: bake() and place() only read its geometry.
+        const piece={geometry,isInstancedMesh:false,removeFromParent(){}};
+        pool({material:node.material[part.materialIndex],renderOrder:node.renderOrder,scenery,flipped,tier:sizeClass(size)},layout,{mesh:piece,matrix:local,size,piece:true});
+      }
+      node.removeFromParent();
+    }
     for(const group of shared.values()){
       const {entries}=group;
       if(group.flipped) for(const entry of entries) entry.matrix.premultiply(mirror);
@@ -271,7 +324,7 @@
     }
 
     for(const single of singles.values()){
-      if(single.entries.length<2){
+      if(single.entries.length<2&&!single.entries[0].piece){
         keep(single.entries[0].mesh,single.entries[0].size);
         if(!single.scenery) pickable.push(single.entries[0].mesh);
         continue;

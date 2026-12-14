@@ -43,6 +43,9 @@ window.makeHKFinishes=function(root,detail){
   }
   function shader(material,key,body,uniforms={},decl=""){
     material.customProgramCacheKey=()=>key;
+    // The shader works from world position and handles instancing, so the map may merge
+    // meshes that use it. See map-batching.js.
+    material.userData.mergeable=true;
     material.onBeforeCompile=s=>{
       Object.assign(s.uniforms,{hkLocal:{value:toLocal}},uniforms);
       s.vertexShader="varying vec3 hkWorld;varying vec3 hkPos;uniform mat4 hkLocal;\n"+s.vertexShader.replace("#include <project_vertex>",`

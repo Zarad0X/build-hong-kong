@@ -70,7 +70,7 @@ MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供，授權文件見 `src
 | `npm start` | 在 http://127.0.0.1:8765/ 提供 `src/` |
 | `npm run new -- <id> <中文名> "<English>" <經度>,<緯度>` | 建立一個可以立即顯示的新地標骨架 |
 | `npm run inspect -- <id>` | 檢查登記資料，量度模型，並把六向視圖、單體和地圖截圖存到 `shots/<id>/` |
-| `npm run thumb -- <id>` | 生成目錄縮圖（400 × 400，透明底） |
+| `npm run thumb -- <id>` | 生成目錄縮圖（160 × 160，透明底） |
 | `npm run outline -- <OSM way 編號或網址>` | 從 OpenStreetMap 輪廓算出中心座標、朝向、寬度和以米計的輪廓點 |
 | `npm run inspect -- --all` | 量度全部地標並列出警告，不截圖 |
 | `npm run studio -- find｜show｜init｜check｜review` | 查詢和檢查[經驗庫](../studio/EVOLUTION.md) |

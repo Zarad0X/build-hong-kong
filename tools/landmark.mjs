@@ -120,14 +120,22 @@ const sheet=(id,azimuth)=>`(()=>{${stage}
 const thumbnail=(id,azimuth,tall)=>`(()=>{${stage}
   const model=window.buildHongKongLandmark(${JSON.stringify(id)});
   const box=boundsOf(model),size=box.getSize(new T.Vector3());
-  const canvas=document.createElement("canvas");canvas.width=canvas.height=400;
+  // Drawn large and reduced: the list shows it at 52 CSS pixels, so 160 covers a 3x screen.
+  const canvas=document.createElement("canvas");canvas.width=canvas.height=640;
   const {renderer,scene}=stageFor(canvas,true);
   renderer.setClearColor(0x000000,0);
   scene.add(model);
   const camera=new T.OrthographicCamera();
   aim(camera,box,${azimuth},${tall?1.42:1.10},1,Math.hypot(size.x,size.z)*.86);
   renderer.render(scene,camera);
-  const data=canvas.toDataURL("image/png");
+  const small=document.createElement("canvas");small.width=small.height=160;
+  const pen=small.getContext("2d");
+  pen.imageSmoothingQuality="high";
+  // Two halvings keep thin edges cleaner than one jump from 640 to 160.
+  const half=document.createElement("canvas");half.width=half.height=320;
+  half.getContext("2d").drawImage(canvas,0,0,320,320);
+  pen.drawImage(half,0,0,160,160);
+  const data=small.toDataURL("image/png");
   renderer.dispose();renderer.forceContextLoss();
   return data;
 })()`;

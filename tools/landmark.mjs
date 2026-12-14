@@ -2,7 +2,9 @@
 //
 //   npm run new -- <id> <中文名> "<English name>" <longitude>,<latitude>
 //   npm run inspect -- <id>        checks, measurements and screenshots in shots/<id>/
+//   npm run inspect -- --all       measurements and warnings for every landmark, no pictures
 //   npm run thumb -- <id>          writes src/thumbs/<id>.png
+//   npm run outline -- <OSM way>   centre, heading and footprint in metres from OpenStreetMap
 //   npm start                      serves src/ at http://127.0.0.1:8765/
 //
 // inspect and thumb drive the Chrome already installed on the machine. See tools/browser.mjs.
@@ -208,31 +210,7 @@ async function inspect(id){
     for(const message of new Set(page.errors)) errors.push(`${id}: page error. ${String(message).split("\n")[0]}`);
   });
 
-  if(stats){
-    const {map,viewer}=stats;
-    const span=report=>report.max.map((value,axis)=>value-report.min[axis]);
-    const [across,tall,deep]=span(viewer);
-    const line=(label,report)=>`${label.padEnd(7)} ${String(report.triangles).padStart(9)} triangles  ${String(report.meshes).padStart(5)} meshes  ${String(report.materials).padStart(4)} materials  ${String(report.textures).padStart(3)} textures  built in ${report.milliseconds} ms`;
-    notes.push(line("map",map),line("viewer",viewer),
-      `size    ${across.toFixed(1)} m east-west, ${deep.toFixed(1)} m north-south, ${tall.toFixed(1)} m tall (viewer model, before heading)`,
-      `ground  lowest point y = ${viewer.min[1].toFixed(2)} m, highest y = ${viewer.max[1].toFixed(2)} m`,
-      `groups  ${viewer.groups.map(name=>name||"(unnamed)").join(", ")}`,
-      `views   in landmarks.js: ${(place.views??[]).map(view=>view[0]).join(", ")||"none"}  ·  cameras in detailViews: ${viewer.views.join(", ")||"none"}`);
-    if(viewer.groups.some(name=>!name)) warnings.push(`${id}: some top-level groups have no name.`);
-    if(viewer.min[1]<-1.5||viewer.min[1]>1) warnings.push(`${id}: the model's lowest point is at y = ${viewer.min[1].toFixed(2)} m. Ground level should be y = 0, unless this landmark has a basement, water or terrain below it.`);
-    const top=viewer.max[1];
-    if(Math.abs(top-place.height)/place.height>.15) warnings.push(`${id}: the model is ${top.toFixed(1)} m tall but landmarks.js says height ${place.height}. Correct whichever is wrong.`);
-    const footprint=Math.max(...[map.max[0]-map.min[0],map.max[2]-map.min[2]]);
-    if(footprint/place.breadth>1.8||footprint/place.breadth<.55) warnings.push(`${id}: the map model spans ${footprint.toFixed(0)} m but landmarks.js says breadth ${place.breadth}. breadth frames the viewer, so keep it close to the widest side.`);
-    if(map.triangles>450000) warnings.push(`${id}: the map model has ${map.triangles} triangles. Dozens of landmarks share the map, so aim well under 450,000 and keep fine detail for the viewer.`);
-    if(map.triangles>viewer.triangles*1.02) warnings.push(`${id}: the map model is heavier than the viewer model.`);
-    if(map.meshes>1500) warnings.push(`${id}: the map model has ${map.meshes} separate meshes. Share geometries and materials, or use InstancedMesh, so they can be merged.`);
-    for(const [view] of place.views??[]) if(view!=="orbit"&&!viewer.views.includes(view))
-      warnings.push(`${id}: view "${view}" is listed in landmarks.js but the generator's detailViews has no camera for it, so it shows the default framing.`);
-    const scenery=new Set(place.scenery??[]);
-    for(const name of scenery) if(!viewer.groups.includes(name)&&!map.groups.includes(name))
-      notes.push(`note    scenery "${name}" is not a top-level group; that is fine if it is a nested group or mesh name.`);
-  }
+  if(stats) judge(place,stats,warnings,notes);
   await writeFile(path.join(root,folder,"report.json"),JSON.stringify({id,stats,errors,warnings},null,2)+"\n");
 
   console.log(`\n${place.name} · ${place.english} (${id})\n`);
@@ -243,6 +221,116 @@ async function inspect(id){
   for(const error of errors) console.log("  FAIL  "+error);
   console.log(errors.length?`\n${errors.length} problem(s) to fix.`:warnings.length?`\nNo failures. ${warnings.length} warning(s) to read.`:"\nAll checks passed.");
   if(errors.length) process.exitCode=1;
+}
+
+// Turns raw measurements into the lines and warnings a person should read.
+function judge(place,stats,warnings,notes){
+  const id=place.id,{map,viewer}=stats;
+  const span=report=>report.max.map((value,axis)=>value-report.min[axis]);
+  const [across,tall,deep]=span(viewer);
+  const line=(label,report)=>`${label.padEnd(7)} ${String(report.triangles).padStart(9)} triangles  ${String(report.meshes).padStart(5)} meshes  ${String(report.materials).padStart(4)} materials  ${String(report.textures).padStart(3)} textures  built in ${report.milliseconds} ms`;
+  notes?.push(line("map",map),line("viewer",viewer),
+    `size    ${across.toFixed(1)} m east-west, ${deep.toFixed(1)} m north-south, ${tall.toFixed(1)} m tall (viewer model, before heading)`,
+    `ground  lowest point y = ${viewer.min[1].toFixed(2)} m, highest y = ${viewer.max[1].toFixed(2)} m`,
+    `groups  ${viewer.groups.map(name=>name||"(unnamed)").join(", ")}`,
+    `views   in landmarks.js: ${(place.views??[]).map(view=>view[0]).join(", ")||"none (the first landmarks keep theirs in app.js)"}  ·  cameras in detailViews: ${viewer.views.join(", ")||"none"}`);
+  if(viewer.groups.some(name=>!name)) warnings.push(`${id}: some top-level groups have no name.`);
+  if(viewer.min[1]<-1.5||viewer.min[1]>1) warnings.push(`${id}: the model's lowest point is at y = ${viewer.min[1].toFixed(2)} m. Ground level should be y = 0, unless this landmark has a basement, water or terrain below it.`);
+  const top=viewer.max[1];
+  if(Math.abs(top-place.height)/place.height>.15) warnings.push(`${id}: the model is ${top.toFixed(1)} m tall but landmarks.js says height ${place.height}. Correct whichever is wrong.`);
+  const footprint=Math.max(map.max[0]-map.min[0],map.max[2]-map.min[2]);
+  if(footprint/place.breadth>1.8||footprint/place.breadth<.55) warnings.push(`${id}: the map model spans ${footprint.toFixed(0)} m but landmarks.js says breadth ${place.breadth}. breadth frames the viewer, so keep it close to the widest side.`);
+  if(map.triangles>450000) warnings.push(`${id}: the map model has ${map.triangles} triangles. Dozens of landmarks share the map, so aim well under 450,000 and keep fine detail for the viewer.`);
+  if(map.triangles>viewer.triangles*1.02) warnings.push(`${id}: the map model is heavier than the viewer model.`);
+  if(map.meshes>1500) warnings.push(`${id}: the map model has ${map.meshes} separate meshes. Share geometries and materials, or use InstancedMesh, so they can be merged.`);
+  for(const [view] of place.views??[]) if(view!=="orbit"&&!viewer.views.includes(view))
+    warnings.push(`${id}: view "${view}" is listed in landmarks.js but the generator's detailViews has no camera for it, so it shows the default framing.`);
+}
+
+// Measures every landmark without taking pictures: a health check for the whole atlas.
+async function audit(){
+  const {errors,warnings,places}=await lintRegistry();
+  const rows=[];
+  await withAtlas(async(page,url)=>{
+    for(const place of places){
+      // A fresh page per landmark keeps one heavy model from starving the next.
+      await openAtlas(page,url+"?map=overview");
+      try{
+        const stats=await page.evaluate(measure(place.id));
+        judge(place,stats,warnings);
+        rows.push({id:place.id,...stats});
+      }catch(error){errors.push(`${place.id}: the generator threw. ${error.message.split("\n")[0]}`);}
+    }
+  });
+  await mkdir(path.join(root,"shots"),{recursive:true});
+  await writeFile(path.join(root,"shots","audit.json"),JSON.stringify({rows,errors,warnings},null,2)+"\n");
+  console.log("id".padEnd(12)+"map tris".padStart(10)+"viewer tris".padStart(13)+"map meshes".padStart(12)+"height".padStart(9)+"lowest y".padStart(10));
+  for(const {id,map,viewer} of rows)
+    console.log(id.padEnd(12)+String(map.triangles).padStart(10)+String(viewer.triangles).padStart(13)+String(map.meshes).padStart(12)+viewer.max[1].toFixed(1).padStart(9)+viewer.min[1].toFixed(2).padStart(10));
+  const sum=key=>rows.reduce((total,row)=>total+row[key].triangles,0);
+  console.log(`\n${rows.length} landmarks. Map models total ${sum("map")} triangles, viewer models ${sum("viewer")}. Details in shots/audit.json.\n`);
+  for(const warning of warnings) console.log("  warn  "+warning);
+  for(const error of errors) console.log("  FAIL  "+error);
+  if(errors.length) process.exitCode=1;
+}
+
+// Fetches one OpenStreetMap way and turns it into what a generator needs: the centre to
+// register, a heading that squares the model to its longest wall, and the outline in the
+// model's own metres.
+async function outline(reference){
+  const id=String(reference??"").match(/(\d+)\s*$/)?.[1];
+  assert(id,"Usage: npm run outline -- <OpenStreetMap way id or URL>\n  e.g. npm run outline -- https://www.openstreetmap.org/way/25604760\n  Find the way by right-clicking the building on openstreetmap.org and choosing Query features.");
+  let way;
+  try{
+    const reply=await fetch(`https://api.openstreetmap.org/api/0.6/way/${id}/full.json`,{headers:{"user-agent":"build-hong-kong-tools"}});
+    assert(reply.ok,reply.status===404||reply.status===410?"there is no such way":`the server replied ${reply.status}`);
+    const {elements}=await reply.json();
+    const nodes=new Map(elements.filter(element=>element.type==="node").map(node=>[node.id,node]));
+    const found=elements.find(element=>element.type==="way");
+    way={tags:found.tags,geometry:found.nodes.map(node=>nodes.get(node))};
+  }catch(error){throw new Error(`Could not read way ${id} from openstreetmap.org: ${error.message}. This command needs the network.`);}
+  assert(way.geometry.length>=4,`Way ${id} is not a closed outline.`);
+  const ring=way.geometry.slice(0,way.geometry[0].lat===way.geometry.at(-1).lat&&way.geometry[0].lon===way.geometry.at(-1).lon?-1:undefined);
+  const lat0=ring.reduce((sum,point)=>sum+point.lat,0)/ring.length,lon0=ring.reduce((sum,point)=>sum+point.lon,0)/ring.length;
+  const east=111320*Math.cos(lat0*Math.PI/180),south=-110574;
+  // East and south offsets in metres from the average point, then the area centroid.
+  let points=ring.map(point=>[(point.lon-lon0)*east,(point.lat-lat0)*south]);
+  let area=0,cx=0,cz=0;
+  points.forEach(([x,z],index)=>{
+    const [nx,nz]=points[(index+1)%points.length],cross=x*nz-nx*z;
+    area+=cross;cx+=(x+nx)*cross;cz+=(z+nz)*cross;
+  });
+  cx/=3*area;cz/=3*area;
+  points=points.map(([x,z])=>[x-cx,z-cz]);
+  let longest=0,bearing=0;
+  points.forEach(([x,z],index)=>{
+    const [nx,nz]=points[(index+1)%points.length],length=Math.hypot(nx-x,nz-z);
+    if(length>longest){longest=length;bearing=Math.atan2(nx-x,-(nz-z))*180/Math.PI;}
+  });
+  // With heading 0 the model's +X points east (bearing 90). Square +X to the longest wall.
+  let heading=((bearing-90)%180+180)%180;
+  if(heading>90) heading-=180;
+  const turn=heading*Math.PI/180;
+  const local=points.map(([e,s])=>[e*Math.cos(turn)+s*Math.sin(turn),-e*Math.sin(turn)+s*Math.cos(turn)]);
+  const xs=local.map(point=>point[0]),zs=local.map(point=>point[1]);
+  const round=value=>Math.round(value*100)/100;
+  const tags=way.tags??{};
+  console.log(`OpenStreetMap way ${id}${tags.name?` · ${tags.name}`:""}${tags["name:en"]?` · ${tags["name:en"]}`:""}
+  tags         ${["height","building:levels","roof:shape","roof:levels","start_date","addr:housenumber","addr:street"].filter(key=>tags[key]).map(key=>`${key}=${tags[key]}`).join("  ")||"none of height, building:levels, roof:shape, start_date"}
+
+For src/landmarks.js:
+  coordinates:[${(lon0+cx/east).toFixed(7)},${(lat0+cz/south).toFixed(7)}], heading:${round(heading)},
+  breadth:${Math.ceil(Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...zs)-Math.min(...zs)))},
+
+With that heading the model's +X runs along the longest wall (${longest.toFixed(1)} m). Check on the map which
+side is the front: if the entrance ends up on the wrong side, add or subtract 180.
+The footprint is ${(Math.max(...xs)-Math.min(...xs)).toFixed(1)} m along X and ${(Math.max(...zs)-Math.min(...zs)).toFixed(1)} m along Z, ${Math.abs(area/2).toFixed(0)} m² in plan.
+
+Outline in the model's own metres, [x, z], origin at the centre, for the generator:
+  const outline=${JSON.stringify(local.map(point=>point.map(round)))};
+
+The outline is © OpenStreetMap contributors (ODbL). Add the way's URL to the landmark's sources.
+An OSM height tag is a starting point, not a survey. Say so in the notes.`);
 }
 
 async function scaffold([id,name,english,at,...rest]){
@@ -301,12 +389,14 @@ Next:
 const [command,...args]=process.argv.slice(2);
 try{
   if(command==="new") await scaffold(args);
+  else if(command==="inspect"&&args[0]==="--all") await audit();
   else if(command==="inspect") await inspect(args[0]);
   else if(command==="thumb") await makeThumb(args[0]);
+  else if(command==="outline") await outline(args[0]);
   else if(command==="serve"){
     const server=await serve(source,Number(process.env.PORT)||8765);
     console.log(`Serving src/ at ${server.url}  (Ctrl+C to stop)`);
-  }else throw new Error("Use: new, inspect, thumb or serve. See the top of tools/landmark.mjs.");
+  }else throw new Error("Use: new, inspect, thumb, outline or serve. See the top of tools/landmark.mjs.");
 }catch(error){
   console.error(error.message);
   process.exitCode=1;

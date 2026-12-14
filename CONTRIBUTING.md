@@ -34,12 +34,16 @@ npm run new -- blue-house 藍屋 "Blue House" 114.1741,22.2741
 npm start
 ```
 
+To find where the building is and which way it faces, right-click it on [openstreetmap.org](https://www.openstreetmap.org/), choose *Query features*, open its way, and run `npm run outline -- <way id or URL>`. That prints the centre coordinates, a heading squared to the longest wall, and the outline in metres ready to paste into a generator.
+
 `npm run new` takes an id, the Chinese name, the English name and the longitude and latitude of the centre of the footprint. It writes a starter generator at `src/<id>.js`, registers it, and creates working notes at `studio/landmarks/<id>.md`. Open http://127.0.0.1:8765/#blue-house and a plain grey block is already standing on the map in the right place. From there you normally edit two files:
 
 - **`src/<id>.js`**, the generator. It returns a `THREE.Group` in metres with +X east, +Y up and +Z south, origin on the ground at the centre of the footprint. It receives `"map"` on the map, where the model should be lighter, and nothing in the single-model viewer. The starter file explains the conventions in its comments.
 - **The entry in `src/landmarks.js`**: names, district, year, heading, height, breadth, a one-line description, credit, source links, your name in `builtBy`, and the viewer buttons in `views`. Every field is described in [docs/architecture.md](docs/architecture.md).
 
-You should not need to touch `src/app.js`.
+You should not need to touch `src/app.js`. Source links go in the entry's `sources`; that is the only place they are required.
+
+The grey city blocks around your model are generated from the base map. Any block standing within about 6 m of your clickable geometry is removed automatically, so if you model only the main building its neighbours stay as grey blocks, and if you model the neighbours too, theirs give way.
 
 ## Seeing what you built
 

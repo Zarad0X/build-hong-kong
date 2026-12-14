@@ -1,5 +1,7 @@
 # Build Hong Kong · 給製作 Agent
 
+> English speakers: [CONTRIBUTING.md](CONTRIBUTING.md) covers the same workflow, commands and quality bar in English.
+
 這個專案用程式把香港一處一處建出來。目標是讓熟悉那個地方的人，從街道、側面、入口和屋頂都能認出它。建甚麼、建多大由貢獻者決定：一棟樓、一條街、一整片區都可以。
 
 網站文字用繁體中文。程式結構、登記欄位和生成器約定見[程式結構](docs/architecture.md)，動手前先讀一遍。
@@ -8,13 +10,13 @@
 
 每一步都有對應的命令。先 `npm ci`，並用 `git status` 確認沒有別人未完成的改動。
 
-1. **查**　`npm run studio -- find <地標ID或關鍵詞>` 找出相關的經驗記錄，用 `show <記錄名>` 讀適用條件和限制。只讀與這次有關的。再查[來源索引](research/SOURCES.md)和 `studio/landmarks/` 裏的既有筆記。
-2. **定**　先確定重現的年代和範圍，再定座標、朝向和主要尺寸。每個數字標明是實測、按圖推算，還是照片估計。沒有可靠比例時保留「估計」，不要填造實測數字。
+1. **查**　`npm run studio -- find <關鍵詞>` 找出相關的經驗記錄，用 `show <記錄名>` 讀適用條件和限制。全新的地標不會有自己的記錄，用構件類型搜，例如 `find 玻璃`、`find 入口`、`find 植被`；不帶關鍵詞會列出全部。`map-batching` 和 `architectural-finishes` 兩條與每個地標都有關。修改既有地標時再讀它在 `studio/landmarks/` 的筆記。
+2. **定**　先確定重現的年代和範圍，再定座標、朝向和主要尺寸。在 openstreetmap.org 上對建築按右鍵選 Query features 找到它的 way，執行 `npm run outline -- <way 編號或網址>`，得到中心座標、朝向、寬度和以米計的輪廓。高度和立面要另找來源。每個數字標明是實測、按圖推算，還是照片估計。沒有可靠比例時保留「估計」，不要填造實測數字。
 3. **起**　新地標執行 `npm run new -- <id> <中文名> "<English name>" <經度>,<緯度>`。它建立生成器、登記資料、縮圖佔位和工作筆記，地標立即出現在地圖和單體檢視。然後填好 `src/landmarks.js` 裏的那一項。
 4. **建**　按「體量與空洞 → 結構與分格 → 入口和周邊 → 材質與小物 → 植被及燈光」逐層做。方法按[製作手冊](studio/PLAYBOOK.md)裏的建築類型選。
 5. **看**　每做完一層就執行 `npm run inspect -- <id>`，打開 `shots/<id>/sheet.png`。那是同一個模型的四面、斜俯視和屋頂平面，與實景照片逐面對照。同時讀它報的尺寸、三角面數和警告。幾何錯位改模型，不要用貼圖遮蓋。
 6. **驗**　對照下面的完成度，如實說明做到哪一級。在 `npm start` 開的頁面上實際點選地圖上的模型、切換每個視角、縮到手機寬度再看一次。沒有測過的項目寫「待驗」。
-7. **記**　把尺寸依據和近似之處寫進 `studio/landmarks/<id>.md`，在 [docs/landmark-notes.md](docs/landmark-notes.md) 加一段給讀者看的說明，新來源補進[來源索引](research/SOURCES.md)。這次學到、下次能用上的做法，按[經驗庫](studio/EVOLUTION.md)的格式寫成記錄。
+7. **記**　來源連結寫在 `src/landmarks.js` 該項的 `sources`，這是唯一必填的來源記錄。尺寸依據和近似之處寫進 `studio/landmarks/<id>.md`，在 [docs/landmark-notes.md](docs/landmark-notes.md) 加一段給讀者看的說明。如果這個地方原本列在[想法清單](docs/WISHLIST.md)，把它刪掉。這次學到、下次能用上的做法，按[經驗庫](studio/EVOLUTION.md)的格式寫成記錄；沒有就不寫。`research/` 下的索引由維護者整理，貢獻者不必更新。
 8. **交**　執行 `npm test`、`npm run studio -- check`、`npm run build` 和 `npm run thumb -- <id>`。提交 PR 時附上 `sheet.png`、地圖截圖和單體截圖。一個 PR 只做一個地標或一個主題。
 
 ## 完成度

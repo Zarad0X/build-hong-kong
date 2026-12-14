@@ -45,7 +45,7 @@ The tools are aids, not limits. `references`, `outline` and `context` each fetch
 ## Rules
 
 - **No third-party files.** Photographs, drawings and meshes are for looking at. Record them as links; do not commit them, and do not upload a comparison image that contains someone else's photograph. Geometry and textures are generated in code.
-- **Signage as it stands.** Permanent names and signs on a building may be depicted. Use original placeholder artwork for posters, advertisements and artworks.
+- **Signage and public art as they stand.** Permanent names and signs on a building may be depicted. Artworks permanently installed in public and part of a place's identity, such as a sculpture in a plaza, should be modelled too, as accurately as the evidence allows, with the artist and title credited in the notes. Use original placeholder artwork for posters and advertisements, which change.
 - **Stay in your own landmark.** A new landmark is its generator file plus its entry in `src/landmarks.js`. Changes to shared code need their own explanation.
 - **Interface text in Traditional Chinese.**
 - **Keep the map fast.** The map version of a model should be lighter than the single-model version.

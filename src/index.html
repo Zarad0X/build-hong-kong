@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Build Hong Kong · 香港地標 3D 地圖</title>
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <link rel="icon" type="image/png" href="icon.png">
   <script defer src="vendor/maplibre-gl.js"></script>
   <script defer src="vendor/three.min.js"></script>
@@ -107,7 +107,7 @@
   <script defer src="rosewood.js"></script>
   <script defer src="tsim-sha-tsui.js?v=2"></script>
   <script defer src="models.js?v=41"></script>
-  <script defer src="app.js?v=51"></script>
+  <script defer src="app.js?v=52"></script>
 </head>
 <body>
 <div class="layout">
@@ -115,7 +115,7 @@
     <span class="masthead-mark" aria-hidden="true"><i></i><i></i><i></i></span>
     <div>
       <h1>Build<br class="desktop-break"> Hong Kong</h1>
-      <p>香港地標 3D 地圖</p>
+      <p>一座一座，把香港建出來</p>
     </div>
   </header>
   <aside class="catalog" aria-label="地標目錄">
@@ -139,16 +139,13 @@
     </header>
     <button type="button" id="waterfront" class="utility" aria-haspopup="dialog">尖沙咀海濱 <span aria-hidden="true">↗</span></button>
     <div class="map-actions" aria-label="地圖視角">
-      <div class="map-rotation" id="map-rotation" role="group" aria-label="旋轉地圖" hidden>
-        <button type="button" class="utility rotate-map" data-bearing-step="30" aria-label="向左旋轉地圖 30 度" title="向左旋轉（30°）"><span aria-hidden="true">↶</span></button>
-        <button type="button" class="utility rotate-map" data-bearing-step="-30" aria-label="向右旋轉地圖 30 度" title="向右旋轉（30°）"><span aria-hidden="true">↷</span></button>
-      </div>
       <button type="button" id="share" class="utility" aria-label="複製目前視角的連結">分享</button>
       <button type="button" id="overview" class="utility" aria-label="回到維港全覽">全覽</button>
       <button type="button" id="mode" class="utility" aria-pressed="true" aria-label="切換 2D 或 3D 地圖">3D</button>
     </div>
     <div id="map-message" class="map-message" role="status">正在載入地圖</div>
     <div id="build-progress" class="build-progress" aria-hidden="true" hidden><i></i></div>
+    <p id="view-hint" class="view-hint" hidden></p>
     <div id="hover-name" class="hover-name" aria-hidden="true" hidden></div>
     <section id="detail" class="detail" hidden aria-live="polite">
       <div class="place-text">

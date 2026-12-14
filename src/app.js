@@ -9,7 +9,7 @@
   const hoverName=document.getElementById("hover-name");
   const detail=document.getElementById("detail");
   const mode=document.getElementById("mode");
-  const mapRotation=document.getElementById("map-rotation");
+  const viewHint=document.getElementById("view-hint");
   const dialog=document.getElementById("inspector");
   const stage=document.getElementById("model-stage");
   const slider=document.getElementById("separation");
@@ -570,12 +570,20 @@
       });
     }
     window.addEventListener("blur",finishRotation);
-    for(const control of mapRotation.querySelectorAll("[data-bearing-step]")){
-      control.addEventListener("click",()=>{
-        map.jumpTo({bearing:map.getBearing()+Number(control.dataset.bearingStep)});
-      });
+    // Say once how to turn the view; it goes away as soon as the visitor has done it.
+    let turned=false;
+    try{turned=localStorage.getItem("hk-turned")==="1";}catch{}
+    if(!turned){
+      viewHint.textContent=matchMedia("(pointer: coarse)").matches?"雙指旋轉、上下滑動可改變視角":"按住右鍵拖曳可旋轉視角";
+      viewHint.hidden=false;
+      const learned=event=>{
+        if(!event.originalEvent) return;
+        viewHint.hidden=true;
+        map.off("rotatestart",learned);map.off("pitchstart",learned);
+        try{localStorage.setItem("hk-turned","1");}catch{}
+      };
+      map.on("rotatestart",learned);map.on("pitchstart",learned);
     }
-    mapRotation.hidden=false;
   }
 
   function startMap() {

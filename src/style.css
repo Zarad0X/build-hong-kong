@@ -62,11 +62,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .utility, .small-close { background: #14242e; border: 1px solid #4b5d64; border-radius: 8px; min-height: 39px; padding: 0 13px; font-weight: 650; font-size: .86rem; }
 .utility:hover, .small-close:hover { background: #253b46; }
 .utility[aria-pressed="true"] { color: var(--gold); border-color: #907555; }
-.map-rotation { display: flex; }
-.rotate-map { width: 40px; padding: 0; font-size: 1.24rem; line-height: 1; }
-.rotate-map:first-child { border-radius: 8px 0 0 8px; }
-.rotate-map:last-child { border-left: 0; border-radius: 0 8px 8px 0; }
-.rotate-map:focus-visible { position: relative; z-index: 1; }
 #map.is-rotating .maplibregl-canvas { cursor: grabbing; }
 #map.has-building-hover:not(.is-rotating) .maplibregl-canvas:not(:active) { cursor: pointer; }
 .map-message { position: absolute; z-index: 2; inset: 50% auto auto 50%; transform: translate(-50%, -50%); min-width: min(300px, 75%); text-align: center; padding: 14px; background: var(--panel-deep); border: 1px solid var(--line); border-radius: 8px; color: var(--muted); }
@@ -111,6 +106,9 @@ dialog::backdrop { background: #071017ab; backdrop-filter: blur(5px); }
 .sources a { color: #d3e4e9; font-size: .78rem; text-underline-offset: 3px; }
 .build-progress { position: absolute; z-index: 3; inset: 0 0 auto 0; height: 2px; pointer-events: none; }
 .build-progress i { display: block; height: 100%; background: var(--gold); transform-origin: left; transform: scaleX(0); transition: transform .2s ease-out; }
+.view-hint { position: absolute; z-index: 2; left: 50%; bottom: 46px; transform: translateX(-50%); pointer-events: none; white-space: nowrap; padding: 7px 13px; font-size: .8rem; letter-spacing: .05em; color: #d7e2e5;
+  background: #111f28e0; border: 1px solid #3f525b; border-radius: 999px; }
+.atlas:has(.detail:not([hidden])) .view-hint { display: none; }
 .hover-name { position: absolute; z-index: 2; top: 0; left: 0; pointer-events: none; white-space: nowrap; padding: 5px 9px; font-size: .8rem; font-weight: 650; letter-spacing: .04em;
   background: #111f28f2; border: 1px solid #54656b; border-radius: 7px; box-shadow: 0 6px 18px #09121a99; }
 /* On a wide screen the map stays put and the landmark list scrolls beside it. */
@@ -132,7 +130,6 @@ dialog::backdrop { background: #071017ab; backdrop-filter: blur(5px); }
   .scene-heading p { font-size: .56rem; }
   .scene-heading h2 { font-size: 1.25rem; margin-top: 4px; }
   .map-actions { top: 13px; right: 12px; }
-  .rotate-map { width: 36px; }
   .maplibregl-ctrl-top-right { top: 56px; right: 2px; }
   .catalog { padding: 19px 17px 23px; gap: 9px; }
   .catalog-header { border: 0; margin: 0 4px; padding: 0 0 5px; }
@@ -147,6 +144,7 @@ dialog::backdrop { background: #071017ab; backdrop-filter: blur(5px); }
   .detail .small-close { min-width: 28px; padding: 0 5px; }
   .inspect { font-size: .76rem; padding: 0 6px; }
   .sources { margin-left: 0; }
+  .view-hint { bottom: 74px; font-size: .74rem; }
 }
 @media (max-width: 380px) {
   .map-actions { gap: 5px; }

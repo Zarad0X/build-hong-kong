@@ -5,6 +5,8 @@
 //   npm run inspect -- --all       measurements and warnings for every landmark, no pictures
 //   npm run thumb -- <id>          writes src/thumbs/<id>.png
 //   npm run outline -- <OSM way>   centre, heading and footprint in metres from OpenStreetMap
+//   npm run outline -- "<name>"    search OpenStreetMap for the way
+//   npm run outline -- <way> --in <id>   another outline or street in a landmark's frame
 //   npm start                      serves src/ at http://127.0.0.1:8765/
 //
 // inspect and thumb drive the Chrome already installed on the machine. See tools/browser.mjs.
@@ -82,7 +84,7 @@ const measure=id=>`(()=>{${stage}
   return report;
 })()`;
 
-const sheet=(id,azimuth)=>`(()=>{${stage}
+const sheet=(id,azimuth,heading)=>`(()=>{${stage}
   const model=window.buildHongKongLandmark(${JSON.stringify(id)});
   const box=boundsOf(model),size=box.getSize(new T.Vector3());
   const width=1800,height=1200,columns=3,rows=2,cell={w:width/columns,h:height/rows};
@@ -92,9 +94,11 @@ const sheet=(id,azimuth)=>`(()=>{${stage}
   scene.add(model);
   renderer.setScissorTest(true);
   const camera=new T.OrthographicCamera();
-  const shots=[["South side, seen from +Z",0,1.5708,size.x],["East side, seen from +X",1.5708,1.5708,size.z],
-    ["North side, seen from -Z",3.1416,1.5708,size.x],["West side, seen from -X",-1.5708,1.5708,size.z],
-    ["Three-quarter view",${azimuth},1.05,Math.hypot(size.x,size.z)],["Roof plan, north (-Z) up",0,0,size.x]];
+  const names=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+  const faces=offset=>{const bearing=((${heading}+offset)%360+360)%360;return "faces "+Math.round(bearing)+"° "+names[Math.round(bearing/22.5)%16];};
+  const shots=[["+Z side (front) · "+faces(180),0,1.5708,size.x],["+X side · "+faces(90),1.5708,1.5708,size.z],
+    ["-Z side (back) · "+faces(0),3.1416,1.5708,size.x],["-X side · "+faces(270),-1.5708,1.5708,size.z],
+    ["Three-quarter view",${azimuth},1.05,Math.hypot(size.x,size.z)],["Roof plan · -Z up, +X right",0,0,size.x]];
   const frames=[];
   shots.forEach(([label,theta,phi,across],index)=>{
     const x=index%columns*cell.w,y=(rows-1-Math.floor(index/columns))*cell.h;
@@ -110,7 +114,7 @@ const sheet=(id,azimuth)=>`(()=>{${stage}
     const x=index%columns*cell.w,y=Math.floor(index/columns)*cell.h;
     pen.strokeStyle="#0d1a21";pen.lineWidth=2;pen.strokeRect(x,y,cell.w,cell.h);
     pen.fillStyle="#0d1a21cc";pen.fillRect(x,y,cell.w,38);
-    pen.fillStyle="#f4f3eb";pen.fillText(label+"  ·  frame "+metres.toFixed(0)+" m wide",x+12,y+8);
+    pen.fillStyle="#f4f3eb";pen.fillText(label+"  ·  "+metres.toFixed(0)+" m across",x+12,y+8);
   });
   const data=out.toDataURL("image/png");
   renderer.dispose();renderer.forceContextLoss();
@@ -181,7 +185,7 @@ async function inspect(id){
     await openAtlas(page,url+"?map=overview");
     try{stats=await page.evaluate(measure(id));}
     catch(error){errors.push(`${id}: the generator threw. ${error.message.split("\n")[0]}`);return;}
-    await writeFile(path.join(root,folder,"sheet.png"),png(await page.evaluate(sheet(id,place.azimuth))));
+    await writeFile(path.join(root,folder,"sheet.png"),png(await page.evaluate(sheet(id,place.azimuth,place.heading))));
 
     const views=(place.views??[]).map(view=>view[0]);
     async function viewer(name,phone){
@@ -203,18 +207,44 @@ async function inspect(id){
     await viewer("viewer",false);
     await viewer("viewer-phone",true);
 
-    async function map(name,phone){
+    // `hash` picks the camera. Returns false when the base map never arrived.
+    async function map(name,phone,hash=`#${id}`){
       await page.resize(phone?390:1280,phone?844:800,phone?2:1,phone);
-      await page.goto(`${url}#${id}`);
+      await page.goto("about:blank");
+      await page.goto(url+hash);
       if(!await page.waitFor(`document.getElementById("map").dataset.ready==="true"`,45000)){
-        warnings.push(`${id}: the map did not finish loading (it needs the network for base-map tiles), so there is no ${name}.png.`);
-        return;
+        errors.push(`${id}: the map page did not get as far as building models.`);
+        return false;
       }
+      const tiles=await page.waitFor(`document.getElementById("map").dataset.tiles==="true"`,30000);
+      if(!tiles) warnings.push(`${id}: the base map did not load (it needs the network), so ${name}.png shows the model without streets.`);
       await page.sleep(4200);
       await page.screenshot(path.join(root,folder,`${name}.png`));
+      return tiles;
     }
     await map("map",false);
+    // Hover until the page names this landmark, then click there: the model must be pickable.
+    const wanted=JSON.stringify(place.short||place.name);
+    let picked=false;
+    for(let y=200;y<=640&&!picked;y+=40) for(let x=420;x<=1180&&!picked;x+=40){
+      await page.send("Input.dispatchMouseEvent",{type:"mouseMoved",x,y});
+      await page.sleep(45);
+      if(await page.evaluate(`(()=>{const chip=document.getElementById("hover-name");return !chip.hidden&&chip.textContent===${wanted};})()`)){
+        await page.send("Input.dispatchMouseEvent",{type:"mousePressed",x,y,button:"left",clickCount:1});
+        await page.send("Input.dispatchMouseEvent",{type:"mouseReleased",x,y,button:"left",clickCount:1});
+        await page.sleep(900);
+        picked=await page.evaluate(`document.getElementById("inspector").open&&document.getElementById("model-name").textContent===${JSON.stringify(place.name)}`);
+        if(!picked) errors.push(`${id}: the model was found under the pointer, but clicking it did not open its viewer.`);
+        else notes.push("click   hovering the model on the map names it, and clicking opens its viewer");
+        picked=true;
+      }
+    }
+    if(!picked) warnings.push(`${id}: could not find the model under the pointer on the map. If every group is listed in "scenery", nothing is left to click.`);
     await map("map-phone",true);
+    // Straight down with north up: does it sit on its plot, and does the front face the right street?
+    const [lng,lat]=place.coordinates;
+    const zoom=Math.min(19.6,Math.log2(72557/(place.breadth*2.4/800)));
+    await map("map-top",false,`#@${lng},${lat},${zoom.toFixed(2)},0,0`);
     for(const message of new Set(page.errors)) errors.push(`${id}: page error. ${String(message).split("\n")[0]}`);
   });
 
@@ -223,7 +253,7 @@ async function inspect(id){
 
   console.log(`\n${place.name} · ${place.english} (${id})\n`);
   for(const note of notes) console.log("  "+note);
-  console.log(`\n  images  ${folder}/sheet.png (six orthographic views), viewer.png, viewer-phone.png, map.png, map-phone.png${(place.views??[]).length?", view-*.png":""}`);
+  console.log(`\n  images  ${folder}/sheet.png (six orthographic views), map-top.png (straight down, north up), map.png, map-phone.png, viewer.png, viewer-phone.png${(place.views??[]).length?", view-*.png":""}`);
   console.log("          Open them. Numbers cannot tell you whether it looks like the place.\n");
   for(const warning of warnings) console.log("  warn  "+warning);
   for(const error of errors) console.log("  FAIL  "+error);
@@ -238,7 +268,8 @@ function judge(place,stats,warnings,notes){
   const [across,tall,deep]=span(viewer);
   const line=(label,report)=>`${label.padEnd(7)} ${String(report.triangles).padStart(9)} triangles  ${String(report.meshes).padStart(5)} meshes  ${String(report.materials).padStart(4)} materials  ${String(report.textures).padStart(3)} textures  built in ${report.milliseconds} ms`;
   notes?.push(line("map",map),line("viewer",viewer),
-    `size    ${across.toFixed(1)} m east-west, ${deep.toFixed(1)} m north-south, ${tall.toFixed(1)} m tall (viewer model, before heading)`,
+    `size    ${across.toFixed(1)} m along X, ${deep.toFixed(1)} m along Z, ${tall.toFixed(1)} m tall (viewer model)`,
+    `facing  +Z (front) faces ${facing(place.heading+180)}, +X faces ${facing(place.heading+90)}. Check map-top.png: does the front face the right street?`,
     `ground  lowest point y = ${viewer.min[1].toFixed(2)} m, highest y = ${viewer.max[1].toFixed(2)} m`,
     `groups  ${viewer.groups.map(name=>name||"(unnamed)").join(", ")}`,
     `views   in landmarks.js: ${(place.views??[]).map(view=>view[0]).join(", ")||"none (the first landmarks keep theirs in app.js)"}  ·  cameras in detailViews: ${viewer.views.join(", ")||"none"}`);
@@ -282,70 +313,146 @@ async function audit(){
   if(errors.length) process.exitCode=1;
 }
 
-// Fetches one OpenStreetMap way and turns it into what a generator needs: the centre to
-// register, a heading that squares the model to its longest wall, and the outline in the
-// model's own metres.
-async function outline(reference){
-  const id=String(reference??"").match(/(\d+)\s*$/)?.[1];
-  assert(id,"Usage: npm run outline -- <OpenStreetMap way id or URL>\n  e.g. npm run outline -- https://www.openstreetmap.org/way/25604760\n  Find the way by right-clicking the building on openstreetmap.org and choosing Query features.");
+// ---- OpenStreetMap outlines
+
+const osm={headers:{"user-agent":"build-hong-kong-tools"}};
+const compass=bearing=>["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][Math.round((((bearing%360)+360)%360)/22.5)%16];
+const facing=bearing=>`${Math.round(((bearing%360)+360)%360)}° ${compass(bearing)}`;
+const round=value=>Math.round(value*100)/100;
+
+async function readWay(id){
   let way;
   try{
-    const reply=await fetch(`https://api.openstreetmap.org/api/0.6/way/${id}/full.json`,{headers:{"user-agent":"build-hong-kong-tools"}});
+    const reply=await fetch(`https://api.openstreetmap.org/api/0.6/way/${id}/full.json`,osm);
     assert(reply.ok,reply.status===404||reply.status===410?"there is no such way":`the server replied ${reply.status}`);
     const {elements}=await reply.json();
     const nodes=new Map(elements.filter(element=>element.type==="node").map(node=>[node.id,node]));
     const found=elements.find(element=>element.type==="way");
-    way={tags:found.tags,geometry:found.nodes.map(node=>nodes.get(node))};
+    way={id,tags:found.tags??{},geometry:found.nodes.map(node=>nodes.get(node))};
   }catch(error){throw new Error(`Could not read way ${id} from openstreetmap.org: ${error.message}. This command needs the network.`);}
-  assert(way.geometry.length>=4,`Way ${id} is not a closed outline.`);
-  const ring=way.geometry.slice(0,way.geometry[0].lat===way.geometry.at(-1).lat&&way.geometry[0].lon===way.geometry.at(-1).lon?-1:undefined);
-  const lat0=ring.reduce((sum,point)=>sum+point.lat,0)/ring.length,lon0=ring.reduce((sum,point)=>sum+point.lon,0)/ring.length;
+  assert(way.geometry.length>=3,`Way ${id} has too few points.`);
+  return way;
+}
+
+// The centre of a way, a heading that squares the model's +X to its longest wall, and
+// its points in metres. Given `frame`, the points are expressed in that landmark's frame
+// instead, which is how a neighbour or a street is placed beside an existing model.
+function measureWay(way,frame){
+  const first=way.geometry[0],last=way.geometry.at(-1);
+  const closed=first.lat===last.lat&&first.lon===last.lon;
+  const ring=closed?way.geometry.slice(0,-1):way.geometry;
+  const lat0=frame?frame.lat:ring.reduce((sum,point)=>sum+point.lat,0)/ring.length;
+  const lon0=frame?frame.lng:ring.reduce((sum,point)=>sum+point.lon,0)/ring.length;
   const east=111320*Math.cos(lat0*Math.PI/180),south=-110574;
-  // East and south offsets in metres from the average point, then the area centroid.
   let points=ring.map(point=>[(point.lon-lon0)*east,(point.lat-lat0)*south]);
-  let area=0,cx=0,cz=0;
+  let area=0,cx=0,cz=0,longest=0,bearing=0;
   points.forEach(([x,z],index)=>{
-    const [nx,nz]=points[(index+1)%points.length],cross=x*nz-nx*z;
+    if(!closed&&index===points.length-1) return;
+    const [nx,nz]=points[(index+1)%points.length],cross=x*nz-nx*z,length=Math.hypot(nx-x,nz-z);
     area+=cross;cx+=(x+nx)*cross;cz+=(z+nz)*cross;
-  });
-  cx/=3*area;cz/=3*area;
-  points=points.map(([x,z])=>[x-cx,z-cz]);
-  let longest=0,bearing=0;
-  points.forEach(([x,z],index)=>{
-    const [nx,nz]=points[(index+1)%points.length],length=Math.hypot(nx-x,nz-z);
     if(length>longest){longest=length;bearing=Math.atan2(nx-x,-(nz-z))*180/Math.PI;}
   });
-  // With heading 0 the model's +X points east (bearing 90). Square +X to the longest wall.
-  let heading=((bearing-90)%180+180)%180;
-  if(heading>90) heading-=180;
+  let heading;
+  if(frame){cx=cz=0;heading=frame.heading;}
+  else{
+    if(closed&&area){cx/=3*area;cz/=3*area;}else cx=cz=0;
+    points=points.map(([x,z])=>[x-cx,z-cz]);
+    // With heading 0 the model's +X points east (bearing 90).
+    heading=((bearing-90)%180+180)%180;
+    if(heading>90) heading-=180;
+  }
   const turn=heading*Math.PI/180;
   const local=points.map(([e,s])=>[e*Math.cos(turn)+s*Math.sin(turn),-e*Math.sin(turn)+s*Math.cos(turn)]);
   const xs=local.map(point=>point[0]),zs=local.map(point=>point[1]);
-  const round=value=>Math.round(value*100)/100;
-  const tags=way.tags??{};
-  console.log(`OpenStreetMap way ${id}${tags.name?` · ${tags.name}`:""}${tags["name:en"]?` · ${tags["name:en"]}`:""}
-  tags         ${["height","building:levels","roof:shape","roof:levels","start_date","addr:housenumber","addr:street"].filter(key=>tags[key]).map(key=>`${key}=${tags[key]}`).join("  ")||"none of height, building:levels, roof:shape, start_date"}
+  return {closed,heading:round(heading),longest,area:Math.abs(area/2),local:local.map(point=>point.map(round)),
+    lng:Number((lon0+cx/east).toFixed(7)),lat:Number((lat0+cz/south).toFixed(7)),
+    alongX:Math.max(...xs)-Math.min(...xs),alongZ:Math.max(...zs)-Math.min(...zs),
+    centreX:(Math.max(...xs)+Math.min(...xs))/2,centreZ:(Math.max(...zs)+Math.min(...zs))/2};
+}
+
+async function searchPlaces(query){
+  let found;
+  try{
+    const reply=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&viewbox=113.8,22.58,114.45,22.14&bounded=1&q=${encodeURIComponent(query)}`,osm);
+    assert(reply.ok,`the server replied ${reply.status}`);
+    found=await reply.json();
+  }catch(error){throw new Error(`Could not search openstreetmap.org: ${error.message}. This command needs the network.`);}
+  const ways=found.filter(place=>place.osm_type==="way");
+  if(!ways.length){console.log(`No outline in Hong Kong matches "${query}". Try the Chinese name, the street address, or find the building on openstreetmap.org and use its way number.`);return;}
+  console.log(`Outlines matching "${query}":\n`);
+  for(const place of ways) console.log(`  way ${String(place.osm_id).padEnd(12)} ${place.category}=${place.type}  ${place.display_name}`);
+  console.log(`\nThen: npm run outline -- <way number>`);
+}
+
+async function outline(args){
+  const usage=`Usage:
+  npm run outline -- <way number or openstreetmap.org URL>     centre, heading and outline of one building
+  npm run outline -- "<name or address>"                       search for the way number
+  npm run outline -- <way> --in <landmark id>                  a neighbour, courtyard or street, in that landmark's frame`;
+  const inside=args.indexOf("--in");
+  const host=inside>=0?args[inside+1]:null;
+  const target=args.filter((_,index)=>inside<0||(index!==inside&&index!==inside+1)).join(" ").trim();
+  assert(target&&(inside<0||host),usage);
+  const id=target.match(/^(?:.*\/way\/|way\s*)?(\d+)\s*$/)?.[1];
+  if(!id) return searchPlaces(target);
+  const way=await readWay(id),{tags}=way;
+  let frame;
+  if(host){
+    const place=await placeFor(host);
+    frame={lng:place.coordinates[0],lat:place.coordinates[1],heading:place.heading};
+  }
+  const m=measureWay(way,frame);
+  const title=`OpenStreetMap way ${id}${tags.name?` · ${tags.name}`:""}${tags["name:en"]?` · ${tags["name:en"]}`:""}`;
+  const listed=["building","highway","height","building:levels","roof:shape","start_date","addr:housenumber","addr:street"].filter(key=>tags[key]).map(key=>`${key}=${tags[key]}`).join("  ");
+  const points=`${JSON.stringify(m.local)}`;
+  if(frame){
+    console.log(`${title}
+  tags         ${listed||"none"}
+
+In the frame of ${host} (origin at its registered centre, its heading ${frame.heading} applied):
+  spans ${m.alongX.toFixed(1)} m along X and ${m.alongZ.toFixed(1)} m along Z, centred at x = ${m.centreX.toFixed(1)}, z = ${m.centreZ.toFixed(1)}
+  ${m.closed?"outline":"line"}, [x, z] in metres:
+  ${points}
+
++Z is the front of a model, so a positive z here is in front of ${host} and a negative z is behind it.
+The data is © OpenStreetMap contributors (ODbL). Add the way's URL to the landmark's sources.`);
+    return;
+  }
+  assert(m.closed,`Way ${id} is a line, not a building outline. To place it beside a landmark: npm run outline -- ${id} --in <landmark id>`);
+  console.log(`${title}
+  tags         ${listed||"none of height, building:levels, roof:shape, start_date"}
 
 For src/landmarks.js:
-  coordinates:[${(lon0+cx/east).toFixed(7)},${(lat0+cz/south).toFixed(7)}], heading:${round(heading)},
-  breadth:${Math.ceil(Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...zs)-Math.min(...zs)))},
+  coordinates:[${m.lng},${m.lat}], heading:${m.heading},
+  breadth:${Math.ceil(Math.max(m.alongX,m.alongZ))},
 
-With that heading the model's +X runs along the longest wall (${longest.toFixed(1)} m). Check on the map which
-side is the front: if the entrance ends up on the wrong side, add or subtract 180.
-The footprint is ${(Math.max(...xs)-Math.min(...xs)).toFixed(1)} m along X and ${(Math.max(...zs)-Math.min(...zs)).toFixed(1)} m along Z, ${Math.abs(area/2).toFixed(0)} m² in plan.
+With heading ${m.heading} the model's +X runs along the longest wall (${m.longest.toFixed(1)} m), and its sides face:
+  +Z (the front, by convention)  ${facing(m.heading+180)}        -Z (the back)  ${facing(m.heading)}
+  +X                             ${facing(m.heading+90)}        -X             ${facing(m.heading+270)}
+If the real entrance faces the other way, use heading ${round(m.heading>0?m.heading-180:m.heading+180)} instead, and turn the outline below by 180° (negate every x and z).
+The footprint is ${m.alongX.toFixed(1)} m along X and ${m.alongZ.toFixed(1)} m along Z, ${m.area.toFixed(0)} m² in plan.
+breadth above covers this one outline; widen it if the landmark includes more buildings.
 
-Outline in the model's own metres, [x, z], origin at the centre, for the generator:
-  const outline=${JSON.stringify(local.map(point=>point.map(round)))};
+Outline in the model's own metres, [x, z], origin at the centre:
+  const outline=${points};
 
+To start the landmark from this outline:   npm run new -- <id> <中文名> "<English name>" way/${id}
+For a neighbour or street in the same frame: npm run outline -- <other way> --in <id>
 The outline is © OpenStreetMap contributors (ODbL). Add the way's URL to the landmark's sources.
 An OSM height tag is a starting point, not a survey. Say so in the notes.`);
 }
 
 async function scaffold([id,name,english,at,...rest]){
-  const usage=`Usage: npm run new -- <id> <中文名> "<English name>" <longitude>,<latitude>\n  e.g. npm run new -- blue-house 藍屋 "Blue House" 114.1741,22.2741`;
+  const usage=`Usage: npm run new -- <id> <中文名> "<English name>" <longitude>,<latitude>
+       npm run new -- <id> <中文名> "<English name>" way/<OpenStreetMap way number>
+  e.g. npm run new -- blue-house 藍屋 "Blue House" way/153095930
+The id is short, lowercase, with hyphens if needed. It appears in links and file names.`;
   assert(id&&name&&english&&at&&!rest.length,usage);
   assert(slug.test(id),"The id must be lowercase letters, digits and hyphens.");
-  const [lng,lat]=at.split(",").map(Number);
+  const wayId=at.match(/^way\/?(\d+)$/)?.[1];
+  const traced=wayId?measureWay(await readWay(wayId)):null;
+  const [lng,lat]=traced?[traced.lng,traced.lat]:at.split(",").map(Number);
+  const heading=traced?traced.heading:0,breadth=traced?Math.ceil(Math.max(traced.alongX,traced.alongZ)):34;
   assert(lng>113.8&&lng<114.45&&lat>22.14&&lat<22.58,`"${at}" is not a longitude,latitude inside Hong Kong (longitude first, e.g. 114.1741,22.2741).`);
   assert(!(await loadRegistry()).some(place=>place.id===id),`${id} is already in src/landmarks.js.`);
   const builder="build"+id.split("-").map(part=>part[0].toUpperCase()+part.slice(1)).join("");
@@ -357,18 +464,25 @@ async function scaffold([id,name,english,at,...rest]){
   const tag='  <script defer src="models.js';
   assert(close>0&&builders>0&&page.includes(tag),"The registry files are not in the expected shape; add the entry by hand (see CONTRIBUTING.md).");
 
-  await write(`src/${id}.js`,fill(await read("studio/templates/generator.js")),{flag:"wx"});
+  let generator=fill(await read("studio/templates/generator.js"));
+  if(traced) generator=generator.replace("const size={width:24,depth:14,",`const size={width:${round(traced.alongX)},depth:${round(traced.alongZ)},`)
+    .replace("  // Placeholder dimensions.",`  // Footprint of OpenStreetMap way ${wayId} in this model's metres, [x, z]. The starter block
+  // below only uses its width and depth; trace the real plan from these points.
+  const outline=${JSON.stringify(traced.local)};
+  // Width and depth are from that outline. Every height is a placeholder.`);
+  await write(`src/${id}.js`,generator,{flag:"wx"});
   const entry=`},
   {
     id:${JSON.stringify(id)}, name:${JSON.stringify(name)}, english:${JSON.stringify(english)}, district:"待填", year:2000,
     // Longitude first. heading turns the model clockwise from north, in degrees.
-    coordinates:[${lng},${lat}], heading:0,
+    coordinates:[${lng},${lat}], heading:${heading},
     // Metres. height is the top of the model; breadth is its widest side and frames the viewer.
-    height:17, breadth:34,
+    height:17, breadth:${breadth},
     shape:"待填：一句話說出它最容易認出的形狀。",
     credit:"待填：建築師或年代",
-    builtBy:"your name",
-    sources:[],
+    // Your name or handle as you want it credited in the viewer.
+    builtBy:"",
+    sources:[${wayId?`["地圖輪廓","https://www.openstreetmap.org/way/${wayId}"]`:""}],
     // Viewer buttons. The cameras are in the generator's detailViews.
     views:[["orbit","整幢"],["street","街道立面"],["roof","屋頂"]],
     // Groups drawn on the map but not clickable.
@@ -400,7 +514,7 @@ try{
   else if(command==="inspect"&&args[0]==="--all") await audit();
   else if(command==="inspect") await inspect(args[0]);
   else if(command==="thumb") await makeThumb(args[0]);
-  else if(command==="outline") await outline(args[0]);
+  else if(command==="outline") await outline(args);
   else if(command==="serve"){
     const server=await serve(source,Number(process.env.PORT)||8765);
     console.log(`Serving src/ at ${server.url}  (Ctrl+C to stop)`);

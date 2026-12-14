@@ -26,17 +26,18 @@ Working by hand is equally fine. The steps and the bar are the same.
 
 ## Adding a landmark
 
-You need Node 22 or newer and Chrome, Chromium or Edge. There is nothing else to install.
+You need Node 22 or newer and Chrome, Chromium or Edge. Run `npm ci` once; there is nothing else to install.
+
+Start from the building's outline on OpenStreetMap:
 
 ```sh
-npm ci
-npm run new -- blue-house 藍屋 "Blue House" 114.1741,22.2741
+npm run outline -- "Blue House Wan Chai"     # lists matching outlines with their way numbers
+npm run outline -- 153095930                 # centre, heading, which way each side faces, outline in metres
+npm run new -- blue-house 藍屋 "Blue House" way/153095930
 npm start
 ```
 
-To find where the building is and which way it faces, right-click it on [openstreetmap.org](https://www.openstreetmap.org/), choose *Query features*, open its way, and run `npm run outline -- <way id or URL>`. That prints the centre coordinates, a heading squared to the longest wall, and the outline in metres ready to paste into a generator.
-
-`npm run new` takes an id, the Chinese name, the English name and the longitude and latitude of the centre of the footprint. It writes a starter generator at `src/<id>.js`, registers it, and creates working notes at `studio/landmarks/<id>.md`. Open http://127.0.0.1:8765/#blue-house and a plain grey block is already standing on the map in the right place. From there you normally edit two files:
+`npm run new` takes a short lowercase id, the Chinese name, the English name, and either `way/<number>` or `<longitude>,<latitude>`. It writes a starter generator at `src/<id>.js`, registers it, and creates working notes at `studio/landmarks/<id>.md`. Open http://127.0.0.1:8765/#blue-house and a plain grey block is already standing on the map in the right place. From there you normally edit two files:
 
 - **`src/<id>.js`**, the generator. It returns a `THREE.Group` in metres with +X east, +Y up and +Z south, origin on the ground at the centre of the footprint. It receives `"map"` on the map, where the model should be lighter, and nothing in the single-model viewer. The starter file explains the conventions in its comments.
 - **The entry in `src/landmarks.js`**: names, district, year, heading, height, breadth, a one-line description, credit, source links, your name in `builtBy`, and the viewer buttons in `views`. Every field is described in [docs/architecture.md](docs/architecture.md).
@@ -53,12 +54,15 @@ npm run inspect -- blue-house
 
 This checks the registry entry, builds the model both ways, and writes to `shots/blue-house/`:
 
-- `sheet.png`: the four sides, a three-quarter view and the roof plan of the same model, side by side. Compare it face by face with photographs of the real place. This is the quickest way to catch a wrong proportion or a missing wing.
+- `sheet.png`: the four sides, a three-quarter view and the roof plan of the same model, each labelled with the compass direction it really faces. Compare it face by face with photographs of the real place. This is the quickest way to catch a wrong proportion or a missing wing.
+- `map-top.png`: straight down with north up. Is the model on its own plot, and does its front face the right street? The front of a model is its +Z side.
 - `viewer.png`, `viewer-phone.png`, `map.png`, `map-phone.png` and one image per view: the atlas as a visitor sees it.
 
-It also prints the model's real size, triangle and mesh counts, and warnings, for example when the model is not standing on the ground or its height disagrees with the registry. Fix every `FAIL`; read every `warn`. The tool can measure, but it cannot tell whether the model looks like the place. That part is yours.
+It also clicks the model on the map to confirm it opens, and prints the model's real size, triangle and mesh counts, and warnings, for example when the model is not standing on the ground or its height disagrees with the registry. Fix every `FAIL`; read every `warn`. The tool can measure, but it cannot tell whether the model looks like the place. That part is yours.
 
-When it looks right, `npm run thumb -- blue-house` writes the thumbnail for the list.
+When it looks right, `npm run thumb -- blue-house` writes the thumbnail for the list. Until you do, the list shows a blank placeholder.
+
+For a neighbouring building, a courtyard or the street in front, `npm run outline -- <way> --in blue-house` gives its outline in your model's coordinates.
 
 ## The bar
 
@@ -83,12 +87,14 @@ At every stage:
 ## Before opening a pull request
 
 ```sh
+npm run inspect -- <id>
+npm run thumb -- <id>
 npm test
 npm run studio -- check
 npm run build
 ```
 
-Attach `sheet.png`, a map screenshot and a viewer screenshot from `shots/<id>/`. For a change to an existing landmark, show the same view before and after. Add a paragraph about the place to [docs/landmark-notes.md](docs/landmark-notes.md), and keep a pull request to one landmark or one topic.
+Attach `sheet.png`, `map-top.png`, a map screenshot and a viewer screenshot from `shots/<id>/`. Put the name you want credited in `builtBy`. If the place was on the [ideas list](docs/WISHLIST.md), delete it there. Anything you could not test, such as a real phone, say so rather than leaving it out. For a change to an existing landmark, show the same view before and after. Add a paragraph about the place to [docs/landmark-notes.md](docs/landmark-notes.md), and keep a pull request to one landmark or one topic.
 
 Reviews are done by the maintainer in spare time and can take a while. Deployment to the public site is handled by the maintainer after merge.
 

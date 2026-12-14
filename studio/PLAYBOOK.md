@@ -17,12 +17,28 @@
 | 天壇大佛及雕塑 | 多角度核對輪廓，Blender 雕刻高模、重拓撲、展 UV，烘焙法線到輕量模型 | 側臉、指節、衣褶厚度、剪影和眼神。正側面都要看 |
 | 維園、南蓮園池、將軍澳海濱、科大 | GIS 地形與步行路線控制標高，分區生成建築、植被與地面設施，主體再精修 | 多層道路、看台尺度、樹根落點、坡道與長廊收邊 |
 
+**先看一個同類的現成生成器**　從頭寫之前，讀一份最接近的：
+
+| 你要建的 | 可以參考 |
+|---|---|
+| 廟宇、中式屋頂、院落 | [`wong-tai-sin.js`](../src/wong-tai-sin.js)、[`nan-lian-architecture.js`](../src/nan-lian-architecture.js) |
+| 唐樓、磚石歷史建築、拱廊 | [`western-market.js`](../src/western-market.js)、[`mei-ho-house.js`](../src/mei-ho-house.js)、[`heritage-1881-buildings.js`](../src/heritage-1881-buildings.js) |
+| 玻璃幕牆高樓 | [`ifc.js`](../src/ifc.js)、[`icc.js`](../src/icc.js)、[`lippo-centre-towers.js`](../src/lippo-centre-towers.js) |
+| 商舖、戲院、街角立面 | [`donki.js`](../src/donki.js)、[`bc.js`](../src/bc.js) |
+| 屋邨、多座樓宇的佈局 | [`choi-hung.js`](../src/choi-hung.js) 及同名前綴的幾個檔案 |
+| 橋樑、碼頭、海濱長廊 | [`tsing-ma.js`](../src/tsing-ma.js)、[`star-ferry.js`](../src/star-ferry.js)、[`avenue-of-stars.js`](../src/avenue-of-stars.js) |
+| 場館、大跨度屋頂 | [`kai-tak-stadium.js`](../src/kai-tak-stadium.js)、[`hkcec.js`](../src/hkcec.js) |
+| 園林、地形 | [`nan-lian.js`](../src/nan-lian.js)、[`peak-tower.js`](../src/peak-tower.js) |
+
+上表的 Blender 做法是定稿階段的選項。初稿和可辨認階段只用程式建模就夠，不需要安裝任何東西。
+
 **選擇原則**　重複且可量度的形體優先寫參數。人工修形能明顯改善輪廓或曲率時引入 Blender。若有來源和覆蓋充分的自有照片，可用攝影測量輔助量形，先以已知尺度校準。Gaussian Splatting 可試作視覺參考，碰撞、點選、分解及可編輯結構仍需可控幾何。
 
 ## 2. 建立可追溯的尺度
 
 1. 固定目標年份及包含的街區範圍。先按 ID 查 [資料索引](../research/SOURCES.md)、[量測筆記](../research/MODEL-NOTES.md) 和 [登記資料](../src/landmarks.js)。歷史 Sites 連結是舊版證據。
 2. 用業主與建築師圖則、竣工圖、修復報告核尺寸。可查[地政總署三維製圖](https://www.landsd.gov.hk/sc/survey-mapping/mapping/3d-mapping.html)、[單體化模型](https://portal.csdi.gov.hk/csdi-webpage/dataset/landsd_rcd_1671676915450_88604)和正射航拍核位置及標高。先核資料年代、精度、座標系和使用條件。設計圖與現況衝突時記下採用依據。
+   **找不到圖紙時**　平面用 `npm run outline` 取 OpenStreetMap 輪廓，它同時列出 OSM 上的 `height` 和 `building:levels`。高度還可以從官方介紹、古蹟檔案、維基百科條目的層數與樓高推算，並標明是估計。立面靠多張不同角度的公開照片互相印證，照片只用來看，不提交。這些都查不到時照樣可以交初稿，在筆記裏寫明哪些是估計。
 3. 設米制局部原點、樓層和標高基準。登記點採 WGS84 經度在前。地圖場景的 X 向東、Y 向上、Z 向南，現有程式對局部模型繞 Y 軸轉 `-heading` 度。勿重複旋轉或把絕對海拔當作樓層高度。
 4. 以分散的牆角、柱線和樓梯定平面，另留未參與擬合的點驗證。分層查屋頂與街道。量得的偏差寫米數或像素及影像尺寸，附來源精度。無可靠比例時保留估計，避免填造實測數字。
 5. 先做白模，從正、背、兩側、斜俯視、正上方及人眼入口找偏差。`npm run inspect -- <id>` 會把前六個角度拼成 `shots/<id>/sheet.png`，並報出模型實際尺寸。透視照片先對齊消失點、相機高度、視場角與地平線。不同焦段的圖只用來核對局部。用同一鏡位做比較，至少保留一個獨立角度防止只修到單張照片相似。

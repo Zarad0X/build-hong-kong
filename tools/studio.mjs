@@ -65,7 +65,17 @@ async function main([cmd = "find", ...args]) {
   } else if (cmd === "show") {
     const record = records.find(r => r.key === args[0]);
     assert(record, "Unknown record. Use find to list keys.");
-    console.log(JSON.stringify(record,null,2));
+    if(args.includes("--json")){console.log(JSON.stringify(record,null,2));return;}
+    const label={pass:"通過",partial:"部分",fail:"失敗"};
+    console.log(`${record.key}  [${record.status} · ${record.type}]
+${record.title}
+
+做法　${record.method}
+限制　${record.limit}
+複驗　${record.retest}${record.decision?`\n決定　${record.decision}`:""}
+
+案例`);
+    for(const item of record.cases) console.log(`  ${item.id} · ${label[item.outcome]}　${item.result}\n    ${item.evidence.join("  ")}`);
   } else if (cmd === "find") {
     const terms = args.map(t => t.toLowerCase());
     const matches = records.map(r => {

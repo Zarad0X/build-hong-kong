@@ -7,6 +7,8 @@
 // Conventions every generator follows:
 // - Units are metres. Before the heading in landmarks.js is applied, +X is east, +Y is up
 //   and +Z is south. The origin sits on the ground at the centre of the footprint.
+// - Put the main front on +Z. The heading in landmarks.js then says which way the back
+//   (-Z) points, and the front faces heading + 180.  `npm run inspect` prints both.
 // - `detail` is "map" on the map, where the model is one of dozens on screen, and undefined
 //   in the single-model viewer. Keep the map version light: fewer segments, no interiors.
 // - Give every top-level group a name. `npm run inspect -- {{id}}` lists them, and any name
@@ -20,7 +22,7 @@ window.{{builder}}=detail=>{
   const body=group("{{id}}_body"),openings=group("{{id}}_openings"),roof=group("{{id}}_roof"),ground=group("{{id}}_ground");
 
   // Placeholder dimensions. Measured, scaled from a drawing, or estimated from photographs?
-  const size={width:24,depth:14,storey:3.4,storeys:5,parapet:1.1,apron:5};
+  const size={width:24,depth:14,storey:3.4,storeys:5,parapet:1.1,apron:1.5};
   const height=size.storey*size.storeys;
 
   const box=new T.BoxGeometry(1,1,1);
@@ -37,6 +39,8 @@ window.{{builder}}=detail=>{
     return mesh;
   }
 
+  // Keep the ground piece close to the building. On the map it covers the real streets,
+  // and anything clickable also clears the grey city blocks within 6 m of it.
   block(ground,paving,size.width+2*size.apron,.2,size.depth+2*size.apron,0,-.2,0);
   block(body,wall,size.width,height,size.depth,0,0,0);
   for(const side of [-1,1]){
@@ -61,10 +65,15 @@ window.{{builder}}=detail=>{
   // The viewer does not need this on the map, and the map does not need the door.
   if(!map) block(openings,glass,2.4,2.6,.1,0,0,size.depth/2+.03).name="{{id}}_entrance";
 
-  // Cameras for the viewer buttons listed under `views` in landmarks.js. A view with
-  // `distance` is a perspective shot from that many metres; one with `span` and
-  // `frameWidth` is an orthographic framing. theta turns around the target, phi tilts
-  // (0 looks straight down, 1.57 is level). "orbit" needs no entry: it frames the whole model.
+  // Cameras for the viewer buttons listed under `views` in landmarks.js.
+  // - target is the point looked at, [x, y, z] in metres.
+  // - theta is where the camera stands around it: 0 is on the +Z side looking back at the
+  //   front, 1.57 is on the +X side, 3.14 behind. phi is the tilt: 0 looks straight down,
+  //   1.57 is level with the target.
+  // - A view with `distance` is a perspective shot from that many metres with `fieldOfView`
+  //   in degrees. One with `span` and `frameWidth` is orthographic: the picture shows at
+  //   least `span` metres top to bottom and `frameWidth` metres side to side.
+  // "orbit" needs no entry: it frames the whole model.
   root.userData.detailViews={
     street:{target:[0,height*.42,size.depth/2],theta:.38,phi:1.5,distance:40,fieldOfView:52},
     roof:{target:[0,height,0],theta:.7,phi:.6,span:height*2.4,frameWidth:size.width*1.7}

@@ -1,8 +1,8 @@
 # 地標製作說明
 
-各地標的範圍、採用的尺寸和近似處。新增或大改地標時在這裡補一段，量測細節寫進 [studio/landmarks/](../studio/landmarks/)。
+各地標的範圍、採用的尺寸和近似處，寫給想知道「這個模型有多準」的讀者。量測細節寫進 [studio/landmarks/](../studio/landmarks/)。
 
-下面的單體連結指向本機伺服器，先執行 `npm start`。
+新增地標時在檔案末尾加一節：用 `## 名稱` 作標題，寫明完成度、重現的年代和範圍、尺寸來自哪裡、哪些是估計。連結用正式網址，例如 `https://zarad0x.github.io/build-hong-kong/#<id>` 或 `?building=<id>&view=<視角>`。
 
 ## 中銀大廈
 
@@ -58,7 +58,7 @@
 
 ### 尖沙咀海濱
 
-[街區模型](https://zarad0x.github.io/build-hong-kong/?building=tst)與[地圖定位](https://zarad0x.github.io/build-hong-kong/?map=tst)共用天星碼頭、鐘樓、香港文化中心、香港太空館、[香港藝術館](../studio/landmarks/hkmoa.md)、[半島酒店](../studio/landmarks/peninsula.md)、[1881 Heritage](../studio/landmarks/heritage.md)、K11 MUSEA、星光大道、香港麗晶酒店、香港瑰麗酒店和沿岸街道。用地圖左上角的「尖沙咀海濱」進入，或在十一處地標的檢視器中切換。全圖共 41 處。街區另有星光行、港青及行政樓的簡化背景。車輛、行人和燈光為示意。
+[街區模型](https://zarad0x.github.io/build-hong-kong/?building=tst)與[地圖定位](https://zarad0x.github.io/build-hong-kong/?map=tst)共用天星碼頭、鐘樓、香港文化中心、香港太空館、[香港藝術館](../studio/landmarks/hkmoa.md)、[半島酒店](../studio/landmarks/peninsula.md)、[1881 Heritage](../studio/landmarks/heritage.md)、K11 MUSEA、星光大道、香港麗晶酒店、香港瑰麗酒店和沿岸街道。用地圖左上角的「尖沙咀海濱」進入，或在十一處地標的檢視器中切換。街區另有星光行、港青及行政樓的簡化背景。車輛、行人和燈光為示意。
 
 [街區模型生成器](../src/tsim-sha-tsui.js)使用文化中心經緯度作原點，+X 向東、+Z 向南，局部單位為米。平面參看 [LCSD 場地圖](https://www.hkculturalcentre.gov.hk/en/hkcc/common/images/Maps/HKCC%20Site%20Map_202212.pdf)與 [OpenStreetMap 貢獻者](https://www.openstreetmap.org/copyright)，藝術館外牆參看[發展局介紹](https://www.devb.gov.hk/en/home/my_blog/index_id_373.html)。碼頭以通道標高接廣場，海面在 −2.48 m，下層平台 −1.22 m，上層觀景台 3.96 m。這些是配準用的估值。操作及回歸測試見[驗收說明](../studio/tools/trio/README.md)。
 

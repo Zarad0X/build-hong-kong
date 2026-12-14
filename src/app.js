@@ -863,6 +863,8 @@
         if(opening) startTour();
       });
     };
+    // For the tools: the first full frame with base-map tiles has been drawn.
+    map.once("load",()=>{document.getElementById("map").dataset.tiles="true";});
     if(map.isStyleLoaded()) begin();
     else map.once("style.load",begin);
     map.on("error",event=>{
@@ -1126,7 +1128,7 @@
     dialog.querySelector(".model-brow").textContent=current===waterfront?"街區模型":"單體模型";
     document.getElementById("model-name").textContent=current.name;
     document.getElementById("model-credit").textContent=current.credit;
-    document.getElementById("model-builder").textContent=`建模 · ${current.builtBy??"Zarad0X"}`;
+    document.getElementById("model-builder").textContent=`建模 · ${current.builtBy||"Zarad0X"}`;
     sources.replaceChildren(...current.sources.map(([text,href])=>{
       const a=element("a",null,text);
       a.href=href;a.target="_blank";a.rel="noopener noreferrer";

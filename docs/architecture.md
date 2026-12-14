@@ -19,7 +19,7 @@
 
 | 欄位 | 必填 | 說明 |
 |---|---|---|
-| `id` | 是 | 小寫英數與連字號。用於網址、縮圖檔名和工具命令 |
+| `id` | 是 | 簡短的小寫英數與連字號，例如 `blue-house`。用於網址、縮圖檔名、筆記檔名和工具命令，定了就不要改 |
 | `name`、`english`、`district`、`year` | 是 | 目錄和詳情卡顯示。`short` 可另給目錄用的短名 |
 | `coordinates` | 是 | `[經度, 緯度]`，WGS84，經度在前。取建築輪廓中心，對應模型原點。`npm run outline -- <OSM way>` 可從 OpenStreetMap 輪廓算出 |
 | `heading` | 是 | 模型的 −Z 軸最終指向的羅盤方位，度。0 是正北，90 是正東，即從上方看順時針轉。例如中銀大廈是 15.9：它的 +X 沿最長的外牆，整體比正南北向順時針偏了約 16 度。`npm run outline` 會算出一個讓 +X 貼齊最長外牆的值 |
@@ -27,7 +27,7 @@
 | `breadth` | 是 | 最寬一側，米。用來決定單體檢視的取景寬度 |
 | `shape`、`credit` | 是 | 詳情卡的一句描述，以及單體檢視標題下的建築師或年代 |
 | `sources` | 建議 | `[["標籤", "https://…"], …]`，在單體檢視底部列出。只放連結。這是來源的正式記錄處 |
-| `builtBy` | 建議 | 建模者署名，顯示在單體檢視 |
+| `builtBy` | 建議 | 建模者署名，顯示在單體檢視。填貢獻者希望顯示的名字或帳號；由 agent 代做時向貢獻者問清楚，不要自己編 |
 | `azimuth` | 是 | 單體檢視開啟時的水平角，弧度 |
 | `focusZoom`、`pinBearing` | 是 | 在地圖上選中時的縮放級別和方位角。`pinCoordinates` 可另指定鏡頭中心 |
 | `views` | 否 | 單體檢視的按鈕，`[["id", "標籤"], …]`。鏡頭參數在生成器的 `detailViews` |
@@ -40,14 +40,33 @@
 ## 生成器的約定
 
 - 單位是米。套用 `heading` 之前，+X 向東、+Y 向上、+Z 向南。原點在地面、輪廓中心。
+- 主立面放在 +Z。`heading` 是背面（−Z）指向的方位，所以正面朝向 `heading + 180`。把真實世界裏向東 e 米、向南 s 米的一點換成模型座標：`x = e·cos h + s·sin h`，`z = −e·sin h + s·cos h`，h 是 `heading` 的弧度。`npm run outline -- <way> --in <id>` 會替你做這個換算。
 - 函數接收一個參數：地圖上是 `"map"`，單體檢視不傳。地圖版要輕，減少分段、去掉室內。
 - 頂層群組要命名。`scenery` 靠名稱比對，`npm run inspect` 也會列出。
 - 共用幾何與材質。地圖會把幾何和材質都相同的網格合併成一次繪製，重複構件用 `InstancedMesh`。
 - 貼圖在程式裏用 canvas 繪製，不載入圖片檔。玻璃、石材等共用表面可用 [`makeHKFinishes`](../src/architectural-finishes.js)。
-- `root.userData.detailViews` 以視角 ID 為鍵，給出鏡頭。帶 `distance` 的是透視鏡頭（另需 `target`、`theta`、`phi`、`fieldOfView`），帶 `span` 和 `frameWidth` 的是正交取景。可加 `mobile` 覆寫窄屏參數，`note`、`exposure`、`lightScale` 調說明文字與光照。
+- `root.userData.detailViews` 以視角 ID 為鍵，給出鏡頭。`target` 是注視點 `[x, y, z]`。`theta` 是鏡頭繞注視點所站的位置：0 在 +Z 一側回望正面，1.57 在 +X 一側，3.14 在背後。`phi` 是俯仰：0 垂直俯視，1.57 與注視點同高。帶 `distance`（米）和 `fieldOfView`（度）的是透視鏡頭；帶 `span` 和 `frameWidth` 的是正交取景，畫面至少容納上下 `span` 米、左右 `frameWidth` 米。可加 `mobile` 覆寫窄屏參數，`note`、`exposure`、`lightScale` 調說明文字與光照。
 - `root.userData.setPreviewView(id)` 在切換視角時被呼叫，可用來顯示或隱藏部件。`root.userData.tick()` 每分鐘呼叫一次，用於時鐘之類的動態部件。
 
 [`studio/templates/generator.js`](../studio/templates/generator.js) 是一份可執行的最小範例。
+
+### 共用表面 `makeHKFinishes`
+
+`const hk=window.makeHKFinishes(root,detail)` 回傳一組以米為單位的程序化表面工具，貼圖都由程式繪製。
+
+| 成員 | 用途 |
+|---|---|
+| `hk.far`、`hk.atlas` | 目前是否為地圖遠景、地圖近景。用來決定省略甚麼 |
+| `hk.glass(name,material,amount,height,pitch)` | 讓一個材質成為會反射天際線的玻璃。`name` 在遠近兩版要一致 |
+| `hk.satin(material,weight)` | 拉絲金屬的柔和反光 |
+| `hk.masonry(material,width,height,type)` | 按米制排板的石材或磚面 |
+| `hk.lettering(group,text,w,h,x,y,z,angle,color,font)` | 在指定位置加一塊標字 |
+| `hk.contact(group,x,y,z,w,d,opacity)` | 柱腳、牆根的接觸陰影 |
+| `hk.spray(seed,count)` | 一簇葉片幾何，用固定種子 |
+| `hk.canvas(w,h,paint)`、`hk.rng(seed)` | 繪製自己的貼圖，以及可重現的隨機數 |
+| `hk.finish()` | 建模結束時呼叫，統一設定陰影 |
+
+用法可參考 [`src/bc.js`](../src/bc.js) 和 [`src/clock.js`](../src/clock.js)。不用它也可以，直接用 `MeshStandardMaterial` 和自己畫的 canvas 貼圖。
 
 ## 地圖怎樣把模型放上去
 
@@ -68,10 +87,12 @@ MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供，授權文件見 `src
 | 命令 | 作用 |
 |---|---|
 | `npm start` | 在 http://127.0.0.1:8765/ 提供 `src/` |
-| `npm run new -- <id> <中文名> "<English>" <經度>,<緯度>` | 建立一個可以立即顯示的新地標骨架 |
-| `npm run inspect -- <id>` | 檢查登記資料，量度模型，並把六向視圖、單體和地圖截圖存到 `shots/<id>/` |
+| `npm run new -- <id> <中文名> "<English>" <經度>,<緯度>` | 建立一個可以立即顯示的新地標骨架。最後一項可改為 `way/<OSM way 編號>`，位置、朝向和輪廓會一併填好 |
+| `npm run inspect -- <id>` | 檢查登記資料，量度模型，在地圖上實際點一次模型，並把六向視圖、正上方俯視、單體和地圖截圖存到 `shots/<id>/` |
 | `npm run thumb -- <id>` | 生成目錄縮圖（160 × 160，透明底） |
-| `npm run outline -- <OSM way 編號或網址>` | 從 OpenStreetMap 輪廓算出中心座標、朝向、寬度和以米計的輪廓點 |
+| `npm run outline -- <OSM way 編號或網址>` | 從 OpenStreetMap 輪廓算出中心座標、朝向、各面朝向、寬度和以米計的輪廓點 |
+| `npm run outline -- "<名稱或地址>"` | 在 OpenStreetMap 搜尋，列出候選的 way 編號 |
+| `npm run outline -- <way> --in <id>` | 把鄰樓、庭院或街道的輪廓換算到某個地標的座標系 |
 | `npm run inspect -- --all` | 量度全部地標並列出警告，不截圖 |
 | `npm run studio -- find｜show｜init｜check｜review` | 查詢和檢查[經驗庫](../studio/EVOLUTION.md) |
 | `npm test` | 檢查登記資料與工具本身 |

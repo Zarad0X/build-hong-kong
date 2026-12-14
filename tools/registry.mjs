@@ -48,6 +48,8 @@ export async function lintRegistry(only){
       if(!Array.isArray(entry)||!text(entry[0])||!/^https?:\/\//.test(entry[1]??"")) fail(`each source must be ["label", "https://…"].`);
     if(place.views!==undefined&&!(Array.isArray(place.views)&&place.views.every(view=>Array.isArray(view)&&text(view[0])&&text(view[1]))))
       fail(`"views" must be a list of ["id", "label"] pairs.`);
+    if(place.builtBy!==undefined&&!text(place.builtBy)) warn(`"builtBy" is empty. Put the name or handle to credit in the viewer.`);
+    if(place.district==="待填"||/^待填/.test(place.shape??"")||/^待填/.test(place.credit??"")) warn("district, shape or credit still holds the 待填 placeholder.");
     if(place.scenery!==undefined&&!(Array.isArray(place.scenery)&&place.scenery.every(text))) fail(`"scenery" must be a list of group names.`);
     if(!new RegExp(`(?:[{,\\s])"?${id}"?\\s*:\\s*window\\.`).test(models)) fail("no builder registered in src/models.js.");
     if(!await exists(path.join(source,"thumbs",`${id}.png`))) fail(`src/thumbs/${id}.png is missing. Run: npm run thumb -- ${id}`);

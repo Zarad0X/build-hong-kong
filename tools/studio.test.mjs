@@ -37,7 +37,7 @@ test("find and show work, missing evidence fails checks", async t => {
   await save();
   assert.match(call("find","ROOF").stdout,/roof-check/);
   assert.match(call("find","天台").stdout,/roof-check/);
-  assert.equal(JSON.parse(call("show","roof-check").stdout).title,"天台");
+  assert.equal(JSON.parse(call("show","roof-check","--json").stdout).title,"天台");
   item.cases[0].evidence = ["studio/missing.png"];
   await save();
   assert.notEqual(call("check").status,0);
@@ -54,7 +54,7 @@ test("independent passes suggest review, never silently promote, regression inva
   item.status = "verified";
   await save();
   assert.match(call("review").stdout,/review for reuse/);
-  assert.equal(JSON.parse(call("show","roof-check").stdout).status,"verified");
+  assert.equal(JSON.parse(call("show","roof-check","--json").stdout).status,"verified");
   item.status = "shared";
   await save();
   assert.equal(call("check").status,0);

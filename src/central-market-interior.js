@@ -2,7 +2,7 @@
 // stall types. Tenant fit-outs are modelled as representative shop interiors.
 window.buildCentralMarketInterior=api=>{
   const {
-    T,map,section,floors,upperWalk,history,props,electrical,v,range,lerp,random,material,bitmap,
+    T,map,studio,hk,section,floors,upperWalk,history,props,electrical,v,range,lerp,random,material,bitmap,
     box,cylinder,beam,instance,frame,quad,slab,rect,rounded,wall,trace,windowBand,label,plantedStrip,skylight,
     levels,atrium,stairBounds,post,leafGeo,treeMat,bark,concrete,white,bone,soffit,grey,greyConcrete,
     frameBlack,steel,trim,grit,stone,slate,oldPlaster,tar,wood,honey,brass,accent,wine,clear,glass,
@@ -12,6 +12,7 @@ window.buildCentralMarketInterior=api=>{
   const wash=material("#a8b79d",.66);
   const grout=material("#b7b6a4",.89);
   const stainless=material("#929a8d",.57,{metalness:.48});
+  hk.satin(stainless,.3);
   const clay=material("#b99a7d",.87);
   const terra=material("#be977f",.76);
   const redTile=material("#a55346",.78);
@@ -49,7 +50,8 @@ window.buildCentralMarketInterior=api=>{
   }
   function tactile(p,x,z,y,w,d){
     box(p,grout,x+.12,y,z,d,.018,w);
-    if(map)return;
+    // Brass studs 4 cm across: left to the viewer, where the stair can be walked up to.
+    if(!studio)return;
     for(let i=0;i<Math.floor(w/.09);i++)for(let j=0;j<3;j++){
       cylinder(p,brass,x-d*.21+j*d*.32,y+.018,z-w*.48+i*.09,.022,.016);
     }
@@ -129,7 +131,7 @@ window.buildCentralMarketInterior=api=>{
       const q=new T.Quaternion().setFromEuler(new T.Euler(-Math.PI/2,0,-Math.PI/2));
       instance(history,new T.PlaneGeometry(1,1),material("#ffffff",.83,{map:panel}),
         v(ax-1.64,y0+.033,-.020),v(3.47,1.36,1),q);
-      for(const side of [-1,1]){
+      if(studio)for(const side of [-1,1]){
         const lt=new T.PointLight("#ffe4b4",12,7.2,1.76);
         lt.position.set(ax-1.61,Math.min(y1-.38,y0+3.53),side*3.7);
         electrical.add(lt);
@@ -137,9 +139,10 @@ window.buildCentralMarketInterior=api=>{
     }
   }
 
+  const sideMat=material("#596d6e",.43,{metalness:.26});
+  const head=material("#b9c8b8",.5,{metalness:.48});
+  hk.satin(sideMat,.24);hk.satin(head,.3);
   function escalator(x1,x2,z,y1,y2,w){
-    const sideMat=material("#596d6e",.43,{metalness:.26});
-    const head=material("#b9c8b8",.5,{metalness:.48});
     const run=Math.abs(x2-x1),direction=Math.sign(x2-x1);
     const delta=y2-y1, count=Math.ceil(run/.39);
     beam(history,sideMat,v(x1,y1-.26,z),v(x2,y2-.26,z),.28,w*.96);
@@ -316,7 +319,7 @@ window.buildCentralMarketInterior=api=>{
   for(const x of [-13.09,-1.90])box(courtyard,greyConcrete,x,levels.g+.021,0,.07,.012,7.55);
   for(const z of [-5.15,5.12]){
     box(courtyard,trim,-2.17,levels.g+.011,z,59.61,.010,.103);
-    if(!map)for(let x=-31.61;x<27.2;x+=.136)box(courtyard,steel,x,levels.g+.017,z,.014,.012,.088);
+    if(studio)for(let x=-31.61;x<27.2;x+=.136)box(courtyard,steel,x,levels.g+.017,z,.014,.012,.088);
   }
   for(const [i,[x,z,w,d,n]] of [[-24.92,-.88,4.15,4.92,63],[-19.21,.74,4.88,3.93,51],
     [10.55,.32,5.45,4.92,89],[17.50,.17,4.76,4.31,77],[23.66,.28,5.63,4.98,75]].entries()){
@@ -330,7 +333,7 @@ window.buildCentralMarketInterior=api=>{
         for(const a of [-.49,.48])box(courtyard,steel,x+a,levels.g+.226,s*3.03,.091,.444,.32);
       }
     }
-    for(const [x,z,y,power] of [[-16.03,5.16,3.89,24],[13.03,-5.11,3.61,19],
+    if(studio)for(const [x,z,y,power] of [[-16.03,5.16,3.89,24],[13.03,-5.11,3.61,19],
       [-33.85,-10.87,8.42,25],[-36.37,-15.3,8.68,9],[18.71,-10.76,13.87,14],[-14.21,-10.26,14.0,17]]){
       const lamp=new T.PointLight("#f2e1bd",power,8.4,1.93);
       lamp.position.set(x,y,z);

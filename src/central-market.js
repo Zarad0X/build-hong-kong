@@ -1,8 +1,16 @@
 // Central Market, post-revitalisation. Metres from OSM 988672084.
 // +X faces Des Voeux Road Central; +Z faces Queen Victoria Street.
+//
+// detail: "map" is the light distant model. "mapExterior" replaces it when the map comes close
+// and is the viewer's daytime model with the same finishes, less what only the viewer can
+// carry: its fading ground and the stair that lands on it, the stand-in block for the bank
+// across Des Voeux Road (the base map draws that building), the lamps, and floor fittings a
+// few centimetres across that cannot be made out from outside. With no argument it builds
+// the viewer.
 window.buildCentralMarket=(detail="studio")=>{
   const T=window.THREE,map=detail==="map";
   const root=new T.Group();
+  const hk=window.makeHKFinishes(root,detail),atlas=hk.atlas,studio=!map&&!atlas;
   const section=(name,p=root)=>{
     const g=new T.Group();
     g.name=name;p.add(g);
@@ -130,6 +138,15 @@ window.buildCentralMarket=(detail="studio")=>{
   const coolLight=material("#e3e5d7",.29,{emissive:"#e0e8d4",emissiveIntensity:.63});
   const treeMat=["#40543a","#506847","#597449","#71854a","#818a4d","#54704d","#44623c"].map(c=>material(c,.94));
   const bark=material("#6d5b45",.89);
+  // Finishes for the viewer and the close map model; from afar the plain colours stand in.
+  // Each glazing has one name in all three details, so the map can borrow it at mid distance.
+  // The walls are smooth painted render with no joints (Commons photographs of the Queen's
+  // Road Central corner, 2024, and of a street entrance, 2023), so they are given none.
+  hk.glass("central_market_windows",glass,.3,levels.parapet,1.13);
+  hk.glass("central_market_clear_glass",clear,.16,levels.parapet,1.05);
+  hk.glass("central_market_fritted_glass",frost,.14,levels.parapet,1.28);
+  hk.glass("central_market_canopy_glass",laminated,.14,levels.parapet,1.28);
+  hk.satin(steel,.3);hk.satin(frameBlack,.2);hk.satin(milk,.22);hk.satin(brass,.3);
 
   function instance(p,g,m,at,scale,rotation=0){
     const key=p.id+"/"+g.id+"/"+m.id;
@@ -172,8 +189,8 @@ window.buildCentralMarket=(detail="studio")=>{
   }
   function mesh(p,g,m,shadows=true){
     const o=new T.Mesh(g,m);
-    o.castShadow=shadows&&!map&&!m.transparent;
-    o.receiveShadow=!map;
+    o.castShadow=shadows&&studio&&!m.transparent;
+    o.receiveShadow=studio;
     p.add(o);
     return o;
   }
@@ -424,6 +441,7 @@ window.buildCentralMarket=(detail="studio")=>{
   const solar=material("#324f66",.36,{metalness:.28});
   const tubeDark=material("#414d49",.68);
   const solarLine=material("#99acb7",.54,{metalness:.36});
+  hk.satin(mechMetal,.24);
 
   function plantedStrip(p,x1,z1,x2,z2,base,seed){
     slab(p,concrete,rounded(x1-.16,z1-.16,x2+.16,z2+.16,.27),base+.08,base-.04);
@@ -609,7 +627,8 @@ window.buildCentralMarket=(detail="studio")=>{
     cylinder(lanes,greyConcrete,x,(base+9.74)/2,z,.567,9.74-base);
     cylinder(lanes,concrete,x,9.72,z,.91,.482);
   }
-  if(!map){
+  // A plain stand-in for the bank the two footbridges land on. The base map draws that building.
+  if(studio){
     const bank=section("central_market_neighbouring_podium",lowerContext);
     const base=rounded(74.16,-20.89,91.53,19.74,[1.61,.4,.47,1.57]);
     slab(bank,soffit,base,levels.two-.168,.22);
@@ -626,32 +645,25 @@ window.buildCentralMarket=(detail="studio")=>{
   }
 
   const audit=window.buildCentralMarketInterior({
-    T,map,section,floors,upperWalk,history,props,electrical,v,range,lerp,random,material,bitmap,
+    T,map,studio,hk,section,floors,upperWalk,history,props,electrical,v,range,lerp,random,material,bitmap,
     box,cylinder,beam,instance,frame,quad,slab,rect,rounded,wall,trace,windowBand,label,plantedStrip,skylight,
     levels,atrium,stairBounds,post,leafGeo,treeMat,bark,concrete,white,bone,soffit,grey,greyConcrete,
     frameBlack,steel,trim,grit,stone,slate,oldPlaster,tar,wood,honey,brass,accent,wine,clear,glass,
     laminated,opal,coolLight,soil,moss
   });
 
-  const sidewalkPaver=bitmap(256,(c,n)=>{
-    const r=random(450);
-    for(let j=0;j<7;j++)for(let i=-1;i<7;i++){
-      const x=i*42+(j%2)*21,y=j*38,g=149+Math.floor(r()*18);
-      c.fillStyle=`rgb(${g+7},${g+4},${g-2})`;c.fillRect(x,y,41,37);
-      c.fillStyle="#56534478";c.fillRect(x,y+36,42,1.2);
-      c.fillStyle="#dbd7bd52";c.fillRect(x,y+.8,40,.52);
-      for(let k=0;k<79;k++){
-        c.fillStyle=k%3===0?"#e6e0c76c":"#7f7b6a61";
-        c.fillRect(x+42*r(),y+36*r(),.82*r()+.23,.88);
-      }
-    }
-  });
+  // The pavements are small brick pavers, about 0.2 by 0.1 m, laid lengthwise in running bond
+  // (Commons photograph of a street entrance, 2023). Their joints are the masonry
+  // finish, set out in metres; the texture only carries the grain.
+  const sidewalkPaver=speckle("#a5a29c",["#7f7b6a61","#e6e0c76c","#8f8b7c4d","#c4bfad55"],9000,450,"stone");
   const pavers=material("#d4cabb",.87,{map:sidewalkPaver,bumpMap:sidewalkPaver,bumpScale:.017});
+  hk.masonry(pavers,.2,.1,1);
   function grade(x,z){
     return .03+clamp((49.05-x)/105.4,0,1)*4.72+.010*z;
   }
+  // The viewer's backdrop, fading out at its edges. On the map the base map is the ground.
   function surroundingGround(){
-    if(map)return;
+    if(!studio)return;
     const xs=[-97,-87,-75,-66,-57,-49.17,-36,-23,-12,0,13,26,38,49.17,54,62,67,76,88,101];
     const zs=[-58,-49,-39,-32,-26,-19.71,-13.4,0,13.4,19.71,26,32,39,49,58];
     const points=[],rgb=[],uv=[],indices=[];
@@ -825,13 +837,14 @@ window.buildCentralMarket=(detail="studio")=>{
     }
   }
 
+  const glassDark=material("#5a7474",.34,{metalness:.21});
+  hk.glass("central_market_tram_windows",glassDark,.18,5,.94);
   function tram(){
     const x=63.13,z=21.38,y=.10;
     const carriage=section("central_market_tram",traffic);
     const f=frame(carriage,x,z,0);
     const enamelTram=material("#d7ded6",.59);
     const tramBand=material("#53726b",.67);
-    const glassDark=material("#5a7474",.34,{metalness:.21});
     const body=rounded(x-1.18,z-4.03,x+1.18,z+4.03,.694);
     slab(carriage,frameBlack,body,y+.741,y+.365);
     slab(carriage,enamelTram,body,2.34,y+.72);
@@ -871,6 +884,10 @@ window.buildCentralMarket=(detail="studio")=>{
       beam(traffic,steel,v(53.31,5.55,a),v(69.75,5.52,a+.30),.017,.019,post);
       for(const x of [61.06,63.12])beam(traffic,frameBlack,v(x,5.51,a-11.6),v(x-.035,5.51,a+11.8),.011,.016,post);
     }
+  }
+  // The covered stair beyond the Queen's Road Central bridge comes down onto the viewer's
+  // sloping ground. The base map is flat there, so on the map it would end in mid-air.
+  if(studio){
     const t=frame(lowerContext,-71.105,7.065,.76570);
     const base=4.83,top=levels.two,run=8.614;
     beam(lowerContext,greyConcrete,t.at(-run/2,base-.147,0),t.at(run/2,top-.287,0),.43,2.42);
@@ -893,7 +910,7 @@ window.buildCentralMarket=(detail="studio")=>{
     }
   }
 
-  if(!map){
+  if(studio){
     for(const [x,z,y,w,h] of [[-1.02,-8.81,2.98,1,6],[17.9,8.87,4.02,1,8],[-14.55,9.49,4.00,1,6],
       [44.84,-2.92,3.41,1,7],[43.71,4.93,12.91,1,7],[48.44,0,3.70,1,9],[-48.33,-.44,7.17,1,6]]){
       const lamp=new T.PointLight("#ffca86",w*24,h,1.83);
@@ -918,8 +935,8 @@ window.buildCentralMarket=(detail="studio")=>{
     const part=new T.InstancedMesh(g,m,items.length);
     items.forEach((matrix,i)=>part.setMatrixAt(i,matrix));
     part.instanceMatrix.needsUpdate=true;part.computeBoundingBox();
-    part.castShadow=!map&&!m.transparent;
-    part.receiveShadow=!map;
+    part.castShadow=studio&&!m.transparent;
+    part.receiveShadow=studio;
     p.add(part);
   }
 
@@ -957,8 +974,11 @@ window.buildCentralMarket=(detail="studio")=>{
     lowerContext.visible=!cut;
     traffic.visible=!cut;
     props.visible=!map;
-    electrical.visible=!map&&interior;
-    night.visible=!map&&view==="night";
+    electrical.visible=studio&&interior;
+    night.visible=studio&&view==="night";
+    // The glazing reflects a painted daytime sky. After dark it is turned down with the lights;
+    // on the map the swap logic drives the same value.
+    if(studio)hk.strength.value=view==="night"?.15:1;
   };
   root.userData.setPreviewView("map");
   return root;

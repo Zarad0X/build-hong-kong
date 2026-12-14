@@ -249,7 +249,8 @@ async function inspect(id){
     // Close to the ground in front of the building, where the finished exterior has to hold up.
     // A broad site is framed as if it were a single frontage, or the shot would not be close at all.
     const frontage=Math.min(place.breadth,60);
-    const front=(place.heading+180)*Math.PI/180,off=place.breadth/2+frontage*.25;
+    // Stand just in front of the model's own front edge: breadth is its long side, which may not be its depth.
+    const front=(place.heading+180)*Math.PI/180,off=Math.max(4,stats.map.max[2])+frontage*.25;
     const near=[place.coordinates[0]+Math.sin(front)*off/(111320*Math.cos(place.coordinates[1]*Math.PI/180)),place.coordinates[1]+Math.cos(front)*off/110574];
     await map("map-close",false,`#@${near[0].toFixed(6)},${near[1].toFixed(6)},${Math.min(19.6,Math.log2(72557/(frontage*1.5/800))).toFixed(2)},${Math.round(place.heading)},56`);
     // Straight down with north up: does it sit on its plot, and does the front face the right street?

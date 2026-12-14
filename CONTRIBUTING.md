@@ -60,6 +60,32 @@ This checks the registry entry, builds the model both ways, and writes to `shots
 
 It also clicks the model on the map to confirm it opens, and prints the model's real size, triangle and mesh counts, and warnings, for example when the model is not standing on the ground or its height disagrees with the registry. Fix every `FAIL`; read every `warn`. The tool can measure, but it cannot tell whether the model looks like the place. That part is yours.
 
+## Checking it against the real place
+
+This step is not optional. A model that passes every automatic check can still be the wrong building.
+
+```sh
+npm run compare -- blue-house photo.jpg --bearing 200 --distance 40
+```
+
+Give it a photograph of the real place (a file or a URL) and roughly where the photographer stood: `--bearing` is the compass direction from the building to the camera, so 180 means the camera was due south of it, and `--distance` is in metres. It writes `shots/blue-house/compare-*.jpg` with the photograph, the model seen from the same spot, and the two blended. `--eye`, `--fov`, `--aim`, `--pan` and `--tilt` refine the camera; run it with no arguments for the full list.
+
+First change only the camera numbers until the outlines agree. After that, every remaining difference is the model's. Count storeys and bays, and compare the roof line, the openings, the setbacks and where the entrance is. Fix the model and compare again. Record each photograph's link, the command and what you found in the notes file.
+
+Use photographs from at least two different directions before calling a landmark Recognisable. Photographs are for looking at only: do not commit them, and do not upload a comparison image that contains someone else's photograph.
+
+## Real details, in their real places
+
+```sh
+npm run context -- blue-house
+```
+
+lists what OpenStreetMap has mapped around the landmark, in the model's own metres: entrances, named streets and which side they are on, tram lines, bus stops, steps, footbridges, trees, street lamps and neighbouring buildings. The full data goes to `shots/blue-house/context.json`.
+
+Every tree, lamp, sign, railing, bus stop or tram you add should be something that is really there, placed where it really is, with the evidence noted: a map record, a photograph or an official source. Do not scatter generic props to make a scene look busier. If you are not sure something exists, leave it out and say so.
+
+## Finishing
+
 When it looks right, `npm run thumb -- blue-house` writes the thumbnail for the list. Until you do, the list shows a blank placeholder.
 
 For a neighbouring building, a courtyard or the street in front, `npm run outline -- <way> --in blue-house` gives its outline in your model's coordinates.
@@ -70,8 +96,8 @@ Contributions can land in stages. Say which one you reached.
 
 | Stage | What it means |
 |---|---|
-| **Draft** 初稿 | Right place, right heading, right overall size. Main massing, roof shape and the most obvious openings are there. `inspect` reports no failures. |
-| **Recognisable** 可辨認 | Entrances where they really are, facade rhythm, main materials and immediate surroundings. Someone who knows the place recognises it from the street, the side and the roof. |
+| **Draft** 初稿 | Right place, right heading, right overall size. Main massing, roof shape and the most obvious openings are there. `inspect` reports no failures, and you have compared it with at least one photograph. |
+| **Recognisable** 可辨認 | Entrances where they really are, facade rhythm, main materials and immediate surroundings. Someone who knows the place recognises it from the street, the side and the roof. Compared with photographs from at least two directions; storey and bay counts match. |
 | **Finished** 定稿 | Holds up in close-up: joints, lettering, reflections, planting, interiors where visible. The references are the [Bank of China Tower](studio/landmarks/boc.md), the Mandarin Oriental and the ICC. The maintainer marks a landmark finished. |
 
 A draft is a welcome pull request. Someone else, or you, can take it further later.

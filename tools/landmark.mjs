@@ -3,6 +3,8 @@
 //   npm run new -- <id> <中文名> "<English name>" <longitude>,<latitude>
 //   npm run inspect -- <id>        checks, measurements and screenshots in shots/<id>/
 //   npm run inspect -- --all       measurements and warnings for every landmark, no pictures
+//   npm run compare -- <id> <photo> --bearing <deg> --distance <m>   photograph beside the model from the same spot
+//   npm run context -- <id>        what OpenStreetMap maps around it, in the landmark's metres
 //   npm run thumb -- <id>          writes src/thumbs/<id>.png
 //   npm run outline -- <OSM way>   centre, heading and footprint in metres from OpenStreetMap
 //   npm run outline -- "<name>"    search OpenStreetMap for the way
@@ -442,6 +444,209 @@ The outline is © OpenStreetMap contributors (ODbL). Add the way's URL to the la
 An OSM height tag is a starting point, not a survey. Say so in the notes.`);
 }
 
+// ---- Checking against the real place
+
+// Splits "--name value" pairs from positional arguments.
+function options(args){
+  const out={_:[]};
+  for(let index=0;index<args.length;index++){
+    if(args[index].startsWith("--")) out[args[index].slice(2)]=args[++index];
+    else out._.push(args[index]);
+  }
+  return out;
+}
+// East and south offsets in metres to the landmark's own x and z.
+const intoFrame=(east,south,heading)=>{
+  const turn=heading*Math.PI/180;
+  return [east*Math.cos(turn)+south*Math.sin(turn),-east*Math.sin(turn)+south*Math.cos(turn)];
+};
+
+const sideBySide=(id,photo,shot)=>`(async()=>{${stage}
+  const picture=new Image();picture.src=${JSON.stringify(photo)};
+  await picture.decode();
+  const height=900,width=Math.round(picture.naturalWidth/picture.naturalHeight*height);
+  const model=window.buildHongKongLandmark(${JSON.stringify(id)});
+  const box=boundsOf(model),centre=box.getCenter(new T.Vector3());
+  const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
+  const {renderer,scene}=stageFor(canvas,false);
+  scene.background=new T.Color("#9fb6c4");
+  scene.add(model);
+  const camera=new T.PerspectiveCamera(2*Math.atan(Math.tan(${shot.fov}*Math.PI/360)/(width/height))*180/Math.PI,width/height,.3,6000);
+  camera.position.set(${shot.x},${shot.eye},${shot.z});
+  camera.lookAt(centre.x,${shot.aim??"centre.y"},centre.z);
+  camera.rotateY(${-shot.pan}*Math.PI/180);camera.rotateX(${shot.tilt}*Math.PI/180);
+  renderer.render(scene,camera);
+  const out=document.createElement("canvas");out.width=width*3;out.height=height;
+  const pen=out.getContext("2d");
+  pen.drawImage(picture,0,0,width,height);
+  pen.drawImage(canvas,width,0);
+  pen.drawImage(picture,width*2,0,width,height);
+  pen.globalAlpha=.5;pen.drawImage(canvas,width*2,0);pen.globalAlpha=1;
+  pen.font="600 22px system-ui, sans-serif";pen.textBaseline="top";
+  ["Photograph","Model, same position","Both, half and half"].forEach((label,index)=>{
+    pen.fillStyle="#0d1a21cc";pen.fillRect(index*width,0,width,38);
+    pen.fillStyle="#f4f3eb";pen.fillText(label,index*width+12,8);
+  });
+  const data=out.toDataURL("image/jpeg",.9);
+  renderer.dispose();renderer.forceContextLoss();
+  return data;
+})()`;
+
+// Puts a photograph beside the model seen from where the photographer stood.
+async function compare(args){
+  const usage=`Usage: npm run compare -- <id> <photo file or URL> --bearing <deg> --distance <m> [options]
+  --bearing    compass direction from the building to the camera: 180 means the camera stood due south of it
+  --distance   metres from the landmark's centre to the camera
+  --from       instead of the two above: the camera's own <longitude>,<latitude>
+  --eye        camera height above the ground in metres (default 1.6; a rooftop or drone shot is higher)
+  --fov        horizontal field of view in degrees (default 65, a phone's main camera; 30 is a telephoto, 100 an ultra-wide)
+  --aim        height in metres on the model that the camera points at (default: its middle)
+  --pan, --tilt  degrees to turn the camera right or up after aiming, when the building is off-centre in the photo
+  --name       label for the output file
+Adjust the numbers and run again until the outline of the model sits on the outline in the photo.`;
+  const opts=options(args),[id,source]=opts._;
+  assert(id&&source&&(opts.from||(opts.bearing!==undefined&&opts.distance!==undefined)),usage);
+  const place=await placeFor(id);
+  let east,south;
+  if(opts.from){
+    const [lng,lat]=opts.from.split(",").map(Number);
+    assert(Number.isFinite(lng)&&Number.isFinite(lat),usage);
+    east=(lng-place.coordinates[0])*111320*Math.cos(place.coordinates[1]*Math.PI/180);
+    south=-(lat-place.coordinates[1])*110574;
+  }else{
+    const bearing=Number(opts.bearing)*Math.PI/180,distance=Number(opts.distance);
+    assert(Number.isFinite(bearing)&&distance>0,usage);
+    east=Math.sin(bearing)*distance;south=-Math.cos(bearing)*distance;
+  }
+  const [x,z]=intoFrame(east,south,place.heading);
+  const number=(value,fallback)=>value===undefined?fallback:Number(value);
+  const shot={x,z,eye:number(opts.eye,1.6),fov:number(opts.fov,65),aim:opts.aim===undefined?null:Number(opts.aim),pan:number(opts.pan,0),tilt:number(opts.tilt,0)};
+  assert(Object.values(shot).every(value=>value===null||Number.isFinite(value)),usage);
+  let bytes,type;
+  if(/^https?:\/\//.test(source)){
+    const reply=await fetch(source,{headers:{"user-agent":"build-hong-kong-tools"}}).catch(error=>{throw new Error(`Could not download the photograph: ${error.message}`);});
+    assert(reply.ok,`Could not download the photograph: the server replied ${reply.status}. Save it locally and pass the file path instead.`);
+    bytes=Buffer.from(await reply.arrayBuffer());type=reply.headers.get("content-type")?.split(";")[0];
+  }else{
+    bytes=await readFile(path.resolve(source)).catch(()=>{throw new Error(`No photograph at ${source}.`);});
+  }
+  type=/^image\//.test(type??"")?type:({".png":"image/png",".webp":"image/webp",".gif":"image/gif"}[path.extname(source.split("?")[0]).toLowerCase()]??"image/jpeg");
+  const folder=path.join("shots",id);
+  await mkdir(path.join(root,folder),{recursive:true});
+  const file=path.join(folder,`compare-${(opts.name??`${Math.round(Math.hypot(east,south))}m-${Math.round((Math.atan2(east,-south)*180/Math.PI+360)%360)}deg`).replace(/[^a-z0-9-]+/gi,"-")}.jpg`);
+  await withAtlas(async(page,url)=>{
+    await openAtlas(page,url+"?map=overview");
+    await writeFile(path.join(root,file),png(await page.evaluate(sideBySide(id,`data:${type};base64,${bytes.toString("base64")}`,shot))));
+  });
+  const stood=Math.hypot(east,south),bearing=(Math.atan2(east,-south)*180/Math.PI+360)%360;
+  console.log(`${file}
+  camera  ${stood.toFixed(0)} m from the centre at bearing ${facing(bearing)}, ${shot.eye} m above ground, ${shot.fov}° wide${shot.pan||shot.tilt?`, pan ${shot.pan}°, tilt ${shot.tilt}°`:""}
+
+Open it. Left is the photograph, middle the model from the same spot, right the two blended.
+First make the outlines agree by changing the camera numbers, not the model. Once they do, every
+remaining difference is the model's: count storeys and bays, compare roof line, openings, setbacks.
+Write what you found in studio/landmarks/${id}.md with the photograph's link and this command.
+The image contains someone else's photograph: keep it out of commits and pull requests unless it is yours.`);
+}
+
+// What OpenStreetMap records around a landmark, in the landmark's own metres.
+async function context(args){
+  const opts=options(args),[id]=opts._;
+  assert(id,"Usage: npm run context -- <id> [--radius <metres, default 120>]");
+  const place=await placeFor(id),radius=Math.min(400,Number(opts.radius)||120);
+  const [lng,lat]=place.coordinates,east=111320*Math.cos(lat*Math.PI/180),south=-110574;
+  const box=[lng-radius/east,lat-radius/110574,lng+radius/east,lat+radius/110574].map(value=>value.toFixed(6)).join(",");
+  let elements;
+  try{
+    const reply=await fetch(`https://api.openstreetmap.org/api/0.6/map.json?bbox=${box}`,osm);
+    assert(reply.ok,`the server replied ${reply.status}`);
+    ({elements}=await reply.json());
+  }catch(error){throw new Error(`Could not read the area from openstreetmap.org: ${error.message}. This command needs the network.`);}
+  const local=node=>intoFrame((node.lon-lng)*east,(node.lat-lat)*south,place.heading).map(round);
+  const nodes=new Map(elements.filter(element=>element.type==="node").map(node=>[node.id,node]));
+  const side=([x,z])=>Math.abs(z)>=Math.abs(x)?(z>0?"in front (+Z)":"behind (-Z)"):(x>0?"on the +X side":"on the -X side");
+  const pointKinds=[
+    ["entrance",tags=>tags.entrance&&`entrance (${tags.entrance})`],
+    ["tree",tags=>tags.natural==="tree"&&"tree"],
+    ["street lamp",tags=>tags.highway==="street_lamp"&&"street lamp"],
+    ["bus stop",tags=>tags.highway==="bus_stop"&&"bus stop"],
+    ["tram or rail stop",tags=>["tram_stop","station","subway_entrance"].includes(tags.railway)&&tags.railway.replace("_"," ")],
+    ["crossing or signal",tags=>["crossing","traffic_signals"].includes(tags.highway)&&tags.highway.replace("_"," ")],
+    ["lift",tags=>tags.highway==="elevator"&&"lift"],
+    ["street furniture",tags=>["bench","waste_basket","telephone","post_box","drinking_water","fountain","clock","bicycle_parking","taxi","vending_machine"].includes(tags.amenity)&&tags.amenity.replace("_"," ")],
+    ["bollard or gate",tags=>["bollard","gate","lift_gate"].includes(tags.barrier)&&tags.barrier.replace("_"," ")],
+    ["artwork or memorial",tags=>(tags.tourism==="artwork"||tags.historic==="memorial"||tags.man_made==="flagpole")&&(tags.tourism==="artwork"?"artwork":tags.historic==="memorial"?"memorial":"flagpole")]];
+  const points=[];
+  for(const node of nodes.values()){
+    if(!node.tags) continue;
+    const at=local(node);
+    if(Math.hypot(...at)>radius) continue;
+    for(const [group,match] of pointKinds){
+      const kind=match(node.tags);
+      if(kind){points.push({group,kind,name:node.tags.name??node.tags["name:en"],at,osm:`node/${node.id}`});break;}
+    }
+  }
+  const lines=[],neighbours=[];
+  for(const way of elements.filter(element=>element.type==="way"&&element.tags)){
+    const tags=way.tags,path=way.nodes.map(node=>nodes.get(node)).filter(Boolean).map(local);
+    if(!path.length) continue;
+    const nearest=path.reduce((best,point)=>Math.hypot(...point)<Math.hypot(...best)?point:best);
+    if(Math.hypot(...nearest)>radius) continue;
+    const name=tags.name??tags["name:en"];
+    const kind=tags.building?null:
+      tags.railway==="tram"?"tram line":
+      tags.highway==="steps"?"steps":
+      tags.bridge&&tags.highway?"footbridge or bridge":
+      tags.highway&&name?`road (${tags.highway})`:
+      ["retaining_wall","wall","fence"].includes(tags.barrier)?tags.barrier.replace("_"," "):
+      tags.natural==="cliff"?"cliff or cut slope":
+      tags.leisure==="park"||tags.leisure==="garden"||tags.leisure==="pitch"?tags.leisure:null;
+    if(kind) lines.push({kind,name,nearest,away:round(Math.hypot(...nearest)),path,osm:`way/${way.id}`});
+    else if(tags.building&&Math.hypot(...nearest)>3){
+      const xs=path.map(point=>point[0]),zs=path.map(point=>point[1]);
+      // The outline that surrounds the origin is the landmark itself.
+      if(Math.min(...xs)<0&&Math.max(...xs)>0&&Math.min(...zs)<0&&Math.max(...zs)>0&&Math.hypot(...nearest)<60) continue;
+      neighbours.push({name,levels:tags["building:levels"],height:tags.height,
+        centre:[round((Math.max(...xs)+Math.min(...xs))/2),round((Math.max(...zs)+Math.min(...zs))/2)],
+        size:[round(Math.max(...xs)-Math.min(...xs)),round(Math.max(...zs)-Math.min(...zs))],away:round(Math.hypot(...nearest)),outline:path,osm:`way/${way.id}`});
+    }
+  }
+  lines.sort((a,b)=>a.away-b.away);neighbours.sort((a,b)=>a.away-b.away);points.sort((a,b)=>Math.hypot(...a.at)-Math.hypot(...b.at));
+  const folder=path.join("shots",id);
+  await mkdir(path.join(root,folder),{recursive:true});
+  await writeFile(path.join(root,folder,"context.json"),JSON.stringify({id,radius,frame:"x and z in metres in the landmark's own frame; +Z is its front",points,lines,neighbours},null,2)+"\n");
+  console.log(`${place.name} · what OpenStreetMap records within ${radius} m, in this landmark's own metres [x, z]\n`);
+  const roads=new Map();
+  for(const line of lines.filter(line=>line.kind.startsWith("road"))) if(!roads.has(line.name)) roads.set(line.name,line);
+  if(roads.size){
+    console.log("Named roads");
+    for(const road of roads.values()) console.log(`  ${road.name.padEnd(28)} ${String(road.away).padStart(6)} m away, ${side(road.nearest)}`);
+  }
+  const groups=new Map();
+  for(const point of points) groups.set(point.group,[...(groups.get(point.group)??[]),point]);
+  if(groups.size) console.log("\nPoints");
+  for(const [group,list] of groups){
+    const shown=list.slice(0,6).map(point=>`[${point.at.join(", ")}]${point.name?` ${point.name}`:""}${group==="entrance"||group==="street furniture"||group==="crossing or signal"||group==="artwork or memorial"||group==="tram or rail stop"||group==="bollard or gate"?` ${point.kind}`:""}`).join("  ");
+    console.log(`  ${(group+" × "+list.length).padEnd(26)} ${shown}${list.length>6?"  …":""}`);
+  }
+  const others=lines.filter(line=>!line.kind.startsWith("road"));
+  if(others.length){
+    console.log("\nLines and edges");
+    const counted=new Map();
+    for(const line of others) counted.set(line.kind,[...(counted.get(line.kind)??[]),line]);
+    for(const [kind,list] of counted) console.log(`  ${(kind+" × "+list.length).padEnd(26)} nearest ${list[0].away} m away, ${side(list[0].nearest)}${list[0].name?` (${list[0].name})`:""}`);
+  }
+  if(neighbours.length){
+    console.log("\nNeighbouring buildings (nearest first)");
+    for(const building of neighbours.slice(0,8)) console.log(`  ${(building.name??"unnamed").slice(0,30).padEnd(30)} centre [${building.centre.join(", ")}], ${building.size.join(" × ")} m${building.levels?`, ${building.levels} levels`:""}${building.height?`, ${building.height} m`:""}`);
+    if(neighbours.length>8) console.log(`  … and ${neighbours.length-8} more`);
+  }
+  console.log(`\nFull lists with every position and outline: ${folder}/context.json
+These are things mapped at this place. Model the ones that matter, where they are; do not add
+street furniture, trees or signs that nothing here or in a photograph shows. What is missing from
+the map is not proof of absence: check a photograph. Data © OpenStreetMap contributors (ODbL).`);
+}
+
 async function scaffold([id,name,english,at,...rest]){
   const usage=`Usage: npm run new -- <id> <中文名> "<English name>" <longitude>,<latitude>
        npm run new -- <id> <中文名> "<English name>" way/<OpenStreetMap way number>
@@ -515,10 +720,12 @@ try{
   else if(command==="inspect") await inspect(args[0]);
   else if(command==="thumb") await makeThumb(args[0]);
   else if(command==="outline") await outline(args);
+  else if(command==="compare") await compare(args);
+  else if(command==="context") await context(args);
   else if(command==="serve"){
     const server=await serve(source,Number(process.env.PORT)||8765);
     console.log(`Serving src/ at ${server.url}  (Ctrl+C to stop)`);
-  }else throw new Error("Use: new, inspect, thumb, outline or serve. See the top of tools/landmark.mjs.");
+  }else throw new Error("Use: new, inspect, compare, context, thumb, outline or serve. See the top of tools/landmark.mjs.");
 }catch(error){
   console.error(error.message);
   process.exitCode=1;

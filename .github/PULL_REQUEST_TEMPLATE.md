@@ -12,7 +12,9 @@
 
 ## Checklist
 
-- [ ] `npm run inspect -- <id>` reports no failures, and I opened the images and compared them with the real place
+- [ ] `npm run inspect -- <id>` reports no failures
+- [ ] `npm run compare` against real photographs from ___ directions; the notes list each photograph's link, the command and the differences found
+- [ ] Every tree, lamp, sign and piece of street furniture in the model is really there, with its evidence in the notes
 - [ ] `npm test`, `npm run studio -- check` and `npm run build` pass
 - [ ] Clicked the landmark on the map, tried each view, and looked at it at phone width
 - [ ] Sources are links in `src/landmarks.js`; no third-party drawings, photographs or meshes are committed

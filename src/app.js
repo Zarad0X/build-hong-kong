@@ -910,7 +910,9 @@
     key.shadow.normalBias=.046;
     renderer.shadowMap.type=T.PCFSoftShadowMap;
     renderer.shadowMap.autoUpdate=false;
-    let model, place, phi, theta, zoom, span, target, drag, frameWidth, distance, activeCamera;
+    let model, place, phi, theta, zoom, span, target, frameWidth, distance, activeCamera, currentView;
+    // How far the view may be slid: the model's bounds with a margin.
+    const roam=new T.Box3();
     let frameWidthPx=0,frameHeightPx=0,motionFrame=0;
 
     let clockTimer;
@@ -994,7 +996,9 @@
       setView(views.some(([id])=>id===requestedView)?requestedView:views[0]?.[0]??"orbit");
     }
 
+    const usage=matchMedia("(pointer: coarse)").matches?"單指旋轉 · 雙指平移與縮放 · 點兩下復位":"拖曳旋轉 · 右鍵拖曳平移 · 滾輪縮放 · 雙擊復位";
     function setView(view){
+      currentView=view;
       const box=new T.Box3();
       model.updateWorldMatrix(true,true);
       model.traverseVisible(part=>{
@@ -1040,7 +1044,7 @@
       studioLights.forEach((light,i)=>{light.intensity=daylightIntensities[i]*(documentedView?.lightScale?.[i]??(place===waterfront?[.62,1.17,.59][i]:1));});
       const mediaPreview=place.id==="mplus"&&view==="media";
       stage.classList.toggle("media-preview",mediaPreview||view==="night"||view==="show");
-      modelUsage.textContent=documentedView?.note??(place.id==="clock"?"香港時間 · 每分鐘更新 · 拖曳旋轉":mediaPreview?"燈光示意 · 拖曳旋轉 · 滾動縮放":"拖曳旋轉 · 滾動縮放");
+      modelUsage.textContent=documentedView?.note??(place.id==="clock"?"香港時間 · 每分鐘更新 · 拖曳旋轉":mediaPreview?"燈光示意 · 拖曳旋轉 · 滾動縮放":usage);
       renderer.toneMappingExposure=documentedView?.exposure??(place===waterfront?1.04:1.15);
       if(documentedView){
         const mobile=smallScreen();
@@ -1090,30 +1094,77 @@
       key.shadow.camera.updateProjectionMatrix();
       for(const button of viewStrip.querySelectorAll("button"))
         button.setAttribute("aria-pressed",String(button.dataset.modelView===view));
+      roam.copy(box).expandByScalar(Math.max(extent.x,extent.y,extent.z)*.12).expandByPoint(target);
       renderer.shadowMap.needsUpdate=key.castShadow;
       draw();
       animatePreview(documentedView?.animate&&model.userData.advancePreview,documentedView?.controls);
     }
 
     new ResizeObserver(draw).observe(stage);
+    // One pointer turns the model. The right button, Shift or a second finger slides the view
+    // instead, and zooming holds whatever is under the pointer in place, so a doorway at the
+    // foot of a tower can be brought to the middle of the picture and looked at closely.
+    const pointers=new Map(),across=vector(),upward=vector();
+    let pinch=0;
+    const metresPerPixel=()=>{
+      const h=stage.clientHeight||1;
+      return activeCamera===eyeLevel?2*distance*Math.tan(T.MathUtils.degToRad(eyeLevel.fov)/2)/zoom/h
+        :Math.max(span,frameWidth/(stage.clientWidth/h))/zoom/h;
+    };
+    function slide(dx,dy){
+      activeCamera.updateMatrixWorld();
+      across.setFromMatrixColumn(activeCamera.matrixWorld,0);
+      upward.setFromMatrixColumn(activeCamera.matrixWorld,1);
+      target.addScaledVector(across,dx).addScaledVector(upward,dy);
+      roam.clampPoint(target,target);
+    }
+    function zoomAt(factor,clientX,clientY){
+      const frame=canvas.getBoundingClientRect();
+      const x=clientX-frame.left-frame.width/2,y=clientY-frame.top-frame.height/2;
+      const before=metresPerPixel();
+      zoom=T.MathUtils.clamp(zoom*factor,.54,14);
+      const change=before-metresPerPixel();
+      slide(x*change,-y*change);
+    }
     canvas.addEventListener("pointerdown",event=>{
-      drag={id:event.pointerId,x:event.clientX,y:event.clientY};
+      pointers.set(event.pointerId,{x:event.clientX,y:event.clientY,slide:event.button!==0||event.shiftKey});
       canvas.setPointerCapture(event.pointerId);
+      if(pointers.size===2){
+        const [a,b]=[...pointers.values()];
+        pinch=Math.hypot(a.x-b.x,a.y-b.y);
+      }
     });
     canvas.addEventListener("pointermove",event=>{
-      if(drag?.id!==event.pointerId) return;
-      theta-=(event.clientX-drag.x)*.011;
-      phi=T.MathUtils.clamp(phi+(event.clientY-drag.y)*.01,.18,1.82);
-      drag={x:event.clientX,y:event.clientY,id:event.pointerId};
+      const pointer=pointers.get(event.pointerId);
+      if(!pointer) return;
+      const dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;
+      pointer.x=event.clientX;pointer.y=event.clientY;
+      if(pointers.size>=2){
+        const [a,b]=[...pointers.values()];
+        const scale=metresPerPixel();
+        slide(-dx*scale/2,dy*scale/2);
+        const apart=Math.hypot(a.x-b.x,a.y-b.y);
+        if(pinch>0&&apart>0) zoomAt(apart/pinch,(a.x+b.x)/2,(a.y+b.y)/2);
+        pinch=apart;
+      }else if(pointer.slide){
+        const scale=metresPerPixel();
+        slide(-dx*scale,dy*scale);
+      }else{
+        theta-=dx*.011;
+        phi=T.MathUtils.clamp(phi+dy*.01,.18,1.82);
+      }
       draw();
     });
-    for(const event of ["pointerup","pointercancel","lostpointercapture"])
-      canvas.addEventListener(event,()=>{drag=undefined;});
+    for(const type of ["pointerup","pointercancel","lostpointercapture"])
+      canvas.addEventListener(type,event=>{pointers.delete(event.pointerId);pinch=0;});
+    canvas.addEventListener("contextmenu",event=>event.preventDefault());
     canvas.addEventListener("wheel",event=>{
       event.preventDefault();
-      zoom=T.MathUtils.clamp(zoom*Math.exp(-event.deltaY*.002),.54,3.0);
+      zoomAt(Math.exp(-event.deltaY*.002),event.clientX,event.clientY);
       draw();
     },{passive:false});
+    // Back to the view's own framing.
+    canvas.addEventListener("dblclick",()=>{if(currentView) setView(currentView);});
     return {
       open,
       setView,

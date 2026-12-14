@@ -17,6 +17,8 @@
     "start": "node tools/landmark.mjs serve",
     "new": "node tools/landmark.mjs new",
     "inspect": "node tools/landmark.mjs inspect",
+    "compare": "node tools/landmark.mjs compare",
+    "context": "node tools/landmark.mjs context",
     "thumb": "node tools/landmark.mjs thumb",
     "outline": "node tools/landmark.mjs outline",
     "studio": "node tools/studio.mjs",

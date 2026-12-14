@@ -1,11 +1,19 @@
 /* Tai Kwun, surveyed in metres along the Barrack Block. The registered OSM
  * outline is reconciled with the as-built plans and sections by Herzog & de
- * Meuron. Level zero is the Hollywood Road edge. */
+ * Meuron. Level zero is the Hollywood Road edge.
+ *
+ * detail: "map" is the distant model. "mapExterior" replaces it when the map
+ * comes close: it carries every part the viewer shows from outside by day,
+ * with the same finishes. Only the viewer (no argument) adds the studio
+ * streets, the night lighting and the point lights, and sets shadow flags. */
 window.buildTaiKwun=function buildTaiKwun(detail){
   const T=window.THREE,root=new T.Group(),isMap=detail==="map";
+  const hk=window.makeHKFinishes(root,detail),viewer=!isMap&&!hk.atlas;
   const v=(x,y,z)=>new T.Vector3(x,y,z);
   const {lerp,clamp}=T.MathUtils, PI=Math.PI;
   const cube=new T.BoxGeometry(),round=new T.CylinderGeometry(1,1,1,10),leaf=new T.IcosahedronGeometry(1,1);
+  // Columns, oculi and tree surrounds are wide enough for ten sides to show close up.
+  const drum=isMap?round:new T.CylinderGeometry(1,1,1,32);
   const twig=new T.IcosahedronGeometry(1,0),up=v(0,1,0),temp=new T.Object3D();
   const instances=new Map(),surfaces=new Map();
   const group=(name,p=root)=>{const o=new T.Group();o.name=name;p.add(o);return o;};
@@ -28,13 +36,19 @@ window.buildTaiKwun=function buildTaiKwun(detail){
     if(repeats)map.wrapS=map.wrapT=T.RepeatWrapping;
     return map;
   }
-  function surface(base,joint,chip,pitch,variation=14){
+  // A coursed sheet paints its own joints. Stone and paving use one on the distant model,
+  // where hk.masonry is inert; close up their joints are drawn in metres by hk.masonry, so a
+  // plain sheet keeps only the grain, in the mean colour of the coursed one. Both draw the
+  // same random numbers.
+  function surface(base,joint,chip,pitch,variation=14,plain=false){
     return texture(384,384,(c,w,h)=>{
-      c.fillStyle=joint;c.fillRect(0,0,w,h);
-      const [pw,ph]=pitch;
+      const [pw,ph]=pitch,cover=(pw-1.35)*(ph-1.8)/(pw*ph);
+      c.fillStyle=plain?"rgb("+base.map((color,i)=>Math.round(color*cover+parseInt(joint.slice(1+2*i,3+2*i),16)*(1-cover))).join(",")+")":joint;
+      c.fillRect(0,0,w,h);
       for(let y=0,i=0;y<h;y+=ph,i++){
         for(let x=-pw;x<w;x+=pw){
           const tint=(random()-.5)*variation,xx=x+(i%2)*pw*.5;
+          if(plain)continue;
           c.fillStyle="rgb("+base.map(color=>Math.round(color+tint)).join(",")+")";
           c.fillRect(xx+.75,y+1,pw-1.35,ph-1.8);
           c.fillStyle=chip[0];c.fillRect(xx+1,y+.7,pw-2,.6);
@@ -46,25 +60,29 @@ window.buildTaiKwun=function buildTaiKwun(detail){
       }
     });
   }
-  function mortar(base,depth,pitch,variance){
-    return surface(base,depth,["#efdfbb33","#4a3b2a33","#faefe921"],pitch,variance);
+  function mortar(base,depth,pitch,variance,plain=false){
+    return surface(base,depth,["#efdfbb33","#4a3b2a33","#faefe921"],pitch,variance,plain);
   }
+  // The bricks keep their coursed sheets in every detail: light mortar and bricks that vary
+  // in tone. Each wall strip starts the sheet afresh, so courses do not line up across piers.
+  const fine=!isMap;
   const brick=std(0xffffff,.92,{map:mortar([155,91,75],"#ac9686",[48,16],24)});
   const orangeBrick=std(0xffffff,.92,{map:mortar([166,96,75],"#b59b83",[48,16],29)});
   const rustBrick=std(0xffffff,.93,{map:mortar([135,89,73],"#a29280",[48,16],26)});
   const cream=std(0xffffff,.86,{map:mortar([213,203,181],"#d1c7b0",[128,125],10)});
   const lime=std(0xffffff,.87,{map:mortar([220,218,200],"#d6d2bd",[192,96],10)});
-  const stone=std(0xffffff,.88,{map:mortar([175,164,144],"#80796d",[96,48],20)});
-  const wallStone=std(0xffffff,.9,{map:mortar([154,144,129],"#777265",[96,48],29)});
+  const stone=std(0xffffff,.88,{map:mortar([175,164,144],"#80796d",[96,48],20,fine)});
+  const wallStone=std(0xffffff,.9,{map:mortar([154,144,129],"#777265",[96,48],29,fine)});
   const edgeStone=std("#b8aca0",.9),trim=std("#d5cfc1",.87),lightTrim=std("#e4ded0",.84),plaster=std("#d6caba",.91);
   const vault=std("#d2c4ac",.9),shade=std("#504b42",.91),black=std("#313332",.88);
   const blue=std("#41646b",.56),blueDark=std("#2b4249",.67),bluePale=std("#719195",.59);
   const iron=std("#464749",.63,{metalness:.18}),ironSilver=std("#a0a09b",.62,{metalness:.22});
-  const glass=std("#67868b",.45),glassDark=std("#2f3c40",.48);
+  // Window glass. `pane` has the colour of the dark joinery it used to share a material with.
+  const glass=std("#67868b",.45),glassDark=std("#2f3c40",.48),pane=std("#2b4249",.45);
   const clear=std("#99a7a1",.32,{transparent:true,opacity:.28,side:T.DoubleSide,depthWrite:false});
   const wood=std("#6a4935",.86),rust=std("#92573e",.89),gravel=std("#655c50",.96);
-  const paving=std(0xffffff,.9,{map:mortar([177,168,153],"#9e9689",[96,96],22)});
-  const oldSetts=std(0xffffff,.93,{map:mortar([153,147,134],"#776f61",[48,96],36)});
+  const paving=std(0xffffff,.9,{map:mortar([177,168,153],"#9e9689",[96,96],22,fine)});
+  const oldSetts=std(0xffffff,.93,{map:mortar([153,147,134],"#776f61",[48,96],36,fine)});
   const tarmac=std(0xffffff,.96,{map:mortar([98,99,95],"#595953",[384,384],10)});
   const glazedTile=std(0xffffff,.91,{map:surface([108,99,84],"#5e594d",["#f0e0b855","#483c314d","#a6987a28"],[16,48],25)});
   const redTile=std(0xffffff,.91,{map:surface([144,113,95],"#655747",["#f2cc9d50","#4b3b2b36","#8a6b533d"],[16,48],24)});
@@ -73,6 +91,18 @@ window.buildTaiKwun=function buildTaiKwun(detail){
   const metalTones=["#69747c","#6b747a","#56616a","#5d666b","#727a81"].map(c=>std(c,.59,{metalness:.31}));
   const foliage=["#526843","#49603a","#677a4f","#405635","#758454","#5d7546"].map(c=>std(c,.96));
   const lamp=std("#f1d8a6",.57,{emissive:"#ffc678",emissiveIntensity:1.16});
+  // Finishes. They are inert on the distant model, whose coursed sheets stand in.
+  // Wall stones 0.9 x 0.33 m, slabs 1.03 m and setts 0.52 x 1.03 m repeat what the coursed
+  // sheets drew. None of these is measured on site.
+  // The roof tiles keep their sheets, which follow each slope; hk.masonry would not.
+  for(const m of [stone,wallStone])hk.masonry(m,.9,.33,1);
+  hk.masonry(paving,1.03,1.03,1);hk.masonry(oldSetts,.52,1.03,1);
+  hk.glass("tai_kwun_glazing",glassDark,.3,41,1.1);
+  hk.glass("tai_kwun_panes",pane,.34,41,1.1);
+  hk.glass("tai_kwun_light_panes",glass,.42,41,1.1);
+  hk.glass("tai_kwun_balustrade",clear,.3,41,1.2);
+  for(const m of metalTones)hk.satin(m,.24);
+  hk.satin(grayMetal,.24);hk.satin(deepMetal,.18);hk.satin(ironSilver,.3);hk.satin(iron,.14);
 
   function put(p,g,m,x,y,z,w,h,d,rotation=0){
     const key=p.uuid+g.uuid+m.uuid;
@@ -92,7 +122,7 @@ window.buildTaiKwun=function buildTaiKwun(detail){
     g.setAttribute("position",new T.Float32BufferAttribute(positions,3));
     g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
     g.setIndex(index);g.computeVertexNormals();
-    const o=new T.Mesh(g,m);o.castShadow=!isMap&&!m.transparent;o.receiveShadow=!isMap;p.add(o);
+    const o=new T.Mesh(g,m);o.castShadow=viewer&&!m.transparent;o.receiveShadow=viewer;p.add(o);
   }
   function poly(p,m,points,uv){
     const key=p.uuid+m.uuid;
@@ -199,7 +229,7 @@ window.buildTaiKwun=function buildTaiKwun(detail){
         }else{
           const wy=y+(h0+spring)*.5,wh=spring-h0;
           strip(p,glassDark,e,x,wy,wo-.05,wh,-inset,.055);
-          if(!isMap)strip(p,i%4===0?glass:blueDark,e,x,wy,wo-.096,wh-.09,-inset+.031,.042);
+          if(!isMap)strip(p,i%4===0?glass:pane,e,x,wy,wo-.096,wh-.09,-inset+.031,.042);
           if(arched){
             const profile=[e.at(x,y+spring,-inset+.014)];
             for(let k=0;k<=10;k++){
@@ -219,7 +249,7 @@ window.buildTaiKwun=function buildTaiKwun(detail){
           if(!isMap){
             for(let k=1;k<3;k++)strip(p,frame,e,x,lerp(y+h0,y+spring,k/3),wo,.025,-inset+.093,.049);
             if(kind==="barred")for(let k=0;k<6;k++)strip(p,iron,e,x+(k+.55)*wo/6-wo/2,wy,.038,wh,.068,.044);
-            if(j===0&&spec.lit && i%4===1)strip(night,lamp,e,x,wy,wo*.7,wh*.61,-inset+.078,.035);
+            if(viewer&&j===0&&spec.lit&&i%4===1)strip(night,lamp,e,x,wy,wo*.7,wh*.61,-inset+.078,.035);
           }
         }
       }
@@ -294,7 +324,7 @@ window.buildTaiKwun=function buildTaiKwun(detail){
   }
   function column(p,e,x,y,h,r,m=trim){
     const q=e.at(x,y+h*.5,.47);
-    put(p,round,m,q.x,q.y,q.z,r,h,r);
+    put(p,drum,m,q.x,q.y,q.z,r,h,r);
     for(const [dy,s,h0] of [[.03,1.47,.18],[.26,1.30,.139],[h-.26,1.18,.14],[h-.095,1.52,.22]]){
       const b=e.at(x,y+dy,.47);box(p,m,b.x,b.y,b.z,2*r*s,h0,2*r*s,e.angle);
     }
@@ -443,7 +473,7 @@ window.buildTaiKwun=function buildTaiKwun(detail){
   for(const y of [12.39,19.65,22.62,23.12])cornice(court,roadFace,y);
   for(const x of [2.7,5.69,8.48,23.61,25.85,28.68]){
     const point=roadFace.at(x,11.25,.23);
-    put(court,round,glassDark,point.x,point.y,point.z,.285,.067,.285,
+    put(court,drum,glassDark,point.x,point.y,point.z,.285,.067,.285,
       new T.Quaternion().setFromUnitVectors(up,v(-Math.sin(roadFace.angle),0,Math.cos(roadFace.angle))));
   }
   hip(court,36.49,58.58,-17.93,13.60,23.09,2.66,glazedTile,true);
@@ -512,13 +542,19 @@ window.buildTaiKwun=function buildTaiKwun(detail){
         .map(([x,y])=>[x,y,depth]);
     };
     const p=[...ring(.50,.466,.50),...ring(.368,hole,.46),...ring(.337,hole*.76,-.41),...ring(.485,.442,-.48)];
-    const ix=[];
+    // Front bevel, aperture return, rear face, outer edge. The rear face looks into the
+    // cavity behind the screen, so the close map model leaves it out after the normals are set.
+    const ix=[],seen=[];
     for(let j=0;j<8;j++){
       const k=(j+1)%8;
-      for(const [a,b] of [[0,8],[8,16],[16,24],[24,0]])ix.push(a+j,a+k,b+k,a+j,b+k,b+j);
+      for(const [a,b] of [[0,8],[8,16],[16,24],[24,0]]){
+        ix.push(a+j,a+k,b+k,a+j,b+k,b+j);
+        if(a!==16)seen.push(a+j,a+k,b+k,a+j,b+k,b+j);
+      }
     }
     const g=new T.BufferGeometry();
     g.setAttribute("position",new T.Float32BufferAttribute(p.flat(),3));g.setIndex(ix);g.computeVertexNormals();
+    if(hk.atlas)g.setIndex(seen);
     return g;
   }
   const moulds=[.118,.177,.231,.294].map(casting),solidModules=new T.BoxGeometry(1,1,1);
@@ -610,9 +646,9 @@ window.buildTaiKwun=function buildTaiKwun(detail){
     box(artSoffit,plaster,-33.78,21.47,36.61,19.35,5.7,.28);
     for(let i=0;i<6;i++){
       box(jc20,concrete,-32.57,19.83,29.2+i*1.64,30.10,.205,1.53);
-      box(night,lamp,-33.13,19.70,29.2+i*1.64,13.4,.025,.075);
+      if(viewer)box(night,lamp,-33.13,19.70,29.2+i*1.64,13.4,.025,.075);
     }
-    for(const x of [-39.38,-33.89,-27.98]){
+    if(viewer)for(const x of [-39.38,-33.89,-27.98]){
       const o=new T.PointLight("#ffdeb4",118,12,2);o.position.set(x,22.84,35.43);artSoffit.add(o);
     }
     const artEntry=edge([-51.68,40.25],[-16.38,40.25]);
@@ -637,7 +673,7 @@ window.buildTaiKwun=function buildTaiKwun(detail){
     }
   }
 
-  if(!isMap)for(const [x,z] of [[38.1,45.42],[38.1,52.2],[46.23,45.22],[46.21,52.31],[52.17,45.83],[52.18,52.06]]){
+  if(viewer)for(const [x,z] of [[38.1,45.42],[38.1,52.2],[46.23,45.22],[46.21,52.31],[52.17,45.83],[52.18,52.06]]){
     const o=new T.PointLight("#ffedd9",86,10,2);
     o.position.set(x,20.93,z);stepLights.add(o);
   }
@@ -672,7 +708,7 @@ window.buildTaiKwun=function buildTaiKwun(detail){
     [40.82,60.22,14.96,32.21,80],[60.22,76,prisonY-.081]
   ];
   const retaining=wallStone.clone();
-  retaining.side=T.DoubleSide;
+  retaining.side=T.DoubleSide;hk.masonry(retaining,.9,.33,1);
   for(const [lo,hi,y,x0,x1] of zones){
     const polygon=groundShape(lo,hi,x0,x1);
     const flooring=lo>5?paving:oldSetts;
@@ -736,7 +772,8 @@ window.buildTaiKwun=function buildTaiKwun(detail){
       [[39.66,-74.8,.05],[47.00,-61.79,2.38],[57.13,-52.39,4.83],[64.31,-17.0,9.46],
         [67.54,26.23,12.82],[69.46,49.34,15.11],[75.71,74.20,17.33]]
     ];
-    for(const path of contextRoads)for(let i=1;i<path.length;i++){
+    // Studio context only: the base map draws these streets itself.
+    if(viewer)for(const path of contextRoads)for(let i=1;i<path.length;i++){
       const [x,z,y]=path[i-1],[a,b,h]=path[i],dir=v(b-z,0,x-a).normalize();
       const p=v(x,y,z),q=v(a,h,b),l=p.clone().addScaledVector(dir,2.8),r=q.clone().addScaledVector(dir,2.8);
       quad(street,tarmac,l,r,q.clone().addScaledVector(dir,-2.8),p.clone().addScaledVector(dir,-2.8),4.5);
@@ -766,8 +803,8 @@ window.buildTaiKwun=function buildTaiKwun(detail){
       [21.48,paradeY,-34.76,7.33,2.88],[24.52,paradeY,-33.28,6.74,3.14],
       [8.77,prisonY,60.75,11.21,6.48],[17.12,prisonY,57.03,12.95,6.01],[22.38,prisonY,60.36,9.7,4.47]];
     for(const [x,y,z,h,r] of trees){
-      put(details,round,edgeStone,x,y+.159,z,1.81,.32,1.81);
-      put(details,round,gravel,x,y+.326,z,1.66,.025,1.66);
+      put(details,drum,edgeStone,x,y+.159,z,1.81,.32,1.81);
+      put(details,drum,gravel,x,y+.326,z,1.66,.025,1.66);
       tree(x,y+.27,z,h,r);
     }
     for(const [x,y,z,w,rot] of [[-22.06,paradeY,-31.82,2.71,.26],[-29.2,paradeY,-30.0,2.72,-.41],
@@ -794,9 +831,9 @@ window.buildTaiKwun=function buildTaiKwun(detail){
       [-10.89,prisonY,38.71],[26.21,prisonY,60.33],[41.1,courtY,17.8],[-49.01,16.2,55.57]]){
       bar(details,iron,v(x,y,z),v(x,y+3.41,z),.047);
       box(details,iron,x,y+3.38,z,.32,.095,.20);
-      box(night,lamp,x,y+3.32,z,.276,.044,.165);
+      if(viewer)box(night,lamp,x,y+3.32,z,.276,.044,.165);
     }
-    for(const [x,y,z,amount] of [[-23.51,11.87,-16.76,1140],[-1.85,13.55,-15.61,1150],[14.01,12.9,-14.81,1140],
+    if(viewer)for(const [x,y,z,amount] of [[-23.51,11.87,-16.76,1140],[-1.85,13.55,-15.61,1150],[14.01,12.9,-14.81,1140],
       [-26.2,20.1,40.9,900],[37.2,20.2,49.3,720],[10.31,22.2,42.2,780]]){
       const point=new T.PointLight("#ffdbad",amount,29,2);point.position.set(x,y,z);night.add(point);
     }
@@ -805,7 +842,7 @@ window.buildTaiKwun=function buildTaiKwun(detail){
   for(const {p,g,m,matrices} of instances.values()){
     const o=new T.InstancedMesh(g,m,matrices.length);
     matrices.forEach((matrix,i)=>o.setMatrixAt(i,matrix));
-    o.computeBoundingBox();o.castShadow=!isMap&&!m.transparent;o.receiveShadow=!isMap;p.add(o);
+    o.computeBoundingBox();o.castShadow=viewer&&!m.transparent;o.receiveShadow=viewer;p.add(o);
   }
   root.userData.moduleCount=moduleCount;
   root.userData.courtyardLevels={parade:paradeY,prison:prisonY,court:courtY,lane:laneY};
@@ -824,9 +861,11 @@ window.buildTaiKwun=function buildTaiKwun(detail){
     night:{target:[6,13.3,4.2],theta:-.62,phi:.89,span:133,frameWidth:149,exposure:1.22,lightScale:[.49,.27,.31]}
   };
   root.userData.setPreviewView=view=>{
-    street.visible=!isMap&&["hollywood","magistracy"].includes(view);
-    night.visible=!isMap&&view==="night";
-    stepLights.visible=!isMap&&(view==="steps"||view==="night");
+    street.visible=viewer&&["hollywood","magistracy"].includes(view);
+    night.visible=viewer&&view==="night";
+    stepLights.visible=viewer&&(view==="steps"||view==="night");
+    // The glass reflects a daytime sky. On the map the swap logic drives this value itself.
+    if(viewer)hk.strength.value=view==="night"?.3:1;
   };
   root.userData.setPreviewView("map");
   return root;

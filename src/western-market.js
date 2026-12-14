@@ -1,7 +1,12 @@
 // 2024 measured footprint and pre-renovation URA/AMO photography.
 // Local +Z is the main entrance. Local +X is the David Street tram side.
+// detail: "map" is the light, distant model. "mapExterior" replaces it when the map comes
+// close: the viewer's exterior, street level and the rooms seen through glass, without the
+// upper-floor fittings, night lighting and studio-only roads. Anything else is the viewer.
 window.buildWesternMarket=(detail="studio")=>{
-  const T=window.THREE,map=detail==="map",root=new T.Group();
+  const T=window.THREE,map=detail==="map",atlas=detail==="mapExterior",root=new T.Group();
+  // The map casts no shadows and carries no lamps of its own.
+  const hk=window.makeHKFinishes(root,detail),unlit=map||atlas;
   const group=(name,parent=root)=>{const o=new T.Group();o.name=name;parent.add(o);return o;};
   const exterior=group("western_masonry"),roof=group("western_roof"),base=group("western_local_ground");
   const streets=group("western_street_context"),interior=group("western_interior"),lighting=group("western_lighting");
@@ -112,6 +117,12 @@ window.buildWesternMarket=(detail="studio")=>{
   };
   const stoneTint=["#ede0c9","#d9c9ad","#e3d0b6","#e6d7c0","#cebea4"].map(c=>mat(c,.88,rank(cream)));
   m.panes=["#49545b","#59666a","#6d7980","#39474d","#738286","#4e5f65"].map(c=>mat(c,.36,{metalness:.24}));
+  // Glazing carries the same names in all three details, so the map can borrow the
+  // reflective version at middle distance. The brick, tile and stone keep their own textures.
+  m.panes.forEach((pane,i)=>hk.glass(`western_windows_${i}`,pane,.16,floor.ridge,1.1));
+  hk.glass("western_entrance_glazing",m.glass,.18,floor.ridge,1.1);
+  hk.glass("western_skylight",m.skylight,.22,floor.ridge,2.13);
+  hk.satin(m.zinc,.2);hk.satin(m.steel,.2);hk.satin(m.brass,.3);
   function instance(p,g,material,point,scale,rotate=0){
     const key=`${p.id}:${g.id}:${material.id}`;
     if(!instances.has(key))instances.set(key,{p,g,material,items:[]});
@@ -159,7 +170,7 @@ window.buildWesternMarket=(detail="studio")=>{
   }
   function line(f,material,a,b,w,d=w,g=cube){beam(f.p,material,f.at(...a),f.at(...b),w,d,g);}
   function point(p,x,y,z,power,distance,color="#ffca8a"){
-    if(map)return;
+    if(unlit)return;
     const l=new T.PointLight(color,power,distance,2);l.position.set(x,y,z);p.add(l);
   }
   function label(f,u,y,d,w,h,words,{color="#eee1c9",bg=null,font="600 57px sans-serif"}={}){
@@ -383,60 +394,54 @@ window.buildWesternMarket=(detail="studio")=>{
 
   const mainArch=aperture(0,.20,2.62,2.63,6.65,"main");
   const gallery=[-2.21,0,2.21].map(k=>aperture(k,8.20,10.45,.93,1.75,"gallery"));
-  wallRun(main,-3.66,3.66,0,7.96,[mainArch]);
-  wallRun(main,-3.66,3.66,7.96,12.66,gallery);
-  for(let i=0;i<3;i++){
-    const off=i*.208;
-    trim(main,{...mainArch,w:mainArch.w+off*2,r:mainArch.r+off*.77},.215,{d:.32-i*.080,lift:.31,joints:27,straight:.40});
-  }
-  if(!map)for(let ring=0;ring<3;ring++){
-    const off=ring*.208;
-    const a={...mainArch,w:mainArch.w+off*2,r:mainArch.r+off*.77};
-    for(let i=0;i<48;i++){
-      const [x,y]=curve(a,i,48),[X,Y]=curve(a,i+1,48);
-      line(main,m.buff,[x,y,.313-ring*.08],[X,Y,.313-ring*.08],.057,.065,cylinder);
-    }
-  }
-  main.box(m.granite,0,6.90,.118,7.29,.28,.40);
-  main.box(m.buff,0,7.33,.112,7.22,.65,.19);
-  cornice(main,-3.66,3.66,7.75,.10,true);
-  label(main,0,7.34,.223,6.48,.62,"WESTERN MARKET",{color:"#282a27",font:"500 44px Georgia, serif"});
-  for(const a of gallery){trim(main,a,.21,{d:.12,keystone:true});windowFrame(main,a,{bars:3,fan:true,d:-.49});}
-  for(const x of [-3.24,-1.105,1.105,3.24]){
-    cyl(south,m.cream,x,9.71,bounds.end+.17,.157,3.80);
-    for(const [y,w,h] of [[7.89,.50,.225],[8.04,.393,.112],[11.61,.39,.20],[11.74,.51,.12]]){
-      main.box(m.buff,x,y,.164,w,h,w*.86);
-    }
-  }
-  cornice(main,-3.72,3.72,11.83,.14,true);
-  cornice(main,-3.72,3.72,12.49,.142);
-  for(const s of [-1,0,1])main.box(m.cream,s*2.42,12.59,.16,.365,.15,.35);
-  const entryF=frame(south,0,bounds.end-1.90);
+  // Both ends of the building carry the same centrepiece: the three-ring granite arch, the
+  // lettered frieze and the columned gallery. Photographs of the Connaught Road West side
+  // (2017, 2019, 2021) show it there as on Des Voeux Road Central.
   const entryGlass=[m.glass,m.panes[3]];
-  for(const s of [-1,1]){
-    const a=aperture(s*1.52,2.63,3.77,1.19,2.96);
-    windowFrame(entryF,a,{d:0,glass:entryGlass,bars:5,finish:m.frame});
-    entryF.box(m.frame,s*2.67,2.47,.013,.49,2.53,.17);
+  for(const [f,part] of [[main,south],[back,north]]){
+    wallRun(f,-3.66,3.66,0,7.96,[mainArch]);
+    wallRun(f,-3.66,3.66,7.96,12.66,gallery);
+    for(let i=0;i<3;i++){
+      const off=i*.208;
+      trim(f,{...mainArch,w:mainArch.w+off*2,r:mainArch.r+off*.77},.215,{d:.32-i*.080,lift:.31,joints:27,straight:.40});
+    }
+    if(!map)for(let ring=0;ring<3;ring++){
+      const off=ring*.208;
+      const a={...mainArch,w:mainArch.w+off*2,r:mainArch.r+off*.77};
+      for(let i=0;i<48;i++){
+        const [x,y]=curve(a,i,48),[X,Y]=curve(a,i+1,48);
+        line(f,m.buff,[x,y,.313-ring*.08],[X,Y,.313-ring*.08],.057,.065,cylinder);
+      }
+    }
+    f.box(m.granite,0,6.90,.118,7.29,.28,.40);
+    f.box(m.buff,0,7.33,.112,7.22,.65,.19);
+    cornice(f,-3.66,3.66,7.75,.10,true);
+    label(f,0,7.34,.223,6.48,.62,"WESTERN MARKET",{color:"#282a27",font:"500 44px Georgia, serif"});
+    for(const a of gallery){trim(f,a,.21,{d:.12,keystone:true});windowFrame(f,a,{bars:3,fan:true,d:-.49});}
+    for(const x of [-3.24,-1.105,1.105,3.24]){
+      const shaft=f.at(x,9.71,.17);cyl(part,m.cream,shaft.x,9.71,shaft.z,.157,3.80);
+      for(const [y,w,h] of [[7.89,.50,.225],[8.04,.393,.112],[11.61,.39,.20],[11.74,.51,.12]]){
+        f.box(m.buff,x,y,.164,w,h,w*.86);
+      }
+    }
+    cornice(f,-3.72,3.72,11.83,.14,true);
+    cornice(f,-3.72,3.72,12.49,.142);
+    for(const s of [-1,0,1])f.box(m.cream,s*2.42,12.59,.16,.365,.15,.35);
+    const entryF=frame(part,0,(f===main?1:-1)*(bounds.end-1.90),f.a);
+    for(const s of [-1,1]){
+      const a=aperture(s*1.52,2.63,3.77,1.19,2.96);
+      windowFrame(entryF,a,{d:0,glass:entryGlass,bars:5,finish:m.frame});
+      entryF.box(m.frame,s*2.67,2.47,.013,.49,2.53,.17);
+    }
+    entryF.box(m.terra,0,2.43,.013,5.98,.28,.17);
+    for(const x of [-2.84,-1.46,0,1.46,2.84])entryF.box(m.wood,x,1.36,-.03,.134,2.29,.23);
+    for(const x of [-2.37,2.37]){
+      entryF.box(m.clear,x,1.33,-.03,.82,2.06,.031);
+      entryF.box(m.frame,x,.56,.02,.85,.41,.08);
+    }
+    if(f===main)label(entryF,0,2.44,.102,3.34,.23,"上環西港城",{color:"#ddb882",font:"600 34px sans-serif"});
+    for(let i=0;i<3;i++)f.box(m.granite,0,.06+i*.056,.43-i*.32,6.94,.10,.83);
   }
-  entryF.box(m.terra,0,2.43,.013,5.98,.28,.17);
-  for(const x of [-2.84,-1.46,0,1.46,2.84])entryF.box(m.wood,x,1.36,-.03,.134,2.29,.23);
-  for(const x of [-2.37,2.37]){
-    entryF.box(m.clear,x,1.33,-.03,.82,2.06,.031);
-    entryF.box(m.frame,x,.56,.02,.85,.41,.08);
-  }
-  label(entryF,0,2.44,.102,3.34,.23,"上環西港城",{color:"#ddb882",font:"600 34px sans-serif"});
-  for(let i=0;i<3;i++)main.box(m.granite,0,.06+i*.056,.43-i*.32,6.94,.10,.83);
-
-  const rearDoors=[-2.20,0,2.20].map(x=>aperture(x,.37,2.68,.81,1.75));
-  wallRun(back,-3.66,3.66,0,4.49,rearDoors);
-  const offAxis=[-2.19,0,2.19].map(x=>aperture(x,5.41,6.85,.65,1.64));
-  wallRun(back,-3.66,3.66,4.49,8.97,offAxis);
-  wallRun(back,-3.66,3.66,8.97,12.66,gallery.map(a=>({...a,y:9.08})));
-  for(const a of [...rearDoors,...offAxis,...gallery.map(a=>({...a,y:9.08}))]){
-    trim(back,a,.20,{palette:[m.buff,m.terra,m.terra,m.cream],keystone:true});
-    windowFrame(back,a,{bars:3,fan:true});
-  }
-  cornice(back,-3.71,3.71,12.58,.093,true);
 
   for(const s of [-1,1]){
     const f=frame(sides,s*bounds.body,0,s*Math.PI/2),half=bounds.wing,n=5,bay=half*2/n;
@@ -582,7 +587,7 @@ window.buildWesternMarket=(detail="studio")=>{
     for(const x of [-2.55,2.43]){deck.box(m.zinc,x,13.13,1.33,.81,.92,.79);deck.box(m.steel,x,13.61,1.33,.92,.065,.89);}
   }
 
-  const kit={T,map,root,base,streets,interior,lighting,group,m,floor,bounds,random,mat,tile,v,box,cyl,sphere,beam,frame,face,front,panel,
+  const kit={T,hk,map,atlas,root,base,streets,interior,lighting,group,m,floor,bounds,random,mat,tile,v,box,cyl,sphere,beam,frame,face,front,panel,
     polygon,label,point,line,instance,cylinder,globe,tau};
   if(!map){
     window.buildWesternMarketInterior(kit);
@@ -590,18 +595,19 @@ window.buildWesternMarket=(detail="studio")=>{
   }else{
     box(base,m.sidewalk,0,-.05,0,28.72,.15,50.85);
   }
+  window.buildWesternMarketVent(kit);
   for(const {p,g,material,items} of instances.values()){
     const batch=new T.InstancedMesh(g,material,items.length);
     items.forEach((a,i)=>batch.setMatrixAt(i,a));
-    batch.castShadow=!map&&!material.transparent;
-    batch.receiveShadow=!map;
+    batch.castShadow=!unlit&&!material.transparent;
+    batch.receiveShadow=!unlit;
     p.add(batch);
   }
   for(const {p,m,xyz,uv} of surfaces.values()){
     const g=new T.BufferGeometry();
     g.setAttribute("position",new T.Float32BufferAttribute(xyz,3));
     g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();
-    const batch=new T.Mesh(g,m);batch.castShadow=!map&&!m.transparent;batch.receiveShadow=!map;p.add(batch);
+    const batch=new T.Mesh(g,m);batch.castShadow=!unlit&&!m.transparent;batch.receiveShadow=!unlit;p.add(batch);
   }
 
   const day=[.75,.83,.72],indoor=[.47,.35,.35];
@@ -609,8 +615,10 @@ window.buildWesternMarket=(detail="studio")=>{
   root.userData.detailViews={
     front:{target:[0,7.78,0.85],theta:.56,phi:1.26,span:44,frameWidth:66,lightScale:day,
       mobile:{target:[.2,7.8,2.4],theta:.53,phi:1.19,span:38,frameWidth:56}},
-    entrance:{target:[0,5.91,24.44],theta:-.08,phi:1.72,distance:16.3,fieldOfView:49,lightScale:day,
-      mobile:{target:[0,5.20,24.22],distance:18.1,fieldOfView:56}},
+    // The ventilation shaft stands in front of the Des Voeux Road arch, so the arch is shown
+    // from Connaught Road West, where the same centrepiece is unobstructed.
+    entrance:{target:[0,5.91,-24.44],theta:Math.PI+.08,phi:1.72,distance:16.3,fieldOfView:49,lightScale:day,
+      mobile:{target:[0,5.20,-24.22],distance:18.1,fieldOfView:56}},
     tram:{target:[5.5,7.20,.5],theta:1.23,phi:1.24,span:35,frameWidth:66,lightScale:day,
       mobile:{theta:1.07,phi:1.17,span:30,frameWidth:51}},
     arcade:{target:[11.79,5.3,2.90],theta:1.30,phi:1.83,distance:13.2,fieldOfView:52,lightScale:day,

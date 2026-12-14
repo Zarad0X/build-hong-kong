@@ -429,7 +429,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"western", name:"西港城", english:"Western Market", district:"上環", year:1906,
-    coordinates:[114.15036835,22.28731051], heading:15.24, height:18.4, breadth:53, closeUp:[53,30,78], color:"#9e5d4e",
+    coordinates:[114.15036835,22.28731051], heading:15.24, height:18.4, breadth:53, closeUp:[53,30,78], thumbnailVersion:2, color:"#9e5d4e",
     shape:"前上環街市北座的四座紅磚角塔圍住中式筒瓦屋頂。德輔道中的電車沿東側轉彎。室內依翻修前照片重建布藝商場與架在桁架下的大舞臺。",
     credit:"1906 年落成 · 法定古蹟 · 模型取材自 2025 年翻修前資料",
     sources:[

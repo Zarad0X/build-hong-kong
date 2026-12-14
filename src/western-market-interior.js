@@ -1,6 +1,8 @@
 // Cloth floor and Grand Stage fittings from archived market and venue photographs.
+// On the close map (atlas) only what shows from the street or through the skylight is built:
+// the ground floor, the escalators behind the entrance, the floor slabs and the roof trusses.
 window.buildWesternMarketInterior=({
-  T,interior,lighting,group,m,floor,random,mat,tile,v,box,cyl,sphere,beam,frame,face,polygon,
+  T,atlas,interior,lighting,group,m,floor,random,mat,tile,v,box,cyl,sphere,beam,frame,face,polygon,
   label,point,line,instance,cylinder,tau
 })=>{
   const ground=group("western_ground_stalls",interior),cloth=group("western_cloth_floor",interior);
@@ -55,6 +57,7 @@ window.buildWesternMarketInterior=({
   }
   deck(cloth,cream,C,0,22.52,11.71,2.13);
   for(const [p,y,long] of [[ground,street,23.20],[cloth,C,20.69]]){
+    if(atlas&&p===cloth)continue;
     for(let z=-long+.29;z<long;z+=.47){
       if(p===cloth&&z>15.62)continue;
       box(p,tileGrout,0,y+.008,z,22.91,.009,.010);
@@ -67,20 +70,22 @@ window.buildWesternMarketInterior=({
   for(const x of [-5.54,5.54]){
     for(const z of [-19.13,-13.56,-7.78,-1.92,3.95,9.82,15.60,20.41]){
       castColumn(ground,x,z,street+.04,C-.28,.17);
-      castColumn(cloth,x,z,C+.02,H-.31,.13);
+      if(!atlas)castColumn(cloth,x,z,C+.02,H-.31,.13);
       const clearSpan=z>17?11.27:21.91;
       if(x<0){
         box(ground,m.iron,0,C-.38,z,clearSpan,.21,.30);
-        box(cloth,m.iron,0,H-.41,z,clearSpan,.20,.25);
+        if(!atlas)box(cloth,m.iron,0,H-.41,z,clearSpan,.20,.25);
       }
     }
-    handrail(cloth,x,15.63,x,21.43,C,true);
+    if(!atlas)handrail(cloth,x,15.63,x,21.43,C,true);
   }
-  handrail(cloth,-5.54,21.43,5.54,21.43,C,true);
-  handrail(cloth,-5.54,15.63,-2.93,15.63,C,true);
-  handrail(cloth,2.93,15.63,5.54,15.63,C,true);
+  if(!atlas){
+    handrail(cloth,-5.54,21.43,5.54,21.43,C,true);
+    handrail(cloth,-5.54,15.63,-2.93,15.63,C,true);
+    handrail(cloth,2.93,15.63,5.54,15.63,C,true);
+  }
 
-  for(const sign of [-1,1]){
+  if(!atlas)for(const sign of [-1,1]){
     const f=frame(stairs,sign*7.67,19.32);
     for(const [start,finish,direction] of [[street,C,1],[C,H,-1]]){
       const mid=(start+finish)/2,run=3.04,w=1.76,n=12;
@@ -135,7 +140,7 @@ window.buildWesternMarketInterior=({
     }
   }
 
-  const weaves=Array.from({length:18},(_,i)=>{
+  const weaves=Array.from({length:atlas?0:18},(_,i)=>{
     const colors=[["#ad3b33","#d57f46","#f0c579"],["#396765","#83a7a1","#d6c594"],["#3a415b","#797f9c","#dbb2a3"],
       ["#5b3f5a","#b57390","#e4c0af"],["#bd8d36","#d6b95e","#88452c"],["#645233","#c1aa83","#383832"],
       ["#ede2c7","#dcaf9f","#a17263"],["#28616a","#4c8587","#afbaa0"],["#843733","#bc6957","#d3af84"]];
@@ -218,8 +223,8 @@ window.buildWesternMarketInterior=({
     label(f,0,C+3.17,.947,2.19,.238,shopCode,{font:"600 50px sans-serif"});
     f.box(m.glow,0,C+2.81,.66,2.42,.056,.151);
   }
-  for(const s of [-1,1])for(let i=0;i<8;i++)shop(s*(8.69+(i%3)*.21),-18.89+i*4.23,s,i+(s>0?8:0));
-  for(const s of [-1,1])for(let i=0;i<5;i++){
+  if(!atlas)for(const s of [-1,1])for(let i=0;i<8;i++)shop(s*(8.69+(i%3)*.21),-18.89+i*4.23,s,i+(s>0?8:0));
+  if(!atlas)for(const s of [-1,1])for(let i=0;i<5;i++){
     shop(s*(2.39+(i%2)*.23),-16.17+i*5.27,-s,16+i+(s>0?5:0));
   }
   for(const s of [-1,1])for(let i=0;i<9;i++){
@@ -250,6 +255,8 @@ window.buildWesternMarketInterior=({
   deck(hall,polished,H,0,22.48,21.83,1.81);
   for(const s of [-1,1])deck(hall,polished,H,s*10.52,19.04,1.88,5.01);
   deck(hall,polished,H,0,17.99,11.46,3.72);
+  // Hall and gallery fittings: behind brick walls and opaque panes, so the viewer only.
+  if(!atlas){
   handrail(hall,-5.74,19.76,5.74,19.76,H,true);
   for(let i=0;i<=125;i++){
     const x=(i-62.5)*.180,y=H+.009;
@@ -359,6 +366,7 @@ window.buildWesternMarketInterior=({
     if(i===5&&j===1)continue;
     table(s*(3.74+j*3.29),-9.74+i*4.19+(j%2)*.94,i+j);
   }
+  }
 
   const tRoof=x=>R-Math.abs(x)*(R-floor.eave)/11.43;
   for(const z of [-13.85,-9.23,-4.62,0,4.62,9.23,13.85]){
@@ -382,7 +390,7 @@ window.buildWesternMarketInterior=({
     if(Math.abs(x)>2.11)beam(trusses,m.oak,v(x,tRoof(x)-.244,-15.57),v(x,tRoof(x)-.244,15.57),.077,.058);
   }
 
-  for(const [index,z] of [-10.5,0,10.5].entries()){
+  if(!atlas)for(const [index,z] of [-10.5,0,10.5].entries()){
     const y=15.55,scale=index===1?1.2:.88;
     beam(trusses,m.brass,v(0,y,z),v(0,17.76,z),.034,.034,cylinder);
     for(let level=0;level<4;level++){
@@ -400,7 +408,7 @@ window.buildWesternMarketInterior=({
     point(lighting,0,14.25,z,101,17.0,"#ffcb8b");
   }
   point(lighting,0,H+4.3,-12.50,88,16.3,"#ffd594");
-  for(const s of [-1,1])for(const z of [-15.6,-7.7,0,7.7,15.5]){
+  if(!atlas)for(const s of [-1,1])for(const z of [-15.6,-7.7,0,7.7,15.5]){
     sphere(gallery,m.glow,s*8.66,G-.56,z,.103,.084);
     point(lighting,s*8.66,G-.70,z,22,9.5);
   }

@@ -1,13 +1,80 @@
+// The MTR ventilation shaft in the forecourt, as photographed between 2020 and 2025: maroon
+// render over a grey base, three round drums and two horizontal ducts with louvred ends.
+// The plan follows OpenStreetMap way 764547825. Heights, duct diameters and the mesh boxes
+// are scaled from photographs; the duct on the east side and everything on the north side
+// are estimates (studio/landmarks/western.md). Built in all three details, because on the
+// map it has to stand in for the grey block the base map would otherwise draw here.
+window.buildWesternMarketVent=({T,map,base,group,m,mat,tile,v,box,beam,instance})=>{
+  const shaft=group("western_mtr_vent_shaft",base);
+  const round=map?20:48,drum=new T.CylinderGeometry(1,1,1,round),disc=new T.CircleGeometry(1,round);
+  const render=mat("#733a3d",.9),paint=mat("#c9c8c2",.88),cream=mat("#d9cda9",.8),mesh=mat("#2e3230",.7,{metalness:.3});
+  const slats=tile(256,256,(g,w,h)=>{
+    g.fillStyle="#25282a";g.fillRect(0,0,w,h);
+    for(let row=0;row<26;row++){
+      const y=row*h/26;
+      g.fillStyle="#b7b4aa";g.fillRect(0,y+1,w,h/26*.52);
+      g.fillStyle="#74726b";g.fillRect(0,y+1+h/26*.52,w,1.4);
+    }
+    g.fillStyle="#8e8b83";
+    for(const x of [.25,.5,.75])g.fillRect(w*x-2.5,0,5,h);
+    g.fillStyle="#d9cda9";g.fillRect(0,h*.90,w,h*.10);
+  });
+  const louvre=mat("#ffffff",.62,{metalness:.15,map:slats});
+  const foot=1.7;
+  function upright(x,z,r,top){
+    instance(shaft,drum,paint,v(x,foot/2,z),v(r,foot,r));
+    instance(shaft,drum,render,v(x,(foot+top)/2,z),v(r,top-foot,r));
+    if(map)return;
+    instance(shaft,drum,render,v(x,foot-.16,z),v(r+.007,.05,r+.007));
+    instance(shaft,drum,cream,v(x,top-.01,z),v(r+.035,.1,r+.035));
+    instance(shaft,drum,render,v(x,top+.07,z),v(r-.1,.1,r-.1));
+  }
+  // A horizontal duct along Z. Each end named in `faces` gets a cream ring; `open` ends are louvred.
+  function duct(x,y,r,from,to,open){
+    beam(shaft,render,v(x,y,from),v(x,y,to),r,r,drum);
+    for(const [z,turn,louvred] of [[Math.max(from,to),0,open.includes("south")],[Math.min(from,to),Math.PI,open.includes("north")]]){
+      const out=turn?-1:1;
+      instance(shaft,disc,cream,v(x,y,z+out*.012),v(r,r,1),turn);
+      instance(shaft,disc,louvred?louvre:render,v(x,y,z+out*.024),v(r*.86,r*.86,1),turn);
+    }
+  }
+  // A cantilevered intake box with mesh panels on its outer (west) face.
+  function intake(x,z,deep,wide,bottom,top){
+    box(shaft,render,x,(bottom+top)/2,z,deep,top-bottom,wide);
+    for(const row of [0,1])for(const side of [-1,1]){
+      const h=(top-bottom)/2;
+      box(shaft,mesh,x-deep/2-.012,bottom+(row+.5)*h,z+side*wide/4,.03,h-.16,wide/2-.14);
+    }
+  }
+  box(shaft,paint,.05,foot/2,31.3,6.5,foot,6.6);
+  box(shaft,render,.05,(foot+7)/2,31.3,6.5,7-foot,6.6);
+  box(shaft,paint,4.3,foot/2,29.4,2,foot,3.2);
+  box(shaft,render,4.3,(foot+3.1)/2,29.4,2,3.1-foot,3.2);
+  upright(-2.85,33.55,1.7,9);
+  upright(-3.15,29.75,1.75,7.6);
+  upright(3.3,33.1,2,7.4);
+  duct(3.3,5.05,2.1,33.1,36,["south"]);
+  duct(4.6,5,2,27.4,31.3,["south"]);
+  intake(-4.95,33.55,1,2,3.8,8.5);
+  intake(-5.2,29.75,1,1.7,3.4,7);
+  if(map)return;
+  box(shaft,render,.05,foot-.16,34.607,6.5,.05,.02);
+  box(shaft,m.zinc,.1,1.55,34.63,1.4,2.1,.07);
+  box(shaft,m.steel,.1,1.55,34.67,.03,2.1,.02);
+  for(let i=0;i<3;i++)box(shaft,m.granite,.1,.075+i*.15,34.6+(3-i)*.15,2.3,.15,(3-i)*.3);
+};
+
 // Tram route and kerb lines registered to the EPD figure and LandsD topographic map.
+// On the close map (atlas) the faded road ribbons are left to the base map.
 window.buildWesternMarketStreets=({
-  T,base,streets,lighting,group,m,random,mat,tile,v,box,cyl,sphere,beam,frame,face,polygon,
+  T,hk,atlas,base,streets,lighting,group,m,random,mat,tile,v,box,cyl,sphere,beam,frame,face,polygon,
   label,point,line,instance,cylinder,tau
 })=>{
   const paving=group("western_paving",base),road=group("western_rail_and_road",streets);
   const furniture=group("western_street_furniture",streets),bridge=group("western_footbridge",streets);
   const tram=group("western_tram",streets),plants=group("western_street_planting",streets);
   const streetLights=group("western_street_lamps",lighting);
-  const roundLeaf=new T.IcosahedronGeometry(1,1),rnd=random(162709);
+  const roundLeaf=new T.IcosahedronGeometry(1,atlas?0:1),rnd=random(162709);
   const leaves=["#425a2c","#4e6e32","#637e37","#729046","#4b7337","#83964e"].map(c=>mat(c,.95));
   const bark=mat("#6a5640",.94),soil=mat("#4f4a35",.98);
   const baseWalk=mat("#d3c4ad",.97,{map:m.sidewalk.map,bumpMap:m.sidewalk.bumpMap,bumpScale:.016});
@@ -26,7 +93,7 @@ window.buildWesternMarketStreets=({
   const rail=mat("#a3aaa6",.49,{metalness:.52}),groove=mat("#4b4b43",.92);
   const matchRoad=mat("#85847b",.97,{map:m.asphalt.map,bumpMap:m.asphalt.bumpMap,bumpScale:.018});
   const redSign=mat("#b64035",.73),whiteLine=mat("#ded6be",.87);
-  const bridgeCover=mat("#6f9396",.70,{metalness:.09}),vent=mat("#76827a",.93,{map:m.sidewalk.map});
+  const bridgeCover=mat("#6f9396",.70,{metalness:.09});
   const pathFrom=points=>new T.CatmullRomCurve3(points.map(([x,z])=>v(x,0,z)),false,"centripetal");
   const local=(x,z)=>{
     const a=.266;
@@ -40,7 +107,7 @@ window.buildWesternMarketStreets=({
     [20.9,-8],[17.8,4],[13.9,18],[11.3,29],[12.0,35.6],[18.0,41.0],[37,46.2],[62,53.2]].map(([x,z])=>local(x,z)));
   const sideRoad=pathFrom([[62,-18.8],[47,-23.4],[37,-26.1],[29.8,-23.9],[24.7,-19.1],[21.5,-10.8]].map(([x,z])=>local(x,z)));
   const westRoad=pathFrom([[-56,17],[-39,16.3],[-29,16.7],[-22,20],[-20,26],[-17,31],[-10,34.3],[3,35.7],[14,39.8]]);
-  const extension=group("studio_only_road_extension",streets);
+  const extension=atlas?null:group("studio_only_road_extension",streets);
   function ribbon(p,curve,width,y,start=.13,end=.11){
     const n=128,xyz=[],uv=[],alpha=[];
     const across=[-.50,-.41,-.285,0,.285,.41,.50],fall=[0,.62,1,1,1,.62,0];
@@ -64,9 +131,11 @@ window.buildWesternMarketStreets=({
     material.side=T.DoubleSide;
     const o=new T.Mesh(g,material);o.receiveShadow=true;o.renderOrder=2;o.name="studio_only_road_extension";p.add(o);
   }
-  ribbon(extension,fullRoad,16.0,-.053,.27,.21);
-  ribbon(extension,sideRoad,14.1,-.052,.30,.079);
-  ribbon(extension,westRoad,8.87,-.051,.38,.106);
+  if(!atlas){
+    ribbon(extension,fullRoad,16.0,-.053,.27,.21);
+    ribbon(extension,sideRoad,14.1,-.052,.30,.079);
+    ribbon(extension,westRoad,8.87,-.051,.38,.106);
+  }
   function trackPoint(curve,t,offset,height){
     const a=curve.getPoint(t),d=curve.getTangent(t);
     a.x+=offset*d.z;a.z-=offset*d.x;a.y=height;
@@ -123,17 +192,6 @@ window.buildWesternMarketStreets=({
     box(paving,m.paint,x,.070,z,w,.022,h);
     for(let i=0;i<14;i++)cyl(paving,m.buff,x+(i%7-3)*w/8,.086,z+(i>6?.19:-.19),.031,.017);
   }
-  const ventAt=local(-8.1,30.8);
-  box(paving,vent,ventAt[0],.25,ventAt[1]-.42,5.96,.46,4.16);
-  for(const x of [-2.01,2.01]){
-    cyl(paving,vent,ventAt[0]+x,.36,ventAt[1]+1.01,1.52,.66);
-    cyl(paving,m.grey,ventAt[0]+x,.71,ventAt[1]+1.01,1.48,.10);
-    const f=frame(paving,ventAt[0]+x,ventAt[1]+1.01);
-    for(let j=-7;j<=7;j++){
-      const a=j*.181,w=Math.sqrt(1.42*1.42-a*a)*2;
-      f.box(m.steel,0,.767,a,w,.017,.047);
-    }
-  }
   const footX=-16.37,footFrame=frame(bridge,footX,-18.44);
   const foot=footFrame.box;
   foot(m.granite,0,4.968,-16.22,3.74,.37,32.30);
@@ -155,7 +213,8 @@ window.buildWesternMarketStreets=({
   }
   for(const x of [-1.53,1.53])line(footFrame,m.red,[x,1.17,5.61],[x,5.80,.082],.078,.10);
   const gardens=[[4.65,24.76,.75],[-4.85,24.95,.68],[-11.80,27.37,.58],[10.56,27.86,.58],
-    [13.64,13.12,.54],[13.39,6.05,.51],[13.22,-3.78,.41],[13.43,-12.64,.41],[-7.44,30.99,.53]];
+    [13.64,13.12,.54],[13.39,6.05,.51],[13.22,-3.78,.41],[13.43,-12.64,.41],[-7.44,30.99,.53],
+    [-4.3,-25.25,.42],[4.3,-25.25,.42]];
   function plant(x,z,s){
     cyl(plants,m.terra,x,.27*s,z,.42*s,.53*s);
     cyl(plants,soil,x,.552*s,z,.374*s,.061*s);
@@ -177,7 +236,7 @@ window.buildWesternMarketStreets=({
     cyl(furniture,m.iron,x,.466,z,.052,.83);
     cyl(furniture,m.brass,x,.831,z,.061,.055);cyl(furniture,m.iron,x,.116,z,.089,.115);
   }
-  for(const [x,z] of [[-3.88,24.66],[3.88,24.65],[13.72,19.0],[13.59,-8.9],[-12.9,-25.1]]){
+  for(const [x,z] of [[-3.88,24.66],[3.88,24.65],[13.72,19.0],[13.59,-8.9],[-12.9,-25.1],[-3.88,-24.66],[3.88,-24.66]]){
     cyl(furniture,m.iron,x,1.66,z,.055,3.21);cyl(furniture,m.iron,x,.28,z,.105,.45);
     box(furniture,m.iron,x,3.07,z,.24,.12,.25);box(furniture,m.glow,x,3.20,z,.16,.235,.164);
     box(furniture,m.iron,x,3.34,z,.24,.083,.24);
@@ -213,6 +272,7 @@ window.buildWesternMarketStreets=({
   const tramCurve=tracks[1],tramAt=tramCurve.getPoint(.595),heading=tramCurve.getTangent(.595);
   const f=frame(tram,tramAt.x,tramAt.z,Math.atan2(heading.x,heading.z));
   const enamel=mat("#376c4c",.56),creamBand=mat("#dcdbc1",.58),darkTrim=mat("#2c4438",.65),tramGlass=mat("#587177",.34,{metalness:.34});
+  hk.glass("western_tram_glazing",tramGlass,.3,4.4,.74);
   f.box(m.iron,0,.319,0,1.84,.293,7.68);
   const loop=[[-.69,-4.16],[.69,-4.16],[1.06,-3.71],[1.06,3.71],[.69,4.16],[-.69,4.16],[-1.06,3.71],[-1.06,-3.71]];
   function shell(m,y,Y,size=1){

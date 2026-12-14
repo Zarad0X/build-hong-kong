@@ -93,10 +93,6 @@
   const basePitch=46;
   const harbourBounds=[[114.1559,22.2769],[114.1923,22.3120]];
   const placeControls=new Map();
-  const wanted=window.HK_WISHLIST??[];
-  const repository="https://github.com/Zarad0X/build-hong-kong";
-  const inspect=document.getElementById("inspect");
-  const claim=document.getElementById("claim");
   const share=document.getElementById("share");
   // The opening orbit runs until the visitor touches the map; links are only
   // written to the address bar after that.
@@ -149,24 +145,6 @@
       list.append(button);
       placeControls.set(place.id,button);
     }
-    if(!wanted.length) return;
-    document.getElementById("wanted-count").textContent=`${wanted.length} 處`;
-    const open=document.getElementById("wanted");
-    for(const item of wanted){
-      const button=element("button","wanted-place");
-      button.type="button";
-      button.append(element("span","place-name",item.name),element("span","place-subtitle",item.english));
-      button.addEventListener("click",()=>{
-        showWanted(item);
-        if(!ready) return;
-        endTour();
-        map.flyTo({center:item.coordinates,zoom:16.1,pitch:is3D?50:0,bearing:is3D?baseBearing:0,
-          padding:{top:0,right:0,bottom:0,left:0},duration:duration(975),essential:false});
-        if(smallScreen()) document.querySelector(".atlas").scrollIntoView({behavior:reduceMotion?"instant":"smooth",block:"start"});
-      });
-      open.append(button);
-    }
-    document.getElementById("wanted-section").hidden=false;
   }
 
   // #boc selects a landmark; #boc@lng,lat,zoom,bearing,pitch also restores the camera.
@@ -206,17 +184,6 @@
     map.easeTo({bearing:map.getBearing()+58,duration:38000,easing:t=>.5-.5*Math.cos(Math.PI*t),essential:false});
   }
 
-  function showWanted(item){
-    showDetails(null);
-    detail.hidden=false;
-    inspect.hidden=true;
-    claim.hidden=false;
-    claim.href=`${repository}/issues/new?template=claim-landmark.yml&title=${encodeURIComponent(`Landmark: ${item.name} ${item.english}`)}`;
-    document.getElementById("detail-meta").textContent=`${item.district} · 尚未建造`;
-    document.getElementById("detail-name").textContent=item.name;
-    document.getElementById("detail-shape").textContent=`${item.english} 還沒有模型。帶上你的 agent，認領後把它建出來。`;
-  }
-
   function showDetails(place) {
     current=place;
     for(const [id,control] of placeControls)
@@ -226,8 +193,6 @@
     detail.hidden=!place;
     if(touched) writeLink();
     if(!place) return;
-    inspect.hidden=false;
-    claim.hidden=true;
     document.getElementById("detail-meta").textContent=`${place.district} · ${place.year}`;
     document.getElementById("detail-name").textContent=place.name;
     document.getElementById("detail-shape").textContent=place.shape;
@@ -523,23 +488,6 @@
     return {layer,pick,buildAll};
   }
 
-  // Unbuilt places are flat rings on the ground, not markers: they stay under the models.
-  function addWanted(){
-    if(!wanted.length) return;
-    map.addSource("wanted",{type:"geojson",data:{type:"FeatureCollection",features:wanted.map((item,index)=>(
-      {type:"Feature",properties:{index},geometry:{type:"Point",coordinates:item.coordinates}}))}});
-    map.addLayer({id:"wanted",type:"circle",source:"wanted",paint:{
-      "circle-pitch-alignment":"map",
-      "circle-radius":["interpolate",["exponential",2],["zoom"],12,3,18,130],
-      "circle-color":"#f1bb72","circle-opacity":.07,
-      "circle-stroke-color":"#f1bb72","circle-stroke-width":1,"circle-stroke-opacity":.55}});
-  }
-  function wantedAt(point,reach=4){
-    if(!map.getLayer("wanted")) return null;
-    const [feature]=map.queryRenderedFeatures([[point.x-reach,point.y-reach],[point.x+reach,point.y+reach]],{layers:["wanted"]});
-    return feature?wanted[feature.properties.index]:null;
-  }
-
   function addMapSelection(pick){
     const canvas=map.getCanvas();
     const container=map.getContainer();
@@ -555,11 +503,10 @@
       hoverFrame=requestAnimationFrame(()=>{
         hoverFrame=0;
         const place=pick(event.point,3);
-        const open=place?null:wantedAt(event.point);
-        container.classList.toggle("has-building-hover",Boolean(place||open));
-        hoverName.hidden=!(place||open);
-        if(!place&&!open) return;
-        hoverName.textContent=place?place.short||place.name:`${open.name} · 待建`;
+        container.classList.toggle("has-building-hover",Boolean(place));
+        hoverName.hidden=!place;
+        if(!place) return;
+        hoverName.textContent=place.short||place.name;
         // Keep the name beside the pointer and inside the map.
         const flip=event.point.x>canvas.clientWidth-190;
         hoverName.style.transform=`translate(${Math.round(event.point.x+(flip?-14:16))}px,${Math.round(event.point.y+18)}px)${flip?" translateX(-100%)":""}`;
@@ -570,11 +517,7 @@
     map.on("click",event=>{
       if(event.originalEvent.target!==canvas||dialog.open) return;
       const place=pick(event.point,smallScreen()?10:3);
-      if(!place){
-        const open=wantedAt(event.point,smallScreen()?12:5);
-        if(open){clearHover();showWanted(open);}
-        return;
-      }
+      if(!place) return;
       clearHover();
       showDetails(place);
       openInspector(canvas);
@@ -661,7 +604,6 @@
     map.on("load",()=>{
       clearTimeout(loadTimer);
       addRegionLabels();
-      addWanted();
       let buildAll;
       try {
         const landmarkModels=landmarkLayer();

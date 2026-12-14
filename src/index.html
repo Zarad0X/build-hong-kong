@@ -20,7 +20,6 @@
   <script defer src="vendor/maplibre-gl.js"></script>
   <script defer src="vendor/three.min.js"></script>
   <script defer src="landmarks.js?v=45"></script>
-  <script defer src="wishlist.js"></script>
   <script defer src="map-style.js"></script>
   <script defer src="architectural-finishes.js?v=2"></script>
   <script defer src="boc-materials.js"></script>
@@ -125,15 +124,10 @@
       <span id="landmark-count"></span>
     </div>
     <div class="places" id="places"></div>
-    <section id="wanted-section" class="wanted-section" hidden>
-      <div class="catalog-header">
-        <h2>待建</h2>
-        <span id="wanted-count"></span>
-      </div>
-      <p class="wanted-note">這些地方還沒有人建。選一個，帶上你的 agent 來認領。</p>
-      <div class="wanted" id="wanted"></div>
-      <a class="join" href="https://github.com/Zarad0X/build-hong-kong/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">參與建造 <span aria-hidden="true">↗</span></a>
-    </section>
+    <div class="join-box">
+      <p>香港還有很多地方沒建。一棟樓、一條街、一整片區都可以，想建哪裡由你決定。</p>
+      <a class="join" href="https://github.com/Zarad0X/build-hong-kong#readme" target="_blank" rel="noopener">一起建 <span aria-hidden="true">↗</span></a>
+    </div>
     <p class="caption">依公開圖紙與照片建模，細部為近似。</p>
   </aside>
   <main class="atlas" aria-label="香港三維地圖">
@@ -164,7 +158,6 @@
       </div>
       <div class="detail-actions">
         <button type="button" id="inspect" class="inspect">查看單體</button>
-        <a id="claim" class="inspect" target="_blank" rel="noopener" hidden>認領 ↗</a>
         <button type="button" id="close-detail" class="small-close" aria-label="關閉建築詳情">×</button>
       </div>
     </section>

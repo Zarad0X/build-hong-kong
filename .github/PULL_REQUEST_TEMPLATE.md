@@ -1,6 +1,6 @@
 ## What this changes
 
-<!-- Landmark id and name, or the bug / behaviour being changed. Link the claim issue if there is one. -->
+<!-- Landmark id and name, or the bug / behaviour being changed. Link the related issue if there is one. -->
 
 ## Evidence
 

@@ -1,13 +1,13 @@
-name: Claim a landmark
-description: Say which place you plan to build or rework, so nobody duplicates it.
+name: I'm building this
+description: Optional. Let others know which place or area you are working on.
 title: "Landmark: "
 labels: ["landmark"]
 body:
   - type: input
     id: place
     attributes:
-      label: Place
-      description: Name in Chinese and English, and the district.
+      label: Place or area
+      description: A building, a street or a district. Name in Chinese and English.
       placeholder: 怡和大廈 Jardine House, Central
     validations:
       required: true
@@ -34,4 +34,4 @@ body:
     id: when
     attributes:
       label: Rough timing
-      description: A claim with no activity for a month may be released to someone else.
+      description: Optional. Nothing is reserved; this only helps others plan.

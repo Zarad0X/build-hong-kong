@@ -4,13 +4,13 @@ Thank you for helping. Issues and pull requests are welcome in English or Chines
 
 ## Ways to help
 
-- **Build a place.** A tower, an estate, a pier, a temple, a footbridge you cross every day. See the [wishlist](docs/WISHLIST.md) for ideas; anything you know well is a good candidate.
+- **Build a place.** A tower, an estate, a pier, a temple, a footbridge you cross every day. It can be one building, a street or a whole district, and it does not have to be famous. The [ideas list](docs/WISHLIST.md) is only a starting point.
 - **Correct a place.** Local knowledge is the hardest thing to get from photographs. If an entrance is on the wrong side or a roof garden is on the wrong floor, open a "Correct a landmark" issue or fix it.
 - **Improve the atlas.** Map interaction, performance, mobile behaviour, accessibility, tooling.
 
 ## Before you start
 
-Open a **Claim a landmark** issue for anything that will take more than an evening. It avoids two people building the same tower, and lets the maintainer flag sources or constraints early. A claim with no activity for a month may be released.
+You do not need permission, and nothing is reserved. If you want to let others know what you are working on, open an **I'm building this** issue; it is optional and only helps avoid two people doing the same tower. If two versions of a place do arrive, the more accurate one is merged and the other can improve it.
 
 ## Working with an agent
 
@@ -27,7 +27,7 @@ Working by hand is equally fine. The steps and the bar are the same.
 
 Everything lives in `src/`, which is plain JavaScript loaded by `src/index.html` with no build step.
 
-1. **Register it** in `src/landmarks.js`: id, names, district, year, WGS84 coordinates (longitude first), heading, height, breadth, a one-line description, credit, and source links. Add `builtBy:"your name"` so the model viewer credits you, and remove the place from `src/wishlist.js` if it was listed there.
+1. **Register it** in `src/landmarks.js`: id, names, district, year, WGS84 coordinates (longitude first), heading, height, breadth, a one-line description, credit, and source links. Add `builtBy:"your name"` so the model viewer credits you.
 2. **Write the generator** in `src/<name>.js`. It defines one global function that returns a `THREE.Group` in metres, with +X east, +Y up and +Z south before the heading is applied. It receives `"map"` when building for the map layer and nothing for the single-model viewer, so the map version can be lighter. Give groups meaningful names.
 3. **Wire it up**: add the function to `src/models.js`, and a `<script defer>` tag to `src/index.html` before `models.js`.
 4. **Add views** (optional) to `presetsByPlace` in `src/app.js`, and list ground or street groups that should not be clickable in the `landscape` set there.

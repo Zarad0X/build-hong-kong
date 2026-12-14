@@ -1,10 +1,8 @@
-# Wishlist
+# Ideas
 
-Places that would be good to have next. These are suggestions, not a plan: if you know somewhere well and it is not here, propose it. Open a **Claim a landmark** issue before starting.
+Places that would be good to have, in case you want a starting point. This is not a plan or a queue: build anywhere you know well, whether or not it is listed, at any size from a single shopfront to a whole district.
 
-## Wanted
-
-Places listed in [`src/wishlist.js`](../src/wishlist.js) also show on the map as faint rings and in the 待建 list, each with a link to the claim form. Add a line there when you propose somewhere new, and delete it when the place is built.
+## Some suggestions
 
 **Central, Admiralty and Sheung Wan** · 怡和大廈 Jardine House · 交易廣場 Exchange Square · 長江集團中心 Cheung Kong Center · 中環中心 The Center · 終審法院大樓 Court of Final Appeal Building · 香港大會堂 City Hall · 聖約翰座堂 St John’s Cathedral · 中環至半山自動扶梯 Central–Mid-Levels Escalator · 文武廟 Man Mo Temple · 元創方 PMQ · 政府總部 Central Government Complex · 茶具文物館 Flagstaff House · 山頂纜車總站 Peak Tram Lower Terminus
 

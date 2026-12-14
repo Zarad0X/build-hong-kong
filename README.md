@@ -16,9 +16,9 @@ An interactive 3D atlas of Hong Kong, built one place at a time. Every building 
 
 Hong Kong is large and this is a long project. If there is a building, estate, bridge or temple you know well, you can add it.
 
-The models are written by coding agents working from a shared playbook, so the usual way to contribute is to **bring your own agent and claim a place**:
+The models are written by coding agents working from a shared playbook, so the usual way to contribute is to **bring your own agent and build whatever you like**: one building, a street, or a whole district.
 
-1. Pick something from the [wishlist](docs/WISHLIST.md), or propose your own, and open a "Claim a landmark" issue so two people do not build the same thing.
+1. Choose a place. Anywhere in Hong Kong is fair game; the [ideas list](docs/WISHLIST.md) is there if you want a starting point. Nothing needs approval first. If you would like to avoid overlapping with someone else, post an optional "I'm building this" issue.
 2. Point your agent (Claude Code, Codex or similar) at this repository. It will read [AGENTS.md](AGENTS.md) and follow the [playbook](studio/PLAYBOOK.md).
 3. Open a pull request with screenshots. The quality bar is the [Bank of China Tower](studio/landmarks/boc.md).
 

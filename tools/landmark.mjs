@@ -865,8 +865,9 @@ The id is short, lowercase, with hyphens if needed. It appears in links and file
     // Groups drawn on the map but not clickable.
     scenery:["${id}_ground"],
     shadows:true,
-    // When the landmark spans this many metres across 78 pixels, the map swaps in the full exterior.
-    closeUp:[${breadth},30,78],
+    // When this many metres span 78 pixels, the map swaps in the full exterior. For a compound
+    // or an estate, use the width of one frontage rather than of the whole site.
+    closeUp:[${Math.min(breadth,60)},30,78],
     // azimuth: the viewer's opening angle in radians. focusZoom and pinBearing: the map
     // zoom and compass bearing used when this landmark is selected.
     azimuth:.6, focusZoom:18, pinBearing:20

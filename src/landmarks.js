@@ -521,7 +521,7 @@ window.HK_LANDMARKS = [
     // Connaught Place, where the main entrance is, so the heading is the outline's turned by 180.
     coordinates:[114.1591537,22.2830003], heading:-148.32,
     height:178.54, breadth:50,
-    shape:"四面共 1,748 個圓窗，每個嵌在一塊方形鋁板中央。塔身立在向下收窄的白色斜墩上，頂部是一圈素面鋁板和低矮的斜屋面。",
+    shape:"四面共 1,748 個圓窗，每個嵌在一塊方形鋁板中央。塔身立在白色厚牆基座上，牆上開著向下放寬的門洞，頂部是一圈素面鋁板和低矮的斜屋面。",
     credit:"木下一 James Kinoshita · Palmer & Turner · 1973 年落成，原名康樂大廈",
     builtBy:"Zarad0X",
     sources:[
@@ -533,9 +533,11 @@ window.HK_LANDMARKS = [
       ["《對環》銅雕照片","https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E6%80%A1%E5%92%8C%E5%A4%A7%E5%BB%88_Jardine_House_Double_Oval_November_2020_SS2.jpg"],
       ["地圖輪廓","https://www.openstreetmap.org/way/42293714"]
     ],
-    views:[["orbit","整幢"],["entrance","康樂廣場正門"],["windows","圓窗與鋁板"],["plant","百葉機電層"],["crown","塔頂與斜屋面"],["piers","斜墩基座"],["sculpture","《對環》銅雕"],["south","干諾道中立面"]],
+    views:[["orbit","整幢"],["entrance","康樂廣場正門"],["windows","圓窗與鋁板"],["plant","百葉機電層"],["crown","塔頂與斜屋面"],["lobby","大堂與旋轉門"],["portals","基座門洞"],["sculpture","《對環》銅雕"],["south","干諾道中立面"]],
     scenery:["jardine_plaza","jardine_double_oval"],
     shadows:true,
+    // When the tower spans this many pixels the map swaps in the full exterior.
+    closeUp:[50,30,78],
     azimuth:.62, focusZoom:16.6, pinBearing:200
   }
 ];

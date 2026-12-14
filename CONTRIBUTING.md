@@ -48,7 +48,7 @@ The tools are aids, not limits. `references`, `outline` and `context` each fetch
 - **Signage and public art as they stand.** Permanent names and signs on a building may be depicted. Artworks permanently installed in public and part of a place's identity, such as a sculpture in a plaza, should be modelled too, as accurately as the evidence allows, with the artist and title credited in the notes. Use original placeholder artwork for posters and advertisements, which change.
 - **Stay in your own landmark.** A new landmark is its generator file plus its entry in `src/landmarks.js`. Changes to shared code need their own explanation.
 - **Interface text in Traditional Chinese.**
-- **Keep the map fast.** The map version of a model should be lighter than the single-model version.
+- **Fine on the map, not only in the viewer.** Most visitors look at a landmark by zooming in on the map. A generator builds three models: a light one for the distant map, and two full ones, for the map up close and for the viewer, which must look alike. `closeUp` in the registry entry turns this on, and `npm run inspect` checks it. See [docs/architecture.md](docs/architecture.md).
 
 ## Pull requests
 

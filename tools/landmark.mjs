@@ -62,7 +62,7 @@ const stage=`
 
 const measure=id=>`(()=>{${stage}
   const report={};
-  for(const detail of ["map",undefined]){
+  for(const detail of ["map","mapExterior",undefined]){
     const started=performance.now();
     const model=window.buildHongKongLandmark(${JSON.stringify(id)},detail);
     const milliseconds=performance.now()-started;
@@ -80,7 +80,7 @@ const measure=id=>`(()=>{${stage}
       }
     });
     const box=boundsOf(model);
-    report[detail??"viewer"]={milliseconds:Math.round(milliseconds),triangles:Math.round(triangles),meshes,materials:materials.size,
+    report[detail??"viewer"]={facade:Boolean(model.userData.facade),milliseconds:Math.round(milliseconds),triangles:Math.round(triangles),meshes,materials:materials.size,
       geometries:geometries.size,textures:textures.size,min:box.min.toArray(),max:box.max.toArray(),
       groups:model.children.map(child=>child.name||""),views:Object.keys(model.userData.detailViews??{})};
   }
@@ -181,6 +181,8 @@ async function inspect(id){
   const errors=[],warnings=[],notes=[];
   const lint=await lintRegistry(id);
   errors.push(...lint.errors);warnings.push(...lint.warnings);
+  const legacy=new RegExp(`const levels=\\{[^\\n]*\\b${id}:\\[`).test(await read("src/app.js"));
+  if(!place.closeUp&&!legacy) errors.push(`${id}: no "closeUp" in landmarks.js, so the map never swaps in the finished exterior and the landmark stays flat when approached. Add closeUp:[<widest side in metres>, 30, 78] and build the "mapExterior" detail. See docs/architecture.md.`);
   const folder=path.join("shots",id);
   await mkdir(path.join(root,folder),{recursive:true});
   let stats;
@@ -244,6 +246,10 @@ async function inspect(id){
     }
     if(!picked) warnings.push(`${id}: could not find the model under the pointer on the map. If every group is listed in "scenery", nothing is left to click.`);
     await map("map-phone",true);
+    // Close to the ground in front of the building, where the finished exterior has to hold up.
+    const front=(place.heading+180)*Math.PI/180,off=place.breadth*.75;
+    const near=[place.coordinates[0]+Math.sin(front)*off/(111320*Math.cos(place.coordinates[1]*Math.PI/180)),place.coordinates[1]+Math.cos(front)*off/110574];
+    await map("map-close",false,`#@${near[0].toFixed(6)},${near[1].toFixed(6)},${Math.min(19.6,Math.log2(72557/(place.breadth*1.5/800))).toFixed(2)},${Math.round(place.heading)},56`);
     // Straight down with north up: does it sit on its plot, and does the front face the right street?
     const [lng,lat]=place.coordinates;
     const zoom=Math.min(19.6,Math.log2(72557/(place.breadth*2.4/800)));
@@ -256,7 +262,7 @@ async function inspect(id){
 
   console.log(`\n${place.name} · ${place.english} (${id})\n`);
   for(const note of notes) console.log("  "+note);
-  console.log(`\n  images  ${folder}/sheet.png (six orthographic views), map-top.png (straight down, north up), map.png, map-phone.png, viewer.png, viewer-phone.png${(place.views??[]).length?", view-*.png":""}`);
+  console.log(`\n  images  ${folder}/sheet.png (six orthographic views), map-top.png (straight down, north up), map-close.png (the map near the ground: compare it with viewer.png), map.png, map-phone.png, viewer.png, viewer-phone.png${(place.views??[]).length?", view-*.png":""}`);
   console.log("          Open them. Numbers cannot tell you whether it looks like the place.\n");
   for(const warning of warnings) console.log("  warn  "+warning);
   for(const error of errors) console.log("  FAIL  "+error);
@@ -266,17 +272,20 @@ async function inspect(id){
 
 // Turns raw measurements into the lines and warnings a person should read.
 function judge(place,stats,warnings,notes){
-  const id=place.id,{map,viewer}=stats;
+  const id=place.id,{map,viewer,mapExterior:near}=stats;
   const span=report=>report.max.map((value,axis)=>value-report.min[axis]);
   const [across,tall,deep]=span(viewer);
   const line=(label,report)=>`${label.padEnd(7)} ${String(report.triangles).padStart(9)} triangles  ${String(report.meshes).padStart(5)} meshes  ${String(report.materials).padStart(4)} materials  ${String(report.textures).padStart(3)} textures  built in ${report.milliseconds} ms`;
-  notes?.push(line("map",map),line("viewer",viewer),
+  notes?.push(line("map",map),line("close",near),line("viewer",viewer),
     `size    ${across.toFixed(1)} m along X, ${deep.toFixed(1)} m along Z, ${tall.toFixed(1)} m tall (viewer model)`,
     `facing  +Z (front) faces ${facing(place.heading+180)}, +X faces ${facing(place.heading+90)}. Check map-top.png: does the front face the right street?`,
     `ground  lowest point y = ${viewer.min[1].toFixed(2)} m, highest y = ${viewer.max[1].toFixed(2)} m`,
     `groups  ${viewer.groups.map(name=>name||"(unnamed)").join(", ")}`,
     `views   in landmarks.js: ${(place.views??[]).map(view=>view[0]).join(", ")||"none (the first landmarks keep theirs in app.js)"}  ·  cameras in detailViews: ${viewer.views.join(", ")||"none"}`);
   if(viewer.groups.some(name=>!name)) warnings.push(`${id}: some top-level groups have no name.`);
+  // Close up, the map must show what the viewer shows: the same parts with their finishes.
+  if(!map.facade||!near.facade) warnings.push(`${id}: the generator does not use makeHKFinishes, so the map cannot swap in a finished exterior when it comes close. See "三種細節" in docs/architecture.md.`);
+  if(near.triangles<viewer.triangles*.6) warnings.push(`${id}: the close-up map model ("mapExterior") has ${near.triangles} triangles against the viewer's ${viewer.triangles}. Close up, the map should carry the same parts as the viewer.`);
   if(viewer.min[1]<-1.5||viewer.min[1]>1) warnings.push(`${id}: the model's lowest point is at y = ${viewer.min[1].toFixed(2)} m. Ground level should be y = 0, unless this landmark has a basement, water or terrain below it.`);
   const top=viewer.max[1];
   if(Math.abs(top-place.height)/place.height>.15) warnings.push(`${id}: the model is ${top.toFixed(1)} m tall but landmarks.js says height ${place.height}. Correct whichever is wrong.`);
@@ -854,6 +863,8 @@ The id is short, lowercase, with hyphens if needed. It appears in links and file
     // Groups drawn on the map but not clickable.
     scenery:["${id}_ground"],
     shadows:true,
+    // When the landmark spans this many metres across 78 pixels, the map swaps in the full exterior.
+    closeUp:[${breadth},30,78],
     // azimuth: the viewer's opening angle in radians. focusZoom and pinBearing: the map
     // zoom and compass bearing used when this landmark is selected.
     azimuth:.6, focusZoom:18, pinBearing:20

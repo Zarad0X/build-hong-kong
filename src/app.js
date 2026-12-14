@@ -365,7 +365,9 @@
       // Close exteriors are built once the view settles, so a zoom or flight is not interrupted.
       const options={scene,base:model,target,isScenery,repaint:()=>map.triggerRepaint(),cache,busy:()=>map.isMoving()&&!touring};
       if(place.id==="boc")lods.push(window.createBocMapLod(options));
-      else if(levels[place.id])lods.push(window.createLandmarkLod(options,levels[place.id]));
+      // The first landmarks have their thresholds in the table above; newer ones carry
+      // them as `closeUp` in landmarks.js: [reference span in metres, mid pixels, close pixels].
+      else if(levels[place.id]??place.closeUp)lods.push(window.createLandmarkLod(options,levels[place.id]??place.closeUp));
     }
     // The surrounding city is extruded here from the map's own building outlines, one
     // outline at a time, so that any outline standing where a model stands can be left out.

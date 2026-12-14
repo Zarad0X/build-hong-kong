@@ -9,8 +9,11 @@
 //   and +Z is south. The origin sits on the ground at the centre of the footprint.
 // - Put the main front on +Z. The heading in landmarks.js then says which way the back
 //   (-Z) points, and the front faces heading + 180.  `npm run inspect` prints both.
-// - `detail` is "map" on the map, where the model is one of dozens on screen, and undefined
-//   in the single-model viewer. Keep the map version light: fewer segments, no interiors.
+// - `detail` says which of three models to build. "map" is the distant one, one of dozens on
+//   screen: keep it light. "mapExterior" replaces it when the map comes close, and undefined is
+//   the single-model viewer: both carry every part and the surface finishes, and must look alike.
+// - Finishes (stone coursing, reflective glass, brushed metal) come from makeHKFinishes and
+//   only take effect in the two close models. Register glass under the same name in all three.
 // - Give every top-level group a name. `npm run inspect -- {{id}}` lists them, and any name
 //   listed under `scenery` in landmarks.js is drawn on the map but is not clickable.
 // - Reuse geometries and materials. On the map, meshes that share both are merged into one
@@ -18,6 +21,7 @@
 // - Textures are painted in code on a canvas. Do not load image files.
 window.{{builder}}=detail=>{
   const T=window.THREE,map=detail==="map",root=new T.Group();
+  const hk=window.makeHKFinishes(root,detail);
   const group=name=>{const part=new T.Group();part.name=name;root.add(part);return part;};
   const body=group("{{id}}_body"),openings=group("{{id}}_openings"),roof=group("{{id}}_roof"),ground=group("{{id}}_ground");
 
@@ -29,6 +33,10 @@ window.{{builder}}=detail=>{
   const wall=new T.MeshStandardMaterial({color:"#c2c8c6",roughness:.86});
   const glass=new T.MeshStandardMaterial({color:"#27404f",roughness:.22,metalness:.15});
   const paving=new T.MeshStandardMaterial({color:"#8f9697",roughness:.95});
+  // Close up these become coursed stone and reflective glass; from afar they stay flat colours.
+  hk.masonry(wall,1.2,.6,2);
+  hk.masonry(paving,.6,.3,1);
+  hk.glass("{{id}}_windows",glass,.5,height,size.width/8);
   // x and z are the centre of the block, y is its underside.
   function block(parent,material,width,tall,depth,x,y,z){
     const mesh=new T.Mesh(box,material);
@@ -62,7 +70,8 @@ window.{{builder}}=detail=>{
   }
   openings.add(windows);
 
-  // The viewer does not need this on the map, and the map does not need the door.
+  // Entrances, signs, interiors behind glass and street-level detail belong in the two
+  // close models. Leave them out only of the distant one.
   if(!map) block(openings,glass,2.4,2.6,.1,0,0,size.depth/2+.03).name="{{id}}_entrance";
 
   // Cameras for the viewer buttons listed under `views` in landmarks.js.
@@ -78,5 +87,6 @@ window.{{builder}}=detail=>{
     street:{target:[0,height*.42,size.depth/2],theta:.38,phi:1.5,distance:40,fieldOfView:52},
     roof:{target:[0,height,0],theta:.7,phi:.6,span:height*2.4,frameWidth:size.width*1.7}
   };
+  hk.finish();
   return root;
 };

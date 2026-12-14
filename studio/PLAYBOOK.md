@@ -2,7 +2,7 @@
 
 **先還原地方，再提高寫實度。** 以實景和圖則校準位置與結構。標準見 [Agent 入口](../AGENTS.md#標準)：與真實的地方一模一樣，做到證據所能支持的極限。相同的正面剪影只驗證了一個角度。能從側門走進去、能在屋頂找到正確花園、能看出不同年代的材料，才算經得起近看。
 
-[Agent 入口](../AGENTS.md) · [程式結構與登記欄位](../docs/architecture.md) · [生成器範例](templates/generator.js) · [工作筆記模板](templates/landmark.md) · [中銀驗收標準](landmarks/boc.md) · [經驗庫與升級規則](EVOLUTION.md) · [基準數據](evidence/README.md)
+[Agent 入口](../AGENTS.md) · [去哪裡找真實資料](SOURCES.md) · [程式結構與登記欄位](../docs/architecture.md) · [生成器範例](templates/generator.js) · [工作筆記模板](templates/landmark.md) · [中銀驗收標準](landmarks/boc.md) · [經驗庫與升級規則](EVOLUTION.md) · [基準數據](evidence/README.md)
 
 ## 1. 按構件選方法
 

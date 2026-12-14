@@ -14,7 +14,7 @@ Almost every model here is written by a coding agent. Point yours (Claude Code, 
 
 The standard is simple to state: **the model should match the real place as exactly as the evidence allows, and everything in it should trace back to evidence.** Nothing is invented to fill a gap. The work is a loop:
 
-1. **Gather evidence**: photographs from every side, drawings, measurements, official descriptions, map records.
+1. **Gather evidence**: photographs from every side, street-level and aerial imagery, drawings, measurements, official descriptions, map records. Search widely and on your own initiative; [studio/SOURCES.md](studio/SOURCES.md) lists places that have paid off before, as a starting point.
 2. **List the facts** that evidence establishes, each with its source. That list is the specification.
 3. **Build**, from position and massing down to materials and details.
 4. **Compare** the model with the real material from the same viewpoint and list every difference.
@@ -40,7 +40,7 @@ npm run thumb -- blue-house                               # the list thumbnail
 
 Run any of them without arguments to see its options. Output goes to `shots/<id>/`, which is not committed. The registry fields, generator conventions and every command are described in [docs/architecture.md](docs/architecture.md).
 
-The tools are aids, not limits. If you can find better sources or a better way to check a model, use it, and add it to the repository so the next person has it too.
+The tools are aids, not limits. `references`, `outline` and `context` each fetch from one or two public sources; running them is not the same as having researched the place. If you can find better sources or a better way to check a model, use it, and add it to the repository so the next person has it too.
 
 ## Rules
 

@@ -2,14 +2,26 @@
  * Local x follows Great George Street eastward, y is up, z follows Paterson
  * Street southward. The podium and tower outlines follow OSM; the shopfront
  * and corner are interpreted from the PPIH release and street photographs.
+ * What each part rests on, and what is still unverified, is in
+ * studio/landmarks/donki.md. The passage left of the arch and the shop door
+ * on its right-hand wall were confirmed on site by the project owner
+ * (studio/records/donki-entry.json): do not move them.
+ *
+ * detail: "map" is the distant model: the same masses, openings, signs and
+ * colours, without interiors, fittings and thin metalwork. "mapExterior"
+ * replaces it when the map comes close and, like the viewer (no argument),
+ * carries every part and the surface finishes. Only the 225 m studio road is
+ * left to the viewer, because the base map draws the streets itself.
  */
-window.buildPearlCityDonki = function buildPearlCityDonki() {
+window.buildPearlCityDonki = function buildPearlCityDonki(detail) {
   const T = window.THREE;
   const root = new T.Group();
+  const hk = window.makeHKFinishes(root,detail);
+  const far = hk.far, onMap = hk.far||hk.atlas;
   const v = (x,y,z) => new T.Vector3(x,y,z);
   const up = v(0,1,0);
   const unitBox = new T.BoxGeometry(1,1,1);
-  const tube = new T.CylinderGeometry(1,1,1,12);
+  const tube = new T.CylinderGeometry(1,1,1,far?6:12);
   const batch = new Map();
   const matrixPart = new T.Object3D();
   const namedGroup = (name,parent=root)=>{
@@ -49,6 +61,21 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
   const warmLamp = mat(0xffe6ad,.46,{emissive:0xffbf69,emissiveIntensity:.42});
   const red = mat(0xb22628,.58);
   const plant = [0x385c36,0x426840,0x5f7346,0x4a6a41].map(color=>mat(color,.93));
+  // Tree trunks used to share the bronze material; they keep its colour but not its sheen.
+  const bark = mat(0x7e7265,.9);
+
+  // Surface finishes. They take effect in the viewer and in the close map model;
+  // the distant model shows the plain colours above.
+  // Metal: the dark cladding of the arch and fascias, window frames, mullions, rails.
+  hk.satin(bronze,.22);
+  hk.satin(frame,.3);
+  // Glass is registered under the same names in all three details, so the map can
+  // lend the distant model its reflections at middle distance.
+  hk.glass("donki_curtain_wall",glazing,.5,19,2.38);
+  hk.glass("donki_curtain_wall_tinted",tinted,.45,19,2.38);
+  // Flat windows and shop windows are clear glass: a weak reflection, so the six
+  // tones of curtains and interiors still read.
+  panes.forEach((pane,index)=>hk.glass("donki_window_"+index,pane,.3,108,1.4));
 
   function place(group,geometry,material,position,scale,rotation) {
     const key = `${group.id}/${geometry.id}/${material.id}`;
@@ -84,6 +111,8 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
   }
   function sign(group,w,h,x,y,z,texture) {
     const material=new T.MeshBasicMaterial({map:texture,transparent:true,alphaTest:.018,toneMapped:false});
+    // Signs sit a centimetre off their backing. The map's depth buffer is too coarse for that.
+    if(onMap){material.polygonOffset=true;material.polygonOffsetFactor=-2;material.polygonOffsetUnits=-4;}
     return mesh(group,new T.PlaneGeometry(w,h),material,x,y,z);
   }
   function centered(ctx,text,x,y,size,color,weight=900) {
@@ -128,21 +157,23 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
     ctx.restore();
   }
 
-  const centralLogo=art(624,880,(ctx,w,h)=>{
+  // Drawn at the proportions of the panel it fills (4.04 m by 5.19 m), with a
+  // semicircular head, so nothing is stretched: mascot above, ribbon, wordmark below.
+  const centralLogo=art(624,802,(ctx,w,h)=>{
     ctx.beginPath();
     ctx.moveTo(0,h);
-    ctx.lineTo(0,h*.54);
-    ctx.ellipse(w*.5,h*.54,w*.5,h*.54,0,Math.PI,Math.PI*2);
+    ctx.lineTo(0,w*.5);
+    ctx.arc(w*.5,w*.5,w*.5,Math.PI,Math.PI*2);
     ctx.lineTo(w,h);
     ctx.closePath();
     ctx.clip();
     ctx.fillStyle="#ffc51c";ctx.fillRect(0,0,w,h);
-    penguin(ctx,w*.50,h*.395,w*.41);
-    ctx.beginPath();ctx.moveTo(78,500);ctx.quadraticCurveTo(w*.5,567,w-78,500);
-    ctx.lineTo(w-98,538);ctx.quadraticCurveTo(w*.5,615,98,538);ctx.closePath();
+    penguin(ctx,w*.50,h*.315,w*.335);
+    ctx.beginPath();ctx.moveTo(78,384);ctx.quadraticCurveTo(w*.5,451,w-78,384);
+    ctx.lineTo(w-98,422);ctx.quadraticCurveTo(w*.5,499,98,422);ctx.closePath();
     ctx.fillStyle="#d03130";ctx.strokeStyle="#fff5cf";ctx.lineWidth=7;ctx.fill();ctx.stroke();
-    centered(ctx,"JAPAN DISCOUNT KING",w*.5,552,26,"#fff4d2",750);
-    donkiWordmark(ctx,26,632,w-52,197,"#201b16");
+    centered(ctx,"JAPAN DISCOUNT KING",w*.5,436,26,"#fff4d2",750);
+    donkiWordmark(ctx,56,536,w-112,204,"#201b16");
   });
   const plazaLogo=art(768,288,(ctx,w,h)=>{
     ctx.fillStyle="#174469";ctx.fillRect(0,0,w,h);
@@ -169,41 +200,57 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
     path.absarc(0,spring,r,0,Math.PI,false);path.lineTo(-r,bottom);
     return path;
   }
-  function archFrame(outer,inner,spring,depth,material,z) {
+  // A band between two arches. Each arch is given as [half width, springing height].
+  function archFrame([outer,outerSpring],[inner,innerSpring],depth,material,z) {
     const shape=new T.Shape();
     const a = -.002;
-    shape.moveTo(-outer,a);shape.lineTo(-inner,a);shape.lineTo(-inner,spring);
-    shape.absarc(0,spring,inner,Math.PI,0,true);shape.lineTo(inner,a);shape.lineTo(outer,a);shape.lineTo(outer,spring);
-    shape.absarc(0,spring,outer,0,Math.PI,false);shape.lineTo(-outer,a);
-    return mesh(storefront,new T.ExtrudeGeometry(shape,{depth,bevelEnabled:false,curveSegments:44}),material,0,0,z);
+    shape.moveTo(-outer,a);shape.lineTo(-inner,a);shape.lineTo(-inner,innerSpring);
+    shape.absarc(0,innerSpring,inner,Math.PI,0,true);shape.lineTo(inner,a);shape.lineTo(outer,a);shape.lineTo(outer,outerSpring);
+    shape.absarc(0,outerSpring,outer,0,Math.PI,false);shape.lineTo(-outer,a);
+    return mesh(storefront,new T.ExtrudeGeometry(shape,{depth,bevelEnabled:false,curveSegments:far?14:44}),material,0,0,z);
   }
-  const arch={outer:4.05,spring:6.48,total:10.53,width:8.10};
-  archFrame(arch.outer,3.71,arch.spring,.57,bronze,.16);
-  archFrame(3.71,3.05,arch.spring,.35,litYellow,.33);
-  archFrame(3.05,2.63,arch.spring,.58,bronze,.19);
-  for(const dir of [-1,1]){
-    for(let y=.92;y<arch.spring;y+=.89)
-      box(storefront,bronze,.66,.054,.10,dir*3.38,y,.73);
+  // The outer arch is 8.10 m wide and 10.53 m tall. The widths of the bands are
+  // read off the frontal picture in the PPIH opening release (2020) and agree
+  // with a street photograph of March 2021: dark surround 0.73 m, yellow glazed
+  // band 0.69 m, dark inner band 0.61 m, picture panel 4.04 m. Every band is
+  // thinner at the crown than on the legs, so each arch springs a little higher
+  // than the one outside it. Read to about 0.1 m.
+  const arch={outer:4.05,spring:6.48,total:10.53,width:8.10,
+    rings:[[4.05,6.48],[3.32,6.58],[2.63,6.82],[2.02,6.92]],panelFoot:3.75};
+  const [surround,glazedOuter,glazedInner,panelEdge]=arch.rings;
+  archFrame(surround,glazedOuter,.57,bronze,.16);
+  archFrame(glazedOuter,glazedInner,.35,litYellow,.33);
+  archFrame(glazedInner,panelEdge,.58,bronze,.19);
+  // Glazing bars: one a metre up each leg, and eight panes round the head.
+  const paneMiddle=(glazedOuter[0]+glazedInner[0])/2,paneWidth=glazedOuter[0]-glazedInner[0];
+  if(!far) for(const dir of [-1,1]){
+    box(storefront,bronze,paneWidth+.04,.27,.07,dir*paneMiddle,.135,.705);
+    for(let y=1.2;y<glazedOuter[1];y+=1)
+      box(storefront,bronze,paneWidth+.04,.054,.10,dir*paneMiddle,y,.73);
   }
-  for(let i=0;i<=12;i++){
-    const a=i*Math.PI/12;
-    line(storefront,bronze,v(3.03*Math.cos(a),arch.spring+3.03*Math.sin(a),.715),
-      v(3.72*Math.cos(a),arch.spring+3.72*Math.sin(a),.715),.057,.076);
+  if(!far) for(let i=0;i<=8;i++){
+    const a=i*Math.PI/8,inner=glazedInner[0]-.02,outer=glazedOuter[0]+.02;
+    line(storefront,bronze,v(inner*Math.cos(a),glazedInner[1]+inner*Math.sin(a),.715),
+      v(outer*Math.cos(a),glazedOuter[1]+outer*Math.sin(a),.715),.057,.076);
   }
-  const archPanel=archLoop(2.63,arch.spring,4.24);
-  const archGeometry=new T.ExtrudeGeometry(archPanel,{depth:.19,bevelEnabled:false,curveSegments:42});
+  const panelTop=panelEdge[1]+panelEdge[0];
+  const archPanel=archLoop(panelEdge[0],panelEdge[1],arch.panelFoot);
+  const archGeometry=new T.ExtrudeGeometry(archPanel,{depth:.19,bevelEnabled:false,curveSegments:far?14:42});
   mesh(storefront,archGeometry,warmYellow,0,0,.43);
-  // The picture sits inside the curved panel rather than spanning its silhouette.
-  sign(storefront,5.26,4.87,0,6.675,.63,centralLogo);
+  // The picture fills the panel inside the inner band.
+  sign(storefront,2*panelEdge[0],panelTop-arch.panelFoot,0,(panelTop+arch.panelFoot)/2,.63,centralLogo);
   for(const side of [-1,1]){
     box(storefront,bronze,7.65,1.04,2.08,side*8.05,5.77,-.15);
     box(storefront,red,7.67,.11,2.28,side*8.06,5.20,-.13);
     box(storefront,black,7.66,.10,1.53,side*8.06,5.085,-.34);
     box(storefront,warmYellow,6.91,.83,.065,side*8.05,5.78,.93);
     sign(storefront,6.82,.76,side*8.05,5.78,.971,banner);
-    for(let i=-3;i<=3;i++){
+    if(far) continue;
+    for(let i=-3;i<=3;i++)
       box(storefront,warmLamp,.17,.055,.19,side*8.05+i*.8,5.115,.58);
-      const x=side*8.05+i*.88;
+    // Four spotlights on arms above each fascia (official picture and 2021 photograph).
+    for(let i=0;i<4;i++){
+      const x=side*8.05+(i-1.5)*1.73;
       line(storefront,black,v(x,6.32,.43),v(x,6.68,.93),.062);
       box(storefront,black,.22,.12,.28,x,6.67,.97);
     }
@@ -214,7 +261,7 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
     box(group,shadow,width,top,.09,x,top/2,z-.55);
     for(let col=0;col<=Math.round(width/bay);col++){
       const lx=x-width/2+col*bay;
-      box(group,frame,.075,top,.10,lx,top/2,z);
+      if(!far) box(group,frame,.075,top,.10,lx,top/2,z);
       if(col<Math.round(width/bay) && (clearDoor===0 || Math.abs(lx+bay*.5-x)>clearDoor*.5))
         box(group,panes[(col+1)%panes.length],bay-.084,top-.37,.061,lx+bay*.5,(top-.37)/2,z-.035);
     }
@@ -224,7 +271,8 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
   // The arch faces Paterson Street. The DONKI door is farther in, on the
   // right wall of the passage left of the arch.
   const passage = { left:-10.34, right:-5.13, depth:12.3, doorZ:-7.7, doorWidth:2.85, height:3.13 };
-  framedShop(storefront,0,.28,4.87,3.68,0);
+  // What stands under the arch fits between the legs of the inner band.
+  framedShop(storefront,0,.28,2*panelEdge[0],3.68,0);
   framedShop(storefront,-11.56,.03,1.95,4.12,0);
   framedShop(storefront,7.59,.04,7.08,4.18,1.15);
   const wellcome=art(768,150,(ctx,w,h)=>{
@@ -232,11 +280,12 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
     centered(ctx,"惠康",w*.23,h*.52,79,"#ffe23d");
     centered(ctx,"wellcome",w*.64,h*.55,69,"#fff3d9",700);
   });
-  sign(storefront,4.87,.89,0,3.42,.53,wellcome);
+  sign(storefront,4.0,.78,0,3.31,.53,wellcome);
   box(storefront,whiteTint,5.46,.17,1.72,-.36,2.75,.85);
-  for(let i=-2;i<=2;i++) box(storefront,warmLamp,.19,.05,.31,i*.9,2.635,.99);
+  if(!far) for(let i=-2;i<=2;i++) box(storefront,warmLamp,.19,.05,.31,i*.9,2.635,.99);
 
   function merchandise(group,x0,z0,width,count) {
+    if(far) return;
     const palette=[0xdf5d38,0xffe0a0,0x84a58c,0xd9bd5a,0x67a3b0,0xcf777c].map(color=>mat(color,.83));
     for(let i=0;i<count;i++){
       const x=x0+i*width;
@@ -275,6 +324,9 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
     const visor=mat(0x323431,.53);
     const grate=mat(0x555856,.87);
     const doorTop=2.64;
+    // The door leaves are deep under the passage ceiling, out of sight of the sky,
+    // so they keep the plain tint and take no skyline reflection.
+    const doorGlass=mat(0x48605c,.43,{metalness:.14});
     const rear=-depth,front=.40;
     box(lane,tile,width,.16,depth+front,cx,-.047,(front+rear)/2);
     box(lane,soffit,width,.23,depth+.66,cx,height+.115,(front+rear)/2);
@@ -283,27 +335,33 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
     box(lane,bronze,width+.36,.18,.22,cx,height-.014,.37);
     box(lane,stone,.39,height,.52,left-.035,height/2,.13);
     box(lane,stone,.36,height,.52,right+.035,height/2,.13);
-    for(let x=left+.56;x<right-.16;x+=.6)
-      box(lane,tileJoints,.016,.009,depth+.39,x,.038,(front+rear)/2);
-    for(let d=.21;d<depth;d+=.59)
-      box(lane,tileJoints,width-.018,.009,.013,cx,.038,-d);
-    for(const d of [-1.5,-5.04,-10.65]){
-      box(lane,grate,.38,.021,.30,left+.48,.047,d);
-      for(let j=0;j<5;j++) box(lane,bronze,.017,.006,.256,left+.34+j*.067,.06,d);
+    // The distant model keeps the passage, its end wall, the door opening and the
+    // room behind it, and leaves out joints, gratings, beams and lamps.
+    if(!far){
+      for(let x=left+.56;x<right-.16;x+=.6)
+        box(lane,tileJoints,.016,.009,depth+.39,x,.038,(front+rear)/2);
+      for(let d=.21;d<depth;d+=.59)
+        box(lane,tileJoints,width-.018,.009,.013,cx,.038,-d);
+      for(const d of [-1.5,-5.04,-10.65]){
+        box(lane,grate,.38,.021,.30,left+.48,.047,d);
+        for(let j=0;j<5;j++) box(lane,bronze,.017,.006,.256,left+.34+j*.067,.06,d);
+      }
+      for(let z=-.83;z>rear+.43;z-=1.22){
+        box(lane,bronze,width-.06,.048,.055,cx,height-.037,z);
+        for(const x of [left+1.07,right-.96])
+          box(lane,warmLamp,.18,.031,.19,x,height-.055,z-.49);
+      }
+      box(lane,frame,.081,2.91,.36,left+.03,1.45,-9.62);
+      box(lane,frame,.081,2.91,.36,left+.03,1.45,-5.91);
     }
-    for(let z=-.83;z>rear+.43;z-=1.22){
-      box(lane,bronze,width-.06,.048,.055,cx,height-.037,z);
-      for(const x of [left+1.07,right-.96])
-        box(lane,warmLamp,.18,.031,.19,x,height-.055,z-.49);
-    }
-    box(lane,frame,.081,2.91,.36,left+.03,1.45,-9.62);
-    box(lane,frame,.081,2.91,.36,left+.03,1.45,-5.91);
     box(lane,shadow,width,.20,.22,cx,height-.21,rear);
     box(lane,grate,width-.12,2.80,.056,cx,1.42,rear+.122);
-    for(let i=0;i<7;i++)
-      box(lane,stoneDark,.13,2.49,.051,left+.50+i*.687,1.29,rear+.172);
-    box(lane,warmLamp,.1,.04,1.51,left+.87,2.89,rear+1.21);
-    box(lane,warmLamp,.1,.04,1.51,right-.92,2.89,rear+1.21);
+    if(!far){
+      for(let i=0;i<7;i++)
+        box(lane,stoneDark,.13,2.49,.051,left+.50+i*.687,1.29,rear+.172);
+      box(lane,warmLamp,.1,.04,1.51,left+.87,2.89,rear+1.21);
+      box(lane,warmLamp,.1,.04,1.51,right-.92,2.89,rear+1.21);
+    }
     box(lane,black,2.50,.42,.14,cx,2.87,-.90);
     sign(lane,2.46,.39,cx,2.87,-.818,arrival);
     const jambLeft=doorZ-doorWidth/2, jambRight=doorZ+doorWidth/2;
@@ -316,7 +374,7 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
     box(lane,warmStore,.21,2.96,4.96,right+3.61,1.47,doorZ);
     for(const offset of [-2.48,2.48])
       box(lane,warmStore,3.70,2.96,.16,right+1.78,1.47,doorZ+offset);
-    for(let i=0;i<4;i++)
+    if(!far) for(let i=0;i<4;i++)
       box(lane,warmLamp,.24,.04,.22,right+1.95,2.838,doorZ-1.5+i);
     const portal=namedGroup("recessed_right_hand_sliding_door",lane);
     portal.position.set(right+.015,0,doorZ);
@@ -327,17 +385,20 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
     box(portal,frame,doorWidth+.09,.021,.197,0,.043,.050);
     for(const side of [-1,1]){
       const panelX=side*(doorWidth/2+.285);
-      box(portal,tinted,.58,doorTop-.25,.032,panelX,doorTop/2,.113);
+      box(portal,doorGlass,.58,doorTop-.25,.032,panelX,doorTop/2,.113);
+      if(far) continue;
       box(portal,bronze,.033,doorTop-.12,.085,panelX-side*.28,doorTop/2,.144);
       box(portal,bronze,.033,doorTop-.12,.085,panelX+side*.28,doorTop/2,.144);
       box(portal,warmYellow,doorWidth*.5-.52,.049,.067,side*(doorWidth*.245+.38),2.76,.17);
     }
     box(portal,visor,4.52,.39,.24,0,2.967,.157);
     sign(portal,2.31,.383,0,2.963,.289,arrival);
-    for(const x of [-1.63,1.63]){
+    if(!far) for(const x of [-1.63,1.63]){
       box(portal,warmYellow,.81,.026,.06,x,3.012,.291);
       box(portal,warmYellow,.81,.026,.06,x,2.927,.292);
     }
+    // The fittings of the shop behind the door belong to the two complete models.
+    if(far) return;
     const mural = art(780,430,(ctx,w,h)=>{
       const background=ctx.createLinearGradient(0,0,0,h);
       background.addColorStop(0,"#243e2d");background.addColorStop(.75,"#355842");background.addColorStop(1,"#227687");
@@ -392,6 +453,11 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
   const wall = roughConcrete("#a6a69f",.14);
   const limestone = roughConcrete("#c7bda9",.13);
   const painted = roughConcrete("#c9ceca",.13);
+  // The flats are rendered and scored into panels: a line at every storey and
+  // upright joints between, as photographs of the flank walls show (2019, 2026).
+  // The storey is this model's 2.65 m; the width of a panel is estimated from them.
+  const towerWall = mat(0xffffff,.88,{map:wall.map});
+  hk.masonry(towerWall,2.65,2.65,2);
 
   // Podium uses an open street-level arcade along Paterson and Great George;
   // the upper mass occupies the full footprint behind its setback.
@@ -420,7 +486,7 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
   // The west entrance bay is a distinct pale finish above its original arch.
   box(podium,painted,.26,6.63,18.9,-27.34,11.55,-26.9);
   for(const y of [7.57,8.48]) box(podium,glazing,.35,.54,21.7,-27.57,y,-27.19);
-  for(let i=0;i<12;i++){
+  if(!far) for(let i=0;i<12;i++){
     const z=-38.5+i*1.92;
     box(podium,frame,.40,.55,.064,-27.58,8.48,z);
   }
@@ -428,8 +494,9 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
     const z=-8.0+col*3.21;
     box(podium,stone,.83,4.54,.60,-26.98,2.27,z);
     box(podium,panes[col%panes.length],.088,2.69,2.75,-26.65,1.99,z+1.5);
-    box(podium,bronze,.24,.13,2.77,-26.82,3.40,z+1.5);
     box(podium,black,.45,.56,2.91,-26.91,3.79,z+1.5);
+    if(far) continue;
+    box(podium,bronze,.24,.13,2.77,-26.82,3.40,z+1.5);
     box(podium,warmLamp,.46,.033,2.6,-26.94,3.484,z+1.5);
   }
   for(let col=0;col<13;col++){
@@ -446,6 +513,7 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
   for(let col=0;col<16;col++){
     const x=(col-7.5)*2.38;
     box(westGlass,col%5===1?glazing:tinted,2.28,7.76,.072,x,8.81,.233);
+    if(far) continue;
     box(westGlass,frame,.096,8.04,.16,x-1.17,8.84,.283);
     for(const y of [6.1,9.04,11.94])
       box(westGlass,bronze,2.32,.08,.15,x,y,.289);
@@ -453,7 +521,7 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
   for(const [x,color] of [[.4,0x1c4366],[10.9,0x344632]]){
     box(westGlass,mat(color,.69),5.7,7.45,.17,x,8.57,.34);
     sign(westGlass,5.46,2.05,x,10.71,.437,plazaLogo);
-    for(let i=0;i<3;i++) box(westGlass,stone,.9+i*.45,.34,.055,x,7.45+i*.71,.455);
+    if(!far) for(let i=0;i<3;i++) box(westGlass,stone,.9+i*.45,.34,.055,x,7.45+i*.71,.455);
   }
 
   // Street junction as a separate local scene: glazed canopy, corner display,
@@ -462,10 +530,10 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
   for(let i=0;i<stairN;i++){
     const y=.177*(i+1);
     box(corner,walkDark,stairW,y,.31,0,y/2,.73-i*.285);
-    box(corner,cream,stairW,.029,.061,0,y+.012,.875-i*.285);
+    if(!far) box(corner,cream,stairW,.029,.061,0,y+.012,.875-i*.285);
   }
   box(corner,bronze,4.7,.30,2.5,0,4.01,-6.68);
-  for(const x of [-2.19,2.19]){
+  if(!far) for(const x of [-2.19,2.19]){
     line(corner,black,v(x,.87,1.0),v(x,4.93,-5.76),.039,.039,true);
     for(let i=0;i<7;i++) line(corner,frame,v(x,i*.55,.9-i*1.04),v(x,.84+i*.61,.9-i*1.04),.028,.028,true);
   }
@@ -493,7 +561,7 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
   }
   box(corner,stone,15.5,.25,.74,5.6,15.39,.45);
   box(corner,shadow,13.0,1.42,.18,5.8,14.75,.116);
-  for(let i=0;i<9;i++) box(corner,bronze,13.12,.04,.26,5.8,14.11+i*.16,.205);
+  if(!far) for(let i=0;i<9;i++) box(corner,bronze,13.12,.04,.26,5.8,14.11+i*.16,.205);
   const sideFascia=art(688,140,(ctx,w,h)=>{
     ctx.fillStyle="#282523";ctx.fillRect(0,0,w,h);
     centered(ctx,"PEARL CITY MANSION",w*.5,h*.52,55,"#eee6d0",750);
@@ -504,15 +572,15 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
   for(let i=0;i<12;i++){
     const x=4.3+i*3.48;
     box(skywalk,glazing,3.29,.75,.077,x,4.88,2.24);
-    line(skywalk,frame,v(x-1.67,4.43,2.28),v(x-1.67,5.33,2.28),.045);
+    if(!far) line(skywalk,frame,v(x-1.67,4.43,2.28),v(x-1.67,5.33,2.28),.045);
   }
-  box(skywalk,frame,42.9,.081,.094,25,5.29,2.30);
+  if(!far) box(skywalk,frame,42.9,.081,.094,25,5.29,2.30);
 
   // Repeating residential modules above the retail podium.
   function residentialWing(name,a,b,c,d,floors,offset=0) {
     const wing=namedGroup(name,towers);
     const width=b-a,depth=d-c,base=18.5+offset, level=2.65, crown=base+floors*level;
-    box(wing,wall,width,crown-base,depth,(a+b)/2,(base+crown)/2,(c+d)/2);
+    box(wing,towerWall,width,crown-base,depth,(a+b)/2,(base+crown)/2,(c+d)/2);
     box(wing,stoneDark,width+.34,.36,depth+.42,(a+b)/2,crown+.18,(c+d)/2);
     box(wing,painted,width-1,.29,depth-1,(a+b)/2,crown+.55,(c+d)/2);
     for(let i=0;i<Math.floor(width/4.65);i++)
@@ -526,8 +594,10 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
         for(let floor=0;floor<floors;floor++){
           const y=base+floor*level+.91;
           const color=panes[(col*7+floor*5+Math.floor(floor/7))%panes.length];
-          box(wing,shadow,.051,1.18,bay*.69,x+outward*.034,y,z);
           box(wing,color,.073,1.002,bay*.62,x+outward*.072,y,z);
+          // From afar a window is its pane; reveal, sill, frame and air conditioner come with the close models.
+          if(far) continue;
+          box(wing,shadow,.051,1.18,bay*.69,x+outward*.034,y,z);
           box(wing,painted,.155,.075,bay*.71,x+outward*.127,y-.54,z);
           for(const panel of [-1,1]) box(wing,frame,.091,1.084,.041,x+outward*.114,y,z+panel*bay*.106);
           if((floor*7+col*11)%13<5){
@@ -544,6 +614,7 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
         for(let floor=0;floor<floors;floor++){
           const y=base+floor*level+.97;
           box(wing,panes[(col*3+floor*5)%panes.length],step*.62,1.08,.09,x0,y,zz+outward*.074);
+          if(far) continue;
           box(wing,painted,step*.69,.07,.19,x0,y-.571,zz+outward*.126);
           box(wing,frame,.048,1.08,.11,x0,y,zz+outward*.131);
         }
@@ -564,6 +635,11 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
   box(street,walk,54.7,.28,5.95,-.15,-.11,43.48);
   box(street,curb,.34,.19,84.00,-33.37,-.026,1.08);
   box(street,curb,53.9,.23,.34,-.12,-.031,46.27);
+  // The two pavements meet at the junction. This corner was left open, with the
+  // signal post standing over the gap. Its kerb is drawn square; the real radius is not measured.
+  box(street,walk,5.74,.28,5.805,-30.37,-.11,43.5525);
+  box(street,curb,.34,.19,3.36,-33.37,-.026,44.76);
+  box(street,curb,6.47,.23,.34,-30.305,-.031,46.27);
   box(street,road,8.47,.134,94.4,-37.54,-.10,1.97);
   box(street,road,69.4,.14,10.85,-9.0,-.10,51.55);
   for(let i=0;i<12;i++){
@@ -574,7 +650,7 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
     box(street,roadYellow,.113,.012,77.7,-33.83+dx,-.017,-.67);
     box(street,roadYellow,46.1,.012,.115,-1.8,-.015,46.7+dx);
   }
-  for(const [a,b] of [[23.4,37.82],[-31.38,-21.0]]){
+  if(!far) for(const [a,b] of [[23.4,37.82],[-31.38,-21.0]]){
     for(let z=a;z<=b;z+=2.06)
       line(street,frame,v(-32.18,.071,z),v(-32.18,1.04,z),.032,.032,true);
     for(const y of [.39,.97]) line(street,bronze,v(-32.19,y,a),v(-32.19,y,b),.034,.036,true);
@@ -582,6 +658,7 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
   function trafficSignal(x,z) {
     line(street,frame,v(x,.09,z),v(x,4.41,z),.078,.078,true);
     box(street,black,.34,.95,.29,x,3.86,z+.17);
+    if(far) return;
     for(let i=0;i<3;i++){
       const col=[red,roadYellow,plant[2]][i];
       const lens=new T.CircleGeometry(.103,16);
@@ -592,15 +669,15 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
   }
   trafficSignal(-32.5,42.45);
   trafficSignal(-11.1,45.84);
-  const treeGeometry=new T.IcosahedronGeometry(1,1);
+  const treeGeometry=new T.IcosahedronGeometry(1,far?0:1);
   for(const [x,z] of [[-31.0,-13.7],[-31.35,19.8],[11.8,43.57]]){
     box(street,stoneDark,1.18,.12,1.24,x,.08,z);
-    line(street,bronze,v(x,.13,z),v(x,4.6,z+.29),.102,.102,true);
+    line(street,bark,v(x,.13,z),v(x,4.6,z+.29),.102,.102,true);
     for(let j=0;j<23;j++){
       const angle=j*2.39996;
       const ring=.52+(j*13%17)/13;
       const top=v(x+Math.cos(angle)*ring,4.08+(j*7%13)/6,z+.2+Math.sin(angle)*ring*.86);
-      if(j<6) line(street,bronze,v(x,2.9+j*.29,z+.12),top,.043,.039,true);
+      if(j<6) line(street,bark,v(x,2.9+j*.29,z+.12),top,.043,.039,true);
       const leaf=.43+(j*3%8)*.068;
       place(street,treeGeometry,plant[j%4],top,[leaf*1.16,leaf*.89,leaf]);
     }
@@ -612,11 +689,16 @@ window.buildPearlCityDonki = function buildPearlCityDonki() {
     cloud.computeBoundingBox();
     group.add(cloud);
   }
-  const studioRoad=mesh(root,new T.PlaneGeometry(225,225),road,0,-.044,0);
-  studioRoad.rotation.x=-Math.PI/2;
-  studioRoad.visible=false;
-  studioRoad.name="studio_only_road_extension";
-  root.userData.setStreetCloseup=enabled=>{studioRoad.visible=enabled;};
+  // The wide road under the street views exists only in the viewer. On the map the
+  // base map draws Paterson Street and Great George Street.
+  if(onMap) root.userData.setStreetCloseup=()=>{};
+  else{
+    const studioRoad=mesh(root,new T.PlaneGeometry(225,225),road,0,-.044,0);
+    studioRoad.rotation.x=-Math.PI/2;
+    studioRoad.visible=false;
+    studioRoad.name="studio_only_road_extension";
+    root.userData.setStreetCloseup=enabled=>{studioRoad.visible=enabled;};
+  }
   root.userData.donkiSpec={arch,passage,levels:[1,2,3,4],block:"22–36 Paterson Street",
     focus:{arch:[-27.16,5.08,-27.20],entrance:[-20.62,1.63,-32.91],corner:[-23.0,6.3,37.2]}};
   return root;

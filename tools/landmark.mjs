@@ -213,10 +213,10 @@ async function inspect(id){
     await viewer("viewer-phone",true);
 
     // `hash` picks the camera. Returns false when the base map never arrived.
-    async function map(name,phone,hash=`#${id}`){
+    async function map(name,phone,hash=`#${id}`,alone=false){
       await page.resize(phone?390:1280,phone?844:800,phone?2:1,phone);
       await page.goto("about:blank");
-      await page.goto(url+hash);
+      await page.goto(url+(alone?"?alone":"")+hash);
       if(!await page.waitFor(`document.getElementById("map").dataset.ready==="true"`,45000)){
         errors.push(`${id}: the map page did not get as far as building models.`);
         return false;
@@ -247,12 +247,13 @@ async function inspect(id){
     if(!picked) warnings.push(`${id}: could not find the model under the pointer on the map. If every group is listed in "scenery", nothing is left to click.`);
     await map("map-phone",true);
     // Close to the ground in front of the building, where the finished exterior has to hold up.
+    // The surrounding city blocks are left out of this one shot: in a narrow street they would be all it shows.
     // A broad site is framed as if it were a single frontage, or the shot would not be close at all.
     const frontage=Math.min(place.breadth,60);
-    // Stand just in front of the model's own front edge: breadth is its long side, which may not be its depth.
-    const front=(place.heading+180)*Math.PI/180,off=Math.max(4,stats.map.max[2])+frontage*.25;
+    // Aim at the model's own front edge: breadth is its long side, which may not be its depth.
+    const front=(place.heading+180)*Math.PI/180,off=Math.max(4,stats.map.max[2])*.8;
     const near=[place.coordinates[0]+Math.sin(front)*off/(111320*Math.cos(place.coordinates[1]*Math.PI/180)),place.coordinates[1]+Math.cos(front)*off/110574];
-    await map("map-close",false,`#@${near[0].toFixed(6)},${near[1].toFixed(6)},${Math.min(19.6,Math.log2(72557/(frontage*1.5/800))).toFixed(2)},${Math.round(place.heading)},56`);
+    await map("map-close",false,`#@${near[0].toFixed(6)},${near[1].toFixed(6)},${Math.min(19.6,Math.log2(72557/(frontage*1.5/800))).toFixed(2)},${Math.round(place.heading)},56`,true);
     // Straight down with north up: does it sit on its plot, and does the front face the right street?
     const [lng,lat]=place.coordinates;
     const zoom=Math.min(19.6,Math.log2(72557/(place.breadth*2.4/800)));
@@ -265,7 +266,7 @@ async function inspect(id){
 
   console.log(`\n${place.name} · ${place.english} (${id})\n`);
   for(const note of notes) console.log("  "+note);
-  console.log(`\n  images  ${folder}/sheet.png (six orthographic views), map-top.png (straight down, north up), map-close.png (the map near the ground: compare it with viewer.png), map.png, map-phone.png, viewer.png, viewer-phone.png${(place.views??[]).length?", view-*.png":""}`);
+  console.log(`\n  images  ${folder}/sheet.png (six orthographic views), map-top.png (straight down, north up), map-close.png (the map near the ground, neighbouring blocks hidden: compare it with viewer.png), map.png, map-phone.png, viewer.png, viewer-phone.png${(place.views??[]).length?", view-*.png":""}`);
   console.log("          Open them. Numbers cannot tell you whether it looks like the place.\n");
   for(const warning of warnings) console.log("  warn  "+warning);
   for(const error of errors) console.log("  FAIL  "+error);
@@ -288,7 +289,7 @@ function judge(place,stats,warnings,notes){
   if(viewer.groups.some(name=>!name)) warnings.push(`${id}: some top-level groups have no name.`);
   // Close up, the map must show what the viewer shows: the same parts with their finishes.
   if(!map.facade||!near.facade) warnings.push(`${id}: the generator does not use makeHKFinishes, so the map cannot swap in a finished exterior when it comes close. See "三種細節" in docs/architecture.md.`);
-  if(near.triangles<viewer.triangles*.6) warnings.push(`${id}: the close-up map model ("mapExterior") has ${near.triangles} triangles against the viewer's ${viewer.triangles}. Close up, the map should carry the same parts as the viewer.`);
+  if(near.triangles<viewer.triangles*.6) warnings.push(`${id}: the close-up map model ("mapExterior") has ${near.triangles} triangles against the viewer's ${viewer.triangles}. Close up, the map should carry every part of the viewer that can be seen from outside; leaving out an interior that cannot be seen is fine.`);
   if(viewer.min[1]<-1.5||viewer.min[1]>1) warnings.push(`${id}: the model's lowest point is at y = ${viewer.min[1].toFixed(2)} m. Ground level should be y = 0, unless this landmark has a basement, water or terrain below it.`);
   const top=viewer.max[1];
   if(Math.abs(top-place.height)/place.height>.15) warnings.push(`${id}: the model is ${top.toFixed(1)} m tall but landmarks.js says height ${place.height}. Correct whichever is wrong.`);

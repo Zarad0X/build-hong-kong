@@ -64,7 +64,7 @@
       ["fire","舊九龍消防局"],["stable","舊馬廄"],["roof","全場俯瞰"],["night","夜間廣場"]],
     lippo:[["queensway","金鐘道雙塔"],["drake","德立街立面"],["cantilevers","懸挑與內凹幕牆"],["columns","架空巨柱"],
       ["fountains","金鐘道水池與入口"],["lobby","玻璃大堂"],["skywalk","行人天橋"],["roof","雙塔屋頂"],["night","夜間金鐘道"]],
-    western:[["front","西港城全景"],["entrance","正門石拱"],["tram","電車街角"],["arcade","側牆紅白拱券"],
+    western:[["front","西港城全景"],["entrance","干諾道石拱"],["tram","電車街角"],["arcade","側牆紅白拱券"],
       ["stairs","角塔石樓梯"],["cloth","布藝商場"],["hall","大舞臺"],["trusses","桁架與天窗"],
       ["roof","角亭與瓦頂"],["cutaway","室內剖看"],["night","夜間街景"]],
     ferry:[["harbour","維港側兩翼"],["street","梳士巴利道入口"],["terminal","雨棚下的兩條航線"],["roof","兩翼屋頂"],
@@ -402,6 +402,8 @@
       return false;
     }
     const city=new T.Group();
+    // ?alone leaves the surrounding blocks out, so the inspect tool can photograph a landmark from the street.
+    const alone=new URLSearchParams(location.search).has("alone");
     city.visible=false;
     scene.add(city);
     // Unlit and outside tone mapping: the massing keeps the map's own muted palette.
@@ -666,7 +668,7 @@
         const width=map.getCanvas().clientWidth;
         // The city rises as the view comes close enough for the tiles to carry heights.
         const rise=is3D?T.MathUtils.smoothstep(map.getZoom(),14,14.6):0;
-        city.visible=rise>0;
+        city.visible=rise>0&&!alone;
         city.scale.y=Math.max(rise,.001);
         cullDetail(camera.projectionMatrix,width);
         // Three Central towers can be in view at once. Rank first to avoid

@@ -682,6 +682,11 @@
      "label": "地圖輪廓",
      "url": "https://www.openstreetmap.org/way/33613733",
      "kind": "map"
+    },
+    {
+     "label": "現況外觀及廣場實景（Wikimedia Commons）",
+     "url": "https://commons.wikimedia.org/wiki/Category:Hong_Kong_Coliseum",
+     "kind": "page"
     }
    ],
    "tile_recipes": [],
@@ -874,6 +879,11 @@
      "label": "主樓輪廓",
      "url": "https://www.openstreetmap.org/way/545997140",
      "kind": "map"
+    },
+    {
+     "label": "外觀、中庭穹頂及夜景實景（Wikimedia Commons）",
+     "url": "https://commons.wikimedia.org/wiki/Category:Xiqu_Centre",
+     "kind": "page"
     }
    ],
    "tile_recipes": [],

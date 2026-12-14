@@ -30,18 +30,18 @@
     clock:[["tower","整座鐘樓"],["clock","鐘盤與鐘亭"],["dial","羅馬字鐘盤"],["belfry","八角鐘亭"],["door","舊站門廊"],["stone","磚石收口"],["pools","水池步道"],["fountain","噴泉與棕櫚"],["night","海旁夜色"]],
     mplus:[["harbour","維港立面"],["podium","懸挑與入口"],["portico","燈下門廊"],["tiles","筒形陶瓦"],["blades","陶瓦百葉"],["roof","天台花園"],["pergola","海景廊架"],["north","鋸齒天窗"],["media","媒體幕牆"]],
     donki:[["arch","百德新街拱門"],["entrance","左側入口"],["corner","記利佐治街角"],["orbit","整幢"]],
-    bc:[["plaza","廣場立面"],["entrance","戲院入口"],["foyer","售票大堂"],["orbit","整幢"]],
+    bc:[["plaza","廣場立面"],["corner","眾坊街角與海報"],["kubrick","Kubrick 書店與柱廊"],["entrance","戲院入口"],["foyer","售票大堂"],["orbit","整幢"],["roof","屋頂字牌與機房"],["night","油麻地夜色"]],
     ifc:[["harbour","維港側整幢"],["crown","鏤空塔冠"],["fins","塔冠鋁鰭"],["facade","退台與通風層"],["upward","街角仰望"],["skyline","弧面幕牆"],["entrance","金融街入口"],["canopy","玻璃雨棚"],["foot","大堂正門"],["night","金融街夜景"]],
     victoria:[["overview","網球區"],["court","主場細節"],["exterior","看台外側"]],
     tko:[["waterfront","海濱全段"],["bridge","鋼拱與橋面"],["west","西岸長廊"]],
     k11:[["salisbury","梳士巴利道立面"],["entrance","入口細節"],["harbour","海濱退台"],["portal","海濱通道"],["roofplan","天台俯瞰"],["roof","7樓波希米亞花園"],["nature","8樓自然探索公園"],["threshold","入口門扇"],["folds","摺面天花"],["night","海濱夜廊"],["living","垂直綠牆"],["arches","花園拱廊"],["greenhouse","玻璃溫室"],["marquee","Art House 門楣"],["arthouse","戲院大堂"],["tickets","售票櫃檯"]],
     mandarin:[["connaught","干諾道立面"],["taxi","抵埗"],["lobby","門廳"],["suite","客房細部"],["night","入夜"],["arrival","酒店正門"],["facade","客房窗格"],["chater","遮打道與天橋"],["roof","天台"]],
     kaitak:[["orbit","閉合屋頂"],["harbour","南看台玻璃幕牆"],["entrance","北面 F 閘"],["facade","珠光鋁板"],["garden","種植與台階"],["roofdetail","屋面與光伏"],["roof","開頂結構"]],
-    coliseum:[["piazza","紅館廣場"],["entrance","綠閘大堂"],["bluegate","藍閘階梯"],["station","紅磡站一側"],["roof","屋頂與四面"]],
+    coliseum:[["piazza","紅館廣場"],["entrance","綠閘大堂"],["canopy","樹形玻璃雨棚"],["bluegate","藍閘階梯"],["yellow","黃閘與暢運道"],["station","紅磡站一側"],["roof","屋頂與四面"],["night","紅館夜景"]],
     space:[["salisbury","梳士巴利道立面"],["entrance","紅磚台階與入口"],["shell","蛋形穹頂"],["roof","西翼屋面"],["ceramic","穹頂接縫"],["lobby","天象廳入口"],["ramp","無障礙斜道"],["night","夜間掠光"]],
     cultural:[["harbour","海濱立面"],["roof","雙翼屋頂"],["colonnade","斜柱廊"],["entrance","梳士巴利道入口"],["piazza","海濱廣場"],["valley","雙翼天窗"],["landing","大堂門廊"],["arcade","弧形柱廊"],["night","夜間掠光"]],
-    xiqu:[["canton","廣東道立面"],["gateway","月洞門"],["atrium","中庭與燈環"],["gallery","回廊與座席"],["roof","薄殼屋頂"],["fins","鋁片幕牆"],["night","夜間燈光"]],
-    palace:[["plaza","博物館廣場"],["harbour","海濱立面"],["gate","朱紅正門"],["lobby","東中庭"],["south","南中庭樓梯"],["west","西中庭與觀景台"],["roof","屋頂"],["night","夜間燈光"]],
+    xiqu:[["canton","廣東道立面"],["gateway","月洞門"],["atrium","中庭與燈環"],["lantern","紅燈籠穹頂"],["gallery","回廊與座席"],["roof","薄殼屋頂"],["fins","鋁片幕牆"],["night","夜間燈光"]],
+    palace:[["plaza","博物館廣場"],["harbour","海濱立面"],["facade","摺面鋁板與中庭"],["gate","朱紅正門"],["lobby","東中庭"],["south","南中庭樓梯"],["west","西中庭與觀景台"],["roof","屋頂"],["night","夜間燈光"]],
     icc:[["harbour","維港塔身"],["show","光影匯演"],["seam","玻璃鱗片"],["hotel","酒店樓層"],["dropoff","車廊入口"],["crown","樓頂與女兒牆"],["facade","幕牆與凹角"],["tail","龍尾雨棚"],["arrival","酒店車廊"],["atrium","九龍站中庭"],["night","夜間燈光"]],
     peak:[["ridge","山脊全景"],["ride","纜車上山"],["portal","駛入上站"],["entry","廣場門廊"],["lookout","觀景長廊"],["north","維港側立面"],["plaza","廣場入口"],["deck","凌霄閣摩天台"],["track","山頂纜車斜軌"],["station","上站月台"],["night","夜間燈光"]],
     taikwun:[["overview","建築群全景"],["parade","檢閱廣場與營房"],["hollywood","荷李活道警察總部"],["magistracy","中央裁判司署"],["prison","監獄操場"],["cast","藝方鑄鋁幕牆"],["steps","立方下的洗衣場石階"],["night","夜間燈光"]],
@@ -237,16 +237,16 @@
     const candidates=[];
     // Forecourts and street scenery are visible but are not building targets.
     const landscape=new Set(["regent_street","rosewood_street","hkmoa_street","peninsula_street","boc_gardens","promenade","clock_promenade","expo_promenade","entrance_forecourt",
-      "square_paving","museum_edges_and_art_park","paterson_and_great_george_streets","studio_only_road_extension",
+      "square_paving","prosperous_garden_context","bc_night_lighting","bc_foyer_lights","museum_edges_and_art_park","paterson_and_great_george_streets","studio_only_road_extension",
       "victoria_park_paths","victoria_small_fixtures","tko_scenery","tko_fittings",
       "mandarin_streets","mandarin_street_fittings","mandarin_studio_roads",
       "k11_promenade","k11_water_preview","k11_arthouse_preview",
       "kai_tak_pedestrian_edges","kai_tak_forecourt_fittings",
-      "coliseum_piazza_and_podium","coliseum_piazza_fittings","coliseum_station_approach",
+      "coliseum_piazza_and_podium","coliseum_piazza_fittings","coliseum_station_approach","coliseum_night_lighting","coliseum_foyer_fill_lights",
       "space_museum_site_plaza","space_museum_studio_streets","space_museum_shell_lighting",
       "cultural_centre_piazza","cultural_centre_studio_waterfront","cultural_centre_architectural_lighting",
       "xiqu_canton_road_plaza","xiqu_marine_grade_fins","xiqu_inspection_detail","xiqu_atrium_fill","xiqu_night_lighting",
-      "palace_museum_public_plaza","palace_museum_formed_panels","palace_museum_studio_context",
+      "palace_museum_public_plaza","palace_museum_studio_context",
       "palace_museum_inspection_detail","palace_museum_atrium_lighting","palace_museum_night_lighting",
       "icc_station_podium","icc_station_studio_context","icc_inspection_detail",
       "icc_architectural_night","icc_station_internal_lighting",
@@ -256,8 +256,8 @@
       "tai_kwun_studio_streets","tai_kwun_night_lighting","tai_kwun_public_interiors",
       "hku_main_entrance_terrace","hku_main_balconies_and_planting","hku_main_studio_slope",
       "hku_main_night_lighting","hku_main_interior_lighting","hku_main_loke_yew_hall","hku_main_granite_stair_hall",
-      "wheel_waterfront_context","wheel_vitality_park","wheel_queue_and_ticket_kiosks",
-      "wheel_boarding_deck","wheel_led_night_display","wheel_rim_leds",
+      "wheel_waterfront_context","wheel_vitality_park",
+      "wheel_led_night_display","wheel_rim_leds",
       "wts_terraces","wts_planting","wts_altar_interior","mei_ho_site","mei_ho_gardens",
       "mei_ho_furnishings","mei_ho_street_and_hill","mei_ho_museum","mei_ho_lighting","tian_muk_yue_terrain",
       "tian_muk_yue_planting","tian_main_stair","tian_ngong_ping_piazza","tian_night",
@@ -293,7 +293,7 @@
       }
     }
     // Reference span in metres, then middle and high thresholds in CSS pixels.
-    const levels={avenue:[58,34,75],regent:[129,63,125],rosewood:[64,32,71],heritage:[103,50,116],peninsula:[84,42,91],hkmoa:[139,65,142],ferry:[116,61,139],cultural:[126,67,142],space:[91,47,111],peak:[69,42,105],icc:[62,36,86],mandarin:[52,35,72],clock:[9,11,16],hkcec:[174,108,215],hsbc:[55,38,92],mplus:[117,76,165],ifc:[57,34,80],k11:[170,115,244]};
+    const levels={avenue:[58,34,75],regent:[129,63,125],rosewood:[64,32,71],heritage:[103,50,116],peninsula:[84,42,91],hkmoa:[139,65,142],ferry:[116,61,139],cultural:[126,67,142],space:[91,47,111],peak:[69,42,105],icc:[62,36,86],mandarin:[52,35,72],clock:[9,11,16],hkcec:[174,108,215],hsbc:[55,38,92],mplus:[117,76,165],ifc:[57,34,80],k11:[170,115,244],coliseum:[104,54,116],xiqu:[94,48,104],bc:[68,36,80],palace:[79,40,92],lippo:[108,34,68],wheel:[62,34,76],hopewell:[113,34,68]};
     function addLandmark(place){
       const model=window.buildHongKongLandmark(place.id,"map");
       const here=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates,0);
@@ -576,7 +576,7 @@
       addMapRotation();
       if(current) select(current.id);
       else if(query.get("map")==="tst"||query.get("building")==="tst")focusWaterfront();
-      else if(["boc","hsbc","hkcec","clock","mplus","ifc","k11","peak","icc","mandarin","cultural","ferry","space","peninsula","hkmoa","heritage","avenue","rosewood","regent"].includes(query.get("map"))){
+      else if(["boc","hsbc","hkcec","clock","mplus","ifc","k11","peak","icc","mandarin","cultural","ferry","space","peninsula","hkmoa","heritage","avenue","rosewood","regent","coliseum","xiqu","bc","palace","lippo","wheel","hopewell"].includes(query.get("map"))){
         const place=byId.get(query.get("map"));
         // Local X/Z offset, bearing, pitch and zoom for a 960 CSS pixel map.
         const [x,z,bearing,pitch,zoom]={
@@ -586,7 +586,8 @@
           peak:[21,-3,-128,56,18.16],icc:[36,-4,-102,57,18.18],mandarin:[-6,14,-138,54,18.21],
           hsbc:[0,-18,-135,61,18.38],hkcec:[0,16,-152,54,17.82],clock:[11,0,-26,55,18.97],
           boc:[0,0,-143,64,19],ifc:[0,-16,-128,62,18.86],
-          mplus:[-4,12,37,54,18.02],k11:query.get("view")==="living"?[-85,23,87,65,19.26]:[-41,-4,142,57,18.72]
+          mplus:[-4,12,37,54,18.02],k11:query.get("view")==="living"?[-85,23,87,65,19.26]:[-41,-4,142,57,18.72],
+          coliseum:[-26,20,44,58,17.92],xiqu:[18,12,-46,56,18.12],bc:[10,12,42,57,18.62],palace:[16,14,-52,56,17.95],lippo:[0,40,20,56,17.08],wheel:[6,12,-148,58,18.12],hopewell:[14,52,-142,54,16.72]
         }[place.id];
         const pt=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates);
         const offset=vector(x,0,z).applyAxisAngle(vector(0,1,0),-T.MathUtils.degToRad(place.heading));
@@ -594,7 +595,7 @@
         pt.x+=offset.x*unit;pt.y+=offset.z*unit;
         const width=map.getCanvas().clientWidth;
         map.jumpTo({center:pt.toLngLat(),bearing,pitch,
-          zoom:T.MathUtils.clamp(zoom+Math.log2(width/960),place.id==="clock"?18.17:16.72,zoom+.35)});
+          zoom:T.MathUtils.clamp(zoom+Math.log2(width/960),place.id==="clock"?18.17:place.id==="hopewell"?16.18:16.72,zoom+.35)});
       }else overview(false);
       buildAll(()=>{document.getElementById("map").dataset.ready="true";});
     });
@@ -805,11 +806,11 @@
       const boc=place.id==="boc";
       const lowBoc=boc&&["street","arch","pool","south"].includes(view);
       if(boc)key.castShadow=renderer.shadowMap.enabled=lowBoc;
-      const architectural=["tst","avenue","regent","rosewood","heritage","peninsula","hkmoa","ferry","cultural","space","mplus","ifc","k11","hsbc","hkcec","clock","peak","icc","mandarin"].includes(place.id);
+      const architectural=["tst","avenue","regent","rosewood","heritage","peninsula","hkmoa","ferry","cultural","space","mplus","ifc","k11","hsbc","hkcec","clock","peak","icc","mandarin","coliseum","xiqu","bc","palace","lippo","wheel"].includes(place.id);
       const study=architectural&&!["media","arthouse","tickets","marquee","night","show","ride","portal","departure","arrival"].includes(view);
       if(study)key.castShadow=renderer.shadowMap.enabled=true;
       else if(architectural)key.castShadow=renderer.shadowMap.enabled=false;
-      key.shadow.normalBias=study?.022:lowBoc ? .016 : .046;
+      key.shadow.normalBias=study?.022:hopewellShadow?.024:lowBoc ? .016 : .046;
       const reach=place.id==="tst"&&!documentedView?.distance?342:study?(documentedView?.distance?Math.min(67,documentedView.distance*1.3):Math.min(140,Math.max(span,frameWidth)*.68)):lowBoc?59:hopewellShadow?(view==="overlook"?136:view==="hillside"?84:46):bridgeShadow?(view==="section"?37:view==="rail"?46:153):garden?(view==="garden"?144:47):ferry?(["harbour","roof","night"].includes(view)?108:47):wide?272:estate?92:112;
       key.target.position.set(estate||bridgeShadow||garden||ferry||hopewellShadow?target.x:0,
         bridgeShadow||hopewellShadow?target.y:0,estate||bridgeShadow||garden||ferry||hopewellShadow?target.z:0);

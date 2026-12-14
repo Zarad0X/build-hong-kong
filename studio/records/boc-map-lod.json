@@ -31,7 +31,14 @@
     "heritage",
     "avenue",
     "regent",
-    "rosewood"
+    "rosewood",
+    "coliseum",
+    "xiqu",
+    "bc",
+    "palace",
+    "lippo",
+    "wheel",
+    "hopewell"
   ],
   "method": "保留地圖簡模，按投影尺寸延遲生成一份靜態外觀。中景僅借材質，近景同步換模型、包圍盒與拾取清單。以逆投影恢復地圖相機位置，石材網格回到建築局部座標。 按模型的代表寬度設獨立回差，共用兩份精細外觀快取，只回收遠景閒置項。 同幀先排投影優先次序，優先保留已啟用的近景。鐘樓按分鐘更新，動態群組需單獨排除合批。 密集地區將投影中心距離納入排序，避免兩座大體量鄰樓佔滿快取。",
   "limit": "中景仍借用精細材質，不能按模型隱藏狀態回收。只驗登記案例與現有投影。昂貴外觀首次生成可能造成短暫停頓。",
@@ -267,6 +274,76 @@
         "studio/landmarks/rosewood.md",
         "studio/evidence/east-details.png",
         "studio/tools/trio/atlas.cjs"
+      ]
+    },
+    {
+      "id": "coliseum",
+      "outcome": "pass",
+      "result": "2026-12-14 紅館接入三檔地圖精度（遠景 37,632 面、近景 294,044 面），桌面與手機模擬通過 ?map=coliseum 直達、點選、縮放回差與 2D/3D。",
+      "evidence": [
+        "src/hong-kong-coliseum.js",
+        "studio/landmarks/coliseum.md",
+        "studio/evidence/coliseum-before-after.png"
+      ]
+    },
+    {
+      "id": "xiqu",
+      "outcome": "pass",
+      "result": "2026-12-14 戲曲中心接入三檔地圖精度（遠景由 570,306 降至 33,543 面，近景 515,864 面），桌面與手機模擬通過 ?map=xiqu 直達、點選、縮放回差與 2D/3D。",
+      "evidence": [
+        "src/xiqu-centre.js",
+        "studio/landmarks/xiqu.md",
+        "studio/evidence/xiqu-before-after.png"
+      ]
+    },
+    {
+      "id": "bc",
+      "outcome": "pass",
+      "result": "2026-12-14 百老匯電影中心接入三檔地圖精度（遠景 10,208 面、近景 66,690 面、首次建立 11.5 ms），桌面與手機模擬通過 ?map=bc 直達、點選、縮放回差與 2D/3D。",
+      "evidence": [
+        "src/bc.js",
+        "studio/landmarks/bc.md",
+        "studio/evidence/bc-before-after.png"
+      ]
+    },
+    {
+      "id": "palace",
+      "outcome": "pass",
+      "result": "2026-12-14 香港故宮文化博物館接入三檔地圖精度（遠景由 347,742 降至 15,435 面，近景 246,131 面、首次建立 35.7 ms），桌面與手機模擬通過 ?map=palace 直達、點選、縮放回差與 2D/3D。",
+      "evidence": [
+        "src/palace-museum.js",
+        "studio/landmarks/palace.md",
+        "studio/evidence/palace-before-after.png"
+      ]
+    },
+    {
+      "id": "lippo",
+      "outcome": "pass",
+      "result": "2026-12-14 力寶中心接入三檔地圖精度（遠景 59,488 面、近景 241,530 面、首次建立 27.9 ms），桌面與手機模擬通過 ?map=lippo 直達全塔、點選、縮放回差與 2D/3D。",
+      "evidence": [
+        "src/lippo-centre.js",
+        "studio/landmarks/lippo.md",
+        "studio/evidence/lippo-before-after.png"
+      ]
+    },
+    {
+      "id": "wheel",
+      "outcome": "pass",
+      "result": "2026-12-14 香港摩天輪接入三檔地圖精度（遠景由 67,833 降至 30,655 面，保留 21 輻條與 AIA 軸心；近景 157,471 面含旋轉木馬與中環九、十號碼頭，首次建立 18.9 ms），桌面與手機模擬通過 ?map=wheel 直達、點選、縮放回差與 2D/3D。",
+      "evidence": [
+        "src/observation-wheel.js",
+        "studio/landmarks/wheel.md",
+        "studio/evidence/wheel-before-after.png"
+      ]
+    },
+    {
+      "id": "hopewell",
+      "outcome": "pass",
+      "result": "2026-12-14 合和中心接入三檔地圖精度（遠景由 46,608 降至 16,004 面；近景 66,966 面補齊停車場百葉、反光圓塔與雙觀景梯，首次建立 24.2 ms），桌面與手機模擬通過 ?map=hopewell 全塔直達、點選、縮放回差與 2D/3D。",
+      "evidence": [
+        "src/hopewell-centre.js",
+        "studio/landmarks/hopewell.md",
+        "studio/evidence/hopewell-before-after.png"
       ]
     }
   ],

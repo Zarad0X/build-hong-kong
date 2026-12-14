@@ -1,5 +1,5 @@
 window.addHopewellInteriors=(k,restaurant,lobby,skyline)=>{
-  const {T,spec:s,m,v,pi,tau,rand,group,box,pipe,sphere,beam,panel,circular,ring,slab,local,label,quad,mass}=k;
+  const {T,hk,spec:s,m,v,pi,tau,rand,group,box,pipe,sphere,spray,beam,panel,circular,ring,slab,local,label,quad,mass}=k;
   const R=s.level62,deck=group("hopewell_revolving_table_ring",restaurant);
   const glassWall=group("hopewell_62f_window_shell",restaurant),ceiling=group("hopewell_62f_ceiling",restaurant);
   const service=group("hopewell_62f_fixed_service_core",restaurant),objects=group("hopewell_62f_service_details",restaurant);
@@ -46,9 +46,9 @@ window.addHopewellInteriors=(k,restaurant,lobby,skyline)=>{
     }
   }
 
-  const chairBack=new T.CapsuleGeometry(.29,.235,5,12);
+  const chairBack=new T.CapsuleGeometry(.29,.235,3,9);
   chairBack.rotateZ(pi/2);
-  const seat=new T.CapsuleGeometry(.267,.063,4,12);
+  const seat=new T.CapsuleGeometry(.267,.063,3,9);
   const chairSeatGroup=group("hopewell_upholstered_chairs",deck);
   function chair(x,z,angle,fabric=mohair){
     const c=Math.cos(angle),sn=Math.sin(angle);
@@ -103,11 +103,11 @@ window.addHopewellInteriors=(k,restaurant,lobby,skyline)=>{
     pipe(deck,m.bronze,x,R+.041,z,.182,.082);
     const f=P.at(-1);
     beam(deck,m.gold,f,v(f.x,f.y-.22,f.z),.019,.019,k.tube);
-    sphere(deck,opal,f.x,f.y-.53,f.z,.434,.418,.424);
-    for(let i=0;i<60;i++){
-      const cos=1-2*(i+.54)/60,angle=i*2.399,radius=Math.sqrt(1-cos*cos);
+    sphere(deck,opal,f.x,f.y-.53,f.z,.434,.418,.424,0,true);
+    for(let i=0;i<36;i++){
+      const cos=1-2*(i+.54)/36,angle=i*2.399,radius=Math.sqrt(1-cos*cos);
       const x=f.x+Math.sin(angle)*radius*.427,z=f.z+Math.cos(angle)*radius*.425,y=f.y-.53+cos*.416;
-      sphere(deck,i%4===0?m.gold:m.warm,x,y,z,.019+r()*.036,.014+r()*.021,.020+r()*.036,angle);
+      sphere(deck,i%4===0?m.gold:m.warm,x,y,z,.022+r()*.034,.016+r()*.021,.022+r()*.034,angle);
     }
   }
   for(let i=0;i<34;i++){
@@ -143,13 +143,13 @@ window.addHopewellInteriors=(k,restaurant,lobby,skyline)=>{
     }
     if(i%4===0){
       pipe(deck,m.bronze,p.x,R+.862,p.z,.045,.103);
-      for(let j=0;j<8;j++)sphere(deck,j%2?m.leaf[2]:m.fabric,p.x+Math.sin(j*2.4)*.045,
+      for(let j=0;j<8;j++)sphere(deck,j%2?m.potLeaf[2]:m.fabric,p.x+Math.sin(j*2.4)*.045,
         R+.947+Math.sin(j)*.028,p.z+Math.cos(j*2.4)*.045,.026,.045,.027);
     }
   }
   const poster=local("hopewell_62f_reception_sign",service,0,R,-7.31,pi);
   label(poster,["THE GRAND BUFFET","自 助 山     62/F"],0,2.12,.017,5.00,1.35,0,{text:"#f4db9b",font:"Georgia"});
-  const food=[m.wine,m.leaf[3],m.poolDeck,m.warm,m.sand];
+  const food=[m.wine,m.potLeaf[3],m.poolDeck,m.warm,m.sand];
   const counters=[
     [.28,"海鮮  SEAFOOD"],[1.12,"熱盤  HOT KITCHEN"],[1.95,"甜品  DESSERTS"],
     [2.84,"精選  CHEF'S TABLE"],[3.74,"冷盤  COLD CUTS"],[4.59,"茶點  PASTRIES"],[5.58,"飲品  DRINKS"]
@@ -320,8 +320,11 @@ window.addHopewellInteriors=(k,restaurant,lobby,skyline)=>{
   for(const [x,z] of [[6.19,14.2],[-13.30,10.1],[-17.14,17.02]]){
     pipe(lobby,m.stone,x,y+.404,z,.392,.81);
     pipe(lobby,m.soil,x,y+.807,z,.359,.02);
-    for(let i=0;i<21;i++)sphere(lobby,m.leaf[i%5],x+Math.sin(i*2.39)*.262,y+1.23+.52*(i%4)/4,
-      z+Math.cos(i*2.39)*.259,.264,.275,.231,i);
+    hk.contact(lobby,x,y+.012,z,1.35,1.35,.28);
+    for(let i=0;i<9;i++){
+      const a=i*2.39,r=.12+(i%3)*.10;
+      spray(lobby,m.leaf[i%5],x+Math.sin(a)*r,y+1.16+.36*(i%4)/4,z+Math.cos(a)*r,.46,.42,.46,i,i%2===1);
+    }
   }
   for(let i=0;i<12;i++){
     const a=a0+(a1-a0)*i/11,q=k.radial(10.43,y+3.963,a);
@@ -330,10 +333,10 @@ window.addHopewellInteriors=(k,restaurant,lobby,skyline)=>{
   const chandelier=local("hopewell_17f_lobby_ceiling_fitting",lobby,-3.73,y,15.43,.02);
   pipe(chandelier,m.bronze,0,3.67,0,1.84,.24);
   for(const [r,h] of [[1.688,3.64],[1.46,3.31],[1.21,3.02]]){
-    circular(chandelier,m.gold,r,r,h-.10,h+.025,0,tau,96);
-    circular(chandelier,m.warm,r-.023,r-.023,h-.13,h-.092,0,tau,96);
-    for(let i=0;i<80;i++){
-      const a=i*tau/80,p=k.radial(r-.13,h-.20,a);
+    circular(chandelier,m.gold,r,r,h-.10,h+.025,0,tau,72);
+    circular(chandelier,m.warm,r-.023,r-.023,h-.13,h-.092,0,tau,72);
+    for(let i=0;i<54;i++){
+      const a=i*tau/54,p=k.radial(r-.13,h-.20,a);
       sphere(chandelier,opal,p.x,p.y,p.z,.047,.122+(i%3)*.025,.047);
     }
   }

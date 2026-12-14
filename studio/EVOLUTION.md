@@ -16,8 +16,8 @@ npm run studio -- check
 
 - `find` 無參數列全部，帶多個關鍵詞時匹配任一詞，按命中詞數排列。先看標題與狀態，再讀最相關的一兩條。關鍵詞可用地標 ID、英文或記錄中的中文用語。
 - `show` 顯示完整卡片，證據路徑相對倉庫根目錄。歷史 QA 腳本可能引用舊工作區、瀏覽器、套件路徑或本地端口。先確認目標與輸入，再調整副本使用。
-- `npm run studio -- init <id>` 用[模板](templates/landmark.md)建立單體筆記，ID 只用小寫英數和連字號。已有筆記會拒絕覆蓋。參考[中銀大廈提案](landmarks/boc.md)。
-- `check` 驗證欄位、證據路徑與升級條件。它不會判斷照片相似度、素材授權或測試是否真的執行。另用 `node --test tools/studio.test.mjs` 驗證工具行為。
+- `npm run studio -- init <id>` 用[模板](templates/landmark.md)建立單體筆記，ID 只用小寫英數和連字號。已有筆記會拒絕覆蓋。參考[中銀大廈提案](landmarks/boc.md)。新地標用 `npm run new` 時筆記已一併建立。
+- `check` 驗證欄位、證據路徑與升級條件。它不會判斷照片相似度、素材授權或測試是否真的執行。另用 `npm test` 驗證工具行為和登記資料。
 - `review` 列出下一個複核動作。優先處理 recheck，再看 review for reuse。它不會自行修改狀態。
 
 ## 修改後怎樣留下有用經驗

@@ -11,15 +11,18 @@
   "homepage": "https://zarad0x.github.io/build-hong-kong/",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
-    "start": "python3 -m http.server 8765 --bind 127.0.0.1 --directory src",
+    "start": "node tools/landmark.mjs serve",
+    "new": "node tools/landmark.mjs new",
+    "inspect": "node tools/landmark.mjs inspect",
+    "thumb": "node tools/landmark.mjs thumb",
+    "studio": "node tools/studio.mjs",
+    "test": "node --test \"tools/*.test.mjs\"",
     "build": "node tools/build-site.mjs",
-    "test": "node --test tools/studio.test.mjs",
     "pages:sync": "npm run build && node tools/pages.mjs sync",
-    "pages:check": "npm run build && node tools/pages.mjs check",
-    "studio": "node tools/studio.mjs"
+    "pages:check": "npm run build && node tools/pages.mjs check"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"

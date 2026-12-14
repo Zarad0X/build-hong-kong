@@ -20,41 +20,71 @@ Most models here were written by coding agents following a shared playbook, and 
 - [studio/PLAYBOOK.md](studio/PLAYBOOK.md) explains how to choose a method for each kind of structure and how to establish scale.
 - [studio/EVOLUTION.md](studio/EVOLUTION.md) is the lessons library. `npm run studio -- find <id or keyword>` searches it, so earlier mistakes are not repeated.
 - [studio/landmarks/boc.md](studio/landmarks/boc.md) documents the Bank of China Tower, the accepted reference for fidelity.
+- [docs/architecture.md](docs/architecture.md) describes the registry fields, the generator conventions and the tools.
 
 Working by hand is equally fine. The steps and the bar are the same.
 
 ## Adding a landmark
 
-Everything lives in `src/`, which is plain JavaScript loaded by `src/index.html` with no build step.
+You need Node 22 or newer and Chrome, Chromium or Edge. There is nothing else to install.
 
-1. **Register it** in `src/landmarks.js`: id, names, district, year, WGS84 coordinates (longitude first), heading, height, breadth, a one-line description, credit, and source links. Add `builtBy:"your name"` so the model viewer credits you.
-2. **Write the generator** in `src/<name>.js`. It defines one global function that returns a `THREE.Group` in metres, with +X east, +Y up and +Z south before the heading is applied. It receives `"map"` when building for the map layer and nothing for the single-model viewer, so the map version can be lighter. Give groups meaningful names.
-3. **Wire it up**: add the function to `src/models.js`, and a `<script defer>` tag to `src/index.html` before `models.js`.
-4. **Add views** (optional) to `presetsByPlace` in `src/app.js`, and list ground or street groups that should not be clickable in the `landscape` set there.
-5. **Add a thumbnail** at `src/thumbs/<id>.png`.
-6. **Keep notes**: `npm run studio -- init <id>` creates `studio/landmarks/<id>.md` from the acceptance template. Record what was measured, what was derived from drawings, and what was estimated from photographs. Add a paragraph to [docs/landmark-notes.md](docs/landmark-notes.md).
+```sh
+npm ci
+npm run new -- blue-house 藍屋 "Blue House" 114.1741,22.2741
+npm start
+```
 
-Run `npm start` and check the landmark on the map and in the viewer, at desktop and phone width.
+`npm run new` takes an id, the Chinese name, the English name and the longitude and latitude of the centre of the footprint. It writes a starter generator at `src/<id>.js`, registers it, and creates working notes at `studio/landmarks/<id>.md`. Open http://127.0.0.1:8765/#blue-house and a plain grey block is already standing on the map in the right place. From there you normally edit two files:
+
+- **`src/<id>.js`**, the generator. It returns a `THREE.Group` in metres with +X east, +Y up and +Z south, origin on the ground at the centre of the footprint. It receives `"map"` on the map, where the model should be lighter, and nothing in the single-model viewer. The starter file explains the conventions in its comments.
+- **The entry in `src/landmarks.js`**: names, district, year, heading, height, breadth, a one-line description, credit, source links, your name in `builtBy`, and the viewer buttons in `views`. Every field is described in [docs/architecture.md](docs/architecture.md).
+
+You should not need to touch `src/app.js`.
+
+## Seeing what you built
+
+```sh
+npm run inspect -- blue-house
+```
+
+This checks the registry entry, builds the model both ways, and writes to `shots/blue-house/`:
+
+- `sheet.png`: the four sides, a three-quarter view and the roof plan of the same model, side by side. Compare it face by face with photographs of the real place. This is the quickest way to catch a wrong proportion or a missing wing.
+- `viewer.png`, `viewer-phone.png`, `map.png`, `map-phone.png` and one image per view: the atlas as a visitor sees it.
+
+It also prints the model's real size, triangle and mesh counts, and warnings, for example when the model is not standing on the ground or its height disagrees with the registry. Fix every `FAIL`; read every `warn`. The tool can measure, but it cannot tell whether the model looks like the place. That part is yours.
+
+When it looks right, `npm run thumb -- blue-house` writes the thumbnail for the list.
 
 ## The bar
 
-- **Recognisable from the street, the side, the entrances and the roof**, not only from one postcard angle.
+Contributions can land in stages. Say which one you reached.
+
+| Stage | What it means |
+|---|---|
+| **Draft** 初稿 | Right place, right heading, right overall size. Main massing, roof shape and the most obvious openings are there. `inspect` reports no failures. |
+| **Recognisable** 可辨認 | Entrances where they really are, facade rhythm, main materials and immediate surroundings. Someone who knows the place recognises it from the street, the side and the roof. |
+| **Finished** 定稿 | Holds up in close-up: joints, lettering, reflections, planting, interiors where visible. The references are the [Bank of China Tower](studio/landmarks/boc.md), the Mandarin Oriental and the ICC. The maintainer marks a landmark finished. |
+
+A draft is a welcome pull request. Someone else, or you, can take it further later.
+
+At every stage:
+
 - **Honest about accuracy.** Say which dimensions are measured, which are scaled from drawings, and which are estimates. Do not invent survey figures.
 - **Procedural and original.** Geometry and textures are generated in code. Do not commit third-party meshes, drawings or photographs; record sources as links. Small generated assets from Blender scripts are fine if the script is included (see `studio/tools/`).
 - **Signage as it stands.** Permanent names and signs on a building may be depicted. Use original placeholder artwork for posters, advertisements and artworks.
 - **Interface text in Traditional Chinese**, matching the rest of the atlas.
-- **It still runs well.** Reuse geometries and materials so parts can be batched; the map view may be simpler than the single-model view.
+- **It still runs well.** Reuse geometries and materials so parts can be merged; keep the map version lighter than the viewer version.
 
 ## Before opening a pull request
 
 ```sh
-npm install
 npm test
 npm run studio -- check
 npm run build
 ```
 
-Include screenshots of the map view and the single-model view. For a change to an existing landmark, show the same camera before and after. Keep a pull request to one landmark or one topic.
+Attach `sheet.png`, a map screenshot and a viewer screenshot from `shots/<id>/`. For a change to an existing landmark, show the same view before and after. Add a paragraph about the place to [docs/landmark-notes.md](docs/landmark-notes.md), and keep a pull request to one landmark or one topic.
 
 Reviews are done by the maintainer in spare time and can take a while. Deployment to the public site is handled by the maintainer after merge.
 

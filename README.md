@@ -19,8 +19,13 @@ Hong Kong is large and this is a long project. If there is a building, estate, b
 The models are written by coding agents working from a shared playbook, so the usual way to contribute is to **bring your own agent and build whatever you like**: one building, a street, or a whole district.
 
 1. Choose a place. Anywhere in Hong Kong is fair game; the [ideas list](docs/WISHLIST.md) is there if you want a starting point. Nothing needs approval first. If you would like to avoid overlapping with someone else, post an optional "I'm building this" issue.
-2. Point your agent (Claude Code, Codex or similar) at this repository. It will read [AGENTS.md](AGENTS.md) and follow the [playbook](studio/PLAYBOOK.md).
-3. Open a pull request with screenshots. The quality bar is the [Bank of China Tower](studio/landmarks/boc.md).
+2. Point your agent (Claude Code, Codex or similar) at this repository. It will read [AGENTS.md](AGENTS.md) and follow the [playbook](studio/PLAYBOOK.md). One command gives it a starting model standing on the map, and another shows it what it has built from every side:
+
+   ```sh
+   npm run new -- blue-house 藍屋 "Blue House" 114.1741,22.2741
+   npm run inspect -- blue-house
+   ```
+3. Open a pull request with the screenshots. A careful draft is welcome; the [Bank of China Tower](studio/landmarks/boc.md) shows what a finished landmark looks like.
 
 Corrections from people who know a place are just as useful as new models: a wrong entrance, a missing footbridge, a roof garden on the wrong floor. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -32,11 +37,11 @@ cd build-hong-kong
 npm start        # serves src/ at http://127.0.0.1:8765
 ```
 
-There is no build step for development: `src/` is plain HTML, CSS and JavaScript and runs as it is. It needs WebGL, and a network connection for the base map tiles. `npm start` uses Python 3 to serve the files; any static server works.
+There is no build step for development: `src/` is plain HTML, CSS and JavaScript and runs as it is. It needs WebGL, and a network connection for the base map tiles. The tools need Node 22 or newer.
 
 ```sh
-npm install      # only needed for the commands below
-npm test         # unit tests for the studio tooling
+npm ci           # only needed for the commands below
+npm test         # checks the landmark register and the tooling
 npm run build    # minified bundle in site/, used for deployment
 ```
 
@@ -47,7 +52,7 @@ npm run build    # minified bundle in site/, used for deployment
 | [`src/`](src/) | The atlas. `landmarks.js` is the register (coordinates, heading, size, sources); each landmark has its own generator script returning a `THREE.Group`; `models.js` maps ids to generators; `app.js` places them on the map and runs the single-model viewer. |
 | [`studio/`](studio/) | How landmarks are made: the [playbook](studio/PLAYBOOK.md), the [lessons library](studio/EVOLUTION.md), per-landmark working notes, acceptance evidence, and Blender and test scripts. |
 | [`research/`](research/) | [Sources by landmark](research/SOURCES.md) and [measurement notes](research/MODEL-NOTES.md). Links only; no third-party drawings or photographs are stored here. |
-| [`tools/`](tools/) | Bundling, publishing and the `studio` command. |
+| [`tools/`](tools/) | `new`, `inspect` and `thumb` for working on a landmark, the `studio` lessons command, bundling and publishing. |
 | [`docs/`](docs/) | [Code structure](docs/architecture.md), [per-landmark notes](docs/landmark-notes.md), [wishlist](docs/WISHLIST.md), [publishing](docs/publishing.md). |
 
 Models are procedural: no imported meshes, textures drawn on canvas. The map is [MapLibre GL JS](https://maplibre.org/) with a [Three.js](https://threejs.org/) custom layer.

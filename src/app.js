@@ -107,6 +107,10 @@
   const smallScreen=()=>matchMedia("(max-width: 760px)").matches;
   const duration=ms=>reduceMotion?0:ms;
 
+  // Viewer buttons: the table above for the first landmarks, otherwise the landmark's own
+  // `views` in landmarks.js. Camera settings for each id come from the model's detailViews.
+  const viewsOf=place=>presetsByPlace[place.id]??place.views??[];
+
   function lighting(scene) {
     scene.add(new T.HemisphereLight(0xd8edff,0x717f86,2.45));
     const key=new T.DirectionalLight(0xffead0,2.3);
@@ -316,6 +320,8 @@
       "tsingma_landscape","tsingma_lighting","tsingma_scene_traffic","nan_lian_street_context","nan_lian_planting","nan_lian_night_lights","star_ferry_street_context","star_ferry_harbour_water","star_ferry_night_lighting",
       "hopewell_street_context","hopewell_night_lighting","hopewell_distant_skyline","hopewell_rotating_dining_room","hopewell_17f_lift_lobby"]);
     lighting(scene);
+    // A landmark can also list its own non-clickable groups as `scenery` in landmarks.js.
+    for(const place of landmarks) for(const name of place.scenery??[]) landscape.add(name);
     const isScenery=name=>landscape.has(name);
     const lods=[],cache=window.createExteriorCache(release);
     // Parts of the distant models that would cover well under a pixel are not drawn.
@@ -934,12 +940,12 @@
       }
       clearTimeout(clockTimer);
       model=models.get(spec.id);place=spec;
-      key.castShadow=renderer.shadowMap.enabled=["hkmoa","peninsula","victoria"].includes(spec.id)||spec.id==="coliseum"||spec.id==="cultural"||
+      key.castShadow=renderer.shadowMap.enabled=Boolean(spec.shadows)||["hkmoa","peninsula","victoria"].includes(spec.id)||spec.id==="coliseum"||spec.id==="cultural"||
         spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel"||spec.id==="wts"||spec.id==="mhh"||spec.id==="tian"||spec.id==="taio"||spec.id==="cm"||spec.id==="heritage"||spec.id==="lippo"||spec.id==="western"||spec.id==="choi"||spec.id==="tsingma"||spec.id==="nanlian"||spec.id==="ferry";
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
       scene.add(model);
-      const views=presetsByPlace[spec.id]??[];
+      const views=viewsOf(spec);
       setView(views.some(([id])=>id===requestedView)?requestedView:views[0]?.[0]??"orbit");
     }
 
@@ -1084,7 +1090,7 @@
       return a;
     }));
     document.getElementById("separation-control").hidden=current.id!=="boc";
-    const views=presetsByPlace[current.id]??[];
+    const views=viewsOf(current);
     viewStrip.scrollTop=0;
     viewStrip.replaceChildren(...views.map(([id,label])=>{
       const button=element("button",null,label);

@@ -1,0 +1,73 @@
+// {{name}} · {{english}}
+//
+// A starter, not a model: a plain block with windows, a parapet and a patch of paving, so
+// that the landmark appears on the map and in the viewer from the first minute. Replace
+// every dimension and shape with the real building. State where each number comes from.
+//
+// Conventions every generator follows:
+// - Units are metres. Before the heading in landmarks.js is applied, +X is east, +Y is up
+//   and +Z is south. The origin sits on the ground at the centre of the footprint.
+// - `detail` is "map" on the map, where the model is one of dozens on screen, and undefined
+//   in the single-model viewer. Keep the map version light: fewer segments, no interiors.
+// - Give every top-level group a name. `npm run inspect -- {{id}}` lists them, and any name
+//   listed under `scenery` in landmarks.js is drawn on the map but is not clickable.
+// - Reuse geometries and materials. On the map, meshes that share both are merged into one
+//   draw call; repeated parts belong in an InstancedMesh.
+// - Textures are painted in code on a canvas. Do not load image files.
+window.{{builder}}=detail=>{
+  const T=window.THREE,map=detail==="map",root=new T.Group();
+  const group=name=>{const part=new T.Group();part.name=name;root.add(part);return part;};
+  const body=group("{{id}}_body"),openings=group("{{id}}_openings"),roof=group("{{id}}_roof"),ground=group("{{id}}_ground");
+
+  // Placeholder dimensions. Measured, scaled from a drawing, or estimated from photographs?
+  const size={width:24,depth:14,storey:3.4,storeys:5,parapet:1.1,apron:5};
+  const height=size.storey*size.storeys;
+
+  const box=new T.BoxGeometry(1,1,1);
+  const wall=new T.MeshStandardMaterial({color:"#c2c8c6",roughness:.86});
+  const glass=new T.MeshStandardMaterial({color:"#27404f",roughness:.22,metalness:.15});
+  const paving=new T.MeshStandardMaterial({color:"#8f9697",roughness:.95});
+  // x and z are the centre of the block, y is its underside.
+  function block(parent,material,width,tall,depth,x,y,z){
+    const mesh=new T.Mesh(box,material);
+    mesh.scale.set(width,tall,depth);
+    mesh.position.set(x,y+tall/2,z);
+    mesh.castShadow=mesh.receiveShadow=true;
+    parent.add(mesh);
+    return mesh;
+  }
+
+  block(ground,paving,size.width+2*size.apron,.2,size.depth+2*size.apron,0,-.2,0);
+  block(body,wall,size.width,height,size.depth,0,0,0);
+  for(const side of [-1,1]){
+    block(roof,wall,size.width,size.parapet,.3,0,height,side*(size.depth/2-.15));
+    block(roof,wall,.3,size.parapet,size.depth,side*(size.width/2-.15),height,0);
+  }
+
+  // One InstancedMesh for every window on the two long sides.
+  const bays=8,pane={width:1.7,tall:1.9,sill:1.0};
+  const windows=new T.InstancedMesh(box,glass,bays*size.storeys*2);
+  windows.name="{{id}}_windows";
+  const place=new T.Object3D();
+  let index=0;
+  for(const side of [-1,1]) for(let storey=0;storey<size.storeys;storey++) for(let bay=0;bay<bays;bay++){
+    place.position.set((bay+.5)*size.width/bays-size.width/2,storey*size.storey+pane.sill+pane.tall/2,side*(size.depth/2+.02));
+    place.scale.set(pane.width,pane.tall,.08);
+    place.updateMatrix();
+    windows.setMatrixAt(index++,place.matrix);
+  }
+  openings.add(windows);
+
+  // The viewer does not need this on the map, and the map does not need the door.
+  if(!map) block(openings,glass,2.4,2.6,.1,0,0,size.depth/2+.03).name="{{id}}_entrance";
+
+  // Cameras for the viewer buttons listed under `views` in landmarks.js. A view with
+  // `distance` is a perspective shot from that many metres; one with `span` and
+  // `frameWidth` is an orthographic framing. theta turns around the target, phi tilts
+  // (0 looks straight down, 1.57 is level). "orbit" needs no entry: it frames the whole model.
+  root.userData.detailViews={
+    street:{target:[0,height*.42,size.depth/2],theta:.38,phi:1.5,distance:40,fieldOfView:52},
+    roof:{target:[0,height,0],theta:.7,phi:.6,span:height*2.4,frameWidth:size.width*1.7}
+  };
+  return root;
+};

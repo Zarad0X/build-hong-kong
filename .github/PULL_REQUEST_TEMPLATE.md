@@ -2,20 +2,17 @@
 
 <!-- Landmark id and name, or the bug / behaviour being changed. Link the related issue if there is one. -->
 
-## Stage
+## How far it got
 
-<!-- For a landmark: Draft 初稿, Recognisable 可辨認, or a step towards Finished 定稿. See CONTRIBUTING.md. -->
+<!-- For a landmark: which sides and parts were checked against real material, what is still different or unverified, and why. -->
 
 ## Evidence
 
-<!-- From shots/<id>/ after `npm run inspect -- <id>`: sheet.png, map.png and viewer.png. For a change to an existing landmark, the same view before and after. Paste the tool's printed summary if it has warnings, and say why each is acceptable. -->
+<!-- From shots/<id>/ after `npm run inspect -- <id>`: sheet.png, map-top.png, map.png and viewer.png. For a change to an existing landmark, the same view before and after. Link the reference material rather than uploading it. -->
 
 ## Checklist
 
-- [ ] `npm run inspect -- <id>` reports no failures
-- [ ] `npm run compare` against real photographs from ___ directions; the notes list each photograph's link, the command and the differences found
-- [ ] Every tree, lamp, sign and piece of street furniture in the model is really there, with its evidence in the notes
-- [ ] `npm test`, `npm run studio -- check` and `npm run build` pass
-- [ ] Clicked the landmark on the map, tried each view, and looked at it at phone width
-- [ ] Sources are links in `src/landmarks.js`; no third-party drawings, photographs or meshes are committed
-- [ ] `studio/landmarks/<id>.md` says what was measured, what was estimated and what was not tested
+- [ ] Everything in the model traces to evidence listed in `studio/landmarks/<id>.md`; nothing was invented to fill a gap
+- [ ] The model was compared with real material from the same viewpoints, and the differences found are listed in the notes
+- [ ] `npm run inspect -- <id>` reports no failures; `npm test`, `npm run studio -- check` and `npm run build` pass
+- [ ] No third-party photographs, drawings or meshes are committed or uploaded

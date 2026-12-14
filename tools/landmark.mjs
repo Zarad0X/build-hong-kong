@@ -4,6 +4,7 @@
 //   npm run inspect -- <id>        checks, measurements and screenshots in shots/<id>/
 //   npm run inspect -- --all       measurements and warnings for every landmark, no pictures
 //   npm run compare -- <id> <photo> --bearing <deg> --distance <m>   photograph beside the model from the same spot
+//   npm run references -- <id>     photographs, facts and articles about the real place, saved under shots/<id>/refs/
 //   npm run context -- <id>        what OpenStreetMap maps around it, in the landmark's metres
 //   npm run thumb -- <id>          writes src/thumbs/<id>.png
 //   npm run outline -- <OSM way>   centre, heading and footprint in metres from OpenStreetMap
@@ -549,6 +550,166 @@ Write what you found in studio/landmarks/${id}.md with the photograph's link and
 The image contains someone else's photograph: keep it out of commits and pull requests unless it is yours.`);
 }
 
+// Gathers what can be looked up about the real place before any modelling: geotagged and
+// named photographs from Wikimedia Commons, and facts and text from Wikidata and Wikipedia.
+// Everything is saved under shots/<id>/refs/, which is not committed.
+async function references(args){
+  const opts=options(args),[id]=opts._;
+  assert(id,"Usage: npm run references -- <id> [--radius <metres, default 300>] [--limit <photographs, default 42>]");
+  const place=await placeFor(id),radius=Math.min(1500,Number(opts.radius)||300),limit=Math.min(80,Number(opts.limit)||42);
+  const [lng,lat]=place.coordinates,east=111320*Math.cos(lat*Math.PI/180);
+  const api=async(host,query)=>{
+    const reply=await fetch(`https://${host}/w/api.php?format=json&${new URLSearchParams(query)}`,osm);
+    assert(reply.ok,`${host} replied ${reply.status}`);
+    return reply.json();
+  };
+  const plain=html=>String(html??"").replace(/<[^>]+>/g," ").replace(/&[a-z]+;/g," ").replace(/\s+/g," ").trim();
+  const words=[place.name,place.short,...place.english.split(/[·,()]/)].map(word=>word?.trim()).filter(word=>word&&word.length>2);
+  const named=text=>words.some(word=>text.toLowerCase().includes(word.toLowerCase()));
+  const info={prop:"coordinates|imageinfo",colimit:"max",coprop:"type|name",coprimary:"all",iiprop:"url|extmetadata|size|mime",iiurlwidth:"1280",
+    iiextmetadatafilter:"LicenseShortName|Artist|DateTimeOriginal|ImageDescription"};
+  const photos=new Map();
+  const take=(pages,found)=>{
+    for(const page of Object.values(pages??{})){
+      const image=page.imageinfo?.[0];
+      if(!image?.thumburl||!/^image\/(jpeg|png|webp)$/.test(image.mime)||photos.has(page.title)) continue;
+      const meta=image.extmetadata??{},camera=(page.coordinates??[]).find(point=>point.type==="camera")??(page.coordinates??[])[0];
+      const about=`${page.title} ${plain(meta.ImageDescription?.value)}`;
+      const photo={title:page.title.replace(/^File:/,""),page:image.descriptionurl,image:image.thumburl,licence:plain(meta.LicenseShortName?.value)||"see page",
+        author:plain(meta.Artist?.value).slice(0,80)||"see page",taken:plain(meta.DateTimeOriginal?.value).slice(0,10),named:named(about),found};
+      if(camera){
+        const de=(camera.lon-lng)*east,ds=-(camera.lat-lat)*110574;
+        photo.camera=[Number(camera.lon.toFixed(6)),Number(camera.lat.toFixed(6))];
+        photo.distance=Math.round(Math.hypot(de,ds));
+        photo.bearing=Math.round((Math.atan2(de,-ds)*180/Math.PI+360)%360);
+      }
+      photos.set(page.title,photo);
+    }
+  };
+  let facts=null,articles=[];
+  try{
+    take((await api("commons.wikimedia.org",{action:"query",generator:"geosearch",ggscoord:`${lat}|${lng}`,ggsradius:String(radius),ggsnamespace:"6",ggslimit:"300",...info})).query?.pages,"near");
+    for(const phrase of new Set([place.english.split(/[·,(]/)[0].trim(),place.name]))
+      take((await api("commons.wikimedia.org",{action:"query",generator:"search",gsrsearch:`"${phrase}" Hong Kong`,gsrnamespace:"6",gsrlimit:"40",...info})).query?.pages,"name");
+    // The Wikidata item is the nearest one whose label matches the landmark's name.
+    const nearby=(await api("www.wikidata.org",{action:"query",list:"geosearch",gscoord:`${lat}|${lng}`,gsradius:"400",gslimit:"50"})).query?.geosearch??[];
+    if(nearby.length){
+      const entities=(await api("www.wikidata.org",{action:"wbgetentities",ids:nearby.map(item=>item.title).slice(0,50).join("|"),props:"labels|claims|sitelinks",languages:"en|zh|zh-hant|zh-hk"})).entities??{};
+      const match=nearby.map(item=>entities[item.title]).find(entity=>entity&&Object.values(entity.labels??{}).some(label=>named(label.value)));
+      if(match){
+        const claim=key=>match.claims?.[key]?.[0]?.mainsnak?.datavalue?.value;
+        const amount=key=>claim(key)?.amount?Number(claim(key).amount):undefined;
+        const item=async key=>{
+          const target=claim(key)?.id;
+          if(!target) return undefined;
+          const labels=(await api("www.wikidata.org",{action:"wbgetentities",ids:target,props:"labels",languages:"en|zh"})).entities?.[target]?.labels;
+          return labels?.en?.value??labels?.zh?.value;
+        };
+        facts={wikidata:`https://www.wikidata.org/wiki/${match.id}`,height:amount("P2048"),floorsAboveGround:amount("P1101"),floorsBelowGround:amount("P1139"),
+          opened:claim("P1619")?.time?.slice(1,11)??claim("P571")?.time?.slice(1,11),architect:await item("P84"),style:await item("P149"),heritage:await item("P1435"),
+          commonsCategory:claim("P373"),website:claim("P856")};
+        for(const [site,host] of [["zhwiki","zh.wikipedia.org"],["enwiki","en.wikipedia.org"]]){
+          const title=match.sitelinks?.[site]?.title;
+          if(!title) continue;
+          const text=(await api(host,{action:"query",prop:"extracts",explaintext:"1",exlimit:"1",titles:title,redirects:"1"})).query?.pages;
+          const extract=Object.values(text??{})[0]?.extract;
+          if(extract) articles.push({url:`https://${host}/wiki/${encodeURIComponent(title.replaceAll(" ","_"))}`,title,text:extract});
+        }
+        if(facts.commonsCategory)
+          take((await api("commons.wikimedia.org",{action:"query",generator:"categorymembers",gcmtitle:`Category:${facts.commonsCategory}`,gcmtype:"file",gcmlimit:"80",...info})).query?.pages,"category");
+      }
+    }
+  }catch(error){throw new Error(`Could not reach Wikimedia: ${error.message}. This command needs the network.`);}
+
+  // Prefer photographs that are about this place, then spread them around the compass.
+  // Titles on Commons are descriptive. Favour views of the building; push down what happens inside it.
+  const outside=/exterior|facade|façade|elevation|building|view|street|roof|entrance|corner|tower|aerial|skyline|外觀|外貌|立面|全景|正門|入口|大樓|建築/i;
+  const inside=/interior|inside|shop|store|restaurant|dining|food|menu|dish|meal|bus\b|tram|citybus|\b(CTB|KMB|NWFB|LWB|MTR)\b|ATENU|\bto\b|taxi|minibus|toilet|exhibit|display|poster|banner|sign\b|board\b|plaque|capsule|floor tile|lift|escalator|chandelier|new year|christmas|室內|內景|店|餐|菜|食|巴士|電車|的士|展|海報|牌匾/i;
+  const worth=photo=>(photo.found==="category"?3:0)+(photo.named?3:0)+(photo.distance>=12&&photo.distance<=400?1:0)+(outside.test(photo.title)?3:0)-(inside.test(photo.title)?4:0);
+  // Keep what was taken here and is about the place, best first, without letting one
+  // direction crowd out the others.
+  const far=Math.max(radius,450);
+  const ranked=[...photos.values()]
+    .filter(photo=>(photo.distance===undefined||photo.distance<=far)&&(photo.named||photo.found==="category"||photo.distance!==undefined)&&worth(photo)>=1)
+    .sort((a,b)=>worth(b)-worth(a));
+  const chosen=[],perSector=new Map(),cap=Math.ceil(limit/3);
+  for(const photo of ranked){
+    const sector=photo.distance>=12?Math.round(photo.bearing/45)%8:"unplaced";
+    if((perSector.get(sector)??0)>=(sector==="unplaced"?Math.ceil(limit/5):cap)) continue;
+    perSector.set(sector,(perSector.get(sector)??0)+1);
+    chosen.push(photo);
+    if(chosen.length>=limit) break;
+  }
+
+  const folder=path.join("shots",id,"refs");
+  await mkdir(path.join(root,folder),{recursive:true});
+  let saved=0;
+  for(const [index,photo] of chosen.entries()){
+    photo.file=`${String(index+1).padStart(2,"0")}.jpg`;
+    try{
+      const reply=await fetch(photo.image,osm);
+      assert(reply.ok);
+      await writeFile(path.join(root,folder,photo.file),Buffer.from(await reply.arrayBuffer()));
+      saved++;
+    }catch{photo.file=null;}
+    await new Promise(done=>setTimeout(done,120));
+  }
+  const kept=chosen.filter(photo=>photo.file);
+  for(const photo of kept){
+    // A camera recorded on top of the building is the uploader's shorthand, not where they stood.
+    photo.placed=photo.distance>=12;
+    photo.compare=`npm run compare -- ${id} ${folder}/${photo.file} ${photo.placed?`--from ${photo.camera.join(",")}`:"--bearing <deg> --distance <m>"} --name ${photo.file.slice(0,2)}`;
+  }
+  await writeFile(path.join(root,folder,"index.json"),JSON.stringify({id,facts,articles:articles.map(({url,title})=>({url,title})),photographs:kept},null,2)+"\n");
+  for(const article of articles) await writeFile(path.join(root,folder,`${new URL(article.url).host.split(".")[0]}-wikipedia.txt`),`${article.title}\n${article.url}\nText: CC BY-SA, Wikipedia contributors.\n\n${article.text}\n`);
+
+  // One sheet of every photograph, so they can be surveyed in a single look.
+  if(kept.length){
+    const server=await serve(path.join(root,folder)),page=await openPage();
+    try{
+      await page.goto(server.url+"index.json");
+      const sheetData=await page.evaluate(`(async()=>{
+        const items=${JSON.stringify(kept.map(photo=>({file:photo.file,label:`${photo.file.slice(0,2)}  ${photo.placed?`from ${photo.bearing}° · ${photo.distance} m`:"position unknown"}${photo.taken?`  ${photo.taken.slice(0,4)}`:""}`})))};
+        const columns=6,cell=320,rows=Math.ceil(items.length/columns);
+        const canvas=document.createElement("canvas");canvas.width=columns*cell;canvas.height=rows*cell;
+        const pen=canvas.getContext("2d");pen.fillStyle="#16242c";pen.fillRect(0,0,canvas.width,canvas.height);
+        pen.font="600 17px system-ui, sans-serif";pen.textBaseline="top";
+        for(const [index,item] of items.entries()){
+          const picture=new Image();picture.src=item.file;
+          try{await picture.decode();}catch{continue;}
+          const x=index%columns*cell,y=Math.floor(index/columns)*cell;
+          const scale=Math.min((cell-8)/picture.naturalWidth,(cell-34)/picture.naturalHeight);
+          const w=picture.naturalWidth*scale,h=picture.naturalHeight*scale;
+          pen.drawImage(picture,x+(cell-w)/2,y+30+(cell-34-h)/2,w,h);
+          pen.fillStyle="#f4f3eb";pen.fillText(item.label,x+8,y+7);
+        }
+        return canvas.toDataURL("image/jpeg",.86);
+      })()`);
+      await writeFile(path.join(root,folder,"sheet.jpg"),png(sheetData));
+    }finally{await page.close();await server.close();}
+  }
+
+  const placed=kept.filter(photo=>photo.placed);
+  const covered=new Set(placed.map(photo=>Math.round(photo.bearing/45)%8));
+  const names=["N","NE","E","SE","S","SW","W","NW"];
+  console.log(`${place.name} · ${place.english}\n`);
+  if(facts){
+    const shown=Object.entries(facts).filter(([,value])=>value!==undefined).map(([key,value])=>`  ${key.padEnd(18)} ${value}`).join("\n");
+    console.log(`Recorded facts (Wikidata; check each against a primary source before relying on it)\n${shown}\n`);
+  }else console.log("No Wikidata item near this point matches the landmark's name.\n");
+  for(const article of articles) console.log(`Article  ${article.url}  (${article.text.length} characters, saved as text)`);
+  console.log(`\nPhotographs  ${saved} saved to ${folder}/ from ${photos.size} found on Wikimedia Commons
+  with a usable camera position: ${placed.length}, seen from ${names.filter((_,index)=>covered.has(index)).join(" ")||"nowhere"}
+  no photograph yet from: ${names.filter((_,index)=>!covered.has(index)).join(" ")||"none, every side is covered"}
+  ${folder}/sheet.jpg shows them all; ${folder}/index.json has each one's page, author, licence and a ready compare command.
+
+Read the articles and look at every photograph before modelling. Write down what they establish
+(storeys, bays, materials, roof form, entrances, signs, what stands beside it) as a list of facts
+with the photograph or link that shows each one. That list is what the model is checked against.
+Sides with no photograph need another source: search for more, or say plainly that the side is unverified.
+The photographs belong to their authors. They are for looking at; shots/ is not committed.`);
+}
+
 // What OpenStreetMap records around a landmark, in the landmark's own metres.
 async function context(args){
   const opts=options(args),[id]=opts._;
@@ -722,10 +883,11 @@ try{
   else if(command==="outline") await outline(args);
   else if(command==="compare") await compare(args);
   else if(command==="context") await context(args);
+  else if(command==="references") await references(args);
   else if(command==="serve"){
     const server=await serve(source,Number(process.env.PORT)||8765);
     console.log(`Serving src/ at ${server.url}  (Ctrl+C to stop)`);
-  }else throw new Error("Use: new, inspect, compare, context, thumb, outline or serve. See the top of tools/landmark.mjs.");
+  }else throw new Error("Use: new, references, context, inspect, compare, thumb, outline or serve. See the top of tools/landmark.mjs.");
 }catch(error){
   console.error(error.message);
   process.exitCode=1;

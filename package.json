@@ -16,6 +16,7 @@
   "scripts": {
     "start": "node tools/landmark.mjs serve",
     "new": "node tools/landmark.mjs new",
+    "references": "node tools/landmark.mjs references",
     "inspect": "node tools/landmark.mjs inspect",
     "compare": "node tools/landmark.mjs compare",
     "context": "node tools/landmark.mjs context",

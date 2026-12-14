@@ -2,7 +2,7 @@
 
 各地標的範圍、採用的尺寸和近似處，寫給想知道「這個模型有多準」的讀者。量測細節寫進 [studio/landmarks/](../studio/landmarks/)。
 
-新增地標時在檔案末尾加一節：用 `## 名稱` 作標題，寫明完成度、重現的年代和範圍、尺寸來自哪裡、哪些是估計。連結用正式網址，例如 `https://zarad0x.github.io/build-hong-kong/#<id>` 或 `?building=<id>&view=<視角>`。
+新增地標時在檔案末尾加一節：用 `## 名稱` 作標題，寫明重現的年代和範圍、依據甚麼資料、哪些已核對、哪些仍是估計。連結用正式網址，例如 `https://zarad0x.github.io/build-hong-kong/#<id>` 或 `?building=<id>&view=<視角>`。
 
 ## 中銀大廈
 

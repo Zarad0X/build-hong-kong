@@ -360,12 +360,156 @@
       for(const mesh of meshes) bounds.expandByObject(mesh);
       const target={place,meshes,bounds,center:bounds.getCenter(vector())};
       candidates.push(target);
+      cover(model,meshes);
       const whole=new T.Box3().setFromObject(model).getBoundingSphere(new T.Sphere());
       details.push({parts:model.userData.sizedParts,centre:whole.center,radius:whole.radius,hidden:0});
       // Close exteriors are built once the view settles, so a zoom or flight is not interrupted.
       const options={scene,base:model,target,isScenery,repaint:()=>map.triggerRepaint(),cache,busy:()=>map.isMoving()&&!touring};
       if(place.id==="boc")lods.push(window.createBocMapLod(options));
       else if(levels[place.id])lods.push(window.createLandmarkLod(options,levels[place.id]));
+    }
+    // The surrounding city is extruded here from the map's own building outlines, one
+    // outline at a time, so that any outline standing where a model stands can be left out.
+    // The tiles merge unrelated buildings into one feature, which rules out a style layer.
+    const zones=[],zoneBox=new T.Box3();
+    function cover(model,meshes){
+      // Measured with the heading taken off, so the box stays tight to the building.
+      const turn=model.rotation.y;
+      model.rotation.y=0;model.updateMatrixWorld(true);
+      zoneBox.makeEmpty();
+      for(const mesh of meshes) zoneBox.expandByObject(mesh);
+      model.rotation.y=turn;model.updateMatrixWorld(true);
+      if(zoneBox.isEmpty()) return;
+      const margin=6,x=model.position.x,z=model.position.z;
+      zones.push({x,z,cos:Math.cos(turn),sin:Math.sin(turn),
+        minX:zoneBox.min.x-x-margin,maxX:zoneBox.max.x-x+margin,minZ:zoneBox.min.z-z-margin,maxZ:zoneBox.max.z-z+margin});
+    }
+    function covered(x,z){
+      for(const zone of zones){
+        const dx=x-zone.x,dz=z-zone.z;
+        const lx=dx*zone.cos-dz*zone.sin,lz=dx*zone.sin+dz*zone.cos;
+        if(lx>=zone.minX&&lx<=zone.maxX&&lz>=zone.minZ&&lz<=zone.maxZ) return true;
+      }
+      return false;
+    }
+    const city=new T.Group();
+    city.visible=false;
+    scene.add(city);
+    // Unlit and outside tone mapping: the massing keeps the map's own muted palette.
+    const cityMaterial=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,toneMapped:false});
+    const cityLow=new T.Color("#2b3f4a"),cityHigh=new T.Color("#435c6e"),cityTint=new T.Color();
+    const cityKeys=new Set(),cityQueue=[],cityChunks=[];
+    const cityBudget=2200000;
+    let cityOn=false,cityStale=true,cityFrame=0,cityTimer=0,cityTriangles=0,batch=null;
+    function extrude(polygon,height,base,key){
+      const rings=[];
+      for(const ring of polygon){
+        const points=[];
+        for(let i=0;i<ring.length-1;i++){
+          const mx=(180+ring[i][0])/360;
+          const my=(180-180/Math.PI*Math.log(Math.tan(Math.PI/4+ring[i][1]*Math.PI/360)))/360;
+          points.push(new T.Vector2((mx-origin.x)/metre,(my-origin.y)/metre));
+        }
+        if(points.length>=3) rings.push(points);
+        else if(!rings.length) return;
+      }
+      const outer=rings[0];
+      let inside=0,minX=Infinity,maxX=-Infinity,minZ=Infinity,maxZ=-Infinity;
+      for(const point of outer){
+        if(covered(point.x,point.y)) inside++;
+        minX=Math.min(minX,point.x);maxX=Math.max(maxX,point.x);minZ=Math.min(minZ,point.y);maxZ=Math.max(maxZ,point.y);
+      }
+      if(inside*2>=outer.length||covered((minX+maxX)/2,(minZ+maxZ)/2)) return;
+      batch||={positions:[],colours:[],indices:[],keys:[]};
+      const {positions,colours,indices}=batch;
+      batch.keys.push(key);
+      cityTint.copy(cityLow).lerp(cityHigh,Math.min(1,height/260));
+      const push=(x,y,z,shade)=>{positions.push(x,y,z);colours.push(cityTint.r*shade,cityTint.g*shade,cityTint.b*shade);};
+      for(const points of rings){
+        let area=0;
+        for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length];area+=a.x*b.y-b.x*a.y;}
+        const sign=area<0?-1:1;
+        for(let i=0;i<points.length;i++){
+          const a=points[i],b=points[(i+1)%points.length];
+          const dx=b.x-a.x,dz=b.y-a.y,length=Math.hypot(dx,dz)||1;
+          // Walls facing the north-west read lighter, as if lit from over the harbour.
+          const shade=.86+.2*((dz*sign/length)*-.55+(-dx*sign/length)*-.83);
+          const first=positions.length/3;
+          push(a.x,base,a.y,shade*.74);push(b.x,base,b.y,shade*.74);push(b.x,height,b.y,shade);push(a.x,height,a.y,shade);
+          indices.push(first,first+1,first+2,first,first+2,first+3);
+        }
+      }
+      const roof=positions.length/3;
+      for(const points of rings) for(const point of points) push(point.x,height,point.y,1.2);
+      for(const face of T.ShapeUtils.triangulateShape(outer,rings.slice(1))) indices.push(roof+face[0],roof+face[1],roof+face[2]);
+    }
+    function finishBatch(){
+      if(!batch?.indices.length){batch=null;return;}
+      const geometry=new T.BufferGeometry();
+      geometry.setAttribute("position",new T.Float32BufferAttribute(batch.positions,3));
+      geometry.setAttribute("color",new T.Float32BufferAttribute(batch.colours,3));
+      geometry.setIndex(new T.Uint32BufferAttribute(batch.indices,1));
+      geometry.computeBoundingSphere();
+      const mesh=new T.Mesh(geometry,cityMaterial);
+      city.add(mesh);
+      const triangles=batch.indices.length/3;
+      cityChunks.push({mesh,keys:batch.keys,triangles,centre:geometry.boundingSphere.center});
+      cityTriangles+=triangles;
+      batch=null;
+      // Far districts are let go once the total grows; they are rebuilt when revisited.
+      const here=maplibregl.MercatorCoordinate.fromLngLat(map.getCenter(),0);
+      const cx=(here.x-origin.x)/metre,cz=(here.y-origin.y)/metre;
+      while(cityTriangles>cityBudget&&cityChunks.length>1){
+        let farthest=0,reach=-1;
+        cityChunks.forEach((chunk,index)=>{
+          const distance=(chunk.centre.x-cx)**2+(chunk.centre.z-cz)**2;
+          if(distance>reach){reach=distance;farthest=index;}
+        });
+        const [gone]=cityChunks.splice(farthest,1);
+        city.remove(gone.mesh);gone.mesh.geometry.dispose();
+        for(const key of gone.keys) cityKeys.delete(key);
+        cityTriangles-=gone.triangles;
+        cityStale=true;
+      }
+      map.triggerRepaint();
+    }
+    function cityStep(){
+      cityFrame=0;
+      const started=performance.now();
+      while(cityQueue.length&&performance.now()-started<5){
+        extrude(...cityQueue.pop());
+        if(batch&&batch.positions.length>150000) finishBatch();
+      }
+      if(cityQueue.length) cityFrame=requestAnimationFrame(cityStep);
+      else finishBatch();
+    }
+    function scanCity(){
+      if(!cityOn||!cityStale||!is3D||map.getZoom()<14) return;
+      cityStale=false;
+      for(const feature of map.querySourceFeatures("openmaptiles",{sourceLayer:"building"})){
+        const {render_height:height,render_min_height:base=0,hide_3d:outline}=feature.properties;
+        if(!(height>0)||outline) continue;
+        const polygons=feature.geometry.type==="Polygon"?[feature.geometry.coordinates]:feature.geometry.coordinates;
+        for(const polygon of polygons){
+          const ring=polygon[0];
+          const key=`${ring[0][0]},${ring[0][1]},${ring.length},${height}`;
+          if(cityKeys.has(key)) continue;
+          cityKeys.add(key);
+          cityQueue.push([polygon,height,Math.min(base,height),key]);
+        }
+      }
+      if(cityQueue.length&&!cityFrame) cityFrame=requestAnimationFrame(cityStep);
+    }
+    function startCity(){
+      cityOn=true;
+      map.on("sourcedata",event=>{
+        if(event.sourceId!=="openmaptiles"||!event.tile) return;
+        cityStale=true;
+        clearTimeout(cityTimer);
+        cityTimer=setTimeout(scanCity,140);
+      });
+      map.on("moveend",scanCity);
+      scanCity();
     }
     // Build nearest landmarks first and yield between them so the map stays responsive.
     function buildAll(done){
@@ -397,6 +541,8 @@
     const sitePoint=vector((anchor.x-origin.x)/metre,.7,(anchor.y-origin.y)/metre);
     const siteBounds=new T.Box3(sitePoint.clone().add(vector(-246,-4,-268)),sitePoint.clone().add(vector(679,282,111)));
     const siteFrustum=new T.Frustum(),siteEye=new T.Vector4();
+    // The waterfront street model has its own paving and minor buildings.
+    zones.push({x:sitePoint.x,z:sitePoint.z,cos:1,sin:0,minX:-246,maxX:679,minZ:-268,maxZ:111});
     let ground,pending,retire,needed=false;
     function syncGround(){
       needed=is3D&&map.getZoom()>=(ground?.visible?14.48:14.67)&&siteFrustum.setFromProjectionMatrix(camera.projectionMatrix).intersectsBox(siteBounds);
@@ -477,6 +623,10 @@
           ground.userData.streetEye.copy(ground.userData.facade.view.eye);
         }
         const width=map.getCanvas().clientWidth;
+        // The city rises as the view comes close enough for the tiles to carry heights.
+        const rise=is3D?T.MathUtils.smoothstep(map.getZoom(),14,14.6):0;
+        city.visible=rise>0;
+        city.scale.y=Math.max(rise,.001);
         cullDetail(camera.projectionMatrix,width);
         // Three Central towers can be in view at once. Rank first to avoid
         // loading and evicting the same hidden mid-distance glazing in a loop.
@@ -490,9 +640,9 @@
         renderer.resetState();
         renderer.render(scene,camera);
       },
-      onRemove(){clearTimeout(pending);clearTimeout(retire);if(ground)release(ground);clearTimeout(minuteTimer);for(const lod of lods)lod.stop();cache.clear();renderer?.dispose();}
+      onRemove(){clearTimeout(cityTimer);cancelAnimationFrame(cityFrame);clearTimeout(pending);clearTimeout(retire);if(ground)release(ground);clearTimeout(minuteTimer);for(const lod of lods)lod.stop();cache.clear();renderer?.dispose();}
     };
-    return {layer,pick,buildAll};
+    return {layer,pick,buildAll,startCity};
   }
 
   function addMapSelection(pick){
@@ -621,12 +771,12 @@
     map.on("load",()=>{
       clearTimeout(loadTimer);
       addRegionLabels();
-      let buildAll;
+      let buildAll,startCity;
       try {
         const landmarkModels=landmarkLayer();
         map.addLayer(landmarkModels.layer);
         addMapSelection(landmarkModels.pick);
-        buildAll=landmarkModels.buildAll;
+        ({buildAll,startCity}=landmarkModels);
       } catch {
         mapMessage.textContent="地圖已載入。請從地標目錄開啟單體模型。";
         return;
@@ -668,6 +818,8 @@
       else{opening=true;map.jumpTo(openingView());}
       buildAll(()=>{
         document.getElementById("map").dataset.ready="true";
+        // Every model now knows the ground it covers, so the city can be raised around them.
+        startCity();
         if(opening) startTour();
       });
     });

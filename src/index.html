@@ -5,13 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111c23">
   <meta name="description" content="從維港地圖探索香港地標的可旋轉 3D 模型。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Build Hong Kong · 香港地標 3D 地圖">
+  <meta property="og:description" content="一座一座建出來的香港。可旋轉的 3D 地標地圖，歡迎帶上你的 agent 一起建。">
+  <meta property="og:url" content="https://zarad0x.github.io/build-hong-kong/">
+  <meta property="og:image" content="https://zarad0x.github.io/build-hong-kong/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Build Hong Kong · 香港地標 3D 地圖</title>
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
   <link rel="icon" type="image/png" href="icon.png">
   <script defer src="vendor/maplibre-gl.js"></script>
   <script defer src="vendor/three.min.js"></script>
   <script defer src="landmarks.js?v=45"></script>
+  <script defer src="wishlist.js"></script>
   <script defer src="map-style.js"></script>
   <script defer src="architectural-finishes.js?v=2"></script>
   <script defer src="boc-materials.js"></script>
@@ -99,7 +108,7 @@
   <script defer src="rosewood.js"></script>
   <script defer src="tsim-sha-tsui.js?v=2"></script>
   <script defer src="models.js?v=41"></script>
-  <script defer src="app.js?v=48"></script>
+  <script defer src="app.js?v=49"></script>
 </head>
 <body>
 <div class="layout">
@@ -116,6 +125,15 @@
       <span id="landmark-count"></span>
     </div>
     <div class="places" id="places"></div>
+    <section id="wanted-section" class="wanted-section" hidden>
+      <div class="catalog-header">
+        <h2>待建</h2>
+        <span id="wanted-count"></span>
+      </div>
+      <p class="wanted-note">這些地方還沒有人建。選一個，帶上你的 agent 來認領。</p>
+      <div class="wanted" id="wanted"></div>
+      <a class="join" href="https://github.com/Zarad0X/build-hong-kong/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">參與建造 <span aria-hidden="true">↗</span></a>
+    </section>
     <p class="caption">依公開圖紙與照片建模，細部為近似。</p>
   </aside>
   <main class="atlas" aria-label="香港三維地圖">
@@ -131,6 +149,7 @@
         <button type="button" class="utility rotate-map" data-bearing-step="30" aria-label="向左旋轉地圖 30 度" title="向左旋轉（30°）"><span aria-hidden="true">↶</span></button>
         <button type="button" class="utility rotate-map" data-bearing-step="-30" aria-label="向右旋轉地圖 30 度" title="向右旋轉（30°）"><span aria-hidden="true">↷</span></button>
       </div>
+      <button type="button" id="share" class="utility" aria-label="複製目前視角的連結">分享</button>
       <button type="button" id="overview" class="utility" aria-label="回到維港全覽">全覽</button>
       <button type="button" id="mode" class="utility" aria-pressed="true" aria-label="切換 2D 或 3D 地圖">3D</button>
     </div>
@@ -145,6 +164,7 @@
       </div>
       <div class="detail-actions">
         <button type="button" id="inspect" class="inspect">查看單體</button>
+        <a id="claim" class="inspect" target="_blank" rel="noopener" hidden>認領 ↗</a>
         <button type="button" id="close-detail" class="small-close" aria-label="關閉建築詳情">×</button>
       </div>
     </section>
@@ -157,6 +177,7 @@
         <p class="model-brow">單體模型</p>
         <h2 id="model-name"></h2>
         <p id="model-credit"></p>
+        <p id="model-builder"></p>
       </div>
       <button type="button" id="close-model" class="small-close" aria-label="關閉單體模型">×</button>
     </header>

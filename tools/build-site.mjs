@@ -50,5 +50,6 @@ await Promise.all([
   cp(path.join(source,"vendor"),path.join(output,"vendor"),{recursive:true}),
   cp(path.join(source,"thumbs"),path.join(output,"thumbs"),{recursive:true}),
   cp(path.join(source,"icon.png"),path.join(output,"icon.png")),
+  cp(path.join(source,"og.jpg"),path.join(output,"og.jpg")),
 ]);
 console.log(`${scripts.length} scripts -> ${bundleName} (${(bundle.length/1024).toFixed(0)} KB) in ${path.relative(process.cwd(),output)||"."}`);

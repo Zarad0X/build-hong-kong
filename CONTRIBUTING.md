@@ -27,7 +27,7 @@ Working by hand is equally fine. The steps and the bar are the same.
 
 Everything lives in `src/`, which is plain JavaScript loaded by `src/index.html` with no build step.
 
-1. **Register it** in `src/landmarks.js`: id, names, district, year, WGS84 coordinates (longitude first), heading, height, breadth, a one-line description, credit, and source links.
+1. **Register it** in `src/landmarks.js`: id, names, district, year, WGS84 coordinates (longitude first), heading, height, breadth, a one-line description, credit, and source links. Add `builtBy:"your name"` so the model viewer credits you, and remove the place from `src/wishlist.js` if it was listed there.
 2. **Write the generator** in `src/<name>.js`. It defines one global function that returns a `THREE.Group` in metres, with +X east, +Y up and +Z south before the heading is applied. It receives `"map"` when building for the map layer and nothing for the single-model viewer, so the map version can be lighter. Give groups meaningful names.
 3. **Wire it up**: add the function to `src/models.js`, and a `<script defer>` tag to `src/index.html` before `models.js`.
 4. **Add views** (optional) to `presetsByPlace` in `src/app.js`, and list ground or street groups that should not be clickable in the `landscape` set there.

@@ -93,6 +93,15 @@
   const basePitch=46;
   const harbourBounds=[[114.1559,22.2769],[114.1923,22.3120]];
   const placeControls=new Map();
+  const wanted=window.HK_WISHLIST??[];
+  const repository="https://github.com/Zarad0X/build-hong-kong";
+  const inspect=document.getElementById("inspect");
+  const claim=document.getElementById("claim");
+  const share=document.getElementById("share");
+  // The opening orbit runs until the visitor touches the map; links are only
+  // written to the address bar after that.
+  let touring=false;
+  let touched=false;
   let current=null;
   let is3D=true;
   let ready=false;
@@ -140,6 +149,72 @@
       list.append(button);
       placeControls.set(place.id,button);
     }
+    if(!wanted.length) return;
+    document.getElementById("wanted-count").textContent=`${wanted.length} 處`;
+    const open=document.getElementById("wanted");
+    for(const item of wanted){
+      const button=element("button","wanted-place");
+      button.type="button";
+      button.append(element("span","place-name",item.name),element("span","place-subtitle",item.english));
+      button.addEventListener("click",()=>{
+        showWanted(item);
+        if(!ready) return;
+        endTour();
+        map.flyTo({center:item.coordinates,zoom:16.1,pitch:is3D?50:0,bearing:is3D?baseBearing:0,
+          padding:{top:0,right:0,bottom:0,left:0},duration:duration(975),essential:false});
+        if(smallScreen()) document.querySelector(".atlas").scrollIntoView({behavior:reduceMotion?"instant":"smooth",block:"start"});
+      });
+      open.append(button);
+    }
+    document.getElementById("wanted-section").hidden=false;
+  }
+
+  // #boc selects a landmark; #boc@lng,lat,zoom,bearing,pitch also restores the camera.
+  function readLink(){
+    const match=/^#([a-z0-9-]*)(?:@(-?[\d.]+),(-?[\d.]+),([\d.]+),(-?[\d.]+),([\d.]+))?$/.exec(location.hash);
+    if(!match) return {};
+    const view=match[2]?match.slice(2).map(Number):null;
+    return {place:byId.get(match[1]),view:view?.every(Number.isFinite)?view:null};
+  }
+  function writeLink(){
+    if(!ready) return;
+    const centre=map.getCenter();
+    const hash=`#${current?.id??""}@${centre.lng.toFixed(5)},${centre.lat.toFixed(5)},${map.getZoom().toFixed(2)},${Math.round(map.getBearing())},${Math.round(map.getPitch())}`;
+    history.replaceState(null,"",location.pathname+location.search+hash);
+  }
+  function followLink(){
+    const {place,view}=readLink();
+    if(place) showDetails(place);
+    if(ready&&view){
+      endTour();
+      const [lng,lat,zoom,bearing,pitch]=view;
+      map.jumpTo({center:[lng,lat],zoom,bearing,pitch,padding:{top:0,right:0,bottom:0,left:0}});
+    }else if(ready&&place) select(place.id);
+    return Boolean(place||view);
+  }
+  function endTour(){
+    touched=true;
+    if(!touring) return;
+    touring=false;
+    map.stop();
+  }
+  // A slow turn around the Tsim Sha Tsui waterfront, where the models are densest.
+  const openingView=()=>({center:[114.1722,22.2951],pitch:58,bearing:-24,zoom:15.85+Math.log2(map.getCanvas().clientWidth/960),padding:{top:0,right:0,bottom:0,left:0}});
+  function startTour(){
+    if(touched||current||dialog.open||reduceMotion||document.hidden) return;
+    touring=true;
+    map.easeTo({bearing:map.getBearing()+58,duration:38000,easing:t=>.5-.5*Math.cos(Math.PI*t),essential:false});
+  }
+
+  function showWanted(item){
+    showDetails(null);
+    detail.hidden=false;
+    inspect.hidden=true;
+    claim.hidden=false;
+    claim.href=`${repository}/issues/new?template=claim-landmark.yml&title=${encodeURIComponent(`Landmark: ${item.name} ${item.english}`)}`;
+    document.getElementById("detail-meta").textContent=`${item.district} · 尚未建造`;
+    document.getElementById("detail-name").textContent=item.name;
+    document.getElementById("detail-shape").textContent=`${item.english} 還沒有模型。帶上你的 agent，認領後把它建出來。`;
   }
 
   function showDetails(place) {
@@ -149,7 +224,10 @@
     // The list scrolls on its own beside the map on wide screens.
     if(place&&!smallScreen()) placeControls.get(place.id)?.scrollIntoView({block:"nearest"});
     detail.hidden=!place;
+    if(touched) writeLink();
     if(!place) return;
+    inspect.hidden=false;
+    claim.hidden=true;
     document.getElementById("detail-meta").textContent=`${place.district} · ${place.year}`;
     document.getElementById("detail-name").textContent=place.name;
     document.getElementById("detail-shape").textContent=place.shape;
@@ -159,6 +237,7 @@
     const place=byId.get(id);
     showDetails(place);
     if(!ready) return;
+    endTour();
     map.flyTo({
       center:place.pinCoordinates??place.coordinates,
       zoom:smallScreen()?place.focusZoom-.34:place.focusZoom,
@@ -312,7 +391,7 @@
       const whole=new T.Box3().setFromObject(model).getBoundingSphere(new T.Sphere());
       details.push({parts:model.userData.sizedParts,centre:whole.center,radius:whole.radius,hidden:0});
       // Close exteriors are built once the view settles, so a zoom or flight is not interrupted.
-      const options={scene,base:model,target,isScenery,repaint:()=>map.triggerRepaint(),cache,busy:()=>map.isMoving()};
+      const options={scene,base:model,target,isScenery,repaint:()=>map.triggerRepaint(),cache,busy:()=>map.isMoving()&&!touring};
       if(place.id==="boc")lods.push(window.createBocMapLod(options));
       else if(levels[place.id])lods.push(window.createLandmarkLod(options,levels[place.id]));
     }
@@ -444,6 +523,23 @@
     return {layer,pick,buildAll};
   }
 
+  // Unbuilt places are flat rings on the ground, not markers: they stay under the models.
+  function addWanted(){
+    if(!wanted.length) return;
+    map.addSource("wanted",{type:"geojson",data:{type:"FeatureCollection",features:wanted.map((item,index)=>(
+      {type:"Feature",properties:{index},geometry:{type:"Point",coordinates:item.coordinates}}))}});
+    map.addLayer({id:"wanted",type:"circle",source:"wanted",paint:{
+      "circle-pitch-alignment":"map",
+      "circle-radius":["interpolate",["exponential",2],["zoom"],12,3,18,130],
+      "circle-color":"#f1bb72","circle-opacity":.07,
+      "circle-stroke-color":"#f1bb72","circle-stroke-width":1,"circle-stroke-opacity":.55}});
+  }
+  function wantedAt(point,reach=4){
+    if(!map.getLayer("wanted")) return null;
+    const [feature]=map.queryRenderedFeatures([[point.x-reach,point.y-reach],[point.x+reach,point.y+reach]],{layers:["wanted"]});
+    return feature?wanted[feature.properties.index]:null;
+  }
+
   function addMapSelection(pick){
     const canvas=map.getCanvas();
     const container=map.getContainer();
@@ -455,14 +551,15 @@
       hoverName.hidden=true;
     }
     map.on("mousemove",event=>{
-      if(hoverFrame||map.isMoving()||event.originalEvent.buttons) return;
+      if(hoverFrame||(map.isMoving()&&!touring)||event.originalEvent.buttons) return;
       hoverFrame=requestAnimationFrame(()=>{
         hoverFrame=0;
         const place=pick(event.point,3);
-        container.classList.toggle("has-building-hover",Boolean(place));
-        hoverName.hidden=!place;
-        if(!place) return;
-        hoverName.textContent=place.short||place.name;
+        const open=place?null:wantedAt(event.point);
+        container.classList.toggle("has-building-hover",Boolean(place||open));
+        hoverName.hidden=!(place||open);
+        if(!place&&!open) return;
+        hoverName.textContent=place?place.short||place.name:`${open.name} · 待建`;
         // Keep the name beside the pointer and inside the map.
         const flip=event.point.x>canvas.clientWidth-190;
         hoverName.style.transform=`translate(${Math.round(event.point.x+(flip?-14:16))}px,${Math.round(event.point.y+18)}px)${flip?" translateX(-100%)":""}`;
@@ -473,7 +570,11 @@
     map.on("click",event=>{
       if(event.originalEvent.target!==canvas||dialog.open) return;
       const place=pick(event.point,smallScreen()?10:3);
-      if(!place) return;
+      if(!place){
+        const open=wantedAt(event.point,smallScreen()?12:5);
+        if(open){clearHover();showWanted(open);}
+        return;
+      }
       clearHover();
       showDetails(place);
       openInspector(canvas);
@@ -560,6 +661,7 @@
     map.on("load",()=>{
       clearTimeout(loadTimer);
       addRegionLabels();
+      addWanted();
       let buildAll;
       try {
         const landmarkModels=landmarkLayer();
@@ -572,9 +674,16 @@
       }
       ready=true;
       mapMessage.hidden=true;
-      map.on("moveend",()=>map.triggerRepaint());
+      map.on("moveend",()=>{
+        map.triggerRepaint();
+        if(touring) touring=false;
+        else if(touched) writeLink();
+      });
       addMapRotation();
-      if(current) select(current.id);
+      let opening=false;
+      // A link that names a place or a camera counts as the visitor's own choice.
+      if(followLink()) touched=true;
+      else if(current) select(current.id);
       else if(query.get("map")==="tst"||query.get("building")==="tst")focusWaterfront();
       else if(["boc","hsbc","hkcec","clock","mplus","ifc","k11","peak","icc","mandarin","cultural","ferry","space","peninsula","hkmoa","heritage","avenue","rosewood","regent","coliseum","xiqu","bc","palace","lippo","wheel","hopewell"].includes(query.get("map"))){
         const place=byId.get(query.get("map"));
@@ -596,8 +705,12 @@
         const width=map.getCanvas().clientWidth;
         map.jumpTo({center:pt.toLngLat(),bearing,pitch,
           zoom:T.MathUtils.clamp(zoom+Math.log2(width/960),place.id==="clock"?18.17:place.id==="hopewell"?16.18:16.72,zoom+.35)});
-      }else overview(false);
-      buildAll(()=>{document.getElementById("map").dataset.ready="true";});
+      }else if(query.get("map")==="overview"||reduceMotion) overview(false);
+      else{opening=true;map.jumpTo(openingView());}
+      buildAll(()=>{
+        document.getElementById("map").dataset.ready="true";
+        if(opening) startTour();
+      });
     });
     map.on("error",event=>{
       if((!ready || !vectorDataSeen) && event.sourceId==="openmaptiles"){
@@ -860,6 +973,7 @@
     dialog.querySelector(".model-brow").textContent=current===waterfront?"街區模型":"單體模型";
     document.getElementById("model-name").textContent=current.name;
     document.getElementById("model-credit").textContent=current.credit;
+    document.getElementById("model-builder").textContent=`建模 · ${current.builtBy??"Zarad0X"}`;
     sources.replaceChildren(...current.sources.map(([text,href])=>{
       const a=element("a",null,text);
       a.href=href;a.target="_blank";a.rel="noopener noreferrer";
@@ -904,6 +1018,21 @@
   slider.addEventListener("input",()=>studio?.setSeparation(Number(slider.value)/100));
   document.getElementById("close-detail").addEventListener("click",()=>showDetails(null));
   document.getElementById("overview").addEventListener("click",()=>overview(true));
+  // Any deliberate input on the map side ends the opening orbit.
+  for(const type of ["pointerdown","wheel","keydown"])
+    document.querySelector(".atlas").addEventListener(type,endTour,{capture:true,passive:true});
+  share.addEventListener("click",async()=>{
+    writeLink();
+    try{
+      if(navigator.share&&smallScreen()) await navigator.share({title:document.title,url:location.href});
+      else{
+        await navigator.clipboard.writeText(location.href);
+        share.textContent="已複製";
+        setTimeout(()=>{share.textContent="分享";},1600);
+      }
+    }catch{}
+  });
+  addEventListener("hashchange",followLink);
   mode.addEventListener("click",()=>{
     is3D=!is3D;
     mode.textContent=is3D?"3D":"2D";
@@ -913,6 +1042,7 @@
   });
   const query=new URLSearchParams(location.search);
   makeCatalog();
+  followLink();
   startMap();
   const districtButton=document.getElementById("waterfront");
   districtButton.addEventListener("click",()=>{

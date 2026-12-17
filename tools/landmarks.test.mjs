@@ -3,6 +3,7 @@
 //
 // - The distant model must build from src/landmarks/<id>/*.js alone (plus landmarks in "uses").
 // - The close exterior and the viewer must build once close/ is loaded too.
+// - The distant model must stay within the map budget (tools/map-budget.json, see tools/budget.mjs).
 // - Every map-tier script must be needed by the distant model. A script only the close models
 //   use (an interior, a statue, a large table of data) belongs in close/, where a visitor who
 //   never comes near does not download it.
@@ -10,8 +11,16 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {loadRegistry} from "./registry.mjs";
 import {atlasContext, definedBy, measure, run} from "./sandbox.mjs";
+import {mapCost, overBudget, readBudget, sceneryOf} from "./budget.mjs";
 
 const places=await loadRegistry();
+const budget=await readBudget(),scenery=sceneryOf(places);
+
+test("the map budget names only landmarks that exist",()=>{
+  const ids=new Set(places.map(place=>place.id));
+  const stale=Object.keys(budget).filter(id=>!ids.has(id));
+  assert.deepEqual(stale,[],"remove these from tools/map-budget.json");
+});
 const finite=({box})=>!box.isEmpty()&&[...box.min.toArray(),...box.max.toArray()].every(Number.isFinite);
 const same=(a,b)=>a.vertices===b.vertices&&a.meshes===b.meshes;
 
@@ -36,6 +45,9 @@ for(const place of places){
       assert(!(without&&same(without,distant)),
         `${file} is not used by the distant map model. Move it to src/landmarks/${place.id}/close/ so the map does not download it.`);
     }
+
+    const problems=overBudget(place.id,await mapCost(ctx,place,scenery),budget);
+    assert.deepEqual(problems,[],problems.join("\n"));
 
     await loader.load(place.id,"close");
     for(const detail of ["mapExterior",undefined]){

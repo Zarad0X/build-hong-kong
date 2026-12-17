@@ -19,3 +19,4 @@
 - [ ] Screenshots are attached to this pull request, not committed
 - [ ] Only `src/landmarks/<id>/`, `src/thumbs/<id>.png` and the notes changed; any change to shared code is explained above
 - [ ] Scripts only the close-up or viewer use are in `src/landmarks/<id>/close/`
+- [ ] The distant model is within the map budget; if `tools/map-budget.json` changed, the reason is given above

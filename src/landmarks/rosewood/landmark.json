@@ -34,5 +34,6 @@
   ],
   "closeUp": [64,32,71],
   "scenery": ["rosewood_street"],
-  "mapShot": [0,-56,24,50,16.64]
+  "mapShot": [0,-56,24,50,16.64],
+  "viewerLight": {"study":true}
 }

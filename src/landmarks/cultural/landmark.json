@@ -40,5 +40,6 @@
   "closeUp": [126,67,142],
   "scenery": ["cultural_centre_piazza","cultural_centre_studio_waterfront","cultural_centre_architectural_lighting"],
   "shadows": true,
-  "mapShot": [-8,13,32,53,17.84]
+  "mapShot": [-8,13,32,53,17.84],
+  "viewerLight": {"study":true}
 }

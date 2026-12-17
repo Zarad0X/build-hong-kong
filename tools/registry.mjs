@@ -109,6 +109,35 @@ export async function lintRegistry(only){
     if(place.mapShot!==undefined&&!point(place.mapShot)) fail(`"mapShot" must be [x, z, bearing, pitch, zoom] with an optional minimum zoom.`);
     if(place.mapShotViews!==undefined&&!(place.mapShotViews&&typeof place.mapShotViews==="object"&&Object.values(place.mapShotViews).every(point)))
       fail(`"mapShotViews" must map a view id to [x, z, bearing, pitch, zoom].`);
+    // Viewer and map settings that used to be special cases in app.js.
+    const perView=value=>number(value)||(value&&typeof value==="object"&&!Array.isArray(value)&&Object.values(value).every(number));
+    const triple=value=>Array.isArray(value)&&value.length===3&&value.every(number);
+    if(place.viewerLight!==undefined){
+      const light=place.viewerLight,known=["study","shadowViews","noShadowViews","bias","reach","near","far","follow","keyPosition","lightScale","exposure"];
+      if(!light||typeof light!=="object"||Array.isArray(light)) fail(`"viewerLight" must be an object. See docs/architecture.md「單體檢視的光影」.`);
+      else{
+        for(const key of Object.keys(light)) if(!known.includes(key)) fail(`"viewerLight" has an unknown setting "${key}". Known: ${known.join(", ")}.`);
+        if(light.study!==undefined&&typeof light.study!=="boolean") fail(`"viewerLight.study" must be true or false.`);
+        if(light.shadowViews&&light.noShadowViews) fail(`"viewerLight" takes shadowViews or noShadowViews, not both.`);
+        for(const key of ["shadowViews","noShadowViews"]) if(light[key]!==undefined&&!(Array.isArray(light[key])&&light[key].every(text))) fail(`"viewerLight.${key}" must be a list of view ids.`);
+        for(const key of ["bias","exposure"]) if(light[key]!==undefined&&!number(light[key])) fail(`"viewerLight.${key}" must be a number.`);
+        for(const key of ["reach","near","far"]) if(light[key]!==undefined&&!perView(light[key])) fail(`"viewerLight.${key}" must be a number, or an object of view id to number with "*" as the default.`);
+        if(light.follow!==undefined&&!["xz","xyz"].includes(light.follow)) fail(`"viewerLight.follow" must be "xz" or "xyz".`);
+        for(const key of ["keyPosition","lightScale"]) if(light[key]!==undefined&&!triple(light[key])) fail(`"viewerLight.${key}" must be three numbers.`);
+      }
+    }
+    if(place.viewAngles!==undefined){
+      const views=new Set(["orbit",...(place.views??[]).map(view=>view[0])]),known=["theta","phi","distance","fieldOfView","spanByHeight","target"];
+      if(!place.viewAngles||typeof place.viewAngles!=="object") fail(`"viewAngles" must map a view id to camera settings.`);
+      else for(const [view,angle] of Object.entries(place.viewAngles)){
+        if(!views.has(view)) fail(`"viewAngles" names "${view}", which is not in "views".`);
+        for(const [key,value] of Object.entries(angle??{}))
+          if(!known.includes(key)||(key==="target"?!triple(value):!number(value))) fail(`"viewAngles.${view}.${key}" is not a known setting (${known.join(", ")}; target is three numbers).`);
+      }
+    }
+    if(place.mapDatum!==undefined&&!number(place.mapDatum)) fail(`"mapDatum" must be a number of metres.`);
+    if(place.viewerNote!==undefined&&!text(place.viewerNote)) fail(`"viewerNote" must be text.`);
+    if(place.separationControl!==undefined&&typeof place.separationControl!=="boolean") fail(`"separationControl" must be true or false.`);
     if(place.uses!==undefined){
       if(!(Array.isArray(place.uses)&&place.uses.every(text))) fail(`"uses" must be a list of landmark ids whose scripts this one calls.`);
       else for(const other of place.uses) if(!ids.has(other)||other===id) fail(`"uses" names "${other}", which is not another landmark.`);

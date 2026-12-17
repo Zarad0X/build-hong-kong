@@ -16,7 +16,11 @@
   const sources=document.getElementById("model-sources");
   const viewStrip=document.getElementById("model-views");
   const modelUsage=document.getElementById("model-usage");
-  const waterfront=window.tstSite,central=window.centralSite;
+  const waterfront=window.tstSite,central=window.centralSite,districts=[waterfront,central];
+  // Viewer views that show lighting rather than daylight: the stage darkens for these.
+  const previewViews=["media","night","show"];
+  // Views that never cast shadows, whatever the landmark's viewerLight says.
+  const unshadowedViews=["media","arthouse","tickets","marquee","night","show","ride","portal","departure","arrival"];
     const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
     const node=document.createElement(tag);
@@ -249,7 +253,8 @@
       const model=window.buildHongKongLandmark(place.id,"map");
       const here=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates,0);
       const ratio=here.meterInMercatorCoordinateUnits()/metre;
-      const datum=place.id==="ferry"?-model.userData.starFerry.base:place.id==="clock"?.061:0;
+      // A model whose origin is not at street level says how far to lift it (metres, before scaling).
+      const datum=model.userData.mapDatum??place.mapDatum??0;
       model.position.set((here.x-origin.x)/metre,.7+datum*ratio,(here.y-origin.y)/metre);
       model.rotation.y=-T.MathUtils.degToRad(place.heading);
       model.scale.multiplyScalar(ratio);
@@ -926,35 +931,25 @@
       theta=place.azimuth;
       phi=place.height>120?1.42:1.10;
       zoom=1;
-      if(place.id==="hsbc"){
-        if(view==="north"){theta=Math.PI;phi=1.555;}
-        if(view==="side"){theta=Math.PI*.51;phi=1.43;}
-        if(view==="plaza"){
-          theta=2.92;phi=1.69;distance=51;
-          activeCamera=eyeLevel;
-          target.set(0,8.2,-1.5);
-        }
+      // `viewAngles` in landmark.json adjusts the default framing of a view; a generator's
+      // detailViews, when it has one for the view, replaces the framing entirely.
+      const angle=place.viewAngles?.[view];
+      if(angle){
+        if(angle.theta!==undefined)theta=angle.theta;
+        if(angle.phi!==undefined)phi=angle.phi;
+        if(angle.spanByHeight)span=extent.y*angle.spanByHeight;
+        if(angle.target)target.set(...angle.target);
+        if(angle.distance!==undefined){activeCamera=eyeLevel;distance=angle.distance;}
+        if(angle.fieldOfView)eyeLevel.fov=angle.fieldOfView;
       }
-      if(place.id==="donki"){
-        model.userData.setStreetCloseup(view!=="orbit");
-        if(view==="orbit"){
-          phi=1.26;
-          span=extent.y*1.38;
-        } else {
-          activeCamera=eyeLevel;
-          target.set(...model.userData.donkiSpec.focus[view]);
-          if(view==="arch"){theta=-1.41;phi=1.65;distance=smallScreen()?34:30;eyeLevel.fov=42;}
-          if(view==="entrance"){theta=-2.57;phi=1.585;distance=smallScreen()?5.95:5.35;eyeLevel.fov=53;}
-          if(view==="corner"){theta=-.73;phi=1.62;distance=38;eyeLevel.fov=46;}
-        }
-      }
-      const documentedView=model.userData.detailViews?.[view]??model.userData.bcViews?.[view]??model.userData.ifcViews?.[view];
+      const documentedView=model.userData.detailViews?.[view];
       model.userData.setPreviewView?.(view);
-      studioLights.forEach((light,i)=>{light.intensity=daylightIntensities[i]*(documentedView?.lightScale?.[i]??(place===waterfront?[.62,1.17,.59][i]:1));});
-      const mediaPreview=place.id==="mplus"&&view==="media";
-      stage.classList.toggle("media-preview",mediaPreview||view==="night"||view==="show");
-      modelUsage.textContent=documentedView?.note??(place.id==="clock"?"香港時間 · 每分鐘更新 · 拖曳旋轉":mediaPreview?"燈光示意 · 拖曳旋轉 · 滾動縮放":usage);
-      renderer.toneMappingExposure=documentedView?.exposure??(place===waterfront?1.04:1.15);
+      // Lighting and shadows come from `viewerLight` (landmark.json, or the district's own spec).
+      const light=place.viewerLight??{};
+      studioLights.forEach((lamp,i)=>{lamp.intensity=daylightIntensities[i]*(documentedView?.lightScale?.[i]??light.lightScale?.[i]??1);});
+      stage.classList.toggle("media-preview",previewViews.includes(view));
+      modelUsage.textContent=documentedView?.note??place.viewerNote??usage;
+      renderer.toneMappingExposure=documentedView?.exposure??light.exposure??1.15;
       if(documentedView){
         const mobile=smallScreen();
         const shot=mobile&&documentedView.mobile?{...documentedView,...documentedView.mobile}:documentedView;
@@ -972,34 +967,24 @@
           if(shot.distanceScale){distance=shot.distanceScale;camera.far=distance+4000;}
         }
       }
-      const ferry=place.id==="ferry";
-      if(ferry&&view==="departure")key.castShadow=renderer.shadowMap.enabled=false;
-      else if(ferry)key.castShadow=renderer.shadowMap.enabled=true;
-      const hopewell=place.id==="hopewell";
-      const hopewellShadow=hopewell&&["overlook","street","escalators","hillside","kennedy","crown","roof"].includes(view);
-      if(hopewell)key.castShadow=renderer.shadowMap.enabled=hopewellShadow;
-      const garden=place.id==="nanlian";
-      const estate=place.id==="choi";
-      const wide=estate&&(view==="overview"||view==="roofs");
-      const bridge=place.id==="tsingma";
-      const bridgeShadow=bridge&&!["orbit","elevation","night","tsingyi"].includes(view);
-      if(bridge)key.castShadow=renderer.shadowMap.enabled=bridgeShadow;
-      const boc=place.id==="boc";
-      const lowBoc=boc&&["street","arch","pool","south"].includes(view);
-      if(boc)key.castShadow=renderer.shadowMap.enabled=lowBoc;
-      const architectural=["tst","avenue","regent","rosewood","heritage","peninsula","hkmoa","ferry","cultural","space","mplus","ifc","k11","hsbc","hkcec","clock","peak","icc","mandarin","coliseum","xiqu","bc","palace","lippo","wheel"].includes(place.id);
-      const study=architectural&&!["media","arthouse","tickets","marquee","night","show","ride","portal","departure","arrival"].includes(view);
-      if(study)key.castShadow=renderer.shadowMap.enabled=true;
-      else if(architectural)key.castShadow=renderer.shadowMap.enabled=false;
-      key.shadow.normalBias=study?.022:hopewellShadow?.024:lowBoc ? .016 : .046;
-      const reach=place.id==="tst"&&!documentedView?.distance?342:study?(documentedView?.distance?Math.min(67,documentedView.distance*1.3):Math.min(140,Math.max(span,frameWidth)*.68)):lowBoc?59:hopewellShadow?(view==="overlook"?136:view==="hillside"?84:46):bridgeShadow?(view==="section"?37:view==="rail"?46:153):garden?(view==="garden"?144:47):ferry?(["harbour","roof","night"].includes(view)?108:47):wide?272:estate?92:112;
-      key.target.position.set(estate||bridgeShadow||garden||ferry||hopewellShadow?target.x:0,
-        bridgeShadow||hopewellShadow?target.y:0,estate||bridgeShadow||garden||ferry||hopewellShadow?target.z:0);
+      // "study": shadows on, framed on the view, except night and screen previews.
+      // Otherwise shadowViews / noShadowViews switch shadows per view, and the remaining
+      // settings apply while the entry casts them. See docs/architecture.md「單體檢視的光影」.
+      const pick=(value,fallback)=>value===undefined?fallback:typeof value==="number"?value:value[view]??value["*"]??fallback;
+      const study=Boolean(light.study)&&!unshadowedViews.includes(view);
+      const cast=light.study?study:light.shadowViews?light.shadowViews.includes(view):light.noShadowViews?!light.noShadowViews.includes(view):null;
+      if(cast!==null)key.castShadow=renderer.shadowMap.enabled=cast;
+      const own=!study&&cast!==false;
+      key.shadow.normalBias=study?.022:own?light.bias??.046:.046;
+      const reach=study?(documentedView?.distance?Math.min(67,documentedView.distance*1.3):pick(light.reach,Math.min(140,Math.max(span,frameWidth)*.68))):own?pick(light.reach,112):112;
+      const follow=own?light.follow:undefined;
+      key.target.position.set(follow?target.x:0,follow==="xyz"?target.y:0,follow?target.z:0);
       if(study)key.target.position.copy(target);
       key.position.copy(defaultKeyPosition);
-      if(place===waterfront&&study)key.position.set(-176,175,145);
+      if(study&&light.keyPosition)key.position.set(...light.keyPosition);
       key.position.add(key.target.position);
-      Object.assign(key.shadow.camera,{left:-reach,right:reach,top:study?reach:reach-4,bottom:study?-reach:4-reach,near:place.id==="tst"?1:bridgeShadow?16:wide?28:100,far:place.id==="tst"?670:bridgeShadow?590:wide?660:420});
+      const lit=study||own;
+      Object.assign(key.shadow.camera,{left:-reach,right:reach,top:study?reach:reach-4,bottom:study?-reach:4-reach,near:lit?pick(light.near,100):100,far:lit?pick(light.far,420):420});
       key.shadow.camera.updateProjectionMatrix();
       for(const button of viewStrip.querySelectorAll("button"))
         button.setAttribute("aria-pressed",String(button.dataset.modelView===view));
@@ -1165,7 +1150,7 @@
       a.href=href;a.target="_blank";a.rel="noopener noreferrer";
       return a;
     }));
-    document.getElementById("separation-control").hidden=current.id!=="boc";
+    document.getElementById("separation-control").hidden=!current.separationControl;
     const views=viewsOf(current);
     viewStrip.scrollTop=0;
     viewStrip.replaceChildren(...views.map(([id,label])=>{
@@ -1185,15 +1170,13 @@
       btn.type="button";btn.addEventListener("click",()=>openInspector(opener,view,spec));
       viewStrip.append(btn);
     };
-    if(current===waterfront)for(const id of waterfront.members)jump(byId.get(id),"單體 · "+({clock:"鐘樓",cultural:"文化中心",space:"太空館",ferry:"天星碼頭",heritage:"1881",hkmoa:"藝術館",peninsula:"半島酒店",regent:"麗晶酒店",avenue:"星光大道",rosewood:"瑰麗酒店",k11:"K11 MUSEA"})[id]);
-    if(current===central)for(const id of central.members){
+    // A district lists its members; each member links back to the district view that shows it.
+    for(const district of districts)if(current===district)for(const id of district.members){
       const spec=byId.get(id);
-      jump(spec,"單體 · "+(spec.short||spec.name));
+      jump(spec,"單體 · "+(district.memberLabels?.[id]??(spec.short||spec.name)));
     }
-    if(central.members.includes(current.id))jump(central,"中環核心區 ↗",({
-      oldbank:"desvoeux",ckcentre:"banks",landmark:"bridges",cfa:"court",exchange:"link",jardine:"link",ifc:"connaught",mandarin:"square",boc:"banks",hsbc:"banks"
-    })[current.id]);
-    if(waterfront.members.includes(current.id))jump(waterfront,"尖沙咀海濱 ↗","harbour");
+    for(const district of districts)if(district.members.includes(current.id))
+      jump(district,district.linkLabel,district.memberViews?.[current.id]??district.linkView);
     viewStrip.hidden=!views.length;
     slider.value="0";
     if(!dialog.open)dialog.showModal();

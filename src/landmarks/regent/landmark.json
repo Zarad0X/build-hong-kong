@@ -35,5 +35,6 @@
   ],
   "closeUp": [129,63,125],
   "scenery": ["regent_street"],
-  "mapShot": [0,4,-22,57,17.96]
+  "mapShot": [0,4,-22,57,17.96],
+  "viewerLight": {"study":true}
 }

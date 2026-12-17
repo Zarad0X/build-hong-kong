@@ -40,5 +40,6 @@
   "closeUp": [79,40,92],
   "scenery": ["palace_museum_public_plaza","palace_museum_studio_context","palace_museum_inspection_detail","palace_museum_atrium_lighting","palace_museum_night_lighting"],
   "shadows": true,
-  "mapShot": [16,14,-52,56,17.95]
+  "mapShot": [16,14,-52,56,17.95],
+  "viewerLight": {"study":true}
 }

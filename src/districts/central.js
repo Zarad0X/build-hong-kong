@@ -5,6 +5,9 @@ window.centralSite={
   coordinates:[114.1579983,22.2839639],
   credit:"交易廣場 · 怡和大廈 · 國金二期 · 文華東方 · 終審法院 · 滙豐總行 · 中銀大廈 · 中國銀行大廈 · 長江集團中心 · 置地廣場",
   members:["exchange","jardine","ifc","mandarin","cfa","hsbc","boc","oldbank","ckcentre","landmark"],
+  // The district view a member's viewer links to.
+  linkLabel:"中環核心區 ↗",
+  memberViews:{oldbank:"desvoeux",ckcentre:"banks",landmark:"bridges",cfa:"court",exchange:"link",jardine:"link",ifc:"connaught",mandarin:"square",boc:"banks",hsbc:"banks"},
   sources:[["街道及廣場 · © OpenStreetMap contributors","https://www.openstreetmap.org/#map=17/22.28215/114.1595"],
     ["皇后像廣場實景","https://fpf.ccidahk.gov.hk/en/location/detail.php?id=1369"],
     ["行人網絡 · 香港置地","https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118"]],

@@ -38,5 +38,6 @@
     ["night","蓮池夜景"]
   ],
   "scenery": ["nan_lian_street_context","nan_lian_planting","nan_lian_night_lights"],
-  "shadows": true
+  "shadows": true,
+  "viewerLight": {"reach":{"*":47,"garden":144},"follow":"xz"}
 }

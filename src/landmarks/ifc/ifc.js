@@ -834,7 +834,7 @@ window.buildTwoIFC = function buildTwoIFC(detail) {
     fins.material.emissive.set(night?0x9daeb3:0);
   };
   root.userData.ifcSpec={architectureHeight:412,finCount:finCount*4,curtainRows:rows};
-  root.userData.ifcViews={
+  root.userData.detailViews={
     night:{target:[-.9,16.3,-25],theta:-2.83,phi:1.783,distance:58,fieldOfView:46,lightScale:[.12,.18,.24],exposure:1.06},
     fins:{target:[4,401,13],theta:.96,phi:1.137,distance:23,fieldOfView:47},
     facade:{target:[12.9,196.6,25],theta:.71,phi:1.425,distance:26.4,fieldOfView:44},

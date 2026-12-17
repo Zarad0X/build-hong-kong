@@ -39,13 +39,10 @@ test("no loose scripts in src/: each belongs to a landmark folder, shared/, dist
 // camera presets. Those now live in each landmark.json. A few viewer lighting rules and the
 // two street districts still name landmarks in app.js; that list may shrink, never grow.
 // A new landmark gets its behaviour from landmark.json or its own generator.
-const legacy=new Set(["avenue","bc","boc","cfa","choi","ckcentre","clock","coliseum","cultural","donki","exchange","ferry","heritage",
-  "hkcec","hkmoa","hopewell","hsbc","icc","ifc","jardine","k11","landmark","lippo","mandarin","mplus","nanlian","oldbank","palace","peak",
-  "peninsula","plaza","regent","rosewood","space","tsingma","wheel","xiqu"]);
-test("app.js names no landmark that is not already on the legacy list",async()=>{
-  const app=await readFile(path.join(source,"app.js"),"utf8");
-  // An id in quotes, or used as an object key. Some legacy names are view names that share an id.
+test("app.js names no landmark",async()=>{
+  // "wheel" is also the DOM event; those two uses are removed before looking.
+  const app=(await readFile(path.join(source,"app.js"),"utf8")).replace(/addEventListener\("wheel"|"pointerdown","wheel","keydown"/g,"");
+  // An id in quotes, or used as an object key.
   const named=(await loadRegistry()).map(place=>place.id).filter(id=>new RegExp(`["']${id}["']|[{,]\\s*${id}\\s*:`).test(app));
-  const added=named.filter(id=>!legacy.has(id));
-  assert.deepEqual(added,[],"Describe the landmark in src/landmarks/<id>/landmark.json, or give its generator a hook, instead of adding a special case to app.js.");
+  assert.deepEqual(named,[],"Describe the landmark in src/landmarks/<id>/landmark.json (see the field table in docs/architecture.md), or give its generator a hook, instead of adding a special case to app.js.");
 });

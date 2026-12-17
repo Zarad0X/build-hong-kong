@@ -38,5 +38,6 @@
   "closeUp": [84,42,91],
   "scenery": ["peninsula_street"],
   "shadows": true,
-  "mapShot": [0,-26,-15,53,17.72]
+  "mapShot": [0,-26,-15,53,17.72],
+  "viewerLight": {"study":true}
 }

@@ -39,5 +39,6 @@
   ],
   "closeUp": [52,35,72],
   "scenery": ["mandarin_streets","mandarin_street_fittings","mandarin_studio_roads"],
-  "mapShot": [-6,14,-138,54,18.21]
+  "mapShot": [-6,14,-138,54,18.21],
+  "viewerLight": {"study":true}
 }

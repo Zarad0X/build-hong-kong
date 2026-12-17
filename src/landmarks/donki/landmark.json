@@ -33,5 +33,6 @@
     ["corner","記利佐治街角"],
     ["orbit","整幢"]
   ],
-  "scenery": ["paterson_and_great_george_streets","studio_only_road_extension"]
+  "scenery": ["paterson_and_great_george_streets","studio_only_road_extension"],
+  "viewAngles": {"orbit":{"phi":1.26,"spanByHeight":1.38}}
 }

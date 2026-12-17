@@ -299,8 +299,8 @@ function judge(place,stats,warnings,notes){
   if(map.triangles>450000) warnings.push(`${id}: the map model has ${map.triangles} triangles. Dozens of landmarks share the map, so aim well under 450,000 and keep fine detail for the viewer.`);
   if(map.triangles>viewer.triangles*1.02) warnings.push(`${id}: the map model is heavier than the viewer model.`);
   if(map.meshes>1500) warnings.push(`${id}: the map model has ${map.meshes} separate meshes. Share geometries and materials, or use InstancedMesh, so they can be merged.`);
-  for(const [view] of place.views??[]) if(view!=="orbit"&&!viewer.views.includes(view))
-    warnings.push(`${id}: view "${view}" is listed in landmark.json but the generator's detailViews has no camera for it, so it shows the default framing.`);
+  for(const [view] of place.views??[]) if(view!=="orbit"&&!viewer.views.includes(view)&&!place.viewAngles?.[view])
+    warnings.push(`${id}: view "${view}" is listed in landmark.json but has no camera (the generator's detailViews, or viewAngles in landmark.json), so it shows the default framing.`);
 }
 
 // Measures every landmark without taking pictures: a health check for the whole atlas.

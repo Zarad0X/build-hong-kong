@@ -46,5 +46,6 @@
   "closeUp": [116,61,139],
   "scenery": ["clock_promenade","star_ferry_street_context","star_ferry_harbour_water","star_ferry_night_lighting"],
   "shadows": true,
-  "mapShot": [12,42,62,53,17.91]
+  "mapShot": [12,42,62,53,17.91],
+  "viewerLight": {"study":true}
 }

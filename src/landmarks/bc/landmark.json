@@ -38,5 +38,6 @@
   ],
   "closeUp": [68,36,80],
   "scenery": ["square_paving","prosperous_garden_context","bc_night_lighting","bc_foyer_lights"],
-  "mapShot": [10,12,42,57,18.62]
+  "mapShot": [10,12,42,57,18.62],
+  "viewerLight": {"study":true}
 }

@@ -44,5 +44,6 @@
   "closeUp": [69,42,105],
   "scenery": ["peak_public_plaza","peak_wooded_ridge","peak_tram_approach","peak_inspection_detail","peak_atrium_internal_light","peak_night_lighting"],
   "shadows": true,
-  "mapShot": [21,-3,-128,56,18.16]
+  "mapShot": [21,-3,-128,56,18.16],
+  "viewerLight": {"study":true}
 }

@@ -7,6 +7,10 @@ window.tstSite={
   members:["ferry","clock","cultural","space","peninsula","heritage","hkmoa","avenue","regent","k11","rosewood"],
   // The street layer on the map borrows the pier's traffic and setting (buildTstGround).
   groundUses:["ferry"],
+  // The single-model viewer: study lighting over the whole waterfront, and how members are linked.
+  viewerLight:{study:true,reach:342,near:1,far:670,keyPosition:[-176,175,145],lightScale:[.62,1.17,.59],exposure:1.04},
+  memberLabels:{clock:"鐘樓",cultural:"文化中心",space:"太空館",ferry:"天星碼頭",heritage:"1881",hkmoa:"藝術館",peninsula:"半島酒店",regent:"麗晶酒店",avenue:"星光大道",rosewood:"瑰麗酒店",k11:"K11 MUSEA"},
+  linkLabel:"尖沙咀海濱 ↗",linkView:"harbour",
   sources:[["場地平面","https://www.hkculturalcentre.gov.hk/en/hkcc/common/images/Maps/HKCC%20Site%20Map_202212.pdf"],
     ["藝術館外牆","https://www.devb.gov.hk/en/home/my_blog/index_id_373.html"],
     ["© OpenStreetMap 貢獻者","https://www.openstreetmap.org/copyright"]],

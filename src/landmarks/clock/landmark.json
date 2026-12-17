@@ -37,5 +37,8 @@
   ],
   "closeUp": [9,11,16],
   "scenery": ["clock_promenade"],
-  "mapShot": [11,0,-26,55,18.97,18.17]
+  "mapShot": [11,0,-26,55,18.97,18.17],
+  "viewerLight": {"study":true},
+  "mapDatum": 0.061,
+  "viewerNote": "香港時間 · 每分鐘更新 · 拖曳旋轉"
 }

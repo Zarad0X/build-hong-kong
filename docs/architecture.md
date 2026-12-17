@@ -59,6 +59,11 @@
 | `azimuth` | 是 | 單體檢視開啟時的水平角，弧度 |
 | `focusZoom`、`pinBearing` | 是 | 在地圖上選中時的縮放級別和方位角。`pinCoordinates` 可另指定鏡頭中心 |
 | `views` | 否 | 單體檢視的按鈕，`[["id", "標籤"], …]`。鏡頭參數在生成器的 `detailViews` |
+| `viewAngles` | 否 | 不想在生成器寫完整鏡頭時，只調整某個視角的預設取景：`{"north": {"theta": 3.14, "phi": 1.55}}`。可用 `theta`、`phi`、`target`（三個數）、`distance`（給了就用人眼高度的鏡頭）、`fieldOfView`、`spanByHeight`（取景高度為模型高度的倍數）。生成器的 `detailViews` 有同一視角時以它為準 |
+| `viewerLight` | 否 | 單體檢視的光影，見下面「單體檢視的光影」 |
+| `viewerNote` | 否 | 單體檢視畫面底部的提示，取代預設的操作說明，例如鐘樓的「香港時間 · 每分鐘更新」。生成器的 `detailViews` 可按視角給 `note` |
+| `mapDatum` | 否 | 模型原點不在街面時，放上地圖要抬高的米數。生成器也可以在 `userData.mapDatum` 給，例如碼頭按自己的水位算 |
+| `separationControl` | 否 | `true` 時單體檢視顯示「分離」滑桿，生成器要提供 `userData.setSeparation` |
 | `scenery` | 否 | 地圖上照常繪製但不可點選的群組名稱，例如地面、街道、樹 |
 | `closeUp` | 是 | `[米, 像素, 像素]`。地圖拉近時換上完整外觀的門檻，見「三種細節」。建築類地標必填 |
 | `shadows` | 否 | `true` 時單體檢視開啟陰影。生成器要為網格設 `castShadow` 和 `receiveShadow` |
@@ -66,7 +71,22 @@
 | `mapShot` | 否 | `?map=<id>` 打開的地圖特寫：`[X 偏移, Z 偏移, 方位, 俯仰, 縮放]`，可再加窄屏最低縮放。`mapShotViews` 以視角 ID 為鍵給變體 |
 | `thumbnailVersion` | 否 | 換縮圖後加一，讓瀏覽器重新載入 |
 
-地標的行為一律寫在登記欄位或它自己的生成器裏，不要在 `src/app.js` 加某個 ID 的特例。`app.js` 裏還有一些最早期地標的單體燈光規則，測試會檢查這份名單只減不增。
+地標的行為一律寫在登記欄位或它自己的生成器裏（`userData.detailViews`、`setPreviewView`、`mapDatum` 等），不要在 `src/app.js` 加某個 ID 的特例。`app.js` 現在不提任何地標 ID，`npm test` 會檢查。需要新的行為時，加一個通用欄位，寫進上表和 `tools/registry.mjs` 的檢查。
+
+### 單體檢視的光影
+
+`viewerLight` 是一個物件，不給就用預設：陰影跟隨 `shadows`，光源對準原點。
+
+| 設定 | 說明 |
+|---|---|
+| `study` | `true` 時用建築研究光：陰影開啟，陰影範圍和光源跟着當前視角取景。夜景、燈光示意和屏幕類視角（`night`、`media`、`show`、`portal` 等，見 `app.js` 的 `unshadowedViews`）自動關掉陰影。大多數建築用這個 |
+| `shadowViews` 或 `noShadowViews` | 只在列出的視角開陰影，或在列出的視角關陰影 |
+| `bias` | 陰影偏移，預設 0.046；出現條紋或陰影脫離時調整 |
+| `reach`、`near`、`far` | 陰影範圍（米）。可以是一個數，或按視角給：`{"*": 47, "garden": 144}`，`*` 是其餘視角 |
+| `follow` | `"xz"` 或 `"xyz"`：光源跟着視角的焦點移動，適合大範圍的地標 |
+| `keyPosition`、`lightScale`、`exposure` | 主光位置、三盞燈的強度倍數、曝光。主要給街區用 |
+
+除了 `study`，其餘設定只在這個地標正在投陰影時生效。
 
 ## 三種細節
 

@@ -45,5 +45,6 @@
   ],
   "closeUp": [113,34,68],
   "scenery": ["hopewell_street_context","hopewell_night_lighting","hopewell_distant_skyline","hopewell_rotating_dining_room","hopewell_17f_lift_lobby"],
-  "mapShot": [14,52,-142,54,16.72,16.18]
+  "mapShot": [14,52,-142,54,16.72,16.18],
+  "viewerLight": {"shadowViews":["overlook","street","escalators","hillside","kennedy","crown","roof"],"bias":0.024,"reach":{"*":46,"overlook":136,"hillside":84},"follow":"xyz"}
 }

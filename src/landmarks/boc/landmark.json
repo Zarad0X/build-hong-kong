@@ -39,5 +39,7 @@
   ],
   "closeUp": [52,30,78],
   "scenery": ["boc_gardens"],
-  "mapShot": [0,0,-143,64,19]
+  "mapShot": [0,0,-143,64,19],
+  "viewerLight": {"shadowViews":["street","arch","pool","south"],"bias":0.016,"reach":59},
+  "separationControl": true
 }

@@ -37,5 +37,6 @@
     ["night","夜間球場"]
   ],
   "scenery": ["studio_only_road_extension","choi_hung_context","choi_hung_planting","choi_hung_estate_roads","choi_hung_ground_lanes","choi_hung_street_fixtures","choi_hung_night_lighting"],
-  "shadows": true
+  "shadows": true,
+  "viewerLight": {"reach":{"*":92,"overview":272,"roofs":272},"near":{"*":100,"overview":28,"roofs":28},"far":{"*":420,"overview":660,"roofs":660},"follow":"xz"}
 }

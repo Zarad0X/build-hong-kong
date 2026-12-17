@@ -235,6 +235,8 @@ window.buildStarFerryPier=(detail="studio")=>{
       mobile:{theta:-.51,phi:1.17,span:138,frameWidth:151}}
   };
   root.userData.starFerry=spec;
+  // The model's origin is the pier datum, below the promenade the map stands on.
+  root.userData.mapDatum=-spec.base;
   root.userData.setPreviewView=id=>{
     lights.visible=!map&&id==="night";
     hk.strength.value=id==="night"?.12:1;

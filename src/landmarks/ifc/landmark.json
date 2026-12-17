@@ -40,5 +40,6 @@
   ],
   "closeUp": [57,34,80],
   "scenery": ["entrance_forecourt"],
-  "mapShot": [0,-16,-128,62,18.86]
+  "mapShot": [0,-16,-128,62,18.86],
+  "viewerLight": {"study":true}
 }

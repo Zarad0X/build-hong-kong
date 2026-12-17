@@ -37,5 +37,6 @@
     ["night","夜間燈光"]
   ],
   "scenery": ["tsingma_landscape","tsingma_lighting","tsingma_scene_traffic"],
-  "shadows": true
+  "shadows": true,
+  "viewerLight": {"noShadowViews":["orbit","elevation","night","tsingyi"],"reach":{"*":153,"section":37,"rail":46},"near":16,"far":590,"follow":"xyz"}
 }

@@ -18,6 +18,9 @@ import {mkdir, readFile, writeFile} from "node:fs/promises";
 import path from "node:path";
 import {openPage, serve} from "./browser.mjs";
 import {atlasRoutes, lintRegistry, loadRegistry, root, slug, source} from "./registry.mjs";
+import {atlasContext} from "./sandbox.mjs";
+import {mapCost, newLandmark, overBudget, readBudget, sceneryOf} from "./budget.mjs";
+import {checkNote, legacyNotes} from "./notes.mjs";
 
 const read=file=>readFile(path.join(root,file),"utf8");
 const write=(file,content,options)=>writeFile(path.join(root,file),content,options);
@@ -183,6 +186,19 @@ async function inspect(id){
   const errors=[],warnings=[],notes=[];
   const lint=await lintRegistry(id);
   errors.push(...lint.errors);warnings.push(...lint.warnings);
+  // The distant model's cost against tools/map-budget.json, measured in Node as npm test does.
+  try{
+    const ctx=await atlasContext();
+    await ctx.HK_LOADER.load(id,"map");
+    const cost=await mapCost(ctx,place,sceneryOf(lint.places));
+    const budget=await readBudget(),recorded=budget[id];
+    notes.push(`budget  distant model ${cost.triangles} triangles, ${cost.drawCalls} draw calls, ${cost.scriptKB} KB of map scripts; `+
+      (recorded?`recorded ${recorded.triangles} / ${recorded.drawCalls} / ${recorded.scriptKB}`:`a new landmark may have ${newLandmark.triangles} / ${newLandmark.drawCalls} / ${newLandmark.scriptKB}`));
+    errors.push(...overBudget(id,cost,budget));
+  }catch(error){errors.push(`${id}: the distant model did not build from src/landmarks/${id}/ alone. ${error.message.split("\n")[0]}`);}
+  const note=await checkNote(id);
+  if(legacyNotes.has(id)) warnings.push(...note.errors.slice(0,1).map(line=>`${line} (older note; bringing it into the template's form is welcome)`));
+  else{errors.push(...note.errors);warnings.push(...note.warnings);}
   if(!place.closeUp) errors.push(`${id}: no "closeUp" in src/landmarks/${id}/landmark.json, so the map never swaps in the finished exterior and the landmark stays flat when approached. Add closeUp:[<widest side in metres>, 30, 78] and build the "mapExterior" detail. See docs/architecture.md.`);
   const folder=path.join("shots",id);
   await mkdir(path.join(root,folder),{recursive:true});
@@ -296,9 +312,7 @@ function judge(place,stats,warnings,notes){
   if(Math.abs(top-place.height)/place.height>.15) warnings.push(`${id}: the model is ${top.toFixed(1)} m tall but landmark.json says height ${place.height}. Correct whichever is wrong.`);
   const footprint=Math.max(map.max[0]-map.min[0],map.max[2]-map.min[2]);
   if(footprint/place.breadth>1.8||footprint/place.breadth<.55) warnings.push(`${id}: the map model spans ${footprint.toFixed(0)} m but landmark.json says breadth ${place.breadth}. breadth frames the viewer, so keep it close to the widest side.`);
-  if(map.triangles>450000) warnings.push(`${id}: the map model has ${map.triangles} triangles. Dozens of landmarks share the map, so aim well under 450,000 and keep fine detail for the viewer.`);
   if(map.triangles>viewer.triangles*1.02) warnings.push(`${id}: the map model is heavier than the viewer model.`);
-  if(map.meshes>1500) warnings.push(`${id}: the map model has ${map.meshes} separate meshes. Share geometries and materials, or use InstancedMesh, so they can be merged.`);
   for(const [view] of place.views??[]) if(view!=="orbit"&&!viewer.views.includes(view))
     warnings.push(`${id}: view "${view}" is listed in landmark.json but the generator's detailViews has no camera for it, so it shows the default framing.`);
 }
@@ -881,7 +895,8 @@ Next:
   npm start                    then open http://127.0.0.1:8765/#${id}
   npm run inspect -- ${id}     measurements, checks and screenshots in shots/${id}/
   npm run thumb -- ${id}       once it looks right, for the list thumbnail
-  npm test                     before opening a pull request`);
+  studio/landmarks/${id}.md    the working note: evidence, facts with sources, comparisons. npm test checks it.
+  npm run ready                before opening a pull request: every check, and a drafted description`);
 }
 
 const [command,...args]=process.argv.slice(2);

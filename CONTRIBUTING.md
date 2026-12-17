@@ -21,6 +21,8 @@ The standard is simple to state: **the model should match the real place as exac
 5. **Close the differences**, and compare again.
 6. **Record** what it rests on, what is still unverified, and what you learned.
 
+Steps 2 to 6 live in the working note `studio/landmarks/<id>.md`, in the form of [the template](studio/templates/landmark.md); `npm run new` creates it. `npm test` checks that every evidence row has a link and every fact names its source and whether the model matches, with no 待填 placeholders left. `npm run studio -- notes <id>` runs the same check on its own.
+
 Partial work is welcome if it says honestly how far it got.
 
 ## Tools
@@ -36,6 +38,7 @@ npm start                                                 # http://127.0.0.1:876
 npm run inspect -- blue-house                             # six-view sheet, screenshots, measurements, checks
 npm run compare -- blue-house photo.jpg --bearing 200 --distance 40   # a photograph beside the model
 npm run thumb -- blue-house                               # the list thumbnail
+npm run ready                                             # every check CI runs, inspect, and a drafted PR description
 ```
 
 Run any of them without arguments to see its options. Output goes to `shots/<id>/`, which is not committed. The registry fields, generator conventions and every command are described in [docs/architecture.md](docs/architecture.md).
@@ -47,7 +50,7 @@ The tools are aids, not limits. `references`, `outline` and `context` each fetch
 - **No third-party files.** Photographs, drawings and meshes are for looking at. Record them as links; do not commit them, and do not upload a comparison image that contains someone else's photograph. Geometry and textures are generated in code.
 - **Signage and public art as they stand.** Permanent names and signs on a building may be depicted. Artworks permanently installed in public and part of a place's identity, such as a sculpture in a plaza, should be modelled too, as accurately as the evidence allows, with the artist and title credited in the notes. Use original placeholder artwork for posters and advertisements, which change.
 - **Stay in your own landmark.** A landmark is one folder, `src/landmarks/<id>/`: `landmark.json` (the register entry) and its scripts. Adding or changing a landmark never needs a file outside that folder, so pull requests do not collide. Do not add special cases for one landmark to `src/app.js`; describe it in `landmark.json` instead. Changes to shared code need their own explanation, and `npm test` rebuilds every landmark to show nothing else changed.
-- **Keep the map light.** Scripts only the close-up and the viewer need (large data tables, interiors, statues, terrain) go in `src/landmarks/<id>/close/`; they download only when someone comes near. `npm test` checks every file in the folder root is used by the distant model and tells you what to move.
+- **Keep the map light.** Scripts only the close-up and the viewer need (large data tables, interiors, statues, terrain) go in `src/landmarks/<id>/close/`; they download only when someone comes near. `npm test` checks every file in the folder root is used by the distant model and tells you what to move. The distant model also has a budget (triangles, draw calls, script size) in `tools/map-budget.json`; `npm run budget -- <id>` shows where yours stands. A new landmark gets 200,000 triangles, 150 draw calls and 100 KB; raising a recorded budget is allowed, but say why in the pull request.
 - **No screenshots in the repository.** Attach them to the pull request instead, and link them from notes. Committed images are limited to catalogue thumbnails, the page icon, the share card and `docs/images/`; `npm test` enforces it.
 - **Interface text in Traditional Chinese.**
 - **Fine on the map, not only in the viewer.** Most visitors look at a landmark by zooming in on the map. A generator builds three models: a light one for the distant map, and two full ones, for the map up close and for the viewer, which must look alike. `closeUp` in the registry entry turns this on, and `npm run inspect` checks it. See [docs/architecture.md](docs/architecture.md).

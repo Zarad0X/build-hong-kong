@@ -1,10 +1,12 @@
 // Kai Tak Stadium. Metres, with east at +X and south at +Z.
 // Plan envelope: OpenStreetMap way 609099609. Shell and roof: as-built Arup,
 // Hip Hing, Populous and IStructE photography; roof aperture: sbp technical data.
-window.buildKaiTakStadium=()=>{
+window.buildKaiTakStadium=detail=>{
   const T=window.THREE;
   const root=new T.Group();
   root.name="kai_tak_stadium";
+  const hk=window.makeHKFinishes(root,detail);
+  const distant=hk.far, exterior=hk.atlas;
   const group=(name,parent=root)=>{
     const result=new T.Group();
     result.name=name;
@@ -67,9 +69,9 @@ window.buildKaiTakStadium=()=>{
     southTie:material(0xa2adb3,.65,.24),
     doorFrame:material(0x3f4a50,.55,.23),
     tallGlass:material(0x38515a,.35,.15,{vertexColors:true,emissive:0x233234,emissiveIntensity:.14}),
-    glazedDoors:material(0x6d8c90,.25,.24,{transparent:true,opacity:.28,depthWrite:false,side:T.DoubleSide}),
+    glazedDoors:material(0x77939b,.25,.24,{transparent:true,opacity:.36,depthWrite:false,side:T.DoubleSide}),
     gateFloor:material(0xa4927f,.82),
-    gateWall:material(0xa38564,.83,.08,{emissive:0x53371f,emissiveIntensity:.30}),
+    gateWall:material(0x925939,.75,.08,{emissive:0x53371f,emissiveIntensity:.30}),
     gateDevice:material(0x68413d,.78,.20),
     gateDisplay:material(0x395b53,.62,.11,{emissive:0x255146,emissiveIntensity:.58}),
     gateQueue:material(0x303335,.66,.26),
@@ -176,14 +178,11 @@ ${roughness}`);
       diffuseColor.rgb*=1.0+ktSheet*0.075+ktGrain(ktP,0.27)*0.07;
       `,`roughnessFactor=clamp(roughnessFactor+ktSheet*0.11,0.48,0.93);`);
   }
-  for(const pane of [m.panelGlass,m.southPane,m.tallGlass,m.glazedDoors]){
-    finish(pane,"kai_tak_glazing_reflection",`
-      float ktMirror=pow(1.0-abs(dot(normalize(vNormal),normalize(vViewPosition))),2.2);
-      float ktCloud=ktGrain(vKtLocal*vec3(0.22,1.21,0.22),0.39);
-      diffuseColor.rgb = diffuseColor.rgb*(0.93+0.22*ktCloud+ktMirror*0.20)
-        +vec3(0.032,0.053,0.066)*ktMirror;
-    `);
-  }
+  hk.glass("south",m.southPane,.34,42,3.8);
+  hk.glass("slots",m.panelGlass,.25,30,1.9);
+  hk.glass("belt",m.tallGlass,.36,15,2.28);
+  hk.satin(m.silver,.33);
+  hk.satin(m.southFrame,.24);
 
   const faces=new Map();
   const batches=new Map();
@@ -305,7 +304,7 @@ ${roughness}`);
   }
 
   // Equal distances around the perimeter retain a consistent panel module.
-  const shellCols=400,shellRows=35;
+  const shellCols=distant?148:400,shellRows=distant?16:35;
   const belt=[0];
   for(let i=1;i<=1440;i++){
     const a=i/1440*TAU, prior=(i-1)/1440*TAU;
@@ -320,7 +319,7 @@ ${roughness}`);
     angles.push((cursor-1+ratio)/1440*TAU);
   }
   angles.push(TAU);
-  const cobalt=c(0x667eb9),periwinkle=c(0x7e86bc),lavender=c(0xb197bc);
+  const cobalt=c(0x365bbd),periwinkle=c(0x6b75ce),lavender=c(0xcb9fd2);
   const shellSilver=c(0xabb8ce),teal=c(0x5c93a5);
   const faceGlass=c(0x9bb4b6),southSky=c(0xc5ddeb),southLower=c(0x4e6981);
   const rimTriangles=[];
@@ -329,7 +328,7 @@ ${roughness}`);
     const blush=Math.exp(-Math.pow((t-.71-.19*Math.cos(2*a+.6))*4.6,2));
     const cool=Math.exp(-Math.pow((t-.4+.12*Math.sin(2.9*a))*3.8,2));
     return cobalt.clone().lerp(periwinkle,ripple)
-      .lerp(teal,Math.max(0,cool*.40*(.65+.36*Math.sin(3*a+.73))))
+      .lerp(teal,Math.max(0,cool*.24*(.65+.36*Math.sin(3*a+.73))))
       .lerp(lavender,blush*.79)
       .lerp(shellSilver,Math.pow(t,11)*.38)
       .multiplyScalar(.94+.12*seed);
@@ -339,8 +338,12 @@ ${roughness}`);
     for(let j=0;j<shellRows;j++){
       const a0=angles[i],a1=angles[i+1];
       const t0=j/shellRows,t1=(j+1)/shellRows;
-      const cells=[[a0,t0],[a1,t0],[a1,t1],[a0,t1]];
-      const right=(i+j)%2===0;
+      // IStructE panel photograph: alternating half-height offsets on
+      // neighbouring vertical rails. Keep the two edge rings continuous.
+      const shift=t=>t===0||t===1?t:t+.5/shellRows;
+      const right=i%2===1;
+      const cells=right?[[a0,shift(t0)],[a1,t0],[a1,t1],[a0,shift(t1)]]
+        :[[a0,t0],[a1,shift(t0)],[a1,shift(t1)],[a0,t1]];
       const pieces=right?[[0,2,1],[0,3,2]]:[[0,3,1],[1,3,2]];
       for(let k=0;k<2;k++){
         const indices=pieces[k];
@@ -360,10 +363,14 @@ ${roughness}`);
           }
           continue;
         }
+        if(distant){
+          tri(envelope,m.shell,...coords.map(([u,w])=>shellPoint(u,w)),coatedPanel(a,t,rand));
+          continue;
+        }
         const seams=coords.map(([theta,height])=>shellPoint(theta,height,-.073));
         const shade=coatedPanel(a,t,rand).multiplyScalar(.985+rand*.028);
-        tri(envelope,m.substrate,...seams,shade.clone().multiplyScalar(.47+.12*rand));
-        const inset=.020+.010*rand;
+        tri(envelope,m.substrate,...seams,shade.clone().multiplyScalar(.19+.10*rand));
+        const inset=.029+.006*rand;
         const offset=.022+.031*(rand-.5);
         const center=shellPoint(a,t,offset);
         const detail=coords.map(([theta,height],corner)=>
@@ -371,17 +378,19 @@ ${roughness}`);
         panelCount++;
         const perforated=j<23&&aperture.power<2.8&&rand<.48;
         if(perforated){
-          const notch=detail.map(point=>point.clone().lerp(center,.145));
+          const notch=detail.map(point=>point.clone().lerp(center,.115));
+          const recessed=notch.map(p=>p.clone().lerp(shellPoint(a,t,-.59),.153));
           for(let l=0;l<3;l++){
             const next=(l+1)%3,far=(l+2)%3;
             quad(envelope,m.shell,detail[l],detail[next],notch[next],notch[l],shade);
+            quad(shellDetails,m.folds,notch[l],recessed[l],recessed[next],notch[next],shade.clone().multiplyScalar(.4));
             for(const span of [1/3,2/3]){
               const from=notch[l].clone().lerp(notch[next],span);
               const to=notch[l].clone().lerp(notch[far],span);
               rod(shellDetails,m.grille,from,to,.039,.043);
             }
           }
-          tri(envelope,m.perforation,...notch.map(point=>point.clone().lerp(shellPoint(a,t,-.27),.08)));
+          tri(envelope,m.perforation,...recessed);
         } else if(j<15&&aperture.power<3.4&&rand>.82){
           const apex=shellPoint(a,t,.15+.17*rand);
           for(let l=0;l<3;l++) tri(envelope,m.shell,detail[l],detail[(l+1)%3],apex,shade);
@@ -415,7 +424,7 @@ ${roughness}`);
       const found=windowDistance(a,t);
       return found.south===entry&&found.power<1.04;
     };
-    const step=.014;
+    const step=distant?.061:.014;
     for(let i=0;i<=bays;i++){
       const a=mix(aMin,aMax,i/bays);
       for(let t=tMin;t<tMax;t+=step){
@@ -512,7 +521,7 @@ ${roughness}`);
     const x=r*Math.cos(a),z=r*Math.sin(a);
     return v(x,fixedY(x,z),z);
   }
-  const roofSlices=300;
+  const roofSlices=distant?96:300;
   for(let i=0;i<roofSlices;i++){
     const a0=i/roofSlices*TAU,a1=(i+1)/roofSlices*TAU;
     for(let row=0;row<16;row++){
@@ -650,7 +659,7 @@ ${roughness}`);
         quad(leaf,m.trench,p,bottom0,bottom1,n,undefined,width===.18?sign>0:sign<0);
       }
     }
-    for(let z=-71;z<72;z+=1.93){
+    if(!distant) for(let z=-71;z<72;z+=1.93){
       for(let x=.4;x<43.1;x+=1.75){
         const start=leafPoint(sign,x,z).add(v(0,.045,0));
         const end=leafPoint(sign,Math.min(x+1.75,43.5),z).add(v(0,.045,0));
@@ -681,73 +690,6 @@ ${roughness}`);
     rod(roofSeal,m.trench,a,b,.41,.67);
   }
 
-  // Two orthogonal pairs of main trusses bear on four corner cores. The chords
-  // and diagonals are visible from the field, under the closed leaves and open roof.
-  function truss(start,end,top0,mid,bottom0,bays){
-    const point=(i,upper)=>{
-      const t=i/bays;
-      const p=start.clone().lerp(end,t);
-      p.y=upper?top0+mid*Math.sin(Math.PI*t):bottom0+1.3*Math.sin(Math.PI*t);
-      return p;
-    };
-    for(let i=0;i<bays;i++){
-      const a=point(i,true),b=point(i+1,true),d=point(i,false),e=point(i+1,false);
-      rod(structure,m.truss,a,b,.58,.67,true);
-      rod(structure,m.truss,d,e,.61,.66,true);
-      rod(structure,m.truss,a,d,.27,.27,true);
-      rod(structure,m.truss,i%2===0?a:b,i%2===0?e:d,.37,.37,true);
-      if(i%3===0) rod(structure,m.truss,b,d,.17,.17,true);
-    }
-  }
-  for(const side of [-1,1]){
-    truss(v(-91,0,side*71.6),v(91,0,side*71.6),57.4,4.4,51.2,17);
-    truss(v(side*45.4,0,-86),v(side*45.4,0,86),58.9,2.1,50.7,16);
-    for(const x of [-78,78]){
-      box(structure,m.plinth,x,32,side*79,6.0,51,7.1);
-      box(structure,m.bearing,x,54.5,side*79,8.2,2.8,9.2);
-    }
-    for(let z=-80;z<=80;z+=8.6){
-      rod(structure,m.truss,v(side*45.4,51.6,z),v(side*89.4,56.1,z),.38,.39);
-      rod(structure,m.bearing,v(side*46.2,53.9,z),v(side*91.4,57.1,z),.25,.21);
-    }
-    for(let x=-72;x<=72;x+=8.6){
-      rod(structure,m.truss,v(x,52.5,side*71.4),v(x,59.7,side*110),.28,.29);
-    }
-  }
-
-  // Pitch and the stepped bowl are visible in the open-roof study.
-  for(let i=0;i<18;i++){
-    const turf=c(i%2===0?0x71994e:0x638848);
-    flat(interior,m.pitch,-41.5,41.5,-59+i*6.55,-59+(i+1)*6.55,.20,turf);
-  }
-  function paint(x0,x1,z0,z1){
-    flat(interior,m.pitchLine,x0,x1,z0,z1,.214);
-  }
-  paint(-34,-33.86,-52.57,52.57);
-  paint(33.86,34,-52.57,52.57);
-  paint(-34,34,-52.57,-52.43);
-  paint(-34,34,52.43,52.57);
-  paint(-34,34,-.07,.07);
-  for(let i=0;i<96;i++){
-    const a=i/96*TAU,b=(i+1)/96*TAU;
-    const point=(t,r)=>v(Math.cos(t)*r,.216,Math.sin(t)*r);
-    quad(interior,m.pitchLine,point(a,9.10),point(b,9.10),point(b,9.23),point(a,9.23));
-  }
-  for(const sign of [-1,1]){
-    for(const [w,d] of [[20.16,16.5],[9.16,5.5]]){
-      const a=sign*52.5,b=sign*(52.5-d);
-      paint(-w,-w+.13,Math.min(a,b),Math.max(a,b));
-      paint(w-.13,w,Math.min(a,b),Math.max(a,b));
-      paint(-w,w,b-.067,b+.067);
-    }
-    const z=52.5*sign;
-    const goalLeft=v(-3.66,2.44,z),goalRight=v(3.66,2.44,z);
-    rod(interior,m.pitchLine,goalLeft,goalRight,.108,.108);
-    for(const g of [goalLeft,goalRight]){
-      rod(interior,m.pitchLine,g,v(g.x,.21,z),.098,.098);
-      rod(interior,m.pitchLine,g,v(g.x,.21,z+2.15*sign),.075,.075);
-    }
-  }
   function bowlPoint(a,rx,rz,y){
     const x=Math.cos(a),z=Math.sin(a);
     const upperSouth=distAngle(a,southAngle);
@@ -755,47 +697,118 @@ ${roughness}`);
     return v(Math.sign(x)*Math.pow(Math.abs(x),.59)*rx,y-drop,
       Math.sign(z)*Math.pow(Math.abs(z),.59)*rz);
   }
-  const seats=[c(0x9b314f),c(0xc14657),c(0x7e354a),c(0x9d505b),c(0x533b56)];
-  const stairColor=c(0xa8a29f);
-  const bowlBands=[
-    {steps:24,rx:43,rz:60,dx:1.03,dz:1.02,y:1.6,step:.465},
-    {steps:9,rx:70.2,rz:86.7,dx:.92,dz:.98,y:17.2,step:.63},
-    {steps:21,rx:82.0,rz:98.6,dx:.76,dz:.83,y:26.2,step:.733}
-  ];
-  const seatSections=168;
-  for(const band of bowlBands){
-    for(let row=0;row<band.steps;row++){
-      const y=band.y+row*band.step,rx=band.rx+row*band.dx,rz=band.rz+row*band.dz;
-      for(let i=0;i<seatSections;i++){
-        const a=i/seatSections*TAU,b=(i+1)/seatSections*TAU;
-        if(band.y>16&&distAngle((a+b)*.5,southAngle)<.56) continue;
-        const p=(theta,k,height)=>bowlPoint(theta,rx+k*band.dx,rz+k*band.dz,height);
-        const aisle=i%8===0;
-        const u=.12+.035*hash(i,row);
-        const shade=stairColor.clone().multiplyScalar(aisle?.95:.80+hash(i,row)*.18);
-        quad(interior,m.seatTerrace,p(a,0,y),p(b,0,y),p(b,1,y),p(a,1,y),shade);
-        quad(interior,m.seatTerrace,p(a,0,y),p(a,0,y-band.step),p(b,0,y-band.step),p(b,0,y),shade);
-        if(aisle){
-          if(row%5===0) rod(interior,m.concourseRail,p(a,.24,y+.83),p(a,.24,y),.088,.088);
-          continue;
-        }
-        const left=mix(a,b,u),right=mix(a,b,1-u);
-        const seat=seats[Math.floor(hash(row,i)*seats.length)];
-        quad(interior,m.seatBack,p(left,.59,y+.20),p(right,.59,y+.20),
-          p(right,.79,y+.61),p(left,.79,y+.61),seat);
-        quad(interior,m.seatBack,p(left,.36,y+.22),p(left,.61,y+.22),
-          p(right,.61,y+.22),p(right,.36,y+.22),seat,true);
+  // Both map layers show the roof closed. The bowl and trusses
+  // are only revealed by the interactive roof study.
+  if(!distant&&!exterior){
+    // Two orthogonal pairs of main trusses bear on four corner cores. The chords
+    // and diagonals are visible from the field, under the closed leaves and open roof.
+    function truss(start,end,top0,mid,bottom0,bays){
+      const point=(i,upper)=>{
+        const t=i/bays;
+        const p=start.clone().lerp(end,t);
+        p.y=upper?top0+mid*Math.sin(Math.PI*t):bottom0+1.3*Math.sin(Math.PI*t);
+        return p;
+      };
+      for(let i=0;i<bays;i++){
+        const a=point(i,true),b=point(i+1,true),d=point(i,false),e=point(i+1,false);
+        rod(structure,m.truss,a,b,.58,.67,true);
+        rod(structure,m.truss,d,e,.61,.66,true);
+        rod(structure,m.truss,a,d,.27,.27,true);
+        rod(structure,m.truss,i%2===0?a:b,i%2===0?e:d,.37,.37,true);
+        if(i%3===0) rod(structure,m.truss,b,d,.17,.17,true);
       }
     }
-    for(let i=0;i<seatSections;i++){
-      const a=i/seatSections*TAU,b=(i+1)/seatSections*TAU;
-      if(band.y>16&&distAngle((a+b)*.5,southAngle)<.59) continue;
-      const front=bowlPoint(a,band.rx,band.rz,band.y-.11),next=bowlPoint(b,band.rx,band.rz,band.y-.11);
-      rod(interior,m.fasciaLip,front,next,.20,.18);
-      quad(interior,m.fascia,front,front.clone().add(v(0,-1.9,0)),next.clone().add(v(0,-1.9,0)),next);
-      if(i%8===0){
-        const p=front.clone().lerp(next,.5).add(v(0,1.22,0));
-        box(interior,m.tunnel,p.x,p.y,p.z,3.6,2.32,2.9,-a);
+    for(const side of [-1,1]){
+      truss(v(-91,0,side*71.6),v(91,0,side*71.6),57.4,4.4,51.2,17);
+      truss(v(side*45.4,0,-86),v(side*45.4,0,86),58.9,2.1,50.7,16);
+      for(const x of [-78,78]){
+        box(structure,m.plinth,x,32,side*79,6.0,51,7.1);
+        box(structure,m.bearing,x,54.5,side*79,8.2,2.8,9.2);
+      }
+      for(let z=-80;z<=80;z+=8.6){
+        rod(structure,m.truss,v(side*45.4,51.6,z),v(side*89.4,56.1,z),.38,.39);
+        rod(structure,m.bearing,v(side*46.2,53.9,z),v(side*91.4,57.1,z),.25,.21);
+      }
+      for(let x=-72;x<=72;x+=8.6){
+        rod(structure,m.truss,v(x,52.5,side*71.4),v(x,59.7,side*110),.28,.29);
+      }
+    }
+
+    // Pitch and the stepped bowl are visible in the open-roof study.
+    for(let i=0;i<18;i++){
+      const turf=c(i%2===0?0x71994e:0x638848);
+      flat(interior,m.pitch,-41.5,41.5,-59+i*6.55,-59+(i+1)*6.55,.20,turf);
+    }
+    function paint(x0,x1,z0,z1){
+      flat(interior,m.pitchLine,x0,x1,z0,z1,.214);
+    }
+    paint(-34,-33.86,-52.57,52.57);
+    paint(33.86,34,-52.57,52.57);
+    paint(-34,34,-52.57,-52.43);
+    paint(-34,34,52.43,52.57);
+    paint(-34,34,-.07,.07);
+    for(let i=0;i<96;i++){
+      const a=i/96*TAU,b=(i+1)/96*TAU;
+      const point=(t,r)=>v(Math.cos(t)*r,.216,Math.sin(t)*r);
+      quad(interior,m.pitchLine,point(a,9.10),point(b,9.10),point(b,9.23),point(a,9.23));
+    }
+    for(const sign of [-1,1]){
+      for(const [w,d] of [[20.16,16.5],[9.16,5.5]]){
+        const a=sign*52.5,b=sign*(52.5-d);
+        paint(-w,-w+.13,Math.min(a,b),Math.max(a,b));
+        paint(w-.13,w,Math.min(a,b),Math.max(a,b));
+        paint(-w,w,b-.067,b+.067);
+      }
+      const z=52.5*sign;
+      const goalLeft=v(-3.66,2.44,z),goalRight=v(3.66,2.44,z);
+      rod(interior,m.pitchLine,goalLeft,goalRight,.108,.108);
+      for(const g of [goalLeft,goalRight]){
+        rod(interior,m.pitchLine,g,v(g.x,.21,z),.098,.098);
+        rod(interior,m.pitchLine,g,v(g.x,.21,z+2.15*sign),.075,.075);
+      }
+    }
+    const seats=[c(0x9b314f),c(0xc14657),c(0x7e354a),c(0x9d505b),c(0x533b56)];
+    const stairColor=c(0xa8a29f);
+    const bowlBands=[
+      {steps:24,rx:43,rz:60,dx:1.03,dz:1.02,y:1.6,step:.465},
+      {steps:9,rx:70.2,rz:86.7,dx:.92,dz:.98,y:17.2,step:.63},
+      {steps:21,rx:82.0,rz:98.6,dx:.76,dz:.83,y:26.2,step:.733}
+    ];
+    const seatSections=168;
+    for(const band of bowlBands){
+      for(let row=0;row<band.steps;row++){
+        const y=band.y+row*band.step,rx=band.rx+row*band.dx,rz=band.rz+row*band.dz;
+        for(let i=0;i<seatSections;i++){
+          const a=i/seatSections*TAU,b=(i+1)/seatSections*TAU;
+          if(band.y>16&&distAngle((a+b)*.5,southAngle)<.56) continue;
+          const p=(theta,k,height)=>bowlPoint(theta,rx+k*band.dx,rz+k*band.dz,height);
+          const aisle=i%8===0;
+          const u=.12+.035*hash(i,row);
+          const shade=stairColor.clone().multiplyScalar(aisle?.95:.80+hash(i,row)*.18);
+          quad(interior,m.seatTerrace,p(a,0,y),p(b,0,y),p(b,1,y),p(a,1,y),shade);
+          quad(interior,m.seatTerrace,p(a,0,y),p(a,0,y-band.step),p(b,0,y-band.step),p(b,0,y),shade);
+          if(aisle){
+            if(row%5===0) rod(interior,m.concourseRail,p(a,.24,y+.83),p(a,.24,y),.088,.088);
+            continue;
+          }
+          const left=mix(a,b,u),right=mix(a,b,1-u);
+          const seat=seats[Math.floor(hash(row,i)*seats.length)];
+          quad(interior,m.seatBack,p(left,.59,y+.20),p(right,.59,y+.20),
+            p(right,.79,y+.61),p(left,.79,y+.61),seat);
+          quad(interior,m.seatBack,p(left,.36,y+.22),p(left,.61,y+.22),
+            p(right,.61,y+.22),p(right,.36,y+.22),seat,true);
+        }
+      }
+      for(let i=0;i<seatSections;i++){
+        const a=i/seatSections*TAU,b=(i+1)/seatSections*TAU;
+        if(band.y>16&&distAngle((a+b)*.5,southAngle)<.59) continue;
+        const front=bowlPoint(a,band.rx,band.rz,band.y-.11),next=bowlPoint(b,band.rx,band.rz,band.y-.11);
+        rod(interior,m.fasciaLip,front,next,.20,.18);
+        quad(interior,m.fascia,front,front.clone().add(v(0,-1.9,0)),next.clone().add(v(0,-1.9,0)),next);
+        if(i%8===0){
+          const p=front.clone().lerp(next,.5).add(v(0,1.22,0));
+          box(interior,m.tunnel,p.x,p.y,p.z,3.6,2.32,2.9,-a);
+        }
       }
     }
   }
@@ -1253,6 +1266,12 @@ ${roughness}`);
     plantingBed(x,y,z,angle,31+i,9.2,3.29,i%3===0?"sparse":i%3===1?"narrow":"broad");
   }
 
+  if(distant){
+    for(const extra of [roofDetails,shellDetails,plantingDetails,stairDetails,gateDetails]){
+      faces.delete(extra);
+      batches.delete(extra);
+    }
+  }
   for(const [target,set] of faces){
     for(const [mat,data] of set){
       const geometry=new T.BufferGeometry();
@@ -1288,6 +1307,8 @@ ${roughness}`);
     harbour:{target:[9,25,54],theta:.23,phi:1.48,span:130,frameWidth:281,exposure:1.03},
     entrance:{target:[-14.6,10.17,-128.50],theta:2.55,phi:1.625,distance:14.0,fieldOfView:69,exposure:1.13},
     facade:{target:[106,19.6,15.4],theta:1.32,phi:1.66,distance:42,fieldOfView:54,exposure:1.11},
+    louvers:{target:[103,17.8,31],theta:1.12,phi:1.70,distance:20,fieldOfView:47,exposure:1.09},
+    doors:{target:[-18.6,8.9,-128.4],theta:2.8,phi:1.73,distance:7.7,fieldOfView:54,exposure:1.17},
     garden:{target:[-59.8,5.9,148.8],theta:-.39,phi:1.58,distance:29.6,fieldOfView:61,exposure:1.12},
     roofdetail:{target:[41,63,90],theta:.62,phi:.95,distance:102,fieldOfView:49,exposure:1.07},
     roof:{target:[0,37,-11],theta:2.48,phi:.74,span:270,frameWidth:345,exposure:1.04}
@@ -1296,14 +1317,15 @@ ${roughness}`);
     const open=view==="roof";
     structure.visible=interior.visible=open;
     roofSeal.visible=!open;
-    const groundStudy=view==="harbour"||view==="garden"||view==="entrance"||view==="facade";
-    shellDetails.visible=groundStudy;
-    stairDetails.visible=plantingDetails.visible=view==="harbour"||view==="garden"||view==="facade";
-    gateDetails.visible=view==="entrance";
-    roofDetails.visible=open||view==="roofdetail";
+    // Exterior fittings must survive map batching before the user clicks.
+    shellDetails.visible=!distant;
+    stairDetails.visible=plantingDetails.visible=!distant;
+    gateDetails.visible=!distant;
+    roofDetails.visible=!distant;
     leafEast.position.x=open?43.50:0;
     leafWest.position.x=open?-43.50:0;
   };
   root.userData.setPreviewView("map");
+  hk.finish();
   return root;
 };

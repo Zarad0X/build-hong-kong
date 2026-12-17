@@ -123,7 +123,7 @@ window.HK_LANDMARKS = [
   },
   {
     id:"kaitak", name:"啟德主場館", english:"Kai Tak Stadium", district:"啟德", year:2025,
-    coordinates:[114.19735565,22.32221305], heading:0, height:67.4, breadth:282, color:"#8c9ad0", thumbnailVersion:2,
+    coordinates:[114.19735565,22.32221305], heading:0, height:67.4, breadth:282, closeUp:[85,40,114], color:"#8c9ad0", thumbnailVersion:3,
     shape:"幻彩鋁外殼包圍可開合屋頂，場館南端的大幅玻璃把視線引向維港。",
     credit:"Populous · 關善明建築師事務所 · Arup",
     sources:[["主場館官方資料","https://www.kaitaksportspark.com.hk/tc/venues-spaces/kai-tak-stadium"],
@@ -133,6 +133,7 @@ window.HK_LANDMARKS = [
       ["F 閘與入口實景","https://commons.wikimedia.org/wiki/File:Kai_tak_stadium_entrance.jpg"],
       ["官方閘口平面","https://hksevens.com/assets/uploads/uploads/images/250312_KTS-Map-General-Ticket-app-v2.8.pdf"],
       ["地圖輪廓","https://www.openstreetmap.org/way/609099609"]],
+    views:[["orbit","閉合屋頂"],["harbour","南看台玻璃幕牆"],["entrance","北面 F 閘"],["facade","珠光鋁板"],["louvers","三角通風格"],["doors","F 閘門扇"],["garden","種植與台階"],["roofdetail","屋面與光伏"],["roof","開頂結構"]],
     azimuth:2.45, focusZoom:15.7, pinBearing:30
   },
   {

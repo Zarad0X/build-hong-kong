@@ -48,7 +48,7 @@
 
 - [K11 MUSEA](http://127.0.0.1:8765/?building=k11) 按建築師平面與地圖落位。模型描繪裙樓兩翼、海濱通道、金立方和相接的一段星光大道。Art House 視角重建四樓售票大堂局部。[西側綠牆地圖近景](https://zarad0x.github.io/build-hong-kong/?map=k11&view=living)可見面向麗晶酒店的兩面植牆、退台、入口雨棚和棕櫚樹列。斜向葉帶與下緣依照片比例重建。[單體近景](https://zarad0x.github.io/build-hong-kong/?building=k11&view=living)可旋轉查看側面。
 - [香港文華東方酒店](http://127.0.0.1:8765/?building=mandarin) 按地圖定位塔樓、基座及遮打道天橋。客房幕牆、屋頂和干諾道門廊依酒店發佈的照片與街景近似建模。
-- [啟德主場館](http://127.0.0.1:8765/?building=kaitak) 預設顯示閉合屋頂。「開頂結構」展示 87 × 141 米的開口、鋼桁架、看台與球場。外殼的個別鋁板、屋頂機械與座位分區為照片近似。
+- [啟德主場館](http://127.0.0.1:8765/?building=kaitak) 預設顯示閉合屋頂。「開頂結構」展示 87 × 141 米的開口、鋼桁架、看台與球場。外殼的個別鋁板、屋頂機械與座位分區為照片近似。拉近地圖可看見鋁板錯縫、內凹通風格、F 閘門扇、屋面導軌和種植層。
 - [香港體育館（紅館）](http://127.0.0.1:8765/?building=coliseum) 以公佈剖面校準倒金字塔和平台標高，依現況實景重建白色立縫屋面與肋紋外殼、四色入口閘口、綠閘反光玻璃大堂與上翹樹形雨棚、西南旗杆列與樹群、暢運道落客側及紅磡站東側行人隧道口，並接入[地圖近景](https://zarad0x.github.io/build-hong-kong/?map=coliseum)與紅館夜景。詳見[量測與驗收](../studio/landmarks/coliseum.md)。
 - [戲曲中心](http://127.0.0.1:8765/?building=xiqu) 按 OSM 輪廓與建築師剖面配準 58.26 米穹頂與四角月洞門，重建斜向起伏銀灰鋁片、交叉白色帷幕肋條、半透發光朱紅／琥珀杏仁窗隙、廣東道木色台階、深紅穹頂內 19 排波浪銀白擋板及燈籠夜景，並接入[地圖近景](https://zarad0x.github.io/build-hong-kong/?map=xiqu)。詳見[量測與驗收](../studio/landmarks/xiqu.md)。
 - [香港故宮文化博物館](http://127.0.0.1:8765/?building=palace) 按 OSM 791245504 與許李嚴平剖面重建香檳金摺面鋁板、平滑底裙、鏽銅東中庭凸盒、九排銅釘朱紅正門、瓦當玻璃長廊與南中庭曲面扶欄大樓梯，遠景面數下降 95.5% 並接入[地圖近景](https://zarad0x.github.io/build-hong-kong/?map=palace)。詳見[量測與驗收](../studio/landmarks/palace.md)。

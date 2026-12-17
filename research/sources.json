@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "updated_on": "2026-12-13",
+ "updated_on": "2026-12-17",
  "lookup_notes": {
   "sources": "Selected publisher pages, drawings and galleries from the model register and modeling notes.",
   "reference_urls": "Other media and page URLs consulted while modelling. Third-party pages change over time and deep links may stop working.",
@@ -639,6 +639,11 @@
      "label": "地圖輪廓",
      "url": "https://www.openstreetmap.org/way/609099609",
      "kind": "map"
+    },
+    {
+     "label": "鋁板與通風口實景",
+     "url": "https://www.istructe.org/structural-awards/projects/2025/kai-tak-stadium,-kai-tak-sports-park/",
+     "kind": "page"
     }
    ],
    "tile_recipes": [],

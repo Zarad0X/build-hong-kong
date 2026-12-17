@@ -303,6 +303,12 @@
         "studio/landmarks/hopewell.md",
         "studio/evidence/hopewell-before-after.png"
       ]
+    },
+    {
+      "id": "kaitak",
+      "outcome": "pass",
+      "result": "2026-12-17 啟德。閉頂地圖不用建立看台，但切換時須顯示原來只在特寫才開啟的格柵、門扇和設備組。檢查預設可見性，單看三角面總數會漏掉被隱藏的組。地圖拾取、九個視角和手機模擬通過。",
+      "evidence": ["src/kai-tak-stadium.js", "studio/landmarks/kaitak.md"]
     }
   ]
 }

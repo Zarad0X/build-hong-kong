@@ -132,6 +132,7 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 
 ## 啟德主場館 · `kaitak`
 
+- [鋁板與通風口實景](<https://www.istructe.org/structural-awards/projects/2025/kai-tak-stadium,-kai-tak-sports-park/>)
 - [主場館官方資料](<https://www.kaitaksportspark.com.hk/tc/venues-spaces/kai-tak-stadium>)
 - [建築師照片](<https://populous.com/showcases/kai-tak-sports-park>)
 - [幕牆與開合屋頂](<https://www.arup.com/en-us/projects/kai-tak-stadium/>)

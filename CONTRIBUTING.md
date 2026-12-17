@@ -21,6 +21,8 @@ The standard is simple to state: **the model should match the real place as exac
 5. **Close the differences**, and compare again.
 6. **Record** what it rests on, what is still unverified, and what you learned.
 
+Steps 2 to 6 live in the working note `studio/landmarks/<id>.md`, in the form of [the template](studio/templates/landmark.md); `npm run new` creates it. `npm test` checks that every evidence row has a link and every fact names its source and whether the model matches, with no 待填 placeholders left. `npm run studio -- notes <id>` runs the same check on its own.
+
 Partial work is welcome if it says honestly how far it got.
 
 ## Tools

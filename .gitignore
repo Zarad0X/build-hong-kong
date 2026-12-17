@@ -3,7 +3,7 @@ site/
 .DS_Store
 shots/
 
-# Screenshots are linked from pull requests or the evidence release, never committed.
+# Screenshots are attached to pull requests and linked from notes, never committed.
 studio/**/*.png
 studio/**/*.jpg
 studio/**/*.jpeg

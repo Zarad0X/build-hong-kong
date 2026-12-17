@@ -8,10 +8,11 @@ import {spawnSync} from "node:child_process";
 async function fixture(t) {
   const dir = await mkdtemp(join(tmpdir(), "hk-studio-"));
   t.after(() => rm(dir, {recursive:true, force:true}));
-  for (const path of ["tools","studio/templates","studio/records","studio/landmarks"]) {
+  for (const path of ["tools","studio/templates","studio/records","studio/landmarks","src/landmarks"]) {
     await mkdir(join(dir,path), {recursive:true});
   }
-  await copyFile(new URL("./studio.mjs",import.meta.url),join(dir,"tools/studio.mjs"));
+  for (const file of ["studio.mjs","registry.mjs","notes.mjs"])
+    await copyFile(new URL("./"+file,import.meta.url),join(dir,"tools",file));
   const evidence = "studio/templates/landmark.md";
   await writeFile(join(dir,evidence), "# {{id}}");
   const call = (...args) => spawnSync(process.execPath, ["tools/studio.mjs",...args], {cwd:dir,encoding:"utf8"});

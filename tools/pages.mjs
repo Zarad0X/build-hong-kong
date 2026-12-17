@@ -16,8 +16,8 @@ globalThis.window = {};
 await import("../src/landmarks.js");
 const ids = window.HK_LANDMARKS.map(place => place.id);
 assert(ids.length && new Set(ids).size === ids.length, "Invalid landmark registry");
-const files = ["index.html", "icon.png", ...(await readdir(site)).filter(name => bundle.test(name))];
-assert.equal(files.length, 4, "Expected one JS and one CSS bundle");
+const files = ["index.html", "icon.png", "og.jpg", ...(await readdir(site)).filter(name => bundle.test(name))];
+assert.equal(files.length, 5, "Expected one JS and one CSS bundle");
 for (const folder of ["thumbs", "vendor"]) {
   for (const entry of await readdir(join(site, folder), {withFileTypes:true})) {
     assert(entry.isFile() && !entry.name.startsWith("."), "Unexpected asset in " + folder);

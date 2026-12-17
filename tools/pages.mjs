@@ -39,9 +39,17 @@ async function sync() {
   assert.equal(git("status","--porcelain","--untracked-files=all","--ignored","--",atlas,project), "", "Review pending website edits before syncing");
   const dest = join(root, atlas);
   const page = join(root, project);
-  await mkdir(join(dest,"landmarks"), {recursive:true});
-  for (const path of [dest, join(dest,"thumbs"), join(dest,"vendor"), join(dest,"landmarks"), page]) {
+  for (const path of [dest, join(dest,"thumbs"), join(dest,"vendor"), page]) {
     assert.equal(await realpath(path), path, "Unexpected symlink in website checkout");
+  }
+  await mkdir(join(dest,"landmarks"), {recursive:true});
+  assert.equal(await realpath(join(dest,"landmarks")), join(dest,"landmarks"), "Unexpected symlink in website checkout");
+  // Tabs opened before this deploy still hold the previous register and fetch its chunks on
+  // demand, so the chunks the deployed bundle names are kept for one more release.
+  const previous = new Set();
+  for (const name of await readdir(dest)) {
+    if (!/^landmarks\.[a-f0-9]{10}\.js$/.test(name)) continue;
+    for (const match of (await readFile(join(dest,name), "utf8")).matchAll(/landmarks\/([a-z0-9-]+\.(?:map|close)\.[a-f0-9]{10}\.js)/g)) previous.add(match[1]);
   }
   const original = await readFile(page, "utf8");
   let text = original;
@@ -63,9 +71,9 @@ async function sync() {
   for (const name of await readdir(dest)) {
     if (bundle.test(name) && !files.includes(name)) await unlink(join(dest,name));
   }
-  // Chunks from earlier builds are removed so the folder only holds what this build loads.
+  // Older chunks are removed: the folder holds what this build and the one before it load.
   for (const name of await readdir(join(dest,"landmarks"))) {
-    if (chunk.test(name) && !files.includes("landmarks/" + name)) await unlink(join(dest,"landmarks",name));
+    if (chunk.test(name) && !files.includes("landmarks/" + name) && !previous.has(name)) await unlink(join(dest,"landmarks",name));
   }
   if (text !== original) await writeFile(page,text);
   console.log(git("status","--short","--",atlas,project) || "Website checkout already matches.");

@@ -45,8 +45,7 @@
   const smallScreen=()=>matchMedia("(max-width: 760px)").matches;
   const duration=ms=>reduceMotion?0:ms;
 
-  // Viewer buttons: the table above for the first landmarks, otherwise the landmark's own
-  // `views` in landmark.json. Camera settings for each id come from the model's detailViews.
+  // Viewer buttons come from `views` in landmark.json (a district carries its own). Camera settings for each id come from the model's detailViews.
   const viewsOf=place=>place.views??[];
 
   function lighting(scene) {
@@ -468,7 +467,11 @@
           // The next few are fetched while this one builds, so idle time is not spent on the network.
           for(const place of rest.slice(1,4)) loader.prefetch(place.id,"map");
           const place=rest.shift();
-          fetchScripts(place).then(()=>{build(place);report();later();});
+          fetchScripts(place).then(()=>{
+            // The download may end after a zoom or flight has begun: wait for it rather than drop a frame.
+            if(map.isMoving()&&!inView(place)){rest.unshift(place);setTimeout(later,250);return;}
+            build(place);report();later();
+          });
         });
       }
       function step(){
@@ -490,7 +493,8 @@
     const siteFrustum=new T.Frustum(),siteEye=new T.Vector4();
     // The waterfront street model has its own paving and minor buildings.
     zones.push({x:sitePoint.x,z:sitePoint.z,cos:1,sin:0,minX:-246,maxX:679,minZ:-268,maxZ:111});
-    let ground,pending,retire,needed=false;
+    // After a failed download the street layer waits before trying again, instead of every frame.
+    let ground,pending,retire,needed=false,groundRetryAt=0;
     function syncGround(){
       needed=is3D&&map.getZoom()>=(ground?.visible?14.48:14.67)&&siteFrustum.setFromProjectionMatrix(camera.projectionMatrix).intersectsBox(siteBounds);
       if(ground){
@@ -501,10 +505,10 @@
           retire=null;
         },24000);
       }
-      if(!needed||ground||pending)return;
+      if(!needed||ground||pending||performance.now()<groundRetryAt)return;
       pending=setTimeout(async()=>{
         try{await Promise.all((waterfront.groundUses??[]).map(id=>window.HK_LOADER.load(id,"close")));}
-        catch(error){console.warn("尖沙咀街面未能載入",error);pending=null;return;}
+        catch(error){console.warn("尖沙咀街面未能載入",error);groundRetryAt=performance.now()+30000;pending=null;return;}
         pending=null;
         if(!needed||ground)return;
         ground=window.buildTstGround(true);
@@ -1195,6 +1199,8 @@
     if(!dialog.open)dialog.showModal();
     const message=document.getElementById("model-message");
     const show=()=>{
+      const canvas=stage.querySelector("canvas");
+      if(canvas)canvas.style.visibility="";
       try {
         studio ||= createStudio();
         studio.open(current,requestedView);
@@ -1209,6 +1215,9 @@
     const loader=window.HK_LOADER;
     modelRequest=current;
     if(loader.ready(current.id,"close")){show();return;}
+    // Hide the previous model until this one can replace it, so it never shows under the new title.
+    const canvas=stage.querySelector("canvas");
+    if(canvas)canvas.style.visibility="hidden";
     message.hidden=false;
     message.textContent="正在載入模型…";
     loader.load(current.id,"close").then(()=>{

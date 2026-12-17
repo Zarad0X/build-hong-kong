@@ -12,7 +12,7 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
   const frustum=new T.Frustum(),clip=new T.Vector4();
   const idle=window.requestIdleCallback?.bind(window)??(fn=>setTimeout(fn,16));
   const cancel=window.cancelIdleCallback?.bind(window)??clearTimeout;
-  let enhanced,level=0,pending=null,failed=false,loading=false;
+  let enhanced,level=0,pending=null,failed=false,loading=false,retryAt=0;
 
   function prepare(){
     pending=null;
@@ -21,7 +21,9 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
     const loader=window.HK_LOADER,id=target.place.id;
     if(!loader.ready(id,"close")){
       loading=true;
-      loader.load(id,"close").then(repaint,error=>{failed=true;console.warn(target.place.name+"保留遠景模型",error);}).finally(()=>{loading=false;});
+      // A failed download (offline, or a chunk replaced by a newer deploy) is retried after a pause;
+      // `failed` stays reserved for a generator that throws.
+      loader.load(id,"close").then(repaint,error=>{retryAt=performance.now()+30000;console.warn(target.place.name+"保留遠景模型",error);}).finally(()=>{loading=false;});
       return;
     }
     if(!cache.reserve(api))return;
@@ -95,7 +97,7 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
     if(pixels>0)base.userData.tick?.();
     if(!selected){stop();if(level)change(0);return}
     if(!enhanced){
-      if(pixels>=mid*.70&&!failed&&!loading&&pending===null&&cache.available()&&!busy?.())pending=idle(prepare,{timeout:220});
+      if(pixels>=mid*.70&&!failed&&!loading&&performance.now()>=retryAt&&pending===null&&cache.available()&&!busy?.())pending=idle(prepare,{timeout:220});
       if(pixels<mid*.60)stop();
       return;
     }

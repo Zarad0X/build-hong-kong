@@ -26,7 +26,7 @@ const join=async names=>{
 };
 
 const places=await loadRegistry();
-const chunks=new Map();
+const chunks=new Map(),bundled=new Map();
 for(const place of places){
   const files={};
   for(const tier of tiers){
@@ -36,7 +36,7 @@ for(const place of places){
     chunks.set(name,code);
     files[tier]=[name];
   }
-  place.bundled=files;
+  bundled.set(place.id,files);
 }
 
 let page=await readFile(path.join(source,"index.html"),"utf8");
@@ -45,7 +45,7 @@ const scripts=[...page.matchAll(tag)].map(match=>match[1]);
 if(!scripts.includes("registry.js")||!scripts.includes("loader.js")) throw new Error("src/index.html must load registry.js and loader.js");
 const parts=[];
 for(const name of scripts){
-  const code=name==="registry.js"?registryScript(places,place=>place.bundled):await readFile(path.join(source,name),"utf8");
+  const code=name==="registry.js"?registryScript(places,place=>bundled.get(place.id)):await readFile(path.join(source,name),"utf8");
   parts.push(await minify(name,code));
 }
 const bundle=parts.join("\n;\n")+"\n";

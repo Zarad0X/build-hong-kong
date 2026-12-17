@@ -30,13 +30,16 @@ async function listScripts(folder){
 // as paths relative to src/. A folder without landmark.json is reported, not skipped.
 export async function loadRegistry(){
   const folders=(await readdir(landmarksDir,{withFileTypes:true})).filter(entry=>entry.isDirectory()).map(entry=>entry.name).sort();
-  const places=[];
+  const places=[],incomplete=[];
   for(const folder of folders){
     const file=path.join(landmarksDir,folder,"landmark.json");
     let place;
     try{place=JSON.parse(await readFile(file,"utf8"));}
     catch(error){
-      throw new Error(error.code==="ENOENT"?`src/landmarks/${folder}/ has no landmark.json.`:`src/landmarks/${folder}/landmark.json is not valid JSON: ${error.message}`);
+      // A folder left behind by a branch switch or a half-finished `npm run new` must not take the
+      // dev atlas down: it is left out here, and lintRegistry (npm test) reports it.
+      if(error.code==="ENOENT"){incomplete.push(folder);continue;}
+      throw new Error(`src/landmarks/${folder}/landmark.json is not valid JSON: ${error.message}`);
     }
     if(!place||typeof place!=="object"||Array.isArray(place)) throw new Error(`src/landmarks/${folder}/landmark.json must hold one object.`);
     const scripts={
@@ -46,6 +49,7 @@ export async function loadRegistry(){
     places.push({...place,scripts});
     Object.defineProperty(places.at(-1),"folder",{value:folder,enumerable:false});
   }
+  Object.defineProperty(places,"incomplete",{value:incomplete,enumerable:false});
   places.sort((a,b)=>(number(a.order)?a.order:Infinity)-(number(b.order)?b.order:Infinity)||String(a.id).localeCompare(String(b.id)));
   return places;
 }
@@ -70,6 +74,7 @@ export async function lintRegistry(only){
   const errors=[],warnings=[];
   const places=await loadRegistry();
   const ids=new Set(places.map(place=>place.id));
+  for(const folder of places.incomplete) errors.push(`src/landmarks/${folder}/ has no landmark.json. Run npm run new, or delete the folder.`);
   const seen=new Set();
   for(const place of places){
     const id=place?.id;
@@ -123,7 +128,12 @@ export async function lintRegistry(only){
     }
     for(const entry of await readdir(path.join(landmarksDir,place.folder),{withFileTypes:true})){
       if(entry.name==="landmark.json"||entry.name.endsWith(".js")||entry.name.endsWith(".md")||entry.name.startsWith(".")) continue;
-      if(entry.isDirectory()&&entry.name==="close") continue;
+      if(entry.isDirectory()&&entry.name==="close"){
+        for(const inner of await readdir(path.join(landmarksDir,place.folder,"close"),{withFileTypes:true}))
+          if(!inner.name.startsWith(".")&&!(inner.isFile()&&inner.name.endsWith(".js")))
+            fail(`src/landmarks/${id}/close/${inner.name}: close/ holds scripts only; anything else is left out of the page and the build.`);
+        continue;
+      }
       fail(`src/landmarks/${id}/${entry.name}: a landmark folder holds landmark.json, scripts, close/ and notes only. Screenshots and references stay out of the repository.`);
     }
     if(!await exists(path.join(source,"thumbs",`${id}.png`))) fail(`src/thumbs/${id}.png is missing. Run: npm run thumb -- ${id}`);

@@ -12,7 +12,8 @@
     tian:window.buildTianTanBuddha,taio:window.buildTaiO,cm:window.buildCentralMarket,heritage:window.buildHeritage1881,
     lippo:window.buildLippoCentre,western:window.buildWesternMarket,choi:window.buildChoiHung,tsingma:window.buildTsingMa,nanlian:window.buildNanLianGarden,ferry:window.buildStarFerryPier,hopewell:window.buildHopewellCentre,
     "jardine":window.buildJardine,
-    plaza:window.buildPlaza
+    plaza:window.buildPlaza,
+    cfa:window.buildCfa
   };
   window.buildHongKongLandmark = (id, detail) => {
     const result = builders[id](detail);

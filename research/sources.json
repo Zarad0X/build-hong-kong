@@ -3507,6 +3507,54 @@
    ],
    "tile_recipes": [],
    "reference_urls": []
+  },
+  {
+   "id": "cfa",
+   "name_zh": "終審法院大樓",
+   "name_en": "Court of Final Appeal Building",
+   "status": "published",
+   "longitude": 114.1603575,
+   "latitude": 22.280912,
+   "model_heading_degrees": 105.7,
+   "sources": [
+    {
+     "label": "文物影響評估 第 2.7 節",
+     "url": "https://www.legco.gov.hk/yr11-12/chinese/panels/ajls/papers/aj0710cb4-47-1-ec.pdf#page=29",
+     "kind": "pdf"
+    },
+    {
+     "label": "古物古蹟辦事處",
+     "url": "https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_26/index.html",
+     "kind": "page"
+    },
+    {
+     "label": "正義女神尺寸",
+     "url": "https://app7.legco.gov.hk/rpdb/en/uploads/2002-2003/IN/IN26_02-03_20030520_en.pdf#page=4",
+     "kind": "pdf"
+    },
+    {
+     "label": "現址及入口",
+     "url": "https://www.hkcfa.hk/en/faqs/cfa_bldg/index.html",
+     "kind": "page"
+    },
+    {
+     "label": "西面與屋頂",
+     "url": "https://commons.wikimedia.org/wiki/File:Court_of_Final_Appeal_Building.jpg",
+     "kind": "page"
+    },
+    {
+     "label": "柱廊",
+     "url": "https://commons.wikimedia.org/wiki/File:Legislative_Council_building.JPG",
+     "kind": "page"
+    },
+    {
+     "label": "輪廓",
+     "url": "https://www.openstreetmap.org/way/42293414",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": []
   }
  ]
 }

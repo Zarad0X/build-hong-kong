@@ -34,5 +34,5 @@
 | 地圖熱旋轉幀時（手機模擬 `390×844`） | 中位 `16.6 ms`、p95 `17.8 ms`（近景僅建 1 次） |
 | 地圖直達與直接點選（`?map=wheel`） | 桌面與手機模擬皆懸停顯示「香港摩天輪」、點選直開單體，縮放與 2D/3D 正常 |
 | 單體 8 機位與 `rotate` 運轉動畫 | `harbour`、`rotate`、`cabin`、`deck`、`park`、`carousel`、`piers`、`night` 全部 0 錯 |
-| 前後對照與縮圖 | `studio/evidence/wheel-before-after.png`、`src/thumbs/wheel.png` |
+| 前後對照與縮圖 | [wheel-before-after.png](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/wheel-before-after.png)、`src/thumbs/wheel.png` |
 | 待驗項目 | 低階實體手機長時間瀏覽與滑動幀率（本機僅以 Chrome `390×844` 觸控模擬驗證） |

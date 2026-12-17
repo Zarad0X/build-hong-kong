@@ -6,4 +6,4 @@
 
 地圖近景 ?map=peak 呈現山體、車身及外殼，保持靜止。單體 ride 與 portal 分別沿模型 x=17–61、17–27 m 往返，時序為示意。前後軸決定傾角，六軸分別貼合軌面。初版林冠遮住鏡頭、地表穿出凹入口、末端路軌伸出切面，現已約束沿線淨空、壓低門前高程、縮短展示範圍。模型邊界仍是截面。
 
-[驗收與重拍](../tools/trio/README.md)含地圖、11 個單體機位、手機模擬與動畫。以中銀的近景可辨和主體可點為標準。[對照圖](../evidence/ridge-before-after.png)第一行。沒有現地複測或逐像素對位。
+[驗收與重拍](../tools/trio/README.md)含地圖、11 個單體機位、手機模擬與動畫。以中銀的近景可辨和主體可點為標準。[對照圖](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/ridge-before-after.png)第一行。沒有現地複測或逐像素對位。

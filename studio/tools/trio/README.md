@@ -1,6 +1,6 @@
 # M+、IFC 二期及 K11 MUSEA · 2026-12-13
 
-[三組同機位截圖](../../evidence/trio-before-after.png)左為 89167f2，右為本次精修，包含模型、材質及投影改動。舊版沒有的近景沿用新版相機重拍。只比較相同場景，戲院用兩版皆有的 arthouse。完整對照含 18 組，各含地圖和五個單體視角。
+[三組同機位截圖](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/trio-before-after.png)左為 89167f2，右為本次精修，包含模型、材質及投影改動。舊版沒有的近景沿用新版相機重拍。只比較相同場景，戲院用兩版皆有的 arthouse。完整對照含 18 組，各含地圖和五個單體視角。
 
 | 地標 | 遠景三角面 | 地圖近景三角面 | 桌面首次建立外觀 | 單體相機 |
 |---|---:|---:|---:|---:|
@@ -40,7 +40,7 @@ atlas.cjs 寫出中心、方位、俯角和縮放。shoot.cjs 記錄相機目標
 
 ## 第二組 · 滙豐總行、會展中心新翼、尖沙咀鐘樓
 
-2026-12-13 以更新過單體視窗的 13ac206 為基準。使用相同的工具、瀏覽器設定與輸出目錄約定，另開空目錄避免覆蓋前次截圖。[單體對照](../../evidence/harbour-before-after.png)由原生 WebGL 截圖組成。比較圖以香港 10 時 09 分固定兩版單體指針，實際走時另測。單體畫布 1408 × 789，地圖沿用相同的中心、俯角、方位及縮放。單體有獨立燈光，地圖保留日間外觀。
+2026-12-13 以更新過單體視窗的 13ac206 為基準。使用相同的工具、瀏覽器設定與輸出目錄約定，另開空目錄避免覆蓋前次截圖。[單體對照](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/harbour-before-after.png)由原生 WebGL 截圖組成。比較圖以香港 10 時 09 分固定兩版單體指針，實際走時另測。單體畫布 1408 × 789，地圖沿用相同的中心、俯角、方位及縮放。單體有獨立燈光，地圖保留日間外觀。
 
 | 地標 | 遠景三角面 | 近景三角面 | 單體視角 | 對照重點 |
 |---|---:|---:|---:|---|
@@ -73,7 +73,7 @@ blender -b --factory-startup -P studio/tools/roof-loft.py -- src/hkcec-roofs.js
 
 ## 凌霄閣、ICC、香港文華東方酒店 · 2026-12-13
 
-以 b5a31da 為起點。[同機位截圖](../../evidence/ridge-before-after.png)取自 18 組對照，左舊右新。舊版原有視角先拍攝，再借用新相機重拍新增近景。單體 1408 × 789、地圖 1372 × 890 視窗、手機模擬 390 × 844。比較的是各版本的成品，包括模型、燈光、投影與材質。地圖使用相同地理相機，底圖圖磚可能隨載入時間有差異。
+以 b5a31da 為起點。[同機位截圖](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/ridge-before-after.png)取自 18 組對照，左舊右新。舊版原有視角先拍攝，再借用新相機重拍新增近景。單體 1408 × 789、地圖 1372 × 890 視窗、手機模擬 390 × 844。比較的是各版本的成品，包括模型、燈光、投影與材質。地圖使用相同地理相機，底圖圖磚可能隨載入時間有差異。
 
 | 地標 | 地圖遠景面數 | 近景面數 | 單體視角 | 注意事項 |
 |---|---:|---:|---:|---|
@@ -100,7 +100,7 @@ unset RIDGE
 
 ## 尖沙咀海濱 · 2026-12-13
 
-基準 d2065c5。地圖以新版相機回放，單體用 1408 × 789 畫布，避免按鈕換行改變投影。[定稿三組對照](../../evidence/tst-before-after.png)及[街區地圖](../../evidence/tst-map.png)。桌面與手機模擬均測試四棟投影點選、12 個街區機位、41 個單體機位、暫停和重開。手機指 390 × 844 的 Chrome 觸控模擬，低階真機仍待驗。中銀另跑 studio/tools/archive/boc-v2 的 map-lod.cjs 與 verify.cjs。
+基準 d2065c5。地圖以新版相機回放，單體用 1408 × 789 畫布，避免按鈕換行改變投影。[定稿三組對照](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/tst-before-after.png)及[街區地圖](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/tst-map.png)。桌面與手機模擬均測試四棟投影點選、12 個街區機位、41 個單體機位、暫停和重開。手機指 390 × 844 的 Chrome 觸控模擬，低階真機仍待驗。中銀另跑 studio/tools/archive/boc-v2 的 map-lod.cjs 與 verify.cjs。
 
 T 為本目錄絕對路徑，HOST 與 OLD 分別指向新舊 site/，網址末尾保留斜線。先用 Blender 重建截面時須在倉庫根目錄執行，其他指令在空白輸出資料夾執行。
 

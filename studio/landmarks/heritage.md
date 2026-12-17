@@ -22,6 +22,6 @@ WGS84 原點 [114.16998349, 22.29545424]，建築登記朝向 -5.4°。單位為
 ## 驗收
 
 - piazza、chart、shops、cascade、banyan、fire、tower 等 15 個視角。 相機參數見生成器 detailViews。首版比較基準為 1cf58e3，桌面固定渲染區為 1408 × 789。新加單體以前版街區及地圖作比較。
-- [細部](../evidence/south-details.png) · [同機位對照](../evidence/south-before-after.png) · [地圖](../evidence/south-map.png) · [重跑](../tools/trio/README.md)
+- [細部](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/south-details.png) · [同機位對照](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/south-before-after.png) · [地圖](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/south-map.png) · [重跑](../tools/trio/README.md)
 - Chrome 桌面及 390 × 844 觸控模擬完成七處地標地圖點選、單體切換、近遠切換、地圖旋轉、深連結和重新開啟。非實機驗收，未涵蓋低階 GPU 或 Safari。
 - 舊街區未有兩棟獨立單體，新增後檢視巴士站及車庭的遮擋，檢查地圖目錄相機數值。退回單棟外觀可先移除 app.js levels 對應項。

@@ -11,7 +11,7 @@
 
 ## 與中銀、文華東方、ICC 對照
 
-- [同機位前後對照](../evidence/coliseum-before-after.png)（左 `5abca26`，右精修版），含 `?map=coliseum` 地圖近景與單體多視角。
+- [同機位前後對照](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/coliseum-before-after.png)（左 `5abca26`，右精修版），含 `?map=coliseum` 地圖近景與單體多視角。
 - **地圖近景（`?map=coliseum`）**：遠景由原本 198,584 面降至 37,632 面；拉近切入 `mapExterior`（294,044 面），完整顯示白色立縫屋面、肋紋倒金字塔、上翹樹形雨棚、反光綠閘大堂、旗杆列、柏樹與暢運道紅磚行人路。
 - **單體**：桌面及手機模擬支援 8 個視角，新增黃閘暢運道近景與演唱會紅館夜景（暖光洗亮倒金字塔肋紋底部、四色閘口與綠閘大堂）。
 
@@ -37,7 +37,7 @@
 
 | 場景 | 必查項 | 實際裝置、證據、結果、殘留問題 |
 |---|---|---|
-| 比例與定位 | 四面、斜俯視、屋頂、入口、修正斜道與護欄 | 通過（桌面 Chrome 1372×890 與手機模擬 390×844，見[對照圖](../evidence/coliseum-before-after.png)） |
+| 比例與定位 | 四面、斜俯視、屋頂、入口、修正斜道與護欄 | 通過（桌面 Chrome 1372×890 與手機模擬 390×844，見[對照圖](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/coliseum-before-after.png)） |
 | 近景與材質 | 倒錐肋紋、玻璃反射、雨棚挑尾、標字、樹葉著地、保安亭與藍閘淨空 | 通過；修正黃閘保安亭與北斜道間距、移正藍閘第三塊 B 牌免被 Deli-C 遮擋、補雙面暢運道街牌 |
 | 桌面與手機 | `?map=coliseum` 直達切入 LOD2、直接點樓開單體、8 個預設視角 `aria-pressed`、深連結、`2D/3D`、縮放回差、跨 3 棟快取回收重開 | 通過（桌面與 390×844 手機模擬，0 pageerror / 0 WebGL error） |
 | 特殊互動 | 紅館夜景切換與日間復原 | 通過（`setPreviewView` 重置發光與玻璃反射強度，關閉重開無串擾） |

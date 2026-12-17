@@ -6,10 +6,10 @@
 
 | 觀看方式 | 驗收重點 | 固定對照 |
 |---|---|---|
-| [直接在地圖看](https://zarad0x.github.io/build-hong-kong/?map=boc) | 遠看輪廓和比例正確。拉近、轉向後，能直接辨認立面層次、入口、字樣和周邊環境。檢查縮放過渡與點選。 | [地圖前後對照](../evidence/boc-map-lod.png) |
-| [打開單體](https://zarad0x.github.io/build-hong-kong/?building=boc) | 從正面、側背、屋頂到人眼高度，檢查構件相接、材質反光、入口進深與細節位置。用近照核實最具辨識度的部分。 | [單體前後對照](../evidence/boc-comparison.png) |
+| [直接在地圖看](https://zarad0x.github.io/build-hong-kong/?map=boc) | 遠看輪廓和比例正確。拉近、轉向後，能直接辨認立面層次、入口、字樣和周邊環境。檢查縮放過渡與點選。 | [地圖前後對照](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/boc-map-lod.png) |
+| [打開單體](https://zarad0x.github.io/build-hong-kong/?building=boc) | 從正面、側背、屋頂到人眼高度，檢查構件相接、材質反光、入口進深與細節位置。用近照核實最具辨識度的部分。 | [單體前後對照](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/boc-comparison.png) |
 
-依地標特點選擇最值得近看的細節。三角面數、玻璃效果、拆解功能和切換閾值都屬中銀個案。保留 [M+ 精修版](../evidence/mplus-geometry-refined.png)作屋頂、植栽與懸挑空間的專項參考。
+依地標特點選擇最值得近看的細節。三角面數、玻璃效果、拆解功能和切換閾值都屬中銀個案。保留 [M+ 精修版](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/mplus-geometry-refined.png)作屋頂、植栽與懸挑空間的專項參考。
 
 ## 精修前基準與資料
 
@@ -44,4 +44,4 @@
 - [地圖控制器](../../src/boc-map-lod.js)以塔身 52 m 水平跨度計算 CSS 像素。可見且達 21 px 才排空閒工作。30 px 換玻璃和天窗材質，78 px 換完整外觀網格與拾取清單，縮小到 64、24 px 以下分別退檔。未入鏡與 2D 仍用簡模。新舊模型只顯示其一，切換有回差，非全模型連續淡化。
 - 本站既有 Three.js 程序化模型及材質，無新增外部資產。mapExterior 保留外框、窗格、天窗、桅杆、門燈、招牌、兩側疊水、植栽及車廊。省去室內、活動拆面、夜景、室內燈與完整環境光貼圖，減少葉片，使用簡化門廊。反射依地圖相機投影和示意天際線，並非相鄰樓宇的即時鏡像。初試裙樓貼圖重複，用一張圖按窗格分配 UV 修正。
 - 近景合併後 125,000 三角面、98 個可見網格，遠中景 12,390 面，單體 394,678 面含隱藏部分。近景首次生成後地圖保留一份快取。擴至多棟前需定記憶體上限和釋放機制。回退時移除 app.js 的控制器掛接即可恢復簡模。
-- [同鏡位對照](../evidence/boc-map-lod.png)取自打包版地圖，縮放 19，方位角和俯角依次為 -152°/66°、-107°/57°。[map-lod.cjs](../tools/archive/boc-v2/map-lod.cjs) 沿用 verify.cjs 環境，在 1400×980 及模擬 390×844 通過近景直達、點按、回差、2D、離開重返、旋轉與單次生成。開發機首次建模約 24／21 ms，不含 GPU 首幀。熱快取 25 次旋轉縮放至地圖 render 事件中位 16.7／16.8 ms，非實機 GPU 幀率。verify.cjs 另通過單體回歸。
+- [同鏡位對照](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/boc-map-lod.png)取自打包版地圖，縮放 19，方位角和俯角依次為 -152°/66°、-107°/57°。[map-lod.cjs](../tools/archive/boc-v2/map-lod.cjs) 沿用 verify.cjs 環境，在 1400×980 及模擬 390×844 通過近景直達、點按、回差、2D、離開重返、旋轉與單次生成。開發機首次建模約 24／21 ms，不含 GPU 首幀。熱快取 25 次旋轉縮放至地圖 render 事件中位 16.7／16.8 ms，非實機 GPU 幀率。verify.cjs 另通過單體回歸。

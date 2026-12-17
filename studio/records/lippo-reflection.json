@@ -8,6 +8,6 @@
   "retest": "以一跨幕牆比較正視與掠射角、日夜切換，測試退出後另一棟的曝光、貼圖釋放與重開。",
   "cases": [
     {"id":"lippo","outcome":"pass","result":"現有力寶中心單體採用環境反射，基準盤點有 10 個材質使用 envMap。尚未抽成公共元件。","evidence":["src/lippo-centre.js","studio/evidence/hk-36-audit.csv","studio/tools/archive/lippo-centre-review/check.cjs"]},
-    {"id":"lippo","outcome":"pass","result":"2026-12-14 力寶中心同時接入 makeHKFinishes 玻璃菲涅耳與單體程序化 envMap 時，需將兩者強度拆分在 0.45–0.55 並深校幕牆底色（#50849c），避免疊加發白，已通過日夜與雙視窗驗收。","evidence":["src/lippo-centre.js","studio/landmarks/lippo.md","studio/evidence/lippo-before-after.png"]}
+    {"id":"lippo","outcome":"pass","result":"2026-12-14 力寶中心同時接入 makeHKFinishes 玻璃菲涅耳與單體程序化 envMap 時，需將兩者強度拆分在 0.45–0.55 並深校幕牆底色（#50849c），避免疊加發白，已通過日夜與雙視窗驗收。","evidence":["src/lippo-centre.js","studio/landmarks/lippo.md","https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/lippo-before-after.png"]}
   ]
 }

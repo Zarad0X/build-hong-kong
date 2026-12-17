@@ -2,7 +2,7 @@
 
 ## 中銀大廈定稿
 
-2026-12-13 使用者認可的完成度基準為 `f5a6149`。見[驗收說明](../landmarks/boc.md)、[地圖近景](boc-map-lod.png)和[單體精修](boc-comparison.png)。
+2026-12-13 使用者認可的完成度基準為 `f5a6149`。見[驗收說明](../landmarks/boc.md)、[地圖近景](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/boc-map-lod.png)和[單體精修](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/boc-comparison.png)。
 
 ## 早期參考
 
@@ -10,13 +10,13 @@
 
 ## M+ 幾何
 
-![精修前後和兩個近景](mplus-geometry-refined.png)
+![精修前後和兩個近景](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/mplus-geometry-refined.png)
 
 看右上方屋頂的通路、天窗、種植區與塔樓關係，再看下方兩個近景的入口凹陷、玻璃後空間、懸挑、照明和石材。每棟建築用自己的實景來判斷比例與位置。
 
 ## M+ 遠景試驗
 
-![植被細分對照](mplus-distance-study.png)
+![植被細分對照](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/mplus-distance-study.png)
 
 兩組本地 Three.js 正交鏡位。只將 [M+ 生成器](../../src/mplus.js) 的葉團幾何細分從 1 改為 0，保留位置、種子和光照。生成面數從 440,220 降為 257,280。畫面並非逐像素一致。此試驗未改動正式網站，尚未驗證實際地圖的幀率或手機效能。
 

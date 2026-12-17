@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {readFile, readdir, stat, writeFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import {join} from "node:path";
+import {loadRegistry} from "./registry.mjs";
+import {checkNote, legacyNotes} from "./notes.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = path => readFile(join(root, path), "utf8");
@@ -66,9 +68,30 @@ async function main([cmd = "find", ...args]) {
     console.log(file);
     return;
   }
+  if (cmd === "notes") {
+    // npm run studio -- notes [id ...]: check working notes against the template (tools/notes.mjs).
+    const ids = args.length ? args : (await loadRegistry()).map(place => place.id).filter(id => !legacyNotes.has(id));
+    let failed = false;
+    for (const id of ids) {
+      const {errors, warnings} = await checkNote(id);
+      failed ||= errors.length > 0;
+      console.log(`${id}: ${errors.length ? errors.length + " problem(s)" : "ok"}${warnings.length ? ", " + warnings.length + " warning(s)" : ""}${legacyNotes.has(id) ? " (legacy note, not enforced)" : ""}`);
+      for (const line of errors) console.log("  FAIL  " + line);
+      for (const line of warnings) console.log("  warn  " + line);
+    }
+    if (failed) process.exitCode = 1;
+    return;
+  }
   const records = await load();
   if (cmd === "check") {
-    console.log(records.length + " records OK. Evidence paths and structure checked. Visual review remains manual.");
+    let notes = 0;
+    for (const place of await loadRegistry()) {
+      if (legacyNotes.has(place.id)) continue;
+      const {errors} = await checkNote(place.id);
+      assert(!errors.length, errors.join("\n") + "\nRun: npm run studio -- notes " + place.id);
+      notes++;
+    }
+    console.log(records.length + " records OK. Evidence paths and structure checked. " + notes + " working notes trace to evidence (" + legacyNotes.size + " older notes not yet in the template's form). Visual review remains manual.");
   } else if (cmd === "show") {
     const record = records.find(r => r.key === args[0]);
     assert(record, "Unknown record. Use find to list keys.");
@@ -99,6 +122,6 @@ ${record.title}
         r.status === "trial" ? "review trial" : "one landmark";
       console.log(r.key, "[" + next + "]", r.retest);
     }
-  } else throw new Error("Use find [terms], show <key>, init <id>, check or review.");
+  } else throw new Error("Use find [terms], show <key>, init <id>, notes [id], check or review.");
 }
 main(process.argv.slice(2)).catch(err => { console.error(err.message); process.exitCode = 1; });

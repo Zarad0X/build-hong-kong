@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "updated_on": "2026-12-17",
+ "updated_on": "2026-12-18",
  "lookup_notes": {
   "sources": "Selected publisher pages, drawings and galleries from the model register and modeling notes.",
   "reference_urls": "Other media and page URLs consulted while modelling. Third-party pages change over time and deep links may stop working.",
@@ -3886,6 +3886,260 @@
     "https://www.openstreetmap.org/way/107302748",
     "https://www.openstreetmap.org/way/1356576713",
     "https://commons.wikimedia.org/wiki/File:Louis_Vuitton_The_Landmark_Hong_Kong_2017.jpg"
+   ]
+  },
+  {
+   "id": "scb",
+   "name_zh": "渣打銀行大廈",
+   "name_en": "Standard Chartered Bank Building",
+   "status": "published",
+   "longitude": 114.1590173,
+   "latitude": 22.2804313,
+   "model_heading_degrees": 195.48,
+   "sources": [
+    {
+     "label": "建築師 · 物料與入口",
+     "url": "https://web.p-t-group.com/en/project-detail.php?projects_id=3",
+     "kind": "page"
+    },
+    {
+     "label": "大廈資料",
+     "url": "https://property.jll.com.hk/en/office-lease/hong-kong/central/standard-chartered-bank-building-hkg-p-000hhi",
+     "kind": "page"
+    },
+    {
+     "label": "塔身與退台",
+     "url": "https://commons.wikimedia.org/wiki/File:Standard_Chartered_Bank_Building.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "門前石階",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Central_Des_Voeux_Road_Standard_Chartered_Bank_Building_frontdoor_stairs.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "基座",
+     "url": "https://www.openstreetmap.org/way/295407326",
+     "kind": "map"
+    },
+    {
+     "label": "階梯邊界",
+     "url": "https://www.openstreetmap.org/way/1188411137",
+     "kind": "map"
+    },
+    {
+     "label": "塔身分段 1",
+     "url": "https://www.openstreetmap.org/way/295407510",
+     "kind": "map"
+    },
+    {
+     "label": "塔身分段 2",
+     "url": "https://www.openstreetmap.org/way/295407488",
+     "kind": "map"
+    },
+    {
+     "label": "塔身分段 3",
+     "url": "https://www.openstreetmap.org/way/295407483",
+     "kind": "map"
+    },
+    {
+     "label": "塔身分段 4",
+     "url": "https://www.openstreetmap.org/way/295407481",
+     "kind": "map"
+    },
+    {
+     "label": "塔身分段 5",
+     "url": "https://www.openstreetmap.org/way/295407457",
+     "kind": "map"
+    },
+    {
+     "label": "塔身分段 6",
+     "url": "https://www.openstreetmap.org/way/295407522",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://www.sc.com/en/investors/"
+   ]
+  },
+  {
+   "id": "cityhall",
+   "name_zh": "香港大會堂",
+   "name_en": "Hong Kong City Hall",
+   "status": "published",
+   "longitude": 114.1614827,
+   "latitude": 22.2823649,
+   "model_heading_degrees": 15.45,
+   "sources": [
+    {
+     "label": "古蹟辦 · 大會堂",
+     "url": "https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_132/index.html",
+     "kind": "page"
+    },
+    {
+     "label": "康文署 · 紀念花園",
+     "url": "https://www.lcsd.gov.hk/tc/hkch/facilities/memorialgarden.html",
+     "kind": "page"
+    },
+    {
+     "label": "電影服務統籌科 · 場景",
+     "url": "https://fpf.ccidahk.gov.hk/tc/location/detail.php?id=118",
+     "kind": "page"
+    },
+    {
+     "label": "臨海全景",
+     "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_City_Hall_2017.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "高座北面",
+     "url": "https://commons.wikimedia.org/wiki/File:City_Hall_Hong_Kong_High_Block_201207.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "高座南面",
+     "url": "https://commons.wikimedia.org/wiki/File:City_Hall_from_Statue_Square.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "低座",
+     "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_City_Hall_View_2014.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "高座平面",
+     "url": "https://www.openstreetmap.org/way/25608273",
+     "kind": "map"
+    },
+    {
+     "label": "低座平面",
+     "url": "https://www.openstreetmap.org/way/101959153",
+     "kind": "map"
+    },
+    {
+     "label": "紀念花園",
+     "url": "https://www.openstreetmap.org/way/46870356",
+     "kind": "map"
+    },
+    {
+     "label": "紀念龕",
+     "url": "https://www.openstreetmap.org/way/392192445",
+     "kind": "map"
+    },
+    {
+     "label": "水池",
+     "url": "https://www.openstreetmap.org/way/1267787223",
+     "kind": "map"
+    },
+    {
+     "label": "南廊",
+     "url": "https://www.openstreetmap.org/way/101959243",
+     "kind": "map"
+    },
+    {
+     "label": "展城館",
+     "url": "https://www.openstreetmap.org/way/180123948",
+     "kind": "map"
+    },
+    {
+     "label": "停車場",
+     "url": "https://www.openstreetmap.org/way/101959336",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://www.td.gov.hk/tc/traffic_notices/index_id_89855.html",
+    "https://www.openstreetmap.org/way/821493447",
+    "https://www.openstreetmap.org/way/148784076",
+    "https://www.openstreetmap.org/way/918684213",
+    "https://www.openstreetmap.org/way/1267787221",
+    "https://www.openstreetmap.org/way/1267787222",
+    "https://www.openstreetmap.org/way/1267787211",
+    "https://www.lcsd.gov.hk/en/ticket/common/docs/cal/ticket_202611_cal.pdf#page=2"
+   ]
+  },
+  {
+   "id": "stjohn",
+   "name_zh": "聖約翰座堂",
+   "name_en": "St John’s Cathedral",
+   "status": "published",
+   "longitude": 114.159658,
+   "latitude": 22.2787986,
+   "model_heading_degrees": 40.5,
+   "sources": [
+    {
+     "label": "古蹟辦 · 座堂",
+     "url": "https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_60/index.html",
+     "kind": "page"
+    },
+    {
+     "label": "鐘樓銘記",
+     "url": "https://www.amo.gov.hk/tc/heritage-trails/maritime-silk-road-trail/theme-3/st-johns-cathedral/index.html",
+     "kind": "page"
+    },
+    {
+     "label": "座堂網站",
+     "url": "https://stjohnscathedral.org.hk/Page.aspx?id=141&lang=2",
+     "kind": "page"
+    },
+    {
+     "label": "平面及設施",
+     "url": "https://www.eduhk.hk/religious-buildings-multimedia/documents/AA_%E8%B5%B0%E9%80%B2%E8%81%96%E7%B4%84%E7%BF%B0%E5%BA%A7%E5%A0%82.pdf#page=4",
+     "kind": "pdf"
+    },
+    {
+     "label": "北立面及屋脊",
+     "url": "https://commons.wikimedia.org/wiki/File:St_John_Cathedral_Hong_Kong_%28cropped%29.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "鐘樓西面",
+     "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_018.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "東窗",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_StJohnsCathedral.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "紀念十字架",
+     "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_017.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "庭園",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E6%94%BF%E5%BA%9C%E5%B1%B1_Government_Hill_near_%E9%95%B7%E6%B1%9F%E5%85%AC%E5%9C%92_Cheung_Kong_Park_n_Queen%27s_Road_Central_May_2020_SS2_02.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "座堂平面",
+     "url": "https://www.openstreetmap.org/way/107497695",
+     "kind": "map"
+    },
+    {
+     "label": "辦事處",
+     "url": "https://www.openstreetmap.org/way/107497702",
+     "kind": "map"
+    },
+    {
+     "label": "書樓",
+     "url": "https://www.openstreetmap.org/way/253336420",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://www.doj.gov.hk/en/contact/index.html",
+    "https://www.heritage.gov.hk/filemanager/heritage/en/content_253/Chapter2-Understanding.pdf#page=53",
+    "https://www.openstreetmap.org/way/295407283",
+    "https://www.openstreetmap.org/way/25604713",
+    "https://www.openstreetmap.org/way/295407298",
+    "https://www.openstreetmap.org/way/295407300",
+    "https://www.openstreetmap.org/way/31821565",
+    "https://www.stjohnscathedral.org.hk/Location.aspx?id=51&lang=1"
    ]
   }
  ]

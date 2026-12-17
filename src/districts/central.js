@@ -3,15 +3,15 @@
 window.centralSite={
   id:"central",name:"中環核心區",breadth:750,height:412,azimuth:-1.2,
   coordinates:[114.1579983,22.2839639],
-  credit:"交易廣場 · 怡和大廈 · 國金二期 · 文華東方 · 終審法院 · 滙豐總行 · 中銀大廈 · 中國銀行大廈 · 長江集團中心 · 置地廣場",
-  members:["exchange","jardine","ifc","mandarin","cfa","hsbc","boc","oldbank","ckcentre","landmark"],
+  credit:"交易廣場 · 怡和大廈 · 國金二期 · 文華東方 · 終審法院 · 滙豐總行 · 中銀大廈 · 中國銀行大廈 · 長江集團中心 · 置地廣場 · 渣打銀行大廈 · 香港大會堂 · 聖約翰座堂",
+  members:["exchange","jardine","ifc","mandarin","cfa","hsbc","boc","oldbank","ckcentre","landmark","scb","cityhall","stjohn"],
   // The district view a member's viewer links to.
   linkLabel:"中環核心區 ↗",
-  memberViews:{oldbank:"desvoeux",ckcentre:"banks",landmark:"bridges",cfa:"court",exchange:"link",jardine:"link",ifc:"connaught",mandarin:"square",boc:"banks",hsbc:"banks"},
+  memberViews:{scb:"chartered",cityhall:"edinburgh",stjohn:"battery",oldbank:"desvoeux",ckcentre:"banks",landmark:"bridges",cfa:"court",exchange:"link",jardine:"link",ifc:"connaught",mandarin:"square",boc:"banks",hsbc:"banks"},
   sources:[["街道及廣場 · © OpenStreetMap contributors","https://www.openstreetmap.org/#map=17/22.28215/114.1595"],
     ["皇后像廣場實景","https://fpf.ccidahk.gov.hk/en/location/detail.php?id=1369"],
     ["行人網絡 · 香港置地","https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118"]],
-  views:[["skyline","中環全景"],["connaught","康樂廣場"],["link","天橋與怡和大廈"],["chater","遮打大廈連廊"],["square","皇后像廣場"],["jackson","昃臣像與水池"],["canopy","廣場涼亭"],["desvoeux","銀行街電車站"],["bridges","畢打街雙橋"],["prince","遮打道天橋"],["parade","南望銀行街"],["court","法院與遮打花園"],["banks","銀行街一帶"],["plan","街道平面"]]
+  views:[["skyline","中環全景"],["connaught","康樂廣場"],["link","天橋與怡和大廈"],["chater","遮打大廈連廊"],["square","皇后像廣場"],["jackson","昃臣像與水池"],["canopy","廣場涼亭"],["desvoeux","銀行街電車站"],["bridges","畢打街雙橋"],["prince","遮打道天橋"],["parade","南望銀行街"],["court","法院與遮打花園"],["banks","銀行街一帶"],["chartered","渣打與滙豐"],["edinburgh","愛丁堡廣場"],["battery","炮台里與座堂"],["plan","街道平面"]]
 };
 window.buildCentralDistrict=()=>{
   const kit=window.makeLandmarkParts("central","district");
@@ -22,7 +22,6 @@ window.buildCentralDistrict=()=>{
   const gardens=[
     [[297.2,317.4],[274.2,398.3],[274.3,404.6],[277.0,410.7],[279.9,415.3],[281.9,417.9],[286.4,421.9],[321.9,431.9],[370.0,445.4],[371.8,445.2],[373.9,444.8],[375.8,444.3],[378.5,443.1],[380.2,441.4],[397.3,375.2],[400.7,361.7],[401.4,356.1],[400.9,352.8],[398.9,349.4],[395.4,347.5],[390.0,345.1],[311.4,321.8]],
     [[176.6,101.4],[171.5,109.5],[148.6,146.3],[155.1,152.4],[158.4,153.9],[166.9,157.8],[171.6,159.8],[170.4,153.5],[172.6,152.7],[173.8,150.2],[178.9,151.8],[188.7,118.5],[189.5,113.7],[189.1,110.4],[187.7,107.9]],
-    [[293.8,186.5],[310.5,126.6],[352.5,138.2],[349.3,149.8],[348.6,152.3],[354.3,153.8],[348.4,175.0],[353.1,176.3],[343.3,211.8],[306.8,201.6],[308.7,194.6],[297.4,191.5],[292.8,190.3]],
   ];
   const pools=[
     [[315.1,335.2],[304.1,371.1],[312.8,380.2],[323.5,377.0],[324.4,372.0],[311.7,367.4],[313.8,360.5],[316.4,361.6],[318.0,356.1],[315.6,354.6],[317.2,349.1],[319.7,349.9],[322.1,341.1],[352.9,350.4],[358.4,372.6],[368.4,374.6],[361.0,348.2]],
@@ -30,7 +29,12 @@ window.buildCentralDistrict=()=>{
     [[158.4,153.9],[166.9,157.8],[168.6,151.2],[162.7,148.3]],
     [[172.5,125.6],[170.8,128.5],[171.3,130.9],[175.0,133.1],[177.1,132.3],[178.8,129.0],[178.2,126.3],[178.1,126.3],[175.3,124.6]],
   ];
+  const gardenRoad=[[164.4,655.2],[174.4,647],[184.1,638.4],[198.4,624.6],[206.7,616.2],[217.3,605],[236.5,584.9],[247.6,573.3],[264.5,555.6],[271.1,548.6],[280.4,539.5],[288.9,530.8]];
+  const battery=[[173.3,535.2],[176.2,537.4],[184.4,544],[201.6,556.9],[228.4,578.7],[231.5,581.1]];
   const streets=[
+    [10.6,gardenRoad],
+    [6.4,[[-45.3,498],[-27.6,492.7],[-12.6,489.6],[-2.9,489.7],[7.1,492.3],[16.1,498.8],[25.1,511.1],[42.3,545.9],[49.7,564.5],[60.7,581.9],[69.1,589.9],[96.9,610.3],[138.4,640.3]]],
+    [12.88,[[402.9,68.8],[449.4,85.7]]],
     [12.88,[[315.8,226.8],[364.3,239.8],[371.4,241.6]]],
     [3.22,[[301.1,440.9],[318.9,443.7],[347.0,448.4],[356.0,449.5],[365.4,450.0],[371.0,450.5],[375.0,451.4],[380.6,453.5],[386.6,456.6],[393.8,461.0]]],
     [9.66,[[106.2,15.9],[112.5,4.2],[114.5,0.5],[129.6,-24.0]]],
@@ -373,7 +377,6 @@ window.buildCentralDistrict=()=>{
     [[4.6,250.0],[31.6,286.5],[58.7,323.2],[62.2,327.8],[64.3,330.2],[67.0,332.8],[68.9,334.4],[71.0,336.1],[73.1,337.6],[75.5,339.0],[78.3,340.4],[80.4,341.4],[82.3,342.1],[84.1,342.6],[111.8,350.8],[140.5,358.7],[144.9,359.9],[203.1,376.2],[219.6,381.0],[231.9,384.4],[234.6,385.3],[237.0,386.3],[239.8,387.7],[242.5,389.5],[244.9,391.3],[246.6,392.9],[248.5,394.9],[250.2,397.1],[251.9,399.7],[253.1,402.1],[254.4,405.1],[257.4,412.8],[258.8,416.0],[260.3,419.0],[261.6,421.4],[263.0,423.9],[264.7,426.3]]
   ];
   const blocks=[
-    [[270.5,206.0],[276.1,185.6],[287.6,188.8],[290.1,189.5],[290.6,189.7],[292.8,190.3],[297.4,191.5],[308.7,194.6],[306.8,201.6],[304.1,211.3],[303.1,215.0],[284.5,209.9]],
     [[64.0,384.8],[91.5,391.9],[87.9,405.0],[84.0,419.2],[81.6,428.2],[53.9,420.6],[55.3,415.4],[57.9,406.4],[60.4,397.3]],
     [[-98.2,220.8],[-96.9,222.4],[-81.1,244.0],[-75.0,239.5],[-40.7,214.1],[-55.1,194.6],[-57.9,190.8]],
     [[-110.6,203.6],[-100.0,218.0],[-58.7,187.7],[-69.3,173.3]],
@@ -396,7 +399,7 @@ window.buildCentralDistrict=()=>{
   const soil=mat(0x798f5c),water=mat(0x5b9ea4,.28,.09),coping=mat(0xaba495);
   const urban=mat(0x747d80),steel=metal(0x707775);
   hk.masonry(pave,2.42,1.26);hk.masonry(foot,1.46,.82);
-  slab(ground,pave,[[-131,-207],[427,-207],[427,564],[-131,564]],-8.1,7.75);
+  slab(ground,pave,[[-131,-207],[470,-207],[470,658],[-131,658]],-8.1,7.75);
   for(const poly of blocks)slab(ground,urban,poly,-.35,.49);
   // Streets are shallow ribbons, never clickable in the atlas.
   function strip(points,w,y,m,offset=0){
@@ -447,6 +450,63 @@ window.buildCentralDistrict=()=>{
       if(!blocked&&!mappedTrees.some(([u,v])=>Math.hypot(u-x,v-z)<5)&&inside(x,z,garden)&&!pools.some(p=>inside(x,z,p)))tree(ground,x,-.2,z,6+rnd()*7);
     }
   }
+  // Battery Path follows the back of the cathedral offices. Keep the
+  // lamp standards off the path and stop the rail at the gate.
+  strip(battery,4.25,.128,foot);
+  strip(gardenRoad,2.36,-.144,foot,-6.88);
+  strip(gardenRoad,2.12,-.144,foot,6.81);
+  for(const side of [-1,1])strip(gardenRoad,.13,-.213,stripe,side*5);
+  function lights(a,b,offset,n){
+    const {w,panel:p,pt}=edge(a,b);
+    for(let i=0;i<n;i++){
+      const u=w*((i+.5)/n-.5);
+      p(ground,steel,u,2.91,offset,.122,5.86,.122);
+      p(ground,urban,u,.43,offset,.25,.81,.25);
+      p(ground,steel,u,5.81,offset-.63,.112,.12,1.36);
+      p(ground,foot,u,5.79,offset-1.36,.38,.17,.87);
+      if(i%2===0)tree(ground,...pt(u+3,-.13,offset+3.65),6.2+i*.34);
+    }
+  }
+  lights([175,647],[262,558],7.3,10);
+  lights([300,106],[408,134],1.1,9);
+  lights([267,182],[284,114],3.4,7);
+  const fence=edge([173.3,535.2],[228.4,578.7]);
+  for(const y of [.4,.79,1.23])fence.panel(ground,steel,0,y,2.1,fence.w,.063,.055);
+  for(let i=0;i<=48;i++)fence.panel(ground,steel,(i/48-.5)*fence.w,.65,2.1,.077,1.23,.08);
+  slab(ground,foot,[[310.1,91.3],[302.2,119.3],[356.5,133.8],[409.2,147.8],[414.1,123.2],[412.3,111.3],[382.2,102],[373.3,109.3]],-.27,.196);
+  strip([[375.9,127.8],[360.7,123.8],[304.9,109.7],[299.6,108.4]],3.2,-.023,pave);
+  // Stop poles along the covered Connaught Road frontage.
+  const stops=edge([284.5,209.9],[383.8,237.4]);
+  for(const u of [-26.1,-20.8,-4.1,9.5]){
+    stops.panel(ground,steel,u,1.69,0,.08,3.38,.09);
+    stops.panel(ground,foot,u,2.86,0,.69,.81,.13);
+    stops.panel(ground,urban,u,1.63,0,.55,.91,.12);
+  }
+  // Surrounding street walls only. These volumes are non-selectable and
+  // kept separate from the catalogue; bay spacing and planting are estimates.
+  const concrete=mat(0xbdb8a8),lintel=mat(0xe3ddcf),shadow=mat(0x45545a);
+  function frontage(poly,n,h,parking=false){
+    slab(ground,shadow,poly,-.31,h+.28);
+    ring(poly,({panel:p,w})=>{
+      const cols=Math.max(1,Math.round(w/(parking?4.4:2.28)));
+      for(let j=0;j<=cols;j++)p(ground,concrete,(j/cols-.5)*w,h*.49,.071,parking?.39:.229,h,.35);
+      for(let k=0;k<n;k++)p(ground,concrete,0,(k+.17)*h/n,.14,w+.3,parking?1.82:1.27,.41);
+      p(ground,lintel,0,h-.21,.16,w+.38,.63,.53);
+      if(parking)for(let k=0;k<4;k++)p(ground,steel,0,h-1.79+k*.36,.11,w,.086,.26);
+    });
+    slab(ground,parking?urban:concrete,poly,h,.085);
+  }
+  frontage([[79.4,570.2],[91.7,557.2],[154.9,617.8],[160.9,611.4],[177.8,625.8],[165,640.8],[155.4,632.2],[151.8,635.6]],7,25.9);
+  frontage([[57.1,568.7],[104.9,518.4],[117.3,530.2],[69.6,580.5]],8,29.6);
+  frontage([[240.2,92],[274.3,101.7],[248.6,192.9],[214.4,183.3]],2,10.4,true);
+  const deck=edge([219.1,183.6],[245.2,190.9]);
+  for(let i=0;i<31;i++){
+    for(const u of [-9.2,0,9.2])deck.panel(ground,lintel,u,10.51,-3-i*2.77,5.23,.046,.104);
+  }
+  for(const u of [-9.2,0,9.2])deck.panel(ground,stripe,u,10.51,-44.6,.098,.047,83.1);
+  const park=[[113,542],[133,528],[153,538],[124,569],[103,561]];
+  slab(ground,soil,park,-.3,.21);
+  for(const [x,z] of [[116,546],[125,555],[142,539],[131,548],[104,552],[116,561],[129,532],[151,529],[104,543],[127,590],[138,600],[151,613],[166,612],[186,622],[228,591],[256,230],[252,239],[280,249],[285,240],[287,128],[282,151],[259,163]])tree(ground,x,-.13,z,7.45+rnd()*4);
   window.buildStatueSquare(kit);
   for(const id of site.members){
     const spec=window.HK_LANDMARKS.find(p=>p.id===id);
@@ -471,6 +531,9 @@ window.buildCentralDistrict=()=>{
     court:{target:[281,8,345],theta:1.54,phi:.41,distance:192,fieldOfView:52},
     parade:{target:[208,27,390],theta:-2.91,phi:1.78,distance:80,fieldOfView:56},
     banks:{target:[260,175,426],theta:2.12,phi:1.23,span:471,frameWidth:497},
-    plan:{target:[147,4,177],theta:0,phi:.063,span:853,frameWidth:630,distanceScale:1650}
+    chartered:{target:[123,10,370],theta:-2.77,phi:1.818,distance:26,fieldOfView:58},
+    edinburgh:{target:[341,17,162],theta:-2.75,phi:1.09,distance:159,fieldOfView:54,mobile:{distance:255,fieldOfView:64}},
+    battery:{target:[166,10,570],theta:2.97,phi:1.02,distance:83,fieldOfView:51},
+    plan:{target:[162,4,221],theta:0,phi:.063,span:930,frameWidth:674,distanceScale:1650}
   });
 };

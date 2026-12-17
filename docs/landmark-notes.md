@@ -102,8 +102,22 @@
 
 [置地廣場](https://zarad0x.github.io/build-hong-kong/?building=landmark) 以新一輪改建前的外觀為本，包括告羅士打大廈、公爵大廈、約克大廈及兩道跨街天橋。[中庭](https://zarad0x.github.io/build-hong-kong/?building=landmark&view=atrium) 顯示桁架、噴泉、樓座和扶梯，不含完整商舖平面。見[製作筆記](../studio/landmarks/landmark.md)。
 
+## 渣打銀行大廈
+
+[六級退台](https://zarad0x.github.io/build-hong-kong/?building=scb&view=setbacks)沿兩側不同的折線收窄。從[德輔道中](https://zarad0x.github.io/build-hong-kong/?building=scb&view=stairs)看石球、扶手與斜向入口。分段高度依地圖，皇后大道中基座的開間、招牌位置及塔冠比例為估計，未包含室內彩繪玻璃。
+
+## 香港大會堂
+
+[高低座](https://zarad0x.github.io/build-hong-kong/?building=cityhall)以走廊相連，沿愛丁堡廣場可看北面窗格、婚姻登記處大樓梯和[紀念龕](https://zarad0x.github.io/build-hong-kong/?building=cityhall&view=memorial)。展城館和停車場作為周邊體量，沒有重現展覽、室內表演廳或臨時活動。
+
+## 聖約翰座堂
+
+[座堂](https://zarad0x.github.io/build-hong-kong/?building=stjohn)以西面方塔、深色瓦頂和十字形主堂為主。可以貼近看[門拱](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=porch)、扶壁、百葉及東窗。窗花和玻璃為幾何概括，鐘樓高度、植栽及附屬建築按照片估算。
+
 ## 中環核心區
 
-[街區聯覽](https://zarad0x.github.io/build-hong-kong/?building=central) 把交易廣場、怡和大廈、國金二期、文華東方、終審法院、滙豐總行、中銀大廈、中國銀行大廈、長江集團中心及置地廣場置於同一街道平面，可由機位列往返各單體。
+[街區聯覽](https://zarad0x.github.io/build-hong-kong/?building=central) 把交易廣場、怡和大廈、國金二期、文華東方、終審法院、滙豐總行、中銀大廈、中國銀行大廈、長江集團中心、置地廣場、渣打銀行大廈、香港大會堂及聖約翰座堂置於同一街道平面，可由機位列往返各單體。
 
 [皇后像廣場](https://zarad0x.github.io/build-hong-kong/?building=central&view=square) 有水池、涼亭、Mario Raggi 的《昃臣爵士銅像》簡化造型和北段和平紀念碑。地圖拉近法院亦可見廣場。[畢打街](https://zarad0x.github.io/build-hong-kong/?building=central&view=bridges) 可見兩道接往歷山大廈的廊橋。歷山大廈、太子大廈及遮打大廈為銜接橋位而建的街景，沒有獨立頁。只重建部分街面、電車軌道、車站和行人連接，並非實時施工或通行資料。見[街區筆記](../studio/landmarks/central.md)。
+
+[渣打與滙豐](https://zarad0x.github.io/build-hong-kong/?building=central&view=chartered)由電車路望向兩個入口。[愛丁堡廣場](https://zarad0x.github.io/build-hong-kong/?building=central&view=edinburgh)連同天星碼頭停車場，保留拆卸前的街景。[炮台里](https://zarad0x.github.io/build-hong-kong/?building=central&view=battery)一帶補上花園道和律政中心主座、東座的街牆，地勢仍為平面。

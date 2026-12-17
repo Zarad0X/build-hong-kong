@@ -7,7 +7,7 @@ import {atlasContext} from "./sandbox.mjs";
 // catch a helper that is referenced but missing from a builder's bindings.
 async function loadCentral(){
   const ctx=await atlasContext();
-  for(const id of ["exchange","cfa","plaza","oldbank","ckcentre","landmark"]) await ctx.HK_LOADER.load(id,"map");
+  for(const id of ["exchange","cfa","plaza","oldbank","ckcentre","landmark","scb","cityhall","stjohn"]) await ctx.HK_LOADER.load(id,"map");
   return ctx;
 }
 
@@ -17,7 +17,8 @@ test("Central district members exist and new footprints generate finite map geom
   for(const id of ctx.centralSite.members)assert(places.some(p=>p.id===id),id);
   assert(!places.some(p=>p.id===ctx.centralSite.id));
   for(const [id,build] of [["plaza",ctx.buildPlaza],["exchange",ctx.buildExchange],["cfa",ctx.buildCfa],
-    ["oldbank",ctx.buildOldBank],["ckcentre",ctx.buildCKCentre],["landmark",ctx.buildLandmark]]){
+    ["oldbank",ctx.buildOldBank],["ckcentre",ctx.buildCKCentre],["landmark",ctx.buildLandmark],
+    ["scb",ctx.buildScb],["cityhall",ctx.buildCityHall],["stjohn",ctx.buildStJohn]]){
     const place=places.find(p=>p.id===id),g=build("map");
     const bounds=new ctx.THREE.Box3().setFromObject(g);
     assert(!bounds.isEmpty()&&[...bounds.min,...bounds.max].every(Number.isFinite),id);

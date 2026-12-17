@@ -17,11 +17,11 @@ WGS84 經度 114.17474305，緯度 22.29304131，登記朝向 0°。沿用文化
 
 ## 與中銀定稿對照
 
-[生成器](../../src/avenue-of-stars.js)以 Three.js 配合 [kowloon-parts](../../src/kowloon-parts.js) 繪製，隨機種子 667356811。固定幾何採實例及曲面合批。與[中銀](boc.md)一樣，遠景保留辨識輪廓，中景借用材質，近景同步換外觀和點選網格。街區共用地面，只有單體能獨自選擇細節視角。
+[生成器](../../src/landmarks/avenue/avenue-of-stars.js)以 Three.js 配合 [kowloon-parts](../../src/shared/kowloon-parts.js) 繪製，隨機種子 667356811。固定幾何採實例及曲面合批。與[中銀](boc.md)一樣，遠景保留辨識輪廓，中景借用材質，近景同步換外觀和點選網格。街區共用地面，只有單體能獨自選擇細節視角。
 
 - 地圖 `?map=avenue` 的遠景 77,042 個三角形，近景 451,862 個三角形、50 個網格，按實例展開計數。近景保留小部件，地圖沒有單體的棚燈。
 - 單體 `?building=avenue&view=trellis` 與 `view=prints`，街區 `?building=tst&view=stars`。相機數值見生成器的 `detailViews`，正交採跨度，透視採距離與垂直視角。
-- [同機位前後](../evidence/east-before-after.png)對照街區和地圖。舊版沒有此單體。[單體細節](../evidence/east-details.png)列出各處近景。
+- [同機位前後](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/east-before-after.png)對照街區和地圖。舊版沒有此單體。[單體細節](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/east-details.png)列出各處近景。
 
 ## 驗收與迭代
 

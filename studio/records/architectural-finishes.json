@@ -52,7 +52,7 @@
         "studio/landmarks/mplus.md",
         "studio/tools/trio/atlas.cjs",
         "studio/tools/trio/README.md",
-        "studio/evidence/trio-before-after.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/trio-before-after.png"
       ]
     },
     {
@@ -64,7 +64,7 @@
         "studio/landmarks/ifc.md",
         "studio/tools/trio/atlas.cjs",
         "studio/tools/trio/README.md",
-        "studio/evidence/trio-before-after.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/trio-before-after.png"
       ]
     },
     {
@@ -76,9 +76,9 @@
         "studio/landmarks/k11.md",
         "studio/tools/trio/atlas.cjs",
         "studio/tools/trio/README.md",
-        "studio/evidence/trio-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/trio-before-after.png",
         "studio/tools/trio/roof.cjs",
-        "studio/evidence/k11-west-comparison.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/k11-west-comparison.png"
       ]
     },
     {
@@ -87,7 +87,7 @@
       "result": "2026-12-13 地圖遠近切換、直接點選、手機模擬及 11 個視角通過。",
       "evidence": [
         "studio/landmarks/hsbc.md",
-        "studio/evidence/harbour-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/harbour-before-after.png",
         "studio/tools/trio/atlas.cjs",
         "studio/tools/trio/README.md"
       ]
@@ -98,7 +98,7 @@
       "result": "2026-12-13 地圖遠近切換、直接點選、手機模擬及 10 個視角通過。",
       "evidence": [
         "studio/landmarks/hkcec.md",
-        "studio/evidence/harbour-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/harbour-before-after.png",
         "studio/tools/trio/atlas.cjs",
         "studio/tools/trio/README.md"
       ]
@@ -109,7 +109,7 @@
       "result": "2026-12-13 地圖遠近切換、直接點選、手機模擬及 9 個視角通過。",
       "evidence": [
         "studio/landmarks/clock.md",
-        "studio/evidence/harbour-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/harbour-before-after.png",
         "studio/tools/trio/atlas.cjs",
         "studio/tools/trio/README.md"
       ]
@@ -120,7 +120,7 @@
       "result": "2026-12-13 桌面與手機模擬的地圖近景、點選、旋轉及 11 個單體機位通過。",
       "evidence": [
         "studio/landmarks/peak.md",
-        "studio/evidence/ridge-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/ridge-before-after.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -130,7 +130,7 @@
       "result": "2026-12-13 桌面與手機模擬的地圖近景、點選、旋轉及 11 個單體機位通過。",
       "evidence": [
         "studio/landmarks/icc.md",
-        "studio/evidence/ridge-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/ridge-before-after.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -140,7 +140,7 @@
       "result": "2026-12-13 桌面與手機模擬的地圖近景、點選、旋轉及 9 個單體機位通過。",
       "evidence": [
         "studio/landmarks/mandarin.md",
-        "studio/evidence/ridge-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/ridge-before-after.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -150,7 +150,7 @@
       "result": "2026-12-13 星形窗花和黃銅引路條完成地圖及單體對照。",
       "evidence": [
         "studio/landmarks/ferry.md",
-        "studio/evidence/tst-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/tst-before-after.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -160,7 +160,7 @@
       "result": "2026-12-13 屋面曲線收邊和門廊完成地圖及單體對照。",
       "evidence": [
         "studio/landmarks/cultural.md",
-        "studio/evidence/tst-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/tst-before-after.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -170,7 +170,7 @@
       "result": "2026-12-13 穹頂雙向接縫和入口玻璃完成地圖及單體對照。",
       "evidence": [
         "studio/landmarks/space.md",
-        "studio/evidence/tst-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/tst-before-after.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -180,7 +180,7 @@
       "result": "2026-12-13 半島酒店完成米制材質、夜景、入口和遠近景檢查。",
       "evidence": [
         "studio/landmarks/peninsula.md",
-        "studio/evidence/south-details.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/south-details.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -190,7 +190,7 @@
       "result": "2026-12-13 香港藝術館完成米制材質、夜景、入口和遠近景檢查。",
       "evidence": [
         "studio/landmarks/hkmoa.md",
-        "studio/evidence/south-details.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/south-details.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -200,7 +200,7 @@
       "result": "2026-12-13 1881 Heritage完成米制材質、夜景、入口和遠近景檢查。",
       "evidence": [
         "studio/landmarks/heritage.md",
-        "studio/evidence/south-details.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/south-details.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -210,7 +210,7 @@
       "result": "2026-12-13 星光大道完成飾面與夜景對照。相機靠近長棧道兩端時，單一中心點會低估優先級。只對指定折線計算各段投影，沿用兩份外觀快取。",
       "evidence": [
         "studio/landmarks/avenue.md",
-        "studio/evidence/east-details.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/east-details.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -220,7 +220,7 @@
       "result": "2026-12-13 香港麗晶酒店完成飾面與夜景對照。鏡面渲染早於透明材質時，玻璃、噴泉和店名會消失。僅在這批場景延後水面繪製，復測噴泉、餐廳和夜景。",
       "evidence": [
         "studio/landmarks/regent.md",
-        "studio/evidence/east-details.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/east-details.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -230,7 +230,7 @@
       "result": "2026-12-13 香港瑰麗酒店完成飾面與夜景對照。高塔置於畫面邊緣容易切去塔冠。核對完整塔冠及底座，再用入口、窗框和塔頂特寫核對近景。",
       "evidence": [
         "studio/landmarks/rosewood.md",
-        "studio/evidence/east-details.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/east-details.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -239,9 +239,9 @@
       "outcome": "pass",
       "result": "2026-12-14 紅館綠閘玻璃大堂、上翹樹形雨棚、肋紋倒金字塔與廣場鋪裝套用玻璃反射、拉絲金屬、米制石材、接觸陰影與摺疊葉簇，並完成夜景對照。",
       "evidence": [
-        "src/hong-kong-coliseum.js",
+        "src/landmarks/coliseum/hong-kong-coliseum.js",
         "studio/landmarks/coliseum.md",
-        "studio/evidence/coliseum-before-after.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/coliseum-before-after.png"
       ]
     },
     {
@@ -249,9 +249,9 @@
       "outcome": "pass",
       "result": "2026-12-14 戲曲中心斜向銀灰鋁片、反光弧形扇窗與半透發光杏仁窗隙、深紅波浪擋板穹頂及廣場石材套用玻璃反射、拉絲金屬、米制石材、接觸陰影與摺疊葉簇。",
       "evidence": [
-        "src/xiqu-centre.js",
+        "src/landmarks/xiqu/xiqu-centre.js",
         "studio/landmarks/xiqu.md",
-        "studio/evidence/xiqu-before-after.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/xiqu-before-after.png"
       ]
     },
     {
@@ -259,9 +259,9 @@
       "outcome": "pass",
       "result": "2026-12-14 百老匯電影中心冷白分格批盪、深凹木窗與 Kubrick 玻璃反射、拉絲燈箱框架、接觸陰影、摺疊闊葉樹與大王椰子及夜景射燈完成對照驗收。",
       "evidence": [
-        "src/bc.js",
+        "src/landmarks/bc/bc.js",
         "studio/landmarks/bc.md",
-        "studio/evidence/bc-before-after.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/bc-before-after.png"
       ]
     },
     {
@@ -269,9 +269,9 @@
       "outcome": "pass",
       "result": "2026-12-14 香港故宮文化博物館香檳金摺面鋁板、平滑底裙、鏽銅東中庭凸盒、九排銅釘朱紅門、反光中庭幕牆、瓦當長廊及摺疊樹群完成日夜對照驗收。",
       "evidence": [
-        "src/palace-museum.js",
+        "src/landmarks/palace/palace-museum.js",
         "studio/landmarks/palace.md",
-        "studio/evidence/palace-before-after.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/palace-before-after.png"
       ]
     },
     {
@@ -279,9 +279,9 @@
       "outcome": "pass",
       "result": "2026-12-14 力寶中心雙塔藍銀鏡面幕牆、拉絲銀柱與翻領柱頭、三層飛瀑水簾、大堂八角坐凳與摺疊綠化完成日夜對照驗收。",
       "evidence": [
-        "src/lippo-centre.js",
+        "src/landmarks/lippo/lippo-centre.js",
         "studio/landmarks/lippo.md",
-        "studio/evidence/lippo-before-after.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/lippo-before-after.png"
       ]
     },
     {
@@ -289,9 +289,9 @@
       "outcome": "pass",
       "result": "2026-12-14 香港摩天輪亮漆紅艙與反光水藍玻璃、拉絲白鋼與旋轉木馬黃銅、摺疊葉簇樹群（旗幟獨立無 vertexColors 材質防發黑）及發光 AIA 軸心與紫白／桃紅夜景完成對照驗收。",
       "evidence": [
-        "src/observation-wheel.js",
+        "src/landmarks/wheel/observation-wheel.js",
         "studio/landmarks/wheel.md",
-        "studio/evidence/wheel-before-after.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/wheel-before-after.png"
       ]
     },
     {
@@ -299,16 +299,16 @@
       "outcome": "pass",
       "result": "2026-12-14 合和中心深石板藍反光圓塔與塔冠幕牆、拉絲金屬與皇后大道東深銅門楣及 HH 銘牌、摺疊葉簇山坡林木與 17 樓盆栽、及三道暖金光環與 62 樓 360° 暖光夜景完成對照驗收。",
       "evidence": [
-        "src/hopewell-centre.js",
+        "src/landmarks/hopewell/hopewell-centre.js",
         "studio/landmarks/hopewell.md",
-        "studio/evidence/hopewell-before-after.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/hopewell-before-after.png"
       ]
     },
     {
       "id": "kaitak",
       "outcome": "pass",
       "result": "2026-12-17 啟德。閉頂地圖不用建立看台，但切換時須顯示原來只在特寫才開啟的格柵、門扇和設備組。檢查預設可見性，單看三角面總數會漏掉被隱藏的組。地圖拾取、九個視角和手機模擬通過。",
-      "evidence": ["src/kai-tak-stadium.js", "studio/landmarks/kaitak.md"]
+      "evidence": ["src/landmarks/kaitak/kai-tak-stadium.js", "studio/landmarks/kaitak.md"]
     }
   ]
 }

@@ -11,7 +11,7 @@
 - **實測／公開工程圖**：OSM 基座輪廓 `way/323202868`、Dutch Wheels R60 製造商尺度（60 m 總高、42 座吊艙、21 組輻條）、海濱事務委員會月台與用地平面（TFHK 2014/2016）、中環九及十號公眾碼頭弧形拱頂配置。
 - **照片對照與比例估計**：2019–2026 年 Wikimedia Commons 日夜景照片（亮漆朱紅車廂與反光水藍玻璃、紅底白邊白字發光 AIA 輪軸、冷灰花崗石海濱鋪裝、綠紅 AIA 旗幟、旋轉木馬圓柱鏡面與燈泡、紫白外輪緣配桃紅輻條與暖黃碼頭夜景燈光）。
 
-## 本輪精修重點（`src/observation-wheel.js`）
+## 本輪精修重點（`src/landmarks/wheel/observation-wheel.js`）
 
 1. **三檔地圖精度與 `makeHKFinishes` 接入**：
    - 遠景（`far`）保留完整 21 條輻條、雙輪緣、42 座反光車廂、紅白 AIA 軸心標誌與旋轉木馬頂篷，三角面數由舊版 `67,833` 降至 **`30,655`（-54.8%）**。
@@ -34,5 +34,5 @@
 | 地圖熱旋轉幀時（手機模擬 `390×844`） | 中位 `16.6 ms`、p95 `17.8 ms`（近景僅建 1 次） |
 | 地圖直達與直接點選（`?map=wheel`） | 桌面與手機模擬皆懸停顯示「香港摩天輪」、點選直開單體，縮放與 2D/3D 正常 |
 | 單體 8 機位與 `rotate` 運轉動畫 | `harbour`、`rotate`、`cabin`、`deck`、`park`、`carousel`、`piers`、`night` 全部 0 錯 |
-| 前後對照與縮圖 | `studio/evidence/wheel-before-after.png`、`src/thumbs/wheel.png` |
+| 前後對照與縮圖 | [wheel-before-after.png](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/wheel-before-after.png)、`src/thumbs/wheel.png` |
 | 待驗項目 | 低階實體手機長時間瀏覽與滑動幀率（本機僅以 Chrome `390×844` 觸控模擬驗證） |

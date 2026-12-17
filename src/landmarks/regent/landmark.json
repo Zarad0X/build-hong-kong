@@ -1,0 +1,39 @@
+{
+  "id": "regent",
+  "name": "香港麗晶酒店",
+  "english": "Regent Hong Kong",
+  "district": "尖沙咀",
+  "year": 1980,
+  "builder": "buildRegent",
+  "order": 300,
+  "coordinates": [114.17404406,22.29343657],
+  "heading": -3.667,
+  "height": 64,
+  "breadth": 135,
+  "azimuth": -0.56,
+  "focusZoom": 17.61,
+  "pinBearing": -16,
+  "color": "#b2b3aa",
+  "shape": "客房沿折線逐段退台，白色窗間牆繞過轉角。沿接駁橋進入噴泉車庭，另一面是臨海玻璃餐廳和泳池平台。",
+  "credit": "1980 年開業 · 盧志榮參與重新設計 · 2023 年重開",
+  "sources": [
+    ["酒店外觀與噴泉入口","https://hongkong.regenthotels.com/wp-content/uploads/sites/266/2025/10/Regent-Hong-Kong-Fact-Sheet-EN-2025-1.pdf#page=2"],
+    ["酒店資料","https://hongkong.regenthotels.com/"],
+    ["地界與平台","https://www.openstreetmap.org/way/184694956"],
+    ["客房折線","https://www.openstreetmap.org/way/100220083"]
+  ],
+  "views": [
+    ["harbour","麗晶酒店"],
+    ["ribbon","轉角窗帶"],
+    ["lobby","大堂入口"],
+    ["palms","棕櫚車道"],
+    ["fountain","金色噴泉"],
+    ["terrace","海景餐廳"],
+    ["pool","泳池花園"],
+    ["roof","屋頂退台"],
+    ["night","入夜車庭"]
+  ],
+  "closeUp": [129,63,125],
+  "scenery": ["regent_street"],
+  "mapShot": [0,4,-22,57,17.96]
+}

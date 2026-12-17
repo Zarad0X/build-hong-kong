@@ -10,12 +10,19 @@ const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=
   ".css":"text/css; charset=utf-8",".json":"application/json",".png":"image/png",".jpg":"image/jpeg",".svg":"image/svg+xml",".txt":"text/plain; charset=utf-8"};
 const sleep=ms=>new Promise(done=>setTimeout(done,ms));
 
-// Serves a folder on 127.0.0.1. Port 0 picks a free one.
-export async function serve(dir,port=0){
+// Serves a folder on 127.0.0.1. Port 0 picks a free one. `routes` maps a path to an async
+// function returning {type, body}, for files that are generated rather than stored.
+export async function serve(dir,port=0,routes={}){
   const base=path.resolve(dir);
   const server=createServer(async(request,response)=>{
     try{
       let name=decodeURIComponent(new URL(request.url,"http://localhost").pathname);
+      if(routes[name]){
+        const {type,body}=await routes[name]();
+        response.writeHead(200,{"content-type":type,"cache-control":"no-store"});
+        response.end(body);
+        return;
+      }
       if(name.endsWith("/")) name+="index.html";
       const file=path.join(base,name);
       if(file!==base&&!file.startsWith(base+path.sep)) throw new Error("outside");

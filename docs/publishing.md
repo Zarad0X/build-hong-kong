@@ -11,11 +11,11 @@
 
 ## 其他靜態部署
 
-`src/` 已包含靜態網頁、程序化 3D 模型、地形、縮圖和前端函式庫，可以直接由靜態伺服器提供。以 Git 倉庫接入 Cloudflare Pages 時，將輸出目錄選為 `src`，建置指令留空。底圖仍由 OpenFreeMap 提供。
+`src/` 的登記資料分散在各地標資料夾，頁面要的 `registry.js` 由 `npm start` 或 `npm run build` 生成，所以 `src/` 不能直接交給靜態伺服器。部署用 `npm run build` 的輸出 `site/`：以 Git 倉庫接入 Cloudflare Pages 時，建置指令填 `npm ci && npm run build`，輸出目錄選 `site`。底圖仍由 OpenFreeMap 提供。
 
 ## 效能與打包
 
 - `src/map-batching.js` 在地圖圖層合併繪製。每個地標建好後，共用幾何和材質的網格合成一個 `InstancedMesh`，其餘共用材質的單件網格烘焙成一個幾何。半透明、自訂著色器和帶剪切變換的網格維持原狀，畫面與點選結果不變。
-- 地圖載入後由近至遠分幀建立地標，建模期間仍可拖曳地圖。`#map` 的 `data-ready` 在全部地標建好後才設為 `true`。
+- 地圖載入後由近至遠分幀建立地標，建模期間仍可拖曳地圖。畫面內的地標先下載腳本並建好，`#map` 的 `data-ready` 隨即設為 `true`；其餘在空閒時逐個下載和建立。
 - 單體檢視只保留最近三個模型，其餘釋放幾何和貼圖，重新打開時由生成器重建。
-- `npm install` 後執行 `npm run build`，會把地標腳本壓縮併成一個檔案並輸出到 `site/`，用於部署。`src/` 仍可直接由靜態伺服器提供。
+- `npm install` 後執行 `npm run build`，輸出到 `site/`：共用腳本和登記資料壓縮成一個檔，每個地標另成 `landmarks/<id>.map.<雜湊>.js`，有近景腳本的再加 `landmarks/<id>.close.<雜湊>.js`。檔名帶內容雜湊，改過的地標才需重新下載。`pages:sync` 會同步 `landmarks/` 並刪去舊的分塊。

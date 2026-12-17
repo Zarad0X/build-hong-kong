@@ -69,6 +69,8 @@ const host = process.argv[2];
     );
     console.log("Hong Kong 23:59 to 00:00, four faces updated at all three levels while idle.");
     await p.locator("#close-model").click();
+    // Models load on demand (src/loader.js); fetch their full scripts before building them here.
+    await p.evaluate(() => Promise.all(["hsbc", "hkcec", "clock"].map((id) => HK_LOADER.load(id, "close"))));
     const stats = await p.evaluate(() => {
       const result = [];
       for (const id of ["hsbc", "hkcec", "clock"]) {

@@ -1,0 +1,39 @@
+{
+  "id": "hkmoa",
+  "name": "香港藝術館",
+  "english": "Hong Kong Museum of Art",
+  "district": "尖沙咀",
+  "year": 1991,
+  "builder": "buildArtMuseum",
+  "order": 320,
+  "coordinates": [114.1719859,22.2935354],
+  "heading": -4.12,
+  "height": 38,
+  "breadth": 142,
+  "azimuth": 0.444,
+  "focusZoom": 17.45,
+  "pinBearing": 17,
+  "color": "#b7bcc7",
+  "shape": "錯縫折面沿展廳外牆起伏。朝海的深窗框、懸挑的玻璃走廊與頂層展廳，連接藝術館與維港兩岸的景色。",
+  "credit": "建築署 · 1991 年遷入現址 · 2019 年擴建重開",
+  "sources": [
+    ["發展局 · 改建設計與現場照片","https://www.devb.gov.hk/en/home/my_blog/index_id_373.html"],
+    ["建築署 · 平面及立面","https://www.archdaily.com/944097/expansion-and-renovation-of-the-hong-kong-museum-of-art-architectural-services-department"],
+    ["建築輪廓","https://www.openstreetmap.org/way/37664699"]
+  ],
+  "views": [
+    ["gallery","香港藝術館"],
+    ["harbour","海港立面"],
+    ["loggia","海景長廊"],
+    ["folds","波紋牆身"],
+    ["entrance","正門空橋"],
+    ["poster","東面展牆"],
+    ["vents","通風塔"],
+    ["roof","玻璃頂層"],
+    ["night","夜景"]
+  ],
+  "closeUp": [139,65,142],
+  "scenery": ["hkmoa_street"],
+  "shadows": true,
+  "mapShot": [1,3,17,55,17.9]
+}

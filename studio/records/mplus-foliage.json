@@ -20,9 +20,9 @@
       "outcome": "partial",
       "result": "同模型生成面數由 440,220 降為 257,280，約減 41.6%。尚無正式地圖幀率數據。",
       "evidence": [
-        "studio/evidence/mplus-distance-study.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/mplus-distance-study.png",
         "studio/evidence/hk-36-audit.csv",
-        "src/mplus.js"
+        "src/landmarks/mplus/mplus.js"
       ]
     },
     {
@@ -33,7 +33,7 @@
         "studio/landmarks/mplus.md",
         "studio/tools/trio/atlas.cjs",
         "studio/tools/trio/README.md",
-        "studio/evidence/trio-before-after.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/trio-before-after.png"
       ]
     }
   ]

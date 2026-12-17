@@ -17,7 +17,7 @@ import assert from "node:assert/strict";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
 import path from "node:path";
 import {openPage, serve} from "./browser.mjs";
-import {lintRegistry, loadRegistry, root, slug, source} from "./registry.mjs";
+import {atlasRoutes, lintRegistry, loadRegistry, root, slug, source} from "./registry.mjs";
 
 const read=file=>readFile(path.join(root,file),"utf8");
 const write=(file,content,options)=>writeFile(path.join(root,file),content,options);
@@ -150,27 +150,29 @@ const thumbnail=(id,azimuth,tall)=>`(()=>{${stage}
 // ---- Commands
 
 async function withAtlas(work){
-  const server=await serve(source);
+  const server=await serve(source,0,atlasRoutes);
   const page=await openPage();
   try{return await work(page,server.url);}
   finally{await page.close();await server.close();}
 }
-// The generators are plain scripts on the page; they are ready once models.js has run.
-async function openAtlas(page,url){
+// The shared scripts are ready once loader.js has run. A landmark's own scripts are fetched on
+// demand (src/landmarks/<id>/), so each one a tool builds is loaded in full first.
+async function openAtlas(page,url,ids=[]){
   await page.goto(url);
-  assert(await page.waitFor("window.buildHongKongLandmark&&window.THREE",20000),"The atlas page did not load its scripts.");
+  assert(await page.waitFor("window.HK_LOADER&&window.THREE",20000),"The atlas page did not load its scripts.");
+  if(ids.length) await page.evaluate(`Promise.all(${JSON.stringify(ids)}.map(id=>window.HK_LOADER.load(id,"close")))`);
 }
 async function placeFor(id){
   assert(id&&slug.test(id),"Give a landmark id, for example: npm run inspect -- boc");
   const place=(await loadRegistry()).find(entry=>entry.id===id);
-  assert(place,`${id} is not in src/landmarks.js. To start a new landmark: npm run new -- ${id} <中文名> "<English name>" <lng>,<lat>`);
+  assert(place,`there is no src/landmarks/${id}/landmark.json. To start a new landmark: npm run new -- ${id} <中文名> "<English name>" <lng>,<lat>`);
   return place;
 }
 
 async function makeThumb(id){
   const place=await placeFor(id);
   await withAtlas(async(page,url)=>{
-    await openAtlas(page,url+"?map=overview");
+    await openAtlas(page,url+"?map=overview",[id]);
     await write(`src/thumbs/${id}.png`,png(await page.evaluate(thumbnail(id,place.azimuth,place.height>120))));
   });
   console.log(`src/thumbs/${id}.png`);
@@ -181,13 +183,12 @@ async function inspect(id){
   const errors=[],warnings=[],notes=[];
   const lint=await lintRegistry(id);
   errors.push(...lint.errors);warnings.push(...lint.warnings);
-  const legacy=new RegExp(`const levels=\\{[^\\n]*\\b${id}:\\[`).test(await read("src/app.js"));
-  if(!place.closeUp&&!legacy) errors.push(`${id}: no "closeUp" in landmarks.js, so the map never swaps in the finished exterior and the landmark stays flat when approached. Add closeUp:[<widest side in metres>, 30, 78] and build the "mapExterior" detail. See docs/architecture.md.`);
+  if(!place.closeUp) errors.push(`${id}: no "closeUp" in src/landmarks/${id}/landmark.json, so the map never swaps in the finished exterior and the landmark stays flat when approached. Add closeUp:[<widest side in metres>, 30, 78] and build the "mapExterior" detail. See docs/architecture.md.`);
   const folder=path.join("shots",id);
   await mkdir(path.join(root,folder),{recursive:true});
   let stats;
   await withAtlas(async(page,url)=>{
-    await openAtlas(page,url+"?map=overview");
+    await openAtlas(page,url+"?map=overview",[id]);
     try{stats=await page.evaluate(measure(id));}
     catch(error){errors.push(`${id}: the generator threw. ${error.message.split("\n")[0]}`);return;}
     await writeFile(path.join(root,folder,"sheet.png"),png(await page.evaluate(sheet(id,place.azimuth,place.heading))));
@@ -285,21 +286,21 @@ function judge(place,stats,warnings,notes){
     `facing  +Z (front) faces ${facing(place.heading+180)}, +X faces ${facing(place.heading+90)}. Check map-top.png: does the front face the right street?`,
     `ground  lowest point y = ${viewer.min[1].toFixed(2)} m, highest y = ${viewer.max[1].toFixed(2)} m`,
     `groups  ${viewer.groups.map(name=>name||"(unnamed)").join(", ")}`,
-    `views   in landmarks.js: ${(place.views??[]).map(view=>view[0]).join(", ")||"none (the first landmarks keep theirs in app.js)"}  ·  cameras in detailViews: ${viewer.views.join(", ")||"none"}`);
+    `views   in landmark.json: ${(place.views??[]).map(view=>view[0]).join(", ")||"none"}  ·  cameras in detailViews: ${viewer.views.join(", ")||"none"}`);
   if(viewer.groups.some(name=>!name)) warnings.push(`${id}: some top-level groups have no name.`);
   // Close up, the map must show what the viewer shows: the same parts with their finishes.
   if(!map.facade||!near.facade) warnings.push(`${id}: the generator does not use makeHKFinishes, so the map cannot swap in a finished exterior when it comes close. See "三種細節" in docs/architecture.md.`);
   if(near.triangles<viewer.triangles*.6) warnings.push(`${id}: the close-up map model ("mapExterior") has ${near.triangles} triangles against the viewer's ${viewer.triangles}. Close up, the map should carry every part of the viewer that can be seen from outside; leaving out an interior that cannot be seen is fine.`);
   if(viewer.min[1]<-1.5||viewer.min[1]>1) warnings.push(`${id}: the model's lowest point is at y = ${viewer.min[1].toFixed(2)} m. Ground level should be y = 0, unless this landmark has a basement, water or terrain below it.`);
   const top=viewer.max[1];
-  if(Math.abs(top-place.height)/place.height>.15) warnings.push(`${id}: the model is ${top.toFixed(1)} m tall but landmarks.js says height ${place.height}. Correct whichever is wrong.`);
+  if(Math.abs(top-place.height)/place.height>.15) warnings.push(`${id}: the model is ${top.toFixed(1)} m tall but landmark.json says height ${place.height}. Correct whichever is wrong.`);
   const footprint=Math.max(map.max[0]-map.min[0],map.max[2]-map.min[2]);
-  if(footprint/place.breadth>1.8||footprint/place.breadth<.55) warnings.push(`${id}: the map model spans ${footprint.toFixed(0)} m but landmarks.js says breadth ${place.breadth}. breadth frames the viewer, so keep it close to the widest side.`);
+  if(footprint/place.breadth>1.8||footprint/place.breadth<.55) warnings.push(`${id}: the map model spans ${footprint.toFixed(0)} m but landmark.json says breadth ${place.breadth}. breadth frames the viewer, so keep it close to the widest side.`);
   if(map.triangles>450000) warnings.push(`${id}: the map model has ${map.triangles} triangles. Dozens of landmarks share the map, so aim well under 450,000 and keep fine detail for the viewer.`);
   if(map.triangles>viewer.triangles*1.02) warnings.push(`${id}: the map model is heavier than the viewer model.`);
   if(map.meshes>1500) warnings.push(`${id}: the map model has ${map.meshes} separate meshes. Share geometries and materials, or use InstancedMesh, so they can be merged.`);
   for(const [view] of place.views??[]) if(view!=="orbit"&&!viewer.views.includes(view))
-    warnings.push(`${id}: view "${view}" is listed in landmarks.js but the generator's detailViews has no camera for it, so it shows the default framing.`);
+    warnings.push(`${id}: view "${view}" is listed in landmark.json but the generator's detailViews has no camera for it, so it shows the default framing.`);
 }
 
 // Measures every landmark without taking pictures: a health check for the whole atlas.
@@ -309,7 +310,7 @@ async function audit(){
   await withAtlas(async(page,url)=>{
     for(const place of places){
       // A fresh page per landmark keeps one heavy model from starving the next.
-      await openAtlas(page,url+"?map=overview");
+      await openAtlas(page,url+"?map=overview",[place.id]);
       try{
         const stats=await page.evaluate(measure(place.id));
         judge(place,stats,warnings);
@@ -438,9 +439,9 @@ The data is © OpenStreetMap contributors (ODbL). Add the way's URL to the landm
   console.log(`${title}
   tags         ${listed||"none of height, building:levels, roof:shape, start_date"}
 
-For src/landmarks.js:
-  coordinates:[${m.lng},${m.lat}], heading:${m.heading},
-  breadth:${Math.ceil(Math.max(m.alongX,m.alongZ))},
+For src/landmarks/<id>/landmark.json:
+  "coordinates": [${m.lng},${m.lat}], "heading": ${m.heading},
+  "breadth": ${Math.ceil(Math.max(m.alongX,m.alongZ))},
 
 With heading ${m.heading} the model's +X runs along the longest wall (${m.longest.toFixed(1)} m), and its sides face:
   +Z (the front, by convention)  ${facing(m.heading+180)}        -Z (the back)  ${facing(m.heading)}
@@ -549,7 +550,7 @@ Adjust the numbers and run again until the outline of the model sits on the outl
   await mkdir(path.join(root,folder),{recursive:true});
   const file=path.join(folder,`compare-${(opts.name??`${Math.round(Math.hypot(east,south))}m-${Math.round((Math.atan2(east,-south)*180/Math.PI+360)%360)}deg`).replace(/[^a-z0-9-]+/gi,"-")}.jpg`);
   await withAtlas(async(page,url)=>{
-    await openAtlas(page,url+"?map=overview");
+    await openAtlas(page,url+"?map=overview",[id]);
     await writeFile(path.join(root,file),png(await page.evaluate(sideBySide(id,`data:${type};base64,${bytes.toString("base64")}`,shot))));
   });
   const stood=Math.hypot(east,south),bearing=(Math.atan2(east,-south)*180/Math.PI+360)%360;
@@ -833,61 +834,54 @@ The id is short, lowercase, with hyphens if needed. It appears in links and file
   const [lng,lat]=traced?[traced.lng,traced.lat]:at.split(",").map(Number);
   const heading=traced?traced.heading:0,breadth=traced?Math.ceil(Math.max(traced.alongX,traced.alongZ)):34;
   assert(lng>113.8&&lng<114.45&&lat>22.14&&lat<22.58,`"${at}" is not a longitude,latitude inside Hong Kong (longitude first, e.g. 114.1741,22.2741).`);
-  assert(!(await loadRegistry()).some(place=>place.id===id),`${id} is already in src/landmarks.js.`);
+  const registered=await loadRegistry();
+  assert(!registered.some(place=>place.id===id),`${id} already exists in src/landmarks/${id}/.`);
   const builder="build"+id.split("-").map(part=>part[0].toUpperCase()+part.slice(1)).join("");
   const fill=template=>template.replaceAll("{{id}}",id).replaceAll("{{name}}",name).replaceAll("{{english}}",english).replaceAll("{{builder}}",builder);
 
-  const [registry,models,page]=await Promise.all([read("src/landmarks.js"),read("src/models.js"),read("src/index.html")]);
-  const close=registry.lastIndexOf("}\n];");
-  const builders=models.indexOf("\n  };\n  window.buildHongKongLandmark");
-  const tag='  <script defer src="models.js';
-  assert(close>0&&builders>0&&page.includes(tag),"The registry files are not in the expected shape; add the entry by hand (see CONTRIBUTING.md).");
-
+  // Everything for one landmark lives in its own folder; no shared file is edited.
+  const folder=`src/landmarks/${id}`;
+  await mkdir(path.join(root,folder,"close"),{recursive:true});
   let generator=fill(await read("studio/templates/generator.js"));
   if(traced) generator=generator.replace("const size={width:24,depth:14,",`const size={width:${round(traced.alongX)},depth:${round(traced.alongZ)},`)
     .replace("  // Placeholder dimensions.",`  // Footprint of OpenStreetMap way ${wayId} in this model's metres, [x, z]. The starter block
   // below only uses its width and depth; trace the real plan from these points.
   const outline=${JSON.stringify(traced.local)};
   // Width and depth are from that outline. Every height is a placeholder.`);
-  await write(`src/${id}.js`,generator,{flag:"wx"});
-  const entry=`},
-  {
-    id:${JSON.stringify(id)}, name:${JSON.stringify(name)}, english:${JSON.stringify(english)}, district:"待填", year:2000,
-    // Longitude first. heading turns the model clockwise from north, in degrees.
-    coordinates:[${lng},${lat}], heading:${heading},
-    // Metres. height is the top of the model; breadth is its widest side and frames the viewer.
-    height:17, breadth:${breadth},
+  await write(`${folder}/${id}.js`,generator,{flag:"wx"});
+  // The fields are explained in docs/architecture.md (登記欄位).
+  const entry={
+    id,name,english,district:"待填",year:2000,builder,
+    order:Math.max(0,...registered.map(place=>Number.isFinite(place.order)?place.order:0))+10,
+    coordinates:[lng,lat],heading,height:17,breadth,
     shape:"待填：一句話說出它最容易認出的形狀。",
     credit:"待填：建築師或年代",
-    // Your name or handle as you want it credited in the viewer.
     builtBy:"",
-    sources:[${wayId?`["地圖輪廓","https://www.openstreetmap.org/way/${wayId}"]`:""}],
-    // Viewer buttons. The cameras are in the generator's detailViews.
+    sources:wayId?[["地圖輪廓",`https://www.openstreetmap.org/way/${wayId}`]]:[],
     views:[["orbit","整幢"],["street","街道立面"],["roof","屋頂"]],
-    // Groups drawn on the map but not clickable.
-    scenery:["${id}_ground"],
+    scenery:[`${id}_ground`],
     shadows:true,
-    // When this many metres span 78 pixels, the map swaps in the full exterior. For a compound
-    // or an estate, use the width of one frontage rather than of the whole site.
-    closeUp:[${Math.min(breadth,60)},30,78],
-    // azimuth: the viewer's opening angle in radians. focusZoom and pinBearing: the map
-    // zoom and compass bearing used when this landmark is selected.
-    azimuth:.6, focusZoom:18, pinBearing:20
-  }
-];`;
-  await write("src/landmarks.js",registry.slice(0,close)+entry+registry.slice(close+4));
-  await write("src/models.js",models.slice(0,builders)+`,\n    ${JSON.stringify(id)}:window.${builder}`+models.slice(builders));
-  await write("src/index.html",page.replace(tag,`  <script defer src="${id}.js"></script>\n${tag}`));
+    closeUp:[Math.min(breadth,60),30,78],
+    azimuth:.6,focusZoom:18,pinBearing:20,
+  };
+  const json=JSON.stringify(entry,null,2).replace(/\[\n\s+([^\[\]{}]*?)\n\s+\]/g,(whole,inner)=>"["+inner.split(/,\n\s+/).join(",")+"]");
+  await write(`${folder}/landmark.json`,json+"\n",{flag:"wx"});
   await write(`studio/landmarks/${id}.md`,fill(await read("studio/templates/landmark.md")),{flag:"wx"}).catch(()=>{});
   // A one-pixel placeholder keeps the list intact until `npm run thumb` replaces it.
   await write(`src/thumbs/${id}.png`,Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==","base64"),{flag:"wx"});
-  console.log(`Created src/${id}.js (${builder}) and studio/landmarks/${id}.md.
-Registered ${id} in src/landmarks.js, src/models.js and src/index.html.
+  console.log(`Created ${folder}/ with landmark.json and ${id}.js (${builder}), and studio/landmarks/${id}.md.
+Nothing else needs editing: the atlas finds the folder by itself.
+
+  ${folder}/landmark.json   name, position, size, views, sources. Fill in every 待填.
+  ${folder}/*.js            what the distant map model needs; keep it light.
+  ${folder}/close/*.js      anything only the close exterior and viewer use (large tables,
+                              interiors, statues). It is fetched only when someone comes close.
 
 Next:
   npm start                    then open http://127.0.0.1:8765/#${id}
   npm run inspect -- ${id}     measurements, checks and screenshots in shots/${id}/
-  npm run thumb -- ${id}       once it looks right, for the list thumbnail`);
+  npm run thumb -- ${id}       once it looks right, for the list thumbnail
+  npm test                     before opening a pull request`);
 }
 
 const [command,...args]=process.argv.slice(2);
@@ -901,7 +895,7 @@ try{
   else if(command==="context") await context(args);
   else if(command==="references") await references(args);
   else if(command==="serve"){
-    const server=await serve(source,Number(process.env.PORT)||8765);
+    const server=await serve(source,Number(process.env.PORT)||8765,atlasRoutes);
     console.log(`Serving src/ at ${server.url}  (Ctrl+C to stop)`);
   }else throw new Error("Use: new, references, context, inspect, compare, thumb, outline or serve. See the top of tools/landmark.mjs.");
 }catch(error){

@@ -25,7 +25,7 @@ Partial work is welcome if it says honestly how far it got.
 
 ## Tools
 
-You need Node 22 or newer and Chrome, Chromium or Edge. Run `npm ci` once.
+You need Node 22 or newer and Chrome, Chromium or Edge. Clone with `git clone --filter=blob:none` to skip old screenshots in the history, then run `npm ci` once.
 
 ```sh
 npm run outline -- "Blue House Wan Chai"                  # find the building's outline on OpenStreetMap
@@ -46,7 +46,9 @@ The tools are aids, not limits. `references`, `outline` and `context` each fetch
 
 - **No third-party files.** Photographs, drawings and meshes are for looking at. Record them as links; do not commit them, and do not upload a comparison image that contains someone else's photograph. Geometry and textures are generated in code.
 - **Signage and public art as they stand.** Permanent names and signs on a building may be depicted. Artworks permanently installed in public and part of a place's identity, such as a sculpture in a plaza, should be modelled too, as accurately as the evidence allows, with the artist and title credited in the notes. Use original placeholder artwork for posters and advertisements, which change.
-- **Stay in your own landmark.** A new landmark is its generator file plus its entry in `src/landmarks.js`. Changes to shared code need their own explanation.
+- **Stay in your own landmark.** A landmark is one folder, `src/landmarks/<id>/`: `landmark.json` (the register entry) and its scripts. Adding or changing a landmark never needs a file outside that folder, so pull requests do not collide. Do not add special cases for one landmark to `src/app.js`; describe it in `landmark.json` instead. Changes to shared code need their own explanation, and `npm test` rebuilds every landmark to show nothing else changed.
+- **Keep the map light.** Scripts only the close-up and the viewer need (large data tables, interiors, statues, terrain) go in `src/landmarks/<id>/close/`; they download only when someone comes near. `npm test` checks every file in the folder root is used by the distant model and tells you what to move.
+- **No screenshots in the repository.** Attach them to the pull request instead, and link them from notes. Committed images are limited to catalogue thumbnails, the page icon, the share card and `docs/images/`; `npm test` enforces it.
 - **Interface text in Traditional Chinese.**
 - **Fine on the map, not only in the viewer.** Most visitors look at a landmark by zooming in on the map. A generator builds three models: a light one for the distant map, and two full ones, for the map up close and for the viewer, which must look alike. `closeUp` in the registry entry turns this on, and `npm run inspect` checks it. See [docs/architecture.md](docs/architecture.md).
 
@@ -59,7 +61,7 @@ npm run studio -- check
 npm run build
 ```
 
-Attach `sheet.png`, `map-top.png`, a map screenshot and a viewer screenshot from `shots/<id>/`. Fill in the notes file at `studio/landmarks/<id>.md`, put the name you want credited in `builtBy`, and add a paragraph to [docs/landmark-notes.md](docs/landmark-notes.md). One landmark or one topic per pull request.
+Attach `sheet.png`, `map-top.png`, a map screenshot and a viewer screenshot from `shots/<id>/` to the pull request description (drag them in; do not commit them). Fill in the notes file at `studio/landmarks/<id>.md`, put the name you want credited in `builtBy`, and add a paragraph to [docs/landmark-notes.md](docs/landmark-notes.md). One landmark or one topic per pull request.
 
 Reviews are done by the maintainer in spare time and can take a while. Deployment to the public site is handled by the maintainer after merge.
 

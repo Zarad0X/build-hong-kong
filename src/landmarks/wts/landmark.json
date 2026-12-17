@@ -1,0 +1,43 @@
+{
+  "id": "wts",
+  "name": "嗇色園黃大仙祠",
+  "short": "黃大仙祠",
+  "english": "Sik Sik Yuen Wong Tai Sin Temple",
+  "district": "黃大仙",
+  "year": 1921,
+  "builder": "buildWongTaiSin",
+  "order": 240,
+  "coordinates": [114.19332995,22.34283863],
+  "heading": -19.5435,
+  "height": 21,
+  "breadth": 154,
+  "color": "#c1865e",
+  "shape": "重簷大殿在參神平台上方，金華分蹟牌坊和雲龍陛石連接下層。祠後從心苑沿池塘布置亭橋與迴廊。",
+  "credit": "嗇色園 · 竹園村二號",
+  "sources": [
+    ["嗇色園歷史與殿宇","https://www2.siksikyuen.org.hk/en/aboutssy/history"],
+    ["軸線、牌坊、屋脊及殿內照片","https://www.eduhk.hk/religious-buildings/ssy-teachers.html"],
+    ["園區平面","https://www.tichk.org/sites/default/files/2021-03/2018_12_03c.pdf#page=2"],
+    ["雲龍階石的彩繪","https://www.youtube.com/watch?v=TKKSouWYZaM"],
+    ["從心苑蓮池觀音","https://www2.siksikyuen.org.hk/religious-affairs/news/content/2024/01/30/6ab212ca-fa8e-4538-9f76-042191b91c85"],
+    ["園林及大殿現況","https://scholars.cityu.edu.hk/ws/portalfiles/portal/316851636/308451688.pdf#page=7"],
+    ["大殿輪廓","https://www.openstreetmap.org/way/264463013"]
+  ],
+  "azimuth": -0.69,
+  "focusZoom": 16.85,
+  "pinBearing": 9,
+  "views": [
+    ["overview","全祠佈局"],
+    ["street","龍翔道牌坊"],
+    ["entrance","嗇色園山門"],
+    ["forecourt","金華分蹟與石階"],
+    ["main","大殿和參神平台"],
+    ["ridge","大殿屋脊與斗栱"],
+    ["altar","大殿內部"],
+    ["dragonwall","九龍壁"],
+    ["five","三聖堂與五行軸"],
+    ["garden","從心苑"]
+  ],
+  "scenery": ["wts_terraces","wts_planting","wts_altar_interior"],
+  "shadows": true
+}

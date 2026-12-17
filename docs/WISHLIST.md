@@ -16,4 +16,4 @@ Places that would be good to have, in case you want a starting point. This is no
 
 **Everyday Hong Kong** · a public housing estate you grew up in · a wet market · a cha chaan teng street corner · a tram depot · an MTR station entrance · a footbridge network
 
-When you build something from this list, delete it here in the same pull request. What already exists is in the atlas itself and in [`src/landmarks.js`](../src/landmarks.js).
+When you build something from this list, delete it here in the same pull request. What already exists is in the atlas itself and in [`src/landmarks/`](../src/landmarks/) (one folder per landmark).

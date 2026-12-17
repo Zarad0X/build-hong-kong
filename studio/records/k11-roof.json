@@ -24,7 +24,7 @@
       "evidence": [
         "research/MODEL-NOTES.md",
         "studio/tools/archive/k11-roof-review/survey/verify.cjs",
-        "src/k11-musea.js"
+        "src/landmarks/k11/k11-musea.js"
       ]
     },
     {

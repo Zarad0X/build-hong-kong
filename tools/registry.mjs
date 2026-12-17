@@ -1,42 +1,94 @@
-// Reads src/landmarks.js and checks each entry against what the atlas needs.
-// Used by `npm run inspect`, `npm run new` and the test suite. No browser involved.
-import {access, readFile} from "node:fs/promises";
+// Reads the landmark register and checks each entry against what the atlas needs.
+// Used by `npm run inspect`, `npm run new`, the dev server, the build and the tests. No browser involved.
+//
+// Each landmark is one folder, src/landmarks/<id>/:
+//   landmark.json   the register entry (name, position, views, sources, builder, ...)
+//   *.js            scripts the distant map model needs; loaded when the landmark comes into view
+//   close/*.js      scripts only the close exterior and the viewer need; loaded on demand
+// Nothing outside that folder needs editing to add a landmark. The page receives the
+// register as a generated script, registry.js, which lists every entry and its scripts.
+import {access, readFile, readdir} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import path from "node:path";
-import vm from "node:vm";
 
 export const root=fileURLToPath(new URL("../",import.meta.url));
 export const source=path.join(root,"src");
+export const landmarksDir=path.join(source,"landmarks");
 export const slug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const read=name=>readFile(path.join(source,name),"utf8");
+export const tiers=["map","close"];
 const exists=file=>access(file).then(()=>true,()=>false);
 const text=value=>typeof value==="string"&&value.trim().length>0;
 const number=value=>typeof value==="number"&&Number.isFinite(value);
+const scriptName=/^[a-z0-9][a-z0-9.-]*\.js$/;
 
+async function listScripts(folder){
+  const names=await readdir(folder).catch(()=>[]);
+  return names.filter(name=>name.endsWith(".js")).sort();
+}
+
+// Every entry, sorted by `order` (then id), each with `scripts: {map: [...], close: [...]}`
+// as paths relative to src/. A folder without landmark.json is reported, not skipped.
 export async function loadRegistry(){
-  const sandbox={window:{}};
-  vm.runInNewContext(await read("landmarks.js"),sandbox,{filename:"src/landmarks.js"});
-  const places=sandbox.window.HK_LANDMARKS;
-  if(!Array.isArray(places)) throw new Error("src/landmarks.js must set window.HK_LANDMARKS to an array.");
+  const folders=(await readdir(landmarksDir,{withFileTypes:true})).filter(entry=>entry.isDirectory()).map(entry=>entry.name).sort();
+  const places=[],incomplete=[];
+  for(const folder of folders){
+    const file=path.join(landmarksDir,folder,"landmark.json");
+    let place;
+    try{place=JSON.parse(await readFile(file,"utf8"));}
+    catch(error){
+      // A folder left behind by a branch switch or a half-finished `npm run new` must not take the
+      // dev atlas down: it is left out here, and lintRegistry (npm test) reports it.
+      if(error.code==="ENOENT"){incomplete.push(folder);continue;}
+      throw new Error(`src/landmarks/${folder}/landmark.json is not valid JSON: ${error.message}`);
+    }
+    if(!place||typeof place!=="object"||Array.isArray(place)) throw new Error(`src/landmarks/${folder}/landmark.json must hold one object.`);
+    const scripts={
+      map:(await listScripts(path.join(landmarksDir,folder))).map(name=>`landmarks/${folder}/${name}`),
+      close:(await listScripts(path.join(landmarksDir,folder,"close"))).map(name=>`landmarks/${folder}/close/${name}`),
+    };
+    places.push({...place,scripts});
+    Object.defineProperty(places.at(-1),"folder",{value:folder,enumerable:false});
+  }
+  Object.defineProperty(places,"incomplete",{value:incomplete,enumerable:false});
+  places.sort((a,b)=>(number(a.order)?a.order:Infinity)-(number(b.order)?b.order:Infinity)||String(a.id).localeCompare(String(b.id)));
   return places;
 }
+
+// The script the page loads as registry.js. `rewrite` lets the build swap each
+// landmark's script list for its bundled chunks.
+export function registryScript(places,rewrite=place=>place.scripts){
+  const entries=places.map(place=>({...place,scripts:rewrite(place)}));
+  return `// Generated from src/landmarks/*/landmark.json. Do not edit; it is not a file in the repository.\nwindow.HK_LANDMARKS=${JSON.stringify(entries)};\n`;
+}
+
+// Extra routes for the local server: registry.js is assembled on each request,
+// so a new or edited landmark folder shows up on reload.
+export const atlasRoutes={
+  "/registry.js":async()=>({type:"text/javascript; charset=utf-8",body:registryScript(await loadRegistry())}),
+};
+
+const point=value=>Array.isArray(value)&&value.length>=5&&value.length<=6&&value.every(number);
 
 // Returns {errors, warnings} as lists of sentences. `only` limits the per-landmark checks to one id.
 export async function lintRegistry(only){
   const errors=[],warnings=[];
   const places=await loadRegistry();
-  const [models,page]=await Promise.all([read("models.js"),read("index.html")]);
+  const ids=new Set(places.map(place=>place.id));
+  for(const folder of places.incomplete) errors.push(`src/landmarks/${folder}/ has no landmark.json. Run npm run new, or delete the folder.`);
   const seen=new Set();
   for(const place of places){
     const id=place?.id;
-    const fail=message=>errors.push(`${id??"(no id)"}: ${message}`);
-    const warn=message=>warnings.push(`${id??"(no id)"}: ${message}`);
-    if(!text(id)||!slug.test(id)){fail("id must be lowercase letters, digits and hyphens.");continue;}
+    const where=`src/landmarks/${place.folder}/landmark.json`;
+    const fail=message=>errors.push(`${id??place.folder}: ${message}`);
+    const warn=message=>warnings.push(`${id??place.folder}: ${message}`);
+    if(!text(id)||!slug.test(id)){fail(`"id" in ${where} must be lowercase letters, digits and hyphens.`);continue;}
+    if(id!==place.folder) fail(`"id" is "${id}" but the folder is src/landmarks/${place.folder}/. They must match.`);
     if(seen.has(id)) fail("id is used twice.");
     seen.add(id);
     if(only&&only!==id) continue;
     for(const field of ["name","english","district","shape","credit"]) if(!text(place[field])) fail(`"${field}" is missing.`);
     if(!number(place.year)) fail(`"year" must be a number.`);
+    if(!number(place.order)) fail(`"order" must be a number. It sets the place in the catalogue; npm run new picks the next free one.`);
     const [lng,lat]=Array.isArray(place.coordinates)?place.coordinates:[];
     if(!number(lng)||!number(lat)) fail(`"coordinates" must be [longitude, latitude].`);
     else if(lng<113.8||lng>114.45||lat<22.14||lat>22.58) fail(`coordinates [${lng}, ${lat}] are outside Hong Kong. Longitude comes first.`);
@@ -53,12 +105,39 @@ export async function lintRegistry(only){
     if(place.closeUp!==undefined&&!(Array.isArray(place.closeUp)&&place.closeUp.length===3&&place.closeUp.every(number)&&place.closeUp[1]<place.closeUp[2]))
       fail(`"closeUp" must be [span in metres, mid pixels, close pixels], for example [50, 30, 78].`);
     if(place.scenery!==undefined&&!(Array.isArray(place.scenery)&&place.scenery.every(text))) fail(`"scenery" must be a list of group names.`);
-    if(!new RegExp(`(?:[{,\\s])"?${id}"?\\s*:\\s*window\\.`).test(models)) fail("no builder registered in src/models.js.");
+    if(place.shadows!==undefined&&typeof place.shadows!=="boolean") fail(`"shadows" must be true or false.`);
+    if(place.mapShot!==undefined&&!point(place.mapShot)) fail(`"mapShot" must be [x, z, bearing, pitch, zoom] with an optional minimum zoom.`);
+    if(place.mapShotViews!==undefined&&!(place.mapShotViews&&typeof place.mapShotViews==="object"&&Object.values(place.mapShotViews).every(point)))
+      fail(`"mapShotViews" must map a view id to [x, z, bearing, pitch, zoom].`);
+    if(place.uses!==undefined){
+      if(!(Array.isArray(place.uses)&&place.uses.every(text))) fail(`"uses" must be a list of landmark ids whose scripts this one calls.`);
+      else for(const other of place.uses) if(!ids.has(other)||other===id) fail(`"uses" names "${other}", which is not another landmark.`);
+    }
+    // The builder must be defined by one of this landmark's own map-tier scripts.
+    if(!text(place.builder)||!/^[A-Za-z_$][\w$]*$/.test(place.builder)) fail(`"builder" must name the function that builds the model, for example "buildBlueHouse".`);
+    else{
+      const definition=new RegExp(`window\\.${place.builder.replace(/\$/g,"\\$")}\\s*=`);
+      let found=false;
+      for(const script of place.scripts.map) if(definition.test(await readFile(path.join(source,script),"utf8"))){found=true;break;}
+      if(!found) fail(`no script in src/landmarks/${id}/ defines window.${place.builder}. The builder must live in the folder itself, not in close/.`);
+    }
+    if(!place.scripts.map.length) fail(`src/landmarks/${id}/ has no scripts.`);
+    for(const script of [...place.scripts.map,...place.scripts.close]){
+      const name=path.basename(script);
+      if(!scriptName.test(name)) fail(`${script}: use lowercase letters, digits, dots and hyphens in script names.`);
+    }
+    for(const entry of await readdir(path.join(landmarksDir,place.folder),{withFileTypes:true})){
+      if(entry.name==="landmark.json"||entry.name.endsWith(".js")||entry.name.endsWith(".md")||entry.name.startsWith(".")) continue;
+      if(entry.isDirectory()&&entry.name==="close"){
+        for(const inner of await readdir(path.join(landmarksDir,place.folder,"close"),{withFileTypes:true}))
+          if(!inner.name.startsWith(".")&&!(inner.isFile()&&inner.name.endsWith(".js")))
+            fail(`src/landmarks/${id}/close/${inner.name}: close/ holds scripts only; anything else is left out of the page and the build.`);
+        continue;
+      }
+      fail(`src/landmarks/${id}/${entry.name}: a landmark folder holds landmark.json, scripts, close/ and notes only. Screenshots and references stay out of the repository.`);
+    }
     if(!await exists(path.join(source,"thumbs",`${id}.png`))) fail(`src/thumbs/${id}.png is missing. Run: npm run thumb -- ${id}`);
   }
-  if(only&&!seen.has(only)) errors.push(`${only}: not found in src/landmarks.js.`);
-  const scripts=[...page.matchAll(/<script defer src="([^"?]+)/g)].map(match=>match[1]);
-  for(const script of scripts) if(!await exists(path.join(source,script))) errors.push(`index.html loads ${script}, which does not exist.`);
-  if(scripts.indexOf("models.js")<0) errors.push("index.html does not load models.js.");
+  if(only&&!seen.has(only)) errors.push(`${only}: there is no src/landmarks/${only}/landmark.json.`);
   return {errors,warnings,places};
 }

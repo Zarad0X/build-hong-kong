@@ -10,7 +10,7 @@
 
 ## 與中銀、文華東方、ICC 對照
 
-- [同機位前後對照](../evidence/xiqu-before-after.png)（左 `5abca26`，右精修版），包含 `?map=xiqu` 地圖近景與單體多機位。
+- [同機位前後對照](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/xiqu-before-after.png)（左 `5abca26`，右精修版），包含 `?map=xiqu` 地圖近景與單體多機位。
 - **地圖近景（`?map=xiqu`）**：遠景由原本 570,306 面降至 33,543 面（減幅 94%）；拉近切入 `mapExterior`（515,864 面），斜向金屬鱗片、交叉白色帷幕肋條、發光朱紅／琥珀窗隙、反光扇窗、金屬穹頂與木紋入口台階均清晰可辨。
 - **單體**：桌面及手機模擬支援 8 個視角；修復舊版入口左右兩側白色牆體突出遮擋月洞門的問題，並修正初試斜向鋁片的分段裂縫及紅穹頂遮擋銀色擋板的高程偏差。
 
@@ -25,7 +25,7 @@
 
 ## 內容與資產
 
-- [src/xiqu-centre.js](../../src/xiqu-centre.js) 支援 `"map"`（33,543 面）、`"mapExterior"`（515,864 面）與單體（524,892 面）。
+- [src/landmarks/xiqu/xiqu-centre.js](../../src/landmarks/xiqu/xiqu-centre.js) 支援 `"map"`（33,543 面）、`"mapExterior"`（515,864 面）與單體（524,892 面）。
 - 複用 [src/architectural-finishes.js](../../src/architectural-finishes.js)（`glass` 鍵名 `fanlight`、`slit`、`shop` 遠近一致；`satin`、`masonry`、`contact`、`spray`）與 [src/boc-map-lod.js](../../src/boc-map-lod.js)（`levels.xiqu = [94, 48, 104]`）。
 - 原創縮圖 [src/thumbs/xiqu.png](../../src/thumbs/xiqu.png)（384×384，`thumbnailVersion: 2`）。
 
@@ -33,7 +33,7 @@
 
 | 場景 | 必查項 | 實際裝置、證據、結果、殘留問題 |
 |---|---|---|
-| 比例與定位 | 四面、斜俯視、月洞門淨空、鋁片連續性、屋頂 | 通過（桌面 1372×890 與手機模擬 390×844，見[對照圖](../evidence/xiqu-before-after.png)） |
+| 比例與定位 | 四面、斜俯視、月洞門淨空、鋁片連續性、屋頂 | 通過（桌面 1372×890 與手機模擬 390×844，見[對照圖](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/xiqu-before-after.png)） |
 | 近景與材質 | 斜向鋁片無裂縫、半透杏仁紅窗、紅穹頂懸垂銀擋板、中庭樹葉與回廊燈槽 | 通過；首輪目測揪出並修正 3 處幾何／遮擋缺陷（斜向流場 `sign` 跳變裂縫、擋板高程誤用全域半徑、不透明窗玻璃遮住紅光） |
 | 桌面與手機 | `?map=xiqu` 直達 LOD2、直接點樓開單體、8 個視角 `aria-pressed`、深連結、`2D/3D`、縮放回差、跨 3 棟快取重開 | 通過（桌面與 390×844 手機模擬，0 pageerror / 0 WebGL error） |
 | 特殊互動 | 夜間燈籠光效切換與日間復原 | 通過（四門及六道杏仁窗隙亮燈、屋簷金光環，切回日間無殘留） |
@@ -44,4 +44,4 @@
 
 - 實景照片顯示戲曲中心外牆並非豎直百葉，而是沿帷幕流線斜向起伏並以白色 X 形肋條拉開門洞；參數流場必須保持連續可導（避免 `Math.sign` 突變），否則會在反曲點出現黑縫。
 - 半透明反光玻璃若漏設 `transparent: true`，會完全擋住後方發光層與夜景燈光；逐張目測單體與夜景截圖能即時發現這類遮擋。
-- **回退方法**：還原 `src/xiqu-centre.js`、`src/thumbs/xiqu.png`、`src/landmarks.js`、`src/index.html` 與 `src/app.js` 中 `xiqu` 的 LOD／視角／`architectural` 項目即可退回 `5abca26`。已於 `boc-map-lod` 與 `architectural-finishes` 經驗卡追加 `xiqu` 案例。
+- **回退方法**：還原 `src/landmarks/xiqu/xiqu-centre.js`、`src/thumbs/xiqu.png`、`src/landmarks/xiqu/landmark.json` 與 `src/app.js` 中 `xiqu` 的 LOD／視角／`architectural` 項目即可退回 `5abca26`。已於 `boc-map-lod` 與 `architectural-finishes` 經驗卡追加 `xiqu` 案例。

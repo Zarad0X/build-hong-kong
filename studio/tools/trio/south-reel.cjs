@@ -11,6 +11,9 @@ const { chromium } = require("playwright"),
       Object.defineProperty(window, "maplibregl", { get: () => ({}), set() {} });
     });
     await p.goto(process.argv[2] || "http://127.0.0.1:8893/", { waitUntil: "domcontentloaded" });
+    // The district's members load on demand (src/loader.js); fetch them before building it.
+    await p.waitForFunction(() => window.HK_LOADER);
+    await p.evaluate(() => HK_LOADER.load("tst", "close"));
     await p.evaluate(() => {
       const T = THREE,
         W = 1440,

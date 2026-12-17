@@ -1,9 +1,10 @@
 // Sync a reviewed build to a local checkout, or compare it to the deployed site.
 import {execFileSync} from "node:child_process";
-import {readFile, readdir, realpath, unlink, writeFile} from "node:fs/promises";
+import {mkdir, readFile, readdir, realpath, unlink, writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import {fileURLToPath} from "node:url";
 import assert from "node:assert/strict";
+import {loadRegistry} from "./registry.mjs";
 
 const base = "https://zarad0x.github.io";
 const atlas = "public/build-hong-kong";
@@ -12,19 +13,21 @@ const site = fileURLToPath(new URL("../site/", import.meta.url));
 const [mode, checkout] = process.argv.slice(2);
 const bundle = /^(?:landmarks\.[a-f0-9]{10}\.js|style\.[a-f0-9]{10}\.css)$/;
 
-globalThis.window = {};
-await import("../src/landmarks.js");
-const ids = window.HK_LANDMARKS.map(place => place.id);
+const ids = (await loadRegistry()).map(place => place.id);
 assert(ids.length && new Set(ids).size === ids.length, "Invalid landmark registry");
 const files = ["index.html", "icon.png", "og.jpg", ...(await readdir(site)).filter(name => bundle.test(name))];
 assert.equal(files.length, 5, "Expected one JS and one CSS bundle");
-for (const folder of ["thumbs", "vendor"]) {
+// landmarks/ holds one or two hashed chunks per landmark, fetched on demand by loader.js.
+const chunk = /^[a-z0-9-]+\.(?:map|close)\.[a-f0-9]{10}\.js$/;
+for (const folder of ["thumbs", "vendor", "landmarks"]) {
   for (const entry of await readdir(join(site, folder), {withFileTypes:true})) {
     assert(entry.isFile() && !entry.name.startsWith("."), "Unexpected asset in " + folder);
     files.push(folder + "/" + entry.name);
   }
 }
 assert.deepEqual(files.filter(f => f.startsWith("thumbs/")).sort(), ids.map(id => "thumbs/" + id + ".png").sort());
+assert(files.filter(f => f.startsWith("landmarks/")).every(f => chunk.test(f.slice(10))), "Unexpected file in landmarks/");
+assert.deepEqual([...new Set(files.filter(f => f.startsWith("landmarks/") && f.includes(".map.")).map(f => f.slice(10).split(".")[0]))].sort(), [...ids].sort(), "Every landmark needs a map chunk");
 const counts = [/\b\d+(?= Hong Kong landmarks\b)/g, /(?<=Build Hong Kong places )\d+(?= landmarks\b)/g];
 
 async function sync() {
@@ -38,6 +41,15 @@ async function sync() {
   const page = join(root, project);
   for (const path of [dest, join(dest,"thumbs"), join(dest,"vendor"), page]) {
     assert.equal(await realpath(path), path, "Unexpected symlink in website checkout");
+  }
+  await mkdir(join(dest,"landmarks"), {recursive:true});
+  assert.equal(await realpath(join(dest,"landmarks")), join(dest,"landmarks"), "Unexpected symlink in website checkout");
+  // Tabs opened before this deploy still hold the previous register and fetch its chunks on
+  // demand, so the chunks the deployed bundle names are kept for one more release.
+  const previous = new Set();
+  for (const name of await readdir(dest)) {
+    if (!/^landmarks\.[a-f0-9]{10}\.js$/.test(name)) continue;
+    for (const match of (await readFile(join(dest,name), "utf8")).matchAll(/landmarks\/([a-z0-9-]+\.(?:map|close)\.[a-f0-9]{10}\.js)/g)) previous.add(match[1]);
   }
   const original = await readFile(page, "utf8");
   let text = original;
@@ -58,6 +70,10 @@ async function sync() {
   }
   for (const name of await readdir(dest)) {
     if (bundle.test(name) && !files.includes(name)) await unlink(join(dest,name));
+  }
+  // Older chunks are removed: the folder holds what this build and the one before it load.
+  for (const name of await readdir(join(dest,"landmarks"))) {
+    if (chunk.test(name) && !files.includes("landmarks/" + name) && !previous.has(name)) await unlink(join(dest,"landmarks",name));
   }
   if (text !== original) await writeFile(page,text);
   console.log(git("status","--short","--",atlas,project) || "Website checkout already matches.");

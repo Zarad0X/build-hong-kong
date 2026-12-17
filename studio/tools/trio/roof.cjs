@@ -122,6 +122,9 @@ const { chromium } = require("playwright"),
       }),
     );
     await p.goto(process.argv[2], { waitUntil: "domcontentloaded" });
+    // Models load on demand (src/loader.js); fetch K11's full scripts before building it here.
+    await p.waitForFunction(() => window.HK_LOADER);
+    await p.evaluate(() => HK_LOADER.load("k11", "close"));
     for (const detail of ["studio", "mapExterior", "map"]) {
       const data = await p.evaluate(
         ({ detail, probes }) => {

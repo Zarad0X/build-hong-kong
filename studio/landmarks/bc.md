@@ -10,7 +10,7 @@
 
 ## 與中銀、文華東方、ICC 對照
 
-- [同機位前後對照](../evidence/bc-before-after.png)（左 `5abca26`，右精修版），包含 `?map=bc` 地圖近景與單體多機位。
+- [同機位前後對照](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/bc-before-after.png)（左 `5abca26`，右精修版），包含 `?map=bc` 地圖近景與單體多機位。
 - **地圖近景（`?map=bc`）**：遠景簡模僅 10,208 面，接入三檔 LOD（`levels.bc = [68, 36, 80]`）；拉近切入 `mapExterior`（66,690 面），冷白分格立面、深凹木窗反射、墨綠柱身燈箱、眾坊街巨幅海報與大王椰子、紅磚花槽、復古三球街燈及駿發花園牌坊均清晰可辨，且嚴格收在油麻地街廓與駿發花園中庭界線內。
 - **單體**：桌面及手機模擬支援 8 個視角，涵蓋外立面、Kubrick 柱廊、眾坊街角、2026 年售票大堂室內、屋頂機房與油麻地夜色射燈。
 
@@ -25,7 +25,7 @@
 
 ## 內容與資產
 
-- [src/bc.js](../../src/bc.js) 支援 `"map"`（10,208 面）、`"mapExterior"`（66,690 面）與單體（70,800 面）。
+- [src/landmarks/bc/bc.js](../../src/landmarks/bc/bc.js) 支援 `"map"`（10,208 面）、`"mapExterior"`（66,690 面）與單體（70,800 面）。
 - 複用 [src/architectural-finishes.js](../../src/architectural-finishes.js)（`glass` 鍵名 `upper`、`shop`、`kubrick` 遠近一致；`satin`、`masonry`、`contact`、`spray`）與 [src/boc-map-lod.js](../../src/boc-map-lod.js)（`levels.bc = [68, 36, 80]`）。
 - 原創縮圖 [src/thumbs/bc.png](../../src/thumbs/bc.png)（384×384，`thumbnailVersion: 2`）。
 
@@ -33,7 +33,7 @@
 
 | 場景 | 必查項 | 實際裝置、證據、結果、殘留問題 |
 |---|---|---|
-| 比例與定位 | 六面外殼、地圖街廓貼合、眾坊街花槽與駿發牌坊位置、屋頂機房 | 通過（桌面 1372×890 與手機模擬 390×844，見[對照圖](../evidence/bc-before-after.png)） |
+| 比例與定位 | 六面外殼、地圖街廓貼合、眾坊街花槽與駿發牌坊位置、屋頂機房 | 通過（桌面 1372×890 與手機模擬 390×844，見[對照圖](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/bc-before-after.png)） |
 | 近景與材質 | 白磚柱廊、墨綠燈箱、Kubrick 玻璃反射與導演字帶、巨幅海報與椰樹、大堂室內 | 通過；首輪目測揪出並修正 7 處幾何與曝光問題（屋頂樓板與外牆 Z-fighting、西南切角地台黑三角凸出、駿發牌坊與椰樹位置、大堂與夜景射燈過曝、柱身螢幕字裁切、轉角雕塑條重疊字樣） |
 | 桌面與手機 | `?map=bc` 直達 LOD2、直接點樓開單體、8 個視角 `aria-pressed`、深連結、`2D/3D`、縮放回差、跨 3 棟快取重開 | 通過（桌面與 390×844 手機模擬，0 pageerror / 0 WebGL error） |
 | 特殊互動 | 夜間射燈與大堂暖光切換、日間復原 | 通過（眾坊街巨幅海報暖光投射、柱廊與三球街燈亮燈，切回日間無殘留） |
@@ -44,4 +44,4 @@
 
 - 多邊形平面內若把樓板直接依外牆輪廓擠出，立面邊緣會在斜角下與 `ShapeGeometry` 外牆產生 Z-fighting；將樓板輪廓向內收進 `0.14–0.16 m` 可徹底根除。同樣地，矩形室內地台靠近切角幕牆時須扣回內側，避免深色地台角凸出室外人行道。
 - 面向內側的牌坊招牌必須旋轉 `Math.PI`（或雙面各置一塊面向各自法線的牌面），否則從廣場回看文字會左右鏡像。
-- **回退方法**：還原 `src/bc.js`、`src/thumbs/bc.png`、`src/landmarks.js`、`src/index.html` 與 `src/app.js` 中 `bc` 的 LOD／視角／`architectural` 項目即可退回 `5abca26`。已於 `boc-map-lod` 與 `architectural-finishes` 經驗卡追加 `bc` 案例。
+- **回退方法**：還原 `src/landmarks/bc/bc.js`、`src/thumbs/bc.png`、`src/landmarks/bc/landmark.json` 與 `src/app.js` 中 `bc` 的 LOD／視角／`architectural` 項目即可退回 `5abca26`。已於 `boc-map-lod` 與 `architectural-finishes` 經驗卡追加 `bc` 案例。

@@ -54,7 +54,7 @@
 
 ## 現況
 
-接入做了甚麼（[src/tai-kwun.js](../../src/tai-kwun.js)）：
+接入做了甚麼（[src/landmarks/taikwun/tai-kwun.js](../../src/landmarks/taikwun/tai-kwun.js)）：
 
 - 呼叫 `makeHKFinishes(root,detail)`。`"map"` 的幾何和貼圖不變。`"mapExterior"` 與單體相同，只少了：`tai_kwun_studio_streets` 的三條示意街道（底圖自己會畫）；`tai_kwun_night_lighting` 的燈帶、燈頭發光片和亮窗；全部 15 個點光源（地圖場景不能加燈）；鑄鋁構件朝向幕牆背後空腔的那一圈背面。群組名稱全部保留，街道和夜燈兩個群組在地圖近景是空的。
 - 玻璃登記四個名稱，三種細節相同：`tai_kwun_glazing`（深色玻璃、拱窗扇形、圓窗、新館內層玻璃）、`tai_kwun_panes`、`tai_kwun_light_panes`（窗扇前的玻璃片）、`tai_kwun_balustrade`（藝方平台的玻璃欄板）。原本四分之三的窗片借用了深藍色窗框的材質，現在改用同色的獨立玻璃材質，否則無法反射。

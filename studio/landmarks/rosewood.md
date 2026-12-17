@@ -15,11 +15,11 @@ WGS84 經度 114.175743，緯度 22.29489184，登記朝向 -3.667°。沿用文
 
 ## 與中銀定稿對照
 
-[生成器](../../src/rosewood.js)以 Three.js 配合 [kowloon-parts](../../src/kowloon-parts.js) 繪製，隨機種子 668219664。固定幾何採實例及曲面合批。與[中銀](boc.md)一樣，遠景保留辨識輪廓，中景借用材質，近景同步換外觀和點選網格。街區共用地面，只有單體能獨自選擇細節視角。
+[生成器](../../src/landmarks/rosewood/rosewood.js)以 Three.js 配合 [kowloon-parts](../../src/shared/kowloon-parts.js) 繪製，隨機種子 668219664。固定幾何採實例及曲面合批。與[中銀](boc.md)一樣，遠景保留辨識輪廓，中景借用材質，近景同步換外觀和點選網格。街區共用地面，只有單體能獨自選擇細節視角。
 
 - 地圖 `?map=rosewood` 的遠景 62,796 個三角形，近景 314,632 個三角形、58 個網格，按實例展開計數。近景保留小部件，地圖沒有單體的棚燈。
 - 單體 `?building=rosewood&view=tower` 與 `view=fins`，街區 `?building=tst&view=rosewood`。相機數值見生成器的 `detailViews`，正交採跨度，透視採距離與垂直視角。
-- [同機位前後](../evidence/east-before-after.png)對照街區和地圖。舊版沒有此單體。[單體細節](../evidence/east-details.png)列出各處近景。
+- [同機位前後](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/east-before-after.png)對照街區和地圖。舊版沒有此單體。[單體細節](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/east-details.png)列出各處近景。
 
 ## 驗收與迭代
 

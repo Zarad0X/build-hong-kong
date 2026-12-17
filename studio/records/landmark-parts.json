@@ -9,12 +9,12 @@
   "decision": "三棟分別用截角、拱廊及圓角輪廓核對。共用座標框架和批次，不共用虛構尺寸或外觀。退回時保留上一版介面並按地標逐一切換。",
   "cases": [
     {"id":"landmark","outcome":"fail","result":"地圖沒有獨立的歷山大廈時，畢打街兩橋會懸空。北角金屬屏亦曾因誤解局部邊方向落在反側。","evidence":["studio/landmarks/landmark.md"]},
-    {"id":"landmark","outcome":"pass","result":"將收橋樓宇由街區坐標轉回單體地圖，街區只建一次。核對轉角與橋廊兩端，另檢查遮打大廈至交易廣場的共同端點與標高。","evidence":["src/statue-square.js","src/landmark.js","studio/landmarks/central.md"]},
-    {"id":"oldbank","outcome":"pass","result":"由塔身十字與低座兩套平面分別生成，將舊照片與近照分開，按近照修正門楣。","evidence":["studio/landmarks/oldbank.md","src/oldbank.js"]},
-    {"id":"ckcentre","outcome":"pass","result":"雙層大堂玻璃使用退後的內排門框和照明，檢查近景、直屏及切回街區。","evidence":["studio/landmarks/ckcentre.md","src/ckcentre.js"]},
-    {"id":"plaza","outcome":"pass","result":"2026-12-17 截角金銀幕牆及基座轉角，檢查六面圖、地圖拾取及九個單體視角。","evidence":["src/plaza.js","studio/landmarks/plaza.md"]},
-    {"id":"cfa","outcome":"pass","result":"2026-12-17 四面柱廊和石拱，核對正面、拱腹、柱頭及穹頂。","evidence":["src/cfa.js","studio/landmarks/cfa.md"]},
+    {"id":"landmark","outcome":"pass","result":"將收橋樓宇由街區坐標轉回單體地圖，街區只建一次。核對轉角與橋廊兩端，另檢查遮打大廈至交易廣場的共同端點與標高。","evidence":["src/shared/statue-square.js","src/landmarks/landmark/landmark.js","studio/landmarks/central.md"]},
+    {"id":"oldbank","outcome":"pass","result":"由塔身十字與低座兩套平面分別生成，將舊照片與近照分開，按近照修正門楣。","evidence":["studio/landmarks/oldbank.md","src/landmarks/oldbank/oldbank.js"]},
+    {"id":"ckcentre","outcome":"pass","result":"雙層大堂玻璃使用退後的內排門框和照明，檢查近景、直屏及切回街區。","evidence":["studio/landmarks/ckcentre.md","src/landmarks/ckcentre/ckcentre.js"]},
+    {"id":"plaza","outcome":"pass","result":"2026-12-17 截角金銀幕牆及基座轉角，檢查六面圖、地圖拾取及九個單體視角。","evidence":["src/landmarks/plaza/plaza.js","studio/landmarks/plaza.md"]},
+    {"id":"cfa","outcome":"pass","result":"2026-12-17 四面柱廊和石拱，核對正面、拱腹、柱頭及穹頂。","evidence":["src/landmarks/cfa/cfa.js","studio/landmarks/cfa.md"]},
     {"id":"exchange","outcome":"fail","result":"2026-12-17 追加富臨閣門廊時缺少 edge 綁定。註冊表檢查無法發現生成時錯誤。","evidence":["studio/landmarks/exchange.md"]},
-    {"id":"exchange","outcome":"pass","result":"2026-12-17 修正綁定，重新檢查地圖拾取和三座樓生成，加入實際遠景測試。","evidence":["src/exchange.js","src/landmark-parts.js","tools/central.test.mjs"]}
+    {"id":"exchange","outcome":"pass","result":"2026-12-17 修正綁定，重新檢查地圖拾取和三座樓生成，加入實際遠景測試。","evidence":["src/landmarks/exchange/exchange.js","src/landmark-parts.js","tools/central.test.mjs"]}
   ]
 }

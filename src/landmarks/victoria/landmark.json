@@ -1,0 +1,34 @@
+{
+  "id": "victoria",
+  "name": "維園網球區",
+  "english": "Victoria Park Tennis Centre",
+  "district": "銅鑼灣",
+  "year": 1981,
+  "builder": "buildVictoriaTennis",
+  "order": 90,
+  "coordinates": [114.18966065,22.2828654],
+  "heading": -35.7,
+  "height": 17,
+  "breadth": 157,
+  "closeUp": [55,30,78],
+  "color": "#549db7",
+  "shape": "削角看台環抱藍色主場，兩側外場沿公園步道排列。",
+  "credit": "維多利亞公園 · 興發街一號",
+  "sources": [
+    ["維園平面圖","https://www.lcsd.gov.hk/en/parks/vp/download/stp_parkmap.pdf"],
+    ["主場座位圖","https://www.hktennisopen.hk/wp-content/uploads/2025/10/HKTS-VIP-Hospitality-Flyer-2025-2026_updated.pdf#page=14"],
+    ["場館航拍","https://commons.wikimedia.org/wiki/File:Victoria_Park_Tennis_and_Swimming.jpg"],
+    ["網球區輪廓","https://www.openstreetmap.org/way/962060333"],
+    ["球場尺寸","https://www.itftennis.com/media/7221/2024-rules-of-tennis-english.pdf#page=5"]
+  ],
+  "azimuth": -0.48,
+  "focusZoom": 17.28,
+  "pinBearing": 17,
+  "views": [
+    ["overview","網球區"],
+    ["court","主場細節"],
+    ["exterior","看台外側"]
+  ],
+  "scenery": ["victoria_park_paths","victoria_small_fixtures"],
+  "shadows": true
+}

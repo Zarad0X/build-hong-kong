@@ -10,7 +10,7 @@
 
 ## 與中銀、文華東方、ICC 對照
 
-- [同機位前後對照](../evidence/lippo-before-after.png)（左 `5abca26`，右精修版），包含 `?map=lippo` 同機位全塔地圖近景（與中銀大廈同框）及單體多機位。
+- [同機位前後對照](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/lippo-before-after.png)（左 `5abca26`，右精修版），包含 `?map=lippo` 同機位全塔地圖近景（與中銀大廈同框）及單體多機位。
 - **地圖近景（`?map=lippo`）**：遠景合併同截面連續樓層，由 91,990 面降至 59,488 面（-35%）同時接入鏡面反光幕牆；拉近切入 `mapExterior`（241,530 面，首次建立僅 27.9 ms），懸挑樹熊輪廓、銀色架空巨柱、三層飛瀑、三環紅標與跨路天橋均清晰可辨。
 - **單體**：由原 810,714 面精煉至 393,866 面（-51%），大幅減少重複次毫米線框並提升反射、飛瀑、大堂與夜景寫實度。
 
@@ -24,7 +24,7 @@
 
 ## 內容與資產
 
-- [src/lippo-centre.js](../../src/lippo-centre.js)、[src/lippo-centre-towers.js](../../src/lippo-centre-towers.js)、[src/lippo-centre-podium.js](../../src/lippo-centre-podium.js) 支援 `"map"`（59,488 面）、`"mapExterior"`（241,530 面）與單體（393,866 面）。
+- [src/landmarks/lippo/lippo-centre.js](../../src/landmarks/lippo/lippo-centre.js)、[src/landmarks/lippo/lippo-centre-towers.js](../../src/landmarks/lippo/lippo-centre-towers.js)、[src/landmarks/lippo/lippo-centre-podium.js](../../src/landmarks/lippo/lippo-centre-podium.js) 支援 `"map"`（59,488 面）、`"mapExterior"`（241,530 面）與單體（393,866 面）。
 - 複用 [src/architectural-finishes.js](../../src/architectural-finishes.js)（`glass` 鍵名 `skin`、`podium`、`opaque`、`dark`、`clear`、`canopy` 遠近一致；`satin`、`masonry`、`contact`、`spray`）與 [src/boc-map-lod.js](../../src/boc-map-lod.js)（`levels.lippo = [108, 34, 68]`），保留單體環境反射（`lippo-reflection`）協同效果。
 - 原創渲染縮圖 [src/thumbs/lippo.png](../../src/thumbs/lippo.png)（384×384，`thumbnailVersion: 2`）。
 
@@ -32,7 +32,7 @@
 
 | 場景 | 必查項 | 實際裝置、證據、結果、殘留問題 |
 |---|---|---|
-| 比例與定位 | 雙塔錯落懸挑、天橋接駁、與鄰近中銀大廈比例和距離 | 通過（桌面 1372×890 與手機模擬 390×844，見[對照圖](../evidence/lippo-before-after.png)） |
+| 比例與定位 | 雙塔錯落懸挑、天橋接駁、與鄰近中銀大廈比例和距離 | 通過（桌面 1372×890 與手機模擬 390×844，見[對照圖](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/lippo-before-after.png)） |
 | 近景與材質 | 藍銀鏡面玻璃層次、三環標誌、三層飛瀑、大堂暖光天花與八角石凳、成片辦公室夜景 | 通過；首輪目測調深塔身藍銀反射底色避免逆光過白，並微調 `?map=lippo` 機位令 186 m 雙塔頂與水池全入鏡 |
 | 桌面與手機 | `?map=lippo` 直達 LOD2、直接點樓開單體、9 個視角 `aria-pressed`、深連結、`2D/3D`、縮放回差、跨 3 棟快取重開 | 通過（桌面與 390×844 手機模擬，0 pageerror / 0 WebGL error） |
 | 特殊互動 | 夜間日黑／夜白 `LIPPO CENTRE` 切換、水池暖帶與成片辦公室燈光，切回日間無殘留 | 通過 |
@@ -42,4 +42,4 @@
 ## 本輪學到甚麼
 
 - 同時疊加自訂 `envMap` 與 `makeHKFinishes` 的 `hk.glass` Fresnel 反射時，若底色偏淺且兩者強度皆高於 `0.7`，高塔幕牆會在正面日光下過白；將底色壓深至寶石藍灰並把兩者強度分攤在 `0.45–0.55`，既能保留單體環境映射，又能在地圖上與鄰樓中銀大廈維持一致的反光語言。
-- **回退方法**：還原 `src/lippo-centre*.js`、`src/thumbs/lippo.png`、`src/landmarks.js`、`src/index.html` 與 `src/app.js` 中 `lippo` 相關登記即可退回 `5abca26`。已於 `boc-map-lod` 與 `architectural-finishes` 經驗卡追加 `lippo` 案例。
+- **回退方法**：還原 `src/landmarks/lippo/lippo-centre*.js`、`src/thumbs/lippo.png`、`src/landmarks/lippo/landmark.json` 與 `src/app.js` 中 `lippo` 相關登記即可退回 `5abca26`。已於 `boc-map-lod` 與 `architectural-finishes` 經驗卡追加 `lippo` 案例。

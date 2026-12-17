@@ -6,14 +6,14 @@
 
 | 觀看方式 | 驗收重點 | 固定對照 |
 |---|---|---|
-| [直接在地圖看](https://zarad0x.github.io/build-hong-kong/?map=boc) | 遠看輪廓和比例正確。拉近、轉向後，能直接辨認立面層次、入口、字樣和周邊環境。檢查縮放過渡與點選。 | [地圖前後對照](../evidence/boc-map-lod.png) |
-| [打開單體](https://zarad0x.github.io/build-hong-kong/?building=boc) | 從正面、側背、屋頂到人眼高度，檢查構件相接、材質反光、入口進深與細節位置。用近照核實最具辨識度的部分。 | [單體前後對照](../evidence/boc-comparison.png) |
+| [直接在地圖看](https://zarad0x.github.io/build-hong-kong/?map=boc) | 遠看輪廓和比例正確。拉近、轉向後，能直接辨認立面層次、入口、字樣和周邊環境。檢查縮放過渡與點選。 | [地圖前後對照](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/boc-map-lod.png) |
+| [打開單體](https://zarad0x.github.io/build-hong-kong/?building=boc) | 從正面、側背、屋頂到人眼高度，檢查構件相接、材質反光、入口進深與細節位置。用近照核實最具辨識度的部分。 | [單體前後對照](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/boc-comparison.png) |
 
-依地標特點選擇最值得近看的細節。三角面數、玻璃效果、拆解功能和切換閾值都屬中銀個案。保留 [M+ 精修版](../evidence/mplus-geometry-refined.png)作屋頂、植栽與懸挑空間的專項參考。
+依地標特點選擇最值得近看的細節。三角面數、玻璃效果、拆解功能和切換閾值都屬中銀個案。保留 [M+ 精修版](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/mplus-geometry-refined.png)作屋頂、植栽與懸挑空間的專項參考。
 
 ## 精修前基準與資料
 
-基準為 `ad13c43`。看[正式模型](https://zarad0x.github.io/build-hong-kong/?building=boc)、[生成器](../../src/bank-of-china.js)及[登記資料](../../src/landmarks.js)。原版地圖與單體各生成 2,670 個三角面。這是現況記錄，沒有指定面數目標。
+基準為 `ad13c43`。看[正式模型](https://zarad0x.github.io/build-hong-kong/?building=boc)、[生成器](../../src/landmarks/boc/bank-of-china.js)及[登記資料](../../src/landmarks/boc/landmark.json)。原版地圖與單體各生成 2,670 個三角面。這是現況記錄，沒有指定面數目標。
 
 | 項目 | 來源及現值 | 下一步 |
 |---|---|---|
@@ -33,7 +33,7 @@
 
 - 本次以規則立面和可拆解結構為主，使用 Three.js 參數化建模。局部原點取登記中心，-Z 為北面拱門，+Z 為較高的南面車道。地政總署 20 級地形圖和航拍疊加 52 m 方形，角點與原方向大致相符，保留原座標及朝向。沒有獨立測量誤差。
 - 依建築師軸測及照片推算首層外框底高 26.25 m，每個交叉節間 52.5 m，北、東、南、西採 1、3、5、2 段。四片玻璃斜頂頂點依次為 105、210、315、157.5 m。較低三個高度、分格、接頭層次與花園高差屬近似。業主資料核實主體 315 m、雙桅頂 367.4 m。
-- [幕牆](../../src/boc-materials.js)沿用力寶中心的程序化環境圖思路，加入隨相機和高度變化的城市反射、窗片微法線與夜間辦公燈。實景天際線、亮燈規律均未採樣。北面參考入口近照與建築師原始照片，南面剔除節慶裝飾。[裙樓](../../src/boc-podium.js)的拱頂門廳、扶梯、樹木、車廊、石材與疊水按圖近似，無完整室內測繪。網頁僅使用程序生成的材料。
+- [幕牆](../../src/landmarks/boc/boc-materials.js)沿用力寶中心的程序化環境圖思路，加入隨相機和高度變化的城市反射、窗片微法線與夜間辦公燈。實景天際線、亮燈規律均未採樣。北面參考入口近照與建築師原始照片，南面剔除節慶裝飾。[裙樓](../../src/landmarks/boc/boc-podium.js)的拱頂門廳、扶梯、樹木、車廊、石材與疊水按圖近似，無完整室內測繪。網頁僅使用程序生成的材料。
 - 已修正內側斜撐跨距、交叉點多餘接縫、樹冠遮擋庭園、手機招牌裁切。植被細枝用較低細分，保留位置與近景輪廓。地圖版本省略室內與細部反射，生成 12,390 個三角面，單體 394,678 個，含隱藏及實例。未量測真機幀率。
 - 桌面 Chrome 1400×980、手機模擬 390×844 在打包版通過 12 個預設鏡位、深連結、真實地圖點選、0／50／100% 拆解、切換三棟再重進、入口中央射線、桅頂與斜面標高檢查。這些數值測試核實實作符合模型假設，不代表圖則級精度。
 - [測試與對照工具](../tools/archive/boc-v2/)需 Playwright 和 Chrome，可用 NODE_PATH 和 CHROME 指定位置。在空的私有輸出目錄依次執行 render.cjs 和 board.cjs，前者從 Git 的 333925e 取舊生成器，同鏡位輸出新舊圖，後者建立 PNG 及離線 HTML。verify.cjs 以帶結尾斜線的站點根網址為參數。回退時一併還原生成器、入口腳本、縮圖、登記及 app.js 的中銀改動，重新打包。
@@ -44,4 +44,4 @@
 - [地圖控制器](../../src/boc-map-lod.js)以塔身 52 m 水平跨度計算 CSS 像素。可見且達 21 px 才排空閒工作。30 px 換玻璃和天窗材質，78 px 換完整外觀網格與拾取清單，縮小到 64、24 px 以下分別退檔。未入鏡與 2D 仍用簡模。新舊模型只顯示其一，切換有回差，非全模型連續淡化。
 - 本站既有 Three.js 程序化模型及材質，無新增外部資產。mapExterior 保留外框、窗格、天窗、桅杆、門燈、招牌、兩側疊水、植栽及車廊。省去室內、活動拆面、夜景、室內燈與完整環境光貼圖，減少葉片，使用簡化門廊。反射依地圖相機投影和示意天際線，並非相鄰樓宇的即時鏡像。初試裙樓貼圖重複，用一張圖按窗格分配 UV 修正。
 - 近景合併後 125,000 三角面、98 個可見網格，遠中景 12,390 面，單體 394,678 面含隱藏部分。近景首次生成後地圖保留一份快取。擴至多棟前需定記憶體上限和釋放機制。回退時移除 app.js 的控制器掛接即可恢復簡模。
-- [同鏡位對照](../evidence/boc-map-lod.png)取自打包版地圖，縮放 19，方位角和俯角依次為 -152°/66°、-107°/57°。[map-lod.cjs](../tools/archive/boc-v2/map-lod.cjs) 沿用 verify.cjs 環境，在 1400×980 及模擬 390×844 通過近景直達、點按、回差、2D、離開重返、旋轉與單次生成。開發機首次建模約 24／21 ms，不含 GPU 首幀。熱快取 25 次旋轉縮放至地圖 render 事件中位 16.7／16.8 ms，非實機 GPU 幀率。verify.cjs 另通過單體回歸。
+- [同鏡位對照](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/boc-map-lod.png)取自打包版地圖，縮放 19，方位角和俯角依次為 -152°/66°、-107°/57°。[map-lod.cjs](../tools/archive/boc-v2/map-lod.cjs) 沿用 verify.cjs 環境，在 1400×980 及模擬 390×844 通過近景直達、點按、回差、2D、離開重返、旋轉與單次生成。開發機首次建模約 24／21 ms，不含 GPU 首幀。熱快取 25 次旋轉縮放至地圖 render 事件中位 16.7／16.8 ms，非實機 GPU 幀率。verify.cjs 另通過單體回歸。

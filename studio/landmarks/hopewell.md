@@ -8,7 +8,7 @@
 
 ## 依據區分
 
-- **實測／公開工程圖**：OSM 圓塔輪廓 `way/88391069`、業主樓層表與典型辦公層／雙觀景梯平面（Hopewell Centre Brochure & Office Floorplan）、屋宇署首層公共通道圖（HKE95）、城規會 7 樓高程與地政總署 5 m 地形（`src/hopewell-centre-terrain.js`）。
+- **實測／公開工程圖**：OSM 圓塔輪廓 `way/88391069`、業主樓層表與典型辦公層／雙觀景梯平面（Hopewell Centre Brochure & Office Floorplan）、屋宇署首層公共通道圖（HKE95）、城規會 7 樓高程與地政總署 5 m 地形（`src/landmarks/hopewell/close/hopewell-centre-terrain.js`）。
 - **照片對照與比例估計**：Wikimedia Commons 灣仔日夜景、皇后大道東 183 號門楣與 `HH 合和 HOPEWELL` 銘牌、17 樓弧形大堂與 62 樓自助山實景照片（塔冠三道暖金光環、62 樓 360° 暖光玻璃帶、深石板藍反光窗配陶紅窗肚與白肋、深銅門楣白字與山坡亞熱帶樹冠）。
 
 ## 本輪精修重點（`src/hopewell-centre*.js`）
@@ -33,5 +33,5 @@
 | 地圖熱旋轉幀時（手機模擬 `390×844`） | 中位 `16.7 ms`、p95 `17.2 ms`（近景僅建 1 次） |
 | 地圖直達與直接點選（`?map=hopewell`） | 桌面與手機模擬皆完整呈現 222 m 全塔、懸停顯示「合和中心」、點選直開單體，縮放與 2D/3D 正常 |
 | 單體 13 機位與 `lift`／`revolve` 動畫 | 全部 13 個視角與雙動畫正常，0 錯 |
-| 前後對照與縮圖 | `studio/evidence/hopewell-before-after.png`、`src/thumbs/hopewell.png` |
+| 前後對照與縮圖 | [hopewell-before-after.png](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/hopewell-before-after.png)、`src/thumbs/hopewell.png` |
 | 待驗項目 | 低階實體手機長時間瀏覽與滑動幀率（本機僅以 Chrome `390×844` 觸控模擬驗證） |

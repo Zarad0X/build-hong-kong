@@ -21,14 +21,14 @@
 
 | 你要建的 | 可以參考 |
 |---|---|
-| 廟宇、中式屋頂、院落 | [`wong-tai-sin.js`](../src/wong-tai-sin.js)、[`nan-lian-architecture.js`](../src/nan-lian-architecture.js) |
-| 唐樓、磚石歷史建築、拱廊 | [`western-market.js`](../src/western-market.js)、[`mei-ho-house.js`](../src/mei-ho-house.js)、[`heritage-1881-buildings.js`](../src/heritage-1881-buildings.js) |
-| 玻璃幕牆高樓 | [`ifc.js`](../src/ifc.js)、[`icc.js`](../src/icc.js)、[`lippo-centre-towers.js`](../src/lippo-centre-towers.js) |
-| 商舖、戲院、街角立面 | [`donki.js`](../src/donki.js)、[`bc.js`](../src/bc.js) |
-| 屋邨、多座樓宇的佈局 | [`choi-hung.js`](../src/choi-hung.js) 及同名前綴的幾個檔案 |
-| 橋樑、碼頭、海濱長廊 | [`tsing-ma.js`](../src/tsing-ma.js)、[`star-ferry.js`](../src/star-ferry.js)、[`avenue-of-stars.js`](../src/avenue-of-stars.js) |
-| 場館、大跨度屋頂 | [`kai-tak-stadium.js`](../src/kai-tak-stadium.js)、[`hkcec.js`](../src/hkcec.js) |
-| 園林、地形 | [`nan-lian.js`](../src/nan-lian.js)、[`peak-tower.js`](../src/peak-tower.js) |
+| 廟宇、中式屋頂、院落 | [`wong-tai-sin.js`](../src/landmarks/wts/wong-tai-sin.js)、[`nan-lian-architecture.js`](../src/landmarks/nanlian/nan-lian-architecture.js) |
+| 唐樓、磚石歷史建築、拱廊 | [`western-market.js`](../src/landmarks/western/western-market.js)、[`mei-ho-house.js`](../src/landmarks/mhh/mei-ho-house.js)、[`heritage-1881-buildings.js`](../src/landmarks/heritage/heritage-1881-buildings.js) |
+| 玻璃幕牆高樓 | [`ifc.js`](../src/landmarks/ifc/ifc.js)、[`icc.js`](../src/landmarks/icc/icc.js)、[`lippo-centre-towers.js`](../src/landmarks/lippo/lippo-centre-towers.js) |
+| 商舖、戲院、街角立面 | [`donki.js`](../src/landmarks/donki/donki.js)、[`bc.js`](../src/landmarks/bc/bc.js) |
+| 屋邨、多座樓宇的佈局 | [`choi-hung.js`](../src/landmarks/choi/choi-hung.js) 及同名前綴的幾個檔案 |
+| 橋樑、碼頭、海濱長廊 | [`tsing-ma.js`](../src/landmarks/tsingma/tsing-ma.js)、[`star-ferry.js`](../src/landmarks/ferry/star-ferry.js)、[`avenue-of-stars.js`](../src/landmarks/avenue/avenue-of-stars.js) |
+| 場館、大跨度屋頂 | [`kai-tak-stadium.js`](../src/landmarks/kaitak/kai-tak-stadium.js)、[`hkcec.js`](../src/landmarks/hkcec/hkcec.js) |
+| 園林、地形 | [`nan-lian.js`](../src/landmarks/nanlian/nan-lian.js)、[`peak-tower.js`](../src/landmarks/peak/peak-tower.js) |
 
 上表的 Blender 做法只在需要時才用。大部分形體用程式建模就夠，不需要安裝任何東西。
 
@@ -36,7 +36,7 @@
 
 ## 2. 建立可追溯的尺度
 
-1. 固定目標年份及包含的街區範圍。先按 ID 查 [資料索引](../research/SOURCES.md)、[量測筆記](../research/MODEL-NOTES.md) 和 [登記資料](../src/landmarks.js)。歷史 Sites 連結是舊版證據。
+1. 固定目標年份及包含的街區範圍。先按 ID 查 [資料索引](../research/SOURCES.md)、[量測筆記](../research/MODEL-NOTES.md) 和 登記資料（`src/landmarks/<id>/landmark.json`）。歷史 Sites 連結是舊版證據。
 2. 用業主與建築師圖則、竣工圖、修復報告核尺寸。可查[地政總署三維製圖](https://www.landsd.gov.hk/sc/survey-mapping/mapping/3d-mapping.html)、[單體化模型](https://portal.csdi.gov.hk/csdi-webpage/dataset/landsd_rcd_1671676915450_88604)和正射航拍核位置及標高。先核資料年代、精度、座標系和使用條件。設計圖與現況衝突時記下採用依據。
    **找不到圖紙時**　平面用 `npm run outline` 取 OpenStreetMap 輪廓，它同時列出 OSM 上的 `height` 和 `building:levels`。高度還可以從官方介紹、古蹟檔案、維基百科條目的層數與樓高推算，並標明是估計。立面靠多張不同角度的公開照片互相印證，照片只用來看，不提交。這些都查不到的部位就寫明未核實，不要編。
 3. 設米制局部原點、樓層和標高基準。登記點採 WGS84 經度在前。地圖場景的 X 向東、Y 向上、Z 向南，現有程式對局部模型繞 Y 軸轉 `-heading` 度。勿重複旋轉或把絕對海拔當作樓層高度。
@@ -77,7 +77,7 @@
 
 當前流程與未來升級分開處理。
 
-**現有生成器**　[models.js](../src/models.js) 的 `buildHongKongLandmark(id, detail)` 同步回傳 Group。地圖傳 `"map"`，單體預設省略第二個參數。`npm run new` 會建立生成器並完成登記、腳本標籤和縮圖佔位。視角按鈕、不可點選群組與陰影寫在[登記欄位](../docs/architecture.md#登記欄位)的 `views`、`scenery`、`shadows`，鏡頭寫在生成器的 `detailViews`，不需要改 [app.js](../src/app.js)。用 `?building=<id>&view=<view>` 驗直達，用 `#<id>` 驗地圖選中。
+**現有生成器**　每個地標是一個資料夾 `src/landmarks/<id>/`。[loader.js](../src/loader.js) 先下載腳本，`buildHongKongLandmark(id, detail)` 再同步回傳 Group。地圖傳 `"map"`，單體預設省略第二個參數。只有近景和單體用的腳本放 `close/`。`npm run new` 會建立資料夾、登記資料、生成器和縮圖佔位，不改共用檔案。視角按鈕、不可點選群組與陰影寫在[登記欄位](../docs/architecture.md#登記欄位)的 `views`、`scenery`、`shadows`，鏡頭寫在生成器的 `detailViews`，不需要改 [app.js](../src/app.js)。用 `?building=<id>&view=<view>` 驗直達，用 `#<id>` 驗地圖選中。
 
 **Blender 混合試點**　保留可編輯的來源與重建腳本。對一件特徵構件測試高模到低模、UV、[烘焙](https://docs.blender.org/manual/en/latest/render/cycles/baking.html?highlight=bake)和 GLB 匯出。用已知長度和非對稱標記核對單位、上下、正反、原點、材質和貼圖。大檔寫私有備份路徑與雜湊。
 

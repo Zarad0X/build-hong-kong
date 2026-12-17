@@ -17,11 +17,11 @@ WGS84 原點 [114.16998349, 22.29545424]，建築登記朝向 -5.4°。單位為
 
 ## 內容與資產
 
-生成器 [src/heritage-1881.js](../../src/heritage-1881.js)。沿用塔、馬廄和主樓拱廊，補商舖立柱、花槽、石牆水層、迴梯古樹及消防局窗扇。terraces 和 buildings 子生成器共用主材質。街區及地圖略去單體道路及點光源。 清單照片只供參考，公開包不載入外部照片。材質使用 architectural-finishes.js，半島及藝術館共用 kowloon-parts.js，按地標設固定種子。四個圓章共用一幅經旋轉的簡化維港圖。圖案、文字、花槽、流水、櫥窗與夜間照明為解讀，未逐個核實租戶或石塊。
+生成器 [src/landmarks/heritage/heritage-1881.js](../../src/landmarks/heritage/heritage-1881.js)。沿用塔、馬廄和主樓拱廊，補商舖立柱、花槽、石牆水層、迴梯古樹及消防局窗扇。terraces 和 buildings 子生成器共用主材質。街區及地圖略去單體道路及點光源。 清單照片只供參考，公開包不載入外部照片。材質使用 architectural-finishes.js，半島及藝術館共用 kowloon-parts.js，按地標設固定種子。四個圓章共用一幅經旋轉的簡化維港圖。圖案、文字、花槽、流水、櫥窗與夜間照明為解讀，未逐個核實租戶或石塊。
 
 ## 驗收
 
 - piazza、chart、shops、cascade、banyan、fire、tower 等 15 個視角。 相機參數見生成器 detailViews。首版比較基準為 1cf58e3，桌面固定渲染區為 1408 × 789。新加單體以前版街區及地圖作比較。
-- [細部](../evidence/south-details.png) · [同機位對照](../evidence/south-before-after.png) · [地圖](../evidence/south-map.png) · [重跑](../tools/trio/README.md)
+- [細部](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/south-details.png) · [同機位對照](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/south-before-after.png) · [地圖](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/south-map.png) · [重跑](../tools/trio/README.md)
 - Chrome 桌面及 390 × 844 觸控模擬完成七處地標地圖點選、單體切換、近遠切換、地圖旋轉、深連結和重新開啟。非實機驗收，未涵蓋低階 GPU 或 Safari。
 - 舊街區未有兩棟獨立單體，新增後檢視巴士站及車庭的遮擋，檢查地圖目錄相機數值。退回單棟外觀可先移除 app.js levels 對應項。

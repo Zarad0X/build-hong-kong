@@ -5,7 +5,7 @@
 <script src="../../build-hong-kong/src/vendor/three.min.js"></script>
 <script>
   const beforePolish=new URLSearchParams(location.search).has('before');
-  document.write('<script src="'+(beforePolish?'before.js':'../../build-hong-kong/src/k11-musea.js')+'"></'+'script>');
+  document.write('<script src="'+(beforePolish?'before.js':'../../build-hong-kong/src/landmarks/k11/k11-musea.js')+'"></'+'script>');
 </script>
 <script>
   const T=THREE, scene=new T.Scene(), model=buildK11Musea();

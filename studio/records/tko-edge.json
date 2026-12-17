@@ -7,6 +7,6 @@
   "limit": "現有函數依賴局部座標和著色器，尚未封裝成公共 API。不要讓可點選的主橋或實體建築一起消失。",
   "retest": "從兩端和背面旋轉觀察透明排序、截面、接縫和點選，重新核對每段岸線長度。",
   "cases": [
-    {"id":"tko","outcome":"pass","result":"已在南橋岸線模型應用連續漸隱，保留既有對照腳本。","evidence":["src/tko-south-bridge.js","studio/tools/archive/tko-feather-review/review.cjs"]}
+    {"id":"tko","outcome":"pass","result":"已在南橋岸線模型應用連續漸隱，保留既有對照腳本。","evidence":["src/landmarks/tko/tko-south-bridge.js","studio/tools/archive/tko-feather-review/review.cjs"]}
   ]
 }

@@ -24,7 +24,7 @@
 | 轉角與住宅塔樓 | https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E8%A8%98%E5%88%A9%E4%BD%90%E6%B2%BB%E8%A1%97_Great_George_Street_n_Paterson_Street_Pearl_City_Mansion_facade_April_2026_N13P_04.jpg | 百德新街一側是深色反光玻璃幕牆；轉角有大屏幕、玻璃簷篷和上落的樓梯；塔樓外牆每層有一道橫縫、其間有豎縫；2026 年塔樓為白色與淺灰紫色 | 照片，2026 年 4 月 |
 | 塔樓舊貌 | https://commons.wikimedia.org/wiki/File:HK_Causeway_Bay_%E9%8A%85%E9%91%BC%E7%81%A3_CWB_%E8%A8%98%E5%88%A9%E4%BD%90%E6%B2%BB%E8%A1%97_Great_George_Street_January_2019_IX2_Pearl_City_Mansion_facade.jpg | 塔樓山牆的分格大致呈方形；2019 年仍是粉紅和棗紅色 | 照片，2019 年 1 月 |
 | 塔樓舊貌 | https://commons.wikimedia.org/wiki/File:%E7%BF%A1%E7%BF%A0%E6%98%8E%E7%8F%A0%E5%BB%A3%E5%A0%B4_Jade_%26_Pearl_Plaza_%E7%8F%A0%E5%9F%8E%E5%A4%A7%E5%BB%88_Pearl_City_Mansion,_2018.jpg | 轉角行人路、欄杆、交通燈的存在 | 照片，2018 年 9 月 |
-| 登記項已列的來源 | 見 `src/landmarks.js` 的 `sources` | 門店資料、入口實景、轉角實景、珠城大廈輪廓 | 前人所用，這一輪沒有重讀「入口實景」和「轉角實景」兩個網頁 |
+| 登記項已列的來源 | 見 `src/landmarks/donki/landmark.json` 的 `sources` | 門店資料、入口實景、轉角實景、珠城大廈輪廓 | 前人所用，這一輪沒有重讀「入口實景」和「轉角實景」兩個網頁 |
 
 還缺甚麼：塔樓各層的實際開窗和露台沒有逐層核對；基座東面和北面沒有照片；屋頂沒有俯視資料；行人路鋪地的規格看不清；通道內部只有 2021 年一張由街上望入的照片。`npm run references -- donki` 這一輪因維基數據回覆 429 沒有跑成，照片是直接從維基共享資源找的。
 

@@ -1,0 +1,38 @@
+{
+  "id": "rosewood",
+  "name": "香港瑰麗酒店",
+  "english": "Rosewood Hong Kong",
+  "district": "尖沙咀",
+  "year": 2019,
+  "builder": "buildRosewood",
+  "order": 310,
+  "coordinates": [114.175743,22.29489184],
+  "heading": -3.667,
+  "height": 273,
+  "breadth": 69,
+  "azimuth": 0.61,
+  "focusZoom": 16.74,
+  "pinBearing": 28,
+  "color": "#9b9286",
+  "shape": "維港邊的高塔以石柱托起，深色金屬豎框沿不同高度的塔身上升。酒店、住宅及 K11 ATELIER 辦公空間共用這座塔樓。",
+  "credit": "Kohn Pedersen Fox · Victoria Dockside",
+  "sources": [
+    ["建築師設計及立面","https://www.kpf.com/project/rosewood-hong-kong"],
+    ["發展項目及樓高","https://www.k11atelier.com/hk/victoria-dockside/premises-info/"],
+    ["塔樓平面","https://www.openstreetmap.org/way/668219664"]
+  ],
+  "views": [
+    ["tower","香港瑰麗酒店"],
+    ["pier","石柱基座"],
+    ["drive","迎賓車庭"],
+    ["doors","酒店門廊"],
+    ["fins","金屬窗框"],
+    ["suite","轉角露台"],
+    ["crown","塔冠"],
+    ["back","梳士巴利道一側"],
+    ["night","維港暮色"]
+  ],
+  "closeUp": [64,32,71],
+  "scenery": ["rosewood_street"],
+  "mapShot": [0,-56,24,50,16.64]
+}

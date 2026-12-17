@@ -1,0 +1,42 @@
+{
+  "id": "peninsula",
+  "name": "香港半島酒店",
+  "english": "The Peninsula Hong Kong",
+  "district": "尖沙咀",
+  "year": 1928,
+  "builder": "buildPeninsula",
+  "order": 330,
+  "coordinates": [114.171777,22.295195],
+  "heading": -4.58,
+  "height": 115,
+  "breadth": 84,
+  "azimuth": -0.397,
+  "focusZoom": 17.39,
+  "pinBearing": -15,
+  "color": "#d8c6a6",
+  "shape": "兩翼圍合噴泉車庭，藍白條紋簷篷沿露台轉折。後方塔樓用深色玻璃分隔，頂部設有雙直升機坪。",
+  "credit": "嘉道理家族 · 1928 年開業 · 1994 年擴建",
+  "sources": [
+    ["半島酒店資料","https://www.peninsula.com/-/media/news-room/2025/phk/hotel-factsheet_en.pdf"],
+    ["酒店外觀與車庭","https://www.peninsula.com/-/media/01-hong-kong-property/meetings-and-events-factsheet-14012024.pdf#page=2"],
+    ["酒店主樓輪廓","https://www.openstreetmap.org/way/120833435"],
+    ["塔樓輪廓","https://www.openstreetmap.org/way/152073879"]
+  ],
+  "views": [
+    ["hotel","半島酒店"],
+    ["court","梳士巴利道立面"],
+    ["drive","車廊與迎賓車"],
+    ["lions","門前石獅"],
+    ["fountain","前庭噴泉"],
+    ["arcade","拱廊商店"],
+    ["veranda","條紋簷篷"],
+    ["tower","塔樓立面"],
+    ["roof","雙直升機坪"],
+    ["rear","背面與西翼"],
+    ["night","夜間窗景"]
+  ],
+  "closeUp": [84,42,91],
+  "scenery": ["peninsula_street"],
+  "shadows": true,
+  "mapShot": [0,-26,-15,53,17.72]
+}

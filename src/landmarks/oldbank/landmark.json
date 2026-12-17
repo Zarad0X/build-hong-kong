@@ -1,0 +1,43 @@
+{
+  "id": "oldbank",
+  "name": "中國銀行大廈",
+  "short": "舊中行",
+  "english": "Bank of China Building",
+  "district": "中環",
+  "year": 1951,
+  "builder": "buildOldBank",
+  "order": 460,
+  "coordinates": [114.1601379,22.2802341],
+  "heading": 195.35,
+  "height": 71,
+  "breadth": 46,
+  "thumbnailVersion": 1,
+  "color": "#d3c7b6",
+  "shape": "德輔道中兩頭石獅守着青銅色大門，五列紅褐色窗間板沿花崗岩直柱升至退台頂層。轉到皇后大道中可見弧角基座。",
+  "credit": "巴馬丹拿 · 德輔道中 2A 號",
+  "sources": [
+    ["歷史建築評估","https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/89_Appraisal_En.pdf"],
+    ["北面","https://commons.wikimedia.org/wiki/File:HK_old_BOChina_Bldg.jpg"],
+    ["皇后大道中一側","https://commons.wikimedia.org/wiki/File:HK_OldBankOfChinaBuilding_Queensway2.JPG"],
+    ["門廊與石獅","https://commons.wikimedia.org/wiki/File:HK_OBOCBldg_Lions.JPG"],
+    ["德輔道入口近照","https://commons.wikimedia.org/wiki/Category:Entrances_of_Bank_of_China_Building"],
+    ["基座","https://www.openstreetmap.org/way/148784109"],
+    ["塔身","https://www.openstreetmap.org/way/107314523"]
+  ],
+  "views": [
+    ["orbit","德輔道中"],
+    ["portal","私人銀行門廊"],
+    ["lion","石獅與窗花"],
+    ["bay","窗間板"],
+    ["attic","頂層雕飾"],
+    ["bankst","銀行街"],
+    ["rear","皇后大道中"],
+    ["plan","退台俯瞰"]
+  ],
+  "scenery": ["oldbank_ground"],
+  "shadows": true,
+  "closeUp": [36,30,78],
+  "azimuth": 0.42,
+  "focusZoom": 18.45,
+  "pinBearing": 195.35
+}

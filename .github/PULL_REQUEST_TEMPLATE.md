@@ -8,7 +8,7 @@
 
 ## Evidence
 
-<!-- From shots/<id>/ after `npm run inspect -- <id>`: sheet.png, map-top.png, map.png and viewer.png. For a change to an existing landmark, the same view before and after. Link the reference material rather than uploading it. -->
+<!-- Drag in from shots/<id>/ after `npm run inspect -- <id>`: sheet.png, map-top.png, map.png and viewer.png. Attach them here; do not commit them. For a change to an existing landmark, the same view before and after. Link the reference material rather than uploading it. -->
 
 ## Checklist
 
@@ -16,3 +16,6 @@
 - [ ] The model was compared with real material from the same viewpoints, and the differences found are listed in the notes
 - [ ] `npm run inspect -- <id>` reports no failures; `npm test`, `npm run studio -- check` and `npm run build` pass
 - [ ] No third-party photographs, drawings or meshes are committed or uploaded
+- [ ] Screenshots are attached to this pull request, not committed
+- [ ] Only `src/landmarks/<id>/`, `src/thumbs/<id>.png` and the notes changed; any change to shared code is explained above
+- [ ] Scripts only the close-up or viewer use are in `src/landmarks/<id>/close/`

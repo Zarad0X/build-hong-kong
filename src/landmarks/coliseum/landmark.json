@@ -1,0 +1,43 @@
+{
+  "id": "coliseum",
+  "name": "香港體育館（紅館）",
+  "short": "紅磡體育館",
+  "english": "Hong Kong Coliseum",
+  "district": "紅磡",
+  "year": 1983,
+  "builder": "buildHongKongColiseum",
+  "order": 140,
+  "coordinates": [114.182050775,22.3014132],
+  "heading": 5.43,
+  "height": 29.1,
+  "breadth": 175,
+  "color": "#dfe2de",
+  "thumbnailVersion": 3,
+  "shape": "倒金字塔下方是四色玻璃入口，廣場上的鋼架雨棚與樓梯連往紅磡站。",
+  "credit": "香港政府工務司署 · 暢運道 9 號",
+  "sources": [
+    ["紅館資料","https://www.lcsd.gov.hk/tc/hkc/aboutus/abouthongkongcoliseum.html"],
+    ["四面入口與廣場實景","https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Hong+Kong+Coliseum"],
+    ["入口雨棚與看台實景","https://fpf.ccidahk.gov.hk/en/location/detail.php?id=34"],
+    ["工務司署透視圖","https://www.mplus.org.hk/tc/collection/objects/photograph-perspective-drawing-hong-kong-coliseum-19721983-hong-kong-ca15-1/"],
+    ["建築剖面","https://visuallexicon.wordpress.com/2017/10/10/hong-kong-coliseum/"],
+    ["地圖輪廓","https://www.openstreetmap.org/way/33613733"]
+  ],
+  "azimuth": -0.79,
+  "focusZoom": 17.2,
+  "pinBearing": 8,
+  "views": [
+    ["piazza","紅館廣場"],
+    ["entrance","綠閘大堂"],
+    ["canopy","樹形玻璃雨棚"],
+    ["bluegate","藍閘階梯"],
+    ["yellow","黃閘與暢運道"],
+    ["station","紅磡站一側"],
+    ["roof","屋頂與四面"],
+    ["night","紅館夜景"]
+  ],
+  "closeUp": [104,54,116],
+  "scenery": ["coliseum_piazza_and_podium","coliseum_piazza_fittings","coliseum_station_approach","coliseum_night_lighting","coliseum_foyer_fill_lights"],
+  "shadows": true,
+  "mapShot": [-26,20,44,58,17.92]
+}

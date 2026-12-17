@@ -19,7 +19,7 @@
 | 皇后大道中與域多利皇后街轉角 | https://commons.wikimedia.org/wiki/File:Central_Market_12-09-2024.jpg | 外牆是平滑的米白色批盪加油漆，沒有分縫；深色的簷線、窗台線和女兒牆頂線；轉角是弧形；短邊是一個個較寬的窗洞，長邊是小格鋼窗帶；路口有護柱和交通燈 | 照片，2024 |
 | 街面入口 | https://commons.wikimedia.org/wiki/File:Central_Market_entry_26-06-2023.jpg | 入口上方牆面有「CENTRAL MARKET 中環街市」字樣；門洞兩側是圓角；兩旁是黑框落地玻璃；行人路是約 0.2 × 0.1 米的小磚，順街錯縫鋪砌；路邊有雙黃線 | 照片，2023。記錄的拍攝位置落在域多利皇后街一側，但定位誤差約十米，未能確定是哪一個開間 |
 | 維基共享資源分類 | https://commons.wikimedia.org/wiki/Category:Central_Market,_Hong_Kong | `npm run references -- cm` 取回 42 張，其中只有上面兩張是活化後的外觀，其餘是室內、活動和 2018 年圍封期間的照片 | 照片 |
-| 登記項裏的來源 | 見 `src/landmarks.js` 的 `sources` | 市建局、古諮會評估、城規會文件、HKIP 期刊、營運方圖則等 | 沿用既有模型，本輪未重核 |
+| 登記項裏的來源 | 見 `src/landmarks/cm/landmark.json` 的 `sources` | 市建局、古諮會評估、城規會文件、HKIP 期刊、營運方圖則等 | 沿用既有模型，本輪未重核 |
 
 還缺甚麼：租庇利街立面、德輔道中玻璃端、兩條新天橋和屋頂都沒有在這一輪找到可用的外觀照片。外牆飾面只有上面兩張照片為據，沒有找到文字記載。
 

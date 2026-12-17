@@ -14,7 +14,7 @@
 
 ## 銅鑼灣 DONKI
 
-從 [名珠城店單體](http://127.0.0.1:8765/?building=donki) 打開百德新街拱門、左側入口或記利佐治街角。左側入口可直接透過 `?building=donki&view=entrance` 開啟。幾何見 `src/donki.js`。基座和住宅塔樓沿 OpenStreetMap 的珠城大廈輪廓定位，地圖標籤採用 DONKI 店舖點位。拱門採用品牌開幕時發布的外觀，街角另參考實景照片。上蓋屋面、局部室內與立面尺度為近似重建。
+從 [名珠城店單體](http://127.0.0.1:8765/?building=donki) 打開百德新街拱門、左側入口或記利佐治街角。左側入口可直接透過 `?building=donki&view=entrance` 開啟。幾何見 `src/landmarks/donki/donki.js`。基座和住宅塔樓沿 OpenStreetMap 的珠城大廈輪廓定位，地圖標籤採用 DONKI 店舖點位。拱門採用品牌開幕時發布的外觀，街角另參考實景照片。上蓋屋面、局部室內與立面尺度為近似重建。
 
 ## 百老匯電影中心
 
@@ -60,7 +60,7 @@
 
 [街區模型](https://zarad0x.github.io/build-hong-kong/?building=tst)與[地圖定位](https://zarad0x.github.io/build-hong-kong/?map=tst)共用天星碼頭、鐘樓、香港文化中心、香港太空館、[香港藝術館](../studio/landmarks/hkmoa.md)、[半島酒店](../studio/landmarks/peninsula.md)、[1881 Heritage](../studio/landmarks/heritage.md)、K11 MUSEA、星光大道、香港麗晶酒店、香港瑰麗酒店和沿岸街道。用地圖左上角的「尖沙咀海濱」進入，或在十一處地標的檢視器中切換。街區另有星光行、港青及行政樓的簡化背景。車輛、行人和燈光為示意。
 
-[街區模型生成器](../src/tsim-sha-tsui.js)使用文化中心經緯度作原點，+X 向東、+Z 向南，局部單位為米。平面參看 [LCSD 場地圖](https://www.hkculturalcentre.gov.hk/en/hkcc/common/images/Maps/HKCC%20Site%20Map_202212.pdf)與 [OpenStreetMap 貢獻者](https://www.openstreetmap.org/copyright)，藝術館外牆參看[發展局介紹](https://www.devb.gov.hk/en/home/my_blog/index_id_373.html)。碼頭以通道標高接廣場，海面在 −2.48 m，下層平台 −1.22 m，上層觀景台 3.96 m。這些是配準用的估值。操作及回歸測試見[驗收說明](../studio/tools/trio/README.md)。
+[街區模型生成器](../src/districts/tsim-sha-tsui.js)使用文化中心經緯度作原點，+X 向東、+Z 向南，局部單位為米。平面參看 [LCSD 場地圖](https://www.hkculturalcentre.gov.hk/en/hkcc/common/images/Maps/HKCC%20Site%20Map_202212.pdf)與 [OpenStreetMap 貢獻者](https://www.openstreetmap.org/copyright)，藝術館外牆參看[發展局介紹](https://www.devb.gov.hk/en/home/my_blog/index_id_373.html)。碼頭以通道標高接廣場，海面在 −2.48 m，下層平台 −1.22 m，上層觀景台 3.96 m。這些是配準用的估值。操作及回歸測試見[驗收說明](../studio/tools/trio/README.md)。
 
 #### [星光大道](https://zarad0x.github.io/build-hong-kong/?building=avenue&view=trellis)
 

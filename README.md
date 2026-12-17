@@ -25,19 +25,19 @@ The models are written by coding agents working from a shared playbook, so the u
    npm run new -- blue-house 藍屋 "Blue House" 114.1741,22.2741
    npm run inspect -- blue-house
    ```
-3. Open a pull request with the screenshots. A careful draft is welcome; the [Bank of China Tower](studio/landmarks/boc.md) shows what a finished landmark looks like.
+3. Open a pull request and attach the screenshots to it (they are not committed). A careful draft is welcome; the [Bank of China Tower](studio/landmarks/boc.md) shows what a finished landmark looks like.
 
 Corrections from people who know a place are just as useful as new models: a wrong entrance, a missing footbridge, a roof garden on the wrong floor. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Run it locally
 
 ```sh
-git clone https://github.com/Zarad0X/build-hong-kong.git
+git clone --filter=blob:none https://github.com/Zarad0X/build-hong-kong.git
 cd build-hong-kong
 npm start        # serves src/ at http://127.0.0.1:8765
 ```
 
-There is no build step for development: `src/` is plain HTML, CSS and JavaScript and runs as it is. It needs WebGL, and a network connection for the base map tiles. The tools need Node 22 or newer.
+There is no build step for development: `src/` is plain HTML, CSS and JavaScript, and `npm start` serves it as it is, assembling `registry.js` from the landmark folders on each request. It needs WebGL, and a network connection for the base map tiles. The tools need Node 22 or newer. `--filter=blob:none` downloads only the current files (about 10 MB instead of 66 MB); older versions, mostly screenshots committed before December 2026, are fetched only if you open them.
 
 ```sh
 npm ci           # only needed for the commands below
@@ -49,7 +49,7 @@ npm run build    # minified bundle in site/, used for deployment
 
 | Path | What it holds |
 |---|---|
-| [`src/`](src/) | The atlas. `landmarks.js` is the register (coordinates, heading, size, sources); each landmark has its own generator script returning a `THREE.Group`; `models.js` maps ids to generators; `app.js` places them on the map and runs the single-model viewer. |
+| [`src/`](src/) | The atlas. Each landmark is one folder in [`src/landmarks/`](src/landmarks/): `landmark.json` is its register entry (coordinates, heading, size, sources) and its scripts build a `THREE.Group`; scripts in `close/` load only for the close-up and the viewer. `loader.js` fetches each folder when it is needed; `app.js` places the models on the map and runs the single-model viewer. |
 | [`studio/`](studio/) | How landmarks are made: the [playbook](studio/PLAYBOOK.md), the [lessons library](studio/EVOLUTION.md), per-landmark working notes, acceptance evidence, and Blender and test scripts. |
 | [`research/`](research/) | [Sources by landmark](research/SOURCES.md) and [measurement notes](research/MODEL-NOTES.md). Links only; no third-party drawings or photographs are stored here. |
 | [`tools/`](tools/) | `new`, `inspect` and `thumb` for working on a landmark, the `studio` lessons command, bundling and publishing. |

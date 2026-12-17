@@ -1,29 +1,52 @@
-// Packs src/ into a deployable folder: every landmark script is minified and joined
-// into one file in page order, so the browser makes one request instead of seventy.
-// The generators, textures and thumbnails are not altered.
+// Packs src/ into a deployable folder. The page loads one bundle of shared code; every
+// landmark becomes one or two more files the loader fetches when that landmark is needed:
+//
+//   landmarks.<hash>.js               registry + shared scripts from index.html, in page order
+//   landmarks/<id>.map.<hash>.js      src/landmarks/<id>/*.js        (the distant map model)
+//   landmarks/<id>.close.<hash>.js    src/landmarks/<id>/close/*.js  (close exterior and viewer)
+//
+// File names carry a content hash, so a changed landmark is fetched again and an unchanged
+// one stays cached. The generators, textures and thumbnails are not altered.
 //
 //   npm run build            -> site/
 //   node tools/build-site.mjs <output folder>
 import {createHash} from "node:crypto";
 import {cp, mkdir, readFile, rm, writeFile} from "node:fs/promises";
 import path from "node:path";
-import {fileURLToPath} from "node:url";
 import {transform} from "esbuild";
+import {loadRegistry, registryScript, root, source, tiers} from "./registry.mjs";
 
-const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const source=path.join(root,"src");
 const output=path.resolve(process.argv[2]??path.join(root,"site"));
 const stamp=text=>createHash("sha256").update(text).digest("hex").slice(0,10);
+const minify=async(name,code)=>(await transform(code,{minify:true,legalComments:"none",sourcefile:name})).code.trimEnd();
+const join=async names=>{
+  const parts=[];
+  for(const name of names) parts.push(await minify(name,await readFile(path.join(source,name),"utf8")));
+  return parts.join("\n;\n")+"\n";
+};
+
+const places=await loadRegistry();
+const chunks=new Map(),bundled=new Map();
+for(const place of places){
+  const files={};
+  for(const tier of tiers){
+    if(!place.scripts[tier].length){files[tier]=[];continue;}
+    const code=await join(place.scripts[tier]);
+    const name=`landmarks/${place.id}.${tier}.${stamp(code)}.js`;
+    chunks.set(name,code);
+    files[tier]=[name];
+  }
+  bundled.set(place.id,files);
+}
 
 let page=await readFile(path.join(source,"index.html"),"utf8");
 const tag=/[ \t]*<script defer src="(?!vendor\/)([^"?]+)(?:\?[^"]*)?"><\/script>\n/g;
 const scripts=[...page.matchAll(tag)].map(match=>match[1]);
-if(!scripts.length) throw new Error("No landmark scripts found in src/index.html");
-
+if(!scripts.includes("registry.js")||!scripts.includes("loader.js")) throw new Error("src/index.html must load registry.js and loader.js");
 const parts=[];
 for(const name of scripts){
-  const code=await readFile(path.join(source,name),"utf8");
-  parts.push((await transform(code,{minify:true,legalComments:"none",sourcefile:name})).code.trimEnd());
+  const code=name==="registry.js"?registryScript(places,place=>bundled.get(place.id)):await readFile(path.join(source,name),"utf8");
+  parts.push(await minify(name,code));
 }
 const bundle=parts.join("\n;\n")+"\n";
 const bundleName=`landmarks.${stamp(bundle)}.js`;
@@ -36,20 +59,23 @@ page=page.replace(tag,()=>{
   if(!first) return "";
   first=false;
   return `  <script defer src="${bundleName}"></script>\n`;
-});
+}).replace(/[ \t]*<!--[\s\S]*?-->\n/g,"");
 const styleTag=/<link rel="stylesheet" href="style\.css[^"]*">/;
 if(!styleTag.test(page)) throw new Error("Stylesheet link not found in src/index.html");
 page=page.replace(styleTag,`<link rel="stylesheet" href="${cssName}">`);
 
 await rm(output,{recursive:true,force:true});
-await mkdir(output,{recursive:true});
+await mkdir(path.join(output,"landmarks"),{recursive:true});
 await Promise.all([
   writeFile(path.join(output,"index.html"),page),
   writeFile(path.join(output,bundleName),bundle),
   writeFile(path.join(output,cssName),css),
+  ...[...chunks].map(([name,code])=>writeFile(path.join(output,name),code)),
   cp(path.join(source,"vendor"),path.join(output,"vendor"),{recursive:true}),
   cp(path.join(source,"thumbs"),path.join(output,"thumbs"),{recursive:true}),
   cp(path.join(source,"icon.png"),path.join(output,"icon.png")),
   cp(path.join(source,"og.jpg"),path.join(output,"og.jpg")),
 ]);
-console.log(`${scripts.length} scripts -> ${bundleName} (${(bundle.length/1024).toFixed(0)} KB) in ${path.relative(process.cwd(),output)||"."}`);
+const kb=bytes=>(bytes/1024).toFixed(0)+" KB";
+const total=tier=>[...chunks].filter(([name])=>name.includes(`.${tier}.`)).reduce((sum,[,code])=>sum+code.length,0);
+console.log(`${scripts.length} shared scripts -> ${bundleName} (${kb(bundle.length)}); ${places.length} landmarks -> ${chunks.size} chunks in landmarks/ (map ${kb(total("map"))}, close ${kb(total("close"))}) in ${path.relative(process.cwd(),output)||"."}`);

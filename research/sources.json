@@ -3459,6 +3459,54 @@
     "https://www.hommesmalaysia.com/_next/image?q=75&url=https%3A%2F%2Fwww.datocms-assets.com%2F95287%2F1710912923-victoria-dockside_02-scaled-jpg.webp%3Fauto%3Dformat%252Ccompress%26cs%3Dsrgb&w=1920",
     "https://ak-d.tripcdn.com/images/1mi2m224x98m2kbz2B315_Q90.jpg?proc=source%2Ftrip"
    ]
+  },
+  {
+   "id": "plaza",
+   "name_zh": "中環廣場",
+   "name_en": "Central Plaza",
+   "status": "published",
+   "longitude": 114.17365,
+   "latitude": 22.28,
+   "model_heading_degrees": -4.42,
+   "sources": [
+    {
+     "label": "業主圖集與報時燈",
+     "url": "https://www.centralplaza.com.hk/",
+     "kind": "page"
+    },
+    {
+     "label": "業主技術手冊 第 3.2–3.3",
+     "url": "https://www.centralplaza.com.hk/wp-content/uploads/2022/12/Technical-Fitting-Out-Guides-MK-FRD010Rev.7.pdf",
+     "kind": "pdf"
+    },
+    {
+     "label": "幕牆及尖頂實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_200906(cropped).jpg",
+     "kind": "page"
+    },
+    {
+     "label": "主樓輪廓",
+     "url": "https://www.openstreetmap.org/way/27087018",
+     "kind": "map"
+    },
+    {
+     "label": "裙樓",
+     "url": "https://www.openstreetmap.org/way/1064828773",
+     "kind": "map"
+    },
+    {
+     "label": "噴泉",
+     "url": "https://www.openstreetmap.org/way/1059821099",
+     "kind": "map"
+    },
+    {
+     "label": "行人天橋",
+     "url": "https://www.openstreetmap.org/way/107497681",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": []
   }
  ]
 }

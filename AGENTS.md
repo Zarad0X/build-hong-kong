@@ -47,6 +47,7 @@
 | 對照 | `npm run inspect -- <id>` | 六向視圖、正上方俯視、貼近地面的地圖截圖、單體截圖，量度三種模型，並實際點一次模型 |
 | 既有經驗 | `npm run studio -- find <關鍵詞>`、`show <記錄名>` | 查前人記下的做法和踩過的坑 |
 | 交付 | `npm run thumb -- <id>`、`npm test`、`npm run studio -- check`、`npm run build` | 縮圖與檢查 |
+| 共用構件 | `src/landmark-parts.js` | 米制板件、沿輪廓分格、植栽、天橋及單體實例合批，參考 plaza、cfa、exchange |
 
 每個命令不帶參數執行會說明用法。完整列表和登記欄位見[程式結構](docs/architecture.md)。
 

@@ -498,3 +498,13 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [外觀參考 3](<https://i.pinimg.com/originals/92/86/49/928649ae955b0a9afe1fb5b6858ecfcf.jpg>)
 - [外觀參考 4](<https://www.hommesmalaysia.com/_next/image?q=75&url=https%3A%2F%2Fwww.datocms-assets.com%2F95287%2F1710912923-victoria-dockside_02-scaled-jpg.webp%3Fauto%3Dformat%252Ccompress%26cs%3Dsrgb&w=1920>)
 - [外觀參考 5](<https://ak-d.tripcdn.com/images/1mi2m224x98m2kbz2B315_Q90.jpg?proc=source%2Ftrip>)
+
+## 中環廣場 · `plaza`
+
+- [業主圖集與報時燈](<https://www.centralplaza.com.hk/>)
+- [業主技術手冊 第 3.2–3.3](<https://www.centralplaza.com.hk/wp-content/uploads/2022/12/Technical-Fitting-Out-Guides-MK-FRD010Rev.7.pdf>)
+- [幕牆及尖頂實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_200906(cropped).jpg>)
+- [主樓輪廓](<https://www.openstreetmap.org/way/27087018>)
+- [裙樓](<https://www.openstreetmap.org/way/1064828773>)
+- [噴泉](<https://www.openstreetmap.org/way/1059821099>)
+- [行人天橋](<https://www.openstreetmap.org/way/107497681>)

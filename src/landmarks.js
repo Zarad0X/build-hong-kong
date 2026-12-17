@@ -540,5 +540,34 @@ window.HK_LANDMARKS = [
     // When the tower spans this many pixels the map swaps in the full exterior.
     closeUp:[50,30,78],
     azimuth:.62, focusZoom:16.6, pinBearing:200
+  },
+  {
+    id:"plaza",
+    name:"中環廣場",
+    english:"Central Plaza",
+    district:"灣仔",
+    year:1992,
+    coordinates:[114.17365,22.28],
+    heading:-4.42,
+    height:374,
+    breadth:110,
+    thumbnailVersion:1,
+    color:"#c4a46f",
+    shape:"截角三角形塔樓以金銀色幕牆包覆，三枝斜撐托起四道報時光帶和尖桅。",
+    credit:"劉榮廣伍振民建築師事務所 · DLN",
+    sources:[["業主圖集與報時燈","https://www.centralplaza.com.hk/"],
+      ["業主技術手冊 第 3.2–3.3","https://www.centralplaza.com.hk/wp-content/uploads/2022/12/Technical-Fitting-Out-Guides-MK-FRD010Rev.7.pdf"],
+      ["幕牆及尖頂實景","https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_200906(cropped).jpg"],
+      ["主樓輪廓","https://www.openstreetmap.org/way/27087018"],
+      ["裙樓","https://www.openstreetmap.org/way/1064828773"],
+      ["噴泉","https://www.openstreetmap.org/way/1059821099"],
+      ["行人天橋","https://www.openstreetmap.org/way/107497681"]],
+    views:[["orbit","維港一側"],["east","噴泉與金色幕牆"],["crown","塔冠三腳架"],["bands","報時光帶"],["glass","幕牆嵌紋"],["entrance","玻璃入口"],["garden","噴泉花壇"],["bridge","連接天橋"],["plan","截角平面"]],
+    scenery:["plaza_ground"],
+    shadows:true,
+    closeUp:[60,30,88],
+    azimuth:-2.26,
+    focusZoom:16.38,
+    pinBearing:-42
   }
 ];

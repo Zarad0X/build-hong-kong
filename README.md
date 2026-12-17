@@ -32,12 +32,12 @@ Corrections from people who know a place are just as useful as new models: a wro
 ## Run it locally
 
 ```sh
-git clone https://github.com/Zarad0X/build-hong-kong.git
+git clone --filter=blob:none https://github.com/Zarad0X/build-hong-kong.git
 cd build-hong-kong
 npm start        # serves src/ at http://127.0.0.1:8765
 ```
 
-There is no build step for development: `src/` is plain HTML, CSS and JavaScript, and `npm start` serves it as it is, assembling `registry.js` from the landmark folders on each request. It needs WebGL, and a network connection for the base map tiles. The tools need Node 22 or newer.
+There is no build step for development: `src/` is plain HTML, CSS and JavaScript, and `npm start` serves it as it is, assembling `registry.js` from the landmark folders on each request. It needs WebGL, and a network connection for the base map tiles. The tools need Node 22 or newer. `--filter=blob:none` downloads only the current files (about 10 MB instead of 66 MB); older versions, mostly screenshots committed before December 2026, are fetched only if you open them.
 
 ```sh
 npm ci           # only needed for the commands below

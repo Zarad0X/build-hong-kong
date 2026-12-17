@@ -52,7 +52,7 @@
         "studio/landmarks/mplus.md",
         "studio/tools/trio/atlas.cjs",
         "studio/tools/trio/README.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/trio-before-after.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/trio-before-after.png"
       ]
     },
     {
@@ -64,7 +64,7 @@
         "studio/landmarks/ifc.md",
         "studio/tools/trio/atlas.cjs",
         "studio/tools/trio/README.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/trio-before-after.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/trio-before-after.png"
       ]
     },
     {
@@ -76,9 +76,9 @@
         "studio/landmarks/k11.md",
         "studio/tools/trio/atlas.cjs",
         "studio/tools/trio/README.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/trio-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/trio-before-after.png",
         "studio/tools/trio/roof.cjs",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/k11-west-comparison.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/k11-west-comparison.png"
       ]
     },
     {
@@ -87,7 +87,7 @@
       "result": "2026-12-13 地圖遠近切換、直接點選、手機模擬及 11 個視角通過。",
       "evidence": [
         "studio/landmarks/hsbc.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/harbour-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/harbour-before-after.png",
         "studio/tools/trio/atlas.cjs",
         "studio/tools/trio/README.md"
       ]
@@ -98,7 +98,7 @@
       "result": "2026-12-13 地圖遠近切換、直接點選、手機模擬及 10 個視角通過。",
       "evidence": [
         "studio/landmarks/hkcec.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/harbour-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/harbour-before-after.png",
         "studio/tools/trio/atlas.cjs",
         "studio/tools/trio/README.md"
       ]
@@ -109,7 +109,7 @@
       "result": "2026-12-13 地圖遠近切換、直接點選、手機模擬及 9 個視角通過。",
       "evidence": [
         "studio/landmarks/clock.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/harbour-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/harbour-before-after.png",
         "studio/tools/trio/atlas.cjs",
         "studio/tools/trio/README.md"
       ]
@@ -120,7 +120,7 @@
       "result": "2026-12-13 桌面與手機模擬的地圖近景、點選、旋轉及 11 個單體機位通過。",
       "evidence": [
         "studio/landmarks/peak.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/ridge-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/ridge-before-after.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -130,7 +130,7 @@
       "result": "2026-12-13 桌面與手機模擬的地圖近景、點選、旋轉及 11 個單體機位通過。",
       "evidence": [
         "studio/landmarks/icc.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/ridge-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/ridge-before-after.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -140,7 +140,7 @@
       "result": "2026-12-13 桌面與手機模擬的地圖近景、點選、旋轉及 9 個單體機位通過。",
       "evidence": [
         "studio/landmarks/mandarin.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/ridge-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/ridge-before-after.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -150,7 +150,7 @@
       "result": "2026-12-13 星形窗花和黃銅引路條完成地圖及單體對照。",
       "evidence": [
         "studio/landmarks/ferry.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/tst-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/tst-before-after.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -160,7 +160,7 @@
       "result": "2026-12-13 屋面曲線收邊和門廊完成地圖及單體對照。",
       "evidence": [
         "studio/landmarks/cultural.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/tst-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/tst-before-after.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -170,7 +170,7 @@
       "result": "2026-12-13 穹頂雙向接縫和入口玻璃完成地圖及單體對照。",
       "evidence": [
         "studio/landmarks/space.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/tst-before-after.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/tst-before-after.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -180,7 +180,7 @@
       "result": "2026-12-13 半島酒店完成米制材質、夜景、入口和遠近景檢查。",
       "evidence": [
         "studio/landmarks/peninsula.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/south-details.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/south-details.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -190,7 +190,7 @@
       "result": "2026-12-13 香港藝術館完成米制材質、夜景、入口和遠近景檢查。",
       "evidence": [
         "studio/landmarks/hkmoa.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/south-details.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/south-details.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -200,7 +200,7 @@
       "result": "2026-12-13 1881 Heritage完成米制材質、夜景、入口和遠近景檢查。",
       "evidence": [
         "studio/landmarks/heritage.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/south-details.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/south-details.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -210,7 +210,7 @@
       "result": "2026-12-13 星光大道完成飾面與夜景對照。相機靠近長棧道兩端時，單一中心點會低估優先級。只對指定折線計算各段投影，沿用兩份外觀快取。",
       "evidence": [
         "studio/landmarks/avenue.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/east-details.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/east-details.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -220,7 +220,7 @@
       "result": "2026-12-13 香港麗晶酒店完成飾面與夜景對照。鏡面渲染早於透明材質時，玻璃、噴泉和店名會消失。僅在這批場景延後水面繪製，復測噴泉、餐廳和夜景。",
       "evidence": [
         "studio/landmarks/regent.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/east-details.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/east-details.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -230,7 +230,7 @@
       "result": "2026-12-13 香港瑰麗酒店完成飾面與夜景對照。高塔置於畫面邊緣容易切去塔冠。核對完整塔冠及底座，再用入口、窗框和塔頂特寫核對近景。",
       "evidence": [
         "studio/landmarks/rosewood.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/east-details.png",
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/east-details.png",
         "studio/tools/trio/atlas.cjs"
       ]
     },
@@ -241,7 +241,7 @@
       "evidence": [
         "src/landmarks/coliseum/hong-kong-coliseum.js",
         "studio/landmarks/coliseum.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/coliseum-before-after.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/coliseum-before-after.png"
       ]
     },
     {
@@ -251,7 +251,7 @@
       "evidence": [
         "src/landmarks/xiqu/xiqu-centre.js",
         "studio/landmarks/xiqu.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/xiqu-before-after.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/xiqu-before-after.png"
       ]
     },
     {
@@ -261,7 +261,7 @@
       "evidence": [
         "src/landmarks/bc/bc.js",
         "studio/landmarks/bc.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/bc-before-after.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/bc-before-after.png"
       ]
     },
     {
@@ -271,7 +271,7 @@
       "evidence": [
         "src/landmarks/palace/palace-museum.js",
         "studio/landmarks/palace.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/palace-before-after.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/palace-before-after.png"
       ]
     },
     {
@@ -281,7 +281,7 @@
       "evidence": [
         "src/landmarks/lippo/lippo-centre.js",
         "studio/landmarks/lippo.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/lippo-before-after.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/lippo-before-after.png"
       ]
     },
     {
@@ -291,7 +291,7 @@
       "evidence": [
         "src/landmarks/wheel/observation-wheel.js",
         "studio/landmarks/wheel.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/wheel-before-after.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/wheel-before-after.png"
       ]
     },
     {
@@ -301,7 +301,7 @@
       "evidence": [
         "src/landmarks/hopewell/hopewell-centre.js",
         "studio/landmarks/hopewell.md",
-        "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/hopewell-before-after.png"
+        "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/hopewell-before-after.png"
       ]
     },
     {

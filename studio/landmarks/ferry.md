@@ -4,4 +4,4 @@
 
 [碼頭](../../src/landmarks/ferry/star-ferry-terminal.js)在實際通道長度內排星形窗花、吊燈、管線、臨時欄板與四道引路條。商舖貨架移到遮光板前。灣仔入口的門架要避開雨棚柱。商戶品項、字樣、燈色和磨損分佈為示意。[船](../../src/landmarks/ferry/star-ferry-vessel.js)補座椅五金、扶手及救生衣指示。arrival 從海面駛近，進港時停用出港尾流，到埗短停後原路離開。軌跡和速度為演示，未模擬實時潮汐、繫纜或班次。
 
-與中銀定稿一樣，地圖近景切換實體結構和拾取網格。?map=ferry 看雙翼和總站，?building=ferry&view=hall 看通道，另查 gate、grille、arrival。共 15 個單體角度。[同機位對照](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/tst-before-after.png)及[重拍與測試](../tools/trio/README.md)。地圖只建一份巴士總站，獨立於碼頭的遠近景，街區模型不重複單體海面與鐘樓。
+與中銀定稿一樣，地圖近景切換實體結構和拾取網格。?map=ferry 看雙翼和總站，?building=ferry&view=hall 看通道，另查 gate、grille、arrival。共 15 個單體角度。[同機位對照](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/tst-before-after.png)及[重拍與測試](../tools/trio/README.md)。地圖只建一份巴士總站，獨立於碼頭的遠近景，街區模型不重複單體海面與鐘樓。

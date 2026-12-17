@@ -33,5 +33,5 @@
 | 地圖熱旋轉幀時（手機模擬 `390×844`） | 中位 `16.7 ms`、p95 `17.2 ms`（近景僅建 1 次） |
 | 地圖直達與直接點選（`?map=hopewell`） | 桌面與手機模擬皆完整呈現 222 m 全塔、懸停顯示「合和中心」、點選直開單體，縮放與 2D/3D 正常 |
 | 單體 13 機位與 `lift`／`revolve` 動畫 | 全部 13 個視角與雙動畫正常，0 錯 |
-| 前後對照與縮圖 | [hopewell-before-after.png](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/hopewell-before-after.png)、`src/thumbs/hopewell.png` |
+| 前後對照與縮圖 | [hopewell-before-after.png](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/hopewell-before-after.png)、`src/thumbs/hopewell.png` |
 | 待驗項目 | 低階實體手機長時間瀏覽與滑動幀率（本機僅以 Chrome `390×844` 觸控模擬驗證） |

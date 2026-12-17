@@ -4,4 +4,4 @@
 
 [模型](../../src/landmarks/icc/icc.js)維持規則結構以 Three.js 生成。逐層加密封條、下折邊、凹角橫梁，分開處理塔身、酒店玻璃與透明雨棚。天台加風機罩、管線和欄杆。首版車廊反光過強，分出低反射門片，補木格、燈帶及黃銅邊框。站廳頂棚加弦桿、吊桿和導向牌。樓層百葉、燈具、機電及站廳標示依照片推算，沒有設備清單或竣工圖。
 
-地圖 ?map=icc 取塔腳與龍尾近景，整幢見單體 harbour。show 按四面樓層格網編寫原創波紋著色器，只在單體播放，沒有重現任何實際節目。night 保留靜態燈窗。地圖無動畫。以中銀的多距離立面與點選作標準。[驗收與重拍](../tools/trio/README.md)含 11 個機位、地圖、手機模擬和動畫。[對照圖](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/ridge-before-after.png)第二行。精細度提升仍有首次生成成本。
+地圖 ?map=icc 取塔腳與龍尾近景，整幢見單體 harbour。show 按四面樓層格網編寫原創波紋著色器，只在單體播放，沒有重現任何實際節目。night 保留靜態燈窗。地圖無動畫。以中銀的多距離立面與點選作標準。[驗收與重拍](../tools/trio/README.md)含 11 個機位、地圖、手機模擬和動畫。[對照圖](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/ridge-before-after.png)第二行。精細度提升仍有首次生成成本。

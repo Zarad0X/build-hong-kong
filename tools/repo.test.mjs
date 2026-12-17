@@ -1,5 +1,5 @@
 // Keeps the repository light enough to clone. Screenshots and other evidence images are
-// linked (pull request attachments, or the `evidence-*` releases), never committed.
+// linked (pull request attachments, or raw links into old commits of main), never committed.
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {statSync} from "node:fs";
@@ -32,7 +32,7 @@ test("no screenshots or oversized files are committed",t=>{
     let size;
     try{size=statSync(path.join(root,file)).size;}catch{continue;}
     if(image.test(file)){
-      if(!imageHome.test(file)) problems.push(`${file}: images belong in a pull request comment or the evidence release, not in the repository (AGENTS.md「底線」).`);
+      if(!imageHome.test(file)) problems.push(`${file}: images belong in a pull request comment, not in the repository (AGENTS.md「底線」).`);
       else if(size>maxImage) problems.push(`${file}: ${(size/1024).toFixed(0)} KB is over the ${maxImage/1024} KB limit for committed images.`);
     }else if(size>maxFile&&!file.startsWith("src/vendor/")){
       problems.push(`${file}: ${(size/1024).toFixed(0)} KB is over the ${maxFile/1024} KB limit for one file.`);

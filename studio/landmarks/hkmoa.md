@@ -17,6 +17,6 @@ WGS84 原點 [114.1719859, 22.2935354]，建築登記朝向 -4.12°。單位為�
 ## 驗收
 
 - gallery、harbour、entrance、folds、poster、vents、roof 等 9 個視角。 相機參數見生成器 detailViews。首版比較基準為 1cf58e3，桌面固定渲染區為 1408 × 789。新加單體以前版街區及地圖作比較。
-- [細部](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/south-details.png) · [同機位對照](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/south-before-after.png) · [地圖](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/south-map.png) · [重跑](../tools/trio/README.md)
+- [細部](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/south-details.png) · [同機位對照](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/south-before-after.png) · [地圖](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/south-map.png) · [重跑](../tools/trio/README.md)
 - Chrome 桌面及 390 × 844 觸控模擬完成七處地標地圖點選、單體切換、近遠切換、地圖旋轉、深連結和重新開啟。非實機驗收，未涵蓋低階 GPU 或 Safari。
 - 舊街區未有兩棟獨立單體，新增後檢視巴士站及車庭的遮擋，檢查地圖目錄相機數值。退回單棟外觀可先移除 app.js levels 對應項。

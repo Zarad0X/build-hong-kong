@@ -25,7 +25,7 @@ Partial work is welcome if it says honestly how far it got.
 
 ## Tools
 
-You need Node 22 or newer and Chrome, Chromium or Edge. Run `npm ci` once.
+You need Node 22 or newer and Chrome, Chromium or Edge. Clone with `git clone --filter=blob:none` to skip old screenshots in the history, then run `npm ci` once.
 
 ```sh
 npm run outline -- "Blue House Wan Chai"                  # find the building's outline on OpenStreetMap

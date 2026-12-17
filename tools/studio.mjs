@@ -9,7 +9,7 @@ const read = path => readFile(join(root, path), "utf8");
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const nonempty = value => typeof value === "string" && value.trim().length > 0;
 const states = ["trial", "verified", "shared", "retired"];
-const evidenceLink = /^https:\/\/(github\.com\/(user-attachments\/|Zarad0X\/build-hong-kong\/(releases\/download|assets)\/)|user-images\.githubusercontent\.com\/|private-user-images\.githubusercontent\.com\/)/;
+const evidenceLink = /^https:\/\/(github\.com\/(user-attachments\/|Zarad0X\/build-hong-kong\/(assets\/|raw\/[0-9a-f]{40}\/studio\/evidence\/))|user-images\.githubusercontent\.com\/|private-user-images\.githubusercontent\.com\/)/;
 // A later failure supersedes an earlier pass on the same landmark.
 function latestOutcomes(r) {
   return [...new Map(r.cases.map(c => [c.id, c.outcome])).values()];
@@ -35,9 +35,9 @@ async function load() {
         assert(["pass","fail","partial"].includes(c.outcome), "Invalid outcome");
         assert(Array.isArray(c.evidence) && c.evidence.length, "Missing evidence");
         for (const path of c.evidence) {
-          // Screenshots are links (a pull request attachment or the evidence release), never files in the repository.
+          // Screenshots are links (a pull request attachment, or a file kept in an old commit of main), never files in the repository.
           if (/^https:\/\//.test(path)) {
-            assert(evidenceLink.test(path), "Evidence images must be a GitHub attachment or release link: " + path);
+            assert(evidenceLink.test(path), "Evidence images must be a GitHub attachment link or a raw link pinned to a full commit id: " + path);
             continue;
           }
           assert(nonempty(path) && /^(studio|src|research|tools)\//.test(path) && !path.split("/").includes(".."), "Invalid evidence path");

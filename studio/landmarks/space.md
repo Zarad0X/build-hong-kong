@@ -4,4 +4,4 @@
 
 [生成器](../../src/landmarks/space/space-museum.js)以 188 段平面輪廓和 64 層截面構成偏心穹頂。兩向接縫循殼面法線偏移，接近頂點收細，避免穿入和重疊。移除原貼圖上的斜線，保留陶瓷質感。補環形收邊、檢修蓋、入口玻璃金屬構件、黃銅引路條及連到平台的斜道。接縫間距、檢修件、照明、指示牌排版與斜道尺寸均為視覺近似，不可作通行指引。
 
-以中銀的地圖及單體精度對照 ?map=space 的曲面與 ?building=space&view=ceramic 的接縫，lobby 核對柱與雙語牌相對位置，entrance 查入口高差。共 8 個單體角度。[同機位對照](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/tst-before-after.png)及[重拍與測試](../tools/trio/README.md)。地圖及街區共用道路，單體另有街景。
+以中銀的地圖及單體精度對照 ?map=space 的曲面與 ?building=space&view=ceramic 的接縫，lobby 核對柱與雙語牌相對位置，entrance 查入口高差。共 8 個單體角度。[同機位對照](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/tst-before-after.png)及[重拍與測試](../tools/trio/README.md)。地圖及街區共用道路，單體另有街景。

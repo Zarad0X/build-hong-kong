@@ -10,7 +10,7 @@
 
 ## 與中銀、文華東方、ICC 對照
 
-- [同機位前後對照](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/palace-before-after.png)（左 `5abca26`，右精修版），包含 `?map=palace` 地圖近景與單體多機位。
+- [同機位前後對照](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/palace-before-after.png)（左 `5abca26`，右精修版），包含 `?map=palace` 地圖近景與單體多機位。
 - **地圖近景（`?map=palace`）**：遠景簡模由原本 347,742 面大幅降至 **15,435 面（減幅 95.5%）**；拉近切入 `mapExterior`（246,131 面，首次建立僅 35.7 ms），外殼香檳金摺面、平滑底裙、鏽銅東中庭盒、九排銅釘朱紅門、瓦當長廊、地坪天窗與多層次摺疊葉簇樹群均清晰可辨。
 - **單體**：桌面及手機模擬支援 9 個視角，涵蓋三座疊升中庭室內、朱紅正門特寫、折面鋁板與柔和夜景洗牆。
 
@@ -32,7 +32,7 @@
 
 | 場景 | 必查項 | 實際裝置、證據、結果、殘留問題 |
 |---|---|---|
-| 比例與定位 | 四面外挑、東／南／西三中庭切口、博物館廣場、西濱海堤 | 通過（桌面 1372×890 與手機模擬 390×844，見[對照圖](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/palace-before-after.png)） |
+| 比例與定位 | 四面外挑、東／南／西三中庭切口、博物館廣場、西濱海堤 | 通過（桌面 1372×890 與手機模擬 390×844，見[對照圖](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/palace-before-after.png)） |
 | 近景與材質 | 香檳金鋁板與平滑底裙、鏽銅凸盒無 Z-fighting、九排門釘朱紅門、瓦當長廊、南中庭曲面扶欄與雙色梯級 | 通過；首輪目測修正 4 處問題（降低鋁板金屬度避免陰影發暗、錯開東中庭銅帶防 Z-fighting、將地坪天窗移回中軸兩側深色石區、擴大夜景洗牆光束角） |
 | 桌面與手機 | `?map=palace` 直達 LOD2、直接點樓開單體（移出 `palace_museum_formed_panels` 令外殼可拾取）、9 個視角 `aria-pressed`、深連結、`2D/3D`、縮放回差、跨 3 棟快取重開 | 通過（桌面與 390×844 手機模擬，0 pageerror / 0 WebGL error） |
 | 特殊互動 | 夜間洗牆＋中庭暖光外溢＋地坪天窗發光，切回日間無殘留 | 通過 |

@@ -2,6 +2,7 @@
 window.makeHKFinishes=function(root,detail){
   const T=window.THREE,far=detail==="map",atlas=detail==="mapExterior";
   const eye=new T.Vector3(),toLocal=new T.Matrix4(),strength={value:1},surfaces={};
+  if(detail==="district")root.userData.toLocal=toLocal;
   if(far||atlas)root.userData.facade={surfaces,view:{eye,toLocal,strength}};
   function rng(seed){return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)}
   function canvas(w,h,paint){

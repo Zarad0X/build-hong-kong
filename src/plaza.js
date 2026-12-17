@@ -170,11 +170,11 @@ window.buildPlaza=detail=>{
     orbit:{target:[-1,179,7],theta:-2.17,phi:1.29,span:416,frameWidth:175},
     east:{target:[0,123,0],theta:2.1,phi:1.74,distance:218,fieldOfView:72},
     crown:{target:[-1,299,7],theta:-2.25,phi:1.28,span:82,frameWidth:96},
-    bands:{target:[-1,316,7],theta:2.32,phi:1.45,distance:29,fieldOfView:39},
+    bands:{target:[-1,316,7],theta:2.32,phi:1.45,distance:29,fieldOfView:39,mobile:{distance:32}},
     glass:{target:[16,160,-3],theta:2.26,phi:1.98,distance:39,fieldOfView:61},
-    entrance:{target:[10,7,-42],theta:1,phi:1.71,distance:24,fieldOfView:51},
-    garden:{target:[43,5,-21],theta:2.17,phi:1.6,distance:27,fieldOfView:56},
-    bridge:{target:[30,9,20],theta:1.57,phi:1.25,distance:65,fieldOfView:45},
+    entrance:{target:[10,7,-42],theta:1,phi:1.71,distance:24,fieldOfView:51,mobile:{distance:39}},
+    garden:{target:[43,5,-21],theta:2.17,phi:1.6,distance:27,fieldOfView:56,mobile:{distance:36}},
+    bridge:{target:[30,9,20],theta:1.57,phi:1.25,distance:65,fieldOfView:45,mobile:{distance:87}},
     plan:{target:[0,155,0],theta:.1,phi:.085,span:142,frameWidth:144}
   });
 };

@@ -166,8 +166,10 @@ dialog::backdrop { background: #071017ab; backdrop-filter: blur(5px); }
   .model-views, .model-header, .model-footer { padding-inline: 14px; }
 }
 
-#waterfront { position:absolute; z-index:2; left:28px; top:110px; color:#f4e2c3; font-size:.81rem; background:#14242eef; min-height:35px; }
-#waterfront span { color:#dfb477; margin-left:7px; }
-#waterfront:hover { border-color:#dfb477; }
+:is(#waterfront,#central) { position:absolute; z-index:2; left:28px; top:110px; color:#f4e2c3; font-size:.81rem; background:#14242eef; min-height:35px; }
+:is(#waterfront,#central) span { color:#dfb477; margin-left:7px; }
+:is(#waterfront,#central):hover { border-color:#dfb477; }
 .model-views .district-link { color:#9fd9cd; border-color:#4e796f; }
-@media(max-width:760px){#waterfront{top:66px;left:15px;font-size:.75rem;padding:0 8px;min-height:32px;}}
+@media(max-width:760px){:is(#waterfront,#central){top:66px;left:15px;font-size:.75rem;padding:0 8px;min-height:32px;}}
+#central {left:162px}
+@media(max-width:760px){#central{left:128px}}

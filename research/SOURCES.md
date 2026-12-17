@@ -533,3 +533,8 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [富臨閣平面](<https://www.openstreetmap.org/way/32530568>)
 - [康樂廣場天橋](<https://www.openstreetmap.org/way/107302753>)
 - [行人天橋走線](<https://www.openstreetmap.org/way/1356576713>)
+
+## 中環核心區 · 街區聯覽
+
+- [街道、廣場、樹木與部分鄰樓平面 · © OpenStreetMap contributors](https://www.openstreetmap.org/#map=17/22.28215/114.1595) · [ODbL](https://www.openstreetmap.org/copyright)
+- [香港置地中環行人網絡](https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118)

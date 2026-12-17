@@ -3506,7 +3506,11 @@
     }
    ],
    "tile_recipes": [],
-   "reference_urls": []
+   "reference_urls": [
+    "https://www.openstreetmap.org/way/40491215",
+    "https://www.centralplaza.com.hk/wp-content/uploads/2023/02/centralplaza-6.jpg",
+    "https://www.centralplaza.com.hk/wp-content/uploads/2023/02/centralplaza-4.jpg"
+   ]
   },
   {
    "id": "cfa",
@@ -3554,7 +3558,16 @@
     }
    ],
    "tile_recipes": [],
-   "reference_urls": []
+   "reference_urls": [
+    "https://www.openstreetmap.org/way/737551135",
+    "https://www.openstreetmap.org/way/88695241",
+    "https://www.openstreetmap.org/way/308827004",
+    "https://www.openstreetmap.org/way/295407515",
+    "https://www.openstreetmap.org/way/295407517",
+    "https://www.openstreetmap.org/way/295407519",
+    "https://www.openstreetmap.org/way/295407520",
+    "https://www.openstreetmap.org/way/1242565441"
+   ]
   },
   {
    "id": "exchange",
@@ -3627,7 +3640,16 @@
     }
    ],
    "tile_recipes": [],
-   "reference_urls": []
+   "reference_urls": [
+    "https://www.openstreetmap.org/#map=17/22.28215/114.1595",
+    "https://www.openstreetmap.org/way/295407418",
+    "https://www.openstreetmap.org/way/148784038",
+    "https://www.openstreetmap.org/way/295407290",
+    "https://www.openstreetmap.org/way/46870356",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_Exchange_Square_Two_2.JPG",
+    "https://commons.wikimedia.org/wiki/File:Three_Exchange_Square.JPG",
+    "https://commons.wikimedia.org/wiki/File:The_Forum_at_Exchange_Square_201501.jpg"
+   ]
   }
  ]
 }

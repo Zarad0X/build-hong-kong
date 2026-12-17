@@ -16,7 +16,7 @@
   const sources=document.getElementById("model-sources");
   const viewStrip=document.getElementById("model-views");
   const modelUsage=document.getElementById("model-usage");
-  const waterfront=window.tstSite;
+  const waterfront=window.tstSite,central=window.centralSite;
   const presetsByPlace={
     tst:waterfront.views,
     avenue:[["walk","海上棧道"],["bay","全段"],["trellis","曲面花架"],["prints","掌印扶欄"],["kiosk","木格小亭"],["steps","觀海座椅"],["jetty","接駁橋"],["night","海旁燈帶"]],
@@ -985,7 +985,7 @@
       models.delete(spec.id);
       models.set(spec.id,cached??window.buildHongKongLandmark(spec.id));
       for(const [id,old] of models){
-        if(models.size<=(models.has("tst")?2:3)) break;
+        if(models.size<=(models.has("tst")||models.has("central")?2:3)) break;
         models.delete(id);
         release(old);
       }
@@ -1252,7 +1252,7 @@
     if(!spec)return;
     const current=spec;
     modelOpener=opener;
-    dialog.querySelector(".model-brow").textContent=current===waterfront?"街區模型":"單體模型";
+    dialog.querySelector(".model-brow").textContent=current.members?"街區模型":"單體模型";
     document.getElementById("model-name").textContent=current.name;
     document.getElementById("model-credit").textContent=current.credit;
     document.getElementById("model-builder").textContent=`建模 · ${current.builtBy||"Zarad0X"}`;
@@ -1278,6 +1278,13 @@
       viewStrip.append(btn);
     };
     if(current===waterfront)for(const id of waterfront.members)jump(byId.get(id),"單體 · "+({clock:"鐘樓",cultural:"文化中心",space:"太空館",ferry:"天星碼頭",heritage:"1881",hkmoa:"藝術館",peninsula:"半島酒店",regent:"麗晶酒店",avenue:"星光大道",rosewood:"瑰麗酒店",k11:"K11 MUSEA"})[id]);
+    if(current===central)for(const id of central.members){
+      const spec=byId.get(id);
+      jump(spec,"單體 · "+(spec.short||spec.name));
+    }
+    if(central.members.includes(current.id))jump(central,"中環核心區 ↗",({
+      cfa:"court",exchange:"link",jardine:"link",ifc:"connaught",mandarin:"square",boc:"banks",hsbc:"banks"
+    })[current.id]);
     if(waterfront.members.includes(current.id))jump(waterfront,"尖沙咀海濱 ↗","harbour");
     viewStrip.hidden=!views.length;
     slider.value="0";
@@ -1330,7 +1337,13 @@
   districtButton.addEventListener("click",()=>{
     showDetails(null);focusWaterfront();openInspector(districtButton,"harbour",waterfront);
   });
+  const centralButton=document.getElementById("central");
+  centralButton.addEventListener("click",()=>{
+    showDetails(null);
+    openInspector(centralButton,"skyline",central);
+  });
   const requested=query.get("building");
+  if(requested==="central")openInspector(centralButton,query.get("view"),central);
   if(requested==="tst")openInspector(districtButton,query.get("view"),waterfront);
   if(byId.has(requested)){
     select(requested);

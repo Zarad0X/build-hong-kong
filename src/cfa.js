@@ -229,9 +229,9 @@ window.buildCfa=detail=>{
   return done({
     orbit:{target:[0,13,1],theta:.39,phi:1.22,span:53,frameWidth:98},
     west:{target:[0,12,17],theta:.02,phi:1.54,span:31,frameWidth:53},
-    arcade:{target:[0,4.7,16],theta:1.19,phi:1.6,distance:18,fieldOfView:49},
-    capital:{target:[3,12,18.3],theta:.55,phi:1.72,distance:12,fieldOfView:47},
-    justice:{target:[0,23.2,19.8],theta:-.46,phi:1.64,distance:7.3,fieldOfView:47},
+    arcade:{target:[0,4.7,16],theta:1.19,phi:1.6,distance:18,fieldOfView:49,mobile:{distance:20}},
+    capital:{target:[3,12,18.3],theta:.55,phi:1.72,distance:12,fieldOfView:47,mobile:{distance:16}},
+    justice:{target:[0,23.2,19.8],theta:-.46,phi:1.64,distance:7.3,fieldOfView:47,mobile:{distance:9.3}},
     dome:{target:[0,27.1,0],theta:.7,phi:1.21,span:24,frameWidth:33},
     tiles:{target:[21,18,0],theta:1.02,phi:.72,span:37,frameWidth:47},
     east:{target:[0,13,0],theta:3.48,phi:1.27,span:53,frameWidth:99},

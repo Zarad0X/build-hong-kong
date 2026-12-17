@@ -104,7 +104,7 @@ window.buildExchange=detail=>{
         p(i*2.08+s*.17,9.71,.56,.057,.048,.21,metalEdge);
       }
     }
-    hk.lettering(base,"ONE EXCHANGE SQUARE",w*.9,.87,x+.65*Math.sin(yaw),13.37,z+.65*Math.cos(yaw),yaw,"#f6e6c5");
+    if(!far)hk.lettering(base,"ONE EXCHANGE SQUARE",w*.9,.87,x+.65*Math.sin(yaw),13.37,z+.65*Math.cos(yaw),yaw,"#f6e6c5");
   };
   sign(61.65,53.2,2.59,11.72);
   // The Forum. Plane of each elevation bends up from the opening corner.
@@ -201,11 +201,11 @@ window.buildExchange=detail=>{
   return done({
     orbit:{target:[0,74,4],theta:-1.24,phi:1.05,span:274,frameWidth:333},
     twin:{target:[36,96,32],theta:1.26,phi:1.31,span:222,frameWidth:162},
-    curve:{target:[51,64,69],theta:.73,phi:1.81,distance:47,fieldOfView:51},
-    forum:{target:[-29,21,-26],theta:-.13,phi:1.52,distance:67,fieldOfView:58},
-    cascade:{target:[-21,11,4],theta:-.36,phi:1.48,distance:22,fieldOfView:53},
-    lobby:{target:[61,11,53],theta:2.59,phi:1.67,distance:26,fieldOfView:43},
-    link:{target:[88,9,62],theta:1.3,phi:1.05,distance:88,fieldOfView:50},
+    curve:{target:[51,64,69],theta:.73,phi:1.81,distance:47,fieldOfView:51,mobile:{distance:58}},
+    forum:{target:[-29,21,-26],theta:-.13,phi:1.52,distance:67,fieldOfView:58,mobile:{distance:98}},
+    cascade:{target:[-21,11,4],theta:-.36,phi:1.48,distance:22,fieldOfView:53,mobile:{distance:31}},
+    lobby:{target:[61,11,53],theta:2.59,phi:1.67,distance:26,fieldOfView:43,mobile:{distance:42}},
+    link:{target:[88,9,62],theta:1.3,phi:1.05,distance:88,fieldOfView:50,mobile:{distance:102}},
     three:{target:[-71,73,-64],theta:-.64,phi:1.24,span:176,frameWidth:107},
     top:{target:[0,36,2],theta:0,phi:.17,span:275,frameWidth:294}
   });

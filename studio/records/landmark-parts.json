@@ -1,0 +1,16 @@
+{
+  "type": "asset",
+  "status": "shared",
+  "title": "沿平面輪廓安裝板件與單體合批",
+  "tags": ["plaza", "exchange", "cfa", "輪廓", "outline", "幕牆", "植栽", "行人天橋"],
+  "method": "makeLandmarkParts 以米為單位。ring 按輪廓繞序決定外向，panel 以邊中點定位，pt 沿邊取點。獨立使用 edge 時首點到尾點是局部 +X。done 按群組、材質和幾何合批。每個地標擁有自己的材質和幾何。",
+  "limit": "適用靜態、不含內孔的簡單平面。沿線橋面不自動處理坡度、急彎交接和支座。斜面和雕飾另建。透明層需個別驗證。",
+  "retest": "npm test 先檢查實際生成、有限邊界、機位與材質。再用 inspect 從俯視檢查朝向和轉角，貼近核對外牆凹凸與入口，進街區後檢查貼圖原點。",
+  "decision": "三棟分別用截角、拱廊及圓角輪廓核對。共用座標框架和批次，不共用虛構尺寸或外觀。退回時保留上一版介面並按地標逐一切換。",
+  "cases": [
+    {"id":"plaza","outcome":"pass","result":"2026-12-17 截角金銀幕牆及基座轉角，檢查六面圖、地圖拾取及九個單體視角。","evidence":["src/plaza.js","studio/landmarks/plaza.md"]},
+    {"id":"cfa","outcome":"pass","result":"2026-12-17 四面柱廊和石拱，核對正面、拱腹、柱頭及穹頂。","evidence":["src/cfa.js","studio/landmarks/cfa.md"]},
+    {"id":"exchange","outcome":"fail","result":"2026-12-17 追加富臨閣門廊時缺少 edge 綁定。註冊表檢查無法發現生成時錯誤。","evidence":["studio/landmarks/exchange.md"]},
+    {"id":"exchange","outcome":"pass","result":"2026-12-17 修正綁定，重新檢查地圖拾取和三座樓生成，加入實際遠景測試。","evidence":["src/exchange.js","src/landmark-parts.js","tools/central.test.mjs"]}
+  ]
+}

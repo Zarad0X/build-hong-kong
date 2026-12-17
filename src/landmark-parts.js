@@ -82,6 +82,7 @@ window.makeLandmarkParts=(id,detail)=>{
   }
   const bark=mat(0x79624d),greens=[0x47633a,0x678044,0x376340].map(c=>mat(c,.97));
   const random=hk.rng(19922);
+  const canopy=mat(0x547b36,.91,.01,{vertexColors:true,side:T.DoubleSide});
   let tuft,leaves;
   function tree(g,x,y,z,h){
     const r=h*.21;
@@ -93,7 +94,7 @@ window.makeLandmarkParts=(id,detail)=>{
       const tx=x+Math.cos(a)*w,tz=z+Math.sin(a)*w,ty=y+h*(i===9?.89:.63+random()*.18);
       beam(g,bark,[x,y+.33*h,z],[tx,ty,tz],h*.018);
       emit(g,greens[i%3],tuft,tx,ty,tz,r*.85,r*.74,r*.76,a);
-      if(!far)emit(g,greens[i%3],leaves,tx,ty,tz,r*1.09,r*1.35,r*1.07,a);
+      if(!far)emit(g,canopy,leaves,tx,ty,tz,r*1.09,r*1.35,r*1.07,a);
     }
     hk.contact(g,x,y+.035,z,h*.92,h*.85,.49);
   }

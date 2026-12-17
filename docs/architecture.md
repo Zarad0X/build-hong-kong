@@ -126,3 +126,8 @@ MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供，授權文件見 `src
 | `npm run build` | 打包成 `site/` |
 
 `inspect` 和 `thumb` 使用本機已安裝的 Chrome、Chromium 或 Edge，不需要另裝套件。找不到時用環境變數 `CHROME` 指定路徑。地圖截圖需要網絡載入底圖。
+
+## 街區組合與沿邊構件
+
+- `?building=central` 與 `?building=tst` 是獨立街區，兩者都不計入地標數目。街區持有群組樹，載入時單體模型快取上限調至兩份。成員透過 `district` 生成，各自校正座標、朝向及材質的本地變換。街區按鈕不參與地圖拾取。
+- `src/landmark-parts.js` 的 `makeLandmarkParts(id,detail)` 提供局部米制板件和實例合批。`ring` 按輪廓繞向取得每條邊，`pt(u,y,t)` 由邊中點沿邊走 u 米、向上 y 米、向外 t 米。`edge` 單獨使用時按端點順序決定正面。`slab` 只適用於無孔簡單多邊形。以 `done(views)` 完成組裝。實例見中環廣場、終審法院與交易廣場。

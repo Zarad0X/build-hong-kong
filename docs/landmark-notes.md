@@ -89,3 +89,7 @@
 ## 交易廣場
 
 [交易廣場](https://zarad0x.github.io/build-hong-kong/#exchange) 包含一、二、三座、富臨閣、平台水景及康樂廣場天橋的一段。採用各自的地圖平面，橋面與平台標高、幕牆分格及花槽位置為估計。見[製作筆記](../studio/landmarks/exchange.md)。
+
+## 中環核心區
+
+[街區聯覽](https://zarad0x.github.io/build-hong-kong/?building=central) 把交易廣場、怡和大廈、國金二期、文華東方、終審法院、滙豐總行和中銀大廈放到共用的街道平面上。可從機位列往返各單體。只重建部分街面、廣場和步行連接，鄰樓和標高未完整建模。範圍和依據見[街區筆記](../studio/landmarks/central.md)。

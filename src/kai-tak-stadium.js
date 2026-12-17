@@ -1305,10 +1305,10 @@ ${roughness}`);
   root.userData.detailViews={
     orbit:{target:[-7,24,-32],theta:2.34,phi:1.01,span:293,frameWidth:391,exposure:1.07},
     harbour:{target:[9,25,54],theta:.23,phi:1.48,span:130,frameWidth:281,exposure:1.03},
-    entrance:{target:[-14.6,10.17,-128.50],theta:2.55,phi:1.625,distance:14.0,fieldOfView:69,exposure:1.13},
+    entrance:{target:[-14.6,10.17,-128.50],theta:2.55,phi:1.625,distance:14.0,fieldOfView:69,exposure:1.13,mobile:{distance:20}},
     facade:{target:[106,19.6,15.4],theta:1.32,phi:1.66,distance:42,fieldOfView:54,exposure:1.11},
-    louvers:{target:[103,17.8,31],theta:1.12,phi:1.70,distance:20,fieldOfView:47,exposure:1.09},
-    doors:{target:[-18.6,8.9,-128.4],theta:2.8,phi:1.73,distance:7.7,fieldOfView:54,exposure:1.17},
+    louvers:{target:[103,17.8,31],theta:1.12,phi:1.70,distance:20,fieldOfView:47,exposure:1.09,mobile:{distance:29}},
+    doors:{target:[-18.6,8.9,-128.4],theta:2.8,phi:1.73,distance:7.7,fieldOfView:54,exposure:1.17,mobile:{distance:11}},
     garden:{target:[-59.8,5.9,148.8],theta:-.39,phi:1.58,distance:29.6,fieldOfView:61,exposure:1.12},
     roofdetail:{target:[41,63,90],theta:.62,phi:.95,distance:102,fieldOfView:49,exposure:1.07},
     roof:{target:[0,37,-11],theta:2.48,phi:.74,span:270,frameWidth:345,exposure:1.04}

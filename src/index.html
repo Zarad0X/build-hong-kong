@@ -16,13 +16,13 @@
   <title>Build Hong Kong · 香港地標 3D 地圖</title>
   <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <link rel="icon" type="image/png" href="icon.png">
   <script defer src="vendor/maplibre-gl.js"></script>
   <script defer src="vendor/three.min.js"></script>
   <script defer src="landmarks.js?v=51"></script>
   <script defer src="map-style.js"></script>
-  <script defer src="architectural-finishes.js?v=3"></script>
+  <script defer src="architectural-finishes.js?v=4"></script>
   <script defer src="boc-materials.js"></script>
   <script defer src="boc-podium.js"></script>
   <script defer src="bank-of-china.js"></script>
@@ -40,7 +40,7 @@
   <script defer src="k11-arch.js"></script>
   <script defer src="k11-musea.js?v=10"></script>
   <script defer src="mandarin-oriental.js?v=3"></script>
-  <script defer src="kai-tak-stadium.js?v=3"></script>
+  <script defer src="kai-tak-stadium.js?v=4"></script>
   <script defer src="hong-kong-coliseum.js?v=3"></script>
   <script defer src="space-museum.js?v=2"></script>
   <script defer src="hkcc-profiles.js"></script>
@@ -108,12 +108,13 @@
   <script defer src="rosewood.js"></script>
   <script defer src="tsim-sha-tsui.js?v=2"></script>
   <script defer src="jardine.js"></script>
-  <script defer src="landmark-parts.js?v=1"></script>
-  <script defer src="plaza.js?v=1"></script>
-  <script defer src="cfa.js?v=1"></script>
-  <script defer src="exchange.js?v=1"></script>
-  <script defer src="models.js?v=44"></script>
-  <script defer src="app.js?v=64"></script>
+  <script defer src="landmark-parts.js?v=2"></script>
+  <script defer src="plaza.js?v=2"></script>
+  <script defer src="cfa.js?v=2"></script>
+  <script defer src="exchange.js?v=3"></script>
+  <script defer src="central.js?v=2"></script>
+  <script defer src="models.js?v=45"></script>
+  <script defer src="app.js?v=65"></script>
 </head>
 <body>
 <div class="layout">
@@ -144,6 +145,7 @@
       <h2>香港地圖</h2>
     </header>
     <button type="button" id="waterfront" class="utility" aria-haspopup="dialog">尖沙咀海濱 <span aria-hidden="true">↗</span></button>
+    <button type="button" id="central" class="utility" aria-haspopup="dialog">中環核心區 <span aria-hidden="true">↗</span></button>
     <div class="map-actions" aria-label="地圖視角">
       <button type="button" id="share" class="utility" aria-label="複製目前視角的連結">分享</button>
       <button type="button" id="overview" class="utility" aria-label="回到維港全覽">全覽</button>

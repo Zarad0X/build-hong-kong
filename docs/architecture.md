@@ -131,3 +131,4 @@ MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供，授權文件見 `src
 
 - `?building=central` 與 `?building=tst` 是獨立街區，兩者都不計入地標數目。街區持有群組樹，載入時單體模型快取上限調至兩份。成員透過 `district` 生成，各自校正座標、朝向及材質的本地變換。街區按鈕不參與地圖拾取。
 - `src/landmark-parts.js` 的 `makeLandmarkParts(id,detail)` 提供局部米制板件和實例合批。`ring` 按輪廓繞向取得每條邊，`pt(u,y,t)` 由邊中點沿邊走 u 米、向上 y 米、向外 t 米。`edge` 單獨使用時按端點順序決定正面。`slab` 只適用於無孔簡單多邊形。以 `done(views)` 完成組裝。實例見中環廣場、終審法院與交易廣場。
+- 多個單體共用的街道與建築宜先以街區米制坐標製作。置地廣場地圖模型把橋端和對街裙樓從街區轉回單體，終審法院地圖近景以子群組的逆向變換加入廣場。同一物件在 `district` 只建一次。`makeLandmarkParts` 的 `gallery` 適合兩端連接幕牆的平直封閉橋，`walk` 適合有蓋敞開步道。跨地標的橋要把共同端點和標高一起檢查，例見 `src/statue-square.js` 與 `src/exchange.js`。

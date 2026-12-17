@@ -1,7 +1,8 @@
 // Former Supreme Court, now the Court of Final Appeal. Local +Z looks
 // over Statue Square. See studio/landmarks/cfa.md for the survey and estimates.
 window.buildCfa=detail=>{
-  const {T,hk,far,pi,mat,metal,glass,box,tube,beam,face,slab,ring,tree,body,base,roof,ground,done}=window.makeLandmarkParts("cfa",detail);
+  const kit=window.makeLandmarkParts("cfa",detail);
+  const {T,hk,far,pi,mat,metal,glass,box,tube,beam,face,slab,ring,tree,body,base,roof,ground,done}=kit;
   const stone=mat(0xc4b6a5),ash=mat(0xab9f8e),trim=mat(0xe1d4bf),shade=mat(0x827464);
   const wall=mat(0x968877),slate=mat(0x4b4743),ridge=mat(0x635950),iron=metal(0x4f4c43);
   const pane=glass("sash",0x25383b,.18,17,1.2),teak=mat(0x4c3022),bronze=metal(0x6f6250);
@@ -226,6 +227,18 @@ window.buildCfa=detail=>{
   box(ground,road,42.56,-.09,9,10,.2,32);
   for(const x of [45.38,46.48])box(ground,iron,x,.038,9,.086,.04,32);
   for(const x of [-29,-20,18,29])tree(ground,x,.06,24,8.1+Math.abs(x)*.053);
+  // Keep the standalone court unchanged. Only the close atlas needs an
+  // extra copy of the square. The district builds it in its own frame.
+  if(hk.atlas){
+    const square=new T.Group();
+    square.name="cfa_square";ground.add(square);
+    const spec=window.HK_LANDMARKS.find(p=>p.id==="cfa");
+    const [lon,lat]=window.centralSite.coordinates;
+    square.rotation.y=spec.heading*Math.PI/180;
+    square.position.set((lon-spec.coordinates[0])*111319.49*Math.cos(lat*Math.PI/180),.17,
+      (spec.coordinates[1]-lat)*111319.49).applyQuaternion(square.quaternion);
+    window.buildStatueSquare({...kit,ground:square},true);
+  }
   return done({
     orbit:{target:[0,13,1],theta:.39,phi:1.22,span:53,frameWidth:98},
     west:{target:[0,12,17],theta:.02,phi:1.54,span:31,frameWidth:53},

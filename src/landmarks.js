@@ -632,5 +632,52 @@ window.HK_LANDMARKS = [
     azimuth:-1.39,
     focusZoom:16.72,
     pinBearing:-65
+  },
+  {
+    id:"oldbank",name:"中國銀行大廈",short:"舊中行",english:"Bank of China Building",district:"中環",year:1951,
+    coordinates:[114.1601379,22.2802341],heading:195.35,height:71,breadth:46,thumbnailVersion:1,color:"#d3c7b6",
+    shape:"德輔道中兩頭石獅守着青銅色大門，五列紅褐色窗間板沿花崗岩直柱升至退台頂層。轉到皇后大道中可見弧角基座。",
+    credit:"巴馬丹拿 · 德輔道中 2A 號",
+    sources:[["歷史建築評估","https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/89_Appraisal_En.pdf"],
+      ["北面","https://commons.wikimedia.org/wiki/File:HK_old_BOChina_Bldg.jpg"],
+      ["皇后大道中一側","https://commons.wikimedia.org/wiki/File:HK_OldBankOfChinaBuilding_Queensway2.JPG"],
+      ["門廊與石獅","https://commons.wikimedia.org/wiki/File:HK_OBOCBldg_Lions.JPG"],
+      ["德輔道入口近照","https://commons.wikimedia.org/wiki/Category:Entrances_of_Bank_of_China_Building"],
+      ["基座","https://www.openstreetmap.org/way/148784109"],["塔身","https://www.openstreetmap.org/way/107314523"]],
+    views:[["orbit","德輔道中"],["portal","私人銀行門廊"],["lion","石獅與窗花"],["bay","窗間板"],["attic","頂層雕飾"],["bankst","銀行街"],["rear","皇后大道中"],["plan","退台俯瞰"]],
+    scenery:["oldbank_ground"],shadows:true,closeUp:[36,30,78],azimuth:.42,focusZoom:18.45,pinBearing:195.35
+  },
+  {
+    id:"ckcentre",name:"長江集團中心",english:"Cheung Kong Center",district:"中環",year:1999,
+    coordinates:[114.1605577,22.2795231],heading:315.17,height:283,breadth:166,thumbnailVersion:1,color:"#658297",
+    shape:"鋼框將四面反光幕牆分成細格，兩圈深色設備層截斷窗帶。沿落客處望向石牆上的大字和長江公園。",
+    credit:"César Pelli · Leo A Daly · 興業建築師樓",
+    sources:[["建築高度","https://www.skyscrapercenter.com/building/cheung-kong-centre/618"],
+      ["項目及外牆","https://www.rlb.com/asia/projects/cheung-kong-centre/"],
+      ["入口石材","https://swensonstone.com/projects/cheung-kong-center"],
+      ["立面","https://commons.wikimedia.org/wiki/File:Cheung_Kong_Center.jpg"],
+      ["落客區","https://commons.wikimedia.org/wiki/File:Cheung_Kong_Center_Car_Entrance.jpg"],
+      ["石牆","https://commons.wikimedia.org/wiki/File:Cheung_Kong_Center_sign.jpg"],
+      ["塔樓","https://www.openstreetmap.org/way/64897826"],["地塊","https://www.openstreetmap.org/way/295407286"],
+      ["公園","https://www.openstreetmap.org/way/295407287"]],
+    views:[["orbit","長江集團中心"],["grid","不鏽鋼窗格"],["vent","設備層"],["entry","大堂入口"],["drive","落客區"],["wall","石牆字樣"],["park","長江公園"],["crown","頂部收口"]],
+    scenery:["ckcentre_ground"],shadows:true,closeUp:[48,30,78],azimuth:2.45,focusZoom:17.08,pinBearing:135.17
+  },
+  {
+    id:"landmark",name:"置地廣場",english:"The Landmark",district:"中環",year:1980,
+    coordinates:[114.1577945,22.2810983],heading:322.5,height:159,breadth:184,thumbnailVersion:1,color:"#bcad96",
+    shape:"告羅士打大廈、公爵大廈和約克大廈圍着中庭天窗。沿畢打街看櫥窗和跨街廊橋，進入中庭可看玻璃頂棚與噴泉。採用新一輪改建前的外觀。",
+    credit:"香港置地 · KPF · Aedas · 置地廣場中庭及三座塔樓",
+    sources:[["改建設計及中庭","https://www.kpf.com/project/landmark"],
+      ["約克大廈結構","https://www.hkengineer.org.hk/issue/vol35-dec2007/cover_story/"],
+      ["中庭及畢打街","https://zh.wikipedia.org/wiki/置地廣場"],
+      ["告羅士打大廈","https://commons.wikimedia.org/wiki/Category:Gloucester_Tower"],
+      ["商場開業","https://www.scmp.com/lifestyle/interiors-living/article/1932855/how-landmark-mall-revived-central-after-hours-and-lived"],
+      ["改建計劃","https://hklandblob.blob.core.windows.net/assets/press-release/2024/en/hll_20240626a.pdf"],
+      ["平台","https://www.openstreetmap.org/way/42293794"],["告羅士打大廈","https://www.openstreetmap.org/way/107302745"],
+      ["公爵大廈","https://www.openstreetmap.org/way/107302750"],["約克大廈","https://www.openstreetmap.org/way/107302749"],
+      ["北橋","https://www.openstreetmap.org/way/42293796"],["南橋","https://www.openstreetmap.org/way/42293798"]],
+    views:[["orbit","置地廣場"],["corner","畢打街口"],["bridges","跨街天橋"],["atrium","中庭噴泉"],["skylight","天窗桁架"],["stone","塔身窗洞"],["york","約克大廈"],["top","平台俯瞰"]],
+    scenery:["landmark_ground"],shadows:true,closeUp:[52,30,78],azimuth:1.04,focusZoom:17.08,pinBearing:247
   }
 ];

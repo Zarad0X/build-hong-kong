@@ -3566,7 +3566,25 @@
     "https://www.openstreetmap.org/way/295407517",
     "https://www.openstreetmap.org/way/295407519",
     "https://www.openstreetmap.org/way/295407520",
-    "https://www.openstreetmap.org/way/1242565441"
+    "https://www.openstreetmap.org/way/1242565441",
+    "https://fpf.ccidahk.gov.hk/en/location/detail.php?id=1369",
+    "https://www.amo.gov.hk/en/heritage-trails/cw-trails/central/section-a/central-a2/index.html",
+    "https://en.wikipedia.org/wiki/Statue_of_Sir_Thomas_Jackson%2C_1st_Baronet",
+    "https://www.openstreetmap.org/node/9705188417",
+    "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-statue-square.html",
+    "https://www.openstreetmap.org/way/737551130",
+    "https://www.openstreetmap.org/way/248797821",
+    "https://www.openstreetmap.org/way/1223098397",
+    "https://www.openstreetmap.org/way/1242565444",
+    "https://www.openstreetmap.org/way/1242565445",
+    "https://www.openstreetmap.org/way/1242565448",
+    "https://www.openstreetmap.org/way/1242565450",
+    "https://www.openstreetmap.org/way/1242565456",
+    "https://www.openstreetmap.org/way/242113710",
+    "https://www.openstreetmap.org/way/308827003",
+    "https://www.openstreetmap.org/way/242113713",
+    "https://www.openstreetmap.org/way/242113714",
+    "https://www.openstreetmap.org/way/308826965"
    ]
   },
   {
@@ -3649,6 +3667,225 @@
     "https://commons.wikimedia.org/wiki/File:HK_Central_Exchange_Square_Two_2.JPG",
     "https://commons.wikimedia.org/wiki/File:Three_Exchange_Square.JPG",
     "https://commons.wikimedia.org/wiki/File:The_Forum_at_Exchange_Square_201501.jpg"
+   ]
+  },
+  {
+   "id": "oldbank",
+   "name_zh": "中國銀行大廈",
+   "name_en": "Bank of China Building",
+   "status": "published",
+   "longitude": 114.1601379,
+   "latitude": 22.2802341,
+   "model_heading_degrees": 195.35,
+   "sources": [
+    {
+     "label": "歷史建築評估",
+     "url": "https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/89_Appraisal_En.pdf",
+     "kind": "pdf"
+    },
+    {
+     "label": "北面",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_old_BOChina_Bldg.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "皇后大道中一側",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_OldBankOfChinaBuilding_Queensway2.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "門廊與石獅",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_OBOCBldg_Lions.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "德輔道入口近照",
+     "url": "https://commons.wikimedia.org/wiki/Category:Entrances_of_Bank_of_China_Building",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "基座",
+     "url": "https://www.openstreetmap.org/way/148784109",
+     "kind": "map"
+    },
+    {
+     "label": "塔身",
+     "url": "https://www.openstreetmap.org/way/107314523",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://www.rvd.gov.hk/doc/en/urban.pdf#page=20",
+    "https://commons.wikimedia.org/wiki/File:Bank_street.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Bank_of_China_Building,_Hong_Kong",
+    "https://www.openstreetmap.org/node/8219638999",
+    "https://www.openstreetmap.org/node/8219639000",
+    "https://commons.wikimedia.org/wiki/File:HK_CH_%E4%B8%AD%E7%92%B0_Central_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_%E4%B8%AD%E5%9C%8B%E9%8A%80%E8%A1%8C%E5%A4%A7%E5%BB%88_old_Bank_of_China_Building_facade_tram_view_Bank_Street_August_2025_N13P_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_CH_%E4%B8%AD%E7%92%B0_Central_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_%E4%B8%AD%E5%9C%8B%E9%8A%80%E8%A1%8C%E5%A4%A7%E5%BB%88_Bank_of_China_Building_%E9%8A%80%E8%A1%8C%E8%A1%97_Bank_Street_April_2022_Px3_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_CH_%E4%B8%AD%E7%92%B0_Central_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_%E4%B8%AD%E5%9C%8B%E9%8A%80%E8%A1%8C%E5%A4%A7%E5%BB%88_Bank_of_China_Building_%E9%8A%80%E8%A1%8C%E8%A1%97_Bank_Street_April_2022_Px3_03.jpg"
+   ]
+  },
+  {
+   "id": "ckcentre",
+   "name_zh": "長江集團中心",
+   "name_en": "Cheung Kong Center",
+   "status": "published",
+   "longitude": 114.1605577,
+   "latitude": 22.2795231,
+   "model_heading_degrees": 315.17,
+   "sources": [
+    {
+     "label": "建築高度",
+     "url": "https://www.skyscrapercenter.com/building/cheung-kong-centre/618",
+     "kind": "page"
+    },
+    {
+     "label": "項目及外牆",
+     "url": "https://www.rlb.com/asia/projects/cheung-kong-centre/",
+     "kind": "page"
+    },
+    {
+     "label": "入口石材",
+     "url": "https://swensonstone.com/projects/cheung-kong-center",
+     "kind": "page"
+    },
+    {
+     "label": "立面",
+     "url": "https://commons.wikimedia.org/wiki/File:Cheung_Kong_Center.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "落客區",
+     "url": "https://commons.wikimedia.org/wiki/File:Cheung_Kong_Center_Car_Entrance.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "石牆",
+     "url": "https://commons.wikimedia.org/wiki/File:Cheung_Kong_Center_sign.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "塔樓",
+     "url": "https://www.openstreetmap.org/way/64897826",
+     "kind": "map"
+    },
+    {
+     "label": "地塊",
+     "url": "https://www.openstreetmap.org/way/295407286",
+     "kind": "map"
+    },
+    {
+     "label": "公園",
+     "url": "https://www.openstreetmap.org/way/295407287",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://fpf.ccidahk.gov.hk/en/location/detail.php?id=580",
+    "https://commons.wikimedia.org/wiki/Category:Cheung_Kong_Center",
+    "https://www.e-architect.com/hong-kong/cheung-kong-centre",
+    "https://www.openstreetmap.org/way/295407328",
+    "https://www.openstreetmap.org/way/295407430",
+    "https://www.openstreetmap.org/way/699757714",
+    "https://www.openstreetmap.org/way/699757715",
+    "https://www.openstreetmap.org/way/699757716",
+    "https://commons.wikimedia.org/wiki/File:Cheung_Kong_center.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_Connaught_Road_Central_near_City_Hall_view_office_buildings_HSBC_HQ_n_Cheung_Kong_Center_n_Bank_of_China_Tower_n_SCBank_HQ_March_2026_N13P_01.jpg"
+   ]
+  },
+  {
+   "id": "landmark",
+   "name_zh": "置地廣場",
+   "name_en": "The Landmark",
+   "status": "published",
+   "longitude": 114.1577945,
+   "latitude": 22.2810983,
+   "model_heading_degrees": 322.5,
+   "sources": [
+    {
+     "label": "改建設計及中庭",
+     "url": "https://www.kpf.com/project/landmark",
+     "kind": "page"
+    },
+    {
+     "label": "約克大廈結構",
+     "url": "https://www.hkengineer.org.hk/issue/vol35-dec2007/cover_story/",
+     "kind": "page"
+    },
+    {
+     "label": "中庭及畢打街",
+     "url": "https://zh.wikipedia.org/wiki/置地廣場",
+     "kind": "page"
+    },
+    {
+     "label": "告羅士打大廈",
+     "url": "https://commons.wikimedia.org/wiki/Category:Gloucester_Tower",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "商場開業",
+     "url": "https://www.scmp.com/lifestyle/interiors-living/article/1932855/how-landmark-mall-revived-central-after-hours-and-lived",
+     "kind": "page"
+    },
+    {
+     "label": "改建計劃",
+     "url": "https://hklandblob.blob.core.windows.net/assets/press-release/2024/en/hll_20240626a.pdf",
+     "kind": "pdf"
+    },
+    {
+     "label": "平台",
+     "url": "https://www.openstreetmap.org/way/42293794",
+     "kind": "map"
+    },
+    {
+     "label": "告羅士打大廈",
+     "url": "https://www.openstreetmap.org/way/107302745",
+     "kind": "map"
+    },
+    {
+     "label": "公爵大廈",
+     "url": "https://www.openstreetmap.org/way/107302750",
+     "kind": "map"
+    },
+    {
+     "label": "約克大廈",
+     "url": "https://www.openstreetmap.org/way/107302749",
+     "kind": "map"
+    },
+    {
+     "label": "北橋",
+     "url": "https://www.openstreetmap.org/way/42293796",
+     "kind": "map"
+    },
+    {
+     "label": "南橋",
+     "url": "https://www.openstreetmap.org/way/42293798",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:The_Landmark_Atrium_201501.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Landmark_Gloucester_Tower_201501.jpg",
+    "https://www.skyscrapercenter.com/building/chater-house/21291",
+    "https://www.kpf.com/project/chater-house",
+    "https://en.wikipedia.org/wiki/Prince%27s_Building",
+    "https://en.wikipedia.org/wiki/Alexandra_House",
+    "https://www.openstreetmap.org/way/42293731",
+    "https://www.openstreetmap.org/way/107302756",
+    "https://www.openstreetmap.org/way/107302743",
+    "https://www.openstreetmap.org/way/42293759",
+    "https://www.openstreetmap.org/way/42293788",
+    "https://www.openstreetmap.org/way/107324768",
+    "https://www.openstreetmap.org/way/1323550621",
+    "https://www.openstreetmap.org/way/42293818",
+    "https://www.openstreetmap.org/way/42293819",
+    "https://www.openstreetmap.org/way/242113674",
+    "https://www.openstreetmap.org/way/107302748",
+    "https://www.openstreetmap.org/way/1356576713",
+    "https://commons.wikimedia.org/wiki/File:Louis_Vuitton_The_Landmark_Hong_Kong_2017.jpg"
    ]
   }
  ]

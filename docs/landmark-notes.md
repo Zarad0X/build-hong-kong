@@ -90,6 +90,20 @@
 
 [交易廣場](https://zarad0x.github.io/build-hong-kong/#exchange) 包含一、二、三座、富臨閣、平台水景及康樂廣場天橋的一段。採用各自的地圖平面，橋面與平台標高、幕牆分格及花槽位置為估計。見[製作筆記](../studio/landmarks/exchange.md)。
 
+## 中國銀行大廈
+
+[德輔道中舊中行](https://zarad0x.github.io/build-hong-kong/?building=oldbank) 採用 1951 年建成的花崗岩退台外形及近年「私人銀行」門楣。五列窗間板、通花格、三扇門及石獅按照片重建，未核實屋面機房和每一處浮雕。見[製作筆記](../studio/landmarks/oldbank.md)。
+
+## 長江集團中心
+
+[長江集團中心](https://zarad0x.github.io/build-hong-kong/?building=ckcentre) 位於皇后大道中，鋼框玻璃、遮簷、石牆和花槽按竣工後照片製作。長江公園只取主要平台和部分植栽。設備層位置及反射為近似。見[製作筆記](../studio/landmarks/ckcentre.md)。
+
+## 置地廣場
+
+[置地廣場](https://zarad0x.github.io/build-hong-kong/?building=landmark) 以新一輪改建前的外觀為本，包括告羅士打大廈、公爵大廈、約克大廈及兩道跨街天橋。[中庭](https://zarad0x.github.io/build-hong-kong/?building=landmark&view=atrium) 顯示桁架、噴泉、樓座和扶梯，不含完整商舖平面。見[製作筆記](../studio/landmarks/landmark.md)。
+
 ## 中環核心區
 
-[街區聯覽](https://zarad0x.github.io/build-hong-kong/?building=central) 把交易廣場、怡和大廈、國金二期、文華東方、終審法院、滙豐總行和中銀大廈放到共用的街道平面上。可從機位列往返各單體。只重建部分街面、廣場和步行連接，鄰樓和標高未完整建模。範圍和依據見[街區筆記](../studio/landmarks/central.md)。
+[街區聯覽](https://zarad0x.github.io/build-hong-kong/?building=central) 把交易廣場、怡和大廈、國金二期、文華東方、終審法院、滙豐總行、中銀大廈、中國銀行大廈、長江集團中心及置地廣場置於同一街道平面，可由機位列往返各單體。
+
+[皇后像廣場](https://zarad0x.github.io/build-hong-kong/?building=central&view=square) 有水池、涼亭、Mario Raggi 的《昃臣爵士銅像》簡化造型和北段和平紀念碑。地圖拉近法院亦可見廣場。[畢打街](https://zarad0x.github.io/build-hong-kong/?building=central&view=bridges) 可見兩道接往歷山大廈的廊橋。歷山大廈、太子大廈及遮打大廈為銜接橋位而建的街景，沒有獨立頁。只重建部分街面、電車軌道、車站和行人連接，並非實時施工或通行資料。見[街區筆記](../studio/landmarks/central.md)。

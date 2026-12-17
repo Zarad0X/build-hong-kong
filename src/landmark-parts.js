@@ -98,6 +98,30 @@ window.makeLandmarkParts=(id,detail)=>{
     }
     hk.contact(g,x,y+.035,z,h*.92,h*.85,.49);
   }
+  let sphere;
+  function oval(g,m,x,y,z,a,b,c,r=0){
+    sphere??=new T.SphereGeometry(1,far?8:16,far?6:12);
+    emit(g,m,sphere,x,y,z,a,b,c,r);
+  }
+  // Glazed pedestrian galleries. Run past both portals to meet the facade
+  // behind projecting fins. All heights are relative to the site datum.
+  function gallery(g,a,b,y,w,deck,trim,pane){
+    const {w:l,panel:p}=edge(a,b),n=Math.ceil(l/1.58);
+    p(g,deck,0,y-.37,0,l+1.4,.74,w);
+    p(g,deck,0,y+3.26,0,l+1.4,.35,w+.21);
+    for(const s of [-1,1]){
+      const z=s*w/2;
+      p(g,pane,0,y+1.52,z,l+.91,3.07,.09);
+      for(const h of [-.41,.18,2.95,3.31])p(g,trim,0,y+h,z,l+.91,.17,.22);
+      for(let i=0;i<=n;i++)p(g,trim,(i/n-.5)*l,y+1.5,z,.09,3,.19);
+      if(!far)for(const h of [.65,1.08])p(g,trim,0,y+h,z,l,.046,.16);
+    }
+    if(!far)for(let i=0;i<n;i++){
+      const x=((i+.5)/n-.5)*l;
+      p(g,trim,x,y-.76,0,.07,.08,w);
+      p(g,trim,x,y+3.45,0,.04,.03,w);
+    }
+  }
   function done(views){
     for(const [g,byMat] of sheets)for(const [m,p] of byMat){
       const geo=new T.BufferGeometry();
@@ -110,5 +134,5 @@ window.makeLandmarkParts=(id,detail)=>{
     }
     root.userData.detailViews=views;hk.finish();return root;
   }
-  return {T,hk,root,far,pi,mat,metal,glass,box,tube,beam,face,slab,edge,ring,walk,tree,body,base,roof,ground,done};
+  return {T,hk,root,far,pi,mat,metal,glass,box,tube,beam,face,slab,edge,ring,walk,tree,oval,gallery,body,base,roof,ground,done};
 };

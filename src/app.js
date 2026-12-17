@@ -1283,7 +1283,7 @@
       jump(spec,"單體 · "+(spec.short||spec.name));
     }
     if(central.members.includes(current.id))jump(central,"中環核心區 ↗",({
-      cfa:"court",exchange:"link",jardine:"link",ifc:"connaught",mandarin:"square",boc:"banks",hsbc:"banks"
+      oldbank:"desvoeux",ckcentre:"banks",landmark:"bridges",cfa:"court",exchange:"link",jardine:"link",ifc:"connaught",mandarin:"square",boc:"banks",hsbc:"banks"
     })[current.id]);
     if(waterfront.members.includes(current.id))jump(waterfront,"尖沙咀海濱 ↗","harbour");
     viewStrip.hidden=!views.length;

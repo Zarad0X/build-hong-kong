@@ -16,6 +16,8 @@ export const source=path.join(root,"src");
 export const landmarksDir=path.join(source,"landmarks");
 export const slug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const tiers=["map","close"];
+// Names the atlas already uses for something else: district ids, model details, the default view.
+export const reserved=["tst","central","map","close","district","mapExterior","orbit"];
 const exists=file=>access(file).then(()=>true,()=>false);
 const text=value=>typeof value==="string"&&value.trim().length>0;
 const number=value=>typeof value==="number"&&Number.isFinite(value);
@@ -69,6 +71,25 @@ export const atlasRoutes={
 
 const point=value=>Array.isArray(value)&&value.length>=5&&value.length<=6&&value.every(number);
 
+// Problems with a `viewerLight` setting, from landmark.json or a district spec (docs/architecture.md「單體檢視的光影」).
+export function viewerLightProblems(light){
+  const problems=[],known=["study","shadowViews","noShadowViews","bias","reach","near","far","follow","keyPosition","lightScale","exposure"];
+  const perView=value=>number(value)||(value&&typeof value==="object"&&!Array.isArray(value)&&Object.values(value).every(number));
+  const triple=value=>Array.isArray(value)&&value.length===3&&value.every(number);
+  if(!light||typeof light!=="object"||Array.isArray(light)) return [`"viewerLight" must be an object. See docs/architecture.md「單體檢視的光影」.`];
+  for(const key of Object.keys(light)) if(!known.includes(key)) problems.push(`"viewerLight" has an unknown setting "${key}". Known: ${known.join(", ")}.`);
+  if(light.study!==undefined&&typeof light.study!=="boolean") problems.push(`"viewerLight.study" must be true or false.`);
+  if(light.shadowViews&&light.noShadowViews) problems.push(`"viewerLight" takes shadowViews or noShadowViews, not both.`);
+  if(light.study&&(light.shadowViews||light.noShadowViews)) problems.push(`"viewerLight.study" decides shadows by itself; drop shadowViews and noShadowViews, or drop study.`);
+  if(light.keyPosition&&!light.study) problems.push(`"viewerLight.keyPosition" only applies with study: true.`);
+  for(const key of ["shadowViews","noShadowViews"]) if(light[key]!==undefined&&!(Array.isArray(light[key])&&light[key].every(text))) problems.push(`"viewerLight.${key}" must be a list of view ids.`);
+  for(const key of ["bias","exposure"]) if(light[key]!==undefined&&!number(light[key])) problems.push(`"viewerLight.${key}" must be a number.`);
+  for(const key of ["reach","near","far"]) if(light[key]!==undefined&&!perView(light[key])) problems.push(`"viewerLight.${key}" must be a number, or an object of view id to number with "*" as the default.`);
+  if(light.follow!==undefined&&!["xz","xyz"].includes(light.follow)) problems.push(`"viewerLight.follow" must be "xz" or "xyz".`);
+  for(const key of ["keyPosition","lightScale"]) if(light[key]!==undefined&&!triple(light[key])) problems.push(`"viewerLight.${key}" must be three numbers.`);
+  return problems;
+}
+
 // Returns {errors, warnings} as lists of sentences. `only` limits the per-landmark checks to one id.
 export async function lintRegistry(only){
   const errors=[],warnings=[];
@@ -82,6 +103,7 @@ export async function lintRegistry(only){
     const fail=message=>errors.push(`${id??place.folder}: ${message}`);
     const warn=message=>warnings.push(`${id??place.folder}: ${message}`);
     if(!text(id)||!slug.test(id)){fail(`"id" in ${where} must be lowercase letters, digits and hyphens.`);continue;}
+    if(reserved.includes(id)) fail(`"${id}" is reserved (${reserved.join(", ")}): districts, model details and the default view use these names. Pick another id.`);
     if(id!==place.folder) fail(`"id" is "${id}" but the folder is src/landmarks/${place.folder}/. They must match.`);
     if(seen.has(id)) fail("id is used twice.");
     seen.add(id);
@@ -110,28 +132,15 @@ export async function lintRegistry(only){
     if(place.mapShotViews!==undefined&&!(place.mapShotViews&&typeof place.mapShotViews==="object"&&Object.values(place.mapShotViews).every(point)))
       fail(`"mapShotViews" must map a view id to [x, z, bearing, pitch, zoom].`);
     // Viewer and map settings that used to be special cases in app.js.
-    const perView=value=>number(value)||(value&&typeof value==="object"&&!Array.isArray(value)&&Object.values(value).every(number));
     const triple=value=>Array.isArray(value)&&value.length===3&&value.every(number);
-    if(place.viewerLight!==undefined){
-      const light=place.viewerLight,known=["study","shadowViews","noShadowViews","bias","reach","near","far","follow","keyPosition","lightScale","exposure"];
-      if(!light||typeof light!=="object"||Array.isArray(light)) fail(`"viewerLight" must be an object. See docs/architecture.md「單體檢視的光影」.`);
-      else{
-        for(const key of Object.keys(light)) if(!known.includes(key)) fail(`"viewerLight" has an unknown setting "${key}". Known: ${known.join(", ")}.`);
-        if(light.study!==undefined&&typeof light.study!=="boolean") fail(`"viewerLight.study" must be true or false.`);
-        if(light.shadowViews&&light.noShadowViews) fail(`"viewerLight" takes shadowViews or noShadowViews, not both.`);
-        for(const key of ["shadowViews","noShadowViews"]) if(light[key]!==undefined&&!(Array.isArray(light[key])&&light[key].every(text))) fail(`"viewerLight.${key}" must be a list of view ids.`);
-        for(const key of ["bias","exposure"]) if(light[key]!==undefined&&!number(light[key])) fail(`"viewerLight.${key}" must be a number.`);
-        for(const key of ["reach","near","far"]) if(light[key]!==undefined&&!perView(light[key])) fail(`"viewerLight.${key}" must be a number, or an object of view id to number with "*" as the default.`);
-        if(light.follow!==undefined&&!["xz","xyz"].includes(light.follow)) fail(`"viewerLight.follow" must be "xz" or "xyz".`);
-        for(const key of ["keyPosition","lightScale"]) if(light[key]!==undefined&&!triple(light[key])) fail(`"viewerLight.${key}" must be three numbers.`);
-      }
-    }
+    if(place.viewerLight!==undefined) for(const problem of viewerLightProblems(place.viewerLight)) fail(problem);
     if(place.viewAngles!==undefined){
       const views=new Set(["orbit",...(place.views??[]).map(view=>view[0])]),known=["theta","phi","distance","fieldOfView","spanByHeight","target"];
       if(!place.viewAngles||typeof place.viewAngles!=="object") fail(`"viewAngles" must map a view id to camera settings.`);
       else for(const [view,angle] of Object.entries(place.viewAngles)){
         if(!views.has(view)) fail(`"viewAngles" names "${view}", which is not in "views".`);
-        for(const [key,value] of Object.entries(angle??{}))
+        if(!angle||typeof angle!=="object"||Array.isArray(angle)){fail(`"viewAngles.${view}" must be an object of camera settings.`);continue;}
+        for(const [key,value] of Object.entries(angle))
           if(!known.includes(key)||(key==="target"?!triple(value):!number(value))) fail(`"viewAngles.${view}.${key}" is not a known setting (${known.join(", ")}; target is three numbers).`);
       }
     }

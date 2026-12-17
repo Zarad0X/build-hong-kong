@@ -565,7 +565,7 @@ window.buildTstDistrict=function(){
   for(const id of site.members){
     const spec=window.HK_LANDMARKS.find(p=>p.id===id),o=window.buildHongKongLandmark(id,"district");
     const [x,z]=spec.coordinates,[cx,cz]=site.coordinates;
-    o.position.set((x-cx)*111319.49*Math.cos(cz*Math.PI/180),id==="ferry"?-o.userData.starFerry.base:id==="clock"?.061:0,(cz-z)*111319.49);
+    o.position.set((x-cx)*111319.49*Math.cos(cz*Math.PI/180),o.userData.mapDatum??spec.mapDatum??0,(cz-z)*111319.49);
     o.rotation.y=-spec.heading*Math.PI/180;
     root.add(o);parts[id]=o;
     o.updateMatrixWorld(true);o.userData.toLocal?.copy(o.matrixWorld).invert();

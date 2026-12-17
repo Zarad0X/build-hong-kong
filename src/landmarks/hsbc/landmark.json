@@ -41,5 +41,5 @@
   "closeUp": [55,38,92],
   "mapShot": [0,-18,-135,61,18.38],
   "viewerLight": {"study":true},
-  "viewAngles": {"north":{"theta":3.141592653589793,"phi":1.555},"side":{"theta":1.6022122533307945,"phi":1.43},"plaza":{"theta":2.92,"phi":1.69,"distance":51,"target":[0,8.2,-1.5]}}
+  "viewAngles": {"north":{"theta":3.141592653589793,"phi":1.555},"side":{"theta":1.6022122533307945,"phi":1.43}}
 }

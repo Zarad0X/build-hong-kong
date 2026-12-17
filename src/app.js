@@ -931,9 +931,10 @@
       theta=place.azimuth;
       phi=place.height>120?1.42:1.10;
       zoom=1;
-      // `viewAngles` in landmark.json adjusts the default framing of a view; a generator's
-      // detailViews, when it has one for the view, replaces the framing entirely.
-      const angle=place.viewAngles?.[view];
+      // A generator's detailViews sets the whole shot for a view. Without one, `viewAngles` in
+      // landmark.json can adjust the default framing.
+      const documentedView=model.userData.detailViews?.[view];
+      const angle=documentedView?null:place.viewAngles?.[view];
       if(angle){
         if(angle.theta!==undefined)theta=angle.theta;
         if(angle.phi!==undefined)phi=angle.phi;
@@ -942,7 +943,6 @@
         if(angle.distance!==undefined){activeCamera=eyeLevel;distance=angle.distance;}
         if(angle.fieldOfView)eyeLevel.fov=angle.fieldOfView;
       }
-      const documentedView=model.userData.detailViews?.[view];
       model.userData.setPreviewView?.(view);
       // Lighting and shadows come from `viewerLight` (landmark.json, or the district's own spec).
       const light=place.viewerLight??{};

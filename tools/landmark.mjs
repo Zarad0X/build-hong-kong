@@ -17,7 +17,7 @@ import assert from "node:assert/strict";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
 import path from "node:path";
 import {openPage, serve} from "./browser.mjs";
-import {atlasRoutes, lintRegistry, loadRegistry, root, slug, source} from "./registry.mjs";
+import {atlasRoutes, lintRegistry, loadRegistry, reserved, root, slug, source} from "./registry.mjs";
 
 const read=file=>readFile(path.join(root,file),"utf8");
 const write=(file,content,options)=>writeFile(path.join(root,file),content,options);
@@ -829,6 +829,7 @@ async function scaffold([id,name,english,at,...rest]){
 The id is short, lowercase, with hyphens if needed. It appears in links and file names.`;
   assert(id&&name&&english&&at&&!rest.length,usage);
   assert(slug.test(id),"The id must be lowercase letters, digits and hyphens.");
+  assert(!reserved.includes(id),`"${id}" is reserved: the atlas uses it for a district, a model detail or the default view. Pick another id.`);
   const wayId=at.match(/^way\/?(\d+)$/)?.[1];
   const traced=wayId?measureWay(await readWay(wayId)):null;
   const [lng,lat]=traced?[traced.lng,traced.lat]:at.split(",").map(Number);

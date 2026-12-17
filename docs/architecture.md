@@ -71,7 +71,7 @@
 | `mapShot` | 否 | `?map=<id>` 打開的地圖特寫：`[X 偏移, Z 偏移, 方位, 俯仰, 縮放]`，可再加窄屏最低縮放。`mapShotViews` 以視角 ID 為鍵給變體 |
 | `thumbnailVersion` | 否 | 換縮圖後加一，讓瀏覽器重新載入 |
 
-地標的行為一律寫在登記欄位或它自己的生成器裏（`userData.detailViews`、`setPreviewView`、`mapDatum` 等），不要在 `src/app.js` 加某個 ID 的特例。`app.js` 現在不提任何地標 ID，`npm test` 會檢查。需要新的行為時，加一個通用欄位，寫進上表和 `tools/registry.mjs` 的檢查。
+地標的行為一律寫在登記欄位或它自己的生成器裏（`userData.detailViews`、`setPreviewView`、`mapDatum` 等），不要在 `src/app.js` 或其他共用程式加某個 ID 的特例。`npm test` 會找出共用程式裏按 ID 判斷的寫法（拿 ID 和固定名稱比較、在固定名單或表格裏查 ID）。`tst`、`central`、`map`、`close`、`district`、`mapExterior`、`orbit` 是保留字，不能當地標 ID。需要新的行為時，加一個通用欄位，寫進上表和 `tools/registry.mjs` 的檢查。
 
 ### 單體檢視的光影
 
@@ -86,7 +86,7 @@
 | `follow` | `"xz"` 或 `"xyz"`：光源跟着視角的焦點移動，適合大範圍的地標 |
 | `keyPosition`、`lightScale`、`exposure` | 主光位置、三盞燈的強度倍數、曝光。主要給街區用 |
 
-除了 `study`，其餘設定只在這個地標正在投陰影時生效。
+`bias`、`reach`、`near`、`far` 和 `follow` 只在這個地標正在投陰影時生效；`lightScale` 和 `exposure` 一直生效；`keyPosition` 只配合 `study`。`tools/registry.mjs` 會檢查這些設定，街區的 `viewerLight` 也一樣。
 
 ## 三種細節
 

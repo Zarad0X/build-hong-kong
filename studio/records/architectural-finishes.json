@@ -239,7 +239,7 @@
       "outcome": "pass",
       "result": "2026-12-14 紅館綠閘玻璃大堂、上翹樹形雨棚、肋紋倒金字塔與廣場鋪裝套用玻璃反射、拉絲金屬、米制石材、接觸陰影與摺疊葉簇，並完成夜景對照。",
       "evidence": [
-        "src/hong-kong-coliseum.js",
+        "src/landmarks/coliseum/hong-kong-coliseum.js",
         "studio/landmarks/coliseum.md",
         "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/coliseum-before-after.png"
       ]
@@ -249,7 +249,7 @@
       "outcome": "pass",
       "result": "2026-12-14 戲曲中心斜向銀灰鋁片、反光弧形扇窗與半透發光杏仁窗隙、深紅波浪擋板穹頂及廣場石材套用玻璃反射、拉絲金屬、米制石材、接觸陰影與摺疊葉簇。",
       "evidence": [
-        "src/xiqu-centre.js",
+        "src/landmarks/xiqu/xiqu-centre.js",
         "studio/landmarks/xiqu.md",
         "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/xiqu-before-after.png"
       ]
@@ -259,7 +259,7 @@
       "outcome": "pass",
       "result": "2026-12-14 百老匯電影中心冷白分格批盪、深凹木窗與 Kubrick 玻璃反射、拉絲燈箱框架、接觸陰影、摺疊闊葉樹與大王椰子及夜景射燈完成對照驗收。",
       "evidence": [
-        "src/bc.js",
+        "src/landmarks/bc/bc.js",
         "studio/landmarks/bc.md",
         "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/bc-before-after.png"
       ]
@@ -269,7 +269,7 @@
       "outcome": "pass",
       "result": "2026-12-14 香港故宮文化博物館香檳金摺面鋁板、平滑底裙、鏽銅東中庭凸盒、九排銅釘朱紅門、反光中庭幕牆、瓦當長廊及摺疊樹群完成日夜對照驗收。",
       "evidence": [
-        "src/palace-museum.js",
+        "src/landmarks/palace/palace-museum.js",
         "studio/landmarks/palace.md",
         "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/palace-before-after.png"
       ]
@@ -279,7 +279,7 @@
       "outcome": "pass",
       "result": "2026-12-14 力寶中心雙塔藍銀鏡面幕牆、拉絲銀柱與翻領柱頭、三層飛瀑水簾、大堂八角坐凳與摺疊綠化完成日夜對照驗收。",
       "evidence": [
-        "src/lippo-centre.js",
+        "src/landmarks/lippo/lippo-centre.js",
         "studio/landmarks/lippo.md",
         "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/lippo-before-after.png"
       ]
@@ -289,7 +289,7 @@
       "outcome": "pass",
       "result": "2026-12-14 香港摩天輪亮漆紅艙與反光水藍玻璃、拉絲白鋼與旋轉木馬黃銅、摺疊葉簇樹群（旗幟獨立無 vertexColors 材質防發黑）及發光 AIA 軸心與紫白／桃紅夜景完成對照驗收。",
       "evidence": [
-        "src/observation-wheel.js",
+        "src/landmarks/wheel/observation-wheel.js",
         "studio/landmarks/wheel.md",
         "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/wheel-before-after.png"
       ]
@@ -299,7 +299,7 @@
       "outcome": "pass",
       "result": "2026-12-14 合和中心深石板藍反光圓塔與塔冠幕牆、拉絲金屬與皇后大道東深銅門楣及 HH 銘牌、摺疊葉簇山坡林木與 17 樓盆栽、及三道暖金光環與 62 樓 360° 暖光夜景完成對照驗收。",
       "evidence": [
-        "src/hopewell-centre.js",
+        "src/landmarks/hopewell/hopewell-centre.js",
         "studio/landmarks/hopewell.md",
         "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/hopewell-before-after.png"
       ]
@@ -308,7 +308,7 @@
       "id": "kaitak",
       "outcome": "pass",
       "result": "2026-12-17 啟德。閉頂地圖不用建立看台，但切換時須顯示原來只在特寫才開啟的格柵、門扇和設備組。檢查預設可見性，單看三角面總數會漏掉被隱藏的組。地圖拾取、九個視角和手機模擬通過。",
-      "evidence": ["src/kai-tak-stadium.js", "studio/landmarks/kaitak.md"]
+      "evidence": ["src/landmarks/kaitak/kai-tak-stadium.js", "studio/landmarks/kaitak.md"]
     }
   ]
 }

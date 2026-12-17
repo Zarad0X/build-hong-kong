@@ -25,7 +25,7 @@
 
 ## 內容與資產
 
-- [src/xiqu-centre.js](../../src/xiqu-centre.js) 支援 `"map"`（33,543 面）、`"mapExterior"`（515,864 面）與單體（524,892 面）。
+- [src/landmarks/xiqu/xiqu-centre.js](../../src/landmarks/xiqu/xiqu-centre.js) 支援 `"map"`（33,543 面）、`"mapExterior"`（515,864 面）與單體（524,892 面）。
 - 複用 [src/architectural-finishes.js](../../src/architectural-finishes.js)（`glass` 鍵名 `fanlight`、`slit`、`shop` 遠近一致；`satin`、`masonry`、`contact`、`spray`）與 [src/boc-map-lod.js](../../src/boc-map-lod.js)（`levels.xiqu = [94, 48, 104]`）。
 - 原創縮圖 [src/thumbs/xiqu.png](../../src/thumbs/xiqu.png)（384×384，`thumbnailVersion: 2`）。
 
@@ -44,4 +44,4 @@
 
 - 實景照片顯示戲曲中心外牆並非豎直百葉，而是沿帷幕流線斜向起伏並以白色 X 形肋條拉開門洞；參數流場必須保持連續可導（避免 `Math.sign` 突變），否則會在反曲點出現黑縫。
 - 半透明反光玻璃若漏設 `transparent: true`，會完全擋住後方發光層與夜景燈光；逐張目測單體與夜景截圖能即時發現這類遮擋。
-- **回退方法**：還原 `src/xiqu-centre.js`、`src/thumbs/xiqu.png`、`src/landmarks.js`、`src/index.html` 與 `src/app.js` 中 `xiqu` 的 LOD／視角／`architectural` 項目即可退回 `5abca26`。已於 `boc-map-lod` 與 `architectural-finishes` 經驗卡追加 `xiqu` 案例。
+- **回退方法**：還原 `src/landmarks/xiqu/xiqu-centre.js`、`src/thumbs/xiqu.png`、`src/landmarks/xiqu/landmark.json` 與 `src/app.js` 中 `xiqu` 的 LOD／視角／`architectural` 項目即可退回 `5abca26`。已於 `boc-map-lod` 與 `architectural-finishes` 經驗卡追加 `xiqu` 案例。

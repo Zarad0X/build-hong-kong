@@ -17,70 +17,7 @@
   const viewStrip=document.getElementById("model-views");
   const modelUsage=document.getElementById("model-usage");
   const waterfront=window.tstSite,central=window.centralSite;
-  const presetsByPlace={
-    tst:waterfront.views,
-    avenue:[["walk","海上棧道"],["bay","全段"],["trellis","曲面花架"],["prints","掌印扶欄"],["kiosk","木格小亭"],["steps","觀海座椅"],["jetty","接駁橋"],["night","海旁燈帶"]],
-    regent:[["harbour","麗晶酒店"],["ribbon","轉角窗帶"],["lobby","大堂入口"],["palms","棕櫚車道"],["fountain","金色噴泉"],["terrace","海景餐廳"],["pool","泳池花園"],["roof","屋頂退台"],["night","入夜車庭"]],
-    rosewood:[["tower","香港瑰麗酒店"],["pier","石柱基座"],["drive","迎賓車庭"],["doors","酒店門廊"],["fins","金屬窗框"],["suite","轉角露台"],["crown","塔冠"],["back","梳士巴利道一側"],["night","維港暮色"]],
-    hkmoa:[["gallery","香港藝術館"],["harbour","海港立面"],["loggia","海景長廊"],["folds","波紋牆身"],["entrance","正門空橋"],["poster","東面展牆"],["vents","通風塔"],["roof","玻璃頂層"],["night","夜景"]],
-    peninsula:[["hotel","半島酒店"],["court","梳士巴利道立面"],["drive","車廊與迎賓車"],["lions","門前石獅"],["fountain","前庭噴泉"],["arcade","拱廊商店"],["veranda","條紋簷篷"],["tower","塔樓立面"],["roof","雙直升機坪"],["rear","背面與西翼"],["night","夜間窗景"]],
-    boc:[["orbit","四座塔體"],["harbour","維港正立面"],["facet","斜撐與幕牆"],["upward","街角仰望"],["joint","鋁框節點"],["crown","塔冠雙桅"],["street","北側廣場"],["arch","石拱門"],["hall","拱頂門廳"],["pool","疊水庭園"],["south","南面車廊"],["night","夜景"]],
-    hsbc:[["orbit","斜視"],["north","北立面"],["side","側面退台"],["node","懸掛桁架"],["glazing","外牆窗格"],["roof","天台與吊臂"],["plaza","地面通道"],["stairs","中庭扶梯"],["stephen","銅獅 Stephen"],["stitt","銅獅 Stitt"],["night","德輔道夜景"]],
-    hkcec:[["harbour","維港立面"],["roof","飛翼屋頂"],["eaves","翼尖與簷口"],["skylights","天窗與屋脊"],["promenade","金紫荊廣場"],["flower","金紫荊雕塑"],["foyer","弧形玻璃大堂"],["drive","博覽道雨棚"],["garden","中庭花園"],["night","海濱夜景"]],
-    clock:[["tower","整座鐘樓"],["clock","鐘盤與鐘亭"],["dial","羅馬字鐘盤"],["belfry","八角鐘亭"],["door","舊站門廊"],["stone","磚石收口"],["pools","水池步道"],["fountain","噴泉與棕櫚"],["night","海旁夜色"]],
-    mplus:[["harbour","維港立面"],["podium","懸挑與入口"],["portico","燈下門廊"],["tiles","筒形陶瓦"],["blades","陶瓦百葉"],["roof","天台花園"],["pergola","海景廊架"],["north","鋸齒天窗"],["media","媒體幕牆"]],
-    donki:[["arch","百德新街拱門"],["entrance","左側入口"],["corner","記利佐治街角"],["orbit","整幢"]],
-    bc:[["plaza","廣場立面"],["corner","眾坊街角與海報"],["kubrick","Kubrick 書店與柱廊"],["entrance","戲院入口"],["foyer","售票大堂"],["orbit","整幢"],["roof","屋頂字牌與機房"],["night","油麻地夜色"]],
-    ifc:[["harbour","維港側整幢"],["crown","鏤空塔冠"],["fins","塔冠鋁鰭"],["facade","退台與通風層"],["upward","街角仰望"],["skyline","弧面幕牆"],["entrance","金融街入口"],["canopy","玻璃雨棚"],["foot","大堂正門"],["night","金融街夜景"]],
-    victoria:[["overview","網球區"],["court","主場細節"],["exterior","看台外側"]],
-    tko:[["waterfront","海濱全段"],["bridge","鋼拱與橋面"],["west","西岸長廊"]],
-    k11:[["salisbury","梳士巴利道立面"],["entrance","入口細節"],["harbour","海濱退台"],["portal","海濱通道"],["roofplan","天台俯瞰"],["roof","7樓波希米亞花園"],["nature","8樓自然探索公園"],["threshold","入口門扇"],["folds","摺面天花"],["night","海濱夜廊"],["living","垂直綠牆"],["arches","花園拱廊"],["greenhouse","玻璃溫室"],["marquee","Art House 門楣"],["arthouse","戲院大堂"],["tickets","售票櫃檯"]],
-    mandarin:[["connaught","干諾道立面"],["taxi","抵埗"],["lobby","門廳"],["suite","客房細部"],["night","入夜"],["arrival","酒店正門"],["facade","客房窗格"],["chater","遮打道與天橋"],["roof","天台"]],
-    coliseum:[["piazza","紅館廣場"],["entrance","綠閘大堂"],["canopy","樹形玻璃雨棚"],["bluegate","藍閘階梯"],["yellow","黃閘與暢運道"],["station","紅磡站一側"],["roof","屋頂與四面"],["night","紅館夜景"]],
-    space:[["salisbury","梳士巴利道立面"],["entrance","紅磚台階與入口"],["shell","蛋形穹頂"],["roof","西翼屋面"],["ceramic","穹頂接縫"],["lobby","天象廳入口"],["ramp","無障礙斜道"],["night","夜間掠光"]],
-    cultural:[["harbour","海濱立面"],["roof","雙翼屋頂"],["colonnade","斜柱廊"],["entrance","梳士巴利道入口"],["piazza","海濱廣場"],["valley","雙翼天窗"],["landing","大堂門廊"],["arcade","弧形柱廊"],["night","夜間掠光"]],
-    xiqu:[["canton","廣東道立面"],["gateway","月洞門"],["atrium","中庭與燈環"],["lantern","紅燈籠穹頂"],["gallery","回廊與座席"],["roof","薄殼屋頂"],["fins","鋁片幕牆"],["night","夜間燈光"]],
-    palace:[["plaza","博物館廣場"],["harbour","海濱立面"],["facade","摺面鋁板與中庭"],["gate","朱紅正門"],["lobby","東中庭"],["south","南中庭樓梯"],["west","西中庭與觀景台"],["roof","屋頂"],["night","夜間燈光"]],
-    icc:[["harbour","維港塔身"],["show","光影匯演"],["seam","玻璃鱗片"],["hotel","酒店樓層"],["dropoff","車廊入口"],["crown","樓頂與女兒牆"],["facade","幕牆與凹角"],["tail","龍尾雨棚"],["arrival","酒店車廊"],["atrium","九龍站中庭"],["night","夜間燈光"]],
-    peak:[["ridge","山脊全景"],["ride","纜車上山"],["portal","駛入上站"],["entry","廣場門廊"],["lookout","觀景長廊"],["north","維港側立面"],["plaza","廣場入口"],["deck","凌霄閣摩天台"],["track","山頂纜車斜軌"],["station","上站月台"],["night","夜間燈光"]],
-    taikwun:[["overview","建築群全景"],["parade","檢閱廣場與營房"],["hollywood","荷李活道警察總部"],["magistracy","中央裁判司署"],["prison","監獄操場"],["cast","藝方鑄鋁幕牆"],["steps","立方下的洗衣場石階"],["night","夜間燈光"]],
-    hku:[["front","般咸道側立面"],["overview","四個內院俯瞰"],["clock","遮打鐘樓與角塔"],["court","棕櫚庭院"],["entry","正門花崗石樓梯"],["hall","陸佑堂"],["night","夜間燈光"]],
-    wheel:[["harbour","維港側全景"],["rotate","摩天輪運轉"],["cabin","吊艙與雙輪緣"],["deck","登艙月台"],["park","海濱公園"],["carousel","經典旋轉木馬"],["piers","中環九、十號碼頭"],["night","夜間燈光"]],
-    wts:[["overview","全祠佈局"],["street","龍翔道牌坊"],["entrance","嗇色園山門"],["forecourt","金華分蹟與石階"],["main","大殿和參神平台"],
-      ["ridge","大殿屋脊與斗栱"],["altar","大殿內部"],["dragonwall","九龍壁"],["five","三聖堂與五行軸"],["garden","從心苑"]],
-    mhh:[["overview","H 形全景"],["street","巴域街立面"],["courtyard","前院與中座"],["corridor","公共走廊"],
-      ["terrace","東側花槽與台階"],["rear","後院茶座"],["roof","天台俯瞰"],["exhibit","生活館示範單位"],["night","夜間庭院"]],
-    tian:[["summit","木魚峰全景"],["approach","268 級石階"],["terraces","三層圓壇與蓮座"],["sculpture","青銅佛像"],
-      ["face","佛面與螺髮"],["palm","無畏印與掌紋"],["devas","六天母獻供"],["top","山坡與中軸俯瞰"],["piazza","昂坪廣場與地壇"],["night","夜間示意"]],
-    taio:[["bridge","大涌橋與橋頭"],["overview","兩岸棚屋"],["mechanism","門架、鎖鏈與欄杆"],
-      ["creek","水面看吊橋"],["stilts","棚頭與落水梯"],["waterfront","上游水巷與小艇"],["market","街市街"],
-      ["lowtide","退潮時的木樁"],["aerial","河道俯瞰"],["night","夜間示意"]],
-    cm:[["overview","四面全景"],["queens","皇后大道中入口"],["desvoeux","德輔道中與電車"],["jubilee","租庇利街圓角"],
-      ["oasis","中央天井"],["stairs","水磨石大樓梯"],["stalls","原有街市檔位"],["passage","二樓行人通道"],
-      ["roof","屋頂俯瞰"],["cutaway","樓層剖看"],["night","夜間街景"]],
-    heritage:[["overview","古蹟建築群"],["piazza","梳士巴利道與海圖廣場"],["chart","海圖鑲嵌"],["shops","拱廊櫥窗"],["cascade","庭園水牆"],["banyan","古樹迴梯"],["headquarters","前水警總部立面"],
-      ["colonnade","三層拱廊"],["court","主樓內院"],["terraces","弧形露台與石階"],["tower","報時塔"],
-      ["fire","舊九龍消防局"],["stable","舊馬廄"],["roof","全場俯瞰"],["night","夜間廣場"]],
-    lippo:[["queensway","金鐘道雙塔"],["drake","德立街立面"],["cantilevers","懸挑與內凹幕牆"],["columns","架空巨柱"],
-      ["fountains","金鐘道水池與入口"],["lobby","玻璃大堂"],["skywalk","行人天橋"],["roof","雙塔屋頂"],["night","夜間金鐘道"]],
-    western:[["front","西港城全景"],["entrance","干諾道石拱"],["tram","電車街角"],["arcade","側牆紅白拱券"],
-      ["stairs","角塔石樓梯"],["cloth","布藝商場"],["hall","大舞臺"],["trusses","桁架與天窗"],
-      ["roof","角亭與瓦頂"],["cutaway","室內剖看"],["night","夜間街景"]],
-    ferry:[["harbour","維港側兩翼"],["street","梳士巴利道入口"],["terminal","雨棚下的兩條航線"],["roof","兩翼屋頂"],
-      ["shops","碼頭商舖"],["gate","灣仔航線閘口"],["hall","一樓候船通道"],["grille","星形窗花"],["berth","雙層浮躉與跳板"],["vessel","北星號船身"],["lower","下層船艙"],["cabin","上層船艙"],["arrival","渡輪靠岸"],["departure","離開泊位"],["night","碼頭夜景"]],
-    hopewell:[["overlook","灣仔圓塔"],["street","皇后大道東入口"],["escalators","入口扶手電梯"],
-      ["hillside","前後街道高差"],["kennedy","堅尼地道17樓入口"],["lobby","17樓升降機大堂"],
-      ["lift","雙玻璃觀景升降機"],["cabin","觀景電梯近景"],["crown","環帶塔冠"],["roof","天台圓池"],
-      ["restaurant","62樓旋轉餐廳"],["revolve","旋轉座席"],["night","環形夜景"]],
-    nanlian:[["garden","園池全景"],["lotus","蓮池與子午橋"],["pavilion","圓滿閣斗栱"],["zi","子橋近景"],["waterfall","蓮池跌水"],
-      ["tea","蒼塘與松茶榭"],["fragrance","香海軒四合院"],["mill","水車磨坊"],["gate","烏頭門與影壁"],["link","平橋與志蓮山門"],["night","蓮池夜景"]],
-    tsingma:[["orbit","兩岸與大橋"],["elevation","全橋立面"],["mawan","馬灣人工島"],["tsingyi","青衣引橋"],
-      ["tower","橋塔近景"],["saddle","主纜與索鞍"],["road","上層公路"],["under","橋底桁架"],["rail","下層鐵路與車道"],["section","雙層剖面"],["night","夜間燈光"]],
-    choi:[["courts","停車場天台球場"],["overview","全邨十一座"],["roofs","屋邨佈局俯瞰"],["facade","丹鳳樓彩色立面"],
-      ["windows","窗格與通花磚"],["game","籃球架與球場線"],["garden","天台休憩花園"],["parking","紫薇路停車場"],["portal","金碧樓邨口"],
-      ["market","金碧街市"],["night","夜間球場"]]
-  };
-  const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
     const node=document.createElement(tag);
     if(className) node.className=className;
@@ -103,12 +40,14 @@
   let map;
   let studio;
   let modelOpener;
+  // The model the viewer was last asked to open, so a slow download does not replace a newer choice.
+  let modelRequest;
   const smallScreen=()=>matchMedia("(max-width: 760px)").matches;
   const duration=ms=>reduceMotion?0:ms;
 
   // Viewer buttons: the table above for the first landmarks, otherwise the landmark's own
-  // `views` in landmarks.js. Camera settings for each id come from the model's detailViews.
-  const viewsOf=place=>presetsByPlace[place.id]??place.views??[];
+  // `views` in landmark.json. Camera settings for each id come from the model's detailViews.
+  const viewsOf=place=>place.views??[];
 
   function lighting(scene) {
     scene.add(new T.HemisphereLight(0xd8edff,0x717f86,2.45));
@@ -130,7 +69,7 @@
       button.setAttribute("aria-pressed","false");
       const thumbnail=element("span","thumbnail");
       const img=element("img");
-      img.src=`thumbs/${place.id}.png${place.thumbnailVersion?`?v=${place.thumbnailVersion}`:place.id==="donki"?"?v=3":""}`;
+      img.src=`thumbs/${place.id}.png${place.thumbnailVersion?`?v=${place.thumbnailVersion}`:""}`;
       img.alt="";
       img.loading="lazy";
       img.decoding="async";
@@ -283,43 +222,9 @@
     const near=vector(),far=vector(),projected=vector();
     const candidates=[];
     // Forecourts and street scenery are visible but are not building targets.
-    const landscape=new Set(["regent_street","rosewood_street","hkmoa_street","peninsula_street","boc_gardens","promenade","clock_promenade","expo_promenade","entrance_forecourt",
-      "square_paving","prosperous_garden_context","bc_night_lighting","bc_foyer_lights","museum_edges_and_art_park","paterson_and_great_george_streets","studio_only_road_extension",
-      "victoria_park_paths","victoria_small_fixtures","tko_scenery","tko_fittings",
-      "mandarin_streets","mandarin_street_fittings","mandarin_studio_roads",
-      "k11_promenade","k11_water_preview","k11_arthouse_preview",
-      "kai_tak_pedestrian_edges","kai_tak_forecourt_fittings",
-      "coliseum_piazza_and_podium","coliseum_piazza_fittings","coliseum_station_approach","coliseum_night_lighting","coliseum_foyer_fill_lights",
-      "space_museum_site_plaza","space_museum_studio_streets","space_museum_shell_lighting",
-      "cultural_centre_piazza","cultural_centre_studio_waterfront","cultural_centre_architectural_lighting",
-      "xiqu_canton_road_plaza","xiqu_marine_grade_fins","xiqu_inspection_detail","xiqu_atrium_fill","xiqu_night_lighting",
-      "palace_museum_public_plaza","palace_museum_studio_context",
-      "palace_museum_inspection_detail","palace_museum_atrium_lighting","palace_museum_night_lighting",
-      "icc_station_podium","icc_station_studio_context","icc_inspection_detail",
-      "icc_architectural_night","icc_station_internal_lighting",
-      "peak_public_plaza","peak_wooded_ridge","peak_tram_approach",
-      "peak_inspection_detail","peak_atrium_internal_light","peak_night_lighting",
-      "tai_kwun_stepped_heritage_site","tai_kwun_public_passages","tai_kwun_plaza_furnishings",
-      "tai_kwun_studio_streets","tai_kwun_night_lighting","tai_kwun_public_interiors",
-      "hku_main_entrance_terrace","hku_main_balconies_and_planting","hku_main_studio_slope",
-      "hku_main_night_lighting","hku_main_interior_lighting","hku_main_loke_yew_hall","hku_main_granite_stair_hall",
-      "wheel_waterfront_context","wheel_vitality_park",
-      "wheel_led_night_display","wheel_rim_leds",
-      "wts_terraces","wts_planting","wts_altar_interior","mei_ho_site","mei_ho_gardens",
-      "mei_ho_furnishings","mei_ho_street_and_hill","mei_ho_museum","mei_ho_lighting","tian_muk_yue_terrain",
-      "tian_muk_yue_planting","tian_main_stair","tian_ngong_ping_piazza","tian_night",
-      "tai_o_context_buildings","tai_o_streets","tai_o_shore_and_tidal_mud","tai_o_planting",
-      "tai_o_boats","tai_o_night","tai_o_water",
-      "central_market_streetscape","central_market_tram_and_street_fittings","central_market_footbridges",
-      "central_market_market_furnishings","central_market_night_lights","central_market_studio_lights",
-      "heritage_1881_streets","heritage_1881_lights","heritage_1881_fittings",
-      "lippo_queensway_context","lippo_fittings","lippo_footbridges","lippo_night_lighting","lippo_interior_lighting",
-      "western_street_context","western_lighting","choi_hung_context","choi_hung_planting",
-      "choi_hung_estate_roads","choi_hung_ground_lanes","choi_hung_street_fixtures","choi_hung_night_lighting",
-      "tsingma_landscape","tsingma_lighting","tsingma_scene_traffic","nan_lian_street_context","nan_lian_planting","nan_lian_night_lights","star_ferry_street_context","star_ferry_harbour_water","star_ferry_night_lighting",
-      "hopewell_street_context","hopewell_night_lighting","hopewell_distant_skyline","hopewell_rotating_dining_room","hopewell_17f_lift_lobby"]);
+    const landscape=new Set();
     lighting(scene);
-    // A landmark can also list its own non-clickable groups as `scenery` in landmarks.js.
+    // A landmark can also list its own non-clickable groups as `scenery` in landmark.json.
     for(const place of landmarks) for(const name of place.scenery??[]) landscape.add(name);
     const isScenery=name=>landscape.has(name);
     const lods=[],cache=window.createExteriorCache(release);
@@ -341,9 +246,7 @@
         while(item.hidden>0&&parts[item.hidden-1].size*scale>=restoreAt) parts[--item.hidden].mesh.layers.mask=1;
       }
     }
-    // Reference span in metres, then middle and high thresholds in CSS pixels.
-    const levels={avenue:[58,34,75],regent:[129,63,125],rosewood:[64,32,71],heritage:[103,50,116],peninsula:[84,42,91],hkmoa:[139,65,142],ferry:[116,61,139],cultural:[126,67,142],space:[91,47,111],peak:[69,42,105],icc:[62,36,86],mandarin:[52,35,72],clock:[9,11,16],hkcec:[174,108,215],hsbc:[55,38,92],mplus:[117,76,165],ifc:[57,34,80],k11:[170,115,244],coliseum:[104,54,116],xiqu:[94,48,104],bc:[68,36,80],palace:[79,40,92],lippo:[108,34,68],wheel:[62,34,76],hopewell:[113,34,68]};
-    function addLandmark(place){
+        function addLandmark(place){
       const model=window.buildHongKongLandmark(place.id,"map");
       const here=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates,0);
       const ratio=here.meterInMercatorCoordinateUnits()/metre;
@@ -363,11 +266,9 @@
       details.push({parts:model.userData.sizedParts,centre:whole.center,radius:whole.radius,hidden:0});
       // Close exteriors are built once the view settles, so a zoom or flight is not interrupted.
       const options={scene,base:model,target,isScenery,repaint:()=>map.triggerRepaint(),cache,busy:()=>map.isMoving()&&!touring};
-      if(place.id==="boc")lods.push(window.createBocMapLod(options));
-      // The first landmarks have their thresholds in the table above; newer ones carry
-      // them as `closeUp` in landmarks.js: [reference span in metres, mid pixels, close pixels].
+      // `closeUp` in landmark.json: [reference span in metres, mid pixels, close pixels].
       // A generator that has not adopted makeHKFinishes has no finished exterior to swap in.
-      else if((levels[place.id]??place.closeUp)&&model.userData.facade)lods.push(window.createLandmarkLod(options,levels[place.id]??place.closeUp));
+      if(place.closeUp&&model.userData.facade)lods.push(window.createLandmarkLod(options,place.closeUp));
     }
     // The surrounding city is extruded here from the map's own building outlines, one
     // outline at a time, so that any outline standing where a model stands can be left out.
@@ -552,6 +453,11 @@
         map.triggerRepaint();
       };
       const whenIdle=window.requestIdleCallback?work=>requestIdleCallback(work,{timeout:700}):work=>setTimeout(work,90);
+      // Each landmark's map scripts are fetched just before it is built (src/landmarks/<id>/*.js).
+      // One that fails to load is left out; the rest of the map still stands.
+      const loader=window.HK_LOADER,skipped=new Set();
+      const fetchScripts=place=>loader.load(place.id,"map").catch(error=>{skipped.add(place);console.warn(place.name+"未能載入",error);});
+      const build=place=>{if(!skipped.has(place)) addLandmark(place);};
       function later(){
         if(!rest.length) return;
         whenIdle(()=>{
@@ -559,19 +465,21 @@
           // Building takes a frame or more. While the view is moving, whether by the visitor's
           // hand or in the opening turn, only what is coming into sight is worth a dropped frame.
           if(map.isMoving()&&!inView(rest[0])){setTimeout(later,250);return;}
-          addLandmark(rest.shift());
-          report();
-          later();
+          // The next few are fetched while this one builds, so idle time is not spent on the network.
+          for(const place of rest.slice(1,4)) loader.prefetch(place.id,"map");
+          const place=rest.shift();
+          fetchScripts(place).then(()=>{build(place);report();later();});
         });
       }
       function step(){
         const started=performance.now();
-        while(urgent.length&&performance.now()-started<8) addLandmark(urgent.shift());
+        while(urgent.length&&performance.now()-started<8) build(urgent.shift());
         report();
         if(urgent.length) requestAnimationFrame(step);
         else{done();later();}
       }
-      step();
+      // Everything in view is fetched together before the first of it is built.
+      Promise.all(urgent.map(fetchScripts)).then(step);
     }
     // The street layer has no pick meshes. Its metre frame is shared with
     // the inspector, independent of the active pair of high-detail buildings.
@@ -594,9 +502,11 @@
         },24000);
       }
       if(!needed||ground||pending)return;
-      pending=setTimeout(()=>{
+      pending=setTimeout(async()=>{
+        try{await Promise.all((waterfront.groundUses??[]).map(id=>window.HK_LOADER.load(id,"close")));}
+        catch(error){console.warn("尖沙咀街面未能載入",error);pending=null;return;}
         pending=null;
-        if(!needed)return;
+        if(!needed||ground)return;
         ground=window.buildTstGround(true);
         ground.position.copy(sitePoint);ground.scale.setScalar(siteScale);
         scene.add(ground);ground.updateMatrixWorld(true);
@@ -838,26 +748,17 @@
       if(followLink()) touched=true;
       else if(current) select(current.id);
       else if(query.get("map")==="tst"||query.get("building")==="tst")focusWaterfront();
-      else if(["boc","hsbc","hkcec","clock","mplus","ifc","k11","peak","icc","mandarin","cultural","ferry","space","peninsula","hkmoa","heritage","avenue","rosewood","regent","coliseum","xiqu","bc","palace","lippo","wheel","hopewell"].includes(query.get("map"))){
+      else if(byId.get(query.get("map"))?.mapShot){
         const place=byId.get(query.get("map"));
-        // Local X/Z offset, bearing, pitch and zoom for a 960 CSS pixel map.
-        const [x,z,bearing,pitch,zoom]={
-          avenue:[-31,2,10,62,18.85],regent:[0,4,-22,57,17.96],rosewood:[0,-56,24,50,16.64],
-          peninsula:[0,-26,-15,53,17.72],hkmoa:[1,3,17,55,17.9],heritage:[0,21,16,53,18.01],
-          ferry:[12,42,62,53,17.91],cultural:[-8,13,32,53,17.84],space:[2,-6,-152,55,18.32],
-          peak:[21,-3,-128,56,18.16],icc:[36,-4,-102,57,18.18],mandarin:[-6,14,-138,54,18.21],
-          hsbc:[0,-18,-135,61,18.38],hkcec:[0,16,-152,54,17.82],clock:[11,0,-26,55,18.97],
-          boc:[0,0,-143,64,19],ifc:[0,-16,-128,62,18.86],
-          mplus:[-4,12,37,54,18.02],k11:query.get("view")==="living"?[-85,23,87,65,19.26]:[-41,-4,142,57,18.72],
-          coliseum:[-26,20,44,58,17.92],xiqu:[18,12,-46,56,18.12],bc:[10,12,42,57,18.62],palace:[16,14,-52,56,17.95],lippo:[0,40,20,56,17.08],wheel:[6,12,-148,58,18.12],hopewell:[14,52,-142,54,16.72]
-        }[place.id];
+        // Local X/Z offset, bearing, pitch and zoom for a 960 CSS pixel map, then the lowest zoom
+        // a narrow screen may fall back to. `mapShotViews` holds variants chosen by ?view=.
+        const [x,z,bearing,pitch,zoom,lowest=16.72]=place.mapShotViews?.[query.get("view")]??place.mapShot;
         const pt=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates);
         const offset=vector(x,0,z).applyAxisAngle(vector(0,1,0),-T.MathUtils.degToRad(place.heading));
         const unit=pt.meterInMercatorCoordinateUnits();
         pt.x+=offset.x*unit;pt.y+=offset.z*unit;
         const width=map.getCanvas().clientWidth;
-        map.jumpTo({center:pt.toLngLat(),bearing,pitch,
-          zoom:T.MathUtils.clamp(zoom+Math.log2(width/960),place.id==="clock"?18.17:place.id==="hopewell"?16.18:16.72,zoom+.35)});
+        map.jumpTo({center:pt.toLngLat(),bearing,pitch,zoom:T.MathUtils.clamp(zoom+Math.log2(width/960),lowest,zoom+.35)});
       }else if(query.get("map")==="overview"||reduceMotion) overview(false);
       else{opening=true;map.jumpTo(openingView());}
       buildAll(()=>{
@@ -991,8 +892,7 @@
       }
       clearTimeout(clockTimer);
       model=models.get(spec.id);place=spec;
-      key.castShadow=renderer.shadowMap.enabled=Boolean(spec.shadows)||["hkmoa","peninsula","victoria"].includes(spec.id)||spec.id==="coliseum"||spec.id==="cultural"||
-        spec.id==="xiqu"||spec.id==="palace"||spec.id==="peak"||spec.id==="taikwun"||spec.id==="hku"||spec.id==="wheel"||spec.id==="wts"||spec.id==="mhh"||spec.id==="tian"||spec.id==="taio"||spec.id==="cm"||spec.id==="heritage"||spec.id==="lippo"||spec.id==="western"||spec.id==="choi"||spec.id==="tsingma"||spec.id==="nanlian"||spec.id==="ferry";
+      key.castShadow=renderer.shadowMap.enabled=Boolean(spec.shadows);
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
       scene.add(model);
@@ -1269,7 +1169,11 @@
       button.type="button";
       button.dataset.modelView=id;
       button.setAttribute("aria-pressed","false");
-      button.addEventListener("click",()=>studio?.setView(id));
+      button.addEventListener("click",()=>{
+        // Until the model has loaded, a chosen view is kept and applied when it opens.
+        if(!window.HK_LOADER.ready(current.id,"close")){requestedView=id;return;}
+        studio?.setView(id);
+      });
       return button;
     }));
     const jump=(spec,label,view)=>{
@@ -1290,14 +1194,28 @@
     slider.value="0";
     if(!dialog.open)dialog.showModal();
     const message=document.getElementById("model-message");
-    try {
-      studio ||= createStudio();
-      studio.open(current,requestedView);
-      message.hidden=true;
-    } catch {
-      message.hidden=false;
-      message.textContent="此瀏覽器無法載入 WebGL 模型。";
-    }
+    const show=()=>{
+      try {
+        studio ||= createStudio();
+        studio.open(current,requestedView);
+        message.hidden=true;
+      } catch {
+        message.hidden=false;
+        message.textContent="此瀏覽器無法載入 WebGL 模型。";
+      }
+    };
+    // The viewer needs the landmark's close scripts (src/landmarks/<id>/close/), and a
+    // district needs its members'. They are fetched the first time the model is opened.
+    const loader=window.HK_LOADER;
+    modelRequest=current;
+    if(loader.ready(current.id,"close")){show();return;}
+    message.hidden=false;
+    message.textContent="正在載入模型…";
+    loader.load(current.id,"close").then(()=>{
+      if(modelRequest===current&&dialog.open) show();
+    },()=>{
+      if(modelRequest===current) message.textContent="模型未能載入，請檢查網絡後重新打開。";
+    });
   }
 
   document.getElementById("inspect").addEventListener("click",event=>openInspector(event.currentTarget));

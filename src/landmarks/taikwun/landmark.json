@@ -1,0 +1,43 @@
+{
+  "id": "taikwun",
+  "name": "大館（前中區警署建築群）",
+  "short": "大館",
+  "english": "Tai Kwun",
+  "district": "中環",
+  "year": 2018,
+  "builder": "buildTaiKwun",
+  "order": 210,
+  "coordinates": [114.154026,22.281277],
+  "heading": 23.3,
+  "height": 41.2,
+  "breadth": 148,
+  "closeUp": [45,30,78],
+  "color": "#bca58e",
+  "shape": "荷李活道的警察總部、營房和法院沿山勢圍住檢閱廣場。走過大館里，較高的監獄操場由石牆、舊監房及兩座鑄鋁外牆的新館圍合。",
+  "credit": "古蹟活化 · Herzog & de Meuron、Rocco Design、Purcell · 荷李活道 10 號",
+  "sources": [
+    ["落成樓層平面、剖面與實景","https://www.herzogdemeuron.com/projects/296-tai-kwun-centre-for-heritage-art/"],
+    ["大館各座歷史建築與照片","https://app.taikwun.hk/en/about/heritage-conservation/buildings"],
+    ["古蹟導覽與各入口","https://www.taikwun.hk/en/map-and-directory"],
+    ["警察總部北立面","https://www.taikwun.hk/tactile-audio-interactive-experience/en-US/police-headquarters-block-north-elevation-the-making-of-authority-in-architecture"],
+    ["營房四層拱廊","https://www.taikwun.hk/tactile-audio-interactive-experience/en-US/barrack-block-witnessing-the-polices-early-development"],
+    ["鑄鋁幕牆工程及構件尺寸","https://www.arup.com/globalassets/downloads/arup-journal/arup-journal-2020-issue-2.pdf#page=6"],
+    ["第四座古蹟最新工程紀錄","https://www.taikwun.hk/en/about/heritage-conservation/construction-updates"],
+    ["建築群地理外框","https://www.openstreetmap.org/way/591035975"]
+  ],
+  "azimuth": -0.63,
+  "focusZoom": 17.25,
+  "pinBearing": -14,
+  "views": [
+    ["overview","建築群全景"],
+    ["parade","檢閱廣場與營房"],
+    ["hollywood","荷李活道警察總部"],
+    ["magistracy","中央裁判司署"],
+    ["prison","監獄操場"],
+    ["cast","藝方鑄鋁幕牆"],
+    ["steps","立方下的洗衣場石階"],
+    ["night","夜間燈光"]
+  ],
+  "scenery": ["tai_kwun_stepped_heritage_site","tai_kwun_public_passages","tai_kwun_plaza_furnishings","tai_kwun_studio_streets","tai_kwun_night_lighting","tai_kwun_public_interiors"],
+  "shadows": true
+}

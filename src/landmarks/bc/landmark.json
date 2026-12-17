@@ -1,0 +1,42 @@
+{
+  "id": "bc",
+  "name": "百老匯電影中心",
+  "short": "百老匯電影中心 BC",
+  "english": "Broadway Cinematheque",
+  "district": "油麻地",
+  "year": 1996,
+  "builder": "buildBroadwayCinematheque",
+  "order": 70,
+  "coordinates": [114.168981,22.310665],
+  "pinCoordinates": [114.168909,22.310668],
+  "heading": 80.5,
+  "height": 17,
+  "breadth": 70,
+  "color": "#dedfd9",
+  "thumbnailVersion": 2,
+  "shape": "駿發花園廣場旁，屋頂字牌、深凹木窗、白色馬賽克柱廊與眾坊街巨幅海報圍出戲院、Kubrick 書店及園林入口。",
+  "credit": "EDGE Design Institute · 眾坊街 3 號",
+  "sources": [
+    ["戲院官方資料","https://www.cinema.com.hk/en/cinema/8"],
+    ["原改建圖及照片","https://www.edgedesign.com.hk/1995-broadway-cinematheque-1"],
+    ["廣場立面照片","https://www.discoverhongkong.com/eng/neighbourhoods/west-kowloon/walking-tour-through-west-kowloon-artistic-neighbourhoods.html"],
+    ["入口與大堂實景","https://commons.wikimedia.org/wiki/Category:Broadway_Cinematheque"],
+    ["建築輪廓","https://www.openstreetmap.org/way/160323956"]
+  ],
+  "azimuth": -0.63,
+  "focusZoom": 17.85,
+  "pinBearing": -61,
+  "views": [
+    ["plaza","廣場立面"],
+    ["corner","眾坊街角與海報"],
+    ["kubrick","Kubrick 書店與柱廊"],
+    ["entrance","戲院入口"],
+    ["foyer","售票大堂"],
+    ["orbit","整幢"],
+    ["roof","屋頂字牌與機房"],
+    ["night","油麻地夜色"]
+  ],
+  "closeUp": [68,36,80],
+  "scenery": ["square_paving","prosperous_garden_context","bc_night_lighting","bc_foyer_lights"],
+  "mapShot": [10,12,42,57,18.62]
+}

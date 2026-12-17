@@ -28,7 +28,7 @@
 
 ## 內容與資產
 
-- [src/hong-kong-coliseum.js](../../src/hong-kong-coliseum.js) 支援 `"map"`（37,632 面）、`"mapExterior"`（294,044 面）與單體（294,044 面＋夜景與大堂補光）。
+- [src/landmarks/coliseum/hong-kong-coliseum.js](../../src/landmarks/coliseum/hong-kong-coliseum.js) 支援 `"map"`（37,632 面）、`"mapExterior"`（294,044 面）與單體（294,044 面＋夜景與大堂補光）。
 - 複用 [src/architectural-finishes.js](../../src/architectural-finishes.js)（`glass` 鍵名 `concourse`、`foyer`、`canopy` 遠近一致；`satin`、`masonry`、`contact`、`spray`）與 [src/boc-map-lod.js](../../src/boc-map-lod.js)（`levels.coliseum = [104, 54, 116]`）。
 - 修正兩處既有幾何缺陷：北側無障礙折返斜道改為由 `y=4.46 m` 大堂平台平順降至廣場（原版外端懸空），東側平台護欄貼齊實際多邊形邊界（原版浮出平台外約 6 米）。
 - 原創渲染縮圖 [src/thumbs/coliseum.png](../../src/thumbs/coliseum.png)（384×384，`thumbnailVersion: 3`），無第三方圖像資產入庫。
@@ -48,4 +48,4 @@
 
 - 實景照片顯示紅館近年已塗佈白色隔熱立縫屋面且倒金字塔底部呈明確豎向肋紋，單靠舊版暖米灰平面貼圖會顯得陳舊平滑；把肋條、滴水槽與簷口欄架做成真幾何後，在中性光與夜景下辨識度大幅提高。
 - 檢查舊版俯視圖和背面視角能揪出不易察覺的幾何穿模與懸空（如原版東側護欄浮出平台外、北斜道反傾）。
-- **回退方法**：還原 `src/hong-kong-coliseum.js`、`src/thumbs/coliseum.png`、`src/landmarks.js`、`src/index.html` 與 `src/app.js` 中 `coliseum` 的 LOD／視角／`architectural` 項目即可退回 `5abca26`。已於 `boc-map-lod` 與 `architectural-finishes` 經驗卡追加 `coliseum` 案例。
+- **回退方法**：還原 `src/landmarks/coliseum/hong-kong-coliseum.js`、`src/thumbs/coliseum.png`、`src/landmarks/coliseum/landmark.json` 與 `src/app.js` 中 `coliseum` 的 LOD／視角／`architectural` 項目即可退回 `5abca26`。已於 `boc-map-lod` 與 `architectural-finishes` 經驗卡追加 `coliseum` 案例。

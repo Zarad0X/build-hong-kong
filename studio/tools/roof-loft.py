@@ -1,11 +1,11 @@
 """Loft the Wing's survey profiles into four reusable 33x33 control nets.
-Blender -b --factory-startup -P studio/tools/roof-loft.py -- src/hkcec-roofs.js
+Blender -b --factory-startup -P studio/tools/roof-loft.py -- src/landmarks/hkcec/close/hkcec-roofs.js
 """
 import bpy,sys,json,subprocess,math
 from pathlib import Path
 bpy.ops.wm.read_factory_settings(use_empty=True)
 out=Path(sys.argv[-1])
-source=out.with_name('hkcec.js').read_text()
+source=(out.parent.parent if out.parent.name=='close' else out.parent).joinpath('hkcec.js').read_text()
 profiles=source[source.index('  function spline('):source.index('  function shell(')]
 # Sample the same stations used at distance. Do not maintain a second plan.
 js='const vec=(x,y,z)=>[x,-z,y];\n'+profiles+"""

@@ -1,0 +1,34 @@
+{
+  "id": "tko",
+  "name": "將軍澳海濱南橋與長廊",
+  "short": "將軍澳海濱南橋",
+  "english": "Tseung Kwan O Southern Bridge",
+  "district": "將軍澳",
+  "year": 2024,
+  "builder": "buildTkoSouthBridge",
+  "order": 100,
+  "coordinates": [114.2637196,22.30117605],
+  "heading": 28.5,
+  "height": 26,
+  "breadth": 272,
+  "color": "#a6c6ce",
+  "thumbnailVersion": 2,
+  "shape": "斜向鋼拱跨過 S 形橋面，坡道與樓梯接上兩岸海濱，西岸保留觀景台、步道及單車徑。",
+  "credit": "將軍澳東邊水道 · 土木工程拓展署",
+  "sources": [
+    ["橋梁尺度與工程","https://www.neccontract.com/projects/tseung-kwan-o-promenade-southern-bridge-hong-kong"],
+    ["主跨及斜坡設計","https://www.hewson-consulting.com/projects/tseung-kwan-o-southern-footbridge-2/"],
+    ["南橋實景","https://www.youtube.com/watch?v=s0IUhoYbsCY"],
+    ["橋身與兩岸航拍","https://www.archina.com/index.php?a=show&g=portal&id=10462&m=index"],
+    ["地圖輪廓","https://www.openstreetmap.org/way/1068263999"]
+  ],
+  "azimuth": -0.275,
+  "focusZoom": 16.98,
+  "pinBearing": 17,
+  "views": [
+    ["waterfront","海濱全段"],
+    ["bridge","鋼拱與橋面"],
+    ["west","西岸長廊"]
+  ],
+  "scenery": ["tko_scenery","tko_fittings"]
+}

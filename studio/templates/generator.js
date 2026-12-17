@@ -5,9 +5,9 @@
 // every dimension and shape with the real building. State where each number comes from.
 //
 // Conventions every generator follows:
-// - Units are metres. Before the heading in landmarks.js is applied, +X is east, +Y is up
+// - Units are metres. Before the heading in landmark.json is applied, +X is east, +Y is up
 //   and +Z is south. The origin sits on the ground at the centre of the footprint.
-// - Put the main front on +Z. The heading in landmarks.js then says which way the back
+// - Put the main front on +Z. The heading in landmark.json then says which way the back
 //   (-Z) points, and the front faces heading + 180.  `npm run inspect` prints both.
 // - `detail` says which of three models to build. "map" is the distant one, one of dozens on
 //   screen: keep it light. "mapExterior" replaces it when the map comes close, and undefined is
@@ -15,10 +15,14 @@
 // - Finishes (stone coursing, reflective glass, brushed metal) come from makeHKFinishes and
 //   only take effect in the two close models. Register glass under the same name in all three.
 // - Give every top-level group a name. `npm run inspect -- {{id}}` lists them, and any name
-//   listed under `scenery` in landmarks.js is drawn on the map but is not clickable.
+//   listed under `scenery` in landmark.json is drawn on the map but is not clickable.
 // - Reuse geometries and materials. On the map, meshes that share both are merged into one
 //   draw call; repeated parts belong in an InstancedMesh.
 // - Textures are painted in code on a canvas. Do not load image files.
+// - This file sits in src/landmarks/{{id}}/ and is fetched before the distant model is built. Put
+//   anything only the close models use (big data tables, interiors, statues) in a separate script
+//   in src/landmarks/{{id}}/close/, so the map does not download it. Scripts refer to each other
+//   only when called (window.name), never while loading.
 window.{{builder}}=detail=>{
   const T=window.THREE,map=detail==="map",root=new T.Group();
   const hk=window.makeHKFinishes(root,detail);
@@ -74,7 +78,7 @@ window.{{builder}}=detail=>{
   // close models. Leave them out only of the distant one.
   if(!map) block(openings,glass,2.4,2.6,.1,0,0,size.depth/2+.03).name="{{id}}_entrance";
 
-  // Cameras for the viewer buttons listed under `views` in landmarks.js.
+  // Cameras for the viewer buttons listed under `views` in landmark.json.
   // - target is the point looked at, [x, y, z] in metres.
   // - theta is where the camera stands around it: 0 is on the +Z side looking back at the
   //   front, 1.57 is on the +X side, 3.14 behind. phi is the tilt: 0 looks straight down,

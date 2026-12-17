@@ -15,7 +15,7 @@
 - [K11 肋架](../k11-arch.py)為本專案製作。Blender 5.2.3 生成 1,328 頂點、2,652 面並轉軸輸出同步 JS，重建時在倉庫根目錄執行下列指令。網頁只依賴現有 Three.js。若需回退，保留已驗收的生成檔或使用遠景柱梁分支。
 
 ```sh
-blender -b --factory-startup -P studio/tools/k11-arch.py -- src/k11-arch.js
+blender -b --factory-startup -P studio/tools/k11-arch.py -- src/landmarks/k11/close/k11-arch.js
 ```
 
 ## 重跑
@@ -67,8 +67,8 @@ unset HARBOUR
 兩項原創 Blender 資產在倉庫根目錄重建，已用 5.2.3 LTS 驗證。第二條命令另需 Node.js。只發佈生成的幾何與高度修正。瀏覽器無須 Blender 或額外模型下載。
 
 ```sh
-blender -b --factory-startup -P studio/tools/guardians.py -- src/hsbc-bronze.js
-blender -b --factory-startup -P studio/tools/roof-loft.py -- src/hkcec-roofs.js
+blender -b --factory-startup -P studio/tools/guardians.py -- src/landmarks/hsbc/close/hsbc-bronze.js
+blender -b --factory-startup -P studio/tools/roof-loft.py -- src/landmarks/hkcec/close/hkcec-roofs.js
 ```
 
 ## 凌霄閣、ICC、香港文華東方酒店 · 2026-12-13

@@ -1,0 +1,43 @@
+{
+  "id": "hkcec",
+  "name": "香港會議展覽中心新翼",
+  "short": "會展中心新翼",
+  "english": "HKCEC · Waterfront Wing",
+  "district": "灣仔",
+  "year": 1997,
+  "builder": "buildHKCECWaterfrontWing",
+  "order": 30,
+  "coordinates": [114.1730014,22.2833682],
+  "heading": 172,
+  "height": 49,
+  "breadth": 274,
+  "color": "#a7c7d4",
+  "thumbnailVersion": 3,
+  "shape": "起伏的三層鋁屋面伸向維港，下方是弧形玻璃大堂和金紫荊廣場，南面接中庭擴建。",
+  "credit": "Skidmore, Owings & Merrill · Wong & Ouyang",
+  "sources": [
+    ["SOM 設計與照片","https://www.som.com/projects/hong-kong-convention-and-exhibition-centre/"],
+    ["原新翼平面","https://www.usmodernist.org/WORLD/WA-1998-71.pdf#page=94"],
+    ["中庭擴建","https://www.wongouyang.com/projects/hong-kong-convention-and-exhibition-centre/"],
+    ["海濱實景","https://www.eoc.org.hk/s/thewayweare/en/Photo.asp?ID=20"],
+    ["地圖輪廓","https://www.openstreetmap.org/way/26490011"]
+  ],
+  "azimuth": 0.52,
+  "focusZoom": 15.95,
+  "pinBearing": 17,
+  "views": [
+    ["harbour","維港立面"],
+    ["roof","飛翼屋頂"],
+    ["eaves","翼尖與簷口"],
+    ["skylights","天窗與屋脊"],
+    ["promenade","金紫荊廣場"],
+    ["flower","金紫荊雕塑"],
+    ["foyer","弧形玻璃大堂"],
+    ["drive","博覽道雨棚"],
+    ["garden","中庭花園"],
+    ["night","海濱夜景"]
+  ],
+  "closeUp": [174,108,215],
+  "scenery": ["expo_promenade"],
+  "mapShot": [0,16,-152,54,17.82]
+}

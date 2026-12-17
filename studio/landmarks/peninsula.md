@@ -13,7 +13,7 @@ WGS84 原點 [114.171777, 22.295195]，建築登記朝向 -4.58°。單位為米
 
 ## 內容與資產
 
-生成器 [src/peninsula.js](../../src/peninsula.js)。房間分格、石飾與露台簷篷用重複單元。噴泉、迎賓車和下客門廊獨立建模。門口石獅由 studio/tools/hotel-stone.py 在 Blender 生成，靜態幾何編入 src/hotel-stone.js。重建命令見腳本首行。 清單照片只供參考，公開包不載入外部照片。材質使用 architectural-finishes.js，半島及藝術館共用 kowloon-parts.js，按地標設固定種子。窗扇、雕刻、石獅姿態、車型、屋頂設備和水柱為照片估計。無室內或實時交通。
+生成器 [src/landmarks/peninsula/peninsula.js](../../src/landmarks/peninsula/peninsula.js)。房間分格、石飾與露台簷篷用重複單元。噴泉、迎賓車和下客門廊獨立建模。門口石獅由 studio/tools/hotel-stone.py 在 Blender 生成，靜態幾何編入 src/landmarks/peninsula/close/hotel-stone.js。重建命令見腳本首行。 清單照片只供參考，公開包不載入外部照片。材質使用 architectural-finishes.js，半島及藝術館共用 kowloon-parts.js，按地標設固定種子。窗扇、雕刻、石獅姿態、車型、屋頂設備和水柱為照片估計。無室內或實時交通。
 
 ## 驗收
 

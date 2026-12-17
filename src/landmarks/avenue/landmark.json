@@ -1,0 +1,37 @@
+{
+  "id": "avenue",
+  "name": "星光大道",
+  "english": "Avenue of Stars",
+  "district": "尖沙咀",
+  "year": 2004,
+  "builder": "buildAvenueOfStars",
+  "order": 290,
+  "coordinates": [114.17474305,22.29304131],
+  "heading": 0,
+  "height": 9,
+  "breadth": 418,
+  "azimuth": 0.39,
+  "focusZoom": 16.52,
+  "pinBearing": 21,
+  "color": "#c2a173",
+  "shape": "從藝術館東側沿海上棧道繞過麗晶酒店，經手印扶欄、曲面花架和木格小亭，轉向維港東面。",
+  "credit": "James Corner Field Operations · 2019 年重開",
+  "sources": [
+    ["景觀設計及平面","https://www.fieldoperations.net/project/avenue-of-the-stars"],
+    ["曲面花架結構","https://www.eocengineers.com/projects/avenue-of-stars-salisbury-gardens-398/"],
+    ["海旁小亭","https://www.e-architect.com/hong-kong/harbour-kiosk-by-the-entrance-to-the-avenue-of-stars-hong-kong"],
+    ["棧道走線","https://www.openstreetmap.org/way/667356811"]
+  ],
+  "views": [
+    ["walk","海上棧道"],
+    ["bay","全段"],
+    ["trellis","曲面花架"],
+    ["prints","掌印扶欄"],
+    ["kiosk","木格小亭"],
+    ["steps","觀海座椅"],
+    ["jetty","接駁橋"],
+    ["night","海旁燈帶"]
+  ],
+  "closeUp": [58,34,75],
+  "mapShot": [-31,2,10,62,18.85]
+}

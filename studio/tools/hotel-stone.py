@@ -1,5 +1,5 @@
 """Seated stone guardian at the Peninsula canopy. Model faces local +X.
-Blender -b --factory-startup -P studio/tools/hotel-stone.py -- src/hotel-stone.js
+Blender -b --factory-startup -P studio/tools/hotel-stone.py -- src/landmarks/peninsula/close/hotel-stone.js
 """
 import bpy, bmesh, sys, base64, struct, math
 from mathutils import Vector, Matrix

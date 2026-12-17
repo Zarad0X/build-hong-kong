@@ -8,7 +8,7 @@
 
 ## 依據區分
 
-- **實測／公開工程圖**：OSM 圓塔輪廓 `way/88391069`、業主樓層表與典型辦公層／雙觀景梯平面（Hopewell Centre Brochure & Office Floorplan）、屋宇署首層公共通道圖（HKE95）、城規會 7 樓高程與地政總署 5 m 地形（`src/hopewell-centre-terrain.js`）。
+- **實測／公開工程圖**：OSM 圓塔輪廓 `way/88391069`、業主樓層表與典型辦公層／雙觀景梯平面（Hopewell Centre Brochure & Office Floorplan）、屋宇署首層公共通道圖（HKE95）、城規會 7 樓高程與地政總署 5 m 地形（`src/landmarks/hopewell/close/hopewell-centre-terrain.js`）。
 - **照片對照與比例估計**：Wikimedia Commons 灣仔日夜景、皇后大道東 183 號門楣與 `HH 合和 HOPEWELL` 銘牌、17 樓弧形大堂與 62 樓自助山實景照片（塔冠三道暖金光環、62 樓 360° 暖光玻璃帶、深石板藍反光窗配陶紅窗肚與白肋、深銅門楣白字與山坡亞熱帶樹冠）。
 
 ## 本輪精修重點（`src/hopewell-centre*.js`）

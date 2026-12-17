@@ -1,6 +1,5 @@
 // One lazy, static exterior per map. The middle level borrows its glazing,
 // keeping the coarse mesh and pick list until thin metalwork is resolvable.
-window.createBocMapLod=options=>window.createLandmarkLod(options,[52,30,78]);
 window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,busy},[span,mid,close]){
   const T=window.THREE;
   const coarse={meshes:target.meshes,bounds:target.bounds,center:target.center};
@@ -13,10 +12,18 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
   const frustum=new T.Frustum(),clip=new T.Vector4();
   const idle=window.requestIdleCallback?.bind(window)??(fn=>setTimeout(fn,16));
   const cancel=window.cancelIdleCallback?.bind(window)??clearTimeout;
-  let enhanced,level=0,pending=null,failed=false;
+  let enhanced,level=0,pending=null,failed=false,loading=false;
 
   function prepare(){
     pending=null;
+    // The close exterior may need scripts the distant model did not (src/landmarks/<id>/close/).
+    // Fetch them first; the next update schedules the build again if the view still wants it.
+    const loader=window.HK_LOADER,id=target.place.id;
+    if(!loader.ready(id,"close")){
+      loading=true;
+      loader.load(id,"close").then(repaint,error=>{failed=true;console.warn(target.place.name+"保留遠景模型",error);}).finally(()=>{loading=false;});
+      return;
+    }
     if(!cache.reserve(api))return;
     try{
       const model=window.buildHongKongLandmark(target.place.id,"mapExterior");
@@ -88,7 +95,7 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
     if(pixels>0)base.userData.tick?.();
     if(!selected){stop();if(level)change(0);return}
     if(!enhanced){
-      if(pixels>=mid*.70&&!failed&&pending===null&&cache.available()&&!busy?.())pending=idle(prepare,{timeout:220});
+      if(pixels>=mid*.70&&!failed&&!loading&&pending===null&&cache.available()&&!busy?.())pending=idle(prepare,{timeout:220});
       if(pixels<mid*.60)stop();
       return;
     }

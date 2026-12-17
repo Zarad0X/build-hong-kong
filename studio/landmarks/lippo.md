@@ -24,7 +24,7 @@
 
 ## 內容與資產
 
-- [src/lippo-centre.js](../../src/lippo-centre.js)、[src/lippo-centre-towers.js](../../src/lippo-centre-towers.js)、[src/lippo-centre-podium.js](../../src/lippo-centre-podium.js) 支援 `"map"`（59,488 面）、`"mapExterior"`（241,530 面）與單體（393,866 面）。
+- [src/landmarks/lippo/lippo-centre.js](../../src/landmarks/lippo/lippo-centre.js)、[src/landmarks/lippo/lippo-centre-towers.js](../../src/landmarks/lippo/lippo-centre-towers.js)、[src/landmarks/lippo/lippo-centre-podium.js](../../src/landmarks/lippo/lippo-centre-podium.js) 支援 `"map"`（59,488 面）、`"mapExterior"`（241,530 面）與單體（393,866 面）。
 - 複用 [src/architectural-finishes.js](../../src/architectural-finishes.js)（`glass` 鍵名 `skin`、`podium`、`opaque`、`dark`、`clear`、`canopy` 遠近一致；`satin`、`masonry`、`contact`、`spray`）與 [src/boc-map-lod.js](../../src/boc-map-lod.js)（`levels.lippo = [108, 34, 68]`），保留單體環境反射（`lippo-reflection`）協同效果。
 - 原創渲染縮圖 [src/thumbs/lippo.png](../../src/thumbs/lippo.png)（384×384，`thumbnailVersion: 2`）。
 
@@ -42,4 +42,4 @@
 ## 本輪學到甚麼
 
 - 同時疊加自訂 `envMap` 與 `makeHKFinishes` 的 `hk.glass` Fresnel 反射時，若底色偏淺且兩者強度皆高於 `0.7`，高塔幕牆會在正面日光下過白；將底色壓深至寶石藍灰並把兩者強度分攤在 `0.45–0.55`，既能保留單體環境映射，又能在地圖上與鄰樓中銀大廈維持一致的反光語言。
-- **回退方法**：還原 `src/lippo-centre*.js`、`src/thumbs/lippo.png`、`src/landmarks.js`、`src/index.html` 與 `src/app.js` 中 `lippo` 相關登記即可退回 `5abca26`。已於 `boc-map-lod` 與 `architectural-finishes` 經驗卡追加 `lippo` 案例。
+- **回退方法**：還原 `src/landmarks/lippo/lippo-centre*.js`、`src/thumbs/lippo.png`、`src/landmarks/lippo/landmark.json` 與 `src/app.js` 中 `lippo` 相關登記即可退回 `5abca26`。已於 `boc-map-lod` 與 `architectural-finishes` 經驗卡追加 `lippo` 案例。

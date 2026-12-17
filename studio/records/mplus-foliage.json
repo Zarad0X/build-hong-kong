@@ -22,7 +22,7 @@
       "evidence": [
         "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/mplus-distance-study.png",
         "studio/evidence/hk-36-audit.csv",
-        "src/mplus.js"
+        "src/landmarks/mplus/mplus.js"
       ]
     },
     {

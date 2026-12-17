@@ -23,7 +23,7 @@
       "evidence": [
         "studio/tools/trio/minute.cjs",
         "src/map-batching.js",
-        "src/clock.js",
+        "src/landmarks/clock/clock.js",
         "src/app.js"
       ]
     }

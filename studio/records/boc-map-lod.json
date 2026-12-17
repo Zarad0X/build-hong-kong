@@ -281,7 +281,7 @@
       "outcome": "pass",
       "result": "2026-12-14 紅館接入三檔地圖精度（遠景 37,632 面、近景 294,044 面），桌面與手機模擬通過 ?map=coliseum 直達、點選、縮放回差與 2D/3D。",
       "evidence": [
-        "src/hong-kong-coliseum.js",
+        "src/landmarks/coliseum/hong-kong-coliseum.js",
         "studio/landmarks/coliseum.md",
         "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/coliseum-before-after.png"
       ]
@@ -291,7 +291,7 @@
       "outcome": "pass",
       "result": "2026-12-14 戲曲中心接入三檔地圖精度（遠景由 570,306 降至 33,543 面，近景 515,864 面），桌面與手機模擬通過 ?map=xiqu 直達、點選、縮放回差與 2D/3D。",
       "evidence": [
-        "src/xiqu-centre.js",
+        "src/landmarks/xiqu/xiqu-centre.js",
         "studio/landmarks/xiqu.md",
         "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/xiqu-before-after.png"
       ]
@@ -301,7 +301,7 @@
       "outcome": "pass",
       "result": "2026-12-14 百老匯電影中心接入三檔地圖精度（遠景 10,208 面、近景 66,690 面、首次建立 11.5 ms），桌面與手機模擬通過 ?map=bc 直達、點選、縮放回差與 2D/3D。",
       "evidence": [
-        "src/bc.js",
+        "src/landmarks/bc/bc.js",
         "studio/landmarks/bc.md",
         "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/bc-before-after.png"
       ]
@@ -311,7 +311,7 @@
       "outcome": "pass",
       "result": "2026-12-14 香港故宮文化博物館接入三檔地圖精度（遠景由 347,742 降至 15,435 面，近景 246,131 面、首次建立 35.7 ms），桌面與手機模擬通過 ?map=palace 直達、點選、縮放回差與 2D/3D。",
       "evidence": [
-        "src/palace-museum.js",
+        "src/landmarks/palace/palace-museum.js",
         "studio/landmarks/palace.md",
         "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/palace-before-after.png"
       ]
@@ -321,7 +321,7 @@
       "outcome": "pass",
       "result": "2026-12-14 力寶中心接入三檔地圖精度（遠景 59,488 面、近景 241,530 面、首次建立 27.9 ms），桌面與手機模擬通過 ?map=lippo 直達全塔、點選、縮放回差與 2D/3D。",
       "evidence": [
-        "src/lippo-centre.js",
+        "src/landmarks/lippo/lippo-centre.js",
         "studio/landmarks/lippo.md",
         "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/lippo-before-after.png"
       ]
@@ -331,7 +331,7 @@
       "outcome": "pass",
       "result": "2026-12-14 香港摩天輪接入三檔地圖精度（遠景由 67,833 降至 30,655 面，保留 21 輻條與 AIA 軸心；近景 157,471 面含旋轉木馬與中環九、十號碼頭，首次建立 18.9 ms），桌面與手機模擬通過 ?map=wheel 直達、點選、縮放回差與 2D/3D。",
       "evidence": [
-        "src/observation-wheel.js",
+        "src/landmarks/wheel/observation-wheel.js",
         "studio/landmarks/wheel.md",
         "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/wheel-before-after.png"
       ]
@@ -341,7 +341,7 @@
       "outcome": "pass",
       "result": "2026-12-14 合和中心接入三檔地圖精度（遠景由 46,608 降至 16,004 面；近景 66,966 面補齊停車場百葉、反光圓塔與雙觀景梯，首次建立 24.2 ms），桌面與手機模擬通過 ?map=hopewell 全塔直達、點選、縮放回差與 2D/3D。",
       "evidence": [
-        "src/hopewell-centre.js",
+        "src/landmarks/hopewell/hopewell-centre.js",
         "studio/landmarks/hopewell.md",
         "https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/hopewell-before-after.png"
       ]

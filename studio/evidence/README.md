@@ -18,7 +18,7 @@
 
 ![植被細分對照](https://github.com/Zarad0X/build-hong-kong/releases/download/evidence-2026-12/mplus-distance-study.png)
 
-兩組本地 Three.js 正交鏡位。只將 [M+ 生成器](../../src/mplus.js) 的葉團幾何細分從 1 改為 0，保留位置、種子和光照。生成面數從 440,220 降為 257,280。畫面並非逐像素一致。此試驗未改動正式網站，尚未驗證實際地圖的幀率或手機效能。
+兩組本地 Three.js 正交鏡位。只將 [M+ 生成器](../../src/landmarks/mplus/mplus.js) 的葉團幾何細分從 1 改為 0，保留位置、種子和光照。生成面數從 440,220 降為 257,280。畫面並非逐像素一致。此試驗未改動正式網站，尚未驗證實際地圖的幀率或手機效能。
 
 ## 36 個地標盤點
 

@@ -1,18 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {readFile} from "node:fs/promises";
-import path from "node:path";
-import vm from "node:vm";
-import {source,loadRegistry} from "./registry.mjs";
+import {loadRegistry} from "./registry.mjs";
+import {atlasContext} from "./sandbox.mjs";
 
 // Exercise the actual distant generators. Registry checks alone will not
 // catch a helper that is referenced but missing from a builder's bindings.
 async function loadCentral(){
-  const ctx=vm.createContext({console:{warn(){},log(){},error:console.error}});
-  ctx.window=ctx;
-  for(const f of ["vendor/three.min","architectural-finishes","landmark-parts","central","exchange","cfa","plaza","statue-square","oldbank","ckcentre","landmark"]){
-    vm.runInContext(await readFile(path.join(source,f+".js"),"utf8"),ctx,{filename:f+".js"});
-  }
+  const ctx=await atlasContext();
+  for(const id of ["exchange","cfa","plaza","oldbank","ckcentre","landmark"]) await ctx.HK_LOADER.load(id,"map");
   return ctx;
 }
 

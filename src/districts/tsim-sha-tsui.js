@@ -5,6 +5,8 @@ window.tstSite={
   id:"tst",name:"尖沙咀海濱",credit:"天星碼頭　·　鐘樓　·　文化中心　·　太空館　·　藝術館　·　半島酒店　·　1881　·　星光大道　·　麗晶酒店　·　K11 MUSEA　·　瑰麗酒店",
   coordinates:[114.170219,22.293742],height:273,breadth:896,azimuth:-.27,
   members:["ferry","clock","cultural","space","peninsula","heritage","hkmoa","avenue","regent","k11","rosewood"],
+  // The street layer on the map borrows the pier's traffic and setting (buildTstGround).
+  groundUses:["ferry"],
   sources:[["場地平面","https://www.hkculturalcentre.gov.hk/en/hkcc/common/images/Maps/HKCC%20Site%20Map_202212.pdf"],
     ["藝術館外牆","https://www.devb.gov.hk/en/home/my_blog/index_id_373.html"],
     ["© OpenStreetMap 貢獻者","https://www.openstreetmap.org/copyright"]],

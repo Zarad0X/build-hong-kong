@@ -24,7 +24,7 @@
 
 ## 內容與資產
 
-- [src/palace-museum.js](../../src/palace-museum.js) 支援 `"map"`（15,435 面）、`"mapExterior"`（246,131 面）與單體（296,646 面）。
+- [src/landmarks/palace/palace-museum.js](../../src/landmarks/palace/palace-museum.js) 支援 `"map"`（15,435 面）、`"mapExterior"`（246,131 面）與單體（296,646 面）。
 - 複用 [src/architectural-finishes.js](../../src/architectural-finishes.js)（`glass` 鍵名 `skylight`、`atrium`、`ground`、`rail` 遠近一致；`satin`、`masonry`、`contact`、`spray`）與 [src/boc-map-lod.js](../../src/boc-map-lod.js)（`levels.palace = [79, 40, 92]`）。
 - 原創渲染縮圖 [src/thumbs/palace.png](../../src/thumbs/palace.png)（384×384，`thumbnailVersion: 2`）。
 
@@ -43,4 +43,4 @@
 
 - 在無環境貼圖的標準光照下，淺色金屬外牆（香檳金）若將 `metalness` 設高於 `0.45`，背光面會迅速轉暗成深褐色；配合 `hk.satin` 時將 `metalness` 維持在 `0.24–0.28` 並調亮漫射底圖，最貼近香港故宮實景的柔和金屬光澤。
 - 舊版在 `src/app.js` 的 `landscape` 集合中曾排除 `palace_museum_formed_panels`，接入輕量遠景外殼時須同步移出，才能確保地圖直接點選建築外殼生效。
-- **回退方法**：還原 `src/palace-museum.js`、`src/thumbs/palace.png`、`src/landmarks.js`、`src/index.html` 與 `src/app.js` 中 `palace` 的 LOD／視角／`architectural` 項目即可退回 `5abca26`。已於 `boc-map-lod` 與 `architectural-finishes` 經驗卡追加 `palace` 案例。
+- **回退方法**：還原 `src/landmarks/palace/palace-museum.js`、`src/thumbs/palace.png`、`src/landmarks/palace/landmark.json` 與 `src/app.js` 中 `palace` 的 LOD／視角／`architectural` 項目即可退回 `5abca26`。已於 `boc-map-lod` 與 `architectural-finishes` 經驗卡追加 `palace` 案例。

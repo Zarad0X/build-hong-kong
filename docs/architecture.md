@@ -1,25 +1,53 @@
 # 程式結構
 
-`src/` 是手寫源碼，沒有建置步驟。`npm start` 直接把它當靜態網站提供，`npm run build` 只是把腳本合併壓縮成發佈用的 `site/`。
+`src/` 是手寫源碼，開發時沒有建置步驟：`npm start` 直接提供 `src/`，只有 `registry.js` 由開發伺服器從各地標資料夾即時拼出。`npm run build` 把共用腳本合成一個檔，每個地標另成一兩個檔，供發佈用的 `site/`。
 
 ## 一個地標由甚麼組成
 
+**一個地標就是一個資料夾 `src/landmarks/<id>/`。** 新增地標不需要改資料夾以外的任何檔案，多人同時加地標也不會互相衝突。
+
 | 東西 | 位置 | 作用 |
 |---|---|---|
-| 登記資料 | [`src/landmarks.js`](../src/landmarks.js) 的一個物件 | 名稱、位置、尺度、來源、視角按鈕 |
-| 生成器 | `src/<名稱>.js`，定義一個全域函數 | 回傳 `THREE.Group`，也就是模型本身 |
-| 生成器登記 | [`src/models.js`](../src/models.js) | 把地標 ID 對到生成器函數 |
-| 腳本標籤 | [`src/index.html`](../src/index.html) | 生成器腳本要排在 `models.js` 之前 |
+| 登記資料 | `src/landmarks/<id>/landmark.json` | 名稱、位置、尺度、來源、視角按鈕、生成器名稱，見下面「登記欄位」 |
+| 遠景腳本 | `src/landmarks/<id>/*.js` | 地圖遠景模型要用的生成器。地標進入畫面前才下載。其中一個定義 `window.<builder>` |
+| 近景腳本 | `src/landmarks/<id>/close/*.js` | 只有地圖近景和單體檢視才用的部分：大量數據、室內、雕塑等。訪客走近或點開時才下載 |
 | 縮圖 | `src/thumbs/<id>.png` | 目錄裏的小圖 |
-| 工作筆記 | `studio/landmarks/<id>.md` | 來源、尺寸依據、驗收記錄 |
+| 工作筆記 | `studio/landmarks/<id>.md` | 來源、尺寸依據、驗收記錄。截圖只放連結，見 AGENTS.md「底線」 |
 
-`npm run new` 一次建立以上全部。之後通常只需要改生成器和登記資料這兩個檔案。
+`npm run new` 一次建立以上全部。資料夾外的共用程式只有以下幾類，改它們要在 PR 裏單獨說明：
+
+| 位置 | 內容 |
+|---|---|
+| `src/app.js`、`src/loader.js` | 地圖、單體檢視和按需載入 |
+| `src/architectural-finishes.js`、`src/landmark-parts.js`、`src/map-batching.js`、`src/boc-map-lod.js` | 共用表面、構件、合批和近景切換 |
+| `src/shared/` | 幾個地標共用的輔助函數，例如九龍的街道構件、反光水面 |
+| `src/districts/` | 中環和尖沙咀兩個街區，由成員地標組成 |
+
+## 按需載入
+
+頁面一開始只載入共用腳本和 `registry.js`（所有地標的登記資料，不含模型）。`src/loader.js` 按需要取各地標的腳本：
+
+1. 地圖在建某個地標的遠景模型之前，下載它資料夾裏的 `*.js`。畫面內的先建，其餘在空閒時逐個下載。
+2. 地圖拉近到 `closeUp` 的門檻、或者打開單體檢視時，再下載 `close/*.js`。
+3. `uses` 列出的其他地標（例如文化中心借用鐘樓的構件）跟着按同一層下載。
+
+所以**遠景模型要用的放資料夾根，只有近景才用的放 `close/`**。`npm test` 會在沒有瀏覽器的情況下逐個地標驗證：
+
+- 只載入資料夾根的腳本，遠景模型能建出來，而且 `close/` 沒有被提前下載；
+- 資料夾根的每一個腳本，遠景模型都真的用到。用不到的會報錯，並提示移到 `close/`；
+- 加上 `close/` 之後，地圖近景和單體模型都能建出來。
+
+腳本之間只在呼叫時互相引用（`window.名稱`），不要在載入時就讀別的檔案定義的東西：同一資料夾裏的腳本按字母順序載入，打包後也是如此。
 
 ## 登記欄位
 
+`landmark.json` 是一個 JSON 物件，不能寫註釋；說明寫在工作筆記裏。
+
 | 欄位 | 必填 | 說明 |
 |---|---|---|
-| `id` | 是 | 簡短的小寫英數與連字號，例如 `blue-house`。用於網址、縮圖檔名、筆記檔名和工具命令，定了就不要改 |
+| `id` | 是 | 簡短的小寫英數與連字號，例如 `blue-house`，必須與資料夾同名。用於網址、縮圖檔名、筆記檔名和工具命令，定了就不要改 |
+| `builder` | 是 | 生成器函數名，例如 `buildBlueHouse`。要由資料夾根的某個腳本以 `window.buildBlueHouse=` 定義 |
+| `order` | 是 | 目錄裏的排序，數字小的在前。`npm run new` 會取下一個空位 |
 | `name`、`english`、`district`、`year` | 是 | 目錄和詳情卡顯示。`short` 可另給目錄用的短名 |
 | `coordinates` | 是 | `[經度, 緯度]`，WGS84，經度在前。取建築輪廓中心，對應模型原點。`npm run outline -- <OSM way>` 可從 OpenStreetMap 輪廓算出 |
 | `heading` | 是 | 模型的 −Z 軸最終指向的羅盤方位，度。0 是正北，90 是正東，即從上方看順時針轉。例如中銀大廈是 15.9：它的 +X 沿最長的外牆，整體比正南北向順時針偏了約 16 度。`npm run outline` 會算出一個讓 +X 貼齊最長外牆的值 |
@@ -34,9 +62,11 @@
 | `scenery` | 否 | 地圖上照常繪製但不可點選的群組名稱，例如地面、街道、樹 |
 | `closeUp` | 是 | `[米, 像素, 像素]`。地圖拉近時換上完整外觀的門檻，見「三種細節」。建築類地標必填 |
 | `shadows` | 否 | `true` 時單體檢視開啟陰影。生成器要為網格設 `castShadow` 和 `receiveShadow` |
+| `uses` | 否 | 生成器會呼叫的其他地標，例如 `["clock"]`。它們的腳本會一起載入 |
+| `mapShot` | 否 | `?map=<id>` 打開的地圖特寫：`[X 偏移, Z 偏移, 方位, 俯仰, 縮放]`，可再加窄屏最低縮放。`mapShotViews` 以視角 ID 為鍵給變體 |
 | `thumbnailVersion` | 否 | 換縮圖後加一，讓瀏覽器重新載入 |
 
-最早的一批地標把視角按鈕、不可點選群組和陰影寫在 [`src/app.js`](../src/app.js) 裏的表格。新地標一律用上面的登記欄位，不需要改 `app.js`。
+地標的行為一律寫在登記欄位或它自己的生成器裏，不要在 `src/app.js` 加某個 ID 的特例。`app.js` 裏還有一些最早期地標的單體燈光規則，測試會檢查這份名單只減不增。
 
 ## 三種細節
 
@@ -54,12 +84,11 @@
 
 1. 用 `const hk=window.makeHKFinishes(root,detail)` 取得表面效果。石材分縫 `hk.masonry`、反射玻璃 `hk.glass`、金屬光澤 `hk.satin`、接觸陰影 `hk.contact` 只在後兩種模型生效；遠景模型用同一個材質的純色頂替，所以材質本身的顏色要選對。
 2. 玻璃用 `hk.glass("名稱", 材質, …)` 登記，三種模型用同一個名稱。地圖在中距離會把遠景模型的玻璃換成有反射的那一份。玻璃反射的是一幅白天的天空，所以單體檢視若有夜景視角，要在切到夜景時把 `hk.strength.value` 調低（例如 0.15），否則玻璃會在夜裏發亮。
-3. 在 `src/landmarks.js` 的登記項寫 `closeUp:[米數, 30, 78]`。這個米數在畫面上超過後兩個像素值時，地圖依次換上反射玻璃和完整外觀。單棟建築用它最寬一側的寬度；院落、屋邨這類大範圍的地標用其中一個立面的寬度（一般不超過 60 米），否則整片範圍還很小的時候就會換上完整模型，白費工夫。沒有這一項，地標永遠停留在遠景模型。
+3. 在 `landmark.json` 寫 `"closeUp": [米數, 30, 78]`。這個米數在畫面上超過後兩個像素值時，地圖依次換上反射玻璃和完整外觀。單棟建築用它最寬一側的寬度；院落、屋邨這類大範圍的地標用其中一個立面的寬度（一般不超過 60 米），否則整片範圍還很小的時候就會換上完整模型，白費工夫。沒有這一項，地標永遠停留在遠景模型。
 4. 只用 `detail==="map"` 來省略東西。不要用它來省略入口、門洞、招牌這類在街上一眼看得見的部分的形體，只省略它們的細部。
 
 `npm run inspect` 會分別建這三個模型並比較面數，檢查 `closeUp` 是否存在，並拍一張貼近地面的地圖截圖 `map-close.png`（這一張不畫周圍的樓，否則窄街裏只會拍到鄰樓），用來和 `viewer.png` 對照。這只是正面一個角度：其他幾面用 `#@經度,緯度,縮放,方位,俯仰` 的連結自己去看。
 
-最早的一批地標把門檻寫在 `src/app.js` 的 `levels` 表裏，效果相同。
 
 ## 生成器的約定
 
@@ -90,19 +119,19 @@
 | `hk.canvas(w,h,paint)`、`hk.rng(seed)` | 繪製自己的貼圖，以及可重現的隨機數 |
 | `hk.finish()` | 建模結束時呼叫，統一設定陰影 |
 
-用法可參考 [`src/bc.js`](../src/bc.js) 和 [`src/clock.js`](../src/clock.js)。不用它也可以，直接用 `MeshStandardMaterial` 和自己畫的 canvas 貼圖。
+用法可參考 [`src/landmarks/bc/bc.js`](../src/landmarks/bc/bc.js) 和 [`src/landmarks/clock/clock.js`](../src/landmarks/clock/clock.js)。不用它也可以，直接用 `MeshStandardMaterial` 和自己畫的 canvas 貼圖。
 
 ## 地圖怎樣把模型放上去
 
 [`src/app.js`](../src/app.js) 的 `landmarkLayer` 是一個 MapLibre 自訂圖層，內含一個 Three.js 場景。
 
-1. 每個地標用 `"map"` 參數生成一次，按經緯度換算成場景座標，再按 `heading` 旋轉。
+1. 每個地標先由 `src/loader.js` 下載資料夾根的腳本，再用 `"map"` 參數生成一次，按經緯度換算成場景座標，再按 `heading` 旋轉。
 2. [`src/map-batching.js`](../src/map-batching.js) 把同幾何同材質的網格合併，並按尺寸分級。
 3. 每幀按投影大小隱藏不足半個像素的小部件。
-4. 部分地標在拉近時換上更精細的外觀，由 [`src/boc-map-lod.js`](../src/boc-map-lod.js) 管理，同時最多保留兩份。
+4. 有 `closeUp` 的地標在拉近時換上完整外觀，由 [`src/boc-map-lod.js`](../src/boc-map-lod.js) 管理：先下載 `close/` 的腳本再建，同時最多保留兩份。
 5. 周圍的城市體塊由底圖圖磚裏的建築輪廓和高度即時拉伸而成。地標「可點選網格」的包圍盒（套用朝向前量度）向外加 6 米的範圍內，原有輪廓會被略去。所以模型裏放了哪些可點選的東西，決定了哪些真實鄰居會消失：只建主樓，鄰樓仍以灰色體塊出現；把鄰樓也建進去，它們的灰色體塊就會讓位。列在 `scenery` 的群組不計入這個範圍。
 
-點選靠射線與非 `scenery` 的網格相交。`app.js` 裏還有幾張按 ID 寫的舊表（近景精細外觀的 `levels`、`?map=<id>` 的特寫鏡頭），只服務最早的一批地標，新地標不需要加入。地址列的 `#<id>` 會選中該地標，`#<id>@經度,緯度,縮放,方位,俯仰` 另外還原鏡頭。`?building=<id>&view=<視角>` 直接打開單體檢視。
+點選靠射線與非 `scenery` 的網格相交。`?map=<id>` 用登記欄位 `mapShot` 的鏡頭打開地圖特寫。地址列的 `#<id>` 會選中該地標，`#<id>@經度,緯度,縮放,方位,俯仰` 另外還原鏡頭。`?building=<id>&view=<視角>` 直接打開單體檢視。
 
 MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供，授權文件見 `src/vendor/`。底圖圖磚由 OpenFreeMap 提供，資料屬 OpenStreetMap 貢獻者。
 
@@ -111,7 +140,7 @@ MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供，授權文件見 `src
 | 命令 | 作用 |
 |---|---|
 | `npm start` | 在 http://127.0.0.1:8765/ 提供 `src/` |
-| `npm run new -- <id> <中文名> "<English>" <經度>,<緯度>` | 建立一個可以立即顯示的新地標骨架。最後一項可改為 `way/<OSM way 編號>`，位置、朝向和輪廓會一併填好 |
+| `npm run new -- <id> <中文名> "<English>" <經度>,<緯度>` | 建立 `src/landmarks/<id>/`：登記資料、可以立即顯示的生成器骨架、縮圖佔位和工作筆記，不改任何共用檔案。最後一項可改為 `way/<OSM way 編號>`，位置、朝向和輪廓會一併填好 |
 | `npm run inspect -- <id>` | 檢查登記資料，量度模型，在地圖上實際點一次模型，並把六向視圖、正上方俯視、單體和地圖截圖存到 `shots/<id>/` |
 | `npm run compare -- <id> <照片> --bearing <度> --distance <米>` | 從攝影者的位置渲染模型，與照片並排和疊合。不帶參數會列出全部選項 |
 | `npm run references -- <id>` | 從維基共享資源、維基數據和維基百科取回照片、已登記的事實和條目全文，存到 `shots/<id>/refs/`，並給每張有拍攝位置的照片備好 `compare` 命令 |
@@ -122,7 +151,7 @@ MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供，授權文件見 `src
 | `npm run outline -- <way> --in <id>` | 把鄰樓、庭院或街道的輪廓換算到某個地標的座標系 |
 | `npm run inspect -- --all` | 量度全部地標並列出警告，不截圖 |
 | `npm run studio -- find｜show｜init｜check｜review` | 查詢和檢查[經驗庫](../studio/EVOLUTION.md) |
-| `npm test` | 檢查登記資料與工具本身 |
+| `npm test` | 檢查登記資料、每個地標按層能否建出模型、遠景層有沒有多餘腳本、倉庫裏有沒有截圖或過大的檔案，以及工具本身 |
 | `npm run build` | 打包成 `site/` |
 
 `inspect` 和 `thumb` 使用本機已安裝的 Chrome、Chromium 或 Edge，不需要另裝套件。找不到時用環境變數 `CHROME` 指定路徑。地圖截圖需要網絡載入底圖。
@@ -131,4 +160,4 @@ MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供，授權文件見 `src
 
 - `?building=central` 與 `?building=tst` 是獨立街區，兩者都不計入地標數目。街區持有群組樹，載入時單體模型快取上限調至兩份。成員透過 `district` 生成，各自校正座標、朝向及材質的本地變換。街區按鈕不參與地圖拾取。
 - `src/landmark-parts.js` 的 `makeLandmarkParts(id,detail)` 提供局部米制板件和實例合批。`ring` 按輪廓繞向取得每條邊，`pt(u,y,t)` 由邊中點沿邊走 u 米、向上 y 米、向外 t 米。`edge` 單獨使用時按端點順序決定正面。`slab` 只適用於無孔簡單多邊形。以 `done(views)` 完成組裝。實例見中環廣場、終審法院與交易廣場。
-- 多個單體共用的街道與建築宜先以街區米制坐標製作。置地廣場地圖模型把橋端和對街裙樓從街區轉回單體，終審法院地圖近景以子群組的逆向變換加入廣場。同一物件在 `district` 只建一次。`makeLandmarkParts` 的 `gallery` 適合兩端連接幕牆的平直封閉橋，`walk` 適合有蓋敞開步道。跨地標的橋要把共同端點和標高一起檢查，例見 `src/statue-square.js` 與 `src/exchange.js`。
+- 多個單體共用的街道與建築宜先以街區米制坐標製作。置地廣場地圖模型把橋端和對街裙樓從街區轉回單體，終審法院地圖近景以子群組的逆向變換加入廣場。同一物件在 `district` 只建一次。`makeLandmarkParts` 的 `gallery` 適合兩端連接幕牆的平直封閉橋，`walk` 適合有蓋敞開步道。跨地標的橋要把共同端點和標高一起檢查，例見 `src/shared/statue-square.js` 與 `src/landmarks/exchange/exchange.js`。

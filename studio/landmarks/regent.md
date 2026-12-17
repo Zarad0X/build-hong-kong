@@ -16,7 +16,7 @@ WGS84 經度 114.17404406，緯度 22.29343657，登記朝向 -3.667°。沿用�
 
 ## 與中銀定稿對照
 
-[生成器](../../src/regent.js)以 Three.js 配合 [kowloon-parts](../../src/kowloon-parts.js) 繪製，隨機種子 184694956。固定幾何採實例及曲面合批。與[中銀](boc.md)一樣，遠景保留辨識輪廓，中景借用材質，近景同步換外觀和點選網格。街區共用地面，只有單體能獨自選擇細節視角。
+[生成器](../../src/landmarks/regent/regent.js)以 Three.js 配合 [kowloon-parts](../../src/shared/kowloon-parts.js) 繪製，隨機種子 184694956。固定幾何採實例及曲面合批。與[中銀](boc.md)一樣，遠景保留辨識輪廓，中景借用材質，近景同步換外觀和點選網格。街區共用地面，只有單體能獨自選擇細節視角。
 
 - 地圖 `?map=regent` 的遠景 59,358 個三角形，近景 361,344 個三角形、73 個網格，按實例展開計數。近景保留小部件，地圖沒有單體的棚燈。
 - 單體 `?building=regent&view=harbour` 與 `view=fountain`，街區 `?building=tst&view=regent`。相機數值見生成器的 `detailViews`，正交採跨度，透視採距離與垂直視角。

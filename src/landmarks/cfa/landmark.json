@@ -1,0 +1,43 @@
+{
+  "id": "cfa",
+  "name": "終審法院大樓",
+  "english": "Court of Final Appeal Building",
+  "district": "中環",
+  "year": 1912,
+  "builder": "buildCfa",
+  "order": 440,
+  "coordinates": [114.1603575,22.280912],
+  "heading": 105.7,
+  "height": 36,
+  "breadth": 80,
+  "thumbnailVersion": 1,
+  "color": "#b7aa99",
+  "shape": "面向皇后像廣場的花崗岩柱廊上，正義女神站在三角山花頂，中央穹頂兩旁是中式瓦頂。",
+  "credit": "Aston Webb · Ingress Bell · 舊最高法院",
+  "sources": [
+    ["文物影響評估 第 2.7 節","https://www.legco.gov.hk/yr11-12/chinese/panels/ajls/papers/aj0710cb4-47-1-ec.pdf#page=29"],
+    ["古物古蹟辦事處","https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_26/index.html"],
+    ["正義女神尺寸","https://app7.legco.gov.hk/rpdb/en/uploads/2002-2003/IN/IN26_02-03_20030520_en.pdf#page=4"],
+    ["現址及入口","https://www.hkcfa.hk/en/faqs/cfa_bldg/index.html"],
+    ["西面與屋頂","https://commons.wikimedia.org/wiki/File:Court_of_Final_Appeal_Building.jpg"],
+    ["柱廊","https://commons.wikimedia.org/wiki/File:Legislative_Council_building.JPG"],
+    ["輪廓","https://www.openstreetmap.org/way/42293414"]
+  ],
+  "views": [
+    ["orbit","皇后像廣場一側"],
+    ["west","西面山花"],
+    ["arcade","花崗岩拱廊"],
+    ["capital","柱頭與石欄"],
+    ["justice","正義女神"],
+    ["dome","穹頂與冠飾"],
+    ["tiles","兩翼瓦頂"],
+    ["east","昃臣道一側"],
+    ["street","遮打道街角"]
+  ],
+  "scenery": ["cfa_ground"],
+  "shadows": true,
+  "closeUp": [54,30,78],
+  "azimuth": 0.43,
+  "focusZoom": 18.12,
+  "pinBearing": 105.7
+}

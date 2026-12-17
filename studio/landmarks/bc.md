@@ -25,7 +25,7 @@
 
 ## 內容與資產
 
-- [src/bc.js](../../src/bc.js) 支援 `"map"`（10,208 面）、`"mapExterior"`（66,690 面）與單體（70,800 面）。
+- [src/landmarks/bc/bc.js](../../src/landmarks/bc/bc.js) 支援 `"map"`（10,208 面）、`"mapExterior"`（66,690 面）與單體（70,800 面）。
 - 複用 [src/architectural-finishes.js](../../src/architectural-finishes.js)（`glass` 鍵名 `upper`、`shop`、`kubrick` 遠近一致；`satin`、`masonry`、`contact`、`spray`）與 [src/boc-map-lod.js](../../src/boc-map-lod.js)（`levels.bc = [68, 36, 80]`）。
 - 原創縮圖 [src/thumbs/bc.png](../../src/thumbs/bc.png)（384×384，`thumbnailVersion: 2`）。
 
@@ -44,4 +44,4 @@
 
 - 多邊形平面內若把樓板直接依外牆輪廓擠出，立面邊緣會在斜角下與 `ShapeGeometry` 外牆產生 Z-fighting；將樓板輪廓向內收進 `0.14–0.16 m` 可徹底根除。同樣地，矩形室內地台靠近切角幕牆時須扣回內側，避免深色地台角凸出室外人行道。
 - 面向內側的牌坊招牌必須旋轉 `Math.PI`（或雙面各置一塊面向各自法線的牌面），否則從廣場回看文字會左右鏡像。
-- **回退方法**：還原 `src/bc.js`、`src/thumbs/bc.png`、`src/landmarks.js`、`src/index.html` 與 `src/app.js` 中 `bc` 的 LOD／視角／`architectural` 項目即可退回 `5abca26`。已於 `boc-map-lod` 與 `architectural-finishes` 經驗卡追加 `bc` 案例。
+- **回退方法**：還原 `src/landmarks/bc/bc.js`、`src/thumbs/bc.png`、`src/landmarks/bc/landmark.json` 與 `src/app.js` 中 `bc` 的 LOD／視角／`architectural` 項目即可退回 `5abca26`。已於 `boc-map-lod` 與 `architectural-finishes` 經驗卡追加 `bc` 案例。

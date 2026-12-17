@@ -1,0 +1,43 @@
+{
+  "id": "mandarin",
+  "name": "香港文華東方酒店",
+  "short": "文華東方酒店",
+  "english": "Mandarin Oriental, Hong Kong",
+  "district": "中環",
+  "year": 1963,
+  "builder": "buildMandarinOriental",
+  "order": 120,
+  "coordinates": [114.15941,22.28194],
+  "heading": 16.18,
+  "height": 91,
+  "breadth": 61,
+  "color": "#c2b9a9",
+  "thumbnailVersion": 3,
+  "shape": "米白色石材橫帶包住客房窗，黑石門廊面向干諾道；遮打道一側的有蓋天橋接往太子大廈。",
+  "credit": "John Howarth · Leigh & Orange · 干諾道中 5 號",
+  "sources": [
+    ["酒店外觀與地址","https://www.mandarinoriental.com/en/hong-kong/victoria-harbour/gallery"],
+    ["建築師項目檔案","https://www.leighorange.com/wp-content/uploads/2026/08/Commercial-Lifestyle_20260920.pdf#page=34"],
+    ["石階、地氈及門廊燈飾照片","https://princeoftravel.com/reviews/mandarin-oriental-hong-kong/"],
+    ["石材立面與窗格","https://commons.wikimedia.org/wiki/Category:Exterior_of_Mandarin_Oriental,_Hong_Kong"],
+    ["基座與酒店塔身","https://www.openstreetmap.org/way/42293822"],
+    ["遮打道行人天橋","https://www.openstreetmap.org/way/242113674"]
+  ],
+  "azimuth": -2.57,
+  "focusZoom": 17.1,
+  "pinBearing": -19,
+  "views": [
+    ["connaught","干諾道立面"],
+    ["taxi","抵埗"],
+    ["lobby","門廳"],
+    ["suite","客房細部"],
+    ["night","入夜"],
+    ["arrival","酒店正門"],
+    ["facade","客房窗格"],
+    ["chater","遮打道與天橋"],
+    ["roof","天台"]
+  ],
+  "closeUp": [52,35,72],
+  "scenery": ["mandarin_streets","mandarin_street_fittings","mandarin_studio_roads"],
+  "mapShot": [-6,14,-138,54,18.21]
+}

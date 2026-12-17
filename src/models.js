@@ -13,7 +13,8 @@
     lippo:window.buildLippoCentre,western:window.buildWesternMarket,choi:window.buildChoiHung,tsingma:window.buildTsingMa,nanlian:window.buildNanLianGarden,ferry:window.buildStarFerryPier,hopewell:window.buildHopewellCentre,
     "jardine":window.buildJardine,
     plaza:window.buildPlaza,
-    cfa:window.buildCfa
+    cfa:window.buildCfa,
+    exchange:window.buildExchange
   };
   window.buildHongKongLandmark = (id, detail) => {
     const result = builders[id](detail);

@@ -85,3 +85,7 @@
 ## 終審法院大樓
 
 [終審法院大樓](https://zarad0x.github.io/build-hong-kong/#cfa) 展示皇后像廣場一側的山花、花崗岩柱廊、穹頂和兩翼瓦頂。正義女神與浮雕屬輪廓重建，未重建室內。見[製作筆記](../studio/landmarks/cfa.md)。
+
+## 交易廣場
+
+[交易廣場](https://zarad0x.github.io/build-hong-kong/#exchange) 包含一、二、三座、富臨閣、平台水景及康樂廣場天橋的一段。採用各自的地圖平面，橋面與平台標高、幕牆分格及花槽位置為估計。見[製作筆記](../studio/landmarks/exchange.md)。

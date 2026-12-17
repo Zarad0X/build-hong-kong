@@ -4,7 +4,7 @@
 // built for at most two landmarks at a time.
 //
 //   triangles   triangles in the distant model, instances counted
-//   drawCalls   meshes left after map batching, as app.js batches them
+//   drawCalls   meshes (and lines or points) left after map batching, as app.js batches them
 //   scriptKB    size of the map-tier scripts (src/landmarks/<id>/*.js), downloaded for the map
 //
 // tools/map-budget.json holds the agreed numbers. A landmark there may exceed them by the
@@ -14,7 +14,7 @@
 //   npm run budget                  measure every landmark and compare with the budget
 //   npm run budget -- <id> ...      only these
 //   npm run budget -- --write <id>  record the current numbers for these (all with no ids)
-import {readFile, stat, writeFile} from "node:fs/promises";
+import {readFile, writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {loadRegistry, root, source} from "./registry.mjs";
@@ -45,11 +45,12 @@ export async function mapCost(ctx,place,sceneryNames){
   ctx.batchLandmarkForMap(model,name=>sceneryNames.has(name));
   let drawCalls=0;
   model.traverseVisible(object=>{
-    if(!object.isMesh||object.layers.mask!==1) return;
+    if(!(object.isMesh||object.isLine||object.isPoints)||object.layers.mask!==1) return;
     drawCalls+=Array.isArray(object.material)?Math.max(1,object.geometry.groups.length):1;
   });
   let bytes=0;
-  for(const file of place.scripts.map) bytes+=(await stat(path.join(source,file))).size;
+  // Line endings are counted as LF, so a Windows checkout measures the same.
+  for(const file of place.scripts.map) bytes+=Buffer.byteLength((await readFile(path.join(source,file),"utf8")).replace(/\r\n/g,"\n"));
   return {triangles:Math.round(triangles),drawCalls,scriptKB:Math.ceil(bytes/1024)};
 }
 

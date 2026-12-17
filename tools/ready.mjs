@@ -19,8 +19,10 @@ import {checkNote, legacyNotes} from "./notes.mjs";
 const args=process.argv.slice(2);
 const browser=!args.includes("--no-browser");
 const baseArg=args.includes("--base")?args[args.indexOf("--base")+1]:null;
+if(args.includes("--base")&&(!baseArg||baseArg.startsWith("--"))){console.error("--base needs a branch or commit, for example --base main.");process.exit(1);}
 const git=(...parts)=>{
-  const result=spawnSync("git",parts,{cwd:root,encoding:"utf8"});
+  // core.quotePath=false: paths such as studio/records/中環.json come back as written, not quoted.
+  const result=spawnSync("git",["-c","core.quotePath=false",...parts],{cwd:root,encoding:"utf8"});
   return result.status===0?result.stdout.trim():null;
 };
 
@@ -80,8 +82,9 @@ const notes=new Map();
 for(const id of ids) notes.set(id,await checkNote(id));
 
 const budget=await readBudget();
+const checkedNotes=[...notes].filter(([id])=>!legacyNotes.has(id)).map(([,note])=>note);
 const tick=done=>done?"[x]":"[ ]";
-const allOk=checks.every(check=>check.ok);
+const allOk=checks.every(check=>check.ok)&&checkedNotes.every(note=>!note.errors.length);
 const testOk=checks.find(check=>check.label==="npm test")?.ok;
 const studioOk=checks.find(check=>check.label==="studio check")?.ok;
 const buildOk=checks.find(check=>check.label==="build")?.ok;
@@ -136,7 +139,7 @@ if(ids.size){
 }
 
 say("","## Checklist","",
-  `- [ ] Everything in the model traces to evidence listed in \`studio/landmarks/<id>.md\`; nothing was invented to fill a gap <!-- for you to confirm; the note's format ${[...notes.values()].every(note=>!note.errors.length)?"passes":"does not pass"} the check -->`,
+  `- [ ] Everything in the model traces to evidence listed in \`studio/landmarks/<id>.md\`; nothing was invented to fill a gap <!-- for you to confirm; ${checkedNotes.length?`the note's format ${checkedNotes.every(note=>!note.errors.length)?"passes":"does not pass"} the check`:"no working note here is in the checked form"} -->`,
   "- [ ] The model was compared with real material from the same viewpoints, and the differences found are listed in the notes <!-- for you to confirm -->",
   `- ${tick(ids.size?inspectOk:true)} \`npm run inspect -- <id>\` reports no failures${!browser&&ids.size?" <!-- not run -->":""}`,
   `- ${tick(testOk&&studioOk&&buildOk)} \`npm test\`, \`npm run studio -- check\` and \`npm run build\` pass`,
@@ -169,5 +172,7 @@ for(const check of checks) if(!check.ok){
   else console.log(`\n--- ${check.label}: failed on the problems listed above ---`);
 }
 console.log(`\nPull request description: ${path.relative(process.cwd(),draft)}`);
-console.log(allOk?"Everything a program can check passed. Fill in the <!-- --> parts, attach the screenshots, and tick what you have confirmed yourself.":"Fix the failures above and run npm run ready again.");
+console.log(!allOk?"Fix the failures above and run npm run ready again."
+  :!browser&&ids.size?"Everything else passed, but inspect was not run (--no-browser). Run it before opening the pull request: npm run inspect -- <id>."
+  :"Everything a program can check passed. Fill in the <!-- --> parts, attach the screenshots, and tick what you have confirmed yourself.");
 if(!allOk) process.exitCode=1;

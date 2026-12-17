@@ -1,3 +1,5 @@
+<!-- `npm run ready` runs every check and drafts this description in shots/pull-request.md. -->
+
 ## What this changes
 
 <!-- Landmark id and name, or the bug / behaviour being changed. Link the related issue if there is one. -->

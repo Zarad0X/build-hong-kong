@@ -51,6 +51,7 @@
 | 既有經驗 | `npm run studio -- find <關鍵詞>`、`show <記錄名>` | 查前人記下的做法和踩過的坑 |
 | 對照 | `npm run budget -- <id>` | 量遠景模型的三角面、繪製次數和腳本大小，與地圖預算比較 |
 | 交付 | `npm run thumb -- <id>`、`npm test`、`npm run studio -- check`、`npm run build` | 縮圖與檢查 |
+| 交付 | `npm run ready` | 開 PR 前一次跑完 CI 的全部檢查，加上改動過的地標的 `inspect`，並在 `shots/pull-request.md` 寫好 PR 說明草稿：程式能判斷的勾好，要人判斷的留給你 |
 | 共用構件 | `src/landmark-parts.js`、`src/shared/` | 米制板件、沿輪廓分格、植栽、天橋及單體實例合批，參考 plaza、cfa、exchange；幾個地標共用的輔助函數放 `src/shared/` |
 
 每個命令不帶參數執行會說明用法。完整列表和登記欄位見[程式結構](docs/architecture.md)。

@@ -25,6 +25,7 @@
     "studio": "node tools/studio.mjs",
     "test": "node --test \"tools/*.test.mjs\"",
     "budget": "node tools/budget.mjs",
+    "ready": "node tools/ready.mjs",
     "build": "node tools/build-site.mjs",
     "pages:sync": "npm run build && node tools/pages.mjs sync",
     "pages:check": "npm run build && node tools/pages.mjs check"

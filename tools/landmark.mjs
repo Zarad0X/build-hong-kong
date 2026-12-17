@@ -895,7 +895,8 @@ Next:
   npm start                    then open http://127.0.0.1:8765/#${id}
   npm run inspect -- ${id}     measurements, checks and screenshots in shots/${id}/
   npm run thumb -- ${id}       once it looks right, for the list thumbnail
-  npm test                     before opening a pull request`);
+  studio/landmarks/${id}.md    the working note: evidence, facts with sources, comparisons. npm test checks it.
+  npm run ready                before opening a pull request: every check, and a drafted description`);
 }
 
 const [command,...args]=process.argv.slice(2);

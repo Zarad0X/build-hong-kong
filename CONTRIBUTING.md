@@ -38,6 +38,7 @@ npm start                                                 # http://127.0.0.1:876
 npm run inspect -- blue-house                             # six-view sheet, screenshots, measurements, checks
 npm run compare -- blue-house photo.jpg --bearing 200 --distance 40   # a photograph beside the model
 npm run thumb -- blue-house                               # the list thumbnail
+npm run ready                                             # every check CI runs, inspect, and a drafted PR description
 ```
 
 Run any of them without arguments to see its options. Output goes to `shots/<id>/`, which is not committed. The registry fields, generator conventions and every command are described in [docs/architecture.md](docs/architecture.md).

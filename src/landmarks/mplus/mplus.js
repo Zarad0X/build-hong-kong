@@ -942,7 +942,7 @@ window.buildMPlusMuseum=function buildMPlusMuseum(detail){
     harbour:{target:[0,44,2],theta:-.60,phi:1.315,span:147,frameWidth:192},
     podium:{target:[-42.7,10.23,13.25],theta:-1.91,phi:1.613,distance:32.6,fieldOfView:57,exposure:1.19},
     roof:{target:[1.6,27,32.4],theta:.39,phi:.66,span:91,frameWidth:139},
-    media:{target:[0,61.35,4.8],theta:.035,phi:1.559,span:78,frameWidth:120,exposure:.65,lightScale:[.53,.45,.45]}
+    media:{target:[0,61.35,4.8],theta:.035,phi:1.559,span:78,frameWidth:120,exposure:.65,lightScale:[.53,.45,.45],note:"燈光示意 · 拖曳旋轉 · 滾動縮放"}
   };
   root.userData.setPreviewView=view=>{facadeDisplay.visible=view==="media";finish.strength.value=view==="media"?.02:1;};
   return root;

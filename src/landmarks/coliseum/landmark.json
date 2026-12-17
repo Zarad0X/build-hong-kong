@@ -39,5 +39,6 @@
   "closeUp": [104,54,116],
   "scenery": ["coliseum_piazza_and_podium","coliseum_piazza_fittings","coliseum_station_approach","coliseum_night_lighting","coliseum_foyer_fill_lights"],
   "shadows": true,
-  "mapShot": [-26,20,44,58,17.92]
+  "mapShot": [-26,20,44,58,17.92],
+  "viewerLight": {"study":true}
 }

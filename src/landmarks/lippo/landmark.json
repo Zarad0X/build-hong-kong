@@ -42,5 +42,6 @@
   "closeUp": [108,34,68],
   "scenery": ["lippo_queensway_context","lippo_fittings","lippo_footbridges","lippo_night_lighting","lippo_interior_lighting"],
   "shadows": true,
-  "mapShot": [0,40,20,56,17.08]
+  "mapShot": [0,40,20,56,17.08],
+  "viewerLight": {"study":true}
 }

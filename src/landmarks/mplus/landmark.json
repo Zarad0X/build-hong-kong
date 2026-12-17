@@ -40,5 +40,6 @@
   ],
   "closeUp": [117,76,165],
   "scenery": ["museum_edges_and_art_park"],
-  "mapShot": [-4,12,37,54,18.02]
+  "mapShot": [-4,12,37,54,18.02],
+  "viewerLight": {"study":true}
 }

@@ -701,5 +701,13 @@ window.buildPearlCityDonki = function buildPearlCityDonki(detail) {
   }
   root.userData.donkiSpec={arch,passage,levels:[1,2,3,4],block:"22–36 Paterson Street",
     focus:{arch:[-27.16,5.08,-27.20],entrance:[-20.62,1.63,-32.91],corner:[-23.0,6.3,37.2]}};
+  // Street-level viewer cameras; the studio road shows under every view but the orbit.
+  const focus=root.userData.donkiSpec.focus;
+  root.userData.detailViews={
+    arch:{target:focus.arch,theta:-1.41,phi:1.65,distance:30,fieldOfView:42,mobile:{distance:34}},
+    entrance:{target:focus.entrance,theta:-2.57,phi:1.585,distance:5.35,fieldOfView:53,mobile:{distance:5.95}},
+    corner:{target:focus.corner,theta:-.73,phi:1.62,distance:38,fieldOfView:46},
+  };
+  root.userData.setPreviewView=view=>root.userData.setStreetCloseup(view!=="orbit");
   return root;
 };

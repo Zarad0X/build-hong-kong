@@ -33,5 +33,6 @@
     ["night","海旁燈帶"]
   ],
   "closeUp": [58,34,75],
-  "mapShot": [-31,2,10,62,18.85]
+  "mapShot": [-31,2,10,62,18.85],
+  "viewerLight": {"study":true}
 }

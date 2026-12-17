@@ -53,5 +53,6 @@
   "mapShot": [-41,-4,142,57,18.72],
   "mapShotViews": {
     "living": [-85,23,87,65,19.26]
-  }
+  },
+  "viewerLight": {"study":true}
 }

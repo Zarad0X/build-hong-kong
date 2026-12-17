@@ -38,5 +38,6 @@
   "closeUp": [94,48,104],
   "scenery": ["xiqu_canton_road_plaza","xiqu_marine_grade_fins","xiqu_inspection_detail","xiqu_atrium_fill","xiqu_night_lighting"],
   "shadows": true,
-  "mapShot": [18,12,-46,56,18.12]
+  "mapShot": [18,12,-46,56,18.12],
+  "viewerLight": {"study":true}
 }

@@ -40,5 +40,6 @@
   "closeUp": [62,34,76],
   "scenery": ["wheel_waterfront_context","wheel_vitality_park","wheel_led_night_display","wheel_rim_leds"],
   "shadows": true,
-  "mapShot": [6,12,-148,58,18.12]
+  "mapShot": [6,12,-148,58,18.12],
+  "viewerLight": {"study":true}
 }

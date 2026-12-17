@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import {readFile, readdir} from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
-import {lintRegistry, loadRegistry, source} from "./registry.mjs";
+import {lintRegistry, loadRegistry, source, viewerLightProblems} from "./registry.mjs";
+import {atlasContext} from "./sandbox.mjs";
 
 test("every landmark folder is a complete, valid register entry",async()=>{
   const {errors,places}=await lintRegistry();
@@ -35,17 +36,41 @@ test("no loose scripts in src/: each belongs to a landmark folder, shared/, dist
   }
 });
 
-// The first landmarks were wired into app.js by id: thresholds, views, scenery, shadows,
-// camera presets. Those now live in each landmark.json. A few viewer lighting rules and the
-// two street districts still name landmarks in app.js; that list may shrink, never grow.
-// A new landmark gets its behaviour from landmark.json or its own generator.
-const legacy=new Set(["avenue","bc","boc","cfa","choi","ckcentre","clock","coliseum","cultural","donki","exchange","ferry","heritage",
-  "hkcec","hkmoa","hopewell","hsbc","icc","ifc","jardine","k11","landmark","lippo","mandarin","mplus","nanlian","oldbank","palace","peak",
-  "peninsula","plaza","regent","rosewood","space","tsingma","wheel","xiqu"]);
-test("app.js names no landmark that is not already on the legacy list",async()=>{
-  const app=await readFile(path.join(source,"app.js"),"utf8");
-  // An id in quotes, or used as an object key. Some legacy names are view names that share an id.
-  const named=(await loadRegistry()).map(place=>place.id).filter(id=>new RegExp(`["']${id}["']|[{,]\\s*${id}\\s*:`).test(app));
-  const added=named.filter(id=>!legacy.has(id));
-  assert.deepEqual(added,[],"Describe the landmark in src/landmarks/<id>/landmark.json, or give its generator a hook, instead of adding a special case to app.js.");
+// A landmark gets its behaviour from landmark.json or its own generator, never from shared code
+// that checks which landmark it is. These are the shapes such a special case takes.
+const specialCase=[
+  [/\b(?:\w+\.)?id\s*[!=]==?\s*["']/,"compares an id with a fixed name"],
+  [/["']\s*[!=]==?\s*(?:\w+\.)?id\b/,"compares an id with a fixed name"],
+  [/\[\s*["'][^\]]*\]\s*\.(?:includes|indexOf)\(\s*(?:\w+\.)?id\s*\)/,"looks an id up in a fixed list"],
+  [/new Set\(\s*\[\s*["'][^\]]*\]\s*\)\s*\.has\(\s*(?:\w+\.)?id\s*\)/,"looks an id up in a fixed set"],
+  [/\}\s*\)?\s*\[\s*(?:\w+\.)?id\s*\]/,"looks an id up in a fixed table"],
+];
+test("shared code has no landmark special cases",async()=>{
+  const ids=(await loadRegistry()).map(place=>place.id);
+  const files=["app.js","loader.js",...(await readdir(source)).filter(name=>name.endsWith(".js")&&!["app.js","loader.js"].includes(name)),
+    ...(await readdir(path.join(source,"shared"))).map(name=>`shared/${name}`),
+    ...(await readdir(path.join(source,"districts"))).map(name=>`districts/${name}`)].filter(name=>name.endsWith(".js"));
+  const found=[];
+  for(const file of files){
+    (await readFile(path.join(source,file),"utf8")).split("\n").forEach((line,index)=>{
+      for(const [pattern,what] of specialCase) if(pattern.test(line)) found.push(`src/${file}:${index+1} ${what}: ${line.trim().slice(0,120)}`);
+      // A landmark id in quotes on a line that also handles an id.
+      if(/\bid\b/.test(line)) for(const id of ids) if(new RegExp(`["']${id}["']`).test(line)) found.push(`src/${file}:${index+1} names "${id}": ${line.trim().slice(0,120)}`);
+    });
+  }
+  assert.deepEqual([...new Set(found)],[],"Describe the landmark in src/landmarks/<id>/landmark.json (fields: docs/architecture.md#登記欄位), or give its generator a hook (userData.detailViews, setPreviewView, mapDatum), instead of a special case in shared code. A new kind of behaviour becomes a new field for every landmark.");
+});
+
+test("district specs are well formed",async()=>{
+  const ctx=await atlasContext();
+  const ids=new Set((await loadRegistry()).map(place=>place.id));
+  for(const name of ["tstSite","centralSite"]){
+    const site=ctx[name];
+    assert(site&&Array.isArray(site.members),`window.${name} is missing`);
+    for(const id of site.members) assert(ids.has(id),`${name}.members names "${id}", which is not a landmark`);
+    if(site.viewerLight) assert.deepEqual(viewerLightProblems(site.viewerLight),[],`${name}.viewerLight`);
+    for(const table of ["memberLabels","memberViews"]) for(const id of Object.keys(site[table]??{}))
+      assert(site.members.includes(id),`${name}.${table} names "${id}", which is not a member`);
+    assert(typeof site.linkLabel==="string"&&site.linkLabel,`${name}.linkLabel is missing`);
+  }
 });

@@ -35,5 +35,6 @@
   "closeUp": [139,65,142],
   "scenery": ["hkmoa_street"],
   "shadows": true,
-  "mapShot": [1,3,17,55,17.9]
+  "mapShot": [1,3,17,55,17.9],
+  "viewerLight": {"study":true}
 }

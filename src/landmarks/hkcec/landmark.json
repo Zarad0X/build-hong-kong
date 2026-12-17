@@ -39,5 +39,6 @@
   ],
   "closeUp": [174,108,215],
   "scenery": ["expo_promenade"],
-  "mapShot": [0,16,-152,54,17.82]
+  "mapShot": [0,16,-152,54,17.82],
+  "viewerLight": {"study":true}
 }

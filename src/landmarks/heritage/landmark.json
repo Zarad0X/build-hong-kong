@@ -48,5 +48,6 @@
   "closeUp": [103,50,116],
   "scenery": ["heritage_1881_streets","heritage_1881_lights","heritage_1881_fittings"],
   "shadows": true,
-  "mapShot": [0,21,16,53,18.01]
+  "mapShot": [0,21,16,53,18.01],
+  "viewerLight": {"study":true}
 }

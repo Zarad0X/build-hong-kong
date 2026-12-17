@@ -37,5 +37,6 @@
   ],
   "closeUp": [91,47,111],
   "scenery": ["space_museum_site_plaza","space_museum_studio_streets","space_museum_shell_lighting"],
-  "mapShot": [2,-6,-152,55,18.32]
+  "mapShot": [2,-6,-152,55,18.32],
+  "viewerLight": {"study":true}
 }

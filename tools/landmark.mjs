@@ -17,7 +17,7 @@ import assert from "node:assert/strict";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
 import path from "node:path";
 import {openPage, serve} from "./browser.mjs";
-import {atlasRoutes, lintRegistry, loadRegistry, root, slug, source} from "./registry.mjs";
+import {atlasRoutes, lintRegistry, loadRegistry, reserved, root, slug, source} from "./registry.mjs";
 import {atlasContext} from "./sandbox.mjs";
 import {mapCost, newLandmark, overBudget, readBudget, sceneryOf} from "./budget.mjs";
 import {checkNote, legacyNotes} from "./notes.mjs";
@@ -313,8 +313,8 @@ function judge(place,stats,warnings,notes){
   const footprint=Math.max(map.max[0]-map.min[0],map.max[2]-map.min[2]);
   if(footprint/place.breadth>1.8||footprint/place.breadth<.55) warnings.push(`${id}: the map model spans ${footprint.toFixed(0)} m but landmark.json says breadth ${place.breadth}. breadth frames the viewer, so keep it close to the widest side.`);
   if(map.triangles>viewer.triangles*1.02) warnings.push(`${id}: the map model is heavier than the viewer model.`);
-  for(const [view] of place.views??[]) if(view!=="orbit"&&!viewer.views.includes(view))
-    warnings.push(`${id}: view "${view}" is listed in landmark.json but the generator's detailViews has no camera for it, so it shows the default framing.`);
+  for(const [view] of place.views??[]) if(view!=="orbit"&&!viewer.views.includes(view)&&!place.viewAngles?.[view])
+    warnings.push(`${id}: view "${view}" is listed in landmark.json but has no camera (the generator's detailViews, or viewAngles in landmark.json), so it shows the default framing.`);
 }
 
 // Measures every landmark without taking pictures: a health check for the whole atlas.
@@ -843,6 +843,7 @@ async function scaffold([id,name,english,at,...rest]){
 The id is short, lowercase, with hyphens if needed. It appears in links and file names.`;
   assert(id&&name&&english&&at&&!rest.length,usage);
   assert(slug.test(id),"The id must be lowercase letters, digits and hyphens.");
+  assert(!reserved.includes(id),`"${id}" is reserved: the atlas uses it for a district, a model detail or the default view. Pick another id.`);
   const wayId=at.match(/^way\/?(\d+)$/)?.[1];
   const traced=wayId?measureWay(await readWay(wayId)):null;
   const [lng,lat]=traced?[traced.lng,traced.lat]:at.split(",").map(Number);

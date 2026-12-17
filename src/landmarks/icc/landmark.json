@@ -40,5 +40,6 @@
   ],
   "closeUp": [62,36,86],
   "scenery": ["icc_station_podium","icc_station_studio_context","icc_inspection_detail","icc_architectural_night","icc_station_internal_lighting"],
-  "mapShot": [36,-4,-102,57,18.18]
+  "mapShot": [36,-4,-102,57,18.18],
+  "viewerLight": {"study":true}
 }

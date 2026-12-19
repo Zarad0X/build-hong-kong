@@ -4,6 +4,7 @@ import {readFile, readdir, stat, writeFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import {join} from "node:path";
 import {loadRegistry} from "./registry.mjs";
+import {checkAll} from "./hybrid.mjs";
 import {checkNote, legacyNotes} from "./notes.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -85,7 +86,10 @@ async function main([cmd = "find", ...args]) {
   const records = await load();
   if (cmd === "check") {
     let notes = 0;
-    for (const place of await loadRegistry()) {
+    const places=await loadRegistry();
+    const reviewed=await checkAll(places);
+    console.log(reviewed+" method plans checked. "+(places.length-reviewed)+" unchanged legacy models excluded.");
+    for (const place of places) {
       if (legacyNotes.has(place.id)) continue;
       const {errors} = await checkNote(place.id);
       assert(!errors.length, errors.join("\n") + "\nRun: npm run studio -- notes " + place.id);

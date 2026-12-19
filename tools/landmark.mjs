@@ -894,6 +894,7 @@ Nothing else needs editing: the atlas finds the folder by itself.
 
 Next:
   npm start                    then open http://127.0.0.1:8765/#${id}
+  npm run hybrid -- ${id}      verify the signature details in the note and both close models
   npm run inspect -- ${id}     measurements, checks and screenshots in shots/${id}/
   npm run thumb -- ${id}       once it looks right, for the list thumbnail
   studio/landmarks/${id}.md    the working note: evidence, facts with sources, comparisons. npm test checks it.

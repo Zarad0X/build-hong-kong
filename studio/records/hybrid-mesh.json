@@ -1,0 +1,13 @@
+{
+  "type": "asset",
+  "status": "verified",
+  "title": "Blender 專屬構件重建與 Three.js 雙近景接入",
+  "tags": ["Blender", "Three.js", "hybrid", "mesh", "混合建模", "专属构件", "專屬構件", "精雕", "雕塑", "k11", "hsbc", "銅獅", "銅肋", "GLB"],
+  "method": "先讀 studio/HYBRID.md。按專屬構件選工法。用 Blender Python 和 export_mesh.py 輸出本棟 close/ 的同步幾何工廠，遠景保留簡形。地圖近景與單體直接掛接回傳幾何。",
+  "limit": "已驗證有索引的靜態三角網格。高度差、GLB、UV 烘焙、額外合併與轉存的幾何要另建驗證。看到網格不代表造型正確。",
+  "retest": "審閱腳本後在 Blender 5.2.3 LTS 環境執行 npm run hybrid -- k11 --rebuild，兩個近景應各有九榀。再從 arches 視角檢查落腳、青銅及截面。失敗時保留已核准輸出，檢查版本與變換。",
+  "cases": [
+    {"id":"hsbc","outcome":"pass","result":"兩種口部獨立重建，各 6754 頂點、13500 三角面，生成檔一致。地圖近景和單體各掛接兩尊。","evidence":["studio/landmarks/hsbc.md","studio/tools/guardians.py","src/landmarks/hsbc/close/hsbc-bronze.js","tools/hybrid.test.mjs"]},
+    {"id":"k11","outcome":"pass","result":"重新生成 1328 頂點、2652 三角面，輸出與原有檔案一致，驗證地圖近景和單體分別掛接 9 個實例。","evidence":["studio/landmarks/k11.md","studio/tools/k11-arch.py","studio/tools/export_mesh.py","tools/hybrid.test.mjs","src/landmarks/k11/close/k11-arch.js"]}
+  ]
+}

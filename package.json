@@ -23,6 +23,7 @@
     "thumb": "node tools/landmark.mjs thumb",
     "outline": "node tools/landmark.mjs outline",
     "studio": "node tools/studio.mjs",
+    "hybrid": "node tools/hybrid.mjs",
     "test": "node --test \"tools/*.test.mjs\"",
     "budget": "node tools/budget.mjs",
     "ready": "node tools/ready.mjs",

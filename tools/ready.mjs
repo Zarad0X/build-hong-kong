@@ -126,7 +126,7 @@ say("","## Checks","","| Check | Result |","|---|---|");
 for(const check of checks) say(`| ${check.label} | ${check.ok?"passed":"**failed**"} |`);
 if(!browser&&ids.size) say("| inspect | not run (`--no-browser`) |");
 for(const [id,note] of notes)
-  say(`| working note ${id} | ${legacyNotes.has(id)?"older note, not checked":note.errors.length?`**${note.errors.length} problem(s)**`:`complete${note.warnings.length?`, ${note.warnings.length} warning(s)`:""}`} |`);
+  say(`| working note ${id} | ${legacyNotes.has(id)?"legacy note format exempt, method rules still apply":note.errors.length?`**${note.errors.length} problem(s)**`:`complete${note.warnings.length?`, ${note.warnings.length} warning(s)`:""}`} |`);
 if(ids.size){
   say("","| Landmark | Triangles | Draw calls | Map scripts | Budget |","|---|---|---|---|---|");
   for(const id of ids){
@@ -141,11 +141,12 @@ if(ids.size){
 say("","## Checklist","",
   `- [ ] Everything in the model traces to evidence listed in \`studio/landmarks/<id>.md\`; nothing was invented to fill a gap <!-- for you to confirm; ${checkedNotes.length?`the note's format ${checkedNotes.every(note=>!note.errors.length)?"passes":"does not pass"} the check`:"no working note here is in the checked form"} -->`,
   "- [ ] The model was compared with real material from the same viewpoints, and the differences found are listed in the notes <!-- for you to confirm -->",
+  "- [ ] Signature parts, method choices and visual comparisons reviewed. For Blender, record the version and local --rebuild result.",
   `- ${tick(ids.size?inspectOk:true)} \`npm run inspect -- <id>\` reports no failures${!browser&&ids.size?" <!-- not run -->":""}`,
   `- ${tick(testOk&&studioOk&&buildOk)} \`npm test\`, \`npm run studio -- check\` and \`npm run build\` pass`,
   "- [ ] No third-party photographs, drawings or meshes are committed or uploaded <!-- for you to confirm -->",
   `- ${tick(testOk&&!screenshots.size)} Screenshots are attached to this pull request, not committed`,
-  `- ${tick(onlyOwn)} Only \`src/landmarks/<id>/\`, \`src/thumbs/<id>.png\` and the notes changed${onlyOwn?"":"; changes to shared code are explained above"}`,
+  `- ${tick(onlyOwn)} Only \`src/landmarks/<id>/\`, \`src/thumbs/<id>.png\` and the associated notes, offline recipes and sources changed${onlyOwn?"":"; changes to shared code are explained above"}`,
   `- ${tick(testOk)} Scripts only the close-up or viewer use are in \`src/landmarks/<id>/close/\``,
   `- ${tick(testOk&&!budgetChanged)} The distant model is within the map budget${budgetChanged?"; `tools/map-budget.json` changed and the reason is given above":""}`,
 );

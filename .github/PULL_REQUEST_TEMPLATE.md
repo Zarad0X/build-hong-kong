@@ -16,9 +16,10 @@
 
 - [ ] Everything in the model traces to evidence listed in `studio/landmarks/<id>.md`; nothing was invented to fill a gap
 - [ ] The model was compared with real material from the same viewpoints, and the differences found are listed in the notes
+- [ ] Review signature parts, method choices and comparisons in the [hybrid workflow](../studio/HYBRID.md). For Blender assets include the version and local `npm run hybrid -- <id> --rebuild` result.
 - [ ] `npm run inspect -- <id>` reports no failures; `npm test`, `npm run studio -- check` and `npm run build` pass
 - [ ] No third-party photographs, drawings or meshes are committed or uploaded
 - [ ] Screenshots are attached to this pull request, not committed
-- [ ] Only `src/landmarks/<id>/`, `src/thumbs/<id>.png` and the notes changed; any change to shared code is explained above
+- [ ] Only `src/landmarks/<id>/`, `src/thumbs/<id>.png` and the associated notes, offline recipes and sources changed; any change to shared code is explained above
 - [ ] Scripts only the close-up or viewer use are in `src/landmarks/<id>/close/`
 - [ ] The distant model is within the map budget; if `tools/map-budget.json` changed, the reason is given above

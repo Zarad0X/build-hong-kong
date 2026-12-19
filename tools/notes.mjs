@@ -31,7 +31,7 @@ export const legacyNotes=new Set([
 const placeholder=/待填/;
 const link=/https?:\/\/\S+/;
 
-function section(text,name){
+export function section(text,name){
   const start=text.search(new RegExp(`^## ${name}\\s*$`,"m"));
   if(start<0) return null;
   const rest=text.slice(start).split("\n").slice(1).join("\n");
@@ -40,7 +40,7 @@ function section(text,name){
 }
 
 // Data rows of the first table in a section, as arrays of trimmed cells.
-function rows(body){
+export function rows(body){
   const lines=body.split("\n").map(line=>line.trim());
   const first=lines.findIndex(line=>line.startsWith("|"));
   if(first<0) return [];

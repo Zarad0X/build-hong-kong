@@ -6,12 +6,12 @@
 
 ## 1. 按構件選方法
 
-決策已採納，下面是製作方向。當前網站主要使用 JavaScript 生成 Three.js 模型。Blender 曾用於 M+ 的離線渲染試驗，通用 GLB 載入、烘焙管線、公共構件庫和多級串流仍待實作。
+新建與精修都先做[專屬構件工法表](HYBRID.md)。網站用 Three.js 生成和裝配；Blender 精修件可離線輸出同步幾何工廠至 `close/`。K11 是可重建的示例。
 
 | 類型及例子 | 優先做法 | 最容易失真的地方 |
 |---|---|---|
 | 中銀、IFC、ICC、彩虹邨 | 程序化樓層、幕牆、窗組、斜撐及實例排列。用局部手工部件處理特例 | 設備層、轉角、樓板退深、非對稱基座 |
-| M+、K11、商舖及商場 | 按平面和剖面建立結構及退台。異形節點、雕飾可交 Blender，景觀按實際分層放置 | 真正可通行的入口、櫥窗深度、字牌、屋頂花槽及行人通道 |
+| M+、K11、商舖及商場 | 按平面和剖面建立結構及退台。異形節點、雕飾交 Blender，景觀按實際分層放置 | 真正可通行的入口、櫥窗深度、字牌、屋頂花槽及行人通道 |
 | 會展、啟德、橋樑 | 有已知截面和重複規律時，用參數曲線控制骨架與分片。難以描述的連續曲面在 Blender 修形 | 屋脊、邊緣厚度、支座、開合或橋面銜接 |
 | 黃大仙祠、歷史建築 | 測繪柱網和開間，用 Blender 建一組斗栱、瓦當或浮雕，再按部位變體 | 屋脊曲線、雕飾方向、脊獸比例、門窗構造 |
 | 天壇大佛及雕塑 | 多角度核對輪廓，Blender 雕刻高模、重拓撲、展 UV，烘焙法線到輕量模型 | 側臉、指節、衣褶厚度、剪影和眼神。正側面都要看 |
@@ -30,9 +30,9 @@
 | 場館、大跨度屋頂 | [`kai-tak-stadium.js`](../src/landmarks/kaitak/kai-tak-stadium.js)、[`hkcec.js`](../src/landmarks/hkcec/hkcec.js) |
 | 園林、地形 | [`nan-lian.js`](../src/landmarks/nanlian/nan-lian.js)、[`peak-tower.js`](../src/landmarks/peak/peak-tower.js) |
 
-上表的 Blender 做法只在需要時才用。大部分形體用程式建模就夠，不需要安裝任何東西。
+遇到雕塑、異形構件或標誌性立體裝飾，按工法表使用 Blender。能以實際尺寸完整描述的規則構件可直接寫程式，需記錄可核對的理由。
 
-**選擇原則**　重複且可量度的形體優先寫參數。人工修形能明顯改善輪廓或曲率時引入 Blender。若有來源和覆蓋充分的自有照片，可用攝影測量輔助量形，先以已知尺度校準。Gaussian Splatting 可試作視覺參考，碰撞、點選、分解及可編輯結構仍需可控幾何。
+**選擇原則**　重複且可量度的形體優先寫參數。用 Blender 修形並核對非規則輪廓或曲率。若有來源和覆蓋充分的自有照片，可用攝影測量輔助量形，先以已知尺度校準。Gaussian Splatting 可試作視覺參考，碰撞、點選、分解及可編輯結構仍需可控幾何。
 
 ## 2. 建立可追溯的尺度
 
@@ -79,10 +79,12 @@
 
 **現有生成器**　每個地標是一個資料夾 `src/landmarks/<id>/`。[loader.js](../src/loader.js) 先下載腳本，`buildHongKongLandmark(id, detail)` 再同步回傳 Group。地圖傳 `"map"`，單體預設省略第二個參數。只有近景和單體用的腳本放 `close/`。`npm run new` 會建立資料夾、登記資料、生成器和縮圖佔位，不改共用檔案。視角按鈕、不可點選群組與陰影寫在[登記欄位](../docs/architecture.md#登記欄位)的 `views`、`scenery`、`shadows`，鏡頭寫在生成器的 `detailViews`，不需要改 [app.js](../src/app.js)。用 `?building=<id>&view=<view>` 驗直達，用 `#<id>` 驗地圖選中。
 
-**Blender 混合試點**　保留可編輯的來源與重建腳本。對一件特徵構件測試高模到低模、UV、[烘焙](https://docs.blender.org/manual/en/latest/render/cycles/baking.html?highlight=bake)和 GLB 匯出。用已知長度和非對稱標記核對單位、上下、正反、原點、材質和貼圖。大檔寫私有備份路徑與雜湊。
+**現行 Blender 工法**　用 [export_mesh.py](tools/export_mesh.py) 和 [K11 重建腳本](tools/k11-arch.py) 匯出同步網格，依[驗收流程](HYBRID.md#驗收與交接)測試兩個近景、同機位差異與本機重建。只用 Blender 渲染不能算完成。
+
+**未來擴充**　通用 GLB 載入、分割法線和烘焙貼圖需另加工具與測試。不可把私有路徑和工作檔寫進公開庫。下列為後續接入外部資產時的條件。
 
 - 先建同步簡模，單體可按需替換近景部件。現有渲染程式不接收 Promise。依專案 Three.js 版本接入相容的 [GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html)，處理失敗、重繪、快速切換和已釋放資源。地圖的靜態批次與點選邊界在建模後形成，異步換件要重建相關索引，或保留同步地圖版。
-- [build-site.mjs](../tools/build-site.mjs) 目前只輸出首頁、合併腳本、樣式、圖示、縮圖和 vendor。[pages.mjs](../tools/pages.mjs) 也有獨立清單。引入 GLB、外部紋理、解碼器或分包時同步修改兩處，限定公開檔案，驗證 `/build-hong-kong/` 子路徑、緩存更新、404 替代與部署後檔案。不要手改生成的 `site/`。
+- [build-site.mjs](../tools/build-site.mjs) 目前輸出首頁、共用腳本、地標分塊、樣式、圖示、縮圖和 vendor。[pages.mjs](../tools/pages.mjs) 也有獨立清單。引入 GLB、外部紋理、解碼器或分包時同步修改兩處，限定公開檔案，驗證 `/build-hong-kong/` 子路徑、緩存更新、404 替代與部署後檔案。不要手改生成的 `site/`。
 - 地圖遠景保輪廓、主色和主要結構，街區保留屋頂與立面節奏，單體保留精細模型，局部近景按需載入。建議按螢幕投影尺寸切換並留回差。用實際設備比較切換跳變、首開、平移幀時間及記憶體。現有分幀生成、合併繪製和單體快取要保留。
 
 ## 5. 如何判定可以交付

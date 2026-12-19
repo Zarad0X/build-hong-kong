@@ -1,8 +1,11 @@
 """Blender -b --factory-startup -P studio/tools/k11-arch.py -- src/landmarks/k11/close/k11-arch.js
 Produce one reusable bronze gallery rib. Metres, X along passage, Z up.
 """
-import bpy, math, sys, json
+import bpy, math, sys
 from pathlib import Path
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from export_mesh import write_mesh
 bpy.ops.wm.read_factory_settings(use_empty=True)
 # A rounded rectangular extrusion with rebated edges, flared at its feet.
 profile=[(-.082,-.08),(.082,-.08),(.082,-.054),(.066,-.054),(.066,.052),
@@ -38,19 +41,5 @@ bevel.width=.004
 bevel.segments=2
 bevel.angle_limit=.45
 bpy.ops.object.modifier_apply(modifier=bevel.name)
-mesh=obj.data
-mesh.calc_loop_triangles()
-pos=[round(t*10000) for v in mesh.vertices for t in (v.co.x,v.co.z,-v.co.y)]
-idx=[i for tri in mesh.loop_triangles for i in tri.vertices]
-assert len(pos)%3==0 and max(idx)<len(pos)//3
-text="""// LAAB gallery study. Generated from the project's Blender sweep, 0.1 mm units.
-window.makeGardenRib=T=>{
-  const g=new T.BufferGeometry();
-  g.setAttribute("position",new T.Float32BufferAttribute(POS,3));
-  g.setIndex(IDX);
-  g.scale(.0001,.0001,.0001);
-  g.computeVertexNormals();return g;
-};
-"""
-Path(sys.argv[sys.argv.index('--')+1]).write_text(text.replace("POS",str(pos).replace(" ","")).replace("IDX",str(idx).replace(" ","")))
-print('vertices',len(pos)//3,'triangles',len(idx)//3)
+write_mesh(obj.data, "makeGardenRib", sys.argv[sys.argv.index('--')+1],
+           "LAAB gallery study. Generated from the project's Blender sweep, 0.1 mm units.")

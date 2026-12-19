@@ -162,5 +162,5 @@ window.makeHKFinishes=function(root,detail){
       o.castShadow=o.receiveShadow=![].concat(o.material).some(m=>m.transparent||m.isMeshBasicMaterial);
     });
   }
-  return {far,atlas,toLocal,strength,glass,satin,lettering,masonry,contact,spray,canvas,rng,finish};
+  return {far,atlas,toLocal,strength,shader,glass,satin,lettering,masonry,contact,spray,canvas,rng,finish};
 };

@@ -20,6 +20,15 @@
 | 座堂平面 | https://www.openstreetmap.org/way/107497695 | 平面和朝向 | © OpenStreetMap contributors，輪廓參考，非測量圖 |
 | 辦事處 | https://www.openstreetmap.org/way/107497702 | 東北邊界 | © OpenStreetMap contributors，輪廓參考，非測量圖 |
 | 書樓 | https://www.openstreetmap.org/way/253336420 | 西南邊界 | © OpenStreetMap contributors，輪廓參考，非測量圖 |
+| 西門鋸齒、吊燈及地磚 | https://commons.wikimedia.org/wiki/File:M0060_St._John%27s_Cathedral_04.JPG | 對照西門鋸齒、吊燈及地磚 | 以相片可見部分為限 |
+| 方塔開拱與樓梯塔 | https://commons.wikimedia.org/wiki/File:HONG_KONG_20191223_130228.jpg | 對照方塔開拱與樓梯塔 | 以相片可見部分為限 |
+| 鐘窗和圓窗 | https://commons.wikimedia.org/wiki/File:M0060_St._John%27s_Cathedral_02.JPG | 對照鐘窗和圓窗 | 以相片可見部分為限 |
+| 角塔色澤與比例 | https://commons.wikimedia.org/wiki/File:Tower_of_St_John%27s_Cathedral%2C_Hong_Kong.jpg | 對照角塔色澤與比例 | 以相片可見部分為限 |
+| 東窗石格 | https://commons.wikimedia.org/wiki/File:M0060_St._John%27s_Cathedral_03.JPG | 對照東窗石格 | 以相片可見部分為限 |
+| 東端五聯窗 | https://commons.wikimedia.org/wiki/File:Hong_Kong_St._John%27s_Cathedral_15-04-2026.jpg | 對照東端五聯窗 | 以相片可見部分為限 |
+| 北側百葉與扶壁 | https://commons.wikimedia.org/wiki/File:HONG_KONG_20191223_130208.jpg | 對照北側百葉與扶壁 | 以相片可見部分為限 |
+| 側門階級 | https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_021.jpg | 對照側門階級 | 以相片可見部分為限 |
+| 書樓雨篷 | https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_020.jpg | 對照書樓雨篷 | 以相片可見部分為限 |
 
 ## 事實清單
 
@@ -29,17 +38,31 @@
 | 塔有角尖、垛牆、雙窗、圓窗及 VR 1847 | 鐘樓銘記、鐘樓西面 | 近似，按塔寬與相片比例估高約 31 米，字形及字距示意 |
 | 赭黃牆面，淺色拱框，主堂深綠雙坡屋面 | 北立面及屋脊、鐘樓西面 | 符合，瓦片以順坡肋及橫縫表現 |
 | 北側高窗沿兩翼分開，橫翼有三聯窗與圓花窗 | 北立面及屋脊 | 符合組合，兩段分五、六開間，扶壁帽與窗花細節近似 |
-| 東端大尖窗有垂直石格 | 東窗 | 近似，玻璃色片沒有重現人物圖像 |
+| 西門三面開拱、鋸齒柱、吊燈與內退的木門 | 西門鋸齒、吊燈及地磚、方塔開拱與樓梯塔 | 符合層次，門內只表現透過門洞可見的明暗與祭壇輪廓 |
+| 深色百葉向外開，側門有階級，扶壁有白色斜蓋和小山花 | 北側百葉與扶壁、側門階級 | 開啟角度和南側間隔按照片推定 |
+| 東端大尖窗有五道直欞及圓花格 | 東窗石格、東端五聯窗 | 核對分欄與花格，玻璃沒有重現人物圖像 |
 | 庭園內十字架有環及分層基台 | 紀念十字架、庭園 | 近似，位置按庭園相片推算，未複製碑文 |
-| 兩棟附屬樓位於相對兩側 | 辦事處、書樓地圖 | 近似，扣合輪廓，層高與開間推定 |
+| 兩棟附屬樓位於相對兩側 | 辦事處、書樓地圖、書樓雨篷 | 近似，扣合輪廓，層高與開間推定 |
+
+## 專屬構件與工法
+
+| 構件 | 形態 | 工法 | 公開參考 | 選擇理由 | 重建腳本 | 實作檔（相對 src） | 工廠 | 視角 | 對照及限制 |
+|---|---|---|---|---|---|---|---|---|---|
+| 西門鋸齒柱與拱券 | sculpt | blender | https://commons.wikimedia.org/wiki/File:M0060_St._John%27s_Cathedral_04.JPG | 多重收口、柱頭和鋸齒要沿弧形連續 | studio/tools/stjohn/portal.py | landmarks/stjohn/close/portal.js | stJohnPortal | porch | 以門洞比例控制尖券和退入深度，鋸齒數和柱頭截面推定 |
+| 東窗五聯石格 | sculpt | blender | https://commons.wikimedia.org/wiki/File:M0060_St._John%27s_Cathedral_03.JPG | 分叉石格、花瓣和尖券交接 | studio/tools/stjohn/east.py | landmarks/stjohn/close/east.js | stJohnEast | east | 核對五道直欞和上方圓花，細分瓣數及玻璃圖案近似 |
+| 角塔與花飾 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Tower_of_St_John%27s_Cathedral%2C_Hong_Kong.jpg | 山花、葉尖和八面收分 | studio/tools/stjohn/spire.py | landmarks/stjohn/close/spire.js | stJohnSpire | belfry | 按四角山花、塔尖與垛口比例推定小葉形 |
+| 紀念十字架 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_017.jpg | 環抱石臂、雕邊及倒角 | studio/tools/stjohn/cross.py | landmarks/stjohn/close/cross.js | stJohnCross | cross | 依石環、收分和基台定位，不刻無法辨讀的文字 |
+| 窗券及柱腳 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HONG_KONG_20191223_130208.jpg | 窗洞立體線腳和起拱點 | studio/tools/stjohn/hood.py | landmarks/stjohn/close/hood.js | stJohnHood | lancets | 以窗洞和百葉寬比定收邊，石材截面近似 |
+| 門廊與鐘窗 | measured | parametric | https://commons.wikimedia.org/wiki/File:HONG_KONG_20191223_130228.jpg | 依方塔邊長分三面開洞及券下通道 | - | landmarks/stjohn/close/details.js | - | porch | 三面開敞，深處門扉和燈光只做可見局部 |
+| 粗灰批盪與木百葉 | surface | material | https://commons.wikimedia.org/wiki/File:HONG_KONG_20191223_130208.jpg | 粗灰的顆粒、掛水和木板表面用米制著色 | - | landmarks/stjohn/close/details.js | - | lancets | 依近照表達顆粒與木紋，風化分佈為程序模擬 |
 
 ## 對照記錄
 
 | 方向與實景 | 方法 | 差異 | 處理 |
 |---|---|---|---|
 | 北面 | compare stjohn，北立面及屋脊 40°、79 米、眼高 49 米、水平視角 39° | 照片的樹冠遮擋更多，塔正面略斜 | 保留五及六開間，將正擋住三聯窗的樹移至側旁，補屋脊交線 |
-| 西門及鐘樓 | 鐘樓西面、庭園對照 porch、belfry | 初稿門拱太薄，門面只見木板 | 加分層拱券、細柱、鉸鏈、門釘和扇形門楣 |
-| 東窗與南面 | 東窗照片、平面圖對照 east、roofs | 窗花原貌無法從遠照逐塊辨認，南面資料較少 | 以分欄、圓花及有色玻璃示意，南側沿用北廊節奏 |
+| 西門及鐘樓 | 鐘樓西面、庭園對照 porch、belfry | 舊版以平貼木板封閉三面入口 | 改用開洞牆、深門廊、菱紋鋪地、吊燈與內退門扇。看 cross 核對側面通透性 |
+| 東窗與南面 | 東窗照片、平面圖對照 east、roofs | 窗花原貌無法從遠照逐塊辨認，南面資料較少 | 分層裝配五聯窗、花格及低明度鉛條玻璃，南側沿用北廊節奏 |
 
 ## 現況
 
@@ -48,6 +71,12 @@
 再以 47°、80 米、眼高 54 米核對屋面及塔寬。地圖原本從 187° 看有鄰樓擋住鐘樓，改用 192° 並稍為拉遠。
 
 2026-12-18 本機檢查通過 `npm test`、`studio check`、`build`、`inspect` 六向及實際點選。地圖近景與單體面數相同。桌面及手機模擬可從中環街區往返，未測實體手機。
+
+### 混合精修 · 2026-12-19
+
+以 `npm run hybrid -- stjohn --rebuild` 重建五種構件。`studio/tools/stjohn/carving.py` 共用截面沿線放樣，座標按橫向、離地高度、牆外投影距離輸入。門拱從 0.58 米門檻開始，拱腳 3.79 米。窗券半徑一米，直段三米。裝配較長的窗時只延長直段，避免拉長尖拱。地圖近景和單體各有門拱 3、窗券 48、東窗 1、角塔 4、紀念十字架 1。遠景不載入這五種網格。
+
+八個原有機位保留。porch 看退入深度、吊燈和盾徽，belfry 看周邊角塔與百葉，lancets 看扶壁與門窗，transept 看三聯窗，east 看石格，cross 看紀念碑及側拱，roofs 和 orbit 核對全院。早期側廊山花只取立面中心，令東窗中間多出三角形。修正為每個扶壁的橫向位置後再核對正面和側面。門內彩色玻璃、紋章圖案、樹種與書樓開間僅作示意。
 
 ## 學到甚麼
 

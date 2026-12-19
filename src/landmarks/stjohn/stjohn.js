@@ -2,9 +2,10 @@
 // Arch stones and infill share the same two-centre curve, including on
 // the east tracery, so that their profiles agree at grazing angles.
 window.buildStJohn=detail=>{
-  const {far,hk,pi,glass,metal,mat,box,tube,beam,oval,face,slab,ring,edge,tree,body,roof,base,ground,done}=window.makeLandmarkParts("stjohn",detail);
-  const render=mat(0xe1b77f),ashlar=mat(0xc8b398),stone=mat(0xe5d9c1),ivory=mat(0xf6ead5),plinth=mat(0x918576);
-  const tiles=mat(0x3b544e),rib=mat(0x607269),lead=metal(0x626b67),iron=metal(0x3a403b);
+  const kit=window.makeLandmarkParts("stjohn",detail);
+  const {far,hk,pi,glass,metal,mat,box,tube,beam,oval,face,slab,ring,edge,tree,body,roof,base,ground,done}=kit;
+  const render=mat(0xe3b77b),ashlar=mat(0xc8b398),stone=mat(0xe5d9c1),ivory=mat(0xf6ead5),plinth=mat(0x918576);
+  const tiles=mat(0x2d4a45),rib=mat(0x52645c),lead=metal(0x626b67),iron=metal(0x3a403b);
   const dark=mat(0x251f22),wood=mat(0x65382a),shutter=mat(0x49342c),gold=metal(0xb58c46);
   const light=glass("lancet",0x263846,.21,28,2),ruby=mat(0x973d33),blue=mat(0x34597a);
   const lawn=mat(0x81934d),hedge=mat(0x436236),path=mat(0xb9ad9c);
@@ -33,7 +34,12 @@ window.buildStJohn=detail=>{
       }
     }
   }
+  const fine=far?null:window.stJohnDetails(kit,{
+    render,ashlar,stone,ivory,plinth,tiles,rib,lead,iron,dark,wood,shutter,
+    gold,light,ruby,blue,lawn,hedge,path,arch,circle
+  });
   function buttress(e,x,h,w=.72,depth=.62){
+    if(fine)return fine.buttress(e,x,h,w,depth);
     const {panel:p,pt}=e;
     p(body,render,x,h/2,depth/2,w,h,depth);
     p(body,plinth,x,.59,depth/2,w+.18,1.1,depth+.2);
@@ -49,20 +55,13 @@ window.buildStJohn=detail=>{
       beam(body,ivory,top,a,.074);
     }
   }
-  function windowBay(e,x){
+  function windowBay(e,x,door=false){
+    if(fine)return fine.bay(e,x,door);
     const {panel:p}=e;
     arch(e,x,1.72,4.51,.79,.063,dark,.18);
     arch(e,x,1.74,4.49,.65,.131,shutter,.077,wood);
     p(base,stone,x,1.64,.18,1.91,.18,.48);
     p(base,wood,x,3.33,.211,.087,3.29,.1);
-    if(far)return;
-    for(let j=0;j<19;j++)p(base,wood,x,1.82+j*.141,.196,1.24,.069,.069);
-    for(const a of [-1,1]){
-      p(base,ashlar,x+a*.81,4.46,.18,.34,.13,.34);
-      for(let k=0;k<2;k++)p(base,iron,x+a*.45,2.28+k*1.64,.246,.38,.048,.06);
-    }
-    arch(e,x-.296,4.52,4.54,.263,.214,light,.045);
-    arch(e,x+.296,4.52,4.54,.263,.214,light,.045);
   }
   function cross(e,x,y,d,h,w,m,g){
     const {panel:p}=e;
@@ -83,7 +82,12 @@ window.buildStJohn=detail=>{
         const x=w*(i/n-.5);
         beam(roof,rib,pt(x,y,t),pt(x,y+h,u),far?.052:.035);
       }
-      if(!far)for(let i=1;i<13;i++)p(roof,rib,0,y+i*h/13,t+(u-t)*i/13,w,.028,.04);
+      if(fine){
+        const courses=Math.ceil(Math.hypot(t-u,h)/.241);
+        for(let i=1;i<courses;i++)p(roof,rib,0,y+i*h/courses,t+(u-t)*i/courses,w,.027,.042);
+        p(roof,iron,0,y-.117,t,w,.049,.178);
+        for(let j=0;j<w/.388;j++)p(roof,stone,.17+j*.388-w/2,y-.25,t-s*.144,.119,.247,.208);
+      }
       for(const k of ends){
         const x=k*w/2;
         face(body,render,pt(x,y,t),pt(x,y,u),pt(x,y+h,u));
@@ -111,19 +115,18 @@ window.buildStJohn=detail=>{
       const low=side(8.097),high=side(4.242),bay=e.w/n;
       for(let j=0;j<n;j++){
         const x=(j+.5)*bay-e.w/2;
-        windowBay(low,x);
+        const door=b<0 && j===(s<0?3:1);
+        windowBay(low,x,door);
+        if(fine){fine.clerestory(high,x,bay);continue}
         arch(high,x,9.12,9.4,.788,.068,light,.154,ivory);
         high.panel(body,stone,x,9.045,.098,1.91,.145,.28);
         high.panel(body,ashlar,x-bay/2,10.29,.055,.108,3.45,.17);
-        if(!far){
-          high.panel(body,ivory,x,9.55,.179,.063,.84,.07);
-          for(const k of [-1,1])arch(high,x+k*.31,9.21,9.34,.296,.15,dark,.057);
-        }
       }
       for(let j=0;j<=n;j++){
         const x=j*bay-e.w/2;
         buttress(low,x,6.5,.51,.54);
-        if(j%3===0)low.panel(base,lead,x+.39,3.29,.12,.082,6.46,.12);
+        if(fine&&j%3===0)fine.drain(low,x+.39);
+        else if(j%3===0)low.panel(base,lead,x+.39,3.29,.12,.082,6.46,.12);
       }
     }
   }
@@ -146,19 +149,17 @@ window.buildStJohn=detail=>{
     const z=s<0?-14.48:14.25,e=edge([.86-s*7.4,z],[.86+s*7.4,z]);
     for(const k of [-1,0,1]){
       const x=2.24*k,y=k?7.74:8.57;
+      if(fine){fine.lancet(e,x,2.03,y,.957);continue}
       arch(e,x,2.03,y,.91,.105,dark,.205,ivory);
       arch(e,x,2.1,y,.753,.17,light,.082,ashlar);
       e.panel(body,stone,x,1.96,.155,2.13,.23,.56);
-      if(!far){
-        for(let i=1;i<8;i++)e.panel(body,iron,x,2+i*.724,.234,1.43,.039,.086);
-        e.panel(body,iron,x,5.34,.237,.057,6.32,.093);
-      }
     }
     for(const k of [-1,1]){
       buttress(e,k*4.37,11.16,.76,.85);buttress(e,k*7,9.93,.68,.92);
       const z1=z0+s*(s<0?12.4:10.47);
       const win=edge([.86+7.39*k,z1+2*k],[.86+7.39*k,z1-2*k]);
-      arch(win,0,2.02,7.34,.87,.086,light,.16);
+      if(fine)fine.lancet(win,0,2.02,7.34,.91);
+      else arch(win,0,2.02,7.34,.87,.086,light,.16);
     }
     circle(e,0,12.01,.134,.91,.177,stone,dark);
     if(!far)for(let i=0;i<8;i++){
@@ -168,109 +169,74 @@ window.buildStJohn=detail=>{
     cross(e,0,15.15,.01,1.35,.153,ivory,roof);
   }
   const east=edge([24.61,10],[24.61,-6.2]);
-  arch(east,0,2.87,8.34,2.84,.16,dark,.32,ivory);
-  arch(east,0,2.91,8.34,2.57,.28,light,.13,ashlar);
-  for(let i=-2;i<=2;i++){
-    const y=8.44-Math.abs(i)*.37;
-    arch(east,i*.986,2.91,y,.483,.36,dark,.117);
-    if(!far)for(let k=0;k<13;k++){
-      east.panel(body,[blue,light,ruby,light][(k+i+4)%4],i*.986,3.12+k*.35,.444,.78,.31,.04);
-      east.panel(body,iron,i*.986,3.12+k*.35,.475,.033,.33,.05);
+  if(fine)fine.eastWindow(east);
+  else{
+    arch(east,0,2.87,8.34,2.84,.16,dark,.32,ivory);
+    arch(east,0,2.91,8.34,2.57,.28,light,.13,ashlar);
+    for(let i=-2;i<=2;i++){
+      const y=8.44-Math.abs(i)*.37;
+      arch(east,i*.986,2.91,y,.483,.36,dark,.117);
     }
+    for(const s of [-1,1])circle(east,s*.98,9.42,.41,.51,.117,stone,blue);
+    circle(east,0,10.68,.41,.63,.15,stone,dark);
+    for(const s of [-1,1])for(const t of [-1,1])circle(east,.237*s,10.68+.237*t,.48,.226,.072,ivory,ruby);
+    east.panel(body,stone,0,2.77,.39,6.52,.31,.61);
   }
   for(const s of [-1,1]){
     buttress(east,s*3.83,11.24,.83,.86);buttress(east,s*7.67,6.47,.57,.68);
-    windowBay(east,5.78*s);circle(east,s*.98,9.42,.41,.51,.117,stone,blue);
+    windowBay(east,5.78*s);
   }
-  circle(east,0,10.68,.41,.63,.15,stone,dark);
-  for(const s of [-1,1])for(const t of [-1,1])circle(east,.237*s,10.68+.237*t,.48,.226,.072,ivory,ruby);
-  east.panel(body,stone,0,2.77,.39,6.52,.31,.61);
   cross(east,0,15.16,.03,1.22,.14,stone,roof);
   // Square west tower with paired belfry openings and corner pinnacles.
   const tx=-24.42;
-  box(body,render,tx,13.45,z0,7.66,26.9,7.66);
-  for(const h of [.9,6.3,9.11,15.94,20.22,25.86,26.23,26.81]){
-    box(body,stone,tx,h,z0,8.12,.21,8.12);
-    box(body,ashlar,tx,h-.204,z0,7.91,.16,7.91);
-  }
   const tower=[[tx-3.86,z0-3.86],[tx-3.86,z0+3.86],[tx+3.86,z0+3.86],[tx+3.86,z0-3.86]];
-  ring(tower,(e,i)=>{
-    const {panel:p,pt}=e;
-    if(i!==2){
-      arch(e,0,.12,3.84,2.35,.072,dark,.27,stone);
-      arch(e,0,.12,3.84,2.12,.208,wood,.17,ashlar);
-      arch(e,0,.12,3.84,1.95,.347,shutter,.112,ivory);
-      for(const k of [-1,1]){
-        p(base,wood,k*.959,2.08,.456,1.88,3.92,.088);
-        p(base,gold,k*.19,1.51,.569,.072,.48,.083);
-        p(base,stone,k*2.34,3.83,.246,.53,.26,.63);
-        if(!far)for(let n=0;n<8;n++)p(base,shutter,k*(.12+n*.234),2.09,.519,.019,3.91,.061);
-      }
-      // Concentric archivolts with alternating radial joints, paired
-      // colonnettes, straps, door studs and carved stops.
-      if(!far){
-        arch(e,0,.14,3.84,2.58,.029,null,.118,ashlar);
+  if(fine)fine.tower(tower,tx,z0);
+  else{
+    box(body,render,tx,13.45,z0,7.66,26.9,7.66);
+    for(const h of [.9,6.3,9.11,15.94,20.22,25.86,26.23,26.81]){
+      box(body,stone,tx,h,z0,8.12,.21,8.12);
+      box(body,ashlar,tx,h-.204,z0,7.91,.16,7.91);
+    }
+    ring(tower,(e,i)=>{
+      const {panel:p,pt}=e;
+      if(i!==2){
+        arch(e,0,.12,3.84,2.35,.072,dark,.27,stone);
+        arch(e,0,.12,3.84,2.12,.208,wood,.17,ashlar);
+        arch(e,0,.12,3.84,1.95,.347,shutter,.112,ivory);
         for(const k of [-1,1]){
-          for(const r of [2.12,2.34,2.56]){
-            tube(base,stone,...pt(k*r,2.01,.31),.121,3.62);
-            for(const h of [.28,.57,3.71,3.91])tube(base,ivory,...pt(k*r,h,.31),.17,.133);
-          }
-          for(let j=1;j<11;j++){
-            const a=j*Math.acos(.36)/11;
-            const at=r=>pt(k*r*(Math.cos(a)-.36)/.64,3.84+r*Math.sin(a)/.64,.265);
-            beam(base,ashlar,at(2.19),at(2.46),.022);
-          }
-          for(const h of [.73,2.7,3.69]){
-            p(base,iron,k*1.36,h,.573,1.06,.086,.06);
-            for(let j=0;j<5;j++)oval(base,gold,...pt(k*(1+j*.19),h,.606),.032,.032,.032);
-          }
-          for(let j=0;j<7;j++){
-            const a=(j+.5)*Math.acos(.36)/7;
-            beam(base,wood,pt(0,4.03,.505),pt(k*1.89*(Math.cos(a)-.36)/.64,3.84+1.89*Math.sin(a)/.64,.51),.054);
-          }
-          for(let j=0;j<3;j++)circle(e,k*(1.71+j*.36),8.17,.111,.112,.048,stone,ashlar,8);
+          p(base,wood,k*.959,2.08,.456,1.88,3.92,.088);
+          p(base,gold,k*.19,1.51,.569,.072,.48,.083);
+          p(base,stone,k*2.34,3.83,.246,.53,.26,.63);
         }
-        p(base,stone,0,.15,.53,4.39,.18,1.14);
-        p(base,wood,0,4.06,.525,3.83,.21,.16);
       }
-      if(!far&&i===0)hk.lettering(body,"V R   1847",4.37,.65,...pt(0,8.13,.152),e.r,"#725343");
-    }
-    for(const k of [-1,1]){
-      arch(e,1.09*k,10.06,13.63,.796,.131,light,.212,ivory);
-      arch(e,1.13*k,20.96,23.71,.92,.142,dark,.239,stone);
-      p(body,stone,k*1.09,10,.24,2.19,.18,.53);
-      p(body,stone,k*1.13,20.87,.21,2.26,.28,.61);
-      for(let j=0;j<5;j++)p(body,stone,k*1.13+(j-2)*.37,21.23,.37,.084,.68,.19);
-      p(body,ivory,k*1.13,21.56,.41,2.02,.086,.23);
-      if(!far){
-        for(let j=0;j<14;j++)p(body,shutter,k*1.13,21.22+.191*j,.225,1.62,.079,.102);
-        for(const t of [-1,1])p(body,ashlar,k*1.09+t*.62,12.12,.211,.063,4.1,.09);
+      for(const k of [-1,1]){
+        arch(e,1.09*k,10.06,13.63,.796,.131,light,.212,ivory);
+        arch(e,1.13*k,20.96,23.71,.92,.142,dark,.239,stone);
+        p(body,stone,k*1.09,10,.24,2.19,.18,.53);
+        p(body,stone,k*1.13,20.87,.21,2.26,.28,.61);
+        for(let j=0;j<5;j++)p(body,stone,k*1.13+(j-2)*.37,21.23,.37,.084,.68,.19);
+        p(body,ivory,k*1.13,21.56,.41,2.02,.086,.23);
       }
+      circle(e,0,18.11,.29,1.11,.23,stone,light);
+      p(roof,ashlar,0,27.15,0,7.8,.69,.54);
+      for(let j=0;j<6;j++){
+        const x=(j-2.5)*1.19;
+        p(roof,ashlar,x,27.79,0,.7,.61,.56);p(roof,stone,x,28.1,0,.83,.115,.67);
+      }
+    });
+    for(const [x,z] of tower){
+      box(body,render,x,13.08,z,1.31,26.16,1.31);
+      for(const h of [.81,1.33,6.22,6.58,13.23,13.51,13.81,20.11,26.33])box(body,stone,x,h,z,1.53,.2,1.53);
+      box(roof,ashlar,x,27.04,z,1.11,1.72,1.11);
+      tube(roof,stone,x,29.21,z,.77,2.79,.081,8);oval(roof,stone,x,30.77,z,.17,.21,.17);
     }
-    circle(e,0,18.11,.29,1.11,.23,stone,light);
-    if(!far){
-      circle(e,0,18.11,.39,.87,.079,iron);
-      for(let k=0;k<8;k++)p(body,stone,-2.8+k*.8,25.52,.21,.38,.54,.39);
-      for(let k=0;k<11;k++)p(body,ivory,-2.65+k*.53,8.77,.154,.23,.28,.31);
-    }
-    p(roof,ashlar,0,27.15,0,7.8,.69,.54);
-    for(let j=0;j<6;j++){
-      const x=(j-2.5)*1.19;
-      p(roof,ashlar,x,27.79,0,.7,.61,.56);p(roof,stone,x,28.1,0,.83,.115,.67);
-    }
-  });
-  for(const [x,z] of tower){
-    box(body,render,x,13.08,z,1.31,26.16,1.31);
-    for(const h of [.81,1.33,6.22,6.58,13.23,13.51,13.81,20.11,26.33])box(body,stone,x,h,z,1.53,.2,1.53);
-    box(roof,ashlar,x,27.04,z,1.11,1.72,1.11);
-    tube(roof,stone,x,29.21,z,.77,2.79,.081,8);oval(roof,stone,x,30.77,z,.17,.21,.17);
-    if(!far)for(let j=0;j<5;j++)tube(roof,ivory,x,28.15+.49*j,z,.79-j*.134,.116,.74-j*.134,8);
   }
   // Octagonal stair turret in the angle between the aisle and belfry.
   tube(body,render,-21.51,7.76,-3.75,1.33,15.52,1.33,8);
   for(const h of [.73,6.41,15.24])tube(body,stone,-21.51,h,-3.75,1.46,.31,1.46,8);
   for(let i=0;i<8;i++)box(roof,stone,-21.51+1.18*Math.cos(i*pi/4),15.77,-3.75+1.18*Math.sin(i*pi/4),.55,.62,.42,-i*pi/4);
-  for(let j=0;j<4;j++)box(body,dark,-21.51,3.71+j*3.19,-5.08,.171,.93,.08);
+  if(fine)fine.turret();
+  else for(let j=0;j<4;j++)box(body,dark,-21.51,3.71+j*3.19,-5.08,.171,.93,.08);
   // Churchyard. Deliberately keep a corridor open from the west door.
   box(ground,path,-.45,-.08,-.51,84.1,.36,62.4);
   for(const [x,z,w,d] of [[-34.99,-12.74,13.82,19.43],[-14.93,-17.83,13.46,11.68],[32.11,3.96,15,19.41],[7.1,24.1,23.75,9.4],[-1.31,-26.18,75,5.71]]){
@@ -278,14 +244,18 @@ window.buildStJohn=detail=>{
     box(ground,hedge,x,.47,z-d/2,w,.69,.73);
     for(const s of [-1,1])box(ground,plinth,x+s*w/2,.21,z,.183,.22,d);
     box(ground,ashlar,x,.21,z+d/2,w,.21,.18);
-    if(!far)for(let j=0;j<w;j++)oval(ground,hedge,x-w/2+.41+j,.77,z-d/2,.68,.28,.48);
+    if(fine)fine.border(x,z-d/2,w);
   }
-  const memorial=edge([-37,-9],[-31,-9]);
-  for(let i=0;i<3;i++)tube(ground,ashlar,-34,.4+i*.46,-9,2.05-i*.45,.5,2.05-i*.45,8);
-  cross(memorial,0,1.52,0,4.36,.41,stone,ground);
-  circle(memorial,0,4.49,0,.895,.214,stone);
+  if(fine)fine.memorial();
+  else{
+    const memorial=edge([-37,-9],[-31,-9]);
+    for(let i=0;i<3;i++)tube(ground,ashlar,-34,.4+i*.46,-9,2.05-i*.45,.5,2.05-i*.45,8);
+    cross(memorial,0,1.52,0,4.36,.41,stone,ground);
+    circle(memorial,0,4.49,0,.895,.214,stone);
+  }
   // Lower surrounding buildings are massing studies, subordinate to the nave.
   function neighbour(outline,h){
+    if(fine)return fine.annex(outline,h);
     slab(ground,stone,outline,.12,h);slab(ground,tiles,outline,h+.13,.33);
     ring(outline,({w,panel:p})=>{
       const n=Math.floor(w/2.42);
@@ -293,13 +263,14 @@ window.buildStJohn=detail=>{
         const x=w*((j+.5)/n-.5);
         p(ground,light,x,k*3.39+2.08,.093,1.46,2,.16);
         p(ground,ashlar,x,k*3.39+.99,.17,1.72,.21,.39);
-        if(!far)p(ground,ivory,x,k*3.39+2.1,.194,.089,2,.12);
       }
     });
   }
   neighbour([[11,-30.8],[10.7,-22.1],[25.5,-21.7],[25.3,-11.6],[28.1,-11.5],[28.1,-8.8],[38.4,-8.5],[39,-31.5]],10.7);
   neighbour([[-18.7,29.9],[-18.7,26.8],[-7.8,26.8],[-7.8,23.3],[-16.8,23.3],[-16.8,20.4],[-25,20.4],[-25,17.1],[-31.3,17.1],[-31.3,14],[-40.8,14],[-40.8,29.9]],6.89);
-  for(const [x,z,h] of [[-39,-18,12],[-39,-5,8],[-36,11,12],[-28,-22,10],[-17,-23,11],[-8,-25,9],[8.42,-26,10.8],[37,10,14],[32,-5,10],[11,24,13],[-4,25,11],[23,22,9],[-16,14,7],[-27,12,8]])tree(ground,x,.21,z,h);
+  for(const [x,z,h] of [[-39,-18,12],[-39,-5,8],[-36,11,12],[-28,-22,10],[-17,-23,11],[-8,-25,9],[8.42,-26,10.8],[37,10,14],[32,-5,10],[11,24,13],[-4,25,11],[23,22,9],[-16,14,7],[-27,12,8]]){
+    if(fine)fine.canopy(x,z,h);else tree(ground,x,.21,z,h);
+  }
   // Churchyard gate, shaded benches, granite edging and a tree-lined walk.
   for(let i=0;i<25;i++){
     const x=-41.2+i*3.42;
@@ -316,14 +287,11 @@ window.buildStJohn=detail=>{
   }
   const seed=hk.rng(1849);
   for(const [x,z] of [[-36,-4],[-32,-4],[-11,-14],[-27,-19],[28,6],[14,21],[-38,10],[37,7],[7,-20]]){
+    if(fine){fine.shrubs(x,z);continue}
     for(let k=0;k<13;k++){
       const a=k*2.4,r=Math.sqrt(k)*.44;
       const u=x+r*Math.sin(a),v=z+r*Math.cos(a);
       tube(ground,k%4?hedge:lawn,u,.6,v,.62,.5+seed()*.41,.42,7);
-      if(!far)for(let j=0;j<3;j++){
-        const t=seed()*pi*2;
-        beam(ground,hedge,[u,.54,v],[u+.52*Math.cos(t),1.08+.36*seed(),v+.52*Math.sin(t)],.093);
-      }
     }
   }
   for(const [x,z,w,d] of [[0,2,61,24],[-24,2,15,14],[1,0,24,40]])hk.contact(ground,x,.135,z,w,d,.58);

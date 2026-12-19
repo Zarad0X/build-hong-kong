@@ -134,5 +134,5 @@ window.makeLandmarkParts=(id,detail)=>{
     }
     root.userData.detailViews=views;hk.finish();return root;
   }
-  return {T,hk,root,far,pi,mat,metal,glass,box,tube,beam,face,slab,edge,ring,walk,tree,oval,gallery,body,base,roof,ground,done};
+  return {T,hk,root,far,pi,mat,metal,glass,emit,box,tube,beam,face,slab,edge,ring,walk,tree,oval,gallery,body,base,roof,ground,done};
 };

@@ -4,7 +4,7 @@
 
 [正式地圖](https://zarad0x.github.io/build-hong-kong/) 和 [專案介紹](https://zarad0x.github.io/projects/build-hong-kong/) 由 [個人網站倉庫](https://github.com/Zarad0X/Zarad0X.github.io) 的 `main` 分支透過 Astro 和 GitHub Pages 發佈。每次更新地圖、模型或互動都要同步這兩處。研究草稿、備份和原始圖像不放入任何公開倉庫。
 
-1. 在本倉庫更新並測試 `src/`，將源碼推送到 `main`。首次使用先執行 `npm install`。
+1. 新建或精修地標先完成[交付複核](../studio/QUALITY.md)。`pages:sync` 寫入個人站之前會重查工法、交付記錄和空間判據。在本倉庫更新並測試 `src/`，將源碼推送到 `main`。首次使用先執行 `npm install`。
 2. 取得個人網站最新的 `main`。假設該倉庫在相鄰的 `build-hong-kong-pages/`，從本倉庫執行 `npm run pages:sync -- ../build-hong-kong-pages`。指令會重新打包到 `site/`，同步到個人站的 `public/build-hong-kong/`，若 `src/content/projects/build-hong-kong/index.md` 仍列地標數量則一併更新，保留未列數量的新版介紹。若這兩處有待處理的變更，指令會停下。
 3. 檢查個人網站的差異，僅提交和推送上述兩處的相關變更。同步指令只寫本機檔案。
 4. 個人站的 Astro 部署成功後，從本倉庫執行 `npm run pages:check`，重新打包並逐檔比對正式網址，核對專案介紹的地圖連結與可選地標數量。再從正式地圖打開本次改動的地標，測試相關操作。

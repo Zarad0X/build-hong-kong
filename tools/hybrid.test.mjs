@@ -53,6 +53,17 @@ test("a measured part can use code with its implementation and evidence",()=>{
   assert.throws(()=>plan(gallery,note.replace("measured | parametric","surface | material"),false),/finish/);
 });
 
+test("retaining just one of a repeated part on the close map fails",()=>{
+  const ctx={
+    makePart:()=>({isBufferGeometry:true,attributes:{position:{count:3}}}),
+    buildHongKongLandmark(id,tier){
+      const geometry=ctx.makePart();
+      return {traverseVisible(visit){visit({isMesh:true,geometry,isInstancedMesh:true,count:tier?1:4});}};
+    }
+  };
+  assert.throws(()=>traceMeshes("example",ctx,["makePart"]),/different instance counts/);
+});
+
 test("calling and discarding a factory, or only using it in one tier, fails",()=>{
   for(const missing of ["mapExterior","viewer"]){
     const ctx={

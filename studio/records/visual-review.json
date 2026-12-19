@@ -1,0 +1,17 @@
+{
+  "type": "lesson",
+  "status": "verified",
+  "title": "交付前先用實景和空間抽查找錯",
+  "tags": ["還原度", "精度", "交付", "驗收", "入口", "射線", "Blender", "stjohn", "review", "quality"],
+  "method": "先列出可推翻的幾何判據。用 inspect、compare 和 review 檢查當版實景、單體及地圖近景。修正後重拍，將首個表面距離的容許區間和六項觀察寫進筆記。",
+  "limit": "幾何抽樣只檢查指定射線，不能判斷觀感、貼圖透明度或資料本身的準確性。共用渲染變更需另行複驗。",
+  "retest": "執行 node --test tools/quality.test.mjs，再看 studio/QUALITY.md 和座堂筆記，從門廊與十字架兩方向核實塔底通透。",
+  "cases": [
+    {
+      "id": "stjohn",
+      "outcome": "pass",
+      "result": "在 b8fc789 模型的記憶體副本把西門加上假牆，兩個近景均未通過進深測試。原版三條射線在兩個近景均通過。舊版疊圖與缺失機位在本機複核時被拒絕。",
+      "evidence": ["studio/landmarks/stjohn.md", "studio/QUALITY.md", "tools/quality.test.mjs", "tools/quality.mjs"]
+    }
+  ]
+}

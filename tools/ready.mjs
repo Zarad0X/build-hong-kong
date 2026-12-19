@@ -11,6 +11,7 @@
 import {spawn, spawnSync} from "node:child_process";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
 import path from "node:path";
+import {needsReview,version} from "./quality.mjs";
 import {loadRegistry, root} from "./registry.mjs";
 import {mapCost, readBudget, sceneryOf} from "./budget.mjs";
 import {atlasContext} from "./sandbox.mjs";
@@ -77,6 +78,12 @@ for(const id of ids){
   const result=await run(`inspect ${id}`,node,["tools/landmark.mjs","inspect",id]);
   checks.push(result);
   inspected.set(id,result);
+  const place=byId.get(id);
+  if(result.ok&&changed.some(file=>file.startsWith("src/landmarks/"+id+"/"))&&needsReview(id,await version(place))){
+    const review=await run("review "+id,node,["tools/review.mjs",id]);
+    checks.push(review);
+    if(review.ok)console.log(`  Open shots/${id}/review.html and check each difference before delivery.`);
+  }
 }
 const notes=new Map();
 for(const id of ids) notes.set(id,await checkNote(id));
@@ -140,6 +147,7 @@ if(ids.size){
 
 say("","## Checklist","",
   `- [ ] Everything in the model traces to evidence listed in \`studio/landmarks/<id>.md\`; nothing was invented to fill a gap <!-- for you to confirm; ${checkedNotes.length?`the note's format ${checkedNotes.every(note=>!note.errors.length)?"passes":"does not pass"} the check`:"no working note here is in the checked form"} -->`,
+  "- [ ] Review shots/<id>/review.html, including the street, reverse side, openings, close map and phone. Fix defects and recapture after changes.",
   "- [ ] The model was compared with real material from the same viewpoints, and the differences found are listed in the notes <!-- for you to confirm -->",
   "- [ ] Signature parts, method choices and visual comparisons reviewed. For Blender, record the version and local --rebuild result.",
   `- ${tick(ids.size?inspectOk:true)} \`npm run inspect -- <id>\` reports no failures${!browser&&ids.size?" <!-- not run -->":""}`,

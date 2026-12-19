@@ -1,5 +1,7 @@
 # 混合建模 · 從辨識特徵到實際網格
 
+工法表與雙近景接入通過後，務必做[實景複核和空間抽查](QUALITY.md)。
+
 適用於新地標和既有模型精修。第一次接手先看 [K11 的工法表](landmarks/k11.md#專屬構件與工法)、[重建腳本](tools/k11-arch.py)及[生成器](../src/landmarks/k11/k11-musea.js)內的 `makeGardenRib`。執行 `npm run studio -- find Blender` 和 `npm run studio -- find <id>`。先保留既有機位、圖像及尺寸基準，對照圖留在本機或 PR。
 
 ## 先認出這個地方

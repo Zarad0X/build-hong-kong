@@ -4,6 +4,8 @@
 
 [Agent 入口](../AGENTS.md) · [去哪裡找真實資料](SOURCES.md) · [程式結構與登記欄位](../docs/architecture.md) · [生成器範例](templates/generator.js) · [工作筆記模板](templates/landmark.md) · [中銀驗收標準](landmarks/boc.md) · [經驗庫與升級規則](EVOLUTION.md) · [基準數據](evidence/README.md)
 
+開始前先按[交付複核](QUALITY.md)定義最易出錯的空間關係、實景對照和必看角度。構件已接入、面數相同仍可能出現門廊封死或植栽錯層。參考[座堂的複核與空間抽查](landmarks/stjohn.md#交付複核)。
+
 ## 1. 按構件選方法
 
 新建與精修都先做[專屬構件工法表](HYBRID.md)。網站用 Three.js 生成和裝配；Blender 精修件可離線輸出同步幾何工廠至 `close/`。K11 是可重建的示例。

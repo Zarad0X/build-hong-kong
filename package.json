@@ -18,6 +18,7 @@
     "new": "node tools/landmark.mjs new",
     "references": "node tools/landmark.mjs references",
     "inspect": "node tools/landmark.mjs inspect",
+    "review": "node tools/review.mjs",
     "compare": "node tools/landmark.mjs compare",
     "context": "node tools/landmark.mjs context",
     "thumb": "node tools/landmark.mjs thumb",

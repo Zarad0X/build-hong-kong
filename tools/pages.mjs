@@ -4,6 +4,8 @@ import {mkdir, readFile, readdir, realpath, unlink, writeFile} from "node:fs/pro
 import {join} from "node:path";
 import {fileURLToPath} from "node:url";
 import assert from "node:assert/strict";
+import {checkAll} from "./hybrid.mjs";
+import {checkReviews} from "./quality.mjs";
 import {loadRegistry} from "./registry.mjs";
 
 const base = "https://zarad0x.github.io";
@@ -13,7 +15,8 @@ const site = fileURLToPath(new URL("../site/", import.meta.url));
 const [mode, checkout] = process.argv.slice(2);
 const bundle = /^(?:landmarks\.[a-f0-9]{10}\.js|style\.[a-f0-9]{10}\.css)$/;
 
-const ids = (await loadRegistry()).map(place => place.id);
+const places = await loadRegistry();
+const ids = places.map(place => place.id);
 assert(ids.length && new Set(ids).size === ids.length, "Invalid landmark registry");
 const files = ["index.html", "icon.png", "og.jpg", ...(await readdir(site)).filter(name => bundle.test(name))];
 assert.equal(files.length, 5, "Expected one JS and one CSS bundle");
@@ -32,6 +35,8 @@ const counts = [/\b\d+(?= Hong Kong landmarks\b)/g, /(?<=Build Hong Kong places 
 
 async function sync() {
   assert(checkout, "Pass the path to the Zarad0X.github.io checkout after --");
+  await checkAll(places);
+  await checkReviews(places);
   const root = await realpath(checkout);
   const git = (...args) => execFileSync("git", args, {cwd:root, encoding:"utf8"}).trim();
   assert.equal(git("rev-parse","--show-toplevel"), root);

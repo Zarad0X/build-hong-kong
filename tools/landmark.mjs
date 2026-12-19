@@ -20,6 +20,7 @@ import {openPage, serve} from "./browser.mjs";
 import {atlasRoutes, lintRegistry, loadRegistry, reserved, root, slug, source} from "./registry.mjs";
 import {atlasContext} from "./sandbox.mjs";
 import {mapCost, newLandmark, overBudget, readBudget, sceneryOf} from "./budget.mjs";
+import {version} from "./quality.mjs";
 import {checkNote, legacyNotes} from "./notes.mjs";
 
 const read=file=>readFile(path.join(root,file),"utf8");
@@ -183,7 +184,8 @@ async function makeThumb(id){
 
 async function inspect(id){
   const place=await placeFor(id);
-  const errors=[],warnings=[],notes=[];
+  const reviewed=await version(place);
+  const errors=[],warnings=[],notes=[],captured=[];
   const lint=await lintRegistry(id);
   errors.push(...lint.errors);warnings.push(...lint.warnings);
   // The distant model's cost against tools/map-budget.json, measured in Node as npm test does.
@@ -219,10 +221,15 @@ async function inspect(id){
       await page.sleep(1200);
       await page.screenshot(path.join(root,folder,`${name}.png`));
       if(phone) return;
-      for(const view of views.slice(0,8)){
+      for(const view of views){
+        assert(/^[a-zA-Z0-9_-]+$/.test(view),"Invalid view key");
         const pressed=await page.evaluate(`(()=>{const button=document.querySelector('[data-model-view="${view}"]');button?.click();return Boolean(button);})()`);
-        if(!pressed){warnings.push(`${id}: no viewer button appeared for view "${view}".`);continue;}
+        if(!pressed){errors.push(`${id}: no viewer button appeared for view "${view}".`);continue;}
         await page.sleep(700);
+        if(!await page.evaluate(`document.querySelector('[data-model-view="${view}"]')?.getAttribute("aria-pressed")==="true"`)){
+          errors.push(`${id}: camera did not switch to ${view}.`);continue;
+        }
+        captured.push(view);
         await page.screenshot(path.join(root,folder,`view-${view}.png`));
       }
     }
@@ -279,7 +286,7 @@ async function inspect(id){
   });
 
   if(stats) judge(place,stats,warnings,notes);
-  await writeFile(path.join(root,folder,"report.json"),JSON.stringify({id,stats,errors,warnings},null,2)+"\n");
+  await writeFile(path.join(root,folder,"report.json"),JSON.stringify({id,version:reviewed,captured,stats,errors,warnings},null,2)+"\n");
 
   console.log(`\n${place.name} · ${place.english} (${id})\n`);
   for(const note of notes) console.log("  "+note);
@@ -536,6 +543,7 @@ Adjust the numbers and run again until the outline of the model sits on the outl
   const opts=options(args),[id,source]=opts._;
   assert(id&&source&&(opts.from||(opts.bearing!==undefined&&opts.distance!==undefined)),usage);
   const place=await placeFor(id);
+  const reviewed=await version(place);
   let east,south;
   if(opts.from){
     const [lng,lat]=opts.from.split(",").map(Number);
@@ -567,6 +575,8 @@ Adjust the numbers and run again until the outline of the model sits on the outl
     await openAtlas(page,url+"?map=overview",[id]);
     await writeFile(path.join(root,file),png(await page.evaluate(sideBySide(id,`data:${type};base64,${bytes.toString("base64")}`,shot))));
   });
+  // Keep only camera settings and a model version beside the local comparison.
+  await write(file+".json",JSON.stringify({id,version:reviewed,shot})+"\n");
   const stood=Math.hypot(east,south),bearing=(Math.atan2(east,-south)*180/Math.PI+360)%360;
   console.log(`${file}
   camera  ${stood.toFixed(0)} m from the centre at bearing ${facing(bearing)}, ${shot.eye} m above ground, ${shot.fov}° wide${shot.pan||shot.tilt?`, pan ${shot.pan}°, tilt ${shot.tilt}°`:""}

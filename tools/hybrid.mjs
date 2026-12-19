@@ -104,6 +104,10 @@ export function traceMeshes(id,ctx,keys){
       reports.push({factory:key,tier,instances});
     }
   }
+  for(const key of keys){
+    const [map,viewer]=reports.filter(r=>r.factory===key);
+    assert.equal(map.instances,viewer.instances,key+" has different instance counts on the close map and in the viewer.");
+  }
   return reports;
 }
 

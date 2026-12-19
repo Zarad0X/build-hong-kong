@@ -4,6 +4,7 @@ import {readFile, readdir, stat, writeFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import {join} from "node:path";
 import {loadRegistry} from "./registry.mjs";
+import {checkReviews} from "./quality.mjs";
 import {checkAll} from "./hybrid.mjs";
 import {checkNote, legacyNotes} from "./notes.mjs";
 
@@ -88,6 +89,7 @@ async function main([cmd = "find", ...args]) {
     let notes = 0;
     const places=await loadRegistry();
     const reviewed=await checkAll(places);
+    console.log((await checkReviews(places))+" versioned reviews and spatial checks passed in both close views.");
     console.log(reviewed+" method plans checked. "+(places.length-reviewed)+" unchanged legacy models excluded.");
     for (const place of places) {
       if (legacyNotes.has(place.id)) continue;

@@ -18,7 +18,7 @@ The standard is simple to state: **the model should match the real place as exac
 2. **List the facts** that evidence establishes, each with its source. That list is the specification.
 3. **Plan and build by component.** Follow [the hybrid workflow](studio/HYBRID.md) for new models and refinements, including legacy entries. Fill the `專屬構件與工法` table in the [working note](studio/templates/landmark.md). Use Three.js for measured repetition and assembly. Sculpted ornaments, irregular junctions and freeform signature pieces require Blender and must appear in both close exterior and viewer. Justify a procedural-only choice with measurements and visual comparisons. Record missing evidence or unavailable tooling as unfinished work.
 4. **Compare** the model with the real material from the same viewpoint and list every difference.
-5. **Close the differences**, and compare again.
+5. **Close the differences**, and compare again. Follow [the visual review procedure](studio/QUALITY.md). Before showing a first version, inspect the least convincing angle and fix visible errors. Check all six aspects in the note against at least three sources and three viewer angles. Record a spatial test with a local origin, direction and first-hit range in metres. The [cathedral](studio/landmarks/stjohn.md#交付複核) shows how to catch an accidentally sealed opening. New models and revisions need a current review in CI. Keep comparison images local.
 6. **Record** what it rests on, what is still unverified, and what you learned.
 
 Steps 2 to 6 live in the working note `studio/landmarks/<id>.md`, in the form of [the template](studio/templates/landmark.md); `npm run new` creates it. `npm test` checks that every evidence row has a link and every fact names its source and whether the model matches, with no 待填 placeholders left. `npm run studio -- notes <id>` runs the same check on its own.
@@ -40,6 +40,7 @@ npm run hybrid -- k11                   # inspect an existing hybrid model, then
 # After reviewing the recipe locally, use npm run hybrid -- k11 --rebuild with Blender.
 npm run compare -- blue-house photo.jpg --bearing 200 --distance 40   # a photograph beside the model
 npm run thumb -- blue-house                               # the list thumbnail
+npm run review -- blue-house                            # open shots/blue-house/review.html and record findings
 npm run ready                                             # every check CI runs, inspect, and a drafted PR description
 ```
 

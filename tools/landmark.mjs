@@ -240,7 +240,7 @@ async function inspect(id){
     async function map(name,phone,hash=`#${id}`,alone=false){
       await page.resize(phone?390:1280,phone?844:800,phone?2:1,phone);
       await page.goto("about:blank");
-      await page.goto(url+(alone?"?alone":"")+hash);
+      await page.goto(url+(alone?"?alone="+encodeURIComponent(id):"")+hash);
       if(!await page.waitFor(`document.getElementById("map").dataset.ready==="true"`,45000)){
         errors.push(`${id}: the map page did not get as far as building models.`);
         return false;

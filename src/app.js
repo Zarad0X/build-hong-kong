@@ -307,7 +307,8 @@
     }
     const city=new T.Group();
     // ?alone leaves the surrounding blocks out, so the inspect tool can photograph a landmark from the street.
-    const alone=new URLSearchParams(location.search).has("alone");
+    const inspectId=new URLSearchParams(location.search).get("alone");
+    const alone=inspectId!==null;
     city.visible=false;
     scene.add(city);
     // Unlit and outside tone mapping: the massing keeps the map's own muted palette.
@@ -435,7 +436,9 @@
     // they stand. The rest follow one at a time while the page is idle, nearest first, so
     // the opening seconds are not spent building places on the far side of the territory.
     function buildAll(done){
-      const queue=[...landmarks],total=queue.length;
+      // Only the diagnostic ?alone=<id> shot omits other hand-built landmarks.
+      // A bare ?alone retains its original behaviour of hiding generic blocks.
+      const queue=byId.has(inspectId)?[byId.get(inspectId)]:[...landmarks],total=queue.length;
       const span=place=>{
         const centre=maplibregl.MercatorCoordinate.fromLngLat(map.getCenter(),0);
         const here=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates,0);

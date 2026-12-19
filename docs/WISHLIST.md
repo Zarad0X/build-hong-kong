@@ -17,3 +17,12 @@ Places that would be good to have, in case you want a starting point. This is no
 **Everyday Hong Kong** · a public housing estate you grew up in · a wet market · a cha chaan teng street corner · a tram depot · an MTR station entrance · a footbridge network
 
 When you build something from this list, delete it here in the same pull request. What already exists is in the atlas itself and in [`src/landmarks/`](../src/landmarks/) (one folder per landmark).
+
+## 已完成 · Central
+
+| Landmark | Notes |
+|---|---|
+| [太子大廈 · Prince’s Building](https://zarad0x.github.io/build-hong-kong/?building=prince) | [製作記錄](../studio/landmarks/prince.md) |
+| [歷山大廈 · Alexandra House](https://zarad0x.github.io/build-hong-kong/?building=alexandra) | [製作記錄](../studio/landmarks/alexandra.md) |
+| [遮打大廈 · Chater House](https://zarad0x.github.io/build-hong-kong/?building=chater) | [製作記錄](../studio/landmarks/chater.md) |
+| [環球大廈 · World-Wide House](https://zarad0x.github.io/build-hong-kong/?building=worldwide) | [製作記錄](../studio/landmarks/worldwide.md) |

@@ -7,7 +7,7 @@ import {atlasContext} from "./sandbox.mjs";
 // catch a helper that is referenced but missing from a builder's bindings.
 async function loadCentral(){
   const ctx=await atlasContext();
-  for(const id of ["exchange","cfa","plaza","oldbank","ckcentre","landmark","scb","cityhall","stjohn"]) await ctx.HK_LOADER.load(id,"map");
+  for(const id of ["exchange","cfa","plaza","oldbank","ckcentre","landmark","scb","cityhall","stjohn","prince","alexandra","chater","worldwide"]) await ctx.HK_LOADER.load(id,"map");
   return ctx;
 }
 
@@ -18,7 +18,9 @@ test("Central district members exist and new footprints generate finite map geom
   assert(!places.some(p=>p.id===ctx.centralSite.id));
   for(const [id,build] of [["plaza",ctx.buildPlaza],["exchange",ctx.buildExchange],["cfa",ctx.buildCfa],
     ["oldbank",ctx.buildOldBank],["ckcentre",ctx.buildCKCentre],["landmark",ctx.buildLandmark],
-    ["scb",ctx.buildScb],["cityhall",ctx.buildCityHall],["stjohn",ctx.buildStJohn]]){
+    ["scb",ctx.buildScb],["cityhall",ctx.buildCityHall],["stjohn",ctx.buildStJohn],
+    ["prince",ctx.buildPrince],["alexandra",ctx.buildAlexandra],
+    ["chater",ctx.buildChater],["worldwide",ctx.buildWorldwide]]){
     const place=places.find(p=>p.id===id),g=build("map");
     const bounds=new ctx.THREE.Box3().setFromObject(g);
     assert(!bounds.isEmpty()&&[...bounds.min,...bounds.max].every(Number.isFinite),id);
@@ -58,4 +60,32 @@ test("Pedder Street links line up in both frames and meet the existing Exchange 
   }
   const [x,z]=toDistrict(walks[0].path[0]);
   assert(walks.slice(1).some(w=>w.height===walks[0].height&&w.path.some(([u,v])=>Math.hypot(x-u,z-v)<.25)));
+});
+
+test("World-Wide House passage keeps its deck through the bend in both map and district frames",async()=>{
+  const ctx=await loadCentral(),T=ctx.THREE;
+  const landmark=(await loadRegistry()).find(p=>p.id==="landmark");
+  const [lng,lat]=ctx.centralSite.coordinates;
+  for(const onMap of [true,false]){
+    const kit=ctx.makeLandmarkParts("landmark",onMap?"map":"district");
+    ctx.buildPedderFrontages(kit,onMap);
+    const links=kit.done({});
+    if(onMap){
+      links.rotation.y=-landmark.heading*Math.PI/180;
+      links.position.set((landmark.coordinates[0]-lng)*111319.49*Math.cos(lat*Math.PI/180),
+        0,(lat-landmark.coordinates[1])*111319.49);
+    }
+    links.updateMatrixWorld(true);
+    const path=[[1,207.48],[-4.68,207.44],[-15.13,191.98],[7.91,156.69],[14.24,147.11]];
+    const ray=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0));
+    for(let i=1;i<path.length;i++){
+      const [x,z]=path[i-1],[u,v]=path[i];
+      const samples=Math.ceil(Math.hypot(u-x,v-z)/.36);
+      for(let j=0;j<=samples;j++){
+        ray.ray.origin.set(x+(u-x)*j/samples,8,z+(v-z)*j/samples);
+        const floor=ray.intersectObject(links,true)[0]?.point.y;
+        assert(Math.abs(floor-6.79)<.05,"bridge deck missing at segment "+i+" sample "+j);
+      }
+    }
+  }
 });

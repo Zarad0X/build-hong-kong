@@ -656,3 +656,23 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [北側百葉與扶壁](<https://commons.wikimedia.org/wiki/File:HONG_KONG_20191223_130208.jpg>)
 - [側門階級](<https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_021.jpg>)
 - [書樓雨篷](<https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_020.jpg>)
+
+## 廟街牌樓 · `temple-street`
+
+- [維基百科：廟街（香港）](<https://zh.wikipedia.org/wiki/%E5%BB%9F%E8%A1%97_(%E9%A6%99%E6%B8%AF)>)
+- [佐敦道望入廟街牌樓正景（2025）](<https://commons.wikimedia.org/wiki/File:Looking_Towards_Temple_Street_from_Jordan_Road.jpg>)
+- [廟街牌樓屋頂花板與斗栱近照（2024）](<https://commons.wikimedia.org/wiki/File:Temple_Street_11-04-2024(2).jpg>)
+- [牌樓西柱聯與佐敦道入口（2024）](<https://commons.wikimedia.org/wiki/File:Temple_Street_11-04-2024(1).jpg>)
+- [牌樓東柱聯與紅磚路面（2024）](<https://commons.wikimedia.org/wiki/File:Temple_Street_11-04-2024(3).jpg>)
+- [廟街牌樓打卡座牌與東柱（2025）](<https://commons.wikimedia.org/wiki/File:HK_YTM_Jordan_%E6%B8%AF%E9%90%B5_MTR_%E4%BD%90%E6%95%A6%E9%81%93_Jordan_Road_n_Temple_Street_red_gate_June_2025_R12S_01.jpg>)
+- [牌樓背面北向對聯近照（2025）](<https://commons.wikimedia.org/wiki/File:HK_YTM_Jordan_%E6%B8%AF%E9%90%B5_MTR_%E4%BD%90%E6%95%A6%E9%81%93_Jordan_Road_n_Temple_Street_red_gate_June_2025_R12S_03.jpg>)
+- [食聚廟街夜市食檔與燈籠（2025）](<https://commons.wikimedia.org/wiki/File:HK_YTM_Jordan_%E6%B8%AF%E9%90%B5_MTR_%E4%BD%90%E6%95%A6%E9%81%93_Jordan_Road_n_Temple_Street_food_stalls_June_2025_R12S_01.jpg>)
+- [廟街內南望牌樓背面與對聯（2018）](<https://commons.wikimedia.org/wiki/File:HK_%E4%BD%90%E6%95%A6_Yau_Ma_Tei_%E5%BB%9F%E8%A1%97_Temple_Street_December_2018_SSG_09_Jordan_Road_gate_south_exit_and_entrance.jpg>)
+- [廟街東側日昌珠寶與龍將洋服（2018）](<https://commons.wikimedia.org/wiki/File:HK_%E4%BD%90%E6%95%A6_Yau_Ma_Tei_%E5%BB%9F%E8%A1%97_Temple_Street_December_2018_SSG_08.jpg>)
+- [廟街西側永旺麻雀與昌明押（2018）](<https://commons.wikimedia.org/wiki/File:HK_%E4%BD%90%E6%95%A6_Yau_Ma_Tei_%E5%BB%9F%E8%A1%97_Temple_Street_December_2018_SSG_07.jpg>)
+- [廟街南望街景與兩旁唐樓（2018）](<https://commons.wikimedia.org/wiki/File:HK_%E4%BD%90%E6%95%A6_Yau_Ma_Tei_%E5%BB%9F%E8%A1%97_Temple_Street_December_2018_SSG_04.jpg>)
+- [佐敦道九巴站與永隆藥房（2025）](<https://commons.wikimedia.org/wiki/File:HK_YTM_Jordan_%E6%B8%AF%E9%90%B5_MTR_%E4%BD%90%E6%95%A6%E9%81%93_Jordan_Road_n_Temple_Street_KMB_bus_stop_n_Wing_Lung_Pharmacy_June_2025_R12S.jpg>)
+- [德寶城與韶興大廈全高實景（2017）](<https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_124.jpg>)
+- [廟街牌樓夜市燈光實景（2013）](<https://commons.wikimedia.org/wiki/File:Mercado_en_Temple_St.,_Hong_Kong,_2013-08-11,_DD_01.JPG>)
+- [地政總署數碼正射影像](<https://portal.csdi.gov.hk/>)
+- [廟街牌樓地圖輪廓](<https://www.openstreetmap.org/way/880775624>)

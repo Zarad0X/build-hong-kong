@@ -4150,6 +4150,69 @@
     "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_021.jpg",
     "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_020.jpg"
    ]
+  },
+  {
+   "id": "temple-street",
+   "name_zh": "廟街牌樓",
+   "name_en": "Temple Street Archway",
+   "status": "draft",
+   "longitude": 114.1697374,
+   "latitude": 22.3055204,
+   "model_heading_degrees": 15.57,
+   "sources": [
+    {
+     "label": "維基百科：廟街（香港）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%BB%9F%E8%A1%97_(%E9%A6%99%E6%B8%AF)",
+     "kind": "page"
+    },
+    {
+     "label": "佐敦道望入廟街牌樓正景（2025）",
+     "url": "https://commons.wikimedia.org/wiki/File:Looking_Towards_Temple_Street_from_Jordan_Road.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "廟街牌樓屋頂花板與斗栱近照（2024）",
+     "url": "https://commons.wikimedia.org/wiki/File:Temple_Street_11-04-2024(2).jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "廟街內南望牌樓背面與對聯（2018）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%BD%90%E6%95%A6_Yau_Ma_Tei_%E5%BB%9F%E8%A1%97_Temple_Street_December_2018_SSG_09_Jordan_Road_gate_south_exit_and_entrance.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "廟街牌樓夜市燈光實景（2013）",
+     "url": "https://commons.wikimedia.org/wiki/File:Mercado_en_Temple_St.,_Hong_Kong,_2013-08-11,_DD_01.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "食聚廟街夜市食檔與燈籠（2025）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_YTM_Jordan_%E6%B8%AF%E9%90%B5_MTR_%E4%BD%90%E6%95%A6%E9%81%93_Jordan_Road_n_Temple_Street_food_stalls_June_2025_R12S_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地政總署數碼正射影像",
+     "url": "https://portal.csdi.gov.hk/",
+     "kind": "map"
+    },
+    {
+     "label": "廟街牌樓地圖輪廓",
+     "url": "https://www.openstreetmap.org/way/880775624",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Temple_Street_11-04-2024(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Temple_Street_11-04-2024(3).jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_YTM_Jordan_%E6%B8%AF%E9%90%B5_MTR_%E4%BD%90%E6%95%A6%E9%81%93_Jordan_Road_n_Temple_Street_red_gate_June_2025_R12S_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_YTM_Jordan_%E6%B8%AF%E9%90%B5_MTR_%E4%BD%90%E6%95%A6%E9%81%93_Jordan_Road_n_Temple_Street_red_gate_June_2025_R12S_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%BD%90%E6%95%A6_Yau_Ma_Tei_%E5%BB%9F%E8%A1%97_Temple_Street_December_2018_SSG_08.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%BD%90%E6%95%A6_Yau_Ma_Tei_%E5%BB%9F%E8%A1%97_Temple_Street_December_2018_SSG_07.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%BD%90%E6%95%A6_Yau_Ma_Tei_%E5%BB%9F%E8%A1%97_Temple_Street_December_2018_SSG_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_YTM_Jordan_%E6%B8%AF%E9%90%B5_MTR_%E4%BD%90%E6%95%A6%E9%81%93_Jordan_Road_n_Temple_Street_KMB_bus_stop_n_Wing_Lung_Pharmacy_June_2025_R12S.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_124.jpg"
+   ]
   }
  ]
 }

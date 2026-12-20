@@ -114,6 +114,10 @@
 
 [座堂](https://zarad0x.github.io/build-hong-kong/?building=stjohn)的方塔下有三面開敞的[門廊](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=porch)。從鋸齒細柱往內看，吊燈下面是菱紋地磚，木門在另一端。[東窗](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=east)五道長窗上方有分叉石格和圓花。門拱、窗券、東窗石格、角塔與紀念十字架由 Blender 製作，近看地圖和單體都能見到。塔高與細部尺寸按照片推定，彩窗圖像、室內、碑文和附屬樓未完整重現。
 
+## 廟街牌樓
+
+[廟街牌樓](https://zarad0x.github.io/build-hong-kong/?building=temple-street)以佐敦道與廟街南口 2024–2025 年「食聚廟街」活化後現況為本，重現 2010 年 12 月揭幕的 10.5 × 8.9 米朱紅雙柱三樓綠琉璃瓦中式牌樓及兩旁六幢實址建築（1964 年圓角韶興大廈、德寶城商業中心及四幢六層唐樓）。[牌樓正門](https://zarad0x.github.io/build-hong-kong/?building=temple-street&view=archway)與[飛簷與花板](https://zarad0x.github.io/build-hong-kong/?building=temple-street&view=roof)還原戚谷華「街 廟」金匾、雙面柱聯、龍鳳花鳥彩釉花板與 0.23 米鏤空縫；[夜市食檔](https://zarad0x.github.io/build-hong-kong/?building=temple-street&view=market)與[廟街夜市](https://zarad0x.github.io/build-hong-kong/?building=temple-street&view=night)呈現 14 座瓦頂食檔、80 盞紫金紅花燈籠、16 間內退敞開地舖及核實沿街常設商舖招牌。中樓與左右邊樓綠琉璃筒瓦飛簷、雙石柱礎、四組紅漆斗栱、四組雕花雀替、80 盞褶皺燈籠、11 層韶興圓角樓層帶與 14 頂食檔波紋瓦頂（共 118 件實例）由 Blender 製作，近看地圖和單體均可見到。牌樓未取得施工圖，鄰樓確切層高與背巷細部依多角度照片及正射影像推定。見[製作筆記](../studio/landmarks/temple-street.md)。
+
 ## 中環核心區
 
 [街區聯覽](https://zarad0x.github.io/build-hong-kong/?building=central) 把交易廣場、怡和大廈、國金二期、文華東方、終審法院、滙豐總行、中銀大廈、中國銀行大廈、長江集團中心、置地廣場、渣打銀行大廈、香港大會堂及聖約翰座堂置於同一街道平面，可由機位列往返各單體。

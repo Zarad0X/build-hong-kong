@@ -65,6 +65,8 @@ export async function verifyGeometry(place,parts){
   for(const p of parts.filter(p=>p.method==="blender")){
     const recipe=await read(p.recipe);
     assert(/\bbpy\b/.test(recipe),p.recipe+" must use Blender's Python API.");
+    assert(!/["'](?:\/usr\/|\/Library\/|\/System\/|~\/|[A-Z]:\\)/.test(recipe),
+      p.recipe+" reads a file from this machine. Load fonts with studio/tools/fonts.py so the rebuild matches everywhere.");
     assert((await definedBy(p.asset)).includes(p.factory),p.asset+" does not define window."+p.factory);
     if(bindings.has(p.factory))assert.equal(bindings.get(p.factory).asset,p.asset,"Conflicting geometry factories");
     bindings.set(p.factory,p);

@@ -1,0 +1,94 @@
+{
+  "id": "wheelock",
+  "name": "會德豐大廈",
+  "short": "會德豐",
+  "english": "Wheelock House",
+  "district": "中環",
+  "year": 1983,
+  "builder": "buildWheelock",
+  "order": 570,
+  "coordinates": [
+    114.1573223,
+    22.2820128
+  ],
+  "heading": 322.6,
+  "height": 101,
+  "breadth": 51,
+  "thumbnailVersion": 1,
+  "color": "#7e8380",
+  "shape": "銀色直肋在深色玻璃外逐層延續。入口有寬石框、上行扶梯和梯級，沿街可見中環站出口與銀行櫥窗。",
+  "credit": "畢打街 20 號",
+  "sources": [
+    [
+      "銀肋及機房",
+      "https://commons.wikimedia.org/wiki/File:HK_Wheelock_House.jpg"
+    ],
+    [
+      "入口扶梯",
+      "https://commons.wikimedia.org/wiki/File:HK_Wheelock_House_Enterance.jpg"
+    ],
+    [
+      "銀行街角",
+      "https://commons.wikimedia.org/wiki/File:HK_tram_169_tour_view_%E4%B8%AD%E7%92%B0_Central_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_Wheelock_House_Pedder_Street_Landmark_August_2020_SS2_01.jpg"
+    ],
+    [
+      "站牌與銀行",
+      "https://commons.wikimedia.org/wiki/File:HK_Central_Pedder_Street_Wheelock_House_Citibank.JPG"
+    ],
+    [
+      "外牆",
+      "https://commons.wikimedia.org/wiki/File:HK_Tram_tour_view_July_2020_SS2_1301_12.jpg"
+    ],
+    [
+      "樓層資料",
+      "https://www.luxstate.com/hk-commercial/hong-kong/central/wheelock-house"
+    ],
+    [
+      "街道",
+      "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_12_Pedder_Street_Pedder_Building_n_Wheelock_House_facades_October_2020_SS2.jpg"
+    ],
+    [
+      "地塊",
+      "https://www.openstreetmap.org/way/112685825"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "全景"
+    ],
+    [
+      "detail",
+      "銀肋與玻璃"
+    ],
+    [
+      "entrance",
+      "扶梯大堂"
+    ],
+    [
+      "street",
+      "銀行轉角"
+    ],
+    [
+      "roof",
+      "冠頂格柵"
+    ],
+    [
+      "reverse",
+      "側巷港鐵口"
+    ]
+  ],
+  "scenery": [
+    "wheelock_ground"
+  ],
+  "shadows": true,
+  "closeUp": [
+    44,
+    30,
+    78
+  ],
+  "azimuth": 0.63,
+  "focusZoom": 17.58,
+  "pinBearing": 267,
+  "focusPitch": 47
+}

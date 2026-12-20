@@ -114,6 +114,10 @@
 
 [座堂](https://zarad0x.github.io/build-hong-kong/?building=stjohn)的方塔下有三面開敞的[門廊](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=porch)。從鋸齒細柱往內看，吊燈下面是菱紋地磚，木門在另一端。[東窗](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=east)五道長窗上方有分叉石格和圓花。門拱、窗券、東窗石格、角塔與紀念十字架由 Blender 製作，近看地圖和單體都能見到。塔高與細部尺寸按照片推定，彩窗圖像、室內、碑文和附屬樓未完整重現。
 
+## 舊油麻地警署
+
+[舊油麻地警署](https://zarad0x.github.io/build-hong-kong/?building=ymt-police)按廣東道 627 號大院現況重建 1922 年 V 字形愛德華式主樓與西側 1950 年代新翼。[轉角正門](https://zarad0x.github.io/build-hong-kong/?building=ymt-police&view=portico)設凹入式半圓門廊、三角山牆與不鏽鋼「油蔴地警署」門楣；[廣東道](https://zarad0x.github.io/build-hong-kong/?building=ymt-police&view=canton)與[眾坊街](https://zarad0x.github.io/build-hong-kong/?building=ymt-police&view=publicsq)兩翼地舖騎樓全段貫通，並還原北翼東斜瓦、西平頂的屋面分界。半圓門廊簷口、三座角樓的三連窄拱與古典圓柱、四處騎樓端拱、廊內圓拱門框及門廊浮雕警察徽章由 Blender 製作，近看地圖和單體均可見到。各層標高與新翼西面、內院細部按航拍及照片比例推定，不含展館內部展品。見[製作筆記](../studio/landmarks/ymt-police.md)。
+
 ## 重慶大廈
 
 [重慶大廈](https://zarad0x.github.io/build-hong-kong/?building=chungking)以彌敦道 36–44 號 2011 年翻新後的現況重建三層 L 形商業基座與五座十七層塔樓（面向彌敦道的 H 形 A 座及後方兩對十字形 B–E 座）。[正門](https://zarad0x.github.io/build-hong-kong/?building=chungking&view=entrance)設六拼板墨綠黑麻石門罩、立體楷書金字、十四盞筒燈與 18 米深地面商場通廊；[重慶站入口](https://zarad0x.github.io/build-hong-kong/?building=chungking&view=cke)保留並列雙扶手電梯、慶方地庫口、全線常設商戶招牌、中央 LED 屏及深挑簷商舖；[北側後巷](https://zarad0x.github.io/build-hong-kong/?building=chungking&view=alley)配置冷氣支架與排風槽。黑麻石門罩、3D 楷書金字與銅框、南北角燈箱桁架、雙扶手電梯、波浪帳篷及後巷冷氣機架由 Blender 製作，近看地圖和單體均可見到。各層實測淨高與東側後巷細部按照片及航拍推定，會更換的 LED 商業廣告與花卉海報採原創佔位圖。見[製作筆記](../studio/landmarks/chungking.md)。

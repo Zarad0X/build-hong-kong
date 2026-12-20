@@ -114,6 +114,10 @@
 
 [座堂](https://zarad0x.github.io/build-hong-kong/?building=stjohn)的方塔下有三面開敞的[門廊](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=porch)。從鋸齒細柱往內看，吊燈下面是菱紋地磚，木門在另一端。[東窗](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=east)五道長窗上方有分叉石格和圓花。門拱、窗券、東窗石格、角塔與紀念十字架由 Blender 製作，近看地圖和單體都能見到。塔高與細部尺寸按照片推定，彩窗圖像、室內、碑文和附屬樓未完整重現。
 
+## 蘭桂坊
+
+[蘭桂坊](https://zarad0x.github.io/build-hong-kong/?building=lkf)按蘭桂坊 1–22 號及德己立街 24–62 號的 L 形雙向斜坡街區肌理重建 1983 年起成型的酒吧巷弄與 2015 年重建的加州大廈。[德己立街口](https://zarad0x.github.io/build-hong-kong/?building=lkf&view=gateway)重現花檔、棕櫚樹、雙柱箭嘴路牌與加州大廈轉角露天酒吧；[加州大廈正門](https://zarad0x.github.io/build-hong-kong/?building=lkf&view=canopy)設七級石梯與弧形銅雨篷；[L 形斜巷](https://zarad0x.github.io/build-hong-kong/?building=lkf&view=alley)及[夜景](https://zarad0x.github.io/build-hong-kong/?building=lkf&view=night)呈現紅磚斜道、蘭桂樓、昌隆商業大廈、協興大廈、好利商業大廈與 17 層金色燈帶及星光幕牆。弧形入口雨篷、九座復古捲草街燈、十六支護柱、兩座箭嘴路牌框座與八組波浪雨篷由 Blender 製作，近看地圖和單體均可見到。各棟確切層高與後巷窗格為比例推定，沿街酒吧常設招牌依 2022–2023 實景還原，節慶大看板維持原創佔位。見[製作筆記](../studio/landmarks/lkf.md)。
+
 ## 中環核心區
 
 [街區聯覽](https://zarad0x.github.io/build-hong-kong/?building=central) 把交易廣場、怡和大廈、國金二期、文華東方、終審法院、滙豐總行、中銀大廈、中國銀行大廈、長江集團中心、置地廣場、渣打銀行大廈、香港大會堂及聖約翰座堂置於同一街道平面，可由機位列往返各單體。

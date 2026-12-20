@@ -4150,6 +4150,71 @@
     "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_021.jpg",
     "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_020.jpg"
    ]
+  },
+  {
+   "id": "lkf",
+   "name_zh": "蘭桂坊",
+   "name_en": "Lan Kwai Fong",
+   "status": "draft",
+   "longitude": 114.1555091,
+   "latitude": 22.2807633,
+   "model_heading_degrees": 142.8,
+   "sources": [
+    {
+     "label": "蘭桂坊街口（2023）",
+     "url": "https://commons.wikimedia.org/wiki/File:Lan_Kwai_Fong_27-12-2023(1).jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "加州大廈正門（2023）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_D%27Aguilar_Street_California_Tower_February_2023_SS2_03.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "加州大廈夜景（2015）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Central_LKF_night_Carlifornia_Tower_facade_Lan_Kwai_Fong_32_D%27Aguilar_Street_June_2015_PM.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "斜巷紅磚路面（2023）",
+     "url": "https://commons.wikimedia.org/wiki/File:Lan_Kwai_Fong_27-12-2023(11).jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "昌隆商業大廈（2023）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_February_2023_SS2_27.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "OSM 街道輪廓",
+     "url": "https://www.openstreetmap.org/way/148461503",
+     "kind": "map"
+    },
+    {
+     "label": "OSM 加州大廈",
+     "url": "https://www.openstreetmap.org/way/1328291079",
+     "kind": "map"
+    },
+    {
+     "label": "地政總署正射影像",
+     "url": "https://portal.csdi.gov.hk/",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_D%27Aguilar_Street_California_Tower_February_2023_SS2_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%8A%A0%E5%B7%9E%E5%A4%A7%E5%BB%88_Carlifornia_Tower_facade_Dec-2015_DSC.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_LKF_night_Carlifornia_Tower_blue_sky_Lan_Kwai_Fong_D%27Aguilar_Street_June_2015_DSC.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_LKF_night_Carlifornia_Tower_Lan_Kwai_Fong_Street_32_D%27Aguilar_Street_June_2015_PM.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_February_2023_SS2_29.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_5-6_Lan_Kwai_Fong_House_name_sign_walk-up_building_Dec-2015_DSC.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_February_2023_SS2_28.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_February_2023_SS2_30.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_May_2022_SS2_08.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_February_2023_SS2_25.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_February_2023_SS2_12.jpg"
+   ]
   }
  ]
 }

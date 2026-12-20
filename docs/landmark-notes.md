@@ -114,6 +114,10 @@
 
 [座堂](https://zarad0x.github.io/build-hong-kong/?building=stjohn)的方塔下有三面開敞的[門廊](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=porch)。從鋸齒細柱往內看，吊燈下面是菱紋地磚，木門在另一端。[東窗](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=east)五道長窗上方有分叉石格和圓花。門拱、窗券、東窗石格、角塔與紀念十字架由 Blender 製作，近看地圖和單體都能見到。塔高與細部尺寸按照片推定，彩窗圖像、室內、碑文和附屬樓未完整重現。
 
+## 舊油麻地警署
+
+[舊油麻地警署](https://zarad0x.github.io/build-hong-kong/?building=ymt-police)按廣東道 627 號大院現況重建 1922 年 V 字形愛德華式主樓與西側 1950 年代新翼。[轉角正門](https://zarad0x.github.io/build-hong-kong/?building=ymt-police&view=portico)設凹入式半圓門廊、三角山牆與不鏽鋼「油蔴地警署」門楣；[廣東道](https://zarad0x.github.io/build-hong-kong/?building=ymt-police&view=canton)與[眾坊街](https://zarad0x.github.io/build-hong-kong/?building=ymt-police&view=publicsq)兩翼地舖騎樓全段貫通，並還原北翼東斜瓦、西平頂的屋面分界。半圓門廊簷口、三座角樓的三連窄拱與古典圓柱、四處騎樓端拱、廊內圓拱門框及門廊浮雕警察徽章由 Blender 製作，近看地圖和單體均可見到。各層標高與新翼西面、內院細部按航拍及照片比例推定，不含展館內部展品。見[製作筆記](../studio/landmarks/ymt-police.md)。
+
 ## 中環核心區
 
 [街區聯覽](https://zarad0x.github.io/build-hong-kong/?building=central) 把交易廣場、怡和大廈、國金二期、文華東方、終審法院、滙豐總行、中銀大廈、中國銀行大廈、長江集團中心、置地廣場、渣打銀行大廈、香港大會堂及聖約翰座堂置於同一街道平面，可由機位列往返各單體。

@@ -656,3 +656,23 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [北側百葉與扶壁](<https://commons.wikimedia.org/wiki/File:HONG_KONG_20191223_130208.jpg>)
 - [側門階級](<https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_021.jpg>)
 - [書樓雨篷](<https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_020.jpg>)
+
+## 香港國際機場一號客運大樓 · `hkia`
+
+- [Foster + Partners 項目頁](<https://www.fosterandpartners.com/projects/hong-kong-international-airport>)
+- [SteelConstruction 拱頂規格](<https://www.steelconstruction.info/Hong_Kong_International_Airport>)
+- [機場管理局官方資料](<https://www.hongkongairport.com/tc/airport-guide/facilities-services/facilities-services.page>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/772085062>)
+- [天際走廊地圖輪廓](<https://www.openstreetmap.org/way/765431137>)
+- [地政總署航空照片](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/18/214037/114394.png>)
+- [東大堂高架落客外觀](<https://commons.wikimedia.org/wiki/File:HongKongInternationalAirportTerminal1Exterior.jpg>)
+- [俯瞰東大堂與拱頂](<https://commons.wikimedia.org/wiki/File:Hong_Kong_International_Airport_-_panoramio.jpg>)
+- [暢航路落客區與 T1 Zone 招牌](<https://commons.wikimedia.org/wiki/File:A_View_of_Hong_Kong_Airport.JPG>)
+- [落客行人道與拱底實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_International_Airport_-_panoramio_(6).jpg>)
+- [離港大堂玻璃門廳招牌](<https://commons.wikimedia.org/wiki/File:HK_International_Airport_sign.jpg>)
+- [T1 一號客運大樓入口燈箱](<https://commons.wikimedia.org/wiki/File:Hong_Kong_International_Airport_Terminal_1_sign_2023.jpg>)
+- [停機坪西翼與登機橋](<https://commons.wikimedia.org/wiki/File:HKG_terminal_2013-08-17.JPG>)
+- [南空俯瞰中央廊與 Y 形西翼](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Internatinal_Airport_from_Air(Chek_Lap_Kok,%E9%A6%99%E6%B8%AF%E5%9C%8B%E9%9A%9B%E7%A9%BA%E6%B8%AF)_-_panoramio.jpg>)
+- [南側客運廊幕牆黃昏實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_International_Airport_Terminal_1_25-11-2025.jpg>)
+- [離境登記大堂內部](<https://commons.wikimedia.org/wiki/File:Hong_Kong_International_Airport_check_in_counter_23-04-2025.jpg>)
+- [夜間客運廊拱頂與閘口燈箱](<https://commons.wikimedia.org/wiki/File:HKG_T1_late_at_night_20240323004129.jpg>)

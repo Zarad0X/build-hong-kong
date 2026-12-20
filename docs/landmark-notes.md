@@ -114,6 +114,10 @@
 
 [座堂](https://zarad0x.github.io/build-hong-kong/?building=stjohn)的方塔下有三面開敞的[門廊](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=porch)。從鋸齒細柱往內看，吊燈下面是菱紋地磚，木門在另一端。[東窗](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=east)五道長窗上方有分叉石格和圓花。門拱、窗券、東窗石格、角塔與紀念十字架由 Blender 製作，近看地圖和單體都能見到。塔高與細部尺寸按照片推定，彩窗圖像、室內、碑文和附屬樓未完整重現。
 
+## 香港國際機場一號客運大樓
+
+[香港國際機場一號客運大樓](https://zarad0x.github.io/build-hong-kong/?building=hkia)按 1:1 真實尺度重現 Foster + Partners 與 Ove Arup 設計、1998 年啟用的 1.31 公里 Y 形客運大樓現況（含 2019 年北側菱形天窗擴建及 2022 年啟用之 28 米淨空「天際走廊」），全棟嚴格服從 129 組統一 36 米 1:6 平行桶形拱頂網格。[離港落客高架](https://zarad0x.github.io/build-hong-kong/?building=hkia&view=dropoff)與[入口與懸挑雨棚](https://zarad0x.github.io/build-hong-kong/?building=hkia&view=canopy)呈現東大堂九連 28.5 米懸挑圓鼻拱頂、暢航路高架車道、四區蝶形張拉膜雨棚及雙語常設航廈標牌；[離境大堂內部](https://zarad0x.github.io/build-hong-kong/?building=hkia&view=checkin)展現 L7 登記行段 A–K、拱頂鋼格桁架與 Y 形柱頭；[中央廊與天際走廊](https://zarad0x.github.io/build-hong-kong/?building=hkia&view=concourse)、[西翼 Y 形分叉](https://zarad0x.github.io/build-hong-kong/?building=hkia&view=westy)及[夜間燈光](https://zarad0x.github.io/build-hong-kong/?building=hkia&view=night)涵蓋 245 米橫跨滑行道的天際走廊與全數 48 個閘口 97 支登機橋。9 具懸挑圓鼻拱殼、88 組拱頂鋼格桁架與雙翼反射板、24 組蝶形張拉膜雨棚、97 支鉸接伸縮登機橋及 84 組四向分叉鋼管 Y 形柱頭（共 302 件實例）由 Blender 製作，近看地圖和單體均可見到。屋面結構厚度與 L1–L4 行李底層依航拍與照片尺度推算，西北臂外緣由地政總署 Z17 航拍與西南臂對稱核實。見[製作筆記](../studio/landmarks/hkia.md)。
+
 ## 中環核心區
 
 [街區聯覽](https://zarad0x.github.io/build-hong-kong/?building=central) 把交易廣場、怡和大廈、國金二期、文華東方、終審法院、滙豐總行、中銀大廈、中國銀行大廈、長江集團中心、置地廣場、渣打銀行大廈、香港大會堂及聖約翰座堂置於同一街道平面，可由機位列往返各單體。

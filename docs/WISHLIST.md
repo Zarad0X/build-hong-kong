@@ -10,7 +10,7 @@ Places that would be good to have, in case you want a starting point. This is no
 
 **Kowloon** · 重慶大廈 Chungking Mansions · 廟街牌樓 Temple Street · 油麻地戲院 Yau Ma Tei Theatre · 朗豪坊 Langham Place · 香港西九龍站 West Kowloon Station · 香港科學館 Science Museum · 理大賽馬會創新樓 PolyU Innovation Tower · 九龍寨城公園 Kowloon Walled City Park · 志蓮淨苑 Chi Lin Nunnery · 啟德郵輪碼頭 Kai Tak Cruise Terminal · 獅子山 Lion Rock
 
-**New Territories and the islands** · 香港科技大學 HKUST · 香港中文大學 CUHK · 沙田馬場 Sha Tin Racecourse · 萬佛寺 Ten Thousand Buddhas Monastery · 車公廟 Che Kung Temple · 慈山寺 Tsz Shan Monastery · 香港科學園 Science Park · 香港國際機場一號客運大樓 HKIA Terminal 1 · 昂坪 360 Ngong Ping 360 · 寶蓮禪寺 Po Lin Monastery · 昂船洲大橋 Stonecutters Bridge · 汀九橋 Ting Kau Bridge · 長洲 Cheung Chau waterfront
+**New Territories and the islands** · 香港科技大學 HKUST · 香港中文大學 CUHK · 沙田馬場 Sha Tin Racecourse · 萬佛寺 Ten Thousand Buddhas Monastery · 車公廟 Che Kung Temple · 慈山寺 Tsz Shan Monastery · 香港科學園 Science Park · 昂坪 360 Ngong Ping 360 · 寶蓮禪寺 Po Lin Monastery · 昂船洲大橋 Stonecutters Bridge · 汀九橋 Ting Kau Bridge · 長洲 Cheung Chau waterfront
 
 **The south side** · 淺水灣影灣園 The Repulse Bay · 美利樓 Murray House · 香港仔避風塘 Aberdeen Typhoon Shelter · 海洋公園 Ocean Park
 

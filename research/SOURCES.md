@@ -679,6 +679,25 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [舊翼主樓輪廓](<https://www.openstreetmap.org/way/160323973>)
 - [新翼大樓輪廓](<https://www.openstreetmap.org/way/160323971>)
 
+## 重慶大廈 · `chungking`
+
+- [北京道望正立面全貌（2024）](<https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%8C%97%E4%BA%AC%E9%81%93_Peking_Road_Nathan_Road_Chung_King_Building_facade_April_2024_R12S.jpg>)
+- [彌敦道基座與正門（2024）](<https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E9%87%8D%E6%85%B6%E5%A4%A7%E5%BB%88_ChungKing_Mansions_October_2024_R12S_01.jpg>)
+- [正門與彌敦道斑馬線（2024）](<https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_Chung_King_Mansion_September_2024_R12S_11.jpg>)
+- [北京道正中立面對照（2022）](<https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%8C%97%E4%BA%AC%E9%81%93_Peking_Road_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E9%87%8D%E6%85%B6%E5%A4%A7%E5%BB%88_Chungking_Mansion_December_2022_Px3_01.jpg>)
+- [彌敦道斜角與角位燈箱架（2023）](<https://commons.wikimedia.org/wiki/File:HK_YTM_%E4%B9%9D%E9%BE%8D%E5%B7%B4%E5%A3%AB_KMBus_6_tour_view_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_February_2023_Px3_07_Chungking_Mansion.jpg>)
+- [正門黑麻石金字牌匾近照（2021）](<https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E9%87%8D%E6%85%B6%E5%A4%A7%E5%BB%88_ChungKing_Mansion_name_sign_May_2021_SS2.jpg>)
+- [重慶站雙扶手梯入口近照（2021）](<https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E9%87%8D%E6%85%B6%E5%A4%A7%E5%BB%88_ChungKing_Mansion_May_2021_SS2_03.jpg>)
+- [彌敦道夜景與燈箱（2018）](<https://commons.wikimedia.org/wiki/File:Nightscape_of_Chung_king_mansions.jpg>)
+- [北側後巷冷氣支架與排風槽（2013）](<https://commons.wikimedia.org/wiki/File:2013-08-07-chungking-mansion-10.jpg>)
+- [高空鳥瞰五座塔樓與天台（2013）](<https://commons.wikimedia.org/wiki/File:13-08-08-hongkong-by-RalfR-Panorama2.jpg>)
+- [地面商場通廊內景（2013）](<https://commons.wikimedia.org/wiki/File:13-08-08-hongkong-by-RalfR-118.jpg>)
+- [維基數據 Q943856](<https://www.wikidata.org/wiki/Q943856>)
+- [地政總署數碼正射影像](<https://portal.csdi.gov.hk/>)
+- [基座輪廓（OSM way 39315991）](<https://www.openstreetmap.org/way/39315991>)
+- [A座輪廓（OSM way 223292956）](<https://www.openstreetmap.org/way/223292956>)
+- [B–E座輪廓（OSM ways 223292961–223292970）](<https://www.openstreetmap.org/way/223292961>)
+
 ## 太子大廈 · Prince’s Building
 
 - [廣場望向太子](<https://commons.wikimedia.org/wiki/File:%E5%A4%AA%E5%AD%90%E5%A4%A7%E5%BB%88_Prince%27s_Building_%28Vertical%29%2C_2018.jpg>)

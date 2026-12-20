@@ -4150,6 +4150,80 @@
     "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_021.jpg",
     "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_020.jpg"
    ]
+  },
+  {
+   "id": "chungking",
+   "name_zh": "重慶大廈",
+   "name_en": "Chungking Mansions",
+   "status": "draft",
+   "longitude": 114.1728845,
+   "latitude": 22.2964084,
+   "model_heading_degrees": 85.98,
+   "sources": [
+    {
+     "label": "北京道望正立面全貌（2024）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%8C%97%E4%BA%AC%E9%81%93_Peking_Road_Nathan_Road_Chung_King_Building_facade_April_2024_R12S.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "彌敦道基座與正門（2024）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E9%87%8D%E6%85%B6%E5%A4%A7%E5%BB%88_ChungKing_Mansions_October_2024_R12S_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "正門黑麻石金字牌匾近照（2021）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E9%87%8D%E6%85%B6%E5%A4%A7%E5%BB%88_ChungKing_Mansion_name_sign_May_2021_SS2.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "重慶站雙扶手梯入口近照（2021）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E9%87%8D%E6%85%B6%E5%A4%A7%E5%BB%88_ChungKing_Mansion_May_2021_SS2_03.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "北側後巷冷氣支架與排風槽（2013）",
+     "url": "https://commons.wikimedia.org/wiki/File:2013-08-07-chungking-mansion-10.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "高空鳥瞰五座塔樓與天台（2013）",
+     "url": "https://commons.wikimedia.org/wiki/File:13-08-08-hongkong-by-RalfR-Panorama2.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地政總署數碼正射影像",
+     "url": "https://portal.csdi.gov.hk/",
+     "kind": "map"
+    },
+    {
+     "label": "基座輪廓（OSM way 39315991）",
+     "url": "https://www.openstreetmap.org/way/39315991",
+     "kind": "map"
+    },
+    {
+     "label": "A座輪廓（OSM way 223292956）",
+     "url": "https://www.openstreetmap.org/way/223292956",
+     "kind": "map"
+    },
+    {
+     "label": "B–E座輪廓（OSM ways 223292961–223292970）",
+     "url": "https://www.openstreetmap.org/way/223292961",
+     "kind": "map"
+    },
+    {
+     "label": "維基數據 Q943856",
+     "url": "https://www.wikidata.org/wiki/Q943856",
+     "kind": "page"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_Chung_King_Mansion_September_2024_R12S_11.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%8C%97%E4%BA%AC%E9%81%93_Peking_Road_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E9%87%8D%E6%85%B6%E5%A4%A7%E5%BB%88_Chungking_Mansion_December_2022_Px3_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_YTM_%E4%B9%9D%E9%BE%8D%E5%B7%B4%E5%A3%AB_KMBus_6_tour_view_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_February_2023_Px3_07_Chungking_Mansion.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nightscape_of_Chung_king_mansions.jpg",
+    "https://commons.wikimedia.org/wiki/File:13-08-08-hongkong-by-RalfR-118.jpg"
+   ]
   }
  ]
 }

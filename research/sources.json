@@ -4150,6 +4150,83 @@
     "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_021.jpg",
     "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_020.jpg"
    ]
+  },
+  {
+   "id": "goldfish",
+   "name_zh": "金魚街（通菜街北段）",
+   "name_en": "Goldfish Market (Tung Choi Street North)",
+   "status": "draft",
+   "longitude": 114.1699034,
+   "latitude": 22.322538,
+   "model_heading_degrees": 349.44,
+   "sources": [
+    {
+     "label": "維基百科：金魚街",
+     "url": "https://zh.wikipedia.org/wiki/%E9%87%91%E9%AD%9A%E8%A1%97",
+     "kind": "page"
+    },
+    {
+     "label": "弼街49號轉角唐樓實景（2018）",
+     "url": "https://commons.wikimedia.org/wiki/File:%E6%97%BA%E8%A7%92%E5%BC%BC%E8%A1%97_43-49_%E8%99%9F_43-49_Bute_Street_%E9%87%91%E8%8F%AF%E5%86%B0%E5%BB%B3_Kam_Wah_Cafe_%E9%80%9A%E8%8F%9C%E8%A1%97_Tung_Choi_Street,_2018.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "通菜街175A水族地舖實景（2017）",
+     "url": "https://commons.wikimedia.org/wiki/File:Goldfish_street_shop.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "通菜街北段路牌與水族店（2012）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Mong_Kok_Bute_Street_evening_173_Tung_Choi_Street_name_sign_Golden_fish_shop_Sept-2012.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "金魚膠袋鐵網架近照（2021）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E5%BC%BC%E8%A1%97_Bute_Street_aquarium_shop_%E9%80%9A%E8%8F%9C%E8%A1%97_Tung_Choi_Street_plastic_bags_goldenfish_market_September_2021_SS2_27.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "通菜街北段街景與路面（2025）",
+     "url": "https://commons.wikimedia.org/wiki/File:Tung_Choi_Street_2025.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地政總署數碼正射影像",
+     "url": "https://portal.csdi.gov.hk/",
+     "kind": "map"
+    },
+    {
+     "label": "弼街49號地圖輪廓",
+     "url": "https://www.openstreetmap.org/way/388818440",
+     "kind": "map"
+    },
+    {
+     "label": "通菜街177-179號地圖輪廓",
+     "url": "https://www.openstreetmap.org/way/388818455",
+     "kind": "map"
+    },
+    {
+     "label": "榮英樓地圖輪廓",
+     "url": "https://www.openstreetmap.org/way/388818475",
+     "kind": "map"
+    },
+    {
+     "label": "明發大廈地圖輪廓",
+     "url": "https://www.openstreetmap.org/way/388818457",
+     "kind": "map"
+    },
+    {
+     "label": "國佳大廈地圖輪廓",
+     "url": "https://www.openstreetmap.org/way/746310398",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E5%BC%BC%E8%A1%97_Bute_Street_aquarium_shop_%E9%80%9A%E8%8F%9C%E8%A1%97_Tung_Choi_Street_plastic_bags_goldenfish_market_September_2021_SS2_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E5%BC%BC%E8%A1%97_Bute_Street_aquarium_shop_%E9%80%9A%E8%8F%9C%E8%A1%97_Tung_Choi_Street_plastic_bags_goldenfish_market_September_2021_SS2_26.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Goldfish_Market.jpg"
+   ]
   }
  ]
 }

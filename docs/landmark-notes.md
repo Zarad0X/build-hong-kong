@@ -114,6 +114,10 @@
 
 [座堂](https://zarad0x.github.io/build-hong-kong/?building=stjohn)的方塔下有三面開敞的[門廊](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=porch)。從鋸齒細柱往內看，吊燈下面是菱紋地磚，木門在另一端。[東窗](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=east)五道長窗上方有分叉石格和圓花。門拱、窗券、東窗石格、角塔與紀念十字架由 Blender 製作，近看地圖和單體都能見到。塔高與細部尺寸按照片推定，彩窗圖像、室內、碑文和附屬樓未完整重現。
 
+## 金魚街（通菜街北段）
+
+[金魚街](https://zarad0x.github.io/build-hong-kong/?building=goldfish)重建旺角通菜街 160–187 號及弼街 45–55 號核心街段，涵蓋 1959–1970 年代八幢六至十二層唐樓與綜合商住樓。[弼街轉角](https://zarad0x.github.io/build-hong-kong/?building=goldfish&view=corner)還原弼街 49 號淡粉灰流線型圓角唐樓、明發大廈圓角及榮英樓中央天井；[魚袋與水族缸](https://zarad0x.github.io/build-hong-kong/?building=goldfish&view=shopfront)及[長廊](https://zarad0x.github.io/build-hong-kong/?building=goldfish&view=corridor)展現兩側 18 間內退敞開的水族地舖、三層發光魚缸牆、鐵網懸掛水袋與雙柱「通菜街 175A-229」路牌。1,120 隻充氣透明金魚袋與袋內立體扇尾金魚、13 層圓弧露台、18 幅波浪條紋伸縮篷與 13 組伸出式招牌鋼架由 Blender 製作，近看地圖和單體均可見到。各樓實測層高與背巷細部為推定，沿街常設水族與茶室店牌依實景照片還原。見[製作筆記](../studio/landmarks/goldfish.md)。
+
 ## 中環核心區
 
 [街區聯覽](https://zarad0x.github.io/build-hong-kong/?building=central) 把交易廣場、怡和大廈、國金二期、文華東方、終審法院、滙豐總行、中銀大廈、中國銀行大廈、長江集團中心、置地廣場、渣打銀行大廈、香港大會堂及聖約翰座堂置於同一街道平面，可由機位列往返各單體。

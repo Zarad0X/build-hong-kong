@@ -656,3 +656,21 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [北側百葉與扶壁](<https://commons.wikimedia.org/wiki/File:HONG_KONG_20191223_130208.jpg>)
 - [側門階級](<https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_021.jpg>)
 - [書樓雨篷](<https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_020.jpg>)
+
+## 金魚街（通菜街北段） · `goldfish`
+
+- [維基百科：金魚街](<https://zh.wikipedia.org/wiki/%E9%87%91%E9%AD%9A%E8%A1%97>)
+- [弼街49號轉角唐樓實景（2018）](<https://commons.wikimedia.org/wiki/File:%E6%97%BA%E8%A7%92%E5%BC%BC%E8%A1%97_43-49_%E8%99%9F_43-49_Bute_Street_%E9%87%91%E8%8F%AF%E5%86%B0%E5%BB%B3_Kam_Wah_Cafe_%E9%80%9A%E8%8F%9C%E8%A1%97_Tung_Choi_Street,_2018.jpg>)
+- [通菜街175A水族地舖實景（2017）](<https://commons.wikimedia.org/wiki/File:Goldfish_street_shop.jpg>)
+- [通菜街北段路牌與水族店（2012）](<https://commons.wikimedia.org/wiki/File:HK_Mong_Kok_Bute_Street_evening_173_Tung_Choi_Street_name_sign_Golden_fish_shop_Sept-2012.JPG>)
+- [金魚街鐵網水袋與魚缸實景（2021）](<https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E5%BC%BC%E8%A1%97_Bute_Street_aquarium_shop_%E9%80%9A%E8%8F%9C%E8%A1%97_Tung_Choi_Street_plastic_bags_goldenfish_market_September_2021_SS2_02.jpg>)
+- [金魚膠袋鐵網架近照（2021）](<https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E5%BC%BC%E8%A1%97_Bute_Street_aquarium_shop_%E9%80%9A%E8%8F%9C%E8%A1%97_Tung_Choi_Street_plastic_bags_goldenfish_market_September_2021_SS2_27.jpg>)
+- [三層藍光水族缸舖面（2021）](<https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E5%BC%BC%E8%A1%97_Bute_Street_aquarium_shop_%E9%80%9A%E8%8F%9C%E8%A1%97_Tung_Choi_Street_plastic_bags_goldenfish_market_September_2021_SS2_26.jpg>)
+- [通菜街北段街景與路面（2025）](<https://commons.wikimedia.org/wiki/File:Tung_Choi_Street_2025.jpg>)
+- [金魚水袋細部近照（2019）](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Goldfish_Market.jpg>)
+- [地政總署數碼正射影像](<https://portal.csdi.gov.hk/>)
+- [弼街49號地圖輪廓](<https://www.openstreetmap.org/way/388818440>)
+- [通菜街177-179號地圖輪廓](<https://www.openstreetmap.org/way/388818455>)
+- [榮英樓地圖輪廓](<https://www.openstreetmap.org/way/388818475>)
+- [明發大廈地圖輪廓](<https://www.openstreetmap.org/way/388818457>)
+- [國佳大廈地圖輪廓](<https://www.openstreetmap.org/way/746310398>)

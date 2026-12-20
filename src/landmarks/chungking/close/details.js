@@ -231,13 +231,13 @@ window.chungkingDetails=(kit,R)=>{
     c.fillText("香港城市文化季",W*0.83,H*0.33,W*0.25);
     c.fillStyle="#ffffff"; c.font="bold 34px sans-serif";
     c.fillText("KOWLOON NIGHT MARKET",W*0.83,H*0.56,W*0.25);
-    // Authentic royal-blue bottom scrolling news & weather ticker strip (02_oct2024_front.jpg & 13_nightscape.jpg)
+    // Royal-blue ticker strip as in 02_oct2024_front.jpg; its news and weather change, so the text is an original placeholder
     c.fillStyle="#0d3ea8"; c.fillRect(0,H*0.82,W,H*0.18);
     c.fillStyle="#d81b38"; c.fillRect(0,H*0.82,110,H*0.18);
     c.fillStyle="#ffffff"; c.font="bold 28px sans-serif";
-    c.fillText("即時",55,H*0.91,96);
+    c.fillText("尖沙咀",55,H*0.91,96);
     c.font="bold 28px sans-serif";
-    c.fillText("【天文台天氣】氣溫 26°C  濕度 74%  紫外線指數：中  |  【尖沙咀】彌敦道交通暢順  |  TSIM SHA TSUI LIVE DISPLAY",W*0.535,H*0.91,W*0.88);
+    c.fillText("彌敦道 36–44 號  ·  重慶大廈  ·  CHUNGKING MANSIONS  ·  NATHAN ROAD  ·  TSIM SHA TSUI",W*0.535,H*0.91,W*0.88);
   },0.56,1536,320);
   neonMats.push(giantLedMat);
 

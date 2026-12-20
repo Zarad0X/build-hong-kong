@@ -12,28 +12,14 @@ import bmesh
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from export_mesh import write_mesh
+from fonts import font_path
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
-ZH_FONT_CANDIDATES = [
-    "/usr/share/fonts/truetype/arphic/ukai.ttc",
-    "/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc",
-]
-EN_FONT_CANDIDATES = [
-    "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
-]
-
-
-def load_font(candidates):
-    for p in candidates:
-        if Path(p).exists():
-            return bpy.data.fonts.load(p)
-    raise RuntimeError("No suitable serif font found for portal_sign.py")
-
-
-zh_font = load_font(ZH_FONT_CANDIDATES)
-en_font = load_font(EN_FONT_CANDIDATES)
+# Pinned open-licence fonts (see studio/tools/fonts.py); never a system path,
+# so the rebuild is identical on every machine.
+zh_font = bpy.data.fonts.load(str(font_path("lxgw-wenkai-medium")))
+en_font = bpy.data.fonts.load(str(font_path("liberation-serif-bold")))
 
 mesh_objs = []
 
@@ -78,7 +64,7 @@ def add_text_row(text, font, size, u_center, y_base, d_face, extrude, space_char
 # Matches 09_may2021_sign.jpg proportions:
 #   Top line: "重 慶 大 廈" in bold Kai calligraphy spanning ~5.1 m wide, ~0.85 m tall (y = 0.88..1.74)
 #   Bottom line: "CHUNGKING MANSIONS" in bold Roman serif capitals spanning ~5.8 m wide, ~0.40 m tall (y = 0.29..0.69)
-add_text_row("重 慶 大 廈", zh_font, size=1.00, u_center=0.0, y_base=0.92, d_face=1.595, extrude=0.045, space_char=1.08, res_u=1, offset=0.012)
+add_text_row("重 慶 大 廈", zh_font, size=1.22, u_center=0.0, y_base=0.77, d_face=1.595, extrude=0.045, space_char=1.215, res_u=1, offset=0.012)
 add_text_row("CHUNGKING MANSIONS", en_font, size=0.58, u_center=0.0, y_base=0.29, d_face=1.595, extrude=0.036, space_char=1.10, res_u=1, offset=0.0)
 
 # 2. Build beveled brass perimeter border moldings, jamb trim bars, and 14 soffit downlight bezel rings

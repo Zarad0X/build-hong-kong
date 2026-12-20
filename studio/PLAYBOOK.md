@@ -81,7 +81,7 @@
 
 **現有生成器**　每個地標是一個資料夾 `src/landmarks/<id>/`。[loader.js](../src/loader.js) 先下載腳本，`buildHongKongLandmark(id, detail)` 再同步回傳 Group。地圖傳 `"map"`，單體預設省略第二個參數。只有近景和單體用的腳本放 `close/`。`npm run new` 會建立資料夾、登記資料、生成器和縮圖佔位，不改共用檔案。視角按鈕、不可點選群組與陰影寫在[登記欄位](../docs/architecture.md#登記欄位)的 `views`、`scenery`、`shadows`，鏡頭寫在生成器的 `detailViews`，不需要改 [app.js](../src/app.js)。用 `?building=<id>&view=<view>` 驗直達，用 `#<id>` 驗地圖選中。
 
-**現行 Blender 工法**　用 [export_mesh.py](tools/export_mesh.py) 和 [K11 重建腳本](tools/k11-arch.py) 匯出同步網格，依[驗收流程](HYBRID.md#驗收與交接)測試兩個近景、同機位差異與本機重建。只用 Blender 渲染不能算完成。
+**現行 Blender 工法**　用 [export_mesh.py](tools/export_mesh.py) 和 [K11 重建腳本](tools/k11-arch.py) 匯出同步網格，依[驗收流程](HYBRID.md#驗收與交接)測試兩個近景、同機位差異與本機重建。只用 Blender 渲染不能算完成。立體字用 [fonts.py](tools/fonts.py) 取固定版本的開源字體，不要讀本機系統字體，否則別人重建不出同一份網格。
 
 **未來擴充**　通用 GLB 載入、分割法線和烘焙貼圖需另加工具與測試。不可把私有路徑和工作檔寫進公開庫。下列為後續接入外部資產時的條件。
 

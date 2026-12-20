@@ -114,6 +114,10 @@
 
 [座堂](https://zarad0x.github.io/build-hong-kong/?building=stjohn)的方塔下有三面開敞的[門廊](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=porch)。從鋸齒細柱往內看，吊燈下面是菱紋地磚，木門在另一端。[東窗](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=east)五道長窗上方有分叉石格和圓花。門拱、窗券、東窗石格、角塔與紀念十字架由 Blender 製作，近看地圖和單體都能見到。塔高與細部尺寸按照片推定，彩窗圖像、室內、碑文和附屬樓未完整重現。
 
+## 油麻地戲院及紅磚屋
+
+[油麻地戲院及紅磚屋](https://zarad0x.github.io/build-hong-kong/?building=ymt-theatre)重現窩打老道 6 號 1930 年二級歷史建築油麻地戲院及上海街 344 號 1895 年一級歷史建築紅磚屋（前水務署抽水站工程師辦公室）活化為粵劇演藝場地後之常設外觀（不含 2022 年底第二期工地臨時圍板）。[窩打老道正門](https://zarad0x.github.io/build-hong-kong/?building=ymt-theatre&view=front)與[戲院入口與面具柱](https://zarad0x.github.io/build-hong-kong/?building=ymt-theatre&view=portal)呈現荷蘭式弧肩裝飾藝術山牆、立體銅字招牌、粵曲蝕刻玻璃雨篷、粵劇戲名石碑與售票大堂；[新填地街立面](https://zarad0x.github.io/build-hong-kong/?building=ymt-theatre&view=reclamation)與[上海街紅磚屋](https://zarad0x.github.io/build-hong-kong/?building=ymt-theatre&view=redbrick)還原八開間壁柱、3.5 米卸貨門、南端磨砂玻璃山牆、紅磚屋五連圓拱游廊與北院磚牆。荷蘭式弧肩山牆、雙喜悲劇面具圓柱、六座屋脊氣樓、十八盞鵝頸壁燈、七道維多利亞雙層紅磚圓拱及八件鑄鐵排水斗（共 42 件實例）由 Blender 製作，近看地圖和單體均可見到。戲院東側外牆按西側對稱推定，各層標高依 3.50 米卸貨門規格與疊圖反推，更換式演出海報採原創粵劇佔位。見[製作筆記](../studio/landmarks/ymt-theatre.md)。
+
 ## 中環核心區
 
 [街區聯覽](https://zarad0x.github.io/build-hong-kong/?building=central) 把交易廣場、怡和大廈、國金二期、文華東方、終審法院、滙豐總行、中銀大廈、中國銀行大廈、長江集團中心、置地廣場、渣打銀行大廈、香港大會堂及聖約翰座堂置於同一街道平面，可由機位列往返各單體。

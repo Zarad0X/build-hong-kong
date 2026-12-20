@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "updated_on": "2026-12-19",
+ "updated_on": "2026-12-20",
  "lookup_notes": {
   "sources": "Selected publisher pages, drawings and galleries from the model register and modeling notes.",
   "reference_urls": "Other media and page URLs consulted while modelling. Third-party pages change over time and deep links may stop working.",
@@ -4150,6 +4150,571 @@
     "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_021.jpg",
     "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_020.jpg"
    ]
+  },
+  {
+   "id": "prince",
+   "name_zh": "太子大廈",
+   "name_en": "Prince’s Building",
+   "status": "published",
+   "longitude": 114.15917415,
+   "latitude": 22.28122224,
+   "model_heading_degrees": 15.7,
+   "sources": [
+    {
+     "label": "廣場望向太子",
+     "url": "https://commons.wikimedia.org/wiki/File:%E5%A4%AA%E5%AD%90%E5%A4%A7%E5%BB%88_Prince%27s_Building_%28Vertical%29%2C_2018.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "窄面與樓頂",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Princes_Building.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "轉角石面",
+     "url": "https://commons.wikimedia.org/wiki/File:Chanel_Store_in_Prince%27s_Building%2C_Central%2C_Hong_Kong--2014-12.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "銅色店面",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E5%BE%B7%E8%BC%94%E9%81%93_Des_Voeux_Road_%E5%A4%AA%E5%AD%90%E5%A4%A7%E5%BB%88_Prince%27s_Building_shop_%E6%84%9B%E9%A6%AC%E4%BB%95_Hermes_clothing_night_August_2019_IX2.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "門楣",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0_%E5%A4%AA%E5%AD%90%E5%A4%A7%E5%BB%88_Prince%27s_Building_entrance_Xmas_trees_Dec-2010.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "屋頂平台",
+     "url": "https://www.openstreetmap.org/way/1323550621",
+     "kind": "map"
+    },
+    {
+     "label": "年代與商場",
+     "url": "https://zh.wikipedia.org/wiki/太子大廈",
+     "kind": "page"
+    },
+    {
+     "label": "地塊",
+     "url": "https://www.openstreetmap.org/way/42293788",
+     "kind": "map"
+    },
+    {
+     "label": "樓身輪廓",
+     "url": "https://www.openstreetmap.org/way/107324768",
+     "kind": "map"
+    },
+    {
+     "label": "步行網絡",
+     "url": "https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118",
+     "kind": "pdf"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": []
+  },
+  {
+   "id": "alexandra",
+   "name_zh": "歷山大廈",
+   "name_en": "Alexandra House",
+   "status": "published",
+   "longitude": 114.15855438,
+   "latitude": 22.2815,
+   "model_heading_degrees": 323.57,
+   "sources": [
+    {
+     "label": "樓身與門廳",
+     "url": "https://commons.wikimedia.org/wiki/File:%E9%A6%99%E6%B8%AF_Hong_Kong_%E4%B8%AD%E7%92%B0_Central_%E6%AD%B7%E5%B1%B1%E5%A4%A7%E5%BB%88_Alexandra_House%2C_2023.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "轉角與機房",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Central_Nine_Queen%27s_Road_C_view_Alexandra_House_1.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "窄面",
+     "url": "https://commons.wikimedia.org/wiki/File:Alexandra_House.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "商場轉角",
+     "url": "https://commons.wikimedia.org/wiki/File:Chater_Road_Pedestrian_Precinct_16-11-2025%282%29.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "發光格幕",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Central_Alexandra_House_view_Chater_Road_House_shop_Bulgari_clothing_March_2025_R12S.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "轉角柱",
+     "url": "https://www.openstreetmap.org/way/1323090097",
+     "kind": "map"
+    },
+    {
+     "label": "沿革",
+     "url": "https://zh.wikipedia.org/wiki/歷山大廈",
+     "kind": "page"
+    },
+    {
+     "label": "地塊",
+     "url": "https://www.openstreetmap.org/way/42293759",
+     "kind": "map"
+    },
+    {
+     "label": "樓身輪廓",
+     "url": "https://www.openstreetmap.org/way/107302743",
+     "kind": "map"
+    },
+    {
+     "label": "步行網絡",
+     "url": "https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118",
+     "kind": "pdf"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": []
+  },
+  {
+   "id": "chater",
+   "name_zh": "遮打大廈",
+   "name_en": "Chater House",
+   "status": "published",
+   "longitude": 114.15842546,
+   "latitude": 22.2822032,
+   "model_heading_degrees": 15.7,
+   "sources": [
+    {
+     "label": "北面玻璃冠頂",
+     "url": "https://commons.wikimedia.org/wiki/File:Chater_House_2008.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "轉角與連廊",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Chater_House.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "玻璃折面",
+     "url": "https://commons.wikimedia.org/wiki/File:Chater_House.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "沿街櫥窗",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Central_Pedder_Street_Chater_House_Sotheby%27s_Auction_outdoor_ads_March_2026_N13P_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "大堂",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_CH_%E4%B8%AD%E7%92%B0_Central_Chater_House_mall_signs_n_footbridge_April_2022_Px3_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "設計說明",
+     "url": "https://www.kpf.com/project/chater-house",
+     "kind": "page"
+    },
+    {
+     "label": "高度",
+     "url": "https://www.skyscrapercenter.com/building/chater-house/21291",
+     "kind": "page"
+    },
+    {
+     "label": "地塊",
+     "url": "https://www.openstreetmap.org/way/42293731",
+     "kind": "map"
+    },
+    {
+     "label": "樓身輪廓",
+     "url": "https://www.openstreetmap.org/way/107302756",
+     "kind": "map"
+    },
+    {
+     "label": "步行網絡",
+     "url": "https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118",
+     "kind": "pdf"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": []
+  },
+  {
+   "id": "worldwide",
+   "name_zh": "環球大廈",
+   "name_en": "World-Wide House",
+   "status": "published",
+   "longitude": 114.15778035,
+   "latitude": 22.28255354,
+   "model_heading_degrees": 321.5,
+   "sources": [
+    {
+     "label": "雙塔與天橋",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_World_Wide_House.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "辦公門廳",
+     "url": "https://commons.wikimedia.org/wiki/File:World_Wide_House_Office_Entrance_201506.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "轉角雙屏",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Central_Des_Voeux_Road_Central_Pedder_Street_Worldwide_House_ads_BEA_Bank_November_2020_SS2.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "港鐵入口",
+     "url": "https://commons.wikimedia.org/wiki/File:Central_Exit_A_18-11-2021.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "商場",
+     "url": "https://commons.wikimedia.org/wiki/File:Interior_of_World-wide_House_shopping_arcade.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "建築師說明",
+     "url": "https://www.wongouyang.com/projects/worldwide-house/",
+     "kind": "page"
+    },
+    {
+     "label": "樓層資料",
+     "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2009/0730/ltn20090730833_c.pdf#page=163",
+     "kind": "pdf"
+    },
+    {
+     "label": "地塊",
+     "url": "https://www.openstreetmap.org/way/42293733",
+     "kind": "map"
+    },
+    {
+     "label": "樓身輪廓",
+     "url": "https://www.openstreetmap.org/way/295407372",
+     "kind": "map"
+    },
+    {
+     "label": "步行網絡",
+     "url": "https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118",
+     "kind": "pdf"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://www.openstreetmap.org/way/42293819",
+    "https://www.openstreetmap.org/way/42293818",
+    "https://www.openstreetmap.org/way/42293821",
+    "https://www.openstreetmap.org/way/295407445",
+    "https://www.openstreetmap.org/way/295407411",
+    "https://www.openstreetmap.org/way/995099168",
+    "https://www.openstreetmap.org/way/295407422",
+    "https://www.openstreetmap.org/way/995099001",
+    "https://www.openstreetmap.org/way/295407426",
+    "https://www.openstreetmap.org/way/248797822",
+    "https://www.openstreetmap.org/way/248797823",
+    "https://www.openstreetmap.org/way/308826976",
+    "https://www.openstreetmap.org/way/308826977",
+    "https://www.openstreetmap.org/way/308827003",
+    "https://www.openstreetmap.org/way/308827004",
+    "https://www.openstreetmap.org/way/492431183",
+    "https://www.openstreetmap.org/way/492432145",
+    "https://www.openstreetmap.org/node/2555348136",
+    "https://www.openstreetmap.org/node/3112114534",
+    "https://www.openstreetmap.org/node/3112114533",
+    "https://www.openstreetmap.org/node/3141194116",
+    "https://www.openstreetmap.org/node/3141194092",
+    "https://www.hktramways.com/en/our-story/"
+   ]
+  },
+  {
+   "id": "pedder",
+   "name_zh": "畢打行",
+   "name_en": "Pedder Building",
+   "status": "published",
+   "longitude": 114.15697751,
+   "latitude": 22.28188133,
+   "model_heading_degrees": 322.6,
+   "sources": [
+    {
+     "label": "正面與頂層",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%95%A2%E6%89%93%E8%A1%97_Pedder_Street_Pedder_Building_facade_n_China_Building_November_2022_Px3.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "托座與浮雕",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Central_Pedder_Street_Pedder_Building_windows_lamps_Sept-2012.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "三拱門廊",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Central_Pedder_Street_Pedder_Building_Shanghai_Tang_Shop_a.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "側牆與樓層",
+     "url": "https://commons.wikimedia.org/wiki/File:%E7%95%A2%E6%89%93%E8%A1%8C_Pedder_Building_%28Horizontal%29%2C_2019.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "後段側牆",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_88_Des_Voeux_Road_Central_September_2020_SS2_67.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "巷口",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0%E7%AB%99Central_Station_entrance_%E7%95%A2%E6%89%93%E8%A1%97_Pedder_Street_Pedder_House_visitors_Oct-2011.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "古蹟辦",
+     "url": "https://www.amo.gov.hk/en/heritage-trails/cw-trails/central/section-c/c36/index.html",
+     "kind": "page"
+    },
+    {
+     "label": "夜景",
+     "url": "https://commons.wikimedia.org/wiki/File:Pedder_Building_night_view_201612.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "門楣",
+     "url": "https://commons.wikimedia.org/wiki/File:Pedder_entrance.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "室內樓梯",
+     "url": "https://commons.wikimedia.org/wiki/File:Pedder_Building_stairs_2018.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地塊",
+     "url": "https://www.openstreetmap.org/way/112685823",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [
+    {
+     "url_template": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/{z}/{x}/{y}.png",
+     "zoom": 19
+    }
+   ],
+   "reference_urls": []
+  },
+  {
+   "id": "wheelock",
+   "name_zh": "會德豐大廈",
+   "name_en": "Wheelock House",
+   "status": "published",
+   "longitude": 114.1573223,
+   "latitude": 22.2820128,
+   "model_heading_degrees": 322.6,
+   "sources": [
+    {
+     "label": "銀肋及機房",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Wheelock_House.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "入口扶梯",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Wheelock_House_Enterance.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "銀行街角",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_tram_169_tour_view_%E4%B8%AD%E7%92%B0_Central_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_Wheelock_House_Pedder_Street_Landmark_August_2020_SS2_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "站牌與銀行",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Central_Pedder_Street_Wheelock_House_Citibank.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "外牆",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Tram_tour_view_July_2020_SS2_1301_12.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "樓層資料",
+     "url": "https://www.luxstate.com/hk-commercial/hong-kong/central/wheelock-house",
+     "kind": "page"
+    },
+    {
+     "label": "街道",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_12_Pedder_Street_Pedder_Building_n_Wheelock_House_facades_October_2020_SS2.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地塊",
+     "url": "https://www.openstreetmap.org/way/112685825",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [
+    {
+     "url_template": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/{z}/{x}/{y}.png",
+     "zoom": 19
+    }
+   ],
+   "reference_urls": [
+    "https://www.openstreetmap.org/way/233137283",
+    "https://www.openstreetmap.org/way/233135905",
+    "https://www.openstreetmap.org/way/233137287",
+    "https://www.openstreetmap.org/way/929729630",
+    "https://www.openstreetmap.org/way/1270638648",
+    "https://www.openstreetmap.org/node/4359039664",
+    "https://www.openstreetmap.org/node/5706802491",
+    "https://www.openstreetmap.org/node/7925365721",
+    "https://www.openstreetmap.org/node/469604875",
+    "https://commons.wikimedia.org/wiki/File:2502_CTB_15C_31-03-2025.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_tram_tour_view_July_2019_IX2_22.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%95%A2%E6%89%93%E8%A1%97_Pedder_Street_taxi_stand_visitor_queue_Wheelock_House_Bank_of_Communications_October_2021_SS2_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_Pedder_Street_Wheelock_House_Citibank.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_Pedder_Street_Crosswalk_LV_Citibank_Bus_Taxi.JPG",
+    "https://www.citybus.com.hk/routes/routeinfo.aspx?company=7&intLangID=2&route=15C&routenumber=15&routetype=D&searchtype=1",
+    "https://www.citybus.com.hk/routes/routeinfo.aspx?company=7&intLangID=3&route=15&routenumber=15&routetype=M&searchtype=1"
+   ]
+  },
+  {
+   "id": "centralbuilding",
+   "name_zh": "中建大廈",
+   "name_en": "Central Building",
+   "status": "published",
+   "longitude": 114.15729729,
+   "latitude": 22.28132635,
+   "model_heading_degrees": 322.6,
+   "sources": [
+    {
+     "label": "斜角與篷架",
+     "url": "https://commons.wikimedia.org/wiki/File:Central_Building_2020.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "窗格",
+     "url": "https://commons.wikimedia.org/wiki/File:Central_Building_2017.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "門口與拱篷",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%95%A2%E6%89%93%E8%A1%97_Pedder_Street_The_Landmark_Atrium_n_Central_Building_shop_FENDI_Store_March_2026_N13P_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "樓梯",
+     "url": "https://commons.wikimedia.org/wiki/File:Central_Building_link_to_Landmark_201903.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "玻璃連橋",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_CentralBuilding.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "業主介紹",
+     "url": "https://central-development.com/zh/%E4%B8%AD%E5%BB%BA%E5%A4%A7%E5%BB%88/",
+     "kind": "page"
+    },
+    {
+     "label": "樓層及落成年",
+     "url": "https://oir.centanet.com/property/office/central-building/detail/5107c289-810e-4cac-b7d3-e74ab344d1c8/",
+     "kind": "page"
+    },
+    {
+     "label": "樓身圖徵",
+     "url": "https://www.openstreetmap.org/way/295407365",
+     "kind": "map"
+    },
+    {
+     "label": "西橋",
+     "url": "https://www.openstreetmap.org/way/929729630",
+     "kind": "map"
+    },
+    {
+     "label": "東南橋",
+     "url": "https://www.openstreetmap.org/way/1270638648",
+     "kind": "map"
+    },
+    {
+     "label": "地塊",
+     "url": "https://www.openstreetmap.org/way/1270638646",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [
+    {
+     "url_template": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/{z}/{x}/{y}.png",
+     "zoom": 19
+    }
+   ],
+   "reference_urls": []
+  },
+  {
+   "id": "chinabuilding",
+   "name_zh": "華人行",
+   "name_en": "China Building",
+   "status": "published",
+   "longitude": 114.15683429,
+   "latitude": 22.28176822,
+   "model_heading_degrees": 322.6,
+   "sources": [
+    {
+     "label": "街角分格",
+     "url": "https://commons.wikimedia.org/wiki/File:China_Building.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "光帶與扶梯",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%95%A2%E6%89%93%E8%A1%97_Pedder_Street_Pedder_Building_facade_n_China_Building_November_2022_Px3.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "商場入口",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_Queen%27s_Road_%E8%8F%AF%E4%BA%BA%E8%A1%8C_China_Building_lobby_mall_July_2022_Px3_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "商場內部",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Aon_China_Building_Interior.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "扶梯",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_Queen%27s_Road_%E8%8F%AF%E4%BA%BA%E8%A1%8C_China_Building_OTIS_escalators_July_2022_Px3.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "業主樓層",
+     "url": "https://www.ckah.com/zh-hant/hong-kong-properties/leasing/155",
+     "kind": "page"
+    },
+    {
+     "label": "落成年",
+     "url": "https://www.midlandici.com.hk/zh-hk/building/-/B000007663",
+     "kind": "page"
+    },
+    {
+     "label": "沿街店面",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Central_night_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_Queen%27s_Road_sign_view_%E8%8F%AF%E4%BA%BA%E8%A1%8C_Aon_China_Building_Tudor_Rolex_Sept-2010.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "側街",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地塊",
+     "url": "https://www.openstreetmap.org/way/112685824",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [
+    {
+     "url_template": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/{z}/{x}/{y}.png",
+     "zoom": 19
+    }
+   ],
+   "reference_urls": []
   },
   {
    "id": "chungking",

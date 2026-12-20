@@ -1,0 +1,101 @@
+{
+  "id": "worldwide",
+  "name": "環球大廈",
+  "short": "環球",
+  "english": "World-Wide House",
+  "district": "中環",
+  "year": 1980,
+  "builder": "buildWorldwide",
+  "order": 550,
+  "coordinates": [
+    114.15778035,
+    22.28255354
+  ],
+  "heading": 321.5,
+  "height": 107,
+  "breadth": 64,
+  "thumbnailVersion": 1,
+  "color": "#536575",
+  "shape": "兩個互相咬合的方形塔身一高一低。由街角的雙層屏幕繞到深色石門廳，再看商場旁的有蓋行人道。",
+  "credit": "德輔道中 19 號 · 王歐陽",
+  "sources": [
+    [
+      "雙塔與天橋",
+      "https://commons.wikimedia.org/wiki/File:HK_World_Wide_House.jpg"
+    ],
+    [
+      "辦公門廳",
+      "https://commons.wikimedia.org/wiki/File:World_Wide_House_Office_Entrance_201506.jpg"
+    ],
+    [
+      "轉角雙屏",
+      "https://commons.wikimedia.org/wiki/File:HK_Central_Des_Voeux_Road_Central_Pedder_Street_Worldwide_House_ads_BEA_Bank_November_2020_SS2.jpg"
+    ],
+    [
+      "港鐵入口",
+      "https://commons.wikimedia.org/wiki/File:Central_Exit_A_18-11-2021.jpg"
+    ],
+    [
+      "商場",
+      "https://commons.wikimedia.org/wiki/File:Interior_of_World-wide_House_shopping_arcade.jpg"
+    ],
+    [
+      "建築師說明",
+      "https://www.wongouyang.com/projects/worldwide-house/"
+    ],
+    [
+      "樓層資料",
+      "https://www.hkexnews.hk/listedco/listconews/sehk/2009/0730/ltn20090730833_c.pdf#page=163"
+    ],
+    [
+      "地塊",
+      "https://www.openstreetmap.org/way/42293733"
+    ],
+    [
+      "樓身輪廓",
+      "https://www.openstreetmap.org/way/295407372"
+    ],
+    [
+      "步行網絡",
+      "https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "全景"
+    ],
+    [
+      "detail",
+      "深色窗帶"
+    ],
+    [
+      "entrance",
+      "辦公入口"
+    ],
+    [
+      "street",
+      "雙屏轉角"
+    ],
+    [
+      "roof",
+      "雙塔高差"
+    ],
+    [
+      "reverse",
+      "商場與通道"
+    ]
+  ],
+  "scenery": [
+    "worldwide_ground"
+  ],
+  "shadows": true,
+  "closeUp": [
+    53,
+    30,
+    78
+  ],
+  "azimuth": 0.31,
+  "focusZoom": 17.83,
+  "pinBearing": 103
+}

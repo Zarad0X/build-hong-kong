@@ -140,7 +140,7 @@ window.makeHKFinishes=function(root,detail){
       c.fillStyle=g;c.fillRect(0,0,128,128);
     });
     const o=new T.Mesh(pad,new T.MeshBasicMaterial({map:fade,transparent:true,opacity,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));
-    o.scale.set(w,1,d);o.position.set(x,y,z);group.add(o);
+    o.scale.set(w,1,d);o.position.set(x,y,z);group.add(o);return o;
   }
   // An instanced spray of folded, double-sided leaves in a unit ellipsoid.
   function spray(seed,count=30){

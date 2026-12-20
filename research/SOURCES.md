@@ -675,3 +675,156 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [基座輪廓（OSM way 39315991）](<https://www.openstreetmap.org/way/39315991>)
 - [A座輪廓（OSM way 223292956）](<https://www.openstreetmap.org/way/223292956>)
 - [B–E座輪廓（OSM ways 223292961–223292970）](<https://www.openstreetmap.org/way/223292961>)
+
+## 太子大廈 · Prince’s Building
+
+- [廣場望向太子](<https://commons.wikimedia.org/wiki/File:%E5%A4%AA%E5%AD%90%E5%A4%A7%E5%BB%88_Prince%27s_Building_%28Vertical%29%2C_2018.jpg>)
+- [窄面與樓頂](<https://commons.wikimedia.org/wiki/File:HK_Princes_Building.jpg>)
+- [轉角石面](<https://commons.wikimedia.org/wiki/File:Chanel_Store_in_Prince%27s_Building%2C_Central%2C_Hong_Kong--2014-12.jpg>)
+- [銅色店面](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E5%BE%B7%E8%BC%94%E9%81%93_Des_Voeux_Road_%E5%A4%AA%E5%AD%90%E5%A4%A7%E5%BB%88_Prince%27s_Building_shop_%E6%84%9B%E9%A6%AC%E4%BB%95_Hermes_clothing_night_August_2019_IX2.jpg>)
+- [門楣](<https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0_%E5%A4%AA%E5%AD%90%E5%A4%A7%E5%BB%88_Prince%27s_Building_entrance_Xmas_trees_Dec-2010.JPG>)
+- [屋頂平台](<https://www.openstreetmap.org/way/1323550621>)
+- [年代與商場](<https://zh.wikipedia.org/wiki/太子大廈>)
+- [地塊](<https://www.openstreetmap.org/way/42293788>)
+- [樓身輪廓](<https://www.openstreetmap.org/way/107324768>)
+- [步行網絡](<https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118>)
+
+## 歷山大廈 · Alexandra House
+
+- [樓身與門廳](<https://commons.wikimedia.org/wiki/File:%E9%A6%99%E6%B8%AF_Hong_Kong_%E4%B8%AD%E7%92%B0_Central_%E6%AD%B7%E5%B1%B1%E5%A4%A7%E5%BB%88_Alexandra_House%2C_2023.jpg>)
+- [轉角與機房](<https://commons.wikimedia.org/wiki/File:HK_Central_Nine_Queen%27s_Road_C_view_Alexandra_House_1.JPG>)
+- [窄面](<https://commons.wikimedia.org/wiki/File:Alexandra_House.JPG>)
+- [商場轉角](<https://commons.wikimedia.org/wiki/File:Chater_Road_Pedestrian_Precinct_16-11-2025%282%29.jpg>)
+- [發光格幕](<https://commons.wikimedia.org/wiki/File:HK_Central_Alexandra_House_view_Chater_Road_House_shop_Bulgari_clothing_March_2025_R12S.jpg>)
+- [轉角柱](<https://www.openstreetmap.org/way/1323090097>)
+- [沿革](<https://zh.wikipedia.org/wiki/歷山大廈>)
+- [地塊](<https://www.openstreetmap.org/way/42293759>)
+- [樓身輪廓](<https://www.openstreetmap.org/way/107302743>)
+- [步行網絡](<https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118>)
+
+## 遮打大廈 · Chater House
+
+- [北面玻璃冠頂](<https://commons.wikimedia.org/wiki/File:Chater_House_2008.jpg>)
+- [轉角與連廊](<https://commons.wikimedia.org/wiki/File:HK_Chater_House.jpg>)
+- [玻璃折面](<https://commons.wikimedia.org/wiki/File:Chater_House.jpg>)
+- [沿街櫥窗](<https://commons.wikimedia.org/wiki/File:HK_Central_Pedder_Street_Chater_House_Sotheby%27s_Auction_outdoor_ads_March_2026_N13P_01.jpg>)
+- [大堂](<https://commons.wikimedia.org/wiki/File:HK_CH_%E4%B8%AD%E7%92%B0_Central_Chater_House_mall_signs_n_footbridge_April_2022_Px3_01.jpg>)
+- [設計說明](<https://www.kpf.com/project/chater-house>)
+- [高度](<https://www.skyscrapercenter.com/building/chater-house/21291>)
+- [地塊](<https://www.openstreetmap.org/way/42293731>)
+- [樓身輪廓](<https://www.openstreetmap.org/way/107302756>)
+- [步行網絡](<https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118>)
+
+## 環球大廈 · World-Wide House
+
+- [雙塔與天橋](<https://commons.wikimedia.org/wiki/File:HK_World_Wide_House.jpg>)
+- [辦公門廳](<https://commons.wikimedia.org/wiki/File:World_Wide_House_Office_Entrance_201506.jpg>)
+- [轉角雙屏](<https://commons.wikimedia.org/wiki/File:HK_Central_Des_Voeux_Road_Central_Pedder_Street_Worldwide_House_ads_BEA_Bank_November_2020_SS2.jpg>)
+- [港鐵入口](<https://commons.wikimedia.org/wiki/File:Central_Exit_A_18-11-2021.jpg>)
+- [商場](<https://commons.wikimedia.org/wiki/File:Interior_of_World-wide_House_shopping_arcade.jpg>)
+- [建築師說明](<https://www.wongouyang.com/projects/worldwide-house/>)
+- [樓層資料](<https://www.hkexnews.hk/listedco/listconews/sehk/2009/0730/ltn20090730833_c.pdf#page=163>)
+- [地塊](<https://www.openstreetmap.org/way/42293733>)
+- [樓身輪廓](<https://www.openstreetmap.org/way/295407372>)
+- [步行網絡](<https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118>)
+
+### 畢打街一帶的步行與電車網絡
+
+- [歷山至太子](<https://www.openstreetmap.org/way/42293819>)
+- [歷山至遮打](<https://www.openstreetmap.org/way/42293818>)
+- [環球至遮打](<https://www.openstreetmap.org/way/42293821>)
+- [環球東側](<https://www.openstreetmap.org/way/295407445>)
+- [商場支路](<https://www.openstreetmap.org/way/295407411>)
+- [北端轉折](<https://www.openstreetmap.org/way/995099168>)
+- [北端入口](<https://www.openstreetmap.org/way/295407422>)
+- [北端接駁](<https://www.openstreetmap.org/way/995099001>)
+- [北端延伸](<https://www.openstreetmap.org/way/295407426>)
+- [中環站 E](<https://www.openstreetmap.org/way/248797822>)
+- [中環站 F](<https://www.openstreetmap.org/way/248797823>)
+- [西行站台](<https://www.openstreetmap.org/way/308826976>)
+- [東行站台](<https://www.openstreetmap.org/way/308826977>)
+- [西行軌道](<https://www.openstreetmap.org/way/308827003>)
+- [東行軌道](<https://www.openstreetmap.org/way/308827004>)
+- [畢打街](<https://www.openstreetmap.org/way/492431183>)
+- [雪廠街](<https://www.openstreetmap.org/way/492432145>)
+- [中環站 H](<https://www.openstreetmap.org/node/2555348136>)
+- [27E](<https://www.openstreetmap.org/node/3112114534>)
+- [70W](<https://www.openstreetmap.org/node/3112114533>)
+- [過路處 H007](<https://www.openstreetmap.org/node/3141194116>)
+- [過路處 H290](<https://www.openstreetmap.org/node/3141194092>)
+- [香港電車 · 車身演變](<https://www.hktramways.com/en/our-story/>)
+
+## 畢打行 · Pedder Building
+
+- [正面與頂層](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%95%A2%E6%89%93%E8%A1%97_Pedder_Street_Pedder_Building_facade_n_China_Building_November_2022_Px3.jpg>)
+- [托座與浮雕](<https://commons.wikimedia.org/wiki/File:HK_Central_Pedder_Street_Pedder_Building_windows_lamps_Sept-2012.JPG>)
+- [三拱門廊](<https://commons.wikimedia.org/wiki/File:HK_Central_Pedder_Street_Pedder_Building_Shanghai_Tang_Shop_a.jpg>)
+- [側牆與樓層](<https://commons.wikimedia.org/wiki/File:%E7%95%A2%E6%89%93%E8%A1%8C_Pedder_Building_%28Horizontal%29%2C_2019.jpg>)
+- [後段側牆](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_88_Des_Voeux_Road_Central_September_2020_SS2_67.jpg>)
+- [巷口](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0%E7%AB%99Central_Station_entrance_%E7%95%A2%E6%89%93%E8%A1%97_Pedder_Street_Pedder_House_visitors_Oct-2011.jpg>)
+- [古蹟辦](<https://www.amo.gov.hk/en/heritage-trails/cw-trails/central/section-c/c36/index.html>)
+- [夜景](<https://commons.wikimedia.org/wiki/File:Pedder_Building_night_view_201612.jpg>)
+- [門楣](<https://commons.wikimedia.org/wiki/File:Pedder_entrance.jpg>)
+- [室內樓梯](<https://commons.wikimedia.org/wiki/File:Pedder_Building_stairs_2018.jpg>)
+- [地塊](<https://www.openstreetmap.org/way/112685823>)
+- [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 會德豐大廈 · Wheelock House
+
+- [銀肋及機房](<https://commons.wikimedia.org/wiki/File:HK_Wheelock_House.jpg>)
+- [入口扶梯](<https://commons.wikimedia.org/wiki/File:HK_Wheelock_House_Enterance.jpg>)
+- [銀行街角](<https://commons.wikimedia.org/wiki/File:HK_tram_169_tour_view_%E4%B8%AD%E7%92%B0_Central_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_Wheelock_House_Pedder_Street_Landmark_August_2020_SS2_01.jpg>)
+- [站牌與銀行](<https://commons.wikimedia.org/wiki/File:HK_Central_Pedder_Street_Wheelock_House_Citibank.JPG>)
+- [外牆](<https://commons.wikimedia.org/wiki/File:HK_Tram_tour_view_July_2020_SS2_1301_12.jpg>)
+- [樓層資料](<https://www.luxstate.com/hk-commercial/hong-kong/central/wheelock-house>)
+- [街道](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_12_Pedder_Street_Pedder_Building_n_Wheelock_House_facades_October_2020_SS2.jpg>)
+- [地塊](<https://www.openstreetmap.org/way/112685825>)
+- [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+### 畢打街南段與皇后大道中
+
+- [中匯大廈](<https://www.openstreetmap.org/way/233137283>)
+- [娛樂行](<https://www.openstreetmap.org/way/233135905>)
+- [太平行](<https://www.openstreetmap.org/way/233137287>)
+- [橫過皇后大道中](<https://www.openstreetmap.org/way/929729630>)
+- [往置地廣場](<https://www.openstreetmap.org/way/1270638648>)
+- [巴士站位一](<https://www.openstreetmap.org/node/4359039664>)
+- [巴士站位二](<https://www.openstreetmap.org/node/5706802491>)
+- [巴士站位三](<https://www.openstreetmap.org/node/7925365721>)
+- [的士站](<https://www.openstreetmap.org/node/469604875>)
+- [15C 車身](<https://commons.wikimedia.org/wiki/File:2502_CTB_15C_31-03-2025.jpg>)
+- [路面與人群](<https://commons.wikimedia.org/wiki/File:HK_tram_tour_view_July_2019_IX2_22.jpg>)
+- [行人路](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%95%A2%E6%89%93%E8%A1%97_Pedder_Street_taxi_stand_visitor_queue_Wheelock_House_Bank_of_Communications_October_2021_SS2_01.jpg>)
+- [候車與銀行](<https://commons.wikimedia.org/wiki/File:HK_Central_Pedder_Street_Wheelock_House_Citibank.JPG>)
+- [對街](<https://commons.wikimedia.org/wiki/File:HK_Central_Pedder_Street_Crosswalk_LV_Citibank_Bus_Taxi.JPG>)
+- [城巴 15C](<https://www.citybus.com.hk/routes/routeinfo.aspx?company=7&intLangID=2&route=15C&routenumber=15&routetype=D&searchtype=1>)
+- [城巴 15](<https://www.citybus.com.hk/routes/routeinfo.aspx?company=7&intLangID=3&route=15&routenumber=15&routetype=M&searchtype=1>)
+
+## 中建大廈 · Central Building
+
+- [斜角與篷架](<https://commons.wikimedia.org/wiki/File:Central_Building_2020.jpg>)
+- [窗格](<https://commons.wikimedia.org/wiki/File:Central_Building_2017.jpg>)
+- [門口與拱篷](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%95%A2%E6%89%93%E8%A1%97_Pedder_Street_The_Landmark_Atrium_n_Central_Building_shop_FENDI_Store_March_2026_N13P_01.jpg>)
+- [樓梯](<https://commons.wikimedia.org/wiki/File:Central_Building_link_to_Landmark_201903.jpg>)
+- [玻璃連橋](<https://commons.wikimedia.org/wiki/File:HK_CentralBuilding.jpg>)
+- [業主介紹](<https://central-development.com/zh/%E4%B8%AD%E5%BB%BA%E5%A4%A7%E5%BB%88/>)
+- [樓層及落成年](<https://oir.centanet.com/property/office/central-building/detail/5107c289-810e-4cac-b7d3-e74ab344d1c8/>)
+- [樓身圖徵](<https://www.openstreetmap.org/way/295407365>)
+- [西橋](<https://www.openstreetmap.org/way/929729630>)
+- [東南橋](<https://www.openstreetmap.org/way/1270638648>)
+- [地塊](<https://www.openstreetmap.org/way/1270638646>)
+- [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 華人行 · China Building
+
+- [街角分格](<https://commons.wikimedia.org/wiki/File:China_Building.jpg>)
+- [光帶與扶梯](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%95%A2%E6%89%93%E8%A1%97_Pedder_Street_Pedder_Building_facade_n_China_Building_November_2022_Px3.jpg>)
+- [商場入口](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_Queen%27s_Road_%E8%8F%AF%E4%BA%BA%E8%A1%8C_China_Building_lobby_mall_July_2022_Px3_01.jpg>)
+- [商場內部](<https://commons.wikimedia.org/wiki/File:HK_Aon_China_Building_Interior.jpg>)
+- [扶梯](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_Queen%27s_Road_%E8%8F%AF%E4%BA%BA%E8%A1%8C_China_Building_OTIS_escalators_July_2022_Px3.jpg>)
+- [業主樓層](<https://www.ckah.com/zh-hant/hong-kong-properties/leasing/155>)
+- [落成年](<https://www.midlandici.com.hk/zh-hk/building/-/B000007663>)
+- [沿街店面](<https://commons.wikimedia.org/wiki/File:HK_Central_night_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_Queen%27s_Road_sign_view_%E8%8F%AF%E4%BA%BA%E8%A1%8C_Aon_China_Building_Tudor_Rolex_Sept-2010.JPG>)
+- [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
+- [地塊](<https://www.openstreetmap.org/way/112685824>)
+- [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。

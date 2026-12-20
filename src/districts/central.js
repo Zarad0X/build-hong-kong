@@ -3,15 +3,15 @@
 window.centralSite={
   id:"central",name:"中環核心區",breadth:750,height:412,azimuth:-1.2,
   coordinates:[114.1579983,22.2839639],
-  credit:"交易廣場 · 怡和大廈 · 國金二期 · 文華東方 · 終審法院 · 滙豐總行 · 中銀大廈 · 中國銀行大廈 · 長江集團中心 · 置地廣場 · 渣打銀行大廈 · 香港大會堂 · 聖約翰座堂 · 太子大廈 · 歷山大廈 · 遮打大廈 · 環球大廈",
-  members:["exchange","jardine","ifc","mandarin","cfa","hsbc","boc","oldbank","ckcentre","landmark","scb","cityhall","stjohn","prince","alexandra","chater","worldwide"],
+  credit:"交易廣場 · 怡和大廈 · 國金二期 · 文華東方 · 終審法院 · 滙豐總行 · 中銀大廈 · 中國銀行大廈 · 長江集團中心 · 置地廣場 · 渣打銀行大廈 · 香港大會堂 · 聖約翰座堂 · 太子大廈 · 歷山大廈 · 遮打大廈 · 環球大廈 · 畢打行 · 會德豐大廈 · 中建大廈 · 華人行",
+  members:["exchange","jardine","ifc","mandarin","cfa","hsbc","boc","oldbank","ckcentre","landmark","scb","cityhall","stjohn","prince","alexandra","chater","worldwide","pedder","wheelock","centralbuilding","chinabuilding"],
   // The district view a member's viewer links to.
   linkLabel:"中環核心區 ↗",
-  memberViews:{prince:"arcade",alexandra:"pedder",chater:"station",worldwide:"corner",scb:"chartered",cityhall:"edinburgh",stjohn:"battery",oldbank:"desvoeux",ckcentre:"banks",landmark:"bridges",cfa:"court",exchange:"link",jardine:"link",ifc:"connaught",mandarin:"square",boc:"banks",hsbc:"banks"},
+  memberViews:{pedder:"arches",wheelock:"stop",centralbuilding:"bow",chinabuilding:"queens",prince:"arcade",alexandra:"pedder",chater:"station",worldwide:"corner",scb:"chartered",cityhall:"edinburgh",stjohn:"battery",oldbank:"desvoeux",ckcentre:"banks",landmark:"bridges",cfa:"court",exchange:"link",jardine:"link",ifc:"connaught",mandarin:"square",boc:"banks",hsbc:"banks"},
   sources:[["街道及廣場 · © OpenStreetMap contributors","https://www.openstreetmap.org/#map=17/22.28215/114.1595"],
     ["皇后像廣場實景","https://fpf.ccidahk.gov.hk/en/location/detail.php?id=1369"],
     ["行人網絡 · 香港置地","https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118"]],
-  views:[["skyline","中環全景"],["pedder","畢打街四廈"],["tram","畢打街叮叮"],["arcade","太子與歷山"],["station","中環站與遮打大廈"],["corner","環球天橋與電車站"],["connaught","康樂廣場"],["link","天橋與怡和大廈"],["chater","遮打大廈連廊"],["square","皇后像廣場"],["jackson","昃臣像與水池"],["canopy","廣場涼亭"],["desvoeux","銀行街電車站"],["bridges","畢打街雙橋"],["prince","遮打道天橋"],["parade","南望銀行街"],["court","法院與遮打花園"],["banks","銀行街一帶"],["chartered","渣打與滙豐"],["edinburgh","愛丁堡廣場"],["battery","炮台里與座堂"],["plan","街道平面"]]
+  views:[["skyline","中環全景"],["west","畢打街西側"],["arches","畢打行三拱"],["stop","會德豐巴士站"],["queue","站牌與候車人"],["bow","中建大廈街角"],["queens","華人行入口"],["crossing","皇后大道中天橋"],["pedder","畢打街北段"],["tram","畢打街叮叮"],["arcade","太子與歷山"],["station","中環站與遮打大廈"],["corner","環球天橋與電車站"],["connaught","康樂廣場"],["link","天橋與怡和大廈"],["chater","遮打大廈連廊"],["square","皇后像廣場"],["jackson","昃臣像與水池"],["canopy","廣場涼亭"],["desvoeux","銀行街電車站"],["bridges","畢打街雙橋"],["prince","遮打道天橋"],["parade","南望銀行街"],["court","法院與遮打花園"],["banks","銀行街一帶"],["chartered","渣打與滙豐"],["edinburgh","愛丁堡廣場"],["battery","炮台里與座堂"],["plan","街道平面"]]
 };
 window.buildCentralDistrict=()=>{
   const kit=window.makeLandmarkParts("central","district");
@@ -378,7 +378,6 @@ window.buildCentralDistrict=()=>{
   ];
   const blocks=[
     [[64.0,384.8],[91.5,391.9],[87.9,405.0],[84.0,419.2],[81.6,428.2],[53.9,420.6],[55.3,415.4],[57.9,406.4],[60.4,397.3]],
-    [[-98.2,220.8],[-96.9,222.4],[-81.1,244.0],[-75.0,239.5],[-40.7,214.1],[-55.1,194.6],[-57.9,190.8]],
     [[-110.6,203.6],[-100.0,218.0],[-58.7,187.7],[-69.3,173.3]],
     [[-111.5,35.6],[-91.3,20.5],[-88.1,24.9],[-108.2,39.9]],
     [[-68.9,50.8],[-59.7,63.2],[-80.6,78.8],[-86.4,71.0],[-84.0,69.1],[-86.0,66.3],[-81.8,63.0],[-83.0,61.5]],
@@ -391,7 +390,6 @@ window.buildCentralDistrict=()=>{
     [[-41.5,403.6],[-52.0,411.8],[-58.5,403.5],[-68.2,411.0],[-73.6,404.0],[-63.9,396.5],[-70.6,387.9],[-58.8,378.7],[-57.9,380.0],[-56.2,380.9],[-54.8,382.0],[-53.5,383.3],[-52.5,384.9],[-51.8,386.6],[-51.3,388.3],[-50.7,390.4],[-49.7,392.3],[-48.5,394.1],[-47.1,395.6],[-45.4,396.9],[-43.5,398.0],[-42.1,398.8],[-40.8,399.8],[-39.8,401.1],[-39.0,402.5],[-39.0,403.2],[-39.4,403.9],[-40.1,404.2],[-40.9,404.1]],
     [[133.0,14.5],[135.7,10.1],[138.7,5.5],[178.3,30.4],[175.5,34.7],[172.8,39.1],[203.0,57.7],[189.2,79.8],[186.7,83.7],[183.8,81.9],[133.2,50.1],[117.0,40.0],[119.6,35.9]],
     [[305.2,246.8],[307.2,247.3],[307.6,246.1],[310.3,246.9],[312.8,247.9],[315.1,249.1],[316.8,250.1],[325.4,252.5],[327.6,253.2],[327.4,254.0],[326.8,254.8],[325.8,255.5],[324.9,255.9],[324.2,256.4],[325.2,257.5],[327.5,256.2],[330.0,255.3],[332.5,254.8],[335.1,254.7],[337.4,254.9],[332.1,273.2],[329.2,283.3],[324.1,301.6],[322.0,300.6],[319.9,299.1],[318.0,297.4],[316.4,295.3],[315.1,293.0],[313.7,293.4],[313.9,294.2],[314.5,295.1],[315.0,296.1],[315.1,297.1],[314.9,297.9],[312.6,297.3],[303.9,294.8],[302.1,294.8],[299.4,294.5],[296.9,294.1],[294.3,293.4],[294.6,292.2],[292.4,291.6],[292.7,290.7],[293.3,289.9],[294.3,289.3],[295.2,288.9],[296.0,288.1],[296.5,287.3],[297.5,283.8],[297.2,282.2],[296.2,280.4],[295.9,279.3],[295.9,278.2],[296.1,277.1],[296.8,276.2],[297.5,275.5],[298.9,273.7],[299.9,271.8],[300.7,269.7],[301.1,267.5],[301.2,265.3],[301.0,263.1],[300.8,262.0],[300.8,260.9],[301.1,259.9],[301.7,258.9],[302.5,258.2],[304.4,257.2],[305.4,256.0],[306.4,252.6],[306.5,251.6],[306.2,250.5],[305.6,249.7],[305.1,248.6],[305.0,247.7]],
-    [[-102.5,290.3],[-67.5,263.7],[-42.0,296.9],[-44.3,298.6],[-46.7,300.4],[-49.1,302.2],[-76.7,323.5],[-85.8,311.8],[-87.6,309.5]],
     [[-9.5,356.1],[-4.4,352.1],[38.7,319.1],[39.7,318.3],[45.5,325.8],[51.2,333.4],[44.1,338.9],[11.2,364.1],[8.8,365.9],[3.0,358.4],[-3.7,363.6]],
     [[13.8,245.4],[17.8,239.4],[10.2,237.3],[9.1,239.0]],
   ];
@@ -399,7 +397,7 @@ window.buildCentralDistrict=()=>{
   const soil=mat(0x798f5c),water=mat(0x5b9ea4,.28,.09),coping=mat(0xaba495);
   const urban=mat(0x747d80),steel=metal(0x707775);
   hk.masonry(pave,2.42,1.26);hk.masonry(foot,1.46,.82);
-  slab(ground,pave,[[-131,-207],[470,-207],[470,658],[-131,658]],-8.1,7.75);
+  slab(ground,pave,[[-209,-207],[470,-207],[470,658],[-209,658]],-8.1,7.75);
   for(const poly of blocks)slab(ground,urban,poly,-.35,.49);
   // Streets are shallow ribbons, never clickable in the atlas.
   function strip(points,w,y,m,offset=0){
@@ -499,9 +497,11 @@ window.buildCentralDistrict=()=>{
   }
   // Secondary street walls across the tram tracks. The western edge of
   // the study fades to plan footprints, without additional clickable towers.
-  frontage(blocks[1],6,22.7);
-  frontage(blocks[2],8,29.4);
-  frontage(blocks[7],5,18.3);
+  // Street walls of Entertainment Building and Pacific House.
+  frontage([[-146.73,289.12],[-159.28,306.21],[-182.73,275.78],[-166.59,263.36],[-143.78,266.31]],7,26.64);
+  frontage([[-110.11,334.78],[-99.34,326.23],[-90.33,337.57],[-102.18,346.98],[-99.28,350.64],[-107.89,357.47],[-118.75,343.81]],8,29.39);
+  frontage(blocks[1],8,29.4);
+  frontage(blocks[6],5,18.3);
   frontage([[79.4,570.2],[91.7,557.2],[154.9,617.8],[160.9,611.4],[177.8,625.8],[165,640.8],[155.4,632.2],[151.8,635.6]],7,25.9);
   frontage([[57.1,568.7],[104.9,518.4],[117.3,530.2],[69.6,580.5]],8,29.6);
   frontage([[240.2,92],[274.3,101.7],[248.6,192.9],[214.4,183.3]],2,10.4,true);
@@ -525,6 +525,13 @@ window.buildCentralDistrict=()=>{
   }
   return done({
     skyline:{target:[140,165,168],theta:-1.15,phi:1.08,span:703,frameWidth:1080,distanceScale:1500,mobile:{theta:-.27,phi:.9,frameWidth:848,span:1060}},
+    west:{target:[-83.85,34,253.82],theta:-.62,phi:.681,distance:177,fieldOfView:48,mobile:{distance:202,fieldOfView:55}},
+    arches:{target:[-89.83,8.4,251.91],theta:0.7678,phi:1.88,distance:21.38,fieldOfView:53},
+    stop:{target:[-69.26,3.24,242.72],theta:1.3678,phi:1.69,distance:14.63,fieldOfView:49},
+    queue:{target:[-66.68,2.068,238.53],theta:1.5728,phi:1.63,distance:5.34,fieldOfView:53},
+    bow:{target:[-100.72,6.21,289.74],theta:-1.7372,phi:1.812,distance:18.9,fieldOfView:59},
+    queens:{target:[-131.24,4.33,249.83],theta:-1.3222,phi:1.722,distance:15.12,fieldOfView:51},
+    crossing:{target:[-92.99,6.19,317.19],theta:3.7728,phi:1.612,distance:33.2,fieldOfView:51},
     pedder:{target:[53,64,233],theta:-1.117,phi:1.021,span:261,frameWidth:357,distanceScale:748,mobile:{theta:-.666,phi:.55,span:430,frameWidth:301}},
     tram:{target:[-43.11,2.574,189.72],theta:-.031,phi:1.65,distance:12.4,fieldOfView:54},
     arcade:{target:[86.9,8.21,302.31],theta:-.276,phi:1.757,distance:22,fieldOfView:59},

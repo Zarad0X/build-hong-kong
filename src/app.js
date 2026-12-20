@@ -151,7 +151,7 @@
     map.flyTo({
       center:place.pinCoordinates??place.coordinates,
       zoom:smallScreen()?place.focusZoom-.34:place.focusZoom,
-      pitch:is3D?50:0,
+      pitch:is3D?(place.focusPitch??50):0,
       bearing:is3D?place.pinBearing:0,
       offset:[0,Math.min(100,map.getContainer().clientHeight*.16)],
       padding:{top:0,right:0,bottom:0,left:0},

@@ -1,0 +1,106 @@
+{
+  "id": "centralbuilding",
+  "name": "中建大廈",
+  "short": "中建",
+  "english": "Central Building",
+  "district": "中環",
+  "year": 1960,
+  "builder": "buildCentralBuilding",
+  "order": 580,
+  "coordinates": [
+    114.15729729,
+    22.28132635
+  ],
+  "heading": 322.6,
+  "height": 76,
+  "breadth": 45,
+  "thumbnailVersion": 1,
+  "color": "#54798d",
+  "shape": "兩面深色鏡牆在畢打街口相接，綠色波浪形雨篷圍過金屬格幕。兩側天橋分別通往中匯大廈和置地廣場。",
+  "credit": "皇后大道中 21–27 號",
+  "sources": [
+    [
+      "斜角與篷架",
+      "https://commons.wikimedia.org/wiki/File:Central_Building_2020.jpg"
+    ],
+    [
+      "窗格",
+      "https://commons.wikimedia.org/wiki/File:Central_Building_2017.jpg"
+    ],
+    [
+      "門口與拱篷",
+      "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%95%A2%E6%89%93%E8%A1%97_Pedder_Street_The_Landmark_Atrium_n_Central_Building_shop_FENDI_Store_March_2026_N13P_01.jpg"
+    ],
+    [
+      "樓梯",
+      "https://commons.wikimedia.org/wiki/File:Central_Building_link_to_Landmark_201903.jpg"
+    ],
+    [
+      "玻璃連橋",
+      "https://commons.wikimedia.org/wiki/File:HK_CentralBuilding.jpg"
+    ],
+    [
+      "業主介紹",
+      "https://central-development.com/zh/%E4%B8%AD%E5%BB%BA%E5%A4%A7%E5%BB%88/"
+    ],
+    [
+      "樓層及落成年",
+      "https://oir.centanet.com/property/office/central-building/detail/5107c289-810e-4cac-b7d3-e74ab344d1c8/"
+    ],
+    [
+      "樓身圖徵",
+      "https://www.openstreetmap.org/way/295407365"
+    ],
+    [
+      "西橋",
+      "https://www.openstreetmap.org/way/929729630"
+    ],
+    [
+      "東南橋",
+      "https://www.openstreetmap.org/way/1270638648"
+    ],
+    [
+      "地塊",
+      "https://www.openstreetmap.org/way/1270638646"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "全景"
+    ],
+    [
+      "detail",
+      "弧篷收邊"
+    ],
+    [
+      "entrance",
+      "皇后大道中入口"
+    ],
+    [
+      "street",
+      "轉角店面"
+    ],
+    [
+      "roof",
+      "女兒牆"
+    ],
+    [
+      "reverse",
+      "西橋口"
+    ]
+  ],
+  "scenery": [
+    "centralbuilding_ground"
+  ],
+  "shadows": true,
+  "closeUp": [
+    44,
+    30,
+    78
+  ],
+  "azimuth": -2.38,
+  "focusZoom": 17.94,
+  "pinBearing": 110,
+  "focusPitch": 36
+}

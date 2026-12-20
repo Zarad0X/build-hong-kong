@@ -7,7 +7,7 @@ import {atlasContext} from "./sandbox.mjs";
 // catch a helper that is referenced but missing from a builder's bindings.
 async function loadCentral(){
   const ctx=await atlasContext();
-  for(const id of ["exchange","cfa","plaza","oldbank","ckcentre","landmark","scb","cityhall","stjohn","prince","alexandra","chater","worldwide"]) await ctx.HK_LOADER.load(id,"map");
+  for(const id of ["exchange","cfa","plaza","oldbank","ckcentre","landmark","scb","cityhall","stjohn","prince","alexandra","chater","worldwide","pedder","wheelock","centralbuilding","chinabuilding"]) await ctx.HK_LOADER.load(id,"map");
   return ctx;
 }
 
@@ -20,7 +20,9 @@ test("Central district members exist and new footprints generate finite map geom
     ["oldbank",ctx.buildOldBank],["ckcentre",ctx.buildCKCentre],["landmark",ctx.buildLandmark],
     ["scb",ctx.buildScb],["cityhall",ctx.buildCityHall],["stjohn",ctx.buildStJohn],
     ["prince",ctx.buildPrince],["alexandra",ctx.buildAlexandra],
-    ["chater",ctx.buildChater],["worldwide",ctx.buildWorldwide]]){
+    ["chater",ctx.buildChater],["worldwide",ctx.buildWorldwide],
+    ["pedder",ctx.buildPedder],["wheelock",ctx.buildWheelock],
+    ["centralbuilding",ctx.buildCentralBuilding],["chinabuilding",ctx.buildChinaBuilding]]){
     const place=places.find(p=>p.id===id),g=build("map");
     const bounds=new ctx.THREE.Box3().setFromObject(g);
     assert(!bounds.isEmpty()&&[...bounds.min,...bounds.max].every(Number.isFinite),id);
@@ -51,6 +53,11 @@ test("Pedder Street links line up in both frames and meet the existing Exchange 
   ctx.buildExchange("map");
   for(const [i,[from,to]] of [
     [[2.82,270.31],[22.16,254.61]],[[38.89,317.3],[58,303.16]],
+    ...[[[-275.85,195.42],[-257.42,195.61]],[[-218.18,215.29],[-219.55,210.05]]].map(
+      span=>span.map(([u,v])=>{
+        const angle=37.4*Math.PI/180;
+        return [u*Math.cos(angle)+v*Math.sin(angle),v*Math.cos(angle)-u*Math.sin(angle)];
+      })),
     [[80.99,300.42],[93.29,303.86]],[[38.31,219.98],[32.35,241.7]]
   ].entries()){
     for(const [end,point] of [[spans[i].start,from],[spans[i].end,to]]){

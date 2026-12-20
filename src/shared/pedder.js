@@ -104,6 +104,7 @@ window.buildPedderStreet=(kit,local,{stone,white,trim,iron,grey})=>{
     }
     for(const y of [.44,1.061,2.643])p(g,green,0,y,.585,w-2.13,.102,.151);
   }
+  window.buildPedderWest(kit,local,{stone,white,trim,iron,grey,green,navy,yellow,red});
   if(far)return;
   pedderLife(kit,edge,label,{stone,white,trim,iron,grey,green,navy,yellow,red});
   const poles=[[-61.68,166.55],[-49.71,182.64],[-36.95,200.3],[-25.23,215.4],[-12.67,228.57],[-.31,245.78],[7.49,255.16]];

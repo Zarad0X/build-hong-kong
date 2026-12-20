@@ -44,6 +44,14 @@ def export(factory):
     bm.from_mesh(mesh)
     bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
     bmesh.ops.split_edges(bm,edges=[e for e in bm.edges if e.is_manifold and e.calc_face_angle()>.27])
+    # The large split may allocate its duplicates on multiple workers.
+    # Keep the order of older, smaller recipes unchanged.
+    if factory == "PedderConsole":
+        bm.faces.index_update()
+        order = sorted(bm.verts, key=lambda v: (*v.co, *sorted(f.index for f in v.link_faces)))
+        rank = {v: i for i, v in enumerate(order)}
+        bm.verts.sort(key=rank.get)
+        bm.verts.index_update()
     bm.to_mesh(mesh)
     bm.free()
     write_mesh(mesh,factory,sys.argv[sys.argv.index("--")+1],

@@ -26,3 +26,7 @@ When you build something from this list, delete it here in the same pull request
 | [歷山大廈 · Alexandra House](https://zarad0x.github.io/build-hong-kong/?building=alexandra) | [製作記錄](../studio/landmarks/alexandra.md) |
 | [遮打大廈 · Chater House](https://zarad0x.github.io/build-hong-kong/?building=chater) | [製作記錄](../studio/landmarks/chater.md) |
 | [環球大廈 · World-Wide House](https://zarad0x.github.io/build-hong-kong/?building=worldwide) | [製作記錄](../studio/landmarks/worldwide.md) |
+| [畢打行 · Pedder Building](https://zarad0x.github.io/build-hong-kong/?building=pedder) | [製作記錄](../studio/landmarks/pedder.md) |
+| [會德豐大廈 · Wheelock House](https://zarad0x.github.io/build-hong-kong/?building=wheelock) | [製作記錄](../studio/landmarks/wheelock.md) |
+| [中建大廈 · Central Building](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding) | [製作記錄](../studio/landmarks/centralbuilding.md) |
+| [華人行 · China Building](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding) | [製作記錄](../studio/landmarks/chinabuilding.md) |

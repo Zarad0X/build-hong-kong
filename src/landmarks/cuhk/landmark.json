@@ -1,0 +1,52 @@
+{
+  "id": "cuhk",
+  "name": "香港中文大學（天人合一池＋百萬大道）",
+  "short": "中文大學",
+  "english": "CUHK (Pavilion of Harmony & University Mall)",
+  "district": "沙田",
+  "year": 1972,
+  "builder": "buildCUHK",
+  "order": 600,
+  "coordinates": [114.20535,22.42015],
+  "pinCoordinates": [114.20635,22.41845],
+  "heading": 0,
+  "height": 47.5,
+  "breadth": 605,
+  "color": "#c8c5bc",
+  "shape": "中央校園百萬大道貫通司徒惠設計的大學圖書館與科學館，烽火台中央矗立朱銘青銅雕塑《仲門》；東北面新亞書院山脊的合一亭以無邊際水池、池心老榕與玻璃鋼架亭融映吐露港天海。",
+  "credit": "司徒惠（百萬大道、大學圖書館、科學館 1972）· 朱銘《仲門》（1986／1987）· 陳惠基（合一亭 2003）",
+  "builtBy": "bclz19",
+  "sources": [
+    ["中大大學圖書館與烽火台實景","https://commons.wikimedia.org/wiki/File:CUHK_UniversityLibrary.JPG"],
+    ["朱銘青銅雕塑《仲門》實景","https://commons.wikimedia.org/wiki/File:CUHK_GateOfWisdom.JPG"],
+    ["百萬大道與科學館校徽實景","https://commons.wikimedia.org/wiki/File:CUHK_University_Mall_20221024.jpg"],
+    ["航拍百萬大道及中央校園","https://commons.wikimedia.org/wiki/File:2022%E5%B9%B42%E6%9C%88-%E8%88%AA%E6%8B%8D%E7%99%BE%E8%90%AC%E5%A4%A7%E9%81%93.jpg"],
+    ["新亞書院合一亭與無邊際水池實景","https://commons.wikimedia.org/wiki/File:HK_CUHK_%E4%B8%AD%E6%96%87%E5%A4%A7%E5%AD%B8_Tai_Po_%E5%A4%A7%E5%9F%94_Ma_Liu_Shui_%E5%A4%A9%E4%BA%BA%E5%90%88%E4%B8%80_Infinity_edge_pool_New_Asia_College_Aug_2013_ZR2_08.jpg"],
+    ["地政總署數碼正射影像 API","https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"],
+    ["OpenStreetMap 大學圖書館與百萬大道輪廓","https://www.openstreetmap.org/way/134410449"],
+    ["OpenStreetMap 合一亭輪廓","https://www.openstreetmap.org/way/230177223"]
+  ],
+  "azimuth": -0.52,
+  "focusZoom": 15.25,
+  "pinBearing": -18,
+  "views": [
+    ["orbit","校園全景"],
+    ["harmony","天人合一池"],
+    ["mall","百萬大道"],
+    ["gate","仲門與烽火台"],
+    ["library","大學圖書館"],
+    ["science","科學館"],
+    ["roofs","鳥瞰佈局"],
+    ["night","校園夜景"]
+  ],
+  "closeUp": [55,30,78],
+  "scenery": ["cuhk_terrain_and_paving","cuhk_trees_and_planting","cuhk_night_lights"],
+  "shadows": true,
+  "mapShot": [2,72,-18,55,17.6],
+  "viewerLight": {
+    "study": true,
+    "follow": "xz",
+    "bias": 0.042,
+    "reach": {"*": 96, "orbit": 300, "roofs": 300, "harmony": 32, "gate": 38, "library": 58, "science": 76, "mall": 150}
+  }
+}

@@ -656,3 +656,23 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [北側百葉與扶壁](<https://commons.wikimedia.org/wiki/File:HONG_KONG_20191223_130208.jpg>)
 - [側門階級](<https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_021.jpg>)
 - [書樓雨篷](<https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_020.jpg>)
+
+## 香港中文大學（天人合一池＋百萬大道） · `cuhk`
+
+- [大學圖書館與烽火台實景](<https://commons.wikimedia.org/wiki/File:CUHK_UniversityLibrary.JPG>)
+- [大學圖書館黃昏與雙球路燈](<https://commons.wikimedia.org/wiki/File:CUHK_U_Lib.JPG>)
+- [大學圖書館現況與擴建翼](<https://commons.wikimedia.org/wiki/File:University_Library,_CUHK,_with_decorations_celebrating_the_60th_anniversary_of_the_institution_(2023).jpg>)
+- [朱銘《仲門》正面與中軸透視](<https://commons.wikimedia.org/wiki/File:CUHK_GateOfWisdom.JPG>)
+- [朱銘《仲門》與四級台階](<https://commons.wikimedia.org/wiki/File:CUHK_%E4%BB%B2%E9%96%80.jpg>)
+- [百萬大道回字紋鋪地實景](<https://commons.wikimedia.org/wiki/File:The_University_Mall_201607.jpg>)
+- [科學館校徽門橋與雙螺旋梯](<https://commons.wikimedia.org/wiki/File:CUHK_University_Mall_20221024.jpg>)
+- [航拍百萬大道及中央校園](<https://commons.wikimedia.org/wiki/File:2022%E5%B9%B42%E6%9C%88-%E8%88%AA%E6%8B%8D%E7%99%BE%E8%90%AC%E5%A4%A7%E9%81%93.jpg>)
+- [兆龍樓與惠園半圓柱廊](<https://commons.wikimedia.org/wiki/File:Sui_Loong_Pao_Building_2014-01.jpg>)
+- [文物館東翼玻璃圓筒與西翼](<https://commons.wikimedia.org/wiki/File:Art_Museum_The_Chinese_University_of_Hong_Kong_201607.jpg>)
+- [合一亭無邊際水池遠眺吐露港](<https://commons.wikimedia.org/wiki/File:Pavilion_of_Harmony_201607.jpg>)
+- [合一亭全覽（玻璃鋼架亭與老榕）](<https://commons.wikimedia.org/wiki/File:HK_CUHK_%E4%B8%AD%E6%96%87%E5%A4%A7%E5%AD%B8_Tai_Po_%E5%A4%A7%E5%9F%94_Ma_Liu_Shui_%E5%A4%A9%E4%BA%BA%E5%90%88%E4%B8%80_Infinity_edge_pool_New_Asia_College_Aug_2013_ZR2_08.jpg>)
+- [合一亭南側新月池面與知行樓](<https://commons.wikimedia.org/wiki/File:HK_CUHK_%E4%B8%AD%E6%96%87%E5%A4%A7%E5%AD%B8_Tai_Po_%E5%A4%A7%E5%9F%94_Ma_Liu_Shui_%E5%A4%A9%E4%BA%BA%E5%90%88%E4%B8%80_Infinity_edge_pool_New_Asia_College_Aug_2013_ZR2_01.jpg>)
+- [地政總署 Z20 數碼正射影像](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+- [OSM 大學圖書館與百萬大道輪廓](<https://www.openstreetmap.org/way/134410449>)
+- [OSM 合一亭與新亞宿舍輪廓](<https://www.openstreetmap.org/way/230177223>)
+- [開放地形高程取樣](<https://api.open-meteo.com/v1/elevation>)

@@ -4150,6 +4150,69 @@
     "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_021.jpg",
     "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_020.jpg"
    ]
+  },
+  {
+   "id": "cuhk",
+   "name_zh": "香港中文大學（天人合一池＋百萬大道）",
+   "name_en": "CUHK (Pavilion of Harmony & University Mall)",
+   "status": "draft",
+   "longitude": 114.20535,
+   "latitude": 22.42015,
+   "model_heading_degrees": 0,
+   "sources": [
+    {
+     "label": "中大大學圖書館與烽火台實景",
+     "url": "https://commons.wikimedia.org/wiki/File:CUHK_UniversityLibrary.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "朱銘青銅雕塑《仲門》實景",
+     "url": "https://commons.wikimedia.org/wiki/File:CUHK_GateOfWisdom.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "百萬大道與科學館校徽實景",
+     "url": "https://commons.wikimedia.org/wiki/File:CUHK_University_Mall_20221024.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "航拍百萬大道及中央校園",
+     "url": "https://commons.wikimedia.org/wiki/File:2022%E5%B9%B42%E6%9C%88-%E8%88%AA%E6%8B%8D%E7%99%BE%E8%90%AC%E5%A4%A7%E9%81%93.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "新亞書院合一亭與無邊際水池實景",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_CUHK_%E4%B8%AD%E6%96%87%E5%A4%A7%E5%AD%B8_Tai_Po_%E5%A4%A7%E5%9F%94_Ma_Liu_Shui_%E5%A4%A9%E4%BA%BA%E5%90%88%E4%B8%80_Infinity_edge_pool_New_Asia_College_Aug_2013_ZR2_08.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地政總署數碼正射影像 API",
+     "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+     "kind": "map"
+    },
+    {
+     "label": "OpenStreetMap 大學圖書館與百萬大道輪廓",
+     "url": "https://www.openstreetmap.org/way/134410449",
+     "kind": "map"
+    },
+    {
+     "label": "OpenStreetMap 合一亭輪廓",
+     "url": "https://www.openstreetmap.org/way/230177223",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:CUHK_U_Lib.JPG",
+    "https://commons.wikimedia.org/wiki/File:University_Library,_CUHK,_with_decorations_celebrating_the_60th_anniversary_of_the_institution_(2023).jpg",
+    "https://commons.wikimedia.org/wiki/File:CUHK_%E4%BB%B2%E9%96%80.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_University_Mall_201607.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sui_Loong_Pao_Building_2014-01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Art_Museum_The_Chinese_University_of_Hong_Kong_201607.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pavilion_of_Harmony_201607.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_CUHK_%E4%B8%AD%E6%96%87%E5%A4%A7%E5%AD%B8_Tai_Po_%E5%A4%A7%E5%9F%94_Ma_Liu_Shui_%E5%A4%A9%E4%BA%BA%E5%90%88%E4%B8%80_Infinity_edge_pool_New_Asia_College_Aug_2013_ZR2_01.jpg",
+    "https://api.open-meteo.com/v1/elevation"
+   ]
   }
  ]
 }

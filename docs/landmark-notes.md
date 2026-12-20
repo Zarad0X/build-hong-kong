@@ -114,6 +114,10 @@
 
 [座堂](https://zarad0x.github.io/build-hong-kong/?building=stjohn)的方塔下有三面開敞的[門廊](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=porch)。從鋸齒細柱往內看，吊燈下面是菱紋地磚，木門在另一端。[東窗](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=east)五道長窗上方有分叉石格和圓花。門拱、窗券、東窗石格、角塔與紀念十字架由 Blender 製作，近看地圖和單體都能見到。塔高與細部尺寸按照片推定，彩窗圖像、室內、碑文和附屬樓未完整重現。
 
+## 香港中文大學（天人合一池＋百萬大道）
+
+[香港中文大學](https://zarad0x.github.io/build-hong-kong/?building=cuhk)以 1:1 真實座標與 +22 米山脊高差整合中央校園百萬大道主軸與新亞書院山脊合一亭。[仲門與烽火台](https://zarad0x.github.io/build-hong-kong/?building=cuhk&view=gate)及[大學圖書館](https://zarad0x.github.io/build-hong-kong/?building=cuhk&view=library)重現司徒惠 1972 年設計的大學圖書館（人字紋斜腹、四面 96 件折板遮陽翼、2012 年入口雨棚與擴建翼）、四級烽火台與朱銘青銅雕塑《仲門》（Gate of Wisdom，1986 年製、1987 年揭幕、2006／2007 年由朱銘親自易名題字）；[百萬大道](https://zarad0x.github.io/build-hong-kong/?building=cuhk&view=mall)、[科學館](https://zarad0x.github.io/build-hong-kong/?building=cuhk&view=science)與[校園夜景](https://zarad0x.github.io/build-hong-kong/?building=cuhk&view=night)呈現回字紋鋪地、惠園、中國文化研究所、文物館、邵逸夫夫人樓及科學館懸挑校徽門橋、雙螺旋梯與折板扇形講堂屋頂；[天人合一池](https://zarad0x.github.io/build-hong-kong/?building=cuhk&view=harmony)還原陳惠基教授設計（2003 年開幕）的新亞書院合一亭新月無邊際水池、池心半圓樹坑老榕氣根與五柱懸挑鋼架玻璃亭。青銅《仲門》、96 件大學圖書館遮陽翼、科學館三翼扇形屋頂、合一亭老榕樹幹氣根及懸挑鋼架亭（共 100 件實例）由 Blender 製作，近看地圖和單體均可見到。各樓室內平面、合一亭《天人合一論》石碑細字、新亞附屬樓背立面及非主軸微地形為照片與 DEM 近似。見[製作筆記](../studio/landmarks/cuhk.md)。
+
 ## 中環核心區
 
 [街區聯覽](https://zarad0x.github.io/build-hong-kong/?building=central) 把交易廣場、怡和大廈、國金二期、文華東方、終審法院、滙豐總行、中銀大廈、中國銀行大廈、長江集團中心、置地廣場、渣打銀行大廈、香港大會堂及聖約翰座堂置於同一街道平面，可由機位列往返各單體。

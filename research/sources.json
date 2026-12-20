@@ -4150,6 +4150,64 @@
     "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_021.jpg",
     "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_020.jpg"
    ]
+  },
+  {
+   "id": "hkust",
+   "name_zh": "香港科技大學（紅鳥日晷與海景校園）",
+   "name_en": "HKUST (Red Bird Sundial & Seaside Campus)",
+   "status": "draft",
+   "longitude": 114.26365,
+   "latitude": 22.3374255,
+   "model_heading_degrees": 90,
+   "sources": [
+    {
+     "label": "科大紅鳥日晷官方資料",
+     "url": "https://cmo.hkust.edu.hk/sundial-sculpture",
+     "kind": "page"
+    },
+    {
+     "label": "校園與建築概述",
+     "url": "https://en.wikipedia.org/wiki/Hong_Kong_University_of_Science_and_Technology",
+     "kind": "page"
+    },
+    {
+     "label": "OSM 學術大樓輪廓",
+     "url": "https://www.openstreetmap.org/relation/3174704",
+     "kind": "map"
+    },
+    {
+     "label": "地政總署航拍地形",
+     "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+     "kind": "map"
+    },
+    {
+     "label": "維基共享校園實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_University_of_Science_%26_Technology_(2889127648).jpg",
+     "kind": "photo_or_gallery"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://zh.wikipedia.org/wiki/%E9%A6%99%E6%B8%AF%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%B8",
+    "https://www.hiphing.com.hk/en/projects/details.php?id=80",
+    "https://www.openstreetmap.org/node/2439950828",
+    "https://www.openstreetmap.org/way/235913807",
+    "https://www.openstreetmap.org/relation/21420077",
+    "https://commons.wikimedia.org/wiki/File:Sundial.JPG",
+    "https://commons.wikimedia.org/wiki/File:HKUST_Sundial.JPG",
+    "https://commons.wikimedia.org/wiki/File:%E7%A7%91%E5%A4%A7%E7%81%AB%E9%B8%A1_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:HKUST_%E5%BB%A3%E5%A0%B4_2022-11-05.jpg",
+    "https://commons.wikimedia.org/wiki/File:HKUST_campus_view_looking_from_above.jpg",
+    "https://commons.wikimedia.org/wiki/File:HKUST_Jockey_Club_Atrium_2017.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E9%A6%99%E6%B8%AF%E8%B5%9B%E9%A9%AC%E4%BC%9A%E5%A4%A7%E5%A0%82_THE_HONG_KONG_JOCKEY_CLUB_ATRIUM_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Academic_Building_Hall_Ceiling_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:HKUST_Campus_view.jpg",
+    "https://commons.wikimedia.org/wiki/File:HKUSTlibraryfront.JPG",
+    "https://commons.wikimedia.org/wiki/File:HKUST_Campus_fountain.jpg",
+    "https://commons.wikimedia.org/wiki/File:HKUST_Campus.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Campus_Goes_Down_to_Sea_Level_(2882458904).jpg",
+    "https://commons.wikimedia.org/wiki/File:Gate_of_HKUST.jpg"
+   ]
   }
  ]
 }

@@ -114,6 +114,10 @@
 
 [座堂](https://zarad0x.github.io/build-hong-kong/?building=stjohn)的方塔下有三面開敞的[門廊](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=porch)。從鋸齒細柱往內看，吊燈下面是菱紋地磚，木門在另一端。[東窗](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=east)五道長窗上方有分叉石格和圓花。門拱、窗券、東窗石格、角塔與紀念十字架由 Blender 製作，近看地圖和單體都能見到。塔高與細部尺寸按照片推定，彩窗圖像、室內、碑文和附屬樓未完整重現。
 
+## 香港科技大學（紅鳥日晷與海景校園）
+
+[香港科技大學](https://zarad0x.github.io/build-hong-kong/?building=hkust)以 1:1 平面與 20 米山坡高差重現關善明與 Percy Thomas Partnership 設計的 1991 年清水灣海景校園核心區。[紅鳥日晷](https://zarad0x.github.io/build-hong-kong/?building=hkust&view=sundial)還原由澳洲雕塑家 Charles & Joan Walsh-Smith 創作（1991 年賽馬會捐建）的 8.5 米高鋼製紅鳥雕塑《時間之輪》（Circle of Time），附 22.34° 斜置不鏽鋼日晷針、7–5 時赤道刻度弧、五級同心圓基台水池與中國古代科技淺浮雕牆；[賽馬會大堂](https://zarad0x.github.io/build-hong-kong/?building=hkust&view=atrium)呈現藍色雙層空間網架筒形天幕與貫通東西視軸；[海景圖書館](https://zarad0x.github.io/build-hong-kong/?building=hkust&view=seaside)及[南翼綠棚](https://zarad0x.github.io/build-hong-kong/?building=hkust&view=canopy)涵蓋 55.5 米海景門樓「蘑菇」、弧形 12×12 幕牆李兆基圖書館、天一泉、何善衡體育館、南翼翠綠空間網架雨篷、華倫桁架橋、海景天橋與學術大樓梯級翼樓。紅鳥日晷《時間之輪》、12 跨賽馬會大堂筒形空間網架、南翼翠綠雨篷與鋸齒天窗，以及海景門樓「蘑菇」懸挑露台與弧形眉簷（共 15 件實例）由 Blender 製作，近看地圖和單體均可見到。南翼實驗室內庭細節與浮雕牆 39 項圖案採近似及紋理示意，山坡低層宿舍留待地圖底圖承接。見[製作筆記](../studio/landmarks/hkust.md)。
+
 ## 中環核心區
 
 [街區聯覽](https://zarad0x.github.io/build-hong-kong/?building=central) 把交易廣場、怡和大廈、國金二期、文華東方、終審法院、滙豐總行、中銀大廈、中國銀行大廈、長江集團中心、置地廣場、渣打銀行大廈、香港大會堂及聖約翰座堂置於同一街道平面，可由機位列往返各單體。

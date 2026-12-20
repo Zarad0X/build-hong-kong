@@ -1,0 +1,56 @@
+{
+  "id": "hkust",
+  "name": "香港科技大學（紅鳥日晷與海景校園）",
+  "short": "香港科技大學",
+  "english": "HKUST (Red Bird Sundial & Seaside Campus)",
+  "district": "清水灣",
+  "year": 1991,
+  "builder": "buildHKUST",
+  "order": 590,
+  "builtBy": "bclz19",
+  "coordinates": [114.26365, 22.3374255],
+  "heading": 90,
+  "height": 55.5,
+  "breadth": 340,
+  "color": "#d8dce0",
+  "shape": "關善明與 Percy Thomas Partnership 設計的清水灣海景校園。半圓入口廣場矗立 Charles & Joan Walsh-Smith 創作的 8.5 米鋼製紅鳥日晷《時間之輪》，貫通賽馬會大堂藍色筒形空間網架天幕、海景門樓「蘑菇」與弧形李兆基圖書館。",
+  "credit": "關善明 · Percy Thomas Partnership · 1991 · 日晷：Charles & Joan Walsh-Smith",
+  "sources": [
+    ["科大紅鳥日晷官方資料", "https://cmo.hkust.edu.hk/sundial-sculpture"],
+    ["校園與建築概述", "https://en.wikipedia.org/wiki/Hong_Kong_University_of_Science_and_Technology"],
+    ["OSM 學術大樓輪廓", "https://www.openstreetmap.org/relation/3174704"],
+    ["地政總署航拍地形", "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"],
+    ["維基共享校園實景", "https://commons.wikimedia.org/wiki/File:Hong_Kong_University_of_Science_%26_Technology_(2889127648).jpg"]
+  ],
+  "azimuth": 0.54,
+  "focusZoom": 15.65,
+  "pinBearing": 72,
+  "pinCoordinates": [114.26105, 22.33715],
+  "closeUp": [60, 30, 78],
+  "views": [
+    ["piazza", "入口廣場"],
+    ["sundial", "紅鳥日晷"],
+    ["atrium", "賽馬會大堂"],
+    ["seaside", "海景圖書館"],
+    ["canopy", "南翼綠棚"],
+    ["wings", "學術翼樓"],
+    ["gate", "校門石碑"],
+    ["aerial", "校園鳥瞰"]
+  ],
+  "scenery": [
+    "hkust_hillside_terrain",
+    "hkust_piazza_paving",
+    "hkust_planting",
+    "hkust_roads_and_context",
+    "hkust_fountain_and_water"
+  ],
+  "shadows": true,
+  "mapShot": [10, 56, 78, 54, 17.55],
+  "viewerLight": {
+    "study": true,
+    "reach": {"*": 96, "aerial": 215, "wings": 185},
+    "near": {"*": 12, "aerial": 20},
+    "far": {"*": 460, "aerial": 680},
+    "follow": "xz"
+  }
+}

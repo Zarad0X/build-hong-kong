@@ -4886,6 +4886,72 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "kwc-park",
+   "name_zh": "九龍寨城公園",
+   "name_en": "Kowloon Walled City Park",
+   "status": "draft",
+   "longitude": 114.1902678,
+   "latitude": 22.3321831,
+   "model_heading_degrees": -15,
+   "sources": [
+    {
+     "label": "OpenStreetMap 九龍寨城公園及各亭台平面",
+     "url": "https://www.openstreetmap.org/relation/1650915",
+     "kind": "map"
+    },
+    {
+     "label": "OpenStreetMap 前九龍寨城衙門平面",
+     "url": "https://www.openstreetmap.org/relation/18506822",
+     "kind": "map"
+    },
+    {
+     "label": "地政總署數碼正射影像（CSDI）",
+     "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+     "kind": "map"
+    },
+    {
+     "label": "Wikimedia Commons · 公園鳥瞰全景",
+     "url": "https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_Overview_201807.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "Wikimedia Commons · 清代衙門正立面與古炮",
+     "url": "https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_front_view,_Kowloon_Walled_City_Park_(Hong_Kong).jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "Wikimedia Commons · 南門懷古下沉遺址與石額",
+     "url": "https://commons.wikimedia.org/wiki/File:Remnants_of_the_South_Gate_of_Kowloon_Walled_City,_South_Gate_and_Kowloon_Walled_City_stone_plaques,_Kowloon_City_(Hong_Kong).jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "Wikimedia Commons · 九龍寨城銅鑄模型與剖面圖壁",
+     "url": "https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_Main_Entrance_Exhibit.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "Wikimedia Commons · 魁星半亭與月洞門",
+     "url": "https://commons.wikimedia.org/wiki/File:Fui_Sing_Pavilion,_Kowloon_Walled_City_Park_(Hong_Kong).jpg",
+     "kind": "photo_or_gallery"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_front_entrance,_Kowloon_Walled_City_Park_(Hong_Kong).jpg",
+    "https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_front_courtyard,_Kowloon_Walled_City_Park_(Hong_Kong).jpg",
+    "https://commons.wikimedia.org/wiki/File:Cannon_in_front_of_the_Yamen_building.JPG",
+    "https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Statue.jpg",
+    "https://commons.wikimedia.org/wiki/File:Garden_Tablet.jpg",
+    "https://commons.wikimedia.org/wiki/File:Guibi_Rock.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bamboo_Pavilion.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lung_Nam_Pavilion.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_%E4%B9%9D%E9%BE%8D%E5%AF%A8%E5%9F%8E%E5%85%AC%E5%9C%92_(6701738425).jpg",
+    "https://commons.wikimedia.org/wiki/File:Mountain_View_Pavilion.jpg",
+    "https://commons.wikimedia.org/wiki/File:Chess_Garden.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_KCD_%E4%B9%9D%E9%BE%8D%E5%9F%8E_Kln_City_%E4%B9%9D%E9%BE%8D%E5%AF%A8%E5%9F%8E%E5%85%AC%E5%9C%92_Kowloon_Walled_City_Park_n_%E8%B3%88%E7%82%B3%E9%81%94%E9%81%93%E5%85%AC%E5%9C%92_Carpenter_Road_Park_June_2025_R12S_106.jpg"
+   ]
   }
  ]
 }

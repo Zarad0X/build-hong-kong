@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 九龍寨城公園
+
+[九龍寨城公園](https://zarad0x.github.io/build-hong-kong/?building=kwc-park)重現九龍城東正道與東頭村道交界 1995 年開放的 3.1 公頃清初江南園林公園及園內 1847 年法定古蹟建築。[清代衙門與古炮](https://zarad0x.github.io/build-hong-kong/?building=kwc-park&view=yamen)與[衙門中庭與屏門](https://zarad0x.github.io/build-hong-kong/?building=kwc-park&view=courtyard)還原三進兩院青磚麻石前九龍寨城衙門、「ALMSHOUSE」石額與嘉慶七年雙古炮；[南門懷古與寨城模型](https://zarad0x.github.io/build-hong-kong/?building=kwc-park&view=southgate)、[魁星半亭與歸璧石](https://zarad0x.github.io/build-hong-kong/?building=kwc-park&view=kuixing)及[龍南榭與曲橋水景](https://zarad0x.github.io/build-hong-kong/?building=kwc-park&view=pond)涵蓋碑記影壁、1:200 銅鑄寨城模型、下沉式南門遺址、六藝台、蓮池曲橋及邀山樓。嘉慶古炮、衙門灰塑船脊、1:200 銅鑄寨城模型、魁星半亭飛簷頂、歸璧石與江南太湖疊石及亭頂寶瓶屋剎（共 39 件實例）由 Blender 製作，近看地圖和單體均可見到。十二生肖雕塑以白石體塊示意，北側圍牆及次要公廁依 OSM 對稱推定，衙門室內未作完整展櫃。見[製作筆記](../studio/landmarks/kwc-park.md)。

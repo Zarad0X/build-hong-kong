@@ -850,3 +850,26 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 九龍寨城公園 · `kwc-park`
+
+- [OpenStreetMap 九龍寨城公園及各亭台平面](<https://www.openstreetmap.org/relation/1650915>)
+- [OpenStreetMap 前九龍寨城衙門平面](<https://www.openstreetmap.org/relation/18506822>)
+- [地政總署數碼正射影像（CSDI）](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+- [Wikimedia Commons · 公園鳥瞰全景](<https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_Overview_201807.jpg>)
+- [Wikimedia Commons · 清代衙門正立面與古炮](<https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_front_view,_Kowloon_Walled_City_Park_(Hong_Kong).jpg>)
+- [Wikimedia Commons · 南門懷古下沉遺址與石額](<https://commons.wikimedia.org/wiki/File:Remnants_of_the_South_Gate_of_Kowloon_Walled_City,_South_Gate_and_Kowloon_Walled_City_stone_plaques,_Kowloon_City_(Hong_Kong).jpg>)
+- [Wikimedia Commons · 九龍寨城銅鑄模型與剖面圖壁](<https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_Main_Entrance_Exhibit.jpg>)
+- [Wikimedia Commons · 魁星半亭與月洞門](<https://commons.wikimedia.org/wiki/File:Fui_Sing_Pavilion,_Kowloon_Walled_City_Park_(Hong_Kong).jpg>)
+- [Wikimedia Commons · 衙門大門與對聯近景](<https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_front_entrance,_Kowloon_Walled_City_Park_(Hong_Kong).jpg>)
+- [Wikimedia Commons · 衙門前院與中進屏門](<https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_front_courtyard,_Kowloon_Walled_City_Park_(Hong_Kong).jpg>)
+- [Wikimedia Commons · 嘉慶古炮木架細部](<https://commons.wikimedia.org/wiki/File:Cannon_in_front_of_the_Yamen_building.JPG>)
+- [Wikimedia Commons · 九龍寨城銅鑄模型俯視](<https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Statue.jpg>)
+- [Wikimedia Commons · 九龍寨城公園碑記影壁](<https://commons.wikimedia.org/wiki/File:Garden_Tablet.jpg>)
+- [Wikimedia Commons · 歸璧石太湖石峯](<https://commons.wikimedia.org/wiki/File:Guibi_Rock.jpg>)
+- [Wikimedia Commons · 竹桐軒正面](<https://commons.wikimedia.org/wiki/File:Bamboo_Pavilion.jpg>)
+- [Wikimedia Commons · 龍南榭蓮池與白牆瀑布](<https://commons.wikimedia.org/wiki/File:Lung_Nam_Pavilion.jpg>)
+- [Wikimedia Commons · 龍南榭與曲橋全景](<https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_%E4%B9%9D%E9%BE%8D%E5%AF%A8%E5%9F%8E%E5%85%AC%E5%9C%92_(6701738425).jpg>)
+- [Wikimedia Commons · 邀山樓與太湖疊石](<https://commons.wikimedia.org/wiki/File:Mountain_View_Pavilion.jpg>)
+- [Wikimedia Commons · 弈園四座卵石象棋盤](<https://commons.wikimedia.org/wiki/File:Chess_Garden.jpg>)
+- [Wikimedia Commons · 南門青磚門柱與官方地圖牌](<https://commons.wikimedia.org/wiki/File:HK_KCD_%E4%B9%9D%E9%BE%8D%E5%9F%8E_Kln_City_%E4%B9%9D%E9%BE%8D%E5%AF%A8%E5%9F%8E%E5%85%AC%E5%9C%92_Kowloon_Walled_City_Park_n_%E8%B3%88%E7%82%B3%E9%81%94%E9%81%93%E5%85%AC%E5%9C%92_Carpenter_Road_Park_June_2025_R12S_106.jpg>)

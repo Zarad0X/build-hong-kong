@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 獅子山
+
+[獅子山](https://zarad0x.github.io/build-hong-kong/?building=lion-rock)按 2019–2025 年現況地貌與漁護署永久遠足設施，以 1:1 真實米制重現聳立九龍黃大仙與沙田之間、自 +310 mPD 拔起至海拔 495 米主峰的花崗岩蹲獅山體（1977 年劃為獅子山郊野公園）。[九龍南望全景](https://zarad0x.github.io/build-hong-kong/?building=lion-rock&view=skyline)與[獅子頭絕壁](https://zarad0x.github.io/build-hong-kong/?building=lion-rock&view=head)呈現懸突獅子頭（493 米）、獅頸凹口、獅背中峰、主峰及南面裸露花崗岩壁與獅肚大坡板；[獅背石級山脊](https://zarad0x.github.io/build-hong-kong/?building=lion-rock&view=ridge)、[495 米標高牌](https://zarad0x.github.io/build-hong-kong/?building=lion-rock&view=summit)與[麥理浩徑支口](https://zarad0x.github.io/build-hong-kong/?building=lion-rock&view=steps)還原北坡林蔭、仿木安全欄杆、標高木牌及標距柱 M105。獅子頭主崖體、獅背南崖與獅肚岩體、山頂花崗岩疊石、495 米標高牌座、仿木水泥欄杆及標距柱 M105（共 41 件實例）由 Blender 製作，近看地圖和單體均可見到。地政總署核實山頂並無三角網測站故不臆造，單株林木與微觀岩隙為結合正射影像之程序估算。見[製作筆記](../studio/landmarks/lion-rock.md)。

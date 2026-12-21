@@ -850,3 +850,23 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 獅子山 · `lion-rock`
+
+- [漁護署獅子山郊野公園](<https://www.afcd.gov.hk/tc_chi/country/cou_vis/cou_vis_cou/cou_vis_cou_lr/cou_vis_cou_lr.html>)
+- [地政總署 5 米數碼地形模型](<https://data.gov.hk/en-data/dataset/hk-landsd-openmap-5m-grid-dtm>)
+- [地政總署數碼正射影像及測繪底圖](<https://portal.csdi.gov.hk/>)
+- [黃大仙竹園南望獅子山輪廓](<https://commons.wikimedia.org/wiki/File:Chuk_Un,_Hong_Kong_-_panoramio_(5).jpg>)
+- [495 米山頂標高木牌實景（2019）](<https://commons.wikimedia.org/wiki/File:Lion_Rock_Summit.jpg>)
+- [獅頸危崖欄杆與警告牌實景](<https://commons.wikimedia.org/wiki/File:Lion_Rock_from_east.JPG>)
+- [獅子山山脊與麥理浩徑輪廓](<https://www.openstreetmap.org/way/963181698>)
+- [地政總署大地測量控制站資料庫](<https://portal.csdi.gov.hk/geoportal/?datasetId=landsd_rcd_1637226129981_91080>)
+- [龍翔道南望獅子山實景（2023）](<https://commons.wikimedia.org/wiki/File:Lion_Rock_23-11-2023.jpg>)
+- [彩虹邨東南遠眺獅子山實景](<https://commons.wikimedia.org/wiki/File:Choi_Hung_Estate,_Hong_Kong_-_panoramio_(13).jpg>)
+- [獅子頭花崗岩峭壁近照](<https://commons.wikimedia.org/wiki/File:Lion_Rock_3.jpg>)
+- [495 米山頂標高木牌側照（2006）](<https://commons.wikimedia.org/wiki/File:Lion_Rock_Plate.JPG>)
+- [獅子頭東望獅背與主峰石級](<https://commons.wikimedia.org/wiki/File:Lion_Rock_2.jpg>)
+- [東峰懸崖警告牌與疊石實景（2021）](<https://commons.wikimedia.org/wiki/File:Lion_Rock_10.jpg>)
+- [登頂石級與仿木欄杆近照（2019）](<https://commons.wikimedia.org/wiki/File:Rocky_Sections_of_Lion_Rock_Trail.jpg>)
+- [沙田大圍北望獅子山實景（2017）](<https://commons.wikimedia.org/wiki/File:Tai_Wai_overview1_201706.jpg>)
+- [獅子頭日落餘暉（2019）](<https://commons.wikimedia.org/wiki/File:Lion_Rock%27s_Head_at_Sunset.jpg>)

@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 朗豪坊
+
+[朗豪坊](https://zarad0x.github.io/build-hong-kong/?building=langham-place)按 2016–2025 年現況重現旺角亞皆老街 8 號及上海街 555–557 號由美國捷得（Jerde）與王歐陽（香港）設計、2004 年落成的三合一綜合巨構。[亞皆老街正門](https://zarad0x.github.io/build-hong-kong/?building=langham-place&view=argyle)與[玻璃天幕塔頂](https://zarad0x.github.io/build-hong-kong/?building=langham-place&view=crown)展現 255.1 米 59 層多柱束藍色玻璃辦公大樓、V 形斜撐退縮帶、斜升發光玻璃圓頂及正門 Larry Bell 九米銅雕《快樂人》；[商場玻璃中庭](https://zarad0x.github.io/build-hong-kong/?building=langham-place&view=atrium)、[上海街雙天橋](https://zarad0x.github.io/build-hong-kong/?building=langham-place&view=skybridge)及[康得思酒店](https://zarad0x.github.io/build-hong-kong/?building=langham-place&view=cordis)涵蓋 15 層弧形銀頂購物商場、跨上海街雙座玻璃天橋與 42 層香港康得思酒店。辦公大樓肋架玻璃圓頂、《快樂人》九米銅雕、商場雙拱銀色屋蓋、康得思橢圓天幕與小圓頂、雙天橋梯形鋼門架及立體「LP」標誌（共 30 件實例）由 Blender 製作，近看地圖和單體均可見到。各層確切淨高、山東街背側高層窗格與小巴總站內部依照片與航拍比例推定。見[製作筆記](../studio/landmarks/langham-place.md)。

@@ -850,3 +850,20 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 朗豪坊 · `langham-place`
+
+- [辦公大樓與康得思酒店全景（2006）](<https://commons.wikimedia.org/wiki/File:Langham_Place.jpg>)
+- [鳥瞰全群與弧形商場屋頂（2008）](<https://commons.wikimedia.org/wiki/File:Langham_place_hotel_birdview.jpg>)
+- [亞皆老街入口與快樂人雕塑（2019）](<https://commons.wikimedia.org/wiki/File:Langham_Place_Enterance_201907.jpg>)
+- [砵蘭街商場石材切角與中庭（2025）](<https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_Portland_Street_n_Nelson_Street_Langham_Place_facade_October_2025_N13P_01.jpg>)
+- [上海街雙天橋與康得思酒店（2025）](<https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E6%9C%97%E8%B1%AA%E5%9D%8A_Langham_Place_office_view_Cordis_Hotel_facade_October_2025_N13P_01.jpg>)
+- [康得思酒店正立面與天台頂棚（2016）](<https://commons.wikimedia.org/wiki/File:CDHKG_Exterior_Day_hires.jpg>)
+- [黃昏塔頂與酒店圓頂燈飾（2008）](<https://commons.wikimedia.org/wiki/File:Langham.jpg>)
+- [地政總署數碼正射影像及OSM輪廓](<https://www.openstreetmap.org/way/65259283>)
+- [辦公大樓仰視與圓柱基座（2008）](<https://commons.wikimedia.org/wiki/File:Langham_Place_Office_Tower.JPG>)
+- [快樂人銅像近照（2021）](<https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E4%BA%9E%E7%9A%86%E8%80%81%E8%A1%97_Argyle_Street_Portland_Street_%E6%9C%97%E8%B1%AA%E5%9D%8A_Langham_Place_outdoor_artwork_bronze_sculpture_Happy_Man_by_Larry_Bell_September_2021_SS2_02.jpg>)
+- [上海街路牌與商場西立面（2025）](<https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E4%B8%8A%E6%B5%B7%E8%A1%97_Shanghai_Street_name_sign_November_2025_N13P.jpg>)
+- [康得思大堂與上海街555號牌匾（2022–2025）](<https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E4%B8%8A%E6%B5%B7%E8%A1%97_555_Shanghai_Street_Langham_Place_Cordis_Hotel_sign_November_2025_N13P_01.jpg>)
+- [康得思入口直幡與旗桿（2022）](<https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_Shanghai_Street_%E5%A5%B6%E8%B7%AF%E8%87%A3%E8%A1%97_Nelson_Street_Langham_Place_Cordis_Hotel_December_2022_Px3.jpg>)
+- [維基百科：朗豪坊與辦公大樓](<https://en.wikipedia.org/wiki/Langham_Place,_Hong_Kong>)

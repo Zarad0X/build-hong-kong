@@ -4886,6 +4886,61 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "central-ferry",
+   "name_zh": "中環天星碼頭",
+   "name_en": "Central Star Ferry Pier 7 & 8",
+   "status": "draft",
+   "longitude": 114.1615709,
+   "latitude": 22.286736,
+   "model_heading_degrees": -157.8,
+   "sources": [
+    {
+     "label": "七號碼頭地圖輪廓",
+     "url": "https://www.openstreetmap.org/way/1483823681",
+     "kind": "map"
+    },
+    {
+     "label": "八號碼頭地圖輪廓",
+     "url": "https://www.openstreetmap.org/way/1483823685",
+     "kind": "map"
+    },
+    {
+     "label": "中環碼頭連接大樓輪廓",
+     "url": "https://www.openstreetmap.org/way/31821670",
+     "kind": "map"
+    },
+    {
+     "label": "鐘樓與連接大樓實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Star_Ferry_Pier,_Central.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "海濱雙碼頭與海事博物館實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Pier_7_-_Hong_Kong_-_Sarah_Stierch.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "鐘樓與海濱夜景實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Central_Star_Ferry_Pier_Night.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "香港海事博物館",
+     "url": "https://www.hkmaritimemuseum.org/",
+     "kind": "page"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Central_Pier_7_viewed_from_Hong_Kong_Maritime_Museum.jpg",
+    "https://commons.wikimedia.org/wiki/File:Central_Star_Ferry_Pier_section.JPG",
+    "https://commons.wikimedia.org/wiki/File:Central_Pier_7_Level_2_Entrance_2014.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_Man_Yiu_Street_Star_Ferry_Pier_no_7_May-2013.JPG",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Maritime_Museum_14-01-2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Maritime_Museum_@_Central_Ferry_Pier_No_8_01.jpg"
+   ]
   }
  ]
 }

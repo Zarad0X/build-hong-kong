@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 中環天星碼頭
+
+[中環天星碼頭](https://zarad0x.github.io/build-hong-kong/?building=central-ferry)重現中環海濱民光街 11 號 2006 年啟用的新愛德華式中環七號天星碼頭、八號碼頭（2013 年進駐香港海事博物館）及中央連接大樓。[愛德華鐘樓](https://zarad0x.github.io/build-hong-kong/?building=central-ferry&view=clock)與[民光街正門](https://zarad0x.github.io/build-hong-kong/?building=central-ferry&view=street)呈現中央四面鐘樓、銅綠八瓣穹頂與兩翼拱廊；[七號碼頭與小輪](https://zarad0x.github.io/build-hong-kong/?building=central-ferry&view=pier7)及[八號海事博物館](https://zarad0x.github.io/build-hong-kong/?building=central-ferry&view=pier8)涵蓋停泊中的綠白雙頭天星小輪「輝星」輪、木樁護舷、雙層連接天橋與船錨雕塑。愛德華鐘樓穹頂與挑簷、35.6 米雙頭天星小輪船體、新愛德華柱礎柱頸及巨型船錨雕塑（共 156 件實例）由 Blender 製作，近看地圖和單體均可見到。連接大樓商舖內部保持中性隔間，八號碼頭東前庭船錨位置略為收束以避免與香港摩天輪重疊。見[製作筆記](../studio/landmarks/central-ferry.md)。

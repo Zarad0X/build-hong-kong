@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 萬佛寺
+
+[萬佛寺](https://zarad0x.github.io/build-hong-kong/?building=ten-thousand-buddhas)重現沙田排頭村萬佛山由月溪法師於 1949–1957 年創建的三級歷史建築寺院主群與五百金羅漢登山天梯。[九層萬佛塔](https://zarad0x.github.io/build-hong-kong/?building=ten-thousand-buddhas&view=pagoda)與[萬佛殿與香爐](https://zarad0x.github.io/build-hong-kong/?building=ten-thousand-buddhas&view=hall)呈現朱紅六角九層萬佛塔、雙龍戲珠脊飾萬佛殿與龍耳寶鼎大香爐；[韋馱觀音亭](https://zarad0x.github.io/build-hong-kong/?building=ten-thousand-buddhas&view=courtyard)、[羅漢天梯](https://zarad0x.github.io/build-hong-kong/?building=ten-thousand-buddhas&view=stairs)及[彌勒東牆與齋堂](https://zarad0x.github.io/build-hong-kong/?building=ten-thousand-buddhas&view=east)涵蓋中庭六角亭、普賢文殊亭、拾級排列的金身羅漢群像及彌勒浮雕牆。立姿與坐姿金身羅漢像、金身守護石獅、龍耳寶鼎大香爐、雙龍戲珠浮雕、正脊鴟吻及萬佛塔相輪寶頂（共 203 件實例）由 Blender 製作，近看地圖和單體均可見到。萬佛塔總高（連台基約 34.5 米）依 OSM 與照片反推，五百羅漢以坐立代表實例呈現，高層遠處配殿及北背面未詳納。見[製作筆記](../studio/landmarks/ten-thousand-buddhas.md)。

@@ -850,3 +850,23 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 萬佛寺 · `ten-thousand-buddhas`
+
+- [萬佛殿平面輪廓（OSM）](<https://www.openstreetmap.org/way/329019991>)
+- [萬佛塔平面輪廓（OSM）](<https://www.openstreetmap.org/way/1187508634>)
+- [萬佛塔三級歷史建築實景（H0991）](<https://commons.wikimedia.org/wiki/File:H0991_Man_Fat_Tsz_Pagoda_01.JPG>)
+- [萬佛殿雙龍立面與牌匾（H0990）](<https://commons.wikimedia.org/wiki/File:H0990_Man_Fat_Tsz_Main_Temple_Building_01.JPG>)
+- [中庭香爐、韋馱亭與萬佛塔全景](<https://commons.wikimedia.org/wiki/File:Panoramica_della_piazza.jpg>)
+- [五百金羅漢登山石階實景](<https://commons.wikimedia.org/wiki/File:10_Thousand_Buddhas_Monastery_%E8%90%AC%E4%BD%9B%E5%AF%BA_01.jpg>)
+- [地政總署數碼正射影像（屋頂格局）](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+- [寺院範圍與各亭廊輪廓（OSM）](<https://www.openstreetmap.org/way/916943187>)
+- [萬佛塔南門入口與牌匾實景](<https://commons.wikimedia.org/wiki/File:Man_Fat_Tsz_(Ten_Thousand_Buddhas_Monastery)_%2C_Pagoda%2C_south_view%2C_Sha_Tin_(Hong_Kong).jpg>)
+- [萬佛殿正立面全景（2014）](<https://commons.wikimedia.org/wiki/File:Man_Fat_Tsz_(Ten_Thousand_Buddhas_Monastery),_Man_Fat_Din,_Sha_Tin_(Hong_Kong).jpg>)
+- [萬佛殿東牆彌勒浮雕實景](<https://commons.wikimedia.org/wiki/File:Man_Fat_Tsz_(Ten_Thousand_Buddhas_Monastery),_Man_Fat_Din,_east_side,_Sha_Tin_(Hong_Kong).jpg>)
+- [萬佛殿殿內萬佛壁與主壇](<https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddha_Main.JPG>)
+- [韋馱亭近景實景](<https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Skanda_Pavilion_(Hong_Kong).jpg>)
+- [觀音亭與萬佛殿透視實景](<https://commons.wikimedia.org/wiki/File:10_Thousand_Buddhas_Monastery_%E8%90%AC%E4%BD%9B%E5%AF%BA_05.jpg>)
+- [普賢菩薩亭與文殊菩薩亭實景](<https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Samantabhadra_Pavilion_(Hong_Kong).jpg>)
+- [萬佛寺西門金拱門實景](<https://commons.wikimedia.org/wiki/File:10_Thousands_Buddhas_Monastery_%E8%90%AC%E4%BD%9B%E5%A1%94_02.jpg>)
+- [齋堂與東坡視角實景](<https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery_Vegetarian_Centre.jpg>)

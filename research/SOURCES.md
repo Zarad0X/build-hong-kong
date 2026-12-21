@@ -850,3 +850,22 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 慈山寺 · `tsz-shan`
+
+- [OpenStreetMap 慈山寺園區與殿宇輪廓](<https://www.openstreetmap.org/way/169791764>)
+- [OpenStreetMap 觀音像與大雄寶殿平面](<https://www.openstreetmap.org/way/169791755>)
+- [慈山寺官方建築與觀音聖像資料](<https://www.tszshan.org/home/new/zh-hk/>)
+- [Wikimedia Commons · 76米素白觀音像與慈悲道](<https://commons.wikimedia.org/wiki/File:Statue_of_Guanyin_in_Tsz_Shan_Monastery_01.jpg>)
+- [Wikimedia Commons · 大雄寶殿、長明燈與觀音像](<https://commons.wikimedia.org/wiki/File:Tsz_Shan_Monastery_-_Upper_courtyard_01.jpg>)
+- [Wikimedia Commons · 普門、洛迦池與觀音聖像](<https://commons.wikimedia.org/wiki/File:Tsz_Shan_Monastery_-_Upper_courtyard_12.jpg>)
+- [Wikimedia Commons · 彌勒殿、山門與虎門實景](<https://commons.wikimedia.org/wiki/File:Tsz_Shan_Monastery_-_Lower_courtyard_02.jpg>)
+- [維基百科 · 慈山寺](<https://zh.wikipedia.org/wiki/%E6%85%88%E5%B1%B1%E5%AF%BA>)
+- [Wikimedia Commons · 觀音聖像近景與阿彌陀佛化佛](<https://commons.wikimedia.org/wiki/File:Statue_of_Guanyin_in_Tsz_Shan_Monastery_03.jpg>)
+- [Wikimedia Commons · 觀音聖像衣褶與三層蓮台](<https://commons.wikimedia.org/wiki/File:Goddess_of_Mercy_-_%E6%85%88_%E5%B1%B1_%E5%AF%BA,%E9%A6%99%E6%B8%AF_-_Hong_Kong.jpg>)
+- [Wikimedia Commons · 洛迦池同心圓石鋪面與鐘鼓樓](<https://commons.wikimedia.org/wiki/File:Tsz_Shan_Monastery_-_Upper_courtyard_34.jpg>)
+- [Wikimedia Commons · 大庭院青銅長明燈與藏經閣](<https://commons.wikimedia.org/wiki/File:Tsz_Shan_Monastery_-_Upper_courtyard_33.jpg>)
+- [Wikimedia Commons · 大雄殿軸線回望彌勒殿與韋馱殿](<https://commons.wikimedia.org/wiki/File:Hong_Kong,_New_Territories,_Ting_Kok,_Tsz_Shan_Monastery.jpg>)
+- [Wikimedia Commons · 山門正面、解脫門匾與雙金剛力士](<https://commons.wikimedia.org/wiki/File:Tsz_Shan_Monastery_-_Main_Gate_01.jpg>)
+- [Wikimedia Commons · 虎門「慈山寺」橫匾與入口綠坡](<https://commons.wikimedia.org/wiki/File:Tsz_Shan_Monastery.jpg>)
+- [Wikimedia Commons · 普門側立面與七鈴供水台](<https://commons.wikimedia.org/wiki/File:Tsz_Shan_Monastery_-_Upper_courtyard_19.jpg>)

@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "updated_on": "2026-12-20",
+ "updated_on": "2026-12-21",
  "lookup_notes": {
   "sources": "Selected publisher pages, drawings and galleries from the model register and modeling notes.",
   "reference_urls": "Other media and page URLs consulted while modelling. Third-party pages change over time and deep links may stop working.",
@@ -4885,6 +4885,71 @@
     "https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Reporting_Centre.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
+   ]
+  },
+  {
+   "id": "cheung-chau",
+   "name_zh": "長洲海傍",
+   "name_en": "Cheung Chau Waterfront",
+   "status": "draft",
+   "longitude": 114.0283421,
+   "latitude": 22.208584,
+   "model_heading_degrees": 82,
+   "sources": [
+    {
+     "label": "長洲碼頭海傍外觀（2026）",
+     "url": "https://commons.wikimedia.org/wiki/File:Cheung_Chau_Ferry_Pier_2026.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "長洲碼頭拱形入口雨棚與新渡輪招牌（2024）",
+     "url": "https://commons.wikimedia.org/wiki/File:Cheung_Chau_Ferry_Pier_07-03-2024.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "「歡迎蒞臨長洲」雙帆雕塑",
+     "url": "https://commons.wikimedia.org/wiki/File:Cheung_Chau_Ferry_Pier_Sign.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "新興海傍街唐樓、單車與避風塘（2026）",
+     "url": "https://commons.wikimedia.org/wiki/File:San_Hing_Praya_Street_2026.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "玉虛宮（北帝廟）正立面與石灣陶塑雙龍（2023）",
+     "url": "https://commons.wikimedia.org/wiki/File:Yuk_Hui_Temple_2023.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "玉虛宮石階、石獅與北帝廟遊樂場實景",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Cheung_Chau_Pak_Tei_Temple_n_Basketball_Court_n_Blue_Sky_0.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地政總署航空正射影像（長洲海傍）",
+     "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+     "kind": "map"
+    },
+    {
+     "label": "長洲渡輪碼頭與北帝廟 OSM 輪廓",
+     "url": "https://www.openstreetmap.org/way/182368836",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Cheung_Chau_Ferry_Pier_1_28-08-2019.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cheung_Chau_Ferry_Pier_3_28-08-2019.jpg",
+    "https://commons.wikimedia.org/wiki/File:20230402_124020_sun_ferry_xin_chao_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:20230402_124219_sun_ferry_new_ferry_ii_5.jpg",
+    "https://commons.wikimedia.org/wiki/File:San_Hing_Praya_Road_2019.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E9%95%B7%E6%B4%B2_Cheung_Chau_%E5%8C%97%E7%A4%BE%E6%B5%B7%E5%82%8D%E8%B7%AF_Pak_She_Praya_Road_seafood_restaurant_May_2018_IX2_06.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cheung_Chau._Fishing_boats._(13141396995).jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Cheung_Chau_Pak_Tei_Temple_Dragons_n_Eave_n_Blue_Sky_3.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_Cheung_Chau_Pak_Tei_Temple_Front_Door_n_Words_1.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_Cheung_Chau_Pak_Tei_Temple_n_Stairs_1.JPG",
+    "https://commons.wikimedia.org/wiki/File:Floorplan_yht.JPG"
    ]
   }
  ]

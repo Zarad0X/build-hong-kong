@@ -850,3 +850,25 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 長洲海傍 · `cheung-chau`
+
+- [長洲碼頭海傍外觀（2026）](<https://commons.wikimedia.org/wiki/File:Cheung_Chau_Ferry_Pier_2026.jpg>)
+- [長洲碼頭拱形入口雨棚與新渡輪招牌（2024）](<https://commons.wikimedia.org/wiki/File:Cheung_Chau_Ferry_Pier_07-03-2024.jpg>)
+- [「歡迎蒞臨長洲」雙帆雕塑](<https://commons.wikimedia.org/wiki/File:Cheung_Chau_Ferry_Pier_Sign.jpg>)
+- [新興海傍街唐樓、單車與避風塘（2026）](<https://commons.wikimedia.org/wiki/File:San_Hing_Praya_Street_2026.jpg>)
+- [玉虛宮（北帝廟）正立面與石灣陶塑雙龍（2023）](<https://commons.wikimedia.org/wiki/File:Yuk_Hui_Temple_2023.jpg>)
+- [玉虛宮石階、石獅與北帝廟遊樂場實景](<https://commons.wikimedia.org/wiki/File:HK_Cheung_Chau_Pak_Tei_Temple_n_Basketball_Court_n_Blue_Sky_0.JPG>)
+- [地政總署航空正射影像（長洲海傍）](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+- [長洲渡輪碼頭與北帝廟 OSM 輪廓](<https://www.openstreetmap.org/way/182368836>)
+- [長洲碼頭入口日間實景（2019）](<https://commons.wikimedia.org/wiki/File:Cheung_Chau_Ferry_Pier_1_28-08-2019.jpg>)
+- [長洲碼頭警崗與閘口近照（2019）](<https://commons.wikimedia.org/wiki/File:Cheung_Chau_Ferry_Pier_3_28-08-2019.jpg>)
+- [新渡輪「新超」停泊實景（2023）](<https://commons.wikimedia.org/wiki/File:20230402_124020_sun_ferry_xin_chao_3.jpg>)
+- [新渡輪雙體高速船停泊實景（2023）](<https://commons.wikimedia.org/wiki/File:20230402_124219_sun_ferry_new_ferry_ii_5.jpg>)
+- [新興海傍街海傍與蔡昇記實景（2019）](<https://commons.wikimedia.org/wiki/File:San_Hing_Praya_Road_2019.jpg>)
+- [北社海傍路海鮮露台實景（2018）](<https://commons.wikimedia.org/wiki/File:HK_%E9%95%B7%E6%B4%B2_Cheung_Chau_%E5%8C%97%E7%A4%BE%E6%B5%B7%E5%82%8D%E8%B7%AF_Pak_She_Praya_Road_seafood_restaurant_May_2018_IX2_06.jpg>)
+- [長洲避風塘舢舨與漁船群](<https://commons.wikimedia.org/wiki/File:Cheung_Chau._Fishing_boats._(13141396995).jpg>)
+- [玉虛宮石灣陶塑屋脊特寫](<https://commons.wikimedia.org/wiki/File:HK_Cheung_Chau_Pak_Tei_Temple_Dragons_n_Eave_n_Blue_Sky_3.JPG>)
+- [玉虛宮門額「玉虛宮」與龍柱實景](<https://commons.wikimedia.org/wiki/File:HK_Cheung_Chau_Pak_Tei_Temple_Front_Door_n_Words_1.JPG>)
+- [玉虛宮石階正面近照](<https://commons.wikimedia.org/wiki/File:HK_Cheung_Chau_Pak_Tei_Temple_n_Stairs_1.JPG>)
+- [玉虛宮平面圖](<https://commons.wikimedia.org/wiki/File:Floorplan_yht.JPG>)

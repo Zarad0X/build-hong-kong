@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 長洲海傍
+
+[長洲海傍](https://zarad0x.github.io/build-hong-kong/?building=cheung-chau)按 2023–2026 年現況重現長洲西岸避風塘由公眾碼頭、渡輪碼頭沿彎曲新興海傍街與北社海傍路延伸至玉虛宮（北帝廟）的完整離島海傍街區。[長洲碼頭與新渡輪](https://zarad0x.github.io/build-hong-kong/?building=cheung-chau&view=pier)與[碼頭雨棚與歡迎碑](https://zarad0x.github.io/build-hong-kong/?building=cheung-chau&view=entrance)展現 1960 年長洲渡輪碼頭與 2015 年拱形雨棚、停泊中的三層普通渡輪「新超」與雙體高速船「新輪貳」及「歡迎蒞臨長洲」雙帆雕塑；[新興海傍街唐樓](https://zarad0x.github.io/build-hong-kong/?building=cheung-chau&view=praya)、[長洲避風塘漁舟](https://zarad0x.github.io/build-hong-kong/?building=cheung-chau&view=shelter)及[玉虛宮（北帝廟）](https://zarad0x.github.io/build-hong-kong/?building=cheung-chau&view=temple)涵蓋三層離島唐樓海鮮檔、避風塘漁舟、北帝廟遊樂場及始建於 1783 年的一級歷史建築玉虛宮。玉虛宮石灣雙龍爭珠屋脊與守護石獅、「歡迎蒞臨長洲」雙帆雕塑、長洲碼頭張拉膜雨棚及避風塘傳統漁舟舢舨（共 38 件實例）由 Blender 製作，近看地圖和單體均可見到。避風塘樹冠、玉虛宮正殿室內神壇及微縮石灣人物採形體概括，非永久商業海報省略。見[製作筆記](../studio/landmarks/cheung-chau.md)。

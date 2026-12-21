@@ -850,3 +850,23 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 元創方（前荷李活道已婚警察宿舍） · `pmq`
+
+- [元創方歷史與建築場地資料](<https://www.pmq.org.hk/heritage/heritage-and-history/>)
+- [古蹟辦三級歷史建築與保育資料](<https://www.heritage.gov.hk/tc/conserving-central/former-police-married-quarters-on-hollywood-road/index.html>)
+- [元創方荷李活道及鴨巴甸街全景（2015）](<https://commons.wikimedia.org/wiki/File:PMQ_Overview_201510.jpg>)
+- [中庭長廊、Qube 玻璃館與天幕（2022）](<https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%A3%AB%E4%B8%B9%E9%A0%93%E8%A1%97_Staunton_Street_PMQ_void_May_2022_Px3_01.jpg>)
+- [士丹頓街外立面與中央書院花崗岩石柱（2024）](<https://commons.wikimedia.org/wiki/File:PMQ_01-08-2024.jpg>)
+- [中央書院花崗岩擋土牆與石級（2014）](<https://commons.wikimedia.org/wiki/File:Granite_steps_of_the_Central_School_2014.jpg>)
+- [前中區少年警訊會所外貌（2015）](<https://commons.wikimedia.org/wiki/File:Outlook_of_the_building_of_the_former_clubhouse.jpg>)
+- [元創方建築群地圖輪廓](<https://www.openstreetmap.org/way/242554453>)
+- [中央書院士丹頓街入口石柱與 PMQ 鐵閘（2014）](<https://commons.wikimedia.org/wiki/File:Entrance_of_the_former_Central_School_201407.jpg>)
+- [鴨巴甸街正門、門牌與百年榕樹（2022）](<https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_PMQ_name_sign_n_tree_May_2022_Px3_01.jpg>)
+- [鴨巴甸街斜坡與雙座端牆（2017）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%B4%A8%E5%B7%B4%E7%94%B8%E8%A1%97_Aberdeen_Street_PQM_June_2017_IX1.jpg>)
+- [跨中庭拱形玻璃天幕與圓形舷窗（2015）](<https://commons.wikimedia.org/wiki/File:Glass_ceiling.jpg>)
+- [The Qube 幕牆與 4/F Plateau 花園（2015）](<https://commons.wikimedia.org/wiki/File:PMQ_building_in_Sheung_Wan.jpg>)
+- [4/F Plateau 木平台與官方總平面導視牌（2015）](<https://commons.wikimedia.org/wiki/File:The_rooftop_garden_%27PLATEAU%27.jpg>)
+- [毛石擋土牆編號方格 1–12（2014）](<https://commons.wikimedia.org/wiki/File:PMQ_Rubble_retaining_wall_of_the_Central_School_2014.jpg>)
+- [中庭開放式長廊與夜間照明（2017 / 2026）](<https://commons.wikimedia.org/wiki/File:PMQ_Night_view_201703.jpg>)
+- [高空鳥瞰原宿舍屋頂與雙座結構（2009）](<https://commons.wikimedia.org/wiki/File:%E5%BE%9E%E9%AB%98%E7%A9%BA%E6%8B%8D%E6%94%9D%E7%9A%84%E5%89%8D%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93%E8%AD%A6%E5%AF%9F%E5%AE%BF%E8%88%8D.JPG>)

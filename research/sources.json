@@ -4886,6 +4886,69 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "pmq",
+   "name_zh": "元創方（前荷李活道已婚警察宿舍）",
+   "name_en": "PMQ",
+   "status": "draft",
+   "longitude": 114.1518636,
+   "latitude": 22.2834103,
+   "model_heading_degrees": -46.85,
+   "sources": [
+    {
+     "label": "元創方歷史與建築場地資料",
+     "url": "https://www.pmq.org.hk/heritage/heritage-and-history/",
+     "kind": "page"
+    },
+    {
+     "label": "古蹟辦三級歷史建築與保育資料",
+     "url": "https://www.heritage.gov.hk/tc/conserving-central/former-police-married-quarters-on-hollywood-road/index.html",
+     "kind": "page"
+    },
+    {
+     "label": "元創方荷李活道及鴨巴甸街全景（2015）",
+     "url": "https://commons.wikimedia.org/wiki/File:PMQ_Overview_201510.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "中庭長廊、Qube 玻璃館與天幕（2022）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%A3%AB%E4%B8%B9%E9%A0%93%E8%A1%97_Staunton_Street_PMQ_void_May_2022_Px3_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "士丹頓街外立面與中央書院花崗岩石柱（2024）",
+     "url": "https://commons.wikimedia.org/wiki/File:PMQ_01-08-2024.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "中央書院花崗岩擋土牆與石級（2014）",
+     "url": "https://commons.wikimedia.org/wiki/File:Granite_steps_of_the_Central_School_2014.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "前中區少年警訊會所外貌（2015）",
+     "url": "https://commons.wikimedia.org/wiki/File:Outlook_of_the_building_of_the_former_clubhouse.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "元創方建築群地圖輪廓",
+     "url": "https://www.openstreetmap.org/way/242554453",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Entrance_of_the_former_Central_School_201407.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_PMQ_name_sign_n_tree_May_2022_Px3_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%B4%A8%E5%B7%B4%E7%94%B8%E8%A1%97_Aberdeen_Street_PQM_June_2017_IX1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Glass_ceiling.jpg",
+    "https://commons.wikimedia.org/wiki/File:PMQ_building_in_Sheung_Wan.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_rooftop_garden_%27PLATEAU%27.jpg",
+    "https://commons.wikimedia.org/wiki/File:PMQ_Rubble_retaining_wall_of_the_Central_School_2014.jpg",
+    "https://commons.wikimedia.org/wiki/File:PMQ_Night_view_201703.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E5%BE%9E%E9%AB%98%E7%A9%BA%E6%8B%8D%E6%94%9D%E7%9A%84%E5%89%8D%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93%E8%AD%A6%E5%AF%9F%E5%AE%BF%E8%88%8D.JPG"
+   ]
   }
  ]
 }

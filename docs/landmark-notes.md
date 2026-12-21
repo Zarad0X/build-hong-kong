@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 元創方（前荷李活道已婚警察宿舍）
+
+[元創方](https://zarad0x.github.io/build-hong-kong/?building=pmq)重現中環鴨巴甸街 35 號由工務局建於 1951 年、建築署於 2014 年活化的三級歷史建築群（前荷李活道已婚警察宿舍）。[中庭與 Qube](https://zarad0x.github.io/build-hong-kong/?building=pmq&view=courtyard)與[Qube 與空中花園](https://zarad0x.github.io/build-hong-kong/?building=pmq&view=qube)呈現兩座 7 層現代主義宿舍大樓（Staunton 座與 Hollywood 座）、深綠開敞長廊、四座圓形舷窗樓梯塔、懸空玻璃展覽館 Qube、4/F 空中花園及跨中庭拱形鋼架天幕；[荷李活道與石牆](https://zarad0x.github.io/build-hong-kong/?building=pmq&view=hollywood)及[士丹頓街與舊校門](https://zarad0x.github.io/build-hong-kong/?building=pmq&view=staunton)保留 1889 年中央書院花崗岩擋土牆、石階、石門柱及前少年警訊會所。跨中庭拱形三弦鋼管桁架、圓形深綠百葉舷窗、花崗岩門柱、鏤空 PMQ 入口鋼閘及 Qube 點支玻璃肋爪件（共 57 件實例）由 Blender 製作，近看地圖和單體均可見到。各層確切施工標高及城皇街西北側低層細部依古蹟辦平台資料與實景疊圖校準，工作室室內以簡化暖光空間示意。見[製作筆記](../studio/landmarks/pmq.md)。

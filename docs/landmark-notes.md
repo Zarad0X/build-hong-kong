@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 利東街
+
+[利東街](https://zarad0x.github.io/build-hong-kong/?building=lee-tung-ave)以 2022–2026 年現況重現灣仔皇后大道東 200 號至莊士敦道之間長約 200 米的林蔭歐陸步行街（昔日囍帖街，2015 年由呂元祥建築師事務所總體設計重建）。[皇后大道東入口](https://zarad0x.github.io/build-hong-kong/?building=lee-tung-ave&view=qre)與[中庭廣場與天橋](https://zarad0x.github.io/build-hong-kong/?building=lee-tung-ave&view=piazza)呈現三層新古典石砌、紅磚與粉彩騎樓商舖、港鐵扶手梯亭與李慧嫻《喜相逢》雕塑；[彎角牌樓與燈海](https://zarad0x.github.io/build-hong-kong/?building=lee-tung-ave&view=bend)、[春園街三層天橋](https://zarad0x.github.io/build-hong-kong/?building=lee-tung-ave&view=bridge)及[燈籠夜色大道](https://zarad0x.github.io/build-hong-kong/?building=lee-tung-ave&view=night)展現空中花園天橋、紅金中式燈籠海與五樓噴泉花園，上蓋囍匯住宅塔身刻意收口於退台基座以突出街區。復古煤氣街燈、紅金中式宮燈、新古典花瓶石欄柱、歐陸鍛鐵長椅及《喜相逢》陶瓷雕塑（共 332 件實例）由 Blender 製作，近看地圖和單體均可見到。各層確切淨高、背牆細部及五樓花車位置依正射影像與實景推定，常設店招以系統字型近似。見[製作筆記](../studio/landmarks/lee-tung-ave.md)。

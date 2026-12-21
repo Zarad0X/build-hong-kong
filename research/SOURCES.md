@@ -850,3 +850,26 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 利東街 · `lee-tung-ave`
+
+- [利東街皇后大道東入口（2026）](<https://commons.wikimedia.org/wiki/File:Lee_Tung_Avenue_20-08-2026(1).jpg>)
+- [中庭廣場與空中天橋（2026）](<https://commons.wikimedia.org/wiki/File:Lee_Tung_Avenue_20-08-2026(3).jpg>)
+- [彎角弧形立面與牌樓（2016）](<https://commons.wikimedia.org/wiki/File:Lee_Tung_Avenue_Entrance_view_201604.jpg>)
+- [莊士敦道北口與囍字雕塑（2023）](<https://commons.wikimedia.org/wiki/File:Lee_Tung_Avenue_17-12-2023.jpg>)
+- [紅金燈籠夜景大道（2026）](<https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E5%88%A9%E6%9D%B1%E8%A1%97_Lee_Tung_Avenue_yellow_n_red_lanterns_night_March_2026_N13P_03.jpg>)
+- [五樓空中花園噴泉與花車（2016）](<https://commons.wikimedia.org/wiki/File:Lee_Tung_Avenue_L5_Podium_Garden_view1_2016.jpg>)
+- [OSM 利東街步行道與囍匯輪廓](<https://www.openstreetmap.org/way/426652688>)
+- [地政總署數碼正射影像](<https://portal.csdi.gov.hk/>)
+- [利東街南段望向合和中心（2026）](<https://commons.wikimedia.org/wiki/File:Lee_Tung_Avenue_20-08-2026(2).jpg>)
+- [彎角牌樓近景（2016）](<https://commons.wikimedia.org/wiki/File:Lee_Tung_Avenue_23-05-2016(3).jpg>)
+- [皇后大道東角樓與喜相逢雕塑（2023）](<https://commons.wikimedia.org/wiki/File:Lee_Tung_Avenue_21-01-2023.jpg>)
+- [春園街三層疊加天橋（2024）](<https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E5%88%A9%E6%9D%B1%E8%A1%97_Lee_Tung_Avenue_footbridge_n_shops_January_2024_R12S.jpg>)
+- [春園街木台與蓮蓬雕塑椅（2022）](<https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E5%88%A9%E6%9D%B1%E8%A1%97_Lee_Tung_Avenue_July_2022_Px3_05.jpg>)
+- [中庭扶手梯亭與燈籠（2019）](<https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94_Wan_Chai_%E5%9B%8D%E6%AD%A1%E9%87%8C_Lee_Tung_Avenue_Lanterns_red_footbridge_Saturday_February_2019_SSG_10.jpg>)
+- [紅金燈籠與復古街燈近景（2026）](<https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E5%88%A9%E6%9D%B1%E8%A1%97_Lee_Tung_Avenue_shop_prepare_for_CNY_Chinese_New_Year_January_2026_N13P_06.jpg>)
+- [星光樹幹與皇后大道東夜景（2021）](<https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_Queen%27s_Road_East_Lee_Tung_Avenue_mall_November_2021_SS2_01.jpg>)
+- [利東街商舖指南燈箱（2023）](<https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E5%88%A9%E6%9D%B1%E8%A1%97_Lee_Tung_Avenue_shop_directory_list_sign_night_September_2023_Px3_01.jpg>)
+- [住宅拱門入口與銅格柵（2015）](<https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_night_Lee_Tung_Avenue_residential_building_entrance_Dec-2015_DSC_001.JPG>)
+- [喜相逢雕塑近景（李慧嫻）](<https://commons.wikimedia.org/wiki/File:Lee_Tung_Avenue_Sculpture.jpg>)
+- [皇后大道東望向合和中心夜景（2015）](<https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_night_Lee_Tung_Avenue_Queen%27s_Road_East_Dec-2015_DSC_Hopewell_Centre.JPG>)

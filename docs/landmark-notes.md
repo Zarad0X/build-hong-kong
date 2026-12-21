@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 理大賽馬會創新樓
+
+[理大賽馬會創新樓](https://zarad0x.github.io/build-hong-kong/?building=polyu-jcit)以 1:1 尺度重現紅磡育才道 11 號香港理工大學 V 座由札哈·哈蒂建築事務所設計、2013 年落成的札哈·哈蒂在港首座永久建築。[東端懸挑船首](https://zarad0x.github.io/build-hong-kong/?building=polyu-jcit&view=prow)與[漆咸道北立面](https://zarad0x.github.io/build-hong-kong/?building=polyu-jcit&view=north)呈現 15 層 76.6 米北瓣高塔、東端逾 18 米船首懸挑、40° 傾斜清水混凝土基座與白色對角波浪鋁板百葉；[南面雙瓣與翼樓](https://zarad0x.github.io/build-hong-kong/?building=polyu-jcit&view=south)、[西端中庭玻璃縫](https://zarad0x.github.io/build-hong-kong/?building=polyu-jcit&view=cleft)及[空中草坪與天台](https://zarad0x.github.io/build-hong-kong/?building=polyu-jcit&view=terrace)展現 9 層南瓣流線體量、冰川坡道、雙瓣中庭縫與凹入空中草坪。北瓣 16 道與南瓣 10 道波浪百葉帶、雙曲面屋頂殼體、菱格鋁板船底與冰川坡道、40° 清水混凝土船首基座及遮陽翼天花肋（共 6 件整體實例）由 Blender 製作，近看地圖和單體均可見到。無官方施工剖面圖與高層工作室詳圖，內部僅以深色樓板與發光紋理呈現層次。見[製作筆記](../studio/landmarks/polyu-jcit.md)。

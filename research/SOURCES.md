@@ -850,3 +850,21 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 理大賽馬會創新樓 · `polyu-jcit`
+
+- [Zaha Hadid Architects 項目資料](<https://www.zaha-hadid.com/architecture/jockey-club-innovation-tower/>)
+- [ArchDaily 建築圖說與實景](<https://www.archdaily.com/490484/jockey-club-innovation-tower-zaha-hadid-architects>)
+- [地政總署航空照片](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428429/228806.png>)
+- [漆咸道北立面與標誌實景](<https://commons.wikimedia.org/wiki/File:PolyU_Jockey_Club_Innovation_Tower_(20180911175650).jpg>)
+- [東端懸挑船首與混凝土基座實景](<https://commons.wikimedia.org/wiki/File:Innovation_Tower.jpg>)
+- [南面雙瓣百葉與入口翼樓實景](<https://commons.wikimedia.org/wiki/File:13-08-07-hongkong-by-RalfR-35.jpg>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/232267287>)
+- [香港工程師學會技術報告](<https://www.hkengineer.org.hk/issue/vol41-october_2013/cover_story/>)
+- [南翼冰川外皮與斜窗實景](<https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_Jockey_Club_Innovation_Tower_facade_May_2019_SSG_03.jpg>)
+- [入口石階與混凝土斜牆實景](<https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_Jockey_Club_Innovation_Tower_May_2019_SSG_01.jpg>)
+- [東南廣場與小葉欖仁實景](<https://commons.wikimedia.org/wiki/File:Innovation_Tower,_HK_PolyU_in_2019_(3).jpg>)
+- [西端中庭玻璃縫仰視實景](<https://commons.wikimedia.org/wiki/File:HK_PolyU_Jockey_Club_Innovation_Tower_(30912525212).jpg>)
+- [空中草坪平台實景](<https://commons.wikimedia.org/wiki/File:HKPU_Innovation_TowerOutdoor_Podium_201403.jpg>)
+- [入口電梯中庭室內實景](<https://commons.wikimedia.org/wiki/File:HKPU_Innovation_Tower_Entrance_Void_2014.jpg>)
+- [南側校園路牌實景](<https://commons.wikimedia.org/wiki/File:HK_%E7%B4%85%E7%A3%A1_Hung_Hum_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_campus_%E8%B3%BD%E9%A6%AC%E6%9C%83%E5%89%B5%E6%96%B0%E6%A8%93_JC_Innovation_Tower_June_2017_IX1.jpg>)

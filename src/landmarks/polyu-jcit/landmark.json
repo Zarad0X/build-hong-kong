@@ -1,0 +1,57 @@
+{
+  "id": "polyu-jcit",
+  "name": "理大賽馬會創新樓",
+  "short": "理大賽馬會創新樓",
+  "english": "PolyU Jockey Club Innovation Tower",
+  "district": "紅磡",
+  "year": 2013,
+  "builder": "buildPolyuJcit",
+  "order": 910,
+  "builtBy": "bclz19",
+  "coordinates": [114.1793851, 22.305266],
+  "heading": -19.57,
+  "height": 76.6,
+  "breadth": 106,
+  "color": "#e6eaee",
+  "shape": "札哈·哈蒂在港首座永久建築：雙瓣流線白色鋁板百葉高塔與南翼冰川坡道融為一體，北面東端船首式懸挑逾 18 米直指紅磡。",
+  "credit": "Zaha Hadid Architects · 香港理工大學 V 座 · 育才道 11 號",
+  "sources": [
+    ["Zaha Hadid Architects 項目資料", "https://www.zaha-hadid.com/architecture/jockey-club-innovation-tower/"],
+    ["ArchDaily 建築圖說與實景", "https://www.archdaily.com/490484/jockey-club-innovation-tower-zaha-hadid-architects"],
+    ["地政總署航空照片", "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428429/228806.png"],
+    ["漆咸道北立面與標誌實景", "https://commons.wikimedia.org/wiki/File:PolyU_Jockey_Club_Innovation_Tower_(20180911175650).jpg"],
+    ["東端懸挑船首與混凝土基座實景", "https://commons.wikimedia.org/wiki/File:Innovation_Tower.jpg"],
+    ["南面雙瓣百葉與入口翼樓實景", "https://commons.wikimedia.org/wiki/File:13-08-07-hongkong-by-RalfR-35.jpg"],
+    ["地圖輪廓", "https://www.openstreetmap.org/way/232267287"]
+  ],
+  "views": [
+    ["prow", "東端懸挑船首"],
+    ["north", "漆咸道北立面"],
+    ["south", "南面雙瓣與翼樓"],
+    ["entrance", "平台入口與階梯"],
+    ["cleft", "西端中庭玻璃縫"],
+    ["terrace", "空中草坪與天台"],
+    ["seplaza", "東南廣場與綠化"],
+    ["night", "夜間燈光"]
+  ],
+  "scenery": ["polyu_jcit_plaza", "polyu_jcit_landscaping", "polyu_jcit_night_lights"],
+  "shadows": true,
+  "closeUp": [60, 30, 78],
+  "azimuth": 0.82,
+  "focusZoom": 16.38,
+  "pinBearing": 28,
+  "pinCoordinates": [114.17898, 22.30462],
+  "mapShot": [10, 12, 32, 56, 17.45, 16.5],
+  "viewerLight": {
+    "study": true,
+    "reach": {
+      "*": 86,
+      "entrance": 42,
+      "cleft": 62,
+      "terrace": 66
+    },
+    "near": 4,
+    "far": 400,
+    "follow": "xz"
+  }
+}

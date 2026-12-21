@@ -850,3 +850,17 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 舊灣仔郵政局 · `old-wc-post`
+
+- [古物古蹟辦事處法定古蹟檔案（舊灣仔郵政局）](<https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_40/index.html>)
+- [古物古蹟辦事處法定古蹟圖則（HKM 17）](<https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_40.pdf>)
+- [皇后大道東正立面與環保軒牌匾（2014）](<https://commons.wikimedia.org/wiki/File:%E8%88%8A%E7%81%A3%E4%BB%94%E9%83%B5%E6%94%BF%E5%B1%80_OLD_WANCHAI_POST_OFFICE.jpg>)
+- [皇后大道東正立面與西翼全貌（2025）](<https://commons.wikimedia.org/wiki/File:Old_Wan_Chai_Post_Office_in_February_2025.jpg>)
+- [灣仔峽道轉角與西山牆街景（2022）](<https://commons.wikimedia.org/wiki/File:HK_WCD_%E7%81%A3%E4%BB%94_Wan_Chai_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_Queen%27s_Road_East_old_post_office_Wan_Chai_Gap_Road_Shui_Cheung_Building_January_2022_Px3.jpg>)
+- [後院玻璃廊道、青磚園牆與門廊（2013/2019）](<https://commons.wikimedia.org/wiki/File:Old_Wan_Chai_Post_Office_Courtyard_2019.jpg>)
+- [室內 105 格歷史紅郵箱與木櫃檯（2020）](<https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_old_Wan_Chai_Post_Office_red_mail_boxes_EPD_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_Queen%27s_Road_January_2020_SS2_05.jpg>)
+- [OSM 舊灣仔郵政局輪廓（way/184798462）](<https://www.openstreetmap.org/way/184798462>)
+- [皇后大道東斜角街景（2022）](<https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_Queen%27s_Road_East_May_2022_Px3_03_old_Post_Office.jpg>)
+- [法定古蹟銅牌近照（2013）](<https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_Queen%27s_Road_East_Old_Wan_Chai_Post_Office_sign_June-2013.JPG>)
+- [後院西立面、木椅與古石磨水景（2013/2017）](<https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_Queen%27s_Road_East_Old_Post_Office_back_garden_June-2013.JPG>)

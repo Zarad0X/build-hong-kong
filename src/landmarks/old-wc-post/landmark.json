@@ -1,0 +1,57 @@
+{
+  "id": "old-wc-post",
+  "name": "舊灣仔郵政局",
+  "short": "舊灣仔郵政局",
+  "english": "Old Wan Chai Post Office",
+  "district": "灣仔",
+  "year": 1913,
+  "builder": "buildOldWanChaiPostOffice",
+  "order": 740,
+  "builtBy": "bclz19",
+  "coordinates": [114.1732868, 22.2743173],
+  "pinCoordinates": [114.17394, 22.27450],
+  "heading": 193.25,
+  "height": 12.2,
+  "breadth": 32,
+  "color": "#edeae2",
+  "shape": "1912–1913 年建於皇后大道東與灣仔峽道轉角的曲尺形法定古蹟，亦為香港現存最古老郵政局。築於斜坡花崗岩基座上，配三面荷蘭式弧肩山牆、中式雙筒黑瓦頂、煙囪與綠百葉氣窗、七石放射拱券與雕花窗台，後院設青磚園牆、古石磨水景及 105 格紅色舊郵箱。",
+  "credit": "皇后大道東 221 號 · 1915 年啟用 · 1990 年法定古蹟 · 1993 年活化為環保署環境資源中心（2024 年更名為識「碳」館）",
+  "sources": [
+    ["古物古蹟辦事處法定古蹟檔案（舊灣仔郵政局）", "https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_40/index.html"],
+    ["古物古蹟辦事處法定古蹟圖則（HKM 17）", "https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_40.pdf"],
+    ["皇后大道東正立面與環保軒牌匾（2014）", "https://commons.wikimedia.org/wiki/File:%E8%88%8A%E7%81%A3%E4%BB%94%E9%83%B5%E6%94%BF%E5%B1%80_OLD_WANCHAI_POST_OFFICE.jpg"],
+    ["皇后大道東正立面與西翼全貌（2025）", "https://commons.wikimedia.org/wiki/File:Old_Wan_Chai_Post_Office_in_February_2025.jpg"],
+    ["灣仔峽道轉角與西山牆街景（2022）", "https://commons.wikimedia.org/wiki/File:HK_WCD_%E7%81%A3%E4%BB%94_Wan_Chai_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_Queen%27s_Road_East_old_post_office_Wan_Chai_Gap_Road_Shui_Cheung_Building_January_2022_Px3.jpg"],
+    ["後院玻璃廊道、青磚園牆與門廊（2013/2019）", "https://commons.wikimedia.org/wiki/File:Old_Wan_Chai_Post_Office_Courtyard_2019.jpg"],
+    ["室內 105 格歷史紅郵箱與木櫃檯（2020）", "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_old_Wan_Chai_Post_Office_red_mail_boxes_EPD_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_Queen%27s_Road_January_2020_SS2_05.jpg"],
+    ["OSM 舊灣仔郵政局輪廓（way/184798462）", "https://www.openstreetmap.org/way/184798462"]
+  ],
+  "views": [
+    ["orbit", "全景鳥瞰"],
+    ["front", "皇后大道東正立面"],
+    ["entrance", "正門台階與荷蘭山牆"],
+    ["gaproad", "灣仔峽道斜坡東牆"],
+    ["west", "西翼山牆與老榕"],
+    ["courtyard", "後院青磚庭園與廊道"],
+    ["roof", "中式瓦頂與三面山牆"],
+    ["night", "皇后大道東夜色"]
+  ],
+  "scenery": ["old-wc-post_ground"],
+  "shadows": true,
+  "closeUp": [34, 24, 64],
+  "azimuth": -0.52,
+  "focusZoom": 18.25,
+  "pinBearing": 254,
+  "mapShot": [1, 1, 212, 52, 18.85, 18.2],
+  "viewerLight": {
+    "study": true,
+    "follow": "xz",
+    "bias": 0.015,
+    "reach": {
+      "*": 26,
+      "orbit": 34,
+      "entrance": 14,
+      "courtyard": 18
+    }
+  }
+}

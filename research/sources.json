@@ -4886,6 +4886,63 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "old-wc-post",
+   "name_zh": "舊灣仔郵政局",
+   "name_en": "Old Wan Chai Post Office",
+   "status": "draft",
+   "longitude": 114.1732868,
+   "latitude": 22.2743173,
+   "model_heading_degrees": 193.25,
+   "sources": [
+    {
+     "label": "古物古蹟辦事處法定古蹟檔案（舊灣仔郵政局）",
+     "url": "https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_40/index.html",
+     "kind": "page"
+    },
+    {
+     "label": "古物古蹟辦事處法定古蹟圖則（HKM 17）",
+     "url": "https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_40.pdf",
+     "kind": "pdf"
+    },
+    {
+     "label": "皇后大道東正立面與環保軒牌匾（2014）",
+     "url": "https://commons.wikimedia.org/wiki/File:%E8%88%8A%E7%81%A3%E4%BB%94%E9%83%B5%E6%94%BF%E5%B1%80_OLD_WANCHAI_POST_OFFICE.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "皇后大道東正立面與西翼全貌（2025）",
+     "url": "https://commons.wikimedia.org/wiki/File:Old_Wan_Chai_Post_Office_in_February_2025.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "灣仔峽道轉角與西山牆街景（2022）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_WCD_%E7%81%A3%E4%BB%94_Wan_Chai_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_Queen%27s_Road_East_old_post_office_Wan_Chai_Gap_Road_Shui_Cheung_Building_January_2022_Px3.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "後院玻璃廊道、青磚園牆與門廊（2013/2019）",
+     "url": "https://commons.wikimedia.org/wiki/File:Old_Wan_Chai_Post_Office_Courtyard_2019.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "室內 105 格歷史紅郵箱與木櫃檯（2020）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_old_Wan_Chai_Post_Office_red_mail_boxes_EPD_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_Queen%27s_Road_January_2020_SS2_05.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "OSM 舊灣仔郵政局輪廓（way/184798462）",
+     "url": "https://www.openstreetmap.org/way/184798462",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_Queen%27s_Road_East_May_2022_Px3_03_old_Post_Office.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_Queen%27s_Road_East_Old_Wan_Chai_Post_Office_sign_June-2013.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_Queen%27s_Road_East_Old_Post_Office_back_garden_June-2013.JPG"
+   ]
   }
  ]
 }

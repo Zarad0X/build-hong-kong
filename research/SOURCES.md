@@ -850,3 +850,23 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 香港科學園 · `science-park`
+
+- [高錕會議中心「金蛋」與議事廣場實景](<https://commons.wikimedia.org/wiki/File:Charles_K._Kao_Auditorium_201601.jpg>)
+- [高錕會議中心中央湖倒影池與尚湖樓實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Science_Park_07-08-2026(1).jpg>)
+- [高錕會議中心名稱石基標牌實景](<https://commons.wikimedia.org/wiki/File:HK_Pak_Shek_Kok_Science_Park_Charles_K_Kao_Auditorium_name_sign_Nov-2012.jpg>)
+- [科學園中央湖與尚湖樓波浪雨棚實景](<https://commons.wikimedia.org/wiki/File:Science_Park_-_panoramio_-_chiyuen_(1).jpg>)
+- [海濱露天劇場白色張拉膜棚頂與單車徑實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Science_Park_Forum_201504.jpg>)
+- [白石角海濱長廊步道與反光燈柱實景](<https://commons.wikimedia.org/wiki/File:Pak_Shek_Kok_Promenade_201504.jpg>)
+- [地政總署數碼正射影像 API](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+- [OpenStreetMap 高錕會議中心與第二期輪廓](<https://www.openstreetmap.org/way/135716424>)
+- [高錕會議中心草坪近景實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Science_Park_Charles_K._Kao_Auditorium_201504.jpg>)
+- [高錕會議中心早期正面細部](<https://commons.wikimedia.org/wiki/File:HK_SciencePark_Auditorium.JPG>)
+- [浚湖樓波浪湖畔雨棚與金蛋北側實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Science_Park_07-08-2026(2).jpg>)
+- [中央湖畔木條格柵與浚湖樓遠景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Science_Park_07-08-2026(3).jpg>)
+- [香港科學園雙折面園區入口碑牆實景](<https://commons.wikimedia.org/wiki/File:HongKongSciencePark.jpg>)
+- [海濱中軸廣場望向金蛋實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Science_Park_Phase_2_Lawn_201504.jpg>)
+- [海濱大樓一座與白石角連廊實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Science_Park_Phase_2_Buildings_2011.JPG>)
+- [中央湖東段跌水池與海濱大樓實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Science_Park_Central_Lake_201108.jpg>)
+- [白石角海濱長廊玻璃涼亭實景](<https://commons.wikimedia.org/wiki/File:Pak_Shek_Kok_Promenade_View1_201601.jpg>)

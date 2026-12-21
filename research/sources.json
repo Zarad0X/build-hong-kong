@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "updated_on": "2026-12-20",
+ "updated_on": "2026-12-21",
  "lookup_notes": {
   "sources": "Selected publisher pages, drawings and galleries from the model register and modeling notes.",
   "reference_urls": "Other media and page URLs consulted while modelling. Third-party pages change over time and deep links may stop working.",
@@ -4885,6 +4885,59 @@
     "https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Reporting_Centre.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
+   ]
+  },
+  {
+   "id": "stonecutters",
+   "name_zh": "昂船洲大橋",
+   "name_en": "Stonecutters Bridge",
+   "status": "draft",
+   "longitude": 114.1185521,
+   "latitude": 22.3257562,
+   "model_heading_degrees": 39.519199,
+   "sources": [
+    {
+     "label": "路政署昂船洲大橋單張",
+     "url": "https://www.hyd.gov.hk/tc/information_corner/hyd_factsheets/doc/C_Stonecutters_Bridge.pdf",
+     "kind": "pdf"
+    },
+    {
+     "label": "奧雅納工程項目資料",
+     "url": "https://www.arup.com/projects/stonecutters-bridge/",
+     "kind": "page"
+    },
+    {
+     "label": "海峽全橋實景照片",
+     "url": "https://commons.wikimedia.org/wiki/File:Stonecutters_Bridge_and_Kwai_Tsing_Container_Terminals_Hong_Kong_2024_dllu.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "橋塔與橋面近景",
+     "url": "https://commons.wikimedia.org/wiki/File:Stonecutter_Bridge_Tower-2.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "橋底雙箱與橫樑實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Peeks_through_the_Stonecutters_Bridge_in_June_2022.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "大橋夜間燈光實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Stonecutters_Bridge_night_view-3.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地圖橋線與塔位",
+     "url": "https://www.openstreetmap.org/way/151705898",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://www.hyd.gov.hk/en/information_corner/hyd_factsheets/doc/e_Stonecutters_Bridge.pdf",
+    "https://en.wikipedia.org/wiki/Stonecutters_Bridge",
+    "https://commons.wikimedia.org/wiki/File:Stonecutters_Bridge_(7278414304).jpg",
+    "https://commons.wikimedia.org/wiki/File:Stonecutter_Bridge_Tower.jpg"
    ]
   }
  ]

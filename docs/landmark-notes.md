@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 昂船洲大橋
+
+[昂船洲大橋](https://zarad0x.github.io/build-hong-kong/?building=stonecutters)重現橫越藍巴勒海峽連接青衣與昂船洲的八號幹線 2009 年斜拉橋（Dissing+Weitling 設計、奧雅納工程顧問，主橋全長 1,596 米、主跨 1,018 米）。[海峽立面](https://zarad0x.github.io/build-hong-kong/?building=stonecutters&view=elevation)、[不鏽鋼橋塔](https://zarad0x.github.io/build-hong-kong/?building=stonecutters&view=tower)與[塔頂燈籠](https://zarad0x.github.io/build-hong-kong/?building=stonecutters&view=lantern)呈現兩座 298 米單柱收分橋塔（+175 米以上雙相不鏽鋼複合塔身連 5 米發光玻璃頂燈）及 224 條雙扇斜拉索；[雙箱橋面](https://zarad0x.github.io/build-hong-kong/?building=stonecutters&view=road)與[橋底橫樑](https://zarad0x.github.io/build-hong-kong/?building=stonecutters&view=under)展現 53.3 米寬分離式雙箱流線鋼橋面與 14.3 米中央淨空槽橫樑。下部混凝土橋塔、上部不鏽鋼橋塔、塔頂不鏽鋼直欞玻璃燈籠、流線型腋部鋼橫樑及邊跨懸臂帽樑（共 68 件實例）由 Blender 製作，近看地圖和單體均可見到。邊跨帽樑弧線與橋底檢修車依照片推算，模型止於 1,596 米端墩，未逐棟重建鄰近貨櫃碼頭龍門吊與青沙公路引橋。見[製作筆記](../studio/landmarks/stonecutters.md)。

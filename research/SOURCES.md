@@ -850,3 +850,17 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 昂船洲大橋 · `stonecutters`
+
+- [路政署昂船洲大橋單張](<https://www.hyd.gov.hk/tc/information_corner/hyd_factsheets/doc/C_Stonecutters_Bridge.pdf>)
+- [奧雅納工程項目資料](<https://www.arup.com/projects/stonecutters-bridge/>)
+- [海峽全橋實景照片](<https://commons.wikimedia.org/wiki/File:Stonecutters_Bridge_and_Kwai_Tsing_Container_Terminals_Hong_Kong_2024_dllu.jpg>)
+- [橋塔與橋面近景](<https://commons.wikimedia.org/wiki/File:Stonecutter_Bridge_Tower-2.jpg>)
+- [橋底雙箱與橫樑實景](<https://commons.wikimedia.org/wiki/File:Peeks_through_the_Stonecutters_Bridge_in_June_2022.jpg>)
+- [大橋夜間燈光實景](<https://commons.wikimedia.org/wiki/File:Stonecutters_Bridge_night_view-3.jpg>)
+- [地圖橋線與塔位](<https://www.openstreetmap.org/way/151705898>)
+- [路政署英文技術單張](<https://www.hyd.gov.hk/en/information_corner/hyd_factsheets/doc/e_Stonecutters_Bridge.pdf>)
+- [維基百科條目](<https://en.wikipedia.org/wiki/Stonecutters_Bridge>)
+- [維港遠景定位照片](<https://commons.wikimedia.org/wiki/File:Stonecutters_Bridge_(7278414304).jpg>)
+- [橋塔材質過渡近景](<https://commons.wikimedia.org/wiki/File:Stonecutter_Bridge_Tower.jpg>)

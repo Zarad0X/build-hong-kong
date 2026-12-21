@@ -1,0 +1,71 @@
+{
+  "id": "cheung-chau",
+  "name": "長洲海傍",
+  "short": "長洲海傍",
+  "english": "Cheung Chau Waterfront",
+  "district": "離島・長洲",
+  "year": 1783,
+  "builder": "buildCheungChau",
+  "order": 1110,
+  "builtBy": "bclz19",
+  "coordinates": [114.0283421,22.208584],
+  "pinCoordinates": [114.0262,22.20915],
+  "heading": 82,
+  "height": 15,
+  "breadth": 540,
+  "color": "#5f988c",
+  "shape": "從長洲渡輪碼頭、公眾碼頭與避風塘漁舟起，沿彎曲的新興海傍街及北社海傍路三層離島唐樓與海鮮檔延伸至北帝廟遊樂場及一級歷史建築玉虛宮（北帝廟）。",
+  "credit": "玉虛宮始建於 1783 年（清乾隆四十八年）· 長洲碼頭 1960 年啟用、2015 年加建拱形雨棚",
+  "sources": [
+    ["長洲碼頭海傍外觀（2026）","https://commons.wikimedia.org/wiki/File:Cheung_Chau_Ferry_Pier_2026.jpg"],
+    ["長洲碼頭拱形入口雨棚與新渡輪招牌（2024）","https://commons.wikimedia.org/wiki/File:Cheung_Chau_Ferry_Pier_07-03-2024.jpg"],
+    ["「歡迎蒞臨長洲」雙帆雕塑","https://commons.wikimedia.org/wiki/File:Cheung_Chau_Ferry_Pier_Sign.jpg"],
+    ["新興海傍街唐樓、單車與避風塘（2026）","https://commons.wikimedia.org/wiki/File:San_Hing_Praya_Street_2026.jpg"],
+    ["玉虛宮（北帝廟）正立面與石灣陶塑雙龍（2023）","https://commons.wikimedia.org/wiki/File:Yuk_Hui_Temple_2023.jpg"],
+    ["玉虛宮石階、石獅與北帝廟遊樂場實景","https://commons.wikimedia.org/wiki/File:HK_Cheung_Chau_Pak_Tei_Temple_n_Basketball_Court_n_Blue_Sky_0.JPG"],
+    ["地政總署航空正射影像（長洲海傍）","https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"],
+    ["長洲渡輪碼頭與北帝廟 OSM 輪廓","https://www.openstreetmap.org/way/182368836"]
+  ],
+  "azimuth": 0.42,
+  "focusZoom": 14.95,
+  "pinBearing": 64,
+  "views": [
+    ["orbit","長洲海傍全貌"],
+    ["pier","長洲碼頭與新渡輪"],
+    ["entrance","碼頭雨棚與歡迎碑"],
+    ["praya","新興海傍街唐樓"],
+    ["shelter","長洲避風塘漁舟"],
+    ["temple","玉虛宮（北帝廟）"],
+    ["courtyard","北帝廟遊樂場廣場"],
+    ["aerial","海傍至北帝廟俯瞰"],
+    ["night","長洲海傍夜景"]
+  ],
+  "closeUp": [55,28,72],
+  "scenery": [
+    "cc_water",
+    "cc_ground",
+    "cc_seawall",
+    "cc_boats",
+    "cc_trees",
+    "cc_night"
+  ],
+  "shadows": true,
+  "mapShot": [-85,22,64,54,16.1,15.5],
+  "viewerLight": {
+    "study": true,
+    "follow": "xz",
+    "near": 8,
+    "far": 1100,
+    "reach": {
+      "*": 85,
+      "orbit": 320,
+      "aerial": 340,
+      "pier": 75,
+      "entrance": 42,
+      "praya": 70,
+      "shelter": 95,
+      "temple": 48,
+      "courtyard": 85
+    }
+  }
+}

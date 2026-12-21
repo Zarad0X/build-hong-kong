@@ -1,0 +1,63 @@
+{
+  "id": "happy-valley",
+  "name": "跑馬地馬場",
+  "english": "Happy Valley Racecourse",
+  "district": "跑馬地",
+  "year": 1846,
+  "builder": "buildHappyValley",
+  "order": 790,
+  "coordinates": [114.182066,22.272586],
+  "heading": 65,
+  "height": 45,
+  "breadth": 652,
+  "closeUp": [60,30,78],
+  "color": "#58a662",
+  "shape": "橢圓形草地跑道環繞市區綠茵中場，西側七層弧形懸挑看台、亮相圈與高聳泛光燈塔構成經典跑馬地夜賽地標。",
+  "credit": "香港賽馬會 · 1846 年啟用 · 1995 年現代看台重建",
+  "builtBy": "bclz19",
+  "sources": [
+    ["香港賽馬會 · 跑馬地馬場","https://entertainment.hkjc.com/entertainment/chinese/go-racing/happy-valley-racecourse.aspx"],
+    ["地圖輪廓與設施","https://www.openstreetmap.org/relation/8049451"],
+    ["看台與跑道全景實景","https://commons.wikimedia.org/wiki/File:HK_HappyValleyRaceCourse_PavilionStand2.JPG"],
+    ["夜賽看台、亮相圈與大銀幕","https://commons.wikimedia.org/wiki/File:Happy_Valley_Racecourse-001.jpg"],
+    ["公眾入口玻璃天幕實景","https://commons.wikimedia.org/wiki/File:Happy_Valley_Racecourse_Public_Entrance.jpg"],
+    ["會員入口與電梯中庭實景","https://commons.wikimedia.org/wiki/File:HK_HappyValleyRaceCourse_MemberEntrance.jpg"],
+    ["快活看台街景與馬場招牌","https://commons.wikimedia.org/wiki/File:Happy_Valley_Racecourse_21-08-2026.jpg"]
+  ],
+  "views": [
+    ["orbit","全景"],
+    ["grandstand","看台立面"],
+    ["night","快活夜賽"],
+    ["parade","馬匹亮相圈"],
+    ["tote","中場大銀幕"],
+    ["public-entry","公眾席入口"],
+    ["members-entry","會員入口"],
+    ["museum","快活看台"],
+    ["infield","中場球場"],
+    ["roof","屋頂俯視"]
+  ],
+  "scenery": [
+    "happy_valley_track_ground",
+    "happy_valley_infield_ground",
+    "happy_valley_street_context"
+  ],
+  "shadows": true,
+  "viewerLight": {
+    "study": true,
+    "follow": "xz",
+    "reach": {
+      "*": 280,
+      "grandstand": 180,
+      "parade": 85,
+      "tote": 100,
+      "public-entry": 65,
+      "members-entry": 65,
+      "museum": 85,
+      "infield": 210
+    }
+  },
+  "azimuth": 2.42,
+  "focusZoom": 15.4,
+  "pinBearing": 225,
+  "mapShot": [0,30,225,52,15.6]
+}

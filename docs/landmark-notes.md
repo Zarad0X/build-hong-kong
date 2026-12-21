@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 跑馬地馬場
+
+[跑馬地馬場](https://zarad0x.github.io/build-hong-kong/?building=happy-valley)重現黃泥涌道與摩理臣山道之間 1846 年啟用、1995 年現代看台重建並於 2016 年升級 53.76 米巨型大銀幕與 LED 泛光燈的經典市區夜賽馬場。[看台立面](https://zarad0x.github.io/build-hong-kong/?building=happy-valley&view=grandstand)、[公眾席入口](https://zarad0x.github.io/build-hong-kong/?building=happy-valley&view=public-entry)與[馬匹亮相圈](https://zarad0x.github.io/build-hong-kong/?building=happy-valley&view=parade)呈現沿黃泥涌道弧形展開的六座相連看台（含快活看台賽馬博物館）、玻璃入口天幕、馬匹亮相圈、啤酒園與終點黃金凱旋拱門；[中場大銀幕](https://zarad0x.github.io/build-hong-kong/?building=happy-valley&view=tote)及[快活夜賽](https://zarad0x.github.io/build-hong-kong/?building=happy-valley&view=night)涵蓋 1,450 米全草地跑道、中場球場與 20 座環場泛光燈塔。看台懸挑屋頂結構肋、泛光燈塔 LED 燈架頭、公眾席入口 V 形鋼管柱、會員入口雨棚鋁鰭及終點黃金凱旋拱門（共 69 件實例）由 Blender 製作，近看地圖和單體均可見到。各看台確切標高、燈塔高度、屋頂機房與室內投注大堂依實景比例估計或省略。見[製作筆記](../studio/landmarks/happy-valley.md)。

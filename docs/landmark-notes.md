@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 南山邨
+
+[南山邨](https://zarad0x.github.io/build-hong-kong/?building=nam-shan-estate)按 2021–2024 年粉綠、薄荷綠與淺天藍翻新實景，重現石硤尾大坑東道 111 號由房委會建於 1977–79 年的全邨八座舊長型公屋與街市商場群。[三面平台峽谷](https://zarad0x.github.io/build-hong-kong/?building=nam-shan-estate&view=courtyard)與[半圓攀爬鐵架](https://zarad0x.github.io/build-hong-kong/?building=nam-shan-estate&view=arches)還原南樂樓與南豐樓三面合圍的薄荷綠開放走廊峽谷、山嶺壁畫與街市天台遊樂場三色半圓攀爬鐵架；[南山商場八角亭](https://zarad0x.github.io/build-hong-kong/?building=nam-shan-estate&view=pavilion)與[大排檔與街市](https://zarad0x.github.io/build-hong-kong/?building=nam-shan-estate&view=daipaidong)涵蓋兩層八角綠琉璃瓦涼亭、熟食大排檔、其餘六座住宅及七層停車場。大中小三款半圓攀爬鐵架、八角涼亭翠綠琉璃瓦頂、熟食大排檔飛簷瓦頂及鵝頸曲臂街燈（共 21 件實例）由 Blender 製作，近看地圖和單體均可見到。各座樓層淨高按 CSDI 總高均分，部分無公開照片之商場小舖留白，冷氣與晾衫採代表性排佈。見[製作筆記](../studio/landmarks/nam-shan-estate.md)。

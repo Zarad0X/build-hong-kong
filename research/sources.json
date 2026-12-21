@@ -4886,6 +4886,59 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "nam-shan-estate",
+   "name_zh": "南山邨",
+   "name_en": "Nam Shan Estate",
+   "status": "draft",
+   "longitude": 114.1711771,
+   "latitude": 22.3340217,
+   "model_heading_degrees": 26,
+   "sources": [
+    {
+     "label": "地政總署建築物輪廓及高程（CSDI）",
+     "url": "https://portal.csdi.gov.hk/csdi-webpage/metadata/landsd_rcd_1637211194312_35158/html",
+     "kind": "map"
+    },
+    {
+     "label": "地政總署數碼正射影像",
+     "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+     "kind": "map"
+    },
+    {
+     "label": "屋邨建築輪廓與商戶點位（OSM way 122268230）",
+     "url": "https://www.openstreetmap.org/way/122268230",
+     "kind": "map"
+    },
+    {
+     "label": "平台遊樂場與三色攀爬架實景（2024）",
+     "url": "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Playground_21-02-2024(5).jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "南樂樓三面走廊峽谷與夜景實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Podium_Playground_Night_View_2014.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "南山商場八角琉璃瓦亭與天橋實景（2024）",
+     "url": "https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_21-02-2024(2).jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "熟食大排檔與街市實景（2024）",
+     "url": "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Dai_Pai_Dong_21-02-2024(3).jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "全邨八座公屋與石硤尾俯瞰實景（2021）",
+     "url": "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_202101.jpg",
+     "kind": "photo_or_gallery"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": []
   }
  ]
 }

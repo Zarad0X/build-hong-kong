@@ -850,3 +850,14 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 南山邨 · `nam-shan-estate`
+
+- [地政總署建築物輪廓及高程（CSDI）](<https://portal.csdi.gov.hk/csdi-webpage/metadata/landsd_rcd_1637211194312_35158/html>)
+- [地政總署數碼正射影像](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+- [屋邨建築輪廓與商戶點位（OSM way 122268230）](<https://www.openstreetmap.org/way/122268230>)
+- [平台遊樂場與三色攀爬架實景（2024）](<https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Playground_21-02-2024(5).jpg>)
+- [南樂樓三面走廊峽谷與夜景實景](<https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Podium_Playground_Night_View_2014.jpg>)
+- [南山商場八角琉璃瓦亭與天橋實景（2024）](<https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_21-02-2024(2).jpg>)
+- [熟食大排檔與街市實景（2024）](<https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Dai_Pai_Dong_21-02-2024(3).jpg>)
+- [全邨八座公屋與石硤尾俯瞰實景（2021）](<https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_202101.jpg>)

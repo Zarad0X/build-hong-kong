@@ -850,3 +850,23 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 伯大尼修院 · `bethanie`
+
+- [古物古蹟辦事處法定古蹟檔案（伯大尼修院）](<https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_103/index.html>)
+- [古蹟辦伯大尼修院法定古蹟圖則（HKM9387a）](<https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_103.pdf>)
+- [南面與東面尖拱柱廊實景（2010）](<https://commons.wikimedia.org/wiki/File:HK_B%C3%A9thanie_Front.JPG>)
+- [正門大門廊、拉丁文門額與法定古蹟銅牌實景（2025）](<https://commons.wikimedia.org/wiki/File:Bethanie_frontdoor.jpeg>)
+- [車家騏紀念堂小教堂飛扶壁與彩繪玻璃窗實景（2014）](<https://commons.wikimedia.org/wiki/File:M0103_B%C3%A9thanie16.JPG>)
+- [舊牛奶公司兩座八角形牛棚實景（2006）](<https://commons.wikimedia.org/wiki/File:The_Two_Old_Chowsheds_of_Dairy_Farm,_Hong_Kong.JPG>)
+- [伯大尼修院輪廓及舊牛棚輪廓（OSM）](<https://www.openstreetmap.org/way/342540425>)
+- [南面正中大門廊與山牆對稱實景（2011）](<https://commons.wikimedia.org/wiki/File:%E4%BC%AF%E5%A4%A7%E5%B0%BC%E4%BF%AE%E9%99%A2%E5%8F%A4%E8%B9%9F%E6%A0%A1%E5%9C%92.JPG>)
+- [法定古蹟紅木框黃銅牌近照（2017）](<https://commons.wikimedia.org/wiki/File:HK_%E8%96%84%E6%89%B6%E6%9E%97_PFL_%E4%BC%AF%E5%A4%A7%E5%B0%BC%E4%BF%AE%E9%81%93%E9%99%A2_B%C3%A9thanie_%E9%A6%99%E6%B8%AF%E6%BC%94%E8%97%9D%E5%AD%B8%E9%99%A2_HKAPA_Campus_declared_Monument_metal_sign_March_2017_IX1.jpg>)
+- [前庭花崗岩校園設施指引碑近照（2013）](<https://commons.wikimedia.org/wiki/File:Bethanie_chapel_%E4%BC%AF%E5%A4%A7%E5%B0%BC%E7%A6%AE%E6%8B%9C%E5%A0%82_Pofulam_%E4%BC%AF%E5%A4%A7%E5%B0%BC%E4%BF%AE%E9%81%93%E9%99%A2_HK_APA_campus_sign_02.jpg>)
+- [薄扶林道北門花崗石標牌與鐵閘實景（2017）](<https://commons.wikimedia.org/wiki/File:HK_%E8%96%84%E6%89%B6%E6%9E%97_139_PFL_Road_%E4%BC%AF%E5%A4%A7%E5%B0%BC%E4%BF%AE%E9%81%93%E9%99%A2_B%C3%A9thanie_%E9%A6%99%E6%B8%AF%E6%BC%94%E8%97%9D%E5%AD%B8%E9%99%A2_HKAPA_The_Academy%27s_Landmark_Heritage_Campus_name_sign_Open_Day_March_2017_IX1.jpg>)
+- [車家騏紀念堂小教堂外飛扶壁與花崗岩柱基實景（2014）](<https://commons.wikimedia.org/wiki/File:M0103_B%C3%A9thanie17.JPG>)
+- [小教堂半圓後殿與西北角樓仰視實景（2011）](<https://commons.wikimedia.org/wiki/File:%E4%BC%AF%E5%A4%A7%E5%B0%BC%E4%BF%AE%E9%99%A2_B%C3%A9thanie.JPG>)
+- [伯大尼修院鳥瞰遠景（2011）](<https://commons.wikimedia.org/wiki/File:B%C3%A9thanie_-_distant_view.jpg>)
+- [西面迴廊、玻璃斜頂與車道欄杆實景（2014）](<https://commons.wikimedia.org/wiki/File:M0103_B%C3%A9thanie13.JPG>)
+- [迴廊八角星紋地磚與三葉草鏤空欄杆近照（2014）](<https://commons.wikimedia.org/wiki/File:M0103_B%C3%A9thanie10.JPG>)
+- [西側步道穿廊與毛石擋土牆實景（2014）](<https://commons.wikimedia.org/wiki/File:M0103_B%C3%A9thanie15.JPG>)

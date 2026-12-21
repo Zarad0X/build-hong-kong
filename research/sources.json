@@ -4886,6 +4886,65 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "bethanie",
+   "name_zh": "伯大尼修院",
+   "name_en": "Béthanie",
+   "status": "draft",
+   "longitude": 114.1353646,
+   "latitude": 22.2621319,
+   "model_heading_degrees": -13.17,
+   "sources": [
+    {
+     "label": "古物古蹟辦事處法定古蹟檔案（伯大尼修院）",
+     "url": "https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_103/index.html",
+     "kind": "page"
+    },
+    {
+     "label": "古蹟辦伯大尼修院法定古蹟圖則（HKM9387a）",
+     "url": "https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_103.pdf",
+     "kind": "pdf"
+    },
+    {
+     "label": "南面與東面尖拱柱廊實景（2010）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_B%C3%A9thanie_Front.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "正門大門廊、拉丁文門額與法定古蹟銅牌實景（2025）",
+     "url": "https://commons.wikimedia.org/wiki/File:Bethanie_frontdoor.jpeg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "車家騏紀念堂小教堂飛扶壁與彩繪玻璃窗實景（2014）",
+     "url": "https://commons.wikimedia.org/wiki/File:M0103_B%C3%A9thanie16.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "舊牛奶公司兩座八角形牛棚實景（2006）",
+     "url": "https://commons.wikimedia.org/wiki/File:The_Two_Old_Chowsheds_of_Dairy_Farm,_Hong_Kong.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "伯大尼修院輪廓及舊牛棚輪廓（OSM）",
+     "url": "https://www.openstreetmap.org/way/342540425",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:%E4%BC%AF%E5%A4%A7%E5%B0%BC%E4%BF%AE%E9%99%A2%E5%8F%A4%E8%B9%9F%E6%A0%A1%E5%9C%92.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_%E8%96%84%E6%89%B6%E6%9E%97_PFL_%E4%BC%AF%E5%A4%A7%E5%B0%BC%E4%BF%AE%E9%81%93%E9%99%A2_B%C3%A9thanie_%E9%A6%99%E6%B8%AF%E6%BC%94%E8%97%9D%E5%AD%B8%E9%99%A2_HKAPA_Campus_declared_Monument_metal_sign_March_2017_IX1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bethanie_chapel_%E4%BC%AF%E5%A4%A7%E5%B0%BC%E7%A6%AE%E6%8B%9C%E5%A0%82_Pofulam_%E4%BC%AF%E5%A4%A7%E5%B0%BC%E4%BF%AE%E9%81%93%E9%99%A2_HK_APA_campus_sign_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E8%96%84%E6%89%B6%E6%9E%97_139_PFL_Road_%E4%BC%AF%E5%A4%A7%E5%B0%BC%E4%BF%AE%E9%81%93%E9%99%A2_B%C3%A9thanie_%E9%A6%99%E6%B8%AF%E6%BC%94%E8%97%9D%E5%AD%B8%E9%99%A2_HKAPA_The_Academy%27s_Landmark_Heritage_Campus_name_sign_Open_Day_March_2017_IX1.jpg",
+    "https://commons.wikimedia.org/wiki/File:M0103_B%C3%A9thanie17.JPG",
+    "https://commons.wikimedia.org/wiki/File:%E4%BC%AF%E5%A4%A7%E5%B0%BC%E4%BF%AE%E9%99%A2_B%C3%A9thanie.JPG",
+    "https://commons.wikimedia.org/wiki/File:B%C3%A9thanie_-_distant_view.jpg",
+    "https://commons.wikimedia.org/wiki/File:M0103_B%C3%A9thanie13.JPG",
+    "https://commons.wikimedia.org/wiki/File:M0103_B%C3%A9thanie10.JPG",
+    "https://commons.wikimedia.org/wiki/File:M0103_B%C3%A9thanie15.JPG"
+   ]
   }
  ]
 }

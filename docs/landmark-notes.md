@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 伯大尼修院
+
+[伯大尼修院](https://zarad0x.github.io/build-hong-kong/?building=bethanie)按 2006–2026 年活化為香港演藝學院古蹟校園的現況，重現薄扶林道 139 號 1875 年法國外方傳教會新哥德式法定古蹟修院及下層平台兩座 1887 年舊牛奶公司八角形牛棚（惠康劇院）。[南面尖拱立面](https://zarad0x.github.io/build-hong-kong/?building=bethanie&view=south)與[小教堂與飛扶壁](https://zarad0x.github.io/build-hong-kong/?building=bethanie&view=chapel)呈現雙層尖拱柱廊、雙層尖拱大門廊、屋頂包玉剛禮堂玻璃斜頂與北面飛扶壁半圓後殿小教堂；[西面迴廊與車道](https://zarad0x.github.io/build-hong-kong/?building=bethanie&view=veranda)及[舊牛奶公司八角牛棚](https://zarad0x.github.io/build-hong-kong/?building=bethanie&view=cowsheds)涵蓋哥德鏤空欄杆車道、僱工區與雙八角牛棚。三葉草尖拱欄杆、四葉女兒牆花帶、花芽小尖塔、小教堂三聯尖拱花格窗、飛扶壁外柱及牛棚通風天窗亭（共 141 件實例）由 Blender 製作，近看地圖和單體均可見到。各層標高依古蹟辦圖則與照片校準，正北後殿底層及東僱工區中庭按航拍對稱推定，不含室內展陳與臨時海報。見[製作筆記](../studio/landmarks/bethanie.md)。

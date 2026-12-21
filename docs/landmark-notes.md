@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 汀九橋
+
+[汀九橋](https://zarad0x.github.io/build-hong-kong/?building=ting-kau)重現橫越藍巴勒海峽連接汀九與青衣的三號幹線 1998 年三塔四跨斜拉橋（Schlaich Bergermann Partner 與 Binnie Black & Veatch 設計，主橋全長 1,177 米，跨徑 127 + 448 + 475 + 127 米）。[海峽立面](https://zarad0x.github.io/build-hong-kong/?building=ting-kau&view=elevation)、[中央橋塔與橫撐](https://zarad0x.github.io/build-hong-kong/?building=ting-kau&view=tower)與[金黃塔頂索錨](https://zarad0x.github.io/build-hong-kong/?building=ting-kau&view=head)呈現三座單柱混凝土橋塔（最高 +201.55 mPD）、金黃色塔頂鋼索錨罩及 49 米寬橋底白色鋼橫撐翼；[雙幅橋面與縱穩索](https://zarad0x.github.io/build-hong-kong/?building=ting-kau&view=road)及[橋底橫撐與拉索](https://zarad0x.github.io/build-hong-kong/?building=ting-kau&view=under)還原 384 條四索面斜拉索、8 條 465 米縱向穩定索與 64 條橫向穩定索。中央主塔、汀九與青衣側塔、金黃塔頂索錨罩、橋底白色鋼箱橫撐翼、汀九外張端墩及中央氣隙金黃主橫樑（共 107 件實例）由 Blender 製作，近看地圖和單體均可見到。夜景燈光色溫依文獻及 OSM 航道燈標推演，模型止於 1,177 米主橋端墩，未延伸引道與兩岸背景樓群。見[製作筆記](../studio/landmarks/ting-kau.md)。

@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "updated_on": "2026-12-20",
+ "updated_on": "2026-12-21",
  "lookup_notes": {
   "sources": "Selected publisher pages, drawings and galleries from the model register and modeling notes.",
   "reference_urls": "Other media and page URLs consulted while modelling. Third-party pages change over time and deep links may stop working.",
@@ -4885,6 +4885,58 @@
     "https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Reporting_Centre.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
+   ]
+  },
+  {
+   "id": "ting-kau",
+   "name_zh": "汀九橋",
+   "name_en": "Ting Kau Bridge",
+   "status": "draft",
+   "longitude": 114.0798621,
+   "latitude": 22.3639368,
+   "model_heading_degrees": 63.746506,
+   "sources": [
+    {
+     "label": "路政署汀九橋技術單張",
+     "url": "https://www.hyd.gov.hk/en/information_corner/hyd_factsheets/doc/e_Ting_Kau_Bridge.pdf",
+     "kind": "pdf"
+    },
+    {
+     "label": "Schlaich Bergermann Partner 設計項目頁",
+     "url": "https://www.sbp.de/en/project/ting-kau-bridge/",
+     "kind": "page"
+    },
+    {
+     "label": "全橋西南正立面實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2020.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "橋塔橫撐與斜拉穩定索近景",
+     "url": "https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "雙幅橋面、縱向穩定索與中央氣隙實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_201811.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "青衣觀景台三塔遠景實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge,_2006_(01).jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地圖橋線與人工島定位",
+     "url": "https://www.openstreetmap.org/way/157812462",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://en.wikipedia.org/wiki/Ting_Kau_Bridge",
+    "https://commons.wikimedia.org/wiki/File:HK_%E5%9F%8E%E5%B7%B4_CityBus_962B_view_%E9%9D%92%E8%A1%A3_Tsing_Yi_Island_%E9%95%B7%E9%9D%92%E5%85%AC%E8%B7%AF_Cheung_Tsing_Highway_toward_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_November_2019_SS2_08.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Ting_Kau_Bridge_n_beach.JPG"
    ]
   }
  ]

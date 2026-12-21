@@ -850,3 +850,16 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 汀九橋 · `ting-kau`
+
+- [路政署汀九橋技術單張](<https://www.hyd.gov.hk/en/information_corner/hyd_factsheets/doc/e_Ting_Kau_Bridge.pdf>)
+- [Schlaich Bergermann Partner 設計項目頁](<https://www.sbp.de/en/project/ting-kau-bridge/>)
+- [全橋西南正立面實景](<https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2020.jpg>)
+- [橋塔橫撐與斜拉穩定索近景](<https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg>)
+- [雙幅橋面、縱向穩定索與中央氣隙實景](<https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_201811.jpg>)
+- [青衣觀景台三塔遠景實景](<https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge,_2006_(01).jpg>)
+- [地圖橋線與人工島定位](<https://www.openstreetmap.org/way/157812462>)
+- [維基百科條目](<https://en.wikipedia.org/wiki/Ting_Kau_Bridge>)
+- [青衣端橋軸正視實景](<https://commons.wikimedia.org/wiki/File:HK_%E5%9F%8E%E5%B7%B4_CityBus_962B_view_%E9%9D%92%E8%A1%A3_Tsing_Yi_Island_%E9%95%B7%E9%9D%92%E5%85%AC%E8%B7%AF_Cheung_Tsing_Highway_toward_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_November_2019_SS2_08.jpg>)
+- [汀九端墩與引橋銜接實景](<https://commons.wikimedia.org/wiki/File:HK_Ting_Kau_Bridge_n_beach.JPG>)

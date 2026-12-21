@@ -850,3 +850,19 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 政府總部及立法會 · `tamar-cgc`
+
+- [Rocco Design 添馬項目頁](<https://www.rocco.hk/projects/hksar-government-headquarters>)
+- [立法會綜合大樓建築簡介](<https://www.legco.gov.hk/tc/about-legco/legco-complex.html>)
+- [地政總署航空照片](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/18/214205/114422.png>)
+- [維港北望全景（政府總部與立法會）](<https://commons.wikimedia.org/wiki/File:Central_Government_Offices_and_Legislative_Council_of_the_Hong_Kong_Special_Administrative_Region_14-01-2023(2).jpg>)
+- [添馬公園望門常開](<https://commons.wikimedia.org/wiki/File:Central_Government_Offices_201308.jpg>)
+- [立法會圓柱會議廳與柱廊](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Legislative_Council_Complex.jpg>)
+- [東翼前地與政府總部入口](<https://commons.wikimedia.org/wiki/File:East_Entrance_of_Central_Government_Offices_in_Tamar.jpg>)
+- [地圖輪廓（政府總部）](<https://www.openstreetmap.org/way/918333902>)
+- [添馬公園仰拍門常開](<https://commons.wikimedia.org/wiki/File:Central_Government_Offices_in_Tamar.jpg>)
+- [門常開高座仰視光井](<https://commons.wikimedia.org/wiki/File:Worms_eye_view.Central_Government_Complex._(15610340134).jpg>)
+- [行政長官辦公室北西立面](<https://commons.wikimedia.org/wiki/File:CGO_Tamar_2011_CE_Office.JPG>)
+- [行政長官辦公室東立面百葉](<https://commons.wikimedia.org/wiki/File:HK_Admiralty_Tamar_Park_trees_view_facades_CPLAFHK_n_Chief_Executive%27s_Office_Sept-2012.JPG>)
+- [添馬夜間實景](<https://commons.wikimedia.org/wiki/File:Central_Government_Offices_and_Legislative_Council_of_the_Hong_Kong_Special_Administrative_Region_12-02-2023(2).jpg>)

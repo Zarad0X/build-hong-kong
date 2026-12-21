@@ -1,0 +1,62 @@
+{
+  "id": "tamar-cgc",
+  "name": "政府總部及立法會",
+  "short": "政府總部",
+  "english": "Central Government Complex",
+  "district": "金鐘",
+  "year": 2011,
+  "builder": "buildTamarCgc",
+  "order": 650,
+  "coordinates": [114.16566, 22.2812],
+  "heading": 15.1,
+  "height": 124.5,
+  "breadth": 374,
+  "color": "#7b919d",
+  "shape": "「門常開」巨型銀灰門框橫跨添馬公園綠地毯，東翼深墨玻璃與西翼淺銀百葉對峙；東側立法會圓柱玻璃會議廳配懸浮橢圓屋頂，西側行政長官辦公室面向維港長廊。",
+  "credit": "嚴迅奇建築師事務所（Rocco Design Architects） · 添美道 2 號 · 立法會道 1 號",
+  "builtBy": "bclz19",
+  "sources": [
+    ["Rocco Design 添馬項目頁", "https://www.rocco.hk/projects/hksar-government-headquarters"],
+    ["立法會綜合大樓建築簡介", "https://www.legco.gov.hk/tc/about-legco/legco-complex.html"],
+    ["地政總署航空照片", "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/18/214205/114422.png"],
+    ["維港北望全景（政府總部與立法會）", "https://commons.wikimedia.org/wiki/File:Central_Government_Offices_and_Legislative_Council_of_the_Hong_Kong_Special_Administrative_Region_14-01-2023(2).jpg"],
+    ["添馬公園望門常開", "https://commons.wikimedia.org/wiki/File:Central_Government_Offices_201308.jpg"],
+    ["立法會圓柱會議廳與柱廊", "https://commons.wikimedia.org/wiki/File:Hong_Kong_Legislative_Council_Complex.jpg"],
+    ["東翼前地與政府總部入口", "https://commons.wikimedia.org/wiki/File:East_Entrance_of_Central_Government_Offices_in_Tamar.jpg"],
+    ["地圖輪廓（政府總部）", "https://www.openstreetmap.org/way/918333902"]
+  ],
+  "views": [
+    ["orbit", "添馬全景"],
+    ["portal", "門常開巨門"],
+    ["legco", "立法會綜合大樓"],
+    ["forecourt", "東翼前地"],
+    ["ceo", "行政長官辦公室"],
+    ["park", "添馬公園與海濱"],
+    ["south", "夏慤道南立面"],
+    ["night", "添馬夜景"]
+  ],
+  "scenery": ["tamar_ground", "tamar_park", "tamar_roads", "tamar_night_lights"],
+  "shadows": true,
+  "closeUp": [60, 30, 78],
+  "azimuth": -2.84,
+  "focusZoom": 15.92,
+  "pinBearing": -165,
+  "pinCoordinates": [114.16585, 22.28215],
+  "mapShot": [0, 8, -162, 58, 16.75, 16.1],
+  "viewerLight": {
+    "study": true,
+    "reach": {
+      "*": 150,
+      "orbit": 240,
+      "park": 220,
+      "portal": 110,
+      "legco": 95,
+      "forecourt": 85,
+      "ceo": 85,
+      "south": 120
+    },
+    "near": 8,
+    "far": 900,
+    "follow": "xz"
+  }
+}

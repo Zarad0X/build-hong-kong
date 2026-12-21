@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 啟德郵輪碼頭
+
+[啟德郵輪碼頭](https://zarad0x.github.io/build-hong-kong/?building=kaitak-cruise)以 1:1 尺度重現啟德前跑道末端承豐道 33 號由 Foster + Partners、王董及 AECOM 設計、2013 年啟用的全長 850 米流線銀鋁郵輪碼頭大樓。[東南拱鼻與雷達塔](https://zarad0x.github.io/build-hong-kong/?building=kaitak-cruise&view=prow)與[二樓三角拱廊](https://zarad0x.github.io/build-hong-kong/?building=kaitak-cruise&view=promenade)展現面向鯉魚門的挑空銀鋁拱鼻、海事處 VTS 白色蛋形雷達塔及兩側圓角三角形開敞拱廊；[天台公園軸線](https://zarad0x.github.io/build-hong-kong/?building=kaitak-cruise&view=park)與[維港泊位與登船橋](https://zarad0x.github.io/build-hong-kong/?building=kaitak-cruise&view=quay)涵蓋 2.3 公頃啟德郵輪碼頭公園、四座中庭天幕、850 米碼頭前沿及 6 座軌行鉸接登船橋。東南挑空拱鼻、西北拱環、VTS 蛋形雷達塔、圓角三角開孔單元及軌行登船橋（共 93 件實例）由 Blender 製作，近看地圖和單體均可見到。各層淨高與登船橋折廊依 35 mPD 規劃限高與航拍照片推算，二樓候船大堂不含出入境櫃檯細部。見[製作筆記](../studio/landmarks/kaitak-cruise.md)。

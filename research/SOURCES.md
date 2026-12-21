@@ -850,3 +850,22 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 啟德郵輪碼頭 · `kaitak-cruise`
+
+- [Foster + Partners 項目頁](<https://www.fosterandpartners.com/projects/kai-tak-cruise-terminal>)
+- [建築署項目資料](<https://www.archsd.gov.hk/tc/projects/kai-tak-cruise-terminal.html>)
+- [地政總署航空照片](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/18/214239/114402.png>)
+- [維港方向全景外觀](<https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_in_June_2014.jpg>)
+- [天台公園航拍全景](<https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_Park_Aerial_view_202012.jpg>)
+- [承豐道入口常設招牌](<https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_name_sign.JPG>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/209720470>)
+- [康文署啟德郵輪碼頭公園](<https://www.lcsd.gov.hk/tc/parks/ktctp/index.html>)
+- [碼頭場地及前沿輪廓](<https://www.openstreetmap.org/way/205719345>)
+- [東南拱鼻與雷達塔近景](<https://commons.wikimedia.org/wiki/File:202505_Kai_Tak_Cruise_Terminal.jpg>)
+- [觀塘避風塘側立面全景](<https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_viewed_from_Kwun_Tong_Typhoon_Shelter.jpg>)
+- [二樓開敞三角拱廊實景](<https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_Level_2_outside_access_201606.jpg>)
+- [承豐道入口夜間實景](<https://commons.wikimedia.org/wiki/File:HK_%E5%95%9F%E5%BE%B7%E9%83%B5%E8%BC%AA%E7%A2%BC%E9%A0%AD_Kai_Tak_Cruise_Terminal_night_%E6%89%BF%E8%B1%90%E9%81%93_Shing_Fung_Road_ground_floor_carpark_entrance_roundabout_Nov-2013.JPG>)
+- [天台公園舞台台階實景](<https://commons.wikimedia.org/wiki/File:The_Kai_Tak_Cruise_Terminal_Park_Amphitheatre_Steps_2016.jpg>)
+- [天台公園遮陰花棚與長椅](<https://commons.wikimedia.org/wiki/File:HK_%E5%95%9F%E5%BE%B7%E9%83%B5%E8%BC%AA%E7%A2%BC%E9%A0%AD_Kai_Tak_Cruise_Terminal_Park_roof_covered_walkway_bench_visitors_Nov-2013.JPG>)
+- [黃昏藍紫洗牆燈光航拍](<https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_dusk_view_by_Bellergy_RC_201606.png>)

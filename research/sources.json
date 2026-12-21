@@ -4886,6 +4886,64 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "kaitak-cruise",
+   "name_zh": "啟德郵輪碼頭",
+   "name_en": "Kai Tak Cruise Terminal",
+   "status": "draft",
+   "longitude": 114.2131014,
+   "latitude": 22.3062546,
+   "model_heading_degrees": 43.96,
+   "sources": [
+    {
+     "label": "Foster + Partners 項目頁",
+     "url": "https://www.fosterandpartners.com/projects/kai-tak-cruise-terminal",
+     "kind": "page"
+    },
+    {
+     "label": "建築署項目資料",
+     "url": "https://www.archsd.gov.hk/tc/projects/kai-tak-cruise-terminal.html",
+     "kind": "page"
+    },
+    {
+     "label": "地政總署航空照片",
+     "url": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/18/214239/114402.png",
+     "kind": "map"
+    },
+    {
+     "label": "維港方向全景外觀",
+     "url": "https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_in_June_2014.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "天台公園航拍全景",
+     "url": "https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_Park_Aerial_view_202012.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "承豐道入口常設招牌",
+     "url": "https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_name_sign.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地圖輪廓",
+     "url": "https://www.openstreetmap.org/way/209720470",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://www.lcsd.gov.hk/tc/parks/ktctp/index.html",
+    "https://www.openstreetmap.org/way/205719345",
+    "https://commons.wikimedia.org/wiki/File:202505_Kai_Tak_Cruise_Terminal.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_viewed_from_Kwun_Tong_Typhoon_Shelter.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_Level_2_outside_access_201606.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E5%95%9F%E5%BE%B7%E9%83%B5%E8%BC%AA%E7%A2%BC%E9%A0%AD_Kai_Tak_Cruise_Terminal_night_%E6%89%BF%E8%B1%90%E9%81%93_Shing_Fung_Road_ground_floor_carpark_entrance_roundabout_Nov-2013.JPG",
+    "https://commons.wikimedia.org/wiki/File:The_Kai_Tak_Cruise_Terminal_Park_Amphitheatre_Steps_2016.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E5%95%9F%E5%BE%B7%E9%83%B5%E8%BC%AA%E7%A2%BC%E9%A0%AD_Kai_Tak_Cruise_Terminal_Park_roof_covered_walkway_bench_visitors_Nov-2013.JPG",
+    "https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_dusk_view_by_Bellergy_RC_201606.png"
+   ]
   }
  ]
 }

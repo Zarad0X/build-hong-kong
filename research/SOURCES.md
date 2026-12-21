@@ -850,3 +850,23 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 雷生春 · `lui-seng-chun`
+
+- [古物古蹟辦事處：法定古蹟雷生春](<https://www.amo.gov.hk/tc/historic-buildings/monuments/kowloon/monuments_131/index.html>)
+- [古蹟辦古蹟界線圖則 KM10792（2022）](<https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_131.pdf>)
+- [維基百科：雷生春](<https://zh.wikipedia.org/wiki/%E9%9B%B7%E7%94%9F%E6%98%A5>)
+- [弧形正立面與塘尾道街角（2023）](<https://commons.wikimedia.org/wiki/File:Lui_Seng_Chun_in_June_2023.jpg>)
+- [弧形轉角正面與拱形門楣（2022）](<https://commons.wikimedia.org/wiki/File:Lui_Seng_Chun_part_2_in_April_2022.jpg>)
+- [荔枝角道三開間立面與騎樓（2020）](<https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_05.jpg>)
+- [塘尾道立面與後方活化鋼梯（2020）](<https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_24.jpg>)
+- [雷生春地圖輪廓（OSM）](<https://www.openstreetmap.org/way/746293594>)
+- [古蹟辦文物價值評估報告（DM131）](<https://www.amo.gov.hk/filemanager/amo/common/form/dminfo/DM131_Related_Information_Chi.pdf>)
+- [荔枝角道轉角全貌與雙山花（2018）](<https://commons.wikimedia.org/wiki/File:Lui_Seng_Chun_(20181126120037).jpg>)
+- [塘尾道全立面與庭院入口牆（2020）](<https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_37.jpg>)
+- [塘尾道花崗石柱頭與舊路牌（2007）](<https://commons.wikimedia.org/wiki/File:HK_LSC_Lui_Seng_Chun_Tong_Mi_Road_1.JPG>)
+- [地下涼茶舖玻璃門對聯與牌匾（2022）](<https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_12.jpg>)
+- [涼茶舖雙葫蘆銅鼎近照（2022）](<https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_08.jpg>)
+- [二樓正中階梯轉角托臂近照（2021）](<https://commons.wikimedia.org/wiki/File:%E6%97%BA%E8%A7%92_Mong_Kok_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E7%AA%97%E6%88%B6_Window,_2021.jpg>)
+- [天台中草藥園圃與煙囪旗杆（2021）](<https://commons.wikimedia.org/wiki/File:%E6%97%BA%E8%A7%92_Mong_Kok_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A4%A9%E5%8F%B0_Rooftop,_2021.jpg>)
+- [地政總署數碼地形底圖及正射影像](<https://portal.csdi.gov.hk/>)

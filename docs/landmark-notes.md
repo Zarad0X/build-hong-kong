@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 雷生春
+
+[雷生春](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun)按 2012 年活化為香港浸會大學中醫藥學院雷生春堂並於 2022 年列為法定古蹟後的現況，重現旺角荔枝角道 119 號由 W. H. Bourne 設計、1931 年落成的四層弧形轉角「走馬大騎樓」唐樓。[弧形轉角正面](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun&view=prow)與[花瓶欄杆與巨柱](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun&view=balcony)還原八根花崗石方柱開放迴廊、一二樓雙層回紋巨柱、花瓶式古典欄杆、三層通透活化玻璃圍封與頂部「春生雷」階梯山花女兒牆；[地下涼茶舖與牌匾](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun&view=shopfront)與[塘尾道與鋼梯](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun&view=tongmi)涵蓋涼茶售賣處雙葫蘆銅鼎、百子櫃、露天小花園及鋼構玻璃外置梯塔。花瓶欄杆柱、弧形斷山花門楣、「春生雷」山花女兒牆、八根花崗石柱頭、雙層巨柱回紋柱頭、五階轉角托臂及雙葫蘆青銅茶鼎（共 167 件實例）由 Blender 製作，近看地圖和單體均可見到。各層確切標高、鄰接麗寶大廈後牆次要窗格及樓上診症室為推定，手寫招牌以系統宋體近似。見[製作筆記](../studio/landmarks/lui-seng-chun.md)。

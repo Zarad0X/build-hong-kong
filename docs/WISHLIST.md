@@ -6,7 +6,7 @@ Places that would be good to have, in case you want a starting point. This is no
 
 **Central, Admiralty and Sheung Wan** · 中環中心 The Center · 中環至半山自動扶梯 Central–Mid-Levels Escalator · 文武廟 Man Mo Temple · 元創方 PMQ · 政府總部 Central Government Complex · 茶具文物館 Flagstaff House · 山頂纜車總站 Peak Tram Lower Terminus
 
-**Wan Chai, Causeway Bay and the Eastern District** · 藍屋 Blue House · 利東街 Lee Tung Avenue · 時代廣場 Times Square · 香港中央圖書館 Central Library · 跑馬地馬場 Happy Valley Racecourse · 香港大球場 Hong Kong Stadium · 益昌大廈 Yick Cheong Building (“Monster Building”)
+**Wan Chai, Causeway Bay and the Eastern District** · 藍屋 Blue House · 利東街 Lee Tung Avenue · 時代廣場 Times Square · 香港中央圖書館 Central Library · 跑馬地馬場 Happy Valley Racecourse · 益昌大廈 Yick Cheong Building (“Monster Building”)
 
 **Kowloon** · 廟街牌樓 Temple Street · 油麻地戲院 Yau Ma Tei Theatre · 朗豪坊 Langham Place · 香港西九龍站 West Kowloon Station · 香港科學館 Science Museum · 理大賽馬會創新樓 PolyU Innovation Tower · 九龍寨城公園 Kowloon Walled City Park · 志蓮淨苑 Chi Lin Nunnery · 啟德郵輪碼頭 Kai Tak Cruise Terminal · 獅子山 Lion Rock
 

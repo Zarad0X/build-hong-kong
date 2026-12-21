@@ -1,0 +1,62 @@
+{
+  "id": "hk-stadium",
+  "name": "香港大球場",
+  "english": "Hong Kong Stadium",
+  "district": "掃桿埔",
+  "year": 1994,
+  "builder": "buildHkStadium",
+  "order": 800,
+  "coordinates": [114.188647,22.272881],
+  "heading": 180,
+  "height": 52.7,
+  "breadth": 250,
+  "closeUp": [60,30,78],
+  "color": "#e8ece8",
+  "shape": "掃桿埔翠綠山谷中的四萬座體育殿堂，一對跨度240米的白漆管狀鋼桁架巨拱撐起波浪形PTFE白色張力膜頂，南北兩端敞開面向東院道梯級與雙聯大銀幕。",
+  "credit": "HOK Sport (Populous) · Ove Arup · 1955 年啟用 · 1994 年重建",
+  "builtBy": "bclz19",
+  "sources": [
+    ["康文署 · 香港大球場官方資料","https://www.lcsd.gov.hk/en/stadium/hks/"],
+    ["地圖輪廓與雙拱頂（OSM）","https://www.openstreetmap.org/way/230843881"],
+    ["維基百科 · 香港大球場結構與歷史","https://en.wikipedia.org/wiki/Hong_Kong_Stadium"],
+    ["山谷高位全景與雙聯大銀幕（2026）","https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_26-08-2026.jpg"],
+    ["場內草坪與三層看台全景","https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_Panorama.jpg"],
+    ["東院道正門大梯級與鋼拱承台","https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_Entrance_stairs_201801.jpg"],
+    ["西翼外廊鏤空混凝土斜肋實景","https://commons.wikimedia.org/wiki/File:HongKongStadium_WestPlatform.jpg"],
+    ["夜間泛光照明與半透膜頂實景","https://commons.wikimedia.org/wiki/File:Hk_stadium_light.JPG"]
+  ],
+  "views": [
+    ["orbit","全景"],
+    ["entrance","東院道正門"],
+    ["bowl","場內草坪"],
+    ["night","夜賽泛光"],
+    ["arch-foot","鋼拱承台"],
+    ["south-stand","南看台大銀幕"],
+    ["rakers","外廊混凝土肋"],
+    ["pavilion","西翼玻璃圓樓"],
+    ["roof","雙拱屋頂俯視"]
+  ],
+  "scenery": [
+    "hk_stadium_valley_context",
+    "hk_stadium_road_context"
+  ],
+  "shadows": true,
+  "viewerLight": {
+    "study": true,
+    "follow": "xz",
+    "reach": {
+      "*": 170,
+      "entrance": 95,
+      "bowl": 135,
+      "arch-foot": 55,
+      "south-stand": 115,
+      "rakers": 80,
+      "pavilion": 75
+    }
+  },
+  "azimuth": 0.62,
+  "focusZoom": 15.55,
+  "pinBearing": 195,
+  "pinCoordinates": [114.18916,22.27482],
+  "mapShot": [0,42,195,52,16.4]
+}

@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 景賢里
+
+[景賢里](https://zarad0x.github.io/build-hong-kong/?building=king-yin-lei)重現半山司徒拔道 45 號由厘份則師樓（A.R.F. Raven）設計、1937 年落成、2008 年列為法定古蹟並於 2010 年復修的「中國文藝復興」豪宅建築群。[北面主樓與前院](https://zarad0x.github.io/build-hong-kong/?building=king-yin-lei&view=front)與[綠琉璃重簷與閣樓](https://zarad0x.github.io/build-hong-kong/?building=king-yin-lei&view=roofs)展現高台半圓前院、清水紅磚外牆與翡翠綠琉璃重簷歇山頂；[南面照壁與三合院](https://zarad0x.github.io/build-hong-kong/?building=king-yin-lei&view=courtyard)、[六角涼亭與下沉泳池](https://zarad0x.github.io/build-hong-kong/?building=king-yin-lei&view=garden)及[景賢里外門樓](https://zarad0x.github.io/build-hong-kong/?building=king-yin-lei&view=gatehouse)涵蓋八角內庭、照壁漏窗、六角重簷涼亭、廊屋方亭與水刷石外門樓。屋脊龍吻鴟吻、琉璃寶頂、照壁圓形回紋漏窗、水磨石雲紋雀替及前院雕花石缽花瓶（共 144 件實例）由 Blender 製作，近看地圖和單體均可見到。泳池更衣室／泵房內部及副樓北背面無公開近照，依 1:1000 測量圖推估。見[製作筆記](../studio/landmarks/king-yin-lei.md)。

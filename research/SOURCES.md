@@ -850,3 +850,20 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 景賢里 · `king-yin-lei`
+
+- [古物古蹟辦事處法定古蹟檔案（景賢里）](<https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_85/index.html>)
+- [發展局《復見景賢里》保育小冊子及總平面圖](<https://www.heritage.gov.hk/filemanager/heritage/Publication/tc/upload/14/King_Yin_Lei_Pamphlet.pdf>)
+- [地政總署法定古蹟圖則（HKM8358）](<https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_85.pdf>)
+- [廣州大學嶺南建築研究所北立面測繪圖（2008）](<https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_Kln_Park_%E4%B9%9D%E9%BE%8D%E5%85%AC%E5%9C%92_hkhdc_%E9%A6%99%E6%B8%AF%E6%96%87%E7%89%A9%E6%8E%A2%E7%9F%A5%E9%A4%A8_Heritage_Discovery_Centre_exhibition_hall_study_buildings_August_2022_Px3_07.jpg>)
+- [北面主樓立面與前院實景（2011）](<https://commons.wikimedia.org/wiki/File:King_Yin_Lei_070.JPG>)
+- [南面三合院照壁與內庭實景（2011）](<https://commons.wikimedia.org/wiki/File:King_Yin_Lei_018.JPG>)
+- [司徒拔道「景賢里」外門樓實景（2011）](<https://commons.wikimedia.org/wiki/File:King_Yin_Lei_032.JPG>)
+- [地圖輪廓與正射影像基準](<https://www.openstreetmap.org/way/948435415>)
+- [廣州大學嶺南建築研究所 3-3 剖面圖（2008）](<https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_Kln_Park_%E4%B9%9D%E9%BE%8D%E5%85%AC%E5%9C%92_hkhdc_%E9%A6%99%E6%B8%AF%E6%96%87%E7%89%A9%E6%8E%A2%E7%9F%A5%E9%A4%A8_Heritage_Discovery_Centre_exhibition_hall_study_buildings_August_2022_Px3_06.jpg>)
+- [前院半圓欄杆與跑馬地全景（2013）](<https://commons.wikimedia.org/wiki/File:King_Yin_Lei_Garden.jpg>)
+- [西北廊屋與方亭實景（2011）](<https://commons.wikimedia.org/wiki/File:King_Yin_Lei_076.JPG>)
+- [內庭二樓八角陽台實景（2011）](<https://commons.wikimedia.org/wiki/File:King_Yin_Lei_160.JPG>)
+- [內門樓與下沉泳池石梯實景（2013）](<https://commons.wikimedia.org/wiki/File:%E6%99%AF%E8%B3%A2%E9%87%8C.JPG>)
+- [西側外立面、車庫與半圓擋土牆柱列（1971）](<https://commons.wikimedia.org/wiki/File:King_Yin_Lei_1971.jpg>)

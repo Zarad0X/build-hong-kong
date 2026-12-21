@@ -4886,6 +4886,65 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "lai-tak-tsuen",
+   "name_zh": "勵德邨",
+   "name_en": "Lai Tak Tsuen",
+   "status": "draft",
+   "longitude": 114.1944146,
+   "latitude": 22.2782931,
+   "model_heading_degrees": 62.85,
+   "sources": [
+    {
+     "label": "地政總署建築物輪廓及高程（CSDI）",
+     "url": "https://portal.csdi.gov.hk/csdi-webpage/metadata/landsd_rcd_1637211194312_35158/html",
+     "kind": "map"
+    },
+    {
+     "label": "地政總署數碼正射影像",
+     "url": "https://portal.csdi.gov.hk/",
+     "kind": "map"
+    },
+    {
+     "label": "勵潔樓及德全樓雙圓筒輪廓（OSM rel 2014281 等）",
+     "url": "https://www.openstreetmap.org/relation/2014281",
+     "kind": "map"
+    },
+    {
+     "label": "勵德邨全邨立面實景（2021–24）",
+     "url": "https://commons.wikimedia.org/wiki/File:%E5%8B%B5%E5%BE%B7%E9%82%A8_Lai_Tak_Tsuen.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "圓形中空天井俯瞰實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Lai_Tak_Tsuen.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "勵潔樓與巴士總站架空平台實景（2021）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Tai_Hang_Lai_Tak_Tsuen_Road_Bus_Terminus_view_January_2021_SSG.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "邨榮樓四翼立面實景（2021）",
+     "url": "https://commons.wikimedia.org/wiki/File:Tsuen_Wing_Lau,_Lai_Tak_Tsuen_in_September_2021.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "勵德坊波浪頂蓋與行人路實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Lai_Tak_Tsuen_(Hong_Kong).jpg",
+     "kind": "photo_or_gallery"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:HK_Tai_Hang_%E5%8B%B5%E5%BE%B7%E9%82%A8%E9%81%93_Lai_Tak_Tsuen_Road_night_Oct-2014_mall_lobby.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Tai_Hang_Lai_Tak_Tsuen_Road_%E5%8B%B5%E5%BE%B7%E9%82%A8%E9%81%93Crosswalk.JPG",
+    "https://commons.wikimedia.org/wiki/File:HKCL_view_%E5%8B%B5%E5%BE%B7%E9%82%A8_Lai_Tak_Tsuen_facade.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_Tai_Hang_%E5%8B%B5%E5%BE%B7%E9%82%A8%E9%81%93_Lai_Tak_Tsuen_Road_night_Oct-2014_Tsuen_Wing_Lau_name_sign_entrance.jpg",
+    "https://zh.wikipedia.org/wiki/%E5%8B%B5%E5%BE%B7%E9%82%A8"
+   ]
   }
  ]
 }

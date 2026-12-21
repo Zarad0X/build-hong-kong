@@ -850,3 +850,19 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 勵德邨 · `lai-tak-tsuen`
+
+- [地政總署建築物輪廓及高程（CSDI）](<https://portal.csdi.gov.hk/csdi-webpage/metadata/landsd_rcd_1637211194312_35158/html>)
+- [地政總署數碼正射影像](<https://portal.csdi.gov.hk/>)
+- [勵潔樓及德全樓雙圓筒輪廓（OSM rel 2014281 等）](<https://www.openstreetmap.org/relation/2014281>)
+- [勵德邨全邨立面實景（2021–24）](<https://commons.wikimedia.org/wiki/File:%E5%8B%B5%E5%BE%B7%E9%82%A8_Lai_Tak_Tsuen.jpg>)
+- [圓形中空天井俯瞰實景](<https://commons.wikimedia.org/wiki/File:Lai_Tak_Tsuen.jpg>)
+- [勵潔樓與巴士總站架空平台實景（2021）](<https://commons.wikimedia.org/wiki/File:HK_Tai_Hang_Lai_Tak_Tsuen_Road_Bus_Terminus_view_January_2021_SSG.jpg>)
+- [邨榮樓四翼立面實景（2021）](<https://commons.wikimedia.org/wiki/File:Tsuen_Wing_Lau,_Lai_Tak_Tsuen_in_September_2021.jpg>)
+- [勵德坊波浪頂蓋與行人路實景](<https://commons.wikimedia.org/wiki/File:Lai_Tak_Tsuen_(Hong_Kong).jpg>)
+- [勵德坊夜色長廊與薄荷綠波浪欄杆（2014）](<https://commons.wikimedia.org/wiki/File:HK_Tai_Hang_%E5%8B%B5%E5%BE%B7%E9%82%A8%E9%81%93_Lai_Tak_Tsuen_Road_night_Oct-2014_mall_lobby.jpg>)
+- [勵德邨道斑馬線與貼牆階梯實景](<https://commons.wikimedia.org/wiki/File:HK_Tai_Hang_Lai_Tak_Tsuen_Road_%E5%8B%B5%E5%BE%B7%E9%82%A8%E9%81%93Crosswalk.JPG>)
+- [中央圖書館遠望勵德邨山牆標誌](<https://commons.wikimedia.org/wiki/File:HKCL_view_%E5%8B%B5%E5%BE%B7%E9%82%A8_Lai_Tak_Tsuen_facade.JPG>)
+- [邨榮樓入口、辦事處、揭幕銅牌與商戶實景（2014）](<https://commons.wikimedia.org/wiki/File:HK_Tai_Hang_%E5%8B%B5%E5%BE%B7%E9%82%A8%E9%81%93_Lai_Tak_Tsuen_Road_night_Oct-2014_Tsuen_Wing_Lau_name_sign_entrance.jpg>)
+- [維基百科「勵德邨」條目](<https://zh.wikipedia.org/wiki/%E5%8B%B5%E5%BE%B7%E9%82%A8>)

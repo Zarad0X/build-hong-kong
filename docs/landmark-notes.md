@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 勵德邨
+
+[勵德邨](https://zarad0x.github.io/build-hong-kong/?building=lai-tak-tsuen)按 2020–2026 年粉紅、粉藍與橄欖綠翻新現況，重現大坑勵德邨道 2–38 號由房協與黃祖棠設計、1975–76 年落成的全港獨一無二雙圓筒公共屋邨。[雙圓筒大廈](https://zarad0x.github.io/build-hong-kong/?building=lai-tak-tsuen&view=cylinders)、[圓形天井仰望](https://zarad0x.github.io/build-hong-kong/?building=lai-tak-tsuen&view=atrium)與[天井俯瞰隧道](https://zarad0x.github.io/build-hong-kong/?building=lai-tak-tsuen&view=vortex)還原二十七層勵潔樓與德全樓雙圓柱體、直徑 8.9 米中空圓形天井與二十五層環迴走廊；[邨榮樓立面](https://zarad0x.github.io/build-hong-kong/?building=lai-tak-tsuen&view=tsuenwing)與[勵德坊長廊](https://zarad0x.github.io/build-hong-kong/?building=lai-tak-tsuen&view=plaza)涵蓋四翼錯落長型邨榮樓、波浪木條有蓋長廊與高架勵德邨道。天台 72 齒放射冠飾、中空天井環迴走廊與消防立管座、36° 扇形露台欄板與冷氣、勵德坊波浪木條頂蓋、薄荷綠弧形欄杆及房協立體 `H` 徽號（共 1,038 件實例）由 Blender 製作，近看地圖和單體均可見到。各層淨高按地政總高均分，背山護土坡、部分未公開商舖及冷氣燈光採近似與代表性分佈。見[製作筆記](../studio/landmarks/lai-tak-tsuen.md)。

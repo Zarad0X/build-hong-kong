@@ -1,0 +1,65 @@
+{
+  "id": "science-museum",
+  "name": "香港科學館",
+  "english": "Hong Kong Science Museum",
+  "district": "尖沙咀東",
+  "year": 1991,
+  "builder": "buildScienceMuseum",
+  "order": 900,
+  "coordinates": [114.1775972, 22.3009939],
+  "pinCoordinates": [114.17688, 22.30188],
+  "heading": 138.29,
+  "height": 35.0,
+  "breadth": 118,
+  "color": "#c98c93",
+  "shape": "巴馬丹拿設計的幾何博物館：藍灰外露柱樑網格框住粉紅與淺粉方磚外牆，天台聳立標誌性的圓錐體塔與半球形天窗塔；西北面高層廣場以貫穿巨型玻璃幕門的不銹鋼圓環雨棚迎接訪客，西南端為弧形演講廳及層疊廣場梯級。",
+  "credit": "巴馬丹拿建築師事務所（P&T Group） · 1991 年啟用 · 科學館道 2 號",
+  "builtBy": "bclz19",
+  "sources": [
+    ["香港科學館官方網站", "https://hk.science.museum/tc/web/scm/index.html"],
+    ["香港科學館外觀實景（維基共享資源）", "https://commons.wikimedia.org/wiki/File:HKScienceMuseumview.jpg"],
+    ["正門玻璃幕門與不銹鋼圓環雨棚（旅發局）", "https://www.discoverhongkong.com/content/dam/dhk/data/poi/media/h/hong-kong-science-museum/hong-kong-science-museum-01.jpg"],
+    ["加連威老道立面與入口（維基共享資源）", "https://commons.wikimedia.org/wiki/File:%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%A6%E9%A6%86_HONG_KONG_SCIENCE_MUSEUM_-_panoramio.jpg"],
+    ["廣場梯級與雕塑（維基共享資源）", "https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8_Hong_Kong_Science_Museum_%E5%BB%A3%E5%A0%B4%E6%A8%93%E6%A2%AF_Piazza_Stairs,_2022.jpg"],
+    ["地政總署航空照片", "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/18/214213/114406.png"],
+    ["建築輪廓（OpenStreetMap）", "https://www.openstreetmap.org/way/56752303"]
+  ],
+  "views": [
+    ["orbit", "科學館全景"],
+    ["portal", "正門圓環雨棚"],
+    ["rooftop", "圓錐與半球塔"],
+    ["stairs", "廣場梯級與雕塑"],
+    ["granville", "加連威老道立面"],
+    ["lecture", "弧形演講廳與前庭"],
+    ["east", "東北側與結構框"],
+    ["night", "科學館夜景"]
+  ],
+  "scenery": [
+    "science_museum_piazza",
+    "science_museum_ground",
+    "science_museum_trees",
+    "science_museum_night"
+  ],
+  "shadows": true,
+  "closeUp": [60, 30, 78],
+  "azimuth": 0.62,
+  "focusZoom": 17.05,
+  "pinBearing": 152,
+  "mapShot": [4, 6, 152, 56, 17.85, 17.2],
+  "viewerLight": {
+    "study": true,
+    "reach": {
+      "*": 95,
+      "orbit": 135,
+      "stairs": 108,
+      "lecture": 98,
+      "rooftop": 95,
+      "granville": 95,
+      "east": 95,
+      "portal": 52
+    },
+    "near": 4,
+    "far": 520,
+    "follow": "xz"
+  }
+}

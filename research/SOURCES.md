@@ -850,3 +850,19 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 香港科學館 · `science-museum`
+
+- [香港科學館官方網站](<https://hk.science.museum/tc/web/scm/index.html>)
+- [香港科學館外觀實景（維基共享資源）](<https://commons.wikimedia.org/wiki/File:HKScienceMuseumview.jpg>)
+- [正門玻璃幕門與不銹鋼圓環雨棚（旅發局）](<https://www.discoverhongkong.com/content/dam/dhk/data/poi/media/h/hong-kong-science-museum/hong-kong-science-museum-01.jpg>)
+- [加連威老道立面與入口（維基共享資源）](<https://commons.wikimedia.org/wiki/File:%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%A6%E9%A6%86_HONG_KONG_SCIENCE_MUSEUM_-_panoramio.jpg>)
+- [廣場梯級與雕塑（維基共享資源）](<https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8_Hong_Kong_Science_Museum_%E5%BB%A3%E5%A0%B4%E6%A8%93%E6%A2%AF_Piazza_Stairs,_2022.jpg>)
+- [地政總署航空照片](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/18/214213/114406.png>)
+- [建築輪廓（OpenStreetMap）](<https://www.openstreetmap.org/way/56752303>)
+- [地面露天廣場與梯級雕塑（維基共享資源）](<https://commons.wikimedia.org/wiki/File:HK_TST_East_Hong_Kong_Museum_of_History_stairs_Aug-2012.JPG>)
+- [停車場及東北端立面（維基共享資源）](<https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8_Hong_Kong_Science_Museum_%E5%81%9C%E8%BB%8A%E5%A0%B4_Car_Park,_2022.jpg>)
+- [西南前庭與鳳凰木圓環花槽（維基共享資源）](<https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8_Hong_Kong_Science_Museum_Granville_Road_tree_May_2022_Px3.jpg>)
+- [高層廣場全景（維基共享資源）](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Museum_of_History_and_Hong_Kong_Science_Museum.JPG>)
+- [館內樓層平面指南（維基共享資源）](<https://commons.wikimedia.org/wiki/File:HK_TST_East_%E5%B0%96%E6%B2%99%E5%92%80%E6%9D%B1_Tsim_Sha_Tsui_East_%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8_Hong_Kong_Science_Museum_floorplan_June_2020_SS2_09.jpg>)
+- [維基百科中文條目](<https://zh.wikipedia.org/wiki/%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8>)

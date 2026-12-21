@@ -4886,6 +4886,61 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "science-museum",
+   "name_zh": "香港科學館",
+   "name_en": "Hong Kong Science Museum",
+   "status": "draft",
+   "longitude": 114.1775972,
+   "latitude": 22.3009939,
+   "model_heading_degrees": 138.29,
+   "sources": [
+    {
+     "label": "香港科學館官方網站",
+     "url": "https://hk.science.museum/tc/web/scm/index.html",
+     "kind": "page"
+    },
+    {
+     "label": "香港科學館外觀實景（維基共享資源）",
+     "url": "https://commons.wikimedia.org/wiki/File:HKScienceMuseumview.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "正門玻璃幕門與不銹鋼圓環雨棚（旅發局）",
+     "url": "https://www.discoverhongkong.com/content/dam/dhk/data/poi/media/h/hong-kong-science-museum/hong-kong-science-museum-01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "加連威老道立面與入口（維基共享資源）",
+     "url": "https://commons.wikimedia.org/wiki/File:%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%A6%E9%A6%86_HONG_KONG_SCIENCE_MUSEUM_-_panoramio.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "廣場梯級與雕塑（維基共享資源）",
+     "url": "https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8_Hong_Kong_Science_Museum_%E5%BB%A3%E5%A0%B4%E6%A8%93%E6%A2%AF_Piazza_Stairs,_2022.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地政總署航空照片",
+     "url": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/18/214213/114406.png",
+     "kind": "map"
+    },
+    {
+     "label": "建築輪廓（OpenStreetMap）",
+     "url": "https://www.openstreetmap.org/way/56752303",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:HK_TST_East_Hong_Kong_Museum_of_History_stairs_Aug-2012.JPG",
+    "https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8_Hong_Kong_Science_Museum_%E5%81%9C%E8%BB%8A%E5%A0%B4_Car_Park,_2022.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8_Hong_Kong_Science_Museum_Granville_Road_tree_May_2022_Px3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Museum_of_History_and_Hong_Kong_Science_Museum.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_TST_East_%E5%B0%96%E6%B2%99%E5%92%80%E6%9D%B1_Tsim_Sha_Tsui_East_%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8_Hong_Kong_Science_Museum_floorplan_June_2020_SS2_09.jpg",
+    "https://zh.wikipedia.org/wiki/%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8"
+   ]
   }
  ]
 }

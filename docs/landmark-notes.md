@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 香港科學館
+
+[香港科學館](https://zarad0x.github.io/build-hong-kong/?building=science-museum)重現尖沙咀東科學館道 2 號由巴馬丹拿建築師事務所（P&T Group）設計、1991 年啟用的既有主館幾何建築群。[正門圓環雨棚](https://zarad0x.github.io/build-hong-kong/?building=science-museum&view=portal)與[圓錐與半球塔](https://zarad0x.github.io/build-hong-kong/?building=science-museum&view=rooftop)呈現藍灰外露柱樑網格框住的粉紅方磚立面、貫穿巨型玻璃幕門的不鏽鋼圓環雨棚、天台標誌性粉紅圓錐體塔與半球形天窗塔；[廣場梯級與雕塑](https://zarad0x.github.io/build-hong-kong/?building=science-museum&view=stairs)及[弧形演講廳與前庭](https://zarad0x.github.io/build-hong-kong/?building=science-museum&view=lecture)涵蓋三座玻璃金字塔天窗亭、戶外有蓋扶手電梯、層疊廣場梯級與弧形演講廳翼。天台粉紅圓錐塔、半球天窗塔、不鏽鋼圓環雨棚、加連威老道弧形門廊及兩件廣場戶外雕塑（共 6 件整體實例）由 Blender 製作，近看地圖和單體均可見到。各層確切淨高與天台塔頂高程（35 米）依 22 米能量穿梭機與實景疊圖校準，臨時特展海報省略。見[製作筆記](../studio/landmarks/science-museum.md)。

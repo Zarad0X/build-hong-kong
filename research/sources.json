@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "updated_on": "2026-12-20",
+ "updated_on": "2026-12-21",
  "lookup_notes": {
   "sources": "Selected publisher pages, drawings and galleries from the model register and modeling notes.",
   "reference_urls": "Other media and page URLs consulted while modelling. Third-party pages change over time and deep links may stop working.",
@@ -4885,6 +4885,64 @@
     "https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Reporting_Centre.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
+   ]
+  },
+  {
+   "id": "cwb-sogo",
+   "name_zh": "銅鑼灣崇光百貨",
+   "name_en": "SOGO Causeway Bay · East Point Centre",
+   "status": "draft",
+   "longitude": 114.1842661,
+   "latitude": 22.2804336,
+   "model_heading_degrees": -2.57,
+   "sources": [
+    {
+     "label": "軒尼詩道全景與巨型 LED 幕牆（2019）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E6%B8%A3%E7%94%B8%E8%A1%97_Jardine%27s_Bazaar_October_2019_SS2_12.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "東南轉角雨棚與 SOGO 標誌（2021）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_Great_George_Street_Hennessy_Road_East_Point_Road_SOGO_store_n_%E9%87%91%E7%99%BE%E5%88%A9%E5%95%86%E5%A0%B4_Island_Centre_(Island_Beverley)_September_2021_SS2_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "東角道旗艦入口與夜景（2025）",
+     "url": "https://commons.wikimedia.org/wiki/File:Looking_Towards_Junction_of_East_Point_Road_and_Great_George_Street_from_Yee_Wo_Street.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "軒尼詩道 LED 幕牆夜景（2021）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_WCD_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E8%BB%92%E5%B0%BC%E8%A9%A9%E9%81%93_Hennessy_Road_East_Point_Centre_big_LED_ads_night_October_2021_SS2_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "駱克道北立面與新舊雙翼（2016／2021）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E8%AC%9D%E6%96%90%E9%81%93_Jaffe_Road_construction_site_n_East_Point_Centre_October_2021_SS2.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "駱克道港鐵 D1 升降機與東北角（2025）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E9%A7%B1%E5%85%8B%E9%81%93_Lockhart_Road_MTR_Station_lift_elevator_January_2025_R12S.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地政總署數碼正射影像",
+     "url": "https://portal.csdi.gov.hk/",
+     "kind": "map"
+    },
+    {
+     "label": "東角中心輪廓（OSM）",
+     "url": "https://www.openstreetmap.org/way/294141091",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:HK_CWB_Causeway_Bay_night_Lockhart_Road_East_Point_Road_November_2020_SS2_11.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E8%BB%92%E5%B0%BC%E8%A9%A9%E9%81%93_Hennessy_Road_East_Point_Centre_entrance_October_2021_SS2_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_WCD_%E7%81%A3%E4%BB%94%E5%8D%80_Wanchai_District_%E8%BB%92%E5%B0%BC%E8%A9%A9%E9%81%93_Hennessy_Road_November_2021_SS2_033_sky_view.jpg",
+    "https://zh.wikipedia.org/wiki/%E6%9D%B1%E8%A7%92%E4%B8%AD%E5%BF%83"
    ]
   }
  ]

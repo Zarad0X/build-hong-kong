@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 銅鑼灣崇光百貨
+
+[銅鑼灣崇光百貨](https://zarad0x.github.io/build-hong-kong/?building=cwb-sogo)按 2017 年外牆翻新後的 2019–2025 年當代面貌，重現軒尼詩道 555 號由關吳黃設計的 22 層東角中心（1985 舊翼與 1993 新翼）崇光百貨旗艦店。[東南轉角與斑馬線](https://zarad0x.github.io/build-hong-kong/?building=cwb-sogo&view=corner)與[巨型 LED 與摺面菱格](https://zarad0x.github.io/build-hong-kong/?building=cwb-sogo&view=billboard)展現純白雙翼商廈腰部 3D 立體摺面菱格鋁板、71.68 × 19.2 米戶外巨型 LED 幕牆、東南轉角斜肋金屬雨棚及標誌性巨型黃線行人過路處；[軒尼詩道正門與港鐵](https://zarad0x.github.io/build-hong-kong/?building=cwb-sogo&view=entrance)及[銅鑼灣夜景](https://zarad0x.github.io/build-hong-kong/?building=cwb-sogo&view=night)納入港鐵銅鑼灣站 D1–D3 出口、東角道與夜間霓虹。立體摺面菱格鋁板、背光寶藍「SOGO」大字與沙漏徽標、東南轉角三段斜肋雨棚、港鐵 D1 弧頂升降機雨棚、鵝頸街燈及天台冷卻水塔（共 197 件實例）由 Blender 製作，近看地圖和單體均可見到。總高 88.9 米與上層標準層高由 LED 螢幕尺度及照片比例推算，商業廣告屏採原創光影畫布佔位。見[製作筆記](../studio/landmarks/cwb-sogo.md)。

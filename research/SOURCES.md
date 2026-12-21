@@ -850,3 +850,18 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 銅鑼灣崇光百貨 · `cwb-sogo`
+
+- [軒尼詩道全景與巨型 LED 幕牆（2019）](<https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E6%B8%A3%E7%94%B8%E8%A1%97_Jardine%27s_Bazaar_October_2019_SS2_12.jpg>)
+- [東南轉角雨棚與 SOGO 標誌（2021）](<https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_Great_George_Street_Hennessy_Road_East_Point_Road_SOGO_store_n_%E9%87%91%E7%99%BE%E5%88%A9%E5%95%86%E5%A0%B4_Island_Centre_(Island_Beverley)_September_2021_SS2_01.jpg>)
+- [東角道旗艦入口與夜景（2025）](<https://commons.wikimedia.org/wiki/File:Looking_Towards_Junction_of_East_Point_Road_and_Great_George_Street_from_Yee_Wo_Street.jpg>)
+- [軒尼詩道 LED 幕牆夜景（2021）](<https://commons.wikimedia.org/wiki/File:HK_WCD_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E8%BB%92%E5%B0%BC%E8%A9%A9%E9%81%93_Hennessy_Road_East_Point_Centre_big_LED_ads_night_October_2021_SS2_01.jpg>)
+- [駱克道北立面與新舊雙翼（2016／2021）](<https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E8%AC%9D%E6%96%90%E9%81%93_Jaffe_Road_construction_site_n_East_Point_Centre_October_2021_SS2.jpg>)
+- [駱克道港鐵 D1 升降機與東北角（2025）](<https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E9%A7%B1%E5%85%8B%E9%81%93_Lockhart_Road_MTR_Station_lift_elevator_January_2025_R12S.jpg>)
+- [地政總署數碼正射影像](<https://portal.csdi.gov.hk/>)
+- [東角中心輪廓（OSM）](<https://www.openstreetmap.org/way/294141091>)
+- [東角道 26 號入口與街牌（2020）](<https://commons.wikimedia.org/wiki/File:HK_CWB_Causeway_Bay_night_Lockhart_Road_East_Point_Road_November_2020_SS2_11.jpg>)
+- [東角中心新翼與舊翼入口特寫（2014／2021）](<https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E8%BB%92%E5%B0%BC%E8%A9%A9%E9%81%93_Hennessy_Road_East_Point_Centre_entrance_October_2021_SS2_01.jpg>)
+- [西翼側立面與走火平面圖（2019／2021）](<https://commons.wikimedia.org/wiki/File:HK_WCD_%E7%81%A3%E4%BB%94%E5%8D%80_Wanchai_District_%E8%BB%92%E5%B0%BC%E8%A9%A9%E9%81%93_Hennessy_Road_November_2021_SS2_033_sky_view.jpg>)
+- [維基百科《東角中心》與 CVISION 規格](<https://zh.wikipedia.org/wiki/%E6%9D%B1%E8%A7%92%E4%B8%AD%E5%BF%83>)

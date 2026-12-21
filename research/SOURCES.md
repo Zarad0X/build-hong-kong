@@ -850,3 +850,21 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 沙田馬場 · `shatin-racecourse`
+
+- [沙田馬場全景實景](<https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Overview_2009.jpg>)
+- [看台公眾平台與懸挑天幕實景](<https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Public_Platform_2014.jpg>)
+- [馬匹亮相圈五跨可開合天幕實景](<https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Covered_Parade_Ring_2014.jpg>)
+- [終點柱黃色拱門與大螢幕實景](<https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Display_2014.jpg>)
+- [大埔公路斜拉塔柱與圓窗走廊實景](<https://commons.wikimedia.org/wiki/File:ShaTinRaceCourse_Front.jpg>)
+- [彭福公園內圈湖景實景](<https://commons.wikimedia.org/wiki/File:Penfold_Park_Overview_2009.jpg>)
+- [地政總署數碼正射影像 API](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+- [OpenStreetMap 第一座看台及亮相圈輪廓](<https://www.openstreetmap.org/way/775258668>)
+- [看台跑道全景（東南望）](<https://commons.wikimedia.org/wiki/File:Southeast_Panorama_over_the_Sha_Tin_Horse_Race_course_Hong_Kong.JPG>)
+- [馬匹亮相圈看台與天幕內景](<https://commons.wikimedia.org/wiki/File:Parade_Ring_(6834953843).jpg>)
+- [國際賽大螢幕近景](<https://commons.wikimedia.org/wiki/File:HKIR_20231210_Sha_Tin_Racecourse_Hong_Kong_Cup.jpg>)
+- [城門河望向第二座看台正面](<https://commons.wikimedia.org/wiki/File:HK_Olympic_Torch_Relay_Shek_Mun_Dragon_Boat_06.JPG>)
+- [跑道巡邏塔與 15 檔起跑閘廂](<https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_11-03-2023.jpg>)
+- [彭福公園湖面奧運五環與涼亭](<https://commons.wikimedia.org/wiki/File:Penfold_Park_Lake_View_2010.jpg>)
+- [沙田馬場夜賽燈光實景](<https://commons.wikimedia.org/wiki/File:World_famous_Sha-Tin_race-corse_in_Night_raceng_at_Classics.jpg>)

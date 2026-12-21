@@ -1,0 +1,65 @@
+{
+  "id": "shatin-racecourse",
+  "name": "沙田馬場",
+  "english": "Sha Tin Racecourse",
+  "district": "沙田",
+  "year": 1978,
+  "builder": "buildShatinRacecourse",
+  "order": 1020,
+  "coordinates": [114.205967, 22.402244],
+  "pinCoordinates": [114.2072, 22.3984],
+  "heading": 132.57,
+  "height": 44.0,
+  "breadth": 860,
+  "color": "#dce4e0",
+  "shape": "城門河畔的香港賽馬會旗艦馬場：綿延近五百米的雙層懸挑看台、六支斜拉塔柱撐起的五跨可開合馬匹亮相圈天幕、雙層橢圓草地及全天候跑道、內圈彭福公園湖景與七十米彩色大螢幕。",
+  "credit": "香港賽馬會（1978 啟用）· Leigh & Orange · Aedas LPT／MHS（亮相圈天幕 2004）",
+  "builtBy": "bclz19",
+  "sources": [
+    ["沙田馬場全景實景", "https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Overview_2009.jpg"],
+    ["看台公眾平台與懸挑天幕實景", "https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Public_Platform_2014.jpg"],
+    ["馬匹亮相圈五跨可開合天幕實景", "https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Covered_Parade_Ring_2014.jpg"],
+    ["終點柱黃色拱門與大螢幕實景", "https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Display_2014.jpg"],
+    ["大埔公路斜拉塔柱與圓窗走廊實景", "https://commons.wikimedia.org/wiki/File:ShaTinRaceCourse_Front.jpg"],
+    ["彭福公園內圈湖景實景", "https://commons.wikimedia.org/wiki/File:Penfold_Park_Overview_2009.jpg"],
+    ["地政總署數碼正射影像 API", "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"],
+    ["OpenStreetMap 第一座看台及亮相圈輪廓", "https://www.openstreetmap.org/way/775258668"]
+  ],
+  "azimuth": -2.72,
+  "focusZoom": 14.7,
+  "pinBearing": -32,
+  "views": [
+    ["orbit", "馬場全景"],
+    ["grandstands", "第一及二座看台"],
+    ["parade", "馬匹亮相圈"],
+    ["finish", "終點柱與大螢幕"],
+    ["penfold", "彭福公園內圈"],
+    ["pylons", "斜拉天幕與北翼"],
+    ["roofs", "正上方鳥瞰"],
+    ["night", "夜賽燈景"]
+  ],
+  "closeUp": [60, 30, 78],
+  "scenery": [
+    "shatin_tracks_and_infield",
+    "shatin_penfold_park",
+    "shatin_floodlights",
+    "shatin_night_lights"
+  ],
+  "shadows": true,
+  "mapShot": [35, 30, -34, 54, 17.2],
+  "viewerLight": {
+    "study": true,
+    "follow": "xz",
+    "bias": 0.044,
+    "reach": {
+      "*": 130,
+      "orbit": 420,
+      "roofs": 460,
+      "grandstands": 220,
+      "parade": 100,
+      "finish": 95,
+      "penfold": 240,
+      "pylons": 165
+    }
+  }
+}

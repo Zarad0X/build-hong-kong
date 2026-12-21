@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 沙田馬場
+
+[沙田馬場](https://zarad0x.github.io/build-hong-kong/?building=shatin-racecourse)以 1:1 座標重現沙田城門河畔 1978 年啟用、並納 2004 年亮相圈可開合天幕與 2008 年奧運馬術設施的香港賽馬會旗艦馬場。[第一及二座看台](https://zarad0x.github.io/build-hong-kong/?building=shatin-racecourse&view=grandstands)與[馬匹亮相圈](https://zarad0x.github.io/build-hong-kong/?building=shatin-racecourse&view=parade)展現綿延近五百米的雙層懸挑看台與六支斜拉塔柱撐起的五跨可開合 PTFE 亮相圈天幕；[終點柱與大螢幕](https://zarad0x.github.io/build-hong-kong/?building=shatin-racecourse&view=finish)及[彭福公園內圈](https://zarad0x.github.io/build-hong-kong/?building=shatin-racecourse&view=penfold)涵蓋雙層橢圓草地及全天候跑道、70 米 Diamond Vision 大螢幕、終點黃拱門、賽事巡邏攝影塔與彭福公園湖景。五跨可開合 PTFE 天幕、弧形鋼桁架主脊與斜拉塔柱、看台懸挑屋頂肋、終點黃拱門、70 米大螢幕及巡邏攝影塔（共 41 件實例）由 Blender 製作，近看地圖和單體均可見到。看台投注大堂室內、天幕電動輪軌細部及彭福公園次要園林小品按公開照片近似。見[製作筆記](../studio/landmarks/shatin-racecourse.md)。

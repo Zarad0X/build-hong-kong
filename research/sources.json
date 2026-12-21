@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "updated_on": "2026-12-20",
+ "updated_on": "2026-12-21",
  "lookup_notes": {
   "sources": "Selected publisher pages, drawings and galleries from the model register and modeling notes.",
   "reference_urls": "Other media and page URLs consulted while modelling. Third-party pages change over time and deep links may stop working.",
@@ -4885,6 +4885,69 @@
     "https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Reporting_Centre.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
+   ]
+  },
+  {
+   "id": "ngong-ping-360",
+   "name_zh": "昂坪 360",
+   "name_en": "Ngong Ping 360",
+   "status": "draft",
+   "longitude": 113.90188,
+   "latitude": 22.25638,
+   "model_heading_degrees": 25.23,
+   "sources": [
+    {
+     "label": "昂坪 360 官方網站",
+     "url": "https://www.np360.com.hk/",
+     "kind": "page"
+    },
+    {
+     "label": "OSM 昂坪纜車站輪廓",
+     "url": "https://www.openstreetmap.org/way/103947139",
+     "kind": "map"
+    },
+    {
+     "label": "OSM 昂坪市集與雙纜索道",
+     "url": "https://www.openstreetmap.org/way/45605614",
+     "kind": "map"
+    },
+    {
+     "label": "地政總署航空正射影像",
+     "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+     "kind": "map"
+    },
+    {
+     "label": "昂坪纜車站正門與祈福鼓實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_329.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "昂坪纜車站發車口與雙纜吊廂實景",
+     "url": "https://commons.wikimedia.org/wiki/File:NgongPing360_Ngong_Ping_Station.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "菩提許願樹與纜車探知館實景",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E5%B8%82%E9%9B%86_Ngong_Ping_Village_%E8%8F%A9%E6%8F%90%E8%A8%B1%E9%A1%98%E6%A8%B9_Bodhi_tree_April_2023_Px3_02.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "昂坪市集牌坊實景",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E5%B8%82%E9%9B%86_Ngong_Ping_Village_gate_April_2023_Px3.jpg",
+     "kind": "photo_or_gallery"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_183.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E7%AB%99_Ngong_Ping_360_Terminal_April_2023_Px3_12.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ngong_Ping_Cable_Car_Tower_and_Glass_Bottom_Crystal_Cabin_Cable_Car,_Ngong_Ping_360,_Tung_Chung_(Hong_Kong).jpg",
+    "https://commons.wikimedia.org/wiki/File:%E6%98%82%E5%9D%AA360_3%E8%99%9F%E7%BA%9C%E5%A1%94.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E5%B8%82%E9%9B%86_Ngong_Ping_Village_map_sign_April_2023_Px3_06.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_334.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E5%B8%82%E9%9B%86_Ngong_Ping_Village_footbridge_April_2023_Px3.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E5%B8%82%E9%9B%86_%E8%8F%A9%E6%8F%90%E8%A8%B1%E9%A1%98%E6%A8%B9_Bodhi_tree_April_2023_Px3_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ngong_Ping_Village_22-06-2024(12).jpg"
    ]
   }
  ]

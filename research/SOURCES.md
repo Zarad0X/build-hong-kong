@@ -850,3 +850,23 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 昂坪 360 · `ngong-ping-360`
+
+- [昂坪 360 官方網站](<https://www.np360.com.hk/>)
+- [OSM 昂坪纜車站輪廓](<https://www.openstreetmap.org/way/103947139>)
+- [OSM 昂坪市集與雙纜索道](<https://www.openstreetmap.org/way/45605614>)
+- [地政總署航空正射影像](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+- [昂坪纜車站正門與祈福鼓實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_329.jpg>)
+- [昂坪纜車站發車口與雙纜吊廂實景](<https://commons.wikimedia.org/wiki/File:NgongPing360_Ngong_Ping_Station.jpg>)
+- [菩提許願樹與纜車探知館實景](<https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E5%B8%82%E9%9B%86_Ngong_Ping_Village_%E8%8F%A9%E6%8F%90%E8%A8%B1%E9%A1%98%E6%A8%B9_Bodhi_tree_April_2023_Px3_02.jpg>)
+- [昂坪市集牌坊實景](<https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E5%B8%82%E9%9B%86_Ngong_Ping_Village_gate_April_2023_Px3.jpg>)
+- [昂坪纜車站售票入口實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_183.jpg>)
+- [纜車站室內驅動巨輪與車廂實景](<https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E7%AB%99_Ngong_Ping_360_Terminal_April_2023_Px3_12.jpg>)
+- [雙纜鋼格纜塔與水晶車廂實景](<https://commons.wikimedia.org/wiki/File:Ngong_Ping_Cable_Car_Tower_and_Glass_Bottom_Crystal_Cabin_Cable_Car,_Ngong_Ping_360,_Tung_Chung_(Hong_Kong).jpg>)
+- [3 號纜塔 Leitner 弧形鞍座實景](<https://commons.wikimedia.org/wiki/File:%E6%98%82%E5%9D%AA360_3%E8%99%9F%E7%BA%9C%E5%A1%94.jpg>)
+- [昂坪市集導覽圖實景](<https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E5%B8%82%E9%9B%86_Ngong_Ping_Village_map_sign_April_2023_Px3_06.jpg>)
+- [祈福鼓與立農茗茶亭實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_334.jpg>)
+- [昂坪市集拱形行人天橋實景](<https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E5%B8%82%E9%9B%86_Ngong_Ping_Village_footbridge_April_2023_Px3.jpg>)
+- [菩提許願樹與纜車探知館實景](<https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E5%B8%82%E9%9B%86_%E8%8F%A9%E6%8F%90%E8%A8%B1%E9%A1%98%E6%A8%B9_Bodhi_tree_April_2023_Px3_02.jpg>)
+- [昂坪市集大街與昂坪自然中心實景](<https://commons.wikimedia.org/wiki/File:Ngong_Ping_Village_22-06-2024(12).jpg>)

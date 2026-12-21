@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 昂坪 360
+
+[昂坪 360](https://zarad0x.github.io/build-hong-kong/?building=ngong-ping-360)按 2017–2024 年現況重現大嶼山昂坪由 Aedas 設計、奧雅納負責工程、Leitner 提供雙纜索道系統的 2006 年昂坪纜車站與傳統中式主題昂坪市集。[昂坪纜車站](https://zarad0x.github.io/build-hong-kong/?building=ngong-ping-360&view=terminal)與[雙纜索道與纜塔](https://zarad0x.github.io/build-hong-kong/?building=ngong-ping-360&view=cableway)展現懸挑鋼頂總站、鋼格纜塔及標準與水晶吊廂；[圓形廣場與祈福鼓](https://zarad0x.github.io/build-hong-kong/?building=ngong-ping-360&view=stupa)、[昂坪市集與拱橋](https://zarad0x.github.io/build-hong-kong/?building=ngong-ping-360&view=village)、[菩提許願亭](https://zarad0x.github.io/build-hong-kong/?building=ngong-ping-360&view=bodhi)及[昂坪市集牌坊](https://zarad0x.github.io/build-hong-kong/?building=ngong-ping-360&view=archway)涵蓋拱形天橋、纜車探知館與三間石牌坊。雙纜六角吊廂與曲頸吊臂、Leitner 纜塔承重索鞍座、氣根古菩提樹幹與樹龕、朱紅祈福鼓及嶺南陶瓷吻獸（共 43 件實例）由 Blender 製作，近看地圖和單體均可見到。7 號纜塔為兼顧單體與地圖構圖沿索道軸線縮距置於 Z = −88 m，纜車站西背與北緣溪谷背牆按航拍輪廓推估。見[製作筆記](../studio/landmarks/ngong-ping-360.md)。

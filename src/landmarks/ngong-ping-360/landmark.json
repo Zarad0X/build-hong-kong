@@ -1,0 +1,58 @@
+{
+  "id": "ngong-ping-360",
+  "name": "昂坪 360",
+  "short": "昂坪 360",
+  "english": "Ngong Ping 360",
+  "district": "大嶼山・昂坪",
+  "year": 2006,
+  "builder": "buildNgongPing360",
+  "order": 1070,
+  "builtBy": "bclz19",
+  "coordinates": [113.90188, 22.25638],
+  "heading": 25.23,
+  "height": 29.8,
+  "breadth": 302,
+  "color": "#2b7a6b",
+  "shape": "大嶼山昂坪山巔雙纜索道總站與傳統中式市集群：懸挑鋼頂昂坪纜車站、鋼格纜塔與標準／水晶吊廂，銜接圓形廣場、祈福鼓、拱形行人天橋、菩提許願亭、纜車探知館與三間石牌坊。",
+  "credit": "2006 年開幕 · Aedas 建築設計 · 奧雅納（Arup）工程 · Leitner 雙纜索道",
+  "sources": [
+    ["昂坪 360 官方網站", "https://www.np360.com.hk/"],
+    ["OSM 昂坪纜車站輪廓", "https://www.openstreetmap.org/way/103947139"],
+    ["OSM 昂坪市集與雙纜索道", "https://www.openstreetmap.org/way/45605614"],
+    ["地政總署航空正射影像", "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"],
+    ["昂坪纜車站正門與祈福鼓實景", "https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_329.jpg"],
+    ["昂坪纜車站發車口與雙纜吊廂實景", "https://commons.wikimedia.org/wiki/File:NgongPing360_Ngong_Ping_Station.jpg"],
+    ["菩提許願樹與纜車探知館實景", "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E5%B8%82%E9%9B%86_Ngong_Ping_Village_%E8%8F%A9%E6%8F%90%E8%A8%B1%E9%A1%98%E6%A8%B9_Bodhi_tree_April_2023_Px3_02.jpg"],
+    ["昂坪市集牌坊實景", "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E5%B8%82%E9%9B%86_Ngong_Ping_Village_gate_April_2023_Px3.jpg"]
+  ],
+  "azimuth": 0.48,
+  "focusZoom": 15.48,
+  "pinBearing": 25,
+  "pinCoordinates": [113.90180, 22.25445],
+  "closeUp": [58, 30, 78],
+  "views": [
+    ["overview", "昂坪 360 全景"],
+    ["terminal", "昂坪纜車站"],
+    ["cableway", "雙纜索道與纜塔"],
+    ["stupa", "圓形廣場與祈福鼓"],
+    ["village", "昂坪市集與拱橋"],
+    ["bodhi", "菩提許願亭"],
+    ["archway", "昂坪市集牌坊"],
+    ["night", "昂坪山城夜景"]
+  ],
+  "scenery": [
+    "np360_plateau_terrain",
+    "np360_planting",
+    "np360_night"
+  ],
+  "shadows": true,
+  "mapShot": [10, 42, 26, 56, 17.55, 16.8],
+  "viewerLight": {
+    "study": true,
+    "bias": 0.045,
+    "reach": {"*": 110, "overview": 185, "cableway": 145, "village": 125},
+    "near": {"*": 8, "overview": 14},
+    "far": {"*": 480, "overview": 680},
+    "follow": "xz"
+  }
+}

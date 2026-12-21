@@ -850,3 +850,16 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 傲璇 · `opus-hk`
+
+- [OPUS HONG KONG 官方網站](<https://www.opushongkong.com/>)
+- [Designboom 建築圖說與樓層平面](<https://www.designboom.com/architecture/frank-gehry-opus-hong-kong/>)
+- [地政總署航空照片](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856844/457726.png>)
+- [東北遠景全貌實景](<https://commons.wikimedia.org/wiki/File:Opus_Hong_Kong_(full_view_and_better_contrast).jpg>)
+- [玻璃包覆螺旋鋼柱與露台近景](<https://commons.wikimedia.org/wiki/File:OPUS-9581.jpg>)
+- [琥珀石材角樓與柱體仰視實景](<https://commons.wikimedia.org/wiki/File:OPUS-9894.jpg>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/406440164>)
+- [維港正面仰視柱體近景](<https://commons.wikimedia.org/wiki/File:OPUS-9980.jpg>)
+- [太古官方建築比例模型](<https://commons.wikimedia.org/wiki/File:Opus_Hong_Kong.jpg>)
+- [維基百科項目條目](<https://en.wikipedia.org/wiki/Opus_Hong_Kong>)

@@ -4886,6 +4886,58 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "opus-hk",
+   "name_zh": "傲璇",
+   "name_en": "Opus Hong Kong",
+   "status": "draft",
+   "longitude": 114.1742319,
+   "latitude": 22.2693189,
+   "model_heading_degrees": 149.85,
+   "sources": [
+    {
+     "label": "OPUS HONG KONG 官方網站",
+     "url": "https://www.opushongkong.com/",
+     "kind": "page"
+    },
+    {
+     "label": "Designboom 建築圖說與樓層平面",
+     "url": "https://www.designboom.com/architecture/frank-gehry-opus-hong-kong/",
+     "kind": "page"
+    },
+    {
+     "label": "地政總署航空照片",
+     "url": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856844/457726.png",
+     "kind": "map"
+    },
+    {
+     "label": "東北遠景全貌實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Opus_Hong_Kong_(full_view_and_better_contrast).jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "玻璃包覆螺旋鋼柱與露台近景",
+     "url": "https://commons.wikimedia.org/wiki/File:OPUS-9581.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "琥珀石材角樓與柱體仰視實景",
+     "url": "https://commons.wikimedia.org/wiki/File:OPUS-9894.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地圖輪廓",
+     "url": "https://www.openstreetmap.org/way/406440164",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:OPUS-9980.jpg",
+    "https://commons.wikimedia.org/wiki/File:Opus_Hong_Kong.jpg",
+    "https://en.wikipedia.org/wiki/Opus_Hong_Kong"
+   ]
   }
  ]
 }

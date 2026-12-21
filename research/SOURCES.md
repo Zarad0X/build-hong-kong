@@ -850,3 +850,19 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 志蓮淨苑 · `chi-lin`
+
+- [OpenStreetMap 志蓮淨苑園區輪廓](<https://www.openstreetmap.org/way/109743814>)
+- [OpenStreetMap 天王殿與大雄殿平面](<https://www.openstreetmap.org/way/109743732>)
+- [維基百科 · 志蓮淨苑建築形制](<https://zh.wikipedia.org/wiki/%E5%BF%97%E8%93%AE%E6%B7%A8%E8%8B%91>)
+- [Wikimedia Commons · 山門與平橋正面](<https://commons.wikimedia.org/wiki/File:20260807_Shan_Men,_Chi_Lin_Nunnery.jpg>)
+- [Wikimedia Commons · 蓮池院與天王殿軸線](<https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_9,_Mar_06.JPG>)
+- [Wikimedia Commons · 大雄殿正面及台階](<https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993843949).jpg>)
+- [Wikimedia Commons · 鎏金鴟尾與屋脊構件](<https://commons.wikimedia.org/wiki/File:Detail_of_the_roof_of_Chi-Lin_nunnery_2.JPG>)
+- [Wikimedia Commons · 山門匾額與直欞窗](<https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_19,_Mar_06.JPG>)
+- [Wikimedia Commons · 天王殿正面及十六級石階](<https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_11,_Mar_06.JPG>)
+- [Wikimedia Commons · 天王殿及鐘鼓樓鎏金寶頂](<https://commons.wikimedia.org/wiki/File:Hong_Kong_-_Chi_Lin_Nunnery_main_building.jpg>)
+- [Wikimedia Commons · 蓮池石龍頭與白石燈籠](<https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_(218927973).jpeg>)
+- [Wikimedia Commons · 中庭銅蓮花寶燈與天王殿北面](<https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993841667).jpg>)
+- [Wikimedia Commons · 西門與東門對望](<https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_East_Gate_(Hong_Kong).jpg>)

@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 志蓮淨苑
+
+[志蓮淨苑](https://zarad0x.github.io/build-hong-kong/?building=chi-lin)以 1:1 尺度重現鑽石山志蓮道五號 1998 年重建的仿唐代純木構寺院建築群，前庭南緣於地圖上無縫銜接跨鳳德道的南蓮園池平橋。[山門與平橋](https://zarad0x.github.io/build-hong-kong/?building=chi-lin&view=shanmen)與[蓮池院軸線](https://zarad0x.github.io/build-hong-kong/?building=chi-lin&view=lotus)呈現石砌護土台基、三門、東西南迴廊、四方蓮池院、銅長明燈與白石唐式燈籠；[天王殿與鐘鼓樓](https://zarad0x.github.io/build-hong-kong/?building=chi-lin&view=tianwang)及[大雄殿斗拱](https://zarad0x.github.io/build-hong-kong/?building=chi-lin&view=mainhall)展現鐘鼓樓夾峙的重檐天王殿、藥師與觀音配殿、單檐廡殿頂大雄殿及藏經樓。唐式鎏金鴟尾、多層斗拱鋪作、銅蓮花長明燈、白石燈籠、鐘鼓樓鎏金寶頂及中庭銅蓮花寶燈（共 210 件實例）由 Blender 製作，近看地圖和單體均可見到。藏經樓與兩翼僧舍背立面對稱推定，大殿室內呈門口可見金像剪影，東北山坡萬佛塔不在主院範圍內。見[製作筆記](../studio/landmarks/chi-lin.md)。

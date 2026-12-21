@@ -12,7 +12,7 @@ Places that would be good to have, in case you want a starting point. This is no
 
 **New Territories and the islands** · 香港科技大學 HKUST · 香港中文大學 CUHK · 沙田馬場 Sha Tin Racecourse · 萬佛寺 Ten Thousand Buddhas Monastery · 車公廟 Che Kung Temple · 慈山寺 Tsz Shan Monastery · 香港科學園 Science Park · 香港國際機場一號客運大樓 HKIA Terminal 1 · 昂坪 360 Ngong Ping 360 · 寶蓮禪寺 Po Lin Monastery · 昂船洲大橋 Stonecutters Bridge · 汀九橋 Ting Kau Bridge · 長洲 Cheung Chau waterfront
 
-**The south side** · 淺水灣影灣園 The Repulse Bay · 美利樓 Murray House · 香港仔避風塘 Aberdeen Typhoon Shelter · 海洋公園 Ocean Park
+**The south side** · 淺水灣影灣園 The Repulse Bay · 香港仔避風塘 Aberdeen Typhoon Shelter · 海洋公園 Ocean Park
 
 **Everyday Hong Kong** · a public housing estate you grew up in · a wet market · a cha chaan teng street corner · a tram depot · an MTR station entrance · a footbridge network
 

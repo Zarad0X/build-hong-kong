@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 美利樓及赤柱卜公碼頭
+
+[美利樓及赤柱卜公碼頭](https://zarad0x.github.io/build-hong-kong/?building=murray-house)按 2015–2026 年現況重現赤柱佳美道 23 號原建於 1846 年中環、2000 年原石遷建赤柱海濱的三層古典花崗岩維多利亞官邸美利樓，以及南側 1909 年愛德華鑄鐵鏤空上蓋、2007 年遷建的赤柱卜公碼頭。[美利樓東面柱廊](https://zarad0x.github.io/build-hong-kong/?building=murray-house&view=waterfront)與[雙翼石階與花崗岩柱](https://zarad0x.github.io/build-hong-kong/?building=murray-house&view=staircase)呈現多立克與愛奧尼克花崗岩遊廊、中式四坡瓦頂、八座煙囪及六條獨立歷史石柱；[赤柱卜公碼頭](https://zarad0x.github.io/build-hong-kong/?building=murray-house&view=pier)與[卜公碼頭鑄鐵拱頂](https://zarad0x.github.io/build-hong-kong/?building=murray-house&view=pier-inside)展現伸入赤柱灣的鑄鐵柱列、鏤空拱腋托架與大石護岸。多立克與愛奧尼克花崗岩柱、遊廊交叉菱格欄杆、雙口煙囪、條紋石雕花鉢、卜公碼頭鑄鐵柱與拱腋托架及護岸防波大石（共 464 件實例）由 Blender 製作，近看地圖和單體均可見到。兩棟竣工標高由 OSM 與照片比例反推，美利樓西、南面據北面與航拍對稱推定，不含臨時橫額與隨機船隻。見[製作筆記](../studio/landmarks/murray-house.md)。

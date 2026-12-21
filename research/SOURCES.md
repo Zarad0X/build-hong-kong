@@ -850,3 +850,24 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 美利樓及赤柱卜公碼頭 · `murray-house`
+
+- [美利樓地圖輪廓（OSM）](<https://www.openstreetmap.org/way/96843417>)
+- [赤柱卜公碼頭輪廓（OSM）](<https://www.openstreetmap.org/way/155231234>)
+- [赤柱卜公碼頭上蓋輪廓（OSM）](<https://www.openstreetmap.org/way/1232203248>)
+- [美利樓與赤柱卜公碼頭海濱全景實景（2026）](<https://commons.wikimedia.org/wiki/File:Blake_Pier_and_Murray_House_in_Stanley_January_2026.jpg>)
+- [美利樓東北角與三層柱廊實景（2025）](<https://commons.wikimedia.org/wiki/File:Exterior_of_Murray_House.jpg>)
+- [美利樓東立面海濱全景實景](<https://commons.wikimedia.org/wiki/File:Murray_House_Stanley_Hong_Kong.jpg>)
+- [赤柱卜公碼頭入口銘牌與鑄鐵上蓋實景](<https://commons.wikimedia.org/wiki/File:Blake_Pier_at_Stanley_Entrance.jpg>)
+- [美利樓東立面正視實景](<https://commons.wikimedia.org/wiki/File:Murray_House.jpg>)
+- [美利樓北立面與屋頂高角實景](<https://commons.wikimedia.org/wiki/File:Murray_house_high.JPG>)
+- [美利樓東階花崗岩花鉢與 23 號門牌近照](<https://commons.wikimedia.org/wiki/File:Murray_House-4.JPG>)
+- [美利樓 2001 年重建揭幕黑石金字銘牌近照](<https://commons.wikimedia.org/wiki/File:Murray_House-3.JPG>)
+- [美利樓地下拱廊及一樓遊廊內部實景](<https://commons.wikimedia.org/wiki/File:Murray_Building_Ground_Floor_Corridor_View1.jpg>)
+- [美利樓一樓柱廊內部實景](<https://commons.wikimedia.org/wiki/File:Murray_Building_Level1_Outside_View.jpg>)
+- [美利樓夜間暖光實景（2025）](<https://commons.wikimedia.org/wiki/File:Murray_House_27-12-2025.jpg>)
+- [赤柱卜公碼頭東側海面實景（2023）](<https://commons.wikimedia.org/wiki/File:Blake_Pier_at_Stanley_East_Side.jpg>)
+- [赤柱卜公碼頭上蓋內部鑄鐵拱架實景（2015）](<https://commons.wikimedia.org/wiki/File:Blake_Pier_at_Stanley_inside_17-06-2015.jpg>)
+- [赤柱卜公碼頭側視與巨岩護岸實景（2017）](<https://commons.wikimedia.org/wiki/File:Blake_Pier_at_Stanley_December_2017.jpg>)
+- [地政總署數碼正射影像（赤柱海濱）](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)

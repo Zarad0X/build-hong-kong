@@ -1,0 +1,144 @@
+"""Shared Blender 5.2.6 LTS mesh-building helpers for Murray House & Blake Pier at Stanley.
+
+Local architectural coordinates:
+  u = horizontal along facade (+X in Three.js)
+  y = vertical height (+Y in Three.js)
+  d = outward projection (+Z in Three.js)
+Converted to Blender Z-up right-handed coords via (u, -d, y) so export_mesh.write_mesh
+maps (x, y, z)_Blender -> (x, z, -y)_Three = (u, y, d)_Three with zero mirroring.
+"""
+import sys
+sys.dont_write_bytecode = True
+
+from math import cos, sin, pi, hypot
+from pathlib import Path
+import bpy
+import bmesh
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from export_mesh import write_mesh
+
+
+class MeshBuilder:
+    def __init__(self):
+        self.verts = []
+        self.faces = []
+
+    def row(self, pts):
+        start = len(self.verts)
+        self.verts.extend((u, -d, y) for u, y, d in pts)
+        return list(range(start, len(self.verts)))
+
+    def loft(self, rows, closed=False, cap_ends=True):
+        if not closed and cap_ends:
+            self.faces.append(rows[0][::-1])
+            self.faces.append(rows[-1])
+        pairs = list(zip(rows, rows[1:])) + ([(rows[-1], rows[0])] if closed else [])
+        for a, b in pairs:
+            n = len(a)
+            for i in range(n):
+                self.faces.append([a[i - 1], a[i], b[i], b[i - 1]])
+
+    def box(self, u0, y0, d0, w, h, dep):
+        hw, hh, hd = w / 2.0, h / 2.0, dep / 2.0
+        r0 = self.row([
+            (u0 - hw, y0 - hh, d0 - hd),
+            (u0 + hw, y0 - hh, d0 - hd),
+            (u0 + hw, y0 + hh, d0 - hd),
+            (u0 - hw, y0 + hh, d0 - hd),
+        ])
+        r1 = self.row([
+            (u0 - hw, y0 - hh, d0 + hd),
+            (u0 + hw, y0 - hh, d0 + hd),
+            (u0 + hw, y0 + hh, d0 + hd),
+            (u0 - hw, y0 + hh, d0 + hd),
+        ])
+        self.loft([r0, r1], closed=False, cap_ends=True)
+
+    def strut_uy(self, u0, y0, u1, y1, w, dep, d0=0.0):
+        """Extruded rectangular bar from (u0,y0) to (u1,y1) centered at d0."""
+        du, dy = u1 - u0, y1 - y0
+        L = hypot(du, dy)
+        if L < 1e-6:
+            return
+        nu, ny = -dy / L * (w / 2.0), du / L * (w / 2.0)
+        hd = dep / 2.0
+        poly = [
+            (u0 - nu, y0 - ny),
+            (u1 - nu, y1 - ny),
+            (u1 + nu, y1 + ny),
+            (u0 + nu, y0 + ny),
+        ]
+        r0 = self.row([(u, y, d0 - hd) for u, y in poly])
+        r1 = self.row([(u, y, d0 + hd) for u, y in poly])
+        self.loft([r0, r1], closed=False, cap_ends=True)
+
+    def lathe_y(self, profile_yr, u0=0.0, d0=0.0, segs=22, phase=0.0):
+        rows = []
+        for y, r in profile_yr:
+            rows.append(self.row([
+                (u0 + r * cos(phase + 2.0 * pi * i / segs), y, d0 + r * sin(phase + 2.0 * pi * i / segs))
+                for i in range(segs)
+            ]))
+        self.loft(rows, closed=False, cap_ends=True)
+
+    def ring_uy(self, uc, yc, r_in, r_out, dep, d0=0.0, segs=20):
+        """Closed circular torus-band ring in the (u, y) plane extruded along d."""
+        hd = dep / 2.0
+        rows = []
+        for i in range(segs):
+            a = 2.0 * pi * i / segs
+            ca, sa = cos(a), sin(a)
+            rows.append(self.row([
+                (uc + r_in * ca, yc + r_in * sa, d0 - hd),
+                (uc + r_out * ca, yc + r_out * sa, d0 - hd),
+                (uc + r_out * ca, yc + r_out * sa, d0 + hd),
+                (uc + r_in * ca, yc + r_in * sa, d0 + hd),
+            ]))
+        self.loft(rows, closed=True, cap_ends=False)
+
+    def sweep_uy(self, path_uy, section_td, closed=False):
+        rows = []
+        n = len(path_uy)
+        for i, (u, y) in enumerate(path_uy):
+            a = path_uy[i - 1] if (i > 0 or closed) else path_uy[0]
+            b = path_uy[(i + 1) % n] if closed else path_uy[min(i + 1, n - 1)]
+            du, dy = b[0] - a[0], b[1] - a[1]
+            length = hypot(du, dy) or 1.0
+            nu, ny = -dy / length, du / length
+            rows.append(self.row([(u + nu * t, y + ny * t, d) for t, d in section_td]))
+        self.loft(rows, closed=closed, cap_ends=not closed)
+
+    def export(self, name, factory, bevel=0.0, split_angle=0.58):
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        mesh = bpy.data.meshes.new(name)
+        mesh.from_pydata(self.verts, [], self.faces)
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-5)
+        bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+        bm.to_mesh(mesh)
+        bm.free()
+
+        obj = bpy.data.objects.new(name, mesh)
+        bpy.context.collection.objects.link(obj)
+        if bevel > 0.0:
+            mod = obj.modifiers.new("Bevel", "BEVEL")
+            mod.width = bevel
+            mod.segments = 2
+            mod.angle_limit = 0.55
+            mod.limit_method = "ANGLE"
+        if split_angle is not None:
+            es = obj.modifiers.new("EdgeSplit", "EDGE_SPLIT")
+            es.use_edge_angle = True
+            es.split_angle = split_angle
+        deps = bpy.context.evaluated_depsgraph_get()
+        eval_obj = obj.evaluated_get(deps)
+        out_path = sys.argv[sys.argv.index("--") + 1]
+        script_name = Path(sys.argv[sys.argv.index("-P") + 1]).name
+        write_mesh(
+            eval_obj.data,
+            factory,
+            out_path,
+            f"Murray House & Blake Pier. Generated from studio/tools/murray-house/{script_name}",
+        )

@@ -4886,6 +4886,66 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "murray-house",
+   "name_zh": "美利樓及赤柱卜公碼頭",
+   "name_en": "Murray House & Blake Pier",
+   "status": "draft",
+   "longitude": 114.2097541,
+   "latitude": 22.2180677,
+   "model_heading_degrees": -86.08,
+   "sources": [
+    {
+     "label": "美利樓地圖輪廓（OSM）",
+     "url": "https://www.openstreetmap.org/way/96843417",
+     "kind": "map"
+    },
+    {
+     "label": "赤柱卜公碼頭輪廓（OSM）",
+     "url": "https://www.openstreetmap.org/way/155231234",
+     "kind": "map"
+    },
+    {
+     "label": "赤柱卜公碼頭上蓋輪廓（OSM）",
+     "url": "https://www.openstreetmap.org/way/1232203248",
+     "kind": "map"
+    },
+    {
+     "label": "美利樓與赤柱卜公碼頭海濱全景實景（2026）",
+     "url": "https://commons.wikimedia.org/wiki/File:Blake_Pier_and_Murray_House_in_Stanley_January_2026.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "美利樓東北角與三層柱廊實景（2025）",
+     "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Murray_House.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "美利樓東立面海濱全景實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Murray_House_Stanley_Hong_Kong.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "赤柱卜公碼頭入口銘牌與鑄鐵上蓋實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Blake_Pier_at_Stanley_Entrance.jpg",
+     "kind": "photo_or_gallery"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Murray_House.jpg",
+    "https://commons.wikimedia.org/wiki/File:Murray_house_high.JPG",
+    "https://commons.wikimedia.org/wiki/File:Murray_House-4.JPG",
+    "https://commons.wikimedia.org/wiki/File:Murray_House-3.JPG",
+    "https://commons.wikimedia.org/wiki/File:Murray_Building_Ground_Floor_Corridor_View1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Murray_Building_Level1_Outside_View.jpg",
+    "https://commons.wikimedia.org/wiki/File:Murray_House_27-12-2025.jpg",
+    "https://commons.wikimedia.org/wiki/File:Blake_Pier_at_Stanley_East_Side.jpg",
+    "https://commons.wikimedia.org/wiki/File:Blake_Pier_at_Stanley_inside_17-06-2015.jpg",
+    "https://commons.wikimedia.org/wiki/File:Blake_Pier_at_Stanley_December_2017.jpg",
+    "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"
+   ]
   }
  ]
 }

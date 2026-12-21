@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 時代廣場
+
+[時代廣場](https://zarad0x.github.io/build-hong-kong/?building=times-square)重現銅鑼灣勿地臣街 1 號由王歐陽（香港）設計、1994 年落成的 1994–2019 年經典外觀（保留 2020 年拆卸前的八角花崗岩銅鈴穹頂鐘樓與連卡佛上方大電視幕牆）。[露天廣場與鐘樓](https://zarad0x.github.io/build-hong-kong/?building=times-square&view=piazza)與[正門圓徽與拱窗](https://zarad0x.github.io/build-hong-kong/?building=times-square&view=entrance)還原羅素街內退廣場、弧形花崗岩大階梯、八角銅鈴鐘樓、四柱正門柱廊、巨型圓徽、半圓拱中庭窗及三條並列扶手電梯；[大電視與連卡佛](https://zarad0x.github.io/build-hong-kong/?building=times-square&view=tvwall)及[雙塔冠頂與天台](https://zarad0x.github.io/build-hong-kong/?building=times-square&view=crowns)涵蓋暖紅花崗岩裙樓與 46 層一座（194 米）、39 層二座（169 米）折角雙塔。八角鐘樓基座與銅鈴穹頂、正門圓徽與立體「TIMES SQUARE」浮雕、半圓拱石框、三條扶手電梯、一座與連卡佛立體招牌及捲草街燈（共 16 件實例）由 Blender 製作，近看地圖和單體均可見到。標準層高、霎東街南背牆低層與天台管線依照片推算，大電視畫面採原創佔位。見[製作筆記](../studio/landmarks/times-square.md)。

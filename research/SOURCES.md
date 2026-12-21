@@ -850,3 +850,21 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 時代廣場 · `times-square`
+
+- [時代廣場全景與雙塔（2017）](<https://commons.wikimedia.org/wiki/File:Times_Square,_Hong_Kong.jpg>)
+- [鐘樓與銅鈴穹頂近照（2012）](<https://commons.wikimedia.org/wiki/File:Times_Square_Hong_Kong_Clock_Tower_2012.JPG>)
+- [巨型半圓拱窗與圓徽（2005）](<https://commons.wikimedia.org/wiki/File:Times_Square_2.JPG>)
+- [連卡佛與大電視幕牆（2012）](<https://commons.wikimedia.org/wiki/File:Times_Square,_Hong_Kong_-_panoramio.jpg>)
+- [二座西南面與堅拿道東（2012）](<https://commons.wikimedia.org/wiki/File:Times_Square,_Hong_Kong_-_panoramio_(3).jpg>)
+- [正門三條扶手電梯近照（2022）](<https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_Times_Square_entrance_escalators_February_2022_Px3_01.jpg>)
+- [地政總署數碼正射影像](<https://portal.csdi.gov.hk/>)
+- [用地與雙塔輪廓（OSM）](<https://www.openstreetmap.org/way/294351176>)
+- [鐘樓穿行門洞與廣場地磚（2005）](<https://commons.wikimedia.org/wiki/File:HK_TimesSquare_ClockTower.jpg>)
+- [轉角階梯與雙塔對照（2019）](<https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E6%99%82%E4%BB%A3%E5%BB%A3%E5%A0%B4_Times_Square_%E6%B3%A2%E6%96%AF%E5%AF%8C%E8%A1%97_Percival_Street_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_October_2019_SS2_06.jpg>)
+- [勿地臣街有蓋側入口（2009）](<https://commons.wikimedia.org/wiki/File:HK_CWB_Matheson_Street_Times_Square_side_entrance_1.JPG>)
+- [港鐵銅鑼灣站 A 出口標誌（2014）](<https://commons.wikimedia.org/wiki/File:HK_Causeway_Bay_Sharp_Street_East_Times_Square_MTR_station_sign_July-2014_RedMi.jpg>)
+- [羅素街西翼與的士站街景（2010）](<https://commons.wikimedia.org/wiki/File:HK_Causeway_Bay_Times_Square_evening_Russell_Street_Taxi_stand_passenger_queue_2010.jpg>)
+- [羅素街夜景與外牆燈光（2021）](<https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_%E6%99%82%E4%BB%A3%E5%BB%A3%E5%A0%B4_Times_Square_%E5%8B%BF%E5%9C%B0%E8%87%A3%E8%A1%97_Matheson_Street_September_2021_SS2_02.jpg>)
+- [維基百科及維基數據 Q836051](<https://www.wikidata.org/wiki/Q836051>)

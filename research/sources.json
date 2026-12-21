@@ -4886,6 +4886,68 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "ocean-park",
+   "name_zh": "香港海洋公園（海濱樂園及登山纜車站）",
+   "name_en": "Ocean Park Hong Kong (The Waterfront & Cable Car Station)",
+   "status": "draft",
+   "longitude": 114.174595,
+   "latitude": 22.24645,
+   "model_heading_degrees": 180,
+   "sources": [
+    {
+     "label": "海洋公園官方網站",
+     "url": "https://www.oceanpark.com.hk/",
+     "kind": "page"
+    },
+    {
+     "label": "OSM 海洋奇觀輪廓",
+     "url": "https://www.openstreetmap.org/way/96936293",
+     "kind": "map"
+    },
+    {
+     "label": "OSM 夢幻水都人工湖",
+     "url": "https://www.openstreetmap.org/way/96936294",
+     "kind": "map"
+    },
+    {
+     "label": "OSM 登山纜車海濱站",
+     "url": "https://www.openstreetmap.org/way/92191878",
+     "kind": "map"
+    },
+    {
+     "label": "地政總署航空正射影像",
+     "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+     "kind": "map"
+    },
+    {
+     "label": "正門波浪雨篷實景",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_main_entrance_front_square_April_2023_Px3_09.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "海洋奇觀與人工湖實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Aqua_City.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "登山纜車海濱站實景",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_Cable_Car_Terminus_April_2023_Px3_01.jpg",
+     "kind": "photo_or_gallery"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://en.wikipedia.org/wiki/Ocean_Park_Hong_Kong",
+    "https://www.openstreetmap.org/way/657693889",
+    "https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_entrance_front_square_fountain_April_2024_R12S_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_entrance_ticket_counter_April_2024_R12S_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_%E5%A4%A2%E5%B9%BB%E6%B0%B4%E9%83%BD_Aqua_City_Remote_Boat_April_2023_Px3_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_%E7%A6%AE%E5%93%81%E5%BA%97_souvenir_shop_April_2021_SSG_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ocean_Park_Cable_Car_Waterfront_Station_22-06-2019.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cable_Car_Ocean_Park.jpg"
+   ]
   }
  ]
 }

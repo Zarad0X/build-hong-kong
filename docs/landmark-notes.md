@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 香港海洋公園（海濱樂園及登山纜車站）
+
+[香港海洋公園](https://zarad0x.github.io/build-hong-kong/?building=ocean-park)以 1:1 OSM 平面與航拍重現黃竹坑道 180 號 1977 年開幕、2011 年由 PGAV Destinations 與 Aedas 重建的「海濱樂園」核心樞紐及登山纜車海濱站。[正門入口廣場](https://zarad0x.github.io/build-hong-kong/?building=ocean-park&view=entrance)與[噴泉與海馬廣場](https://zarad0x.github.io/build-hong-kong/?building=ocean-park&view=plaza)呈現六峰張拉膜正門波浪雨篷、藍白海馬徽號與海魚馬賽克噴泉；[海洋奇觀](https://zarad0x.github.io/build-hong-kong/?building=ocean-park&view=aquarium)、[夢幻水都人工湖](https://zarad0x.github.io/build-hong-kong/?building=ocean-park&view=lagoon)及[登山纜車海濱站](https://zarad0x.github.io/build-hong-kong/?building=ocean-park&view=cablecar)涵蓋海濱禮品廊、鈷藍多面蛋形「海洋奇觀」連金色波浪鰭翼、夢幻水都人工湖與雙迴路登山纜車彩色吊廂。六峰張拉膜雨篷、多面鈷藍蛋形穹頂、金色波浪鰭翼、蛋圓形鳥籠吊廂及迎賓彩瓷海馬雕塑（共 25 件實例）由 Blender 製作，近看地圖和單體均可見到。海洋奇觀地下魚缸內部、地下停車場及南朗山高峰樂園留待底圖承接。見[製作筆記](../studio/landmarks/ocean-park.md)。

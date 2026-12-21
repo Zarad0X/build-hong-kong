@@ -850,3 +850,22 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 香港海洋公園（海濱樂園及登山纜車站） · `ocean-park`
+
+- [海洋公園官方網站](<https://www.oceanpark.com.hk/>)
+- [OSM 海洋奇觀輪廓](<https://www.openstreetmap.org/way/96936293>)
+- [OSM 夢幻水都人工湖](<https://www.openstreetmap.org/way/96936294>)
+- [OSM 登山纜車海濱站](<https://www.openstreetmap.org/way/92191878>)
+- [地政總署航空正射影像](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+- [正門波浪雨篷實景](<https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_main_entrance_front_square_April_2023_Px3_09.jpg>)
+- [海洋奇觀與人工湖實景](<https://commons.wikimedia.org/wiki/File:Aqua_City.jpg>)
+- [登山纜車海濱站實景](<https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_Cable_Car_Terminus_April_2023_Px3_01.jpg>)
+- [香港海洋公園英文維基條目](<https://en.wikipedia.org/wiki/Ocean_Park_Hong_Kong>)
+- [OSM 正門雨篷與海濱建築群](<https://www.openstreetmap.org/way/657693889>)
+- [正門海魚噴泉與廣場雕塑實景](<https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_entrance_front_square_fountain_April_2024_R12S_04.jpg>)
+- [正門售票處與階梯電梯雨篷實景](<https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_entrance_ticket_counter_April_2024_R12S_01.jpg>)
+- [海洋奇觀立面字牌與燈塔灣實景](<https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_%E5%A4%A2%E5%B9%BB%E6%B0%B4%E9%83%BD_Aqua_City_Remote_Boat_April_2023_Px3_01.jpg>)
+- [海濱禮品廊與爐炭燒實景](<https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_%E7%A6%AE%E5%93%81%E5%BA%97_souvenir_shop_April_2021_SSG_01.jpg>)
+- [登山纜車站鐘樓與環迴水世界實景](<https://commons.wikimedia.org/wiki/File:Ocean_Park_Cable_Car_Waterfront_Station_22-06-2019.jpg>)
+- [登山纜車吊廂與雙迴路纜塔實景](<https://commons.wikimedia.org/wiki/File:Cable_Car_Ocean_Park.jpg>)

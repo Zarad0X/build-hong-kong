@@ -1,0 +1,58 @@
+{
+  "id": "ocean-park",
+  "name": "香港海洋公園（海濱樂園及登山纜車站）",
+  "short": "香港海洋公園",
+  "english": "Ocean Park Hong Kong (The Waterfront & Cable Car Station)",
+  "district": "黃竹坑",
+  "year": 1977,
+  "builder": "buildOceanPark",
+  "order": 1000,
+  "builtBy": "bclz19",
+  "coordinates": [114.174595, 22.24645],
+  "heading": 180,
+  "height": 49.8,
+  "breadth": 285,
+  "color": "#2876b8",
+  "shape": "黃竹坑海濱樂園核心：六峰張拉膜正門雨篷與海獅招牌、藍白海馬徽號、海濱禮品廊、夢幻水都人工湖、鈷藍多面蛋形「海洋奇觀」配金色波浪鰭翼，及雙迴路登山纜車海濱站與彩色圓形吊廂。",
+  "credit": "1977 年開幕 · 2011 年夢幻水都重建：PGAV Destinations · Aedas · 禮頓亞洲",
+  "sources": [
+    ["海洋公園官方網站", "https://www.oceanpark.com.hk/"],
+    ["OSM 海洋奇觀輪廓", "https://www.openstreetmap.org/way/96936293"],
+    ["OSM 夢幻水都人工湖", "https://www.openstreetmap.org/way/96936294"],
+    ["OSM 登山纜車海濱站", "https://www.openstreetmap.org/way/92191878"],
+    ["地政總署航空正射影像", "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"],
+    ["正門波浪雨篷實景", "https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_main_entrance_front_square_April_2023_Px3_09.jpg"],
+    ["海洋奇觀與人工湖實景", "https://commons.wikimedia.org/wiki/File:Aqua_City.jpg"],
+    ["登山纜車海濱站實景", "https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_Cable_Car_Terminus_April_2023_Px3_01.jpg"]
+  ],
+  "azimuth": 0.42,
+  "focusZoom": 14.98,
+  "pinBearing": 162,
+  "pinCoordinates": [114.1736, 22.2496],
+  "closeUp": [60, 30, 78],
+  "views": [
+    ["entrance", "正門入口廣場"],
+    ["aquarium", "海洋奇觀"],
+    ["lagoon", "夢幻水都人工湖"],
+    ["cablecar", "登山纜車海濱站"],
+    ["plaza", "噴泉與海馬廣場"],
+    ["arcades", "海濱禮品廊"],
+    ["aerial", "海濱樂園鳥瞰"],
+    ["night", "夢幻水都夜景"]
+  ],
+  "scenery": [
+    "ocean_park_podium_and_plazas",
+    "ocean_park_lagoon_water",
+    "ocean_park_hillside_and_cable",
+    "ocean_park_night_lights"
+  ],
+  "shadows": true,
+  "mapShot": [0, 128, 178, 60, 17.65, 16.9],
+  "viewerLight": {
+    "study": true,
+    "reach": {"*": 115, "aerial": 235, "cablecar": 150, "lagoon": 135},
+    "near": {"*": 10, "aerial": 18},
+    "far": {"*": 520, "aerial": 760},
+    "follow": "xz"
+  }
+}

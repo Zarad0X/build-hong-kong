@@ -850,3 +850,23 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 山頂纜車中環總站 · `peak-tram`
+
+- [山頂纜車官方介紹與第六代升級](<https://www.thepeak.com.hk/en/experience/the-peak-tram>)
+- [李林迪《無限之眼》官方製作檔案（UAP）](<https://www.uapcompany.com/projects/eye-of-infinity>)
+- [奧雅納中環總站翻新與軌道工程](<https://www.arup.com/projects/the-peak-tram-upgrade-project/>)
+- [聖約翰大廈與中環總站 OSM 輪廓](<https://www.openstreetmap.org/way/179091496>)
+- [擴建月台與纜車路軌 OSM 輪廓](<https://www.openstreetmap.org/way/1046739314>)
+- [地政總署正射航拍與數碼地圖](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+- [維基共享中環總站與第六代纜車實景](<https://commons.wikimedia.org/wiki/Category:Garden_Road_(Peak_Tram)>)
+- [中環總站入口與《無限之眼》全景（2026）](<https://commons.wikimedia.org/wiki/File:Peak_Tram_Central_Terminus_202610.jpg>)
+- [《無限之眼》正面與聖約翰大廈柱廊（2022）](<https://commons.wikimedia.org/wiki/File:Peak_Tram_Central_Terminus_27-08-2022(2).jpg>)
+- [中環總站門廊大堂與招牌特寫（2022）](<https://commons.wikimedia.org/wiki/File:Peak_Tram_Central_Terminus_27-08-2022.jpg>)
+- [入口廣場長椅與的士站（2023）](<https://commons.wikimedia.org/wiki/File:Central_Terminus_03-03-2023.jpg>)
+- [螺旋天幕自動行人道通道（2022）](<https://commons.wikimedia.org/wiki/File:Peak_Tram_Central_Terminus_roof_27-08-2022.jpg>)
+- [擴建登車落車月台與天幕（2022）](<https://commons.wikimedia.org/wiki/File:Peak_Tram_Central_Terminus_alighting_platform_27-08-2022.jpg>)
+- [第六代山頂纜車與碧綠滑輪軌道（2025）](<https://commons.wikimedia.org/wiki/File:20251024_Peak_Tram_at_Central_Terminus.jpg>)
+- [第六代纜車進站與木椅內飾（2022）](<https://commons.wikimedia.org/wiki/File:Peak_Tram(Green_light)_27-08-2022(2).jpg>)
+- [聖約翰大廈全貌與屋頂（2009）](<https://commons.wikimedia.org/wiki/File:St._John%27s_Building_2009.jpg>)
+- [聖約翰大廈圓角矩形窗仰拍](<https://commons.wikimedia.org/wiki/File:HK_StJohnsBuilding.jpg>)

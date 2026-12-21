@@ -1,0 +1,66 @@
+{
+  "id": "peak-tram",
+  "name": "山頂纜車中環總站",
+  "short": "山頂纜車總站",
+  "english": "Peak Tram Central Terminus",
+  "district": "中環",
+  "year": 1888,
+  "builder": "buildPeakTram",
+  "order": 670,
+  "builtBy": "bclz19",
+  "coordinates": [114.15889, 22.27740],
+  "heading": 317.0,
+  "height": 92.0,
+  "breadth": 196,
+  "color": "#1a4d35",
+  "shape": "花園道 33 號聖約翰大廈底層與 2022 年擴建的山頂纜車中環總站。入口廣場水池矗立澳洲華裔藝術家李林迪創作的 10 米鑄青銅雕塑《無限之眼》，穿過弧形深灰花崗岩門廊、螺旋天幕自動行人道及懸挑白鋁月台，第六代「纜車綠」雙卡纜車沿陡斜鋼軌與牽引纜索攀上翠綠山坡。",
+  "credit": "關吳黃建築師事務所（聖約翰大廈，1983）· AGC Design 及奧雅納（中環總站擴建，2022）· 雕塑《無限之眼》：李林迪 Lindy Lee（2022）",
+  "sources": [
+    ["山頂纜車官方介紹與第六代升級", "https://www.thepeak.com.hk/en/experience/the-peak-tram"],
+    ["李林迪《無限之眼》官方製作檔案（UAP）", "https://www.uapcompany.com/projects/eye-of-infinity"],
+    ["奧雅納中環總站翻新與軌道工程", "https://www.arup.com/projects/the-peak-tram-upgrade-project/"],
+    ["聖約翰大廈與中環總站 OSM 輪廓", "https://www.openstreetmap.org/way/179091496"],
+    ["擴建月台與纜車路軌 OSM 輪廓", "https://www.openstreetmap.org/way/1046739314"],
+    ["地政總署正射航拍與數碼地圖", "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"],
+    ["維基共享中環總站與第六代纜車實景", "https://commons.wikimedia.org/wiki/Category:Garden_Road_(Peak_Tram)"]
+  ],
+  "azimuth": 0.42,
+  "focusZoom": 16.25,
+  "pinBearing": 152,
+  "pinCoordinates": [114.15810, 22.27870],
+  "closeUp": [48, 30, 78],
+  "views": [
+    ["orbit", "中環總站全景"],
+    ["plaza", "花園道入口廣場"],
+    ["eye", "無限之眼雕塑"],
+    ["tram", "第六代山頂纜車"],
+    ["platform", "登車月台與天幕"],
+    ["travelator", "螺旋天幕通道"],
+    ["tower", "聖約翰大廈立面"],
+    ["night", "中環總站夜景"]
+  ],
+  "scenery": [
+    "peak_tram_ground_and_plaza",
+    "peak_tram_flyover_and_roads",
+    "peak_tram_hillside_and_planting",
+    "peak_tram_night_glow"
+  ],
+  "shadows": true,
+  "mapShot": [46, 6, 156, 52, 17.65, 16.6],
+  "viewerLight": {
+    "study": true,
+    "follow": "xz",
+    "near": 8,
+    "far": 520,
+    "reach": {
+      "*": 64,
+      "orbit": 128,
+      "tower": 92,
+      "tram": 44,
+      "eye": 30,
+      "plaza": 38,
+      "platform": 48,
+      "travelator": 54
+    }
+  }
+}

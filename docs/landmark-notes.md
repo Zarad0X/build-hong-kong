@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 香港西九龍站
+
+[香港西九龍站](https://zarad0x.github.io/build-hong-kong/?building=west-kowloon-stn)以 1:1 尺度重現柯士甸道西 3 號由 Aedas 的 Andrew Bromberg 設計、2018 年 9 月啟用的廣深港高鐵香港段地面與屋頂主體建築。[南面幕牆與摺翼](https://zarad0x.github.io/build-hong-kong/?building=west-kowloon-stn&view=south)與[中庭 V 形鋼柱](https://zarad0x.github.io/build-hong-kong/?building=west-kowloon-stn&view=atrium)展現流線鋁板波浪屋頂、南端雙 V 形摺疊懸挑雨棚、弧形南幕牆及室內巨型分叉傾斜 V 形鋼柱；[天空走廊與觀景台](https://zarad0x.github.io/build-hong-kong/?building=west-kowloon-stn&view=skycorridor)及[西南疊翼與綠化廣場](https://zarad0x.github.io/build-hong-kong/?building=west-kowloon-stn&view=southwest)呈現盤旋而上的天空走廊、木質維港觀景台與西九龍站綠化空間。波浪鋁板屋頂殼體、天空走廊與弧形坡道、南幕牆弧形鋼肋與 H 出口雨棚、中庭分叉 V 形鋼柱及不鏽鋼出風口燈柱（共 29 件實例）由 Blender 製作，近看地圖和單體均可見到。不含地底 B1–B4 口岸與月台層及北側後期項目，北端收尾牆體與屋頂厚度依航拍比例推算。見[製作筆記](../studio/landmarks/west-kowloon-stn.md)。

@@ -850,3 +850,23 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 香港西九龍站 · `west-kowloon-stn`
+
+- [Aedas 項目資料](<https://www.aedas.com/en/what-we-do/featured-projects/hong-kong-west-kowloon-station>)
+- [ArchDaily 建築圖說與實景](<https://www.archdaily.com/904251/west-kowloon-station-andrew-bromberg-at-aedas>)
+- [地政總署航空照片](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/18/214204/114403.png>)
+- [南立面與摺翼懸挑實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_West_Kowloon_Station_exterior%EF%BC%88East%EF%BC%892021_08_part1.jpg>)
+- [西南側疊翼與綠化坡道](<https://commons.wikimedia.org/wiki/File:Hong_Kong_West_Kowloon_Station_(20181005131909).jpg>)
+- [東南側拱翼與匯民道實景](<https://commons.wikimedia.org/wiki/File:Southeast_facade_of_Hong_Kong_West_Kowloon_Station_(20180909112523).jpg>)
+- [中庭 V 形鋼柱實景](<https://commons.wikimedia.org/wiki/File:Atrium_of_HK_West_Kowloon_Station_(20180923074943).jpg>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/623740603>)
+- [南立面正視實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_West_Kowloon_Station_(20180825164803).jpg>)
+- [H 出口門廳與港鐵標誌](<https://commons.wikimedia.org/wiki/File:Exit_H_of_HK_West_Kowloon_Station_(20180921130704).jpg>)
+- [站名牌近照](<https://commons.wikimedia.org/wiki/File:West_Kowloon_Station_name_board_23-09-2018.jpg>)
+- [天空走廊階梯實景](<https://commons.wikimedia.org/wiki/File:HK_West_Kowloon_Station_Level_2_Sky_Corridor_201809.jpg>)
+- [觀景台實景](<https://commons.wikimedia.org/wiki/File:HK_West_Kowloon_Station_Level_2_Sightseeing_Deck_201809.jpg>)
+- [觀景台標牌近照](<https://commons.wikimedia.org/wiki/File:Sightseeing_Deck_of_West_Kowloon_Station.jpg>)
+- [西面入口玻璃館實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_West_Kowloon_Station_exterior%EF%BC%88West%EF%BC%892021_08_part2.jpg>)
+- [南立面夜景](<https://commons.wikimedia.org/wiki/File:South_side_of_West_Kowloon_Station_at_night.jpg>)
+- [東南側透光拱帶夜景](<https://commons.wikimedia.org/wiki/File:Southeast_side_of_West_Kowloon_Station_at_night.jpg>)

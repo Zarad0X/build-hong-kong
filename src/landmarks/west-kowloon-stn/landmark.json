@@ -1,0 +1,58 @@
+{
+  "id": "west-kowloon-stn",
+  "name": "香港西九龍站",
+  "short": "西九龍站",
+  "english": "Hong Kong West Kowloon Station",
+  "district": "西九龍",
+  "year": 2018,
+  "builder": "buildWestKowloonStation",
+  "order": 890,
+  "coordinates": [114.16535, 22.30375],
+  "heading": -10,
+  "height": 31.5,
+  "breadth": 210,
+  "color": "#aebac2",
+  "shape": "流線型鋁板波浪屋頂在南端摺出雙翼懸挑雨棚，弧形玻璃幕牆透出室內巨型傾斜 V 形鋼柱，西側綠化空間盤旋登上天空走廊與維港觀景台。",
+  "credit": "Andrew Bromberg at Aedas · 港鐵公司 · 柯士甸道西 3 號",
+  "builtBy": "bclz19",
+  "sources": [
+    ["Aedas 項目資料", "https://www.aedas.com/en/what-we-do/featured-projects/hong-kong-west-kowloon-station"],
+    ["ArchDaily 建築圖說與實景", "https://www.archdaily.com/904251/west-kowloon-station-andrew-bromberg-at-aedas"],
+    ["地政總署航空照片", "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/18/214204/114403.png"],
+    ["南立面與摺翼懸挑實景", "https://commons.wikimedia.org/wiki/File:Hong_Kong_West_Kowloon_Station_exterior%EF%BC%88East%EF%BC%892021_08_part1.jpg"],
+    ["西南側疊翼與綠化坡道", "https://commons.wikimedia.org/wiki/File:Hong_Kong_West_Kowloon_Station_(20181005131909).jpg"],
+    ["東南側拱翼與匯民道實景", "https://commons.wikimedia.org/wiki/File:Southeast_facade_of_Hong_Kong_West_Kowloon_Station_(20180909112523).jpg"],
+    ["中庭 V 形鋼柱實景", "https://commons.wikimedia.org/wiki/File:Atrium_of_HK_West_Kowloon_Station_(20180923074943).jpg"],
+    ["地圖輪廓", "https://www.openstreetmap.org/way/623740603"]
+  ],
+  "views": [
+    ["south", "南面幕牆與摺翼"],
+    ["southwest", "西南疊翼與綠化廣場"],
+    ["skycorridor", "天空走廊與觀景台"],
+    ["southeast", "東南拱翼與匯民道"],
+    ["entrance", "南入口前庭與標誌"],
+    ["atrium", "中庭 V 形鋼柱"],
+    ["westplaza", "西面入口與公園"],
+    ["night", "夜間燈光"]
+  ],
+  "scenery": ["wks_plaza", "wks_landscaping", "wks_night_lights"],
+  "shadows": true,
+  "closeUp": [60, 30, 78],
+  "azimuth": 0.42,
+  "focusZoom": 15.65,
+  "pinCoordinates": [114.16485, 22.30235],
+  "pinBearing": -24,
+  "mapShot": [10, 22, -26, 56, 17.5, 16.6],
+  "viewerLight": {
+    "study": true,
+    "reach": {
+      "*": 135,
+      "entrance": 65,
+      "atrium": 75,
+      "skycorridor": 95
+    },
+    "near": 4,
+    "far": 480,
+    "follow": "xz"
+  }
+}

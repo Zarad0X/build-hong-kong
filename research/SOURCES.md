@@ -850,3 +850,22 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 春秧街電車街市 · `chun-yeung-st`
+
+- [維基百科：春秧街](<https://zh.wikipedia.org/wiki/%E6%98%A5%E7%A7%A7%E8%A1%97>)
+- [120號懷舊綠電車駛入春秧街轉彎（2018）](<https://commons.wikimedia.org/wiki/File:HK_Tramways_120_at_Chun_Yeung_Street_(20181215091123).jpg>)
+- [春秧街街牌與仁德大廈、同福南貨實景](<https://commons.wikimedia.org/wiki/File:Chun_Yeung_Street_(Hong_Kong).jpg>)
+- [120號電車貫穿春秧街露天街市（2023）](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Tramways_120(031)_to_North_Pont_in_Chun_Yeung_Street_28-08-2023.jpg>)
+- [春秧街東口電車彎與仁德大廈、M1酒店（2023）](<https://commons.wikimedia.org/wiki/File:Chun_Yeung_Street_28-08-2023.jpg>)
+- [糖水道北角總站電車彎與榮華押（2023）](<https://commons.wikimedia.org/wiki/File:North_Point_tramways_terminus_28-08-2023(2).jpg>)
+- [地政總署數碼正射影像](<https://portal.csdi.gov.hk/>)
+- [春秧街及電車軌地圖輪廓](<https://www.openstreetmap.org/way/880770766>)
+- [糖水道北角總站德興行與剪刀篷（2023）](<https://commons.wikimedia.org/wiki/File:North_Point_tramways_terminus_28-08-2023(1).jpg>)
+- [北角總站翻新候車亭實景（2025）](<https://commons.wikimedia.org/wiki/File:North_Point_Terminus_2025.jpg>)
+- [港逸軒福恩堂與地舖實景（2026）](<https://commons.wikimedia.org/wiki/File:HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E6%98%A5%E7%A7%A7%E8%A1%97_Chun_Yeung_Street_%E8%8F%9C%E5%B8%82%E5%A0%B4_wet_food_market_shop_January_2026_N13P_03.jpg>)
+- [明秀大廈91E-F佳宝與興源實景（2026）](<https://commons.wikimedia.org/wiki/File:HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E6%98%A5%E7%A7%A7%E8%A1%97_Chun_Yeung_Street_%E8%8F%9C%E5%B8%82%E5%A0%B4_wet_food_market_shop_January_2026_N13P_15.jpg>)
+- [雙喜粉麵廠91G實景（2022）](<https://commons.wikimedia.org/wiki/File:HK_NP_North_Point_Tong_Shui_Road_Chun_Yeung_Street_market_February_2022_Px3_05.jpg>)
+- [春秧街140號電車與雙喜、富麗華招牌](<https://commons.wikimedia.org/wiki/File:Chun_Yeung_Street,_Tram_140_(Hong_Kong).jpg>)
+- [春秧街龍華蔬菜與173號電車實景](<https://commons.wikimedia.org/wiki/File:North_Point_Chun_Yeung_Street.jpg>)
+- [春秧街鮮魚與鮮果檔近照（2026）](<https://commons.wikimedia.org/wiki/File:HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E6%98%A5%E7%A7%A7%E8%A1%97_Chun_Yeung_Street_%E8%8F%9C%E5%B8%82%E5%A0%B4_wet_food_market_shop_January_2026_N13P_08.jpg>)

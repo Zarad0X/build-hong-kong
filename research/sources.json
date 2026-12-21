@@ -4886,6 +4886,68 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "chun-yeung-st",
+   "name_zh": "春秧街電車街市",
+   "name_en": "Chun Yeung Street Market",
+   "status": "draft",
+   "longitude": 114.1983188,
+   "latitude": 22.2913874,
+   "model_heading_degrees": 257.31,
+   "sources": [
+    {
+     "label": "維基百科：春秧街",
+     "url": "https://zh.wikipedia.org/wiki/%E6%98%A5%E7%A7%A7%E8%A1%97",
+     "kind": "page"
+    },
+    {
+     "label": "120號懷舊綠電車駛入春秧街轉彎（2018）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Tramways_120_at_Chun_Yeung_Street_(20181215091123).jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "春秧街街牌與仁德大廈、同福南貨實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Chun_Yeung_Street_(Hong_Kong).jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "120號電車貫穿春秧街露天街市（2023）",
+     "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Tramways_120(031)_to_North_Pont_in_Chun_Yeung_Street_28-08-2023.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "春秧街東口電車彎與仁德大廈、M1酒店（2023）",
+     "url": "https://commons.wikimedia.org/wiki/File:Chun_Yeung_Street_28-08-2023.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "糖水道北角總站電車彎與榮華押（2023）",
+     "url": "https://commons.wikimedia.org/wiki/File:North_Point_tramways_terminus_28-08-2023(2).jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地政總署數碼正射影像",
+     "url": "https://portal.csdi.gov.hk/",
+     "kind": "map"
+    },
+    {
+     "label": "春秧街及電車軌地圖輪廓",
+     "url": "https://www.openstreetmap.org/way/880770766",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:North_Point_tramways_terminus_28-08-2023(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:North_Point_Terminus_2025.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E6%98%A5%E7%A7%A7%E8%A1%97_Chun_Yeung_Street_%E8%8F%9C%E5%B8%82%E5%A0%B4_wet_food_market_shop_January_2026_N13P_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E6%98%A5%E7%A7%A7%E8%A1%97_Chun_Yeung_Street_%E8%8F%9C%E5%B8%82%E5%A0%B4_wet_food_market_shop_January_2026_N13P_15.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_NP_North_Point_Tong_Shui_Road_Chun_Yeung_Street_market_February_2022_Px3_05.jpg",
+    "https://commons.wikimedia.org/wiki/File:Chun_Yeung_Street,_Tram_140_(Hong_Kong).jpg",
+    "https://commons.wikimedia.org/wiki/File:North_Point_Chun_Yeung_Street.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E6%98%A5%E7%A7%A7%E8%A1%97_Chun_Yeung_Street_%E8%8F%9C%E5%B8%82%E5%A0%B4_wet_food_market_shop_January_2026_N13P_08.jpg"
+   ]
   }
  ]
 }

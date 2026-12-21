@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 春秧街電車街市
+
+[春秧街電車街市](https://zarad0x.github.io/build-hong-kong/?building=chun-yeung-st)重現北角「小福建」春秧街 91E–138 號東段至糖水道北角電車總站轉彎處長約 84 米的經典「電車穿過露天街市」街段，涵蓋按 OSM 與航拍定位的仁德大廈、明秀大廈、港逸軒等八幢舊樓。[叮叮穿街市](https://zarad0x.github.io/build-hong-kong/?building=chun-yeung-st&view=tram)與[北角街市檔口](https://zarad0x.github.io/build-hong-kong/?building=chun-yeung-st&view=market)還原 120 號戰後懷舊綠白雙層電車沿單軌鋼軌與架空電纜穿梭緊夾兩側的菜肉海味檔篷；[糖水道電車彎](https://zarad0x.github.io/build-hong-kong/?building=chun-yeung-st&view=terminus)與[夜幕叮叮街市](https://zarad0x.github.io/build-hong-kong/?building=chun-yeung-st&view=night)呈現總站弧軌與街市紅綠膠燈罩夜色。120 號電車雙層車殼、轉向架防撞欄與集電桿、波浪伸縮帆布篷、八骨檔口大傘、十八摺紅綠膠燈罩、鮮果蔬魚膠籃及招牌鋼架（共 234 件實例）由 Blender 製作，近看地圖和單體均可見到。舊樓確切層高與背巷管線依 OSM 與照片比例推定，無近景依據之個別地舖門楣留白。見[製作筆記](../studio/landmarks/chun-yeung-st.md)。

@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 益昌大廈（怪獸大廈）
+
+[益昌大廈](https://zarad0x.github.io/build-hong-kong/?building=monster-bldg)按 2018–2024 年實景重現鰂魚涌英皇道 1026–1056 號 1972 年落成的 E 形五座十九層連體商住大廈群（海景樓、海山樓、福昌樓、益昌大廈、益發大廈）。[中庭仰望](https://zarad0x.github.io/build-hong-kong/?building=monster-bldg&view=courtyard)與[益昌平台中庭](https://zarad0x.github.io/build-hong-kong/?building=monster-bldg&view=podium)展現兩道深邃 U 形彩色凸窗峽谷、架高薄荷綠四坡頂混凝土通風井平台、入庭階梯及綠色商舖斜簷篷；[英皇道正立面](https://zarad0x.github.io/build-hong-kong/?building=monster-bldg&view=kingsrd)、[東匯坊轉角](https://zarad0x.github.io/build-hong-kong/?building=monster-bldg&view=corner)及[中庭萬家燈火](https://zarad0x.github.io/build-hong-kong/?building=monster-bldg&view=night)呈現弧形街舖基座與密集萬家燈火。凸窗鐵皮簷篷／窗花／冷氣／晾衫組件、東匯坊轉角立體招牌、中庭波浪斜簷篷、通風井平台、入庭階梯扶手及天台圓筒水箱（共 684 件實例）由 Blender 製作，近看地圖和單體均可見到。各層淨高、海山樓西側低層細節及住戶冷氣窗簾採照片反推與代表性取樣。見[製作筆記](../studio/landmarks/monster-bldg.md)。

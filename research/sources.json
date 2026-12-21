@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "updated_on": "2026-12-20",
+ "updated_on": "2026-12-21",
  "lookup_notes": {
   "sources": "Selected publisher pages, drawings and galleries from the model register and modeling notes.",
   "reference_urls": "Other media and page URLs consulted while modelling. Third-party pages change over time and deep links may stop working.",
@@ -4885,6 +4885,67 @@
     "https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Reporting_Centre.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
+   ]
+  },
+  {
+   "id": "monster-bldg",
+   "name_zh": "益昌大廈（怪獸大廈）",
+   "name_en": "Yick Cheong Building (Monster Building)",
+   "status": "draft",
+   "longitude": 114.212262,
+   "latitude": 22.2842669,
+   "model_heading_degrees": 2.64,
+   "sources": [
+    {
+     "label": "中庭仰望實景（2024）",
+     "url": "https://commons.wikimedia.org/wiki/File:Monster_Building_courtyard_upward_view_Quarry_Bay_Hong_Kong_2024_dllu.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "海山樓西庭院仰望（2024）",
+     "url": "https://commons.wikimedia.org/wiki/File:Montane_Mansion_courtyard_upward_view_Quarry_Bay_Hong_Kong_2024_dllu.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "益昌中庭平台與通風井（2018）",
+     "url": "https://commons.wikimedia.org/wiki/File:Yick_Cheong_Building_Podium_201803.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "英皇道東段與東匯坊轉角（2022）",
+     "url": "https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part1.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "英皇道西段與海景樓立面（2022）",
+     "url": "https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part2.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "中庭階梯與彩色凸窗立面（2015）",
+     "url": "https://commons.wikimedia.org/wiki/File:Yick_Cheong_Building_and_Yick_Fat_Building._Aug._2015.A.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地政總署數碼正射影像",
+     "url": "https://portal.csdi.gov.hk/",
+     "kind": "map"
+    },
+    {
+     "label": "五座連體建築輪廓（OSM way 296725043 等）",
+     "url": "https://www.openstreetmap.org/way/296725043",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:%E6%80%AA%E7%8D%B8%E5%A4%A7%E5%BB%88%E5%B9%B3%E5%8F%B0,_2020.08.22.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fook_Cheong_Building_201803.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E8%8B%B1%E7%9A%87%E9%81%93_King%27s_Road_building_facades_16pm_April_2020_SSG_24.jpg",
+    "https://commons.wikimedia.org/wiki/File:Yick_Cheong_Building_and_Yick_Fat_Building._Aug._2015.C.JPG",
+    "https://commons.wikimedia.org/wiki/File:Montane_Mansion_Lobby_2018.jpg",
+    "https://commons.wikimedia.org/wiki/File:Yick_Fat_Building_Lobby_2018.jpg",
+    "https://commons.wikimedia.org/wiki/File:Montane_Mansion_(Hong_Kong)_Pixel_2_Nightsight_-_Flickr_-_Studio_Incendo.jpg"
    ]
   }
  ]

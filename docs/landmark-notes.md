@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 恒基兆業大廈
+
+[恒基兆業大廈](https://zarad0x.github.io/build-hong-kong/?building=the-henderson)以 1:1 尺度重現中環美利道 2 號由札哈·哈蒂建築事務所設計、呂元祥建築師事務所執行、2024 年啟用的 36 層 190 米洋紫荊花蕾造型曲面玻璃摩天大樓。[遮打花園三瓣立面](https://zarad0x.github.io/build-hong-kong/?building=the-henderson&view=west)、[中層拱肋與空中花園](https://zarad0x.github.io/build-hong-kong/?building=the-henderson&view=skygarden)與[Cloud 39 玻璃天幕](https://zarad0x.github.io/build-hong-kong/?building=the-henderson&view=crown)展現三層錯落花瓣玻璃幕牆、雙尖柳葉通風拱肋、22 樓杏仁形空中花園及頂層全玻璃天幕宴會廳；[落客處與大堂雕塑](https://zarad0x.github.io/build-hong-kong/?building=the-henderson&view=podium)與[琳寶徑藝術花園](https://zarad0x.github.io/build-hong-kong/?building=the-henderson&view=garden)納入三樓 Jeff Koons《氣球天鵝（紅色）》與北側 Ned Kahn《呼吸之樹》。下層柳葉拱肋、22 樓空中花園拱肋環帶、Cloud 39 玻璃天幕網架、裙樓拱柱與波浪雨棚、《呼吸之樹》及水磨石曲線花槽長椅（共 6 件整體實例）由 Blender 製作，近看地圖和單體均可見到。無公開施工剖面圖，室內樓層以深色樓板與核心筒表現景深，夜間燈光色溫依實景近似。見[製作筆記](../studio/landmarks/the-henderson.md)。

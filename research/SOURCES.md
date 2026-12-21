@@ -850,3 +850,19 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 恒基兆業大廈 · `the-henderson`
+
+- [Zaha Hadid Architects 項目資料](<https://www.zaha-hadid.com/architecture/2-murray-road/>)
+- [The Henderson 官方網站](<https://www.thehenderson.com.hk/>)
+- [地政總署航空照片](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428404/228846.png>)
+- [遮打花園西立面實景](<https://commons.wikimedia.org/wiki/File:HK_Central_Chater_Garden_view_Admiralty_The_Henderson_September_2025_N13P_02.jpg>)
+- [北面拱柱與標誌實景](<https://commons.wikimedia.org/wiki/File:HK_Central_Charter_Street_n_Murray_Road_The_Henderson_facade_May_2025_R12S_04.jpg>)
+- [琳寶徑藝術花園實景](<https://commons.wikimedia.org/wiki/File:HK_Admiralty_The_Henderson_footbridge_view_Lambeth_Walk_Garden_Bank_of_America_September_2025_N13P.jpg>)
+- [美利道門牌與入口實景](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%BE%8E%E5%88%A9%E9%81%93_Murray_Road_%E7%90%B3%E5%AF%B3%E5%BE%91_Lambeth_Walk_The_Henderson_name_sign_May_2025_R12S_01.jpg>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/26434768>)
+- [德輔道中全景實景](<https://commons.wikimedia.org/wiki/File:The_Henderson_202505.jpg>)
+- [南面落客處與玻璃大堂實景](<https://commons.wikimedia.org/wiki/File:The_Henderson_Lobby_Drop_off_area_2024.JPG>)
+- [三樓大堂紅色氣球天鵝實景](<https://commons.wikimedia.org/wiki/File:HK_Admiralty_The_Henderson_main_lobby_red_sculpture_n_window_September_2025_N13P.jpg>)
+- [東南與東立面實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_12.jpg>)
+- [Cloud 39 頂層陽台實景](<https://commons.wikimedia.org/wiki/File:The_Henderson_Cloud_39_balcony.jpg>)

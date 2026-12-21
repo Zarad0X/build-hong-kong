@@ -1,0 +1,57 @@
+{
+  "id": "flagstaff-house",
+  "name": "茶具文物館",
+  "short": "茶具文物館",
+  "english": "Flagstaff House Museum of Tea Ware",
+  "district": "金鐘",
+  "year": 1846,
+  "builder": "buildFlagstaffHouse",
+  "order": 660,
+  "builtBy": "bclz19",
+  "coordinates": [114.1625089, 22.2783534],
+  "pinCoordinates": [114.16246, 22.27770],
+  "heading": 12.32,
+  "height": 16.8,
+  "breadth": 88,
+  "color": "#ede8dc",
+  "shape": "1846 年落成的香港現存最古老西式建築，兩層米白希臘復興式官邸三面環繞深邃柱廊，南面設九開間多立克遊廊與半圓花窗正門，北面保留花崗岩圓柱、愛奧尼克渦卷柱廊及旗桿，屋頂為雙脊紅陶中式瓦頂配四座煙囪，南接紅瓦長廊附翼與羅桂祥茶藝館。",
+  "credit": "舊三軍司令官邸（1846 · 法定古蹟）· 紅棉路 10 號香港公園 · 1984 年活化為茶具文物館 · 羅桂祥茶藝館（1995）",
+  "sources": [
+    ["古物古蹟辦事處法定古蹟檔案（舊三軍司令官邸）", "https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_36/index.html"],
+    ["香港藝術館茶具文物館及羅桂祥茶藝館官方頁", "https://hk.art.museum/tc/web/ma/tea-ware.html"],
+    ["1844 年皇家工兵署建築平面及北立面圖則", "https://commons.wikimedia.org/wiki/File:Flagstaff_House_Original_Plan_1844.jpg"],
+    ["南面正門柱廊與主入口實景（2015）", "https://commons.wikimedia.org/wiki/File:Flagstaff_House_2015_2_straighten.jpg"],
+    ["北面花崗岩多立克與愛奧尼克柱廊實景（2009）", "https://commons.wikimedia.org/wiki/File:Flagstaff_House_1.jpg"],
+    ["紅瓦附翼與羅桂祥茶藝館實景（2026）", "https://commons.wikimedia.org/wiki/File:Hong_Kong_Museum_of_Tea_Ware_10-05-2026(5).jpg"],
+    ["地政總署數碼正射影像及茶具文物館輪廓", "https://www.openstreetmap.org/way/42255475"]
+  ],
+  "views": [
+    ["orbit", "全館鳥瞰"],
+    ["south", "南面柱廊正門"],
+    ["entrance", "主入口與古蹟牌"],
+    ["north", "北面花崗岩與愛奧尼克柱廊"],
+    ["west", "西面百葉長廊"],
+    ["pavilion", "紅瓦附翼與羅桂祥茶藝館"],
+    ["roof", "雙脊紅瓦頂與煙囪"],
+    ["night", "夜間茶具文物館"]
+  ],
+  "scenery": ["flagstaff-house_ground"],
+  "shadows": true,
+  "closeUp": [48, 30, 78],
+  "azimuth": -0.52,
+  "focusZoom": 17.55,
+  "pinBearing": 346,
+  "mapShot": [-4, -8, 345, 56, 18.25, 17.5],
+  "viewerLight": {
+    "study": true,
+    "follow": "xz",
+    "bias": 0.018,
+    "reach": {
+      "*": 48,
+      "orbit": 68,
+      "roof": 58,
+      "pavilion": 46,
+      "entrance": 22
+    }
+  }
+}

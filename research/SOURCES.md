@@ -850,3 +850,20 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 茶具文物館 · `flagstaff-house`
+
+- [古物古蹟辦事處法定古蹟檔案（舊三軍司令官邸）](<https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_36/index.html>)
+- [香港藝術館茶具文物館及羅桂祥茶藝館官方頁](<https://hk.art.museum/tc/web/ma/tea-ware.html>)
+- [1844 年皇家工兵署建築平面及北立面圖則](<https://commons.wikimedia.org/wiki/File:Flagstaff_House_Original_Plan_1844.jpg>)
+- [南面正門柱廊與主入口實景（2015）](<https://commons.wikimedia.org/wiki/File:Flagstaff_House_2015_2_straighten.jpg>)
+- [北面花崗岩多立克與愛奧尼克柱廊實景（2009）](<https://commons.wikimedia.org/wiki/File:Flagstaff_House_1.jpg>)
+- [紅瓦附翼與羅桂祥茶藝館實景（2026）](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Museum_of_Tea_Ware_10-05-2026(5).jpg>)
+- [地政總署數碼正射影像及茶具文物館輪廓](<https://www.openstreetmap.org/way/42255475>)
+- [南面與西面全景實景（2026）](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Museum_of_Tea_Ware_10-05-2026.jpg>)
+- [西北角北西兩面實景對照（2011）](<https://commons.wikimedia.org/wiki/File:Museum_of_Tea_Ware_Past%26Present.jpg>)
+- [主入口木雕渦卷牛腿與法定古蹟銅牌近照（2022）](<https://commons.wikimedia.org/wiki/File:HK_Park_%E9%A6%99%E6%B8%AF%E8%8C%B6%E5%85%B7%E6%96%87%E7%89%A9%E9%A4%A8_Museum_of_Tea_ware_%E6%97%97%E6%9D%86%E5%B1%8B_Flagstaff_House_July_2022_Px3_02.jpg>)
+- [茶具文物館不鏽鋼館牌與門牌近照（2006）](<https://commons.wikimedia.org/wiki/File:HK_Park_Cotton_Tree_Drive_10_Flagstaff_House_Museum_of_Tea_Ware.JPG>)
+- [南面草坪「茶具文物館」題字石景（2006）](<https://commons.wikimedia.org/wiki/File:Flagstaff_Hse_Museum_of_Tea_ware_60401_front.jpg>)
+- [羅桂祥茶藝館正門與題字巨石實景（2026）](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Museum_of_Tea_Ware_10-05-2026(3).jpg>)
+- [羅桂祥茶藝館輪廓](<https://www.openstreetmap.org/way/114734096>)

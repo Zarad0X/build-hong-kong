@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 茶具文物館
+
+[茶具文物館](https://zarad0x.github.io/build-hong-kong/?building=flagstaff-house)按 2012–2026 年保育現況重現紅棉路 10 號香港公園內 1846 年落成的法定古蹟舊三軍司令官邸（1984 年活化）及南連紅瓦附翼與 1995 年羅桂祥茶藝館。[南面柱廊正門](https://zarad0x.github.io/build-hong-kong/?building=flagstaff-house&view=south)與[北面花崗岩與愛奧尼克柱廊](https://zarad0x.github.io/build-hong-kong/?building=flagstaff-house&view=north)呈現兩層米白希臘復興官邸、九開間多立克遊廊、半圓放射花窗正門、北面花崗岩圓柱與愛奧尼克渦卷柱廊；[雙脊紅瓦頂與煙囪](https://zarad0x.github.io/build-hong-kong/?building=flagstaff-house&view=roof)及[紅瓦附翼與羅桂祥茶藝館](https://zarad0x.github.io/build-hong-kong/?building=flagstaff-house&view=pavilion)涵蓋中式紅陶雙脊瓦頂、四座煙囪與香港公園巨石題字碑。多立克遊廊圓柱、北立面愛奧尼克渦卷柱、一樓鏤空欄杆、半圓放射花窗與捲草木雕牛腿、古典煙囪及題字巨石（共 82 件實例）由 Blender 製作，近看地圖和單體均可見到。各層淨高由 1844 年圖則與實景校準，主樓東面中段及茶藝館東背立面對稱推定，不含館內展品與臨時橫額。見[製作筆記](../studio/landmarks/flagstaff-house.md)。

@@ -4886,6 +4886,62 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "flagstaff-house",
+   "name_zh": "茶具文物館",
+   "name_en": "Flagstaff House Museum of Tea Ware",
+   "status": "draft",
+   "longitude": 114.1625089,
+   "latitude": 22.2783534,
+   "model_heading_degrees": 12.32,
+   "sources": [
+    {
+     "label": "古物古蹟辦事處法定古蹟檔案（舊三軍司令官邸）",
+     "url": "https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_36/index.html",
+     "kind": "page"
+    },
+    {
+     "label": "香港藝術館茶具文物館及羅桂祥茶藝館官方頁",
+     "url": "https://hk.art.museum/tc/web/ma/tea-ware.html",
+     "kind": "page"
+    },
+    {
+     "label": "1844 年皇家工兵署建築平面及北立面圖則",
+     "url": "https://commons.wikimedia.org/wiki/File:Flagstaff_House_Original_Plan_1844.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "南面正門柱廊與主入口實景（2015）",
+     "url": "https://commons.wikimedia.org/wiki/File:Flagstaff_House_2015_2_straighten.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "北面花崗岩多立克與愛奧尼克柱廊實景（2009）",
+     "url": "https://commons.wikimedia.org/wiki/File:Flagstaff_House_1.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "紅瓦附翼與羅桂祥茶藝館實景（2026）",
+     "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Museum_of_Tea_Ware_10-05-2026(5).jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地政總署數碼正射影像及茶具文物館輪廓",
+     "url": "https://www.openstreetmap.org/way/42255475",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Museum_of_Tea_Ware_10-05-2026.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museum_of_Tea_Ware_Past%26Present.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Park_%E9%A6%99%E6%B8%AF%E8%8C%B6%E5%85%B7%E6%96%87%E7%89%A9%E9%A4%A8_Museum_of_Tea_ware_%E6%97%97%E6%9D%86%E5%B1%8B_Flagstaff_House_July_2022_Px3_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Park_Cotton_Tree_Drive_10_Flagstaff_House_Museum_of_Tea_Ware.JPG",
+    "https://commons.wikimedia.org/wiki/File:Flagstaff_Hse_Museum_of_Tea_ware_60401_front.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Museum_of_Tea_Ware_10-05-2026(3).jpg",
+    "https://www.openstreetmap.org/way/114734096"
+   ]
   }
  ]
 }

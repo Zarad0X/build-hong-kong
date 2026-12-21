@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 香港仔避風塘
+
+[香港仔避風塘](https://zarad0x.github.io/build-hong-kong/?building=aberdeen-shelter)按 2015–2026 年現況重現長約 276 米的香港仔海濱公園與避風塘核心岸段（1992 年啟用、2013–2015 年景觀改善）。[街渡與舢舨浮躉](https://zarad0x.github.io/build-hong-kong/?building=aberdeen-shelter&view=pontoons)與[大帆船觀景台](https://zarad0x.github.io/build-hong-kong/?building=aberdeen-shelter&view=deck)呈現西端魚類批發市場東翼拍賣大棚、鴨脷洲街渡與觀光舢舨浮躉及中式帆船木桅觀景台；[青銅漁民與梯級](https://zarad0x.github.io/build-hong-kong/?building=aberdeen-shelter&view=fisherman)、[象棋亭與長廊](https://zarad0x.github.io/build-hong-kong/?building=aberdeen-shelter&view=chess)與[漁船與木製街渡](https://zarad0x.github.io/build-hong-kong/?building=aberdeen-shelter&view=fleet)涵蓋漁船涼亭、青銅斗笠漁民雕塑、翠華渡輪碼頭及灣內拖網漁船與住家艇。木製拖網漁船船體、觀光舢舨與街渡船體、漁船造型弧頂涼亭、大帆船木桅雕塑及青銅斗笠漁民雕塑（共 37 件實例）由 Blender 製作，近看地圖和單體均可見到。洗手間與浮躉內艙以外殼近似，象棋亭細字與浮雕牆採程序紋理近似，批發市場西側留待底圖承接。見[製作筆記](../studio/landmarks/aberdeen-shelter.md)。

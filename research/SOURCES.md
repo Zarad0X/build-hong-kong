@@ -850,3 +850,24 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 香港仔避風塘 · `aberdeen-shelter`
+
+- [香港仔海濱公園大帆船觀景台與漁船涼亭（2026）](<https://commons.wikimedia.org/wiki/File:Aberdeen_Promenade_22-05-2026(2).jpg>)
+- [香港仔海濱公園象棋亭實景（2021）](<https://commons.wikimedia.org/wiki/File:A_Chinese_chess_house_in_Aberdeen,_Hong_Kong.jpg>)
+- [香港仔海濱公園青銅漁民雕塑與指示牌（2015）](<https://commons.wikimedia.org/wiki/File:Aberdeen_Promenade_Scuplture_201508.jpg>)
+- [鴨脷洲街渡浮躉與往鴨脷洲大街招牌（2009）](<https://commons.wikimedia.org/wiki/File:HK_Aberdeen_Promenade_Ferry_Pier_2_Ap_Lei_Chau_Main_Street_1.JPG>)
+- [香港仔往鴨脷洲木製街渡與避風塘漁船（2017）](<https://commons.wikimedia.org/wiki/File:A142027_Aberdeen_to_Ap_Lei_Chau_Kaito_08-06-2017.jpg>)
+- [香港仔翠華船務南丫島及蒲台島碼頭（2019）](<https://commons.wikimedia.org/wiki/File:Aberdeen_Promenade_Tsui_Wah_Ferry_board_01-11-2019.jpg>)
+- [地政總署航空正射影像（香港仔避風塘）](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+- [香港仔海濱公園與各碼頭 OSM 輪廓](<https://www.openstreetmap.org/way/51801673>)
+- [香港仔海濱公園兒童遊樂場與漁民雕塑（2026）](<https://commons.wikimedia.org/wiki/File:Aberdeen_Promenade_22-05-2026(1).jpg>)
+- [香港仔海濱公園象棋亭正面及室內（2015）](<https://commons.wikimedia.org/wiki/File:Aberdeen_Promenade_Chess_Pavilion_201508.jpg>)
+- [香港仔海濱公園長廊、浮雕牆與燈柱（2015）](<https://commons.wikimedia.org/wiki/File:Aberdeen_Promenade_201508.jpg>)
+- [香港仔舢舨公司浮躉碼頭（2009）](<https://commons.wikimedia.org/wiki/File:HK_Aberdeen_Promenade_Sampan_Services_Pier.JPG>)
+- [翠華船務海濱拱門招牌與船期表（2009）](<https://commons.wikimedia.org/wiki/File:HK_Aberdeen_Promenade_Tsui_Wah_Ferry_Piers_2_Lamma_Island_a.jpg>)
+- [香港仔觀光舢舨與登岸梯級實景（2011）](<https://commons.wikimedia.org/wiki/File:Sightseeing_Sampan.jpg>)
+- [香港仔避風塘拖網漁船與住家艇（2014）](<https://commons.wikimedia.org/wiki/File:Aberdeen_Harbour_Fishing_Boats.jpg>)
+- [香港仔魚類批發市場實景（2011）](<https://commons.wikimedia.org/wiki/File:Aberdeen_Wholesale_Fish_Market.jpg>)
+- [香港仔海濱公園夜景與風帆遮陽棚（2015）](<https://commons.wikimedia.org/wiki/File:Aberdeen_HONG_KONG_-_panoramio.jpg>)
+- [香港仔避風塘碼頭夜景（2013）](<https://commons.wikimedia.org/wiki/File:HK_aberdeen_harbour_at_night.jpg>)

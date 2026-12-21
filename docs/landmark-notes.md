@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 香港美利酒店
+
+[香港美利酒店](https://zarad0x.github.io/build-hong-kong/?building=the-murray)重現中環紅棉路 22 號由工務司署 Ron Phillips 建於 1969 年、2018 年經福斯特建築事務所（Foster + Partners）活化為豪華酒店的前政府總部美利大廈。[拱廊與前庭](https://zarad0x.github.io/build-hong-kong/?building=the-murray&view=arches)與[古樹節果決明](https://zarad0x.github.io/build-hong-kong/?building=the-murray&view=tree)呈現 22 道三層高純白拱廊、弧形車道與紅棉路前庭百年古樹名木節果決明；[斜向深凹方窗](https://zarad0x.github.io/build-hong-kong/?building=the-murray&view=facade)及[天台 Popinjays](https://zarad0x.github.io/build-hong-kong/?building=the-murray&view=rooftop)還原立面 924 扇 45° 斜向深凹防曬方窗與頂層玻璃銅框天台餐廳。三層高弧形拱廊單元、四角切角拱柱墩、長短面斜向深凹方窗模組、百年節果決明老幹枝幹及天台 Popinjays 屋頂冠與天窗鼓（共 952 件實例）由 Blender 製作，近看地圖和單體均可見到。客房隔間、地下停車場及 UG/F 餐廳細部僅建至幕牆及入口可見深度。見[製作筆記](../studio/landmarks/the-murray.md)。

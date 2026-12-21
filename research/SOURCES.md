@@ -850,3 +850,13 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 香港美利酒店 · `the-murray`
+
+- [福斯特建築事務所美利酒店項目檔案](<https://www.fosterandpartners.com/projects/the-murray/>)
+- [香港美利酒店官方建築與古樹檔案](<https://www.niccolohotels.com/en/the-murray-hong-kong>)
+- [美利大廈 OSM 輪廓（way/85320844）](<https://www.openstreetmap.org/way/85320844>)
+- [地政總署正射航拍與數碼地圖](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+- [維基共享美利大廈全景與四十五度窗實景](<https://commons.wikimedia.org/wiki/File:Murray_Building.jpg>)
+- [維基共享美利酒店拱廊、前庭與節果決明實景](<https://commons.wikimedia.org/wiki/Category:The_Murray,_Hong_Kong>)
+- [維基共享美利酒店節果決明花期實景（2021）](<https://commons.wikimedia.org/wiki/Category:Cassia_javanica_at_The_Murray>)

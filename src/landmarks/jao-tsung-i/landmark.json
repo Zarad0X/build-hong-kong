@@ -1,0 +1,60 @@
+{
+  "id": "jao-tsung-i",
+  "name": "饒宗頤文化館",
+  "short": "饒宗頤文化館",
+  "english": "Jao Tsung-I Academy",
+  "district": "荔枝角",
+  "year": 1924,
+  "builder": "buildJaoTsungI",
+  "order": 990,
+  "builtBy": "bclz19",
+  "coordinates": [114.14218, 22.33818],
+  "pinCoordinates": [114.14080, 22.33645],
+  "heading": 47.8,
+  "height": 40,
+  "breadth": 178,
+  "color": "#b4624c",
+  "shape": "依荔枝角山崗分下、中、上三區階梯式排布的百年三級歷史建築群：下區為紅磚白瓦單層藝術館與保育館環抱「天光雲影」荷花池、三石與饒宗頤銅像；中區六座兩層白灰紅磚雙坡黑瓦樓房與玻璃天幕中庭沿山坡遞升；上區五座「翠雅山房」旅舍坐落林蔭山脊，貫以紅磚升降機塔、古石牆、舊更亭與古焚化爐。",
+  "credit": "前荔枝角醫院（1910–1924 · 三級歷史建築）· 荔枝角青山道 800 號 · 2014 年全面活化為饒宗頤文化館",
+  "sources": [
+    ["古諮會歷史建築簡要（第 845 項 · 前荔枝角醫院）", "https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/845_Appraisal_En.pdf"],
+    ["饒宗頤文化館官方網頁與園區指南", "https://www.jtia.hk/"],
+    ["翠雅山房（上區文物旅館）官方網頁", "https://www.heritagelodgehk.com/"],
+    ["下區藝術館、保育館與荷花池全景（2014）", "https://commons.wikimedia.org/wiki/File:%E8%8D%94%E6%9E%9D%E8%A7%92%E9%86%AB%E9%99%A2.JPG"],
+    ["下區青山道入口、藝術館與荷花池實景（2012）", "https://commons.wikimedia.org/wiki/File:Jao_Tsung-I_Academy,_Lai_Chi_Kok_(Hong_Kong).jpg"],
+    ["中區天幕中庭與紅磚立面實景（2014）", "https://commons.wikimedia.org/wiki/File:Jao_Tsung-I_Academy,_Skylight_Atrium,_Middle_Zone_(Hong_Kong).jpg"],
+    ["地政總署 1:1000 數碼地圖及園區輪廓", "https://www.openstreetmap.org/way/186494535"]
+  ],
+  "views": [
+    ["orbit", "三區山崗鳥瞰"],
+    ["entrance", "青山道入口與藝術館"],
+    ["courtyard", "下區荷花池與保育館"],
+    ["middle", "中區階梯瓦屋群"],
+    ["atrium", "中區天幕中庭"],
+    ["upper", "上區翠雅山房"],
+    ["roofs", "三區屋頂俯視"],
+    ["night", "夜色饒館與荷花池"]
+  ],
+  "scenery": ["jao-tsung-i_ground"],
+  "shadows": true,
+  "closeUp": [110, 30, 78],
+  "azimuth": 0.12,
+  "focusZoom": 16.05,
+  "pinBearing": 38,
+  "mapShot": [6, 18, 42, 54, 17.55, 17.0],
+  "viewerLight": {
+    "study": true,
+    "follow": "xz",
+    "bias": 0.02,
+    "reach": {
+      "*": 92,
+      "orbit": 112,
+      "entrance": 36,
+      "courtyard": 34,
+      "middle": 64,
+      "atrium": 32,
+      "upper": 58,
+      "roofs": 105
+    }
+  }
+}

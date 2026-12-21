@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 饒宗頤文化館
+
+[饒宗頤文化館](https://zarad0x.github.io/build-hong-kong/?building=jao-tsung-i)按 2014–2019 年活化後現況，重現荔枝角青山道 800 號佔地約 32,000 平方米的三級歷史建築前荔枝角醫院（1910–1924 年）下、中、上三區階梯建築群。[青山道入口與藝術館](https://zarad0x.github.io/build-hong-kong/?building=jao-tsung-i&view=entrance)與[下區荷花池與保育館](https://zarad0x.github.io/build-hong-kong/?building=jao-tsung-i&view=courtyard)呈現下區紅磚白瓦單層藝術館與鑄鐵柱廊保育館、「天光雲影」荷花池、三石與饒宗頤銅像；[中區階梯瓦屋群](https://zarad0x.github.io/build-hong-kong/?building=jao-tsung-i&view=middle)、[中區天幕中庭](https://zarad0x.github.io/build-hong-kong/?building=jao-tsung-i&view=atrium)及[上區翠雅山房](https://zarad0x.github.io/build-hong-kong/?building=jao-tsung-i&view=upper)涵蓋中區六座雙坡黑瓦樓房、玻璃天幕中庭、上區五座翠雅山房旅舍、紅磚升降機塔及古焚化爐。山牆半圓百葉通風罩、紅磚弧拱窗券、殖民鑄鐵遊廊柱、饒宗頤立姿銅像、三顆園景巨石、立體荷花叢及古焚化爐（共 104 件實例）由 Blender 製作，近看地圖和單體均可見到。三區台地標高依 1:1000 等高線與照片校準，背坡窗格對稱推定，不含館內展品。見[製作筆記](../studio/landmarks/jao-tsung-i.md)。

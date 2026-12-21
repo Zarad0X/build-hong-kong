@@ -850,3 +850,22 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 饒宗頤文化館 · `jao-tsung-i`
+
+- [古諮會歷史建築簡要（第 845 項 · 前荔枝角醫院）](<https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/845_Appraisal_En.pdf>)
+- [饒宗頤文化館官方網頁與園區指南](<https://www.jtia.hk/>)
+- [翠雅山房（上區文物旅館）官方網頁](<https://www.heritagelodgehk.com/>)
+- [下區藝術館、保育館與荷花池全景（2014）](<https://commons.wikimedia.org/wiki/File:%E8%8D%94%E6%9E%9D%E8%A7%92%E9%86%AB%E9%99%A2.JPG>)
+- [下區青山道入口、藝術館與荷花池實景（2012）](<https://commons.wikimedia.org/wiki/File:Jao_Tsung-I_Academy,_Lai_Chi_Kok_(Hong_Kong).jpg>)
+- [中區天幕中庭與紅磚立面實景（2014）](<https://commons.wikimedia.org/wiki/File:Jao_Tsung-I_Academy,_Skylight_Atrium,_Middle_Zone_(Hong_Kong).jpg>)
+- [地政總署 1:1000 數碼地圖及園區輪廓](<https://www.openstreetmap.org/way/186494535>)
+- [下區中庭天光雲影與保育館柱廊實景（2012）](<https://commons.wikimedia.org/wiki/File:Jao_Tsung-I_Academy_(Hong_Kong).jpg>)
+- [下區入口銅牌與山崗視角實景（2014）](<https://commons.wikimedia.org/wiki/File:Jao_tsung_i_academy.jpg>)
+- [園區平面導覽牌與舊更亭實景（2012）](<https://commons.wikimedia.org/wiki/File:Jao_Tsung-I_Academy,_Layout_Map_(Hong_Kong).jpg>)
+- [舊更亭紅磚花崗岩角石與古石牆實景（2012）](<https://commons.wikimedia.org/wiki/File:Jao_Tsung-I_Academy,_Old_Guard_Room_(Hong_Kong).jpg>)
+- [中區 J 座外置白樓梯與座號立牌實景（2014）](<https://commons.wikimedia.org/wiki/File:Lai_Chi_Kok,_Hong_Kong_-_panoramio_(8).jpg>)
+- [中區雙坡黑瓦頂、半圓山牆通風窗與級聯佈局實景（2014）](<https://commons.wikimedia.org/wiki/File:Lai_Chi_Kok,_Hong_Kong_-_panoramio_(11).jpg>)
+- [古焚化爐紅磚煙囪與鐵爐門實景（2014）](<https://commons.wikimedia.org/wiki/File:Lai_Chi_Kok,_Hong_Kong_-_panoramio_(13).jpg>)
+- [下區藝術館與保育館銅牌近照（2019）](<https://commons.wikimedia.org/wiki/File:HK_SSP_%E6%B7%B1%E6%B0%B4%E5%9F%97_Sham_Shui_Po_%E8%8D%94%E6%9E%9D%E8%A7%92_Lai_Chi_Kok_%E9%A5%92%E5%AE%97%E9%A0%A4%E6%96%87%E5%8C%96%E9%A4%A8_Jao_Tsung-I_Academy_February_2019_SSG_02.jpg>)
+- [青山道路牌、荔枝角醫院舊牌與九巴站實景（2012–2014）](<https://commons.wikimedia.org/wiki/File:Castle_Peak_Road_near_Jao_Tsung-I_Academy_(Hong_Kong).jpg>)

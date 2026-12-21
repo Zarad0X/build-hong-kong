@@ -4886,6 +4886,64 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "jao-tsung-i",
+   "name_zh": "饒宗頤文化館",
+   "name_en": "Jao Tsung-I Academy",
+   "status": "draft",
+   "longitude": 114.14218,
+   "latitude": 22.33818,
+   "model_heading_degrees": 47.8,
+   "sources": [
+    {
+     "label": "古諮會歷史建築簡要（第 845 項 · 前荔枝角醫院）",
+     "url": "https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/845_Appraisal_En.pdf",
+     "kind": "pdf"
+    },
+    {
+     "label": "饒宗頤文化館官方網頁與園區指南",
+     "url": "https://www.jtia.hk/",
+     "kind": "page"
+    },
+    {
+     "label": "翠雅山房（上區文物旅館）官方網頁",
+     "url": "https://www.heritagelodgehk.com/",
+     "kind": "page"
+    },
+    {
+     "label": "下區藝術館、保育館與荷花池全景（2014）",
+     "url": "https://commons.wikimedia.org/wiki/File:%E8%8D%94%E6%9E%9D%E8%A7%92%E9%86%AB%E9%99%A2.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "下區青山道入口、藝術館與荷花池實景（2012）",
+     "url": "https://commons.wikimedia.org/wiki/File:Jao_Tsung-I_Academy,_Lai_Chi_Kok_(Hong_Kong).jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "中區天幕中庭與紅磚立面實景（2014）",
+     "url": "https://commons.wikimedia.org/wiki/File:Jao_Tsung-I_Academy,_Skylight_Atrium,_Middle_Zone_(Hong_Kong).jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地政總署 1:1000 數碼地圖及園區輪廓",
+     "url": "https://www.openstreetmap.org/way/186494535",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Jao_Tsung-I_Academy_(Hong_Kong).jpg",
+    "https://commons.wikimedia.org/wiki/File:Jao_tsung_i_academy.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jao_Tsung-I_Academy,_Layout_Map_(Hong_Kong).jpg",
+    "https://commons.wikimedia.org/wiki/File:Jao_Tsung-I_Academy,_Old_Guard_Room_(Hong_Kong).jpg",
+    "https://commons.wikimedia.org/wiki/File:Lai_Chi_Kok,_Hong_Kong_-_panoramio_(8).jpg",
+    "https://commons.wikimedia.org/wiki/File:Lai_Chi_Kok,_Hong_Kong_-_panoramio_(11).jpg",
+    "https://commons.wikimedia.org/wiki/File:Lai_Chi_Kok,_Hong_Kong_-_panoramio_(13).jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_SSP_%E6%B7%B1%E6%B0%B4%E5%9F%97_Sham_Shui_Po_%E8%8D%94%E6%9E%9D%E8%A7%92_Lai_Chi_Kok_%E9%A5%92%E5%AE%97%E9%A0%A4%E6%96%87%E5%8C%96%E9%A4%A8_Jao_Tsung-I_Academy_February_2019_SSG_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Castle_Peak_Road_near_Jao_Tsung-I_Academy_(Hong_Kong).jpg"
+   ]
   }
  ]
 }

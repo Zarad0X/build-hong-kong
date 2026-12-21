@@ -1,0 +1,52 @@
+{
+  "id": "po-lin",
+  "name": "寶蓮禪寺",
+  "short": "寶蓮禪寺",
+  "english": "Po Lin Monastery",
+  "district": "大嶼山・昂坪",
+  "year": 1906,
+  "builder": "buildPoLin",
+  "order": 1080,
+  "coordinates": [113.907887,22.2555017],
+  "heading": 86.95,
+  "height": 39,
+  "breadth": 128,
+  "color": "#d68536",
+  "shape": "昂坪中軸宮殿式佛寺建築群，由沖天石牌坊、拱門韋馱殿、鐘鼓樓中庭、雙重簷大雄寶殿層層抬升至四重簷宋式萬佛寶殿。",
+  "credit": "寶蓮禪寺 · 1906年創建 · 大雄寶殿1970 · 萬佛寶殿2014",
+  "builtBy": "bclz19",
+  "sources": [
+    ["寶蓮禪寺官方建築簡介","https://www.plm.org.hk/eng/temple.php"],
+    ["大雄寶殿平面輪廓","https://www.openstreetmap.org/way/46486825"],
+    ["萬佛寶殿平面輪廓","https://www.openstreetmap.org/way/486775882"],
+    ["全寺高角度全景（2017）","https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_234.jpg"],
+    ["大雄寶殿與庭院香爐實景","https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E6%98%82%E5%9D%AA_Ngong_Ping_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E5%AF%B6%E8%93%AE%E7%A6%AA%E5%AF%BA_Po_Lin_Monastery_%E5%A4%A7%E9%9B%84%E5%AF%B6%E6%AE%BF_Hall_of_Great_Hero_April_2023_Px3_01.jpg"],
+    ["韋馱殿立面與牌匾實景","https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E6%98%82%E5%9D%AA_Ngong_Ping_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E5%AF%B6%E8%93%AE%E7%A6%AA%E5%AF%BA_Po_Lin_Monastery_%E9%9F%8B%E9%A6%B1%E6%AE%BF_Welto_Temple_April_2023_Px3_01.jpg"],
+    ["石牌坊實景","https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E6%98%82%E5%9D%AA_Ngong_Ping_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E5%AF%B6%E8%93%AE%E7%A6%AA%E5%AF%BA_Po_Lin_Monastery_Chinese_Stone_Gate_April_2023_Px3_Di_Tan.jpg"]
+  ],
+  "views": [
+    ["overview","全寺中軸"],
+    ["archway","山門牌坊"],
+    ["weituo","韋馱殿"],
+    ["courtyard","中庭與鐘鼓樓"],
+    ["main","大雄寶殿"],
+    ["wanfo","萬佛寶殿"],
+    ["roofs","琉璃重簷與脊飾"],
+    ["rear","東側與背立面"],
+    ["night","夜間點燈"]
+  ],
+  "scenery": ["po_lin_ground","po_lin_planting","po_lin_night"],
+  "shadows": true,
+  "viewerLight": {
+    "study": true,
+    "bias": 0.045,
+    "reach": {"*": 78, "overview": 115, "roofs": 96, "rear": 98},
+    "follow": "xz"
+  },
+  "closeUp": [56,30,78],
+  "azimuth": 0.56,
+  "focusZoom": 16.75,
+  "pinBearing": 68,
+  "pinCoordinates": [113.90730,22.25525],
+  "mapShot": [10,20,68,54,17.4]
+}

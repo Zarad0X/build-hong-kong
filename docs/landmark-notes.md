@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 寶蓮禪寺
+
+[寶蓮禪寺](https://zarad0x.github.io/build-hong-kong/?building=po-lin)重現大嶼山昂坪始建於 1906 年、涵蓋 1970 年大雄寶殿及 2014 年萬佛寶殿的中軸宮殿式佛寺建築群，並與東鄰天壇大佛地標精確退讓零重疊。[山門牌坊](https://zarad0x.github.io/build-hong-kong/?building=po-lin&view=archway)、[韋馱殿](https://zarad0x.github.io/build-hong-kong/?building=po-lin&view=weituo)與[中庭與鐘鼓樓](https://zarad0x.github.io/build-hong-kong/?building=po-lin&view=courtyard)依中軸展現四柱三間沖天石牌坊、七寶蓮池、下層拱門韋馱殿、銅寶鼎香爐與左右鐘鼓樓；[大雄寶殿](https://zarad0x.github.io/build-hong-kong/?building=po-lin&view=main)及[萬佛寶殿](https://zarad0x.github.io/build-hong-kong/?building=po-lin&view=wanfo)呈現雙重簷大雄寶殿與後方四重簷宋式萬佛寶殿。屋脊鴟吻龍吻、六角亭頂銅寶鼎香爐、八角石雕盤龍柱、須彌座石獅子及八瓣束腰蓮花柱頭（共 225 件實例）由 Blender 製作，近看地圖和單體均可見到。山門石牌坊為避讓天壇大佛地壇地形而沿中軸微調至祈福廣場口，萬佛寶殿正東背面與齋堂北外牆缺近照而採對稱推估。見[製作筆記](../studio/landmarks/po-lin.md)。

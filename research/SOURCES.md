@@ -850,3 +850,22 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 寶蓮禪寺 · `po-lin`
+
+- [寶蓮禪寺官方建築簡介](<https://www.plm.org.hk/eng/temple.php>)
+- [大雄寶殿平面輪廓](<https://www.openstreetmap.org/way/46486825>)
+- [萬佛寶殿平面輪廓](<https://www.openstreetmap.org/way/486775882>)
+- [全寺高角度全景（2017）](<https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_234.jpg>)
+- [大雄寶殿與庭院香爐實景](<https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E6%98%82%E5%9D%AA_Ngong_Ping_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E5%AF%B6%E8%93%AE%E7%A6%AA%E5%AF%BA_Po_Lin_Monastery_%E5%A4%A7%E9%9B%84%E5%AF%B6%E6%AE%BF_Hall_of_Great_Hero_April_2023_Px3_01.jpg>)
+- [韋馱殿立面與牌匾實景](<https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E6%98%82%E5%9D%AA_Ngong_Ping_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E5%AF%B6%E8%93%AE%E7%A6%AA%E5%AF%BA_Po_Lin_Monastery_%E9%9F%8B%E9%A6%B1%E6%AE%BF_Welto_Temple_April_2023_Px3_01.jpg>)
+- [石牌坊實景](<https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E6%98%82%E5%9D%AA_Ngong_Ping_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E5%AF%B6%E8%93%AE%E7%A6%AA%E5%AF%BA_Po_Lin_Monastery_Chinese_Stone_Gate_April_2023_Px3_Di_Tan.jpg>)
+- [韋馱殿平面輪廓](<https://www.openstreetmap.org/way/46486833>)
+- [鐘鼓樓與廂房輪廓](<https://www.openstreetmap.org/way/114127061>)
+- [大雄寶殿石階與法輪柱](<https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E6%98%82%E5%9D%AA_Ngong_Ping_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E5%AF%B6%E8%93%AE%E7%A6%AA%E5%AF%BA_Po_Lin_Monastery_%E5%A4%A7%E9%9B%84%E5%AF%B6%E6%AE%BF_Hall_of_Great_Hero_April_2023_Px3_02.jpg>)
+- [大雄寶殿龍柱近照](<https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E6%98%82%E5%9D%AA_Ngong_Ping_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E5%AF%B6%E8%93%AE%E7%A6%AA%E5%AF%BA_Po_Lin_Monastery_%E5%A4%A7%E9%9B%84%E5%AF%B6%E6%AE%BF_Hall_of_Great_Hero_%E9%BE%8D%E6%9F%B1_dragon_column_April_2023_Px3_01.jpg>)
+- [大雄寶殿殿內三寶佛](<https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E6%98%82%E5%9D%AA_Ngong_Ping_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E5%AF%B6%E8%93%AE%E7%A6%AA%E5%AF%BA_Po_Lin_Monastery_%E5%A4%A7%E9%9B%84%E5%AF%B6%E6%AE%BF_Hall_of_Great_Hero_April_2023_Px3_12.jpg>)
+- [萬佛寶殿正門與斗拱](<https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E6%98%82%E5%9D%AA_Ngong_Ping_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E5%AF%B6%E8%93%AE%E7%A6%AA%E5%AF%BA_Po_Lin_Monastery_%E8%90%AC%E4%BD%9B%E5%AF%B6%E6%AE%BF_Great_Hall_of_Ten_Thousand_Buddhas_April_2023_Px3_05.jpg>)
+- [地藏殿鐘樓實景](<https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E6%98%82%E5%9D%AA_Ngong_Ping_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E5%AF%B6%E8%93%AE%E7%A6%AA%E5%AF%BA_Po_Lin_Monastery_%E5%9C%B0%E8%97%8F%E6%AE%BF_%E9%90%98%E6%A8%93_Bell_Tower_April_2023_Px3_01.jpg>)
+- [白石蓮花柱頭近照](<https://commons.wikimedia.org/wiki/File:Baluster_1.JPG>)
+- [寶蓮禪寺庭院導覽圖](<https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E6%98%82%E5%9D%AA_Ngong_Ping_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E5%AF%B6%E8%93%AE%E7%A6%AA%E5%AF%BA_Po_Lin_Monastery_map_sign_April_2023_Px3.jpg>)

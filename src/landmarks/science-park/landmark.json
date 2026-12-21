@@ -1,0 +1,52 @@
+{
+  "id": "science-park",
+  "name": "香港科學園",
+  "short": "香港科學園",
+  "english": "Hong Kong Science Park",
+  "district": "沙田・白石角",
+  "year": 2010,
+  "builder": "buildHongKongSciencePark",
+  "order": 1060,
+  "coordinates": [114.211241,22.426512],
+  "pinCoordinates": [114.20952,22.42378],
+  "heading": 36.6,
+  "height": 43.1,
+  "breadth": 268,
+  "color": "#d4b06a",
+  "shape": "吐露港白石角海濱的創科園區第二期核心：高錕會議中心「金蛋」以傾斜金色陽極氧化鋁橢球懸架於六根斜撐巨柱之上，前臨議事廣場橢圓草坪與中央湖倒影池，左右由尚湖樓與浚湖樓傾斜白色格柵遮陽翼夾抱，連通海濱大樓、白色張拉膜露天劇場及白石角海濱長廊。",
+  "credit": "利安顧問（Leigh & Orange · 第二期 2007–2010）· 高錕會議中心「金蛋」",
+  "builtBy": "bclz19",
+  "sources": [
+    ["高錕會議中心「金蛋」與議事廣場實景","https://commons.wikimedia.org/wiki/File:Charles_K._Kao_Auditorium_201601.jpg"],
+    ["高錕會議中心中央湖倒影池與尚湖樓實景","https://commons.wikimedia.org/wiki/File:Hong_Kong_Science_Park_07-08-2026(1).jpg"],
+    ["高錕會議中心名稱石基標牌實景","https://commons.wikimedia.org/wiki/File:HK_Pak_Shek_Kok_Science_Park_Charles_K_Kao_Auditorium_name_sign_Nov-2012.jpg"],
+    ["科學園中央湖與尚湖樓波浪雨棚實景","https://commons.wikimedia.org/wiki/File:Science_Park_-_panoramio_-_chiyuen_(1).jpg"],
+    ["海濱露天劇場白色張拉膜棚頂與單車徑實景","https://commons.wikimedia.org/wiki/File:Hong_Kong_Science_Park_Forum_201504.jpg"],
+    ["白石角海濱長廊步道與反光燈柱實景","https://commons.wikimedia.org/wiki/File:Pak_Shek_Kok_Promenade_201504.jpg"],
+    ["地政總署數碼正射影像 API","https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"],
+    ["OpenStreetMap 高錕會議中心與第二期輪廓","https://www.openstreetmap.org/way/135716424"]
+  ],
+  "azimuth": 0.42,
+  "focusZoom": 15.10,
+  "pinBearing": 26,
+  "views": [
+    ["egg","金蛋與議事廣場"],
+    ["lake","中央湖倒影池"],
+    ["promenade","海濱長廊與露天劇場"],
+    ["lakeside","尚湖樓與浚湖樓"],
+    ["plaza","海濱中軸廣場"],
+    ["aerial","園區鳥瞰全景"],
+    ["roofs","正上方佈局"],
+    ["night","金蛋倒影夜景"]
+  ],
+  "closeUp": [56,30,78],
+  "scenery": ["sp_ground_and_water","sp_promenade_and_landscape","sp_night_lights"],
+  "shadows": true,
+  "mapShot": [0,-18,24,55,17.2],
+  "viewerLight": {
+    "study": true,
+    "follow": "xz",
+    "bias": 0.042,
+    "reach": {"*": 92, "aerial": 210, "roofs": 210, "egg": 62, "lake": 74, "promenade": 88, "lakeside": 70, "plaza": 105}
+  }
+}

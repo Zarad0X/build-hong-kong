@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "updated_on": "2026-12-20",
+ "updated_on": "2026-12-21",
  "lookup_notes": {
   "sources": "Selected publisher pages, drawings and galleries from the model register and modeling notes.",
   "reference_urls": "Other media and page URLs consulted while modelling. Third-party pages change over time and deep links may stop working.",
@@ -4885,6 +4885,69 @@
     "https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Reporting_Centre.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
+   ]
+  },
+  {
+   "id": "science-park",
+   "name_zh": "香港科學園",
+   "name_en": "Hong Kong Science Park",
+   "status": "draft",
+   "longitude": 114.211241,
+   "latitude": 22.426512,
+   "model_heading_degrees": 36.6,
+   "sources": [
+    {
+     "label": "高錕會議中心「金蛋」與議事廣場實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Charles_K._Kao_Auditorium_201601.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "高錕會議中心中央湖倒影池與尚湖樓實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Science_Park_07-08-2026(1).jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "高錕會議中心名稱石基標牌實景",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Pak_Shek_Kok_Science_Park_Charles_K_Kao_Auditorium_name_sign_Nov-2012.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "科學園中央湖與尚湖樓波浪雨棚實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Science_Park_-_panoramio_-_chiyuen_(1).jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "海濱露天劇場白色張拉膜棚頂與單車徑實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Science_Park_Forum_201504.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "白石角海濱長廊步道與反光燈柱實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Pak_Shek_Kok_Promenade_201504.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地政總署數碼正射影像 API",
+     "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+     "kind": "map"
+    },
+    {
+     "label": "OpenStreetMap 高錕會議中心與第二期輪廓",
+     "url": "https://www.openstreetmap.org/way/135716424",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Science_Park_Charles_K._Kao_Auditorium_201504.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_SciencePark_Auditorium.JPG",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Science_Park_07-08-2026(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Science_Park_07-08-2026(3).jpg",
+    "https://commons.wikimedia.org/wiki/File:HongKongSciencePark.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Science_Park_Phase_2_Lawn_201504.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Science_Park_Phase_2_Buildings_2011.JPG",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Science_Park_Central_Lake_201108.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pak_Shek_Kok_Promenade_View1_201601.jpg"
    ]
   }
  ]

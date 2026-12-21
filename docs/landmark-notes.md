@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 香港科學園
+
+[香港科學園](https://zarad0x.github.io/build-hong-kong/?building=science-park)以 1:1 OSM 與航拍座標重現沙田白石角吐露港海濱由利安顧問（Leigh & Orange）設計的科學園第二期核心（2007–2010 年）。[金蛋與議事廣場](https://zarad0x.github.io/build-hong-kong/?building=science-park&view=egg)與[中央湖倒影池](https://zarad0x.github.io/build-hong-kong/?building=science-park&view=lake)呈現 2010 年命名的傾斜金色陽極氧化鋁橢球高錕會議中心「金蛋」、六根斜撐巨柱、議事廣場橢圓草坪與中央湖；[尚湖樓與浚湖樓](https://zarad0x.github.io/build-hong-kong/?building=science-park&view=lakeside)及[海濱長廊與露天劇場](https://zarad0x.github.io/build-hong-kong/?building=science-park&view=promenade)涵蓋傾斜白色格柵遮陽翼辦公樓、海濱大樓、白色張拉膜露天劇場及白石角海濱長廊。金蛋分格橢球外殼、斜撐巨柱與樓梯核、露天劇場張拉膜頂與空間鋼桁架拱、波浪湖畔雨棚、不鏽鋼葉蝶雕塑及海濱反光碟燈柱（共 55 件實例）由 Blender 製作，近看地圖和單體均可見到。演講廳室內、雕塑署名及鄰樓次要機電按照片近似，科技大道西對面園區留待底圖銜接。見[製作筆記](../studio/landmarks/science-park.md)。

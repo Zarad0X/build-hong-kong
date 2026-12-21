@@ -850,3 +850,23 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 跑馬地馬場 · `happy-valley`
+
+- [香港賽馬會 · 跑馬地馬場](<https://entertainment.hkjc.com/entertainment/chinese/go-racing/happy-valley-racecourse.aspx>)
+- [地圖輪廓與設施](<https://www.openstreetmap.org/relation/8049451>)
+- [看台與跑道全景實景](<https://commons.wikimedia.org/wiki/File:HK_HappyValleyRaceCourse_PavilionStand2.JPG>)
+- [夜賽看台、亮相圈與大銀幕](<https://commons.wikimedia.org/wiki/File:Happy_Valley_Racecourse-001.jpg>)
+- [公眾入口玻璃天幕實景](<https://commons.wikimedia.org/wiki/File:Happy_Valley_Racecourse_Public_Entrance.jpg>)
+- [會員入口與電梯中庭實景](<https://commons.wikimedia.org/wiki/File:HK_HappyValleyRaceCourse_MemberEntrance.jpg>)
+- [快活看台街景與馬場招牌](<https://commons.wikimedia.org/wiki/File:Happy_Valley_Racecourse_21-08-2026.jpg>)
+- [三菱電機大銀幕規格](<https://www.mitsubishielectric.com/news/2016/1219-a.html>)
+- [Musco 跑馬地泛光燈升級](<https://www.musco.com/happy-valley-racecourse/>)
+- [維基百科 · 跑馬地馬場](<https://zh.wikipedia.org/wiki/%E8%B7%91%E9%A6%AC%E5%9C%B0%E9%A6%AC%E5%A0%B4>)
+- [賽道全景與泛光燈塔](<https://commons.wikimedia.org/wiki/File:HV_racecourse.jpg>)
+- [終點弧形夜賽俯視](<https://commons.wikimedia.org/wiki/File:Hongkongjockeyclub.jpg>)
+- [公眾入口與賽馬會端塔](<https://commons.wikimedia.org/wiki/File:HK_HappyValleyRaceCourse_PublicEntrance.jpg>)
+- [中場席入口古蹟拱廊](<https://commons.wikimedia.org/wiki/File:HK_HappyValleyRaceCourse_InfieldEntrance.JPG>)
+- [黃泥涌道電車軌與看台背牆](<https://commons.wikimedia.org/wiki/File:13-08-09-hongkong-by-RalfR-055.jpg>)
+- [西南高位鳥瞰與弧頂輪廓](<https://commons.wikimedia.org/wiki/File:Happy_Valley.jpg>)
+- [中場球場夜間泛光實景](<https://commons.wikimedia.org/wiki/File:HappyValleyRacetrackatNightHongKong.JPG>)

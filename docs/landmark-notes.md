@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 中環中心
+
+[中環中心](https://zarad0x.github.io/build-hong-kong/?building=the-center)以 1:1 真實尺度重現皇后大道中 99 號由劉榮廣伍振民建築師事務所（DLN）設計、1998 年落成的 73 層 346 米全鋼結構八角星形摩天大樓。[皇后大道中主入口](https://zarad0x.github.io/build-hong-kong/?building=the-center&view=podium)與[懸挑倒錐幕牆](https://zarad0x.github.io/build-hong-kong/?building=the-center&view=corbel)呈現 12 支不鏽鋼巨柱、八組 K 形斜撐、點支拉索玻璃大堂與四向 45° 懸挑倒金字塔；[廣場水池與銅牛](https://zarad0x.github.io/build-hong-kong/?building=the-center&view=plaza)、[長發花園玻璃廳](https://zarad0x.github.io/build-hong-kong/?building=the-center&view=garden)與[階梯塔冠與塔尖](https://zarad0x.github.io/build-hong-kong/?building=the-center&view=crown)涵蓋梁巨廷 2012 年《雙牛》銅雕、296° 圓形拉索玻璃廳、54 米鋼構塔尖及[夜間霓虹燈帶](https://zarad0x.github.io/build-hong-kong/?building=the-center&view=night)。鋼構格構塔尖、45° 懸挑倒金字塔底錐、基座 K 形斜撐、梁巨廷《雙牛》鑄銅雕塑及圓形拉索玻璃廳結構單元（共 42 件實例）由 Blender 製作，近看地圖和單體均可見到。屋頂凹坑細部機電與德輔道中北段低層按航拍與對稱推算，不含地庫內部。見[製作筆記](../studio/landmarks/the-center.md)。

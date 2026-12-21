@@ -850,3 +850,22 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 中環中心 · `the-center`
+
+- [塔樓全景與鋼構塔尖（2011）](<https://commons.wikimedia.org/wiki/File:The_Center_201108.jpg>)
+- [皇后大道中主立面與倒錐懸挑（2024）](<https://commons.wikimedia.org/wiki/File:The_Center,_Hong_Kong_(54182354570).jpg>)
+- [倒金字塔懸挑仰視（2010）](<https://commons.wikimedia.org/wiki/File:The_Centre,_Hong_Kong_-_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_(5234982554).jpg>)
+- [長發花園與圓形玻璃廳（2015）](<https://commons.wikimedia.org/wiki/File:The_Center_Cheung_Fat_Garden_2015.jpg>)
+- [廣場水池與梁巨廷雙牛銅雕（2014）](<https://commons.wikimedia.org/wiki/File:HK_Central_The_Center_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_square_pool_n_OX_sculpture_Sep-2014.JPG>)
+- [夜間彩色霓虹燈帶（2011）](<https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0_%E5%8A%A0%E5%86%95%E8%87%BA_%E5%A4%9C%E6%99%AFCoronation_Terrace_view_night_IFC_Feb-2011.JPG>)
+- [地政總署 Z19 航拍正射圖](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428393/228839.png>)
+- [OSM 塔樓與地塊輪廓](<https://www.openstreetmap.org/way/148228888>)
+- [堅道高位遠眺全棟（2011）](<https://commons.wikimedia.org/wiki/File:HK_Caine_Road_%E7%BF%B0%E5%BA%AD%E8%BB%92_Honor_Villa_18C_view_Central_Sept-2011_B_IFC_The_Center.jpg>)
+- [租庇利街東側入口招牌（2021）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%A7%9F%E5%BA%87%E5%88%A9%E8%A1%97_Jubilee_Street_The_Center_September_2021_SS2_003.jpg>)
+- [廣場全景與旗桿陣（2015）](<https://commons.wikimedia.org/wiki/File:The_Center_Plaza_201506.jpg>)
+- [主入口不鏽鋼凹凸飾板（2022）](<https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_main_entrance_Queen%27s_Road_Central_January_2022_Px3_01.jpg>)
+- [大堂內部墨綠雲石與扶手電梯（2014）](<https://commons.wikimedia.org/wiki/File:HK_Central_The_Center_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_lobby_hall_interior_Sep-2014_Queen%27s_Road.JPG>)
+- [大堂常設指示牌（2022）](<https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_entrance_signs_January_2022_Px3_01.jpg>)
+- [夜間塔尖金環與冠頂燈效](<https://commons.wikimedia.org/wiki/File:The_Center_lights.JPG>)
+- [CTBUH 結構與樓層資料](<https://www.skyscrapercenter.com/building/the-center/357>)

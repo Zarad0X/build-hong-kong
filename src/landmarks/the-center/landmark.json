@@ -1,0 +1,62 @@
+{
+  "id": "the-center",
+  "name": "中環中心",
+  "short": "中環中心",
+  "english": "The Center",
+  "district": "中環",
+  "year": 1998,
+  "builder": "buildTheCenter",
+  "order": 620,
+  "coordinates": [114.1547279, 22.2846136],
+  "heading": 33.55,
+  "height": 346,
+  "breadth": 86,
+  "color": "#6f8da0",
+  "shape": "73 層、346 米全鋼結構摩天大樓，平面以兩組互轉 45° 的 42.7 米正方形交疊成八角星形。四向凸出角塔於底座以倒金字塔幕牆懸挑，配不鏽鋼 K 形斜撐柱廊、圓形拉索玻璃大堂、長發花園、水池雙銅牛雕塑、階梯塔冠、透空鋼構塔尖及漸密彩色水平霓虹燈帶。",
+  "credit": "劉榮廣伍振民建築師事務所（DLN） · 1998 年 · 皇后大道中 99 號",
+  "builtBy": "bclz19",
+  "sources": [
+    ["塔樓全景與鋼構塔尖（2011）", "https://commons.wikimedia.org/wiki/File:The_Center_201108.jpg"],
+    ["皇后大道中主立面與倒錐懸挑（2024）", "https://commons.wikimedia.org/wiki/File:The_Center,_Hong_Kong_(54182354570).jpg"],
+    ["倒金字塔懸挑仰視（2010）", "https://commons.wikimedia.org/wiki/File:The_Centre,_Hong_Kong_-_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_(5234982554).jpg"],
+    ["長發花園與圓形玻璃廳（2015）", "https://commons.wikimedia.org/wiki/File:The_Center_Cheung_Fat_Garden_2015.jpg"],
+    ["廣場水池與梁巨廷雙牛銅雕（2014）", "https://commons.wikimedia.org/wiki/File:HK_Central_The_Center_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_square_pool_n_OX_sculpture_Sep-2014.JPG"],
+    ["夜間彩色霓虹燈帶（2011）", "https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0_%E5%8A%A0%E5%86%95%E8%87%BA_%E5%A4%9C%E6%99%AFCoronation_Terrace_view_night_IFC_Feb-2011.JPG"],
+    ["地政總署 Z19 航拍正射圖", "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428393/228839.png"],
+    ["OSM 塔樓與地塊輪廓", "https://www.openstreetmap.org/way/148228888"]
+  ],
+  "views": [
+    ["orbit", "中環中心全景"],
+    ["podium", "皇后大道中主入口"],
+    ["corbel", "懸挑倒錐幕牆"],
+    ["crown", "階梯塔冠與塔尖"],
+    ["plaza", "廣場水池與銅牛"],
+    ["garden", "長發花園玻璃廳"],
+    ["lobby", "玻璃大堂與電梯"],
+    ["night", "夜間霓虹燈帶"]
+  ],
+  "scenery": ["the-center_ground"],
+  "shadows": true,
+  "closeUp": [60, 30, 78],
+  "azimuth": 0.46,
+  "focusZoom": 15.65,
+  "pinBearing": -30,
+  "pinCoordinates": [114.15575, 22.28297],
+  "mapShot": [0, 14, 34, 56, 16.35, 15.6],
+  "viewerLight": {
+    "study": true,
+    "follow": "xyz",
+    "near": 8,
+    "far": 950,
+    "reach": {
+      "*": 85,
+      "orbit": 240,
+      "crown": 90,
+      "podium": 65,
+      "corbel": 55,
+      "plaza": 55,
+      "garden": 60,
+      "lobby": 45
+    }
+  }
+}

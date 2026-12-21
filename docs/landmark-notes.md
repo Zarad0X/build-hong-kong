@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 舊灣仔郵政局
+
+[舊灣仔郵政局](https://zarad0x.github.io/build-hong-kong/?building=old-wc-post)以 1993–2023 年環保署環境資源中心常設保育面貌為本，重現灣仔皇后大道東 221 號與灣仔峽道轉角 1912–1913 年興建、1915 年啟用的法定古蹟（香港現存最古老郵政局）。[正門台階與荷蘭山牆](https://zarad0x.github.io/build-hong-kong/?building=old-wc-post&view=entrance)與[灣仔峽道斜坡東牆](https://zarad0x.github.io/build-hong-kong/?building=old-wc-post&view=gaproad)呈現斜坡花崗岩基座、三面荷蘭式弧肩山牆、中式雙筒黑瓦頂、「環保軒」木匾楹聯及七石放射拱券窗；[後院青磚庭園與廊道](https://zarad0x.github.io/build-hong-kong/?building=old-wc-post&view=courtyard)還原青磚園牆、古石磨水景、老榕及室內 105 格紅色舊郵箱。荷蘭式弧肩山牆與壓頂、七石放射拱券、雙渦卷雕花窗台、殖民抹灰煙囪、英式鑄鐵消防栓及古石磨水景（共 24 件實例）由 Blender 製作，近看地圖和單體均可見到。各標高由實景比例反推，南山牆背面與非公開辦公細房依外貌推定或省略。見[製作筆記](../studio/landmarks/old-wc-post.md)。

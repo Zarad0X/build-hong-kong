@@ -850,3 +850,19 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 鶴咀燈塔 · `cape-daguilar`
+
+- [古蹟辦法定古蹟檔案](<https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_80/index.html>)
+- [古蹟辦界線圖則（HKM7688）](<https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_80.pdf>)
+- [正門粗琢石拱與 158 號實景（2021）](<https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse_Ph1.jpg>)
+- [鐵門幾何鐵花與石階實景（2021）](<https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse_ph2.jpg>)
+- [岬角懸崖與燈塔遠眺（2021）](<https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse_ph4.jpg>)
+- [地政總署數碼正射影像及底圖](<https://portal.csdi.gov.hk/>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/97700183>)
+- [古蹟辦正立面及燈室照片](<https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_80/index.html>)
+- [正門仰視與簷口實景（2021）](<https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse_ph3.jpg>)
+- [正門鐵花與高壓電力牌近照（2009）](<https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse2.JPG>)
+- [正門正面全貌與警告牌（2020）](<https://commons.wikimedia.org/wiki/File:Cape_d%27aguilar_lighthouse.jpg>)
+- [岬角斜視全景（2009）](<https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse1.JPG>)
+- [維基百科條目](<https://zh.wikipedia.org/wiki/%E9%B6%B4%E5%92%80%E7%87%88%E5%A1%94>)

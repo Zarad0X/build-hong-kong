@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 鶴咀燈塔
+
+[鶴咀燈塔](https://zarad0x.github.io/build-hong-kong/?building=cape-daguilar)按 2020–2025 年保育及自動化運作現況，重現石澳鶴咀半島東南岬角 1875 年啟用、2006 年列為法定古蹟的 9.7 米白色圓筒花崗石燈塔（香港現存最古老燈塔、海事處 158 號燈塔）。[拱門與鐵花](https://zarad0x.github.io/build-hong-kong/?building=cape-daguilar&view=doorway)與[幾何鐵花近景](https://zarad0x.github.io/build-hong-kong/?building=cape-daguilar&view=fanlight)細緻呈現三層粗琢花崗石底座、吉布斯拱形粗石門框、雙扇白漆鐵門與維多利亞幾何卷草鐵花門楣；[塔頂燈室](https://zarad0x.github.io/build-hong-kong/?building=cape-daguilar&view=lantern)及[護土石牆](https://zarad0x.github.io/build-hong-kong/?building=cape-daguilar&view=terrace)還原三層出挑古典石簷口、1975 年自動化十一環菲涅耳燈具、約 260 平方米白縫毛石護土石台及海蝕花崗岩岬角。粗琢塔座、吉布斯石門框、幾何鐵花門楣、古典石簷口、十一環燈籠架及海蝕岬角基岩（共 6 件整體實例）由 Blender 製作，近看地圖和單體均可見到。不對外開放之塔內螺旋石梯未建室內，北側崖岩層理與灌叢按遠景與地政底圖近似。見[製作筆記](../studio/landmarks/cape-daguilar.md)。

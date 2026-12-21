@@ -4886,6 +4886,61 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "cape-daguilar",
+   "name_zh": "鶴咀燈塔",
+   "name_en": "Cape D'Aguilar Lighthouse",
+   "status": "draft",
+   "longitude": 114.2591412,
+   "latitude": 22.208987,
+   "model_heading_degrees": 277,
+   "sources": [
+    {
+     "label": "古蹟辦法定古蹟檔案",
+     "url": "https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_80/index.html",
+     "kind": "page"
+    },
+    {
+     "label": "古蹟辦界線圖則（HKM7688）",
+     "url": "https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_80.pdf",
+     "kind": "pdf"
+    },
+    {
+     "label": "正門粗琢石拱與 158 號實景（2021）",
+     "url": "https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse_Ph1.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "鐵門幾何鐵花與石階實景（2021）",
+     "url": "https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse_ph2.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "岬角懸崖與燈塔遠眺（2021）",
+     "url": "https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse_ph4.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地政總署數碼正射影像及底圖",
+     "url": "https://portal.csdi.gov.hk/",
+     "kind": "map"
+    },
+    {
+     "label": "地圖輪廓",
+     "url": "https://www.openstreetmap.org/way/97700183",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_80/index.html",
+    "https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse_ph3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse2.JPG",
+    "https://commons.wikimedia.org/wiki/File:Cape_d%27aguilar_lighthouse.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse1.JPG",
+    "https://zh.wikipedia.org/wiki/%E9%B6%B4%E5%92%80%E7%87%88%E5%A1%94"
+   ]
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "updated_on": "2026-12-20",
+ "updated_on": "2026-12-21",
  "lookup_notes": {
   "sources": "Selected publisher pages, drawings and galleries from the model register and modeling notes.",
   "reference_urls": "Other media and page URLs consulted while modelling. Third-party pages change over time and deep links may stop working.",
@@ -4885,6 +4885,64 @@
     "https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Reporting_Centre.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
+   ]
+  },
+  {
+   "id": "tsz-shan",
+   "name_zh": "慈山寺",
+   "name_en": "Tsz Shan Monastery",
+   "status": "draft",
+   "longitude": 114.20619,
+   "latitude": 22.47425,
+   "model_heading_degrees": -48.5,
+   "sources": [
+    {
+     "label": "OpenStreetMap 慈山寺園區與殿宇輪廓",
+     "url": "https://www.openstreetmap.org/way/169791764",
+     "kind": "map"
+    },
+    {
+     "label": "OpenStreetMap 觀音像與大雄寶殿平面",
+     "url": "https://www.openstreetmap.org/way/169791755",
+     "kind": "map"
+    },
+    {
+     "label": "慈山寺官方建築與觀音聖像資料",
+     "url": "https://www.tszshan.org/home/new/zh-hk/",
+     "kind": "page"
+    },
+    {
+     "label": "Wikimedia Commons · 76米素白觀音像與慈悲道",
+     "url": "https://commons.wikimedia.org/wiki/File:Statue_of_Guanyin_in_Tsz_Shan_Monastery_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "Wikimedia Commons · 大雄寶殿、長明燈與觀音像",
+     "url": "https://commons.wikimedia.org/wiki/File:Tsz_Shan_Monastery_-_Upper_courtyard_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "Wikimedia Commons · 普門、洛迦池與觀音聖像",
+     "url": "https://commons.wikimedia.org/wiki/File:Tsz_Shan_Monastery_-_Upper_courtyard_12.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "Wikimedia Commons · 彌勒殿、山門與虎門實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Tsz_Shan_Monastery_-_Lower_courtyard_02.jpg",
+     "kind": "photo_or_gallery"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://zh.wikipedia.org/wiki/%E6%85%88%E5%B1%B1%E5%AF%BA",
+    "https://commons.wikimedia.org/wiki/File:Statue_of_Guanyin_in_Tsz_Shan_Monastery_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Goddess_of_Mercy_-_%E6%85%88_%E5%B1%B1_%E5%AF%BA,%E9%A6%99%E6%B8%AF_-_Hong_Kong.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tsz_Shan_Monastery_-_Upper_courtyard_34.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tsz_Shan_Monastery_-_Upper_courtyard_33.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong,_New_Territories,_Ting_Kok,_Tsz_Shan_Monastery.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tsz_Shan_Monastery_-_Main_Gate_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tsz_Shan_Monastery.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tsz_Shan_Monastery_-_Upper_courtyard_19.jpg"
    ]
   }
  ]

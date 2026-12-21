@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 慈山寺
+
+[慈山寺](https://zarad0x.github.io/build-hong-kong/?building=tsz-shan)重現大埔洞梓普門路八十八號由何培斌教授任建築設計顧問、2015 年開放的依山仿盛唐佛教寺院群與觀音園區。[山門與虎門](https://zarad0x.github.io/build-hong-kong/?building=tsz-shan&view=maingate)、[大庭院與長明燈](https://zarad0x.github.io/build-hong-kong/?building=tsz-shan&view=courtyard)與[大雄寶殿](https://zarad0x.github.io/build-hong-kong/?building=tsz-shan&view=mainhall)沿山勢依次展現虎門、懸山頂山門與雙金剛力士、歡喜地、彌勒殿、鐘鼓樓、青銅唐式長明燈、藏經閣及七開間單簷廡殿頂大雄寶殿；[普門與洛迦池](https://zarad0x.github.io/build-hong-kong/?building=tsz-shan&view=universal)、[慈悲道與供水盂](https://zarad0x.github.io/build-hong-kong/?building=tsz-shan&view=compassion)及[觀音聖像](https://zarad0x.github.io/build-hong-kong/?building=tsz-shan&view=guanyin)呈現象牙白 76 米青銅觀音聖像、三層蓮台、鏡面洛迦池與千處應供水盂。76 米觀音聖像、三層青銅蓮台、銀灰唐式鴟尾、青銅長明燈、供水盂、鐘鼓樓蓮花寶頂及雙金剛力士（共 16 件實例）由 Blender 製作，近看地圖和單體均可見到。大雄寶殿與藏經閣正北背立面對稱推演，殿內與觀音底座博物館僅呈現入口可見層次，西側林外僧舍未納入。見[製作筆記](../studio/landmarks/tsz-shan.md)。

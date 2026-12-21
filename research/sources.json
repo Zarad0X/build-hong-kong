@@ -4886,6 +4886,67 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "hk-stadium",
+   "name_zh": "香港大球場",
+   "name_en": "Hong Kong Stadium",
+   "status": "draft",
+   "longitude": 114.188647,
+   "latitude": 22.272881,
+   "model_heading_degrees": 180,
+   "sources": [
+    {
+     "label": "康文署 · 香港大球場官方資料",
+     "url": "https://www.lcsd.gov.hk/en/stadium/hks/",
+     "kind": "page"
+    },
+    {
+     "label": "地圖輪廓與雙拱頂（OSM）",
+     "url": "https://www.openstreetmap.org/way/230843881",
+     "kind": "map"
+    },
+    {
+     "label": "維基百科 · 香港大球場結構與歷史",
+     "url": "https://en.wikipedia.org/wiki/Hong_Kong_Stadium",
+     "kind": "page"
+    },
+    {
+     "label": "山谷高位全景與雙聯大銀幕（2026）",
+     "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_26-08-2026.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "場內草坪與三層看台全景",
+     "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_Panorama.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "東院道正門大梯級與鋼拱承台",
+     "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_Entrance_stairs_201801.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "西翼外廊鏤空混凝土斜肋實景",
+     "url": "https://commons.wikimedia.org/wiki/File:HongKongStadium_WestPlatform.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "夜間泛光照明與半透膜頂實景",
+     "url": "https://commons.wikimedia.org/wiki/File:Hk_stadium_light.JPG",
+     "kind": "photo_or_gallery"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://www.tensinet.com/",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium-1.jpg",
+    "https://commons.wikimedia.org/wiki/File:HongKongStadium_EastPlatform2.jpg",
+    "https://commons.wikimedia.org/wiki/File:HongKongStadium_MainGate.jpg",
+    "https://commons.wikimedia.org/wiki/File:HongKongStadium_RoofSupport.jpg",
+    "https://commons.wikimedia.org/wiki/File:HongKongStadium_ExecutiveLevelEntrance.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Eastern_Hospital_Road_55_HK_Stadium.jpg"
+   ]
   }
  ]
 }

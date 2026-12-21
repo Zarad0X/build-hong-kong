@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 香港大球場
+
+[香港大球場](https://zarad0x.github.io/build-hong-kong/?building=hk-stadium)重現掃桿埔東院道 55 號由 HOK Sport（Populous）與 Ove Arup 於 1994 年重建落成的四萬座標誌性體育殿堂。[東院道正門](https://zarad0x.github.io/build-hong-kong/?building=hk-stadium&view=entrance)、[鋼拱承台](https://zarad0x.github.io/build-hong-kong/?building=hk-stadium&view=arch-foot)與[雙拱屋頂俯視](https://zarad0x.github.io/build-hong-kong/?building=hk-stadium&view=roof)呈現一對跨度 240 米、外傾 12° 的四弦管狀鋼桁架巨拱、四座鑿面混凝土拱腳承台與東西兩翼 12 跨波浪形白色 PTFE 張力膜屋頂；[場內草坪](https://zarad0x.github.io/build-hong-kong/?building=hk-stadium&view=bowl)、[南看台大銀幕](https://zarad0x.github.io/build-hong-kong/?building=hk-stadium&view=south-stand)及[夜賽泛光](https://zarad0x.github.io/build-hong-kong/?building=hk-stadium&view=night)涵蓋 105 × 68 米草坪、三層看台、雙聯大銀幕與 20 組懸吊泛光燈。兩翼波浪張力膜頂、240 米鋼桁架主拱、外廊 V 形混凝土斜肋、混凝土拱腳承台及 12 燈頭泛光燈組（共 53 件實例）由 Blender 製作，近看地圖和單體均可見到。各層淨高、斜肋截面及承台埋深依實景比例估計，不含室內更衣室與臨時商業廣告。見[製作筆記](../studio/landmarks/hk-stadium.md)。

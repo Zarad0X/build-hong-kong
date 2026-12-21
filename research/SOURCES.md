@@ -850,3 +850,21 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 香港大球場 · `hk-stadium`
+
+- [康文署 · 香港大球場官方資料](<https://www.lcsd.gov.hk/en/stadium/hks/>)
+- [地圖輪廓與雙拱頂（OSM）](<https://www.openstreetmap.org/way/230843881>)
+- [維基百科 · 香港大球場結構與歷史](<https://en.wikipedia.org/wiki/Hong_Kong_Stadium>)
+- [山谷高位全景與雙聯大銀幕（2026）](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_26-08-2026.jpg>)
+- [場內草坪與三層看台全景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_Panorama.jpg>)
+- [東院道正門大梯級與鋼拱承台](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_Entrance_stairs_201801.jpg>)
+- [西翼外廊鏤空混凝土斜肋實景](<https://commons.wikimedia.org/wiki/File:HongKongStadium_WestPlatform.jpg>)
+- [夜間泛光照明與半透膜頂實景](<https://commons.wikimedia.org/wiki/File:Hk_stadium_light.JPG>)
+- [TensiNet · 政府大球場張力膜屋頂結構](<https://www.tensinet.com/>)
+- [場內西南向賽事與雙銀幕實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium-1.jpg>)
+- [正門紅欄矮橋與東拱實景](<https://commons.wikimedia.org/wiki/File:HongKongStadium_EastPlatform2.jpg>)
+- [正門入口徽章與圓亭實景](<https://commons.wikimedia.org/wiki/File:HongKongStadium_MainGate.jpg>)
+- [鋼拱混凝土承台字樣與銷接細節](<https://commons.wikimedia.org/wiki/File:HongKongStadium_RoofSupport.jpg>)
+- [廂房層入口紅閘實景](<https://commons.wikimedia.org/wiki/File:HongKongStadium_ExecutiveLevelEntrance.jpg>)
+- [東院道 55 號街景與拱腳實景](<https://commons.wikimedia.org/wiki/File:HK_Eastern_Hospital_Road_55_HK_Stadium.jpg>)

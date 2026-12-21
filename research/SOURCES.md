@@ -850,3 +850,19 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 香港中央圖書館 · `central-library`
+
+- [正立面全貌（2008）](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Central_Library_2008.jpg>)
+- [正立面斜望與西南圓台（2012）](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Central_Library.jpg>)
+- [正門書法招牌與地球儀噴水池（2023）](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Central_Library_13-04-2023.jpg>)
+- [摩頓臺後立面（2019）](<https://commons.wikimedia.org/wiki/File:HK_CWB_%E5%A4%A7%E5%9D%91_Tai_Hang_%E9%8A%85%E9%91%BC%E7%81%A3%E9%81%93_Tung_Lo_Wan_Road_%E6%91%A9%E9%A0%93%E5%8F%B0%E8%87%A8%E6%99%82%E9%81%8A%E6%A8%82%E5%A0%B4_Moreton_Terrace_Temporary_Playground_%E9%A6%99%E6%B8%AF%E4%B8%AD%E5%A4%AE%E5%9C%96%E6%9B%B8%E9%A4%A8_HKCL_facade_October_2019_SS2_01.jpg>)
+- [維園望西南轉角與側立面（2017）](<https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_1,072.jpg>)
+- [地政總署數碼正射影像及地形圖](<https://portal.csdi.gov.hk/>)
+- [建築輪廓（OSM way 856995407）](<https://www.openstreetmap.org/way/856995407>)
+- [用地邊界（OSM way 856995408）](<https://www.openstreetmap.org/way/856995408>)
+- [正門廣場地球儀背面與旗桿（2025）](<https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E9%AB%98%E5%A3%AB%E5%A8%81%E9%81%93_Road_%E9%A6%99%E6%B8%AF%E4%B8%AD%E5%A4%AE%E5%9C%96%E6%9B%B8%E9%A4%A8_HKCL_front_terrace_fountain_ball_n_flagpoles_September_2025_N13P_01.jpg>)
+- [地下展覽館弧形陽台入口（2019）](<https://commons.wikimedia.org/wiki/File:HKCL_%E9%A6%99%E6%B8%AF%E4%B8%AD%E5%A4%AE%E5%9C%96%E6%9B%B8%E9%A4%A8_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E9%AB%98%E5%A3%AB%E5%A8%81%E9%81%93_Road_facade_January_2019_SSG_01.jpg>)
+- [大樓梯格言與正門窗套近景（2017）](<https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_790.jpg>)
+- [東北天橋與室外扶手電梯夜景（2021）](<https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E9%AB%98%E5%A3%AB%E5%A8%81%E9%81%93_Causeway_Road_HKCL_footbridge_night_February_2021_SSG_01.jpg>)
+- [香港中央圖書館官方網頁](<https://www.hkpl.gov.hk/tc/locations/central-library/hong-kong-central.html>)

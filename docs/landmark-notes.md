@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 香港中央圖書館
+
+[香港中央圖書館](https://zarad0x.github.io/build-hong-kong/?building=central-library)以 2012–2025 年常設現況重現銅鑼灣高士威道 66 號由建築署何超凡設計、2001 年啟用的 12 層新古典後現代總館。[高士威道正立面](https://zarad0x.github.io/build-hong-kong/?building=central-library&view=facade)與[知識之門與山牆](https://zarad0x.github.io/build-hong-kong/?building=central-library&view=gateway)呈現對稱三段式砂岩巨柱立面、高聳半圓拱門「知識之門」、六柱愛奧尼三角山牆、五至六樓空中門廊與圓方三角浮雕塊；[正門廣場與地球儀](https://zarad0x.github.io/build-hong-kong/?building=central-library&view=plaza)及[西南轉角與《萌芽》](https://zarad0x.github.io/build-hong-kong/?building=central-library&view=side)還原一樓地球儀噴水池廣場、摩頓臺背立面與黎志文《萌芽》雕塑。雙面愛奧尼三角山牆、知識之門半圓拱券與鍵石、14 組方圓三角浮雕塊、牛腿挑簷方窗套、地球儀噴水池基座、正門青銅書法招牌及《萌芽》雕塑（共 187 件實例）由 Blender 製作，近看地圖和單體均可見到。總高 56.8 米與各層樓底依地政平面與照片反推校準，東北低層外端對稱推估。見[製作筆記](../studio/landmarks/central-library.md)。

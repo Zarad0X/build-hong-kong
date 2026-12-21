@@ -4886,6 +4886,71 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "man-mo-temple",
+   "name_zh": "文武廟",
+   "name_en": "Man Mo Temple",
+   "status": "draft",
+   "longitude": 114.1501036,
+   "latitude": 22.2839207,
+   "model_heading_degrees": -159.01,
+   "sources": [
+    {
+     "label": "古蹟辦第 96 項法定古蹟（文武廟）",
+     "url": "https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_96/index.html",
+     "kind": "page"
+    },
+    {
+     "label": "東華三院文武廟建築設計",
+     "url": "https://www.tungwah.org.hk/heritage/historic-architecture/man-mo-temple/architectural-design/",
+     "kind": "page"
+    },
+    {
+     "label": "文武廟組群全景（2014）",
+     "url": "https://commons.wikimedia.org/wiki/File:Man_Mo_Temple_Compound.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "荷李活道三殿立面（2022）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93_Hollywood_Road_Man_Mo_Temple_February_2022_Px3_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "樓梯街善德宮與瓦頂（2011）",
+     "url": "https://commons.wikimedia.org/wiki/File:%E6%96%87%E6%AD%A6%E5%BB%9F%E7%9A%84%E7%93%A6%E9%A0%82.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "廟內巨型盤香（2015）",
+     "url": "https://commons.wikimedia.org/wiki/File:Spiral_incense_in_Man_Mo_Temple,_Hollywood_Road._Aug._2015.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地政總署地形圖與正射影像",
+     "url": "https://portal.csdi.gov.hk/",
+     "kind": "map"
+    },
+    {
+     "label": "文武廟地圖輪廓",
+     "url": "https://www.openstreetmap.org/way/1300658311",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:20250906_Man_Mo_Temple.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Man_Mo_Temple_IMG_5276.JPG",
+    "https://commons.wikimedia.org/wiki/File:Man_Mo_Temple,_Hollywood_Road,_Hong_Kong_-_20151206-01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93_Hollywood_Road_near_%E6%96%87%E6%AD%A6%E5%BB%9F_Man_Mo_Temple_%E6%A8%93%E6%A2%AF%E8%A1%97_Ladder_Street_March_2020_SS2_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_%E4%B8%8A%E7%92%B0_%E5%9B%9B%E6%96%B9%E8%A1%97_Square_Street_view_Man_Mo_Temple_%E5%96%84%E5%BE%B7%E5%AE%AE_Virtue_Court_May_2017_IX1.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_TWGH_Man_Mo_Temple_Ladder_Street_%E4%B8%8A%E7%92%B0%E6%A8%93%E6%A2%AF%E8%A1%97a.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93_Hollywood_Road_%E6%96%87%E6%AD%A6%E5%BB%9F_Man_Mo_Temple_stone_lion_November_2017_IX1_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Man_Mo_Temple_inner_view.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_05.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_08.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_%E4%B8%8A%E7%92%B0_Hollywood_Road_%E6%96%87%E6%AD%A6%E5%BB%9F_Man_Mo_Temple_declared_Monument_sign_March-2012.jpg"
+   ]
   }
  ]
 }

@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 文武廟
+
+[文武廟](https://zarad0x.github.io/build-hong-kong/?building=man-mo-temple)按 2011–2025 年常設保育面貌重現上環荷李活道 124–130 號與樓梯街交界的 1847–1862 年法定古蹟廟宇組群（文武廟、列聖宮、公所及後接善德宮）。[文武廟門廊與石獅](https://zarad0x.github.io/build-hong-kong/?building=man-mo-temple&view=portal)與[綠瓦屋頂與石灣脊](https://zarad0x.github.io/build-hong-kong/?building=man-mo-temple&view=roofs)還原青磚綠琉璃瓦殿宇、石灣陶塑博古花脊、鑊耳山牆、階梯花崗岩前坪與紅磚化寶亭；[天井塔香與香爐](https://zarad0x.github.io/build-hong-kong/?building=man-mo-temple&view=courtyard)與[樓梯街與善德宮](https://zarad0x.github.io/build-hong-kong/?building=man-mo-temple&view=ladder)展現 24 盞懸掛螺旋塔香、獅耳銅香爐、步月／履中巷額與樓梯街石級。石灣博古花脊、廣式鑊耳山牆、門柱綠琉璃瓦帽、花崗岩守門石獅、懸掛巨型盤香、三足獅耳銅香爐及白色獅子雀替（共 48 件實例）由 Blender 製作，近看地圖和單體均可見到。各殿屋脊與地坪確切施工標高依多組照片疊圖校準，南面後牆高窗及列聖宮／公所內部神壇按傳統形制推定。見[製作筆記](../studio/landmarks/man-mo-temple.md)。

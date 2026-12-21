@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 九龍清真寺暨伊斯蘭中心
+
+[九龍清真寺暨伊斯蘭中心](https://zarad0x.github.io/build-hong-kong/?building=kowloon-mosque)重現尖沙咀彌敦道 105 號由印度建築師 I. M. Kadri 設計、1984 年落成的四層純白雲石清真寺及周邊街景。[彌敦道正立面](https://zarad0x.github.io/build-hong-kong/?building=kowloon-mosque&view=nathan)與[正門石階與牌匾](https://zarad0x.github.io/build-hong-kong/?building=kowloon-mosque&view=entrance)展現十四道蒙兀兒尖拱窗花拱廊、三葉齒牆、抬升雙翼石階、船形星月草坪花圃與深退大門；[白石桃形穹頂](https://zarad0x.github.io/build-hong-kong/?building=kowloon-mosque&view=dome)、[四角宣禮塔](https://zarad0x.github.io/build-hong-kong/?building=kowloon-mosque&view=minaret)及[九龍公園階梯與北面](https://zarad0x.github.io/build-hong-kong/?building=kowloon-mosque&view=park)涵蓋紅磚天台露台、四角 11 米宣禮塔、九龍公園彩繪荷花階梯及彌敦道鍛鐵圍欄。桃形穹頂與鼓座、四角宣禮塔、尖拱窗框窗欞、三葉洋蔥齒牆及尖拱鐵欄閘門（共 309 件實例）由 Blender 製作，近看地圖和單體均可見到。西面九龍公園樹蔭底牆依東北兩面延續，荷花階梯壁畫與阿拉伯文書法為程序近似。見[製作筆記](../studio/landmarks/kowloon-mosque.md)。

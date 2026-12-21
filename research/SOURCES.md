@@ -850,3 +850,19 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 九龍清真寺暨伊斯蘭中心 · `kowloon-mosque`
+
+- [高空東向鳥瞰露台、穹頂與四角宣禮塔（Wikimedia）](<https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_from_East.jpg>)
+- [高空東北向俯瞰九龍公園階梯與屋頂（Wikimedia）](<https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_from_East_2.jpg>)
+- [彌敦道東立面與石階正景（2026，Wikimedia）](<https://commons.wikimedia.org/wiki/File:HK_TST_Tsim_Sha_Tsui_Nathan_Road_Kowloon_Mosque_and_Islamic_Centre_May_2026_R12S_01.jpg>)
+- [尖拱窗花、齒牆與穹頂近照（2017，Wikimedia）](<https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E4%B9%9D%E9%BE%8D%E6%B8%85%E7%9C%9F%E5%AF%BA_Kowloon_Masjid_and_Islamic_Centre_facade_June_2017_IX1.jpg>)
+- [東面阿拉伯文牌匾與窗花特寫（2017，Wikimedia）](<https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E4%B9%9D%E9%BE%8D%E6%B8%85%E7%9C%9F%E5%AF%BA_Kowloon_Masjid_and_Islamic_Centre_name_sign_June_2017_IX1.jpg>)
+- [彌敦道入口夜景及燈帶石階（2022，Wikimedia）](<https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_church_night_August_2022_Px3_09.jpg>)
+- [地政總署 Z20 數碼正射影像（CSDI）](<https://portal.csdi.gov.hk/>)
+- [建築輪廓與宗教用地（OSM way 149352980）](<https://www.openstreetmap.org/way/149352980>)
+- [北立面及九龍公園階梯夜景（Wikimedia）](<https://commons.wikimedia.org/wiki/File:%E4%B9%9D%E9%BE%8D%E6%B8%85%E7%9C%9F%E5%AF%BA.JPG>)
+- [彌敦道正立面全貌與中英文石柱牌匾（2026，Wikimedia）](<https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_21-07-2026.jpg>)
+- [彌敦道正立面正拍（2006，Wikimedia）](<https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_-_3-12-2006_1-06-52.jpg>)
+- [門柱門牌與前廊細部（2005，Wikimedia）](<https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_2005_2.jpg>)
+- [宗教用地與附屬構築（OSM way 724436707）](<https://www.openstreetmap.org/way/724436707>)

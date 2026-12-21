@@ -4886,6 +4886,65 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "kowloon-mosque",
+   "name_zh": "九龍清真寺暨伊斯蘭中心",
+   "name_en": "Kowloon Mosque and Islamic Centre",
+   "status": "draft",
+   "longitude": 114.1717202,
+   "latitude": 22.2987256,
+   "model_heading_degrees": -93.08,
+   "sources": [
+    {
+     "label": "高空東向鳥瞰露台、穹頂與四角宣禮塔（Wikimedia）",
+     "url": "https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_from_East.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "高空東北向俯瞰九龍公園階梯與屋頂（Wikimedia）",
+     "url": "https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_from_East_2.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "彌敦道東立面與石階正景（2026，Wikimedia）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_TST_Tsim_Sha_Tsui_Nathan_Road_Kowloon_Mosque_and_Islamic_Centre_May_2026_R12S_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "尖拱窗花、齒牆與穹頂近照（2017，Wikimedia）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E4%B9%9D%E9%BE%8D%E6%B8%85%E7%9C%9F%E5%AF%BA_Kowloon_Masjid_and_Islamic_Centre_facade_June_2017_IX1.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "東面阿拉伯文牌匾與窗花特寫（2017，Wikimedia）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E4%B9%9D%E9%BE%8D%E6%B8%85%E7%9C%9F%E5%AF%BA_Kowloon_Masjid_and_Islamic_Centre_name_sign_June_2017_IX1.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "彌敦道入口夜景及燈帶石階（2022，Wikimedia）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_church_night_August_2022_Px3_09.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地政總署 Z20 數碼正射影像（CSDI）",
+     "url": "https://portal.csdi.gov.hk/",
+     "kind": "map"
+    },
+    {
+     "label": "建築輪廓與宗教用地（OSM way 149352980）",
+     "url": "https://www.openstreetmap.org/way/149352980",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:%E4%B9%9D%E9%BE%8D%E6%B8%85%E7%9C%9F%E5%AF%BA.JPG",
+    "https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_21-07-2026.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_-_3-12-2006_1-06-52.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_2005_2.jpg",
+    "https://www.openstreetmap.org/way/724436707"
+   ]
   }
  ]
 }

@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 藍屋建築群
+
+[藍屋建築群](https://zarad0x.github.io/build-hong-kong/?building=blue-house)按 2017–2026 年「留屋留人」活化現況重現灣仔石水渠街 72–74A 號、慶雲街 2–8 號及景星街 8 號的歷史唐樓群。[石水渠街立面](https://zarad0x.github.io/build-hong-kong/?building=blue-house&view=facade)、[華陀醫院門樓](https://zarad0x.github.io/build-hong-kong/?building=blue-house&view=huatuo)與[懸臂露台與鐵欄](https://zarad0x.github.io/build-hong-kong/?building=blue-house&view=balcony)還原 1922 年一級歷史建築四層藍屋（含灰白 74A 號）、懸臂露台、熟鐵扶欄與綠釉筒瓦華陀醫院門樓；[慶雲街黃屋](https://zarad0x.github.io/build-hong-kong/?building=blue-house&view=yellow)、[景星街橙屋](https://zarad0x.github.io/build-hong-kong/?building=blue-house&view=orange)及[後院與聯通橋](https://zarad0x.github.io/build-hong-kong/?building=blue-house&view=courtyard)涵蓋三層黃屋、1957 年四層橙屋、開放庭院、外置梯塔及架空聯通橋。華陀醫院歇山檐篷、石灣陶飾與花瓶托座、露台波浪托架與熟鐵扶欄、黃屋三角門楣及二樓裝飾藝術灰塑腰板（共 74 件實例）由 Blender 製作，近看地圖和單體均可見到。各層確切實測標高、光井深處次要窗格與住宅室內裝潢為推定，手寫招牌以系統宋楷近似。見[製作筆記](../studio/landmarks/blue-house.md)。

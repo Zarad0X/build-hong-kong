@@ -850,3 +850,22 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 藍屋建築群 · `blue-house`
+
+- [維基百科：藍屋](<https://zh.wikipedia.org/wiki/%E8%97%8D%E5%B1%8B>)
+- [藍屋正立面與景星街轉角（2023）](<https://commons.wikimedia.org/wiki/File:Exterior_of_Blue_House.jpg>)
+- [藍屋全貌與74A灰白立面（2018）](<https://commons.wikimedia.org/wiki/File:Blue_House,_Hong_Kong.jpg>)
+- [華陀醫院門樓與林鎮顯醫館（2021）](<https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E7%9F%B3%E6%B0%B4%E6%B8%A0%E8%A1%97_Stone_Nullah_Street_%E8%8F%AF%E9%99%80%E9%86%AB%E9%99%A2_blue_house_clinic_January_2021_SS2_18.jpg>)
+- [黃屋慶雲街立面（2021）](<https://commons.wikimedia.org/wiki/File:%E7%81%A3%E4%BB%94_Wan_Chai_%E6%85%B6%E9%9B%B2%E8%A1%97_Hing_Wan_Street_%E9%BB%83%E5%B1%8B_Yellow_House,_2021.jpg>)
+- [橙屋與景星街庭院殘牆（2021）](<https://commons.wikimedia.org/wiki/File:%E7%81%A3%E4%BB%94_Wan_Chai_%E6%99%AF%E6%98%9F%E8%A1%97_King_Sing_Street_%E6%A9%99%E5%B1%8B_Orange_House,_2021.jpg>)
+- [後院開放空間與聯通橋（2019）](<https://commons.wikimedia.org/wiki/File:Blue_House_new_courtyard_201904.jpg>)
+- [藍屋地圖輪廓（OSM）](<https://www.openstreetmap.org/way/405793051>)
+- [藍屋正立面與景星街一樓連窗（2020）](<https://commons.wikimedia.org/wiki/File:Blue_House_in_2020.jpg>)
+- [香港故事館正門與歷史牌匾（2021）](<https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E7%9F%B3%E6%B0%B4%E6%B8%A0%E8%A1%97_Stone_Nullah_Street_blue_House_shop_January_2021_SS2_20.jpg>)
+- [景星街 T 字形舊式街牌（2025）](<https://commons.wikimedia.org/wiki/File:T-shaped_street_signs_at_King_Sing_Street,_Wan_Chai_in_February_2025.jpg>)
+- [景星街轉角與72號木梯入口（2022）](<https://commons.wikimedia.org/wiki/File:King_Sing_Street,_Wan_Chai_in_August_2022.jpg>)
+- [藍屋74A號地下室內格局（2019）](<https://commons.wikimedia.org/wiki/File:Blue_House_No_74A_GF_2019.jpg>)
+- [慶雲街路牌與74A側牆（2026）](<https://commons.wikimedia.org/wiki/File:Hing_Wan_Street_2026.jpg>)
+- [地政總署數碼正射影像](<https://portal.csdi.gov.hk/>)
+- [黃屋與橙屋及後院聯通橋輪廓（OSM）](<https://www.openstreetmap.org/way/742102542>)

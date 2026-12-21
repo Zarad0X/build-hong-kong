@@ -850,3 +850,24 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側街](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg>)
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
+
+## 沙田車公廟 · `che-kung-temple`
+
+- [全廟地界與主殿輪廓](<https://www.openstreetmap.org/way/137331553>)
+- [迴廊鐘鼓樓與古廟輪廓](<https://www.openstreetmap.org/way/137331592>)
+- [車公殿與點香亭實景（2018）](<https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_201810.jpg>)
+- [正門牌樓與車公廟匾實景（2025）](<https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_01.jpg>)
+- [鐘樓實景（2018）](<https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_Bell_Tower_201810.jpg>)
+- [殿內車公金像與大鼓實景（2018）](<https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_Interior_201810.jpg>)
+- [車公古廟青磚山牆實景（2012）](<https://commons.wikimedia.org/wiki/File:HK_Shatin_Old_CheKungTemple.JPG>)
+- [沙田車公廟建築與歷史條目](<https://zh.wikipedia.org/wiki/%E6%B2%99%E7%94%B0%E8%BB%8A%E5%85%AC%E5%BB%9F>)
+- [正門外全景與石獅實景](<https://commons.wikimedia.org/wiki/File:HK_STN_CheKungTemple_FrontOutside.JPG>)
+- [庭院回望正門與保境安民匾（2025）](<https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_04.jpg>)
+- [點香亭與銅香爐近照（2025）](<https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_02.jpg>)
+- [鼓樓實景與側門外立面](<https://commons.wikimedia.org/wiki/File:HK_STN_CheKungTemple_DrumTower.JPG>)
+- [車公廟路側全景（2012）](<https://commons.wikimedia.org/wiki/File:Che_Kung_Temple,_Sha_Tin_2012.jpg>)
+- [庭院石將軍像實景](<https://commons.wikimedia.org/wiki/File:Sha_Tin_Che_Kung_Temple_%E8%BB%8A%E5%85%AC%E5%BB%9F_03.jpg>)
+- [外圍朱紅牆與石雕壁飾](<https://commons.wikimedia.org/wiki/File:HK_STN_CheKungTemple_Wall.JPG>)
+- [銅轉運風車近照](<https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_12.jpg>)
+- [廟宇平面逃生圖（2010）](<https://commons.wikimedia.org/wiki/File:HK_Shatin_%E6%B2%99%E7%94%B0_%E8%BB%8A%E5%85%AC%E5%BB%9F_Che_Kung_Miu_Temple_rules_No_Photos_sign_n_floorplan_escape_map_Feb-2010.jpg>)
+- [大圍高空航拍（2020）](<https://commons.wikimedia.org/wiki/File:The_Pavilia_Farm_site_aerial_view_202010.jpg>)

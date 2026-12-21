@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 沙田車公廟
+
+[沙田車公廟](https://zarad0x.github.io/build-hong-kong/?building=che-kung-temple)按 1994 年新廟落成並經 2008–2025 年朱紅外牆與翠綠琉璃瓦整修後的現況，重現大圍車公廟路七號中軸宮殿式廟宇群及後方二級歷史建築車公古廟。[正門牌樓](https://zarad0x.github.io/build-hong-kong/?building=che-kung-temple&view=entrance)與[香火庭院與將軍像](https://zarad0x.github.io/build-hong-kong/?building=che-kung-temple&view=courtyard)還原朱紅門樓、「車公廟／保境安民」牌匾、四級折角迴廊、八尊宋代石將軍像、鐘鼓樓與點香亭；[車公殿正立面](https://zarad0x.github.io/build-hong-kong/?building=che-kung-temple&view=main)、[殿內金像與銅風車](https://zarad0x.github.io/build-hong-kong/?building=che-kung-temple&view=sanctuary)及[車公古廟](https://zarad0x.github.io/build-hong-kong/?building=che-kung-temple&view=old)呈現雙龍戲珠主殿、殿內車大元帥金像、轉運銅風車及後方青磚古廟。屋脊雙龍戲珠陶塑、花崗岩須彌座石獅、石雕宋代將軍像、六角亭頂銅寶鼎香爐、四葉轉運銅風車及車大元帥執劍金像（共 20 件實例）由 Blender 製作，近看地圖和單體均可見到。車公古廟東北背面與後廂背牆依 OSM 對稱推估，八尊石將軍共用單一雕像網格。見[製作筆記](../studio/landmarks/che-kung-temple.md)。

@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "updated_on": "2026-12-20",
+ "updated_on": "2026-12-21",
  "lookup_notes": {
   "sources": "Selected publisher pages, drawings and galleries from the model register and modeling notes.",
   "reference_urls": "Other media and page URLs consulted while modelling. Third-party pages change over time and deep links may stop working.",
@@ -4885,6 +4885,66 @@
     "https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Reporting_Centre.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
+   ]
+  },
+  {
+   "id": "che-kung-temple",
+   "name_zh": "沙田車公廟",
+   "name_en": "Sha Tin Che Kung Temple",
+   "status": "draft",
+   "longitude": 114.1829285,
+   "latitude": 22.3734065,
+   "model_heading_degrees": 52.75,
+   "sources": [
+    {
+     "label": "全廟地界與主殿輪廓",
+     "url": "https://www.openstreetmap.org/way/137331553",
+     "kind": "map"
+    },
+    {
+     "label": "迴廊鐘鼓樓與古廟輪廓",
+     "url": "https://www.openstreetmap.org/way/137331592",
+     "kind": "map"
+    },
+    {
+     "label": "車公殿與點香亭實景（2018）",
+     "url": "https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_201810.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "正門牌樓與車公廟匾實景（2025）",
+     "url": "https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "鐘樓實景（2018）",
+     "url": "https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_Bell_Tower_201810.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "殿內車公金像與大鼓實景（2018）",
+     "url": "https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_Interior_201810.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "車公古廟青磚山牆實景（2012）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Shatin_Old_CheKungTemple.JPG",
+     "kind": "photo_or_gallery"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://zh.wikipedia.org/wiki/%E6%B2%99%E7%94%B0%E8%BB%8A%E5%85%AC%E5%BB%9F",
+    "https://commons.wikimedia.org/wiki/File:HK_STN_CheKungTemple_FrontOutside.JPG",
+    "https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_STN_CheKungTemple_DrumTower.JPG",
+    "https://commons.wikimedia.org/wiki/File:Che_Kung_Temple,_Sha_Tin_2012.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sha_Tin_Che_Kung_Temple_%E8%BB%8A%E5%85%AC%E5%BB%9F_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_STN_CheKungTemple_Wall.JPG",
+    "https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_12.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Shatin_%E6%B2%99%E7%94%B0_%E8%BB%8A%E5%85%AC%E5%BB%9F_Che_Kung_Miu_Temple_rules_No_Photos_sign_n_floorplan_escape_map_Feb-2010.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Pavilia_Farm_site_aerial_view_202010.jpg"
    ]
   }
  ]

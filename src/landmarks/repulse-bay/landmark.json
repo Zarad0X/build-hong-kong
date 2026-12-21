@@ -1,0 +1,58 @@
+{
+  "id": "repulse-bay",
+  "name": "淺水灣影灣園",
+  "short": "影灣園",
+  "english": "The Repulse Bay",
+  "district": "淺水灣",
+  "year": 1989,
+  "builder": "buildRepulseBay",
+  "order": 850,
+  "builtBy": "bclz19",
+  "coordinates": [114.19568, 22.23928],
+  "pinCoordinates": [114.19435, 22.23675],
+  "heading": 31.15,
+  "height": 136.5,
+  "breadth": 195,
+  "color": "#e2ebf0",
+  "shape": "淺水灣道 109 號臨海地標（1989），四座階梯遞降的波浪形住宅大樓中貫八層粉桃拱頂「風水洞」，前臨仿古重建殖民地露台餐廳、噴水池中庭與泳池平台。",
+  "credit": "香港上海大酒店 · 關吳黃建築師事務所（吳享洪）· 1989 年落成 · 1986 年仿古重建露台餐廳",
+  "sources": [
+    ["地政總署建築物輪廓及高程（CSDI）", "https://portal.csdi.gov.hk/csdi-webpage/metadata/landsd_rcd_1637211194312_35158/html"],
+    ["地政總署數碼正射影像（Z19–Z20）", "https://portal.csdi.gov.hk/"],
+    ["影灣園地段輪廓（OSM way 227779865）", "https://www.openstreetmap.org/way/227779865"],
+    ["影灣園全貌航拍實景（2024）", "https://commons.wikimedia.org/wiki/File:2024%E5%B9%B46%E6%9C%88-%E5%BD%B1%E7%81%A3%E5%9C%92.jpg"],
+    ["影灣園與前草坪全景實景（2024）", "https://commons.wikimedia.org/wiki/File:2024%E5%B9%B46%E6%9C%88-%E5%BD%B1%E7%81%A3%E5%9C%92B.jpg"],
+    ["風水洞、黃色弧形露台與入口橢圓名牌近照（2016）", "https://commons.wikimedia.org/wiki/File:2016_-_The_Repulse_Bay_(%E5%BD%B1%E7%81%A3%E5%9C%92),_Hong_Kong_island_(Ank_Kumar)_05.jpg"],
+    ["露台餐廳雙階梯與扇形雨棚入口實景（2015）", "https://commons.wikimedia.org/wiki/File:The_Repulse_Bay_Shopping_Arcade_View_2015.JPG"],
+    ["影灣園商場噴水池中庭實景（2015）", "https://commons.wikimedia.org/wiki/File:The_Repulse_Bay_Shopping_Arcade_Garden_201501.jpg"]
+  ],
+  "views": [
+    ["orbit", "全園鳥瞰"],
+    ["wave", "波浪大樓正面"],
+    ["dragongate", "風水洞與黃露台"],
+    ["verandah", "露台餐廳正門"],
+    ["courtyard", "噴水池中庭"],
+    ["pool", "泳池與商場平台"],
+    ["roof", "天台與網球場"],
+    ["night", "淺水灣夜色"]
+  ],
+  "scenery": ["repulse-bay_ground"],
+  "shadows": true,
+  "closeUp": [60, 30, 78],
+  "azimuth": -0.42,
+  "focusZoom": 15.18,
+  "pinBearing": 28,
+  "mapShot": [12, 22, 28, 56, 16.55],
+  "viewerLight": {
+    "study": true,
+    "follow": "xz",
+    "bias": 0.025,
+    "reach": {
+      "*": 120,
+      "orbit": 165,
+      "roof": 160,
+      "verandah": 52,
+      "courtyard": 36
+    }
+  }
+}

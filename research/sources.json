@@ -4886,6 +4886,63 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "repulse-bay",
+   "name_zh": "淺水灣影灣園",
+   "name_en": "The Repulse Bay",
+   "status": "draft",
+   "longitude": 114.19568,
+   "latitude": 22.23928,
+   "model_heading_degrees": 31.15,
+   "sources": [
+    {
+     "label": "地政總署建築物輪廓及高程（CSDI）",
+     "url": "https://portal.csdi.gov.hk/csdi-webpage/metadata/landsd_rcd_1637211194312_35158/html",
+     "kind": "map"
+    },
+    {
+     "label": "地政總署數碼正射影像（Z19–Z20）",
+     "url": "https://portal.csdi.gov.hk/",
+     "kind": "map"
+    },
+    {
+     "label": "影灣園地段輪廓（OSM way 227779865）",
+     "url": "https://www.openstreetmap.org/way/227779865",
+     "kind": "map"
+    },
+    {
+     "label": "影灣園全貌航拍實景（2024）",
+     "url": "https://commons.wikimedia.org/wiki/File:2024%E5%B9%B46%E6%9C%88-%E5%BD%B1%E7%81%A3%E5%9C%92.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "影灣園與前草坪全景實景（2024）",
+     "url": "https://commons.wikimedia.org/wiki/File:2024%E5%B9%B46%E6%9C%88-%E5%BD%B1%E7%81%A3%E5%9C%92B.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "風水洞、黃色弧形露台與入口橢圓名牌近照（2016）",
+     "url": "https://commons.wikimedia.org/wiki/File:2016_-_The_Repulse_Bay_(%E5%BD%B1%E7%81%A3%E5%9C%92),_Hong_Kong_island_(Ank_Kumar)_05.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "露台餐廳雙階梯與扇形雨棚入口實景（2015）",
+     "url": "https://commons.wikimedia.org/wiki/File:The_Repulse_Bay_Shopping_Arcade_View_2015.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "影灣園商場噴水池中庭實景（2015）",
+     "url": "https://commons.wikimedia.org/wiki/File:The_Repulse_Bay_Shopping_Arcade_Garden_201501.jpg",
+     "kind": "photo_or_gallery"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:HK_Southern_District_109_Repulse_Bay_Road_%E5%BD%B1%E7%81%A3%E5%9C%92_The_Repulse_Bay_name_sign_n_entrance_Nov-2012.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_Southern_District_109_Repulse_Bay_Road_view_%E5%BD%B1%E7%81%A3%E5%9C%92_The_Repulse_Bay_facade_Nov-2012.JPG",
+    "https://zh.wikipedia.org/wiki/%E5%BD%B1%E7%81%A3%E5%9C%92"
+   ]
   }
  ]
 }

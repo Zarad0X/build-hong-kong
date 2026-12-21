@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 淺水灣影灣園
+
+[淺水灣影灣園](https://zarad0x.github.io/build-hong-kong/?building=repulse-bay)按 2015–2024 年現況重現淺水灣道 109 號由關吳黃（吳享洪）設計、1986 年仿古重建露台餐廳並於 1989 年全面落成的臨海地標建築群。[波浪大樓正面](https://zarad0x.github.io/build-hong-kong/?building=repulse-bay&view=wave)與[風水洞與黃露台](https://zarad0x.github.io/build-hong-kong/?building=repulse-bay&view=dragongate)展現依山勢階梯遞降的四座波浪形住宅大樓（de Ricou、Taggart、Harston、Nicholson）及貫穿八層的粉桃拱頂「風水洞」；[露台餐廳正門](https://zarad0x.github.io/build-hong-kong/?building=repulse-bay&view=verandah)、[噴水池中庭](https://zarad0x.github.io/build-hong-kong/?building=repulse-bay&view=courtyard)與[泳池與商場平台](https://zarad0x.github.io/build-hong-kong/?building=repulse-bay&view=pool)涵蓋仿古殖民地露台餐廳、白石噴水池、商場與網球場。風水洞粉桃拱框與牛油黃半圓露台、波浪大樓船首挑翼板、露台餐廳鍛鐵雨棚、雙層雕花噴水池、石瓶欄杆及淺水灣道橢圓名牌框（共 124 件實例）由 Blender 製作，近看地圖和單體均可見到。各層淨高按地政 mPD 總高均分，背山北立面與局部假山水景依航拍與實景近似。見[製作筆記](../studio/landmarks/repulse-bay.md)。

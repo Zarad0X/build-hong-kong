@@ -4886,6 +4886,65 @@
     "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
     "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
    ]
+  },
+  {
+   "id": "tamar-cgc",
+   "name_zh": "政府總部及立法會",
+   "name_en": "Central Government Complex",
+   "status": "draft",
+   "longitude": 114.16566,
+   "latitude": 22.2812,
+   "model_heading_degrees": 15.1,
+   "sources": [
+    {
+     "label": "Rocco Design 添馬項目頁",
+     "url": "https://www.rocco.hk/projects/hksar-government-headquarters",
+     "kind": "page"
+    },
+    {
+     "label": "立法會綜合大樓建築簡介",
+     "url": "https://www.legco.gov.hk/tc/about-legco/legco-complex.html",
+     "kind": "page"
+    },
+    {
+     "label": "地政總署航空照片",
+     "url": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/18/214205/114422.png",
+     "kind": "map"
+    },
+    {
+     "label": "維港北望全景（政府總部與立法會）",
+     "url": "https://commons.wikimedia.org/wiki/File:Central_Government_Offices_and_Legislative_Council_of_the_Hong_Kong_Special_Administrative_Region_14-01-2023(2).jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "添馬公園望門常開",
+     "url": "https://commons.wikimedia.org/wiki/File:Central_Government_Offices_201308.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "立法會圓柱會議廳與柱廊",
+     "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Legislative_Council_Complex.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "東翼前地與政府總部入口",
+     "url": "https://commons.wikimedia.org/wiki/File:East_Entrance_of_Central_Government_Offices_in_Tamar.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地圖輪廓（政府總部）",
+     "url": "https://www.openstreetmap.org/way/918333902",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Central_Government_Offices_in_Tamar.jpg",
+    "https://commons.wikimedia.org/wiki/File:Worms_eye_view.Central_Government_Complex._(15610340134).jpg",
+    "https://commons.wikimedia.org/wiki/File:CGO_Tamar_2011_CE_Office.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_Admiralty_Tamar_Park_trees_view_facades_CPLAFHK_n_Chief_Executive%27s_Office_Sept-2012.JPG",
+    "https://commons.wikimedia.org/wiki/File:Central_Government_Offices_and_Legislative_Council_of_the_Hong_Kong_Special_Administrative_Region_12-02-2023(2).jpg"
+   ]
   }
  ]
 }

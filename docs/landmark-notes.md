@@ -147,3 +147,7 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
+
+## 政府總部及立法會
+
+[政府總部及立法會](https://zarad0x.github.io/build-hong-kong/?building=tamar-cgc)重現金鐘添馬由嚴迅奇建築師事務所（Rocco Design Architects）設計、2011 年落成的政府總部、立法會綜合大樓、行政長官辦公室及添馬公園海濱綠軸。[門常開巨門](https://zarad0x.github.io/build-hong-kong/?building=tamar-cgc&view=portal)與[東翼前地](https://zarad0x.github.io/build-hong-kong/?building=tamar-cgc&view=forecourt)呈現橫跨添馬公園的巨型銀灰門框、東翼深墨玻璃與西翼淺銀百葉立面；[立法會綜合大樓](https://zarad0x.github.io/build-hong-kong/?building=tamar-cgc&view=legco)與[添馬公園與海濱](https://zarad0x.github.io/build-hong-kong/?building=tamar-cgc&view=park)展現圓柱玻璃會議廳、懸浮橢圓屋頂、行政長官辦公室及跨龍和道綠化橋。立法會懸浮橢圓屋頂、木質錐形會議廳內膽、機翼百葉單元、添馬公園雙柱鋁燈柱及禮賓雙旗桿旗幟（共 310 件實例）由 Blender 製作，近看地圖和單體均可見到。立法會辦公樓按 2011 年原設計 10 層製作（不含 2023–2025 年加建），夏慤道南立面細部依北面同構及航拍推算。見[製作筆記](../studio/landmarks/tamar-cgc.md)。

@@ -163,13 +163,15 @@
 | `hk.glass(name,material,amount,height,pitch)` | 讓一個材質成為會反射天際線的玻璃。`name` 在遠近兩版要一致 |
 | `hk.satin(material,weight)` | 拉絲金屬的柔和反光 |
 | `hk.masonry(material,width,height,type)` | 按米制排板的石材或磚面 |
+| `hk.tiles(material,width,course)` | 瓦面：按坡向分行，每塊有筒瓦的圓、搭接陰影和深淺差 |
+| `hk.weathered(material,stain,patch)` | 灰泥、油漆的舊痕：大片色差、雨痕、牆腳污漬 |
 | `hk.lettering(group,text,w,h,x,y,z,angle,color,font)` | 在指定位置加一塊標字 |
 | `hk.contact(group,x,y,z,w,d,opacity)` | 柱腳、牆根的接觸陰影 |
 | `hk.spray(seed,count)` | 一簇葉片幾何，用固定種子 |
 | `hk.canvas(w,h,paint)`、`hk.rng(seed)` | 繪製自己的貼圖，以及可重現的隨機數 |
 | `hk.finish()` | 建模結束時呼叫，統一設定陰影 |
 
-用法可參考 [`src/landmarks/bc/bc.js`](../src/landmarks/bc/bc.js) 和 [`src/landmarks/clock/clock.js`](../src/landmarks/clock/clock.js)。不用它也可以，直接用 `MeshStandardMaterial` 和自己畫的 canvas 貼圖。
+一個材質只能用 `masonry`、`tiles`、`weathered`、`glass`、`satin` 其中之一。怎樣分配面數和表面細節見[真實感從哪裏來](realism.md)。用法可參考 [`src/landmarks/bc/bc.js`](../src/landmarks/bc/bc.js) 和 [`src/landmarks/clock/clock.js`](../src/landmarks/clock/clock.js)。不用它也可以，直接用 `MeshStandardMaterial` 和自己畫的 canvas 貼圖。
 
 ## 地圖怎樣把模型放上去
 

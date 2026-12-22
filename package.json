@@ -30,6 +30,7 @@
     "index": "node tools/research-index.mjs",
     "scope": "node tools/scope.mjs",
     "links": "node tools/links.mjs",
+    "terrain": "node tools/terrain.mjs",
     "ready": "node tools/ready.mjs",
     "build": "node tools/build-site.mjs",
     "pages:sync": "node tools/research-index.mjs --check && npm run build && node tools/pages.mjs sync",

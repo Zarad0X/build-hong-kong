@@ -26,15 +26,16 @@ const fail=new Set([404,410]);
 const readMaybe=file=>readFile(file,"utf8").catch(()=>"");
 
 // Every http(s) address in a piece of text: Markdown link targets first (which may hold
-// parentheses, as Wikipedia titles do), then bare addresses, which end at a space, a quote,
-// a bracket or the first non-ASCII character.
+// parentheses, as Wikipedia titles do), then bare addresses, which end at a space, a quote, a
+// bracket, a template brace or Chinese punctuation. Addresses may hold Chinese characters.
 export function urlsIn(text){
   const found=new Set();
   const rest=text.replace(/\]\(<?(https?:\/\/(?:[^()\s<>]|\([^()\s<>]*\))+)>?\)/g,(_,url)=>{found.add(url);return " ";});
-  for(const match of rest.matchAll(/https?:\/\/[\x21-\x7e]+/g)){
-    let url=match[0].replace(/["'`<>\[\]{}|\\^].*$/,"");
+  for(const match of rest.matchAll(/https?:\/\/[^\s"'`<>\[\]{}|\\^，。、；：！？（）「」『』【】]+/g)){
+    let url=match[0];
     while(/[).,;:!?]$/.test(url)&&!(url.endsWith(")")&&(url.match(/\(/g)?.length??0)>=(url.match(/\)/g)?.length??0))) url=url.slice(0,-1);
-    if(url.length>10) found.add(url);
+    // A tile template such as …/{z}/{x}/{y}.png is a pattern, not a page.
+    if(url.length>10&&rest[match.index+match[0].length]!=="{") found.add(url);
   }
   return [...found];
 }

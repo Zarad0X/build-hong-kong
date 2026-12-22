@@ -4,6 +4,7 @@
 // - The distant model must build from src/landmarks/<id>/*.js alone (plus landmarks in "uses").
 // - The close exterior and the viewer must build once close/ is loaded too.
 // - The distant model must stay within the map budget (tools/map-budget.json, see tools/budget.mjs).
+// - A larger close model over 600,000 triangles prints a warning (tools/budget.mjs); it never fails.
 // - Every map-tier script must be needed by the distant model. A script only the close models
 //   use (an interior, a statue, a large table of data) belongs in close/, where a visitor who
 //   never comes near does not download it.
@@ -11,7 +12,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {loadRegistry} from "./registry.mjs";
 import {atlasContext, definedBy, measure, run} from "./sandbox.mjs";
-import {mapCost, overBudget, readBudget, sceneryOf} from "./budget.mjs";
+import {closeCost, closeWarnings, mapCost, overBudget, readBudget, sceneryOf} from "./budget.mjs";
 
 const places=await loadRegistry();
 const budget=await readBudget(),scenery=sceneryOf(places);
@@ -25,7 +26,7 @@ const finite=({box})=>!box.isEmpty()&&[...box.min.toArray(),...box.max.toArray()
 const same=(a,b)=>a.vertices===b.vertices&&a.meshes===b.meshes;
 
 for(const place of places){
-  test(`${place.id}: each tier builds from its own folder`,async()=>{
+  test(`${place.id}: each tier builds from its own folder`,async t=>{
     const ctx=await atlasContext();
     const loader=ctx.HK_LOADER;
     await loader.load(place.id,"map");
@@ -54,6 +55,7 @@ for(const place of places){
       const close=measure(ctx,ctx.buildHongKongLandmark(place.id,detail));
       assert(finite(close),`the ${detail??"viewer"} model is empty or has non-finite bounds`);
     }
+    for(const line of closeWarnings(place.id,closeCost(ctx,place))) t.diagnostic(line);
   });
 }
 

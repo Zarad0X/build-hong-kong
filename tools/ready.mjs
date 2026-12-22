@@ -16,6 +16,7 @@ import {loadRegistry, root} from "./registry.mjs";
 import {mapCost, readBudget, sceneryOf} from "./budget.mjs";
 import {atlasContext} from "./sandbox.mjs";
 import {checkNote, legacyNotes} from "./notes.mjs";
+import {classify, verdict} from "./scope.mjs";
 
 const args=process.argv.slice(2);
 const browser=!args.includes("--no-browser");
@@ -65,6 +66,9 @@ function run(label,command,commandArgs){
 console.log(`\nComparing with ${base} (${fork.slice(0,7)}). ${changed.length} file(s) changed.`);
 console.log(ids.size?`Landmarks: ${[...ids].join(", ")}`:"No landmark folders changed.");
 if(shared.length) console.log(`Outside landmark folders: ${shared.join(", ")}`);
+const scope=verdict(classify(changed));
+for(const line of scope.warnings) console.log("warn  "+line);
+for(const line of scope.problems) console.log("FAIL  "+line+" CI runs this as npm run scope.");
 console.log("");
 
 const node=process.execPath;

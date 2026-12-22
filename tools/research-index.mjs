@@ -145,6 +145,12 @@ async function split(){
     written.push(path.relative(root,file));
   };
   const json=JSON.parse(await readFile(path.join(root,outputs.json),"utf8"));
+  const headFile=path.join(indexDir,heads.json),head=JSON.parse(await readFile(headFile,"utf8"));
+  if(typeof json.updated_on==="string"&&json.updated_on>head.updated_on){
+    head.updated_on=json.updated_on;
+    await writeFile(headFile,JSON.stringify(head,null,1)+"\n");
+    written.push(path.relative(root,headFile));
+  }
   const byId=new Map(places.map(place=>[place.id,place]));
   for(const item of json.landmarks){
     const place=byId.get(item.id);

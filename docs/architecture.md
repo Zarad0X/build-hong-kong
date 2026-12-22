@@ -11,6 +11,7 @@
 | 登記資料 | `src/landmarks/<id>/landmark.json` | 名稱、位置、尺度、來源、視角按鈕、生成器名稱，見下面「登記欄位」 |
 | 遠景腳本 | `src/landmarks/<id>/*.js` | 地圖遠景模型要用的生成器。地標進入畫面前才下載。其中一個定義 `window.<builder>` |
 | 近景腳本 | `src/landmarks/<id>/close/*.js` | 只有地圖近景和單體檢視才用的部分：大量數據、室內、雕塑等。訪客走近或點開時才下載 |
+| 來源與說明 | `src/landmarks/<id>/sources.json`、`sources.md`、`about.md` | 頁面不載入。`npm run index` 把它們匯成 `research/sources.json`、`research/SOURCES.md` 和 `docs/landmark-notes.md`，見 `tools/research-index.mjs` |
 | 縮圖 | `src/thumbs/<id>.png` | 目錄裏的小圖 |
 | 工作筆記 | `studio/landmarks/<id>.md` | 來源、尺寸依據、驗收記錄。截圖只放連結，見 AGENTS.md「底線」 |
 

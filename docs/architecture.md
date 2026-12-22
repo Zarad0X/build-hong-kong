@@ -20,7 +20,7 @@
 |---|---|
 | `src/app.js`、`src/loader.js` | 地圖、單體檢視和按需載入 |
 | `src/architectural-finishes.js`、`src/landmark-parts.js`、`src/map-batching.js`、`src/boc-map-lod.js` | 共用表面、構件、合批和近景切換 |
-| `src/shared/` | 幾個地標共用的輔助函數，例如九龍的街道構件、反光水面 |
+| `src/shared/` | 幾個地標共用的輔助函數，例如九龍的街道構件、反光水面；`props.js` 是樹和巴士等[共用街道道具](props.md) |
 | `src/districts/` | 中環和尖沙咀兩個街區，由成員地標組成 |
 
 ## 按需載入

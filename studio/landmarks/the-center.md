@@ -104,7 +104,7 @@
 | K 形斜撐 | 材質與顏色 | [2022-08-06](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_99_Queen%27s_Road_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_August_2022_Px3_10.jpg) | 2022-08（另見 08.jpg 2024-11）：K 形斜撐是淺銀灰拋光不鏽鋼，帶明顯反光，與巨柱同色系 | 深藍灰近海軍藍的啞光箱體，在淺色基座前非常突出 | 嚴重 | 改用與巨柱相同的淺銀不鏽鋼材質（hk.satin 或高 metalness），去掉藍色調 | 已修正 |
 | 基座雙層百葉腰帶 | 材質與顏色 | [2022-08-06](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_99_Queen%27s_Road_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_August_2022_Px3_10.jpg) | 2022-08：兩道百葉是灰褐色金屬橫片，冷色、帶金屬反光，從遠處看是深灰帶古銅 | 暖棕木紋般的條帶，像木百葉 | 一般 | 改冷灰古銅金屬百葉貼圖，加 metalness 和橫片高光，降低暖色和飽和度 | 已修正 |
 | 懸挑倒錐底面 | 材質與顏色 | [2022-08-06](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_99_Queen%27s_Road_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_August_2022_Px3_10.jpg) | 2022-08：倒錐底面很暗，近乎黑色反射，可見內部一級級階梯狀橫肋和不鏽鋼框 | 淺色透明玻璃錐，透見淺色框和天空，看起來輕而亮 | 一般 | 底面玻璃改深色低透反射，貼圖畫出內部階梯橫肋的暗部；框改細不鏽鋼 | 已修正 |
-| 圓形玻璃廳結構 | 層數與開間 | [2022-01-22](https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_lobby_near_garden_January_2022_Px3.jpg) | 2022-01/08：玻璃廳柱是鏡面不鏽鋼圓柱；每塊玻璃之間是豎向 X 形拉索桁架和四爪駁接件；屋面是斜玻璃配鋼樑和駁接板 | 柱是啞光灰圓柱，以水平環桿為主，X 形拉索只有零星幾個記號 | 一般 | 柱改鏡面不鏽鋼；拉索桁架做成重用的 X 形構件（細圓柱 6 段）沿每個開間排列；屋面加鋼樑 | 已修正 |
+| 圓形玻璃廳結構 | 層數與開間 | [2022-01-22](https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_lobby_near_garden_January_2022_Px3.jpg) | 2022-01/08：玻璃廳柱是鏡面不鏽鋼圓柱；每塊玻璃之間是豎向 X 形拉索桁架和四爪駁接件；屋面是斜玻璃配鋼樑和駁接板 | 柱是啞光灰圓柱，以水平環桿為主，X 形拉索只有零星幾個記號 | 一般 | 柱改鏡面不鏽鋼；拉索桁架做成重用的 X 形構件（細圓柱 6 段）沿每個開間排列；屋面加鋼樑 | 未處理 |
 | 地面層大堂 · 電梯核牆面 | 室內氣氛 | [2022-01-22](https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_entrance_gates_January_2022_Px3_01.jpg) | 2022-01：電梯核外牆是深灰綠帶白紋的大塊雲石，中間有一段黑色布幔；升降機大堂是灰色麻點花崗岩牆和不鏽鋼樓層指示（51.jpg） | 電梯核是淺灰藍方格牆，沒有石材紋理 | 一般 | 電梯核外牆換深灰綠雲石貼圖（大板分縫），升降機廳換麻點花崗岩貼圖 | 已修正 |
 | 大堂玻璃色調 | 材質與顏色 | [2022-01-22](https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_lobby_entrance_gates_January_2022_Px3_01.jpg) | 2022-01：大堂玻璃是中性透明，室內顏色不受影響 | 大堂玻璃帶明顯青色，令室內全部偏青 | 一般 | 大堂與玻璃廳玻璃改中性透明（降低 color 飽和度和 opacity），只保留輕微反射 | 已修正 |
 | 水池背牆 | 周邊環境 | [2023-02-18](https://commons.wikimedia.org/wiki/File:HK_Queen%27s_Road_Central_Central-Mid-levels_escalators_footbridge_view_February_2023_Px3_01.jpg) | 2023-02：雙牛背後是弧形拱頂的藍色玻璃拉索屏（2014–2015 年時是廣告布幕） | 灰白色豎條板牆，配淺色分隔柱 | 一般 | 按 2023 狀態改成弧形拱頂藍色玻璃屏和斜拉索；不放商業廣告 | 已修正 |
@@ -128,7 +128,7 @@
 
 - 已核對方向與部位：皇后大道中主正面柱廊／K 形斜撐／倒金字塔懸挑與透明大堂內部、全棟 346 米南北東西四向立面與兩道香檳百葉腰帶、三階退台塔冠與 54 米鋼構塔尖、東側租庇利街淡青磨砂招牌與水池雙牛銅雕、西側長發花園與 296° 圓形拉索玻璃廳、夜間漸密彩色水平霓虹燈帶及地圖遠近切換與中環街市／半山扶梯淨空。
 - 仍為近似或未核實：無官方施工剖面圖，屋頂凹坑細部機電與德輔道中北段低層採航拍與對稱推算；水池東側背牆按 2023 年照片做成拱頂藍色玻璃屏，不放商業廣告；未於實體手機真機測試（以 390×844 觸控模擬截圖驗證）。
-- 差異清單第 3 輪：重開的 9 條由建模一方以同機位並排照片後標為已修正，尚未由獨立複核者重看；廣場行道樹與長發花園喬木兩條仍未處理。
+- 差異清單第 3 輪：重開的 9 條中，8 條由建模一方以同機位並排照片後標為已修正，尚未由獨立複核者重看；玻璃廳圓柱的鏡面對比仍不足，留為未處理；廣場行道樹與長發花園喬木兩條仍未處理。
 - 本機驗證結果（Blender 5.2.6 LTS、Node 22.24.0、Microsoft Edge 無頭瀏覽器）：
   - `npm run hybrid -- the-center --rebuild` 通過，5 項 Blender 腳本重建完全位元組一致（零 `__pycache__`），地圖近景與單體均為 `theCenterSpireMast` × 1、`theCenterCorbelPyramid` × 4、`theCenterPodiumChevron` × 8、`theCenterBronzeBulls` × 1、`theCenterRotundaBay` × 28（合計 42 實例），遠景零洩漏。
   - `npm run budget -- the-center` 通過：遠景 2,828 三角面、29 draw calls、52 KB（上限 200,000 / 150 / 100 KB）。

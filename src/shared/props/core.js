@@ -86,13 +86,14 @@ window.HK_PROPS.lib=window.HK_PROPS.lib||(()=>{
   // the `card` attribute). Alpha is sharpened by its screen derivative and lifted in the
   // smaller mipmaps, so the crown does not thin out as it recedes. w, h: the leaf picture's pixels.
   function foliage(material,w,h){
-    material.customProgramCacheKey=()=>`hk-prop-foliage-v3-${w}x${h}`;
+    material.customProgramCacheKey=()=>`hk-prop-foliage-v4-${w}x${h}`;
     material.onBeforeCompile=s=>{
       s.vertexShader="attribute vec3 card;varying float hkFacing;\n"+s.vertexShader.replace("#include <project_vertex>",`#include <project_vertex>
         vec3 hkCard=normalize(normalMatrix*card);
         hkFacing=abs(dot(hkCard,normalize(-mvPosition.xyz)));`);
       s.fragmentShader="varying float hkFacing;\n"+s.fragmentShader
-        .replace("float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;","float faceDirection = 1.0;")
+        // three.js expands #include after this runs, so the chunk itself is replaced.
+        .replace("#include <normal_fragment_begin>",T.ShaderChunk.normal_fragment_begin.replace(/float faceDirection = [^;]+;/,"float faceDirection = 1.0;"))
         .replace("#include <alphatest_fragment>",`
           {
             vec2 hkTex=vMapUv*vec2(${w}.,${h}.);

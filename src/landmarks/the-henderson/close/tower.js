@@ -29,7 +29,7 @@ window.buildTheHendersonTower = function(kit) {
     const n = petal.panes, sheet = (ys, list = shaft) => list.push(petalSheet(petal, piece, 0, n, n * 2, ys, 0, true));
     const banded = petal.id !== "E", first = piece.bottom < 9;
     if (first) {
-      sheet([8.8, 9.3, 9.9, ...steps(FLOOR3, FLOOR3 + STOREY, 0.9), ...steps(FLOOR3 + STOREY, BOWL_TOP, 1.35).slice(1)], lower);
+      sheet([9.2, 9.5, 9.9, ...steps(FLOOR3, FLOOR3 + STOREY, 0.9), ...steps(FLOOR3 + STOREY, BOWL_TOP, 1.35).slice(1)], lower);
       sheet(heights(BOWL_TOP, banded ? BAND1.bottom : piece.top));
     }
     const second = banded && piece.bottom < BAND2.bottom && piece.top > BAND2.bottom;
@@ -70,7 +70,7 @@ window.buildTheHendersonTower = function(kit) {
   function band(petal, piece, b) {
     const n = petal.panes, k = PETALS.indexOf(petal) * 100;
     const ys = [b.bottom], a = b.bottom + (b === BAND1 ? 0.55 : 0.4), z = b.neck, tip = b === BAND1 ? 2.7 : 1.7;
-    const curve = b === BAND1 ? [0, 0.1, 0.22, 0.38, 0.55, 0.75, 1] : [0, 0.2, 0.41, 0.45, 0.55, 0.75, 1];
+    const curve = b === BAND1 ? [0, 0.12, 0.3, 0.52, 0.76, 1] : [0, 0.2, 0.41, 0.45, 0.55, 0.75, 1];
     for (const f of curve) ys.push(a + f * tip);
     ys.push(...steps(a + tip, z - tip, 1.6).slice(1, -1));
     for (const f of [...curve].reverse()) ys.push(z - f * tip);
@@ -143,7 +143,7 @@ window.buildTheHendersonTower = function(kit) {
     list.push(g);
   }
   for (const petal of PETALS) for (const piece of petal.pieces) {
-    const n = petal.panes, w = petal.length / n, path = [], low = Math.max(piece.bottom, 8.8), R = piece.step ? 1.95 : 1.3;
+    const n = petal.panes, w = petal.length / n, path = [], low = Math.max(piece.bottom, 9.2), R = piece.step ? 1.95 : 1.3;
     const inset = 0.11 / w;
     for (const y of steps(low, piece.top - R, 2.6)) path.push([petal, piece, inset, y, 1, 0]);
     const top = [];

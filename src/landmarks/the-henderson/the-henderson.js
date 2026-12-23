@@ -460,7 +460,8 @@ window.buildTheHenderson = function(detail) {
   // 4. THREE-TIER DOUBLE-CURVED BAUHINIA GLASS TOWER (ALL TIERS)
   // =========================================================================
   // Underside of the glass bowl, above the ground floor.
-  const t1Under = new T.Mesh(buildHorizontalCapGeo(1, () => 8.85, far ? 40 : 90, -0.1, true, 8.85), champagneMetalMat);
+  const t1Under = new T.Mesh(buildHorizontalCapGeo(1, () => 8.85, 40, -0.1, true, 8.85), champagneMetalMat);
+  t1Under.visible = far; // Up close podium-drive.js builds the ceiling.
   tower.add(t1Under);
   if (far) {
     const glass = [], bands = [[], []];
@@ -608,14 +609,15 @@ window.buildTheHenderson = function(detail) {
     // eyebrow above the opening and a deep curl below it. leg(s) = { b, inset } lets the curl run down to height b:
     // the walkway stands on that leg, one skin with it.
     const arc = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(Math.cos(i / n * Math.PI / 2), Math.sin(i / n * Math.PI / 2)));
-    const upper = (w, hi, n) => [[0, 9.5], ...arc(n, (c, q) => [w - .5 + .5 * q, 9.02 + .46 * c]), [w, Math.max(hi, 8.65)], [w, hi]];
+    const upper = (w, hi, n) => [[0, 9.5], ...arc(n, (c, q) => [w - Math.min(.5, w) * (1 - q), 9.02 + .46 * c]), [w, Math.max(hi, 8.65)], [w, hi]];
     function lower(w, lo, n, leg) {
-      const curl = y => y > 5.9 ? w : w - 1.4 + 1.4 * Math.sqrt(1 - ((5.9 - y) / 1.4) ** 2);
-      if (!leg) return [[curl(lo), lo], [curl(lo), Math.max(lo, (lo + 5.9) / 2)], ...arc(n, (c, q) => 5.9 - 1.4 * q > lo ? [curl(lo), lo] : [w - 1.4 + 1.4 * c, 5.9 - 1.4 * q]), [Math.min(.35, (w - 1.4) / 2), Y.under], [0, Y.under]];
+      const R = Math.min(1.4, w - .02); // the curl narrows with the nose
+      const curl = y => y > 5.9 ? w : w - R + R * Math.sqrt(1 - ((5.9 - y) / 1.4) ** 2);
+      if (!leg) return [[curl(lo), lo], [curl(lo), Math.max(lo, (lo + 5.9) / 2)], ...arc(n, (c, q) => 5.9 - 1.4 * q > lo ? [curl(lo), lo] : [w - R + R * c, 5.9 - 1.4 * q]), [Math.min(.35, (w - R) / 2), Y.under], [0, Y.under]];
       // The curl tightens to a small corner on the way down, and the inner side flows back into the belly.
       // Below `hinge` the upright edges of the leg are rounded by `inset`.
-      const { b, inset, hinge = 0 } = leg, drop = Y.under - b, k = smoothstep(0, 1.3, drop), r = 1.4 - 1.18 * k, back = w - 1.55 + .4 * k;
-      const r1 = Math.min(.22, drop * .3), ry = Math.min(.8, drop * .7), rx = Math.min(.7, back - .1);
+      const { b, inset, hinge = 0 } = leg, drop = Y.under - b, k = smoothstep(0, 1.3, drop), r = Math.min(1.4, w - .06) - 1.18 * k, back = Math.max(.04, w - 1.55 + .4 * k);
+      const r1 = Math.min(.22, drop * .3), ry = Math.min(.8, drop * .7), rx = Math.min(.7, Math.max(0, back - .1));
       const low = y => { const t = Math.min(1, Math.max(0, (hinge + .22 - y) / .22)); return inset * (1 - Math.sqrt(1 - t * t)); };
       const wide = Math.min(.22, (w - r - back) * .8), turn = hinge ? [.22, .17, .11, .05, .015, 0].map(q => hinge + q) : null;
       return [[w, lo], [w, (lo + 5.9) / 2], [w, 5.9], [w, (5.9 + Math.max(b + r, hinge + .22)) / 2],
@@ -626,10 +628,10 @@ window.buildTheHenderson = function(detail) {
         ...arc(7, (c, q) => [back - rx * (1 - c), Y.under - ry * (1 - q)]), [Math.min(.35, back / 3) * .2, Y.under], [0, Y.under]];
     }
     function skins(line, side, half, holes, coarse, leg) {
-      const at = (p, [o, y]) => [p.x + p.nx * o * side, y, p.z + p.nz * o * side], us = line.map(p => p.s), n = coarse ? 3 : 9;
+      const at = (p, [o, y]) => [p.x + p.nx * o * side, y, p.z + p.nz * o * side], us = line.map(p => p.s), n = coarse ? 3 : 7;
       const make = (profile, back) => loft(line.map(p => profile(p).map(q => at(p, q))), us, false, back, !coarse);
       const w = p => half(p.s), gap = p => opening(holes, p.s);
-      const parts = [make(p => upper(w(p), gap(p)[1], coarse ? 2 : 5)), make(p => lower(w(p), Math.max(gap(p)[0], Y.deck), n, leg?.(p.s)), true)];
+      const parts = [make(p => upper(w(p), gap(p)[1], coarse ? 2 : 4)), make(p => lower(w(p), Math.max(gap(p)[0], Y.deck), n, leg?.(p.s)), true)];
       if (coarse) return { steel: parts };
       // The head and the sill of the opening; the inner half of the sill is a pale coping.
       parts.push(make(p => { const [, hi] = gap(p); return [[w(p), hi], [w(p) - .42, hi]]; }), make(p => { const [lo] = gap(p); return [[w(p) - .2, lo], [w(p), lo]]; }));

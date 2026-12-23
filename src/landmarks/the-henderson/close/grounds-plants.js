@@ -218,7 +218,7 @@ window.buildTheHendersonPlants = function({ T, group, seed = "henderson-garden" 
   // ---- Norfolk pine. age 0: young, flat separate tiers. age 1: old, dense, drooping, some whorls gone.
   function norfolk(x, y, z, height, { age = .5, spread = height * .16, seed: s = 0, bare = .12, lean = .02 } = {}) {
     const r = near("norfolk" + s), dir = r() * TAU, at = t => V(x + Math.cos(dir) * lean * height * t * t, y + height * t, z + Math.sin(dir) * lean * height * t * t);
-    limb(Array.from({ length: 9 }, (_, i) => i ? at(i / 8) : at(0).add(V(0, -.2, 0))), .035 + height * .0125, .012, 9, p => grey(.5 + .16 * noise3(p.x * 3, p.y * 2, p.z * 3, 5)), .8);
+    limb(Array.from({ length: 9 }, (_, i) => i ? at(i / 8) : at(0).add(V(0, -.2, 0))), .035 + height * .0125, .012, 7, p => grey(.5 + .16 * noise3(p.x * 3, p.y * 2, p.z * 3, 5)), .8);
     const gap = mix(.6, .4, age); let h = height * bare;
     while (h < height * .985) {
       const t = h / height, n = 4 + Math.floor(r() * (3 + 2 * age) + (age > .9 ? 1.5 : 0)), a0 = r() * TAU, whorl = .55 + r() * .62;
@@ -285,7 +285,7 @@ window.buildTheHendersonPlants = function({ T, group, seed = "henderson-garden" 
       for (let j = 0; j < m; j++) {
         const t = clamp((base * .82 + (1 - base) * .8 * (j + .4) / m) / .86, .1, .96), i = Math.min(8, Math.floor(t * 9)), p = path[i].clone().lerp(path[i + 1], t * 9 - i);
         const b = j * 2.4 + k + r() * .6, v = (p.y - y0) / depth, girth = Math.sqrt(Math.max(.1, 1 - Math.pow(clamp(v * 1.5 - .45, -1, 1), 2))), len = R * girth * (.62 + r() * .4), rise = K.layers ? .1 : .34 + r() * .4;
-        const end = p.clone().add(V(Math.cos(b) * len, len * rise + .1, Math.sin(b) * len)), arm = bezier(p, p.clone().lerp(end, .5).add(V(0, len * (K.layers ? .1 : -.06), 0)), end, 4);
+        const end = p.clone().add(V(Math.cos(b) * len, len * rise + .1, Math.sin(b) * len)), arm = bezier(p, p.clone().lerp(end, .5).add(V(0, len * (K.layers ? .1 : -.06), 0)), end, 3);
         limb(arm, g * (.62 - .3 * t), .007, stems > 1 ? 3 : 4, bark); tips.push(end);
         for (let f = 0; f < 3; f++) { const q = arm[1 + f], c = b + (f % 2 ? 1 : -1) * (.6 + r() * .5), l = len * (.36 + r() * .25), e = q.clone().add(V(Math.cos(c) * l, l * (K.layers ? .08 : .4), Math.sin(c) * l)); limb([q, e], g * .2, .005, 3, bark); tips.push(e); }
       }

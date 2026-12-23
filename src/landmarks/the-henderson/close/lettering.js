@@ -28,7 +28,7 @@ window.buildTheHendersonLettering = function({ T, hk }) {
   };
   // Where each letter starts and how wide it is, measured on the planter with its perspective removed.
   const word = [["T", 0, 0.72], ["h", 0.83, 0.69], ["e", 1.7, 0.66], ["H", 2.88, 0.73], ["e", 3.81, 0.64], ["n", 4.64, 0.65], ["d", 5.44, 0.68],
-    ["e", 6.28, 0.67], ["r", 7.13, 0.58], ["s", 7.93, 0.65], ["o", 8.76, 0.74], ["n", 9.66, 0.68]];
+    ["e", 6.28, 0.67], ["r", 7.13, 0.7], ["s", 7.93, 0.65], ["o", 8.76, 0.74], ["n", 9.66, 0.68]];
   const LENGTH = 10.34;
   const strokes = word.flatMap(([c, x, w]) => glyphs[c](w).map(([pts, a = 0, b = 0]) => {
     const p = pts.filter((q, i) => !i || Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) > 1e-4).map(q => [q[0] + x - LENGTH / 2, q[1]]);

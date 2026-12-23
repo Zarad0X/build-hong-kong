@@ -48,7 +48,7 @@ window.buildTheHendersonBridges = function(ctx) {
       const n = Math.max(1, Math.round((end - 0.4) / every));
       for (let i = 0; i <= n; i++) { const p = line.reduce((q, v) => Math.abs(v.s - 0.2 - i / n * (end - 0.4)) < Math.abs(q.s - 0.2 - i / n * (end - 0.4)) ? v : q); posts.push([...at(p, 7.05), -Math.atan2(p.nz, p.nx)]); }
     }
-    many(new T.BoxGeometry(0.022, 0.86, 0.022), paint, bars, bridges);
+    many(new T.CylinderGeometry(0.0156, 0.0156, 0.86, 4, 1, true).rotateY(Math.PI / 4), paint, bars, bridges);
     many(new T.BoxGeometry(0.16, 2.8, 0.13), paint, posts, bridges, true);
     // Light fittings under the deck and the roof.
     for (let s = 2; s < end - 1; s += 4.4) { const p = line.find(q => q.s >= s), turn = -Math.atan2(p.nz, p.nx); put(box(0.5, 0.1, 0.24, p.x, lo - 0.04, p.z, turn), paint, bridges, false); put(box(0.14, 0.05, 1.1, p.x, 8.37, p.z, turn), m.glow, bridges, false); }
@@ -105,7 +105,7 @@ window.buildTheHendersonBridges = function(ctx) {
       put(new T.TubeGeometry(new T.CatmullRomCurve3(nose.map(([a, b]) => new T.Vector3(a, b + 0.92, zz - k * 0.1)), false, "centripetal"), nose.length, 0.026, 6, false), mint, bridges);
       const bars = [], posts = [];
       for (let i = 0; i + 1 < nose.length; i++) { const [a, b] = nose[i], [c, d] = nose[i + 1], n = Math.max(1, Math.round((a - c) / 0.145)); for (let j = 0; j < n; j++) bars.push([a + (c - a) * (j + 0.5) / n, b + (d - b) * (j + 0.5) / n + 0.7, zz]); if (i % 5 === 0) posts.push([a, b + 0.58, zz]); }
-      many(new T.BoxGeometry(0.018, 0.84, 0.018), mint, bars, bridges); many(new T.BoxGeometry(0.05, 1.12, 0.05), mint, posts, bridges);
+      many(new T.CylinderGeometry(0.0127, 0.0127, 0.84, 4, 1, true).rotateY(Math.PI / 4), mint, bars, bridges); many(new T.BoxGeometry(0.05, 1.12, 0.05), mint, posts, bridges);
     }
     // Slim supports, a pale ribbed screen under the first landing and two raked granite walls (2025-08-27).
     for (const [a, h] of [[4.0, 3.4], [-1.9, 4.9]]) put(metres(box(0.45, h, half * 1.5, a, h / 2 + 0.02, z)), concrete, bridges);
@@ -208,9 +208,9 @@ window.buildTheHendersonBridges = function(ctx) {
       if (z < 17.95 || (i > 6 && j < i - 6) || (i < 1 && j > 4)) continue;
       stems.push([x, 4.27, z]); discs.push([x - 0.15, 4.12, z], [x + 0.15, 4.42, z]);
     }
-    many(new T.CylinderGeometry(0.155, 0.155, 0.02, 18), plain(0xf2ecdf, 0.35, 0.35, { map: ribbed, emissive: 0x7c7260, emissiveIntensity: 0.75 }), discs, bridges, true);
+    many(new T.CylinderGeometry(0.155, 0.155, 0.02, 13), plain(0xf2ecdf, 0.35, 0.35, { map: ribbed, emissive: 0x7c7260, emissiveIntensity: 0.75 }), discs, bridges, true);
     many(new T.BoxGeometry(0.035, 0.44, 0.014).rotateZ(-Math.PI / 4), plain(0xb9bcbe, 0.35, 0.6), stems, bridges);
-    many(new T.CylinderGeometry(0.012, 0.012, 0.26, 6), plain(0xb9bcbe, 0.35, 0.6), stems.map(([x, , z]) => [x, 4.4, z]), bridges);
+    many(new T.CylinderGeometry(0.012, 0.012, 0.26, 4, 1, true), plain(0xb9bcbe, 0.35, 0.6), stems.map(([x, , z]) => [x, 4.4, z]), bridges);
   }
   // Low stainless canopy over the steps beside the north-east column (2025-08-27, two views).
   {

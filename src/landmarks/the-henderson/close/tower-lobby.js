@@ -162,9 +162,9 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
   };
   for (const petal of PETALS) {
     const n = petal.panes, piece = bowlPiece(petal);
-    if (petal.id === "E") { east.push(petalSheet(petal, piece, 0, n, n, [8.8, FLOOR, 13, 16, 18.5, 21.54], -0.35)); continue; }
+    if (petal.id === "E") { east.push(petalSheet(petal, piece, 0, n, n, [9.2, FLOOR, 13, 16, 18.5, 21.54], -0.35)); continue; }
     rim.push(petalSheet(petal, piece, 0, n, n * 2, [FLOOR - 0.2, 11.15], -0.5));
-    shade.push(petalSheet(petal, piece, 0, n, n, [8.8, 9.6, FLOOR], -0.3), petalSheet(petal, piece, 0, n, n, [CEILING, 21.54], -0.4));
+    shade.push(petalSheet(petal, piece, 0, n, n, [9.2, 9.7, FLOOR], -0.3), petalSheet(petal, piece, 0, n, n, [CEILING, 21.54], -0.4));
     for (let s = 0; s <= n; s++) strip(petal, steps(11.1, CEILING, 1.3).map(y => [Math.min(n - 0.05, Math.max(0.05, s)), y, false]), 0.065, bars);
     for (const y of [11.12, 16.02, CEILING - 0.05]) strip(petal, steps(0, n, 0.5).map(s => [s, y, true]), y === 16.02 ? 0.08 : 0.05, bars);
   }

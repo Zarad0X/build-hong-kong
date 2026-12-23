@@ -95,7 +95,7 @@ window.buildTheHendersonRoof = function({ T, hk, groups, mats, petals, shared, g
 
   // ---- East half: a strip of shrubs, paving, and a long skylight box with round vents ----
   addPolySlab(roof, [[-9.8, -18.6], [-6.5, -18.6], [-6.5, 18.6], [-9.8, 18.6]], DECK, DECK + 0.3, turfMat, false);
-  const bushes = new T.InstancedMesh(new T.IcosahedronGeometry(0.5, 1), new T.MeshStandardMaterial({ color: 0x35502a, roughness: 0.95 }), 90), r = hk.rng(39), o = new T.Object3D(), tone = new T.Color();
+  const bushes = new T.InstancedMesh(new T.SphereGeometry(0.5, 7, 5), new T.MeshStandardMaterial({ color: 0x35502a, roughness: 0.95 }), 90), r = hk.rng(39), o = new T.Object3D(), tone = new T.Color();
   for (let i = 0; i < 90; i++) {
     o.position.set(-8.15 + (r() - 0.5) * 2.7, DECK + 0.42, -18 + 36 * r()); o.rotation.y = r() * 6; const k = 0.7 + r(); o.scale.set(k, 0.5 + r() * 0.5, k); o.updateMatrix();
     bushes.setMatrixAt(i, o.matrix); bushes.setColorAt(i, tone.setRGB(0.6 + r() * 0.5, 0.75 + r() * 0.5, 0.5 + r() * 0.4));

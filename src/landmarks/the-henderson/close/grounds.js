@@ -153,7 +153,7 @@ window.buildTheHendersonGrounds = function({ T, hk, groups, mats, math, shared }
     const pos = [], col = [], idx = [], P = [], r = plants.near("domes-" + name);
     const inner = (c, x, y, z) => { const dx = x - c.x, dz = z - c.z, u = (dx * c.ca + dz * c.sa) / (c.R * c.e), v = (dz * c.ca - dx * c.sa) * c.e / c.R, w = (y - c.y) / c.H; return Math.sqrt(u * u + v * v + w * w); };
     for (const c of list) {
-      const near = list.filter(o => o !== c && Math.hypot(o.x - c.x, o.z - c.z) < (o.R + c.R) * 1.25), base = pos.length / 3, deep = [], SEG = c.R < .5 ? 13 : 18, RING = c.R < .5 ? 5 : 7;
+      const near = list.filter(o => o !== c && Math.hypot(o.x - c.x, o.z - c.z) < (o.R + c.R) * 1.25), base = pos.length / 3, deep = [], SEG = c.R < .5 ? 11 : 15, RING = c.R < .5 ? 5 : 6;
       const point = (a, e) => { // e: 0 at the crown, 1 at the foot
         const th = e * 1.86, sn = Math.pow(Math.sin(Math.min(th, 1.5708)), .86) * (th > 1.5708 ? 1 - .3 * (th - 1.5708) / .29 * .5 : 1), lump = 1 + .13 * (noise3(Math.cos(a) * sn * 1.7 + c.x, Math.cos(th) * 1.7, Math.sin(a) * sn * 1.7 + c.z, 6) - .5) * 2, u = Math.cos(a) * sn * c.R * c.e * lump, v = Math.sin(a) * sn * c.R / c.e * lump;
         return [c.x + u * c.ca - v * c.sa, c.y + Math.cos(th) * c.H * lump, c.z + u * c.sa + v * c.ca];
@@ -163,10 +163,10 @@ window.buildTheHendersonGrounds = function({ T, hk, groups, mats, math, shared }
       for (let i = 0; i <= RING; i++) for (let j = 0; j < SEG; j++) { const [x, y, z] = point(j / SEG * 6.2832, i / RING), q = c.shade(x, y, z); pos.push(x, y, z); col.push(q.k * c.warm, q.k, q.k * .97); deep.push(q.gap < -.12); }
       for (let i = 0; i < RING; i++) for (let j = 0; j < SEG; j++) { const a = i * SEG + j, b = i * SEG + (j + 1) % SEG, d = a + SEG, e = b + SEG; if (i && !(deep[a] && deep[b] && deep[e])) idx.push(base + a, base + b, base + e); if (!(deep[a] && deep[e] && deep[d])) idx.push(base + a, base + e, base + d); }
       // Small leaves stand off the surface and break the outline.
-      const count = Math.round(2 * Math.PI * c.R * c.H * 36);
+      const count = Math.round(2 * Math.PI * c.R * c.H * 19);
       for (let k = 0; k < count; k++) {
         const a = r() * 6.2832, e = Math.acos(1 - r() * 1.05) / 1.86, q = point(a, e), t = c.shade(...q); if (t.gap < .02) continue;
-        const n1 = V((q[0] - c.x) / c.R, (q[1] - c.y) / c.H, (q[2] - c.z) / c.R).normalize(); plants.clip(V(...q).addScaledVector(n1, .006), n1, (.17 + r() * .09), t.k * .98, r, c.warm + .1);
+        const n1 = V((q[0] - c.x) / c.R, (q[1] - c.y) / c.H, (q[2] - c.z) / c.R).normalize(); plants.clip(V(...q).addScaledVector(n1, .006), n1, (.19 + r() * .1), t.k * .98, r, c.warm + .1);
       }
     }
     // Clipped bands follow the inside of a lip.
@@ -388,13 +388,13 @@ window.buildTheHendersonGrounds = function({ T, hk, groups, mats, math, shared }
     const tree = (x, z, h, turn, seed) => {
       const r = hk.rng(seed), cu = Math.cos(turn), su = Math.sin(turn), P = (u, v, w = 0, d = w * 2.1) => V(x + (cu * u - su * d) * h, .06 + v * h, z + (su * u + cu * d) * h), across = V(-su, 0, cu), g = .046 * h, tip = .034 * h;
       const arm = (pts, w0, w1, horns, back) => {
-        const c = new T.CatmullRomCurve3(pts, false, "centripetal"), wide = t => mix(w0, w1, t); sweep(c, 16, t => [wide(t), wide(t) * .86], across, horns > 0);
+        const c = new T.CatmullRomCurve3(pts, false, "centripetal"), wide = t => mix(w0, w1, t); sweep(c, 11, t => [wide(t), wide(t) * .86], across, horns > 0);
         for (let i = 0; i < horns; i++) {
           const t = .2 + .62 * (i + .25 * r()) / Math.max(1, horns - 1), p = c.getPoint(Math.min(.97, t)), tan = c.getTangent(Math.min(.97, t)), u = tan.x * cu + tan.z * su, v = tan.y, l = h * (.12 + .06 * r()), off = (r() - .5) * .5;
           // Starts along the limb, bends away to stand nearly square to it.
           const dir = (f, s) => { const pu = -v * back * s + u * f, pv = u * back * s + v * f; return V(cu * pu - su * off * s, pv, su * pu + cu * off * s); };
           const q1 = p.clone().addScaledVector(dir(.8, .25), l * .4), q2 = q1.clone().addScaledVector(dir(.45, .85), l * .4), q3 = q2.clone().addScaledVector(dir(.1, 1), l * .42);
-          sweep(new T.CatmullRomCurve3([p, q1, q2, q3]), 4, s => [tip * mix(1.15, .95, s), tip * .92], across);
+          sweep(new T.CatmullRomCurve3([p, q1, q2, q3]), 3, s => [tip * mix(1.15, .95, s), tip * .92], across);
         }
       };
       arm([P(.06, 0), P(.04, .16), P(.0, .32), P(-.01, .46)], g * 1.2, g, 0, 1);
@@ -496,8 +496,8 @@ window.buildTheHendersonGrounds = function({ T, hk, groups, mats, math, shared }
       const [x, z] = line[i], [a, b] = line[(i + 1) % line.length], l = Math.hypot(a - x, b - z) || 1, px = x - (b - z) / l * .5, pz = z + (a - x) / l * .5;
       const chained = z > 31 && x < 12 || z > 31 && x > 21, south = z < -28 && x < 17.8 && x > -14.5;
       if (!chained && !south) { prev = null; continue; }
-      const h = south ? 1.05 : .92; posts.push(new T.CylinderGeometry(.045, .05, h, 8).translate(px, .03 + h / 2, pz), new T.SphereGeometry(.047, 8, 3, 0, 6.2832, 0, 1.5708).translate(px, .03 + h, pz));
-      if (prev && chained) for (const [top, dip] of [[.84, .34], [.5, .26]]) chain.push(new T.TubeGeometry(new T.QuadraticBezierCurve3(V(prev[0], top, prev[1]), V((px + prev[0]) / 2, top - dip, (pz + prev[1]) / 2), V(px, top, pz)), 5, .013, 3, false));
+      const h = south ? 1.05 : .92; posts.push(new T.CylinderGeometry(.045, .05, h, 8, 1, true).translate(px, .03 + h / 2, pz), new T.SphereGeometry(.047, 8, 3, 0, 6.2832, 0, 1.5708).translate(px, .03 + h, pz));
+      if (prev && chained) for (const [top, dip] of [[.84, .34], [.5, .26]]) chain.push(new T.TubeGeometry(new T.QuadraticBezierCurve3(V(prev[0], top, prev[1]), V((px + prev[0]) / 2, top - dip, (pz + prev[1]) / 2), V(px, top, pz)), 4, .013, 3, false));
       prev = [px, pz];
     }
     add(merge(posts), stainlessMat, "bollards"); add(merge(chain), stainlessMat, "chains", false);

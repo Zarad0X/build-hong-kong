@@ -74,7 +74,7 @@ window.buildTheHendersonPodiumPlanting = function(ctx) {
   const r = hk.rng(5150);
   // Arching frond from (x,y,z) in direction a.
   function frond(cell, x, y, z, a, len, width, rise, droop, tone) {
-    const spine = Array.from({ length: 6 }, (_, k) => { const t = k / 5; return V(x + Math.cos(a) * len * t * (1 - 0.12 * t), y + rise * t - droop * t * t, z + Math.sin(a) * len * t * (1 - 0.12 * t)); });
+    const spine = Array.from({ length: 5 }, (_, k) => { const t = k / 4; return V(x + Math.cos(a) * len * t * (1 - 0.12 * t), y + rise * t - droop * t * t, z + Math.sin(a) * len * t * (1 - 0.12 * t)); });
     const roll = (r() - 0.5) * 0.5;
     card(cell[0], cell[1], spine, () => V(-Math.sin(a) * width / 2, roll * width / 2, Math.cos(a) * width / 2), V(Math.cos(a) * 0.6, 0.62, Math.sin(a) * 0.6).normalize(), tone);
   }
@@ -115,9 +115,9 @@ window.buildTheHendersonPodiumPlanting = function(ctx) {
   function curtain(x, y, z, out, length, s, spread = 0.3) {
     const k = Math.min(1, Math.max(0, wave(s * 0.8 + 9))), tone = f => [f * (1 + 0.95 * k), f * (1.05 + 0.6 * k), f * (0.8 + 0.1 * k)];
     if (r() < 0.8) creeper(x, y, z, out, length * 1.1, 0.2 + r() * 0.28, tone(0.75 + r() * 0.45));
-    for (let d = 0; d < length; d += 0.13) {
+    for (let d = 0; d < length; d += 0.19) {
       if (r() < 0.25 * d / length) continue;
-      const q = 0.07 + r() * 0.1, a = r() * TAU, off = 0.05 + r() * 0.16 * (1 - 0.6 * d / length), side = (r() - 0.5) * spread, c = V(x + out[0] * off - out[1] * side, y - d - r() * 0.1, z + out[1] * off + out[0] * side);
+      const q = 0.088 + r() * 0.125, a = r() * TAU, off = 0.05 + r() * 0.16 * (1 - 0.6 * d / length), side = (r() - 0.5) * spread, c = V(x + out[0] * off - out[1] * side, y - d - r() * 0.1, z + out[1] * off + out[0] * side);
       const u = V(-out[1] * Math.cos(a), Math.sin(a), out[0] * Math.cos(a)), v = V(out[1] * Math.sin(a) + out[0] * 0.3, Math.cos(a), -out[0] * Math.sin(a) + out[1] * 0.3);
       card(0, 1, [c.clone().addScaledVector(v, -q), c.clone().addScaledVector(v, q)], () => u.clone().multiplyScalar(q), V(out[0] * 0.75, 0.65, out[1] * 0.75).normalize(), tone((0.55 + r() * 0.65) * (1 - 0.25 * d / length)));
     }

@@ -135,9 +135,9 @@ window.buildTheHendersonPodium = function({ T, hk, groups, mats, math, shared })
   // ---- The walkway: one flowing form on the north and south, joined by a slimmer link under the tower
   const rings = {};
   function walkway(name, half, leftHoles, rightHoles, leg, group = podium) {
-    const coarse = path(lines[name], 1), end = coarse[coarse.length - 1].s;
+    const coarse = path(lines[name], 1.35), end = coarse[coarse.length - 1].s;
     const S = (x, z) => nearest(coarse, x, z);
-    const left = leftHoles(S, end), right = rightHoles(S, end), stand = leg?.(S), line = refine(coarse, [...left, ...right], stand?.at);
+    const left = leftHoles(S, end), right = rightHoles(S, end), stand = leg?.(S), line = refine(coarse, [...left, ...right], stand && [...stand.at, ...[0.05, 0.15, 0.3, 0.5, 0.8, 1.15, 1.55].map(d => end - d)]);
     for (const [side, holes] of [[1, left], [-1, right]]) {
       const parts = skins(line, side, half, holes, false, side > 0 && stand ? s => stand.leg(s) ?? { b: Y.under, inset: 0 } : undefined);
       parts.steel.forEach((g, i) => put(g, i < 2 ? m.ring : m.lip, group));
@@ -225,7 +225,7 @@ window.buildTheHendersonPodium = function({ T, hk, groups, mats, math, shared })
     const axis = y => fx + (hx - fx) * y / 17.9, wide = y => 1.18 - 0.33 * y / 17.9, gap = 0.15, crown = 18.12;
     const shaftZ = y => { let z = 0, best = 9; for (const q of c.back) if (Math.abs(q[0] - y) < best) { best = Math.abs(q[0] - y); z = q[1]; } return z; };
     const flare = (y, k) => 0.32 + (k > 0 ? 3.1 : 0.35) * Math.max(0, (12.6 - y) / 3.7) ** 2.3;
-    const heights = Array.from({ length: 30 }, (_, i) => 8.9 + (crown - 0.35 - 8.9) * i / 29);
+    const heights = Array.from({ length: 22 }, (_, i) => 9.16 + (crown - 0.35 - 9.16) * i / 21);
     const edge = (y, k) => axis(y) + k * (wide(y) + gap);
     const path3 = [];
     for (const y of heights) path3.push([edge(y, -1), y, edge(y, -1) - flare(y, -1), y]);

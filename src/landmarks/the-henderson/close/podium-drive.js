@@ -114,7 +114,19 @@ window.buildTheHendersonDrive = function(ctx) {
   many(new T.BoxGeometry(0.62, 0.05, 0.09), m.glow, [[19.4, -18.4], [17, -19.4], [13.8, -17.8], [10.8, -17.2], [7.9, -16.9], [5, -17.4], [2, -17.7], [-1, -18.2], [19.2, -14.6], [16.2, -15.2], [12.9, -14.2], [9.6, -13.2], [15.2, -12], [11.6, -10.8], [-6, -18.8], [-10, -18.8], [-14, -18.6]]
     .map(([x, z]) => [x, height(x, z) + 0.012, z, 0.25]));
   // The high ceiling: the closed underside of the glass bowl, over the drive and the north entrance.
-  const bowl = new T.Shape(Array.from({ length: 96 }, (_, i) => { const [x, z] = tierSurfaceXY(1, i / 96, 8.85, -0.12); return new T.Vector2(x, -z); }));
+  // It stops at the walkways' inner skin, so that it never shows inside them.
+  const free = (x, z) => ["north", "south"].every(k => { const { coarse, half } = ctx.rings[k], p = coarse.reduce((q, v) => Math.hypot(v.x - x, v.z - z) < Math.hypot(q.x - x, q.z - z) ? v : q); return Math.hypot(p.x - x, p.z - z) > half(p.s) - 0.2; });
+  const hem = [[]];
+  const bowl = new T.Shape(Array.from({ length: 144 }, (_, i) => {
+    const [x, z] = tierSurfaceXY(1, i / 144, 8.85, -0.12); let f = 0.6;
+    while (f < 1 && free(x * (f + 0.004), z * (f + 0.004))) f += 0.004;
+    // Where nothing hides it, a hem of the same steel closes the edge up to the glass.
+    if (f >= 1) { const [a, b] = tierSurfaceXY(1, i / 144, 9.24, 0.03), [c, d] = tierSurfaceXY(1, i / 144, 8.85, 0.02); hem.at(-1).push([[x, 8.76, z], [c, 8.78, d], [c + (a - c) * 0.3, 8.9, d + (b - d) * 0.3], [a, 9.24, b]]); } else if (hem.at(-1).length) hem.push([]);
+    return new T.Vector2(x * Math.min(1, f), -z * Math.min(1, f));
+  }));
+  if (hem.length > 1 && hem[0].length && hem.at(-1).length) hem[0] = [...hem.pop(), ...hem[0]];
+  const edge = m.recess.clone(); edge.side = T.DoubleSide; edge.onBeforeCompile = m.recess.onBeforeCompile; edge.customProgramCacheKey = m.recess.customProgramCacheKey;
+  for (const rows of hem) if (rows.length > 1) put(loft(rows), edge);
   put(new T.ShapeGeometry(bowl).rotateX(-Math.PI / 2).translate(0, 8.76, 0), soffit);
   many(new T.BoxGeometry(0.8, 0.05, 0.1), m.glow, [[14, -3], [14.4, 1.5], [14, 6], [12.6, 10.5], [9, 15.4], [5, 16.2], [0, 16.4], [-5, 16.4], [11, 13.6], [12.4, -6.2]].map(([x, z]) => [x, 8.75, z, 0.8]));
 };

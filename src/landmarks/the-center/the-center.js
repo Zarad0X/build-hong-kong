@@ -39,41 +39,29 @@ window.buildTheCenter = function(detail) {
   function makeCurtainTex() {
     if (far) return null;
     const t = hk.canvas(512, 512, (c, w, h) => {
-      // 8 storeys vertically (64px/floor -> 3.70m), 8 glass bays horizontally (64px/bay -> 1.56m)
-      // Alternating deep reflective blue-teal vision glass & crisp light silver-grey spandrel stripes (ref_00.jpg!)
+      // 8 storeys vertically (64px/floor -> 3.70m), 8 glass bays horizontally (64px/bay -> 1.56m).
+      // 2024-04, 2025-12 and 2022-08 photographs: one even silver-blue skin; the spandrel is only a
+      // little paler than the vision glass, and every joint is a thin dark line.
       const rng = hk.rng(1998);
-      c.fillStyle = "#5f8296";
+      c.fillStyle = "#84a3b1";
       c.fillRect(0, 0, w, h);
       for (let fy = 0; fy < 8; fy++) {
         const y0 = fy * 64;
-        // Crisp light brushed silver-blue horizontal spandrel band (high contrast striping like ref_00.jpg)
-        const spGrad = c.createLinearGradient(0, y0, 0, y0 + 23);
-        spGrad.addColorStop(0, "#c4d2da");
-        spGrad.addColorStop(0.55, "#acbec9");
-        spGrad.addColorStop(1, "#98adba");
-        c.fillStyle = spGrad;
-        c.fillRect(0, y0, w, 23);
-        // Even light silver-blue vision glass (2024-2025 photographs: a uniform, pale reflective skin;
-        // only a faint pane-to-pane tone difference, no blotches)
         for (let bx = 0; bx < 8; bx++) {
-          const x0 = bx * 64;
-          const v = rng();
-          c.fillStyle = v < 0.33 ? "#5f8296" : v < 0.66 ? "#64889c" : "#6a8ea1";
-          c.fillRect(x0 + 2, y0 + 24, 60, 38);
+          const v = rng(), u = rng();
+          c.fillStyle = v < 0.33 ? "#7f9eac" : v < 0.66 ? "#84a3b1" : "#89a8b5";
+          c.fillRect(bx * 64, y0 + 23, 64, 41);
+          c.fillStyle = u < 0.5 ? "#a6bfca" : "#abc3cd";
+          c.fillRect(bx * 64, y0, 64, 23);
         }
-        // Bright silver stainless transom bar separating vision glass & spandrel
-        c.fillStyle = "#dde6ea";
-        c.fillRect(0, y0 + 22, w, 3);
-        c.fillStyle = "#1a2d38";
+        c.fillStyle = "rgba(38, 54, 63, 0.62)";
+        c.fillRect(0, y0 + 22, w, 2);
         c.fillRect(0, y0 + 62, w, 2);
+        c.fillStyle = "rgba(38, 54, 63, 0.26)";
+        c.fillRect(0, y0 + 11, w, 1);
       }
-      // Crisp vertical stainless glazing mullions
-      for (let bx = 0; bx < 8; bx++) {
-        c.fillStyle = "rgba(210, 224, 230, 0.78)";
-        c.fillRect(bx * 64, 0, 3, h);
-        c.fillStyle = "rgba(22, 36, 44, 0.50)";
-        c.fillRect(bx * 64 + 3, 0, 1, h);
-      }
+      c.fillStyle = "rgba(38, 54, 63, 0.5)";
+      for (let bx = 0; bx < 8; bx++) c.fillRect(bx * 64, 0, 2, h);
     });
     t.wrapS = t.wrapT = T.RepeatWrapping;
     return t;
@@ -104,19 +92,17 @@ window.buildTheCenter = function(detail) {
   function makeShaftLouverTex() {
     if (far) return null;
     const t = hk.canvas(256, 256, (c, w, h) => {
-      // Pale champagne-silver brushed aluminum louvers for the 2 mid/upper shaft belts (lighter than glass in ref_00.jpg!)
-      c.fillStyle = "#d9d3c8";
+      // Grey-brown louvre blades of the shaft belts (2024-04 and 2025-12 photographs).
+      c.fillStyle = "#8b847f";
       c.fillRect(0, 0, w, h);
-      for (let y = 0; y < h; y += 8) {
-        c.fillStyle = "#efeae0";
-        c.fillRect(0, y, w, 3);
-        c.fillStyle = "#cfc8bc";
-        c.fillRect(0, y + 3, w, 2);
-        c.fillStyle = "#a39c90";
-        c.fillRect(0, y + 5, w, 3);
+      for (let y = 0; y < h; y += 16) {
+        c.fillStyle = "#aca49e";
+        c.fillRect(0, y, w, 4);
+        c.fillStyle = "#5f5955";
+        c.fillRect(0, y + 10, w, 6);
       }
-      c.fillStyle = "rgba(235, 232, 226, 0.65)";
-      for (let x = 0; x < w; x += 64) c.fillRect(x, 0, 3, h);
+      c.fillStyle = "rgba(60, 54, 50, 0.6)";
+      for (let x = 0; x < w; x += 64) c.fillRect(x, 0, 2, h);
     });
     t.wrapS = t.wrapT = T.RepeatWrapping;
     return t;
@@ -148,29 +134,33 @@ window.buildTheCenter = function(detail) {
 
   function makePlazaTex() {
     if (far) return null;
-    const t = hk.canvas(512, 512, (c, w, h) => {
-      // Queen's Road Central plaza: mid-grey flamed granite in large slabs (2014-09 and 2015-06
-      // photographs), each slab a little different, speckled, with dark joints.
-      c.fillStyle = "#5c5f61";
+    const t = hk.canvas(1024, 1024, (c, w, h) => {
+      // Queen's Road Central plaza: warm mid-grey flamed granite in large slabs with hairline joints
+      // (2022-01, 2022-08 and 2015-06 photographs). 1.2 m x 0.8 m slabs, 8 x 12 to the tile.
+      c.fillStyle = "#5d5a55";
       c.fillRect(0, 0, w, h);
-      const rng = hk.rng(99);
-      for (let y = 0; y < h; y += 64) {
-        for (let x = 0; x < w; x += 128) {
-          const off = (y / 64) % 2 ? 64 : 0;
-          const d = Math.floor((rng() - 0.5) * 22);
-          c.fillStyle = `rgb(${142 + d},${145 + d},${147 + d})`;
-          c.fillRect((x + off) % w + 1, y + 1, 126, 62);
-          if ((x + off) % w + 128 > w) c.fillRect(0, y + 1, ((x + off) % w + 127) - w, 62);
-        }
+      const rng = hk.rng(99), sw = w / 8, sh = h / 12;
+      for (let j = 0; j < 12; j++) for (let i = 0; i < 8; i++) {
+        const d = (rng() - 0.5) * 17, e = (rng() - 0.5) * 4, x = i * sw + (j % 2) * sw / 2;
+        c.fillStyle = `rgb(${134 + d + e},${129 + d},${121 + d - e})`;
+        for (const at of [x, x - w]) c.fillRect(at + 0.8, j * sh + 0.8, sw - 1.6, sh - 1.6);
       }
-      for (let i = 0; i < 9000; i++) {
-        const k = rng() < 0.5 ? 70 + rng() * 40 : 175 + rng() * 50;
-        c.fillStyle = `rgba(${k},${k},${k + 3},0.5)`;
-        c.fillRect(rng() * w, rng() * h, 1.4, 1.4);
+      // Broad worn patches, then the fine grain of the stone.
+      for (let k = 0; k < 70; k++) {
+        const x = rng() * w, y = rng() * h, q = 30 + rng() * 90, dark = rng() < 0.55;
+        const g = c.createRadialGradient(x, y, 0, x, y, q);
+        g.addColorStop(0, dark ? "rgba(84,78,70,0.13)" : "rgba(200,194,184,0.10)");
+        g.addColorStop(1, "rgba(128,122,114,0)");
+        c.fillStyle = g; c.fillRect(x - q, y - q, q * 2, q * 2);
+      }
+      for (let i = 0; i < 26000; i++) {
+        const k = rng() < 0.55 ? 88 + rng() * 30 : 154 + rng() * 24;
+        c.fillStyle = `rgba(${k + 3},${k},${k - 5},0.22)`;
+        c.fillRect(rng() * w, rng() * h, 1, 1);
       }
     });
     t.wrapS = t.wrapT = T.RepeatWrapping;
-    t.repeat.set(1 / 4.8, 1 / 4.8); // 1.2 m x 0.6 m slabs (shape UVs are in metres)
+    t.repeat.set(1 / 9.6, 1 / 9.6); // shape UVs are in metres
     return t;
   }
 
@@ -209,23 +199,23 @@ window.buildTheCenter = function(detail) {
   const plazaTex = makePlazaTex();
 
   const curtainMat = new T.MeshStandardMaterial({
-    color: far ? 0x5c8096 : 0xcadce6,
+    color: far ? 0x9bb9c6 : 0xc3d6de,
     map: curtainTex,
-    roughness: 0.20,
-    metalness: 0.34,
+    roughness: 0.24,
+    metalness: far ? 0.08 : 0.16,
   });
   hk.glass("tc_curtain", curtainMat, 0.36, 346, 3.7);
 
   const bayCurtainMat = new T.MeshStandardMaterial({
-    color: far ? 0x7095ab : 0xd8e8f0,
+    color: far ? 0xa6c3cf : 0xcbdde4,
     map: curtainTex,
-    roughness: 0.18,
-    metalness: 0.36,
+    roughness: 0.22,
+    metalness: far ? 0.08 : 0.16,
   });
   hk.glass("tc_bay_curtain", bayCurtainMat, 0.34, 346, 3.7);
 
   const crownGlassMat = new T.MeshStandardMaterial({
-    color: far ? 0x2e5063 : 0xa5c3d4,
+    color: far ? 0x7597a8 : 0xa5c3d4,
     map: crownSlopeTex,
     roughness: 0.18,
     metalness: 0.38,
@@ -233,7 +223,7 @@ window.buildTheCenter = function(detail) {
   hk.glass("tc_crown_glass", crownGlassMat, 0.34, 346, 2.2);
 
   const crownDrumGlassMat = new T.MeshStandardMaterial({
-    color: 0x254457,
+    color: far ? 0x4a6b7c : 0x254457,
     roughness: 0.16,
     metalness: 0.34,
   });
@@ -247,14 +237,14 @@ window.buildTheCenter = function(detail) {
   });
   hk.satin(louverMat, 0.24);
 
-  // Lighter brushed champagne-silver louver belt for the two mid/upper shaft mechanical belts (ref_00.jpg!)
+  // Grey-brown louvres of the two shaft belts, darker than the glass around them.
   const shaftLouverMat = new T.MeshStandardMaterial({
-    color: far ? 0xd0c9be : 0xf2eee6,
+    color: far ? 0x827f7c : 0xf4f0ee,
     map: shaftLouverTex,
-    roughness: 0.36,
-    metalness: 0.32,
+    roughness: 0.5,
+    metalness: 0.15,
   });
-  hk.satin(shaftLouverMat, 0.30);
+  hk.satin(shaftLouverMat, 0.22);
 
   // ---- Polished stainless ----
   // An environment map alone left the steel looking like white paint: flat panels mirror one spot of
@@ -306,6 +296,32 @@ window.buildTheCenter = function(detail) {
     return s.uniforms.hkEye;
   })();
   const streetUniforms = () => ({ hkEye: eyeUniform, hkAtlas: { value: atlas }, hkStrength: hk.strength });
+  // Tower glass, close tiers: replaces the shared glass shader, whose painted skyline put a dark blue
+  // lower half and stepped blocks on this tower. The photographs show the same pale sky from foot to
+  // crown, with soft neighbours only near the street and a faint tilt from pane to pane.
+  for (const m of far ? [] : [curtainMat, bayCurtainMat]) hk.shader(m, "tc-curtain-v1", `
+    vec3 mn=tcAxis(inverseTransformDirection(normal,viewMatrix)),ray=tcRay();
+    vec3 side=vec3(mn.z,0.,-mn.x);
+    vec2 pane=floor(vec2(dot(hkPos,side)/1.56,hkPos.y/3.7));
+    vec2 tilt=vec2(tcHash(pane),tcHash(pane+17.))-.5;
+    vec3 r=reflect(ray,normalize(mn+(side*tilt.x+vec3(0.,tilt.y,0.))*.016));
+    vec3 sky=mix(vec3(.34,.46,.51),vec3(.19,.32,.41),smoothstep(0.,.95,r.y));
+    vec2 cp=r.xz*2.1/(.45+abs(r.y));
+    float cloud=tcValue(cp+3.)*.62+tcValue(cp*2.7+9.)*.38;
+    sky=mix(sky,vec3(.62,.69,.71),.62*smoothstep(.36,.7,cloud));
+    sky=mix(vec3(.23,.345,.40),sky,smoothstep(-.5,.08,r.y));
+    vec3 q=vec3(abs(r.x)<1e-4?1e-4:r.x,r.y,abs(r.z)<1e-4?1e-4:r.z);
+    vec2 w=(80.*sign(q.xz)-hkPos.xz)/q.xz;
+    vec3 h=hkPos+q*min(w.x,w.y);
+    float u=(w.x<w.y?h.z+300.:h.x+90.)*.036,id=floor(u),k=smoothstep(.72,1.,fract(u));
+    float a=mix(tcHash(vec2(id,3.)),tcHash(vec2(id+1.,3.)),k),top=14.+62.*a*a;
+    vec3 town=mix(vec3(.045,.085,.115),vec3(.16,.20,.215),mix(tcHash(vec2(id,8.)),tcHash(vec2(id+1.,8.)),k))*(.93+.07*smoothstep(-.3,.3,sin(h.y*1.9)));
+    sky=mix(sky,town,.46*(1.-smoothstep(top-5.,top+5.,h.y))*smoothstep(-.55,-.05,r.y)*(1.-smoothstep(45.,105.,hkPos.y)));
+    float fres=pow(1.-abs(dot(mn,ray)),3.);
+    // The joints and spandrels of the texture stay legible through the reflection.
+    float grid=.62+.38*smoothstep(.02,.42,dot(diffuseColor.rgb,vec3(.33)));
+    outgoingLight=mix(outgoingLight,sky*grid,clamp((.56+.3*fres)*hkStrength,0.,.9));
+  `, streetUniforms(), STREET);
   // tint: reflectance; wobble: hand-dressed sheet that bends reflections; dots: pressed cladding,
   // "column" (thirds and 1.8 m courses) or "brace" (joints square to the K-braces).
   function mirror(material, { tint = [0.62, 0.61, 0.6], wobble = 0, dots = "", gloss = 1 } = {}) {
@@ -411,26 +427,59 @@ window.buildTheCenter = function(detail) {
     metalness: 0.45,
   });
 
-  // The inverted corbels are dark from below (2022-08 photograph): smoked glass over a shadowed
-  // stepped soffit, so the Blender ribs read as dark steps rather than a pale crystal.
+  // Thin grey edge trim of the shaft and its belts (2022-08 and 2025-12 photographs).
+  const edgeTrimMat = new T.MeshStandardMaterial({ color: 0x858e94, roughness: 0.42, metalness: 0.3 });
+  hk.satin(edgeTrimMat, 0.2);
+
+  // The inverted corbels are flat black mirror glass (2022-08 photograph).
   const corbelGlassMat = new T.MeshStandardMaterial({
-    color: far ? 0x26323a : 0x46525b,
-    ...env(0.8),
+    color: far ? 0x20282d : 0x0d1012,
     roughness: 0.18,
-    metalness: 0.5,
+    metalness: 0.2,
   });
   // Registered under its facade name in every tier: the map swaps the distant corbels to this
   // material by name when the close exterior loads.
   hk.glass("tc_corbel", corbelGlassMat, 0.34, 40, 1.5);
   if (!far) {
-    // Close: replaces the glass shader. The soffit steps every storey (1.125 m on the Blender corbel). Each step shows a pale
-    // steel nosing that catches the plaza light, over a shadowed riser of smoked glass.
-    hk.shader(corbelGlassMat, "tc-corbel-steps-v1", `
-      float f = fract((hkPos.y - 21.0) / 1.125);
-      float lip = smoothstep(.0, .05, f) * (1. - smoothstep(.1, .16, f));
-      float shade = mix(.86, 1.1, smoothstep(.15, .95, f));
-      outgoingLight = outgoingLight * shade + vec3(.42, .45, .48) * lip * .3;
-    `);
+    // Close: replaces the glass shader. Each facet mirrors the street: a dark facade on one side, a
+    // pale one with rows of windows on the other, bent a little within each pane. Hairline joints run
+    // level and parallel to the wall edge; two zones at the tip and mid-height are black louvres.
+    hk.shader(corbelGlassMat, "tc-corbel-mirror-v2", `
+      vec3 mn=tcAxis(inverseTransformDirection(normal,viewMatrix)),ray=tcRay();
+      vec3 l=abs(hkPos);
+      float up=hkPos.y-21.,off=max(l.x,l.z)-21.35;
+      vec2 g=vec2(off/1.473,up/1.125),pane=floor(g),f=fract(g)-.5;
+      vec3 side=normalize(cross(mn,vec3(0.,1.,0.)));
+      vec2 warp=(vec2(tcHash(pane),tcHash(pane+5.))-.5)*.008+vec2(f.x*abs(f.x),f.y*abs(f.y))*.035;
+      vec3 r=reflect(ray,normalize(mn+side*warp.x+vec3(0.,warp.y,0.)));
+      vec3 q=vec3(abs(r.x)<1e-4?1e-4:r.x,r.y,abs(r.z)<1e-4?1e-4:r.z);
+      vec2 w=(46.*sign(q.xz)-hkPos.xz)/q.xz;
+      vec3 h=hkPos+q*min(w.x,w.y);
+      float u=(w.x<w.y?h.z:h.x)+200.;
+      float pale=step(.5,fract(dot(sign(q.xz),w.x<w.y?vec2(.5,0.):vec2(0.,.5))*.5+.25))*.75+.25*tcHash(vec2(floor(u/17.),2.));
+      vec2 fw=max(fwidth(vec2(u,h.y)),vec2(.001));
+      vec2 b=abs(fract(vec2(u/7.4,h.y/3.4))-.5);
+      vec2 e=fw/vec2(7.4,3.4)+.012;
+      float win=(1.-smoothstep(.42-e.x,.42+e.x,b.x))*(1.-smoothstep(.25-e.y,.25+e.y,b.y));
+      vec3 wall=mix(vec3(.010,.011,.012),vec3(.125,.137,.142),pale)*(.45+1.1*tcValue(vec2(u*.13,h.y*.1)));
+      vec3 see=mix(wall,vec3(.012,.013,.015),win*.9);
+      // A pale edge on the ledge of every other floor, bent by the glass.
+      see+=vec3(.085,.082,.07)*(1.-smoothstep(.04,.04+e.y,abs(fract(h.y/6.6)-.5)))*(1.-pale);
+      see=mix(see,vec3(.05,.05,.048)*(.7+.6*tcValue(h.xz*.2)),1.-smoothstep(-2.5,-.5,h.y));
+      see=mix(see,vec3(.20,.23,.25),smoothstep(44.,60.,h.y));
+      float fres=pow(1.-abs(dot(mn,ray)),4.);
+      vec3 c=see*(.62+.6*fres);
+      float zone=max(1.-smoothstep(1.86,1.9,up),smoothstep(4.46,4.5,up)*(1.-smoothstep(6.71,6.75,up))*(1.-(1.-smoothstep(.05,.07,abs(up-5.625)))));
+      float bl=fract(up/.15),bw=clamp(fwidth(up)/.15,0.,1.);
+      vec3 slat=mix(mix(vec3(.012),vec3(.10,.105,.108),smoothstep(.45,.6,bl)*(1.-smoothstep(.9,1.,bl))),vec3(.045,.047,.049),smoothstep(.35,.9,bw));
+      c=mix(c,slat+see*.12,zone*.85);
+      vec2 jw=max(fwidth(vec2(off,up)),vec2(.0005));
+      vec2 jd=vec2(abs(f.x+sign(-f.x)*.5)*1.473,abs(f.y+sign(-f.y)*.5)*1.125);
+      vec2 jl=(1.-smoothstep(vec2(.008),vec2(.012)+jw,jd))*.02/(.02+jw);
+      c+=vec3(.05,.052,.054)*max(jl.x,jl.y);
+      // The slim steel edge frame stands proud of the facets.
+      outgoingLight=mix(outgoingLight,c*mix(.3,1.,hkStrength)+outgoingLight*.5,1.);
+    `, streetUniforms(), STREET);
   }
 
   const lobbyGlassMat = new T.MeshStandardMaterial({
@@ -479,9 +528,9 @@ window.buildTheCenter = function(detail) {
   hk.glass("tc_rotunda_glass", rotundaGlassMat, 0.16, 12, 2.0);
 
   const plazaMat = new T.MeshStandardMaterial({
-    color: far ? 0x8e9194 : 0xffffff,
+    color: far ? 0x78736b : 0xffffff,
     map: plazaTex,
-    roughness: 0.78,
+    roughness: 0.82,
     metalness: 0.04,
   });
 
@@ -614,15 +663,18 @@ window.buildTheCenter = function(detail) {
   // 1. MAIN TOWER SHAFT — SQUARE B (42.7 x 42.7 m, y = 19.6 .. 266.0 m)
   // Verified from ref_00_ruler.jpg, ref_02.jpg, ref_04.jpg: base double transfer louvers + 2 shaft belts!
   // =========================================================================
+  // Each shaft belt is two louvre strips with a row of glass between them (2024-04, 2025-12).
+  const beltSegs = (y0, y1, strip, glass) => [
+    [y0, y0 + strip, shaftLouverMat, 6.0, 4.0], [y0 + strip, y1 - strip, glass, 12.5, 29.6], [y1 - strip, y1, shaftLouverMat, 6.0, 4.0]];
   const sqBSegments = [
     [Y_POD,    21.0, curtainMat,     12.5, 29.6],
     [21.0,     24.0, louverMat,       6.0,  3.2], // Lower podium mechanical louver band (corbel tip meets y=21.0!)
     [24.0,     27.5, curtainMat,     12.5, 29.6], // Transfer glazed band flanking widening corbel
     [27.5,     30.2, louverMat,       6.0,  3.2], // Upper podium mechanical louver band (corbel top meets y=30.0!)
     [30.2,   Y_B1_0, curtainMat,     12.5, 29.6], // Lower unbroken office shaft (~23 storeys)
-    [Y_B1_0, Y_B1_1, shaftLouverMat,  6.0,  3.6], // Mid-tower champagne mechanical/refuge belt (114-122.5 m)
+    ...beltSegs(Y_B1_0, Y_B1_1, 2.9, curtainMat),
     [Y_B1_1, Y_B2_0, curtainMat,     12.5, 29.6], // Long unbroken upper-mid office shaft (~29 storeys!)
-    [Y_B2_0, Y_B2_1, shaftLouverMat,  6.0,  3.4], // Upper champagne mechanical belt (232-239.5 m, 3 floors below caps!)
+    ...beltSegs(Y_B2_0, Y_B2_1, 2.6, curtainMat),
     [Y_B2_1, Y_SHAFT_TOP, curtainMat, 12.5, 29.6],// Top shaft rising past Square A caps to main cornice 266 m!
   ];
   for (const [y0, y1, mat, us, vs] of sqBSegments) {
@@ -632,27 +684,27 @@ window.buildTheCenter = function(detail) {
     m.castShadow = m.receiveShadow = true;
     tower.add(m);
   }
-  // Crisp stainless horizontal cornice bands framing the mechanical belts & main shaft top
-  const corniceYs = [Y_POD, 21.0, 24.0, 27.5, 30.2, Y_B1_0, Y_B1_1, Y_B2_0, Y_B2_1, Y_SHAFT_TOP];
-  const sqCorniceGeo = new T.BoxGeometry(HS * 2 + 0.52, 0.42, HS * 2 + 0.52);
-  const sqCorniceInst = new T.InstancedMesh(sqCorniceGeo, steelMat, corniceYs.length);
+  // Slim grey trims at the podium belts; the shaft belts sit flush in the glass. Top cornice of the shaft.
   const _d = new T.Object3D();
+  const corniceYs = [Y_POD, 21.0, 24.0, 27.5, 30.2, Y_SHAFT_TOP];
+  const sqCorniceGeo = new T.BoxGeometry(HS * 2 + 0.12, 0.14, HS * 2 + 0.12);
+  const sqCorniceInst = new T.InstancedMesh(sqCorniceGeo, edgeTrimMat, corniceYs.length);
   corniceYs.forEach((cy, i) => {
     _d.position.set(0, cy, 0);
     _d.rotation.set(0, 0, 0);
-    _d.scale.set(1, cy === Y_SHAFT_TOP ? 1.7 : 1, 1);
+    _d.scale.set(1, cy === Y_SHAFT_TOP ? 2.6 : 1, 1);
     _d.updateMatrix();
     sqCorniceInst.setMatrixAt(i, _d.matrix);
   });
   sqCorniceInst.instanceMatrix.needsUpdate = true;
   tower.add(sqCorniceInst);
 
-  // Corner vertical stainless trim ribs on all 4 corners of Square B (y = 19.6 .. 266.0 m)
-  const sqCornerGeo = new T.BoxGeometry(0.56, Y_SHAFT_TOP - Y_POD, 0.56);
-  const sqCornerInst = new T.InstancedMesh(sqCornerGeo, steelMat, 4);
+  // Thin corner trims on all 4 corners of Square B (y = 19.6 .. 266.0 m)
+  const sqCornerGeo = new T.BoxGeometry(0.2, Y_SHAFT_TOP - Y_POD, 0.2);
+  const sqCornerInst = new T.InstancedMesh(sqCornerGeo, edgeTrimMat, 4);
   let ci = 0;
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-    _d.position.set(sx * (HS + 0.05), (Y_POD + Y_SHAFT_TOP) * 0.5, sz * (HS + 0.05));
+    _d.position.set(sx * (HS - 0.04), (Y_POD + Y_SHAFT_TOP) * 0.5, sz * (HS - 0.04));
     _d.rotation.set(0, 0, 0);
     _d.scale.set(1, 1, 1);
     _d.updateMatrix();
@@ -667,9 +719,9 @@ window.buildTheCenter = function(detail) {
   // =========================================================================
   const baySegs = [
     [Y_CORB1, Y_B1_0,     bayCurtainMat,  12.5, 29.6],
-    [Y_B1_0,  Y_B1_1,     shaftLouverMat,  6.0,  3.6],
+    ...beltSegs(Y_B1_0, Y_B1_1, 2.9, bayCurtainMat),
     [Y_B1_1,  Y_B2_0,     bayCurtainMat,  12.5, 29.6],
-    [Y_B2_0,  Y_B2_1,     shaftLouverMat,  6.0,  3.4],
+    ...beltSegs(Y_B2_0, Y_B2_1, 2.6, bayCurtainMat),
     [Y_B2_1,  Y_SQ_A_TOP, bayCurtainMat,  12.5, 29.6],
   ];
   const bayAngles = [0, Math.PI * 0.5, Math.PI, -Math.PI * 0.5];
@@ -704,10 +756,10 @@ window.buildTheCenter = function(detail) {
   tower.add(capInst);
 
   // Vertical sharp nose spine & cornice ribs on the 4 protruding bays
-  const noseGeo = new T.BoxGeometry(0.42, Y_SQ_A_TOP - Y_CORB1, 0.42);
-  const noseInst = new T.InstancedMesh(noseGeo, steelMat, 4);
+  const noseGeo = new T.BoxGeometry(0.18, Y_SQ_A_TOP - Y_CORB1, 0.18);
+  const noseInst = new T.InstancedMesh(noseGeo, edgeTrimMat, 4);
   bayAngles.forEach((ang, k) => {
-    _d.position.set(Math.sin(ang) * (TIP + 0.04), (Y_CORB1 + Y_SQ_A_TOP) * 0.5, Math.cos(ang) * (TIP + 0.04));
+    _d.position.set(Math.sin(ang) * (TIP - 0.08), (Y_CORB1 + Y_SQ_A_TOP) * 0.5, Math.cos(ang) * (TIP - 0.08));
     _d.rotation.set(0, ang + Math.PI * 0.25, 0);
     _d.scale.set(1, 1, 1);
     _d.updateMatrix();
@@ -968,14 +1020,55 @@ window.buildTheCenter = function(detail) {
   plazaMesh.receiveShadow = true;
   ground.add(plazaMesh);
 
-  // Diagonal dark-granite paving accent strips across Queen's Road Central plaza (ref_09.jpg!)
-  const stripeGeo = new T.BoxGeometry(28.0, 0.03, 0.55);
-  for (let i = 0; i < 6; i++) {
-    const st = new T.Mesh(stripeGeo, darkGraniteMat);
-    st.position.set(4.5, 0.012, 26.5 + i * 5.6);
-    st.rotation.y = (i % 2 === 0 ? 0.16 : -0.10);
-    ground.add(st);
+  // Dark granite bands laid flush in the plaza: long shards that bend a little and run out to a point,
+  // alternating in direction, with slim inlaid lines between them (2015-06, 2022-01 and 2022-08).
+  // Each row is [x, z, width] along its length. The sheets lie 4 mm up and win the depth test by offset.
+  const bandTex = far ? null : hk.canvas(256, 256, (c, w, h) => {
+    const r = hk.rng(77);
+    c.fillStyle = "#5a5754"; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) {
+      const k = r() < 0.6 ? 74 + r() * 24 : 128 + r() * 30;
+      c.fillStyle = `rgba(${k + 2},${k},${k - 3},0.3)`; c.fillRect(r() * w, r() * h, 1, 1);
+    }
+    c.fillStyle = "rgba(40,38,36,0.8)"; c.fillRect(0, 0, 2, h);
+  });
+  if (bandTex) bandTex.wrapT = T.RepeatWrapping;
+  const flush = { roughness: 0.74, metalness: 0.03, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 };
+  const bandMat = new T.MeshStandardMaterial({ color: far ? 0x5a5753 : 0xffffff, map: bandTex, ...flush });
+  const inlayMat = new T.MeshStandardMaterial({ color: 0x9a9893, ...flush, roughness: 0.4 });
+  function ribbons(rows, mat) {
+    const pos = [], uv = [], nor = [];
+    for (const row of rows) for (let i = 0; i + 1 < row.length; i++) {
+      const [x0, z0, w0] = row[i], [x1, z1, w1] = row[i + 1];
+      const p = [[x0, z0 - w0 / 2], [x0, z0 + w0 / 2], [x1, z1 + w1 / 2], [x1, z1 - w1 / 2]];
+      if (Math.abs(z1 - z0) > Math.abs(x1 - x0)) for (const [k, x, z, w] of [[0, x0, z0, -w0], [1, x0, z0, w0], [2, x1, z1, w1], [3, x1, z1, -w1]]) p[k] = [x + w / 2, z];
+      const up = (p[1][0] - p[0][0]) * (p[2][1] - p[0][1]) - (p[1][1] - p[0][1]) * (p[2][0] - p[0][0]) < 0;
+      for (const k of up ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]) { pos.push(p[k][0], 0.004, p[k][1]); uv.push(p[k][0] / 1.8, p[k][1] / 1.8); nor.push(0, 1, 0); }
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+    g.setAttribute("normal", new T.Float32BufferAttribute(nor, 3));
+    g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+    const m = new T.Mesh(g, mat);
+    m.receiveShadow = true;
+    ground.add(m);
   }
+  ribbons([
+    [[-14.8, 28.6, 0.85], [2.5, 27.7, 0.8], [16.5, 28.9, 0]],
+    [[-15.0, 33.0, 0], [-1.0, 33.5, 0.75], [20.2, 32.7, 0.85]],
+    [[-15.6, 37.9, 0.85], [0.5, 37.2, 0.8], [12.0, 38.4, 0]],
+    [[-15.2, 40.9, 0], [-2.0, 41.6, 0.7], [12.0, 41.9, 0.85]],
+    [[-14.9, 45.2, 0.8], [-1.0, 46.0, 0.8], [12.0, 45.2, 0]],
+    [[-13.8, 50.0, 0], [4.0, 49.7, 0.8], [22.7, 51.1, 0.9]],
+    [[-13.3, 53.2, 0.85], [2.0, 54.4, 0.8], [22.0, 53.5, 0]],
+    [[-12.4, 58.7, 0], [3.0, 58.4, 0.8], [17.4, 57.7, 0.8]],
+  ], bandMat);
+  if (!far) ribbons([
+    [[1.2, 28.4, 0.05], [-0.6, 33.0, 0.05]], [[9.6, 28.9, 0.05], [8.2, 32.6, 0.05]], [[4.6, 33.8, 0.05], [2.9, 36.8, 0.05]],
+    [[-1.4, 37.8, 0.05], [-2.6, 41.2, 0.05]], [[7.4, 38.6, 0.05], [6.2, 41.4, 0.05]], [[2.2, 42.2, 0.05], [0.9, 45.4, 0.05]],
+    [[8.8, 46.0, 0.05], [7.4, 49.5, 0.05]], [[-1.6, 46.6, 0.05], [-2.9, 49.4, 0.05]], [[13.2, 50.9, 0.05], [12.2, 53.6, 0.05]], [[4.6, 50.2, 0.05], [3.2, 53.9, 0.05]],
+    [[9.4, 54.4, 0.05], [8.0, 57.7, 0.05]],
+  ], inlayMat);
 
   // Pool, plinth, islands and screen for the map; close tiers build them in close/ground-floor.js.
   if (far) {

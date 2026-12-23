@@ -286,10 +286,16 @@ async function inspect(id){
   });
 
   if(stats) judge(place,stats,warnings,notes);
+  // Where the viewer model's triangles go, measured without the browser (tools/detail.mjs).
+  const {detailReport,detailProblems,readDetailBaseline,table}=await import("./detail.mjs");
+  const detail=await detailReport(place);
+  const spent=detailProblems(id,detail,await readDetailBaseline());
+  warnings.push(...spent.warnings);errors.push(...spent.problems);
   await writeFile(path.join(root,folder,"report.json"),JSON.stringify({id,version:reviewed,captured,stats,errors,warnings},null,2)+"\n");
 
   console.log(`\n${place.name} · ${place.english} (${id})\n`);
   for(const note of notes) console.log("  "+note);
+  console.log("\n"+table(detail).split("\n").map(row=>"  "+row).join("\n"));
   console.log(`\n  images  ${folder}/sheet.png (six orthographic views), map-top.png (straight down, north up), map-close.png (the map near the ground, neighbouring blocks hidden: compare it with viewer.png), map.png, map-phone.png, viewer.png, viewer-phone.png${(place.views??[]).length?", view-*.png":""}`);
   console.log("          Open them. Numbers cannot tell you whether it looks like the place.\n");
   for(const warning of warnings) console.log("  warn  "+warning);
@@ -892,6 +898,11 @@ The id is short, lowercase, with hyphens if needed. It appears in links and file
   const json=JSON.stringify(entry,null,2).replace(/\[\n\s+([^\[\]{}]*?)\n\s+\]/g,(whole,inner)=>"["+inner.split(/,\n\s+/).join(",")+"]");
   await write(`${folder}/landmark.json`,json+"\n",{flag:"wx"});
   await write(`studio/landmarks/${id}.md`,fill(await read("studio/templates/landmark.md")),{flag:"wx"}).catch(()=>{});
+  // Research and reader notes, gathered into the shared indexes by `npm run index` after merging.
+  const outline=wayId?[{label:"地圖輪廓",url:`https://www.openstreetmap.org/way/${wayId}`,kind:"map"}]:[];
+  await write(`${folder}/sources.json`,JSON.stringify({status:"in_development",sources:outline,tile_recipes:[],reference_urls:[]},null,1)+"\n",{flag:"wx"});
+  await write(`${folder}/sources.md`,`## ${name} · \`${id}\`\n\n${outline.map(s=>`- [${s.label}](<${s.url}>)`).join("\n")||"- 待填：主要來源，每行一個連結"}\n`,{flag:"wx"});
+  await write(`${folder}/about.md`,`## ${name}\n\n待填：重現的年代和範圍、依據甚麼資料、哪些已核對、哪些仍是估計。連結用 https://zarad0x.github.io/build-hong-kong/?building=${id}。\n`,{flag:"wx"});
   // A one-pixel placeholder keeps the list intact until `npm run thumb` replaces it.
   await write(`src/thumbs/${id}.png`,Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==","base64"),{flag:"wx"});
   console.log(`Created ${folder}/ with landmark.json and ${id}.js (${builder}), and studio/landmarks/${id}.md.
@@ -901,6 +912,9 @@ Nothing else needs editing: the atlas finds the folder by itself.
   ${folder}/*.js            what the distant map model needs; keep it light.
   ${folder}/close/*.js      anything only the close exterior and viewer use (large tables,
                               interiors, statues). It is fetched only when someone comes close.
+  ${folder}/sources.json, sources.md, about.md
+                            your sources and the reader's note; they become your entries in
+                            research/ and docs/landmark-notes.md. Do not edit those shared files.
 
 Next:
   npm start                    then open http://127.0.0.1:8765/#${id}

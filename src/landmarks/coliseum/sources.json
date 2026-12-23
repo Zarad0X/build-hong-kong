@@ -1,0 +1,46 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "紅館資料",
+   "url": "https://www.lcsd.gov.hk/tc/hkc/aboutus/abouthongkongcoliseum.html",
+   "kind": "page"
+  },
+  {
+   "label": "四面入口與廣場實景",
+   "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Hong+Kong+Coliseum",
+   "kind": "page"
+  },
+  {
+   "label": "入口雨棚與看台實景",
+   "url": "https://fpf.ccidahk.gov.hk/en/location/detail.php?id=34",
+   "kind": "page"
+  },
+  {
+   "label": "工務司署透視圖",
+   "url": "https://www.mplus.org.hk/tc/collection/objects/photograph-perspective-drawing-hong-kong-coliseum-19721983-hong-kong-ca15-1/",
+   "kind": "page"
+  },
+  {
+   "label": "建築剖面",
+   "url": "https://visuallexicon.wordpress.com/2017/10/10/hong-kong-coliseum/",
+   "kind": "page"
+  },
+  {
+   "label": "地圖輪廓",
+   "url": "https://www.openstreetmap.org/way/33613733",
+   "kind": "map"
+  },
+  {
+   "label": "現況外觀及廣場實景（Wikimedia Commons）",
+   "url": "https://commons.wikimedia.org/wiki/Category:Hong_Kong_Coliseum",
+   "kind": "page"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": [
+  "https://www.lcsd.gov.hk/en/hkc/aboutus/locationmap.html",
+  "https://www.lcsd.gov.hk/en/hkc/common/form/hkc_center_stage.pdf",
+  "https://n.sinaimg.cn/spider202017/290/w1080h810/20200107/6292-imvsvyz3218735.jpg"
+ ]
+}

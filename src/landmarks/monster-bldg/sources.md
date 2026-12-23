@@ -1,0 +1,17 @@
+## 益昌大廈（怪獸大廈） · `monster-bldg`
+
+- [中庭仰望實景（2024）](<https://commons.wikimedia.org/wiki/File:Monster_Building_courtyard_upward_view_Quarry_Bay_Hong_Kong_2024_dllu.jpg>)
+- [海山樓西庭院仰望（2024）](<https://commons.wikimedia.org/wiki/File:Montane_Mansion_courtyard_upward_view_Quarry_Bay_Hong_Kong_2024_dllu.jpg>)
+- [益昌中庭平台與通風井（2018）](<https://commons.wikimedia.org/wiki/File:Yick_Cheong_Building_Podium_201803.jpg>)
+- [英皇道東段與東匯坊轉角（2022）](<https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part1.jpg>)
+- [英皇道西段與海景樓立面（2022）](<https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part2.jpg>)
+- [中庭階梯與彩色凸窗立面（2015）](<https://commons.wikimedia.org/wiki/File:Yick_Cheong_Building_and_Yick_Fat_Building._Aug._2015.A.JPG>)
+- [地政總署數碼正射影像](<https://portal.csdi.gov.hk/>)
+- [五座連體建築輪廓（OSM way 296725043 等）](<https://www.openstreetmap.org/way/296725043>)
+- [怪獸大廈平台近照（2020）](<https://commons.wikimedia.org/wiki/File:%E6%80%AA%E7%8D%B8%E5%A4%A7%E5%BB%88%E5%B9%B3%E5%8F%B0,_2020.08.22.jpg>)
+- [福昌樓英皇道遠景（2018）](<https://commons.wikimedia.org/wiki/File:Fook_Cheong_Building_201803.jpg>)
+- [祐民街與東匯坊近景（2020）](<https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E8%8B%B1%E7%9A%87%E9%81%93_King%27s_Road_building_facades_16pm_April_2020_SSG_24.jpg>)
+- [東中庭正北立面與底層店招（2015）](<https://commons.wikimedia.org/wiki/File:Yick_Cheong_Building_and_Yick_Fat_Building._Aug._2015.C.JPG>)
+- [海山樓大堂內景（2018）](<https://commons.wikimedia.org/wiki/File:Montane_Mansion_Lobby_2018.jpg>)
+- [益發大廈商場通道內景（2018）](<https://commons.wikimedia.org/wiki/File:Yick_Fat_Building_Lobby_2018.jpg>)
+- [東中庭萬家燈火夜景（2019）](<https://commons.wikimedia.org/wiki/File:Montane_Mansion_(Hong_Kong)_Pixel_2_Nightsight_-_Flickr_-_Studio_Incendo.jpg>)

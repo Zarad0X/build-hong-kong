@@ -110,7 +110,6 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
     // image of (0,0,1,0), not the origin of Three's identity view matrix.
     clip.set(0,0,1,0).applyMatrix4(inverse);
     view.eye.set(clip.x,clip.y,clip.z).divideScalar(clip.w);
-    view.strength.value=T.MathUtils.smoothstep(pixels,mid*.73,mid*1.5);
   }
   function stop(){
     if(pending!==null)cancel(pending);

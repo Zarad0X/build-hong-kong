@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "updated_on": "2026-12-21",
+ "updated_on": "2026-12-20",
  "lookup_notes": {
   "sources": "Selected publisher pages, drawings and galleries from the model register and modeling notes.",
   "reference_urls": "Other media and page URLs consulted while modelling. Third-party pages change over time and deep links may stop working.",
@@ -1624,6 +1624,223 @@
    ]
   },
   {
+   "id": "avenue",
+   "name_zh": "星光大道",
+   "name_en": "Avenue of Stars",
+   "status": "published",
+   "longitude": 114.17474305,
+   "latitude": 22.29304131,
+   "model_heading_degrees": 0,
+   "sources": [
+    {
+     "label": "景觀設計及平面",
+     "url": "https://www.fieldoperations.net/project/avenue-of-the-stars",
+     "kind": "page"
+    },
+    {
+     "label": "曲面花架結構",
+     "url": "https://www.eocengineers.com/projects/avenue-of-stars-salisbury-gardens-398/",
+     "kind": "page"
+    },
+    {
+     "label": "海旁小亭",
+     "url": "https://www.e-architect.com/hong-kong/harbour-kiosk-by-the-entrance-to-the-avenue-of-stars-hong-kong",
+     "kind": "page"
+    },
+    {
+     "label": "棧道走線",
+     "url": "https://www.openstreetmap.org/way/667356811",
+     "kind": "page"
+    },
+    {
+     "label": "OpenStreetMap 667673539",
+     "url": "https://www.openstreetmap.org/way/667673539",
+     "kind": "page"
+    },
+    {
+     "label": "OpenStreetMap 1103355691",
+     "url": "https://www.openstreetmap.org/way/1103355691",
+     "kind": "page"
+    }
+   ],
+   "tile_recipes": [
+    {
+     "url_template": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+     "zoom": 19
+    }
+   ],
+   "reference_urls": [
+    "https://www.eocengineers.com/cdn-cgi/image/format%3Davif/wp-content/uploads/2022/09/Avenue-of-Stars_Large_1.jpg",
+    "https://images.squarespace-cdn.com/content/v1/5260d046e4b0c0ba62540470/1548849524157-VLTT6IW5D5JH6EWFSHDR/Trellis.jpg",
+    "https://cdn.i-scmp.com/sites/default/files/styles/1020x680/public/d8/images/methode/2020/03/31/3651fae0-5506-11ea-8948-c9a8d8f9b667_image_hires_060254.jpg?itok=hDdrHeix&v=1585605789",
+    "https://www.ourchinastory.com/images/content/hong-kong/2022/04/%E7%95%B6%E4%BB%A3%E4%B8%AD%E5%9C%8B-%E9%A3%9B%E5%87%A1%E9%A6%99%E6%B8%AF-%E7%95%B6%E5%B9%B4%E4%BB%8A%E6%97%A5%E8%B5%B0%E9%80%B2%E6%98%9F%E5%85%89%E5%A4%A7%E9%81%93%E8%BF%BD%E8%B9%A4%E6%9D%8E%E5%B0%8F%E9%BE%8D%E6%A2%85%E8%89%B7%E8%8A%B36_x1.jpg",
+    "https://lovelifehkg.com/documents/img/2019/01/avenue-of-stars-2019-02.jpg"
+   ]
+  },
+  {
+   "id": "regent",
+   "name_zh": "香港麗晶酒店",
+   "name_en": "Regent Hong Kong",
+   "status": "published",
+   "longitude": 114.17404406,
+   "latitude": 22.29343657,
+   "model_heading_degrees": -3.667,
+   "sources": [
+    {
+     "label": "酒店外觀與噴泉入口",
+     "url": "https://hongkong.regenthotels.com/wp-content/uploads/sites/266/2025/10/Regent-Hong-Kong-Fact-Sheet-EN-2025-1.pdf#page=2",
+     "kind": "pdf"
+    },
+    {
+     "label": "酒店資料",
+     "url": "https://hongkong.regenthotels.com/",
+     "kind": "page"
+    },
+    {
+     "label": "地界與平台",
+     "url": "https://www.openstreetmap.org/way/184694956",
+     "kind": "page"
+    },
+    {
+     "label": "客房折線",
+     "url": "https://www.openstreetmap.org/way/100220083",
+     "kind": "page"
+    },
+    {
+     "label": "OpenStreetMap 184733408",
+     "url": "https://www.openstreetmap.org/way/184733408",
+     "kind": "page"
+    }
+   ],
+   "tile_recipes": [
+    {
+     "url_template": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+     "zoom": 19
+    }
+   ],
+   "reference_urls": [
+    "https://aws-a.medias-ccifi.org/fileadmin/_processed_/b/c/csm_Regent_31cef9dcb2.jpg",
+    "https://i.insider.com/65d6643cf533b039a885cc7a?auto=webp&format=jpeg&width=800",
+    "https://kitlindacat.com/wp-content/uploads/2023/04/regent-hong-kong_2.jpg?w=800",
+    "https://d1ef7ke0x2i9g8.cloudfront.net/hong-kong/_1200x630_crop_center-center_82_none/The-Beat-Stays_-Regent-Hong-Kong-a-Welcome-Return-of-Serenity-and-Luxury-1.jpg?mtime=1724223400"
+   ]
+  },
+  {
+   "id": "rosewood",
+   "name_zh": "香港瑰麗酒店",
+   "name_en": "Rosewood Hong Kong",
+   "status": "published",
+   "longitude": 114.175743,
+   "latitude": 22.29489184,
+   "model_heading_degrees": -3.667,
+   "sources": [
+    {
+     "label": "建築師設計及立面",
+     "url": "https://www.kpf.com/project/rosewood-hong-kong",
+     "kind": "page"
+    },
+    {
+     "label": "發展項目及樓高",
+     "url": "https://www.k11atelier.com/hk/victoria-dockside/premises-info/",
+     "kind": "page"
+    },
+    {
+     "label": "塔樓平面",
+     "url": "https://www.openstreetmap.org/way/668219664",
+     "kind": "page"
+    },
+    {
+     "label": "OpenStreetMap 693489168",
+     "url": "https://www.openstreetmap.org/way/693489168",
+     "kind": "page"
+    }
+   ],
+   "tile_recipes": [
+    {
+     "url_template": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+     "zoom": 19
+    }
+   ],
+   "reference_urls": [
+    "https://www.cathaypacific.com/content/dam/focal-point/cx/inspiration/2019/12/Avenue-of-Star_CEDAR-CATHAY-TST-DERRY-AINSWORTH-HI-RES-0170.renditionimage.900.900.jpg",
+    "https://s3.amazonaws.com/images.skyscrapercenter.com/thumbs/68812_500x650.jpg",
+    "https://i.pinimg.com/originals/92/86/49/928649ae955b0a9afe1fb5b6858ecfcf.jpg",
+    "https://www.hommesmalaysia.com/_next/image?q=75&url=https%3A%2F%2Fwww.datocms-assets.com%2F95287%2F1710912923-victoria-dockside_02-scaled-jpg.webp%3Fauto%3Dformat%252Ccompress%26cs%3Dsrgb&w=1920",
+    "https://ak-d.tripcdn.com/images/1mi2m224x98m2kbz2B315_Q90.jpg?proc=source%2Ftrip"
+   ]
+  },
+  {
+   "id": "hkmoa",
+   "name_zh": "香港藝術館",
+   "name_en": "Hong Kong Museum of Art",
+   "status": "published",
+   "longitude": 114.1719859,
+   "latitude": 22.2935354,
+   "model_heading_degrees": -4.12,
+   "sources": [
+    {
+     "label": "發展局 · 改建設計與現場照片",
+     "url": "https://www.devb.gov.hk/en/home/my_blog/index_id_373.html",
+     "kind": "page"
+    },
+    {
+     "label": "建築署 · 平面及立面",
+     "url": "https://www.archdaily.com/944097/expansion-and-renovation-of-the-hong-kong-museum-of-art-architectural-services-department",
+     "kind": "page"
+    },
+    {
+     "label": "建築輪廓",
+     "url": "https://www.openstreetmap.org/way/37664699",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://oss.gooood.cn/uploads/2021/07/003-RENOVATION-AND-EXTENSION-OF-THE-HONG-KONG-MUSEUM-OF-ART-by-Architectural-Services-Department-Hong-Kong-SAR-Government.jpg",
+    "https://destinasian.com/_next/image?q=75&url=https%3A%2F%2Fstaging.destinasian.com%2Fwp-content%2Fuploads%2FSheraton-Hong-Kong-Hotel-Towers-Victoria-Harbour-View.jpg&w=3840",
+    "https://www.kmb.hk/minisite/hk1/images/day/1/4.jpg",
+    "https://media.timeout.com/images/106147702/image.jpg"
+   ]
+  },
+  {
+   "id": "peninsula",
+   "name_zh": "香港半島酒店",
+   "name_en": "The Peninsula Hong Kong",
+   "status": "published",
+   "longitude": 114.171777,
+   "latitude": 22.295195,
+   "model_heading_degrees": -4.58,
+   "sources": [
+    {
+     "label": "半島酒店資料",
+     "url": "https://www.peninsula.com/-/media/news-room/2025/phk/hotel-factsheet_en.pdf",
+     "kind": "pdf"
+    },
+    {
+     "label": "酒店外觀與車庭",
+     "url": "https://www.peninsula.com/-/media/01-hong-kong-property/meetings-and-events-factsheet-14012024.pdf#page=2",
+     "kind": "pdf"
+    },
+    {
+     "label": "酒店主樓輪廓",
+     "url": "https://www.openstreetmap.org/way/120833435",
+     "kind": "map"
+    },
+    {
+     "label": "塔樓輪廓",
+     "url": "https://www.openstreetmap.org/way/152073879",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://www.pci-china.com/Uploads/editor/image/2023-11-15/1700015316513886.png",
+    "https://upload.wikimedia.org/wikipedia/commons/e/e1/The_Peninsula_Hong_Kong_%28full_view%29.jpg",
+    "https://destinasian.com/_next/image?q=75&url=https%3A%2F%2Fstaging.destinasian.com%2Fwp-content%2Fuploads%2F2023%2F06%2FThe-Peninsula-Hong-Kong-1.jpg&w=3840",
+    "https://sojournplanet.com/storage/images/sights/images/6JA8149pwmltzd44YgLQNU8pf1vmXr4EM6Qcxgi2.webp"
+   ]
+  },
+  {
    "id": "heritage",
    "name_zh": "1881 Heritage（前水警總部）",
    "name_en": "Former Marine Police Headquarters",
@@ -3127,340 +3344,6 @@
    ]
   },
   {
-   "id": "hkmoa",
-   "name_zh": "香港藝術館",
-   "name_en": "Hong Kong Museum of Art",
-   "status": "published",
-   "longitude": 114.1719859,
-   "latitude": 22.2935354,
-   "model_heading_degrees": -4.12,
-   "sources": [
-    {
-     "label": "發展局 · 改建設計與現場照片",
-     "url": "https://www.devb.gov.hk/en/home/my_blog/index_id_373.html",
-     "kind": "page"
-    },
-    {
-     "label": "建築署 · 平面及立面",
-     "url": "https://www.archdaily.com/944097/expansion-and-renovation-of-the-hong-kong-museum-of-art-architectural-services-department",
-     "kind": "page"
-    },
-    {
-     "label": "建築輪廓",
-     "url": "https://www.openstreetmap.org/way/37664699",
-     "kind": "map"
-    }
-   ],
-   "tile_recipes": [],
-   "reference_urls": [
-    "https://oss.gooood.cn/uploads/2021/07/003-RENOVATION-AND-EXTENSION-OF-THE-HONG-KONG-MUSEUM-OF-ART-by-Architectural-Services-Department-Hong-Kong-SAR-Government.jpg",
-    "https://destinasian.com/_next/image?q=75&url=https%3A%2F%2Fstaging.destinasian.com%2Fwp-content%2Fuploads%2FSheraton-Hong-Kong-Hotel-Towers-Victoria-Harbour-View.jpg&w=3840",
-    "https://www.kmb.hk/minisite/hk1/images/day/1/4.jpg",
-    "https://media.timeout.com/images/106147702/image.jpg"
-   ]
-  },
-  {
-   "id": "peninsula",
-   "name_zh": "香港半島酒店",
-   "name_en": "The Peninsula Hong Kong",
-   "status": "published",
-   "longitude": 114.171777,
-   "latitude": 22.295195,
-   "model_heading_degrees": -4.58,
-   "sources": [
-    {
-     "label": "半島酒店資料",
-     "url": "https://www.peninsula.com/-/media/news-room/2025/phk/hotel-factsheet_en.pdf",
-     "kind": "pdf"
-    },
-    {
-     "label": "酒店外觀與車庭",
-     "url": "https://www.peninsula.com/-/media/01-hong-kong-property/meetings-and-events-factsheet-14012024.pdf#page=2",
-     "kind": "pdf"
-    },
-    {
-     "label": "酒店主樓輪廓",
-     "url": "https://www.openstreetmap.org/way/120833435",
-     "kind": "map"
-    },
-    {
-     "label": "塔樓輪廓",
-     "url": "https://www.openstreetmap.org/way/152073879",
-     "kind": "map"
-    }
-   ],
-   "tile_recipes": [],
-   "reference_urls": [
-    "https://www.pci-china.com/Uploads/editor/image/2023-11-15/1700015316513886.png",
-    "https://upload.wikimedia.org/wikipedia/commons/e/e1/The_Peninsula_Hong_Kong_%28full_view%29.jpg",
-    "https://destinasian.com/_next/image?q=75&url=https%3A%2F%2Fstaging.destinasian.com%2Fwp-content%2Fuploads%2F2023%2F06%2FThe-Peninsula-Hong-Kong-1.jpg&w=3840",
-    "https://sojournplanet.com/storage/images/sights/images/6JA8149pwmltzd44YgLQNU8pf1vmXr4EM6Qcxgi2.webp"
-   ]
-  },
-  {
-   "id": "duddell",
-   "name_zh": "都爹利街石階及煤氣路燈",
-   "name_en": "Duddell Street Steps and Gas Lamps",
-   "status": "in_development",
-   "sources": [
-    {
-     "label": "古物古蹟辦事處紀錄與完工照",
-     "url": "https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_08/index.html",
-     "kind": "page"
-    },
-    {
-     "label": "路政署文物影響評估，第 25–27 頁的踏步、石欄與煤氣燈量測",
-     "url": "https://www.amo.gov.hk/filemanager/amo/common/form/HIA_Report_Duddell_Street.pdf#page=25",
-     "kind": "pdf"
-    },
-    {
-     "label": "修復記錄，第 177–185 頁的石牆掃描、石欄與燈具",
-     "url": "https://www.amo.gov.hk/filemanager/amo/common/form/2022_AMO_Summit-EN.pdf#page=177",
-     "kind": "pdf"
-    },
-    {
-     "label": "香港電影服務統籌科實景相冊",
-     "url": "https://fpf.ccidahk.gov.hk/en/location/detail.php?id=146",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "燈具製造商的 Rochester 型號記錄",
-     "url": "https://williamsugghistory.co.uk/lighting/street-lamps/rochester-littleton-2/",
-     "kind": "page"
-    },
-    {
-     "label": "石階地圖輪廓",
-     "url": "https://www.openstreetmap.org/way/995500381",
-     "kind": "map"
-    }
-   ],
-   "tile_recipes": [
-    {
-     "url_template": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/{z}/{x}/{y}.png",
-     "zoom": 20
-    },
-    {
-     "url_template": "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/{z}/{x}/{y}.png",
-     "zoom": 20
-    }
-   ],
-   "reference_urls": [
-    "https://www.amo.gov.hk/filemanager/amo/common/form/HIA_Report_Duddell_Street.pdf",
-    "https://www.williamsugg.co.uk/case-study-archive/",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856792/457691.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856792/457692.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856792/457693.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856792/457694.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856792/457695.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856793/457690.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856793/457691.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856793/457692.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856793/457693.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856793/457694.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856793/457695.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856794/457690.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856794/457691.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856794/457692.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856794/457693.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856794/457694.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856794/457695.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856795/457690.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856795/457691.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856795/457692.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856795/457693.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856795/457694.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856795/457695.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856796/457690.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856796/457691.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856796/457692.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856796/457693.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856797/457690.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856797/457691.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856797/457692.png",
-    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856797/457693.png",
-    "https://api.openstreetmap.org/api/0.6/map.json?bbox=114.15605,22.27913,114.15758,22.28033",
-    "https://i-discoverasia.com/walks/ding-ding/locations/duddell-gas-lamps/",
-    "https://www.amo.gov.hk/filemanager/amo/common/form/2022_AMO_Summit-EN.pdf",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856792/457691.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856792/457692.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856792/457693.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856792/457694.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856792/457695.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856793/457690.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856793/457691.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856793/457692.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856793/457693.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856793/457694.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856793/457695.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856794/457690.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856794/457691.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856794/457692.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856794/457693.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856794/457694.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856794/457695.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856795/457690.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856795/457691.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856795/457692.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856795/457693.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856795/457694.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856795/457695.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856796/457690.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856796/457691.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856796/457692.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856796/457693.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856797/457690.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856797/457691.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856797/457692.png",
-    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856797/457693.png"
-   ]
-  },
-  {
-   "id": "avenue",
-   "name_zh": "星光大道",
-   "name_en": "Avenue of Stars",
-   "status": "published",
-   "longitude": 114.17474305,
-   "latitude": 22.29304131,
-   "model_heading_degrees": 0,
-   "sources": [
-    {
-     "label": "景觀設計及平面",
-     "url": "https://www.fieldoperations.net/project/avenue-of-the-stars",
-     "kind": "page"
-    },
-    {
-     "label": "曲面花架結構",
-     "url": "https://www.eocengineers.com/projects/avenue-of-stars-salisbury-gardens-398/",
-     "kind": "page"
-    },
-    {
-     "label": "海旁小亭",
-     "url": "https://www.e-architect.com/hong-kong/harbour-kiosk-by-the-entrance-to-the-avenue-of-stars-hong-kong",
-     "kind": "page"
-    },
-    {
-     "label": "棧道走線",
-     "url": "https://www.openstreetmap.org/way/667356811",
-     "kind": "page"
-    },
-    {
-     "label": "OpenStreetMap 667673539",
-     "url": "https://www.openstreetmap.org/way/667673539",
-     "kind": "page"
-    },
-    {
-     "label": "OpenStreetMap 1103355691",
-     "url": "https://www.openstreetmap.org/way/1103355691",
-     "kind": "page"
-    }
-   ],
-   "tile_recipes": [
-    {
-     "url_template": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-     "zoom": 19
-    }
-   ],
-   "reference_urls": [
-    "https://www.eocengineers.com/cdn-cgi/image/format%3Davif/wp-content/uploads/2022/09/Avenue-of-Stars_Large_1.jpg",
-    "https://images.squarespace-cdn.com/content/v1/5260d046e4b0c0ba62540470/1548849524157-VLTT6IW5D5JH6EWFSHDR/Trellis.jpg",
-    "https://cdn.i-scmp.com/sites/default/files/styles/1020x680/public/d8/images/methode/2020/03/31/3651fae0-5506-11ea-8948-c9a8d8f9b667_image_hires_060254.jpg?itok=hDdrHeix&v=1585605789",
-    "https://www.ourchinastory.com/images/content/hong-kong/2022/04/%E7%95%B6%E4%BB%A3%E4%B8%AD%E5%9C%8B-%E9%A3%9B%E5%87%A1%E9%A6%99%E6%B8%AF-%E7%95%B6%E5%B9%B4%E4%BB%8A%E6%97%A5%E8%B5%B0%E9%80%B2%E6%98%9F%E5%85%89%E5%A4%A7%E9%81%93%E8%BF%BD%E8%B9%A4%E6%9D%8E%E5%B0%8F%E9%BE%8D%E6%A2%85%E8%89%B7%E8%8A%B36_x1.jpg",
-    "https://lovelifehkg.com/documents/img/2019/01/avenue-of-stars-2019-02.jpg"
-   ]
-  },
-  {
-   "id": "regent",
-   "name_zh": "香港麗晶酒店",
-   "name_en": "Regent Hong Kong",
-   "status": "published",
-   "longitude": 114.17404406,
-   "latitude": 22.29343657,
-   "model_heading_degrees": -3.667,
-   "sources": [
-    {
-     "label": "酒店外觀與噴泉入口",
-     "url": "https://hongkong.regenthotels.com/wp-content/uploads/sites/266/2025/10/Regent-Hong-Kong-Fact-Sheet-EN-2025-1.pdf#page=2",
-     "kind": "pdf"
-    },
-    {
-     "label": "酒店資料",
-     "url": "https://hongkong.regenthotels.com/",
-     "kind": "page"
-    },
-    {
-     "label": "地界與平台",
-     "url": "https://www.openstreetmap.org/way/184694956",
-     "kind": "page"
-    },
-    {
-     "label": "客房折線",
-     "url": "https://www.openstreetmap.org/way/100220083",
-     "kind": "page"
-    },
-    {
-     "label": "OpenStreetMap 184733408",
-     "url": "https://www.openstreetmap.org/way/184733408",
-     "kind": "page"
-    }
-   ],
-   "tile_recipes": [
-    {
-     "url_template": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-     "zoom": 19
-    }
-   ],
-   "reference_urls": [
-    "https://aws-a.medias-ccifi.org/fileadmin/_processed_/b/c/csm_Regent_31cef9dcb2.jpg",
-    "https://i.insider.com/65d6643cf533b039a885cc7a?auto=webp&format=jpeg&width=800",
-    "https://kitlindacat.com/wp-content/uploads/2023/04/regent-hong-kong_2.jpg?w=800",
-    "https://d1ef7ke0x2i9g8.cloudfront.net/hong-kong/_1200x630_crop_center-center_82_none/The-Beat-Stays_-Regent-Hong-Kong-a-Welcome-Return-of-Serenity-and-Luxury-1.jpg?mtime=1724223400"
-   ]
-  },
-  {
-   "id": "rosewood",
-   "name_zh": "香港瑰麗酒店",
-   "name_en": "Rosewood Hong Kong",
-   "status": "published",
-   "longitude": 114.175743,
-   "latitude": 22.29489184,
-   "model_heading_degrees": -3.667,
-   "sources": [
-    {
-     "label": "建築師設計及立面",
-     "url": "https://www.kpf.com/project/rosewood-hong-kong",
-     "kind": "page"
-    },
-    {
-     "label": "發展項目及樓高",
-     "url": "https://www.k11atelier.com/hk/victoria-dockside/premises-info/",
-     "kind": "page"
-    },
-    {
-     "label": "塔樓平面",
-     "url": "https://www.openstreetmap.org/way/668219664",
-     "kind": "page"
-    },
-    {
-     "label": "OpenStreetMap 693489168",
-     "url": "https://www.openstreetmap.org/way/693489168",
-     "kind": "page"
-    }
-   ],
-   "tile_recipes": [
-    {
-     "url_template": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-     "zoom": 19
-    }
-   ],
-   "reference_urls": [
-    "https://www.cathaypacific.com/content/dam/focal-point/cx/inspiration/2019/12/Avenue-of-Star_CEDAR-CATHAY-TST-DERRY-AINSWORTH-HI-RES-0170.renditionimage.900.900.jpg",
-    "https://s3.amazonaws.com/images.skyscrapercenter.com/thumbs/68812_500x650.jpg",
-    "https://i.pinimg.com/originals/92/86/49/928649ae955b0a9afe1fb5b6858ecfcf.jpg",
-    "https://www.hommesmalaysia.com/_next/image?q=75&url=https%3A%2F%2Fwww.datocms-assets.com%2F95287%2F1710912923-victoria-dockside_02-scaled-jpg.webp%3Fauto%3Dformat%252Ccompress%26cs%3Dsrgb&w=1920",
-    "https://ak-d.tripcdn.com/images/1mi2m224x98m2kbz2B315_Q90.jpg?proc=source%2Ftrip"
-   ]
-  },
-  {
    "id": "plaza",
    "name_zh": "中環廣場",
    "name_en": "Central Plaza",
@@ -4215,6 +4098,103 @@
    "reference_urls": []
   },
   {
+   "id": "ymt-police",
+   "name_zh": "舊油麻地警署",
+   "name_en": "Old Yau Ma Tei Police Station",
+   "status": "draft",
+   "longitude": 114.1685597,
+   "latitude": 22.3095226,
+   "model_heading_degrees": 221,
+   "sources": [
+    {
+     "label": "古諮會歷史建築簡要（第 320 項）",
+     "url": "https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/320_Appraisal_En.pdf",
+     "kind": "pdf"
+    },
+    {
+     "label": "油蔴地警署光影之旅官方頁",
+     "url": "https://fpf.ccidahk.gov.hk/tc/ymtps/ymtps.html",
+     "kind": "page"
+    },
+    {
+     "label": "轉角正門實景（2023）",
+     "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Old_Yau_Ma_Tei_Police_Station.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "轉角與兩翼立面（2022）",
+     "url": "https://commons.wikimedia.org/wiki/File:Old_Yau_Ma_Tei_Police_Station_in_April_2022.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "正門半圓門廊近照（2026）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_30.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "眾坊街立面與新翼（2026）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_44.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "廣東道南端與騎樓（2018）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_facade_December_2018_SSG_03.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "轉角三連拱與圓柱（2018）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_facade_December_2018_SSG_02.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "廣東道騎樓通廊（2018）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_corridor_December_2018_SSG_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "眾坊街騎樓拱門（2010）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yaumatei_Police_Station_05_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_Perspective_view_corridor.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "拱廊圓拱門與鐵閘（2018）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_corridor_December_2018_SSG_05_door.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "香港警察徽章與門牌（2018）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地政總署數碼正射影像",
+     "url": "https://portal.csdi.gov.hk/",
+     "kind": "map"
+    },
+    {
+     "label": "大院地圖輪廓",
+     "url": "https://www.openstreetmap.org/way/160323966",
+     "kind": "map"
+    },
+    {
+     "label": "舊翼主樓輪廓",
+     "url": "https://www.openstreetmap.org/way/160323973",
+     "kind": "map"
+    },
+    {
+     "label": "新翼大樓輪廓",
+     "url": "https://www.openstreetmap.org/way/160323971",
+     "kind": "map"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Reporting_Centre.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
+   ]
+  },
+  {
    "id": "alexandra",
    "name_zh": "歷山大廈",
    "name_en": "Alexandra House",
@@ -4276,6 +4256,80 @@
    ],
    "tile_recipes": [],
    "reference_urls": []
+  },
+  {
+   "id": "chungking",
+   "name_zh": "重慶大廈",
+   "name_en": "Chungking Mansions",
+   "status": "draft",
+   "longitude": 114.1728845,
+   "latitude": 22.2964084,
+   "model_heading_degrees": 85.98,
+   "sources": [
+    {
+     "label": "北京道望正立面全貌（2024）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%8C%97%E4%BA%AC%E9%81%93_Peking_Road_Nathan_Road_Chung_King_Building_facade_April_2024_R12S.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "彌敦道基座與正門（2024）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E9%87%8D%E6%85%B6%E5%A4%A7%E5%BB%88_ChungKing_Mansions_October_2024_R12S_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "正門黑麻石金字牌匾近照（2021）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E9%87%8D%E6%85%B6%E5%A4%A7%E5%BB%88_ChungKing_Mansion_name_sign_May_2021_SS2.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "重慶站雙扶手梯入口近照（2021）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E9%87%8D%E6%85%B6%E5%A4%A7%E5%BB%88_ChungKing_Mansion_May_2021_SS2_03.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "北側後巷冷氣支架與排風槽（2013）",
+     "url": "https://commons.wikimedia.org/wiki/File:2013-08-07-chungking-mansion-10.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "高空鳥瞰五座塔樓與天台（2013）",
+     "url": "https://commons.wikimedia.org/wiki/File:13-08-08-hongkong-by-RalfR-Panorama2.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "地政總署數碼正射影像",
+     "url": "https://portal.csdi.gov.hk/",
+     "kind": "map"
+    },
+    {
+     "label": "基座輪廓（OSM way 39315991）",
+     "url": "https://www.openstreetmap.org/way/39315991",
+     "kind": "map"
+    },
+    {
+     "label": "A座輪廓（OSM way 223292956）",
+     "url": "https://www.openstreetmap.org/way/223292956",
+     "kind": "map"
+    },
+    {
+     "label": "B–E座輪廓（OSM ways 223292961–223292970）",
+     "url": "https://www.openstreetmap.org/way/223292961",
+     "kind": "map"
+    },
+    {
+     "label": "維基數據 Q943856",
+     "url": "https://www.wikidata.org/wiki/Q943856",
+     "kind": "page"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_Chung_King_Mansion_September_2024_R12S_11.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%8C%97%E4%BA%AC%E9%81%93_Peking_Road_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E9%87%8D%E6%85%B6%E5%A4%A7%E5%BB%88_Chungking_Mansion_December_2022_Px3_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_YTM_%E4%B9%9D%E9%BE%8D%E5%B7%B4%E5%A3%AB_KMBus_6_tour_view_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_February_2023_Px3_07_Chungking_Mansion.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nightscape_of_Chung_king_mansions.jpg",
+    "https://commons.wikimedia.org/wiki/File:13-08-08-hongkong-by-RalfR-118.jpg"
+   ]
   },
   {
    "id": "chater",
@@ -4717,234 +4771,207 @@
    "reference_urls": []
   },
   {
-   "id": "chungking",
-   "name_zh": "重慶大廈",
-   "name_en": "Chungking Mansions",
+   "id": "the-center",
+   "name_zh": "中環中心",
+   "name_en": "The Center",
    "status": "draft",
-   "longitude": 114.1728845,
-   "latitude": 22.2964084,
-   "model_heading_degrees": 85.98,
+   "longitude": 114.1547279,
+   "latitude": 22.2846136,
+   "model_heading_degrees": 33.55,
    "sources": [
     {
-     "label": "北京道望正立面全貌（2024）",
-     "url": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%8C%97%E4%BA%AC%E9%81%93_Peking_Road_Nathan_Road_Chung_King_Building_facade_April_2024_R12S.jpg",
+     "label": "塔樓全景與鋼構塔尖（2011）",
+     "url": "https://commons.wikimedia.org/wiki/File:The_Center_201108.jpg",
      "kind": "photo_or_gallery"
     },
     {
-     "label": "彌敦道基座與正門（2024）",
-     "url": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E9%87%8D%E6%85%B6%E5%A4%A7%E5%BB%88_ChungKing_Mansions_October_2024_R12S_01.jpg",
+     "label": "皇后大道中主立面與倒錐懸挑（2024）",
+     "url": "https://commons.wikimedia.org/wiki/File:The_Center,_Hong_Kong_(54182354570).jpg",
      "kind": "photo_or_gallery"
     },
     {
-     "label": "正門黑麻石金字牌匾近照（2021）",
-     "url": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E9%87%8D%E6%85%B6%E5%A4%A7%E5%BB%88_ChungKing_Mansion_name_sign_May_2021_SS2.jpg",
+     "label": "倒金字塔懸挑仰視（2010）",
+     "url": "https://commons.wikimedia.org/wiki/File:The_Centre,_Hong_Kong_-_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_(5234982554).jpg",
      "kind": "photo_or_gallery"
     },
     {
-     "label": "重慶站雙扶手梯入口近照（2021）",
-     "url": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E9%87%8D%E6%85%B6%E5%A4%A7%E5%BB%88_ChungKing_Mansion_May_2021_SS2_03.jpg",
+     "label": "長發花園與圓形玻璃廳（2015）",
+     "url": "https://commons.wikimedia.org/wiki/File:The_Center_Cheung_Fat_Garden_2015.jpg",
      "kind": "photo_or_gallery"
     },
     {
-     "label": "北側後巷冷氣支架與排風槽（2013）",
-     "url": "https://commons.wikimedia.org/wiki/File:2013-08-07-chungking-mansion-10.jpg",
+     "label": "廣場水池與梁巨廷雙牛銅雕（2014）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Central_The_Center_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_square_pool_n_OX_sculpture_Sep-2014.JPG",
      "kind": "photo_or_gallery"
     },
     {
-     "label": "高空鳥瞰五座塔樓與天台（2013）",
-     "url": "https://commons.wikimedia.org/wiki/File:13-08-08-hongkong-by-RalfR-Panorama2.jpg",
+     "label": "夜間彩色霓虹燈帶（2011）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0_%E5%8A%A0%E5%86%95%E8%87%BA_%E5%A4%9C%E6%99%AFCoronation_Terrace_view_night_IFC_Feb-2011.JPG",
      "kind": "photo_or_gallery"
     },
     {
-     "label": "地政總署數碼正射影像",
-     "url": "https://portal.csdi.gov.hk/",
+     "label": "地政總署 Z19 航拍正射圖",
+     "url": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428393/228839.png",
      "kind": "map"
     },
     {
-     "label": "基座輪廓（OSM way 39315991）",
-     "url": "https://www.openstreetmap.org/way/39315991",
+     "label": "OSM 塔樓與地塊輪廓",
+     "url": "https://www.openstreetmap.org/way/148228888",
      "kind": "map"
     },
     {
-     "label": "A座輪廓（OSM way 223292956）",
-     "url": "https://www.openstreetmap.org/way/223292956",
-     "kind": "map"
+     "label": "大堂速通閘與橢圓天花（2022）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_lobby_entrance_gates_January_2022_Px3_01.jpg",
+     "kind": "photo_or_gallery"
     },
     {
-     "label": "B–E座輪廓（OSM ways 223292961–223292970）",
-     "url": "https://www.openstreetmap.org/way/223292961",
-     "kind": "map"
+     "label": "皇后大道中正門與弧形雨篷（2022）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_99_Queen%27s_Road_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_August_2022_Px3_10.jpg",
+     "kind": "photo_or_gallery"
     },
     {
-     "label": "維基數據 Q943856",
-     "url": "https://www.wikidata.org/wiki/Q943856",
-     "kind": "page"
+     "label": "圓形玻璃廳與長發花園花床（2022）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_99_Queen%27s_Road_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_August_2022_Px3_06.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "雙牛銅雕側影（2013）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Central_The_Center_square_pool_May-2013.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "夜間藍色燈帶與紫紅塔尖（2022）",
+     "url": "https://commons.wikimedia.org/wiki/File:Statue_Square_bus_stop_03-09-2022.jpg",
+     "kind": "photo_or_gallery"
     }
    ],
    "tile_recipes": [],
    "reference_urls": [
-    "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_Chung_King_Mansion_September_2024_R12S_11.jpg",
-    "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%8C%97%E4%BA%AC%E9%81%93_Peking_Road_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E9%87%8D%E6%85%B6%E5%A4%A7%E5%BB%88_Chungking_Mansion_December_2022_Px3_01.jpg",
-    "https://commons.wikimedia.org/wiki/File:HK_YTM_%E4%B9%9D%E9%BE%8D%E5%B7%B4%E5%A3%AB_KMBus_6_tour_view_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_February_2023_Px3_07_Chungking_Mansion.jpg",
-    "https://commons.wikimedia.org/wiki/File:Nightscape_of_Chung_king_mansions.jpg",
-    "https://commons.wikimedia.org/wiki/File:13-08-08-hongkong-by-RalfR-118.jpg"
+    "https://commons.wikimedia.org/wiki/File:HK_Caine_Road_%E7%BF%B0%E5%BA%AD%E8%BB%92_Honor_Villa_18C_view_Central_Sept-2011_B_IFC_The_Center.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%A7%9F%E5%BA%87%E5%88%A9%E8%A1%97_Jubilee_Street_The_Center_September_2021_SS2_003.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Center_Plaza_201506.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_main_entrance_Queen%27s_Road_Central_January_2022_Px3_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_The_Center_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_lobby_hall_interior_Sep-2014_Queen%27s_Road.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_entrance_signs_January_2022_Px3_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Center_lights.JPG",
+    "https://www.skyscrapercenter.com/building/the-center/357"
    ]
   },
   {
-   "id": "ymt-police",
-   "name_zh": "舊油麻地警署",
-   "name_en": "Old Yau Ma Tei Police Station",
-   "status": "draft",
-   "longitude": 114.1685597,
-   "latitude": 22.3095226,
-   "model_heading_degrees": 221,
+   "id": "duddell",
+   "name_zh": "都爹利街石階及煤氣路燈",
+   "name_en": "Duddell Street Steps and Gas Lamps",
+   "status": "in_development",
    "sources": [
     {
-     "label": "古諮會歷史建築簡要（第 320 項）",
-     "url": "https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/320_Appraisal_En.pdf",
+     "label": "古物古蹟辦事處紀錄與完工照",
+     "url": "https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_08/index.html",
+     "kind": "page"
+    },
+    {
+     "label": "路政署文物影響評估，第 25–27 頁的踏步、石欄與煤氣燈量測",
+     "url": "https://www.amo.gov.hk/filemanager/amo/common/form/HIA_Report_Duddell_Street.pdf#page=25",
      "kind": "pdf"
     },
     {
-     "label": "油蔴地警署光影之旅官方頁",
-     "url": "https://fpf.ccidahk.gov.hk/tc/ymtps/ymtps.html",
+     "label": "修復記錄，第 177–185 頁的石牆掃描、石欄與燈具",
+     "url": "https://www.amo.gov.hk/filemanager/amo/common/form/2022_AMO_Summit-EN.pdf#page=177",
+     "kind": "pdf"
+    },
+    {
+     "label": "香港電影服務統籌科實景相冊",
+     "url": "https://fpf.ccidahk.gov.hk/en/location/detail.php?id=146",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "燈具製造商的 Rochester 型號記錄",
+     "url": "https://williamsugghistory.co.uk/lighting/street-lamps/rochester-littleton-2/",
      "kind": "page"
     },
     {
-     "label": "轉角正門實景（2023）",
-     "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Old_Yau_Ma_Tei_Police_Station.jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "轉角與兩翼立面（2022）",
-     "url": "https://commons.wikimedia.org/wiki/File:Old_Yau_Ma_Tei_Police_Station_in_April_2022.jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "正門半圓門廊近照（2026）",
-     "url": "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_30.jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "眾坊街立面與新翼（2026）",
-     "url": "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_44.jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "廣東道南端與騎樓（2018）",
-     "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_facade_December_2018_SSG_03.jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "轉角三連拱與圓柱（2018）",
-     "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_facade_December_2018_SSG_02.jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "廣東道騎樓通廊（2018）",
-     "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_corridor_December_2018_SSG_01.jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "眾坊街騎樓拱門（2010）",
-     "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yaumatei_Police_Station_05_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_Perspective_view_corridor.jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "拱廊圓拱門與鐵閘（2018）",
-     "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_corridor_December_2018_SSG_05_door.jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "香港警察徽章與門牌（2018）",
-     "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_01.jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "地政總署數碼正射影像",
-     "url": "https://portal.csdi.gov.hk/",
-     "kind": "map"
-    },
-    {
-     "label": "大院地圖輪廓",
-     "url": "https://www.openstreetmap.org/way/160323966",
-     "kind": "map"
-    },
-    {
-     "label": "舊翼主樓輪廓",
-     "url": "https://www.openstreetmap.org/way/160323973",
-     "kind": "map"
-    },
-    {
-     "label": "新翼大樓輪廓",
-     "url": "https://www.openstreetmap.org/way/160323971",
+     "label": "石階地圖輪廓",
+     "url": "https://www.openstreetmap.org/way/995500381",
      "kind": "map"
     }
    ],
-   "tile_recipes": [],
-   "reference_urls": [
-    "https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Reporting_Centre.jpg",
-    "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
-    "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
-   ]
-  },
-  {
-   "id": "che-kung-temple",
-   "name_zh": "沙田車公廟",
-   "name_en": "Sha Tin Che Kung Temple",
-   "status": "draft",
-   "longitude": 114.1829285,
-   "latitude": 22.3734065,
-   "model_heading_degrees": 52.75,
-   "sources": [
+   "tile_recipes": [
     {
-     "label": "全廟地界與主殿輪廓",
-     "url": "https://www.openstreetmap.org/way/137331553",
-     "kind": "map"
+     "url_template": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/{z}/{x}/{y}.png",
+     "zoom": 20
     },
     {
-     "label": "迴廊鐘鼓樓與古廟輪廓",
-     "url": "https://www.openstreetmap.org/way/137331592",
-     "kind": "map"
-    },
-    {
-     "label": "車公殿與點香亭實景（2018）",
-     "url": "https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_201810.jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "正門牌樓與車公廟匾實景（2025）",
-     "url": "https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_01.jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "鐘樓實景（2018）",
-     "url": "https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_Bell_Tower_201810.jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "殿內車公金像與大鼓實景（2018）",
-     "url": "https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_Interior_201810.jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "車公古廟青磚山牆實景（2012）",
-     "url": "https://commons.wikimedia.org/wiki/File:HK_Shatin_Old_CheKungTemple.JPG",
-     "kind": "photo_or_gallery"
+     "url_template": "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/{z}/{x}/{y}.png",
+     "zoom": 20
     }
    ],
-   "tile_recipes": [],
    "reference_urls": [
-    "https://zh.wikipedia.org/wiki/%E6%B2%99%E7%94%B0%E8%BB%8A%E5%85%AC%E5%BB%9F",
-    "https://commons.wikimedia.org/wiki/File:HK_STN_CheKungTemple_FrontOutside.JPG",
-    "https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_04.jpg",
-    "https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_02.jpg",
-    "https://commons.wikimedia.org/wiki/File:HK_STN_CheKungTemple_DrumTower.JPG",
-    "https://commons.wikimedia.org/wiki/File:Che_Kung_Temple,_Sha_Tin_2012.jpg",
-    "https://commons.wikimedia.org/wiki/File:Sha_Tin_Che_Kung_Temple_%E8%BB%8A%E5%85%AC%E5%BB%9F_03.jpg",
-    "https://commons.wikimedia.org/wiki/File:HK_STN_CheKungTemple_Wall.JPG",
-    "https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_12.jpg",
-    "https://commons.wikimedia.org/wiki/File:HK_Shatin_%E6%B2%99%E7%94%B0_%E8%BB%8A%E5%85%AC%E5%BB%9F_Che_Kung_Miu_Temple_rules_No_Photos_sign_n_floorplan_escape_map_Feb-2010.jpg",
-    "https://commons.wikimedia.org/wiki/File:The_Pavilia_Farm_site_aerial_view_202010.jpg"
+    "https://www.amo.gov.hk/filemanager/amo/common/form/HIA_Report_Duddell_Street.pdf",
+    "https://www.williamsugg.co.uk/case-study-archive/",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856792/457691.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856792/457692.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856792/457693.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856792/457694.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856792/457695.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856793/457690.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856793/457691.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856793/457692.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856793/457693.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856793/457694.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856793/457695.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856794/457690.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856794/457691.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856794/457692.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856794/457693.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856794/457694.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856794/457695.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856795/457690.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856795/457691.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856795/457692.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856795/457693.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856795/457694.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856795/457695.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856796/457690.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856796/457691.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856796/457692.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856796/457693.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856797/457690.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856797/457691.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856797/457692.png",
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856797/457693.png",
+    "https://api.openstreetmap.org/api/0.6/map.json?bbox=114.15605,22.27913,114.15758,22.28033",
+    "https://i-discoverasia.com/walks/ding-ding/locations/duddell-gas-lamps/",
+    "https://www.amo.gov.hk/filemanager/amo/common/form/2022_AMO_Summit-EN.pdf",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856792/457691.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856792/457692.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856792/457693.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856792/457694.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856792/457695.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856793/457690.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856793/457691.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856793/457692.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856793/457693.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856793/457694.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856793/457695.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856794/457690.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856794/457691.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856794/457692.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856794/457693.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856794/457694.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856794/457695.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856795/457690.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856795/457691.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856795/457692.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856795/457693.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856795/457694.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856795/457695.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856796/457690.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856796/457691.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856796/457692.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856796/457693.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856797/457690.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856797/457691.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856797/457692.png",
+    "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856797/457693.png"
    ]
   }
  ]

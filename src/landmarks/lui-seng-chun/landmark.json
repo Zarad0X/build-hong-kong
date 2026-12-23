@@ -11,9 +11,9 @@
   "pinCoordinates": [114.16492, 22.32506],
   "heading": 149.16,
   "height": 21,
-  "breadth": 24,
+  "breadth": 26,
   "color": "#ddd4bd",
-  "shape": "荔枝角道與塘尾道三角夾角上的四層弧形轉角騎樓唐樓，配八根花崗石柱迴廊、一二樓花瓶式欄杆與通透活化玻璃圍封、頂部「雷生春」階梯山花女兒牆、後方露天小花園及鋼構玻璃外置梯塔。",
+  "shape": "荔枝角道與塘尾道交角上的四層騎樓唐樓：荔枝角道三開間、弧形轉角、沿塘尾道斜去的側面。地下迴廊立八根花崗石柱，一二樓有瓶形欄杆與 2012 年活化時加設的玻璃，天台兩面山牆各有「雷生春」三字；後方是小院、鐵枝欄杆露台與鋼樓梯。",
   "credit": "荔枝角道 119 號 · W. H. Bourne 設計 · 1931 年落成 · 法定古蹟",
   "builtBy": "bclz19",
   "sources": [
@@ -37,12 +37,12 @@
     ["night", "旺角夜色"]
   ],
   "props": ["street", "garden"],
-  "scenery": ["lui-seng-chun_ground"],
+  "scenery": ["lui-seng-chun_ground", "lui-seng-chun_neighbour"],
   "shadows": true,
   "closeUp": [26, 30, 78],
   "azimuth": -0.35,
   "focusZoom": 18.05,
   "pinBearing": 152,
-  "mapShot": [0, 0, 152, 54, 18.55],
+  "mapShot": [0, 0, 152, 56, 19.1],
   "viewerLight": {"study": true, "reach": 28, "follow": "xz"}
 }

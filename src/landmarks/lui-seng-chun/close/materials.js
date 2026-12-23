@@ -119,10 +119,10 @@ window.luiSengChunMaterials=L=>{
     float grain=hsValue(vec2(q.x*85.,q.y*2.6)),wide=hsValue(vec2(q.x*9.,q.y*.8)+6.);
     outgoingLight*=(.88+.20*wide+near*.16*(grain-.5))*(1.-.12*smoothstep(.6,.9,hsValue(q*vec2(3.,1.5))));
     vec3 ray=hsRay();float day=lsDay(hkPos,n);
-    outgoingLight*=mix(.62,1.,day);
+    outgoingLight*=mix(.80,1.,day);
     outgoingLight+=hsSoft(hkPos,reflect(ray,normalize(n+.03*(grain-.5))),.16)*(.022+.22*pow(1.-abs(dot(n,ray)),4.))*hkStrength;`);
   shade(m.steel,"steel",HOLD+`vec3 n=lsN;vec2 q=lsFace(hkPos,n);outgoingLight*=.92+.12*hsValue(q*vec2(2.,.7))+.06*(hsValue(q*31.)-.5);
-    outgoingLight*=mix(1.,.62,smoothstep(.6,.95,-n.y))*mix(.7,1.,lsDay(hkPos,n));`);
+    outgoingLight*=mix(1.,.62,smoothstep(.6,.95,-n.y))*mix(.95,1.,lsDay(hkPos,n))*1.12;`);
   shade(m.iron,"iron",`vec3 n=lsN;outgoingLight*=.85+.4*hsValue(hkPos.xy*19.+hkPos.z*7.);outgoingLight+=vec3(.020,.022,.025)*pow(max(n.y*.5+.5,0.),2.)*hkStrength;outgoingLight*=mix(.7,1.,lsDay(hkPos,n));`);
   shade(m.bronze,"bronze",`vec3 n=lsN,ray=hsRay();vec3 r=hsSoft(hkPos,reflect(ray,n),.12);
     outgoingLight=outgoingLight*mix(.6,1.,lsDay(hkPos,n))+r*vec3(.30,.21,.14)*(.16+.5*pow(1.-abs(dot(n,ray)),3.))*hkStrength;`);
@@ -148,7 +148,7 @@ window.luiSengChunMaterials=L=>{
     c*=1.+(1.-smoothstep(.003,.012,fw))*(.34*(hsValue(w*95.)-.5)+.16*(hsHash(floor(w*330.))-.5));
     c=mix(c,vec3(.115,.105,.097)*(.8+.5*h2),joint*.8);
     // Chewing gum, drips and the dark walking line.
-    c*=1.-.35*step(.965,hsHash(floor(w*7.)))*(1.-smoothstep(.03,.05,length(fract(w*7.)-.5)*.143));
+    c*=1.-.35*step(.984,hsHash(floor(w*7.)))*(1.-smoothstep(.03,.05,length(fract(w*7.)-.5)*.143));
     c*=.93+.14*smoothstep(.2,1.4,abs(d-1.5));
     float lum=dot(outgoingLight,vec3(.333))/max(dot(diffuseColor.rgb,vec3(.333)),.01);
     outgoingLight=c*lum*.62*lsDay(hkPos,vec3(0.,1.,0.));`);
@@ -166,10 +166,10 @@ window.luiSengChunMaterials=L=>{
   const ROOM=`
     vec3 n=lsN;vec2 w=lsUV(hkPos);float d=max(lsBehind(w),0.);
     bool ground=hkPos.y<4.62;
-    float lit=ground?.62+.16*n.y*-1.:mix(.20,.085,smoothstep(.3,2.9,d));
+    float lit=ground?.62+.16*n.y*-1.:mix(.17,.075,smoothstep(.3,2.9,d));
     if(!ground)lit*=n.y>.5?.8:1.;
-    vec3 warm=ground?vec3(1.,.91,.76):vec3(1.,.95,.86);
-    vec3 own=diffuseColor.rgb*warm*lit*(1.+lsNight*(ground?.35:1.1));`;
+    vec3 warm=ground?vec3(1.,.91,.76):mix(vec3(1.,.90,.76),vec3(1.,.78,.50),lsNight);
+    vec3 own=diffuseColor.rgb*warm*lit*(1.+lsNight*(ground?.9:4.5));`;
   shade(m.room,"room",ROOM+"outgoingLight=own*(.94+.10*hsValue(lsFace(hkPos,n)*1.7));");
   shade(m.dark,"dark","outgoingLight=diffuseColor.rgb*.35;");
   shade(m.deck,"deck",ROOM+`vec2 g=w/.155,r=fract(g);float e=min(min(r.x,1.-r.x),min(r.y,1.-r.y));
@@ -184,14 +184,14 @@ window.luiSengChunMaterials=L=>{
     vec2 tilt=(vec2(hsHash(sheet),hsHash(sheet+9.))-.5)*.035+(vec2(hsValue(q*vec2(.9,.4)+sheet*3.),hsValue(q*vec2(.5,.8)+sheet*5.))-.5)*${f(wave)};
     vec3 t=normalize(vec3(n.z,0.,-n.x)+1e-5),r=reflect(ray,normalize(n+t*tilt.x+vec3(0.,tilt.y,0.)));
     vec3 mir=hsStreet(hkPos+vec3(hsHash(sheet+3.)*31.,0.,hsHash(sheet+6.)*23.),r);
-    float fr=${f(base)}+(1.-${f(base)})*pow(1.-abs(dot(n,ray)),4.);
+    float fr=${f(base)}*(1.-.5*lsNight)+(1.-${f(base)})*pow(1.-abs(dot(n,ray)),4.);
     fr*=mix(1.,.35,lsNight);
     // Dust and rain marks catch a little light.
     float dust=.016*hsValue(vec2(q.x*9.,q.y*1.3))+.012*hsValue(q*3.);
     vec3 col=mir*fr*mix(1.,.10,lsNight)+dust*hkStrength;
     float alpha=clamp(fr+.20,0.,.97);
     outgoingLight=col/alpha;diffuseColor.a=alpha;`;
-  shade(m.glass,"glass",GLASS(.21,.05));
+  shade(m.glass,"glass",GLASS(.15,.05));
   shade(m.pane,"pane",GLASS(.09,.03)+`{float day=lsDay(hkPos,n);outgoingLight*=mix(.6,1.,day);}`);
 
   // ---- Lamps: plain bright surfaces whose strength changes at night.
@@ -205,6 +205,6 @@ window.luiSengChunMaterials=L=>{
     if(!glow&&day)shade(x,"sheet","vec3 n=lsN;outgoingLight*=mix(.72,1.,lsDay(hkPos,n));");
     return x;
   };
-  L.street=street;L.shade=shade;L.night=night;
+  L.HOLD=HOLD;L.street=street;L.shade=shade;L.night=night;
   return{setNight(on){night.value=on?1:0;for(const x of Object.values(lamps))x.color.copy(x.userData.levels[on?1:0]);}};
 };

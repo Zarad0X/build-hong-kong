@@ -17,7 +17,7 @@ window.luiSengChunRoof=L=>{
       w.box(roof,m.steel,0,w.w,y0+h-.05,y0+h,-.08,.04);
     }
   }
-  louvres(ROOF.louvre,y,1.72,12);slab(roof,m.dark,P(rect(ROOF.louvre,-.12)),y,1.2);
+  louvres(ROOF.louvre,y,1.72,12);for(let i=0;i<3;i++){const a=ROOF.louvre[0]+.35+i*1.6,q=[a,a+1.25,-1.35,-2.95],[x,z]=xz(a+.62,-2.15);slab(roof,m.fin,P(rect(q)),y+.12,1.1);slab(roof,m.steel,P(rect(q,.03)),y+1.2,.04);tube(roof,m.iron,x,y+1.27,z,.46,.07,.46,28);tube(roof,m.grey,x,y+1.315,z,.12,.03,.12,16);for(let k=0;k<4;k++){const t=k*Math.PI/4;beam(roof,m.grey,[x-Math.cos(t)*.46,y+1.32,z-Math.sin(t)*.46],[x+Math.cos(t)*.46,y+1.32,z+Math.sin(t)*.46],.014);}}
   const E=ROOF.plant,b=Y.r+1.28;slab(roof,m.steel,P(rect(E)),b,.16);louvres(E,b+.12,.92,14);
   for(const w of room(E)){w.box(roof,m.steel,0,w.w,b+1.98,b+2.04,-.05,.0);for(let i=0;i<=5;i++)w.box(roof,m.steel,w.w*i/5-.02,w.w*i/5+.02,b+1,b+2.0,-.05,.0);for(let i=0;i<6;i++)w.box(roof,m.steel,0,w.w,b+1.14+i*.14,b+1.16+i*.14,-.03,-.015);}
   slab(roof,m.fin,P([[E[0]+.4,E[2]-.4],[E[1]-1.3,E[2]-.4],[E[1]-1.3,E[3]+1.4],[E[0]+.4,E[3]+1.4]]),y,b-y+.02);

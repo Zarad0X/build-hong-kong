@@ -120,16 +120,16 @@ window.luiSengChunRear=L=>{
   L.shade(soil,"litter","vec2 w=lsUV(hkPos);float a=hsHash(floor(w*vec2(17.,23.)+hsValue(w*9.)*2.)),b=hsValue(w*41.);outgoingLight*=(.55+.9*a*b)*mix(vec3(1.),vec3(1.5,1.05,.7),step(.7,a))*lsDay(hkPos,vec3(0.,1.,0.));");
   slab(ground,m.kerb,P(bed),G,.16);flat(ground,soil,bed.map(([u,v])=>[u+(6.2-u)*.07,v+(-10.3-v)*.07]),G+.17);
   const leafy=(name,colour)=>{const g=window.HK_PROPS.garden({group:ground,seed:"lui-seng-chun-"+name});return{...g,done(){g.plant(name);ground.traverse(o=>{if(o.name==="garden_"+name+"_leaves")o.material.color.setRGB(...colour);});}};};
-  const dark=leafy("fig",[.62,.60,.62]),mango=leafy("mango",[1.75,1.12,.95]);
+  const dark=leafy("fig",[.78,.76,.64]),mango=leafy("mango",[1.75,1.12,.95]);
   const tree=(g,u,v,h,o)=>{const[x,z]=xz(u,v);g.broadleaf(x,G+.1,z,h,o);};
-  // First tree: several stems and a dense round crown of small leaves, in five overlapping lumps.
-  {const g=dark,[x,z]=xz(6.3,-10.3),r=hk.rng(1190),V=(a,b,c)=>new T.Vector3(a,b,c);
-    for(const[du,dv,y,R,n]of[[0,0,5.3,1.75,620],[1.0,.5,4.2,1.35,400],[-.9,-.5,4.4,1.35,400],[.3,-1.0,3.5,1.25,340],[-.2,.8,6.6,1.15,300]]){
-      const[cx,cz]=xz(6.3+du,-10.3+dv);
-      for(let k=0;k<2;k++)g.limb([V(x+(r()-.5)*.35,G,z+(r()-.5)*.35),V(x+(cx-x)*.3+(r()-.5)*.3,y*.42,z+(cz-z)*.3+(r()-.5)*.3),V(cx,y+.2,cz)],.075,.02,6,[.5,.46,.42]);
-      for(let i=0;i<n;i++){const yy=1-2*(i+.5)/n,a=i*2.399963,s=Math.sqrt(1-yy*yy),d=V(Math.cos(a)*s,yy,Math.sin(a)*s),k=.62+.62*g.noise3(d.x*2.3+du*5,d.y*2.3,d.z*2.3,17)-(r()<.3?.3*r():0);
-        g.clip(V(cx+d.x*R*k,y+d.y*R*k*.95,cz+d.z*R*k),d,.40+.2*r(),(.55+.5*Math.max(0,d.y+.25))*(.7+.3*k),r,r()<.12?.8:0);}
-    }}
+  // First tree: several stems and a dense, uneven crown of small leaves with sprigs that break its outline.
+  {const g=dark,[x,z]=xz(6.3,-10.3),r=hk.rng(1190),V=(a,b,c)=>new T.Vector3(a,b,c),R=2.05,H=2.75,cy=4.75;
+    for(let k=0;k<6;k++){const a=k*1.05+r(),q=.5+r()*.7;g.limb([V(x+(r()-.5)*.4,G,z+(r()-.5)*.4),V(x+Math.cos(a)*q*.5,2.2+r()*.6,z+Math.sin(a)*q*.5),V(x+Math.cos(a)*q*1.5,4.3+r(),z+Math.sin(a)*q*1.5)],.07,.02,6,[.5,.46,.42]);}
+    for(let i=0;i<2100;i++){const yy=1-2*(i+.5)/2100,a=i*2.399963,s=Math.sqrt(1-yy*yy),d=V(Math.cos(a)*s,yy,Math.sin(a)*s);
+      const lump=g.noise3(d.x*2.6+4,d.y*2.6,d.z*2.6,17),fine=g.noise3(d.x*6+1,d.y*6,d.z*6,23);if(fine<.24)continue;
+      const k=(.50+.78*lump)*(r()<.35?.55+.4*r():.92+.22*r());
+      g.clip(V(x+d.x*R*k,cy+d.y*H*k,z+d.z*R*k),d,.34+.26*r(),(.62+.55*Math.max(0,d.y+.3))*(.35+.75*k)*(.8+.4*r()),r,r()<.15?.9:0);}}
+  tree(dark,6.3,-10.3,7.7,{kind:"olive",spread:3.9,base:.26,seed:4});
   tree(mango,3.75,-13.25,9.4,{kind:"big",spread:4.3,base:.30,stems:3,seed:12});
   for(const[u,v,h]of[[7.0,-10.0,.7],[5.6,-11.0,.6],[5.4,-9.7,.8]]){const[x,z]=xz(u,v);mango.clump(x,G+.17,z,"big",h,{count:4,seed:u*7});}
   dark.done();mango.done();

@@ -80,15 +80,15 @@ window.luiSengChunFacade=L=>{
     // The strip: bright along the glass side, fading inwards; its ends are soft.
     bool bent=e>40.&&e<60.;if(bent)e-=50.;
     float strip=LS_IN(o,.38,.62)*smoothstep(.35,.9,e);
-    c+=vec3(1.0,.60,.28)*strip*(.45+.75*exp(-abs(o-.42)*6.))*on*1.7;
+    c+=vec3(1.0,.58,.22)*strip*(.45+.75*exp(-abs(o-.42)*6.))*on*1.05;
     c+=vec3(1.,.66,.36)*.05*exp(-abs(o-.55)*3.)*smoothstep(.2,.8,e)*on;
     // The tray: a dark reveal, then light washing in from its rim.
     float x=min(e-1.0,min(o-1.12,2.06-o));
     if(!bent&&e<40.&&x>-fw){float t=smoothstep(-fw,fw,x);
       float side=exp(-max(e-1.0,0.)*3.2)*.9,near=exp(-max(o-1.12,0.)*6.)*.45,back=exp(-max(2.06-o,0.)*4.6);
-      vec3 tray=vec3(.30,.265,.215)+vec3(1.0,.62,.27)*(side*.7+near+back)*on*1.25;
+      vec3 tray=vec3(.22,.185,.14)+vec3(1.0,.60,.22)*(side*.7+near+back)*on*.85;
       c=mix(c,tray,t);c*=1.-.45*(1.-smoothstep(.0,.03+fw,abs(x)));}
-    outgoingLight=c*mix(1.,1.15,lsNight);`);
+    outgoingLight=c*mix(1.,2.1,lsNight);`);
   L.shade(m.recess,"recess","outgoingLight=diffuseColor.rgb*.24*vec3(1.,.93,.80)*(1.+lsNight*.9);");
   bays.forEach((b,i)=>L.floors.forEach(([,y1],f)=>{
     const curve=b.id==="L0PL"||b.id==="PRT0",deep=curve?-2.1:-2.70,c=(b.s0+b.s1)/2,half=(b.s1-b.s0)/2-.02,id=(i*3+f+1)*100,plain=b.id==="return"?60:0;

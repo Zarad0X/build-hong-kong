@@ -113,13 +113,13 @@ window.buildLuiSengChun=detail=>{
 
   // ---- 3. Colours ------------------------------------------------------------------------------------------
   const m={
-    cream:mat(0xd0c6ab,.86,0),trim:mat(0xd8cfb7,.84,0),rail:mat(0x7d6f5e,.92,0),
+    cream:mat(0xd2c9b2,.86,0),trim:mat(0xdbd3bf,.84,0),rail:mat(0x7d6f5e,.92,0),
     granite:mat(0xb3ada3,.88,0),plinth:mat(0x9b948a,.92,0),
-    green:mat(0x5d7466,.5,0),rose:mat(0x95736c,.5,0),timber:mat(0x54403a,.55,0),
-    iron:mat(0x26282a,.6,.2),bronze:mat(0x3b312b,.45,.3),steel:mat(0x4b4948,.55,.3),grey:mat(0x9d9fa1,.6,.2),
+    green:mat(0x5d7466,.5,0),rose:mat(0x95736c,.5,0),timber:mat(0x57443e,.55,0),
+    iron:mat(0x26282a,.6,.2),bronze:mat(0x3b312b,.45,.3),steel:mat(0x585757,.55,.3),grey:mat(0x9d9fa1,.6,.2),
     fin:mat(0xa3a1a2,.82,0),blue:mat(0x2f58a0,.55,.05),white:mat(0xdedcd3,.8,0),
     room:mat(0xcfc6b2,.9,0),dark:mat(0x17181a,.95,0),
-    tile:mat(0xa2604a,.88,0),deck:mat(0x6e4439,.8,0),
+    tile:mat(0x98685a,.88,0),deck:mat(0x6e4439,.8,0),
     brick:mat(0x7c5b50,.93,0),kerb:mat(0xa09c94,.9,0),road:mat(0x56575a,.95,0),court:mat(0x86847f,.92,0),
     glass:far?kit.glass("glazing",0x232d33,.4,17,3.6):new T.MeshStandardMaterial({color:0x20282c,roughness:.08,metalness:0,transparent:true,depthWrite:false,side:T.DoubleSide}),
     pane:far?null:new T.MeshStandardMaterial({color:0x20282c,roughness:.08,metalness:0,transparent:true,depthWrite:false,side:T.DoubleSide}),
@@ -240,6 +240,11 @@ window.buildLuiSengChun=detail=>{
     // Street: the brick island and a strip of road round it.
     flat(ground,m.road,[[-2,3.4],[24.4,3.4],[28.4,.6],[28.6,-3.2],[25,-6.4],[2.0,-24.4],[-2,-24.4],[-2,-19]],.02);
   }
+  // Lai Po Building behind: its real outline is hidden on the map because it touches this lot, so it is drawn here in
+  // every tier, in a group of its own that is neither clickable nor counted as part of the landmark.
+  const neighbour=L.neighbour=new T.Group();neighbour.name="lui-seng-chun_neighbour";kit.root.add(neighbour);
+  L.LAI=[[-6.1,-7.6],[-1.85,-7.6],[-1.85,-11.3],[-.32,-11.3],[-.32,-15.1],[-1.85,-15.1],[-1.85,-18.8],[-6.1,-18.8],[-6.1,-15.1],[-8.0,-15.1],[-8.0,-11.3],[-6.1,-11.3]];
+  if(far){const wallGrey=mat(0x85847f,.95,0);slab(neighbour,wallGrey,P(L.LAI),.02,43);slab(ground,wallGrey,P([[-9.2,-3.95],[-.32,-3.95],[-.32,-16.6],[-5.6,-20.7],[-9.2,-20.7]]),.02,4.03);}
   const NOSE=[];
   for(let i=0;i<=(far?4:12);i++){const a=pi/2-i/(far?4:12)*pi*.72;NOSE.push([23.55+1.55*Math.cos(a),-1.25+1.55*Math.sin(a)]);}
   const island=[[0,.30],...NOSE,[11.25,-12.98],[0,-22.1],[-2,-23.7],[-2,.30]];L.island=island;L.NOSE=NOSE;
@@ -258,18 +263,21 @@ window.buildLuiSengChun=detail=>{
   const V=(u,v,h)=>{const[x,z]=xz(u,v);return[+x.toFixed(2),h,+z.toFixed(2)];};
   const root=done({
     orbit:{target:V(9.5,-6,8.8),theta:.02,phi:1.2,span:27,frameWidth:34,mobile:{span:34,frameWidth:34}},
-    prow:{target:V(16,-4.6,8.9),theta:.34,phi:1.545,distance:25,fieldOfView:46,mobile:{distance:31,fieldOfView:52}},
-    laichikok:{target:V(8.6,-1,8.6),theta:-.86,phi:1.545,distance:22,fieldOfView:52,mobile:{distance:28,fieldOfView:56}},
-    tongmi:{target:V(7.6,-10.5,8.2),theta:1.72,phi:1.545,distance:21,fieldOfView:56,mobile:{distance:26,fieldOfView:60}},
-    shopfront:{target:V(8.2,-3,1.95),theta:-.72,phi:1.565,distance:6.2,fieldOfView:58,mobile:{distance:8,fieldOfView:62}},
+    prow:{target:V(16,-4.6,9.6),theta:.34,phi:1.545,distance:28,fieldOfView:46,mobile:{distance:31,fieldOfView:52}},
+    laichikok:{target:V(8.6,-1,9.5),theta:-.86,phi:1.545,distance:26,fieldOfView:52,mobile:{distance:28,fieldOfView:56}},
+    tongmi:{target:V(7.6,-10.5,9.2),theta:1.72,phi:1.545,distance:24,fieldOfView:56,mobile:{distance:26,fieldOfView:60}},
+    shopfront:{target:V(7.0,-3,1.9),theta:-1.05,phi:1.565,distance:5.6,fieldOfView:58,mobile:{distance:8,fieldOfView:62}},
     balcony:{target:V(15.6,-3.6,9.2),theta:-.18,phi:1.6,distance:13,fieldOfView:44,mobile:{distance:16,fieldOfView:52}},
     rooftop:{target:V(8.5,-5,17.6),theta:.2,phi:.72,span:19,frameWidth:24,mobile:{span:25,frameWidth:26}},
-    night:{target:V(13.5,-4.6,8.6),theta:-.12,phi:1.545,distance:27,fieldOfView:46,exposure:1.3,lightScale:[.14,.13,.22],mobile:{distance:33,fieldOfView:52}},
+    night:{target:V(13.5,-4.6,9.6),theta:-.12,phi:1.545,distance:30,fieldOfView:46,exposure:1.3,lightScale:[.14,.13,.22],mobile:{distance:33,fieldOfView:52}},
   });
   for(const part of[close,...parts])part?.after?.(root);
+  // The studio opens on the house alone; the street-level views bring the tower back.
+  neighbour.visible=detail==="map"||detail==="mapExterior";
   root.userData.setPreviewView=view=>{
     const night=view==="night";
     hk.strength.value=night?.12:1;
+    neighbour.visible=view!=="orbit"&&view!=="rooftop";
     for(const part of[close,...parts])part?.setNight?.(night);
   };
   return root;

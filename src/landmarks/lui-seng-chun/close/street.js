@@ -63,7 +63,7 @@ window.luiSengChunStreet=L=>{
     float gutter=lck?w.y-.3:out1;c*=1.-.30*exp(-max(gutter,0.)*3.5);
     float lum=dot(outgoingLight,vec3(.333))/max(dot(diffuseColor.rgb,vec3(.333)),.01);
     outgoingLight=c*lum*1.05;diffuseColor.a=lsEdge(hkPos);`,FADE);
-  const sheetRoad=[[-6,.29],[25,.29],[25,-1.2],[24.9,-2.4],[11.25,-13.1],[-2,-23.85],[-9,-29.6],[-2,-34],[20,-16],[34,-10],[34,13],[-6,13]];
+  const sheetRoad=[[-6,.29],[25,.29],[25,-1.2],[24.9,-2.4],[11.25,-13.1],[-2,-23.85],[-9,-29.6],[-4,-38],[24,-20],[38,-12],[38,13],[-6,13]];
   flat(ground,road,sheetRoad,.02);
   const roadMeshes=[road];
 
@@ -103,12 +103,19 @@ window.luiSengChunStreet=L=>{
   {const[x,z]=pole(23.2,-2.75,3.4);head(x,z,2.9,[1,-.25],[redL,amber,greenL],.02);head(x,z,2.35,[.2,-1],[man,greenL],.24);}
   // No-stopping plates on a yellow post at the point of the island.
   const post=m.yellow??=new T.MeshStandardMaterial({color:0xc9a227,roughness:.8});L.shade(post,"yellowpost","outgoingLight*=.82+.3*hsValue(vec2(hkPos.y*7.,hkPos.x*30.+hkPos.z*30.));");
-  const plate=(rows,roundel)=>L.sheet(384,560,(c,W,H)=>{c.fillStyle="#e4b72b";c.fillRect(0,0,W,H);c.strokeStyle="#1b1a17";c.lineWidth=7;c.strokeRect(9,9,W-18,H-18);
-    c.fillStyle="#21458f";c.beginPath();c.arc(W/2,118,78,0,7);c.fill();c.strokeStyle="#b32624";c.lineWidth=20;c.beginPath();c.arc(W/2,118,78,0,7);c.stroke();c.beginPath();c.moveTo(W/2-55,63);c.lineTo(W/2+55,173);if(roundel)c.moveTo(W/2+55,63),c.lineTo(W/2-55,173);c.stroke();
-    c.fillStyle="#1b1a17";c.textAlign="center";for(const[t,y,s]of rows){c.font=`700 ${s}px ${HEI}`;c.fillText(t,W/2,y,W-40);}});
-  {const[x,z]=pole(24.15,-.75,3.15,.045,post),r=turn(.86,.5);
-    const card=(mt,y,h,s=.0)=>{const g=new T.Mesh(new T.PlaneGeometry(.52,h),mt);g.position.set(x+Math.sin(r)*.062,y,z+Math.cos(r)*.062);g.rotation.y=r;ground.add(g);box(ground,m.grey,x+Math.sin(r)*.052,y,z+Math.cos(r)*.052,.53,h+.01,.012,r);};
-    card(plate([["am 上午 7 –",260,46],["pm 下午 7",318,46],["公眾假期例外",382,38],["Except General Holidays",420,25],["的士上落客例外",478,36],["Except taxi pick up/drop off",514,23]],true),2.72,.76);}
+  // Three plates hung to one side of the post, worded as in the photograph of April 2022.
+  const plates=L.sheet(420,1180,(c,W,H)=>{
+    c.clearRect(0,0,W,H);const card=(y0,y1,fill)=>{c.fillStyle=fill;c.fillRect(4,y0,W-8,y1-y0);c.strokeStyle="#1b1a17";c.lineWidth=7;c.strokeRect(9,y0+5,W-18,y1-y0-10);};
+    card(0,640,"#e6e7e4");c.fillStyle="#e4b72b";c.fillRect(12,8,W-24,262);c.fillStyle="#1b1a17";c.fillRect(8,268,W-16,7);
+    c.fillStyle="#2c5296";c.beginPath();c.arc(W/2,138,92,0,7);c.fill();c.strokeStyle="#b32624";c.lineWidth=22;c.beginPath();c.arc(W/2,138,92,0,7);c.stroke();c.beginPath();for(const k of[-1,1]){c.moveTo(W/2-k*64,74);c.lineTo(W/2+k*64,202);}c.stroke();
+    const t=(text,x,y,size)=>{c.font=`700 ${size}px ${HEI}`;c.fillText(text,x,y,W-44);};c.fillStyle="#1b1a17";c.textAlign="center";
+    t("am",140,340,58);t("上午",140,402,58);t("7",300,398,150);t("pm",140,512,58);t("下午",140,574,58);t("7",300,570,150);c.fillRect(204,428,7,26);
+    card(690,920,"#e6e7e4");c.fillStyle="#1b1a17";t("Except",W/2,754,54);t("General Holidays",W/2,810,50);t("公眾假期例外",W/2,884,58);
+    card(960,1176,"#e6e7e4");c.fillStyle="#1b1a17";t("Except taxi",W/2,1022,50);t("pick up/drop off",W/2,1074,50);t("的士上落客例外",W/2,1144,52);},{clear:true});
+  {const[x,z]=pole(24.15,-.75,3.35,.045,post),r=turn(.86,.5),at=(o,s,y)=>[x+Math.sin(r)*o+Math.cos(r)*s,y,z+Math.cos(r)*o-Math.sin(r)*s];
+    const g=new T.Mesh(new T.PlaneGeometry(.42,1.18),plates);g.position.set(...at(.018,-.275,2.80));g.rotation.y=r;ground.add(g);
+    for(const[y,h]of[[3.07,.63],[2.585,.22],[2.322,.21]])box(ground,m.grey,...at(.005,-.275,y),.40,h,.012,r);
+    for(const y of[3.42,2.725,2.45,2.20])box(ground,post,...at(0,-.24,y),.46,.035,.035,r);}
   // Street name: white plate with a black arrow end on a white post by the gate.
   {const[x,z]=pole(5.35,-13.95,2.62,.04,m.white),r=turn(...L.TN),g=new T.Mesh(new T.PlaneGeometry(1.02,.34),L.sheet(1024,341,(c,W,H)=>{
       c.clearRect(0,0,W,H);c.fillStyle="#17181a";c.beginPath();c.moveTo(6,6);c.lineTo(W-90,6);c.lineTo(W-6,H/2);c.lineTo(W-90,H-6);c.lineTo(6,H-6);c.fill();
@@ -122,12 +129,16 @@ window.luiSengChunStreet=L=>{
   const clay=new T.MeshStandardMaterial({color:0xa0533a,roughness:.9});shade(clay,"clay2","outgoingLight*=.78+.35*hsValue(hkPos.xz*13.+hkPos.y*9.);");
   const plants=window.HK_PROPS.garden({group:ground,seed:"lui-seng-chun-street"});
   for(const[u,v,h]of[[-.75,-.95,1.7],[-1.1,-1.75,1.35],[-1.5,-.8,1.2],[-1.0,-2.6,1.5]]){const[x,z]=xz(u,v);tube(ground,clay,x,G+.17,z,.15,.34,.20,18);plants.broadleaf(x,G+.3,z,h,{kind:"shrub",spread:h*.62,seed:u*9});}
+  // A tall clipped hedge on the wall of the next lot, two air conditioners and a green awning above it (SS2_05, refs 11).
+  {const r=hk.rng(115),V=(a,b,c)=>new T.Vector3(a,b,c),[nx,nz]=[-L.C,L.S];
+    for(let i=0;i<1150;i++){const u=-.62-r()*4.2,h=.2+2.25*Math.pow(r(),.85),top=2.25+.35*hk.rng(Math.floor(u*4)+99)();if(h>top)continue;const bulge=.36+.22*Math.sin(u*3.1+h*2.2)+.14*r(),[x,z]=xz(u,-3.9+bulge);
+      plants.clip(V(x,G+h,z),V(nx*(.8+r()*.4),.25+r()*.4,nz*(.8+r()*.4)).normalize(),.30+.2*r(),(.34+.42*h/2.4)*(.7+.6*r()),r,r()<.1?.6:0);}}
   plants.plant("street");
 
   // ---- Lai Po Building, fourteen storeys, and the low block on the lots beside it: stained render, steel windows,
   //      soil pipes and air conditioners. Windows are laid out by storey; which are open or curtained is guessed.
   const tower=new T.MeshStandardMaterial({color:0x9b9a96,roughness:.95});tower.defines={...tower.defines,USE_UV:""};
-  shade(tower,"laipo",`vec3 n=lsN;vec2 q=vUv;float fw=lsFine(q);bool top=n.y>.6;
+  shade(tower,"laipo",L.HOLD+`vec3 n=lsN;vec2 q=vUv;float fw=lsFine(q);bool top=n.y>.6;
     float k=.80+.24*hsValue(q*.33)+.14*(hsValue(q*vec2(2.6,1.1))-.5);
     k*=1.-.32*smoothstep(.48,.85,hsValue(vec2(q.x*3.1,q.y*.10))*.7+hsValue(vec2(q.x*11.,q.y*.3))*.3);
     k*=1.-.16*step(.70,hsValue(floor(q*vec2(.9,.7))*3.7));
@@ -148,16 +159,20 @@ window.luiSengChunStreet=L=>{
     }
     c*=1.-.22*(1.-smoothstep(.02,.05+fw,abs(fract((q.y-4.4)/2.86)-.03)*2.86));
     outgoingLight=c;`);
-  const block=(poly,y0,y1,mt)=>{let run=0;poly.forEach((a,i)=>{const b=poly[(i+1)%poly.length],w=wall(a,b);w.quad(ground,mt,0,w.w,y0,y1,0,[[run,y0],[run+w.w,y0],[run+w.w,y1],[run,y1]]);run+=w.w+3.3;});flat(ground,mt,poly,y1);};
+  const block=(poly,y0,y1,mt,ground=kit.ground)=>{let run=0;poly.forEach((a,i)=>{const b=poly[(i+1)%poly.length],w=wall(a,b);w.quad(ground,mt,0,w.w,y0,y1,0,[[run,y0],[run+w.w,y0],[run+w.w,y1],[run,y1]]);run+=w.w+3.3;});flat(ground,mt,poly,y1);};
   // Clockwise in (u,v), so that every wall faces out.
-  const lai=[[-6.1,-7.6],[-1.85,-7.6],[-1.85,-11.3],[-.32,-11.3],[-.32,-15.1],[-1.85,-15.1],[-1.85,-18.8],[-6.1,-18.8],[-6.1,-15.1],[-8.0,-15.1],[-8.0,-11.3],[-6.1,-11.3]];
-  block(lai,.02,43,tower);
-  const low=new T.MeshStandardMaterial({color:0x8d8b86,roughness:.95});shade(low,"low",`vec3 n=lsN;vec2 q=lsFace(hkPos,n);outgoingLight*=(.72+.3*hsValue(q*.6)+.12*hsValue(q*5.))*(1.-.3*smoothstep(.5,.9,hsValue(vec2(q.x*6.,q.y*.3))));`);
-  block([[-9.2,-3.95],[-.32,-3.95],[-.32,-16.6],[-9.2,-23.5]],.02,4.05,low);
-  const pipeMat=m.white,duct=(u,v,y0=4,y1=42,r=.065)=>{const[x,z]=xz(u,v);tube(ground,pipeMat,x,(y0+y1)/2,z,r,y1-y0,r,10);};
+  const lai=L.LAI;
+  block(lai,.02,43,tower,L.neighbour);
+  const low=new T.MeshStandardMaterial({color:0x8d8b86,roughness:.95});shade(low,"low",L.HOLD+`vec3 n=lsN;vec2 q=lsFace(hkPos,n);outgoingLight*=(.72+.3*hsValue(q*.6)+.12*hsValue(q*5.))*(1.-.3*smoothstep(.5,.9,hsValue(vec2(q.x*6.,q.y*.3))));`);
+  block([[-9.2,-3.95],[-.32,-3.95],[-.32,-16.6],[-5.6,-20.7],[-9.2,-20.7]],.02,4.05,low);
+  {const w=wall([-9.0,-3.95],[-.4,-3.95]),green=new T.MeshStandardMaterial({color:0x3c6b58,roughness:.85,side:T.DoubleSide});shade(green,"awning","outgoingLight*=.72+.4*hsValue(vec2(dot(hkPos.xz,vec2(5.,5.)),hkPos.y*2.));");
+    for(const y of[2.72,3.36]){w.box(ground,m.white,7.35,8.15,y-.27,y+.27,.02,.36);w.box(ground,m.iron,7.42,7.86,y-.21,y+.21,.36,.375);}
+    quad(ground,green,w.pt(1.0,3.35,1.0),w.pt(7.1,3.35,1.0),w.pt(7.1,3.85,.02),w.pt(1.0,3.85,.02));quad(ground,green,w.pt(1.0,3.12,1.0),w.pt(7.1,3.12,1.0),w.pt(7.1,3.35,1.0),w.pt(1.0,3.35,1.0));
+    w.box(ground,m.steel,.3,3.6,.05,2.85,.0,.04);for(let i=0;i<22;i++)w.box(ground,m.steel,.34,3.56,.12+i*.12,.17+i*.12,.04,.055);w.box(ground,m.grey,.2,3.7,2.85,3.05,.0,.14);}
+  const pipeMat=m.white,duct=(u,v,y0=4,y1=42,r=.065)=>{const[x,z]=xz(u,v);tube(L.neighbour,pipeMat,x,(y0+y1)/2,z,r,y1-y0,r,10);};
   for(const[u,v]of[[-1.72,-8.2],[-1.70,-10.9],[-1.55,-11.2],[-.20,-11.65],[-1.7,-15.3],[-1.72,-17.2],[-3.9,-7.47]])duct(u,v);
   const ac=new T.MeshStandardMaterial({color:0xc4c3bc,roughness:.7}),r=hk.rng(232);shade(ac,"ac",`vec2 q=lsFace(hkPos,lsN);outgoingLight*=(.72+.3*hsValue(q*3.))*(.8+.2*step(.35,fract(hkPos.y*24.)));`);
-  for(let f=0;f<13;f++)for(const[a,b,n]of[[[-1.85,-7.6],[-1.85,-11.3],1],[[-.32,-11.3],[-.32,-12.8],0],[[-1.85,-15.1],[-1.85,-18.8],1],[[-6.1,-7.6],[-1.85,-7.6],1]]){if(!n||r()<.38)continue;const w=wall(a,b),s=.6+r()*(w.w-1.2),y=5.1+f*2.86;w.box(ground,ac,s-.36,s+.36,y,y+.46,0,.55);w.box(ground,m.iron,s-.3,s+.3,y-.05,y,0,.5);}
+  for(let f=0;f<13;f++)for(const[a,b,n]of[[[-1.85,-7.6],[-1.85,-11.3],1],[[-.32,-11.3],[-.32,-12.8],0],[[-1.85,-15.1],[-1.85,-18.8],1],[[-6.1,-7.6],[-1.85,-7.6],1]]){if(!n||r()<.38)continue;const w=wall(a,b),s=.6+r()*(w.w-1.2),y=5.1+f*2.86;w.box(L.neighbour,ac,s-.36,s+.36,y,y+.46,0,.55);w.box(L.neighbour,m.iron,s-.3,s+.3,y-.05,y,0,.5);}
   return{after(root){
     // The street keeps shadows although it fades at its edges; the tower behind must not put the front in shade.
     root.traverse(o=>{if(!o.isMesh)return;if(roadMeshes.includes(o.material)||o.material===m.brickEnd)o.receiveShadow=!L.atlas;if([tower,low,ac].includes(o.material))o.castShadow=false;

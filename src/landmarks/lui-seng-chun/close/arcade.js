@@ -189,7 +189,7 @@ window.luiSengChunArcade=L=>{
   for(let i=3;i<R.length;i++){const w=wall(R[(i+1)%R.length],R[i]);w.quad(B,m.room,0,w.w,G,4.5,0,"m");w.box(B,m.timber,0,w.w,G,.30,0,.02);}
   const span=(mt,u0,u1,v0,v1,y0,y1)=>{const w=wall([u0,v1],[u1,v1]);w.box(B,mt,0,u1-u0,y0,y1,v0-v1,0);};
   // Counter with a stone top, the two bronze urns, lit cabinets of small drawers behind.
-  span(m.timber,4.7,8.1,-4.98,-4.42,G,1.02);span(m.bronze,4.62,8.18,-5.05,-4.35,1.02,1.08);span(m.recess,4.9,7.9,-4.42,-4.40,.3,.9);
+  span(m.timber,4.7,8.1,-4.98,-4.42,G,1.02);span(m.bronze,4.62,8.18,-5.05,-4.35,1.02,1.08);for(const[a,b]of[[4.78,5.82],[5.9,6.94],[7.02,8.02]])span(m.recess,a,b,-4.42,-4.40,.24,.94);
   const urn=window.luiSengChunTeaUrn(T);for(const u of[7.1,7.75]){const[x,z]=xz(u,-4.72);emit(B,m.urn??=(()=>{const q=new T.MeshStandardMaterial({color:0x8a6a3c,roughness:.3,metalness:.5});L.street.steel(q,{tint:[.62,.44,.22],blur:.09,key:"urn"});return q;})(),urn,x,1.08,z,1,1,1,turn(0,1));}
   const drawers=L.sheet(1024,768,(c,W,H)=>{c.fillStyle="#3a2115";c.fillRect(0,0,W,H);const r=hk.rng(31);
     for(let j=0;j<9;j++)for(let i=0;i<14;i++){const x=16+i*71,y=(j<4?20:60)+j*74;if(j<4){c.fillStyle=`rgb(${196+r()*50|0},${150+r()*50|0},${92+r()*40|0})`;c.fillRect(x+3,y+3,64,66);for(let k=0;k<4;k++){c.fillStyle=["#6b2f1d","#e8dfc9","#375a3c","#9a7a3c","#c9b48a"][r()*5|0];c.fillRect(x+8+k*15,y+28+r()*8,11,34);}}else{c.fillStyle=`rgb(${92+r()*22|0},${52+r()*14|0},${30+r()*10|0})`;c.fillRect(x+3,y+3,64,66);c.fillStyle="#c49a55";c.fillRect(x+28,y+32,14,9);}}},{glow:.62,rough:.8});
@@ -204,8 +204,8 @@ window.luiSengChunArcade=L=>{
   const gold=L.sheet(768,320,(c,W,H)=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#6d4a16");g.addColorStop(1,"#a3752a");c.fillStyle="#2c170e";c.fillRect(0,0,W,H);c.fillStyle=g;c.fillRect(26,26,W-52,H-52);c.strokeStyle="#3a1f10";c.lineWidth=5;c.strokeRect(40,40,W-80,H-80);},{glow:.18,rough:.5});
   {const w=wall([12.05,-3.78],[12.05,-4.98]),ink=new T.MeshStandardMaterial({color:0x130d08,roughness:.6});L.shade(ink,"ink","outgoingLight*=.8;");w.quad(B,gold,0,w.w,2.62,3.16,.03);w.box(B,m.timber,-.03,w.w+.03,2.60,3.18,-.03,.026);const p=w.pt(w.w/2,2.71,.03);emit(B,ink,window.luiSengChunName(T),...p,.46,.56,.2,w.r);}
   {const w=wall([12.02,-5.04],[12.42,-5.98]);w.quad(B,gold,0,w.w,2.62,3.16,.03);w.box(B,m.timber,-.03,w.w+.03,2.60,3.18,-.03,.026);w.quad(B,L.sheet(768,320,(c,W,H)=>{c.clearRect(0,0,W,H);c.fillStyle="#130d08";c.font=`700 190px ${KAI}`;c.textAlign="center";c.textBaseline="middle";c.fillText("堂福敬",W/2,H/2+6);},{clear:true}),.05,w.w-.05,2.64,3.14,.036);}
-  span(m.white,10.7,10.95,-5.05,-4.0,2.06,2.34);
+  span(m.recess,10.52,10.70,-6.6,-3.2,1.98,2.62);span(m.white,10.7,10.95,-5.05,-4.0,2.16,2.44);span(m.dark,10.95,10.955,-4.98,-4.07,2.18,2.21);
   span(m.timber,11.86,11.98,-5.85,-3.2,2.60,3.9);span(m.timber,11.86,11.98,-3.42,-3.2,G,3.9);span(m.timber,11.86,11.98,-5.85,-5.66,G,3.9);
-  for(let i=0;i<9;i++){const k=Math.abs(i-4)/4;span(m.timber,11.88,11.96,-3.42-i*.249-.249,-3.42-i*.249,2.62-.50*k*k,2.64);}
+for(let i=0;i<30;i++){const k=Math.abs(i-14.5)/14.5,d=.08+.50*Math.pow(k,2.2)+.05*Math.abs(Math.sin(k*9.4));span(m.timber,11.88,11.96,-3.42-i*.0747-.0747,-3.42-i*.0747,2.62-d,2.64);}
   return{};
 };

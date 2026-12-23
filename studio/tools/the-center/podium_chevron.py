@@ -114,9 +114,8 @@ for frac in (0.33, 0.66):
         d = (p_mid_in - to_bl(-4.85, y_end, 0.0)).normalized()
         add_chamfered_girder(p_c - d * 0.18, p_c + d * 0.18, depth_z=1.28, height_perp=1.50, chamfer=0.12)
 
-# Top transfer girder soffit lip and ground base sill curb spanning the bay
+# Top transfer girder soffit lip spanning the bay. The floor runs through under the brace (2022-08).
 add_box_bl(0.0, 19.15, 0.0, 10.1, 0.72, 1.36)
-add_box_bl(0.0,  0.45, 0.0, 10.1, 0.90, 1.10)
 
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 mesh = bpy.data.meshes.new("TheCenterPodiumChevron")

@@ -284,9 +284,15 @@ window.buildTheCenterGroundFloor = function(ctx) {
   // =========================================================================
   const lobbyFloor = new T.Mesh(new T.BoxGeometry(41.6, 0.12, 41.6), lobbyFloorMat);
   lobbyFloor.position.y = 0.05;
-  const rotFloor = new T.Mesh(
-    new T.CylinderGeometry(32.9, 32.9, 0.1, 64, 1, false, (32 * Math.PI) / 180, (296 * Math.PI) / 180), rotundaFloorMat);
-  rotFloor.position.y = 0.04;
+  // Hall floor: the arc, closed along the end walls and the braced bays beside the porch.
+  const hallFloor = new T.Shape();
+  hallFloor.absarc(0, 0, 32.9, (-122 * Math.PI) / 180, (-418 * Math.PI) / 180, true);
+  for (const [x, z] of [[17.1, 27.8], [19.4, 21.35], [9.6, 21.35], [9.6, 18], [-9.6, 18], [-9.6, 21.35], [-19.4, 21.35], [-17.1, 27.8]]) hallFloor.lineTo(x, -z);
+  hallFloor.closePath();
+  const rotFloorGeo = new T.ExtrudeGeometry(hallFloor, { depth: 0.1, bevelEnabled: false, curveSegments: 64 });
+  rotFloorGeo.rotateX(-Math.PI / 2);
+  const rotFloor = new T.Mesh(rotFloorGeo, rotundaFloorMat);
+  rotFloor.position.y = -0.01;
   podium.add(lobbyFloor, rotFloor);
   ctx.coreMat = coreMat;
 
@@ -490,39 +496,74 @@ window.buildTheCenterGroundFloor = function(ctx) {
   mesh(podium, new T.PlaneGeometry(8.6, CEIL), new T.MeshBasicMaterial({ map: etched, color: 0x9fa3a5, side: T.DoubleSide }), 16.2, CEIL / 2, 5.4, -1.1);
   for (let i = 0; i < 4; i++) plants.shrub(podium, 900 + i, 11.6 + i * 0.6, 1.2, 5.4 + i * 0.55, 0.45, 0.75 + (i % 2) * 0.25, { cards: 44, size: 0.42, core: false });
 
-  // Two pairs of escalators at the garden side, rising west to the first floor: polished cladding,
-  // clear balustrades, black handrails looping at the foot.
-  const stepTex = hk.canvas(64, 64, (c, w, h) => {
-    c.fillStyle = "#3c3f42"; c.fillRect(0, 0, w, h);
-    for (let x = 0; x < w; x += 4) { c.fillStyle = "#5a5e62"; c.fillRect(x, 0, 2, h); }
-    c.fillStyle = "#c9a52c"; c.fillRect(0, 0, 3, h); c.fillRect(w - 3, 0, 3, h); c.fillRect(0, h - 4, w, 4);
+  // Three escalators side by side at the garden side, rising west to the first floor (2022-01, 44 and
+  // 47): stepped treads, clear balustrades on steel decks, and one unbroken black handrail a side that
+  // turns round each end of the glass and goes back into the deck.
+  const stepTex = hk.canvas(128, 64, (c, w, h) => {
+    c.fillStyle = "#35322f"; c.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 4) { c.fillStyle = "#8b837b"; c.fillRect(x, 0, 2, h); }
+    c.fillStyle = "#1a1817"; c.fillRect(0, h - 4, w, 4);
+    c.fillStyle = "#b8ada1"; c.fillRect(0, 0, w, 3);
+    c.fillStyle = "#a8842a"; c.fillRect(0, 0, 2, h); c.fillRect(w - 2, 0, 2, h);
   });
-  stepTex.wrapS = stepTex.wrapT = T.RepeatWrapping;
-  const ESC_L = 9.8, ESC_A = Math.PI / 6, ESC_X = -2.6;
-  stepTex.repeat.set(1, ESC_L / 0.4);
   const stepMat = new T.MeshStandardMaterial({ map: stepTex, roughness: 0.6, metalness: 0.3 });
-  const newelGeo = new T.TorusGeometry(0.47, 0.035, 6, 18, Math.PI);
-  newelGeo.rotateY(Math.PI / 2);
-  for (const ez of [11.1, 9.4, 6.9, 5.2]) {
-    // Built facing +z, then turned so the foot looks east (+x) and the flight climbs west.
-    const base = new T.Group();
-    base.position.set(ESC_X, 0.1, ez);
-    base.rotation.y = Math.PI / 2;
-    podium.add(base);
-    const g = new T.Group();
-    g.rotation.x = ESC_A;
-    base.add(g);
-    mesh(g, new T.BoxGeometry(1.5, 0.75, ESC_L), gateMat, 0, -0.38, -ESC_L / 2);
-    mesh(g, new T.BoxGeometry(1.0, 0.02, ESC_L), stepMat, 0, 0.01, -ESC_L / 2);
-    mesh(base, new T.BoxGeometry(1.5, 0.12, 1.2), gateMat, 0, -0.05, 0.6);
-    for (const s of [-1, 1]) {
-      mesh(g, new T.BoxGeometry(0.02, 0.92, ESC_L), clearGlass, s * 0.56, 0.5, -ESC_L / 2);
-      mesh(g, new T.BoxGeometry(0.07, 0.07, ESC_L), rubberMat, s * 0.56, 0.98, -ESC_L / 2);
-      mesh(base, new T.BoxGeometry(0.02, 0.9, 1.2), clearGlass, s * 0.56, 0.5, 0.6);
-      mesh(base, new T.BoxGeometry(0.07, 0.07, 1.2), rubberMat, s * 0.56, 0.98, 0.6);
-      mesh(base, newelGeo, rubberMat, s * 0.56, 0.51, 1.2);
-    }
+  const RISE = 0.2, RUN = 0.3464, STEPS = 24, FLIGHT = STEPS * RUN, SLOPE = RISE / RUN;
+  // Height of the step line at z (foot at 0, climbing towards -z), eased over 0.8 m at both ends.
+  const ease = u => u < -0.4 ? 0 : u < 0.4 ? (u + 0.4) ** 2 / 1.6 : u;
+  const line = z => SLOPE * (ease(-z) - ease(-z - FLIGHT));
+  const FOOT = 1.2, HEADZ = -9.5, run = [];
+  for (let i = 0; i <= 34; i++) run.push(FOOT + ((HEADZ - FOOT) * i) / 34);
+  // Handrail centre line in (z, y): up round the foot, along the flight, down round the head.
+  const railPts = [[FOOT - 0.16, 0.2]], topY = line(HEADZ);
+  const turn = (z, y, from) => { for (let i = 0; i <= 6; i++) { const a = from + (Math.PI * i) / 6; railPts.push([z + 0.37 * Math.cos(a), y + 0.63 + 0.37 * Math.sin(a)]); } };
+  turn(FOOT, 0, -Math.PI / 2);
+  for (const z of [0.8, 0.5, 0.3, 0.1, -0.1, -0.3, -0.5, -0.9, -FLIGHT / 2]) railPts.push([z, line(z) + 1.0]);
+  for (const z of [0.9, 0.5, 0.3, 0.1, -0.1, -0.3, -0.5, -0.9]) railPts.push([z - FLIGHT, line(z - FLIGHT) + 1.0]);
+  turn(HEADZ, topY, Math.PI / 2);
+  railPts.push([HEADZ + 0.16, topY + 0.2]);
+  const railCurve = new T.CatmullRomCurve3(railPts.map(([z, y]) => new T.Vector3(0, y, z)));
+  // Even steps from point to point, not along the length: the ends need them, the flight does not.
+  railCurve.getUtoTmapping = u => u;
+  const railGeo = new T.TubeGeometry(railCurve, 78, 0.04, 6);
+  // Side views are drawn in (z, y) and turned into the plane x = 0.
+  const side = (pts, depth) => {
+    const s = new T.Shape(pts.map(([z, y]) => new T.Vector2(-z, y)));
+    const g = depth ? new T.ExtrudeGeometry(s, { depth, bevelEnabled: false }) : new T.ShapeGeometry(s);
+    if (depth) g.translate(0, 0, -depth / 2);
+    g.rotateY(Math.PI / 2);
+    return g;
+  };
+  const glassGeo = side([...railPts.slice(1, -1), ...run.slice().reverse().map(z => [z, line(z) + 0.28])]);
+  const under = z => z < -8.9 ? STEPS * RISE - 0.01 : Math.max(0, line(z) - 0.75);
+  const deckGeo = side([...run.map(z => [z, line(z) + 0.3]), ...run.slice().reverse().map(z => [z, under(z)])], 0.23);
+  const flightZ = run.filter(z => z < -1.5 && z > -8.9);
+  const soffitGeo = side([...flightZ.map(z => [z, line(z) - 0.68]), ...flightZ.slice().reverse().map(z => [z, line(z) - 0.74])], 1.04);
+  const balustradeMat = clearGlass.clone();
+  balustradeMat.color.set(0xbfe0da); balustradeMat.opacity = 0.26;
+  const ESC_X = -2.6, escRows = [], railRows = [], stepRows = [], landRows = [];
+  for (const ez of [6.66, 8.15, 9.64]) {
+    escRows.push([ESC_X, 0.11, ez, Math.PI / 2]);
+    for (const s of [-1, 1]) railRows.push([ESC_X, 0.11, ez + s * 0.63, Math.PI / 2]);
+    for (let i = 0; i < STEPS; i++) stepRows.push([ESC_X - (i + 0.5) * RUN, 0.11 + (i + 0.5) * RISE, ez, Math.PI / 2]);
+    landRows.push([ESC_X + 0.72, 0.12, ez, Math.PI / 2, 1, 1, 1.44], [ESC_X - FLIGHT - 0.55, 0.115 + STEPS * RISE, ez, Math.PI / 2, 1, 1, 1.1]);
   }
+  inst(new T.BoxGeometry(1.02, RISE, RUN), stepMat, stepRows, podium);
+  inst(new T.BoxGeometry(1.02, 0.03, 1), gateMat, landRows, podium);
+  inst(soffitGeo, gateMat, escRows, podium);
+  inst(deckGeo, gateMat, railRows, podium);
+  inst(glassGeo, balustradeMat, railRows, podium);
+  inst(railGeo, rubberMat, railRows, podium);
+  // Direction board on the edge of the ceiling over the flights (2022-01, 44).
+  const board = hk.canvas(1024, 96, (c, w, h) => {
+    c.fillStyle = "#d9d4cb"; c.fillRect(0, 0, w, h);
+    c.fillStyle = "#4a4642"; c.textBaseline = "middle";
+    c.font = "500 34px 'Noto Sans TC', 'PingFang HK', sans-serif";
+    c.fillText("←  1/F  商舖", 40, 32); c.fillText("6/F  辦公樓大堂  ↑", 690, 32);
+    c.font = "500 28px 'Helvetica Neue', Arial, sans-serif";
+    c.fillText("Shops", 160, 70); c.fillText("Main Lobby", 770, 70);
+  });
+  mesh(podium, new T.BoxGeometry(0.06, 0.44, 4.7), gateMat, -4.34, CEIL - 0.22, 8.15);
+  mesh(podium, new T.PlaneGeometry(4.6, 0.42), new T.MeshBasicMaterial({ map: board, color: 0xb5b2ad }), -4.3, CEIL - 0.22, 8.15, Math.PI / 2);
   // Bamboo planted beyond the escalators, against the garden glass.
   for (let i = 0; i < 5; i++) plants.bamboo(podium, 5000 + i, -14.2 - (i % 2) * 0.7, 0.05, 4.2 + i * 2.1, 2.9 + (i % 3) * 0.25, 0.85, 110, 8);
 
@@ -1087,24 +1128,127 @@ window.buildTheCenterGroundFloor = function(ctx) {
   ground.add(fence);
 
   // =========================================================================
-  // 6. ROTUNDA: vertical cable trusses in every bay, crossing in X between spider fittings (2022-08).
+  // 6. GLASS HALL (2022-01 and 2022-08): cable trusses, spider fittings, glass roof beams, and the
+  //    two ends towards Queen's Road, closed by glass walls with doors.
   // =========================================================================
-  const rodRows = [], nodeRows = [];
-  const ra0 = (122.0 * Math.PI) / 180, rStep = ((296.0 / 28.0) * Math.PI) / 180, RR = 32.75;
-  for (let k = 0; k < 28; k++) {
-    for (const f of [0.25, 0.75]) {
-      const th = ra0 + (k + f) * rStep, cx = Math.cos(th), cz = Math.sin(th);
-      const levels = [0.4, 3.3, 6.2, 9.1];
-      for (let j = 0; j < 3; j++) {
-        const y0 = levels[j], y1 = levels[j + 1];
-        for (const s of [-1, 1]) {
-          const ri0 = RR + s * 0.28, ri1 = RR - s * 0.28;
-          stem(rodRows, cx * ri0, y0, cz * ri0, cx * ri1, y1, cz * ri1, 0.014);
-        }
-      }
-      for (const y of levels) nodeRows.push([cx * (RR + 0.32), y, cz * (RR + 0.32), -th, 1, 1, 1]);
+  const rodRows = [], plateRows = [], pipeRows = [];
+  const BAY0 = (122 * Math.PI) / 180, BAY = ((296 / 28) * Math.PI) / 180;
+  // One truss behind the glass point (gx, gz) whose outward normal is (nx, nz). Two rods spread from the
+  // ring girder to a cast plate, run side by side, meet at a lower plate and spread again to the floor.
+  // A strut at each level carries a four-armed fitting on the glass. k squeezes the depth.
+  const TRUSS = [[0.1, 0.42], [1.8, 0.035], [3.6, 0.2], [5.4, 0.2], [7.2, 0.035], [9.6, 0.36]];
+  function truss(gx, gz, nx, nz, top, k = 1) {
+    const at = (d, y) => [gx + nx * d, y, gz + nz * d], rod = (a, b, r) => stem(rodRows, ...a, ...b, r);
+    const c = -0.55 * k, turn = -Math.atan2(nz, nx);
+    const levels = TRUSS.map(([y, w], i) => [i === 5 ? top : y, w * k]);
+    for (let i = 0; i < 5; i++) for (const s of [-1, 1]) {
+      rod(at(c + s * levels[i][1], levels[i][0]), at(c + s * levels[i + 1][1], levels[i + 1][0]), 0.017);
     }
+    for (let i = 1; i < 5; i++) {
+      const [y, w] = levels[i];
+      rod(at(c - w - 0.03, y), at(0.04, y), 0.02);
+      for (const s of [-1, 1]) {
+        const [x0, , z0] = at(0.03, y);
+        rod([x0 + nz * 0.13, y - s * 0.13, z0 - nx * 0.13], [x0 - nz * 0.13, y + s * 0.13, z0 + nx * 0.13], 0.014);
+      }
+      if (w < 0.1 * k) plateRows.push([...at(c, y), turn, 1, 1, 1]);
+    }
+    plateRows.push([...at(c, top - 0.1), turn, 2.2, 0.7, 4]);
   }
-  inst(new T.CylinderGeometry(1, 1, 1, 4), mats.steelMat, rodRows, podium);
-  inst(new T.BoxGeometry(0.1, 0.1, 0.42), mats.steelMat, nodeRows, podium);
+  const beamRows = [], clampRows = [];
+  for (let i = 0; i < 28; i++) for (const f of [0.2, 0.4, 0.6, 0.8]) {
+    const th = BAY0 + (i + f) * BAY, cx = Math.cos(th), cz = Math.sin(th);
+    truss(cx * 33.2, cz * 33.2, cx, cz, 9.6);
+    // Glass beam under the roof panes, spliced at mid-length with a bolted plate.
+    beamRows.push([cx * 30.9, 9.93, cz * 30.9, -th, 1, 1, 1, 0, -0.1676]);
+    clampRows.push([cx * 30.2, 10.05, cz * 30.2, -th, 1, 1, 1, 0, -0.1676]);
+  }
+  // Inner roof from the ring chord to the tower's wall, with the main tubes carried through to it.
+  const INNER = 27.6, FACE = 20.3;
+  const roofIn = new T.Shape();
+  roofIn.absarc(0, 0, INNER, (-122 * Math.PI) / 180, (-418 * Math.PI) / 180, true);
+  for (const [x, z] of [[13.99, 22.4], [9.9, 22.4], [9.9, FACE]]) roofIn.lineTo(x, -z);
+  for (const [x, z] of [[FACE, FACE], [FACE, -FACE], [-FACE, -FACE], [-FACE, FACE], [-9.9, FACE], [-9.9, 22.4], [-13.99, 22.4]]) roofIn.lineTo(x, -z);
+  roofIn.closePath();
+  const roofInGeo = new T.ShapeGeometry(roofIn, 56);
+  roofInGeo.rotateX(-Math.PI / 2);
+  mesh(podium, roofInGeo, mats.rotundaGlassMat, 0, 10.7, 0);
+  for (let i = 0; i <= 28; i++) {
+    const th = BAY0 + i * BAY, cx = Math.cos(th), cz = Math.sin(th), r = FACE / Math.max(Math.abs(cx), Math.abs(cz));
+    if (r < INNER - 0.6 && i % 28) stem(pipeRows, cx * INNER, 10.65, cz * INNER, cx * r, 10.65, cz * r, 0.17);
+  }
+
+  // End walls. Photograph 2022-01 (50) shows a glass wall either side of the corner mega-column, two
+  // pairs of doors in one and one pair in the other, with long looped stainless pulls and a steel head.
+  const seamRows = [], leafRows = [], headRows = [], pullRows = [], sideRows = [];
+  const HEAD = 2.62;
+  function glassWall(ax, az, bx, bz, ha, hb, k, joints, doors) {
+    const dx = bx - ax, dz = bz - az, len = Math.hypot(dx, dz), ux = dx / len, uz = dz / len;
+    // Outward is towards the plaza: +z, or away from the hall on the returns.
+    let nx = -uz, nz = ux;
+    if (nx * -Math.sign(ax) * 0.5 + nz < 0) { nx = -nx; nz = -nz; }
+    const at = (u, d = 0) => [ax + ux * u + nx * d, az + uz * u + nz * d], top = u => ha + ((hb - ha) * u) / len;
+    const turn = Math.atan2(nx, nz);
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute([ax, 0.08, az, bx, 0.08, bz, bx, hb, bz, ax, ha, az], 3));
+    g.setIndex([0, 1, 2, 0, 2, 3]);
+    g.computeVertexNormals();
+    mesh(podium, g, mats.rotundaGlassMat, 0, 0, 0);
+    for (const u of joints) {
+      const [x, z] = at(u), h = top(u);
+      seamRows.push([x, h / 2, z, turn, 0.012, h, 0.02]);
+      truss(x, z, nx, nz, h - 0.05, k);
+    }
+    for (const y of [5.4, 7.2]) { const [x, z] = at(len / 2); seamRows.push([x, y, z, turn, len, 0.012, 0.02]); }
+    if (!doors.length) return;
+    const [hx, hz] = at(len / 2);
+    headRows.push([hx, HEAD + 0.09, hz, turn, len, 0.18, 0.3]);
+    for (const [u, w] of doors) {
+      seamRows.push([...(([x, z]) => [x, HEAD / 2, z])(at(u + w / 2)), turn, 0.014, HEAD, 0.016]);
+      for (const s of [0, 1]) {
+        const mid = at(u + w * (0.25 + 0.5 * s)), pull = at(u + w * (0.5 + (s ? 0.09 : -0.09)));
+        for (const y of [0.15, HEAD - 0.05]) leafRows.push([mid[0], y, mid[1], turn, w / 2 - 0.03, 0.1, 0.05]);
+        for (const flip of [0, Math.PI]) pullRows.push([pull[0], 1.2, pull[1], turn + flip, 1, 1, 1]);
+      }
+    }
+    // A dark green glass fin stands at each end of the row of doors, inside.
+    const last = doors[doors.length - 1];
+    for (const u of [doors[0][0], last[0] + last[1]]) { const [x, z] = at(u, -0.2); sideRows.push([x, HEAD / 2 + 0.03, z, turn, 0.03, HEAD, 0.36]); }
+  }
+  for (const s of [-1, 1]) {
+    // From the last round column to the corner mega-column, then across the braced bay to the next one.
+    glassWall(s * 17.6, 28.17, s * 16.95, 27.72, 9.6, 9.6, 1, [], []);
+    glassWall(s * 16.95, 27.72, s * 19.32, 21.4, 9.6, 10.45, 0.9, [0.85, 2.95, 3.85, 5.95], [[0.85, 2.1], [3.85, 2.1]]);
+    glassWall(s * 19.1, 21.3, s * 9.75, 21.3, 10.6, 10.6, 0.28, [1.5, 3.1, 5.2, 7.2], [[3.1, 2.1]]);
+    // Ring girder carried on to the mega-columns, and the eaves tube round the braced bay.
+    stem(pipeRows, s * 17.38, 9.73, 27.82, s * 19.75, 10.3, 21.2, 0.2);
+    stem(pipeRows, s * 19.3, 10.42, 21.05, s * 9.6, 10.42, 21.05, 0.13);
+    stem(pipeRows, s * 14.63, 10.65, 23.41, s * 13.99, 10.68, 22.4, 0.19);
+    stem(pipeRows, s * 14.05, 10.68, 22.4, s * 9.85, 10.68, 22.4, 0.15);
+    stem(pipeRows, s * 9.85, 10.68, 22.55, s * 9.6, 10.68, 21.2, 0.15);
+  }
+  // The bays carry a column at their west end only: this is the last one, at the hall's east end.
+  {
+    const th = BAY0 + 28 * BAY, cx = Math.cos(th), cz = Math.sin(th);
+    const tube = (r0, y0, r1, y1, r) => stem(pipeRows, cx * r0, y0, cz * r0, cx * r1, y1, cz * r1, r);
+    tube(32.8, 0, 32.8, 0.45, 0.33); tube(32.8, 0.45, 32.8, 9.6, 0.27); tube(32.8, 9.4, 32.8, 9.8, 0.3);
+    tube(27.6, 10.65, 32.8, 9.75, 0.18); tube(32.8, 9.75, 35.05, 9.45, 0.12);
+    tube(27.6, 9.75, 30.2, 9.13, 0.065); tube(30.2, 9.13, 32.8, 9.75, 0.065); tube(27.6, 9.75, 27.6, 10.65, 0.065); tube(30.2, 10.18, 30.2, 9.13, 0.055);
+  }
+  const finMat = new T.MeshStandardMaterial({ color: 0x7fc4ba, roughness: 0.08, transparent: true, opacity: 0.42, depthWrite: false, ...env(0.5) });
+  const greenFinMat = new T.MeshStandardMaterial({ color: 0x24523f, roughness: 0.08, transparent: true, opacity: 0.7, ...env(0.3) });
+  const seamMat = new T.MeshStandardMaterial({ color: 0x3c6660, roughness: 0.3 });
+  const box = new T.BoxGeometry(1, 1, 1);
+  const loop = new T.CurvePath(), pts = [[-0.62, 0], [-0.62, 0.05], [-0.57, 0.1], [0.57, 0.1], [0.62, 0.05], [0.62, 0]].map(([y, z]) => new T.Vector3(0, y, z));
+  for (let i = 0; i < 5; i++) loop.add(new T.LineCurve3(pts[i], pts[i + 1]));
+  inst(new T.CylinderGeometry(1, 1, 1, 4, 1, true), mats.steelMat, rodRows, podium);
+  inst(new T.BoxGeometry(0.13, 0.3, 0.03), mats.steelMat, plateRows, podium);
+  inst(new T.CylinderGeometry(1, 1, 1, 14), mats.columnMat, pipeRows, podium, true);
+  inst(new T.BoxGeometry(6.6, 0.3, 0.025), finMat, beamRows, podium);
+  inst(new T.BoxGeometry(0.16, 0.3, 0.06), mats.steelMat, clampRows, podium);
+  inst(box, seamMat, seamRows, podium);
+  inst(box, mats.sheetMat, headRows, podium);
+  inst(box, mats.steelMat, leafRows, podium);
+  inst(box, greenFinMat, sideRows, podium);
+  inst(new T.TubeGeometry(loop, 14, 0.02, 6), mats.steelMat, pullRows, podium);
 };

@@ -360,10 +360,12 @@ window.buildTheCenter = function(detail) {
   // surroundings shrink to hard upright streaks, near black and near white, with the planting as bent
   // green bands below the eaves on the garden side.
   const columnMat = new T.MeshStandardMaterial({ color: 0x8f9294, roughness: 0.2, metalness: 0.9 });
-  if (!far) hk.shader(columnMat, "tc-hall-column-v5", `
+  if (!far) hk.shader(columnMat, "tc-hall-column-v6", `
     vec3 mn=tcAxis(inverseTransformDirection(normal,viewMatrix)),ray=tcRay();
     // The columns are 12-sided meshes: take the true round normal from the nearest column's axis.
-    float ck=floor((atan(hkPos.z,hkPos.x)-2.1293)/.184508+.5)*.184508+2.1293;
+    float ca=atan(hkPos.z,hkPos.x);
+    if(ca<2.03)ca+=6.283185;
+    float ck=floor((ca-2.1293)/.184508+.5)*.184508+2.1293;
     vec2 off=hkPos.xz-32.8*vec2(cos(ck),sin(ck));
     bool column=length(off)<.42&&hkPos.y<9.4&&abs(mn.y)<.5;
     if(column)mn=normalize(vec3(off.x,mn.y*length(off),off.y));
@@ -371,11 +373,14 @@ window.buildTheCenter = function(detail) {
     float course=floor(hkPos.y/2.2),bend=(tcValue(vec2(hkPos.y*.55,course))-.5)*.10+(tcHash(vec2(course,floor(hkPos.x)))-.5)*.05;
     vec3 r=reflect(ray,normalize(mn+vec3(bend,0.,-bend)));
     float az=atan(r.x,r.z),e=r.y/max(length(r.xz),.05);
-    float a=tcValue(vec2(az*1.1,2.)),b=tcValue(vec2(az*2.9,9.)),d=tcValue(vec2(az*6.5,5.));
-    vec3 c=mix(vec3(.018,.019,.018),vec3(.13,.125,.112),smoothstep(.4,.6,a*.7+b*.3));
-    c=mix(c,vec3(.34,.33,.31),smoothstep(.62,.68,b)*.8);
-    c=mix(c,vec3(1.25,1.28,1.28),smoothstep(.74,.79,b*.55+a*.45)+.8*smoothstep(.88,.93,d));
-    c=mix(c,vec3(.004),smoothstep(.62,.7,tcValue(vec2(az*2.1+3.,17.))));
+    // Soft broad fields of sky, pavement and dark street, and only a few narrow bright glints: the
+    // widths follow the surroundings, so the stripes are uneven and fade into one another.
+    float a=tcValue(vec2(az*1.0,2.)),b=tcValue(vec2(az*2.3,9.)),d=tcValue(vec2(az*5.1,5.));
+    float tone=a*.55+b*.45;
+    vec3 c=mix(vec3(.055,.058,.056),vec3(.21,.205,.19),smoothstep(.22,.55,tone));
+    c=mix(c,vec3(.44,.45,.44),smoothstep(.48,.74,tone));
+    c+=vec3(.62,.65,.66)*smoothstep(.62,.95,d)*smoothstep(.35,.7,a);
+    c=mix(c,vec3(.03,.032,.03),.75*smoothstep(.62,.86,tcValue(vec2(az*1.7+3.,17.))));
     // Garden: outward rays meet leaves up to the eaves, edges bowed by the curve of the metal.
     float outw=dot(normalize(r.xz),normalize(hkPos.xz)),leaf=tcValue(vec2(az*14.,hkPos.y*5.))*tcValue(vec2(az*6.,hkPos.y*1.6));
     float bow=hkPos.y+e*7.+1.6*outw+1.2*tcValue(vec2(az*4.,hkPos.y*.4));
@@ -477,6 +482,24 @@ window.buildTheCenter = function(detail) {
     side: T.DoubleSide,
   });
   hk.glass("tc_rotunda_glass", rotundaGlassMat, 0.16, 12, 2.0);
+  // Close: pale blue-green panes that mirror the street more as the view gets flatter, with the pane
+  // joints on the cable trusses, four to a bay (2022-01 and 2022-08 photographs).
+  if (!far) hk.shader(rotundaGlassMat, "tc-hall-glass-v1", `
+    vec3 gn=tcAxis(inverseTransformDirection(normal,viewMatrix)),gray=tcRay();
+    if(dot(gn,gray)>0.)gn=-gn;
+    float ga=atan(hkPos.z,hkPos.x);
+    if(ga<2.03)ga+=6.283185;
+    vec2 gp=vec2((ga-2.1293)/.0369016,hkPos.y/1.8),gc=floor(gp);
+    gn=normalize(gn+.014*vec3(tcHash(gc)-.5,tcHash(gc+7.)-.5,tcHash(gc+13.)-.5));
+    vec3 seen=tcStreet(hkPos,reflect(gray,gn));
+    float fz=pow(1.-abs(dot(gn,gray)),3.);
+    bool wall=length(hkPos.xz)>33.&&hkPos.y<9.5;
+    vec2 gd=(.5-abs(fract(gp)-.5))*vec2(1.226,1.8),gw=max(fwidth(gp)*vec2(1.226,1.8),vec2(1e-4));
+    float seam=wall?max(1.-smoothstep(.006,.012+gw.x,gd.x),0.)*.012/(.012+gw.x*.5):0.;
+    float mirrorPart=.12+.7*fz;
+    diffuseColor.a=clamp((wall?.17:.34)+.55*fz+.4*seam,0.,.9);
+    outgoingLight=(mix(vec3(.20,.47,.44),seen*vec3(.84,1.02,1.),mirrorPart)*(1.-.6*seam))*mix(.25,1.,hkStrength)+totalEmissiveRadiance;
+  `, streetUniforms(), STREET);
 
   const plazaMat = new T.MeshStandardMaterial({
     color: far ? 0x8e9194 : 0xffffff,
@@ -852,7 +875,7 @@ window.buildTheCenter = function(detail) {
   // the Queen's Road doors is as deep as in the 2022-01 photographs.
   const coreParts = far
     ? [[Y_POD - 0.5, (Y_POD - 0.5) * 0.5, 20.0, 0]]
-    : [[Y_POD - 5.4, 4.9 + (Y_POD - 5.4) * 0.5, 20.0, 0], [4.9, 2.45, 4.8, -7.6]];
+    : [[Y_POD - 5.4, 4.9 + (Y_POD - 5.4) * 0.5, 14.0, -3.0], [4.9, 2.45, 4.8, -7.6]];
   const innerCore = coreParts.map(([h, y, d, z]) => {
     const m = new T.Mesh(new T.BoxGeometry(20.0, h, d), darkTrimMat);
     m.position.set(0, y, z);
@@ -1090,7 +1113,7 @@ window.buildTheCenter = function(detail) {
     });
   }
   if (!far && typeof window.buildTheCenterGroundFloor === "function") {
-    const gf = { T, hk, env, mirror, STREET, streetUniforms, gardenPlan, groups: { podium, ground }, mats: { steelMat, sheetMat, darkGraniteMat, lightGraniteMat } };
+    const gf = { T, hk, env, mirror, STREET, streetUniforms, gardenPlan, groups: { podium, ground }, mats: { steelMat, sheetMat, darkGraniteMat, lightGraniteMat, columnMat, rotundaGlassMat } };
     window.buildTheCenterGroundFloor(gf);
     for (const m of innerCore) m.material = gf.coreMat;
   }

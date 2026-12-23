@@ -5,8 +5,7 @@ Verified from File:The Center Cheung Fat Garden 2015.jpg, File:The Center Access
 File:HK Central 中環中心 The Center office lobby near garden January 2022 Px3.jpg, and LandsD Z19 orthophoto:
 - Polished cylindrical steel column at R = 32.8 m with turned base collar & capital saddle
 - Tapered radial steel roof outrigger truss (R = 27.6..34.9 m, y = 9.5..10.65 m) with bowstring underside tie
-- Curved tubular outer eaves chord, column ring girder, inner ring chord, and double glazing transom rails
-- Vertical spider-glass bowstring cable-truss mullion with 4-point cast-steel spider fitting arms.
+- Curved tubular outer eaves chord, column ring girder, inner ring chord, and two thin glazing cables.
 Three.js output coordinates: origin at tower center (0, 0, 0), single bay centered on +X (angle 0),
 span +-5.286 deg (total 10.571 deg = 296 deg / 28 bays), Y up [0..10.8 m].
 """
@@ -88,22 +87,13 @@ for sub in range(2):
     add_cyl(pt_arc(R_OUT, Y_TOP_OUT - 0.04, t0), pt_arc(R_OUT, Y_TOP_OUT - 0.04, t1), 0.15, 0.15, 8)
     add_cyl(pt_arc(R_COL, Y_TOP_OUT + 0.18, t0), pt_arc(R_COL, Y_TOP_OUT + 0.18, t1), 0.23, 0.23, 8)
     add_cyl(pt_arc(R_IN,  Y_TOP_IN,         t0), pt_arc(R_IN,  Y_TOP_IN,         t1), 0.19, 0.19, 8)
-    add_cyl(pt_arc(R_COL + 0.42, 6.80, t0), pt_arc(R_COL + 0.42, 6.80, t1), 0.06, 0.06, 6)
-    add_cyl(pt_arc(R_COL + 0.42, 3.60, t0), pt_arc(R_COL + 0.42, 3.60, t1), 0.06, 0.06, 6)
+    add_cyl(pt_arc(R_COL + 0.42, 7.20, t0), pt_arc(R_COL + 0.42, 7.20, t1), 0.016, 0.016, 4)
+    add_cyl(pt_arc(R_COL + 0.42, 3.60, t0), pt_arc(R_COL + 0.42, 3.60, t1), 0.016, 0.016, 4)
 
-# 4. Mid-bay spider-glass vertical X-cable bowstring truss & cast-steel spider arms (ref_14.jpg!)
-r_gl = R_COL + 0.44
-r_in_t = R_COL - 0.22
-for s_ang in (-0.008, 0.008):
-    # Twin vertical tension cables & bowstring curve at angle 0
-    add_cyl(pt_arc(r_gl, 0.15, s_ang), pt_arc(r_in_t, 4.9, s_ang), 0.032, 0.032, 6)
-    add_cyl(pt_arc(r_in_t, 4.9, s_ang), pt_arc(r_gl, Y_TOP_OUT, s_ang), 0.032, 0.032, 6)
-# Cast-steel horizontal spreader struts & 4-finger spider clamps at 3 glazing joint heights
-for yh, rr in [(2.4, r_in_t + 0.28), (4.9, r_in_t), (7.3, r_in_t + 0.28)]:
-    add_cyl(pt_arc(rr, yh, 0.0), pt_arc(r_gl + 0.08, yh, 0.0), 0.055, 0.04, 8)
-    # Four diagonal spider-clamp fingers at glazing plane
-    for dy, da in [(-0.18, -0.006), (0.18, -0.006), (-0.18, 0.006), (0.18, 0.006)]:
-        add_cyl(pt_arc(r_gl - 0.06, yh, 0.0), pt_arc(r_gl + 0.06, yh + dy, da), 0.025, 0.020, 5)
+# 4. Post closing the inner end of the roof truss: the underside tie meets the inner ring chord.
+add_cyl(p_in_bot, p_in_top, 0.065, 0.065, 8)
+# The cable trusses and spider fittings (four per bay, 2022-08 photographs) are instanced rods in
+# close/ground-floor.js.
 
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 mesh = bpy.data.meshes.new("TheCenterRotundaBay")

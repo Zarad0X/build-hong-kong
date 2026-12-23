@@ -10,12 +10,45 @@ import math
 import bpy
 import bmesh
 from mathutils import Vector, Matrix
+from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from export_mesh import write_mesh
+from export_mesh import write_meshes
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bm = bmesh.new()
+
+
+def bake_ao_uv(bmesh_obj, h_max):
+    bmesh_obj.normal_update()
+    bvh = BVHTree.FromBMesh(bmesh_obj)
+    golden = math.pi * (3.0 - math.sqrt(5.0))
+    N_RAYS = 14
+    hemi = []
+    for i in range(N_RAYS):
+        z = (i + 0.5) / N_RAYS
+        r = math.sqrt(max(0.0, 1.0 - z * z))
+        th = i * golden
+        hemi.append((r * math.cos(th), r * math.sin(th), z))
+    uv_layer = bmesh_obj.loops.layers.uv.new("UVMap")
+    v_uv = {}
+    for v in bmesh_obj.verts:
+        n = Vector((0.0, 0.0, 1.0)) if v.normal.length < 1e-6 else v.normal.normalized()
+        ref = Vector((1.0, 0.0, 0.0)) if abs(n.x) < 0.85 else Vector((0.0, 1.0, 0.0))
+        t1 = ref.cross(n).normalized()
+        t2 = n.cross(t1).normalized()
+        orig = v.co + n * 0.010
+        occ = 0.0
+        for dx, dy, dz in hemi:
+            d = (t1 * dx + t2 * dy + n * dz).normalized()
+            hit = bvh.ray_cast(orig, d, 0.55)
+            if hit[0] is not None:
+                occ += 1.0 - 0.55 * (hit[3] / 0.55)
+        ao = 1.0 - occ / N_RAYS
+        v_uv[v] = (max(0.02, min(0.98, (ao - 0.14) / 0.82)), max(0.02, min(0.98, v.co.z / h_max)))
+    for f in bmesh_obj.faces:
+        for loop in f.loops:
+            loop[uv_layer].uv = v_uv[loop.vert]
 
 
 def cap_ring(ring, flip=False):
@@ -172,11 +205,15 @@ for s in (-1.0, 1.0):
         segs=8,
     )
 
-# 4. Serrated flame-like dorsal spines along the undulating back
+# 4. Dense serrated flame-like dorsal spines & scale ribs along the undulating back
 for i in range(1, len(spine) - 1):
     px, py, pz = spine[i]
-    h_fin = 0.105 + 0.035 * math.sin(i * 0.9)
-    add_ellipsoid((px - 0.03, py, pz + rx_body[i] + 0.04), (0.045, 0.024, h_fin), (0.0, -0.45, 0.0), u=8, v=5)
+    h_fin = 0.125 + 0.038 * math.sin(i * 0.9)
+    add_ellipsoid((px - 0.03, py, pz + rx_body[i] + 0.045), (0.048, 0.024, h_fin), (0.0, -0.45, 0.0), u=7, v=5)
+    # Mid-segment dorsal crest tooth between spine nodes for fine Shiwan ceramic ridge texture
+    nx, ny, nz = spine[i + 1]
+    mx, my, mz = (px + nx) * 0.5, (py + ny) * 0.5, (pz + nz) * 0.5
+    add_ellipsoid((mx - 0.02, my, mz + rx_body[i] + 0.035), (0.036, 0.020, h_fin * 0.80), (0.0, -0.42, 0.0), u=6, v=4)
 
 # 5. Flared bifurcated fishtail / flame-scroll tail crest at x=-1.45
 add_sweep(
@@ -196,14 +233,69 @@ add_sweep(
 for sx in (-0.42, 0.86):
     add_ellipsoid((sx, 0.0, 0.07), (0.28, 0.14, 0.08), u=10, v=5)
 
-mesh = bpy.data.meshes.new("CheKungRidgeDragon")
-bm.to_mesh(mesh)
+bake_ao_uv(bm, 1.28)
+dragon_mesh = bpy.data.meshes.new("CheKungRidgeDragon")
+bm.to_mesh(dragon_mesh)
+bm.free()
+
+# =========================================================================
+# 7. SCULPTED CURLED-TAIL SHIWAN CERAMIC CHIWEN ROOF-END FINIAL (捲尾石灣陶螭吻)
+#    Origin at ridge end top (Z=0), +X points inward along roof ridge, -X curls boldly outward/upward!
+# =========================================================================
+bm = bmesh.new()
+# Carved lotus-cloud base gripping ridge (+X inward)
+add_sweep(
+    [(0.48, 0.0, 0.10), (0.22, 0.0, 0.14), (-0.06, 0.0, 0.16), (-0.34, 0.0, 0.12)],
+    [0.14, 0.18, 0.19, 0.15],
+    [0.14, 0.16, 0.17, 0.13],
+    segs=10,
+)
+# Open-mouthed dragon-fish head biting ridge (+X) arching boldly up and curling backward into bifurcated tail!
+chiwen_spine = [
+    (0.32, 0.0, 0.22),    # jaw biting main ridge
+    (0.16, 0.0, 0.36),    # thick arched scaly neck
+    (-0.04, 0.0, 0.56),   # rising dorsal chest
+    (-0.18, 0.0, 0.80),   # high curving body
+    (-0.12, 0.0, 1.06),   # sweeping backward curl
+    (0.08, 0.0, 1.22),    # dramatic inward-curled tail crest
+    (0.24, 0.0, 1.12),    # scrolled tail curl tip
+]
+add_sweep(
+    chiwen_spine,
+    [0.18, 0.20, 0.19, 0.16, 0.13, 0.10, 0.06],
+    [0.14, 0.15, 0.13, 0.11, 0.085, 0.065, 0.045],
+    segs=10,
+    ridge_bump=0.04,
+)
+# Flared outward-sweeping dorsal fin scroll & secondary curled tail plume
+add_sweep(
+    [(-0.14, 0.0, 0.72), (-0.32, 0.0, 0.92), (-0.38, 0.0, 1.14), (-0.26, 0.0, 1.26)],
+    [0.09, 0.10, 0.075, 0.04],
+    [0.055, 0.055, 0.042, 0.028],
+    segs=8,
+)
+# Expressive sculpted brows, eyes & roaring snout on Chiwen head biting the ridge
+add_ellipsoid((0.36, 0.0, 0.32), (0.14, 0.11, 0.095), (0.0, 0.25, 0.0), u=8, v=5)
+add_ellipsoid((0.40, 0.0, 0.14), (0.13, 0.10, 0.06), (0.0, -0.2, 0.0), u=8, v=4)
+for s in (-1.0, 1.0):
+    add_ellipsoid((0.26, s * 0.13, 0.38), (0.06, 0.045, 0.05), u=7, v=4)
+    add_ellipsoid((0.18, s * 0.14, 0.44), (0.08, 0.04, 0.04), (0.0, 0.3, s * 0.2), u=7, v=4)
+# Serrated dorsal crest teeth along the curled spine
+for i in range(1, len(chiwen_spine) - 1):
+    px, py, pz = chiwen_spine[i]
+    add_ellipsoid((px - 0.12, py, pz + 0.04), (0.065, 0.030, 0.075), (0.0, -0.5, 0.0), u=6, v=4)
+
+bake_ao_uv(bm, 1.28)
+chiwen_mesh = bpy.data.meshes.new("CheKungRidgeChiwen")
+bm.to_mesh(chiwen_mesh)
 bm.free()
 
 out = sys.argv[sys.argv.index("--") + 1]
-write_mesh(
-    mesh,
-    "cheKungRidgeDragon",
+write_meshes(
+    [
+        (dragon_mesh, "cheKungRidgeDragon", True, False),
+        (chiwen_mesh, "cheKungRidgeChiwen", True, False),
+    ],
     out,
-    "Sha Tin Che Kung Temple ceramic roof ridge dragon (Blender 5.2.6 LTS), 0.1 mm units.",
+    "Sha Tin Che Kung Temple Shiwan ceramic roof ridge dragons & curled chiwen finials (Blender 5.2.6 LTS), 0.1 mm units.",
 )

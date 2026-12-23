@@ -1,8 +1,12 @@
-"""Sha Tin Che Kung Temple two-tier hexagonal pagoda bronze incense cauldron (沙田車公廟雙層亭頂銅香爐).
+"""Sha Tin Che Kung Temple open 4-pillar antique bronze pagoda incense cauldron (沙田車公廟開放式四柱青銅寶塔大香爐).
 Blender -b --factory-startup --python-exit-code 1 -P studio/tools/che-kung-temple/incense_cauldron.py -- src/landmarks/che-kung-temple/close/incense-cauldron.js
-Local metres: origin at stone base bottom (Z=0), total height ~3.55 m.
-Matches 202511_Che_Kung_Temple,_Sha_Tin_02.jpg & Che_Kung_Temple_201810.jpg courtyard cauldron.
-100% deterministic explicit lathe / hexagonal eave loft / sweep construction.
+Local metres: origin at tripod claw feet (Z=0), total height ~3.68 m.
+Matches 202511_Che_Kung_Temple,_Sha_Tin_02.jpg (31.jpg) & Che_Kung_Temple_in_Sha_Tin_(1497538814).jpg (11.jpg):
+- wide round-bellied antique bronze tripod cauldron (圓腹三獸足銅鼎) standing directly on 3 stout beast-claw legs;
+- bold twin arched dragon-ear handles flanking the cauldron belly;
+- 4 slender open corner bronze columns leaving the censer chamber completely open and transparent;
+- 2 graceful thin upturned concave bronze square/hexagonal pagoda canopy roofs crowned with a lotus-pearl finial.
+100% deterministic explicit lathe / pagoda-eave loft / sweep construction.
 """
 import sys
 sys.dont_write_bytecode = True
@@ -30,7 +34,7 @@ def cap_ring(ring, flip=False):
         bm.faces.new((cv, vs[j], vs[i]) if flip else (cv, vs[i], vs[j]))
 
 
-def add_lathe(profile, segs=18, z_offset=0.0):
+def add_lathe(profile, segs=20, z_offset=0.0):
     rings = []
     for r, z in profile:
         ring = []
@@ -76,27 +80,24 @@ def add_sweep(path, rx_list, ry_list, segs=8):
     cap_ring(rings[-1], flip=False)
 
 
-def add_hex_eave_roof(z_base, r_outer, r_inner, rise, upturn, thickness=0.055):
-    """Build a concave hexagonal Chinese pagoda roof with upturned eaves & hip ridges."""
-    sides = 6
+def add_pagoda_eave_roof(z_base, r_outer, r_inner, rise, upturn, sides=4, thickness=0.042, rot_off=math.pi / 4):
+    """Build a crisp, thin, deeply concave Chinese bronze pagoda canopy roof with soaring corner eaves."""
     steps = 5
     top_rings = []
     bot_rings = []
     for s in range(steps + 1):
-        t = s / steps  # 0 at eave tip, 1 at top collar
+        t = s / steps
         r_mid = r_outer * (1.0 - t) + r_inner * t
-        # Concave pagoda pitch
-        z_mid = z_base + rise * (t ** 1.35)
+        z_mid = z_base + rise * (t ** 1.45)
         ring_top = []
         ring_bot = []
         for k in range(sides):
-            # Add corner points + midpoint per side for genuine flying-eave upturn at vertices!
             for sub in (0, 1):
-                ang = (k + sub * 0.5) * 2.0 * math.pi / sides
+                ang = rot_off + (k + sub * 0.5) * 2.0 * math.pi / sides
                 is_corner = (sub == 0)
                 r_fac = 1.0 if is_corner else math.cos(math.pi / sides)
                 r_pt = r_mid * r_fac
-                z_up = upturn * ((1.0 - t) ** 1.8) if is_corner else 0.0
+                z_up = upturn * ((1.0 - t) ** 2.0) if is_corner else 0.0
                 z_pt = z_mid + z_up
                 ring_top.append(bm.verts.new((r_pt * math.cos(ang), r_pt * math.sin(ang), z_pt)))
                 ring_bot.append(bm.verts.new((r_pt * math.cos(ang), r_pt * math.sin(ang), z_pt - thickness)))
@@ -111,108 +112,116 @@ def add_hex_eave_roof(z_base, r_outer, r_inner, rise, upturn, thickness=0.055):
             j = (i + 1) % n
             bm.faces.new((t0[i], t0[j], t1[j], t1[i]))
             bm.faces.new((b0[j], b0[i], b1[i], b1[j]))
-    # Fascia rim connecting top and bottom at outer edge (s=0) and inner edge (s=steps)
     for i in range(n):
         j = (i + 1) % n
         bm.faces.new((bot_rings[0][i], bot_rings[0][j], top_rings[0][j], top_rings[0][i]))
         bm.faces.new((top_rings[-1][i], top_rings[-1][j], bot_rings[-1][j], bot_rings[-1][i]))
 
-    # Raised hip ridge ribs along the 6 corners
+    # Pronounced upturned bronze hip ridges & corner hooks
     for k in range(sides):
-        ang = k * 2.0 * math.pi / sides
+        ang = rot_off + k * 2.0 * math.pi / sides
         ca, sa = math.cos(ang), math.sin(ang)
         pts = [
-            ((r_outer + 0.04) * ca, (r_outer + 0.04) * sa, z_base + upturn + 0.04),
-            ((r_outer * 0.65 + r_inner * 0.35) * ca, (r_outer * 0.65 + r_inner * 0.35) * sa, z_base + rise * 0.25 + upturn * 0.35 + 0.03),
+            ((r_outer + 0.07) * ca, (r_outer + 0.07) * sa, z_base + upturn + 0.06),
+            ((r_outer * 0.65 + r_inner * 0.35) * ca, (r_outer * 0.65 + r_inner * 0.35) * sa, z_base + rise * 0.24 + upturn * 0.32 + 0.03),
             ((r_inner + 0.02) * ca, (r_inner + 0.02) * sa, z_base + rise + 0.04),
         ]
-        add_sweep(pts, [0.032, 0.026, 0.024], [0.032, 0.026, 0.024], segs=6)
+        add_sweep(pts, [0.026, 0.022, 0.020], [0.026, 0.022, 0.020], segs=6)
 
 
-# 1. Moulded hexagonal stone pedestal base (Z = 0.0 .. 0.30 m)
-add_lathe(
-    [(0.96, 0.00), (0.96, 0.12), (0.86, 0.18), (0.82, 0.28), (0.74, 0.30)],
-    segs=6,
-)
-
-# 2. Three muscular S-curved beast-claw tripod legs (Z = 0.28 .. 1.05 m)
+# 1. Three stout carved beast-claw tripod legs resting directly on courtyard granite (11.jpg, Z = 0.00 .. 0.85 m)
 for k in range(3):
     ang = k * 2.0 * math.pi / 3.0 + math.pi / 6.0
     ca, sa = math.cos(ang), math.sin(ang)
     add_sweep(
         [
-            (0.54 * ca, 0.54 * sa, 0.28),
-            (0.58 * ca, 0.58 * sa, 0.44),
-            (0.50 * ca, 0.50 * sa, 0.68),
-            (0.52 * ca, 0.52 * sa, 0.90),
-            (0.45 * ca, 0.45 * sa, 1.04),
+            (0.62 * ca, 0.62 * sa, 0.00),
+            (0.64 * ca, 0.64 * sa, 0.14),
+            (0.56 * ca, 0.56 * sa, 0.38),
+            (0.58 * ca, 0.58 * sa, 0.64),
+            (0.50 * ca, 0.50 * sa, 0.82),
         ],
-        [0.135, 0.105, 0.095, 0.125, 0.110],
-        [0.135, 0.105, 0.095, 0.125, 0.110],
+        [0.145, 0.115, 0.105, 0.135, 0.120],
+        [0.145, 0.115, 0.105, 0.135, 0.120],
         segs=8,
     )
 
-# 3. Bulbous bronze incense basin with moulded rim & relief ribs (Z = 0.85 .. 1.72 m)
+# 2. Wide, round-bellied antique bronze cauldron basin with relief bands & rolled lip (Z = 0.56 .. 1.48 m)
 add_lathe(
     [
-        (0.24, 0.85),
-        (0.54, 0.92),
-        (0.72, 1.08),
-        (0.78, 1.24),
-        (0.75, 1.38),
-        (0.64, 1.50),
-        (0.58, 1.58),
-        (0.66, 1.66),
-        (0.64, 1.72),
-        (0.52, 1.72),
+        (0.28, 0.56),
+        (0.64, 0.64),
+        (0.84, 0.84),
+        (0.90, 1.02),
+        (0.86, 1.18),
+        (0.74, 1.30),
+        (0.66, 1.38),
+        (0.76, 1.44),
+        (0.74, 1.48),
+        (0.58, 1.48),
+        (0.54, 1.32),
     ],
-    segs=18,
+    segs=22,
 )
 
-# 4. Twin arched S-scroll dragon-ear handles on +/-X sides (Z = 1.22 .. 1.98 m)
+# 3. Bold twin arched S-scroll dragon-ear handles flanking the belly (Z = 0.96 .. 1.76 m)
 for s in (-1.0, 1.0):
     add_sweep(
         [
-            (s * 0.72, 0.0, 1.24),
-            (s * 0.92, 0.0, 1.38),
-            (s * 0.98, 0.0, 1.64),
-            (s * 0.90, 0.0, 1.88),
-            (s * 0.76, 0.0, 1.94),
-            (s * 0.64, 0.0, 1.72),
+            (s * 0.82, 0.0, 0.96),
+            (s * 1.04, 0.0, 1.14),
+            (s * 1.10, 0.0, 1.42),
+            (s * 1.00, 0.0, 1.66),
+            (s * 0.84, 0.0, 1.72),
+            (s * 0.72, 0.0, 1.48),
         ],
         [0.068, 0.062, 0.056, 0.058, 0.052, 0.050],
         [0.088, 0.078, 0.072, 0.074, 0.066, 0.064],
         segs=8,
     )
 
-# 5. Six slender bronze columns rising from basin rim to lower hexagonal eave (Z = 1.70 .. 2.38 m)
-for k in range(6):
-    ang = k * 2.0 * math.pi / 6.0
-    cx, cy = 0.58 * math.cos(ang), 0.58 * math.sin(ang)
+# 4. FOUR SLENDER OPEN CORNER COLUMNS (completely open-sided chamber so censer interior is clearly visible, 11/31.jpg!)
+#    Z = 1.44 .. 2.42 m
+for k in range(4):
+    ang = math.pi / 4.0 + k * math.pi / 2.0
+    cx, cy = 0.64 * math.cos(ang), 0.64 * math.sin(ang)
     add_sweep(
-        [(cx, cy, 1.68), (cx, cy, 2.40)],
-        [0.040, 0.036],
-        [0.040, 0.036],
+        [(cx, cy, 1.44), (cx, cy, 2.44)],
+        [0.036, 0.032],
+        [0.036, 0.032],
         segs=6,
     )
+#    Thin openwork top eaves beam ring connecting the 4 corner posts
+for k in range(4):
+    a0 = math.pi / 4.0 + k * math.pi / 2.0
+    a1 = math.pi / 4.0 + (k + 1) * math.pi / 2.0
+    add_sweep(
+        [(0.64 * math.cos(a0), 0.64 * math.sin(a0), 2.38), (0.64 * math.cos(a1), 0.64 * math.sin(a1), 2.38)],
+        [0.028, 0.028],
+        [0.034, 0.034],
+        segs=4,
+    )
 
-# 6. Lower hexagonal upturned pagoda eave (Z = 2.34 .. 2.74 m)
-add_hex_eave_roof(z_base=2.34, r_outer=0.98, r_inner=0.46, rise=0.38, upturn=0.14)
+# 5. Lower soaring upturned 4-sided bronze pagoda canopy roof (Z = 2.38 .. 2.78 m)
+add_pagoda_eave_roof(z_base=2.38, r_outer=1.22, r_inner=0.46, rise=0.38, upturn=0.18, sides=4, thickness=0.042)
 
-# 7. Upper clerestory drum & second-tier hexagonal pavilion roof (Z = 2.70 .. 3.24 m)
-add_lathe([(0.44, 2.70), (0.44, 2.94), (0.48, 2.96)], segs=6)
-add_hex_eave_roof(z_base=2.92, r_outer=0.68, r_inner=0.16, rise=0.34, upturn=0.11, thickness=0.045)
+# 6. Open-sided upper clerestory posts & second-tier upturned bronze pagoda canopy roof (Z = 2.74 .. 3.30 m)
+for k in range(4):
+    ang = math.pi / 4.0 + k * math.pi / 2.0
+    cx, cy = 0.40 * math.cos(ang), 0.40 * math.sin(ang)
+    add_sweep([(cx, cy, 2.74), (cx, cy, 3.00)], [0.026, 0.024], [0.026, 0.024], segs=6)
+add_pagoda_eave_roof(z_base=2.96, r_outer=0.78, r_inner=0.18, rise=0.34, upturn=0.14, sides=4, thickness=0.036)
 
-# 8. Sculpted lotus-bud / flaming jewel pagoda finial (Z = 3.24 .. 3.58 m)
+# 7. Tall sculpted lotus-bud & flaming golden-jewel pagoda spire finial (Z = 3.28 .. 3.74 m)
 add_lathe(
     [
-        (0.16, 3.24),
         (0.18, 3.28),
-        (0.10, 3.33),
-        (0.12, 3.41),
-        (0.08, 3.48),
-        (0.03, 3.55),
-        (0.01, 3.58),
+        (0.20, 3.33),
+        (0.11, 3.39),
+        (0.145, 3.49),
+        (0.10, 3.58),
+        (0.045, 3.67),
+        (0.012, 3.74),
     ],
     segs=12,
 )
@@ -226,5 +235,5 @@ write_mesh(
     mesh,
     "cheKungIncenseCauldron",
     out,
-    "Sha Tin Che Kung Temple hexagonal pagoda bronze incense cauldron (Blender 5.2.6 LTS), 0.1 mm units.",
+    "Sha Tin Che Kung Temple open 4-pillar antique bronze pagoda cauldron (Blender 5.2.6 LTS), 0.1 mm units.",
 )

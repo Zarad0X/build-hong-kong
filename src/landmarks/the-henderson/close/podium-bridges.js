@@ -111,6 +111,9 @@ window.buildTheHendersonBridges = function(ctx) {
   put(new T.ExtrudeGeometry(kitRound(bx[1] - bx[0], bz[1] - bz[0], 0.12), { depth: by[1] - by[0] - 0.75, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 1, curveSegments: 3 }).rotateX(-Math.PI / 2).translate((bx[0] + bx[1]) / 2, by[0] + 0.78, (bz[0] + bz[1]) / 2), taupe);
   put(box(bx[1] - bx[0] - 0.1, 0.72, bz[1] - bz[0] - 0.1, (bx[0] + bx[1]) / 2, by[0] + 0.36, (bz[0] + bz[1]) / 2), low);
   put(box(bx[1] - bx[0] - 0.02, 0.025, bz[1] - bz[0] + 0.02, (bx[0] + bx[1]) / 2, by[0] + 0.735, (bz[0] + bz[1]) / 2), m.dark);
+  // Its lined underside with downlights.
+  put(box(bx[1] - bx[0] - 0.3, 0.03, bz[1] - bz[0] - 0.3, (bx[0] + bx[1]) / 2, by[0] - 0.02, (bz[0] + bz[1]) / 2), plain(0x8b8782, 0.6, 0, { emissive: 0x4a4641, emissiveIntensity: 0.6 }));
+  many(new T.CylinderGeometry(0.08, 0.08, 0.02, 12), m.glow, [5.3, 8.4, 11, 14].flatMap(x => [26.7, 28.2].map(z => [x, by[0] - 0.045, z])));
   for (const x of [7.75, 11.55]) for (const y of [7.2]) put(box(0.015, 3.72, 2.965, x, y, 27.45), low);
   for (const x of [7.3, 12.6]) put(new T.CylinderGeometry(0.46, 0.46, 4.6, 28).translate(x, 2.3, 27.4), plain(0x6f6d69, 0.55, 0.15));
   // The passage from the walkway's mouth into the box.

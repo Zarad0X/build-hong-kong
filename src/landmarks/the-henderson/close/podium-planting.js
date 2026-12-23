@@ -190,14 +190,17 @@ window.buildTheHendersonPodiumPlanting = function(ctx) {
     g.updateMatrix(); const w = (x, z) => { const v = V(x, 0, z).applyMatrix4(g.matrix); return [v.x, v.z]; };
     nest(...w(-1.25, -0.15), 1.2, 0.95); treeFern(...w(0.7, -0.6), 1.2, 0.85, 1.55); treeFern(...w(1.8, -0.75), 1.2, 1.15, 1.7); treeFern(...w(-0.1, -0.9), 1.2, 0.5, 1.2);
     for (let i = 0; i < 15; i++) { const [x, z] = w(-1.9 + 3.9 * r(), -0.95 + 0.95 * r()); r() < 0.55 ? groundFern(x, z, 1.18, 0.55 + r() * 0.35) : shrub(x, z, 1.18, 0.45 + r() * 0.35); }
-    for (let i = 0; i < 9; i++) { const [x, z] = w(-2.42, -1.1 + 1.2 * i / 8); creeper(x, 1.2, z, [-0.95, -0.3], 0.8, 0.4); }
+    for (let i = 0; i < 9; i++) { const [x, z] = w(-2.45, -0.72 + 0.56 * i / 8); creeper(x, 1.2, z, [-0.95, -0.3], 0.8, 0.4); }
     // Copper way cylinder with a dark cap, on a low planted base further east.
     const [cx, cz] = [-28.6, 21.9], copper = hk.canvas(1024, 512, (c, W, H) => { const q = c.createLinearGradient(0, 0, W, 0); [["0", "#b0612c"], ["0.2", "#d98a4c"], ["0.42", "#b8662f"], ["0.6", "#c97a40"], ["0.8", "#a9592a"], ["1", "#b0612c"]].forEach(([a, b]) => q.addColorStop(+a, b)); c.fillStyle = q; c.fillRect(0, 0, W, H);
       c.fillStyle = "#fbf3e6"; for (const x of [250, 760]) { c.save(); c.translate(x, 40); c.rotate(Math.PI / 2); c.font = "400 74px 'Avenir Next', Arial, sans-serif"; c.textBaseline = "middle"; c.fillText("The Henderson", 0, 0); c.font = "400 26px 'Avenir Next', Arial, sans-serif"; c.fillText("AN ICON AMONGST ICONS", 0, 62); c.restore(); } });
     const drum = new T.Mesh(new T.CylinderGeometry(0.36, 0.36, 1.5, 36, 1, true).rotateY(2.4).translate(cx, 1.62, cz), new T.MeshStandardMaterial({ map: copper, roughness: 0.4, metalness: 0.35, emissive: 0x5a2c10, emissiveIntensity: 0.4 })); drum.castShadow = true; podium.add(drum);
     put(new T.LatheGeometry([[0, 0.34], [0.2, 0.33], [0.34, 0.27], [0.385, 0.16], [0.385, 0]].map(q => new T.Vector2(...q)), 30).translate(cx, 2.36, cz), m.dark); put(new T.CylinderGeometry(0.3, 0.32, 0.36, 28).translate(cx, 0.72, cz), m.dark);
-    planter([[-27.9, 22.7], [-30, 22.9], [-30.6, 21.6], [-29.6, 20.9], [-27.9, 21.1]], 0.56, stone);
-    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; shrub(cx - 0.4 + Math.cos(a) * 0.85, cz + Math.sin(a) * 0.55, 0.56, 0.5, i % 2 ? [3, 0] : [0, 1]); creeper(cx - 0.45 + Math.cos(a) * 1.3, 0.62, cz + Math.sin(a) * 0.93, [Math.cos(a), Math.sin(a)], 0.5, 0.5); }
+    const tubRim = [[-27.9, 22.7], [-30, 22.9], [-30.6, 21.6], [-29.6, 20.9], [-27.9, 21.1]];
+    planter(tubRim, 0.56, stone);
+    const rimCurve = new T.CatmullRomCurve3(tubRim.map(([x, z]) => V(x, 0, z)), true, "catmullrom", 0.35);
+    for (let i = 0; i < 26; i++) { const p = rimCurve.getPointAt(i / 26), t = rimCurve.getTangentAt(i / 26), k = (p.x + 29.2) * t.z - (p.z - 21.9) * t.x > 0 ? 1 : -1, out = [t.z * k, -t.x * k]; creeper(p.x + out[0] * 0.09, 0.6, p.z + out[1] * 0.09, out, 0.5, 0.45); }
+    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; shrub(cx - 0.4 + Math.cos(a) * 0.85, cz + Math.sin(a) * 0.55, 0.56, 0.5, i % 2 ? [3, 0] : [0, 1]); }
   }
   // Planting on the shaded ground under the north walkway.
   planter([[-9.5, 19.2], [-2, 19.4], [2.2, 19.2], [2.4, 21.9], [-2, 22.6], [-6.4, 22.6], [-10, 21.6]], 0.5, ctx.granite());

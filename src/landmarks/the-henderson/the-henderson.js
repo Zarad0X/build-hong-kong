@@ -889,8 +889,8 @@ window.buildTheHenderson = function(detail) {
       note: "遮打花園西立面 · 標誌性三瓣雙曲銀藍玻璃、錯落高度及上下兩道鏤空拱肋帶",
     },
     north: {
-      target: [-21.4, 3.1, 21],
-      theta: -0.6,
+      target: [-21.9, 3.1, 21.3],
+      theta: -0.88,
       phi: 1.69,
       distance: 10.6,
       fieldOfView: 64,

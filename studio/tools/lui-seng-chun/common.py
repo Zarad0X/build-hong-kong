@@ -77,6 +77,14 @@ class Builder:
             ]))
         self.loft(rows, closed=False, cap_ends=True)
 
+    def blob(self, u, y, d, ru, ry, rd, segs=10, rings=6):
+        """Ellipsoid, upright axis."""
+        rows = []
+        for i in range(rings + 1):
+            a = pi * (0.04 + 0.92 * i / rings)
+            rows.append(self.row([(u + ru * sin(a) * cos(2 * pi * k / segs), y - ry * cos(a), d + rd * sin(a) * sin(2 * pi * k / segs)) for k in range(segs)]))
+        self.loft(rows)
+
     def cylinder_d(self, u0, y0, d0, d1, radius, segs=18):
         """Horizontal cylinder projecting along d from d0 to d1."""
         r0 = self.row([
@@ -138,7 +146,7 @@ class Builder:
             rows.append(self.row(pts))
         self.loft(rows, closed=False, cap_ends=True)
 
-    def export(self, name, factory, bevel=0.0, split_angle=0.58):
+    def export(self, name, factory, bevel=0.0, split_angle=0.58, sculpt=None):
         bpy.ops.wm.read_factory_settings(use_empty=True)
         mesh = bpy.data.meshes.new(name)
         mesh.from_pydata(self.verts, [], self.faces)
@@ -151,6 +159,16 @@ class Builder:
 
         obj = bpy.data.objects.new(name, mesh)
         bpy.context.collection.objects.link(obj)
+        if sculpt:
+            # Closed parts fused into one skin: (voxel size, smoothing passes, share of the faces that is kept).
+            voxel, passes, share = sculpt
+            mod = obj.modifiers.new("Fuse", "REMESH")
+            mod.mode = "VOXEL"
+            mod.voxel_size = voxel
+            mod = obj.modifiers.new("Soften", "SMOOTH")
+            mod.factor, mod.iterations = 0.5, passes
+            mod = obj.modifiers.new("Thin", "DECIMATE")
+            mod.ratio = share
         if bevel > 0:
             mod = obj.modifiers.new("Bevel", "BEVEL")
             mod.width = bevel

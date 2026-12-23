@@ -19,9 +19,10 @@ window.luiSengChunArcade=L=>{
   for(const[a,b]of[[[.17,-.3],[.17,-2.95]],[[4.75,-.3],[4.75,-2.95]],[[9.3,-.3],[9.3,-2.95]],[[13.85,-.3],[13.85,-2.95]],[[16.75,-2.72],[13.85,-2.95]],[[16.75,-5.97],[13.85,-5.95]],[[15.53,-7.97],[13.85,-5.95]],[[11.06,-11.59],[IN[3][0]+.12,IN[3][1]-.10]]]){
     const w=wall(a,b);w.box(B,plaster,0,w.w,4.40,Y.ceil,-.15,.15);w.box(B,plaster,0,w.w,4.54,Y.ceil,-.20,.20);
   }
-  // Square black lamps in threes, a flat duct for their cable.
-  const lampRow=(u,v,du,dv)=>{for(const k of[-1,0,1]){const[x,z]=xz(u+du*k*.52,v+dv*k*.52),r=turn(-dv,du);box(B,m.iron,x,Y.ceil-.045,z,.20,.09,.20,r);box(B,m.spot,x,Y.ceil-.093,z,.15,.012,.15,r);}
-    const a=xz(u-du*1.5,v-dv*1.5),b=xz(u+du*1.5,v+dv*1.5);beam(B,plaster,[a[0],Y.ceil-.012,a[1]],[b[0],Y.ceil-.012,b[1]],.03);};
+  // Square black lamps in threes, joined by a white conduit that runs back to the wall.
+  const lampRow=(u,v,du,dv)=>{for(const k of[-1,0,1]){const[x,z]=xz(u+du*k*.78,v+dv*k*.78),r=turn(-dv,du);box(B,m.iron,x,Y.ceil-.035,z,.36,.07,.24,r);box(B,m.iron,x,Y.ceil-.075,z,.30,.02,.19,r);box(B,m.spot,x,Y.ceil-.0865,z,.25,.004,.14,r);}
+    const e=(a,b)=>{const p=xz(...a),q=xz(...b);beam(B,plaster,[p[0],Y.ceil-.012,p[1]],[q[0],Y.ceil-.012,q[1]],.024);};
+    e([u-du*1.05,v-dv*1.05],[u+du*1.05,v+dv*1.05]);e([u+du*.4,v+dv*.4],[u+du*.4-dv*.0-(dv?1.4:0),v+dv*.4-(du?1.3*Math.sign(du):0)]);};
   for(const u of[2.5,7.0,11.6])lampRow(u,-1.55,1,0);lampRow(15.4,-4.35,0,-1);lampRow(12.9,-8.3,L.TM[0],L.TM[1]);
 
   // ---- Upper wall with its transoms, moulded shelf below them.
@@ -83,15 +84,23 @@ window.luiSengChunArcade=L=>{
   frame(lck,m.bronze,.15,1.02,.40,2.93,.07);frame(lck,m.bronze,1.02,3.86,.40,2.93,.055);
   lck.quad(B,m.recess,.2,.98,.42,2.9,-.16);lck.quad(B,m.pane,.2,1.0,.44,2.9,-.06);lck.quad(B,m.pane,1.06,3.82,.44,2.9,-.06);
   const white=m.white;
-  bar(lck,m.recess,1.02,3.92,.36,.44,-.95,-.12);lck.quad(B,m.recess,1.02,3.92,.44,2.93,-.86);
+  bar(lck,L.bright,1.02,3.92,.36,.44,-.95,-.12);lck.quad(B,L.bright,1.02,3.92,.44,2.93,-.86);
   bar(lck,m.shop,1.15,3.8,2.86,2.89,-.6,-.3);
-  // Shelves and little windows of the white cabinet, as a relief.
-  for(const y of[.98,1.02,1.52,1.56,2.02,2.06,2.42])bar(lck,m.recess,2.62,3.84,y,y+.035,-.86,-.62);
-  for(let r=0;r<3;r++)for(let i=0;i<4;i++){const s=2.74+i*.285,y=[1.16,1.66,2.13][r];bar(lck,white,s-.015,s+.225,y-.02,y+(r===2?.24:.31),-.86,-.80);lck.quad(B,m.dark,s+.02,s+.10,y,y+(r===2?.2:.27),-.795);lck.quad(B,m.dark,s+.12,s+.20,y,y+(r===2?.2:.27),-.795);}
-  for(let i=0;i<4;i++)bar(lck,m.recess,2.64+i*.3,2.90+i*.3,.50,.94,-.86,-.66);
+  // The house itself as a white relief along the back of the window: columns, ledges, balustrades, paired windows.
+  {const D=(s0,s1,y0,y1,t1=-.70,mt=L.bright)=>bar(lck,mt,s0,s1,y0,y1,-.86,t1),S0=2.22,S1=3.82,W=(S1-S0)/4;
+    bar(lck,L.bright,1.02,1.055,.44,2.93,-.86,-.12);D(1.06,S1,.44,.52,-.52);D(S0,S1,.52,2.40,-.80);
+    for(let i=0;i<=4;i++){const s=S0+W*i;D(s-.035,s+.035,.52,2.40,-.70);for(const y of[1.02,1.50,1.95,2.36])D(s-.05,s+.05,y,y+.045,-.685);}
+    for(const[y,t]of[[1.06,-.64],[1.98,-.65],[2.40,-.62]]){D(S0-.06,S1+.04,y,y+.035,t+.015);D(S0-.09,S1+.05,y+.035,y+.07,t+.04);}D(S0-.04,S1,1.52,1.55,-.67);
+    D(S0-.02,S1,2.47,2.56,-.72);D(2.62,3.42,2.56,2.70,-.72);D(2.74,3.30,2.70,2.75,-.72);
+    for(let i=0;i<4;i++){const a=S0+W*i+.06,z=S0+W*(i+1)-.06,c=(a+z)/2;
+      for(const[y0,y1]of[[1.24,1.49],[1.68,1.93],[2.09,2.33]])for(const k of[-1,1]){const u0=c+k*(z-a)*.24-.055;lck.quad(B,L.shade2,u0,u0+.11,y0,y1,-.797);D(u0-.012,u0,y0,y1,-.775);D(u0+.11,u0+.122,y0,y1,-.775);D(u0-.012,u0+.122,y1,y1+.014,-.775);D(u0,u0+.11,(y0+y1)/2,(y0+y1)/2+.008,-.785);}
+      for(const y of[1.10,1.56]){D(a-.02,z+.02,y+.10,y+.12,-.69);for(let j=0;j<9;j++){const u=a+(z-a)*(j+.5)/9;D(u-.009,u+.009,y,y+.10,-.715);}}
+      lck.quad(B,L.shade2,a+.02,z-.02,.56,.98,-.797);D(c-.008,c+.008,.56,.98,-.78);}}
   const glyphs=(w,h,paint)=>L.sheet(w,h,(c,W,H)=>{c.clearRect(0,0,W,H);c.textAlign="center";c.textBaseline="middle";paint(c,W,H);},{clear:true});
-  lck.quad(B,glyphs(128,512,(c,W)=>{c.fillStyle="#2d4b78";c.font=`700 112px ${KAI}`;[..."雷生春堂"].forEach((k,i)=>c.fillText(k,W/2,66+i*126));}),2.36,2.62,1.05,2.09,-.045);
-  lck.quad(B,glyphs(384,128,(c,W,H)=>{c.fillStyle="#1d1c1a";c.font=`700 116px ${KAI}`;c.fillText("春生雷",W/2,H/2+4);}),3.13,3.61,2.40,2.56,-.62);
+  // The name in blue on the glass, the same hand as the boards.
+  const LT=window.luiSengChunLettering,onGlass=mt=>{mt.side=T.DoubleSide;return mt;};
+  lck.quad(B,onGlass(glyphs(160,640,c=>{c.fillStyle="#274f8f";[..."雷生春堂"].forEach((k,i)=>LT.glyph(c,k,12,12+i*158,136));})),2.30,2.60,1.02,2.22,-.045);
+  lck.quad(B,glyphs(768,208,c=>{c.fillStyle="#23211f";[..."春生雷"].forEach((k,i)=>LT.glyph(c,k,60+i*236,16,176));}),2.70,3.34,2.545,2.72,-.714);
 
   // ---- Middle bay: four tall sheets in bronze frames, long pull handles, couplet on the outer sheets.
   bar(lck,m.trim,4.68,4.80,.05,2.94,-.24,.03);bar(lck,m.trim,8.56,8.63,.05,2.94,-.24,.03);
@@ -99,28 +108,34 @@ window.luiSengChunArcade=L=>{
   bar(lck,m.bronze,4.80,8.56,2.80,2.94,-.14,.0);bar(lck,m.bronze,4.80,8.56,.24,.33,-.14,.0);
   for(const[s,w]of[[4.80,.08],[5.71,.09],[6.62,.055],[6.685,.055],[7.60,.09],[8.48,.08]])bar(lck,m.bronze,s,s+w,.24,2.94,-.12,.0);
   lck.quad(B,m.pane,4.86,8.5,.30,2.82,-.055);
-  for(const s of[5.93,6.58,6.78,7.50]){const p=lck.pt(s,1.62,.085);tube(B,m.bronze,...p,.017,1.62,.017,12);for(const y of[.92,2.32]){const a=lck.pt(s,y,-.03),b=lck.pt(s,y,.085);beam(B,m.bronze,a,b,.02);}}
-  const couplet=(text,small)=>glyphs(160,1024,(c,W)=>{c.fillStyle="#cdbb9c";c.font=`700 124px ${KAI}`;[...text].forEach((k,i)=>c.fillText(k,W/2-10,76+i*136));if(small){c.font=`600 26px ${KAI}`;[...small].forEach((k,i)=>c.fillText(k,W-18,760+i*30));c.fillStyle="#a8483a";c.fillRect(W-31,900,26,26);}});
-  lck.quad(B,couplet("生民仰望藥回春"),5.08,5.42,.72,2.55,-.045);lck.quad(B,couplet("雷雨功深揚灑露"),7.88,8.22,.72,2.55,-.045);
+  // Square bronze pulls, nearly the height of the leaf, inside and out, each side of the middle joint.
+  for(const s of[6.53,6.80])for(const[t,k]of[[.085,1],[-.165,-1]]){bar(lck,m.bronze,s-.018,s+.018,.42,2.70,t-.018,t+.018);for(const y of[.62,1.56,2.50])bar(lck,m.bronze,s-.011,s+.011,y-.011,y+.011,Math.min(t,k*.0-.06),Math.max(t,-.06));}
+  // Couplet of cut letters on the two outer sheets, in clerical script; the small signature is left out.
+  const couplet=text=>onGlass(glyphs(320,2240,c=>{c.fillStyle="#d3c2a6";[...text].forEach((k,i)=>LT.brush(c,k,10,12+i*318,296));}));
+  lck.quad(B,couplet("生民仰望藥回春"),5.10,5.41,.46,2.63,-.045);lck.quad(B,couplet("雷雨功深揚灑露"),7.90,8.21,.46,2.63,-.045);
 
   // ---- Bay next to the corner: timber shutter boards, mirrored couplet panels, concertina gate, long iron bar.
   const D=.60;
   bar(lck,m.green,9.42,13.33,.05,D,-.24,.05);for(const s of[9.42,12.93])bar(lck,m.rose,s,s+.40,.05,D-.03,-.2,.062);
   bar(lck,m.timber,9.42,13.33,2.52,2.94,-.2,.02);bar(lck,m.timber,9.42,13.33,D,D+.09,-.2,.04);bar(lck,m.timber,9.42,13.33,2.86,2.94,-.1,.07);
   for(const[a,b]of[[9.90,10.86],[10.92,11.83],[11.89,12.85]]){bar(lck,m.timber,a,b,2.60,2.80,.02,.035);for(const[x0,x1,y0,y1]of[[a,b,2.585,2.60],[a,b,2.80,2.815],[a-.015,a,2.585,2.815],[b,b+.015,2.585,2.815]])bar(lck,m.timber,x0,x1,y0,y1,.02,.05);}
-  const mirror=text=>L.sheet(192,1152,(c,W,H)=>{
-    const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,"#9ba3a4");g.addColorStop(.35,"#c3c7c4");g.addColorStop(.6,"#6f7879");g.addColorStop(1,"#aeb2ae");c.fillStyle=g;c.fillRect(0,0,W,H);
-    const r=hk.rng(77);for(let i=0;i<26;i++){c.fillStyle=`rgba(${40+r()*40},${46+r()*40},${48+r()*40},.35)`;c.fillRect(20,r()*H,W-40,6+r()*26);}
-    c.strokeStyle="rgba(232,234,230,.8)";c.lineWidth=5;c.setLineDash([9,6]);c.strokeRect(17,17,W-34,H-34);c.setLineDash([]);
-    c.fillStyle="#b98b4c";c.font=`700 104px ${KAI}`;c.textAlign="center";c.textBaseline="middle";[...text].forEach((k,i)=>k!=="　"&&c.fillText(k,W/2,92+i*(H-170)/9));
-  },{rough:.18,metal:.35});
-  // The right-hand panel is worn: only the characters that can still be read are drawn.
-  for(const[s,text]of[[9.46,"外治肚痛抽筋痾嘔葯粉"],[12.94,"跌　　　止血　　　"]]){
-    lck.quad(B,mirror(text),s+.07,s+.28,1.20,2.42,.028);
+  // Old mirror glass with a beaded, arched border and gilt characters. Marks: [character, place down the glass 0..1];
+  // on the right-hand panel most of the gilding is worn off, so only what can be read is written and the rest is rubbed.
+  const mirror=(marks,worn)=>L.sheet(224,1240,(c,W,H)=>{
+    const arch=o=>{c.beginPath();c.moveTo(o,H-60);c.lineTo(o,60);c.bezierCurveTo(o+18,60,o+26,36,o+42,30);c.quadraticCurveTo(W/2,o-14,W-o-42,30);c.bezierCurveTo(W-o-26,36,W-o-18,60,W-o,60);c.lineTo(W-o,H-60);c.bezierCurveTo(W-o-18,H-60,W-o-26,H-36,W-o-42,H-30);c.quadraticCurveTo(W/2,H-o+14,o+42,H-30);c.bezierCurveTo(o+26,H-36,o+18,H-60,o,H-60);c.closePath();};
+    c.fillStyle="#4a3831";c.fillRect(0,0,W,H);arch(8);c.save();c.clip();
+    const g=c.createLinearGradient(0,0,W,H);[[0,"#8f9899"],[.3,"#c6cac7"],[.5,"#7b8485"],[.72,"#b9bdba"],[1,"#8c9493"]].forEach(([k,v])=>g.addColorStop(k,v));c.fillStyle=g;c.fillRect(0,0,W,H);
+    const r=hk.rng(worn?78:77);for(let i=0;i<30;i++){c.fillStyle=`rgba(${40+r()*40},${46+r()*40},${48+r()*40},.26)`;c.fillRect(16,r()*H,W-32,5+r()*22);}for(let i=0;i<220;i++){c.fillStyle="rgba(60,52,44,.35)";c.fillRect(r()*W,r()*H,1+r()*4,1+r()*5);}c.restore();
+    for(let k=0;k<2;k++){c.save();c.setLineDash([1,15]);c.lineCap="round";arch(22);c.lineWidth=k?6:11;c.strokeStyle=k?"#eef0ec":"#59605f";c.stroke();c.restore();}
+    c.fillStyle="#b88742";c.font=`700 104px ${KAI}`;c.textAlign="center";c.textBaseline="middle";for(const[k,t]of marks)c.fillText(k,W/2,t*H);
+    for(const t of worn??[]){for(let i=0;i<46;i++){c.fillStyle=`rgba(${168+r()*30},${122+r()*24},${64+r()*20},${.25+r()*.45})`;c.fillRect(W/2-46+r()*92,t*H-42+r()*84,2+r()*13,2+r()*5);}}
+    if(worn){c.fillStyle="#cfccc4";c.beginPath();c.moveTo(60,.21*H);c.lineTo(168,.20*H);c.lineTo(150,.245*H);c.lineTo(96,.262*H);c.fill();}
+  },{rough:.16,metal:.35});
+  const carved=window.luiSengChunCornerCarving(T);
+  for(const[s,marks,worn]of[[9.46,[..."外治肚痛抽筋痾嘔葯粉"].map((k,i)=>[k,.085+i*.092])],[12.94,[["跌",.085],["止",.450],["血",.538],["消",.624]],[.165,.290,.365,.715,.81,.885,.935]]]){
+    lck.quad(B,mirror(marks,worn),s+.065,s+.285,1.20,2.42,.028);
     for(const[x0,x1,y0,y1]of[[s,s+.06,D+.08,2.54],[s+.29,s+.35,D+.08,2.54],[s,s+.35,2.42,2.54],[s,s+.35,D+.08,1.20]])bar(lck,m.timber,x0,x1,y0,y1,-.1,.05);
-    // Carved corner block above.
-    bar(lck,m.timber,s+.02,s+.33,2.57,2.86,.02,.045);
-    for(let i=0;i<9;i++){const a=i*.7,q=.035+.008*i;box(B,m.timber,...lck.pt(s+.175+Math.cos(a)*q,2.715+Math.sin(a)*q*1.1,.052),.045,.022,.02,lck.r);}
+    bar(lck,m.timber,s+.02,s+.33,2.56,2.87,.02,.034);emit(B,m.timber,carved,...lck.pt(s+.175,2.715,.034),1,1,1,lck.r);
   }
   for(const s of[9.83,10.155,10.48,12.02,12.32,12.62]){
     bar(lck,m.timber,s,s+(s<11?.315:.292),D+.09,2.52,-.06,.008);
@@ -177,35 +192,6 @@ window.luiSengChunArcade=L=>{
     const card=L.sheet(512,384,(c,W,H)=>{c.fillStyle="#d3c295";c.fillRect(0,0,W,H);c.strokeStyle="#a98d4e";c.lineWidth=12;c.strokeRect(6,6,W-12,H-12);c.fillStyle="#6d5f35";lines(c,W,[["地面層歡迎",166,84,HEI],["自由參觀",286,84,HEI]]);});
     box(B,m.grey,p[0],1.30,p[2],.50,.38,.018,a);const g=new T.Mesh(new T.PlaneGeometry(.47,.35),card);g.position.set(p[0]+Math.sin(a)*.012,1.30,p[2]+Math.cos(a)*.012);g.rotation.y=a;B.add(g);}
 
-  // ---- The shop room: one lit hall seen through every opening.
-  const R=[[.25,-3.2],[13.62,-3.2],[13.62,-5.85],[9.12,-9.0],[8.5,-5.5],[.25,-5.5]];
-  const floor=new T.MeshStandardMaterial({color:0x9c3f22,roughness:.5});
-  L.shade(floor,"shopfloor",`vec2 w=lsUV(hkPos);vec2 g=w/.20,r=fract(g)-.5;vec2 c=fract(g+.5)-.5;float fw=lsFine(w);
-    vec3 a=vec3(.235,.060,.030)*(.75+.5*hsHash(floor(g)));float d=abs(c.x)+abs(c.y);
-    a=mix(a,vec3(.36,.215,.085),(1.-smoothstep(.17,.18+fw*4.,d)));a*=1.-.35*(1.-smoothstep(.012,.02+fw*4.,.5-max(abs(r.x),abs(r.y))));
-    vec3 ray=hsRay();vec3 q=reflect(ray,vec3(0.,1.,0.));
-    outgoingLight=a*(.62+.25*lsNight)+vec3(.55,.47,.35)*(.05+.5*pow(1.-max(-ray.y,0.),4.))*hsValue(w*1.4+q.xz*2.);`);
-  flat(B,floor,R,G+.012);flat(B,m.recess,R,4.5,false);
-  for(let i=3;i<R.length;i++){const w=wall(R[(i+1)%R.length],R[i]);w.quad(B,m.room,0,w.w,G,4.5,0,"m");w.box(B,m.timber,0,w.w,G,.30,0,.02);}
-  const span=(mt,u0,u1,v0,v1,y0,y1)=>{const w=wall([u0,v1],[u1,v1]);w.box(B,mt,0,u1-u0,y0,y1,v0-v1,0);};
-  // Counter with a stone top, the two bronze urns, lit cabinets of small drawers behind.
-  span(m.timber,4.7,8.1,-4.98,-4.42,G,1.02);span(m.bronze,4.62,8.18,-5.05,-4.35,1.02,1.08);for(const[a,b]of[[4.78,5.82],[5.9,6.94],[7.02,8.02]])span(m.recess,a,b,-4.42,-4.40,.24,.94);
-  const urn=window.luiSengChunTeaUrn(T);for(const u of[7.1,7.75]){const[x,z]=xz(u,-4.72);emit(B,m.urn??=(()=>{const q=new T.MeshStandardMaterial({color:0x8a6a3c,roughness:.3,metalness:.5});L.street.steel(q,{tint:[.62,.44,.22],blur:.09,key:"urn"});return q;})(),urn,x,1.08,z,1,1,1,turn(0,1));}
-  const drawers=L.sheet(1024,768,(c,W,H)=>{c.fillStyle="#3a2115";c.fillRect(0,0,W,H);const r=hk.rng(31);
-    for(let j=0;j<9;j++)for(let i=0;i<14;i++){const x=16+i*71,y=(j<4?20:60)+j*74;if(j<4){c.fillStyle=`rgb(${196+r()*50|0},${150+r()*50|0},${92+r()*40|0})`;c.fillRect(x+3,y+3,64,66);for(let k=0;k<4;k++){c.fillStyle=["#6b2f1d","#e8dfc9","#375a3c","#9a7a3c","#c9b48a"][r()*5|0];c.fillRect(x+8+k*15,y+28+r()*8,11,34);}}else{c.fillStyle=`rgb(${92+r()*22|0},${52+r()*14|0},${30+r()*10|0})`;c.fillRect(x+3,y+3,64,66);c.fillStyle="#c49a55";c.fillRect(x+28,y+32,14,9);}}},{glow:.62,rough:.8});
-  {const w=wall([4.4,-5.38],[8.35,-5.38]);w.quad(B,drawers,0,w.w,.4,3.0,0);w.box(B,m.timber,-.05,w.w+.05,3.0,3.12,-.28,.05);w.box(B,m.timber,-.05,w.w+.05,G,.4,-.28,.03);for(const s of[-.05,w.w])w.box(B,m.timber,s,s+.05,G,3.1,-.28,.05);}
-  {const w=wall([5.0,-4.02],[7.5,-4.02]);w.quad(B,L.sheet(1280,150,(c,W,H)=>{c.fillStyle="#efe3c4";c.fillRect(0,0,W,H);c.fillStyle="#33291d";c.font=`600 66px ${SONG}`;c.textAlign="center";c.textBaseline="middle";c.fillText("香港浸會大學中醫藥學院-雷生春堂",W/2,H/2+4,W-60);},{glow:.8}),0,w.w,2.28,2.57,.03);w.box(B,m.bronze,-.02,w.w+.02,2.26,2.59,-.05,.02);for(const s of[.3,2.2])w.box(B,m.iron,s,s+.015,2.59,4.5,-.02,.0);}
-  // Glass cases, dark cabinet and chairs of the waiting corner, the lift at the far end.
-  span(m.timber,9.3,10.3,-5.9,-5.2,G,.95);span(m.pane,9.35,10.25,-5.85,-5.25,.95,1.75);span(m.timber,9.3,10.3,-5.9,-5.2,1.75,1.80);
-  span(m.timber,11.5,12.9,-6.35,-5.85,G,1.0);span(m.timber,10.9,11.35,-6.2,-5.75,.48,.53);for(const[u,v]of[[10.92,-6.17],[11.32,-6.17],[10.92,-5.78],[11.32,-5.78]])span(m.timber,u,u+.035,v-.035,v,G,v<-6?1.05:.5);
-  {const w=wall([.27,-5.35],[.27,-3.65]);w.box(B,m.bronze,.2,1.5,G,2.45,0,.03);w.box(B,m.iron,.845,.855,G,2.4,.03,.034);}
-  for(const u of[4.6,6.6,9.3,11.2,12.6])for(const v of[-4.1,-5.3]){const[x,z]=xz(u,v);tube(B,m.shop,x,3.32,z,.07,.03,.07,14);tube(B,m.iron,x,3.90,z,.007,1.14,.007,5);tube(B,m.iron,x,3.36,z,.09,.09,.03,14);}
-  // Carved timber screen head and the two gold boards that face the door.
-  const gold=L.sheet(768,320,(c,W,H)=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#6d4a16");g.addColorStop(1,"#a3752a");c.fillStyle="#2c170e";c.fillRect(0,0,W,H);c.fillStyle=g;c.fillRect(26,26,W-52,H-52);c.strokeStyle="#3a1f10";c.lineWidth=5;c.strokeRect(40,40,W-80,H-80);},{glow:.18,rough:.5});
-  {const w=wall([12.05,-3.78],[12.05,-4.98]),ink=new T.MeshStandardMaterial({color:0x130d08,roughness:.6});L.shade(ink,"ink","outgoingLight*=.8;");w.quad(B,gold,0,w.w,2.62,3.16,.03);w.box(B,m.timber,-.03,w.w+.03,2.60,3.18,-.03,.026);const p=w.pt(w.w/2,2.71,.03);emit(B,ink,window.luiSengChunName(T),...p,.46,.56,.2,w.r);}
-  {const w=wall([12.02,-5.04],[12.42,-5.98]);w.quad(B,gold,0,w.w,2.62,3.16,.03);w.box(B,m.timber,-.03,w.w+.03,2.60,3.18,-.03,.026);w.quad(B,L.sheet(768,320,(c,W,H)=>{c.clearRect(0,0,W,H);c.fillStyle="#130d08";c.font=`700 190px ${KAI}`;c.textAlign="center";c.textBaseline="middle";c.fillText("堂福敬",W/2,H/2+6);},{clear:true}),.05,w.w-.05,2.64,3.14,.036);}
-  span(m.recess,10.52,10.70,-6.6,-3.2,1.98,2.62);span(m.white,10.7,10.95,-5.05,-4.0,2.16,2.44);span(m.dark,10.95,10.955,-4.98,-4.07,2.18,2.21);
-  span(m.timber,11.86,11.98,-5.85,-3.2,2.60,3.9);span(m.timber,11.86,11.98,-3.42,-3.2,G,3.9);span(m.timber,11.86,11.98,-5.85,-5.66,G,3.9);
-for(let i=0;i<64;i++){const k=Math.abs(i-31.5)/31.5,d=.08+.50*Math.pow(k,2.2)+.05*Math.abs(Math.sin(k*9.4));span(m.timber,11.88,11.96,-3.42-i*.035-.035,-3.42-i*.035,2.62-d,2.64);}
+  window.luiSengChunShop(L,{glyphs,KAI,SONG,HEI});
   return{};
 };

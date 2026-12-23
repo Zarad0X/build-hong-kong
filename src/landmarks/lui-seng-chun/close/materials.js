@@ -67,11 +67,11 @@ window.luiSengChunMaterials=L=>{
     // The wall round the blank tablet over the corner door lies back in the shade of the arch.
     if(w.x>16.5&&abs(w.y+4.345)<1.7&&hkPos.y>4.36&&hkPos.y<6.&&abs(n.y)<.5&&out1<.29&&out1>.1)outgoingLight*=.78;
     outgoingLight*=lsDay(hkPos,n);
-    if(lsNight>.5)outgoingLight+=diffuseColor.rgb*vec3(1.,.80,.47)*lsWash(hkPos,w)*(.75+.25*k)*mix(1.,.35,abs(n.y));`;
+    if(lsNight>.5)outgoingLight+=diffuseColor.rgb*vec3(1.,.80,.47)*(lsWash(hkPos,w)+.085*smoothstep(4.4,6.,hkPos.y))*(.75+.25*k)*mix(1.,.35,abs(n.y));`;
   for(const id of["cream","trim","white"])shade(m[id],"render",RENDER);
   shade(m.fin,"fin",HOLD+`vec3 n=lsN;vec2 q=lsFace(hkPos,n);
     vec2 j=abs(fract(q/vec2(1.55,2.4)+vec2(.5,.35))-.5)*vec2(1.55,2.4);float fw=lsFine(q);
-    outgoingLight*=.95+.09*hsValue(q*.7)+.03*hsValue(q*13.)-.22*(1.-smoothstep(.006,.012+fw,min(j.x,j.y)))*min(1.,.012/fw);
+    outgoingLight*=.95+.09*hsValue(q*.7)+.05*(hsValue(q*13.)-.5)+(1.-smoothstep(.003,.012,fw))*.07*(hsValue(q*71.)-.5)-.22*(1.-smoothstep(.006,.012+fw,min(j.x,j.y)))*min(1.,.012/fw);
     outgoingLight*=1.-.14*smoothstep(.55,.9,hsValue(vec2(q.x*5.,q.y*.2)))*lsDay(hkPos,n);outgoingLight*=mix(.55,1.,lsDay(hkPos,n));`);
   // Hand rails of washed stone gone grey-brown, with faint darker weather and pale rubbed spots.
   shade(m.rail,"rail",HOLD+`vec3 n=lsN;vec2 w=lsUV(hkPos),q=lsFace(hkPos,n);float fw=lsFine(w);
@@ -105,7 +105,7 @@ window.luiSengChunMaterials=L=>{
       tone=mix(tone,vec3(.80,.77,.80)*(.95+.08*fine),patchy*.55);
       // Rust and soot, thin and upright.
       tone=mix(tone,tone*vec3(.70,.66,.62),.40*smoothstep(.55,.88,hsValue(q*vec2(6.,1.1)+13.+id)));
-      ${id==="plinth"?"tone*=1.-.22*smoothstep(.55,.85,hsValue(q*vec2(3.,2.)+id*9.))-.20*exp(-max(hkPos.y-.12,0.)*7.);":`
+      ${id==="plinth"?"tone*=.97-.26*smoothstep(.45,.8,hsValue(q*vec2(3.,2.)+id*9.))-.28*exp(-max(hkPos.y-.12,0.)*5.);":`
       if(vUv.x+vUv.y>0.){
         vec2 e=vec2(min(vUv.x,1.-vUv.x)*.68,min(vUv.y*3.,9.));float m1=min(e.x,e.y);
         float g=1.-smoothstep(.004,.008+fw,abs(m1-.075));
@@ -192,7 +192,7 @@ window.luiSengChunMaterials=L=>{
   shade(m.court,"court",`vec2 w=lsUV(hkPos);float fw=lsFine(w);vec2 s=vec2(.6,.3),g=w/s;g.x+=mod(floor(g.y),2.)*.5;vec2 r=fract(g),e=min(r,1.-r)*s;
     float h=hsHash(floor(g));outgoingLight*=(.80+.24*h+.10*(hsValue(w*24.)-.5))*(1.-.5*(1.-smoothstep(.003,.006+fw,min(e.x,e.y)))*min(1.,.01/fw))*(.85+.25*hsValue(w*1.3));outgoingLight*=lsDay(hkPos,vec3(0.,1.,0.));`);
   shade(m.tile,"tile",`vec3 n=lsN;vec2 w=lsUV(hkPos);float fw=lsFine(w);vec2 g=w/.33,r=fract(g),e=min(r,1.-r)*.33;float h=hsHash(floor(g));
-    vec3 c=mix(vec3(.92,.80,.72),vec3(.50,.46,.45),smoothstep(.35,.8,hsValue(w*2.1)*.7+h*.35));float mould=smoothstep(.50,.72,hsValue(w*1.4+4.)*.55+hsValue(w*7.)*.30+hsValue(w*29.)*.2);c=mix(c,vec3(.20,.19,.19),mould*.8);
+    vec3 c=mix(vec3(.92,.80,.72),vec3(.50,.46,.45),smoothstep(.35,.8,hsValue(w*2.1)*.7+h*.35));float mould=smoothstep(.42,.64,hsValue(w*1.4+4.)*.55+hsValue(w*7.)*.30+hsValue(w*29.)*.2);c=mix(c,vec3(.20,.19,.19),mould*.9);c*=mix(vec3(1.),vec3(.95,1.0,1.04),.8);
     outgoingLight*=c*(.85+.25*h+.12*(hsValue(w*37.)-.5))*(1.-.55*(1.-smoothstep(.004,.008+fw,min(e.x,e.y)))*min(1.,.014/fw));`);
 
   // ---- Rooms behind glass: their own dim light, none of the sky's.
@@ -238,6 +238,9 @@ window.luiSengChunMaterials=L=>{
     if(!glow&&day)shade(x,"sheet","vec3 n=lsN;outgoingLight*=mix(.72,1.,lsDay(hkPos,n));");
     return x;
   };
+  // White-painted things in the lit shop window and the shade inside their openings.
+  L.bright=new T.MeshStandardMaterial({color:0xf0ede4,roughness:.8});shade(L.bright,"bright","vec3 n=lsN;outgoingLight=diffuseColor.rgb*vec3(1.,.97,.91)*(.50+.42*(1.-smoothstep(3.52,3.76,lsBehind(lsUV(hkPos))))+.10*n.y+.05*n.x)*(1.+.12*lsNight);");
+  L.shade2=new T.MeshStandardMaterial({color:0x8f8c84,roughness:.9});shade(L.shade2,"bright2","outgoingLight=diffuseColor.rgb*.62;");
   L.HOLD=HOLD;L.street=street;L.shade=shade;L.night=night;
   return{setNight(on){night.value=on?1:0;for(const x of Object.values(lamps))x.color.copy(x.userData.levels[on?1:0]);}};
 };

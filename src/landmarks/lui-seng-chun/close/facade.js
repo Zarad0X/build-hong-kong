@@ -31,7 +31,7 @@ window.luiSengChunFacade=L=>{
     for(const face of[0,1,-1]){on(p,face,.32,0,15.46,15.60,.17,.07);on(p,face,.335,0,15.50,15.56,.11,.07);}
     on(p,0,.345,0,6.02,6.09,.70,.03);on(p,1,.345,0,6.02,6.09,.70,.03);on(p,-1,.345,0,6.02,6.09,.70,.03);
     if(p.id==="T1")continue;
-    for(const s of[-.17,.17])on(p,0,.47,s,4.83,4.935,.20,.24);
+    if(p.id==="PL"||p.id==="PR"){on(p,0,.40,0,4.80,4.90,.66,.22);on(p,0,.47,0,4.89,4.955,.76,.28);}else for(const s of[-.17,.17])on(p,0,.47,s,4.83,4.935,.20,.24);
     if(p.id==="T2")for(const s of[-.17,.17])on(p,-1,.47,s,4.83,4.935,.20,.24);
   }
 
@@ -44,8 +44,9 @@ window.luiSengChunFacade=L=>{
   // ---- Black uplights on the first-floor ledge and rainwater pipes beside two piers.
   for(const p of piers){
     if(p.id==="T1")continue;
-    const s=.0,c=Math.cos(p.r),k=Math.sin(p.r),x=p.xz[0]+k*.50+c*(p.id==="PL"?-.2:s),z=p.xz[1]+Math.cos(p.r)*.50-k*(p.id==="PL"?-.2:s);
-    tube(body,m.iron,x,Y.f1+.23,z,.075,.27,.075,14);tube(body,m.iron,x,Y.f1+.05,z,.03,.10,.03,8);
+    // On the ledge in front of each pier; at the corner bay the arch is in the way and they hang on the piers above it.
+    const high=p.id==="PL"||p.id==="PR",o=high?.44:.50,y=Y.f1+(high?.92:.23),x=p.xz[0]+Math.sin(p.r)*o,z=p.xz[1]+Math.cos(p.r)*o;
+    tube(body,m.iron,x,y,z,.075,.27,.075,14);if(high)box(body,m.iron,x-Math.sin(p.r)*.08,y,z-Math.cos(p.r)*.08,.05,.08,.12,p.r);else tube(body,m.iron,x,Y.f1+.05,z,.03,.10,.03,8);
   }
   const pipe=(g,u,v,y0,y1,r=.055)=>{
     const[x,z]=xz(u,v);tube(g,m.iron,x,(y0+y1)/2,z,r,y1-y0,r,14);

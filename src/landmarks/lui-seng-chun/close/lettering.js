@@ -25,6 +25,12 @@ window.luiSengChunLettering={
   },
   // Fills outlines, holes included, into a box w wide at (x, y).
   outline(c,rings,x,y,w){c.beginPath();for(const r of rings){for(let i=0;i<r.length;i+=2)c[i?"lineTo":"moveTo"](x+r[i]*w/1000,y+r[i+1]*w/1000);c.closePath();}c.fill("evenodd");},
+  // One character of the boards, fitted into a box of side s: 春 生 雷 on the first board, 堂 福 敬 on the second.
+  glyph(c,k,x,y,s){
+    const i="春生雷堂福敬".indexOf(k),b=i<3?this.boards.name:this.boards.hall,n=i%3,rings=b.filter(r=>{let m=0;for(let j=0;j<r.length;j+=2)m+=r[j];return Math.floor(m/(r.length/2)/333.4)===n;});
+    const a=rings.flatMap(r=>r.filter((v,j)=>j%2===0)),e=rings.flatMap(r=>r.filter((v,j)=>j%2)),x0=Math.min(...a),x1=Math.max(...a),y0=Math.min(...e),y1=Math.max(...e),w=Math.max(x1-x0,y1-y0);
+    this.outline(c,rings,x+(w-(x1-x0))/2*s/w-x0*s/w,y+(w-(y1-y0))/2*s/w-y0*s/w,s*1000/w);
+  },
   // Draws one character of the couplet into a box of side s at (x, y).
   brush(c,key,x,y,s){
     for(const k of this.verse[key]){

@@ -193,7 +193,7 @@ window.buildLuiSengChun=detail=>{
   for(let i=0;i<=(far?3:10);i++){const t=i/(far?3:10),k=1-t;REAR.gallery.push([k*k*9.1+2*k*t*8.0+t*t*6.2,k*k*-9.3+2*k*t*-7.35+t*t*-7.35]);}
   REAR.gallery.push([1.95,-7.35]);L.REAR=REAR;L.outline=outline;
   // Roof structures: [u from, to, v from, to].
-  const ROOF=L.ROOF={stair:[8.5,11.3,-4.95,-7.35],louvre:[7.4,12.4,-1.0,-3.3],plant:[1.2,6.1,-1.0,-8.9]};
+  const ROOF=L.ROOF={stair:[8.5,11.3,-5.75,-7.7],louvre:[7.4,12.4,-1.0,-3.3],plant:[1.2,6.1,-1.0,-8.9]};
   const core=[IN[0],IN[1],IN[2],IN[3],...REAR.inner,REAR.wing,[0,REAR.wing[1]]];
   const upper=[...rim(-.30),...REAR.gallery,REAR.wing,[0,REAR.wing[1]]];L.core=core;L.upper=upper;
   const P=poly=>poly.map(p=>xz(...p));

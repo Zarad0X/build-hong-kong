@@ -1,7 +1,7 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/lui-seng-chun/tea_urn.py -- src/landmarks/lui-seng-chun/close/tea-urn.js
-Sculpted double-gourd bronze Chinese herbal tea urn (雙葫蘆涼茶銅鼎) on the G/F Lui Seng Chun counter.
-Evidence: HK_MK...December_2022_Px3_08.jpg, HK_MK...December_2022_Px3_12.jpg.
-Local coords: centered on urn base (0, 0), height y = 0.00..0.94 m sitting on marble shop counter.
+Gourd-shaped bronze urn for herbal tea on the shop counter (two of them): flared foot, round lower belly, tall bell-shaped
+upper belly, plain neck for the fret band, stepped lid with a long-necked bead, ring handles in beast masks, a small tap.
+Measured on December_2020_SS2_10.jpg and December_2022_Px3_08.jpg against the counter. Local metres: base at y = 0, total 0.98.
 """
 import sys
 sys.dont_write_bytecode = True
@@ -15,47 +15,26 @@ from common import Builder
 
 b = Builder()
 
-# Turned bronze double-gourd silhouette matching Px3_08.jpg!
 profile = [
-    (0.000, 0.175),  # stepped cylindrical heater plinth base
-    (0.065, 0.178),
-    (0.075, 0.160),
-    (0.105, 0.205),  # swell of lower spherical gourd belly
-    (0.165, 0.242),
-    (0.235, 0.246),  # widest lower gourd belly (embossed dragon band)
-    (0.305, 0.224),
-    (0.355, 0.184),
-    (0.385, 0.162),  # pinched gourd waist collar
-    (0.415, 0.172),
-    (0.465, 0.205),  # upper gourd shoulder ('雷生春堂' relief band)
-    (0.535, 0.202),
-    (0.605, 0.175),
-    (0.665, 0.152),  # upper cylindrical neck (Greek-key cartouche band)
-    (0.720, 0.146),
-    (0.735, 0.156),  # lid rim flange
-    (0.755, 0.132),  # stepped domed lid
-    (0.785, 0.095),
-    (0.805, 0.055),
-    (0.822, 0.032),  # lotus-bud finial stem
-    (0.858, 0.048),  # finial bulb
-    (0.895, 0.026),
-    (0.938, 0.012),  # flared gourd spout tip
+    (0.000, 0.166), (0.012, 0.170), (0.030, 0.168), (0.044, 0.158), (0.090, 0.141), (0.140, 0.132), (0.166, 0.134),
+    (0.180, 0.142), (0.205, 0.162), (0.245, 0.179), (0.290, 0.184), (0.335, 0.178), (0.375, 0.160), (0.396, 0.144),
+    (0.404, 0.147), (0.416, 0.147), (0.424, 0.142), (0.445, 0.149), (0.480, 0.155), (0.520, 0.154), (0.575, 0.145),
+    (0.640, 0.132), (0.690, 0.123), (0.700, 0.123), (0.704, 0.120), (0.760, 0.119), (0.764, 0.125), (0.776, 0.126), (0.780, 0.119),
+    (0.792, 0.114), (0.800, 0.100), (0.812, 0.086), (0.822, 0.066), (0.830, 0.044), (0.838, 0.026), (0.848, 0.022),
+    (0.862, 0.032), (0.880, 0.037), (0.898, 0.031), (0.914, 0.018), (0.940, 0.012), (0.962, 0.013), (0.972, 0.017), (0.982, 0.012),
 ]
-b.lathe(profile, u0=0.0, d0=0.0, segs=18)
-
-# Twin sculpted bronze side ring handles at upper waist (u = ±0.205 m, y = 0.51 m)
-for s in (-1.0, 1.0):
-    # Lion-head mount boss
-    b.box(s * 0.202, 0.515, 0.0, 0.045, 0.068, 0.056)
-    # Hanging bronze ring loop
-    ring = [
-        (s * (0.222 + 0.012 * cos(2 * pi * i / 12)), 0.455 + 0.042 * sin(2 * pi * i / 12), 0.042 * cos(2 * pi * i / 12))
-        for i in range(12)
-    ]
-    b.tube_path(ring, 0.009, segs=6, closed=True)
-
-# Front brass dispensing spigot tap near lower base (+d)
-b.cylinder_d(0.0, 0.095, 0.170, 0.245, 0.014, segs=8)
-b.box(0.0, 0.125, 0.232, 0.052, 0.014, 0.016)
-
-b.export("LuiSengChunTeaUrn", "luiSengChunTeaUrn", bevel=0.0, split_angle=0.72)
+b.lathe(profile, segs=36)
+for s in (-1, 1):
+    # Beast mask: brow, muzzle, ears and curls; the ring hangs from its mouth.
+    b.blob(s * 0.152, 0.545, 0.0, 0.022, 0.034, 0.030)
+    b.blob(s * 0.172, 0.532, 0.0, 0.018, 0.016, 0.018)
+    for k in (-1, 1):
+        b.blob(s * 0.158, 0.575, k * 0.024, 0.012, 0.016, 0.010, 8, 4)
+        b.blob(s * 0.170, 0.552, k * 0.013, 0.007, 0.007, 0.007, 6, 4)
+        b.blob(s * 0.152, 0.522, k * 0.030, 0.012, 0.014, 0.010, 8, 4)
+    b.tube_path([(s * (0.180 + 0.010 * cos(2 * pi * i / 18)), 0.488 + 0.044 * sin(2 * pi * i / 18), 0.036 * cos(2 * pi * i / 18)) for i in range(18)], 0.0065, segs=8, closed=True)
+# Tap in the foot and its lever.
+b.cylinder_d(0.0, 0.095, 0.125, 0.205, 0.012, segs=12)
+b.blob(0.0, 0.095, 0.206, 0.018, 0.018, 0.012)
+b.box(0.0, 0.122, 0.196, 0.044, 0.010, 0.012)
+b.export("LuiSengChunTeaUrn", "luiSengChunTeaUrn", split_angle=0.62)

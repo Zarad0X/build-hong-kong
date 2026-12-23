@@ -100,7 +100,7 @@ window.luiSengChunStreet=L=>{
       hood.position.set(x+Math.sin(r)*.29+Math.cos(r)*side,yy,z+Math.cos(r)*.29-Math.sin(r)*side);hood.rotation.y=r;ground.add(hood);});
   }
   {const[x,z]=pole(14.55,.06,3.7);head(x,z,3.0,[-1,0],[redL,amber,greenL],.02);head(x,z,2.45,[0,1],[man,greenL],.24);}
-  {const[x,z]=pole(23.2,-2.75,3.4);head(x,z,2.9,[1,-.25],[redL,amber,greenL],.02);head(x,z,2.35,[.2,-1],[man,greenL],.24);}
+  {const[x,z]=pole(23.2,-1.38,3.4),go=lens(0x3dff9a,1),off=lens(0x2a0f0c,1);head(x,z,2.95,[-.1,-1],[redL,amber,greenL],.02);head(x,z,2.48,[1,.05],[off,go],.24);}
   // No-stopping plates on a yellow post at the point of the island.
   const post=m.yellow??=new T.MeshStandardMaterial({color:0xc9a227,roughness:.8});L.shade(post,"yellowpost","outgoingLight*=.82+.3*hsValue(vec2(hkPos.y*7.,hkPos.x*30.+hkPos.z*30.));");
   // Three plates hung to one side of the post, worded as in the photograph of April 2022.
@@ -112,10 +112,21 @@ window.luiSengChunStreet=L=>{
     t("am",140,340,58);t("上午",140,402,58);t("7",300,398,150);t("pm",140,512,58);t("下午",140,574,58);t("7",300,570,150);c.fillRect(204,428,7,26);
     card(690,920,"#e6e7e4");c.fillStyle="#1b1a17";t("Except",W/2,754,54);t("General Holidays",W/2,810,50);t("公眾假期例外",W/2,884,58);
     card(960,1176,"#e6e7e4");c.fillStyle="#1b1a17";t("Except taxi",W/2,1022,50);t("pick up/drop off",W/2,1074,50);t("的士上落客例外",W/2,1144,52);},{clear:true});
-  {const[x,z]=pole(24.15,-.75,3.35,.045,post),r=turn(.86,.5),at=(o,s,y)=>[x+Math.sin(r)*o+Math.cos(r)*s,y,z+Math.cos(r)*o-Math.sin(r)*s];
+  {const[x,z]=pole(24.1,-1.02,3.35,.045,post),r=turn(.86,.5),at=(o,s,y)=>[x+Math.sin(r)*o+Math.cos(r)*s,y,z+Math.cos(r)*o-Math.sin(r)*s];
     const g=new T.Mesh(new T.PlaneGeometry(.42,1.18),plates);g.position.set(...at(.018,-.275,2.80));g.rotation.y=r;ground.add(g);
     for(const[y,h]of[[3.07,.63],[2.585,.22],[2.322,.21]])box(ground,m.grey,...at(.005,-.275,y),.40,h,.012,r);
     for(const y of[3.42,2.725,2.45,2.20])box(ground,post,...at(0,-.24,y),.46,.035,.035,r);}
+  // Behind it a second post with the plate for buses (its hours are clear in the photograph of December 2020), and at the
+  // kerb a grey post whose round sign is seen from the back.
+  const busPlate=L.sheet(420,640,(c,W,H)=>{
+    c.fillStyle="#e6e7e4";c.fillRect(0,0,W,H);c.fillStyle="#e4b72b";c.fillRect(8,8,W-16,336);c.strokeStyle="#1b1a17";c.lineWidth=8;c.strokeRect(6,6,W-12,H-12);c.fillStyle="#1b1a17";c.fillRect(8,342,W-16,8);
+    c.fillStyle="#2c5296";c.beginPath();c.arc(W/2,104,74,0,7);c.fill();c.strokeStyle="#b32624";c.lineWidth=18;c.beginPath();c.arc(W/2,104,74,0,7);c.stroke();c.beginPath();for(const k of[-1,1]){c.moveTo(W/2-k*52,52);c.lineTo(W/2+k*52,156);}c.stroke();
+    // Bus: body, windows, wheels.
+    c.fillStyle="#1b1a17";c.fillRect(92,214,240,92);c.fillRect(78,258,16,40);c.fillStyle="#e4b72b";for(let i=0;i<5;i++)c.fillRect(104+i*44,226,36,30);c.fillStyle="#1b1a17";for(const x of[146,280]){c.beginPath();c.arc(x,306,20,0,7);c.fill();}
+    const t=(text,x,y,size)=>{c.font=`700 ${size}px ${HEI}`;c.fillText(text,x,y,200);};c.textAlign="center";t("am",138,392,44);t("上午",138,446,50);t("7",304,448,116);c.fillRect(206,464,7,26);t("midnight",138,530,44);t("午夜",138,586,50);t("12",304,592,116);});
+  {const[x,z]=pole(22.8,-1.36,2.95,.04,post),r=turn(.97,.2),at=(o,s,y)=>[x+Math.sin(r)*o+Math.cos(r)*s,y,z+Math.cos(r)*o-Math.sin(r)*s];
+    const g=new T.Mesh(new T.PlaneGeometry(.42,.64),busPlate);g.position.set(...at(.016,-.255,2.72));g.rotation.y=r;ground.add(g);box(ground,m.grey,...at(.003,-.255,2.72),.42,.64,.014,r);for(const y of[2.5,2.95])box(ground,post,...at(0,-.13,y),.24,.035,.03,r);}
+  {const[x,z]=pole(24.05,-.02,2.75,.04),r=turn(1,.1),g=new T.Mesh(new T.CylinderGeometry(.30,.30,.012,32).rotateX(Math.PI/2),m.grey);g.position.set(x-Math.sin(r)*.05,2.62,z-Math.cos(r)*.05);g.rotation.y=r;ground.add(g);for(const y of[2.5,2.75])box(ground,m.grey,x-Math.sin(r)*.035,y,z-Math.cos(r)*.035,.30,.03,.02,r);}
   // Street name: white plate with a black arrow end on a white post by the gate.
   {const[x,z]=pole(5.35,-13.95,2.62,.04,m.white),r=turn(...L.TN),g=new T.Mesh(new T.PlaneGeometry(1.02,.34),L.sheet(1024,341,(c,W,H)=>{
       c.clearRect(0,0,W,H);c.fillStyle="#17181a";c.beginPath();c.moveTo(6,6);c.lineTo(W-90,6);c.lineTo(W-6,H/2);c.lineTo(W-90,H-6);c.lineTo(6,H-6);c.fill();
@@ -128,10 +139,11 @@ window.luiSengChunStreet=L=>{
   {const w=wall([-.28,-2.95],[-.28,-.35]);w.box(ground,m.timber,0,w.w,3.62,3.86,-.09,.09);for(const[a,b]of[[.28,.85],[2.32,1.75]])beam(ground,m.timber,w.pt(a,3.1,0),w.pt(b,3.64,0),.10);}
   const clay=new T.MeshStandardMaterial({color:0xa0533a,roughness:.9});shade(clay,"clay2","outgoingLight*=.78+.35*hsValue(hkPos.xz*13.+hkPos.y*9.);");
   const plants=window.HK_PROPS.garden({group:ground,seed:"lui-seng-chun-street"});
-  for(const[u,v,h]of[[-.75,-.95,1.7],[-1.1,-1.75,1.35],[-1.5,-.8,1.2],[-1.0,-2.6,1.5]]){const[x,z]=xz(u,v);tube(ground,clay,x,G+.17,z,.15,.34,.20,18);plants.broadleaf(x,G+.3,z,h,{kind:"shrub",spread:h*.62,seed:u*9});}
+  // The way through stays clear: the pots stand in one row against the wall on the right.
+  for(const[u,v,h]of[[-.72,-3.30,1.55],[-1.35,-3.36,1.25],[-1.95,-3.40,1.45]]){const[x,z]=xz(u,v);tube(ground,clay,x,G+.17,z,.15,.34,.20,18);tube(ground,clay,x,G+.33,z,.215,.05,.215,18);plants.broadleaf(x,G+.3,z,h,{kind:"shrub",spread:h*.5,seed:u*9});}
   // A tall clipped hedge on the wall of the next lot, two air conditioners and a green awning above it (SS2_05, refs 11).
   {const r=hk.rng(115),V=(a,b,c)=>new T.Vector3(a,b,c),[nx,nz]=[-L.C,L.S];
-    for(let i=0;i<1150;i++){const u=-.62-r()*4.2,h=.2+2.25*Math.pow(r(),.85),top=2.25+.35*hk.rng(Math.floor(u*4)+99)();if(h>top)continue;const bulge=.36+.22*Math.sin(u*3.1+h*2.2)+.14*r(),[x,z]=xz(u,-3.9+bulge);
+    for(let i=0;i<620;i++){const u=-.62-r()*2.1,h=.2+2.25*Math.pow(r(),.85),top=2.25+.35*hk.rng(Math.floor(u*4)+99)();if(h>top)continue;const bulge=.36+.22*Math.sin(u*3.1+h*2.2)+.14*r(),[x,z]=xz(u,-3.9+bulge);
       plants.clip(V(x,G+h,z),V(nx*(.8+r()*.4),.25+r()*.4,nz*(.8+r()*.4)).normalize(),.30+.2*r(),(.34+.42*h/2.4)*(.7+.6*r()),r,r()<.1?.6:0);}}
   plants.plant("street");
 
@@ -163,12 +175,27 @@ window.luiSengChunStreet=L=>{
   // Clockwise in (u,v), so that every wall faces out.
   const lai=L.LAI;
   block(lai,.02,43,tower,L.neighbour);
-  const low=new T.MeshStandardMaterial({color:0x8d8b86,roughness:.95});shade(low,"low",L.HOLD+`vec3 n=lsN;vec2 q=lsFace(hkPos,n);outgoingLight*=(.72+.3*hsValue(q*.6)+.12*hsValue(q*5.))*(1.-.3*smoothstep(.5,.9,hsValue(vec2(q.x*6.,q.y*.3))));`);
+  const low=new T.MeshStandardMaterial({color:0x8d8b86,roughness:.95});shade(low,"low",L.HOLD+`vec3 n=lsN;vec2 q=lsFace(hkPos,n);float fw=lsFine(q);
+    vec2 j=abs(fract(q/vec2(2.35,1.32)+.3)-.5)*vec2(2.35,1.32);float seam=min(j.x,j.y);
+    float k=.78+.20*hsValue(q*.6)+.10*hsValue(q*5.)+(1.-smoothstep(.003,.014,fw))*(.10*(hsValue(q*48.)-.5)+.08*(hsValue(q*113.)-.5));
+    k*=1.-.16*(1.-smoothstep(.006,.016+fw,seam))*min(1.,.02/fw);k*=1.+.07*step(.6,hsHash(floor(q/vec2(2.35,1.32)+.3)));
+    float run=smoothstep(.55,.85,hsValue(vec2(q.x*6.,3.))*.6+hsValue(vec2(q.x*19.,q.y*.4))*.4)*smoothstep(.6,3.9,hkPos.y);k*=1.-.34*run*step(abs(n.y),.6);
+    outgoingLight*=k*mix(vec3(1.),vec3(.88,.86,.80),smoothstep(.9,.0,hkPos.y)*.8);`);
   block([[-9.2,-3.95],[-.32,-3.95],[-.32,-16.6],[-5.6,-20.7],[-9.2,-20.7]],.02,4.05,low);
   {const w=wall([-9.0,-3.95],[-.4,-3.95]),green=new T.MeshStandardMaterial({color:0x3c6b58,roughness:.85,side:T.DoubleSide});shade(green,"awning","outgoingLight*=.72+.4*hsValue(vec2(dot(hkPos.xz,vec2(5.,5.)),hkPos.y*2.));");
+    // A small open shop: dark recess under a blank sign board, goods on racks at both sides, counter, striped sun blind.
+    w.quad(ground,m.dark,3.95,6.55,.12,2.62,.012);for(const[a,b]of[[3.85,3.98],[6.52,6.65]])w.box(ground,m.white,a,b,.05,2.75,0,.12);
+    w.box(ground,m.white,3.85,6.65,2.62,3.12,0,.20);w.box(ground,m.steel,3.85,6.65,2.60,2.64,.0,.22);w.box(ground,m.grey,3.80,6.70,.05,.13,0,.35);
+    {const goods=[0x9a5b3a,0xc9b98a,0x6d7f4a,0xb8a27a,0x7a3c2c].map((hex,i)=>{const x=new T.MeshStandardMaterial({color:hex,roughness:.8});shade(x,"goods"+i,"outgoingLight*=(.55+.5*hsHash(floor(hkPos.xz*9.)+floor(hkPos.y*7.)))*.8;");return x;}),q=hk.rng(119);
+      for(const[a,b,d]of[[4.02,4.95,.42],[5.62,6.48,.42]])for(let j=0;j<5;j++){const y=.20+j*.42;w.box(ground,m.steel,a,b,y,y+.03,.02,d);for(const e of[a,b-.03])w.box(ground,m.steel,e,e+.03,.13,2.2,d-.03,d);for(let i=0;i<5;i++){const e=a+.05+i*(b-a-.08)/5,hh=.14+q()*.18;w.box(ground,goods[Math.floor(q()*5)],e,e+(b-a)/5-.04,y+.03,y+.03+hh,.06,d-.08-q()*.08);}}
+      w.box(ground,m.timber,5.02,5.55,.13,.92,.02,.30);
+      const blind=L.sheet(512,128,(c,W,H)=>{for(let i=0;i<16;i++){c.fillStyle=i%2?"#d9dcdc":"#4d77a3";c.fillRect(i*32,0,32,H);}c.fillStyle="rgba(60,55,50,.18)";for(let i=0;i<40;i++)c.fillRect(q()*W,0,2+q()*9,H);},{rough:.9});blind.side=T.DoubleSide;
+      quad(ground,blind,w.pt(.3,2.62,1.25),w.pt(3.7,2.62,1.25),w.pt(3.7,3.05,.05),w.pt(.3,3.05,.05));for(const e of[.32,3.68])beam(ground,m.steel,w.pt(e,2.63,1.22),w.pt(e,2.25,.03),.025);}
     for(const y of[2.72,3.36]){w.box(ground,m.white,7.35,8.15,y-.27,y+.27,.02,.36);w.box(ground,m.iron,7.42,7.86,y-.21,y+.21,.36,.375);}
     quad(ground,green,w.pt(1.0,3.35,1.0),w.pt(7.1,3.35,1.0),w.pt(7.1,3.85,.02),w.pt(1.0,3.85,.02));quad(ground,green,w.pt(1.0,3.12,1.0),w.pt(7.1,3.12,1.0),w.pt(7.1,3.35,1.0),w.pt(1.0,3.35,1.0));
     w.box(ground,m.steel,.3,3.6,.05,2.85,.0,.04);for(let i=0;i<22;i++)w.box(ground,m.steel,.34,3.56,.12+i*.12,.17+i*.12,.04,.055);w.box(ground,m.grey,.2,3.7,2.85,3.05,.0,.14);}
+  // Pipes on the side of the low block towards the yard.
+  {const w=wall([-.32,-3.95],[-.32,-16.6]),face=(s,t)=>w.pt(s,0,t);for(const[s,q,y1]of[[7.4,.05,4.0],[8.9,.035,3.6],[9.15,.035,4.0]])for(const t of[.08]){const[x,,z]=face(s,t);tube(ground,m.grey,x,y1/2+.06,z,q,y1,q,10);for(let y=.8;y<y1;y+=1.4)tube(ground,m.grey,x,y,z,q*1.4,.06,q*1.4,10);}}
   const pipeMat=m.white,duct=(u,v,y0=4,y1=42,r=.065)=>{const[x,z]=xz(u,v);tube(L.neighbour,pipeMat,x,(y0+y1)/2,z,r,y1-y0,r,10);};
   for(const[u,v]of[[-1.72,-8.2],[-1.70,-10.9],[-1.55,-11.2],[-.20,-11.65],[-1.7,-15.3],[-1.72,-17.2],[-3.9,-7.47]])duct(u,v);
   const ac=new T.MeshStandardMaterial({color:0xc4c3bc,roughness:.7}),r=hk.rng(232);shade(ac,"ac",`vec2 q=lsFace(hkPos,lsN);outgoingLight*=(.72+.3*hsValue(q*3.))*(.8+.2*step(.35,fract(hkPos.y*24.)));`);

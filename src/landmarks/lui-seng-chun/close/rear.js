@@ -58,8 +58,10 @@ window.luiSengChunRear=L=>{
   // ---- Steel stair: faceted landings with leaning glass, two flights to each storey beside the party wall.
   const glass=new T.MeshStandardMaterial({color:0x8fa3ab,roughness:.2,transparent:true,depthWrite:false,side:T.DoubleSide});
   L.shade(glass,"stairglass",`vec3 n=lsN,ray=hsRay();if(dot(n,ray)>0.)n=-n;vec2 q=lsFace(hkPos,n);
-    float fr=.13+.75*pow(1.-abs(dot(n,ray)),3.);vec3 mir=hsSoft(hkPos,reflect(ray,n),.05);
-    float a=clamp(.66+fr*.4,0.,.95);outgoingLight=(vec3(.135,.160,.175)*.8*mix(1.,.25,lsNight)+mir*fr*hkStrength*(1.-.8*lsNight))/a*(.92+.12*hsValue(q*.9));diffuseColor.a=a;`);
+    // Clear sheets, a little grey-green, with a light bloom of dust low down.
+    float fr=.07+.80*pow(1.-abs(dot(n,ray)),3.);vec3 mir=hsSoft(hkPos,reflect(ray,n),.03);
+    float dust=.10*hsValue(q*vec2(1.3,.6))*smoothstep(1.5,.0,fract(hkPos.y/3.9)*3.9);
+    float a=clamp(.36+dust+fr*.62,0.,.93);outgoingLight=(vec3(.092,.118,.112)*.55*mix(1.,.25,lsNight)+vec3(.30,.32,.31)*dust*.6+mir*fr*hkStrength*(1.-.8*lsNight))/a*(.95+.08*hsValue(q*.9));diffuseColor.a=a;`);
   const soffit=new T.MeshStandardMaterial({color:0x5c5a58,roughness:.5,metalness:.2,side:T.DoubleSide});
   L.shade(soffit,"ribbed",`vec2 w=lsUV(hkPos);float g=fract(w.x/.125);outgoingLight*=(.42+.34*smoothstep(.0,.25,g)*(1.-smoothstep(.7,.95,g)))*(1.+lsNight*.6);`);
   const OUT=[[4.2,-7.40],[4.35,-11.6],[2.75,-11.1],[2.45,-14.0],[.28,-14.75]],IN_=[[.28,-13.75],[2.05,-13.75],[2.05,-10.2],[1.98,-7.45]];
@@ -96,8 +98,9 @@ window.luiSengChunRear=L=>{
   const letters=(g,w,s0,s1,y0,y1,t,set,step=.022)=>{for(const[mt,i]of set)w.quad(g,mt,s0,s1,y0,y1,t+i*step);};
   letters(body,fin,2.02,2.62,7.40,17.36,.03,word(128,2048,(c,W)=>{c.font=`900 116px ${HEI}`;[..."香港浸會大學中醫藥學院雷生春堂"].forEach((k,i)=>c.fillText(k,W/2,70+i*136.4));}));
   letters(body,fin,1.05,2.02,16.20,17.25,.03,word(512,560,(c)=>{c.lineWidth=34;c.lineJoin="miter";
-    // An open book: folded page behind, upright page with its two inner strokes.
-    c.beginPath();c.moveTo(210,150);c.lineTo(60,150);c.lineTo(60,470);c.lineTo(330,470);c.lineTo(440,520);c.lineTo(440,420);c.stroke();c.strokeRect(200,50,230,330);c.lineWidth=30;c.beginPath();c.moveTo(265,110);c.lineTo(265,320);c.moveTo(265,125);c.lineTo(365,125);c.lineTo(365,305);c.lineTo(265,305);c.moveTo(265,215);c.lineTo(365,215);c.stroke();}));
+    // An open book, solid metal: the folded page behind with a cut between it and the upright page, whose centre is open.
+    c.beginPath();c.moveTo(40,128);c.lineTo(180,128);c.lineTo(180,404);c.lineTo(342,404);c.lineTo(462,470);c.lineTo(462,548);c.lineTo(330,488);c.lineTo(40,488);c.fill();
+    c.fillRect(200,24,262,360);c.globalCompositeOperation="destination-out";c.fillRect(246,72,170,34);c.fillRect(246,138,40,186);c.fillRect(246,290,170,34);c.fillRect(376,138,40,152);c.fillRect(310,150,42,112);c.globalCompositeOperation="source-over";}));
 
   // ---- Yard: paving, sliding gates, lettered portal, trees in their beds.
   const yard=wall(IN[3],[0,-17.1]);
@@ -120,18 +123,30 @@ window.luiSengChunRear=L=>{
   L.shade(soil,"litter","vec2 w=lsUV(hkPos);float a=hsHash(floor(w*vec2(17.,23.)+hsValue(w*9.)*2.)),b=hsValue(w*41.);outgoingLight*=(.55+.9*a*b)*mix(vec3(1.),vec3(1.5,1.05,.7),step(.7,a))*lsDay(hkPos,vec3(0.,1.,0.));");
   slab(ground,m.kerb,P(bed),G,.16);flat(ground,soil,bed.map(([u,v])=>[u+(6.2-u)*.07,v+(-10.3-v)*.07]),G+.17);
   const leafy=(name,colour)=>{const g=window.HK_PROPS.garden({group:ground,seed:"lui-seng-chun-"+name});return{...g,done(){g.plant(name);ground.traverse(o=>{if(o.name==="garden_"+name+"_leaves")o.material.color.setRGB(...colour);});}};};
-  const dark=leafy("fig",[.60,.74,.60]),mango=leafy("mango",[1.75,1.12,.95]);
-  const tree=(g,u,v,h,o)=>{const[x,z]=xz(u,v);g.broadleaf(x,G+.1,z,h,o);};
-  // First tree: several stems and a dense, uneven crown of small leaves with sprigs that break its outline.
-  {const g=dark,[x,z]=xz(6.3,-10.3),r=hk.rng(1190),V=(a,b,c)=>new T.Vector3(a,b,c),R=2.05,H=2.75,cy=4.75;
-    for(let k=0;k<6;k++){const a=k*1.05+r(),q=.5+r()*.7;g.limb([V(x+(r()-.5)*.4,G,z+(r()-.5)*.4),V(x+Math.cos(a)*q*.5,2.2+r()*.6,z+Math.sin(a)*q*.5),V(x+Math.cos(a)*q*1.5,4.3+r(),z+Math.sin(a)*q*1.5)],.07,.02,6,[.5,.46,.42]);}
-    for(let i=0;i<2100;i++){const yy=1-2*(i+.5)/2100,a=i*2.399963,s=Math.sqrt(1-yy*yy),d=V(Math.cos(a)*s,yy,Math.sin(a)*s);
-      const lump=g.noise3(d.x*2.6+4,d.y*2.6,d.z*2.6,17),fine=g.noise3(d.x*6+1,d.y*6,d.z*6,23);if(fine<.24)continue;
-      const k=(.50+.78*lump)*(r()<.35?.55+.4*r():.92+.22*r());
-      g.clip(V(x+d.x*R*k,cy+d.y*H*k,z+d.z*R*k),d,.34+.26*r(),(.62+.55*Math.max(0,d.y+.3))*(.35+.75*k)*(.8+.4*r()),r,r()<.15?.9:0);}}
-  tree(dark,6.3,-10.3,7.7,{kind:"olive",spread:3.9,base:.26,seed:4});
-  tree(mango,3.75,-13.25,9.4,{kind:"big",spread:4.3,base:.30,stems:3,seed:12});
-  for(const[u,v,h]of[[7.0,-10.0,.7],[5.6,-11.0,.6],[5.4,-9.7,.8]]){const[x,z]=xz(u,v);mango.clump(x,G+.17,z,"big",h,{count:4,seed:u*7});}
-  dark.done();mango.done();
+  const V=(a,b,c)=>new T.Vector3(a,b,c),dark=leafy("fig",[1.0,.92,.78]),long=leafy("longleaf",[1.55,1.22,.80]);
+  // Left tree: several stems and an uneven crown of small dark leaves with holes in it; it leans out over the gate.
+  {const g=dark,[x,z]=xz(6.3,-10.3),[ox,oz]=[xz(7,-11.2)[0]-xz(6.3,-10.3)[0],xz(7,-11.2)[1]-xz(6.3,-10.3)[1]],r=hk.rng(1190),R=2.15,H=2.75,cy=4.75;
+    for(let k=0;k<7;k++){const a=k*.9+r(),q=.5+r()*.7,lean=.55*r();g.limb([V(x+(r()-.5)*.4,G,z+(r()-.5)*.4),V(x+Math.cos(a)*q*.5+ox*lean*.4,2.2+r()*.6,z+Math.sin(a)*q*.5+oz*lean*.4),V(x+Math.cos(a)*q*1.5+ox*lean,4.3+r(),z+Math.sin(a)*q*1.5+oz*lean),V(x+Math.cos(a+.5)*q*2.1+ox*lean,5.4+r()*1.2,z+Math.sin(a+.5)*q*2.1+oz*lean)],.075,.014,6,[.50,.45,.40]);}
+    for(let i=0;i<2300;i++){const yy=1-2*(i+.5)/2300,a=i*2.399963,s=Math.sqrt(1-yy*yy),d=V(Math.cos(a)*s,yy,Math.sin(a)*s);
+      const lump=g.noise3(d.x*2.4+4,d.y*2.4,d.z*2.4,17),hole=g.noise3(d.x*4.2+1,d.y*4.2,d.z*4.2,23);if(hole<.40&&r()<.92)continue;
+      const k=(.42+.92*lump)*(r()<.35?.50+.45*r():.90+.26*r());
+      g.clip(V(x+d.x*R*k+ox*.55,cy+d.y*H*k,z+d.z*R*k+oz*.55),d,.26+.24*r(),(.80+.42*Math.max(0,d.y+.3))*(.45+.62*k)*(.8+.4*r()),r,r()<.15?.9:0);}}
+  // Right tree: one bent stem that forks low, few branches, long smooth leaves standing in rosettes at the tips.
+  {const g=long,[x,z]=xz(3.95,-13.55),r=hk.rng(232),tips=[],bark=[.56,.45,.35],leaf=(()=>{const n=5,p=[],uv=[],ix=[];for(let i=0;i<=n;i++){const t=i/n,w=.42*Math.pow(Math.sin(Math.PI*Math.min(1,.04+t*.94)),.8)*(1-.25*t);for(const s of[-1,0,1]){p.push(s*w*.27,t,-.16*t*t+(s?.035:0));uv.push(.5+s*.5,t);}if(i<n)for(const k of[0,1]){const a=i*3+k;ix.push(a,a+1,a+4,a,a+4,a+3);}}const q=new T.BufferGeometry();q.setAttribute("position",new T.Float32BufferAttribute(p,3));q.setAttribute("uv",new T.Float32BufferAttribute(uv,2));q.setIndex(ix);q.computeVertexNormals();return q;})();
+    const leafMat=[[0x7c9a3c,"a"],[0xa3b750,"b"],[0x5f8034,"c"]].map(([hex,key])=>{const mt=new T.MeshStandardMaterial({color:hex,roughness:.45,side:T.DoubleSide});mt.defines={...mt.defines,USE_UV:""};L.shade(mt,"longleaf-"+key,`outgoingLight*=.80+.34*vUv.y;outgoingLight=mix(outgoingLight,outgoingLight*vec3(1.35,1.32,1.0),(1.-smoothstep(.02,.07,abs(vUv.x-.5)))*.6);outgoingLight+=diffuseColor.rgb*.14*hkStrength;`);return mt;});
+    const branch=(p,d,l,w,depth)=>{const q=[p.clone()];let v=d.clone().normalize();for(let i=0;i<4;i++){v.add(V((r()-.5)*.42,(r()-.32)*.34,(r()-.5)*.42)).normalize();q.push(q.at(-1).clone().addScaledVector(v,l/4));}
+      g.limb(q,w,w*(depth?.55:.4),depth>1?9:6,bark);if(!depth){tips.push([q.at(-1),v.clone()],[q[3].clone().addScaledVector(V(r()-.5,.3,r()-.5),.35),v.clone()],[q[1].clone().addScaledVector(V(r()-.5,.4,r()-.5),.4),v.clone()],[q[2].clone().addScaledVector(V(r()-.5,.4,r()-.5),.3),v.clone()]);return;}
+      const n=depth>1?3:3;for(let i=0;i<n;i++){const a=i*2.1+r()*1.4;branch(q[i?q.length-1-(i%2):q.length-1],v.clone().multiplyScalar(.75).add(V(Math.cos(a)*.8,.28+.3*r(),Math.sin(a)*.8)),l*(.70+.2*r()),w*.58,depth-1);}};
+    g.limb([V(x,G,z),V(x+.16,1.2,z-.10),V(x-.05,2.3,z+.06),V(x+.14,3.1,z+.16)],.105,.085,10,bark);
+    for(let i=0;i<5;i++){const a=i*1.26+.4;branch(V(x+.14,3.05,z+.16),V(Math.cos(a)*.62,1,Math.sin(a)*.62),1.55+.4*r(),.066,2);}
+    const up=V(0,1,0);for(const[p,d]of tips){const n=7+Math.floor(r()*4),c=r()*7,axis=d.clone().add(V(0,.7,0)).normalize();for(let i=0;i<n;i++){const a=c+i*2.39996,side=V(Math.cos(a),0,Math.sin(a)),dir=axis.clone().multiplyScalar(.50+.25*r()).addScaledVector(side,.85).normalize(),l=.25+.15*r();
+      const zz=axis.clone().addScaledVector(dir,-axis.dot(dir)).normalize(),xx=dir.clone().cross(zz).normalize(),qn=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(xx,dir,zz));kit.emit(ground,leafMat[(i+n)%3],leaf,p.x,p.y,p.z,l*1.05,l,l,qn);}}
+  }
+  for(const[u,v,h]of[[7.0,-10.0,.7],[5.6,-11.0,.6],[5.4,-9.7,.8]]){const[x,z]=xz(u,v);long.clump(x,G+.17,z,"big",h,{count:4,seed:u*7});}
+  dark.done();long.done();
+  // Two bronze figures on the paving beside the bed: a physician feels the pulse of a seated man.
+  {const[x,z]=xz(4.45,-10.05);kit.emit(ground,L.figureMetal,window.luiSengChunSeatedFigures(T),x,G+.012,z,1,1,1,turn(-1,-.25));}
+  // The plain wall by the yard: grey concrete with render seams, lift joints, rain marks and a few pipes; the inside is paler.
+  for(const[s,y0,y1,q]of[[9.62,.12,3.1,.022],[10.0,.12,2.7,.03]]){const p=yard.pt(s,0,.18);tube(base,m.grey,p[0],(y0+y1)/2,p[2],q,y1-y0,q,10);}
   return{};
 };

@@ -44,7 +44,21 @@ window.buildTheHendersonCloseDetails = function({ T, root, hk, atlas, groups, ma
       vec2 j=(1.-smoothstep(vec2(.002),vec2(.005)+fw,d))*vec2(.005)/(vec2(.005)+fw*.6);
       return vec3(tone,min(v,1.),max(j.x,j.y));
     }`;
-  const shared = { mountSculpt, stainlessMat, reflections, glassRailMat, lettering, MARBLE };
+  // A counter or bench: a bent bar with round ends, every edge softened.
+  function pebble(points, half, height, y, bevel = 0.06) {
+    const curve = new T.CatmullRomCurve3(points.map(([x, z]) => new T.Vector3(x, 0, z)), false, "centripetal"), n = Math.max(6, Math.round(curve.getLength() / 0.16)), ring = [], back = [];
+    for (let i = 0; i <= n; i++) {
+      const p = curve.getPointAt(i / n), t = curve.getTangentAt(i / n), l = Math.hypot(t.x, t.z), nx = -t.z / l * half, nz = t.x / l * half;
+      ring.push([p.x + nx, p.z + nz]); back.unshift([p.x - nx, p.z - nz]);
+      if (i === 0 || i === n) {
+        const end = Array.from({ length: 9 }, (_, k) => { const a = Math.PI * (k + 1) / 10, e = i ? 1 : -1; return [p.x + e * (nx * Math.cos(a) + t.x / l * half * Math.sin(a)), p.z + e * (nz * Math.cos(a) + t.z / l * half * Math.sin(a))]; });
+        if (i) ring.push(...end); else back.end = end;
+      }
+    }
+    const shape = new T.Shape([...ring, ...back, ...back.end].map(([x, z]) => new T.Vector2(x, -z)));
+    return new T.ExtrudeGeometry(shape, { depth: height - bevel * 2, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 4 }).rotateX(-Math.PI / 2).translate(0, y + bevel, 0);
+  }
+  const shared = { mountSculpt, pebble, stainlessMat, reflections, glassRailMat, lettering, MARBLE };
   const parts = ["buildTheHendersonTower", "buildTheHendersonPodium", "buildTheHendersonGrounds"]
     .map(name => window[name]({ T, root, hk, atlas, groups, mats, math, petals, shared }));
   return { setNight(isNight) { for (const part of parts) if (part && part.setNight) part.setNight(isNight); } };

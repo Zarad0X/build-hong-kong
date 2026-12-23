@@ -100,8 +100,9 @@ window.buildTheHendersonGroundLobby = function(ctx) {
   glassMesh.renderOrder = 2; podium.add(glassMesh);
   // Black silicone joints; the fins behind are clear and all but vanish.
   for (let s = 0.2; s < full - 0.5; s += PANE) {
+    const door = doorAt.some(d => Math.abs(d - s) < 1.08);
     const p = at(wall, s), turn = -Math.atan2(p.nz, p.nx);
-    put(box(0.02, 4.4, 0.022, p.x, 2.24, p.z, turn), m.dark, podium, false);
+    put(door ? box(0.02, 1.66, 0.022, p.x, 3.59, p.z, turn) : box(0.02, 4.4, 0.022, p.x, 2.24, p.z, turn), m.dark, podium, false);
   }
   put(strip(wall, 0.03, 0.02, 0.03, 0.07), m.dark, podium, false);
   put(strip(wall, 0.03, 0.07, -0.03, 0.07), m.dark, podium, false);
@@ -181,13 +182,8 @@ window.buildTheHendersonGroundLobby = function(ctx) {
     vec3 mn=hdAxis(inverseTransformDirection(normal,viewMatrix));
     float v=hdValue(hkPos.xz*3.+hkPos.y*2.),w=1.-smoothstep(0.,.08,abs(hdValue(hkPos.zy*2.1+v)-.5));
     outgoingLight=vec3(.33,.31,.275)*(.52+.42*max(mn.y,0.)+.18*max(mn.x,0.))*(.94+.1*v)*(1.-.12*w);`);
-  const rounded = (points, half, h, y = 0.05, bevel = 0.06) => {
-    const line = path(points, 0.18), outline = [...line.map(p => [p.x + p.nx * half, p.z + p.nz * half])], cap = (p, sign) => { for (let i = 1; i < 8; i++) { const a = Math.PI * i / 8, tx = p.nz * sign, tz = -p.nx * sign; outline.push([p.x + sign * p.nx * half * Math.cos(a) + tx * half * Math.sin(a), p.z + sign * p.nz * half * Math.cos(a) + tz * half * Math.sin(a)]); } };
-    cap(line.at(-1), 1); for (const p of [...line].reverse()) outline.push([p.x - p.nx * half, p.z - p.nz * half]); cap(line[0], -1);
-    return new T.ExtrudeGeometry(new T.Shape(outline.map(([x, z]) => new T.Vector2(x, -z))), { depth: h - bevel * 2, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 4 }).rotateX(-Math.PI / 2).translate(0, y + bevel, 0);
-  };
-  put(rounded([[3.7, -8.2], [4.5, -6.2], [4.8, -4]], 0.3, 1.05), paleStone);
-  for (const line of [[[4.9, 1.4], [5.05, 2.4], [4.95, 3.4]], [[4.9, 4.4], [4.8, 5.4], [4.5, 6.3]], [[1.6, -11.6], [2.4, -11], [3, -10.2]]]) put(rounded(line, 0.24, 0.42), paleStone);
+  put(shared.pebble([[3.7, -8.2], [4.5, -6.2], [4.8, -4]], 0.3, 1.05, 0.05), paleStone);
+  for (const line of [[[4.9, 1.4], [5.05, 2.4], [4.95, 3.4]], [[4.9, 4.4], [4.8, 5.4], [4.5, 6.3]], [[1.6, -11.6], [2.4, -11], [3, -10.2]]]) put(shared.pebble(line, 0.24, 0.42, 0.05), paleStone);
 
   // ---- South end: steel jamb, two bronze leaves with long bowed pulls, a fern trough over their head,
   // and a wall of brushed gold-brown metal round them (2024-09).

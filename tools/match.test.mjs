@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {aspects,blankMatch,checkMatch,dateKey,edgeMap,edgeScore,likely,modelEdges,noteSection,openRound,openSigns,outdated,photosFor,readDiffs,recurring,search,stale,unjudged,upgradeMatch,verdicts,withSection,wording} from "./match-core.mjs";
+import {aspects,blankMatch,checkMatch,dateKey,edgeMap,edgeScore,likely,modelEdges,noteSection,openRound,openSigns,outdated,photosFor,readDiffs,recurring,search,stale,takenOn,unjudged,upgradeMatch,verdicts,withSection,wording} from "./match-core.mjs";
 
 // A synthetic photograph: a light box with a darker inner panel on a dark ground, plus a
 // distracting post and some grain, as any photograph has. The "model" is the same box rendered as depth: the panel stands a metre
@@ -63,6 +63,8 @@ test("dates from Commons become sortable keys, and old photographs are flagged",
   assert.equal(dateKey("2025-11-15 10:02"),"2025-11-15");
   assert.equal(dateKey("Taken on 3 July 2007"),"2007");
   assert.equal(dateKey("unknown"),"");
+  assert.equal(dateKey(takenOn("Taken on 1 March 2015")),"2015");
+  assert.equal(takenOn("2022-12-17 17:14:02"),"2022-12-17");
   assert(stale("2007-10-06","2025-11")&&!stale("2024-01-01","2025-11")&&!stale("","2025"));
   const m=blankMatch("place",index);
   assert.equal(m.state,"2025-11");assert.equal(m.round,1);assert.equal(m.photos["02.jpg"].relevant,null);

@@ -171,6 +171,10 @@ export function dateKey(taken){
   return s.match(/\b(1[89]\d{2}|20\d{2})\b/)?.[1]??"";
 }
 
+// What to keep of a Commons date: the day of a timestamp, or the words of a written date, whose
+// year often comes last ("Taken on 1 March 2015").
+export const takenOn=text=>/^\d{4}/.test(text)?text.slice(0,10):text.slice(0,40);
+
 export function blankMatch(id,photos){
   return {id,state:photos.map(p=>dateKey(p.taken)).filter(Boolean).sort().at(-1)?.slice(0,7)??"",round:1,builder:"",reviews:[],
     photos:Object.fromEntries(photos.map(p=>[p.file,{relevant:null}])),findings:[]};

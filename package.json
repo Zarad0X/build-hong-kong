@@ -26,6 +26,7 @@
     "outline": "node tools/landmark.mjs outline",
     "studio": "node tools/studio.mjs",
     "hybrid": "node tools/hybrid.mjs",
+    "props": "node tools/props.mjs",
     "test": "node --test \"tools/*.test.mjs\"",
     "budget": "node tools/budget.mjs",
     "index": "node tools/research-index.mjs",

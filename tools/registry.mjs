@@ -9,6 +9,11 @@
 //   close/*.js      scripts only the close exterior and the viewer need; loaded on demand
 // Nothing outside that folder needs editing to add a landmark. The page receives the
 // register as a generated script, registry.js, which lists every entry and its scripts.
+//
+// Shared street props (trees, buses; docs/props.md) are loaded the same way: a landmark lists
+// the kinds it uses in landmark.json, "props": ["tree"], and the loader fetches
+// src/shared/props/core.js and <kind>.js with its map scripts, and <kind>-*.js with its close
+// scripts. Nothing from props/ is in the page's shared bundle.
 import {access, readFile, readdir} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import path from "node:path";
@@ -16,6 +21,7 @@ import path from "node:path";
 export const root=fileURLToPath(new URL("../",import.meta.url));
 export const source=path.join(root,"src");
 export const landmarksDir=path.join(source,"landmarks");
+export const propsDir=path.join(source,"shared","props");
 export const slug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const tiers=["map","close"];
 // Names the atlas already uses for something else: district ids, model details, the default view.
@@ -28,6 +34,20 @@ const scriptName=/^[a-z0-9][a-z0-9.-]*\.js$/;
 async function listScripts(folder){
   const names=await readdir(folder).catch(()=>[]);
   return names.filter(name=>name.endsWith(".js")).sort();
+}
+
+// The prop kinds and their scripts, as paths relative to src/: {kind: {map: [...], close: [...]}}.
+// core.js comes first in every kind's map list; the loader fetches it once.
+export async function loadProps(){
+  const names=(await readdir(propsDir).catch(()=>[])).filter(name=>name.endsWith(".js")).sort();
+  const kinds={};
+  for(const name of names){
+    const kind=/^([a-z]+)\.js$/.exec(name)?.[1];
+    if(!kind||kind==="core") continue;
+    kinds[kind]={map:["shared/props/core.js",`shared/props/${name}`],
+      close:names.filter(other=>other.startsWith(kind+"-")).map(other=>`shared/props/${other}`)};
+  }
+  return kinds;
 }
 
 // Every entry, sorted by `order` (then id), each with `scripts: {map: [...], close: [...]}`
@@ -54,15 +74,17 @@ export async function loadRegistry(){
     Object.defineProperty(places.at(-1),"folder",{value:folder,enumerable:false});
   }
   Object.defineProperty(places,"incomplete",{value:incomplete,enumerable:false});
+  Object.defineProperty(places,"props",{value:await loadProps(),enumerable:false});
   places.sort((a,b)=>(number(a.order)?a.order:Infinity)-(number(b.order)?b.order:Infinity)||String(a.id).localeCompare(String(b.id)));
   return places;
 }
 
 // The script the page loads as registry.js. `rewrite` lets the build swap each
-// landmark's script list for its bundled chunks.
-export function registryScript(places,rewrite=place=>place.scripts){
+// landmark's script list for its bundled chunks; `props` does the same for the prop kinds.
+export function registryScript(places,rewrite=place=>place.scripts,props=places.props??{}){
   const entries=places.map(place=>({...place,scripts:rewrite(place)}));
-  return `// Generated from src/landmarks/*/landmark.json. Do not edit; it is not a file in the repository.\nwindow.HK_LANDMARKS=${JSON.stringify(entries)};\n`;
+  return `// Generated from src/landmarks/*/landmark.json. Do not edit; it is not a file in the repository.\n`+
+    `window.HK_LANDMARKS=${JSON.stringify(entries)};\nwindow.HK_PROP_SCRIPTS=${JSON.stringify(props)};\n`;
 }
 
 // Extra routes for the local server: registry.js is assembled on each request,
@@ -89,6 +111,18 @@ export function viewerLightProblems(light){
   for(const key of ["reach","near","far"]) if(light[key]!==undefined&&!perView(light[key])) problems.push(`"viewerLight.${key}" must be a number, or an object of view id to number with "*" as the default.`);
   if(light.follow!==undefined&&!["xz","xyz"].includes(light.follow)) problems.push(`"viewerLight.follow" must be "xz" or "xyz".`);
   for(const key of ["keyPosition","lightScale"]) if(light[key]!==undefined&&!triple(light[key])) problems.push(`"viewerLight.${key}" must be three numbers.`);
+  return problems;
+}
+
+// Problems with a landmark's "props" list, given the text of its scripts and the known kinds. A kind
+// the scripts call but the list leaves out would never be fetched, and fail only on the page.
+export function propProblems(props,code,kinds){
+  if(props!==undefined&&!(Array.isArray(props)&&props.every(text))) return [`"props" must be a list of prop kinds, for example ["tree"].`];
+  const problems=[];
+  for(const kind of props??[]) if(!kinds.includes(kind)) problems.push(`"props" names "${kind}", which is not a prop kind. Known: ${kinds.join(", ")}. See docs/props.md.`);
+  const called=new Set([...code.matchAll(/HK_PROPS\s*\.\s*([a-z]+)\s*\(/g)].map(match=>match[1]).filter(kind=>kinds.includes(kind)));
+  const missing=[...called].filter(kind=>!(props??[]).includes(kind));
+  if(missing.length) problems.push(`its scripts call HK_PROPS.${missing.join(", HK_PROPS.")} but "props" in landmark.json does not list ${missing.map(kind=>`"${kind}"`).join(", ")}. Add it so the loader fetches the prop.`);
   return problems;
 }
 
@@ -153,6 +187,10 @@ export async function lintRegistry(only){
       if(!(Array.isArray(place.uses)&&place.uses.every(text))) fail(`"uses" must be a list of landmark ids whose scripts this one calls.`);
       else for(const other of place.uses) if(!ids.has(other)||other===id) fail(`"uses" names "${other}", which is not another landmark.`);
     }
+    // Shared props: every kind named must exist, and every kind a script calls must be named.
+    const code=[];
+    for(const script of [...place.scripts.map,...place.scripts.close]) code.push(await readFile(path.join(source,script),"utf8"));
+    for(const problem of propProblems(place.props,code.join("\n"),Object.keys(places.props))) fail(problem);
     // The builder must be defined by one of this landmark's own map-tier scripts.
     if(!text(place.builder)||!/^[A-Za-z_$][\w$]*$/.test(place.builder)) fail(`"builder" must name the function that builds the model, for example "buildBlueHouse".`);
     else{

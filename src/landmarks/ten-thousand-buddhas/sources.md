@@ -15,5 +15,5 @@
 - [韋馱亭近景實景](<https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Skanda_Pavilion_(Hong_Kong).jpg>)
 - [觀音亭與萬佛殿透視實景](<https://commons.wikimedia.org/wiki/File:10_Thousand_Buddhas_Monastery_%E8%90%AC%E4%BD%9B%E5%AF%BA_05.jpg>)
 - [普賢菩薩亭與文殊菩薩亭實景](<https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Samantabhadra_Pavilion_(Hong_Kong).jpg>)
-- [萬佛寺西門金拱門實景](<https://commons.wikimedia.org/wiki/File:10_Thousands_Buddhas_Monastery_%E8%90%AC%E4%BD%9B%E5%A1%94_02.jpg>)
+- [萬佛寺西門金拱門實景](<https://commons.wikimedia.org/wiki/File:10_Thousands_Buddhas_Monastery_%E8%90%AC%E4%BD%9B%E5%AF%BA_02.jpg>)
 - [齋堂與東坡視角實景](<https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery_Vegetarian_Centre.jpg>)

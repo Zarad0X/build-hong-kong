@@ -2,9 +2,9 @@
 
 ## 範圍
 
-香港新界沙田排頭村萬佛山**萬佛寺（Ten Thousand Buddhas Monastery）**依山主建築群及五百羅漢登山天梯（由月溪法師於 1949 年籌建、1957 年落成；萬佛殿與萬佛塔於 2010 年獲古物諮詢委員會評定為香港三級歷史建築，項目編號 H0990／H0991）。模型以中庭六角韋馱亭／觀音亭（OSM `way/1187508633`）為原點（`114.184862, 22.387345`），朝向 `-21.71°` 與主殿萬佛殿軸線對齊（`+Z` 朝南南東 158° 望向萬佛塔與沙田谷，`-Z` 朝北北西 338° 望向萬佛殿與後方翠綠山嶺，`+X` 朝東北東 68° 俯瞰東坡五百羅漢天梯與齋堂）。
+香港新界沙田排頭村萬佛山**萬佛寺（Ten Thousand Buddhas Monastery）**依山主建築群及五百羅漢登山天梯（由月溪法師於 1949 年籌建、1957 年落成；萬佛殿與萬佛塔於 2010 年獲古物諮詢委員會評定為香港三級歷史建築，項目編號 H0990／H0991）。模型以中庭四柱方形韋馱亭／觀音亭（OSM `way/1187508633`）為原點（`114.184862, 22.387345`），朝向 `-21.71°` 與主殿萬佛殿軸線對齊（`+Z` 朝南南東 158° 望向萬佛塔與沙田谷，`-Z` 朝北北西 338° 望向萬佛殿與後方翠綠山嶺，`+X` 朝東北東 68° 俯瞰東坡五百羅漢天梯與齋堂）。
 
-重現 2006–2023 年實景格局：主庭院平台設於抬升山勢台基 `y = 12.0 m` 之上，依中軸由北向南完整呈現**萬佛殿**（雙龍戲珠朱紅立面、東牆金身彌勒佛浮雕與「南無阿彌陀佛」金字、殿內萬佛壁龕與大佛）、三層粉紅圓台**龍耳寶鼎大香爐**、**六角韋馱亭／觀音亭**（背向供奉金身韋馱與白衣觀音）、**九層朱紅六角萬佛塔**（白縫紅磚、九重橘黃琉璃起翹飛簷、48 尊拱龕金佛與塔底金獅羅漢），左右翼列設**東西羅漢廊與十八羅漢閣**、東坡下層**萬佛寺齋堂**，南台兩角設**普賢菩薩亭（六牙白象）**與**文殊菩薩亭（青獅）**，西坡入口設金色**「萬佛寺」拱門**與石階，東坡完整沿山勢盤旋五段之字形**五百金羅漢登山天梯**與東北上山太歲廊。
+重現 2006–2014 年實景格局：主庭院平台設於實心抬升山勢台基 `y = 12.0 m` 之上，依中軸由北向南完整呈現**萬佛殿**（雙龍藍白祥雲朱紅立面、簷上雲端諸佛浮雕、東牆浮雕彌勒佛與六塊巨型「南無阿彌陀佛」金字、凹入紅板門與紅欄杆斜道、殿內萬佛壁龕與大佛）、三層粉紅陶磚圓台**深綠琉璃瓦頂龍耳寶鼎大香爐**、**四柱方形韋馱亭／觀音亭**（四坡微曲攢尖橙瓦頂、波浪藍金龍紋楣樑、彩繪藻井天花、柱頭金人、紅柱金聯、背向供奉金甲韋馱與白衣觀音及配尊）、**九層深紅釉面瓷磚六角萬佛塔**（圓拱佛龕大比例金佛、亮白曲簷底與白色滴水瓦當邊、54 枚掛角風鈴、緊湊紅頂座配細長針狀塔剎、塔前金龍柱香案與塔旁藍金拱門黃遮篷紅樓），左右翼列設**開放式彩繪十八羅漢廊**（兩級台階、白瓷花瓶、紅底簡介牌、功德箱、三足無頂銅爐及波紋鐵皮側房）、**暗紅鋼架波紋頂金像棚**、東坡下層淺鵝黃波紋頂**萬佛寺齋堂**（凹入白框雙開玻璃窗），南台兩角設**普賢菩薩亭（六牙白象）**與**文殊菩薩亭（青獅）**配飛天彩繪平頂與歇山脊獸，西坡設金色**「萬佛寺」拱門**與石階，東坡完整沿山勢盤旋五段之字形**五百羅漢登山天梯**（左金羅漢、右彩繪太歲坐像及像間灌木）、長方盆雲片榕樹盆景與高聳南洋杉。
 
 鄰界與退讓：模型南界止於 `z = 45.8 m`，與以南寶福山北緣建築（`way/1187862804`，`z >= 49.0 m`）保留淨空零重疊；最近已建地標為沙田馬場（約 2.73 km 東北）及黃大仙祠（約 5.03 km 南）。高層遠山獨立殿群（玉皇殿、準提殿、觀音殿等距主殿東北逾 65–145 米且隱於密林中）不納入本單體範圍，僅以東北上山太歲廊與林坡銜接。
 
@@ -26,7 +26,7 @@
 | 觀音亭與萬佛殿透視實景 | https://commons.wikimedia.org/wiki/File:10_Thousand_Buddhas_Monastery_%E8%90%AC%E4%BD%9B%E5%AF%BA_05.jpg | 六角亭南面紅底金字「觀音亭」匾、白衣綠帶金面坐姿望海觀音、亭前小銅爐、盆栽榕樹與後方萬佛殿雙龍立面 | 實景照片，2009-10 |
 | 普賢菩薩亭與文殊菩薩亭實景 | https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Samantabhadra_Pavilion_(Hong_Kong).jpg | 四柱橘黃琉璃歇山頂、正脊鴟吻與黑金圍欄；普賢乘六牙白象，對側文殊亭（Manjusri_Pavilion）乘青獅 | 實景照片，2014-08 |
 | 五百金羅漢登山石階實景 | https://commons.wikimedia.org/wiki/File:10_Thousand_Buddhas_Monastery_%E8%90%AC%E4%BD%9B%E5%AF%BA_01.jpg | 混凝土山徑石階、鍍鋅鋼管扶手、兩旁朱紅階梯基座列坐真人比例金身羅漢及亞熱帶林木 | 實景照片，2009-10 |
-| 萬佛寺西門金拱門實景 | https://commons.wikimedia.org/wiki/File:10_Thousands_Buddhas_Monastery_%E8%90%AC%E4%BD%9B%E5%A1%94_02.jpg | 西側石階頂端金色弧形拱門與「萬佛寺」（右至左）紅印牌額，直望九層萬佛塔正中 | 實景照片，2009-02 |
+| 萬佛寺西門金拱門實景 | https://commons.wikimedia.org/wiki/File:10_Thousands_Buddhas_Monastery_%E8%90%AC%E4%BD%9B%E5%AF%BA_02.jpg | 西側石階頂端金色弧形拱門與「萬佛寺」（右至左）紅印牌額，直望九層萬佛塔正中 | 實景照片，2009-02 |
 | 齋堂與東坡視角實景 | https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery_Vegetarian_Centre.jpg | 東坡下層白色連續長窗萬佛寺齋堂與鐵皮雨篷，背景高聳九層萬佛塔與六角韋馱亭 | 實景照片，2008 |
 | 地政總署數碼正射影像（屋頂格局） | https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI | 核實萬佛殿實為淺灰平頂（非歇山瓦頂）、東西廊翻新橘紅斜坡屋頂、六角亭與六角塔平面方位及東側護坡格局 | 香港地政總署公開航拍，近況 |
 
@@ -51,16 +51,16 @@
 
 | 構件 | 形態 | 工法 | 公開參考 | 選擇理由 | 重建腳本 | 實作檔（相對 src） | 工廠 | 視角 | 對照及限制 |
 |---|---|---|---|---|---|---|---|---|---|
-| 立姿金身羅漢像 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Man_Fat_Tsz_(Ten_Thousand_Buddhas_Monastery),_Man_Fat_Din,_Sha_Tin_(Hong_Kong).jpg | 袈裟垂褶、合十手印、念珠與雲波座屬真人比例圓雕，無法以簡單幾何代替 | studio/tools/ten-thousand-buddhas/arhat_standing.py | landmarks/ten-thousand-buddhas/close/arhat-standing.js | ttbArhatStanding | hall | 東西羅漢廊與十八羅漢閣雙近景共掛載 46 尊，五百羅漢異姿減化為標準合十造型 |
-| 坐姿金身羅漢與塔龕坐佛 | sculpt | blender | https://commons.wikimedia.org/wiki/File:10_Thousand_Buddhas_Monastery_%E8%90%AC%E4%BD%9B%E5%AF%BA_01.jpg | 盤膝蓮座、垂袖禪定印與面部輪廓具立體曲面，為天梯及塔龕核心辨識特徵 | studio/tools/ten-thousand-buddhas/arhat_seated.py | landmarks/ten-thousand-buddhas/close/arhat-seated.js | ttbArhatSeated | stairs | 雙近景等量掛載 132 尊（含登山天梯 59、西梯與太歲廊 16、東牆 6、塔基與塔內 11、萬佛塔二至九層拱龕 48） |
+| 立姿金身羅漢像 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Man_Fat_Tsz_(Ten_Thousand_Buddhas_Monastery),_Man_Fat_Din,_Sha_Tin_(Hong_Kong).jpg | 袈裟垂褶、眉眼鼻唇耳垂面相、合十手印、念珠與雲波座屬真人比例圓雕，無法以簡單幾何代替 | studio/tools/ten-thousand-buddhas/arhat_standing.py | landmarks/ten-thousand-buddhas/close/arhat-standing.js | ttbArhatStanding | hall | 純決定性 Blender 5.2.6 LTS bmesh 建模（零 voxel_remesh／零 decimate，1,388 面），雙近景等量掛載 59 尊（含金甲韋馱主尊、金羅漢、鏤空背光立佛、柱頭金人及彩繪十八羅漢變體）並逐位元一致重建 |
+| 坐姿金身羅漢與塔龕坐佛 | sculpt | blender | https://commons.wikimedia.org/wiki/File:10_Thousand_Buddhas_Monastery_%E8%90%AC%E4%BD%9B%E5%AF%BA_01.jpg | 盤膝蓮座、垂袖禪定印、袈裟翻領與清晰眉眼鼻唇耳垂面相具立體曲面，為天梯及塔龕核心辨識特徵 | studio/tools/ten-thousand-buddhas/arhat_seated.py | landmarks/ten-thousand-buddhas/close/arhat-seated.js | ttbArhatSeated | stairs | 純決定性 Blender 5.2.6 LTS bmesh 連續放樣建模（零 voxel_remesh／零 decimate，1,130 面；自然圓肩與連續垂褶袈裟覆膝，消除疊環與八角切面），雙近景等量掛載 174 尊（含白衣觀音主尊、天梯左金右多樣冠帽長鬚彩繪太歲、東牆、金像棚、塔基、塔龕、配尊與金龍香案）並逐位元一致重建 |
 | 須彌座金身守護石獅 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Man_Fat_Tsz_(Ten_Thousand_Buddhas_Monastery)_%2C_Pagoda%2C_south_view%2C_Sha_Tin_(Hong_Kong).jpg | 蹲坐獅身、螺旋獅鬃、張口巨吻與繡球須以體素雕塑表現 | studio/tools/ten-thousand-buddhas/guardian_lion.py | landmarks/ten-thousand-buddhas/close/guardian-lion.js | ttbGuardianLion | pagoda | 萬佛殿石階 2 尊、石欄小獅 6 尊及萬佛塔南門 2 尊共 10 尊，鬃毛紋理依預算減面 |
-| 龍耳寶鼎有蓋大香爐 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Panoramica_della_piazza.jpg | 三獸足、鼓腹圓鼎、雙龍捲耳、四柱與起翹寶頂蓋具複雜異形曲線 | studio/tools/ten-thousand-buddhas/cauldron.py | landmarks/ten-thousand-buddhas/close/cauldron.js | ttbCauldron | courtyard | 中庭主圓台、觀音亭前及普賢亭前共 3 座，已對齊四角飛簷與龍角脊並為 8 枚掛鈴加築實心吊桿重鑄（逐位元一致），爐身銘文簡化 |
-| 萬佛殿雙龍戲珠立體浮雕 | sculpt | blender | https://commons.wikimedia.org/wiki/File:H0990_Man_Fat_Tsz_Main_Temple_Building_01.JPG | 盤曲五爪金龍軀幹、龍首鬚角與祥雲高浮雕為萬佛殿最標誌性立面特徵 | studio/tools/ten-thousand-buddhas/dragon_relief.py | landmarks/ten-thousand-buddhas/close/dragon-relief.js | ttbDragonRelief | hall | 於萬佛殿朱紅立面左右鏡像掛載 2 尊夾拱「萬佛」金字，細部龍鱗減面表現 |
+| 龍耳寶鼎有蓋大香爐 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Panoramica_della_piazza.jpg | 三獸足、鼓腹圓鼎、雙龍捲耳、四柱與起翹寶頂蓋具複雜異形曲線 | studio/tools/ten-thousand-buddhas/cauldron.py | landmarks/ten-thousand-buddhas/close/cauldron.js | ttbCauldron | courtyard | 中庭主圓台、觀音亭前及普賢亭前共 3 座，並透過局部著色器呈現深綠琉璃瓦蓋、金鈴、紅火珠與金銅龍耳（逐位元一致） |
+| 萬佛殿雙龍戲珠立體浮雕 | sculpt | blender | https://commons.wikimedia.org/wiki/File:H0990_Man_Fat_Tsz_Main_Temple_Building_01.JPG | 盤曲五爪金龍軀幹、龍首鬚角與祥雲高浮雕為萬佛殿最標誌性立面特徵 | studio/tools/ten-thousand-buddhas/dragon_relief.py | landmarks/ten-thousand-buddhas/close/dragon-relief.js | ttbDragonRelief | hall | 於萬佛殿朱紅立面藍白祥雲前左右鏡像掛載 2 尊夾拱「萬佛」金字，細部龍鱗減面表現 |
 | 琉璃正脊鴟吻龍吻 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Samantabhadra_Pavilion_(Hong_Kong).jpg | 吞脊龍吻、鋸齒背鰭與捲尾為傳統中式亭閣屋脊立體雕塑 | studio/tools/ten-thousand-buddhas/chiwen.py | landmarks/ten-thousand-buddhas/close/chiwen.js | ttbChiwen | pavilions | 普賢亭、文殊亭及東西兩翼長廊正脊兩端共掛載 8 件 |
-| 蓮座相輪塔剎寶頂 | sculpt | blender | https://commons.wikimedia.org/wiki/File:H0991_Man_Fat_Tsz_Pagoda_01.JPG | 六瓣蓮花托座、疊層相輪寶珠與修長錐剎以精確迴轉放樣成型 | studio/tools/ten-thousand-buddhas/pagoda_spire.py | landmarks/ten-thousand-buddhas/close/pagoda-spire.js | ttbPagodaSpire | pagoda | 萬佛塔塔頂 1 件與韋馱觀音六角亭寶頂 1 件共 2 件，零誤差逐位元重建 |
+| 細長金屬針狀塔剎 | sculpt | blender | https://commons.wikimedia.org/wiki/File:H0991_Man_Fat_Tsz_Pagoda_01.JPG | 緊湊六角鎏金托領與修長錐針塔剎以精確迴轉放樣成型 | studio/tools/ten-thousand-buddhas/pagoda_spire.py | landmarks/ten-thousand-buddhas/close/pagoda-spire.js | ttbPagodaSpire | pagoda | 萬佛塔緊湊矮紅頂座上掛載 1 件（540 面），中央方亭另改配琉璃陶瓷寶頂，零誤差逐位元重建 |
 | 九層六角飛簷與亭閣歇山頂 | measured | parametric | https://commons.wikimedia.org/wiki/File:H0991_Man_Fat_Tsz_Pagoda_01.JPG | 按六邊形實測半徑與九層收分遞減，以凹曲舉折、瓦肋與起翹角脊參數生成 | - | landmarks/ten-thousand-buddhas/ten-thousand-buddhas.js | - | overview | 已修正六角屋坡法線朝上與角位 0° 對齊磚牆，與 H0991 疊圖九層高度吻合 |
 | 常設書法牌匾與彌勒浮雕畫 | graphic | vector | https://commons.wikimedia.org/wiki/File:H0990_Man_Fat_Tsz_Main_Temple_Building_01.JPG | 程式高解析繪製九處常設寺殿亭塔牌匾、東牆彌勒像及壁畫廊，保留傳統字序 | - | landmarks/ten-thousand-buddhas/close/details.js | - | east | 還原「萬佛寺」「萬佛殿」「萬佛塔」「萬佛」「韋馱亭」「觀音亭」「南無阿彌陀佛」等，字體採宋楷近似 |
-| 白縫紅磚、琉璃筒瓦與山坡護牆 | surface | material | https://commons.wikimedia.org/wiki/File:Panoramica_della_piazza.jpg | 結合 `makeHKFinishes` 米制石縫、拉絲金銅光澤、反射窗及程式紅磚暖黃地磚 | - | landmarks/ten-thousand-buddhas/ten-thousand-buddhas.js | - | roofs | 表面紋理按米制校準，殿內萬尊金佛壁採程序密排貼圖模擬 |
+| 白縫紅磚、琉璃筒瓦與山坡護牆 | surface | material | https://commons.wikimedia.org/wiki/File:Panoramica_della_piazza.jpg | 結合 `makeHKFinishes` 米制 `hk.weathered` 褪色舊痕、`hk.tiles` 琉璃筒瓦、`hk.masonry` 錯縫石牆、`hk.satin` 古銅金箔與 `hk.glass` 窗反光 | - | landmarks/ten-thousand-buddhas/ten-thousand-buddhas.js | - | roofs | 紅黃橙金色全面按有日期實景降飽和舊化，大面平塗比例降至 0.0%，中庭 25 cm 方磚格縫與瓦面分層清晰 |
 
 ## 對照記錄
 
@@ -73,16 +73,78 @@
 
 ## 交付複核
 
-模型版本 0adea1a035478cb6bd58
+模型版本 e4ea27499c3e4f0e4a64
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
-| 體量與比例 | overview | 萬佛塔三級歷史建築實景（H0991） | 九層六角萬佛塔高度與收分（連台基 34.5 米）、萬佛殿 19×16 米平頂體量、韋馱觀音亭與普賢文殊二亭層級比例 | 符合 | 經 H0991 與廣場雙疊圖核實塔高與軸線距離；塔總高係依 OSM 寬度與照片比例推算，官方無厘米測量記錄 |
-| 入口與動線 | stairs | 五百金羅漢登山石階實景 | 東坡五段之字形石階由山腳升上萬佛殿東側、兩旁朱紅羅漢座與鍍鋅扶手、西側「萬佛寺」金門及萬佛殿／萬佛塔敞開入口 | 符合 | 重建三級階梯山坡令五段天梯與下層齋堂全數露出無埋沒，並以 6 項射線抽查驗證大殿門洞、塔門與金門貫通 |
-| 專屬構件 | pagoda | 中庭香爐、韋馱亭與萬佛塔全景 | 7 類 Blender 5.2.6 雕塑（立姿羅漢 46、坐姿羅漢與塔佛 132、金獅 10、龍耳香爐 3、雙龍浮雕 2、鴟吻 8、蓮座塔剎 2，合計 203 件） | 近似 | 雙近景等量掛載並全數通過 `hybrid --rebuild` 逐位元一致驗證；五百羅漢個別姿態與細微龍鱗依面數預算減面統一 |
-| 側背與屋頂 | roofs | 地政總署數碼正射影像（屋頂格局） | 萬佛殿灰白平頂、東西廊橘紅屋頂、六角韋馱觀音亭與九層塔橘黃琉璃飛簷、普賢文殊歇山頂、東牆彌勒浮雕與太歲廊承托 | 近似 | 修正六角屋坡法線朝上與 0° 角位並為太歲廊加築實心石基；萬佛殿北背面與西廊外背缺乏近照而依航拍推估 |
-| 材質與街區 | hall | 萬佛殿雙龍立面與牌匾（H0990） | 白縫朱紅磚塔身、雙龍戲珠與金色雲浪浮雕、九處永久牌匾、暖黃格磚庭院、殿內萬佛壁龕與南洋杉林坡 | 符合 | 接入 `makeHKFinishes` 米制石縫與拉絲金屬反光，修正雲浪與彌勒底色無接縫，以雙面多簇樹冠呈現蔥鬱亞熱帶林坡 |
-| 地圖近景 | map-close | 萬佛殿正立面全景（2014） | 地圖拉近切換完整近景（558,830 面與單體完全一致），呈現全部 7 類 Blender 雕塑、牌匾與階梯山坡 | 符合 | 核對 `map-top` 方位精確且與以南寶福山零重疊，`map` 與 `map-phone` 詳情卡完全不遮擋全寺建築 |
+| 體量與比例 | overview | 萬佛塔三級歷史建築實景（H0991） | 九層六角萬佛塔收窄挑簷與矮紅頂座配細長金針塔剎、萬佛殿 19×16 米四隅完全閉合平頂體量、中央四柱方形韋馱觀音亭與普賢文殊弧翹歇山二亭層級比例 | 符合 | 第三輪已於獨立覆核通過 `massing`，第四輪在零改動建築體量下進一步於寺北／西／西南增建實景排頭山綠坡消除遠景空隙 |
+| 入口與動線 | stairs | 五百金羅漢登山石階實景 | 東坡五段之字形石階（左金羅漢、右巾幘／高金冠／烏紗帽／道冠長鬚彩繪太歲與灌木）、萬佛殿東牆「佛」字下完整落地 2.95 米凹入暗紅雙開板門與紅欄杆斜道／階梯護坡／帶頂過廊、塔旁「慈航普渡」藍金拱門波浪黃遮篷紅樓及萬佛殿／萬佛塔敞開入口 | 符合 | 第四輪將東牆基座收止於「陀」字下並退讓大殿石基使「佛」字下紅板門由地面至門楣完整露出；內縮 203° 紅牆塊與 113° 東坡碎邊，7/7 空間抽查於雙近景全通過 |
+| 專屬構件 | pagoda | 中庭香爐、韋馱亭與萬佛塔全景 | 7 類 Blender 5.2.6 LTS 雕塑（純決定性 bmesh 重塑連續垂褶坐姿羅漢 174、立姿羅漢 59、金獅 10、暖古銅深綠瓦蓋香爐 3、雙龍浮雕 2、鴟吻 8、細針塔剎 1，合計 257 件） | 符合 | 7 支腳本 100% 逐位元一致重建；第四輪重塑 `arhat_seated.py`（1,130 面）消除雙環盤膝與八角軀幹並增設 4 款彩繪太歲傳統冠帽長鬚與法器（朝笏／卷軸／佩劍／拂塵），全場暖古銅金箔與香爐於第三輪已獲確認 |
+| 側背與屋頂 | roofs | 地政總署數碼正射影像（屋頂格局） | 萬佛殿灰白平頂、東西廊立體筒瓦配白滴水瓦當邊與波紋金屬屋頂、四柱方亭四坡攢尖頂、普賢文殊弧翹歇山頂木椽底與飛天／藻井彩繪內頂 | 近似 | 屋頂、石作與室內彩繪均於第三輪獨立覆核通過；萬佛殿正北與西廊外背仍依航拍推估 |
+| 材質與街區 | hall | 萬佛殿雙龍立面與牌匾（H0990） | 深紅釉面小瓷磚塔身、舊花崗岩水漬青苔擋土牆、灰泥舊痕紅牆、物理內凹 0.18 米深色反光玻璃窗、暖黃方磚與石板步道、柔邊 alpha 雲片榕樹盆景、樹皮收窄南洋杉與環抱排頭山起伏密林山坡 | 符合 | 第四輪全面移除圓柱光桿樹幹，改由實心起伏暗色花崗岩苔蘚山坡承托連綿樹冠與 7 株 `HK_PROPS.tree` 收窄樹幹大榕樹，補齊底部地坪杜絕露藍縫隙，小而密與大面平塗皆維持 0.0% |
+| 地圖近景 | map-close | 萬佛殿正立面全景（2014） | 地圖拉近切換完整近景（571,558 面與單體完全一致，裕留近 3 萬面於 60 萬上限下），呈現全部 7 類 Blender 雕塑、牌匾、彩繪十八羅漢廊、波紋側房鐵柵門、紅架金像棚、雲片盆景、南洋杉與起伏綠山坡 | 符合 | 核對 `map-top` 方位精確且與以南寶福山零重疊，`map` 與 `map-phone` 詳情卡完全不遮擋全寺建築 |
+
+## 差異清單
+
+由沒有參與建模的複核者，把模型和這裡有日期的實景照片並排比對後填寫（`npm run match`，標準見 studio/QUALITY.md）。
+
+實景狀態 2014-08
+
+建模者 bclz19
+
+### 複核輪次
+
+| 輪次 | 複核者 | 模型版本 | 行人視角 |
+|---|---|---|---|
+| 1 | Independent Photo-Match Reviewer (research subagent) | 4c5a99c9bbdfdc1a5a70 | 街上 8、近牆 8 |
+| 2 | Independent Photo-Match Reviewer (research subagent) | 16aaec157e954353ed56 | 街上 8、近牆 8 |
+| 3 | Independent Photo-Match Reviewer (research subagent) | 5c448bf7428427cebacc | 街上 8、近牆 8 |
+| 4 | Independent Photo-Match Reviewer (research subagent) | 428217059f42bbf0a96b | 街上 8、近牆 8 |
+| 5 | Independent Photo-Match Reviewer (research subagent) | e4ea27499c3e4f0e4a64 | 街上 8、近牆 8 |
+
+### 逐項結論
+
+| 標準 | 結論 | 依據 |
+|---|---|---|
+| 地圖遠看 | 合格 | [2008-07-12](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery_Vegetarian_Centre.jpg) 第五輪 01-r5.jpg 與 25-r5.jpg（2008-07-12）核實無退步：寺後連續隆起的深綠密林岩土山體、鮮紅九層萬佛塔配亮白簷線與細針塔剎、亮橙瓦四坡涼亭、雙龍紅殿及淺黃波紋頂長樓之遠景主色與輪廓保持一致。（沿用第 4 輪） |
+| 街上看 | 合格 | [2012-01-07](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Tai_Sui_corridor_(Hong_Kong).jpg) 第五輪 eye-street-r5.jpg 全部八個行人視角（眼高 1.6 米）均整潔無穿幫或懸空，擋土牆與青苔岩坡（含 293°）平滑收口於地面；14-r5.jpg（2012-01-07）登山階梯左金右彩羅漢坐像、花灌木、南洋杉與萬佛殿紅牆「南無阿彌陀佛」及彌勒佛接續自然，25-r5.jpg 建築立面、窗格與山林背景亦無退步。 |
+| 走近看 | 合格 | [2012-01-07](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Tai_Sui_corridor_(Hong_Kong).jpg) 第五輪 eye-near-r5.jpg 293°（離牆約 3 米）已徹底清除第四輪橫向穿出青苔岩坡的灰白砌塊牆長條，坡面連續完整並自然落地於綠地；全部八個近看方向及 14-r5.jpg（2012-01-07）階梯近景皆具清晰風化灰石、紅灰泥、細簇灌木與垂墜衣裙質感，無穿插或放大色塊。 |
+| 體量與比例 | 合格 | [2013-09-22](https://commons.wikimedia.org/wiki/File:Pagoda_view.jpg) 第五輪 01-r5.jpg、14-r5.jpg 與 25-r5.jpg 核實無退步：九層萬佛塔、中央四柱方亭、側亭屋頂及萬佛殿閉合體量比例均維持準確。（沿用第 3 輪） |
+| 金屬 | 合格 | [2012-09-15](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Skanda_Pavilion_(Hong_Kong).jpg) 第五輪 01-r5.jpg、14-r5.jpg 與 25-r5.jpg 核實無退步：香爐古銅金反光與綠瓦頂棚、各亭護欄及全場緞面暖金佛像維持良好金屬質感。（沿用第 3 輪） |
+| 玻璃 | 合格 | [2008-07-12](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery_Vegetarian_Centre.jpg) 第五輪 25-r5.jpg（2008-07-12）核實無退步：前景淺黃波紋頂長樓與中景庭院樓房窗戶維持內凹深暗半反光玻璃、白框格條與紅斗方層次。（沿用第 3 輪） |
+| 石材磚瓦 | 合格 | [2013-09-22](https://commons.wikimedia.org/wiki/File:Pagoda_view.jpg) 第五輪 eye-near-r5.jpg、01-r5.jpg、14-r5.jpg 與 25-r5.jpg 核實無退步：萬佛塔深朱紅瓷磚、暖黃庭院方磚、立體橙瓦、風化灰磚石擋土牆與紅灰泥牆面保持合格。（沿用第 3 輪） |
+| 標誌構件 | 合格 | [2014-08-06](https://commons.wikimedia.org/wiki/File:Man_Fat_Tsz_(Ten_Thousand_Buddhas_Monastery),_Man_Fat_Din,_east_side,_Sha_Tin_(Hong_Kong).jpg) 第五輪 14-r5.jpg 與 01-r5.jpg 核實無退步：萬佛殿彌勒佛、「南無阿彌陀佛」與正面雙龍祥雲、階梯左金右彩多款官袍坐像及各亭主尊均維持準確。（沿用第 4 輪） |
+| 入口與地面層 | 合格 | [2014-08-06](https://commons.wikimedia.org/wiki/File:Man_Fat_Tsz_(Ten_Thousand_Buddhas_Monastery),_Man_Fat_Din,_east_side,_Sha_Tin_(Hong_Kong).jpg) 第五輪 01-r5.jpg 與 14-r5.jpg 核實無退步：萬佛殿側牆紅門與欄杆過廊動線、主殿門廊及塔旁紅樓拱門維持完整。（沿用第 4 輪） |
+| 室內 | 合格 | [2012-09-15](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Skanda_Pavilion_(Hong_Kong).jpg) 第五輪 01-r5.jpg 與 25-r5.jpg 核實無退步：半開放亭閣天花與羅漢廊內部陳設維持合格。（沿用第 3 輪） |
+| 綠植 | 合格 | [2012-01-07](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Tai_Sui_corridor_(Hong_Kong).jpg) 第五輪 01-r5.jpg、14-r5.jpg（2012-01-07）、25-r5.jpg、eye-street-r5.jpg 與 eye-near-r5.jpg 核實無退步：山林樹冠濃密、羽毛狀南洋杉與階梯灌木及盆景均自然細膩，無棍狀樹幹。（沿用第 4 輪） |
+| 周邊 | 合格 | [2008-07-12](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery_Vegetarian_Centre.jpg) 第五輪 eye-near-r5.jpg 293° 與 eye-street-r5.jpg 全八向確認新建青苔岩坡與內部擋土牆之穿插已完全修平密封，坡腳自然接續綠地；01-r5.jpg 與 25-r5.jpg（2008-07-12）寺後密林山體起伏連貫，整座萬佛寺邊界收口自然無穿幫。 |
+
+### 差異
+
+| 部位 | 項目 | 照片 | 實景 | 模型 | 嚴重度 | 處理 | 輪次 | 狀態 |
+|---|---|---|---|---|---|---|---|---|
+| 外圍擋土牆與山坡穿幫缺口及孤立梯形台座 | 周邊 | [2008-07-12](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery_Vegetarian_Centre.jpg) | 25.jpg（2008-07-12）、21.jpg、20.jpg、14.jpg 與 04.jpg 顯示萬佛寺緊貼排頭山陡峭茂林與花崗岩坡而建，背後與兩側山體高出寺廟且封閉無縫。 | eye-street-r5.jpg、eye-near-r5.jpg 與 01-r5.jpg 維持外圍無懸伸紅塊與殘留浮片、寺後連續起伏密林岩土山體完整無退步。 | 嚴重 | 清除 eye-street-r3.jpg 203° 懸出灰擋土牆外的冗餘紅塊（與 113° 左牆邊 stray 米黃薄片）；在寺廟北／西後緣（01-r3.jpg 上方）實際建出高出庭院地坪 10–18 米的自然起伏深綠岩土山坡裙邊，使後方山林喬木紮根於隆起山體上，徹底堵住樹冠下方透出的空白藍天。 | 1→4 | 複核者確認已修正 |
+| 中央觀音亭／韋馱亭平面與屋頂形制 | 體量與比例 | [2012-09-15](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Skanda_Pavilion_(Hong_Kong).jpg) | 27.jpg（2012-09-15）、25.jpg（2008-07-12）、17.jpg 與 21.jpg 中，庭院中央同亭背靠背供奉觀音與韋馱的涼亭明確為四柱正方形平面、四坡曲線攢尖橙瓦頂（四條翹起垂脊與中央寶頂）。 | 01-r5.jpg 與 25-r5.jpg 維持四柱正方形平面、四坡微曲攢尖橙瓦頂、方形基座與前後匾額，第五輪無退步。 | 嚴重 | 重做中央觀音亭／韋馱亭為四柱方形平面與四坡微曲攢尖橙瓦頂（四條反翹垂脊加中央寶頂），前後兩面分別掛「觀音亭」（朝萬佛殿）與「韋馱亭」（朝萬佛塔）紅底金字匾額，基座與欄杆相應改為方形。 | 1→2 | 複核者確認已修正 |
+| 萬佛殿紅色側山牆彌勒佛浮雕、南無阿彌陀佛大字與牆腳金羅漢 | 標誌構件 | [2014-08-06](https://commons.wikimedia.org/wiki/File:Man_Fat_Tsz_(Ten_Thousand_Buddhas_Monastery),_Man_Fat_Din,_east_side,_Sha_Tin_(Hong_Kong).jpg) | 16.jpg（2014-08-06）萬佛殿深紅側山牆上部為大型立體雕塑鎏金彌勒佛浮雕及兩側金框直聯，中段橫跨幾近全牆寬度的六塊巨型金框浮雕「南無阿彌陀佛」大字，頂部有三個凹入通風槽，右下「佛」字下有凹入紅板門，牆腳紅台座上並排六尊以上金色坐像羅漢與小盆景。 | 14-r5.jpg 與 01-r5.jpg 維持六方「南無阿彌陀佛」大字、暖金彌勒佛、對聯、牆腳金羅漢盆景與「佛」字下凹入紅板門，第五輪無退步。 | 嚴重 | 將牆腳紅台座與 6 尊坐姿金羅漢略收窄排列至「南無阿彌陀」五字下方，於最右側「佛」字正下方空出門位並做出高約 2.5 米的凹入同色紅漆雙／單格板門框與門線，使其與 16.jpg（2014-08-06）完全一致。 | 1→4 | 複核者確認已修正 |
+| 登山階梯與庭院成排金羅漢及彩繪坐像群 | 標誌構件 | [2012-01-07](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Tai_Sui_corridor_(Hong_Kong).jpg) | 14.jpg（2012-01-07）、18/19.jpg（2009-03-16）、16.jpg、28.jpg、15/17/21.jpg 顯示登山步道兩側肩並肩密排真人等身坐像（左列金羅漢、右列彩繪官袍坐像），五官衣褶分明；庭院圍牆、塔基與主殿左右亦密排帶背光或立／坐姿金佛像。 | 14-r5.jpg 維持左排垂墜袈裟暖金羅漢與右排多款冠帽官袍彩繪坐像（白鬚巾幘、高冠、烏紗），第五輪無退步。 | 嚴重 | 為 14-r3.jpg 階梯右排彩繪坐像建立 3–4 款不同冠帽（高冠、巾幘、烏紗）、長鬚／無鬚臉部貼圖及垂腿寬袖官袍（取代統一黑方塊帽與呆板白蛋頭）；修飾 18/19-r3.jpg 坐姿金羅漢下盤與肩胸網格，以自然起伏的膝蓋與垂墜袈裟褶皺輪廓取代兩層光滑圓環與硬折八角胸，並微調頭部朝向與神態差異。 | 1→4 | 複核者確認已修正 |
+| 文殊亭、普賢亭與觀音／韋馱亭主尊造像 | 標誌構件 | [2014-08-06](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Manjusri_Pavilion_(Hong_Kong).jpg) | 15.jpg（2014-08-06）文殊亭內為彩繪綠袍金冠文殊菩薩側騎寶藍獅子立於「文殊菩薩」石座；21.jpg 觀音亭為白衣觀音坐像配兩旁小金像；27.jpg（2012-09-15）韋馱亭為立姿金甲韋馱橫持降魔杵與白觀音背靠背。 | 01-r5.jpg 核實各亭主尊維持完整無退步。 | 嚴重 | 重塑四尊核心主像的輪廓比例與彩繪貼圖：文殊座騎藍獅收瘦腰身並塑造獅鬃、威嚴方口獠牙與四肢動態，上座文殊改作柔和女性菩薩身姿、金雕花冠（非尖錐帽）與暗綠紅錦紋垂袍；白衣觀音以流暢垂墜白紗衣褶、莊嚴慈面與自然頭冠取代雪人橢圓塊；金甲韋馱改作合身鎧甲肩吞、自然頭盔、雙手胸前合持降魔杵與暖金金屬質感（消除機器人球關節與尖錐帽）。 | 1→3 | 複核者確認已修正 |
+| 九層萬佛塔塔頂紅鼓、挑簷比例與底層八方墩 | 體量與比例 | [2013-09-22](https://commons.wikimedia.org/wiki/File:Pagoda_view.jpg) | 28.jpg（2013-09-22）、25.jpg（2008-07-12）與 17.jpg 顯示九層萬佛塔修長挺拔、挑簷緊湊俐落；九層頂僅有矮小紅八角座與小紅寶瓶承托細長金屬針狀塔剎；底層為整齊八角高身紅牆，無外突墩座。 | 01-r5.jpg 與 25-r5.jpg 維持修長九層比例、緊湊挑簷、小巧紅頂座配細針塔剎與整齊八角基座，第五輪無退步。 | 嚴重 | 大幅縮矮塔頂紅座鼓為緊湊矮八角蓋加小紅葫蘆座配細長金屬細針塔剎；收窄九層挑簷出挑深度；移除底層八個外突紅方墩，還原整齊八角塔基並以貼近塔身的低紅座承托金羅漢與盆景。 | 1→2 | 複核者確認已修正 |
+| 九層萬佛塔深紅釉面小瓷磚、圓拱佛龕與白簷底風鈴 | 石材磚瓦 | [2013-09-22](https://commons.wikimedia.org/wiki/File:Pagoda_view.jpg) | 28.jpg（2013-09-22）、25.jpg（2008-07-12）萬佛塔牆面貼滿飽和深朱紅釉面小瓷磚（細暗縫），二至九層每面中央開圓拱頂佛龕（無白框），內坐大比例金佛；每層橙瓦簷底有鮮明亮白曲簷封邊，八角下掛小風鈴。 | 01-r5.jpg 與 25-r5.jpg 維持飽和朱紅瓷磚、圓拱佛龕、亮白簷底飾帶與八角風鈴，第五輪無退步。 | 嚴重 | 改為飽和深朱紅釉面小塊橫鋪瓷磚貼圖（細暗縫、微釉光與微雨漬）；改作圓拱形佛龕並放大龕內金佛、取消白方框；每層挑簷加上鮮明白色弧形簷口／簷底飾帶並於八角下掛設細小金屬風鈴。 | 1→2 | 複核者確認已修正 |
+| 近看草坡馬賽克、擋土牆斜拉 UV 與紅矮牆質感 | 走近看 | [2012-01-07](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Tai_Sui_corridor_(Hong_Kong).jpg) | 02/03/14/16.jpg 真實擋土牆為風化混凝土／灰石帶分縫水漬與青苔，紅矮牆可見灰泥刷痕、日曬泛白與壓頂收口，山坡密布多層次灌木草木。 | eye-near-r5.jpg 全八向與 14-r5.jpg 維持風化帶雨漬的舊灰磚石擋土牆、自然青苔岩坡、紅灰泥質感與茂密階梯灌木，第五輪無退步。 | 嚴重 | 將簇新的現代清水模模板貼圖替換為具垂直雨漬、牆腳青苔、色差與粗灰泥／塊石分縫的香港山坡舊擋土牆材質；為所有紅漆矮牆與大殿紅牆加入細微灰泥顆粒法線、日曬泛白與牆腳滲水舊痕，並修正地面模糊草坪貼圖為高頻石土植被混合材質。 | 1→3 | 複核者確認已修正 |
+| 萬佛殿正面紅牆雙龍祥雲與簷上彩色諸佛浮雕 | 標誌構件 | [2006-10-07](https://commons.wikimedia.org/wiki/File:10_Thousand_Buddhas_Monastery_%E8%90%AC%E4%BD%9B%E5%AF%BA_05.jpg) | 21.jpg 萬佛殿正面紅牆中央豎排「萬佛」金字與落款，左右立體金龍翻騰於藍白祥雲中，門廊簷口上方有一整排藍白紅金彩色立體雲端諸佛浮雕與波浪楣飾。 | 01-r5.jpg 維持飽滿立體金龍、滿牆藍白祥雲、「萬佛」豎字及門廊簷上彩色雲端諸佛浮雕，第五輪無退步。 | 一般 | 提高萬佛殿正面紅牆雙龍、大面積藍白彩繪祥雲與「萬佛」豎字落款浮雕貼圖的精細度與立體陰影，在門廊簷上做出飽滿清晰的彩色雲端諸佛浮雕與波浪楣飾；同時將 21.jpg 的對照機位（m_guanyin）稍向左偏移並微退，像 21.jpg 一樣同時完整看見觀音亭與後方萬佛殿正面全貌。 | 1→3 | 複核者確認已修正 |
+| 各涼亭柱頭金人、紅柱金聯、龍紋彩繪楣樑與歇山脊獸 | 標誌構件 | [2012-09-15](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Skanda_Pavilion_(Hong_Kong).jpg) | 27.jpg（2012-09-15）、21.jpg 中央方亭紅柱有金字對聯與綠金柱礎，簷下為波浪邊藍底金龍彩繪楣樑，四角柱頭外側各站一尊小金人；15.jpg 文殊亭為翹角歇山頂帶仙人走獸與綠白金柱飾、雀替。 | 01-r5.jpg 與 25-r5.jpg 維持各涼亭翹角屋頂與柱聯彩繪構件無退步。 | 一般 | 為中央方亭波浪楣樑換上細緻藍底金龍祥雲彩繪貼圖並縮減過深純紅簷底板；重做文殊亭與普賢亭屋頂幾何為弧線反翹歇山／曲脊屋頂，沿垂脊加上龍吻與一排小型脊獸剪影，簷底改繪深色木椽條與綠金飾帶，紅柱上下端換成幾何彩繪貼圖並在樑柱交角加上綠紅金鏤空彩繪雀替（可用帶透明通道的貼圖薄片）。 | 1→3 | 複核者確認已修正 |
+| 涼亭彩繪藻井天花與羅漢廊十八彩繪羅漢內部陳設 | 室內 | [2006-10-07](https://commons.wikimedia.org/wiki/File:10_Thousand_Buddhas_Monastery_%E8%90%AC%E4%BD%9B%E5%AF%BA_04.jpg) | 15.jpg 文殊亭平頂繪飛天壁畫，21/27.jpg 中央方亭頂為紅綠金彩繪藻井天花；20.jpg 開放式羅漢廊具兩級台階、彩繪十八羅漢、白瓷花瓶、後牆紅牌、紅功德箱及金聯盤龍紅柱。 | 01-r5.jpg 與 25-r5.jpg 維持亭廊內部陳設完整無退步。 | 一般 | 替換文殊亭天花為清晰彩繪飛天壁畫貼圖並加四周彩繪邊框，細化中央方亭紅綠金藻井方格圖樣；羅漢廊內改用多款姿態各異的彩繪羅漢像（含舉手、坐／立、虎伴等變化）、球腹白瓷瓶配細碎綠葉小花貼圖（消除粉紅蘑菇球）、帶真實繁體書法金字的紅柱對聯與紅底名牌貼圖、具龍身輪廓的金色盤龍柱頭，並壓暗後牆與廊頂內側明度以呈現 20.jpg 的簷下陰影層次。 | 1→3 | 複核者確認已修正 |
+| 庭院暖黃方磚與石板步道、粉紅香爐台、橙瓦白滴水及塔左純白方盒 | 石材磚瓦 | [2008-08-04](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Hong_Kong_-_panoramio.jpg) | 15/17/20/21/27.jpg 主庭院為暖金米黃密格方磚配深灰石板主步道，香爐三層圓台為粉紅陶磚，中式橙瓦具立體波紋與亮白滴水瓦當邊，塔旁無空白方盒。 | 01-r5.jpg 與 25-r5.jpg 維持暖黃方磚、深灰石板道、粉紅磚圓台、立體橙瓦白瓦當邊與風化抹灰紅柱牆面，第五輪無退步。 | 一般 | 為 25-r2.jpg 庭院側所有白牆與附屬建築外牆加上帶灰泥質感、泛黃色差與雨水污漬的抹灰貼圖及實景窗洞／簷口收邊，徹底消除空白未貼圖白箱觀感；強化羅漢廊等全部中式屋頂的立體半圓筒瓦凹凸法線與高光，並在 20-r2.jpg 羅漢廊屋簷補齊白色滴水瓦當飾邊。 | 1→3 | 複核者確認已修正 |
+| 香爐金銅質感與綠瓦頂棚、羅漢廊三足銅爐、塔前金龍香案及黑金欄杆 | 金屬 | [2008-08-04](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Hong_Kong_-_panoramio.jpg) | 17/20/21/27/28.jpg 主香爐與觀音亭香爐具金銅金屬高光、雙龍耳及深綠琉璃瓦頂棚加銅鈴；羅漢廊與韋馱亭前有無頂三足銅爐；塔前有大型金龍柱香案；涼亭護欄為黑鐵配金色矛頭／鎏金豎柵。 | 01-r5.jpg 與 25-r5.jpg 維持古銅金香爐與綠瓦頂棚、塔前香案及黑金護欄無退步。 | 一般 | 將所有香爐爐身改回暖古銅／緞面金色金屬材質（加爐腹彩繪龍紋貼圖、金屬反射與雕塑狀彎曲金銅龍耳、垂直深色四柱與精緻小銅鈴）；於 27.jpg 韋馱亭前補放修長曲足雙耳無頂銅爐並修飾 20.jpg 羅漢廊三足爐比例；將 28.jpg 塔前香案重做為全金雕花龍柱與繁複金脊頂（徹底移除藍箱與白平板）；把韋馱亭實心黃牆改為鏤空黑鐵框配密集金色豎柵，文殊亭欄杆加上金色矛頭與底部圓環卷花（可用高解析 alpha 鐵藝貼圖）。 | 1→3 | 複核者確認已修正 |
+| 下層淺黃長樓白框雙開玻璃窗與庭院樓房凹入窗戶 | 玻璃 | [2008-07-12](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery_Vegetarian_Centre.jpg) | 25.jpg（2008-07-12）前景淺鵝黃波紋鐵皮平頂長樓有一整排白框雙開長方形玻璃窗（含橫格條、反光與暗部進深），17.jpg 右側白樓亦有帶鐵柵凹入玻璃窗。 | 25-r5.jpg 維持內凹深暗煙灰藍半反光玻璃、白框雙開格條與紅斗方，第五輪無退步。 | 一般 | 將 25.jpg 下層長樓與 17.jpg 右白樓窗洞向內退凹約 0.12–0.18 米形成窗台陰影，替換不透明淺藍面為深暗底色（帶輕微室內明暗／窗簾變化）疊加低粗糙度玻璃高光反射材質，讓每扇雙開窗在反光中透出深暗室內且左右微有反光差異。 | 1→3 | 複核者確認已修正 |
+| 雲片榕樹盆景、高聳南洋杉、階梯灌木與山後密林（及 113° 氣根穿牆） | 綠植 | [2012-01-07](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Tai_Sui_corridor_(Hong_Kong).jpg) | 14/15/16/17/20/21/25/27/28.jpg 庭院遍布長方瓷／陶盆雲片修剪榕樹盆景；萬佛殿紅牆前與庭院後緣矗立高聳圓錐形南洋杉；階梯像間夾種綠灌木，寺後與兩側為茂密山林。 | 01-r5.jpg、14-r5.jpg、25-r5.jpg、eye-street-r5.jpg 與 eye-near-r5.jpg 維持濃密山林樹群、高聳羽毛狀南洋杉、階梯灌木與雲片盆景，第五輪無退步。 | 一般 | 將 01-r3.jpg 寺後與外圍新植背景樹的高腳光滑圓柱棍樹幹改為共用自然分枝收窄樹種（具樹皮紋理與根盤），並配合隆起山坡裙邊錯落高低分層種植，消除高腳棍棒樹牆與樹幹下方透空藍天。 | 1→4 | 複核者確認已修正 |
+| 萬佛殿側紅欄杆斜道與過廊、塔旁藍金拱門遮篷及主殿門廊收口 | 入口與地面層 | [2014-08-06](https://commons.wikimedia.org/wiki/File:Man_Fat_Tsz_(Ten_Thousand_Buddhas_Monastery),_Man_Fat_Din,_east_side,_Sha_Tin_(Hong_Kong).jpg) | 16.jpg（2014-08-06）萬佛殿側山牆前左側為暗紅金屬欄杆斜道、階梯護坡與帶頂過廊；28.jpg（2013-09-22）塔旁紅樓具藍金拱門牌匾與黃遮篷；21.jpg 萬佛殿門廊深邃。 | 01-r5.jpg 與 14-r5.jpg 維持萬佛殿側紅門與欄杆過廊動線及門廊完整無退步。 | 一般 | 在萬佛殿側牆「佛」字正下方補建凹入紅板門（與 F02 聯動），並於 16.jpg 側牆左前方補作貼近護坡的低矮帶頂過廊與下層階梯護坡過渡段，使萬佛殿側翼入口動線貼合 16.jpg（2014-08-06）。 | 1→4 | 複核者確認已修正 |
+| 遠景主色分塊與山林古剎輪廓 | 地圖遠看 | [2008-07-12](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery_Vegetarian_Centre.jpg) | 25.jpg（2008-07-12）與 28.jpg 遠看為深綠密林懷抱中的鮮紅修長九層塔（帶亮白簷線）、亮橙瓦涼亭與主殿紅牆。 | 01-r5.jpg 與 25-r5.jpg 維持深綠密林岩土山體懷抱鮮紅九層塔、橙瓦亭閣與雙龍紅殿之遠景主色與輪廓，第五輪無退步。 | 一般 | 配合 F01 與 F14 在寺廟後方與側翼補建向上隆起的綠林山坡裙邊及高低錯落的自然喬木群，填實 01-r3.jpg 樹冠下透空的藍天縫隙。 | 1→4 | 複核者確認已修正 |
+| 庭院紅架鐵皮金像棚、波紋鐵皮側房、功德箱及庭院對照視角高度 | 街上看 | [2006-10-07](https://commons.wikimedia.org/wiki/File:10_Thousand_Buddhas_Monastery_%E8%90%AC%E4%BD%9B%E5%AF%BA_05.jpg) | 21.jpg 與 27.jpg 萬佛殿與羅漢廊間有暗紅鋼架波紋金屬頂開放金像棚，20.jpg 羅漢廊右端連波紋鐵皮側房，韋馱亭與羅漢廊前有紅木「廣種福田」功德箱。 | 01-r5.jpg 與 25-r5.jpg 維持暗紅鋼架金像棚、側房與庭院構件無退步。 | 一般 | 核對並補建／調整萬佛殿與羅漢廊之間（21.jpg 觀音亭右側與 27.jpg 左緣可見處）的暗紅鋼架波紋金屬開放金像棚，並在 20.jpg 羅漢廊右端確保接上波紋鐵皮外牆側房與暗色鐵柵門，同時微調 20-r2.jpg（m_gallery）取景往右帶入羅漢廊右端側房與背後山林以供核驗。 | 1→3 | 複核者確認已修正 |
+| 外圍清水模擋土牆大面積遭樹葉多邊形穿牆突出及 113° 牆體懸挑退步 | 街上看 | [2012-01-07](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Tai_Sui_corridor_(Hong_Kong).jpg) | 14.jpg（2012-01-07）與 16.jpg（2014-08-06）真實山坡擋土牆與綠植前後關係自然，無植被穿刺混凝土牆面或高牆憑空懸挑。 | eye-street-r5.jpg 與 eye-near-r5.jpg 維持無穿牆葉片、無 113° 懸挑與風化灰磚石質感，第五輪無退步。 | 嚴重 | 逐一檢查外圍擋土牆內外側所有喬木與灌木座標，將穿入擋土牆體的樹幹與枝葉全數移至牆外地面或牆頂植栽槽內（並替換硬邊尖刺三角葉為柔邊簇狀葉片）；將 eye-near-r2 113° 懸挑的上層擋土牆向下延伸落地閉合，同時修正 eye-street-r2 338° 牆頂模糊灰綠帶的貼圖與收邊。 | 2→3 | 複核者確認已修正 |
+| 萬佛殿正面紅牆與側山牆轉角脫節裂開露縫 | 體量與比例 | [2014-08-06](https://commons.wikimedia.org/wiki/File:Man_Fat_Tsz_(Ten_Thousand_Buddhas_Monastery),_Man_Fat_Din,_east_side,_Sha_Tin_(Hong_Kong).jpg) | 16.jpg（2014-08-06）與 21.jpg 顯示萬佛殿主體為完整閉合的紅色建築方量，正面「萬佛」高牆與側面「南無阿彌陀佛」山牆在轉角緊密相接成實心體塊。 | 01-r5.jpg 與 14-r5.jpg 確認萬佛殿正側紅牆轉角持續密合無縫，第五輪無退步。 | 嚴重 | 將萬佛殿正面「萬佛」紅牆、側面「南無阿彌陀佛」紅牆與屋頂女兒牆在四個轉角處完全閉合相接成連續實體外牆，封住轉角豎縫與露出的灰暗內盒。 | 2→3 | 複核者確認已修正 |
+| 外圍行人視角近景新增多株無紋理無收窄之光滑棕色圓柱棍樹幹（第三輪退步） | 綠植 | [2012-01-07](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Tai_Sui_corridor_(Hong_Kong).jpg) | 14.jpg（2012-01-07）與 25.jpg（2008-07-12）周邊山林喬木具自然粗細連續收窄之樹幹、樹皮紋理、分枝與根部過渡。 | eye-street-r5.jpg、eye-near-r5.jpg 與 01-r5.jpg 維持無光滑圓柱棍樹幹，周邊綠植自然過渡，第五輪無退步。 | 一般 | 將外圍擋土牆腳與後方新加的圓柱棍自製喬木全部替換為帶樹皮紋理、根部張開與枝幹連續收窄的共用喬木（如共用榕樹／闊葉山林樹種），並調整站位避免光滑樹幹直愣愣橫切行人眼高畫面正中。 | 3→4 | 複核者確認已修正 |
+| 293° 近看新建青苔岩坡與內部舊灰擋土牆穿插露出懸空水平牆帶（第四輪退步） | 走近看 | [2012-01-07](https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Tai_Sui_corridor_(Hong_Kong).jpg) | 14.jpg（2012-01-07）與 04.jpg（2008-12-01）自然山坡與擋土牆邊界收口平整，不會有半截垂直砌塊牆體從斜坡腰部橫向穿出懸空。 | eye-near-r5.jpg 293°（離牆約 3 米）與 eye-street-r5.jpg 293° 確認橫向穿出岩坡腰部的淺灰白砌塊牆帶已徹底清除，青苔岩坡面完整連續並自然落於綠地，無新增接縫或退步。 | 一般 | 將 293° 側隱藏於新青苔岩坡後方的舊垂直灰擋土牆略向內退縮（或將 293° 側青苔岩坡底部略向外推出 0.5–1 米完整覆蓋該牆面），徹底消除斜坡中段露出的水平灰白牆條，使 293° 坡腳自然落於綠地。 | 4→5 | 複核者確認已修正 |
 
 ## 空間抽查
 
@@ -90,7 +152,7 @@
 |---|---|---|---|---|
 | 萬佛殿中門敞開貫通越過前廊直達殿內主壇釋迦金佛 | 0.72,15.1,-24.0 | 0,0,-1 | 12.8 | 14.6 |
 | 九層萬佛塔底層南向萬佛塔拱門敞開直視塔內坐佛 | 0.56,13.1,28.5 | 0,0,-1 | 1.3 | 2.0 |
-| 中庭六角亭南面觀音亭開間無中柱遮擋直達白衣觀音像 | 0,14.4,6.2 | 0,0,-1 | 4.2 | 5.2 |
+| 中庭方亭南面觀音亭開間無中柱遮擋直達白衣觀音像 | 0,14.4,6.2 | 0,0,-1 | 4.2 | 5.2 |
 | 中庭中軸三層圓台龍耳大香爐實體就位 | 0.55,13.7,-11.5 | 0,0,-1 | 3.1 | 4.0 |
 | 西側金色萬佛寺拱門貫通直望對側九層萬佛塔 | -18.5,13.8,26.6 | 0.99,0,-0.13 | 15.5 | 17.8 |
 | 東坡之字形五百羅漢登山石階第一二段露明無綠坡埋沒 | 39.75,12.0,-0.65 | 0,-1,0 | 7.5 | 8.5 |
@@ -98,14 +160,17 @@
 
 ## 現況
 
-- 已核對全寺中軸、九層萬佛塔、萬佛殿雙龍正立面與彌勒東牆、韋馱觀音六角亭、大香爐、普賢文殊二亭、東西羅漢廊、下層齋堂、五段東坡羅漢天梯、西側金門及六向／近景／手機／夜景視圖，並與三張 2006–2013 年實景照片完成疊圖對照。
-- 仍為估計或限制之處：萬佛殿北背面與西翼背面缺公開地面近照；萬佛塔精確總高依 OSM 寬度與照片反推約 22.5 米（連 12 米台基頂達 34.5 米）；五百羅漢改採坐姿／立姿代表雕塑實例表現；高層密林遠處配殿（玉皇殿、準提殿、觀音殿）未納入本次單體；未於實體手機實測（以無頭 Edge 模擬手機視窗）。
-- 本機檢查結果（Blender 5.2.6 LTS）：
-  - `npm run budget -- ten-thousand-buddhas`：遠景 `28,922` 三角面、`81` 次繪製、`65 KB` 根腳本（全數遠低於 `200,000 / 150 / 100 KB` 上限）。
-  - `npm run hybrid -- ten-thousand-buddhas --rebuild`：7 支 Python 腳本全數逐位元一致重建，零 `__pycache__`，遠景零洩漏，地圖近景與單體等量掛載 `ttbArhatStanding`×46、`ttbArhatSeated`×132、`ttbGuardianLion`×10、`ttbCauldron`×3、`ttbDragonRelief`×2、`ttbChiwen`×8、`ttbPagodaSpire`×2（共 203 件實例）。
-  - `npm run thumb -- ten-thousand-buddhas`：`src/thumbs/ten-thousand-buddhas.png`（約 22 KB，遠小於 300 KB）。
-  - `npm run inspect -- ten-thousand-buddhas`：懸停與點擊開啟單體通過，9 個機位（含 `night` 之三元組 `lightScale: [0.22, 0.24, 0.34]`）與地圖近景、手機視圖完整呈現，地圖近景與單體面數與網格數完全一致，零警告。
-  - `npm run studio -- notes ten-thousand-buddhas` 與 `checkQuality(ten-thousand-buddhas)`（7/7 空間抽查於 `mapExterior` 與 `viewer` 雙通過）皆通過。
+- 第四至五輪精準微修（22/22 項實景差異全數結案）：全面清除 33 支光面圓柱樹幹並移出 3–8 米行人近景、改以近景實心起伏暗色花崗岩青苔排頭山坡承托連綿林冠與 7 株 `HK_PROPS.tree` 收窄樹幹大榕樹（消除 `01` 樹下空藍縫與 `248°` 假棕櫚，南洋杉改採收窄樹皮紋樹幹）；收合 293° 西北山坡轉角令內側舊擋土牆完全隱蔽於岩坡內、內縮 `203°` 西階外突紅塊並修齊 `113°` 東坡凸邊與擴展地坪消除底緣藍縫；萬佛殿東牆基座收止於「陀」字下並退讓大殿石基，於「佛」字正下方完整露出落地 2.95 米凹入暗紅雙開板門及左側紅欄杆斜道／階梯護坡／帶頂過廊，並校正 `m_gable` 機位與 `16.jpg` 一致；重塑 `arhat_seated.py`（Blender 5.2.6 LTS 純決定性 bmesh 連續放樣，1,130 面）消除雙環盤膝與八角胸廓，同步為東坡右側彩繪太歲增設 4 款傳統冠帽（巾幘配三股白長鬚、高金冠配朝笏、烏紗帽配佩劍、道冠配拂塵）。
+- 仍為估計或限制之處：萬佛殿北背面與西翼背面缺公開地面近照；五百羅漢採坐姿／立姿與彩繪多款實例配多樣法器冠帽表現；高層密林遠處配殿（玉皇殿、準提殿、觀音殿）未納入本次單體；未於實體手機實測（以無頭 Edge 模擬手機視窗）。
+- 本機檢查結果（Blender 5.2.6 LTS，build hash `7ff2de0bb2c1`，模型版本 `e4ea27499c3e4f0e4a64`；第五輪已收合 293° 西北山坡轉角令內側舊擋土牆完全隱蔽於岩坡內，零穿幫）：
+  - `npm run budget -- ten-thousand-buddhas`：遠景 `47,360` 三角面、`101` 次繪製、`98 KB` 根腳本，近景 `571,558` 三角面（全數低於 `200,000 / 150 / 100 KB / 600,000` 上限，`status: ok`）。
+  - `npm run detail -- ten-thousand-buddhas`：小而密部件（`< 0.3 m` 且 `> 48` 面）`0.0%`，大面平塗（`>= 2 m` 無貼圖／著色器）`0.0%`（共 `224,780 m²`）。
+  - `npm run terrain -- ten-thousand-buddhas`：遠景 `937 m²`（低於 `2,000 m²` 上限，`status: ok`）。
+  - `npm run hybrid -- ten-thousand-buddhas --rebuild`：7 支 Python 腳本（Blender 5.2.6 LTS）全數逐位元一致重建，零 `__pycache__`，遠景零洩漏，地圖近景與單體等量掛載 `ttbArhatStanding`×59（1,388 面）、`ttbArhatSeated`×174（1,130 面）、`ttbGuardianLion`×10、`ttbCauldron`×3、`ttbDragonRelief`×2、`ttbChiwen`×8、`ttbPagodaSpire`×1（540 面，合計 257 件實例）。
+  - `npm run scope -- origin/main`：僅變動 `ten-thousand-buddhas` 專屬檔案，共用檔案變動 `0`。
+  - `npm run thumb -- ten-thousand-buddhas`：`src/thumbs/ten-thousand-buddhas.png`。
+  - `npm run inspect -- ten-thousand-buddhas`：懸停與點擊通過，9 個單體機位與 10 個眼高對照機位、地圖近景與手機視圖完整呈現，地圖近景與單體面數完全一致，零著色器錯誤與零警告，7/7 空間抽查於 `mapExterior` 與 `viewer` 雙通過。
+  - 獨立盲審實景比對（`npm run match`，5 輪）：12/12 項標準全數合格，22/22 項差異全數經獨立複核者確認已修正（`Not settled: 0`），並通過 `npm run links -- --changed origin/main` 與 `npm run ready -- --base origin/main`。
 
 ## 學到甚麼
 

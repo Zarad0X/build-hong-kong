@@ -74,9 +74,9 @@ def smooth(a, b, x):
     return t * t * (3 - 2 * t)
 
 
-def crest(x):
+def crest(x, sharp=2.5):
     """Folds: broad hollows between narrower crests, 0..1, period 1."""
-    return (0.5 + 0.5 * np.cos(2 * np.pi * x)) ** 2.5
+    return (0.5 + 0.5 * np.cos(2 * np.pi * x)) ** sharp
 
 
 def yaw(a):
@@ -92,8 +92,39 @@ def pitch(a):
 PARTS = []
 
 
-def solid(field, lo, hi, voxel, faces, place):
-    """Mesh field(P) over a box, thin it to about `faces` triangles and put it into place."""
+def soften(f, sigma):
+    """Gaussian blur of the sampled field, sigma in cells: melts hard creases as wax does before casting."""
+    if not sigma:
+        return f
+    n = int(np.ceil(sigma * 3))
+    k = np.exp(-0.5 * (np.arange(-n, n + 1) / sigma) ** 2)
+    k /= k.sum()
+    for axis in range(3):
+        g = np.pad(f, [(n, n) if i == axis else (0, 0) for i in range(3)], mode="edge")
+        out = np.zeros_like(f)
+        for i, w in enumerate(k):
+            out += w * np.take(g, np.arange(i, i + f.shape[axis]), axis=axis)
+        f = out
+    return f
+
+
+def sample(f, q):
+    """Trilinear value of the grid f at the points q, in cells."""
+    q = np.clip(q, 0, A(*f.shape) - 1.001)
+    i = q.astype(int)
+    t = q - i
+    v = 0
+    for a in (0, 1):
+        for b in (0, 1):
+            for c in (0, 1):
+                w = (t[:, 0] if a else 1 - t[:, 0]) * (t[:, 1] if b else 1 - t[:, 1]) * (t[:, 2] if c else 1 - t[:, 2])
+                v = v + w * f[i[:, 0] + a, i[:, 1] + b, i[:, 2] + c]
+    return v
+
+
+def solid(field, lo, hi, voxel, faces, place, melt=0.0, reach=0.7):
+    """Mesh field(P) over a box, thin it to about `faces` triangles and put it into place. The normals are the slope of
+    the field itself, so that thinning leaves no facets in the shine."""
     lo, hi = A(*lo), A(*hi)
     n = np.ceil((hi - lo) / voxel).astype(int) + 1
     axes = [lo[i] + voxel * np.arange(n[i]) for i in range(3)]
@@ -104,10 +135,14 @@ def solid(field, lo, hi, voxel, faces, place):
         x = axes[0][i:i + step]
         P = np.stack([np.repeat(x, Y.size), np.tile(Y.ravel(), len(x)), np.tile(Z.ravel(), len(x))], 1)
         out[i:i + step] = field(P).reshape(len(x), n[1], n[2])
+    out = soften(out, melt)
+    walls = [round(float(out.take(i, axis=k).min()), 4) for k in range(3) for i in (0, -1)]
+    if min(walls) <= 0:
+        raise ValueError(f"The box cuts the part (x, y, z; low, high): {walls}")
     grid = openvdb.FloatGrid(background=float(voxel * 4))
     grid.copyFromArray(np.clip(out, -voxel * 4, voxel * 4))
     pts, tris, quads = grid.convertToPolygons(isovalue=0.0, adaptivity=0.0)
-    pts = place(np.asarray(pts, float) * voxel + lo)
+    pts = np.asarray(pts, float) * voxel + lo
     mesh = bpy.data.meshes.new("part")
     mesh.from_pydata([(p[0], -p[2], p[1]) for p in pts], [], [list(map(int, f)) for f in quads] + [list(map(int, f)) for f in tris])
     mesh.update()
@@ -123,11 +158,16 @@ def solid(field, lo, hi, voxel, faces, place):
     if np.einsum("ij,ij->i", co[t[:, 0]], np.cross(co[t[:, 1]], co[t[:, 2]])).sum() < 0:
         done.flip_normals()
     bpy.data.objects.remove(obj)
-    PARTS.append(bpy.data.objects.new("done", done))
+    local = np.stack([co[:, 0], co[:, 2], -co[:, 1]], 1)
+    cell, e = (local - lo) / voxel, np.eye(3) * reach
+    slope = np.stack([sample(out, cell + e[i]) - sample(out, cell - e[i]) for i in range(3)], 1)
+    slope = place(slope) - place(np.zeros((1, 3)))
+    slope /= np.maximum(np.linalg.norm(slope, axis=1), 1e-9)[:, None]
+    PARTS.append((place(local), slope, [tuple(f.vertices) for f in done.polygons]))
 
 
 # ---- Head. Frame: x to his left, y up, z the way he looks; origin between the ears. Chin at -0.118, crown at 0.135.
-def head(P, old):
+def head(P, old, nape):
     x, y, z = P.T
     X = np.abs(x)
     M = np.stack([X, y, z], 1)                                # mirrored, for paired features
@@ -175,10 +215,12 @@ def head(P, old):
     e = cut(e, egg(M, (0.0915, 0.002, -0.011), (0.0070, 0.0215, 0.0115), lean), 0.004)
     e = add(e, ball(M, (0.0855, -0.012, -0.003), 0.0050), 0.004)
     d = add(d, e, 0.005)
-    # Neck.
-    d = add(d, rod(P, (0, -0.05, -0.022), (0, -0.21, -0.085 if old else -0.020), 0.052, 0.062), 0.030)
+    # Neck: round, running down to `nape`, a point deep inside the collar, so that its end never shows.
+    top = A(0, -0.050, -0.020)
+    d = add(d, rod(P, top, nape, 0.0500, 0.0540), 0.030)
     if old:
-        d = add(d, rod(M, (0.050, -0.055, -0.010), (0.018, -0.180, -0.030), 0.0080), 0.016)
+        for s in (-1, 1):
+            d = add(d, rod(P, (s * 0.050, -0.055, -0.010), top + (nape - top) * 0.80 + A(s * 0.022, 0, 0.040), 0.0065), 0.018)
     # Hair drawn back to a knot, in strands; the hairline runs from the forehead past the front of the ear to the nape.
     knot = A(0, 0.118, -0.078) if old else A(0, 0.142, -0.030)
     axis = (knot - A(0, 0.02, -0.01)) / np.linalg.norm(knot - A(0, 0.02, -0.01))
@@ -202,7 +244,8 @@ def head(P, old):
         k = add(egg(P, tuple(c), (0.0340, 0.0350, 0.0345)), ball(P, tuple(knot + axis * 0.046), 0.0300), 0.014)
     else:
         k = np.linalg.norm(w, axis=1) - r - 0.0060 * np.cos(a2 * 6) * smooth(-0.02, 0.02, along)
-        k = add(k, -add(-(along - 0.026), -(np.linalg.norm(w - np.outer(along, axis), axis=1) - 0.034), 0.010), 0.008)
+        # The stub that joins knot and head is a short cylinder: closed below too, or it would run out through the neck.
+        k = add(k, -add(-np.maximum(along - 0.026, -0.030 - along), -(np.linalg.norm(w - np.outer(along, axis), axis=1) - 0.034), 0.010), 0.008)
     d = add(d, k, 0.005)
     ring = np.sqrt((np.linalg.norm(P - knot - np.outer((P - knot) @ axis, axis), axis=1) - 0.034) ** 2 + ((P - knot) @ axis - 0.004) ** 2) - 0.0065
     d = add(d, ring, 0.003)
@@ -252,14 +295,17 @@ def robe(P, man):
     rx, rz = rx * w, rz * (0.5 + 0.5 * w)
     k = np.sqrt((x / rx) ** 2 + ((zz - cz) / rz) ** 2)
     front = smooth(-0.02, 0.08, zz)
-    d = np.maximum((k - 1) * np.minimum(rx, rz), np.maximum(y - 1.105, 0.40 - y)) * 0.9
+    d = np.maximum((k - 1) * np.minimum(rx, rz), np.maximum(y - 1.072, 0.40 - y)) * 0.9
     d = add(d, rod(M, (0.05, 0.985, man["bend"](0.98) - 0.01), (0.180 * w, 0.912, man["bend"](0.91) - 0.01), 0.070, 0.072), 0.05)
     # Hanging folds of the chest, gathered at the girdle.
-    d = d - 0.013 * crest(x * 9 + 1.2 * np.sin(y * 7 + man["seed"]) + man["seed"]) * smooth(0.86, 0.70, y) * smooth(0.62, 0.68, y) * (0.35 + 0.65 * front)
-    d = d - 0.009 * crest((y - 0.55 * X) * 9 + man["seed"]) * smooth(0.70, 0.80, y) * smooth(0.98, 0.90, y) * front
+    # They fan out from the girdle and die away on the chest; two long ones cross the back from the shoulders.
+    d = d - 0.014 * crest(x * (11 - 6 * smooth(0.64, 0.92, y)) + 0.35 * np.sin(y * 6 + man["seed"]) + man["seed"], 1.5) * smooth(0.93, 0.68, y) * smooth(0.60, 0.66, y) * (0.25 + 0.75 * front)
+    d = d - 0.010 * crest((y + 0.9 * X) * 4.2 + man["seed"], 1.3) * smooth(0.66, 0.78, y) * smooth(1.00, 0.90, y) * smooth(0.02, -0.06, zz)
     # Collar: standing band, crossed fronts.
-    neck = np.sqrt(x ** 2 + (zz + 0.012) ** 2)
-    band = np.maximum(np.abs(neck - 0.078 - 0.10 * (y - 1.06)) - 0.0075, np.abs(y - 1.075 + 0.22 * (zz + 0.01)) - 0.042) - 0.004
+    neck = np.sqrt(x ** 2 + (zz + man["set"] - man["collar"] * np.maximum(y - 1.02, 0)) ** 2)
+    # A solid plug fills it to just below the lip: the neck comes out of it, and no thin shell is left to break up.
+    ring, tall = neck - 0.080 - 0.10 * (y - 1.06), y - 1.075 + 0.22 * (zz + 0.01)
+    band = np.minimum(np.maximum(np.abs(ring) - 0.0100, np.abs(tall) - 0.042) - 0.004, np.maximum(ring, np.abs(tall + 0.010) - 0.042))
     if man["round"]:
         # Yoke of the physician: a raised round edge on chest and shoulders.
         yoke = np.sqrt(x ** 2 + (zz + 0.03) ** 2 + ((y - 1.09) * 0.9) ** 2)
@@ -279,6 +325,8 @@ def robe(P, man):
     # Skirt: one cloth over lap and shins, nearly full between the knees, wider towards the ground.
     kx, kz, fx = 0.140 * w, 0.395, 0.165 * w
     s = egg(P, (0, 0.470, -0.030), (0.235 * w, 0.150, 0.200))
+    # Behind, the cloth settles on the stone and spreads a little.
+    s = add(s, block(P, (0, 0.400, -0.030), (0.205 * w, 0.050, 0.175), 0.050), 0.10)
     s = add(s, rod(M, (0.095, 0.490, 0.02), (kx, 0.490, kz), 0.115, 0.100), 0.06)
     s = add(s, rod(M, (kx, 0.490, kz), (fx, 0.070, kz + 0.055), 0.100, 0.118), 0.05)
     s = add(s, block(P, (0, 0.320, 0.225), (0.200 * w, 0.265, 0.250), 0.10), 0.07)
@@ -287,9 +335,9 @@ def robe(P, man):
     # Swags hung between the knees, long folds falling from each knee and round the sides, a few across the lap.
     mid = smooth(0.17 * w, 0.06 * w, X) * smooth(0.28, 0.42, z)
     s = s + 0.016 * mid * smooth(0.02, 0.12, y) * smooth(0.60, 0.44, y)
-    s = s - 0.026 * crest((y - 5.0 * x * x - 0.25 * x * man["side"]) / 0.135 + man["seed"]) * mid * smooth(0.05, 0.13, y) * smooth(0.54, 0.42, y)
+    s = s - 0.030 * crest((y - 5.0 * x * x - 0.25 * x * man["side"]) / 0.135 + man["seed"]) * mid * smooth(0.05, 0.13, y) * smooth(0.54, 0.42, y)
     fall = np.arctan2(X - 0.05, np.maximum(z - 0.10, 0.0) + 0.02)
-    s = s - 0.024 * crest(fall * 2.3 + 0.30 * np.sin(y * 5 + man["seed"] + x * 2) + man["seed"] * 0.3) * smooth(0.52, 0.22, y) * (1 - 0.85 * mid) * smooth(-0.02, 0.10, z)
+    s = s - 0.032 * crest(fall * 2.6 + 0.22 * np.sin(y * 4 + man["seed"] + x * 2) + man["seed"] * 0.3, 1.7) * smooth(0.52, 0.22, y) * (1 - 0.85 * mid) * smooth(-0.02, 0.10, z)
     s = s - 0.010 * crest((z + 0.55 * X * man["side"] * np.sign(x)) * 6.5 + man["seed"]) * smooth(0.50, 0.56, y) * smooth(0.02, 0.10, z) * smooth(0.40, 0.30, z)
     # Hem: thick, waved, lifted over the shoes.
     hem = 0.030 + 0.028 * np.exp(-((X - fx) / 0.07) ** 2) * smooth(0.30, 0.45, z) + 0.007 * np.sin(x * 21 + z * 15)
@@ -314,15 +362,16 @@ def robe(P, man):
         side = np.cross(u, v)
         side /= np.linalg.norm(side)
         g = (P - E) @ side
-        near = np.exp(-(np.linalg.norm(P - E, axis=1) / 0.19) ** 2)
-        a = a - 0.017 * crest((t2 * 0.8 - t1 * 0.9 + 0.55 * g) * 8.5 + man["seed"]) * near
-        a = a - 0.008 * crest((t1 + 0.6 * g) * 9) * smooth(0.02, 0.08, t1)
+        near = np.exp(-(np.linalg.norm(P - E, axis=1) / 0.15) ** 2)
+        a = a - 0.018 * crest((t2 * 0.8 - t1 * 0.9 + 0.55 * g) * 9.5 + man["seed"], 1.6) * near
+        # Long folds from the elbow to the hanging cuff.
+        a = a - 0.010 * crest(((P - E) @ np.cross(u, side) + 0.30 * t1) * 13 + man["seed"], 1.5) * smooth(0.04, 0.16, t1)
         hole = np.maximum(rod(P, tuple(W - u * 0.045), tuple(W + u * 0.10), 0.046, 0.056), -(t1 - np.linalg.norm(W - E) + 0.045))
         a = np.maximum(a, t1 - np.linalg.norm(W - E) - 0.012)
         lip = np.linalg.norm(W - E) - 0.010
         a = a - 0.006 * smooth(0.020, 0.008, np.abs(t1 - lip)) * (np.abs(t1 - lip) < 0.03)
         a = cut(a, hole, 0.006)
-        d = add(d, a, 0.016)
+        d = add(d, a, 0.030)
     return d * 0.8
 
 
@@ -338,27 +387,33 @@ def frame(wrist, along, back):
 def man(u, d, angle, look, tilt, centre, data, old, hands, share):
     base = yaw(angle)
     world = lambda Q: Q @ base + A(u, 0, d)
-    solid(lambda P: robe(P, data), (-0.47, -0.02, -0.30), (0.47, 1.16, 0.62), 0.0058, share[0], world)
+    solid(lambda P: robe(P, data), (-0.50, -0.02, -0.34), (0.50, 1.18, 0.70), 0.0058, share[0], world, 1.15, 1.8)
     R = pitch(tilt) @ yaw(look)
-    solid(lambda P: head(P, old), (-0.105, -0.215, -0.170), (0.105, 0.245, 0.135), 0.0021, share[1], lambda Q: world(Q @ R * 1.13 + A(*centre)))
+    c = A(*centre)
+    nape = (A(0, 0.995, data["bend"](0.995) + data["nape"]) - c) / 1.13 @ R.T
+    lo, hi = np.minimum((-0.105, -0.205, -0.185), nape - 0.066), np.maximum((0.105, 0.250, 0.140), nape + 0.066)
+    solid(lambda P: head(P, old, nape), lo, hi, 0.0021, share[1], lambda Q: world(Q @ R * 1.13 + c), 0.5)
     for (wrist, along, back), flip, curl, thumb, point in hands:
         F, o = frame(wrist, along, back)
         m = A(1, 1, flip)
-        solid(lambda P: hand(P * m, curl, thumb, point), (-0.06, -0.10, -0.085), (0.21, 0.04, 0.085), 0.0021, share[2], lambda Q: world(Q @ F + o))
+        solid(lambda P: hand(P * m, curl, thumb, point), (-0.085, -0.15, -0.095), (0.21, 0.04, 0.095), 0.0021, share[2], lambda Q: world(Q @ F + o), 0.6)
 
 
 def finish(name):
     """Join the parts and write the factory luiSengChun<name>."""
-    verts, faces = [], []
-    for obj in PARTS:
+    verts, slopes, faces = [], [], []
+    for pts, slope, polys in PARTS:
         n = len(verts)
-        verts += [v.co[:] for v in obj.data.vertices]
-        faces += [[n + i for i in p.vertices] for p in obj.data.polygons]
+        verts += [(p[0], -p[2], p[1]) for p in pts]
+        slopes += [(p[0], -p[2], p[1]) for p in slope]
+        faces += [[n + i for i in p] for p in polys]
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(verts, [], faces)
     mesh.update()
+    mesh.shade_smooth()
+    mesh.normals_split_custom_set_from_vertices(slopes)
     script = Path(sys.argv[sys.argv.index("-P") + 1]).name
-    write_mesh(mesh, "luiSengChun" + name, sys.argv[sys.argv.index("--") + 1], f"Lui Seng Chun. Generated from studio/tools/lui-seng-chun/{script}")
+    write_mesh(mesh, "luiSengChun" + name, sys.argv[sys.argv.index("--") + 1], f"Lui Seng Chun. Generated from studio/tools/lui-seng-chun/{script}", normals=True)
 
 
 bow = lambda y: 0.42 * np.maximum(0.0, y - 0.60) ** 1.35

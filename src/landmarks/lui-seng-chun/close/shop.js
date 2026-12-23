@@ -5,7 +5,7 @@
 window.luiSengChunShop=(L,{glyphs,SONG})=>{
   const {kit,m,xz,turn,flat,wall,quad}=L,{T,hk,emit,box,tube,beam,base}=kit,B=base,G=.12,mesh=n=>window["luiSengChun"+n](T),LT=window.luiSengChunLettering;
   const span=(mt,u0,u1,v0,v1,y0,y1)=>{const w=wall([u0,v1],[u1,v1]);w.box(B,mt,0,u1-u0,y0,y1,v0-v1,0);};
-  const R=[[.25,-3.2],[13.62,-3.2],[13.62,-5.85],[9.12,-9.0],[8.5,-5.5],[.25,-5.5]];
+  const R=[[.25,-3.2],[13.62,-3.2],[13.62,-5.85],[9.50,-9.08],[8.53,-5.5],[.25,-5.5]];
 
   // ---- Own light of the room: white lamps overhead, so ceilings and tops are bright and feet are darker.
   const lit=(key,hex,gain,extra="",rough=.7)=>{const x=new T.MeshStandardMaterial({color:hex,roughness:rough,side:T.DoubleSide});
@@ -13,14 +13,14 @@ window.luiSengChunShop=(L,{glyphs,SONG})=>{
   const GLOSS=(a,b)=>`{vec3 ray=hsRay(),r=reflect(ray,n);float s=smoothstep(.55,1.,r.y)*(.5+.5*smoothstep(.35,.7,hsValue(hkPos.xz*2.3+r.xz*2.)));own+=vec3(1.,.95,.86)*s*${a}+vec3(.5,.5,.48)*${b}*pow(1.-abs(dot(n,ray)),4.);}`;
   const white=lit("white",0xe8e5dc,.80,"own*=.97+.05*hsValue(q*1.3);"),cream=lit("cream",0xe2d8c2,.72),brown=lit("brown",0x57352a,.62,"own*=.80+.32*hsValue(vec2(q.x*70.,q.y*2.4))+.1*hsValue(q*4.);"+GLOSS(".05",".20"),.4),
     stone=lit("stone",0x37332f,.55,"own*=.75+.6*hsValue(q*60.);"+GLOSS(".16",".5"),.2),bronze=lit("bronze",0x6b4a34,.70,"own*=.85+.25*hsValue(vec2(q.x*60.,q.y));"+GLOSS(".22",".45"),.3),
-    lift=lit("lift",0x5e4438,.72,"own*=.9+.16*hsValue(vec2(q.x*90.,q.y*.6));"+GLOSS(".18",".35"),.3),black=lit("black",0x2a211d,.6,GLOSS(".07",".25"),.4),grey=lit("grey",0xb7b8b8,.62),panel=lit("panel",0xf4e6c6,.92),rear=lit("rear",0xa88a68,.62,"own*=.7+.5*smoothstep(1.,2.6,hkPos.y)+.1*hsValue(q*3.);");
+    lift=lit("lift",0x6e5a44,.74,"own*=.84+.10*hsValue(vec2(q.x*260.,q.y*1.5))+.16*smoothstep(.2,1.,.5+.5*sin(q.x*7.+1.2*hsValue(q*vec2(.8,.5))));"+GLOSS(".20",".40"),.3),dim=lit("dim",0x33241d,.45),black=lit("black",0x2a211d,.6,GLOSS(".07",".25"),.4),grey=lit("grey",0xb7b8b8,.62),panel=lit("panel",0xf4e6c6,.92),rear=lit("rear",0xa88a68,.62,"own*=.7+.5*smoothstep(1.,2.6,hkPos.y)+.1*hsValue(q*3.);");
   const tiles=new T.MeshStandardMaterial({color:0x9c3f22,roughness:.4});
   L.shade(tiles,"shopfloor",`vec2 w=lsUV(hkPos);vec2 g=w/.20,r=fract(g)-.5;vec2 c=fract(g+.5)-.5;float fw=lsFine(w);
     vec3 a=vec3(.290,.072,.036)*(.75+.5*hsHash(floor(g)));float d=abs(c.x)+abs(c.y);
     a=mix(a,vec3(.50,.30,.11),(1.-smoothstep(.17,.18+fw*4.,d)));a*=1.-.35*(1.-smoothstep(.012,.02+fw*4.,.5-max(abs(r.x),abs(r.y))));
     // Polished: the rows of ceiling lamps and the bright walls lie in it.
     vec3 ray=hsRay();vec2 up=w+vec2(dot(ray.xz,vec2(${L.S.toFixed(4)},${L.C.toFixed(4)})),dot(ray.xz,vec2(${(-L.C).toFixed(4)},${L.S.toFixed(4)})))/max(-ray.y,.06)*2.6+.05*(vec2(hsValue(w*9.),hsValue(w*9.+5.))-.5);
-    vec2 l=abs(fract(up/vec2(1.5,.9))-.5)*vec2(1.5,.9);float lamp=1.-smoothstep(.10,.26,max(l.x,l.y)),fr=min(.42,.035+.5*pow(1.-max(-ray.y,0.),4.));
+    vec2 l=(fract(up/vec2(1.5,.9))-.5)*vec2(1.5,.9);float lamp=.16+.62*exp(-dot(l,l)*7.),fr=min(.42,.035+.5*pow(1.-max(-ray.y,0.),4.));
     outgoingLight=a*(.60+.08*lsNight)+(vec3(1.,.95,.86)*lamp*.7+vec3(.30,.27,.23))*fr;`);
   flat(B,tiles,R,G+.012);flat(B,white,R,4.5,false);
   for(let i=3;i<R.length;i++){const w=wall(R[(i+1)%R.length],R[i]);w.quad(B,white,0,w.w,G,4.5,0,"m");w.box(B,brown,0,w.w,G,.26,0,.02);}
@@ -126,5 +126,5 @@ window.luiSengChunShop=(L,{glyphs,SONG})=>{
     emit(B,brown,valance,...k.pt(c,2.74,0),k.w,1,1,k.r);
   });
   {const[x,z]=xz(...apex);box(B,brown,x,3.36,z,.13,2.18,.13,turn(1,0));emit(B,brown,mesh("ScreenPendant"),x,2.27,z,1,1,1,0);
-    for(const e of ends){const[p,q]=xz(...e);box(B,brown,p,2.30,q,.09,4.36,.09,turn(1,0));}}
+    for(const e of ends){const[p,q]=xz(...e);box(B,e===ends[0]?dim:brown,p,2.30,q,.09,4.36,.09,turn(1,0));}}
 };

@@ -111,7 +111,7 @@ window.luiSengChunStreet=L=>{
     const t=(text,x,y,size)=>{c.font=`700 ${size}px ${HEI}`;c.fillText(text,x,y,W-44);};c.fillStyle="#1b1a17";c.textAlign="center";
     t("am",140,340,58);t("上午",140,402,58);t("7",300,398,150);t("pm",140,512,58);t("下午",140,574,58);t("7",300,570,150);c.fillRect(204,428,7,26);
     card(690,920,"#e6e7e4");c.fillStyle="#1b1a17";t("Except",W/2,754,54);t("General Holidays",W/2,810,50);t("公眾假期例外",W/2,884,58);
-    card(960,1176,"#e6e7e4");c.fillStyle="#1b1a17";t("Except taxi",W/2,1022,50);t("pick up/drop off",W/2,1074,50);t("的士上落客例外",W/2,1144,52);},{clear:true});
+    card(960,1176,"#e6e7e4");c.fillStyle="#1b1a17";t("Except taxi",W/2,1022,50);t("pick up/drop off",W/2,1074,50);t("的士上落客除外",W/2,1144,52);},{clear:true});
   {const[x,z]=pole(24.1,-1.02,3.35,.045,post),r=turn(.86,.5),at=(o,s,y)=>[x+Math.sin(r)*o+Math.cos(r)*s,y,z+Math.cos(r)*o-Math.sin(r)*s];
     const g=new T.Mesh(new T.PlaneGeometry(.42,1.18),plates);g.position.set(...at(.018,-.275,2.80));g.rotation.y=r;ground.add(g);
     for(const[y,h]of[[3.07,.63],[2.585,.22],[2.322,.21]])box(ground,m.grey,...at(.005,-.275,y),.40,h,.012,r);

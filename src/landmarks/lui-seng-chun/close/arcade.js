@@ -142,8 +142,10 @@ window.luiSengChunArcade=L=>{
   }
   for(const s of[9.83,10.155,10.48,12.02,12.32,12.62]){
     bar(lck,m.timber,s,s+(s<11?.315:.292),D+.09,2.52,-.06,.008);
-    for(const y of[.86,2.26])bar(lck,m.timber,s+.03,s+(s<11?.285:.262),y,y+.03,.0,.022);
-    bar(lck,m.timber,s+.10,s+.20,.76,.775,.01,.045);
+    // A rail near the top of each board, a flatter one below, and the iron pull at its foot (SS2_16).
+    const e=s+(s<11?.315:.292);
+    for(const[y0,y1,t]of[[2.215,2.235,.026],[2.235,2.262,.040],[2.262,2.275,.022],[.855,.895,.026]])bar(lck,m.timber,s+.004,e-.004,y0,y1,.0,t);
+    const c=(s+e)/2;bar(lck,m.iron,c-.052,c+.052,.752,.768,.030,.046);for(const k of[-.052,.040])bar(lck,m.iron,c+k,c+k+.012,.752,.768,.0,.040);bar(lck,m.iron,c-.060,c+.060,.735,.785,.007,.011);
   }
   bar(lck,m.timber,9.66,13.10,1.04,1.085,.035,.06);bar(lck,m.iron,9.74,9.80,.96,1.05,.05,.08);
   lck.quad(B,m.pane,10.8,12.02,D+.05,2.52,-.16);

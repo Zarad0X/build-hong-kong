@@ -7,6 +7,8 @@ window.luiSengChunRear=L=>{
 
   // ---- Walls: the gallery's back wall and the kitchen wing.
   for(const w of[inner,end,side,back]){w.box(body,m.cream,-.02,w.w+.02,.05,Y.r-.1,-.22,0);w.box(body,m.trim,-.02,w.w+.02,G,G+.22,0,.03);}
+  // The party wall towards 117A comes down to the ground behind the front pier; the shop's own lining stays inside it.
+  {const w=wall([-.02,-10.1],[-.02,-3.0]);w.box(base,m.cream,0,w.w,.05,Y.ceil+.02,-.26,0);w.box(base,m.trim,0,w.w,G,G+.22,0,.03);}
   // Brown doors: glazed heads with a lozenge light, panels below, a pair of shutters laid back on the wall.
   function door(w,s,y,W=1.12,Hh=2.62,g=body){
     w.box(g,m.timber,s-W/2-.08,s+W/2+.08,y,y+Hh+.08,0,.06);
@@ -105,28 +107,41 @@ window.luiSengChunRear=L=>{
   // ---- Yard: paving, sliding gates, lettered portal, trees in their beds.
   const yard=wall(IN[3],[0,-17.1]);
   flat(ground,m.court,[...REAR.inner,[1.95,-10.1],[0,-10.1],[0,-17.0],[9.3,-9.55]],G+.012);
-  const gate=(s0,s1,y1,n)=>{for(const[a,b]of[[G+.05,G+.13],[y1-.10,y1],[y1-.42,y1-.37]])yard.box(base,m.steel,s0,s1,a,b,-.03,.03);for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n;yard.box(base,m.steel,s-.014,s+.014,G+.1,y1-.05,-.028,.014);}for(const s of[s0,s1])yard.box(base,m.steel,s-.035,s+.035,G,y1,-.04,.04);};
-  gate(.14,3.22,2.42,27);gate(3.30,6.36,2.42,27);yard.box(base,m.steel,.05,6.4,2.46,2.74,-.09,.09);yard.box(base,m.steel,.02,.14,G,2.74,-.09,.09);yard.box(base,m.iron,0,6.4,G-.02,G+.02,-.05,.05);
+  // The gates have a paint of their own: grey with some blue in it (SS2_09, SS2_10), unlike the brown steel of the stair.
+  const paint=new T.MeshStandardMaterial({color:0x7c7e87,roughness:.55,metalness:.1});
+  L.shade(paint,"gatepaint",L.HOLD+`vec3 n=lsN;vec2 q=lsFace(hkPos,n);outgoingLight*=(.93+.10*hsValue(q*vec2(2.,.7))+.05*(hsValue(q*31.)-.5))*mix(1.,.62,smoothstep(.6,.95,-n.y))*mix(.80,1.,lsDay(hkPos,n));`);
+  const gate=(s0,s1,y1,n)=>{for(const[a,b]of[[G+.05,G+.13],[y1-.10,y1],[y1-.42,y1-.37]])yard.box(base,paint,s0,s1,a,b,-.03,.03);for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n;yard.box(base,paint,s-.014,s+.014,G+.1,y1-.05,-.028,.014);}for(const s of[s0,s1])yard.box(base,paint,s-.035,s+.035,G,y1,-.04,.04);};
+  gate(.14,3.22,2.42,27);gate(3.30,6.36,2.42,27);yard.box(base,paint,.05,6.4,2.46,2.74,-.09,.09);yard.box(base,paint,.02,.14,G,2.74,-.09,.09);yard.box(base,m.iron,0,6.4,G-.02,G+.02,-.05,.05);
   const S0=6.40,S1=yard.w-.02;
   yard.box(base,m.fin,S0,6.86,.05,3.18,-.15,.15);yard.box(base,m.fin,6.86,8.16,2.52,3.18,-.15,.15);yard.box(base,m.fin,8.16,S1,.05,3.18,-.15,.15);
-  gate(6.90,8.12,2.18,11);yard.box(base,m.steel,6.86,8.16,2.22,2.52,-.08,.05);
+  gate(6.90,8.12,2.18,11);yard.box(base,paint,6.86,8.16,2.22,2.52,-.08,.05);
   letters(base,yard,6.90,9.78,2.84,3.06,.155,word(2048,156,(c,W)=>{c.font=`900 128px ${HEI}`;c.fillText("香港浸會大學中醫藥學院-雷生春堂",W/2,82,W-8);}),.009);
   letters(base,yard,6.90,9.78,2.71,2.82,.155,word(2048,78,(c,W)=>{c.font=`700 62px ${HEI}`;c.fillText("Hong Kong Baptist University School of Chinese Medicine - Lui Seng Chun",W/2,40,W-8);}),.006);
   // Service doors as fine joints, bell, lamp and a box on the plain part of the wall.
-  for(const[a,b]of[[8.75,9.75],[9.95,11.35]]){for(const[x0,x1,y0,y1]of[[a,a+.012,.16,2.1],[b-.012,b,.16,2.1],[a,b,2.09,2.10]])yard.box(base,m.steel,x0,x1,y0,y1,.146,.153);yard.box(base,m.grey,b-.14,b-.10,1.0,1.14,.15,.175);}
+  for(const[a,b]of[[8.75,9.75],[9.95,11.35]]){for(const[x0,x1,y0,y1]of[[a,a+.012,.16,2.1],[b-.012,b,.16,2.1],[a,b,2.09,2.10]])yard.box(base,paint,x0,x1,y0,y1,.146,.153);yard.box(base,m.grey,b-.14,b-.10,1.0,1.14,.15,.175);}
   yard.box(base,m.grey,9.1,9.45,1.55,1.85,.15,.158);
   const red=new T.MeshStandardMaterial({color:0xa32a22,roughness:.4});L.shade(red,"red","outgoingLight*=.94+.1*hsValue(hkPos.xy*20.);");
   const disc=(s,y,r,mt)=>{const g=new T.Mesh(new T.CylinderGeometry(r,r,.07,28),mt);g.position.set(...yard.pt(s,y,.18));g.rotation.set(Math.PI/2,0,0);g.rotation.order="YXZ";g.rotation.set(Math.PI/2,yard.r,0,"YXZ");base.add(g);};
   disc(10.15,2.46,.12,red);disc(10.62,2.46,.085,m.recess);
   // Flower bed with leaf litter round the first tree.
-  const bed=[[6.9,-9.0],[7.6,-10.4],[6.2,-11.6],[5.0,-11.2],[5.2,-9.4]],soil=new T.MeshStandardMaterial({color:0x4a3727,roughness:1});
-  L.shade(soil,"litter","vec2 w=lsUV(hkPos);float a=hsHash(floor(w*vec2(17.,23.)+hsValue(w*9.)*2.)),b=hsValue(w*41.);outgoingLight*=(.55+.9*a*b)*mix(vec3(1.),vec3(1.5,1.05,.7),step(.7,a))*lsDay(hkPos,vec3(0.,1.,0.));");
-  slab(ground,m.kerb,P(bed),G,.16);flat(ground,soil,bed.map(([u,v])=>[u+(6.2-u)*.07,v+(-10.3-v)*.07]),G+.17);
+  const bed=[[6.9,-8.95],[7.6,-10.4],[6.2,-11.6],[4.27,-11.25],[4.31,-10.42],[4.47,-9.68],[4.66,-8.95]],soil=new T.MeshStandardMaterial({color:0x4a3727,roughness:1});
+  L.shade(soil,"litter","vec2 w=lsUV(hkPos);float a=hsHash(floor(mat2(.8,.6,-.6,.8)*w*vec2(37.,61.)+hsValue(w*21.)*1.5)),b=hsValue(w*41.);outgoingLight*=(.55+.9*a*b)*mix(vec3(1.),vec3(1.32,1.05,.78),step(.78,a))*lsDay(hkPos,vec3(0.,1.,0.));");
+  // Its rim is one low wall of washed granite chips, wide enough on the yard side to sit on (SS2_06).
+  const RIM=.43,chips=new T.MeshStandardMaterial({color:0xa19d94,roughness:.92});
+  L.shade(chips,"chips",L.HOLD+`vec3 n=lsN;vec2 q=lsFace(hkPos,n);float fw=lsFine(q),near=1.-smoothstep(.002,.009,fw);
+    float a=hsValue(q*310.)*.6+hsHash(floor(q*170.))*.4,b=hsValue(q*140.+7.),c=hsValue(q*vec2(2.1,1.3)),y=hkPos.y;
+    float k=.80+.16*c+near*(.46*(smoothstep(.40,.72,a)-.45)+.22*(b-.5));
+    k*=1.-.30*exp(-max(y-.12,0.)*9.)*(.5+hsValue(q*vec2(7.,2.)))*step(abs(n.y),.5);k*=1.-.20*smoothstep(.55,.85,hsValue(vec2(q.x*5.,q.y*.7)+4.));
+    outgoingLight*=k*mix(vec3(1.),vec3(.94,.98,.93),c)*mix(.72,1.,lsDay(hkPos,n));`);
+  const pit=[[6.78,-9.12],[7.42,-10.38],[6.16,-11.44],[4.72,-11.13],[4.76,-10.36],[4.90,-9.62],[5.02,-9.12]],lip=P(bed),hole=P(pit);
+  lip.forEach((p,i)=>{const j=(i+1)%lip.length,q=lip[j],a=hole[i],b=hole[j],y=G+RIM,Q=(A,B,y0,y1)=>quad(ground,chips,[A[0],y0,A[1]],[B[0],y0,B[1]],[B[0],y1,B[1]],[A[0],y1,A[1]]);
+    Q(p,q,G,y);Q(b,a,y-.12,y);quad(ground,chips,[p[0],y,p[1]],[q[0],y,q[1]],[b[0],y,b[1]],[a[0],y,a[1]]);});
+  flat(ground,soil,pit,G+RIM-.08);
   const leafy=(name,colour)=>{const g=window.HK_PROPS.garden({group:ground,seed:"lui-seng-chun-"+name});return{...g,done(){g.plant(name);ground.traverse(o=>{if(o.name==="garden_"+name+"_leaves")o.material.color.setRGB(...colour);});}};};
   const V=(a,b,c)=>new T.Vector3(a,b,c),dark=leafy("fig",[1.0,.92,.78]),long=leafy("longleaf",[1.55,1.22,.80]);
   // Left tree: several stems and an uneven crown of small dark leaves with holes in it; it leans out over the gate.
   {const g=dark,[x,z]=xz(6.3,-10.3),[ox,oz]=[xz(7,-11.2)[0]-xz(6.3,-10.3)[0],xz(7,-11.2)[1]-xz(6.3,-10.3)[1]],r=hk.rng(1190),R=2.15,H=2.75,cy=4.75;
-    for(let k=0;k<7;k++){const a=k*.9+r(),q=.5+r()*.7,lean=.55*r();g.limb([V(x+(r()-.5)*.4,G,z+(r()-.5)*.4),V(x+Math.cos(a)*q*.5+ox*lean*.4,2.2+r()*.6,z+Math.sin(a)*q*.5+oz*lean*.4),V(x+Math.cos(a)*q*1.5+ox*lean,4.3+r(),z+Math.sin(a)*q*1.5+oz*lean),V(x+Math.cos(a+.5)*q*2.1+ox*lean,5.4+r()*1.2,z+Math.sin(a+.5)*q*2.1+oz*lean)],.075,.014,6,[.50,.45,.40]);}
+    for(let k=0;k<7;k++){const a=k*.9+r(),q=.5+r()*.7,lean=.55*r();g.limb([V(x+(r()-.5)*.4,G+.2,z+(r()-.5)*.4),V(x+Math.cos(a)*q*.5+ox*lean*.4,2.2+r()*.6,z+Math.sin(a)*q*.5+oz*lean*.4),V(x+Math.cos(a)*q*1.5+ox*lean,4.3+r(),z+Math.sin(a)*q*1.5+oz*lean),V(x+Math.cos(a+.5)*q*2.1+ox*lean,5.4+r()*1.2,z+Math.sin(a+.5)*q*2.1+oz*lean)],.075,.014,6,[.50,.45,.40]);}
     for(let i=0;i<2300;i++){const yy=1-2*(i+.5)/2300,a=i*2.399963,s=Math.sqrt(1-yy*yy),d=V(Math.cos(a)*s,yy,Math.sin(a)*s);
       const lump=g.noise3(d.x*2.4+4,d.y*2.4,d.z*2.4,17),hole=g.noise3(d.x*4.2+1,d.y*4.2,d.z*4.2,23);if(hole<.40&&r()<.92)continue;
       const k=(.42+.92*lump)*(r()<.35?.50+.45*r():.90+.26*r());
@@ -142,12 +157,10 @@ window.luiSengChunRear=L=>{
     const up=V(0,1,0);for(const[p,d]of tips){const n=7+Math.floor(r()*4),c=r()*7,axis=d.clone().add(V(0,.7,0)).normalize();for(let i=0;i<n;i++){const a=c+i*2.39996,side=V(Math.cos(a),0,Math.sin(a)),dir=axis.clone().multiplyScalar(.50+.25*r()).addScaledVector(side,.85).normalize(),l=.25+.15*r();
       const zz=axis.clone().addScaledVector(dir,-axis.dot(dir)).normalize(),xx=dir.clone().cross(zz).normalize(),qn=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(xx,dir,zz));kit.emit(ground,leafMat[(i+n)%3],leaf,p.x,p.y,p.z,l*1.05,l,l,qn);}}
   }
-  for(const[u,v,h]of[[7.0,-10.0,.7],[5.6,-11.0,.6],[5.4,-9.7,.8]]){const[x,z]=xz(u,v);long.clump(x,G+.17,z,"big",h,{count:4,seed:u*7});}
+  for(const[u,v,h]of[[7.0,-10.0,.7],[5.6,-11.0,.6],[5.4,-9.7,.8]]){const[x,z]=xz(u,v);long.clump(x,G+RIM-.08,z,"big",h,{count:4,seed:u*7});}
   dark.done();long.done();
-  // Two bronze figures on the paving beside the bed: the patient on the left holds out his arm, the physician feels the pulse.
-  {const[x,z]=xz(4.45,-10.05);for(const who of["Patient","Physician"])kit.emit(ground,L.figureMetal,window["luiSengChunBronze"+who](T),x,G+.012,z,1,1,1,turn(-1,-.25));
-    // The stone seat under each of them.
-    const r=turn(-1,-.25);for(const[u,d,a]of[[-.36,.17,.80],[.34,-.15,-.44]]){const p=u+Math.sin(a)*-.09,q=d+Math.cos(a)*-.09;box(ground,m.granite,x+p*Math.cos(r)+q*Math.sin(r),G+.21,z-p*Math.sin(r)+q*Math.cos(r),.64,.42,.42,r+a);}}
+  // Two bronze figures side by side on the rim of the bed: the patient on the left holds out his arm, the physician feels the pulse.
+  {const[x,z]=xz(4.45,-10.05);for(const who of["Patient","Physician"])kit.emit(ground,L.figureMetal,window["luiSengChunBronze"+who](T),x,G+.012,z,1,1,1,turn(-1,-.25));}
   // The plain wall by the yard: grey concrete with render seams, lift joints, rain marks and a few pipes; the inside is paler.
   for(const[s,y0,y1,q]of[[S1-.22,.12,3.1,.022],[S1-.36,.12,2.7,.03]]){const p=yard.pt(s,0,.18);tube(base,m.grey,p[0],(y0+y1)/2,p[2],q,y1-y0,q,10);}
   return{};

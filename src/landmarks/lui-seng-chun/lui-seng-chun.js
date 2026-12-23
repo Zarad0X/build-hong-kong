@@ -248,7 +248,7 @@ window.buildLuiSengChun=detail=>{
   // every tier, in a group of its own that is neither clickable nor counted as part of the landmark.
   const neighbour=L.neighbour=new T.Group();neighbour.name="lui-seng-chun_neighbour";kit.root.add(neighbour);
   L.LAI=[[-6.1,-7.6],[-1.85,-7.6],[-1.85,-11.3],[-.32,-11.3],[-.32,-15.1],[-1.85,-15.1],[-1.85,-18.8],[-6.1,-18.8],[-6.1,-15.1],[-8.0,-15.1],[-8.0,-11.3],[-6.1,-11.3]];
-  if(far){const wallGrey=mat(0x87806f,.95,0);slab(neighbour,wallGrey,P(L.LAI),.02,43);slab(ground,wallGrey,P([[-9.2,-3.95],[-.32,-3.95],[-.32,-16.6],[-5.6,-20.7],[-9.2,-20.7]]),.02,4.03);}
+  if(far){const wallGrey=mat(0x868279,.95,0);slab(neighbour,wallGrey,P(L.LAI),.02,43);slab(ground,wallGrey,P([[-9.2,-3.95],[-.32,-3.95],[-.32,-16.6],[-5.6,-20.7],[-9.2,-20.7]]),.02,4.03);}
   const NOSE=[];
   for(let i=0;i<=(far?4:12);i++){const a=pi/2-i/(far?4:12)*pi*.72;NOSE.push([23.55+1.55*Math.cos(a),-1.25+1.55*Math.sin(a)]);}
   const island=[[0,.30],...NOSE,[11.25,-12.98],[0,-22.1],[-2,-23.7],[-2,.30]];L.island=island;L.NOSE=NOSE;

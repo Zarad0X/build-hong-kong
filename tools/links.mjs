@@ -4,8 +4,9 @@
 //   npm run links -- --changed [<base>]  landmarks a branch touches (default base: origin/main)
 //   npm run links                        every landmark (slow, a few thousand requests)
 //
-// Links are collected from src/landmarks/<id>/ (landmark.json and any .json or .md there), the
-// landmark's entry in research/sources.json and its working note studio/landmarks/<id>.md.
+// Links are collected from src/landmarks/<id>/ (landmark.json and any .json or .md there, which
+// includes the landmark's sources.json, sources.md and about.md), the landmark's entry in the
+// generated research/sources.json and its working note studio/landmarks/<id>.md.
 // Wikimedia Commons pages are asked of the Commons API in batches; other links get one GET.
 //
 //   404, 410, a missing Commons file, a bad address   fail

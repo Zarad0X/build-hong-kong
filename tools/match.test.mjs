@@ -1,0 +1,251 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {aspects,blankMatch,checkMatch,dateKey,edgeMap,edgeScore,modelEdges,noteSection,openRound,outdated,photosFor,readDiffs,recurring,search,stale,upgradeMatch,verdicts,withSection} from "./match-core.mjs";
+
+// A synthetic photograph: a light box with a darker inner panel on a dark ground, plus a
+// distracting post and some grain, as any photograph has. The "model" is the same box rendered as depth: the panel stands a metre
+// in front, so it has a depth edge as the real one has a colour edge.
+const W=96,H=72;
+function photo([cx,cy,size]){
+  const data=new Uint8ClampedArray(W*H*4);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const i=(y*W+x)*4,inBox=Math.abs(x-cx)<=size&&Math.abs(y-cy)<=size*.7,inPanel=Math.abs(x-cx)<=size*.4&&Math.abs(y-cy)<=size*.3;
+    const grain=((x*7919+y*104729)%23)-11,v=inPanel?120:inBox?210:40,post=x>=91&&x<=92;
+    data[i]=data[i+1]=data[i+2]=(post?200:v)+grain;data[i+3]=255;
+  }
+  return {width:W,height:H,data};
+}
+function depth([cx,cy,size]){
+  const data=new Uint8ClampedArray(W*H*4);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const i=(y*W+x)*4;
+    if(!(Math.abs(x-cx)<=size&&Math.abs(y-cy)<=size*.7))continue;
+    const metres=Math.abs(x-cx)<=size*.4&&Math.abs(y-cy)<=size*.3?19:20,v=Math.round(metres/400*65535);
+    data[i]=v>>8;data[i+1]=v&255;data[i+3]=255;
+  }
+  return {width:W,height:H,data};
+}
+const truth=[46,36,22],edges=edgeMap(photo(truth)),score=(p,sigma=2.5)=>edgeScore(edges,modelEdges(depth(p)),sigma).score;
+
+test("the camera score prefers the aligned model to a shifted, a shrunken or a tiny one",()=>{
+  const aligned=score(truth),shifted=score([52,36,22]),smaller=score([46,36,17]),tiny=score([46,36,2]);
+  assert(aligned>.8,`aligned ${aligned}`);
+  assert(aligned>shifted+.2&&aligned>smaller+.2,`aligned ${aligned}, shifted ${shifted}, smaller ${smaller}`);
+  assert.equal(tiny,0);
+  assert.equal(score([46,36,60]),0,"a model that fills the whole frame scores nothing");
+});
+
+test("the depth outline keeps creases and drops centimetre relief",()=>{
+  const e=modelEdges(depth(truth)).edges.data,at=(x,y)=>e[y*W+x];
+  assert.equal(at(46-22,36),1,"outline");
+  assert.equal(at(Math.round(46-22*.4),36),1,"panel in front of the wall");
+  assert.equal(at(46,36),0,"inside the panel");
+});
+
+test("the coarse-to-fine search refines a camera that starts a few pixels off",async()=>{
+  // As tools/match.mjs does: a wide tolerance first, then the strict one from the best few.
+  const starts=[[42,33,19],[50,39,25],[30,20,10]],bounds=[[0,W],[0,H],[4,40]];
+  const coarse=await search(p=>score(p,7),{starts,steps:[4,4,4],bounds,keep:3,halvings:2,maxEvals:300});
+  const fine=await search(p=>score(p),{starts:coarse.refined.map(r=>r.params),steps:[2,2,2],bounds,keep:3,halvings:3,maxEvals:200});
+  assert(fine.params.every((v,i)=>Math.abs(v-truth[i])<=1.5),`found ${fine.params}`);
+  assert(coarse.evals<=300&&fine.evals<=200&&coarse.refined.length===3);
+});
+
+const index=[
+  {file:"01.jpg",taken:"2025-11-15",page:"https://commons.wikimedia.org/wiki/File:A.jpg"},
+  {file:"02.jpg",taken:"Taken on 3 July 2007",page:"https://commons.wikimedia.org/wiki/File:B.jpg"},
+  {file:"03.jpg",taken:"",page:"https://commons.wikimedia.org/wiki/File:C.jpg"}];
+const files=index.map(p=>p.file);
+const finding=(over={})=>({aspect:"masonry",part:"屋瓦",photo:"01.jpg",real:"灰綠色、有風化",model:"飽和的翠綠色",severity:"moderate",fix:"降低飽和度並加風化",raised:1,status:"open",...over});
+
+test("dates from Commons become sortable keys, and old photographs are flagged",()=>{
+  assert.equal(dateKey("2025-11-15 10:02"),"2025-11-15");
+  assert.equal(dateKey("Taken on 3 July 2007"),"2007");
+  assert.equal(dateKey("unknown"),"");
+  assert(stale("2007-10-06","2025-11")&&!stale("2024-01-01","2025-11")&&!stale("","2025"));
+  const m=blankMatch("place",index);
+  assert.equal(m.state,"2025-11");assert.equal(m.round,1);assert.equal(m.photos["02.jpg"].relevant,null);
+});
+
+const key="0123456789abcdef0123",older="ffffffffffffffffffff";
+const judged=(over={})=>({...Object.fromEntries(Object.keys(aspects).map(a=>[a,{verdict:"pass",photo:"01.jpg",why:"與照片一致"}])),
+  interior:{verdict:"na",why:"外牆不透明，沒有開放的室內"},planting:{verdict:"unknown",why:"照片只拍到正面"},...over});
+const review=(round,over={})=>({round,reviewer:`複核者 ${round}`,model:key,eye:{street:8,near:7,views:0},verdicts:judged(),...over});
+const record=(findings,rounds=1,over={})=>({...blankMatch("place",index),builder:"建模者",round:rounds,
+  reviews:Array.from({length:rounds},(_,i)=>review(i+1)),findings,...over});
+const text="# 地方\n\n## 交付複核\n\n內容\n\n## 空間抽查\n\n表\n";
+const read=(m,now=key)=>readDiffs(withSection(text,noteSection(m,index)),now);
+
+test("match.json validation names each problem",()=>{
+  const ok=record([finding()],2);
+  assert.deepEqual(checkMatch(ok,files),[]);
+  const bad=(change,pattern)=>{
+    const m=structuredClone(ok);change(m);
+    const problems=checkMatch(m,files);
+    assert(problems.some(p=>pattern.test(p)),`${pattern} not in ${JSON.stringify(problems)}`);
+  };
+  bad(m=>{m.state="Nov 2025";},/^state/);
+  bad(m=>{m.round=0;},/^round/);
+  bad(m=>{m.photos["09.jpg"]={relevant:true};},/09\.jpg: no such/);
+  bad(m=>{m.photos["01.jpg"].relevant="yes";},/relevant: true, false or null/);
+  bad(m=>{m.photos["01.jpg"].hint={bearing:40};},/bearing and distance go together/);
+  bad(m=>{m.photos["01.jpg"].hint={angle:40};},/hint/);
+  bad(m=>{m.findings[0].aspect="colour";},/aspect/);
+  bad(m=>{m.findings[0].photo="02.jpg";m.photos["02.jpg"].relevant=false;},/marked not relevant/);
+  bad(m=>{m.findings[0].real="綠";},/real/);
+  bad(m=>{m.findings[0].severity="high";},/severity/);
+  bad(m=>{m.findings[0].status="kept";},/reason/);
+  bad(m=>{Object.assign(m.findings[0],{severity:"severe",status:"kept",reason:"臨時"});},/severe finding cannot be kept/);
+  bad(m=>{delete m.findings[0].fix;},/fix/);
+  bad(m=>{delete m.findings[0].raised;},/raised/);
+  bad(m=>{m.reviews[1].reviewer="建模者 ";},/built the model/);
+  bad(m=>{m.reviews[0].round=2;},/one entry per round/);
+  bad(m=>{m.reviews[1].verdicts.metal={verdict:"good",why:"很好"};},/verdict: pass, fail, na or unknown/);
+  bad(m=>{delete m.reviews[1].verdicts.metal.photo;},/verdicts\.metal\.photo/);
+  bad(m=>{m.reviews[1].verdicts.near={verdict:"na",why:"看不到"};},/every place is seen this way/);
+  const hinted=structuredClone(ok);hinted.photos["03.jpg"].hint={view:"courtyard"};hinted.photos["01.jpg"].hint={bearing:40,distance:20,eye:1.6};
+  assert.deepEqual(checkMatch(hinted,files),[]);
+});
+
+test("a builder cannot mark a difference as fixed: a later reviewer confirms it",()=>{
+  // The old status, and a confirmation without a later reviewed round.
+  assert(checkMatch(record([finding({status:"fixed"})]),files).some(p=>/does not say who judged it/.test(p)));
+  assert(checkMatch(record([finding({status:"confirmed"})],2),files).some(p=>/confirmed: the later round/.test(p)));
+  assert(checkMatch(record([finding({status:"confirmed",confirmed:1})],2),files).some(p=>/confirmed: the later round/.test(p)));
+  assert(checkMatch(record([finding({status:"confirmed",confirmed:2})],2,{reviews:[review(1),review(2,{reviewer:""})]}),files).some(p=>/confirmed: the later round/.test(p)));
+  assert.deepEqual(checkMatch(record([finding({status:"confirmed",confirmed:2})],2),files),[]);
+  // In the public note the builder's claim does not pass either.
+  for(const severity of ["severe","moderate"])assert.throws(()=>read(record([finding({severity,status:"addressed"})],2)),/only the builder says/);
+  assert.throws(()=>read(record([finding({status:"confirmed",confirmed:2})],2,{reviews:[review(1),review(2,{reviewer:"建模者"})]})),/who built the model/);
+  assert.throws(()=>read(record([finding({status:"confirmed",confirmed:3})],2)),/later round/);
+  assert.equal(read(record([finding({severity:"severe",status:"confirmed",confirmed:2})],2)).fixed,1);
+});
+
+test("a review belongs to the model version it saw",()=>{
+  const m=record([finding({severity:"minor"})]);
+  assert.equal(read(m).rounds,1);
+  assert.throws(()=>read(m,older),/reviewed model 0123456789abcdef0123, but the model is now f+.*set "round" to 2/);
+  // Rendering a changed model over a finished review is refused; an open round follows the model.
+  assert.throws(()=>openRound(structuredClone(m),older,{street:8}),/changed since round 1 was reviewed/);
+  const next={...structuredClone(m),round:2};
+  assert.equal(openRound(next,older,{street:8}).reviewer,"");
+  openRound(next,key,{street:7});
+  assert.deepEqual(next.reviews.map(r=>[r.round,r.model]),[[1,key],[2,key]]);
+  assert.throws(()=>read(next),/round 2 names no 複核者/);
+  // Pictures the round rests on have to show the same model; others may stay from an earlier round.
+  m.photos["01.jpg"]={relevant:true,solved:{model:older}};m.photos["02.jpg"]={relevant:true,solved:{model:older}};
+  assert.deepEqual(outdated(m),["01.jpg"]);
+  m.photos["01.jpg"].solved.model=key;
+  assert.deepEqual(outdated(m),[]);
+});
+
+test("a later round looks again only at what changed",()=>{
+  const m=record([finding({photo:"01.jpg",status:"addressed"}),finding({aspect:"glass",photo:"02.jpg",severity:"minor"}),finding({aspect:"metal",photo:"03.jpg",severity:"severe"})]);
+  m.reviews[0].verdicts.metal={verdict:"fail",why:"像白石膏"};
+  for(const f of files)m.photos[f].relevant=true;
+  assert.deepEqual(photosFor(m),files);
+  m.round=2;
+  // Unsettled differences; a minor one left alone does not ask for another look.
+  assert.deepEqual(photosFor(m),["01.jpg","03.jpg"]);
+  assert.deepEqual(photosFor(m,["glass"]).sort(),["01.jpg","02.jpg"]);
+  assert.deepEqual(photosFor(m,["玻璃","03"]).sort(),files);
+  assert.throws(()=>photosFor(m,["77"]),/neither a photograph/);
+  const {verdicts:v}=openRound(m,older,{street:8});
+  assert.deepEqual(Object.keys(aspects).filter(a=>!v[a]),["street","near","metal","masonry"]);
+  assert.equal(v.glass.from,1);
+  // The reviewer settles the changed items; the others say which round they come from.
+  Object.assign(m.reviews[1],{reviewer:"複核者 2"});
+  const fresh={verdict:"pass",photo:"01.jpg",why:"改好了"};
+  Object.assign(v,{street:fresh,near:fresh,metal:fresh,masonry:fresh});
+  for(const f of [m.findings[0],m.findings[2]])Object.assign(f,{status:"confirmed",confirmed:2,photo:"01.jpg"});
+  assert.deepEqual(checkMatch(m,files),[]);
+  assert(noteSection(m,index).includes("與照片一致（沿用第 1 輪）"));
+  assert.equal(read(m,older).rounds,2);
+  // Not looking is caught: the model changed after round 1, or a settled item kept its old verdict.
+  assert.throws(()=>read({...m,round:1,reviews:m.reviews.slice(0,1)},older),/reviewed model/);
+  for(const item of ["masonry","street"]){
+    const lazy=structuredClone(m);lazy.reviews[1].verdicts[item]={...fresh,from:1};
+    assert.equal(checkMatch(lazy,files).length,1,item);
+    assert.throws(()=>read(lazy,older),/cannot stand|judged again in every round/);
+  }
+});
+
+test("each item of the standard needs a verdict, and one that fails blocks delivery",()=>{
+  const with_=over=>record([finding({severity:"minor"})],1,{reviews:[review(1,{verdicts:judged(over)})]});
+  assert.deepEqual(read(with_({})).unknown,["綠植"]);
+  assert.throws(()=>read(with_({metal:{verdict:"fail",why:"像白石膏"}})),/金屬: 不合格/);
+  assert.throws(()=>read(with_({metal:undefined})),/金屬/);
+  assert.throws(()=>read(with_({metal:{verdict:"pass",why:"很像"}})),/金屬: 合格 needs a linked, dated photograph/);
+  assert.throws(()=>read(with_({metal:{verdict:"pass",photo:"03.jpg",why:"很像"}})),/金屬: 合格 needs a linked, dated photograph/);
+  assert.throws(()=>read(with_({street:{verdict:"na",why:"沒有看"}})),/街上看: applies to every place/);
+  assert.throws(()=>read(with_({masonry:{verdict:"na",why:"全玻璃"}})),/marked 不適用, yet a difference/);
+  assert.throws(()=>read(record([finding({severity:"minor"})],1,{reviews:[review(1,{eye:{street:0,near:0,views:0}})]})),/standing height/);
+});
+
+test("the 差異清單 written to the note reads back, and replaces itself in place",()=>{
+  const m=record([finding({status:"confirmed",confirmed:2}),finding({aspect:"context",part:"竹棚|北面",photo:"02.jpg",severity:"minor",status:"kept",reason:"臨時工程"})],2);
+  const once=withSection(text,noteSection(m,index));
+  assert(once.indexOf("## 差異清單")<once.indexOf("## 空間抽查"),"before the spatial checks");
+  assert(!/shots\/|\/Users\/|\.jpg\)/.test(noteSection(m,index).replace(/File:[A-Z]\.jpg/g,"")),"no local paths or files");
+  assert.deepEqual(readDiffs(once,key),{rounds:2,rows:2,fixed:1,unknown:["綠植"]});
+  const twice=withSection(once,noteSection({...m,round:3,reviews:[...m.reviews,review(3)]},index));
+  assert.equal(twice.match(/## 差異清單/g).length,1);
+  assert.equal(readDiffs(twice,key).rounds,3);
+});
+
+test("the structural check fails open severe items, missing dates and names",()=>{
+  assert.throws(()=>readDiffs(text,key),/Missing ## 差異清單/);
+  assert.throws(()=>read(record([])),/no differences/);
+  assert.throws(()=>read(record([finding({severity:"severe"})])),/must be fixed/);
+  assert.throws(()=>read(record([finding()])),/一般 difference/);
+  assert.throws(()=>read(record([finding({severity:"minor"})],1,{builder:""})),/建模者/);
+  assert.throws(()=>read(record([finding({severity:"minor",photo:"03.jpg"})])),/date/);
+  const section=noteSection(record([finding({severity:"minor"})]),index);
+  assert.throws(()=>readDiffs(withSection(text,section.replace("實景狀態 2025-11","實景狀態 最近")),key),/實景狀態/);
+  assert.throws(()=>readDiffs(withSection(text,section.replace("屋瓦 | 石材磚瓦","屋瓦 | 顏色")),key),/unknown 項目/);
+});
+
+test("records in the older form are converted, and an older note says how",()=>{
+  const old={id:"place",state:"2025-11",round:2,reviewer:"複核者甲",photos:{"01.jpg":{relevant:true}},
+    findings:[finding({aspect:"materials",part:"巨柱不鏽鋼",status:"fixed"}),finding({aspect:"detail",severity:"minor"})]};
+  assert(upgradeMatch(old)&&!upgradeMatch(old));
+  assert.deepEqual([old.round,old.reviews.length,old.findings[0].status,old.findings[0].aspect,old.findings[1].aspect],[3,2,"addressed","metal","near"]);
+  assert.deepEqual(checkMatch(old,files),[]);
+  assert.throws(()=>read({...old,builder:"建模者"}),/round 2 has no 模型版本/);
+  openRound(old,key,{street:8});Object.assign(old.reviews[2],{reviewer:"複核者乙",verdicts:judged()});old.builder="建模者";
+  assert.throws(()=>read(old),/only the builder says/);
+  Object.assign(old.findings[0],{status:"confirmed",confirmed:3});
+  assert.equal(read(old).rounds,3);
+  const fresh={id:"place",state:"2025-11",round:1,reviewer:"",photos:{},findings:[]};
+  upgradeMatch(fresh);assert.deepEqual([fresh.round,fresh.reviews],[1,[]]);
+  const oldNote=text+"\n## 差異清單\n\n對照輪數 2\n實景狀態 2025-11\n複核者 甲\n\n| 部位 | 項目 |\n|---|---|\n| 牆 | 材質 |\n";
+  assert.throws(()=>readDiffs(oldNote,key),/older form.*npm run match -- <id>/);
+});
+
+test("an item that fails at two places is put forward as a rule",()=>{
+  const wrote=findings=>withSection(text,noteSection(record(findings),index));
+  assert.deepEqual(recurring([["a",wrote([finding(),finding({aspect:"near"})])],["b",wrote([finding({severity:"severe"})])],["c",wrote([finding({severity:"minor",aspect:"near"})])],["d",text]]),
+    [["石材磚瓦",["a","b"]]]);
+});
+
+test("the written standard and the reviewer's prompt cover the items the check asks for",async()=>{
+  const at=file=>readFile(new URL("../studio/"+file,import.meta.url),"utf8");
+  const standard=(await at("QUALITY.md")).split("## 通用標準")[1].split("\n## ")[0],prompt=await at("prompts/photo-match-reviewer.md");
+  const listed=[...standard.matchAll(/^\| `(\w+)` ([^|]+?) \|/gm)].map(m=>[m[1],m[2]]);
+  assert.deepEqual(listed,Object.entries(aspects));
+  for(const word of [...Object.keys(verdicts),"confirmed","raised"])assert(prompt.includes("`"+word+"`"),word);
+});
+
+test("the photo-match exemption list only shrinks and holds no revised model",async()=>{
+  const {loadRegistry}=await import("./registry.mjs");
+  const {matchBaseline,needsMatch,version}=await import("./quality.mjs");
+  const places=await loadRegistry(),ids=Object.keys(matchBaseline);
+  assert(ids.length<=11,"Models reviewed before the photo match was added may leave this list, never join it.");
+  for(const id of ids){
+    const place=places.find(p=>p.id===id);
+    assert(place,`${id} is not a place any more; remove it from tools/match-baseline.json.`);
+    assert.equal(matchBaseline[id],await version(place),`${id} has changed since; remove it from tools/match-baseline.json and add a 差異清單 to its note.`);
+  }
+  assert(needsMatch("new-place","any")&&needsMatch(ids[0],"revised")&&!needsMatch(ids[0],matchBaseline[ids[0]]));
+});

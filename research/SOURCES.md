@@ -1,9 +1,11 @@
+<!-- 由 npm run index 從 src/landmarks/*/sources.md 生成，請改各地標資料夾裏的檔案。 -->
 # Build Hong Kong 資料索引
 
 按地標列出建築師、營運方、政府圖則、實景相冊與地圖資料。原始頁碼及定位資訊跟隨條目保存。
 
 - [可供程式讀取的索引](sources.json) 包含地標 ID、座標、朝向、主要來源 `sources`，以及建模時查閱過的其他頁面與圖片網址 `reference_urls`。
 - [建模及驗證筆記](MODEL-NOTES.md) 記錄量測控制點、採用的尺寸、照片近似與驗證範圍。
+- 每個地標的條目寫在自己的資料夾：`src/landmarks/<id>/sources.md` 是這裏的一節（標題寫成「## 名稱 · `<id>`」，相對連結以 `research/` 為起點），`src/landmarks/<id>/sources.json` 是 sources.json 的一項（ID、名稱、座標和朝向取自 `landmark.json`，不必重寫）。不屬於單一地標的段落放 `research/index/places/<名稱>/`。三份索引由維護者合併後執行 `npm run index` 生成，PR 不要直接改它們。
 - 本倉庫只保存連結，沒有收錄第三方的圖紙和照片。網站內容可能隨時間更新，索引不保證第三方深連結長期有效。
 
 用地標 ID 找來源，例如 K11 MUSEA。
@@ -329,6 +331,64 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 
 來源索引另有 15 筆檔名與網址對照。
 
+## 星光大道 · `avenue`
+
+- [景觀設計及平面](<https://www.fieldoperations.net/project/avenue-of-the-stars>)
+- [曲面花架結構](<https://www.eocengineers.com/projects/avenue-of-stars-salisbury-gardens-398/>)
+- [海旁小亭](<https://www.e-architect.com/hong-kong/harbour-kiosk-by-the-entrance-to-the-avenue-of-stars-hong-kong>)
+- [棧道走線](<https://www.openstreetmap.org/way/667356811>)
+- [OpenStreetMap 667673539](<https://www.openstreetmap.org/way/667673539>)
+- [OpenStreetMap 1103355691](<https://www.openstreetmap.org/way/1103355691>)
+- [Esri World Imagery 航拍對位](<https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer>)
+- [外觀參考 1](<https://www.eocengineers.com/cdn-cgi/image/format%3Davif/wp-content/uploads/2022/09/Avenue-of-Stars_Large_1.jpg>)
+- [外觀參考 2](<https://images.squarespace-cdn.com/content/v1/5260d046e4b0c0ba62540470/1548849524157-VLTT6IW5D5JH6EWFSHDR/Trellis.jpg>)
+- [外觀參考 3](<https://cdn.i-scmp.com/sites/default/files/styles/1020x680/public/d8/images/methode/2020/03/31/3651fae0-5506-11ea-8948-c9a8d8f9b667_image_hires_060254.jpg?itok=hDdrHeix&v=1585605789>)
+- [外觀參考 4](<https://www.ourchinastory.com/images/content/hong-kong/2022/04/%E7%95%B6%E4%BB%A3%E4%B8%AD%E5%9C%8B-%E9%A3%9B%E5%87%A1%E9%A6%99%E6%B8%AF-%E7%95%B6%E5%B9%B4%E4%BB%8A%E6%97%A5%E8%B5%B0%E9%80%B2%E6%98%9F%E5%85%89%E5%A4%A7%E9%81%93%E8%BF%BD%E8%B9%A4%E6%9D%8E%E5%B0%8F%E9%BE%8D%E6%A2%85%E8%89%B7%E8%8A%B36_x1.jpg>)
+- [外觀參考 5](<https://lovelifehkg.com/documents/img/2019/01/avenue-of-stars-2019-02.jpg>)
+
+## 香港麗晶酒店 · `regent`
+
+- [酒店外觀與噴泉入口](<https://hongkong.regenthotels.com/wp-content/uploads/sites/266/2025/10/Regent-Hong-Kong-Fact-Sheet-EN-2025-1.pdf#page=2>)
+- [酒店資料](<https://hongkong.regenthotels.com/>)
+- [地界與平台](<https://www.openstreetmap.org/way/184694956>)
+- [客房折線](<https://www.openstreetmap.org/way/100220083>)
+- [OpenStreetMap 184733408](<https://www.openstreetmap.org/way/184733408>)
+- [Esri World Imagery 航拍對位](<https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer>)
+- [外觀參考 1](<https://aws-a.medias-ccifi.org/fileadmin/_processed_/b/c/csm_Regent_31cef9dcb2.jpg>)
+- [外觀參考 2](<https://i.insider.com/65d6643cf533b039a885cc7a?auto=webp&format=jpeg&width=800>)
+- [外觀參考 3](<https://kitlindacat.com/wp-content/uploads/2023/04/regent-hong-kong_2.jpg?w=800>)
+- [外觀參考 4](<https://d1ef7ke0x2i9g8.cloudfront.net/hong-kong/_1200x630_crop_center-center_82_none/The-Beat-Stays_-Regent-Hong-Kong-a-Welcome-Return-of-Serenity-and-Luxury-1.jpg?mtime=1724223400>)
+
+## 香港瑰麗酒店 · `rosewood`
+
+- [建築師設計及立面](<https://www.kpf.com/project/rosewood-hong-kong>)
+- [發展項目及樓高](<https://www.k11atelier.com/hk/victoria-dockside/premises-info/>)
+- [塔樓平面](<https://www.openstreetmap.org/way/668219664>)
+- [OpenStreetMap 693489168](<https://www.openstreetmap.org/way/693489168>)
+- [Esri World Imagery 航拍對位](<https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer>)
+- [外觀參考 1](<https://www.cathaypacific.com/content/dam/focal-point/cx/inspiration/2019/12/Avenue-of-Star_CEDAR-CATHAY-TST-DERRY-AINSWORTH-HI-RES-0170.renditionimage.900.900.jpg>)
+- [外觀參考 2](<https://s3.amazonaws.com/images.skyscrapercenter.com/thumbs/68812_500x650.jpg>)
+- [外觀參考 3](<https://i.pinimg.com/originals/92/86/49/928649ae955b0a9afe1fb5b6858ecfcf.jpg>)
+- [外觀參考 4](<https://www.hommesmalaysia.com/_next/image?q=75&url=https%3A%2F%2Fwww.datocms-assets.com%2F95287%2F1710912923-victoria-dockside_02-scaled-jpg.webp%3Fauto%3Dformat%252Ccompress%26cs%3Dsrgb&w=1920>)
+- [外觀參考 5](<https://ak-d.tripcdn.com/images/1mi2m224x98m2kbz2B315_Q90.jpg?proc=source%2Ftrip>)
+
+## 香港藝術館 · `hkmoa`
+
+- [發展局 · 改建設計與現場照片](<https://www.devb.gov.hk/en/home/my_blog/index_id_373.html>)
+- [建築署 · 平面及立面](<https://www.archdaily.com/944097/expansion-and-renovation-of-the-hong-kong-museum-of-art-architectural-services-department>)
+- [建築輪廓](<https://www.openstreetmap.org/way/37664699>)
+
+相片網址見 sources.json。航拍只用於比對輪廓，參看 [Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer)。
+
+## 半島酒店 · `peninsula`
+
+- [半島酒店資料](<https://www.peninsula.com/-/media/news-room/2025/phk/hotel-factsheet_en.pdf>)
+- [酒店外觀與車庭](<https://www.peninsula.com/-/media/01-hong-kong-property/meetings-and-events-factsheet-14012024.pdf#page=2>)
+- [酒店主樓輪廓](<https://www.openstreetmap.org/way/120833435>)
+- [塔樓輪廓](<https://www.openstreetmap.org/way/152073879>)
+
+相片網址見 sources.json。航拍只用於比對輪廓，參看 [Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer)。
+
 ## 1881 Heritage（前水警總部） · `heritage`
 
 - [古蹟圖則及報時塔、馬廄近照](<https://www.amo.gov.hk/en/heritage-trails/maritime-silk-road-trail/theme-2/former-marine-police-headquarters-compound/index.html>)
@@ -428,77 +488,6 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 
 來源索引另有 197 筆檔名與網址對照。
 
-## 都爹利街石階及煤氣路燈 · `duddell`
-
-模型開發中。
-
-- [古物古蹟辦事處紀錄與完工照](<https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_08/index.html>)
-- [路政署文物影響評估，第 25–27 頁的踏步、石欄與煤氣燈量測](<https://www.amo.gov.hk/filemanager/amo/common/form/HIA_Report_Duddell_Street.pdf#page=25>)
-- [修復記錄，第 177–185 頁的石牆掃描、石欄與燈具](<https://www.amo.gov.hk/filemanager/amo/common/form/2022_AMO_Summit-EN.pdf#page=177>)
-- [香港電影服務統籌科實景相冊](<https://fpf.ccidahk.gov.hk/en/location/detail.php?id=146>)
-- [燈具製造商的 Rochester 型號記錄](<https://williamsugghistory.co.uk/lighting/street-lamps/rochester-littleton-2/>)
-- [石階地圖輪廓](<https://www.openstreetmap.org/way/995500381>)
-
-來源索引另有 69 筆檔名與網址對照。
-
-## 香港藝術館 · `hkmoa`
-
-- [發展局 · 改建設計與現場照片](<https://www.devb.gov.hk/en/home/my_blog/index_id_373.html>)
-- [建築署 · 平面及立面](<https://www.archdaily.com/944097/expansion-and-renovation-of-the-hong-kong-museum-of-art-architectural-services-department>)
-- [建築輪廓](<https://www.openstreetmap.org/way/37664699>)
-
-相片網址見 sources.json。航拍只用於比對輪廓，參看 [Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer)。
-
-## 半島酒店 · `peninsula`
-
-- [半島酒店資料](<https://www.peninsula.com/-/media/news-room/2025/phk/hotel-factsheet_en.pdf>)
-- [酒店外觀與車庭](<https://www.peninsula.com/-/media/01-hong-kong-property/meetings-and-events-factsheet-14012024.pdf#page=2>)
-- [酒店主樓輪廓](<https://www.openstreetmap.org/way/120833435>)
-- [塔樓輪廓](<https://www.openstreetmap.org/way/152073879>)
-
-相片網址見 sources.json。航拍只用於比對輪廓，參看 [Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer)。
-
-## 星光大道 · `avenue`
-
-- [景觀設計及平面](<https://www.fieldoperations.net/project/avenue-of-the-stars>)
-- [曲面花架結構](<https://www.eocengineers.com/projects/avenue-of-stars-salisbury-gardens-398/>)
-- [海旁小亭](<https://www.e-architect.com/hong-kong/harbour-kiosk-by-the-entrance-to-the-avenue-of-stars-hong-kong>)
-- [棧道走線](<https://www.openstreetmap.org/way/667356811>)
-- [OpenStreetMap 667673539](<https://www.openstreetmap.org/way/667673539>)
-- [OpenStreetMap 1103355691](<https://www.openstreetmap.org/way/1103355691>)
-- [Esri World Imagery 航拍對位](<https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer>)
-- [外觀參考 1](<https://www.eocengineers.com/cdn-cgi/image/format%3Davif/wp-content/uploads/2022/09/Avenue-of-Stars_Large_1.jpg>)
-- [外觀參考 2](<https://images.squarespace-cdn.com/content/v1/5260d046e4b0c0ba62540470/1548849524157-VLTT6IW5D5JH6EWFSHDR/Trellis.jpg>)
-- [外觀參考 3](<https://cdn.i-scmp.com/sites/default/files/styles/1020x680/public/d8/images/methode/2020/03/31/3651fae0-5506-11ea-8948-c9a8d8f9b667_image_hires_060254.jpg?itok=hDdrHeix&v=1585605789>)
-- [外觀參考 4](<https://www.ourchinastory.com/images/content/hong-kong/2022/04/%E7%95%B6%E4%BB%A3%E4%B8%AD%E5%9C%8B-%E9%A3%9B%E5%87%A1%E9%A6%99%E6%B8%AF-%E7%95%B6%E5%B9%B4%E4%BB%8A%E6%97%A5%E8%B5%B0%E9%80%B2%E6%98%9F%E5%85%89%E5%A4%A7%E9%81%93%E8%BF%BD%E8%B9%A4%E6%9D%8E%E5%B0%8F%E9%BE%8D%E6%A2%85%E8%89%B7%E8%8A%B36_x1.jpg>)
-- [外觀參考 5](<https://lovelifehkg.com/documents/img/2019/01/avenue-of-stars-2019-02.jpg>)
-
-## 香港麗晶酒店 · `regent`
-
-- [酒店外觀與噴泉入口](<https://hongkong.regenthotels.com/wp-content/uploads/sites/266/2025/10/Regent-Hong-Kong-Fact-Sheet-EN-2025-1.pdf#page=2>)
-- [酒店資料](<https://hongkong.regenthotels.com/>)
-- [地界與平台](<https://www.openstreetmap.org/way/184694956>)
-- [客房折線](<https://www.openstreetmap.org/way/100220083>)
-- [OpenStreetMap 184733408](<https://www.openstreetmap.org/way/184733408>)
-- [Esri World Imagery 航拍對位](<https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer>)
-- [外觀參考 1](<https://aws-a.medias-ccifi.org/fileadmin/_processed_/b/c/csm_Regent_31cef9dcb2.jpg>)
-- [外觀參考 2](<https://i.insider.com/65d6643cf533b039a885cc7a?auto=webp&format=jpeg&width=800>)
-- [外觀參考 3](<https://kitlindacat.com/wp-content/uploads/2023/04/regent-hong-kong_2.jpg?w=800>)
-- [外觀參考 4](<https://d1ef7ke0x2i9g8.cloudfront.net/hong-kong/_1200x630_crop_center-center_82_none/The-Beat-Stays_-Regent-Hong-Kong-a-Welcome-Return-of-Serenity-and-Luxury-1.jpg?mtime=1724223400>)
-
-## 香港瑰麗酒店 · `rosewood`
-
-- [建築師設計及立面](<https://www.kpf.com/project/rosewood-hong-kong>)
-- [發展項目及樓高](<https://www.k11atelier.com/hk/victoria-dockside/premises-info/>)
-- [塔樓平面](<https://www.openstreetmap.org/way/668219664>)
-- [OpenStreetMap 693489168](<https://www.openstreetmap.org/way/693489168>)
-- [Esri World Imagery 航拍對位](<https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer>)
-- [外觀參考 1](<https://www.cathaypacific.com/content/dam/focal-point/cx/inspiration/2019/12/Avenue-of-Star_CEDAR-CATHAY-TST-DERRY-AINSWORTH-HI-RES-0170.renditionimage.900.900.jpg>)
-- [外觀參考 2](<https://s3.amazonaws.com/images.skyscrapercenter.com/thumbs/68812_500x650.jpg>)
-- [外觀參考 3](<https://i.pinimg.com/originals/92/86/49/928649ae955b0a9afe1fb5b6858ecfcf.jpg>)
-- [外觀參考 4](<https://www.hommesmalaysia.com/_next/image?q=75&url=https%3A%2F%2Fwww.datocms-assets.com%2F95287%2F1710912923-victoria-dockside_02-scaled-jpg.webp%3Fauto%3Dformat%252Ccompress%26cs%3Dsrgb&w=1920>)
-- [外觀參考 5](<https://ak-d.tripcdn.com/images/1mi2m224x98m2kbz2B315_Q90.jpg?proc=source%2Ftrip>)
-
 ## 中環廣場 · `plaza`
 
 - [業主圖集與報時燈](<https://www.centralplaza.com.hk/>)
@@ -533,18 +522,6 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [富臨閣平面](<https://www.openstreetmap.org/way/32530568>)
 - [康樂廣場天橋](<https://www.openstreetmap.org/way/107302753>)
 - [行人天橋走線](<https://www.openstreetmap.org/way/1356576713>)
-
-## 中環核心區 · 街區聯覽
-
-- [街道、廣場、樹木與部分鄰樓平面 · © OpenStreetMap contributors](https://www.openstreetmap.org/#map=17/22.28215/114.1595) · [ODbL](https://www.openstreetmap.org/copyright)
-- [香港置地中環行人網絡](https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118)
-
-### 皇后像廣場、德輔道中及步行網絡
-
-- [廣場實景與涼亭](https://fpf.ccidahk.gov.hk/en/location/detail.php?id=1369) · [古蹟辦](https://www.amo.gov.hk/en/heritage-trails/cw-trails/central/section-a/central-a2/index.html) · [昃臣爵士銅像](https://en.wikipedia.org/wiki/Statue_of_Sir_Thomas_Jackson%2C_1st_Baronet)
-- [銅像位置](https://www.openstreetmap.org/node/9705188417) · [紀念碑](https://www.openstreetmap.org/way/737551130) · [電車站](https://www.openstreetmap.org/way/242113714) · [行人橋](https://www.openstreetmap.org/way/1356576713)
-- [遮打大廈](https://www.kpf.com/project/chater-house) · [高度與樓層](https://www.skyscrapercenter.com/building/chater-house/21291) · [歷山大廈](https://en.wikipedia.org/wiki/Alexandra_House) · [太子大廈](https://en.wikipedia.org/wiki/Prince%27s_Building)
-- 涼亭、路軌與站台的圖徵編號見 `sources.json` 的 `cfa`，行人橋及接駁樓宇見 `landmark`。平面資料 © OpenStreetMap contributors，按 [ODbL](https://www.openstreetmap.org/copyright) 使用。
 
 ## 中國銀行大廈 · `oldbank`
 
@@ -657,6 +634,19 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [側門階級](<https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_021.jpg>)
 - [書樓雨篷](<https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_020.jpg>)
 
+## 太子大廈 · Prince’s Building
+
+- [廣場望向太子](<https://commons.wikimedia.org/wiki/File:%E5%A4%AA%E5%AD%90%E5%A4%A7%E5%BB%88_Prince%27s_Building_%28Vertical%29%2C_2018.jpg>)
+- [窄面與樓頂](<https://commons.wikimedia.org/wiki/File:HK_Princes_Building.jpg>)
+- [轉角石面](<https://commons.wikimedia.org/wiki/File:Chanel_Store_in_Prince%27s_Building%2C_Central%2C_Hong_Kong--2014-12.jpg>)
+- [銅色店面](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E5%BE%B7%E8%BC%94%E9%81%93_Des_Voeux_Road_%E5%A4%AA%E5%AD%90%E5%A4%A7%E5%BB%88_Prince%27s_Building_shop_%E6%84%9B%E9%A6%AC%E4%BB%95_Hermes_clothing_night_August_2019_IX2.jpg>)
+- [門楣](<https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0_%E5%A4%AA%E5%AD%90%E5%A4%A7%E5%BB%88_Prince%27s_Building_entrance_Xmas_trees_Dec-2010.JPG>)
+- [屋頂平台](<https://www.openstreetmap.org/way/1323550621>)
+- [年代與商場](<https://zh.wikipedia.org/wiki/太子大廈>)
+- [地塊](<https://www.openstreetmap.org/way/42293788>)
+- [樓身輪廓](<https://www.openstreetmap.org/way/107324768>)
+- [步行網絡](<https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118>)
+
 ## 舊油麻地警署 · `ymt-police`
 
 - [古諮會歷史建築簡要（第 320 項）](<https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/320_Appraisal_En.pdf>)
@@ -679,6 +669,19 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [舊翼主樓輪廓](<https://www.openstreetmap.org/way/160323973>)
 - [新翼大樓輪廓](<https://www.openstreetmap.org/way/160323971>)
 
+## 歷山大廈 · Alexandra House
+
+- [樓身與門廳](<https://commons.wikimedia.org/wiki/File:%E9%A6%99%E6%B8%AF_Hong_Kong_%E4%B8%AD%E7%92%B0_Central_%E6%AD%B7%E5%B1%B1%E5%A4%A7%E5%BB%88_Alexandra_House%2C_2023.jpg>)
+- [轉角與機房](<https://commons.wikimedia.org/wiki/File:HK_Central_Nine_Queen%27s_Road_C_view_Alexandra_House_1.JPG>)
+- [窄面](<https://commons.wikimedia.org/wiki/File:Alexandra_House.JPG>)
+- [商場轉角](<https://commons.wikimedia.org/wiki/File:Chater_Road_Pedestrian_Precinct_16-11-2025%282%29.jpg>)
+- [發光格幕](<https://commons.wikimedia.org/wiki/File:HK_Central_Alexandra_House_view_Chater_Road_House_shop_Bulgari_clothing_March_2025_R12S.jpg>)
+- [轉角柱](<https://www.openstreetmap.org/way/1323090097>)
+- [沿革](<https://zh.wikipedia.org/wiki/歷山大廈>)
+- [地塊](<https://www.openstreetmap.org/way/42293759>)
+- [樓身輪廓](<https://www.openstreetmap.org/way/107302743>)
+- [步行網絡](<https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118>)
+
 ## 重慶大廈 · `chungking`
 
 - [北京道望正立面全貌（2024）](<https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%8C%97%E4%BA%AC%E9%81%93_Peking_Road_Nathan_Road_Chung_King_Building_facade_April_2024_R12S.jpg>)
@@ -697,32 +700,6 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [基座輪廓（OSM way 39315991）](<https://www.openstreetmap.org/way/39315991>)
 - [A座輪廓（OSM way 223292956）](<https://www.openstreetmap.org/way/223292956>)
 - [B–E座輪廓（OSM ways 223292961–223292970）](<https://www.openstreetmap.org/way/223292961>)
-
-## 太子大廈 · Prince’s Building
-
-- [廣場望向太子](<https://commons.wikimedia.org/wiki/File:%E5%A4%AA%E5%AD%90%E5%A4%A7%E5%BB%88_Prince%27s_Building_%28Vertical%29%2C_2018.jpg>)
-- [窄面與樓頂](<https://commons.wikimedia.org/wiki/File:HK_Princes_Building.jpg>)
-- [轉角石面](<https://commons.wikimedia.org/wiki/File:Chanel_Store_in_Prince%27s_Building%2C_Central%2C_Hong_Kong--2014-12.jpg>)
-- [銅色店面](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E5%BE%B7%E8%BC%94%E9%81%93_Des_Voeux_Road_%E5%A4%AA%E5%AD%90%E5%A4%A7%E5%BB%88_Prince%27s_Building_shop_%E6%84%9B%E9%A6%AC%E4%BB%95_Hermes_clothing_night_August_2019_IX2.jpg>)
-- [門楣](<https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0_%E5%A4%AA%E5%AD%90%E5%A4%A7%E5%BB%88_Prince%27s_Building_entrance_Xmas_trees_Dec-2010.JPG>)
-- [屋頂平台](<https://www.openstreetmap.org/way/1323550621>)
-- [年代與商場](<https://zh.wikipedia.org/wiki/太子大廈>)
-- [地塊](<https://www.openstreetmap.org/way/42293788>)
-- [樓身輪廓](<https://www.openstreetmap.org/way/107324768>)
-- [步行網絡](<https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118>)
-
-## 歷山大廈 · Alexandra House
-
-- [樓身與門廳](<https://commons.wikimedia.org/wiki/File:%E9%A6%99%E6%B8%AF_Hong_Kong_%E4%B8%AD%E7%92%B0_Central_%E6%AD%B7%E5%B1%B1%E5%A4%A7%E5%BB%88_Alexandra_House%2C_2023.jpg>)
-- [轉角與機房](<https://commons.wikimedia.org/wiki/File:HK_Central_Nine_Queen%27s_Road_C_view_Alexandra_House_1.JPG>)
-- [窄面](<https://commons.wikimedia.org/wiki/File:Alexandra_House.JPG>)
-- [商場轉角](<https://commons.wikimedia.org/wiki/File:Chater_Road_Pedestrian_Precinct_16-11-2025%282%29.jpg>)
-- [發光格幕](<https://commons.wikimedia.org/wiki/File:HK_Central_Alexandra_House_view_Chater_Road_House_shop_Bulgari_clothing_March_2025_R12S.jpg>)
-- [轉角柱](<https://www.openstreetmap.org/way/1323090097>)
-- [沿革](<https://zh.wikipedia.org/wiki/歷山大廈>)
-- [地塊](<https://www.openstreetmap.org/way/42293759>)
-- [樓身輪廓](<https://www.openstreetmap.org/way/107302743>)
-- [步行網絡](<https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118>)
 
 ## 遮打大廈 · Chater House
 
@@ -851,28 +828,46 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [地塊](<https://www.openstreetmap.org/way/112685824>)
 - [地政總署正射影像](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428397/228843.png>)，第 19 級，圖磚格式見來源索引。
 
-## 中環至半山自動扶梯 · `midlevels-escalator`
+## 中環中心 · `the-center`
 
-- [皇后大道中 100QRC 起點（2012）](<https://commons.wikimedia.org/wiki/File:Central%E2%80%93Mid-levels_Escalators_Central_Entrance.jpg>)
-- [士丹利街春回堂與高架橋（2025）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%96%A3%E9%BA%9F%E8%A1%97_Cochrane_Street_shop_Good_Spring_Company_n_Central-Mid-levels_Escalator_February_2025_R12S_02.jpg>)
-- [閣麟街高架扶梯全貌（日間）](<https://commons.wikimedia.org/wiki/File:HK_Central_Cochrane_Street_Central-Mid-Levels_escalators_1.JPG>)
-- [閣麟街高架扶梯夜景（2016）](<https://commons.wikimedia.org/wiki/File:HK_Central_footbridge_night_%E9%96%A3%E9%BA%9F%E8%A1%97_Cochrane_Street_May_2016_DSC.jpg>)
-- [扶梯通道與弧頂天幕（2022）](<https://commons.wikimedia.org/wiki/File:Central-Mid-Levels_Escalator_and_Walkway_System_20-05-2022.jpg>)
-- [扶梯入口端頭與綠箭燈箱（2015）](<https://commons.wikimedia.org/wiki/File:Central-Mid-Levels_Escalator_and_Walkway_System_15-07-2015(1).jpg>)
-- [港鐵特惠站與指示牌夜景](<https://commons.wikimedia.org/wiki/File:HK_Central_footbridge_interior_night_Hollywood_Road_MTR_Fare_saver_terminal.jpg>)
-- [擺花街天橋交界與路牌（2025）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E6%93%BA%E8%8A%B1%E8%A1%97_Lyndhurst_Terrace_name_sign_n_Central-MidLevels_Escalators_footbridge_February_2025_R12S_02.jpg>)
-- [擺花街天橋無障礙升降機（2022）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%96%A3%E9%BA%9F%E8%A1%97_Cochrane_Street_Lyndhurst_Terrace_footbridge_elevator_November_2022_Px3.jpg>)
-- [擺花街 38 號網格商廈（2026）](<https://commons.wikimedia.org/wiki/File:HK_Central_to_Mid-Levels_Escalators_footbridge_view_August_2026_N13P_02.jpg>)
-- [蛇王芬飯店與橋底出口梯（2018）](<https://commons.wikimedia.org/wiki/File:Ser_Wong_Fun_Restaurant,_Hong_Kong_(20181012150936).jpg>)
-- [荷李活道天橋與大館西翼（2023）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%87%E8%B1%AA%E5%8D%80_SOHO_%E4%BA%9B%E5%88%A9%E8%A1%97_Shelley_Street_Central-Mid-Levels_escalators_view_Tai_Kwun_Old_Bailey_Street_Hollywood_Road_footbridge_February_2023_Px3.jpg>)
-- [蘇豪區些利街與潮人生命堂（2023）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%87%E8%B1%AA%E5%8D%80_SOHO_%E4%BA%9B%E5%88%A9%E8%A1%97_Shelley_Street_Central-Mid-Levels_escalators_Elgin_Street_February_2023_Px3_01.jpg>)
-- [些利街蘇豪 7-Eleven 與扶梯槽（2025）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%87%E8%B1%AA_SoHo_%E4%BA%9B%E5%88%A9%E8%A1%97_Shelley_Street_shop_7-Eleven_Store_n_Hong_Kong_Swatow_Christian_Church_n_Central_Mid-levels_Escalators_January_2025_R12S.jpg>)
-- [堅道高架跨街天橋](<https://commons.wikimedia.org/wiki/File:HK_Central_Mid-Level_Caine_Road_n_Elgin_Street_Junction_a.jpg>)
-- [回教清真禮拜總堂街門（2011）](<https://commons.wikimedia.org/wiki/File:HK_Mid-levels_%E4%BA%9B%E5%88%A9%E8%A1%97_Shelley_Street_%E6%91%A9%E7%BE%85%E5%BB%9F_Jamia_Mosque_entrance_gate_Jan-2011.jpg>)
-- [摩羅廟交加街與輝煌豪園（2023）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%87%E8%B1%AA%E5%8D%80_SOHO_%E4%BA%9B%E5%88%A9%E8%A1%97_Shelley_Street_Central-Mid-Levels_escalators_Peel_Street_Fairview_Height_February_2023_Px3.jpg>)
-- [羅便臣道高架天橋與休憩平台（2023）](<https://commons.wikimedia.org/wiki/File:HK_ML_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E7%BE%85%E4%BE%BF%E8%87%A3%E9%81%93_Robinson_Road_%E4%B8%AD%E7%92%B0%E8%87%B3%E5%8D%8A%E5%B1%B1%E8%87%AA%E5%8B%95%E6%89%B6%E6%89%8B%E9%9B%BB%E6%A2%AF_Central-Mid-levels_escalators_%E5%A4%A9%E6%A9%8B_footbridge_Peel_Street_Mosque_Junction_February_2023_Px3.jpg>)
-- [羅便臣道高架天橋與擋土牆樓梯（2023）](<https://commons.wikimedia.org/wiki/File:HK_ML_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E7%BE%85%E4%BE%BF%E8%87%A3%E9%81%93_Robinson_Road_%E4%B8%AD%E7%92%B0%E8%87%B3%E5%8D%8A%E5%B1%B1%E8%87%AA%E5%8B%95%E6%89%B6%E6%89%8B%E9%9B%BB%E6%A2%AF_Central-Mid-levels_escalators_%E5%A4%A9%E6%A9%8B_footbridge_stairs_February_2023_Px3.jpg>)
-- [干德道終點 23E 拱門與路標（2023）](<https://commons.wikimedia.org/wiki/File:HK_ML_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E5%B9%B2%E5%BE%B7%E9%81%93_Conduit_Road_February_2023_Px3_002.jpg>)
-- [干德道終點近照（2017）](<https://commons.wikimedia.org/wiki/File:Central-Mid-Levels_Escalator_near_Conduit_Road.jpg>)
-- [OSM 全線 800 米自動扶梯關係](<https://www.openstreetmap.org/relation/21912378>)
-- [地政總署數碼地圖與正射影像](<https://portal.csdi.gov.hk/>)
+- [塔樓全景與鋼構塔尖（2011）](<https://commons.wikimedia.org/wiki/File:The_Center_201108.jpg>)
+- [皇后大道中主立面與倒錐懸挑（2024）](<https://commons.wikimedia.org/wiki/File:The_Center,_Hong_Kong_(54182354570).jpg>)
+- [倒金字塔懸挑仰視（2010）](<https://commons.wikimedia.org/wiki/File:The_Centre,_Hong_Kong_-_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_(5234982554).jpg>)
+- [長發花園與圓形玻璃廳（2015）](<https://commons.wikimedia.org/wiki/File:The_Center_Cheung_Fat_Garden_2015.jpg>)
+- [廣場水池與梁巨廷雙牛銅雕（2014）](<https://commons.wikimedia.org/wiki/File:HK_Central_The_Center_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_square_pool_n_OX_sculpture_Sep-2014.JPG>)
+- [夜間彩色霓虹燈帶（2011）](<https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0_%E5%8A%A0%E5%86%95%E8%87%BA_%E5%A4%9C%E6%99%AFCoronation_Terrace_view_night_IFC_Feb-2011.JPG>)
+- [地政總署 Z19 航拍正射圖](<https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428393/228839.png>)
+- [OSM 塔樓與地塊輪廓](<https://www.openstreetmap.org/way/148228888>)
+- [堅道高位遠眺全棟（2011）](<https://commons.wikimedia.org/wiki/File:HK_Caine_Road_%E7%BF%B0%E5%BA%AD%E8%BB%92_Honor_Villa_18C_view_Central_Sept-2011_B_IFC_The_Center.jpg>)
+- [租庇利街東側入口招牌（2021）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%A7%9F%E5%BA%87%E5%88%A9%E8%A1%97_Jubilee_Street_The_Center_September_2021_SS2_003.jpg>)
+- [廣場全景與旗桿陣（2015）](<https://commons.wikimedia.org/wiki/File:The_Center_Plaza_201506.jpg>)
+- [主入口不鏽鋼凹凸飾板（2022）](<https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_main_entrance_Queen%27s_Road_Central_January_2022_Px3_01.jpg>)
+- [大堂內部墨綠雲石與扶手電梯（2014）](<https://commons.wikimedia.org/wiki/File:HK_Central_The_Center_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_lobby_hall_interior_Sep-2014_Queen%27s_Road.JPG>)
+- [大堂常設指示牌（2022）](<https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_entrance_signs_January_2022_Px3_01.jpg>)
+- [夜間塔尖金環與冠頂燈效](<https://commons.wikimedia.org/wiki/File:The_Center_lights.JPG>)
+- [CTBUH 結構與樓層資料](<https://www.skyscrapercenter.com/building/the-center/357>)
+
+## 中環核心區 · 街區聯覽
+
+- [街道、廣場、樹木與部分鄰樓平面 · © OpenStreetMap contributors](https://www.openstreetmap.org/#map=17/22.28215/114.1595) · [ODbL](https://www.openstreetmap.org/copyright)
+- [香港置地中環行人網絡](https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118)
+
+### 皇后像廣場、德輔道中及步行網絡
+
+- [廣場實景與涼亭](https://fpf.ccidahk.gov.hk/en/location/detail.php?id=1369) · [古蹟辦](https://www.amo.gov.hk/en/heritage-trails/cw-trails/central/section-a/central-a2/index.html) · [昃臣爵士銅像](https://en.wikipedia.org/wiki/Statue_of_Sir_Thomas_Jackson%2C_1st_Baronet)
+- [銅像位置](https://www.openstreetmap.org/node/9705188417) · [紀念碑](https://www.openstreetmap.org/way/737551130) · [電車站](https://www.openstreetmap.org/way/242113714) · [行人橋](https://www.openstreetmap.org/way/1356576713)
+- [遮打大廈](https://www.kpf.com/project/chater-house) · [高度與樓層](https://www.skyscrapercenter.com/building/chater-house/21291) · [歷山大廈](https://en.wikipedia.org/wiki/Alexandra_House) · [太子大廈](https://en.wikipedia.org/wiki/Prince%27s_Building)
+- 涼亭、路軌與站台的圖徵編號見 `sources.json` 的 `cfa`，行人橋及接駁樓宇見 `landmark`。平面資料 © OpenStreetMap contributors，按 [ODbL](https://www.openstreetmap.org/copyright) 使用。
+
+## 都爹利街石階及煤氣路燈 · `duddell`
+
+模型開發中。
+
+- [古物古蹟辦事處紀錄與完工照](<https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_08/index.html>)
+- [路政署文物影響評估，第 25–27 頁的踏步、石欄與煤氣燈量測](<https://www.amo.gov.hk/filemanager/amo/common/form/HIA_Report_Duddell_Street.pdf#page=25>)
+- [修復記錄，第 177–185 頁的石牆掃描、石欄與燈具](<https://www.amo.gov.hk/filemanager/amo/common/form/2022_AMO_Summit-EN.pdf#page=177>)
+- [香港電影服務統籌科實景相冊](<https://fpf.ccidahk.gov.hk/en/location/detail.php?id=146>)
+- [燈具製造商的 Rochester 型號記錄](<https://williamsugghistory.co.uk/lighting/street-lamps/rochester-littleton-2/>)
+- [石階地圖輪廓](<https://www.openstreetmap.org/way/995500381>)
+
+來源索引另有 69 筆檔名與網址對照。

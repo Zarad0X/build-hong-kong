@@ -1,222 +1,288 @@
 // 文武廟組群 · Man Mo Temple Compound (124–130 Hollywood Road, Sheung Wan, 1847–1862, Declared Monument)
 // Local metres with coordinates=[114.1501036, 22.2839207], heading=-159.01°:
-//   +Z faces 20.99° NNE onto Hollywood Road (front facade)
-//   -Z faces 200.99° SSW uphill toward Bridges Street (rear)
-//   -X faces 110.99° ESE (East: Man Mo Temple main block)
-//   +X faces 290.99° WNW (West: Lit Shing Kung, Kung Sor, Virtue Court & Ladder Street)
-// Footprints derived from OSM ways 1300658311, 1300658310, 1300658306, 1300658304, 1300658301-3 & HK LandsD Z20 topo.
+//   +Z faces 20.99° NNE onto Hollywood Road (front facade, gentle East-to-West downward slope)
+//   -Z faces 200.99° SSW uphill toward Bridges Street (rear hillside)
+//   -X faces 110.99° ESE (East: Man Mo Temple main block + left forecourt incinerator pavilion)
+//   +X faces 290.99° WNW (West: Lit Shing Kung, Kung Sor, Shin Tak Kung & Ladder Street)
+// Footprints derived from OSM ways 1300658311, 1300658310, 1300658306, 1300658301-3 & HK LandsD Z20 topo.
 window.buildManMoTemple=detail=>{
   const kit=window.makeLandmarkParts("man-mo-temple",detail);
-  const {T,far,hk,pi,mat,metal,box,tube,beam,face,slab,tree,body,base,roof,ground,done}=kit;
+  const {T,far,hk,pi,mat,metal,glass,box,tube,beam,face,slab,body,base,roof,ground,done}=kit;
 
-  // Palette calibrated to 2011–2025 daylight reference photographs
-  const plasterWhite=mat(0xe6e2d7,.86,.02);
-  const plasterCream=mat(0xdcd6c6,.88,.02);
-  const qingBrick=mat(0x707572,.88,.02);
-  const granite=mat(0xb8b3a8,.84,.02);
-  const graniteDark=mat(0x88847b,.86,.03);
-  const tileGreen=mat(0x2a866a,.38,.06);
-  const tileGreenBright=mat(0x3aa080,.32,.08);
-  const tileRidge=mat(0x5e6c65,.60,.05);
-  const slateRoof=mat(0x505a5e,.78,.10);
-  const crimsonWood=mat(0x821e20,.56,.05);
-  const darkWood=mat(0x3a261e,.72,.04);
-  const goldLacquer=metal(0xcda040,.48);
-  const brassMat=metal(0xb89044,.52);
-  const bronzeDark=metal(0x3a372e,.38);
-  const ironDark=metal(0x2b2f33,.34);
-  const redIron=mat(0xa02224,.52,.14);
-  const whiteIron=mat(0xdedcd2,.62,.10);
-  const stonePlaque=mat(0x7f796e,.82,.02);
-  const darkInterior=mat(0x1b1512,.94,.02);
-  const tileFloor=mat(0x8a513e,.82,.02);
-  const lanternGlow=mat(0xffc966,.35,0,{emissive:0xff9c2a,emissiveIntensity:1.15});
-  const amberGlow=mat(0xffd27a,.40,0,{emissive:0xf29024,emissiveIntensity:.85});
-  const redTagMat=mat(0xb62024,.68,.02);
-  const asphalt=mat(0x464b50,.94,.01);
-  const paveStone=mat(0x9a968c,.90,.01);
-  const handrailBlack=metal(0x262a2e,.34);
+  // Palette calibrated to 2020–2026 daylight & dim smoky interior reference photographs:
+  // Neutral charcoal-silver Cantonese Qing grey brick, warm mottled grey-brown HK granite,
+  // muted dusty dark blue-green/teal-jade glazed ceramic barrel tiles, weathered warm-cream
+  // roughcast plaster (forecourt & Shin Tak Kung), and century-soot-darkened temple interior.
+  const qingBrick=mat(0x585c5e,.91,.02);
+  const interiorBrick=mat(0x1e1b19,.95,.01);
+  const gableCoping=mat(0x828078,.88,.02);
+  const forecourtStucco=mat(0xd3cdc0,.91,.01);
+  const virtueStucco=mat(0xd2d1cb,.90,.01);
+  const granite=mat(0x9e9688,.87,.02);
+  const graniteDark=mat(0x746d62,.89,.02);
+  const graniteStep=mat(0x6c655a,.90,.02);
+  const graniteMonolith=mat(0xb8b2a6,.85,.02);
+  const forecourtPaving=mat(0x7e7160,.90,.02);
+  const tileGreen=mat(0x1a463d,.46,.08);
+  const tileGreenBright=mat(0x215247,.42,.08);
+  const tileRidge=mat(0x474a48,.70,.04);
+  const slateRoof=mat(0x434a4e,.82,.08);
+  const crimsonWood=mat(0x5c1315,.64,.05);
+  const darkWood=mat(0x18100c,.90,.02);
+  const goldLacquer=metal(0xb88b34,.42);
+  const brassMat=metal(0x8a6d36,.44);
+  const bronzeDark=metal(0x2e2920,.38);
+  const ironDark=metal(0x242729,.38);
+  const redIron=mat(0x7c181b,.54,.18);
+  const whiteIron=mat(0xd0cec0,.60,.14);
+  const stonePlaque=mat(0x635e56,.86,.02);
+  const darkInterior=mat(0x100d0b,.96,.01);
+  const tileFloor=mat(0x4c2d22,.89,.02);
+  const courtyardFloor=mat(0x4a443b,.91,.02);
+  const lanternGlow=mat(0xffba42,.35,0,{emissive:0xff8814,emissiveIntensity:1.45});
+  const amberGlow=mat(0xff9c2c,.40,0,{emissive:0xee6410,emissiveIntensity:1.25});
+  const redTagMat=mat(0xb81924,.72,.02);
+  const asphalt=mat(0x3f4348,.94,.01);
+  const paveStone=mat(0x9f9789,.90,.01);
+  const handrailBlack=metal(0x202326,.36);
+  const windowGlass=glass("win",0x1d2c2d,.58,14,1.2);
 
-  const FORE_Y=0.78;  // Level granite-paved temple forecourt terrace above Hollywood Road datum (y=0)
+  const FORE_Y=0.72;  // Level granite-paved temple forecourt terrace above Ladder Street corner datum (y=0)
   const PORCH_Y=1.12; // Raised front porch & front hall / central courtyard floor
-  const REAR_Y=1.64;  // Elevated rear main altar hall floor (a few steps higher per AMO)
-  const vcNorm=Math.atan2(22.81,6.79); // Outward normal (+0.9585, +0.2852) pointing West-NW toward Ladder Street!
+  const REAR_Y=1.64;  // Elevated rear main altar hall floor
+  const vcNorm=Math.atan2(22.81,6.79); // Outward normal (+0.9585, +0.2852) pointing West-NW down Square Street
+
+  // Authentic gentle East (-X) to West (+X) downward slope of Hollywood Road (ref 03.jpg, 05.jpg, 25.jpg):
+  // ~0.44 m at east edge (1–2 low steps at Man Mo) sloping smoothly to 0.00 m at Ladder Street corner (4 steps)!
+  const roadY=x=>Math.max(0,Math.min(0.46,0.44*(13.0-x)/28.0));
 
   const roofSpecs=[];
+  const hipSpecs=[];
+  const wallCopingSpecs=[];
 
-  // Helper: properly UV-mapped quad mesh for pitched roof slopes (ensures tileTex maps cleanly at ~1 tile rib / 0.25 m!)
+  // Helper: sloped extruded ground slab (top follows yFn(x, z), solid skirt down to bottomY, zero gaps!)
+  function slopedSlab(parent,material,poly,yFn,bottomY=-0.10){
+    const pts=poly.map(([x,z])=>new T.Vector2(x,z));
+    const high=poly.map(([x,z])=>[x,yFn(x,z),z]);
+    const low=poly.map(([x,z])=>[x,bottomY,z]);
+    for(const [a,b,c] of T.ShapeUtils.triangulateShape(pts,[])){
+      face(parent,material,high[c],high[b],high[a]);
+      face(parent,material,low[a],low[b],low[c]);
+    }
+    poly.forEach((_,i)=>{const j=(i+1)%poly.length;face(parent,material,low[i],low[j],high[j],high[i]);});
+  }
+
+  // Helper: UV-mapped quad/tri mesh for pitched roof slopes
   function uvSlopeQuad(parent,material,a,b,c,d,uScale,vScale){
     const geo=new T.BufferGeometry();
-    geo.setAttribute("position",new T.Float32BufferAttribute([...a,...b,...c,...a,...c,...d],3));
-    geo.setAttribute("uv",new T.Float32BufferAttribute([0,0, uScale,0, uScale,vScale, 0,0, uScale,vScale, 0,vScale],2));
+    if(d){
+      geo.setAttribute("position",new T.Float32BufferAttribute([...a,...b,...c,...a,...c,...d],3));
+      geo.setAttribute("uv",new T.Float32BufferAttribute([0,0, uScale,0, uScale,vScale, 0,0, uScale,vScale, 0,vScale],2));
+    }else{
+      geo.setAttribute("position",new T.Float32BufferAttribute([...a,...b,...c],3));
+      geo.setAttribute("uv",new T.Float32BufferAttribute([0,0, uScale,0, uScale*.5,vScale],2));
+    }
     geo.computeVertexNormals();
     material.side=T.DoubleSide;
     parent.add(new T.Mesh(geo,material));
   }
 
-  // Helper: pitched Lingnan double-slope roof (ridge parallel to X axis) with crisp UV-mapped emerald ceramic tiles
+  // Helper: pitched Lingnan double-slope roof (ridge parallel to X axis)
   function pitchedRoof(x0,x1,zFront,zBack,yEave,yRidge,overX=.24,overZ=.42,roofMat=tileGreen,isSlate=false){
     const xl=x0-overX,xr=x1+overX,zf=zFront+overZ,zb=zBack-overZ,zm=(zFront+zBack)/2;
     const thick=.22;
     const wX=xr-xl,slopeLen=Math.hypot((zf-zb)/2,yRidge-yEave);
-    const uRep=wX/3.8,vRep=slopeLen/3.2;
+    const uRep=wX/3.6,vRep=slopeLen/3.0;
     roofSpecs.push({xl,xr,zf,zb,zm,yEave,yRidge,isSlate});
-    // Front (+Z) & rear (-Z) UV-mapped tiled slopes
     uvSlopeQuad(roof,roofMat,[xl,yEave,zf],[xr,yEave,zf],[xr,yRidge,zm],[xl,yRidge,zm],uRep,vRep);
     uvSlopeQuad(roof,roofMat,[xr,yEave,zb],[xl,yEave,zb],[xl,yRidge,zm],[xr,yRidge,zm],uRep,vRep);
-    // Underside dark timber soffit
     face(roof,darkWood,[xr,yEave-thick,zf],[xl,yEave-thick,zf],[xl,yRidge-thick,zm],[xr,yRidge-thick,zm]);
     face(roof,darkWood,[xl,yEave-thick,zb],[xr,yEave-thick,zb],[xr,yRidge-thick,zm],[xl,yRidge-thick,zm]);
-    // Eave fascia edges & verge thickness
     face(roof,crimsonWood,[xl,yEave-thick,zf],[xr,yEave-thick,zf],[xr,yEave,zf],[xl,yEave,zf]);
     face(roof,crimsonWood,[xr,yEave-thick,zb],[xl,yEave-thick,zb],[xl,yEave,zb],[xr,yEave,zb]);
-    face(roof,plasterWhite,[xl,yEave-thick,zf],[xl,yEave,zf],[xl,yRidge,zm],[xl,yRidge-thick,zm]);
-    face(roof,plasterWhite,[xl,yRidge-thick,zm],[xl,yRidge,zm],[xl,yEave,zb],[xl,yEave-thick,zb]);
-    face(roof,plasterWhite,[xr,yEave,zf],[xr,yEave-thick,zf],[xr,yRidge-thick,zm],[xr,yRidge,zm]);
-    face(roof,plasterWhite,[xr,yRidge,zm],[xr,yRidge-thick,zm],[xr,yEave-thick,zb],[xr,yEave,zb]);
-    // Ridge beam cap
+    face(roof,gableCoping,[xl,yEave-thick,zf],[xl,yEave,zf],[xl,yRidge,zm],[xl,yRidge-thick,zm]);
+    face(roof,gableCoping,[xl,yRidge-thick,zm],[xl,yRidge,zm],[xl,yEave,zb],[xl,yEave-thick,zb]);
+    face(roof,gableCoping,[xr,yEave,zf],[xr,yEave-thick,zf],[xr,yRidge-thick,zm],[xr,yRidge,zm]);
+    face(roof,gableCoping,[xr,yRidge,zm],[xr,yRidge-thick,zm],[xr,yEave-thick,zb],[xr,yEave,zb]);
     box(roof,tileRidge,(x0+x1)/2,yRidge+.08,zm,wX-.10,.26,.34);
   }
 
-  // Helper: solid triangular gable infill wall between yBase and pitched roof peak (ridge parallel to X)
-  function gableTriangle(x,zFront,zBack,yBase,yPeak,thick,wallMat=plasterWhite){
+  // Helper: solid triangular Qing grey brick gable infill wall between yBase and pitched roof peak
+  function gableTriangle(x,zFront,zBack,yBase,yPeak,thick,wallMat=qingBrick){
     const zm=(zFront+zBack)/2,hx=thick/2;
     for(const s of [-1,1]){
       const gx=x+s*hx;
       if(s>0) face(body,wallMat,[gx,yBase,zFront],[gx,yBase,zBack],[gx,yPeak,zm]);
       else    face(body,wallMat,[gx,yBase,zBack],[gx,yBase,zFront],[gx,yPeak,zm]);
     }
-    face(roof,tileGreenBright,[x-hx-.05,yBase,zFront],[x+hx+.05,yBase,zFront],[x+hx+.05,yPeak+.16,zm],[x-hx-.05,yPeak+.16,zm]);
-    face(roof,tileGreenBright,[x+hx+.05,yBase,zBack],[x-hx-.05,yBase,zBack],[x-hx-.05,yPeak+.16,zm],[x+hx+.05,yPeak+.16,zm]);
+    face(roof,gableCoping,[x-hx-.05,yBase,zFront],[x+hx+.05,yBase,zFront],[x+hx+.05,yPeak+.16,zm],[x-hx-.05,yPeak+.16,zm]);
+    face(roof,gableCoping,[x+hx+.05,yBase,zBack],[x-hx-.05,yBase,zBack],[x-hx-.05,yPeak+.16,zm],[x+hx+.05,yPeak+.16,zm]);
   }
 
   // =========================================================================
-  // 1. STEPPED GRANITE FORECOURT PLATFORM & PERIMETER WALL (way/1300658301-3)
+  // 1. FORECOURT PLATFORM, GRADED GRANITE STEPS (1–2 EAST -> 4 WEST),
+  //    PERIMETER WALL WITH DOUBLE-PITCHED TILE COPING & LEFT INCINERATOR PAVILION
   // =========================================================================
-  slab(base,granite,[
+  slab(base,forecourtPaving,[
     [-15.40,16.85],[10.38,16.65],[11.35,13.90],[13.50,13.25],[14.60,10.75],
     [14.60,10.0],[-15.40,10.0]
-  ],0,FORE_Y);
-  for(let s=0;s<5;s++){
-    const sy=0.12+(FORE_Y-0.12)*(5-s)/5;
-    const sh=(FORE_Y-0.12)/5;
-    const out=0.22+s*0.36;
-    slab(base,granite,[
+  ],-0.06,FORE_Y+0.06);
+
+  // 4 weathered Hong Kong granite forecourt step risers (y = 0.18, 0.36, 0.54, 0.72):
+  // Rising Hollywood Road east footpath naturally absorbs the bottom 2 steps on the left
+  // so Man Mo has 1–2 low steps & Lit Shing Kung / Ladder St corner has 3–4 steps (ref 03.jpg & 05.jpg)!
+  for(let s=0;s<4;s++){
+    const sy=FORE_Y*(4-s)/4;
+    const sh=FORE_Y/4;
+    const out=0.18+s*0.36;
+    slab(base,graniteStep,[
       [-15.45,16.85+out],[10.48+out*.55,16.65+out],[11.52+out*.85,13.95+out*.5],
       [13.65+out*.85,13.30+out*.35],[14.65+out*.6,11.15],[14.40,10.75],[-15.45,10.75]
-    ],sy-sh,sh);
+    ],sy-sh-0.04,sh+0.04);
   }
 
+  // Forecourt perimeter wall (weathered warm-cream roughcast stucco + double-pitched green barrel-tile coping!)
   function wallSegment(x0,z0,x1,z1,hasOpenings=true,nBays=2){
     const len=Math.hypot(x1-x0,z1-z0),cx=(x0+x1)/2,cz=(z0+z1)/2;
     const ang=Math.atan2(z0-z1,x1-x0);
-    box(base,plasterWhite,cx,FORE_Y+.30,cz,len,.60,.44,ang);
-    box(base,graniteDark,cx,FORE_Y+.08,cz,len+.04,.16,.48,ang);
-    box(base,plasterWhite,cx,FORE_Y+1.62,cz,len,.24,.46,ang);
-    box(base,tileGreenBright,cx,FORE_Y+1.82,cz,len+.12,.20,.60,ang);
+    const ca=Math.cos(ang),sa=Math.sin(ang);
+    const nx=sa,nz=ca; // outward normal in XZ
+    box(base,forecourtStucco,cx,FORE_Y+.34,cz,len,.56,.44,ang);
+    box(base,graniteDark,cx,FORE_Y+.08,cz,len+.04,.18,.48,ang);
+    // Projecting white moulded cornice band right beneath double-pitched green tile coping (ref 04.jpg & 25.jpg!)
+    box(base,forecourtStucco,cx,FORE_Y+1.62,cz,len+.04,.22,.48,ang);
+    box(base,forecourtStucco,cx,FORE_Y+1.74,cz,len+.08,.08,.58,ang);
+    // Double-pitched green glazed tiled wall coping (sloped front & back eaves + central ridge roll)
+    const yLo=FORE_Y+1.77,yHi=FORE_Y+1.96,halfD=0.38;
+    const ax0=x0-ca*.04,az0=z0+sa*.04,ax1=x1+ca*.04,az1=z1-sa*.04;
+    uvSlopeQuad(base,tileGreen,
+      [ax0+nx*halfD,yLo,az0+nz*halfD],[ax1+nx*halfD,yLo,az1+nz*halfD],
+      [ax1,yHi,az1],[ax0,yHi,az0],len/2.2,.35);
+    uvSlopeQuad(base,tileGreen,
+      [ax1-nx*halfD,yLo,az1-nz*halfD],[ax0-nx*halfD,yLo,az0-nz*halfD],
+      [ax0,yHi,az0],[ax1,yHi,az1],len/2.2,.35);
+    box(base,tileGreenBright,cx,yHi+.03,cz,len+.10,.09,.13,ang);
+    wallCopingSpecs.push({x0:ax0,z0:az0,x1:ax1,z1:az1,nx,nz,yLo,yHi,halfD,len,ang});
     if(hasOpenings){
       for(let i=0;i<=nBays;i++){
         const t=i/nBays;
         const px=x0+(x1-x0)*t,pz=z0+(z1-z0)*t;
-        box(base,plasterWhite,px,FORE_Y+1.06,pz,.34,.92,.46,ang);
+        box(base,forecourtStucco,px,FORE_Y+1.06,pz,.34,.92,.46,ang);
       }
     }else{
-      box(base,plasterWhite,cx,FORE_Y+1.06,cz,len,.92,.42,ang);
+      box(base,forecourtStucco,cx,FORE_Y+1.06,cz,len,.92,.42,ang);
     }
   }
-  wallSegment(-15.25,16.58,-9.85,16.58,true,2);
+  wallSegment(-15.25,16.58,-9.92,16.58,true,2);
   wallSegment(-15.25,11.02,-15.25,16.58,false,1);
-  wallSegment(-6.65,16.56,2.05,16.52,true,4);
-  wallSegment(5.30,16.48,10.25,16.35,true,2);
+  wallSegment(-6.58,16.56,1.98,16.52,true,4);
+  wallSegment(5.38,16.48,10.25,16.35,true,2);
   wallSegment(10.25,16.35,11.16,13.69,true,1);
   wallSegment(11.16,13.69,13.29,13.05,true,1);
   wallSegment(13.29,13.05,14.30,10.80,false,1);
 
+  // Four Sturdy Wide Forecourt Entrance Gate Piers (ref 04.jpg, 25.jpg, 26.jpg — chunky 0.94 m shafts + stepped plinths!)
   for(const px of [-9.45,-7.05,2.45,4.90]){
-    box(base,granite,px,FORE_Y+.14,16.58,.90,.28,.90);
-    box(base,plasterWhite,px,FORE_Y+1.22,16.58,.78,1.92,.78);
-    box(base,plasterCream,px,FORE_Y+2.24,16.58,.88,.14,.88);
+    box(base,forecourtStucco,px,FORE_Y+.16,16.58,1.08,.32,1.08);
+    box(base,forecourtStucco,px,FORE_Y+.38,16.58,1.00,.14,1.00);
+    box(base,forecourtStucco,px,FORE_Y+1.30,16.58,.94,1.76,.94);
     if(far){
-      box(base,tileGreenBright,px,FORE_Y+2.52,16.58,1.02,.44,1.02);
-      tube(base,tileGreenBright,px,FORE_Y+2.96,16.58,.12,.42,.08);
+      box(base,forecourtStucco,px,FORE_Y+2.26,16.58,1.22,.16,1.22);
+      box(base,tileGreenBright,px,FORE_Y+2.48,16.58,1.18,.30,1.18);
+      tube(base,tileGreenBright,px,FORE_Y+2.76,16.58,.12,.30,.11,8);
     }
   }
 
-  // Forecourt Red-Brick Joss / Incense Shrine Pavilion at way/1300658304 (x ≈ -0.35, z ≈ 14.75, ref 21_compound_2014.jpg)
-  box(base,granite,-0.35,FORE_Y+.14,14.75,2.68,.28,2.38);
-  box(base,crimsonWood,-0.35,FORE_Y+1.45,14.75,2.46,2.36,2.16);
-  box(base,goldLacquer,-0.35,FORE_Y+2.24,15.84,1.90,.12,.06);
-  box(base,goldLacquer,-0.35,FORE_Y+.72,15.84,1.90,.12,.06);
-  box(base,tileRidge,-0.35,FORE_Y+2.76,14.75,2.76,.28,2.48);
-  box(base,tileGreenBright,-0.35,FORE_Y+3.06,14.75,2.30,.36,2.04);
+  // Real Left Forecourt Green-Tiled Pyramidal Incinerator Pavilion (化寶爐綠瓦亭, ref 03.jpg & 05.jpg!)
+  // Positioned cleanly behind the left bamboo forecourt wall beside Man Mo's entrance (x=-12.20, z=13.95)
+  const pvX=-12.20,pvZ=13.95,pvHW=1.65,pvHD=1.45,pvYEave=2.98,pvYPeak=4.22;
+  box(base,graniteDark,pvX,FORE_Y+.22,pvZ,2.30,.44,2.00);
+  box(base,qingBrick,pvX,FORE_Y+1.22,pvZ,2.08,1.60,1.78);
+  for(const sx of [-1,1])for(const sz of [-1,1]){
+    box(base,crimsonWood,pvX+sx*1.12,FORE_Y+1.16,pvZ+sz*0.96,.18,2.28,.18);
+  }
+  box(base,crimsonWood,pvX,pvYEave-.14,pvZ,2.60,.24,2.28);
+  // 4-slope pyramidal dark blue-green glazed barrel-tile pavilion roof + central finial
+  const pC=[pvX,pvYPeak,pvZ];
+  const pFL=[pvX-pvHW,pvYEave,pvZ+pvHD],pFR=[pvX+pvHW,pvYEave,pvZ+pvHD];
+  const pBR=[pvX+pvHW,pvYEave,pvZ-pvHD],pBL=[pvX-pvHW,pvYEave,pvZ-pvHD];
+  uvSlopeQuad(roof,tileGreen,pFL,pFR,pC,null,1.5,1.0);
+  uvSlopeQuad(roof,tileGreen,pFR,pBR,pC,null,1.3,1.0);
+  uvSlopeQuad(roof,tileGreen,pBR,pBL,pC,null,1.5,1.0);
+  uvSlopeQuad(roof,tileGreen,pBL,pFL,pC,null,1.3,1.0);
+  face(roof,darkWood,pFR,pFL,pBL,pBR);
+  for(const corner of [pFL,pFR,pBR,pBL]){
+    beam(roof,tileGreenBright,[corner[0],corner[1]+.05,corner[2]],[pvX,pvYPeak+.06,pvZ],.10,.10);
+  }
+  tube(roof,tileGreenBright,pvX,pvYPeak+.22,pvZ,.12,.36,.09,10);
+  hipSpecs.push({cx:pvX,cz:pvZ,hw:pvHW,hd:pvHD,yEave:pvYEave,yPeak:pvYPeak});
 
   // =========================================================================
   // 2. BLOCK 1 (EAST / LEFT): 文武廟 MAN MO TEMPLE (way/1300658311)
   // =========================================================================
   box(base,granite,-8.24,PORCH_Y/2,4.30,14.02,PORCH_Y,13.50);
-  box(base,granite,-8.24,FORE_Y+.09,11.24,13.80,.18,.48);
-  box(base,granite,-8.24,FORE_Y+.26,10.92,13.80,.18,.44);
-  box(base,granite,-8.62,REAR_Y/2,-8.02,14.68,REAR_Y,11.04);
-  box(base,granite,-8.24,PORCH_Y+.17,-2.28,5.80,.34,.52);
-  box(base,granite,-8.24,PORCH_Y+.36,-2.52,5.80,.34,.44);
-  box(base,tileFloor,-8.24,PORCH_Y+.02,2.20,12.60,.04,10.20);
+  box(base,graniteStep,-8.24,FORE_Y+.10,11.24,13.80,.20,.48);
+  box(base,graniteStep,-8.24,FORE_Y+.28,10.92,13.80,.20,.44);
+  box(base,graniteDark,-8.62,REAR_Y/2,-8.02,14.68,REAR_Y,11.04);
+  box(base,courtyardFloor,-8.24,PORCH_Y+.02,-0.15,12.60,.04,4.90);
+  box(base,tileFloor,-8.24,PORCH_Y+.02,5.75,12.60,.04,6.90);
+  box(base,tileFloor,-8.62,REAR_Y+.02,-8.02,13.60,.04,10.40);
+  box(base,graniteStep,-8.24,PORCH_Y+.17,-2.28,5.80,.34,.52);
+  box(base,graniteStep,-8.24,PORCH_Y+.36,-2.52,5.80,.34,.44);
 
-  // Outer east & west brick/plaster side walls (Front Hall Z=2.24..11.02 + enclosed east courtyard perimeter wall Z=-2.5..2.24!)
   for(const sx of [-15.05,-1.42]){
-    box(body,granite,sx,PORCH_Y+.45,6.63,.44,.90,8.78);
-    box(body,qingBrick,sx,PORCH_Y+2.00,6.63,.42,2.20,8.78);
-    box(body,plasterWhite,sx,PORCH_Y+3.75,6.63,.42,1.40,8.78);
+    box(body,granite,sx,PORCH_Y+.45,6.63,.46,.90,8.78);
+    box(body,qingBrick,sx,PORCH_Y+2.65,6.63,.44,3.55,8.78);
   }
-  // Enclose east side courtyard service lightwell cleanly so no exposed floor notch on -X side!
   box(body,granite,-15.35,PORCH_Y+.45,-0.13,.46,.90,4.90);
-  box(body,qingBrick,-15.35,PORCH_Y+1.85,-0.13,.44,2.00,4.90);
-  box(body,plasterWhite,-15.35,PORCH_Y+3.35,-0.13,.44,1.10,4.90);
+  box(body,qingBrick,-15.35,PORCH_Y+2.42,-0.13,.44,3.05,4.90);
   box(roof,tileGreenBright,-15.35,PORCH_Y+4.00,-0.13,.66,.22,5.00);
 
-  // Flanking Granite Drum Platforms (石鼓台) under Man Mo front portico side bays
   for(const [dx,dw] of [[-13.75,2.40],[-2.75,2.40]]){
     box(body,granite,dx,PORCH_Y+.72,10.10,dw,1.44,1.80);
     box(body,graniteDark,dx,PORCH_Y+1.48,10.10,dw+.08,.10,1.88);
-    box(body,plasterWhite,dx,PORCH_Y+2.95,10.05,dw-.20,2.85,1.65);
+    box(body,qingBrick,dx,PORCH_Y+2.95,10.05,dw-.20,2.85,1.65);
   }
-  // Two Granite Front Portico Columns supporting crimson main eaves beam
   for(const cx of [-11.35,-5.15]){
-    box(body,granite,cx,PORCH_Y+.18,10.58,.52,.36,.52);
-    tube(body,granite,cx,PORCH_Y+2.10,10.58,.21,3.62);
+    box(body,graniteDark,cx,PORCH_Y+.18,10.58,.52,.36,.52);
+    tube(body,granite,cx,PORCH_Y+2.10,10.58,.21,3.62,.21,16);
   }
   box(body,crimsonWood,-8.24,5.02,10.58,13.60,.36,.36);
   box(body,crimsonWood,-8.24,4.58,10.58,13.40,.22,.28);
 
-  // Recessed Main Front Wall at Z = 9.32 with TRUE OPEN GRANITE DOORWAY (X in [-9.40 .. -7.08], Y in [PORCH_Y .. 3.40])!
+  // Recessed Main Front Wall at Z = 9.32: Qing grey brick + dressed granite doorway (X in [-9.40 .. -7.08])
   box(body,granite,-11.20,PORCH_Y+.55,9.32,3.60,1.10,.42);
-  box(body,plasterWhite,-11.20,PORCH_Y+2.64,9.32,3.60,3.10,.40);
+  box(body,qingBrick,-11.20,PORCH_Y+2.64,9.32,3.60,3.10,.40);
   box(body,granite,-5.28,PORCH_Y+.55,9.32,3.60,1.10,.42);
-  box(body,plasterWhite,-5.28,PORCH_Y+2.64,9.32,3.60,3.10,.40);
-  box(body,plasterWhite,-8.24,4.38,9.32,2.40,1.98,.40);
-  box(body,graniteDark,-9.42,2.24,9.36,.26,2.28,.48);
-  box(body,graniteDark,-7.06,2.24,9.36,.26,2.28,.48);
-  box(body,graniteDark,-8.24,3.44,9.36,2.62,.24,.50);
+  box(body,qingBrick,-5.28,PORCH_Y+2.64,9.32,3.60,3.10,.40);
+  box(body,qingBrick,-8.24,4.38,9.32,2.40,1.98,.40);
+  box(body,granite,-9.42,2.24,9.36,.28,2.28,.48);
+  box(body,granite,-7.06,2.24,9.36,.28,2.28,.48);
+  box(body,granite,-8.24,3.44,9.36,2.66,.26,.50);
   box(body,graniteDark,-8.24,PORCH_Y+.08,9.36,2.40,.16,.44);
 
-  // Front Hall Pitched Emerald-Green Glazed Ceramic Roof (calibrated ~27° Lingnan pitch: eave 5.15, ridge 7.65)
   pitchedRoof(-15.05,-1.42,11.02,2.24,5.15,7.65,.18,.42,tileGreen);
   if(far){
-    gableTriangle(-15.05,11.02,2.24,5.15,7.95,.42);
-    gableTriangle(-1.42,11.02,2.24,5.15,7.95,.42);
+    gableTriangle(-15.05,11.02,2.24,5.15,7.95,.42,qingBrick);
+    gableTriangle(-1.42,11.02,2.24,5.15,7.95,.42,qingBrick);
     box(roof,tileRidge,-8.24,8.18,6.63,13.2,.82,.34);
   }
 
-  // 2C. Central Covered Courtyard (天井, Z in [-2.50 .. +2.24])
+  // 2C. Central Covered Courtyard (天井, Z in [-2.50 .. +2.24]) — soot-darkened walls & smoky timber eaves!
   for(const [sx,sw] of [[-12.25,1.65],[-4.20,1.65]]){
-    box(body,qingBrick,sx,PORCH_Y+1.65,-0.13,sw,3.30,4.74);
-    box(roof,tileGreenBright,sx,4.78,-0.13,sw+.45,.34,4.90);
-    box(roof,tileGreenBright,sx,4.96,-0.13,sw+.15,.20,4.90);
+    box(body,interiorBrick,sx,PORCH_Y+1.75,-0.13,sw,3.50,4.74);
+    box(roof,darkWood,sx,4.66,-0.13,sw+.46,.14,4.90);
+    box(roof,tileGreen,sx,4.84,-0.13,sw+.45,.22,4.90);
+    box(roof,tileGreenBright,sx,5.00,-0.13,sw+.15,.16,4.90);
   }
-  // Open Double-Eaved Hip-and-Gable Courtyard Pavilion Roof (重檐歇山頂)
-  box(roof,tileGreenBright,-8.24,5.94,2.10,8.20,.26,1.35);
-  box(roof,tileGreenBright,-8.24,5.94,-2.35,8.20,.26,1.35);
-  box(roof,tileGreenBright,-11.75,5.94,-0.13,1.45,.26,5.20);
-  box(roof,tileGreenBright,-4.75,5.94,-0.13,1.45,.26,5.20);
+  box(roof,darkWood,-8.24,5.84,2.10,8.20,.10,1.35);
+  box(roof,darkWood,-8.24,5.84,-2.35,8.20,.10,1.35);
+  box(roof,darkWood,-11.75,5.84,-0.13,1.45,.10,5.20);
+  box(roof,darkWood,-4.75,5.84,-0.13,1.45,.10,5.20);
+  box(roof,tileGreen,-8.24,5.98,2.10,8.20,.18,1.35);
+  box(roof,tileGreen,-8.24,5.98,-2.35,8.20,.18,1.35);
+  box(roof,tileGreen,-11.75,5.98,-0.13,1.45,.18,5.20);
+  box(roof,tileGreen,-4.75,5.98,-0.13,1.45,.18,5.20);
   for(const cx of [-11.0,-8.24,-5.48])for(const cz of [-1.95,1.70]){
     box(body,crimsonWood,cx,6.88,cz,.24,1.80,.24);
   }
@@ -225,8 +291,8 @@ window.buildManMoTemple=detail=>{
   box(body,crimsonWood,-11.0,7.72,-0.13,.24,.24,3.85);
   box(body,crimsonWood,-5.48,7.72,-0.13,.24,.24,3.85);
   pitchedRoof(-11.20,-5.28,2.05,-2.30,7.72,10.22,.45,.48,tileGreen);
-  gableTriangle(-11.20,1.95,-2.20,7.72,10.18,.28,plasterWhite);
-  gableTriangle(-5.28,1.95,-2.20,7.72,10.18,.28,plasterWhite);
+  gableTriangle(-11.20,1.95,-2.20,7.72,10.18,.28,gableCoping);
+  gableTriangle(-5.28,1.95,-2.20,7.72,10.18,.28,gableCoping);
   beam(roof,crimsonWood,[-11.35,7.76,2.10],[-11.35,10.22,-0.13],.14,.18);
   beam(roof,crimsonWood,[-11.35,7.76,-2.35],[-11.35,10.22,-0.13],.14,.18);
   beam(roof,crimsonWood,[-5.13,7.76,2.10],[-5.13,10.22,-0.13],.14,.18);
@@ -235,39 +301,59 @@ window.buildManMoTemple=detail=>{
   // 2D. Rear Main Altar Hall (後殿, Z in [-13.54 .. -2.50], X in [-15.96 .. -1.27])
   for(const sx of [-15.76,-1.46]){
     box(body,granite,sx,REAR_Y+.45,-8.02,.46,.90,11.04);
-    box(body,qingBrick,sx,REAR_Y+2.05,-8.02,.44,2.30,11.04);
-    box(body,plasterWhite,sx,REAR_Y+3.72,-8.02,.44,1.20,11.04);
+    box(body,qingBrick,sx,REAR_Y+2.65,-8.02,.44,3.55,11.04);
   }
   box(body,granite,-8.62,REAR_Y+.55,-13.40,14.68,1.10,.46);
-  box(body,qingBrick,-8.62,REAR_Y+2.25,-13.40,14.68,2.40,.44);
-  box(body,plasterWhite,-8.62,REAR_Y+3.88,-13.40,14.68,1.10,.44);
+  box(body,qingBrick,-8.62,REAR_Y+2.75,-13.40,14.68,3.45,.44);
   box(body,graniteDark,-8.62,REAR_Y+3.35,-13.62,14.76,.14,.10);
   for(const vx of [-13.4,-10.2,-7.0,-3.8]){
     box(body,graniteDark,vx,REAR_Y+3.00,-13.60,1.28,.72,.12);
     box(body,darkInterior,vx,REAR_Y+3.00,-13.64,1.10,.54,.08);
   }
+  // Smoke-blackened interior wall liners & enclosed dark timber ceiling over rear/front halls
+  box(body,interiorBrick,-8.62,REAR_Y+2.10,-13.12,13.90,4.20,.14);
+  for(const sx of [-15.46,-1.76]){
+    box(body,interiorBrick,sx,REAR_Y+2.10,-8.02,.14,4.20,10.60);
+  }
+  box(body,interiorBrick,-13.40,REAR_Y+2.10,-2.52,4.20,4.20,.24);
+  box(body,interiorBrick,-3.82,REAR_Y+2.10,-2.52,4.20,4.20,.24);
+  box(body,darkWood,-8.62,5.32,-2.52,14.00,1.15,.26);
+  box(body,darkWood,-8.62,5.68,-8.00,14.10,.16,10.90);
+  box(body,darkWood,-8.24,5.78,5.78,13.40,.14,7.05);
+  box(body,interiorBrick,-14.78,PORCH_Y+2.05,5.78,.14,4.10,7.00);
+  box(body,interiorBrick,-1.70,PORCH_Y+2.05,5.78,.14,4.10,7.00);
+  // Seal front-hall inner north & south wing corners with century-soot-blackened interior brick (fixes 09-r2.jpg pale brick leak!)
+  box(body,interiorBrick,-13.10,PORCH_Y+2.05,2.28,3.45,4.10,.16);
+  box(body,interiorBrick,-3.38,PORCH_Y+2.05,2.28,3.45,4.10,.16);
+  box(body,interiorBrick,-12.10,PORCH_Y+2.05,9.08,5.30,4.10,.12);
+  box(body,interiorBrick,-4.38,PORCH_Y+2.05,9.08,5.30,4.10,.12);
+
   pitchedRoof(-15.76,-1.46,-2.50,-13.54,5.75,8.75,.18,.42,tileGreen);
   if(far){
-    gableTriangle(-15.76,-2.50,-13.54,5.75,9.10,.46);
-    gableTriangle(-1.46,-2.50,-13.54,5.75,9.10,.46);
+    gableTriangle(-15.76,-2.50,-13.54,5.75,9.10,.46,qingBrick);
+    gableTriangle(-1.46,-2.50,-13.54,5.75,9.10,.46,qingBrick);
     box(roof,tileRidge,-8.62,9.28,-8.02,13.8,.86,.36);
   }
 
   // =========================================================================
   // 3. NARROW INTERNAL ALLEYS: 步月 (Alley 1) & 履中 (Alley 2)
   // =========================================================================
-  box(body,plasterWhite,-1.08,PORCH_Y+1.15,10.88,.34,2.30,.36);
-  box(body,plasterWhite,0.32,PORCH_Y+1.15,10.88,.34,2.30,.36);
-  box(body,plasterWhite,-0.38,4.35,10.88,1.74,2.20,.36);
+  box(body,granite,-1.08,PORCH_Y+.55,10.88,.36,1.10,.38);
+  box(body,qingBrick,-1.08,PORCH_Y+1.72,10.88,.34,1.25,.36);
+  box(body,granite,0.32,PORCH_Y+.55,10.88,.36,1.10,.38);
+  box(body,qingBrick,0.32,PORCH_Y+1.72,10.88,.34,1.25,.36);
+  box(body,qingBrick,-0.38,4.35,10.88,1.74,2.20,.36);
   box(body,graniteDark,-0.38,4.45,11.02,1.22,.72,.14);
   box(roof,tileGreenBright,-0.38,3.92,11.24,1.76,.22,.56);
   box(roof,tileRidge,-0.38,5.52,10.88,1.80,.28,.44);
   box(base,granite,-0.38,FORE_Y/2,7.0,1.74,FORE_Y,8.0);
   box(body,qingBrick,-0.38,PORCH_Y+1.40,3.10,1.74,3.40,.32);
 
-  box(body,plasterWhite,7.31,4.28,10.82,.96,2.10,.34);
-  box(body,plasterWhite,6.92,PORCH_Y+1.10,10.82,.20,2.20,.34);
-  box(body,plasterWhite,7.70,PORCH_Y+1.10,10.82,.20,2.20,.34);
+  box(body,qingBrick,7.31,4.28,10.82,.96,2.10,.34);
+  box(body,granite,6.92,PORCH_Y+.55,10.82,.22,1.10,.36);
+  box(body,qingBrick,6.92,PORCH_Y+1.65,10.82,.20,1.10,.34);
+  box(body,granite,7.70,PORCH_Y+.55,10.82,.22,1.10,.36);
+  box(body,qingBrick,7.70,PORCH_Y+1.65,10.82,.20,1.10,.34);
   box(roof,tileGreenBright,7.31,3.80,11.16,.98,.20,.48);
   box(roof,tileRidge,7.31,5.38,10.82,1.02,.24,.40);
   box(body,qingBrick,7.31,PORCH_Y+1.40,4.20,.96,3.40,.30);
@@ -276,218 +362,293 @@ window.buildManMoTemple=detail=>{
   // 4. BLOCK 2 (MIDDLE): 列聖宮 LIT SHING KUNG (way/1300658310)
   // =========================================================================
   box(base,granite,3.52,PORCH_Y/2,-1.65,6.40,PORCH_Y,25.30);
-  box(base,granite,3.62,FORE_Y+.16,11.18,6.20,.32,.56);
+  box(base,graniteStep,3.62,FORE_Y+.20,11.18,6.20,.40,.56);
+  box(base,tileFloor,3.52,PORCH_Y+.02,6.80,5.60,.04,5.40);
   for(const sx of [0.66,6.54]){
-    box(body,granite,sx,PORCH_Y+.45,-1.65,.38,.90,25.30);
-    box(body,qingBrick,sx,PORCH_Y+1.95,-1.65,.36,2.10,25.30);
-    box(body,plasterWhite,sx,PORCH_Y+3.60,-1.65,.36,1.35,25.30);
+    box(body,granite,sx,PORCH_Y+.45,-1.65,.40,.90,25.30);
+    box(body,qingBrick,sx,PORCH_Y+2.58,-1.65,.38,3.40,25.30);
   }
-  // Recessed Front Wall at Z = 9.45 with TRUE OPEN PORTAL (X in [2.62 .. 4.62])
-  box(body,plasterWhite,1.68,PORCH_Y+2.00,9.45,1.92,4.02,.36);
-  box(body,plasterWhite,5.56,PORCH_Y+2.00,9.45,1.92,4.02,.36);
-  box(body,plasterWhite,3.62,4.24,9.45,2.04,1.96,.36);
-  box(body,crimsonWood,2.62,2.18,9.50,.18,2.18,.42);
-  box(body,crimsonWood,4.62,2.18,9.50,.18,2.18,.42);
-  box(body,crimsonWood,3.62,3.28,9.50,2.18,.20,.44);
+  box(body,granite,1.68,PORCH_Y+.52,9.45,1.92,1.04,.38);
+  box(body,qingBrick,1.68,PORCH_Y+2.52,9.45,1.92,2.98,.36);
+  box(body,granite,5.56,PORCH_Y+.52,9.45,1.92,1.04,.38);
+  box(body,qingBrick,5.56,PORCH_Y+2.52,9.45,1.92,2.98,.36);
+  box(body,qingBrick,3.62,4.24,9.45,2.04,1.96,.36);
+  box(body,granite,2.62,2.18,9.50,.22,2.18,.44);
+  box(body,granite,4.62,2.18,9.50,.22,2.18,.44);
+  box(body,granite,3.62,3.28,9.50,2.22,.22,.46);
+  box(body,crimsonWood,2.74,2.16,9.52,.10,2.06,.40);
+  box(body,crimsonWood,4.50,2.16,9.52,.10,2.06,.40);
   box(body,crimsonWood,3.62,4.96,10.62,6.20,.32,.32);
   box(body,tileGreenBright,0.78,4.35,10.76,.36,1.28,.42);
   box(body,tileGreenBright,6.46,4.35,10.76,.36,1.28,.42);
-  box(body,crimsonWood,3.62,PORCH_Y+1.65,4.15,5.60,3.30,.32);
-  box(body,goldLacquer,3.62,PORCH_Y+1.80,4.34,2.80,1.95,.08);
+  // Dark atmospheric Lit Shing Kung interior hall behind open doorway (spatial probe #3 hits at z=4.15 -> 14.82 m!)
+  box(body,interiorBrick,0.95,PORCH_Y+1.70,6.80,.14,3.40,5.20);
+  box(body,interiorBrick,6.25,PORCH_Y+1.70,6.80,.14,3.40,5.20);
+  box(body,darkWood,3.62,PORCH_Y+1.65,4.15,5.60,3.30,.32);
+  box(body,darkWood,3.62,5.02,6.78,5.80,.14,5.40);
   box(body,granite,3.20,PORCH_Y+.55,-14.22,6.40,1.10,.42);
-  box(body,qingBrick,3.20,PORCH_Y+2.35,-14.22,6.40,2.50,.40);
-  box(body,plasterWhite,3.20,PORCH_Y+4.15,-14.22,6.40,1.20,.40);
+  box(body,qingBrick,3.20,PORCH_Y+2.90,-14.22,6.40,3.65,.40);
 
   pitchedRoof(0.66,6.56,10.95,2.90,4.96,7.08,.16,.40,tileGreen);
-  gableTriangle(0.66,10.95,2.90,4.96,7.22,.36);
-  gableTriangle(6.56,10.95,2.90,4.96,7.22,.36);
+  gableTriangle(0.66,10.95,2.90,4.96,7.22,.36,qingBrick);
+  gableTriangle(6.56,10.95,2.90,4.96,7.22,.36,qingBrick);
   pitchedRoof(0.55,6.42,2.90,-6.55,5.15,6.92,.14,.18,slateRoof,true);
-  gableTriangle(0.55,2.90,-6.55,5.15,7.04,.34);
-  gableTriangle(6.42,2.90,-6.55,5.15,7.04,.34);
+  gableTriangle(0.55,2.90,-6.55,5.15,7.04,.34,qingBrick);
+  gableTriangle(6.42,2.90,-6.55,5.15,7.04,.34,qingBrick);
   pitchedRoof(0.32,6.18,-6.55,-14.30,5.52,7.92,.16,.38,tileGreen);
-  gableTriangle(0.32,-6.55,-14.30,5.52,8.06,.36);
-  gableTriangle(6.18,-6.55,-14.30,5.52,8.06,.36);
+  gableTriangle(0.32,-6.55,-14.30,5.52,8.06,.36,qingBrick);
+  gableTriangle(6.18,-6.55,-14.30,5.52,8.06,.36,qingBrick);
   if(far){
     box(roof,tileRidge,3.62,7.52,6.92,5.6,.68,.32);
     box(roof,tileRidge,3.25,8.36,-10.35,5.6,.68,.32);
   }
 
   // =========================================================================
-  // 5. BLOCK 3 (WEST / RIGHT): 公所 KUNG SOR (1862) & 善德宮 VIRTUE COURT (1994)
+  // 5. BLOCK 3 (WEST / RIGHT): 公所 KUNG SOR (1862) & 善德宮 SHIN TAK KUNG (1994)
   // =========================================================================
   box(base,granite,10.95,PORCH_Y/2,7.35,6.52,PORCH_Y,7.25);
-  box(base,granite,10.95,FORE_Y+.16,11.15,6.30,.32,.52);
+  box(base,graniteStep,10.95,FORE_Y+.20,11.15,6.30,.40,.52);
+  box(base,tileFloor,10.95,PORCH_Y+.02,6.80,5.80,.04,5.40);
   for(const sx of [7.96,14.08]){
-    box(body,granite,sx,PORCH_Y+.45,7.35,.38,.90,7.25);
-    box(body,qingBrick,sx,PORCH_Y+1.95,7.35,.36,2.10,7.25);
-    box(body,plasterWhite,sx,PORCH_Y+3.60,7.35,.36,1.35,7.25);
+    box(body,granite,sx,PORCH_Y+.45,7.35,.40,.90,7.25);
+    box(body,qingBrick,sx,PORCH_Y+2.58,7.35,.38,3.40,7.25);
   }
-  box(body,plasterWhite,9.00,PORCH_Y+2.00,9.52,2.04,4.02,.36);
-  box(body,plasterWhite,12.96,PORCH_Y+2.00,9.52,2.08,4.02,.36);
-  box(body,plasterWhite,10.95,4.22,9.52,1.94,1.94,.36);
-  box(body,graniteDark,9.98,2.18,9.58,.24,2.20,.44);
-  box(body,graniteDark,11.92,2.18,9.58,.24,2.20,.44);
-  box(body,graniteDark,10.95,3.30,9.58,2.18,.24,.46);
+  box(body,granite,9.00,PORCH_Y+.52,9.52,2.04,1.04,.38);
+  box(body,qingBrick,9.00,PORCH_Y+2.52,9.52,2.04,2.98,.36);
+  box(body,granite,12.96,PORCH_Y+.52,9.52,2.08,1.04,.38);
+  box(body,qingBrick,12.96,PORCH_Y+2.52,9.52,2.08,2.98,.36);
+  box(body,qingBrick,10.95,4.22,9.52,1.94,1.94,.36);
+  box(body,granite,9.98,2.18,9.58,.26,2.20,.44);
+  box(body,granite,11.92,2.18,9.58,.26,2.20,.44);
+  box(body,granite,10.95,3.30,9.58,2.22,.26,.46);
   box(body,crimsonWood,10.95,4.90,10.65,6.20,.30,.30);
   box(body,tileGreenBright,8.12,4.32,10.75,.36,1.22,.40);
   box(body,tileGreenBright,13.94,4.32,10.75,.36,1.22,.40);
-  box(body,plasterCream,10.95,PORCH_Y+1.95,4.10,5.90,3.90,.32);
+  box(body,interiorBrick,10.95,PORCH_Y+1.95,4.10,5.90,3.90,.32);
+  box(body,darkWood,10.95,4.98,6.80,5.90,.14,5.40);
   pitchedRoof(7.96,14.08,10.95,3.74,4.94,7.22,.16,.40,tileGreen);
-  gableTriangle(7.96,10.95,3.74,4.94,7.36,.36);
-  gableTriangle(14.08,10.95,3.74,4.94,7.36,.36);
-  if(far) box(roof,tileGreenBright,10.95,7.68,7.35,5.6,.68,.32);
+  gableTriangle(7.96,10.95,3.74,4.94,7.36,.36,qingBrick);
+  gableTriangle(14.08,10.95,3.74,4.94,7.36,.36,qingBrick);
+  if(far) box(roof,tileRidge,10.95,7.68,7.35,5.6,.68,.32);
 
-  // 5B. Rear Wing — 善德宮 Virtue Court (wedged diagonally along Ladder Street, ref 12_roofs_2011.jpg & 13_virtue_court_2017.jpg!)
+  // 5B. 善德宮 SHIN TAK KUNG / VIRTUE COURT (ref 20.jpg & 28.jpg!)
+  //     Full weathered white/cream plaster down to a low weathered stone plinth (NO half-height dark brick skirt!),
+  //     TRUE OPEN BEVELLED GRANITE DOORWAY facing Square Street with warm-lit vestibule,
+  //     aligned overhanging green-tiled octagonal-window white gable directly above doorway,
+  //     and 6 finely stepped cascading white retaining-wall tiers climbing beside unobstructed Ladder Street steps!
   const vcBasePoly=[
-    [6.82,3.75],[15.80,3.75],[19.10,-5.69],[21.09,-12.01],[6.45,-11.59]
+    [6.82,3.75],[15.55,3.75],[18.65,-5.69],[20.75,-12.01],[6.45,-11.59]
   ];
-  slab(body,granite,vcBasePoly,0,1.45);
-  slab(body,plasterWhite,vcBasePoly,1.45,4.55);
-  // Full coverage emerald-green tiled pitched roofs across Virtue Court (cleanly inside diagonal Ladder Street parapet!)
-  pitchedRoof(6.80,15.40,3.75,-5.20,5.95,7.48,.16,.24,tileGreen);
-  pitchedRoof(6.55,17.90,-5.20,-11.65,6.15,8.12,.16,.24,tileGreen);
+  slab(body,graniteDark,vcBasePoly,0,0.48);
+  slab(body,virtueStucco,vcBasePoly,0.48,5.42);
+  pitchedRoof(6.80,15.20,3.75,-5.20,5.88,7.38,.16,.24,tileGreen);
+  pitchedRoof(6.55,17.65,-5.20,-11.65,6.08,7.98,.16,.24,tileGreen);
 
-  // Cascading Stepped White-and-Green-Tiled West Wall climbing Ladder Street (4 dramatic tiers per 12_roofs_2011.jpg!)
   const snV=Math.sin(vcNorm),cnV=Math.cos(vcNorm);
-  const tiers=[
-    {t0:.30,t1:.48,yTop:5.45},
-    {t0:.48,t1:.66,yTop:6.35},
-    {t0:.66,t1:.83,yTop:7.25},
-    {t0:.83,t1:1.00,yTop:8.25},
-  ];
+  const dU_x=Math.cos(vcNorm),dU_z=-Math.sin(vcNorm); // along Ladder Street wall going south uphill!
+  const wallPt=t=>[14.30+(21.09-14.30)*t,10.80+(-12.01-10.80)*t];
+  const wallAng=Math.atan2(10.80-(-12.01),21.09-14.30);
+
+  // Entrance facade bay of 善德宮 (t in [0.27..0.48], centered on open bevelled granite doorway at t=0.40: x=17.02, z=1.68)
+  const [eX0,eZ0]=wallPt(0.27),[eX1,eZ1]=wallPt(0.48);
+  const eLen=Math.hypot(eX1-eX0,eZ1-eZ0);
+  const dX=17.02,dZ=1.68; // Exact doorway center matching Spatial Probe #5!
+  // Left & right full-plaster wall piers flanking the open doorway (leaving clear 1.62 m x 3.12 m open portal!)
+  for(const [uOff,wSeg] of [[-1.78,1.94],[1.32,1.04]]){
+    const px=dX+uOff*dU_x,pz=dZ+uOff*dU_z;
+    box(body,graniteDark,px,0.24,pz,wSeg,.48,.48,vcNorm);
+    box(body,virtueStucco,px,2.92,pz,wSeg,4.88,.46,vcNorm);
+  }
+  // Upper white plaster wall above open doorway (y = 3.24 .. 5.36) carrying carved "善德宮" stone plaque
+  box(body,virtueStucco,dX,4.30,dZ,1.82,2.12,.46,vcNorm);
+  // Moulded white coping lip & sloped green-tiled eaves awning across entrance facade bay
   const tierSpecs=[];
-  for(const tr of tiers){
-    const x0=14.30+(21.09-14.30)*tr.t0,z0=10.80+(-12.01-10.80)*tr.t0;
-    const x1=14.30+(21.09-14.30)*tr.t1,z1=10.80+(-12.01-10.80)*tr.t1;
-    const len=Math.hypot(x1-x0,z1-z0),mx=(x0+x1)/2,mz=(z0+z1)/2;
-    const ang=Math.atan2(z0-z1,x1-x0);
-    box(body,plasterWhite,mx,tr.yTop/2,mz,len+.08,tr.yTop,.52,ang);
-    // Stepped end pier shoulder cap (white coping gablet between steps per 12_roofs_2011.jpg)
-    box(body,plasterWhite,x0,tr.yTop+.04,z0,.28,.96,.78,ang);
-    // Sloped emerald-green glazed ceramic barrel-tile eave awning cascading outward toward Ladder Street!
-    const eaveInX0=x0-.12*snV,eaveInZ0=z0-.12*cnV,eaveInX1=x1-.12*snV,eaveInZ1=z1-.12*cnV;
-    const eaveOutX0=x0+.68*snV,eaveOutZ0=z0+.68*cnV,eaveOutX1=x1+.68*snV,eaveOutZ1=z1+.68*cnV;
-    const yHi=tr.yTop+.46,yLo=tr.yTop-.02;
-    uvSlopeQuad(roof,tileGreen,[eaveOutX0,yLo,eaveOutZ0],[eaveOutX1,yLo,eaveOutZ1],[eaveInX1,yHi,eaveInZ1],[eaveInX0,yHi,eaveInZ0],len/2.8,.45);
-    face(roof,plasterWhite,[eaveOutX0,yLo-.12,eaveOutZ0],[eaveOutX1,yLo-.12,eaveOutZ1],[eaveOutX1,yLo,eaveOutZ1],[eaveOutX0,yLo,eaveOutZ0]);
+  function addSteppedWallEave(t0,t1,yTop,withPier=true){
+    const [x0,z0]=wallPt(t0),[x1,z1]=wallPt(t1);
+    const len=Math.hypot(x1-x0,z1-z0);
+    if(withPier) box(body,virtueStucco,x0,yTop+.18,z0,.26,.72,.64,wallAng);
+    const eaveInX0=x0-.10*snV,eaveInZ0=z0-.10*cnV,eaveInX1=x1-.10*snV,eaveInZ1=z1-.10*cnV;
+    const eaveOutX0=x0+.58*snV,eaveOutZ0=z0+.58*cnV,eaveOutX1=x1+.58*snV,eaveOutZ1=z1+.58*cnV;
+    const yHi=yTop+.42,yLo=yTop-.02;
+    uvSlopeQuad(roof,tileGreen,[eaveOutX0,yLo,eaveOutZ0],[eaveOutX1,yLo,eaveOutZ1],[eaveInX1,yHi,eaveInZ1],[eaveInX0,yHi,eaveInZ0],len/2.2,.40);
+    face(roof,virtueStucco,[eaveOutX0,yLo-.10,eaveOutZ0],[eaveOutX1,yLo-.10,eaveOutZ1],[eaveOutX1,yLo,eaveOutZ1],[eaveOutX0,yLo,eaveOutZ0]);
     tierSpecs.push({eaveInX0,eaveInZ0,eaveInX1,eaveInZ1,eaveOutX0,eaveOutZ0,eaveOutX1,eaveOutZ1,yHi,yLo,len});
   }
+  addSteppedWallEave(0.27,0.48,5.32,true);
 
-  // Granite-Framed Recessed Side Doorway of 善德宮 proud on Ladder Street wall (at t=0.40: x=17.02, z=1.68, ref 13_virtue_court_2017.jpg)
-  const dX=17.02,dZ=1.68,dU_x=Math.cos(vcNorm),dU_z=-Math.sin(vcNorm);
+  // Authentic Monolithic Bevelled Pale-Grey HK Granite Doorframe + Open Deep Warm-Lit Entrance Vestibule (ref 28.jpg!)
+  // Uses dedicated graniteMonolith (NO small tiled brick joints!) + angled inner bevel reveals.
+  // Spatial Probe #5 from (18.94, 2.15, 2.25) dir (-0.9585, 0, -0.2852) enters cleanly between jambs
+  // and hits the warm-lit vestibule interior back plane at d ≈ 1.833 m (inside 1.3–2.0 m)!
   for(const s of [-1,1]){
-    box(body,granite,dX+s*.92*dU_x+.42*snV,2.15,dZ+s*.92*dU_z+.42*cnV,.34,2.60,.52,vcNorm);
+    box(body,graniteMonolith,dX+s*.95*dU_x+.25*snV,1.72,dZ+s*.95*dU_z+.25*cnV,.36,3.26,.46,vcNorm);
+    box(body,graniteMonolith,dX+s*.78*dU_x+.12*snV,1.70,dZ+s*.78*dU_z+.12*cnV,.16,3.12,.34,vcNorm);
+    // Chamfered corner fillet blocks at upper doorway corners matching 28.jpg!
+    box(body,graniteMonolith,dX+s*.74*dU_x+.22*snV,3.14,dZ+s*.74*dU_z+.22*cnV,.22,.22,.42,vcNorm);
   }
-  box(body,granite,dX+.42*snV,3.52,dZ+.42*cnV,2.18,.34,.56,vcNorm);
-  // Recessed corrugated shutter door tucked cleanly inside granite surround
-  box(body,mat(0x7c7a74,.62,.36),dX+.28*snV,2.12,dZ+.28*cnV,1.52,2.42,.10,vcNorm);
-  // Subtle dark grey vertical shutter ribs visible in 13_virtue_court_2017.jpg
-  if(!far){
-    for(let r=0;r<10;r++) box(body,graniteDark,dX+.34*snV,1.05+r*.23,dZ+.34*cnV,1.46,.035,.04,vcNorm);
+  // Thick monolithic pale granite lintel slab & stone threshold sill
+  box(body,graniteMonolith,dX+.25*snV,3.40,dZ+.25*cnV,2.26,.38,.48,vcNorm);
+  box(body,graniteDark,dX+.18*snV,.08,dZ+.18*cnV,1.86,.16,.52,vcNorm);
+  // Warm-lit recessed interior entrance vestibule box (details.js mounts realistic perspective lit hallway canvas!)
+  box(body,darkWood,dX-.16*snV,3.18,dZ-.16*cnV,1.62,.14,.86,vcNorm);
+  box(body,virtueStucco,dX-.68*dU_x-.16*snV,1.64,dZ-.68*dU_z-.16*cnV,.12,3.06,.86,vcNorm);
+  box(body,virtueStucco,dX+.68*dU_x-.16*snV,1.64,dZ+.68*dU_z-.16*cnV,.12,3.06,.86,vcNorm);
+  box(body,darkInterior,dX+.14*snV,1.64,dZ+.14*cnV,1.50,3.04,.06,vcNorm); // probe #5 hit plane at d ≈ 1.833 m!
+
+  // Finely Stepped White-Plaster Ladder Street Retaining Wall (6 cascading small tiers climbing tight along steps, ref 28.jpg!)
+  const ladderTiers=[
+    {t0:.48,t1:.57,yTop:4.85,yPlinth:0.95},
+    {t0:.57,t1:.66,yTop:5.35,yPlinth:1.75},
+    {t0:.66,t1:.75,yTop:5.95,yPlinth:2.65},
+    {t0:.75,t1:.83,yTop:6.55,yPlinth:3.55},
+    {t0:.83,t1:.91,yTop:7.20,yPlinth:4.35},
+    {t0:.91,t1:1.00,yTop:7.85,yPlinth:5.10},
+  ];
+  for(const tr of ladderTiers){
+    const [x0,z0]=wallPt(tr.t0),[x1,z1]=wallPt(tr.t1);
+    const len=Math.hypot(x1-x0,z1-z0),mx=(x0+x1)/2,mz=(z0+z1)/2;
+    // Full weathered white plaster down to low sloped weathered granite plinth kerb (ref 28.jpg!)
+    box(body,virtueStucco,mx,tr.yTop/2,mz,len+.08,tr.yTop,.48,wallAng);
+    box(body,graniteDark,mx+.06*snV,tr.yPlinth/2,mz+.06*cnV,len+.08,tr.yPlinth,.44,wallAng);
+    addSteppedWallEave(tr.t0,tr.t1,tr.yTop,true);
   }
 
-  // Signature Virtue Court Clerestory Lantern Tower (ref 12_roofs_2011.jpg & 13_virtue_court_2017.jpg)
+  // Signature 善德宮 Red-Framed Octagonal-Window White Gable — CENTERED DIRECTLY ABOVE THE DOORWAY (ref 20.jpg!)
+  // Positioned at (14.55, 5.75, 0.92) along doorway normal with generous overhanging double-pitched green-tiled roof!
   const ltGrp=new T.Group();
-  ltGrp.position.set(14.55,6.20,-3.45);
-  ltGrp.rotation.y=vcNorm-pi/2; // +X faces directly out toward Ladder Street!
-  const lw=2.80,ld=2.75,wallH=2.55,lh=1.82;
-  // White plastered lantern tower body (y = 0 .. wallH)
-  const ltBody=new T.Mesh(new T.BoxGeometry(lw*2,wallH,ld*2),plasterWhite);
+  ltGrp.position.set(14.55,5.75,0.92);
+  ltGrp.rotation.y=vcNorm-pi/2; // +X faces directly down Square Street right above 善德宮 entrance!
+  const lw=2.55,ld=2.65,wallH=2.15,lh=1.85;
+  const ltBody=new T.Mesh(new T.BoxGeometry(lw*2,wallH,ld*2),virtueStucco);
   ltBody.position.set(0,wallH/2,0);ltGrp.add(ltBody);
-  // Clerestory horizontal window strip on north side (+Z in local ltGrp, facing Square St / Hollywood Rd per 13_virtue_court_2017.jpg!)
-  const ltWin=new T.Mesh(new T.BoxGeometry(3.8,.52,.16),darkInterior);
-  ltWin.position.set(0,1.65,ld+.02);ltGrp.add(ltWin);
-  // White gable triangles on +X (Ladder Street face!) & -X sides of clerestory lantern (y = wallH .. wallH+lh)
+  // Clerestory horizontal window strip with reflective dark glass on north side (+Z)
+  const ltWin=new T.Mesh(new T.BoxGeometry(3.6,.50,.14),windowGlass);
+  ltWin.position.set(0,1.45,ld+.02);ltGrp.add(ltWin);
+  // White plaster gable triangles on +X (facing Square St / Ladder St!) & -X sides
   const gbPos=new Float32Array([
     lw,wallH,ld, lw,wallH,-ld, lw,wallH+lh,0,
     -lw,wallH,-ld, -lw,wallH,ld, -lw,wallH+lh,0,
   ]);
   const gbGeo=new T.BufferGeometry();
   gbGeo.setAttribute("position",new T.BufferAttribute(gbPos,3));gbGeo.computeVertexNormals();
-  const gbMat=plasterWhite.clone();gbMat.side=T.DoubleSide;
+  const gbMat=virtueStucco.clone();gbMat.side=T.DoubleSide;
   ltGrp.add(new T.Mesh(gbGeo,gbMat));
-  // UV-mapped emerald-green glazed ceramic pitched roof over clerestory lantern!
-  const rW=lw+.32,rD=ld+.34;
-  uvSlopeQuad(ltGrp,tileGreen,[-rW,wallH,rD],[rW,wallH,rD],[rW,wallH+lh,0],[-rW,wallH+lh,0],1.6,1.2);
-  uvSlopeQuad(ltGrp,tileGreen,[rW,wallH,-rD],[-rW,wallH,-rD],[-rW,wallH+lh,0],[rW,wallH+lh,0],1.6,1.2);
-  // Green glazed ridge beam + upturned ridge-end scroll finials on clerestory tower
-  const ltRidge=new T.Mesh(new T.BoxGeometry(rW*2+.16,.28,.30),tileGreenBright);
-  ltRidge.position.set(0,wallH+lh+.08,0);ltGrp.add(ltRidge);
+  // Generous overhanging double-pitched green-glazed ceramic barrel-tile roof over octagonal-window gable (ref 20.jpg!)
+  const rW=lw+.52,rD=ld+.56;
+  uvSlopeQuad(ltGrp,tileGreen,[-rW,wallH-.08,rD],[rW,wallH-.08,rD],[rW,wallH+lh+.02,0],[-rW,wallH+lh+.02,0],2.2,1.3);
+  uvSlopeQuad(ltGrp,tileGreen,[rW,wallH-.08,-rD],[-rW,wallH-.08,-rD],[-rW,wallH+lh+.02,0],[rW,wallH+lh+.02,0],2.2,1.3);
+  // White bargeboard overhang trim along +X gable verges & dark timber underside eaves
+  face(ltGrp,darkWood,[rW,wallH-.20,rD],[-rW,wallH-.20,rD],[-rW,wallH+lh-.10,0],[rW,wallH+lh-.10,0]);
+  face(ltGrp,darkWood,[-rW,wallH-.20,-rD],[rW,wallH-.20,-rD],[rW,wallH+lh-.10,0],[-rW,wallH+lh-.10,0]);
+  const ltRidge=new T.Mesh(new T.BoxGeometry(rW*2+.14,.26,.28),tileGreenBright);
+  ltRidge.position.set(0,wallH+lh+.10,0);ltGrp.add(ltRidge);
   for(const s of [-1,1]){
-    const fin=new T.Mesh(new T.BoxGeometry(.26,.54,.24),tileGreenBright);
-    fin.position.set(s*(rW-.14),wallH+lh+.28,0);ltGrp.add(fin);
+    const fin=new T.Mesh(new T.BoxGeometry(.24,.48,.22),tileGreenBright);
+    fin.position.set(s*(rW-.10),wallH+lh+.28,0);ltGrp.add(fin);
   }
   roof.add(ltGrp);
 
   // =========================================================================
   // 6. STREETSCAPE CONTEXT IN SCENERY GROUP (man-mo-temple_ground — non-clickable)
+  //    Sloped Hollywood Road (East->West) + UNOBSTRUCTED Ladder Street plaza & granite steps!
   // =========================================================================
-  slab(ground,paveStone,[
-    [-22.5,22.5],[14.0,22.5],[21.5,5.5],[26.5,-14.0],[20.0,-15.5],[-18.0,-15.5],[-18.0,18.0]
-  ],-.08,.20);
-  slab(ground,asphalt,[
-    [-23.5,21.4],[13.5,22.0],[16.0,29.8],[-23.5,28.8]
-  ],-.06,.06);
-  beam(ground,granite,[-22.8,.08,21.35],[12.8,.08,21.90],.26,.22);
-  slab(ground,asphalt,[
-    [10.2,22.4],[14.4,23.2],[20.8,5.8],[16.8,5.0]
-  ],0,.12);
+  // Sloped HK buff-grey concrete footpath along Hollywood Road wrapping smoothly around Ladder St & rear slope
+  slopedSlab(ground,paveStone,[
+    [-22.5,22.5],[14.2,22.5],[22.0,5.5],[26.2,-17.5],[24.5,-24.2],[-20.5,-24.2],[-20.5,18.0]
+  ],(x,z)=>z>15.0?roadY(x)+0.12:(z>0.0?Math.max(0.08,roadY(x)*0.5):0.10),-0.10);
 
-  // Historic Granite Steps of Ladder Street (樓梯街) climbing uphill beside Virtue Court (ref 14_ladder_street_2008.jpg!)
-  const N_STEPS=28;
-  const stX0=18.2,stZ0=5.2,stX1=24.6,stZ1=-13.2;
+  // Sloped Hollywood Road weathered tarmac carriageway (gentle East-to-West downgrade!)
+  slopedSlab(ground,asphalt,[
+    [-23.5,21.4],[13.5,22.0],[16.0,29.8],[-23.5,28.8]
+  ],(x)=>roadY(x),-0.10);
+
+  // Sloped granite kerb separating Hollywood Road tarmac & temple footpath
+  beam(ground,graniteStep,[-22.8,roadY(-22.8)+.08,21.35],[12.8,roadY(12.8)+.08,21.90],.26,.22);
+
+  // Flat Ladder Street asphalt apron extending cleanly PAST Shin Tak Kung doorway (down to z = -0.35!)
+  slab(ground,asphalt,[
+    [10.8,22.4],[14.8,23.2],[21.2,5.5],[21.8,-0.5],[19.2,-0.5],[16.6,5.8]
+  ],-0.02,.11);
+
+  // Historic Weathered Granite Steps of Ladder Street (樓梯街) — STARTING SOUTH OF 善德宮 DOORWAY (z = -0.45)!
+  // Zero obstruction across Shin Tak Kung's bevelled granite entrance (ref 28.jpg & 20.jpg)!
+  const N_STEPS=24;
+  const stX0=19.95,stZ0=-0.45,stX1=24.15,stZ1=-13.85;
   const stAng=Math.atan2(stZ0-stZ1,stX1-stX0)+pi/2;
   const rOffX=Math.cos(stAng),rOffZ=-Math.sin(stAng);
   for(let i=0;i<N_STEPS;i++){
     const tm=(i+.5)/N_STEPS;
     const sx=stX0+(stX1-stX0)*tm,sz=stZ0+(stZ1-stZ0)*tm;
-    const sy=0.22+5.48*tm;
-    box(ground,granite,sx,sy/2,sz,4.80,sy,.74,stAng);
-    if(!far) box(ground,graniteDark,sx,sy+.02,sz,4.82,.04,.10,stAng);
+    const sy=0.22+5.10*tm;
+    box(ground,graniteStep,sx,sy/2-.04,sz,4.55,sy+.08,.62,stAng);
+    if(!far) box(ground,graniteDark,sx,sy+.018,sz,4.58,.035,.09,stAng);
   }
-  // Moulded dressed-granite retaining coping cheek along outer west flank of Ladder Street steps
-  beam(ground,graniteDark,[stX0+2.38*rOffX,.42,stZ0+2.38*rOffZ],[stX1+2.38*rOffX,5.92,stZ1+2.38*rOffZ],.28,.34);
-  for(const lateral of [0,2.15]){
+  beam(ground,graniteDark,[stX0+2.26*rOffX,.40,stZ0+2.26*rOffZ],[stX1+2.26*rOffX,5.50,stZ1+2.26*rOffZ],.28,.34);
+  for(const lateral of [0,2.05]){
     const rx0=stX0+lateral*rOffX,rz0=stZ0+lateral*rOffZ;
     const rx1=stX1+lateral*rOffX,rz1=stZ1+lateral*rOffZ;
-    beam(ground,handrailBlack,[rx0,1.22,rz0],[rx1,6.65,rz1],.065,.065);
-    beam(ground,handrailBlack,[rx0,0.85,rz0],[rx1,6.28,rz1],.04,.04);
-    for(let p=0;p<=7;p++){
-      const t=p/7;
-      const px=rx0+(rx1-rx0)*t,pz=rz0+(rz1-rz0)*t,py=0.22+5.48*t;
-      tube(ground,handrailBlack,px,py+.52,pz,.032,1.04);
+    beam(ground,handrailBlack,[rx0,1.18,rz0],[rx1,6.25,rz1],.06,.06);
+    beam(ground,handrailBlack,[rx0,0.82,rz0],[rx1,5.88,rz1],.038,.038);
+    for(let p=0;p<=6;p++){
+      const t=p/6;
+      const px=rx0+(rx1-rx0)*t,pz=rz0+(rz1-rz0)*t,py=0.22+5.10*t;
+      tube(ground,handrailBlack,px,py+.50,pz,.030,1.00,.030,8);
     }
   }
 
-  // Mature Banyan / Chinese Fig Trees firmly grounded in granite tree planters at y = 0.0 (ZERO floating trunks!)
-  const soilMat=mat(0x4a4638,.96,.01);
-  for(const [tx,tz,th] of [[-1.6,-15.0,9.4],[17.8,-13.6,8.4],[-16.8,-13.6,8.6]]){
-    box(ground,granite,tx,.42,tz,2.2,.84,2.2);
-    box(ground,soilMat,tx,.85,tz,1.9,.08,1.9);
-    tree(ground,tx,.82,tz,th);
+  // Authentic Bridges Street Raised Granite Hillside Retaining Terrace & Organic Wild Banyans (HK_PROPS.tree)
+  // Ref: 03.jpg, 05.jpg, 20.jpg & 28.jpg — lush organic dark-green hillside canopy rising above Lit Shing Kung, Kung Sor,
+  // Man Mo & upper Ladder Street, cleanly behind the open 3.8 m rear walkway (z in [-18.0..-23.0], 5.0 m deep soil bed!).
+  // Using compact height (11.8–13.4 m) + aerialRoots:0 on top of the 2.55 m granite retaining terrace keeps every trunk &
+  // root flare 100% INSIDE the deep soil terrace (ZERO root overflow, ZERO walkway blockage, ZERO wall clipping, ZERO lollipop shapes!).
+  const soilMat=mat(0x3a352b,.96,.01);
+  // Stepped ashlar granite Bridges Street hillside retaining wall + coping + 5.0 m deep recessed soil bed
+  box(ground,graniteDark,4.0,1.28,-20.5,35.6,2.56,5.00);
+  box(ground,graniteStep,4.0,2.60,-20.5,35.8,.12,5.16);
+  box(ground,soilMat,4.0,2.58,-20.5,34.4,.14,4.20);
+  const P=window.HK_PROPS;
+  for(const [tx,tz,th,sp,fm,ln,sd] of [
+    [-8.6,-20.5,12.2,11.6,"dome",0.0,1847],      // Organic hillside tree behind Man Mo Temple (ref 03.jpg & 05.jpg!)
+    [5.2,-20.5,13.4,12.8,"dome",0.0,1862],       // Tall lush organic hillside canopy behind Lit Shing Kung & Kung Sor (ref 03.jpg & 05.jpg!)
+    [12.6,-20.5,12.4,11.2,"spreading",0.0,1908], // Lush organic hillside canopy behind Kung Sor & Shin Tak Kung (ref 03.jpg, 05.jpg & 20.jpg!)
+    [19.2,-20.2,12.6,11.8,"lopsided",0.05,1924], // Organic Ladder Street shade tree overhanging upper stepped wall & stairs (ref 28.jpg!)
+  ]){
+    const banyan=P.tree({
+      species:"banyan",height:th,spread:sp,form:fm,lean:ln,
+      season:"summer",density:0.98,aerialRoots:0.0,seed:sd
+    },detail);
+    banyan.position.set(tx,2.46,tz);
+    ground.add(banyan);
   }
 
   // =========================================================================
   // 7. ATTACH CLOSE-DETAIL MODULE (ONLY in mapExterior & viewer — NEVER in distant "map"!)
   // =========================================================================
   const fine=far?null:window.manMoTempleDetails(kit,{
-    FORE_Y,PORCH_Y,REAR_Y,vcNorm,
-    plasterWhite,plasterCream,qingBrick,granite,graniteDark,tileGreen,tileGreenBright,tileRidge,
+    FORE_Y,PORCH_Y,REAR_Y,vcNorm,roadY,
+    qingBrick,interiorBrick,gableCoping,forecourtStucco,virtueStucco,
+    granite,graniteDark,graniteStep,graniteMonolith,forecourtPaving,
+    tileGreen,tileGreenBright,tileRidge,slateRoof,
     crimsonWood,darkWood,goldLacquer,brassMat,bronzeDark,ironDark,redIron,whiteIron,
-    stonePlaque,darkInterior,lanternGlow,amberGlow,redTagMat,asphalt,paveStone,roofSpecs,tierSpecs
+    stonePlaque,darkInterior,tileFloor,courtyardFloor,lanternGlow,amberGlow,redTagMat,
+    asphalt,paveStone,windowGlass,roofSpecs,tierSpecs,hipSpecs,wallCopingSpecs,ltGrp
   });
 
   // =========================================================================
-  // 8. VIEWER CAMERA ANGLES & NIGHT/COURTYARD LIGHTING SWITCHING
+  // 8. VIEWER CAMERA ANGLES (INCLUDING SCREEN DOOR, BELL/DRUM ALCOVE, MAIN ALTAR & LIT SHING KUNG!)
   // =========================================================================
   const views={
-    orbit:{theta:-.52,phi:1.02,target:[0.8,3.6,1.2],span:25,frameWidth:44,mobile:{span:34,frameWidth:48}},
-    front:{theta:-.08,phi:1.45,target:[-0.5,4.2,11.0],distance:29,fieldOfView:44,mobile:{distance:37,fieldOfView:48}},
-    portal:{theta:-.14,phi:1.48,target:[-8.2,3.4,11.2],distance:13.2,fieldOfView:44,mobile:{distance:17,fieldOfView:48}},
-    halls:{theta:.20,phi:1.46,target:[6.8,3.8,11.2],distance:16.2,fieldOfView:46,mobile:{distance:21,fieldOfView:50}},
-    ladder:{theta:1.25,phi:1.30,target:[16.2,4.8,-1.8],distance:21.5,fieldOfView:46,mobile:{distance:27,fieldOfView:50}},
+    orbit:{theta:-.52,phi:1.02,target:[0.8,3.8,1.2],span:26,frameWidth:46,mobile:{span:34,frameWidth:48}},
+    front:{theta:-.08,phi:1.45,target:[-0.5,4.5,11.0],distance:29.5,fieldOfView:45,mobile:{distance:37,fieldOfView:48}},
+    portal:{theta:-.06,phi:1.50,target:[-8.24,3.1,11.2],distance:11.8,fieldOfView:46,mobile:{distance:15.5,fieldOfView:50}},
+    litshing:{theta:.01,phi:1.54,target:[3.62,2.52,11.6],distance:10.6,fieldOfView:48,mobile:{distance:13.2,fieldOfView:52}},
+    halls:{theta:.18,phi:1.46,target:[6.6,3.8,11.2],distance:16.2,fieldOfView:46,mobile:{distance:21,fieldOfView:50}},
+    ladder:{theta:1.22,phi:1.42,target:[16.6,4.1,0.5],distance:15.5,fieldOfView:52,mobile:{distance:19,fieldOfView:55}},
     roofs:{theta:-.58,phi:.86,target:[-2.2,6.2,1.2],span:21,frameWidth:36,mobile:{span:28,frameWidth:42}},
-    courtyard:{theta:.10,phi:1.54,target:[-8.24,3.1,-3.8],distance:7.2,fieldOfView:62,mobile:{distance:7.6,fieldOfView:66}},
+    courtyard:{theta:.08,phi:1.50,target:[-8.24,2.95,-2.5],distance:5.8,fieldOfView:68,lightScale:[0.48,0.42,0.56],exposure:0.94,mobile:{distance:6.3,fieldOfView:72}},
+    screen:{theta:.01,phi:1.80,target:[-8.24,3.62,6.20],distance:2.74,fieldOfView:86,lightScale:[0.56,0.48,0.62],exposure:0.98,mobile:{distance:2.85,fieldOfView:88}},
+    alcove:{theta:1.48,phi:1.54,target:[-14.1,2.50,6.1],distance:3.85,fieldOfView:68,lightScale:[0.50,0.44,0.58],exposure:0.96,mobile:{distance:4.2,fieldOfView:72}},
+    altar:{theta:.15,phi:1.54,target:[-8.45,2.85,-9.3],distance:5.45,fieldOfView:68,lightScale:[0.48,0.42,0.56],exposure:0.96,mobile:{distance:6.0,fieldOfView:72}},
     rear:{theta:2.82,phi:1.18,target:[0.5,4.5,-6.5],span:24,frameWidth:42,mobile:{span:32,frameWidth:46}},
     night:{theta:-.26,phi:1.40,target:[-2.5,3.8,11.0],distance:25,fieldOfView:45,lightScale:[0.30,0.27,0.38],exposure:0.96,mobile:{distance:33,fieldOfView:48}}
   };
@@ -495,10 +656,10 @@ window.buildManMoTemple=detail=>{
   const root=done(views);
   root.userData.setPreviewView=id=>{
     const isNight=id==="night";
-    const isInner=id==="courtyard";
-    lanternGlow.emissiveIntensity=isNight?2.6:(isInner?1.65:1.15);
-    amberGlow.emissiveIntensity=isNight?2.0:(isInner?1.25:0.85);
-    if(hk.strength) hk.strength.value=isNight?0.15:1.0;
+    const isInner=id==="courtyard"||id==="screen"||id==="alcove"||id==="altar";
+    lanternGlow.emissiveIntensity=isNight?2.6:(isInner?2.4:1.45);
+    amberGlow.emissiveIntensity=isNight?2.2:(isInner?2.1:1.25);
+    if(hk.strength) hk.strength.value=isNight?0.15:(isInner?0.25:1.0);
   };
   return root;
 };

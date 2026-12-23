@@ -24,6 +24,20 @@ class Craft:
     def __init__(self):
         self.verts = []
         self.faces = []
+        self.face_uvs = []
+        self.uv_box = (0.02, 0.02, 0.23, 0.48)
+
+    def set_uv_zone(self, col, row, cols=4, rows=2, pad=0.02):
+        """Select a padded tile in a cols x rows UV atlas for subsequent faces."""
+        u0 = (col + pad) / cols
+        u1 = (col + 1 - pad) / cols
+        v0 = (row + pad) / rows
+        v1 = (row + 1 - pad) / rows
+        self.uv_box = (u0, v0, u1, v1)
+
+    def _add_face(self, indices):
+        self.faces.append(indices)
+        self.face_uvs.append(self.uv_box)
 
     def row(self, pts):
         start = len(self.verts)
@@ -32,13 +46,13 @@ class Craft:
 
     def loft(self, rows, closed=False, cap_ends=True):
         if not closed and cap_ends:
-            self.faces.append(rows[0][::-1])
-            self.faces.append(rows[-1])
+            self._add_face(rows[0][::-1])
+            self._add_face(rows[-1])
         pairs = list(zip(rows, rows[1:])) + ([(rows[-1], rows[0])] if closed else [])
         for a, b in pairs:
             n = len(a)
             for i in range(n):
-                self.faces.append([a[i - 1], a[i], b[i], b[i - 1]])
+                self._add_face([a[i - 1], a[i], b[i], b[i - 1]])
 
     def box(self, u0, y0, d0, w, h, dep):
         hw, hh, hd = w / 2, h / 2, dep / 2
@@ -168,10 +182,21 @@ class Craft:
             rows.append(self.row([(u + nu * t, y + ny * t, d) for t, d in section_td]))
         self.loft(rows, closed=closed, cap_ends=not closed)
 
-    def export(self, name, factory, bevel=0.0, split_angle=0.56):
+    def export(self, name, factory, bevel=0.0, split_angle=0.56, uv=False):
         bpy.ops.wm.read_factory_settings(use_empty=True)
         mesh = bpy.data.meshes.new(name)
         mesh.from_pydata(self.verts, [], self.faces)
+        if uv:
+            uv_layer = mesh.uv_layers.new(name="UVMap")
+            for poly_idx, poly in enumerate(mesh.polygons):
+                u0, v0, u1, v1 = self.face_uvs[poly_idx]
+                du, dv = u1 - u0, v1 - v0
+                for li in poly.loop_indices:
+                    co = mesh.vertices[mesh.loops[li].vertex_index].co
+                    fx = abs(((co.x * 1.4 + co.y * 1.4) % 2.0) - 1.0)
+                    fy = abs(((co.z * 2.0) % 2.0) - 1.0)
+                    uv_layer.data[li].uv = (u0 + du * (0.12 + 0.76 * fx), v0 + dv * (0.12 + 0.76 * fy))
+
         bm = bmesh.new()
         bm.from_mesh(mesh)
         bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-5)
@@ -200,4 +225,5 @@ class Craft:
             factory,
             out_path,
             f"Man Mo Temple Compound. Generated from studio/tools/man-mo-temple/{script_name}",
+            uv=uv,
         )

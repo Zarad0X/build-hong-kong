@@ -1,8 +1,11 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/man-mo-temple/incense_burner.py -- src/landmarks/man-mo-temple/close/incense-burner.js
-Sculpted Qing Dynasty ceremonial brass cauldron incense burner (銅香爐) on ornate carved stand
-with twin sculpted lion-head side ears & upright bronze incense bridge.
-Ref: 23_inner_view_2016.jpg.
-Local coords: origin at floor base (y = 0), total height ~1.58 m, cauldron diameter ~0.78 m.
+Sculpted Qing Dynasty ceremonial antique bronze tripod cauldron incense burner (清代三足獅耳銅香爐):
+- Carved dark stand with three cabriole beast legs & stretcher ring
+- Broad squat bulbous cauldron belly with tiered waist collar & wide rolled lip
+- Recessed pale grey incense ash bed inside bowl (UV zone 1 = ash, UV zone 0 = oxidized antique bronze)
+- Sculpted taotie / lion-head relief masks flanking belly sides (NO smooth balls!)
+- Delicate ornate twin carved dragon-pillar upright incense bridge posts (ref 13.jpg & 14.jpg)
+Local coords: origin at floor base (y = 0), total height ~1.62 m, cauldron diameter ~0.86 m.
 """
 import sys
 
@@ -17,65 +20,101 @@ from craft import Craft
 
 c = Craft()
 
-# 1. Three curved cabriole stand legs & lower cross stretcher ring (y = 0 .. 0.62)
+# UV zones (2 cols x 1 row): col 0 = oxidized antique bronze patina, col 1 = pale incense ash bed
+def z_bronze():
+    c.set_uv_zone(0, 0, cols=2, rows=1, pad=0.04)
+
+def z_ash():
+    c.set_uv_zone(1, 0, cols=2, rows=1, pad=0.04)
+
+
+z_bronze()
+
+# 1. Carved dark tripod stand with moulded collar apron & three cabriole beast legs (y = 0.0 .. 0.56)
 for k in range(3):
     ang = pi / 6 + 2 * pi * k / 3
     ca, sa = cos(ang), sin(ang)
     leg_pts = [
-        (0.32 * ca, 0.02, 0.32 * sa),
-        (0.28 * ca, 0.16, 0.28 * sa),
-        (0.30 * ca, 0.38, 0.30 * sa),
-        (0.35 * ca, 0.56, 0.35 * sa),
-        (0.32 * ca, 0.66, 0.32 * sa),
+        (0.35 * ca, 0.02, 0.35 * sa),
+        (0.31 * ca, 0.16, 0.31 * sa),
+        (0.32 * ca, 0.36, 0.32 * sa),
+        (0.37 * ca, 0.52, 0.37 * sa),
+        (0.33 * ca, 0.60, 0.33 * sa),
     ]
-    c.tube_path(leg_pts, [0.036, 0.030, 0.034, 0.044, 0.038], segs=8, cap_ends=True)
-    # Claw foot pad
-    c.ellipsoid(0.32 * ca, 0.025, 0.32 * sa, 0.048, 0.028, 0.048, segs=8, rings=4)
-    # Cross brace bar to center hub
-    c.tube_path([(0.29 * ca, 0.24, 0.29 * sa), (0.0, 0.24, 0.0)], 0.022, segs=6, cap_ends=True)
+    c.tube_path(leg_pts, [0.042, 0.034, 0.036, 0.048, 0.042], segs=7, cap_ends=True)
+    # Carved claw foot resting on floor
+    c.ellipsoid(0.35 * ca, 0.028, 0.35 * sa, 0.055, 0.030, 0.055, segs=7, rings=4)
+    # Cross stretcher bracing
+    c.tube_path([(0.32 * ca, 0.22, 0.32 * sa), (0.0, 0.22, 0.0)], 0.022, segs=6, cap_ends=True)
 
-# 2. Lathe-turned bellied brass cauldron body, tiered waist pedestal & flared lip rim (y = 0.58 .. 1.24)
-# Note: includes inner ash bowl depression at top so rim has authentic thickness!
+# 2. Broad, stately Qing bulbous cauldron body & stepped pedestal ring (y = 0.54 .. 1.18, ref 13.jpg & 14.jpg!)
 cauldron_prof = [
-    (0.58, 0.34),
-    (0.64, 0.38),
-    (0.70, 0.36),
-    (0.74, 0.31),
-    (0.78, 0.34),
-    (0.84, 0.30),
-    (0.90, 0.27),
-    (0.96, 0.35),
-    (1.04, 0.40),
-    (1.12, 0.38),
-    (1.17, 0.33),
-    (1.22, 0.37),
-    (1.25, 0.38),
-    (1.25, 0.31),
-    (1.16, 0.28),
-    (1.15, 0.02),
+    (0.54, 0.36),
+    (0.60, 0.40),
+    (0.66, 0.37),
+    (0.70, 0.32),
+    (0.75, 0.35),
+    (0.80, 0.31),
+    (0.86, 0.39),
+    (0.95, 0.45),
+    (1.03, 0.44),
+    (1.10, 0.37),
+    (1.15, 0.41),
+    (1.18, 0.42),
+    (1.18, 0.35),
+    (1.10, 0.33),
 ]
-c.lathe(cauldron_prof, u0=0.0, d0=0.0, segs=24)
+c.lathe(cauldron_prof, u0=0.0, d0=0.0, segs=22)
 
-# 3. Twin sculpted lion-head ear handles (獅耳) projecting at ±X sides of cauldron belly (ref 23_inner_view_2016.jpg)
+# Moulded relief collar ribs around cauldron waist
+for y_rib, r_rib in [(0.74, 0.36), (0.85, 0.40), (1.12, 0.39)]:
+    c.lathe([(y_rib - 0.015, r_rib - 0.01), (y_rib, r_rib + 0.012), (y_rib + 0.015, r_rib - 0.01)], segs=20)
+
+# 3. Sculpted Taotie / Lion-Head Relief Ears (獸面獅耳, ref 13.jpg & 14.jpg — flat-moulded carved masks, NOT round balls!)
 for s in (-1, 1):
-    # Main sculpted lion mask boss
-    c.ellipsoid(s * 0.42, 1.07, 0.0, 0.095, 0.11, 0.11, segs=10, rings=6)
-    # Curved jaw / ear ring below mask
-    ear_pts = [
-        (s * 0.40, 1.14, 0.0),
-        (s * 0.50, 1.09, 0.0),
-        (s * 0.50, 0.99, 0.0),
-        (s * 0.39, 0.96, 0.0),
+    # Carved lion-mask forehead, cheekbones & wide snout hugging the curved cauldron belly
+    c.ellipsoid(s * 0.43, 0.99, 0.0, 0.068, 0.115, 0.135, segs=8, rings=5)
+    c.ellipsoid(s * 0.46, 0.96, 0.0, 0.055, 0.065, 0.092, segs=7, rings=4)
+    # Brow ridges & ears framing the mask
+    for dz in (-1, 1):
+        c.ellipsoid(s * 0.44, 1.05, dz * 0.085, 0.038, 0.038, 0.044, segs=6, rings=3)
+    # Hanging bronze ring handle clenched in lion jaws
+    ring_pts = [
+        (s * 0.47, 0.94, -0.055),
+        (s * 0.50, 0.87, -0.048),
+        (s * 0.50, 0.83, 0.0),
+        (s * 0.50, 0.87, 0.048),
+        (s * 0.47, 0.94, 0.055),
     ]
-    c.tube_path(ear_pts, [0.036, 0.042, 0.038, 0.032], segs=8, cap_ends=True)
+    c.tube_path(ring_pts, 0.020, segs=6, cap_ends=True)
 
-# 4. Upright twin dragon-pillar incense bridge rising cleanly from rim (ref 23_inner_view_2016.jpg!)
+# 4. Ornate Carved Twin Dragon-Pillar Upright Incense Bridge (雕花雙龍立耳, ref 13.jpg & 14.jpg)
 for s in (-1, 1):
-    c.tube_path([(s * 0.22, 1.22, 0.0), (s * 0.22, 1.62, 0.0)], [0.026, 0.022], segs=8, cap_ends=True)
-    # Finial lion / pearl atop each post
-    c.ellipsoid(s * 0.22, 1.65, 0.0, 0.036, 0.042, 0.036, segs=8, rings=5)
-# Horizontal bridge rails between the two upright dragon posts
-c.tube_path([(-0.22, 1.46, 0.0), (0.22, 1.46, 0.0)], 0.018, segs=6, cap_ends=True)
-c.tube_path([(-0.22, 1.56, 0.0), (0.22, 1.56, 0.0)], 0.020, segs=6, cap_ends=True)
+    # Slender carved dragon column with curled dragon brackets & small lion finial atop
+    post_pts = [
+        (s * 0.21, 1.15, 0.0),
+        (s * 0.22, 1.32, 0.01),
+        (s * 0.20, 1.48, -0.01),
+        (s * 0.21, 1.62, 0.0),
+    ]
+    c.tube_path(post_pts, [0.024, 0.020, 0.019, 0.018], segs=6, cap_ends=True)
+    # Curled dragon relief fins clinging to each upright post
+    for fy in (1.28, 1.44):
+        c.ellipsoid(s * 0.25, fy, 0.0, 0.042, 0.055, 0.024, segs=6, rings=3)
+    # Miniature sculpted lion finial atop post
+    c.ellipsoid(s * 0.21, 1.66, 0.0, 0.030, 0.042, 0.030, segs=6, rings=4)
+# Ornate scrolled cross-bridge bars (curved rather than plain ladder rungs!)
+c.tube_path([(-0.21, 1.44, 0.0), (0.0, 1.47, 0.0), (0.21, 1.44, 0.0)], 0.013, segs=5)
+c.tube_path([(-0.21, 1.56, 0.0), (0.0, 1.59, 0.0), (0.21, 1.56, 0.0)], 0.014, segs=5)
 
-c.export("IncenseBurner", "manMoIncenseBurner", bevel=0.0, split_angle=0.58)
+# 5. Recessed Pale Incense Ash Mound filling the cauldron bowl (UV zone 1 = ash bed!)
+z_ash()
+ash_prof = [
+    (1.11, 0.345),
+    (1.135, 0.26),
+    (1.152, 0.14),
+    (1.160, 0.015),
+]
+c.lathe(ash_prof, u0=0.0, d0=0.0, segs=16)
+
+c.export("IncenseBurner", "manMoIncenseBurner", bevel=0.0, split_angle=0.60, uv=True)

@@ -4,7 +4,9 @@
 import assert from "node:assert/strict";
 import {readFile, readdir} from "node:fs/promises";
 import path from "node:path";
+import {fileURLToPath} from "node:url";
 import test from "node:test";
+import {shardOf, shards} from "./landmark-checks.mjs";
 import {lintRegistry, loadRegistry, propProblems, source, viewerLightProblems} from "./registry.mjs";
 import {atlasContext} from "./sandbox.mjs";
 
@@ -85,4 +87,14 @@ test("district specs are well formed",async()=>{
       assert(site.members.includes(id),`${name}.${table} names "${id}", which is not a member`);
     assert(typeof site.linkLabel==="string"&&site.linkLabel,`${name}.linkLabel is missing`);
   }
+});
+
+test("the landmark checks are dealt out once each, with one test file per shard",async()=>{
+  const places=await loadRegistry(),all=[...Array(shards).keys()];
+  assert.deepEqual(all.flatMap(shard=>shardOf(places,shard).map(place=>place.id)).sort(),places.map(place=>place.id).sort());
+  const here=fileURLToPath(new URL(".",import.meta.url));
+  const files=(await readdir(here)).filter(name=>/^landmarks-\d+\.test\.mjs$/.test(name));
+  const run=[];
+  for(const file of files) run.push(...[...(await readFile(path.join(here,file),"utf8")).matchAll(/checkLandmarks\((\d+)\)/g)].map(match=>Number(match[1])));
+  assert.deepEqual(run.sort((a,b)=>a-b),all,"tools/landmarks-<n>.test.mjs must run every shard in landmark-checks.mjs once");
 });

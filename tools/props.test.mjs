@@ -238,3 +238,21 @@ test("the banyan trunks from Blender decode, sit on the ground and carry their l
   }
   assert(names.size>=3,`16 seeds use only ${names.size} trunk variants`);
 });
+
+// three.js runs onBeforeCompile before it expands #include, so a replacement aimed at text inside
+// a chunk silently does nothing.
+test("leaf cards are lit the same on both faces",async()=>{
+  const ctx=await propsContext(),P=ctx.HK_PROPS,T=ctx.THREE;
+  for(const [name,group] of [["banyan",P.tree({species:"banyan",seed:1})],["topiary",P.topiary({form:"tree",seed:1})],["pot",P.topiary({form:"pot",seed:1})]]){
+    let leaves=0;
+    group.traverse(o=>{
+      if(!o.geometry?.attributes.card)return;
+      const {vertexShader,fragmentShader}=T.ShaderLib.standard,shader={vertexShader,fragmentShader,uniforms:{}};
+      o.material.onBeforeCompile(shader);
+      assert.match(shader.fragmentShader,/float faceDirection = 1\.0;/,`${name}: ${o.name}`);
+      assert.doesNotMatch(shader.fragmentShader,/#include <normal_fragment_begin>/);
+      leaves++;
+    });
+    assert(leaves>0,`${name} has no leaf cards`);
+  }
+});

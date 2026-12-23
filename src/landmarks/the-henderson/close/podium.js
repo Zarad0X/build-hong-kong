@@ -231,7 +231,7 @@ window.buildTheHendersonPodium = function({ T, hk, groups, mats, math, shared })
   }
 
   const ctx = { T, hk, groups, mats, math, shared, kit, m, steel, plain, put, box, bar, many, strip, run, rings, white, granite, kitRound, plaza, bridges, podium };
-  const parts = [window.buildTheHendersonLobby(ctx), window.buildTheHendersonBridges(ctx), window.buildTheHendersonPodiumPlanting(ctx)];
+  const parts = [window.buildTheHendersonGroundLobby(ctx), window.buildTheHendersonBridges(ctx), window.buildTheHendersonPodiumPlanting(ctx)];
   flush();
   return { setNight(isNight) { for (const part of parts) if (part && part.setNight) part.setNight(isNight); } };
 };

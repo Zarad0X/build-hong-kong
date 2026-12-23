@@ -2,7 +2,7 @@
 // stainless soffits above. Laid out from the photograph of 2024-09 taken on the south stairs
 // (22.279939, 114.161994, looking N 10 deg E): the drive comes in from Murray Road, passes west of the
 // lobby and turns round a cobbled circle in the south-west corner.
-window.buildTheHendersonLobby = function(ctx) {
+window.buildTheHendersonGroundLobby = function(ctx) {
   const { T, hk, groups, math, shared, kit, m, steel, plain, put, box, bar, many, strip } = ctx;
   const { plaza, podium } = groups, { smoothstep, tierSurfaceXY } = math, { reflections } = shared;
   const { path, loft, lines } = kit;

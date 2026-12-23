@@ -127,6 +127,10 @@
 
 [中環中心](https://zarad0x.github.io/build-hong-kong/?building=the-center)以 1:1 真實尺度重現皇后大道中 99 號由劉榮廣伍振民建築師事務所（DLN）設計、1998 年落成的 73 層 346 米全鋼結構八角星形摩天大樓。[皇后大道中主入口](https://zarad0x.github.io/build-hong-kong/?building=the-center&view=podium)與[懸挑倒錐幕牆](https://zarad0x.github.io/build-hong-kong/?building=the-center&view=corbel)呈現 12 支不鏽鋼巨柱、八組 K 形斜撐、點支拉索玻璃大堂與四向 45° 懸挑倒金字塔；[廣場水池與銅牛](https://zarad0x.github.io/build-hong-kong/?building=the-center&view=plaza)、[長發花園玻璃廳](https://zarad0x.github.io/build-hong-kong/?building=the-center&view=garden)與[階梯塔冠與塔尖](https://zarad0x.github.io/build-hong-kong/?building=the-center&view=crown)涵蓋梁巨廷 2012 年《雙牛》銅雕、296° 圓形拉索玻璃廳、54 米鋼構塔尖及[夜間霓虹燈帶](https://zarad0x.github.io/build-hong-kong/?building=the-center&view=night)。鋼構格構塔尖、45° 懸挑倒金字塔底錐、基座 K 形斜撐、梁巨廷《雙牛》鑄銅雕塑及圓形拉索玻璃廳結構單元（共 42 件實例）由 Blender 製作，近看地圖和單體均可見到。屋頂凹坑細部機電與德輔道中北段低層按航拍與對稱推算，不含地庫內部。見[製作筆記](../studio/landmarks/the-center.md)。
 
+## 恒基兆業大廈
+
+[恒基兆業大廈](https://zarad0x.github.io/build-hong-kong/?building=the-henderson)按 2025 年春夏的樣子重現美利道 2 號、由札哈·哈蒂建築事務所設計的 36 層曲面玻璃大樓。[落客處](https://zarad0x.github.io/build-hong-kong/?building=the-henderson&view=podium)有鏡面鋼天花和綠金色大堂，[東北入口](https://zarad0x.github.io/build-hong-kong/?building=the-henderson&view=north)的行人廊與門形支座是同一塊鋼殼；[三樓大堂](https://zarad0x.github.io/build-hong-kong/?building=the-henderson&view=lobby)放着 Jeff Koons《氣球天鵝（紅色）》，[琳寶徑花園](https://zarad0x.github.io/build-hong-kong/?building=the-henderson&view=garden)立有 Ned Kahn《呼吸之樹》。位置依地圖輪廓和航拍，細部按十八張有日期的照片逐張對照；氣球天鵝由 Blender 製作。總高按照片比例取街面以上約 185 米，發展商公佈的是 190 米。屋頂設備、東北門廳背面和大堂深處屬推定，不含地庫和辦公樓層裝修。見[製作筆記](../studio/landmarks/the-henderson.md)。
+
 ## 中環核心區
 
 [街區聯覽](https://zarad0x.github.io/build-hong-kong/?building=central) 把交易廣場、怡和大廈、國金二期、文華東方、終審法院、滙豐總行、中銀大廈、中國銀行大廈、長江集團中心、置地廣場、渣打銀行大廈、香港大會堂、聖約翰座堂、太子大廈、歷山大廈、遮打大廈、環球大廈、畢打行、會德豐大廈、中建大廈及華人行置於同一街道平面，可由機位列往返各單體。

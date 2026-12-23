@@ -5,10 +5,12 @@ import sys
 sys.dont_write_bytecode = True
 
 from pathlib import Path
+import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bronze_men import still, finish, man
 
+bpy.ops.wm.read_factory_settings(use_empty=True)
 # The physician: his right hand lies on that wrist, the left one points.
 man(0.34, -0.15, -0.44, -0.55, 0.03, (0, 1.246, 0.030),
     dict(wide=1.00, bend=still, seed=1.9, side=-1, round=True,

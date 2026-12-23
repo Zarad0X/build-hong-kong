@@ -361,6 +361,5 @@ def finish(name):
     write_mesh(mesh, "luiSengChun" + name, sys.argv[sys.argv.index("--") + 1], f"Lui Seng Chun. Generated from studio/tools/lui-seng-chun/{script}")
 
 
-bpy.ops.wm.read_factory_settings(use_empty=True)
 bow = lambda y: 0.42 * np.maximum(0.0, y - 0.60) ** 1.35
 still = lambda y: 0.03 * np.maximum(0.0, y - 0.60)

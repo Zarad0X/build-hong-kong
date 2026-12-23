@@ -5,10 +5,12 @@ import sys
 sys.dont_write_bytecode = True
 
 from pathlib import Path
+import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bronze_men import bow, finish, man
 
+bpy.ops.wm.read_factory_settings(use_empty=True)
 # The patient: his left arm reaches across to the other man's knee, palm up; the right hand is gathered at his chest.
 man(-0.36, 0.17, 0.80, 0.52, -0.02, (0, 1.228, bow(1.2) + 0.040),
     dict(wide=0.92, bend=bow, seed=0.35, side=1, round=False,

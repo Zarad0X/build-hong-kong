@@ -78,9 +78,9 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 curve = bpy.data.curves.new("LuiSengChunName", "CURVE")
 curve.dimensions = "2D"
 curve.fill_mode = "FRONT"
-curve.extrude = 0.018
-curve.bevel_depth = 0.011
-curve.offset = -0.009
+curve.extrude = 0.007
+curve.bevel_depth = 0.007
+curve.offset = -0.007
 curve.bevel_resolution = 1
 for ring in RINGS:
     line = curve.splines.new("POLY")
@@ -94,7 +94,7 @@ mesh = bpy.data.meshes.new_from_object(letters.evaluated_get(bpy.context.evaluat
 # Curve plane (x, y, z = out) to Blender's upright axes: (u, -d, y).
 for vertex in mesh.vertices:
     u, y, d = vertex.co
-    vertex.co = (u, -(d + 0.016), y)
+    vertex.co = (u, -(d + 0.012), y)
 solid = bpy.data.objects.new("LuiSengChunNameMesh", mesh)
 bpy.context.collection.objects.link(solid)
 split = solid.modifiers.new("EdgeSplit", "EDGE_SPLIT")

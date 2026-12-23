@@ -10,9 +10,9 @@ window.luiSengChunFacade=L=>{
   const prow=turn(1,0),lck=turn(0,1),mid=-4.345;
   {const[x,z]=xz(17.05,mid);emit(body,m.trim,mesh("ProwArch"),x,Y.cap,z,1,1,1,prow);}
   for(const y of[Y.b3,Y.b4])for(const[v,r]of[[-2.72-.29,prow],[-5.97+.29,prow+Math.PI]]){const[x,z]=xz(17.05,v);emit(body,m.trim,bracket,x,y,z,.86,.98,1.1,r);}
-  const letters=new T.MeshStandardMaterial({color:0x33383c,roughness:.62,metalness:.1});
+  const letters=new T.MeshStandardMaterial({color:0x454a52,roughness:.62,metalness:.1});
   L.shade(letters,"letters","outgoingLight*=.8+.5*hsValue(hkPos.xy*21.+hkPos.z*13.);");
-  for(const[u,v,r,panel,up,big]of[[17.12,mid,prow,panels[0],.27,.87],[7.02,.07,lck,panels[1],.46,1]]){
+  for(const[u,v,r,panel,up,big]of[[17.12,mid,prow,panels[0],.27,.87],[7.02,.07,lck,panels[1],.57,1]]){
     const[x,z]=xz(u,v);emit(roof,m.trim,panel,x,Y.r,z,1,1,1,r);
     emit(roof,letters,name,x,Y.r+up,z,big,big,1,r);
   }

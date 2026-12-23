@@ -51,7 +51,7 @@ window.luiSengChunShop=(L,{glyphs,SONG})=>{
     L.shade(x,key,`vec3 n=lsN,ray=hsRay(),r=reflect(ray,n);vec2 q=lsFace(hkPos,n);float up=.42+.38*n.y+.20*max(dot(n,normalize(vec3(-.3,.2,.6))),0.);
       float lamp=smoothstep(.62,.98,r.y+.10*(hsValue(q*6.)-.5))*.34+smoothstep(.80,.97,dot(r,normalize(vec3(-.45,.35,.75))))*.30;
       outgoingLight=diffuseColor.rgb*(.22+1.0*up)*(.92+.14*hsValue(hkPos.xy*13.+hkPos.z*9.))+vec3(${hi})*(lamp+.22*pow(1.-abs(dot(n,ray)),3.));`);return x;};
-  const urnMetal=metal("urn",0x514539,".36,.31,.25"),gilt=metal("gilt",0x6f5a42,".46,.38,.26"),figure=metal("figure",0x3b332d,".52,.46,.39");L.figureMetal=figure;
+  const urnMetal=metal("urn",0x514539,".36,.31,.25"),gilt=metal("gilt",0x6f5a42,".46,.38,.26"),figure=metal("figure",0x49423a,".60,.54,.47");L.figureMetal=figure;
   {const urn=mesh("TeaUrn"),dragon=mesh("UrnDragon"),band=glyphs(1280,512,(c,W,H)=>{
       c.fillStyle=c.strokeStyle="#76654f";[..."堂春生雷"].forEach((k,i)=>LT.glyph(c,k,180+i*250,290,170));
       // Fret of the neck: pairs of square hooks.

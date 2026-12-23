@@ -286,10 +286,16 @@ async function inspect(id){
   });
 
   if(stats) judge(place,stats,warnings,notes);
+  // Where the viewer model's triangles go, measured without the browser (tools/detail.mjs).
+  const {detailReport,detailProblems,readDetailBaseline,table}=await import("./detail.mjs");
+  const detail=await detailReport(place);
+  const spent=detailProblems(id,detail,await readDetailBaseline());
+  warnings.push(...spent.warnings);errors.push(...spent.problems);
   await writeFile(path.join(root,folder,"report.json"),JSON.stringify({id,version:reviewed,captured,stats,errors,warnings},null,2)+"\n");
 
   console.log(`\n${place.name} · ${place.english} (${id})\n`);
   for(const note of notes) console.log("  "+note);
+  console.log("\n"+table(detail).split("\n").map(row=>"  "+row).join("\n"));
   console.log(`\n  images  ${folder}/sheet.png (six orthographic views), map-top.png (straight down, north up), map-close.png (the map near the ground, neighbouring blocks hidden: compare it with viewer.png), map.png, map-phone.png, viewer.png, viewer-phone.png${(place.views??[]).length?", view-*.png":""}`);
   console.log("          Open them. Numbers cannot tell you whether it looks like the place.\n");
   for(const warning of warnings) console.log("  warn  "+warning);

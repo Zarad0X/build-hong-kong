@@ -6,6 +6,7 @@
 // - The distant model must stay within the map budget (tools/map-budget.json, see tools/budget.mjs).
 // - A larger close model over 600,000 triangles prints a warning (tools/budget.mjs); it never fails.
 // - The distant model's scenery ground must stay at street level (tools/terrain.mjs).
+// - The viewer model may not spend its triangles on tiny dense parts (tools/detail.mjs).
 // - Every map-tier script must be needed by the distant model. A script only the close models
 //   use (an interior, a statue, a large table of data) belongs in close/, where a visitor who
 //   never comes near does not download it.
@@ -14,11 +15,13 @@ import test from "node:test";
 import {loadRegistry} from "./registry.mjs";
 import {atlasContext, definedBy, measure, run} from "./sandbox.mjs";
 import {closeCost, closeWarnings, mapCost, overBudget, readBudget, sceneryOf} from "./budget.mjs";
+import {analyse, detailProblems, readDetailBaseline} from "./detail.mjs";
 import {raisedGround, readBaseline, terrainProblems} from "./terrain.mjs";
 
 const places=await loadRegistry();
 const budget=await readBudget(),scenery=sceneryOf(places);
 const terrain=await readBaseline();
+const detailBaseline=await readDetailBaseline();
 
 test("the map budget names only landmarks that exist",()=>{
   const ids=new Set(places.map(place=>place.id));
@@ -63,6 +66,10 @@ for(const place of places){
       assert(finite(close),`the ${detail??"viewer"} model is empty or has non-finite bounds`);
     }
     for(const line of closeWarnings(place.id,closeCost(ctx,place))) t.diagnostic(line);
+    // Triangles go to forms people see, not to tiny parts (tools/detail.mjs, docs/realism.md).
+    const {problems:waste,warnings}=detailProblems(place.id,analyse(ctx,ctx.buildHongKongLandmark(place.id)),detailBaseline);
+    for(const line of warnings) t.diagnostic(line);
+    assert.deepEqual(waste,[],waste.join("\n"));
   });
 }
 

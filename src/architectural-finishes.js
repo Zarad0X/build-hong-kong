@@ -130,6 +130,41 @@ window.makeHKFinishes=function(root,detail){
       outgoingLight*=k;
     `,{hkSize:{value:new T.Vector2(w,h)}},"uniform vec2 hkSize;");
   }
+  // Smooth value noise for the shaders below, and the surface normal in the landmark's own axes.
+  const local=`uniform mat4 hkLocal;
+    float hkHash(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+    float hkValue(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+      return mix(mix(hkHash(i),hkHash(i+vec2(1.,0.)),f.x),mix(hkHash(i+vec2(0.,1.)),hkHash(i+vec2(1.,1.)),f.x),f.y);}`;
+  const localNormal="normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz)";
+  // Roof tiles in courses down the slope: each tile rounded across, shadowed where the next
+  // course laps over it, and a little different in tone. Sizes in metres.
+  function tiles(m,width=.24,course=.3){
+    if(far)return;
+    shader(m,"hk-tiles",`
+      vec3 n=${localNormal};
+      vec3 down=vec3(n.x*n.y,n.y*n.y-1.,n.z*n.y);
+      down=length(down)>.05?normalize(down):vec3(0.,0.,1.);
+      vec3 along=normalize(cross(n,down));
+      vec2 q=vec2(dot(hkPos,along),dot(hkPos,down))/hkTile;
+      vec2 f=fract(q);
+      float k=(.86+.18*hkHash(floor(q))+.06*(hkValue(q*vec2(.15,.4))-.5))
+        *(.74+.26*sin(3.14159*f.x))*(1.-.38*smoothstep(.78,1.,f.y));
+      outgoingLight*=k;
+    `,{hkTile:{value:new T.Vector2(width,course)}},local+"uniform vec2 hkTile;");
+  }
+  // Paint and plaster that have lived outdoors: broad patches of tone, faint rain streaks and
+  // grime rising from the ground to `stain` metres.
+  function weathered(m,stain=1.2,patch=2.5){
+    if(far)return;
+    shader(m,"hk-weathered",`
+      vec3 n=abs(${localNormal});
+      vec2 p=n.y>.65?hkPos.xz:vec2(n.x>n.z?hkPos.z:hkPos.x,hkPos.y);
+      float k=(.93+.1*hkValue(p/hkWear.y)+.04*(hkValue(p*1.7)-.5))
+        *mix(.8,1.,smoothstep(0.,hkWear.x,hkPos.y))
+        *(1.-.07*smoothstep(.55,1.,hkValue(vec2(p.x*2.3,p.y*.08))));
+      outgoingLight*=k;
+    `,{hkWear:{value:new T.Vector2(stain,patch)}},local+"uniform vec2 hkWear;");
+  }
   let pad,fade;
   function contact(group,x,y,z,w,d,opacity=.55){
     if(far)return;
@@ -162,5 +197,5 @@ window.makeHKFinishes=function(root,detail){
       o.castShadow=o.receiveShadow=![].concat(o.material).some(m=>m.transparent||m.isMeshBasicMaterial);
     });
   }
-  return {far,atlas,toLocal,strength,shader,glass,satin,lettering,masonry,contact,spray,canvas,rng,finish};
+  return {far,atlas,toLocal,strength,shader,glass,satin,lettering,masonry,tiles,weathered,contact,spray,canvas,rng,finish};
 };

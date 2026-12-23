@@ -52,7 +52,7 @@
 
 已登記的地標可以比記錄多 10%（至少 2,000 面、5 次繪製、4 KB），小修改不用動預算。超出時，先把細節移到近景模型（`"mapExterior"`，腳本放 `close/`），它只在拉近時建，同一時間最多兩個。遠景確實需要時，用 `npm run budget -- --write <id>` 記下新數字，並在 PR 裏說明理由；預算檔的改動在 PR 的差異裏一眼可見。地標變輕了也可以這樣把預算降下來。
 
-近景模型（地圖近景 `"mapExterior"` 和單體）同一時間最多建兩三個，可以比遠景細得多，但拉近時手機要即時建好和畫出它。`npm test` 量兩者中較大的一個的三角面（實例逐個計），超過 60 萬只會提示、不會報錯：面數和還原度關係不大。看到提示時，先找可以改成實例、或近看也看不到的重複細節，把細節放到材質與紋理。`npm run budget` 的 close 欄列出這個數字。
+近景模型（地圖近景 `"mapExterior"` 和單體）同一時間最多建兩三個，可以比遠景細得多，但拉近時手機要即時建好和畫出它。`npm test` 量兩者中較大的一個的三角面（實例逐個計），超過 60 萬只會提示、不會報錯：面數和還原度關係不大。看到提示時，先找可以改成實例、或近看也看不到的重複細節，把細節放到材質與紋理（見[真實感](realism.md)）。`npm run budget` 的 close 欄列出這個數字。
 
 `scriptKB` 只計地標自己的資料夾；放進 `src/shared/` 的程式每位訪客都要下載，屬於共用程式，要在 PR 裏單獨說明（`npm run ready` 會把它列出來）。`npm run budget` 列出全部地標和總量。數字在 Node 裏量，不經瀏覽器；實際幀率還受畫面上可見的部分、細小構件的距離剔除和設備影響。
 
@@ -163,13 +163,15 @@
 | `hk.glass(name,material,amount,height,pitch)` | 讓一個材質成為會反射天際線的玻璃。`name` 在遠近兩版要一致 |
 | `hk.satin(material,weight)` | 拉絲金屬的柔和反光 |
 | `hk.masonry(material,width,height,type)` | 按米制排板的石材或磚面 |
+| `hk.tiles(material,width,course)` | 瓦面：按坡向分行，每塊有筒瓦的圓、搭接陰影和深淺差 |
+| `hk.weathered(material,stain,patch)` | 灰泥、油漆的舊痕：大片色差、雨痕、牆腳污漬 |
 | `hk.lettering(group,text,w,h,x,y,z,angle,color,font)` | 在指定位置加一塊標字 |
 | `hk.contact(group,x,y,z,w,d,opacity)` | 柱腳、牆根的接觸陰影 |
 | `hk.spray(seed,count)` | 一簇葉片幾何，用固定種子 |
 | `hk.canvas(w,h,paint)`、`hk.rng(seed)` | 繪製自己的貼圖，以及可重現的隨機數 |
 | `hk.finish()` | 建模結束時呼叫，統一設定陰影 |
 
-用法可參考 [`src/landmarks/bc/bc.js`](../src/landmarks/bc/bc.js) 和 [`src/landmarks/clock/clock.js`](../src/landmarks/clock/clock.js)。不用它也可以，直接用 `MeshStandardMaterial` 和自己畫的 canvas 貼圖。
+一個材質只能用 `masonry`、`tiles`、`weathered`、`glass`、`satin` 其中之一。怎樣分配面數和表面細節見[真實感從哪裏來](realism.md)。用法可參考 [`src/landmarks/bc/bc.js`](../src/landmarks/bc/bc.js) 和 [`src/landmarks/clock/clock.js`](../src/landmarks/clock/clock.js)。不用它也可以，直接用 `MeshStandardMaterial` 和自己畫的 canvas 貼圖。
 
 ## 地圖怎樣把模型放上去
 

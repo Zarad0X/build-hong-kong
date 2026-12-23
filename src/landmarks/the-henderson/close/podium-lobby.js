@@ -105,7 +105,7 @@ window.buildTheHendersonGroundLobby = function(ctx) {
     const q = wall.reduce((a, b) => Math.hypot(b.x - x, b.z - z) < Math.hypot(a.x - x, a.z - z) ? b : a);
     if ((x - q.x) * q.nx + (z - q.z) * q.nz < -0.7) lamps.push([x, 4.43, z]);
   }
-  many(new T.CylinderGeometry(0.06, 0.06, 0.02, 12), m.glow, lamps);
+  many(new T.CircleGeometry(0.06, 10).rotateX(Math.PI / 2).translate(0, -0.01, 0), m.glow, lamps);
   // Counters and benches cut from pale stone: rounded in plan and along every edge.
   const paleStone = shader("hd-lobby-stone", new T.MeshStandardMaterial({ color: 0xa9a49a, roughness: 0.35, side: T.DoubleSide }), `
     vec3 mn=hdAxis(inverseTransformDirection(normal,viewMatrix));

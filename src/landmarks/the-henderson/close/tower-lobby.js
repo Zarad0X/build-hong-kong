@@ -144,7 +144,7 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
     put(slab([...edge, ...rest], SOFFIT + 0.3), cream2);
     const lights = [];
     for (let z = -17; z <= 17; z += 2.2) for (const dx of [0.6, 2.7]) lights.push([bend(Math.min(z, 10)) + 1.6 - dx, z]);
-    const discs = new T.InstancedMesh(new T.CylinderGeometry(0.055, 0.055, 0.02, 12), warm, lights.length), at = new T.Matrix4();
+    const discs = new T.InstancedMesh(new T.CylinderGeometry(0.055, 0.055, 0.02, 8), warm, lights.length), at = new T.Matrix4();
     lights.forEach(([x, z], k) => discs.setMatrixAt(k, at.makeTranslation(x, SOFFIT - 0.005, z)));
     lobby.add(discs);
     // The upper landing's glass rail beside the escalators from the third floor.
@@ -176,8 +176,8 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
 
   // ---- Bulging metal columns: two shells that part at a deep groove on either side ----
   const columnGeo = (() => {
-    const n = 72, rows = [], vs = Array.from({ length: n + 1 }, (_, i) => i / n);
-    for (const v of steps(0, 1, 0.05)) {
+    const n = 56, rows = [], vs = Array.from({ length: n + 1 }, (_, i) => i / n);
+    for (const v of steps(0, 1, 0.1)) {
       const R = 0.93 + 0.30 * Math.sin(Math.PI * Math.min(1, 0.05 + v * 0.91)) ** 0.85;
       rows.push(vs.map(t => {
         const q = t * Math.PI * 2, c = Math.cos(q), w = Math.sin(q), groove = Math.min(Math.abs(t * 2 % 1 - 0.5), 1) * 2;
@@ -218,7 +218,7 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
     for (const side of [-1, 1]) {
       const z = side * (width / 2 + 0.16);
       const rail = line(0.95).getPoints(22), turn = (x, y, side) => Array.from({ length: 7 }, (_, k) => { const q = Math.PI * (k + 0.5) / 7; return V(x + side * 0.42 * Math.sin(q), y + 0.53 - 0.42 * Math.cos(q), 0); }), loop = turn(-1.5, 0, -1), loop2 = turn(run + 1.5, rise, 1).reverse();
-      mesh(new T.TubeGeometry(new T.CatmullRomCurve3([...loop, ...rail, ...loop2], false, "centripetal"), 130, 0.04, 8), black).position.z = z;
+      mesh(new T.TubeGeometry(new T.CatmullRomCurve3([...loop, ...rail, ...loop2], false, "centripetal"), 76, 0.04, 6), black).position.z = z;
       const base = line(0.1).getPoints(22), pos = [], skirt = [], idx = [];
       base.forEach((p, i) => { pos.push(p.x, p.y, 0, p.x, p.y + 0.85, 0); skirt.push(p.x, p.y - 1.05, 0, p.x, p.y + 0.02, 0); if (i) { const k = i * 2; idx.push(k - 2, k, k - 1, k - 1, k, k + 1); } });
       const panel = (data, mat, dz) => { const q = new T.BufferGeometry(); q.setAttribute("position", new T.Float32BufferAttribute(data, 3)); q.setIndex(idx); q.computeVertexNormals(); mesh(q, mat).position.z = z + dz; };
@@ -267,8 +267,8 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
     const m = (g, mat) => { const q = new T.Mesh(g, mat); swan.add(q); return q; };
     m(new T.LatheGeometry([[0, 0], [2.52, 0], [2.6, 0.04], [2.6, 0.36], [2.57, 0.43], [2.5, 0.46], [1.75, 0.462], [1.74, 0.456], [1.73, 0.462], [0, 0.462]].map(p => new T.Vector2(...p)), 72), white);
     // One balloon: a tube that swells quickly from a twisted knot and is squeezed at its far end.
-    const balloon = (pts, radius, { a = 0.18, b = 0.18, swell = 0.24, flat = 1, seg = 40 } = {}) => {
-      const curve = new T.CatmullRomCurve3(pts.map(p => V(...p)), false, "centripetal"), frames = curve.computeFrenetFrames(seg), rows = [], ns = 24;
+    const balloon = (pts, radius, { a = 0.18, b = 0.18, swell = 0.24, flat = 1, seg: fine = 40 } = {}) => {
+      const seg = Math.round(fine * 0.7), curve = new T.CatmullRomCurve3(pts.map(p => V(...p)), false, "centripetal"), frames = curve.computeFrenetFrames(seg), rows = [], ns = 18;
       for (let i = 0; i <= seg; i++) {
         const t = i / seg, c = curve.getPointAt(t), end = (d, low) => d >= swell ? 1 : low + (1 - low) * Math.sqrt(1 - (1 - d / swell) ** 2);
         const k = radius * Math.min(end(t, a), end(1 - t, b)) * (i === 0 || i === seg ? 0.02 : 1);
@@ -312,13 +312,13 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
   const tableStone = glsl(std(0x3c3432, 0.3), "hd-table-v1", "vec3 tp=hkPos*8.;float tn=hdValue(tp.xz+tp.y*vec2(.7,-.6))*.65+hdValue(tp.zx*2.7+tp.y*1.9)*.35;outgoingLight=mix(vec3(.022,.018,.017),vec3(.15,.135,.125),smoothstep(.5,.62,tn));");
   const tub = (() => {
     // Seat drum with a wrapping back that is highest behind the sitter.
-    const n = 56, cut = [[0.36, 0.05], [0.42, 0.06], [0.46, 0.12], [0.485, 0.24], [0.495, 0.40], [0.49, 0.8], [0.47, 0.97], [0.425, 1.03], [0.37, 1.0], [0.335, 0.9], [0.325, 0.6], [0.33, 0.42]];
+    const n = 36, cut = [[0.36, 0.05], [0.42, 0.06], [0.46, 0.12], [0.485, 0.24], [0.495, 0.40], [0.49, 0.8], [0.47, 0.97], [0.425, 1.03], [0.37, 1.0], [0.335, 0.9], [0.325, 0.6], [0.33, 0.42]];
     return sheetOf(Array.from({ length: n + 1 }, (_, i) => {
       const q = i / n * Math.PI * 2, back = 0.46 + 0.32 * T.MathUtils.smoothstep(-Math.cos(q), -0.45, 0.8);
       return cut.map(([k, h]) => [Math.cos(q) * k, h > 0.41 ? 0.40 + (back - 0.40) * (h - 0.4) / 0.6 : h, Math.sin(q) * k]);
     }));
   })();
-  const seat = new T.LatheGeometry([[0, 0.09], [0.24, 0.085], [0.32, 0.06], [0.345, 0.02], [0.345, -0.06]].reverse().map(p => new T.Vector2(...p)), 40), chairs = new Map();
+  const seat = new T.LatheGeometry([[0, 0.09], [0.24, 0.085], [0.32, 0.06], [0.345, 0.02], [0.345, -0.06]].reverse().map(p => new T.Vector2(...p)), 28), chairs = new Map();
   const chair = (x, z, face, mat, stretch = 1) => { if (!chairs.has(mat)) chairs.set(mat, []); chairs.get(mat).push([x, z, face, stretch]); };
   const place = (mat, geo, y) => {
     const list = chairs.get(mat), mesh = new T.InstancedMesh(geo, mat, list.length), o = new T.Object3D();
@@ -343,7 +343,7 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
         const ceiling = phi => [X + 0.35 + reach * Math.sin(phi) ** 0.62, top - 0.09 * scallop, zc - (w - 0.25 * Math.sin(phi)) * Math.sign(Math.cos(phi)) * Math.abs(Math.cos(phi)) ** 0.8];
         const leg = side => [[X + 0.2 + 0.16 * scallop, FLOOR, zc + side * w], [X + 0.2 + 0.16 * scallop, SOFFIT - 2.3, zc + side * w], [X + 0.22 + 0.15 * scallop, top - 1.0, zc + side * w], [X + 0.32 + 0.1 * scallop, top - 0.38, zc + side * w * 0.995], [X + 0.62, top - 0.10 - 0.05 * scallop, zc + side * w * 0.97]];
         pts.push(...leg(-1)); for (let k = 2; k <= 10; k++) pts.push(ceiling(Math.PI * k / 12)); pts.push(...leg(1).reverse());
-        return new T.CatmullRomCurve3(pts.map(p => V(...p)), false, "centripetal").getPoints(72).map(p => [p.x, p.y, p.z]);
+        return new T.CatmullRomCurve3(pts.map(p => V(...p)), false, "centripetal").getPoints(46).map(p => [p.x, p.y, p.z]);
       });
       put(sheetOf(rows, us), bronze);
       // The lift lobby behind the arch.
@@ -373,7 +373,7 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
     });
     for (let i = 0; i < 6; i++) {
       const shape = new T.Shape(blob((i + 1) / 6)); shape.holes.push(new T.Path(blob(i / 6)));
-      put(new T.ExtrudeGeometry(shape, { depth: 0.10, bevelEnabled: true, bevelSize: 0.035, bevelThickness: 0.05, bevelSegments: 2, curveSegments: 4 }).rotateY(Math.PI / 2), timber, X + 0.12 + i * 0.09, FLOOR + 2.25, -14);
+      put(new T.ExtrudeGeometry(shape, { depth: 0.10, bevelEnabled: true, bevelSize: 0.035, bevelThickness: 0.05, bevelSegments: 1, curveSegments: 4 }).rotateY(Math.PI / 2), timber, X + 0.12 + i * 0.09, FLOOR + 2.25, -14);
     }
     put(new T.ShapeGeometry(new T.Shape(blob(0.02))).rotateY(Math.PI / 2), std(0x2a2017, 0.7), X + 0.13, FLOOR + 2.25, -14);
     for (const y of [1.95, 2.4]) { put(new T.BoxGeometry(0.22, 0.03, 2.2), timber, X + 0.3, FLOOR + y, -14); put(new T.BoxGeometry(0.02, 0.02, 2.2), warm, X + 0.32, FLOOR + y - 0.03, -14); }

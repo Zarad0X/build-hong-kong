@@ -129,7 +129,7 @@ window.buildTheHendersonTower = function(kit) {
   add(tower, joinSheets(backing2), skyGarden, false);
 
   // ---- Pale metal frames round each petal: up one crease, over the rounded top, down the other ----
-  const frame = new T.MeshStandardMaterial({ color: 0x6b6c6e, roughness: 0.3, metalness: 0.6 });
+  const frame = new T.MeshStandardMaterial({ color: 0x6b6c6e, roughness: 0.3, metalness: 0.6, side: T.DoubleSide });
   reflections.steel(frame, { key: "plain", tint: [0.68, 0.665, 0.64], blur: 0.12, wave: 0 });
   const frames = [], glowing = [];
   function ribbon(path, half, proud, list) {
@@ -138,7 +138,7 @@ window.buildTheHendersonTower = function(kit) {
     path.forEach(([petal, piece, s, y, ds, dy], r) => {
       const w = petal.length / petal.panes, a = [s - ds * half / w, y - dy * half], b = [s + ds * half / w, y + dy * half];
       for (const [q, out] of [[a, -0.12], [a, proud], [b, proud], [b, -0.12]]) { g.pos.push(...petalPoint(petal, piece, q[0], q[1], out)); g.uv.push(0, 0); }
-      if (r) for (let c = 0; c < 3; c++) { const p = (r - 1) * 4 + c, q = p + 4; g.idx.push(p, p + 1, q, p + 1, q + 1, q, p, q, p + 1, p + 1, q, q + 1); }
+      if (r) for (let c = 0; c < 3; c++) { const p = (r - 1) * 4 + c, q = p + 4; g.idx.push(p, p + 1, q, p + 1, q + 1, q); }
     });
     list.push(g);
   }
@@ -196,7 +196,7 @@ window.buildTheHendersonTower = function(kit) {
   const parts = ["buildTheHendersonLobby", "buildTheHendersonRoof"].map(name => window[name]?.({ ...kit, glass, steps, add }));
 
   // ---- Night: light runs down the frames and round the rims ----
-  const glow = new T.MeshBasicMaterial({ color: 0xcfe6ff });
+  const glow = new T.MeshBasicMaterial({ color: 0xcfe6ff, side: T.DoubleSide });
   add(nightGroup, joinSheets(glowing), glow, false);
   return { setNight(on) { glass.night.value = on ? 1 : 0; for (const part of parts) part?.setNight?.(on); } };
 };

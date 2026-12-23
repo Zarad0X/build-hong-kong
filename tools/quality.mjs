@@ -91,14 +91,17 @@ export async function checkQuality(place){
   if(!needsReview(place.id,key))return null;
   const text=await read("studio/landmarks/"+place.id+".md");
   const probes=readReview(place,text,key);
-  if(needsMatch(place.id,key))readDiffs(text);
+  // The probes run even when the photo match has a problem, so one run reports both.
+  const problems=[];
+  if(needsMatch(place.id,key))try{readDiffs(text,key);}catch(err){problems.push(err.message);}
   const ctx=await atlasContext();
   await ctx.HK_LOADER.load(place.id,"map");
   await ctx.HK_LOADER.load(place.id,"close");
   for(const tier of ["mapExterior",undefined]){
     const model=ctx.buildHongKongLandmark(place.id,tier);
-    measureProbes(ctx.THREE,model,probes,tier??"viewer");
+    try{measureProbes(ctx.THREE,model,probes,tier??"viewer");}catch(err){problems.push(err.message);}
   }
+  assert(!problems.length,problems.join("\n  "));
   return probes.length;
 }
 export async function checkReviews(places){

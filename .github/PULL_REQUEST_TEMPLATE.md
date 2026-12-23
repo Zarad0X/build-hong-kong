@@ -14,19 +14,18 @@
 
 ## Photo match
 
-<!-- Paste the 差異清單 from studio/landmarks/<id>.md (npm run match -- <id> --note): the number of rounds, the date of the real state the model follows, and each difference with its severity and status. Say who reviewed it (not the builder). No photographs. -->
-
-Rounds: <!-- 對照輪數 -->
+<!-- npm run ready fills this in from the 差異清單 of studio/landmarks/<id>.md: rounds, model version, items not judged for want of photographs. Say who reviewed each round and how they were kept apart from the builder. No photographs. -->
 
 ## Checklist
 
 - [ ] Everything in the model traces to evidence listed in `studio/landmarks/<id>.md`; nothing was invented to fill a gap
 - [ ] The model was compared with real material from the same viewpoints, and the differences found are listed in the notes
-- [ ] An independent reviewer compared it with dated photographs (`npm run match`); no severe difference is open, and the 差異清單 and round count are above
+- [ ] An independent reviewer compared it with dated photographs (`npm run match`); every item of the [standard](../studio/QUALITY.md#通用標準) that applies passes on this version of the model, and fixes were confirmed by a reviewer, not the builder
 - [ ] Review signature parts, method choices and comparisons in the [hybrid workflow](../studio/HYBRID.md). For Blender assets include the version and local `npm run hybrid -- <id> --rebuild` result.
 - [ ] `npm run inspect -- <id>` reports no failures; `npm test`, `npm run studio -- check` and `npm run build` pass
 - [ ] No third-party photographs, drawings or meshes are committed or uploaded
 - [ ] Screenshots are attached to this pull request, not committed
 - [ ] Only `src/landmarks/<id>/`, `src/thumbs/<id>.png` and the associated notes, offline recipes and sources changed; any change to shared code is explained above
 - [ ] Scripts only the close-up or viewer use are in `src/landmarks/<id>/close/`
+- [ ] Every loosened limit that `npm run scope` lists (wider probe, higher budget, refreshed exemption) has its reason above
 - [ ] The distant model is within the map budget; if `tools/map-budget.json` changed, the reason is given above

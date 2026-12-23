@@ -1,15 +1,19 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/the-center/bronze_bulls.py -- src/landmarks/the-center/close/bronze-bulls.js
 Original reconstruction of Samues Leung's pair of cast-bronze water buffalo in the pool of The Center's
-Queen's Road Central plaza (中環中心). Proportions follow the side views in
+Queen's Road Central plaza (中環中心). The silhouettes were measured on the side views in
 File:HK Central The Center square pool May-2013.JPG and
 File:HK Central The Center 中環中心 square pool n OX sculpture Sep-2014.JPG:
-- heavy barrel bodies with a high hump over the shoulders, a deep chest and brisket, a broad rump;
-- thick necks carrying low, broad heads, and wide crescent horns sweeping out, back and up;
-- short, thick legs with knees and hocks; the front buffalo lifts its near foreleg mid-stride.
-The bodies are metaballs (smooth unions of ellipsoids and capsules), converted to a mesh and decimated;
-horns, ears and tails are lofted tubes. Surface texture (hammer marks, patina, rubbed highlights) is
-painted by the material in close/ground-floor.js, not modelled.
-Three.js output: origin on the top of the plinth, the buffalo face +Z, about 2.4 m nose to rump each.
+- deep barrel bodies whose belly hangs to knee height, a hump over the shoulders, a heavy brisket;
+- wedge-shaped heads: flat brow, straight nasal bridge, square muzzle, separate jaw and cheek;
+- crescent horns that leave the poll sideways, sweep up and close in again at the tips;
+- thick legs with clear elbows, knees, hocks and cloven hooves.
+The rear buffalo stands square with its head raised; the front one strides, looks back over its right
+shoulder and lifts its left foreleg high.
+Each body is a signed distance field (smooth unions of ellipsoids and round cones, with carved mouth,
+eye sockets and muscle grooves) meshed with OpenVDB and decimated, keeping more triangles in the head.
+Surface texture (hammer marks, patina, rubbed highlights) is painted by the material in
+close/ground-floor.js, not modelled.
+Three.js output: origin on the top of the plinth, the buffalo face +Z, about 2 m nose to rump each.
 """
 import sys
 sys.dont_write_bytecode = True
@@ -17,178 +21,333 @@ import math
 from pathlib import Path
 import bpy
 import bmesh
-from mathutils import Vector, Quaternion
+import numpy as np
+import openvdb
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from export_mesh import write_mesh
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
-# A lone metaball ellipsoid of radius 1 has semi-axes 0.555 x size (measured in Blender 5.2).
-K = 0.555
+STEP = 0.0125
+TARGET = 6500          # triangles per buffalo
+V = lambda *p: np.array(p, dtype=np.float32)
 
 
-def bl(p):
-    """Three.js (x right, y up, z forward) -> Blender (x, -z, y)."""
-    return Vector((p[0], -p[2], p[1]))
+def rot(yaw=0.0, pitch=0.0, roll=0.0):
+    """Columns are the local x, y, z axes. Yaw turns +z towards +x, pitch lowers +z, roll lifts +x."""
+    cy, sy, cp, sp, cr, sr = math.cos(yaw), math.sin(yaw), math.cos(pitch), math.sin(pitch), math.cos(roll), math.sin(roll)
+    ry = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
+    rx = np.array([[1, 0, 0], [0, cp, -sp], [0, sp, cp]])
+    rz = np.array([[cr, -sr, 0], [sr, cr, 0], [0, 0, 1]])
+    return (ry @ rx @ rz).astype(np.float32)
 
 
-class Buffalo:
-    def __init__(self, x, z, yaw_deg):
-        self.x, self.z = x, z
-        self.yaw = math.radians(yaw_deg)
-        self.mb = bpy.data.metaballs.new("buffalo")
-        self.mb.resolution = 0.024
-        self.mb.render_resolution = 0.024
-        self.mb.threshold = 0.6
-        self.tubes = []
+class Field:
+    """Distance field on a grid, x across, y up, z forward."""
+    lo, hi = V(-0.75, -0.04, -1.35), V(0.75, 2.0, 1.45)
 
-    def w(self, lx, ly, lz):
-        c, s = math.cos(self.yaw), math.sin(self.yaw)
-        return (self.x + lx * c + lz * s, ly, self.z - lx * s + lz * c)
+    def __init__(self):
+        n = np.ceil((self.hi - self.lo) / STEP).astype(int)
+        ax = [self.lo[i] + STEP * np.arange(n[i], dtype=np.float32) for i in range(3)]
+        self.ax = ax
+        self.d = np.full(tuple(n), 0.3, dtype=np.float32)
 
-    def ell(self, p, a, tilt=0.0, turn=0.0, stiff=2.0):
-        """Ellipsoid with semi-axes a=(x, y, z) in local metres, pitched by tilt (nose down +) and turned by turn."""
-        e = self.mb.elements.new()
-        e.type = 'ELLIPSOID'
-        e.co = bl(self.w(*p))
-        e.radius = 1.0
-        e.size_x, e.size_y, e.size_z = a[0] / K, a[2] / K, a[1] / K
-        e.stiffness = stiff
-        q = Quaternion((0, 0, 1), -(self.yaw + turn)) @ Quaternion((1, 0, 0), -tilt)
-        e.rotation = q
+    def _box(self, lo, hi, pad):
+        s = tuple(slice(max(0, int((lo[i] - pad - self.lo[i]) / STEP)), max(1, int((hi[i] + pad - self.lo[i]) / STEP) + 1)) for i in range(3))
+        x, y, z = (self.ax[i][s[i]] for i in range(3))
+        return s, x[:, None, None], y[None, :, None], z[None, None, :]
 
-    def cap(self, p0, p1, r, stiff=2.0):
-        """Capsule from p0 to p1 (local), surface radius r."""
-        a, b = bl(self.w(*p0)), bl(self.w(*p1))
-        d = b - a
-        e = self.mb.elements.new()
-        e.type = 'CAPSULE'
-        e.co = (a + b) * 0.5
-        e.radius = r / 0.57
-        e.size_x = max(d.length * 0.5 - r * 0.25, 0.001)
-        e.stiffness = stiff
-        e.rotation = Vector((1, 0, 0)).rotation_difference(d.normalized())
+    def _join(self, s, e, k, cut):
+        d = self.d[s]
+        if cut:
+            e = -e
+            h = np.clip(0.5 - 0.5 * (d - e) / k, 0, 1)
+            self.d[s] = d + (e - d) * h + k * h * (1 - h)
+        else:
+            h = np.clip(0.5 + 0.5 * (d - e) / k, 0, 1)
+            self.d[s] = d + (e - d) * h - k * h * (1 - h)
 
-    def tube(self, pts, radii, segs=10):
-        self.tubes.append(([Vector(bl(self.w(*p))) for p in pts], radii, segs))
+    def ell(self, c, r, m=None, k=0.05, cut=False):
+        c, r = V(*c), V(*r)
+        s, x, y, z = self._box(c - r.max(), c + r.max(), k + 0.06)
+        x, y, z = x - c[0], y - c[1], z - c[2]
+        if m is not None:
+            x, y, z = (m[0, i] * x + m[1, i] * y + m[2, i] * z for i in range(3))
+        k0 = np.sqrt((x / r[0]) ** 2 + (y / r[1]) ** 2 + (z / r[2]) ** 2)
+        k1 = np.sqrt((x / r[0] ** 2) ** 2 + (y / r[1] ** 2) ** 2 + (z / r[2] ** 2) ** 2) + 1e-6
+        self._join(s, k0 * (k0 - 1) / k1, k, cut)
 
-    def leg(self, hip, knee, ankle, hoof, r):
-        self.cap(hip, knee, r[0])
-        self.cap(knee, ankle, r[1])
-        self.cap(ankle, hoof, r[2])
-        self.ell((hoof[0], hoof[1] + 0.01, hoof[2] + 0.03), (0.055, 0.04, 0.07), stiff=2.0)
+    def cone(self, a, b, ra, rb, k=0.05, cut=False):
+        """Round cone from a (radius ra) to b (radius rb)."""
+        a, b = V(*a), V(*b)
+        r = max(ra, rb)
+        s, x, y, z = self._box(np.minimum(a, b) - r, np.maximum(a, b) + r, k + 0.06)
+        u = b - a
+        t = np.clip(((x - a[0]) * u[0] + (y - a[1]) * u[1] + (z - a[2]) * u[2]) / max(float(u @ u), 1e-8), 0, 1)
+        e = np.sqrt((x - a[0] - t * u[0]) ** 2 + (y - a[1] - t * u[1]) ** 2 + (z - a[2] - t * u[2]) ** 2) - (ra + (rb - ra) * t)
+        self._join(s, e, k, cut)
+
+    def sample(self, p):
+        """Trilinear lookup at points p."""
+        g = np.clip((p - self.lo) / STEP, 0, np.array(self.d.shape) - 1.001)
+        i = g.astype(int)
+        t = g - i
+        out = 0
+        for a in (0, 1):
+            for b in (0, 1):
+                for c in (0, 1):
+                    w = np.prod([t[:, k] if o else 1 - t[:, k] for k, o in enumerate((a, b, c))], axis=0)
+                    out = out + w * self.d[i[:, 0] + a, i[:, 1] + b, i[:, 2] + c]
+        return out
+
+    def chain(self, pts, k=0.03):
+        for (a, ra), (b, rb) in zip(pts, pts[1:]):
+            self.cone(a, b, ra, rb, k)
 
 
-def body(b, front_lift=False, head_drop=0.0, head_turn=0.0):
-    # Barrel: rump, flank, chest, and the hump over the withers (blending adds about a tenth).
-    b.ell((0, 1.05, -0.68), (0.36, 0.36, 0.34))
-    b.ell((0, 1.18, -0.84), (0.26, 0.18, 0.22))            # pin bones / tail head
-    b.ell((0, 0.98, -0.18), (0.42, 0.40, 0.48))
-    b.ell((0, 1.00, 0.32), (0.40, 0.44, 0.38))
-    b.ell((0, 1.32, 0.32), (0.26, 0.20, 0.36), tilt=-0.15)  # hump
-    b.ell((0, 1.24, -0.25), (0.30, 0.16, 0.55))             # back line
-    b.ell((0, 0.74, 0.56), (0.17, 0.20, 0.18))              # brisket
-    b.ell((0, 0.76, -0.10), (0.30, 0.16, 0.40))             # belly
-    # Shoulders and thighs bulge out of the barrel.
-    for side in (-1, 1):
-        b.ell((side * 0.24, 0.94, 0.44), (0.14, 0.30, 0.22))
-        b.ell((side * 0.23, 0.90, -0.72), (0.16, 0.32, 0.26))
-    # Neck and head: low, long-faced, slightly turned.
-    hd, ht = head_drop, head_turn
-    b.ell((ht * 0.2, 1.12 - hd * 0.4, 0.80), (0.23, 0.28, 0.28), tilt=0.5)
-    b.ell((ht * 0.48, 0.98 - hd, 1.17), (0.15, 0.16, 0.32), tilt=0.95, turn=ht, stiff=2.2)
-    b.ell((ht * 0.55, 0.82 - hd, 1.33), (0.13, 0.095, 0.12), tilt=1.0, turn=ht, stiff=2.2)    # muzzle, broad and flat
-    b.ell((ht * 0.4, 1.19 - hd, 1.06), (0.15, 0.10, 0.11), turn=ht, stiff=2.6)              # poll
-    b.ell((ht * 0.1, 0.84 - hd * 0.5, 0.74), (0.10, 0.16, 0.16), tilt=0.3)                 # dewlap
-    # Legs: front pair under the shoulders, hind pair under the thighs.
-    fl = 0.16 if front_lift else 0.0
-    fr, hr = (0.11, 0.062, 0.05), (0.12, 0.062, 0.05)
-    b.leg((-0.24, 0.85, 0.46), (-0.25, 0.48, 0.52), (-0.25, 0.18, 0.54), (-0.25, 0.04, 0.56), fr)
-    if front_lift:
-        # Near foreleg lifted: knee forward and up, cannon folded back, hoof clear of the plinth.
-        b.leg((0.24, 0.85, 0.44), (0.25, 0.60, 0.70), (0.25, 0.40, 0.60), (0.25, 0.30, 0.52), fr)
+def smooth_path(pts, n):
+    """Catmull-Rom through rows of [x, y, z, radius]."""
+    p = np.array([pts[0]] + list(pts) + [pts[-1]], dtype=np.float64)
+    out = []
+    for i in range(n + 1):
+        t = i / n * (len(pts) - 1)
+        j = min(int(t), len(pts) - 2)
+        f = t - j
+        a, b, c, d = p[j], p[j + 1], p[j + 2], p[j + 3]
+        q = 0.5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (3 * b - a - 3 * c + d) * f ** 3)
+        out.append((q[:3], max(float(q[3]), 0.007)))
+    return out
+
+
+def leg(f, pts, hoof_dir, hind=False):
+    """pts: shoulder/hip, elbow/stifle, knee/hock, fetlock, hoof centre (x, y, z)."""
+    a, b, c, d, h = [V(*p) for p in pts]
+    if hind:
+        f.cone(a, b, 0.19, 0.145, 0.07)
+        f.cone(b, c, 0.135, 0.078, 0.05)
+        f.cone(c + V(0, 0.045, -0.045), c + V(0, -0.06, -0.005), 0.05, 0.062, 0.025)    # point of the hock
+        f.ell((a + b) / 2 + V(math.copysign(0.07, a[0]), 0.02, 0.03), (0.075, 0.17, 0.07), k=0.025)
+        f.ell((a + b) / 2 + V(math.copysign(0.07, a[0]), 0.0, -0.11), (0.06, 0.18, 0.06), k=0.025)
     else:
-        b.leg((0.24, 0.85, 0.42), (0.25, 0.48, 0.38), (0.25, 0.18, 0.34), (0.25, 0.04, 0.32), fr)
-    b.leg((-0.23, 0.82, -0.76), (-0.24, 0.48, -0.92), (-0.24, 0.22, -0.84), (-0.24, 0.04, -0.82), hr)
-    b.leg((0.23, 0.82, -0.70), (0.24, 0.48, -0.74 - fl), (0.24, 0.22, -0.64 - fl), (0.24, 0.04, -0.62 - fl), hr)
-    # Crescent horns: out from the poll, back, then up and in at the tips.
-    for side in (-1, 1):
-        hx, hy, hz = ht * 0.4 + side * 0.12, 1.22 - hd, 1.06
-        pts, radii = [], []
-        for i in range(14):
-            t = i / 13
-            ang = t * math.pi
-            out = 0.06 + 0.40 * math.sin(ang * 0.8)
-            back = -0.58 * (1 - math.cos(ang * 0.85)) * 0.6
-            up = 0.02 + 0.38 * t ** 1.6
-            pts.append((hx + side * out, hy + up, hz + back))
-            radii.append(0.105 * (1 - t) ** 0.8 + 0.008)
-        b.tube(pts, radii, 12)
-        # Ear, below and behind the horn base.
-        b.tube([(hx + side * 0.04, hy - 0.09, hz - 0.03), (hx + side * 0.17, hy - 0.14, hz - 0.06),
-                (hx + side * 0.26, hy - 0.16, hz - 0.09)], [0.04, 0.05, 0.01], 8)
-    # Tail hanging from the tail head to the hocks, with a switch.
-    tail = [(0.0, 1.18, -0.98), (0.02, 1.06, -1.07), (0.04, 0.82, -1.09), (0.05, 0.56, -1.06), (0.05, 0.38, -1.03), (0.05, 0.28, -1.01)]
-    b.tube(tail, [0.045, 0.035, 0.028, 0.026, 0.04, 0.01], 8)
+        f.cone(a, b, 0.165, 0.13, 0.07)
+        f.cone(b, c, 0.125, 0.086, 0.05)
+        f.ell((b * 0.7 + c * 0.3) + V(math.copysign(0.045, a[0]), 0, 0.045), (0.05, 0.12, 0.05), k=0.03)  # forearm
+        f.ell(c + V(0, 0.005, 0.02), (0.088, 0.088, 0.085), k=0.02)                    # knee
+    f.cone(c, d, 0.074, 0.062, 0.03)
+    f.cone(c * 0.85 + d * 0.15 + V(0, 0, -0.03), d + V(0, 0, -0.03), 0.034, 0.034, 0.02)   # tendon
+    f.ell(d, (0.079, 0.062, 0.08), k=0.02)                                             # fetlock
+    f.cone(d, h, 0.062, 0.078, 0.02)
+    q = V(*hoof_dir)
+    q = q / np.linalg.norm(q)
+    side = np.cross(V(0, 1, 0), q) if abs(q[1]) < 0.9 else V(1, 0, 0)
+    side = side / np.linalg.norm(side)
+    for s in (-1, 1):                                                                  # cloven hoof, flat underneath
+        f.cone(h + side * 0.036 * s + (d - h) * 0.75, h + side * 0.05 * s + q * 0.045 - (d - h) * 0.15, 0.052, 0.078, 0.012)
 
 
-def loft(bm, pts, radii, segs):
-    rings = []
-    for i, p in enumerate(pts):
-        t = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
-        ref = Vector((0, 0, 1)) if abs(t.z) < 0.9 else Vector((1, 0, 0))
-        u = t.cross(ref).normalized()
-        v = u.cross(t).normalized()
-        rings.append([bm.verts.new(p + (u * math.cos(2 * math.pi * k / segs) + v * math.sin(2 * math.pi * k / segs)) * radii[i])
-                      for k in range(segs)])
-    for a, c in zip(rings, rings[1:]):
-        for k in range(segs):
-            bm.faces.new((a[k], a[(k + 1) % segs], c[(k + 1) % segs], c[k]))
-    bm.faces.new(list(reversed(rings[0])))
-    bm.faces.new(rings[-1])
+def head(f, poll, yaw, pitch, horn_roll=0.0, size=1.18):
+    """Skull frame: origin at the poll, z along the face to the muzzle, y out of the brow."""
+    m = rot(yaw, pitch)
+    p0 = V(*poll)
+    at = lambda x, y, z: p0 + m @ (V(x, y, z) * size)
+    ell = lambda c, r, k, cut=False: f.ell(at(*c), tuple(v * size for v in r), m, k, cut)
+    cone = lambda a, b, ra, rb, k, cut=False: f.cone(at(*a), at(*b), ra * size, rb * size, k, cut)
+    f.face = at(0, -0.06, 0.36)
+    ell((0, -0.04, 0.02), (0.135, 0.14, 0.15), 0.05)                                   # cranium
+    ell((0, 0.055, 0.045), (0.112, 0.055, 0.125), 0.025)                               # flat brow and its curls
+    cone((0, -0.02, 0.13), (0, -0.05, 0.40), 0.106, 0.084, 0.03)                       # nasal bridge
+    ell((0, 0.034, 0.27), (0.042, 0.032, 0.17), 0.025)                                 # ridge along it
+    cone((-0.05, -0.062, 0.45), (0.05, -0.062, 0.45), 0.082, 0.082, 0.025)             # muzzle pad, broad and blunt
+    cone((0, -0.155, 0.06), (0, -0.155, 0.40), 0.088, 0.066, 0.04)                     # lower jaw
+    ell((0, -0.172, 0.435), (0.08, 0.042, 0.075), 0.02)                                # chin
+    for s in (-1, 1):
+        ell((s * 0.088, -0.11, 0.09), (0.056, 0.11, 0.125), 0.025)                     # cheek
+        ell((s * 0.104, 0.022, 0.155), (0.036, 0.026, 0.07), 0.035)                    # brow ridge
+        ell((s * 0.092, -0.06, 0.25), (0.03, 0.024, 0.08), 0.025)                      # cheekbone
+        ell((s * 0.14, -0.022, 0.172), (0.03, 0.03, 0.05), 0.014, True)                # socket
+        ell((s * 0.112, -0.022, 0.172), (0.028, 0.024, 0.034), 0.004)                  # eye
+        ell((s * 0.066, -0.03, 0.497), (0.038, 0.036, 0.042), 0.03)                    # nostril wing
+        ell((s * 0.078, -0.03, 0.54), (0.026, 0.02, 0.034), 0.008, True)              # nostril
+        cone((s * 0.112, -0.142, 0.36), (s * 0.085, -0.136, 0.50), 0.008, 0.012, 0.01, True)   # mouth
+    cone((-0.08, -0.136, 0.525), (0.08, -0.136, 0.528), 0.012, 0.012, 0.01, True)
+    # Crescent horns and drooping ears follow the turn of the head but stay upright.
+    h = rot(yaw, pitch * 0.25, horn_roll)
+    q0 = p0 + m @ V(0, 0.01, -0.01)
+    for s in (-1, 1):
+        crescent = [(0.05, -0.03, 0.0, 0.09), (0.19, -0.07, -0.04, 0.09), (0.33, -0.055, -0.09, 0.08),
+                    (0.43, 0.025, -0.12, 0.066), (0.465, 0.13, -0.12, 0.052), (0.43, 0.235, -0.095, 0.037),
+                    (0.395, 0.31, -0.07, 0.024), (0.39, 0.37, -0.05, 0.011)]
+        pts = [(q0 + h @ V(s * x, y, z), r) for (x, y, z), r in smooth_path(crescent, 20)]
+        f.chain(pts, 0.012)
+        f.chain([(q0 + h @ V(s * 0.13, -0.14, -0.03), 0.034), (q0 + h @ V(s * 0.23, -0.175, -0.05), 0.042),
+                 (q0 + h @ V(s * 0.32, -0.205, -0.055), 0.014)], 0.012)
 
 
-def build(b):
-    ob = bpy.data.objects.new("b", b.mb)
-    bpy.context.collection.objects.link(ob)
-    dg = bpy.context.evaluated_depsgraph_get()
-    me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+def torso(f):
+    f.ell((0, 0.885, -0.08), (0.37, 0.475, 0.68), k=0.05)                              # barrel, belly at knee height
+    f.ell((0, 0.96, -0.56), (0.31, 0.35, 0.33), k=0.1)                                 # croup
+    f.ell((0, 0.91, 0.42), (0.34, 0.46, 0.38), k=0.1)                                  # chest
+    f.ell((0, 1.25, 0.22), (0.18, 0.21, 0.34), k=0.12)                                 # hump over the withers
+    f.cone((0, 1.23, -0.68), (0, 1.27, 0.05), 0.08, 0.08, 0.1)                         # spine
+    f.ell((0, 0.64, 0.58), (0.17, 0.21, 0.24), k=0.08)                                 # brisket
+    for s in (-1, 1):
+        f.ell((s * 0.2, 1.05, 0.33), (0.14, 0.3, 0.14), rot(0, -0.3), 0.05)          # shoulder blade
+        f.ell((s * 0.27, 0.96, 0.12), (0.1, 0.2, 0.085), rot(0, -0.35), 0.05)          # muscle behind it
+        f.ell((s * 0.29, 0.80, 0.27), (0.1, 0.16, 0.13), k=0.025)                      # triceps
+        f.ell((s * 0.26, 0.80, 0.56), (0.11, 0.16, 0.12), k=0.03)                      # point of the shoulder
+        f.ell((s * 0.22, 0.92, -0.62), (0.14, 0.29, 0.2), rot(0, 0.2), 0.03)           # thigh
+        f.ell((s * 0.27, 1.02, -0.52), (0.09, 0.14, 0.09), rot(0, 0.5), 0.025)
+        f.ell((s * 0.25, 1.0, -0.74), (0.08, 0.17, 0.08), rot(0, 0.2), 0.025)
+        f.ell((s * 0.18, 1.18, -0.54), (0.1, 0.075, 0.12), k=0.03)                     # hip bone
+        f.ell((s * 0.25, 0.74, -0.45), (0.075, 0.18, 0.1), k=0.06)                    # stifle fold
+        f.cone((s * 0.43, 1.12, 0.02), (s * 0.43, 0.68, 0.06), 0.045, 0.035, 0.06, True)     # behind the shoulder
+        f.cone((s * 0.43, 1.10, -0.36), (s * 0.43, 0.72, -0.31), 0.05, 0.035, 0.06, True)    # flank hollow
+    f.ell((0, 0.45, -0.40), (0.065, 0.08, 0.11), k=0.04)
+
+
+def rear(f):
+    """Left in the photographs: standing square, head raised and turned a little to the viewer."""
+    torso(f)
+    poll, yaw, pitch = (-0.13, 1.475, 0.74), -0.6, 0.3
+    f.cone((0, 1.05, 0.42), (-0.10, 1.29, 0.74), 0.33, 0.185, 0.1)
+    f.cone((0, 0.86, 0.55), (-0.11, 1.17, 0.80), 0.22, 0.11, 0.08)
+    f.ell((-0.04, 0.80, 0.72), (0.07, 0.24, 0.13), rot(0, -0.3), 0.07)
+    head(f, poll, yaw, pitch)
+    leg(f, [(-0.22, 0.85, 0.36), (-0.23, 0.60, 0.27), (-0.23, 0.35, 0.30), (-0.23, 0.13, 0.32), (-0.23, 0.052, 0.35)], (0, 0, 1))
+    leg(f, [(0.22, 0.85, 0.42), (0.22, 0.60, 0.40), (0.22, 0.35, 0.44), (0.22, 0.13, 0.42), (0.22, 0.052, 0.46)], (0, 0, 1))
+    leg(f, [(-0.20, 0.86, -0.62), (-0.22, 0.62, -0.64), (-0.22, 0.38, -0.80), (-0.22, 0.13, -0.79), (-0.22, 0.052, -0.75)], (0, 0, 1), True)
+    leg(f, [(0.20, 0.86, -0.56), (0.21, 0.62, -0.44), (0.21, 0.38, -0.46), (0.21, 0.13, -0.32), (0.21, 0.052, -0.27)], (0, 0, 1), True)
+    tail = [(0, 1.17, -0.80, 0.05), (0, 1.04, -0.92, 0.036), (-0.02, 0.92, -0.98, 0.028), (-0.03, 0.93, -1.08, 0.026),
+            (-0.04, 1.02, -1.16, 0.04), (-0.05, 1.02, -1.22, 0.012)]
+    f.chain(smooth_path(tail, 16), 0.012)
+
+
+def front(f):
+    """Right in the photographs: striding, head turned back to the viewer, left foreleg lifted."""
+    torso(f)
+    poll, yaw, pitch = (-0.17, 1.485, 0.66), -2.2, 0.28
+    f.cone((0, 1.02, 0.46), (-0.06, 1.27, 0.68), 0.34, 0.2, 0.1)
+    f.cone((0, 0.80, 0.60), (-0.12, 1.14, 0.70), 0.23, 0.13, 0.08)
+    f.ell((-0.02, 0.74, 0.76), (0.08, 0.24, 0.1), rot(0, -0.2), 0.07)
+    head(f, poll, yaw, pitch)
+    leg(f, [(-0.22, 0.85, 0.36), (-0.23, 0.60, 0.33), (-0.23, 0.36, 0.41), (-0.23, 0.14, 0.51), (-0.23, 0.052, 0.55)], (0, 0, 1))
+    # Lifted: forearm forward to a high knee, cannon folded back, hoof hanging behind it.
+    leg(f, [(0.18, 0.85, 0.50), (0.17, 0.76, 0.74), (0.14, 0.58, 0.96), (0.11, 0.35, 0.78), (0.10, 0.27, 0.67)], (0, -0.55, -0.8))
+    leg(f, [(-0.20, 0.86, -0.62), (-0.22, 0.62, -0.70), (-0.22, 0.36, -0.90), (-0.22, 0.14, -0.96), (-0.22, 0.052, -0.94)], (0, 0, 1), True)
+    leg(f, [(0.20, 0.86, -0.54), (0.21, 0.62, -0.40), (0.21, 0.38, -0.40), (0.21, 0.14, -0.22), (0.21, 0.052, -0.16)], (0, 0, 1), True)
+    tail = [(0, 1.14, -0.80, 0.05), (0.01, 1.0, -0.94, 0.036), (0.03, 0.97, -1.06, 0.028), (0.05, 1.03, -1.17, 0.028),
+            (0.06, 1.07, -1.25, 0.036), (0.06, 1.06, -1.30, 0.012)]
+    f.chain(smooth_path(tail, 16), 0.012)
+
+
+def lumps(f, seed):
+    """The modelled clay shows as shallow uneven planes over the muscles."""
+    r = np.random.default_rng(seed)
+    x, y, z = f.ax[0][:, None, None], f.ax[1][None, :, None], f.ax[2][None, None, :]
+    n = np.zeros_like(f.d)
+    for _ in range(26):
+        a = r.normal(size=3)
+        a = a / np.linalg.norm(a) * r.uniform(12, 44)
+        n += np.sin(a[0] * x + a[1] * y + a[2] * z + r.uniform(0, 6.3)).astype(np.float32)
+    body = np.clip((y - 0.45) * 5, 0, 1) * np.clip((1.36 - y) * 6, 0, 1) * np.clip((0.7 - z) * 6, 0, 1)
+    c = f.face
+    body = body * np.clip((np.sqrt((x - c[0]) ** 2 + (y - c[1]) ** 2 + (z - c[2]) ** 2) - 0.34) * 8, 0, 1)
+    f.d += 0.0026 * n * body
+    np.maximum(f.d, -y, out=f.d)                  # the hooves stand on the plinth
+
+
+def build(pose, seed, x, z, yaw):
+    f = Field()
+    pose(f)
+    lumps(f, seed)
+    grid = openvdb.FloatGrid(0.3)
+    grid.copyFromArray(f.d)
+    pts, tris, quads = grid.convertToPolygons(0.0, 0.0)
+    pts = pts * STEP + f.lo
+    m = rot(yaw)
+    keep_head = pts[:, 1] > 1.12
+    keep_head &= pts[:, 2] > 0.25
+    face = keep_head & (np.linalg.norm(pts - f.face, axis=1) < 0.27)
+    pts = pts @ m.T + V(x, 0, z)
+    me = bpy.data.meshes.new("buffalo")
+    # Three.js (x, y up, z) -> Blender (x, -z, y); OpenVDB winds inwards for a mesh.
+    me.from_pydata([(p[0], -p[2], p[1]) for p in pts.tolist()], [], [t[::-1] for t in quads.tolist()] + [t[::-1] for t in tris.tolist()])
     bm = bmesh.new()
     bm.from_mesh(me)
-    for pts, radii, segs in b.tubes:
-        loft(bm, pts, radii, segs)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    bm.verts.ensure_lookup_table()
+    seen, best = set(), []
+    for v in bm.verts:
+        if v in seen:
+            continue
+        part, stack = [], [v]
+        seen.add(v)
+        while stack:
+            w = stack.pop()
+            part.append(w)
+            for e in w.link_edges:
+                o = e.other_vert(w)
+                if o not in seen:
+                    seen.add(o)
+                    stack.append(o)
+        if len(part) > len(best):
+            best = part
+    live = set(best)
+    if bm.calc_volume(signed=True) < 0:
+        bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+    ob = bpy.data.objects.new("buffalo", me)
+    bpy.context.collection.objects.link(ob)
+    drop = [v for v in bm.verts if v not in live]
+    if len(drop) > 0.01 * len(bm.verts):
+        raise ValueError(f"{len(drop)} loose vertices: a part does not touch the body")
+    bmesh.ops.delete(bm, geom=drop, context='VERTS')      # tiny closed pockets inside the union
+    mask = bm.verts.layers.int.new("head")
+    for i, v in enumerate(list(bm.verts)):
+        v[mask] = int(keep_head[v.index]) + int(face[v.index])
+    bm.verts.index_update()
+    head_ids = [v.index for v in bm.verts if v[mask] == 1]
+    face_ids = [v.index for v in bm.verts if v[mask] == 2]
+    bm.verts.layers.int.remove(mask)
     bm.to_mesh(me)
     bm.free()
+    group = ob.vertex_groups.new(name="head")
+    group.add(list(range(len(me.vertices))), 1.0, 'REPLACE')
+    group.add(head_ids, 0.55, 'REPLACE')
+    group.add(face_ids, 0.3, 'REPLACE')          # collapsed later than the body
+    dec = ob.modifiers.new("decimate", 'DECIMATE')
+    dec.vertex_group = "head"
+    dec.vertex_group_factor = 1.0
+    dec.ratio = TARGET / len(me.polygons)
+    dg = bpy.context.evaluated_depsgraph_get()
+    out = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    # The full-resolution field gives the decimated mesh its normals, so folds and lids still shade.
+    co = np.array([v.co for v in out.vertices])
+    q = (np.stack([co[:, 0], co[:, 2], -co[:, 1]], 1) - V(x, 0, z)) @ m
+    n = np.stack([f.sample(q + e) - f.sample(q - e) for e in np.eye(3) * STEP], 1) @ m.T
+    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-6)
+    out.shade_smooth()
+    out.normals_split_custom_set_from_vertices([(a, -c, b) for a, b, c in n.tolist()])
     bpy.data.objects.remove(ob)
-    return me
+    print("buffalo", len(me.polygons), "->", len(out.polygons))
+    return out
 
 
-front = Buffalo(0.42, 1.20, -6.0)
-body(front, front_lift=True, head_drop=0.06, head_turn=-0.25)
-rear = Buffalo(-0.42, -1.15, 8.0)
-body(rear, head_drop=0.0, head_turn=0.15)
-
-meshes = [build(front), build(rear)]
-bm = bmesh.new()
-for me in meshes:
-    bm.from_mesh(me)
-merged = bpy.data.meshes.new("TheCenterBronzeBulls")
-bm.to_mesh(merged)
-bm.free()
-obj = bpy.data.objects.new("TheCenterBronzeBulls", merged)
-bpy.context.collection.objects.link(obj)
-dec = obj.modifiers.new("decimate", 'DECIMATE')
-target = 12000
-dg = bpy.context.evaluated_depsgraph_get()
-tris = sum(len(p.vertices) - 2 for p in merged.polygons)
-dec.ratio = min(1.0, target / max(tris, 1))
-dg.update()
-final = bpy.data.meshes.new_from_object(obj.evaluated_get(dg))
+pair = [build(front, 5, 0.12, 1.0, 0.0), build(rear, 9, -0.16, -0.92, 0.0)]
+objs = []
+for me in pair:
+    ob = bpy.data.objects.new("buffalo", me)
+    bpy.context.collection.objects.link(ob)
+    objs.append(ob)
+with bpy.context.temp_override(active_object=objs[0], selected_editable_objects=objs):
+    bpy.ops.object.join()
+merged = objs[0].data
+merged.name = "TheCenterBronzeBulls"
 
 write_mesh(
-    final,
+    merged,
     "theCenterBronzeBulls",
     sys.argv[sys.argv.index("--") + 1],
     "Original Blender reconstruction of Samues Leung's bronze water buffalo pair at The Center (0.1 mm units).",
+    normals=True,
 )

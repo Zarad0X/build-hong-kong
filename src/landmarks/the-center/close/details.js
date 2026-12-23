@@ -50,7 +50,7 @@ window.buildTheCenterCloseDetails = function(ctx) {
   // =========================================================================
   if (typeof window.theCenterPodiumChevron === "function") {
     const chevGeo = window.theCenterPodiumChevron(T);
-    const chevInst = new T.InstancedMesh(chevGeo, mats.dimpledSteelMat, 8);
+    const chevInst = new T.InstancedMesh(chevGeo, mats.braceMat, 8);
     let idx = 0;
     for (let s = 0; s < 4; s++) {
       const ang = s * Math.PI * 0.5;
@@ -111,14 +111,15 @@ window.buildTheCenterCloseDetails = function(ctx) {
     const ang = s * Math.PI * 0.5;
     for (let j = -3; j <= 3; j++) {
       const u = j * 2.15;
-      _d.position.set(Math.cos(ang) * u + Math.sin(ang) * 20.1, 13.0, -Math.sin(ang) * u + Math.cos(ang) * 20.1);
+      // The Queen's Road window (s = 0) is only 6 m high, above the porch.
+      _d.position.set(Math.cos(ang) * u + Math.sin(ang) * 20.1, s ? 13.0 : 16.2, -Math.sin(ang) * u + Math.cos(ang) * 20.1);
       _d.rotation.set(0, ang, 0);
-      _d.scale.set(1, 1, 1);
+      _d.scale.set(1, s ? 1 : 0.49, 1);
       _d.updateMatrix();
       vFinInst.setMatrixAt(vfi++, _d.matrix);
     }
     for (let k = 0; k < 6; k++) {
-      const yh = 7.6 + k * 2.05;
+      const yh = s ? 7.6 + k * 2.05 : 13.5 + k * 1.1;
       _d.position.set(Math.sin(ang) * 20.28, yh, Math.cos(ang) * 20.28);
       _d.rotation.set(0, ang, Math.PI * 0.5);
       _d.scale.set(1, 1, 1);
@@ -130,17 +131,7 @@ window.buildTheCenterCloseDetails = function(ctx) {
   hRodInst.instanceMatrix.needsUpdate = true;
   podium.add(vFinInst, hRodInst);
 
-  // Main QRC double frameless glass entrance doors + vertical tubular stainless handles (ref_11.jpg!)
-  for (const dx of [-3.2, 0.0, 3.2]) {
-    const doorFrame = new T.Mesh(new T.BoxGeometry(2.6, 0.14, 0.18), mats.steelMat);
-    doorFrame.position.set(dx, 2.75, 16.88);
-    podium.add(doorFrame);
-    for (const hs of [-0.14, 0.14]) {
-      const handle = new T.Mesh(new T.CylinderGeometry(0.025, 0.025, 1.45, 8), mats.steelMat);
-      handle.position.set(dx + hs, 1.35, 17.02);
-      podium.add(handle);
-    }
-  }
+  // The Queen's Road doors belong to the porch in close/ground-floor.js.
 
   // =========================================================================
   // 7. REAL PERMANENT BILINGUAL SIGNAGE (verified from ref_06.jpg, ref_11.jpg, ref_12.jpg)
@@ -255,9 +246,9 @@ window.buildTheCenterCloseDetails = function(ctx) {
     c.fillRect(72, 200, 320, 12);
   });
   const dirStand = new T.Mesh(new T.BoxGeometry(1.35, 0.72, 0.08), dirSignMat);
-  dirStand.position.set(4.8, 1.42, 15.6);
+  dirStand.position.set(-3.2, 1.42, 14.2);
   const dirPost = new T.Mesh(new T.CylinderGeometry(0.035, 0.035, 1.1, 8), mats.steelMat);
-  dirPost.position.set(4.8, 0.55, 15.6);
+  dirPost.position.set(-3.2, 0.55, 14.2);
   podium.add(dirStand, dirPost);
 
   // =========================================================================

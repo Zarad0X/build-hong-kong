@@ -7,7 +7,7 @@
 // Detail is carried by painted materials in metres, not by small geometry: the floor veins, the
 // ceiling downlights, the speckled pool floor and the hammered bronze are all textures or shaders.
 window.buildTheCenterGroundFloor = function(ctx) {
-  const { T, hk, env, groups, mats } = ctx;
+  const { T, hk, env, mirror, STREET, streetUniforms, groups, mats } = ctx;
   const { podium, ground } = groups;
   const _d = new T.Object3D();
   const _q = new T.Quaternion(), _up = new T.Vector3(0, 1, 0), _v = new T.Vector3();
@@ -45,118 +45,204 @@ window.buildTheCenterGroundFloor = function(ctx) {
   // =========================================================================
   // MATERIALS
   // =========================================================================
-  // Lobby floor: polished grey-green "cloud" stone with flowing pale veins, in 1.2 m slabs, crossed
-  // by bands of two beige granite strips along the gate lanes (2022-01 photographs). One tile is 4.8 m.
-  const floorTex = hk.canvas(1024, 1024, (c, w, h) => {
-    const r = hk.rng(4302);
-    c.fillStyle = "#7f8b85";
-    c.fillRect(0, 0, w, h);
-    for (let i = 0; i < 70; i++) {
-      const x = r() * w, y = r() * h, rad = 60 + r() * 170;
-      const k = r() < 0.5 ? "84,96,90" : "160,170,163";
-      const g = c.createRadialGradient(x, y, 0, x, y, rad);
-      g.addColorStop(0, `rgba(${k},0.32)`);
-      g.addColorStop(1, `rgba(${k},0)`);
-      c.fillStyle = g;
-      c.fillRect(x - rad, y - rad, rad * 2, rad * 2);
-    }
-    for (let i = 0; i < 300; i++) {
-      const y = r() * h, amp = 6 + r() * 34, f = 0.004 + r() * 0.012, ph = r() * 6.3;
-      const light = r() < 0.55;
-      c.strokeStyle = light ? `rgba(222,228,222,${0.08 + r() * 0.2})` : `rgba(38,50,44,${0.08 + r() * 0.22})`;
-      c.lineWidth = 0.7 + r() * 2.8;
-      c.beginPath();
-      for (let x = -16; x <= w + 16; x += 8) {
-        const yy = y + amp * Math.sin(x * f + ph) + 10 * Math.sin(x * f * 3.3 + ph * 1.7);
-        if (x === -16) c.moveTo(x, yy); else c.lineTo(x, yy);
-      }
-      c.stroke();
-    }
-    c.strokeStyle = "rgba(44,50,48,0.45)";
-    c.lineWidth = 1.4;
-    for (let i = 0; i <= w; i += 256) {
-      c.beginPath(); c.moveTo(i, 0); c.lineTo(i, h); c.stroke();
-      c.beginPath(); c.moveTo(0, i); c.lineTo(w, i); c.stroke();
-    }
-    const band = (x, y, bw, bh) => {
-      c.fillStyle = "#cbbfa8"; c.fillRect(x, y, bw, bh);
-      c.fillStyle = "rgba(160,150,135,0.25)";
-      for (let k = 0; k < bw * bh / 30; k++) c.fillRect(x + r() * bw, y + r() * bh, 1.5, 1.5);
+  // One tiling stone pattern serves the lobby floor and the lift-core walls. Red: broad cloudy bands
+  // folded by noise; green: fine pale veins that follow them; blue: grain. One tile is 2.4 m.
+  const stoneTex = hk.canvas(512, 512, (c, w, h) => {
+    const r = hk.rng(4302), N = 96, lat = new Float32Array(N * N);
+    for (let i = 0; i < lat.length; i++) lat[i] = r();
+    const noise = (x, y, per, o) => {
+      const xi = Math.floor(x), yi = Math.floor(y);
+      let fx = x - xi, fy = y - yi;
+      fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+      const at = (i, j) => lat[((((i % per) + per) % per) + o) % N + N * (((((j % per) + per) % per) + o * 3) % N)];
+      return (at(xi, yi) * (1 - fx) + at(xi + 1, yi) * fx) * (1 - fy) + (at(xi, yi + 1) * (1 - fx) + at(xi + 1, yi + 1) * fx) * fy;
     };
-    band(8, 0, 18, h); band(40, 0, 18, h);
-    band(0, 8, w, 18); band(0, 40, w, 18);
-  });
-  const lobbyFloorMat = new T.MeshStandardMaterial({
-    map: repeatTex(floorTex, 41.6 / 4.8, 41.6 / 4.8), color: 0xc4ccc6, roughness: 0.16, metalness: 0.0, ...env(0.22),
-  });
-  const rotundaFloorMat = new T.MeshStandardMaterial({
-    map: repeatTex(floorTex, 65.8 / 4.8, 65.8 / 4.8), roughness: 0.14, metalness: 0.0, color: 0x6e7478, ...env(0.3),
-  });
-
-  // Lift-core walls: dark grey-green stone in large slabs with white veins (2022-01, behind the gates).
-  const coreTex = hk.canvas(512, 512, (c, w, h) => {
-    const r = hk.rng(611);
-    c.fillStyle = "#4b5652";
-    c.fillRect(0, 0, w, h);
-    for (let i = 0; i < 40; i++) {
-      const x = r() * w, y = r() * h, rad = 30 + r() * 90;
-      const g = c.createRadialGradient(x, y, 0, x, y, rad);
-      g.addColorStop(0, r() < 0.5 ? "rgba(98,112,106,0.4)" : "rgba(40,48,45,0.4)");
-      g.addColorStop(1, "rgba(0,0,0,0)");
-      c.fillStyle = g;
-      c.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+    const fbm = (x, y, p, o) => noise(x * p, y * p, p, o) * 0.5 + noise(x * p * 2, y * p * 2, p * 2, o + 9) * 0.27
+      + noise(x * p * 4, y * p * 4, p * 4, o + 21) * 0.15 + noise(x * p * 8, y * p * 8, p * 8, o + 40) * 0.08;
+    const img = c.createImageData(w, h), d = img.data;
+    for (let y = 0, k = 0; y < h; y++) for (let x = 0; x < w; x++, k += 4) {
+      const u = x / w, v = y / h;
+      const a = fbm(u, v, 4, 0), b = fbm(u, v, 3, 33);
+      const fold = 5 * v + 2 * u + 3.0 * a + 3.0 * b;
+      const band = 0.5 + 0.5 * Math.sin(6.2832 * fold);
+      const fine = 0.5 + 0.5 * Math.sin(6.2832 * (fold * 4 + 5 * noise(u * 40, v * 12, 24, 60)));
+      const vein = Math.pow(1 - Math.abs(Math.sin(3.1416 * (fold * 1.5 + 3 * noise(u * 32, v * 32, 32, 70)))), 9) * Math.min(1, Math.max(0, (b - 0.42) * 6));
+      d[k] = 255 * (0.30 * band * a * 1.7 + 0.12 * fine + 0.30 * noise(fold * 24, (u + v) * 24, 24, 5)
+        + 0.20 * noise(fold * 48, (u - v) * 48, 48, 17) + 0.08 * r());
+      d[k + 1] = 255 * vein;
+      d[k + 2] = 255 * r();
+      d[k + 3] = 255;
     }
-    for (let i = 0; i < 120; i++) {
-      c.strokeStyle = `rgba(214,222,218,${0.06 + r() * 0.2})`;
-      c.lineWidth = 0.6 + r() * 1.8;
-      c.beginPath();
-      let x = r() * w, y = r() * h;
-      c.moveTo(x, y);
-      for (let k = 0; k < 6; k++) { x += (r() - 0.3) * 40; y += 10 + r() * 30; c.lineTo(x, y); }
-      c.stroke();
-    }
-    c.strokeStyle = "rgba(25,30,28,0.7)";
-    c.lineWidth = 2;
-    for (let x = 0; x <= w; x += w / 5) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
-    c.beginPath(); c.moveTo(0, h / 2); c.lineTo(w, h / 2); c.stroke();
+    c.putImageData(img, 0, 0);
   });
-  coreTex.wrapS = coreTex.wrapT = T.RepeatWrapping;
-  const coreMat = new T.MeshStandardMaterial({ map: coreTex, roughness: 0.2, metalness: 0.0, ...env(0.45) });
+  stoneTex.wrapS = stoneTex.wrapT = T.RepeatWrapping;
+  stoneTex.colorSpace = T.NoColorSpace;
 
-  // Plaster ceiling with a 2.4 m grid of round downlights. Shape and extrusion UVs are in metres.
-  const ceilTex = hk.canvas(256, 256, (c, w, h) => {
-    c.fillStyle = "#eeede8"; c.fillRect(0, 0, w, h);
-    c.fillStyle = "#cfcfc8"; c.beginPath(); c.arc(128, 128, 13, 0, Math.PI * 2); c.fill();
-    c.fillStyle = "#fffdf4"; c.beginPath(); c.arc(128, 128, 9, 0, Math.PI * 2); c.fill();
-  });
-  const ceilGlow = hk.canvas(256, 256, (c, w, h) => {
-    c.fillStyle = "#3a3a3a"; c.fillRect(0, 0, w, h);
-    const g = c.createRadialGradient(128, 128, 0, 128, 128, 30);
-    g.addColorStop(0, "#ffffff"); g.addColorStop(0.3, "#ffffff"); g.addColorStop(1, "#3a3a3a");
-    c.fillStyle = g; c.fillRect(0, 0, w, h);
-  });
-  for (const t of [ceilTex, ceilGlow]) { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(1 / 2.4, 1 / 2.4); }
-  const ceilMat = new T.MeshStandardMaterial({
-    map: ceilTex, emissive: 0xfff3dc, emissiveMap: ceilGlow, emissiveIntensity: 0.9, roughness: 0.85, side: T.DoubleSide,
-  });
-
-  // Brushed bronze grille band of the oval ceiling (2022-01).
-  const grilleTex = hk.canvas(1024, 64, (c, w, h) => {
-    c.fillStyle = "#f0eee8"; c.fillRect(0, 0, w, h);
-    c.fillStyle = "#6e5532"; c.fillRect(0, 14, w, 40);
-    for (let x = 0; x < w; x += 6.4) {
-      c.fillStyle = "#b8935a"; c.fillRect(x, 14, 3, 40);
-      c.fillStyle = "#3e2e18"; c.fillRect(x + 3, 14, 1, 40);
+  // The lobby is lit from its own ceiling, so its surfaces set their light in the shader instead of
+  // taking the viewer's sun. HALL is what polished stone and steel mirror inside it: the grey metal
+  // ceiling with downlights, the oval cove, the back wall, the bright garden and plaza, and the gates.
+  // Layout measured on photograph 2022-01 (Px3_01): camera 1.6 m up, ceiling 3.7 m, back wall 18 m away.
+  const OVAL = { x: 6.4, z: 7.4, rx: 7.2, rz: 6.2 }, FILM = { x: 8.6, z: 9.0, rx: 3.3, rz: 2.3 }, CEIL = 3.7;
+  const HALL = `
+    const vec2 tcOval=vec2(${OVAL.x.toFixed(2)},${OVAL.z.toFixed(2)}),tcOvalR=vec2(${OVAL.rx.toFixed(2)},${OVAL.rz.toFixed(2)});
+    const vec2 tcFilm=vec2(${FILM.x.toFixed(2)},${FILM.z.toFixed(2)}),tcFilmR=vec2(${FILM.rx.toFixed(2)},${FILM.rz.toFixed(2)});
+    vec3 tcCeiling(vec2 p){
+      vec3 c=vec3(.16,.155,.15);
+      float e=length((p-tcOval)/tcOvalR);
+      c+=vec3(.95,.46,.07)*smoothstep(.72,1.,e)*step(e,1.);
+      c=mix(c,vec3(.10,.065,.035),step(1.,e)*step(e,1.045));
+      c=mix(c,vec3(.40,.38,.35),step(1.045,e)*step(e,1.075));
+      float f=length((p-tcFilm)/tcFilmR);
+      c=mix(c,vec3(.34,.50,.53),step(f,1.));
+      vec2 q=mat2(.92,.39,-.39,.92)*p/2.1;
+      c+=vec3(2.6,2.5,2.3)*(1.-smoothstep(.045,.075,length(fract(q)-.5)))*step(1.,f);
+      return c;
     }
+    vec3 tcHall(vec3 p,vec3 r){
+      vec3 q=vec3(abs(r.x)<1e-4?1e-4:r.x,r.y,abs(r.z)<1e-4?1e-4:r.z);
+      float t=q.y>1e-3?(${CEIL.toFixed(2)}-p.y)/q.y:1e3;
+      int hit=0;
+      vec2 f=vec2(.36,-.93);
+      float tb=dot(vec2(6.6,-1.2)-p.xz,f)/dot(q.xz,f);
+      if(tb>0.&&tb<t){t=tb;hit=1;}
+      float tf=(16.6-p.z)/q.z;if(tf>0.&&tf<t){t=tf;hit=2;}
+      float ts=((q.x<0.?-19.:19.)-p.x)/q.x;if(ts>0.&&ts<t){t=ts;hit=3;}
+      float tg0=p.y>.3&&q.y<-1e-3?-(p.y-.1)/q.y:1e3;
+      if(tg0<t){t=tg0;hit=4;}
+      vec3 h=p+q*t,c;
+      if(hit==4)c=vec3(.085,.083,.074);
+      else if(hit==0)c=tcCeiling(h.xz);
+      else if(hit==1)c=vec3(.035,.04,.037)*(1.+.8*step(.93,fract(h.y*1.05)));
+      else if(hit==2)c=abs(h.x)<3.6?vec3(.42,.45,.45)*step(.3,h.y):vec3(.03,.035,.032);
+      else if(q.x>0.)c=vec3(.30,.33,.34)*(1.-.5*step(.97,fract(h.z*.9)));
+      else c=mix(vec3(.05,.10,.035),vec3(.36,.41,.38),tcValue(h.zy*2.3))*(.4+.6*step(.4,h.y));
+      for(int i=0;i<3;i++){
+        float gz=i==0?12.5:i==1?8.:4.6;
+        float tg=(gz-p.z)/q.z;
+        vec2 g=(p+q*tg).xy;
+        float x0=i==0?.05:i==1?4.4:.55;
+        float l=(g.x-x0)/.84;
+        if(tg>0.&&tg<t&&g.y<1.04&&l>-.3&&l<3.8+float(i==0)&&abs(fract(l+.5)-.5)<.15){
+          c=g.y>.97?vec3(.10,.55,1.5):vec3(.17,.165,.16)*(1.-.5*abs(fract(l+.5)-.5)/.15);
+        }
+      }
+      return c;
+    }`;
+  const hallUniforms = () => ({ ...streetUniforms(), tcStone: { value: stoneTex } });
+  const hallDecl = STREET + "uniform sampler2D tcStone;" + HALL;
+  // Joints of a square or running grid, faded where they fall below a pixel.
+  const JOINT = `float tcJoint(vec2 p,vec2 s,float w){vec2 d=(.5-abs(fract(p/s)-.5))*s;vec2 fw=max(fwidth(p),vec2(1e-4));
+    vec2 j=(1.-smoothstep(vec2(w),w+fw*1.2,d))*w/(w+fw*.5);return max(j.x,j.y);}`;
+
+  // Floor: polished grey-green stone with folded cloud veins, laid in 1.2 m slabs that each turn the
+  // grain, crossed by pairs of broad beige granite bands along the gate lanes.
+  const lobbyFloorMat = new T.MeshStandardMaterial({ color: 0x6b7068, roughness: 0.3 });
+  hk.shader(lobbyFloorMat, "tc-hall-floor-v1", `
+    vec3 ray=tcRay();
+    vec2 p=hkPos.xz,s=floor(p/1.2);
+    float id=tcHash(s+3.);
+    vec2 g=p/2.4+vec2(id,tcHash(s+9.));
+    if(id>.5)g=g.yx;
+    vec3 st=texture2D(tcStone,g).rgb;
+    vec3 c=mix(vec3(.030,.032,.027),vec3(.165,.162,.140),smoothstep(.20,.68,st.r));
+    c=mix(c,vec3(.25,.25,.215),.55*st.g)*(.84+.32*st.b)*(.84+.32*tcHash(s));
+    c=mix(c,c*vec3(1.12,.98,.84),smoothstep(.45,.8,tcValue(p*.55)));
+    float lane=abs(fract((p.x+.35)/3.3)-.5)*3.3;
+    float cross=abs(p.y-14.6);
+    float band=max(step(.12,lane)*step(lane,.46),step(.1,cross)*step(cross,.4));
+    vec3 sand=vec3(.36,.305,.24)*(.8+.34*tcHash(floor(p*130.)));
+    c=mix(c,sand,band);
+    c*=1.-.55*tcJoint(p,vec2(1.2),.004);
+    vec3 n=normalize(vec3((tcValue(p*1.3)-.5)*.006,1.,(tcValue(p*1.3+9.)-.5)*.006));
+    vec3 rr=reflect(ray,n);
+    float f=.09+.8*pow(1.-clamp(-ray.y,0.,1.),3.2);
+    outgoingLight=c*.95+tcHall(hkPos,rr)*f*(1.-.35*band);
+    if(hkPos.y<.105)outgoingLight=vec3(.05,.05,.047);
+  `, hallUniforms(), hallDecl + JOINT);
+  const rotundaFloorMat = new T.MeshStandardMaterial({ color: 0x3c4442, roughness: 0.3 });
+  hk.shader(rotundaFloorMat, "tc-rotunda-floor-v1", `
+    vec3 ray=tcRay();
+    vec2 p=hkPos.xz,s=floor(p/1.2);
+    vec3 st=texture2D(tcStone,p/2.4+tcHash(s)).rgb;
+    vec3 c=mix(vec3(.028,.036,.034),vec3(.11,.13,.12),st.r)+.12*st.g;
+    c*=(.8+.4*tcHash(s+5.))*(1.-.5*tcJoint(p,vec2(1.2),.004));
+    vec3 mir=tcStreet(hkPos,reflect(ray,normalize(vec3((tcValue(p*1.3)-.5)*.01,1.,(tcValue(p*1.3+9.)-.5)*.01))));
+    float f=.05+.75*pow(1.-clamp(-ray.y,0.,1.),3.4);
+    outgoingLight=(c*.8+mir*f)*mix(.35,1.,hkStrength);
+  `, hallUniforms(), hallDecl + JOINT);
+
+  // Lift-core and back walls: near-black grey-green slabs with irregular fine white veins that
+  // sweep diagonally, jointed at 1.4 m x 0.95 m, with thin steel inlays at every course.
+  const WALL = `
+    vec3 tcWall(vec2 p){
+      vec2 s=floor(p/vec2(1.4,.95));
+      // Bedding runs diagonally: noise stretched along it, bent by a slower one, ridged into threads.
+      vec2 q=mat2(.82,.57,-.57,.82)*p*vec2(-1.,1.)+vec2(tcHash(s),tcHash(s+7.))*.6;
+      float bend=tcValue(q*1.6)+.5*tcValue(q*3.7+5.);
+      q.y+=.15*bend;
+      float a=tcValue(q*vec2(1.8,7.)),b=tcValue(q*vec2(6.,31.)+9.),e=tcValue(q*vec2(17.,66.)+3.);
+      vec3 st=texture2D(tcStone,q*vec2(.5,1.1)).rgb;
+      vec3 c=mix(vec3(.014,.017,.017),vec3(.062,.068,.065),a*.45+b*.3+e*.25);
+      float v=pow(1.-abs(2.*b-1.),7.)*smoothstep(.35,.75,a)*.55+pow(1.-abs(2.*e-1.),6.)*smoothstep(.5,.8,tcValue(q*vec2(1.7,4.)+2.))*.5;
+      c+=vec3(.15,.16,.153)*v*(.3+st.b);
+      c*=.85+.3*tcHash(s+2.);
+      return c*(1.-.75*tcJoint(p,vec2(1.4,.95),.004));
+    }`;
+  const coreMat = new T.MeshStandardMaterial({ color: 0x2c3230, roughness: 0.3 });
+  hk.shader(coreMat, "tc-core-wall-v2", `
+    vec3 wn=tcAxis(inverseTransformDirection(normal,viewMatrix)),ray=tcRay();
+    float lat=abs(wn.x)>abs(wn.z)?hkPos.z:hkPos.x;
+    vec3 c=tcWall(vec2(lat,hkPos.y));
+    outgoingLight=c*(hkPos.y<4.9?1.15:.7)+tcHall(vec3(hkPos.x,min(hkPos.y,3.5),hkPos.z),reflect(ray,wn))*(hkPos.y<4.9?.07:.02);
+  `, hallUniforms(), hallDecl + JOINT + WALL);
+
+  // Ceiling: grey satin metal panels with round downlights; it mirrors the floor's light softly.
+  const ceilMat = new T.MeshStandardMaterial({ color: 0x9a9793, roughness: 0.5, side: T.DoubleSide });
+  const CEILING = `
+    vec2 p=hkPos.xz,q=mat2(.92,.39,-.39,.92)*p;
+    vec3 ray=tcRay();
+    float e=length((p-tcOval)/tcOvalR);
+    vec3 c=vec3(.150,.145,.141)*(.94+.12*tcHash(floor(q/vec2(1.05,2.1))));
+    c*=1.-.6*tcJoint(q,vec2(1.05,2.1),.004);
+    vec3 rr=reflect(ray,vec3(0.,-1.,0.));
+    float f=pow(1.-abs(ray.y),3.);
+    c+=vec3(.20,.205,.205)*f*(.55+.6*tcValue(vec2(rr.x*5.+p.x*.7,rr.z*5.+p.y*.7)));
+    float d=length(fract(q/2.1)-.5)*2.1,fw=max(length(fwidth(q)),1e-4);
+    vec3 lamp=vec3(3.2,3.0,2.7)*(1.-smoothstep(.07,.08+fw,d));
+    c=mix(c,vec3(.62),smoothstep(.115+fw,.1,d));`;
+  hk.shader(ceilMat, "tc-hall-ceiling-v1", CEILING + `outgoingLight=c+lamp;`, hallUniforms(), hallDecl + JOINT);
+  // Inside the oval the panels rise 0.6 m and catch the gold of the hidden cove round their edge.
+  const cofferMat = new T.MeshStandardMaterial({ color: 0x9a9793, roughness: 0.5, side: T.DoubleSide });
+  hk.shader(cofferMat, "tc-hall-coffer-v1", CEILING + `
+    c+=vec3(.92,.46,.075)*(pow(smoothstep(.60,1.05,e),2.6)+.12*smoothstep(.3,.7,e)*(.6+.8*tcValue(p*vec2(.8,2.3))));
+    outgoingLight=c+lamp;`, hallUniforms(), hallDecl + JOINT);
+
+  // Bronze grille band of the oval, under the cove (2022-01).
+  const grilleTex = hk.canvas(512, 64, (c, w, h) => {
+    c.fillStyle = "#2a1c10"; c.fillRect(0, 0, w, h);
+    for (let y = 3; y < h; y += 9) {
+      c.fillStyle = "#a87442"; c.fillRect(0, y, w, 4);
+      c.fillStyle = "#d9a468"; c.fillRect(0, y, w, 1.4);
+    }
+    c.fillStyle = "#1c120a";
+    for (let x = 0; x < w; x += 64) c.fillRect(x, 0, 2.5, h);
   });
   grilleTex.wrapS = T.RepeatWrapping;
-  grilleTex.repeat.set(6, 1);
-  const grilleMat = new T.MeshStandardMaterial({ map: grilleTex, roughness: 0.45, metalness: 0.3, side: T.BackSide });
-  const coveMat = new T.MeshStandardMaterial({ color: 0xfff2d0, emissive: 0xffe2a8, emissiveIntensity: 2.2, side: T.DoubleSide });
-  const filmMat = new T.MeshStandardMaterial({ color: 0xe6f6ff, emissive: 0xcfeeff, emissiveIntensity: 1.4, side: T.DoubleSide });
+  grilleTex.repeat.set(26, 1);
+  const grilleMat = new T.MeshBasicMaterial({ map: grilleTex, side: T.DoubleSide });
+  const lipMat = new T.MeshBasicMaterial({ color: 0x9d978f, side: T.DoubleSide });
+  const coveMat = new T.MeshBasicMaterial({ color: 0xf0a83c, side: T.DoubleSide });
+  const filmTex = hk.canvas(512, 256, (c, w, h) => {
+    const g = c.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "#a9cdd2"); g.addColorStop(1, "#c3e2e4");
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.strokeStyle = "rgba(70,110,118,0.75)"; c.lineWidth = 1.5;
+    for (let x = 34; x < w; x += 68) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
+  });
+  const filmMat = new T.MeshBasicMaterial({ map: filmTex, color: 0xbfc6c8, side: T.DoubleSide });
 
   const clearGlass = new T.MeshStandardMaterial({
-    color: 0xe8f0f2, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.28, depthWrite: false, side: T.DoubleSide, ...env(0.6),
+    color: 0xe8f0f2, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.12, depthWrite: false, side: T.DoubleSide, ...env(0.35),
   });
   const rubberMat = new T.MeshStandardMaterial({ color: 0x111214, roughness: 0.45 });
   const brushedMat = new T.MeshStandardMaterial({ color: 0xc9cfd3, roughness: 0.32, metalness: 0.55, ...env(0.8) });
@@ -222,105 +308,176 @@ window.buildTheCenterGroundFloor = function(ctx) {
   }
 
   // =========================================================================
-  // 1. LOBBY HALL BEHIND THE QUEEN'S ROAD GLASS
+  // 1. LOBBY HALL BEHIND THE QUEEN'S ROAD DOORS (z = -5 .. 16.6)
   // =========================================================================
   const lobbyFloor = new T.Mesh(new T.BoxGeometry(41.6, 0.12, 41.6), lobbyFloorMat);
   lobbyFloor.position.y = 0.05;
-  lobbyFloor.receiveShadow = true;
   const rotFloor = new T.Mesh(
     new T.CylinderGeometry(32.9, 32.9, 0.1, 64, 1, false, (32 * Math.PI) / 180, (296 * Math.PI) / 180), rotundaFloorMat);
   rotFloor.position.y = 0.04;
-  rotFloor.receiveShadow = true;
   podium.add(lobbyFloor, rotFloor);
   ctx.coreMat = coreMat;
 
-  // Dropped ceiling at 6.0 m with an oval coffer over the gates and a void for the escalators.
-  const OVAL = { x: 0, z: 13.4, rx: 8.0, rz: 3.0 };
-  const ceilShape = new T.Shape();
-  ceilShape.moveTo(-20.6, -20.6); ceilShape.lineTo(20.6, -20.6); ceilShape.lineTo(20.6, 20.6); ceilShape.lineTo(-20.6, 20.6); ceilShape.closePath();
-  const ovalHole = new T.Path();
-  ovalHole.absellipse(OVAL.x, OVAL.z, OVAL.rx, OVAL.rz, 0, Math.PI * 2, true);
-  const escHole = new T.Path();
-  escHole.moveTo(10.3, 3.5); escHole.lineTo(10.3, 10.6); escHole.lineTo(14.7, 10.6); escHole.lineTo(14.7, 3.5); escHole.closePath();
-  ceilShape.holes.push(ovalHole, escHole);
-  const ceilGeo = new T.ShapeGeometry(ceilShape, 48);
+  // Ceiling at 3.7 m with the oval over the gates and a slot where the escalators pass through.
+  // The porch is cut out of both the ceiling and the first floor.
+  const hallShape = () => {
+    const s = new T.Shape();
+    s.moveTo(-19.5, -19.5); s.lineTo(19.5, -19.5); s.lineTo(19.5, 19.5); s.lineTo(7.7, 19.5);
+    s.lineTo(7.7, 16.5); s.lineTo(-7.7, 16.5); s.lineTo(-7.7, 19.5); s.lineTo(-19.5, 19.5);
+    s.closePath();
+    return s;
+  };
+  const slot = () => {
+    const h = new T.Path();
+    h.moveTo(-11.6, 4.3); h.lineTo(-11.6, 12.0); h.lineTo(-4.4, 12.0); h.lineTo(-4.4, 4.3); h.closePath();
+    return h;
+  };
+  const oval = (o, k = 1) => { const h = new T.Path(); h.absellipse(o.x, o.z, o.rx * k, o.rz * k, 0, Math.PI * 2, true); return h; };
+  const ceilShape = hallShape();
+  ceilShape.holes.push(oval(OVAL), slot());
+  const ceilGeo = new T.ShapeGeometry(ceilShape, 64);
   ceilGeo.rotateX(Math.PI / 2);
-  const ceiling = new T.Mesh(ceilGeo, ceilMat);
-  ceiling.position.y = 6.0;
-  podium.add(ceiling);
-  // Oval coffer: bronze grille band and a warm cove, a white crown and a pale blue light film.
-  const ovalWall = new T.Mesh(new T.CylinderGeometry(1, 1, 0.55, 72, 1, true), grilleMat);
-  ovalWall.scale.set(OVAL.rx, 1, OVAL.rz);
-  ovalWall.position.set(OVAL.x, 6.27, OVAL.z);
-  const cove = new T.Mesh(new T.CylinderGeometry(0.985, 0.985, 0.07, 72, 1, true), coveMat);
-  cove.scale.set(OVAL.rx, 1, OVAL.rz);
-  cove.position.set(OVAL.x, 6.5, OVAL.z);
-  const ovalTopGeo = new T.CircleGeometry(1, 72);
-  ovalTopGeo.rotateX(Math.PI / 2);
-  const ovalTop = new T.Mesh(ovalTopGeo, new T.MeshStandardMaterial({ color: 0xf4f3ee, emissive: 0xfff4e0, emissiveIntensity: 0.35, side: T.DoubleSide }));
-  ovalTop.scale.set(OVAL.rx, 1, OVAL.rz);
-  ovalTop.position.set(OVAL.x, 6.56, OVAL.z);
-  const film = new T.Mesh(ovalTopGeo, filmMat);
-  film.scale.set(4.6, 1, 1.45);
-  film.position.set(OVAL.x + 1.2, 6.54, OVAL.z);
-  podium.add(ovalWall, cove, ovalTop, film);
-  // First-floor lift lobby above: speckled granite floor (open over the escalators, with a stainless
-  // edge band round the void) and a lit ceiling under the podium roof.
-  const upShape = new T.Shape();
-  upShape.moveTo(-19.6, -19.6); upShape.lineTo(-19.6, 19.6); upShape.lineTo(19.6, 19.6); upShape.lineTo(19.6, -19.6); upShape.closePath();
-  const upHole = new T.Path();
-  upHole.moveTo(10.3, -3.5); upHole.lineTo(14.7, -3.5); upHole.lineTo(14.7, -10.6); upHole.lineTo(10.3, -10.6); upHole.closePath();
-  upShape.holes.push(upHole);
-  const upGeo = new T.ShapeGeometry(upShape);
-  upGeo.rotateX(-Math.PI / 2);
-  const upFloor = new T.Mesh(upGeo, mats.lightGraniteMat);
-  upFloor.position.y = 6.9;
-  podium.add(upFloor);
-  const edgeRows = [[12.5, 6.45, 3.5, 0, 4.4, 0.9, 0.04], [12.5, 6.45, 10.6, 0, 4.4, 0.9, 0.04], [10.3, 6.45, 7.05, 0, 0.04, 0.9, 7.1], [14.7, 6.45, 7.05, 0, 0.04, 0.9, 7.1]];
-  inst(new T.BoxGeometry(1, 1, 1), mats.steelMat, edgeRows, podium);
-  for (const s of [-1, 1]) {
-    const rail = new T.Mesh(new T.BoxGeometry(0.02, 1.0, 7.1), clearGlass);
-    rail.position.set(12.5 + s * 2.2, 7.4, 7.05);
-    podium.add(rail);
-  }
-  const upCeil = new T.Mesh(new T.PlaneGeometry(39, 39), ceilMat);
+  mesh(podium, ceilGeo, ceilMat, 0, CEIL, 0);
+  // Rising from the oval's edge: a pale lip, the bronze grille, then the hidden gold cove that washes
+  // the raised panels. The pale-blue light film sits in a second, smaller oval.
+  const ring = (o, k, y0, y1, mat) => {
+    const m = mesh(podium, new T.CylinderGeometry(1, 1, y1 - y0, 96, 1, true), mat, o.x, (y0 + y1) / 2, o.z);
+    m.scale.set(o.rx * k, 1, o.rz * k);
+  };
+  ring(OVAL, 1, CEIL - 0.02, CEIL + 0.07, lipMat);
+  ring(OVAL, 1.004, CEIL + 0.07, CEIL + 0.33, grilleMat);
+  ring(OVAL, 1.09, CEIL + 0.33, CEIL + 0.6, coveMat);
+  const coffer = new T.Shape();
+  coffer.absellipse(OVAL.x, OVAL.z, OVAL.rx * 1.09, OVAL.rz * 1.09, 0, Math.PI * 2, false);
+  coffer.holes.push(oval(FILM));
+  const cofferGeo = new T.ShapeGeometry(coffer, 64);
+  cofferGeo.rotateX(Math.PI / 2);
+  mesh(podium, cofferGeo, cofferMat, 0, CEIL + 0.6, 0);
+  ring(FILM, 1, CEIL + 0.58, CEIL + 0.64, lipMat);
+  ring(FILM, 1, CEIL + 0.64, CEIL + 0.95, filmMat);
+  const filmGeo = new T.CircleGeometry(1, 48);
+  filmGeo.rotateX(Math.PI / 2);
+  mesh(podium, filmGeo, filmMat, FILM.x, CEIL + 0.95, FILM.z).scale.set(FILM.rx, 1, FILM.rz);
+
+  // First-floor lift lobby above, open over the escalators, under a lit ceiling at the podium roof.
+  const upShape = hallShape();
+  upShape.holes.push(slot());
+  const upGeo = new T.ExtrudeGeometry(upShape, { depth: 0.2, bevelEnabled: false });
+  upGeo.rotateX(Math.PI / 2);
+  mesh(podium, upGeo, rotundaFloorMat, 0, 4.9, 0);
+  inst(new T.BoxGeometry(1, 1, 1), mats.steelMat, [[-8, 4.3, 4.3, 0, 7.2, 1.2, 0.04], [-8, 4.3, 12.0, 0, 7.2, 1.2, 0.04],
+    [-11.6, 4.3, 8.15, 0, 0.04, 1.2, 7.7], [-4.4, 4.3, 8.15, 0, 0.04, 1.2, 7.7]], podium);
+  for (const z of [4.3, 12.0]) mesh(podium, new T.BoxGeometry(7.2, 1.0, 0.02), clearGlass, -8, 5.4, z);
+  // Fascia closing the ceiling void behind the glass.
+  const fz = 19.53, fh = 1.3, fy = 4.32;
+  inst(new T.BoxGeometry(1, 1, 1), mats.steelMat, [[0, fy, -fz, 0, 39.0, fh, 0.08], [fz, fy, 0, 0, 0.08, fh, 38.9], [-fz, fy, 0, 0, 0.08, fh, 38.9],
+    [13.6, fy, fz, 0, 11.7, fh, 0.08], [-13.6, fy, fz, 0, 11.7, fh, 0.08]], podium);
+  const upCeil = mesh(podium, new T.PlaneGeometry(39, 39), ceilMat, 0, 18.8, 0);
   upCeil.rotation.x = Math.PI / 2;
-  upCeil.position.y = 18.8;
-  podium.add(upCeil);
-  const dlGeo = new T.CircleGeometry(0.09, 10);
-  dlGeo.rotateX(Math.PI / 2);
-  const dlRows = [];
-  for (let i = 0; i < 26; i++) {
-    const a = (i / 26) * Math.PI * 2;
-    dlRows.push([OVAL.x + Math.cos(a) * OVAL.rx * 0.8, 6.54, OVAL.z + Math.sin(a) * OVAL.rz * 0.72]);
-  }
-  inst(dlGeo, new T.MeshBasicMaterial({ color: 0xfffbea, side: T.DoubleSide }), dlRows, podium);
 
-  // Speed gates in front of the lift core: nine stainless cabinets with blue light strips on top,
-  // glass wings across the lanes and green arrows at the ends (2022-01).
-  const gateRows = [], stripRows = [], arrowRows = [], wingRows = [];
-  const GZ = 12.9;
-  for (let i = 0; i < 9; i++) {
-    const x = -3.6 + i * 0.9;
-    gateRows.push([x, 0.52, GZ, 0, 1, 1, 1]);
-    stripRows.push([x, 1.045, GZ]);
-    arrowRows.push([x, 0.66, GZ + 0.78]);
-    if (i < 8) for (const s of [-1, 1]) wingRows.push([x + 0.45 + s * 0.2, 0.78, GZ - 0.1]);
-  }
-  inst(new T.BoxGeometry(0.24, 1.04, 1.55), brushedMat, gateRows, podium, true);
-  inst(new T.BoxGeometry(0.2, 0.02, 1.5), new T.MeshStandardMaterial({ color: 0x7fd6ff, emissive: 0x2fa8ff, emissiveIntensity: 3.0 }), stripRows, podium);
-  const arrowTex = hk.canvas(64, 96, (c, w, h) => {
-    c.fillStyle = "#06120a"; c.fillRect(0, 0, w, h);
-    c.fillStyle = "#39e46e"; c.beginPath(); c.moveTo(18, 48); c.lineTo(46, 30); c.lineTo(46, 66); c.closePath(); c.fill();
+  // Back wall, square to photograph Px3_01: veined slabs with steel inlays, an exit door and a
+  // screen, a bronze curtain wall under a swag, and a louvred shutter. Local x runs 16.8 m.
+  const wallPaint = hk.canvas(2048, 448, (c, w, h) => {
+    c.clearRect(0, 0, w, h);
+    const m = w / 16.8, r = hk.rng(77), Y = v => h - v * m;
+    const box = (x, y0, bw, bh, fill) => { c.fillStyle = fill; c.fillRect(x * m, Y(y0 + bh), bw * m, bh * m); };
+    for (const y of [0.95, 1.9, 2.85]) { box(0, y, 10.9, 0.018, "#b9bcb8"); }
+    box(2.7, 0, 0.55, 3.7, "#7d8a84"); box(2.7, 0, 0.04, 3.7, "#c9cdca");                 // steel-edged pilaster
+    box(3.5, 0, 0.9, 2.2, "rgba(6,8,8,0.7)");                                             // exit door
+    box(3.55, 2.42, 0.62, 0.22, "#eef4ee");
+    c.fillStyle = "#1d6b3c"; c.font = "700 " + 0.15 * m + "px Arial"; c.fillText("EXIT 出口", 3.58 * m, Y(2.47));
+    box(8.9, 1.75, 1.1, 0.66, "#11161a"); box(8.95, 1.8, 1.0, 0.56, "#7f8ea6");             // screen
+    for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(${200 * r()},${180 * r()},${190 * r()},.6)`; c.fillRect((8.96 + r() * 0.88) * m, Y(2.34 - r() * 0.46), 8, 5); }
+    const g = c.createLinearGradient(0, Y(3.7), 0, h);
+    g.addColorStop(0, "#2b2115"); g.addColorStop(0.4, "#4a3b22"); g.addColorStop(1, "#30261a");
+    c.fillStyle = g; c.fillRect(10.9 * m, Y(3.7), 4.4 * m, 3.7 * m);                          // bronze panels
+    for (let i = 1; i < 4; i++) box(10.9 + 1.1 * i, 0, 0.02, 3.3, "#18110a");
+    c.lineWidth = 5;
+    for (let k = 0; k < 3; k++) for (let j = 0; j < 6; j++) {                               // swag
+      c.strokeStyle = j % 2 ? "#6b4a2f" : "#2a1a10";
+      c.beginPath(); c.moveTo((10.95 + k * 1.45) * m, Y(3.62)); c.quadraticCurveTo((11.65 + k * 1.45) * m, Y(3.45 - j * 0.12), (12.35 + k * 1.45) * m, Y(3.62)); c.stroke();
+    }
+    box(15.3, 0, 1.5, 3.7, "#141718");
+    for (let y = 0.1; y < 3.6; y += 0.09) box(15.4, y, 1.3, 0.035, "#6d7476");              // louvres
   });
-  inst(new T.PlaneGeometry(0.1, 0.15), new T.MeshStandardMaterial({ map: arrowTex, emissive: 0xffffff, emissiveMap: arrowTex, emissiveIntensity: 1.2 }), arrowRows, podium);
-  inst(new T.BoxGeometry(0.34, 0.5, 0.012), clearGlass, wingRows, podium);
+  const backMat = new T.MeshStandardMaterial({ map: wallPaint, roughness: 0.3 });
+  hk.shader(backMat, "tc-back-wall-v1", `
+    vec3 wn=tcAxis(inverseTransformDirection(normal,viewMatrix)),ray=tcRay();
+    vec2 p=vec2(dot(hkPos.xz,vec2(.93,.36)),hkPos.y);
+    vec3 c=mix(tcWall(p)*1.1,diffuseColor.rgb*.5,diffuseColor.a);
+    outgoingLight=c+tcHall(hkPos,reflect(ray,wn))*.10;
+  `, hallUniforms(), hallDecl + JOINT + WALL);
+  const back = mesh(podium, new T.PlaneGeometry(16.8, CEIL), backMat, 6.6, CEIL / 2, -1.2, -0.37);
+  back.name = "tc-back-wall";
 
-  // Concierge counter: white veined stone, backlit lettering, with a stainless planter of tropical
-  // foliage and an etched glass screen behind it (2022-01).
+  // Speed gates (2022-01): brushed stainless pedestals with rounded ends, a blue light line round
+  // the top, a black panel with a green arrow, and a bar across each lane. Three banks.
+  const gateShape = new T.Shape();
+  gateShape.moveTo(-0.125, -0.66); gateShape.lineTo(-0.125, 0.66);
+  gateShape.absarc(0, 0.66, 0.125, Math.PI, 0, true); gateShape.lineTo(0.125, -0.66);
+  gateShape.absarc(0, -0.66, 0.125, 0, -Math.PI, true);
+  const gateGeo = new T.ExtrudeGeometry(gateShape, { depth: 0.97, bevelEnabled: false, curveSegments: 10 });
+  gateGeo.rotateX(-Math.PI / 2);
+  const stripGeo = new T.ExtrudeGeometry(gateShape, { depth: 0.045, bevelEnabled: false, curveSegments: 10 });
+  stripGeo.rotateX(-Math.PI / 2);
+  const gateMat = new T.MeshStandardMaterial({ color: 0x8c8986, roughness: 0.35, metalness: 0.8 });
+  hk.shader(gateMat, "tc-gate-v1", `
+    vec3 wn=tcAxis(inverseTransformDirection(normal,viewMatrix)),ray=tcRay();
+    vec3 a=tcHall(hkPos,reflect(ray,normalize(wn+vec3(0.,.22,0.)))),b=tcHall(hkPos,reflect(ray,normalize(wn-vec3(0.,.18,0.))));
+    float side=.5+.5*wn.x*.7;
+    float brush=.94+.12*tcHash(vec2(floor(hkPos.y*600.),1.));
+    outgoingLight=(min(a,vec3(.7))*.26+min(b,vec3(.5))*.16+vec3(.085,.080,.075)*(.45+1.*abs(wn.z))+vec3(.02)*side)*brush*(hkPos.y<.12?1.5:1.);
+  `, hallUniforms(), hallDecl);
+  const gateRows = [], arrowRows = [], barRows = [], slotRows = [];
+  for (const [x0, z, n] of [[0.05, 11.7, 5], [4.4, 7.2, 4], [0.55, 3.8, 4]]) {
+    for (let i = 0; i < n; i++) {
+      const x = x0 + i * 0.84;
+      gateRows.push([x, 0.01, z]);
+      arrowRows.push([x, 0.72, z + 0.789]);
+      if (i < n - 1) barRows.push([x + 0.34, 0.8, z + 0.1, 0, 1, 1, 1, 0, Math.PI / 2]);
+      slotRows.push([x + 0.127, 0.62, z + 0.1]);
+    }
+  }
+  inst(gateGeo, gateMat, gateRows, podium);
+  inst(stripGeo, new T.MeshBasicMaterial({ color: 0x2f9dff }), gateRows.map(([x, , z]) => [x, 0.98, z]), podium);
+  inst(new T.BoxGeometry(0.2, 0.02, 1.3), gateMat, gateRows.map(([x, , z]) => [x, 1.035, z]), podium);
+  inst(new T.BoxGeometry(0.13, 0.11, 0.18), rubberMat, gateRows.map(([x, , z]) => [x, 1.09, z + 0.3, 0, 1, 1, 1, -0.35]), podium);
+  inst(new T.CylinderGeometry(0.028, 0.028, 0.5, 10), gateMat, barRows, podium);
+  inst(new T.BoxGeometry(0.012, 0.42, 0.045), rubberMat, slotRows, podium);
+  const arrowTex = hk.canvas(64, 96, (c, w, h) => {
+    c.fillStyle = "#050807"; c.fillRect(0, 0, w, h);
+    c.strokeStyle = "#35f07a"; c.lineWidth = 5; c.lineJoin = "round";
+    c.beginPath(); c.moveTo(16, 48); c.lineTo(46, 30); c.lineTo(46, 66); c.closePath(); c.stroke();
+  });
+  inst(new T.PlaneGeometry(0.13, 0.2), new T.MeshBasicMaterial({ map: arrowTex }), arrowRows, podium);
+
+  // Belt barriers with the building's name between the banks, and azaleas in gold pots.
+  const beltTex = hk.canvas(512, 32, (c, w, h) => {
+    c.fillStyle = "#0b1512"; c.fillRect(0, 0, w, h);
+    c.fillStyle = "#c9d2cc"; c.font = "600 20px Georgia, 'Noto Serif TC', serif"; c.textBaseline = "middle";
+    c.fillText("THE CENTER", 70, 17); c.fillText("中 環 中 心", 300, 17);
+  });
+  const beltMat = new T.MeshBasicMaterial({ map: beltTex, side: T.DoubleSide });
+  const postRows = [];
+  for (const [x0, z0, x1, z1] of [[4.2, 12.4, 6.6, 12.9], [6.6, 12.9, 8.6, 11.2], [-0.5, 12.3, -2.6, 13.4], [8.1, 8.0, 10.4, 8.8]]) {
+    postRows.push([x0, 0.5, z0], [x1, 0.5, z1]);
+    const b = mesh(podium, new T.PlaneGeometry(Math.hypot(x1 - x0, z1 - z0), 0.1), beltMat, (x0 + x1) / 2, 0.86, (z0 + z1) / 2);
+    b.rotation.y = Math.atan2(z0 - z1, x1 - x0) + (x1 < x0 ? Math.PI : 0);
+  }
+  inst(new T.CylinderGeometry(0.06, 0.06, 1.0, 14), gateMat, postRows, podium);
+  const potGold = new T.MeshStandardMaterial({ color: 0xb98f46, roughness: 0.3, metalness: 0.6, ...env(0.7) });
+  const goldPots = [[6.9, 11.9], [4.0, 3.2], [4.7, 3.4]];
+  inst(new T.CylinderGeometry(0.24, 0.17, 0.5, 18), potGold, goldPots.map(([x, z]) => [x, 0.26, z]), podium);
+  const azalea = leafCard(505, ["#e79aa9", "#f0b3bd", "#d97f92", "#4f7a3a", "#3f6a30"], 9, 46);
+  const azaleaRows = [];
+  goldPots.forEach(([x, z], i) => crownCards(azaleaRows, x, 0.68, z, 0.24, 0.2, 0.24, 16, 40 + i, 0.5));
+  inst(cardGeo, new T.MeshStandardMaterial({ map: azalea, alphaTest: 0.45, side: T.DoubleSide, roughness: 0.8 }), azaleaRows, podium);
+
+  // Concierge counter of white veined stone with backlit lettering, tropical planting on top and an
+  // etched, back-lit glass screen behind (2022-01).
   const whiteStone = hk.canvas(512, 256, (c, w, h) => {
     const r = hk.rng(1207);
-    c.fillStyle = "#eeece8"; c.fillRect(0, 0, w, h);
+    c.fillStyle = "#e9e6e1"; c.fillRect(0, 0, w, h);
     for (let i = 0; i < 26; i++) {
       c.strokeStyle = `rgba(120,124,128,${0.15 + r() * 0.35})`;
       c.lineWidth = 0.6 + r() * 2.4;
@@ -331,11 +488,13 @@ window.buildTheCenterGroundFloor = function(ctx) {
       c.stroke();
     }
   });
-  const whiteStoneMat = new T.MeshStandardMaterial({ map: whiteStone, roughness: 0.18, ...env(0.5) });
-  const CX = -6.9, CZ = 15.4;
-  const desk = mesh(podium, new T.BoxGeometry(3.2, 1.04, 0.8), whiteStoneMat, CX, 0.52, CZ);
-  desk.castShadow = true;
-  mesh(podium, new T.BoxGeometry(3.36, 0.06, 0.95), whiteStoneMat, CX, 1.07, CZ - 0.04);
+  const whiteStoneMat = new T.MeshBasicMaterial({ map: whiteStone, color: 0x9b9893 });
+  const desk = new T.Group();
+  desk.position.set(12.4, 0, 6.2);
+  desk.rotation.y = -0.75;
+  podium.add(desk);
+  mesh(desk, new T.BoxGeometry(3.4, 1.12, 0.8), whiteStoneMat, 0, 0.6, 0);
+  mesh(desk, new T.BoxGeometry(3.3, 0.1, 0.7), gateMat, 0, 0.09, 0);
   const concierge = hk.canvas(1024, 128, (c, w, h) => {
     c.clearRect(0, 0, w, h);
     c.font = "600 88px 'Helvetica Neue', Arial, sans-serif";
@@ -343,70 +502,66 @@ window.buildTheCenterGroundFloor = function(ctx) {
     c.fillStyle = "#ffffff"; c.shadowColor = "#ffffff"; c.shadowBlur = 18;
     c.fillText("C O N C I E R G E", w / 2, h / 2);
   });
-  mesh(podium, new T.PlaneGeometry(2.4, 0.3), new T.MeshBasicMaterial({ map: concierge, transparent: true, depthWrite: false, toneMapped: false }), CX, 0.5, CZ + 0.405);
-  mesh(podium, new T.BoxGeometry(5.2, 0.55, 0.9), brushedMat, CX + 0.2, 0.28, CZ - 1.6);
-  const etched = hk.canvas(512, 256, (c, w, h) => {
+  mesh(desk, new T.PlaneGeometry(2.4, 0.3), new T.MeshBasicMaterial({ map: concierge, transparent: true, depthWrite: false, toneMapped: false }), 0, 0.6, 0.405);
+  const etched = hk.canvas(1024, 256, (c, w, h) => {
     const r = hk.rng(88);
-    c.fillStyle = "rgba(236,242,244,0.55)"; c.fillRect(0, 0, w, h);
-    c.strokeStyle = "rgba(255,255,255,0.9)"; c.lineWidth = 1.2;
-    let x = 0;
-    while (x < w) {
-      const bw = 18 + r() * 40, top = 40 + r() * 150;
+    c.fillStyle = "#cfd8db"; c.fillRect(0, 0, w, h);
+    c.strokeStyle = "rgba(250,253,255,0.95)"; c.lineWidth = 1.2;
+    for (let x = 0; x < w;) {
+      const bw = 24 + r() * 60, top = 70 + r() * 130;
       c.strokeRect(x, top, bw, h - top);
-      for (let y = top + 8; y < h; y += 9) for (let k = x + 4; k < x + bw - 4; k += 7) c.strokeRect(k, y, 3, 4);
-      x += bw + 4;
+      for (let y = top + 8; y < h; y += 9) for (let k = x + 4; k < x + bw - 4; k += 8) c.strokeRect(k, y, 4, 5);
+      x += bw + 6;
     }
+    c.fillStyle = "rgba(120,134,140,0.8)";
+    for (let x = 0; x < w; x += 128) c.fillRect(x, 0, 2, h);
   });
-  mesh(podium, new T.PlaneGeometry(5.4, 3.0), new T.MeshStandardMaterial({ map: etched, transparent: true, depthWrite: false, roughness: 0.4, side: T.DoubleSide }), CX + 0.2, 1.6, CZ - 2.4);
+  mesh(podium, new T.PlaneGeometry(8.6, CEIL), new T.MeshBasicMaterial({ map: etched, color: 0x9fa3a5, side: T.DoubleSide }), 16.2, CEIL / 2, 5.4, -1.1);
   const plantRows = [];
-  {
-    const r = hk.rng(4411);
-    for (let i = 0; i < 9; i++) crownCards(plantRows, CX - 2.0 + i * 0.5, 1.0 + r() * 0.8, CZ - 1.6, 0.35, 0.55, 0.3, 7, 900 + i, 1.1);
-  }
+  for (let i = 0; i < 7; i++) crownCards(plantRows, 11.5 + i * 0.32, 1.75 + (i % 3) * 0.3, 5.3 + i * 0.3, 0.45, 0.55, 0.45, 14, 900 + i, 1.0);
   inst(cardGeo, leafMat, plantRows, podium);
-  const orchid = new T.MeshStandardMaterial({ color: 0xd45ba0, roughness: 0.7 });
-  inst(new T.SphereGeometry(0.11, 6, 4), orchid, [[CX - 1.4, 1.0, CZ - 1.3], [CX - 1.2, 1.1, CZ - 1.4], [CX + 1.3, 0.95, CZ - 1.3], [CX + 1.5, 1.05, CZ - 1.4]], podium);
 
-  // Escalators to the first-floor lobby: stainless side cladding, clear glass balustrades, black
-  // handrails, ribbed steps, rising from the front of the hall towards the core (2022-01).
+  // Two pairs of escalators at the garden side, rising west to the first floor: polished cladding,
+  // clear balustrades, black handrails looping at the foot.
   const stepTex = hk.canvas(64, 64, (c, w, h) => {
     c.fillStyle = "#3c3f42"; c.fillRect(0, 0, w, h);
     for (let x = 0; x < w; x += 4) { c.fillStyle = "#5a5e62"; c.fillRect(x, 0, 2, h); }
     c.fillStyle = "#c9a52c"; c.fillRect(0, 0, 3, h); c.fillRect(w - 3, 0, 3, h); c.fillRect(0, h - 4, w, 4);
   });
   stepTex.wrapS = stepTex.wrapT = T.RepeatWrapping;
-  const ESC_L = 13.3, ESC_A = Math.PI / 6, ESC_Z = 17.4;
+  const ESC_L = 9.8, ESC_A = Math.PI / 6, ESC_X = -2.6;
   stepTex.repeat.set(1, ESC_L / 0.4);
   const stepMat = new T.MeshStandardMaterial({ map: stepTex, roughness: 0.6, metalness: 0.3 });
   const newelGeo = new T.TorusGeometry(0.47, 0.035, 6, 18, Math.PI);
   newelGeo.rotateY(Math.PI / 2);
-  for (const ex of [11.6, 13.4]) {
+  for (const ez of [11.1, 9.4, 6.9, 5.2]) {
+    // Built facing +z, then turned so the foot looks east (+x) and the flight climbs west.
+    const base = new T.Group();
+    base.position.set(ESC_X, 0.1, ez);
+    base.rotation.y = Math.PI / 2;
+    podium.add(base);
     const g = new T.Group();
-    g.position.set(ex, 0, ESC_Z);
     g.rotation.x = ESC_A;
-    mesh(g, new T.BoxGeometry(1.7, 1.0, ESC_L), mats.steelMat, 0, -0.5, -ESC_L / 2).castShadow = true;
+    base.add(g);
+    mesh(g, new T.BoxGeometry(1.5, 0.75, ESC_L), gateMat, 0, -0.38, -ESC_L / 2);
     mesh(g, new T.BoxGeometry(1.0, 0.02, ESC_L), stepMat, 0, 0.01, -ESC_L / 2);
+    mesh(base, new T.BoxGeometry(1.5, 0.12, 1.2), gateMat, 0, -0.05, 0.6);
     for (const s of [-1, 1]) {
       mesh(g, new T.BoxGeometry(0.02, 0.92, ESC_L), clearGlass, s * 0.56, 0.5, -ESC_L / 2);
       mesh(g, new T.BoxGeometry(0.07, 0.07, ESC_L), rubberMat, s * 0.56, 0.98, -ESC_L / 2);
-    }
-    podium.add(g);
-    // Flat landing and the rounded handrail newels at the foot.
-    mesh(podium, new T.BoxGeometry(1.7, 0.16, 1.2), mats.steelMat, ex, 0.08, ESC_Z + 0.6);
-    for (const s of [-1, 1]) {
-      mesh(podium, new T.BoxGeometry(0.02, 0.9, 1.2), clearGlass, ex + s * 0.56, 0.5, ESC_Z + 0.6);
-      mesh(podium, new T.BoxGeometry(0.07, 0.07, 1.2), rubberMat, ex + s * 0.56, 0.98, ESC_Z + 0.6);
-      mesh(podium, newelGeo, rubberMat, ex + s * 0.56, 0.51, ESC_Z + 1.2);
+      mesh(base, new T.BoxGeometry(0.02, 0.9, 1.2), clearGlass, s * 0.56, 0.5, 0.6);
+      mesh(base, new T.BoxGeometry(0.07, 0.07, 1.2), rubberMat, s * 0.56, 0.98, 0.6);
+      mesh(base, newelGeo, rubberMat, s * 0.56, 0.51, 1.2);
     }
   }
-  // Bamboo planted under the escalators.
+  // Bamboo planted beyond the escalators, against the garden glass.
   const caneRows = [], bLeafRows = [];
   {
     const r = hk.rng(3131);
-    for (let i = 0; i < 16; i++) {
-      const x = 11.0 + r() * 3.0, z = 9.6 + r() * 3.6, hgt = Math.min((ESC_Z - z) * Math.tan(ESC_A) - 0.9, 2.2 + r() * 1.6);
+    for (let i = 0; i < 18; i++) {
+      const x = -13.4 - r() * 1.6, z = 3.5 + r() * 9.5, hgt = 2.4 + r() * 1.0;
       caneRows.push([x, hgt / 2, z, 0, 1, hgt, 1, (r() - 0.5) * 0.1, (r() - 0.5) * 0.1]);
-      crownCards(bLeafRows, x, hgt * 0.75, z, 0.35, hgt * 0.3, 0.35, 6, 5000 + i, 0.9);
+      crownCards(bLeafRows, x, hgt * 0.65, z, 0.45, hgt * 0.36, 0.45, 9, 5000 + i, 0.9);
     }
   }
   const caneMat = new T.MeshStandardMaterial({ color: 0x6f8f3e, roughness: 0.55 });
@@ -414,48 +569,149 @@ window.buildTheCenterGroundFloor = function(ctx) {
   inst(cardGeo, bambooLeafMat, bLeafRows, podium);
 
   // =========================================================================
-  // 2. QUEEN'S ROAD ENTRANCE PORTAL: a recess under a stepped, curved stainless canopy whose soffits
-  //    carry downlights, with stainless lettering over the doors (2022-08 photograph from the plaza).
+  // 2. QUEEN'S ROAD PORCH (2022-08 photograph from the plaza): an 11.2 m high dark recess between the
+  //    mega-columns. Grey-green glass panels with bronze strips line it; a curved drum of the same
+  //    glass ends in a warped polished lip, and a lower louvred canopy hangs over the dark doorway.
   // =========================================================================
-  const steps = [[6.9, 20.5], [6.45, 19.9], [6.0, 19.2], [5.55, 18.4]];
-  for (const [y, zf] of steps) {
-    const sh = new T.Shape();
-    sh.moveTo(-7.5, -16.8);
-    for (let i = 0; i <= 24; i++) {
-      const a = (i / 24) * Math.PI;
-      sh.lineTo(7.5 * Math.cos(a), -(16.8 + (zf - 16.8) * Math.sin(a)));
+  const PZ0 = 16.6;                                                                 // back of the recess
+  const greenMat = new T.MeshStandardMaterial({ color: 0x56645c, roughness: 0.25, metalness: 0.1 });
+  hk.shader(greenMat, "tc-porch-green-v1", `
+    vec3 wn=tcAxis(inverseTransformDirection(normal,viewMatrix)),ray=tcRay();
+    float lat=abs(wn.x)>.8?hkPos.z:hkPos.x;
+    vec2 p=vec2(lat,hkPos.y),s=floor(p/vec2(.95,1.05));
+    vec3 c=vec3(.066,.079,.070)*(.88+.24*tcHash(s));
+    c*=.88+.12*step(.35,tcHash(s+4.))+.10*sin(p.x*70.)*step(.6,tcHash(s+8.));
+    c*=1.-.6*tcJoint(p,vec2(.95,1.05),.006);
+    float down=smoothstep(11.2,2.,hkPos.y);
+    c*=.75+.75*down;
+    c+=min(tcStreet(hkPos,reflect(ray,wn)),vec3(.6))*(.05+.25*pow(1.-abs(dot(ray,wn)),3.));
+    float ax=abs(hkPos.x);
+    if(hkPos.y<6.6&&ax>4.9){
+      // Bronze light strips and the small star lamps at their outer ends.
+      float f=abs(fract((hkPos.y-2.35)/.92)-.5)*.92;
+      float on=step(2.1,hkPos.y)*step(hkPos.y,6.2)*step(ax,6.75);
+      c=mix(c,vec3(.16,.095,.05),on*(1.-smoothstep(.045,.06,f)));
+      c+=vec3(1.5,1.15,.7)*on*(1.-smoothstep(.004,.016,abs(f-.052)))*.35;
+      vec2 l=vec2(ax-7.0,(fract((hkPos.y-2.35)/.92)-.5)*.92);
+      c+=vec3(1.6,1.45,1.2)*step(2.1,hkPos.y)*step(hkPos.y,6.2)*exp(-dot(l,l)*900.);
     }
-    sh.closePath();
-    const geo = new T.ExtrudeGeometry(sh, { depth: 0.26, bevelEnabled: false, curveSegments: 24 });
-    geo.rotateX(-Math.PI / 2);
-    const slab = new T.Mesh(geo, mats.steelMat);
-    slab.position.y = y;
-    slab.castShadow = true;
-    // Soffit with downlights, a hair below the stainless slab.
-    const soffitGeo = new T.ShapeGeometry(sh, 24);
-    soffitGeo.rotateX(-Math.PI / 2);
-    const soffit = new T.Mesh(soffitGeo, ceilMat);
-    soffit.position.y = y - 0.01;
-    podium.add(slab, soffit);
+    if(hkPos.y>9.&&ax<4.6)c=mix(c,vec3(.014,.015,.015),1.-smoothstep(.05,.07,abs(abs(hkPos.y-10.15)-.42)));
+    outgoingLight=c*mix(.5,1.,hkStrength);
+  `, streetUniforms(), STREET + JOINT);
+  const polishedDark = new T.MeshStandardMaterial({ color: 0x1b1817, roughness: 0.2, metalness: 0.3 });
+  hk.shader(polishedDark, "tc-dark-stone-v1", `
+    vec3 wn=tcAxis(inverseTransformDirection(normal,viewMatrix)),ray=tcRay();
+    vec3 b=normalize(wn+.05*(vec3(tcValue(hkPos.xy*1.9),0.,tcValue(hkPos.zy*2.1))-.5));
+    outgoingLight=(vec3(.012,.010,.009)+tcStreet(hkPos,reflect(ray,b))*(.075+.5*pow(1.-abs(dot(wn,ray)),3.)))*mix(.4,1.,hkStrength);
+  `, streetUniforms(), STREET);
+  const soffitMat = new T.MeshStandardMaterial({ color: 0x6d6761, roughness: 0.5, side: T.DoubleSide });
+  hk.shader(soffitMat, "tc-porch-soffit-v1", `
+    vec2 p=hkPos.xz;
+    vec3 c=vec3(.085,.077,.070)*(.85+.3*tcHash(floor(p/vec2(1.9,1.2))))*(1.-.6*tcJoint(p,vec2(1.9,1.2),.006));
+    c*=.7+.6*smoothstep(16.6,20.6,hkPos.z);
+    float d=length((fract(p/vec2(1.9,1.2)+vec2(.5,.0))-.5)*vec2(1.9,1.2));
+    outgoingLight=c+vec3(2.4,2.2,1.8)*(1.-smoothstep(.05,.075,d));
+  `, streetUniforms(), STREET + JOINT);
+  // Fine louvre bands of the fascia and the lower canopy: horizontal bronze-grey blades.
+  const bladeMat = new T.MeshStandardMaterial({ color: 0x77706a, roughness: 0.35, metalness: 0.7 });
+  hk.shader(bladeMat, "tc-porch-blade-v1", `
+    vec3 wn=tcAxis(inverseTransformDirection(normal,viewMatrix)),ray=tcRay();
+    float fw=max(fwidth(hkPos.y),1e-4),f=fract(hkPos.y/.075);
+    float near=1.-smoothstep(.02,.05,fw);
+    vec3 m=tcStreet(hkPos,reflect(ray,normalize(wn+vec3(0.,mix(0.,mix(.5,-.35,f),near),0.))));
+    float k=mix(.62,mix(1.15,.12,smoothstep(.45,.8,f)),near);
+    float x=abs(fract(hkPos.x/1.9+.5)-.5)*1.9;
+    outgoingLight=(m*vec3(.52,.48,.45)+vec3(.03))*k*(1.-.7*(1.-smoothstep(.01,.025+fw,x)))*mix(.3,1.,hkStrength);
+  `, streetUniforms(), STREET);
+
+  // Fascia over the porch, between the columns: warped sheet, louvres, warped sheet.
+  mesh(podium, new T.BoxGeometry(15.3, 0.35, 0.7), mats.sheetMat, 0, 13.05, 20.15);
+  mesh(podium, new T.BoxGeometry(15.3, 1.05, 0.5), bladeMat, 0, 12.35, 20.15);
+  mesh(podium, new T.BoxGeometry(15.3, 0.62, 0.7), mats.sheetMat, 0, 11.5, 20.15);
+  const soffit = mesh(podium, new T.PlaneGeometry(15.3, 3.9), soffitMat, 0, 11.2, 18.55);
+  soffit.rotation.x = Math.PI / 2;
+  // Side returns, back panels either side of the doorway, and the wall above it.
+  for (const s of [-1, 1]) {
+    mesh(podium, new T.PlaneGeometry(3.6, 11.2), greenMat, s * 7.6, 5.6, 18.4, -s * Math.PI / 2);
+    mesh(podium, new T.BoxGeometry(2.9, 11.2, 0.2), greenMat, s * 6.15, 5.6, PZ0);
+    // Dark polished posts beside the doors and a slimmer pair inside.
+    mesh(podium, new T.BoxGeometry(1.0, 6.8, 1.5), polishedDark, s * 4.45, 3.4, 17.2);
+    mesh(podium, new T.BoxGeometry(0.75, 6.8, 0.8), polishedDark, s * 2.35, 3.4, PZ0 - 0.6);
   }
-  mesh(podium, new T.BoxGeometry(15.4, 0.62, 0.5), mats.steelMat, 0, 7.55, 20.25);
-  mesh(podium, new T.BoxGeometry(15.2, 0.4, 0.16), mats.steelMat, 0, 5.35, 16.92);
-  const letters = hk.canvas(1024, 96, (c, w, h) => {
+  mesh(podium, new T.BoxGeometry(9.6, 4.6, 0.2), greenMat, 0, 8.9, PZ0);
+  // A bowed plan: half-width w, springing at the back wall, reaching zf in the middle.
+  function bow(w, zf, zs, n = 28) {
+    const s = new T.Shape();
+    s.moveTo(-w, -PZ0);
+    s.lineTo(-w, -zs);
+    for (let i = 1; i < n; i++) {
+      const u = -1 + (2 * i) / n;
+      s.lineTo(w * u, -(zs + (zf - zs) * (1 - u * u)));
+    }
+    s.lineTo(w, -zs); s.lineTo(w, -PZ0);
+    s.closePath();
+    return s;
+  }
+  function drumPart(shape, y0, y1, mat) {
+    const g = new T.ExtrudeGeometry(shape, { depth: y1 - y0, bevelEnabled: false });
+    g.rotateX(-Math.PI / 2);
+    return mesh(podium, g, mat, 0, y0, 0);
+  }
+  function soffitPart(shape, y) {
+    const g = new T.ShapeGeometry(shape);
+    g.rotateX(-Math.PI / 2);
+    mesh(podium, g, soffitMat, 0, y, 0);
+  }
+  // Upper canopy: green drum to the soffit, warped lip; lower canopy: louvres over a warped lip.
+  drumPart(bow(6.1, 18.6, 17.3), 9.0, 11.2, greenMat);
+  drumPart(bow(6.5, 19.1, 17.6), 8.55, 9.0, mats.sheetMat);
+  soffitPart(bow(6.5, 19.1, 17.6), 8.54);
+  const chamfer = (w, zf) => {
+    const s = new T.Shape();
+    s.moveTo(-w, -PZ0); s.lineTo(-w, -(zf - 0.9)); s.lineTo(-w + 1.3, -zf); s.lineTo(w - 1.3, -zf); s.lineTo(w, -(zf - 0.9)); s.lineTo(w, -PZ0); s.closePath();
+    return s;
+  };
+  drumPart(chamfer(4.7, 18.7), 7.45, 8.55, bladeMat);
+  drumPart(chamfer(5.0, 19.0), 6.8, 7.45, mats.sheetMat);
+  soffitPart(chamfer(5.0, 19.0), 6.79);
+  // Doorway: a dark bronze frame, tinted glass above and beside the opening, three pairs of doors.
+  const doorGlass = new T.MeshStandardMaterial({ color: 0x0b0d0d, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.5, depthWrite: false, side: T.DoubleSide });
+  hk.shader(doorGlass, "tc-door-glass-v1", `
+    vec3 wn=tcAxis(inverseTransformDirection(normal,viewMatrix)),ray=tcRay();
+    vec3 m=tcStreet(hkPos,reflect(ray,wn));
+    outgoingLight=vec3(.01)+m*(.16+.5*pow(1.-abs(dot(wn,ray)),3.))*hkStrength;
+  `, streetUniforms(), STREET);
+  mesh(podium, new T.PlaneGeometry(7.9, 6.8), doorGlass, 0, 3.4, PZ0 + 0.05);
+  const frameRows = [[0, 2.72, 7.9, 0.12], [0, 4.45, 7.9, 0.5]];
+  inst(new T.BoxGeometry(1, 1, 0.14), polishedDark, [...frameRows.map(([x, y, w, h]) => [x, y, PZ0 + 0.06, 0, w, h, 1]),
+    ...[-1.95, -0.65, 0.65, 1.95].map(x => [x, 1.36, PZ0 + 0.06, 0, 0.07, 2.72, 1])], podium);
+  inst(new T.CylinderGeometry(0.022, 0.022, 1.3, 8), mats.steelMat,
+    [-1.45, -1.15, -0.15, 0.15, 1.15, 1.45].map(x => [x, 1.25, PZ0 + 0.16]), podium);
+
+  // Name on the lower lip of the canopy, in raised stainless letters over a dark backing line. The
+  // exact position is inferred: the dated photographs confirm steel lettering, not its height.
+  const letters = hk.canvas(2048, 192, (c, w, h) => {
     c.clearRect(0, 0, w, h);
     const g = c.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, "#ffffff"); g.addColorStop(0.5, "#aeb6bb"); g.addColorStop(1, "#e8edf0");
-    c.fillStyle = g; c.strokeStyle = g;
+    g.addColorStop(0, "#ffffff"); g.addColorStop(0.5, "#d9dcdc"); g.addColorStop(1, "#ffffff");
     c.textBaseline = "middle";
-    c.font = "600 66px 'Noto Sans TC', 'PingFang HK', sans-serif";
-    c.fillText("中 環 中 心", 150, h / 2);
-    c.font = "600 54px 'Helvetica Neue', Arial, sans-serif";
-    c.fillText("THE CENTER", 560, h / 2 + 2);
-    c.lineWidth = 6;
-    for (const rot of [0, Math.PI / 4]) {
-      c.save(); c.translate(80, h / 2); c.rotate(rot); c.strokeRect(-26, -26, 52, 52); c.restore();
-    }
+    c.lineJoin = "round";
+    const draw = (o, paint, stroke) => {
+      c.fillStyle = c.strokeStyle = paint;
+      c.font = "700 128px 'Noto Sans TC', 'PingFang HK', sans-serif";
+      c.lineWidth = stroke;
+      c.fillText("中 環 中 心", 330 + o, h / 2 + o);
+      if (stroke) c.strokeText("中 環 中 心", 330 + o, h / 2 + o);
+      c.font = "700 118px 'Helvetica Neue', Arial, sans-serif";
+      c.fillText("THE CENTER", 1130 + o, h / 2 + 4 + o);
+      if (stroke) c.strokeText("THE CENTER", 1130 + o, h / 2 + 4 + o);
+      c.lineWidth = 11 + stroke;
+      for (const rot of [0, Math.PI / 4]) { c.save(); c.translate(200 + o, h / 2 + o); c.rotate(rot); c.strokeRect(-46, -46, 92, 92); c.restore(); }
+    };
+    draw(5, "rgba(8,8,8,0.9)", 10);
+    draw(0, g, 0);
   });
-  mesh(podium, new T.PlaneGeometry(4.6, 0.43), new T.MeshStandardMaterial({ map: letters, transparent: true, alphaTest: 0.3, metalness: 0.5, roughness: 0.25, ...env(1.0) }), 0, 5.35, 17.01);
+  mesh(podium, new T.PlaneGeometry(7.2, 0.675), new T.MeshBasicMaterial({ map: letters, transparent: true, depthWrite: false }), 0, 8.0, 18.72);
 
   // =========================================================================
   // 3. PLAZA POOL: a rounded overflow lip of grey granite, a dark green speckled floor seen through
@@ -488,24 +744,22 @@ window.buildTheCenterGroundFloor = function(ctx) {
   });
   speckle.wrapS = speckle.wrapT = T.RepeatWrapping;
   // The lip, like the pool floor, is dark green speckled granite polished wet (2014-09).
-  const rimMat = new T.MeshStandardMaterial({ map: repeatTex(speckle, 1 / 1.2, 1 / 1.2), color: 0xbfc8c2, roughness: 0.2, ...env(0.45) });
-  const ringMat = new T.MeshStandardMaterial({ color: 0x8e9192, roughness: 0.3, ...env(0.3) });
+  // Its light comes from the shader: with the viewer's sun a single flat bevel facet flashed white.
+  const rimMat = new T.MeshStandardMaterial({ map: repeatTex(speckle, 1 / 1.2, 1 / 1.2), color: 0xbfc8c2, roughness: 0.9 });
+  hk.shader(rimMat, "tc-pool-rim-v1", `
+    vec3 wn=tcAxis(inverseTransformDirection(normal,viewMatrix)),ray=tcRay();
+    vec3 mir=tcStreet(hkPos,reflect(ray,normalize(wn+.06*(vec3(tcValue(hkPos.xz*3.),0.,tcValue(hkPos.zx*3.))-.5))));
+    outgoingLight=diffuseColor.rgb*(.55+.75*max(wn.y,0.))*(.5+.5*min(dot(outgoingLight,vec3(4.)),1.))*mix(.3,1.,hkStrength)
+      +mir*(.05+.35*pow(1.-abs(dot(ray,wn)),3.))*hkStrength;
+  `, streetUniforms(), STREET);
+  const ringMat = new T.MeshStandardMaterial({ color: 0x8e9192, roughness: 0.45 });
   hk.masonry(ringMat, 1.2, 0.6, 1);
+  const islandMat = new T.MeshStandardMaterial({ color: 0x5c625f, roughness: 0.45 });
+  hk.masonry(islandMat, 1.2, 0.6, 1);
   const rim = new T.Mesh(rimGeo, rimMat);
   rim.position.y = 0.06;
   rim.castShadow = rim.receiveShadow = true;
   ground.add(rim);
-  speckle.repeat.set((PW - 0.9) / 1.2, (PD - 0.9) / 1.2);
-  const poolFloor = new T.Mesh(new T.PlaneGeometry(PW - 0.9, PD - 0.9), new T.MeshStandardMaterial({ map: speckle, roughness: 0.5 }));
-  poolFloor.rotation.x = -Math.PI / 2;
-  poolFloor.position.set(PX, 0.06, PZ);
-  const water = new T.Mesh(new T.PlaneGeometry(PW - 0.7, PD - 0.7), new T.MeshStandardMaterial({
-    color: 0x1d3532, roughness: 0.03, metalness: 0.3, transparent: true, opacity: 0.62, depthWrite: false, ...env(1.3),
-  }));
-  water.rotation.x = -Math.PI / 2;
-  water.position.set(PX, 0.4, PZ);
-  ground.add(poolFloor, water);
-
   // Drum plinth (dark polished granite), a step ring at the water line and a pale coping.
   const BX = 17.6, BZ = 41.2, SX = 2.25, SZ = 3.6, TOP = 1.32;
   const drum = new T.Mesh(new T.CylinderGeometry(1, 1, TOP - 0.3, 56), mats.darkGraniteMat);
@@ -520,31 +774,120 @@ window.buildTheCenterGroundFloor = function(ctx) {
   coping.position.set(BX, TOP - 0.02, BZ);
   ground.add(drum, stepRing, coping);
 
+  // What the water mirrors of the plinth: a side elevation of the drum and the buffalo, drawn from the
+  // mesh itself as seen from the plaza. 9 m along the pool by 4.5 m high.
+  const MIR = { z0: BZ - 4.5, w: 9, h: 4.5 };
+  let bullGeo = null;
+  const bullYaw = -Math.PI * 0.06, bullScale = 1.5;
   if (typeof window.theCenterBronzeBulls === "function") {
-    // Cast bronze: dark brown in the hollows, warmer where hands and rain have rubbed it, broken by
-    // hammer marks, all painted in the shader from world position (no UVs on the Blender mesh).
-    const bronzeMat = new T.MeshStandardMaterial({ color: 0x64503c, roughness: 0.42, metalness: 0.62, ...env(0.9) });
-    hk.shader(bronzeMat, "tc-bronze-v1", `
-      vec3 bn = normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz);
-      vec3 p = hkPos*9.;
-      float dent = hkValue(p.xy+p.z*.7)*.55+hkValue(p.zy*1.9+3.1)*.45;
-      float hammer = smoothstep(.35,.75,dent);
-      float rubbed = smoothstep(.35,.95,bn.y)*.55+smoothstep(.55,1.,hkValue(hkPos.xz*2.3))*.25;
-      float patina = hkValue(hkPos.xy*1.3+hkPos.z*.4);
-      vec3 tone = mix(vec3(.6,.47,.34), vec3(1.2,1.0,.74), rubbed);
-      tone = mix(tone, vec3(.42,.36,.26), .25*smoothstep(.6,.9,patina));
-      outgoingLight *= tone*(.82+.3*hammer);
-    `, {}, `uniform mat4 hkLocal;
-      float hkHash(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
-      float hkValue(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-        return mix(mix(hkHash(i),hkHash(i+vec2(1.,0.)),f.x),mix(hkHash(i+vec2(0.,1.)),hkHash(i+vec2(1.,1.)),f.x),f.y);}`);
-    const bulls = new T.Mesh(window.theCenterBronzeBulls(T), bronzeMat);
-    bulls.position.set(BX, TOP, BZ - 0.25);
-    bulls.rotation.y = -Math.PI * 0.06;
-    bulls.scale.setScalar(1.5);
+    // Cast bronze: near-black brown in the hollows, golden where hands and rain have rubbed it, with
+    // hammer marks. The dents tilt the normal, so sky and street break up over them.
+    const bronzeMat = new T.MeshStandardMaterial({ color: 0x5a4330, roughness: 0.45, metalness: 0.7 });
+    hk.shader(bronzeMat, "tc-bronze-v3", `
+      vec3 bn=tcAxis(inverseTransformDirection(normal,viewMatrix)),ray=tcRay();
+      // Two skewed planes, so the dents never line up with the body's axes.
+      vec2 pa=mat2(.8,.6,-.6,.8)*(hkPos.zy+hkPos.x*vec2(.7,.5)),pb=mat2(.5,-.87,.87,.5)*(hkPos.zy+hkPos.x*vec2(-.6,.8));
+      vec3 d1=vec3(tcValue(pa*5.),tcValue(pb*5.4+4.),tcValue(pa*4.6+18.))-.5;
+      vec3 d2=vec3(tcValue(pb*15.),tcValue(pa*17.+2.),tcValue(pb*16.+5.))-.5;
+      vec3 dn=normalize(bn+d1*.55+d2*.42);
+      float cav=smoothstep(-.4,.4,d1.x+d1.y+d2.z*.8);
+      float rub=smoothstep(.2,.95,dn.y)*.35+smoothstep(.4,.85,tcValue(pa*1.7+3.))*.45;
+      vec3 base=mix(vec3(.050,.032,.021),vec3(.17,.092,.040),rub*(.45+.55*cav));
+      vec3 key=normalize(vec3(-.55,.75,.35));
+      float dif=pow(max(dot(dn,key)*.5+.5,0.),2.2);
+      // Broad sky-and-ground reflection: sharp building edges would scribble over the dents.
+      vec3 r1=reflect(ray,dn);
+      vec3 mir=mix(vec3(.13,.115,.10),vec3(.72,.78,.84),smoothstep(-.15,.75,r1.y));
+      float spec=pow(max(dot(r1,key),0.),14.)*.9;
+      vec3 metal=mix(vec3(.26,.19,.14),vec3(.48,.32,.17),rub);
+      float lit=min(dot(outgoingLight,vec3(1.)),.5);
+      outgoingLight=(base*dif*2.1+(mir*.30+spec)*metal*(.35+.65*cav))*(.72+.56*lit)*mix(.3,1.,hkStrength);
+    `, streetUniforms(), STREET);
+    bullGeo = window.theCenterBronzeBulls(T);
+    const bulls = new T.Mesh(bullGeo, bronzeMat);
+    bulls.position.set(BX, TOP, BZ);
+    bulls.rotation.y = bullYaw;
+    bulls.scale.setScalar(bullScale);
     bulls.castShadow = bulls.receiveShadow = true;
     ground.add(bulls);
   }
+  const mirrorTex = hk.canvas(1024, 512, (c, w, h) => {
+    c.clearRect(0, 0, w, h);
+    const X = z => ((z - MIR.z0) / MIR.w) * w, Y = y => h - (y / MIR.h) * h;
+    c.fillStyle = "#2e3231"; c.fillRect(X(BZ - SZ), Y(TOP - 0.06), X(BZ + SZ) - X(BZ - SZ), h);
+    c.fillStyle = "#8f918c"; c.fillRect(X(BZ - SZ - 0.06), Y(TOP + 0.02), X(BZ + SZ) - X(BZ - SZ) + 6, 9);
+    c.fillStyle = "#1c1f1e"; for (let z = -2.4; z < 3; z += 1.6) c.fillRect(X(BZ + z), Y(TOP - 0.06), 2, h);
+    if (!bullGeo) return;
+    const P = bullGeo.attributes.position, N = bullGeo.attributes.normal, I = bullGeo.index;
+    const cs = Math.cos(bullYaw) * bullScale, sn = Math.sin(bullYaw) * bullScale, tris = [];
+    for (let i = 0; i < I.count; i += 3) {
+      const a = I.getX(i), nx = N.getX(a);
+      if (nx > 0.35) continue;
+      tris.push([P.getX(a), i, 0.3 + 0.7 * Math.max(0, N.getY(a) * 0.75 - nx * 0.35)]);
+    }
+    tris.sort((p, q) => q[0] - p[0]);
+    for (const [, i, k] of tris) {
+      c.fillStyle = c.strokeStyle = `rgb(${120 * k | 0},${84 * k | 0},${56 * k | 0})`;
+      c.beginPath();
+      for (let j = 0; j < 3; j++) {
+        const v = I.getX(i + j);
+        const px = X(BZ - P.getX(v) * sn + P.getZ(v) * cs), py = Y(TOP + P.getY(v) * bullScale);
+        if (j) c.lineTo(px, py); else c.moveTo(px, py);
+      }
+      c.closePath(); c.fill(); c.stroke();
+    }
+  });
+  // The impostor's coordinates jump at its plane; mipmaps would draw that jump as a line.
+  mirrorTex.generateMipmaps = false;
+  mirrorTex.minFilter = T.LinearFilter;
+  // Still water over the speckled floor. Every pixel follows its mirrored ray to the hedge islands,
+  // the plinth and buffalo, the blue screen behind them, and then the street.
+  const waterMat = new T.MeshStandardMaterial({ color: 0x24443c, roughness: 0.1 });
+  hk.shader(waterMat, "tc-water-v1", `
+    vec3 ray=tcRay();
+    vec2 p=hkPos.xz;
+    vec2 rip=vec2(tcValue(p*vec2(2.1,5.)+3.),tcValue(p*vec2(5.,2.3)+7.))-.5;
+    rip+=.5*(vec2(tcValue(p*11.),tcValue(p*12.+5.))-.5);
+    vec3 n=normalize(vec3(rip.x*.014,1.,rip.y*.014));
+    vec3 r=reflect(ray,n);
+    vec2 below=p+ray.xz/max(-ray.y,.2)*.25+rip*.03;
+    float g=tcValue(below*46.),g2=tcValue(below*37.+3.);
+    vec3 bed=mix(vec3(.006,.016,.013),vec3(.030,.066,.054),g)+vec3(.09,.12,.105)*smoothstep(.72,.9,g2)*g;
+    bed*=.75+.5*tcValue(below*.9);
+    vec3 c=tcStreet(hkPos,r);
+    vec3 h;
+    float t=(21.4-hkPos.x)/max(r.x,1e-3);
+    if(r.x>0.){
+      h=hkPos+r*t;
+      float u=(h.z-41.2)/8.2,top=7.6+2.9*(1.-u*u);
+      if(abs(u)<1.&&h.y<top){
+        c=mix(vec3(.36,.46,.55),vec3(.045,.17,.46),smoothstep(.1,.6,h.y/11.));
+        vec2 l=vec2(h.z+h.y*.55,h.z-h.y*.55)/1.47;
+        vec2 d=abs(fract(l)-.5);
+        c=mix(c,vec3(.75,.82,.88),.6*max(step(d.x,.035),step(d.y,.035)));
+      }
+      float tb=(17.0-hkPos.x)/max(r.x,1e-3);
+      if(tb>0.){
+        h=hkPos+r*tb;
+        vec2 uv=vec2((h.z-${MIR.z0.toFixed(2)})/${MIR.w.toFixed(1)},h.y/${MIR.h.toFixed(1)});
+        vec4 m=texture2D(tcMirror,clamp(uv,0.,1.));
+        c=mix(c,m.rgb,m.a*step(0.,uv.x)*step(uv.x,1.)*step(uv.y,.99));
+      }
+    }
+    for(int i=0;i<2;i++){
+      vec4 k=i==0?vec4(13.4,.5,38.,1.17):vec4(13.2,.5,44.6,1.08);
+      vec3 q=vec3(1./k.w,1./.75,1./k.w),o=(hkPos-k.xyz)*q,v=r*q;
+      float A=dot(v,v),B=dot(o,v),D=B*B-A*(dot(o,o)-1.);
+      if(D>0.&&-B>0.){vec3 s=hkPos+r*(-B-sqrt(D))/A;c=vec3(.045,.10,.025)*(.5+1.1*tcValue(s.zy*14.))*(.6+s.y);}
+    }
+    float f=.10+.80*pow(1.-clamp(-ray.y,0.,1.),3.);
+    outgoingLight=mix(bed,c,f)*mix(.3,1.,hkStrength);
+  `, { ...streetUniforms(), tcMirror: { value: mirrorTex } }, STREET + "uniform sampler2D tcMirror;");
+  const water = new T.Mesh(new T.PlaneGeometry(PW - 0.7, PD - 0.7), waterMat);
+  water.rotation.x = -Math.PI / 2;
+  water.position.set(PX, 0.4, PZ);
+  ground.add(water);
+
   // Floodlights round the top of the drum, aimed in at the sculpture.
   const spotRows = [];
   for (let i = 0; i < 12; i++) {
@@ -560,8 +903,8 @@ window.buildTheCenterGroundFloor = function(ctx) {
   lipGeo.rotateX(Math.PI / 2);
   const islandCards = [];
   for (const [ix, iz, ir] of [[13.4, 38.0, 1.3], [13.2, 44.6, 1.2]]) {
-    const wall = new T.Mesh(ringWall, ringMat); wall.scale.set(ir, 1, ir); wall.position.set(ix, 0.3, iz);
-    const lip = new T.Mesh(lipGeo, ringMat); lip.scale.set(ir, 1, ir); lip.position.set(ix, 0.56, iz);
+    const wall = new T.Mesh(ringWall, islandMat); wall.scale.set(ir, 1, ir); wall.position.set(ix, 0.3, iz);
+    const lip = new T.Mesh(lipGeo, islandMat); lip.scale.set(ir, 1, ir); lip.position.set(ix, 0.56, iz);
     const dome = new T.Mesh(domeGeo, crownMat); dome.scale.set(ir * 0.9, 0.62, ir * 0.9); dome.position.set(ix, 0.5, iz);
     dome.castShadow = true;
     ground.add(wall, lip, dome);

@@ -36,7 +36,8 @@
     ["crown", "階梯塔冠與塔尖"],
     ["plaza", "廣場水池與銅牛"],
     ["garden", "長發花園玻璃廳"],
-    ["lobby", "玻璃大堂與電梯"],
+    ["entrance", "內凹正門與雨篷"],
+    ["lobby", "地面大堂室內"],
     ["night", "夜間燈帶"]
   ],
   "scenery": ["the-center_ground"],
@@ -60,6 +61,7 @@
       "corbel": 55,
       "plaza": 55,
       "garden": 60,
+      "entrance": 55,
       "lobby": 45
     }
   }

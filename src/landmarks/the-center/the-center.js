@@ -122,39 +122,6 @@ window.buildTheCenter = function(detail) {
     return t;
   }
 
-  function makeDimpledSteelTex() {
-    if (far) return null;
-    const t = hk.canvas(256, 256, (c, w, h) => {
-      // Mirror-polished perforated stainless cladding of the mega-columns (2022-01 photograph of the
-      // Queen's Road entrance): bright panels, each with a grid of round pressed dimples that catch
-      // a dark rim and a bright centre, and fine panel joints.
-      c.fillStyle = "#e4e9ec";
-      c.fillRect(0, 0, w, h);
-      const g = c.createLinearGradient(0, 0, w, 0);
-      g.addColorStop(0, "rgba(120,132,140,0.16)");
-      g.addColorStop(0.35, "rgba(255,255,255,0.10)");
-      g.addColorStop(0.7, "rgba(140,150,158,0.12)");
-      g.addColorStop(1, "rgba(255,255,255,0.08)");
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
-      c.strokeStyle = "rgba(70, 80, 88, 0.55)";
-      c.lineWidth = 2;
-      c.strokeRect(1, 1, w - 2, h / 2 - 2);
-      c.strokeRect(1, h / 2 + 1, w - 2, h / 2 - 2);
-      for (let y = 12; y < h; y += 16) {
-        if (Math.abs(y - h / 2) < 6) continue;
-        for (let x = 12; x < w; x += 16) {
-          c.fillStyle = "rgba(78, 88, 96, 0.55)";
-          c.beginPath(); c.arc(x, y, 3.6, 0, Math.PI * 2); c.fill();
-          c.fillStyle = "rgba(255, 255, 255, 0.85)";
-          c.beginPath(); c.arc(x - 0.8, y - 0.8, 1.6, 0, Math.PI * 2); c.fill();
-        }
-      }
-    });
-    t.wrapS = t.wrapT = T.RepeatWrapping;
-    return t;
-  }
-
   function makeCrownSlopeTex() {
     if (far) return null;
     const t = hk.canvas(256, 256, (c, w, h) => {
@@ -238,7 +205,6 @@ window.buildTheCenter = function(detail) {
   const curtainTex = makeCurtainTex();
   const louverTex = makeLouverTex();
   const shaftLouverTex = makeShaftLouverTex();
-  const dimpledTex = makeDimpledSteelTex();
   const crownSlopeTex = makeCrownSlopeTex();
   const plazaTex = makePlazaTex();
 
@@ -290,24 +256,114 @@ window.buildTheCenter = function(detail) {
   });
   hk.satin(shaftLouverMat, 0.30);
 
-  // Polished stainless (K-braces, rods, trims). The 2022 and 2024 photographs show a pale silver,
-  // not the blue-grey of painted steel. In the viewer it reflects a painted street panorama.
-  const steelMat = new T.MeshStandardMaterial({
-    color: 0xe2e7ea,
-    roughness: 0.22,
-    metalness: 0.55,
-    ...env(0.9),
-  });
-  hk.satin(steelMat, 0.46);
-
-  const dimpledSteelMat = new T.MeshStandardMaterial({
-    color: far ? 0xc9d0d4 : 0xf0f3f5,
-    map: dimpledTex,
-    roughness: 0.16,
-    metalness: 0.5,
-    ...env(1.0),
-  });
-  hk.satin(dimpledSteelMat, 0.5);
+  // ---- Polished stainless ----
+  // An environment map alone left the steel looking like white paint: flat panels mirror one spot of
+  // an infinitely distant picture, and pale half-metal colours clip under the viewer lights. So the
+  // close tiers trace the mirrored ray from each point to a street box 62 m out (paving, a row of
+  // buildings of different heights and greys, the sky). Flat columns then carry building edges and a
+  // skyline, and round ones the strong dark and bright streaks of the 2022 photographs.
+  let STREET = `
+    uniform mat4 hkLocal; uniform vec3 hkEye; uniform bool hkAtlas; uniform float hkStrength;
+    float tcHash(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+    float tcValue(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+      return mix(mix(tcHash(i),tcHash(i+vec2(1.,0.)),f.x),mix(tcHash(i+vec2(0.,1.)),tcHash(i+vec2(1.,1.)),f.x),f.y);}
+    vec3 tcAxis(vec3 v){return normalize((hkLocal*vec4(v,0.)).xyz);}
+    #define tcRay() tcAxis(isOrthographic?-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(hkWorld-(hkAtlas?hkEye:cameraPosition)))
+    vec3 tcStreet(vec3 p,vec3 r){
+      vec3 s=mix(vec3(.74,.80,.84),vec3(.25,.40,.58),smoothstep(0.,.8,r.y));
+      s=mix(s,vec3(.95,.96,.97),.6*smoothstep(.45,.75,tcValue(r.xz*3./(.25+abs(r.y))+4.)));
+      vec3 q=vec3(r.x==0.?1e-4:r.x,r.y,r.z==0.?1e-4:r.z);
+      vec2 w=(62.*sign(q.xz)-p.xz)/q.xz;
+      float t=min(w.x,w.y);
+      vec3 h=p+q*t;
+      if(h.y<0.){
+        vec3 g=p-q*(p.y/min(q.y,-1e-4));
+        return vec3(.25,.243,.232)*(.6+.7*tcValue(g.xz*.16))*TC_FLOOR;
+      }
+      float u=(w.x<w.y?h.z+300.:h.x+90.)*TC_SPAN;
+      float id=floor(u),f=fract(u);
+      float m=smoothstep(.86,1.,f);
+      float a=mix(tcHash(vec2(id,3.)),tcHash(vec2(id+1.,3.)),m),b=mix(tcHash(vec2(id,11.)),tcHash(vec2(id+1.,11.)),m);
+      float top=16.+58.*a*a;
+      vec3 c=mix(vec3(.03,.035,.04),vec3(.42,.39,.36),b*b);
+      c*=.75+.5*smoothstep(0.,top,h.y);
+      // Soft edges: the cladding is rolled sheet, and hard ones would crawl on thin rods.
+      c=mix(c,vec3(.055,.10,.035)*(.6+.9*tcValue(h.xz*.5+h.y)),(1.-smoothstep(4.,9.,h.y))*smoothstep(.35,.6,a));
+      return mix(s,c,.92*(1.-smoothstep(top-2.,top+2.,h.y)));
+    }`;
+  // Rods and round columns squeeze the whole street into a few centimetres, so theirs has broader blocks.
+  // Below eye height they mirror dark glass and doorways as well as paving: keep the streaks full height.
+  const ROUND = STREET.replaceAll("TC_SPAN", ".03").replaceAll("TC_FLOOR", "(.45+1.25*smoothstep(.2,.8,tcValue(vec2(atan(q.x,q.z)*1.7+7.,1.))))");
+  STREET = STREET.replaceAll("TC_SPAN", ".085").replaceAll("TC_FLOOR", "1.");
+  // hk.satin carries the map's eye position in its uniforms; read it from there.
+  const eyeUniform = (() => {
+    if (far) return null;
+    const probe = new T.MeshStandardMaterial();
+    hk.satin(probe, 0);
+    const s = { uniforms: {}, vertexShader: "", fragmentShader: "" };
+    probe.onBeforeCompile(s);
+    probe.dispose();
+    return s.uniforms.hkEye;
+  })();
+  const streetUniforms = () => ({ hkEye: eyeUniform, hkAtlas: { value: atlas }, hkStrength: hk.strength });
+  // tint: reflectance; wobble: hand-dressed sheet that bends reflections; dots: pressed cladding,
+  // "column" (thirds and 1.8 m courses) or "brace" (joints square to the K-braces).
+  function mirror(material, { tint = [0.62, 0.61, 0.6], wobble = 0, dots = "", gloss = 1 } = {}) {
+    if (far) return;
+    const key = ["tc-mirror", dots, wobble > 0 ? 1 : 0].join("-");
+    hk.shader(material, key, `
+      vec3 mn=tcAxis(inverseTransformDirection(normal,viewMatrix));
+      vec3 ray=tcRay();
+      vec3 an=abs(mn);
+      ${wobble > 0 ? `
+      vec3 wp=hkPos*vec3(2.6,.9,2.6);
+      mn=normalize(mn+tcWobble*(vec3(tcValue(wp.xy+wp.z),tcValue(wp.zy+7.3),tcValue(wp.xz+wp.y+3.1))-.5));` : ""}
+      ${dots ? `
+      float lat=an.x>an.z?hkPos.z:hkPos.x;
+      vec2 fp=vec2(lat,hkPos.y);
+      vec3 tx=an.x>an.z?vec3(0.,0.,1.):vec3(1.,0.,0.);
+      float fw=max(length(fwidth(fp)),1e-4);
+      // Raised pads 45 mm apart. Past the pixel size they only blur the reflection.
+      vec2 c=fract(fp/.045)-.5;
+      vec2 edge=step(.17,hkPos.y)*sign(c)*smoothstep(.12,.24,abs(c))*(1.-smoothstep(.34,.46,abs(c)));
+      float near=1.-smoothstep(.007,.026,fw);
+      vec3 dn=normalize(mn+(tx*edge.x+vec3(0.,1.,0.)*edge.y*.45)*.42*near);
+      vec3 rr=reflect(ray,dn);
+      vec3 mir=tcStreet(hkPos,rr)*.52;
+      mir+=.12*(tcStreet(hkPos,reflect(ray,normalize(mn+tx*.08)))+tcStreet(hkPos,reflect(ray,normalize(mn-tx*.08)))
+        +tcStreet(hkPos,reflect(ray,normalize(mn+vec3(0.,.08,0.))))+tcStreet(hkPos,reflect(ray,normalize(mn-vec3(0.,.08,0.)))));
+      mir=mix(vec3(.38,.365,.35),mir,.88+near*.45);
+      mir=max(mir,vec3(.05))*(1.+near*.34);
+      mir*=1.-near*(.62*smoothstep(.27,.44,max(abs(c.x),abs(c.y)))*step(.17,hkPos.y));
+      ${dots === "column" ? `
+      float al=abs(lat);al-=al>14.5?20.25:8.7;
+      vec2 jd=vec2(abs(abs(al)-.37),abs(fract(hkPos.y/1.8+.5)-.5)*1.8);
+      mir*=.97+.06*tcHash(vec2(floor(hkPos.y/1.8),floor((al+.37)/.74)+floor(lat*.1)));` : `
+      vec2 bq=vec2(abs(lat)-9.6,abs(hkPos.y-9.8));
+      // The level sill beam under the braces is jointed straight across.
+      float along=hkPos.y<1.3?abs(lat)-9.6:dot(bq,vec2(.74,.67));
+      vec2 jd=vec2(abs(fract(along/2.2)-.5)*2.2,9.);
+      mir*=.96+.08*tcHash(vec2(floor(along/2.2+.5),7.+floor(hkPos.y*.1)));`}
+      float joint=max(1.-smoothstep(.007,.012+fw,jd.x),1.-smoothstep(.007,.012+fw,jd.y));
+      mir*=1.-.7*joint*.02/(.02+fw);` : `
+      vec3 mir=tcStreet(hkPos,reflect(ray,mn));`}
+      // On thin rods the reflection turns inside one pixel: settle on its average.
+      mir=mix(mir,vec3(.30,.31,.32)*(.7+.5*mn.y),clamp(length(fwidth(mn))*2.4-.2,0.,1.));
+      float fres=pow(1.-abs(dot(mn,ray)),4.);
+      outgoingLight=mir*mix(tcTint,vec3(.95),fres)*tcGloss*hkStrength+outgoingLight*.22;
+    `, { ...streetUniforms(), tcTint: { value: new T.Color(...tint) }, tcWobble: { value: wobble }, tcGloss: { value: gloss } },
+    (dots || wobble ? STREET : ROUND) + "uniform vec3 tcTint;uniform float tcWobble,tcGloss;");
+  }
+  const steelMat = new T.MeshStandardMaterial({ color: far ? 0xaeb2b4 : 0x8f9294, roughness: 0.3, metalness: far ? 0.45 : 0.9 });
+  mirror(steelMat, { tint: [0.56, 0.55, 0.54] });
+  // Warped polished sheet of the entrance fascias and canopy lips (2022-08 photograph).
+  const sheetMat = new T.MeshStandardMaterial({ color: 0x8f9294, roughness: 0.3, metalness: 0.9 });
+  mirror(sheetMat, { wobble: 0.42, tint: [0.62, 0.6, 0.58] });
+  // Pressed-dot cladding of the mega-columns and the K-braces: warm mid-grey, blurred reflections.
+  const dimpledSteelMat = new T.MeshStandardMaterial({ color: far ? 0xa8a5a2 : 0x96928e, roughness: 0.4, metalness: far ? 0.4 : 0.85 });
+  mirror(dimpledSteelMat, { dots: "column", tint: [0.58, 0.555, 0.533] });
+  const braceMat = new T.MeshStandardMaterial({ color: 0x96928e, roughness: 0.4, metalness: 0.85 });
+  mirror(braceMat, { dots: "brace", tint: [0.43, 0.405, 0.385] });
 
   const spireMat = new T.MeshStandardMaterial({
     color: 0xe6ebef,
@@ -355,6 +411,29 @@ window.buildTheCenter = function(detail) {
   });
   hk.glass("tc_lobby_glass", lobbyGlassMat, 0.18, 22, 2.4);
 
+  // The tall window over the Queen's Road porch reads dark from the plaza and mirrors the street.
+  const porchGlassMat = new T.MeshStandardMaterial({
+    color: far ? 0x3b4650 : 0x171c20,
+    roughness: 0.06,
+    metalness: 0.2,
+    transparent: !far,
+    opacity: far ? 1.0 : 0.92,
+    side: T.DoubleSide,
+  });
+  hk.glass("tc_porch_glass", porchGlassMat, 0.3, 60, 1.7);
+  if (!far) {
+    // Close: neutral dark glass that mirrors the same street as the steel around it.
+    hk.shader(porchGlassMat, "tc-porch-glass-v1", `
+      vec3 gn=tcAxis(inverseTransformDirection(normal,viewMatrix)),gray=tcRay();
+      if(dot(gn,gray)>0.)gn=-gn;
+      vec2 pane=floor(vec2(hkPos.x+hkPos.z,hkPos.y)/vec2(1.9,1.5));
+      gn=normalize(gn+.012*vec3(tcHash(pane)-.5,tcHash(pane+7.)-.5,tcHash(pane+13.)-.5));
+      vec3 seen=tcStreet(hkPos,reflect(gray,gn));
+      float fz=pow(1.-abs(dot(gn,gray)),4.);
+      outgoingLight=outgoingLight*.55+seen*vec3(.93,.97,1.)*(.24+.6*fz)*hkStrength;
+    `, streetUniforms(), STREET);
+  }
+
   const rotundaGlassMat = new T.MeshStandardMaterial({
     color: far ? 0x7b939c : 0xd8e0e2,
     roughness: 0.06,
@@ -395,7 +474,7 @@ window.buildTheCenter = function(detail) {
 
   const lawnMat = new T.MeshStandardMaterial({ color: 0x567f3a, roughness: 0.90 });
   const bushMat = new T.MeshStandardMaterial({ color: 0x3a642e, roughness: 0.86 });
-  const dayGlassMats = [curtainMat, bayCurtainMat, crownGlassMat, crownDrumGlassMat, corbelGlassMat, lobbyGlassMat, rotundaGlassMat];
+  const dayGlassMats = [curtainMat, bayCurtainMat, crownGlassMat, crownDrumGlassMat, corbelGlassMat, lobbyGlassMat, porchGlassMat, rotundaGlassMat];
 
   // =========================================================================
   // HELPER: UV-SCALED BOX & EXTRUDED FRUSTUM / HIPPED PYRAMID GEOMETRY
@@ -718,7 +797,7 @@ window.buildTheCenter = function(detail) {
     [-20.45,  -8.70, 2.00, 2.20],
     [-20.45,   8.70, 2.00, 2.20],
   ];
-  const colUnitGeo = uvBox(1.0, Y_POD, 1.0, 2.2, 4.4);
+  const colUnitGeo = new T.BoxGeometry(1.0, Y_POD, 1.0);
   const colInst = new T.InstancedMesh(colUnitGeo, dimpledSteelMat, megaCols.length);
   megaCols.forEach(([cx, cz, sx, sz], i) => {
     _d.position.set(cx, Y_POD * 0.5, cz);
@@ -736,43 +815,58 @@ window.buildTheCenter = function(detail) {
   podBeam.position.y = Y_POD - 0.35;
   podium.add(podBeam);
 
-  // Inner structural lift-core dark stainless block (recessed deep inside lobby so spider-glass reads truly deep!)
-  const innerCore = new T.Mesh(uvBox(20.0, Y_POD - 0.5, 20.0, 3.0, 4.5), far ? darkTrimMat : dimpledSteelMat);
-  innerCore.position.y = (Y_POD - 0.5) * 0.5;
-  podium.add(innerCore);
+  // Lift core. Below 4.9 m the close tiers push its front back to z = -5.2, so the lobby hall behind
+  // the Queen's Road doors is as deep as in the 2022-01 photographs.
+  const coreParts = far
+    ? [[Y_POD - 0.5, (Y_POD - 0.5) * 0.5, 20.0, 0]]
+    : [[Y_POD - 5.4, 4.9 + (Y_POD - 5.4) * 0.5, 20.0, 0], [4.9, 2.45, 4.8, -7.6]];
+  const innerCore = coreParts.map(([h, y, d, z]) => {
+    const m = new T.Mesh(new T.BoxGeometry(20.0, h, d), darkTrimMat);
+    m.position.set(0, y, z);
+    podium.add(m);
+    return m;
+  });
 
   // Recessed transparent point-fixed spider-glass lobby enclosure on all 4 sides of Square B (y = 0 .. 19.2 m)
   for (let s = 0; s < 4; s++) {
     const ang = s * Math.PI * 0.5;
     // Left & right corner-bay glazing set behind K-braces (z_local = 19.55)
     for (const side of [-1, 1]) {
-      const gSide = new T.Mesh(new T.PlaneGeometry(9.6, Y_POD - 0.6), lobbyGlassMat);
       const u = side * 14.5;
-      gSide.position.set(Math.cos(ang) * u + Math.sin(ang) * 19.55, (Y_POD - 0.6) * 0.5, -Math.sin(ang) * u + Math.cos(ang) * 19.55);
-      gSide.rotation.y = ang;
-      podium.add(gSide);
+      // Clear at the lobby, dark above it, as the 2022-08 photograph shows the bays behind the braces.
+      for (const [h, y, mat] of [[4.9, 2.45, lobbyGlassMat], [Y_POD - 5.5, 4.9 + (Y_POD - 5.5) * 0.5, porchGlassMat]]) {
+        const gSide = new T.Mesh(new T.PlaneGeometry(9.6, h), mat);
+        gSide.position.set(Math.cos(ang) * u + Math.sin(ang) * 19.55, y, -Math.sin(ang) * u + Math.cos(ang) * 19.55);
+        gSide.rotation.y = ang;
+        podium.add(gSide);
+      }
     }
     // Center grand spider-glass curtain wall above recessed entrance portal (y = 6.8 .. 19.2 m, crop_podium.jpg!)
-    const gMid = new T.Mesh(new T.PlaneGeometry(15.2, 12.4), lobbyGlassMat);
-    gMid.position.set(Math.sin(ang) * 20.2, 13.0, Math.cos(ang) * 20.2);
+    // Queen's Road (s = 0): the porch is 11.2 m high, so its window starts at 13.2 m (2022-08 photograph).
+    const gMid = new T.Mesh(new T.PlaneGeometry(15.2, s === 0 ? 6.0 : 12.4), s === 0 ? porchGlassMat : lobbyGlassMat);
+    gMid.position.set(Math.sin(ang) * 20.2, s === 0 ? 16.2 : 13.0, Math.cos(ang) * 20.2);
     gMid.rotation.y = ang;
     podium.add(gMid);
 
-    // Lower recessed grand entrance portal glass wall (set back 3.4 m into the lobby -> real deep entry!)
-    // On +Z (Queen's Road Central main entrance) leave double doorway cleanly glazed & recessed at z = +16.8!
-    const portalZ = s === 0 ? 16.8 : 18.6;
-    const gLow = new T.Mesh(new T.PlaneGeometry(15.2, 5.2), lobbyGlassMat);
-    gLow.position.set(Math.sin(ang) * portalZ, 2.6, Math.cos(ang) * portalZ);
-    gLow.rotation.y = ang;
-    podium.add(gLow);
-
-    // Dark bronze-granite horizontal entrance transom header beam (y = 5.2 .. 6.8 m, crop_podium.jpg!)
-    // Close tiers replace the Queen's Road header with the stepped canopy in close/ground-floor.js.
-    if (far || s !== 0) {
-      const lintel = new T.Mesh(new T.BoxGeometry(15.4, 1.55, s === 0 ? 4.4 : 2.2), darkTrimMat);
-      lintel.position.set(Math.sin(ang) * (s === 0 ? 18.8 : 19.6), 6.0, Math.cos(ang) * (s === 0 ? 18.8 : 19.6));
+    if (s === 0) {
+      // The close porch is built in close/ground-floor.js; the far tier keeps its dark recess and bands.
+      if (far) {
+        for (const [w, h, d, y, z, m] of [
+          [15.2, 11.2, 0.3, 5.6, 17.0, darkTrimMat], [15.4, 2.0, 0.9, 12.2, 20.0, louverMat], [12.6, 0.45, 2.4, 8.6, 18.2, steelMat]]) {
+          const part = new T.Mesh(new T.BoxGeometry(w, h, d), m);
+          part.position.set(0, y, z);
+          podium.add(part);
+        }
+      }
+    } else {
+      // Lower recessed glass wall and dark transom on the other three sides.
+      const gLow = new T.Mesh(new T.PlaneGeometry(15.2, 5.2), lobbyGlassMat);
+      gLow.position.set(Math.sin(ang) * 18.6, 2.6, Math.cos(ang) * 18.6);
+      gLow.rotation.y = ang;
+      const lintel = new T.Mesh(new T.BoxGeometry(15.4, 1.55, 2.2), darkTrimMat);
+      lintel.position.set(Math.sin(ang) * 19.6, 6.0, Math.cos(ang) * 19.6);
       lintel.rotation.y = ang;
-      podium.add(lintel);
+      podium.add(gLow, lintel);
     }
 
     // Far-tier ONLY simplified K-braces (close tiers mount Blender sculpted theCenterPodiumChevron x 8!)
@@ -956,7 +1050,7 @@ window.buildTheCenter = function(detail) {
       T, root, hk, atlas,
       groups: { tower, podium, ground, nightGroup },
       mats: {
-        steelMat, dimpledSteelMat, spireMat, corbelGlassMat,
+        steelMat, dimpledSteelMat, braceMat, spireMat, corbelGlassMat,
         darkTrimMat, darkGraniteMat, lightGraniteMat, lobbyGlassMat, rotundaGlassMat,
         bushMat, lawnMat, canopyMat, trunkMat, waterMat,
       },
@@ -964,9 +1058,9 @@ window.buildTheCenter = function(detail) {
     });
   }
   if (!far && typeof window.buildTheCenterGroundFloor === "function") {
-    const gf = { T, hk, env, groups: { podium, ground }, mats: { steelMat, darkGraniteMat, lightGraniteMat } };
+    const gf = { T, hk, env, mirror, STREET, streetUniforms, groups: { podium, ground }, mats: { steelMat, sheetMat, darkGraniteMat, lightGraniteMat } };
     window.buildTheCenterGroundFloor(gf);
-    innerCore.material = gf.coreMat;
+    for (const m of innerCore) m.material = gf.coreMat;
   }
 
   hk.finish();
@@ -1001,10 +1095,11 @@ window.buildTheCenter = function(detail) {
       note: "四角塔斜頂收口、三階退台玻璃塔冠、十字鋼構底座與 54 米透空鋼構塔尖",
     },
     plaza: {
-      target: [15.8, 2.0, 41.2],
-      theta: -1.16, phi: 1.44,
-      distance: 15.5, fieldOfView: 46,
-      note: "皇后大道中廣場花崗岩水池與梁巨廷 2012 年《雙牛》鑄銅公共雕塑",
+      target: [17.4, 1.45, 41.0],
+      theta: -1.53, phi: 1.46,
+      distance: 7.1, fieldOfView: 52,
+      mobile: { distance: 12, fieldOfView: 48 },
+      note: "皇后大道中廣場水池與梁巨廷 2012 年《雙牛》鑄銅公共雕塑：左牛昂頭，右牛回望抬蹄，水面映出牛座與藍色玻璃屏",
     },
     garden: {
       target: [-26.5, 4.5, 16.5],
@@ -1012,11 +1107,17 @@ window.buildTheCenter = function(detail) {
       distance: 28, fieldOfView: 48,
       note: "西側長發花園弧形花崗岩台階、圖案花床、卵石帶、矮石牆與密竹，背後為圓形拉索玻璃大堂",
     },
+    entrance: {
+      target: [0, 7.6, 17],
+      theta: 0.02, phi: 1.79,
+      distance: 27, fieldOfView: 50,
+      note: "皇后大道中正門 · 十一米高的內凹門廊、灰綠玻璃牆與橫向燈條、兩層鏡面金屬弧形雨篷與深色門洞",
+    },
     lobby: {
-      target: [0, 2.8, 13.0],
-      theta: 0.24, phi: 1.53,
-      distance: 21, fieldOfView: 50,
-      note: "主入口弧形層疊雨篷與不鏽鋼字、灰綠雲紋石地台、藍燈速通閘、白雲石禮賓台、橢圓燈槽天花與玻璃欄河扶手電梯",
+      target: [2.35, 0.93, 10.05],
+      theta: -0.368, phi: 1.456,
+      distance: 6, fieldOfView: 52,
+      note: "地面大堂室內 · 灰綠雲紋石地面、藍燈速通閘、暖金燈槽橢圓天花、深色石脈牆與禮賓台（按 2022 年 1 月照片）",
     },
     night: {
       target: [0, 178, 0],
@@ -1037,7 +1138,7 @@ window.buildTheCenter = function(detail) {
       if (m === curtainMat || m === bayCurtainMat) {
         m.emissive.setHex(isNight ? 0x0b1628 : 0x000000);
         m.emissiveIntensity = isNight ? 0.42 : 0.0;
-      } else if (m === lobbyGlassMat || m === rotundaGlassMat) {
+      } else if (m === lobbyGlassMat || m === porchGlassMat || m === rotundaGlassMat) {
         m.emissive.setHex(isNight ? 0xffd28c : 0x000000);
         m.emissiveIntensity = isNight ? 0.34 : 0.0;
       } else if (m === crownGlassMat || m === crownDrumGlassMat) {

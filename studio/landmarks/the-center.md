@@ -30,7 +30,7 @@
 | OSM 塔樓與地塊輪廓 | https://www.openstreetmap.org/way/148228888 | 中心座標 [114.1547279, 22.2846136]、八角星雙 42.7 米正方形實測尺度、346 米高度及周邊五棵廣場行道樹實測位置 | © OpenStreetMap contributors，2026 年 |
 | CTBUH 結構與樓層資料 | https://www.skyscrapercenter.com/building/the-center/357 | 建築高度 346 米、屋頂 292 米、73 層（物業編號至 79 樓）、全鋼結構無混凝土核心筒與 12 支外圍巨柱 | 建築權威數據庫 |
 
-還缺甚麼：未取得官方施工剖面圖，塔冠內部機房與屋頂凹坑細部設備由地政總署 Z19 航拍及長焦照片推算；北側德輔道中低層被鄰樓遮擋較多，圓形玻璃廳北段依地政總署航拍與西、南實景對稱延伸；東側廣場背牆商業廣告依規範以原創素雅鋁板格柵取代。
+還缺甚麼：未取得官方施工剖面圖，塔冠內部機房與屋頂凹坑細部設備由地政總署 Z19 航拍及長焦照片推算；北側德輔道中低層被鄰樓遮擋較多，圓形玻璃廳北段依地政總署航拍與西、南實景對稱延伸；東側廣場背牆按 2023 年照片做成拱頂藍色玻璃屏，不放商業廣告。
 
 ## 事實清單
 
@@ -53,9 +53,9 @@
 | 54.0 米十字底座鋼構格構塔尖 | sculpt | blender | https://commons.wikimedia.org/wiki/File:The_Center_201108.jpg | 十字四斜腿底座、倒錐撐籃、環形燈圈平台、四面 X 斜撐錐形格構與雙曲面微波圓碟無法以簡單盒子表達 | studio/tools/the-center/spire_mast.py | landmarks/the-center/close/spire-mast.js | theCenterSpireMast | crown | 雙近景各 1 組實例，與 ref_00 疊圖吻合塔尖高度、圓環與雙碟比例；細部螺栓簡化 |
 | 四向 45° 懸挑倒金字塔玻璃鋼構底錐 | sculpt | blender | https://commons.wikimedia.org/wiki/File:The_Centre,_Hong_Kong_-_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_(5234982554).jpg | 45° 懸挑底面具八級階梯陰影凹槽、斜交不鏽鋼脊線與七道折面橫肋，為仰視最高辨識特徵 | studio/tools/the-center/corbel_pyramid.py | landmarks/the-center/close/corbel-pyramid.js | theCenterCorbelPyramid | corbel | 雙近景各 4 組實例，與 ref_02 疊圖及 ref_03 核對倒錐仰角與肋距 |
 | 基座不鏽鋼倒角 K 形巨型斜撐 | sculpt | blender | https://commons.wikimedia.org/wiki/File:The_Center,_Hong_Kong_(54182354570).jpg | 19.6 米高八角倒角箱形鋼斜撐、中節巨型連接節點箱與雙側鋼蓋板需三維倒角截面建模 | studio/tools/the-center/podium_chevron.py | landmarks/the-center/close/podium-chevron.js | theCenterPodiumChevron | podium | 雙近景各 8 組（四面左右鏡像）實例，與 ref_01 及 ref_02 疊圖吻合角度與節點尺度 |
-| 梁巨廷《雙牛》鑄銅公共雕塑 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_Central_The_Center_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_square_pool_n_OX_sculpture_Sep-2014.JPG | 廣場水池內兩頭壯碩水牛鑄銅雕像（一頭駐足、一頭抬起近側前蹄），新月形大角 | studio/tools/the-center/bronze_bulls.py | landmarks/the-center/close/bronze-bulls.js | theCenterBronzeBulls | plaza | 雙近景各 1 組實例置於水池鼓座上（close/ground-floor.js，放大 1.3 倍）；照 2013-05、2014-09 照片以 metaball 重雕肩峰、垂肉、粗腿、新月角與一頭抬蹄，兩頭合共 12,000 面；錘痕、凹處深棕與磨亮高光由銅材質 shader 表現 |
+| 梁巨廷《雙牛》鑄銅公共雕塑 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_Central_The_Center_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_square_pool_n_OX_sculpture_Sep-2014.JPG | 廣場水池內兩頭壯碩水牛鑄銅雕像（一頭昂頭駐足、一頭回望並高抬前蹄），新月形大角 | studio/tools/the-center/bronze_bulls.py | landmarks/the-center/close/bronze-bulls.js | theCenterBronzeBulls | plaza | 雙近景各 1 組實例置於水池鼓座上（close/ground-floor.js，放大 1.3 倍）；照 2013-05、2014-09 照片以有向距離場重雕，再用 OpenVDB 網格化並按部位減面：新月角、額鼻下頜、肩峰、垂肉、粗腿，左牛昂頭、右牛回望抬蹄；兩頭合共 13,000 面，側影與 2013-05 照片疊圖核對；錘痕、凹處深棕與磨亮高光由銅材質 shader 表現 |
 | 圓形拉索點支玻璃廳結構單元 | sculpt | blender | https://commons.wikimedia.org/wiki/File:The_Center_Cheung_Fat_Garden_2015.jpg | 296° 圓弧大堂結合圓柱、漸細輻射挑簷鋼樑、魚腹下拉索與四爪不鏽鋼蜘蛛夾具，採模組化實例合批 | studio/tools/the-center/rotunda_canopy.py | landmarks/the-center/close/rotunda-canopy.js | theCenterRotundaBay | garden | 雙近景各 28 組實例合批，與 ref_08 及 ref_14 核對柱距、弧度與魚腹拉索比例 |
-| 八角星形雙旋轉方塔、退台塔冠與夜間霓虹矩陣 | measured | parametric | https://www.openstreetmap.org/way/148228888 | 雙 42.7 米旋轉正方形、標準 3.7 米層高模數、三階退台錐台及漸密彩色霓虹燈條具精確幾何規律，兼顧地圖預算 | - | landmarks/the-center/the-center.js | - | orbit | 遠景僅 2,790 面／27 draw calls，夜間於 close/details.js 啟用漸密彩燈矩陣 |
+| 八角星形雙旋轉方塔、退台塔冠與夜間霓虹矩陣 | measured | parametric | https://www.openstreetmap.org/way/148228888 | 雙 42.7 米旋轉正方形、標準 3.7 米層高模數、三階退台錐台及漸密彩色霓虹燈條具精確幾何規律，兼顧地圖預算 | - | landmarks/the-center/the-center.js | - | orbit | 遠景僅 2,828 面／29 draw calls，夜間於 close/details.js 啟用漸密彩燈矩陣 |
 | 八角星標誌與雙語常設建築招牌 | graphic | vector | https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%A7%9F%E5%BA%87%E5%88%A9%E8%A1%97_Jubilee_Street_The_Center_September_2021_SS2_003.jpg | 主入口、租庇利街磨砂燈箱、廣場花崗岩碑及大堂 6 樓指示牌均為清晰平面圖形與文字 | - | landmarks/the-center/close/details.js | - | lobby | 程式 canvas 繪製官方八角星標誌與實景核實中英常設文字，字型採無襯線近似 |
 | 銀藍條紋幕牆、凹凸不鏽鋼板、香檳百葉與墨綠雲石 | surface | material | https://commons.wikimedia.org/wiki/File:The_Center_201108.jpg | 按米繪製幕牆銀灰層間條紋、香檳銀與基座青銅百葉、方格凹凸不鏽鋼與墨綠雲石紋理，結合 makeHKFinishes 反射質感 | - | landmarks/the-center/the-center.js | - | night | 夜間視角自動將天空反射降至 0.14 並切換暗藍幕牆與漸密彩色霓虹自發光 |
 
@@ -70,22 +70,22 @@
 
 ## 交付複核
 
-模型版本 8ca6a055b11cebd1c66b
+模型版本 944265c7c2a3fa48c90c
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
-| 體量與比例 | orbit | 塔樓全景與鋼構塔尖（2011） | 346 米全高、雙旋轉正方形寬高比、兩道百葉腰帶高度與 292 米退台屋頂比例 | 符合 | 本輪只改材質與地面層，塔身體量未動；幕牆改均勻淺銀藍 |
-| 入口與動線 | podium | 皇后大道中正門與弧形雨篷（2022） | 內凹正門、弧形跌級雨篷與門楣不鏽鋼字、淺銀 K 形斜撐、冷灰古銅百葉、暗色倒錐底面 | 近似 | `compare the-center 70.jpg --bearing 212 --distance 48 --eye 1.6 --aim 30 --fov 70` 正門與巨柱水平位置對上；雨篷做成 4 層弧形跌級板，門後大堂比照片亮，照片的手機廣角未完全對位 |
-| 專屬構件 | plaza | 雙牛銅雕側影（2013） | 兩頭水牛的肩峰、粗腿、新月角與抬蹄，圓鼓基座、投光燈、圓角溢流水池與花島 | 近似 | Blender 以 metaball 重雕，兩頭合共 12,000 面，錘痕與磨亮由 shader 表現；臉部五官與肌肉起伏仍比實物圓滑 |
-| 側背與屋頂 | garden | 圓形玻璃廳與長發花園花床（2022） | 玻璃廳 X 形拉索桁架、紅粉花床、綠籬、卵石帶、石牆、竹叢與喬木 | 近似 | 花床與卵石畫在貼圖上，綠籬為矮滾條；3 棵喬木與廣場行道樹仍是橢球樹冠，差異清單上未修正，等道具庫的修剪街樹；花園與玻璃廳的平面關係沿用原有佈局 |
-| 材質與街區 | lobby | 大堂速通閘與橢圓天花（2022） | 灰綠雲紋石地台與雙線帶、藍燈速通閘、白雲石禮賓台、橢圓燈槽天花、玻璃欄板扶手電梯、深灰綠電梯核 | 近似 | 全部以貼圖與實例化構件表現；天花以自發光提亮，未加實際光源 |
-| 地圖近景 | map-close | 地政總署 Z19 航拍正射圖 | 地圖近景與單體同樣載入地面層、水池雙牛與植栽，遠景不載入；夜間配色另對照「夜間藍色燈帶與紫紅塔尖（2022）」 | 符合 | map-close 與 viewer 同為 102,121 面；遠景 2,790 面不變；夜間燈帶、冠環與塔尖光環改為 2022 配色 |
+| 體量與比例 | orbit | 塔樓全景與鋼構塔尖（2011） | 346 米全高、雙旋轉正方形寬高比、兩道百葉腰帶高度與 292 米退台屋頂比例 | 符合 | 本輪沒有改塔身；orbit 與 crown 逐張看過，塔冠退台、塔尖圓環與雙碟仍在原位 |
+| 入口與動線 | entrance | 皇后大道中正門與弧形雨篷（2022） | 內凹門廊、墨綠玻璃牆與橫向燈條、弧形上雨篷與百葉下雨篷、深色門洞、上方深色大窗、K 形斜撐 | 近似 | `compare the-center 70.jpg --bearing 212 --distance 44 --eye 1.6 --aim 19 --fov 58` 立柱、門廊、雨篷與倒錐疊合；門楣字的確切位置照片看不清，屬推定；斜撐向光面比照片略亮 |
+| 專屬構件 | plaza | 雙牛銅雕側影（2013） | 新月角、頭部轉折、左牛昂頭與右牛回望抬蹄、圓鼓基座、水面倒影 | 近似 | 側影疊圖頭、角、背、腿大致重合；肌肉皺褶比實物柔和；池形仍為圓角長方，照片的池邊是弧線 |
+| 側背與屋頂 | garden | 圓形玻璃廳與長發花園花床（2022） | 玻璃廳鏡面圓柱、X 形拉索桁架、紅粉花床、綠籬、卵石帶、石牆、竹叢與喬木 | 近似 | 圓柱有通高明暗條紋，但對比比照片弱；喬木與行道樹仍是橢球樹冠，差異清單上未修正，等道具庫的修剪街樹 |
+| 材質與街區 | lobby | 大堂速通閘與橢圓天花（2022） | 雲紋拋光石地面與米色麻石帶、深色白脈石牆、暖金燈槽、銅格柵、淡藍燈膜、速通閘 | 近似 | 機位移入大堂，與照片同一構圖；照片拍不到的內部佈局（扶手電梯起點、禮賓台位置）屬推定；地面流紋比照片略大 |
+| 地圖近景 | map-close | 地政總署 Z19 航拍正射圖 | 地圖近景與單體同樣載入門廊、大堂、水池雙牛與植栽，材質反射一致，遠景不載入 | 符合 | map-close 已打開核對，門廊、水池倒影與雙牛都在；夜間視角另對照 2022 配色，塔尖紫紅、燈帶藍色 |
 
 ## 差異清單
 
 由沒有參與建模的複核者，把模型和有日期的實景照片並排比對後填寫（`npm run match`，規範見 studio/QUALITY.md）。
 
-對照輪數 2
+對照輪數 3
 實景狀態 2026-06
 複核者 獨立複核子代理（未參與建模）
 
@@ -116,20 +116,23 @@
 
 | 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
 |---|---|---|---|---|
-| 皇后大道中廣場平視直入主入口大堂穿過透明玻璃門命中電梯核心外牆 | 0,2.6,35 | 0,0,-1 | 24.0 | 26.0 |
+| 皇后大道中廣場平視穿過內凹門廊與玻璃門，直入大堂命中深色石後牆 | 0,2.6,35 | 0,0,-1 | 38.0 | 39.5 |
 | 主入口正前方懸挑倒金字塔下方垂直向上無遮擋並命中 45° 倒錐底面 | 0,2.0,25.5 | 0,1,0 | 22.0 | 23.8 |
-| 廣場水池西側平視跨越水面命中鼓座上《雙牛》鑄銅雕塑軀幹 | 10.0,2.15,42.4 | 1,0,0 | 7.0 | 8.6 |
-| 長發花園西側平視穿過圓形拉索透明玻璃廳命中西側大堂核心外牆 | -38.0,4.5,0 | 1,0,0 | 26.5 | 29.0 |
+| 廣場水池西側平視跨越水面命中鼓座上《雙牛》鑄銅雕塑軀幹 | 10.0,2.15,42.4 | 1,0,0 | 6.4 | 7.8 |
+| 長發花園西側平視穿過圓形拉索透明玻璃廳命中西側大堂核心外牆 | -38.0,5.2,0 | 1,0,0 | 26.5 | 29.0 |
 | 塔頂 310.9 米水平射線穿過空中淨空命中 54 米鋼構塔尖下部圓環平台 | 0,310.9,15 | 0,0,-1 | 11.2 | 13.0 |
+
+抽查範圍的改動：正門射線原為 24.0–26.0 米、命中電梯核心。大堂按 2022-01 照片加深，核心在 4.9 米以下後退，射線改為命中後牆（實測 38.76 米），所以改寫。雙牛射線第一輪曾因舊雕像量得 7.84 米而放寬到 7.0–8.6 米，當時沒有註明；新雕像實測 7.17 米，已改回原本的 6.4–7.8 米。花園射線由 4.5 米升到 5.2 米：新加的一樓樓板鋼邊帶在 3.67–4.97 米，會擋住原來的高度；命中的仍是同一面核心牆（28.0 米），範圍不變。
 
 ## 現況
 
 - 已核對方向與部位：皇后大道中主正面柱廊／K 形斜撐／倒金字塔懸挑與透明大堂內部、全棟 346 米南北東西四向立面與兩道香檳百葉腰帶、三階退台塔冠與 54 米鋼構塔尖、東側租庇利街淡青磨砂招牌與水池雙牛銅雕、西側長發花園與 296° 圓形拉索玻璃廳、夜間漸密彩色水平霓虹燈帶及地圖遠近切換與中環街市／半山扶梯淨空。
-- 仍為近似或未核實：無官方施工剖面圖，屋頂凹坑細部機電與德輔道中北段低層採航拍與對稱推算；水池東側高牆不放商業廣告而改為建築鋁板格柵；未於實體手機真機測試（以 390×844 觸控模擬截圖驗證）。
+- 仍為近似或未核實：無官方施工剖面圖，屋頂凹坑細部機電與德輔道中北段低層採航拍與對稱推算；水池東側背牆按 2023 年照片做成拱頂藍色玻璃屏，不放商業廣告；未於實體手機真機測試（以 390×844 觸控模擬截圖驗證）。
+- 差異清單第 3 輪：重開的 9 條由建模一方以同機位並排照片後標為已修正，尚未由獨立複核者重看；廣場行道樹與長發花園喬木兩條仍未處理。
 - 本機驗證結果（Blender 5.2.6 LTS、Node 22.24.0、Microsoft Edge 無頭瀏覽器）：
   - `npm run hybrid -- the-center --rebuild` 通過，5 項 Blender 腳本重建完全位元組一致（零 `__pycache__`），地圖近景與單體均為 `theCenterSpireMast` × 1、`theCenterCorbelPyramid` × 4、`theCenterPodiumChevron` × 8、`theCenterBronzeBulls` × 1、`theCenterRotundaBay` × 28（合計 42 實例），遠景零洩漏。
-  - `npm run budget -- the-center` 通過：遠景 2,790 三角面、27 draw calls、41 KB（上限 200,000 / 150 / 100 KB）。
-  - `npm run thumb -- the-center`（11 KB）、`npm run inspect -- the-center`（All checks passed）、3 組逐像素對齊實景 `compare` 疊圖、`npm run review -- the-center`、`npm run studio -- notes the-center` 及 5 條雙近景 `checkQuality` 空間抽查全數通過（模型版本 `9f2064ab08213db9b8e6`）。
+  - `npm run budget -- the-center` 通過：遠景 2,828 三角面、29 draw calls、52 KB（上限 200,000 / 150 / 100 KB）。
+  - `npm run thumb -- the-center`（11 KB）、`npm run inspect -- the-center`（All checks passed）、3 組逐像素對齊實景 `compare` 疊圖、`npm run review -- the-center`、`npm run studio -- notes the-center` 通過（模型版本 `944265c7c2a3fa48c90c`）。`checkQuality` 因兩條樹木差異未處理而先行報錯，不會量到空間抽查；5 條射線改以同一套 `readReview`／`measureProbes` 單獨量過，雙近景均在範圍內。
 
 ## 學到甚麼
 

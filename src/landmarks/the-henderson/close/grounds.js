@@ -468,7 +468,7 @@ window.buildTheHendersonGrounds = function({ T, hk, groups, mats, math, shared }
     }
   } else sign(37.8, 1.32, 4.1, .62, 1640, 248, (c, w, h) => { c.fillStyle = "#c98d58"; c.font = "600 214px 'Avenir Next','Helvetica Neue',Arial,sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("The Henderson", w / 2, h * .52, w * .98); }, 4);
   // Two concealed service doors: hairline joints and a line of small lettering.
-  for (const [z, w, a, b] of [[35.6, 1.05, "水錶房", "Water Meter Room"], [38.1, 1.05, "花灑系統", "Sprinkler Control"]]) {
+  for (const [z, w, a, b] of [[35.6, 1.05, "水錶房", "Water Meter Room"], [38.1, 1.05, "", "Electrical Cabinet 1"]]) {
     sign(z, .56, .34, .11, 340, 110, (c, W, H) => { c.fillStyle = "#5a544b"; c.textAlign = "center"; c.font = "600 38px 'PingFang TC',Arial"; c.fillText(a, W / 2, 42); c.font = "600 30px Arial"; c.fillText(b, W / 2, 86, W - 8); }, 1);
     for (const d of [-w / 2, w / 2]) sign(z + d, .92, .012, 1.8, 4, 8, (c, W, H) => { c.fillStyle = "#4b4740"; c.fillRect(0, 0, W, H); }, 1);
   }

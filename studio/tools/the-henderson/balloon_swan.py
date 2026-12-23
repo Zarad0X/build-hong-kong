@@ -56,7 +56,7 @@ def curve(points, n):
 class Balloon:
     """Points, radius, how open each end is (0 a knot), and the share of its length over which it swells."""
 
-    def __init__(self, points, radius, a=0.2, b=0.2, swell=0.24, seg=26, ring=22):
+    def __init__(self, points, radius, a=0.2, b=0.2, swell=0.24, seg=26, ring=20):
         self.path, self.radius, self.seg, self.ring = curve(points, seg), radius, seg, ring
 
         def end(d, low):

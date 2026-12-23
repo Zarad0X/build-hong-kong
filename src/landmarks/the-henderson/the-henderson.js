@@ -461,8 +461,7 @@ window.buildTheHenderson = function(detail) {
   // =========================================================================
   // Underside of the glass bowl, above the ground floor.
   const t1Under = new T.Mesh(buildHorizontalCapGeo(1, () => 8.85, 40, -0.1, true, 8.85), champagneMetalMat);
-  t1Under.visible = far; // Up close podium-drive.js builds the ceiling.
-  tower.add(t1Under);
+  if (far) tower.add(t1Under); // Up close podium-drive.js builds the ceiling.
   if (far) {
     const glass = [], bands = [[], []];
     const levels = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);

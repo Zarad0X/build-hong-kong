@@ -230,6 +230,8 @@
     // A landmark can also list its own non-clickable groups as `scenery` in landmark.json.
     for(const place of landmarks) for(const name of place.scenery??[]) landscape.add(name);
     const isScenery=name=>landscape.has(name);
+    // Eye positions of the distant models, whose glass reflects the sky like the close ones.
+    const glazed=[];
     const lods=[],cache=window.createExteriorCache(release);
     // Parts of the distant models that would cover well under a pixel are not drawn.
     // They are switched by layer, leaving each generator's own visibility flags alone.
@@ -265,6 +267,13 @@
       for(const mesh of meshes) bounds.expandByObject(mesh);
       const target={place,meshes,bounds,center:bounds.getCenter(vector())};
       candidates.push(target);
+      const view=model.userData.facade?.view;
+      if(view?.onMap){
+        model.updateMatrixWorld(true);
+        view.toLocal.copy(model.matrixWorld).invert();
+        view.onMap.value=true;
+        glazed.push(view);
+      }
       cover(model,meshes);
       const whole=new T.Box3().setFromObject(model).getBoundingSphere(new T.Sphere());
       details.push({parts:model.userData.sizedParts,centre:whole.center,radius:whole.radius,hidden:0});
@@ -581,9 +590,10 @@
         if(!is3D&&map.getPitch()<2) camera.projectionMatrix.multiply(flatLandmarks);
         inverseProjection.copy(camera.projectionMatrix).invert();
         syncGround();
+        siteEye.set(0,0,1,0).applyMatrix4(inverseProjection).divideScalar(siteEye.w);
+        for(const view of glazed) view.eye.copy(siteEye);
         if(ground?.visible){
-          siteEye.set(0,0,1,0).applyMatrix4(inverseProjection);
-          ground.userData.facade.view.eye.set(siteEye.x,siteEye.y,siteEye.z).divideScalar(siteEye.w);
+          ground.userData.facade.view.eye.copy(siteEye);
           ground.userData.streetEye.copy(ground.userData.facade.view.eye);
         }
         const width=map.getCanvas().clientWidth;

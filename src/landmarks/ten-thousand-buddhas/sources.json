@@ -1,0 +1,53 @@
+{
+ "status": "draft",
+ "sources": [
+  {
+   "label": "萬佛殿平面輪廓（OSM）",
+   "url": "https://www.openstreetmap.org/way/329019991",
+   "kind": "map"
+  },
+  {
+   "label": "萬佛塔平面輪廓（OSM）",
+   "url": "https://www.openstreetmap.org/way/1187508634",
+   "kind": "map"
+  },
+  {
+   "label": "萬佛塔三級歷史建築實景（H0991）",
+   "url": "https://commons.wikimedia.org/wiki/File:H0991_Man_Fat_Tsz_Pagoda_01.JPG",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "萬佛殿雙龍立面與牌匾（H0990）",
+   "url": "https://commons.wikimedia.org/wiki/File:H0990_Man_Fat_Tsz_Main_Temple_Building_01.JPG",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "中庭香爐、韋馱亭與萬佛塔全景",
+   "url": "https://commons.wikimedia.org/wiki/File:Panoramica_della_piazza.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "五百金羅漢登山石階實景",
+   "url": "https://commons.wikimedia.org/wiki/File:10_Thousand_Buddhas_Monastery_%E8%90%AC%E4%BD%9B%E5%AF%BA_01.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "地政總署數碼正射影像（屋頂格局）",
+   "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": [
+  "https://www.openstreetmap.org/way/916943187",
+  "https://commons.wikimedia.org/wiki/File:Man_Fat_Tsz_(Ten_Thousand_Buddhas_Monastery)_%2C_Pagoda%2C_south_view%2C_Sha_Tin_(Hong_Kong).jpg",
+  "https://commons.wikimedia.org/wiki/File:Man_Fat_Tsz_(Ten_Thousand_Buddhas_Monastery),_Man_Fat_Din,_Sha_Tin_(Hong_Kong).jpg",
+  "https://commons.wikimedia.org/wiki/File:Man_Fat_Tsz_(Ten_Thousand_Buddhas_Monastery),_Man_Fat_Din,_east_side,_Sha_Tin_(Hong_Kong).jpg",
+  "https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddha_Main.JPG",
+  "https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Skanda_Pavilion_(Hong_Kong).jpg",
+  "https://commons.wikimedia.org/wiki/File:10_Thousand_Buddhas_Monastery_%E8%90%AC%E4%BD%9B%E5%AF%BA_05.jpg",
+  "https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery,_Samantabhadra_Pavilion_(Hong_Kong).jpg",
+  "https://commons.wikimedia.org/wiki/File:10_Thousands_Buddhas_Monastery_%E8%90%AC%E4%BD%9B%E5%A1%94_02.jpg",
+  "https://commons.wikimedia.org/wiki/File:Ten_Thousand_Buddhas_Monastery_Vegetarian_Centre.jpg"
+ ]
+}

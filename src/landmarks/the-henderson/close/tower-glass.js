@@ -53,13 +53,13 @@ window.buildTheHendersonGlass = function({ T, petals, reflections }) {
         // Low blocks and the Peak behind them to the south; trees of the two gardens at the foot.
         float az=atan(q.x,q.z),el=r.y/length(r.xz);
         float hill=(.10+.10*hdValue(vec2(az*3.,4.))+.03*hdValue(vec2(az*17.,1.)))*smoothstep(.15,-.5,r.z);
-        c=mix(c,vec3(.13,.19,.15)+.05*hdValue(vec2(az*60.,el*50.)),smoothstep(.004,-.004,el-hill));
+        c=mix(c,mix(vec3(.035,.055,.028),vec3(.10,.15,.125),smoothstep(20.,90.,p.y))+.05*hdValue(vec2(az*60.,el*50.)),smoothstep(.004,-.004,el-hill));
         float block=floor(az*26.),roof=.02+.15*hdHash(vec2(block,5.))*hdHash(vec2(block,8.));
-        if(el<roof&&el>-.2)c=mix(vec3(.16,.19,.21),vec3(.46,.46,.44),hdHash(vec2(block,2.)))*(.8+.2*step(.5,fract(el*90.)));
+        if(el<roof&&el>-.2)c=mix(vec3(.11,.135,.15),vec3(.36,.36,.345),hdHash(vec2(block,2.)))*(.8+.2*step(.5,fract(el*90.)));
       }
       // The trees of Chater Garden, Lambeth Walk and Cotton Tree Drive stand 25 to 45 m off.
       float ta=atan(q.x,q.z),td=25.+20.*hdValue(vec2(ta*2.,6.)),th=p.y+r.y/max(length(r.xz),.05)*td;
-      float crown=(5.+7.*hdValue(vec2(ta*5.,2.))+2.2*hdValue(vec2(ta*21.,7.)))*smoothstep(.22,.42,hdValue(vec2(ta*2.7,12.)));
+      float crown=(8.+8.*hdValue(vec2(ta*5.,2.))+2.2*hdValue(vec2(ta*21.,7.)))*smoothstep(.22,.42,hdValue(vec2(ta*2.7,12.)));
       float tree=smoothstep(crown+.4,crown-.4,th)*smoothstep(-1.6,-.2,th)*smoothstep(-.5,-.16,r.y);
       vec3 leaves=mix(vec3(.012,.022,.010),vec3(.075,.115,.035),smoothstep(.3,.85,hdValue(vec2(ta*34.,th*1.1))*.6+hdValue(vec2(ta*80.,th*2.7))*.4)*smoothstep(-1.,crown,th));
       if(best>td)c=mix(c,leaves,tree);
@@ -68,8 +68,8 @@ window.buildTheHendersonGlass = function({ T, petals, reflections }) {
         if(t<best&&tree<.5){vec3 h=p+r*t;float n=hdValue(h.xz*.12),m=mix(hdValue(h.xz*.9),.5,smoothstep(.2,1.2,px*t));
           bool park=h.x>38.||(h.z>27.&&h.z<58.&&abs(h.x)<32.);
           c=park?mix(vec3(.045,.062,.05),vec3(.10,.125,.085),m*.5+n*.5):mix(vec3(.050,.053,.057),vec3(.115,.114,.110),smoothstep(.3,.7,n)*.7+m*.3);
-          // Seen from above, streets and gardens lie under haze.
-          c=mix(c,vec3(.22,.28,.34),.55*smoothstep(0.,.35,-r.y)+.12);}
+          // Seen from high up, streets and gardens lie under haze.
+          c=mix(c,vec3(.22,.28,.34),(.55*smoothstep(0.,.35,-r.y)+.12)*smoothstep(18.,80.,p.y));}
       }
       return c;
     }`;

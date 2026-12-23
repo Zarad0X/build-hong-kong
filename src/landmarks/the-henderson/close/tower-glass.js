@@ -22,7 +22,8 @@ window.buildTheHendersonGlass = function({ T, petals, reflections }) {
       float c=hdValue(q+3.)*.6+hdValue(q*2.3+9.)*.28+hdValue(q*5.1)*.12;
       return mix(s,vec3(.72,.77,.81),.60*smoothstep(.40,.86,c));
     }
-    vec3 hdCity(vec3 p,vec3 r,float px){
+    // turn: how far this petal's low background is swung round, so no two petals mirror the same trees.
+    vec3 hdCity(vec3 p,vec3 r,float px,float turn){
       vec3 q=vec3(abs(r.x)<1e-4?1e-4:r.x,r.y,abs(r.z)<1e-4?1e-4:r.z);
       vec3 c=hdSky(r);
       float best=1e5;
@@ -32,8 +33,11 @@ window.buildTheHendersonGlass = function({ T, petals, reflections }) {
         float t=max(lo.x,lo.y);
         if(t<0.||t>min(hi.x,hi.y)||t>best)continue;
         vec3 h=p+q*t;
-        if(h.y>b.x||h.y<0.)continue;
-        best=t;
+        if(h.y>b.x+px*t*1.5||h.y<0.)continue;
+        // Fade in over the footprint of the ray at the edges: hard ones break into steps.
+        float ws=px*t*1.5+.05,cov=smoothstep(0.,2.*ws,min(hi.x,hi.y)-t)*smoothstep(b.x+ws,b.x-ws,h.y);
+        if(cov>.5)best=t;
+        vec3 under=c;
         bool side=lo.x>lo.y;
         float along=side?h.z:h.x,w=px*t;
         float shade=side?1.:.72;
@@ -41,26 +45,31 @@ window.buildTheHendersonGlass = function({ T, petals, reflections }) {
         if(b.z==1.){
           float win=smoothstep(.29,.25,k.x)*smoothstep(.27,.22,k.y);
           win=mix(win,.3,smoothstep(.45,1.5,w));
-          c=mix(vec3(b.y)*vec3(1.,.975,.93),vec3(.05,.06,.07),win)*shade;
+          c=mix(vec3(b.y)*mix(vec3(.96,.975,.97),vec3(.62,.80,.98),smoothstep(25.,90.,p.y)),vec3(.05,.06,.07),win)*shade;
         }else{
           vec3 glass=mix(vec3(.035,.055,.075),vec3(.15,.21,.27),smoothstep(0.,b.x,h.y))+.10*vec3(.8,.95,1.)*hdValue(vec2(along*.05,h.y*.02+b.x));
           float grid=max(smoothstep(.40,.47,k.x),smoothstep(.40,.47,k.y));
           grid=mix(grid,.24,smoothstep(.45,1.5,w));
           c=mix(glass,vec3(b.z==2.?.44:.27),grid*(b.z==2.?.75:.5))*(.7+.3*shade);
         }
+        c=mix(under,c,cov);
       }
       if(best>9e4){
         // Low blocks and the Peak behind them to the south; trees of the two gardens at the foot.
-        float az=atan(q.x,q.z),el=r.y/length(r.xz);
+        float az=atan(q.x,q.z)+turn,el=r.y/length(r.xz);
         float hill=(.10+.10*hdValue(vec2(az*3.,4.))+.03*hdValue(vec2(az*17.,1.)))*smoothstep(.15,-.5,r.z);
         c=mix(c,mix(vec3(.035,.055,.028),vec3(.10,.15,.125),smoothstep(20.,90.,p.y))+.05*hdValue(vec2(az*60.,el*50.)),smoothstep(.004,-.004,el-hill));
-        float block=floor(az*26.),roof=.02+.15*hdHash(vec2(block,5.))*hdHash(vec2(block,8.));
-        if(el<roof&&el>-.2)c=mix(vec3(.11,.135,.15),vec3(.36,.36,.345),hdHash(vec2(block,2.)))*(.8+.2*step(.5,fract(el*90.)));
+        float ba=az*26.,block=floor(ba),we=max(px*1.5,.004),wb=min(we*26.,.45),nb=block+(fract(ba)>.5?1.:-1.);
+        float join=.5*(1.-smoothstep(0.,wb,min(fract(ba),1.-fract(ba))));
+        float r0=.02+.15*hdHash(vec2(block,5.))*hdHash(vec2(block,8.)),r1=.02+.15*hdHash(vec2(nb,5.))*hdHash(vec2(nb,8.));
+        float roof=mix(smoothstep(r0+we,r0-we,el),smoothstep(r1+we,r1-we,el),join)*smoothstep(-.22,-.18,el);
+        vec3 wall=mix(vec3(.10,.13,.155),vec3(.29,.31,.325),mix(hdHash(vec2(block,2.)),hdHash(vec2(nb,2.)),join));
+        c=mix(c,wall*(.9+.1*sin(el*565.)*(1.-smoothstep(.2,.8,px*90.))),roof);
       }
       // The trees of Chater Garden, Lambeth Walk and Cotton Tree Drive stand 25 to 45 m off.
-      float ta=atan(q.x,q.z),td=25.+20.*hdValue(vec2(ta*2.,6.)),th=p.y+r.y/max(length(r.xz),.05)*td;
+      float ta=atan(q.x,q.z)+turn*1.7,td=25.+20.*hdValue(vec2(ta*2.,6.)),th=p.y+r.y/max(length(r.xz),.05)*td;
       float crown=(8.+8.*hdValue(vec2(ta*5.,2.))+2.2*hdValue(vec2(ta*21.,7.)))*smoothstep(.22,.42,hdValue(vec2(ta*2.7,12.)));
-      float tree=smoothstep(crown+.4,crown-.4,th)*smoothstep(-1.6,-.2,th)*smoothstep(-.5,-.16,r.y);
+      float tw=.4+px*td*1.5,tree=smoothstep(crown+tw,crown-tw,th)*smoothstep(-1.6,-.2,th)*smoothstep(-.5,-.16,r.y);
       vec3 leaves=mix(vec3(.012,.022,.010),vec3(.075,.115,.035),smoothstep(.3,.85,hdValue(vec2(ta*34.,th*1.1))*.6+hdValue(vec2(ta*80.,th*2.7))*.4)*smoothstep(-1.,crown,th));
       if(best>td)c=mix(c,leaves,tree);
       if(r.y<0.){
@@ -69,7 +78,7 @@ window.buildTheHendersonGlass = function({ T, petals, reflections }) {
           bool park=h.x>38.||(h.z>27.&&h.z<58.&&abs(h.x)<32.);
           c=park?mix(vec3(.045,.062,.05),vec3(.10,.125,.085),m*.5+n*.5):mix(vec3(.050,.053,.057),vec3(.115,.114,.110),smoothstep(.3,.7,n)*.7+m*.3);
           // Seen from high up, streets and gardens lie under haze.
-          c=mix(c,vec3(.22,.28,.34),(.55*smoothstep(0.,.35,-r.y)+.12)*smoothstep(18.,80.,p.y));}
+          c=mix(c,vec3(.17,.27,.38),(.62*smoothstep(0.,.35,-r.y)+.22)*smoothstep(16.,60.,p.y));}
       }
       return c;
     }`;
@@ -87,16 +96,16 @@ window.buildTheHendersonGlass = function({ T, petals, reflections }) {
     vec3 n2=normalize(mn+tx*tilt.x+vec3(0.,tilt.y,0.));
     vec3 r=reflect(ray,n2);
     float px=length(fwidth(reflect(ray,mn)))*1.6+.004;
-    vec3 mir=hdCity(hkPos,r,px)*vec3(.93,.98,1.01)*(.95+.10*hdHash(cell+pet*23.+2.));
+    vec3 mir=hdCity(hkPos,r,px,(pet-2.5)*.47)*vec3(.86,.98,1.09)*(.95+.10*hdHash(cell+pet*23.+2.));
     float cosv=abs(dot(mn,ray)),fres=pow(1.-cosv,3.);
     // Behind the glass: a pale spandrel strip at each floor, then a blind, a ceiling with lights, or a dark room.
     vec3 room=mix(vec3(.030,.042,.052),vec3(.060,.078,.090),k.y);
     float down=.40+.10*hdHash(vec2(floor(cell.x/4.)+pet*7.,cell.y));
     float blind=step(hdHash(vec2(floor((cell.x+3.*hdHash(vec2(cell.y,pet)))/3.)+pet*13.,cell.y*3.)),vUv.y<43.?(pet==3.||pet==4.?.50:.16):0.)*step(.8-down,k.y)*step(k.y,.8)*step(.04,k.x)*step(k.x,.96);
-    room=mix(room,vec3(.42,.47,.40)*(.86+.14*hdValue(vec2(q.x*46.,cell.y))),blind);
+    room=mix(room,vec3(.36,.42,.41)*(.86+.14*hdValue(vec2(q.x*46.,cell.y))),blind);
     float lamp=(1.-blind)*step(hdHash(cell+pet*3.),.14)*step(.64,k.y)*step(k.y,.67)*step(.2,k.x)*step(k.x,.75);
     room+=lamp*vec3(.34,.35,.32);
-    room=mix(room,vec3(.115,.14,.16),step(.8,k.y));
+    room=mix(room,vec3(.095,.145,.19),step(.8,k.y));
     float amount=.58+.4*fres;
     ${clear ? "" : `if(east){room=vec3(.10,.125,.15)+.03*seed;amount=.44+.5*fres;}`}
     vec3 c=room*(1.-amount)+mir*amount;

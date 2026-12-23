@@ -120,8 +120,8 @@ window.buildTheHendersonTower = function(kit) {
     float az=atan(hkPos.x,hkPos.z)*20.,h=(hkPos.y-99.23)/6.;
     vec3 gc=mix(vec3(.030,.027,.024),vec3(.012),h);
     float leaf=hdValue(vec2(az*3.1,hkPos.y*3.3))*.6+hdValue(vec2(az*7.,hkPos.y*8.))*.4;
-    float edge=.38+.42*hdValue(vec2(az*.55,2.));
-    gc=mix(gc,mix(vec3(.015,.03,.01),vec3(.13,.19,.06),smoothstep(.35,.8,leaf)),smoothstep(edge+.05,edge-.08,h));
+    float edge=.02+.09*hdValue(vec2(az*.55,2.));
+    gc=mix(gc,mix(vec3(.010,.016,.008),vec3(.045,.062,.030),smoothstep(.35,.8,leaf)),smoothstep(edge+.05,edge-.08,h));
     vec2 lp=vec2(fract(az*.8)-.5,(fract(h*3.)-.5)*1.6);
     gc+=vec3(1.,.8,.55)*(1.-smoothstep(.02,.05,length(lp)))*step(.6,h)*(.35+1.5*hdNight);
     gc=mix(gc,gc*1.4+vec3(.32,.20,.09),hdNight);

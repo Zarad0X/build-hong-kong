@@ -262,13 +262,14 @@ window.buildTheHenderson = function(detail) {
       const r = hk.rng(202407);
       for (let j = 0; j < 4; j++) for (let i = 0; i < 8; i++) {
         const k = 0.9 + r() * 0.2, x = i * 64, y = j * 64;
-        c.fillStyle = `rgb(${134 * k},${149 * k},${160 * k})`; c.fillRect(x, y, 64, 64);
-        c.fillStyle = `rgb(${150 * k},${163 * k},${172 * k})`; c.fillRect(x, y, 64, 14);
-        if (r() < 0.06) { c.fillStyle = "#aab4b2"; c.fillRect(x + 3, y + 14, 58, 30); }
-        c.fillStyle = "#46535d"; c.fillRect(x, y, 3, 64); c.fillRect(x, y, 64, 4);
+        c.fillStyle = `rgb(${112 * k},${146 * k},${178 * k})`; c.fillRect(x, y, 64, 64);
+        c.fillStyle = `rgb(${132 * k},${164 * k},${192 * k})`; c.fillRect(x, y, 64, 14);
+        if (r() < 0.06) { c.fillStyle = "#a9bac4"; c.fillRect(x + 3, y + 14, 58, 30); }
+        c.fillStyle = "#3c5168"; c.fillRect(x, y, 3, 64); c.fillRect(x, y, 64, 4);
       }
     });
-    t.wrapT = T.RepeatWrapping;
+    // The mesh carries panes and metres, as close up: half-way in, the map puts the close model's glass on it.
+    t.wrapT = T.RepeatWrapping; t.repeat.set(1 / 8, 1 / (4 * STOREY)); t.offset.y = -FLOOR3 / (4 * STOREY);
     return t;
   }
   function farBandTex(band) {
@@ -317,7 +318,7 @@ window.buildTheHenderson = function(detail) {
   const curtainGlassMat = new T.MeshStandardMaterial({
     color: far ? 0xc6c4bf : 0x6f8494, map: far ? farGlassTex() : null, roughness: 0.2, metalness: 0.1,
   });
-  hk.glass("henderson_curtain", curtainGlassMat, far ? 0.1 : 0.42, 190, 2.14);
+  hk.glass("henderson_curtain", curtainGlassMat, far ? 0.34 : 0.42, 190, 2.14);
   const lobbyGlassMat = new T.MeshStandardMaterial({
     color: far ? 0x4a5358 : 0x7699b2,
     roughness: 0.10,
@@ -469,10 +470,10 @@ window.buildTheHenderson = function(detail) {
       const n = petal.panes, across = Math.ceil(n * 0.8), low = piece.bottom;
       const add = (list, ys, scale) => {
         const g = petalSheet(petal, piece, 0, n, across, ys, 0, true);
-        for (let k = 0; k < g.uv.length; k += 2) { g.uv[k] = (g.uv[k] % 100) * scale[0]; g.uv[k + 1] = (g.uv[k + 1] - scale[1]) * scale[2]; }
+        for (let k = 0; k < g.uv.length; k += 2) { g.uv[k] *= scale[0]; g.uv[k + 1] = (g.uv[k + 1] - scale[1]) * scale[2]; }
         list.push(g);
       };
-      const wall = (a, b, k) => add(glass, a < 9 ? [8.8, 10.5, 13, 18.5, ...levels(30, b, 3)] : levels(a, b, k), [1 / 8, FLOOR3, 1 / (4 * STOREY)]);
+      const wall = (a, b, k) => add(glass, a < 9 ? [8.8, 10.5, 13, 18.5, ...levels(30, b, 3)] : levels(a, b, k), [1, 0, 1]);
       const banded = petal.id !== "E";
       if (low < 9) {
         if (banded) { wall(low, BAND1.bottom, 5); add(bands[0], levels(BAND1.bottom, BAND1.top, 4), [1, BAND1.bottom, 1 / (BAND1.top - BAND1.bottom)]); }
@@ -487,8 +488,8 @@ window.buildTheHenderson = function(detail) {
       // Side returns, where a petal stands in front of its neighbour.
       for (const [s, sign] of [[0, 1], [n, -1]]) {
         if (!banded) continue;
-        const ys = levels(Math.max(low, 30), piece.top - 1, 6), pos = [], uv = [], idx = [];
-        ys.forEach((y, r) => { pos.push(...petalPoint(petal, piece, s, y), ...petalPoint(petal, piece, s, y, -3)); uv.push(0, 0, 0.1, 0);
+        const side = PETALS.indexOf(petal) * 100 + n * 0.5, ys = levels(Math.max(low, 30), piece.top - 1, 6), pos = [], uv = [], idx = [];
+        ys.forEach((y, r) => { pos.push(...petalPoint(petal, piece, s, y), ...petalPoint(petal, piece, s, y, -3)); uv.push(side, y, side + 1.4, y);
           if (r) idx.push(...(sign > 0 ? [2 * r - 2, 2 * r, 2 * r - 1, 2 * r - 1, 2 * r, 2 * r + 1] : [2 * r - 2, 2 * r - 1, 2 * r, 2 * r - 1, 2 * r + 1, 2 * r])); });
         glass.push({ pos, uv, idx });
       }
@@ -505,6 +506,7 @@ window.buildTheHenderson = function(detail) {
       for (const [petal, piece] of list) for (let i = 0; i < 6; i++) { const p = petalPoint(petal, piece, petal.panes * i / 6, Math.min(y, piece.top), inset); pts.push([p[0], p[2]]); }
       return pts;
     };
+    const farRoofGlass = new T.MeshStandardMaterial({ color: 0x6d8496, roughness: 0.3, metalness: 0.2 });
     const whole = piece => PETALS.map(p => [p, piece(p)]);
     addPolySlab(tower, cap(whole(p => p.pieces[0]), -0.4, 0, BAND1.top - 0.95), BAND1.top - 1.35, BAND1.top - 0.75, turfMat, false);
     addPolySlab(tower, cap(whole(p => p.pieces.find(q => q.top > 110)), -0.4, 0, BAND2.top - 0.75), BAND2.top - 1.25, BAND2.top - 0.65, turfMat, false);
@@ -514,7 +516,7 @@ window.buildTheHenderson = function(detail) {
       const petal = PETALS.find(p => p.id === id), piece = petal.pieces.at(-1), rim = [];
       for (let k = 0; k <= 8; k++) { const p = petalPoint(petal, piece, petal.panes * k / 8, y, -0.1); if (p[0] > 0.6) rim.push([p[0], p[2]]); }
       const ends = i === 0 ? [[0.6, 8.6], [0.6, 20]] : i === 1 ? [[0.6, -8.2], [0.6, 8.6]] : [[0.6, -20.6], [0.6, -8.2]];
-      addPolySlab(roof, [...rim, ...ends], 177.6, y, curtainGlassMat, false);
+      addPolySlab(roof, [...rim, ...ends], 177.6, y, farRoofGlass, false);
     });
   }
 

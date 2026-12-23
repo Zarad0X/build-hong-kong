@@ -655,23 +655,132 @@ window.buildTheHenderson = function(detail) {
   // 6. GROUND PODIUM LOBBY, SITE PLAZA & LAMBETH WALK ART GARDEN BASE
   // Strictly bounded clear of BOA (x <= -46.2), BOC (z <= -74.8), CKCentre (x >= +95.3), Lippo (x <= -66.8)!
   // =========================================================================
-  // Ground-level recessed curved frameless glass lobby drum (y = 0 .. 9.4m)
-  const gLobby = new T.Mesh(
-    buildTierShellGeo(1, () => 0.0, () => 9.4, far ? 28 : 56, 2, -2.15, 9.4),
-    lobbyGlassMat
-  );
-  podium.add(gLobby);
-
-  // Warm interior ground lobby core & structural plinth
-  const gLobbyCore = new T.Mesh(new T.CylinderGeometry(11.5, 12.2, 9.0, 20), darkInteriorMat);
-  gLobbyCore.position.set(-1.5, 4.5, 0);
-  podium.add(gLobbyCore);
-
-  // Main Tower Site Plaza & Driveway Apron (scenery, strictly inside lot + drop-off: x in [-34, +25.5], z in [-30.5, +26])
-  addPolySlab(plaza, [
-    [-34.0, -25.0], [-20.0, -30.5], [16.5, -30.5], [25.5, -22.0],
-    [25.5, 25.5], [-34.0, 25.5],
-  ], -0.10, 0.02, paverMat, false);
+  // The second-floor walkway, the leaning columns and the ground lobby share these shapes in both tiers.
+  // Plan positions come from OpenStreetMap ways 1304800756-60 and photographs of 2024-09 to 2025-08.
+  const podiumKit = (() => {
+    const Y = { under: 4.5, deck: 5.65, sill: 6.35, head: 8.65, roof: 9.4 };
+    // Evenly spaced points on a Catmull-Rom curve: x, z, distance s, and the normal to the left of travel.
+    function path(points, step) {
+      const curve = new T.CatmullRomCurve3(points.map(([x, z]) => new T.Vector3(x, 0, z)), false, "centripetal");
+      curve.arcLengthDivisions = 400;
+      const length = curve.getLength(), n = Math.max(2, Math.round(length / step));
+      return Array.from({ length: n + 1 }, (_, i) => {
+        const p = curve.getPointAt(i / n), t = curve.getTangentAt(i / n), l = Math.hypot(t.x, t.z);
+        return { x: p.x, z: p.z, s: length * i / n, nx: -t.z / l, nz: t.x / l };
+      });
+    }
+    // Rows of [x, y, z] joined into a surface. u runs along the rows and v across them, both in metres.
+    function loft(rows, us, closed = false) {
+      const pos = [], uv = [], idx = [], m = rows[0].length;
+      rows.forEach((row, i) => {
+        let v = 0;
+        row.forEach((p, j) => {
+          if (j) v += Math.hypot(p[0] - row[j - 1][0], p[1] - row[j - 1][1], p[2] - row[j - 1][2]);
+          pos.push(p[0], p[1], p[2]); uv.push(us ? us[i] : i, v);
+        });
+      });
+      for (let i = 0; i + 1 < rows.length; i++) for (let j = 0; j + 1 < m; j++) {
+        const p = i * m + j, q = p + m;
+        idx.push(p, q, p + 1, p + 1, q, q + 1);
+      }
+      const g = new T.BufferGeometry();
+      g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+      g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+      g.setIndex(idx); g.computeVertexNormals();
+      if (closed) { // one shading normal across the seam
+        const n = g.attributes.normal;
+        for (let i = 0; i < rows.length; i++) {
+          const p = i * m, q = p + m - 1, v = [0, 1, 2].map(k => n.array[p * 3 + k] + n.array[q * 3 + k]), l = Math.hypot(...v) || 1;
+          for (const e of [p, q]) n.setXYZ(e, v[0] / l, v[1] / l, v[2] / l);
+        }
+      }
+      return g;
+    }
+    const nearest = (line, x, z) => line.reduce((m, p) => Math.hypot(p.x - x, p.z - z) < Math.hypot(m.x - x, m.z - z) ? p : m).s;
+    // Height range of the opening at distance s. Holes [from, to, sill?] end in half circles.
+    function opening(holes, s) {
+      for (const [from, to, sill = Y.sill] of holes) {
+        if (s <= from || s >= to) continue;
+        const mid = (sill + Y.head) / 2, half = (Y.head - sill) / 2, d = Math.min(s - from, to - s, half);
+        const h = Math.sqrt(Math.max(0, half * half - (half - d) ** 2));
+        return [mid - h, mid + h];
+      }
+      return [7.5, 7.5];
+    }
+    // Extra rings where an opening curves, so its round ends stay round.
+    function refine(line, holes) {
+      const at = s => {
+        let k = line.findIndex(p => p.s >= s); if (k < 1) k = 1;
+        const a = line[k - 1], b = line[k], f = (s - a.s) / (b.s - a.s || 1), m = (p, q) => p + (q - p) * f;
+        return { x: m(a.x, b.x), z: m(a.z, b.z), s, nx: m(a.nx, b.nx), nz: m(a.nz, b.nz) };
+      };
+      const extra = [];
+      for (const [from, to] of holes) for (const d of [0, .015, .07, .17, .32, .52, .8, 1.15]) extra.push(from + d, to - d);
+      const end = line[line.length - 1].s;
+      return [...line, ...extra.filter(s => s > .01 && s < end - .01).map(at)].sort((p, q) => p.s - q.s);
+    }
+    // Skins of one side of the walkway. half(s): half width. side 1 is left of travel.
+    const upper = (w, lo, hi) => [[0, 9.5], [w - .5, 9.47], [w - .14, Y.roof], [w - .02, 9.24], [w, 9], [w, hi]];
+    const lower = (w, lo) => [[w, lo], [w + .05, 6.02], [w + .03, 5.5], [w - .1, 5.1], [w - .36, 4.78], [w - .8, 4.58], [w - 1.3, Y.under], [0, Y.under]];
+    function skins(line, side, half, holes, coarse) {
+      const at = (p, [o, y]) => [p.x + p.nx * o * side, y, p.z + p.nz * o * side], us = line.map(p => p.s);
+      const make = profile => loft(line.map(p => profile(p).map(q => at(p, q))), us);
+      const w = p => half(p.s), gap = p => opening(holes, p.s);
+      const parts = [make(p => upper(w(p), ...gap(p))), make(p => { const [lo] = gap(p); return lower(w(p), Math.max(lo, Y.deck)); })];
+      if (coarse) return { steel: parts };
+      parts.push(make(p => { const [, hi] = gap(p); return [[w(p), hi], [w(p) - .42, hi]]; }), make(p => { const [lo] = gap(p); return [[w(p) - .42, lo], [w(p), lo]]; }));
+      return {
+        steel: parts,
+        lining: [make(p => { const [, hi] = gap(p); return [[w(p) - .42, hi], [w(p) - .42, 8.72]]; }), make(p => { const [lo] = gap(p); return [[w(p) - .42, Y.deck], [w(p) - .42, Math.max(lo, Y.deck)]]; })],
+        ceiling: [make(p => [[w(p) - .42, 8.6], [0, 8.6]])],
+        deck: [make(p => [[0, Y.deck], [w(p) - .42, Y.deck]])],
+      };
+    }
+    const lines = {
+      north: [[-43.7, 19.3], [-36, 19.3], [-28, 19.3], [-21, 19.4], [-15, 20], [-8, 20.45], [0, 20.5], [7, 20.4], [12, 20.05], [15.3, 18.6], [17, 15.8], [17.3, 13.2]],
+      south: [[22.5, -24.7], [21.2, -22.3], [18.8, -20.8], [15, -20.4], [8, -20.5], [0, -20.5], [-8, -20.45], [-15, -20.1], [-21, -19.9], [-28, -20.1], [-31.4, -20.4], [-33.6, -21.3], [-35.1, -22.9], [-36.6, -25.4]],
+      link: [[11.5, 18.4], [11.5, 8], [11.7, 0], [11.5, -9], [11.5, -18.4]],
+    };
+    const ground = [[-18.4, 10], [-15.5, 12.5], [-10, 13.6], [-4, 13.9], [2, 13.6], [6.4, 12], [8.6, 8.5], [8.9, 4], [8.4, -1], [7.7, -6.5], [6.3, -11.4], [4.2, -14], [1.7, -15], [-1.2, -14.65], [-3, -14.9]];
+    // The paved site, inside the pavements of the garden plan.
+    const site = [[-34, -25], [-20, -30.5], [16.5, -30.5], [25.5, -22], [25.5, 25.5], [-34, 25.5]];
+    // Leaning columns: north pair and south pair, [x, z] at the foot and x at the head (y 17.9).
+    const columns = [[-8.3, 24.6, -7.7, 1], [11.3, 24.6, 9.9, 1], [10.2, -24.4, 9.3, -1], [-10.2, -24.4, -9.2, -1]];
+    // Point of the glass bowl at height y with a given x, on the north (1) or south (-1) face.
+    function bowl(y, x, side, out = 0) {
+      let a = side > 0 ? .28 : .84, b = side > 0 ? .53 : 1.12;
+      for (let i = 0; i < 26; i++) {
+        const m = (a + b) / 2, px = tierSurfaceXY(1, m, y, out)[0];
+        if ((px < x) === (side > 0)) a = m; else b = m;
+      }
+      return tierSurfaceXY(1, (a + b) / 2, y, out)[1];
+    }
+    function column([fx, fz, hx, side], rings, corner) {
+      const rows = [], us = [], top = 17.9;
+      for (let i = 0; i <= rings; i++) {
+        const f = i / rings, y = top * f, k = f * f * (3 - 2 * f);
+        const w = 1.18 - .33 * f, d = .92 - .42 * f;
+        const headZ = bowl(Math.max(y, 9), hx, side, -d + .3), cx = fx + (hx - fx) * f, cz = fz + (bowl(top, hx, side, -d + .3) - fz) * k;
+        const z = y > 13 ? cz + (headZ - cz) * smoothstep(13, 17.9, y) : cz, row = [];
+        for (let q = 0; q < 4; q++) for (let c = 0; c <= corner; c++) {
+          const a = (q + c / corner) * Math.PI / 2, r = Math.min(.42, d * .8), sx = q === 0 || q === 3 ? 1 : -1, sz = q < 2 ? 1 : -1;
+          row.push([cx + sx * (w - r) + Math.cos(a) * r, y, z + sz * (d - r) + Math.sin(a) * r]);
+        }
+        // Close up, extra points beside the corners keep the shading of the flat faces flat.
+        const flat = corner < 2 ? row : row.flatMap((p, i) => {
+          if (i % (corner + 1) !== corner) return [p];
+          const q = row[(i + 1) % row.length];
+          return [p, ...[.06, .94].map(e => p.map((v, k) => v + (q[k] - v) * e))];
+        });
+        flat.push(flat[0]); rows.push(flat); us.push(y);
+      }
+      return loft(rows, us, true);
+    }
+    return { Y, path, loft, nearest, opening, refine, skins, lines, site, ground, columns, column, bowl };
+  })();
+  // Paved ground of the site; close up, podium.js lays the same setts as the garden.
+  const farPaving = new T.MeshStandardMaterial({ color: 0xa3a099, roughness: 0.88 });
+  if (far) addPolySlab(plaza, podiumKit.site, -0.10, 0.02, farPaving, false);
 
   // Lambeth Walk Rest Garden / The Henderson Art Garden Paved Ground (way/107328022: x in [-31.5, +22.0], z in [+25.5, +57.5])
   addPolySlab(garden, [
@@ -705,15 +814,27 @@ window.buildTheHenderson = function(detail) {
     ));
   }
   if (far) { // podium
-    // Simplified sculpted podium cradle piers & North sign fascia
-    for (const [px, pz] of [[-12.2, 22.0], [5.8, 22.4], [17.8, 8.2], [18.0, -8.0], [10.0, -21.8], [-11.5, -21.6]]) {
-      const pier = new T.Mesh(new T.BoxGeometry(2.4, 17.0, 2.0), champagneMetalMat);
-      pier.position.set(px, 8.5, pz);
-      podium.add(pier);
+    const farBridge = new T.MeshStandardMaterial({ color: 0xb9b5aa, roughness: 0.85 });
+    const { path, loft, skins, nearest, lines, ground, columns, column } = podiumKit;
+    const put = (g, m, group = podium) => { const mesh = new T.Mesh(g, m); mesh.castShadow = mesh.receiveShadow = true; group.add(mesh); };
+    const farSteel = new T.MeshStandardMaterial({ color: 0xa4a5a6, roughness: 0.45, metalness: 0.35, side: T.DoubleSide }), shadow = new T.MeshStandardMaterial({ color: 0x59646b, roughness: 0.6, side: T.DoubleSide });
+    for (const name of ["north", "south"]) {
+      const line = path(lines[name], 1.8), end = line[line.length - 1].s, hole = name === "north" ? [-1.2, nearest(line, 9, 20)] : [nearest(line, 13, -20), end + 1.2];
+      for (const side of [1, -1]) {
+        const gap = side > 0 ? hole : [1, end - 1], span = line.filter(p => p.s >= gap[0] && p.s <= gap[1]);
+        for (const g of skins(line, side, () => 2, [gap], true).steel) put(g, farSteel);
+        // The shaded passage seen through the opening.
+        put(loft(span.map(p => [6.1, 8.9].map(y => [p.x + p.nx * side * 1.6, y, p.z + p.nz * side * 1.6]))), shadow);
+      }
     }
-    const farFascia = new T.Mesh(new T.BoxGeometry(13.6, 3.8, 1.0), champagneMetalMat);
-    farFascia.position.set(-3.2, 7.6, 24.4);
-    podium.add(farFascia);
+    for (const c of columns) put(column(c, 3, 1), farSteel);
+    const wall = path(ground, 3);
+    put(loft(wall.map(p => [[p.x, 0, p.z], [p.x, 4.4, p.z], [p.x, 8.85, p.z]])), lobbyGlassMat);
+    put(new T.BoxGeometry(14, 8.8, 24).translate(-11.6, 4.4, -1.5), darkInteriorMat);
+    put(new T.BoxGeometry(11.6, 4.5, 2.8).translate(9.6, 6.85, 27.5), farSteel);
+    for (const [ax, az, bx, bz] of [[15.4, 27.6, 38.4, 31.8], [22.5, -24.7, 27.4, -34.5], [27.4, -34.5, 7, -34], [7, -34, -2.6, -26.3]])
+      for (const [y, h] of [[5.4, .6], [8.5, .2]]) put(new T.BoxGeometry(Math.hypot(bx - ax, bz - az), h, 3).rotateY(-Math.atan2(bz - az, bx - ax)).translate((ax + bx) / 2, y, (az + bz) / 2), farBridge, bridges);
+    for (const [x, z] of [[17.6, 27.8], [37.2, 31.6], [23, -25.8], [-42, 19.3], [-35.9, -24.2]]) put(new T.CylinderGeometry(.5, .5, 5.2, 8).translate(x, 2.6, z), farSteel, bridges);
   }
   if (far) { // grounds
     // Simplified Art Garden green beds & Breathing Tree silhouette
@@ -740,7 +861,7 @@ window.buildTheHenderson = function(detail) {
       },
       math: {
         clamp, smoothstep, catmullRomOpen, basePlanXY, basePlanNormal,
-        lobeStaggerLevels, eastSpineWeight, tierSurfaceXY, tierSurfaceNormal, cloud39DomeY,
+        lobeStaggerLevels, eastSpineWeight, tierSurfaceXY, tierSurfaceNormal, cloud39DomeY, podiumKit,
       },
     });
   }
@@ -768,13 +889,13 @@ window.buildTheHenderson = function(detail) {
       note: "遮打花園西立面 · 標誌性三瓣雙曲銀藍玻璃、錯落高度及上下兩道鏤空拱肋帶",
     },
     north: {
-      target: [-2, 14, 24],
-      theta: 0.24,
-      phi: 1.48,
-      distance: 46,
-      fieldOfView: 48,
-      mobile: { distance: 56, fieldOfView: 52 },
-      note: "北門拱柱與標誌 · 托舉弧形玻璃底腹的雕塑金屬拱柱、The Henderson 懸挑標誌及北面天橋",
+      target: [-21.4, 3.1, 21],
+      theta: -0.6,
+      phi: 1.69,
+      distance: 10.6,
+      fieldOfView: 64,
+      mobile: { distance: 12.5, fieldOfView: 70 },
+      note: "東北角入口 · 花崗石名牌花槽、鳥巢蕨與桫欏、不鏽鋼天橋底的吊碟裝置及東面垂直綠牆",
     },
     east: {
       target: [-4, 92, 2],
@@ -786,13 +907,13 @@ window.buildTheHenderson = function(detail) {
       note: "東面核心與綠牆 · 東側銀灰百葉核心筒立面、東北圓角拱廊、花崗岩門牌及垂直綠化牆",
     },
     podium: {
-      target: [0, 7.2, -23],
-      theta: 3.04,
-      phi: 1.50,
-      distance: 35,
-      fieldOfView: 50,
-      mobile: { distance: 44, fieldOfView: 54 },
-      note: "南面落客處與大堂 · 鏡面金屬波浪雨棚、全高弧形玻璃門廳及南面架空行人連廊",
+      target: [8.5, 3.9, -1],
+      theta: 1.03,
+      phi: 1.68,
+      distance: 21,
+      fieldOfView: 62,
+      mobile: { distance: 23, fieldOfView: 70 },
+      note: "西面落客區 · 弧形落地玻璃大堂、小方石車道、鏡面不鏽鋼天花與二樓環形走廊",
     },
     skygarden: {
       target: [6, 92, 6],

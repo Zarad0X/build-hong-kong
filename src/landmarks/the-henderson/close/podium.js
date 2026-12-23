@@ -1,437 +1,237 @@
-// The Henderson, close range: ground floor, second-floor ring walkway, columns, footbridges and signs.
+// The Henderson, close range: the second-floor stainless walkway, the leaning columns and what they share.
+// podium-lobby.js: drive, ground lobby and soffits. podium-bridges.js: footbridges, stairs, name box.
+// podium-planting.js: ferns, vines, green wall and the granite planter with the name.
 window.buildTheHendersonPodium = function({ T, hk, groups, mats, math, shared }) {
-  const { tower, podium, roof, plaza, garden, bridges, nightGroup } = groups;
-  const { curtainGlassMat, crownGlassMat, lobbyGlassMat, champagneMetalMat, eastCoreMat, louverBackingMat, darkInteriorMat, terrazzoMat, paverMat, darkGraniteMat, turfMat, shrubMat } = mats;
-  const { clamp, smoothstep, basePlanXY, basePlanNormal, lobeStaggerLevels, eastSpineWeight, tierSurfaceXY, tierSurfaceNormal, cloud39DomeY } = math;
-  const { mountSculpt, stainlessMat, reflections, glassRailMat } = shared;
+  const { podium, plaza, bridges } = groups;
+  const { podiumKit: kit, smoothstep } = math;
+  const { reflections, glassRailMat } = shared;
+  const { Y, path, loft, nearest, refine, skins, lines, columns, column, bowl } = kit;
 
-  mountSculpt("hendersonPodiumCradles", podium, champagneMetalMat);
+  // ---- Materials
+  // A white map makes three.js hand the shader the surface coordinates: u along, v across, in metres.
+  const white = hk.canvas(4, 4, (c, w, h) => { c.fillStyle = "#fff"; c.fillRect(0, 0, w, h); });
+  // Fine dark joints between the pressed sheets, and a slight change of tone from sheet to sheet.
+  // Rolled sheet smears what it mirrors, and the paving under the belly lies in shade.
+  const joints = (along, across) => `
+    vec3 dg=normalize(tx+ty)*hdBlur*1.7,dh=normalize(tx-ty)*hdBlur*1.7;
+    mir=mir*.5+.125*(hdStreet(hkPos,reflect(ray,normalize(mn+dg)))+hdStreet(hkPos,reflect(ray,normalize(mn-dg)))
+      +hdStreet(hkPos,reflect(ray,normalize(mn+dh)))+hdStreet(hkPos,reflect(ray,normalize(mn-dh))));
+    // Undersides are never quite flat: long streaks of sky and trees run through them.
+    mir=mix(mir,mix(vec3(.60,.66,.70),vec3(.12,.19,.06),smoothstep(.35,.7,hdValue(hkPos.zx*vec2(.55,.12)+9.))),
+      .5*smoothstep(-.55,-.95,mn.y)*smoothstep(.45,.75,hdValue(vec2(hkPos.x*.16+hkPos.z*.3,hkPos.z*.85-hkPos.x*.1))));
+    mir*=mix(.6,1.08,smoothstep(-1.,.55,mn.y));
+    vec2 juv=vMapUv;
+    float jw=max(fwidth(juv.x),fwidth(juv.y));
+    float ju=abs(fract(juv.x/${along.toFixed(2)}+.5)-.5)*${along.toFixed(2)},jv=9.;
+    ${across.map(v => `jv=min(jv,abs(juv.y-${v.toFixed(2)}));`).join("")}
+    mir*=.95+.1*hdHash(vec2(floor(juv.x/${along.toFixed(2)}),${across.length ? across.map(v => `step(${v.toFixed(2)},juv.y)`).join("+") : "0."}));
+    mir*=1.-.82*(1.-smoothstep(.009,.013+jw,min(ju,jv)))*.022/(.022+jw);`;
+  const steel = (key, along, across, options = {}) => reflections.steel(new T.MeshStandardMaterial({
+    color: 0x4a4c4e, map: white, roughness: 0.42, metalness: 0.8, side: T.DoubleSide,
+  }), { tint: [0.62, 0.615, 0.605], blur: 0.12, wave: 0.03, key: "podium-" + key, body: joints(along, across), ...options });
+  const plain = (color, roughness = 0.8, metalness = 0, extra = {}) => new T.MeshStandardMaterial({ color, roughness, metalness, side: T.DoubleSide, ...extra });
 
-  // =========================================================================
-  // 3. PERMANENT REAL BUILDING SIGNAGE (04.jpg, garden_01.jpg, sign_01.jpg!)
-  // =========================================================================
-  const matteTaupeMat = new T.MeshStandardMaterial({
-    color: 0x8e8b87,
-    roughness: 0.48,
-    metalness: 0.32,
-  });
-
-  // 3A. North Portal Cantilevered Architectural Fascia with "The Henderson" (04.jpg, garden_01.jpg!)
-  const fasciaBox = new T.Mesh(new T.BoxGeometry(13.8, 4.15, 1.15), matteTaupeMat);
-  fasciaBox.position.set(-3.2, 7.65, 24.45);
-  fasciaBox.castShadow = true; fasciaBox.receiveShadow = true;
-  podium.add(fasciaBox);
-
-  // Clean structural twin cylindrical columns supporting fascia portal
-  for (const cx of [-8.2, 1.8]) {
-    const col = new T.Mesh(new T.CylinderGeometry(0.62, 0.68, 5.6, 16), darkGraniteMat);
-    col.position.set(cx, 2.8, 24.1);
-    col.castShadow = true; col.receiveShadow = true;
-    podium.add(col);
-  }
-
-  // Crisp backlit white "The Henderson" sign texture on North fascia (title case per 04.jpg & garden_01.jpg!)
-  const northSignTex = hk.canvas(1024, 256, (c, w, h) => {
-    c.clearRect(0, 0, w, h);
-    c.fillStyle = "#ffffff";
-    c.font = "400 110px 'Helvetica Neue', 'Segoe UI', Arial, sans-serif";
-    c.textAlign = "center";
-    c.textBaseline = "middle";
-    c.fillText("The Henderson", w * 0.5, h * 0.52);
-  });
-  const northSignMat = new T.MeshStandardMaterial({
-    map: northSignTex,
-    transparent: true,
-    roughness: 0.28,
-    metalness: 0.12,
-    emissive: new T.Color(0xffffff),
-    emissiveMap: northSignTex,
-    emissiveIntensity: 0.42,
-    depthWrite: false,
-  });
-  const northSignPlane = new T.Mesh(new T.PlaneGeometry(11.6, 2.9), northSignMat);
-  northSignPlane.position.set(-3.2, 7.70, 25.06);
-  podium.add(northSignPlane);
-
-  // 3B. NE Entrance Carved Rounded Granite Planter Wall with "The Henderson / 2 Murray Road 美利道" (sign_01.jpg!)
-  const speckledGraniteTex = hk.canvas(512, 256, (c, w, h) => {
-    c.fillStyle = "#9d978e";
-    c.fillRect(0, 0, w, h);
-    const rng = hk.rng(202405);
-    for (let i = 0; i < 6000; i++) {
-      const shade = rng() < 0.45 ? "#7a746c" : (rng() < 0.75 ? "#b8b2a8" : "#56514b");
-      c.fillStyle = shade;
-      c.fillRect(rng() * w, rng() * h, 2 + rng() * 2, 2 + rng() * 2);
-    }
-    // Ashlar stone joints (sign_01.jpg)
-    c.strokeStyle = "rgba(45,42,38,0.45)";
-    c.lineWidth = 2;
-    for (let x = 64; x < w; x += 64) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
-    c.beginPath(); c.moveTo(0, h * 0.72); c.lineTo(w, h * 0.72); c.stroke();
-  });
-  const graniteWallMat = new T.MeshStandardMaterial({
-    map: speckledGraniteTex,
-    color: 0xc2bcb3,
-    roughness: 0.78,
-    metalness: 0.05,
-  });
-  const nePlanter = new T.Mesh(new T.BoxGeometry(6.8, 1.55, 2.2), graniteWallMat);
-  nePlanter.position.set(-26.5, 0.78, 23.3);
-  nePlanter.castShadow = true; nePlanter.receiveShadow = true;
-  podium.add(nePlanter);
-
-  // Raised brushed warm-bronze lettering "The Henderson / 2 Murray Road 美利道" (sign_01.jpg!)
-  const neSignTex = hk.canvas(1024, 320, (c, w, h) => {
-    c.clearRect(0, 0, w, h);
-    c.shadowColor = "rgba(25,20,14,0.65)";
-    c.shadowOffsetX = 3; c.shadowOffsetY = 4; c.shadowBlur = 4;
-    c.fillStyle = "#e3c594";
-    c.font = "500 104px 'Helvetica Neue', 'Segoe UI', Arial, sans-serif";
-    c.textAlign = "center"; c.textBaseline = "middle";
-    c.fillText("The Henderson", w * 0.5, h * 0.34);
-    c.fillStyle = "#d4ba8d";
-    c.fillRect(w * 0.16, h * 0.58, w * 0.68, 5);
-    c.font = "500 50px 'Helvetica Neue', 'Noto Sans TC', Arial, sans-serif";
-    c.fillText("2 Murray Road 美利道", w * 0.5, h * 0.77);
-  });
-  const neSignMat = new T.MeshStandardMaterial({
-    map: neSignTex,
-    transparent: true,
-    roughness: 0.34,
-    metalness: 0.55,
-    emissive: new T.Color(0xffdfa8),
-    emissiveMap: neSignTex,
-    emissiveIntensity: 0.18,
-    depthWrite: false,
-  });
-  const neSignPlane = new T.Mesh(new T.PlaneGeometry(5.6, 1.42), neSignMat);
-  neSignPlane.position.set(-26.5, 0.88, 24.43);
-  podium.add(neSignPlane);
-
-  // Lush tropical ferns bursting out of the NE granite planter (sign_01.jpg!)
-  const fernMat = new T.MeshStandardMaterial({ color: 0x3b6e2f, roughness: 0.84 });
-  const fernGeo = new T.DodecahedronGeometry(0.65, 1);
-  for (let i = 0; i < 8; i++) {
-    const f = new T.Mesh(fernGeo, fernMat);
-    f.position.set(-28.9 + i * 0.72, 1.72 + (i % 3) * 0.18, 23.3 + Math.sin(i * 1.7) * 0.35);
-    f.scale.set(1.15, 0.78 + (i % 2) * 0.35, 1.05);
-    podium.add(f);
-  }
-
-  // 3C. NE Glowing Copper-Amber Cylindrical Wayfinding Totem (grounded cleanly to y=-0.015 m, sign_01.jpg!)
-  const totemBodyMat = new T.MeshStandardMaterial({
-    color: 0xd88c4a,
-    roughness: 0.35,
-    metalness: 0.25,
-    emissive: new T.Color(0xc9732e),
-    emissiveIntensity: 0.35,
-  });
-  const totem = new T.Mesh(new T.CylinderGeometry(0.42, 0.44, 2.55, 16), totemBodyMat);
-  totem.position.set(-32.2, 1.26, 23.4);
-  totem.castShadow = true;
-  podium.add(totem);
-  const totemCap = new T.Mesh(new T.CylinderGeometry(0.41, 0.42, 0.42, 16), darkGraniteMat);
-  totemCap.position.set(-32.2, 2.74, 23.4);
-  podium.add(totemCap);
-
-  // =========================================================================
-  // 4. ELEVATED PEDESTRIAN FOOTBRIDGES, SUSPENDED ACOUSTIC DISCS & STAIRS
-  // Calibrated to aerial_z19.png, basemap_z19.png, 04.jpg, bridge_24.jpg, sign_01.jpg!
-  // =========================================================================
-  const bronzeRailMat = new T.MeshStandardMaterial({
-    color: 0x8a725a,
-    roughness: 0.34,
-    metalness: 0.65,
-  });
-
-  function addFootbridgeSpan(ax, az, bx, bz, width = 3.4, deckY = 5.4, roofH = 2.95, withColumns = true) {
-    const dx = bx - ax, dz = bz - az;
-    const len = Math.hypot(dx, dz);
-    if (len < 0.5) return;
-    const ang = Math.atan2(dx, dz);
-    const grp = new T.Group();
-    grp.position.set(0.5 * (ax + bx), 0, 0.5 * (az + bz));
-    grp.rotation.y = ang;
-
-    // Deck slab + matte fascia soffit
-    const deck = new T.Mesh(new T.BoxGeometry(width, 0.55, len), champagneMetalMat);
-    deck.position.y = deckY;
-    deck.castShadow = true; deck.receiveShadow = true;
-    grp.add(deck);
-
-    // Sleek cantilevered roof canopy (bridge_24.jpg!)
-    const canopy = new T.Mesh(new T.BoxGeometry(width + 0.5, 0.34, len), champagneMetalMat);
-    canopy.position.y = deckY + roofH;
-    canopy.castShadow = true; canopy.receiveShadow = true;
-    grp.add(canopy);
-
-    // Frameless glass balustrades & warm bronze handrails (bridge_24.jpg!)
-    for (const s of [-1, 1]) {
-      const curb = new T.Mesh(new T.BoxGeometry(0.18, 0.38, len), matteTaupeMat);
-      curb.position.set(s * (width * 0.48), deckY + 0.44, 0);
-      grp.add(curb);
-      const railGlass = new T.Mesh(new T.BoxGeometry(0.05, 0.95, len), glassRailMat);
-      railGlass.position.set(s * (width * 0.48), deckY + 1.05, 0);
-      grp.add(railGlass);
-      const handrail = new T.Mesh(new T.BoxGeometry(0.08, 0.08, len), bronzeRailMat);
-      handrail.position.set(s * (width * 0.45), deckY + 1.18, 0);
-      grp.add(handrail);
-      // Slim roof canopy mullions every 4.2 m
-      const nPosts = Math.max(2, Math.round(len / 4.2));
-      for (let p = 0; p <= nPosts; p++) {
-        const pz = -0.5 * len + (p / nPosts) * len;
-        const post = new T.Mesh(new T.BoxGeometry(0.14, roofH, 0.14), champagneMetalMat);
-        post.position.set(s * (width * 0.47), deckY + roofH * 0.5, pz);
-        grp.add(post);
-      }
-    }
-
-    if (withColumns) {
-      const col = new T.Mesh(new T.CylinderGeometry(0.45, 0.52, deckY + 0.1, 12), matteTaupeMat);
-      col.position.set(0, deckY * 0.5 - 0.05, 0);
-      col.castShadow = true; col.receiveShadow = true;
-      grp.add(col);
-      // Grounded stone footing plinth beneath every exterior bridge pier
-      const pad = new T.Mesh(new T.CylinderGeometry(1.05, 1.15, 0.22, 12), paverMat);
-      pad.position.set(0, 0.05, 0);
-      grp.add(pad);
-    }
-    bridges.add(grp);
-  }
-
-  // NW Footbridge arm routed cleanly IN FRONT of the NW cradle pier (pier z_max=22.29; bridge south edge z>=24.55! 04.jpg!)
-  addFootbridgeSpan(3.6, 25.8, 33.8, 30.6, 3.2, 5.4, 2.95, true);
-  // Covered portal link joining North fascia vestibule (x=+3.4, z=+24.4) cleanly to NW footbridge start (z=+25.8)
-  addFootbridgeSpan(3.2, 24.1, 3.8, 26.2, 3.0, 5.4, 2.95, false);
-
-  // NE Footbridge arm riding CLEANLY ON TOP of the rounded aluminum soffit arch (y=4.40..5.42m) with grounded outer pier!
-  addFootbridgeSpan(-16.8, 22.4, -39.6, 22.4, 3.4, 5.45, 2.95, false);
-  {
-    const neOuterCol = new T.Mesh(new T.CylinderGeometry(0.45, 0.52, 5.55, 12), matteTaupeMat);
-    neOuterCol.position.set(-38.2, 2.72, 22.4);
-    neOuterCol.castShadow = true; neOuterCol.receiveShadow = true;
-    const neOuterPad = new T.Mesh(new T.CylinderGeometry(1.05, 1.15, 0.22, 12), paverMat);
-    neOuterPad.position.set(-38.2, 0.05, 22.4);
-    bridges.add(neOuterCol, neOuterPad);
-  }
-
-  // South curved elevated footbridge routed CLEANLY SOUTH of both South cradle piers (pier z_min=-22.22; bridge north edge z=-23.95)
-  // and cleanly ABOVE the South VIP drop-off canopy (canopy top y=5.75m; bridge deck bottom y=6.18m)!
-  addFootbridgeSpan(12.5, -25.6, 23.2, -28.4, 2.8, 6.45, 2.75, true);
-  addFootbridgeSpan(-13.5, -25.6, -28.5, -25.0, 2.8, 6.45, 2.75, true);
-  addFootbridgeSpan(-13.5, -25.6, 12.5, -25.6, 2.8, 6.45, 2.75, false);
-
-  // Iconic suspended circular stainless acoustic/light discs hanging directly below NE aluminum arch soffit (y=4.42m, sign_01.jpg!)
-  {
-    const discGeo = new T.CylinderGeometry(0.24, 0.24, 0.05, 12);
-    const stemGeo = new T.CylinderGeometry(0.03, 0.03, 0.28, 6);
-    const instD = new T.InstancedMesh(discGeo, stainlessMat, 24);
-    const instS = new T.InstancedMesh(stemGeo, stainlessMat, 24);
-    const dummy = new T.Object3D();
-    let k = 0;
-    for (let ix = 0; ix < 8; ix++) {
-      for (let iz = 0; iz < 3; iz++) {
-        const px = -19.8 - ix * 1.15;
-        const pz = 21.5 + iz * 0.90;
-        dummy.position.set(px, 4.18, pz);
-        dummy.updateMatrix();
-        instD.setMatrixAt(k, dummy.matrix);
-        dummy.position.set(px, 4.32, pz);
-        dummy.updateMatrix();
-        instS.setMatrixAt(k, dummy.matrix);
-        k++;
-      }
-    }
-    bridges.add(instD, instS);
-  }
-
-  // Wide North Entrance Granite Steps descending to Lambeth Walk Art Garden (garden_01.jpg!)
-  for (let s = 0; s < 7; s++) {
-    const step = new T.Mesh(new T.BoxGeometry(10.6 - s * 0.2, 0.16, 0.45), paverMat);
-    step.position.set(-2.5, 1.12 - s * 0.16, 23.4 + s * 0.44);
-    step.receiveShadow = true;
-    plaza.add(step);
-  }
-
-  // Sculptural Circular Spiral Staircase flush against North side of NW footbridge with direct top landing bridge!
-  {
-    const spGrp = new T.Group();
-    spGrp.position.set(12.5, 0, 30.8);
-    const spCore = new T.Mesh(new T.CylinderGeometry(0.65, 0.72, 5.65, 16), champagneMetalMat);
-    spCore.position.y = 2.80;
-    spGrp.add(spCore);
-    const treadGeo = new T.BoxGeometry(1.55, 0.12, 0.44);
-    const nT = 26;
-    const treads = new T.InstancedMesh(treadGeo, paverMat, nT);
-    const dummy = new T.Object3D();
-    for (let i = 0; i < nT; i++) {
-      const a = i * (Math.PI * 1.9 / nT);
-      dummy.position.set(Math.cos(a) * 1.45, 0.22 + i * (5.2 / nT), Math.sin(a) * 1.45);
-      dummy.rotation.set(0, -a, 0);
-      dummy.updateMatrix();
-      treads.setMatrixAt(i, dummy.matrix);
-    }
-    spGrp.add(treads);
-    const spRail = new T.Mesh(new T.CylinderGeometry(2.25, 2.25, 5.6, 20, 1, true), glassRailMat);
-    spRail.position.y = 3.2;
-    spGrp.add(spRail);
-    bridges.add(spGrp);
-
-    // Direct covered steel-and-glass landing bridge connecting spiral stair top (12.5, 30.8) onto NW footbridge (12.5, 27.2)!
-    const landDeck = new T.Mesh(new T.BoxGeometry(2.6, 0.50, 3.8), champagneMetalMat);
-    landDeck.position.set(12.5, 5.4, 29.0);
-    landDeck.castShadow = true; landDeck.receiveShadow = true;
-    bridges.add(landDeck);
-    for (const sx of [-1.22, 1.22]) {
-      const lGlass = new T.Mesh(new T.BoxGeometry(0.05, 1.0, 3.2), glassRailMat);
-      lGlass.position.set(12.5 + sx, 6.2, 29.1);
-      const lRail = new T.Mesh(new T.BoxGeometry(0.08, 0.08, 3.2), bronzeRailMat);
-      lRail.position.set(12.5 + sx, 6.65, 29.1);
-      bridges.add(lGlass, lRail);
-    }
-  }
-
-  // =========================================================================
-  // 5. LOWER EAST LIVING GREEN WALL (sign_01.jpg background!)
-  // =========================================================================
-  {
-    const greenWallTex = hk.canvas(512, 512, (c, w, h) => {
-      c.fillStyle = "#2b4d22";
-      c.fillRect(0, 0, w, h);
-      const rng = hk.rng(202409);
-      for (let i = 0; i < 4500; i++) {
-        c.fillStyle = rng() < 0.35 ? "#3f6e2d" : (rng() < 0.7 ? "#20401a" : "#568a38");
-        c.fillRect(rng() * w, rng() * h, 4 + rng() * 6, 4 + rng() * 8);
-      }
-      // Vertical slim reflective glass strips separating green wall bays (sign_01.jpg!)
-      for (const bx of [110, 260, 410]) {
-        c.fillStyle = "#486a82";
-        c.fillRect(bx, 0, 38, h);
-        c.fillStyle = "#88aec8";
-        c.fillRect(bx + 6, 0, 10, h);
-      }
-    });
-    const greenWallMat = new T.MeshStandardMaterial({
-      map: greenWallTex,
-      roughness: 0.78,
-      metalness: 0.08,
-    });
-    const gwMesh = new T.Mesh(new T.BoxGeometry(0.45, 12.8, 15.6), greenWallMat);
-    gwMesh.position.set(-19.55, 6.6, 11.2);
-    gwMesh.castShadow = true; gwMesh.receiveShadow = true;
-    podium.add(gwMesh);
-  }
-
-  // =========================================================================
-  // 6. GROUND VIP DROP-OFF DETAILS (14.jpg) & 3/F LOBBY BALLOON SWAN (13.jpg, 17.jpg)
-  // =========================================================================
-  // South VIP drop-off circular basalt paving medallion, curved glass vestibule & layered planters (14.jpg!)
-  const dropMedallion = new T.Mesh(new T.CylinderGeometry(4.4, 4.4, 0.05, 28), darkGraniteMat);
-  dropMedallion.position.set(-2.5, 0.04, -26.4);
-  dropMedallion.receiveShadow = true;
-  plaza.add(dropMedallion);
-
-  // Warm-lit VIP drop-off ground lobby vestibule & frameless glass double doors visible under mirror soffit (14.jpg!)
-  const vipWarmMat = new T.MeshStandardMaterial({
-    color: 0xf0e4cf,
-    emissive: new T.Color(0xffdfa6),
-    emissiveIntensity: 0.42,
-    roughness: 0.45,
-  });
-  const vipInteriorWall = new T.Mesh(new T.CylinderGeometry(13.8, 13.8, 4.8, 24, 1, true, Math.PI * 0.65, Math.PI * 0.70), vipWarmMat);
-  vipInteriorWall.position.set(0, 2.4, -7.8);
-  podium.add(vipInteriorWall);
-  // Recessed linear warm soffit LED strips under South porte-cochere canopy (14.jpg!)
-  const soffitLedMat = new T.MeshBasicMaterial({ color: 0xfff0cc });
-  for (const lx of [-8.0, -2.5, 3.0, 8.5]) {
-    const strip = new T.Mesh(new T.BoxGeometry(2.6, 0.05, 0.16), soffitLedMat);
-    strip.position.set(lx, 4.66, -26.2 + Math.abs(lx) * 0.12);
-    podium.add(strip);
-  }
-
-  // Dark charcoal structural piers along South drop-off outer curb + layered potted evergreens & ferns (14.jpg)
-  const potMat = new T.MeshStandardMaterial({ color: 0x242628, roughness: 0.55 });
-  const bushGeo = new T.IcosahedronGeometry(0.55, 1);
-  for (let i = 0; i < 5; i++) {
-    const px = -12.0 + i * 6.0;
-    const pz = -28.8 + Math.abs(i - 2) * 0.85;
-    const pCol = new T.Mesh(new T.BoxGeometry(1.15, 4.85, 1.35), darkGraniteMat);
-    pCol.position.set(px, 2.42, pz);
-    pCol.castShadow = true;
-    podium.add(pCol);
-    const pot = new T.Mesh(new T.CylinderGeometry(0.38, 0.30, 0.52, 10), potMat);
-    pot.position.set(px + 1.5, 0.28, pz + 0.55);
-    plaza.add(pot);
-    for (let t = 0; t < 3; t++) {
-      const b = new T.Mesh(bushGeo, shrubMat);
-      b.position.set(px + 1.5, 0.92 + t * 0.52, pz + 0.55);
-      b.scale.set(0.92 - t * 0.22, 0.82, 0.92 - t * 0.22);
-      plaza.add(b);
-    }
-  }
-
-  // 3/F Main Office Lobby Interior (y = 10.6..19.0m, visible through curved North-West glass wall — 13.jpg & 17.jpg!)
-  {
-    const marbleMat = new T.MeshStandardMaterial({ color: 0xe6e4df, roughness: 0.22, metalness: 0.08 });
-    const lobbyFloor = new T.Mesh(new T.CylinderGeometry(16.0, 16.0, 0.4, 32), marbleMat);
-    lobbyFloor.position.set(0, 10.4, 0);
-    podium.add(lobbyFloor);
-
-    // Fluted satin-pewter sculptural interior columns (13.jpg & 17.jpg!)
-    for (const [cx, cz] of [[8.5, 14.5], [-6.5, 14.8], [11.5, -10.5]]) {
-      const col = new T.Mesh(new T.CylinderGeometry(0.95, 1.15, 8.8, 16), champagneMetalMat);
-      col.position.set(cx, 14.8, cz);
-      podium.add(col);
-    }
-
-    // Jeff Koons "Balloon Swan (Red)" on circular matte-white plinth in 3/F NW Lobby (13.jpg!)
-    const swanGrp = new T.Group();
-    swanGrp.position.set(6.8, 10.6, 13.8);
-    swanGrp.rotation.y = 0.45;
-    const plinth = new T.Mesh(new T.CylinderGeometry(2.35, 2.45, 0.34, 24), terrazzoMat);
-    plinth.position.y = 0.17;
-    swanGrp.add(plinth);
-    const koonsRedMat = new T.MeshStandardMaterial({
-      color: 0xa6091e,
-      roughness: 0.08,
-      metalness: 0.88,
-      emissive: new T.Color(0x280206),
-      emissiveIntensity: 0.35,
-    });
-    // Sculpted glossy balloon-animal lobes (body balloons + graceful curved vertical neck & beak!)
-    const bGeo = new T.SphereGeometry(0.68, 16, 12);
-    for (const [bx, by, bz, sx, sy, sz, rz] of [
-      [-0.55, 0.92, 0.0, 1.15, 0.92, 0.95, 0.25],
-      [+0.55, 0.92, 0.0, 1.15, 0.92, 0.95, -0.25],
-      [0.0, 0.96, 0.62, 0.95, 0.88, 1.12, 0.0],
-      [0.0, 0.96, -0.62, 0.95, 0.88, 1.12, 0.0],
-      [0.0, 1.75, 0.10, 0.62, 1.15, 0.62, 0.10],
-      [0.08, 2.85, 0.16, 0.48, 1.25, 0.48, -0.14],
-      [-0.10, 3.68, 0.22, 0.42, 0.68, 0.42, 0.45],
-    ]) {
-      const lobe = new T.Mesh(bGeo, koonsRedMat);
-      lobe.position.set(bx, by, bz);
-      lobe.scale.set(sx, sy, sz);
-      lobe.rotation.z = rz;
-      swanGrp.add(lobe);
-    }
-    podium.add(swanGrp);
-
-    // Twin lobby escalators rising from G/F to 3/F (17.jpg)
-    const escMat = new T.MeshStandardMaterial({ color: 0x3b4248, roughness: 0.38, metalness: 0.58 });
-    for (const ex of [-2.2, 0.2]) {
-      const esc = new T.Mesh(new T.BoxGeometry(1.5, 0.9, 13.5), escMat);
-      esc.position.set(ex, 6.2, 6.5);
-      esc.rotation.x = -0.52;
-      podium.add(esc);
-    }
-  }
-
-  return {
-    setNight(isNight) {
-      northSignMat.emissiveIntensity = isNight ? 1.45 : 0.22;
-      neSignMat.emissiveIntensity = isNight ? 1.25 : 0.18;
-      totemBodyMat.emissiveIntensity = isNight ? 1.30 : 0.35;
-    },
+  const m = {
+    ring: steel("ring", 2.2, [1.32, 2.7], { wave: 0.1 }),
+    lip: steel("lip", 2.2, []),
+    column: steel("column", 4.2, [], { tint: [0.56, 0.56, 0.565], blur: 0.16 }),
+    frame: plain(0xaeb1b2, 0.4, 0.35),
+    lining: plain(0xb7b1a8, 0.55),
+    // Perforated ceiling panels and brown-grey stone underfoot (photograph of 2025-03-28 from the walkway).
+    ceiling: plain(0xd2cec7, 0.7, 0, { emissive: 0x6b6255, emissiveIntensity: 0.35 }),
+    bronze: plain(0x6f6253, 0.32, 0.7),
+    glow: new T.MeshBasicMaterial({ color: 0xffd9a0 }),
+    dark: plain(0x1a1e21, 0.5, 0.3),
+    glassRail: glassRailMat,
   };
+  m.recess = steel("recess", 1.6, [], { tint: [0.13, 0.14, 0.15], blur: 0.08 });
+  const deckTex = hk.canvas(512, 512, (c, w, h) => {
+    const r = hk.rng(77);
+    c.fillStyle = "#4a443e"; c.fillRect(0, 0, w, h);
+    for (let j = 0; j < 4; j++) for (let i = -1; i < 3; i++) {
+      const v = 104 + r() * 16;
+      c.fillStyle = `rgb(${v},${v * 0.94},${v * 0.87})`;
+      c.fillRect(i * 256 + (j % 2) * 128, j * 128, 254, 126);
+    }
+    c.globalAlpha = 0.08;
+    for (let i = 0; i < 5000; i++) { c.fillStyle = r() < 0.5 ? "#000" : "#fff"; c.fillRect(r() * w, r() * h, 2, 2); }
+  });
+  deckTex.wrapS = deckTex.wrapT = T.RepeatWrapping; deckTex.repeat.set(1 / 2.4, 1 / 2.4);
+  m.deck = new T.MeshStandardMaterial({ map: deckTex, color: 0xffffff, roughness: 0.6, side: T.DoubleSide });
+
+  // Surfaces of one material and group become one mesh.
+  const batches = new Map();
+  function put(geometry, material, group = podium, shadow = true) {
+    const key = material.uuid + group.uuid + shadow;
+    if (!batches.has(key)) batches.set(key, { material, group, shadow, list: [] });
+    const g = geometry.index ? geometry.toNonIndexed() : geometry;
+    batches.get(key).list.push(g);
+  }
+  function flush() {
+    for (const { material, group, shadow, list } of batches.values()) {
+      const names = ["position", "normal", "uv"], total = list.reduce((n, g) => n + g.attributes.position.count, 0), out = new T.BufferGeometry();
+      for (const name of names) {
+        const size = name === "uv" ? 2 : 3, data = new Float32Array(total * size);
+        let at = 0;
+        for (const g of list) { if (g.attributes[name]) data.set(g.attributes[name].array, at); at += g.attributes.position.count * size; }
+        out.setAttribute(name, new T.BufferAttribute(data, size));
+      }
+      const mesh = new T.Mesh(out, material);
+      mesh.castShadow = shadow; mesh.receiveShadow = true;
+      group.add(mesh);
+    }
+    batches.clear();
+  }
+  const box = (w, h, d, x, y, z, turn = 0) => new T.BoxGeometry(w, h, d).rotateY(turn).translate(x, y, z);
+  // A bar along a list of points.
+  const bar = (points, radius, sides = 6) => new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p => new T.Vector3(...p)), false, "centripetal"), Math.max(1, points.length * 2 - 2), radius, sides, false);
+  // Copies of one small part.
+  function many(geometry, material, spots, group = podium, shadow = false) {
+    const mesh = new T.InstancedMesh(geometry, material, spots.length), d = new T.Object3D();
+    spots.forEach(([x, y, z, turn = 0, sy = 1, tilt = 0], i) => {
+      d.position.set(x, y, z); d.rotation.set(tilt, turn, 0); d.scale.set(1, sy, 1); d.updateMatrix(); mesh.setMatrixAt(i, d.matrix);
+    });
+    mesh.castShadow = shadow; mesh.receiveShadow = true; group.add(mesh);
+    return mesh;
+  }
+  // A strip between two offsets of a path at two heights.
+  const strip = (line, o0, y0, o1, y1) => loft(line.map(p => [[p.x + p.nx * o0, y0, p.z + p.nz * o0], [p.x + p.nx * o1, y1, p.z + p.nz * o1]]), line.map(p => p.s));
+  const run = (line, from, to) => line.filter(p => p.s >= from - 1e-6 && p.s <= to + 1e-6);
+
+  // ---- Paved ground: the granite setts of the garden (the same shader as in grounds.js), so that no seam
+  // shows along z 25.5
+  const paving = (tint, size, patch = 1) => {
+    const m = new T.MeshStandardMaterial({ color: tint, roughness: 0.86, metalness: 0 });
+    hk.shader(m, "hd-setts-v1", `
+      vec2 p=hkPos.xz;float row=floor(p.y/hdSett.y);
+      float off=hkNoise(vec2(row,3.))*.5+mod(row,2.)*.5;
+      vec2 q=vec2(p.x/hdSett.x+off,p.y/hdSett.y),id=floor(q),f=fract(q);
+      vec2 d=min(f,1.-f)*hdSett,fw=max(fwidth(p),vec2(1e-4));
+      vec2 j=(1.-smoothstep(vec2(.003),vec2(.007)+fw,d))*vec2(.007)/(fw*.7+vec2(.007));
+      // The darker tone is laid stone by stone, so its patches have stepped edges.
+      vec2 z=(id+vec2(-off,0.))*hdSett;
+      float zone=sin(z.x*.33+1.3*sin(z.y*.21+1.))+sin(z.y*.41-z.x*.17+2.);
+      float dark=step(.35,zone+(hkNoise(id+7.)-.5)*1.5)*hdPatch;
+      float far=smoothstep(.15,.5,max(fw.x,fw.y));
+      float k=(1.-.13*mix(dark,.35*hdPatch,far))*(.94+.11*mix(hkNoise(id),.5,far));
+      k*=1.-.42*clamp(max(j.x,j.y),0.,1.);
+      k*=.985+.03*hkNoise(floor(p*170.));
+      vec2 b=p*.35;float w=sin(b.x+sin(b.y*1.7))*sin(b.y+sin(b.x*1.3));
+      outgoingLight*=k*(.975+.035*w);
+    `, { hdSett: { value: new T.Vector2(...size) }, hdPatch: { value: patch } }, "uniform vec2 hdSett;uniform float hdPatch;");
+    return m;
+  };
+  {
+    const ground = new T.Mesh(new T.ShapeGeometry(new T.Shape(kit.site.map(([x, z]) => new T.Vector2(x, -z)))).rotateX(-Math.PI / 2).translate(0, 0.02, 0), paving(0x9a968f, [0.6, 0.3]));
+    ground.receiveShadow = true; plaza.add(ground);
+  }
+
+  // ---- The walkway: one flowing form on the north and south, joined by a slimmer link under the tower
+  const rings = {};
+  function walkway(name, half, leftHoles, rightHoles, group = podium) {
+    const coarse = path(lines[name], 0.75), end = coarse[coarse.length - 1].s;
+    const S = (x, z) => nearest(coarse, x, z);
+    const left = leftHoles(S, end), right = rightHoles(S, end), line = refine(coarse, [...left, ...right]);
+    for (const [side, holes] of [[1, left], [-1, right]]) {
+      const parts = skins(line, side, half, holes);
+      parts.steel.forEach((g, i) => put(g, i < 2 ? m.ring : m.lip, group));
+      for (const g of parts.lining) put(g, m.lining, group);
+      for (const g of parts.ceiling) put(g, m.ceiling, group, false);
+      for (const g of parts.deck) put(g, m.deck, group);
+      // Glass balustrade with a lit bronze handrail inside every long opening.
+      for (const [from, to, sill = Y.sill] of holes) {
+        if (sill !== Y.sill || to - from < 3) continue;
+        const span = run(line, from + 0.28, to - 0.28), o = p => (half(p.s) - 0.21) * side;
+        const at = (p, off, y) => [p.x + p.nx * (o(p) - off * side), y, p.z + p.nz * (o(p) - off * side)];
+        const glass = new T.Mesh(loft(span.map(p => [at(p, 0, Y.sill - 0.02), at(p, 0, 7.02)])), glassRailMat);
+        group.add(glass);
+        const every = run(coarse, from + 0.4, to - 0.4).filter((_, i) => i % 2 === 0);
+        put(loft(every.map(p => Array.from({ length: 7 }, (_, k) => at(p, 0.13 + Math.cos(k * Math.PI / 3) * 0.034, 6.72 + Math.sin(k * Math.PI / 3) * 0.034)))), m.bronze, group, false);
+        put(loft(every.map(p => [at(p, 0.115, 6.683), at(p, 0.145, 6.683)])), m.glow, group, false);
+        put(loft(span.map(p => [at(p, -0.012, 7.03), at(p, 0.012, 7.03)])), m.bronze, group, false);
+        for (const p of every) { const q = at(p, 0.05, 6.68), r = at(p, 0, 6.68); put(box(0.035, 0.68, 0.035, r[0], 6.69, r[2]), m.bronze, group, false); put(box(0.12, 0.03, 0.03, q[0], 6.67, q[2], -Math.atan2(p.nz, p.nx)), m.bronze, group, false); }
+      }
+    }
+    // Slot lights along the ceiling and under the belly.
+    for (const [y, off, step] of [[8.585, 0, 3], [4.485, 0.35, 4]])
+      for (let s = 1.5; s < end - 1; s += step) { const p = coarse.find(q => q.s >= s); put(box(0.75, 0.02, 0.09, p.x + p.nx * off, y, p.z + p.nz * off, -Math.atan2(-p.nx, p.nz)), m.glow, group, false); }
+    return rings[name] = { line, coarse, end, S, half };
+  }
+  const ease = (s, from, to, a, b) => a + (b - a) * smoothstep(from, to, s);
+  // Rounded nose where the north walkway ends at the building's north-west corner.
+  const nLen = path(lines.north, 0.75).at(-1).s, sLen = path(lines.south, 0.75).at(-1).s;
+  const halfN = s => Math.min(ease(s, 16, 30, 1.8, 2.1), 0.45 + 1.65 * Math.sqrt(Math.max(0, 1 - Math.max(0, 1 - (nLen - s) / 1.7) ** 2)));
+  walkway("north", halfN,
+    S => [[-1.2, S(8.6, 22)], [S(12.35, 20), S(14.75, 19), Y.deck]],
+    S => [[-1.2, S(-21.5, 19.4)], [S(-17.5, 19.7), S(8.8, 20.3)], [S(10.0, 20.2), S(13.0, 19.8), Y.deck]]);
+  const halfS = s => ease(s, 30, 46, 2.1, 1.8);
+  walkway("south", halfS,
+    (S, end) => [[S(13.6, -20.4), end + 1.2]],
+    (S, end) => [[S(13, -20.4), S(10, -20.5), Y.deck], [S(8.8, -20.5), S(-17.5, -20)], [S(-21.5, -20), end + 1.2]]);
+  walkway("link", () => 1.6, (S, end) => [[-1.2, end + 1.2]], (S, end) => [[-1.2, end + 1.2]]);
+  // End pieces: the closed nose, and the cut faces of the open ends.
+  {
+    const p = rings.north.line.at(-1), w = halfN(nLen);
+    put(loft([-1, 1].map(k => [4.5, 5.2, 6, 9, 9.4].map((y, i) => { const o = k * (w - [0.4, 0.05, 0, 0, 0.1][i]); return [p.x + p.nx * o, y, p.z + p.nz * o]; }))), m.lip);
+  }
+  // The flared collar at the mouth of the concrete footbridge (south-west corner, 2025-08-27).
+  {
+    const p = rings.south.line[0], tx = p.nz, tz = -p.nx, rows = [];
+    for (let i = 0; i <= 40; i++) {
+      const a = i / 40 * Math.PI * 2, e = 0.55, cx = Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** e, cy = Math.sign(Math.sin(a)) * Math.abs(Math.sin(a)) ** e;
+      rows.push([[1.72, 1.5, 0], [2.12, 2.42, 0], [2.24, 2.54, 0.12], [2.24, 2.54, 0.5], [2.1, 2.44, 0.75]].map(([rw, rh, back]) => {
+        const o = cx * rw, y = 6.95 + cy * rh;
+        return [p.x + p.nx * o + tx * back, y, p.z + p.nz * o + tz * back];
+      }));
+    }
+    put(loft(rows), m.lip);
+  }
+
+  // ---- Leaning columns, their pale arched frames in the glass and the stone feet
+  for (const c of columns) {
+    put(column(c, 24, 4), m.column);
+    const [fx, fz, hx, side] = c;
+    // The frame: a round-headed arch on the glass whose western leg sweeps out to the lower edge of the bowl.
+    const half = (y, west) => 1.24 + (west ? 3.0 : 0.25) * Math.max(0, (13 - y) / 4) ** 2.4;
+    const outline = [];
+    for (let i = 0; i <= 26; i++) { const y = 9.05 + (17.7 - 9.05) * i / 26; outline.push([-half(y, false), y]); }
+    for (let i = 1; i < 12; i++) { const a = Math.PI - i / 12 * Math.PI; outline.push([(1.24 - 0.62) * Math.sign(Math.cos(a)) * Math.min(1, Math.abs(Math.cos(a)) * 2.2) + 0.62 * Math.cos(a), 17.7 + 0.62 * Math.sin(a)]); }
+    for (let i = 26; i >= 0; i--) { const y = 9.05 + (17.7 - 9.05) * i / 26; outline.push([half(y, true), y]); }
+    const inner = 0.02, on = (a, y, out) => { const x = hx + a; return [x, y, bowl(Math.max(8.85, y), x, side, out)]; };
+    put(loft(outline.map(([a, y], i) => {
+      const [pa, py] = outline[Math.max(0, i - 1)], [na, ny] = outline[Math.min(outline.length - 1, i + 1)];
+      const l = Math.hypot(na - pa, ny - py) || 1, ox = -(ny - py) / l, oy = (na - pa) / l;
+      return [[0, inner], [0, 0.16], [0.09, 0.2], [0.3, 0.16], [0.38, inner]].map(([w, out]) => on(a + ox * w, y + oy * w, out));
+    })), m.frame);
+    // Shadowed recess behind the shaft.
+    const left = outline.slice(0, 32), right = [...outline].reverse().slice(0, 32);
+    put(loft(left.map(([a, y], i) => { const [b, by] = right[i]; return [0, 0.25, 0.5, 0.75, 1].map(f => on(a + (b - a) * f, y + (by - y) * f, 0.035)); })), m.recess, podium, false);
+    put(new T.ExtrudeGeometry(kitRound(2.9, 2.5, 0.45), { depth: side > 0 ? 1.5 : 0.35, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.06, bevelSegments: 2, curveSegments: 5 })
+      .rotateX(-Math.PI / 2).translate(fx, 0, fz), granite());
+  }
+  function kitRound(w, d, r) {
+    const s = new T.Shape(), x = w / 2, y = d / 2;
+    s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.quadraticCurveTo(x, -y, x, -y + r); s.lineTo(x, y - r); s.quadraticCurveTo(x, y, x - r, y);
+    s.lineTo(-x + r, y); s.quadraticCurveTo(-x, y, -x, y - r); s.lineTo(-x, -y + r); s.quadraticCurveTo(-x, -y, -x + r, -y);
+    return s;
+  }
+  function granite() {
+    return m.granite ??= (() => {
+      const tex = hk.canvas(512, 512, (c, w, h) => {
+        c.fillStyle = "#a69c90"; c.fillRect(0, 0, w, h);
+        const r = hk.rng(4142);
+        for (let i = 0; i < 26000; i++) {
+          c.fillStyle = ["#7d746b", "#c4bbae", "#5b544d", "#b3a698", "#d2cabe"][Math.floor(r() * 5)];
+          const k = 1 + r() * 2.4; c.fillRect(r() * w, r() * h, k, k);
+        }
+      });
+      tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.repeat.set(0.9, 0.9);
+      return new T.MeshStandardMaterial({ map: tex, color: 0xdcd6cd, roughness: 0.72 });
+    })();
+  }
+
+  const ctx = { T, hk, groups, mats, math, shared, kit, m, steel, plain, put, box, bar, many, strip, run, rings, white, granite, kitRound, plaza, bridges, podium };
+  const parts = [window.buildTheHendersonLobby(ctx), window.buildTheHendersonBridges(ctx), window.buildTheHendersonPodiumPlanting(ctx)];
+  flush();
+  return { setNight(isNight) { for (const part of parts) if (part && part.setNight) part.setNight(isNight); } };
 };

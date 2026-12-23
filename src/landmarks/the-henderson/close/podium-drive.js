@@ -33,7 +33,12 @@ window.buildTheHendersonDrive = function(ctx) {
   const C = [15.6, -18.7];
   const lane = path([[25.8, 7.6], [21.6, 5.4], [18, 1.8], [15.8, -3], [14.8, -8], [14.7, -12], [15.4, -16.4]], 0.4);
   const wide = s => 2.75 + 1.4 * (1 - smoothstep(2, 7, s)) + 2.6 * smoothstep(17, 26, s);
-  const band = (line, o0, o1, y) => loft(line.map(p => { const a = o0(p.s), b = o1(p.s); return [0, 0.5, 1].map(f => [p.x + p.nx * (a + (b - a) * f), y, p.z + p.nz * (a + (b - a) * f)]); }), line.map(p => p.s));
+  // At Murray Road the paving runs to the kerb and stops along it.
+  const KERB = 25.32, mouth = (x, z, first) => first || x > KERB ? [KERB, z + (KERB - x) * 2.2 / 4.2] : [x, z];
+  const band = (line, o0, o1, y) => loft(line.map((p, i) => {
+    const a = o0(p.s), b = o1(p.s);
+    return [0, 0.5, 1].map(f => { const o = a + (b - a) * f, [x, z] = mouth(p.x + p.nx * o, p.z + p.nz * o, i === 0 && p.s < 0.5); return [x, y, z]; });
+  }), line.map(p => p.s));
   const lay = (geometry, material) => put(geometry, material, plaza, false);
   lay(band(lane, () => 0, s => wide(s), 0.03), setts("cobbles", 0x5b5a58, [0.105, 0.1], { jitter: 0.35, vary: 0.45, gap: 0.012 }));
   lay(band(lane, s => -wide(s), () => 0, 0.03), setts("setts", 0x7b7a77, [0.24, 0.14], { jitter: 0.45, vary: 0.32 }));

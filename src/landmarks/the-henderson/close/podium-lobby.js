@@ -195,9 +195,14 @@ window.buildTheHendersonGroundLobby = function(ctx) {
 
   // ---- Dark piers beside the drive
   const pierMat = steel("pier", 9, [], { tint: [0.24, 0.25, 0.265], blur: 0.2 });
-  const pier = (x, z, w, d, y1, turn) => put(new T.ExtrudeGeometry(ctx.kitRound(w, d, 0.32), { depth: y1, bevelEnabled: false, curveSegments: 5 }).rotateX(-Math.PI / 2).rotateY(turn).translate(x, 0.02, z), pierMat);
-  pier(20.3, -13.8, 1.4, 2.4, 4.7, 0); pier(18.95, -4.8, 1.2, 2.1, 11.6, 0); pier(18.9, 11, 1.2, 2.1, 11.4, 0);
-  pier(-13.2, 16.9, 1.2, 1.2, 8.8, 0);
+  // The two on Murray Road lean in with a slight taper and end inside the glass bowl, below the lobby floor.
+  const pier = (x, z, w, d, y1, lean = 0) => {
+    const g = new T.ExtrudeGeometry(ctx.kitRound(w, d, 0.32), { depth: y1, bevelEnabled: false, curveSegments: 5 }).rotateX(-Math.PI / 2), p = g.attributes.position;
+    if (lean) for (let i = 0; i < p.count; i++) { const f = p.getY(i) / y1, k = 1 - 0.18 * f; p.setX(i, p.getX(i) * k + lean * f); p.setZ(i, p.getZ(i) * k); }
+    put(g.translate(x, 0.02, z), pierMat);
+  };
+  pier(20.3, -13.8, 1.4, 2.4, 4.7); pier(18.95, -4.8, 1.2, 2.1, 10.4, -1.95); pier(18.25, 11, 1.2, 2.1, 10.4, -1.95);
+  pier(-13.2, 16.9, 1.2, 1.2, 8.8);
 
   // ---- The enclosed escalator climbing west from the garden entrance to the third floor (2024-09, 2025-08-27)
   {

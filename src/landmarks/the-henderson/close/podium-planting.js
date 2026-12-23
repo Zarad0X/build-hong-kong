@@ -224,8 +224,7 @@ for (let i = 0; i < 96; i++) {
     else glowMat = sign("The Henderson", 1024, 192, 142, 1.95, 0.25, 0.93, ["#d99a48", "#3b2c1c"]);
     mk(new T.BoxGeometry(2.05, 0.016, 0.02).translate(0.25, 0.755, 0.495), m.bronze, false);
     sign("2 Murray Road 美利道", 1024, 128, 82, 1.35, 0.25, 0.62, ["#9a9da0", "#5f6264"], 0.0022, 0);
-    // Cut into the wall beside the bar. The line of Chinese above it cannot be read in full in the photograph.
-    { const q = new T.MeshStandardMaterial({ map: hk.canvas(512, 64, c => { c.clearRect(0, 0, 512, 64); c.textAlign = "center"; c.textBaseline = "middle"; c.font = "400 44px 'Avenir Next', Arial, sans-serif"; c.fillStyle = "rgba(226,224,218,.8)"; c.fillText("GAS CHAMBER ROOM", 257.5, 34); c.fillStyle = "#5b5956"; c.fillText("GAS CHAMBER ROOM", 256, 32); }), transparent: true, depthWrite: false, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 }); mk(new T.PlaneGeometry(0.5, 0.0625).translate(3.77, 0.74, 0.364), q, false); }
+    // The small engraving beside the bar is left out: its Chinese line cannot be read in full in the photograph.
     g.updateMatrix(); const w = (x, z) => { const v = V(x, 0, z).applyMatrix4(g.matrix); return [v.x, v.z]; };
     nest(...w(-1.25, -0.15), 1.2, 0.95); treeFern(...w(0.7, -0.6), 1.2, 0.85, 1.55); treeFern(...w(1.8, -0.75), 1.2, 1.15, 1.7); treeFern(...w(-0.1, -0.9), 1.2, 0.5, 1.2);
     for (let i = 0; i < 34; i++) { const [x, z] = w(-1.9 + 3.9 * r(), -0.95 + 0.95 * r()); r() < 0.55 ? groundFern(x, z, 1.18, 0.55 + r() * 0.35) : shrub(x, z, 1.18, 0.45 + r() * 0.35); }

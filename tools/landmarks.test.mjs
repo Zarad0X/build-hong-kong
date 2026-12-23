@@ -4,6 +4,9 @@
 // - The distant model must build from src/landmarks/<id>/*.js alone (plus landmarks in "uses").
 // - The close exterior and the viewer must build once close/ is loaded too.
 // - The distant model must stay within the map budget (tools/map-budget.json, see tools/budget.mjs).
+// - A larger close model over 600,000 triangles prints a warning (tools/budget.mjs); it never fails.
+// - The distant model's scenery ground must stay at street level (tools/terrain.mjs).
+// - The viewer model may not spend its triangles on tiny dense parts (tools/detail.mjs).
 // - Every map-tier script must be needed by the distant model. A script only the close models
 //   use (an interior, a statue, a large table of data) belongs in close/, where a visitor who
 //   never comes near does not download it.
@@ -11,10 +14,14 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {loadRegistry} from "./registry.mjs";
 import {atlasContext, definedBy, measure, run} from "./sandbox.mjs";
-import {mapCost, overBudget, readBudget, sceneryOf} from "./budget.mjs";
+import {closeCost, closeWarnings, mapCost, overBudget, readBudget, sceneryOf} from "./budget.mjs";
+import {analyse, detailProblems, readDetailBaseline} from "./detail.mjs";
+import {raisedGround, readBaseline, terrainProblems} from "./terrain.mjs";
 
 const places=await loadRegistry();
 const budget=await readBudget(),scenery=sceneryOf(places);
+const terrain=await readBaseline();
+const detailBaseline=await readDetailBaseline();
 
 test("the map budget names only landmarks that exist",()=>{
   const ids=new Set(places.map(place=>place.id));
@@ -25,7 +32,7 @@ const finite=({box})=>!box.isEmpty()&&[...box.min.toArray(),...box.max.toArray()
 const same=(a,b)=>a.vertices===b.vertices&&a.meshes===b.meshes;
 
 for(const place of places){
-  test(`${place.id}: each tier builds from its own folder`,async()=>{
+  test(`${place.id}: each tier builds from its own folder`,async t=>{
     const ctx=await atlasContext();
     const loader=ctx.HK_LOADER;
     await loader.load(place.id,"map");
@@ -49,11 +56,20 @@ for(const place of places){
     const problems=overBudget(place.id,await mapCost(ctx,place,scenery),budget);
     assert.deepEqual(problems,[],problems.join("\n"));
 
+    // The map is flat: the distant model's ground stays at street level (tools/terrain.mjs).
+    const raised=terrainProblems(place.id,raisedGround(ctx,ctx.buildHongKongLandmark(place.id,"map"),new Set(place.scenery??[])),terrain);
+    assert.deepEqual(raised,[],raised.join("\n"));
+
     await loader.load(place.id,"close");
     for(const detail of ["mapExterior",undefined]){
       const close=measure(ctx,ctx.buildHongKongLandmark(place.id,detail));
       assert(finite(close),`the ${detail??"viewer"} model is empty or has non-finite bounds`);
     }
+    for(const line of closeWarnings(place.id,closeCost(ctx,place))) t.diagnostic(line);
+    // Triangles go to forms people see, not to tiny parts (tools/detail.mjs, docs/realism.md).
+    const {problems:waste,warnings}=detailProblems(place.id,analyse(ctx,ctx.buildHongKongLandmark(place.id)),detailBaseline);
+    for(const line of warnings) t.diagnostic(line);
+    assert.deepEqual(waste,[],waste.join("\n"));
   });
 }
 

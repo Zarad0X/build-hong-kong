@@ -1,0 +1,69 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "建築師 · 物料與入口",
+   "url": "https://web.p-t-group.com/en/project-detail.php?projects_id=3",
+   "kind": "page"
+  },
+  {
+   "label": "大廈資料",
+   "url": "https://property.jll.com.hk/en/office-lease/hong-kong/central/standard-chartered-bank-building-hkg-p-000hhi",
+   "kind": "page"
+  },
+  {
+   "label": "塔身與退台",
+   "url": "https://commons.wikimedia.org/wiki/File:Standard_Chartered_Bank_Building.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "門前石階",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_Central_Des_Voeux_Road_Standard_Chartered_Bank_Building_frontdoor_stairs.JPG",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "基座",
+   "url": "https://www.openstreetmap.org/way/295407326",
+   "kind": "map"
+  },
+  {
+   "label": "階梯邊界",
+   "url": "https://www.openstreetmap.org/way/1188411137",
+   "kind": "map"
+  },
+  {
+   "label": "塔身分段 1",
+   "url": "https://www.openstreetmap.org/way/295407510",
+   "kind": "map"
+  },
+  {
+   "label": "塔身分段 2",
+   "url": "https://www.openstreetmap.org/way/295407488",
+   "kind": "map"
+  },
+  {
+   "label": "塔身分段 3",
+   "url": "https://www.openstreetmap.org/way/295407483",
+   "kind": "map"
+  },
+  {
+   "label": "塔身分段 4",
+   "url": "https://www.openstreetmap.org/way/295407481",
+   "kind": "map"
+  },
+  {
+   "label": "塔身分段 5",
+   "url": "https://www.openstreetmap.org/way/295407457",
+   "kind": "map"
+  },
+  {
+   "label": "塔身分段 6",
+   "url": "https://www.openstreetmap.org/way/295407522",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": [
+  "https://www.sc.com/en/investors/"
+ ]
+}

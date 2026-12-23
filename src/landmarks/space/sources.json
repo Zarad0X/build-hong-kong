@@ -1,0 +1,61 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "館舍與東西兩翼",
+   "url": "https://hk.space.museum/tc/web/spm/about-us.html",
+   "kind": "page"
+  },
+  {
+   "label": "館方外觀照片",
+   "url": "https://hk.space.museum/image/homepage_banner/homepage001.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "紅磚台階及入口實景",
+   "url": "https://www.discoverhongkong.com/content/dam/dhk/data/poi/media/h/hong-kong-space-museum/hong-kong-space-museum-01.jpg",
+   "kind": "image"
+  },
+  {
+   "label": "入口與觸覺設施",
+   "url": "https://hk.space.museum/tc/web/spm/visit-and-facilities.html",
+   "kind": "page"
+  },
+  {
+   "label": "穹頂及西翼輪廓",
+   "url": "https://www.openstreetmap.org/way/184731572",
+   "kind": "map"
+  },
+  {
+   "label": "館舍用地",
+   "url": "https://www.openstreetmap.org/way/184731574",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": [
+  "https://www.gohk.gov.hk/uploads/photo/large/9_YTM_11_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8.jpg?=1770495138",
+  "https://www.museums.gov.hk/documents/mf2021/images/pu/5_SM.png",
+  "https://www.seewide.com/upload/article/201604/1461234081199006269.jpg",
+  "https://www.yearbook.gov.hk/2009/photogallery/images/large/attractions/9.jpg",
+  "https://hk.space.museum/image/journal/visit8.jpg",
+  "https://ak-d.tripcdn.com/images/1mi5m224x99h6bj9jE82E_R_600_400_R5_Q90.jpg?proc=source%2Ftrip",
+  "https://image.hkhl.hk/f/1024p0/0x0/100/none/f6e1835480119909b55c90356b0fc454/2023-12/_2020100722365661254.jpg",
+  "https://hongkongliving.com/wp-content/uploads/2022/05/Hong-Kong-Space-Museum_20190924-1030x687.jpg",
+  "https://media.timeout.com/images/103814230/image.jpg",
+  "https://www.cathaypacific.com/content/dam/focal-point/cx/inspiration/2019/11/HKSpaceMuseum_shutterstock_1152919418-1.renditionimage.900.900.jpg",
+  "https://icity-static.icitycdn.com/images/uploads/ap/imsm/museum/pic_top/v5bkzfj/8a674ba7377a6306v5bkzfj.jpg/1526293996/640x0",
+  "https://stat.ameba.jp/user_images/20171216/19/kankunman/e9/2e/j/o0556039714092196278.jpg",
+  "https://hk.space.museum/image/journal/article-30319693.jpeg",
+  "https://ak-d.tripcdn.com/images/1mi242215h49ui14hC844_R_600_400_R5_Q90.jpg?proc=source%2Ftrip",
+  "https://upload.wikimedia.org/wikipedia/commons/d/da/HK_Shuttle_Bus_Salisbury_Road_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_1.JPG",
+  "https://cdn.4travel.jp/img/thumbnails/imk/tips_pict/16/77/07/650x450_16770771.jpg?updated_at=1568720580",
+  "https://dw-media.dotdotnews.com/dams/product/image/202206/17/62abe57be4b0262b809aedd9.jpg",
+  "https://cdn-ak.f.st-hatena.com/images/fotolife/h/hirai-sapporo/20251211/20251211213104.jpg",
+  "https://ak-d.tripcdn.com/images/1mi6t224x8y212kzt87A1.jpg?proc=source%2Ftrip",
+  "https://www.hkcd.com/userfiles/1627712265.jpg",
+  "https://youimg1.c-ctrip.com/target/100t0t000000ic1l98963.jpg",
+  "https://images.myguide-cdn.com/hongkong/companies/hong-kong-space-museum/large/hong-kong-space-museum-280025.jpg",
+  "https://media.timeout.com/images/105712751/1920/1080/image.jpg"
+ ]
+}

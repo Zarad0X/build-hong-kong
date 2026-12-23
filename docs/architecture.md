@@ -11,6 +11,7 @@
 | 登記資料 | `src/landmarks/<id>/landmark.json` | 名稱、位置、尺度、來源、視角按鈕、生成器名稱，見下面「登記欄位」 |
 | 遠景腳本 | `src/landmarks/<id>/*.js` | 地圖遠景模型要用的生成器。地標進入畫面前才下載。其中一個定義 `window.<builder>` |
 | 近景腳本 | `src/landmarks/<id>/close/*.js` | 只有地圖近景和單體檢視才用的部分：大量數據、室內、雕塑等。訪客走近或點開時才下載 |
+| 來源與說明 | `src/landmarks/<id>/sources.json`、`sources.md`、`about.md` | 頁面不載入。`npm run index` 把它們匯成 `research/sources.json`、`research/SOURCES.md` 和 `docs/landmark-notes.md`，見 `tools/research-index.mjs` |
 | 縮圖 | `src/thumbs/<id>.png` | 目錄裏的小圖 |
 | 工作筆記 | `studio/landmarks/<id>.md` | 來源、尺寸依據、驗收記錄。截圖只放連結，見 AGENTS.md「底線」 |
 
@@ -52,7 +53,22 @@
 
 已登記的地標可以比記錄多 10%（至少 2,000 面、5 次繪製、4 KB），小修改不用動預算。超出時，先把細節移到近景模型（`"mapExterior"`，腳本放 `close/`），它只在拉近時建，同一時間最多兩個。遠景確實需要時，用 `npm run budget -- --write <id>` 記下新數字，並在 PR 裏說明理由；預算檔的改動在 PR 的差異裏一眼可見。地標變輕了也可以這樣把預算降下來。
 
+近景模型（地圖近景 `"mapExterior"` 和單體）同一時間最多建兩三個，可以比遠景細得多，但拉近時手機要即時建好和畫出它。`npm test` 量兩者中較大的一個的三角面（實例逐個計），超過 60 萬只會提示、不會報錯：面數和還原度關係不大。看到提示時，先找可以改成實例、或近看也看不到的重複細節，把細節放到材質與紋理（見[真實感](realism.md)）。`npm run budget` 的 close 欄列出這個數字。
+
 `scriptKB` 只計地標自己的資料夾；放進 `src/shared/` 的程式每位訪客都要下載，屬於共用程式，要在 PR 裏單獨說明（`npm run ready` 會把它列出來）。`npm run budget` 列出全部地標和總量。數字在 Node 裏量，不經瀏覽器；實際幀率還受畫面上可見的部分、細小構件的距離剔除和設備影響。
+
+## 地圖是平的
+
+底圖的街道、按圖磚拉伸的鄰樓和所有地標都站在同一個高度 0 的平面上，地圖沒有地形。地標若自帶山坡（斜的基座、層層的台地、整座山），這片地面會浮在周圍街道之上，還會穿過旁邊的建築。中環至半山自動扶梯的第一版就是這樣：一塊 680 米長、最高 157 米的灰色斜坡體橫過大館一帶的街區。
+
+所以**遠景模型的地面留在街道高度**。`npm test` 量的是 `scenery` 群組（地面、街道、植栽）裏接近水平（坡度不超過 32 度，牆和樹幹不算）、最低點高出地圖 20 米以上的面積，新地標不可超過 2,000 平方米。屋頂不屬於 `scenery`，建築本身多高都不受影響。規則寫在 `tools/terrain.mjs`，`npm run terrain -- <id>` 列出數字。規則訂立前已經這樣做的地標記在 `tools/terrain-baseline.json`，只可維持，不可再加。
+
+山坡上的地標這樣處理：
+
+- 遠景模型和地圖近景把基地當作已經平整：建築底部放在 0，只保留緊貼建築的台階、矮擋土牆和平台邊緣，高度以街道一側為準，地面與底圖的街道接得上。
+- 斜坡、整段樓梯、山體和背景樹林只放在單體檢視（生成器的 `detail` 為 `undefined` 時）。單體不在地圖上，可以完整還原高差。
+- 沿山坡延伸的線狀地標（扶梯、纜車、山徑）在地圖上按平面走線畫，高差寫進筆記和單體檢視。
+- 地圖近景（`"mapExterior"`）也站在地圖上，同樣不要抬高地面。`npm run terrain` 會一併列出近景的數字；部分舊地標（如青馬大橋、大澳）在近景放了山體，暫時只提示、不報錯。
 
 ## 登記欄位
 
@@ -149,13 +165,15 @@
 | `hk.glass(name,material,amount,height,pitch)` | 讓一個材質成為會反射天際線的玻璃。`name` 在遠近兩版要一致 |
 | `hk.satin(material,weight)` | 拉絲金屬的柔和反光 |
 | `hk.masonry(material,width,height,type)` | 按米制排板的石材或磚面 |
+| `hk.tiles(material,width,course)` | 瓦面：按坡向分行，每塊有筒瓦的圓、搭接陰影和深淺差 |
+| `hk.weathered(material,stain,patch)` | 灰泥、油漆的舊痕：大片色差、雨痕、牆腳污漬 |
 | `hk.lettering(group,text,w,h,x,y,z,angle,color,font)` | 在指定位置加一塊標字 |
 | `hk.contact(group,x,y,z,w,d,opacity)` | 柱腳、牆根的接觸陰影 |
 | `hk.spray(seed,count)` | 一簇葉片幾何，用固定種子 |
 | `hk.canvas(w,h,paint)`、`hk.rng(seed)` | 繪製自己的貼圖，以及可重現的隨機數 |
 | `hk.finish()` | 建模結束時呼叫，統一設定陰影 |
 
-用法可參考 [`src/landmarks/bc/bc.js`](../src/landmarks/bc/bc.js) 和 [`src/landmarks/clock/clock.js`](../src/landmarks/clock/clock.js)。不用它也可以，直接用 `MeshStandardMaterial` 和自己畫的 canvas 貼圖。
+一個材質只能用 `masonry`、`tiles`、`weathered`、`glass`、`satin` 其中之一。怎樣分配面數和表面細節見[真實感從哪裏來](realism.md)。用法可參考 [`src/landmarks/bc/bc.js`](../src/landmarks/bc/bc.js) 和 [`src/landmarks/clock/clock.js`](../src/landmarks/clock/clock.js)。不用它也可以，直接用 `MeshStandardMaterial` 和自己畫的 canvas 貼圖。
 
 ## 地圖怎樣把模型放上去
 

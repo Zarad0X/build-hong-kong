@@ -3,6 +3,8 @@
 //
 // Each landmark is one folder, src/landmarks/<id>/:
 //   landmark.json   the register entry (name, position, views, sources, builder, ...)
+//   sources.json, sources.md, about.md   research and notes, gathered into the shared indexes by
+//                   tools/research-index.mjs; never loaded by the page
 //   *.js            scripts the distant map model needs; loaded when the landmark comes into view
 //   close/*.js      scripts only the close exterior and the viewer need; loaded on demand
 // Nothing outside that folder needs editing to add a landmark. The page receives the
@@ -203,14 +205,14 @@ export async function lintRegistry(only){
       if(!scriptName.test(name)) fail(`${script}: use lowercase letters, digits, dots and hyphens in script names.`);
     }
     for(const entry of await readdir(path.join(landmarksDir,place.folder),{withFileTypes:true})){
-      if(entry.name==="landmark.json"||entry.name.endsWith(".js")||entry.name.endsWith(".md")||entry.name.startsWith(".")) continue;
+      if(entry.name==="landmark.json"||entry.name==="sources.json"||entry.name.endsWith(".js")||entry.name.endsWith(".md")||entry.name.startsWith(".")) continue;
       if(entry.isDirectory()&&entry.name==="close"){
         for(const inner of await readdir(path.join(landmarksDir,place.folder,"close"),{withFileTypes:true}))
           if(!inner.name.startsWith(".")&&!(inner.isFile()&&inner.name.endsWith(".js")))
             fail(`src/landmarks/${id}/close/${inner.name}: close/ holds scripts only; anything else is left out of the page and the build.`);
         continue;
       }
-      fail(`src/landmarks/${id}/${entry.name}: a landmark folder holds landmark.json, scripts, close/ and notes only. Screenshots and references stay out of the repository.`);
+      fail(`src/landmarks/${id}/${entry.name}: a landmark folder holds landmark.json, sources.json, scripts, close/ and notes (sources.md, about.md) only. Screenshots and references stay out of the repository.`);
     }
     if(!await exists(path.join(source,"thumbs",`${id}.png`))) fail(`src/thumbs/${id}.png is missing. Run: npm run thumb -- ${id}`);
   }

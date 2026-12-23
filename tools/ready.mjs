@@ -16,6 +16,7 @@ import {loadRegistry, root} from "./registry.mjs";
 import {mapCost, readBudget, sceneryOf} from "./budget.mjs";
 import {atlasContext} from "./sandbox.mjs";
 import {checkNote, legacyNotes} from "./notes.mjs";
+import {classify, verdict} from "./scope.mjs";
 
 const args=process.argv.slice(2);
 const browser=!args.includes("--no-browser");
@@ -65,6 +66,9 @@ function run(label,command,commandArgs){
 console.log(`\nComparing with ${base} (${fork.slice(0,7)}). ${changed.length} file(s) changed.`);
 console.log(ids.size?`Landmarks: ${[...ids].join(", ")}`:"No landmark folders changed.");
 if(shared.length) console.log(`Outside landmark folders: ${shared.join(", ")}`);
+const scope=verdict(classify(changed));
+for(const line of scope.warnings) console.log("warn  "+line);
+for(const line of scope.problems) console.log("FAIL  "+line+" CI runs this as npm run scope.");
 console.log("");
 
 const node=process.execPath;
@@ -150,6 +154,7 @@ say("","## Checklist","",
   "- [ ] Review shots/<id>/review.html, including the street, reverse side, openings, close map and phone. Fix defects and recapture after changes.",
   "- [ ] The model was compared with real material from the same viewpoints, and the differences found are listed in the notes <!-- for you to confirm -->",
   "- [ ] Signature parts, method choices and visual comparisons reviewed. For Blender, record the version and local --rebuild result.",
+  "- [ ] Triangles go to the silhouette and main forms; the large walls and roofs have texture, colour variation and weathering (docs/realism.md, the triangle table in `npm run inspect`) <!-- for you to confirm -->",
   `- ${tick(ids.size?inspectOk:true)} \`npm run inspect -- <id>\` reports no failures${!browser&&ids.size?" <!-- not run -->":""}`,
   `- ${tick(testOk&&studioOk&&buildOk)} \`npm test\`, \`npm run studio -- check\` and \`npm run build\` pass`,
   "- [ ] No third-party photographs, drawings or meshes are committed or uploaded <!-- for you to confirm -->",

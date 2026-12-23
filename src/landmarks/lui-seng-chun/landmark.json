@@ -36,6 +36,7 @@
     ["rooftop", "天台藥圃與旗杆"],
     ["night", "旺角夜色"]
   ],
+  "props": ["street", "garden"],
   "scenery": ["lui-seng-chun_ground"],
   "shadows": true,
   "closeUp": [26, 30, 78],

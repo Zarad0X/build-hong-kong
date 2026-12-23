@@ -1,0 +1,130 @@
+// Lui Seng Chun, close range: rear galleries, the steel stair of 2012, the lettered wall and the yard with its gate.
+// Seen from Tong Mi Road in SS2_07, SS2_20, SS2_24, SS2_33 and Px3_20/21.
+window.luiSengChunRear=L=>{
+  const {kit,m,Y,xz,turn,IN,REAR,wall,flat,quad}=L,{T,hk,box,tube,beam,slab,body,base,ground}=kit,P=q=>q.map(p=>xz(...p));
+  const G=.12,H=[G,Y.f1-.02,Y.f2-.02,Y.f3-.18,Y.r-.16],HEI='"PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif';
+  const inner=wall(...REAR.inner),end=wall(IN[3],REAR.inner[0]),side=wall(REAR.inner[1],REAR.wing),back=wall(REAR.wing,[0,REAR.wing[1]]);
+
+  // ---- Walls: the gallery's back wall and the kitchen wing.
+  for(const w of[inner,end,side,back]){w.box(body,m.cream,-.02,w.w+.02,.05,Y.r-.1,-.22,0);w.box(body,m.trim,-.02,w.w+.02,G,G+.22,0,.03);}
+  // Brown doors: glazed heads with a lozenge light, panels below, a pair of shutters laid back on the wall.
+  function door(w,s,y,W=1.12,Hh=2.62,g=body){
+    w.box(g,m.timber,s-W/2-.08,s+W/2+.08,y,y+Hh+.08,0,.06);
+    for(const k of[-1,1]){const c=s+k*W/4,q=W/4-.03;
+      w.box(g,m.timber,c-q,c+q,y+.03,y+Hh,.05,.085);
+      w.quad(g,m.pane,c-q+.07,c+q-.07,y+1.16,y+Hh-.42,.088);w.quad(g,m.recess,c-q+.07,c+q-.07,y+1.16,y+Hh-.42,.0865);
+      for(let i=1;i<5;i++)w.box(g,m.timber,c-q+.05,c+q-.05,y+1.16+i*.21,y+1.185+i*.21,.085,.10);w.box(g,m.timber,c-.01,c+.01,y+1.16,y+Hh-.42,.085,.10);
+      w.box(g,m.timber,c-q+.07,c+q-.07,y+.18,y+.98,.085,.105);
+      const a=w.pt(c-q+.06,y+Hh-.2,.095),b=w.pt(c,y+Hh-.07,.095),d=w.pt(c+q-.06,y+Hh-.2,.095),e=w.pt(c,y+Hh-.34,.095);for(const[p,r]of[[a,b],[b,d],[d,e],[e,a]])beam(g,m.timber,p,r,.022);
+    }
+  }
+  for(let f=0;f<4;f++){
+    const y=H[f];
+    for(const s of[1.35,4.25])door(inner,s,y);door(end,2.1,y,1.0,2.5);door(back,.95,y,.92,2.35);
+    if(!f)continue;
+    // Slender posts, spreading at the head; they stand on every floor and carry the slab above.
+  }
+  const edge=REAR.gallery.slice(0,-1).concat([[1.95+.06,-7.35]]);
+  const posts=[[6.15,-7.27],[4.02,-7.27],[2.10,-7.27]];
+  for(let f=0;f<4;f++)for(const[u,v]of posts){
+    const[x,z]=xz(u,v),r=turn(0,-1),top=H[f+1]-.24;box(body,m.trim,x,(H[f]+top)/2,z,.17,top-H[f],.17,r);
+    box(body,m.trim,x,top-.03,z,.52,.07,.20,r);box(body,m.trim,x,top-.09,z,.34,.07,.19,r);
+  }
+  // Slab edges, handrail and thin iron balusters with their scrolls, drawn on one sheet per 1.2 m.
+  const iron=L.sheet(512,384,(c,W,Hh)=>{
+    c.clearRect(0,0,W,Hh);c.strokeStyle="#2b2523";c.lineCap="round";
+    for(let i=0;i<8;i++){const x=32+i*64;c.lineWidth=9;c.beginPath();c.moveTo(x,0);c.lineTo(x,Hh);c.stroke();c.lineWidth=7;c.beginPath();c.arc(x+13,92,13,Math.PI*.9,Math.PI*2.35);c.stroke();c.beginPath();c.arc(x+13,60,13,-Math.PI*.35,Math.PI*1.1);c.stroke();}
+    c.lineWidth=13;for(const y of[8,132,Hh-10]){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
+  },{clear:true,rough:.6});iron.map.wrapS=T.RepeatWrapping;iron.side=T.DoubleSide;
+  for(let f=1;f<5;f++){
+    let run=0;
+    for(let i=1;i<edge.length;i++){
+      const w=wall(edge[i-1],edge[i]),y=H[f];
+      w.box(body,m.trim,-.02,w.w+.02,y-.26,y+.02,-.16,.05);w.box(body,m.trim,-.02,w.w+.02,y-.06,y+.03,-.1,.10);
+      if(f<4){
+        w.box(body,m.timber,-.01,w.w+.01,y+.92,y+1.02,-.075,.035);w.box(body,m.timber,-.01,w.w+.01,y+.88,y+.92,-.05,.01);
+        w.quad(body,iron,0,w.w,y+.05,y+.89,-.02,[[run/1.2,0],[(run+w.w)/1.2,0],[(run+w.w)/1.2,1],[run/1.2,1]]);run+=w.w;
+      }else{w.box(kit.roof,m.cream,-.02,w.w+.02,y,y+.72,-.18,-.02);w.box(kit.roof,m.trim,-.02,w.w+.02,y+.70,y+.78,-.22,.03);}
+    }
+  }
+  flat(body,m.white,[...REAR.gallery,...REAR.inner.slice().reverse()],H[1]-.262,false);
+  for(let f=1;f<4;f++)flat(body,m.deck,[...REAR.gallery,...REAR.inner.slice().reverse()],H[f]+.012);
+  for(const a of[side,back]){a.box(kit.roof,m.cream,0,a.w,Y.r-.2,Y.r+.72,-.18,-.02);a.box(kit.roof,m.trim,-.02,a.w+.02,Y.r+.70,Y.r+.78,-.22,.03);}
+  for(let f=1;f<5;f++)for(const u of[7.3,5.1,3.0]){const[x,z]=xz(u,-6.6);box(body,m.iron,x,H[f]-.31,z,.27,.10,.27,turn(0,1));box(body,m.recess,x,H[f]-.363,z,.21,.012,.21,turn(0,1));}
+  // Pipes: black at the corner of the front block, painted ones on the kitchen wing.
+  L.pipe(body,9.16,-9.50,.12,Y.r-.4,.06);
+  for(const[u,v,r]of[[2.12,-9.6,.055],[2.12,-9.35,.035],[1.7,-10.22,.055]]){const[x,z]=xz(u,v);tube(body,m.trim,x,8.2,z,r,15.6,r,14);for(let y=2;y<16;y+=1.9)tube(body,m.trim,x,y,z,r*1.35,.10,r*1.35,14);}
+
+  // ---- Steel stair: faceted landings with leaning glass, two flights to each storey beside the party wall.
+  const glass=new T.MeshStandardMaterial({color:0x8fa3ab,roughness:.2,transparent:true,depthWrite:false,side:T.DoubleSide});
+  L.shade(glass,"stairglass",`vec3 n=lsN,ray=hsRay();if(dot(n,ray)>0.)n=-n;vec2 q=lsFace(hkPos,n);
+    float fr=.13+.75*pow(1.-abs(dot(n,ray)),3.);vec3 mir=hsSoft(hkPos,reflect(ray,n),.05);
+    float a=clamp(.50+fr*.5,0.,.95);outgoingLight=(vec3(.20,.235,.255)*.8*mix(1.,.25,lsNight)+mir*fr*hkStrength*(1.-.8*lsNight))/a*(.92+.12*hsValue(q*.9));diffuseColor.a=a;`);
+  const soffit=new T.MeshStandardMaterial({color:0x5c5a58,roughness:.5,metalness:.2,side:T.DoubleSide});
+  L.shade(soffit,"ribbed",`vec2 w=lsUV(hkPos);float g=fract(w.x/.125);outgoingLight*=(.42+.34*smoothstep(.0,.25,g)*(1.-smoothstep(.7,.95,g)))*(1.+lsNight*.6);`);
+  const OUT=[[4.2,-7.40],[4.35,-11.6],[2.75,-11.1],[2.45,-14.0],[.28,-14.75]],IN_=[[.28,-13.75],[2.05,-13.75],[2.05,-10.2],[1.98,-7.45]];
+  // Landings lie about 1.5 m below the floors (SS2_20, SS2_24); a short flight leads up to each floor's platform.
+  const lift=[3.55,7.45,11.35,15.35],plat=[H[1],H[2],H[3],Y.r-.16];
+  lift.forEach((y,k)=>{
+    const poly=[...OUT,...IN_];slab(body,m.steel,P(poly),y-.30,.28);flat(body,soffit,poly,y-.312,false);flat(body,m.court,poly,y-.012);
+    for(let i=1;i<OUT.length;i++){
+      const w=wall(OUT[i-1],OUT[i]),n=Math.max(1,Math.round(w.w/1.25));
+      w.box(body,m.steel,-.02,w.w+.02,y-.36,y+.05,-.03,.06);
+      for(let j=0;j<=n;j++){const s=w.w*j/n,a=w.pt(s,y-.42,.10),b=w.pt(s,y+1.16,.17);beam(body,m.steel,a,b,.055,.09);}
+      for(let j=0;j<n;j++){const s0=w.w*j/n+.05,s1=w.w*(j+1)/n-.05;quad(body,glass,w.pt(s0,y+.02,.12),w.pt(s1,y+.02,.12),w.pt(s1,y+1.08,.165),w.pt(s0,y+1.08,.165));}
+      const a=w.pt(-.02,y+1.14,.165),b=w.pt(w.w+.02,y+1.14,.165);beam(body,m.steel,a,b,.06);
+      const c=w.pt(0,y+.92,-.06),d=w.pt(w.w,y+.92,-.06);beam(body,m.grey,c,d,.035);
+    }
+    for(const[u,v]of[[3.3,-9.6],[2.45,-11.9],[1.2,-14.05]]){const[x,z]=xz(u,v);box(body,m.steel,x,y-.33,z,.34,.05,.24,turn(1,0));box(body,m.spot,x,y-.362,z,.28,.015,.18,turn(1,0));}
+    // Flights: from the landing below, half-way back towards the wing, and up again.
+    const y0=k?plat[k-1]:G,yh=plat[k];
+    for(const[u,v0,v1,a,b,N]of[[.72,k?-11.3:-10.4,-13.75,y0,y,k?14:18],[1.58,-13.75,-11.3,y,yh,9]]){
+      for(let i=0;i<N;i++){const t=(i+.5)/N,[x,z]=xz(u,v0+(v1-v0)*t);box(body,m.steel,x,a+(b-a)*(i+1)/N-.02,z,.80,.045,.27,turn(0,1));}
+      for(const s of[-.42,.42]){const p=xz(u+s,v0),q=xz(u+s,v1);beam(body,m.steel,[p[0],a+.02,p[1]],[q[0],b-.02,q[1]],.04,.24);beam(body,m.grey,[p[0],a+1.0,p[1]],[q[0],b+.96,q[1]],.035);}
+    }
+    slab(body,m.steel,P([[.28,-11.35],[2.05,-11.35],[2.05,-10.35],[.28,-10.35]]),yh-.16,.14);
+  });
+  for(const[u,v,top]of[[4.2,-11.0,lift[2]+.1],[2.75,-13.2,lift[3]],[4.0,-9.0,lift[2]],[2.12,-10.9,lift[3]],[2.12,-13.7,lift[3]]]){const[x,z]=xz(u,v);box(body,m.steel,x,(top+.1)/2,z,.13,top-.1,.13,turn(1,0));}
+  // Dark screen with upright slots between stair and wing.
+  const slots=L.sheet(512,1024,(c,W,Hh)=>{c.fillStyle="#1f1e1f";c.fillRect(0,0,W,Hh);const r=hk.rng(88);for(let i=0;i<16;i++)for(let y=r()*70;y<Hh;){const l=40+r()*90;if(r()<.62){c.fillStyle="#b9bec2";c.fillRect(10+i*32,y,7,l);}y+=l+26+r()*60;}},{rough:.6});
+  back.quad(body,slots,.05,1.62,H[1]+.05,Y.r-.3,.30);back.box(body,m.steel,.02,1.65,H[1]-.05,Y.r-.25,.22,.29);
+
+  // ---- Grey end wall with the emblem and the upright name in blue metal letters.
+  slab(body,m.fin,P([[0,-12.9],[.27,-12.9],[.27,-16.15],[0,-16.15]]),.05,17.7);
+  const fin=wall([.27,-12.9],[.27,-16.15]);fin.box(body,m.trim,3.13,3.32,.05,17.8,-.3,.10);
+  const word=(w,h,paint)=>[["#1f3d70",0],["#294f8f",1],["#3f70bd",2]].map(([col,i])=>[L.sheet(w,h,(c,W,Hh)=>{c.clearRect(0,0,W,Hh);c.fillStyle=c.strokeStyle=col;c.textBaseline="middle";c.textAlign="center";paint(c,W,Hh);},{clear:true,rough:.5}),i]);
+  const letters=(g,w,s0,s1,y0,y1,t,set,step=.022)=>{for(const[mt,i]of set)w.quad(g,mt,s0,s1,y0,y1,t+i*step);};
+  letters(body,fin,2.02,2.62,7.40,17.36,.03,word(128,2048,(c,W)=>{c.font=`900 116px ${HEI}`;[..."香港浸會大學中醫藥學院雷生春堂"].forEach((k,i)=>c.fillText(k,W/2,70+i*136.4));}));
+  letters(body,fin,1.05,2.02,16.20,17.25,.03,word(512,560,(c)=>{c.lineWidth=34;c.lineJoin="miter";
+    // An open book: folded page behind, upright page with its two inner strokes.
+    c.beginPath();c.moveTo(210,150);c.lineTo(60,150);c.lineTo(60,470);c.lineTo(330,470);c.lineTo(440,520);c.lineTo(440,420);c.stroke();c.strokeRect(200,50,230,330);c.lineWidth=30;c.beginPath();c.moveTo(265,110);c.lineTo(265,320);c.moveTo(265,125);c.lineTo(365,125);c.lineTo(365,305);c.lineTo(265,305);c.moveTo(265,215);c.lineTo(365,215);c.stroke();}));
+
+  // ---- Yard: paving, sliding gates, lettered portal, trees in their beds.
+  const yard=wall(IN[3],[0,-17.1]);
+  flat(ground,m.court,[...REAR.inner,[1.95,-10.1],[0,-10.1],[0,-17.0],[9.3,-9.55]],G+.012);
+  const gate=(s0,s1,y1,n)=>{for(const[a,b]of[[G+.05,G+.13],[y1-.10,y1],[y1-.42,y1-.37]])yard.box(base,m.steel,s0,s1,a,b,-.03,.03);for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n;yard.box(base,m.steel,s-.014,s+.014,G+.1,y1-.05,-.028,.014);}for(const s of[s0,s1])yard.box(base,m.steel,s-.035,s+.035,G,y1,-.04,.04);};
+  gate(.14,3.22,2.42,27);gate(3.30,6.36,2.42,27);yard.box(base,m.steel,.05,6.4,2.46,2.74,-.09,.09);yard.box(base,m.steel,.02,.14,G,2.74,-.09,.09);yard.box(base,m.iron,0,6.4,G-.02,G+.02,-.05,.05);
+  const S0=6.40,S1=yard.w-.02;
+  yard.box(base,m.fin,S0,6.86,.05,3.18,-.15,.15);yard.box(base,m.fin,6.86,8.16,2.52,3.18,-.15,.15);yard.box(base,m.fin,8.16,S1,.05,3.18,-.15,.15);
+  gate(6.90,8.12,2.18,11);yard.box(base,m.steel,6.86,8.16,2.22,2.52,-.08,.05);
+  letters(base,yard,6.90,9.78,2.84,3.06,.155,word(2048,156,(c,W)=>{c.font=`900 128px ${HEI}`;c.fillText("香港浸會大學中醫藥學院-雷生春堂",W/2,82,W-8);}),.009);
+  letters(base,yard,6.90,9.78,2.71,2.82,.155,word(2048,78,(c,W)=>{c.font=`700 62px ${HEI}`;c.fillText("Hong Kong Baptist University School of Chinese Medicine - Lui Seng Chun",W/2,40,W-8);}),.006);
+  // Service doors as fine joints, bell, lamp and a box on the plain part of the wall.
+  for(const[a,b]of[[8.75,9.75],[9.95,11.35]]){for(const[x0,x1,y0,y1]of[[a,a+.012,.16,2.1],[b-.012,b,.16,2.1],[a,b,2.09,2.10]])yard.box(base,m.steel,x0,x1,y0,y1,.146,.153);yard.box(base,m.grey,b-.14,b-.10,1.0,1.14,.15,.175);}
+  yard.box(base,m.grey,9.1,9.45,1.55,1.85,.15,.158);
+  const red=new T.MeshStandardMaterial({color:0xa32a22,roughness:.4});L.shade(red,"red","outgoingLight*=.94+.1*hsValue(hkPos.xy*20.);");
+  const disc=(s,y,r,mt)=>{const g=new T.Mesh(new T.CylinderGeometry(r,r,.07,28),mt);g.position.set(...yard.pt(s,y,.18));g.rotation.set(Math.PI/2,0,0);g.rotation.order="YXZ";g.rotation.set(Math.PI/2,yard.r,0,"YXZ");base.add(g);};
+  disc(10.15,2.46,.12,red);disc(10.62,2.46,.085,m.recess);
+  // Flower bed with leaf litter round the first tree.
+  const bed=[[6.9,-9.0],[7.6,-10.4],[6.2,-11.6],[5.0,-11.2],[5.2,-9.4]],soil=new T.MeshStandardMaterial({color:0x4a3727,roughness:1});
+  L.shade(soil,"litter","vec2 w=lsUV(hkPos);float a=hsHash(floor(w*vec2(17.,23.)+hsValue(w*9.)*2.)),b=hsValue(w*41.);outgoingLight*=(.55+.9*a*b)*mix(vec3(1.),vec3(1.5,1.05,.7),step(.7,a))*lsDay(hkPos,vec3(0.,1.,0.));");
+  slab(ground,m.kerb,P(bed),G,.16);flat(ground,soil,bed.map(([u,v])=>[u+(6.2-u)*.07,v+(-10.3-v)*.07]),G+.17);
+  const plants=window.HK_PROPS.garden({group:ground,seed:"lui-seng-chun"});
+  const tree=(u,v,h,o)=>{const[x,z]=xz(u,v);plants.broadleaf(x,G+.1,z,h,o);};
+  tree(6.25,-10.35,8.2,{kind:"olive",spread:4.7,base:.22,seed:4});tree(6.6,-10.0,5.6,{kind:"olive",spread:4.2,base:.24,seed:9});
+  tree(3.75,-13.25,10.2,{kind:"big",spread:3.9,base:.33,seed:12});tree(3.6,-13.2,7.4,{kind:"big",spread:3.4,base:.42,seed:21});
+  for(const[u,v,h]of[[7.0,-10.0,.7],[5.6,-11.0,.6],[5.4,-9.7,.8]]){const[x,z]=xz(u,v);plants.clump(x,G+.17,z,"big",h,{count:4,seed:u*7});}
+  plants.plant("yard");
+  ground.traverse(o=>{if(o.name==="garden_yard_leaves")o.material.color.setRGB(.60,.70,.62);});
+  return{};
+};

@@ -1,12 +1,21 @@
-// Renders the shared props (src/shared/props.js) for review, so a change to a generator is
+// Renders the shared props (src/shared/props/) for review, so a change to a generator is
 // looked at before it reaches every landmark that uses it.
 //
-//   npm run props -- gallery [folder]   variation grids (12 seeds per prop, close and distant)
-//                                        and a few street scenes; PNGs in shots/props/ by default
+//   npm run props -- gallery [folder] [names...]
+//                                        variation grids (12 seeds per prop, close and distant),
+//                                        banyan views (trunk at 3 m, 8 m, whole, under the crown,
+//                                        avenue, map and close tiers side by side) and street
+//                                        scenes; PNGs in shots/props/ by default. Names filter.
 //   npm run props -- count               triangles per prop and detail, for a quick budget check
+//   npm run props -- rebuild             reruns the Blender scripts behind the props (the banyan
+//                                        trunks) into a temporary folder and compares them with
+//                                        the committed files. Needs Blender (BLENDER_BIN or
+//                                        \`blender\` on PATH); CI does not run it.
 //
 // The grids use the viewer's lights. Screenshots are not committed: attach them to the PR.
-import {mkdir, writeFile} from "node:fs/promises";
+import {execFileSync} from "node:child_process";
+import {mkdir, mkdtemp, readFile, rm, writeFile} from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import {openPage, serve} from "./browser.mjs";
 import {atlasRoutes, root, source} from "./registry.mjs";
@@ -125,16 +134,54 @@ const pages={
     const camera=new T.PerspectiveCamera(52,1800/1100,.1,500);camera.position.set(3,1.65,15);camera.lookAt(-1,5.2,-3);
     return shoot(scene,r,canvas,camera);
   })()`,
-  // The foot of a banyan from four metres: trunk flutes, surface roots, pillar roots.
-  trunk:`(()=>{${renderer}
+  // One banyan in a park lawn, seen from \`eye\` towards \`look\`, for the trunk, mid, whole-tree
+  // and under-crown views.
+  banyanView:(eye,look,fov,o)=>`(()=>{${renderer}
     const {canvas,renderer:r,scene,key}=stage(1800,1100);
-    scene.background=new T.Color("#bccbd2");
-    const yard=new T.Mesh(new T.PlaneGeometry(80,80).rotateX(-Math.PI/2),new T.MeshStandardMaterial({map:paving(),roughness:.92}));
-    yard.material.map.repeat.set(30,30);yard.receiveShadow=true;scene.add(yard);
-    const a=P.tree({species:"banyan",seed:12,height:12,aerialRoots:.9});shadows(a);scene.add(a);
-    fitShadow(key,new T.Box3(new T.Vector3(-12,0,-12),new T.Vector3(12,14,12)));
-    const camera=new T.PerspectiveCamera(55,1800/1100,.1,500);camera.position.set(4.2,1.5,6.5);camera.lookAt(0,2.4,0);
+    scene.background=new T.Color("#c9d6dc");
+    const lawn=new T.Mesh(new T.PlaneGeometry(200,200).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:"#7d7a5e",roughness:.96}));
+    lawn.receiveShadow=true;scene.add(lawn);
+    const bed=new T.Mesh(new T.CylinderGeometry(5.5,5.6,.08,48),new T.MeshStandardMaterial({color:"#6b5a48",roughness:.98}));bed.position.y=.02;bed.receiveShadow=true;scene.add(bed);
+    const tree=P.tree(${JSON.stringify(o)});shadows(tree);scene.add(tree);
+    fitShadow(key,new T.Box3().setFromObject(tree));
+    const camera=new T.PerspectiveCamera(${fov},1800/1100,.05,800);camera.position.set(${eye});camera.lookAt(${look});
     return shoot(scene,r,canvas,camera);
+  })()`,
+  // A Nathan Road-like pavement: granite kerb, paving, a row of banyans of one planting.
+  avenue:`(()=>{${renderer}
+    const {canvas,renderer:r,scene,key}=stage(1800,1100);
+    scene.background=new T.Color("#c9d6dc");
+    const tar=new T.Mesh(new T.PlaneGeometry(220,16).rotateX(-Math.PI/2),new T.MeshStandardMaterial({map:road(),roughness:.92}));
+    tar.material.map.repeat.set(40,3);tar.receiveShadow=true;tar.position.z=2;scene.add(tar);
+    const walk=new T.Mesh(new T.BoxGeometry(220,.15,9),new T.MeshStandardMaterial({map:paving(),roughness:.9}));walk.position.set(0,.075,-10.5);
+    walk.material.map.repeat.set(110,5);walk.receiveShadow=true;scene.add(walk);
+    const wall=new T.Mesh(new T.BoxGeometry(220,1.4,.6),new T.MeshStandardMaterial({color:"#9a948a",roughness:.9}));wall.position.set(0,.7,-15.3);wall.castShadow=wall.receiveShadow=true;scene.add(wall);
+    for(let i=0;i<7;i++){
+      const t=P.tree({species:"banyan",seed:100+i,height:11+(i%3)*1.5,form:i%2?"spreading":"lopsided"});
+      t.position.set(-48+i*16,.15,-11.5);shadows(t);scene.add(t);
+    }
+    fitShadow(key,new T.Box3(new T.Vector3(-60,0,-25),new T.Vector3(60,18,8)));
+    const camera=new T.PerspectiveCamera(50,1800/1100,.1,800);camera.position.set(30,1.65,-7.5);camera.lookAt(-10,5,-11.5);
+    return shoot(scene,r,canvas,camera);
+  })()`,
+  // The same three trees as the map shows them (left) and as the close model (right), at the
+  // distance where the atlas switches (about 120 m) and further out: the two must read alike.
+  tiers:`(()=>{${renderer}
+    const W=1800,Hh=1100,out=document.createElement("canvas");out.width=W;out.height=Hh;const pen=out.getContext("2d");
+    const shots=[["map",120,0],[undefined,120,1],["map",320,2],[undefined,320,3]];
+    for(const [detail,dist,k] of shots){
+      const {canvas,renderer:r,scene,key}=stage(W/2,Hh/2);
+      scene.background=new T.Color("#c9d6dc");
+      const lawn=new T.Mesh(new T.PlaneGeometry(600,600).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:"#8a8676",roughness:.96}));lawn.receiveShadow=true;scene.add(lawn);
+      [[0,0,3],[20,-6,8],[-18,5,12]].forEach(([x,z,seed])=>{const t=P.tree({species:"banyan",seed},detail);t.position.set(x,0,z);shadows(t);scene.add(t);});
+      fitShadow(key,new T.Box3(new T.Vector3(-35,0,-25),new T.Vector3(35,18,25)));
+      const camera=new T.PerspectiveCamera(30,W/Hh,.5,3000);
+      camera.position.set(dist*.55,dist*.62,dist*.56);camera.lookAt(0,5,0);
+      r.render(scene,camera);pen.drawImage(canvas,(k%2)*W/2,Math.floor(k/2)*Hh/2);
+      label(pen,(detail?"遠景 map":"近景 close")+" · "+dist+" m",(k%2)*W/2+8,Math.floor(k/2)*Hh/2+8);
+      r.dispose();r.forceContextLoss();
+    }
+    return out.toDataURL("image/png");
   })()`,
   // A two-lane street with a kerb, a pavement banyan and two buses, by day or night.
   street:night=>`(()=>{${renderer}
@@ -169,10 +216,21 @@ async function gallery(){
   const page=await openPage({width:1400,height:900});
   try{
     await page.goto(server.url);
-    if(!await page.waitFor("window.HK_PROPS&&window.THREE",20000)) throw new Error("The atlas page did not load HK_PROPS.");
+    if(!await page.waitFor("window.HK_LOADER&&window.THREE",20000)) throw new Error("The atlas page did not load.");
+    // Props are not in the shared bundle; fetch every kind's close scripts, as a landmark would.
+    await page.evaluate(`HK_LOADER.loadProps(Object.keys(HK_PROP_SCRIPTS),"close").then(()=>window.propsReady=true)`);
+    if(!await page.waitFor("window.propsReady",20000)) throw new Error("The prop scripts did not load.");
+    const big={species:"banyan",seed:12,height:13,aerialRoots:.9};
     const jobs=[["banyan-grid-close",pages.banyanClose],["banyan-grid-map",pages.banyanFar],["bus-grid-close",pages.busClose],["bus-grid-map",pages.busFar],
-      ["scene-temple-banyans",pages.temple],["scene-banyan-trunk",pages.trunk],["scene-street-day",pages.street(false)],["scene-street-night",pages.street(true)]];
-    for(const [name,code] of jobs){
+      ["scene-temple-banyans",pages.temple],
+      ["banyan-trunk-3m",pages.banyanView("2.1,1.5,2.4","0,1.4,0",60,big)],
+      ["banyan-mid-8m",pages.banyanView("5.5,1.6,6","0,3.6,0",62,big)],
+      ["banyan-whole",pages.banyanView("21,4,25","0,6,0",45,big)],
+      ["banyan-under-crown",pages.banyanView("3.2,1.6,-2.4","-2,9,2",72,big)],
+      ["banyan-avenue",pages.avenue],["banyan-tiers",pages.tiers],
+      ["scene-street-day",pages.street(false)],["scene-street-night",pages.street(true)]];
+    const only=process.argv.slice(4);
+    for(const [name,code] of jobs.filter(([name])=>!only.length||only.some(part=>name.includes(part)))){
       const data=await page.evaluate(code);
       if(typeof data!=="string"||!data.startsWith("data:image/png")) throw new Error(`${name}: no image (${String(data).slice(0,200)})`);
       const file=path.join(folder,name+".png");
@@ -184,7 +242,9 @@ async function gallery(){
 }
 
 async function count(){
-  const ctx=await atlasContext(),P=ctx.HK_PROPS;
+  const ctx=await atlasContext();
+  await ctx.HK_LOADER.loadProps(Object.keys(ctx.HK_PROP_SCRIPTS),"close");
+  const P=ctx.HK_PROPS;
   for(const [kind,make] of [["banyan",(seed,d)=>P.tree({species:"banyan",seed},d)],["bus",(seed,d)=>P.bus({seed},d)]]){
     for(const detail of ["map",undefined]){
       const counts=Array.from({length:12},(_,seed)=>P.triangles(make(seed,detail)));
@@ -193,6 +253,23 @@ async function count(){
   }
 }
 
+// Blender scripts that write a prop's close-tier data: [script, committed output].
+export const rebuilt=[["studio/tools/banyan-trunks.py","src/shared/props/tree-trunks.js"]];
+async function rebuild(){
+  const blender=process.env.BLENDER_BIN||"blender",dir=await mkdtemp(path.join(os.tmpdir(),"props-"));
+  try{
+    for(const [script,output] of rebuilt){
+      const fresh=path.join(dir,path.basename(output));
+      console.log(`${script} -> ${output}`);
+      execFileSync(blender,["-b","--factory-startup","--python-exit-code","1","-P",path.join(root,script),"--",fresh],{stdio:["ignore","ignore","inherit"]});
+      const same=(await readFile(fresh,"utf8")).replace(/\r\n/g,"\n")===(await readFile(path.join(root,output),"utf8")).replace(/\r\n/g,"\n");
+      console.log(same?"  identical":"  DIFFERS: the committed file was not made by this script, or the script changed without regenerating it.");
+      if(!same) process.exitCode=1;
+    }
+  }finally{await rm(dir,{recursive:true,force:true});}
+}
+
 if(command==="gallery") await gallery();
 else if(command==="count") await count();
-else{console.log("Usage: npm run props -- gallery [folder] | count");process.exitCode=1;}
+else if(command==="rebuild") await rebuild();
+else{console.log("Usage: npm run props -- gallery [folder] [names...] | count | rebuild");process.exitCode=1;}

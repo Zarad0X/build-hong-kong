@@ -69,7 +69,7 @@
 | 交付 | `npm run thumb -- <id>`、`npm test`、`npm run studio -- check`、`npm run build` | 縮圖與檢查 |
 | 交付 | `npm run ready` | 開 PR 前一次跑完 CI 的全部檢查，加上改動過的地標的 `inspect`，並在 `shots/pull-request.md` 寫好 PR 說明草稿：程式能判斷的勾好，要人判斷的留給你 |
 | 共用構件 | `src/landmark-parts.js`、`src/shared/` | 米制板件、沿輪廓分格、植栽、天橋及單體實例合批，參考 plaza、cfa、exchange；幾個地標共用的輔助函數放 `src/shared/` |
-| 共用道具 | `src/shared/props.js`、`npm run props -- gallery` | 細葉榕、雙層巴士等帶種子的參數化生成器：傳入有證據的品種、尺寸、塗裝、路線和一個種子，質量統一、個體不同。見[共用街道道具](docs/props.md) |
+| 共用道具 | `src/shared/props/`、`landmark.json` 的 `"props"`、`npm run props -- gallery` | 細葉榕、雙層巴士等帶種子的參數化生成器：傳入有證據的品種、尺寸、塗裝、路線和一個種子，質量統一、個體不同。按需載入：在 `landmark.json` 列出用到的種類，例如 `"props": ["tree"]`。見[共用街道道具](docs/props.md) |
 
 每個命令不帶參數執行會說明用法。完整列表和登記欄位見[程式結構](docs/architecture.md)。
 

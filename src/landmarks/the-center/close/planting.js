@@ -31,7 +31,7 @@ window.buildTheCenterPlanting = function buildTheCenterPlanting(ctx) {
   // shrub (2).
   const LIME = [[86, 126, 28], [72, 112, 26], [102, 140, 38]], DARK = [[52, 92, 38], [64, 106, 44], [44, 80, 36]];
   const BAMBOO = [[88, 112, 44], [70, 97, 36], [106, 126, 58], [54, 78, 30]], TREE = [[46, 80, 28], [60, 97, 33], [36, 66, 25]];
-  const SHRUB = [[48, 98, 44], [60, 114, 50], [70, 124, 48]], RED = [[214, 44, 38], [232, 72, 52], [188, 30, 36]];
+  const SHRUB = [[48, 98, 44], [60, 114, 50], [70, 124, 48]], RED = [[214, 44, 38], [232, 72, 52], [188, 30, 36]], PINK = [[232, 96, 140], [240, 128, 164], [214, 70, 118]];
   const atlas = hk.canvas(SIZE, SIZE, c => {
     c.clearRect(0, 0, SIZE, SIZE);
     c.lineCap = "round";
@@ -40,7 +40,7 @@ window.buildTheCenterPlanting = function buildTheCenterPlanting(ctx) {
       c.translate(col * S, row * S); paint(hk.rng(9000 + row * 10 + col)); c.restore();
     };
     for (let col = 0; col < 4; col++) {
-      const tones = col === 1 || col === 2 ? LIME : DARK, ixora = col === 3;
+      const tones = col === 1 || col === 2 ? LIME : DARK, ixora = col === 3, bloom = ixora ? RED : col ? null : PINK;
       cell(col, 0, r => {
         for (let k = 0; k < 150; k++) {
           const a = r() * TAU, d = Math.sqrt(r()) * S * 0.4;
@@ -49,9 +49,12 @@ window.buildTheCenterPlanting = function buildTheCenterPlanting(ctx) {
         for (let k = 0; k < 20; k++) {
           const a = k * 2.4, d = Math.sqrt((k + 0.4) / 20) * S * 0.36, x = S / 2 + Math.cos(a) * d, y = S / 2 + Math.sin(a) * d, n = 6 + Math.floor(r() * 3), a0 = r() * TAU;
           for (let j = 0; j < n; j++) leaf(c, x, y, a0 + j / n * TAU + r() * 0.3, 42 + r() * 24, 0.44, pick(r, tones), 0.78 + r() * 0.42);
-          if (ixora && k % 2) for (let j = 0; j < 26; j++) {
-            const b = r() * TAU, e = Math.sqrt(r()) * 26;
-            c.fillStyle = `rgb(${pick(r, RED)})`; c.beginPath(); c.arc(x + Math.cos(b) * e, y + Math.sin(b) * e, 4 + r() * 4, 0, TAU); c.fill();
+          // Flower heads: a dome of small blossoms, shaded at the rim.
+          if (bloom && k % 5) for (let j = 0; j < 46; j++) {
+            const b = r() * TAU, e = Math.sqrt(1 - j / 46) * 40, d = 1.12 - 0.5 * e / 40, tone = pick(r, bloom);
+            c.fillStyle = `rgb(${tone.map(v => Math.min(255, v * d) | 0)})`;
+            const px = x + Math.cos(b) * e, py = y + Math.sin(b) * e, q = 6 + r() * 4;
+            c.beginPath(); for (let n = 0; n < 4; n++) { const a = b + n * TAU / 4; c.moveTo(px, py); c.ellipse(px + Math.cos(a) * q * 0.6, py + Math.sin(a) * q * 0.6, q * 0.72, q * 0.46, a, 0, TAU); } c.fill();
           }
         }
       });
@@ -127,7 +130,7 @@ window.buildTheCenterPlanting = function buildTheCenterPlanting(ctx) {
   const soilMat = new T.MeshStandardMaterial({ color: 0x24351a, roughness: 1 });
 
   // A patch of planting collects cards and stems, then becomes one leaf mesh and one stem mesh.
-  function patch(parent, seed) {
+  function patch(parent, seed, tint = [1, 1, 1]) {
     const pos = [], nor = [], uv = [], col = [], face = [], stems = [], r = hk.rng(seed);
     const right = V(), p = V();
     // `up` runs from the bottom of the cell to its top; `light` is the normal that shades the card.
@@ -137,7 +140,7 @@ window.buildTheCenterPlanting = function buildTheCenterPlanting(ctx) {
       const q = [];
       for (const [x, y] of [[0, 0], [1, 0], [1, 1], [0, 1]]) q.push([p.copy(at).addScaledVector(right, (x - 0.5) * size).addScaledVector(up, (y - 0.5) * size).toArray(), u0 + x / N, v0 + y / N]);
       for (const i of [0, 1, 2, 0, 2, 3]) {
-        pos.push(...q[i][0]); uv.push(q[i][1], q[i][2]); nor.push(light.x, light.y, light.z); face.push(f.x, f.y, f.z); col.push(tone, tone, tone);
+        pos.push(...q[i][0]); uv.push(q[i][1], q[i][2]); nor.push(light.x, light.y, light.z); face.push(f.x, f.y, f.z); col.push(tone * tint[0], tone * tint[1], tone * tint[2]);
       }
     }
     const jitter = k => V(r() - 0.5, r() - 0.5, r() - 0.5).multiplyScalar(k);
@@ -175,43 +178,73 @@ window.buildTheCenterPlanting = function buildTheCenterPlanting(ctx) {
   }
 
   // Clipped planting over a height field: `inside(x, z)` says where, `top(x, z)` how high above y0.
-  // Mats lie on the clipped face, twigs break its outline; a dark body beneath closes the gaps.
+  // Mats lie on the clipped face, twigs break its outline. The body beneath is itself painted as packed
+  // leaves, darker towards the foot, so any gap between the mats shows more hedge and not a hole.
+  const packed = hk.canvas(512, 512, (c, w, h) => {
+    const r = hk.rng(9100);
+    c.lineCap = "round"; c.fillStyle = "#2c4513"; c.fillRect(0, 0, w, h);
+    for (let k = 0; k < 2600; k++) {
+      const x = r() * w, y = r() * h, a = r() * TAU, l = 24 + r() * 14, tone = pick(r, LIME), g = 0.42 + 0.5 * k / 2600 + r() * 0.12;
+      for (const dx of x < 40 ? [0, w] : x > w - 40 ? [0, -w] : [0]) for (const dy of y < 40 ? [0, h] : y > h - 40 ? [0, -h] : [0]) leaf(c, x + dx, y + dy, a, l, 0.46, tone, g, 0.08);
+    }
+  });
+  packed.wrapS = packed.wrapT = T.RepeatWrapping; packed.anisotropy = 8;
+  const massMat = new T.MeshStandardMaterial({ map: packed, vertexColors: true, roughness: 0.85 });
+  const coreMat = new T.MeshStandardMaterial({ map: packed, color: 0x6f9a78, roughness: 1 });
   function body(parent, { x0, x1, z0, z1, y0, inside, top }, cell, slack) {
-    const P = [], q = (...v) => { for (const i of [0, 1, 2, 0, 2, 3]) P.push(...v[i]); };
+    const P = [], U = [], C = [], M = 1 / 0.8, faces = [];
+    const q = (side, ...v) => { for (const i of [0, 1, 2, 0, 2, 3]) {
+      const [x, y, z] = v[i], k = side ? 0.42 + 0.4 * Math.min(1, (y - y0) / 0.3) : 0.88;
+      P.push(x, y, z); C.push(k, k, k); U.push((side ? x + z : x) * M, (side ? y : z) * M);
+    } };
     const at = (i, j) => [x0 + i * cell, z0 + j * cell], solid = (i, j) => { const [x, z] = at(i, j); const cx = x + cell / 2, cz = z + cell / 2; return [[0, 0], [slack, 0], [-slack, 0], [0, slack], [0, -slack]].every(([a, b]) => inside(cx + a, cz + b)); };
+    const high = (x, z) => y0 + top(x, z) - 0.07;
     for (let i = 0; x0 + i * cell < x1; i++) for (let j = 0; z0 + j * cell < z1; j++) {
       if (!solid(i, j)) continue;
-      const [x, z] = at(i, j), X = x + cell, Z = z + cell, y = y0 + top(x + cell / 2, z + cell / 2) * 0.72;
-      q([x, y, z], [x, y, Z], [X, y, Z], [X, y, z]);
-      if (!solid(i - 1, j)) q([x, y0, z], [x, y0, Z], [x, y, Z], [x, y, z]);
-      if (!solid(i + 1, j)) q([X, y0, Z], [X, y0, z], [X, y, z], [X, y, Z]);
-      if (!solid(i, j - 1)) q([X, y0, z], [x, y0, z], [x, y, z], [X, y, z]);
-      if (!solid(i, j + 1)) q([x, y0, Z], [X, y0, Z], [X, y, Z], [x, y, Z]);
+      const [x, z] = at(i, j), X = x + cell, Z = z + cell, a = [x, high(x, z), z], b = [x, high(x, Z), Z], c = [X, high(X, Z), Z], d = [X, high(X, z), z], low = ([u, , v]) => [u, y0, v];
+      q(false, a, b, c, d);
+      if (!solid(i - 1, j)) { q(true, low(a), low(b), b, a); faces.push([x, z + cell / 2, -1, 0]); }
+      if (!solid(i + 1, j)) { q(true, low(c), low(d), d, c); faces.push([X, z + cell / 2, 1, 0]); }
+      if (!solid(i, j - 1)) { q(true, low(d), low(a), a, d); faces.push([x + cell / 2, z, 0, -1]); }
+      if (!solid(i, j + 1)) { q(true, low(b), low(c), c, b); faces.push([x + cell / 2, Z, 0, 1]); }
     }
     const g = new T.BufferGeometry();
-    g.setAttribute("position", new T.Float32BufferAttribute(P, 3));
+    for (const [name, list, n] of [["position", P, 3], ["uv", U, 2], ["color", C, 3]]) g.setAttribute(name, new T.Float32BufferAttribute(list, n));
     g.computeVertexNormals();
-    parent.add(new T.Mesh(g, soilMat));
+    const m = new T.Mesh(g, massMat);
+    m.receiveShadow = true; m.name = "the-center_hedge";
+    parent.add(m);
+    return faces;
   }
-  function clipped(parent, seed, { x0, x1, z0, z1, y0, inside, top, column = () => 1, size = 0.27, step = 0.13 }) {
-    body(parent, { x0, x1, z0, z1, y0, inside, top }, step * 1.2, size * 0.55);
+  // `foot(x, z)` is where the ground meets the side of the bed, if that is not y0.
+  function clipped(parent, seed, { x0, x1, z0, z1, y0, inside, top, foot = () => y0, column = () => 1, size = 0.27, step = 0.13 }) {
+    const faces = body(parent, { x0, x1, z0, z1, y0, inside, top }, step * 1.35, size * 0.2);
     const b = patch(parent, seed), { r } = b, up = V(0, 1, 0);
     for (let x = x0; x <= x1; x += step) for (let z = z0; z <= z1; z += step) {
       const px = x + (r() - 0.5) * step, pz = z + (r() - 0.5) * step;
       if (!inside(px, pz)) continue;
+      const flower = column(px, pz) % 3 === 0;
       const h = top(px, pz), e = 0.12, high = (a, c) => inside(a, c) ? top(a, c) : 0;
       const n = V(high(px - e, pz) - high(px + e, pz), 2 * e, high(px, pz - e) - high(px, pz + e)).normalize();
-      const edge = n.y < 0.75, light = n.clone().add(V(0, 0.35, 0)).addScaledVector(b.jitter(1), 0.45).normalize();
+      const light = n.clone().add(V(0, 0.35, 0)).addScaledVector(b.jitter(1), 0.45).normalize();
       const tone = (0.72 + r() * 0.5) * (0.86 + 0.24 * Math.sin(px * 2.1 + Math.sin(pz * 1.7) * 2)), kind = column(px, pz);
-      const s = size * (0.85 + r() * 0.35), layers = edge ? Math.max(1, Math.round(h / (size * 0.55))) : 1;
-      for (let l = 0; l < layers; l++) {
-        const y = y0 + h * (1 - l / layers) - 0.03;
-        const f = n.clone().addScaledVector(b.jitter(1), 0.8).normalize();
-        b.card(V(px, y, pz), f, b.across(f), s, kind, 0, light, tone * (1 - 0.35 * l / layers));
-      }
-      if (r() < 0.34) {
+      const s = size * (0.85 + r() * 0.35);
+      const f = n.clone().addScaledVector(b.jitter(1), flower ? 0.45 : 0.8).normalize();
+      b.card(V(px, y0 + h - 0.03, pz), f, b.across(f), s, kind, 0, light, tone);
+      if (!flower && r() < 0.3) {
         const tip = n.clone().multiplyScalar(0.7).add(up).addScaledVector(b.jitter(1), 0.6).normalize();
         b.card(V(px, y0 + h - 0.02, pz), b.across(tip), tip, s * 0.8, kind, 1, light, tone * 1.06);
+      }
+    }
+    // The sides: mats laid along every face of the body, so a cut edge is as leafy as the top.
+    for (const [x, z, nx, nz] of faces) {
+      const y1 = y0 + top(x - nx * step, z - nz * step) - size * 0.2, y2 = Math.min(y1, foot(x, z) + size * 0.3), rows = Math.max(1, Math.round((y1 - y2) / (size * 0.62)) + 1);
+      const flower = column(x, z) % 3 === 0;
+      for (let l = 0; l < rows; l++) {
+        const f = V(nx, 0.25, nz).addScaledVector(b.jitter(1), 0.55).normalize(), k = l / rows;
+        const light = V(nx, 0.45, nz).addScaledVector(b.jitter(1), 0.4).normalize();
+        b.card(V(x + nx * (0.02 + r() * 0.05), y1 + (y2 - y1) * (rows > 1 ? l / (rows - 1) : 0), z + nz * (0.02 + r() * 0.05)).add(V(nz, 0, nx).multiplyScalar((r() - 0.5) * step)),
+          f, b.across(f), size * (0.95 + r() * 0.35), flower ? 1 : column(x, z), 0, light, (0.8 + r() * 0.35) * (1 - 0.4 * k));
       }
     }
     b.done();
@@ -271,8 +304,8 @@ window.buildTheCenterPlanting = function buildTheCenterPlanting(ctx) {
   }
 
   // Rounded shrub of large leaves: islands, tubs and the foot of the bamboo.
-  function shrub(parent, seed, x, y, z, rx, h, { cards = 90, row = 3, columns = [2, 3], size = 0.46, core = true } = {}) {
-    const b = patch(parent, seed), { r } = b;
+  function shrub(parent, seed, x, y, z, rx, h, { cards = 90, row = 3, columns = [2, 3], size = 0.46, core = true, tint } = {}) {
+    const b = patch(parent, seed, tint), { r } = b;
     for (let i = 0; i < cards; i++) {
       const u = 1 - 1.02 * (i + 0.5) / cards, a = i * 2.399963, s = Math.sqrt(Math.max(0, 1 - u * u)), k = 0.86 + r() * 0.2;
       const n = V(Math.cos(a) * s, u, Math.sin(a) * s), at = V(x + n.x * rx * k, y + Math.max(0.06, n.y * h * k), z + n.z * rx * k);
@@ -281,7 +314,7 @@ window.buildTheCenterPlanting = function buildTheCenterPlanting(ctx) {
     }
     b.done();
     if (core) {
-      const m = new T.Mesh(new T.SphereGeometry(1, 14, 8, 0, TAU, 0, Math.PI / 2), soilMat);
+      const m = new T.Mesh(new T.SphereGeometry(1, 14, 8, 0, TAU, 0, Math.PI / 2), coreMat);
       m.position.set(x, y, z); m.scale.set(rx * 0.76, h * 0.74, rx * 0.76); parent.add(m);
     }
   }

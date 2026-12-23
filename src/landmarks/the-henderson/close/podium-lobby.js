@@ -1,81 +1,10 @@
-// The Henderson, close range: the drive under the tower, the curved glass lobby beside it and the
-// stainless soffits above. Laid out from the photograph of 2024-09 taken on the south stairs
-// (22.279939, 114.161994, looking N 10 deg E): the drive comes in from Murray Road, passes west of the
-// lobby and turns round a cobbled circle in the south-west corner.
+// The Henderson, close range: the curved glass lobby on the ground floor, its bronze doors, the piers and the
+// escalator beside the drive. Laid out from the photograph of 2024-09 taken on the south stairs
+// (22.279939, 114.161994, looking N 10 deg E). The drive's paving and soffits are not built here.
 window.buildTheHendersonGroundLobby = function(ctx) {
   const { T, hk, groups, math, shared, kit, m, steel, plain, put, box, bar, many, strip } = ctx;
-  const { plaza, podium } = groups, { smoothstep, tierSurfaceXY } = math, { reflections } = shared;
-  const { path, loft, lines } = kit;
-
-  // ---- Paving of the drive, painted in one piece: x 2..25.5, z -23.6..14
-  const X0 = 2, X1 = 25.5, Z0 = -23.6, Z1 = 14, PX = 54;
-  const island = [15.6, -18.7, 2.5];
-  const driveTex = hk.canvas(Math.round((X1 - X0) * PX), Math.round((Z1 - Z0) * PX), (c, w, h) => {
-    const r = hk.rng(909), X = x => (X1 - x) * PX, Z = z => (Z1 - z) * PX;
-    c.clearRect(0, 0, w, h); // the setts of the site show beside the road
-    // The carriageway: smaller setts, laid along the curve.
-    const lane = path([[25.8, 7.6], [21.6, 5.4], [18, 1.8], [15.8, -3], [14.8, -8], [14.7, -12], [15.4, -16.4]], 0.115);
-    const wide = s => 2.75 + 1.4 * (1 - smoothstep(2, 7, s)) + 2.6 * smoothstep(17, 26, s);
-    // Mortar under the setts.
-    c.fillStyle = "#6d6b67"; c.beginPath();
-    for (const p of lane) c.lineTo(X(p.x + p.nx * wide(p.s)), Z(p.z + p.nz * wide(p.s)));
-    for (const p of [...lane].reverse()) c.lineTo(X(p.x - p.nx * wide(p.s)), Z(p.z - p.nz * wide(p.s)));
-    c.fill(); c.beginPath(); c.arc(X(island[0]), Z(island[1]), 5.2 * PX, 0, 7); c.fill();
-    for (const p of lane) {
-      const k = Math.floor(wide(p.s) / 0.17);
-      for (let i = -k; i < k; i++) {
-        const o = (i + 0.5 + (Math.round(p.s / 0.115) % 2) * 0.5) * 0.17, v = 118 + (r() - 0.5) * 26;
-        c.save(); c.translate(X(p.x + p.nx * o), Z(p.z + p.nz * o)); c.rotate(Math.atan2(-p.nz, -p.nx));
-        c.fillStyle = `rgb(${v},${v},${v - 3})`; c.fillRect(-4.4, -3, 8.4, 5.6); c.restore();
-      }
-    }
-    // Rings of setts round the circle, a pale edge, and dark cobbles inside.
-    const [ix, iz, ir] = island;
-    for (let q = ir + 0.1; q < 5.2; q += 0.13) {
-      const n = Math.floor(q * 34);
-      for (let i = 0; i < n; i++) {
-        const a = (i + r() * 0.15) / n * Math.PI * 2, x = ix + Math.cos(a) * q, z = iz + Math.sin(a) * q;
-        if (z < Z0 + 0.2) continue;
-        const v = (q < ir + 0.45 ? 176 : q > 4.4 && q < 4.7 ? 168 : 122) + (r() - 0.5) * 24;
-        c.save(); c.translate(X(x), Z(z)); c.rotate(Math.atan2(-Math.sin(a), -Math.cos(a)) + Math.PI / 2);
-        c.fillStyle = `rgb(${v},${v},${v - 3})`; c.fillRect(-4.6, -3.1, 9, 6); c.restore();
-      }
-    }
-    c.save(); c.beginPath(); c.arc(X(ix), Z(iz), ir * PX, 0, 7); c.clip(); c.fillStyle = "#33312f"; c.fillRect(X(ix) - 200, Z(iz) - 200, 400, 400);
-    for (let q = 4; q < ir * PX; q += 5.2) {
-      const n = Math.round(q * Math.PI * 2 / 5.6);
-      for (let i = 0; i < n; i++) {
-        const a = (i + (r() - 0.5) * 0.3 + q) / n * Math.PI * 2, v = 74 + r() * 26;
-        c.fillStyle = `rgb(${v},${v - 1},${v - 3})`; c.beginPath(); c.ellipse(X(ix) + Math.cos(a) * q, Z(iz) + Math.sin(a) * q, 2.1, 2.3, a, 0, 7); c.fill();
-      }
-    }
-    c.restore();
-    // Painted marks: the dashed line between the lanes, arrows, and the hatched nose before the circle.
-    const at = s => lane.find(p => p.s >= s) ?? lane.at(-1);
-    c.fillStyle = c.strokeStyle = "rgba(228,227,220,.86)"; c.lineWidth = 0.1 * PX;
-    for (let s = 1; s < 21; s += 1.5) { const a = at(s), b = at(s + 0.8); c.beginPath(); c.moveTo(X(a.x), Z(a.z)); c.lineTo(X(b.x), Z(b.z)); c.stroke(); }
-    const arrow = (s, o, dir) => {
-      const p = at(s); c.save(); c.translate(X(p.x + p.nx * o), Z(p.z + p.nz * o)); c.rotate(Math.atan2(-p.nz, -p.nx) + (dir > 0 ? 0 : Math.PI)); const k = PX;
-      c.beginPath(); c.moveTo(-0.07 * k, 0.9 * k); c.lineTo(-0.07 * k, -0.1 * k); c.lineTo(-0.26 * k, -0.1 * k); c.lineTo(0, -0.9 * k); c.lineTo(0.26 * k, -0.1 * k); c.lineTo(0.07 * k, -0.1 * k); c.lineTo(0.07 * k, 0.9 * k); c.closePath(); c.fill(); c.restore();
-    };
-    arrow(9, 1.7, 1); arrow(17, 2.2, 1); arrow(8, -1.7, -1); arrow(18.5, -2.4, -1);
-    for (let i = 0; i < 9; i++) { const p = at(19.3 + i * 0.3), q = 0.12 + i * 0.16; c.lineWidth = 0.11 * PX; c.beginPath(); c.moveTo(X(p.x - p.nx * q), Z(p.z - p.nz * q)); c.lineTo(X(p.x + p.nx * q), Z(p.z + p.nz * q + 0.25)); c.stroke(); }
-    // Tyre marks and damp patches.
-    c.globalAlpha = 0.07; c.fillStyle = "#15140f";
-    for (let i = 0; i < 90; i++) { const p = at(r() * 26), o = (r() - 0.5) * 5; c.beginPath(); c.ellipse(X(p.x + p.nx * o), Z(p.z + p.nz * o), 14 + r() * 40, 5 + r() * 12, r() * 3, 0, 7); c.fill(); }
-  });
-  driveTex.wrapS = driveTex.wrapT = T.ClampToEdgeWrapping; driveTex.anisotropy = 8;
-  const drive = new T.Mesh(new T.PlaneGeometry(X1 - X0, Z1 - Z0).rotateX(-Math.PI / 2).rotateY(Math.PI).translate((X0 + X1) / 2, 0.03, (Z0 + Z1) / 2),
-    new T.MeshStandardMaterial({ map: driveTex, roughness: 0.82, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }));
-  drive.receiveShadow = true; plaza.add(drive);
-  // Little daylight reaches the paving under the tower: a soft shade that follows its outline.
-  const shadeTex = hk.canvas(256, 256, (c, w, h) => {
-    c.clearRect(0, 0, w, h); c.filter = "blur(9px)"; c.fillStyle = "rgba(14,16,20,.56)"; c.beginPath();
-    for (let i = 0; i <= 64; i++) { const [x, z] = tierSurfaceXY(1, i / 64, 12, -1.5); c.lineTo((30 - x) / 60 * w, (30 - z) / 60 * h); }
-    c.fill(); c.filter = "none";
-  });
-  const shade = new T.Mesh(new T.PlaneGeometry(60, 60).rotateX(-Math.PI / 2).rotateY(Math.PI).translate(0, 0.04, 0), new T.MeshBasicMaterial({ map: shadeTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
-  shade.renderOrder = 1; plaza.add(shade);
+  const { plaza, podium } = groups, { smoothstep } = math, { reflections } = shared;
+  const { path, loft } = kit;
 
   // ---- The glass wall of the ground lobby. It ends in a black mullion and a steel jamb beside the bronze doors.
   const round = path(kit.ground, 0.3), GLASS_END = kit.nearest(round, 1.3, -15);
@@ -252,59 +181,6 @@ window.buildTheHendersonGroundLobby = function(ctx) {
   put(strip(up, -3.6, 4.97, -3.6, 8.72), foldMat, podium, false);
   put(strip(up, -0.6, 4.98, -3.6, 4.98), floorMat, podium, false);
   for (let s = 0.4; s < up.at(-1).s; s += 1.6) { const p = up.find(q => q.s >= s); if (p) put(box(0.12, 3.76, 0.05, p.x - 0.55 * p.nx, 6.84, p.z - 0.55 * p.nz, -Math.atan2(p.nz, p.nx)), m.dark, podium, false); }
-
-  // ---- Soffits. The low one flows from the walkway over the drive's turning circle to the lobby glass and
-  // rises in a rounded lip where the space opens up to the bowl (2024-09 and 2025-08-27).
-  const soffit = reflections.steel(new T.MeshStandardMaterial({ color: 0x3c3e40, map: ctx.white, roughness: 0.35, metalness: 0.85, side: T.DoubleSide }), {
-    tint: [0.52, 0.515, 0.5], blur: 0.05, wave: 0.16, key: "podium-soffit", body: `
-    // Everything below is mirrored: paving close by, warm light from the lobby on its side.
-    vec3 rr=reflect(ray,mn);
-    float gd=clamp(1.-hkPos.y/9.,0.,1.);
-    float lob=smoothstep(13.,5.,hkPos.x)*smoothstep(-19.,-13.,hkPos.z);
-    mir=mix(mir,vec3(.27,.26,.245)+.1*hdValue(rr.xz*7.+hkPos.xz*.6),.45*smoothstep(-.05,-.5,rr.y));
-    mir+=vec3(.34,.2,.075)*lob*.6;
-    mir=mix(mir,vec3(.09,.13,.045),.55*smoothstep(.45,.75,hdValue(vec2(rr.x*5.,rr.z*3.)+2.))*smoothstep(.12,-.12,rr.y)*smoothstep(-.6,-.2,rr.y));
-    mir=mix(mir,mix(vec3(.60,.66,.70),vec3(.12,.19,.06),smoothstep(.35,.7,hdValue(hkPos.zx*vec2(.55,.12)+9.))),
-      .45*(1.-lob)*smoothstep(-.55,-.95,mn.y)*smoothstep(.45,.75,hdValue(vec2(hkPos.x*.16+hkPos.z*.3,hkPos.z*.85-hkPos.x*.1))));
-    mir*=.88;
-    // Curving joints, about three metres apart.
-    vec2 jq=vec2(hkPos.x+1.3*sin(hkPos.z*.22),hkPos.z+1.1*sin(hkPos.x*.25+1.));
-    float jw=max(max(fwidth(jq.x),fwidth(jq.y)),1e-4);
-    vec2 jd=abs(fract(jq/vec2(3.,2.6)+.5)-.5)*vec2(3.,2.6);
-    mir*=.95+.1*hdHash(floor(jq/vec2(3.,2.6)+.5));
-    mir*=1.-.85*(1.-smoothstep(.011,.016+jw,min(jd.x,jd.y)))*.026/(.026+jw);` });
-  const rows = [], NX = 56, NZ = 26;
-  const southEdge = x => -20.4 - 2.2 * smoothstep(14, 21.6, x);
-  const northEdge = x => x > 7.4 ? -8.4 - 3 * smoothstep(12, 21.6, x) ** 2 : x > -2.6 ? kitEdge(x) : -17.2;
-  // The sheet starts hidden above the belly of the walkway, then sags towards the drive.
-  const soffitY = (x, z) => {
-    const free = smoothstep(7.2, 8.2, x), away = smoothstep(1.4, 5, z - southEdge(x));
-    return 4.54 - away * (0.5 * free * Math.exp(-(((x - 14) / 5) ** 2) - ((z + 13) / 3.4) ** 2) + 0.05 * (1 + Math.sin(x * 0.5)));
-  };
-  function kitEdge(x) { let z = -14.4; for (const p of wall) if (p.z < -4 && Math.abs(p.x - x) < 0.25) z = p.z + 0.3; return z; }
-  for (let i = 0; i <= NX; i++) {
-    const x = 21.6 - 40.4 * i / NX, a = southEdge(x), b = northEdge(x), row = [], free = smoothstep(7.2, 8.2, x);
-    for (let j = 0; j <= NZ; j++) {
-      const z = a + (b - a) * j / NZ; row.push([x, soffitY(x, z), z]);
-    }
-    const e = row.at(-1)[1], z = row.at(-1)[2];
-    for (let k = 1; k <= 8; k++) { const t = k / 8 * Math.PI * 0.94; row.push([x, e + free * 0.62 * (1 - Math.cos(t)) , z + free * 0.72 * Math.sin(t)]); }
-    row.push([x, e + free * 1.25, z - free * 2.2]);
-    rows.push(row);
-  }
-  put(loft(rows), soffit);
-  put(loft(rows[0].slice(0, NZ + 1).map(([x, y, z]) => Array.from({ length: 9 }, (_, k) => { const t = k / 8 * Math.PI; return [x + 0.5 * Math.sin(t), y + 0.45 * (1 - Math.cos(t)), z]; }))), soffit);
-  const slots = [];
-  for (const [x, z] of [[19.4, -18.4], [17, -19.4], [13.8, -17.8], [10.8, -17.2], [7.9, -16.9], [5, -17.4], [2, -17.7], [-1, -18.2], [19.2, -14.6], [16.2, -15.2], [12.9, -14.2], [9.6, -13.2], [15.2, -12], [11.6, -10.8], [-6, -18.8], [-10, -18.8], [-14, -18.6]]) {
-    slots.push([x, soffitY(x, z) - 0.02, z, 0.25]);
-  }
-  many(new T.BoxGeometry(0.62, 0.05, 0.09), m.glow, slots);
-  // The high soffit: the closed underside of the glass bowl, over the drive and the north entrance.
-  const ringAt = (y, out, n = 96) => Array.from({ length: n }, (_, i) => tierSurfaceXY(1, i / n, y, out));
-  put(flat(new T.Shape(ringAt(8.85, -0.12).map(([x, z]) => new T.Vector2(x, -z))), 8.76), soffit);
-  const high = [];
-  for (const [x, z] of [[14, -3], [14.4, 1.5], [14, 6], [12.6, 10.5], [9, 15.4], [5, 16.2], [0, 16.4], [-5, 16.4], [11, 13.6], [12.4, -6.2]]) high.push([x, 8.73, z, 0.8]);
-  many(new T.BoxGeometry(0.8, 0.05, 0.1), m.glow, high);
 
   // ---- Dark piers beside the drive
   const pierMat = steel("pier", 9, [], { tint: [0.24, 0.25, 0.265], blur: 0.2 });

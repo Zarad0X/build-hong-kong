@@ -28,20 +28,27 @@
   ],
   "views": [
     ["orbit","全段 800m 鳥瞰"],
+    ["qrc2021","皇后大道中 2021 入口"],
+    ["qrcAtrium","100QRC 扇形拱棚"],
     ["cochrane","閣麟街高架"],
-    ["deck","扶梯通道"],
+    ["viaductUnder","閣麟街橋底"],
+    ["deck","扶梯長廊內部"],
     ["lyndhurst","擺花街特惠站"],
-    ["soho","蘇豪些利街"],
-    ["upper","半山至干德道"],
+    ["sohoEntry","2021 些利街入口"],
+    ["sohoStreet","2021 些利街斜道"],
+    ["soho","蘇豪依利近街"],
+    ["robinson","羅便臣道天橋"],
+    ["upper","干德道終點 23E"],
     ["roofs","全線走勢俯瞰"],
     ["night","中環半山夜景"]
   ],
   "scenery": ["midlevels-escalator_ground"],
+  "props": ["tree", "topiary"],
   "shadows": true,
   "closeUp": [55,30,78],
   "azimuth": 0.78,
   "focusZoom": 14.90,
   "pinBearing": 118,
   "mapShot": [10,40,118,52,15.2,14.6],
-  "viewerLight": {"study":true,"follow":"xz","near":10,"far":1200,"reach":{"*":95,"orbit":420,"roofs":440,"cochrane":90,"deck":75,"lyndhurst":75,"soho":90,"upper":110}}
+  "viewerLight": {"study":true,"follow":"xz","near":10,"far":1200,"reach":{"*":95,"orbit":420,"roofs":440,"qrc2021":65,"qrcAtrium":65,"cochrane":90,"viaductUnder":75,"deck":75,"lyndhurst":75,"sohoEntry":70,"sohoStreet":75,"soho":90,"robinson":95,"upper":110}}
 }

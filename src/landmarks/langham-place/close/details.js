@@ -2,24 +2,22 @@
 // Loaded ONLY for "mapExterior" and single-building viewer (NEVER in distant "map").
 // Identical geometry & instance counts in mapExterior and viewer.
 window.langhamPlaceDetails=(kit,S)=>{
-  const {T,hk,body,base,roof,ground,mat,box,tube,beam,tree}=kit;
+  const {T,hk,body,base,roof,ground,mat,metal,box,tube,beam,oval}=kit;
   const {
     OT,CD,BRIDGES,
-    officeColumn,darkMetal,crownMetal,brazilGranite,mallVaultMat,
-    cordisWhite,cordisSilver,cordisMarble,plazaBrick,
-    bronzeSculpt,goldMonogram,whiteMonogram,
-    towerDomeGlow,cordisDomeGlow,crownRimGlow,officeNightWin,
-    warmShopGlow,atriumGlow,xpressLed,uplightGlow
+    officeGlass,officeColumn,darkMetal,crownMetal,bronzeTrim,
+    brazilGranite,graniteAccent,mallVaultMat,cordisWhite,cordisSilver,
+    cordisPanelMat,cordisTravertine,bronzeSculpt,goldMonogram,
+    crownRimGlow,officeNightWin,warmShopGlow,ledScreenMat,xpressLed,uplightGlow
   }=S;
 
-  // Helper: canvas architectural sign plane
-  function signPlane(parent,w,h,x,y,z,ry,paint,W=1024,H=256,emissiveScale=0.35){
+  function signPlane(parent,w,h,x,y,z,ry,paint,W=1024,H=256,emissiveScale=0.32,isOpaque=false){
     const map=hk.canvas(W,H,paint);
     map.wrapS=T.ClampToEdgeWrapping; map.wrapT=T.ClampToEdgeWrapping;
     const m=new T.MeshStandardMaterial({
-      map,roughness:0.42,metalness:0.12,
+      map,roughness:0.40,metalness:0.16,
       emissive:0xffffff,emissiveMap:map,emissiveIntensity:emissiveScale,
-      transparent:true
+      transparent:!isOpaque
     });
     const mesh=new T.Mesh(new T.PlaneGeometry(w,h),m);
     mesh.position.set(x,y,z);
@@ -33,77 +31,106 @@ window.langhamPlaceDetails=(kit,S)=>{
   // 1. MOUNT ALL 6 BLENDER 5.2.6 LTS SCULPTED ASSETS (identical in mapExterior & viewer!)
   // =========================================================================
 
-  // (A) lpTowerCrown x 1: Office Tower ribbed horizontal-louvered glass-hat dome (y = 245.0..256.65 m)
+  // (A) lpTowerCrown x 1: Office Tower sleek flush-radius horizontally-louvered curved crown (y = 240.0..253.2 m)
   if(window.lpTowerCrown){
     const crownMesh=new T.Mesh(window.lpTowerCrown(T),crownMetal);
     crownMesh.position.set(OT.s0[0],OT.hS0,OT.s0[1]);
     roof.add(crownMesh);
   }
-  // Glowing golden horizontal neon louver rings right inside the Blender dome ribs (matches Langham.jpg!)
-  const domeNeonRings=[];
-  for(let k=0;k<11;k++){
-    const phi=(k+0.55)/12.0*(Math.PI*0.44);
-    const rr=(OT.rMain-0.02)*Math.cos(phi);
-    const yy=OT.hS0+9.65*Math.sin(phi)+0.18;
-    const ringGeo=new T.TorusGeometry(rr,0.11,8,36);
+  // Night-only golden horizontal neon louver rings tucked behind Blender flush-radius crown louvers
+  for(let k=0;k<9;k++){
+    const yy=OT.hS0+0.9+k*1.12;
+    const ringGeo=new T.TorusGeometry(OT.rMain-0.06,0.08,8,36);
     ringGeo.rotateX(Math.PI/2);
     const rm=new T.Mesh(ringGeo,crownRimGlow);
     rm.position.set(OT.s0[0],yy,OT.s0[1]);
     roof.add(rm);
-    domeNeonRings.push(rm);
   }
 
-  // (B) lpHappyMan x 1: Larry Bell's 9 m bronze sculpture 'Happy Man' at Argyle/Portland corner plaza
-  //     Positioned prominently in the corner plaza forecourt matching 19_entrance_2019.jpg & OSM node/13516263158!
+  // (B) lpHappyMan x 1: Larry Bell's ~12.8 m asymmetrical bronze sculpture 'Happy Man' + 3 visible dark pebble benches (02.jpg, 19.jpg, 20.jpg, 21.jpg!)
   if(window.lpHappyMan){
     const hm=new T.Mesh(window.lpHappyMan(T),bronzeSculpt);
-    hm.position.set(-40.10,0.0,80.30);
-    hm.rotation.y=-Math.PI/4;
+    hm.position.set(-40.20,0.0,78.60);
+    hm.rotation.y=-Math.PI/4+0.10;
     base.add(hm);
-    hk.contact(ground,-40.10,0.03,80.30,6.6,3.8,0.48);
+    hk.contact(ground,-40.20,0.03,78.60,8.2,5.2,0.56);
   }
-  // Crisp dark vertical glass-fin mullions & flagship retail hoods framing the Argyle/Portland recessed entrance (19_entrance_2019.jpg!)
-  for(const u of [-7.5,-3.9,3.9,7.5]){
-    const ex=-34.6+u*0.7071, ez=74.8+u*0.7071;
-    box(base,darkMetal,ex,10.4,ez,0.16,11.6,0.36,-Math.PI/4);
+  // 3 smooth glossy dark charcoal-basalt pebble benches right beside Happy Man's left foot in FULL VIEW of argyle camera (02.jpg!)
+  const pebbleMat=mat(0x202226,.22,.22);
+  hk.satin(pebbleMat,0.28);
+  for(const [bx,bz,rx,ry,rz,ang] of [
+    [-42.7,76.0,0.68,0.40,0.54,0.4],
+    [-43.5,77.6,0.64,0.38,0.50,-0.4],
+    [-41.9,77.9,0.58,0.36,0.46,0.8]
+  ]){
+    oval(ground,pebbleMat,bx,ry*0.76,bz,rx,ry,rz,ang);
+    hk.contact(ground,bx,0.025,bz,rx*2.3,rz*2.3,0.46);
   }
-  box(base,cordisSilver,-29.7,5.25,79.7,6.2,1.65,0.68,-Math.PI/4); // right flagship hood (19_entrance_2019.jpg!)
-  box(base,mat(0x6e6a64,.48,.24),-39.5,5.25,69.9,6.2,1.55,0.68,-Math.PI/4); // left flagship textured crystal hood!
 
-  // (C) lpMallVault x 1: Sweeping arched barrel-vault silver roof canopy & 5x2 cooling-tower pergola frame
+  // Argyle St recessed entrance dark mullions, 12 glowing warm porch downlights & left shimmering crystal-rod curtain (19.jpg, 21.jpg!)
+  for(const u of [-7.5,-3.9,3.9,7.5]){
+    const ex=-31.8+u*0.7071, ez=72.0+u*0.7071;
+    box(base,darkMetal,ex,11.6,ez,0.14,8.8,0.32,-Math.PI/4);
+  }
+  // 12 crisp glowing warm circular recessed porch ceiling downlights (21.jpg top!)
+  for(const u of [-5.2,-2.6,0.0,2.6,5.2]){
+    for(const depth of [0.2,2.6]){
+      const lx=-35.8+u*0.7071+depth*0.7071, lz=76.0+u*0.7071-depth*0.7071;
+      tube(base,uplightGlow,lx,15.62,lz,0.26,0.06,0.26,10);
+    }
+  }
+  for(const u of [-2.4,0.0,2.4]){
+    const px=-33.2+u*0.7071, pz=73.4+u*0.7071;
+    tube(base,uplightGlow,px,4.28,pz,0.22,0.06,0.22,10);
+  }
+  // Left flagship shimmering vertical silver-champagne metallic crystal-rod curtain cornice (19.jpg, 21.jpg left!)
+  const prismTex=hk.canvas(512,128,(c,W,H)=>{
+    const r=hk.rng(200499);
+    c.fillStyle="#2c2b2a"; c.fillRect(0,0,W,H);
+    for(let x=0;x<W;x+=3){
+      const k=Math.round(165+r()*90);
+      c.fillStyle=`rgb(${k},${k-2},${k-6})`;
+      c.fillRect(x,4+r()*18,2.2,H-8-r()*24);
+    }
+    c.fillStyle="#d8d6d0"; c.fillRect(0,0,W,4); c.fillRect(0,H-4,W,4);
+  });
+  const prismMat=new T.MeshStandardMaterial({color:0xffffff,map:prismTex,roughness:0.20,metalness:0.78});
+  hk.satin(prismMat,0.52);
+  box(base,prismMat,-40.0,5.80,70.3,6.9,2.25,1.15,-Math.PI/4);
+
+  // (C) lpMallVault x 1: Sweeping barrel-vault silver roof canopy with screened louvered skylight bays
   if(window.lpMallVault){
     const vault=new T.Mesh(window.lpMallVault(T),mallVaultMat);
     vault.position.set(-23.50,66.8,-18.0);
     roof.add(vault);
   }
 
-  // (D) lpCordisCanopy x 1: Cordis oval sky-frame canopy, V-struts & matching SE miniature ribbed dome cage
+  // (D) lpCordisCanopy x 1: Bold solid-rimmed halo oval wing canopy, thick V-struts & OPAQUE ribbed metal SW turret dome
   if(window.lpCordisCanopy){
     const can=new T.Mesh(window.lpCordisCanopy(T),cordisSilver);
     can.position.set(CD.nDrum[0],CD.yTop,0.0);
     roof.add(can);
   }
-  // Glowing golden horizontal neon rings on Cordis miniature SE dome (matches Langham.jpg!)
+  // Night-only golden horizontal neon rings on Cordis SW turret dome
   for(let k=0;k<8;k++){
     const phi=(k+0.55)/9.0*(Math.PI*0.43);
-    const rr=(CD.rSW-0.02)*Math.cos(phi);
-    const yy=CD.yDomeBase+5.90*Math.sin(phi)+0.12;
-    const rg=new T.TorusGeometry(rr,0.08,8,28);
+    const rr=(CD.rSW+0.02)*Math.cos(phi);
+    const yy=CD.yDomeBase+4.92*Math.sin(phi)+0.08;
+    const rg=new T.TorusGeometry(rr,0.07,8,28);
     rg.rotateX(Math.PI/2);
     const rm=new T.Mesh(rg,crownRimGlow);
     rm.position.set(CD.swDrum[0],yy,CD.swDrum[1]);
     roof.add(rm);
   }
 
-  // (E) lpSkybridgeRib x 24 (12 ribs per bridge across BOTH Shanghai Street twin skybridges!)
+  // (E) lpSkybridgeRib x 28 (14 slim white aluminum portal mullions per STAGGERED bridge! 16.jpg, 17.jpg!)
   if(window.lpSkybridgeRib){
     const ribGeo=window.lpSkybridgeRib(T);
-    const ribMatrices=[];
-    const dummy=new T.Object3D();
-    for(const bz of BRIDGES){
-      for(let i=0;i<12;i++){
-        const rx=-7.8+i*(26.0/11.0);
-        dummy.position.set(rx,12.0,bz);
+    const ribMatrices=[], dummy=new T.Object3D();
+    for(const br of BRIDGES){
+      for(let i=0;i<14;i++){
+        const rx=-8.1+i*(26.6/13.0);
+        dummy.position.set(rx,br.deckY,br.z);
         dummy.rotation.set(0,0,0);
         dummy.scale.set(1,1,1);
         dummy.updateMatrix();
@@ -116,168 +143,215 @@ window.langhamPlaceDetails=(kit,S)=>{
     body.add(inst);
   }
 
-  // (F) lpMonogram x 2: Sculpted 3D geometric 'LP' emblem at Argyle/Portland main entrance & Shanghai St prow
+  // (F) lpMonogram x 1: Thick beveled faceted brushed champagne-gold 3D 'LP' emblem mounted proud of recessed Argyle glass!
   if(window.lpMonogram){
-    const monoGeo=window.lpMonogram(T);
-    // 1. Golden-champagne 3D LP monogram over Argyle/Portland recessed main entrance (19_entrance_2019.jpg!)
-    const m1=new T.Mesh(monoGeo,goldMonogram);
-    m1.position.set(-34.95,12.15,75.15);
+    const m1=new T.Mesh(window.lpMonogram(T),goldMonogram);
+    m1.position.set(-32.25,12.25,72.45);
     m1.rotation.y=-Math.PI/4;
-    m1.scale.set(1.05,1.05,1.05);
+    m1.scale.set(1.14,1.14,1.35);
     base.add(m1);
-    // 2. Crisp white-cream 3D LP monogram on Shanghai St faceted granite prow (22_shanghai_sign.jpg!)
-    const m2=new T.Mesh(monoGeo,whiteMonogram);
-    m2.position.set(-6.75,11.60,34.50);
-    m2.rotation.y=Math.PI/2;
-    m2.scale.set(0.86,0.86,0.86);
-    base.add(m2);
   }
 
   // =========================================================================
-  // 2. INTERIOR GRAND ATRIUM XPRESSCALATORS & 'THE SPIRAL' BALCONIES
-  //    (Visible right through the 9-storey transparent glass curtain walls!)
+  // 2. RICH GRAND ATRIUM INTERIOR (13.jpg, 10.jpg, 11.jpg):
+  //    Dense white tubular 3D space-trusses, twin Expresscalators, warm Spiral mezzanines,
+  //    canted sandstone LED media box & curved dark-blue Office Tower core descending into atrium!
   // =========================================================================
-  // Tiered cantilevered floor slabs of 'The Spiral' (L4..L12, y = 18..68 m)
+  const whiteSteel=metal(0xe4e8ec,.28);
+  // (a) Dense white tubular 3D space-truss frames flanking BOTH Portland St (-X) & Shanghai St (+X) atrium walls (13.jpg!)
+  for(const side of [-1,1]){
+    const xOut=side<0?-36.4:-9.7, xIn=side<0?-33.6:-12.5;
+    for(let iz=0;iz<7;iz++){
+      const z=-3.5+iz*7.4;
+      tube(body,whiteSteel,xOut,45.0,z,0.22,58.0,0.22,8);
+      tube(body,whiteSteel,xIn,45.0,z,0.20,58.0,0.20,8);
+      for(let jy=0;jy<7;jy++){
+        const y0=17.0+jy*8.2, y1=y0+8.2;
+        beam(body,whiteSteel,[xOut,y0,z],[xIn,y0,z],0.16,0.16);
+        beam(body,whiteSteel,[xOut,y0,z],[xIn,y1,z],0.14,0.14);
+        if(iz<6){
+          beam(body,whiteSteel,[xOut,y0,z],[xOut,y0,z+7.4],0.16,0.16);
+          beam(body,whiteSteel,[xIn,y0,z],[xIn,y0,z+7.4],0.15,0.15);
+          beam(body,whiteSteel,[xOut,y0,z],[xOut,y1,z+7.4],0.13,0.13);
+        }
+      }
+    }
+  }
+  // (b) Curved dark-blue reflective Office Tower core descending into North end of Grand Atrium (13.jpg top-center!)
+  tube(body,officeGlass,-23.0,49.0,42.0,9.5,52.0,9.5,24);
+  // (c) Iconic canted warm-sandstone LED media screen box projecting boldly into atrium (visible through Portland St glass! 13.jpg!)
+  box(body,brazilGranite,-25.5,27.0,28.5,14.0,7.2,6.2,0.28);
+  box(body,ledScreenMat,-26.8,27.2,25.2,10.2,4.6,0.24,0.28);
+  // (d) Warm sandy-terracotta 'The Spiral' mezzanine decks, glowing golden strip lights & bold floor numbers (10.jpg, 11.jpg!)
+  const spiralPlaster=mat(0xdabca4,.74,.04,{emissive:0x6e4a22,emissiveIntensity:0.28});
+  hk.weathered(spiralPlaster,0.8,3.2);
   for(let fl=0;fl<6;fl++){
     const yy=20.0+fl*8.8;
-    // Alternating stepped interior mezzanine decks along north & south ends of the Grand Atrium
-    box(body,cordisMarble,-23.0,yy,-2.5,24.5,0.55,10.0);
-    box(body,cordisMarble,-23.0,yy,36.5,24.5,0.55,11.5);
-    box(body,warmShopGlow,-23.0,yy+1.6,-6.8,21.0,2.2,0.22);
-    box(body,warmShopGlow,-23.0,yy+1.6,41.6,21.0,2.2,0.22);
+    // South Spiral deck + warm honey-terracotta plaster parapet + glowing amber underside cove light + bright shopfront
+    box(body,cordisTravertine,-23.0,yy,-2.5,23.6,0.55,10.2);
+    box(body,spiralPlaster,-23.0,yy+0.95,2.45,23.6,1.45,0.38);
+    box(body,uplightGlow,-23.0,yy-0.25,2.20,22.8,0.22,0.55);
+    box(body,warmShopGlow,-23.0,yy+2.6,-6.8,21.5,3.8,0.24);
+    // North upper mezzanine balconies + glowing commercial bays
+    box(body,cordisTravertine,-23.0,yy,37.0,23.6,0.55,10.5);
+    box(body,spiralPlaster,-23.0,yy+0.95,31.9,23.6,1.45,0.38);
+    box(body,uplightGlow,-23.0,yy-0.25,32.2,22.8,0.22,0.55);
+    box(body,warmShopGlow,-23.0,yy+2.6,41.6,21.5,3.8,0.24);
   }
-  // Iconic Twin Pairs of 45 m & 38 m Xpresscalators (通天電梯) crisscrossing diagonally across the 9-storey atrium!
-  // Lower Xpresscalator pair: L4 (y=16, z=30) -> L8 (y=41, z=1)
-  for(const ox of [-26.2,-20.2]){
-    beam(body,officeColumn,[ox,16.5,31.0],[ox,41.5,1.5],1.55,1.35);
-    beam(body,xpressLed,[ox-0.82,17.2,31.0],[ox-0.82,42.2,1.5],0.16,0.22);
-    beam(body,xpressLed,[ox+0.82,17.2,31.0],[ox+0.82,42.2,1.5],0.16,0.22);
-  }
-  // Upper Xpresscalator pair: L8 (y=41.5, z=1.5) -> L12 (y=65.5, z=32.0)
-  for(const ox of [-25.6,-20.8]){
-    beam(body,officeColumn,[ox,42.0,2.0],[ox,66.0,32.5],1.50,1.30);
-    beam(body,xpressLed,[ox-0.78,42.7,2.0],[ox-0.78,66.7,32.5],0.16,0.22);
-    beam(body,xpressLed,[ox+0.78,42.7,2.0],[ox+0.78,66.7,32.5],0.16,0.22);
-  }
-
-  // =========================================================================
-  // 3. ARCHITECTURAL UPLIGHT SCONCES ALONG BRAZILIAN GRANITE PROW
-  //    (Visible in 07_portland_nelson_2025.jpg, 12_cordis_sign_2025.jpg, 22_shanghai_sign.jpg!)
-  // =========================================================================
-  // Portland St granite overhang sconces (X = -41.0, y = 5.4 m)
-  for(let z=-4;z<=40;z+=2.75){
-    beam(base,darkMetal,[-40.7,5.2,z],[-41.6,5.8,z],0.12,0.12);
-    box(base,uplightGlow,-41.55,5.95,z,0.28,0.16,0.34);
-  }
-  // Shanghai St granite overhang sconces (X = -6.5, y = 5.4 m)
-  for(let z=-4;z<=40;z+=2.75){
-    beam(base,darkMetal,[-6.8,5.2,z],[-5.9,5.8,z],0.12,0.12);
-    box(base,uplightGlow,-5.95,5.95,z,0.28,0.16,0.34);
-  }
-
-  // =========================================================================
-  // 4. PERMANENT ARCHITECTURAL SIGNAGE & REAL HONG KONG STREET SIGNS
-  //    (Restoring verified permanent building, hotel, MTR & street signs from photos!)
-  // =========================================================================
-
-  // 4A. Main Corner Entrance 'LANGHAM PLACE' lettering (below 3D LP monogram, 19_entrance_2019.jpg)
-  nightSigns.push(signPlane(base,6.2,1.95,-34.90,8.75,75.10,-Math.PI/4,(ctx,W,H)=>{
+  // Colored Spiral floor numerals (10 yellow, 11 blue, 12 grey + green ring accent, facing BOTH South AND Portland St -X! 10.jpg, 11.jpg!)
+  const paintSpiralNums=(ctx,W,H)=>{
     ctx.clearRect(0,0,W,H);
-    ctx.fillStyle="#e2e6ea";
+    ctx.strokeStyle="#2fa058"; ctx.lineWidth=20;
+    ctx.beginPath(); ctx.arc(W*0.36,H*0.52,H*0.38,0,Math.PI*2); ctx.stroke();
+    ctx.font="800 134px 'Liberation Sans', sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillStyle="#f0cc28"; ctx.fillText("10",W*0.24,H*0.64);
+    ctx.fillStyle="#32a4e8"; ctx.fillText("11",W*0.50,H*0.48);
+    ctx.fillStyle="#dce0e4"; ctx.fillText("12",W*0.76,H*0.34);
+  };
+  signPlane(body,14.0,5.2,-23.0,49.0,2.65,0,paintSpiralNums,1024,384,0.55);
+  signPlane(body,18.0,6.8,-14.3,46.0,16.0,-Math.PI/2,paintSpiralNums,1024,384,0.58);
+
+  // (e) Beefy Twin Expresscalators (通天電梯, 13.jpg bottom-center) with dark treads, brushed steel sides & warm golden/cyan rails!
+  for(const [x1,x2,yA,zA,yB,zB] of [
+    [-26.2,-20.2,16.5,31.0,41.5,1.5],
+    [-25.6,-20.8,42.0, 2.0,66.0,32.5]
+  ]){
+    for(const ox of [x1,x2]){
+      beam(body,officeColumn,[ox,yA,zA],[ox,yB,zB],1.95,1.45);
+      beam(body,darkMetal,[ox,yA+0.68,zA],[ox,yB+0.68,zB],1.35,0.22);
+      beam(body,xpressLed,[ox-0.96,yA+0.92,zA],[ox-0.96,yB+0.92,zB],0.18,0.24);
+      beam(body,xpressLed,[ox+0.96,yA+0.92,zA],[ox+0.96,yB+0.92,zB],0.18,0.24);
+    }
+  }
+
+  // =========================================================================
+  // 3. CURVED GUNMETAL SWAN-NECK REFLECTOR-HOOD UPLIGHT SCONCES ALONG CANTED SANDSTONE LIPS (15.jpg, 16.jpg!)
+  // =========================================================================
+  const gunmetalHood=metal(0x3a3f46,.36);
+  for(let z=-6;z<=40;z+=2.0){
+    // Portland St curved swan-neck J-arm bracket + wide scoop reflector hood (15.jpg!)
+    beam(base,gunmetalHood,[-38.8,5.42,z],[-39.65,5.32,z],0.09,0.09);
+    beam(base,gunmetalHood,[-39.65,5.32,z],[-40.35,5.78,z],0.09,0.09);
+    beam(base,gunmetalHood,[-40.35,5.78,z],[-40.42,6.22,z],0.09,0.09);
+    box(base,gunmetalHood,-40.32,6.28,z,0.46,0.14,0.58);
+    box(base,uplightGlow,-40.28,6.36,z,0.34,0.08,0.42);
+    // Shanghai St curved swan-neck J-arm bracket + wide scoop reflector hood (skip ONLY low north bridge z=19..25! 16.jpg!)
+    if(z<19.0||z>25.0){
+      beam(base,gunmetalHood,[-8.2,5.42,z],[-7.35,5.32,z],0.09,0.09);
+      beam(base,gunmetalHood,[-7.35,5.32,z],[-6.65,5.78,z],0.09,0.09);
+      beam(base,gunmetalHood,[-6.65,5.78,z],[-6.58,6.22,z],0.09,0.09);
+      box(base,gunmetalHood,-6.68,6.28,z,0.46,0.14,0.58);
+      box(base,uplightGlow,-6.72,6.36,z,0.34,0.08,0.42);
+    }
+  }
+  for(let x=-24;x<=-8;x+=3.0){
+    beam(base,gunmetalHood,[x,5.2,-92.3],[x,5.4,-92.95],0.09,0.09);
+    beam(base,gunmetalHood,[x,5.4,-92.95],[x,6.0,-93.25],0.09,0.09);
+    box(base,gunmetalHood,x,6.06,-93.22,0.44,0.14,0.38);
+    box(base,uplightGlow,x,6.14,-93.20,0.32,0.08,0.26);
+  }
+
+  // =========================================================================
+  // 4. VERIFIED PERMANENT ARCHITECTURAL SIGNAGE (REMOVED ALL FICTIONAL SIGNS!)
+  // =========================================================================
+
+  // 4A. Tightly aligned brushed champagne-silver 'LANGHAM / PLACE' directly under 3D LP monogram (19.jpg, 21.jpg!)
+  nightSigns.push(signPlane(base,6.2,1.85,-32.25,8.65,72.45,-Math.PI/4,(ctx,W,H)=>{
+    ctx.clearRect(0,0,W,H);
     ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.font="700 104px 'Liberation Sans', sans-serif";
-    ctx.fillText("LANGHAM",W/2,H*0.33,W*0.92);
-    ctx.font="600 96px 'Liberation Sans', sans-serif";
-    ctx.fillText("PLACE",W/2,H*0.74,W*0.78);
-  },1024,320,0.45));
-
-  // 4B. Main Entrance Portal Fascia Bar: '亞皆老街8號  朗豪坊  LANGHAM PLACE  8 Argyle Street' (16_night_portland.jpg & 19_entrance_2019.jpg)
-  nightSigns.push(signPlane(base,15.6,0.72,-34.95,4.66,75.15,-Math.PI/4,(ctx,W,H)=>{
-    ctx.fillStyle="#c0c4c8"; ctx.fillRect(0,0,W,H);
-    ctx.fillStyle="#2e2a2c"; ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.font="600 46px 'Noto Sans CJK TC', sans-serif";
-    ctx.fillText("亞皆老街8號",W*0.12,H*0.52,W*0.17);
-    ctx.font="700 74px 'Noto Sans CJK TC', sans-serif";
-    ctx.fillText("朗 豪 坊",W*0.31,H*0.52,W*0.18);
-    ctx.font="600 66px 'Liberation Sans', sans-serif";
-    ctx.fillText("LANGHAM PLACE",W*0.60,H*0.52,W*0.34);
-    ctx.font="600 46px 'Liberation Sans', sans-serif";
-    ctx.fillText("8 Argyle Street",W*0.88,H*0.52,W*0.18);
-  },1536,128,0.28));
-
-  // 4C. Shanghai Street Granite Prow 'LANGHAM PLACE' + Red MTR Exit Sign (22_shanghai_sign.jpg!)
-  nightSigns.push(signPlane(base,4.6,1.45,-6.72,8.85,34.50,Math.PI/2,(ctx,W,H)=>{
-    ctx.clearRect(0,0,W,H);
-    ctx.fillStyle="#eef0f2"; ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.font="700 100px 'Liberation Sans', sans-serif";
-    ctx.fillText("LANGHAM",W/2,H*0.33,W*0.92);
-    ctx.font="600 92px 'Liberation Sans', sans-serif";
-    ctx.fillText("PLACE",W/2,H*0.74,W*0.75);
+    ctx.fillStyle="#14161a";
+    ctx.font="700 116px 'Liberation Sans', sans-serif";
+    ctx.fillText("LANGHAM",W/2+5,H*0.33+5,W*0.94);
+    ctx.font="600 108px 'Liberation Sans', sans-serif";
+    ctx.fillText("PLACE",W/2+5,H*0.74+5,W*0.72);
+    ctx.fillStyle="#e2d8c2";
+    ctx.font="700 116px 'Liberation Sans', sans-serif";
+    ctx.fillText("LANGHAM",W/2,H*0.33,W*0.94);
+    ctx.font="600 108px 'Liberation Sans', sans-serif";
+    ctx.fillText("PLACE",W/2,H*0.74,W*0.72);
   },1024,320,0.40));
-  // Red MTR logo sign under Shanghai St overhang (22_shanghai_sign.jpg)
-  nightSigns.push(signPlane(base,1.10,0.85,-7.6,4.70,29.5,Math.PI/2,(ctx,W,H)=>{
-    ctx.fillStyle="#1e1c1e"; ctx.fillRect(0,0,W,H);
-    ctx.strokeStyle="#d9252d"; ctx.lineWidth=22;
-    ctx.beginPath(); ctx.arc(W*0.34,H*0.5,H*0.26,-Math.PI*0.38,Math.PI*0.38); ctx.stroke();
-    ctx.beginPath(); ctx.arc(W*0.66,H*0.5,H*0.26,Math.PI*0.62,Math.PI*1.38); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(W*0.22,H*0.5); ctx.lineTo(W*0.78,H*0.5); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(W*0.50,H*0.18); ctx.lineTo(W*0.50,H*0.82); ctx.stroke();
-  },256,192,0.55));
 
-  // 4D. Cordis, Hong Kong Signage:
-  //     (1) Rooftop 'CORDIS' massive silver letters on BOTH West (+X, 10_cordis_day_rgb.jpg) and East (-X) parapets!
-  for(const [sx,ry] of [[37.80,Math.PI/2],[19.50,-Math.PI/2]]){
-    nightSigns.push(signPlane(roof,24.0,5.2,sx,CD.yTop+3.2,10.5,ry,(ctx,W,H)=>{
-      ctx.clearRect(0,0,W,H);
-      ctx.fillStyle="#eef2f6"; ctx.textAlign="center"; ctx.textBaseline="middle";
-      ctx.font="700 220px 'Liberation Sans', serif";
-      ctx.fillText("C O R D I S",W/2,H*0.54,W*0.94);
-    },1536,320,0.52));
-  }
-  //     (2) Mid-Podium 'CORDIS HOTEL' bold metallic sign facing Shanghai Street (18_cordis_from_office.jpg!)
-  nightSigns.push(signPlane(body,22.0,3.8,17.68,33.6,8.0,-Math.PI/2,(ctx,W,H)=>{
+  // 4B. Crisp slender dark doorway fascia text proud of recessed doorway transom bar (21.jpg!)
+  nightSigns.push(signPlane(base,7.6,0.44,-33.72,4.22,73.92,-Math.PI/4,(ctx,W,H)=>{
+    ctx.fillStyle="#191b1f"; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#ece6d8"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.font="600 50px 'Noto Sans CJK TC', sans-serif";
+    ctx.fillText("亞皆老街8號  朗豪坊",W*0.26,H*0.52,W*0.44);
+    ctx.font="600 48px 'Liberation Sans', sans-serif";
+    ctx.fillText("LANGHAM PLACE  8 Argyle St",W*0.73,H*0.52,W*0.48);
+  },1280,104,0.42,true));
+
+  // 4C. Warm champagne-bronze mall arcade fascia signage on BOTH Shanghai St (+X) AND Portland St (-X) (16.jpg, eye-near 124°/79°/34°!)
+  const paintFascia=txt=>(ctx,W,H)=>{
     ctx.clearRect(0,0,W,H);
-    ctx.fillStyle="#24292e"; ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.font="700 180px 'Liberation Sans', serif";
-    ctx.fillText("CORDIS HOTEL",W/2+6,H*0.55+6,W*0.92);
-    ctx.fillStyle="#eef2f5";
-    ctx.fillText("CORDIS HOTEL",W/2,H*0.54,W*0.92);
-  },1536,280,0.42));
+    ctx.fillStyle="#fff6e6"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.font="600 84px 'Liberation Sans', sans-serif";
+    ctx.fillText(txt,W/2,H*0.54,W*0.92);
+  };
+  for(const [sz,txt] of [[-36.0,"LANGHAM PLACE"],[-20.0,"LANGHAM BEAUTY"],[-4.0,"LANGHAM PLACE"],[12.0,"LANGHAM BEAUTY"],[28.0,"LANGHAM PLACE"]]){
+    nightSigns.push(signPlane(base,6.4,0.56,-8.76,4.72,sz,Math.PI/2,paintFascia(txt),1024,128,0.62));
+    nightSigns.push(signPlane(base,6.4,0.56,-37.74,4.72,sz,-Math.PI/2,paintFascia(txt),1024,128,0.62));
+  }
 
-  //     (3) Black Architectural Plaque 'CORDIS HONG KONG / 555 SHANGHAI STREET' on marble pier (12_cordis_sign_2025.jpg!)
-  nightSigns.push(signPlane(base,1.65,1.05,18.58,2.65,-16.8,-Math.PI/2,(ctx,W,H)=>{
-    ctx.fillStyle="#18191b"; ctx.fillRect(0,0,W,H);
-    ctx.strokeStyle="#3d3e42"; ctx.lineWidth=10; ctx.strokeRect(10,10,W-20,H-20);
-    ctx.fillStyle="#c9c4b8"; ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.font="500 112px Georgia, serif";
+  // 4D. Cordis, Hong Kong Signage (16.jpg, 17.jpg, 18.jpg, 22.jpg!)
+  //     (1) Bold metallic rooftop 'CORDIS' signage on West (+X) & East (-X) V-strut halo rim (22.jpg!)
+  for(const [sx,ry] of [[38.10,Math.PI/2],[19.35,-Math.PI/2]]){
+    nightSigns.push(signPlane(roof,25.5,5.8,sx,CD.yTop+3.4,10.5,ry,(ctx,W,H)=>{
+      ctx.clearRect(0,0,W,H);
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillStyle="#24292e"; ctx.font="700 236px 'Liberation Sans', serif";
+      ctx.fillText("C O R D I S",W/2+7,H*0.54+7,W*0.94);
+      ctx.fillStyle="#f0f4f8";
+      ctx.fillText("C O R D I S",W/2,H*0.54,W*0.94);
+    },1536,340,0.48));
+  }
+  //     (2) Bold dark brushed-metallic 3D 'CORDIS HOTEL' mounted DIRECTLY on BRIGHT champagne-silver panels BELOW dark upper louver (17.jpg!)
+  nightSigns.push(signPlane(body,22.0,3.6,17.64,32.4,7.5,-Math.PI/2,(ctx,W,H)=>{
+    ctx.clearRect(0,0,W,H);
+    ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.font="700 182px 'Liberation Sans', serif";
+    ctx.fillStyle="#181a1e"; ctx.fillText("CORDIS HOTEL",W/2+9,H*0.54+8,W*0.92);
+    ctx.fillStyle="#4e545c"; ctx.fillText("CORDIS HOTEL",W/2+3,H*0.54+3,W*0.92);
+    ctx.fillStyle="#eef0f2"; ctx.fillText("CORDIS HOTEL",W/2,H*0.54,W*0.92);
+  },1536,280,0.22));
+
+  //     (3) Authentic dark bronze-black plaque 'CORDIS / HONG KONG / 555 SHANGHAI STREET' on smooth warm travertine pier (16.jpg left!)
+  nightSigns.push(signPlane(base,1.72,1.10,17.30,2.55,-17.6,-Math.PI/2,(ctx,W,H)=>{
+    ctx.fillStyle="#181614"; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle="#3e3932"; ctx.lineWidth=10; ctx.strokeRect(10,10,W-20,H-20);
+    ctx.fillStyle="#cfc7b8"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.font="500 116px Georgia, serif";
     ctx.fillText("CORDIS",W/2,H*0.36,W*0.84);
     ctx.font="500 34px 'Liberation Sans', sans-serif";
     ctx.fillText("HONG KONG",W/2,H*0.56,W*0.60);
     ctx.font="400 32px 'Liberation Sans', sans-serif";
     ctx.fillText("555 SHANGHAI STREET",W/2,H*0.79,W*0.82);
-  },512,320,0.20));
+  },512,320,0.18));
 
-  //     (4) 4 Alternating Charcoal-Black & Terracotta-Orange Vertical 'CORDIS' Banners inside glass lobby (11_cordis_shanghai_2022.jpg!)
-  const bannerZs=[-21.2,-27.2,-33.2,-39.2];
-  bannerZs.forEach((bz,idx)=>{
+  //     (4) 4 Tall Alternating Charcoal-Black & Burnt-Orange Vertical 'CORDIS' Banners inside transparent glass lobby (18.jpg!)
+  [-21.2,-27.0,-32.8,-38.6].forEach((bz,idx)=>{
     const isOrange=idx%2===1;
-    signPlane(base,1.35,7.4,20.05,7.8,bz,-Math.PI/2,(ctx,W,H)=>{
-      ctx.fillStyle=isOrange?"#c96134":"#262b30"; ctx.fillRect(0,0,W,H);
+    signPlane(base,1.45,8.6,18.75,8.2,bz,-Math.PI/2,(ctx,W,H)=>{
+      ctx.fillStyle=isOrange?"#c8582c":"#23272c"; ctx.fillRect(0,0,W,H);
       ctx.fillStyle="#ebe6dc"; ctx.textAlign="center"; ctx.textBaseline="middle";
       ctx.font="600 44px Georgia, serif";
       ctx.fillText("CORDIS",W/2,H*0.84,W*0.82);
       ctx.strokeStyle="#ebe6dc"; ctx.lineWidth=5;
       ctx.beginPath(); ctx.moveTo(W/2,H*0.72); ctx.lineTo(W*0.64,H*0.75);
       ctx.lineTo(W/2,H*0.78); ctx.lineTo(W*0.36,H*0.75); ctx.closePath(); ctx.stroke();
-    },192,768,0.22);
+    },192,768,0.28,true);
   });
-  //     (5) 4 Tall Rooftop Flagpoles above Cordis Shanghai St Entrance Canopy (11_cordis_shanghai_2022.jpg!)
-  for(const fz of [-22.5,-27.5,-32.5,-37.5]){
-    tube(base,officeColumn,18.4,19.2,fz,0.065,9.6,0.045,8);
-    box(base,mat(fz<-30?0xc96134:0xdce0e4,.72,.04),18.4,22.9,fz+0.78,0.04,1.15,1.55);
+
+  //     (5) 5 Tall Metallic Flagpoles with Fluttering Flags on Cordis planted entrance canopy roof (08.jpg right, 18.jpg!)
+  const flagSpecs=[
+    [-21.5,0xe8ecee],[-25.8,0xc9222a],[-30.0,0xb81e24],[-34.2,0xd8a846],[-38.5,0xe6e8ea]
+  ];
+  for(const [fz,col] of flagSpecs){
+    tube(base,officeColumn,19.4,20.4,fz,0.065,10.6,0.045,8);
+    box(base,mat(col,.68,.04),19.4,24.8,fz+0.88,0.05,1.25,1.75);
   }
 
-  // 4E. Authentic Hong Kong Hexagonal White Street Signs (verified in 08_portland_argyle_2021.jpg, 17_night_argyle.jpg & 22_shanghai_sign.jpg!)
+  // 4E. Authentic Hong Kong Hexagonal White Street Signs (19.jpg!)
   function hkStreetSign(x,z,ry,en,zh,numsL,numsR){
     tube(ground,darkMetal,x,1.55,z,0.055,3.1,0.055,8);
     signPlane(ground,1.42,0.44,x,2.85,z+0.07,ry,(ctx,W,H)=>{
@@ -302,13 +376,11 @@ window.langhamPlaceDetails=(kit,S)=>{
   hkStreetSign(-46.8,36.0,-Math.PI/2,"Portland Street","砵 蘭 街","326-244","");
 
   // =========================================================================
-  // 5. OFFICE TOWER SCATTERED NIGHT-LIT OFFICE WINDOWS & STREET TREES / PLANTERS
+  // 5. OFFICE TOWER SCATTERED NIGHT-LIT WINDOWS, GUARDRAILS (BROKEN AT CORDIS DROP-OFF!) & HK HYDRANT
   // =========================================================================
   const rng=hk.rng(200410);
-  // Realistic illuminated office window bands wrapped around all Office Tower drums (only visible in night view!)
   const litGeo=new T.BoxGeometry(3.4,1.55,0.18);
-  const litMats=[];
-  const dObj=new T.Object3D();
+  const litMats=[], dObj=new T.Object3D();
   const drumList=[
     [OT.s0[0],OT.s0[1],OT.rMain+0.12,240],
     [OT.s3[0],OT.s3[1],OT.rMain+0.12,218],
@@ -336,34 +408,25 @@ window.langhamPlaceDetails=(kit,S)=>{
   litInst.visible=false;
   body.add(litInst);
 
-  // Cordis Shanghai St cantilevered granite public-open-space planter box & lush trees (11_cordis_shanghai_2022.jpg!)
-  box(base,brazilGranite,22.2,3.4,-45.2,9.2,2.6,3.6);
-  for(const [tx,ty,tz,th] of [
-    [20.2,4.6,-45.2,5.8],[23.8,4.6,-45.2,6.4],
-    // Rooftop garden trees on Mongkok Complex north terrace (ortho_z19.png)
-    [31.0,22.2,51.0,5.5],[37.0,22.2,59.5,6.0],[27.5,22.2,62.0,5.2]
-  ]){
-    tree(ground,tx,ty,tz,th);
-  }
-
-  // Pedestrian grey/black railings along Argyle St & Shanghai St curbs (08_portland_argyle_2021.jpg & 22_shanghai_sign.jpg)
-  for(let x=-44;x<=-8;x+=3.2){
-    box(ground,darkMetal,x,0.55,88.6,0.06,1.1,0.06);
-  }
+  // Pedestrian guardrails along Argyle St & Shanghai St (BROKEN cleanly across Cordis drop-off Z = -44..-16! 16.jpg, 18.jpg!)
+  for(let x=-44;x<=-8;x+=3.2) box(ground,darkMetal,x,0.55,88.6,0.06,1.1,0.06);
   box(ground,darkMetal,-26.0,1.02,88.6,36.5,0.07,0.07);
   box(ground,darkMetal,-26.0,0.48,88.6,36.5,0.05,0.05);
-  for(let z=-34;z<=44;z+=4.0){
-    box(ground,darkMetal,-0.85,0.55,z,0.06,1.1,0.06);
-    box(ground,darkMetal,16.45,0.55,z,0.06,1.1,0.06);
-  }
+  // Site A (Mall side) continuous guardrail
+  for(let z=-34;z<=44;z+=4.0) box(ground,darkMetal,-0.85,0.55,z,0.06,1.1,0.06);
   box(ground,darkMetal,-0.85,1.02,5.0,0.07,0.07,78.0);
-  box(ground,darkMetal,16.45,1.02,5.0,0.07,0.07,78.0);
+  // Site B (Cordis side) guardrail ONLY north of hotel drop-off (Z = -12 .. +44, open drop-off at Z = -44..-16!)
+  for(let z=-12;z<=44;z+=4.0) box(ground,darkMetal,16.45,0.55,z,0.06,1.1,0.06);
+  box(ground,darkMetal,16.45,1.02,16.0,0.07,0.07,56.0);
+
+  // Authentic Hong Kong red cast-iron fire hydrant on Cordis Shanghai St kerb (16.jpg!)
+  const hydrantRed=mat(0xb82220,.38,.32);
+  tube(ground,hydrantRed,16.65,0.42,-14.8,0.14,0.84,0.12,10);
+  oval(ground,hydrantRed,16.65,0.88,-14.8,0.15,0.12,0.15);
 
   return {
     setNight(isNight){
-      for(const s of nightSigns){
-        s.mat.emissiveIntensity=isNight?1.15:0.35;
-      }
+      for(const s of nightSigns) s.mat.emissiveIntensity=isNight?1.15:0.35;
       litInst.visible=isNight;
     }
   };

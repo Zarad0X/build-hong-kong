@@ -197,6 +197,38 @@ export function upgradeMatch(match){
   return true;
 }
 
+// Differences that need another look. A minor one left as it is does not.
+const waiting=f=>f.status==="addressed"||f.status==="open"&&f.severity!=="minor";
+// From the second round a reviewer looks again only at what changed. The other items keep the
+// verdict of the round that gave it ("from"). What a passer-by sees is judged every round, on
+// fresh pictures from standing height: that is where a repair that spoiled something else shows.
+const everyRound=["street","near"];
+function carried(match){
+  const last=match.reviews.findLast(r=>r.round<match.round),again=new Set([...everyRound,...(match.findings??[]).filter(waiting).map(f=>f.aspect)]);
+  return Object.fromEntries(Object.entries(last?.verdicts??{}).filter(([key,v])=>!again.has(key)&&v.verdict!=="fail").map(([key,v])=>[key,{...v,from:v.from??last.round}]));
+}
+
+// The photographs to render: the named files or items of the standard; without names, all the
+// relevant ones in the first round and those of unsettled differences afterwards.
+export function photosFor(match,names=[]){
+  const files=Object.entries(match.photos??{}).filter(([,p])=>p?.relevant===true).map(([f])=>f),findings=match.findings??[];
+  if(!names.length){
+    if(!(match.round>1))return files;
+    const open=new Set(findings.filter(waiting).map(f=>f.photo));
+    return files.filter(f=>open.has(f));
+  }
+  const wanted=new Set(),reviews=match.reviews??[];
+  for(const name of names){
+    const file=name.replace(/\.jpg$/,"")+".jpg",item=Object.keys(aspects).find(k=>k===name||aspects[k]===name);
+    if(item){
+      for(const f of findings)if(f.aspect===item)wanted.add(f.photo);
+      for(const r of reviews)if(r.verdicts?.[item]?.photo)wanted.add(r.verdicts[item].photo);
+    }else if(file in (match.photos??{}))wanted.add(file);
+    else throw new Error(`"${name}" is neither a photograph of this landmark nor an item of the standard (${Object.keys(aspects).join(", ")}).`);
+  }
+  return [...wanted];
+}
+
 // The entry of the current round, tied to the model that was rendered for it. A round that has
 // been reviewed belongs to the model its reviewer saw; a changed model needs another round.
 export function openRound(match,key,eye){
@@ -204,7 +236,7 @@ export function openRound(match,key,eye){
   if(review?.reviewer&&review.model!==key)
     throw new Error(`The model has changed since round ${match.round} was reviewed, so that review no longer describes it. Set "round" to ${match.round+1} in match.json and run this again, then have a reviewer look at the new pictures.`);
   if(review)return Object.assign(review,{model:key,eye});
-  match.reviews.push({round:match.round,reviewer:"",model:key,eye,verdicts:{}});
+  match.reviews.push({round:match.round,reviewer:"",model:key,eye,verdicts:carried(match)});
   return match.reviews.at(-1);
 }
 
@@ -238,6 +270,11 @@ export function checkMatch(match,photoFiles){
       if(!(v?.verdict in verdicts)){problems.push(`${here}.verdict: pass, fail, na or unknown.`);continue;}
       if(!v.why)problems.push(`${here}.why: what the pictures show, or why the item does not apply or cannot be judged.`);
       if(v.verdict==="pass")photo(here,v.photo);
+      if(v.from!==undefined){
+        if(!(v.from<r.round))problems.push(`${here}.from: the earlier round that gave this verdict.`);
+        else if(everyRound.includes(key))problems.push(`${here}: judged again in every round, from the pictures at standing height.`);
+        else if((match.findings??[]).some(f=>f.aspect===key&&(f.confirmed===r.round||f.raised===r.round)))problems.push(`${here}: a difference under this item was settled or found in this round, so it needs a new verdict (remove "from").`);
+      }
       if(v.verdict==="na"&&always.includes(key))problems.push(`${here}: every place is seen this way; use unknown when the photographs do not show it.`);
     }
   });
@@ -260,10 +297,13 @@ export function checkMatch(match,photoFiles){
   return problems;
 }
 
-// Pictures in the last round that show an older model than the one its review names.
-export function mixedPictures(match){
-  const last=match.reviews?.at(-1);
-  return Object.entries(match.photos??{}).filter(([,p])=>p?.relevant&&p.solved&&p.solved.model!==last?.model).map(([file])=>file);
+// Pictures the last round rests on that show an older model than its review names: those of the
+// verdicts it gave itself and of the differences it found or settled. The rest may stay behind.
+export function outdated(match){
+  const last=match.reviews?.at(-1),used=new Set();
+  for(const [key,v] of Object.entries(last?.verdicts??{}))if(v.photo&&v.from===undefined&&!everyRound.includes(key))used.add(v.photo);
+  for(const f of match.findings??[])if(f.confirmed===last?.round||f.raised===last?.round)used.add(f.photo);
+  return [...used].filter(f=>match.photos?.[f]?.solved&&match.photos[f].solved.model!==last.model);
 }
 
 // ---- The public summary in studio/landmarks/<id>.md. No photographs and no local paths: each
@@ -290,7 +330,7 @@ export function noteSection(match,index){
     ...table("rounds",reviews.map(r=>[r.round,cell(r.reviewer)||"待填",r.model||"待填",r.model===unrecorded?unrecorded:eyeText(r.eye)])),
     ...table("verdicts",Object.entries(aspects).map(([key,label])=>{
       const v=last?.verdicts?.[key];
-      return [label,verdicts[v?.verdict]??"待填",v?`${v.photo?link(v.photo)+" ":""}${cell(v.why)}`:"待填"];
+      return [label,verdicts[v?.verdict]??"待填",v?`${v.photo?link(v.photo)+" ":""}${cell(v.why)}${v.from?`（沿用第 ${v.from} 輪）`:""}`:"待填"];
     })),
     ...table("findings",(match.findings??[]).map(f=>[cell(f.part),aspects[f.aspect]??"待填",link(f.photo),cell(f.real),cell(f.model),severities[f.severity]??"待填",
       (f.status==="kept"?`${cell(f.fix)}；保留原因：${cell(f.reason)}`:cell(f.fix))||"—",
@@ -364,6 +404,12 @@ export function readDiffs(text,key){
     if(blank(why))fail(`${label}: say what the verdict rests on.`);
     if(verdict==="合格"&&!dated(why))fail(`${label}: 合格 needs a linked, dated photograph of this place.`);
     if(verdict==="不適用"&&always.some(k=>aspects[k]===label))fail(`${label}: applies to every place; use 照片不足 when no photograph shows it.`);
+    const from=Number(why.match(/（沿用第 (\d+) 輪）$/)?.[1]);
+    if(from){
+      if(from>=count)fail(`${label}: 沿用 names an earlier round.`);
+      if(everyRound.some(k=>aspects[k]===label))fail(`${label}: judged again in every round, from the pictures at standing height.`);
+      if(findings.some(c=>c[1]===label&&c[7]?.split("→").some(n=>Number(n)===count)))fail(`${label}: a difference under it was settled or found in round ${count}, so the earlier verdict cannot stand.`);
+    }
     if(verdict==="不合格")fail(`${label}: 不合格. An item that applies and fails has to be fixed before delivery.`);
     verdictOf.set(label,verdict);
   }

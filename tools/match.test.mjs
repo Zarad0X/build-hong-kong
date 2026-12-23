@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {aspects,blankMatch,checkMatch,dateKey,edgeMap,edgeScore,mixedPictures,modelEdges,noteSection,openRound,readDiffs,recurring,search,stale,upgradeMatch,verdicts,withSection} from "./match-core.mjs";
+import {aspects,blankMatch,checkMatch,dateKey,edgeMap,edgeScore,modelEdges,noteSection,openRound,outdated,photosFor,readDiffs,recurring,search,stale,upgradeMatch,verdicts,withSection} from "./match-core.mjs";
 
 // A synthetic photograph: a light box with a darker inner panel on a dark ground, plus a
 // distracting post and some grain, as any photograph has. The "model" is the same box rendered as depth: the panel stands a metre
@@ -133,9 +133,42 @@ test("a review belongs to the model version it saw",()=>{
   openRound(next,key,{street:7});
   assert.deepEqual(next.reviews.map(r=>[r.round,r.model]),[[1,key],[2,key]]);
   assert.throws(()=>read(next),/round 2 names no 複核者/);
-  // Pictures left over from an older model are named.
-  m.photos["01.jpg"]={relevant:true,solved:{model:older}};m.photos["02.jpg"]={relevant:false,solved:{model:older}};
-  assert.deepEqual(mixedPictures(m),["01.jpg"]);
+  // Pictures the round rests on have to show the same model; others may stay from an earlier round.
+  m.photos["01.jpg"]={relevant:true,solved:{model:older}};m.photos["02.jpg"]={relevant:true,solved:{model:older}};
+  assert.deepEqual(outdated(m),["01.jpg"]);
+  m.photos["01.jpg"].solved.model=key;
+  assert.deepEqual(outdated(m),[]);
+});
+
+test("a later round looks again only at what changed",()=>{
+  const m=record([finding({photo:"01.jpg",status:"addressed"}),finding({aspect:"glass",photo:"02.jpg",severity:"minor"}),finding({aspect:"metal",photo:"03.jpg",severity:"severe"})]);
+  m.reviews[0].verdicts.metal={verdict:"fail",why:"像白石膏"};
+  for(const f of files)m.photos[f].relevant=true;
+  assert.deepEqual(photosFor(m),files);
+  m.round=2;
+  // Unsettled differences; a minor one left alone does not ask for another look.
+  assert.deepEqual(photosFor(m),["01.jpg","03.jpg"]);
+  assert.deepEqual(photosFor(m,["glass"]).sort(),["01.jpg","02.jpg"]);
+  assert.deepEqual(photosFor(m,["玻璃","03"]).sort(),files);
+  assert.throws(()=>photosFor(m,["77"]),/neither a photograph/);
+  const {verdicts:v}=openRound(m,older,{street:8});
+  assert.deepEqual(Object.keys(aspects).filter(a=>!v[a]),["street","near","metal","masonry"]);
+  assert.equal(v.glass.from,1);
+  // The reviewer settles the changed items; the others say which round they come from.
+  Object.assign(m.reviews[1],{reviewer:"複核者 2"});
+  const fresh={verdict:"pass",photo:"01.jpg",why:"改好了"};
+  Object.assign(v,{street:fresh,near:fresh,metal:fresh,masonry:fresh});
+  for(const f of [m.findings[0],m.findings[2]])Object.assign(f,{status:"confirmed",confirmed:2,photo:"01.jpg"});
+  assert.deepEqual(checkMatch(m,files),[]);
+  assert(noteSection(m,index).includes("與照片一致（沿用第 1 輪）"));
+  assert.equal(read(m,older).rounds,2);
+  // Not looking is caught: the model changed after round 1, or a settled item kept its old verdict.
+  assert.throws(()=>read({...m,round:1,reviews:m.reviews.slice(0,1)},older),/reviewed model/);
+  for(const item of ["masonry","street"]){
+    const lazy=structuredClone(m);lazy.reviews[1].verdicts[item]={...fresh,from:1};
+    assert.equal(checkMatch(lazy,files).length,1,item);
+    assert.throws(()=>read(lazy,older),/cannot stand|judged again in every round/);
+  }
 });
 
 test("each item of the standard needs a verdict, and one that fails blocks delivery",()=>{

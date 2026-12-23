@@ -31,9 +31,9 @@ window.buildTheHendersonPodium = function({ T, hk, groups, mats, math, shared })
     return p;
   };
   const m = {
-    ring: steel("ring", 2.2, [0.98, 2.62], { wave: 0.035, body: joints(2.2, [0.98, 2.62], `
-      // The leg of the portal is clad in tall sheets.
-      if(hkPos.z>20.7&&hkPos.y<4.6&&hkPos.x>-19.5&&hkPos.x<-16.8){float ly=max(fwidth(hkPos.y),1e-4);hdJoint(abs(hkPos.y-2.4),.012,ly)hdJoint(abs(hkPos.y-3.7),.012,ly)}`) }),
+    ring: steel("ring", 2.2, [0.98, 2.62], { wave: 0.035 }),
+    // The leg of the portal is clad in tall sheets with joints that run right round it.
+    leg: steel("leg", 9, [], { wave: 0.035, body: joints(9, [], "{float ly=max(fwidth(hkPos.y),1e-4);hdJoint(abs(hkPos.y-.72),.012,ly)hdJoint(abs(hkPos.y-3.5),.012,ly)}") }),
     lip: steel("lip", 2.2, []),
     column: steel("column", 4.2, [], { tint: [0.6, 0.6, 0.6], blur: 0.17, wave: 0.02 }),
     // Painted panels inside the walkway, a joint every 1.5 m that runs on over the perforated ceiling.
@@ -65,12 +65,42 @@ window.buildTheHendersonPodium = function({ T, hk, groups, mats, math, shared })
   deckTex.wrapS = deckTex.wrapT = T.RepeatWrapping; deckTex.repeat.set(1 / 1.2, 1 / 2.4);
   m.deck = new T.MeshStandardMaterial({ map: deckTex, color: 0xffffff, roughness: 0.6, side: T.DoubleSide });
 
+  // Without the triangles that have no area: rows and columns that coincide where an opening is closed.
+  function solid(g) {
+    const p = g.attributes.position, keep = [], a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3();
+    for (let i = 0; i < p.count; i += 3) {
+      a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1).sub(a); c.fromBufferAttribute(p, i + 2).sub(a);
+      if (b.cross(c).lengthSq() > 1e-12) keep.push(i, i + 1, i + 2);
+    }
+    if (keep.length === p.count) return g;
+    const out = new T.BufferGeometry();
+    for (const [name, q] of Object.entries(g.attributes)) {
+      const data = new Float32Array(keep.length * q.itemSize); keep.forEach((k, i) => { for (let e = 0; e < q.itemSize; e++) data[i * q.itemSize + e] = q.array[k * q.itemSize + e]; });
+      out.setAttribute(name, new T.BufferAttribute(data, q.itemSize));
+    }
+    return out;
+  }
+  // One normal for faces that meet at less than 40 degrees: rounded corners of solids shade as curves.
+  function soften(g) {
+    const p = g.attributes.position, n = g.attributes.normal, at = new Map(), face = [], a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3();
+    for (let i = 0; i < p.count; i++) {
+      if (i % 3 === 0) { a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1).sub(a); c.fromBufferAttribute(p, i + 2).sub(a); face.push(b.cross(c).clone()); }
+      const key = [p.getX(i), p.getY(i), p.getZ(i)].map(v => Math.round(v * 2000)).join(); at.has(key) ? at.get(key).push(i) : at.set(key, [i]);
+    }
+    const unit = face.map(v => v.clone().normalize());
+    for (const list of at.values()) for (const i of list) {
+      const k = Math.floor(i / 3); a.set(0, 0, 0);
+      for (const j of list) { const f = Math.floor(j / 3); if (unit[k].dot(unit[f]) > 0.76) a.add(face[f]); }
+      a.normalize(); n.setXYZ(i, a.x, a.y, a.z);
+    }
+  }
   // Surfaces of one material and group become one mesh.
   const batches = new Map();
   function put(geometry, material, group = podium, shadow = true) {
     const key = material.uuid + group.uuid + shadow;
     if (!batches.has(key)) batches.set(key, { material, group, shadow, list: [] });
-    const g = geometry.index ? geometry.toNonIndexed() : geometry;
+    if (geometry.type === "ExtrudeGeometry") soften(geometry);
+    const g = solid(geometry.index ? geometry.toNonIndexed() : geometry);
     batches.get(key).list.push(g);
   }
   function flush() {
@@ -134,12 +164,38 @@ window.buildTheHendersonPodium = function({ T, hk, groups, mats, math, shared })
 
   // ---- The walkway: one flowing form on the north and south, joined by a slimmer link under the tower
   const rings = {};
-  function walkway(name, half, leftHoles, rightHoles, leg, group = podium) {
+  const inside = (x, z) => ["north", "south"].some(k => { const { coarse, half } = rings[k], q = nearest(coarse, x, z), r = coarse.reduce((a, b) => Math.abs(b.s - q) < Math.abs(a.s - q) ? b : a); return Math.abs((x - r.x) * r.nx + (z - r.z) * r.nz) < half(r.s) - 0.3; });
+  // The link between the two walkways ends at their inner faces: above the floor, points inside them move back along it.
+  function mitre(g, line) {
+    const p = g.attributes.position, mid = line[line.length >> 1].s;
+    for (let i = 0; i < p.count; i++) {
+      let x = p.getX(i), z = p.getZ(i); if (p.getY(i) < 5.7) continue;
+      const q = line.reduce((a, b) => Math.hypot(b.x - x, b.z - z) < Math.hypot(a.x - x, a.z - z) ? b : a), far = line[line.length >> 1], l = Math.hypot(far.x - q.x, far.z - q.z) || 1;
+      if (Math.abs(q.s - mid) < 0.5) continue;
+      for (let k = 0; k < 80 && inside(x, z); k++) { x += (far.x - q.x) / l * 0.06; z += (far.z - q.z) / l * 0.06; }
+      p.setX(i, x); p.setZ(i, z);
+    }
+  }
+  function walkway(name, half, leftHoles, rightHoles, nosed = false, group = podium) {
     const coarse = path(lines[name], 1.35), end = coarse[coarse.length - 1].s;
     const S = (x, z) => nearest(coarse, x, z);
-    const left = leftHoles(S, end), right = rightHoles(S, end), stand = leg?.(S), line = refine(coarse, [...left, ...right], stand && [...stand.at, ...[0.05, 0.15, 0.3, 0.5, 0.8, 1.15, 1.55].map(d => end - d)]);
+    const left = leftHoles(S, end), right = rightHoles(S, end), line = refine(coarse, [...left, ...right], [...(nosed ? [0.03, 0.1, 0.2, 0.35, 0.55, 0.8, 1.15, 1.55, 2.05].map(d => end - d) : []),
+      // Closer rows where the line turns, so that the long joints stay smooth curves.
+      ...coarse.slice(1).flatMap((p, i) => { const q = coarse[i], turn = Math.abs(p.nx * q.nz - p.nz * q.nx), n = turn > 0.24 ? 3 : turn > 0.1 ? 2 : 1; return Array.from({ length: n - 1 }, (_, k) => q.s + (p.s - q.s) * (k + 1) / n); })]);
+    const front = Math.sign((line.at(-1).x - line.at(-3).x) * line.at(-1).nz - (line.at(-1).z - line.at(-3).z) * line.at(-1).nx) || 1;
     for (const [side, holes] of [[1, left], [-1, right]]) {
-      const parts = skins(line, side, half, holes, false, side > 0 && stand ? s => stand.leg(s) ?? { b: Y.under, inset: 0 } : undefined);
+      const parts = skins(line, side, half, holes, false, nosed ? end : undefined);
+      // Both halves meet at the nose; there they share one normal, so that no edge shows.
+      if (nosed) parts.steel.slice(0, 2).forEach((g, i) => {
+        const p = g.attributes.position, n = g.attributes.normal, tip = line.at(-1);
+        for (let k = 0; k < p.count; k++) {
+          const dx = p.getX(k) - tip.x, dz = p.getZ(k) - tip.z, along = dx * tip.nz - dz * tip.nx;
+          if (Math.abs(dx * tip.nx + dz * tip.nz) > 1e-3 || Math.abs(along) > 2.2) continue;
+          const d = n.getX(k) * tip.nx + n.getZ(k) * tip.nz, x = n.getX(k) - d * tip.nx, z = n.getZ(k) - d * tip.nz, l = Math.hypot(x, n.getY(k), z);
+          if (l > 0.05) n.setXYZ(k, x / l, n.getY(k) / l, z / l); else n.setXYZ(k, tip.nz * front, 0, -tip.nx * front);
+        }
+      });
+      if (name === "link") for (const g of [...parts.steel, ...parts.lining, ...parts.coping, ...parts.ceiling]) mitre(g, line);
       parts.steel.forEach((g, i) => put(g, i < 2 ? m.ring : m.lip, group));
       for (const g of parts.lining) put(g, m.lining, group);
       for (const g of parts.coping) put(g, m.coping, group);
@@ -148,10 +204,11 @@ window.buildTheHendersonPodium = function({ T, hk, groups, mats, math, shared })
       // Glass balustrade with a lit bronze handrail inside every long opening.
       for (const [from, to, sill = Y.sill] of holes) {
         if (sill !== Y.sill || to - from < 3) continue;
-        const span = run(line, from + 0.28, to - 0.28), o = p => (half(p.s) - 0.21) * side;
+        const o = p => (half(p.s) - 0.21) * side, open = name === "link" ? line.filter(p => !inside(p.x + p.nx * o(p), p.z + p.nz * o(p))) : line;
+        const start = Math.max(from + 0.28, open[0].s), stop = Math.min(to - 0.28, open.at(-1).s), span = run(line, start, stop);
         const at = (p, off, y) => [p.x + p.nx * (o(p) - off * side), y, p.z + p.nz * (o(p) - off * side)];
         group.add(new T.Mesh(loft(span.map(p => [at(p, 0, Y.sill - 0.02), at(p, 0, 7.02)])), m.glassRail));
-        const every = run(coarse, from + 0.4, to - 0.4).filter((_, i) => i % 2 === 0 );
+        const every = run(coarse, start + 0.12, stop - 0.12).filter((_, i) => i % 2 === 0 );
         put(loft(every.map(p => Array.from({ length: 11 }, (_, k) => at(p, 0.13 + Math.cos(k * Math.PI / 5) * 0.03, 6.76 + Math.sin(k * Math.PI / 5) * 0.03)))), m.bronze, group, false);
         put(loft(every.map(p => [at(p, 0.118, 6.727), at(p, 0.142, 6.727)])), m.glow, group, false);
         put(loft(span.map(p => [at(p, -0.007, 7.02), at(p, 0.007, 7.02)])), m.glassEdge, group, false);
@@ -166,39 +223,50 @@ window.buildTheHendersonPodium = function({ T, hk, groups, mats, math, shared })
     }
     // Slot lights along the ceiling and under the belly.
     for (const [y, off, step] of [[9.11, 0, 3], [4.485, 0.35, 4]])
-      for (let s = 1.5; s < end - 1; s += step) { const p = coarse.find(q => q.s >= s); put(box(0.75, 0.02, 0.09, p.x + p.nx * off, y, p.z + p.nz * off, -Math.atan2(-p.nx, p.nz)), m.glow, group, false); }
-    return rings[name] = { line, coarse, end, S, half };
+      for (let s = 1.5; s < end - 1; s += step) { if (y < 5 && name === "north" && Math.abs(s - S(-18.15, 19.7)) < 2.8) continue; const p = coarse.find(q => q.s >= s); put(box(0.75, 0.02, 0.09, p.x + p.nx * off, y, p.z + p.nz * off, -Math.atan2(-p.nx, p.nz)), m.glow, group, false); }
+    const width = s => { const w = half(s), c = nosed ? w - end + s : 0; return c > 0 ? Math.sqrt(Math.max(0, w * w - c * c)) : w; };
+    return rings[name] = { line, coarse, end, S, half: width };
   }
   const ease = (s, from, to, a, b) => a + (b - a) * smoothstep(from, to, s);
-  // Rounded nose where the north walkway ends at the building's north-west corner.
   const nLen = path(lines.north, 0.75).at(-1).s, sLen = path(lines.south, 0.75).at(-1).s;
-  const halfN = s => Math.min(ease(s, 16, 30, 1.8, 2.1), 0.45 + 1.65 * Math.sqrt(Math.max(0, 1 - Math.max(0, 1 - (nLen - s) / 1.7) ** 2)));
+  const halfN = s => ease(s, 16, 30, 1.8, 2.1);
   walkway("north", halfN,
     S => [[-1.2, S(-31.2, 19.3)], [S(-16.55, 19.8), S(8.6, 22)], [S(12.35, 20), S(14.75, 19), Y.deck]],
     S => [[-1.2, S(-21.5, 19.4)], [S(-17.5, 19.7), S(8.8, 20.3)], [S(10.0, 20.2), S(13.0, 19.8), Y.deck]],
-    // The portal at the north-east entrance (2025-05-14): fillets of 1.3 m into the belly, rounded upright edges.
-    S => {
-      const a = S(-19.35, 19.6), b = S(-16.95, 19.8), R = 1.3, c = 0.22, at = [], hinge = Y.under - R;
-      for (let i = 0; i <= 18; i++) for (const [q, k] of [[a, -1], [b, 1]]) at.push(q + k * R * (1 - Math.sin(i / 18 * Math.PI / 2)));
-      // Between b and a few hundredths beyond, the section drops to the ground: the narrow sides of the leg.
-      for (const d of [0.0004, 0.0008, 0.0012, 0.0016, 0.002, 0.012, 0.03, 0.06, 0.1, 0.16, 0.22]) at.push(a + d, b - d);
-      return { at, leg: s => {
-        const d = Math.min(s - a, b - s);
-        if (d <= -R) return null;
-        if (d <= 0) return { b: hinge + R * Math.sqrt(1 - (1 + d / R) ** 2), inset: 0 };
-        return { b: Math.max(-0.25, hinge * (1 - d / 0.0018)), hinge, inset: d < c ? c - Math.sqrt(c * c - (c - d) ** 2) : 0 };
-      } };
+    true);
+  // The portal at the north-east entrance (2025-05-14): a leg under the outer edge of the walkway, flush with its side.
+  // A ball of radius R rolls round it and leaves the fillet between the leg, the belly and the curl of the edge.
+  {
+    const { S, line, half } = rings.north, a = S(-19.35, 19.6), b = S(-16.95, 19.8), R = 1.2, curl = 1.4, deep = 1.15, c = 0.24, k = 0.4, rim = [];
+    const side = (x0, y0, x1, y1, n) => { for (let i = 0; i < n; i++) rim.push([x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, (y1 - y0) / Math.hypot(x1 - x0, y1 - y0), -(x1 - x0) / Math.hypot(x1 - x0, y1 - y0)]); };
+    const corner = (x, y, from, n = 8, c = 0.24) => { for (let i = 0; i < n; i++) { const q = from + i / n * Math.PI / 2; rim.push([x + c * Math.cos(q), y + c * Math.sin(q), Math.cos(q), Math.sin(q)]); } };
+    // Plan: along the walkway and out from its middle, the latter counted from the outer face.
+    side(a + c, -deep, b - c, -deep, 6); corner(b - c, -deep + c, -Math.PI / 2); side(b, -deep + c, b, -k, 4); corner(b - k, -k, 0, 16, k);
+    side(b - k, 0, a + k, 0, 6); corner(a + k, -k, Math.PI / 2, 16, k); side(a, -k, a, -deep + c, 4); corner(a + c, -deep + c, Math.PI); rim.push(rim[0]);
+    const world = (s, o, y) => {
+      const p = line.reduce((u, v) => Math.abs(v.s - s) < Math.abs(u.s - s) ? v : u), d = s - p.s, w = half(p.s) + o + 0.004, turn = Math.sign((line[9].x - line[0].x) * line[0].nz - (line[9].z - line[0].z) * line[0].nx);
+      return [p.x + p.nx * w + d * p.nz * turn, y, p.z + p.nz * w - d * p.nx * turn];
+    };
+    const normals = [], rows = rim.map(([s, o, ns, no]) => {
+      const e = o + no * R + curl, y = e <= 0 ? Y.under - R : 5.9 - Math.sqrt(Math.max(0, (curl + R) ** 2 - e * e)), up = e <= 0 ? [0, 0, 1] : [0, -e / (curl + R), (5.9 - y) / (curl + R)];
+      const list = [[s, o, -0.2], [s, o, y - 0.35]], dirs = [[-ns, -no, 0], [-ns, -no, 0]];
+      const dot = Math.min(1, Math.max(-1, -no * up[1])), t = Math.acos(dot);
+      for (let i = 0; i <= 10; i++) {
+        const f = i / 10, [p, q] = t < 1e-3 ? [1 - f, f] : [Math.sin((1 - f) * t) / Math.sin(t), Math.sin(f * t) / Math.sin(t)], v = [-ns * p, -no * p + up[1] * q, up[2] * q];
+        list.push([s + ns * R + v[0] * R, o + no * R + v[1] * R, y + v[2] * R]); dirs.push(v);
+      }
+      normals.push(dirs); return list.map(([s, o, y]) => world(s, o, y));
     });
+    const g = loft(rows, rim.map(q => q[0] - a + 7.05)), n = g.attributes.normal, zero = world((a + b) / 2, 0, 0), ds = world((a + b) / 2 + 0.01, 0, 0).map((v, i) => (v - zero[i]) * 100), dn = world((a + b) / 2, 1, 0).map((v, i) => v - zero[i]);
+    normals.flat().forEach(([s, o, y], i) => { const v = [0, 1, 2].map(k => -(ds[k] * s + dn[k] * o) - (k === 1 ? y : 0)), l = Math.hypot(...v) || 1; n.setXYZ(i, v[0] / l, v[1] / l, v[2] / l); });
+    put(g, m.leg);
+    rings.north.sign = world(a + 0.95, 0.016, 2.15);
+  }
   const halfS = s => ease(s, 30, 46, 2.1, 1.8);
   walkway("south", halfS,
     (S, end) => [[S(13.6, -20.4), end + 1.2]],
     (S, end) => [[S(13, -20.4), S(10, -20.5), Y.deck], [S(8.8, -20.5), S(-17.5, -20)], [S(-21.5, -20), end + 1.2]]);
   walkway("link", () => 1.6, (S, end) => [[-1.2, end + 1.2]], (S, end) => [[-1.2, end + 1.2]]);
-  // End pieces: the closed nose, and the cut faces of the open ends.
-  {
-    const p = rings.north.line.at(-1), w = halfN(nLen);
-    put(loft([-1, 1].map(k => [4.5, 5.2, 6, 9, 9.4].map((y, i) => { const o = k * (w - [0.4, 0.05, 0, 0, 0.1][i]); return [p.x + p.nx * o, y, p.z + p.nz * o]; }))), m.lip);
-  }
   // The flared collar at the mouth of the concrete footbridge (south-west corner, 2025-08-27).
   {
     const p = rings.south.line[0], tx = p.nz, tz = -p.nx, rows = [];
@@ -262,7 +330,10 @@ window.buildTheHendersonPodium = function({ T, hk, groups, mats, math, shared })
         }
       });
       tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.repeat.set(0.95, 0.95);
-      return new T.MeshStandardMaterial({ map: tex, color: 0xc8bfb3, roughness: 0.75 });
+      const stone = new T.MeshStandardMaterial({ map: tex, color: 0xc4c3c1, roughness: 0.75 });
+      // The same grey on upright and flat faces: the warm light from the paving and the blue of the sky are held back.
+      hk.shader(stone, "hd-granite", "outgoingLight=mix(vec3(dot(outgoingLight,vec3(.3,.5,.2)))*vec3(1.012,1.,.972),outgoingLight,.25);");
+      return stone;
     })();
   }
 

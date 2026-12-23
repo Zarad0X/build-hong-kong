@@ -196,16 +196,23 @@ window.buildTheHendersonGroundLobby = function(ctx) {
       for (let k = 0; k <= 16; k++) { const a = k / 16 * Math.PI * 2 + Math.PI / 4, e = 0.42; row.push([x, Math.max(0.03, y + 0.35 + 1.05 * Math.sign(Math.sin(a)) * Math.abs(Math.sin(a)) ** e), z + 1.15 * Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** e]); }
       rows.push(row); us.push(f * 17);
     }
-    // Closed belly; the upper half of the tube is glass-sided at the foot.
-    put(loft(rows.map(r => r.slice(6, 15)), us), soffitTrim());
+    // Closed belly with end plates; the upper half of the tube is glass-sided at the foot.
+    const under = rows.map(r => r.slice(6, 15));
+    put(loft(under, us), soffitTrim());
+    for (const r of [under[0], under.at(-1)]) put(loft([r, r.map(([x, y, q]) => [x, Math.max(y, r[0][1]), q])]), soffitTrim());
     for (const dz of [-1.12, 1.12]) {
       put(loft(rows.map((r, i) => { const x = x0 + (x1 - x0) * i / 14, y = 0.05 + 9.0 * i / 14; return [[x, y + 0.2, z + dz], [x, Math.min(8.75, y + 1.25), z + dz]]; }), us), shared.glassRailMat, podium, false);
       put(bar(rows.map((r, i) => [x0 + (x1 - x0) * i / 14, Math.min(8.75, 0.05 + 9.0 * i / 14 + 1.28), z + dz]), 0.045), m.dark);
       put(loft(rows.map((r, i) => { const x = x0 + (x1 - x0) * i / 14, y = 0.05 + 9.0 * i / 14; return [[x, y + 0.24, z + dz * 0.93], [x, y + 0.3, z + dz * 0.93]]; })), m.glow, podium, false);
     }
-    const steps = [];
-    for (let i = 0; i < 40; i++) { const f = (i + 0.5) / 40; steps.push([x0 + (x1 - x0) * f, 0.13 + 9.0 * f, z - 0.55], [x0 + (x1 - x0) * f, 0.13 + 9.0 * f, z + 0.55]); }
-    many(new T.BoxGeometry(0.36, 0.2, 0.95), m.dark, steps);
+    // Two lanes of joined steps, treads and risers cut with fine grooves, between steel skirts.
+    const tread = shader("hd-step-garden", plain(0x2e2f31, 0.6, 0.2), `
+      float sx=hkPos.z*24.,sw=fwidth(sx);
+      outgoingLight=vec3(.055,.056,.06)*(.6+.9*step(.5,abs(inverseTransformDirection(normal,viewMatrix).y)))*(1.-.4*step(.5,fract(sx))*(1.-smoothstep(.2,.7,sw)));`);
+    const N = 40, run = (x1 - x0) / N, rise = 9 / N, line = Array.from({ length: N }, (_, i) => [[x0 + run * i, 0.06 + rise * i], [x0 + run * i, 0.06 + rise * (i + 1)]]).flat(); line.push([x1, 9.06]);
+    for (const o of [-0.55, 0.55]) { const lane = loft(line.map(([x, y]) => [[x, y, z + o - 0.475], [x, y, z + o + 0.475]])).toNonIndexed(); lane.computeVertexNormals(); put(lane, tread, podium, false); }
+    for (const list of [[[-0.08, 0.05], [-0.08, 0.42], [0.08, 0.42], [0.08, 0.05]], [[-1.02, 0], [-1.02, 0.42], [-1.15, 0.42]], [[1.02, 0], [1.02, 0.42], [1.15, 0.42]]])
+      put(loft([0, 1].map(f => list.flatMap(q => [q, q]).map(([o, y]) => [x0 + (x1 - x0) * f, y + 0.05 + 9 * f, z + o])), [0, 17]), soffitTrim());
     put(box(1.6, 0.03, 2.3, x0 - 0.7, 0.05, z), m.lip);
   }
   function soffitTrim() { return ctx.m.trim ??= steel("trim", 1.9, [1.6], { tint: [0.6, 0.585, 0.56] }); }

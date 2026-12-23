@@ -4,7 +4,8 @@ Queen's Road Central plaza (中環中心). The silhouettes were measured on the 
 File:HK Central The Center square pool May-2013.JPG and
 File:HK Central The Center 中環中心 square pool n OX sculpture Sep-2014.JPG:
 - deep barrel bodies whose belly hangs to knee height, a hump over the shoulders, a heavy brisket;
-- wedge-shaped heads: flat brow, straight nasal bridge, square muzzle, separate jaw and cheek;
+- wedge-shaped heads built from flat planes: square brow, hard-edged nasal bridge, square muzzle,
+  lidded eyes under an overhanging ridge, slanting nostrils;
 - crescent horns that leave the poll sideways, sweep up and close in again at the tips;
 - thick legs with clear elbows, knees, hocks and cloven hooves.
 The rear buffalo stands square with its head raised; the front one strides, looks back over its right
@@ -29,7 +30,7 @@ from export_mesh import write_mesh
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
-STEP = 0.0125
+STEP = 0.009
 TARGET = 6500          # triangles per buffalo
 V = lambda *p: np.array(p, dtype=np.float32)
 
@@ -86,6 +87,15 @@ class Field:
         u = b - a
         t = np.clip(((x - a[0]) * u[0] + (y - a[1]) * u[1] + (z - a[2]) * u[2]) / max(float(u @ u), 1e-8), 0, 1)
         e = np.sqrt((x - a[0] - t * u[0]) ** 2 + (y - a[1] - t * u[1]) ** 2 + (z - a[2] - t * u[2]) ** 2) - (ra + (rb - ra) * t)
+        self._join(s, e, k, cut)
+
+    def box(self, c, half, m, rnd, k=0.02, cut=False):
+        """Box with rounded edges, for the flat planes of the skull."""
+        c, half = V(*c), V(*half)
+        s, x, y, z = self._box(c - np.linalg.norm(half), c + np.linalg.norm(half), k + 0.06)
+        x, y, z = x - c[0], y - c[1], z - c[2]
+        q = [np.abs(m[0, i] * x + m[1, i] * y + m[2, i] * z) - (half[i] - rnd) for i in range(3)]
+        e = np.sqrt(sum(np.maximum(v, 0) ** 2 for v in q)) + np.minimum(np.maximum(np.maximum(q[0], q[1]), q[2]), 0) - rnd
         self._join(s, e, k, cut)
 
     def sample(self, p):
@@ -154,23 +164,25 @@ def head(f, poll, yaw, pitch, horn_roll=0.0, size=1.18):
     ell = lambda c, r, k, cut=False: f.ell(at(*c), tuple(v * size for v in r), m, k, cut)
     cone = lambda a, b, ra, rb, k, cut=False: f.cone(at(*a), at(*b), ra * size, rb * size, k, cut)
     f.face = at(0, -0.06, 0.36)
-    ell((0, -0.04, 0.02), (0.135, 0.14, 0.15), 0.05)                                   # cranium
-    ell((0, 0.055, 0.045), (0.112, 0.055, 0.125), 0.025)                               # flat brow and its curls
-    cone((0, -0.02, 0.13), (0, -0.05, 0.40), 0.106, 0.084, 0.03)                       # nasal bridge
-    ell((0, 0.034, 0.27), (0.042, 0.032, 0.17), 0.025)                                 # ridge along it
-    cone((-0.05, -0.062, 0.45), (0.05, -0.062, 0.45), 0.082, 0.082, 0.025)             # muzzle pad, broad and blunt
-    cone((0, -0.155, 0.06), (0, -0.155, 0.40), 0.088, 0.066, 0.04)                     # lower jaw
-    ell((0, -0.172, 0.435), (0.08, 0.042, 0.075), 0.02)                                # chin
+    f.eyes = [at(s * 0.097, -0.030, 0.180) for s in (-1, 1)]                           # balls set into the sockets after decimating
+    slab = lambda c, h, t, rnd, k, cut=False: f.box(at(*c), tuple(v * size for v in h), m @ rot(*t), rnd * size, k, cut)
+    ell((0, -0.04, 0.02), (0.132, 0.135, 0.15), 0.05)                                  # cranium
+    slab((0, 0.026, 0.07), (0.092, 0.050, 0.10), (0, 0.10), 0.034, 0.035)              # flat brow, square at the temples
+    cone((0, -0.045, 0.13), (0, -0.066, 0.42), 0.106, 0.080, 0.03)                     # sides of the face
+    slab((0, -0.022, 0.28), (0.050, 0.055, 0.17), (0, 0.09), 0.016, 0.035)             # nasal bridge: a flat strip
+    slab((0, -0.074, 0.452), (0.084, 0.060, 0.062), (0, 0.16), 0.034, 0.03)            # muzzle, broad and square
+    cone((0, -0.155, 0.06), (0, -0.155, 0.40), 0.086, 0.062, 0.035)                    # lower jaw
+    slab((0, -0.168, 0.432), (0.066, 0.034, 0.066), (0, 0.0), 0.028, 0.02)             # chin
     for s in (-1, 1):
-        ell((s * 0.088, -0.11, 0.09), (0.056, 0.11, 0.125), 0.025)                     # cheek
-        ell((s * 0.104, 0.022, 0.155), (0.036, 0.026, 0.07), 0.035)                    # brow ridge
-        ell((s * 0.092, -0.06, 0.25), (0.03, 0.024, 0.08), 0.025)                      # cheekbone
-        ell((s * 0.14, -0.022, 0.172), (0.03, 0.03, 0.05), 0.014, True)                # socket
-        ell((s * 0.112, -0.022, 0.172), (0.028, 0.024, 0.034), 0.004)                  # eye
-        ell((s * 0.066, -0.03, 0.497), (0.038, 0.036, 0.042), 0.03)                    # nostril wing
-        ell((s * 0.078, -0.03, 0.54), (0.026, 0.02, 0.034), 0.008, True)              # nostril
-        cone((s * 0.112, -0.142, 0.36), (s * 0.085, -0.136, 0.50), 0.008, 0.012, 0.01, True)   # mouth
-    cone((-0.08, -0.136, 0.525), (0.08, -0.136, 0.528), 0.012, 0.012, 0.01, True)
+        ell((s * 0.088, -0.11, 0.09), (0.054, 0.11, 0.125), 0.03)                      # cheek
+        slab((s * 0.088, 0.014, 0.150), (0.032, 0.022, 0.055), (s * -0.18, 0.16), 0.014, 0.028)   # brow ridge, overhanging the eye
+        cone((s * 0.100, -0.070, 0.19), (s * 0.078, -0.082, 0.33), 0.022, 0.012, 0.035)           # cheekbone, dying out towards the muzzle
+        ell((s * 0.140, -0.030, 0.180), (0.034, 0.026, 0.042), 0.014, True)            # socket
+        cone((s * 0.116, -0.004, 0.145), (s * 0.108, 0.000, 0.215), 0.014, 0.012, 0.014)           # upper lid, straight and heavy
+        ell((s * 0.060, -0.046, 0.496), (0.030, 0.028, 0.028), 0.022)                  # nostril wing
+        cone((s * 0.054, -0.052, 0.530), (s * 0.088, -0.036, 0.508), 0.014, 0.007, 0.006, True)    # nostril, a slanting comma
+        cone((s * 0.100, -0.137, 0.36), (s * 0.086, -0.137, 0.51), 0.007, 0.009, 0.008, True)      # mouth
+    cone((-0.08, -0.137, 0.512), (0.08, -0.137, 0.512), 0.009, 0.009, 0.008, True)
     # Crescent horns and drooping ears follow the turn of the head but stay upright.
     h = rot(yaw, pitch * 0.25, horn_roll)
     q0 = p0 + m @ V(0, 0.01, -0.01)
@@ -269,6 +281,7 @@ def build(pose, seed, x, z, yaw):
     keep_head = pts[:, 1] > 1.12
     keep_head &= pts[:, 2] > 0.25
     face = keep_head & (np.linalg.norm(pts - f.face, axis=1) < 0.27)
+    eyes = np.min([np.linalg.norm(pts - e, axis=1) for e in f.eyes], axis=0) < 0.062
     pts = pts @ m.T + V(x, 0, z)
     me = bpy.data.meshes.new("buffalo")
     # Three.js (x, y up, z) -> Blender (x, -z, y); OpenVDB winds inwards for a mesh.
@@ -304,17 +317,19 @@ def build(pose, seed, x, z, yaw):
     bmesh.ops.delete(bm, geom=drop, context='VERTS')      # tiny closed pockets inside the union
     mask = bm.verts.layers.int.new("head")
     for i, v in enumerate(list(bm.verts)):
-        v[mask] = int(keep_head[v.index]) + int(face[v.index])
+        v[mask] = 3 if eyes[v.index] else int(keep_head[v.index]) + int(face[v.index])
     bm.verts.index_update()
     head_ids = [v.index for v in bm.verts if v[mask] == 1]
     face_ids = [v.index for v in bm.verts if v[mask] == 2]
+    eye_ids = [v.index for v in bm.verts if v[mask] == 3]
     bm.verts.layers.int.remove(mask)
     bm.to_mesh(me)
     bm.free()
     group = ob.vertex_groups.new(name="head")
     group.add(list(range(len(me.vertices))), 1.0, 'REPLACE')
-    group.add(head_ids, 0.55, 'REPLACE')
-    group.add(face_ids, 0.3, 'REPLACE')          # collapsed later than the body
+    group.add(head_ids, 0.45, 'REPLACE')
+    group.add(face_ids, 0.08, 'REPLACE')          # collapsed later than the body
+    group.add(eye_ids, 0.012, 'REPLACE')
     dec = ob.modifiers.new("decimate", 'DECIMATE')
     dec.vertex_group = "head"
     dec.vertex_group_factor = 1.0
@@ -329,13 +344,29 @@ def build(pose, seed, x, z, yaw):
     out.shade_smooth()
     out.normals_split_custom_set_from_vertices([(a, -c, b) for a, b, c in n.tolist()])
     bpy.data.objects.remove(ob)
+    near = sum(1 for p in out.polygons if min(np.linalg.norm((np.array([p.center[0], p.center[2], -p.center[1]]) - V(x, 0, z)) @ m - e) for e in f.eyes) < 0.075)
+    print("triangles round the eyes", near)
     print("buffalo", len(me.polygons), "->", len(out.polygons))
-    return out
+    out.materials.clear()
+    return out, [V(x, 0, z) + m @ e for e in f.eyes]
+
+
+def eyeball(c, r=0.031):
+    """A smooth ball: the field's grid is too coarse for something this small."""
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=2, radius=r)
+    bmesh.ops.translate(bm, vec=(float(c[0]), -float(c[2]), float(c[1])), verts=bm.verts[:])
+    me = bpy.data.meshes.new("eye")
+    bm.to_mesh(me)
+    bm.free()
+    me.shade_smooth()
+    me.normals_split_custom_set_from_vertices([tuple(v.normal) for v in me.vertices])
+    return me
 
 
 pair = [build(front, 5, 0.12, 1.0, 0.0), build(rear, 9, -0.16, -0.92, 0.0)]
 objs = []
-for me in pair:
+for me in [body for body, _ in pair] + [eyeball(c) for _, eyes in pair for c in eyes]:
     ob = bpy.data.objects.new("buffalo", me)
     bpy.context.collection.objects.link(ob)
     objs.append(ob)

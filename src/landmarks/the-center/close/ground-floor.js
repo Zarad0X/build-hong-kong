@@ -248,61 +248,33 @@ window.buildTheCenterGroundFloor = function(ctx) {
   const brushedMat = new T.MeshStandardMaterial({ color: 0xc9cfd3, roughness: 0.32, metalness: 0.55, ...env(0.8) });
   hk.satin(brushedMat, 0.38);
 
-  // Leaves: clumps of small oval leaves on a transparent card. One card is about half a metre.
-  function leafCard(seed, palette, leafLen = 11, count = 34) {
-    return hk.canvas(128, 128, (c, w, h) => {
-      const r = hk.rng(seed);
-      c.clearRect(0, 0, w, h);
-      for (let i = 0; i < count; i++) {
-        const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 46;
-        const x = 64 + Math.cos(a) * d, y = 64 + Math.sin(a) * d;
-        c.save(); c.translate(x, y); c.rotate(r() * Math.PI * 2);
-        c.fillStyle = palette[Math.floor(r() * palette.length)];
-        c.beginPath(); c.ellipse(0, 0, leafLen * (0.7 + r() * 0.5), leafLen * 0.42, 0, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = "rgba(20,40,16,0.35)"; c.lineWidth = 0.8;
-        c.beginPath(); c.moveTo(-leafLen * 0.7, 0); c.lineTo(leafLen * 0.7, 0); c.stroke();
-        c.restore();
-      }
-    });
-  }
-  const ficusCard = leafCard(77, ["#2f5a24", "#3b6c2b", "#4a7d33", "#2a4f20", "#5b8c3c"]);
-  const bambooCard = leafCard(91, ["#58803a", "#6b9444", "#4b7230", "#7aa24f"], 15, 24);
-  const leafMat = new T.MeshStandardMaterial({ map: ficusCard, alphaTest: 0.45, side: T.DoubleSide, roughness: 0.8 });
-  const bambooLeafMat = new T.MeshStandardMaterial({ map: bambooCard, alphaTest: 0.45, side: T.DoubleSide, roughness: 0.8 });
-  // Dense crown volume behind the cards: lighter on top, shadowed beneath, speckled with leaves.
-  const crownTex = hk.canvas(256, 256, (c, w, h) => {
-    const r = hk.rng(313);
-    const g = c.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, "#5a8a3c"); g.addColorStop(0.5, "#3c6a2c"); g.addColorStop(1, "#1d3416");
-    c.fillStyle = g; c.fillRect(0, 0, w, h);
-    for (let i = 0; i < 2600; i++) {
-      const y = r() * h, k = 1 - y / h;
-      c.fillStyle = r() < 0.5 ? `rgba(${90 + 60 * k},${130 + 50 * k},${60 + 30 * k},0.55)` : "rgba(18,36,14,0.45)";
-      c.beginPath(); c.ellipse(r() * w, y, 2.6, 1.3, r() * 3, 0, Math.PI * 2); c.fill();
+  // Garden, island and lobby planting: crisp leaf cards, see close/planting.js.
+  const plants = window.buildTheCenterPlanting(ctx);
+  // Pink azaleas of the lobby's gold pots: small cards of petals and leaves.
+  const cardGeo = new T.PlaneGeometry(0.31, 0.31);
+  const azalea = hk.canvas(256, 256, (c, w, h) => {
+    const r = hk.rng(505), tones = ["#e79aa9", "#f0b3bd", "#d97f92", "#4f7a3a", "#3f6a30"];
+    c.clearRect(0, 0, w, h);
+    for (let i = 0; i < 60; i++) {
+      const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 96, l = 13 + r() * 9;
+      c.save(); c.translate(128 + Math.cos(a) * d, 128 + Math.sin(a) * d); c.rotate(r() * 7);
+      c.fillStyle = tones[Math.floor(r() * 5)];
+      c.beginPath(); c.moveTo(-l, 0); c.quadraticCurveTo(0, -l * 0.8, l, 0); c.quadraticCurveTo(0, l * 0.8, -l, 0); c.fill();
+      c.restore();
     }
   });
-  const crownMat = new T.MeshStandardMaterial({ map: crownTex, roughness: 0.9 });
-  const barkMat = new T.MeshStandardMaterial({ color: 0x8e877b, roughness: 0.92 });
-  hk.weathered(barkMat, 1.0, 0.6);
-
-  // Leaf cards scattered over an ellipsoid crown, facing out with some tilt.
-  const cardGeo = new T.PlaneGeometry(0.62, 0.62);
-  function crownCards(rows, cx, cy, cz, rx, ry, rz, n, seed, scale = 1) {
+  function azaleaCards(rows, cx, cy, cz, rx, ry, n, seed) {
     const r = hk.rng(seed);
     for (let i = 0; i < n; i++) {
-      const u = r() * 2 - 1, a = r() * Math.PI * 2, s = Math.sqrt(1 - u * u);
-      const nx = s * Math.cos(a), ny = u * 0.92 + 0.05, nz = s * Math.sin(a);
-      const k = 0.96 + r() * 0.12;
-      rows.push([cx + nx * rx * k, cy + ny * ry * k, cz + nz * rz * k, Math.atan2(nx, nz) + (r() - 0.5) * 0.9,
-        scale * (0.8 + r() * 0.5), scale * (0.8 + r() * 0.5), 1, (r() - 0.5) * 1.2 - ny * 0.9, (r() - 0.5) * 0.8]);
+      const u = r() * 2 - 1, a = r() * Math.PI * 2, q = Math.sqrt(1 - u * u), nx = q * Math.cos(a), nz = q * Math.sin(a), k = 0.8 + r() * 0.5;
+      rows.push([cx + nx * rx, cy + u * ry, cz + nz * rx, Math.atan2(nx, nz) + (r() - 0.5) * 0.9, k, k, 1, (r() - 0.5) * 1.2 - u * 0.9, (r() - 0.5) * 0.8]);
     }
   }
-  // Trunks from a base point to a top point, as rows for a unit cylinder.
+  // Rods from a base point to a top point, as rows for a unit cylinder.
   function stem(rows, x0, y0, z0, x1, y1, z1, r0) {
     _v.set(x1 - x0, y1 - y0, z1 - z0);
     const len = _v.length();
     _q.setFromUnitVectors(_up, _v.normalize());
-    _d.quaternion.copy(_q);
     const e = new T.Euler().setFromQuaternion(_q, "XYZ");
     rows.push([(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, e.y, r0, len, r0, e.x, e.z]);
   }
@@ -468,9 +440,8 @@ window.buildTheCenterGroundFloor = function(ctx) {
   const potGold = new T.MeshStandardMaterial({ color: 0xb98f46, roughness: 0.3, metalness: 0.6, ...env(0.7) });
   const goldPots = [[6.9, 11.9], [4.0, 3.2], [4.7, 3.4]];
   inst(new T.CylinderGeometry(0.24, 0.17, 0.5, 18), potGold, goldPots.map(([x, z]) => [x, 0.26, z]), podium);
-  const azalea = leafCard(505, ["#e79aa9", "#f0b3bd", "#d97f92", "#4f7a3a", "#3f6a30"], 9, 46);
   const azaleaRows = [];
-  goldPots.forEach(([x, z], i) => crownCards(azaleaRows, x, 0.68, z, 0.24, 0.2, 0.24, 16, 40 + i, 0.5));
+  goldPots.forEach(([x, z], i) => azaleaCards(azaleaRows, x, 0.68, z, 0.24, 0.2, 22, 40 + i));
   inst(cardGeo, new T.MeshStandardMaterial({ map: azalea, alphaTest: 0.45, side: T.DoubleSide, roughness: 0.8 }), azaleaRows, podium);
 
   // Concierge counter of white veined stone with backlit lettering, tropical planting on top and an
@@ -517,9 +488,7 @@ window.buildTheCenterGroundFloor = function(ctx) {
     for (let x = 0; x < w; x += 128) c.fillRect(x, 0, 2, h);
   });
   mesh(podium, new T.PlaneGeometry(8.6, CEIL), new T.MeshBasicMaterial({ map: etched, color: 0x9fa3a5, side: T.DoubleSide }), 16.2, CEIL / 2, 5.4, -1.1);
-  const plantRows = [];
-  for (let i = 0; i < 7; i++) crownCards(plantRows, 11.5 + i * 0.32, 1.75 + (i % 3) * 0.3, 5.3 + i * 0.3, 0.45, 0.55, 0.45, 14, 900 + i, 1.0);
-  inst(cardGeo, leafMat, plantRows, podium);
+  for (let i = 0; i < 4; i++) plants.shrub(podium, 900 + i, 11.6 + i * 0.6, 1.2, 5.4 + i * 0.55, 0.45, 0.75 + (i % 2) * 0.25, { cards: 44, size: 0.42, core: false });
 
   // Two pairs of escalators at the garden side, rising west to the first floor: polished cladding,
   // clear balustrades, black handrails looping at the foot.
@@ -555,18 +524,7 @@ window.buildTheCenterGroundFloor = function(ctx) {
     }
   }
   // Bamboo planted beyond the escalators, against the garden glass.
-  const caneRows = [], bLeafRows = [];
-  {
-    const r = hk.rng(3131);
-    for (let i = 0; i < 18; i++) {
-      const x = -13.4 - r() * 1.6, z = 3.5 + r() * 9.5, hgt = 2.4 + r() * 1.0;
-      caneRows.push([x, hgt / 2, z, 0, 1, hgt, 1, (r() - 0.5) * 0.1, (r() - 0.5) * 0.1]);
-      crownCards(bLeafRows, x, hgt * 0.65, z, 0.45, hgt * 0.36, 0.45, 9, 5000 + i, 0.9);
-    }
-  }
-  const caneMat = new T.MeshStandardMaterial({ color: 0x6f8f3e, roughness: 0.55 });
-  inst(new T.CylinderGeometry(0.025, 0.035, 1, 6), caneMat, caneRows, podium);
-  inst(cardGeo, bambooLeafMat, bLeafRows, podium);
+  for (let i = 0; i < 5; i++) plants.bamboo(podium, 5000 + i, -14.2 - (i % 2) * 0.7, 0.05, 4.2 + i * 2.1, 2.9 + (i % 3) * 0.25, 0.85, 110, 8);
 
   // =========================================================================
   // 2. QUEEN'S ROAD PORCH (2022-08 photograph from the plaza): an 11.2 m high dark recess between the
@@ -752,21 +710,40 @@ window.buildTheCenterGroundFloor = function(ctx) {
     outgoingLight=diffuseColor.rgb*(.55+.75*max(wn.y,0.))*(.5+.5*min(dot(outgoingLight,vec3(4.)),1.))*mix(.3,1.,hkStrength)
       +mir*(.05+.35*pow(1.-abs(dot(ray,wn)),3.))*hkStrength;
   `, streetUniforms(), STREET);
-  const ringMat = new T.MeshStandardMaterial({ color: 0x8e9192, roughness: 0.45 });
+  // Coping and island discs: pale beige-grey granite; the drum below is mid-grey, speckled light and
+  // dark and polished (2013-05, 2014-09).
+  const ringMat = new T.MeshStandardMaterial({ color: 0x8d8c84, roughness: 0.5 });
   hk.masonry(ringMat, 1.2, 0.6, 1);
-  const islandMat = new T.MeshStandardMaterial({ color: 0x5c625f, roughness: 0.45 });
-  hk.masonry(islandMat, 1.2, 0.6, 1);
+  const saltPepper = hk.canvas(1024, 512, (c, w, h) => {
+    const r = hk.rng(6767);
+    c.fillStyle = "#5c6159"; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 60000; i++) {
+      const k = r(), q = 0.9 + r() * 1.9;
+      c.fillStyle = k < 0.5 ? "#383d37" : k < 0.8 ? "#757a71" : k < 0.95 ? "#9a9e94" : "#c4c7bc";
+      c.beginPath(); c.ellipse(r() * w, r() * h, q, q * (0.5 + r() * 0.5), r() * 3, 0, Math.PI * 2); c.fill();
+    }
+    c.fillStyle = "#20231f"; c.fillRect(0, 0, 5, h);
+  });
+  saltPepper.wrapS = saltPepper.wrapT = T.RepeatWrapping;
+  const drumTex = saltPepper.clone(); drumTex.needsUpdate = true; drumTex.repeat.set(11, 1);
+  const drumMat = new T.MeshStandardMaterial({ map: drumTex, roughness: 0.6 });
+  hk.shader(drumMat, "tc-drum-v1", `
+    vec3 wn=tcAxis(inverseTransformDirection(normal,viewMatrix)),ray=tcRay();
+    float f=pow(1.-abs(dot(ray,wn)),4.);
+    outgoingLight=(diffuseColor.rgb*(.62+.5*min(dot(outgoingLight,vec3(1.)),1.))*(.72+.28*smoothstep(.3,1.3,hkPos.y))
+      +tcStreet(hkPos,reflect(ray,wn))*(.05+.5*f))*mix(.3,1.,hkStrength);
+  `, streetUniforms(), STREET);
   const rim = new T.Mesh(rimGeo, rimMat);
   rim.position.y = 0.06;
   rim.castShadow = rim.receiveShadow = true;
   ground.add(rim);
   // Drum plinth (dark polished granite), a step ring at the water line and a pale coping.
   const BX = 17.6, BZ = 41.2, SX = 2.25, SZ = 3.6, TOP = 1.32;
-  const drum = new T.Mesh(new T.CylinderGeometry(1, 1, TOP - 0.3, 56), mats.darkGraniteMat);
+  const drum = new T.Mesh(new T.CylinderGeometry(1, 1, TOP - 0.3, 56), drumMat);
   drum.scale.set(SX, 1, SZ);
   drum.position.set(BX, 0.3 + (TOP - 0.3) / 2, BZ);
   drum.castShadow = drum.receiveShadow = true;
-  const stepRing = new T.Mesh(new T.CylinderGeometry(1, 1, 0.42, 56), mats.darkGraniteMat);
+  const stepRing = new T.Mesh(new T.CylinderGeometry(1, 1, 0.42, 56), rimMat);
   stepRing.scale.set(SX + 0.4, 1, SZ + 0.4);
   stepRing.position.set(BX, 0.27, BZ);
   const coping = new T.Mesh(new T.CylinderGeometry(1, 1, 0.08, 56), ringMat);
@@ -780,30 +757,44 @@ window.buildTheCenterGroundFloor = function(ctx) {
   let bullGeo = null;
   const bullYaw = -Math.PI * 0.06, bullScale = 1.5;
   if (typeof window.theCenterBronzeBulls === "function") {
-    // Cast bronze: near-black brown in the hollows, golden where hands and rain have rubbed it, with
-    // hammer marks. The dents tilt the normal, so sky and street break up over them.
-    const bronzeMat = new T.MeshStandardMaterial({ color: 0x5a4330, roughness: 0.45, metalness: 0.7 });
-    hk.shader(bronzeMat, "tc-bronze-v3", `
+    // Cast bronze (2013-05, 2014-09): deep brown close to black, one even patina, with a dull shine only
+    // where edges have been rubbed. The rubbing follows the relief: convex edges are found on the mesh
+    // below and carried in the vertex colour.
+    const bronzeMat = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45, metalness: 0.7, vertexColors: true });
+    hk.shader(bronzeMat, "tc-bronze-v5", `
       vec3 bn=tcAxis(inverseTransformDirection(normal,viewMatrix)),ray=tcRay();
-      // Two skewed planes, so the dents never line up with the body's axes.
       vec2 pa=mat2(.8,.6,-.6,.8)*(hkPos.zy+hkPos.x*vec2(.7,.5)),pb=mat2(.5,-.87,.87,.5)*(hkPos.zy+hkPos.x*vec2(-.6,.8));
-      vec3 d1=vec3(tcValue(pa*5.),tcValue(pb*5.4+4.),tcValue(pa*4.6+18.))-.5;
-      vec3 d2=vec3(tcValue(pb*15.),tcValue(pa*17.+2.),tcValue(pb*16.+5.))-.5;
-      vec3 dn=normalize(bn+d1*.55+d2*.42);
-      float cav=smoothstep(-.4,.4,d1.x+d1.y+d2.z*.8);
-      float rub=smoothstep(.2,.95,dn.y)*.35+smoothstep(.4,.85,tcValue(pa*1.7+3.))*.45;
-      vec3 base=mix(vec3(.050,.032,.021),vec3(.17,.092,.040),rub*(.45+.55*cav));
+      vec3 d1=vec3(tcValue(pa*6.),tcValue(pb*6.4+4.),tcValue(pa*5.6+18.))-.5;
+      vec3 d2=vec3(tcValue(pb*21.),tcValue(pa*23.+2.),tcValue(pb*22.+5.))-.5;
+      vec3 dn=normalize(bn+d1*.24+d2*.16);
+      float edge=smoothstep(.52,.86,vColor.r)*(1.-.85*smoothstep(.93,.985,vColor.r)),hollow=smoothstep(.48,.2,vColor.r);
+      float rub=clamp(edge*.55+smoothstep(.55,1.,bn.y)*.18+(tcValue(pa*1.3+3.)-.5)*.16,0.,1.);
+      vec3 base=mix(vec3(.034,.0225,.0155),vec3(.115,.066,.033),rub)*(1.-.45*hollow);
       vec3 key=normalize(vec3(-.55,.75,.35));
       float dif=pow(max(dot(dn,key)*.5+.5,0.),2.2);
-      // Broad sky-and-ground reflection: sharp building edges would scribble over the dents.
       vec3 r1=reflect(ray,dn);
-      vec3 mir=mix(vec3(.13,.115,.10),vec3(.72,.78,.84),smoothstep(-.15,.75,r1.y));
-      float spec=pow(max(dot(r1,key),0.),14.)*.9;
-      vec3 metal=mix(vec3(.26,.19,.14),vec3(.48,.32,.17),rub);
+      vec3 mir=mix(vec3(.10,.09,.08),vec3(.72,.76,.80),smoothstep(-.05,.85,r1.y));
+      float spec=pow(max(dot(r1,key),0.),22.)*.45;
+      vec3 metal=mix(vec3(.21,.165,.13),vec3(.44,.31,.19),rub);
       float lit=min(dot(outgoingLight,vec3(1.)),.5);
-      outgoingLight=(base*dif*2.1+(mir*.30+spec)*metal*(.35+.65*cav))*(.72+.56*lit)*mix(.3,1.,hkStrength);
+      outgoingLight=(base*dif*2.1+(mir*.27+spec)*metal*(1.-.55*hollow))*(.72+.56*lit)*mix(.3,1.,hkStrength);
     `, streetUniforms(), STREET);
     bullGeo = window.theCenterBronzeBulls(T);
+    {
+      // Mean bend of the surface along the edges at every vertex: above .5 convex, below hollow.
+      const P = bullGeo.attributes.position, N = bullGeo.attributes.normal, I = bullGeo.index, n = P.count;
+      const a = new T.Vector3(), b = new T.Vector3(), link = Array.from({ length: n }, () => new Set());
+      for (let i = 0; i < I.count; i += 3) for (let k = 0; k < 3; k++) { const u = I.getX(i + k), v = I.getX(i + (k + 1) % 3); link[u].add(v); link[v].add(u); }
+      let bend = Array.from({ length: n }, (_, i) => {
+        let t = 0;
+        for (const j of link[i]) { a.fromBufferAttribute(P, j).sub(b.fromBufferAttribute(P, i)); const l = a.length() || 1; t -= a.dot(b.fromBufferAttribute(N, i)) / (l * l); }
+        return t / Math.max(1, link[i].size);
+      });
+      bend = bend.map((v, i) => { let t = v * 2, w = 2; for (const j of link[i]) { t += bend[j]; w++; } return t / w; });
+      const col = new Float32Array(n * 3);
+      bend.forEach((v, i) => col.fill(0.5 + 0.5 * Math.tanh((v - 1.2) / 7), i * 3, i * 3 + 3));
+      bullGeo.setAttribute("color", new T.BufferAttribute(col, 3));
+    }
     const bulls = new T.Mesh(bullGeo, bronzeMat);
     bulls.position.set(BX, TOP, BZ);
     bulls.rotation.y = bullYaw;
@@ -814,7 +805,7 @@ window.buildTheCenterGroundFloor = function(ctx) {
   const mirrorTex = hk.canvas(1024, 512, (c, w, h) => {
     c.clearRect(0, 0, w, h);
     const X = z => ((z - MIR.z0) / MIR.w) * w, Y = y => h - (y / MIR.h) * h;
-    c.fillStyle = "#2e3231"; c.fillRect(X(BZ - SZ), Y(TOP - 0.06), X(BZ + SZ) - X(BZ - SZ), h);
+    c.fillStyle = "#53574f"; c.fillRect(X(BZ - SZ), Y(TOP - 0.06), X(BZ + SZ) - X(BZ - SZ), h);
     c.fillStyle = "#8f918c"; c.fillRect(X(BZ - SZ - 0.06), Y(TOP + 0.02), X(BZ + SZ) - X(BZ - SZ) + 6, 9);
     c.fillStyle = "#1c1f1e"; for (let z = -2.4; z < 3; z += 1.6) c.fillRect(X(BZ + z), Y(TOP - 0.06), 2, h);
     if (!bullGeo) return;
@@ -827,7 +818,7 @@ window.buildTheCenterGroundFloor = function(ctx) {
     }
     tris.sort((p, q) => q[0] - p[0]);
     for (const [, i, k] of tris) {
-      c.fillStyle = c.strokeStyle = `rgb(${120 * k | 0},${84 * k | 0},${56 * k | 0})`;
+      c.fillStyle = c.strokeStyle = `rgb(${88 * k | 0},${66 * k | 0},${50 * k | 0})`;
       c.beginPath();
       for (let j = 0; j < 3; j++) {
         const v = I.getX(i + j);
@@ -843,7 +834,7 @@ window.buildTheCenterGroundFloor = function(ctx) {
   // Still water over the speckled floor. Every pixel follows its mirrored ray to the hedge islands,
   // the plinth and buffalo, the blue screen behind them, and then the street.
   const waterMat = new T.MeshStandardMaterial({ color: 0x24443c, roughness: 0.1 });
-  hk.shader(waterMat, "tc-water-v1", `
+  hk.shader(waterMat, "tc-water-v2", `
     vec3 ray=tcRay();
     vec2 p=hkPos.xz;
     vec2 rip=vec2(tcValue(p*vec2(2.1,5.)+3.),tcValue(p*vec2(5.,2.3)+7.))-.5;
@@ -875,8 +866,8 @@ window.buildTheCenterGroundFloor = function(ctx) {
       }
     }
     for(int i=0;i<2;i++){
-      vec4 k=i==0?vec4(13.4,.5,38.,1.17):vec4(13.2,.5,44.6,1.08);
-      vec3 q=vec3(1./k.w,1./.75,1./k.w),o=(hkPos-k.xyz)*q,v=r*q;
+      vec4 k=i==0?vec4(13.3,.62,40.9,.92):vec4(13.9,.62,45.1,.92);
+      vec3 q=vec3(1./k.w,1./.72,1./k.w),o=(hkPos-k.xyz)*q,v=r*q;
       float A=dot(v,v),B=dot(o,v),D=B*B-A*(dot(o,o)-1.);
       if(D>0.&&-B>0.){vec3 s=hkPos+r*(-B-sqrt(D))/A;c=vec3(.045,.10,.025)*(.5+1.1*tcValue(s.zy*14.))*(.6+s.y);}
     }
@@ -896,21 +887,28 @@ window.buildTheCenterGroundFloor = function(ctx) {
   }
   inst(new T.BoxGeometry(0.26, 0.13, 0.2), brushedMat, spotRows, ground);
 
-  // Hedge islands: a granite ring with a rounded lip, a clipped dome of small-leaved shrubs.
-  const domeGeo = new T.SphereGeometry(1, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2);
-  const ringWall = new T.CylinderGeometry(1, 1, 0.5, 40, 1, true);
+  // Planted islands (2014-09): a rounded, mossy lip holds the water back from a sunken moat; inside it a
+  // pale granite disc carries a low clipped hedge round taller large-leaved shrubs.
   const lipGeo = new T.TorusGeometry(1, 0.1, 8, 40);
   lipGeo.rotateX(Math.PI / 2);
-  const islandCards = [];
-  for (const [ix, iz, ir] of [[13.4, 38.0, 1.3], [13.2, 44.6, 1.2]]) {
-    const wall = new T.Mesh(ringWall, islandMat); wall.scale.set(ir, 1, ir); wall.position.set(ix, 0.3, iz);
-    const lip = new T.Mesh(lipGeo, islandMat); lip.scale.set(ir, 1, ir); lip.position.set(ix, 0.56, iz);
-    const dome = new T.Mesh(domeGeo, crownMat); dome.scale.set(ir * 0.9, 0.62, ir * 0.9); dome.position.set(ix, 0.5, iz);
-    dome.castShadow = true;
-    ground.add(wall, lip, dome);
-    crownCards(islandCards, ix, 0.62, iz, ir * 0.86, 0.48, ir * 0.86, 50, Math.round(ix * 100 + iz), 0.55);
-  }
-  inst(cardGeo, leafMat, islandCards, ground);
+  const wellGeo = new T.CylinderGeometry(1, 1, 0.3, 40, 1, true), discGeo = new T.CylinderGeometry(1, 1, 0.07, 40), footGeo = new T.CylinderGeometry(1, 1, 0.3, 40, 1, true);
+  const moatGeo = new T.CircleGeometry(1, 40);
+  moatGeo.rotateX(-Math.PI / 2);
+  const moatMat = new T.MeshStandardMaterial({ color: 0x11160f, roughness: 0.6 });
+  const IR = 1.2;
+  [[13.3, 40.9], [13.9, 45.1]].forEach(([ix, iz], i) => {
+    const part = (geo, mat, rad, y, sy = 1) => { const m = new T.Mesh(geo, mat); m.scale.set(rad, sy, rad); m.position.set(ix, y, iz); m.receiveShadow = true; ground.add(m); };
+    part(wellGeo, rimMat, IR + 0.06, 0.32);
+    part(lipGeo, rimMat, IR, 0.44);
+    part(moatGeo, moatMat, IR, 0.41);
+    part(footGeo, drumMat, IR * 0.76, 0.46);
+    part(discGeo, ringMat, IR * 0.79, 0.63);
+    part(discGeo, plants.soilMat, IR * 0.6, 0.67);
+    const rr = (x, z) => Math.hypot(x - ix, z - iz) / IR;
+    plants.clipped(ground, 1300 + i, { x0: ix - IR, x1: ix + IR, z0: iz - IR, z1: iz + IR, y0: 0.66, size: 0.16, step: 0.065,
+      inside: (x, z) => rr(x, z) < 0.66 && rr(x, z) > 0.4, top: (x, z) => 0.23 - 0.5 * Math.pow(Math.max(0, rr(x, z) - 0.56) * 4, 2), column: (x, z) => x * 7 % 1 < 0.5 ? 1 : 2 });
+    plants.shrub(ground, 1400 + i, ix, 0.7, iz, IR * 0.54, 0.52, { cards: 190, size: 0.32 });
+  });
 
   // Backdrop east of the pool: a tall screen of blue glass on a cable net, its top an arch (2023-02).
   const scr = new T.Shape();
@@ -945,156 +943,133 @@ window.buildTheCenterGroundFloor = function(ctx) {
   ground.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(archPts), 32, 0.12, 6), mats.steelMat));
   for (const z of [-8.2, 8.2]) mesh(ground, new T.BoxGeometry(0.3, 7.6, 0.3), mats.steelMat, 21.42, 3.8, PZ - z);
 
-  // =========================================================================
-  // 4. PLAZA TREES: clipped round-headed fig trees on several slender leaning stems, in granite
-  //    pits, and a row of clipped balls in black pots by the pool (2022-08, 2023-02).
-  // =========================================================================
-  const stemRows = [], cardRows = [], crownRows = [];
-  const plazaTrees = [[-8.7, 35.6], [-8.7, 39.5], [-8.7, 43.5], [-8.6, 47.4], [-8.6, 55.3]];
-  plazaTrees.forEach(([tx, tz], i) => {
-    const r = hk.rng(60 + i * 13);
-    mesh(ground, new T.BoxGeometry(2.4, 0.26, 2.4), mats.darkGraniteMat, tx, 0.13, tz);
-    const cy = 4.7 + r() * 0.4, rx = 2.3 + r() * 0.3, ry = 1.75 + r() * 0.25;
-    for (let k = 0; k < 4; k++) {
-      const a = k * 1.7 + r() * 0.8, lean = 0.6 + r() * 0.6;
-      stem(stemRows, tx + Math.cos(a) * 0.12, 0, tz + Math.sin(a) * 0.12, tx + Math.cos(a) * lean, cy - ry * 0.55, tz + Math.sin(a) * lean, 0.09 + r() * 0.03);
-    }
-    crownRows.push([tx, cy, tz, r() * 3, rx * 0.93, ry * 0.93, rx * 0.93]);
-    crownCards(cardRows, tx, cy, tz, rx, ry, rx, 360, 700 + i);
-  });
-  const potRows = [], ballRows = [];
-  for (let i = 0; i < 6; i++) {
-    const z = 34.6 + i * 2.25;
-    potRows.push([9.7, 0.3, z]);
-    ballRows.push([9.7, 1.0, z, i, 0.5, 0.46, 0.5]);
-    crownCards(cardRows, 9.7, 1.0, z, 0.5, 0.46, 0.5, 40, 1900 + i, 0.5);
-  }
-  inst(new T.CylinderGeometry(0.34, 0.27, 0.6, 18), new T.MeshStandardMaterial({ color: 0x1a1b1c, roughness: 0.3, ...env(0.4) }), potRows, ground, true);
+  // Plaza trees and the row of clipped balls in black pots are shared props, placed in the-center.js.
 
   // =========================================================================
-  // 5. CHEUNG FAT GARDEN: clipped hedge bands and flower beds in curves, a pebble edge, a low rubble
-  //    stone wall, tall bamboo along it and mature trees behind (2022-08 from the lobby).
+  // 5. CHEUNG FAT GARDEN: a stepping-stone lawn on the curved steps, clipped lime hedges with masses of
+  //    red ixora, a pebble strip along the glass, low dark stone walls, bamboo against the street
+  //    screen and tall open trees above it (2016, 2022-08 from the hall and from the street).
   // =========================================================================
-  const GXc = -28.5, GZc = 18.0, GR = 8.8, GY = 1.09;
-  const bands = [
-    t => [-6.2 + 12.4 * t, 2.6 * Math.sin(t * Math.PI * 1.6) - 2.0],
-    t => [-5.8 + 11.0 * t, 2.2 * Math.sin(t * Math.PI * 1.3 + 1.2) + 2.4],
-    t => [-3.0 + 7.6 * t, -5.4 + 1.4 * Math.sin(t * Math.PI * 2)],
-  ];
-  const gardenTex = hk.canvas(1024, 1024, (c, w, h) => {
-    const r = hk.rng(5701);
-    const P = (dx, dz) => [(dx / GR * 0.5 + 0.5) * w, (dz / GR * 0.5 + 0.5) * h];
-    c.fillStyle = "#8c8a82"; c.fillRect(0, 0, w, h);
-    c.save(); c.beginPath(); c.arc(w / 2, h / 2, w / 2 - 34, 0, Math.PI * 2); c.clip();
-    c.fillStyle = "#4b7134"; c.fillRect(0, 0, w, h);
-    for (let i = 0; i < 9000; i++) {
-      c.fillStyle = r() < 0.5 ? "rgba(98,140,62,0.6)" : "rgba(30,58,22,0.5)";
-      c.fillRect(r() * w, r() * h, 2, 2);
+  const GXc = -28.5, GZc = 18.0, GR = 8.8, GY = 0.985, GLASS = 34.3;
+  const lawnTex = hk.canvas(2048, 2048, (c, w, h) => {
+    const r = hk.rng(5701), m = w / (GR * 2);
+    c.fillStyle = "#435f2b"; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 60000; i++) {
+      const x = r() * w, y = r() * h, a = r() * 7, l = 5 + r() * 8;
+      c.strokeStyle = r() < 0.5 ? `rgba(${84 + r() * 40},${116 + r() * 34},50,0.7)` : "rgba(36,62,22,0.6)"; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke();
     }
-    bands.forEach((f, bi) => {
-      c.lineCap = "round";
-      c.strokeStyle = "#27471d"; c.lineWidth = 64;
-      c.beginPath(); for (let t = 0; t <= 1; t += 0.02) { const [x, y] = P(...f(t)); t ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
-      for (let k = 0; k < 220; k++) {
-        const t = r(), [x, y] = P(...f(t));
-        const off = (r() - 0.5) * 120;
-        c.fillStyle = bi === 1 ? (r() < 0.6 ? "#d23a4d" : "#f2a5b8") : (r() < 0.6 ? "#e04a5a" : "#f6d0d8");
-        c.beginPath(); c.arc(x + off * 0.3, y + off, 4 + r() * 4, 0, Math.PI * 2); c.fill();
-      }
-    });
-    // Massed red and pink bedding in the pockets between the hedges.
-    for (const [dx, dz, rx, rz, col] of [[-1.5, -4.2, 1.5, 0.8, "#c8283e"], [2.6, -3.4, 1.2, 0.7, "#e36d8e"], [-3.2, 0.4, 1.3, 0.9, "#d23a4d"],
-      [1.2, 0.6, 1.6, 0.8, "#c8283e"], [3.8, 4.2, 1.1, 0.7, "#e36d8e"], [-1.0, 5.6, 1.4, 0.6, "#d23a4d"]]) {
-      const [x, y] = P(dx, dz);
-      for (let k = 0; k < 420; k++) {
-        const a = r() * Math.PI * 2, d = Math.sqrt(r());
-        c.fillStyle = r() < 0.75 ? col : "#3c6a2c";
-        c.beginPath(); c.arc(x + Math.cos(a) * d * rx / GR * w / 2, y + Math.sin(a) * d * rz / GR * h / 2, 3 + r() * 3, 0, Math.PI * 2); c.fill();
-      }
+    // Square flags of dark slate laid cornerwise, grass between them.
+    const p = 0.74 * m, q = 0.56 * m;
+    c.save(); c.translate(w / 2, h / 2); c.rotate(0.62);
+    for (let i = -18; i < 18; i++) for (let j = -18; j < 18; j++) {
+      const k = 92 + r() * 26, x = i * p + r() * 5, y = j * p + r() * 5;
+      c.fillStyle = "rgba(22,34,16,0.8)"; c.fillRect(x - 3, y - 3, q + 7, q + 7);
+      c.fillStyle = `rgb(${k},${k + 3},${k + 1})`; c.fillRect(x, y, q, q);
+      for (let n = 0; n < 40; n++) { c.fillStyle = r() < 0.5 ? "rgba(140,146,142,0.35)" : "rgba(50,54,52,0.35)"; c.fillRect(x + r() * (q - 6), y + r() * (q - 6), 2 + r() * 4, 2 + r() * 3); }
     }
     c.restore();
-    for (let i = 0; i < 7000; i++) {
-      const a = r() * Math.PI * 2, d = w / 2 - 6 - r() * 30;
-      const k = 120 + r() * 100;
-      c.fillStyle = `rgb(${k},${k - 4},${k - 10})`;
-      c.beginPath(); c.ellipse(w / 2 + Math.cos(a) * d, h / 2 + Math.sin(a) * d, 3 + r() * 3, 2 + r() * 2, r() * 3, 0, Math.PI * 2); c.fill();
-    }
   });
-  const bedGeo = new T.CircleGeometry(GR, 72);
-  bedGeo.rotateX(-Math.PI / 2);
-  const bed = new T.Mesh(bedGeo, new T.MeshStandardMaterial({ map: gardenTex, roughness: 0.92 }));
-  bed.position.set(GXc, GY, GZc);
-  bed.receiveShadow = true;
-  ground.add(bed);
-  // Clipped hedges: low continuous rolls along the painted bands, flattened on top.
-  bands.forEach(f => {
-    const pts = [];
-    for (let t = 0; t <= 1.0001; t += 0.04) {
-      const [dx, dz] = f(t);
-      if (Math.hypot(dx, dz) < GR - 0.8) pts.push(new T.Vector3(GXc + dx, 0, GZc + dz));
-    }
-    const g = new T.TubeGeometry(new T.CatmullRomCurve3(pts), pts.length * 3, 0.42, 8);
-    g.scale(1, 0.62, 1);
-    g.translate(0, GY + 0.08, 0);
-    const hedge = new T.Mesh(g, crownMat);
-    hedge.castShadow = true;
-    ground.add(hedge);
-  });
-  // Low rubble-stone wall round the west of the garden.
-  const rubble = hk.canvas(256, 128, (c, w, h) => {
-    const r = hk.rng(812);
-    c.fillStyle = "#4a4a46"; c.fillRect(0, 0, w, h);
-    for (let y = 0; y < h; y += 22) for (let x = -(y % 44); x < w; x += 30 + r() * 20) {
-      const k = 110 + r() * 70;
-      c.fillStyle = `rgb(${k},${k - 3},${k - 10})`;
-      c.beginPath(); c.ellipse(x + 15, y + 11, 13 + r() * 5, 8 + r() * 2, (r() - 0.5) * 0.4, 0, Math.PI * 2); c.fill();
-    }
-  });
-  rubble.wrapS = rubble.wrapT = T.RepeatWrapping;
-  rubble.repeat.set(1 / 1.6, 1 / 0.8);
-  const wallShape = new T.Shape();
-  const a0 = Math.PI * 0.55, a1 = Math.PI * 1.45, R0 = GR + 0.5, R1 = GR + 0.95;
-  for (let i = 0; i <= 40; i++) { const a = a0 + (a1 - a0) * i / 40; wallShape[i ? "lineTo" : "moveTo"](Math.cos(a) * R1, -Math.sin(a) * R1); }
-  for (let i = 40; i >= 0; i--) { const a = a0 + (a1 - a0) * i / 40; wallShape.lineTo(Math.cos(a) * R0, -Math.sin(a) * R0); }
-  wallShape.closePath();
-  const wallGeo = new T.ExtrudeGeometry(wallShape, { depth: 0.95, bevelEnabled: false, curveSegments: 40 });
-  wallGeo.rotateX(-Math.PI / 2);
-  const stoneWall = new T.Mesh(wallGeo, new T.MeshStandardMaterial({ map: rubble, roughness: 0.95 }));
-  stoneWall.position.set(GXc, 0.84, GZc);
-  stoneWall.castShadow = stoneWall.receiveShadow = true;
-  ground.add(stoneWall);
-  // Dense bamboo along the inside of the wall.
-  const gardenCanes = [], gardenBamboo = [];
-  {
-    const r = hk.rng(2231);
-    for (let k = 0; k < 7; k++) {
-      const a = Math.PI * 0.72 + Math.PI * 0.56 * k / 6, d = GR - 0.2;
-      const bx = GXc + Math.cos(a) * d, bz = GZc + Math.sin(a) * d;
-      const top = 4.2 + r() * 1.8;
-      for (let n = 0; n < 10; n++) {
-        const x = bx + (r() - 0.5) * 0.9, z = bz + (r() - 0.5) * 0.9, hgt = top * (0.75 + r() * 0.25);
-        gardenCanes.push([x, GY + hgt / 2, z, 0, 1, hgt, 1, (r() - 0.5) * 0.12, (r() - 0.5) * 0.12]);
+  lawnTex.repeat.set(1 / (GR * 2), 1 / (GR * 2));
+  lawnTex.offset.set(0.5 - GXc / (GR * 2), 0.5 + GZc / (GR * 2));
+  lawnTex.wrapS = lawnTex.wrapT = T.RepeatWrapping;
+  const flat = (shape, mat, y) => {
+    const g = new T.ShapeGeometry(shape);
+    g.rotateX(-Math.PI / 2);
+    const m = new T.Mesh(g, mat);
+    m.position.y = y; m.receiveShadow = true;
+    ground.add(m);
+  };
+  flat(ctx.gardenPlan(GR), new T.MeshStandardMaterial({ map: lawnTex, roughness: 0.92 }), GY);
+  // The strip north of the steps: river pebbles beside the glass, then dark earth up to the screen.
+  const strip = (r0, a0, a1, close) => {
+    const s = new T.Shape();
+    for (let i = 0; i <= 48; i++) { const a = a0 + (a1 - a0) * i / 48; s[i ? "lineTo" : "moveTo"](r0 * Math.cos(a), -r0 * Math.sin(a)); }
+    close(s); s.closePath();
+    return s;
+  };
+  const A0 = 2.78, A1 = 3.5;
+  const pebbles = hk.canvas(512, 512, (c, w, h) => {
+    const r = hk.rng(5702);
+    c.fillStyle = "#4b4a45"; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 1500; i++) {
+      const k = 128 + r() * 104, x = r() * w, y = r() * h, l = 9 + r() * 8, a = r() * 3, q = l * (0.6 + r() * 0.3);
+      for (const [dx, dy] of [[0, 0], [-w, 0], [w, 0], [0, -h], [0, h]]) {
+        c.fillStyle = "rgba(30,30,28,0.7)"; c.beginPath(); c.ellipse(x + dx + 2, y + dy + 3, l, q, a, 0, 7); c.fill();
+        c.fillStyle = `rgb(${k},${k - 3},${k - 9})`; c.beginPath(); c.ellipse(x + dx, y + dy, l, q, a, 0, 7); c.fill();
       }
-      crownCards(gardenBamboo, bx, GY + top * 0.6, bz, 0.7, top * 0.42, 0.7, 64, 6100 + k, 0.9);
+    }
+  });
+  const pebbleMat = new T.MeshStandardMaterial({ map: repeatTex(pebbles, 1 / 1.5, 1 / 1.5), roughness: 0.75 });
+  flat(strip(33.7, A0, A1, s => { for (let i = 48; i >= 0; i--) { const a = A0 + (A1 - A0) * i / 48; s.lineTo(35.0 * Math.cos(a), -35.0 * Math.sin(a)); } }), pebbleMat, 0.05);
+  flat(strip(34.95, A0, A1, s => { s.lineTo(-39.2, 12.4); s.lineTo(-39.2, -12.4); }), plants.soilMat, 0.045);
+
+  // Clipped planting. On the strip: one long lime mass with a scalloped edge and four round beds of
+  // ixora standing out of it. On the lawn: a hedge along the glass and beds at the two ends.
+  const LIMES = (x, z) => Math.sin(x * 9.1 + z * 5.3) > 0 ? 1 : 2;
+  const red = [[-36.3, -0.3, 0.62], [-36.9, 1.0, 0.68], [-35.9, 1.3, 0.5], [-36.5, 2.5, 0.72], [-35.9, -4.6, 0.6], [-36.7, -5.6, 0.66]];
+  const inRed = (x, z) => red.some(([a, b, k]) => Math.hypot(x - a, z - b) < k);
+  plants.clipped(ground, 5710, { x0: -38.2, x1: -33, z0: -10.5, z1: 8.2, y0: 0.05, size: 0.27, step: 0.13,
+    inside: (x, z) => Math.hypot(x, z) > 35.15 && x > -37.5 + 0.45 * Math.sin(z * 0.8) && Math.abs(z + 2.6) > 0.35,
+    top: (x, z) => inRed(x, z) ? 0.5 : 0.32, column: (x, z) => inRed(x, z) ? 3 : LIMES(x, z) });
+  const onLawn = (x, z, k) => Math.hypot(x - GXc, z - GZc) < GR - k;
+  plants.clipped(ground, 5711, { x0: -36, x1: -19, z0: 9, z1: 27, y0: GY, size: 0.27, step: 0.13,
+    inside: (x, z) => { const d = Math.hypot(x, z); return d > GLASS + 0.25 && d < GLASS + 1.15 + 0.25 * Math.sin(z * 1.1) && onLawn(x, z, 0.35); }, top: () => 0.42, column: LIMES });
+  const bedOval = (seed, cx, cz, rx, rz, h, column) => plants.clipped(ground, seed, { x0: cx - rx, x1: cx + rx, z0: cz - rz, z1: cz + rz, y0: GY, size: 0.27, step: 0.13,
+    inside: (x, z) => { const k = ((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2; return k < 1 && onLawn(x, z, 0.25) && Math.hypot(x, z) > GLASS + 0.2; }, top: () => h, column });
+  bedOval(5712, -23.6, 24.2, 2.4, 1.5, 0.36, (x, z) => Math.hypot(x + 23.8, z - 24.3) < 0.9 ? 3 : LIMES(x, z));
+  bedOval(5713, -34.6, 20.4, 1.0, 2.6, 0.34, (x, z) => Math.hypot(x + 34.6, z - 20.4) < 0.75 ? 3 : LIMES(x, z));
+  // Dark domed shrubs where hedge and bamboo meet.
+  [[-34.3, 14.6, 0.8, 1.1], [-26.9, 23.6, 0.7, 0.95], [-35.6, 16.6, 0.65, 0.8]].forEach(([x, z, w, h], i) => plants.shrub(ground, 5720 + i, x, GY, z, w, h, { cards: 130, row: 1, columns: [0], size: 0.38 }));
+
+  // Low walls of split dark stone between planting and bamboo.
+  const rubble = hk.canvas(512, 256, (c, w, h) => {
+    const r = hk.rng(812);
+    c.fillStyle = "#1e1f1d"; c.fillRect(0, 0, w, h);
+    for (let y = 0, row = 0; y < h; y += 64, row++) for (let x = row % 2 ? -50 : 0; x < w;) {
+      const bw = 80 + r() * 60, k = 66 + r() * 38;
+      const g = c.createLinearGradient(0, y, 0, y + 60);
+      g.addColorStop(0, `rgb(${k + 26},${k + 26},${k + 20})`); g.addColorStop(1, `rgb(${k - 14},${k - 13},${k - 16})`);
+      c.fillStyle = g; c.fillRect(x + 3, y + 3, bw - 6, 58);
+      for (let n = 0; n < 26; n++) { c.fillStyle = r() < 0.5 ? "rgba(150,150,140,0.22)" : "rgba(14,16,12,0.3)"; c.fillRect(x + 4 + r() * (bw - 30), y + 4 + r() * 50, 6 + r() * 20, 2 + r() * 5); }
+      x += bw;
+    }
+  });
+  const rubbleMat = new T.MeshStandardMaterial({ map: repeatTex(rubble, 1 / 1.6, 1 / 0.8), roughness: 0.95 });
+  const wall = pts => {
+    const s = new T.Shape();
+    pts.forEach(([x, z], i) => s[i ? "lineTo" : "moveTo"](x, -z));
+    for (const [x, z] of [...pts].reverse()) s.lineTo(x - 0.42, -z);
+    s.closePath();
+    const g = new T.ExtrudeGeometry(s, { depth: 0.5, bevelEnabled: false });
+    g.rotateX(-Math.PI / 2);
+    const m = new T.Mesh(g, rubbleMat);
+    m.position.y = 0.04; m.castShadow = m.receiveShadow = true;
+    ground.add(m);
+  };
+  wall([[-37.55, -9.5], [-37.7, -7.6], [-37.5, -5.8], [-37.75, -4.0], [-37.6, -3.2]]);
+  wall([[-37.7, -1.9], [-37.5, 0.4], [-37.75, 2.6], [-37.5, 4.8], [-37.7, 7.0]]);
+  // Boulders on the lawn's edge.
+  const rockGeo = new T.BoxGeometry(1, 0.55, 0.8, 5, 3, 4);
+  {
+    const p = rockGeo.attributes.position, h = (x, y, z) => { const v = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5; return v - Math.floor(v) - 0.5; };
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 - 0.16 * Math.pow(Math.abs(x) * 2 * Math.abs(z) * 2.5, 2) - 0.1 * Math.max(0, y);
+      p.setXYZ(i, x * k + 0.07 * h(x, y, z), y + 0.06 * h(y, z, x), z * k + 0.07 * h(z, x, y));
     }
   }
-  inst(new T.CylinderGeometry(0.03, 0.045, 1, 6), caneMat, gardenCanes, ground);
-  inst(cardGeo, bambooLeafMat, gardenBamboo, ground);
-  // Mature trees rising above the rotunda roof on the garden's west side.
-  [[-36.8, 6.2, 13.5, 4.2], [-35.6, 30.6, 12.5, 4.0], [-27.5, 30.4, 12.0, 3.6]].forEach(([tx, tz, ht, cr], i) => {
-    const r = hk.rng(4400 + i);
-    stem(stemRows, tx, 0.8, tz, tx + 0.3, ht * 0.62, tz - 0.2, 0.28);
-    for (let k = 0; k < 3; k++) {
-      const a = k * 2.1 + r();
-      stem(stemRows, tx + 0.2, ht * 0.45, tz, tx + Math.cos(a) * cr * 0.6, ht * 0.72, tz + Math.sin(a) * cr * 0.6, 0.13);
-    }
-    for (let k = 0; k < 3; k++) {
-      const a = k * 2.1 + 0.6 + r(), ox = Math.cos(a) * cr * 0.45, oz = Math.sin(a) * cr * 0.45;
-      const cy = ht * 0.78 + (r() - 0.5) * 1.2;
-      crownRows.push([tx + ox, cy, tz + oz, r() * 3, cr * 0.62, cr * 0.48, cr * 0.62]);
-      crownCards(cardRows, tx + ox, cy, tz + oz, cr * 0.66, cr * 0.52, cr * 0.66, 170, 4500 + i * 10 + k, 1.25);
-    }
-  });
+  const rockMat = new T.MeshStandardMaterial({ color: 0x5b5d58, roughness: 0.95, flatShading: true });
+  hk.weathered(rockMat, 1.0, 0.8);
+  inst(rockGeo, rockMat,
+    [[-33.2, GY + 0.15, 23.6, 0.4, 1.5, 1.1, 1.0], [-31.6, GY + 0.12, 24.9, 1.9, 1.1, 0.9, 1.3], [-25.6, GY + 0.15, 25.4, 2.6, 1.4, 1.2, 1.0]], ground, true);
+
+  // Bamboo: a hedge of clumps against the screen and two big domes at the north end of the lawn.
+  [[-38.4, -9.4, 3.6, 1.25], [-38.5, -7.0, 4.0, 1.35], [-38.4, -4.4, 3.5, 1.2], [-38.5, -1.6, 3.8, 1.3], [-38.5, 0.9, 3.4, 1.25], [-38.4, 3.4, 4.0, 1.35], [-38.4, 6.0, 3.8, 1.3]]
+    .forEach(([x, z, h, w], i) => plants.bamboo(ground, 6100 + i, x, 0.04, z, h, w, 300, 14));
+  [[-37.0, 11.2, 4.6, 1.8], [-36.9, 14.2, 4.2, 1.7], [-25.3, 24.6, 3.2, 1.3]].forEach(([x, z, h, w], i) => plants.bamboo(ground, 6120 + i, x, GY, z, h, w, 430, 20));
+  // Tall open trees above the eaves. They leave the line through z = 0 clear.
+  [[-37.3, 5.2, 11.2, 3.9], [-37.4, -5.6, 11.8, 4.2], [-37.0, -10.6, 10.4, 3.8], [-37.4, 9.6, 12.2, 4.6], [-34.0, 13.0, 8.6, 3.6]]
+    .forEach(([x, z, h, w], i) => plants.tierTree(ground, 4400 + i, x, i > 3 ? GY : 0.04, z, h, w));
 
   // The garden's street boundary: a screen of pale green frosted glass (2022-08).
   const frost = hk.canvas(256, 128, (c, w, h) => {
@@ -1110,11 +1085,6 @@ window.buildTheCenterGroundFloor = function(ctx) {
   fence.position.set(-39.3, 1.3, 10.5);
   fence.rotation.y = Math.PI / 2;
   ground.add(fence);
-
-  const crownGeo = new T.SphereGeometry(1, 20, 14);
-  inst(crownGeo, crownMat, [...crownRows, ...ballRows], ground, true);
-  inst(new T.CylinderGeometry(0.7, 1, 1, 8), barkMat, stemRows, ground, true);
-  inst(cardGeo, leafMat, cardRows, ground);
 
   // =========================================================================
   // 6. ROTUNDA: vertical cable trusses in every bay, crossing in X between spider fittings (2022-08).

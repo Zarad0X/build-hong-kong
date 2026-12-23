@@ -356,6 +356,39 @@ window.buildTheCenter = function(detail) {
   }
   const steelMat = new T.MeshStandardMaterial({ color: far ? 0xaeb2b4 : 0x8f9294, roughness: 0.3, metalness: far ? 0.45 : 0.9 });
   mirror(steelMat, { tint: [0.56, 0.55, 0.54] });
+  // Round columns of the glass hall (2022-08-06, inside): almost a mirror. Seen on a tight curve the
+  // surroundings shrink to hard upright streaks, near black and near white, with the planting as bent
+  // green bands below the eaves on the garden side.
+  const columnMat = new T.MeshStandardMaterial({ color: 0x8f9294, roughness: 0.2, metalness: 0.9 });
+  if (!far) hk.shader(columnMat, "tc-hall-column-v5", `
+    vec3 mn=tcAxis(inverseTransformDirection(normal,viewMatrix)),ray=tcRay();
+    // The columns are 12-sided meshes: take the true round normal from the nearest column's axis.
+    float ck=floor((atan(hkPos.z,hkPos.x)-2.1293)/.184508+.5)*.184508+2.1293;
+    vec2 off=hkPos.xz-32.8*vec2(cos(ck),sin(ck));
+    bool column=length(off)<.42&&hkPos.y<9.4&&abs(mn.y)<.5;
+    if(column)mn=normalize(vec3(off.x,mn.y*length(off),off.y));
+    // Rolled in 2.2 m courses: each is very slightly out of true, so streaks shift at the joints.
+    float course=floor(hkPos.y/2.2),bend=(tcValue(vec2(hkPos.y*.55,course))-.5)*.10+(tcHash(vec2(course,floor(hkPos.x)))-.5)*.05;
+    vec3 r=reflect(ray,normalize(mn+vec3(bend,0.,-bend)));
+    float az=atan(r.x,r.z),e=r.y/max(length(r.xz),.05);
+    float a=tcValue(vec2(az*1.1,2.)),b=tcValue(vec2(az*2.9,9.)),d=tcValue(vec2(az*6.5,5.));
+    vec3 c=mix(vec3(.018,.019,.018),vec3(.13,.125,.112),smoothstep(.4,.6,a*.7+b*.3));
+    c=mix(c,vec3(.34,.33,.31),smoothstep(.62,.68,b)*.8);
+    c=mix(c,vec3(1.25,1.28,1.28),smoothstep(.74,.79,b*.55+a*.45)+.8*smoothstep(.88,.93,d));
+    c=mix(c,vec3(.004),smoothstep(.62,.7,tcValue(vec2(az*2.1+3.,17.))));
+    // Garden: outward rays meet leaves up to the eaves, edges bowed by the curve of the metal.
+    float outw=dot(normalize(r.xz),normalize(hkPos.xz)),leaf=tcValue(vec2(az*14.,hkPos.y*5.))*tcValue(vec2(az*6.,hkPos.y*1.6));
+    float bow=hkPos.y+e*7.+1.6*outw+1.2*tcValue(vec2(az*4.,hkPos.y*.4));
+    c=mix(c,mix(vec3(.018,.035,.008),vec3(.24,.36,.07),smoothstep(.12,.55,leaf)),smoothstep(.05,.3,outw)*(1.-smoothstep(5.6,6.6,bow))*smoothstep(.36,.5,tcValue(vec2(az*3.+1.,hkPos.y*.25)))*step(hkPos.x,8.));
+    // Floor: dark polished stone at the foot.
+    c=mix(c,vec3(.03,.035,.035),(1.-smoothstep(-.9,-.35,e))*.7);
+    // Level tubes and struts mirror the bright sky and floor along their whole length.
+    if(!column)c=c*.55+vec3(.15,.152,.15)*(.55+.9*smoothstep(-.6,.8,mn.y));
+    float j=column?abs(fract(hkPos.y/2.2+.5)-.5)*2.2:1.;
+    c*=1.-.6*(1.-smoothstep(.004,.012+fwidth(hkPos.y),j));
+    c=mix(c,vec3(.16,.165,.16),clamp(length(fwidth(mn))*1.4-.35,0.,1.));
+    outgoingLight=c*mix(vec3(.86,.85,.82),vec3(1.),pow(1.-abs(dot(mn,ray)),4.))*mix(.25,1.,hkStrength)+outgoingLight*.04;
+  `, streetUniforms(), STREET);
   // Warped polished sheet of the entrance fascias and canopy lips (2022-08 photograph).
   const sheetMat = new T.MeshStandardMaterial({ color: 0x8f9294, roughness: 0.3, metalness: 0.9 });
   mirror(sheetMat, { wobble: 0.42, tint: [0.62, 0.6, 0.58] });
@@ -962,7 +995,7 @@ window.buildTheCenter = function(detail) {
     oxPlinth.castShadow = oxPlinth.receiveShadow = true;
     ground.add(oxPlinth);
     // Two circular shrub planter islands inside the reflecting pool (ref_10.jpg: textured multi-cluster foliage!)
-    for (const [ix, iz, ir] of [[14.0, 38.4, 1.25], [13.6, 44.6, 1.15]]) {
+    for (const [ix, iz, ir] of [[13.3, 40.9, 1.2], [13.9, 45.1, 1.2]]) {
       const rim = new T.Mesh(new T.CylinderGeometry(ir, ir + 0.08, 0.48, 20), lightGraniteMat);
       rim.position.set(ix, 0.48, iz);
       ground.add(rim);
@@ -980,24 +1013,35 @@ window.buildTheCenter = function(detail) {
     ground.add(eastScreen);
   }
 
-  // Cheung Fat Garden (長發花園, west side of tower, x = -38..-16, z = 4..30, ref_08.jpg!)
-  // 4 concentric curved light-granite amphitheater steps opening cleanly toward the SW/QRC plaza!
+  // Cheung Fat Garden (長發花園): four curved granite steps and a lawn west of the round glass hall.
+  // The circles stop at the glass and at the street screen, so nothing of the garden stands indoors.
+  const gardenPlan = rad => {
+    const s = new T.Shape(), n = far ? 24 : 96;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      let x = Math.max(-39.1, -28.5 + rad * Math.cos(a)), z = 18 + rad * Math.sin(a);
+      const k = Math.max(1, 34.3 / Math.hypot(x, z));
+      x *= k; z *= k;
+      if (i) s.lineTo(x, -z); else s.moveTo(x, -z);
+    }
+    s.closePath();
+    return s;
+  };
   for (let st = 0; st < 4; st++) {
-    const rad = 11.4 - st * 0.65;
-    const stepMesh = new T.Mesh(
-      new T.CylinderGeometry(rad, rad + 0.06, 0.24, far ? 16 : 36, 1, false, -Math.PI * 0.15, Math.PI * 1.15),
-      lightGraniteMat
-    );
-    stepMesh.position.set(-28.5, 0.12 + st * 0.24, 18.0);
+    const g = new T.ExtrudeGeometry(gardenPlan(11.4 - st * 0.65), { depth: 0.24, bevelEnabled: false });
+    g.rotateX(-Math.PI / 2);
+    const stepMesh = new T.Mesh(g, lightGraniteMat);
+    stepMesh.position.y = st * 0.24;
     stepMesh.receiveShadow = true;
     ground.add(stepMesh);
   }
-  const gardenLawn = new T.Mesh(
-    new T.CylinderGeometry(8.8, 8.8, 0.14, far ? 14 : 28),
-    lawnMat
-  );
-  gardenLawn.position.set(-28.5, 1.01, 18.0);
-  if (far) ground.add(gardenLawn);
+  if (far) {
+    const g = new T.ShapeGeometry(gardenPlan(8.8));
+    g.rotateX(-Math.PI / 2);
+    const lawn = new T.Mesh(g, lawnMat);
+    lawn.position.y = 1.02;
+    ground.add(lawn);
+  }
 
   // Five tall silver flagpoles along the west promenade of Queen's Road Central plaza (ref_01.jpg, ref_02.jpg, ref_09.jpg!)
   const fpGeo = new T.CylinderGeometry(0.06, 0.12, 16.8, far ? 6 : 10);
@@ -1012,34 +1056,22 @@ window.buildTheCenter = function(detail) {
   fpInst.instanceMatrix.needsUpdate = true;
   ground.add(fpInst);
 
-  // Five verified OSM shade trees along Queen's Road Central plaza edge (exact OSM coordinates from context.json!)
-  // Far tier uses compact trunk + dodecahedron; close tiers add lush multi-layered hk.spray canopies in close/details.js!
-  const osmTrees = [[-8.7, 35.6], [-8.7, 39.5], [-8.7, 43.5], [-8.6, 47.4], [-8.6, 55.3]];
-  const trunkGeo = new T.CylinderGeometry(0.14, 0.24, 3.2, 7);
-  const trunkMat = new T.MeshStandardMaterial({ color: 0x56483d, roughness: 0.92 });
-  const canopyMat = new T.MeshStandardMaterial({ color: 0x3b682e, roughness: 0.86 });
-  const tTrunkInst = new T.InstancedMesh(trunkGeo, trunkMat, osmTrees.length);
-  osmTrees.forEach(([tx, tz], i) => {
-    _d.position.set(tx, 1.6, tz);
-    _d.rotation.set(0, i * 1.1, 0);
-    _d.scale.set(1, 1, 1);
-    _d.updateMatrix();
-    tTrunkInst.setMatrixAt(i, _d.matrix);
+  // Clipped street trees (shared prop, all tiers): five at their OSM positions along the west of the
+  // plaza, two by the west door and one by the pool (2022-08-06 photograph from the plaza), each in a
+  // square bed of low shrubs; and the row of five clipped balls in black pots in front of the doors.
+  [
+    [-8.7, 35.6, 6.9, 5.4, 0.4, 0.5], [-8.7, 39.5, 6.4, 5.0, 2.6, 0.35], [-8.7, 43.5, 7.0, 5.6, 1.2, 0.6], [-8.6, 47.4, 6.3, 4.9, 4.4, 0.4], [-8.6, 55.3, 6.7, 5.3, 5.6, 0.5],
+    [-6.2, 30.0, 7.3, 5.4, 0.2, 0.55], [-5.9, 26.0, 6.3, 4.8, 0.9, 0.5], [4.9, 31.1, 7.4, 6.0, 3.4, 0.12],
+  ].forEach(([x, z, height, spread, leanTo, fresh], i) => {
+    const t = window.HK_PROPS.topiary({ form: "tree", height, spread, leanTo, fresh, crownBase: 2.35 + (i % 3) * 0.15, bed: "square", bedSize: 2.2, seed: 2201 + i * 17 }, detail);
+    t.position.set(x, 0, z);
+    ground.add(t);
   });
-  tTrunkInst.instanceMatrix.needsUpdate = true;
-  if (far) ground.add(tTrunkInst);
-  if (far) {
-    const crownTreeGeo = new T.DodecahedronGeometry(2.25, 0);
-    const tCrownInst = new T.InstancedMesh(crownTreeGeo, canopyMat, osmTrees.length);
-    osmTrees.forEach(([tx, tz], i) => {
-      _d.position.set(tx, 4.35, tz);
-      _d.rotation.set(0, i * 0.9, 0);
-      _d.scale.set(1.0, 0.82, 1.0);
-      _d.updateMatrix();
-      tCrownInst.setMatrixAt(i, _d.matrix);
-    });
-    tCrownInst.instanceMatrix.needsUpdate = true;
-    ground.add(tCrownInst);
+  for (let i = 0; i < 5; i++) {
+    const p = window.HK_PROPS.topiary({ form: "pot", seed: 3301 + i * 13 }, detail);
+    p.position.set(3.1 + i * 1.02, 0, 24.8 - (i % 2) * 0.12);
+    p.rotation.y = i * 1.3;
+    ground.add(p);
   }
 
   // =========================================================================
@@ -1050,15 +1082,15 @@ window.buildTheCenter = function(detail) {
       T, root, hk, atlas,
       groups: { tower, podium, ground, nightGroup },
       mats: {
-        steelMat, dimpledSteelMat, braceMat, spireMat, corbelGlassMat,
+        steelMat, columnMat, dimpledSteelMat, braceMat, spireMat, corbelGlassMat,
         darkTrimMat, darkGraniteMat, lightGraniteMat, lobbyGlassMat, rotundaGlassMat,
-        bushMat, lawnMat, canopyMat, trunkMat, waterMat,
+        bushMat, lawnMat, waterMat,
       },
       dims: { HS, TIP, WING, Y_POD, Y_CORB0, Y_CORB1, Y_SQ_A_TOP, Y_CAP_TOP, Y_SHAFT_TOP, Y_ROOF_PIT },
     });
   }
   if (!far && typeof window.buildTheCenterGroundFloor === "function") {
-    const gf = { T, hk, env, mirror, STREET, streetUniforms, groups: { podium, ground }, mats: { steelMat, sheetMat, darkGraniteMat, lightGraniteMat } };
+    const gf = { T, hk, env, mirror, STREET, streetUniforms, gardenPlan, groups: { podium, ground }, mats: { steelMat, sheetMat, darkGraniteMat, lightGraniteMat } };
     window.buildTheCenterGroundFloor(gf);
     for (const m of innerCore) m.material = gf.coreMat;
   }

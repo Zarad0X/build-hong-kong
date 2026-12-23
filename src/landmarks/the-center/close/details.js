@@ -77,7 +77,7 @@ window.buildTheCenterCloseDetails = function(ctx) {
   // =========================================================================
   if (typeof window.theCenterRotundaBay === "function") {
     const rotGeo = window.theCenterRotundaBay(T);
-    const rotInst = new T.InstancedMesh(rotGeo, mats.steelMat, 28);
+    const rotInst = new T.InstancedMesh(rotGeo, mats.columnMat, 28);
     const a0 = (122.0 * Math.PI) / 180.0;
     const stepA = ((296.0 / 28.0) * Math.PI) / 180.0;
     for (let k = 0; k < 28; k++) {

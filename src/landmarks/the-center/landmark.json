@@ -40,6 +40,7 @@
     ["lobby", "地面大堂室內"],
     ["night", "夜間燈帶"]
   ],
+  "props": ["topiary"],
   "scenery": ["the-center_ground"],
   "shadows": true,
   "closeUp": [60, 30, 78],

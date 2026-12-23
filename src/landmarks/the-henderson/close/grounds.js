@@ -203,7 +203,7 @@ window.buildTheHendersonGrounds = function({ T, hk, groups, mats, math, shared }
     const st = flush ? .26 : .36, nx = Math.ceil((x1 - x0) / st), nz = Math.ceil((z1 - z0) / st), id = new Map(), pos = [], col = [], idx = [], gaps = [];
     const hug = (x, z) => { let best = 1e9, q = null; for (let i = 0, j = n - 1; i < n; j = i++) { const [a, b] = poly[i], ex = poly[j][0] - a, ez = poly[j][1] - b, t = clamp(((x - a) * ex + (z - b) * ez) / (ex * ex + ez * ez)), d = Math.hypot(x - a - ex * t, z - b - ez * t); if (d < best) { best = d; q = [a + ex * t, b + ez * t]; } } return q; };
     const vert = (i, j) => { const k = i * 4096 + j; if (!id.has(k)) { let x = x0 + i * st, z = z0 + j * st; if (flush && (!inside(poly, x, z) || reach(poly, x, z) < st * .5)) [x, z] = hug(x, z); const e = reach(poly, x, z), s = .26 + .5 * clamp((near(x, z) - .05) / .6), g = flush ? .5 : .35; id.set(k, pos.length / 3); pos.push(x, level(x, z) - (flush ? 0 : .3 * (1 - smoothstep(inset, inset + .2, e))) + .05 * (noise3(x * 2, 0, z * 2, 3) - .5) * (flush ? .3 : 1), z); col.push(s, s * (1 + g), s); } return id.get(k); };
-    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const x = x0 + (i + .5) * st, z = z0 + (j + .5) * st; if (!inside(poly, x, z) || reach(poly, x, z) < (flush ? 0 : inset - .06)) continue; const a = vert(i, j), b = vert(i + 1, j), c = vert(i + 1, j + 1), d = vert(i, j + 1); idx.push(a, d, b, b, d, c); gaps.push([x, z]); }
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const x = x0 + (i + .5) * st, z = z0 + (j + .5) * st; const e = reach(poly, x, z); if (inside(poly, x, z) ? e < (flush ? 0 : inset - .06) : !flush || e > st * .6) continue; const a = vert(i, j), b = vert(i + 1, j), c = vert(i + 1, j + 1), d = vert(i, j + 1); idx.push(a, d, b, b, d, c); if (inside(poly, x, z)) gaps.push([x, z]); }
     const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new T.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); add(g, soilMat, "soil_" + name, false);
     for (const [gx, gz] of gaps) {
       const x = gx + (r() - .5) * st, z = gz + (r() - .5) * st, e = reach(poly, x, z), d = near(x, z), y = level(x, z) - .04 + (d < 0 ? .16 : 0), v = r();
@@ -279,52 +279,80 @@ window.buildTheHendersonGrounds = function({ T, hk, groups, mats, math, shared }
     // Blade i leaves the common point and ends on the bed: outer blades low and long, inner ones high.
     const ends = i => { const q = i / N; return [mix(-3.5, -4.9, q), mix(29.05, 26.15, q)]; }, bow = i => { const q = i / N; return [mix(-5.4, -6.2, q), mix(28.5, 26.35, q)]; };
     const line = i => Array.from({ length: 19 }, (_, k) => { const t = k / 18, a = (1 - t) ** 2, b = 2 * t * (1 - t), c = t * t, e = ends(i), m = bow(i); return [a * C0[0] + b * m[0] + c * e[0], .035 + lift * (i + 1) * Math.pow(t, .75), a * C0[1] + b * m[1] + c * e[1]]; });
-    const strip = (P, Q, list) => { const pos = [], idx = [], uv = []; P.forEach((p, k) => { const q = Q[k]; pos.push(...p, ...q); uv.push(p[0] / 2.4, p[2] / 2.4, q[0] / 2.4, q[1] / 2.4 + q[2] / 2.4); if (k) { const a = k * 2 - 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }); const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); list.push(g); };
+    const strip = (P, Q, list, tone) => { const pos = [], idx = [], uv = [], col = []; P.forEach((p, k) => { const q = Q[k]; pos.push(...p, ...q); if (tone) col.push(tone[0], tone[0], tone[0], tone[1], tone[1], tone[1]); uv.push(p[0] / 2.4, p[2] / 2.4, q[0] / 2.4, q[1] / 2.4 + q[2] / 2.4); if (k) { const a = k * 2 - 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }); const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2)); if (tone) g.setAttribute("color", new T.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); list.push(g); };
     for (let i = 0; i < N; i++) {
       const a = line(i), next = i < N - 1 ? line(i + 1).map((p, k) => [p[0], a[k][1], p[2]]) : a.map(p => [p[0] + .1, p[1], p[2] - .5]);
       const lip0 = a.map(p => [p[0], p[1] - Math.min(.05, (p[1] - .03) * .5), p[2]]), foot = a.map((p, k) => [p[0] + .02, Math.max(.03, p[1] - lift * Math.pow(k / 18, .75) - .01), p[2] - .035]);
-      const mid = a.map((p, k) => { const q = next[k], l = Math.hypot(q[0] - p[0], q[2] - p[2]) || 1, w = Math.min(.45, .1 / l); return [mix(p[0], q[0], w), p[1], mix(p[2], q[2], w)]; }); strip(a, mid, parts); strip(mid.map(p => [p[0], p[1] - .004, p[2]]), next.map(p => [p[0], p[1] - .004, p[2]]), i < N - 1 ? shadow : parts); strip(lip0, a, parts); strip(foot, lip0.map(p => [p[0] + .02, p[1], p[2] - .035]), shadow);
+      const mid = a.map((p, k) => { const q = next[k], l = Math.hypot(q[0] - p[0], q[2] - p[2]) || 1, w = Math.min(.45, .1 / l); return [mix(p[0], q[0], w), p[1], mix(p[2], q[2], w)]; }); strip(a, mid, parts); strip(mid.map(p => [p[0], p[1] - .004, p[2]]), next.map(p => [p[0], p[1] - .004, p[2]]), i < N - 1 ? shadow : parts, i < N - 1 ? [.86, .3] : null); strip(lip0, a, parts); strip(foot, lip0.map(p => [p[0] + .02, p[1], p[2] - .035]), shadow, [.42, .5]);
     }
     const doubled = pale.clone(); doubled.side = T.DoubleSide; doubled.onBeforeCompile = pale.onBeforeCompile; doubled.customProgramCacheKey = pale.customProgramCacheKey;
-    add(merge(parts), doubled, "blades"); add(merge(shadow), new T.MeshStandardMaterial({ color: 0x57544e, roughness: .9, side: T.DoubleSide }), "blade_shadow");
+    add(merge(parts), doubled, "blades"); add(merge(shadow), new T.MeshStandardMaterial({ color: 0xc9c5bc, roughness: .9, vertexColors: true, side: T.DoubleSide }), "blade_shadow");
     // The bank behind the blades slopes down to a low kerb towards the garden.
     const bank = curve([[-4.9, 26.1], [-3.9, 27.9], [-3.4, 28.95], [-2.2, 29.2], [-.9, 28.9], [-.05, 28.2], [-.05, 26.8], [-.05, 25.5], [-2.4, 25.35], [-4.7, 25.4]]);
     const rise6 = z => clamp((28.75 - z) / .34 / 6) * .9, h = (x, z) => .12 + .72 * smoothstep(29.1, 26.6, z);
     const topF = bed("bank", bank, { flush: true, height: h, sow: 1.25 });
-    const box = (x, yy, z, w, hh, d) => new T.BoxGeometry(w, hh, d).translate(x, yy, z), stoneParts = [box(-4, .44, 25.33, 7.6, .9, .12)];
+    const box = (x, yy, z, w, hh, d) => new T.BoxGeometry(w, hh, d).translate(x, yy, z), stoneParts = [box(-3.36, G + .44, 25.33, 6.9, .88, .14)];
     add(ribbon(bank.filter(([x, z]) => z > 28 || x > -.2 && z > 26), [[-.06, 0], [-.06, .16], [.05, .16], [.05, 0]], false, () => G), edgeMat, "bank_edge");
-    // Six steps up, a landing, six steps down to the plaza.
-    const X0 = .1, W = 2.2, treads = [];
-    for (let i = 0; i < 6; i++) { treads.push(box(X0 + W / 2, G + .15 * i + .075, 28.75 - .34 * (i + .5), W, .15, .35)); treads.push(box(X0 + W / 2, G + .15 * i + .075, 23.65 + .34 * (i + .5), W, .15, .35)); shadow.length = 0; }
-    treads.push(box(X0 + W / 2, G + .45, 26.2, W, .9, 1.02)); add(merge(treads), paving(0xa9a59d, [1.1, .34], 0), "steps");
-    const nose = []; for (let i = 0; i < 6; i++) for (const z of [28.75 - .34 * i - .05, 23.65 + .34 * i + .05]) nose.push(box(X0 + W / 2, G + .15 * (i + 1) + .003, z, W - .06, .006, .03)); add(merge(nose), seamMat, "nosing", false);
-    // Cheeks follow the flights.
-    for (const x of [X0 - .08, X0 + W + .08]) { const sh = new T.Shape([[-28.95, 0], [-28.95, .22], [-26.75, 1.14], [-25.65, 1.14], [-23.45, .22], [-23.45, 0]].map(q => new T.Vector2(...q))); stoneParts.push(new T.ExtrudeGeometry(sh, { depth: .14, bevelEnabled: false }).rotateY(Math.PI / 2).translate(x - .07, G, 0)); }
+    // Three broad steps rise beside the bank to a low terrace that fills the space between the bank and the
+    // fern planter and ends level with its rim; three more lead off it at the west end. In reality the
+    // flight goes on up to the building (038, 043); the floor of this model is level.
+    const X0 = .1, W = 2.2, X1 = X0 + W, RISE = .14, TOP = RISE * 3, Z1 = 28.72, Z0 = 22.74, ZW = 25.7, GO = .38, treads = [], nose = [];
+    const granite = new T.MeshStandardMaterial({ color: 0x9d9991, roughness: .82 });
+    hk.shader(granite, "hd-step-v1", `
+      vec3 nn=abs(normalize(cross(dFdx(hkPos),dFdy(hkPos))));vec2 p=nn.y>.7?hkPos.xz:nn.x>nn.z?hkPos.zy:hkPos.xy;
+      float fw=max(fwidth(p.x),fwidth(p.y)),near=1.-smoothstep(.003,.02,fw),rowz=floor(hkPos.z/.45),top=step(${(G + TOP - .01).toFixed(3)},hkPos.y),q=nn.y>.7?(top>.5?hkPos.x+.37*mod(rowz,2.):hkPos.x>2.3?hkPos.z:hkPos.x):p.x,j=.6-abs(fract(q/1.2)-.5)*1.2;
+      float joint=1.-smoothstep(.002,.005+fw,j);if(nn.y>.7&&top>.5)joint=max(joint,1.-smoothstep(.002,.005+fw,.225-abs(fract(hkPos.z/.45)-.5)*.45));
+      float l=dot(outgoingLight,vec3(.2126,.7152,.0722));outgoingLight=mix(outgoingLight,l*vec3(1.02,1.,.96),.7);
+      outgoingLight*=(.9+.16*hkNoise(p*1.7)+.06*hkNoise(p*6.))*(1.+near*.22*(hkNoise(floor(p*210.))-.5))*(1.-.4*joint)*(nn.y>.7?1.:.8);`);
+    for (let i = 0; i < 2; i++) {
+      const hh = RISE * (i + 1); treads.push(box(X0 + W / 2, G + hh / 2, Z1 - GO * (i + .5), W, hh, GO), box(X1 + GO * (2 - i - .5), G + hh / 2, (ZW + Z0) / 2, GO, hh, ZW - Z0));
+    }
+    const zt = Z1 - GO * 2, xe = -6.78;
+    treads.push(box(X0 + W / 2, G + TOP / 2, (zt + Z0) / 2, W, TOP, zt - Z0), box((X0 + xe) / 2, G + TOP / 2, (25.3 + Z0) / 2, X0 - xe, TOP, 25.3 - Z0)); add(merge(treads), granite, "steps");
+    for (let i = 0; i < 3; i++) { nose.push(box(X0 + W / 2, G + RISE * (i + 1) + .002, Z1 - GO * i - .05, W - .06, .004, .03)); nose.push(box(X1 + GO * (2 - i) - .05, G + RISE * (i + 1) + .002, (ZW + Z0) / 2, .03, .004, ZW - Z0 - .06)); }
+    add(merge(nose), seamMat, "nosing", false);
+    // The wall of the bank runs up beside the flight; a low cheek closes the other side.
+    const cheek = (x, d, line) => { const sh = new T.Shape(line.map(q => new T.Vector2(...q))); stoneParts.push(new T.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false }).rotateY(Math.PI / 2).translate(x, G, 0)); };
+    cheek(X0 - .17, .17, [[-28.95, 0], [-28.95, .2], [-26.5, .92], [-25.27, .92], [-25.27, 0]]);
+    cheek(X1, .17, [[-28.95, 0], [-28.95, .2], [-27.8, .62], [-ZW, .62], [-ZW, 0]]);
+    stoneParts.push(box((X0 + xe) / 2, G + .895, 25.26, X0 - xe, .05, .3));
     add(merge(stoneParts.map(g => g.index ? g.toNonIndexed() : g)), pale, "cheeks");
     // West of the steps a small tongue of planting and a low rounded block.
     const tongue = curve([[2.5, 28.9], [2.9, 29.3], [3.4, 28.9], [3.5, 27.6], [3.3, 26.4], [2.6, 26.4]]), topG = bed("tongue", tongue, { flush: true, height: (x, z) => .1 + .3 * smoothstep(29.2, 27, z) });
-    for (const [x, z, hh, w] of [[-2.7, 26.5, 1.5, 2.2], [-1.2, 26.2, 1.6, 2], [-3.9, 26.2, 1.1, 1.5], [-.8, 27.4, 1, 1.2], [3, 26.9, 1, 1.1]]) plants.broadleaf(x, G + h(x, z), z, hh, { kind: "shrub", spread: w, base: .02, seed: x * 9 | 0, stems: 2 });
-    for (const [x, z, n] of [[-3.6, 27.5, 2], [-2.4, 28.1, 3], [-1.3, 28.1, 2], [3, 28.2, 2]]) for (let k = 0; k < n; k++) { const a = k * 2.4, X = x + Math.cos(a) * .32 * k ** .5, Z = z + Math.sin(a) * .32 * k ** .5; plants.clump(X, (x < 0 ? topF : topG)(X, Z).y - .05, Z, "foxglove", .72 + .12 * (k % 3), { count: 2, seed: k, tint: [[.86, .62, .74], [.8, .66, .86], [.95, .86, .62]][k % 3] }); }
+    for (const [x, z, hh, w] of [[-2.7, 26.5, 1.5, 2.2], [-1.2, 26.2, 1.6, 2], [-3.9, 26.2, 1.1, 1.5], [-.8, 27.4, 1, 1.2], [3, 26.9, 1, 1.1]]) plants.broadleaf(x, G + (x > 2 ? .34 : h(x, z)), z, hh, { kind: "shrub", spread: w, base: .02, seed: x * 9 | 0, stems: 2 });
+    for (const [x, z, n] of [[-3.6, 27.5, 2], [-2.4, 28.1, 3], [-1.3, 28.1, 2], [3.05, 28.2, 2]]) for (let k = 0; k < n; k++) { const a = k * 2.4, X = x + Math.cos(a) * .32 * k ** .5, Z = z + Math.sin(a) * .32 * k ** .5; plants.clump(X, (x < 0 ? topF : topG)(X, Z).y - .05, Z, "foxglove", .72 + .12 * (k % 3), { count: 2, seed: k, tint: [[.86, .62, .74], [.8, .66, .86], [.95, .86, .62]][k % 3] }); }
     plants.plant("bank");
   }
 
   // ---- Ned Kahn's Breathing Tree: thirty bent tubes tied by hoops, and a crown of straight
   // blades hung on the top hoop, over a black pool with a ring of stepping slabs.
   {
-    const cx = 0, cz = 41, tubes = [], blades = [], TAU = Math.PI * 2, steel = reflections.steel(new T.MeshStandardMaterial({ color: 0x9a968d, roughness: 0.15, metalness: 1 }), { tint: [.86, .82, .75], blur: .015, wave: 0, key: "tree", body: `
-      // Polished tube: a bright line towards the sun, dark flanks, warm light from the paving below.
-      float rim=abs(dot(mn,-ray)),sun=max(0.,dot(reflect(ray,mn),normalize(vec3(.45,.62,.5))));
-      mir=mix(mir*.16,mir*1.2,smoothstep(.25,.95,rim))+vec3(1.,.95,.84)*(1.5*pow(sun,30.)+.1*pow(sun,5.));
-      float side=max(0.,dot(reflect(ray,mn),normalize(vec3(-.55,.42,-.3)))),fill=max(0.,dot(reflect(ray,mn),normalize(vec3(.3,.3,-.8))));
-      mir+=vec3(1.,.97,.9)*(.5*pow(side,9.)+.3*pow(fill,12.));
-      mir+=vec3(.2,.155,.1)*max(0.,-reflect(ray,mn).y)*(1.-smoothstep(1.,5.,hkPos.y));` });
+    const cx = 0, cz = 41, tubes = [], blades = [], TAU = Math.PI * 2, steel = reflections.steel(new T.MeshStandardMaterial({ color: 0x9a968d, roughness: 0.3, metalness: 1, vertexColors: true }), { tint: [.84, .81, .76], blur: .3, wave: 0, grain: 0, key: "tree-v2", body: `
+      // Polished pipe. Each vertex colour holds the direction of the pipe, its length the radius, so the shading
+      // depends only on the place across it, u: dark flanks, a warm body, one line of sun, one of sky. Every line
+      // is widened by the share of the pipe that a pixel covers, fw, so nothing twinkles or beads at a distance.
+      vec3 av=vColor.rgb*2.-1.,ax=normalize(av),acr=normalize(cross(ax,ray)+vec3(1e-4,0.,0.));
+      float u=dot(mn,acr),fw=min(max(length(cross(dFdx(hkPos),ray)),length(cross(dFdy(hkPos),ray)))/(.05*length(av)),2.);u*=1.-smoothstep(.45,1.,fw);
+      vec3 h1=normalize(vec3(.62,.6,.35))-ray,h2=normalize(vec3(-.75,.35,.3))-ray;
+      h1=normalize(h1-ax*dot(h1,ax));h2=normalize(h2-ax*dot(h2,ax));
+      float u1=clamp(dot(h1,acr),-.72,.72),u2=clamp(dot(h2,acr),-.72,.72),w1=sqrt(.0121+fw*fw*.3),w2=sqrt(.0081+fw*fw*.3);
+      float l1=.11/w1*exp(-(u-u1)*(u-u1)/(w1*w1)),l2=.09/w2*exp(-(u-u2)*(u-u2)/(w2*w2));
+      float face=mix(1.-u*u,.55,smoothstep(.4,1.1,fw)),front=dot(normalize(hkPos.xz-vec2(0.,41.)+1e-4),-normalize(ray.xz+1e-4))*.5+.5;
+      front=mix(front,1.,smoothstep(4.2,5.6,hkPos.y));
+      float env=dot(mir,vec3(.3,.5,.2));
+      mir=vec3(1.,.955,.87)*(.03+face*face*(.09+.27*env));
+      mir+=(vec3(1.55,1.47,1.3)*l1+vec3(.55,.57,.6)*l2)*mix(.4,1.,front);
+      mir*=mix(.62,1.,front);
+      mir+=vec3(.1,.075,.045)*face*(1.-smoothstep(.4,2.6,hkPos.y));` });
+    // Writes the direction of the pipe at each vertex into its colour, scaled by the radius.
+    const along = (g, axis, R) => { const at = g.attributes.position, c = []; for (let i = 0; i < at.count; i++) { const d = axis(i, at); const k = R * 10; c.push(d.x * k + .5, d.y * k + .5, d.z * k + .5); } g.setAttribute("color", new T.Float32BufferAttribute(c, 3)); return g; };
     const radius = h => { const P = [[0, 1.77], [.8, 1.5], [1.6, 1.26], [2.4, 1.08], [3.2, 1.0], [3.9, 1.05], [4.5, 1.28], [5.05, 1.75], [5.5, 2.4], [5.9, 3.12], [6.15, 3.6]]; let i = 0; while (i < P.length - 2 && P[i + 1][0] < h) i++; const [a, b] = [P[i], P[i + 1]]; return mix(a[1], b[1], clamp((h - a[0]) / (b[0] - a[0]))); };
     const y0 = .36;
     for (let k = 0; k < 30; k++) {
       const a = k / 30 * TAU, end = k % 3 ? 5.55 : 6.15, pts = Array.from({ length: 9 }, (_, i) => { const h = end * i / 8; return V(cx + Math.cos(a) * radius(h), y0 + h, cz + Math.sin(a) * radius(h)); });
-      tubes.push(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 14, .046, 7, false));
+      { const g = new T.TubeGeometry(new T.CatmullRomCurve3(pts), 14, .046, 7, false); tubes.push(along(g, i => g.tangents[Math.floor(i / 8)], .046)); }
     }
-    for (const h of [2.05, 2.2, 2.75, 2.92, 3.35, 3.7, 3.88, 4.35, 5.1, 5.95]) tubes.push(new T.TorusGeometry(radius(h) - (h < 5 ? .04 : 0), h > 5.5 ? .036 : .026, 5, 40).rotateX(Math.PI / 2).translate(cx, y0 + h, cz));
+    for (const h of [2.05, 2.2, 2.75, 2.92, 3.35, 3.7, 3.88, 4.35, 5.1, 5.95]) tubes.push(along(new T.TorusGeometry(radius(h) - (h < 5 ? .04 : 0), h > 5.5 ? .036 : .026, 5, h > 5 ? 44 : 30).rotateX(Math.PI / 2), (i, q) => V(-q.getZ(i), 0, q.getX(i)).normalize(), .03).translate(cx, y0 + h, cz));
     // Blades swing on the hoop: some hang low, some stand high, no two of one length.
     const r = hk.rng(311);
     for (let k = 0; k < 112; k++) {
@@ -332,8 +360,8 @@ window.buildTheHendersonGrounds = function({ T, hk, groups, mats, math, shared }
       const pos = [], p = (t, w) => { const q = hub.clone().addScaledVector(d, t).addScaledVector(side, w); pos.push(q.x, q.y, q.z); }, idx = [];
       for (const [t, w] of [[1.28 * L, .02], [1.46 * L, .044], [1.62 * L, .037], [1.86 * L, .004]]) { p(t, -w); p(t, w); }
       for (let i = 0; i < 3; i++) { const q = i * 2; idx.push(q, q + 2, q + 1, q + 1, q + 2, q + 3); }
-      const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); blades.push(g);
-      tubes.push(new T.CylinderGeometry(.019, .027, 2.5 * L, 4, 1, true).applyQuaternion(new T.Quaternion().setFromUnitVectors(V(0, 1, 0), d)).translate(...hub.clone().addScaledVector(d, .08 * L).toArray()));
+      const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); blades.push(along(g, () => d, .045));
+      tubes.push(along(new T.CylinderGeometry(.019, .027, 2.5 * L, 4, 1, true), () => d, .023).applyQuaternion(new T.Quaternion().setFromUnitVectors(V(0, 1, 0), d)).translate(...hub.clone().addScaledVector(d, .08 * L).toArray()));
     }
     add(merge(tubes), steel, "breathing_tree"); const blade = steel.clone(); blade.side = T.DoubleSide; blade.onBeforeCompile = steel.onBeforeCompile; blade.customProgramCacheKey = steel.customProgramCacheKey; add(merge(blades), blade, "breathing_blades");
     const pool = reflections.steel(new T.MeshStandardMaterial({ color: 0x0b0d0e, roughness: 0.2, metalness: 0.2 }), { tint: [.15, .147, .14], blur: .06, wave: .04, key: "pool", body: `

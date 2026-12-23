@@ -102,14 +102,15 @@ window.buildTheHendersonPlants = function({ T, group, seed = "henderson-garden" 
           for (let m = 0; m < n; m++) { const u = (m + .5) / n, q = p(u); for (const s of [-1, 1]) leaf(q[0], q[1], a + bend * u + s * (.45 + .4 * r()), 15 + 9 * r(), 4, vary(u > .84 ? [74, 92, 50] : [44, 60, 38], 9), k * (s < 0 ? 1.14 : .84)); }
         }
       });
-      // Hoop pine: bushy tufts of short needle shoots at the ends of long bare limbs.
+      // Hoop pine: a cloud of many short needle shoots, open at the edge, darker underneath.
       cell("tuft", 0, () => {
-        for (let pass = 0; pass < 3; pass++) for (let j = 0; j < 5; j++) {
-          const lean = ((j + .15 + .7 * r()) / 5 - .5) * 2.3, a = -Math.PI / 2 + lean, len = S * (.34 + .5 * r()) * (1 - .3 * Math.abs(lean)), x = S / 2 + lean * 26, y = S - 10 - (2 - pass) * S * .1 - r() * S * .08, k = .46 + .3 * pass, curl = -lean * .5;
-          const p = u => [x + Math.cos(a + curl * u) * len * u, y + Math.sin(a + curl * u) * len * u];
-          stroke([p(0), p(.5), p(1)], 6, [52, 52, 34], k);
-          const n = Math.round(len / 6);
-          for (let m = 1; m <= n; m++) { const u = m / n, q = p(u); for (const s of [-1, 1]) leaf(q[0], q[1], a + curl * u + s * (.5 + .3 * r()), 17 + 8 * r(), 5, vary(u > .8 ? [76, 98, 54] : [46, 66, 42], 10), k * (s < 0 ? 1.15 : .85)); }
+        for (let j = 0; j < 58; j++) {
+          const t = j / 58, b = r() * TAU, d = Math.sqrt(r()) * S * .29, x = S / 2 + Math.cos(b) * d * 1.05, y = S * .55 + Math.sin(b) * d * .8;
+          // Shoots point away from the middle and lift upwards.
+          const a = Math.atan2(y - S * .62 - S * .1, x - S / 2) + (r() - .5) * .8, len = S * (.09 + .1 * r()), k = (.42 + .62 * t) * (1.12 - .55 * (y / S - .3)), p = u => [x + Math.cos(a) * len * u, y + Math.sin(a) * len * u - S * .02 * u * u];
+          stroke([p(0), p(.5), p(1)], 3, [56, 54, 34], k);
+          const n = Math.round(len / 3.4), col = vary([54, 76, 46], 9), tip = vary([84, 106, 58], 9);
+          for (let m = 0; m <= n; m++) { const u = m / n, q = p(u); for (const s of [-1, 1]) leaf(q[0], q[1], a + s * (.75 - .35 * u + .25 * r()), 15 + 7 * r(), 4.2, u > .7 ? tip : col, k * (s < 0 ? 1.15 : .85)); }
         }
       });
       // Feathery compound leaves in flat sprays.
@@ -246,22 +247,28 @@ window.buildTheHendersonPlants = function({ T, group, seed = "henderson-garden" 
     }
     for (let k = 0; k < 3; k++) { const a = k * 1.05; card(at(1).add(V(0, .05, 0)), V(Math.cos(a), 0, Math.sin(a)), V(0, 1, 0), .4, .7, "tuft", V(Math.cos(a) * .4, .9, Math.sin(a) * .4), grey(1), r); }
   }
-  // ---- Hoop pine: a tall bare mast, long wandering limbs, foliage in clumps towards their ends.
+  // ---- Hoop pine: a tall mast, long wandering limbs, soft foliage along their outer halves.
   function hoopPine(x, y, z, height, { seed: s = 0, spread = 3.6 } = {}) {
     const r = near("hoop" + s), at = t => V(x + .25 * Math.sin(t * 2.4), y + height * t, z + .3 * t * t);
-    limb(Array.from({ length: 13 }, (_, i) => at(i / 12).add(V(0, i ? 0 : -.2, 0))), .25, .03, 10, p => grey(.5 + .2 * noise3(p.x * 2, p.y * 3, p.z * 2, 8)), .8);
-    const clump = (p, size, out) => { const a0 = r() * TAU; for (let k = 0; k < 3; k++) {
-      // Brushes stand up at the limb ends, longer than wide.
-      const a = a0 + k * 1.05, face = V(Math.cos(a), 0, Math.sin(a)), up = out.clone().multiplyScalar(.5 + 1.1 * r()).add(V((r() - .5) * .9, .9, (r() - .5) * .9)).normalize(), q = .5 + r() * .36, hgt = size * (.95 + .4 * r());
-      face.addScaledVector(up, -face.dot(up)).normalize(); card(p.clone().addScaledVector(up, hgt * .3), face, up, size * 1.12, hgt * 1.1, "tuft", V(face.x * .5 + out.x * .3, .8, face.z * .5 + out.z * .3).normalize(), [q * .97, q, q * .95], r, v => mix(.55, 1.1, smooth(p.y - .1, p.y + hgt * .7, v.y)));
-    } };
-    for (let i = 0; i < 58; i++) {
-      const t = .3 + .69 * Math.pow(i / 57, .9), a = i * 2.4 + r() * .7, out = V(Math.cos(a), 0, Math.sin(a)), len = spread * Math.pow(1 - t, .42) * (.55 + r() * .6) + .3;
-      const p = at(t), rise = .12 + .5 * t + r() * .2, end = p.clone().addScaledVector(out, len).add(V(0, len * rise, 0));
-      const path = bezier(p, p.clone().addScaledVector(out, len * .55).add(V(0, len * (.02 - .12 * r()), 0)), end, 5);
-      limb(path, .02 + len * .012, .008, 4, grey(.5)); clump(end, .42 + r() * .24, out);
-      for (let k = 0; k < 3 + Math.floor(len * 1.6); k++) { const q = path[2 + Math.floor(r() * 3)], b = a + (r() < .5 ? -1 : 1) * (.5 + r() * .6), l = len * (.22 + r() * .25), e = q.clone().add(V(Math.cos(b) * l, l * (.25 + r() * .5), Math.sin(b) * l)); limb([q, e], .012, .006, 3, grey(.5)); clump(e, .34 + r() * .24, out); }
+    limb(Array.from({ length: 11 }, (_, i) => at(i / 10).add(V(0, i ? 0 : -.2, 0))), .25, .03, 9, p => grey(.36 + .16 * noise3(p.x * 2, p.y * 3, p.z * 2, 8)), .8);
+    const clump = (p, size, out, lit) => {
+      const a = r() * TAU, tone = lit * (.5 + r() * .5);
+      for (let k = 0; k < 2; k++) {
+        const b = a + k * 1.45 + r() * .3, up = V((r() - .5) * .9 + out.x * .45, 1, (r() - .5) * .9 + out.z * .45).normalize(), face = V(Math.cos(b), .45 * (r() - .3), Math.sin(b)), w = size * (.85 + r() * .4);
+        face.addScaledVector(up, -face.dot(up)).normalize();
+        card(p.clone().add(V((r() - .5) * .1, w * .2, (r() - .5) * .1)), face, up, w * 1.15, w, "tuft", V(face.x * .4 + out.x * .5, .8, face.z * .4 + out.z * .5).normalize(), [tone * .96, tone, tone * .93], r, v => mix(.62, 1.1, smooth(p.y - w * .3, p.y + w * .6, v.y)));
+      }
+    };
+    // Clumps follow a limb from `from` to its tip, closer together towards the end.
+    const dress = (path, len, from, size, out, lit) => { const n = Math.max(2, Math.round(len * (1 - from) / .27)); for (let i = 0; i < n; i++) { const t = (from + (1 - from) * Math.pow((i + r() * .7) / n, .8)) * (path.length - 1), k = Math.min(path.length - 2, Math.floor(t)); clump(path[k].clone().lerp(path[k + 1], t - k), size * (.75 + .5 * r()), out, lit); } clump(path[path.length - 1], size, out, lit); };
+    for (let i = 0; i < 45; i++) {
+      const t = .27 + .72 * Math.pow(i / 44, .92), a = i * 2.4 + r() * .7, out = V(Math.cos(a), 0, Math.sin(a)), len = spread * Math.pow(1 - t, .42) * (.5 + r() * .65) + .3, lit = mix(.72, 1.05, t);
+      const p = at(t), rise = .04 + .5 * t + r() * .2, end = p.clone().addScaledVector(out, len).add(V(0, len * rise, 0));
+      const path = bezier(p, p.clone().addScaledVector(out, len * .55).add(V(0, len * (.02 - .16 * r()), 0)), end, 4);
+      limb(path, .018 + len * .011, .008, 3, grey(.36)); dress(path, len, .42, .54, out, lit);
+      for (let k = 0; k < 2 + Math.floor(len); k++) { const q = path[1 + Math.floor(r() * 3)], b = a + (k % 2 ? -1 : 1) * (.5 + r() * .6), l = len * (.24 + r() * .26), o = V(Math.cos(b), 0, Math.sin(b)), e = q.clone().addScaledVector(o, l).add(V(0, l * (.05 + r() * .5), 0)); limb([q, e], .011, .005, 3, grey(.36)); dress([q, e], l, .3, .44, o, lit); }
     }
+    for (let k = 0; k < 7; k++) clump(at(1 - k * .012), .5, V(Math.cos(k * 2.4) * .6, 0, Math.sin(k * 2.4) * .6), 1.05);
   }
   // ---- Broadleaved trees. kind sets habit and leaf.
   const KINDS = {

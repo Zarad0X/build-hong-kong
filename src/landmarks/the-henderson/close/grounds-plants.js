@@ -15,7 +15,7 @@ window.buildTheHendersonPlants = function({ T, group, seed = "henderson-garden" 
     lance: [[0, 1], [1, 1]], big: [[2, 1], [3, 1]],
     frond: [[0, 2, 2]], tuft: [[2, 2]], pinnate: [[3, 2]],
     white: [[0, 3]], blue: [[1, 3]], foxglove: [[2, 3]], hydrangea: [[3, 3]],
-    fern: [[0, 4, 2]], olive: [[2, 4]], vine: [[3, 4]],
+    fern: [[0, 4, 2]], olive: [[2, 4]], orange: [[3, 4]],
   };
   function draw(normals) {
     return (c, w, h) => {
@@ -55,11 +55,10 @@ window.buildTheHendersonPlants = function({ T, group, seed = "henderson-garden" 
       };
       // Clipped small-leaved shrub: shaded leaves below, sunlit rosettes on top.
       for (let i = 0; i < 3; i++) cell("box", i, () => {
-        const base = [[46, 68, 38], [52, 74, 40], [60, 82, 40]][i];
-        for (let k = 0; k < 1500; k++) {
-          const t = k / 1500, a = r() * TAU, d = Math.sqrt(r()) * S * (.46 - .05 * t) * (.86 + .14 * Math.sin(a * 5 + i * 2));
-          const lit = .34 + .8 * t * t + (r() < .06 ? .25 : 0);
-          leaf(S / 2 + Math.cos(a) * d, S / 2 + Math.sin(a) * d, r() * TAU, 21 + r() * 12, 12 + r() * 4, vary(base), lit);
+        const base = [[46, 68, 38], [52, 74, 40], [58, 80, 40]][i];
+        for (let k = 0; k < 330; k++) {
+          const t = k / 330, a = r() * TAU, d = Math.pow(r(), .6) * S * .43 * (.8 + .2 * Math.sin(a * 5 + i * 2));
+          leaf(S / 2 + Math.cos(a) * d, S / 2 + Math.sin(a) * d, r() * TAU, 42 + r() * 18, 25 + r() * 6, vary(base, 9), .4 + .78 * t);
         }
       });
       // Strappy border perennials.
@@ -91,23 +90,26 @@ window.buildTheHendersonPlants = function({ T, group, seed = "henderson-garden" 
       // Norfolk pine branch from above: a stem with rope-like branchlets sweeping forward.
       cell("frond", 0, w => {
         const y0 = S / 2;
-        stroke([[0, y0], [w * .5, y0 + 6], [w - 30, y0]], 9, [84, 72, 48], .8);
-        for (let pass = 0; pass < 2; pass++) for (let j = 0; j < 25; j++) {
-          const t = (j + r() * .7) / 25, side = (j + pass) % 2 ? 1 : -1, x = 8 + t * (w - 70), len = S * .47 * Math.pow(Math.sin(Math.PI * Math.min(1, .2 + t * .78)), .7) * (.72 + .36 * r());
-          const a = side * (1.02 - .42 * t + (r() - .5) * .16), k = (pass ? 1 : .55) * (.8 + .4 * r()), bend = -side * .35;
+        stroke([[0, y0], [w * .5, y0 + 6], [w - 60, y0]], 8, [72, 62, 44], .8);
+        for (let pass = 0; pass < 2; pass++) for (let j = 0; j < 27; j++) {
+          // Shoots of uneven length, some lost, all swept towards the tip.
+          if (r() < .1) continue;
+          const t = (j + r()) / 27, side = (j + pass) % 2 ? 1 : -1, x = 6 + t * (w - 90), len = S * .5 * Math.pow(Math.sin(Math.PI * Math.min(1, .24 + t * .7)), .6) * (.42 + .62 * r());
+          const a = side * (.98 - .5 * t + (r() - .5) * .4), k = (pass ? 1 : .55) * (.72 + .5 * r()), bend = -side * (.2 + .5 * r());
           const p = u => [x + Math.cos(a + bend * u) * len * u, y0 + Math.sin(a + bend * u) * len * u];
-          stroke([p(0), p(.5), p(1)], 7, [34, 48, 30], k * .8);
+          stroke([p(0), p(.5), p(1)], 5, [40, 48, 30], k * .8);
           const n = Math.round(len / 5);
-          for (let m = 0; m < n; m++) { const u = (m + .5) / n, q = p(u); for (const s of [-1, 1]) leaf(q[0], q[1], a + bend * u + s * .62, 13 + 4 * r(), 4.4, vary(u > .86 ? [66, 86, 48] : [42, 60, 38], 8), k * (s < 0 ? 1.12 : .86)); }
+          for (let m = 0; m < n; m++) { const u = (m + .5) / n, q = p(u); for (const s of [-1, 1]) leaf(q[0], q[1], a + bend * u + s * (.45 + .4 * r()), 15 + 9 * r(), 4, vary(u > .84 ? [74, 92, 50] : [44, 60, 38], 9), k * (s < 0 ? 1.14 : .84)); }
         }
       });
       // Hoop pine: bushy tufts of short needle shoots at the ends of long bare limbs.
       cell("tuft", 0, () => {
-        for (let pass = 0; pass < 3; pass++) for (let j = 0; j < 34; j++) {
-          const a = -Math.PI / 2 + (r() - .5) * (pass ? 4.2 : 5.2), len = S * (.16 + .32 * r()), x = S / 2 + (r() - .5) * S * .3, y = S * .62 + (r() - .5) * S * .2, k = .42 + .3 * pass;
-          const p = u => [x + Math.cos(a) * len * u, y + Math.sin(a) * len * u - 30 * u * u];
-          stroke([p(0), p(.5), p(1)], 5, [36, 50, 30], k);
-          for (let m = 0; m < len / 5; m++) { const u = m / (len / 5), q = p(u); for (const s of [-1, 1]) leaf(q[0], q[1], a + s * .6, 12, 4, vary([48, 68, 42], 10), k * (s < 0 ? 1.15 : .85)); }
+        for (let pass = 0; pass < 3; pass++) for (let j = 0; j < 5; j++) {
+          const lean = ((j + .15 + .7 * r()) / 5 - .5) * 2.3, a = -Math.PI / 2 + lean, len = S * (.34 + .5 * r()) * (1 - .3 * Math.abs(lean)), x = S / 2 + lean * 26, y = S - 10 - (2 - pass) * S * .1 - r() * S * .08, k = .46 + .3 * pass, curl = -lean * .5;
+          const p = u => [x + Math.cos(a + curl * u) * len * u, y + Math.sin(a + curl * u) * len * u];
+          stroke([p(0), p(.5), p(1)], 6, [52, 52, 34], k);
+          const n = Math.round(len / 6);
+          for (let m = 1; m <= n; m++) { const u = m / n, q = p(u); for (const s of [-1, 1]) leaf(q[0], q[1], a + curl * u + s * (.5 + .3 * r()), 17 + 8 * r(), 5, vary(u > .8 ? [76, 98, 54] : [46, 66, 42], 10), k * (s < 0 ? 1.15 : .85)); }
         }
       });
       // Feathery compound leaves in flat sprays.
@@ -122,24 +124,26 @@ window.buildTheHendersonPlants = function({ T, group, seed = "henderson-garden" 
           } }
         }
       });
-      // Flowers above their own foliage.
+      // Flowers above their own foliage. White: a twiggy shrub peppered with small blossoms.
       const stems = (n, col, k) => { for (let j = 0; j < n; j++) { const x = S * (.16 + .68 * r()); leaf(x, S - 4, -Math.PI / 2 + (x / S - .5) + (r() - .5) * .6, S * (.24 + .28 * r()), 26, vary(col), k * (.5 + .6 * r())); } };
       cell("white", 0, () => {
-        stems(70, [72, 104, 50], .9);
-        for (let k = 0; k < 46; k++) {
-          const x = S * (.08 + .84 * r()), y = S * (.06 + .6 * r()); stroke([[S / 2 + (x - S / 2) * .5, S - 8], [x, S * .6], [x, y]], 2.5, [86, 112, 58], .8);
-          for (let j = 0; j < 4; j++) { const a = r() * TAU, d = r() * 30, px = x + Math.cos(a) * d, py = y + Math.sin(a) * d * .7; for (let q = 0; q < 5; q++) leaf(px, py, q * 1.257 + a, 9, 8, [206, 204, 188], .84 + .2 * r()); }
+        for (let k = 0; k < 17; k++) {
+          const a = -Math.PI / 2 + (r() - .5) * 1.5, len = S * (.5 + .42 * r()), bend = (r() - .5) * .6, x = S * (.42 + .16 * r()), kk = .5 + .035 * k;
+          const p = u => [x + Math.cos(a + bend * u) * len * u, S - 6 + Math.sin(a + bend * u) * len * u];
+          stroke([p(0), p(.5), p(1)], 3, [92, 82, 58], kk);
+          for (let m = 0; m < 26; m++) { const u = .12 + .88 * m / 26, q = p(u), s = m % 2 ? 1 : -1; leaf(q[0], q[1], a + bend * u + s * (.6 + .6 * r()), 26 + 10 * r(), 13, vary([70, 92, 50]), kk * (.8 + .4 * r())); }
+          for (let m = 0; m < 13; m++) { const u = .3 + .7 * r(), q = p(u), px = q[0] + (r() - .5) * 44, py = q[1] + (r() - .5) * 34, k2 = .62 + .36 * r(); for (let i = 0; i < 5; i++) leaf(px, py, i * 1.257 + r() * .4, 8.5, 7.5, [214, 211, 194], k2); }
         }
       });
       const spike = (x, top, n, size, colours) => {
         stroke([[S / 2 + (x - S / 2) * .72, S - 6], [x, S * .6], [x, top]], 5, [80, 108, 54], .9);
         for (let j = 0; j < n; j++) { const t = j / n, y = top + t * S * .52, w = size * (.35 + .75 * t); for (const s of [-1, 0, 1]) { const q = x + s * w * .7 + (r() - .5) * 6; for (let i = 0; i < 5; i++) leaf(q, y + Math.abs(s) * 5, i * 1.257 + r(), w * .62, w * .5, vary(colours[Math.floor(r() * colours.length)], 10), .8 + .35 * r()); } }
       };
-      cell("blue", 0, () => { stems(60, [70, 104, 50], .9); for (let k = 0; k < 6; k++) spike(S * (.14 + .144 * k), S * (.05 + .16 * r()), 16, 27, [[62, 70, 126], [82, 90, 144], [50, 56, 108]]); });
-      cell("foxglove", 0, () => { stems(60, [82, 112, 58], .9); for (let k = 0; k < 6; k++) spike(S * (.14 + .144 * k), S * (.05 + .2 * r()), 14, 32, k % 3 ? [[150, 92, 140], [172, 122, 158]] : [[232, 212, 214], [222, 190, 204]]); });
+      cell("blue", 0, () => { stems(60, [70, 104, 50], .9); for (let k = 0; k < 6; k++) spike(S * (.14 + .144 * k), S * (.05 + .16 * r()), 16, 27, [[98, 104, 148], [122, 128, 166], [74, 78, 118]]); });
+      cell("foxglove", 0, () => { stems(60, [78, 100, 58], .9); for (let k = 0; k < 6; k++) spike(S * (.14 + .144 * k), S * (.05 + .24 * r()), 14, 26, [[[132, 90, 128], [160, 122, 150]], [[206, 188, 180], [190, 162, 166]], [[208, 200, 164], [214, 208, 188]]][k % 3]); });
       cell("hydrangea", 0, () => {
         for (let k = 0; k < 90; k++) leaf(S * (.12 + .76 * r()), S * (.3 + .66 * r()), r() * TAU, 74, 44, vary([62, 98, 46]), .4 + .7 * k / 90, 2);
-        for (let k = 0; k < 7; k++) { const x = S * (.18 + .64 * r()), y = S * (.16 + .4 * r()); for (let j = 0; j < 80; j++) { const a = r() * TAU, d = Math.sqrt(r()) * 44; leaf(x + Math.cos(a) * d, y + Math.sin(a) * d * .85, r() * TAU, 15, 14, vary([92, 116, 204], 16), .62 + .5 * (1 - d / 44) + .2 * r()); } }
+        for (let k = 0; k < 7; k++) { const x = S * (.18 + .64 * r()), y = S * (.16 + .4 * r()); for (let j = 0; j < 80; j++) { const a = r() * TAU, d = Math.sqrt(r()) * 44; leaf(x + Math.cos(a) * d, y + Math.sin(a) * d * .85, r() * TAU, 15, 14, vary([96, 112, 172], 18), .62 + .5 * (1 - d / 44) + .2 * r()); } }
       });
       // Tree-fern frond.
       cell("fern", 0, w => {
@@ -151,7 +155,11 @@ window.buildTheHendersonPlants = function({ T, group, seed = "henderson-garden" 
       });
       // Fine yellow-olive foliage of the dense young trees at the Murray Road corner.
       cell("olive", 0, () => { for (let k = 0; k < 15; k++) twig(S * (.5 + (r() - .5) * .34), S - 6 - r() * 90, -Math.PI / 2 + (r() - .5) * 1.7, S * (.44 + r() * .42), 20, 38, 17, r() < .45 ? [108, 110, 60] : [68, 84, 48], .5 + .045 * k); });
-      cell("vine", 0, () => { for (let k = 0; k < 11; k++) { const x = S * (.08 + .84 * r()), len = S * (.6 + .38 * r()); stroke([[x, 0], [x + 12 * (r() - .5), len * .5], [x + 16 * (r() - .5), len]], 2.5, [90, 96, 50], .8); for (let j = 0; j < 40; j++) leaf(x + (r() - .5) * 10, r() * len, Math.PI / 2 + (r() - .5) * 2.4, 32, 24, vary([74, 104, 42]), .55 + .55 * r()); } });
+      // Orange marigold-like daisies over feathery leaves.
+      cell("orange", 0, () => {
+        stems(90, [84, 100, 62], .85);
+        for (let k = 0; k < 30; k++) { const x = S * (.1 + .8 * r()), y = S * (.14 + .56 * r()), z = 15 + 9 * r(), q = .7 + .4 * r(); stroke([[S / 2 + (x - S / 2) * .6, S - 6], [x, S * .7], [x, y]], 3, [90, 106, 60], .8); for (let i = 0; i < 11; i++) leaf(x, y, i * .571 + r() * .2, z, 9, vary([198, 106, 38], 16), q); }
+      });
     };
   }
   const map = painted("henderson-leaves-colour", W, H, draw(false), { repeat: false });
@@ -213,27 +221,28 @@ window.buildTheHendersonPlants = function({ T, group, seed = "henderson-garden" 
     limb(Array.from({ length: 9 }, (_, i) => i ? at(i / 8) : at(0).add(V(0, -.2, 0))), .035 + height * .0125, .012, 9, p => grey(.5 + .16 * noise3(p.x * 3, p.y * 2, p.z * 3, 5)), .8);
     const gap = mix(.6, .4, age); let h = height * bare;
     while (h < height * .985) {
-      const t = h / height, n = 5 + Math.floor(r() * (2 + 2 * age) + (age > .9 ? 2 : 0)), a0 = r() * TAU, whorl = .66 + r() * .5;
+      const t = h / height, n = 4 + Math.floor(r() * (3 + 2 * age) + (age > .9 ? 1.5 : 0)), a0 = r() * TAU, whorl = .55 + r() * .62;
       const reach = spread * Math.pow(1 - t, mix(.72, .62, age)) * smooth(-.02, bare + .16, t) * whorl + .14;
       if (!(age > .4 && t < .7 && r() < .1)) for (let k = 0; k < n; k++) {
         if (r() < .05 + .1 * age) continue;
-        const a = a0 + k / n * TAU + (r() - .5) * .5, out = V(Math.cos(a), 0, Math.sin(a)), side = V(-out.z, 0, out.x), len = reach * (.55 + r() * .6);
-        const droop = mix(.02, .34, age) * (1 - t * .8) + (r() - .5) * .24, lift = t > .8 ? .5 * (t - .8) / .2 : 0, p0 = at(t).addScaledVector(out, .03);
-        const pts = Array.from({ length: 5 }, (_, i) => { const u = i / 4; return p0.clone().addScaledVector(out, len * u).add(V(0, len * (lift * u - droop * u + (droop * .85 + .08) * u * u * u), 0)); });
-        limb([pts[0], pts[2], pts[4]], .012 + len * .009, .005, 3, grey(.42));
-        const lit = (.6 + .5 * t) * (.82 + r() * .32), tint = u => { const q = lit * mix(.42, 1.16, smooth(0, .8, u)); return [q * .92, q, q * .92]; };
-        const w = Math.min(.95, .3 + len * .28), up = out.clone().multiplyScalar(.45).add(V(0, .85, 0));
-        const tilt = (r() - .5) * .7; side.applyAxisAngle(out, tilt);
+        const a = a0 + k / n * TAU + (r() - .5) * .7, out = V(Math.cos(a), 0, Math.sin(a)), side = V(-out.z, 0, out.x), len = reach * (.5 + r() * .68), hh = (r() - .5) * gap * .7;
+        // The limb leaves the stem level or a little raised; its soft end hangs 10 to 25 degrees.
+        const rise = mix(.2, .04, age) * (.5 + r()) + (t > .8 ? .9 * (t - .8) / .2 : 0), sag = (t > .86 ? .04 : .2) + .16 * r() + .08 * age, p0 = at(t).addScaledVector(out, .03).add(V(0, hh, 0)), sway = (r() - .5) * .3;
+        const pts = Array.from({ length: 5 }, (_, i) => { const u = i / 4; return p0.clone().addScaledVector(out, len * u).addScaledVector(side, len * sway * u * u).add(V(0, len * (rise * u - sag * u * u), 0)); });
+        limb([pts[0], pts[2], pts[4]], .011 + len * .008, .005, 3, grey(.42));
+        const lit = (.6 + .5 * t) * (.8 + r() * .36), tint = u => { const q = lit * mix(.4, 1.16, smooth(0, .8, u)); return [q * .94, q, q * .92]; };
+        const w = Math.min(.95, .34 + len * .27) * (.8 + .4 * r()), up = out.clone().multiplyScalar(.45).add(V(0, .85, 0));
+        side.applyAxisAngle(out, (r() - .5) * .9);
         frond(pts, side, w, "frond", tint, r, up);
-        if (len > .9) for (const s of [-1, 1]) for (const u of len > 1.9 ? [.34, .62] : [.48]) {
-          const q0 = pts[0].clone().lerp(pts[4], u); q0.y = mix(pts[Math.floor(u * 4)].y, pts[Math.ceil(u * 4)].y, u * 4 % 1);
-          const o = out.clone().applyAxisAngle(V(0, 1, 0), s * (.6 + r() * .35)), l = len * (.34 + r() * .2), hang = -.1 - .3 * age * r();
-          frond([0, .5, 1].map(v => q0.clone().addScaledVector(o, l * v).add(V(0, l * (hang * v + .12 * v * v), 0))), V(-o.z, (r() - .5) * .8, o.x).normalize(), Math.min(.7, .25 + l * .3), "frond", v => tint(.45 + .55 * v), r, up);
+        // Hanging shoots: a second spray turned on its stem gives the limb its body.
+        frond(pts.map((q, i) => q.clone().add(V(0, -.05 * i * w, 0))), side.clone().applyAxisAngle(out, 1 + r() * .8), w * .85, "frond", u => tint(u).map(v => v * .82), r, up);
+        if (len > .8) for (const s of [-1, 1]) for (const u of len > 1.9 ? [.32, .6] : [.42 + .2 * r()]) {
+          if (r() < .12) continue;
+          const q0 = pts[Math.floor(u * 4)].clone().lerp(pts[Math.ceil(u * 4)], u * 4 % 1), o = out.clone().applyAxisAngle(V(0, 1, 0), s * (.5 + r() * .5)), l = len * (.3 + r() * .3);
+          frond([0, .5, 1].map(v => q0.clone().addScaledVector(o, l * v).add(V(0, l * (-.04 * v - (.22 + .3 * age * r()) * v * v), 0))), V(-o.z, (r() - .5) * 1.2, o.x).normalize(), Math.min(.7, .28 + l * .3), "frond", v => tint(.45 + .55 * v), r, up);
         }
-        // Second frond, turned on its stem, so a branch keeps its body when seen edge-on.
-        frond(pts, side.clone().applyAxisAngle(out, 1.15 + r() * .5), w * .8, "frond", u => tint(u).map(v => v * .82), r, up);
       }
-      h += gap * (.72 + r() * .6) * mix(1, .62, t);
+      h += gap * (.5 + r() * 1.05) * mix(1, .62, t);
     }
     for (let k = 0; k < 3; k++) { const a = k * 1.05; card(at(1).add(V(0, .05, 0)), V(Math.cos(a), 0, Math.sin(a)), V(0, 1, 0), .4, .7, "tuft", V(Math.cos(a) * .4, .9, Math.sin(a) * .4), grey(1), r); }
   }
@@ -241,25 +250,27 @@ window.buildTheHendersonPlants = function({ T, group, seed = "henderson-garden" 
   function hoopPine(x, y, z, height, { seed: s = 0, spread = 3.6 } = {}) {
     const r = near("hoop" + s), at = t => V(x + .25 * Math.sin(t * 2.4), y + height * t, z + .3 * t * t);
     limb(Array.from({ length: 13 }, (_, i) => at(i / 12).add(V(0, i ? 0 : -.2, 0))), .25, .03, 10, p => grey(.5 + .2 * noise3(p.x * 2, p.y * 3, p.z * 2, 8)), .8);
-    const clump = (p, size, out) => { for (let k = 0; k < 7; k++) {
-      const a = r() * TAU, e = r() * 1.4 - .3, d = V(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)), up = d.clone().multiplyScalar(.8).add(V(0, .7, 0)).addScaledVector(out, .3).normalize(), face = V(r() - .5, r() - .5, r() - .5).cross(up).normalize(), q = .62 + .5 * smooth(-.3, .9, d.y) + r() * .14;
-      card(p.clone().addScaledVector(d, size * .3), face, up, size, size, "tuft", d.clone().add(V(0, .5, 0)).normalize(), [q * .95, q, q * .96], r);
+    const clump = (p, size, out) => { const a0 = r() * TAU; for (let k = 0; k < 3; k++) {
+      // Brushes stand up at the limb ends, longer than wide.
+      const a = a0 + k * 1.05, face = V(Math.cos(a), 0, Math.sin(a)), up = out.clone().multiplyScalar(.5 + 1.1 * r()).add(V((r() - .5) * .9, .9, (r() - .5) * .9)).normalize(), q = .5 + r() * .36, hgt = size * (.95 + .4 * r());
+      face.addScaledVector(up, -face.dot(up)).normalize(); card(p.clone().addScaledVector(up, hgt * .3), face, up, size * 1.12, hgt * 1.1, "tuft", V(face.x * .5 + out.x * .3, .8, face.z * .5 + out.z * .3).normalize(), [q * .97, q, q * .95], r, v => mix(.55, 1.1, smooth(p.y - .1, p.y + hgt * .7, v.y)));
     } };
-    for (let i = 0; i < 46; i++) {
-      const t = .3 + .69 * Math.pow(i / 45, .9), a = i * 2.4 + r() * .7, out = V(Math.cos(a), 0, Math.sin(a)), len = spread * Math.pow(1 - t, .42) * (.55 + r() * .6) + .3;
+    for (let i = 0; i < 58; i++) {
+      const t = .3 + .69 * Math.pow(i / 57, .9), a = i * 2.4 + r() * .7, out = V(Math.cos(a), 0, Math.sin(a)), len = spread * Math.pow(1 - t, .42) * (.55 + r() * .6) + .3;
       const p = at(t), rise = .12 + .5 * t + r() * .2, end = p.clone().addScaledVector(out, len).add(V(0, len * rise, 0));
       const path = bezier(p, p.clone().addScaledVector(out, len * .55).add(V(0, len * (.02 - .12 * r()), 0)), end, 5);
-      limb(path, .02 + len * .012, .008, 4, grey(.5)); clump(end, .5 + r() * .3 + .1 * t, out);
-      for (let k = 0; k < 2 + Math.floor(len); k++) { const q = path[2 + Math.floor(r() * 3)], b = a + (r() < .5 ? -1 : 1) * (.5 + r() * .6), l = len * (.22 + r() * .25), e = q.clone().add(V(Math.cos(b) * l, l * (.25 + r() * .5), Math.sin(b) * l)); limb([q, e], .012, .006, 3, grey(.5)); clump(e, .42 + r() * .26, out); }
+      limb(path, .02 + len * .012, .008, 4, grey(.5)); clump(end, .42 + r() * .24, out);
+      for (let k = 0; k < 3 + Math.floor(len * 1.6); k++) { const q = path[2 + Math.floor(r() * 3)], b = a + (r() < .5 ? -1 : 1) * (.5 + r() * .6), l = len * (.22 + r() * .25), e = q.clone().add(V(Math.cos(b) * l, l * (.25 + r() * .5), Math.sin(b) * l)); limb([q, e], .012, .006, 3, grey(.5)); clump(e, .34 + r() * .24, out); }
     }
   }
   // ---- Broadleaved trees. kind sets habit and leaf.
   const KINDS = {
     airy: { leaf: "lance", size: .62, per: 5, tone: [1.02, 1.04, .9], bark: .82, open: .5, layers: 0 },
-    big: { leaf: "big", size: .95, per: 6, tone: [.92, .97, .92], bark: .5, open: .38, layers: 0 },
+    big: { leaf: "big", size: .95, per: 6, tone: [.7, .76, .7], bark: .5, open: .4, layers: 0 },
     feather: { leaf: "pinnate", size: .95, per: 5, tone: [.84, .9, .86], bark: 1.15, open: .47, layers: 1 },
     olive: { leaf: "olive", size: .56, per: 15, tone: [1, 1, .92], bark: .5, open: .22, layers: 0 },
-    shrub: { leaf: "olive", size: .4, per: 30, tone: [.72, .86, .8], bark: .5, open: .05, layers: 0 },
+    slim: { leaf: "olive", size: .52, per: 6.5, tone: [1.12, 1.12, .92], bark: .6, open: .42, layers: 0 },
+    shrub: { leaf: "olive", size: .34, per: 26, tone: [.66, .82, .74], bark: .5, open: .05, layers: 0 },
     bare: { leaf: "olive", size: .36, per: 1.2, tone: [1.5, .92, .5], bark: .8, open: .5, layers: 0 },
   };
   function broadleaf(x, y, z, height, { kind = "airy", spread = height * .55, base = .32, seed: s = 0, stems = 1 } = {}) {
@@ -268,36 +279,38 @@ window.buildTheHendersonPlants = function({ T, group, seed = "henderson-garden" 
     const tips = [], n = kind === "airy" || kind === "bare" ? 11 : 13;
     for (let k = 0; k < stems; k++) {
       const a = k / stems * TAU + r(), foot = V(x + (stems > 1 ? Math.cos(a) * .14 : 0), y - .15, z + (stems > 1 ? Math.sin(a) * .14 : 0)), top = V(mid.x + Math.cos(a) * R * (stems > 1 ? .4 : .06), y + height * .86, mid.z + Math.sin(a) * R * (stems > 1 ? .4 : .06));
-      const g = height * (stems > 1 ? .0095 : .0135), path = wander(foot, top, 9, height * .045, r); limb(path, g, .012, 8, bark, .8);
-      const m = Math.ceil(n / stems);
+      const g = height * (stems > 1 ? .0095 : .0135), path = wander(foot, top, kind === "shrub" ? 3 : 9, height * .045, r); limb(path, g, .012, stems > 1 ? 5 : 7, bark, .8);
+      if (kind === "shrub") { tips.push(top); continue; }
+      const m = Math.ceil(n / (stems > 1 ? stems * 1.25 : 1));
       for (let j = 0; j < m; j++) {
         const t = clamp((base * .82 + (1 - base) * .8 * (j + .4) / m) / .86, .1, .96), i = Math.min(8, Math.floor(t * 9)), p = path[i].clone().lerp(path[i + 1], t * 9 - i);
         const b = j * 2.4 + k + r() * .6, v = (p.y - y0) / depth, girth = Math.sqrt(Math.max(.1, 1 - Math.pow(clamp(v * 1.5 - .45, -1, 1), 2))), len = R * girth * (.62 + r() * .4), rise = K.layers ? .1 : .34 + r() * .4;
         const end = p.clone().add(V(Math.cos(b) * len, len * rise + .1, Math.sin(b) * len)), arm = bezier(p, p.clone().lerp(end, .5).add(V(0, len * (K.layers ? .1 : -.06), 0)), end, 4);
-        limb(arm, g * (.62 - .3 * t), .007, 5, bark); tips.push(end);
+        limb(arm, g * (.62 - .3 * t), .007, stems > 1 ? 3 : 4, bark); tips.push(end);
         for (let f = 0; f < 3; f++) { const q = arm[1 + f], c = b + (f % 2 ? 1 : -1) * (.6 + r() * .5), l = len * (.36 + r() * .25), e = q.clone().add(V(Math.cos(c) * l, l * (K.layers ? .08 : .4), Math.sin(c) * l)); limb([q, e], g * .2, .005, 3, bark); tips.push(e); }
       }
       tips.push(top);
     }
     // Leaves gather round the twig tips; a dense crown is also clothed over its outline.
     const place = (p, out, k) => {
-      const q = (kind === "airy" ? .82 + .24 * smooth(-.9, .85, out.y) : kind === "feather" ? .66 + .4 * smooth(-.9, .85, out.y) : .5 + .56 * smooth(-.9, .85, out.y)) * mix(.62, 1, smooth(.1, .95, k)) * (.82 + r() * .34), size = K.size * (.78 + r() * .46), tint = K.tone.map(v => v * q), jit = V(r() - .5, r() - .5, r() - .5);
+      const q = (kind === "airy" ? .82 + .24 * smooth(-.9, .85, out.y) : kind === "feather" ? .66 + .4 * smooth(-.9, .85, out.y) : .5 + .56 * smooth(-.9, .85, out.y)) * mix(.62, 1, smooth(.1, .95, k)) * (K.leaf === "big" ? .6 + r() * .62 : .82 + r() * .34), size = K.size * (K.leaf === "big" ? .62 + r() * .62 : .78 + r() * .46), tint = K.tone.map(v => v * q), jit = V(r() - .5, r() - .5, r() - .5);
       const normal = out.clone().addScaledVector(jit, .5).add(V(0, .4, 0)).normalize();
       let up, face;
       if (K.layers) { up = V(out.x, .12, out.z).addScaledVector(jit, .7).normalize(); face = V(jit.z * .5, 1, jit.x * .5); face.addScaledVector(up, -face.dot(up)).normalize(); }
       else if (K.leaf === "big") { face = out.clone().addScaledVector(jit, 1).normalize(); up = V(r() - .5, 1, r() - .5).cross(face).normalize(); }
+      else if (kind === "slim") { up = V(out.x * .45 + jit.x * .5, 1, out.z * .45 + jit.z * .5).normalize(); face = V(r() - .5, 0, r() - .5).cross(up).normalize(); }
       else { up = out.clone().multiplyScalar(.6).addScaledVector(jit, 1.1).add(V(0, .35, 0)).normalize(); face = V(r() - .5, r() - .5, r() - .5).cross(up).normalize(); }
       card(p, face, up, size, size, K.leaf, normal, tint, r);
     };
     const away = p => V((p.x - mid.x) / R, (p.y - mid.y) / (depth * .55), (p.z - mid.z) / R);
     const perTip = kind === "bare" ? 1 : 3;
-    for (const p of tips) for (let k = 0; k < perTip; k++) { const o = away(p), q = p.clone().add(V(r() - .5, r() - .4, r() - .5).multiplyScalar(K.size * 1.1)); place(q, o.lengthSq() > .01 ? o.clone().normalize() : V(0, 1, 0), o.length()); }
+    for (const p of tips) for (let k = 0; k < perTip; k++) { if (K.leaf === "big" && away(p).length() > 1.05) continue; const o = away(p), q = p.clone().add(V(r() - .5, r() - .4, r() - .5).multiplyScalar(K.size * 1.1)); place(q, o.lengthSq() > .01 ? o.clone().normalize() : V(0, 1, 0), o.length()); }
     if (kind === "airy" || kind === "bare") return;
     const area = 4 * Math.PI * R * depth * .5, total = Math.round(area * K.per);
     for (let i = 0; i < total; i++) {
       const yy = 1 - 2 * (i + .5) / total, a = i * 2.399963, ss = Math.sqrt(1 - yy * yy), d = V(Math.cos(a) * ss, yy, Math.sin(a) * ss);
-      const lump = noise3(d.x * 2.1 + s * 3, d.y * 2.1, d.z * 2.1, 11 + s), k = K.layers ? .4 + .66 * r() : (.34 + 1.12 * lump - (r() < .35 ? .3 * r() : 0)) * (kind === "olive" ? 1.06 - .5 * Math.max(0, d.y) * Math.max(0, d.y) : 1);
-      if (d.y < -.55 && r() < .6 || noise3(d.x * 3.4 + 7, d.y * 3.4 + s, d.z * 3.4, 23) < K.open) continue;
+      const lump = noise3(d.x * 2.1 + s * 3, d.y * 2.1, d.z * 2.1, 11 + s), k = K.layers ? .4 + .66 * r() : (.34 + 1.12 * lump - (r() < .35 ? .3 * r() : 0)) * (kind === "olive" || kind === "slim" ? 1.06 - .5 * Math.max(0, d.y) * Math.max(0, d.y) : 1);
+      if (K.leaf === "big" && k > 1.12 || d.y < -.55 && r() < .6 || noise3(d.x * 3.4 + 7, d.y * 3.4 + s, d.z * 3.4, 23) < K.open) continue;
       const tall = kind === "olive" ? 1.12 : 1, p = V(mid.x + d.x * R * k, mid.y + d.y * depth * .53 * Math.max(k, kind === "olive" && d.y < 0 ? .8 : 0) * tall, mid.z + d.z * R * k);
       if (K.layers) p.y = y0 + Math.round((p.y - y0) / .62) * .62 + (r() - .5) * .16;
       place(p, d, k);

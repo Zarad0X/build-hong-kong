@@ -120,7 +120,7 @@ window.luiSengChunRear=L=>{
   L.shade(soil,"litter","vec2 w=lsUV(hkPos);float a=hsHash(floor(w*vec2(17.,23.)+hsValue(w*9.)*2.)),b=hsValue(w*41.);outgoingLight*=(.55+.9*a*b)*mix(vec3(1.),vec3(1.5,1.05,.7),step(.7,a))*lsDay(hkPos,vec3(0.,1.,0.));");
   slab(ground,m.kerb,P(bed),G,.16);flat(ground,soil,bed.map(([u,v])=>[u+(6.2-u)*.07,v+(-10.3-v)*.07]),G+.17);
   const leafy=(name,colour)=>{const g=window.HK_PROPS.garden({group:ground,seed:"lui-seng-chun-"+name});return{...g,done(){g.plant(name);ground.traverse(o=>{if(o.name==="garden_"+name+"_leaves")o.material.color.setRGB(...colour);});}};};
-  const dark=leafy("fig",[.78,.76,.64]),mango=leafy("mango",[1.75,1.12,.95]);
+  const dark=leafy("fig",[.60,.74,.60]),mango=leafy("mango",[1.75,1.12,.95]);
   const tree=(g,u,v,h,o)=>{const[x,z]=xz(u,v);g.broadleaf(x,G+.1,z,h,o);};
   // First tree: several stems and a dense, uneven crown of small leaves with sprigs that break its outline.
   {const g=dark,[x,z]=xz(6.3,-10.3),r=hk.rng(1190),V=(a,b,c)=>new T.Vector3(a,b,c),R=2.05,H=2.75,cy=4.75;

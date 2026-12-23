@@ -206,6 +206,6 @@ window.luiSengChunArcade=L=>{
   {const w=wall([12.02,-5.04],[12.42,-5.98]);w.quad(B,gold,0,w.w,2.62,3.16,.03);w.box(B,m.timber,-.03,w.w+.03,2.60,3.18,-.03,.026);w.quad(B,L.sheet(768,320,(c,W,H)=>{c.clearRect(0,0,W,H);c.fillStyle="#130d08";c.font=`700 190px ${KAI}`;c.textAlign="center";c.textBaseline="middle";c.fillText("堂福敬",W/2,H/2+6);},{clear:true}),.05,w.w-.05,2.64,3.14,.036);}
   span(m.recess,10.52,10.70,-6.6,-3.2,1.98,2.62);span(m.white,10.7,10.95,-5.05,-4.0,2.16,2.44);span(m.dark,10.95,10.955,-4.98,-4.07,2.18,2.21);
   span(m.timber,11.86,11.98,-5.85,-3.2,2.60,3.9);span(m.timber,11.86,11.98,-3.42,-3.2,G,3.9);span(m.timber,11.86,11.98,-5.85,-5.66,G,3.9);
-for(let i=0;i<30;i++){const k=Math.abs(i-14.5)/14.5,d=.08+.50*Math.pow(k,2.2)+.05*Math.abs(Math.sin(k*9.4));span(m.timber,11.88,11.96,-3.42-i*.0747-.0747,-3.42-i*.0747,2.62-d,2.64);}
+for(let i=0;i<64;i++){const k=Math.abs(i-31.5)/31.5,d=.08+.50*Math.pow(k,2.2)+.05*Math.abs(Math.sin(k*9.4));span(m.timber,11.88,11.96,-3.42-i*.035-.035,-3.42-i*.035,2.62-d,2.64);}
   return{};
 };

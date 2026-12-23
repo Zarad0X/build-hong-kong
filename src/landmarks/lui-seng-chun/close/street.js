@@ -175,7 +175,9 @@ window.luiSengChunStreet=L=>{
   for(let f=0;f<13;f++)for(const[a,b,n]of[[[-1.85,-7.6],[-1.85,-11.3],1],[[-.32,-11.3],[-.32,-12.8],0],[[-1.85,-15.1],[-1.85,-18.8],1],[[-6.1,-7.6],[-1.85,-7.6],1]]){if(!n||r()<.38)continue;const w=wall(a,b),s=.6+r()*(w.w-1.2),y=5.1+f*2.86;w.box(L.neighbour,ac,s-.36,s+.36,y,y+.46,0,.55);w.box(L.neighbour,m.iron,s-.3,s+.3,y-.05,y,0,.5);}
   return{after(root){
     // The street keeps shadows although it fades at its edges; the tower behind must not put the front in shade.
-    root.traverse(o=>{if(!o.isMesh)return;if(roadMeshes.includes(o.material)||o.material===m.brickEnd)o.receiveShadow=!L.atlas;if([tower,low,ac].includes(o.material))o.castShadow=false;
+    root.traverse(o=>{if(!o.isMesh)return;
+      // The faded road is not measured when the studio and the thumbnail frame the house.
+      if([road,m.brickEnd,m.kerbEnd].includes(o.material))o.name="studio_only_road_extension";if(roadMeshes.includes(o.material)||o.material===m.brickEnd)o.receiveShadow=!L.atlas;if([tower,low,ac].includes(o.material))o.castShadow=false;
       if([m.glass,m.pane].includes(o.material))o.renderOrder=2;});
   }};
 };

@@ -31,6 +31,7 @@
     ["north", "北門拱柱與標誌"],
     ["east", "東面核心與綠牆"],
     ["podium", "落客處與大堂雕塑"],
+    ["lobby", "三樓大堂"],
     ["skygarden", "中層拱肋與空中花園"],
     ["crown", "Cloud 39 玻璃天幕"],
     ["garden", "琳寶徑藝術花園"],
@@ -52,6 +53,7 @@
       "north": 56,
       "podium": 48,
       "garden": 60,
+      "lobby": 40,
       "skygarden": 54,
       "crown": 58
     },

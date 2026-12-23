@@ -99,6 +99,7 @@ window.buildTheHenderson = function(detail) {
     return smoothstep(0.10, 0.145, uu) * (1 - smoothstep(0.255, 0.30, uu));
   }
 
+  // The glass bowl and lower shaft, exact below y = 30 m. Above that, use petalPoint.
   function tierSurfaceXY(tier, u, y, outset = 0) {
     const [bx, bz, lobe, t] = basePlanXY(u);
     const [nx, nz] = basePlanNormal(u);
@@ -111,7 +112,7 @@ window.buildTheHenderson = function(detail) {
     if (lobe === 4) swFlush = smoothstep(0.02, 0.16, t) * (1 - smoothstep(0.74, 0.96, t));
 
     let radialShift = 0;
-    if (tier === 1) {
+    {
       let bellyIn = 0;
       if (y < 18.5) {
         const bt = clamp((y - 8.8) / (18.5 - 8.8), 0, 1);
@@ -126,33 +127,6 @@ window.buildTheHenderson = function(detail) {
       }
       const baseOff = (0.45 - 1.05 * swFlush) * (1 - 0.55 * esw);
       radialShift = baseOff + swell - bellyIn - shoulderIn - 0.38 * creaseEff;
-    } else if (tier === 2) {
-      const setback = (1.55 - 0.85 * swFlush) * (1 - 0.68 * esw);
-      const ft = clamp((y - b1t) / Math.max(1, b2t - b1t), 0, 1);
-      let swell = 0, shoulderIn = 0;
-      if (y <= b2b) {
-        const mt = clamp((y - b1t) / Math.max(1, b2b - b1t), 0, 1);
-        swell = -0.45 * Math.pow(1 - mt, 1.7) + 1.05 * Math.sin(Math.PI * Math.pow(mt, 0.85));
-      } else {
-        const st = clamp((y - b2b) / Math.max(1, b2t - b2b), 0, 1);
-        swell = 0.22 * (1 - st);
-        shoulderIn = Math.pow(st, 1.75) * (1.55 * (1 - 0.58 * esw));
-      }
-      const waistPinch = (0.45 + 0.65 * Math.pow(1 - ft, 2.0)) * creaseEff;
-      radialShift = -setback + swell * (1 - 0.62 * esw) - shoulderIn - waistPinch;
-    } else {
-      const setback = (2.55 - 0.35 * swFlush) * (1 - 0.65 * esw);
-      const ft = clamp((y - b2t) / Math.max(1, ct - b2t), 0, 1);
-      const waistIn = 0.92 * Math.pow(1 - smoothstep(0, 0.38, ft), 1.45) * (1 - 0.62 * esw);
-      const bellyOut = 1.38 * Math.sin(Math.PI * smoothstep(0.06, 0.94, ft)) * (1 - 0.62 * esw);
-      let domeIn = 0;
-      const domeStart = ct - 8.8;
-      if (y > domeStart) {
-        const dt = clamp((y - domeStart) / 8.8, 0, 1);
-        domeIn = (1 - Math.sqrt(Math.max(0, 1 - dt * dt))) * (2.65 * (1 - 0.55 * esw));
-      }
-      const creasePinch = (0.55 + 1.18 * Math.pow(1 - smoothstep(0, 0.56, ft), 1.6)) * creaseEff;
-      radialShift = -setback - waistIn + bellyOut - domeIn - creasePinch;
     }
     const eff = radialShift + outset;
     return [bx + nx * eff, bz + nz * eff];
@@ -166,106 +140,148 @@ window.buildTheHenderson = function(detail) {
     return [-tz / ln, tx / ln];
   }
 
-  function cloud39DomeY(x, z) {
-    const wNW = smoothstep(6.2, 10.0, z);
-    const wSW = smoothstep(-6.2, -10.0, z);
-    const hPeak = 187.2 * (1 - wNW - wSW) + 181.2 * wNW + 190.0 * wSW;
-    const dx = (x - 6.8) / 9.2;
-    const dz = Math.max(0, Math.abs(z) - 14.5) / 5.5;
-    const c1 = Math.exp(-Math.pow((z - 8.2) / 1.4, 2)) * 0.95;
-    const c2 = Math.exp(-Math.pow((z + 8.0) / 1.4, 2)) * 0.95;
-    return hPeak - 3.2 * dx * dx - 2.4 * dz * dz - c1 - c2;
+  // ---- The tower as six petals ----
+  // Storeys were counted on two dated photographs: six from the third floor (10.5 m) up to the lower
+  // band (2025-05-14) and twenty-four from there to the last floor line (Chater Garden, 2025-09-18). The site's
+  // limit of 190 m is a level above sea datum, so over the street the highest petal stands 184.7 m
+  // and a storey is 5.52 m. The bands' heights come from the solved cameras, set on that grid.
+  // Each petal is one smooth surface that steps back only where the photographs show a coping:
+  // NW and SE at the lower band, SW and NE at the upper band, Mid at both, the east face at neither.
+  const STOREY = 5.52, FLOOR3 = 10.5;
+  const BAND1 = { bottom: 43.62, neck: 53.5, coping: 55.56, top: 57.62 };
+  const BAND2 = { bottom: 98.82, neck: 106.15, coping: 107.9, top: 109.86 };
+  const LOWER = [[30, 0.95], [37.32, 0.85], [43.62, 0.45], [50.52, -0.5], [55.56, -1.7], [57.62, -2.4]];
+  const UPPER = [[107.28, -4.4], [114.5, -4.0], [125.85, -2.7], [138.23, -1.6], [153.7, -0.6], [166.08, -0.5], [176.4, -1.0], [184.65, -2.0]];
+  const ONE_STEP = [[54.63, -3.9], [62.89, -3.0], [76.31, -1.4], [88.7, -0.6], [99.03, -0.8], [109.86, -1.1], [122.75, -1.5], [143.39, -1.1], [164.02, -0.8], [174.33, -1.1], [179.7, -1.8]];
+  const PETALS = [
+    { id: "SE", from: 0, to: 0.16, top: 179.08, edge: [1, 0], pieces: [[8.8, 57.62, LOWER, 1], [55.25, 0, ONE_STEP, 0]] },
+    { id: "E", from: 0.16, to: 0.24, top: 178.05, edge: [0, 0], pieces: [[8.8, 0, [[30, 0.4], [43.39, 0.1], [99.03, -0.6], [143.39, -1.2], [178.46, -1.8]], 0]] },
+    { id: "NE", from: 0.24, to: 0.4, top: 178.05, edge: [0, 1], pieces: [[8.8, 109.86, [[30, 0.95], [37.32, 0.8], [43.39, 0.5], [56.69, -0.2], [71.15, -0.5], [86.64, -0.45], [99.03, -0.9], [104.19, -1.5], [109.86, -2.8]], 1], [107.49, 0, UPPER, 0]] },
+    { id: "NW", from: 0.4, to: 0.6, top: 179.7, edge: [1, 1], pieces: [[8.8, 57.62, LOWER, 1], [55.25, 0, ONE_STEP, 0]] },
+    { id: "Mid", from: 0.6, to: 0.8, top: 183.82, edge: [1, 1], pieces: [[8.8, 57.62, LOWER, 1], [55.25, 109.86, [[54.63, -3.9], [62.89, -3.0], [76.31, -1.5], [88.7, -0.8], [99.03, -1.1], [104.19, -1.7], [107.28, -2.3], [109.86, -3.0]], 1], [107.49, 0, UPPER, 0]] },
+    { id: "SW", from: 0.8, to: 1, top: 184.65, edge: [1, 1], pieces: [[8.8, 109.86, [[30, -0.1], [43.39, -0.1], [56.69, -0.5], [71.15, -0.7], [86.64, -0.5], [99.03, -0.9], [104.19, -1.5], [107.28, -2.1], [109.86, -2.8]], 1], [107.49, 0, UPPER, 0]] },
+  ];
+  for (const petal of PETALS) {
+    // Panes of equal width along the face: eight across Mid (counted), so about 2.1 m everywhere.
+    const line = [];
+    let length = 0;
+    for (let i = 0; i <= 120; i++) {
+      const u = petal.from + (petal.to - petal.from) * i / 120, [x, z] = basePlanXY(Math.min(u, 0.99999));
+      if (i) length += Math.hypot(x - line[i - 1][1], z - line[i - 1][2]);
+      line.push([u, x, z, length]);
+    }
+    petal.length = length;
+    petal.panes = Math.round(length / 2.14);
+    petal.at = s => {
+      const want = clamp(s / petal.panes, 0, 1) * length;
+      let i = 1;
+      while (i < 120 && line[i][3] < want) i++;
+      const a = line[i - 1], b = line[i];
+      return a[0] + (b[0] - a[0]) * (want - a[3]) / (b[3] - a[3] || 1);
+    };
+    petal.pieces = petal.pieces.map(([bottom, top, keys, step]) => ({ bottom, top: top || petal.top, keys, step: !!step }));
+  }
+  function profile(keys, y) {
+    let i = 1;
+    while (i < keys.length - 1 && keys[i][0] < y) i++;
+    const slope = k => {
+      const a = keys[Math.max(0, k - 1)], b = keys[Math.min(keys.length - 1, k + 1)];
+      return (b[1] - a[1]) / (b[0] - a[0]);
+    };
+    const [ya, a] = keys[i - 1], [yb, b] = keys[i], h = yb - ya, t = clamp((y - ya) / h, 0, 1), q = 1 - t;
+    return (1 + 2 * t) * q * q * a + t * q * q * h * slope(i - 1) + t * t * (3 - 2 * t) * b - t * t * q * h * slope(i);
+  }
+  // Point on a petal: s in panes from its first edge, y in metres, out along the plan normal.
+  function petalPoint(petal, piece, s, y, out = 0) {
+    const u = petal.at(s) % 1;
+    const low = tierSurfaceXY(1, u, Math.min(y, 30), 0), [nx, nz] = basePlanNormal(u);
+    let shift = out;
+    if (y > 30) {
+      const keys = piece.keys;
+      // Below 30 m the shared bowl formula holds, so a full-height piece only adds its change from there.
+      shift += piece.bottom < 30 ? profile(keys, y) - keys[0][1] : 0;
+      if (piece.bottom >= 30) {
+        const [bx, bz, , t] = basePlanXY(u), c = Math.pow(1 - Math.sin(Math.PI * t), 2.2) * (1 - eastSpineWeight(u));
+        shift += profile(keys, y) - 0.4 * c;
+        return [bx + nx * shift, y, bz + nz * shift];
+      }
+    }
+    return [low[0] + nx * shift, y, low[1] + nz * shift];
+  }
+  // Top edge of a piece: rounded down into the crease at the petal's outer corners.
+  function petalTop(petal, piece, s) {
+    const radius = piece.step ? 1.95 : 1.3, w = petal.length / petal.panes;
+    const drop = (d, on) => on && d < radius ? radius - Math.sqrt(Math.max(0, radius * radius - (radius - d) ** 2)) : 0;
+    return piece.top - drop(s * w, petal.edge[0]) - drop((petal.panes - s) * w, petal.edge[1]);
+  }
+  // Half-width of a petal opening, as a share of a pane, at height y of its band. Pointed ogee
+  // tips on the tall lower louvres; short necks on round shoulders for the sky garden above.
+  function openingHalf(band, y) {
+    const low = band.bottom + (band === BAND1 ? 0.55 : 0.4), high = band.neck;
+    if (y <= low || y >= high) return 0;
+    const d = Math.min(y - low, high - y);
+    if (band === BAND1) return 0.305 * Math.pow(smoothstep(0, 1, Math.min(1, d / 2.7)), 0.85);
+    return d < 0.7 ? 0.05 * d / 0.7 : 0.05 + 0.24 * Math.sqrt(1 - (1 - Math.min(1, (d - 0.7) / 0.95)) ** 2);
+  }
+  // Curved sheet over panes [s0, s1] at the given heights; uv = (pane + 100 x petal, metres).
+  function petalSheet(petal, piece, s0, s1, across, ys, out = 0, limit = false) {
+    const pos = [], uv = [], idx = [], k = PETALS.indexOf(petal) * 100, cols = across + 1;
+    for (const y0 of ys) for (let i = 0; i <= across; i++) {
+      const s = s0 + (s1 - s0) * i / across, y = limit ? Math.min(y0, petalTop(petal, piece, s)) : y0;
+      pos.push(...petalPoint(petal, piece, s, y, out));
+      uv.push(k + s, y);
+    }
+    for (let j = 0; j < ys.length - 1; j++) for (let i = 0; i < across; i++) {
+      const a = j * cols + i, c = a + cols;
+      idx.push(a, a + 1, c, a + 1, c + 1, c);
+    }
+    return { pos, uv, idx };
+  }
+  function joinSheets(sheets) {
+    const pos = [], uv = [], idx = [];
+    for (const g of sheets) {
+      const base = pos.length / 3;
+      for (const v of g.pos) pos.push(v);
+      for (const v of g.uv) uv.push(v);
+      for (const v of g.idx) idx.push(v + base);
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+    g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    return g;
   }
 
   // =========================================================================
   // 2. CALIBRATED ARCHITECTURAL MATERIALS & PROCEDURAL TEXTURES
   // =========================================================================
-  function makeCurvedCurtainTex(nightMode) {
-    if (far) return null;
-    const t = hk.canvas(512, 512, (c, w, h) => {
-      c.fillStyle = nightMode ? "#0e1722" : "#557d9c";
-      c.fillRect(0, 0, w, h);
+  // Distant tier: one storey of eight panes, and one pane of each petal band, drawn once and repeated.
+  function farGlassTex() {
+    const t = hk.canvas(512, 256, (c, w, h) => {
       const r = hk.rng(202407);
-      const rows = 4;
-      const rh = h / rows;
-      const cols = 10;
-      const cw = w / cols;
-      for (let j = 0; j < rows; j++) {
-        const y0 = j * rh;
-        for (let b = 0; b < cols; b++) {
-          const bx = b * cw;
-          const v = r();
-          const grad = c.createLinearGradient(0, y0, 0, y0 + rh);
-          if (nightMode) {
-            // Varied realistic office occupancy pockets (champagne-gold & soft cool-white offices!)
-            const state = v < 0.34 ? 0 : (v < 0.72 ? 1 : 2);
-            grad.addColorStop(0.00, "#152130");
-            grad.addColorStop(0.15, state === 1 ? "#f7dca6" : (state === 2 ? "#bfd8ec" : "#121e2c"));
-            grad.addColorStop(0.68, state === 1 ? "#d4ab68" : (state === 2 ? "#7a9cb8" : "#0d1622"));
-            grad.addColorStop(0.86, "#142030");
-            grad.addColorStop(1.00, "#243a50");
-          } else {
-            // Crisp silver-sky-blue curved glass matching 06.jpg & 22.jpg
-            grad.addColorStop(0.00, "#b4c7d4");
-            grad.addColorStop(0.12, "#9cb3c4");
-            grad.addColorStop(0.17, v < 0.25 ? "#8fb5d0" : "#628cab");
-            grad.addColorStop(0.46, v < 0.30 ? "#c8dfee" : (v < 0.65 ? "#89b2ce" : "#557d9c"));
-            grad.addColorStop(0.80, v < 0.28 ? "#6c92b0" : "#3a5f7d");
-            grad.addColorStop(0.92, "#2a465c");
-            grad.addColorStop(1.00, "#9ab2c2");
-          }
-          c.fillStyle = grad;
-          c.fillRect(bx, y0, cw, rh);
-        }
-      }
-      // Crisp slender vertical curved-glass unit joints (~2.0m bays, 06.jpg & 22.jpg!)
-      c.strokeStyle = nightMode ? "#0a1018" : "#1f3242";
-      c.lineWidth = 2.8;
-      for (let x = 0; x <= w; x += cw) {
-        c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke();
-      }
-      // Crisp pale-silver horizontal spandrel transom lines + dark glass shadow line
-      for (let y = 0; y <= h; y += rh) {
-        c.strokeStyle = nightMode ? "#3e5872" : "#cedde8";
-        c.lineWidth = 3.2;
-        c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke();
-        c.strokeStyle = nightMode ? "#0c141e" : "#263c4e";
-        c.lineWidth = 2.0;
-        c.beginPath(); c.moveTo(0, y + rh * 0.14); c.lineTo(w, y + rh * 0.14); c.stroke();
+      for (let j = 0; j < 4; j++) for (let i = 0; i < 8; i++) {
+        const k = 0.9 + r() * 0.2, x = i * 64, y = j * 64;
+        c.fillStyle = `rgb(${88 * k},${116 * k},${140 * k})`; c.fillRect(x, y, 64, 64);
+        c.fillStyle = `rgb(${124 * k},${148 * k},${166 * k})`; c.fillRect(x, y, 64, 14);
+        if (r() < 0.16) { c.fillStyle = "#b9c4bb"; c.fillRect(x + 3, y + 14, 58, 30); }
+        c.fillStyle = "#22313d"; c.fillRect(x, y, 3, 64); c.fillRect(x, y, 64, 4);
       }
     });
-    t.wrapS = t.wrapT = T.RepeatWrapping;
-    t.repeat.set(8, 1);
+    t.wrapT = T.RepeatWrapping;
     return t;
   }
-
-  function makeLouverSlotTex(silverMode = false) {
-    if (far) return null;
-    const t = hk.canvas(256, 256, (c, w, h) => {
-      c.fillStyle = silverMode ? "#7f94a6" : "#1e2933";
-      c.fillRect(0, 0, w, h);
-      for (let y = 0; y < h; y += 8) {
-        c.fillStyle = silverMode ? "#b8c7d4" : "#3b4c5c";
-        c.fillRect(0, y, w, 3.5);
-        c.fillStyle = silverMode ? "#586d7e" : "#141d24";
-        c.fillRect(0, y + 3.5, w, 4.5);
+  function farBandTex(band) {
+    return hk.canvas(64, 256, (c, w, h) => {
+      c.fillStyle = "#a9adb6"; c.fillRect(0, 0, w, h);
+      c.fillStyle = band === BAND1 ? "#1d2b2c" : "#15191b";
+      const span = band.top - band.bottom;
+      for (let y = 0; y < h; y++) {
+        const half = openingHalf(band, band.top - span * y / h) * w;
+        if (half) c.fillRect(w / 2 - half, y, half * 2, 1);
       }
-      c.strokeStyle = silverMode ? "#dce6ee" : "rgba(95,112,126,0.45)";
-      c.lineWidth = silverMode ? 3.5 : 2;
-      for (let x = 0; x < w; x += 64) {
-        c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke();
-      }
-      if (silverMode) {
-        c.strokeStyle = "#cedae4";
-        c.lineWidth = 4;
-        for (let y = 0; y < h; y += 64) {
-          c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke();
-        }
-      }
+      c.fillStyle = "#6d7078"; c.fillRect(0, h * (band.top - band.coping) / span, w, 2);
     });
-    t.wrapS = t.wrapT = T.RepeatWrapping;
-    t.repeat.set(silverMode ? 4 : 16, silverMode ? 6 : 2);
-    return t;
   }
 
   function makePaverTileTex() {
@@ -295,37 +311,13 @@ window.buildTheHenderson = function(detail) {
     return t;
   }
 
-  const curtainDayTex = makeCurvedCurtainTex(false);
-  const curtainNightTex = makeCurvedCurtainTex(true);
-  const louverTex = makeLouverSlotTex(false);
-  const eastSilverCoreTex = makeLouverSlotTex(true);
   const paverTileTex = makePaverTileTex();
 
+  // Close up, close/tower-glass.js replaces the shading of this material with traced reflections.
   const curtainGlassMat = new T.MeshStandardMaterial({
-    color: far ? 0x6f98b5 : 0xa6c8de,
-    map: curtainDayTex,
-    emissive: new T.Color(0x000000),
-    emissiveIntensity: 0.0,
-    roughness: 0.13,
-    metalness: 0.38,
-    transparent: !far,
-    opacity: far ? 1.0 : 0.92,
+    color: far ? 0xc6c4bf : 0x6f8494, map: far ? farGlassTex() : null, roughness: 0.2, metalness: 0.1,
   });
-  hk.glass("henderson_curtain", curtainGlassMat, 0.34, 190, 2.2);
-
-  const crownGlassMat = new T.MeshStandardMaterial({
-    color: far ? 0x89b2cc : 0xb8d6ea,
-    map: curtainDayTex,
-    emissive: new T.Color(0x000000),
-    emissiveIntensity: 0.0,
-    roughness: 0.10,
-    metalness: 0.34,
-    transparent: !far,
-    opacity: far ? 1.0 : 0.78,
-    side: T.DoubleSide,
-  });
-  hk.glass("henderson_crown_glass", crownGlassMat, 0.42, 190, 2.0);
-
+  hk.glass("henderson_curtain", curtainGlassMat, far ? 0.2 : 0.42, 190, 2.14);
   const lobbyGlassMat = new T.MeshStandardMaterial({
     color: far ? 0x3b586c : 0x7699b2,
     roughness: 0.10,
@@ -344,19 +336,8 @@ window.buildTheHenderson = function(detail) {
   });
   hk.satin(champagneMetalMat, 0.34);
 
-  // Bright brushed silver-pewter louvered cladding for East service core spine (hk12.jpg! ZERO black wall!)
-  const eastCoreMat = new T.MeshStandardMaterial({
-    color: 0xcfdbe6,
-    map: eastSilverCoreTex,
-    roughness: 0.36,
-    metalness: 0.44,
-    side: T.DoubleSide,
-  });
-  hk.satin(eastCoreMat, 0.24);
-
   const louverBackingMat = new T.MeshStandardMaterial({
     color: 0x344350,
-    map: louverTex,
     roughness: 0.65,
     metalness: 0.34,
   });
@@ -478,177 +459,63 @@ window.buildTheHenderson = function(detail) {
   // =========================================================================
   // 4. THREE-TIER DOUBLE-CURVED BAUHINIA GLASS TOWER (ALL TIERS)
   // =========================================================================
-  const nU = far ? 40 : 90;
-  const nY1 = far ? 6 : 14;
-  const nY2 = far ? 5 : 12;
-  const nY3 = far ? 7 : 16;
-
-  // --- TIER 1: Bulbous glass bowl base (y=8.8m) up to Band 1 base (~50..52m) ---
-  const t1Glass = new T.Mesh(
-    buildTierShellGeo(1, () => 8.8, u => lobeStaggerLevels(u)[0] + 0.35, nU, nY1, 0.0, 18.0),
-    curtainGlassMat
-  );
-  t1Glass.castShadow = true; t1Glass.receiveShadow = true;
-  tower.add(t1Glass);
-
-  // Curved glass underside closing Tier 1 bowl cleanly above the lobby/plaza (y=8.8m)
-  const t1Under = new T.Mesh(buildHorizontalCapGeo(1, () => 8.85, nU, -0.1, true, 8.85), champagneMetalMat);
+  // Underside of the glass bowl, above the ground floor.
+  const t1Under = new T.Mesh(buildHorizontalCapGeo(1, () => 8.85, far ? 40 : 90, -0.1, true, 8.85), champagneMetalMat);
   tower.add(t1Under);
-
-  // Band 1 dark recessed horizontal acoustic louver drum (sits behind Blender willow-leaf arcade!)
-  const band1Drum = new T.Mesh(
-    buildTierShellGeo(1, u => lobeStaggerLevels(u)[0] - 0.1, u => lobeStaggerLevels(u)[1] - 0.1, nU, far ? 2 : 5, -0.36, 8.0),
-    louverBackingMat
-  );
-  band1Drum.castShadow = !far; band1Drum.receiveShadow = true;
-  tower.add(band1Drum);
-
-  // Tier 1 top shoulder terrace deck (behind Band 1 coping collar, lush green terrace rim!)
-  const t1Deck = new T.Mesh(buildHorizontalCapGeo(1, u => lobeStaggerLevels(u)[1] - 0.55, nU, -0.45, false, 64.2), turfMat);
-  t1Deck.receiveShadow = true;
-  tower.add(t1Deck);
-
-  // --- TIER 2: Mid-zone Bauhinia glass lobes (band1_top-1m .. band2_bot+0.25m) ---
-  const t2Glass = new T.Mesh(
-    buildTierShellGeo(2, u => lobeStaggerLevels(u)[1] - 0.9, u => lobeStaggerLevels(u)[2] + 0.25, nU, nY2, 0.0, 18.0),
-    curtainGlassMat
-  );
-  t2Glass.castShadow = true; t2Glass.receiveShadow = true;
-  tower.add(t2Glass);
-
-  // 22/F Sky Garden recessed perimeter terrace floor & inner glazed atrium wall (inset -1.65m behind Band 2 almond arches!)
-  const sgFloor = new T.Mesh(buildHorizontalCapGeo(2, u => lobeStaggerLevels(u)[2] + 0.20, nU, -0.25, false, 110.5), paverMat);
-  tower.add(sgFloor);
-  const sgInner = new T.Mesh(
-    buildTierShellGeo(2, u => lobeStaggerLevels(u)[2] - 0.1, u => lobeStaggerLevels(u)[3] + 0.1, nU, far ? 2 : 4, -1.75, 8.0),
-    louverBackingMat
-  );
-  tower.add(sgInner);
-  const t2Deck = new T.Mesh(buildHorizontalCapGeo(2, u => lobeStaggerLevels(u)[3] - 0.45, nU, -0.40, false, 118.2), darkInteriorMat);
-  tower.add(t2Deck);
-
-  // --- TIER 3: Soaring High-Zone Glass Bud & Cloud 39 Perimeter (band2_top-1m .. crown_top) ---
-  const t3Glass = new T.Mesh(
-    buildTierShellGeo(3, u => lobeStaggerLevels(u)[3] - 1.1, u => lobeStaggerLevels(u)[4] - 0.25, nU, nY3, 0.0, 18.5),
-    curtainGlassMat
-  );
-  t3Glass.castShadow = true; t3Glass.receiveShadow = true;
-  tower.add(t3Glass);
-
-  // Recessed dark interior structural floor slabs & central elevator core (prevents hollow wash-out!)
-  if (!far) {
-    const coreH = 176.5;
-    const coreMesh = new T.Mesh(new T.CylinderGeometry(8.2, 9.8, coreH, 16), darkInteriorMat);
-    coreMesh.position.set(-2.5, coreH * 0.5 + 0.5, 0);
-    tower.add(coreMesh);
-    for (const fy of [22, 34, 46, 76, 88, 100, 132, 146, 160, 173]) {
-      const tr = fy < 64 ? 1 : (fy < 118 ? 2 : 3);
-      const slab = new T.Mesh(buildHorizontalCapGeo(tr, () => fy, 36, -1.65, false, fy), darkInteriorMat);
-      tower.add(slab);
+  if (far) {
+    const glass = [], bands = [[], []];
+    const levels = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
+    for (const petal of PETALS) for (const piece of petal.pieces) {
+      const n = petal.panes, across = Math.ceil(n * 0.8), low = piece.bottom;
+      const add = (list, ys, scale) => {
+        const g = petalSheet(petal, piece, 0, n, across, ys, 0, true);
+        for (let k = 0; k < g.uv.length; k += 2) { g.uv[k] = (g.uv[k] % 100) * scale[0]; g.uv[k + 1] = (g.uv[k + 1] - scale[1]) * scale[2]; }
+        list.push(g);
+      };
+      const wall = (a, b, k) => add(glass, a < 9 ? [8.8, 10.5, 13, 18.5, ...levels(30, b, 3)] : levels(a, b, k), [1 / 8, FLOOR3, 1 / (4 * STOREY)]);
+      const banded = petal.id !== "E";
+      if (low < 9) {
+        if (banded) { wall(low, BAND1.bottom, 5); add(bands[0], levels(BAND1.bottom, BAND1.top, 4), [1, BAND1.bottom, 1 / (BAND1.top - BAND1.bottom)]); }
+        else wall(low, piece.top, 3);
+      }
+      const reaches2 = banded && low < BAND2.bottom && piece.top > BAND2.bottom;
+      if (reaches2) {
+        wall(low < 9 ? BAND1.top : low, BAND2.bottom, 6);
+        add(bands[1], levels(BAND2.bottom, BAND2.top, 3), [1, BAND2.bottom, 1 / (BAND2.top - BAND2.bottom)]);
+      }
+      if (banded && piece.top > BAND2.top) wall(Math.max(low, reaches2 ? BAND2.top : low), piece.top, 8);
+      // Side returns, where a petal stands in front of its neighbour.
+      for (const [s, sign] of [[0, 1], [n, -1]]) {
+        if (!banded) continue;
+        const ys = levels(Math.max(low, 30), piece.top - 1, 6), pos = [], uv = [], idx = [];
+        ys.forEach((y, r) => { pos.push(...petalPoint(petal, piece, s, y), ...petalPoint(petal, piece, s, y, -3)); uv.push(0, 0, 0.1, 0);
+          if (r) idx.push(...(sign > 0 ? [2 * r - 2, 2 * r, 2 * r - 1, 2 * r - 1, 2 * r, 2 * r + 1] : [2 * r - 2, 2 * r - 1, 2 * r, 2 * r - 1, 2 * r + 1, 2 * r])); });
+        glass.push({ pos, uv, idx });
+      }
     }
-  }
-
-  // Sleek East Service Core Cladding Strip (hk12.jpg! Flush metallic vertical core band on -X side)
-  {
-    const nUE = far ? 10 : 20;
-    const makeEastStripe = (tier, y0, y1) => {
-      const pos = [], uvs = [], idx = [];
-      const ny = far ? 2 : 6;
-      for (let j = 0; j <= ny; j++) {
-        const fy = j / ny;
-        const y = y0 + (y1 - y0) * fy;
-        for (let i = 0; i <= nUE; i++) {
-          const u = 0.135 + 0.130 * (i / nUE);
-          const [x, z] = tierSurfaceXY(tier, u, y, 0.10);
-          pos.push(x, y, z);
-          uvs.push(i / nUE, fy * 4);
-        }
-      }
-      const cols = nUE + 1;
-      for (let j = 0; j < ny; j++) {
-        for (let i = 0; i < cols - 1; i++) {
-          const a = j * cols + i, b = a + 1, c = a + cols, d = c + 1;
-          idx.push(a, b, c, b, d, c);
-        }
-      }
-      const g = new T.BufferGeometry();
-      g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
-      g.setAttribute("uv", new T.Float32BufferAttribute(uvs, 2));
-      g.setIndex(idx);
-      g.computeVertexNormals();
-      return new T.Mesh(g, eastCoreMat);
+    const main = new T.Mesh(joinSheets(glass), curtainGlassMat);
+    main.castShadow = true;
+    tower.add(main);
+    [BAND1, BAND2].forEach((band, i) => {
+      tower.add(new T.Mesh(joinSheets(bands[i]), new T.MeshStandardMaterial({ map: farBandTex(band), roughness: 0.42, metalness: 0.3 })));
+    });
+    // Terraces behind the copings, the skylight half of the roof and the planted half.
+    const cap = (list, inset, mat, y) => {
+      const pts = [];
+      for (const [petal, piece] of list) for (let i = 0; i < 6; i++) { const p = petalPoint(petal, piece, petal.panes * i / 6, Math.min(y, piece.top), inset); pts.push([p[0], p[2]]); }
+      return pts;
     };
-    tower.add(makeEastStripe(1, 14.0, 50.5));
-    tower.add(makeEastStripe(2, 65.5, 109.5));
-    tower.add(makeEastStripe(3, 120.5, 178.0));
-  }
-
-  // =========================================================================
-  // 5. CLOUD 39 TRIPLE-LOBED GLASS DOME & EAST GREEN ROOF TERRACE (aerial_z19.png!)
-  // =========================================================================
-  {
-    // West half Cloud 39 curved triple-lobed skylight glass dome (x from -1.8 to West Tier 3 rim)
-    const nZ = far ? 18 : 42;
-    const nX = far ? 6 : 14;
-    // Precompute West rim X at each z row
-    const westRimX = (zT) => {
-      let bx = 13.5, bd = 999;
-      for (let k = 0; k < 120; k++) {
-        const u = 0.42 + 0.56 * (k / 119);
-        const ct = lobeStaggerLevels(u)[4];
-        const [x, z] = tierSurfaceXY(3, u, ct - 0.8, -0.15);
-        const d = Math.abs(z - zT);
-        if (d < bd) { bd = d; bx = x; }
-      }
-      return bx;
-    };
-    const pos = [], uvs = [], idx = [];
-    for (let j = 0; j <= nZ; j++) {
-      const fz = j / nZ;
-      const z = -15.8 + 31.6 * fz;
-      const xMax = westRimX(z) - 0.22;
-      for (let i = 0; i <= nX; i++) {
-        const fx = i / nX;
-        const x = -1.8 + (xMax + 1.8) * fx;
-        const y = cloud39DomeY(x, z);
-        pos.push(x, y, z);
-        uvs.push(fx * 2.5, fz * 6.0);
-      }
-    }
-    const cols = nX + 1;
-    for (let j = 0; j < nZ; j++) {
-      for (let i = 0; i < cols - 1; i++) {
-        const a = j * cols + i, b = a + 1, c = a + cols, d = c + 1;
-        // Outward +Y normal: (c-a)=(0,0,+dz), (b-a)=(+dx,0,0) -> (c-a) x (b-a) = +Y!
-        idx.push(a, c, b, b, c, d);
-      }
-    }
-    const gDome = new T.BufferGeometry();
-    gDome.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
-    gDome.setAttribute("uv", new T.Float32BufferAttribute(uvs, 2));
-    gDome.setIndex(idx);
-    gDome.computeVertexNormals();
-    const domeMesh = new T.Mesh(gDome, crownGlassMat);
-    roof.add(domeMesh);
-
-    // Solid roof slab beneath Cloud 39 + East green roof terrace (y = 178.3m)
-    const roofBase = new T.Mesh(buildHorizontalCapGeo(3, () => 178.3, far ? 32 : 64, -0.8, false, 178.3), paverMat);
-    roofBase.receiveShadow = true;
-    roof.add(roofBase);
-
-    // Lush East Green Roof Terrace Lawn (aerial_z19.png! x in [-15.8, -5.2], z in [-16.2, +16.2])
-    addPolySlab(roof, [
-      [-5.4, -15.8], [-12.2, -16.2], [-15.6, -11.5], [-16.0, 0.0],
-      [-15.6, 11.5], [-12.2, 16.0], [-5.4, 15.8],
-    ], 178.30, 178.58, turfMat, false);
-
-    // Recessed East Mechanical Louver Vent Well Strip (silver-slate louvers matching aerial_z19.png!)
-    const ventFrame = new T.Mesh(new T.BoxGeometry(2.5, 0.65, 16.0), champagneMetalMat);
-    ventFrame.position.set(-14.0, 178.85, -0.4);
-    roof.add(ventFrame);
-    const ventCore = new T.Mesh(new T.BoxGeometry(1.85, 0.72, 15.2), eastCoreMat);
-    ventCore.position.set(-14.0, 178.88, -0.4);
-    roof.add(ventCore);
+    const whole = piece => PETALS.map(p => [p, piece(p)]);
+    addPolySlab(tower, cap(whole(p => p.pieces[0]), -0.4, 0, BAND1.top - 0.95), BAND1.top - 1.35, BAND1.top - 0.75, turfMat, false);
+    addPolySlab(tower, cap(whole(p => p.pieces.find(q => q.top > 110)), -0.4, 0, BAND2.top - 0.75), BAND2.top - 1.25, BAND2.top - 0.65, turfMat, false);
+    addPolySlab(roof, cap(whole(p => p.pieces.at(-1)), -0.2, 0, 177.6), 177, 177.6, paverMat, false);
+    addPolySlab(roof, [[-10, -17], [-6, -17], [-6, 17], [-10, 17]], 177.6, 177.9, turfMat, false);
+    [["NW", 179.2], ["Mid", 183.4], ["SW", 184.1]].forEach(([id, y], i) => {
+      const petal = PETALS.find(p => p.id === id), piece = petal.pieces.at(-1), rim = [];
+      for (let k = 0; k <= 8; k++) { const p = petalPoint(petal, piece, petal.panes * k / 8, y, -0.1); if (p[0] > 0.6) rim.push([p[0], p[2]]); }
+      const ends = i === 0 ? [[0.6, 8.6], [0.6, 20]] : i === 1 ? [[0.6, -8.2], [0.6, 8.6]] : [[0.6, -20.6], [0.6, -8.2]];
+      addPolySlab(roof, [...rim, ...ends], 177.6, y, curtainGlassMat, false);
+    });
   }
 
   // =========================================================================
@@ -688,22 +555,6 @@ window.buildTheHenderson = function(detail) {
   // =========================================================================
   // 7. DISTANT "MAP" LIGHTWEIGHT SILHOUETTE BRANCH (ZERO close/ leakage!)
   // =========================================================================
-  if (far) {
-    // Crisp satin champagne-silver arcade bands at Band 1 & Band 2 so 3-tier Bauhinia reads clearly from far away!
-    tower.add(new T.Mesh(
-      buildTierShellGeo(1, u => lobeStaggerLevels(u)[0] + 0.1, u => lobeStaggerLevels(u)[1], 36, 2, 0.28, 12),
-      champagneMetalMat
-    ));
-    tower.add(new T.Mesh(
-      buildTierShellGeo(2, u => lobeStaggerLevels(u)[2] + 0.1, u => lobeStaggerLevels(u)[3], 36, 2, 0.26, 10),
-      champagneMetalMat
-    ));
-    // Simplified roof parapet & crown trim
-    roof.add(new T.Mesh(
-      buildTierShellGeo(3, u => lobeStaggerLevels(u)[4] - 1.2, u => lobeStaggerLevels(u)[4] + 0.45, 36, 1, 0.24, 4),
-      champagneMetalMat
-    ));
-  }
   if (far) { // podium
     // Simplified sculpted podium cradle piers & North sign fascia
     for (const [px, pz] of [[-12.2, 22.0], [5.8, 22.4], [17.8, 8.2], [18.0, -8.0], [10.0, -21.8], [-11.5, -21.6]]) {
@@ -734,13 +585,13 @@ window.buildTheHenderson = function(detail) {
       T, root, hk, atlas,
       groups: { tower, podium, roof, plaza, garden, bridges, nightGroup },
       mats: {
-        curtainGlassMat, crownGlassMat, lobbyGlassMat, champagneMetalMat,
-        eastCoreMat, louverBackingMat, darkInteriorMat, terrazzoMat,
+        curtainGlassMat, lobbyGlassMat, champagneMetalMat, louverBackingMat, darkInteriorMat, terrazzoMat,
         paverMat, darkGraniteMat, turfMat, shrubMat,
       },
+      petals: { STOREY, FLOOR3, BAND1, BAND2, PETALS, petalPoint, petalTop, petalSheet, joinSheets, openingHalf, addPolySlab, buildHorizontalCapGeo },
       math: {
         clamp, smoothstep, catmullRomOpen, basePlanXY, basePlanNormal,
-        lobeStaggerLevels, eastSpineWeight, tierSurfaceXY, tierSurfaceNormal, cloud39DomeY,
+        lobeStaggerLevels, eastSpineWeight, tierSurfaceXY, tierSurfaceNormal,
       },
     });
   }
@@ -750,22 +601,22 @@ window.buildTheHenderson = function(detail) {
   // =========================================================================
   root.userData.detailViews = {
     orbit: {
-      target: [0, 92, 4],
+      target: [0, 89, 4],
       theta: 0.92,
       phi: 1.24,
-      span: 232,
+      span: 228,
       frameWidth: 168,
-      mobile: { span: 256, frameWidth: 184, phi: 1.22 },
-      note: "花蕾全景 · 三層錯落洋紫荊曲面玻璃高塔、中層拱肋、Cloud 39 天幕與琳寶徑藝術花園",
+      mobile: { span: 252, frameWidth: 184, phi: 1.22 },
+      note: "花蕾全景 · 六片曲面玻璃花瓣、上下兩道尖拱開口帶、Cloud 39 天幕與琳寶徑藝術花園",
     },
     west: {
-      target: [2, 92, 0],
-      theta: 1.54,
+      target: [2, 89, 0],
+      theta: 1.72,
       phi: 1.44,
-      distance: 262,
+      distance: 256,
       fieldOfView: 48,
-      mobile: { distance: 302, fieldOfView: 52 },
-      note: "遮打花園西立面 · 標誌性三瓣雙曲銀藍玻璃、錯落高度及上下兩道鏤空拱肋帶",
+      mobile: { distance: 296, fieldOfView: 52 },
+      note: "遮打花園西立面 · 三片花瓣各自高低收分，摺縫鑲淺色金屬邊，下帶高窗百葉、上帶空中花園",
     },
     north: {
       target: [-2, 14, 24],
@@ -777,13 +628,13 @@ window.buildTheHenderson = function(detail) {
       note: "北門拱柱與標誌 · 托舉弧形玻璃底腹的雕塑金屬拱柱、The Henderson 懸挑標誌及北面天橋",
     },
     east: {
-      target: [-4, 92, 2],
+      target: [-4, 89, 2],
       theta: -1.78,
       phi: 1.38,
-      distance: 260,
+      distance: 254,
       fieldOfView: 48,
-      mobile: { distance: 298, fieldOfView: 52 },
-      note: "東面核心與綠牆 · 東側銀灰百葉核心筒立面、東北圓角拱廊、花崗岩門牌及垂直綠化牆",
+      mobile: { distance: 292, fieldOfView: 52 },
+      note: "東面核心與綠牆 · 平直的核心筒玻璃面夾在東南、東北兩片花瓣之間，下方為垂直綠牆",
     },
     podium: {
       target: [0, 7.2, -23],
@@ -794,23 +645,32 @@ window.buildTheHenderson = function(detail) {
       mobile: { distance: 44, fieldOfView: 54 },
       note: "南面落客處與大堂 · 鏡面金屬波浪雨棚、全高弧形玻璃門廳及南面架空行人連廊",
     },
+    lobby: {
+      target: [10.2, 13.0, -3.2],
+      theta: 3.02,
+      phi: 1.62,
+      distance: 14,
+      fieldOfView: 62,
+      mobile: { distance: 14, fieldOfView: 72 },
+      note: "三樓大堂 · 橢圓淺浮雕天花、鼓形金屬柱、鏡面挑廊、雕塑感扶梯圍邊與紅色氣球天鵝",
+    },
     skygarden: {
-      target: [6, 92, 6],
-      theta: 1.12,
-      phi: 1.36,
-      distance: 96,
-      fieldOfView: 48,
-      mobile: { distance: 116, fieldOfView: 52 },
-      note: "中層拱肋與空中花園 · 下層柳葉形通風拱肋及 22 樓杏仁形鏤空空中花園與綠化露台",
+      target: [9, 52, 6],
+      theta: 1.24,
+      phi: 1.62,
+      distance: 62,
+      fieldOfView: 46,
+      mobile: { distance: 78, fieldOfView: 50 },
+      note: "花瓣開口帶 · 逐格對齊幕牆的尖拱開口，紫灰金屬面板接縫、彩色百葉與簷上植栽",
     },
     crown: {
-      target: [-1, 178, 0],
-      theta: 0.72,
-      phi: 0.86,
-      distance: 78,
+      target: [0, 178, 0],
+      theta: 1.05,
+      phi: 0.92,
+      distance: 74,
       fieldOfView: 46,
-      mobile: { distance: 96, fieldOfView: 50 },
-      note: "Cloud 39 玻璃天幕 · 西半三瓣拱肋全玻璃宴會廳天幕、觀景陽台及東半綠化天台與弧形女兒牆",
+      mobile: { distance: 92, fieldOfView: 50 },
+      note: "Cloud 39 玻璃天幕 · 西半三道肋架天幕與西北角露台、中央設備槽與洗窗吊臂、東半鋪面與植栽",
     },
     garden: {
       target: [-6, 4.5, 40],
@@ -822,15 +682,15 @@ window.buildTheHenderson = function(detail) {
       note: "琳寶徑藝術花園 · 札哈·哈蒂流線白色花槽長椅、Ned Kahn 呼吸之樹雕塑、金色光樹與南洋杉",
     },
     night: {
-      target: [0, 92, 2],
+      target: [0, 89, 2],
       theta: 0.88,
       phi: 1.36,
-      distance: 262,
+      distance: 256,
       fieldOfView: 48,
-      mobile: { distance: 302, fieldOfView: 52 },
+      mobile: { distance: 296, fieldOfView: 52 },
       exposure: 1.02,
       lightScale: [0.20, 0.24, 0.34],
-      note: "夜間流光幕牆 · 沿花瓣折縫流動的冷銀光帶、背光拱肋、Cloud 39 頂冠暖光與藝術花園夜景",
+      note: "夜間流光幕牆 · 沿花瓣摺縫與瓣頂的冷銀光帶、成片亮燈的辦公層、三樓大堂暖光與花園夜景",
     },
   };
 
@@ -838,18 +698,6 @@ window.buildTheHenderson = function(detail) {
     const isNight = viewId === "night";
     nightGroup.visible = isNight;
     if (hk.strength) hk.strength.value = isNight ? 0.14 : 1.0;
-
-    curtainGlassMat.map = isNight ? curtainNightTex : curtainDayTex;
-    curtainGlassMat.emissiveMap = isNight ? curtainNightTex : null;
-    curtainGlassMat.emissive.setHex(isNight ? 0xffe4b4 : 0x000000);
-    curtainGlassMat.emissiveIntensity = isNight ? 1.25 : 0.0;
-    curtainGlassMat.needsUpdate = true;
-
-    crownGlassMat.map = isNight ? curtainNightTex : curtainDayTex;
-    crownGlassMat.emissiveMap = isNight ? curtainNightTex : null;
-    crownGlassMat.emissive.setHex(isNight ? 0xffdfaa : 0x000000);
-    crownGlassMat.emissiveIntensity = isNight ? 1.45 : 0.0;
-    crownGlassMat.needsUpdate = true;
 
     if (closeCtrl && closeCtrl.setNight) closeCtrl.setNight(isNight);
   };

@@ -1,6 +1,6 @@
 // Close-range parts of The Henderson, loaded for the map close-up and the viewer alike.
 // tower.js: everything above the glass bowl's underside. podium.js: ground and second floors. grounds.js: garden and streets.
-window.buildTheHendersonCloseDetails = function({ T, root, hk, atlas, groups, mats, math }) {
+window.buildTheHendersonCloseDetails = function({ T, root, hk, atlas, groups, mats, math, petals }) {
   function mountSculpt(factoryName, parent, mat, pos = [0, 0, 0], castShadow = true) {
     const fn = window[factoryName];
     if (typeof fn !== "function") return null;
@@ -30,6 +30,6 @@ window.buildTheHendersonCloseDetails = function({ T, root, hk, atlas, groups, ma
   });
   const shared = { mountSculpt, stainlessMat, reflections, glassRailMat };
   const parts = ["buildTheHendersonTower", "buildTheHendersonPodium", "buildTheHendersonGrounds"]
-    .map(name => window[name]({ T, root, hk, atlas, groups, mats, math, shared }));
+    .map(name => window[name]({ T, root, hk, atlas, groups, mats, math, petals, shared }));
   return { setNight(isNight) { for (const part of parts) if (part && part.setNight) part.setNight(isNight); } };
 };

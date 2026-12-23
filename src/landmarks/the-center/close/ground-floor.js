@@ -672,25 +672,61 @@ window.buildTheCenterGroundFloor = function(ctx) {
   mesh(podium, new T.PlaneGeometry(7.2, 0.675), new T.MeshBasicMaterial({ map: letters, transparent: true, depthWrite: false }), 0, 8.0, 18.72);
 
   // =========================================================================
-  // 3. PLAZA POOL: a rounded overflow lip of grey granite, a dark green speckled floor seen through
-  //    clear water, a drum plinth with floodlights for the buffalo, and two hedge islands (2014-09).
+  // 3. PLAZA POOL: a bow of dark granite with a thick round overflow lip, a gutter and a pale seat round
+  //    it, and a bay bitten out where the paving swells in (2014-09, 2015-06); a dark green speckled
+  //    floor seen through clear water, a drum plinth for the buffalo and three hedge islands.
   // =========================================================================
-  const PX = 15.8, PZ = 41.2, PW = 9.6, PD = 13.8;
-  function roundRect(path, w, d, rad, cx, cz) {
-    const x0 = cx - w / 2, x1 = cx + w / 2, z0 = cz - d / 2, z1 = cz + d / 2;
-    path.moveTo(x0 + rad, -z0);
-    path.lineTo(x1 - rad, -z0); path.quadraticCurveTo(x1, -z0, x1, -z0 - rad);
-    path.lineTo(x1, -z1 + rad); path.quadraticCurveTo(x1, -z1, x1 - rad, -z1);
-    path.lineTo(x0 + rad, -z1); path.quadraticCurveTo(x0, -z1, x0, -z1 + rad);
-    path.lineTo(x0, -z0 - rad); path.quadraticCurveTo(x0, -z0, x0 + rad, -z0);
+  // The crest of the lip, walked from the drum round the west and south to the back wall. Each point:
+  // x, z, unit normal away from the water, that normal mitred at the corners, and the gutter's extra width.
+  const POOL = (() => {
+    const pts = [], add = (x, z, nx, nz, g = 0) => pts.push({ x, z, nx, nz, mx: nx, mz: nz, g });
+    const arc = (cx, cz, r, a0, a1, n, out, g = () => 0) => {
+      for (let i = 0; i <= n; i++) { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); add(cx + r * c, cz + r * s, out * c, out * s, g(i / n)); }
+    };
+    add(17.1, 37.8, 0.745, -0.667); add(15.4, 35.9, 0.745, -0.667);
+    arc(16.65, 41.54, 5.78, 257.5, 162.2, 26, 1);
+    arc(9.46, 46.48, 3.6, -62, 30, 18, -1, t => 0.42 * Math.sin(Math.PI * t));
+    arc(14.4, 49.33, 2.1, 210, 90, 14, 1);
+    add(20.8, 51.43, 0, 1);
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      if (Math.hypot(a.x - b.x, a.z - b.z) > 0.03) continue;
+      const mx = a.nx + b.nx, mz = a.nz + b.nz, k = 2 / (mx * mx + mz * mz);
+      a.mx = b.mx = mx * k; a.mz = b.mz = mz * k;
+    }
+    return pts;
+  })();
+  // Sweeps a profile of [offset out from the crest, height, 1 if beyond the gutter] along the outline.
+  // Smooth along the profile; texture coordinates in metres.
+  function sweep(profile, mat, path = POOL, along = 1) {
+    const P = [], N = [], U = [], I = [], m = profile.length;
+    const slope = profile.map((_, j) => {
+      const a = profile[Math.max(0, j - 1)], b = profile[Math.min(m - 1, j + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l];
+    });
+    let u = 0;
+    path.forEach((q, i) => {
+      if (i) u += Math.hypot(q.x - path[i - 1].x, q.z - path[i - 1].z);
+      let v = 0;
+      profile.forEach(([o, y, far], j) => {
+        if (j) v += Math.hypot(o - profile[j - 1][0], y - profile[j - 1][1]);
+        const d = o + (far ? q.g : 0);
+        P.push(q.x + q.mx * d, y, q.z + q.mz * d);
+        N.push(q.nx * slope[j][0], slope[j][1], q.nz * slope[j][0]);
+        U.push(u * along, v);
+        if (i && j) { const a = (i - 1) * m + j - 1, b = i * m + j - 1; I.push(a, a + 1, b, b, a + 1, b + 1); }
+      });
+    });
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(P, 3));
+    g.setAttribute("normal", new T.Float32BufferAttribute(N, 3));
+    g.setAttribute("uv", new T.Float32BufferAttribute(U, 2));
+    g.setIndex(I);
+    const o = new T.Mesh(g, mat);
+    o.castShadow = o.receiveShadow = true;
+    ground.add(o);
+    return o;
   }
-  const rimShape = new T.Shape();
-  roundRect(rimShape, PW, PD, 1.4, PX, PZ);
-  const rimHole = new T.Path();
-  roundRect(rimHole, PW - 0.9, PD - 0.9, 1.0, PX, PZ);
-  rimShape.holes.push(rimHole);
-  const rimGeo = new T.ExtrudeGeometry(rimShape, { depth: 0.28, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.14, bevelSegments: 4, curveSegments: 10 });
-  rimGeo.rotateX(-Math.PI / 2);
   const speckle = hk.canvas(256, 256, (c, w, h) => {
     const r = hk.rng(5151);
     c.fillStyle = "#243a32"; c.fillRect(0, 0, w, h);
@@ -703,7 +739,7 @@ window.buildTheCenterGroundFloor = function(ctx) {
   speckle.wrapS = speckle.wrapT = T.RepeatWrapping;
   // The lip, like the pool floor, is dark green speckled granite polished wet (2014-09).
   // Its light comes from the shader: with the viewer's sun a single flat bevel facet flashed white.
-  const rimMat = new T.MeshStandardMaterial({ map: repeatTex(speckle, 1 / 1.2, 1 / 1.2), color: 0xbfc8c2, roughness: 0.9 });
+  const rimMat = new T.MeshStandardMaterial({ map: repeatTex(speckle, 1 / 0.8, 1 / 0.8), color: 0xc9c3a8, roughness: 0.9 });
   hk.shader(rimMat, "tc-pool-rim-v1", `
     vec3 wn=tcAxis(inverseTransformDirection(normal,viewMatrix)),ray=tcRay();
     vec3 mir=tcStreet(hkPos,reflect(ray,normalize(wn+.06*(vec3(tcValue(hkPos.xz*3.),0.,tcValue(hkPos.zx*3.))-.5))));
@@ -733,10 +769,30 @@ window.buildTheCenterGroundFloor = function(ctx) {
     outgoingLight=(diffuseColor.rgb*(.62+.5*min(dot(outgoingLight,vec3(1.)),1.))*(.72+.28*smoothstep(.3,1.3,hkPos.y))
       +tcStreet(hkPos,reflect(ray,wn))*(.05+.5*f))*mix(.3,1.,hkStrength);
   `, streetUniforms(), STREET);
-  const rim = new T.Mesh(rimGeo, rimMat);
-  rim.position.y = 0.06;
-  rim.castShadow = rim.receiveShadow = true;
-  ground.add(rim);
+  const LEVEL = 0.43;
+  const lipProfile = [[-0.34, 0.33], [-0.24, 0.405], [-0.13, 0.452], [0, 0.47], [0.1, 0.452], [0.175, 0.405], [0.225, 0.33], [0.24, 0.24], [0.235, 0.1]];
+  sweep(lipProfile, rimMat);
+  // Joints in the lip, pointed in a pale tan mortar.
+  const mortarMat = new T.MeshStandardMaterial({ color: 0xa08a5c, roughness: 0.9 });
+  let run = 0;
+  POOL.forEach((q, i) => {
+    if (!i) return;
+    const a = POOL[i - 1], l = Math.hypot(q.x - a.x, q.z - a.z);
+    if (Math.floor(run / 1.9) !== Math.floor((run + l) / 1.9)) {
+      const at = (t, w) => ({ ...q, x: a.x + (q.x - a.x) * t + (q.x - a.x) / l * w, z: a.z + (q.z - a.z) * t + (q.z - a.z) / l * w, nx: q.nx, nz: q.nz, mx: q.nx, mz: q.nz });
+      sweep(lipProfile.slice(1, 8).map(([o, y]) => [o * 1.012, y + 0.004]), mortarMat, [at(0.5, -0.008), at(0.5, 0.008)]);
+    }
+    run += l;
+  });
+  const gutterMat = new T.MeshStandardMaterial({ color: 0x141a18, roughness: 0.12, metalness: 0.1, ...env(0.6) });
+  sweep([[0.22, 0.2], [0.42, 0.2, 1]], gutterMat);
+  const seatMat = new T.MeshStandardMaterial({ color: 0x9b9a92, roughness: 0.66 });
+  hk.masonry(seatMat, 1.5, 1.5, 1);
+  sweep([[0.41, 0.19, 1], [0.41, 0.46, 1]], drumMat, POOL, 1 / 22);
+  sweep([[0.41, 0.46, 1], [1.08, 0.46, 1]], seatMat);
+  sweep([[1.08, 0.46, 1], [1.08, 0.39, 1]], seatMat);
+  sweep([[1.08, 0.39, 1], [1.03, 0.39, 1]], drumMat, POOL, 1 / 22);
+  sweep([[1.03, 0.39, 1], [1.03, 0, 1]], drumMat, POOL, 1 / 22);
   // Drum plinth (dark polished granite), a step ring at the water line and a pale coping.
   const BX = 17.6, BZ = 41.2, SX = 2.25, SZ = 3.6, TOP = 1.32;
   const drum = new T.Mesh(new T.CylinderGeometry(1, 1, TOP - 0.3, 56), drumMat);
@@ -750,6 +806,68 @@ window.buildTheCenterGroundFloor = function(ctx) {
   coping.scale.set(SX + 0.06, 1, SZ + 0.06);
   coping.position.set(BX, TOP - 0.02, BZ);
   ground.add(drum, stepRing, coping);
+
+  // Low wall at the back of the pool, and the raised bed of pebbles between the drum and the screen.
+  mesh(ground, new T.BoxGeometry(0.34, 0.84, 8.1), drumMat, 20.9, 0.42, 47.5);
+  mesh(ground, new T.BoxGeometry(0.42, 0.07, 8.14), ringMat, 20.9, 0.87, 47.5);
+  const bedBox = new T.BoxGeometry(2.4, TOP - 0.1, 5.8);
+  bedBox.attributes.uv.array.forEach((v, i, all) => { all[i] = i % 2 ? v : v * 0.2; });
+  mesh(ground, bedBox, drumMat, 19.95, (TOP - 0.1) / 2, 41.3).castShadow = true;
+
+  const ISLES = [[13.3, 40.9], [14.7, 45.5], [17.4, 48.0]];
+  const isle = i => `vec4(${ISLES[i][0].toFixed(2)},.62,${ISLES[i][1].toFixed(2)},.92)`;
+
+  // Backdrop east of the pool: a flat-topped picture of nine vinyl strips hung between poles (2015-06
+  // for the frame, 2022-08 and 2023-02 for the picture): blue deepening to the south, a white arch,
+  // and dark strings drawn tangent to the arch that cross into a net outside it.
+  const SCR = { x: 21.4, z0: 34, w: 17.1, y0: 1.15, h: 9.5, n: 9 };
+  const scrTex = hk.canvas(2048, 1138, (c, w, h) => {
+    const g = c.createLinearGradient(0, 0, w, 0);
+    g.addColorStop(0, "#a9d3d3"); g.addColorStop(0.3, "#7fc0c9"); g.addColorStop(0.5, "#4aa3c0"); g.addColorStop(0.75, "#2b80b4"); g.addColorStop(1, "#1d5ea6");
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+    const v = c.createLinearGradient(0, 0, 0, h);
+    v.addColorStop(0, "rgba(20,70,120,0.16)"); v.addColorStop(0.5, "rgba(255,255,255,0)"); v.addColorStop(1, "rgba(150,215,230,0.28)");
+    c.fillStyle = v; c.fillRect(0, 0, w, h);
+    const A = { x: w * 0.27, w: w * 0.335, h: h * 0.66 }, foot = h * 1.16;
+    const arch = t => { const a = Math.PI * (1 - t); return [A.x + A.w * Math.sign(Math.cos(a)) * Math.pow(Math.abs(Math.cos(a)), 0.86), foot - (A.h + foot - h) * Math.pow(Math.sin(a), 0.92)]; };
+    c.strokeStyle = "rgba(14,34,52,0.92)"; c.lineWidth = 3;
+    for (let i = 1; i < 44; i++) {
+      const t = i / 44, [x, y] = arch(t), [x1, y1] = arch(t + 0.002), l = Math.hypot(x1 - x, y1 - y), dx = (x1 - x) / l * w * 1.5, dy = (y1 - y) / l * w * 1.5;
+      c.beginPath(); c.moveTo(x - dx, y - dy); c.lineTo(x + dx, y + dy); c.stroke();
+    }
+    const f = c.createLinearGradient(0, h - A.h, 0, h);
+    f.addColorStop(0, "#f1f1ea"); f.addColorStop(0.6, "#e6eeee"); f.addColorStop(1, "#a5d6e2");
+    c.fillStyle = f; c.beginPath(); for (let i = 0; i <= 90; i++) c.lineTo(...arch(i / 90)); c.closePath(); c.fill();
+    // Eyelets and slack along the edges of the strips.
+    for (let i = 0; i <= SCR.n; i++) for (const s of [-1, 1]) {
+      const x = i * w / SCR.n, k = c.createLinearGradient(x, 0, x + s * 26, 0);
+      k.addColorStop(0, "rgba(10,30,45,0.30)"); k.addColorStop(1, "rgba(10,30,45,0)");
+      c.fillStyle = k; c.fillRect(Math.min(x, x + s * 26), 0, 26, h);
+    }
+  });
+  scrTex.anisotropy = 8;
+  {
+    const P = [], U = [], I = [], N = [], step = SCR.w / SCR.n, wide = step * 0.915;
+    for (let i = 0; i < SCR.n; i++) {
+      const z = SCR.z0 + i * step + (step - wide) / 2, o = P.length / 3;
+      for (const [a, b] of [[0, 0], [1, 0], [1, 1], [0, 1]]) {
+        P.push(SCR.x, SCR.y0 + b * SCR.h, z + a * wide); N.push(-1, 0, 0); U.push((z + a * wide - SCR.z0) / SCR.w, b);
+      }
+      I.push(o, o + 1, o + 2, o, o + 2, o + 3);
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new T.Float32BufferAttribute(N, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(U, 2));
+    g.setIndex(I);
+    const screen = new T.Mesh(g, new T.MeshStandardMaterial({ map: scrTex, roughness: 0.62, side: T.DoubleSide }));
+    screen.castShadow = true;
+    ground.add(screen);
+    const poles = [], balls = [], mid = SCR.z0 + SCR.w / 2, top = SCR.y0 + SCR.h;
+    for (let i = 0; i <= SCR.n; i++) { poles.push([SCR.x + 0.1, (top + 0.95) / 2, SCR.z0 + i * step, 0, 0.055, top + 0.95, 0.055]); balls.push([SCR.x + 0.1, top + 1.02, SCR.z0 + i * step, 0, 0.11, 0.11, 0.11]); }
+    for (const y of [SCR.y0 - 0.12, top + 0.1]) poles.push([SCR.x + 0.02, y, mid, 0, 0.05, SCR.w, 0.05, Math.PI / 2]);
+    const poleMat = new T.MeshStandardMaterial({ color: 0x5f5b55, roughness: 0.6, metalness: 0.3 });
+    inst(new T.CylinderGeometry(1, 1, 1, 8), poleMat, poles, ground, true);
+    inst(new T.SphereGeometry(1, 6, 4), poleMat, balls, ground);
+  }
 
   // What the water mirrors of the plinth: a side elevation of the drum and the buffalo, drawn from the
   // mesh itself as seen from the plaza. 9 m along the pool by 4.5 m high.
@@ -834,7 +952,7 @@ window.buildTheCenterGroundFloor = function(ctx) {
   // Still water over the speckled floor. Every pixel follows its mirrored ray to the hedge islands,
   // the plinth and buffalo, the blue screen behind them, and then the street.
   const waterMat = new T.MeshStandardMaterial({ color: 0x24443c, roughness: 0.1 });
-  hk.shader(waterMat, "tc-water-v2", `
+  hk.shader(waterMat, "tc-water-v3", `
     vec3 ray=tcRay();
     vec2 p=hkPos.xz;
     vec2 rip=vec2(tcValue(p*vec2(2.1,5.)+3.),tcValue(p*vec2(5.,2.3)+7.))-.5;
@@ -850,13 +968,10 @@ window.buildTheCenterGroundFloor = function(ctx) {
     float t=(21.4-hkPos.x)/max(r.x,1e-3);
     if(r.x>0.){
       h=hkPos+r*t;
-      float u=(h.z-41.2)/8.2,top=7.6+2.9*(1.-u*u);
-      if(abs(u)<1.&&h.y<top){
-        c=mix(vec3(.36,.46,.55),vec3(.045,.17,.46),smoothstep(.1,.6,h.y/11.));
-        vec2 l=vec2(h.z+h.y*.55,h.z-h.y*.55)/1.47;
-        vec2 d=abs(fract(l)-.5);
-        c=mix(c,vec3(.75,.82,.88),.6*max(step(d.x,.035),step(d.y,.035)));
-      }
+      vec2 sv=vec2((h.z-${SCR.z0.toFixed(2)})/${SCR.w.toFixed(2)},(h.y-${SCR.y0.toFixed(2)})/${SCR.h.toFixed(2)});
+      vec3 sc=texture2D(tcScreen,clamp(sv,0.,1.)).rgb;
+      sc=mix(sc,vec3(.12,.13,.13),step(.915,fract(sv.x*${SCR.n}.+.0425)));
+      c=mix(c,sc*.8,step(0.,sv.x)*step(sv.x,1.)*step(0.,sv.y)*step(sv.y,1.));
       float tb=(17.0-hkPos.x)/max(r.x,1e-3);
       if(tb>0.){
         h=hkPos+r*tb;
@@ -865,27 +980,57 @@ window.buildTheCenterGroundFloor = function(ctx) {
         c=mix(c,m.rgb,m.a*step(0.,uv.x)*step(uv.x,1.)*step(uv.y,.99));
       }
     }
-    for(int i=0;i<2;i++){
-      vec4 k=i==0?vec4(13.3,.62,40.9,.92):vec4(13.9,.62,45.1,.92);
+    for(int i=0;i<3;i++){
+      vec4 k=i==0?${isle(0)}:i==1?${isle(1)}:${isle(2)};
       vec3 q=vec3(1./k.w,1./.72,1./k.w),o=(hkPos-k.xyz)*q,v=r*q;
       float A=dot(v,v),B=dot(o,v),D=B*B-A*(dot(o,o)-1.);
       if(D>0.&&-B>0.){vec3 s=hkPos+r*(-B-sqrt(D))/A;c=vec3(.045,.10,.025)*(.5+1.1*tcValue(s.zy*14.))*(.6+s.y);}
     }
     float f=.10+.80*pow(1.-clamp(-ray.y,0.,1.),3.);
     outgoingLight=mix(bed,c,f)*mix(.3,1.,hkStrength);
-  `, { ...streetUniforms(), tcMirror: { value: mirrorTex } }, STREET + "uniform sampler2D tcMirror;");
-  const water = new T.Mesh(new T.PlaneGeometry(PW - 0.7, PD - 0.7), waterMat);
-  water.rotation.x = -Math.PI / 2;
-  water.position.set(PX, 0.4, PZ);
+  `, { ...streetUniforms(), tcMirror: { value: mirrorTex }, tcScreen: { value: scrTex } }, STREET + "uniform sampler2D tcMirror,tcScreen;");
+  const waterShape = new T.Shape();
+  POOL.forEach((q, i) => waterShape[i ? "lineTo" : "moveTo"](q.x - q.mx * 0.12, -(q.z - q.mz * 0.12)));
+  for (const [x, z] of [[20.8, 43.6], [19.0, 43.2]]) waterShape.lineTo(x, -z);
+  waterShape.closePath();
+  const waterGeo = new T.ShapeGeometry(waterShape);
+  waterGeo.rotateX(-Math.PI / 2);
+  const water = new T.Mesh(waterGeo, waterMat);
+  water.position.y = LEVEL;
   ground.add(water);
 
-  // Floodlights round the top of the drum, aimed in at the sculpture.
+  // Floodlights round the top of the drum (2013-05): a finned cast body tipped back on a stirrup, its
+  // glass towards the sculpture.
+  const boxes = list => {
+    const P = [], N = [], U = [];
+    for (const [w, h, d, x, y, z, tilt] of list) {
+      const g = new T.BoxGeometry(w, h, d).toNonIndexed();
+      g.translate(x, y, z); if (tilt) g.rotateX(tilt);
+      P.push(...g.attributes.position.array); N.push(...g.attributes.normal.array); U.push(...g.attributes.uv.array);
+    }
+    const g = new T.BufferGeometry();
+    for (const [name, list2, n] of [["position", P, 3], ["normal", N, 3], ["uv", U, 2]]) g.setAttribute(name, new T.Float32BufferAttribute(list2, n));
+    return g;
+  };
   const spotRows = [];
   for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2;
-    spotRows.push([BX + Math.cos(a) * SX * 0.9, TOP + 0.07, BZ + Math.sin(a) * SZ * 0.92, -a + Math.PI / 2]);
+    const a = ((i + 0.3) / 12) * Math.PI * 2, x = Math.cos(a) * SX * 0.86, z = Math.sin(a) * SZ * 0.9;
+    spotRows.push([BX + x, TOP + 0.02, BZ + z, Math.atan2(-x, -z * 0.5) + 0.35 * Math.sin(i * 2.4), 0.9, 0.9, 0.9]);
   }
-  inst(new T.BoxGeometry(0.26, 0.13, 0.2), brushedMat, spotRows, ground);
+  const fins = hk.canvas(128, 64, (c, w, h) => {
+    c.fillStyle = "#8f9291"; c.fillRect(0, 0, w, h);
+    for (let x = 6; x < w - 4; x += 10) { c.fillStyle = "#2c2f2f"; c.fillRect(x, 6, 5, h - 12); c.fillStyle = "#c9cccb"; c.fillRect(x + 5, 6, 2, h - 12); }
+  });
+  const lampGlass = hk.canvas(64, 64, (c, w, h) => {
+    const g = c.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2);
+    g.addColorStop(0, "#f3efdf"); g.addColorStop(0.45, "#b9b7a8"); g.addColorStop(1, "#6d716e");
+    c.fillStyle = "#1d1f1f"; c.fillRect(0, 0, w, h); c.fillStyle = g; c.fillRect(7, 7, w - 14, h - 14);
+  });
+  inst(boxes([[0.32, 0.2, 0.07, 0, 0.19, 0.03, -0.5], [0.24, 0.14, 0.09, 0, 0.19, -0.05, -0.5]]), new T.MeshStandardMaterial({ map: fins, roughness: 0.5, metalness: 0.4 }), spotRows, ground, true);
+  inst(boxes([[0.02, 0.22, 0.035, -0.175, 0.11, -0.05], [0.02, 0.22, 0.035, 0.175, 0.11, -0.05], [0.37, 0.018, 0.06, 0, 0.009, -0.05]]), brushedMat, spotRows, ground);
+  const lampFace = new T.PlaneGeometry(0.31, 0.19);
+  lampFace.translate(0, 0.19, 0.067); lampFace.rotateX(-0.5);
+  inst(lampFace, new T.MeshStandardMaterial({ map: lampGlass, roughness: 0.15 }), spotRows, ground);
 
   // Planted islands (2014-09): a rounded, mossy lip holds the water back from a sunken moat; inside it a
   // pale granite disc carries a low clipped hedge round taller large-leaved shrubs.
@@ -896,7 +1041,7 @@ window.buildTheCenterGroundFloor = function(ctx) {
   moatGeo.rotateX(-Math.PI / 2);
   const moatMat = new T.MeshStandardMaterial({ color: 0x11160f, roughness: 0.6 });
   const IR = 1.2;
-  [[13.3, 40.9], [13.9, 45.1]].forEach(([ix, iz], i) => {
+  ISLES.forEach(([ix, iz], i) => {
     const part = (geo, mat, rad, y, sy = 1) => { const m = new T.Mesh(geo, mat); m.scale.set(rad, sy, rad); m.position.set(ix, y, iz); m.receiveShadow = true; ground.add(m); };
     part(wellGeo, rimMat, IR + 0.06, 0.32);
     part(lipGeo, rimMat, IR, 0.44);
@@ -910,45 +1055,13 @@ window.buildTheCenterGroundFloor = function(ctx) {
     plants.shrub(ground, 1400 + i, ix, 0.7, iz, IR * 0.54, 0.52, { cards: 190, size: 0.32 });
   });
 
-  // Backdrop east of the pool: a tall screen of blue glass on a cable net, its top an arch (2023-02).
-  const scr = new T.Shape();
-  scr.moveTo(-8.2, 0); scr.lineTo(8.2, 0); scr.lineTo(8.2, 7.6);
-  scr.quadraticCurveTo(0, 13.4, -8.2, 7.6); scr.closePath();
-  const scrTex = hk.canvas(512, 512, (c, w, h) => {
-    const g = c.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, "#2a6bb3"); g.addColorStop(0.45, "#4a93d8"); g.addColorStop(0.62, "#b9d3e6"); g.addColorStop(1, "#e4ecef");
-    c.fillStyle = g; c.fillRect(0, 0, w, h);
-    c.strokeStyle = "rgba(240,248,255,0.7)"; c.lineWidth = 1.5;
-    for (let k = -w; k < w * 2; k += 46) {
-      c.beginPath(); c.moveTo(k, h); c.lineTo(k + h * 0.55, 0); c.stroke();
-      c.beginPath(); c.moveTo(k, h); c.lineTo(k - h * 0.55, 0); c.stroke();
-    }
-    c.strokeStyle = "rgba(30,60,90,0.35)"; c.lineWidth = 1;
-    for (let x = 0; x < w; x += 31) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
-  });
-  scrTex.wrapT = T.ClampToEdgeWrapping;
-  scrTex.repeat.set(1 / 16.4, 1 / 13.4);
-  scrTex.offset.set(0.5, 0);
-  const scrGeo = new T.ShapeGeometry(scr, 24);
-  scrGeo.rotateY(-Math.PI / 2);
-  const screen = new T.Mesh(scrGeo, new T.MeshStandardMaterial({ map: scrTex, roughness: 0.1, metalness: 0.2, side: T.DoubleSide, ...env(0.5) }));
-  screen.position.set(21.4, 0, PZ);
-  ground.add(screen);
-  const archPts = [];
-  for (let i = 0; i <= 24; i++) {
-    const t = i / 24;
-    const z = -8.2 + 16.4 * t;
-    archPts.push(new T.Vector3(21.38, (1 - t) * (1 - t) * 7.6 + 2 * (1 - t) * t * 13.4 + t * t * 7.6, PZ - z));
-  }
-  ground.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(archPts), 32, 0.12, 6), mats.steelMat));
-  for (const z of [-8.2, 8.2]) mesh(ground, new T.BoxGeometry(0.3, 7.6, 0.3), mats.steelMat, 21.42, 3.8, PZ - z);
-
   // Plaza trees and the row of clipped balls in black pots are shared props, placed in the-center.js.
 
   // =========================================================================
-  // 5. CHEUNG FAT GARDEN: a stepping-stone lawn on the curved steps, clipped lime hedges with masses of
-  //    red ixora, a pebble strip along the glass, low dark stone walls, bamboo against the street
-  //    screen and tall open trees above it (2016, 2022-08 from the hall and from the street).
+  // 5. CHEUNG FAT GARDEN (2022-01 and 2022-08 from the hall, 2015 from the street): along the glass a
+  //    strip of pebbles, then broad clipped lime beds that climb to the lawn, the largest with a flower
+  //    of five red and pink petals; a mound with red patches and clipped domes on the plaza side; a
+  //    stepping-stone lawn between them; a stone planter, bamboo and tall open trees at the screen.
   // =========================================================================
   const GXc = -28.5, GZc = 18.0, GR = 8.8, GY = 0.985, GLASS = 34.3;
   const lawnTex = hk.canvas(2048, 2048, (c, w, h) => {
@@ -960,10 +1073,11 @@ window.buildTheCenterGroundFloor = function(ctx) {
       c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke();
     }
     // Square flags of dark slate laid cornerwise, grass between them.
-    const p = 0.74 * m, q = 0.56 * m;
+    const p = 0.78 * m, q = 0.5 * m;
     c.save(); c.translate(w / 2, h / 2); c.rotate(0.62);
-    for (let i = -18; i < 18; i++) for (let j = -18; j < 18; j++) {
-      const k = 92 + r() * 26, x = i * p + r() * 5, y = j * p + r() * 5;
+    for (let i = -22; i < 22; i++) for (let j = -22; j < 22; j++) {
+      if ((i + j) % 2) continue;
+      const k = 84 + r() * 24, x = i * p * 0.78 + r() * 5, y = j * p * 0.78 + r() * 5;
       c.fillStyle = "rgba(22,34,16,0.8)"; c.fillRect(x - 3, y - 3, q + 7, q + 7);
       c.fillStyle = `rgb(${k},${k + 3},${k + 1})`; c.fillRect(x, y, q, q);
       for (let n = 0; n < 40; n++) { c.fillStyle = r() < 0.5 ? "rgba(140,146,142,0.35)" : "rgba(50,54,52,0.35)"; c.fillRect(x + r() * (q - 6), y + r() * (q - 6), 2 + r() * 4, 2 + r() * 3); }
@@ -1001,26 +1115,49 @@ window.buildTheCenterGroundFloor = function(ctx) {
     }
   });
   const pebbleMat = new T.MeshStandardMaterial({ map: repeatTex(pebbles, 1 / 1.5, 1 / 1.5), roughness: 0.75 });
+  const bed = new T.PlaneGeometry(2.2, 5.6);
+  bed.rotateX(-Math.PI / 2);
+  bed.attributes.uv.array.forEach((v, i, all) => { all[i] = v * (i % 2 ? 5.6 : 2.2); });
+  mesh(ground, bed, pebbleMat, 19.95, TOP - 0.09, 41.3);
   flat(strip(33.7, A0, A1, s => { for (let i = 48; i >= 0; i--) { const a = A0 + (A1 - A0) * i / 48; s.lineTo(35.0 * Math.cos(a), -35.0 * Math.sin(a)); } }), pebbleMat, 0.05);
+  flat(strip(33.7, 2.2, A0, s => { for (let i = 48; i >= 0; i--) { const a = 2.2 + (A0 - 2.2) * i / 48; s.lineTo(34.28 * Math.cos(a), -34.28 * Math.sin(a)); } }), pebbleMat, 0.05);
+  // North of the great bed the pebbles open out and run round its tip.
+  const cove = new T.Shape();
+  for (let i = 0; i <= 20; i++) { const a = 3.11 + 0.39 * i / 20; cove[i ? "lineTo" : "moveTo"](34.9 * Math.cos(a), -34.9 * Math.sin(a)); }
+  for (const [x, z] of [[-35.4, -12.0], [-36.7, -9.6], [-36.0, -7.4], [-36.1, -3.2], [-37.3, -1.9], [-37.2, 0.4]]) cove.lineTo(x, -z);
+  cove.closePath();
+  flat(cove, pebbleMat, 0.055);
   flat(strip(34.95, A0, A1, s => { s.lineTo(-39.2, 12.4); s.lineTo(-39.2, -12.4); }), plants.soilMat, 0.045);
 
-  // Clipped planting. On the strip: one long lime mass with a scalloped edge and four round beds of
-  // ixora standing out of it. On the lawn: a hedge along the glass and beds at the two ends.
+  // Clipped planting. One height field for the ground under it: flat on the strip, climbing the steps to
+  // the lawn, so the beds run on without a break from the pebbles up to the grass.
   const LIMES = (x, z) => Math.sin(x * 9.1 + z * 5.3) > 0 ? 1 : 2;
-  const red = [[-36.3, -0.3, 0.62], [-36.9, 1.0, 0.68], [-35.9, 1.3, 0.5], [-36.5, 2.5, 0.72], [-35.9, -4.6, 0.6], [-36.7, -5.6, 0.66]];
-  const inRed = (x, z) => red.some(([a, b, k]) => Math.hypot(x - a, z - b) < k);
-  plants.clipped(ground, 5710, { x0: -38.2, x1: -33, z0: -10.5, z1: 8.2, y0: 0.05, size: 0.27, step: 0.13,
-    inside: (x, z) => Math.hypot(x, z) > 35.15 && x > -37.5 + 0.45 * Math.sin(z * 0.8) && Math.abs(z + 2.6) > 0.35,
-    top: (x, z) => inRed(x, z) ? 0.5 : 0.32, column: (x, z) => inRed(x, z) ? 3 : LIMES(x, z) });
-  const onLawn = (x, z, k) => Math.hypot(x - GXc, z - GZc) < GR - k;
-  plants.clipped(ground, 5711, { x0: -36, x1: -19, z0: 9, z1: 27, y0: GY, size: 0.27, step: 0.13,
-    inside: (x, z) => { const d = Math.hypot(x, z); return d > GLASS + 0.25 && d < GLASS + 1.15 + 0.25 * Math.sin(z * 1.1) && onLawn(x, z, 0.35); }, top: () => 0.42, column: LIMES });
-  const bedOval = (seed, cx, cz, rx, rz, h, column) => plants.clipped(ground, seed, { x0: cx - rx, x1: cx + rx, z0: cz - rz, z1: cz + rz, y0: GY, size: 0.27, step: 0.13,
-    inside: (x, z) => { const k = ((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2; return k < 1 && onLawn(x, z, 0.25) && Math.hypot(x, z) > GLASS + 0.2; }, top: () => h, column });
-  bedOval(5712, -23.6, 24.2, 2.4, 1.5, 0.36, (x, z) => Math.hypot(x + 23.8, z - 24.3) < 0.9 ? 3 : LIMES(x, z));
-  bedOval(5713, -34.6, 20.4, 1.0, 2.6, 0.34, (x, z) => Math.hypot(x + 34.6, z - 20.4) < 0.75 ? 3 : LIMES(x, z));
-  // Dark domed shrubs where hedge and bamboo meet.
-  [[-34.3, 14.6, 0.8, 1.1], [-26.9, 23.6, 0.7, 0.95], [-35.6, 16.6, 0.65, 0.8]].forEach(([x, z, w, h], i) => plants.shrub(ground, 5720 + i, x, GY, z, w, h, { cards: 130, row: 1, columns: [0], size: 0.38 }));
+  const rise = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const climb = (x, z) => 0.94 * (1 - rise(9.3, 12.2, Math.hypot(x - GXc, z - GZc)));
+  const bank = (x, z, h) => Math.min(h, 0.3 + Math.max(0, Math.hypot(x, z) - 33.95) * 1.9);
+  // The flower: five round petals, red and pink by turns, about a green eye.
+  const EYE = [-36.08, 3.7], petals = [0, 1, 2, 3, 4].map(k => { const a = -0.5 + k * Math.PI * 0.4; return [EYE[0] + 0.88 * Math.cos(a), EYE[1] + 0.98 * Math.sin(a), k % 2 ? 0 : 3, a]; });
+  const petal = (x, z) => petals.find(([a, b, , t]) => { const u = (x - a) * Math.cos(t) + (z - b) * Math.sin(t), v = (z - b) * Math.cos(t) - (x - a) * Math.sin(t); return (u / 0.56) ** 2 + (v / 0.51) ** 2 < 1; });
+  const west = z => z < 1 ? 37.35 - 0.6 * Math.pow((1 - z) / 4.4, 2) : z < 8.4 ? 37.55 : 37.55 - 0.35 * (z - 8.4);
+  plants.clipped(ground, 5710, { x0: -37.6, x1: -30.5, z0: -3.4, z1: 13.0, y0: 0.05, size: 0.27, step: 0.135,
+    inside: (x, z) => { const d = Math.hypot(x, z); return d > (z > 6.4 ? 33.95 : 34.7 - 0.2 * rise(4, 6.4, z)) && x > -west(z) && z < 12.9 && (z > -1 || d < 35.0 + 1.85 * Math.sqrt(Math.max(0, (z + 3.4) / 2.4))); },
+    top: (x, z) => bank(x, z, climb(x, z) + (petal(x, z) ? 0.46 : 0.33 + 0.03 * Math.sin(x * 1.7 + z))), column: (x, z) => { const k = petal(x, z); return k ? k[2] : LIMES(x, z); } });
+  // Second bed, a wedge between glass and lawn; a narrow cut parts it from the first.
+  plants.clipped(ground, 5711, { x0: -34, x1: -20.5, z0: 13.3, z1: 26, y0: 0.05, size: 0.27, step: 0.135,
+    inside: (x, z) => { const d = Math.hypot(x, z); return d > 33.95 && d < 36.5 - 1.7 * rise(14, 24, z) && z > 13.3 + 0.25 * (d - 34) && Math.hypot(x - GXc, z - GZc) < GR + 0.5; },
+    top: (x, z) => bank(x, z, 0.94 + 0.36), column: LIMES,
+    foot: (x, z) => Math.hypot(x, z) > 34.4 && Math.hypot(x - GXc, z - GZc) < GR ? GY : 0.05 });
+  // The mound at the plaza end: lime, two red patches on its far slope, clipped domes at its foot.
+  const MX = -27.0, MZ = 23.7, onMound = (x, z) => ((x - MX) / 2.8) ** 2 + ((z - MZ) / 2.0) ** 2;
+  const patch = (x, z) => Math.hypot((x + 28.0) / 0.95, (z - 24.5) / 0.6) < 1 || Math.hypot((x + 26.0) / 0.85, (z - 24.7) / 0.6) < 1;
+  plants.clipped(ground, 5712, { x0: MX - 2.8, x1: MX + 2.8, z0: MZ - 2.0, z1: MZ + 2.0, y0: GY, size: 0.27, step: 0.135,
+    inside: (x, z) => onMound(x, z) < 1 && Math.hypot(x - GXc, z - GZc) < GR - 0.25 && Math.hypot(x, z) > 35.0,
+    top: (x, z) => 0.3 + 0.3 * (1 - onMound(x, z)) + (patch(x, z) ? 0.1 : 0), column: (x, z) => patch(x, z) ? 3 : LIMES(x, z) });
+  [[-30.1, 22.6, 0.5, 0.6, 0], [-29.4, 21.8, 0.42, 0.5, 1], [-30.4, 23.5, 0.4, 0.46, 1], [-28.5, 21.3, 0.46, 0.55, 0], [-30.4, 21.7, 0.3, 0.34, 0]]
+    .forEach(([x, z, w, h, purple], i) => plants.shrub(ground, 5730 + i, x, GY, z, w, h, { cards: 90, row: 1, columns: [0], size: 0.26, tint: purple ? [1.9, 0.72, 1.35] : [1, 1, 1] }));
+  // Dark domed shrubs where lawn and bamboo meet.
+  [[-34.9, 14.4, 0.9, 1.1], [-35.8, 16.8, 0.75, 0.95], [-35.9, 18.9, 0.6, 0.7], [-37.3, 8.6, 0.8, 0.95], [-37.6, 1.0, 0.6, 0.8], [-36.9, -8.4, 0.75, 0.9], [-36.6, -10.2, 0.7, 0.8]]
+    .forEach(([x, z, w, h], i) => plants.shrub(ground, 5720 + i, x, z > 9 ? GY : 0.05, z, w, h, { cards: 120, row: 1, columns: [0], size: 0.36 }));
 
   // Low walls of split dark stone between planting and bamboo.
   const rubble = hk.canvas(512, 256, (c, w, h) => {
@@ -1047,8 +1184,11 @@ window.buildTheCenterGroundFloor = function(ctx) {
     m.position.y = 0.04; m.castShadow = m.receiveShadow = true;
     ground.add(m);
   };
-  wall([[-37.55, -9.5], [-37.7, -7.6], [-37.5, -5.8], [-37.75, -4.0], [-37.6, -3.2]]);
-  wall([[-37.7, -1.9], [-37.5, 0.4], [-37.75, 2.6], [-37.5, 4.8], [-37.7, 7.0]]);
+  wall([[-37.55, -11.4], [-37.7, -9.6], [-37.45, -7.2]]);
+  // The planter round the foot of a tree: a rough ring of the same stone, grassy leaves over its edge.
+  wall([[-37.0, -6.9], [-36.35, -6.2], [-36.2, -4.6], [-36.45, -3.4], [-37.1, -2.9]]);
+  wall([[-37.7, -2.9], [-37.55, -1.2], [-37.75, 0.2]]);
+  plants.shrub(ground, 5740, -37.35, 0.36, -5.0, 0.85, 0.5, { cards: 80, row: 2, columns: [0, 1, 2, 3], size: 0.62 });
   // Boulders on the lawn's edge.
   const rockGeo = new T.BoxGeometry(1, 0.55, 0.8, 5, 3, 4);
   {
@@ -1061,28 +1201,28 @@ window.buildTheCenterGroundFloor = function(ctx) {
   const rockMat = new T.MeshStandardMaterial({ color: 0x5b5d58, roughness: 0.95, flatShading: true });
   hk.weathered(rockMat, 1.0, 0.8);
   inst(rockGeo, rockMat,
-    [[-33.2, GY + 0.15, 23.6, 0.4, 1.5, 1.1, 1.0], [-31.6, GY + 0.12, 24.9, 1.9, 1.1, 0.9, 1.3], [-25.6, GY + 0.15, 25.4, 2.6, 1.4, 1.2, 1.0]], ground, true);
+    [[-35.9, GY + 0.15, 20.6, 0.4, 1.3, 1.1, 0.9], [-30.2, GY + 0.1, 24.7, 1.9, 1.0, 0.8, 0.9], [-28.2, GY + 0.1, 25.95, 2.9, 1.2, 0.9, 0.7]], ground, true);
 
   // Bamboo: a hedge of clumps against the screen and two big domes at the north end of the lawn.
-  [[-38.4, -9.4, 3.6, 1.25], [-38.5, -7.0, 4.0, 1.35], [-38.4, -4.4, 3.5, 1.2], [-38.5, -1.6, 3.8, 1.3], [-38.5, 0.9, 3.4, 1.25], [-38.4, 3.4, 4.0, 1.35], [-38.4, 6.0, 3.8, 1.3]]
+  [[-38.4, -9.4, 3.6, 1.25], [-38.5, -7.0, 4.0, 1.35], [-38.4, -4.4, 3.5, 1.2], [-38.5, -1.6, 3.8, 1.3], [-38.6, 0.9, 3.4, 1.0], [-38.7, 3.6, 4.0, 1.0], [-38.6, 6.2, 3.8, 1.15]]
     .forEach(([x, z, h, w], i) => plants.bamboo(ground, 6100 + i, x, 0.04, z, h, w, 300, 14));
-  [[-37.0, 11.2, 4.6, 1.8], [-36.9, 14.2, 4.2, 1.7], [-25.3, 24.6, 3.2, 1.3]].forEach(([x, z, h, w], i) => plants.bamboo(ground, 6120 + i, x, GY, z, h, w, 430, 20));
+  [[-37.4, 11.0, 4.4, 1.6], [-36.9, 13.9, 4.2, 1.7], [-37.2, 16.6, 3.6, 1.4]].forEach(([x, z, h, w], i) => plants.bamboo(ground, 6120 + i, x, GY, z, h, w, 430, 20));
   // Tall open trees above the eaves. They leave the line through z = 0 clear.
-  [[-37.3, 5.2, 11.2, 3.9], [-37.4, -5.6, 11.8, 4.2], [-37.0, -10.6, 10.4, 3.8], [-37.4, 9.6, 12.2, 4.6], [-34.0, 13.0, 8.6, 3.6]]
+  [[-37.3, 5.2, 11.2, 3.9], [-37.4, -5.6, 11.8, 4.2], [-37.0, -10.6, 10.4, 3.8], [-37.4, 9.6, 12.2, 4.6], [-25.7, 25.5, 5.2, 3.0]]
     .forEach(([x, z, h, w], i) => plants.tierTree(ground, 4400 + i, x, i > 3 ? GY : 0.04, z, h, w));
 
   // The garden's street boundary: a screen of pale green frosted glass (2022-08).
   const frost = hk.canvas(256, 128, (c, w, h) => {
     const g = c.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, "rgba(206,226,214,0.55)"); g.addColorStop(1, "rgba(186,210,196,0.8)");
+    g.addColorStop(0, "rgba(150,196,186,0.78)"); g.addColorStop(1, "rgba(116,170,162,0.88)");
     c.fillStyle = g; c.fillRect(0, 0, w, h);
     c.fillStyle = "rgba(90,110,100,0.6)";
     for (let x = 0; x < w; x += 64) c.fillRect(x, 0, 2, h);
   });
   frost.repeat.set(41 / 6, 1);
-  const fence = new T.Mesh(new T.PlaneGeometry(41, 2.6), new T.MeshStandardMaterial({
+  const fence = new T.Mesh(new T.PlaneGeometry(41, 3.4), new T.MeshStandardMaterial({
     map: frost, transparent: true, depthWrite: false, roughness: 0.5, side: T.DoubleSide }));
-  fence.position.set(-39.3, 1.3, 10.5);
+  fence.position.set(-39.3, 1.7, 10.5);
   fence.rotation.y = Math.PI / 2;
   ground.add(fence);
 

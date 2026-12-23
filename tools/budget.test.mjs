@@ -1,4 +1,4 @@
-// The close budget's advice (tools/budget.mjs); the per-landmark checks run in landmarks.test.mjs.
+// The close budget's advice (tools/budget.mjs); the per-landmark checks run in landmark-checks.mjs.
 import assert from "node:assert/strict";
 import test from "node:test";
 import {closeLimit, closeWarnings} from "./budget.mjs";

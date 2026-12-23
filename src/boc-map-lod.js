@@ -53,7 +53,10 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
     base.visible=level!==2;
     enhanced.model.visible=level===2;
     const source=level===1?enhanced.facade:original;
-    for(const {mesh,key} of surfaces)mesh.material=(source.surfaces??source)[key];
+    // A close model that lacks one of these finishes leaves the distant one in place: a mesh
+    // without a material stops the renderer, and every landmark on the map disappears.
+    const finish=source.surfaces??source,own=original.surfaces??original;
+    for(const {mesh,key} of surfaces)mesh.material=finish[key]??own[key];
     if(level)cache.touch(api);
     Object.assign(target,level===2?enhanced.pick:coarse);
   }

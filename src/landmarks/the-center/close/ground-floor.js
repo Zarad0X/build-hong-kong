@@ -833,15 +833,15 @@ window.buildTheCenterGroundFloor = function(ctx) {
   sweep(lipProfile, rimMat);
   // Joints in the lip, pointed in a pale tan mortar.
   const mortarMat = new T.MeshStandardMaterial({ color: 0xa08a5c, roughness: 0.9 });
-  let run = 0;
+  let walked = 0;
   POOL.forEach((q, i) => {
     if (!i) return;
     const a = POOL[i - 1], l = Math.hypot(q.x - a.x, q.z - a.z);
-    if (Math.floor(run / 1.9) !== Math.floor((run + l) / 1.9)) {
+    if (Math.floor(walked / 1.9) !== Math.floor((walked + l) / 1.9)) {
       const at = (t, w) => ({ ...q, x: a.x + (q.x - a.x) * t + (q.x - a.x) / l * w, z: a.z + (q.z - a.z) * t + (q.z - a.z) / l * w, nx: q.nx, nz: q.nz, mx: q.nx, mz: q.nz });
       sweep(lipProfile.slice(1, 8).map(([o, y]) => [o * 1.012, y + 0.004]), mortarMat, [at(0.5, -0.008), at(0.5, 0.008)]);
     }
-    run += l;
+    walked += l;
   });
   const gutterMat = new T.MeshStandardMaterial({ color: 0x141a18, roughness: 0.12, metalness: 0.1, ...env(0.6) });
   sweep([[0.22, 0.2], [0.42, 0.2, 1]], gutterMat);
@@ -1009,7 +1009,7 @@ window.buildTheCenterGroundFloor = function(ctx) {
     hide.colorSpace = T.NoColorSpace;
     hide.anisotropy = 8;
     const yc = Math.cos(bullYaw).toFixed(5), ys = Math.sin(bullYaw).toFixed(5);
-    hk.shader(bronzeMat, "tc-bronze-v6", `
+    hk.shader(bronzeMat, "tc-bronze-v7", `
       vec3 bn=tcAxis(inverseTransformDirection(normal,viewMatrix)),ray=tcRay();
       // Into the animal's frame: vColor.g tells the rear one from the front one.
       mat3 toLocal=mat3(${yc},0.,${ys},0.,1.,0.,-(${ys}),0.,${yc});
@@ -1021,7 +1021,7 @@ window.buildTheCenterGroundFloor = function(ctx) {
       vec3 hf=texture2D(tcHide,vec2((lp.x+2.05)/2.6,lp.y/1.7)).rgb;
       float cav=(dot(vec3(hs.b,ht.b,hf.b),bw)-.5)*vColor.b;
       vec3 slope=vec3(0.,hs.g-.5,hs.r-.5)*bw.x+vec3(ht.g-.5,0.,ht.r-.5)*bw.y*.7+vec3(hf.r-.5,hf.g-.5,0.)*bw.z*.8;
-      ln=normalize(ln-slope*1.8*vColor.b);
+      ln=normalize(ln-slope*1.3*vColor.b);
       bn=normalize(ln*toLocal);
       vec2 pa=mat2(.8,.6,-.6,.8)*(hkPos.zy+hkPos.x*vec2(.7,.5)),pb=mat2(.5,-.87,.87,.5)*(hkPos.zy+hkPos.x*vec2(-.6,.8));
       vec3 d1=vec3(tcValue(pa*6.),tcValue(pb*6.4+4.),tcValue(pa*5.6+18.))-.5;
@@ -1271,10 +1271,10 @@ window.buildTheCenterGroundFloor = function(ctx) {
     }
   });
   const pebbleMat = new T.MeshStandardMaterial({ map: repeatTex(pebbles, 1 / 1.5, 1 / 1.5), roughness: 0.75 });
-  const bed = new T.PlaneGeometry(2.2, 5.6);
-  bed.rotateX(-Math.PI / 2);
-  bed.attributes.uv.array.forEach((v, i, all) => { all[i] = v * (i % 2 ? 5.6 : 2.2); });
-  mesh(ground, bed, pebbleMat, 19.95, TOP - 0.09, 41.3);
+  const pebbleBed = new T.PlaneGeometry(2.2, 5.6);
+  pebbleBed.rotateX(-Math.PI / 2);
+  pebbleBed.attributes.uv.array.forEach((v, i, all) => { all[i] = v * (i % 2 ? 5.6 : 2.2); });
+  mesh(ground, pebbleBed, pebbleMat, 19.95, TOP - 0.09, 41.3);
   flat(strip(33.7, A0, A1, s => { for (let i = 48; i >= 0; i--) { const a = A0 + (A1 - A0) * i / 48; s.lineTo(35.0 * Math.cos(a), -35.0 * Math.sin(a)); } }), pebbleMat, 0.05);
   flat(strip(33.7, 2.2, A0, s => { for (let i = 48; i >= 0; i--) { const a = 2.2 + (A0 - 2.2) * i / 48; s.lineTo(34.28 * Math.cos(a), -34.28 * Math.sin(a)); } }), pebbleMat, 0.05);
   // North of the great bed the pebbles open out and run round its tip.

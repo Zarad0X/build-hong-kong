@@ -1095,14 +1095,23 @@ window.buildTheCenter = function(detail) {
 
   // Pool, plinth, islands and screen for the map; close tiers build them in close/ground-floor.js.
   if (far) {
-    // Reflecting Water Pool on east (+X) side of Queen's Road Central plaza (ref_09.jpg & ref_10.jpg!)
-    const poolBase = new T.Mesh(new T.BoxGeometry(9.6, 0.42, 13.8), darkGraniteMat);
-    poolBase.position.set(15.8, 0.21, 41.2);
+    // The bowed pool with its overflow lip: the same outline as POOL in close/ground-floor.js, with fewer
+    // points. `inset` moves it in from the lip.
+    const poolPlan = inset => {
+      const s = new T.Shape(), at = (x, z) => s.lineTo(x, -z);
+      const arc = (cx, cz, r, a0, a1, n) => { for (let i = 0; i <= n; i++) { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; at(cx + r * Math.cos(a), cz + r * Math.sin(a)); } };
+      s.moveTo(20.8, -37.8); at(17.1, 37.8);
+      arc(16.65, 41.54, 5.78 - inset, 257.5, 162.2, 8);
+      arc(9.46, 46.48, 3.6 + inset, -62, 30, 6);
+      arc(14.4, 49.33, 2.1 - inset, 210, 90, 5);
+      at(20.8, 51.43 - inset); s.closePath();
+      return s;
+    };
+    const poolBase = new T.Mesh(new T.ExtrudeGeometry(poolPlan(-0.2), { depth: 0.42, bevelEnabled: false }).rotateX(-Math.PI * 0.5), darkGraniteMat);
     poolBase.receiveShadow = true;
     ground.add(poolBase);
-    const poolWater = new T.Mesh(new T.PlaneGeometry(8.6, 12.8), waterMat);
-    poolWater.rotation.x = -Math.PI * 0.5;
-    poolWater.position.set(15.8, 0.44, 41.2);
+    const poolWater = new T.Mesh(new T.ShapeGeometry(poolPlan(0.3)).rotateX(-Math.PI * 0.5), waterMat);
+    poolWater.position.y = 0.45;
     ground.add(poolWater);
     // Semi-circular dark granite pedestal for Samues Leung's bronze oxen sculpture (ref_10.jpg!)
     const oxPlinth = new T.Mesh(new T.CylinderGeometry(2.65, 2.80, 0.72, far ? 12 : 28), darkGraniteMat);
@@ -1110,8 +1119,8 @@ window.buildTheCenter = function(detail) {
     oxPlinth.scale.set(0.85, 1.0, 1.38);
     oxPlinth.castShadow = oxPlinth.receiveShadow = true;
     ground.add(oxPlinth);
-    // Two circular shrub planter islands inside the reflecting pool (ref_10.jpg: textured multi-cluster foliage!)
-    for (const [ix, iz, ir] of [[13.3, 40.9, 1.2], [13.9, 45.1, 1.2]]) {
+    // Three round planter islands in the pool.
+    for (const [ix, iz, ir] of [[13.3, 40.9, 1.2], [14.7, 45.5, 1.2], [17.4, 48.0, 1.2]]) {
       const rim = new T.Mesh(new T.CylinderGeometry(ir, ir + 0.08, 0.48, 20), lightGraniteMat);
       rim.position.set(ix, 0.48, iz);
       ground.add(rim);
@@ -1122,11 +1131,16 @@ window.buildTheCenter = function(detail) {
         ground.add(bush);
       }
     }
-    // Clean architectural granite & stainless screen wall along east side of pool (x = +21.6, NO fake ads!)
-    const eastScreen = new T.Mesh(new T.BoxGeometry(0.9, 8.6, 16.5), lightGraniteMat);
-    eastScreen.position.set(21.6, 4.3, 41.2);
+    // The flat-topped blue picture screen behind the buffalo, with its white arch.
+    const eastScreen = new T.Mesh(new T.BoxGeometry(0.2, 9.5, 17.1), new T.MeshStandardMaterial({ color: 0x4596b8, roughness: 0.62 }));
+    eastScreen.position.set(21.5, 5.9, 42.55);
     eastScreen.castShadow = eastScreen.receiveShadow = true;
     ground.add(eastScreen);
+    const arch = new T.Mesh(new T.CircleGeometry(1, 16, 0, Math.PI), new T.MeshStandardMaterial({ color: 0xe6ecea, roughness: 0.62 }));
+    arch.rotation.y = -Math.PI * 0.5;
+    arch.scale.set(5.6, 6.2, 1);
+    arch.position.set(21.38, 1.16, 38.6);
+    ground.add(arch);
   }
 
   // Cheung Fat Garden (長發花園): four curved granite steps and a lawn west of the round glass hall.
@@ -1247,7 +1261,7 @@ window.buildTheCenter = function(detail) {
       theta: -1.53, phi: 1.46,
       distance: 7.1, fieldOfView: 52,
       mobile: { distance: 12, fieldOfView: 48 },
-      note: "皇后大道中廣場水池與梁巨廷 2012 年《雙牛》鑄銅公共雕塑：左牛昂頭，右牛回望抬蹄，水面映出牛座與藍色玻璃屏",
+      note: "皇后大道中廣場水池與梁巨廷 2012 年《雙牛》鑄銅公共雕塑：左牛昂頭，右牛回望抬蹄，水面映出牛座與平頂的藍色畫屏",
     },
     garden: {
       target: [-26.5, 4.5, 16.5],

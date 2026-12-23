@@ -18,7 +18,7 @@ import {execFileSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {root} from "./registry.mjs";
 
-const records=new Set(["tools/map-budget.json","tools/terrain-baseline.json","tools/detail-baseline.json"]);
+const records=new Set(["tools/map-budget.json","tools/terrain-baseline.json","tools/detail-baseline.json","tools/match-baseline.json"]);
 const indexes=new Set(["research/sources.json","research/SOURCES.md","research/MODEL-NOTES.md","docs/landmark-notes.md","docs/WISHLIST.md","studio/SOURCES.md"]);
 const sharedRecipes=new Set(["studio/tools/export_mesh.py","studio/tools/fonts.py"]);
 

@@ -183,7 +183,7 @@ window.buildTheHendersonBridges = function(ctx) {
     put(loft(rows), m.lip); put(box(5.6, 0.04, 4.2, -17.05, 4.58, 15.35), m.lip);
   }
   // The corner under the ledge of the green wall, solid down to the ground.
-  slab(1.15, 1.5, 0.12, 0.02, 2.62, 0, night, -18.98, 12.4);
+  slab(1.15, 3.6, 0.12, 0.02, 2.62, 0, night, -18.98, 11.35);
   for (const x of [-19.2, -17.9, -16.6, -15.3]) put(box(0.05, 3.3, 0.04, x, 1.7, 17.815), m.dark);
   put(box(0.03, 1.1, 0.05, -16.72, 1.25, 17.86), m.bronze); put(box(0.03, 1.1, 0.05, -16.48, 1.25, 17.86), m.bronze);
   many(new T.BoxGeometry(0.75, 0.02, 0.09), m.glow, [[-18.6, 4.49, 18.6], [-15.6, 4.49, 18.6]]);

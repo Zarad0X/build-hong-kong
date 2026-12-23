@@ -2,7 +2,11 @@
 
 ## 範圍
 
-香港九龍旺角荔枝角道 119 號（荔枝角道與塘尾道三角夾角交界）法定古蹟「雷生春」（香港浸會大學中醫藥學院－雷生春堂），以 2012 年活化竣工及 2022 年列為法定古蹟後之現況外觀（2018–2023 年實景）為本。範圍完整涵蓋：1931 年由建築師 W. H. Bourne 為九巴創辦人之一雷亮設計的四層高弧形轉角「走馬大騎樓」唐樓（地下八根花崗石方柱連凹槽圓徽柱頭開放迴廊、綠白水磨石地舖門面、正門弧形斷山花門楣與暗木大門、保留 1931 年木板趟門與黑鐵拉閘、活化涼茶售賣處玻璃門對聯及大理石櫃檯雙葫蘆涼茶銅鼎、百子櫃展示牆；一至二樓雙層巨柱配回紋柱頭、二樓正中階梯轉角托臂、花瓶式古典欄杆與三層通透弧形及平面活化玻璃圍封；三樓實心矮女兒牆與單層方柱；頂部弧形女兒牆配兩座「春生雷」階梯山花與白色旗杆）、天台「中草藥園圃」紅磚大階磚鋪面與深銅百葉機電圍屏、歷史三煙道廚房煙囪、後方凹入三層開敞遊廊、2012 年活化加建的後方露天小花園、兩棵成熟庭院樹、塘尾道入口矮牆牌坊及暗銅鋼構磨砂玻璃之字形外置逃生梯與升降機塔，以及緊鄰的三角紅磚行人道、黃色斑馬線、交通燈、禁區牌及「塘尾道」路牌。不臆造鄰廈麗寶大廈、五華樓、臨時停泊車輛或商業海報。
+荔枝角道 119 號雷生春（1931 年，W. H. Bourne 設計，2012 年起為香港浸會大學中醫藥學院－雷生春堂），按 2020 年 12 月至 2023 年 6 月照片的樣子重現：三面立面、地下騎樓迴廊、三個舖面和玻璃後的舖內、樓上騎樓透過玻璃看得見的天花、內牆木門與長椅、後方露台、鋼樓梯與小院、天台藥圃，以及門前三角形紅磚行人島、兩條馬路的路面和路口設施。
+
+貼着後牆的麗寶大廈與荔枝角道隔鄰的矮房只作背景，窗的排法屬推定。不含樓上診症室、街上車輛、行人、廣告、告示和隔鄰店舖的招牌。
+
+原模型由 bclz19 建立，其後由維護者一方的 Claude 子代理按實景重做平面、立面材質、地下舖面、後院、天台和街道。
 
 ## 證據
 
@@ -18,54 +22,96 @@
 | 荔枝角道三開間立面與騎樓（2020） | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_05.jpg | 荔枝角道三直開間（花瓶數 10、10、8）與巨柱回紋柱頭、「春生雷」山花居於中開間上方、地下左中右三舖（白百子櫃「雷生春堂」、玻璃門涼茶舖、歷史木板趟門）、行人鋼欄與紅磚路（附 GPS 114.164879, 22.325036） | 現場實景照片，2020 年 12 月 |
 | 塘尾道立面與後方活化鋼梯（2020） | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_24.jpg | 塘尾道二直開間（花瓶數 7、8）連南端回折騎樓、後方凹入三層開敞遊廊與深色木門鐵欄、2012 年暗銅鋼構磨砂玻璃懸臂之字外置梯與升降機塔直字招牌（附 GPS 114.164872, 22.324778） | 現場實景照片，2020 年 12 月 |
 | 塘尾道全立面與庭院入口牆（2020） | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_37.jpg | 塘尾道地下跨雙開間不設中柱（證實八柱格局）、兩棵庭院樹、黑色鐵柵欄、白色入口牆與「Tong Mi Road 塘尾道 236-200」路牌（附 GPS 114.164782, 22.324591） | 現場實景照片，2020 年 12 月 |
-| 塘尾道花崗石柱頭與舊路牌（2007） | https://commons.wikimedia.org/wiki/File:HK_LSC_Lui_Seng_Chun_Tong_Mi_Road_1.JPG | 地下花崗石柱頂四面垂直凹槽紋飾、柱身圓形凸徽及塘尾道轉角石牌「Tong Mi Road / 塘尾道」近照 | 現場特寫照片，2007 年 2 月 |
+| 塘尾道花崗石柱頭與舊路牌（2007） | https://commons.wikimedia.org/wiki/File:HK_LSC_Lui_Seng_Chun_Tong_Mi_Road_1.JPG | 花崗石柱頂的直坑紋與圓形凸徽。照片裏的舊街名牌已不在，模型不放 | 現場特寫照片，2007 年 2 月 |
 | 地下涼茶舖玻璃門對聯與牌匾（2022） | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_12.jpg | 荔枝角道主入口四扇深銅框玻璃門白色直刻對聯「生民仰望藥回春 / 雷雨功深揚灑露」、綠白水磨石柱身古蹟與活化牌匾、紅黃格地磚與室內燈箱 | 現場近景照片，2022 年 12 月 |
-| 涼茶舖雙葫蘆銅鼎近照（2022） | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_08.jpg | 地下大理石涼茶櫃檯上兩座浮雕「雷生春堂」雙葫蘆青銅大茶鼎比例、壺蓋寶珠與側環耳細節 | 現場近景照片，2022 年 12 月 |
+| 涼茶舖雙葫蘆銅鼎近照（2022） | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_08.jpg | 櫃檯上兩座銅茶鼎的葫蘆形比例與壺蓋 | 現場近景照片，2022 年 12 月 |
 | 二樓正中階梯轉角托臂近照（2021） | https://commons.wikimedia.org/wiki/File:%E6%97%BA%E8%A7%92_Mong_Kok_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E7%AA%97%E6%88%B6_Window,_2021.jpg | 二樓中央開間過梁左右對稱五階裝飾藝術階梯狀轉角托臂（階梯層次與挑深） | 現場特寫照片，2021 年 10 月 |
 | 天台中草藥園圃與煙囪旗杆（2021） | https://commons.wikimedia.org/wiki/File:%E6%97%BA%E8%A7%92_Mong_Kok_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A4%A9%E5%8F%B0_Rooftop,_2021.jpg | 天台紅磚大階磚鋪面、「中草藥園圃 / HERBS GARDEN」牌匾、陶盆藥草、梯屋、深銅百葉圍屏與白色旗杆（配合同組旗杆及三煙道煙囪 2021 照片） | 現場天台照片，2021 年 10 月 |
-| 地政總署數碼地形底圖及正射影像 | https://portal.csdi.gov.hk/ | Z19 數碼地形底圖清楚區分實心地下核心與外圍斜線有蓋騎樓外緣，並以 Z20 正射航拍核對屋頂梯屋、百葉圍屏與弧形女兒牆平面 | 政府官方測繪底圖及航拍 |
-| 雷生春地圖輪廓（OSM） | https://www.openstreetmap.org/way/746293594 | 地下核心多邊形及兩條主幹道（荔枝角道 129.0°、塘尾道 349.3°）精確夾角 40.2°，以及鄰廈麗寶大廈（way/746293593）邊界核對 | © OpenStreetMap contributors，輪廓參考 |
+| 地政總署數碼地形底圖及正射影像 | https://portal.csdi.gov.hk/ | 原作者用來核對屋頂梯屋、百葉圍屏與騎樓外緣；這一輪沒有重新下載 | 政府測繪底圖及航拍 |
+| 雷生春地圖輪廓（OSM） | https://www.openstreetmap.org/way/746293594 | 位置核對；鄰廈麗寶大廈（way/746293593）的輪廓與高度；兩條行人過路處 | © OpenStreetMap contributors |
+| 木板趟門與漆字鏡板（2020） | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_16.jpg | 趟門、鐵拉閘、長鐵閂、兩邊鏡板漆字：左邊「外治肚痛抽筋痾嘔葯粉」可讀，右邊只讀到「跌」「止」「血」 | 有日期照片，4128×3096 原圖，2020 年 12 月 |
+| 後院閘門、街名牌與兩棵樹（2020） | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_20.jpg | 「Tong Mi Road 塘尾道 236-200」、院牆中英名稱、鋼樓梯底板與玻璃、兩棵樹的葉形和樹冠 | 有日期照片，2020 年 12 月 |
+| 塘尾道廣角（2020） | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_07.jpg | 後方露台、鋼樓梯、側牆直字、院牆與鐵閘的相對位置 | 有日期照片，2020 年 12 月 |
+| 塘尾道木窗與水磨石（2020） | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_21.jpg | 三扇帶窗花玻璃的木窗、玫瑰紅嵌板、綠色水磨石、啡色側門 | 有日期照片，2020 年 12 月 |
+| 弧形轉角正門（2020） | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_22.jpg | 門牌 119、水磨石門框、金字木匾「雷生春」與「敬福堂」、「地面層歡迎自由參觀」座牌、店內地磚 | 有日期照片，2020 年 12 月 |
+| 轉角仰望（2022-12） | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_01.jpg | 轉角石柱、弧形門楣、行人道紅磚、觸覺磚與井蓋 | 有日期照片，2022 年 12 月 17 日 |
+| 古銅牌匾（2022-12） | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_14.jpg | 活化計劃古銅牌全文 | 有日期照片，2022 年 12 月 17 日 |
+| 不鏽鋼牌匾（2022-12） | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_16.jpg | 一級歷史建築不鏽鋼牌全文 | 有日期照片，2022 年 12 月 17 日 |
+| 店內燈箱與玻璃對聯（2022-12） | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_15.jpg | 燈箱「香港浸會大學中醫藥學院-雷生春堂」、玻璃上的對聯筆跡 | 有日期照片，2022 年 12 月 17 日 |
+| 騎樓迴廊全長（2012） | https://commons.wikimedia.org/wiki/File:Lui_Seng_Chun_(Hong_Kong).jpg | 迴廊天花燈、灰紅磚、東南端木架與隔鄰綠籬 | 有日期照片，2012 年 7 月 28 日 |
+| 騎樓內部（2021） | https://commons.wikimedia.org/wiki/File:%E6%97%BA%E8%A7%92_Mong_Kok_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E9%A8%8E%E6%A8%93_Verandah,_2021.jpg | 樓上騎樓的燈槽天花、長椅、內牆木門 | 有日期照片，2021 年 |
+| 天台煙囪（2021） | https://commons.wikimedia.org/wiki/File:%E6%97%BA%E8%A7%92_Mong_Kok_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E7%85%99%E5%9B%AA_Chimney,_2021.jpg | 廚房煙囪與後座女兒牆 | 有日期照片，2021 年 |
 
-還缺甚麼：未取得 1931 年原屋宇署竣工剖面圖（精確樓層淨高與東南端與麗寶大廈毗連之狹窄後牆局部開窗僅能由實景比例及古蹟界線圖則推定）；二至三樓診症室內部隔間僅透過外牆木門與玻璃透視作外觀表達。
+還缺甚麼：沒有竣工圖或剖面圖，各層高度由四張已解出機位的照片（SS2 05、2022 年 4 月、Px3 01、SS2 24）量得；天台沒有正上方近照；後院裏面被鐵閘和樹遮住，看不清。
 
 ## 事實清單
 
 | 事實 | 出處 | 模型是否符合 |
 |---|---|---|
-| 位於荔枝角道（方位 129.0°）與塘尾道（方位 349.3°）40.2° 銳角交界，法定古蹟範圍約 214 m²；外圍走馬騎樓寬約 2.68 m，正立面朝北偏西 329.16°，與後方麗寶大廈保持近 1 m 淨距不重疊 | 古蹟辦古蹟界線圖則 KM10792（2022）、地政總署數碼地形底圖及正射影像、雷生春地圖輪廓（OSM） | 符合，以座標 [114.1650446, 22.3248441]、heading 149.16° 對齊地政總署 Z19 騎樓外緣及地下核心，且東南牆（P_SE=-7.22）完全避開麗寶大廈（-8.18） |
-| 樓高四層連天台（地下層高 4.20 m、一二樓各 3.75–3.80 m、三樓 3.55 m，天台面 15.40 m、女兒牆頂 16.48 m、階梯山花頂 17.50 m、白色旗杆頂 20.72 m） | 古物古蹟辦事處：法定古蹟雷生春、弧形轉角正面與拱形門楣（2022）、荔枝角道三開間立面與騎樓（2020） | 近似，各層高度與總高寬比經三張不同角度實景照片疊圖校準，無實測剖面圖故屬比例推定 |
-| 弧形轉角由中央 2.96 m 平直開間加左右兩段 70° 圓弧開間（R=2.38 m）無縫接荔枝角道三直開間（4.65 / 4.55 / 4.35 m）及塘尾道二直開間（3.30 / 3.45 m）加南端回折騎樓；地下精確為八根花崗石方柱（塘尾道地下不設中柱），一至二樓為九根雙層巨柱配花瓶式欄杆（10/10/8、9、9、9、7/8、6 支），三樓為實心矮牆無花瓶，三層均設透明活化玻璃圍封 | 古蹟辦文物價值評估報告（DM131）、弧形轉角正面與拱形門楣（2022）、荔枝角道三開間立面與騎樓（2020）、塘尾道全立面與庭院入口牆（2020） | 符合，八根地下柱、九根樓上柱、各開間花瓶數、三樓實心矮牆及兩座「春生雷」山花均與實景照片及空間抽查一致 |
-| 平頂天台鋪設傳統紅磚大階磚，設「中草藥園圃」陶盆藥草、梯屋、深銅橫向百葉機電水缸圍屏、東南後角歷史三煙道煙囪，以及正面山花後方高聳白色錐形圓頂旗杆 | 天台中草藥園圃與煙囪旗杆（2021）、地政總署數碼地形底圖及正射影像、弧形正立面與塘尾道街角（2023） | 符合，天台各組構件位置與輪廓吻合 2021 年天台近照與 Z20 正射航拍 |
-| 主外牆為暖米白灰泥與淺米黃裝飾線腳，地下八柱為風化灰棕花崗石，內舖柱墩與牆裙為深綠帶白點上海水磨石，迴廊與行人道鋪紅褐色人字磚，後方活化外置梯及門框為深古銅鋼構配磨砂與透明玻璃 | 弧形轉角正面與拱形門楣（2022）、地下涼茶舖玻璃門對聯與牌匾（2022）、塘尾道立面與後方活化鋼梯（2020） | 符合，近景以米制 GLSL 著色器重現灰泥細粒、綠白水磨石、花崗石風化、人字紅磚及天台大階磚質感 |
-| 地下迴廊全線貫通供行人遮蔭，正中平直開間設深啡木雙門，荔枝角道三舖依序為 1931 年保留木板趟門配黑鐵菱形拉閘、中央活化涼茶舖透明四扇玻璃門（內見紅磚地、大理石櫃檯與雙葫蘆銅鼎）及東南側白百子櫃櫥窗；塘尾道南側經鐵柵與白色牌坊牆進入露天小花園及 2012 年外置鋼梯與升降機塔 | 荔枝角道三開間立面與騎樓（2020）、地下涼茶舖玻璃門對聯與牌匾（2022）、涼茶舖雙葫蘆銅鼎近照（2022）、塘尾道全立面與庭院入口牆（2020） | 符合，五條空間抽查在雙近景證實正面騎樓、涼茶舖玻璃門直達銅鼎、弧形遊廊及塘尾道無中柱單跨均暢通無誤 |
-| 常設招牌與文字包括：兩座頂部「春生雷」（右至左讀雷生春）深色浮雕灰塑、荔枝角道玻璃門直刻對聯「雷雨功深揚灑露 / 生民仰望藥回春」、門牌「119」、政府活化不鏽鋼與古銅牌匾、室內「香港浸會大學中醫藥學院 · 雷生春堂」與「春生雷」金字木匾、白百子櫃「雷生春堂」、塘尾道舊石牌「Tong Mi Road / 塘尾道」、入口牆「香港浸會大學中醫藥學院 - 雷生春堂」雙語藍字、升降機塔直式校徽招牌及天台「中草藥園圃 / HERBS GARDEN」牌 | 弧形轉角正面與拱形門楣（2022）、地下涼茶舖玻璃門對聯與牌匾（2022）、塘尾道花崗石柱頭與舊路牌（2007）、塘尾道全立面與庭院入口牆（2020）、天台中草藥園圃與煙囪旗杆（2021） | 符合，全部文字按現場照片逐字核實還原，零杜撰商業廣告；毛筆書法字形以系統襯線宋體近似表現 |
-| 周邊設施包括路口三角紅磚安全島、黃色斑馬線、單黃路邊線、行人過路綠公仔交通燈、黃色上午7至下午7禁區牌、荔枝角道灰色行人防撞鋼欄、塘尾道現代「Tong Mi Road 塘尾道 236-200」路牌、兩棵後方庭院闊葉樹及兩條黑色鑄鐵雨水管 | 弧形正立面與塘尾道街角（2023）、弧形轉角正面與拱形門楣（2022）、荔枝角道三開間立面與騎樓（2020）、塘尾道全立面與庭院入口牆（2020） | 符合，各項街道設施均對應實景照片位置，未加設無證據車輛或攤檔 |
+| 1931 年落成，W. H. Bourne 設計；2012 年活化；2022 年列為法定古蹟 | 古物古蹟辦事處：法定古蹟雷生春 | 符合，按 2020–2023 年現況 |
+| 平面不對稱：轉角開間正對荔枝角道的走向，塘尾道一面由那裏斜去約 39 度 | 古蹟辦古蹟界線圖則 KM10792（2022）、弧形轉角正面與拱形門楣（2022） | 符合，平面用四張照片聯合解出的機位覆核；原模型左右對稱，已改 |
+| 地下有八根花崗石柱，塘尾道中段不設中柱；樓上多一根壁柱，共九根 | 古蹟辦文物價值評估報告（DM131）、塘尾道全立面與庭院入口牆（2020） | 符合 |
+| 各層高度：地下天花 4.60 米，一、二、三樓樓面約 5.1、8.9、13.2 米，天台簷口 16.8 米，女兒牆頂 17.5 米，山牆頂約 18.9 米 | 弧形轉角正面與拱形門楣（2022）、荔枝角道三開間立面與騎樓（2020） | 近似，兩張照片量出的簷口高度相差約 0.3 米，取中間值 |
+| 兩面山牆不同：轉角一面較窄有方肩；荔枝角道一面較闊，兩翼以內凹弧線收低 | 弧形轉角正面與拱形門楣（2022）、荔枝角道三開間立面與騎樓（2020） | 符合；原模型兩面用同一件，已分開 |
+| 一、二樓是花瓶形欄杆，三樓只有矮牆；樓上全部裝有活化時加設的玻璃，玻璃後有燈槽天花和長椅 | 荔枝角道三開間立面與騎樓（2020）、騎樓內部（2021） | 符合，各開間的燈亮暗和簾子不同 |
+| 荔枝角道三個舖面由東南至轉角：白色櫥窗、四扇玻璃門、1931 年木板趟門連鐵拉閘；轉角是正門 | 荔枝角道三開間立面與騎樓（2020）、木板趟門與漆字鏡板（2020）、弧形轉角正門（2020） | 符合 |
+| 牆腳與柱墩是綠色水磨石，門框和嵌板是玫瑰紅水磨石；迴廊鋪灰紅長磚 | 塘尾道木窗與水磨石（2020）、騎樓迴廊全長（2012） | 符合 |
+| 後方有三層鐵枝欄杆露台、2012 年的鋼樓梯、灰色側牆和小院；院內兩棵樹，前面一棵葉小而密，後面一棵葉大 | 塘尾道立面與後方活化鋼梯（2020）、後院閘門、街名牌與兩棵樹（2020） | 近似，樓梯平台的外形按照片，梯段走法屬推定 |
+| 天台鋪大階磚，有梯屋、藥圃牌、花盆、百葉圍屏、煙囪和旗杆 | 天台中草藥園圃與煙囪旗杆（2021）、天台煙囪（2021） | 近似，花盆位置屬推定 |
 
-衝突採用說明：OSM `way/746293594` 僅描繪地下室內核心（約 73 m²）且較地政總署官方測繪略偏西南約 1.5 m，亦未包含 2.68 m 寬的外圍有蓋騎樓；模型採用地政總署 Z19 數碼地形底圖、古蹟辦圖則 KM10792（214 m²）及 Z20 正射影像的實際騎樓與核心定位，同時核對確認與 OSM 麗寶大廈 `way/746293593` 無任何重疊。
+### 模型上的文字
+
+每一項都在有日期的照片上讀到。讀不清的留空，不補字。
+
+| 文字 | 位置 | 照片 |
+|---|---|---|
+| 春生雷（右至左） | 兩面山牆 | 弧形轉角正面與拱形門楣（2022）、荔枝角道三開間立面與騎樓（2020） |
+| 119 | 正門門楣 | 弧形轉角正門（2020） |
+| 雷生春、敬福堂（右至左） | 正門內兩塊金字木匾 | 弧形轉角正門（2020） |
+| 地面層歡迎自由參觀 | 正門旁座牌 | 弧形轉角正門（2020） |
+| 生民仰望藥回春／雷雨功深揚灑露 | 玻璃門對聯；書寫人署名是私人姓名，不寫 | 地下涼茶舖玻璃門對聯與牌匾（2022） |
+| 香港浸會大學中醫藥學院-雷生春堂 | 舖內燈箱 | 店內燈箱與玻璃對聯（2022-12） |
+| 雷生春堂、春生雷 | 白色櫥窗 | 荔枝角道三開間立面與騎樓（2020） |
+| 外治肚痛抽筋痾嘔葯粉；跌、止、血 | 趟門兩邊鏡板；右邊其餘的字讀不到，留空 | 木板趟門與漆字鏡板（2020） |
+| 古銅牌與不鏽鋼牌全文 | 兩根水磨石柱墩；古銅牌上的電話和傳真不寫 | 古銅牌匾（2022-12）、不鏽鋼牌匾（2022-12） |
+| 香港浸會大學中醫藥學院-雷生春堂及英文 | 院牆與灰色側牆 | 後院閘門、街名牌與兩棵樹（2020）、塘尾道立面與後方活化鋼梯（2020） |
+| Tong Mi Road 塘尾道 236-200 | 街名牌 | 後院閘門、街名牌與兩棵樹（2020） |
+| 不准停車限制牌：上午 7 至下午 7、公眾假期例外、的士上落客例外 | 路口黃柱 | 弧形轉角正面與拱形門楣（2022） |
+| 園圃 HERBS GARDEN | 天台梯屋；照片左邊被切去的字不補 | 天台中草藥園圃與煙囪旗杆（2021） |
 
 ## 專屬構件與工法
 
 | 構件 | 形態 | 工法 | 公開參考 | 選擇理由 | 重建腳本 | 實作檔（相對 src） | 工廠 | 視角 | 對照及限制 |
 |---|---|---|---|---|---|---|---|---|---|
-| 一二樓古典花瓶式混凝土欄杆柱 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Lui_Seng_Chun_part_2_in_April_2022.jpg | 1931 年雷生春最具代表性的車削收腰弧腹花瓶欄杆（甚至刻於政府古蹟紀念牌上），需立體旋轉曲面並在弧形與平直開間大量實例複用 | studio/tools/lui-seng-chun/baluster.py | landmarks/lui-seng-chun/close/baluster.js | luiSengChunBaluster | balcony | 143 件實例覆蓋一二樓全數平直與弧形開間（三樓依實景留作實心矮牆），曲面平滑度吻合 2022 近照 |
-| 正門地下弧形斷山花門楣與齒飾牌框 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Lui_Seng_Chun_part_2_in_April_2022.jpg | 跨中央平直開間的寬弧形疊級線腳門楣、底面 17 枚立體斜齒托塊、兩翼飛簷收口及內凹耳角空白牌框屬複合古典雕塑構件 | studio/tools/lui-seng-chun/prow_arch_pediment.py | landmarks/lui-seng-chun/close/prow-arch-pediment.js | luiSengChunProwArch | prow | 1 件掛接於北偏西正門一樓底線，疊級弧簷與 17 枚齒飾對照 2022 正面與仰拍照片吻合 |
-| 頂部「春生雷」階梯式山花女兒牆 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Lui_Seng_Chun_(20181126120037).jpg | 融合新古典與裝飾藝術的多級階梯肩部、微坡三角形冠簷壓頂及雙側壁柱牌框，為全樓天際線核心標誌 | studio/tools/lui-seng-chun/parapet_pediment.py | landmarks/lui-seng-chun/close/parapet-pediment.js | luiSengChunParapetPediment | prow | 2 件實例分別設於北偏西弧形正中與荔枝角道中開間頂部，調整外凸距離使女兒牆壓頂完全不遮擋字面 |
-| 地下八根花崗石柱凹槽柱頭與圓徽 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_LSC_Lui_Seng_Chun_Tong_Mi_Road_1.JPG | 每根 1931 年花崗石柱頂均具四面七道立體垂直凹槽紋帶、三階外挑方柱頭及柱身四面凸起圓形徽章，無法以簡單方盒重現 | studio/tools/lui-seng-chun/pier_capital.py | landmarks/lui-seng-chun/close/pier-capital.js | luiSengChunPierCapital | shopfront | 8 件實例精確對應古蹟辦記載之八根地下花崗石柱，凹槽與圓徽在地下涼茶舖近景視角清晰可辨 |
-| 一二樓雙層巨柱古典回紋柱頭 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_05.jpg | 九根貫通兩層的巨型方壁柱頂部具立體希臘回紋（Meander）浮雕帶及三階外挑古典柱冠 | studio/tools/lui-seng-chun/pilaster_capital.py | landmarks/lui-seng-chun/close/pilaster-capital.js | luiSengChunPilasterCapital | balcony | 9 件實例覆蓋正立面、荔枝角道及塘尾道全部雙層巨柱，回紋細節以清晰立體方條表現 |
-| 二樓正中五階裝飾藝術轉角托臂 | sculpt | blender | https://commons.wikimedia.org/wiki/File:%E6%97%BA%E8%A7%92_Mong_Kok_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E7%AA%97%E6%88%B6_Window,_2021.jpg | 二樓中央開間過梁兩端內凹五層階梯狀裝飾藝術倒角托臂，具鮮明幾何層次與內斜輪廓 | studio/tools/lui-seng-chun/stepped_bracket.py | landmarks/lui-seng-chun/close/stepped-bracket.js | luiSengChunSteppedBracket | balcony | 2 件對稱實例（右件旋轉 180° 保持法線朝外）掛接於二樓中央開間頂角，層數與挑出比例吻合 2021 特寫 |
-| 涼茶舖雙葫蘆青銅涼茶大鼎 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_08.jpg | 荔枝角道地下涼茶櫃檯上透過玻璃門清晰可見的雙葫蘆弧腹青銅茶鼎連蓮苞壺頂、雙側環耳與銅龍頭 | studio/tools/lui-seng-chun/tea_urn.py | landmarks/lui-seng-chun/close/tea-urn.js | luiSengChunTeaUrn | shopfront | 2 件實例置於地下大理石櫃檯，透過透明玻璃門與空間抽查均可直視，壺身浮雕龍紋以光滑青銅曲面近似 |
-| 四層弧形騎樓主體、後方遊廊、外置鋼梯與天台藥圃 | measured | parametric | https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_131.pdf | 依地政總署底圖 40.2° 夾角、70° 切線圓弧、3/2 開間模數、八柱結構與後方之字鋼梯及天台佈局參數化組裝 | - | landmarks/lui-seng-chun/lui-seng-chun.js | - | orbit | 整體平面、層數、開間、弧形出挑簷口與後方活化鋼梯均對照三面實景疊圖校準，東南後牆次要窗洞為推定 |
-| 雙山花「春生雷」、玻璃對聯、古蹟牌匾與雙語招牌 | graphic | vector | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_12.jpg | 「春生雷」山花字樣、「雷雨功深揚灑露 / 生民仰望藥回春」玻璃對聯、兩塊官方紀念牌、百子櫃、浸大雷生春堂橫直牌坊、中草藥園圃及塘尾道新舊路牌均由高解析 Canvas 繪製 | - | landmarks/lui-seng-chun/close/details.js | - | shopfront | 全部字樣與雙語排布逐字核對實景，手寫毛筆書法以系統襯線宋體近似表現 |
-| 暖米白灰泥、綠白上海水磨石、花崗石與紅磚大階磚 | surface | material | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_14.jpg | 以保留光照與夜間變暗的米制 GLSL 著色器表現灰泥細粒、綠白碎石水磨石、風化花崗石、紅褐色人字行人磚及天台方格大階磚 | - | landmarks/lui-seng-chun/close/details.js | - | rooftop | 色彩、顆粒與磚縫比例貼近 2018–2023 實景照片，細部風化斑點屬程序生成 |
+| 一二樓花瓶形欄杆柱 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Lui_Seng_Chun_part_2_in_April_2022.jpg | 車削的弧腹欄杆，平直與弧形開間共用 | studio/tools/lui-seng-chun/baluster.py | landmarks/lui-seng-chun/close/baluster.js | luiSengChunBaluster | balcony | 194 件；每米支數按照片，逐支位置沒有核對 |
+| 轉角弧形門楣與齒飾牌框 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Lui_Seng_Chun_part_2_in_April_2022.jpg | 弧形疊級線腳、斜齒托塊和耳角空白牌框是複合雕塑 | studio/tools/lui-seng-chun/prow_arch_pediment.py | landmarks/lui-seng-chun/close/prow-arch-pediment.js | luiSengChunProwArch | prow | 1 件；深度按仰望照片估計 |
+| 轉角山牆 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Lui_Seng_Chun_part_2_in_April_2022.jpg | 方肩、低山形和凸邊，雙級壓頂 | studio/tools/lui-seng-chun/parapet_pediment.py | landmarks/lui-seng-chun/close/parapet-pediment.js | luiSengChunParapetPediment | prow | 1 件；高度按已解機位量得 |
+| 荔枝角道山牆 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_05.jpg | 較闊的低山牆，兩翼以內凹弧線收低，與轉角一面不同 | studio/tools/lui-seng-chun/road_pediment.py | landmarks/lui-seng-chun/close/road-pediment.js | luiSengChunRoadPediment | laichikok | 1 件；右翼照片較清楚，左翼按對稱 |
+| 山牆「春生雷」字 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Lui_Seng_Chun_part_2_in_April_2022.jpg | 由照片描出筆畫再做成圓邊浮雕，兩面山牆與門內木匾共用 | studio/tools/lui-seng-chun/name_relief.py | landmarks/lui-seng-chun/close/name-relief.js | luiSengChunName | prow | 3 件；照片解像度有限，細筆畫屬近似 |
+| 花崗石柱柱頭與圓徽 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_LSC_Lui_Seng_Chun_Tong_Mi_Road_1.JPG | 四面直坑紋、疊級柱頂和圓形凸徽 | studio/tools/lui-seng-chun/pier_capital.py | landmarks/lui-seng-chun/close/pier-capital.js | luiSengChunPierCapital | shopfront | 8 件 |
+| 樓上壁柱回紋柱頭 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_05.jpg | 回紋帶與外挑柱冠要有真實陰影 | studio/tools/lui-seng-chun/pilaster_capital.py | landmarks/lui-seng-chun/close/pilaster-capital.js | luiSengChunPilasterCapital | balcony | 9 件 |
+| 轉角開間階梯形托臂 | sculpt | blender | https://commons.wikimedia.org/wiki/File:%E6%97%BA%E8%A7%92_Mong_Kok_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E7%AA%97%E6%88%B6_Window,_2021.jpg | 五級內斜的階梯輪廓 | studio/tools/lui-seng-chun/stepped_bracket.py | landmarks/lui-seng-chun/close/stepped-bracket.js | luiSengChunSteppedBracket | balcony | 4 件，二樓和三樓開間各一對 |
+| 葫蘆形銅茶鼎 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_08.jpg | 車削的雙葫蘆形、壺蓋和側耳 | studio/tools/lui-seng-chun/tea_urn.py | landmarks/lui-seng-chun/close/tea-urn.js | luiSengChunTeaUrn | shopfront | 2 件；壺身「雷生春堂」凸字沒有做 |
+| 平面、各層簷口、柱與玻璃 | measured | parametric | https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_131.pdf | 一條外輪廓線帶動簷口、欄杆、玻璃和地台，平面與高度由圖則和照片量得 | - | landmarks/lui-seng-chun/lui-seng-chun.js | - | orbit | 高度誤差約 0.3 米 |
+| 樓上立面細部與玻璃後的騎樓 | measured | parametric | https://commons.wikimedia.org/wiki/File:%E6%97%BA%E8%A7%92_Mong_Kok_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E9%A8%8E%E6%A8%93_Verandah,_2021.jpg | 窗框、水管、射燈、燈槽天花、簾、木門與長椅 | - | landmarks/lui-seng-chun/close/facade.js | - | balcony | 簾和燈的狀態取自 2020–2022 年照片；內牆門的位置屬推定 |
+| 迴廊、三個舖面、正門與舖內 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_16.jpg | 趟門、拉閘、窗花、水磨石柱墩、牌匾和舖內陳設逐件按照片量位 | - | landmarks/lui-seng-chun/close/arcade.js | - | shopfront | 舖內家具布局屬推定；玻璃上的臨時告示不放 |
+| 後方露台、鋼樓梯、側牆與院子 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_20.jpg | 平台外形、斜靠玻璃、鐵枝欄杆與院閘都有固定截面 | - | landmarks/lui-seng-chun/close/rear.js | - | tongmi | 梯段走法屬推定；院內銅像看不清，沒有做 |
+| 天台藥圃 | measured | parametric | https://commons.wikimedia.org/wiki/File:%E6%97%BA%E8%A7%92_Mong_Kok_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A4%A9%E5%8F%B0_Rooftop,_2021.jpg | 梯屋、百葉圍屏、煙囪、花盆與大階磚 | - | landmarks/lui-seng-chun/close/roof.js | - | rooftop | 花盆與冷氣機位置屬推定 |
+| 行人島、馬路、路口設施與背景樓 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_05.jpg | 路緣按圖則，過路處按地圖；馬路邊緣淡出 | - | landmarks/lui-seng-chun/close/street.js | - | laichikok | 背景樓的窗按層排列，不是逐扇核對 |
+| 灰泥、花崗石、水磨石、木、磚與玻璃 | surface | material | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_21.jpg | 以米為單位計算的雨漬、雲母點、碎石、磚縫和街景倒影，每塊玻璃略有不同 | - | landmarks/lui-seng-chun/close/materials.js | - | shopfront | 污漬與倒影是概括的，不是逐處對應 |
 
 ## 對照記錄
 
 | 與甚麼比、哪個方向 | 怎麼比的（命令或方法） | 發現的差異 | 處理結果 |
 |---|---|---|---|
-| 弧形轉角正面與拱形門楣（2022），北偏西望東南 | compare lui-seng-chun shots/lui-seng-chun/refs/02_april2022_p2.jpg --bearing 331 --distance 31.2 --eye 1.7 --aim 8.6 --fov 52 --pan 0.5 --tilt -1.0 --name prow2022 | 首輪 `tube()` 參數錯位令旗杆與雨水管變成巨型平盤；女兒牆壓頂橫切「春生雷」三字底部且 512 px 畫布溢邊裁切左右筆畫；夜景玻璃罩過白掩蓋暖光 | 修正全部 `tube()` 參數；山花前移並將「春生雷」畫布加寬至 768×256 配 `maxWidth` 使三字 100% 完整無裁切；移除霧白夜幕改以室內暖琥珀牆面泛光、天光燈槽與立柱洗牆燈重現旺角夜景；31.2 m 疊圖精準鎖定四層簷口與開間 |
-| 荔枝角道三開間立面與騎樓（2020），東北偏北望西南 | compare lui-seng-chun shots/lui-seng-chun/refs/26_ss2_05.jpg --bearing 18 --distance 18.8 --eye 1.5 --aim 8.8 --fov 64 --pan -3 --tilt -2 --name lck2020 | 首輪地下室內方塊遮住涼茶舖玻璃門內的銅鼎與櫃檯；室內燈箱 640 px 畫布略裁字邊；一二樓遊廊木長椅缺椅腳與靠背立柱呈懸空 | 內退地下核心露出涼茶大廳、雙葫蘆銅鼎與加寬至 896×140 無裁切的「香港浸會大學中醫藥學院 · 雷生春堂」及避開門框的「春生雷」金匾；四張長椅全部補建三組落地椅腳及靠背立柱；18.8 m 仰視疊圖與實景逐柱逐簷緊密鎖合 |
-| 塘尾道全立面與庭院入口牆（2020），西南偏西望東北 | compare lui-seng-chun shots/lui-seng-chun/refs/30_ss2_37.jpg --bearing 235 --distance 27.5 --eye 1.6 --aim 9.4 --fov 76 --pan 6 --tilt 2 --name tongmi2020 | 首輪核心牆封堵後方三層開敞遊廊；底層鋼梯平台微觸入口牌坊右緣；升降機塔直字招牌被遮且基座東南角略探出路緣；東南後牆法線朝內 | 敞開三層後方遊廊；內收鋼梯並將入口雙語藍字置於門洞淨跨內、直字招牌移至朝塘尾道側壁；將升降機塔座落至 `y=0` 並擴寬東南路緣石完全承托；翻轉後牆法線並重校 27.5 m / 76° 疊圖完整納入升降機塔頂與塘尾道兩翼 |
-| 手機與桌面地圖構圖及正上方套合 | 逐圖檢視 `map-top.png`、`map.png`、`map-phone.png` 與 `map-close.png` | 首輪 `pinCoordinates` 偏東南導致手機版底部卡片遮住全樓；首輪路面低於 `y=0` 被底圖蓋過 | 將路面抬至 `y=+0.02 m`、紅磚行人道抬至 `y=+0.10 m` 呈現 8 cm 路緣石與黃色斑馬線；微調 `pinCoordinates` 至 `[114.16492, 22.32506]` 與 `focusZoom: 18.05`，令手機及桌面地圖完整露現全樓且不與底部卡片重疊 |
+| SS2 05、2022 年 4 月、Px3 01、SS2 24（四個方向） | 以柱腳、柱頂和簷口為共同點，一次解出四個機位和平面，再左右並排 | 原模型平面左右對稱，柱距與塘尾道角度不對；簷口偏厚 | 平面重做；三樓柱頂降到 15.72 米，天台簷口收窄到 0.6 米 |
+| SS2 05 荔枝角道山牆 | 由機位反算山牆各角的位置 | 山牆比轉角一面闊而高，三字應全部可見；原模型被簷口遮住字腳 | 另做一件山牆，字放大三成 |
+| SS2 05、Px3 01 樓上玻璃 | 並排看天花與內牆 | 玻璃後是灰白空房；初版每個開間重複同一組白線 | 改為燈槽加凹入燈盤，每個開間亮暗不同，加簾、木門和長椅 |
+| SS2 16、SS2 21、SS2 22、Px3 12、Px3 14–16 近看 | 1.6 米眼高並排，文字對原尺寸照片 | 水磨石過花、磚過紅、門內木匾被門頭切去、右邊漆字只剩三字可讀 | 逐項修正；讀不到的字留空，刪去對聯上的私人署名 |
+| SS2 07、SS2 20、SS2 24 後院 | 並排 | 樹像圓球，樓梯是空盒，院子空白 | 樹按葉形重種，樓梯改為有底板、玻璃和鋼柱的平台，補鐵閘與花床 |
+| 迴廊照片（2012）與 SS2 05 左邊 | 站在迴廊向東南望 | 木架以外是空地 | 補盆栽、綠籬、隔鄰矮房、冷氣機與簷篷；隔鄰招牌不放 |
+| 1.6 米眼高繞行 18 個機位，另加仰望和舖內 | `look.mjs` 固定機位渲染，看拼圖 | 馬路在塘尾道一側有直切邊；舖內冷氣機懸空；路牌版面與照片不符 | 馬路四邊淡出；冷氣機改掛牆樑；路牌按 2022 年 4 月照片重排 |
+| 地圖遠、中、近三檔 | `npm run inspect` 的 map、map-close、map-top | 麗寶大廈緊貼地段，地圖原有體塊會被略去，近看才出現大樓 | 大樓三檔都畫，放入獨立、不可點選的群組；單體的全樓與天台視角不顯示，不影響取景與高度 |
 
 ## 交付複核
 
@@ -73,31 +119,35 @@
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
-| 體量與比例 | prow | 弧形轉角正面與拱形門楣（2022） | 31.2 米正北偏西疊圖核對四層總高、平直中央開間加兩段 70° 弧形轉角比例、二樓大出挑簷口、三樓無花瓶實心矮牆及白色天台旗杆 | 近似 | 修正旗杆圓柱參數與雙山花凸出及 768×256 無裁切「春生雷」字樣後，輪廓與各層簷口高度緊密鎖定 2022 實景，無實測剖面圖故各層淨高為比例推定 |
-| 入口與動線 | shopfront | 地下涼茶舖玻璃門對聯與牌匾（2022） | 核對八根地下花崗石柱騎樓貫通動線、正中深木雙門、荔枝角道木板趟門與拉閘、中央透明涼茶舖大門內大理石櫃檯與雙葫蘆銅鼎，以及塘尾道單跨無中柱空間 | 符合 | 內退地下核心後透過透明玻璃門直見雙葫蘆銅鼎與室內牌匾，五項空間抽查雙近景全數通過 |
-| 專屬構件 | balcony | 荔枝角道三開間立面與騎樓（2020） | 核對 143 支花瓶式欄杆柱、正門弧形斷山花及 17 枚齒飾、兩座「春生雷」階梯山花、八座凹槽圓徽石柱頭、九座回紋巨柱頭、兩件五階轉角托臂與雙葫蘆茶鼎 | 符合 | 七支 Blender 5.2.6 腳本重建全數字節一致，地圖近景與單體各掛接 167 件實例，無遠景洩漏 |
-| 側背與屋頂 | tongmi | 塘尾道立面與後方活化鋼梯（2020） | 核對塘尾道二直開間與南端回折、後方凹入三層開敞遊廊、兩棵庭院樹、入口牌坊牆、2012 年暗銅磨砂玻璃外置之字梯、升降機塔直字招牌、天台藥圃、百葉圍屏與三煙道煙囪 | 近似 | 敞開後方遊廊、內收鋼梯避開招牌並翻轉東南後牆法線後六面完整無空壁；東南後牆次要窗洞為推定 |
-| 材質與街區 | rooftop | 天台中草藥園圃與煙囪旗杆（2021） | 核對暖米白灰泥、綠白上海水磨石、風化花崗石、天台紅磚大階磚與陶盆藥草、人字紅磚騎樓行人道、三角安全島黃色斑馬線、禁區牌、交通燈及雙語塘尾道路牌 | 符合 | 路面抬升避開地圖 `y=0` 互疊並調整夜景泛光後，白晝與旺角夜景均質感自然、零穿插懸空 |
-| 地圖近景 | map-close | 弧形正立面與塘尾道街角（2023） | 對照單體檢視的全部花瓶欄杆、雙山花、涼茶舖內部與街景細節，核對地圖底圖街道套合、鄰廈麗寶大廈淨距、點選互動與手機／桌面構圖 | 符合 | 地圖近景與單體面數（116,998 三角面）及 167 件 Blender 實例完全一致，調整 `pinCoordinates` 與 `focusZoom` 確保手機與桌面版底部資訊卡絕不遮擋建築 |
+| 體量與比例 | prow | 弧形轉角正面與拱形門楣（2022） | 四層高度、弧形轉角與兩側開間的闊窄、山牆外形、旗杆 | 近似 | 平面改為不對稱；簷口高度兩張照片相差約 0.3 米，取中間值 |
+| 入口與動線 | shopfront | 地下涼茶舖玻璃門對聯與牌匾（2022） | 迴廊貫通、四扇玻璃門、對聯、舖內櫃檯與抽屜櫃 | 近似 | 櫃檯與家具位置屬推定；臨時告示不放 |
+| 專屬構件 | balcony | 荔枝角道三開間立面與騎樓（2020） | 欄杆、回紋柱頭、階梯托臂、荔枝角道山牆與三字 | 近似 | 山牆分成兩件；筆畫按照片描出，細部有出入 |
+| 側背與屋頂 | tongmi | 塘尾道立面與後方活化鋼梯（2020） | 露台、鋼樓梯、側牆直字、兩棵樹與院閘 | 近似 | 梯段走法與天台花盆位置屬推定 |
+| 材質與街區 | laichikok | 木板趟門與漆字鏡板（2020） | 趟門的啡色油漆、水磨石、花崗石與行人道磚 | 近似 | 污漬是概括的；趟門油漆比照片略深 |
+| 地圖近景 | map-close | 古蹟辦古蹟界線圖則 KM10792（2022） | 三角地段、路緣、背景樓與單體同一套構件 | 符合 | 背景樓不可點選，三檔都在 |
 
 ## 空間抽查
 
 | 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
 |---|---|---|---|---|
-| 北偏西正門穿過兩根花崗石柱及開放騎樓底直達凹入歷史深木雙門 | 0,1.8,12 | 0,0,-1 | 5.1 | 5.7 |
-| 荔枝角道中開間穿過開放騎樓與透明涼茶舖玻璃門直達櫃檯雙葫蘆銅鼎 | -8.58,1.45,1.51 | 0.94,0,-0.342 | 5.6 | 6.3 |
-| 一樓西北弧形轉角高於花瓶欄杆穿過透明活化玻璃直達凹入內廳主牆 | -3.35,6.2,11.92 | 0.375,0,-0.927 | 5.3 | 5.9 |
-| 二樓正中開間穿過雙巨柱與五階轉角托臂下方透明玻璃直達內廊木門 | 0,9.8,12 | 0,0,-1 | 4.9 | 5.5 |
-| 塘尾道地下中段單跨無中柱騎樓（核實八柱格局）直達凹入木格店窗 | 7.67,1.9,6.02 | -0.94,0,-0.342 | 5.3 | 5.9 |
+| 正門敞開：由行人島平視，穿過兩根轉角石柱與門洞，命中櫃檯上的銅茶鼎（量得 14.13） | 3.5,1.7,14.46 | -0.342,0,-0.94 | 13.8 | 14.5 |
+| 荔枝角道玻璃門：由馬路平視，穿過迴廊與玻璃，命中銅茶鼎（量得 8.50） | -9.71,1.25,3.31 | 0.94,0,-0.342 | 8.2 | 8.8 |
+| 迴廊站立處上望，命中平天花（量得 3.00） | -4.79,1.6,0.45 | 0,1,0 | 2.85 | 3.1 |
+| 塘尾道中段沒有中柱，平視命中木窗的花玻璃（量得 7.08） | 9.48,1.9,5.84 | -0.945,0,-0.326 | 6.9 | 7.3 |
+| 一樓欄杆之上平視，穿過玻璃，命中內牆木門（量得 5.85） | -8.57,6.9,3.53 | 0.94,0,-0.342 | 5.6 | 6.1 |
+| 後院上空望向露台，由欄杆上穿過，命中露台內牆（量得 3.85） | 2.35,6.6,-3.32 | -0.94,0,0.342 | 3.6 | 4.1 |
 
 ## 現況
 
-- 已核對方向與部位：北偏西弧形主轉角與拱形門楣、荔枝角道三直開間騎樓與地下三店舖（含涼茶舖室內與雙葫蘆銅鼎）、塘尾道二直開間與南端回折騎樓、後方凹入三層開敞遊廊、2012 年活化露天小花園與鋼構玻璃之字外置梯及升降機塔、天台中草藥園圃與旗杆百葉煙囪、路口三角紅磚安全島及周邊常設路牌設施。
-- 仍為估計或未核實之處：四層確切實測樓面標高、東南毗鄰麗寶大廈一側狹窄後牆局部次要窗格位置及樓上診症室內間隔；手寫書法招牌字體以系統襯線宋體近似表現，雙葫蘆茶鼎表面微細龍紋以光滑車削青銅曲面近似。
-- Blender 混合重建：使用 Blender 5.2.6 LTS 執行 `npm run hybrid -- lui-seng-chun --rebuild`，七支腳本（`baluster.py`、`prow_arch_pediment.py`、`parapet_pediment.py`、`pier_capital.py`、`pilaster_capital.py`、`stepped_bracket.py`、`tea_urn.py`）全數重建字節一致且無 `__pycache__`；地圖近景與單體各掛接 `luiSengChunBaluster × 143`、`luiSengChunProwArch × 1`、`luiSengChunParapetPediment × 2`、`luiSengChunPierCapital × 8`、`luiSengChunPilasterCapital × 9`、`luiSengChunSteppedBracket × 2`、`luiSengChunTeaUrn × 2`（共 167 件實例），遠景模型零載入任何近景工廠。
-- 檢查結果：遠景模型 10,000 三角面、49 次繪製、45 KB 腳本（遠低於 200,000 / 150 / 100 KB 預算）；地圖近景與單體同為 116,998 三角面、362 網格、58 材質、17 貼圖；縮圖 `src/thumbs/lui-seng-chun.png` 為 20 KB（< 300 KB）；已於模擬桌面與手機瀏覽器完成 `inspect`（0 errors, 0 warnings）、三組實景 `compare` 疊圖、`review.html`、`notes` 及五條 `checkQuality` 空間抽查全數通過，未於實體手機實測。
+- 已核對：三面立面、迴廊、三個舖面和正門、舖內、樓上玻璃後的天花與木門、後院、天台、街道，以及夜間視角。
+- 屬推定：樓梯梯段走法、樓上內牆門的位置、舖內家具布局、天台花盆與機器位置、背景樓的窗。
+- 沒有做：院內銅像（被鐵閘和樹遮住）、茶鼎壺身凸字、玻璃上的臨時告示、馬路中央安全島上的棕櫚樹（2023 年 6 月照片，不在門前行人島上）。
+- 正門在 2022 年 4 月照片裏關上，2020 年 12 月照片裏敞開；模型按後者。
+- 各視角和文字只對有日期的照片核對；沒有在實體手機上測試。
 
 ## 學到甚麼
 
-1. 香港戰前「走馬大騎樓」唐樓在 OpenStreetMap 中往往僅繪出地下室內核心多邊形，遺漏外伸 2.5–3 m 覆蓋行人道的騎樓柱廊；開工時同時套合地政總署 Z19 數碼地形底圖（實心核心＋斜線騎樓帶）與古蹟辦 1:1000 界線圖則，能一次鎖定真實外緣與鄰廈淨距，避免將整幢騎樓做窄一半。
-2. `makeLandmarkParts` 的 `tube(g, m, x, y, z, r, h, top, n)` 參數順序為中心高度 `y`、底半徑 `r`、高 `h`、頂半徑 `top`（而非 `rTop, rBot, h`），且地圖底圖平置於 `y = 0`；街道與行人道鋪面需設於 `y = +0.02..+0.10 m` 才能在 `map` 與 `map-close` 清晰呈現路緣石與斑馬線而不與底圖互疊。
+1. 先把三四張照片的機位和平面一起解出來，再動手建模。這棟樓看上去左右對稱，解出來才知道轉角正對荔枝角道，塘尾道是另一個角度。
+2. 同一個名字的兩面山牆不一定一樣。逐面由機位反算外形，比複製一件可靠。
+3. 玻璃後的房間要有明暗，不要畫線。燈槽用離窗的距離算亮度，每個開間換一個亮度，便不再像重複的貼圖。
+4. 緊貼地段的高樓，地圖會把它的體塊略去。要在三檔都畫，並放在獨立群組，否則高度、縮圖和取景都會被它帶歪。

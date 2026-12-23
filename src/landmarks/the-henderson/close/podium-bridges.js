@@ -150,7 +150,7 @@ window.buildTheHendersonBridges = function(ctx) {
   const letters = shared.lettering ? null : lettering("The Henderson", 1024, 192, 132, "#fbf8f2");
   const nameMat = letters && new T.MeshStandardMaterial({ map: letters, transparent: true, depthWrite: false, emissive: 0xffffff, emissiveMap: letters, emissiveIntensity: 0.55, polygonOffset: true, polygonOffsetFactor: -2 });
   for (const [h, W, x, z, turn] of [[0.42, 3.75, 9.0, bz[1] + 0.035, 0], [0.25, 2.2, bx[0] - 0.035, 27.45, -Math.PI / 2]]) {
-    const sign = letters ? new T.Mesh(new T.PlaneGeometry(W, W * 0.1875).translate(0, h / 2, 0.01), nameMat) : shared.lettering(h, { color: 0xf6f3ec, glow: 0xfff4e0, depth: 0.03 });
+    const sign = letters ? new T.Mesh(new T.PlaneGeometry(W, W * 0.1875).translate(0, h / 2, 0.01), nameMat) : shared.lettering(h, { color: 0xf6f3ec, glow: false, depth: 0.03 });
     sign.position.set(x, 7.35 - h / 2, z); sign.rotation.y = turn; podium.add(sign);
   }
 
@@ -182,6 +182,8 @@ window.buildTheHendersonBridges = function(ctx) {
     });
     put(loft(rows), m.lip); put(box(5.6, 0.04, 4.2, -17.05, 4.58, 15.35), m.lip);
   }
+  // The corner under the ledge of the green wall, solid down to the ground.
+  slab(1.15, 1.5, 0.12, 0.02, 2.62, 0, night, -18.98, 12.4);
   for (const x of [-19.2, -17.9, -16.6, -15.3]) put(box(0.05, 3.3, 0.04, x, 1.7, 17.815), m.dark);
   put(box(0.03, 1.1, 0.05, -16.72, 1.25, 17.86), m.bronze); put(box(0.03, 1.1, 0.05, -16.48, 1.25, 17.86), m.bronze);
   many(new T.BoxGeometry(0.75, 0.02, 0.09), m.glow, [[-18.6, 4.49, 18.6], [-15.6, 4.49, 18.6]]);

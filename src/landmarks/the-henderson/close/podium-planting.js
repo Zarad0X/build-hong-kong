@@ -220,7 +220,7 @@ for (let i = 0; i < 96; i++) {
       const layers = 7; for (let i = 0; i < layers; i++) { const q = mk(new T.PlaneGeometry(W, W * h / w).translate(x, y, 0.49 + i * 0.0065), mats[i === layers - 1 ? 1 : 0], false); void q; }
       mats[0].emissive.set(0xe0912f); mats[0].emissiveMap = mats[0].map; mats[0].emissiveIntensity = 0.55; return mats[0];
     };
-    if (shared.lettering) { const q = shared.lettering(0.23, { color: 0x3b2c1c, glow: 0xe0912f, depth: 0.045 }); q.position.set(0.25, 0.83, 0.482); g.add(q); }
+    if (shared.lettering) { const q = shared.lettering(0.185, { color: 0x3b2c1c, depth: 0.045 }); q.position.set(0.25, 0.84, 0.482); g.add(q); }
     else glowMat = sign("The Henderson", 1024, 192, 142, 1.95, 0.25, 0.93, ["#d99a48", "#3b2c1c"]);
     { const q = new T.MeshStandardMaterial({ map: hk.canvas(512, 160, c => { c.clearRect(0, 0, 512, 160); c.fillStyle = "rgba(66,63,60,.85)"; c.textAlign = "center"; c.font = "400 34px 'PingFang TC', sans-serif"; c.fillText("公眾休憩空間 開放時間", 256, 56); c.font = "400 26px 'Avenir Next', Arial, sans-serif"; c.fillText("Public open space, opening hours", 256, 104); }), transparent: true, depthWrite: false, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 }); mk(new T.PlaneGeometry(0.72, 0.225).translate(3.4, 0.76, 0.364), q, false); }
     mk(new T.BoxGeometry(2.05, 0.016, 0.02).translate(0.25, 0.755, 0.495), m.bronze, false);
@@ -233,13 +233,14 @@ for (let i = 0; i < 96; i++) {
     const [cx, cz] = [-28.6, 21.9], copper = hk.canvas(1024, 512, (c, W, H) => { const q = c.createLinearGradient(0, 0, W, 0); [["0", "#b0612c"], ["0.2", "#d98a4c"], ["0.42", "#b8662f"], ["0.6", "#c97a40"], ["0.8", "#a9592a"], ["1", "#b0612c"]].forEach(([a, b]) => q.addColorStop(+a, b)); c.fillStyle = q; c.fillRect(0, 0, W, H);
       c.fillStyle = "#fbf3e6"; for (const x of [250, 760]) { c.save(); c.translate(x, 40); c.rotate(Math.PI / 2); c.font = "400 74px 'Avenir Next', Arial, sans-serif"; c.textBaseline = "middle"; if (!shared.lettering) c.fillText("The Henderson", 0, 0); c.font = "400 26px 'Avenir Next', Arial, sans-serif"; c.fillText("AN ICON AMONGST ICONS", 0, 62); c.restore(); } });
     const drum = new T.Mesh(new T.CylinderGeometry(0.36, 0.36, 1.5, 36, 1, true).rotateY(2.4).translate(cx, 1.62, cz), new T.MeshStandardMaterial({ map: copper, roughness: 0.4, metalness: 0.35, emissive: 0x5a2c10, emissiveIntensity: 0.4 })); drum.castShadow = true; podium.add(drum);
-    if (shared.lettering) for (const u of [250 / 1024, 760 / 1024]) { const a = u * TAU + 2.4, q = shared.lettering(0.13, { color: 0xfbf3e6, glow: 0x6a5a40, depth: 0.008 }), hub = new T.Group(); q.rotation.z = -Math.PI / 2; q.position.set(-0.06, 0, 0.352); hub.add(q); hub.position.set(cx, 1.68, cz); hub.rotation.y = a; podium.add(hub); }
+    if (shared.lettering) for (const u of [250 / 1024, 760 / 1024]) { const a = u * TAU + 2.4, q = shared.lettering(0.108, { color: 0xfbf3e6, glow: false, depth: 0.008 }), hub = new T.Group(); q.rotation.z = -Math.PI / 2; q.position.set(-0.06, 0, 0.352); hub.add(q); hub.position.set(cx, 1.72, cz); hub.rotation.y = a; podium.add(hub); }
     put(new T.LatheGeometry([[0, 0.34], [0.2, 0.33], [0.34, 0.27], [0.385, 0.16], [0.385, 0]].map(q => new T.Vector2(...q)), 30).translate(cx, 2.36, cz), m.dark); put(new T.CylinderGeometry(0.3, 0.32, 0.36, 28).translate(cx, 0.72, cz), m.dark);
     const tubRim = [[-27.9, 22.7], [-30, 22.9], [-30.6, 21.6], [-29.6, 20.9], [-27.9, 21.1]];
     planter(tubRim, 0.56, stone);
     const rimCurve = new T.CatmullRomCurve3(tubRim.map(([x, z]) => V(x, 0, z)), true, "catmullrom", 0.35);
-    for (let i = 0; i < 26; i++) { const p = rimCurve.getPointAt(i / 26), t = rimCurve.getTangentAt(i / 26), k = (p.x + 29.2) * t.z - (p.z - 21.9) * t.x > 0 ? 1 : -1, out = [t.z * k, -t.x * k]; creeper(p.x + out[0] * 0.09, 0.6, p.z + out[1] * 0.09, out, 0.5, 0.45); }
+    for (let i = 0; i < 26; i++) { const p = rimCurve.getPointAt(i / 26), t = rimCurve.getTangentAt(i / 26), k = (p.x + 29.2) * t.z - (p.z - 21.9) * t.x > 0 ? 1 : -1, out = [t.z * k, -t.x * k]; curtain(p.x + out[0] * 0.07, 0.62, p.z + out[1] * 0.07, out, 0.22 + 0.3 * wave(i * 0.9), i * 0.9, 0.4); }
     for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; shrub(cx - 0.4 + Math.cos(a) * 0.85, cz + Math.sin(a) * 0.55, 0.56, 0.5, i % 2 ? [3, 0] : [0, 1]); }
+    for (let i = 0; i < 22; i++) { const a = r() * TAU, q = Math.sqrt(r()); shrub(-29.2 + Math.cos(a) * 1.25 * q, 21.9 + Math.sin(a) * 0.8 * q, 0.56, 0.3 + r() * 0.15, [0, 1]); }
   }
   // Planting on the shaded ground under the north walkway.
   planter([[-9.5, 19.2], [-2, 19.4], [2.2, 19.2], [2.4, 21.9], [-2, 22.6], [-6.4, 22.6], [-10, 21.6]], 0.5, ctx.granite());

@@ -100,13 +100,13 @@ window.luiSengChunStreet=L=>{
       hood.position.set(x+Math.sin(r)*.29+Math.cos(r)*side,yy,z+Math.cos(r)*.29-Math.sin(r)*side);hood.rotation.y=r;ground.add(hood);});
   }
   {const[x,z]=pole(14.55,.06,3.7);head(x,z,3.0,[-1,0],[redL,amber,greenL],.02);head(x,z,2.45,[0,1],[man,greenL],.24);}
-  {const[x,z]=pole(24.2,-1.5,3.4);head(x,z,2.9,[1,-.25],[redL,amber,greenL],.02);head(x,z,2.35,[.2,-1],[man,greenL],.24);}
+  {const[x,z]=pole(23.2,-2.75,3.4);head(x,z,2.9,[1,-.25],[redL,amber,greenL],.02);head(x,z,2.35,[.2,-1],[man,greenL],.24);}
   // No-stopping plates on a yellow post at the point of the island.
   const post=m.yellow??=new T.MeshStandardMaterial({color:0xc9a227,roughness:.8});L.shade(post,"yellowpost","outgoingLight*=.82+.3*hsValue(vec2(hkPos.y*7.,hkPos.x*30.+hkPos.z*30.));");
   const plate=(rows,roundel)=>L.sheet(384,560,(c,W,H)=>{c.fillStyle="#e4b72b";c.fillRect(0,0,W,H);c.strokeStyle="#1b1a17";c.lineWidth=7;c.strokeRect(9,9,W-18,H-18);
     c.fillStyle="#21458f";c.beginPath();c.arc(W/2,118,78,0,7);c.fill();c.strokeStyle="#b32624";c.lineWidth=20;c.beginPath();c.arc(W/2,118,78,0,7);c.stroke();c.beginPath();c.moveTo(W/2-55,63);c.lineTo(W/2+55,173);if(roundel)c.moveTo(W/2+55,63),c.lineTo(W/2-55,173);c.stroke();
     c.fillStyle="#1b1a17";c.textAlign="center";for(const[t,y,s]of rows){c.font=`700 ${s}px ${HEI}`;c.fillText(t,W/2,y,W-40);}});
-  {const[x,z]=pole(21.5,-.42,3.15,.045,post),r=turn(.86,.5);
+  {const[x,z]=pole(24.15,-.75,3.15,.045,post),r=turn(.86,.5);
     const card=(mt,y,h,s=.0)=>{const g=new T.Mesh(new T.PlaneGeometry(.52,h),mt);g.position.set(x+Math.sin(r)*.062,y,z+Math.cos(r)*.062);g.rotation.y=r;ground.add(g);box(ground,m.grey,x+Math.sin(r)*.052,y,z+Math.cos(r)*.052,.53,h+.01,.012,r);};
     card(plate([["am 上午 7 –",260,46],["pm 下午 7",318,46],["公眾假期例外",382,38],["Except General Holidays",420,25],["的士上落客例外",478,36],["Except taxi pick up/drop off",514,23]],true),2.72,.76);}
   // Street name: white plate with a black arrow end on a white post by the gate.

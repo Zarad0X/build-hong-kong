@@ -185,7 +185,7 @@ window.luiSengChunArcade=L=>{
     a=mix(a,vec3(.62,.40,.14),(1.-smoothstep(.17,.18+fw*4.,d)));a*=1.-.35*(1.-smoothstep(.012,.02+fw*4.,.5-max(abs(r.x),abs(r.y))));
     vec3 ray=hsRay();vec3 q=reflect(ray,vec3(0.,1.,0.));
     outgoingLight=a*(.62+.25*lsNight)+vec3(.55,.47,.35)*(.05+.5*pow(1.-max(-ray.y,0.),4.))*hsValue(w*1.4+q.xz*2.);`);
-  flat(B,floor,R,G);flat(B,m.recess,R,4.5,false);
+  flat(B,floor,R,G+.012);flat(B,m.recess,R,4.5,false);
   for(let i=3;i<R.length;i++){const w=wall(R[(i+1)%R.length],R[i]);w.quad(B,m.room,0,w.w,G,4.5,0,"m");w.box(B,m.timber,0,w.w,G,.30,0,.02);}
   const span=(mt,u0,u1,v0,v1,y0,y1)=>{const w=wall([u0,v1],[u1,v1]);w.box(B,mt,0,u1-u0,y0,y1,v0-v1,0);};
   // Counter with a stone top, the two bronze urns, lit cabinets of small drawers behind.

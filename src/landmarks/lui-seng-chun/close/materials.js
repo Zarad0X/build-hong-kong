@@ -15,7 +15,7 @@ window.luiSengChunMaterials=L=>{
       vec2 w=lsUV(p);float d=lsBehind(w);
       if(w.y<-9.1&&d>2.85)return mix(.62,1.,smoothstep(0.,7.,p.y));
       if(p.y>4.66||w.x<-.05)return 1.;
-      return mix(1.,.44,smoothstep(-.15,3.1,d))*mix(1.,.86,smoothstep(3.2,4.6,p.y)*step(.0,d));
+      return mix(1.,.60,smoothstep(-.15,3.1,d))*mix(1.,.86,smoothstep(3.2,4.6,p.y)*step(.0,d));
     }
     vec3 lsNormal(vec3 v){return normalize((hkLocal*vec4(v,0.)).xyz);}
     #define lsN lsNormal(inverseTransformDirection(normal,viewMatrix))
@@ -23,6 +23,8 @@ window.luiSengChunMaterials=L=>{
     vec2 lsFace(vec3 p,vec3 n){return abs(n.y)>.65?lsUV(p):vec2(dot(p.xz,normalize(vec2(n.z,-n.x)+1e-5)),p.y);}
     float lsFine(vec2 p){return max(length(fwidth(p)),1e-4);}`;
   const uniforms=()=>({...street.uniforms(),lsNight:night});
+  // Painted, stone and timber surfaces keep their own colour in shade; the scene's blue sky light would tint them.
+  const HOLD=`float lum0=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);outgoingLight=mix(outgoingLight,diffuseColor.rgb*lum0,.82);`;
   const shade=(material,key,body,extra="",more={})=>hk.shader(material,"lsc-"+key,body,{...uniforms(),...more},DECL+extra);
 
   // ---- Painted render. Dirt runs from the underside of each ledge and lies on every top.
@@ -43,9 +45,7 @@ window.luiSengChunMaterials=L=>{
     run*=step(abs(n.y),.7);
     float top=smoothstep(.6,.95,n.y);
     vec3 grime=vec3(.60,.545,.46);
-    // Painted render keeps its own warm colour in shade; the scene's blue sky light would turn it green.
-    float lum=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
-    outgoingLight=mix(outgoingLight,diffuseColor.rgb*lum*vec3(1.01,1.,.985),.82)*k;
+    ${HOLD}outgoingLight*=k;
     outgoingLight=mix(outgoingLight,outgoingLight*grime,clamp(run*.62*(hkPos.y>4.4?1.:.35),0.,1.));
     outgoingLight=mix(outgoingLight,outgoingLight*vec3(.62,.59,.52),top*(.45+.5*hsValue(q*3.)));
     // Damp stains low on the ground floor and hairline cracks.
@@ -55,7 +55,7 @@ window.luiSengChunMaterials=L=>{
     outgoingLight*=mix(1.,.92,smoothstep(.6,.95,-n.y));
     outgoingLight*=lsDay(hkPos,n);`;
   for(const id of["cream","trim","white"])shade(m[id],"render",RENDER);
-  shade(m.fin,"fin",`vec3 n=lsN;vec2 q=lsFace(hkPos,n);
+  shade(m.fin,"fin",HOLD+`vec3 n=lsN;vec2 q=lsFace(hkPos,n);
     vec2 j=abs(fract(q/vec2(1.55,2.4)+vec2(.5,.35))-.5)*vec2(1.55,2.4);float fw=lsFine(q);
     outgoingLight*=.95+.09*hsValue(q*.7)+.03*hsValue(q*13.)-.22*(1.-smoothstep(.006,.012+fw,min(j.x,j.y)))*min(1.,.012/fw);
     outgoingLight*=1.-.14*smoothstep(.55,.9,hsValue(vec2(q.x*5.,q.y*.2)))*lsDay(hkPos,n);outgoingLight*=mix(.55,1.,lsDay(hkPos,n));`);
@@ -68,7 +68,7 @@ window.luiSengChunMaterials=L=>{
   // ---- Granite of the arcade piers: rose-grey, black mica, tooled faces, a sunk margin and level joints.
   for(const id of["granite","plinth"]){
     m[id].defines={...m[id].defines,USE_UV:""};
-    shade(m[id],"stone-"+id,`
+    shade(m[id],"stone-"+id,HOLD+`
       vec3 n=lsN;vec2 q=lsFace(hkPos,n);float fw=lsFine(q);
       float c1=hsHash(floor(q*240.)),c2=hsHash(floor(q*118.+7.)),c3=hsValue(q*60.),near=1.-smoothstep(.002,.010,fw);
       vec3 tone=vec3(1.)+near*(vec3(-.42)*step(.86,c2)+vec3(.24,.22,.20)*step(.80,c1)+vec3(.10,-.02,-.05)*step(.72,c3)+vec3((c3-.5)*.18));
@@ -110,18 +110,18 @@ window.luiSengChunMaterials=L=>{
     vec3 ray=hsRay();float fres=pow(1.-abs(dot(n,ray)),4.);
     col*=1.-.16*smoothstep(.45,.85,hsValue(vec2(q.x*4.,q.y*.5)+3.));
     outgoingLight=col*lum*lsDay(hkPos,n)+hsSoft(hkPos,reflect(ray,n),.06)*(.03+.30*fres)*hkStrength*(1.-lsNight)*.6;`;
-  shade(m.green,"green",TERRAZZO(".085,.135,.105",".60,.63,.58",".03,.05,.04"));
-  shade(m.rose,"rose",TERRAZZO(".255,.140,.125",".62,.56,.52",".10,.05,.05"));
+  shade(m.green,"green",TERRAZZO(".130,.195,.155",".66,.69,.64",".045,.07,.055"));
+  shade(m.rose,"rose",TERRAZZO(".330,.190,.170",".68,.62,.58",".13,.07,.065"));
 
   // ---- Brown gloss paint on old timber: brush marks, rubbed edges, a dull shine.
-  shade(m.timber,"timber",`
+  shade(m.timber,"timber",HOLD+`
     vec3 n=lsN;vec2 q=lsFace(hkPos,n);float fw=lsFine(q),near=1.-smoothstep(.002,.012,fw);
     float grain=hsValue(vec2(q.x*85.,q.y*2.6)),wide=hsValue(vec2(q.x*9.,q.y*.8)+6.);
     outgoingLight*=(.88+.20*wide+near*.16*(grain-.5))*(1.-.12*smoothstep(.6,.9,hsValue(q*vec2(3.,1.5))));
     vec3 ray=hsRay();float day=lsDay(hkPos,n);
     outgoingLight*=mix(.62,1.,day);
     outgoingLight+=hsSoft(hkPos,reflect(ray,normalize(n+.03*(grain-.5))),.16)*(.022+.22*pow(1.-abs(dot(n,ray)),4.))*hkStrength;`);
-  shade(m.steel,"steel",`vec3 n=lsN;vec2 q=lsFace(hkPos,n);outgoingLight*=.92+.12*hsValue(q*vec2(2.,.7))+.06*(hsValue(q*31.)-.5);
+  shade(m.steel,"steel",HOLD+`vec3 n=lsN;vec2 q=lsFace(hkPos,n);outgoingLight*=.92+.12*hsValue(q*vec2(2.,.7))+.06*(hsValue(q*31.)-.5);
     outgoingLight*=mix(1.,.62,smoothstep(.6,.95,-n.y))*mix(.7,1.,lsDay(hkPos,n));`);
   shade(m.iron,"iron",`vec3 n=lsN;outgoingLight*=.85+.4*hsValue(hkPos.xy*19.+hkPos.z*7.);outgoingLight+=vec3(.020,.022,.025)*pow(max(n.y*.5+.5,0.),2.)*hkStrength;outgoingLight*=mix(.7,1.,lsDay(hkPos,n));`);
   shade(m.bronze,"bronze",`vec3 n=lsN,ray=hsRay();vec3 r=hsSoft(hkPos,reflect(ray,n),.12);
@@ -152,7 +152,7 @@ window.luiSengChunMaterials=L=>{
     c*=.93+.14*smoothstep(.2,1.4,abs(d-1.5));
     float lum=dot(outgoingLight,vec3(.333))/max(dot(diffuseColor.rgb,vec3(.333)),.01);
     outgoingLight=c*lum*.62*lsDay(hkPos,vec3(0.,1.,0.));`);
-  shade(m.kerb,"kerb",`vec3 n=lsN;vec2 w=lsUV(hkPos);float fw=lsFine(w);
+  shade(m.kerb,"kerb",HOLD+`vec3 n=lsN;vec2 w=lsUV(hkPos);float fw=lsFine(w);
     float along=dot(w,abs(w.y)<1.?vec2(1.,0.):vec2(-.777,-.6295)),j=abs(fract(along/.92)-.5)*.92;
     outgoingLight*=.80+.22*hsHash(vec2(floor(along/.92+.5),3.))+.12*(hsValue(w*30.)-.5)+.12*(hsHash(floor((w+hkPos.y)*200.))-.5)*(1.-smoothstep(.003,.012,fw));
     outgoingLight*=1.-.55*smoothstep(.452,.458,j)*min(1.,.012/fw);outgoingLight*=mix(.66,1.,smoothstep(-.02,.13,hkPos.y));`);
@@ -196,7 +196,7 @@ window.luiSengChunMaterials=L=>{
 
   // ---- Lamps: plain bright surfaces whose strength changes at night.
   const lamp=(day,after)=>{const x=new T.MeshBasicMaterial();x.userData.levels=[new T.Color(...day),new T.Color(...after)];x.color.copy(x.userData.levels[0]);return x;};
-  const lamps={cove:lamp([.86,.66,.40],[1.5,1.08,.56]),panel:lamp([.40,.32,.21],[.95,.72,.44]),spot:lamp([.92,.90,.84],[1.6,1.42,1.05]),shop:lamp([1.15,1.0,.76],[1.5,1.22,.8])};
+  const lamps={cove:lamp([.86,.66,.40],[1.5,1.08,.56]),panel:lamp([1.0,.80,.54],[1.5,1.1,.62]),spot:lamp([.92,.90,.84],[1.6,1.42,1.05]),shop:lamp([1.15,1.0,.76],[1.5,1.22,.8])};
   Object.assign(m,lamps);
   // A painted sheet: signs, plaques, name boards. `clear` keeps the ground transparent.
   L.sheet=(w,h,paint,{rough=.6,metal=0,clear=false,glow=0,day=true}={})=>{

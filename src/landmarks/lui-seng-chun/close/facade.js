@@ -73,7 +73,9 @@ window.luiSengChunFacade=L=>{
     const q=cut(s0,s1),w=(e,o)=>{const[x,z]=xz(e.p[0]+e.m[0]*o,e.p[1]+e.m[1]*o);return[x,y,z];},n=[0,-1,0];
     for(let i=1;i<q.length;i++)quad(body,mt,w(q[i-1],o0),w(q[i],o0),w(q[i],o1),w(q[i-1],o1),[[q[i-1].s,0],[q[i].s,0],[q[i].s,1],[q[i-1].s,1]],[n,n,n,n]);
   };
-  const frame=(mt,s0,s1,o0,o1,t,y)=>{down(mt,s0,s1,o0,o0-t,y);down(mt,s0,s1,o1+t,o1,y);down(mt,s0,s0+t,o0-t,o1+t,y);down(mt,s1-t,s1,o0-t,o1+t,y);};
+  // Light that washes in from the edge of a recess: bright at the rim, gone after `t`.
+  const wash=hk.canvas(4,128,(c,w,h)=>{const g=c.createLinearGradient(0,h,0,0);g.addColorStop(0,"#fff");g.addColorStop(.25,"#c9bba6");g.addColorStop(1,"#3a3733");c.fillStyle=g;c.fillRect(0,0,w,h);});wash.wrapS=wash.wrapT=T.ClampToEdgeWrapping;m.panel.map=wash;
+  const frame=(mt,s0,s1,o0,o1,t,y)=>{if(mt===m.panel){down(mt,s0,s1,o0,o0-t,y);down(mt,s0,s1,o1,o1+t,y);return;}down(mt,s0,s1,o0,o0-t,y);down(mt,s0,s1,o1+t,o1,y);down(mt,s0,s0+t,o0-t,o1+t,y);down(mt,s1-t,s1,o0-t,o1+t,y);};
   const two=x=>{x.side=T.DoubleSide;return x;};
   m.ceiling=two(new T.MeshStandardMaterial({color:0xb9b3aa,roughness:.9}));m.recess=two(new T.MeshStandardMaterial({color:0xddd2bd,roughness:.9}));two(m.cove);two(m.panel);
   L.shade(m.ceiling,"ceiling","outgoingLight=diffuseColor.rgb*(.155+.04*hsValue(lsUV(hkPos)*.8))*vec3(1.,.97,.95)*(1.+lsNight*1.2);");
@@ -82,8 +84,8 @@ window.luiSengChunFacade=L=>{
     const curve=b.id==="L0PL"||b.id==="PRT0",deep=curve?-1.85:-2.45,y=y1+.005,a=b.s0+.62,z=b.s1-(b.id==="return"?.3:.62);
     down(m.ceiling,b.s0+.02,b.s1-.02,-.35,deep-.25,y);
     if(b.id==="return")continue;
-    frame(m.cove,a,z,-.72,deep,.10,y-.012);
-    if(z-a>1.9){const i=curve?.55:.42,j=curve?.26:.40;down(m.recess,a+i,z-i,-.72-j,deep+j,y-.016);frame(m.panel,a+i,z-i,-.72-j,deep+j,curve?.09:.20,y-.022);}
+    frame(m.panel,a,z,-.72,deep,curve?.16:.26,y-.012);
+    if(z-a>1.9){const i=curve?.55:.42,j=curve?.26:.40;down(m.recess,a+i,z-i,-.72-j,deep+j,y-.016);frame(m.panel,a+i,z-i,-.72-j,deep+j,curve?.14:.34,y-.022);}
   }
 
   // ---- Blinds as they hung in 2020 to 2022: [bay, floor, from, to, how far down].

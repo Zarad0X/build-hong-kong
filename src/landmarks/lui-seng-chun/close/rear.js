@@ -121,10 +121,10 @@ window.luiSengChunRear=L=>{
   slab(ground,m.kerb,P(bed),G,.16);flat(ground,soil,bed.map(([u,v])=>[u+(6.2-u)*.07,v+(-10.3-v)*.07]),G+.17);
   const plants=window.HK_PROPS.garden({group:ground,seed:"lui-seng-chun"});
   const tree=(u,v,h,o)=>{const[x,z]=xz(u,v);plants.broadleaf(x,G+.1,z,h,o);};
-  tree(6.25,-10.35,8.2,{kind:"olive",spread:4.7,base:.22,seed:4});tree(6.6,-10.0,5.6,{kind:"olive",spread:4.2,base:.24,seed:9});
+  tree(6.25,-10.35,8.2,{kind:"olive",spread:4.0,base:.24,seed:4});tree(6.6,-10.0,5.6,{kind:"olive",spread:4.2,base:.24,seed:9});
   tree(3.75,-13.25,10.2,{kind:"big",spread:3.9,base:.33,seed:12});tree(3.6,-13.2,7.4,{kind:"big",spread:3.4,base:.42,seed:21});
   for(const[u,v,h]of[[7.0,-10.0,.7],[5.6,-11.0,.6],[5.4,-9.7,.8]]){const[x,z]=xz(u,v);plants.clump(x,G+.17,z,"big",h,{count:4,seed:u*7});}
   plants.plant("yard");
-  ground.traverse(o=>{if(o.name==="garden_yard_leaves")o.material.color.setRGB(.60,.70,.62);});
+  ground.traverse(o=>{if(o.name==="garden_yard_leaves")o.material.color.setRGB(.80,.86,.74);});
   return{};
 };

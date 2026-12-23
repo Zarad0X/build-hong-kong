@@ -40,6 +40,31 @@
    "label": "OSM 塔樓與地塊輪廓",
    "url": "https://www.openstreetmap.org/way/148228888",
    "kind": "map"
+  },
+  {
+   "label": "大堂速通閘與橢圓天花（2022）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_lobby_entrance_gates_January_2022_Px3_01.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "皇后大道中正門與弧形雨篷（2022）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_99_Queen%27s_Road_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_August_2022_Px3_10.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "圓形玻璃廳與長發花園花床（2022）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_99_Queen%27s_Road_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_August_2022_Px3_06.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "雙牛銅雕側影（2013）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_Central_The_Center_square_pool_May-2013.JPG",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "夜間藍色燈帶與紫紅塔尖（2022）",
+   "url": "https://commons.wikimedia.org/wiki/File:Statue_Square_bus_stop_03-09-2022.jpg",
+   "kind": "photo_or_gallery"
   }
  ],
  "tile_recipes": [],

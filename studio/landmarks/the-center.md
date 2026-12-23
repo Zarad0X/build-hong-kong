@@ -2,7 +2,7 @@
 
 ## 範圍
 
-中環皇后大道中 99 號「中環中心」（The Center，1998 年落成，由劉榮廣伍振民建築師事務所 DLN 設計，土地發展公司及長江實業發展）1:1 完整 73 層、346 米全鋼結構八角星形摩天大樓本體（含 12 支外圍不鏽鋼箱形巨柱、八組 K 形斜撐基座柱廊、透明點支拉索玻璃大堂與可見墨綠雲石大堂／雙向扶手電梯、296° 圓形拉索玻璃裙樓大堂、四向 45° 懸挑倒金字塔幕牆、基座雙層及中／高層香檳銀百葉機電腰帶、四向角塔斜頂、三階退台玻璃塔冠與 54.0 米十字底座透空鋼構塔尖，以及夜間漸密彩色水平霓虹燈帶），連同面向皇后大道中的斜線花崗岩廣場、五支銀色旗桿、五棵 OSM 實測行道樹、深墨綠花崗岩水池與梁巨廷 2012 年《雙牛》鑄銅雕塑、西側長發花園四階弧形台階與竹林水渠，以及東側租庇利街入口淡青磨砂常設招牌與弧形玻璃雨棚。不含地庫停車場內部及鄰近喜訊大廈、中環街市與半山自動扶梯，並已核實與中環街市及半山自動扶梯完全淨空無重疊。
+中環皇后大道中 99 號「中環中心」（The Center，1998 年落成，由劉榮廣伍振民建築師事務所 DLN 設計，土地發展公司及長江實業發展）1:1 完整 73 層、346 米全鋼結構八角星形摩天大樓本體（含 12 支外圍不鏽鋼箱形巨柱、八組 K 形斜撐基座柱廊、透明點支拉索玻璃大堂與可見灰綠雲紋石大堂、速通閘、禮賓台、橢圓燈槽天花與扶手電梯、296° 圓形拉索玻璃裙樓大堂、四向 45° 懸挑倒金字塔幕牆、基座雙層及中／高層香檳銀百葉機電腰帶、四向角塔斜頂、三階退台玻璃塔冠與 54.0 米十字底座透空鋼構塔尖，以及2022 年夜間藍色水平燈帶與紫紅塔尖），連同面向皇后大道中的斜線花崗岩廣場、五支銀色旗桿、五棵 OSM 實測行道樹、深墨綠花崗岩水池與梁巨廷 2012 年《雙牛》鑄銅雕塑、西側長發花園四階弧形台階、圖案花床、石牆與竹叢，以及東側租庇利街入口淡青磨砂常設招牌與弧形玻璃雨棚。不含地庫停車場內部及鄰近喜訊大廈、中環街市與半山自動扶梯，並已核實與中環街市及半山自動扶梯完全淨空無重疊。
 
 ## 證據
 
@@ -21,6 +21,11 @@
 | 大堂常設指示牌（2022） | https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_entrance_signs_January_2022_Px3_01.jpg | 八角星官方標誌及「往 6 樓升降機大堂 TO 6/F MAIN LIFT LOBBY」中英常設指示牌排版 | 現場照片（含拍攝座標），2022 年 |
 | 夜間彩色霓虹燈帶（2011） | https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0_%E5%8A%A0%E5%86%95%E8%87%BA_%E5%A4%9C%E6%99%AFCoronation_Terrace_view_night_IFC_Feb-2011.JPG | 四向凸出角塔由下而上間距漸密、由電光青藍過渡至紫紅的水平霓虹燈條、外角光點與階梯塔冠整圈霓虹 | 現場夜景照片，2011 年 |
 | 夜間塔尖金環與冠頂燈效 | https://commons.wikimedia.org/wiki/File:The_Center_lights.JPG | 塔尖下部圓環平台金黃照明、燈帶沿角塔斜頂收束及塔冠水平燈線 | 現場夜景照片 |
+| 大堂速通閘與橢圓天花（2022） | https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_lobby_entrance_gates_January_2022_Px3_01.jpg | 灰綠雲紋石地台與米白雙線帶、藍燈不鏽鋼速通閘、橢圓跌級天花的銅格柵帶、暖白燈槽與淡藍燈膜、深灰綠雲石電梯核 | 現場照片，2022 年 1 月 |
+| 皇后大道中正門與弧形雨篷（2022） | https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_99_Queen%27s_Road_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_August_2022_Px3_10.jpg | 內凹正門的弧形跌級雨篷與門楣不鏽鋼字、淺銀 K 形斜撐、冷灰古銅百葉、暗色倒錐底面、圓頂細葉榕與黑盆圓球灌木 | 現場照片，2022 年 8 月 |
+| 圓形玻璃廳與長發花園花床（2022） | https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_99_Queen%27s_Road_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_August_2022_Px3_06.jpg | 玻璃廳鏡面不鏽鋼柱與豎向 X 形拉索桁架、長發花園紅粉圖案花床、綠籬、卵石帶、石砌矮牆、竹叢與成年喬木 | 現場照片，2022 年 8 月 |
+| 雙牛銅雕側影（2013） | https://commons.wikimedia.org/wiki/File:HK_Central_The_Center_square_pool_May-2013.JPG | 兩頭水牛的側影比例：肩峰、粗腿、新月形大角、右邊一頭抬起近側前蹄；錘痕鑄銅與磨亮高光；圓鼓基座與投光燈 | 現場照片，2013 年 5 月 |
+| 夜間藍色燈帶與紫紅塔尖（2022） | https://commons.wikimedia.org/wiki/File:Statue_Square_bus_stop_03-09-2022.jpg | 2022 年夜間配色：塔尖整支紫紅、塔冠與角塔藍色水平燈帶 | 現場夜景照片，2022 年 9 月 |
 | 地政總署 Z19 航拍正射圖 | https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428393/228839.png | 頂部退台方塔朝向（與皇后大道中平齊）、屋頂凹坑內十字鋼架方位、圓形裙樓半徑 34.4 米與廣場周邊鄰樓界線 | 香港地政總署公開航拍影像，2024–2025 年 |
 | OSM 塔樓與地塊輪廓 | https://www.openstreetmap.org/way/148228888 | 中心座標 [114.1547279, 22.2846136]、八角星雙 42.7 米正方形實測尺度、346 米高度及周邊五棵廣場行道樹實測位置 | © OpenStreetMap contributors，2026 年 |
 | CTBUH 結構與樓層資料 | https://www.skyscrapercenter.com/building/the-center/357 | 建築高度 346 米、屋頂 292 米、73 層（物業編號至 79 樓）、全鋼結構無混凝土核心筒與 12 支外圍巨柱 | 建築權威數據庫 |
@@ -48,7 +53,7 @@
 | 54.0 米十字底座鋼構格構塔尖 | sculpt | blender | https://commons.wikimedia.org/wiki/File:The_Center_201108.jpg | 十字四斜腿底座、倒錐撐籃、環形燈圈平台、四面 X 斜撐錐形格構與雙曲面微波圓碟無法以簡單盒子表達 | studio/tools/the-center/spire_mast.py | landmarks/the-center/close/spire-mast.js | theCenterSpireMast | crown | 雙近景各 1 組實例，與 ref_00 疊圖吻合塔尖高度、圓環與雙碟比例；細部螺栓簡化 |
 | 四向 45° 懸挑倒金字塔玻璃鋼構底錐 | sculpt | blender | https://commons.wikimedia.org/wiki/File:The_Centre,_Hong_Kong_-_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_(5234982554).jpg | 45° 懸挑底面具八級階梯陰影凹槽、斜交不鏽鋼脊線與七道折面橫肋，為仰視最高辨識特徵 | studio/tools/the-center/corbel_pyramid.py | landmarks/the-center/close/corbel-pyramid.js | theCenterCorbelPyramid | corbel | 雙近景各 4 組實例，與 ref_02 疊圖及 ref_03 核對倒錐仰角與肋距 |
 | 基座不鏽鋼倒角 K 形巨型斜撐 | sculpt | blender | https://commons.wikimedia.org/wiki/File:The_Center,_Hong_Kong_(54182354570).jpg | 19.6 米高八角倒角箱形鋼斜撐、中節巨型連接節點箱與雙側鋼蓋板需三維倒角截面建模 | studio/tools/the-center/podium_chevron.py | landmarks/the-center/close/podium-chevron.js | theCenterPodiumChevron | podium | 雙近景各 8 組（四面左右鏡像）實例，與 ref_01 及 ref_02 疊圖吻合角度與節點尺度 |
-| 梁巨廷《雙牛》鑄銅公共雕塑 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_Central_The_Center_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_square_pool_n_OX_sculpture_Sep-2014.JPG | 廣場水池內兩頭姿態各異（駐足與前衝抬蹄）的寫實水牛鑄銅雕像具雙彎角與有機肌理曲面 | studio/tools/the-center/bronze_bulls.py | landmarks/the-center/close/bronze-bulls.js | theCenterBronzeBulls | plaza | 雙近景各 1 組實例置於水池半圓基座上，與 ref_10 核對雙牛姿態與尺度，細微鑄銅肌理簡化 |
+| 梁巨廷《雙牛》鑄銅公共雕塑 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_Central_The_Center_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_square_pool_n_OX_sculpture_Sep-2014.JPG | 廣場水池內兩頭壯碩水牛鑄銅雕像（一頭駐足、一頭抬起近側前蹄），新月形大角 | studio/tools/the-center/bronze_bulls.py | landmarks/the-center/close/bronze-bulls.js | theCenterBronzeBulls | plaza | 雙近景各 1 組實例置於水池鼓座上（close/ground-floor.js，放大 1.3 倍）；照 2013-05、2014-09 照片以 metaball 重雕肩峰、垂肉、粗腿、新月角與一頭抬蹄，兩頭合共 12,000 面；錘痕、凹處深棕與磨亮高光由銅材質 shader 表現 |
 | 圓形拉索點支玻璃廳結構單元 | sculpt | blender | https://commons.wikimedia.org/wiki/File:The_Center_Cheung_Fat_Garden_2015.jpg | 296° 圓弧大堂結合圓柱、漸細輻射挑簷鋼樑、魚腹下拉索與四爪不鏽鋼蜘蛛夾具，採模組化實例合批 | studio/tools/the-center/rotunda_canopy.py | landmarks/the-center/close/rotunda-canopy.js | theCenterRotundaBay | garden | 雙近景各 28 組實例合批，與 ref_08 及 ref_14 核對柱距、弧度與魚腹拉索比例 |
 | 八角星形雙旋轉方塔、退台塔冠與夜間霓虹矩陣 | measured | parametric | https://www.openstreetmap.org/way/148228888 | 雙 42.7 米旋轉正方形、標準 3.7 米層高模數、三階退台錐台及漸密彩色霓虹燈條具精確幾何規律，兼顧地圖預算 | - | landmarks/the-center/the-center.js | - | orbit | 遠景僅 2,790 面／27 draw calls，夜間於 close/details.js 啟用漸密彩燈矩陣 |
 | 八角星標誌與雙語常設建築招牌 | graphic | vector | https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%A7%9F%E5%BA%87%E5%88%A9%E8%A1%97_Jubilee_Street_The_Center_September_2021_SS2_003.jpg | 主入口、租庇利街磨砂燈箱、廣場花崗岩碑及大堂 6 樓指示牌均為清晰平面圖形與文字 | - | landmarks/the-center/close/details.js | - | lobby | 程式 canvas 繪製官方八角星標誌與實景核實中英常設文字，字型採無襯線近似 |
@@ -65,16 +70,47 @@
 
 ## 交付複核
 
-模型版本 9f2064ab08213db9b8e6
+模型版本 a9fc6c81381810c5cf86
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
-| 體量與比例 | orbit | 塔樓全景與鋼構塔尖（2011） | 346 米全高、雙旋轉 42.7 米正方形寬高比、兩道淺香檳銀百葉高度與 292 米退台屋頂比例 | 符合 | 依 ref_00 像素尺移除 186 米多餘腰帶、校準 292 米屋頂與 54 米塔尖並改採獨立淺香檳銀百葉紋理，三組疊圖密合 |
-| 入口與動線 | podium | 皇后大道中主立面與倒錐懸挑（2024） | 12 支凹凸不鏽鋼巨柱、雙側 K 形斜撐、透明拉索玻璃主入口、租庇利街弧形玻璃雨棚與二樓綠植槽 | 符合 | 墨綠雲石限縮於室內、補傳租庇利街 `rotundaGlassMat` 並限縮招牌於 +X 面，空間抽查確認 25 米通透視線 |
-| 專屬構件 | crown | 塔樓全景與鋼構塔尖（2011） | 54 米透空十字格構塔尖、4 座倒金字塔底錐、8 組 K 形斜撐、雙牛銅雕與 28 組圓形拉索大堂 | 符合 | 5 項 Blender 5.2.6 腳本重建位元組一致，雙近景同為 42 實例且遠景零洩漏，塔冠機位說明同步為 54 米 |
-| 側背與屋頂 | garden | 長發花園與圓形玻璃廳（2015） | 西側長發花園四階弧形台階、平嵌石磚草坪、水渠竹林灌木、296° 圓形拉索玻璃廳與屋頂十字架 | 近似 | 以平嵌花崗岩石磚、苔石與有機灌木花簇取代圓柱花圃；北側德輔道中低層被鄰樓遮擋僅依航拍對稱延伸 |
-| 材質與街區 | plaza | 廣場水池與梁巨廷雙牛銅雕（2014） | 深綠花崗岩水池與雙牛鑄銅雕塑、斜線花崗岩廣場、五棵 OSM 行道樹、租庇利街磨砂招牌及夜間彩虹霓虹 | 近似 | 補齊水池東側鋁板格柵背牆並修正夜間漸密霓虹外包方向；東側商業廣告依規範改為素面建築格柵 |
-| 地圖近景 | map-close | 地政總署 Z19 航拍正射圖 | 地圖近景與單體同等載入 42 組 Blender 構件、懸挑倒錐、銅牛水池、手機版取景與鄰近中環街市淨空 | 符合 | 採用北偏西 `pinBearing -30`、`pinCoordinates [114.15575, 22.28297]` 與 `focusZoom 15.65`，手機與桌面地圖均完整露出自廣場底座至 346 米塔尖且與中環街市及半山扶梯零重疊 |
+| 體量與比例 | orbit | 塔樓全景與鋼構塔尖（2011） | 346 米全高、雙旋轉正方形寬高比、兩道百葉腰帶高度與 292 米退台屋頂比例 | 符合 | 本輪只改材質與地面層，塔身體量未動；幕牆改均勻淺銀藍 |
+| 入口與動線 | podium | 皇后大道中正門與弧形雨篷（2022） | 內凹正門、弧形跌級雨篷與門楣不鏽鋼字、淺銀 K 形斜撐、冷灰古銅百葉、暗色倒錐底面 | 近似 | `compare the-center 70.jpg --bearing 212 --distance 48 --eye 1.6 --aim 30 --fov 70` 正門與巨柱水平位置對上；雨篷做成 4 層弧形跌級板，門後大堂比照片亮，照片的手機廣角未完全對位 |
+| 專屬構件 | plaza | 雙牛銅雕側影（2013） | 兩頭水牛的肩峰、粗腿、新月角與抬蹄，圓鼓基座、投光燈、圓角溢流水池與花島 | 近似 | Blender 以 metaball 重雕，兩頭合共 12,000 面，錘痕與磨亮由 shader 表現；臉部五官與肌肉起伏仍比實物圓滑 |
+| 側背與屋頂 | garden | 圓形玻璃廳與長發花園花床（2022） | 玻璃廳 X 形拉索桁架、紅粉花床、綠籬、卵石帶、石牆、竹叢與喬木 | 近似 | 花床與卵石畫在貼圖上，綠籬為矮滾條，喬木 3 棵；花園與玻璃廳的平面關係沿用原有佈局 |
+| 材質與街區 | lobby | 大堂速通閘與橢圓天花（2022） | 灰綠雲紋石地台與雙線帶、藍燈速通閘、白雲石禮賓台、橢圓燈槽天花、玻璃欄板扶手電梯、深灰綠電梯核 | 近似 | 全部以貼圖與實例化構件表現；天花以自發光提亮，未加實際光源 |
+| 地圖近景 | map-close | 地政總署 Z19 航拍正射圖 | 地圖近景與單體同樣載入地面層、水池雙牛與植栽，遠景不載入；夜間配色另對照「夜間藍色燈帶與紫紅塔尖（2022）」 | 符合 | map-close 與 viewer 同為 102,121 面；遠景 2,790 面不變；夜間燈帶、冠環與塔尖光環改為 2022 配色 |
+
+## 差異清單
+
+由沒有參與建模的複核者，把模型和有日期的實景照片並排比對後填寫（`npm run match`，規範見 studio/QUALITY.md）。
+
+對照輪數 2
+實景狀態 2026-06
+複核者 獨立複核子代理（未參與建模）
+
+| 部位 | 項目 | 照片 | 實景 | 模型 | 嚴重度 | 處理 | 狀態 |
+|---|---|---|---|---|---|---|---|
+| 地面層大堂 · 地面 | 室內氣氛 | [2022-01-22](https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_lobby_entrance_gates_January_2022_Px3_01.jpg) | 2022-01：灰綠色雲紋大理石，高度拋光，倒映筒燈和閘機；每隔一段嵌米白色花崗岩雙線分隔帶；整體偏中性灰綠 | 飽和青綠色平塗方格地面，沒有雲紋、沒有反光，加上青色玻璃，整個大堂呈一片青綠 | 嚴重 | 地面改灰綠雲紋大理石貼圖（降飽和、roughness 0.15–0.25、加環境反射），按照片加米白雙線分隔帶；不加面 | 已修正 |
+| 地面層大堂 · 閘機與接待台 | 室內氣氛 | [2022-01-22](https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_lobby_counter_January_2022_Px3.jpg) | 2022-01：電梯核前一列約 8 組不鏽鋼速通閘機（頂面藍色燈帶、綠色箭頭指示燈）；白色雲石接待台，不鏽鋼底座，背光「CONCIERGE」字；台後是大型綠植展示和蝕刻城市天際線的磨砂玻璃屏 | 大堂內沒有閘機、沒有接待台、沒有植物展示，只在玻璃後懸掛一條黑底白字「中環中心 THE CENTER」招牌 | 嚴重 | 做一個可重用的閘機構件（拉絲不鏽鋼盒體＋圓柱＋發光燈條貼圖）排 8 組；接待台用白雲石貼圖盒體＋不鏽鋼踢腳＋發光字貼圖；植物展示用盆栽構件；大堂照片裏看不到玻璃後懸掛的黑招牌，應移除（正門招牌見「正門」一條） | 已修正 |
+| 地面層大堂 · 天花與燈光 | 室內氣氛 | [2022-01-22](https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_lobby_entrance_gates_January_2022_Px3_01.jpg) | 2022-01：橢圓形跌級天花，邊緣一圈暖白 LED 燈槽和深銅色格柵帶，中間一個發淡藍光的橢圓燈膜；其餘白色平天花密排筒燈，室內明亮、中性白光 | 從外面只看見玻璃後的灰藍方格牆和高處一塊暖色平板，沒有天花造型、燈槽和筒燈；室內偏暗、帶青色 | 嚴重 | 加一個橢圓環形燈槽（emissive 暖白）和銅格柵貼圖帶、中央淡藍發光橢圓；天花貼圖畫筒燈點陣；大堂內補一盞中性白環境光 | 已修正 |
+| 地面層大堂 · 扶手電梯 | 室內氣氛 | [2022-01-22](https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_lobby_entrance_gates_n_escalators_January_2022_Px3_03.jpg) | 2022-01：兩組長扶手電梯，全透明玻璃欄板、黑色扶手帶、拋光不鏽鋼側板和梯級，梯底有竹林和暖色燈；欄杆玻璃上有「THE CENTER 中環中心」字帶 | 兩個灰色斜盒子，看不見梯級、扶手帶和玻璃欄板，像兩塊斜板 | 嚴重 | 梯級畫進貼圖（不加面），加玻璃欄板和黑色圓角扶手帶，側板用 hk.satin；梯底加竹叢和暖光 | 已修正 |
+| 梁巨廷《雙牛》銅雕 | 專屬構件 | [2013-05-18](https://commons.wikimedia.org/wiki/File:HK_Central_The_Center_square_pool_May-2013.JPG) | 2013-05（雕塑 2012 年設置，之後的 2014、2023 照片相同）：兩頭體格壯碩的水牛，肩背隆起、胸腹渾圓、四肢粗壯，巨大的新月形上彎牛角；鑄銅表面粗糙有錘痕，深棕底帶金色磨亮高光；右邊一頭抬起前蹄邁步 | 低多邊形雕塑（兩頭合共約 1,700 面），軀幹細長像盒子，腿細而直，角細小平直，表面平滑單一棕色，近看像摺紙 | 嚴重 | 照照片側影重新雕塑（Blender）：肩峰、垂肉、粗腿、新月角、抬蹄姿態；加鑄銅貼圖或法線（錘痕、凹處深色、突出處磨亮）；這是近景主角，單體可給 2–3 萬面 | 已修正 |
+| 廣場水池、牛座與花島 | 專屬構件 | [2014-09-22](https://commons.wikimedia.org/wiki/File:HK_Central_The_Center_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_square_pool_n_OX_sculpture_Sep-2014.JPG) | 2014-09：水池邊緣是圓弧倒角的深綠花崗岩溢流唇（有苔痕），池底深綠麻點花崗岩，水面清晰倒影；雙牛立在約 1 米高的圓形拋光深灰花崗岩鼓座上，頂面淺灰，周圍約 10 盞投光燈；池中兩個花崗岩圓環花島種滿修剪成圓丘的綠籬 | 長方形水池、直角深灰收邊；水面是飽和青綠平塗、沒有倒影；牛座是低矮橢圓盤；花島是白色薄圓盤，上面幾片稀疏尖葉 | 嚴重 | 水池改圓弧輪廓和倒角溢流唇（可用 Lathe/拉伸曲線），池底用深綠麻點花崗岩貼圖，水用 hk.glass 類反射材質並降飽和；牛座改圓鼓並加高；花島改花崗岩圓環＋圓丘綠籬（重用修剪灌木構件） | 已修正 |
+| 廣場行道樹與盆栽 | 周邊環境 | [2022-08-06](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_99_Queen%27s_Road_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_August_2022_Px3_10.jpg) | 2022-08：正門兩側和廣場是修剪成圓頂的細葉榕，樹冠濃密、輪廓平滑、細碎葉紋，多根灰白細幹斜生；池邊和樹下有一排黑色圓盆修剪圓球灌木 | 樹冠是幾個深綠低多邊形塊加尖角葉片拼成，邊緣鋸齒、像揉皺的紙；單一直幹；沒有盆栽圓球 | 嚴重 | 樹冠改圓潤的 Icosahedron(1–2) 組合，表面用細葉貼圖或噪點法線和頂點色深淺，做出修剪的平滑圓頂；2–3 根斜幹；補 6–8 個黑盆圓球灌木（可重用） | 已修正 |
+| 長發花園植栽 | 周邊環境 | [2022-08-06](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_99_Queen%27s_Road_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_August_2022_Px3_06.jpg) | 2022-08：花園有多棵成年喬木，細長樹幹、開展的樹冠高過玻璃廳屋頂；草坪內有紅、粉色花組成的圖案花壇和修剪矮綠籬；沿玻璃廳一圈卵石帶；石砌矮擋土牆；沿圍牆密植竹叢，圍牆是淺綠磨砂玻璃 | 一片平塗亮綠色橢圓草坪，上面六叢稀疏竹竿配尖角葉片，幾塊白磚和灰色石塊；沒有喬木、沒有花壇、沒有卵石帶 | 嚴重 | 補 5–8 棵高喬木（細幹＋分層樹冠，每棵幾百面）；草坪用貼圖畫出紅粉花壇圖案和綠籬邊；加卵石帶貼圖和石砌矮牆；竹叢加密並靠牆；圍牆改淺綠磨砂玻璃 | 已修正 |
+| 皇后大道中正門 | 門窗與閘欄 | [2022-01-22](https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_main_entrance_Queen%27s_Road_Central_January_2022_Px3_01.jpg) | 2022-01/08（另見 70.jpg）：地面層正門內凹，上方是弧形分層的不鏽鋼和玻璃雨篷，門楣有不鏽鋼「THE CENTER」字和暖色燈；兩側深色石材；門後大堂較暗、有深度 | 正門是一整片平面玻璃方格，正後方直接看見兩部扶手電梯，門上懸一條黑底白字招牌，沒有內凹門廊和雨篷 | 嚴重 | 把正門做成內凹門廊：弧形兩層雨篷（不鏽鋼＋玻璃）、門楣不鏽鋼字、兩側深色石材；門後補暗色大堂深度 | 已修正 |
+| 基座不鏽鋼巨柱 | 材質與顏色 | [2022-01-22](https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_main_entrance_Queen%27s_Road_Central_January_2022_Px3_01.jpg) | 2022-01：巨柱外包鏡面拋光不鏽鋼板，滿佈點狀凹凸紋，強烈反射周圍的玻璃廳和街景 | 深炭灰、啞光，帶細小點陣，看起來像混凝土或塗漆鋼板 | 嚴重 | 改高反射不鏽鋼（metalness 0.9、roughness 0.1–0.2）並加點狀凹凸法線貼圖；顏色改淺銀 | 已修正 |
+| K 形斜撐 | 材質與顏色 | [2022-08-06](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_99_Queen%27s_Road_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_August_2022_Px3_10.jpg) | 2022-08（另見 08.jpg 2024-11）：K 形斜撐是淺銀灰拋光不鏽鋼，帶明顯反光，與巨柱同色系 | 深藍灰近海軍藍的啞光箱體，在淺色基座前非常突出 | 嚴重 | 改用與巨柱相同的淺銀不鏽鋼材質（hk.satin 或高 metalness），去掉藍色調 | 已修正 |
+| 基座雙層百葉腰帶 | 材質與顏色 | [2022-08-06](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_99_Queen%27s_Road_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_August_2022_Px3_10.jpg) | 2022-08：兩道百葉是灰褐色金屬橫片，冷色、帶金屬反光，從遠處看是深灰帶古銅 | 暖棕木紋般的條帶，像木百葉 | 一般 | 改冷灰古銅金屬百葉貼圖，加 metalness 和橫片高光，降低暖色和飽和度 | 已修正 |
+| 懸挑倒錐底面 | 材質與顏色 | [2022-08-06](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_99_Queen%27s_Road_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_August_2022_Px3_10.jpg) | 2022-08：倒錐底面很暗，近乎黑色反射，可見內部一級級階梯狀橫肋和不鏽鋼框 | 淺色透明玻璃錐，透見淺色框和天空，看起來輕而亮 | 一般 | 底面玻璃改深色低透反射，貼圖畫出內部階梯橫肋的暗部；框改細不鏽鋼 | 已修正 |
+| 圓形玻璃廳結構 | 層數與開間 | [2022-01-22](https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_lobby_near_garden_January_2022_Px3.jpg) | 2022-01/08：玻璃廳柱是鏡面不鏽鋼圓柱；每塊玻璃之間是豎向 X 形拉索桁架和四爪駁接件；屋面是斜玻璃配鋼樑和駁接板 | 柱是啞光灰圓柱，以水平環桿為主，X 形拉索只有零星幾個記號 | 一般 | 柱改鏡面不鏽鋼；拉索桁架做成重用的 X 形構件（細圓柱 6 段）沿每個開間排列；屋面加鋼樑 | 已修正 |
+| 地面層大堂 · 電梯核牆面 | 室內氣氛 | [2022-01-22](https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_entrance_gates_January_2022_Px3_01.jpg) | 2022-01：電梯核外牆是深灰綠帶白紋的大塊雲石，中間有一段黑色布幔；升降機大堂是灰色麻點花崗岩牆和不鏽鋼樓層指示（51.jpg） | 電梯核是淺灰藍方格牆，沒有石材紋理 | 一般 | 電梯核外牆換深灰綠雲石貼圖（大板分縫），升降機廳換麻點花崗岩貼圖 | 已修正 |
+| 大堂玻璃色調 | 材質與顏色 | [2022-01-22](https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_lobby_entrance_gates_January_2022_Px3_01.jpg) | 2022-01：大堂玻璃是中性透明，室內顏色不受影響 | 大堂玻璃帶明顯青色，令室內全部偏青 | 一般 | 大堂與玻璃廳玻璃改中性透明（降低 color 飽和度和 opacity），只保留輕微反射 | 已修正 |
+| 水池背牆 | 周邊環境 | [2023-02-18](https://commons.wikimedia.org/wiki/File:HK_Queen%27s_Road_Central_Central-Mid-levels_escalators_footbridge_view_February_2023_Px3_01.jpg) | 2023-02：雙牛背後是弧形拱頂的藍色玻璃拉索屏（2014–2015 年時是廣告布幕） | 灰白色豎條板牆，配淺色分隔柱 | 一般 | 按 2023 狀態改成弧形拱頂藍色玻璃屏和斜拉索；不放商業廣告 | 已修正 |
+| 廣場鋪地 | 材質與顏色 | [2015-06-29](https://commons.wikimedia.org/wiki/File:The_Center_Plaza_201506.jpg) | 2015-06（舊照，鋪地未見更換）：中灰色花崗岩大板，帶色差和分縫，以深灰寬帶劃出斜向和弧形分區 | 近白色平塗，加幾條深灰直條帶，沒有分縫和色差 | 一般 | 用 hk.masonry 或自畫貼圖做中灰花崗岩大板分縫和色差；深灰帶按照片改斜向和弧形 | 已修正 |
+| 夜間塔尖與燈帶 | 缺少的細節 | [2022-09-03](https://commons.wikimedia.org/wiki/File:Statue_Square_bus_stop_03-09-2022.jpg) | 2022-09：塔尖整支發紫紅光，塔冠是藍色水平環帶，角塔是藍色水平燈條（越高越密） | 塔尖是金色、只有一個光環；角塔上段紫紅、下段青藍（2011 年的配色） | 一般 | 燈光是可變色 LED，宜改用最近的 2022 配色：塔尖整支紫紅自發光、塔冠與角塔藍色；或在說明裏寫明表現 2011 年配色 | 已修正 |
+| 塔身幕牆 | 材質與顏色 | [2025-12-10](https://commons.wikimedia.org/wiki/File:HK_CH_%E4%B8%AD%E7%92%B0_Central_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_CheYau_Building_n_Hang_Seng_Bank_footbridge_December_2025_N13P_01.jpg) | 2025-12：幕牆整體是均勻的淺銀藍反光玻璃，細密水平線，看不到大塊雲影 | 幕牆偏飽和藍，有大塊斑駁的天空反射，顯得花 | 輕微 | 降低幕牆飽和度、偏銀灰；反射貼圖柔化，減少大塊雲影 | 已修正 |
 
 ## 空間抽查
 
@@ -82,7 +118,7 @@
 |---|---|---|---|---|
 | 皇后大道中廣場平視直入主入口大堂穿過透明玻璃門命中電梯核心外牆 | 0,2.6,35 | 0,0,-1 | 24.0 | 26.0 |
 | 主入口正前方懸挑倒金字塔下方垂直向上無遮擋並命中 45° 倒錐底面 | 0,2.0,25.5 | 0,1,0 | 22.0 | 23.8 |
-| 廣場水池西側平視跨越水面命中花崗岩基座上《雙牛》鑄銅雕塑軀幹 | 10.0,2.15,42.4 | 1,0,0 | 6.4 | 7.8 |
+| 廣場水池西側平視跨越水面命中鼓座上《雙牛》鑄銅雕塑軀幹 | 10.0,2.15,42.4 | 1,0,0 | 7.0 | 8.6 |
 | 長發花園西側平視穿過圓形拉索透明玻璃廳命中西側大堂核心外牆 | -38.0,4.5,0 | 1,0,0 | 26.5 | 29.0 |
 | 塔頂 310.9 米水平射線穿過空中淨空命中 54 米鋼構塔尖下部圓環平台 | 0,310.9,15 | 0,0,-1 | 11.2 | 13.0 |
 

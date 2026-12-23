@@ -42,27 +42,24 @@ window.buildTheCenter = function(detail) {
       // 8 storeys vertically (64px/floor -> 3.70m), 8 glass bays horizontally (64px/bay -> 1.56m)
       // Alternating deep reflective blue-teal vision glass & crisp light silver-grey spandrel stripes (ref_00.jpg!)
       const rng = hk.rng(1998);
-      c.fillStyle = "#2b4a5c";
+      c.fillStyle = "#5f8296";
       c.fillRect(0, 0, w, h);
       for (let fy = 0; fy < 8; fy++) {
         const y0 = fy * 64;
         // Crisp light brushed silver-blue horizontal spandrel band (high contrast striping like ref_00.jpg)
         const spGrad = c.createLinearGradient(0, y0, 0, y0 + 23);
-        spGrad.addColorStop(0, "#cfdbe0");
-        spGrad.addColorStop(0.55, "#aebfc8");
-        spGrad.addColorStop(1, "#89a0ac");
+        spGrad.addColorStop(0, "#c4d2da");
+        spGrad.addColorStop(0.55, "#acbec9");
+        spGrad.addColorStop(1, "#98adba");
         c.fillStyle = spGrad;
         c.fillRect(0, y0, w, 23);
-        // Deep blue-teal reflective vision glass band with subtle pane variation
+        // Even light silver-blue vision glass (2024-2025 photographs: a uniform, pale reflective skin;
+        // only a faint pane-to-pane tone difference, no blotches)
         for (let bx = 0; bx < 8; bx++) {
           const x0 = bx * 64;
           const v = rng();
-          c.fillStyle = v < 0.25 ? "#1f3a4a" : v < 0.60 ? "#2b4d60" : v < 0.85 ? "#375e74" : "#446f87";
+          c.fillStyle = v < 0.33 ? "#5f8296" : v < 0.66 ? "#64889c" : "#6a8ea1";
           c.fillRect(x0 + 2, y0 + 24, 60, 38);
-          if (rng() < 0.25) {
-            c.fillStyle = "rgba(170, 198, 212, 0.20)";
-            c.fillRect(x0 + 3, y0 + 25, 58, 10 + Math.floor(rng() * 14));
-          }
         }
         // Bright silver stainless transom bar separating vision glass & spandrel
         c.fillStyle = "#dde6ea";
@@ -85,18 +82,19 @@ window.buildTheCenter = function(detail) {
   function makeLouverTex() {
     if (far) return null;
     const t = hk.canvas(256, 256, (c, w, h) => {
-      // Warm metallic bronze horizontal mechanical intake louvers for podium double belt (crop_podium.jpg!)
-      c.fillStyle = "#766e66";
+      // Cool grey-bronze metal intake louvres on the two podium belts (2022-08 and 2024-11 photographs:
+      // dark pewter blades with a faint bronze cast, catching a pale line of sky on each lip)
+      c.fillStyle = "#565a5e";
       c.fillRect(0, 0, w, h);
       for (let y = 0; y < h; y += 8) {
-        c.fillStyle = "#bfb6ac";
-        c.fillRect(0, y, w, 3);
-        c.fillStyle = "#91887e";
-        c.fillRect(0, y + 3, w, 2);
-        c.fillStyle = "#524c46";
-        c.fillRect(0, y + 5, w, 3);
+        c.fillStyle = "#a4a9ae";
+        c.fillRect(0, y, w, 2);
+        c.fillStyle = "#73787d";
+        c.fillRect(0, y + 2, w, 2);
+        c.fillStyle = "#404448";
+        c.fillRect(0, y + 4, w, 4);
       }
-      c.fillStyle = "rgba(204, 198, 192, 0.58)";
+      c.fillStyle = "rgba(150, 148, 146, 0.55)";
       for (let x = 0; x < w; x += 64) c.fillRect(x, 0, 3, h);
     });
     t.wrapS = t.wrapT = T.RepeatWrapping;
@@ -127,21 +125,29 @@ window.buildTheCenter = function(detail) {
   function makeDimpledSteelTex() {
     if (far) return null;
     const t = hk.canvas(256, 256, (c, w, h) => {
-      // Iconic perforated/dimpled brushed stainless cladding on The Center mega-columns (ref_11.jpg & ref_13.jpg!)
-      c.fillStyle = "#c2c9ce";
+      // Mirror-polished perforated stainless cladding of the mega-columns (2022-01 photograph of the
+      // Queen's Road entrance): bright panels, each with a grid of round pressed dimples that catch
+      // a dark rim and a bright centre, and fine panel joints.
+      c.fillStyle = "#e4e9ec";
       c.fillRect(0, 0, w, h);
-      // Panel seam joints
-      c.strokeStyle = "rgba(65, 74, 82, 0.55)";
-      c.lineWidth = 3;
-      c.strokeRect(2, 2, w - 4, h / 2 - 4);
-      c.strokeRect(2, h / 2 + 2, w - 4, h / 2 - 4);
-      // Fine dimple grid catching light
-      for (let y = 10; y < h; y += 12) {
-        for (let x = 10; x < w; x += 12) {
-          c.fillStyle = "rgba(74, 82, 90, 0.36)";
-          c.fillRect(x, y, 4, 4);
-          c.fillStyle = "rgba(244, 248, 252, 0.45)";
-          c.fillRect(x + 1, y + 1, 2, 2);
+      const g = c.createLinearGradient(0, 0, w, 0);
+      g.addColorStop(0, "rgba(120,132,140,0.16)");
+      g.addColorStop(0.35, "rgba(255,255,255,0.10)");
+      g.addColorStop(0.7, "rgba(140,150,158,0.12)");
+      g.addColorStop(1, "rgba(255,255,255,0.08)");
+      c.fillStyle = g;
+      c.fillRect(0, 0, w, h);
+      c.strokeStyle = "rgba(70, 80, 88, 0.55)";
+      c.lineWidth = 2;
+      c.strokeRect(1, 1, w - 2, h / 2 - 2);
+      c.strokeRect(1, h / 2 + 1, w - 2, h / 2 - 2);
+      for (let y = 12; y < h; y += 16) {
+        if (Math.abs(y - h / 2) < 6) continue;
+        for (let x = 12; x < w; x += 16) {
+          c.fillStyle = "rgba(78, 88, 96, 0.55)";
+          c.beginPath(); c.arc(x, y, 3.6, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "rgba(255, 255, 255, 0.85)";
+          c.beginPath(); c.arc(x - 0.8, y - 0.8, 1.6, 0, Math.PI * 2); c.fill();
         }
       }
     });
@@ -176,27 +182,54 @@ window.buildTheCenter = function(detail) {
   function makePlazaTex() {
     if (far) return null;
     const t = hk.canvas(512, 512, (c, w, h) => {
-      // Queen's Road Central plaza light-grey granite slabs with dark geometric bands (ref_09.jpg!)
-      c.fillStyle = "#c2c5c8";
+      // Queen's Road Central plaza: mid-grey flamed granite in large slabs (2014-09 and 2015-06
+      // photographs), each slab a little different, speckled, with dark joints.
+      c.fillStyle = "#5c5f61";
       c.fillRect(0, 0, w, h);
       const rng = hk.rng(99);
-      for (let y = 0; y < h; y += 32) {
-        for (let x = 0; x < w; x += 32) {
-          const d = Math.floor((rng() - 0.5) * 14);
-          c.fillStyle = `rgb(${192 + d},${195 + d},${198 + d})`;
-          c.fillRect(x + 1, y + 1, 30, 30);
+      for (let y = 0; y < h; y += 64) {
+        for (let x = 0; x < w; x += 128) {
+          const off = (y / 64) % 2 ? 64 : 0;
+          const d = Math.floor((rng() - 0.5) * 22);
+          c.fillStyle = `rgb(${142 + d},${145 + d},${147 + d})`;
+          c.fillRect((x + off) % w + 1, y + 1, 126, 62);
+          if ((x + off) % w + 128 > w) c.fillRect(0, y + 1, ((x + off) % w + 127) - w, 62);
         }
       }
-      // Subtle dark granite divider strips every 128px
-      c.fillStyle = "#7a8086";
-      for (let i = 0; i < w; i += 128) {
-        c.fillRect(i, 0, 6, h);
-        c.fillRect(0, i, w, 6);
+      for (let i = 0; i < 9000; i++) {
+        const k = rng() < 0.5 ? 70 + rng() * 40 : 175 + rng() * 50;
+        c.fillStyle = `rgba(${k},${k},${k + 3},0.5)`;
+        c.fillRect(rng() * w, rng() * h, 1.4, 1.4);
       }
     });
     t.wrapS = t.wrapT = T.RepeatWrapping;
-    t.repeat.set(6, 6);
+    t.repeat.set(1 / 4.8, 1 / 4.8); // 1.2 m x 0.6 m slabs (shape UVs are in metres)
     return t;
+  }
+
+  // A painted street panorama (sky, the Central skyline, a grey street) that polished stainless,
+  // bronze, water and the lobby's polished stone reflect. Viewer only: the map's close exterior
+  // relies on the satin shader, so zooming in on the map does not build an environment cube.
+  let envTex = null;
+  function env(intensity) {
+    if (far || atlas) return {};
+    envTex ??= hk.canvas(1024, 512, (c, w, h) => {
+      const g = c.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, "#8fb2cc"); g.addColorStop(0.36, "#d8e3e8"); g.addColorStop(0.5, "#eef0ec");
+      g.addColorStop(0.52, "#8c9294"); g.addColorStop(1, "#5d6062");
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+      const r = hk.rng(5099);
+      for (let x = 0; x < w;) {
+        const bw = 14 + r() * 46, top = h * (0.2 + r() * 0.26), k = 90 + r() * 90;
+        c.fillStyle = `rgb(${k * 0.86},${k * 0.95},${k})`;
+        c.fillRect(x, top, bw, h * 0.5 - top);
+        c.fillStyle = "rgba(230,238,242,0.18)";
+        for (let y = top + 3; y < h * 0.5; y += 5) c.fillRect(x + 1, y, bw - 2, 1);
+        x += bw + 2;
+      }
+    });
+    envTex.mapping = T.EquirectangularReflectionMapping;
+    return { envMap: envTex, envMapIntensity: intensity };
   }
 
   // =========================================================================
@@ -241,10 +274,10 @@ window.buildTheCenter = function(detail) {
   hk.glass("tc_crown_drum", crownDrumGlassMat, 0.34, 346, 2.0);
 
   const louverMat = new T.MeshStandardMaterial({
-    color: far ? 0x867d75 : 0xcbc2b8,
+    color: far ? 0x66686a : 0xbfc4c8,
     map: louverTex,
-    roughness: 0.44,
-    metalness: 0.44,
+    roughness: 0.42,
+    metalness: 0.3,
   });
   hk.satin(louverMat, 0.24);
 
@@ -257,20 +290,24 @@ window.buildTheCenter = function(detail) {
   });
   hk.satin(shaftLouverMat, 0.30);
 
+  // Polished stainless (K-braces, rods, trims). The 2022 and 2024 photographs show a pale silver,
+  // not the blue-grey of painted steel. In the viewer it reflects a painted street panorama.
   const steelMat = new T.MeshStandardMaterial({
-    color: 0xcfd6db,
-    roughness: 0.30,
-    metalness: 0.68,
+    color: 0xe2e7ea,
+    roughness: 0.22,
+    metalness: 0.55,
+    ...env(0.9),
   });
-  hk.satin(steelMat, 0.42);
+  hk.satin(steelMat, 0.46);
 
   const dimpledSteelMat = new T.MeshStandardMaterial({
-    color: far ? 0xbec6cc : 0xdbe2e7,
+    color: far ? 0xc9d0d4 : 0xf0f3f5,
     map: dimpledTex,
-    roughness: 0.28,
-    metalness: 0.72,
+    roughness: 0.16,
+    metalness: 0.5,
+    ...env(1.0),
   });
-  hk.satin(dimpledSteelMat, 0.46);
+  hk.satin(dimpledSteelMat, 0.5);
 
   const spireMat = new T.MeshStandardMaterial({
     color: 0xe6ebef,
@@ -285,39 +322,54 @@ window.buildTheCenter = function(detail) {
     metalness: 0.45,
   });
 
+  // The inverted corbels are dark from below (2022-08 photograph): smoked glass over a shadowed
+  // stepped soffit, so the Blender ribs read as dark steps rather than a pale crystal.
   const corbelGlassMat = new T.MeshStandardMaterial({
-    color: 0x45606e,
-    roughness: 0.14,
-    metalness: 0.58,
+    color: far ? 0x26323a : 0x46525b,
+    ...env(0.8),
+    roughness: 0.18,
+    metalness: 0.5,
   });
-  hk.glass("tc_corbel", corbelGlassMat, 0.62, 40, 1.5);
+  // Registered under its facade name in every tier: the map swaps the distant corbels to this
+  // material by name when the close exterior loads.
+  hk.glass("tc_corbel", corbelGlassMat, 0.34, 40, 1.5);
+  if (!far) {
+    // Close: replaces the glass shader. The soffit steps every storey (1.125 m on the Blender corbel). Each step shows a pale
+    // steel nosing that catches the plaza light, over a shadowed riser of smoked glass.
+    hk.shader(corbelGlassMat, "tc-corbel-steps-v1", `
+      float f = fract((hkPos.y - 21.0) / 1.125);
+      float lip = smoothstep(.0, .05, f) * (1. - smoothstep(.1, .16, f));
+      float shade = mix(.86, 1.1, smoothstep(.15, .95, f));
+      outgoingLight = outgoingLight * shade + vec3(.42, .45, .48) * lip * .3;
+    `);
+  }
 
   const lobbyGlassMat = new T.MeshStandardMaterial({
-    color: far ? 0x4d7386 : 0x7cb0c2,
-    roughness: 0.10,
-    metalness: 0.18,
+    color: far ? 0x6d8590 : 0xd5dde0,
+    roughness: 0.06,
+    metalness: 0.1,
     transparent: !far,
-    opacity: far ? 1.0 : 0.34,
+    opacity: far ? 1.0 : 0.16,
     depthWrite: far,
     side: T.DoubleSide,
   });
-  hk.glass("tc_lobby_glass", lobbyGlassMat, 0.32, 22, 2.4);
+  hk.glass("tc_lobby_glass", lobbyGlassMat, 0.18, 22, 2.4);
 
   const rotundaGlassMat = new T.MeshStandardMaterial({
-    color: far ? 0x5c8c9c : 0x82b8c4,
-    roughness: 0.10,
-    metalness: 0.14,
+    color: far ? 0x7b939c : 0xd8e0e2,
+    roughness: 0.06,
+    metalness: 0.1,
     transparent: !far,
-    opacity: far ? 1.0 : 0.36,
+    opacity: far ? 1.0 : 0.18,
     depthWrite: far,
     side: T.DoubleSide,
   });
-  hk.glass("tc_rotunda_glass", rotundaGlassMat, 0.26, 12, 2.0);
+  hk.glass("tc_rotunda_glass", rotundaGlassMat, 0.16, 12, 2.0);
 
   const plazaMat = new T.MeshStandardMaterial({
-    color: far ? 0xb8bcc0 : 0xd4d7da,
+    color: far ? 0x8e9194 : 0xffffff,
     map: plazaTex,
-    roughness: 0.80,
+    roughness: 0.78,
     metalness: 0.04,
   });
 
@@ -715,10 +767,13 @@ window.buildTheCenter = function(detail) {
     podium.add(gLow);
 
     // Dark bronze-granite horizontal entrance transom header beam (y = 5.2 .. 6.8 m, crop_podium.jpg!)
-    const lintel = new T.Mesh(new T.BoxGeometry(15.4, 1.55, s === 0 ? 4.4 : 2.2), darkTrimMat);
-    lintel.position.set(Math.sin(ang) * (s === 0 ? 18.8 : 19.6), 6.0, Math.cos(ang) * (s === 0 ? 18.8 : 19.6));
-    lintel.rotation.y = ang;
-    podium.add(lintel);
+    // Close tiers replace the Queen's Road header with the stepped canopy in close/ground-floor.js.
+    if (far || s !== 0) {
+      const lintel = new T.Mesh(new T.BoxGeometry(15.4, 1.55, s === 0 ? 4.4 : 2.2), darkTrimMat);
+      lintel.position.set(Math.sin(ang) * (s === 0 ? 18.8 : 19.6), 6.0, Math.cos(ang) * (s === 0 ? 18.8 : 19.6));
+      lintel.rotation.y = ang;
+      podium.add(lintel);
+    }
 
     // Far-tier ONLY simplified K-braces (close tiers mount Blender sculpted theCenterPodiumChevron x 8!)
     if (far) {
@@ -795,38 +850,41 @@ window.buildTheCenter = function(detail) {
     ground.add(st);
   }
 
-  // Reflecting Water Pool on east (+X) side of Queen's Road Central plaza (ref_09.jpg & ref_10.jpg!)
-  const poolBase = new T.Mesh(new T.BoxGeometry(9.6, 0.42, 13.8), darkGraniteMat);
-  poolBase.position.set(15.8, 0.21, 41.2);
-  poolBase.receiveShadow = true;
-  ground.add(poolBase);
-  const poolWater = new T.Mesh(new T.PlaneGeometry(8.6, 12.8), waterMat);
-  poolWater.rotation.x = -Math.PI * 0.5;
-  poolWater.position.set(15.8, 0.44, 41.2);
-  ground.add(poolWater);
-  // Semi-circular dark granite pedestal for Samues Leung's bronze oxen sculpture (ref_10.jpg!)
-  const oxPlinth = new T.Mesh(new T.CylinderGeometry(2.65, 2.80, 0.72, far ? 12 : 28), darkGraniteMat);
-  oxPlinth.position.set(17.6, 0.68, 41.2);
-  oxPlinth.scale.set(0.85, 1.0, 1.38);
-  oxPlinth.castShadow = oxPlinth.receiveShadow = true;
-  ground.add(oxPlinth);
-  // Two circular shrub planter islands inside the reflecting pool (ref_10.jpg: textured multi-cluster foliage!)
-  for (const [ix, iz, ir] of [[14.0, 38.4, 1.25], [13.6, 44.6, 1.15]]) {
-    const rim = new T.Mesh(new T.CylinderGeometry(ir, ir + 0.08, 0.48, 20), lightGraniteMat);
-    rim.position.set(ix, 0.48, iz);
-    ground.add(rim);
-    if (far) {
-      const bush = new T.Mesh(new T.DodecahedronGeometry(ir * 0.84, 0), bushMat);
-      bush.position.set(ix, 0.85, iz);
-      bush.scale.set(1.0, 0.55, 1.0);
-      ground.add(bush);
+  // Pool, plinth, islands and screen for the map; close tiers build them in close/ground-floor.js.
+  if (far) {
+    // Reflecting Water Pool on east (+X) side of Queen's Road Central plaza (ref_09.jpg & ref_10.jpg!)
+    const poolBase = new T.Mesh(new T.BoxGeometry(9.6, 0.42, 13.8), darkGraniteMat);
+    poolBase.position.set(15.8, 0.21, 41.2);
+    poolBase.receiveShadow = true;
+    ground.add(poolBase);
+    const poolWater = new T.Mesh(new T.PlaneGeometry(8.6, 12.8), waterMat);
+    poolWater.rotation.x = -Math.PI * 0.5;
+    poolWater.position.set(15.8, 0.44, 41.2);
+    ground.add(poolWater);
+    // Semi-circular dark granite pedestal for Samues Leung's bronze oxen sculpture (ref_10.jpg!)
+    const oxPlinth = new T.Mesh(new T.CylinderGeometry(2.65, 2.80, 0.72, far ? 12 : 28), darkGraniteMat);
+    oxPlinth.position.set(17.6, 0.68, 41.2);
+    oxPlinth.scale.set(0.85, 1.0, 1.38);
+    oxPlinth.castShadow = oxPlinth.receiveShadow = true;
+    ground.add(oxPlinth);
+    // Two circular shrub planter islands inside the reflecting pool (ref_10.jpg: textured multi-cluster foliage!)
+    for (const [ix, iz, ir] of [[14.0, 38.4, 1.25], [13.6, 44.6, 1.15]]) {
+      const rim = new T.Mesh(new T.CylinderGeometry(ir, ir + 0.08, 0.48, 20), lightGraniteMat);
+      rim.position.set(ix, 0.48, iz);
+      ground.add(rim);
+      if (far) {
+        const bush = new T.Mesh(new T.DodecahedronGeometry(ir * 0.84, 0), bushMat);
+        bush.position.set(ix, 0.85, iz);
+        bush.scale.set(1.0, 0.55, 1.0);
+        ground.add(bush);
+      }
     }
+    // Clean architectural granite & stainless screen wall along east side of pool (x = +21.6, NO fake ads!)
+    const eastScreen = new T.Mesh(new T.BoxGeometry(0.9, 8.6, 16.5), lightGraniteMat);
+    eastScreen.position.set(21.6, 4.3, 41.2);
+    eastScreen.castShadow = eastScreen.receiveShadow = true;
+    ground.add(eastScreen);
   }
-  // Clean architectural granite & stainless screen wall along east side of pool (x = +21.6, NO fake ads!)
-  const eastScreen = new T.Mesh(new T.BoxGeometry(0.9, 8.6, 16.5), lightGraniteMat);
-  eastScreen.position.set(21.6, 4.3, 41.2);
-  eastScreen.castShadow = eastScreen.receiveShadow = true;
-  ground.add(eastScreen);
 
   // Cheung Fat Garden (長發花園, west side of tower, x = -38..-16, z = 4..30, ref_08.jpg!)
   // 4 concentric curved light-granite amphitheater steps opening cleanly toward the SW/QRC plaza!
@@ -845,7 +903,7 @@ window.buildTheCenter = function(detail) {
     lawnMat
   );
   gardenLawn.position.set(-28.5, 1.01, 18.0);
-  ground.add(gardenLawn);
+  if (far) ground.add(gardenLawn);
 
   // Five tall silver flagpoles along the west promenade of Queen's Road Central plaza (ref_01.jpg, ref_02.jpg, ref_09.jpg!)
   const fpGeo = new T.CylinderGeometry(0.06, 0.12, 16.8, far ? 6 : 10);
@@ -875,7 +933,7 @@ window.buildTheCenter = function(detail) {
     tTrunkInst.setMatrixAt(i, _d.matrix);
   });
   tTrunkInst.instanceMatrix.needsUpdate = true;
-  ground.add(tTrunkInst);
+  if (far) ground.add(tTrunkInst);
   if (far) {
     const crownTreeGeo = new T.DodecahedronGeometry(2.25, 0);
     const tCrownInst = new T.InstancedMesh(crownTreeGeo, canopyMat, osmTrees.length);
@@ -904,6 +962,11 @@ window.buildTheCenter = function(detail) {
       },
       dims: { HS, TIP, WING, Y_POD, Y_CORB0, Y_CORB1, Y_SQ_A_TOP, Y_CAP_TOP, Y_SHAFT_TOP, Y_ROOF_PIT },
     });
+  }
+  if (!far && typeof window.buildTheCenterGroundFloor === "function") {
+    const gf = { T, hk, env, groups: { podium, ground }, mats: { steelMat, darkGraniteMat, lightGraniteMat } };
+    window.buildTheCenterGroundFloor(gf);
+    innerCore.material = gf.coreMat;
   }
 
   hk.finish();
@@ -947,13 +1010,13 @@ window.buildTheCenter = function(detail) {
       target: [-26.5, 4.5, 16.5],
       theta: -0.92, phi: 1.38,
       distance: 28, fieldOfView: 48,
-      note: "西側長發花園弧形花崗岩台階、水渠竹林與圓形拉索玻璃大堂",
+      note: "西側長發花園弧形花崗岩台階、圖案花床、卵石帶、矮石牆與密竹，背後為圓形拉索玻璃大堂",
     },
     lobby: {
-      target: [0, 5.4, 15.0],
-      theta: 0.24, phi: 1.50,
+      target: [0, 2.8, 13.0],
+      theta: 0.24, phi: 1.53,
       distance: 21, fieldOfView: 50,
-      note: "透明拉索點支式玻璃主入口、墨綠雲石大堂、不鏽鋼扶手電梯與大堂指示牌",
+      note: "主入口弧形層疊雨篷與不鏽鋼字、灰綠雲紋石地台、藍燈速通閘、白雲石禮賓台、橢圓燈槽天花與玻璃欄河扶手電梯",
     },
     night: {
       target: [0, 178, 0],
@@ -962,7 +1025,7 @@ window.buildTheCenter = function(detail) {
       mobile: { span: 385, frameWidth: 165 },
       exposure: 0.92,
       lightScale: [0.16, 0.18, 0.24],
-      note: "夜間漸密彩色水平霓虹燈帶 · 自下而上由青藍過渡至紫紅、階梯塔冠霓虹與金環塔尖",
+      note: "2022 年夜間燈光 · 塔身角窗與階梯塔冠的藍色水平燈帶漸密而上，塔尖通體紫紅",
     },
   };
 
@@ -982,8 +1045,8 @@ window.buildTheCenter = function(detail) {
         m.emissiveIntensity = isNight ? 0.48 : 0.0;
       }
     }
-    spireMat.emissive.setHex(isNight ? 0xffc66e : 0x000000);
-    spireMat.emissiveIntensity = isNight ? 0.38 : 0.0;
+    spireMat.emissive.setHex(isNight ? 0xb03cff : 0x000000);
+    spireMat.emissiveIntensity = isNight ? 0.9 : 0.0;
   };
 
   return root;

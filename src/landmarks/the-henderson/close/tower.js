@@ -3,7 +3,7 @@
 window.buildTheHendersonTower = function(kit) {
   const { T, hk, groups, mats, petals, shared } = kit;
   const { tower, nightGroup } = groups;
-  const { turfMat, curtainGlassMat } = mats;
+  const { curtainGlassMat } = mats;
   const { reflections } = shared;
   const { STOREY, FLOOR3, BAND1, BAND2, PETALS, petalPoint, petalTop, petalSheet, joinSheets, openingHalf, addPolySlab } = petals;
   const glass = window.buildTheHendersonGlass({ T, petals, reflections });
@@ -49,9 +49,9 @@ window.buildTheHendersonTower = function(kit) {
   add(tower, joinSheets(lower), bowlMat, false).renderOrder = 2;
 
   // ---- Petal bands ----
-  const pewter = new T.MeshStandardMaterial({ color: 0x46474d, roughness: 0.32, metalness: 0.6 });
+  const pewter = new T.MeshStandardMaterial({ color: 0x3a3c3e, roughness: 0.35, metalness: 0.6 });
   pewter.defines = { USE_UV: "" };
-  reflections.steel(pewter, { key: "petal", tint: [0.30, 0.295, 0.325], blur: 0.16, wave: 0.03, body: `
+  reflections.steel(pewter, { key: "petal", tint: [0.30, 0.302, 0.305], blur: 0.2, wave: 0.03, body: `
     // Panel joints: from the tip of each opening to the band's edge, and level ones across the stems.
     float ps=vUv.x-100.*floor(vUv.x/100.),jy=vUv.y,low=step(jy,80.);
     vec2 jw=max(fwidth(vUv),vec2(1e-4))*vec2(2.14,1.);
@@ -61,10 +61,12 @@ window.buildTheHendersonTower = function(kit) {
     vec3 at=low>.5?vec3(46.30,49.18,51.86):vec3(101.09,104.60,200.);
     dy=min(dy,min(abs(jy-at.x),min(abs(jy-at.y),abs(jy-at.z))));
     float pj=max((1.-smoothstep(.02,.02+jw.x,jx))*.03/(.03+jw.x*.5),(1.-smoothstep(.02,.02+jw.y,dy))*.03/(.03+jw.y*.5));
-    mir=mir*.8+vec3(.05,.05,.056);
+    // Grey daylight runs over the swell of the coping and dies away under it.
+    mir=mix(vec3(dot(mir,vec3(.3,.6,.1))),mir,.55)*mix(.42,1.05,smoothstep(-.12,.5,mn.y));
+    mir+=vec3(.95,.97,1.)*.55*pow(max(dot(reflect(ray,mn),normalize(vec3(.62,.62,-.35))),0.),9.);
     mir*=.95+.1*hdHash(floor(vec2(ps+.5,jy*.4)));
     mir*=1.-.8*pj;` });
-  const metal = [], backing1 = [], backing2 = [];
+  const metal = [], reveal = [], backing1 = [], backing2 = [];
   function band(petal, piece, b) {
     const n = petal.panes, k = PETALS.indexOf(petal) * 100;
     const ys = [b.bottom], a = b.bottom + (b === BAND1 ? 0.55 : 0.4), z = b.neck, tip = b === BAND1 ? 2.7 : 1.7;
@@ -75,7 +77,7 @@ window.buildTheHendersonTower = function(kit) {
     ys.push(b.coping);
     // Each stem of metal spans from the middle of one pane to the middle of the next, round a joint.
     for (let i = 0; i <= n; i++) {
-      const g = { pos: [], uv: [], idx: [] };
+      const g = { pos: [], uv: [], idx: [] }, dark = { pos: g.pos, uv: g.uv, idx: [] };
       ys.forEach((y, r) => {
         const half = openingHalf(b, y), left = i ? i - 0.5 + half : 0, right = i < n ? i + 0.5 - half : n;
         const cut = half > 0 ? 1 : 0, edge = Math.min(0.05, (right - left) * 0.2);
@@ -84,10 +86,10 @@ window.buildTheHendersonTower = function(kit) {
         if (r) for (let c = 0; c < 6; c++) {
           if (!cut && (c === 0 || c === 5) && !openingHalf(b, ys[r - 1])) continue;
           const p = (r - 1) * 7 + c, q = p + 7;
-          g.idx.push(p, p + 1, q, p + 1, q + 1, q);
+          (c === 0 || c === 5 ? dark : g).idx.push(p, p + 1, q, p + 1, q + 1, q);
         }
       });
-      metal.push(g);
+      metal.push(g); reveal.push(dark);
     }
     metal.push(petalSheet(petal, piece, 0, n, n * 2, [b.coping, b.coping + 0.4, b.coping + 0.8, b.coping + 1.2, b.coping + 1.6, b.top], 0, piece.top === b.top));
     (b === BAND1 ? backing1 : backing2).push(petalSheet(petal, piece, 0, n, n, steps(b.bottom, b.coping, b === BAND1 ? 2 : 3), b === BAND1 ? -0.4 : -1.3));
@@ -97,6 +99,8 @@ window.buildTheHendersonTower = function(kit) {
     band(petal, petal.pieces.find(p => p.bottom < BAND2.bottom && p.top > BAND2.bottom), BAND2);
   }
   add(tower, joinSheets(metal), pewter);
+  // The cut edges of the openings are black.
+  add(tower, joinSheets(reveal), new T.MeshStandardMaterial({ color: 0x08090a, roughness: 0.6 }), false);
   // Fine louvres in changing greens, blues and ochres behind the tall openings (2025-09-18).
   const louvre = new T.MeshStandardMaterial({ color: 0x39474a, roughness: 0.6 });
   hk.shader(louvre, "hd-louvre-v1", `
@@ -156,19 +160,21 @@ window.buildTheHendersonTower = function(kit) {
   // ---- Terraces behind the copings, planted along the edge ----
   const outline = (pick, y, out) => PETALS.flatMap(petal => {
     const piece = pick(petal);
-    return Array.from({ length: 10 }, (_, i) => { const p = petalPoint(petal, piece, petal.panes * i / 10, Math.min(y, piece.top), out); return [p[0], p[2]]; });
+    return Array.from({ length: 10 }, (_, i) => { const p = petalPoint(petal, piece, petal.panes * i / 10, Math.min(y, piece.top), typeof out === "function" ? out(petal) : out); return [p[0], p[2]]; });
   });
-  addPolySlab(tower, outline(p => p.pieces[0], BAND1.top - 0.95, -1), BAND1.top - 1.45, BAND1.top - 0.95, turfMat, false);
-  addPolySlab(tower, outline(p => p.pieces.find(q => q.top > 110), BAND2.top - 0.95, -1), BAND2.top - 1.45, BAND2.top - 0.95, turfMat, false);
+  // Where a petal does not step back its edge of the terrace lies well inside the glass.
+  const soil = new T.MeshStandardMaterial({ color: 0x12170f, roughness: 1 });
+  addPolySlab(tower, outline(p => p.pieces[0], BAND1.top - 0.95, p => p.pieces[0].top < 80 ? -1 : -4.6), BAND1.top - 1.45, BAND1.top - 0.95, soil, false);
+  addPolySlab(tower, outline(p => p.pieces.find(q => q.top > 110), BAND2.top - 0.95, p => p.pieces.some(q => q.step && q.top > 80) ? -1 : -4.6), BAND2.top - 1.45, BAND2.top - 0.95, soil, false);
   const leafMat = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, side: T.DoubleSide, vertexColors: true });
   const rand = hk.rng(6622), leaves = { pos: [], col: [] };
   // Tufts of arching blades: fern and bromeliad clumps that lean over the coping.
   function tuft(x, y, z, size, blades) {
     for (let i = 0; i < blades; i++) {
-      const a = rand() * Math.PI * 2, reach = size * (0.6 + rand() * 0.6), rise = size * (0.5 + rand() * 0.9), w = size * 0.13;
+      const a = rand() * Math.PI * 2, reach = size * (0.6 + rand() * 0.6), rise = size * (0.5 + rand() * 0.9), w = size * 0.05;
       const dx = Math.cos(a), dz = Math.sin(a), k = 0.6 + rand() * 0.7;
       const p = [[0, 0, 0], [reach * 0.5, rise, w], [reach, rise * 0.7, 0], [reach * 0.5, rise, -w]].map(([r, h, o]) => [x + dx * r - dz * o, y + h, z + dz * r + dx * o]);
-      for (const j of [0, 1, 2, 0, 2, 3]) { leaves.pos.push(...p[j]); leaves.col.push(0.07 * k, 0.15 * k, 0.035 * k); }
+      for (const j of [0, 1, 2, 0, 2, 3]) { leaves.pos.push(...p[j]); leaves.col.push(0.026 * k, 0.052 * k, 0.016 * k); }
     }
   }
   for (const petal of PETALS) for (const piece of petal.pieces) if (piece.step) {
@@ -176,9 +182,9 @@ window.buildTheHendersonTower = function(kit) {
     for (let i = 0; i < count; i++) {
       const s = (i + rand()) / count * petal.panes, end = Math.min(s, petal.panes - s);
       // Thick in the notches beside the creases, thin along the middle (2025-09-18).
-      if (rand() > (end < 1.6 ? 1 : lowBand ? 0.55 : 0.12)) continue;
+      if (rand() > (end < 1.6 ? 0.85 : lowBand ? 0.4 : 0.05)) continue;
       const [x, , z] = petalPoint(petal, piece, s, piece.top, -0.35 - rand() * 0.6);
-      tuft(x, piece.top - (end < 1 ? 1.3 : 0.55), z, (end < 1.6 ? 0.95 : 0.6) * (0.7 + rand() * 0.6), 12);
+      tuft(x, piece.top - (end < 1 ? 1.3 : 0.55), z, (end < 1.6 ? 0.95 : 0.6) * (0.55 + rand() * 0.5), 26);
     }
   }
   const leafGeo = new T.BufferGeometry();

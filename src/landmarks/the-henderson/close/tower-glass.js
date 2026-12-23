@@ -17,10 +17,10 @@ window.buildTheHendersonGlass = function({ T, petals, reflections }) {
     const vec3 hdB[${towers.length}]=vec3[${towers.length}](${towers.map(b => `vec3(${b.slice(4).map(f)})`)});
     const float hdPanes[${PETALS.length}]=float[${PETALS.length}](${PETALS.map(p => f(p.panes))});
     vec3 hdSky(vec3 r){
-      vec3 s=mix(vec3(.33,.43,.53),vec3(.07,.15,.29),smoothstep(0.,.7,r.y));
+      vec3 s=mix(vec3(.36,.43,.50),vec3(.095,.165,.265),smoothstep(0.,.7,r.y));
       vec2 q=r.xz*2.4/(.35+abs(r.y));
       float c=hdValue(q+3.)*.6+hdValue(q*2.3+9.)*.28+hdValue(q*5.1)*.12;
-      return mix(s,vec3(.72,.77,.81),.62*smoothstep(.47,.76,c));
+      return mix(s,vec3(.72,.77,.81),.60*smoothstep(.40,.86,c));
     }
     vec3 hdCity(vec3 p,vec3 r,float px){
       vec3 q=vec3(abs(r.x)<1e-4?1e-4:r.x,r.y,abs(r.z)<1e-4?1e-4:r.z);
@@ -57,11 +57,17 @@ window.buildTheHendersonGlass = function({ T, petals, reflections }) {
         float block=floor(az*26.),roof=.02+.15*hdHash(vec2(block,5.))*hdHash(vec2(block,8.));
         if(el<roof&&el>-.2)c=mix(vec3(.16,.19,.21),vec3(.46,.46,.44),hdHash(vec2(block,2.)))*(.8+.2*step(.5,fract(el*90.)));
       }
+      // The trees of Chater Garden, Lambeth Walk and Cotton Tree Drive stand 25 to 45 m off.
+      float ta=atan(q.x,q.z),td=25.+20.*hdValue(vec2(ta*2.,6.)),th=p.y+r.y/max(length(r.xz),.05)*td;
+      float crown=(5.+7.*hdValue(vec2(ta*5.,2.))+2.2*hdValue(vec2(ta*21.,7.)))*smoothstep(.22,.42,hdValue(vec2(ta*2.7,12.)));
+      float tree=smoothstep(crown+.4,crown-.4,th)*smoothstep(-1.6,-.2,th)*smoothstep(-.5,-.16,r.y);
+      vec3 leaves=mix(vec3(.012,.022,.010),vec3(.075,.115,.035),smoothstep(.3,.85,hdValue(vec2(ta*34.,th*1.1))*.6+hdValue(vec2(ta*80.,th*2.7))*.4)*smoothstep(-1.,crown,th));
+      if(best>td)c=mix(c,leaves,tree);
       if(r.y<0.){
         float t=-p.y/min(r.y,-1e-3);
-        if(t<best){vec3 h=p+r*t;float n=hdValue(h.xz*.12),m=mix(hdValue(h.xz*.9),.5,smoothstep(.2,1.2,px*t));
+        if(t<best&&tree<.5){vec3 h=p+r*t;float n=hdValue(h.xz*.12),m=mix(hdValue(h.xz*.9),.5,smoothstep(.2,1.2,px*t));
           bool park=h.x>38.||(h.z>27.&&h.z<58.&&abs(h.x)<32.);
-          c=park?mix(vec3(.045,.062,.05),vec3(.10,.125,.085),m*.5+n*.5):mix(vec3(.12,.125,.13),vec3(.19,.19,.187),smoothstep(.3,.7,n)*.7+m*.3);
+          c=park?mix(vec3(.045,.062,.05),vec3(.10,.125,.085),m*.5+n*.5):mix(vec3(.050,.053,.057),vec3(.115,.114,.110),smoothstep(.3,.7,n)*.7+m*.3);
           // Seen from above, streets and gardens lie under haze.
           c=mix(c,vec3(.22,.28,.34),.55*smoothstep(0.,.35,-r.y)+.12);}
       }
@@ -81,15 +87,15 @@ window.buildTheHendersonGlass = function({ T, petals, reflections }) {
     vec3 n2=normalize(mn+tx*tilt.x+vec3(0.,tilt.y,0.));
     vec3 r=reflect(ray,n2);
     float px=length(fwidth(reflect(ray,mn)))*1.6+.004;
-    vec3 mir=hdCity(hkPos,r,px)*vec3(.90,.97,1.03);
+    vec3 mir=hdCity(hkPos,r,px)*vec3(.93,.98,1.01)*(.95+.10*hdHash(cell+pet*23.+2.));
     float cosv=abs(dot(mn,ray)),fres=pow(1.-cosv,3.);
     // Behind the glass: a pale spandrel strip at each floor, then a blind, a ceiling with lights, or a dark room.
     vec3 room=mix(vec3(.030,.042,.052),vec3(.060,.078,.090),k.y);
     float down=.40+.10*hdHash(vec2(floor(cell.x/4.)+pet*7.,cell.y));
-    float blind=step(hdHash(vec2(cell.x+pet*13.,cell.y*3.)),vUv.y<43.?(pet==3.||pet==4.?.55:.16):.035)*step(.8-down,k.y)*step(k.y,.8)*step(.04,k.x)*step(k.x,.96);
+    float blind=step(hdHash(vec2(floor((cell.x+3.*hdHash(vec2(cell.y,pet)))/3.)+pet*13.,cell.y*3.)),vUv.y<43.?(pet==3.||pet==4.?.50:.16):0.)*step(.8-down,k.y)*step(k.y,.8)*step(.04,k.x)*step(k.x,.96);
     room=mix(room,vec3(.42,.47,.40)*(.86+.14*hdValue(vec2(q.x*46.,cell.y))),blind);
-    float lamp=(1.-blind)*step(hdHash(cell+pet*3.),.3)*step(.64,k.y)*step(k.y,.67)*step(.2,k.x)*step(k.x,.75);
-    room+=lamp*vec3(.55,.56,.5);
+    float lamp=(1.-blind)*step(hdHash(cell+pet*3.),.14)*step(.64,k.y)*step(k.y,.67)*step(.2,k.x)*step(k.x,.75);
+    room+=lamp*vec3(.34,.35,.32);
     room=mix(room,vec3(.115,.14,.16),step(.8,k.y));
     float amount=.58+.4*fres;
     ${clear ? "" : `if(east){room=vec3(.10,.125,.15)+.03*seed;amount=.44+.5*fres;}`}
@@ -122,10 +128,11 @@ window.buildTheHendersonGlass = function({ T, petals, reflections }) {
     hk.shader(material, "hd-bowl-v1", `
       ${body(true)}
       bool inside=dot(mn.xz,hkPos.xz)<0.;
-      float a=clamp(amount*.82+joint,0.,1.);
+      // By day the bowl is a mirror first: .84 face on, nearly all at a slant.
+      float shine=.84+.15*fres,a=clamp(shine+joint,0.,1.);
       if(inside){c=vec3(.02,.025,.03);a=joint*.9+.05;}
       a=mix(a,max(joint,.12),hdNight);
-      outgoingLight=mix(!inside?(mir*amount*.82*(1.-joint)+vec3(.02,.025,.03)*joint)/max(a,.02):c,vec3(.02),hdNight);
+      outgoingLight=mix(!inside?(mir*shine*(1.-joint)*.92+vec3(.02,.025,.03)*joint)/max(a,.02):c,vec3(.02),hdNight);
       diffuseColor.a=a;`, uniforms(), DECL);
     return material;
   }

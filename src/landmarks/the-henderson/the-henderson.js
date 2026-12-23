@@ -262,9 +262,9 @@ window.buildTheHenderson = function(detail) {
       const r = hk.rng(202407);
       for (let j = 0; j < 4; j++) for (let i = 0; i < 8; i++) {
         const k = 0.9 + r() * 0.2, x = i * 64, y = j * 64;
-        c.fillStyle = `rgb(${88 * k},${116 * k},${140 * k})`; c.fillRect(x, y, 64, 64);
-        c.fillStyle = `rgb(${124 * k},${148 * k},${166 * k})`; c.fillRect(x, y, 64, 14);
-        if (r() < 0.16) { c.fillStyle = "#b9c4bb"; c.fillRect(x + 3, y + 14, 58, 30); }
+        c.fillStyle = `rgb(${98 * k},${111 * k},${121 * k})`; c.fillRect(x, y, 64, 64);
+        c.fillStyle = `rgb(${114 * k},${126 * k},${135 * k})`; c.fillRect(x, y, 64, 14);
+        if (r() < 0.06) { c.fillStyle = "#97a19f"; c.fillRect(x + 3, y + 14, 58, 30); }
         c.fillStyle = "#22313d"; c.fillRect(x, y, 3, 64); c.fillRect(x, y, 64, 4);
       }
     });
@@ -273,14 +273,14 @@ window.buildTheHenderson = function(detail) {
   }
   function farBandTex(band) {
     return hk.canvas(64, 256, (c, w, h) => {
-      c.fillStyle = "#a9adb6"; c.fillRect(0, 0, w, h);
+      c.fillStyle = "#85888b"; c.fillRect(0, 0, w, h);
       c.fillStyle = band === BAND1 ? "#1d2b2c" : "#15191b";
       const span = band.top - band.bottom;
       for (let y = 0; y < h; y++) {
         const half = openingHalf(band, band.top - span * y / h) * w;
         if (half) c.fillRect(w / 2 - half, y, half * 2, 1);
       }
-      c.fillStyle = "#6d7078"; c.fillRect(0, h * (band.top - band.coping) / span, w, 2);
+      c.fillStyle = "#54575a"; c.fillRect(0, h * (band.top - band.coping) / span, w, 2);
     });
   }
 
@@ -317,7 +317,7 @@ window.buildTheHenderson = function(detail) {
   const curtainGlassMat = new T.MeshStandardMaterial({
     color: far ? 0xc6c4bf : 0x6f8494, map: far ? farGlassTex() : null, roughness: 0.2, metalness: 0.1,
   });
-  hk.glass("henderson_curtain", curtainGlassMat, far ? 0.2 : 0.42, 190, 2.14);
+  hk.glass("henderson_curtain", curtainGlassMat, far ? 0.1 : 0.42, 190, 2.14);
   const lobbyGlassMat = new T.MeshStandardMaterial({
     color: far ? 0x3b586c : 0x7699b2,
     roughness: 0.10,

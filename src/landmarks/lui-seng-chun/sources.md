@@ -42,4 +42,4 @@
 - [行人道與迴廊燈（2022-12）](<https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_11.jpg>)
 - [路口限制牌（2020）](<https://commons.wikimedia.org/wiki/File:HK_%E5%A4%AA%E5%AD%90_Prince_Edward_near_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_169_Lai_Chi_Kok_Road_December_2020_SS2_01.jpg>)
 - [天台旗杆（2021）](<https://commons.wikimedia.org/wiki/File:%E6%97%BA%E8%A7%92_Mong_Kok_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E6%97%97%E6%9D%86_Flagpole,_2021.jpg>)
-- [相鄰店舖與夜間燈光（日期不明）](<https://commons.wikimedia.org/wiki/File:Prince_Edward,_Hong_Kong_-_panoramio_(13).jpg>)
+- [相鄰店舖與夜間燈光（2015）](<https://commons.wikimedia.org/wiki/File:Prince_Edward,_Hong_Kong_-_panoramio_(13).jpg>)

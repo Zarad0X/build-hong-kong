@@ -537,10 +537,11 @@ window.buildTheHenderson = function(detail) {
       });
     }
     // Rows of [x, y, z] joined into a surface. u runs along the rows and v across them, both in metres.
-    function loft(rows, us, closed = false) {
+    // back: measure v from the far end of each row.
+    function loft(rows, us, closed = false, back = false, smooth = false) {
       const pos = [], uv = [], idx = [], m = rows[0].length;
       rows.forEach((row, i) => {
-        let v = 0;
+        let v = back ? -row.reduce((sum, p, j) => j ? sum + Math.hypot(p[0] - row[j - 1][0], p[1] - row[j - 1][1], p[2] - row[j - 1][2]) : 0, 0) : 0;
         row.forEach((p, j) => {
           if (j) v += Math.hypot(p[0] - row[j - 1][0], p[1] - row[j - 1][1], p[2] - row[j - 1][2]);
           pos.push(p[0], p[1], p[2]); uv.push(us ? us[i] : i, v);
@@ -554,6 +555,20 @@ window.buildTheHenderson = function(detail) {
       g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
       g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
       g.setIndex(idx); g.computeVertexNormals();
+      // Tangents weighted by the distance to each neighbour: rows crowd at the openings, and normals averaged by
+      // area would show every one of them in the reflections.
+      if (smooth) {
+        const normal = g.attributes.normal, slope = (p, a, b) => {
+          const d = q => q ? Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) : 0, h = d(a), l = d(b), t = [0, 0, 0];
+          for (let c = 0; c < 3; c++) t[c] = (l > 1e-5 ? (b[c] - p[c]) / l * (h > 1e-5 ? h : 1) : 0) + (h > 1e-5 ? (p[c] - a[c]) / h * (l > 1e-5 ? l : 1) : 0);
+          return t;
+        };
+        rows.forEach((row, i) => row.forEach((p, j) => {
+          const a = slope(p, rows[i - 1]?.[j], rows[i + 1]?.[j]), b = slope(p, row[j - 1], row[j + 1]);
+          const n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], l = Math.hypot(...n);
+          if (l > 1e-9) normal.setXYZ(i * m + j, n[0] / l, n[1] / l, n[2] / l);
+        }));
+      }
       if (closed) { // one shading normal across the seam
         const n = g.attributes.normal;
         for (let i = 0; i < rows.length; i++) {
@@ -575,31 +590,55 @@ window.buildTheHenderson = function(detail) {
       return [7.5, 7.5];
     }
     // Extra rings where an opening curves, so its round ends stay round.
-    function refine(line, holes) {
+    function refine(line, holes, more = []) {
       const at = s => {
         let k = line.findIndex(p => p.s >= s); if (k < 1) k = 1;
         const a = line[k - 1], b = line[k], f = (s - a.s) / (b.s - a.s || 1), m = (p, q) => p + (q - p) * f;
-        return { x: m(a.x, b.x), z: m(a.z, b.z), s, nx: m(a.nx, b.nx), nz: m(a.nz, b.nz) };
+        // Cubic between the points, so that added ones do not show as facets.
+        const h = b.s - a.s || 1, f2 = f * f, f3 = f2 * f, c = (p, q, tp, tq) => (2 * f3 - 3 * f2 + 1) * p + (f3 - 2 * f2 + f) * h * tp + (3 * f2 - 2 * f3) * q + (f3 - f2) * h * tq;
+        const nx = m(a.nx, b.nx), nz = m(a.nz, b.nz), l = Math.hypot(nx, nz) || 1;
+        return { x: c(a.x, b.x, a.nz, b.nz), z: c(a.z, b.z, -a.nx, -b.nx), s, nx: nx / l, nz: nz / l };
       };
-      const extra = [];
+      const extra = [...more];
       for (const [from, to] of holes) for (const d of [0, .015, .07, .17, .32, .52, .8, 1.15]) extra.push(from + d, to - d);
       const end = line[line.length - 1].s;
       return [...line, ...extra.filter(s => s > .01 && s < end - .01).map(at)].sort((p, q) => p.s - q.s);
     }
-    // Skins of one side of the walkway. half(s): half width. side 1 is left of travel.
-    const upper = (w, lo, hi) => [[0, 9.5], [w - .5, 9.47], [w - .14, Y.roof], [w - .02, 9.24], [w, 9], [w, hi]];
-    const lower = (w, lo) => [[w, lo], [w + .05, 6.02], [w + .03, 5.5], [w - .1, 5.1], [w - .36, 4.78], [w - .8, 4.58], [w - 1.3, Y.under], [0, Y.under]];
-    function skins(line, side, half, holes, coarse) {
-      const at = (p, [o, y]) => [p.x + p.nx * o * side, y, p.z + p.nz * o * side], us = line.map(p => p.s);
-      const make = profile => loft(line.map(p => profile(p).map(q => at(p, q))), us);
+    // Skins of one side of the walkway. half(s): half width. side 1 is left of travel. The shell is a rounded
+    // eyebrow above the opening and a deep curl below it. leg(s) = { b, inset } lets the curl run down to height b:
+    // the walkway stands on that leg, one skin with it.
+    const arc = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(Math.cos(i / n * Math.PI / 2), Math.sin(i / n * Math.PI / 2)));
+    const upper = (w, hi, n) => [[0, 9.5], ...arc(n, (c, q) => [w - .5 + .5 * q, 9.02 + .46 * c]), [w, Math.max(hi, 8.65)], [w, hi]];
+    function lower(w, lo, n, leg) {
+      const curl = y => y > 5.9 ? w : w - 1.4 + 1.4 * Math.sqrt(1 - ((5.9 - y) / 1.4) ** 2);
+      if (!leg) return [[curl(lo), lo], [curl(lo), Math.max(lo, (lo + 5.9) / 2)], ...arc(n, (c, q) => 5.9 - 1.4 * q > lo ? [curl(lo), lo] : [w - 1.4 + 1.4 * c, 5.9 - 1.4 * q]), [Math.min(.35, (w - 1.4) / 2), Y.under], [0, Y.under]];
+      // The curl tightens to a small corner on the way down, and the inner side flows back into the belly.
+      // Below `hinge` the upright edges of the leg are rounded by `inset`.
+      const { b, inset, hinge = 0 } = leg, drop = Y.under - b, k = smoothstep(0, 1.3, drop), r = 1.4 - 1.18 * k, back = w - 1.55 + .4 * k;
+      const r1 = Math.min(.22, drop * .3), ry = Math.min(.8, drop * .7), rx = Math.min(.7, back - .1);
+      const low = y => { const t = Math.min(1, Math.max(0, (hinge + .22 - y) / .22)); return inset * (1 - Math.sqrt(1 - t * t)); };
+      const wide = Math.min(.22, (w - r - back) * .8), turn = hinge ? [.22, .17, .11, .05, .015, 0].map(q => hinge + q) : null;
+      return [[w, lo], [w, (lo + 5.9) / 2], [w, 5.9], [w, (5.9 + Math.max(b + r, hinge + .22)) / 2],
+        ...Array.from({ length: 6 }, (_, q) => { const y = turn ? turn[q] : b + r; return [w - low(y), y]; }),
+        ...arc(n, (c, q) => { const y = b + r * (1 - q); return [w - low(b) - r + r * c, y]; }),
+        ...arc(4, (c, q) => [back + low(b) + wide * (1 - q), b + r1 * (1 - c)]),
+        ...Array.from({ length: 6 }, (_, q) => { const y = turn ? turn[5 - q] : b + r1; return [back + low(y), y]; }),
+        ...arc(7, (c, q) => [back - rx * (1 - c), Y.under - ry * (1 - q)]), [Math.min(.35, back / 3) * .2, Y.under], [0, Y.under]];
+    }
+    function skins(line, side, half, holes, coarse, leg) {
+      const at = (p, [o, y]) => [p.x + p.nx * o * side, y, p.z + p.nz * o * side], us = line.map(p => p.s), n = coarse ? 3 : 9;
+      const make = (profile, back) => loft(line.map(p => profile(p).map(q => at(p, q))), us, false, back, !coarse);
       const w = p => half(p.s), gap = p => opening(holes, p.s);
-      const parts = [make(p => upper(w(p), ...gap(p))), make(p => { const [lo] = gap(p); return lower(w(p), Math.max(lo, Y.deck)); })];
+      const parts = [make(p => upper(w(p), gap(p)[1], coarse ? 2 : 5)), make(p => lower(w(p), Math.max(gap(p)[0], Y.deck), n, leg?.(p.s)), true)];
       if (coarse) return { steel: parts };
-      parts.push(make(p => { const [, hi] = gap(p); return [[w(p), hi], [w(p) - .42, hi]]; }), make(p => { const [lo] = gap(p); return [[w(p) - .42, lo], [w(p), lo]]; }));
+      // The head and the sill of the opening; the inner half of the sill is a pale coping.
+      parts.push(make(p => { const [, hi] = gap(p); return [[w(p), hi], [w(p) - .42, hi]]; }), make(p => { const [lo] = gap(p); return [[w(p) - .2, lo], [w(p), lo]]; }));
+      const cove = arc(5, (c, q) => [.42 + .42 * (1 - c), 8.72 + .4 * q]);
       return {
         steel: parts,
-        lining: [make(p => { const [, hi] = gap(p); return [[w(p) - .42, hi], [w(p) - .42, 8.72]]; }), make(p => { const [lo] = gap(p); return [[w(p) - .42, Y.deck], [w(p) - .42, Math.max(lo, Y.deck)]]; })],
-        ceiling: [make(p => [[w(p) - .42, 8.6], [0, 8.6]])],
+        coping: [make(p => { const [lo] = gap(p); return [[w(p) - .43, lo - .035], [w(p) - .43, lo + .006], [w(p) - .2, lo + .006]]; })],
+        lining: [make(p => { const [, hi] = gap(p); return [[w(p) - .42, hi], ...cove.map(([o, y]) => [w(p) - o, y])]; }), make(p => { const [lo] = gap(p); return [[w(p) - .42, Y.deck], [w(p) - .42, Math.max(lo, Y.deck)]]; })],
+        ceiling: [make(p => [[w(p) - .84, 9.12], [0, 9.12]])],
         deck: [make(p => [[0, Y.deck], [w(p) - .42, Y.deck]])],
       };
     }
@@ -678,7 +717,7 @@ window.buildTheHenderson = function(detail) {
     const put = (g, m, group = podium) => { const mesh = new T.Mesh(g, m); mesh.castShadow = mesh.receiveShadow = true; group.add(mesh); };
     const farSteel = new T.MeshStandardMaterial({ color: 0xa4a5a6, roughness: 0.45, metalness: 0.35, side: T.DoubleSide }), shadow = new T.MeshStandardMaterial({ color: 0x59646b, roughness: 0.6, side: T.DoubleSide });
     for (const name of ["north", "south"]) {
-      const line = path(lines[name], 1.8), end = line[line.length - 1].s, hole = name === "north" ? [-1.2, nearest(line, 9, 20)] : [nearest(line, 13, -20), end + 1.2];
+      const line = path(lines[name], 1.8), end = line[line.length - 1].s, hole = name === "north" ? [nearest(line, -16.4, 19.9), nearest(line, 9, 20)] : [nearest(line, 13, -20), end + 1.2];
       for (const side of [1, -1]) {
         const gap = side > 0 ? hole : [1, end - 1], span = line.filter(p => p.s >= gap[0] && p.s <= gap[1]);
         for (const g of skins(line, side, () => 2, [gap], true).steel) put(g, farSteel);

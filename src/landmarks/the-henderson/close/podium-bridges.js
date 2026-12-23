@@ -3,18 +3,19 @@
 // 1194282629, corrected by photographs of 2025-03 to 2025-08. The round stair still mapped north of the
 // name box (way 242113705) is gone in the photograph of 2025-03-28, so it is not modelled.
 window.buildTheHendersonBridges = function(ctx) {
-  const { T, hk, groups, kit, m, plain, put, box, bar, many, strip, steel, kitRound } = ctx;
+  const { T, hk, groups, shared, kit, m, rings, plain, put, box, bar, many, strip, steel, kitRound } = ctx;
   const { bridges, podium, plaza } = groups, { path, loft, Y } = kit;
-  const paint = plain(0xe4e6e4, 0.5, 0.05), concreteTex = hk.canvas(512, 512, (c, w, h) => {
-    const r = hk.rng(66); c.fillStyle = "#b9b1a3"; c.fillRect(0, 0, w, h);
-    c.filter = "blur(9px)";
-    for (let i = 0; i < 90; i++) { c.fillStyle = r() < 0.5 ? "rgba(214,206,190,.5)" : "rgba(140,130,116,.13)"; c.beginPath(); c.ellipse(r() * w, r() * h, 12 + r() * 60, 12 + r() * 50, r() * 3, 0, 7); c.fill(); }
+  const paint = plain(0xe4e6e4, 0.5, 0.05), concreteTex = hk.canvas(1024, 1024, (c, w, h) => {
+    // Smooth grey-brown coating: a few faint water marks and the joints, 3.3 m apart.
+    const r = hk.rng(66); c.fillStyle = "#b3aaa0"; c.fillRect(0, 0, w, h);
+    c.filter = "blur(5px)";
+    for (let i = 0; i < 26; i++) { const x = r() * w, y = r() * h, l = 160 + r() * 420, q = c.createLinearGradient(0, y, 0, y + l), a = 0.03 + r() * 0.05; q.addColorStop(0, `rgba(70,58,46,${a})`); q.addColorStop(1, "rgba(70,58,46,0)"); c.fillStyle = q; c.fillRect(x, y, 3 + r() * 16, l); }
     c.filter = "none";
-    for (let i = 0; i < 9000; i++) { c.fillStyle = r() < 0.5 ? "rgba(90,80,66,.14)" : "rgba(238,230,214,.16)"; c.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
-    c.strokeStyle = "rgba(84,74,60,.35)"; c.lineWidth = 1.5; c.strokeRect(0, 0, w, h);
+    for (let i = 0; i < 26000; i++) { c.fillStyle = r() < 0.5 ? "rgba(80,70,60,.05)" : "rgba(238,230,220,.06)"; c.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
+    c.strokeStyle = "rgba(60,52,44,.6)"; c.lineWidth = 3; c.strokeRect(0, 0, w, h);
   });
   concreteTex.wrapS = concreteTex.wrapT = T.RepeatWrapping; concreteTex.repeat.set(0.3, 0.3);
-  const concrete = new T.MeshStandardMaterial({ map: concreteTex, color: 0xf1ebdf, roughness: 0.88, side: T.DoubleSide });
+  const concrete = new T.MeshStandardMaterial({ map: concreteTex, color: 0xf2d9c6, roughness: 0.88, side: T.DoubleSide });
   // Texture coordinates in metres from the dominant face direction, for solids in cast concrete.
   const metres = geometry => {
     const g = geometry.index ? geometry.toNonIndexed() : geometry, p = g.attributes.position, uv = new Float32Array(p.count * 2), a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3();
@@ -62,12 +63,19 @@ window.buildTheHendersonBridges = function(ctx) {
   covered([[15.3, 27.7], [20, 27.7], [25.4, 28.2], [31.5, 29.9], [38.6, 32.1]], { deep: 0.95 });
   pier(17.7, 27.7, 0.5, 4.75, paint); pier(25.6, 28.2, 0.5, 4.75, paint); pier(37.4, 31.75, 0.5, 4.75, paint);
   put(box(0.3, 0.12, 0.3, 38.6, Y.deck, 32.1), paint, bridges);
-  // The older concrete bridge south-west, on fluted round piers with flared heads, and the arm over Murray Road.
+  // The older concrete bridge south-west, on fluted round piers, and the arm over Murray Road.
   covered([[22.55, -24.9], [24.4, -28.4], [26.3, -32.2], [27.4, -34.4]], { width: 3.1, body: concrete, roof: roofGlass, deep: 1.05 });
   covered([[29.6, -34.5], [22, -34.75], [13, -34.95], [9, -34.6], [6.6, -33.3], [-2.5, -26.35]], { width: 2.9, body: concrete, roof: concrete, deep: 1.05 });
+  const pierMat = new T.MeshStandardMaterial({ map: concreteTex, color: 0xe6d6cb, roughness: 0.9 });
+  hk.shader(pierMat, "hd-pier", `
+    // Rain has washed rust and dirt down some of the flutes.
+    vec2 pc=floor(vMapUv.x*24.+vec2(0.,7.));float pr=hkNoise(vec2(pc.x,3.));
+    outgoingLight*=mix(vec3(1.),vec3(.80,.66,.56),step(.62,pr)*smoothstep(4.7,1.2,hkPos.y+pr*2.4)*.55);
+    outgoingLight*=.94+.06*smoothstep(0.,.7,hkPos.y);`);
   const fluted = (x, z, top) => {
-    const rows = [[0, 0.66], [top - 0.75, 0.62], [top - 0.5, 0.68], [top - 0.22, 0.88], [top, 1.05]].map(([y, r]) => Array.from({ length: 97 }, (_, i) => { const a = i / 96 * Math.PI * 2, q = r * (1 - 0.055 * Math.abs(Math.sin(a * 12)) ** 0.7); return [x + Math.cos(a) * q, y + 0.02, z + Math.sin(a) * q]; }));
-    put(metres(loft(rows, null, true)), concrete, bridges);
+    const n = 240, rows = [0, 0.5, 1].map(f => Array.from({ length: n + 1 }, (_, i) => { const a = i / n * Math.PI * 2, q = 0.7 * (1 - 0.13 * (1 - Math.abs(Math.sin(a * 12))) ** 1.6); return [x + Math.cos(a) * q, top * f + 0.02, z + Math.sin(a) * q]; }));
+    const g = loft(rows, null, true), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, (i % (n + 1)) / n, rows[Math.floor(i / (n + 1))][0][1] / 4);
+    put(g, pierMat, bridges);
   };
   fluted(23.1, -25.9, 4.62); fluted(27.2, -36.2, 4.62); fluted(9.4, -36.4, 4.62);
   for (const [x, z] of [[27.2, -35.6], [9.4, -35.7]]) put(metres(box(1.5, 0.5, 3.1, x, 4.38, z)), concrete, bridges);
@@ -78,7 +86,7 @@ window.buildTheHendersonBridges = function(ctx) {
 
   // ---- South stairs: a flight, a landing, a second flight and the upper landing; mint railings
   {
-    const mint = plain(0x9fc9c0, 0.45, 0.15), side = plain(0xc3cdd0, 0.6), z = -26.35, half = 1.15, rise = (Y.deck - 0.02) / 36, tread = 0.29;
+    const mint = plain(0x9fc9c0, 0.45, 0.15), side = plain(0xdde3e4, 0.55, 0, { emissive: 0x59626a, emissiveIntensity: 0.45 }), line = plain(0x8c9598, 0.6), z = -26.35, half = 1.15, rise = (Y.deck - 0.02) / 36, tread = 0.29;
     let x = 14.6, y = 0.02; const nose = [[x, y]], under = [];
     const steps = [], flight = n => { for (let i = 0; i < n; i++) { y += rise; steps.push([x - tread / 2, y - rise / 2, z]); x -= tread; nose.push([x, y]); } };
     flight(14); x -= 1.7; nose.push([x, y]); flight(14); x -= 1.7; nose.push([x, y]); flight(8);
@@ -91,15 +99,28 @@ window.buildTheHendersonBridges = function(ctx) {
     for (const k of [-1, 1]) {
       const zz = z + k * half;
       put(loft(nose.map(([a, b]) => [[a, b + 0.14, zz - k * 0.06], [a, b + 0.14, zz + k * 0.06], [a - 0.1, Math.max(0.02, b - 0.42), zz + k * 0.06], [a - 0.1, Math.max(0.02, b - 0.42), zz - k * 0.06], [a, b + 0.14, zz - k * 0.06]].flatMap(p => [p, p]))), side, bridges);
-      const rail = nose.filter((_, i) => i % 3 === 0 || i === nose.length - 1);
+      // Shadow lines along both arrises of the stringer.
+      for (const dy of [0.1, -0.36]) put(new T.TubeGeometry(new T.CatmullRomCurve3(nose.map(([a, b]) => new T.Vector3(a - (dy < 0 ? 0.1 : 0), Math.max(0.06, b + dy), zz + k * 0.06)), false, "centripetal"), nose.length, 0.009, 4, false), line, bridges);
       for (const [dy, r] of [[1.12, 0.032], [0.28, 0.02]]) put(new T.TubeGeometry(new T.CatmullRomCurve3(nose.map(([a, b]) => new T.Vector3(a, b + dy, zz)), false, "centripetal"), nose.length, r, 6, false), mint, bridges);
       put(new T.TubeGeometry(new T.CatmullRomCurve3(nose.map(([a, b]) => new T.Vector3(a, b + 0.92, zz - k * 0.1)), false, "centripetal"), nose.length, 0.026, 6, false), mint, bridges);
       const bars = [], posts = [];
       for (let i = 0; i + 1 < nose.length; i++) { const [a, b] = nose[i], [c, d] = nose[i + 1], n = Math.max(1, Math.round((a - c) / 0.145)); for (let j = 0; j < n; j++) bars.push([a + (c - a) * (j + 0.5) / n, b + (d - b) * (j + 0.5) / n + 0.7, zz]); if (i % 5 === 0) posts.push([a, b + 0.58, zz]); }
       many(new T.BoxGeometry(0.018, 0.84, 0.018), mint, bars, bridges); many(new T.BoxGeometry(0.05, 1.12, 0.05), mint, posts, bridges);
     }
-    // Landing walls down to the pavement.
-    for (const [a, b, h] of [[8.9, 1.5, 2.1], [3.1, 1.5, 4.3], [-1.6, 1.2, 4.9]]) put(metres(box(b, h, half * 1.7, a, h / 2 + 0.02, z)), concrete, bridges);
+    // Slim supports, a pale ribbed screen under the first landing and two raked granite walls (2025-08-27).
+    for (const [a, h] of [[4.0, 3.4], [-1.9, 4.9]]) put(metres(box(0.45, h, half * 1.5, a, h / 2 + 0.02, z)), concrete, bridges);
+    put(loft(Array.from({ length: 121 }, (_, i) => { const a = 10.9 - i / 120 * 2.5, w = 0.05 * Math.min(1, Math.max(0, Math.sin(i / 120 * Math.PI * 14) * 2 + 0.6)); return [0.02, 1.6].map(b => [a, b, z - 0.62 - w + b * 0.09]); })), plain(0xecebe6, 0.7), bridges);
+    const raked = ctx.granite().clone(); raked.color.set(0xe9e4da); raked.side = T.DoubleSide;
+    hk.shader(raked, "hd-raked", `float rw=max(fwidth(hkPos.y),1e-4),rh=abs(fract(hkPos.y/.4+.5)-.5)*.4,rx=(hkPos.x+mod(floor(hkPos.y/.4),2.)*.6)/1.2;
+      outgoingLight*=1.-.6*(1.-smoothstep(.004,.004+rw,min(rh,abs(fract(rx)-.5)*1.2)))*min(1.,.01/rw);`);
+    for (const [x0, x1, h, bow] of [[7.9, 2.5, 1.55, 0.5], [2.1, -6.4, 1.75, 0.9]]) {
+      const n = 36;
+      put(loft(Array.from({ length: n + 1 }, (_, i) => {
+        const f = i / n, a = x0 + (x1 - x0) * f, b = z - 0.2 + bow * Math.sin(f * Math.PI) * 0.6, e = Math.min(1, Math.min(f, 1 - f) * n / 5), top = h * (0.86 + 0.14 * Math.sqrt(1 - (1 - e) ** 2)), q = 0.32 / h;
+        return [[b - 0.1, 0.02], [b - 0.1 + top * q, top - 0.09], [b - 0.05 + top * q, top - 0.02], [b + 0.05 + top * q, top], [b + 0.5 + top * q, top], [b + 0.62 + top * q, top - 0.06], [b + 0.75, 0.02]].map(([c, y]) => [a, y, c]);
+      }), Array.from({ length: n + 1 }, (_, i) => Math.abs(x1 - x0) * i / n)), raked, bridges);
+      for (const a of [x0, x1]) put(new T.ShapeGeometry(new T.Shape([[0.1, 0.02], [-0.24, h * 0.86], [-0.78, h * 0.86], [-0.95, 0.02]].map(q => new T.Vector2(...q)))).rotateY(Math.PI / 2).translate(a, 0, z - 0.2), raked, bridges);
+    }
     many(new T.BoxGeometry(0.05, 1.12, 0.05), mint, [[-3.55, Y.deck + 0.56, z - half], [-3.55, Y.deck + 0.56, z], [-3.55, Y.deck + 0.56, z + half]], bridges);
     put(box(0.05, 0.05, half * 2, -3.55, Y.deck + 1.12, z), mint, bridges); put(box(0.05, 0.05, half * 2, -3.55, Y.deck + 0.3, z), mint, bridges);
     void top; void under;
@@ -116,28 +137,24 @@ window.buildTheHendersonBridges = function(ctx) {
   many(new T.CylinderGeometry(0.08, 0.08, 0.02, 12), m.glow, [5.3, 8.4, 11, 14].flatMap(x => [26.7, 28.2].map(z => [x, by[0] - 0.045, z])));
   for (const x of [7.75, 11.55]) for (const y of [7.2]) put(box(0.015, 3.72, 2.965, x, y, 27.45), low);
   for (const x of [7.3, 12.6]) put(new T.CylinderGeometry(0.46, 0.46, 4.6, 28).translate(x, 2.3, 27.4), plain(0x6f6d69, 0.55, 0.15));
-  // The passage from the walkway's mouth into the box.
-  for (const x of [12.2, 14.9]) put(box(0.18, 3.4, 4.4, x, 7.1, 24), taupe);
-  put(box(2.9, 0.4, 4.6, 13.55, 5.42, 24.1), low); put(box(2.9, 0.3, 4.6, 13.55, 8.85, 24.1), taupe);
+  // The neck from the walkway's mouth into the box: one tube with rounded arrises.
+  const neck = kitRound(3.1, 3.75, 0.16), bore = kitRound(2.5, 3.0, 0.1); neck.holes.push(new T.Path(bore.getPoints(4)));
+  put(new T.ExtrudeGeometry(neck, { depth: 5.2, bevelEnabled: false, curveSegments: 4 }).translate(13.5, 7.02, 20.9), taupe);
+  put(box(2.5, 0.03, 5.2, 13.5, 5.665, 23.5), m.deck);
   const lettering = (text, w, h, size, colour, paintMore) => hk.canvas(w, h, c => {
     c.clearRect(0, 0, w, h); c.fillStyle = colour; c.textAlign = "center"; c.textBaseline = "middle"; c.font = `400 ${size}px "Avenir Next", "Helvetica Neue", Arial, sans-serif`;
     if ("letterSpacing" in c) c.letterSpacing = Math.round(size * 0.045) + "px";
     c.fillText(text, w / 2, h / 2); if (paintMore) paintMore(c, w, h);
   });
-  const nameTex = lettering("The Henderson", 1024, 192, 132, "#fbf8f2");
-  const nameMat = new T.MeshStandardMaterial({ map: nameTex, transparent: true, depthWrite: false, emissive: 0xffffff, emissiveMap: nameTex, emissiveIntensity: 0.55, polygonOffset: true, polygonOffsetFactor: -2 });
-  const name1 = new T.Mesh(new T.PlaneGeometry(3.75, 0.7), nameMat); name1.position.set(9.0, 7.35, bz[1] + 0.045); podium.add(name1);
-  const name2 = new T.Mesh(new T.PlaneGeometry(2.2, 0.41), nameMat); name2.position.set(bx[0] - 0.045, 7.35, 27.45); name2.rotation.y = -Math.PI / 2; podium.add(name2);
+  // Letters with real thickness where the shared builder is loaded, else a painted plane.
+  const letters = shared.lettering ? null : lettering("The Henderson", 1024, 192, 132, "#fbf8f2");
+  const nameMat = letters && new T.MeshStandardMaterial({ map: letters, transparent: true, depthWrite: false, emissive: 0xffffff, emissiveMap: letters, emissiveIntensity: 0.55, polygonOffset: true, polygonOffsetFactor: -2 });
+  for (const [h, W, x, z, turn] of [[0.42, 3.75, 9.0, bz[1] + 0.035, 0], [0.25, 2.2, bx[0] - 0.035, 27.45, -Math.PI / 2]]) {
+    const sign = letters ? new T.Mesh(new T.PlaneGeometry(W, W * 0.1875).translate(0, h / 2, 0.01), nameMat) : shared.lettering(h, { color: 0xf6f3ec, glow: 0xfff4e0, depth: 0.03 });
+    sign.position.set(x, 7.35 - h / 2, z); sign.rotation.y = turn; podium.add(sign);
+  }
 
-  // ---- The portal leg at the north-east corner: it grows out of the walkway's belly (2025-05-14)
-  const leg = new T.Shape();
-  leg.moveTo(-0.95, 0.02); leg.lineTo(0.95, 0.02); leg.lineTo(0.95, 5.0); leg.quadraticCurveTo(0.95, 5.8, 0.2, 5.8);
-  leg.lineTo(-0.2, 5.8); leg.quadraticCurveTo(-0.95, 5.8, -0.95, 5.0); leg.closePath();
-  // The concave web that carries the leg into the belly.
-  const web = new T.Shape(); web.moveTo(-0.85, 2.9); web.bezierCurveTo(-0.95, 3.9, -1.5, 4.45, -2.7, 4.56); web.lineTo(-2.7, 4.62); web.lineTo(-0.85, 4.72); web.closePath();
-  const legTurn = -0.1, legAt = [-20.0, 21.12], legSteel = steel("leg", 2.05, [], { tint: [0.6, 0.595, 0.585], blur: 0.14 });
-  put(new T.ExtrudeGeometry(leg, { depth: 0.55, bevelEnabled: true, bevelSize: 0.2, bevelThickness: 0.28, bevelSegments: 5, curveSegments: 10 }).translate(0, 0, -0.27).rotateY(legTurn).translate(legAt[0], 0, legAt[1]), legSteel);
-  put(new T.ExtrudeGeometry(web, { depth: 0.7, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.08, bevelSegments: 3, curveSegments: 12 }).translate(0, 0, -1.0).rotateY(legTurn).translate(legAt[0], 0, legAt[1]), legSteel);
+  // ---- Way signs etched into the leg of the portal, which is part of the walkway's skin (podium.js)
   const icons = hk.canvas(512, 1024, (c, w, h) => {
     c.clearRect(0, 0, w, h); c.strokeStyle = c.fillStyle = "rgba(244,244,240,.95)"; c.lineWidth = 11; c.lineJoin = c.lineCap = "round";
     const arrow = (x, y, s, flip = 1) => { c.beginPath(); c.moveTo(x, y + 74 * s * flip); c.lineTo(x, y - 74 * s * flip); c.moveTo(x - 46 * s, y - 26 * s * flip); c.lineTo(x, y - 74 * s * flip); c.lineTo(x + 46 * s, y - 26 * s * flip); c.stroke(); };
@@ -151,35 +168,52 @@ window.buildTheHendersonBridges = function(ctx) {
     c.globalAlpha = 0.22; c.lineWidth = 16; c.beginPath(); c.arc(130, 130, 72, 0, 7); c.stroke(); c.beginPath(); c.moveTo(130, 330); c.lineTo(214, 470); c.lineTo(46, 470); c.closePath(); c.stroke();
   });
   const iconMat = new T.MeshBasicMaterial({ map: icons, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
-  const iconMesh = new T.Mesh(new T.PlaneGeometry(1.25, 2.5).translate(0.02, 2.15, 0.575).rotateY(legTurn).translate(legAt[0], 0, legAt[1]), iconMat); podium.add(iconMesh);
-  // Behind it: the dark glazed entrance to the lifts and car park under a polished rounded hood.
-  const night = steel("night", 1.4, [], { tint: [0.16, 0.17, 0.18], blur: 0.05 });
-  put(loft([[-20.4, 17.9], [-13.4, 17.6]].map(([x, z]) => [[x, 4.5, z], [x, 0.02, z]]), [0, 7]), night);
-  put(loft(path([[-22.4, 18.7], [-19, 18.6], [-15.5, 18.3], [-13, 18.1]], 0.4).map(p => Array.from({ length: 13 }, (_, k) => { const a = k / 12 * Math.PI * 2; return [p.x + p.nx * Math.cos(a) * 0.62, 3.95 + Math.sin(a) * 0.5, p.z + p.nz * Math.cos(a) * 0.62]; }))), m.lip);
-  const board = lettering("The Henderson", 512, 1024, 44, "#ece6d8", (c, w) => { c.clearRect(0, 0, w, 400); c.font = "400 30px 'PingFang TC', sans-serif"; ["停車場  Car Park", "寫字樓大堂  Office Lobby", "行人天橋  Footbridge"].forEach((t, i) => { c.fillText(t, w / 2, 660 + i * 92); }); });
-  const boardMesh = new T.Mesh(new T.PlaneGeometry(1.1, 2.2), new T.MeshBasicMaterial({ map: board, transparent: true, depthWrite: false })); boardMesh.position.set(-18.4, 1.6, 17.95); podium.add(boardMesh);
-  // The cluster of small steel discs hanging in a drift below the belly.
+  const foot = rings.north.line.reduce((a, b) => Math.abs(b.x + 18.2) < Math.abs(a.x + 18.2) ? b : a), side = rings.north.half(foot.s) + 0.02;
+  const iconMesh = new T.Mesh(new T.PlaneGeometry(1.25, 2.5), iconMat); iconMesh.position.set(foot.x + foot.nx * side, 2.15, foot.z + foot.nz * side); iconMesh.rotation.y = Math.atan2(foot.nx, foot.nz); podium.add(iconMesh);
+  // Behind it: the black glass entrance to the lifts and the car park, a solid block with rounded corners under a
+  // polished rounded hood. It closes the corner between the green wall and the lobby.
+  const night = steel("night", 1.4, [], { tint: [0.13, 0.135, 0.145], blur: 0.05 });
+  const slab = (w, d, r, y0, y1, bevel, material, x = -17.05, z = 15.35) => put(new T.ExtrudeGeometry(kitRound(w - bevel * 2, d - bevel * 2, Math.max(0.05, r - bevel)), { depth: y1 - y0 - bevel * 2, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 8, curveSegments: 12 }).rotateX(-Math.PI / 2).translate(x, y0 + bevel, z), material);
+  slab(6.3, 4.9, 0.55, 0.02, 3.6, 0, night); 
   {
-    const r = hk.rng(1408), discs = [], stems = [];
-    for (let i = 0; i < 17; i++) for (let j = 0; j < 5; j++) {
-      const x = -22.4 - i * 0.44 - (j % 2) * 0.22, z = 20.35 - j * 0.42 + 0.42 * Math.sin(i * 0.42) + (r() - 0.5) * 0.12;
-      if (z > 20.7 || z < 18.1 || (i > 12 && j > 16 - i)) continue;
-      const drop = 0.3 + 0.16 * Math.sin(i * 0.55 + j) + r() * 0.1;
-      discs.push([x, 4.5 - drop, z, 0, 1, (r() - 0.5) * 0.16]); stems.push([x, 4.5 - drop / 2, z, 0, drop]);
-      if (r() < 0.5) discs.push([x + 0.05, 4.5 - drop * 0.45, z + 0.04]);
+    const rows = Array.from({ length: 65 }, (_, i) => {
+      const t = Math.min(3.9999, i / 16), q = Math.floor(t), a = t * Math.PI / 2, sx = q === 0 || q === 3 ? 1 : -1, sz = q < 2 ? 1 : -1;
+      return [[-1.6, 0], [0, 0], ...Array.from({ length: 15 }, (_, k) => { const b = Math.PI * k / 14; return [0.52 * Math.sin(b), 0.52 * (1 - Math.cos(b))]; }), [-1.6, 1.04]].map(([o, y]) => [-17.05 + sx * 2.35 + Math.cos(a) * Math.max(0.02, 0.6 + o), 4.6 - y, 15.35 + sz * 1.7 + Math.sin(a) * Math.max(0.02, 0.6 + o)]);
+    });
+    put(loft(rows), m.lip); put(box(5.6, 0.04, 4.2, -17.05, 4.58, 15.35), m.lip);
+  }
+  for (const x of [-19.2, -17.9, -16.6, -15.3]) put(box(0.05, 3.3, 0.04, x, 1.7, 17.815), m.dark);
+  put(box(0.03, 1.1, 0.05, -16.72, 1.25, 17.86), m.bronze); put(box(0.03, 1.1, 0.05, -16.48, 1.25, 17.86), m.bronze);
+  many(new T.BoxGeometry(0.75, 0.02, 0.09), m.glow, [[-18.6, 4.49, 18.6], [-15.6, 4.49, 18.6]]);
+  const board = lettering("The Henderson", 512, 1024, 44, "#ece6d8", (c, w) => { c.clearRect(0, 0, w, 400); c.font = "400 30px 'PingFang TC', sans-serif"; ["停車場  Car Park", "寫字樓大堂  Office Lobby", "行人天橋  Footbridge"].forEach((t, i) => { c.fillText(t, w / 2, 660 + i * 92); }); });
+  const boardMesh = new T.Mesh(new T.PlaneGeometry(1.1, 2.2), new T.MeshBasicMaterial({ map: board, transparent: true, depthWrite: false })); boardMesh.position.set(-18.55, 1.6, 17.86); podium.add(boardMesh);
+  // Small champagne discs in diagonal rows, two on each silver bar, close below the belly (2025-05-14).
+  {
+    const discs = [], stems = [], ribbed = hk.canvas(128, 128, c => {
+      c.fillStyle = "#e6ddcc"; c.fillRect(0, 0, 128, 128);
+      for (let q = 6; q < 64; q += 6) { c.strokeStyle = "rgba(96,84,66,.5)"; c.lineWidth = 2; c.beginPath(); c.arc(64, 64, q, 0, 7); c.stroke(); }
+    });
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) {
+      const x = -21.6 - i * 0.68 - j * 0.3, z = 20.75 - j * 0.42 + 0.12 * Math.sin(i * 0.9);
+      if (z < 17.95 || (i > 6 && j < i - 6) || (i < 1 && j > 4)) continue;
+      stems.push([x, 4.27, z]); discs.push([x - 0.15, 4.12, z], [x + 0.15, 4.42, z]);
     }
-    many(new T.CylinderGeometry(0.155, 0.145, 0.035, 18), plain(0xd8d3c8, 0.45, 0.1, { emissive: 0x6a6459, emissiveIntensity: 0.5 }), discs, bridges); many(new T.CylinderGeometry(0.018, 0.018, 1, 6), m.dark, stems, bridges);
+    many(new T.CylinderGeometry(0.155, 0.155, 0.02, 18), plain(0xf2ecdf, 0.35, 0.35, { map: ribbed, emissive: 0x7c7260, emissiveIntensity: 0.75 }), discs, bridges, true);
+    many(new T.BoxGeometry(0.035, 0.44, 0.014).rotateZ(-Math.PI / 4), plain(0xb9bcbe, 0.35, 0.6), stems, bridges);
+    many(new T.CylinderGeometry(0.012, 0.012, 0.26, 6), plain(0xb9bcbe, 0.35, 0.6), stems.map(([x, , z]) => [x, 4.4, z]), bridges);
   }
   // Low stainless canopy over the steps beside the north-east column (2025-08-27, two views).
   {
     const line = path([[-17.6, 24.2], [-14, 24.4], [-11.4, 24.6], [-10.5, 24.65]], 0.35), end = line.at(-1).s;
-    const row = (p, x, z, tx, tz, y, nose) => Array.from({ length: 17 }, (_, k) => { const a = k / 16 * Math.PI * 2, e = 0.6, c = Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** e, s = Math.sign(Math.sin(a)) * Math.abs(Math.sin(a)) ** e; return [x + p.nx * c * 1.05 + tx * s * 0.2, y + s * nose, z + p.nz * c * 1.05 + tz * s * 0.2]; });
+    const row = (p, x, z, tx, tz, y, nose) => Array.from({ length: 29 }, (_, k) => { const a = k / 28 * Math.PI * 2, e = 0.6, c = Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** e, s = Math.sign(Math.sin(a)) * Math.abs(Math.sin(a)) ** e; return [x + p.nx * c * 1.05 + tx * s * 0.2, y + s * nose, z + p.nz * c * 1.05 + tz * s * 0.2]; });
     const rows = line.filter(p => p.s < end - 0.75).map(p => row(p, p.x, p.z, 0, 0, 2.45, 0.2)), q = line.at(-1);
     for (let i = 0; i <= 8; i++) { const a = i / 8 * Math.PI / 2, x = q.x - 0.7 + Math.sin(a) * 0.7, y = 2.45 - 0.7 + Math.cos(a) * 0.7; rows.push(row(q, x, q.z, Math.sin(a), 0, y, 0.2 * Math.cos(a) + 0.02)); }
     rows.push(row(q, q.x, q.z, 1, 0, 0.04, 0.02));
+    const open = rows[0], mid = [open[0][0], 2.45, 24.2]; // rounded eastern end
+    for (let i = 1; i <= 8; i++) { const a = i / 8 * Math.PI / 2, f = Math.cos(a), e = 0.85 + 0.15 * f; rows.unshift(open.map(([x, y, z]) => [x - 0.3 * Math.sin(a), mid[1] + (y - mid[1]) * f, mid[2] + (z - mid[2]) * (i === 8 ? 0.8 : e)])); }
     put(loft(rows), m.lip);
-    put(loft([-17.3, -11.2].map(x => [[x, 2.35, 23.45], [x, 0.02, 23.45]]), [0, 6.1]), night);
+    put(box(6.1, 2.35, 0.32, -14.25, 1.19, 23.45), night);
     for (const z of [23.7, 25.2]) { put(bar([[-17.8, 0.95, z], [-15.6, 0.95, z], [-13, 0.95, z]], 0.028), m.bronze); for (const x of [-17.7, -15.6, -13.2]) put(box(0.04, 0.95, 0.04, x, 0.49, z), m.bronze); }
   }
-  return { setNight(isNight) { nameMat.emissiveIntensity = isNight ? 1.5 : 0.55; } };
+  return { setNight(isNight) { if (nameMat) nameMat.emissiveIntensity = isNight ? 1.5 : 0.55; } };
 };

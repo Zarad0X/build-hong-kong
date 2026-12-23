@@ -1,4 +1,4 @@
-// Close-up & viewer details + all 6 Blender 5.2.6 sculpted assets for Langham Place (朗豪坊).
+// Close-up & viewer details + all 7 Blender 5.2.6 sculpted assets for Langham Place (朗豪坊).
 // Loaded ONLY for "mapExterior" and single-building viewer (NEVER in distant "map").
 // Identical geometry & instance counts in mapExterior and viewer.
 window.langhamPlaceDetails=(kit,S)=>{
@@ -7,7 +7,8 @@ window.langhamPlaceDetails=(kit,S)=>{
     OT,CD,BRIDGES,
     officeGlass,officeColumn,darkMetal,crownMetal,bronzeTrim,
     brazilGranite,graniteAccent,mallVaultMat,cordisWhite,cordisSilver,
-    cordisPanelMat,cordisTravertine,bronzeSculpt,goldMonogram,
+    cordisPanelMat,cordisTravertine,gardenConcreteMat,gardenRetainingMat,gardenPlazaMat,
+    skybridgeGlass,bronzeSculpt,goldMonogram,
     crownRimGlow,officeNightWin,warmShopGlow,ledScreenMat,xpressLed,uplightGlow
   }=S;
 
@@ -150,6 +151,345 @@ window.langhamPlaceDetails=(kit,S)=>{
     m1.rotation.y=-Math.PI/4;
     m1.scale.set(1.14,1.14,1.35);
     base.add(m1);
+  }
+  // Subtle smoked dark-gold vertical restaurant banners ('八月花 / JASMINE') glowing softly behind near-black Argyle glass (25_argyle_2021_08.jpg!)
+  for(const uOff of [-5.8,5.8]){
+    const bx=-32.02+uOff*0.7071, bz=72.22+uOff*0.7071;
+    signPlane(base,1.10,2.75,bx,12.75,bz,-Math.PI/4,(ctx,W,H)=>{
+      ctx.fillStyle="#7b6748"; ctx.fillRect(0,0,W,H);
+      ctx.strokeStyle="#201a12"; ctx.lineWidth=10; ctx.strokeRect(8,8,W-16,H-16);
+      ctx.fillStyle="#1e1710"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.font="600 68px 'Noto Sans CJK TC', serif";
+      ctx.fillText("八",W/2,H*0.24); ctx.fillText("月",W/2,H*0.44); ctx.fillText("花",W/2,H*0.64);
+      ctx.font="500 22px 'Liberation Sans', sans-serif";
+      ctx.fillText("JASMINE",W/2,H*0.84,W*0.80);
+    },192,480,0.16,true);
+  }
+
+  // (G) lpGardenStair x 1: Iconic Curved Concrete Spiral Staircase + Curved Tempered Glass Balustrades & Stainless Handrails!
+  //     (Langham Place Public Open Space / 山東街休憩處 — verified intact 2013, 2022 & 2026-06-25!)
+  const gsX=29.2, gsZ=-61.5;
+  if(window.lpGardenStair){
+    const stair=new T.Mesh(window.lpGardenStair(T),gardenConcreteMat);
+    stair.position.set(gsX,0.0,gsZ);
+    base.add(stair);
+  }
+  // Curved clear-glass balustrades, stainless spider posts & continuous handrail tracing BOTH spiral curbs + S-curve upper landing!
+  {
+    const railGlass=new T.MeshStandardMaterial({
+      color:0xa8ccd0, roughness:0.10, metalness:0.18, transparent:true, opacity:0.34, side:T.DoubleSide, depthWrite:false
+    });
+    const R_IN=1.15, R_OUT=3.15, H_TOP=4.65, CURB_H=0.24, RAIL_H=1.06;
+    const A_START=-160*Math.PI/180, A_SPAN=430*Math.PI/180, SEGS=56;
+    const gPos=[], gNor=[], gIdx=[];
+    let gv=0;
+    const pushPanel=(p0,p1,h)=>{
+      const dx=p1[0]-p0[0], dz=p1[2]-p0[2], l=Math.hypot(dx,dz)||1;
+      const nx=-dz/l, nz=dx/l;
+      const i0=gv++; gPos.push(p0[0],p0[1],p0[2]); gNor.push(nx,0,nz);
+      const i1=gv++; gPos.push(p1[0],p1[1],p1[2]); gNor.push(nx,0,nz);
+      const i2=gv++; gPos.push(p1[0],p1[1]+h,p1[2]); gNor.push(nx,0,nz);
+      const i3=gv++; gPos.push(p0[0],p0[1]+h,p0[2]); gNor.push(nx,0,nz);
+      gIdx.push(i0,i1,i2,i0,i2,i3);
+    };
+    const addRailCurve=(pts,postEvery)=>{
+      for(let i=0;i<pts.length-1;i++){
+        const a=pts[i], b=pts[i+1];
+        pushPanel(a,b,RAIL_H);
+        beam(base,officeColumn,[a[0],a[1]+RAIL_H,a[2]],[b[0],b[1]+RAIL_H,b[2]],0.055,0.055);
+        if(i%postEvery===0) tube(base,officeColumn,a[0],a[1]+RAIL_H*0.5,a[2],0.032,RAIL_H,0.032,6);
+      }
+      const last=pts[pts.length-1];
+      tube(base,officeColumn,last[0],last[1]+RAIL_H*0.5,last[2],0.032,RAIL_H,0.032,6);
+    };
+    for(const rad of [R_OUT-0.08, R_IN+0.08]){
+      const pts=[];
+      for(let i=0;i<=SEGS;i++){
+        const u=i/SEGS, a=A_START+A_SPAN*u;
+        // Blender (X,Y,Z) -> Three.js (gsX + bx, bz, gsZ - by)
+        pts.push([gsX+rad*Math.cos(a), H_TOP*u+CURB_H, gsZ-rad*Math.sin(a)]);
+      }
+      addRailCurve(pts,4);
+    }
+    // S-curve upper landing glass balustrades & stainless rails
+    const rMid=0.5*(R_IN+R_OUT), halfW=0.5*(R_OUT-R_IN)-0.08, L_SEGS=14;
+    const cPts=[];
+    for(let k=0;k<=L_SEGS;k++){
+      const t=k/L_SEGS;
+      cPts.push([5.4*t, -rMid*0.5*(1+Math.cos(t*Math.PI))]);
+    }
+    for(const side of [-1,1]){
+      const pts=[];
+      for(let k=0;k<=L_SEGS;k++){
+        const p=cPts[k], prev=cPts[Math.max(0,k-1)], next=cPts[Math.min(L_SEGS,k+1)];
+        const tx=next[0]-prev[0], ty=next[1]-prev[1], tl=Math.hypot(tx,ty)||1;
+        const nx=-ty/tl, ny=tx/tl;
+        const bx=p[0]+side*nx*halfW, by=p[1]+side*ny*halfW;
+        pts.push([gsX+bx, H_TOP+CURB_H, gsZ-by]);
+      }
+      addRailCurve(pts,3);
+    }
+    const gGeo=new T.BufferGeometry();
+    gGeo.setAttribute("position",new T.Float32BufferAttribute(gPos,3));
+    gGeo.setAttribute("normal",new T.Float32BufferAttribute(gNor,3));
+    gGeo.setIndex(gIdx);
+    gGeo.computeBoundingBox(); gGeo.computeBoundingSphere();
+    base.add(new T.Mesh(gGeo,railGlass));
+    // Lower-left retaining wall footpath glass balustrade (visible left of 27_garden_2026_a.jpg!)
+    box(base,railGlass,33.3,0.62,-69.2,0.06,1.10,5.2);
+    box(base,officeColumn,33.3,1.18,-69.2,0.06,0.06,5.2);
+    for(const gz of [-71.6,-69.9,-68.2,-66.7]) tube(base,officeColumn,33.3,0.62,gz,0.032,1.12,0.032,6);
+  }
+
+  // =========================================================================
+  // 1B. CORDIS SOUTH GARDEN CLOSE-UP DETAILS (24_open_space_2013.jpg, 27, 29, 32!)
+  //     Wooden playground structure, timber benches, warm bollards, silver railing, red HK street sign & porte-cochère cars!
+  // =========================================================================
+  {
+    const timberMat=mat(0x8e6b48,.76,.04);
+    const gazeboRoof=mat(0xd8ccb8,.78,.02);
+    const slideMat=mat(0xb86246,.38,.12);
+    const bollardGlow=mat(0xffe6b0,.25,0,{emissive:0xffb84d,emissiveIntensity:0.95});
+    // (a) Wooden Multi-Tower Children's Playground Structure on turquoise deck (y=4.74 m, 24_open_space_2013.jpg!)
+    const py=4.74;
+    // Gazebo tower (east)
+    for(const [dx,dz] of [[-0.9,-0.9],[0.9,-0.9],[-0.9,0.9],[0.9,0.9]]){
+      box(base,timberMat,24.2+dx,py+1.55,-49.6+dz,0.14,3.10,0.14);
+    }
+    box(base,timberMat,24.2,py+1.20,-49.6,1.95,0.14,1.95);
+    box(base,timberMat,24.2,py+1.75,-50.5,1.95,0.85,0.08);
+    box(base,timberMat,24.2,py+1.75,-48.7,1.95,0.85,0.08);
+    const capGeo=new T.ConeGeometry(1.75,1.05,4);
+    const capM=new T.Mesh(capGeo,gazeboRoof);
+    capM.position.set(24.2,py+3.55,-49.6); capM.rotation.y=Math.PI/4; base.add(capM);
+    // Timber climbing bridge + second tower + angled slide chute (west)
+    box(base,timberMat,26.6,py+1.28,-50.1,2.95,0.16,1.18,-0.16);
+    box(base,timberMat,26.6,py+1.78,-50.65,2.95,0.72,0.08,-0.16);
+    box(base,timberMat,26.6,py+1.78,-49.55,2.95,0.72,0.08,-0.16);
+    for(const [dx,dz] of [[-0.75,-0.75],[0.75,-0.75],[-0.75,0.75],[0.75,0.75]]){
+      box(base,timberMat,28.8+dx,py+1.15,-50.5+dz,0.14,2.30,0.14);
+    }
+    box(base,timberMat,28.8,py+1.25,-50.5,1.65,0.14,1.65);
+    beam(base,slideMat,[29.5,py+1.22,-50.5],[31.2,py+0.12,-51.4],0.68,0.16);
+    // Two playful white palm-leaf shade posts beside playground structure (24_open_space_2013.jpg!)
+    for(const [sx,sz] of [[25.8,-48.2],[28.4,-48.6]]){
+      tube(base,cordisWhite,sx,py+1.35,sz,0.07,2.70,0.07,8);
+      for(let a=0;a<5;a++){
+        const ang=a*Math.PI*2/5;
+        beam(base,cordisWhite,[sx,py+2.68,sz],[sx+Math.cos(ang)*0.85,py+2.48,sz+Math.sin(ang)*0.85],0.22,0.05);
+      }
+    }
+    // (b) 6 Timber-Slat & Dark-Steel Park Benches along lawn & upper terrace (27 & 32_garden_2022_29.jpg!)
+    for(const [bx,by,bz,ry] of [
+      [25.8,0.09,-69.8, 0.0],
+      [26.0,0.09,-73.2, 0.0],
+      [22.0,0.09,-76.4, Math.PI/2],
+      [27.2,0.09,-76.4, Math.PI/2],
+      [37.2,4.72,-61.5, Math.PI/2],
+      [38.0,4.72,-51.0, 0.0]
+    ]){
+      const gB=new T.Group(); gB.position.set(bx,by,bz); gB.rotation.y=ry;
+      box(gB,darkMetal,0,0.22,-0.78,0.52,0.44,0.08);
+      box(gB,darkMetal,0,0.22, 0.78,0.52,0.44,0.08);
+      box(gB,timberMat,0,0.46,0,0.54,0.07,1.82);
+      box(gB,timberMat,-0.22,0.74,0,0.07,0.42,1.82);
+      ground.add(gB);
+    }
+    // (c) 12 Warm Glowing Low Garden Bollard Lamps (27_garden_2026_a.jpg & 32_garden_2022_29.jpg!)
+    for(const [lx,ly,lz] of [
+      [24.9,0.09,-58.6],[24.9,0.09,-62.4],[24.9,0.09,-66.2],[25.6,0.09,-71.4],
+      [21.2,0.09,-75.6],[26.8,0.09,-75.6],[29.5,0.09,-75.6],[32.8,0.09,-68.5],
+      [32.8,0.09,-70.8],[19.0,0.09,-66.0],[35.6,4.72,-58.2],[35.6,4.72,-64.8]
+    ]){
+      tube(ground,darkMetal,lx,ly+0.34,lz,0.07,0.68,0.07,8);
+      tube(ground,bollardGlow,lx,ly+0.68,lz,0.068,0.16,0.068,8);
+      tube(ground,darkMetal,lx,ly+0.78,lz,0.085,0.05,0.085,8);
+    }
+    // (d) Shanghai St Low Silver Metal Park Railing & Iconic Red HK Directional Street Sign (29_garden_2022_25.jpg!)
+    for(let z=-91.5;z<=-57.0;z+=2.4) tube(ground,cordisSilver,18.05,0.44,z,0.025,0.88,0.025,6);
+    box(ground,cordisSilver,18.05,0.84,-74.25,0.04,0.04,34.8);
+    box(ground,cordisSilver,18.05,0.46,-74.25,0.03,0.03,34.8);
+    tube(ground,darkMetal,17.35,1.42,-67.8,0.045,2.84,0.045,8);
+    signPlane(ground,1.25,0.44,17.35,2.52,-67.18,Math.PI/2,(ctx,W,H)=>{
+      ctx.fillStyle="#b8243c"; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle="#f4f2ee"; ctx.fillRect(0,H*0.5-2,W,4);
+      ctx.textAlign="left"; ctx.textBaseline="middle";
+      ctx.font="700 42px 'Noto Sans CJK TC', sans-serif";
+      ctx.fillText("西洋菜南街",24,H*0.21); ctx.fillText("通菜街(女人街)",24,H*0.71);
+      ctx.font="500 24px 'Liberation Sans', sans-serif";
+      ctx.fillText("Sai Yeung Choi Street South",24,H*0.40,W*0.76);
+      ctx.fillText("Tung Choi Street (Ladies Market)",24,H*0.90,W*0.76);
+      ctx.font="700 56px 'Liberation Sans', sans-serif"; ctx.textAlign="right";
+      ctx.fillText("→",W-20,H*0.28); ctx.fillText("→",W-20,H*0.78);
+    },512,184,0.12,true);
+    // (e) Two sleek dark sedans parked inside the warm-lit Cordis porte-cochère (27_garden_2026_a.jpg!)
+    const carBody=metal(0x16191e,.22), carGlass=metal(0x1a2630,.12);
+    for(const [cx,cz] of [[23.2,-49.6],[29.6,-48.8]]){
+      box(ground,carBody,cx,0.52,cz,4.55,0.68,1.82);
+      box(ground,carGlass,cx-0.18,1.06,cz,2.35,0.48,1.58);
+      for(const [wx,wz] of [[-1.35,-0.88],[1.35,-0.88],[-1.35,0.88],[1.35,0.88]]){
+        tube(ground,darkMetal,cx+wx,0.34,cz+wz,0.34,0.22,0.34,10);
+      }
+    }
+  }
+
+  // =========================================================================
+  // 1C. 28 UNIQUE 3D SHALLOW-RECESSED SHOPFRONT ALCOVES (Shanghai St & Portland St!)
+  //     REAL 1.15 m physical depth + 7 distinct 3D interior furniture archetypes + 8-bay non-repeating murals!
+  //     ZERO adjacent duplicate bays, ZERO invented brand names (verified LANGHAM BEAUTY / LANGHAM PLACE only!)
+  // =========================================================================
+  {
+    const shopOrder=[0,1,2,3,4,5,6,7,2,5,0,4,7,1]; // 14 bays — ZERO adjacent or nearby repeats!
+    const shopMats=[];
+    const buildBackMat=(idx)=>{
+      const map=hk.canvas(512,384,(c,W,H)=>{
+        if(idx===0){ // Bright cream LANGHAM BEAUTY cosmetics wall
+          const g=c.createLinearGradient(0,0,0,H); g.addColorStop(0,"#f4ebe0"); g.addColorStop(1,"#dfd1be");
+          c.fillStyle=g; c.fillRect(0,0,W,H);
+          c.fillStyle="#2c2420"; c.fillRect(28,36,W-56,H*0.18);
+          c.fillStyle="#f6ead6"; c.font="600 34px 'Liberation Sans', sans-serif"; c.textAlign="center"; c.textBaseline="middle";
+          c.fillText("LANGHAM BEAUTY",W/2,36+H*0.09);
+          for(let i=0;i<3;i++){
+            c.fillStyle="#fff8ee"; c.fillRect(36+i*152,130,132,200);
+            c.strokeStyle="#c4a984"; c.lineWidth=4; c.strokeRect(36+i*152,130,132,200);
+          }
+        }else if(idx===1){ // Warm dark walnut & champagne fashion boutique
+          c.fillStyle="#3a281d"; c.fillRect(0,0,W,H);
+          for(let x=0;x<W;x+=28){ c.fillStyle="rgba(22,14,10,0.24)"; c.fillRect(x,0,4,H); }
+          c.fillStyle="#ecdcc4"; c.fillRect(46,56,164,250);
+          c.fillStyle="#d4b892"; c.fillRect(268,48,196,268);
+          c.fillStyle="#4c382a"; c.fillRect(282,64,168,236);
+          c.fillStyle="#ffdfb0"; c.fillRect(298,82,136,160);
+        }else if(idx===2){ // Bright illuminated marble mall entrance vestibule (LANGHAM PLACE)
+          const g=c.createLinearGradient(0,0,0,H); g.addColorStop(0,"#2a2420"); g.addColorStop(0.22,"#f2d5a4"); g.addColorStop(1,"#c8ae86");
+          c.fillStyle=g; c.fillRect(0,0,W,H);
+          c.fillStyle="#fff6e0"; c.fillRect(92,58,W-184,H-82);
+          c.fillStyle="#24201c"; c.fillRect(116,24,W-232,42);
+          c.fillStyle="#f2e4c8"; c.font="600 26px 'Liberation Sans', sans-serif"; c.textAlign="center"; c.textBaseline="middle";
+          c.fillText("LANGHAM PLACE",W/2,45);
+        }else if(idx===3){ // Dark charcoal & champagne-gold jewellery vitrine wall
+          c.fillStyle="#1a1c20"; c.fillRect(0,0,W,H);
+          for(let x=12;x<W;x+=16){ c.fillStyle="rgba(180,152,102,0.16)"; c.fillRect(x,20,3,H-40); }
+          c.fillStyle="#26282e"; c.fillRect(58,64,158,244); c.fillRect(296,64,158,244);
+          c.strokeStyle="#cfa968"; c.lineWidth=6; c.strokeRect(58,64,158,244); c.strokeRect(296,64,158,244);
+          c.fillStyle="#fff0d2"; c.fillRect(88,120,98,118); c.fillRect(326,120,98,118);
+        }else if(idx===4){ // Minimalist warm terracotta & oak café / lifestyle interior
+          c.fillStyle="#b87654"; c.fillRect(0,0,W,H);
+          c.fillStyle="#e8d8c2"; c.fillRect(0,H*0.56,W,H*0.44);
+          for(let x=24;x<W;x+=20){ c.fillStyle="#8a563a"; c.fillRect(x,28,8,H*0.48); }
+          c.fillStyle="#fff4dc"; c.beginPath(); c.arc(140,120,34,0,Math.PI*2); c.arc(372,120,34,0,Math.PI*2); c.fill();
+        }else if(idx===5){ // Cool architectural concrete & linear LED sportswear display wall
+          c.fillStyle="#4e545c"; c.fillRect(0,0,W,H);
+          c.fillStyle="#d8e6f2"; c.fillRect(30,32,W-60,12);
+          for(let r=0;r<4;r++){
+            c.fillStyle="#22262c"; c.fillRect(42,96+r*62,W-84,8);
+            for(let k=0;k<5;k++){
+              c.fillStyle=(r+k)%2===0?"#e4e8ec":"#c45646";
+              c.fillRect(62+k*82,70+r*62,54,24);
+            }
+          }
+        }else if(idx===6){ // Deep emerald-teal & brass apothecary / optical wall
+          c.fillStyle="#1f3b3c"; c.fillRect(0,0,W,H);
+          c.strokeStyle="#c6a264"; c.lineWidth=6;
+          for(const ax of [128,384]){
+            c.fillStyle="#f4e6cc";
+            c.beginPath(); c.arc(ax,124,78,Math.PI,0); c.lineTo(ax+78,318); c.lineTo(ax-78,318); c.closePath(); c.fill(); c.stroke();
+          }
+        }else{ // Warm gallery limestone & bold red-ochre geometric artwork interior
+          c.fillStyle="#ddd4c6"; c.fillRect(0,0,W,H);
+          c.fillStyle="#9c3234"; c.fillRect(46,48,180,264);
+          c.fillStyle="#28384a"; c.fillRect(268,66,198,148);
+          c.fillStyle="#e4b862"; c.beginPath(); c.arc(367,264,46,0,Math.PI*2); c.fill();
+        }
+      });
+      return new T.MeshStandardMaterial({
+        color:0xffffff, map, roughness:0.52, metalness:0.06,
+        emissive:idx===5?0xdceaff:0xffe0aa, emissiveMap:map, emissiveIntensity:0.50
+      });
+    };
+    for(let i=0;i<8;i++) shopMats.push(buildBackMat(i));
+    const sideWalls=[mat(0xd8ccb8,.75,.04),mat(0x3a2c24,.72,.04),mat(0x282b30,.68,.06),mat(0x263e3c,.72,.04),mat(0x5c6066,.74,.05)];
+    const brassProp=metal(0xc8a464,.26);
+    const oakProp=mat(0xa88258,.72,.04);
+    const whiteProp=mat(0xeae6de,.54,.04);
+    const spotMat=mat(0xfff5dc,.30,0,{emissive:0xffde98,emissiveIntensity:0.95});
+    const shopFloors=[mat(0x9a8c7a,.65,.04),mat(0x463a32,.68,.04),mat(0xc8bca8,.55,.04),mat(0x383c42,.64,.05)];
+
+    const populateArcade=(sideSign)=>{
+      // sideSign = +1 -> Shanghai St (glass at X=-9.12, alcove extends inward to X=-10.35)
+      // sideSign = -1 -> Portland St (glass at X=-37.38, alcove extends inward to X=-36.15)
+      const xGlass=sideSign>0?-9.18:-37.32;
+      const xBack =sideSign>0?-10.38:-36.12;
+      const xMid  =0.5*(xGlass+xBack);
+      const depth =Math.abs(xGlass-xBack);
+      const backRot=sideSign>0?Math.PI/2:-Math.PI/2;
+      for(let b=0;b<14;b++){
+        const zc=-52.5+b*7.0;
+        const arch=shopOrder[(b+(sideSign<0?3:0))%shopOrder.length];
+        const swMat=sideWalls[arch%sideWalls.length];
+        // Physical recessed floor, backwall mural, left/right 3D return walls & ceiling recessed spotlights!
+        box(base,shopFloors[arch%shopFloors.length],xMid,0.08,zc,depth,0.16,6.50);
+        box(base,swMat,xMid,2.15,zc-3.22,depth,4.15,0.14);
+        box(base,swMat,xMid,2.15,zc+3.22,depth,4.15,0.14);
+        const bm=new T.Mesh(new T.PlaneGeometry(6.36,4.05),shopMats[arch]);
+        bm.position.set(xBack+sideSign*0.04,2.16,zc); bm.rotation.y=backRot; base.add(bm);
+        // 3 physical recessed warm ceiling spotlights inside every alcove
+        for(const dz of [-1.9,0.0,1.9]) tube(base,spotMat,xMid+sideSign*0.18,4.24,zc+dz,0.13,0.04,0.13,8);
+        // Distinct 3D physical interior furniture & doorway framing per archetype (ZERO flat copy-paste!)
+        const xFront=xGlass-sideSign*0.42, xDeep=xBack+sideSign*0.36;
+        if(arch===0){ // Bright Cosmetics Island Counter + 3D backlit shelf ledges
+          box(base,whiteProp,xFront,0.52,zc-0.4,0.58,0.92,2.80);
+          box(base,brassProp,xFront,1.00,zc-0.4,0.62,0.06,2.84);
+          for(let k=-2;k<=2;k++) tube(base,brassProp,xFront,1.16,zc-0.4+k*0.48,0.06,0.26,0.06,6);
+          for(const sy of [1.4,2.1,2.8]) box(base,whiteProp,xDeep,sy,zc+1.6,0.34,0.07,2.10);
+        }else if(arch===1){ // Fashion Stepped Display Plinths + Sculptural Torso Mannequins
+          for(const [dz,ph] of [[-1.5,0.55],[0.0,0.82],[1.5,0.55]]){
+            box(base,oakProp,xFront,ph*0.5+0.08,zc+dz,0.68,ph,0.88);
+            tube(base,whiteProp,xFront,ph+0.68,zc+dz,0.14,0.95,0.12,8);
+            oval(base,whiteProp,xFront,ph+1.30,zc+dz,0.11,0.14,0.11);
+          }
+        }else if(arch===2){ // Recessed Walk-In Double Glass Entrance Vestibule + Directory Totem
+          box(base,officeColumn,xGlass-sideSign*0.14,2.15,zc-1.35,0.14,4.05,0.12);
+          box(base,officeColumn,xGlass-sideSign*0.14,2.15,zc+1.35,0.14,4.05,0.12);
+          box(base,officeColumn,xGlass-sideSign*0.14,3.15,zc,0.14,0.14,2.78);
+          tube(base,officeColumn,xGlass-sideSign*0.10,1.45,zc-0.24,0.025,0.95,0.025,6);
+          tube(base,officeColumn,xGlass-sideSign*0.10,1.45,zc+0.24,0.025,0.95,0.025,6);
+          box(base,darkMetal,xDeep+sideSign*0.15,1.25,zc+1.95,0.22,2.20,0.68);
+          box(base,spotMat,xDeep+sideSign*0.26,1.55,zc+1.95,0.04,1.25,0.52);
+        }else if(arch===3){ // Dark Charcoal & Champagne-Gold Jewellery Pedestal Vitrines
+          for(const dz of [-1.45,1.45]){
+            box(base,darkMetal,xFront,0.58,zc+dz,0.66,1.02,0.86);
+            box(base,brassProp,xFront,1.12,zc+dz,0.68,0.06,0.88);
+            box(base,spotMat,xFront,1.38,zc+dz,0.48,0.44,0.64);
+          }
+          box(base,brassProp,xFront,0.72,zc,0.52,1.28,0.52);
+        }else if(arch===4){ // Minimalist Oak Café Counter + Hanging Pendant Globes
+          box(base,oakProp,xFront,0.56,zc+0.2,0.62,0.98,3.60);
+          for(const dz of [-1.2,0.2,1.6]){
+            tube(base,darkMetal,xFront,3.25,zc+dz,0.018,1.95,0.018,6);
+            oval(base,spotMat,xFront,2.22,zc+dz,0.16,0.16,0.16);
+          }
+        }else if(arch===5){ // Concrete Architectural Floating Footwear Display Shelves
+          for(let r=0;r<4;r++){
+            const sy=0.72+r*0.72;
+            box(base,darkMetal,xDeep,sy,zc-0.9+(r%2)*1.8,0.42,0.07,3.40);
+          }
+          box(base,darkMetal,xFront,0.34,zc-1.6,0.58,0.54,1.80);
+          box(base,whiteProp,xFront,0.66,zc-1.6,0.46,0.10,1.68);
+        }else if(arch===6){ // Deep Teal & Brass Optical / Apothecary Cabinet + Marble Table
+          box(base,brassProp,xDeep,1.85,zc-1.6,0.38,3.30,1.45);
+          box(base,brassProp,xDeep,1.85,zc+1.6,0.38,3.30,1.45);
+          box(base,whiteProp,xFront,0.46,zc,0.64,0.78,1.95);
+          box(base,brassProp,xFront,0.88,zc,0.68,0.06,2.00);
+        }else{ // Warm Limestone Gallery Plinths + Framed Accent Box
+          box(base,whiteProp,xFront,0.48,zc-1.35,0.62,0.82,1.15);
+          box(base,darkMetal,xFront,1.24,zc-1.35,0.32,0.70,0.42);
+          box(base,oakProp,xFront,0.62,zc+1.45,0.56,1.10,0.76);
+        }
+      }
+    };
+    populateArcade(1);  // 14 unique recessed shops along Shanghai St (+X)
+    populateArcade(-1); // 14 unique recessed shops along Portland St (-X)
   }
 
   // =========================================================================

@@ -128,13 +128,13 @@ window.buildLanghamPlace=detail=>{
       c.fillStyle=sg; c.fillRect(0,y0+glH,W,spH);
       for(let col=0;col<cols;col++){
         const x0=col*pw, t=r();
-        // Individual glass pane variation (cool steel-blue-grey with subtle brightness shift per pane)
-        const br=Math.round(52+t*26), bg=Math.round(70+t*28), bb=Math.round(84+t*30);
+        // Individual glass pane variation: rich unified cool steel-blue from ground to roof (26_tower_2016_02.jpg, 14.jpg!)
+        const br=Math.round(30+t*22), bg=Math.round(54+t*24), bb=Math.round(74+t*26);
         const vg=c.createLinearGradient(0,y0,0,y0+glH);
-        vg.addColorStop(0,`rgb(${br-14},${bg-14},${bb-12})`);
-        vg.addColorStop(0.22,`rgb(${br+10},${bg+12},${bb+15})`);
-        vg.addColorStop(0.84,`rgb(${br},${bg+3},${bb+5})`);
-        vg.addColorStop(1,`rgb(${br-16},${bg-16},${bb-14})`);
+        vg.addColorStop(0,`rgb(${br-10},${bg-12},${bb-12})`);
+        vg.addColorStop(0.24,`rgb(${br+10},${bg+12},${bb+16})`);
+        vg.addColorStop(0.84,`rgb(${br},${bg+3},${bb+6})`);
+        vg.addColorStop(1,`rgb(${br-12},${bg-14},${bb-14})`);
         c.fillStyle=vg; c.fillRect(x0+3,y0+3,pw-6,glH-5);
         // Subtle floor slab shadow & office blinds inside glass
         if(r()<0.52){
@@ -165,9 +165,10 @@ window.buildLanghamPlace=detail=>{
     }
   },true);
   const officeGlass=new T.MeshStandardMaterial({
-    color:0xffffff, map:officeMap, roughness:1.0, roughnessMap:officeRough, metalness:0.34
+    color:0xffffff, map:officeMap, roughness:1.0, roughnessMap:officeRough, metalness:0.30
   });
-  hk.glass("office_glass",officeGlass,0.42,255,1.65);
+  // High height=3600 prevents HK_SKYLINE horizon haze from bleaching the upper half white (26_tower_2016_02.jpg!)
+  hk.glass("office_glass",officeGlass,0.30,3600,1.65);
 
   // 1B. Warm Pewter-Bronze Metallic Horizontal Louvers (Office Tower refuge floors & crown, 04.jpg, 14.jpg!)
   const louverMap=repeatTex(512,512,(c,W,H)=>{
@@ -398,7 +399,33 @@ window.buildLanghamPlace=detail=>{
     }
   });
   const entranceGlass=new T.MeshStandardMaterial({color:0xffffff,map:entranceMap,roughness:0.16,metalness:0.34});
-  hk.glass("entrance_glass",entranceGlass,0.44,40,1.6);
+  hk.glass("entrance_glass",entranceGlass,0.34,1200,1.6);
+
+  // Near-black smoked charcoal reflective curtain wall behind Argyle St LP logo & Happy Man (25_argyle_2021_08.jpg!)
+  const argyleGlassMap=repeatTex(512,512,(c,W,H)=>{
+    const r=hk.rng(200466);
+    c.fillStyle="#080b0f"; c.fillRect(0,0,W,H);
+    const cols=4, rows=4, pw=W/cols, ph=H/rows;
+    for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){
+      const k=Math.round(r()*8);
+      const g=c.createLinearGradient(0,j*ph,0,(j+1)*ph);
+      g.addColorStop(0,`rgb(${10+k},${13+k},${17+k})`);
+      g.addColorStop(0.5,`rgb(${15+k},${19+k},${24+k})`);
+      g.addColorStop(1,`rgb(${8+k},${10+k},${14+k})`);
+      c.fillStyle=g; c.fillRect(i*pw+4,j*ph+4,pw-8,ph-8);
+      c.fillStyle="#040507"; c.fillRect(i*pw,j*ph,4,ph); c.fillRect(i*pw,j*ph,pw,4);
+    }
+  });
+  const argyleEntranceGlass=new T.MeshStandardMaterial({
+    color:0xffffff, map:argyleGlassMap, roughness:0.10, metalness:0.24
+  });
+  hk.glass("argyle_entrance_glass",argyleEntranceGlass,0.14,1600,1.6);
+
+  const argyleMezzGlass=new T.MeshStandardMaterial({
+    color:0x0e1318, roughness:0.10, metalness:0.24,
+    transparent:!far, opacity:far?1.0:0.72, depthWrite:far
+  });
+  hk.glass("argyle_mezz_glass",argyleMezzGlass,0.14,1600,1.6);
 
   // Authentic semi-transparent tinted reflective storefront glass (glossy sky reflections + warm illuminated boutique interiors! 16.jpg, 19.jpg!)
   const shopGlass=new T.MeshStandardMaterial({
@@ -607,7 +634,7 @@ window.buildLanghamPlace=detail=>{
     }
   },true);
   const cordisGlass=new T.MeshStandardMaterial({color:0xffffff,map:cordisMap,roughness:1.0,roughnessMap:cordisRough,metalness:0.28});
-  hk.glass("cordis_glass",cordisGlass,0.22,170,2.0);
+  hk.glass("cordis_glass",cordisGlass,0.20,2400,2.0);
 
   const mallVaultMat=metal(0xaab3ba,.40);
   const pergolaWhite=mat(0xdce0e3,.64,.12);
@@ -721,16 +748,105 @@ window.buildLanghamPlace=detail=>{
   });
   hk.satin(goldMonogram,0.52);
 
-  // Dark natural terrace paving & deep evergreen shrub foliage (NO flat neon green grass or white cross!)
+  // Dark natural terrace paving, Cordis South Garden materials (24_open_space_2013.jpg, 27_garden_2026_a.jpg, 32_garden_2022_29.jpg!)
   const shrubMat=mat(0x36542c,.92,.01,{vertexColors:true,side:T.DoubleSide});
+  const purpleHedgeMat=mat(0x523140,.92,.01,{vertexColors:true,side:T.DoubleSide});
   const shrubBaseMat=mat(0x2d4525,.94,.01);
   hk.weathered(shrubBaseMat,0.6,2.2);
+
+  // Lush multi-toned natural lawn grass (NO flat neon green! 27_garden_2026_a.jpg, 32_garden_2022_29.jpg!)
+  const gardenLawnMap=repeatTex(512,512,(c,W,H)=>{
+    const r=hk.rng(200471);
+    c.fillStyle="#4c7a2d"; c.fillRect(0,0,W,H);
+    for(let i=0;i<220;i++){
+      const rad=12+r()*42, g0=Math.round(98+r()*42), r0=Math.round(58+r()*36), b0=Math.round(28+r()*22);
+      c.fillStyle=`rgba(${r0},${g0},${b0},0.22)`;
+      c.beginPath(); c.arc(r()*W,r()*H,rad,0,pi*2); c.fill();
+    }
+    for(let i=0;i<1600;i++){
+      c.fillStyle=r()<0.5?"rgba(128,176,68,0.22)":"rgba(42,74,24,0.22)";
+      c.fillRect(r()*W,r()*H,2,4+r()*5);
+    }
+  });
+  const gardenLawnMat=new T.MeshStandardMaterial({color:0xffffff,map:gardenLawnMap,roughness:0.95,metalness:0.01});
+
+  // Dark-grey horizontal split-stone retaining walls (27_garden_2026_a.jpg left!)
+  const gardenWallMap=repeatTex(512,512,(c,W,H)=>{
+    const r=hk.rng(200472);
+    const cols=4, rows=16, sw=W/cols, sh=H/rows;
+    c.fillStyle="#3a3d40"; c.fillRect(0,0,W,H);
+    for(let j=0;j<rows;j++){
+      const off=(j%2)*(sw*0.48);
+      for(let i=-1;i<=cols;i++){
+        const k=Math.round(68+r()*30);
+        c.fillStyle=`rgb(${k},${k+2},${k+3})`;
+        c.fillRect(i*sw+off+2,j*sh+2,sw-4,sh-3);
+        c.fillStyle="rgba(165,168,172,0.18)"; c.fillRect(i*sw+off+2,j*sh+2,sw-4,2.5);
+        c.fillStyle="rgba(22,24,26,0.68)"; c.fillRect(i*sw+off,j*sh,sw,2.4);
+      }
+    }
+  });
+  const gardenRetainingMat=new T.MeshStandardMaterial({color:0xffffff,map:gardenWallMap,roughness:0.90,metalness:0.03});
+  hk.weathered(gardenRetainingMat,1.6,3.4);
+
+  // Turquoise-teal square rubber safety tiles for upper children's playground (24_open_space_2013.jpg!)
+  const playgroundMap=repeatTex(512,512,(c,W,H)=>{
+    const r=hk.rng(200473);
+    const n=8, s=W/n;
+    c.fillStyle="#328c88"; c.fillRect(0,0,W,H);
+    for(let j=0;j<n;j++) for(let i=0;i<n;i++){
+      const d=(r()-0.5)*16;
+      c.fillStyle=`rgb(${Math.round(58+d)},${Math.round(146+d)},${Math.round(140+d)})`;
+      c.fillRect(i*s+2,j*s+2,s-4,s-4);
+      c.fillStyle="rgba(26,64,62,0.34)"; c.fillRect(i*s,j*s,s,2); c.fillRect(i*s,j*s,2,s);
+    }
+  });
+  const playgroundMat=new T.MeshStandardMaterial({color:0xffffff,map:playgroundMap,roughness:0.88,metalness:0.02});
+
+  // Board-formed grey architectural concrete for spiral staircase (27_garden_2026_a.jpg, 32_garden_2022_29.jpg!)
+  const gardenConcreteMap=repeatTex(512,512,(c,W,H)=>{
+    const r=hk.rng(200474);
+    c.fillStyle="#8a8f94"; c.fillRect(0,0,W,H);
+    for(let y=0;y<H;y+=32){
+      const k=Math.round(132+r()*18);
+      c.fillStyle=`rgb(${k},${k+3},${k+5})`; c.fillRect(0,y,W,30);
+      c.fillStyle="rgba(58,62,66,0.30)"; c.fillRect(0,y,W,2);
+    }
+    for(let i=0;i<240;i++){
+      const k=Math.round(90+r()*70);
+      c.fillStyle=`rgba(${k},${k+2},${k+4},0.10)`;
+      c.fillRect(r()*W,r()*H,16+r()*32,6+r()*14);
+    }
+  });
+  const gardenConcreteMat=new T.MeshStandardMaterial({color:0xffffff,map:gardenConcreteMap,roughness:0.82,metalness:0.04});
+  hk.weathered(gardenConcreteMat,1.2,3.0);
+
+  // Sunken dark reflective water pool beneath spiral stair (24_open_space_2013.jpg!)
+  const darkPoolMat=new T.MeshStandardMaterial({color:0x0b161c,roughness:0.07,metalness:0.26});
+  hk.glass("garden_pool_water",darkPoolMat,0.38,1200,1.0);
+
+  // Light cool-grey stone tile paving for upper garden plaza & footpaths (24_open_space_2013.jpg!)
+  const gardenStoneMap=repeatTex(512,512,(c,W,H)=>{
+    const r=hk.rng(200475);
+    const n=8, s=W/n;
+    c.fillStyle="#8a9096"; c.fillRect(0,0,W,H);
+    for(let j=0;j<n;j++) for(let i=0;i<n;i++){
+      const k=Math.round(156+r()*24);
+      c.fillStyle=`rgb(${k},${k+2},${k+4})`;
+      c.fillRect(i*s+2,j*s+2,s-4,s-4);
+      c.fillStyle="rgba(68,72,76,0.34)"; c.fillRect(i*s,j*s,s,2); c.fillRect(i*s,j*s,2,s);
+    }
+  });
+  const gardenPlazaMat=new T.MeshStandardMaterial({color:0xffffff,map:gardenStoneMap,roughness:0.86,metalness:0.02});
+  hk.weathered(gardenPlazaMat,0.6,2.8);
+  // Warm amber-peach coffered porte-cochère ceiling soffit (27_garden_2026_a.jpg, 32_garden_2022_29.jpg!)
+  const porteCochereMat=mat(0xe0aa72,.44,.04,{emissive:0xffb052,emissiveIntensity:0.74});
 
   // Emissive architectural / night materials (DAYTIME crown/domes cool metallic/glass, golden ONLY at night!)
   const towerDomeGlow=new T.MeshStandardMaterial({
     color:0x607382, roughness:0.24, metalness:0.34, emissive:0xffa738, emissiveIntensity:0.0
   });
-  hk.glass("tower_dome_glass",towerDomeGlow,0.48,255,1.5);
+  hk.glass("tower_dome_glass",towerDomeGlow,0.32,3600,1.5);
   const cordisDomeGlow=new T.MeshStandardMaterial({
     color:0x8e98a0, roughness:0.34, metalness:0.52, emissive:0xffa738, emissiveIntensity:0.0
   });
@@ -772,6 +888,7 @@ window.buildLanghamPlace=detail=>{
   const uvWarmLouver=uvCollector(body,warmLouverMat);
   const uvAtrium=uvCollector(body,atriumGlass);
   const uvEntrance=uvCollector(base,entranceGlass);
+  const uvArgyleGlass=uvCollector(base,argyleEntranceGlass);
   const uvShopBack=uvCollector(base,warmShopGlow);
   const uvLobbyDepth=uvCollector(base,argyleLobbyMat);
   const uvSpiralAtrium=uvCollector(body,spiralAtriumMat);
@@ -779,6 +896,10 @@ window.buildLanghamPlace=detail=>{
   const uvPlaza=uvCollector(ground,plazaBrick);
   const uvSidewalk=uvCollector(ground,sidewalkMat);
   const uvRoad=uvCollector(ground,roadAsphalt);
+  const uvGardenWall=uvCollector(base,gardenRetainingMat);
+  const uvGardenLawn=uvCollector(ground,gardenLawnMat);
+  const uvPlayground=uvCollector(base,playgroundMat);
+  const uvGardenPlaza=uvCollector(base,gardenPlazaMat);
 
   // =========================================================================
   // 2. GROUND PLAZAS, DARK-GREY SHANGHAI ST SIDEWALKS & CARRIAGEWAY (scenery)
@@ -793,20 +914,20 @@ window.buildLanghamPlace=detail=>{
   // Shanghai Street asphalt carriageway (X = -0.2 .. +15.8)
   uvRoad.ubox(7.8,-0.10,-2.2,16.0,0.20,183.0,0,8.0,8.0);
   box(ground,curbMat,-0.25,0.04,-2.2,0.26,0.08,183.0);
-  box(ground,curbMat,15.85,0.04,12.5,0.26,0.08,118.0);
-  // Bright yellow tactile kerb guide strips along BOTH Shanghai Street sidewalks (16.jpg!)
-  box(ground,tactileYellow,16.42,0.012,12.0,0.38,0.015,114.0);
+  box(ground,curbMat,15.85,0.04,-11.2,0.26,0.08,165.0);
+  // Bright yellow tactile kerb guide strips along BOTH Shanghai Street sidewalks (16.jpg, 29_garden_2022_25.jpg!)
+  box(ground,tactileYellow,16.42,0.012,-11.0,0.38,0.015,161.0);
   box(ground,tactileYellow,-0.78,0.012,-14.0,0.38,0.015,152.0);
   // Double yellow no-stopping lines & dashed central lane divider
   box(ground,yellowLine,0.35,0.01,-2.2,0.12,0.015,180.0);
   box(ground,yellowLine,0.62,0.01,-2.2,0.12,0.015,180.0);
-  box(ground,yellowLine,15.10,0.01,12.5,0.12,0.015,116.0);
-  box(ground,yellowLine,15.37,0.01,12.5,0.12,0.015,116.0);
+  box(ground,yellowLine,15.10,0.01,-11.2,0.12,0.015,163.0);
+  box(ground,yellowLine,15.37,0.01,-11.2,0.12,0.015,163.0);
   for(let z=-86;z<=84;z+=7.5) box(ground,whiteLine,7.8,0.01,z,0.16,0.015,3.2);
   for(let x=1.4;x<=14.2;x+=1.35) box(ground,whiteLine,x,0.012,-40.2,0.58,0.016,3.2);
 
-  // Site B dark-grey concrete sidewalk (Cordis Hong Kong + Mongkok Complex, 16.jpg, 18.jpg)
-  const siteBGround=[[15.8, 71.0], [47.2, 71.0], [47.2,-46.2], [15.8,-46.2]];
+  // Site B dark-grey concrete sidewalk (Cordis Hong Kong + Mongkok Complex + South Garden L-parcel clear of SW apartment tower!)
+  const siteBGround=[[15.8, 71.0], [47.2, 71.0], [47.2,-73.0], [32.6,-73.0], [32.6,-93.6], [15.8,-93.6]];
   uvSidewalk.uslab(siteBGround,-0.22,0.22,2.4,2.4);
 
   // Argyle Street northern kerb edge strip
@@ -943,11 +1064,11 @@ window.buildLanghamPlace=detail=>{
   const entRot=-pi/4;
   // Deep overhanging dark charcoal double-height porch soffit ceiling (y = 15.85 m, projects out over porch to -36.0, 76.2!)
   box(base,darkMetal,-35.4,15.85,75.6,21.5,0.42,8.2,entRot);
-  // Recessed upper dark structural glass curtain wall behind thick bevelled champagne-gold LP & LANGHAM PLACE (y = 7.2..16.0 m!)
-  uvEntrance.ubox(-31.8,11.6,72.0,19.8,8.8,0.28,entRot,3.4,3.6);
-  // Warm illuminated 2nd-floor brand mezzanine gallery behind clear glass directly above entrance doorway (y = 4.45..7.2 m! 19.jpg, 21.jpg!)
-  box(base,shopGlass,-32.4,5.82,72.6,8.2,2.75,0.14,entRot);
-  uvLed.ubox(-31.4,5.82,71.6,7.8,2.65,0.22,entRot,7.8,2.65);
+  // Near-black smoked charcoal glass curtain wall behind thick bevelled champagne-gold LP & LANGHAM PLACE (y = 7.2..16.0 m! 25_argyle_2021_08.jpg!)
+  uvArgyleGlass.ubox(-31.8,11.6,72.0,19.8,8.8,0.28,entRot,3.4,3.6);
+  // Dark smoked charcoal mezzanine glazing above entrance doorway (y = 4.45..7.2 m! 25_argyle_2021_08.jpg!)
+  box(base,argyleMezzGlass,-32.4,5.82,72.6,8.6,2.75,0.14,entRot);
+  box(base,mat(0x161a20,.65,.08),-31.3,5.82,71.5,8.2,2.65,0.22,entRot);
   // Deep recessed lower porch dark ceiling soffit right above doorway (y = 4.42 m, tucked cleanly inside porch!)
   box(base,darkMetal,-33.2,4.42,73.4,8.6,0.26,3.6,entRot);
   // BRIGHT WARM GOLDEN ILLUMINATED MALL LOBBY INTERIOR at exact probe #1 target (-31.05, 71.25 -> hits at 7.45 m!)
@@ -961,7 +1082,7 @@ window.buildLanghamPlace=detail=>{
   box(base,shopGlass,-31.35,2.15,75.65,1.45,4.20,0.10,entRot);
   box(base,darkMetal,-33.4,4.22,73.6,7.8,0.44,0.36,entRot); // crisp slender dark doorway fascia transom (21.jpg!)
 
-  // Authentic Projecting 2-Storey Corner Flagship Shopfronts framing the recessed Argyle entrance (19.jpg, 21.jpg!)
+  // Authentic Projecting 2-Storey Corner Flagship Shopfronts framing the recessed Argyle entrance (19.jpg, 21.jpg, 25_argyle_2021_08.jpg!)
   // Left Flagship (Swarovski-style curved boutique): dark-framed transparent reflective vitrine + glowing boutique interior + silver crystal-rod fascia!
   box(base,darkMetal,-39.5,4.62,69.8,6.9,0.26,2.8,entRot);
   box(base,shopGlass,-40.3,2.30,70.6,6.6,4.60,0.16,entRot);
@@ -969,10 +1090,10 @@ window.buildLanghamPlace=detail=>{
   box(base,darkMetal,-42.6,2.30,68.3,0.22,4.60,2.8,entRot);
   box(base,darkMetal,-37.4,2.30,73.5,0.22,4.60,2.8,entRot);
   box(base,darkMetal,-39.6,2.30,71.3,0.14,4.60,0.22,entRot);
-  // Right Flagship (Adidas-style canted pale cream-travertine boutique): warm travertine upper box + dark recessed athletic glass store!
+  // Right Flagship: warm travertine upper box + dark smoked reflective glass vitrine over warm interior (25_argyle_2021_08.jpg!)
   uvCordisTrav.ubox(-28.8,5.88,80.1,7.4,2.55,3.2,entRot,3.6,2.5);
-  box(base,shopGlass,-29.6,2.30,80.9,7.0,4.60,0.16,entRot);
-  uvLed.ubox(-27.9,2.30,79.2,6.6,4.50,0.26,entRot,6.6,4.5);
+  box(base,argyleMezzGlass,-29.6,2.30,80.9,7.0,4.60,0.16,entRot);
+  uvShopBack.ubox(-27.9,2.30,79.2,6.6,4.50,0.26,entRot,6.6,4.5);
   box(base,darkMetal,-31.4,2.30,77.9,0.24,4.60,2.2,entRot);
   box(base,darkMetal,-26.8,2.30,82.8,0.24,4.60,2.2,entRot);
   box(base,darkMetal,-29.6,2.30,80.9,0.14,4.60,0.22,entRot);
@@ -980,18 +1101,20 @@ window.buildLanghamPlace=detail=>{
   // =========================================================================
   // 4. LANGHAM PLACE SHOPPING MALL (15 storeys, inward-canted sandstone prow & glass atrium)
   // =========================================================================
-  // 4A. Ground-Floor Active Luxury Retail Arcade (Portland St, Shanghai St, Shantung St — reflective glass + 2.2 m deep warm boutiques! 16.jpg!)
+  // 4A. Ground-Floor Active Luxury Retail Arcade (Portland St, Shanghai St, Shantung St — real recessed 3D unique shop alcoves in close! 16.jpg!)
   uvGraniteDark.ubox(-23.5,2.60,-16.0,22.2,5.20,118.0,0,7.2,5.4);
   // Warm champagne-bronze brushed metallic upper shopfront fascia band along BOTH streets (16.jpg!)
   box(base,bronzeTrim,-37.48,4.72,-12.0,0.48,0.92,112.0);
   box(base,bronzeTrim,-9.02,4.72,-10.0,0.48,0.92,108.0);
-  // Dark interior retail ceiling soffits & 2.2 m recessed dark-contrast luxury boutique interiors behind glossy reflective shopGlass!
+  // Dark interior retail ceiling soffits & reflective storefront glazing; close tier populates 28 UNIQUE 3D recessed shop alcoves in details.js!
   box(base,darkMetal,-36.2,4.35,-8.0,2.4,0.16,104.0);
-  box(base,shopGlass,-37.38,2.15,-8.0,0.14,4.25,104.0);
-  uvShopBack.ubox(-35.25,2.15,-8.0,0.24,4.20,102.0,0,10.5,4.2);
+  box(base,shopGlass,-37.38,2.15,-8.0,0.10,4.25,104.0);
   box(base,darkMetal,-10.3,4.35,-6.0,2.4,0.16,100.0);
-  box(base,shopGlass,-9.12,2.15,-6.0,0.14,4.25,100.0);
-  uvShopBack.ubox(-11.25,2.15,-6.0,0.24,4.20,98.0,0,10.5,4.2);
+  box(base,shopGlass,-9.12,2.15,-6.0,0.10,4.25,100.0);
+  if(far){
+    uvShopBack.ubox(-35.25,2.15,-8.0,0.24,4.20,102.0,0,10.5,4.2);
+    uvShopBack.ubox(-11.25,2.15,-6.0,0.24,4.20,98.0,0,10.5,4.2);
+  }
   // Articulated arcade piers with dark mullion reveals & brushed stainless-steel base plinths (16.jpg, eye-near 124°/79°/34°!)
   for(let z=-56;z<=42;z+=7.0){
     box(base,bronzeTrim,-37.48,2.20,z,0.44,4.35,0.50);
@@ -1187,7 +1310,12 @@ window.buildLanghamPlace=detail=>{
     box(body,cordisTravertine,45.54,1.62,zBay,0.44,0.36,6.4);
     box(body,cordisTravertine,45.52,6.78,zBay,0.40,0.32,6.4);
     uvWarmLouver.ubox(45.44,12.8,zBay,0.18,5.6,6.2,0,1.8,1.8);
-    box(body,cordisTravertine,45.42,10.75,zBay-4.75,0.46,20.2,1.15);
+  }
+  // GROUNDED Mongkok Complex West white/travertine pilasters seated solidly on dark honed granite plinth pedestals (ZERO floating!)
+  for(const zP of [37.25,46.75,56.25,65.75]){
+    box(body,graniteDark,45.46,0.66,zP,0.62,1.44,1.38);
+    box(body,cordisTravertine,45.46,1.42,zP,0.56,0.16,1.30);
+    box(body,cordisTravertine,45.42,11.41,zP,0.46,20.18,1.15);
   }
   for(const xBay of [23.0,31.5,40.0]){
     box(base,shopGlass,xBay,2.9,69.32,6.2,5.4,0.18);
@@ -1206,12 +1334,9 @@ window.buildLanghamPlace=detail=>{
   uvCordisPodium.ubox(35.65,23.50,-4.1,19.3,47.0,80.4,0,5.2,3.8);
   // Grounded dark honed granite street plinth along West (+X) & South (-Z) Cordis podium base (eye-near 259°/214°!)
   uvGraniteDark.ubox(35.65,0.68,-4.1,19.55,1.36,80.65,0,5.2,2.8);
-  // Street-level recessed architectural bays, stone pilasters, dark bronze doors & louvers along ENTIRE West (+X) & South (-Z) base!
-  // Eliminates blank windowless dead walls in eye-street/near 304°/259°/214°!
+  // Street-level recessed architectural bays, GROUNDED stone pilasters, dark bronze doors & louvers along ENTIRE West (+X) & South (-Z) base!
   for(let c=0;c<7;c++){
     const wz=-33.0+c*10.4;
-    // Vertical warm travertine architectural pilasters framing every structural bay
-    box(body,cordisTravertine,45.42,23.0,wz-5.2,0.48,44.0,1.25);
     // Ground-floor (y = 1.4..7.8 m) recessed dark-bronze service portals, glass lobbies & warm mechanical grilles!
     box(body,darkMetal,45.28,4.6,wz,0.38,5.4,6.6);
     if(c%2===0){
@@ -1222,13 +1347,25 @@ window.buildLanghamPlace=detail=>{
     box(body,cordisTravertine,45.56,1.62,wz,0.46,0.38,6.8);
     box(body,cordisTravertine,45.54,7.48,wz,0.42,0.34,6.8);
   }
-  // Articulated South (-Z, Z=-44.3) Cordis podium facade bays so eye-street/near 214° shows recessed stone architecture (NOT blank tiles!)
+  // ALL 8 Cordis West white/travertine pilasters (including south & north end corners!) grounded cleanly on granite plinth pedestals (y=-0.06..46.6 m!)
+  for(let c=0;c<8;c++){
+    const zP=-38.2+c*10.4;
+    box(body,graniteDark,45.46,0.66,zP,0.64,1.44,1.48);
+    box(body,cordisTravertine,45.46,1.42,zP,0.58,0.18,1.38);
+    box(body,cordisTravertine,45.42,23.96,zP,0.48,45.28,1.25);
+  }
+  // Articulated South (-Z, Z=-44.3) Cordis podium facade bays & grounded pilasters
   for(const sx of [30.5,39.5]){
     box(body,darkMetal,sx,4.6,-44.32,5.8,5.4,0.36);
     uvWarmLouver.ubox(sx,4.6,-44.48,5.2,4.9,0.14,0,1.8,1.8);
     box(body,cordisTravertine,sx,7.50,-44.50,6.2,0.36,0.42);
     box(body,darkMetal,sx,14.8,-44.32,5.8,5.6,0.36);
     uvEntrance.ubox(sx,14.8,-44.48,5.2,5.1,0.14,0,2.8,2.5);
+  }
+  for(const sxP of [26.4,35.0,44.7]){
+    box(body,graniteDark,sxP,0.66,-44.36,1.42,1.44,0.62);
+    box(body,cordisTravertine,sxP,1.42,-44.36,1.32,0.18,0.56);
+    box(body,cordisTravertine,sxP,23.96,-44.34,1.20,45.28,0.46);
   }
   box(body,cordisTravertine,35.65,9.6,-44.42,19.6,0.68,0.40);
   // Warm beige upper recessed mechanical ventilation grilles across West podium (22.jpg!)
@@ -1281,11 +1418,84 @@ window.buildLanghamPlace=detail=>{
   }
   // Lush evergreen shrub planter bed covering Cordis entrance canopy roof around the 5 flagpoles (08.jpg right!)
   box(base,shrubBaseMat,21.2,15.22,-30.0,4.2,0.55,22.0);
-  // GROUNDED warm buff split-face stone landscaped terrace wall & sturdy travertine piers south of Cordis lobby (NO floating planter! 18.jpg, 08.jpg!)
-  uvCordisSplit.ubox(21.4,4.2,-45.2,10.2,3.4,3.8,0,4.8,3.0);
-  uvCordisTrav.ubox(17.2,1.25,-45.2,1.65,2.5,3.0,0,3.2,2.6);
-  uvCordisTrav.ubox(21.4,1.25,-45.2,1.65,2.5,3.0,0,3.2,2.6);
-  uvCordisTrav.ubox(25.6,1.25,-45.2,1.65,2.5,3.0,0,3.2,2.6);
+
+  // =========================================================================
+  // 6F. LANGHAM PLACE PUBLIC OPEN SPACE / SHANTUNG ST SITTING-OUT AREA (山東街休憩處)
+  //     Verified INTACT in 2013-07, 2022-09 & 2026-06-25 photos (24, 27, 29, 32)!
+  //     Strictly inside OSM parcel way/316843312 (clears SW 24-storey tower at X>34.2, Z<-74.5!)
+  // =========================================================================
+  // (1) Cordis Warm-Lit Coffered Porte-Cochère Driveway (y=0..4.35 m) beneath Upper Playground Deck (X=19.2..33.8, Z=-56.2..-44.3)
+  uvRoad.ubox(25.2,0.02,-50.2,17.2,0.04,11.6,0,6.0,6.0);
+  box(base,porteCochereMat,26.5,4.28,-50.25,14.6,0.16,11.6);
+  // Warm pink-beige travertine piers supporting upper playground deck over porte-cochère (27_garden_2026_a.jpg!)
+  for(const [px,pz] of [[20.0,-55.4],[26.8,-55.4],[33.1,-55.4],[20.0,-45.4],[26.8,-45.4]]){
+    uvCordisTrav.ubox(px,2.20,pz,1.25,4.45,1.25,0,3.2,2.6);
+  }
+  // Upper Playground Deck Slab (y=4.35..4.70 m) + Turquoise-Teal Rubber Safety Tiles + Warm Stone Planter Parapet (24_open_space_2013.jpg!)
+  uvCordisTrav.ubox(26.5,4.52,-50.25,15.0,0.36,12.1,0,3.6,2.4);
+  uvPlayground.ubox(26.5,4.72,-50.25,14.2,0.06,11.2,0,4.0,4.0);
+  // Warm coral rubber accent pads inside turquoise playground (24_open_space_2013.jpg!)
+  box(base,mat(0xc98a7a,.88,.02),26.4,4.76,-50.1,7.8,0.04,3.4);
+  // Tall warm pink-beige travertine parapet planters rimming Shanghai St & south playground edges (27_garden_2026_a.jpg!)
+  uvCordisTrav.ubox(19.1,5.65,-50.25,1.25,2.20,12.2,0,3.6,2.4);
+  uvCordisTrav.ubox(26.5,5.55,-56.10,14.8,2.00,0.85,0,3.6,2.4);
+  box(base,shrubBaseMat,19.1,6.78,-50.25,0.95,0.22,11.6);
+  box(base,shrubBaseMat,26.5,6.60,-56.10,14.0,0.20,0.65);
+
+  // (2) Elevated Translucent-Glass & Silver-Steel Pergola Walkway along South Playground Edge (Z=-56.2, X=20.8..34.4, 24_open_space_2013.jpg!)
+  for(let i=0;i<=6;i++){
+    const px=20.8+i*2.26;
+    tube(base,cordisSilver,px,6.10,-56.3,0.10,2.90,0.10,8);
+    tube(base,cordisSilver,px,6.10,-54.2,0.10,2.90,0.10,8);
+    box(base,cordisWhite,px,7.52,-55.25,0.14,0.14,2.45);
+  }
+  box(base,cordisWhite,27.6,7.50,-56.3,13.8,0.14,0.14);
+  box(base,cordisWhite,27.6,7.50,-54.2,13.8,0.14,0.14);
+  box(base,skybridgeGlass,27.6,7.60,-55.25,13.6,0.08,2.30);
+
+  // (3) West Upper Paved Plaza Terrace (X=33.8..45.35, Z=-72.0..-44.3, y=0..4.65 m) + Dark-Grey Horizontal Split-Stone Retaining Walls (27_garden_2026_a.jpg!)
+  uvGardenWall.ubox(39.58,2.32,-58.15,11.55,4.65,27.7,0,4.8,3.2);
+  uvGardenPlaza.ubox(39.58,4.68,-58.15,11.3,0.08,27.4,0,6.0,6.0);
+  // Reclamation St West perimeter low retaining wall & planter bed (X=44.9)
+  uvGardenWall.ubox(44.9,5.15,-58.15,0.88,1.00,27.5,0,4.8,2.6);
+  box(base,shrubBaseMat,44.7,5.68,-58.15,1.10,0.20,26.8);
+  // South stepped retaining wall terrace facing the SW apartment alley (Z=-72.0, X=25.5..45.3)
+  uvGardenWall.ubox(35.4,1.35,-71.6,19.8,2.70,1.20,0,4.8,2.8);
+  uvGardenWall.ubox(30.2,0.65,-69.5,7.2,1.30,3.2,0,4.8,2.6);
+
+  // (4) Sunken Dark Reflective Water Pool beneath Iconic Spiral Staircase (X=25.0..33.6, Z=-66.4..-56.8, 24_open_space_2013.jpg!)
+  box(ground,mat(0x161c20,.90,.02),29.3,0.04,-61.6,8.6,0.08,9.6);
+  box(ground,darkPoolMat,29.3,0.20,-61.6,8.2,0.06,9.2);
+  // Low dark stone pool coping curbs (grounded cleanly y=-0.05..0.34 m)
+  box(base,gardenRetainingMat,25.0,0.16,-61.6,0.42,0.40,9.8);
+  box(base,gardenRetainingMat,33.6,0.16,-61.6,0.42,0.40,9.8);
+  box(base,gardenRetainingMat,29.3,0.16,-56.8,9.0,0.40,0.42);
+  box(base,gardenRetainingMat,29.3,0.16,-66.4,9.0,0.40,0.42);
+  // Entry paved threshold step connecting east lawn footpath onto step 1 of spiral stair (27.1, 0, -60.8)
+  box(ground,gardenPlazaMat,26.4,0.10,-60.8,2.4,0.22,2.4);
+  if(far){
+    // Lightweight far-tier proxy for iconic spiral staircase + S-landing
+    tube(base,gardenConcreteMat,29.2,2.32,-61.5,3.1,4.65,3.1,14);
+    box(base,gardenConcreteMat,31.8,4.45,-60.5,5.2,0.55,2.2);
+  }
+
+  // (5) Diagonal Warm Pink-Beige Split-Stone Planter Bridge South of Spiral Stair (24_open_space_2013.jpg, 27_garden_2026_a.jpg center!)
+  //     ry = -0.39 runs cleanly from (24.4,-69.1) SW to (34.0,-65.2) NE — exact match with piers & spilling shrubs!
+  uvCordisTrav.ubox(29.2,3.55,-67.2,10.6,2.10,2.30,-0.39,3.6,2.4);
+  box(base,shrubBaseMat,29.2,4.65,-67.2,10.2,0.24,1.95,-0.39);
+  // Grounded supporting piers beneath both ends of the diagonal planter bridge (ZERO floating!)
+  uvCordisTrav.ubox(25.0,1.35,-68.8,1.45,2.75,1.85,-0.39,3.2,2.4);
+  uvCordisTrav.ubox(33.4,1.35,-65.5,1.45,2.75,1.85,-0.39,3.2,2.4);
+
+  // (6) Lush Multi-Toned Green Grass Lawn & Stepped Stone Footpaths (X=18.4..32.0, Z=-92.2..-56.8, 27 & 32_garden_2022_29.jpg!)
+  uvGardenLawn.ubox(22.1,0.04,-66.6,6.8,0.10,18.2,0,6.5,6.5);
+  uvGardenLawn.ubox(24.6,0.04,-84.2,11.6,0.10,13.6,0,6.5,6.5);
+  // Paved garden interior footpaths looping around lawn & south seating court
+  box(ground,gardenPlazaMat,26.6,0.04,-72.6,3.2,0.10,11.0);
+  box(ground,gardenPlazaMat,24.8,0.04,-76.6,12.2,0.10,2.8);
+  box(ground,gardenPlazaMat,24.6,0.04,-91.8,12.4,0.10,2.2);
+  // Stepped low stone planter curbs edging Shanghai St lawn strip (29_garden_2022_25.jpg!)
+  box(ground,curbMat,18.3,0.16,-74.5,0.34,0.36,35.6);
 
   // 6D. Cordis East Curved Champagne-Silver Panel Podium & Deeply Recessed Dark Shadow Gallery (17.jpg, Z = -16.5 .. +36.2!)
   uvCordisPodium.ubox(22.2,6.0,9.8,8.8,12.0,52.5,0,5.2,3.8);
@@ -1369,44 +1579,63 @@ window.buildLanghamPlace=detail=>{
   uvCordisGlass.finish(); uvCordisPanel.finish(); uvCordisPodium.finish();
   uvCordisSplit.finish(); uvCordisTrav.finish(); uvCordisGallery.finish();
   uvDarkLouver.finish(); uvWarmLouver.finish(); uvAtrium.finish(); uvEntrance.finish();
-  uvShopBack.finish(); uvLobbyDepth.finish(); uvSpiralAtrium.finish(); uvLed.finish();
+  uvArgyleGlass.finish(); uvShopBack.finish(); uvLobbyDepth.finish(); uvSpiralAtrium.finish(); uvLed.finish();
   uvPlaza.finish(); uvSidewalk.finish(); uvRoad.finish();
+  uvGardenWall.finish(); uvGardenLawn.finish(); uvPlayground.finish(); uvGardenPlaza.finish();
 
   // =========================================================================
   // 7. SHARED HONG KONG PROPS: NATURAL BROADLEAF TREES (HK_PROPS.tree) & KMB BUS (HK_PROPS.bus)
   // =========================================================================
   const P=window.HK_PROPS;
   if(P&&P.tree){
-    // Natural spreading broadleaf tree on the GROUNDED Cordis south split-face stone terrace (18.jpg, 08.jpg!)
-    const tSouth=P.tree({species:"banyan",height:8.2,spread:9.6,aerialRoots:0.12,density:0.9,seed:4601},detail);
-    tSouth.position.set(22.0,5.8,-45.2); base.add(tSouth);
-    // 3 natural irregular-crown broadleaf trees on Mongkok Complex / Cordis landscaped side terrace (12.jpg, 08.jpg!)
-    for(const [tx,ty,tz,h,sp,seed] of [
-      [30.2,22.15,50.5,7.4,8.2,4621],
-      [38.0,22.15,54.2,8.4,9.4,4622],
-      [32.5,22.15,61.8,7.6,8.5,4623]
+    // Mature natural spreading broadleaf trees in Cordis South Garden / Shantung St Sitting-out Area (24, 27, 29, 32!)
+    for(const [tx,ty,tz,h,sp,seed,grp] of [
+      [21.6, 4.72, -46.2, 7.6, 8.6, 4601, base],  // Cordis south playground corner tree (18.jpg, 24_open_space_2013.jpg!)
+      [19.8, 0.08, -62.2, 9.6, 8.6, 4602, ground],// Tall Shanghai St lawn edge shade tree (27_garden_2026_a.jpg, 29_garden_2022_25.jpg!)
+      [20.2, 0.08, -77.6,10.0, 9.2, 4603, ground],// South-east lawn canopy tree — keeps center lawn sightline open! (24 & 32!)
+      [25.6, 0.08, -84.2, 9.8, 9.2, 4604, ground],// South garden mature shade tree (24_open_space_2013.jpg bottom-left!)
+      [39.2, 4.68, -67.8, 9.2, 9.6, 4605, base],  // Upper West terrace spreading banyan (24_open_space_2013.jpg top-left!)
+      [41.4, 4.68, -54.8, 8.0, 8.2, 4606, base],  // Upper Reclamation St terrace tree (24_open_space_2013.jpg top-center!)
+      [30.2,22.15,  50.5, 7.4, 8.2, 4621, body],  // Mongkok Complex landscaped terrace trees (12.jpg!)
+      [38.0,22.15,  54.2, 8.4, 9.4, 4622, body],
+      [32.5,22.15,  61.8, 7.6, 8.5, 4623, body]
     ]){
-      const tr=P.tree({species:"banyan",height:h,spread:sp,aerialRoots:0.10,density:0.88,seed},detail);
-      tr.position.set(tx,ty,tz); body.add(tr);
+      const tr=P.tree({species:"banyan",height:h,spread:sp,aerialRoots:0.08,density:0.88,seed},detail);
+      tr.position.set(tx,ty,tz); grp.add(tr);
     }
   }
-  // Natural multi-layered organic evergreen shrub clusters (spilling over split-face stone walls & canopy roof! 08.jpg, 12.jpg, 22.jpg!)
+  // Natural multi-layered organic evergreen & purple-leaf shrub clusters (08.jpg, 12.jpg, 22.jpg, 24/27/32 garden!)
   if(!far){
     const bushGeo=hk.spray(4677,34);
     const rngB=hk.rng(4677);
-    const bushMats=[], dummyB=new T.Object3D();
-    const addHedge=(x0,x1,z0,z1,y,count,sx,sy,sz)=>{
+    const bushMats=[], purpleMats=[], dummyB=new T.Object3D();
+    const addHedge=(x0,x1,z0,z1,y,count,sx,sy,sz,arr=bushMats)=>{
       for(let i=0;i<count;i++){
-        dummyB.position.set(x0+(x1-x0)*rngB(),y+(rngB()-0.3)*0.35,z0+(z1-z0)*rngB());
+        dummyB.position.set(x0+(x1-x0)*rngB(),y+(rngB()-0.3)*0.28,z0+(z1-z0)*rngB());
         dummyB.rotation.set(0,rngB()*pi*2,0);
-        dummyB.scale.set(sx*(0.8+rngB()*0.5),sy*(0.8+rngB()*0.45),sz*(0.8+rngB()*0.5));
-        dummyB.updateMatrix(); bushMats.push(dummyB.matrix.clone());
+        dummyB.scale.set(sx*(0.8+rngB()*0.45),sy*(0.8+rngB()*0.42),sz*(0.8+rngB()*0.45));
+        dummyB.updateMatrix(); arr.push(dummyB.matrix.clone());
       }
     };
     // Spilling shrubs along Cordis Shanghai St canopy roof around 5 flagpoles (08.jpg!)
     addHedge(19.4,23.2,-40.5,-19.5,15.65,24,1.25,0.75,1.25);
-    // Spilling dense shrubs along Cordis grounded south stone planter (18.jpg!)
-    addHedge(16.8,26.0,-46.8,-43.6,6.10,14,1.2,0.85,1.2);
+    // Spilling dense shrubs along Cordis playground travertine parapet (24 & 27_garden_2026_a.jpg!)
+    addHedge(18.6,19.8,-56.0,-44.8,7.05,16,1.10,0.78,1.15);
+    addHedge(19.5,33.6,-56.5,-55.6,6.90,20,1.05,0.72,1.05);
+    // Cascading lush shrubs crowning diagonal pink-beige planter bridge (aligned cleanly along ry=-0.39!) & West Reclamation St parapet!
+    for(let i=0;i<22;i++){
+      const t=i/21, side=(i%2===0?-0.45:0.45);
+      dummyB.position.set(24.5+t*9.4+side*0.38,4.95+(rngB()-0.3)*0.22,-69.1+t*3.8-side*0.92);
+      dummyB.rotation.set(0,rngB()*pi*2,0);
+      dummyB.scale.set(1.22,0.86,1.22); dummyB.updateMatrix(); bushMats.push(dummyB.matrix.clone());
+    }
+    addHedge(43.8,45.2,-71.0,-45.5,5.95,24,1.15,0.85,1.20);
+    // Garden lawn low trimmed dark-green & purple-leaf loropetalum hedges (32_garden_2022_29.jpg!)
+    addHedge(18.5,19.6,-90.5,-57.5,0.52,32,0.90,0.62,0.95);
+    addHedge(24.4,25.4,-68.2,-57.5,0.52,16,0.85,0.56,0.90);
+    addHedge(19.4,24.8,-57.8,-57.0,0.50,10,0.85,0.55,0.85);
+    addHedge(24.6,25.5,-66.5,-58.5,0.54,14,0.80,0.54,0.85,purpleMats); // purple-leaf loropetalum border (32_garden_2022_29.jpg!)
+    addHedge(27.0,32.5,-72.2,-70.8,2.95,10,1.05,0.75,1.05);
     // Lush terrace shrub borders spilling along Mongkok Complex warm split-face parapet (12.jpg!)
     addHedge(18.2,44.0,46.0,67.0,22.55,34,1.55,1.05,1.55);
     // Lush hedgerow along Cordis West podium rooftop garden edge (22.jpg!)
@@ -1415,6 +1644,10 @@ window.buildLanghamPlace=detail=>{
     bushMats.forEach((m,i)=>bushInst.setMatrixAt(i,m));
     bushInst.computeBoundingBox(); bushInst.computeBoundingSphere();
     body.add(bushInst);
+    const purpInst=new T.InstancedMesh(bushGeo,purpleHedgeMat,purpleMats.length);
+    purpleMats.forEach((m,i)=>purpInst.setMatrixAt(i,m));
+    purpInst.computeBoundingBox(); purpInst.computeBoundingSphere();
+    base.add(purpInst);
   }
   // Southbound KMB red Enviro500 MMC bus on Shanghai St (clear of x=7.8 centerline probe & North bridge 6.2 m soffit!)
   if(P&&P.bus){
@@ -1429,7 +1662,7 @@ window.buildLanghamPlace=detail=>{
   }
 
   // =========================================================================
-  // 8. CLOSE-UP DETAILS & ALL 6 BLENDER 5.2.6 SCULPTED ASSETS
+  // 8. CLOSE-UP DETAILS & ALL 7 BLENDER 5.2.6 SCULPTED ASSETS
   // =========================================================================
   let nightRefs=null;
   if(!far&&window.langhamPlaceDetails){
@@ -1439,6 +1672,7 @@ window.buildLanghamPlace=detail=>{
       brazilGranite,graniteAccent,graniteDark,mallVaultMat,pergolaWhite,atriumGlass,shopGlass,skybridgeGlass,
       cordisWhite,cordisSilver,cordisPanelMat,cordisPodiumStone,cordisTravertine,cordisSplitStone,
       cordisGlass,lobbyGlass,poolWater,plazaBrick,sidewalkMat,roadAsphalt,curbMat,roofDeck,
+      gardenConcreteMat,gardenRetainingMat,gardenPlazaMat,
       bronzeSculpt,goldMonogram,towerDomeGlow,cordisDomeGlow,crownRimGlow,cordisNightBand,
       officeNightWin,warmShopGlow,ledScreenMat,atriumGlow,xpressLed,uplightGlow
     });
@@ -1468,6 +1702,8 @@ window.buildLanghamPlace=detail=>{
     atrium:    {target:[-26.0,42.0,8.0], theta:-1.44, phi:1.36, distance:122, fieldOfView:48},
     skybridge: {target:[6.0,14.0,10.0],  theta:0.08,  phi:1.45, distance:48,  fieldOfView:50},
     cordis:    {target:[26.0,86.0,-4.0], theta:1.24,  phi:1.26, distance:238, fieldOfView:48},
+    garden:    {target:[29.2,4.8,-58.0], theta:-2.68, phi:1.22, distance:29,  fieldOfView:52,
+                note:"山東街休憩處（康得思酒店南側公共休憩空間）· 混凝土旋轉樓梯連玻璃欄杆、水池、草坪及天台兒童遊樂場"},
     roofs:     {target:[-4.0,96.0,-2.0], theta:-0.44, phi:0.54, span:268, frameWidth:275},
     night:     {target:[-6.0,128.0,8.0], theta:0.62,  phi:1.22, distance:345, fieldOfView:48,
                 lightScale:[0.22,0.28,0.24], exposure:1.26,

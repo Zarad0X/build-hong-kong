@@ -7,6 +7,7 @@ import {root} from "./registry.mjs";
 import {rows,section} from "./notes.mjs";
 import {fingerprint} from "./hybrid.mjs";
 import {atlasContext} from "./sandbox.mjs";
+import {readDiffs} from "./match-core.mjs";
 
 const read=file=>readFile(join(root,file),"utf8");
 const legacy=JSON.parse(await read("tools/quality-baseline.json"));
@@ -18,6 +19,12 @@ export async function version(place){
 }
 export function needsReview(id,key){
   return !Object.hasOwn(legacy,id)||legacy[id]!==key;
+}
+// Models reviewed before the photo match existed keep their review until they change again.
+// The list only shrinks: a revised model loses its place on it and needs a 差異清單.
+export const matchBaseline=JSON.parse(await read("tools/match-baseline.json"));
+export function needsMatch(id,key){
+  return !Object.hasOwn(matchBaseline,id)||matchBaseline[id]!==key;
 }
 
 const blank=value=>!value||/待填|待核|未完成|未達|^(?:-|todo|tbd|n\/a|ok|pass|符合|通過|已核對|大致相符|\.\.\.)$/i.test(value);
@@ -84,6 +91,7 @@ export async function checkQuality(place){
   if(!needsReview(place.id,key))return null;
   const text=await read("studio/landmarks/"+place.id+".md");
   const probes=readReview(place,text,key);
+  if(needsMatch(place.id,key))readDiffs(text);
   const ctx=await atlasContext();
   await ctx.HK_LOADER.load(place.id,"map");
   await ctx.HK_LOADER.load(place.id,"close");

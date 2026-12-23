@@ -42,6 +42,7 @@ npm run compare -- blue-house photo.jpg --bearing 200 --distance 40   # a photog
 npm run thumb -- blue-house                               # the list thumbnail
 npm run links -- blue-house                               # every cited source still answers
 npm run review -- blue-house                            # open shots/blue-house/review.html and record findings
+npm run match -- blue-house                               # dated photographs beside the model from each photo's camera, for an independent reviewer
 npm run ready                                             # every check CI runs, inspect, and a drafted PR description
 ```
 
@@ -70,7 +71,7 @@ npm run studio -- check
 npm run build
 ```
 
-Attach `sheet.png`, `map-top.png`, a map screenshot and a viewer screenshot from `shots/<id>/` to the pull request description (drag them in; do not commit them). Fill in the notes file at `studio/landmarks/<id>.md`, put the name you want credited in `builtBy`, and write the reader-facing paragraph in `src/landmarks/<id>/about.md` and your sources in `src/landmarks/<id>/sources.json` and `sources.md`. The maintainer gathers these into [docs/landmark-notes.md](docs/landmark-notes.md), [research/SOURCES.md](research/SOURCES.md) and [research/sources.json](research/sources.json) with `npm run index` after merging; do not edit those three files in a landmark pull request, so landmark pull requests do not conflict with each other. One landmark or one topic per pull request: a pull request that changes a landmark and shared code (`src/app.js`, `src/shared/`, `tools/`, the docs) fails `npm run scope`, which CI runs. Put the shared change in its own pull request first.
+Attach `sheet.png`, `map-top.png`, a map screenshot and a viewer screenshot from `shots/<id>/` to the pull request description (drag them in; do not commit them). Before opening it, have someone who did not build the model (a fresh agent with [studio/prompts/photo-match-reviewer.md](studio/prompts/photo-match-reviewer.md)) compare it with dated photographs through `npm run match -- <id>`; fix every severe difference and record the result with `npm run match -- <id> --note` (see [studio/QUALITY.md](studio/QUALITY.md#獨立實景對照與精修)). If fetching photographs fails behind a proxy, try `NODE_USE_ENV_PROXY=1`. Fill in the notes file at `studio/landmarks/<id>.md`, put the name you want credited in `builtBy`, and write the reader-facing paragraph in `src/landmarks/<id>/about.md` and your sources in `src/landmarks/<id>/sources.json` and `sources.md`. The maintainer gathers these into [docs/landmark-notes.md](docs/landmark-notes.md), [research/SOURCES.md](research/SOURCES.md) and [research/sources.json](research/sources.json) with `npm run index` after merging; do not edit those three files in a landmark pull request, so landmark pull requests do not conflict with each other. One landmark or one topic per pull request: a pull request that changes a landmark and shared code (`src/app.js`, `src/shared/`, `tools/`, the docs) fails `npm run scope`, which CI runs. Put the shared change in its own pull request first.
 
 Reviews are done by the maintainer in spare time and can take a while. Deployment to the public site is handled by the maintainer after merge.
 

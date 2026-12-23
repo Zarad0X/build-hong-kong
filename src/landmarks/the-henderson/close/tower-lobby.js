@@ -21,10 +21,16 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
   const ROOM = `
     vec3 hdRoom(vec3 r){
       float az=atan(r.z,r.x)*6.,bar=smoothstep(.40,.46,abs(fract(az)-.5));
-      vec3 town=mix(vec3(.05,.075,.05),vec3(.62,.70,.78),smoothstep(-.02,.20,r.y+.12*hdHash(vec2(floor(az*2.),3.))-.06));
+      vec3 town=mix(vec3(.05,.075,.05),vec3(.62,.70,.78),smoothstep(-.02,.20,r.y+.14*hdValue(vec2(az*1.7,3.))-.06));
       vec3 c=mix(vec3(.13,.095,.05),town*(1.-.8*bar),smoothstep(-.12,.12,r.x)*mix(1.,.12,hdNight));
       c=mix(c,vec3(.23,.215,.19),smoothstep(.42,.56,r.y));
       return mix(c,vec3(.12,.115,.105),smoothstep(-.04,-.22,r.y));
+    }
+    // The same room as satin metal blurs it.
+    vec3 hdSoft(vec3 r){
+      vec3 c=mix(vec3(.11,.08,.045),vec3(.40,.44,.47)*mix(.55,1.,smoothstep(-.1,.35,r.y)),smoothstep(-.5,.65,r.x)*mix(1.,.15,hdNight));
+      c=mix(c,vec3(.23,.215,.19),smoothstep(.3,.8,r.y));
+      return mix(c,vec3(.13,.125,.115),smoothstep(.1,-.6,r.y));
     }`;
   const bowlPiece = petal => petal.pieces[0];
 
@@ -33,7 +39,7 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
   const pewter = glsl(std(0x6d6b64, 0.4, 0.4), "hd-column-v2", `
     ${MN}
     float side=.5+.5*dot(mn,normalize(vec3(.75,.1,mn.z>0.?.55:-.55)));
-    vec3 c=vec3(.235,.232,.212)*(.30+.95*side*side)+hdRoom(normalize(r+vec3(0.,.25,0.)))*.16;
+    vec3 c=vec3(.235,.232,.212)*(.30+.95*side*side)+hdSoft(normalize(r+vec3(0.,.25,0.)))*.16;
     c+=vec3(.16,.16,.15)*pow(max(dot(r,normalize(vec3(.9,.12,.25))),0.),10.);
     float jy=abs(hkPos.y-15.1),jw=fwidth(hkPos.y);jy=min(jy,abs(hkPos.y-12.2));
     c*=1.-.6*(1.-smoothstep(.008,.014+jw,jy));
@@ -42,7 +48,8 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
   // Dark satin steel round the escalators.
   const darkSteel = glsl(std(0x35363a, 0.42, 0.5), "hd-darksteel-v2", `
     ${MN}
-    vec3 c=hdRoom(r)*.10+(hdRoom(normalize(r+vec3(.22,.1,0.)))+hdRoom(normalize(r+vec3(-.2,.1,.22)))+hdRoom(normalize(r+vec3(0.,.3,-.2))))*.10;
+    vec3 c=hdSoft(r)*.42+vec3(.30,.31,.32)*pow(max(dot(r,normalize(vec3(.75,.55,.1))),0.),7.);
+    c+=vec3(.34,.20,.10)*pow(max(dot(r,normalize(vec3(-.7,.5,-.1))),0.),8.)*.55;
     outgoingLight=c*vec3(.95,.97,1.)*.55+vec3(.010,.0105,.0115);`, ROOM);
   const mirror = reflections.steel(std(0x3a3a3a, 0.1, 0.9), { key: "mirror", tint: [0.46, 0.455, 0.44], blur: 0.01, wave: 0.20, body: `
     float jz=abs(fract(hkPos.z/2.9)-.5)*2.9;
@@ -143,7 +150,7 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
     // The upper landing's glass rail beside the escalators from the third floor.
     put(new T.BoxGeometry(0.03, 1.05, 3.4), railGlass, 2.5, SOFFIT + 0.85, 16.8);
   }
-  const rim = [], bars = [], shade = [];
+  const rim = [], bars = [], shade = [], east = [];
   const strip = (petal, line, half, list) => {
     const g = { pos: [], uv: [], idx: [] }, w = petal.length / petal.panes, piece = bowlPiece(petal);
     line.forEach(([s, y, along], r) => {
@@ -155,7 +162,7 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
   };
   for (const petal of PETALS) {
     const n = petal.panes, piece = bowlPiece(petal);
-    if (petal.id === "E") { shade.push(petalSheet(petal, piece, 0, n, n, [8.8, FLOOR, 13, 16, 18.5, 21.54], -0.35)); continue; }
+    if (petal.id === "E") { east.push(petalSheet(petal, piece, 0, n, n, [8.8, FLOOR, 13, 16, 18.5, 21.54], -0.35)); continue; }
     rim.push(petalSheet(petal, piece, 0, n, n * 2, [FLOOR - 0.2, 11.15], -0.5));
     shade.push(petalSheet(petal, piece, 0, n, n, [8.8, 9.6, FLOOR], -0.3), petalSheet(petal, piece, 0, n, n, [CEILING, 21.54], -0.4));
     for (let s = 0; s <= n; s++) strip(petal, steps(11.1, CEILING, 1.3).map(y => [Math.min(n - 0.05, Math.max(0.05, s)), y, false]), 0.065, bars);
@@ -164,6 +171,8 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
   champagne.side = dark.side = T.DoubleSide;
   put(joinSheets([...rim, ...bars]), champagne);
   put(joinSheets(shade), dark);
+  boards.side = T.DoubleSide;
+  put(joinSheets(east), boards);
 
   // ---- Bulging metal columns: two shells that part at a deep groove on either side ----
   const columnGeo = (() => {
@@ -349,8 +358,8 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
     // Reception: a long bowed counter of veined stone.
     const stone = glsl(std(0xa9a49a, 0.3), "hd-counter-v1", `
       ${MN}
-      float v=hdValue(hkPos.xz*2.6+hkPos.y*2.),w=1.-smoothstep(0.,.07,abs(hdValue(hkPos.zy*2.+v*1.4)-.5));
-      outgoingLight=vec3(.20,.183,.155)*(.42+.45*max(mn.y,0.)+.30*max(mn.x,0.))*(.92+.12*v)*(1.-.28*w)+hdRoom(r)*.10;`, ROOM);
+      vec3 cm=hdMarble(vec2(hkPos.z+hkPos.x*.6,hkPos.y*1.2+hkPos.x*.8),vec2(3.1,9.));
+      outgoingLight=mix(vec3(.20,.183,.155)*cm.x,vec3(.085,.08,.074),cm.y*.6)*(.42+.45*max(mn.y,0.)+.30*max(mn.x,0.))+hdRoom(r)*.10;`, ROOM + shared.MARBLE);
     put(shared.pebble([[-2.9, -4.2], [-1.9, -2.6], [-1.55, -0.8], [-1.9, 1.0], [-2.9, 2.6]], 0.36, 1.06, FLOOR, 0.07), stone);
     put(shared.pebble([[-2.95, -3.9], [-2.05, -2.5], [-1.72, -0.8], [-2.05, 0.9], [-2.95, 2.3]], 0.22, 0.05, FLOOR + 1.06, 0.02), black);
     // Coffee bar at the south end: layers of pale timber ripple round a niche behind a curved stone counter.

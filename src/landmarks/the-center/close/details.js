@@ -169,8 +169,7 @@ window.buildTheCenterCloseDetails = function(ctx) {
     });
   }
 
-  // A. The Queen's Road lettering is stainless on the entrance canopy (close/ground-floor.js);
-  //    there is no hanging fascia board in the 2022 photographs.
+  // A. The Queen's Road canopy carries no lettering or fascia board in the 2022 photographs.
 
   // B. East Jubilee Street Podium Frosted-Cyan Illuminated Signboard & Curved Glass Canopy (ref_06.jpg!)
   const jubSignMat = makeSignMat(1024, 160, (c, w, h) => {

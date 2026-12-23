@@ -361,9 +361,11 @@ window.buildTheCenterGroundFloor = function(ctx) {
     const box = (x, y0, bw, bh, fill) => { c.fillStyle = fill; c.fillRect(x * m, Y(y0 + bh), bw * m, bh * m); };
     for (const y of [0.95, 1.9, 2.85]) { box(0, y, 10.9, 0.018, "#b9bcb8"); }
     box(2.7, 0, 0.55, 3.7, "#7d8a84"); box(2.7, 0, 0.04, 3.7, "#c9cdca");                 // steel-edged pilaster
-    box(3.5, 0, 0.9, 2.2, "rgba(6,8,8,0.7)");                                             // exit door
-    box(3.55, 2.42, 0.62, 0.22, "#eef4ee");
-    c.fillStyle = "#1d6b3c"; c.font = "700 " + 0.15 * m + "px Arial"; c.fillText("EXIT 出口", 3.58 * m, Y(2.47));
+    box(3.47, 0, 0.96, 2.23, "#0c0e0e"); box(3.5, 0, 0.9, 2.2, "#4b514e");                 // solid concealed door
+    box(4.27, 0.98, 0.05, 0.16, "#c9cdca");
+    box(3.6, 2.42, 0.7, 0.22, "#eef4ee");
+    c.fillStyle = "#1d6b3c"; c.font = "700 " + 0.13 * m + "px Arial, 'PingFang HK', sans-serif";
+    c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("EXIT 出口", 3.95 * m, Y(2.525), 0.62 * m);
     box(8.9, 1.75, 1.1, 0.66, "#11161a"); box(8.95, 1.8, 1.0, 0.56, "#7f8ea6");             // screen
     for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(${200 * r()},${180 * r()},${190 * r()},.6)`; c.fillRect((8.96 + r() * 0.88) * m, Y(2.34 - r() * 0.46), 8, 5); }
     const g = c.createLinearGradient(0, Y(3.7), 0, h);
@@ -450,28 +452,38 @@ window.buildTheCenterGroundFloor = function(ctx) {
   goldPots.forEach(([x, z], i) => azaleaCards(azaleaRows, x, 0.68, z, 0.24, 0.2, 22, 40 + i));
   inst(cardGeo, new T.MeshStandardMaterial({ map: azalea, alphaTest: 0.45, side: T.DoubleSide, roughness: 0.8 }), azaleaRows, podium);
 
-  // Concierge counter of white veined stone with backlit lettering, tropical planting on top and an
-  // etched, back-lit glass screen behind (2022-01).
+  // Concierge counter (2022-01, 42): a white veined marble desk on a bowed base of brushed stainless
+  // steel that runs on as a lower wing, with backlit lettering on the steel. Behind it a planted bed
+  // of white pebbles, broad-leaved plants and red flowers stands along an etched, back-lit screen.
   const whiteStone = hk.canvas(512, 256, (c, w, h) => {
     const r = hk.rng(1207);
-    c.fillStyle = "#e9e6e1"; c.fillRect(0, 0, w, h);
-    for (let i = 0; i < 26; i++) {
-      c.strokeStyle = `rgba(120,124,128,${0.15 + r() * 0.35})`;
-      c.lineWidth = 0.6 + r() * 2.4;
-      c.beginPath();
-      let x = r() * w, y = r() * h;
-      c.moveTo(x, y);
-      for (let k = 0; k < 8; k++) { x += 20 + r() * 40; y += (r() - 0.5) * 40; c.lineTo(x, y); }
-      c.stroke();
+    c.fillStyle = "#efedea"; c.fillRect(0, 0, w, h);
+    // Soft grey veins: each is a wide faint haze with a finer line inside it.
+    for (let i = 0; i < 9; i++) {
+      const pts = [];
+      let x = r() * w * 0.9 - 40, y = r() * h, slope = 14 + r() * 16;
+      for (let k = 0; k < 9; k++) { pts.push([x, y]); x += 26 + r() * 30; y += (r() - 0.35) * slope; }
+      for (const [wide, a] of [[22, 0.05], [10, 0.07], [4, 0.1], [1.1, 0.3]]) {
+        c.strokeStyle = `rgba(118,122,128,${a})`; c.lineWidth = wide; c.lineJoin = "round";
+        c.beginPath(); c.moveTo(...pts[0]); for (const q of pts) c.lineTo(...q); c.stroke();
+      }
     }
   });
-  const whiteStoneMat = new T.MeshBasicMaterial({ map: whiteStone, color: 0x9b9893 });
+  const whiteStoneMat = new T.MeshBasicMaterial({ map: whiteStone, color: 0xbdbab5 });
   const desk = new T.Group();
   desk.position.set(12.4, 0, 6.2);
   desk.rotation.y = -0.75;
   podium.add(desk);
-  mesh(desk, new T.BoxGeometry(3.4, 1.12, 0.8), whiteStoneMat, 0, 0.6, 0);
-  mesh(desk, new T.BoxGeometry(3.3, 0.1, 0.7), gateMat, 0, 0.09, 0);
+  const basePlan = new T.Shape();
+  basePlan.moveTo(-1.8, 0.4); basePlan.lineTo(-1.8, -0.34);
+  basePlan.quadraticCurveTo(0, -0.64, 1.8, -0.34); basePlan.lineTo(1.8, 0.4); basePlan.closePath();
+  const baseGeo = new T.ExtrudeGeometry(basePlan, { depth: 0.56, bevelEnabled: false, curveSegments: 14 });
+  baseGeo.rotateX(-Math.PI / 2);
+  mesh(desk, baseGeo, gateMat, 0, 0.11, 0);
+  mesh(desk, new T.BoxGeometry(2.3, 0.56, 1.0), whiteStoneMat, -0.62, 0.95, -0.06);
+  mesh(desk, new T.BoxGeometry(1.2, 0.24, 0.74), gateMat, 1.16, 0.79, -0.04);
+  mesh(desk, new T.BoxGeometry(1.24, 0.03, 0.8), whiteStoneMat, 1.16, 0.925, -0.04);
+  mesh(desk, new T.BoxGeometry(0.42, 0.27, 0.02), rubberMat, -0.2, 1.38, -0.1, 0.2);
   const concierge = hk.canvas(1024, 128, (c, w, h) => {
     c.clearRect(0, 0, w, h);
     c.font = "600 88px 'Helvetica Neue', Arial, sans-serif";
@@ -479,7 +491,7 @@ window.buildTheCenterGroundFloor = function(ctx) {
     c.fillStyle = "#ffffff"; c.shadowColor = "#ffffff"; c.shadowBlur = 18;
     c.fillText("C O N C I E R G E", w / 2, h / 2);
   });
-  mesh(desk, new T.PlaneGeometry(2.4, 0.3), new T.MeshBasicMaterial({ map: concierge, transparent: true, depthWrite: false, toneMapped: false }), 0, 0.6, 0.405);
+  mesh(desk, new T.PlaneGeometry(1.9, 0.24), new T.MeshBasicMaterial({ map: concierge, transparent: true, depthWrite: false, toneMapped: false }), -0.35, 0.4, 0.51);
   const etched = hk.canvas(1024, 256, (c, w, h) => {
     const r = hk.rng(88);
     c.fillStyle = "#cfd8db"; c.fillRect(0, 0, w, h);
@@ -494,7 +506,33 @@ window.buildTheCenterGroundFloor = function(ctx) {
     for (let x = 0; x < w; x += 128) c.fillRect(x, 0, 2, h);
   });
   mesh(podium, new T.PlaneGeometry(8.6, CEIL), new T.MeshBasicMaterial({ map: etched, color: 0x9fa3a5, side: T.DoubleSide }), 16.2, CEIL / 2, 5.4, -1.1);
-  for (let i = 0; i < 4; i++) plants.shrub(podium, 900 + i, 11.6 + i * 0.6, 1.2, 5.4 + i * 0.55, 0.45, 0.75 + (i % 2) * 0.25, { cards: 44, size: 0.42, core: false });
+  const BED_A = -1.1, bed = (x, z) => [15.42 + x * Math.cos(BED_A) + z * Math.sin(BED_A), 5.75 - x * Math.sin(BED_A) + z * Math.cos(BED_A)];
+  const paleStone = new T.MeshStandardMaterial({ color: 0xb7b0a4, roughness: 0.5 });
+  const bedStoneMat = new T.MeshStandardMaterial({ color: 0xd9d6cf, roughness: 0.9 });
+  mesh(podium, new T.BoxGeometry(8.0, 0.3, 1.5), paleStone, 15.42, 0.2, 5.75, BED_A);
+  mesh(podium, new T.BoxGeometry(7.8, 0.02, 1.3), bedStoneMat, 15.42, 0.355, 5.75, BED_A);
+  const cubeRows = [], darkPotRows = [], redRows = [], orchidRows = [];
+  for (const [i, x, kind] of [[0, -3.3, 0], [1, -1.75, 1], [2, -0.3, 2], [3, 1.2, 0], [4, 2.9, 1]]) {
+    const [px, pz] = bed(x, -0.1);
+    if (kind === 0) {
+      cubeRows.push([px, 0.64, pz, BED_A]);
+      plants.shrub(podium, 900 + i, px, 1.15, pz, 0.55, 1.25, { cards: 46, size: 0.62, columns: [0, 1], core: false });
+    } else {
+      darkPotRows.push([px, 0.56, pz]);
+      if (kind === 1) plants.shrub(podium, 900 + i, px, 0.85, pz, 0.36, 0.62, { cards: 40, row: 0, columns: [0], size: 0.34 });
+      else azaleaCards(orchidRows, px, 1.02, pz, 0.34, 0.26, 26, 60);
+    }
+  }
+  for (let i = 0; i < 6; i++) {
+    const [px, pz] = bed(-3.1 + i * 1.25, -0.42 + (i % 2) * 0.2);
+    plants.shrub(podium, 920 + i, px, 0.34, pz, 0.5, 0.55, { cards: 26, row: 1, columns: [0], size: 0.42, core: false });
+  }
+  for (let i = 0; i < 9; i++) { const [px, pz] = bed(-3.4 + i * 0.85, 0.36); azaleaCards(redRows, px, 0.44, pz, 0.26, 0.07, 9, 70 + i); }
+  inst(new T.BoxGeometry(0.58, 0.58, 0.58), gateMat, cubeRows, podium);
+  inst(new T.CylinderGeometry(0.27, 0.19, 0.42, 16), rubberMat, darkPotRows, podium);
+  const bloom = color => new T.MeshStandardMaterial({ map: azalea, color, alphaTest: 0.45, side: T.DoubleSide, roughness: 0.8 });
+  inst(cardGeo, bloom(0xe05a9a), orchidRows, podium);
+  inst(cardGeo, bloom(0xe8413a), redRows, podium);
 
   // Three escalators side by side at the garden side, rising west to the first floor (2022-01, 44 and
   // 47): stepped treads, clear balustrades on steel decks, and one unbroken black handrail a side that
@@ -564,8 +602,13 @@ window.buildTheCenterGroundFloor = function(ctx) {
   });
   mesh(podium, new T.BoxGeometry(0.06, 0.44, 4.7), gateMat, -4.34, CEIL - 0.22, 8.15);
   mesh(podium, new T.PlaneGeometry(4.6, 0.42), new T.MeshBasicMaterial({ map: board, color: 0xb5b2ad }), -4.3, CEIL - 0.22, 8.15, Math.PI / 2);
-  // Bamboo planted beyond the escalators, against the garden glass.
-  for (let i = 0; i < 5; i++) plants.bamboo(podium, 5000 + i, -14.2 - (i % 2) * 0.7, 0.05, 4.2 + i * 2.1, 2.9 + (i % 3) * 0.25, 0.85, 110, 8);
+  // Slim bamboo in a low stone trough beyond the escalators, over a green edging (2022-01, 46).
+  mesh(podium, new T.BoxGeometry(1.1, 0.42, 9.6), paleStone, -14.6, 0.3, 8.4);
+  mesh(podium, new T.BoxGeometry(0.94, 0.02, 9.4), plants.soilMat, -14.6, 0.515, 8.4);
+  for (let i = 0; i < 6; i++) {
+    plants.bamboo(podium, 5000 + i, -14.6, 0.5, 4.4 + i * 1.6, 3.0 + (i % 3) * 0.1, 0.5, 84, 7);
+    plants.shrub(podium, 5020 + i, -14.5, 0.5, 4.4 + i * 1.6, 0.62, 0.34, { cards: 24, row: 0, columns: [0], size: 0.34, core: false });
+  }
 
   // =========================================================================
   // 2. QUEEN'S ROAD PORCH (2022-08 photograph from the plaza): an 11.2 m high dark recess between the
@@ -686,31 +729,6 @@ window.buildTheCenterGroundFloor = function(ctx) {
     ...[-1.95, -0.65, 0.65, 1.95].map(x => [x, 1.36, PZ0 + 0.06, 0, 0.07, 2.72, 1])], podium);
   inst(new T.CylinderGeometry(0.022, 0.022, 1.3, 8), mats.steelMat,
     [-1.45, -1.15, -0.15, 0.15, 1.15, 1.45].map(x => [x, 1.25, PZ0 + 0.16]), podium);
-
-  // Name on the lower lip of the canopy, in raised stainless letters over a dark backing line. The
-  // exact position is inferred: the dated photographs confirm steel lettering, not its height.
-  const letters = hk.canvas(2048, 192, (c, w, h) => {
-    c.clearRect(0, 0, w, h);
-    const g = c.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, "#ffffff"); g.addColorStop(0.5, "#d9dcdc"); g.addColorStop(1, "#ffffff");
-    c.textBaseline = "middle";
-    c.lineJoin = "round";
-    const draw = (o, paint, stroke) => {
-      c.fillStyle = c.strokeStyle = paint;
-      c.font = "700 128px 'Noto Sans TC', 'PingFang HK', sans-serif";
-      c.lineWidth = stroke;
-      c.fillText("中 環 中 心", 330 + o, h / 2 + o);
-      if (stroke) c.strokeText("中 環 中 心", 330 + o, h / 2 + o);
-      c.font = "700 118px 'Helvetica Neue', Arial, sans-serif";
-      c.fillText("THE CENTER", 1130 + o, h / 2 + 4 + o);
-      if (stroke) c.strokeText("THE CENTER", 1130 + o, h / 2 + 4 + o);
-      c.lineWidth = 11 + stroke;
-      for (const rot of [0, Math.PI / 4]) { c.save(); c.translate(200 + o, h / 2 + o); c.rotate(rot); c.strokeRect(-46, -46, 92, 92); c.restore(); }
-    };
-    draw(5, "rgba(8,8,8,0.9)", 10);
-    draw(0, g, 0);
-  });
-  mesh(podium, new T.PlaneGeometry(7.2, 0.675), new T.MeshBasicMaterial({ map: letters, transparent: true, depthWrite: false }), 0, 8.0, 18.72);
 
   // =========================================================================
   // 3. PLAZA POOL: a rounded overflow lip of grey granite, a dark green speckled floor seen through
@@ -1251,4 +1269,50 @@ window.buildTheCenterGroundFloor = function(ctx) {
   inst(box, mats.steelMat, leafRows, podium);
   inst(box, greenFinMat, sideRows, podium);
   inst(new T.TubeGeometry(loop, 14, 0.02, 6), mats.steelMat, pullRows, podium);
+
+  // =========================================================================
+  // 7. COVERED WAY from the hall's west doors to Queen's Road (2022-01 48, 2022-08 56, 2023-02 68):
+  //    a row of glass posts between paired tubes on the garden side, taller than the roof, with ties
+  //    down to a slim glass roof that hangs out over the plaza and carries a fringe of glass drops.
+  // =========================================================================
+  const WAY0 = [-17.7, 30.2], WAY1 = [-13.2, 50.5], WIDE = 2.5, ROOF_IN = 3.0, ROOF_OUT = 3.3;
+  const wayLen = Math.hypot(WAY1[0] - WAY0[0], WAY1[1] - WAY0[1]), wx = (WAY1[0] - WAY0[0]) / wayLen, wz = (WAY1[1] - WAY0[1]) / wayLen;
+  // u runs towards the road, v out over the plaza.
+  const way = (u, v, y) => [WAY0[0] + wx * u + wz * v, y, WAY0[1] + wz * u - wx * v], wayTurn = Math.atan2(-wz, wx);
+  const wayRows = [], fineRows = [], finRows = [], POSTS = 7;
+  const link = (rows, a, b, r) => stem(rows, ...a, ...b, r);
+  const roofY = v => ROOF_IN + ((ROOF_OUT - ROOF_IN) * v) / WIDE;
+  for (let i = 0; i < POSTS; i++) {
+    const u = 0.5 + (i * (wayLen - 1)) / (POSTS - 1);
+    for (const s of [-1, 1]) link(wayRows, way(u + s * 0.2, 0, 0), way(u + s * 0.2, 0, 4.7), 0.07);
+    finRows.push([...way(u, 0, 2.45), wayTurn, 0.3, 4.9, 0.05]);
+    link(wayRows, way(u, 0.05, 4.5), way(u, WIDE - 0.25, roofY(WIDE) + 0.08), 0.045);
+    if (i < POSTS - 1) link(wayRows, way(u, 0.05, 4.5), way(u + 1.7, WIDE - 0.25, roofY(WIDE) + 0.08), 0.035);
+    link(wayRows, way(u, -0.1, roofY(0) - 0.05), way(u, WIDE, roofY(WIDE) - 0.05), 0.07);
+  }
+  for (const [v, r] of [[0, 0.08], [WIDE * 0.5, 0.045], [WIDE, 0.08]]) link(wayRows, way(0, v, roofY(v)), way(wayLen, v, roofY(v)), r);
+  for (let u = 0.9; u < wayLen; u += 0.9) link(fineRows, way(u, 0, roofY(0) + 0.05), way(u, WIDE, roofY(WIDE) + 0.05), 0.028);
+  inst(new T.CylinderGeometry(1, 1, 1, 10), mats.steelMat, wayRows, ground, true);
+  inst(new T.CylinderGeometry(1, 1, 1, 5, 1, true), mats.steelMat, fineRows, ground);
+  inst(box, greenFinMat, finRows, ground);
+  const quad = pts => {
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(pts.flat(), 3));
+    g.setAttribute("uv", new T.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2));
+    g.setIndex([0, 1, 2, 0, 2, 3]);
+    g.computeVertexNormals();
+    return g;
+  };
+  mesh(ground, quad([way(-0.2, -0.15, roofY(0) + 0.09), way(wayLen + 0.2, -0.15, roofY(0) + 0.09), way(wayLen + 0.2, WIDE + 0.2, roofY(WIDE) + 0.11), way(-0.2, WIDE + 0.2, roofY(WIDE) + 0.11)]), mats.rotundaGlassMat, 0, 0, 0);
+  const drops = hk.canvas(256, 128, (c, w, h) => {
+    const r = hk.rng(6868);
+    c.clearRect(0, 0, w, h);
+    for (let x = 4; x < w; x += 10) {
+      const len = h * (0.55 + 0.4 * r());
+      c.fillStyle = "rgba(205,214,206,0.9)"; c.fillRect(x, 0, 1.6, len);
+      for (let y = 8 + r() * 8; y < len; y += 13) { c.fillStyle = r() > 0.4 ? "#eef3ec" : "#a9a690"; c.beginPath(); c.ellipse(x + 0.8, y, 2.7, 4.6, 0, 0, 7); c.fill(); }
+    }
+  });
+  const dropMat = new T.MeshStandardMaterial({ map: repeatTex(drops, wayLen / 1.1, 1), alphaTest: 0.35, side: T.DoubleSide, roughness: 0.25, metalness: 0.1 });
+  for (const v of [WIDE - 0.06, WIDE + 0.06]) mesh(ground, quad([way(0, v, roofY(v) - 0.62), way(wayLen, v, roofY(v) - 0.62), way(wayLen, v, roofY(v) - 0.04), way(0, v, roofY(v) - 0.04)]), dropMat, 0, 0, 0);
 };

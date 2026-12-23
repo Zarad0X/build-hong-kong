@@ -144,8 +144,10 @@ window.luiSengChunRear=L=>{
   }
   for(const[u,v,h]of[[7.0,-10.0,.7],[5.6,-11.0,.6],[5.4,-9.7,.8]]){const[x,z]=xz(u,v);long.clump(x,G+.17,z,"big",h,{count:4,seed:u*7});}
   dark.done();long.done();
-  // Two bronze figures on the paving beside the bed: a physician feels the pulse of a seated man.
-  {const[x,z]=xz(4.45,-10.05);kit.emit(ground,L.figureMetal,window.luiSengChunSeatedFigures(T),x,G+.012,z,1,1,1,turn(-1,-.25));}
+  // Two bronze figures on the paving beside the bed: the patient on the left holds out his arm, the physician feels the pulse.
+  {const[x,z]=xz(4.45,-10.05);for(const who of["Patient","Physician"])kit.emit(ground,L.figureMetal,window["luiSengChunBronze"+who](T),x,G+.012,z,1,1,1,turn(-1,-.25));
+    // The stone seat under each of them.
+    const r=turn(-1,-.25);for(const[u,d,a]of[[-.36,.17,.80],[.34,-.15,-.44]]){const p=u+Math.sin(a)*-.09,q=d+Math.cos(a)*-.09;box(ground,m.granite,x+p*Math.cos(r)+q*Math.sin(r),G+.21,z-p*Math.sin(r)+q*Math.cos(r),.64,.42,.42,r+a);}}
   // The plain wall by the yard: grey concrete with render seams, lift joints, rain marks and a few pipes; the inside is paler.
   for(const[s,y0,y1,q]of[[S1-.22,.12,3.1,.022],[S1-.36,.12,2.7,.03]]){const p=yard.pt(s,0,.18);tube(base,m.grey,p[0],(y0+y1)/2,p[2],q,y1-y0,q,10);}
   return{};

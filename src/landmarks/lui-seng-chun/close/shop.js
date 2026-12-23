@@ -51,7 +51,7 @@ window.luiSengChunShop=(L,{glyphs,SONG})=>{
     L.shade(x,key,`vec3 n=lsN,ray=hsRay(),r=reflect(ray,n);vec2 q=lsFace(hkPos,n);float up=.42+.38*n.y+.20*max(dot(n,normalize(vec3(-.3,.2,.6))),0.);
       float lamp=smoothstep(.62,.98,r.y+.10*(hsValue(q*6.)-.5))*.34+smoothstep(.80,.97,dot(r,normalize(vec3(-.45,.35,.75))))*.30;
       outgoingLight=diffuseColor.rgb*(.22+1.0*up)*(.92+.14*hsValue(hkPos.xy*13.+hkPos.z*9.))+vec3(${hi})*(lamp+.22*pow(1.-abs(dot(n,ray)),3.));`);return x;};
-  const urnMetal=metal("urn",0x514539,".36,.31,.25"),gilt=metal("gilt",0x6f5a42,".46,.38,.26"),figure=metal("figure",0x49423a,".60,.54,.47");L.figureMetal=figure;
+  const urnMetal=metal("urn",0x514539,".36,.31,.25"),gilt=metal("gilt",0x6f5a42,".46,.38,.26");
   {const urn=mesh("TeaUrn"),dragon=mesh("UrnDragon"),band=glyphs(1280,512,(c,W,H)=>{
       c.fillStyle=c.strokeStyle="#76654f";[..."堂春生雷"].forEach((k,i)=>LT.glyph(c,k,180+i*250,290,170));
       // Fret of the neck: pairs of square hooks.
@@ -88,18 +88,20 @@ window.luiSengChunShop=(L,{glyphs,SONG})=>{
 
   // ---- White column, white wall with its two doors, the carved board, the underside of the stair, white cupboards.
   span(white,8.52,8.80,-5.36,-5.08,G,2.60);
-  {const back=wall([8.66,-5.42],[9.02,-8.9]),W=back.w,w={w:W,r:back.r,pt:(s,...o)=>back.pt(W-s,...o),box:(g,mt,a,b,...o)=>back.box(g,mt,W-b,W-a,...o),quad:(g,mt,a,b,...o)=>back.quad(g,mt,W-b,W-a,...o)};w.box(B,white,0,w.w,G,4.5,-.05,.02);
+  {const back=wall([8.55,-5.42],[9.44,-8.66]),W=back.w,w={w:W,r:back.r,pt:(s,...o)=>back.pt(W-s,...o),box:(g,mt,a,b,...o)=>back.box(g,mt,W-b,W-a,...o),quad:(g,mt,a,b,...o)=>back.quad(g,mt,W-b,W-a,...o)};w.box(B,white,0,w.w,G,4.5,-.05,.02);
     const door=(a,b,h)=>{for(const[x0,x1,y0,y1]of[[a,a+.012,G,h],[b-.012,b,G,h],[a,b,h-.012,h]])w.box(B,grey,x0,x1,y0,y1,.015,.024);};
     const e=w.w;door(e-1.06,e-.16,2.16);door(e-2.12,e-1.22,2.06);w.box(B,black,e-.98,e-.92,1.02,1.18,.02,.03);w.box(B,black,e-1.36,e-1.30,1.02,1.18,.02,.03);
     // Brass plaque in a black frame; its text cannot be read in the photographs and is only suggested by fine lines.
     w.box(B,black,e-.86,e-.34,1.22,2.0,.02,.045);w.quad(B,L.sheet(256,384,(c,W,H)=>{const g=c.createLinearGradient(0,0,W,0);[[0,"#7d6a42"],[.35,"#c9b27c"],[.6,"#8f7a4c"],[1,"#b8a06a"]].forEach(([k,v])=>g.addColorStop(k,v));c.fillStyle=g;c.fillRect(0,0,W,H);c.fillStyle="rgba(70,56,34,.45)";for(let y=46;y<H-60;y+=13)c.fillRect(58,y,140-(y*7%50),2);},{glow:.25,rough:.3,metal:.5}),e-.82,e-.38,1.26,1.96,.048);
     emit(B,brown,mesh("BatBoard"),...w.pt(e-.61,3.02,.07),1.02,.98,1,w.r);
-    w.box(B,white,e-3.3,e-2.30,G,4.4,.02,.10);for(let j=0;j<2;j++){const s=e-3.24+j*.48;w.box(B,grey,s,s+.42,.30,2.55,.10,.104);for(let i=0;i<30;i++)w.box(B,white,s+.03,s+.39,.38+i*.07,.42+i*.07,.103,.118);}
-    // Stair soffit in broad, slightly turned faces.
-    const f=[[.05,2.62,.05],[.05,3.05,1.10],[.05,3.42,1.15],[.05,3.86,1.60],[.05,4.5,1.62]],g=[[1.62,2.10,.05],[1.70,2.78,1.15],[1.70,3.12,1.22],[1.70,3.66,1.72],[1.70,4.5,1.74]];
-    const pt=([s,y,t])=>w.pt(e-1.02-s,y,t);for(let i=1;i<f.length;i++)quad(B,i%2?grey:white,pt(g[i-1]),pt(f[i-1]),pt(f[i]),pt(g[i]));
-    for(const h of[f,g]){for(let i=1;i<h.length-1;i++)quad(B,white,pt(h[0]),pt(h[i]),pt(h[i+1]),pt(h[i+1]));quad(B,white,pt(h[0]),pt(h.at(-1)),pt([h.at(-1)[0],4.5,.05]),pt([h.at(-1)[0],4.5,.05]));}
-    for(const s of[2.02,2.16]){const[x,,z]=w.pt(e-s-1.02,3.4,.5);tube(B,white,x,3.5,z,.045,2.0,.045,14);}}
+    // White cupboards with louvred doors; two pipes come down behind their top.
+    w.box(B,white,.03,e-2.32,G,2.95,.02,.10);w.box(B,black,.03,e-2.32,2.95,2.99,.02,.06);for(let j=0;j<2;j++){const s=.06+j*.44;w.box(B,grey,s,s+.40,.30,2.55,.10,.104);for(let i=0;i<30;i++)w.box(B,white,s+.03,s+.37,.38+i*.07,.42+i*.07,.103,.118);}
+    for(const s of[2.46,2.62]){const[x,,z]=w.pt(e-s,3.4,.075);tube(B,white,x,3.73,z,.042,1.54,.042,14);}
+    // Underside of the stair above the second door: one closed body of folded plaster faces, from the wall up to the ceiling.
+    const f=[[1.10,2.14,.02],[1.06,2.98,.56],[1.00,3.20,.66],[.98,3.44,.60],[.98,4.5,.64]],g=[[2.31,2.10,.02],[2.31,2.78,.64],[2.31,3.16,.76],[2.31,3.40,.67],[2.31,4.5,.72]];
+    const soffit=lit("soffit",0xe8e5dc,.80,"own*=1.+.62*min(n.y,0.)+.04*hsValue(q*1.7);"),pt=([s,y,t])=>w.pt(e-s,y,t);
+    for(let i=1;i<f.length;i++)quad(B,soffit,pt(g[i-1]),pt(f[i-1]),pt(f[i]),pt(g[i]));
+    for(const h of[f,g])for(let i=1;i<h.length;i++)quad(B,soffit,pt([h[i-1][0],h[i-1][1],.02]),pt([h[i-1][0],h[i-1][1],h[i-1][2]+.0005]),pt(h[i]),pt([h[i][0],h[i][1],.02]));}
 
   // ---- Black chairs and the dark table of the waiting corner.
   const chair=(u,v,a)=>{const p=(s,o,y)=>{const[x,z]=xz(u+Math.cos(a)*s-Math.sin(a)*o,v+Math.sin(a)*s+Math.cos(a)*o);return[x,y,z];},bar=(a0,b0,r=.032)=>beam(B,black,p(...a0),p(...b0),r);

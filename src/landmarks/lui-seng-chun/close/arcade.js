@@ -82,25 +82,28 @@ window.luiSengChunArcade=L=>{
   const frame=(w,mt,s0,s1,y0,y1,t=.09,d0=-.12,d1=.0)=>{bar(w,mt,s0,s0+t,y0,y1,d0,d1);bar(w,mt,s1-t,s1,y0,y1,d0,d1);bar(w,mt,s0,s1,y1-t,y1,d0,d1);bar(w,mt,s0,s1,y0,y0+t,d0,d1);};
   bar(lck,m.trim,.15,3.97,.05,.40,-.24,.05);bar(lck,m.trim,3.86,3.97,.4,2.94,-.24,.03);
   frame(lck,m.bronze,.15,1.02,.40,2.93,.07);frame(lck,m.bronze,1.02,3.86,.40,2.93,.055);
-  lck.quad(B,m.recess,.2,.98,.42,2.9,-.16);lck.quad(B,m.pane,.2,1.0,.44,2.9,-.06);lck.quad(B,m.pane,1.06,3.82,.44,2.9,-.06);
+  lck.quad(B,m.recess,.2,.98,.42,2.9,-.16);lck.quad(B,m.pane,.2,1.0,.44,2.9,-.06);lck.quad(B,L.paneClear,1.06,3.82,.44,2.9,-.06);
   const white=m.white;
   bar(lck,L.bright,1.02,3.92,.36,.44,-.95,-.12);lck.quad(B,L.bright,1.02,3.92,.44,2.93,-.86);
   bar(lck,m.shop,1.15,3.8,2.86,2.89,-.6,-.3);
-  // The house itself as a white relief along the back of the window: columns, ledges, balustrades, paired windows.
-  {const D=(s0,s1,y0,y1,t1=-.70,mt=L.bright)=>bar(lck,mt,s0,s1,y0,y1,-.86,t1),S0=2.22,S1=3.82,W=(S1-S0)/4;
-    bar(lck,L.bright,1.02,1.055,.44,2.93,-.86,-.12);D(1.06,S1,.44,.52,-.52);D(S0,S1,.52,2.40,-.80);
-    for(let i=0;i<=4;i++){const s=S0+W*i;D(s-.035,s+.035,.52,2.40,-.70);for(const y of[1.02,1.50,1.95,2.36])D(s-.05,s+.05,y,y+.045,-.685);}
-    for(const[y,t]of[[1.06,-.64],[1.98,-.65],[2.40,-.62]]){D(S0-.06,S1+.04,y,y+.035,t+.015);D(S0-.09,S1+.05,y+.035,y+.07,t+.04);}D(S0-.04,S1,1.52,1.55,-.67);
-    D(S0-.02,S1,2.47,2.56,-.72);D(2.62,3.42,2.56,2.70,-.72);D(2.74,3.30,2.70,2.75,-.72);
-    for(let i=0;i<4;i++){const a=S0+W*i+.06,z=S0+W*(i+1)-.06,c=(a+z)/2;
-      for(const[y0,y1]of[[1.24,1.49],[1.68,1.93],[2.09,2.33]])for(const k of[-1,1]){const u0=c+k*(z-a)*.24-.055;lck.quad(B,L.shade2,u0,u0+.11,y0,y1,-.797);D(u0-.012,u0,y0,y1,-.775);D(u0+.11,u0+.122,y0,y1,-.775);D(u0-.012,u0+.122,y1,y1+.014,-.775);D(u0,u0+.11,(y0+y1)/2,(y0+y1)/2+.008,-.785);}
-      for(const y of[1.10,1.56]){D(a-.02,z+.02,y+.10,y+.12,-.69);for(let j=0;j<9;j++){const u=a+(z-a)*(j+.5)/9;D(u-.009,u+.009,y,y+.10,-.715);}}
-      lck.quad(B,L.shade2,a+.02,z-.02,.56,.98,-.797);D(c-.008,c+.008,.56,.98,-.78);}}
+  // The house itself as a white relief, nearly as high as the pane: five bays of recessed panels between pilasters, a pair
+  // of narrow windows in each, balustrade bands, a stepped cornice and a small pediment with the name (SS2_05).
+  {const D=(s0,s1,y0,y1,t1=-.70,mt=L.relief)=>bar(lck,mt,s0,s1,y0,y1,-.86,t1),S0=1.10,S1=3.86,N=5,W=(S1-S0)/N;
+    bar(lck,L.bright,1.02,1.055,.44,2.93,-.86,-.12);D(1.06,S1,.44,.50,-.56);D(1.06,S1,2.50,2.93,-.85);D(S0,S1,.50,2.50,-.80);
+    for(let i=0;i<=N;i++){const s=Math.min(S1-.045,Math.max(S0+.045,S0+W*i));D(s-.045,s+.045,.50,2.50,-.68);for(const y of[.96,1.43,1.88,2.44])D(s-.06,s+.06,y,y+.04,-.66);D(s-.055,s+.055,.50,.56,-.665);}
+    for(const[y,t]of[[1.00,-.60],[1.47,-.61],[1.92,-.61]]){D(S0,S1,y,y+.022,t+.0);D(S0,S1,y+.022,y+.050,t+.04);}
+    for(const[y,t]of[[2.48,-.64],[2.52,-.59],[2.565,-.55]])D(S0,S1,y,y+.045,t);D(S0,S1,2.61,2.64,-.70);
+    const c0=S0+W*2.5;D(c0-.42,c0+.42,2.60,2.71,-.66);D(c0-.33,c0+.33,2.71,2.765,-.66);D(c0-.20,c0+.20,2.765,2.80,-.66);D(c0-.35,c0+.35,2.765,2.775,-.63);
+    for(let i=0;i<N;i++){const a=S0+W*i+.045,z=a+W-.09,c=(a+z)/2;
+      D(a+.05,z-.05,.60,.63,-.775);D(a+.05,z-.05,.90,.93,-.775);D(a+.05,a+.075,.63,.90,-.775);D(z-.075,z-.05,.63,.90,-.775);
+      for(const y of[1.05,1.52,1.97]){D(a,z,y,y+.025,-.70);D(a,z,y+.115,y+.14,-.69);for(let j=0;j<9;j++){const u=a+(z-a)*(j+.5)/9;D(u-.011,u+.011,y+.025,y+.115,-.715);}
+        const y0=y+.155,y1=y+.345;D(a+.02,z-.02,y1+.035,y1+.055,-.77);
+        for(const k of[-1,1]){const u=c+k*W*.21;D(u-.075,u+.075,y0-.012,y0,-.755);D(u-.075,u+.075,y1,y1+.014,-.755);for(const q of[-1,1]){const h=u+q*.030;lck.quad(B,L.slit,h-.017,h+.017,y0,y1,-.797);}D(u-.012,u+.012,y0,y1,-.775);for(const q of[-1,1])D(u+q*.062-.012,u+q*.062+.012,y0,y1,-.77);}}}}
   const glyphs=(w,h,paint)=>L.sheet(w,h,(c,W,H)=>{c.clearRect(0,0,W,H);c.textAlign="center";c.textBaseline="middle";paint(c,W,H);},{clear:true});
   // The name in blue on the glass, the same hand as the boards.
   const LT=window.luiSengChunLettering,onGlass=mt=>{mt.side=T.DoubleSide;return mt;};
   lck.quad(B,onGlass(glyphs(160,640,c=>{c.fillStyle="#274f8f";[..."雷生春堂"].forEach((k,i)=>LT.glyph(c,k,12,12+i*158,136));})),2.30,2.60,1.02,2.22,-.045);
-  lck.quad(B,glyphs(768,208,c=>{c.fillStyle="#23211f";[..."春生雷"].forEach((k,i)=>LT.glyph(c,k,60+i*236,16,176));}),2.70,3.34,2.545,2.72,-.714);
+  lck.quad(B,glyphs(768,208,c=>{c.fillStyle="#23211f";[..."春生雷"].forEach((k,i)=>LT.glyph(c,k,60+i*236,16,176));}),2.225,2.735,2.622,2.755,-.655);
 
   // ---- Middle bay: four tall sheets in bronze frames, long pull handles, couplet on the outer sheets.
   bar(lck,m.trim,4.68,4.80,.05,2.94,-.24,.03);bar(lck,m.trim,8.56,8.63,.05,2.94,-.24,.03);

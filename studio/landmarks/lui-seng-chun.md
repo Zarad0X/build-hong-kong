@@ -72,7 +72,7 @@
 | 牆腳與柱墩是綠色水磨石，門框和嵌板是玫瑰紅水磨石；迴廊鋪灰紅長磚 | 塘尾道木窗與水磨石（2020）、騎樓迴廊全長（2012） | 符合 |
 | 後方有三層鐵枝欄杆露台、2012 年的鋼樓梯、灰色側牆和小院；院內兩棵樹，前面一棵葉小而密，後面一棵葉大 | 塘尾道立面與後方活化鋼梯（2020）、後院閘門、街名牌與兩棵樹（2020） | 近似，樓梯平台的外形按照片，梯段走法屬推定 |
 | 天台鋪大階磚，有梯屋、藥圃牌、花盆、百葉圍屏、煙囪和兩支旗杆，一支在轉角山牆後，一支在荔枝角道山牆後 | 天台中草藥園圃與煙囪旗杆（2021）、天台煙囪（2021）、天台旗杆（2021） | 近似，花盆位置與植物種類屬推定 |
-| 小院樹下有兩個坐着的古裝銅像，相對傾談 | 院內銅像正面（2020）、院內銅像與榕樹（2022-12） | 近似，姿勢和衣褶按照片，面容從簡 |
+| 小院樹下有兩個坐着的古裝銅像，相對傾談 | 院內銅像正面（2020）、院內銅像與榕樹（2022-12） | 近似，姿勢、面容和衣褶按照片，石座從簡 |
 | 正門內是深色木花罩，掛兩塊金字匾，後面是白色天花、陳列瓷瓶的玻璃櫃、盡頭的升降機 | 門內木花罩與兩塊金字匾（2020）、門內全景（2022-12） | 近似，櫃的尺寸和瓷瓶逐件位置屬推定 |
 
 ### 模型上的文字
@@ -115,10 +115,11 @@
 | 花罩垂花 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_35.jpg | 兩片花罩交角下的鏤空垂花 | studio/tools/lui-seng-chun/screen_pendant.py | landmarks/lui-seng-chun/close/screen-pendant.js | luiSengChunScreenPendant | prow | 1 件 |
 | 蝙蝠紋木雕 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_35.jpg | 白牆門頂上的弧邊木雕板 | studio/tools/lui-seng-chun/bat_board.py | landmarks/lui-seng-chun/close/bat-board.js | luiSengChunBatBoard | prow | 1 件；紋樣按照片概括 |
 | 趟門柱頭瓶花雕刻 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_16.jpg | 趟門兩端柱頭的瓶形雕花 | studio/tools/lui-seng-chun/corner_carving.py | landmarks/lui-seng-chun/close/corner-carving.js | luiSengChunCornerCarving | shopfront | 2 件；花葉概括 |
-| 院內兩個坐像 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_06.jpg | 古裝人像、髮髻、寬袖和衣褶是自由曲面 | studio/tools/lui-seng-chun/seated_figures.py | landmarks/lui-seng-chun/close/seated-figures.js | luiSengChunSeatedFigures | tongmi | 1 組兩人；面容從簡，不是逐件複製 |
+| 院內銅像：求診者 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_06.jpg | 前傾的老人，尖鬚，一手撫胸，一手伸出讓人把脈；眉骨、眼窩、鼻、鬚、髮髻和衣褶是自由曲面 | studio/tools/lui-seng-chun/seated_patient.py | landmarks/lui-seng-chun/close/seated-patient.js | luiSengChunBronzePatient | tongmi | 1 件；共用 bronze_men.py，衣褶按照片概括，不是逐道複製 |
+| 院內銅像：醫者 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_06.jpg | 坐直而較寬的男子，一手按着對方手腕，一手指向對方 | studio/tools/lui-seng-chun/seated_physician.py | landmarks/lui-seng-chun/close/seated-physician.js | luiSengChunBronzePhysician | tongmi | 1 件；共用 bronze_men.py；照片裏兩人坐在花槽石邊，模型用兩個石座代替 |
 | 平面、各層簷口、柱與玻璃 | measured | parametric | https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_131.pdf | 一條外輪廓線帶動簷口、欄杆、玻璃和地台，平面與高度由圖則和照片量得 | - | landmarks/lui-seng-chun/lui-seng-chun.js | - | orbit | 高度誤差約 0.3 米 |
 | 樓上立面細部與玻璃後的騎樓 | measured | parametric | https://commons.wikimedia.org/wiki/File:%E6%97%BA%E8%A7%92_Mong_Kok_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E9%A8%8E%E6%A8%93_Verandah,_2021.jpg | 窗框、水管、射燈、燈槽天花、簾、木門與長椅 | - | landmarks/lui-seng-chun/close/facade.js | - | balcony | 簾和燈的狀態取自 2020–2022 年照片；內牆門的位置屬推定 |
-| 迴廊、三個舖面與正門 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_16.jpg | 趟門、拉閘、窗花、水磨石柱墩、牌匾、拉手、對聯和櫥窗浮雕逐件按照片量位 | - | landmarks/lui-seng-chun/close/arcade.js | - | shopfront | 櫥窗浮雕的窗格按照片概括；玻璃上的臨時告示不放 |
+| 迴廊、三個舖面與正門 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_16.jpg | 趟門、拉閘、窗花、水磨石柱墩、牌匾、拉手、對聯和櫥窗浮雕逐件按照片量位 | - | landmarks/lui-seng-chun/close/arcade.js | - | shopfront | 櫥窗浮雕在照片裏被石柱遮去左半，五個開間按看得見的部分推定；玻璃上的臨時告示不放 |
 | 舖內陳設 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_02.jpg | 玻璃櫃與瓷瓶、櫃台、燈箱、白色天花、升降機、椅和木匾按照片排位 | - | landmarks/lui-seng-chun/close/shop.js | - | prow | 家具尺寸與瓷瓶逐件位置屬推定 |
 | 後方露台、鋼樓梯、側牆與院子 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_20.jpg | 平台外形、斜靠玻璃、鐵枝欄杆與院閘都有固定截面 | - | landmarks/lui-seng-chun/close/rear.js | - | tongmi | 梯段走法屬推定 |
 | 天台藥圃 | measured | parametric | https://commons.wikimedia.org/wiki/File:%E6%97%BA%E8%A7%92_Mong_Kok_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A4%A9%E5%8F%B0_Rooftop,_2021.jpg | 梯屋、百葉圍屏、煙囪、花盆與大階磚 | - | landmarks/lui-seng-chun/close/roof.js | - | rooftop | 花盆與冷氣機位置屬推定 |
@@ -141,6 +142,7 @@
 | 獨立複核的 22 項差異，對照 50 至 66 號等照片 | 每處用接近照片的機位渲染，和照片並排放大看 | 「春」「雷」缺下半；題匾陷在牆內；少一支旗杆；簷口接縫突出；水漬成塊；舖內、茶鼎、天台和樹太簡單 | 山牆與木匾的字由照片重新描出；門楣、簷口、石材與灰泥重做；舖內、茶鼎、院子與天台按照片重建，另加兩個銅像 |
 | 夜景照片（日期不明） | 夜間視角並排 | 樓上室內過亮，柱身沒有照亮 | 柱身由下向上加暖光，山牆字板最亮，室內減暗 |
 | 1.6 米眼高再繞行 18 個機位 | 固定機位渲染，看拼圖 | 射燈有兩個懸在拱旁；巴士牌柱擋住轉角 | 射燈改放在簷口上，牌柱移到路口外側 |
+| 院內銅像、門內白牆、櫥窗浮雕再對照（SS2 06、SS2 35、SS2 05） | 同角度並排放大 | 銅像沒有面容；白牆三分之二被後牆蓋住，樓梯底只露出一塊灰面；櫥窗浮雕太淡太矮 | 銅像分頭、手、衣袍重新雕塑；白牆移到後牆之前，樓梯底做成連續的摺面；浮雕加高到接近滿窗，窗洞和柱加深 |
 
 ## 交付複核
 
@@ -169,7 +171,7 @@
 ## 現況
 
 - 已核對：三面立面、迴廊、三個舖面和正門、舖內陳設、院內銅像、樓上玻璃後的天花與木門、後院、天台、街道，以及夜間視角。
-- 屬推定：樓梯梯段走法、樓上內牆門的位置、舖內家具尺寸與瓷瓶位置、天台花盆、植物種類與機器位置、背景樓的窗。
+- 屬推定：樓梯梯段走法、樓上內牆門的位置、舖內家具尺寸與瓷瓶位置、櫥窗浮雕被遮的左半、天台花盆、植物種類與機器位置、背景樓的窗。
 - 沒有做：玻璃上的臨時告示、舖內的說明板與桌上物件、馬路中央安全島上的棕櫚樹（2023 年 6 月照片，不在門前行人島上）。
 - 正門在 2022 年 4 月照片裏關上，2020 年 12 月照片裏敞開；模型按後者。
 - 各視角和文字只對有日期的照片核對；沒有在實體手機上測試。

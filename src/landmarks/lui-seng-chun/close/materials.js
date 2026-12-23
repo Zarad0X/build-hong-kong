@@ -240,7 +240,16 @@ window.luiSengChunMaterials=L=>{
   };
   // White-painted things in the lit shop window and the shade inside their openings.
   L.bright=new T.MeshStandardMaterial({color:0xf0ede4,roughness:.8});shade(L.bright,"bright","vec3 n=lsN;outgoingLight=diffuseColor.rgb*vec3(1.,.97,.91)*(.50+.42*(1.-smoothstep(3.52,3.76,lsBehind(lsUV(hkPos))))+.10*n.y+.05*n.x)*(1.+.12*lsNight);");
-  L.shade2=new T.MeshStandardMaterial({color:0x8f8c84,roughness:.9});shade(L.shade2,"bright2","outgoingLight=diffuseColor.rgb*.62;");
+  // The white model of the house in the shop window: the deeper the face, the darker, so that it reads through the glass.
+  L.relief=new T.MeshStandardMaterial({color:0xe9e4d6,roughness:.85});shade(L.relief,"relief","vec3 n=lsN;vec2 q=lsFace(hkPos,n);float d=lsBehind(lsUV(hkPos));outgoingLight=diffuseColor.rgb*vec3(1.,.975,.91)*(mix(.68,.36,smoothstep(3.55,3.72,d))+.20*n.y)*(.95+.1*hsValue(q*2.))*(1.+.2*lsNight);");
+  L.slit=new T.MeshStandardMaterial({color:0x4a443c,roughness:.9});shade(L.slit,"slit","outgoingLight=diffuseColor.rgb*.42;");
+  // Bronze of the two men in the yard: dark, polished on what stands out, silver sheen of the sky and brown rubbed edges.
+  L.figureMetal=new T.MeshStandardMaterial({color:0x453d37,roughness:.4,metalness:.5});
+  shade(L.figureMetal,"figure",`vec3 n=lsN,ray=hsRay(),r=reflect(ray,n);float up=n.y*.5+.5,day=lsDay(hkPos,n),dirt=hsValue(hkPos.xz*17.+hkPos.y*13.);
+    float sky=smoothstep(.30,.92,r.y+.12*(dirt-.5)),window=smoothstep(.72,.97,dot(r,normalize(vec3(.75,.35,-.45)))),rim=pow(1.-abs(dot(n,ray)),3.);
+    vec3 own=diffuseColor.rgb*(.20+.95*up*up)+vec3(.36,.36,.355)*sky*.52+vec3(.40,.40,.39)*window*.45+vec3(.20,.20,.21)*rim*.5;
+    own*=mix(vec3(1.),vec3(1.16,.98,.78),smoothstep(.35,.85,hsValue(hkPos.xy*5.+hkPos.z*4.))*(1.-sky));outgoingLight=own*(.92+.16*dirt)*mix(.35,1.,day);`);
+  L.paneClear=m.pane.clone();shade(L.paneClear,"paneclear",GLASS(.035,.015)+"{float day=lsDay(hkPos,n);outgoingLight*=mix(.6,1.,day);}");
   L.HOLD=HOLD;L.street=street;L.shade=shade;L.night=night;
   return{setNight(on){night.value=on?1:0;for(const x of Object.values(lamps))x.color.copy(x.userData.levels[on?1:0]);}};
 };

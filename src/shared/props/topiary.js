@@ -208,12 +208,14 @@ window.HK_PROPS=window.HK_PROPS||{};
     b.tri(ids[0],ids[1],ids[2]);b.tri(ids[0],ids[2],ids[3]);
   }
   // Covers a surface: mats lying roughly along it, sprigs standing out of it.
-  function clothe(b,surface,{per,size,fresh,bare,colour,r,seed}){
+  function clothe(b,surface,{per,size,fresh,bare,limbs=[],colour,r,seed}){
     const points=scatter(surface,per,r);
     points.forEach(({p,n},i)=>{
       // Thinner underneath, where the limbs can be seen going in.
       if(n.y<-.6&&r()<bare)return;
       const jitter=()=>V(r()-.5,r()-.5,r()-.5),sprig=i%5<2;
+      // A mat lying across a limb would cut it off in a straight line: leave room round each.
+      if(!sprig&&n.y<-.2&&limbs.some(q=>q.distanceToSquared(p)<size*size*.55))return;
       // Fresh growth in patches, on top and where the light reaches.
       const patch=noise3(p.x*.9+3,p.y*.9,p.z*.9,seed+7),young=r()<fresh*(.35+1.3*patch)*smooth(-.5,.7,n.y);
       const cell=(sprig?ATLAS.cols:0)+(young?2:0)+Math.floor(r()*2),s=size*(.82+r()*.4);
@@ -269,7 +271,7 @@ window.HK_PROPS=window.HK_PROPS||{};
     // Light on the crown: bright on top, deep green on the sides, dark underneath.
     const dark=.9+draw.dark*.22,light=(p,n)=>dark*mix(.6,1.12,smooth(-.85,.7,n.y))*(.78+.22*smooth(base,base+depth*.5,p.y));
 
-    const bark=builder(),barkTone=.86+draw.bark*.28,shadeUnder=y=>1-.62*smooth(base-.35,base+depth*.3,y);
+    const limbPoints=[],bark=builder(),barkTone=.86+draw.bark*.28,shadeUnder=y=>1-.62*smooth(base-.3,base+depth*.16,y);
     const wood=(pts,radius,sides,wrap)=>tube(bark,pts,radius,sides,p=>{const k=barkTone*shadeUnder(p.y)*(.72+.28*smooth(0,.35,p.y));return [k,k*(.98+.02*draw.bark),k*.97];},{uRepeat:wrap,vScale:1});
     // Keeps wood inside the crown: beyond `k` of the way to the clipped face it is pulled back.
     const within=(p,k=.84)=>{
@@ -314,6 +316,7 @@ window.HK_PROPS=window.HK_PROPS||{};
         wood(path,t=>Math.min(rr*(1.3-.85*Math.pow(t,.5)),girth*(.5+3*t)),far?3:8,1);all.push(path);
       }
       if(far)continue;
+      for(const path of all)path.forEach((p,i)=>{limbPoints.push(p);if(i)limbPoints.push(p.clone().lerp(path[i-1],.5));});
       // Branches and twigs, spreading under and into the leaves.
       all.forEach((path,j)=>{
         const e=path.length-1,rr=girth*(j?.24:.27);
@@ -344,7 +347,7 @@ window.HK_PROPS=window.HK_PROPS||{};
       }),M.leaves);
     }else{
       const leaves=builder();
-      clothe(leaves,surface,{per:.021,size:.5,fresh,bare:.45,r,seed,colour:(p,n,tone)=>{const k=light(p,n)*tone*1.12;return [k,k,k];}});
+      clothe(leaves,surface,{per:.021,size:.5,fresh,bare:.45,limbs:limbPoints,r,seed,colour:(p,n,tone)=>{const k=light(p,n)*tone*1.12;return [k,k,k];}});
       if(bed!=="none")hedge(leaves);
       mesh(group,"leaves",leaves.geometry(),M.leaves,M.leafDepth);
       // The shaded depth behind the leaves; keeps the sky out of a dense crown.

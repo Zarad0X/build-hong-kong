@@ -1,6 +1,6 @@
 # 共用街道道具
 
-`src/shared/props.js` 提供 `window.HK_PROPS`：樹、巴士這類很多地標都需要的東西，用**帶種子的參數化生成器**做。
+`src/shared/props.js` 提供 `window.HK_PROPS`：樹、巴士這類很多地標都需要的東西，用**帶種子的參數化生成器**做。巴士在 `src/shared/props/bus.js`，形狀來自 Blender（見下文「巴士」）。
 
 原則是**質量統一，個體不同**。
 
@@ -20,7 +20,7 @@ const P=window.HK_PROPS;
 const a=P.tree({species:"banyan",height:13,spread:19,aerialRoots:.8,seed:1},detail);
 a.position.set(-3.5,.3,-1.5);group.add(a);
 // 停在站頭的巴士：車頭朝 +X，車門在左側（-Z，靠行人路）。
-const bus=P.bus({model:"3-axle",livery:"cream-red",routeNumber:"1",destination:["中環","Central"],seed:7},detail);
+const bus=P.bus({model:"e500mmc-12.8",livery:"kmb",routeNumber:"1",destination:["中環","Central"],seed:7},detail);
 bus.position.set(0,0,-4.6);group.add(bus);
 ```
 
@@ -42,13 +42,16 @@ bus.position.set(0,0,-4.6);group.add(bus);
 
 | 參數 | 意思 | 沒傳時 |
 |---|---|---|
-| `model` | `"2-axle"`（11.3 米）或 `"3-axle"`（12.8 米） | 由種子決定 |
-| `livery` | 通用配色：`cream-red`、`yellow`、`white-blue`、`white-green`、`silver-red`。不用任何營辦商的標誌或名稱 | 由種子決定 |
-| `routeNumber` | 路線號，顯示在車頭、車尾和車門上方的 LED | 由種子決定 |
-| `destination` | `[中文, English]` | 由種子決定 |
-| `dirt` | 車底和輪拱附近的路面污跡、窗下水痕，0–1 | 0.15–0.6 |
-| `lightsOn` | 車廂燈和車頭燈；LED 路線牌永遠亮 | `false` |
-| `seed` | 種子：決定窗後的乘客、反光、漆面深淺、車牌 | 0 |
+| `model` | `"e500mmc-12.8"`（12.8 米）或 `"e500mmc-12"`（12 米），都是三軸。舊名 `"3-axle"`、`"2-axle"` 分別當作這兩款 | 12.8 米約六成 |
+| `livery` | 現行塗裝的顏色佈局：`kmb`（香檳金）、`kmb-red`（紅底米色帶）、`citybus`（黃、藍、紅）、`citybus-green`（白、綠、橙）。**不畫任何標誌或公司字樣**。舊名 `cream-red`、`yellow`、`white-blue`、`white-green`、`silver-red` 仍可用 | 由種子決定，九巴較多 |
+| `routeNumber` | 路線號，顯示在車頭、車尾和車門旁的 LED 點陣 | 由種子從 16 條真實路線中選 |
+| `destination` | `[中文, English]` | 隨路線 |
+| `plate` | 車牌字樣；車頭白底、車尾黃底 | 由種子決定，兩字母加四數字 |
+| `dirt` | 車底、輪拱和車尾的路面污跡、窗下水痕，0–1 | 0.12–0.62 |
+| `lightsOn` | 車廂燈、車頭燈、尾燈；LED 路線牌永遠亮 | `false` |
+| `passengers` | 乘客多少，0–1 | 0.1–0.7 |
+| `ad` | 車身廣告位：0 沒有，1–5 五款自製佔位海報（只有通用字眼，沒有品牌） | 約一半有 |
+| `seed` | 種子：決定以上沒傳的項目，以及漆面深淺、座位上的乘客、污跡花紋 | 0 |
 
 `HK_PROPS.triangles(object)` 數三角面。`HK_PROPS.species`、`banyanForms`、`busModels`、`liveries` 列出可用的名字。
 
@@ -57,9 +60,43 @@ bus.position.set(0,0,-4.6);group.add(bus);
 | 道具 | 遠景（`map`） | 近景 |
 |---|---|---|
 | 細葉榕 | 約 600 | 2,400–5,100，隨樹冠大小 |
-| 雙層巴士 | 50 | 1,000–1,300 |
+| 雙層巴士 | 668 | 27,000–36,000，隨乘客和廣告 |
 
-`npm test`（`tools/props.test.mjs`）檢查決定性、不同種子確實不同、明確參數被保留，以及這些上限（樹 800 / 6,000，巴士 200 / 3,000）。
+`npm test`（`tools/props.test.mjs`）檢查決定性、不同種子確實不同、明確參數被保留，以及這些上限（樹 800 / 6,000，巴士 800 / 40,000）。它也檢查 `bus-*.js`：每個檔案不超過 400 KB，每個工廠能載入，座標有限，法線是單位長度，UV 在 0–1 內。
+
+## 巴士
+
+**車型**：Alexander Dennis Enviro500 MMC，九巴和城巴近十年最多的雙層巴士，有 12.8 米和 12 米兩種，香港的都是三軸。主要尺寸：闊 2.55 米，高約 4.4 米（模型車身 4.12 米，另加車底離地），前軸在車頭後約 2.65 米，兩條後軸相距 1.4 米。
+
+**來源**：形狀、比例、窗位和塗裝佈局根據 Wikimedia Commons 的照片（只在本地參考，不提交）：
+
+- [3ATENU100 KMB 981P 22-01-2020](https://commons.wikimedia.org/wiki/File:3ATENU100_KMB_981P_22-01-2020.jpg)，LN9267，12.8 米九巴，側面和窗位
+- [(ATENU387) TC9729 on 102](https://commons.wikimedia.org/wiki/File:(ATENU387)_TC9729_on_102_(16238352232).jpg)，Flickr 用戶，12 米九巴，車頭 3/4
+- [Kowloon Motor Bus ATENU104 SF5504 86K 2024-05-30](https://commons.wikimedia.org/wiki/File:(HKG-Hong_Kong)_Kowloon_Motor_Bus_ATENU104_SF5504_86K_2024-05-30.jpg)，Flickr 用戶，車頭近景、頭燈和下擋風玻璃
+- [Citybus Route 19P](https://commons.wikimedia.org/wiki/File:Citybus_Route_19P.JPG)，Dltl2010，城巴黃色塗裝的車頭
+- [CTB 8511 15-03-2024](https://commons.wikimedia.org/wiki/File:CTB_8511_15-03-2024(1).jpg)，LN9267，城巴側面
+- [3atenu1 ADL enviro500 12.8m prototype](https://commons.wikimedia.org/wiki/File:3atenu1_ADL_enviro500_12.8m_prototype_(14809259448).jpg)，Flickr 用戶，12.8 米原型車
+- 分類：Commons「Alexander Dennis Enviro500 MMC 12.8m buses of Kowloon Motor Bus」「…12m buses of KMB」「Alexander Dennis Enviro500 MMC of Citybus」
+
+**做法**：
+
+- `studio/tools/hk-bus.py` 是 Blender 配方，用 `studio/tools/hk_bus_shape.py` 的車身截面（闊度隨高度收窄、車頭兩層擋風玻璃的傾角、車頂圓角），建出車殼（近景和遠景兩個解析度）、上下擋風玻璃、頭燈組、倒後鏡、水撥、保險槓、尾燈、車尾散熱格柵、輪拱飾邊、輪胎、輪轂、座椅、扶手和乘客。輸出 `src/shared/props/bus-shell.js`、`bus-parts.js`、`bus-gear.js`，用 `export_mesh.py` 的 `write_mesh`，帶 UV 和 Blender 的法線。
+- 車殼有一張展開的 UV：近側、遠側、車頂三條。`bus.js` 在 2048×1280 的畫布上畫塗裝、接縫、通風口、窗框黑邊、燈座和車門，窗和車門的位置挖空（alpha 0），透過去看到車廂。
+- 12 米版在車身中段把同一個車殼拉短，所以兩款的輪廓一致。
+- 材質：車漆有清漆層和每部車不同的深淺；玻璃和車漆反射一張畫出來的街景環境圖（日、夜兩張）；輪胎是啞光橡膠加胎壁字樣；污跡在著色器裏按高度、輪拱位置和種子疊加。
+- 輪胎、輪轂、座椅、扶手、乘客、企柱用 `InstancedMesh` 共用幾何。
+- `map` 只有 668 面的車殼，塗裝和窗用同一張圖的縮小版畫上去，輪廓和顏色與近景一致。
+
+**重建**：
+
+```sh
+BLENDER_BIN=/path/to/blender npm run props -- rebuild   # 在臨時資料夾重跑配方，必須和 src/shared/props/bus-*.js 逐字節相同
+/path/to/blender -b --factory-startup --python-exit-code 1 -P studio/tools/hk-bus.py -- src/shared/props   # 改了配方後重新輸出
+```
+
+**還沒做到的**：沒有真正的兩軸車身（香港的 Enviro500 MMC 都是三軸）；沒有 2020 年後的新款車頭；車身沒有公司標誌，廣告是自製佔位；車廂只有座位、扶手、樓梯和企柱。
+
+三個 `bus-*.js` 共約 320 KB，在按需載入完成前會加進共用腳本。
 
 ## 改生成器之前
 
@@ -70,4 +107,4 @@ npm run props -- gallery    # 每種道具 12 個種子的變化網格（近景�
 npm run props -- count      # 各道具在兩種細節下的面數範圍
 ```
 
-截圖不提交，貼在 PR 裏。新增品種或車型時，在同一個檔案加一個生成器，並在 `tools/props.mjs` 的變化網格裏加一行。
+截圖不提交，貼在 PR 裏。新增品種或車型時，在同一個檔案加一個生成器，並在 `tools/props.mjs` 的變化網格裏加一行。gallery 也會出五張巴士近景（車頭、城巴、車尾、車輪、夜間），用來和照片對比。

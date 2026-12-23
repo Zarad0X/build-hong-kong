@@ -4,9 +4,14 @@
 //   npm run props -- gallery [folder]   variation grids (12 seeds per prop, close and distant)
 //                                        and a few street scenes; PNGs in shots/props/ by default
 //   npm run props -- count               triangles per prop and detail, for a quick budget check
+//   npm run props -- rebuild             re-run the Blender recipe for the bus (studio/tools/hk-bus.py)
+//                                        in a temporary folder and check it reproduces
+//                                        src/shared/props/bus-*.js; needs Blender (BLENDER_BIN)
 //
 // The grids use the viewer's lights. Screenshots are not committed: attach them to the PR.
-import {mkdir, writeFile} from "node:fs/promises";
+import {mkdir, mkdtemp, readFile, readdir, rm, writeFile} from "node:fs/promises";
+import {spawnSync} from "node:child_process";
+import os from "node:os";
 import path from "node:path";
 import {openPage, serve} from "./browser.mjs";
 import {atlasRoutes, root, source} from "./registry.mjs";
@@ -89,6 +94,16 @@ const renderer=`
     for(let i=0;i<5000;i++){const k=60+rr()*40;g.fillStyle="rgba("+k+","+k+","+k+",.5)";g.fillRect(rr()*512,rr()*512,2,2);}
     const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;return t;
   }
+  // One bus on a plain road from a given camera: the close-up views reviewed against photographs.
+  function busShot(options,position,target,fov=42){
+    const {canvas,renderer,scene,key}=stage(1600,1000,{night:options.lightsOn});
+    scene.background=new T.Color(options.lightsOn?"#141c2b":"#bccbd2");
+    scene.add(ground(120,options.lightsOn?"#2a2b2d":"#7d7d7b"));
+    const bus=P.bus(options,options.detail);shadows(bus);scene.add(bus);
+    fitShadow(key,new T.Box3().setFromObject(bus));
+    const camera=new T.PerspectiveCamera(fov,1.6,.05,500);camera.position.set(...position);camera.lookAt(...target);
+    return shoot(scene,renderer,canvas,camera);
+  }
   function shoot(scene,renderer,canvas,camera){renderer.render(scene,camera);const d=canvas.toDataURL("image/png");renderer.dispose();renderer.forceContextLoss();return d;}
 `;
 
@@ -107,6 +122,11 @@ const pages={
   busFar:`(()=>{${renderer}
     return grid((seed,detail)=>P.bus({seed},detail),"map",{azimuth:2.25,elevation:.7,margin:.8,caption:(p,s)=>"seed "+s+" · map · "+P.triangles(p)+" tris"});
   })()`,
+  busFront:`(()=>{${renderer}return busShot({seed:4,model:"e500mmc-12.8",livery:"kmb",routeNumber:"86K",destination:["錦英苑","Kam Ying Court"]},[10.2,1.5,-2.2],[5,2,0],48);})()`,
+  busCitybus:`(()=>{${renderer}return busShot({seed:6,livery:"citybus",routeNumber:"E23",destination:["機場","Airport"],ad:2},[11.5,1.7,-7.5],[0,1.8,0]);})()`,
+  busRear:`(()=>{${renderer}return busShot({seed:3,livery:"kmb-red"},[-12,1.8,-6],[0,1.9,0]);})()`,
+  busWheel:`(()=>{${renderer}return busShot({seed:3,livery:"kmb",dirt:.5},[4.5,.9,-3.6],[3.7,.6,-1.2],45);})()`,
+  busNight:`(()=>{${renderer}return busShot({seed:9,livery:"citybus-green",lightsOn:true},[13.5,1.7,-6.5],[0,1.9,0]);})()`,
   // A temple wall with two banyans in a granite yard, from a visitor's eye height.
   temple:`(()=>{${renderer}
     const {canvas,renderer:r,scene,key}=stage(1800,1100);
@@ -152,9 +172,9 @@ const pages={
     walk.material.map.repeat.set(60,4);
     for(const m of [kerb,walk]){m.receiveShadow=m.castShadow=true;scene.add(m);}
     const facade=new T.Mesh(new T.BoxGeometry(120,30,1),new T.MeshStandardMaterial({color:night?"#3a3e44":"#c9c3b6",roughness:.9}));facade.position.set(0,15,-14.8);scene.add(facade);
-    const a=P.bus({seed:3,model:"3-axle",livery:"cream-red",routeNumber:"1",destination:["中環","Central"],lightsOn:night});a.position.set(-2,0,-4.6);
-    const b=P.bus({seed:8,model:"2-axle",livery:"yellow",routeNumber:"104",destination:["銅鑼灣","Causeway Bay"],lightsOn:night});b.position.set(-17,0,-4.6);
-    const c=P.bus({seed:5,model:"3-axle",livery:"white-blue",lightsOn:night});c.rotation.y=Math.PI;c.position.set(14,0,1.7);
+    const a=P.bus({seed:3,model:"e500mmc-12.8",livery:"kmb",routeNumber:"1",destination:["中環","Central"],lightsOn:night});a.position.set(-2,0,-4.6);
+    const b=P.bus({seed:8,model:"e500mmc-12",livery:"citybus",routeNumber:"104",destination:["銅鑼灣","Causeway Bay"],lightsOn:night});b.position.set(-17,0,-4.6);
+    const c=P.bus({seed:5,model:"e500mmc-12.8",livery:"citybus-green",lightsOn:night});c.rotation.y=Math.PI;c.position.set(14,0,1.7);
     const tree=P.tree({species:"banyan",seed:4,height:11,form:"lopsided",aerialRoots:.5});tree.position.set(-9,.15,-11);
     for(const o of [a,b,c,tree]){shadows(o);scene.add(o);}
     fitShadow(key,new T.Box3(new T.Vector3(-30,0,-16),new T.Vector3(30,14,8)));
@@ -171,6 +191,7 @@ async function gallery(){
     await page.goto(server.url);
     if(!await page.waitFor("window.HK_PROPS&&window.THREE",20000)) throw new Error("The atlas page did not load HK_PROPS.");
     const jobs=[["banyan-grid-close",pages.banyanClose],["banyan-grid-map",pages.banyanFar],["bus-grid-close",pages.busClose],["bus-grid-map",pages.busFar],
+      ["bus-front",pages.busFront],["bus-citybus",pages.busCitybus],["bus-rear",pages.busRear],["bus-wheel",pages.busWheel],["bus-night",pages.busNight],
       ["scene-temple-banyans",pages.temple],["scene-banyan-trunk",pages.trunk],["scene-street-day",pages.street(false)],["scene-street-night",pages.street(true)]];
     for(const [name,code] of jobs){
       const data=await page.evaluate(code);
@@ -193,6 +214,28 @@ async function count(){
   }
 }
 
+// Re-runs the bus recipe and compares its output with the committed meshes.
+async function rebuild(){
+  const exe=process.env.BLENDER_BIN||"blender";
+  const temp=await mkdtemp(path.join(os.tmpdir(),"hk-bus-"));
+  try{
+    const result=spawnSync(exe,["-b","--factory-startup","--python-exit-code","1","-P",path.join(root,"studio","tools","hk-bus.py"),"--",temp],{encoding:"utf8"});
+    if(result.status!==0){console.error(result.error?.message??result.stderr);throw new Error("Blender did not finish. Set BLENDER_BIN to the Blender executable.");}
+    const version=/Blender (\d+\.\d+\.\d+)/.exec(result.stdout)?.[1]??"?";
+    const folder=path.join(source,"shared","props");
+    const made=(await readdir(temp)).filter(f=>f.endsWith(".js")).sort();
+    const kept=(await readdir(folder)).filter(f=>/^bus-.*\.js$/.test(f)).sort();
+    if(made.join()!==kept.join())throw new Error(`The recipe writes ${made.join(", ")}; the repository has ${kept.join(", ")}.`);
+    for(const file of made){
+      const [a,b]=await Promise.all([readFile(path.join(temp,file),"utf8"),readFile(path.join(folder,file),"utf8")]);
+      if(a.replace(/\r\n/g,"\n")!==b.replace(/\r\n/g,"\n"))throw new Error(`${file} differs from what studio/tools/hk-bus.py builds. Run the recipe into src/shared/props and review the change.`);
+      console.log("  reproduced",file);
+    }
+    console.log(`The bus meshes reproduce with Blender ${version}.`);
+  }finally{await rm(temp,{recursive:true,force:true});}
+}
+
 if(command==="gallery") await gallery();
 else if(command==="count") await count();
-else{console.log("Usage: npm run props -- gallery [folder] | count");process.exitCode=1;}
+else if(command==="rebuild") await rebuild();
+else{console.log("Usage: npm run props -- gallery [folder] | count | rebuild");process.exitCode=1;}

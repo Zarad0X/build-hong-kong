@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {aspects,blankMatch,checkMatch,dateKey,edgeMap,edgeScore,modelEdges,noteSection,openRound,outdated,photosFor,readDiffs,recurring,search,stale,upgradeMatch,verdicts,withSection} from "./match-core.mjs";
+import {aspects,blankMatch,checkMatch,dateKey,edgeMap,edgeScore,likely,modelEdges,noteSection,openRound,openSigns,outdated,photosFor,readDiffs,recurring,search,stale,unjudged,upgradeMatch,verdicts,withSection,wording} from "./match-core.mjs";
 
 // A synthetic photograph: a light box with a darker inner panel on a dark ground, plus a
 // distracting post and some grain, as any photograph has. The "model" is the same box rendered as depth: the panel stands a metre
@@ -248,4 +248,34 @@ test("the photo-match exemption list only shrinks and holds no revised model",as
     assert.equal(matchBaseline[id],await version(place),`${id} has changed since; remove it from tools/match-baseline.json and add a 差異清單 to its note.`);
   }
   assert(needsMatch("new-place","any")&&needsMatch(ids[0],"revised")&&!needsMatch(ids[0],matchBaseline[ids[0]]));
+});
+
+test("street photographs that name only the street are compared too, newest first",()=>{
+  const street=(n,taken,distance=60)=>({file:`s${n}.jpg`,taken,found:"near",named:false,placed:true,distance});
+  const photos=[{file:"a.jpg",named:true,taken:"2015"},{file:"b.jpg",found:"category",taken:"2018"},
+    street(1,"2024-11-17"),street(2,"2024-11-17",400),{...street(3,"2024"),placed:false},
+    ...Array.from({length:25},(_,i)=>street(10+i,"2010-01-01"))];
+  const files=likely(photos,120).map(p=>p.file);
+  assert.deepEqual(files.slice(0,3),["a.jpg","b.jpg","s1.jpg"]);
+  assert(!files.includes("s2.jpg")&&!files.includes("s3.jpg"));
+  assert.equal(files.length,22,"two about the place and at most twenty beside it");
+  assert.deepEqual(unjudged({photos:{"a.jpg":{relevant:true},"b.jpg":{relevant:false},"c.jpg":{relevant:null},"d.jpg":{}}}),["c.jpg","d.jpg"]);
+});
+
+test("the wording on a model is put together from what is drawn on its textures",()=>{
+  assert.deepEqual(wording([[0,"四 季 冰 室"],[1,"東"],[1,"匯"],[1,"坊"],[2,"油"],[3,"14"],[3,"EXIT"],[4,"四季冰室"],[4,"%"],[5,"凱運裝修 · 14"]]),
+    ["四季冰室","東匯坊","EXIT","凱運裝修 · 14"]);
+  const m={signs:{"四季冰室":{seen:true,photo:"01.jpg"},"舊招牌":{seen:false,why:"照片是另一間"}}};
+  openSigns(m,["四季冰室","新招牌"]);
+  assert.deepEqual(m.signs,{"四季冰室":{seen:true,photo:"01.jpg"},"新招牌":{seen:null}});
+});
+
+test("wording that no photograph or source shows stops delivery",()=>{
+  const m=signs=>record([finding({severity:"minor"})],1,{signs});
+  assert.equal(read(m({"雷生春":{seen:true,photo:"01.jpg"},"1931":{seen:false,source:"https://example.org/history"}})).rounds,1);
+  assert.throws(()=>read(m({"百年粥店":{seen:false,why:"2024 年照片是另一間店"}})),/百年粥店.*no photograph/);
+  assert.throws(()=>read(m({"百年粥店":{seen:null}})),/百年粥店/);
+  assert(checkMatch(m({"百年粥店":{seen:true}}),files).some(p=>/signs.*photo/.test(p)));
+  assert(checkMatch(m({"百年粥店":{seen:false}}),files).some(p=>/signs.*why/.test(p)));
+  assert.deepEqual(checkMatch(m({"百年粥店":{seen:null}}),files),[]);
 });

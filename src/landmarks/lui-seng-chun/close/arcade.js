@@ -101,7 +101,7 @@ window.luiSengChunArcade=L=>{
   lck.quad(B,m.pane,4.86,8.5,.30,2.82,-.055);
   for(const s of[5.93,6.58,6.78,7.50]){const p=lck.pt(s,1.62,.085);tube(B,m.bronze,...p,.017,1.62,.017,12);for(const y of[.92,2.32]){const a=lck.pt(s,y,-.03),b=lck.pt(s,y,.085);beam(B,m.bronze,a,b,.02);}}
   const couplet=(text,small)=>glyphs(160,1024,(c,W)=>{c.fillStyle="#cdbb9c";c.font=`700 124px ${KAI}`;[...text].forEach((k,i)=>c.fillText(k,W/2-10,76+i*136));if(small){c.font=`600 26px ${KAI}`;[...small].forEach((k,i)=>c.fillText(k,W-18,760+i*30));c.fillStyle="#a8483a";c.fillRect(W-31,900,26,26);}});
-  lck.quad(B,couplet("生民仰望藥回春"),5.08,5.42,.72,2.55,-.045);lck.quad(B,couplet("雷雨功深揚灑露","劉澤光書"),7.88,8.22,.72,2.55,-.045);
+  lck.quad(B,couplet("生民仰望藥回春"),5.08,5.42,.72,2.55,-.045);lck.quad(B,couplet("雷雨功深揚灑露"),7.88,8.22,.72,2.55,-.045);
 
   // ---- Bay next to the corner: timber shutter boards, mirrored couplet panels, concertina gate, long iron bar.
   const D=.60;
@@ -178,33 +178,34 @@ window.luiSengChunArcade=L=>{
     box(B,m.grey,p[0],1.30,p[2],.50,.38,.018,a);const g=new T.Mesh(new T.PlaneGeometry(.47,.35),card);g.position.set(p[0]+Math.sin(a)*.012,1.30,p[2]+Math.cos(a)*.012);g.rotation.y=a;B.add(g);}
 
   // ---- The shop room: one lit hall seen through every opening.
-  const R=[[.25,-3.2],[13.62,-3.2],[13.62,-5.85],[9.45,-9.22],[8.35,-6.65],[2.2,-6.65],[2.2,-7.2],[.25,-7.2]];
+  const R=[[.25,-3.2],[13.62,-3.2],[13.62,-5.85],[9.12,-9.0],[8.5,-5.5],[.25,-5.5]];
   const floor=new T.MeshStandardMaterial({color:0x9c3f22,roughness:.5});
   L.shade(floor,"shopfloor",`vec2 w=lsUV(hkPos);vec2 g=w/.20,r=fract(g)-.5;vec2 c=fract(g+.5)-.5;float fw=lsFine(w);
-    vec3 a=vec3(.36,.085,.035)*(.8+.4*hsHash(floor(g)));float d=abs(c.x)+abs(c.y);
-    a=mix(a,vec3(.62,.40,.14),(1.-smoothstep(.17,.18+fw*4.,d)));a*=1.-.35*(1.-smoothstep(.012,.02+fw*4.,.5-max(abs(r.x),abs(r.y))));
+    vec3 a=vec3(.235,.060,.030)*(.75+.5*hsHash(floor(g)));float d=abs(c.x)+abs(c.y);
+    a=mix(a,vec3(.36,.215,.085),(1.-smoothstep(.17,.18+fw*4.,d)));a*=1.-.35*(1.-smoothstep(.012,.02+fw*4.,.5-max(abs(r.x),abs(r.y))));
     vec3 ray=hsRay();vec3 q=reflect(ray,vec3(0.,1.,0.));
     outgoingLight=a*(.62+.25*lsNight)+vec3(.55,.47,.35)*(.05+.5*pow(1.-max(-ray.y,0.),4.))*hsValue(w*1.4+q.xz*2.);`);
   flat(B,floor,R,G+.012);flat(B,m.recess,R,4.5,false);
   for(let i=3;i<R.length;i++){const w=wall(R[(i+1)%R.length],R[i]);w.quad(B,m.room,0,w.w,G,4.5,0,"m");w.box(B,m.timber,0,w.w,G,.30,0,.02);}
   const span=(mt,u0,u1,v0,v1,y0,y1)=>{const w=wall([u0,v1],[u1,v1]);w.box(B,mt,0,u1-u0,y0,y1,v0-v1,0);};
   // Counter with a stone top, the two bronze urns, lit cabinets of small drawers behind.
-  span(m.timber,4.7,8.3,-5.55,-4.95,G,1.02);span(m.bronze,4.62,8.38,-5.62,-4.88,1.02,1.08);span(m.recess,4.9,8.1,-4.95,-4.93,.3,.9);
-  const urn=window.luiSengChunTeaUrn(T);for(const u of[7.35,8.02]){const[x,z]=xz(u,-5.22);emit(B,m.urn??=(()=>{const q=new T.MeshStandardMaterial({color:0x8a6a3c,roughness:.3,metalness:.5});L.street.steel(q,{tint:[.62,.44,.22],blur:.09,key:"urn"});return q;})(),urn,x,1.08,z,1,1,1,turn(0,1));}
+  span(m.timber,4.7,8.1,-4.98,-4.42,G,1.02);span(m.bronze,4.62,8.18,-5.05,-4.35,1.02,1.08);span(m.recess,4.9,7.9,-4.42,-4.40,.3,.9);
+  const urn=window.luiSengChunTeaUrn(T);for(const u of[7.1,7.75]){const[x,z]=xz(u,-4.72);emit(B,m.urn??=(()=>{const q=new T.MeshStandardMaterial({color:0x8a6a3c,roughness:.3,metalness:.5});L.street.steel(q,{tint:[.62,.44,.22],blur:.09,key:"urn"});return q;})(),urn,x,1.08,z,1,1,1,turn(0,1));}
   const drawers=L.sheet(1024,768,(c,W,H)=>{c.fillStyle="#3a2115";c.fillRect(0,0,W,H);const r=hk.rng(31);
     for(let j=0;j<9;j++)for(let i=0;i<14;i++){const x=16+i*71,y=(j<4?20:60)+j*74;if(j<4){c.fillStyle=`rgb(${196+r()*50|0},${150+r()*50|0},${92+r()*40|0})`;c.fillRect(x+3,y+3,64,66);for(let k=0;k<4;k++){c.fillStyle=["#6b2f1d","#e8dfc9","#375a3c","#9a7a3c","#c9b48a"][r()*5|0];c.fillRect(x+8+k*15,y+28+r()*8,11,34);}}else{c.fillStyle=`rgb(${92+r()*22|0},${52+r()*14|0},${30+r()*10|0})`;c.fillRect(x+3,y+3,64,66);c.fillStyle="#c49a55";c.fillRect(x+28,y+32,14,9);}}},{glow:.62,rough:.8});
-  {const w=wall([4.4,-6.35],[8.35,-6.35]);w.quad(B,drawers,0,w.w,.4,3.0,0);w.box(B,m.timber,-.05,w.w+.05,3.0,3.12,-.28,.05);w.box(B,m.timber,-.05,w.w+.05,G,.4,-.28,.03);for(const s of[-.05,w.w])w.box(B,m.timber,s,s+.05,G,3.1,-.28,.05);}
-  {const w=wall([5.0,-4.5],[7.5,-4.5]);w.quad(B,L.sheet(1280,150,(c,W,H)=>{c.fillStyle="#efe3c4";c.fillRect(0,0,W,H);c.fillStyle="#33291d";c.font=`600 66px ${SONG}`;c.textAlign="center";c.textBaseline="middle";c.fillText("香港浸會大學中醫藥學院-雷生春堂",W/2,H/2+4,W-60);},{glow:.8}),0,w.w,2.28,2.57,.03);w.box(B,m.bronze,-.02,w.w+.02,2.26,2.59,-.05,.02);for(const s of[.3,2.2])w.box(B,m.iron,s,s+.015,2.59,4.5,-.02,.0);}
+  {const w=wall([4.4,-5.38],[8.35,-5.38]);w.quad(B,drawers,0,w.w,.4,3.0,0);w.box(B,m.timber,-.05,w.w+.05,3.0,3.12,-.28,.05);w.box(B,m.timber,-.05,w.w+.05,G,.4,-.28,.03);for(const s of[-.05,w.w])w.box(B,m.timber,s,s+.05,G,3.1,-.28,.05);}
+  {const w=wall([5.0,-4.02],[7.5,-4.02]);w.quad(B,L.sheet(1280,150,(c,W,H)=>{c.fillStyle="#efe3c4";c.fillRect(0,0,W,H);c.fillStyle="#33291d";c.font=`600 66px ${SONG}`;c.textAlign="center";c.textBaseline="middle";c.fillText("香港浸會大學中醫藥學院-雷生春堂",W/2,H/2+4,W-60);},{glow:.8}),0,w.w,2.28,2.57,.03);w.box(B,m.bronze,-.02,w.w+.02,2.26,2.59,-.05,.02);for(const s of[.3,2.2])w.box(B,m.iron,s,s+.015,2.59,4.5,-.02,.0);}
   // Glass cases, dark cabinet and chairs of the waiting corner, the lift at the far end.
-  span(m.timber,9.6,10.6,-6.2,-5.4,G,.95);span(m.pane,9.65,10.55,-6.15,-5.45,.95,1.75);span(m.timber,9.6,10.6,-6.2,-5.4,1.75,1.80);
+  span(m.timber,9.3,10.3,-5.9,-5.2,G,.95);span(m.pane,9.35,10.25,-5.85,-5.25,.95,1.75);span(m.timber,9.3,10.3,-5.9,-5.2,1.75,1.80);
   span(m.timber,11.5,12.9,-6.35,-5.85,G,1.0);span(m.timber,10.9,11.35,-6.2,-5.75,.48,.53);for(const[u,v]of[[10.92,-6.17],[11.32,-6.17],[10.92,-5.78],[11.32,-5.78]])span(m.timber,u,u+.035,v-.035,v,G,v<-6?1.05:.5);
-  {const w=wall([.27,-3.9],[.27,-5.6]);w.box(B,m.bronze,.2,1.5,G,2.45,0,.03);w.box(B,m.iron,.845,.855,G,2.4,.03,.034);}
+  {const w=wall([.27,-5.35],[.27,-3.65]);w.box(B,m.bronze,.2,1.5,G,2.45,0,.03);w.box(B,m.iron,.845,.855,G,2.4,.03,.034);}
   for(const u of[4.6,6.6,9.3,11.2,12.6])for(const v of[-4.1,-5.3]){const[x,z]=xz(u,v);tube(B,m.shop,x,3.32,z,.07,.03,.07,14);tube(B,m.iron,x,3.90,z,.007,1.14,.007,5);tube(B,m.iron,x,3.36,z,.09,.09,.03,14);}
   // Carved timber screen head and the two gold boards that face the door.
-  const gold=L.sheet(768,320,(c,W,H)=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#8f641c");g.addColorStop(1,"#c98f2e");c.fillStyle="#2c170e";c.fillRect(0,0,W,H);c.fillStyle=g;c.fillRect(26,26,W-52,H-52);c.strokeStyle="#3a1f10";c.lineWidth=5;c.strokeRect(40,40,W-80,H-80);},{glow:.18,rough:.5});
-  {const w=wall([12.75,-3.45],[12.75,-4.72]),ink=new T.MeshStandardMaterial({color:0x130d08,roughness:.6});L.shade(ink,"ink","outgoingLight*=.8;");w.quad(B,gold,0,w.w,2.62,3.16,.03);w.box(B,m.timber,-.03,w.w+.03,2.60,3.18,-.03,.026);const p=w.pt(w.w/2,2.71,.03);emit(B,ink,window.luiSengChunName(T),...p,.46,.56,.2,w.r);}
-  {const w=wall([12.55,-4.78],[12.95,-5.80]);w.quad(B,gold,0,w.w,2.62,3.16,.03);w.box(B,m.timber,-.03,w.w+.03,2.60,3.18,-.03,.026);w.quad(B,L.sheet(768,320,(c,W,H)=>{c.clearRect(0,0,W,H);c.fillStyle="#130d08";c.font=`700 190px ${KAI}`;c.textAlign="center";c.textBaseline="middle";c.fillText("堂福敬",W/2,H/2+6);},{clear:true}),.05,w.w-.05,2.64,3.14,.036);}
-  span(m.timber,12.28,12.40,-5.85,-3.2,3.18,3.9);span(m.timber,12.28,12.40,-3.42,-3.2,G,3.9);span(m.timber,12.28,12.40,-5.85,-5.66,G,3.9);
-  for(let i=0;i<9;i++){const k=Math.abs(i-4)/4;span(m.timber,12.30,12.38,-3.42-i*.249-.249,-3.42-i*.249,3.18-.42*k*k,3.2);}
+  const gold=L.sheet(768,320,(c,W,H)=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#6d4a16");g.addColorStop(1,"#a3752a");c.fillStyle="#2c170e";c.fillRect(0,0,W,H);c.fillStyle=g;c.fillRect(26,26,W-52,H-52);c.strokeStyle="#3a1f10";c.lineWidth=5;c.strokeRect(40,40,W-80,H-80);},{glow:.18,rough:.5});
+  {const w=wall([12.05,-3.78],[12.05,-4.98]),ink=new T.MeshStandardMaterial({color:0x130d08,roughness:.6});L.shade(ink,"ink","outgoingLight*=.8;");w.quad(B,gold,0,w.w,2.62,3.16,.03);w.box(B,m.timber,-.03,w.w+.03,2.60,3.18,-.03,.026);const p=w.pt(w.w/2,2.71,.03);emit(B,ink,window.luiSengChunName(T),...p,.46,.56,.2,w.r);}
+  {const w=wall([12.02,-5.04],[12.42,-5.98]);w.quad(B,gold,0,w.w,2.62,3.16,.03);w.box(B,m.timber,-.03,w.w+.03,2.60,3.18,-.03,.026);w.quad(B,L.sheet(768,320,(c,W,H)=>{c.clearRect(0,0,W,H);c.fillStyle="#130d08";c.font=`700 190px ${KAI}`;c.textAlign="center";c.textBaseline="middle";c.fillText("堂福敬",W/2,H/2+6);},{clear:true}),.05,w.w-.05,2.64,3.14,.036);}
+  span(m.white,10.7,10.95,-5.05,-4.0,2.06,2.34);
+  span(m.timber,11.86,11.98,-5.85,-3.2,2.60,3.9);span(m.timber,11.86,11.98,-3.42,-3.2,G,3.9);span(m.timber,11.86,11.98,-5.85,-5.66,G,3.9);
+  for(let i=0;i<9;i++){const k=Math.abs(i-4)/4;span(m.timber,11.88,11.96,-3.42-i*.249-.249,-3.42-i*.249,2.62-.50*k*k,2.64);}
   return{};
 };

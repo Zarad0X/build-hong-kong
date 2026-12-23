@@ -4,7 +4,7 @@ window.luiSengChunFacade=L=>{
   const mesh=name=>window["luiSengChun"+name](T);
 
   // ---- Sculpted parts from the Blender scripts.
-  const baluster=mesh("Baluster"),cap=mesh("PilasterCapital"),bracket=mesh("SteppedBracket"),panel=mesh("ParapetPediment"),name=mesh("Name");
+  const baluster=mesh("Baluster"),cap=mesh("PilasterCapital"),bracket=mesh("SteppedBracket"),panels=[mesh("ParapetPediment"),mesh("RoadPediment")],name=mesh("Name");
   for(const b of L.balusters)emit(body,m.trim,baluster,b.xz[0],b.y,b.xz[1],1.12,.80,1.12,b.r);
   for(const p of piers)emit(body,m.trim,cap,p.xz[0],Y.b3-.46,p.xz[1],1,1,1,p.r);
   const prow=turn(1,0),lck=turn(0,1),mid=-4.345;
@@ -12,9 +12,9 @@ window.luiSengChunFacade=L=>{
   for(const y of[Y.b3,Y.b4])for(const[v,r]of[[-2.72-.29,prow],[-5.97+.29,prow+Math.PI]]){const[x,z]=xz(17.05,v);emit(body,m.trim,bracket,x,y,z,.86,.98,1.1,r);}
   const letters=new T.MeshStandardMaterial({color:0x34373a,roughness:.62,metalness:.1});
   L.shade(letters,"letters","outgoingLight*=.8+.5*hsValue(hkPos.xy*21.+hkPos.z*13.);");
-  for(const[u,v,r]of[[17.12,mid,prow],[7.02,.07,lck]]){
+  for(const[u,v,r,panel,up]of[[17.12,mid,prow,panels[0],.62],[7.02,.07,lck,panels[1],.50]]){const big=up<.6?1.32:1.06;
     const[x,z]=xz(u,v);emit(roof,m.trim,panel,x,Y.r,z,1,1,1,r);
-    emit(roof,letters,name,x,Y.r+.50,z,1.06,1.06,1.06,r);
+    emit(roof,letters,name,x,Y.r+up,z,big,big,1.06,r);
   }
 
   // ---- Piers: sunk panels, plain caps of the third floor with their small key block, paired blocks under the ledge.
@@ -24,11 +24,11 @@ window.luiSengChunFacade=L=>{
     box(g,mt,x,(y0+y1)/2,z,w,y1-y0,d,r);
   };
   for(const p of piers){
-    for(const face of[0,1,-1])for(const[y0,y1,h]of[[6.12,11.55,.30],[Y.f3+.22,15.50,.28]]){
+    for(const face of[0,1,-1])for(const[y0,y1,h]of[[6.12,11.55,.30],[Y.f3+.22,15.36,.28]]){
       for(const s of[-1,1])on(p,face,h+.008,s*(h-.045),y0,y1,.09,.024);
       on(p,face,h+.008,0,y1-.10,y1,h*2-.18,.024);on(p,face,h+.008,0,y0,y0+.10,h*2-.18,.024);
     }
-    for(const face of[0,1,-1]){on(p,face,.32,0,15.60,15.74,.17,.07);on(p,face,.335,0,15.64,15.70,.11,.07);}
+    for(const face of[0,1,-1]){on(p,face,.32,0,15.46,15.60,.17,.07);on(p,face,.335,0,15.50,15.56,.11,.07);}
     on(p,0,.345,0,6.02,6.09,.70,.03);on(p,1,.345,0,6.02,6.09,.70,.03);on(p,-1,.345,0,6.02,6.09,.70,.03);
     if(p.id==="T1")continue;
     for(const s of[-.17,.17])on(p,0,.47,s,4.83,4.935,.20,.24);
@@ -68,25 +68,35 @@ window.luiSengChunFacade=L=>{
     L.sweep(body,m.trim,[[-.28,y0],[-.28,y0+.07],[-.40,y0+.07],[-.40,y0]],L.path,false);
   }
 
-  // ---- Verandah ceilings: a trough of warm light round each bay and a lit recess in its middle.
-  const down=(mt,s0,s1,o0,o1,y)=>{
-    const q=cut(s0,s1),w=(e,o)=>{const[x,z]=xz(e.p[0]+e.m[0]*o,e.p[1]+e.m[1]*o);return[x,y,z];},n=[0,-1,0];
-    for(let i=1;i<q.length;i++)quad(body,mt,w(q[i-1],o0),w(q[i],o0),w(q[i],o1),w(q[i-1],o1),[[q[i-1].s,0],[q[i].s,0],[q[i].s,1],[q[i-1].s,1]],[n,n,n,n]);
-  };
-  // Light that washes in from the edge of a recess: bright at the rim, gone after `t`.
-  const wash=hk.canvas(4,128,(c,w,h)=>{const g=c.createLinearGradient(0,h,0,0);g.addColorStop(0,"#fff");g.addColorStop(.25,"#c9bba6");g.addColorStop(1,"#3a3733");c.fillStyle=g;c.fillRect(0,0,w,h);});wash.wrapS=wash.wrapT=T.ClampToEdgeWrapping;m.panel.map=wash;
-  const frame=(mt,s0,s1,o0,o1,t,y)=>{if(mt===m.panel){down(mt,s0,s1,o0,o0-t,y);down(mt,s0,s1,o1,o1+t,y);return;}down(mt,s0,s1,o0,o0-t,y);down(mt,s0,s1,o1+t,o1,y);down(mt,s0,s0+t,o0-t,o1+t,y);down(mt,s1-t,s1,o0-t,o1+t,y);};
+  // ---- Verandah ceilings: one strip of warm light behind the window head, then a sunk tray lit along its rim.
+  // uv.x: metres from the nearer end of the bay, plus 100 for each bay; uv.y: metres in from the glass.
   const two=x=>{x.side=T.DoubleSide;return x;};
   m.ceiling=two(new T.MeshStandardMaterial({color:0xb9b3aa,roughness:.9}));m.recess=two(new T.MeshStandardMaterial({color:0xddd2bd,roughness:.9}));two(m.cove);two(m.panel);
-  L.shade(m.ceiling,"ceiling","outgoingLight=diffuseColor.rgb*(.155+.04*hsValue(lsUV(hkPos)*.8))*vec3(1.,.97,.95)*(1.+lsNight*1.2);");
+  m.ceiling.defines={...m.ceiling.defines,USE_UV:""};
+  L.shade(m.ceiling,"ceiling",`float bay=floor(vUv.x/100.),e=vUv.x-bay*100.,o=vUv.y,seed=hsHash(vec2(bay,3.)),fw=fwidth(o)+fwidth(e)*step(fwidth(e),.5)+.002;
+    float on=mix(.30,1.,step(.22,seed))*(.8+.4*hsHash(vec2(bay,8.)));
+    vec3 c=vec3(.150,.140,.128)*(.86+.3*hsValue(lsUV(hkPos)*.8));
+    #define LS_IN(x,a,b) (smoothstep((a)-fw,(a)+fw,x)*(1.-smoothstep((b)-fw,(b)+fw,x)))
+    // The strip: bright along the glass side, fading inwards; its ends are soft.
+    bool bent=e>40.&&e<60.;if(bent)e-=50.;
+    float strip=LS_IN(o,.38,.62)*smoothstep(.35,.9,e);
+    c+=vec3(1.0,.60,.28)*strip*(.45+.75*exp(-abs(o-.42)*6.))*on*1.7;
+    c+=vec3(1.,.66,.36)*.05*exp(-abs(o-.55)*3.)*smoothstep(.2,.8,e)*on;
+    // The tray: a dark reveal, then light washing in from its rim.
+    float x=min(e-1.0,min(o-1.12,2.06-o));
+    if(!bent&&e<40.&&x>-fw){float t=smoothstep(-fw,fw,x);
+      float side=exp(-max(e-1.0,0.)*3.2)*.9,near=exp(-max(o-1.12,0.)*6.)*.45,back=exp(-max(2.06-o,0.)*4.6);
+      vec3 tray=vec3(.30,.265,.215)+vec3(1.0,.62,.27)*(side*.7+near+back)*on*1.25;
+      c=mix(c,tray,t);c*=1.-.45*(1.-smoothstep(.0,.03+fw,abs(x)));}
+    outgoingLight=c*mix(1.,1.15,lsNight);`);
   L.shade(m.recess,"recess","outgoingLight=diffuseColor.rgb*.24*vec3(1.,.93,.80)*(1.+lsNight*.9);");
-  for(const b of bays)for(const[,y1]of L.floors){
-    const curve=b.id==="L0PL"||b.id==="PRT0",deep=curve?-1.85:-2.45,y=y1+.005,a=b.s0+.62,z=b.s1-(b.id==="return"?.3:.62);
-    down(m.ceiling,b.s0+.02,b.s1-.02,-.35,deep-.25,y);
-    if(b.id==="return")continue;
-    frame(m.panel,a,z,-.72,deep,curve?.16:.26,y-.012);
-    if(z-a>1.9){const i=curve?.55:.42,j=curve?.26:.40;down(m.recess,a+i,z-i,-.72-j,deep+j,y-.016);frame(m.panel,a+i,z-i,-.72-j,deep+j,curve?.14:.34,y-.022);}
-  }
+  bays.forEach((b,i)=>L.floors.forEach(([,y1],f)=>{
+    const curve=b.id==="L0PL"||b.id==="PRT0",deep=curve?-2.1:-2.70,c=(b.s0+b.s1)/2,half=(b.s1-b.s0)/2-.02,id=(i*3+f+1)*100,plain=b.id==="return"?60:0;
+    for(const k of[-1,1]){
+      const q=k<0?cut(c-half,c):cut(c,c+half),y=y1+.005,n=[0,-1,0],w=(e,o)=>{const[x,z]=xz(e.p[0]+e.m[0]*o,e.p[1]+e.m[1]*o);return[x,y,z];},uv=(e,o)=>[id+(plain||(curve?50:0)+half-Math.abs(e.s-c)),(-.35-o)*(curve?1.12:1)];
+      for(let j=1;j<q.length;j++){const a=q[j-1],z=q[j];quad(body,m.ceiling,w(a,-.35),w(z,-.35),w(z,deep),w(a,deep),[uv(a,-.35),uv(z,-.35),uv(z,deep),uv(a,deep)],[n,n,n,n]);}
+    }
+  }));
 
   // ---- Blinds as they hung in 2020 to 2022: [bay, floor, from, to, how far down].
   m.blind=new T.MeshStandardMaterial({color:0xcdc5b6,roughness:.95,side:T.DoubleSide});

@@ -14,7 +14,7 @@ window.buildLuiSengChun=detail=>{
   const TM=[-.777,-.6295],TN=[.6295,-.777];                    // along Tong Mi Road, and out of its front
   const DEPTH=2.95;                                            // arcade: pier line to shopfront
   // Heights measured with the solved cameras.
-  const Y={pave:.12,cap:4.42,ceil:4.60,f1:5.11,b2:8.30,f2:8.93,b3:12.03,f3:13.15,b4:15.86,r:16.90,para:17.62};
+  const Y={pave:.12,cap:4.42,ceil:4.60,f1:5.11,b2:8.30,f2:8.93,b3:12.03,f3:13.15,b4:15.72,r:16.78,para:17.50};
   const T0=[15.72,-8.2],T2=[11.25,-11.82],IN=[[0,-DEPTH],[13.85,-DEPTH],[13.85,-5.95],[T2[0]-TN[0]*DEPTH,T2[1]-TN[1]*DEPTH]];
 
   // Outline along the pier centres: Lai Chi Kok Road, quarter ellipse, corner bay, quarter turn, Tong Mi Road, return.
@@ -114,10 +114,10 @@ window.buildLuiSengChun=detail=>{
   // ---- 3. Colours ------------------------------------------------------------------------------------------
   const m={
     cream:mat(0xd0c6ab,.86,0),trim:mat(0xd8cfb7,.84,0),rail:mat(0x7d6f5e,.92,0),
-    granite:mat(0xb4a99c,.88,0),plinth:mat(0x8f857a,.92,0),
-    green:mat(0x5d7466,.5,0),rose:mat(0x95736c,.5,0),timber:mat(0x4b3831,.55,0),
+    granite:mat(0xb3ada3,.88,0),plinth:mat(0x9b948a,.92,0),
+    green:mat(0x5d7466,.5,0),rose:mat(0x95736c,.5,0),timber:mat(0x54403a,.55,0),
     iron:mat(0x26282a,.6,.2),bronze:mat(0x3b312b,.45,.3),steel:mat(0x4b4948,.55,.3),grey:mat(0x9d9fa1,.6,.2),
-    fin:mat(0xc3bfbb,.82,0),blue:mat(0x2f58a0,.55,.05),white:mat(0xdedcd3,.8,0),
+    fin:mat(0xa3a1a2,.82,0),blue:mat(0x2f58a0,.55,.05),white:mat(0xdedcd3,.8,0),
     room:mat(0xcfc6b2,.9,0),dark:mat(0x17181a,.95,0),
     tile:mat(0xa2604a,.88,0),deck:mat(0x6e4439,.8,0),
     brick:mat(0x7c5b50,.93,0),kerb:mat(0xa09c94,.9,0),road:mat(0x56575a,.95,0),court:mat(0x86847f,.92,0),
@@ -139,7 +139,7 @@ window.buildLuiSengChun=detail=>{
       if(breaks&&a>st.L0&&b<st.T0)continue;
       const q=[];
       if(a>0&&b<TOTAL||a===0)q.push(...tangent(a,b));else q.push(...tangent(a,st.T2),...path.filter(k=>k.s>=st.T2-.01).slice(0));
-      const out=lip.map(([o,y],i)=>[o+(i?.075:.0),y+(i===lip.length-1?.012:0)]);
+      const out=lip.map(([o,y],i)=>[o+(i?.05:.0),y+(i===lip.length-1?.012:0)]);
       sweep(body,m.trim,[...out,[o0,out.at(-1)[1]],[o0,lip[0][1]]],q);
     }
   }
@@ -152,10 +152,10 @@ window.buildLuiSengChun=detail=>{
   ledge([[-.30,y.cap],[.29,y.cap],[.29,y.cap+.16],[.31,y.cap+.17],[.31,y.cap+.34]],[[.36,4.80],[.42,4.88],[.60,4.93],[.62,4.95],[.62,5.07],[.59,y.f1]],.2,.62,[[0,st.PL+.12],[st.PR-.12,TOTAL]]);
   sweep(body,m.cream,[[-.30,y.b2],[.10,y.b2],[.10,y.b2+.12],[.13,y.b2+.13],[.13,y.b2+.46],[.17,y.b2+.48],[.17,y.f2],[-.30,y.f2],[-.30,y.b2]]);
   ledge([[-.30,y.b3],[.29,y.b3],[.29,y.b3+.20],[.31,y.b3+.21],[.31,y.b3+.52],[.35,y.b3+.54],[.35,y.b3+.62]],[[.40,12.72],[.50,12.84],[.64,12.93],[.68,12.96],[.68,13.10],[.64,y.f3]],.25,.68);
-  ledge([[-.30,y.b4],[.29,y.b4],[.29,y.b4+.16],[.31,y.b4+.17],[.31,y.b4+.46],[.35,y.b4+.48],[.35,y.b4+.54]],[[.40,16.46],[.56,16.58],[.74,16.64],[.78,16.67],[.78,16.82],[.74,y.r]],.25,.78);
+  ledge([[-.30,y.b4],[.29,y.b4],[.29,y.b4+.11],[.31,y.b4+.12],[.31,y.b4+.44],[.35,y.b4+.46],[.35,y.b4+.50]],[[.38,16.25],[.42,16.40],[.50,16.53],[.57,16.58],[.60,16.60],[.60,16.73],[.56,y.r]],.25,.60);
   // Low kerb under the third-floor glass; roof parapet with its coping.
   sweep(body,m.cream,[[.02,y.f3],[.02,y.f3+.17],[-.36,y.f3+.17],[-.36,y.f3]]);
-  sweep(roof,m.cream,[[.03,y.r],[.03,y.para-.09],[.08,y.para-.08],[.08,y.para],[-.32,y.para+.02],[-.32,y.para-.08],[-.26,y.para-.09],[-.26,y.r-.25]]);
+  sweep(roof,m.cream,[[.03,y.r],[.03,y.para-.16],[.07,y.para-.15],[.07,y.para-.02],[.05,y.para],[-.32,y.para+.02],[-.32,y.para-.08],[-.26,y.para-.09],[-.26,y.r-.25]]);
 
   // ---- 5. Piers ------------------------------------------------------------------------------------------------
   const post=(g,mt,p,y0,y1,w,d=w,o=0)=>box(g,mt,p.xz[0]+Math.sin(p.r)*o,(y0+y1)/2,p.xz[1]+Math.cos(p.r)*o,w,y1-y0,d,p.r);
@@ -167,7 +167,7 @@ window.buildLuiSengChun=detail=>{
     }
     post(body,m.cream,p,5.08,6.02,.68);post(body,m.cream,p,6.0,11.62,.60);
     post(body,m.trim,p,far?11.78:12.02,y.b3+.03,.76);
-    post(body,m.cream,p,y.f3-.02,15.56,.56);post(body,m.trim,p,15.70,y.b4+.02,.70);post(body,m.trim,p,15.54,15.72,.62);
+    post(body,m.cream,p,y.f3-.02,15.42,.56);post(body,m.trim,p,15.56,y.b4+.02,.70);post(body,m.trim,p,15.40,15.58,.62);
   }
 
   // ---- 6. Balustrades and glazing ---------------------------------------------------------------------------
@@ -224,8 +224,8 @@ window.buildLuiSengChun=detail=>{
     for(const y0 of[y.f1,y.f2,y.f3-.2])g.quad(body,m.iron,0,g.w,y0+.05,y0+.95,0);
     // Name panels.
     for(const[p,r]of[[xz(17.08,-4.345),turn(1,0)],[xz(7.02,.03),turn(0,1)]]){
-      box(roof,m.trim,p[0],y.r+.40,p[1],4.28,.84,.28,r);box(roof,m.trim,p[0],y.r+1.02,p[1],3.56,.60,.28,r);box(roof,m.trim,p[0],y.r+1.38,p[1],1.7,.16,.28,r);
-      for(const o of[-.75,0,.75])box(roof,m.iron,p[0]+Math.cos(r)*o+Math.sin(r)*.16,y.r+.85,p[1]-Math.sin(r)*o+Math.cos(r)*.16,.42,.5,.02,r);
+      const wide=p[0]<-3;box(roof,m.trim,p[0],y.r+.55,p[1],wide?6.6:4.28,1.1,.28,r);box(roof,m.trim,p[0],y.r+1.36,p[1],wide?4.7:3.56,.56,.28,r);box(roof,m.trim,p[0],y.r+1.78,p[1],wide?2.3:1.7,.28,.28,r);
+      for(const o of[-.95,0,.95])box(roof,m.iron,p[0]+Math.cos(r)*o+Math.sin(r)*.16,y.r+1.02,p[1]-Math.sin(r)*o+Math.cos(r)*.16,.5,.8,.02,r);
     }
     const a=xz(17.05,-4.345),r=turn(1,0);
     box(body,m.trim,a[0],5.28,a[1],3.9,1.1,.62,r);

@@ -15,7 +15,7 @@ window.luiSengChunMaterials=L=>{
       vec2 w=lsUV(p);float d=lsBehind(w);
       if(w.y<-9.1&&d>2.85)return mix(.62,1.,smoothstep(0.,7.,p.y));
       if(p.y>4.66||w.x<-.05)return 1.;
-      return mix(1.,.60,smoothstep(-.15,3.1,d))*mix(1.,.86,smoothstep(3.2,4.6,p.y)*step(.0,d));
+      return mix(1.,.76,smoothstep(-.15,3.1,d))*mix(1.,.86,smoothstep(3.2,4.6,p.y)*step(.0,d));
     }
     vec3 lsNormal(vec3 v){return normalize((hkLocal*vec4(v,0.)).xyz);}
     #define lsN lsNormal(inverseTransformDirection(normal,viewMatrix))
@@ -34,13 +34,13 @@ window.luiSengChunMaterials=L=>{
     float k=.95+.09*(hsValue(q*.42+3.)-.5)+.07*(hsValue(q*vec2(1.6,1.1))-.5);
     k*=1.+close*((hsValue(q*46.)-.5)*.05+(hsValue(q*11.)-.5)*.05);
     float run=0.;
-    float edge[5];edge[0]=4.94;edge[1]=8.94;edge[2]=12.95;edge[3]=16.66;edge[4]=17.60;
+    float edge[5];edge[0]=4.94;edge[1]=8.94;edge[2]=12.95;edge[3]=16.74;edge[4]=17.48;
     float a=hsValue(vec2(q.x*7.5,hkPos.y*.35)),b=hsValue(vec2(q.x*2.1,hkPos.y*.12+4.)),c=hsValue(vec2(q.x*23.,hkPos.y*.7));
     for(int i=0;i<5;i++){
       float d=edge[i]-hkPos.y;
       if(d>0.)run=max(run,exp(-d*(1.1+2.4*b))*(.25+.75*smoothstep(.35,.8,a*.65+c*.35)));
       // The nose of the ledge itself is the dirtiest part.
-      run=max(run,step(d,0.)*step(-.24,d)*(.18+.5*smoothstep(.4,.75,a*.5+b*.5)));
+      run=max(run,step(d,0.)*step(-.24,d)*(.04+.30*smoothstep(.5,.8,a*.5+b*.5)));
     }
     run*=step(abs(n.y),.7);
     float top=smoothstep(.6,.95,n.y);
@@ -52,7 +52,7 @@ window.luiSengChunMaterials=L=>{
     float crack=1.-smoothstep(.0,.006+fw,abs(hsValue(q*vec2(.9,1.7)+7.)-.5)*.35);
     outgoingLight*=1.-.10*crack*close*step(.62,hsValue(q*.6+20.));
     // Undersides see the street, not the sky.
-    outgoingLight*=mix(1.,.92,smoothstep(.6,.95,-n.y));
+    outgoingLight*=mix(vec3(1.),vec3(1.10,.98,.88),smoothstep(.25,.95,-n.y));
     outgoingLight*=lsDay(hkPos,n);`;
   for(const id of["cream","trim","white"])shade(m[id],"render",RENDER);
   shade(m.fin,"fin",HOLD+`vec3 n=lsN;vec2 q=lsFace(hkPos,n);
@@ -93,25 +93,25 @@ window.luiSengChunMaterials=L=>{
     vec3 n=lsN;vec2 q=lsFace(hkPos,n);float fw=lsFine(q);
     vec3 c=vec3(0.);float weight=0.;
     for(int s=0;s<2;s++){
-      float g=s==0?62.:120.;vec2 p=q*g+float(s)*9.,i=floor(p),r=fract(p);float best=9.,id=0.;
+      float g=s==0?92.:185.;vec2 p=q*g+float(s)*9.,i=floor(p),r=fract(p);float best=9.,id=0.;
       for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){
         vec2 o=vec2(float(x),float(y)),h=vec2(hsHash(i+o),hsHash(i+o+31.7)),d=o+.15+.7*h-r;
         float a=6.28*hsHash(i+o+5.),l=max(abs(d.x*cos(a)+d.y*sin(a))*1.5,abs(d.y*cos(a)-d.x*sin(a)));
         if(l<best){best=l;id=hsHash(i+o+77.);}
       }
-      float in1=(1.-smoothstep(.30,.36+fw*g*.6,best))*step(.40,id);
+      float in1=(1.-smoothstep(.30,.36+fw*g*.6,best))*step(.46,id);
       float w=s==0?in1:in1*(1.-weight)*.75;
-      c=mix(c,id>.62?vec3(${pale})*(.75+.6*(id-.62)):vec3(${dark}),w);weight=max(weight,w);
+      c=mix(c,id>.56?vec3(${pale})*(.55+.75*(id-.56)):vec3(${dark}),w);weight=max(weight,w);
     }
     vec3 base=vec3(${ground})*(.86+.22*hsValue(q*2.3)+.12*hsValue(q*17.));
-    vec3 mean=mix(base,vec3(${pale})*.8,.30);
+    vec3 mean=mix(base,vec3(${pale})*.8,.24);
     vec3 col=mix(mix(base,c,weight),mean,smoothstep(.006,.018,fw));
     float lum=dot(outgoingLight,vec3(.333))/max(dot(diffuseColor.rgb,vec3(.333)),.01);
     vec3 ray=hsRay();float fres=pow(1.-abs(dot(n,ray)),4.);
     col*=1.-.16*smoothstep(.45,.85,hsValue(vec2(q.x*4.,q.y*.5)+3.));
     outgoingLight=col*lum*lsDay(hkPos,n)+hsSoft(hkPos,reflect(ray,n),.06)*(.03+.30*fres)*hkStrength*(1.-lsNight)*.6;`;
-  shade(m.green,"green",TERRAZZO(".130,.195,.155",".66,.69,.64",".045,.07,.055"));
-  shade(m.rose,"rose",TERRAZZO(".330,.190,.170",".68,.62,.58",".13,.07,.065"));
+  shade(m.green,"green",TERRAZZO(".165,.240,.190",".56,.62,.56",".085,.125,.10"));
+  shade(m.rose,"rose",TERRAZZO(".360,.215,.190",".62,.54,.50",".20,.11,.10"));
 
   // ---- Brown gloss paint on old timber: brush marks, rubbed edges, a dull shine.
   shade(m.timber,"timber",HOLD+`
@@ -140,10 +140,10 @@ window.luiSengChunMaterials=L=>{
     vec2 id=vec2(row,floor(g.y)),r=fract(g),e=min(r,1.-r)*s;
     float joint=(1.-smoothstep(.002,.005+fw*.8,min(e.x,e.y)))*min(1.,.008/fw+.05);
     float h=hsHash(id),h2=hsHash(id+40.);
-    vec3 red=mix(vec3(.330,.150,.115),vec3(.235,.120,.100),h),grey=mix(vec3(.190,.150,.138),vec3(.140,.115,.110),h);
+    vec3 red=mix(vec3(.205,.122,.106),vec3(.165,.106,.096),h),grey=mix(vec3(.166,.148,.140),vec3(.138,.126,.121),h);
     // Older, greyer bricks under the verandah and on the Lai Chi Kok side; redder ones on the point.
-    float redness=smoothstep(-.4,-1.6,d)*smoothstep(15.5,18.5,w.x)*.9+.12;
-    vec3 c=mix(grey,red,clamp(redness+(h2-.5)*.5,0.,1.));
+    float redness=smoothstep(-.4,-1.6,d)*smoothstep(15.5,18.5,w.x)*.9+.05;
+    vec3 c=mix(grey,red,clamp(redness+(h2-.5)*.22,0.,1.));
     c*=.82+.36*hsValue(w*vec2(1.1,.9)+2.);
     c*=1.+(1.-smoothstep(.003,.012,fw))*(.34*(hsValue(w*95.)-.5)+.16*(hsHash(floor(w*330.))-.5));
     c=mix(c,vec3(.115,.105,.097)*(.8+.5*h2),joint*.8);
@@ -196,7 +196,7 @@ window.luiSengChunMaterials=L=>{
 
   // ---- Lamps: plain bright surfaces whose strength changes at night.
   const lamp=(day,after)=>{const x=new T.MeshBasicMaterial();x.userData.levels=[new T.Color(...day),new T.Color(...after)];x.color.copy(x.userData.levels[0]);return x;};
-  const lamps={cove:lamp([.86,.66,.40],[1.5,1.08,.56]),panel:lamp([1.0,.80,.54],[1.5,1.1,.62]),spot:lamp([.92,.90,.84],[1.6,1.42,1.05]),shop:lamp([1.15,1.0,.76],[1.5,1.22,.8])};
+  const lamps={cove:lamp([.86,.66,.40],[1.5,1.08,.56]),panel:lamp([1.0,.80,.54],[1.5,1.1,.62]),spot:lamp([.92,.90,.84],[1.6,1.42,1.05]),shop:lamp([1.3,1.12,.85],[1.5,1.22,.8])};
   Object.assign(m,lamps);
   // A painted sheet: signs, plaques, name boards. `clear` keeps the ground transparent.
   L.sheet=(w,h,paint,{rough=.6,metal=0,clear=false,glow=0,day=true}={})=>{

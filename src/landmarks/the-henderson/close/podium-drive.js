@@ -62,10 +62,20 @@ window.buildTheHendersonDrive = function(ctx) {
   const at = s => lane.reduce((a, b) => Math.abs(b.s - s) < Math.abs(a.s - s) ? b : a);
   const mark = (shape, s, o, back) => { const p = at(s); lay(new T.ShapeGeometry(shape).rotateX(-Math.PI / 2).rotateY(Math.atan2(p.nz, -p.nx) + (back ? Math.PI : 0)).translate(p.x + p.nx * o, 0.042, p.z + p.nz * o), paint); };
   const dash = new T.Shape([[-0.055, 0], [0.055, 0], [0.055, 0.8], [-0.055, 0.8]].map(q => new T.Vector2(...q)));
-  for (let s = 1; s < 21; s += 1.5) mark(dash, s, 0);
+  for (let s = 1; s < 20.6; s += 1.5) mark(dash, s, 0);
   const arrow = new T.Shape([[-0.07, -0.9], [0.07, -0.9], [0.07, 0.1], [0.27, 0.1], [0, 0.95], [-0.27, 0.1], [-0.07, 0.1]].map(q => new T.Vector2(...q)));
   mark(arrow, 9, 1.7, true); mark(arrow, 17, 2.2, true); mark(arrow, 8, -1.7, false); mark(arrow, 18, -2.4, false);
-  for (let i = 0; i < 9; i++) { const w = 0.14 + i * 0.15; mark(new T.Shape([[-w, 0], [w, 0.18], [w, 0.29], [-w, 0.11]].map(q => new T.Vector2(...q))), 19.4 + i * 0.27, 0); }
+  // Hatched wedge between the lanes, from a point at the end of the dashes to the rim of the circle.
+  {
+    const s0 = 21.4, k = 0.45, slant = 0.25, reach = 5.5, spot = ([s, o]) => { const p = at(s), d = s - p.s; return [p.x + p.nx * o + p.nz * d, 0.042, p.z + p.nz * o - p.nx * d]; };
+    // A stripe follows s + slant * o and ends where |o| = k (s - s0).
+    const end = (q, side) => { const o = side * k * (q - s0) / (1 - side * slant * k); return [q + slant * o, o]; };
+    for (let s = s0 + 0.25; s < 29; s += 0.28) {
+      const quad = [[s, -1], [s, 1], [s + 0.13, -1], [s + 0.13, 1]].map(q => spot(end(...q)));
+      if (quad.some(([x, , z]) => Math.hypot(x - C[0], z - C[1]) < reach)) break;
+      lay(loft([[quad[0], quad[1]], [quad[2], quad[3]]]), paint);
+    }
+  }
 
   // Little daylight reaches the paving under the tower: a soft shade that follows its outline.
   const shadeTex = hk.canvas(256, 256, (c, w, h) => {
@@ -107,6 +117,9 @@ window.buildTheHendersonDrive = function(ctx) {
     const [, e, z] = row.at(-1);
     for (let k = 1; k <= 10; k++) { const t = k / 10 * Math.PI * 0.94; row.push([x, e + free * 0.62 * (1 - Math.cos(t)), z + free * 0.72 * Math.sin(t)]); }
     row.push([x, e + free * 1.25, z - free * 2.2]);
+    // Under the link its rolled edge stays below the floor.
+    const over = ctx.rings.link.coarse.reduce((p, q) => Math.abs(q.z - z) < Math.abs(p.z - z) ? q : p);
+    if (Math.abs(x - over.x) < 2.2) for (const p of row) p[1] = Math.min(p[1], 5.5);
     rows.push(row);
   }
   put(loft(rows, null, false, false, true), soffit);
@@ -115,13 +128,14 @@ window.buildTheHendersonDrive = function(ctx) {
     .map(([x, z]) => [x, height(x, z) + 0.012, z, 0.25]));
   // The high ceiling: the closed underside of the glass bowl, over the drive and the north entrance.
   // It stops at the walkways' inner skin, so that it never shows inside them.
-  const free = (x, z) => ["north", "south"].every(k => { const { coarse, half } = ctx.rings[k], p = coarse.reduce((q, v) => Math.hypot(v.x - x, v.z - z) < Math.hypot(q.x - x, q.z - z) ? v : q); return Math.hypot(p.x - x, p.z - z) > half(p.s) - 0.2; });
+  const outside = (x, z, by) => ["north", "south"].every(k => { const { coarse, half } = ctx.rings[k], p = coarse.reduce((q, v) => Math.hypot(v.x - x, v.z - z) < Math.hypot(q.x - x, q.z - z) ? v : q); return Math.hypot(p.x - x, p.z - z) > half(p.s) + by; });
+  const free = (x, z) => outside(x, z, -0.2), clear = (x, z) => outside(x, z, -0.02);
   const hem = [[]];
   const bowl = new T.Shape(Array.from({ length: 144 }, (_, i) => {
     const [x, z] = tierSurfaceXY(1, i / 144, 8.85, -0.12); let f = 0.6;
     while (f < 1 && free(x * (f + 0.004), z * (f + 0.004))) f += 0.004;
     // Where nothing hides it, a hem of the same steel closes the edge up to the glass.
-    if (f >= 1) { const [a, b] = tierSurfaceXY(1, i / 144, 9.24, 0.03), [c, d] = tierSurfaceXY(1, i / 144, 8.85, 0.02); hem.at(-1).push([[x, 8.76, z], [c, 8.78, d], [c + (a - c) * 0.3, 8.9, d + (b - d) * 0.3], [a, 9.24, b]]); } else if (hem.at(-1).length) hem.push([]);
+    if (f >= 1) { const [a, b] = tierSurfaceXY(1, i / 144, 9.24, 0.03), [c, d] = tierSurfaceXY(1, i / 144, 8.85, 0.02); if (clear(a, b)) hem.at(-1).push([[x, 8.76, z], [c, 8.78, d], [c + (a - c) * 0.3, 8.9, d + (b - d) * 0.3], [a, 9.24, b]]); else if (hem.at(-1).length) hem.push([]); } else if (hem.at(-1).length) hem.push([]);
     return new T.Vector2(x * Math.min(1, f), -z * Math.min(1, f));
   }));
   if (hem.length > 1 && hem[0].length && hem.at(-1).length) hem[0] = [...hem.pop(), ...hem[0]];

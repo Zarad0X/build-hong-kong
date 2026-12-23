@@ -607,39 +607,34 @@ window.buildTheHenderson = function(detail) {
       return [...line, ...extra.filter(s => s > .01 && s < end - .01).map(at)].sort((p, q) => p.s - q.s);
     }
     // Skins of one side of the walkway. half(s): half width. side 1 is left of travel. The shell is a rounded
-    // eyebrow above the opening and a deep curl below it. leg(s) = { b, inset } lets the curl run down to height b:
-    // the walkway stands on that leg, one skin with it.
+    // eyebrow above the opening and a deep curl below it.
     const arc = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(Math.cos(i / n * Math.PI / 2), Math.sin(i / n * Math.PI / 2)));
     const upper = (w, hi, n) => [[0, 9.5], ...arc(n, (c, q) => [w - Math.min(.5, w) * (1 - q), 9.02 + .46 * c]), [w, Math.max(hi, 8.65)], [w, hi]];
-    function lower(w, lo, n, leg) {
+    function lower(w, lo, n) {
       const R = Math.min(1.4, w - .02); // the curl narrows with the nose
       const curl = y => y > 5.9 ? w : w - R + R * Math.sqrt(1 - ((5.9 - y) / 1.4) ** 2);
-      if (!leg) return [[curl(lo), lo], [curl(lo), Math.max(lo, (lo + 5.9) / 2)], ...arc(n, (c, q) => 5.9 - 1.4 * q > lo ? [curl(lo), lo] : [w - R + R * c, 5.9 - 1.4 * q]), [Math.min(.35, (w - R) / 2), Y.under], [0, Y.under]];
-      // The curl tightens to a small corner on the way down, and the inner side flows back into the belly.
-      // Below `hinge` the upright edges of the leg are rounded by `inset`.
-      const { b, inset, hinge = 0 } = leg, drop = Y.under - b, k = smoothstep(0, 1.3, drop), r = Math.min(1.4, w - .06) - 1.18 * k, back = Math.max(.04, w - 1.55 + .4 * k);
-      const r1 = Math.min(.22, drop * .3), ry = Math.min(.8, drop * .7), rx = Math.min(.7, Math.max(0, back - .1));
-      const low = y => { const t = Math.min(1, Math.max(0, (hinge + .22 - y) / .22)); return inset * (1 - Math.sqrt(1 - t * t)); };
-      const wide = Math.min(.22, (w - r - back) * .8), turn = hinge ? [.22, .17, .11, .05, .015, 0].map(q => hinge + q) : null;
-      return [[w, lo], [w, (lo + 5.9) / 2], [w, 5.9], [w, (5.9 + Math.max(b + r, hinge + .22)) / 2],
-        ...Array.from({ length: 6 }, (_, q) => { const y = turn ? turn[q] : b + r; return [w - low(y), y]; }),
-        ...arc(n, (c, q) => { const y = b + r * (1 - q); return [w - low(b) - r + r * c, y]; }),
-        ...arc(4, (c, q) => [back + low(b) + wide * (1 - q), b + r1 * (1 - c)]),
-        ...Array.from({ length: 6 }, (_, q) => { const y = turn ? turn[5 - q] : b + r1; return [back + low(y), y]; }),
-        ...arc(7, (c, q) => [back - rx * (1 - c), Y.under - ry * (1 - q)]), [Math.min(.35, back / 3) * .2, Y.under], [0, Y.under]];
+      return [[curl(lo), lo], [curl(lo), Math.min(lo, 5.95)], ...arc(n, (c, q) => 5.9 - 1.4 * q > lo ? [curl(lo), lo] : [w - R + R * c, 5.9 - 1.4 * q]), [Math.min(.35, (w - R) / 2), Y.under], [0, Y.under]];
     }
-    function skins(line, side, half, holes, coarse, leg) {
+    function skins(line, side, half, holes, coarse, nose = Infinity) {
       const at = (p, [o, y]) => [p.x + p.nx * o * side, y, p.z + p.nz * o * side], us = line.map(p => p.s), n = coarse ? 3 : 7;
-      const make = (profile, back) => loft(line.map(p => profile(p).map(q => at(p, q))), us, false, back, !coarse);
+      // Towards `nose`, where the walkway ends, every level of the section closes in its own half circle.
+      const close = (p, list) => {
+        const c = half(p.s) - (nose - p.s); if (c <= 0) return list;
+        let y = null;
+        list.forEach(([o, h], i) => { const [q, g] = list[i + 1] ?? [o, h]; if ((o > c - 1e-6) !== (q > c - 1e-6)) y = h + (g - h) * (c - o) / (q - o); });
+        // Levels without any width left move to `y`, where the profile crosses the middle.
+        return list.map(([o, h]) => o > c - 1e-6 ? [Math.sqrt(Math.max(0, o * o - c * c)), h] : [0, y ?? h]);
+      };
+      const make = (profile, back) => loft(line.map(p => close(p, profile(p)).map(q => at(p, q))), us, false, back, !coarse);
       const w = p => half(p.s), gap = p => opening(holes, p.s);
-      const parts = [make(p => upper(w(p), gap(p)[1], coarse ? 2 : 4)), make(p => lower(w(p), Math.max(gap(p)[0], Y.deck), n, leg?.(p.s)), true)];
+      const parts = [make(p => upper(w(p), gap(p)[1], coarse ? 2 : 4)), make(p => lower(w(p), Math.max(gap(p)[0], Y.deck), n), true)];
       if (coarse) return { steel: parts };
       // The head and the sill of the opening; the inner half of the sill is a pale coping.
       parts.push(make(p => { const [, hi] = gap(p); return [[w(p), hi], [w(p) - .42, hi]]; }), make(p => { const [lo] = gap(p); return [[w(p) - .2, lo], [w(p), lo]]; }));
       const cove = arc(5, (c, q) => [.42 + .42 * (1 - c), 8.72 + .4 * q]);
       return {
         steel: parts,
-        coping: [make(p => { const [lo] = gap(p); return [[w(p) - .43, lo - .035], [w(p) - .43, lo + .006], [w(p) - .2, lo + .006]]; })],
+        coping: [make(p => { const [lo, hi] = gap(p); if (hi - lo < .04) return [0, 1, 2].map(() => [w(p) - .2, lo]); return [[w(p) - .43, lo - .035], [w(p) - .43, lo + .006], [w(p) - .2, lo + .006]]; })],
         lining: [make(p => { const [, hi] = gap(p); return [[w(p) - .42, hi], ...cove.map(([o, y]) => [w(p) - o, y])]; }), make(p => { const [lo] = gap(p); return [[w(p) - .42, Y.deck], [w(p) - .42, Math.max(lo, Y.deck)]]; })],
         ceiling: [make(p => [[w(p) - .84, 9.12], [0, 9.12]])],
         deck: [make(p => [[0, Y.deck], [w(p) - .42, Y.deck]])],

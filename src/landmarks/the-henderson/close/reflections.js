@@ -40,7 +40,7 @@ window.buildTheHendersonReflections = function({ T, hk, atlas }) {
       float e=.05+b*t*1.5;
       float out1=length(g/vec2(20.5,22.));
       float sun=smoothstep(1.-.02*e-.05,1.14+.05*e,out1);
-      vec3 c=mix(vec3(.15,.15,.148),vec3(.31,.295,.295),sun);
+      vec3 c=mix(vec3(.112,.12,.127),vec3(.245,.262,.275),sun);
       // The circle: dark cobbles, pale courses, setts.
       float d=distance(g,vec2(15.6,-18.7));
       float ring=smoothstep(5.2+e,5.2-e,d);
@@ -55,6 +55,7 @@ window.buildTheHendersonReflections = function({ T, hk, atlas }) {
       float wall=8.9-.0135*(g.y-4.)*(g.y-4.);
       float lob=smoothstep(wall+.9+e,wall+.2,g.x)*smoothstep(-15.5-e,-14.5+e,g.y)*smoothstep(14.5+e,13.-e,g.y)*step(-19.,g.x);
       c=mix(c,mix(vec3(.34,.24,.145),vec3(.12,.128,.095),smoothstep(wall+.7,wall-1.2-e,g.x)),lob*smoothstep(-19.-e,-17.+e,g.x));
+      c*=mix(1.12,.66,smoothstep(.25,1.,-r.y));
       // Road and trees far out.
       c=mix(c,vec3(.23,.23,.235),smoothstep(26.-e,28.+e,max(abs(g.x),g.y>30.?0.:-g.y-4.)));
       return c;

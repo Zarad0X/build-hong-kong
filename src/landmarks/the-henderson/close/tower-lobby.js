@@ -254,9 +254,13 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
   // ---- Balloon Swan (Red), Jeff Koons: mirror-polished steel on a round white plinth. Sizes and the
   // outline are taken from the photograph of 2026-03-28, against the plinth's 5.2 m ----
   {
-    const wine = glsl(std(0x3a0208, 0.08, 0.8), "hd-balloon-v2", `
+    const wine = glsl(std(0x3a0208, 0.08, 0.8), "hd-balloon-v3", `
       ${MN}
-      vec3 e=hdRoom(r);
+      // The room in a mirror as round as this: windows and bars only, no jagged skyline.
+      float az=atan(r.z,r.x)*6.,wx=max(fwidth(az),.02),bar=smoothstep(.40-min(wx,.2),.46+min(wx,.2),abs(fract(az)-.5))*(1.-smoothstep(.5,1.5,wx));
+      vec3 town=mix(vec3(.05,.075,.05),vec3(.62,.70,.78),smoothstep(-.04,.22,r.y+.03*sin(az*1.3)));
+      vec3 e=mix(vec3(.13,.095,.05),town*(1.-.8*bar),smoothstep(-.12,.12,r.x)*mix(1.,.12,hdNight));
+      e=mix(e,vec3(.23,.215,.19),smoothstep(.40,.60,r.y));e=mix(e,vec3(.12,.115,.105),smoothstep(-.02,-.26,r.y));
       e=e*e*2.2+e*.10;
       vec3 c=e*vec3(.40,.0075,.018)+vec3(.0060,.0004,.0008);
       float f=pow(1.-abs(dot(mn,ray)),5.);
@@ -266,31 +270,8 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
     const swan = new T.Group(); swan.position.set(13.3, FLOOR, 0.2); lobby.add(swan);
     const m = (g, mat) => { const q = new T.Mesh(g, mat); swan.add(q); return q; };
     m(new T.LatheGeometry([[0, 0], [2.52, 0], [2.6, 0.04], [2.6, 0.36], [2.57, 0.43], [2.5, 0.46], [1.75, 0.462], [1.74, 0.456], [1.73, 0.462], [0, 0.462]].map(p => new T.Vector2(...p)), 72), white);
-    // One balloon: a tube that swells quickly from a twisted knot and is squeezed at its far end.
-    const balloon = (pts, radius, { a = 0.18, b = 0.18, swell = 0.24, flat = 1, seg: fine = 40 } = {}) => {
-      const seg = Math.round(fine * 0.7), curve = new T.CatmullRomCurve3(pts.map(p => V(...p)), false, "centripetal"), frames = curve.computeFrenetFrames(seg), rows = [], ns = 18;
-      for (let i = 0; i <= seg; i++) {
-        const t = i / seg, c = curve.getPointAt(t), end = (d, low) => d >= swell ? 1 : low + (1 - low) * Math.sqrt(1 - (1 - d / swell) ** 2);
-        const k = radius * Math.min(end(t, a), end(1 - t, b)) * (i === 0 || i === seg ? 0.02 : 1);
-        rows.push(Array.from({ length: ns + 1 }, (_, j) => { const q = j / ns * Math.PI * 2, u = Math.cos(q) * k, w = Math.sin(q) * k * flat, N = frames.normals[i], B = frames.binormals[i]; return [c.x + N.x * u + B.x * w, c.y + N.y * u + B.y * w, c.z + N.z * u + B.z * w]; }));
-      }
-      const g = sheetOf(rows), nrm = g.attributes.normal;
-      for (let i = 0; i <= seg; i++) { const p = i * (ns + 1), q = p + ns, v = [0, 1, 2].map(k => nrm.array[p * 3 + k] + nrm.array[q * 3 + k]), l = Math.hypot(...v) || 1; for (const e of [p, q]) nrm.setXYZ(e, v[0] / l, v[1] / l, v[2] / l); }
-      m(g, wine);
-    };
-    // It faces north (+z). Everything is tied at the knot under the neck.
-    balloon([[0, 1.58, 0.60], [0, 2.05, 0.36], [0, 2.65, 0.08], [0, 3.25, -0.10], [0, 3.78, -0.07], [0, 4.12, 0.12], [0, 4.30, 0.36]], 0.335, { a: 0.35, b: 0.34, swell: 0.14, seg: 60 });
-    balloon([[0, 4.24, 0.30], [0, 4.46, 0.52], [0, 4.70, 0.72]], 0.062, { a: 0.6, b: 0.75, swell: 0.12, seg: 14 });
-    for (const x of [-1, 1]) {
-      balloon([[x * 0.06, 1.52, 0.56], [x * 0.36, 1.60, 0.15], [x * 0.48, 1.56, -0.45], [x * 0.36, 1.42, -0.95], [x * 0.06, 1.25, -1.2]], 0.33, { a: 0.25, b: 0.25, swell: 0.3 });
-      balloon([[x * 0.08, 1.44, 0.56], [x * 0.52, 1.18, 0.2], [x * 0.74, 1.0, -0.4], [x * 0.56, 0.98, -0.95], [x * 0.1, 1.12, -1.25]], 0.39, { a: 0.25, b: 0.25, swell: 0.3 });
-      balloon([[x * 0.06, 1.38, 0.60], [x * 0.42, 1.02, 0.42], [x * 0.50, 0.83, -0.02], [x * 0.30, 0.80, -0.55]], 0.36, { a: 0.22, b: 0.12, swell: 0.36 });
-      balloon([[x * 0.05, 1.42, 0.60], [x * 0.38, 1.40, 0.86], [x * 0.42, 1.05, 1.06], [x * 0.26, 0.84, 0.86]], 0.37, { a: 0.22, b: 0.2, swell: 0.38, seg: 30 });
-      balloon([[x * 0.04, 1.58, 0.62], [x * 0.26, 1.78, 0.80], [x * 0.30, 1.62, 1.04]], 0.24, { a: 0.3, b: 0.2, swell: 0.4, seg: 24 });
-      // The tail: two balloons that rise to a point.
-      balloon([[x * 0.1, 1.3, -1.12], [x * 0.30, 1.72, -1.02], [x * 0.14, 2.18, -0.72], [0, 2.38, -0.60]], 0.22, { a: 0.35, b: 0.16, swell: 0.34, seg: 30 });
-    }
-    balloon([[0, 2.30, -0.62], [0, 2.02, -0.36], [0, 1.74, 0.02]], 0.21, { a: 0.25, b: 0.4, swell: 0.36, seg: 24 });
+    // The balloons themselves: studio/tools/the-henderson/balloon_swan.py.
+    m(window.hendersonBalloonSwan(T), wine).name = "hendersonBalloonSwan";
     // Slim posts on round feet carry a black cord.
     const R = 3.15, spots = Array.from({ length: 8 }, (_, i) => (i + 0.5) / 4 * Math.PI), sag = [];
     for (let i = 0; i <= 64; i++) { const q = i / 64 * Math.PI * 2 + Math.PI / 8, k = (i / 8) % 1; sag.push(V(R * Math.cos(q), 0.92 - 0.42 * k * (1 - k), R * Math.sin(q))); }

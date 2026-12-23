@@ -1,6 +1,6 @@
 // One lazy, static exterior per map. The middle level borrows its glazing,
 // keeping the coarse mesh and pick list until thin metalwork is resolvable.
-window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,busy},[span,mid,close]){
+window.createLandmarkLod=function({scene,base,target,isScenery,stripSuperseded,repaint,cache,busy},[span,mid,close]){
   const T=window.THREE;
   const coarse={meshes:target.meshes,bounds:target.bounds,center:target.center};
   const original=base.userData.facade;
@@ -29,6 +29,7 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
     if(!cache.reserve(api))return;
     try{
       const model=window.buildHongKongLandmark(target.place.id,"mapExterior");
+      stripSuperseded?.(model);
       model.position.copy(base.position);
       model.quaternion.copy(base.quaternion);
       model.scale.copy(base.scale);

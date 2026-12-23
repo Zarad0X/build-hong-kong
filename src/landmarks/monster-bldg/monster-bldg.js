@@ -7,95 +7,527 @@
 //   +Z faces 182.64° S out the open mouths of both U-shaped courtyard canyons
 //   +X faces 92.64° E onto Yau Man Street (祐民街)
 //   -X faces 272.64° W onto Quarry Bay Street (鰂魚涌街)
-// Derived from OSM ways 296724524, 296724519, 296724410, 296725043, 296724610, LandsD Z19 orthophoto,
-// and 2015–2024 street, courtyard & night photography.
+// Calibrated to 2018–2024 dated photography, LandsD Z19 orthophoto, and OSM building footprints.
 window.buildMonsterBuilding=detail=>{
   const kit=window.makeLandmarkParts("monster-bldg",detail);
   const {T,hk,root,far,pi,mat,metal,glass,box,tube,beam,slab,body,base,roof,ground,done}=kit;
+  const isViewer=(detail===undefined);
 
   // =========================================================================
-  // 1. CALIBRATED WEATHERED PALETTE (verified against 2015–2024 photography)
+  // 1. WEATHERED 1970s HK PAINTED CONCRETE STUCCO & 3-ZONE CALIBRATED PALETTE
   // =========================================================================
-  const creamWall=mat(0xd7d1c6,.88,.02);
-  const whiteWall=mat(0xdfdcd4,.86,.02);
-  const warmPlaster=mat(0xcec4b6,.88,.02);
-  const kingWhite=mat(0xe4e2dc,.80,.04);
-  const podiumGrey=mat(0x989a9c,.86,.03);
-  const concreteSlab=mat(0x88898a,.90,.02);
-  const darkConcrete=mat(0x5d6064,.92,.02);
-  const parapetCol=mat(0xc9c6be,.84,.02);
-  const roofBase=mat(0x73706a,.94,.01);
-  const roofPatchA=mat(0x8c8579,.94,.01);
-  const roofPatchB=mat(0x636966,.94,.01);
-  const roofRust=mat(0x7e6456,.92,.02);
-  const roofMint=mat(0x8ca29c,.90,.02);
+  const GLSL_NOISE=`uniform mat4 hkLocal;
+    float mbHash(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+    float mbVal(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+      return mix(mix(mbHash(i),mbHash(i+vec2(1.,0.)),f.x),mix(mbHash(i+vec2(0.,1.)),mbHash(i+vec2(1.,1.)),f.x),f.y);}
+    float mbFbm(vec2 p){return mbVal(p)*.58+mbVal(p*2.13+vec2(7.3,11.7))*.28+mbVal(p*4.7+vec2(19.1,3.9))*.14;}`;
+  const LOCAL_N="normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz)";
 
-  // Iconic Monster Building courtyard pastel bay colors (13_yc_yf_2015_A, 14_yc_yf_2015_B, 01_courtyard_2024)
-  const bayRed=mat(0xad3434,.84,.02);       // Yick Fat & Fook Cheong signature brick/coral red column
-  const bayOchre=mat(0xd6be70,.85,.02);     // Yick Cheong butter-yellow / ochre column
-  const bayPeach=mat(0xd4a494,.86,.02);     // Dusty coral-peach column
-  const bayMint=mat(0xb2c9b8,.86,.02);      // Weathered pale mint-green column
-  const bayBlue=mat(0x9dbdd0,.85,.02);      // Fook Cheong & Yick Cheong powder baby-blue column
-  const bayBeige=mat(0xcabaa0,.87,.02);     // Warm sand / weathered ochre-beige
-  const bayBlush=mat(0xd9c2b8,.87,.02);     // Montane Mansion weathered blush cream
-  const ventMint=mat(0x88a89d,.88,.02);     // Iconic courtyard concrete vent plinth mint-green!
-  const awningTeal=mat(0x2d7f7a,.76,.06);   // Sloped turquoise-teal courtyard awnings (Yick Fat / right)
-  const awningGreen=mat(0x287856,.78,.05);  // Sloped emerald-green courtyard awnings (Yick Cheong / left)
+  // World-space weathered painted concrete stucco shader (fine pebble render, rain streaks, dampness — ZERO tile grid!)
+  function applyAgedStucco(m,key,{grimeH=2.2,streak=0.34,peel=0.0,podiumBand=0.8}={}){
+    if(far)return m;
+    hk.shader(m,"mb-stucco-"+key,`
+      vec3 ln=${LOCAL_N};
+      vec3 an=abs(ln);
+      vec2 wp=an.y>.65?hkPos.xz:vec2(an.x>an.z?hkPos.z:hkPos.x,hkPos.y);
+      float broad=mbFbm(wp*.22);
+      float fine=mbFbm(wp*3.8);
+      float grit=mbHash(floor(wp*38.));
+      vec2 bayCell=floor(vec2(wp.x/4.45,(wp.y-5.)/2.85));
+      // Only apply per-storey bay variation above podium top (y >= 7.0 m) -> ZERO horizontal seam on podium walls (273°/228°)!
+      float bayVar=mix(1.0,.94+.12*mbHash(bayCell),smoothstep(6.5,7.5,hkPos.y));
+      // Heavy vertical rain & AC-condensate streaks under window sills and floor ledges
+      float sillPhase=fract((wp.y-5.)/2.85);
+      float underSill=1.-smoothstep(.02,.56,sillPhase);
+      float streakCol=smoothstep(.42,.88,mbVal(vec2(wp.x*2.9,wp.y*.08)))*smoothstep(.28,.84,mbVal(vec2(wp.x*7.2,wp.y*.15)));
+      float rain=streakCol*(.55+.80*underSill)*mbStreak;
+      // Ground rising damp, podium cornice stain & top parapet weather darking
+      float baseGrime=mix(.70,1.,smoothstep(0.,mbGrimeH,hkPos.y));
+      float podGrime=1.-.16*mbPodBand*exp(-abs(hkPos.y-6.95)*1.5)*smoothstep(.35,.85,mbVal(vec2(wp.x*1.9,hkPos.y*.3)));
+      float topGrime=1.-.20*smoothstep(54.0,57.5,hkPos.y)*smoothstep(.28,.82,mbVal(vec2(wp.x*1.6,hkPos.y*.22)));
+      float slabLine=an.y<.5?smoothstep(.045,0.,abs(fract((wp.y-5.)/2.85)-.02))*step(4.8,hkPos.y)*.14:0.;
+      float k=(.88+.16*broad+.08*(fine-.5)+.05*(grit-.5))*bayVar*baseGrime*podGrime*topGrime*(1.-rain-slabLine);
+      vec3 stainTint=mix(vec3(1.),vec3(.86,.82,.76),clamp(rain*2.2+(1.-baseGrime)*.75,0.,.78));
+      outgoingLight*=k*stainTint;
+      if(mbPeel>.001){
+        float pMask=smoothstep(1.-mbPeel,1.-mbPeel*.32,mbFbm(wp*.85+vec2(4.2,9.1)))*smoothstep(.42,.76,mbVal(wp*3.4));
+        float lum=dot(outgoingLight,vec3(.3,.55,.15));
+        outgoingLight=mix(outgoingLight,vec3(lum*1.10+.13,lum*1.07+.12,lum*1.02+.10),pMask*.65);
+      }
+    `,{mbGrimeH:{value:grimeH},mbStreak:{value:streak},mbPeel:{value:peel},mbPodBand:{value:podiumBand}},
+    GLSL_NOISE+"uniform float mbGrimeH,mbStreak,mbPeel,mbPodBand;");
+    return m;
+  }
 
-  const aluFrame=metal(0xd2d7dc,.28);
-  const darkMetal=metal(0x363b40,.32);
-  const rustMetal=metal(0x7a685e,.52);
-  const canopyMetal=metal(0x646c70,.42);
-  const steelPipe=metal(0xaab2ba,.28);
-  const acBoxMat=mat(0xc9ccce,.68,.08);
-  const eastRedSign=metal(0x8c1e22,.34);
-  eastRedSign.emissive=new T.Color(0x280608);
-  eastRedSign.emissiveIntensity=0.14;
+  // Procedural 256x256 weathered painted concrete stucco spandrel texture (NO tile grid!)
+  function makeBaySpandrelMat(hex,seed,{peel=0.0,streak=0.48,rough=0.91}={}){
+    const r=hk.rng(seed);
+    const map=hk.canvas(256,256,(c,W,H)=>{
+      c.fillStyle=hex; c.fillRect(0,0,W,H);
+      // 1. Fine roughcast stucco plaster grit & subtle tonal mottling
+      for(let i=0;i<900;i++){
+        const x=r()*W,y=r()*H,rw=2+r()*16,rh=2+r()*12;
+        c.fillStyle=r()<.48?`rgba(255,249,240,${(.025+r()*.045).toFixed(3)})`:`rgba(36,30,24,${(.035+r()*.065).toFixed(3)})`;
+        c.fillRect(x,y,rw,rh);
+      }
+      // 2. Dark underside shadow right below window sill & horizontal slab drip line
+      const topG=c.createLinearGradient(0,0,0,H*0.30);
+      topG.addColorStop(0,`rgba(26,22,18,${(0.32*streak+0.14).toFixed(2)})`);
+      topG.addColorStop(1,"rgba(26,22,18,0)");
+      c.fillStyle=topG; c.fillRect(0,0,W,H*0.30);
+      c.fillStyle="rgba(30,27,23,0.20)"; c.fillRect(0,Math.round(H*0.76),W,3);
+      // 3. Heavy vertical rainwater & rust-tinted AC condensate streaks
+      const nStreaks=26+Math.floor(r()*16);
+      for(let i=0;i<nStreaks;i++){
+        const sx=r()*W, sw=2+r()*9, sh=H*(0.28+r()*0.70);
+        const isRust=r()<0.25;
+        const g=c.createLinearGradient(0,0,0,sh);
+        const col=isRust?"86,48,30":"30,28,24";
+        g.addColorStop(0,`rgba(${col},${((0.18+r()*0.28)*streak).toFixed(3)})`);
+        g.addColorStop(0.55,`rgba(${col},${((0.08+r()*0.15)*streak).toFixed(3)})`);
+        g.addColorStop(1,`rgba(${col},0)`);
+        c.fillStyle=g; c.fillRect(sx,0,sw,sh);
+      }
+      // Concentrated dark AC drip under right-hand sill corner
+      const acG=c.createLinearGradient(0,0,0,H*0.88);
+      acG.addColorStop(0,"rgba(52,38,26,0.38)"); acG.addColorStop(0.55,"rgba(42,34,26,0.16)"); acG.addColorStop(1,"rgba(42,34,26,0)");
+      c.fillStyle=acG; c.fillRect(W*0.70,0,W*0.20,H*0.88);
+      // 4. Aged flaking/peeling paint revealing pale raw cement underneath
+      if(peel>0){
+        const nPeel=Math.floor(18*peel);
+        for(let i=0;i<nPeel;i++){
+          const px=r()*W, py=H*(0.12+r()*0.78), pw=7+r()*28, ph=5+r()*18;
+          c.fillStyle=`rgba(178,173,164,${(0.36+r()*0.40).toFixed(2)})`;
+          c.fillRect(px,py,pw,ph);
+          c.fillStyle="rgba(42,38,34,0.20)"; c.fillRect(px,py+ph,pw,2);
+        }
+      }
+      const botG=c.createLinearGradient(0,H*0.82,0,H);
+      botG.addColorStop(0,"rgba(22,20,18,0)"); botG.addColorStop(1,"rgba(22,20,18,0.28)");
+      c.fillStyle=botG; c.fillRect(0,H*0.82,W,H*0.18);
+    });
+    map.wrapT=T.RepeatWrapping;
+    const m=new T.MeshStandardMaterial({color:0xffffff,map,roughness:rough,metalness:0.02});
+    hk.weathered(m,2.6,4.0);
+    return m;
+  }
 
-  const deckTile=mat(0x8a8c8a,.92,.02);
-  const sidewalkMat=mat(0x939596,.92,.02);
-  const roadMat=mat(0x464a4f,.96,.01);
-  const curbMat=mat(0xafb2b4,.88,.02);
-  const zebraYellow=mat(0xd9a830,.85,.02);
-  const tramRailMat=metal(0x7c838a,.22);
+  // Structural tower & podium painted concrete stucco materials (calibrated warm chalky white / warm beige-grey!)
+  const kingStucco=applyAgedStucco(mat(0xdad5cb,.90,.02),"kstucco",{grimeH:2.4,streak:0.36});      // Chalky warm off-white King's Rd concrete (09/10, 2022)
+  const fookStucco=applyAgedStucco(mat(0xd5cbc0,.91,.02),"fstucco",{grimeH:2.4,streak:0.36});      // Faint dusty ivory-cream Fook Cheong (05/10)
+  const montaneStucco=applyAgedStucco(mat(0xc4bab0,.91,.02),"mstucco",{grimeH:2.6,streak:0.38});   // Warm beige-grey Montane concrete (02, 2024; 11/12)
+  const ycStucco=applyAgedStucco(mat(0xc8c0b4,.91,.02),"ycstucco",{grimeH:2.6,streak:0.38});       // Weathered Yick Cheong warm plaster
+  // Sharp high-res fine-grain roughcast HK concrete stucco + bumpMap for close-up podium side walls (273°/228°/138°, ZERO blur!)
+  const podStuccoTex=hk.canvas(512,512,(c,W,H)=>{
+    c.fillStyle="#92908a"; c.fillRect(0,0,W,H);
+    const r=hk.rng(273228);
+    // Crisp high-contrast roughcast cement aggregate speckle & trowel micro-grain
+    for(let i=0;i<26000;i++){
+      const pick=r();
+      const v=pick<0.45?92+Math.floor(r()*42):152+Math.floor(r()*52);
+      c.fillStyle=`rgba(${v},${v-1},${v-4},0.62)`;
+      c.fillRect(r()*W,r()*H,1.5+r()*2.5,1.5+r()*2.5);
+    }
+    // Crisp concrete formwork joint grooves & recessed tie-rod dimples (every 1.0 m)
+    c.strokeStyle="rgba(46,44,40,0.42)"; c.lineWidth=2;
+    for(let y=256;y<H;y+=256){ c.beginPath(); c.moveTo(0,y); c.lineTo(W,y); c.stroke(); }
+    for(let x=256;x<W;x+=256){ c.beginPath(); c.moveTo(x,0); c.lineTo(x,H); c.stroke(); }
+    c.fillStyle="rgba(38,36,32,0.58)";
+    for(let y=128;y<H;y+=256) for(let x=128;x<W;x+=256){ c.beginPath(); c.arc(x,y,3.5,0,Math.PI*2); c.fill(); }
+    // Subtle aged rainwater drip streaks & hairline plaster crack
+    for(let i=0;i<50;i++){
+      const sx=r()*W, sw=2+r()*8, sh=90+r()*360;
+      const g=c.createLinearGradient(0,0,0,sh);
+      g.addColorStop(0,"rgba(32,30,26,0.28)"); g.addColorStop(1,"rgba(32,30,26,0)");
+      c.fillStyle=g; c.fillRect(sx,r()*140,sw,sh);
+    }
+  });
+  podStuccoTex.wrapT=T.RepeatWrapping; podStuccoTex.repeat.set(0.5,0.5);
+  const podiumStucco=applyAgedStucco(new T.MeshStandardMaterial({
+    color:0xffffff,map:podStuccoTex,bumpMap:podStuccoTex,bumpScale:0.055,roughness:0.93,metalness:0.02
+  }),"podst",{grimeH:1.6,streak:0.34,podiumBand:0.9});
+  const concreteSlab=applyAgedStucco(mat(0x9a968e,.92,.02),"slab",{grimeH:1.5,streak:0.34});
+  const darkConcrete=applyAgedStucco(mat(0x5b5d5f,.93,.02),"dconc",{grimeH:1.8,streak:0.30});
+  const parapetCol=applyAgedStucco(mat(0xcac5bc,.90,.02),"para",{grimeH:1.4,streak:0.38});
+  const kingWhite=applyAgedStucco(mat(0xe0dbd2,.84,.04),"kingw",{grimeH:1.6,streak:0.24});
 
-  // Reflective windows & interiors
-  const winGlass=glass("windows",0x1c2830,.28,58,2.6);
-  const shopGlass=glass("shopfront",0x1a2832,.40,10,2.2);
-  shopGlass.transparent=true; shopGlass.opacity=0.42;
+  // East Pavilion (東匯坊) warm cream-white satin aluminum cladding with FAINT hairline panel joints (NO heavy black grid!)
+  const eastPanelMap=hk.canvas(256,256,(c,W,H)=>{
+    c.fillStyle="#ebe6dc"; c.fillRect(0,0,W,H);
+    const r=hk.rng(202207);
+    for(let row=0;row<4;row++) for(let col=0;col<2;col++){
+      const v=Math.round(231+r()*6);
+      c.fillStyle=`rgb(${v},${v-3},${v-9})`;
+      c.fillRect(col*128+1,row*64+1,126,62);
+    }
+    // Hairline subtle warm-grey composite panel seams matching 06_kings_rd_2020 & 09_yc_yf_2022_1
+    c.fillStyle="rgba(148,142,132,0.42)";
+    for(let y=0;y<H;y+=64) c.fillRect(0,y,W,1.5);
+    for(let x=0;x<W;x+=128) c.fillRect(x,0,1.5,H);
+    const g=c.createLinearGradient(0,0,0,28);
+    g.addColorStop(0,"rgba(90,84,74,0.08)"); g.addColorStop(1,"rgba(90,84,74,0)");
+    c.fillStyle=g; c.fillRect(0,0,W,28);
+  });
+  eastPanelMap.wrapT=T.RepeatWrapping;
+  const eastPanelMat=new T.MeshStandardMaterial({color:0xffffff,map:eastPanelMap,roughness:0.36,metalness:0.14});
+  hk.satin(eastPanelMat,0.12);
+  const eastTrimMat=metal(0xc8c2b6,.18); // Subtle cream-aluminium drip flashing (replaces harsh black bars!)
 
-  const innerDark=mat(0x161b20,.94,.02);
-  const shopGlow=mat(0xefe0be,.48,0,{emissive:0xe4bd78,emissiveIntensity:.52});
-  const arabicaWhite=mat(0xf5f5f3,.36,.04,{emissive:0xf4efe4,emissiveIntensity:.22});
-  const arcadeCeil=mat(0xdedcd6,.72,.04);
+  // Weathered patchwork rooftop materials
+  const roofBase=mat(0x6d6a64,.94,.01); hk.masonry(roofBase,2.4,2.4,1);
+  const roofPatchA=mat(0x847d72,.94,.01); hk.weathered(roofPatchA,0.6,2.8);
+  const roofPatchB=mat(0x5e6562,.94,.01); hk.weathered(roofPatchB,0.6,2.6);
+  const roofRust=mat(0x785e50,.93,.02); hk.weathered(roofRust,0.6,2.4);
+  const roofMint=mat(0x829992,.91,.02); hk.weathered(roofMint,0.6,2.5);
+
+  // 3-ZONE CALIBRATED BAY-SPANDREL MATERIALS (fine stucco + rain streaks + peeling paint, ZERO tile grid!)
+  // Zone 1 — King's Road & exterior flanks (chalky warm off-white painted concrete, 09/10 2022!)
+  const bayKingWhite=makeBaySpandrelMat("#dbd6cc",201,{peel:0.25,streak:0.62,rough:0.91});
+  const bayKingIvory=makeBaySpandrelMat("#d4cdc1",202,{peel:0.25,streak:0.65,rough:0.92});
+  const bayFookWarm =makeBaySpandrelMat("#d3c7bc",203,{peel:0.25,streak:0.64,rough:0.92});
+  // Zone 2 — Yick Cheong / Yick Fat East Courtyard (desaturated sun-faded 2024 colors, 01_courtyard_2024!)
+  const bayRed  =makeBaySpandrelMat("#893e3c",101,{peel:1.05,streak:0.68,rough:0.90}); // Muted dusty brick-red with peeling concrete!
+  const bayOchre=makeBaySpandrelMat("#b6a064",102,{peel:0.45,streak:0.62,rough:0.91}); // Dusty aged mustard-ochre
+  const bayPeach=makeBaySpandrelMat("#b69486",103,{peel:0.40,streak:0.60,rough:0.91}); // Faded dusty rose-peach
+  const bayMint =makeBaySpandrelMat("#94a69a",104,{peel:0.45,streak:0.60,rough:0.91}); // Weathered muted sage-grey
+  const bayBlue =makeBaySpandrelMat("#8e9fa9",105,{peel:0.50,streak:0.62,rough:0.91}); // Faded dusty blue-grey
+  const bayBeige=makeBaySpandrelMat("#bab09e",106,{peel:0.35,streak:0.62,rough:0.92}); // Stained warm cement-beige
+  const bayCream=makeBaySpandrelMat("#c3bbb0",108,{peel:0.35,streak:0.66,rough:0.92}); // Grimy courtyard off-white
+  // Zone 3 — Montane / Oceanic West Courtyard (UNIFIED warm beige-grey / pale dusty cream concrete, 02_montane_courtyard_2024 & 11/12!)
+  const bayMontA=makeBaySpandrelMat("#c5bbb0",301,{peel:0.35,streak:0.66,rough:0.92});
+  const bayMontB=makeBaySpandrelMat("#bcb2a6",302,{peel:0.40,streak:0.68,rough:0.92});
+  const bayMontC=makeBaySpandrelMat("#cac1b6",303,{peel:0.30,streak:0.62,rough:0.91});
+  const bayMontD=makeBaySpandrelMat("#b2aaa0",304,{peel:0.40,streak:0.68,rough:0.92});
+  const bayMontSlate=makeBaySpandrelMat("#a5aeb0",305,{peel:0.45,streak:0.66,rough:0.92}); // Subtle weathered grey-slate accent in 02_montane_2024
+
+  // Iconic 2020 East Courtyard vent shaft: HEAVILY peeling pale mint-green paint exposing raw grey concrete,
+  // dark emerald undercoat flakes, cap-rim rain streaks & damp moss at base (exact match to 04_podium_2020.jpg!)
+  const ventMint=mat(0x9cb4a6,.95,.01);
+  if(!far){
+    hk.shader(ventMint,"mb-vent-mint-2020-v2",`
+      vec3 ln=${LOCAL_N};
+      vec2 wp=abs(ln.y)>.6?hkPos.xz:vec2(abs(ln.x)>abs(ln.z)?hkPos.z:hkPos.x,hkPos.y);
+      float n1=mbFbm(wp*1.5), n2=mbFbm(wp*4.8), fine=mbHash(floor(wp*42.));
+      float relY=hkPos.y-1.25;
+      // Heavy dark dirty rainwater streaks dripping down right underneath overhanging cap lip (04_podium_2020.jpg!)
+      float dripCols=smoothstep(.28,.82,mbVal(vec2(wp.x*6.2,relY*.5)))*smoothstep(.42,.88,mbVal(vec2(wp.x*14.0,relY*1.1)));
+      float rimDrip=dripCols*smoothstep(.35,1.22,relY)*step(relY,1.27)*.62;
+      // Heavy peeling/flaking mint paint along lower 0..0.75 m & vertical corners exposing dark-green undercoat & raw grey concrete!
+      float lowZone=1.-smoothstep(.10,.82,relY);
+      float peelRaw=smoothstep(.34,.62,mbFbm(wp*2.6+vec2(3.1,8.7)))*(lowZone*.92+.24);
+      float peelEmerald=smoothstep(.44,.68,mbFbm(wp*3.8+vec2(7.4,1.9)))*lowZone;
+      float baseMoss=smoothstep(.38,.74,mbVal(wp*4.5))*(1.-smoothstep(0.,.34,relY));
+      // Weathered dusty-grey mottled concrete patina across the gently pitched hipped concrete cap roof
+      float topWear=smoothstep(.42,.88,ln.y);
+      vec3 col=outgoingLight;
+      // Raw weathered cement patches where mint paint has flaked off
+      col=mix(col,col*vec3(.78,.73,.72)*(.82+.32*n2),peelRaw*.85);
+      // Dark forest-emerald older paint layer peeking through near lower edges (prominent in 04_podium_2020.jpg left corner!)
+      col=mix(col,vec3(.045,.13,.075)*(.75+.45*n2),peelEmerald*.82);
+      // Dark olive-black rising damp & moss along ground skirt
+      col=mix(col,vec3(.04,.05,.035),baseMoss*.68);
+      // Dirty mottled concrete cap top with dark water blotches
+      col=mix(col,vec3(.24,.26,.24)*(.68+.55*n1)*(1.-.32*smoothstep(.48,.82,n2)),topWear*.72);
+      // Grit, water drips & bottom contact shadow
+      float k=(.84+.24*n1+.08*(fine-.5))*(1.-rimDrip)*mix(.58,1.,smoothstep(0.,.36,relY));
+      outgoingLight=col*k;
+    `,{},GLSL_NOISE);
+  }
+
+  // Weathered semi-transparent corrugated blue-green/emerald courtyard awnings on dark aged-steel pipes (03/04/15!)
+  function makeAwningMat(hex,key){
+    const m=mat(hex,.74,.06,{transparent:true,opacity:0.90});
+    if(!far){
+      hk.shader(m,"mb-awn2-"+key,`
+        vec3 ln=${LOCAL_N};
+        float relY=hkPos.y-1.25;
+        vec2 wp=vec2(hkPos.x+hkPos.z,hkPos.y);
+        float runoff=mbFbm(vec2(hkPos.x*0.55,hkPos.z*4.2));
+        float grime=mbVal(vec2(hkPos.x*1.2,hkPos.z*8.5));
+        float rib=sin(hkPos.z*18.)*.5+.5;
+        // Below 2.66 m above courtyard deck = dark weathered aged-steel stanchion pipes & braces (linear sRGB -> dark steel!)
+        float isPost=1.-smoothstep(2.60,2.70,relY);
+        float underDark=mix(1.,.66,smoothstep(-.15,-.75,ln.y));
+        vec3 canopy=outgoingLight*(.74+.28*runoff+.08*rib)*(1.-.26*smoothstep(.42,.88,grime))*underDark;
+        canopy=mix(canopy,vec3(.36,.42,.38),smoothstep(.60,.90,runoff)*smoothstep(.35,.85,ln.y)*.22);
+        vec3 agedPipe=vec3(.036,.042,.046)*(.78+.36*mbHash(floor(wp*20.)));
+        outgoingLight=mix(canopy,agedPipe,isPost);
+      `,{},GLSL_NOISE);
+    }
+    return m;
+  }
+  const awningTeal=makeAwningMat(0x3a828a,"teal");     // Weathered dusty cyan-blue corrugated plastic awning (04_podium_2020!)
+  const awningGreen=makeAwningMat(0x2c6b54,"green");   // Weathered dark emerald-green tarpaulin awning (03_podium_2018!)
+
+  const aluFrame=metal(0xaeb4ba,.22);
+  const darkMetal=metal(0x363b40,.28);
+  const rustMetal=mat(0x6d574a,.80,.20); hk.weathered(rustMetal,1.5,1.8);
+  const steelPipe=metal(0x889098,.26);
+  const eastRedSign=mat(0x5c1a1a,.42,.18); // Deep maroon-brown sculpted 3D calligraphy (06_kings_rd_2020 & 09_yc_yf_2022_1!)
+
+  // Irregular weathered dusty-grey & faded-green corrugated bay rain eaves (NEVER pitch black on shaded undersides!)
+  function makeEaveMat(baseHex,seed){
+    const r=hk.rng(seed);
+    const tex=hk.canvas(256,128,(c,W,H)=>{
+      c.fillStyle=baseHex; c.fillRect(0,0,W,H);
+      for(let x=0;x<W;x+=12){
+        c.fillStyle="rgba(225,228,224,0.18)"; c.fillRect(x,0,4,H);
+        c.fillStyle="rgba(34,36,34,0.22)"; c.fillRect(x+6,0,5,H);
+      }
+      for(let i=0;i<65;i++){
+        c.fillStyle=r()<.48?`rgba(116,72,48,${(.12+r()*.22).toFixed(2)})`:`rgba(48,46,44,${(.10+r()*.18).toFixed(2)})`;
+        c.fillRect(r()*W,r()*H,8+r()*28,6+r()*22);
+      }
+    });
+    const m=new T.MeshStandardMaterial({color:0xffffff,map:tex,roughness:0.78,metalness:0.18});
+    hk.weathered(m,1.0,2.4);
+    return m;
+  }
+  const canopyMetal=makeEaveMat("#827e78",7711);     // Weathered rusty-grey galvanized eave
+  const canopyGreen=makeEaveMat("#5a6c60",7722);     // Faded dusty-green corrugated eave
+
+  // Aged pale-yellowish Hong Kong window-type AC unit (front louvered grille + circular fan ONLY on +Z face!)
+  const acFrontTex=hk.canvas(256,192,(c,W,H)=>{
+    c.fillStyle="#cbc4b2"; c.fillRect(0,0,W,H); // Aged yellowed ivory casing
+    const g=c.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,"rgba(78,70,58,0.16)"); g.addColorStop(0.72,"rgba(0,0,0,0)"); g.addColorStop(1,"rgba(96,58,34,0.34)");
+    c.fillStyle=g; c.fillRect(0,0,W,H);
+    c.strokeStyle="#706b60"; c.lineWidth=6; c.strokeRect(3,3,W-6,H-6);
+    c.fillStyle="#3a3e42"; c.beginPath(); c.arc(W*0.33,H*0.50,H*0.28,0,Math.PI*2); c.fill();
+    c.strokeStyle="#908c80"; c.lineWidth=4; c.stroke();
+    c.strokeStyle="#787872"; c.lineWidth=3;
+    for(let y=H*0.22;y<=H*0.78;y+=10){ c.beginPath(); c.moveTo(W*0.10,y); c.lineTo(W*0.56,y); c.stroke(); }
+    c.fillStyle="#4c4f52"; c.fillRect(W*0.61,H*0.18,W*0.30,H*0.64);
+    c.fillStyle="#b8b2a2";
+    for(let y=H*0.20;y<H*0.80;y+=8) c.fillRect(W*0.62,y,W*0.28,4);
+    c.fillStyle="#664b38"; c.fillRect(0,H-8,W,8);
+  });
+  const acSideTex=hk.canvas(128,128,(c,W,H)=>{
+    c.fillStyle="#c0b9a8"; c.fillRect(0,0,W,H);
+    const r=hk.rng(7290);
+    for(let i=0;i<140;i++){
+      c.fillStyle=r()<.42?`rgba(102,64,38,${(.06+r()*.14).toFixed(2)})`:`rgba(44,40,34,${(.05+r()*.10).toFixed(2)})`;
+      c.fillRect(r()*W,r()*H,4+r()*16,4+r()*16);
+    }
+    c.strokeStyle="#726d62"; c.lineWidth=4; c.strokeRect(2,2,W-4,H-4);
+    c.fillStyle="rgba(52,52,50,0.42)";
+    for(let y=28;y<96;y+=10) c.fillRect(22,y,W-44,3);
+  });
+  const acFrontMat=new T.MeshStandardMaterial({color:0xffffff,map:acFrontTex,roughness:0.70,metalness:0.14});
+  const acSideMat=new T.MeshStandardMaterial({color:0xffffff,map:acSideTex,roughness:0.74,metalness:0.16});
+  const acBoxMat=far?acSideMat:[acSideMat,acSideMat,acSideMat,acSideMat,acFrontMat,acSideMat];
+
+  // Courtyard paving: 0.24 m x 0.24 m GRIMY dark-grout weathered old HK cement tiles (03_podium_2018 & 04_podium_2020!)
+  const deckTile=mat(0x5c5c56,.95,.01);
+  if(!far){
+    hk.shader(deckTile,"mb-deck-tile-24-v2",`
+      vec2 wp=hkPos.xz;
+      vec2 q=wp/0.24;
+      vec2 d=min(fract(q),1.-fract(q))*0.24;
+      float grout=1.-smoothstep(0.,.014,min(d.x,d.y));
+      float perTile=.78+.34*mbHash(floor(q));
+      float damp=mbFbm(wp*.24);
+      float oilPatch=smoothstep(.42,.80,mbFbm(wp*.55+vec2(4.1,2.7)));
+      float grit=mbHash(floor(wp*36.));
+      float crack=1.-smoothstep(0.,.028,abs(sin(wp.x*.48+mbVal(wp*.55)*3.1)+cos(wp.y*.22)*.6));
+      float k=perTile*(.74+.32*damp+.08*(grit-.5))*(1.-.56*grout)*(1.-.36*oilPatch)*(1.-.34*crack*step(.38,mbVal(wp*.20)));
+      outgoingLight*=k*mix(vec3(1.),vec3(.76,.73,.65),oilPatch*.78);
+    `,{},GLSL_NOISE);
+  }
+
+  // Hong Kong interlocking concrete block pavement (sidewalks)
+  const sidewalkMat=mat(0x888a8a,.93,.02);
+  if(!far){
+    hk.shader(sidewalkMat,"mb-sidewalk",`
+      vec2 wp=hkPos.xz;
+      vec2 q=wp/vec2(.26,.20);
+      q.x+=mod(floor(q.y),2.)*.5;
+      vec2 d=min(fract(q),1.-fract(q))*vec2(.26,.20);
+      float joint=1.-smoothstep(0.,.009,min(d.x,d.y));
+      float perBlock=.91+.16*mbHash(floor(q));
+      float dirt=mbFbm(wp*.30);
+      float k=perBlock*(.86+.20*dirt)*(1.-.26*joint);
+      outgoingLight*=k;
+    `,{},GLSL_NOISE);
+  }
+
+  // Textured Hong Kong asphalt carriageway with fine aggregate & subtle worn longitudinal lanes
+  const roadTex=hk.canvas(512,512,(c,W,H)=>{
+    c.fillStyle="#45494e"; c.fillRect(0,0,W,H);
+    const r=hk.rng(102601);
+    for(let i=0;i<4400;i++){
+      const v=54+Math.floor(r()*36);
+      c.fillStyle=`rgb(${v},${v+2},${v+5})`;
+      c.fillRect(r()*W,r()*H,2+r()*3,2+r()*3);
+    }
+    for(const ty of [0.16,0.32,0.68,0.84]){
+      const g=c.createLinearGradient(0,H*(ty-0.06),0,H*(ty+0.06));
+      g.addColorStop(0,"rgba(105,108,112,0)"); g.addColorStop(0.5,"rgba(112,115,118,0.18)"); g.addColorStop(1,"rgba(105,108,112,0)");
+      c.fillStyle=g; c.fillRect(0,H*(ty-0.06),W,H*0.12);
+    }
+    for(let i=0;i<40;i++){
+      c.fillStyle=`rgba(28,30,34,${(0.06+r()*0.10).toFixed(2)})`;
+      c.fillRect(r()*W,r()*H,22+r()*60,8+r()*16);
+    }
+  });
+  roadTex.wrapT=T.RepeatWrapping; roadTex.repeat.set(3,1);
+  const roadMat=new T.MeshStandardMaterial({color:0xffffff,map:roadTex,roughness:0.95,metalness:0.01});
+  const curbMat=applyAgedStucco(mat(0xa4a6a2,.90,.02),"curb",{grimeH:0.4,streak:0.25});
+  const zebraYellow=mat(0xd4a22c,.86,.02); hk.weathered(zebraYellow,0.2,1.2);
+  const roadWhite=mat(0xdadcd8,.86,.02); hk.weathered(roadWhite,0.2,1.2);
+  // Crisp gleaming double-track Hong Kong Tramways steel rails + dark recessed rail grooves!
+  const tramRailMat=metal(0xb6bec6,.22);
+  const tramGrooveMat=mat(0x202326,.94,.05);
+  const tramBedMat=applyAgedStucco(mat(0x5c6064,.94,.01),"trambed",{grimeH:0.2,streak:0.2});
+
+  // =========================================================================
+  // 1b. DEEP DARK MULTI-PANE HK RESIDENTIAL WINDOWS + SUBTLE hk.glass + NIGHT GLOW
+  // Eliminates bright opaque cyan boxes; restores dark interior depth & night lights!
+  // =========================================================================
+  function paintHKWindow(c,W,H,opt){
+    const {panes=5,curtainL=false,curtainR=false,blinds=false,grille=false,openPane=-1,seed=1}=opt;
+    const r=hk.rng(seed);
+    // Deep dark interior void behind glass (01/02/11/14!)
+    c.fillStyle="#0d1115"; c.fillRect(0,0,W,H);
+    const padX=10, padY=10, transY=Math.round(H*0.28);
+    const pw=(W-padX*2)/panes;
+    for(let i=0;i<panes;i++){
+      const x0=padX+i*pw+4, w0=pw-8;
+      // Upper transom vent glass (dark varied tone)
+      const tv=14+Math.floor(r()*16);
+      c.fillStyle=`rgb(${tv},${tv+4},${tv+7})`;
+      c.fillRect(x0,padY+3,w0,transY-padY-6);
+      // Lower casement interior depth
+      const y1=transY+5, h1=H-transY-padY-9;
+      const dv=10+Math.floor(r()*14);
+      const g=c.createLinearGradient(0,y1,0,y1+h1);
+      g.addColorStop(0,`rgb(${dv},${dv+2},${dv+4})`);
+      g.addColorStop(0.55,`rgb(${dv+8},${dv+11},${dv+14})`);
+      g.addColorStop(1,`rgb(${dv+2},${dv+4},${dv+6})`);
+      c.fillStyle=g; c.fillRect(x0,y1,w0,h1);
+      // Muted lived-in curtains / drapes / clutter inside dark room
+      if((curtainL&&i<Math.ceil(panes/2))||(curtainR&&i>=Math.floor(panes/2))){
+        const crCol=r()<.5?"rgba(128,120,108,0.44)":"rgba(96,104,108,0.42)";
+        c.fillStyle=crCol; c.fillRect(x0+2,y1+2,w0-4,h1-4);
+        c.fillStyle="rgba(16,18,20,0.42)";
+        for(let fx=x0+5;fx<x0+w0-4;fx+=9) c.fillRect(fx,y1+2,3,h1-4);
+      }
+      if(blinds&&(i%2===0||panes===2)){
+        const bh=h1*(0.42+r()*0.42);
+        c.fillStyle="rgba(136,132,120,0.40)"; c.fillRect(x0+2,y1+2,w0-4,bh);
+        c.fillStyle="rgba(18,20,22,0.52)";
+        for(let by=y1+6;by<y1+bh;by+=7) c.fillRect(x0+2,by,w0-4,2);
+      }
+      // Subtle per-pane glass reflection variance + occasional slightly ajar casement shadow!
+      if(i===openPane){
+        c.fillStyle="rgba(8,10,12,0.85)"; c.fillRect(x0,y1,w0,h1);
+        c.strokeStyle="#9aa0a4"; c.lineWidth=4;
+        c.beginPath(); c.moveTo(x0,y1); c.lineTo(x0+w0*0.82,y1+12); c.lineTo(x0+w0*0.82,y1+h1-6); c.lineTo(x0,y1+h1); c.closePath(); c.stroke();
+      }else{
+        const sheen=(0.03+r()*0.07).toFixed(3);
+        c.fillStyle=`rgba(150,168,180,${sheen})`;
+        c.beginPath(); c.moveTo(x0,y1+h1*0.65); c.lineTo(x0+w0*0.70,y1); c.lineTo(x0+w0,y1); c.lineTo(x0+w0*0.22,y1+h1); c.closePath(); c.fill();
+      }
+      if(grille){
+        c.fillStyle="rgba(124,128,132,0.48)";
+        for(let gx=x0+11;gx<x0+w0-6;gx+=15) c.fillRect(gx,y1+2,2.5,h1-4);
+        c.fillRect(x0+2,y1+h1*0.48,w0-4,2.5);
+      }
+    }
+    // Weathered thick dark-grey / aged-aluminum HK casement frames & mullions
+    c.fillStyle="#787d80";
+    c.fillRect(0,0,W,padY); c.fillRect(0,H-padY,W,padY);
+    c.fillRect(0,0,padX,H); c.fillRect(W-padX,0,padX,H);
+    c.fillRect(0,transY-4,W,8);
+    for(let i=1;i<panes;i++){
+      const mx=Math.round(padX+i*pw);
+      c.fillStyle="#868b8e"; c.fillRect(mx-4,0,8,H);
+      c.fillStyle="#24282c"; c.fillRect(mx+4,padY,2,H-padY*2);
+    }
+    c.strokeStyle="#464b4f"; c.lineWidth=3;
+    c.strokeRect(padX,padY,W-padX*2,H-padY*2);
+    c.fillStyle="rgba(18,16,14,0.58)";
+    c.fillRect(0,0,W,4); c.fillRect(0,H-6,W,6);
+  }
+
+  function paintNightMask(c,W,H,{panes=5,litColor="#ffca68",seed=1}){
+    const r=hk.rng(seed+999);
+    c.fillStyle="#000000"; c.fillRect(0,0,W,H);
+    const padX=10, padY=10, transY=Math.round(H*0.28);
+    const pw=(W-padX*2)/panes;
+    for(let i=0;i<panes;i++){
+      const x0=padX+i*pw+5, w0=pw-10;
+      const y1=transY+6, h1=H-transY-padY-11;
+      if(r()<0.84){
+        c.fillStyle=litColor;
+        c.globalAlpha=0.78+r()*0.20;
+        c.fillRect(x0,y1,w0,h1);
+        c.globalAlpha=0.58;
+        c.fillRect(x0,padY+4,w0,transY-padY-8);
+        c.globalAlpha=0.30; c.fillStyle="#22160c";
+        if(r()<0.55) for(let fx=x0+4;fx<x0+w0*0.44;fx+=8) c.fillRect(fx,y1,3,h1);
+      }
+    }
+    c.globalAlpha=1.0;
+  }
+
+  function makeBayWindowMat(name,opt){
+    const map=hk.canvas(opt.panes===2?256:512,256,(c,W,H)=>paintHKWindow(c,W,H,opt));
+    const extra={map,roughness:0.32,metalness:0.14};
+    if(opt.litColor){
+      extra.emissive=new T.Color(0xffffff);
+      extra.emissiveMap=hk.canvas(opt.panes===2?256:512,256,(c,W,H)=>paintNightMask(c,W,H,opt));
+      // Subtle daytime shaded-canyon indoor light (0.36) -> ramps to 1.55 in viewer night view!
+      extra.emissiveIntensity=opt.dayEm??0.0;
+    }
+    const m=new T.MeshStandardMaterial({color:0xffffff,...extra});
+    // Low-weight hk.glass (0.11) on ALL tiers including map: real angle-varying sky sheen WITHOUT opaque blue tint!
+    hk.glass("monster-bldg_"+name,m,opt.litColor?0.09:0.11,58,2.4);
+    return m;
+  }
+
+  const winDayA=makeBayWindowMat("winDayA",{panes:5,curtainL:true,grille:true,openPane:2,seed:11});
+  const winDayB=makeBayWindowMat("winDayB",{panes:5,blinds:true,curtainR:true,seed:22});
+  const winDayC=makeBayWindowMat("winDayC",{panes:4,curtainL:true,curtainR:true,grille:true,openPane:1,seed:33});
+  const winNiche=makeBayWindowMat("winNiche",{panes:2,blinds:true,grille:true,seed:44});
+  // Night-capable warm/cool lit apartments (subtle lived-in canyon room light ramping bright in night mode!)
+  const nightWarm=makeBayWindowMat("nightWarm",{panes:5,curtainL:true,litColor:"#ffc25e",dayEm:0.30,seed:55});
+  const nightCool=makeBayWindowMat("nightCool",{panes:5,blinds:true,litColor:"#bceaff",dayEm:0.26,seed:66});
+  const nightSoft=makeBayWindowMat("nightSoft",{panes:4,curtainR:true,litColor:"#ffe096",dayEm:0.28,seed:77});
+  const nightWarmSide=makeBayWindowMat("nightWarmSide",{panes:2,curtainL:true,litColor:"#ffc25e",dayEm:0.30,seed:56});
+  const nightCoolSide=makeBayWindowMat("nightCoolSide",{panes:2,blinds:true,litColor:"#bceaff",dayEm:0.26,seed:67});
+  const nightSoftSide=makeBayWindowMat("nightSoftSide",{panes:2,curtainR:true,litColor:"#ffe096",dayEm:0.28,seed:78});
+  const bayWinBox=(front,side)=>far?front:[side,side,darkConcrete,darkConcrete,front,front];
+  const winBoxA=bayWinBox(winDayA,winNiche), winBoxB=bayWinBox(winDayB,winNiche), winBoxC=bayWinBox(winDayC,winNiche);
+  const winBoxNW=bayWinBox(nightWarm,nightWarmSide), winBoxNC=bayWinBox(nightCool,nightCoolSide), winBoxNS=bayWinBox(nightSoft,nightSoftSide);
+
+  // Subtle low-reflection shopfront glazing (0.09 weight -> shows real warm interiors, NEVER fake pasted skyscrapers!)
+  const shopGlass=glass("shopfront",0x182228,.09,10,2.2);
+  shopGlass.transparent=true; shopGlass.opacity=0.34;
+
+  const innerDark=mat(0x14181c,.94,.02);
+  const shopGlow=mat(0xe6d4b0,.48,0,{emissive:0xdfba78,emissiveIntensity:.45});
+  const arabicaWhite=mat(0xf2f2ee,.42,.04,{emissive:0xf4efe4,emissiveIntensity:.16});
+  const arcadeCeil=applyAgedStucco(mat(0xd4d0c8,.78,.04),"aceil",{grimeH:0.5,streak:0.15});
   const arcadeLight=mat(0xfff4d8,.30,0,{emissive:0xffe4ad,emissiveIntensity:.85});
-
-  // Night-lit residential window materials (warm gold, soft amber, cool fluorescent — matching 16_night_montane.jpg!)
-  const nightWarm=mat(0x26313a,.42,.08,{emissive:0xffc668,emissiveIntensity:0.0});
-  const nightCool=mat(0x253540,.42,.08,{emissive:0xb8e6ff,emissiveIntensity:0.0});
-  const nightSoft=mat(0x28323a,.44,.08,{emissive:0xffe2a4,emissiveIntensity:0.0});
-
-  hk.masonry(deckTile,.55,.55,1);
-  hk.masonry(sidewalkMat,.90,.90,1);
-  hk.masonry(creamWall,2.8,2.90,0);
-  hk.masonry(kingWhite,1.8,1.2,0);
-  hk.masonry(roofBase,2.4,2.4,1);
 
   // =========================================================================
   // 2. ELEVATION SCHEDULE & FIVE OSM BUILDING POLYGONS
   // =========================================================================
   const Y={
-    deck:1.25,       // Raised concrete courtyard deck above street (stairs rise 0 -> 1.25 m)
-    podTop:7.00,     // Top of 2-storey commercial podium / start of 17 residential storeys
-    flH:2.90,        // Standard residential floor-to-floor height
-    nRes:17,         // 17 residential storeys (G/F + 1/F + 17 res = 19 storeys total!)
-    roof:56.30,      // Main roof deck (7.00 + 17 * 2.90)
-    parapet:57.50,   // Main roof parapet top
-    ocRoof:59.20,    // Oceanic Mansion NW wing rises 1 storey higher (10_yc_yf_2022_2.jpg)
+    deck:1.25,       // Raised courtyard concrete deck (+1.25 m above rear entrance)
+    cyRes:4.95,      // Courtyard lowest residential bay starts DIRECTLY atop sloped awning upper edge (ZERO 3 m blank wall!)
+    cyFlH:2.85,      // 18 courtyard residential tiers (4.95 + 18 * 2.85 = 56.25 m -> flush with roof!)
+    cyNRes:18,
+    podTop:7.00,     // Exterior King's Road 2-storey commercial podium top (East Pavilion drum = 0..7.00 m!)
+    flH:2.90,        // 17 exterior residential storeys above King's Road podium (7.00 + 17 * 2.90 = 56.30 m)
+    nRes:17,
+    roof:56.30,
+    parapet:57.50,
+    ocRoof:59.20,
     ocParapet:60.40
   };
 
-  // Exact OSM footprints in local metres (heading = 2.64°):
   const POLY_OCEANIC=[
     [-19.53,-9.55],[-19.14,-24.62],[-10.39,-24.63],[-10.63,-42.92],[-22.27,-45.68],
     [-38.65,-51.36],[-50.37,-56.17],[-56.72,-56.38],[-56.32,-32.96],[-52.49,-33.09],
@@ -121,11 +553,12 @@ window.buildMonsterBuilding=detail=>{
     [32.30,55.16],[33.86,-14.76],[25.69,-14.76]
   ];
 
-  // NE curved corner center & radius fitting OSM Yick Fat corner arc (East Pavilion 東匯坊)
   const CORNER={cx:45.65, cz:-26.45, r:7.35};
+  // Yau Man St uphill slope function: gentle +2.0 m rise southward ONLY in standalone viewer (flat on map -> terrain 0 m²!)
+  const ymSlopeY=z=>isViewer?Math.max(0,Math.min(2.0,(z+26.0)*(2.0/82.0))):0.0;
 
   // =========================================================================
-  // 3. TIGHTLY BOUNDED GROUND, KING'S ROAD TRAMWAY & RAISED COURTYARD DECKS
+  // 3. TIGHTLY BOUNDED GROUND, KING'S ROAD DOUBLE TRAMWAY & COURTYARD DECKS
   // =========================================================================
   const sitePoly=[
     [-58.5,-59.0],[-36.0,-53.5],[-10.0,-45.2],[26.0,-38.2],[54.5,-36.0],
@@ -134,13 +567,11 @@ window.buildMonsterBuilding=detail=>{
   ];
   slab(ground,sidewalkMat,sitePoly,-0.22,0.22);
 
-  // Raised East & West Courtyard concrete tiled podium decks (y = 0 .. 1.25 m)
-  // East courtyard: X = 17.77..33.9, Z = -14.8..+54.0 (stairs descend at Z = +54.0..+56.7!)
+  // Raised East & West Courtyard 24 cm dark-grout concrete tile decks (y = 0 .. 1.25 m)
   slab(body,deckTile,[[17.65,-14.85],[33.95,-14.85],[32.45,54.00],[17.65,54.00]],0.0,Y.deck);
-  // West courtyard: X = -19.5..-1.75, Z = -24.7..+51.0 (stairs descend at Z = +51.0..+53.7!)
   slab(body,deckTile,[[-19.55,-24.75],[-1.75,-24.75],[-1.75,51.00],[-18.95,51.00]],0.0,Y.deck);
 
-  // King's Road curved carriageway & iconic Hong Kong Tramways double rails along North frontage (-Z)
+  // King's Road curved carriageway & crisp Hong Kong Tramways double steel rails along North frontage (-Z)
   const kingsPts=[
     [-58.0,-64.5],[-38.0,-58.0],[-14.0,-49.8],[10.0,-44.2],[34.0,-40.6],[58.5,-38.6]
   ];
@@ -148,78 +579,166 @@ window.buildMonsterBuilding=detail=>{
     const [x0,z0]=kingsPts[i],[x1,z1]=kingsPts[i+1];
     const len=Math.hypot(x1-x0,z1-z0), ang=Math.atan2(z0-z1,x1-x0);
     const mx=(x0+x1)/2, mz=(z0+z1)/2;
-    box(ground,roadMat,mx,-0.10,mz,len+0.6,0.16,9.2,ang);
-    // Sidewalk curb line along south edge of King's Road
-    const nx=-Math.sin(ang), nz=Math.cos(ang); // points +Z (toward building)
-    box(ground,curbMat,mx+nx*4.65,0.03,mz+nz*4.65,len+0.4,0.08,0.32,ang);
-    // Twin Hong Kong Tramway rails (4 steel rails = westbound + eastbound track pairs!)
-    for(const off of [-2.45,-1.38,0.88,1.95]){
-      box(ground,tramRailMat,mx+nx*off,-0.012,mz+nz*off,len+0.3,0.025,0.08,ang);
+    box(ground,roadMat,mx,-0.10,mz,len+0.6,0.16,9.8,ang);
+    const nx=Math.sin(ang), nz=Math.cos(ang);
+    box(ground,curbMat,mx+nx*4.90,0.03,mz+nz*4.90,len+0.5,0.10,0.34,ang);
+    // Concrete tram track bed & 4 unmistakable steel tram rails flanked by recessed dark rail grooves!
+    box(ground,tramBedMat,mx+nx*(-0.90),-0.015,mz+nz*(-0.90),len+0.4,0.016,4.7,ang);
+    for(const off of [-2.85,-1.78,0.12,1.18]){
+      box(ground,tramGrooveMat,mx+nx*off,-0.008,mz+nz*off,len+0.3,0.018,0.19,ang);
+      box(ground,tramRailMat,mx+nx*off,-0.004,mz+nz*off,len+0.3,0.022,0.10,ang);
     }
-    // White dashed lane line
-    box(ground,whiteWall,mx+nx*3.45,-0.012,mz+nz*3.45,len*0.45,0.016,0.12,ang);
+    for(const t of [-0.28,0.28]){
+      const ux=Math.cos(ang), uz=-Math.sin(ang);
+      box(ground,roadWhite,mx+ux*(len*t)+nx*1.75,-0.008,mz+uz*(len*t)+nz*1.75,len*0.26,0.012,0.12,ang);
+    }
+    box(ground,zebraYellow,mx+nx*4.52,-0.008,mz+nz*4.52,len+0.3,0.012,0.10,ang);
+    box(ground,zebraYellow,mx+nx*4.32,-0.008,mz+nz*4.32,len+0.3,0.012,0.10,ang);
   }
-  // Yau Man Street (+X) carriageway edge & yellow pedestrian zebra crossing at NE corner (06_kings_rd_2020.jpg)
-  box(ground,roadMat,62.4,-0.10,12.0,6.0,0.16,96.0);
-  box(ground,curbMat,59.35,0.03,12.0,0.28,0.08,95.0);
+  // Yau Man Street (+X): flat on map/mapExterior (terrain 0 m²); gently ramped uphill southward in standalone viewer (06_kings_rd_2020!)
+  if(isViewer){
+    const nSeg=8, zStart=-26.0, zEnd=56.0, segL=(zEnd-zStart)/nSeg;
+    // Level intersection pad at King's Road junction (Z = -36..-26)
+    box(ground,roadMat,62.4,-0.10,-31.0,10.6,0.16,6.2,pi/2);
+    box(ground,curbMat,59.35,0.03,-31.0,0.30,0.10,10.2);
+    for(let k=0;k<nSeg;k++){
+      const z0=zStart+k*segL, z1=z0+segL, zm=(z0+z1)/2;
+      const y0=ymSlopeY(z0), y1=ymSlopeY(z1), ym=(y0+y1)/2;
+      const tilt=Math.atan2(y1-y0,segL);
+      const rObj=new T.Mesh(new T.BoxGeometry(6.2,0.18,segL+0.3),roadMat);
+      rObj.position.set(62.4,ym-0.09,zm); rObj.rotation.x=-tilt; ground.add(rObj);
+      const swObj=new T.Mesh(new T.BoxGeometry(7.6,0.22+ym,segL+0.25),sidewalkMat);
+      swObj.position.set(55.6,(ym-0.22)*0.5,zm); ground.add(swObj);
+      const cbObj=new T.Mesh(new T.BoxGeometry(0.32,0.14,segL+0.2),curbMat);
+      cbObj.position.set(59.35,ym+0.04,zm); cbObj.rotation.x=-tilt; ground.add(cbObj);
+      if(k%2===0){
+        const dash=new T.Mesh(new T.BoxGeometry(0.12,0.02,4.0),roadWhite);
+        dash.position.set(62.4,ym+0.008,zm); dash.rotation.x=-tilt; ground.add(dash);
+      }
+    }
+  }else{
+    box(ground,roadMat,62.4,-0.10,12.0,96.0,0.16,6.2,pi/2);
+    box(ground,curbMat,59.35,0.03,12.0,0.30,0.10,95.0);
+    for(let rz=-20;rz<=52;rz+=9.0) box(ground,roadWhite,62.4,-0.008,rz,0.12,0.012,4.2);
+  }
   for(let zx=59.8;zx<=64.6;zx+=0.95){
-    box(ground,zebraYellow,zx,-0.012,-28.5,0.48,0.016,3.20);
+    box(ground,zebraYellow,zx,-0.008,-28.5,0.48,0.016,3.20);
   }
 
   // =========================================================================
-  // 4. COMMERCIAL PODIUM (y = 0 .. 7.00 m) WITH TWO OPEN WALK-THROUGH ARCADES
+  // 3b. SHARED STREET PROPS: KING'S ROAD CITYBUS & QUARRY BAY ST TREES ONLY
+  // Removed all symmetrical black-pot lollipop courtyard spheres & stray 138° street ball tree!
   // =========================================================================
-  // Towers' lower podium masses — carved cleanly around:
-  //   (A) East Arcade Passage (X = 22.4..26.8, Z = -35.8..-14.76, Y = 0..4.20 m) — King's Rd -> East Courtyard!
-  //   (B) West Arcade Lobby  (X = -14.6..-10.2, Z = -42.5..-24.63, Y = 0..4.20 m) — King's Rd -> West Courtyard!
-  // Southern three arms (Montane, Yick Cheong, Yick Fat south of Z=-14.76) have solid ground shop bays
-  slab(body,podiumGrey,POLY_MONTANE,0.0,Y.podTop);
-  slab(body,podiumGrey,POLY_YICK_CHEONG,0.0,Y.podTop);
-  // Yick Fat south arm (Z = -14.76..+55.44) + NE curved podium east of East Arcade (X >= 26.8)
+  if(window.HK_PROPS){
+    const P=window.HK_PROPS;
+    if(P.bus){
+      const bAng=Math.atan2(-44.2-(-40.6),34.0-10.0);
+      const bnx=Math.sin(bAng), bnz=Math.cos(bAng);
+      const bus=P.bus({
+        model:"e500mmc-12", livery:"citybus-green",
+        routeNumber:"2", destination:["中環（港澳碼頭）","Central"],
+        dirt:0.32, passengers:0.45, ad:2, seed:1046
+      },detail);
+      bus.position.set(16.2+bnx*3.12, -0.02, -43.25+bnz*3.12);
+      bus.rotation.y=pi+bAng;
+      ground.add(bus);
+    }
+    if(P.topiary){
+      // Only the 2 real west-side Quarry Bay Street trees verified in LandsD ortho_z19.png!
+      for(const [tx,tz,h,sp,sd] of [
+        [-44.8, 26.0, 5.8, 4.3, 11],
+        [-41.2, 44.5, 5.5, 4.0, 23]
+      ]){
+        const tr=P.topiary({form:"tree",height:h,spread:sp,bed:"square",bedSize:1.45,fresh:0.35,seed:sd},detail);
+        tr.position.set(tx,0.0,tz);
+        ground.add(tr);
+      }
+    }
+  }
+
+  // =========================================================================
+  // 4. COMMERCIAL PODIUM (y = 0 .. 7.00 m) WITH REAL DEEP RECESSED ENTRANCES & OPEN ARCADES
+  // =========================================================================
+  slab(body,podiumStucco,POLY_MONTANE,0.0,Y.podTop);
+  slab(body,podiumStucco,POLY_YICK_CHEONG,0.0,Y.podTop);
   const yfSouthPoly=[
     [33.86,-14.76],[52.50,-14.76],[51.41,24.09],[51.55,31.63],[52.07,37.11],
     [52.96,41.95],[54.82,47.78],[57.27,53.69],[49.32,53.52],[49.26,54.98],
     [41.32,54.80],[41.31,55.44],[32.30,55.16]
   ];
-  slab(body,podiumGrey,yfSouthPoly,0.0,Y.podTop);
-  const yfNorthEastPod=[
+  slab(body,podiumStucco,yfSouthPoly,0.0,Y.podTop);
+
+  // East Pavilion NE corner: G/F core recessed 2.6 m deep around curved mall portal (Y=0..3.65)
+  // under overhanging warm cream-white satin aluminum upper drum (Y=3.65..7.00)!
+  const yfNorthEastPodLow=[
+    [26.80,-35.50],[36.25,-34.55],[44.80,-33.80],[45.65,-31.40],[47.80,-30.30],
+    [49.85,-28.35],[51.30,-26.60],[52.50,-14.76],[26.80,-14.76]
+  ];
+  const yfNorthEastPodHi=[
     [26.80,-35.50],[36.25,-34.55],[45.96,-33.76],[47.63,-33.50],[49.15,-32.98],
     [50.36,-32.31],[51.28,-31.43],[52.15,-30.29],[52.65,-28.80],[52.87,-27.29],
     [52.50,-14.76],[26.80,-14.76]
   ];
-  slab(body,kingWhite,yfNorthEastPod,0.0,Y.podTop);
+  slab(body,podiumStucco,yfNorthEastPodLow,0.0,3.65);
+  slab(body,kingWhite,yfNorthEastPodHi,3.65,Y.podTop-3.65);
 
-  // Fook Cheong podium west of East Arcade (X = -10.2 .. +22.4) & south bridge
+  // Fook Cheong & Yick Cheong North Podium:
+  // Lower level (y=0..3.65) physically indented 2.1 m inward at:
+  //   (a) 益昌大廈 1046 residential entrance (x=6.2..9.8)
+  //   (b) 福昌樓 1032-1044 residential entrance (x=-4.2..-0.6)
+  //   (c) Montane Lobby Management Office room on LEFT/+X wall (z=-33.2..-27.2, x=-10.2..-8.7)
+  const fookWestPodLow=[
+    [-1.79,-1.95],[17.77,-1.26],[17.78,-14.76],[22.40,-14.76],[22.40,-35.95],
+    [17.47,-36.63],[9.80,-38.39],[9.34,-36.29],[5.74,-37.11],[6.20,-39.21],
+    [1.24,-40.35],[-0.60,-40.75],[-1.06,-38.65],[-4.66,-39.42],[-4.20,-41.52],
+    [-10.20,-42.82],[-10.20,-33.20],[-8.70,-33.20],[-8.70,-27.20],[-10.20,-27.20],
+    [-10.20,-24.63],[-1.79,-24.64]
+  ];
   const fookWestPod=[
     [-1.79,-1.95],[17.77,-1.26],[17.78,-14.76],[22.40,-14.76],[22.40,-35.95],
     [17.47,-36.63],[1.24,-40.35],[-10.20,-42.82],[-10.20,-24.63],[-1.79,-24.64]
   ];
-  slab(body,kingWhite,fookWestPod,0.0,Y.podTop);
+  slab(body,kingWhite,fookWestPodLow,0.0,3.65);
+  slab(body,kingWhite,fookWestPod,3.65,Y.podTop-3.65);
 
-  // Oceanic Mansion podium west of West Arcade (X <= -14.6) & SW wing
+  // Oceanic Mansion North Podium:
+  // Lower level (y=0..3.65) physically indented 2.2 m inward at 大眾銀行（香港）Public Bank entrance (x=-47.6..-39.8)!
+  const ocWestPodLow=[
+    [-19.53,-9.55],[-19.14,-24.62],[-14.60,-24.63],[-14.60,-43.86],[-22.27,-45.68],
+    [-38.65,-51.36],[-39.80,-51.83],[-40.66,-49.75],[-48.46,-52.95],[-47.60,-55.03],
+    [-50.37,-56.17],[-56.72,-56.38],[-56.32,-32.96],[-52.49,-33.09],
+    [-52.54,-30.53],[-37.73,-30.70],[-37.67,-24.30],[-37.62,-17.65],[-45.96,-17.48],[-45.82,-9.27]
+  ];
   const ocWestPod=[
     [-19.53,-9.55],[-19.14,-24.62],[-14.60,-24.63],[-14.60,-43.86],[-22.27,-45.68],
     [-38.65,-51.36],[-50.37,-56.17],[-56.72,-56.38],[-56.32,-32.96],[-52.49,-33.09],
     [-52.54,-30.53],[-37.73,-30.70],[-37.67,-24.30],[-37.62,-17.65],[-45.96,-17.48],[-45.82,-9.27]
   ];
-  slab(body,kingWhite,ocWestPod,0.0,Y.podTop);
+  slab(body,kingWhite,ocWestPodLow,0.0,3.65);
+  slab(body,kingWhite,ocWestPod,3.65,Y.podTop-3.65);
 
-  // Upper 1/F lintel slabs spanning cleanly OVER the two open ground-floor walk-through passages (Y = 4.20 .. 7.00 m!)
-  slab(body,kingWhite,[[22.35,-35.98],[26.85,-35.48],[26.85,-14.72],[22.35,-14.72]],4.20,Y.podTop-4.20);
-  slab(body,kingWhite,[[-14.65,-43.88],[-10.15,-42.80],[-10.15,-24.60],[-14.65,-24.60]],4.20,Y.podTop-4.20);
+  // Upper 1/F lintel slabs spanning over the two open ground-floor pass-through lobby passages (Y = 4.10 .. 7.00 m!)
+  slab(body,kingWhite,[[22.35,-35.98],[26.85,-35.48],[26.85,-14.72],[22.35,-14.72]],4.10,Y.podTop-4.10);
+  slab(body,kingWhite,[[-14.65,-43.88],[-10.15,-42.80],[-10.15,-24.60],[-14.65,-24.60]],4.10,Y.podTop-4.10);
+  // Outer recessed portal transom beams (Y = 3.25..4.10) neatly framing both King's Road arcade openings (eliminates stray white wedge!)
+  slab(body,kingWhite,[[-14.62,-43.87],[-10.18,-42.81],[-10.18,-41.40],[-14.62,-41.40]],3.25,0.88);
+  slab(body,kingWhite,[[22.38,-35.96],[26.82,-35.49],[26.82,-34.20],[22.38,-34.20]],3.25,0.88);
 
-  // Open arcade interior floor ramps & bright ceilings (Y = 0..1.25 gentle entry slope, ceiling Y = 4.18 m)
-  // East Arcade (X = 22.4..26.8, Z = -35.8..-14.76)
-  box(base,deckTile,24.60,0.62,-21.8,4.38,1.25,14.2);
-  for(let s=0;s<6;s++) box(base,curbMat,24.60,(s+1)*0.10,-34.6+s*0.95,4.36,(s+1)*0.20,0.98);
-  box(base,arcadeCeil,24.60,4.16,-25.3,4.42,0.08,21.2);
-  // West Arcade / Montane Mansion Lobby (X = -14.6..-10.2, Z = -42.6..-24.63)
-  box(base,deckTile,-12.40,0.62,-30.2,4.38,1.25,11.2);
-  for(let s=0;s<6;s++) box(base,curbMat,-12.40,(s+1)*0.10,-41.4+s*0.95,4.36,(s+1)*0.20,0.98);
-  box(base,arcadeCeil,-12.40,4.16,-33.6,4.42,0.08,18.2);
+  // Open arcade pass-through interior floors (dark charcoal steps tucked deep behind shaded lobby vestibules -> ZERO diagonal wedge in 05/10!)
+  const darkStepMat=mat(0x282b2e,.90,.04);
+  box(base,deckTile,24.60,0.62,-22.2,4.38,1.25,14.8);
+  for(let s=0;s<5;s++) box(base,darkStepMat,24.60,(s+1)*0.11,-32.6+s*0.64,4.36,(s+1)*0.22,0.66);
+  box(base,arcadeCeil,24.60,4.08,-25.3,4.42,0.08,21.2);
+  box(base,deckTile,-12.40,0.62,-30.8,4.38,1.25,12.2);
+  for(let s=0;s<5;s++) box(base,darkStepMat,-12.40,(s+1)*0.11,-37.4+s*0.58,4.36,(s+1)*0.22,0.60);
+  box(base,arcadeCeil,-12.40,4.08,-33.6,4.42,0.08,18.2);
+  // Shaded charcoal entrance vestibule side returns lining the outer 2.6 m of Montane King's Road portal (eliminates lit white wedge!)
+  box(base,darkStepMat,-14.54,1.65,-42.3,0.12,3.30,3.10);
+  box(base,darkStepMat,-10.26,1.65,-41.5,0.12,3.30,2.70);
+  box(base,darkStepMat,-12.40,0.03,-40.6,4.36,0.06,6.40);
 
-  // Smooth curved white aluminum-panelled corner drum for 東匯坊 EAST PAVILION (Y = 0 .. 7.15 m)
-  // Matches 06_kings_rd_2020.jpg & 09_yc_yf_2022_1.jpg crisp horizontal paneled cladding!
+  // Seamless warm cream-white satin aluminum curved corner drum for 東匯坊 EAST PAVILION (Y = 3.65 .. 7.12 m)
+  // Hairline panel seams & cream trim flashing (removed harsh black top/bottom trim bars!)
   const NE_SEGS=14;
   for(let i=0;i<NE_SEGS;i++){
     const a0=-0.04+(pi*0.54)*(i/NE_SEGS);
@@ -227,293 +746,262 @@ window.buildMonsterBuilding=detail=>{
     const am=(a0+a1)/2, chord=2*CORNER.r*Math.sin((a1-a0)/2)+0.06;
     const px=CORNER.cx+CORNER.r*Math.sin(am);
     const pz=CORNER.cz-CORNER.r*Math.cos(am);
-    // Lower glazed/recessed shopfront band (Y = 0..3.65) + crisp white upper sign apron (Y = 3.65..7.12)
-    box(base,kingWhite,px,5.38,pz,chord,3.48,0.28,-am);
-    box(base,darkMetal,px,3.68,pz,chord+0.02,0.08,0.32,-am);
-    box(base,darkMetal,px,7.08,pz,chord+0.02,0.10,0.34,-am);
-    if(i%3===1){
-      box(base,shopGlow,CORNER.cx+(CORNER.r-0.30)*Math.sin(am),1.75,CORNER.cz-(CORNER.r-0.30)*Math.cos(am),chord*0.86,3.10,0.10,-am);
-      box(base,shopGlass,CORNER.cx+(CORNER.r-0.16)*Math.sin(am),1.75,CORNER.cz-(CORNER.r-0.16)*Math.cos(am),chord*0.92,3.25,0.06,-am);
-    }
+    box(base,eastPanelMat,px,5.38,pz,chord,3.48,0.28,-am);
+    box(base,eastTrimMat,px,3.66,pz,chord+0.02,0.06,0.32,-am);
+    box(base,eastTrimMat,px,7.10,pz,chord+0.02,0.08,0.34,-am);
   }
-  // White upper podium aluminum band wrapping along King's Road & Yau Man St flanking East Pavilion
-  // Exact slope from (25.17,-35.64) to (45.96,-33.76) -> ry = -0.090 (aligned flush with Yick Fat wall!)
-  box(base,kingWhite,35.56,5.38,-34.70,20.8,3.46,0.26,-0.090);
-  box(base,kingWhite,52.85,5.38,-20.2,0.28,3.46,13.8,0.02);
-  // Crisp horizontal concrete floor-band drip ledges along both courtyard podium cornices (Y = 6.95 m)
-  box(body,parapetCol,17.92,Y.podTop-0.06,22.0,0.34,0.22,71.5);
-  box(body,parapetCol,32.95,Y.podTop-0.06,20.0,0.34,0.22,69.0,0.022);
-  box(body,parapetCol,-19.15,Y.podTop-0.06,14.0,0.34,0.22,76.0,-0.009);
-  box(body,parapetCol,-1.95,Y.podTop-0.06,16.5,0.34,0.22,82.0);
+  box(base,eastPanelMat,35.56,5.38,-34.70,20.8,3.46,0.26,-0.090);
+  box(base,eastPanelMat,52.85,5.38,-20.2,0.28,3.46,13.8,0.02);
 
   // =========================================================================
   // 5. FIVE INTERCONNECTED 19-STOREY RESIDENTIAL TOWERS (y = 7.00 .. 56.30/59.20 m)
   // =========================================================================
   const resH=Y.roof-Y.podTop;
   const ocResH=Y.ocRoof-Y.podTop;
-  slab(body,creamWall,POLY_OCEANIC,Y.podTop,ocResH);
-  slab(body,warmPlaster,POLY_MONTANE,Y.podTop,resH);
-  slab(body,creamWall,POLY_FOOK,Y.podTop,resH);
-  slab(body,creamWall,POLY_YICK_CHEONG,Y.podTop,resH);
-  slab(body,whiteWall,POLY_YICK_FAT,Y.podTop,resH);
+  slab(body,kingStucco,POLY_OCEANIC,Y.podTop,ocResH);
+  slab(body,montaneStucco,POLY_MONTANE,Y.podTop,resH);
+  slab(body,fookStucco,POLY_FOOK,Y.podTop,resH);
+  slab(body,ycStucco,POLY_YICK_CHEONG,Y.podTop,resH);
+  slab(body,kingStucco,POLY_YICK_FAT,Y.podTop,resH);
 
-  // Subtle vertical brown expansion seam between Fook Cheong & Oceanic Mansion along King's Road (10_yc_yf_2022_2.jpg!)
+  // Iconic vertical dark expansion seam between Fook Cheong & Oceanic Mansion along King's Road (10_yc_yf_2022_2.jpg!)
   box(body,rustMetal,-10.65,(Y.podTop+Y.roof)/2,-42.98,0.65,resH,0.32);
-  // Crisp horizontal drip band separating commercial podium from 1st residential floor
-  box(body,parapetCol,8.0,Y.podTop+0.12,-14.8,16.4,0.24,0.30);
 
   // =========================================================================
-  // 6. COURTYARD 3D PROJECTING PASTEL BAY-WINDOW HONEYCOMB SYSTEM!
-  // Verified against 01_courtyard_2024, 02_montane_courtyard_2024, 13/14/15_yc_yf_2015
+  // 6. COURTYARD & EXTERIOR BAY-WINDOW SYSTEM
+  // - Courtyard bays start directly at Y.cyRes = 4.95 m (ZERO 3 m blank mezzanine wall!)
+  // - King's Road has continuous projecting horizontal floor slabs & wide dark window ribbons!
+  // - Irregular weathered rusty/green eaves + iron flower cages + sill ACs (ZERO black zebra slabs!)
   // =========================================================================
   const rng=hk.rng(19721046);
-  const bayCanopySlots=[]; // Collects exact attachment poses for Blender mbBayCanopy instances (identical in mapExterior & viewer!)
-  const laundrySlots=[];   // Close-up hanging laundry cues below selected drying racks
+  const bayCanopySlots=[];
+  const laundrySlots=[];
 
-  function pickNightMat(){
+  const dayWinMats=[winBoxA,winBoxB,winBoxC];
+  function pickWindowMat(isCourtyard=true){
     const r=rng();
-    if(r<0.14) return nightWarm;
-    if(r<0.23) return nightCool;
-    if(r<0.29) return nightSoft;
-    return winGlass;
+    const litCut=isCourtyard?0.24:0.14;
+    if(r<litCut*0.50) return winBoxNW;
+    if(r<litCut*0.78) return winBoxNC;
+    if(r<litCut)      return winBoxNS;
+    return dayWinMats[Math.floor(rng()*dayWinMats.length)];
   }
 
-  // Helper: build a full-height rhythmic Hong Kong courtyard wall from (x0,z0) to (x1,z1)
-  // Outward normal points into courtyard = left-hand normal of (x0,z0)->(x1,z1) rotated properly via sign
-  // Pass `nx, nz` explicitly (unit outward normal into courtyard) so orientation is 100% foolproof!
-  function buildCourtyardFacade(x0,z0,x1,z1,nx,nz,palette,nStoreys=Y.nRes,isCourtyard=true){
+  function buildCourtyardFacade(x0,z0,x1,z1,nx,nz,palette,nStoreys=Y.cyNRes,isCourtyard=true,opts={}){
+    const {yStart=isCourtyard?Y.cyRes:Y.podTop, flH=isCourtyard?Y.cyFlH:Y.flH, continuousLedges=false, altWhite=bayCream}=opts;
     const dx=x1-x0, dz=z1-z0;
     const len=Math.hypot(dx,dz);
     const ux=dx/len, uz=dz/len;
-    // Rotation ry so local +Z points along (nx, nz), local +X along (ux, uz):
-    // In Three.js rotation.y = ry: local +Z -> (sin(ry), cos(ry)). So ry = atan2(nx, nz)!
     const ry=Math.atan2(nx,nz);
-    const bayPitch=isCourtyard?4.45:4.80;
+    const bayPitch=isCourtyard?4.45:4.75;
     const nBays=Math.max(2,Math.round(len/bayPitch));
     const step=len/nBays;
+
+    // Continuous full-length projecting horizontal concrete floor ledges along King's Road & street fronts (09/10_yc_yf_2022!)
+    if(continuousLedges){
+      const mx=(x0+x1)/2, mz=(z0+z1)/2;
+      for(let fl=0;fl<=nStoreys;fl++){
+        const ly=yStart+fl*flH;
+        box(body,parapetCol,mx+nx*0.26,ly+0.02,mz+nz*0.26,len+0.18,0.16,0.52,ry);
+      }
+    }
 
     for(let b=0;b<nBays;b++){
       const sCenter=(b+0.5)*step;
       const bx=x0+ux*sCenter, bz=z0+uz*sCenter;
       const colMat=palette[b%palette.length];
-      // Alternating projecting bay window enclosure (width ~2.68 m, depth ~0.88 m) + recessed niche (~1.65 m)
-      const projW=Math.min(2.74,step*0.61);
-      const projD=isCourtyard?0.88:0.46;
-      const nicheW=Math.max(0.8,step-projW-0.12);
-      const projShift=-step*0.18;
-      const nicheShift=step*0.30;
+      // Street fronts have wider continuous window bands (78% width) vs courtyard projecting bays (62% width)
+      const projW=continuousLedges?Math.min(3.55,step*0.78):Math.min(2.74,step*0.62);
+      const projD=isCourtyard?0.88:0.42;
+      const nicheW=Math.max(0.75,step-projW-0.10);
+      const projShift=continuousLedges?-step*0.08:-step*0.18;
+      const nicheShift=continuousLedges?step*0.38:step*0.30;
 
       if(far){
-        // Distant "map" LOD: crisp full-height pastel projecting bay shaft + horizontal dark window bands (super low draw calls!)
-        const hTot=nStoreys*Y.flH;
+        const hTot=nStoreys*flH;
         const px=bx+ux*projShift+nx*(projD*0.5);
         const pz=bz+uz*projShift+nz*(projD*0.5);
-        box(body,colMat,px,Y.podTop+hTot/2,pz,projW,hTot,projD,ry);
-        // Rhythmic floor window ribbons on front of projecting column (every 2 floors merged cleanly or every floor)
+        box(body,colMat,px,yStart+hTot/2,pz,projW,hTot,projD,ry);
         for(let fl=0;fl<nStoreys;fl++){
-          const wy=Y.podTop+fl*Y.flH+1.72;
-          box(body,winGlass,px+nx*(projD*0.5+0.03),wy,pz+nz*(projD*0.5+0.03),projW-0.18,1.38,0.06,ry);
-          box(body,canopyMetal,px+nx*(projD*0.5+0.20),wy+0.82,pz+nz*(projD*0.5+0.20),projW+0.06,0.08,0.40,ry);
+          const wy=yStart+fl*flH+1.72;
+          box(body,winDayA,px+nx*(projD*0.5+0.03),wy,pz+nz*(projD*0.5+0.03),projW-0.10,1.46,0.06,ry);
         }
-        // Recessed niche wall vertical color accent + window band
-        const rx=bx+ux*nicheShift+nx*0.05;
-        const rz=bz+uz*nicheShift+nz*0.05;
-        for(let fl=0;fl<nStoreys;fl+=2){
-          const wy=Y.podTop+fl*Y.flH+1.75;
-          box(body,winGlass,rx,wy,rz,nicheW*0.72,1.25,0.08,ry);
+        if(!continuousLedges){
+          const rx=bx+ux*nicheShift+nx*0.05, rz=bz+uz*nicheShift+nz*0.05;
+          for(let fl=0;fl<nStoreys;fl+=2) box(body,winNiche,rx,yStart+fl*flH+1.72,rz,nicheW*0.72,1.25,0.08,ry);
         }
         continue;
       }
 
-      // Close-up (mapExterior & viewer — IDENTICAL!): Floor-by-floor projecting bay enclosures with concrete spandrels,
-      // wrap-around multi-pane glazed windows, aluminum mullions, recessed kitchen windows, AC boxes & Blender mbBayCanopy!
       for(let fl=0;fl<nStoreys;fl++){
-        const yBot=Y.podTop+fl*Y.flH;
+        const yBot=yStart+fl*flH;
         const px=bx+ux*projShift+nx*(projD*0.5);
         const pz=bz+uz*projShift+nz*(projD*0.5);
-        // Subtle per-flat variation in wall shade (characteristic aged HK maintenance!)
-        const fMat=(rng()<0.10)?whiteWall:colMat;
-        // 1. Concrete cantilevered spandrel apron (bottom 1.12 m) + crisp floor slab drip ledge
-        box(body,fMat,px,yBot+0.56,pz,projW,1.12,projD,ry);
-        box(body,concreteSlab,px+nx*0.04,yBot+0.05,pz+nz*0.04,projW+0.12,0.11,projD+0.10,ry);
-        // Upper lintel beam above bay window
-        box(body,fMat,px,yBot+Y.flH-0.18,pz,projW,0.36,projD,ry);
-        // 2. Wrap-around bay window dark interior + reflective glass (front + both side returns!)
-        const winY=yBot+1.84, winH=1.42;
-        const paneMat=pickNightMat();
-        box(body,innerDark,px,winY,pz,projW-0.14,winH,projD-0.12,ry);
-        box(body,paneMat,px+nx*(projD*0.5-0.02),winY,pz+nz*(projD*0.5-0.02),projW-0.10,winH-0.04,0.06,ry);
-        // Side return window panes on projecting bay flanks
-        for(const s of [-1,1]){
-          box(body,paneMat,px+ux*(s*(projW*0.5-0.02)),winY,pz+uz*(s*(projW*0.5-0.02)),0.06,winH-0.06,projD-0.14,ry);
+        const fMat=(rng()<0.11)?altWhite:colMat;
+
+        // 1. Merged weathered painted concrete spandrel + lintel band
+        const spBot=fl===0?yBot:yBot-0.30;
+        const spTop=yBot+1.10;
+        box(body,fMat,px,(spBot+spTop)*0.5,pz,projW,spTop-spBot,projD,ry);
+        if(isCourtyard){
+          box(body,concreteSlab,px+nx*0.05,yBot+0.04,pz+nz*0.05,projW+0.12,0.10,projD+0.10,ry);
         }
-        // Horizontal window sill & transom rails + 3 vertical aluminum mullions
-        box(body,aluFrame,px+nx*(projD*0.5+0.02),winY+winH*0.18,pz+nz*(projD*0.5+0.02),projW-0.04,0.055,0.07,ry);
-        box(body,aluFrame,px+nx*(projD*0.5+0.02),winY-winH*0.48,pz+nz*(projD*0.5+0.02),projW,0.06,0.08,ry);
-        for(const mOff of [-0.34,0.0,0.34]){
-          box(body,aluFrame,px+ux*(projW*mOff)+nx*(projD*0.5+0.02),winY,pz+uz*(projW*mOff)+nz*(projD*0.5+0.02),0.055,winH,0.07,ry);
+        if(fl===nStoreys-1){
+          box(body,fMat,px,yBot+flH-0.16,pz,projW,0.32,projD,ry);
         }
 
-        // 3. Recessed inter-bay niche window + window-type AC unit
+        // 2. Single wrap-around dark multi-pane HK bay window box (front 5-pane, returns 2-pane)
+        const winY=yBot+1.82, winH=1.45;
+        box(body,pickWindowMat(isCourtyard),px,winY,pz,projW-0.06,winH,projD-0.04,ry);
+
+        // 3. Inter-bay recessed niche window + sill-level AC unit
         const rx=bx+ux*nicheShift+nx*0.04;
         const rz=bz+uz*nicheShift+nz*0.04;
-        const nw=Math.max(0.85,nicheW*0.72);
-        box(body,innerDark,rx,winY-0.06,rz,nw,1.18,0.12,ry);
-        box(body,pickNightMat(),rx+nx*0.04,winY-0.06,rz+nz*0.04,nw-0.08,1.10,0.05,ry);
-        box(body,aluFrame,rx+nx*0.06,winY-0.06,rz+nz*0.06,0.05,1.12,0.06,ry);
-        box(body,canopyMetal,rx+nx*0.18,winY+0.56,rz+nz*0.18,nw+0.14,0.06,0.34,ry);
-        if(rng()<0.62){
-          box(body,acBoxMat,rx+ux*(nw*0.24)+nx*0.22,winY-0.28,rz+uz*(nw*0.24)+nz*0.22,0.46,0.34,0.38,ry);
+        const nw=Math.max(0.80,nicheW*0.76);
+        box(body,winNiche,rx,winY-0.04,rz,nw,1.22,0.12,ry);
+        if(rng()<(isCourtyard?0.52:0.38)){
+          box(body,acBoxMat,rx+ux*(nw*0.20)+nx*0.20,yBot+1.26,rz+uz*(nw*0.20)+nz*0.20,0.46,0.32,0.36,ry);
         }
 
-        // 4. Register Blender mbBayCanopy (corrugated hood + iron grille cage + AC + laundry rack)
-        // Checkerboard placement across all courtyard walls for natural lived-in Hong Kong rhythm!
+        // 4. Irregular lived-in courtyard ironwork (mbBayCanopy ~44% irregular, light weathered rusty/green eaves ~22%, sill ACs!)
+        // Eliminates ALL uniform pitch-black zebra stripes!
         const faceX=px+nx*(projD*0.5);
         const faceZ=pz+nz*(projD*0.5);
-        if(isCourtyard && ((fl+b)%2===0)){
-          bayCanopySlots.push([faceX, yBot+Y.flH-0.34, faceZ, ry, projW/2.72]);
-          if(rng()<0.38) laundrySlots.push([faceX+nx*0.50+ux*0.55, yBot+1.52, faceZ+nz*0.50+uz*0.55, ry]);
+        const roll=rng();
+        if(isCourtyard && roll<0.44){
+          const sx=(0.82+rng()*0.22)*(projW/2.72);
+          bayCanopySlots.push([faceX, yBot+flH-0.30, faceZ, ry, sx]);
+          // Sill-level aged ivory AC box sitting right atop mbBayCanopy's L-bracket drip pan!
+          box(body,acBoxMat,faceX+ux*(0.86*sx)+nx*0.24,yBot+flH-1.26,faceZ+uz*(0.86*sx)+nz*0.24,0.52,0.36,0.38,ry);
+          if(rng()<0.48) laundrySlots.push([faceX+nx*0.48+ux*0.50, yBot+flH-1.56, faceZ+nz*0.48+uz*0.50, ry]);
         }else if(isCourtyard){
-          // Alternating lighter corrugated rain hood + white window AC box (adds rich color & depth contrast!)
-          box(body,canopyMetal,faceX+nx*0.28,yBot+Y.flH-0.24,faceZ+nz*0.28,projW+0.06,0.06,0.56,ry);
-          if(rng()<0.82){
-            box(body,acBoxMat,faceX+ux*(-projW*0.28)+nx*0.24,winY-0.28,faceZ+uz*(-projW*0.28)+nz*0.24,0.54,0.38,0.42,ry);
+          // Sparse varied weathered rusty-grey / faded-green small rain eave (only ~38% of remaining bays!)
+          if(rng()<0.38){
+            const ew=projW*(0.65+rng()*0.36);
+            const em=(rng()<0.42)?canopyGreen:canopyMetal;
+            box(body,em,faceX+nx*0.22,yBot+flH-0.22,faceZ+nz*0.22,ew,0.035,0.44,ry);
           }
-          if(rng()<0.42){
-            box(body,acBoxMat,faceX+ux*(projW*0.30)+nx*0.22,winY-0.26,faceZ+uz*(projW*0.30)+nz*0.22,0.50,0.34,0.38,ry);
+          // Sill-level yellowed window AC unit(s) resting near the bottom parapet/sill edge (01/02/14!)
+          if(rng()<0.78){
+            box(body,acBoxMat,faceX+ux*(-projW*0.30)+nx*0.22,yBot+1.26,faceZ+uz*(-projW*0.30)+nz*0.22,0.52,0.36,0.38,ry);
+          }
+          if(rng()<0.44){
+            box(body,acBoxMat,faceX+ux*(projW*0.30)+nx*0.22,yBot+1.26,faceZ+uz*(projW*0.30)+nz*0.22,0.48,0.34,0.36,ry);
           }
         }else{
-          // Exterior street facades: crisp rain hood + AC box
-          box(body,canopyMetal,faceX+nx*0.22,yBot+Y.flH-0.24,faceZ+nz*0.22,projW+0.04,0.06,0.44,ry);
+          // Exterior street facades: sparse weathered eave & sill-level AC units tucked along continuous floor ledges
+          if(rng()<0.32){
+            box(body,rng()<0.35?canopyGreen:canopyMetal,faceX+nx*0.18,yBot+flH-0.22,faceZ+nz*0.18,projW*0.86,0.035,0.36,ry);
+          }
           if(rng()<0.65){
-            box(body,acBoxMat,faceX+ux*(projW*0.28)+nx*0.18,winY-0.26,faceZ+uz*(projW*0.28)+nz*0.18,0.48,0.34,0.36,ry);
+            box(body,acBoxMat,faceX+ux*(projW*0.30)+nx*0.18,yBot+1.26,faceZ+uz*(projW*0.30)+nz*0.18,0.48,0.32,0.34,ry);
           }
         }
       }
     }
   }
 
-  // --- A. EAST COURTYARD (WORLD-FAMOUS ICONIC CANYON: Yick Cheong E + Fook Cheong S + Yick Fat W) ---
-  // Left/West Wall: Yick Cheong East Face (X = +17.77, Z = -1.26..+57.5, normal +X)
+  // --- A. EAST COURTYARD (Yick Cheong E + Fook Cheong S + Yick Fat W — Zone 2 weathered muted palette!) ---
+  // Starts directly at Y.cyRes = 4.95 m (flush on top of courtyard awnings — ZERO 3 m blank wall!)
   buildCourtyardFacade(17.77,57.5,17.77,-13.6, 1,0,
-    [bayOchre,bayPeach,bayMint,creamWall,bayOchre,bayBlue,bayPeach,whiteWall,bayMint,bayOchre,bayBeige,creamWall,bayPeach,bayBlue,bayOchre,bayMint]);
-  // Right/East Wall: Yick Fat West Face (X = 33.86..32.30, Z = -14.2..+54.6, normal -X)
+    [bayOchre,bayPeach,bayMint,bayCream,bayOchre,bayBlue,bayPeach,bayCream,bayMint,bayOchre,bayBeige,bayCream,bayPeach,bayBlue,bayOchre,bayMint],
+    Y.cyNRes,true,{altWhite:bayCream});
   buildCourtyardFacade(33.84,-13.8,32.32,54.6, -1,0,
-    [bayRed,whiteWall,bayBeige,bayRed,creamWall,bayRed,bayBeige,whiteWall,bayRed,bayPeach,creamWall,bayRed,bayBeige,whiteWall,bayRed]);
-  // North Headwall: Fook Cheong South Face (Z = -14.76, X = 17.85..33.75, normal +Z)
-  // EXACT famous center baby-blue + coral-red vertical twin stripes verified in 14_yc_yf_2015_B.jpg & 16_night_montane.jpg!
+    [bayRed,bayCream,bayBeige,bayRed,bayCream,bayRed,bayBeige,bayCream,bayRed,bayPeach,bayCream,bayRed,bayBeige,bayCream,bayRed],
+    Y.cyNRes,true,{altWhite:bayCream});
   buildCourtyardFacade(18.0,-14.76,33.7,-14.76, 0,1,
-    [bayPeach,bayBlue,bayRed,whiteWall]);
-  // Refine East Courtyard headwall bay rhythm: add signature narrow baby-blue & coral-red twin center bay relief
+    [bayPeach,bayBlue,bayRed,bayCream],
+    Y.cyNRes,true,{altWhite:bayCream});
+
+  // --- B. WEST COURTYARD (Montane E + Oceanic E + Oceanic/Fook S + Yick Cheong W — Zone 3 UNIFIED warm beige-grey!) ---
+  // Strictly calibrated to 02_montane_courtyard_2024.jpg & 11/12_montane_ext (NO bright blue, NO salmon pink!)
+  const montPal=[bayMontA,bayMontB,bayMontC,bayMontD,bayMontA,bayMontB,bayMontSlate,bayMontC,bayMontA,bayMontD,bayMontB,bayMontC,bayMontA,bayMontB];
+  buildCourtyardFacade(-19.14,-24.5,-19.53,-9.5, 1,0,[bayMontA,bayMontC,bayMontB],Y.cyNRes+1,true,{altWhite:bayMontC});
+  buildCourtyardFacade(-19.50,-9.5,-18.94,52.0, 1,0,montPal,Y.cyNRes,true,{altWhite:bayMontC});
+  buildCourtyardFacade(-1.80,57.5,-1.80,-24.0, -1,0,
+    [bayMontC,bayMontA,bayMontB,bayMontD,bayMontC,bayMontA,bayMontSlate,bayMontB,bayMontC,bayMontA,bayMontD,bayMontB,bayMontC,bayMontA,bayMontB,bayMontC,bayMontA,bayMontD],
+    Y.cyNRes,true,{altWhite:bayMontC});
+  buildCourtyardFacade(-19.1,-24.63,-1.8,-24.63, 0,1,
+    [bayMontA,bayMontB,bayMontC,bayMontD],Y.cyNRes,true,{altWhite:bayMontC});
+
+  // Continuous full-height external cast-iron & PVC vertical drainage stacks (排水立管) along ALL inner corners & crevices!
   if(!far){
-    for(let fl=0;fl<Y.nRes;fl++){
-      const yBot=Y.podTop+fl*Y.flH;
-      // Extra vertical drainage pipes flanking courtyard corners (visible in 14_yc_yf_2015_B.jpg)
-      if(fl===0){
-        for(const [px,pz] of [[18.05,-14.45],[33.55,-14.45],[18.10,18.0],[33.15,18.0],[18.10,44.0],[32.60,44.0]]){
-          tube(body,darkMetal,px,(Y.podTop+Y.roof)/2,pz,0.09,resH,0.09,8);
-        }
-      }
-      // Subtle weathered roof parapet drip coping at top
-      if(fl===Y.nRes-1){
-        box(body,parapetCol,25.8,Y.roof+0.55,-14.55,16.4,1.10,0.45);
-      }
+    const pipeCoords=[
+      // East Courtyard corners & crevices (pairs of pipes!)
+      [18.02,-14.48],[18.24,-14.48],[33.58,-14.48],[33.36,-14.48],
+      [18.05,0.0],[18.05,14.0],[18.05,28.0],[18.05,42.0],[18.05,52.0],
+      [33.48,0.0],[33.18,14.0],[32.88,28.0],[32.58,42.0],[32.42,51.0],
+      // West Courtyard corners & crevices
+      [-19.22,-24.25],[-19.00,-24.25],[-2.02,-24.25],[-2.24,-24.25],
+      [-19.35,-6.0],[-19.22,8.0],[-19.12,24.0],[-19.02,38.0],[-18.96,49.0],
+      [-2.02,-6.0],[-2.02,10.0],[-2.02,26.0],[-2.02,42.0],[-2.02,52.0]
+    ];
+    for(const [px,pz] of pipeCoords){
+      tube(body,darkMetal,px,(Y.deck+Y.roof)/2,pz,0.075,Y.roof-Y.deck,0.075,6);
     }
+    box(body,parapetCol,25.8,Y.roof+0.55,-14.55,16.4,1.10,0.45);
   }
 
-  // --- B. WEST COURTYARD (MONTANE MANSION COURTYARD: Montane E + Oceanic E + Oceanic/Fook S + Yick Cheong W) ---
-  // West Wall (North Oceanic segment Z = -24.6..-9.5 + South Montane segment Z = -9.5..+52.0, normal +X)
-  buildCourtyardFacade(-19.14,-24.5,-19.53,-9.5, 1,0,[bayBlush,creamWall,bayBlue],Y.nRes+1,true);
-  buildCourtyardFacade(-19.50,-9.5,-18.94,52.0, 1,0,
-    [bayBlush,creamWall,bayBlue,bayBeige,whiteWall,bayPeach,bayMint,creamWall,bayBlush,bayBlue,bayBeige,creamWall,bayPeach,whiteWall]);
-  // East Wall: Yick Cheong West Face (X = -1.80, Z = +57.5..-24.0, normal -X)
-  buildCourtyardFacade(-1.80,57.5,-1.80,-24.0, -1,0,
-    [creamWall,bayBlue,bayBlush,bayMint,whiteWall,bayPeach,creamWall,bayBeige,bayBlue,bayBlush,whiteWall,bayMint,bayPeach,creamWall,bayBeige,bayBlue,whiteWall,bayBlush]);
-  // North Headwall: Oceanic + Fook Cheong South Face (Z = -24.63, X = -19.1..-1.8, normal +Z)
-  buildCourtyardFacade(-19.1,-24.63,-1.8,-24.63, 0,1,
-    [bayBlush,bayBlue,creamWall,bayPeach]);
-
-  // --- C. KING'S ROAD CURVED NORTH EXTERIOR FACADE (05_fook_cheong_2018, 09/10_yc_yf_2022) ---
-  // Sweeps continuously across Oceanic Mansion -> Fook Cheong -> Yick Fat!
-  function buildStreetFacade(x0,z0,x1,z1,nStoreys=Y.nRes,pal=[whiteWall,creamWall,kingWhite]){
+  // --- C. KING'S ROAD CURVED NORTH EXTERIOR FACADE (Zone 1 — chalky warm off-white + continuous floor ledges!) ---
+  function buildStreetFacade(x0,z0,x1,z1,nStoreys=Y.nRes,pal=[bayKingWhite,bayKingIvory]){
     const dx=x1-x0, dz=z1-z0, len=Math.hypot(dx,dz);
-    // Outward normal facing North (-Z): rotate (dx, dz) left when going East (+X) => (dz/len, -dx/len)
     let nx=dz/len, nz=-dx/len;
     if(nz>0){ nx=-nx; nz=-nz; }
-    buildCourtyardFacade(x0,z0,x1,z1,nx,nz,pal,nStoreys,false);
+    buildCourtyardFacade(x0,z0,x1,z1,nx,nz,pal,nStoreys,false,{
+      yStart:Y.podTop, flH:Y.flH, continuousLedges:true, altWhite:bayKingWhite
+    });
   }
-  buildStreetFacade(-56.6,-56.3,-50.4,-56.1, Y.nRes+1, [kingWhite,whiteWall]);           // Oceanic NW bevel
-  buildStreetFacade(-50.2,-56.0,-38.6,-51.3, Y.nRes+1, [kingWhite,whiteWall,creamWall]); // Oceanic W
-  buildStreetFacade(-38.6,-51.3,-22.2,-45.6, Y.nRes+1, [whiteWall,kingWhite,creamWall]); // Oceanic Mid
-  buildStreetFacade(-22.2,-45.6,-10.8,-42.9, Y.nRes+1, [creamWall,whiteWall,kingWhite]); // Oceanic E
-  buildStreetFacade(-10.4,-42.8,  1.2,-40.3, Y.nRes,   [whiteWall,bayBlush,creamWall]);  // Fook Cheong W
-  buildStreetFacade(  1.2,-40.3, 17.5,-36.6, Y.nRes,   [creamWall,whiteWall,bayBlush]);  // Fook Cheong Mid
-  buildStreetFacade( 17.5,-36.6, 25.2,-35.6, Y.nRes,   [whiteWall,creamWall]);           // Fook Cheong E
-  buildStreetFacade( 25.2,-35.6, 45.8,-33.8, Y.nRes,   [kingWhite,whiteWall,creamWall]); // Yick Fat N
+  buildStreetFacade(-56.6,-56.3,-50.4,-56.1, Y.nRes+1, [bayKingWhite,bayKingIvory]);
+  buildStreetFacade(-50.2,-56.0,-38.6,-51.3, Y.nRes+1, [bayKingWhite,bayKingIvory]);
+  buildStreetFacade(-38.6,-51.3,-22.2,-45.6, Y.nRes+1, [bayKingIvory,bayKingWhite]);
+  buildStreetFacade(-22.2,-45.6,-10.8,-42.9, Y.nRes+1, [bayKingIvory,bayKingWhite]);
+  buildStreetFacade(-10.4,-42.8,  1.2,-40.3, Y.nRes,   [bayFookWarm,bayKingIvory,bayKingWhite]);
+  buildStreetFacade(  1.2,-40.3, 17.5,-36.6, Y.nRes,   [bayKingIvory,bayFookWarm,bayKingWhite]);
+  buildStreetFacade( 17.5,-36.6, 25.2,-35.6, Y.nRes,   [bayKingWhite,bayKingIvory]);
+  buildStreetFacade( 25.2,-35.6, 45.8,-33.8, Y.nRes,   [bayKingWhite,bayKingIvory]);
 
-  // Curved cylindrical windows wrapping around Yick Fat NE Corner (09_yc_yf_2022_1.jpg!)
+  // Tightened East Pavilion NE Curved Corner: 5 closely-spaced windows per floor + continuous curved floor ledges (06/09!)
   for(let fl=0;fl<Y.nRes;fl++){
-    const wy=Y.podTop+fl*Y.flH+1.75;
-    for(const angDeg of [16,45,74]){
-      const a=angDeg*pi/180;
-      const rWin=(angDeg===45)?CORNER.r+0.20:CORNER.r+0.08;
+    const yBot=Y.podTop+fl*Y.flH;
+    const wy=yBot+1.78;
+    for(let s=0;s<6;s++){
+      const a0=(s/6)*(pi*0.5), a1=((s+1)/6)*(pi*0.5), am=(a0+a1)/2;
+      const chord=2*(CORNER.r+0.24)*Math.sin((a1-a0)/2)+0.06;
+      box(body,parapetCol,CORNER.cx+(CORNER.r+0.20)*Math.sin(am),yBot+0.02,CORNER.cz-(CORNER.r+0.20)*Math.cos(am),chord,0.16,0.44,pi-am);
+    }
+    for(const angDeg of [10,27,45,63,80]){
+      const a=angDeg*pi/180, ryC=pi-a;
+      const rWin=(angDeg===45)?CORNER.r+0.18:CORNER.r+0.10;
       const wx=CORNER.cx+rWin*Math.sin(a);
       const wz=CORNER.cz-rWin*Math.cos(a);
-      box(body,innerDark,CORNER.cx+(rWin-0.05)*Math.sin(a),wy,CORNER.cz-(rWin-0.05)*Math.cos(a),2.22,1.34,0.16,-a);
-      box(body,pickNightMat(),wx,wy,wz,2.10,1.24,0.08,-a);
-      box(body,concreteSlab,CORNER.cx+(rWin+0.08)*Math.sin(a),wy-0.78,CORNER.cz-(rWin+0.08)*Math.cos(a),2.50,0.12,0.24,-a);
-      if(!far){
-        box(body,aluFrame,wx,wy,wz,0.06,1.26,0.14,-a);
-        box(body,aluFrame,wx,wy+0.22,wz,2.12,0.05,0.12,-a);
-        if(rng()<0.55) box(body,acBoxMat,CORNER.cx+(rWin+0.18)*Math.sin(a+0.05),wy-0.30,CORNER.cz-(rWin+0.18)*Math.cos(a+0.05),0.46,0.34,0.36,-a);
+      box(body,pickWindowMat(false),wx,wy,wz,1.76,1.38,0.16,ryC);
+      if(!far&&rng()<0.48){
+        box(body,acBoxMat,CORNER.cx+(rWin+0.16)*Math.sin(a+0.04),yBot+1.24,CORNER.cz-(rWin+0.16)*Math.cos(a+0.04),0.44,0.32,0.34,ryC);
       }
     }
   }
 
-  // --- D. EAST FLANK (Yau Man Street 祐民街), WEST FLANK (Quarry Bay Street) & SOUTH END WALLS ---
-  // Yick Fat East Face along Yau Man St (normal +X)
-  buildCourtyardFacade(52.8,-27.0,51.4,24.0, 1,0,[whiteWall,creamWall,kingWhite],Y.nRes,false);
-  buildCourtyardFacade(51.5,24.2,57.1,53.2, 0.98,-0.19,[whiteWall,creamWall],Y.nRes,false);
-  // Montane Mansion & Oceanic Mansion stepped West Faces along Quarry Bay St (normal -X — zero blank strips!)
-  buildCourtyardFacade(-56.3,-33.0,-56.7,-56.2, -1,0,[whiteWall,creamWall],Y.nRes+1,false);
-  buildCourtyardFacade(-52.5,-30.6,-52.5,-33.1, -1,0,[creamWall],Y.nRes+1,false);
-  buildCourtyardFacade(-37.65,-17.7,-37.73,-30.6, -1,0,[whiteWall,creamWall,bayBlush],Y.nRes+1,false);
-  buildCourtyardFacade(-45.85,-9.3,-45.95,-17.4, -1,0,[creamWall,warmPlaster],Y.nRes+1,false);
-  buildCourtyardFacade(-45.8,-1.3,-45.8,-9.2, -1,0,[warmPlaster,creamWall],Y.nRes,false);
-  buildCourtyardFacade(-38.2,14.5,-38.2,-1.3, -1,0,[warmPlaster,bayBlush,creamWall],Y.nRes,false);
-  buildCourtyardFacade(-41.9,19.8,-41.9,14.6, -1,0,[creamWall,warmPlaster],Y.nRes,false);
-  buildCourtyardFacade(-39.4,25.8,-39.4,19.9, -1,0,[warmPlaster,bayBlush],Y.nRes,false);
-  buildCourtyardFacade(-36.7,31.7,-36.8,25.8, -1,0,[creamWall,warmPlaster],Y.nRes,false);
-  buildCourtyardFacade(-33.6,40.5,-33.7,31.8, -1,0,[warmPlaster,creamWall],Y.nRes,false);
-  buildCourtyardFacade(-29.5,52.4,-29.6,40.6, -1,0,[creamWall,bayBlush],Y.nRes,false);
-  // South end-gables of the 3 arms (+Z faces) — dense window grids + podium service bays (zero blank walls!)
-  buildCourtyardFacade(-29.5,52.52,-19.0,52.48, 0,1,[warmPlaster,bayBlush],Y.nRes,false);
-  buildCourtyardFacade(-1.7,58.18,17.7,58.18,   0,1,[creamWall,bayOchre,bayPeach,bayMint],Y.nRes,false);
-  buildCourtyardFacade(32.4,55.18,56.8,53.80,   0,1,[whiteWall,bayRed,creamWall,bayBeige],Y.nRes,false);
-  // Ground-floor podium trim, service doors & ventilation louvers on South & West podium plinths (removes flat grey slabs!)
-  for(const [gx,gz,gw] of [[-24.2,52.62,9.8],[8.0,58.28,18.8],[44.5,54.85,22.8]]){
-    box(body,parapetCol,gx,Y.podTop-0.15,gz,gw+0.4,0.26,0.28);
-    box(body,concreteSlab,gx,3.85,gz,gw+0.3,0.18,0.22);
-    const nB=Math.max(2,Math.round(gw/4.5));
-    for(let k=0;k<nB;k++){
-      const bx=gx-gw/2+(k+0.5)*(gw/nB);
-      box(body,darkMetal,bx,1.65,gz+0.04,2.10,2.75,0.12);
-      box(body,innerDark,bx,5.35,gz+0.04,2.30,1.45,0.10);
-      box(body,winGlass,bx,5.35,gz+0.08,2.16,1.34,0.05);
-      box(body,aluFrame,bx,5.35,gz+0.11,0.05,1.36,0.05);
-    }
-  }
-  for(const [wx,wz,wl] of [[-38.28,6.5,14.0],[-33.76,36.2,7.6],[-29.70,46.5,10.5],[-45.92,-13.0,15.0]]){
-    box(body,parapetCol,wx,Y.podTop-0.15,wz,0.26,0.26,wl);
-    box(body,concreteSlab,wx,3.85,wz,0.22,0.18,wl);
-    for(let off=-wl*0.32;off<=wl*0.33;off+=4.2){
-      box(body,darkMetal,wx-0.04,1.65,wz+off,0.12,2.70,2.00);
-      box(body,winGlass,wx-0.05,5.35,wz+off,0.08,1.35,2.20);
-    }
-  }
+  // --- D. EAST FLANK (Yau Man St), WEST FLANK (Quarry Bay St) & SOUTH END WALLS ---
+  buildCourtyardFacade(52.8,-27.0,51.4,24.0, 1,0,[bayKingWhite,bayKingIvory],Y.nRes,false,{continuousLedges:true,altWhite:bayKingWhite});
+  buildCourtyardFacade(51.5,24.2,57.1,53.2, 0.98,-0.19,[bayKingWhite,bayKingIvory],Y.nRes,false,{continuousLedges:true,altWhite:bayKingWhite});
+  buildCourtyardFacade(-56.3,-33.0,-56.7,-56.2, -1,0,[bayKingWhite,bayKingIvory],Y.nRes+1,false,{altWhite:bayKingWhite});
+  buildCourtyardFacade(-52.5,-30.6,-52.5,-33.1, -1,0,[bayKingIvory],Y.nRes+1,false,{altWhite:bayKingWhite});
+  buildCourtyardFacade(-37.65,-17.7,-37.73,-30.6, -1,0,[bayMontC,bayMontA,bayMontB],Y.nRes+1,false,{altWhite:bayMontC});
+  buildCourtyardFacade(-45.85,-9.3,-45.95,-17.4, -1,0,[bayMontA,bayMontB],Y.nRes+1,false,{altWhite:bayMontC});
+  buildCourtyardFacade(-45.8,-1.3,-45.8,-9.2, -1,0,[bayMontB,bayMontA],Y.nRes,false,{altWhite:bayMontC});
+  buildCourtyardFacade(-38.2,14.5,-38.2,-1.3, -1,0,[bayMontB,bayMontA,bayMontC],Y.nRes,false,{altWhite:bayMontC});
+  buildCourtyardFacade(-41.9,19.8,-41.9,14.6, -1,0,[bayMontA,bayMontB],Y.nRes,false,{altWhite:bayMontC});
+  buildCourtyardFacade(-39.4,25.8,-39.4,19.9, -1,0,[bayMontB,bayMontA],Y.nRes,false,{altWhite:bayMontC});
+  buildCourtyardFacade(-36.7,31.7,-36.8,25.8, -1,0,[bayMontA,bayMontB],Y.nRes,false,{altWhite:bayMontC});
+  buildCourtyardFacade(-33.6,40.5,-33.7,31.8, -1,0,[bayMontB,bayMontC],Y.nRes,false,{altWhite:bayMontC});
+  buildCourtyardFacade(-29.5,52.4,-29.6,40.6, -1,0,[bayMontA,bayMontB],Y.nRes,false,{altWhite:bayMontC});
+  // South end-gables of the 3 arms (+Z faces)
+  buildCourtyardFacade(-29.5,52.52,-19.0,52.48, 0,1,[bayMontA,bayMontB],Y.nRes,false,{altWhite:bayMontC});
+  buildCourtyardFacade(-1.7,58.18,17.7,58.18,   0,1,[bayCream,bayOchre,bayPeach,bayMint],Y.nRes,false,{altWhite:bayCream});
+  buildCourtyardFacade(32.4,55.18,56.8,53.80,   0,1,[bayKingWhite,bayRed,bayCream,bayBeige],Y.nRes,false,{altWhite:bayCream});
 
   // =========================================================================
-  // 7. PATCHWORK ROOFTOPS, CONTINUOUS PARAPETS & PENTHOUSES (LandsD ortho_z19.png!)
+  // 7. PATCHWORK ROOFTOPS, EAST PAVILION ROUNDED CROWN, SKYLINE PENTHOUSES & PARAPETS
   // =========================================================================
   function addPolyParapet(poly,yRoof,yTop){
     const ph=yTop-yRoof, yc=yRoof+ph/2, t=0.42;
@@ -531,7 +1019,6 @@ window.buildMonsterBuilding=detail=>{
   slab(roof,roofBase,POLY_YICK_CHEONG,Y.roof,0.14);
   slab(roof,roofBase,POLY_YICK_FAT,Y.roof,0.14);
 
-  // Continuous outer E-shaped complex parapet (no fake interior cross-bars between connected slabs!)
   const OUTER_PARAPET_LOW=[
     [-19.53,-9.55],[-18.92,52.47],[-29.55,52.57],[-29.66,40.58],[-33.62,40.62],
     [-33.71,31.77],[-36.76,31.80],[-36.81,25.79],[-39.35,25.82],[-39.41,19.84],
@@ -548,10 +1035,33 @@ window.buildMonsterBuilding=detail=>{
     [17.78,-14.76],[17.77,58.18],[-1.80,58.19],[-1.79,-24.64],[-10.39,-24.63]
   ],Y.roof,Y.parapet);
 
-  // Authentic patchwork rooftop waterproofing squares & lift/stair machine penthouses seen in ortho_z19.png!
+  // Raised curved rooftop crown & moulded parapet coping atop East Pavilion NE corner (09_yc_yf_2022_1 & 05_fook_cheong!)
+  for(let s=0;s<8;s++){
+    const a0=(s/8)*(pi*0.52)-0.02, a1=((s+1)/8)*(pi*0.52)-0.02, am=(a0+a1)/2;
+    const chord=2*(CORNER.r+0.10)*Math.sin((a1-a0)/2)+0.08;
+    box(roof,parapetCol,CORNER.cx+CORNER.r*Math.sin(am),Y.parapet+0.92,CORNER.cz-CORNER.r*Math.cos(am),chord,1.88,0.48,pi-am);
+    box(roof,concreteSlab,CORNER.cx+(CORNER.r+0.18)*Math.sin(am),Y.parapet+1.88,CORNER.cz-(CORNER.r+0.18)*Math.cos(am),chord+0.08,0.18,0.72,pi-am);
+  }
+  // Stepped corner crown bulkhead & King's Road skyline lift-machine rooms, stair houses & water tanks (05/09/10!)
+  box(roof,parapetCol,44.2,Y.roof+2.20,-26.8,6.2,4.20,5.6,-0.08);
+  box(roof,roofPatchB,44.2,Y.roof+4.36,-26.8,6.5,0.18,5.9,-0.08);
+  for(const [px,py,pz,pw,ph,pd,ang] of [
+    [33.5,Y.roof,  -30.8, 6.2,3.4,4.2, -0.09], // Yick Fat N lift house
+    [21.0,Y.roof,  -32.2, 5.8,3.6,4.0, -0.15], // Fook Cheong E stair house
+    [ 6.5,Y.roof,  -34.5, 6.6,3.8,4.6, -0.21], // Fook Cheong Mid lift machine room
+    [-5.5,Y.roof,  -37.2, 5.4,3.2,4.2, -0.22], // Fook Cheong W stair bulkhead
+    [-19.5,Y.ocRoof,-41.2, 6.0,3.4,4.4, -0.31], // Oceanic E rooftop water tank house
+    [-33.5,Y.ocRoof,-45.2, 6.8,3.6,4.8, -0.33], // Oceanic Mid lift room
+    [-47.5,Y.ocRoof,-50.2, 5.6,3.0,4.2, -0.38]  // Oceanic NW corner stair crown
+  ]){
+    box(roof,parapetCol,px,py+ph*0.5,pz,pw,ph,pd,ang);
+    box(roof,roofPatchB,px,py+ph+0.09,pz,pw+0.25,0.18,pd+0.25,ang);
+    // Rooftop rectangular water tank / AC chiller box on penthouse
+    box(roof,kingWhite,px+1.2,py+ph+0.68,pz,2.2,1.05,1.8,ang);
+  }
+
   const roofMats=[roofPatchA,roofPatchB,roofRust,roofMint,parapetCol];
   const rRng=hk.rng(19720701);
-  // Yick Cheong center slab roof patchwork & stair penthouses
   for(let rz=-4;rz<=52;rz+=7.2){
     const rm=roofMats[Math.floor(rRng()*roofMats.length)];
     box(roof,rm,8.0,Y.roof+0.18,rz,16.6,0.08,6.4);
@@ -560,7 +1070,6 @@ window.buildMonsterBuilding=detail=>{
       box(roof,roofPatchB,7.8,Y.roof+3.28,rz,6.0,0.16,4.8);
     }
   }
-  // Yick Fat east slab roof patchwork & stair penthouses
   for(let rz=-20;rz<=48;rz+=7.6){
     const rm=roofMats[Math.floor(rRng()*roofMats.length)];
     box(roof,rm,42.5,Y.roof+0.18,rz,14.8,0.08,6.8);
@@ -569,7 +1078,6 @@ window.buildMonsterBuilding=detail=>{
       box(roof,roofRust,42.2,Y.roof+3.28,rz,5.8,0.16,4.6);
     }
   }
-  // Montane Mansion west slab roof patchwork & stair penthouses
   for(let rz=-4;rz<=46;rz+=7.8){
     const rm=roofMats[Math.floor(rRng()*roofMats.length)];
     box(roof,rm,-28.2,Y.roof+0.18,rz,13.0,0.08,6.6);
@@ -578,34 +1086,28 @@ window.buildMonsterBuilding=detail=>{
       box(roof,roofPatchA,-27.5,Y.roof+3.28,rz,5.4,0.16,4.4);
     }
   }
-  // Fook Cheong & Oceanic Mansion north spine penthouses & turquoise roof patches (visible in ortho_z19.png!)
   box(roof,roofMint,12.5,Y.roof+0.18,-27.5,9.5,0.08,11.0);
   box(roof,roofMint,24.5,Y.roof+0.18,-25.0,8.2,0.08,12.5);
   box(roof,parapetCol,4.5,Y.roof+1.75,-28.5,6.8,3.30,5.2);
   box(roof,parapetCol,-36.0,Y.ocRoof+1.75,-41.5,7.2,3.30,5.8);
-  box(roof,parapetCol,-47.5,Y.ocRoof+1.55,-45.0,5.5,2.90,4.6);
 
-  // Distant-LOD simplified placeholders for the 6 Blender close-up assets (ZERO close/ dependency in "map"!)
+  // Rooftop domes (LandsD ortho_z19.png) & ONLY the 3 East Courtyard vent shafts (REMOVED erroneous Montane vent shafts!)
   const DOME_POS=[
-    [41.8, Y.roof+0.14, -25.2],   // Yick Fat NE dome water tank (ortho_z19.png)
-    [13.5, Y.roof+0.14, -22.5],   // Fook Cheong dome water tank (ortho_z19.png)
-    [-25.5, Y.ocRoof+0.14, -36.5] // Oceanic Mansion dome water tank (ortho_z19.png)
+    [41.8, Y.roof+0.14, -25.2],
+    [13.5, Y.roof+0.14, -22.5],
+    [-25.5, Y.ocRoof+0.14, -36.5]
   ];
   const VENT_POS=[
-    [25.4, Y.deck, 38.0], [25.4, Y.deck, 21.0], [25.4, Y.deck, 3.0], // East Courtyard 3 vent plinths
-    [-10.4, Y.deck, 26.0], [-10.4, Y.deck, 4.0]                     // West Courtyard 2 vent plinths
+    [25.4, Y.deck, 38.0], [25.4, Y.deck, 21.0], [25.4, Y.deck, 3.0]
   ];
   if(far){
     for(const [dx,dy,dz] of DOME_POS) tube(roof,kingWhite,dx,dy+1.7,dz,1.95,3.4,1.55,10);
-    for(const [vx,vy,vz] of VENT_POS) box(body,ventMint,vx,vy+0.68,vz,3.0,1.36,5.0);
-    // Simplified sloped courtyard shop awnings
-    box(base,awningGreen,19.1,4.65,20.0,2.6,0.22,64.0);
-    box(base,awningTeal,31.6,4.65,20.0,2.6,0.22,64.0);
-    box(base,awningTeal,-17.8,4.65,16.0,2.6,0.22,66.0);
-    box(base,awningGreen,-3.2,4.65,16.0,2.6,0.22,66.0);
-    // Simplified East Pavilion red sign arc placeholder
-    box(base,eastRedSign,50.9,5.4,-31.7,5.4,2.2,0.18,-pi/4);
-    // Simplified south courtyard stairs
+    for(const [vx,vy,vz] of VENT_POS) box(body,ventMint,vx,vy+0.78,vz,3.6,1.56,5.6);
+    box(base,awningGreen,19.1,4.45,20.0,2.6,0.20,64.0);
+    box(base,awningTeal,31.6,4.45,20.0,2.6,0.20,64.0);
+    box(base,awningTeal,-17.8,4.45,16.0,2.6,0.20,66.0);
+    box(base,awningGreen,-3.2,4.45,16.0,2.6,0.20,66.0);
+    box(base,eastRedSign,50.9,5.4,-31.7,4.2,2.2,0.18,-pi/4);
     box(base,curbMat,25.4,0.62,55.2,6.0,1.25,2.8);
     box(base,curbMat,-10.4,0.62,52.2,6.0,1.25,2.8);
   }
@@ -616,45 +1118,54 @@ window.buildMonsterBuilding=detail=>{
   let nightRefs=null;
   if(!far&&window.monsterBldgDetails){
     nightRefs=window.monsterBldgDetails(kit,{
-      Y,CORNER,DOME_POS,VENT_POS,bayCanopySlots,laundrySlots,
-      creamWall,whiteWall,kingWhite,parapetCol,concreteSlab,darkConcrete,
-      ventMint,awningTeal,awningGreen,aluFrame,darkMetal,rustMetal,canopyMetal,
+      Y,CORNER,DOME_POS,VENT_POS,bayCanopySlots,laundrySlots,isViewer,ymSlopeY,
+      kingWhite,parapetCol,concreteSlab,darkConcrete,podiumStucco,
+      ventMint,awningTeal,awningGreen,aluFrame,darkMetal,rustMetal,canopyMetal,canopyGreen,
       steelPipe,acBoxMat,eastRedSign,curbMat,shopGlass,innerDark,shopGlow,
-      arabicaWhite,arcadeLight,nightWarm,nightCool,nightSoft
+      arabicaWhite,arcadeCeil,arcadeLight,nightWarm,nightCool,nightSoft,winNiche,winDayA,
+      zebraYellow,roadWhite,GLSL_NOISE,LOCAL_N
     });
   }
 
-  // Dynamic view hook: dims sky reflection & lights up warm/cool apartment windows & courtyard shops at night!
   root.userData.setPreviewView=viewId=>{
     const isNight=(viewId==="night");
-    hk.strength.value=isNight?0.12:1.0;
-    nightWarm.emissiveIntensity=isNight?1.35:0.0;
-    nightCool.emissiveIntensity=isNight?1.15:0.0;
-    nightSoft.emissiveIntensity=isNight?1.05:0.0;
-    shopGlow.emissiveIntensity=isNight?1.45:0.52;
-    arabicaWhite.emissiveIntensity=isNight?1.10:0.22;
-    arcadeLight.emissiveIntensity=isNight?1.60:0.85;
+    hk.strength.value=isNight?0.10:1.0;
+    nightWarm.emissiveIntensity=isNight?1.55:0.42;
+    nightCool.emissiveIntensity=isNight?1.35:0.36;
+    nightSoft.emissiveIntensity=isNight?1.30:0.38;
+    nightWarmSide.emissiveIntensity=isNight?1.55:0.42;
+    nightCoolSide.emissiveIntensity=isNight?1.35:0.36;
+    nightSoftSide.emissiveIntensity=isNight?1.30:0.38;
+    shopGlow.emissiveIntensity=isNight?1.45:0.45;
+    arabicaWhite.emissiveIntensity=isNight?1.10:0.16;
+    arcadeLight.emissiveIntensity=isNight?1.65:0.85;
     if(nightRefs&&nightRefs.setNight) nightRefs.setNight(isNight);
   };
 
   // =========================================================================
-  // 9. CAMERA VIEWS (matching landmark.json views list)
+  // 9. CAMERA VIEWS (matching landmark.json views list + Round 2 photo angles!)
   // =========================================================================
   return done({
-    orbit:     {target:[4,27,2],       theta:0.46,  phi:1.04, span:126, frameWidth:152},
-    courtyard: {target:[25.4,43.0,0.0],theta:0.0,   phi:2.64, distance:44.0, fieldOfView:76,
-                note:"益昌大廈與益發大廈東中庭仰望 · 十九層彩色凸窗峽谷"},
-    podium:    {target:[25.4,9.5,14.0],theta:-0.01, phi:1.68, distance:44.5, fieldOfView:58,
-                note:"益昌大廈架高混凝土中庭平台、通風井、% Arabica、商舖斜簷篷與南端入庭階梯"},
-    kingsrd:   {target:[4.0,25.0,-38.0],theta:2.82, phi:1.46, distance:84.0, fieldOfView:52,
-                note:"英皇道北向弧形正立面與電車路軌 · 益發大廈、福昌樓及海景樓"},
-    corner:    {target:[48.5,8.2,-29.8],theta:2.35, phi:1.45, distance:26.0, fieldOfView:48,
-                note:"英皇道與祐民街交界益發大廈弧形轉角 · 東匯坊 3D 招牌"},
-    montane:   {target:[-10.4,8.5,2.0],theta:0.01,  phi:1.66, distance:45.0, fieldOfView:58,
-                note:"海山樓與益昌大廈西庭院 · 管理處入口大堂及風化粉彩凸窗"},
-    roofs:     {target:[2.0,55.0,-2.0],theta:0.28,  phi:0.42, span:134, frameWidth:156},
-    night:     {target:[25.4,42.0,2.0],theta:0.0,   phi:2.62, distance:43.0, fieldOfView:76,
-                lightScale:[0.22,0.28,0.18], exposure:1.28,
-                note:"怪獸大廈東中庭萬家燈火夜景 · 暖黃與冷白住戶窗光"}
+    orbit:         {target:[4,27,2],          theta:0.46,  phi:1.04, span:126, frameWidth:152},
+    courtyard:     {target:[25.4,43.0,0.0],   theta:0.0,   phi:2.64, distance:44.0, fieldOfView:76,
+                    note:"益昌大廈與益發大廈東中庭仰望 · 十九層風化彩色凸窗與鐵窗花籠峽谷"},
+    podium:        {target:[25.4,3.4,24.0],   theta:0.05,  phi:1.61, distance:23.0, fieldOfView:62,
+                    note:"益昌大廈架高污舊細格水泥磚平台、2020白籠剝落通風井、% Arabica、暖光商舖斜簷篷與熱帶綠植"},
+    stairs:        {target:[25.4,13.6,16.0],  theta:0.0,   phi:1.835,distance:46.2, fieldOfView:68,
+                    note:"東中庭南端八級舊化混凝土階梯、不鏽鋼管欄杆扶手與兩翼彩色凸窗"},
+    kingsrd:       {target:[4.0,25.0,-38.0],  theta:2.82,  phi:1.46, distance:84.0, fieldOfView:52,
+                    note:"英皇道北向弧形正立面、連續水平層板、西端行人天橋、電車雙軌與西行城巴"},
+    corner:        {target:[48.5,7.8,-29.8],  theta:2.35,  phi:1.47, distance:26.5, fieldOfView:50,
+                    note:"英皇道與祐民街交界益發大廈弧形轉角 · 東匯坊瘦高3D招牌、深凹商場入口與伸出街招"},
+    montane:       {target:[-10.4,43.0,-4.0], theta:0.0,   phi:2.64, distance:44.0, fieldOfView:76,
+                    note:"海山樓與海景樓西庭院仰望 · 暖米灰風化混凝土凸窗與密集冷氣花籠"},
+    "lobby-montane":{target:[-12.4,2.75,-21.5],theta:pi-0.01,phi:1.58,distance:13.2, fieldOfView:66,
+                    note:"海山樓半開放穿堂大堂 · 左側暖光管理處、米啡光面磚柱、水磨石菱格地與條紋天花圓燈"},
+    "lobby-yickfat":{target:[24.6,2.6,-28.0], theta:0.02,  phi:1.56, distance:11.0, fieldOfView:64,
+                    note:"益發大廈穿堂走廊 · 高光澤啡磚牆、拉絲不鏽鋼信箱陣、淺灰花崗岩地磚與鰂魚涌寵物診所"},
+    roofs:         {target:[2.0,55.0,-2.0],   theta:0.28,  phi:0.42, span:134, frameWidth:156},
+    night:         {target:[25.4,42.0,2.0],   theta:0.0,   phi:2.62, distance:43.0, fieldOfView:76,
+                    lightScale:[0.16,0.20,0.14], exposure:1.25,
+                    note:"怪獸大廈東中庭萬家燈火夜景 · 暖黃與冷白住戶窗光"}
   });
 };

@@ -222,7 +222,6 @@ for (let i = 0; i < 96; i++) {
     };
     if (shared.lettering) { const q = shared.lettering(0.185, { color: 0x3b2c1c, depth: 0.045 }); q.position.set(0.25, 0.84, 0.482); g.add(q); }
     else glowMat = sign("The Henderson", 1024, 192, 142, 1.95, 0.25, 0.93, ["#d99a48", "#3b2c1c"]);
-    { const q = new T.MeshStandardMaterial({ map: hk.canvas(512, 160, c => { c.clearRect(0, 0, 512, 160); c.fillStyle = "rgba(66,63,60,.85)"; c.textAlign = "center"; c.font = "400 34px 'PingFang TC', sans-serif"; c.fillText("公眾休憩空間 開放時間", 256, 56); c.font = "400 26px 'Avenir Next', Arial, sans-serif"; c.fillText("Public open space, opening hours", 256, 104); }), transparent: true, depthWrite: false, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 }); mk(new T.PlaneGeometry(0.72, 0.225).translate(3.4, 0.76, 0.364), q, false); }
     mk(new T.BoxGeometry(2.05, 0.016, 0.02).translate(0.25, 0.755, 0.495), m.bronze, false);
     sign("2 Murray Road 美利道", 1024, 128, 82, 1.35, 0.25, 0.62, ["#6b5138", "#4a3b2b"]);
     g.updateMatrix(); const w = (x, z) => { const v = V(x, 0, z).applyMatrix4(g.matrix); return [v.x, v.z]; };

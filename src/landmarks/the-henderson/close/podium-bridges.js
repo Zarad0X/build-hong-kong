@@ -187,7 +187,15 @@ window.buildTheHendersonBridges = function(ctx) {
   for (const x of [-19.2, -17.9, -16.6, -15.3]) put(box(0.05, 3.3, 0.04, x, 1.7, 17.815), m.dark);
   put(box(0.03, 1.1, 0.05, -16.72, 1.25, 17.86), m.bronze); put(box(0.03, 1.1, 0.05, -16.48, 1.25, 17.86), m.bronze);
   many(new T.BoxGeometry(0.75, 0.02, 0.09), m.glow, [[-18.6, 4.49, 18.6], [-15.6, 4.49, 18.6]]);
-  const board = lettering("The Henderson", 512, 1024, 44, "#ece6d8", (c, w) => { c.clearRect(0, 0, w, 400); c.font = "400 30px 'PingFang TC', sans-serif"; ["停車場  Car Park", "寫字樓大堂  Office Lobby", "行人天橋  Footbridge"].forEach((t, i) => { c.fillText(t, w / 2, 660 + i * 92); }); });
+  // The directory as photographed on 2025-05-14.
+  const board = lettering("", 512, 1024, 44, "#ece6d8", (c, w) => {
+    c.fillStyle = c.strokeStyle = "rgba(236,230,216,.45)"; c.lineWidth = 3; c.beginPath(); c.moveTo(40, 40); c.lineTo(380, 40); c.quadraticCurveTo(480, 60, 480, 190); c.lineTo(480, 1010); c.stroke();
+    c.font = "400 54px 'Avenir Next', Arial, sans-serif"; c.fillText("The Henderson", w / 2, 170); c.fillRect(80, 226, w - 160, 2);
+    [["5", "餐飲", "Food & Beverage"], ["3", "辦公大堂", "Office Lobby"], ["1", "行人天橋", "Pedestrian Footbridge"]].forEach(([n, zh, en], i) => {
+      const y = 330 + i * 230; c.fillStyle = "rgba(236,230,216,.45)"; c.font = "400 38px 'Avenir Next', Arial, sans-serif"; c.fillText(n, w / 2, y);
+      c.fillStyle = "#ece6d8"; c.font = "500 38px 'PingFang TC', sans-serif"; c.fillText(zh, w / 2, y + 74); c.font = "400 34px 'Avenir Next', Arial, sans-serif"; c.fillText(en, w / 2, y + 122);
+    });
+  });
   const boardMesh = new T.Mesh(new T.PlaneGeometry(1.1, 2.2), new T.MeshBasicMaterial({ map: board, transparent: true, depthWrite: false })); boardMesh.position.set(-18.55, 1.6, 17.86); podium.add(boardMesh);
   // Small champagne discs in diagonal rows, two on each silver bar, close below the belly (2025-05-14).
   {

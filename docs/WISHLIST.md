@@ -33,7 +33,7 @@ Do not edit this list in a landmark pull request; the maintainer prunes it after
 
 So that two people do not build the same place. Check the [open pull requests](https://github.com/Zarad0X/build-hong-kong/pulls) for the current state.
 
-**Central, Admiralty and the Peak side** · 蘭桂坊 · 中環至半山自動扶梯 · 文武廟 · 元創方 · 政府總部及立法會 · 茶具文物館 · 山頂纜車中環總站 · 恒基兆業大廈 · 香港美利酒店 · 中環天星碼頭 · 傲璇 · 景賢里
+**Central, Admiralty and the Peak side** · 蘭桂坊 · 中環至半山自動扶梯 · 文武廟 · 元創方 · 政府總部及立法會 · 茶具文物館 · 山頂纜車中環總站 · 香港美利酒店 · 中環天星碼頭 · 傲璇 · 景賢里
 
 **Wan Chai, Causeway Bay and the east** · 舊灣仔郵政局 · 藍屋建築群 · 利東街 · 跑馬地馬場 · 香港中央圖書館 · 香港大球場 · 銅鑼灣崇光百貨 · 勵德邨 · 益昌大廈 · 時代廣場 · 春秧街電車街市
 

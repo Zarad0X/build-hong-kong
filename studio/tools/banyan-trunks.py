@@ -11,8 +11,9 @@ inside, one voxel remesh to fuse them, smoothing, a cut at ground level and a de
 close-model budget. Ambient occlusion is ray-cast per vertex in Blender and shipped as one byte
 per vertex, so furrows and the underside of limbs are dark in the browser without baking UVs.
 
-Each variant records sockets, the open ends of its limbs (position, direction, radius in
-metres), where the generator continues the limbs into the crown. Local metres, base centre at
+Each variant records sockets (position, direction, radius in metres), where the generator
+continues the limbs into the crown; they are measured on the fused mesh, so the branch grown
+there matches the limb's real cross-section. Local metres, base centre at
 the origin. Written in Three.js axes (Blender X, Z, -Y). Original geometry; no reference
 photograph or third-party mesh is used.
 """
@@ -55,7 +56,7 @@ def curve_object(name, paths):
     data.bevel_depth = 1
     data.bevel_resolution = 3
     data.resolution_u = 5
-    data.use_fill_caps = True
+    data.use_fill_caps = True  # closed ends for the voxel remesh; ends taper, so caps are tiny
     for path in paths:
         spline = data.splines.new("NURBS")
         spline.points.add(len(path) - 1)
@@ -105,26 +106,30 @@ def build(v):
             pts.append((Vector((math.cos(a) * d, math.sin(a) * d, z)) + axis(0), r_i * rr * 1.3))
         # Buttress: the strand climbs steeply out of the root flare into the trunk.
         a = th
-        pts.append((Vector((math.cos(a) * R * 1.12, math.sin(a) * R * 1.12, .42)) + axis(.42), r_i * 1.15))
+        pts.append((Vector((math.cos(a) * R * 1.12, math.sin(a) * R * 1.12, 0)) + axis(.42), r_i * 1.15))
         for z in (.9, 1.5, 2.1):
             if z > F - .35:
                 break
             a = th + v["twist"] * z
             wob = 1 + .06 * math.sin(z * 3.1 + i * 1.7)
-            pts.append((Vector((math.cos(a) * ri * wob, math.sin(a) * ri * wob, z)) + axis(z), r_i * (1 - .06 * z)))
+            pts.append((Vector((math.cos(a) * ri * wob, math.sin(a) * ri * wob, 0)) + axis(z), r_i * (1 - .06 * z)))
         # Into the limb: the strand joins the limb's bundle and runs out along it.
+        # Leaning out toward its limb from below the fork, so the trunk widens into the limbs
+        # with no shoulder where the strands turn.
         a = th_f
-        start = axis(F) + Vector((math.cos(a), math.sin(a), 0)) * ri * .85
+        flat = Vector((limb["dir"].x, limb["dir"].y, 0)).normalized()
+        start = axis(F - .25) + Vector((math.cos(a), math.sin(a), 0)) * ri * .75 + flat * R * .25
         pts.append((start, r_i * .9))
         k = len(limb["strands"]) - 1
         off_a = TAU * k / 6 + rnd.uniform(-.3, .3)
         side = limb["dir"].cross(Vector((0, 0, 1))).normalized()
         up = side.cross(limb["dir"]).normalized()
-        for s in (.45, .95):
+        # The strands gather round the limb's core and sink into it before the socket, so the
+        # limb leaves the trunk as one bundle and ends as one round branch.
+        for s, spread, rr in ((.3, R * .32, .82), (.6, R * .18, .62), (.9, R * .06, .42)):
             base = axis(F) + limb["dir"] * (s * limb["length"]) + Vector((0, 0, .15 * s))
-            spread = R * .55 * (1 - s * .6)
             p = base + (side * math.cos(off_a) + up * math.sin(off_a)) * spread
-            pts.append((p, r_i * (.85 - .35 * s)))
+            pts.append((p, r_i * rr))
         paths.append(pts)
 
     # Wrapping roots: thinner strands that climbed the trunk the other way round and fused on
@@ -138,7 +143,11 @@ def build(v):
         for z in [.25 + j * (top - .25) / 4 for j in range(5)]:
             a = th + tw * z
             rad = R * (.95 + .1 * math.sin(z * 4 + k)) * (1.35 if z < .4 else 1)
-            pts.append((Vector((math.cos(a) * rad, math.sin(a) * rad, z)) + axis(z), r_w))
+            pts.append((Vector((math.cos(a) * rad, math.sin(a) * rad, 0)) + axis(z), r_w))
+        # The top sinks into the trunk and thins away, as a fused root does: no end to see.
+        for dz, k_r, k_w in ((.2, .72, .55), (.34, .5, .18)):
+            a = th + tw * (top + dz)
+            pts.append((Vector((math.cos(a) * R * k_r, math.sin(a) * R * k_r, 0)) + axis(top + dz), r_w * k_w))
         paths.append(pts)
 
     # Each limb: a core along its axis, which the strands wrap; its end is the socket.
@@ -146,15 +155,22 @@ def build(v):
         n = max(1, len(L["strands"]))
         lr = rs * math.sqrt(n) * .95
         end = axis(F) + L["dir"] * L["length"] + Vector((0, 0, .15))
-        paths.append([(axis(F - .5), lr * 1.2), (axis(F) + L["dir"] * .3, lr * 1.1),
+        # The core closes in a short round end just past the socket. The socket itself is
+        # placed and sized after the remesh, from the real cross-section of the fused limb.
+        # Its base is as wide as the bundle where the strands turn, a shoulder that fills the
+        # bend, so from any side the trunk swells into the limb instead of showing strand ends.
+        flat = Vector((L["dir"].x, L["dir"].y, 0)).normalized()
+        paths.append([(axis(F - .9), R * .5), (axis(F - .35) + flat * R * .3, max(lr * 1.2, R * .5)),
+                      (axis(F) + L["dir"] * (L["length"] * .2) + Vector((0, 0, .04)), max(lr * 1.1, R * .42)),
                       (axis(F) + L["dir"] * (L["length"] * .55) + Vector((0, 0, .08)), lr * .92),
-                      (end, lr * .78)])
+                      (end, lr * .78), (end + L["dir"] * .14, lr * .5), (end + L["dir"] * .24, lr * .12)])
         sockets.append((end, L["dir"], lr * .78))
 
     # Core: closes the inside of the bundle so no light shows through the furrows.
-    # It ends in a dome just above the fork, not a cut stump.
-    paths.append([(axis(-.1), R * .78), (axis(.5), R * .7), (axis(F * .5), R * .62), (axis(F - .1), R * .56),
-                  (axis(F + .3), R * .34), (axis(F + .5), R * .1)])
+    # It rises into a broad dome between the limbs, filling the crotch so the strands that
+    # turn into the limbs read as one fork, not as separate posts.
+    paths.append([(axis(-.1), R * .78), (axis(.5), R * .7), (axis(F * .5), R * .62), (axis(F - .3), R * .6),
+                  (axis(F + .15), R * .5), (axis(F + .45), R * .32), (axis(F + .62), R * .1)])
 
     # Free pillar roots: aerial roots that reached the ground away from the trunk and thickened,
     # rising to fuse with a limb.
@@ -229,6 +245,32 @@ def build(v):
                 hit += .6  # the ground closes the view downward
         ao.append(1 - hit / len(dirs))
     bm.free()
+
+    # Sockets measured on the fused mesh: 0.45 m back from each limb's end, rays across the
+    # limb find its real outline; the socket goes to the outline's centre with the radius
+    # that just covers it, so the branch the generator grows there wraps the limb's end.
+    measured = []
+    for end, d, r0 in sockets:
+        side = d.cross(Vector((0, 0, 1))).normalized()
+        up = side.cross(d).normalized()
+        m = end - d * .45
+        hits = []
+        for k in range(16):
+            a = TAU * k / 16
+            w = side * math.cos(a) + up * math.sin(a)
+            # From outside inward, so the first hit is the outer skin.
+            o = m + w * 1.6
+            loc = tree.ray_cast(o, -w, 1.6)[0]
+            if loc is not None:
+                hits.append(loc)
+        if len(hits) < 8:
+            measured.append((m, d, r0))
+            continue
+        c = sum(hits, Vector()) / len(hits)
+        c = m + (c - m) - d * (c - m).dot(d)
+        dist = sorted((h - c - d * (h - c).dot(d)).length for h in hits)
+        measured.append((c, d, dist[int(len(dist) * .8)]))
+    sockets = measured
 
     tris = [t.vertices[:] for t in final.loop_triangles]
     verts = [vv.co.copy() for vv in final.vertices]

@@ -33,6 +33,18 @@ function fingerprint(group){
   return `${count}:${sum.toFixed(4)}:${looks.join(",")}`;
 }
 
+test("tubes face outward, so a front-side material shows their near wall",async()=>{
+  const ctx=await atlasContext();
+  await ctx.HK_LOADER.loadProps(["tree"],"close");
+  const {T,builder,tube}=ctx.HK_PROPS.lib,b=builder();
+  tube(b,[new T.Vector3(0,0,0),new T.Vector3(1,0,0),new T.Vector3(2,0,0)],()=>.5,8,()=>[1,1,1]);
+  const g=b.geometry(),pos=g.attributes.position,index=g.index.array;
+  const p=[0,1,2].map(k=>new T.Vector3().fromBufferAttribute(pos,index[k]));
+  const n=new T.Vector3().crossVectors(p[1].clone().sub(p[0]),p[2].clone().sub(p[0]));
+  const centre=p[0].clone().add(p[1]).add(p[2]).multiplyScalar(1/3),out=new T.Vector3(0,centre.y,centre.z);
+  assert(n.dot(out)>0,"the first face of a tube points away from its axis");
+});
+
 test("props are deterministic per seed and differ between seeds",async()=>{
   const ctx=await propsContext(),P=ctx.HK_PROPS;
   for(const make of [(seed,d)=>P.tree({species:"banyan",seed},d),(seed,d)=>P.bus({seed},d)]){
@@ -104,6 +116,29 @@ test("the banyan trunks from Blender decode, sit on the ground and carry their l
     let minY=Infinity;for(let i=1;i<pos.length;i+=3)minY=Math.min(minY,pos[i]);
     assert(minY>=-80&&minY<=0,`${entry.name}: the cut at the ground is at ${minY} mm`);
     assert(entry.sockets.length>=3&&entry.sockets.every(s=>s.length===7&&s[1]>entry.fork-.5&&s[6]>0),`${entry.name}: limb sockets above the fork`);
+    // The trunk's top is the fork's dome: round its middle, the highest point in each of 12
+    // directions stays under a metre above the fork for most directions. Strands climbing
+    // past the fork and turning back would stand there as a ring of posts.
+    const ring=new Array(12).fill(0);
+    for(let i=0;i<n;i++){
+      const x=pos[i*3]/1000,y=pos[i*3+1]/1000,z=pos[i*3+2]/1000,h=Math.hypot(x,z);
+      if(h<entry.radius*.3||h>entry.radius*.8)continue;
+      const k=Math.floor((Math.atan2(z,x)+Math.PI)/(2*Math.PI)*12)%12;ring[k]=Math.max(ring[k],y);
+    }
+    const median=ring.sort((a,b)=>a-b)[6];
+    assert(median<entry.fork+.9,`${entry.name}: round the trunk's top the strands reach ${median.toFixed(2)} m, the fork is at ${entry.fork} m`);
+    // Each socket is measured on the mesh: what lies beyond it is within its radius, so the
+    // branch grown there wraps the end of the limb.
+    for(const s of entry.sockets){
+      let worst=0;
+      for(let i=0;i<n;i++){
+        const v=[pos[i*3]/1000-s[0],pos[i*3+1]/1000-s[1],pos[i*3+2]/1000-s[2]],t=v[0]*s[3]+v[1]*s[4]+v[2]*s[5];
+        if(t<.02)continue;
+        const perp=Math.hypot(v[0]-t*s[3],v[1]-t*s[4],v[2]-t*s[5]);
+        if(perp<s[6]*2)worst=Math.max(worst,perp-s[6]);
+      }
+      assert(worst<.02,`${entry.name}: the limb end beyond a socket sticks out ${worst.toFixed(3)} m`);
+    }
   }
   // Every seed picks a trunk, scales it and continues its limbs: the trunk is in the model.
   const names=new Set();

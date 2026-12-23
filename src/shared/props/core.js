@@ -121,7 +121,8 @@ window.HK_PROPS.lib=window.HK_PROPS.lib||(()=>{
     }
     for(let i=0;i<n-1;i++)for(let j=0;j<sides;j++){
       const a=first+i*(sides+1)+j,c=a+sides+1;
-      b.tri(a,c,a+1);b.tri(a+1,c,c+1);
+      // Wound so the faces look outward: a front-side material shows the near wall.
+      b.tri(a,a+1,c);b.tri(a+1,c+1,c);
     }
   }
   const bezier=(a,c,d,steps)=>Array.from({length:steps+1},(_,i)=>{

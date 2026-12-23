@@ -146,49 +146,81 @@ window.HK_PROPS=window.HK_PROPS||{};
     }
     return out;
   }
+  // Detail tile, 1 m across and 2 m up (2 mm a pixel): broad folds, fine vertical wrinkles a
+  // centimetre apart and raised horizontal lenticels in the height (alpha); a near-neutral grey
+  // in colour, which the mottle below and the vertex colours tint.
   function barkTexture(){
-    return dataTexture("banyan-bark-v3",512,1024,(d,W,H)=>{
-      const r=rng("banyan-bark-v3");
-      // Folds: long vertical ridges (many cells across, few down), wandering a little.
-      const f1=gridNoise(W,H,10,2,"bark-f1"),f2=gridNoise(W,H,24,4,"bark-f2"),f3=gridNoise(W,H,64,12,"bark-f3");
-      const t1=gridNoise(W,H,3,4,"bark-t1"),t2=gridNoise(W,H,14,16,"bark-t2"),st=gridNoise(W,H,12,2,"bark-st"),al=gridNoise(W,H,6,8,"bark-al");
-      // Height: the broad folds only, so the bump stays smooth when seen close.
+    return dataTexture("banyan-bark-v6",512,1024,(d,W,H)=>{
+      const r=rng("banyan-bark-v6");
+      const f1=gridNoise(W,H,6,2,"bark5-f1"),f2=gridNoise(W,H,18,5,"bark5-f2");
+      const w1=gridNoise(W,H,90,7,"bark5-w1"),w2=gridNoise(W,H,180,12,"bark5-w2"),t2=gridNoise(W,H,30,40,"bark5-t2");
       const height=new Float32Array(W*H),tone=new Float32Array(W*H);
-      for(let i=0;i<W*H;i++){height[i]=f1[i]*.62+f2[i]*.28+f3[i]*.1;tone[i]=t1[i]*.5+t2[i]*.3+f3[i]*.2;}
-      // Lenticels: short pale dashes across the stem, in colour only.
-      for(let k=0;k<1400;k++){
-        const x0=Math.floor(r()*W),y0=Math.floor(r()*H),len=2+Math.floor(r()*6),lift=.12+r()*.18;
-        for(let j=0;j<len;j++){const i=y0*W+(x0+j)%W;tone[i]+=lift;}
+      for(let i=0;i<W*H;i++){
+        // Wrinkles as ridges: |noise-.5| folded, sharper in the valleys.
+        const wr=1-Math.abs(w1[i]-.5)*2,wr2=1-Math.abs(w2[i]-.5)*2;
+        height[i]=f1[i]*.42+f2[i]*.2+wr*wr*.24+wr2*.1;
+        tone[i]=t2[i]*.6+wr*.25;
+      }
+      // Lenticels: short raised pale dashes across the stem, 1-2.5 cm, a dark lip below.
+      // Placed in loose bands where a lenticel field noise is high, sizes and strength varied,
+      // so they read as scattered marks, not a printed pattern.
+      const field=gridNoise(W,H,5,14,"bark5-len");
+      for(let k=0;k<2600;k++){
+        const x0=Math.floor(r()*W),y0=Math.floor(r()*(H-3));
+        if(field[y0*W+x0]<.45+r()*.3)continue;
+        const len=3+Math.floor(Math.pow(r(),1.6)*14),lift=.06+r()*.16,slant=(r()-.5)*.25;
+        for(let j=0;j<len;j++){
+          const x=(x0+j)%W,y=Math.min(H-3,Math.max(0,Math.round(y0+slant*j))),taper=Math.sin(Math.PI*(j+.5)/len);
+          for(const [dy,h,t] of [[0,lift*taper,.25],[1,lift*.5*taper,.15],[2,-.04*taper,-.15]]){const i=(y+dy)*W+x;height[i]+=h;tone[i]+=t*taper;}
+        }
       }
       for(let i=0;i<W*H;i++){
-        const o=i*4,t=tone[i]-.5,s=Math.min(1,Math.max(0,st[i]-.45)*2.4*(.5+.5*t1[i]));
-        // Mid grey with a little warmth, mottled; folds darker; water stains run down in dark
-        // olive-grey bands; algae patches green-grey; lenticels pale.
-        let red=124+95*t,green=120+90*t,blue=108+80*t;
-        const fur=Math.min(1,Math.max(0,(.55-height[i])*2.2));
-        red*=1-.45*fur;green*=1-.43*fur;blue*=1-.4*fur;
-        red+=(58-red)*s*.6;green+=(60-green)*s*.6;blue+=(50-blue)*s*.6;
-        const alga=Math.min(1,Math.max(0,al[i]-.55)*3);
-        red+=(86-red)*alga*.6;green+=(98-green)*alga*.6;blue+=(64-blue)*alga*.6;
-        d[o]=red;d[o+1]=green;d[o+2]=blue;
-        d[o+3]=Math.min(255,height[i]*255);
+        const o=i*4,t=tone[i]-.5,fur=Math.min(1,Math.max(0,(.5-height[i])*2.4));
+        const k=(1+.32*t)*(1-.4*fur);
+        d[o]=Math.min(255,150*k);d[o+1]=Math.min(255,146*k);d[o+2]=Math.min(255,136*k);
+        d[o+3]=Math.min(255,Math.max(0,height[i]*255));
+      }
+    });
+  }
+  // Mottle, sampled at about 3.5 m a tile: grey-white and grey-brown patches, olive algae and
+  // pale lichen spots, as seen on old trunks in Kowloon Park.
+  function barkMottle(){
+    return dataTexture("banyan-mottle-v3",256,256,(d,W,H)=>{
+      const r=rng("banyan-mottle-v3");
+      const a=gridNoise(W,H,4,4,"m-a"),b=gridNoise(W,H,11,9,"m-b"),c=gridNoise(W,H,7,16,"m-c"),e=gridNoise(W,H,23,23,"m-e");
+      const light=[190,188,180],brown=[118,108,96],olive=[118,120,74];
+      for(let i=0;i<W*H;i++){
+        const m=Math.min(1,Math.max(0,(a[i]*.6+b[i]*.4-.28)*1.4));
+        let col=light.map((v,j)=>v+(brown[j]-v)*m);
+        const al=Math.min(1,Math.max(0,(c[i]-.6)*3.5));
+        col=col.map((v,j)=>v+(olive[j]-v)*al*.45);
+        const sp=Math.min(1,Math.max(0,(e[i]-.84)*6))*.22;
+        col=col.map((v,j)=>v+(206-v)*sp);
+        d[i*4]=col[0];d[i*4+1]=col[1];d[i*4+2]=col[2];d[i*4+3]=255;
+      }
+      for(let k=0;k<110;k++){
+        const x=Math.floor(r()*W),y=Math.floor(r()*H),rad=1+r()*2;
+        for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){
+          if(Math.hypot(dx,dy)>rad)continue;
+          const i=(((y+dy+H)%H)*W+((x+dx+W)%W))*4;d[i]=Math.min(255,d[i]+22);d[i+1]=Math.min(255,d[i+1]+23);d[i+2]=Math.min(255,d[i+2]+20);
+        }
       }
     });
   }
   // Hanging root curtains: bundles of fine strands, thicker and rusty near the tips.
   function rootTexture(){
-    return dataTexture("banyan-roots-v4",256,1024,(d,W,H)=>{
-      const r=rng("banyan-roots-v4");
+    return dataTexture("banyan-roots-v5",256,1024,(d,W,H)=>{
+      const r=rng("banyan-roots-v5");
       for(let k=0;k<54;k++){
         const x0=r()*W,y0=Math.floor(r()*H*.18),end=y0+(H-y0)*(.3+r()*.7),w=.6+r()*1.8,sway=(r()-.5)*18,phase=r()*9;
-        const base=[120+r()*30,84+r()*18,60+r()*12];
+        const base=[92+r()*24,78+r()*16,64+r()*12];
         for(let y=y0;y<end;y++){
           const t=(y-y0)/(end-y0),x=x0+Math.sin(y*.01+phase)*sway*t,ww=w*(1-.35*t);
           const tip=Math.max(0,(t-.8)/.2);
           for(let dx=-Math.ceil(ww);dx<=ww;dx++){
             const xi=Math.round(x+dx);if(xi<0||xi>=W)continue;
             const o=(y*W+xi)*4,sh=1-.35*Math.abs(dx)/Math.max(ww,1);
-            d[o]=Math.min(255,(base[0]+55*tip)*sh);d[o+1]=Math.min(255,(base[1]+30*tip)*sh);d[o+2]=Math.min(255,(base[2]+12*tip)*sh);d[o+3]=255;
+            d[o]=Math.min(255,(base[0]+26*tip)*sh);d[o+1]=Math.min(255,(base[1]+16*tip)*sh);d[o+2]=Math.min(255,(base[2]+8*tip)*sh);d[o+3]=255;
           }
         }
       }
@@ -197,38 +229,46 @@ window.HK_PROPS=window.HK_PROPS||{};
 
   // Bark shader: the bark tile mapped along the three world axes (no UVs, no seams), moss on
   // upward faces low on the trunk. The folds themselves are geometry (the Blender trunk).
-  const BUMP="12.";
+  const BUMP="5.";
   function barkMaterial(){
     return once("banyan-bark-material",()=>{
-      const m=new T.MeshStandardMaterial({map:barkTexture(),roughness:.88,metalness:0,vertexColors:true});
-      m.customProgramCacheKey=()=>"hk-prop-bark-v4";
+      const m=new T.MeshStandardMaterial({map:barkTexture(),roughness:.95,metalness:0,vertexColors:true});
+      const mottle=barkMottle();
+      m.customProgramCacheKey=()=>"hk-prop-bark-v5";
       m.onBeforeCompile=s=>{
+        s.uniforms.hkMottle={value:mottle};
         s.vertexShader="varying vec3 hkP;varying vec3 hkN;varying float hkUp;\n"+s.vertexShader.replace("#include <begin_vertex>",
           "#include <begin_vertex>\nhkP=(modelMatrix*vec4(position,1.)).xyz;hkN=normalize(mat3(modelMatrix)*normal);hkUp=hkP.y-modelMatrix[3].y;");
-        s.fragmentShader="varying vec3 hkP;varying vec3 hkN;varying float hkUp;\nvec3 hkBump=vec3(0.);\n"+s.fragmentShader
+        s.fragmentShader="uniform sampler2D hkMottle;varying vec3 hkP;varying vec3 hkN;varying float hkUp;\nvec3 hkBump=vec3(0.);\n"+s.fragmentShader
           .replace("#include <map_fragment>",`
             vec3 hkW=pow(abs(normalize(hkN)),vec3(4.));hkW/=hkW.x+hkW.y+hkW.z;
-            vec2 hkS=vec2(.5,.25);
-            vec4 hkX=texture2D(map,hkP.zy*hkS),hkY=texture2D(map,hkP.xz*vec2(.5,.5)),hkZ=texture2D(map,hkP.xy*hkS);
+            // Detail tile: 1 m across, 2 m up.
+            vec2 hkS=vec2(1.,.5);
+            vec2 ux=hkP.zy*hkS,uy=hkP.xz,uz=hkP.xy*hkS;
+            vec4 hkX=texture2D(map,ux),hkY=texture2D(map,uy),hkZ=texture2D(map,uz);
             vec4 hkT=hkX*hkW.x+hkY*hkW.y+hkZ*hkW.z;
+            // Mottle: 3.5 m patches, same three projections.
+            vec3 hkM=texture2D(hkMottle,hkP.zy*.29).rgb*hkW.x+texture2D(hkMottle,hkP.xz*.29).rgb*hkW.y+texture2D(hkMottle,hkP.xy*.29).rgb*hkW.z;
+            float hkCrease=smoothstep(.7,.32,vColor.g);
             float hkMoss=smoothstep(.6,.95,normalize(hkN).y*.75+(1.-vColor.g)*.25+.3*sin(hkP.x*1.7+hkP.z*1.3)*sin(hkP.y*2.3))
               *smoothstep(4.5,1.,hkUp);
-            diffuseColor.rgb*=hkT.rgb;
-            // Bump from the bark's height (alpha), differenced in texture space on each of the
-            // three projections and turned into a world-space tilt of the normal.
+            diffuseColor.rgb*=hkT.rgb*hkM*1.75;
+            diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.36,.37,.15)*vColor.g,hkMoss*.42);
+            // Bump: the height differenced in texture space on each projection, as a world tilt.
+            // In the creases where buttresses and strands meet, add the horizontal folds of
+            // skin pushed together.
             {
               float e=1./512.;
-              vec2 ux=hkP.zy*hkS,uz=hkP.xy*hkS;
-              float hx=hkX.a,hz=hkZ.a;
-              vec2 gx=vec2(texture2D(map,ux+vec2(e,0.)).a-hx,texture2D(map,ux+vec2(0.,e)).a-hx);
-              vec2 gz=vec2(texture2D(map,uz+vec2(e,0.)).a-hz,texture2D(map,uz+vec2(0.,e)).a-hz);
+              vec2 gx=vec2(texture2D(map,ux+vec2(e,0.)).a-hkX.a,texture2D(map,ux+vec2(0.,e)).a-hkX.a);
+              vec2 gz=vec2(texture2D(map,uz+vec2(e,0.)).a-hkZ.a,texture2D(map,uz+vec2(0.,e)).a-hkZ.a);
               vec3 tilt=hkW.x*vec3(0.,gx.y,gx.x)+hkW.z*vec3(gz.x,gz.y,0.);
+              float phase=hkUp*38.+4.*sin(hkP.x*5.+hkP.z*4.);
+              tilt.y+=hkCrease*.022*sin(phase);
               hkBump=tilt*${BUMP};
-            }
-            diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.3,.33,.17)*vColor.g,hkMoss*.5);`)
+              diffuseColor.rgb*=1.-hkCrease*.12*(.5+.5*cos(phase));
+            }`)
           .replace("#include <normal_fragment_maps>",`#include <normal_fragment_maps>
             normal=normalize(normal-(viewMatrix*vec4(hkBump,0.)).xyz);`);
-
       };
       return m;
     });
@@ -401,69 +441,140 @@ window.HK_PROPS=window.HK_PROPS||{};
     const clear=girth*1.9;
     const offTrunk=q=>Math.hypot(q.x-lx*q.y,q.z-lz*q.y)>clear;
     const bark=builder();
+    // A piece of wood along `pts`, radius ra at the start to rb at the end, closed by a short
+    // short rounded tip so no open end or flat cut shows from any side.
+    function wood(pts,ra,rb,sides,shade,flute=0,hold=0){
+      const n=pts.length,last=pts[n-1],dir=new T.Vector3().subVectors(last,pts[n-2]).normalize();
+      const all=[...pts,last.clone().addScaledVector(dir,rb*.45),last.clone().addScaledVector(dir,rb*.8)];
+      const f=r()*TAU;
+      tube(bark,all,(k,an)=>{
+        const i=Math.round(k*(all.length-1));
+        const base=i<n?(i<hold?ra*(.9+.1*i/hold):mix(ra,rb,Math.pow(Math.max(0,(i-hold)/Math.max(1,n-1-hold)),.85))):rb*(i===n?.78:.2);
+        return base*(1+flute*(.07*Math.cos(an*4+f)+.04*Math.cos(an*7)));
+      },sides,(q,t)=>barkCol(q,shade*(1-.12*t)),{uRepeat:1,vScale:2});
+      return all;
+    }
+    // Keeps a path heading out along `d` for its first part: a limb never folds back on itself.
+    function heading(from,d,to,keepOut=.4){
+      const v=new T.Vector3().subVectors(to,from),len=v.length();
+      if(v.dot(d)<keepOut*len)v.lerp(d.clone().multiplyScalar(len),.6).setLength(len);
+      return from.clone().add(v);
+    }
+
+    // Every clump belongs to the limb whose direction is nearest its own.
+    const groups=sockets.map(()=>[]);
+    for(const cl of clumps){
+      const a=Math.atan2(cl.c.z-crownCentre.z,cl.c.x-crownCentre.x);
+      let best=0,bestDelta=Infinity;
+      sockets.forEach((s,k)=>{let d=Math.abs(((a-Math.atan2(s.d.z,s.d.x))%TAU+TAU)%TAU);d=Math.min(d,TAU-d);if(d<bestDelta){bestDelta=d;best=k;}});
+      groups[best].push(cl);cl.tips=[];
+    }
+    // Limbs: from inside the Blender stub (which tapers to a point beyond its socket) on along
+    // the stub's own direction, then splitting into two or three boughs, a branch to every
+    // clump, and twigs inside each clump. Each level thinner than the one it grows from.
     const limbEnds=[];
     for(const [k,s] of sockets.entries()){
-      const az=Math.atan2(s.d.z,s.d.x);
-      const members=clumps.filter(cl=>{
-        const d=Math.atan2(cl.c.z-crownCentre.z,cl.c.x-crownCentre.x);
-        let delta=Math.abs(((d-az)%TAU+TAU)%TAU);delta=Math.min(delta,TAU-delta);
-        return delta<=Math.PI/sockets.length+.12;
-      });
+      const members=groups[k];
       const target=members.length?members.reduce((v,cl)=>v.add(cl.c),new T.Vector3()).multiplyScalar(1/members.length)
         :s.p.clone().addScaledVector(s.d,R*.5);
-      const start=s.p.clone().addScaledVector(s.d,-.35*girth);
-      const end=new T.Vector3(mix(s.p.x,target.x,.75),Math.min(target.y-.6,mix(s.p.y,crownBase+(crownTop-crownBase)*.3,.8)),mix(s.p.z,target.z,.75));
-      const ctrl=s.p.clone().addScaledVector(s.d,s.p.distanceTo(end)*.45);
-      const pts=wobble(bezier(start,ctrl,end,9),.1,2),r0=s.r;
-      tube(bark,pts,(t,an)=>r0*(1-t*.62)*(1+.07*Math.cos(an*4+k)+.04*Math.cos(an*7)),11,
-        (p,t)=>barkCol(p,.9-.1*t),{uRepeat:1,vScale:2});
-      limbEnds.push({pts,r:r0*.38,members});
-      for(const cl of members){
-        const from=pts[Math.min(pts.length-1,5+Math.floor(r()*5))];
-        const into=cl.c.clone().add(new T.Vector3((r()-.5)*cl.r*.4,-cl.ry*.35,(r()-.5)*cl.r*.4));
-        const mid=from.clone().lerp(into,.5).add(new T.Vector3(0,.35+r()*.4,0));
-        const rb=Math.max(.05,r0*(.22+r()*.1));
-        tube(bark,wobble(bezier(from,mid,into,8),.12),t=>rb*(1-t*.7),6,p=>barkCol(p,.62),{uRepeat:1,vScale:2});
-        // Two or three twigs fanning out inside the clump, seen through the gaps.
-        for(let j=0;j<2+Math.floor(r()*2);j++){
-          const tip=cl.c.clone().add(new T.Vector3((r()-.5)*cl.r*1.4,(r()-.3)*cl.ry*.8,(r()-.5)*cl.r*1.4));
-          tube(bark,wobble(bezier(into,into.clone().lerp(tip,.5).add(new T.Vector3(0,.2,0)),tip,4),.08),t=>rb*.45*(1-t*.75),4,p=>barkCol(p,.5),{uRepeat:1,vScale:2});
+      // The socket sits 0.45 m back from the end of the Blender limb with its measured radius:
+      // the branch starts inside it and runs straight on along the limb for that stretch, a
+      // little wider, so the limb's rounded end is inside it, then curves toward the crown.
+      const straight=.45*girth+.35;
+      const p1=s.p.clone().addScaledVector(s.d,straight);
+      const end0=heading(p1,s.d,s.p.clone().lerp(target,.58).add(new T.Vector3(0,.25,0)));
+      const reach=p1.distanceTo(end0);
+      const bend=bezier(p1,p1.clone().addScaledVector(s.d,reach*.45),end0,8);
+      const pts0=wobble([s.p.clone().addScaledVector(s.d,-.2*girth),s.p,s.p.clone().lerp(p1,.5),...bend],.14,5);
+      const r0=s.r*1.02,r0b=s.r*.62;
+      wood(pts0,r0,r0b,12,.9,1,3);
+      const limb={pts:pts0,r:r0b,members};limbEnds.push(limb);
+      if(!members.length)continue;
+      // Boughs: members split by side of the limb.
+      const axis=new T.Vector3().subVectors(end0,s.p).normalize(),side=new T.Vector3(0,1,0).cross(axis).normalize();
+      const sorted=[...members].sort((a,b)=>side.dot(a.c)-side.dot(b.c));
+      // The limb forks at its end: the boughs all leave from its last stretch, the middle one
+      // carrying straight on, so its rounded end sits inside the fork.
+      const nb=Math.min(3,Math.max(1,Math.round(members.length/3)));
+      const nE=pts0.length-1,tipDir=new T.Vector3().subVectors(pts0[nE],pts0[nE-1]).normalize();
+      for(let g=0;g<nb;g++){
+        const part=sorted.slice(Math.floor(g*sorted.length/nb),Math.floor((g+1)*sorted.length/nb));
+        if(!part.length)continue;
+        const gc=part.reduce((v,cl)=>v.add(cl.c),new T.Vector3()).multiplyScalar(1/part.length);
+        const lead=g===Math.floor(nb/2);
+        const from=pts0[lead?nE:nE-1-Math.floor(r()*2)].clone().addScaledVector(tipDir,-r0b*.3);
+        const end1=heading(from,tipDir,from.clone().lerp(gc,.62).add(new T.Vector3(0,.3,0)),lead?.5:.15);
+        const pts1=wobble(bezier(from,from.clone().addScaledVector(tipDir,from.distanceTo(end1)*.4),end1,8),.14,2);
+        const r1=r0b*(nb===1?.98:lead?.9:.72),r1b=r1*.55;
+        wood(pts1,r1,r1b,9,.82,1);
+        limbEnds.push({pts:pts1,r:r1b,members:part});
+        for(const cl of part){
+          const from2=pts1[4+Math.floor(r()*5)];
+          const into=cl.c.clone().add(new T.Vector3((r()-.5)*cl.r*.35,-cl.ry*.3,(r()-.5)*cl.r*.35));
+          const pts2=wobble(bezier(from2,from2.clone().lerp(into,.5).add(new T.Vector3(0,.3+r()*.3,0)),into,7),.12);
+          const r2=Math.max(.035,r1b*.85),r2b=Math.max(.025,r2*.5);
+          wood(pts2,r2,r2b,5,.7);
+          // Twigs fanning out to the clump's skin; the outer leaf cards hang on their tips.
+          for(let j=0;j<4+Math.floor(r()*3);j++){
+            const dir=new T.Vector3(r()*2-1,r()*1.4-.5,r()*2-1).normalize(),sk=.6+r()*.3;
+            const tip=cl.c.clone().add(new T.Vector3(dir.x*cl.r*sk,dir.y*cl.ry*sk,dir.z*cl.r*sk));
+            const from3=pts2[3+Math.floor(r()*5)];
+            wood(wobble(bezier(from3,from3.clone().lerp(tip,.5).add(new T.Vector3(0,.15,0)),tip,4),.08),r2b*.8,.009,3,.55);
+            cl.tips.push(tip);
+          }
         }
       }
     }
 
-    // Pillar roots: aerial roots that reached the ground and thickened, grey like the trunk,
-    // flared at the foot. Thin hanging roots: rusty, in bundles, ending in the air.
+    // Pillar roots: aerial roots that reached the ground and thickened. Two to four strands,
+    // apart and unequal, twisting loosely; at the top they part and join the limb at different
+    // points, at the foot they spread into root claws that sink into the ground.
     const pillars=Math.round(roots*(1+r()*4));
     for(let k=0;k<pillars;k++){
-      const limb=limbEnds[k%limbEnds.length],ok=limb.pts.filter(offTrunk);
-      if(!ok.length)continue;
-      const top=ok[Math.floor((.3+r()*.6)*(ok.length-1))];
-      const rp=.05+r()*.1,foot=new T.Vector3(top.x+(r()-.5)*.5,-.05,top.z+(r()-.5)*.5);
-      const pts=Array.from({length:9},(_,i)=>{
-        const t=i/8,w=Math.sin(t*3+k)*.08*(1-t);
-        return new T.Vector3(mix(top.x,foot.x,t)+w,mix(top.y,foot.y,t),mix(top.z,foot.z,t)-w);
-      });
-      tube(bark,pts,(t,an)=>rp*(.55+.45*t)*(1+.9*Math.pow(Math.max(0,t-.86)/.14,2))*(1+.1*Math.cos(an*3+k)),9,p=>barkCol(p,.92),{uRepeat:1,vScale:2});
+      const limb=limbEnds[k%Math.min(limbEnds.length,sockets.length)],ok=limb.pts.filter(offTrunk);
+      if(ok.length<3)continue;
+      const ti=1+Math.floor(r()*(ok.length-2)),top=ok[ti];
+      const rp=.05+r()*.08,foot=new T.Vector3(top.x+(r()-.5)*.5,-.04,top.z+(r()-.5)*.5);
+      const strands=2+Math.floor(r()*3),twist=r()*TAU,turns=.8+r()*.8;
+      for(let j=0;j<strands;j++){
+        const join=ok[Math.max(0,Math.min(ok.length-1,ti+(j%3)-1))],rj=rp*(.38+r()*.3),ph=r()*9;
+        const sep=rp*(.9+r()*.5);
+        const pts=Array.from({length:12},(_,i)=>{
+          const t=i/11,a=twist+j*TAU/strands+t*turns*TAU;
+          // Apart in the middle, closer at the foot, gathered only where they meet the limb.
+          const o=sep*Math.sin(Math.PI*Math.min(1,t*1.15+.12))*(.55+.45*t);
+          const from=join.clone().lerp(top,Math.min(1,t*3));
+          return new T.Vector3(mix(from.x,foot.x,t)+Math.cos(a)*o+Math.sin(t*3+k)*.06*(1-t),mix(join.y-limb.r*.3,foot.y+.1,t),mix(from.z,foot.z,t)+Math.sin(a)*o);
+        });
+        tube(bark,pts,(t,an)=>rj*(.6+.4*t)*(1+.18*Math.sin(t*23+ph))*(1+.12*Math.cos(an*3+j)),6,q=>barkCol(q,.88),{uRepeat:1,vScale:2});
+      }
+      for(let c=0;c<4+Math.floor(r()*3);c++){
+        const a=twist+c*TAU/5+r()*.6,reachC=.3+r()*.5;
+        const root=new T.Vector3(foot.x+Math.cos(a)*rp*.5,.3+r()*.25,foot.z+Math.sin(a)*rp*.5);
+        const knee=new T.Vector3(foot.x+Math.cos(a)*(rp+reachC*.4),.06+r()*.06,foot.z+Math.sin(a)*(rp+reachC*.4));
+        const toe=new T.Vector3(foot.x+Math.cos(a+(r()-.5)*.5)*(rp+reachC),-.05,foot.z+Math.sin(a+(r()-.5)*.5)*(rp+reachC));
+        tube(bark,bezier(root,knee,toe,5),(t,an)=>rp*(.5-.42*t)*(1+.25*Math.cos(an*2)),5,q=>barkCol(q,.86),{uRepeat:1,vScale:2,squash:.75});
+      }
     }
-    // Hanging roots: bundles of two to five, rusty brown and lighter at the tips, swaying.
+    // Hanging aerial roots: fine grey-brown strands in bundles, darker than the bark, thinning
+    // downward and parting at the tips. Each strand starts inside its limb and ends in a point.
     const hang=builder();
-    const hanging=Math.round(roots*(20+16*clamp(S/16,.6,1.5)));
+    const hanging=Math.round(roots*(18+14*clamp(S/16,.6,1.5)));
     for(let k=0;k<hanging;k++){
       const limb=limbEnds[Math.floor(r()*limbEnds.length)],ok=limb.pts.filter(offTrunk);
       if(!ok.length)continue;
-      const top=ok[Math.floor(r()*ok.length)].clone().add(new T.Vector3((r()-.5)*.2,-limb.r*.5,(r()-.5)*.2));
-      const len=Math.min(top.y-.5,.7+r()*top.y*.6),strands=2+Math.floor(r()*4),phase=r()*TAU;
+      const top=ok[Math.floor(r()*ok.length)].clone();
+      const len=Math.min(top.y-.5,.7+r()*top.y*.6),strands=4+Math.floor(r()*5),phase=r()*TAU;
       for(let j=0;j<strands;j++){
-        const o=new T.Vector3((r()-.5)*.16,0,(r()-.5)*.16),l=len*(.65+r()*.35),swing=.1+r()*.22;
-        const pts=Array.from({length:10},(_,i)=>{
-          const t=i/9,a=phase+t*5.5+j*1.3;
-          // Strands of a bundle start apart, gather, and part again near the tips.
-          const spread=.25+.75*Math.abs(t-.35);
-          return new T.Vector3(top.x+o.x*spread+Math.sin(a)*swing*t,top.y-l*t,top.z+o.z*spread+Math.cos(a*.8)*swing*t*.6);
+        const o=new T.Vector3((r()-.5)*.1,0,(r()-.5)*.1),l=len*(.6+r()*.4),swing=.06+r()*.14,splay=new T.Vector3((r()-.5)*.5,0,(r()-.5)*.5);
+        const pts=Array.from({length:8},(_,i)=>{
+          const t=i/7,a=phase+t*4+j*.9;
+          // Gathered near the top, parting toward the tips.
+          const part=Math.pow(t,2.2);
+          return new T.Vector3(top.x+o.x*(.3+t)+Math.sin(a)*swing*t+splay.x*part,top.y-limb.r*.2-l*t,top.z+o.z*(.3+t)+Math.cos(a*.8)*swing*t*.6+splay.z*part);
         });
-        const rr=.005+r()*.011,tone=.85+r()*.3;
-        tube(hang,pts,t=>rr*(1-.45*t),4,(p,t)=>[(.15+.16*t*t)*tone,(.075+.07*t*t)*tone,(.04+.03*t*t)*tone],{uRepeat:1,vScale:1});
+        const rr=.0025+r()*.0045,tone=.85+r()*.3;
+        tube(hang,pts,t=>t>.97?rr*.05:rr*(1-.75*t),3,(q,t)=>[(.078+.034*t)*tone,(.068+.026*t)*tone,(.058+.018*t)*tone],{uRepeat:1,vScale:1});
       }
     }
     const hangMesh=new T.Mesh(hang.geometry(),M.roots);hangMesh.name="prop_banyan_hanging_roots";
@@ -471,8 +582,8 @@ window.HK_PROPS=window.HK_PROPS||{};
     const barkMesh=new T.Mesh(bark.geometry(),M.bark);barkMesh.name="prop_banyan_wood";
     group.add(barkMesh);
 
-    // Crown: each clump a cloud of crossing leaf sprays, denser at the clump's skin, with a
-    // few large dark cards inside so the sky does not show through the middle.
+    // Crown: each clump a cloud of crossing leaf sprays. The outer cards hang on the twig tips
+    // of their clump, so none floats free of the wood; a few large dark cards fill the inside.
     const leaves=builder();
     const dirv=new T.Vector3(),u=new T.Vector3(),w=new T.Vector3(),nrm=new T.Vector3(),p=new T.Vector3(),out=new T.Vector3(),tmp=new T.Vector3();
     const cells=ATLAS.cols*ATLAS.rows;
@@ -483,11 +594,18 @@ window.HK_PROPS=window.HK_PROPS||{};
     for(const cl of clumps){
       const cards=Math.round(want(cl)*thin);
       for(let k=0;k<cards;k++){
-        const inner=k<cards*.12;
-        dirv.set(r()*2-1,r()*1.8-.8,r()*2-1).normalize();
-        const s=inner?Math.sqrt(r())*.55:.62+Math.pow(r(),.6)*.4;
-        const size=inner?2+r()*.6:1.2+r()*.5;
-        const centre=new T.Vector3(cl.c.x+dirv.x*cl.r*s,cl.c.y+dirv.y*cl.ry*s,cl.c.z+dirv.z*cl.r*s);
+        const inner=k<cards*.12||!cl.tips.length;
+        let centre,s;
+        if(inner){
+          dirv.set(r()*2-1,r()*1.8-.8,r()*2-1).normalize();s=Math.sqrt(r())*.55;
+          centre=new T.Vector3(cl.c.x+dirv.x*cl.r*s,cl.c.y+dirv.y*cl.ry*s,cl.c.z+dirv.z*cl.r*s);
+        }else{
+          const tip=cl.tips[Math.floor(r()*cl.tips.length)];
+          centre=tip.clone().add(new T.Vector3((r()-.5)*.9,(r()-.35)*.6,(r()-.5)*.9));
+          dirv.subVectors(centre,cl.c).normalize();
+          s=clamp(Math.hypot((centre.x-cl.c.x)/cl.r,(centre.y-cl.c.y)/cl.ry,(centre.z-cl.c.z)/cl.r),0,1);
+        }
+        const size=inner?2+r()*.6:1.1+r()*.45;
         nrm.set(r()*2-1,r()*2-1,r()*2-1).normalize().lerp(dirv,.55).normalize();
         u.set(0,1,0).cross(nrm);if(u.lengthSq()<1e-4)u.set(1,0,0);u.normalize().applyAxisAngle(nrm,r()*TAU);
         w.crossVectors(nrm,u);

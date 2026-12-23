@@ -540,17 +540,25 @@ window.buildTheHenderson = function(detail) {
     [25.5, 25.5], [-34.0, 25.5],
   ], -0.10, 0.02, paverMat, false);
 
-  // Lambeth Walk Rest Garden / The Henderson Art Garden Paved Ground (way/107328022: x in [-31.5, +22.0], z in [+25.5, +57.5])
-  addPolySlab(garden, [
-    [-31.5, 25.5], [22.0, 25.5], [22.5, 53.5], [18.5, 57.2],
-    [-19.5, 57.2], [-27.5, 53.2], [-31.5, 44.0],
-  ], -0.10, 0.04, paverMat, false);
-
-  // Circular polished dark-granite reflecting disc under Breathing Tree at (0.0, 42.5) (09.jpg & aerial_z19.png!)
-  const discMesh = new T.Mesh(new T.CylinderGeometry(5.45, 5.65, 0.12, far ? 18 : 36), darkGraniteMat);
-  discMesh.position.set(0.0, 0.08, 42.5);
-  discMesh.receiveShadow = true;
-  garden.add(discMesh);
+  // Lambeth Walk garden and the pavements round the site. Planter outlines (x, z in metres, foot of
+  // the stone lip) were traced on the 2025 aerial photograph and checked in six ground photographs.
+  const gardenPlan = garden.userData.plan = {
+    A: [[20.3, 52.1], [19.6, 54.6], [17, 56.7], [13.8, 57.5], [10.6, 57], [7.4, 55.4], [5.4, 52.6], [4.7, 49.6], [5.5, 47], [7.6, 45.8], [10, 45.8], [11.7, 46.9], [12.4, 48.6], [12.1, 50.6], [11.6, 52.4], [12.4, 53.9], [14.1, 54.3], [15.7, 53.2], [16, 51.4], [15.3, 49.4], [16.3, 47.8], [18.3, 48]],
+    B: [[-2.2, 51.6], [-2.7, 53.7], [-5.2, 55.6], [-9.7, 56.6], [-14.2, 56], [-19, 54.7], [-23.5, 52.3], [-27, 49], [-29.4, 45.2], [-30.8, 41], [-31.2, 35.6], [-30.5, 31.6], [-28.4, 29.3], [-26.1, 29.2], [-24, 30.4], [-22.4, 32.5], [-21.4, 34.9], [-20.6, 37.1], [-20.7, 38.9], [-22, 39.5], [-23.8, 39.2], [-25.6, 39.6], [-26.4, 41.2], [-26.2, 43.2], [-25.2, 45.1], [-23.7, 46], [-22.3, 45.2], [-21.1, 44.7], [-20.1, 45.4], [-19.8, 46.9], [-20.2, 49], [-19.4, 51.4], [-17.2, 52.9], [-14.6, 52.8], [-13.3, 51.7], [-13.7, 50.5], [-15.6, 49.8], [-17.3, 48.4], [-17.9, 46.6], [-17.4, 44.2], [-15.6, 42.2], [-12.8, 41.6], [-9.7, 42.9], [-6.4, 45.2], [-3.6, 48.4]],
+    C: [[-15.3, 37.6], [-13.4, 38.2], [-10.8, 37.8], [-7.8, 36.9], [-5.6, 35.4], [-4.2, 33.2], [-4, 31], [-4.8, 29.3], [-6.7, 28.2], [-9.5, 27.8], [-12.5, 27.9], [-16, 28], [-19, 28.2], [-20.9, 28.7], [-21.5, 29.9], [-20.8, 31.2], [-19.2, 31.9], [-17.3, 32.3], [-15.9, 33.3], [-15.5, 34.7], [-15.9, 36.2]],
+    E: [[16.3, 37.2], [16, 38.8], [14.2, 39.6], [11.5, 40.2], [8.9, 39], [7.2, 37.2], [6.8, 35.2], [8.2, 34], [10, 34.6], [11.6, 35.8], [13.6, 35.7], [15.4, 35.6]],
+    E2: [[21.8, 36.4], [19.6, 36.6], [18.3, 35.2], [18.2, 33.5], [19.6, 32.8], [21.6, 33.4], [22.4, 34.9]],
+    F: [[-.4, 26.4], [-.8, 27.6], [-2.4, 28.1], [-4.2, 27.6], [-4.7, 26.4], [-2.6, 26]],
+    kerb: [[25.6, 52], [24.6, 56], [21.8, 59], [18, 60], [5, 60], [-9.7, 60.1], [-15.4, 59.7], [-21, 58.6], [-25.5, 56.6], [-29, 53.2], [-31.6, 49.4], [-33.6, 45.2], [-34.9, 41.5], [-35.4, 37], [-35.4, -30], [-34.2, -33.6], [-31, -34.4], [4, -31.9], [12, -31.2], [19, -30], [23.4, -27.2], [25.4, -22.5], [25.6, -16]],
+    site: [[-33.9, -24.9], [-20, -30.4], [16.4, -30.4], [25.4, -21.9], [25.4, 25.5], [-33.9, 25.5]],
+    verge: [[2.6, -31], [-3, -31], [-9, -31], [-15, -31.2], [-18, -31.6], [-18.4, -32.4], [-15, -32.7], [-9, -32.3], [-3, -31.8], [2.2, -31.5]],
+    squares: [[-8.5, 41], [-14.6, 40.4], [-18.6, 43], [-20.6, 41.6, 1, 1], [-18.6, 49.2], [-18.2, 39.6], [-23.2, 42.2, 3, 2], [3.6, 32.8, 4, 3], [-1.7, 31, 2, 3], [-3, 38.2, 2, 2], [14, 51.4], [-18.2, 36.4]],
+    lamps: [[-10.4, 33.2, 5.4, 3, .5], [-10.9, 48.9, 5.6, 2, .5], [-7.7, 58, 5.6, 2], [-7.1, 58, 5.6, 1], [-21.9, 56.2, 5.6, 2], [-20.9, 46.6, 5.4, 3, .5], [-23.1, 33.9, 5.4, 2, .5], [13.4, 58.6, 5.6, 2]],
+    // x, z, height, spread, kind
+    trees: [[-14.9, 46.4, 18.4, 3, "hoop"], [-9.6, 52.4, 12, 1.9, "pine"], [-23, 50.4, 20, 2.5, "pine"], [-27.4, 38, 22, 3.7, "pine"], [-21.4, 52.2, 9, 1.7, "pine"], [-27.7, 46.6, 10.5, 2.4, "pine"], [-25, 33.4, 9, 2, "pine"],
+      [-12.4, 32.8, 5.6, 1.9, "leaf"], [-17.3, 30.4, 5.6, 2.2, "leaf"], [-16.4, 54.2, 5.2, 2.6, "leaf"], [-28.3, 33.6, 5.6, 2.6, "dark"], [-29, 40.8, 5, 2.1, "dark"], [-23, 36.4, 7, 2.2, "dark"], [19, 52.4, 6.8, 1.9, "olive"], [14.4, 56, 6.2, 1.6, "olive"], [10.6, 55, 5.4, 1.7, "olive"]],
+  };
+  if (far) addPolySlab(garden, [...gardenPlan.kerb.filter(p => p[1] > 30), [-35.4, 25.5], [25.6, 25.5]], -0.10, 0.04, new T.MeshStandardMaterial({ color: 0xa3a099, roughness: 0.88 }), false);
 
   // =========================================================================
   // 7. DISTANT "MAP" LIGHTWEIGHT SILHOUETTE BRANCH (ZERO close/ leakage!)
@@ -567,13 +575,46 @@ window.buildTheHenderson = function(detail) {
     podium.add(farFascia);
   }
   if (far) { // grounds
-    // Simplified Art Garden green beds & Breathing Tree silhouette
-    addPolySlab(garden, [[-28.5, 33], [-10.0, 32.5], [-11.5, 43], [-27.5, 43.5]], 0.04, 0.9, shrubMat, false);
-    addPolySlab(garden, [[-25, 46.5], [-5.5, 47.5], [-8.5, 55.2], [-24, 54.5]], 0.04, 0.9, shrubMat, false);
-    addPolySlab(garden, [[6, 45.5], [19, 46], [18, 54.5], [7, 54.5]], 0.04, 0.9, shrubMat, false);
-    const farTree = new T.Mesh(new T.CylinderGeometry(4.0, 1.8, 6.8, 12, 1, true), champagneMetalMat);
-    farTree.position.set(0, 3.5, 42.5);
-    garden.add(farTree);
+    // The garden from afar: pale lips, rolling green, the pool and its steel tree, each real tree.
+    const lipFar = new T.MeshStandardMaterial({ color: 0xc4c2bc, roughness: 0.8 });
+    const bedFar = new T.MeshStandardMaterial({ color: 0x30472a, roughness: 0.95 });
+    const green = { hoop: 0x2c3f27, pine: 0x263a24, leaf: 0x4f682f, dark: 0x33502a, olive: 0x4e5530 };
+    const inwards = (pts, d) => { const n = pts.length; let area = 0; pts.forEach(([x, z], i) => { const q = pts[(i + 1) % n]; area += x * q[1] - q[0] * z; }); const s = Math.sign(area); return pts.map(([x, z], i) => { const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz); return [x - dz / l * d * s, z + dx / l * d * s]; }); };
+    for (const key of ["A", "B", "C"]) { addPolySlab(garden, gardenPlan[key], 0.04, 0.62, lipFar, false); addPolySlab(garden, inwards(gardenPlan[key], 0.55), 0.62, 1.12, bedFar, false); }
+    for (const key of ["E", "E2", "F"]) addPolySlab(garden, gardenPlan[key], 0.04, 0.4, bedFar, false);
+    const farPool = new T.Mesh(new T.CylinderGeometry(5.05, 5.05, 0.36, 28), darkGraniteMat);
+    farPool.position.set(0, 0.22, 41); garden.add(farPool);
+    const farTree = new T.Mesh(new T.LatheGeometry([[1.77, 0.4], [1.08, 2.8], [1.05, 4.2], [2.4, 5.9], [4.7, 7.4]].map(q => new T.Vector2(...q)), 20), new T.MeshStandardMaterial({ color: 0xa9aaa8, roughness: 0.4, metalness: 0.4, side: T.DoubleSide, transparent: true, opacity: 0.5 }));
+    farTree.position.set(0, 0, 41); garden.add(farTree);
+    const crowns = {}, stems = [], rr = hk.rng(41);
+    const tri = (kind, ...v) => (crowns[kind] ??= []).push(...v.flat());
+    for (const [x, z, h, R, kind] of gardenPlan.trees) {
+      const y0 = 0.6, conifer = kind === "hoop" || kind === "pine";
+      stems.push([x, z, y0 + h * (conifer ? 0.96 : 0.6), h * 0.014]);
+      if (conifer) {
+        // Ragged stars of five or six limbs, drooping, one above the other.
+        for (let t = kind === "hoop" ? 0.34 : 0.15; t < 0.99; t += (kind === "hoop" ? 0.055 : 0.6) / (kind === "hoop" ? 1 : h)) {
+          const n = 6, a0 = rr() * 6.28, reach = R * Math.pow(1 - t, 0.62) + 0.12, y = y0 + h * t;
+          for (let k = 0; k < n; k++) { const a = a0 + k / n * 6.283, q = reach * (0.65 + rr() * 0.5), dip = kind === "hoop" ? 0.35 : -0.16; const p = (b, l, u) => [x + Math.cos(b) * l, y + u, z + Math.sin(b) * l]; tri(kind, [x, y + 0.22, z], p(a + 0.36, q * 0.7, q * dip * 0.6), p(a, q, q * dip)); tri(kind, [x, y + 0.22, z], p(a, q, q * dip), p(a - 0.36, q * 0.7, q * dip * 0.6)); }
+        }
+      } else {
+        const g = new T.IcosahedronGeometry(1, 2), p = g.attributes.position, by = y0 + h * 0.62;
+        const at = i => { const v = [p.getX(i), p.getY(i), p.getZ(i)], k = 0.86 + 0.2 * Math.sin(v[0] * 5 + x) * Math.sin(v[1] * 6) + 0.16 * Math.sin(v[2] * 7 + z); return [x + v[0] * R * k, by + v[1] * h * 0.4 * k, z + v[2] * R * k]; };
+        for (let i = 0; i < p.count; i += 3) tri(kind, at(i), at(i + 1), at(i + 2));
+      }
+    }
+    for (const [kind, list] of Object.entries(crowns)) { const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(list, 3)); g.computeVertexNormals(); garden.add(new T.Mesh(g, new T.MeshStandardMaterial({ color: green[kind], roughness: 0.95, side: T.DoubleSide }))); }
+    const farStem = new T.InstancedMesh(new T.CylinderGeometry(0.5, 1, 1, 5), new T.MeshStandardMaterial({ color: 0x5d5345, roughness: 0.95 }), stems.length), stemAt = new T.Matrix4();
+    stems.forEach(([x, z, h, r], i) => farStem.setMatrixAt(i, stemAt.makeScale(r, h, r).setPosition(x, h / 2, z)));
+    garden.add(farStem);
+    // The three timber trees: a trunk and five bent limbs each.
+    const limbs = [[0, 0, 0, 0.4], [0, 0.4, 0.14, 0.84], [0.14, 0.84, 0.52, 0.95], [0, 0.42, -0.24, 1], [0, 0.4, -0.63, 0.86], [0, 0.36, -0.7, 0.5]], golden = [[13.6, 37.8, 4.9], [9, 35.9, 3.4], [20.2, 34.2, 4.3]];
+    const farGold = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), new T.MeshStandardMaterial({ color: 0xcdb193, roughness: 0.7 }), limbs.length * golden.length), up = new T.Vector3(0, 1, 0);
+    golden.forEach(([x, z, h], i) => limbs.forEach(([u0, v0, u1, v1], j) => {
+      const a = new T.Vector3(x - 0.7 * u0 * h, v0 * h, z + 0.7 * u0 * h), d = new T.Vector3(x - 0.7 * u1 * h, v1 * h, z + 0.7 * u1 * h).sub(a), l = d.length();
+      farGold.setMatrixAt(i * limbs.length + j, stemAt.compose(a.addScaledVector(d, 0.5), new T.Quaternion().setFromUnitVectors(up, d.normalize()), new T.Vector3(0.045 * h, l, 0.045 * h)));
+    }));
+    garden.add(farGold);
   }
 
   // =========================================================================
@@ -673,13 +714,13 @@ window.buildTheHenderson = function(detail) {
       note: "Cloud 39 玻璃天幕 · 西半三道肋架天幕與西北角露台、中央設備槽與洗窗吊臂、東半鋪面與植栽",
     },
     garden: {
-      target: [-6, 4.5, 40],
-      theta: 0.56,
-      phi: 1.24,
-      distance: 54,
+      target: [-4, 4, 40],
+      theta: 0.42,
+      phi: 1.2,
+      distance: 47,
       fieldOfView: 50,
-      mobile: { distance: 66, fieldOfView: 54 },
-      note: "琳寶徑藝術花園 · 札哈·哈蒂流線白色花槽長椅、Ned Kahn 呼吸之樹雕塑、金色光樹與南洋杉",
+      mobile: { distance: 62, fieldOfView: 54 },
+      note: "琳寶徑藝術花園 · 札哈·哈蒂三層圓唇石花槽、Ned Kahn 呼吸之樹、修剪樹球與花叢、金色木樹雕塑與南洋杉",
     },
     night: {
       target: [0, 89, 2],

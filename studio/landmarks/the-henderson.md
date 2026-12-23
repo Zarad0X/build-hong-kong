@@ -35,7 +35,7 @@
 | 外立面主材為高反光銀藍雙曲幕牆玻璃（配細豎框與淺銀色層間水平帶）、香檳銀拉絲金屬拱肋與拱柱、深灰水平通風百葉背板、花崗岩與方格石磚地鋪 | 遮打花園西立面實景、北面拱柱與標誌實景、美利道門牌與入口實景 | 符合，透過 makeHKFinishes 校準銀藍反光幕牆、拉絲香檳銀金屬、東側銀灰核心百葉與廣場方格石磚 |
 | 北面經花崗岩台階及雙金屬拱柱門廳連接琳寶徑花園，南面設鏡面金屬波浪雨棚 VIP 落客處與弧形玻璃大堂，二樓架空行人天橋無縫接入北門與東北拱門（含橋底懸吊圓盤），三樓大堂設 Jeff Koons 紅色《氣球天鵝》 | 北面拱柱與標誌實景、南面落客處與玻璃大堂實景、三樓大堂紅色氣球天鵝實景 | 符合，空間抽查證實北門淨空 6.35 米、南落客雨棚淨空 3.65 米，天橋支柱皆穩固落地 |
 | 常設標誌包含北門懸挑暖灰面板上白色「The Henderson」字樣、東北弧角花崗岩花槽上金色立體「The Henderson / 2 Murray Road 美利道」字樣及左側琥珀圓柱路標，不加虛構商號 | 北面拱柱與標誌實景、美利道門牌與入口實景 | 符合，實景近照核對大小寫與字樣位置，北門標誌於近景與地圖近景均清晰可辨 |
-| 北側琳寶徑休憩花園（The Henderson Art Garden）配置黑色圓形水景盤上 7.2 米高 Ned Kahn《呼吸之樹》不鏽鋼網格雕塑、三層階梯狀白色水磨石曲線花槽、球狀灌木群、兩座金色光樹雕塑及羽狀分層南洋杉 | 琳寶徑藝術花園實景、地政總署航空照片 | 近似，核心雕塑、五座曲線花槽島與分區樹群貼合航拍與實景，個別灌木球與枝葉位置屬近似 |
+| 北側琳寶徑休憩花園（The Henderson Art Garden）配置黑色圓形水景盤上 7.4 米高 Ned Kahn《呼吸之樹》不鏽鋼雕塑、三層圓唇淺色石花槽、連綿的修剪樹球與花叢、三座金色木樹雕塑，以及 9 至 22 米高的南洋杉 | 琳寶徑藝術花園實景、地政總署航空照片 | 近似，核心雕塑、五座曲線花槽島與分區樹群貼合航拍與實景，個別灌木球與枝葉位置屬近似 |
 
 ## 專屬構件與工法
 
@@ -45,8 +45,8 @@
 | 22 樓空中花園杏仁形鏤空拱肋環帶 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_Central_Charter_Street_n_Murray_Road_The_Henderson_facade_May_2025_R12S_04.jpg | 環繞二層肩部之 40 孔雙尖杏仁真鏤空金屬環帶，讓後方空中花園綠樹透過孔洞清晰可見 | studio/tools/the-henderson/petal_arcade_skygarden.py | landmarks/the-henderson/close/petal-arcade-skygarden.js | hendersonSkyGardenArcade | skygarden | 雙近景各 1 具組件，已補齊東側封口面消除暗斑並內縮綠樹零穿出，空間抽查證實孔洞真穿透 |
 | Cloud 39 三瓣玻璃天幕拱肋網架與東側弧形女兒牆 | sculpt | blender | https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428404/228846.png | 西半三瓣錯落高度曲面天幕鋼拱格柵、中央斜向屋頂肋與東半圓弧女兒牆均屬自由雙曲結構 | studio/tools/the-henderson/cloud39_crown.py | landmarks/the-henderson/close/cloud39-crown.js | hendersonCloud39Crown | crown | 雙近景各 1 具組件，次輪收斂縱橫拱肋與斜肋至女兒牆內零突出，與 Z19 航拍屋頂結構吻合 |
 | 雕塑金屬裙樓拱柱、玻璃底腹托環與落客波浪雨棚 | sculpt | blender | https://commons.wikimedia.org/wiki/File:The_Henderson_Lobby_Drop_off_area_2024.JPG | 托舉懸空弧形玻璃底腹之七座斜切異形拱柱、連續金屬底腹托環、南面波浪雨棚與東北圓角拱門皆為非規則雕塑體 | studio/tools/the-henderson/podium_cradles.py | landmarks/the-henderson/close/podium-cradles.js | hendersonPodiumCradles | north | 雙近景各 1 具組件，對齊北面雙拱柱與東北圓角拱門，與北門實景疊圖吻合 |
-| 琳寶徑藝術花園 Ned Kahn《呼吸之樹》雙曲面雕塑 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_Admiralty_The_Henderson_footbridge_view_Lambeth_Walk_Garden_Bank_of_America_September_2025_N13P.jpg | 7.2 米高雙曲面喇叭張口不鏽鋼網格雕塑（28 道扭轉弧肋與 9 道水平結構環）屬常設公共藝術焦點 | studio/tools/the-henderson/breathing_tree.py | landmarks/the-henderson/close/breathing-tree.js | hendersonBreathingTree | garden | 雙近景各 1 具置於圓形黑花崗岩水盤中央，形態貼合實景照片，微小風動葉片簡化為漸收梢端 |
-| 札哈·哈蒂三層曲線白色水磨石花槽長椅群 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_Admiralty_The_Henderson_footbridge_view_Lambeth_Walk_Garden_Bank_of_America_September_2025_N13P.jpg | 藝術花園內五座有機腎形三層階梯狀圓唇白色花槽長椅與水盤外緣具連續變曲率截面 | studio/tools/the-henderson/art_garden_ribbons.py | landmarks/the-henderson/close/art-garden-ribbons.js | hendersonArtGardenRibbons | garden | 雙近景各 1 具完整花槽群，對齊 Z19 航拍與實景三層圓角花槽線條 |
+| 琳寶徑藝術花園 Ned Kahn《呼吸之樹》雕塑 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_Admiralty_The_Henderson_footbridge_view_Lambeth_Walk_Garden_Bank_of_America_September_2025_N13P.jpg | 30 根彎管、10 道圓環與 76 片直身尖葉由照片量得半徑曲線直接生成，中心修正為 (0, 41)，黑石水盤半徑 5.06 米，內圈 30 塊放射石板與暖光 | - | landmarks/the-henderson/close/grounds.js | - | garden | 葉片頂高約 7.4 米；水花與葉片擺動沒有建模 |
+| 三層圓唇石花槽、波浪牆、修剪樹球與花園樹木 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_Admiralty_The_Henderson_footbridge_view_Lambeth_Walk_Garden_Bank_of_America_September_2025_N13P.jpg | 花槽輪廓由 2025 年航拍描出並以六張實景反解鏡頭覆核；石唇沿輪廓掃出，樹木逐棵按量得位置、高度與種子生成，葉片用帶法線的貼圖葉卡 | - | landmarks/the-henderson/close/grounds.js | - | garden | 樹木與花叢的個別枝葉屬近似；西側 2025 年 9 月的臨時圍板與工程不建 |
 | 三層五瓣雙曲玻璃幕牆、核心筒、天橋與遠景輪廓 | measured | parametric | https://www.openstreetmap.org/way/26434768 | 與 Blender 腳本共用同一套五瓣參數方程生成零縫隙三層幕牆、Cloud 39 天幕玻璃、天橋及輕量遠景 | - | landmarks/the-henderson/the-henderson.js | - | west | 遠景僅 3,148 面／16 draw calls／34 KB；次輪加滿二三層體量並修正東側核心銀灰百葉貼圖 |
 | 北門懸挑標誌與東北花崗岩門牌字樣 | graphic | vector | https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%BE%8E%E5%88%A9%E9%81%93_Murray_Road_%E7%90%B3%E5%AF%B3%E5%BE%91_Lambeth_Walk_The_Henderson_name_sign_May_2025_R12S_01.jpg | 兩處常設「The Henderson」及「2 Murray Road 美利道」建築標牌採高解析向量字形繪製 | - | landmarks/the-henderson/close/details.js | - | north | 程式繪製高解析貼圖並提高北門白色字樣對比度，中英字體採無襯線近似實物 |
 | 銀藍反光曲面幕牆、拉絲金屬、綠化牆與夜間流光 | surface | material | https://www.zaha-hadid.com/architecture/2-murray-road/ | 以 makeHKFinishes 校準銀藍高反光玻璃日夜轉換、拉絲香檳銀、東側垂直綠牆與 Speirs Major 夜間流光 | - | landmarks/the-henderson/the-henderson.js | - | night | 夜間視角自動壓低日間天空反射，呈現錯落暖金／冷白辦公窗景、花瓣折縫流光及頂冠夜景 |
@@ -55,7 +55,7 @@
 
 | 與甚麼比、哪個方向 | 怎麼比的（命令或方法） | 發現的差異 | 處理結果 |
 |---|---|---|---|
-| 地政總署 Z19 航拍與 OSM way/26434768（正上方） | 將五瓣參數輪廓疊印至本地米制 Z19 航拍與鄰樓邊界（`plan_calibration.png`） | 確認五瓣輪廓 47.2 × 39.4 米與航拍誤差小於 0.4 米，並明確鎖定西半 Cloud 39 玻璃天幕、東半綠化天台及北側《呼吸之樹》中心 `(0, 42.5)` | 採用 heading −164.58° 使 +Z 正對琳寶徑藝術花園與北門標誌，並修剪屋頂縱橫肋及斜肋嚴格收於女兒牆內 |
+| 地政總署 Z19 航拍與 OSM way/26434768（正上方） | 將五瓣參數輪廓疊印至本地米制 Z19 航拍與鄰樓邊界（`plan_calibration.png`） | 確認五瓣輪廓 47.2 × 39.4 米與航拍誤差小於 0.4 米，並明確鎖定西半 Cloud 39 玻璃天幕、東半綠化天台及北側《呼吸之樹》中心（其後以實景反解鏡頭修正為 `(0, 41)`） | 採用 heading −164.58° 使 +Z 正對琳寶徑藝術花園與北門標誌，並修剪屋頂縱橫肋及斜肋嚴格收於女兒牆內 |
 | 德輔道中全景實景（正西仰望全棟 190 米） | `compare the-henderson shots/the-henderson/refs/11.jpg --bearing 264 --distance 188 --eye 4 --aim 88 --fov 33 --pan 3 --name full-west` | 首輪二三層退台過深使高層顯瘦，且 `view-west`/`view-east`/`view-night` 機位微裁頂部 | 收斂二三層退台（1.55 / 2.55 米）並拉遠全景鏡頭至 262 米，次輪疊圖由地面至三瓣 190 米頂冠精準重合 |
 | 遮打花園西立面實景（西北偏西仰望三瓣） | `compare the-henderson shots/the-henderson/refs/06.jpg --from 114.160997,22.28067 --eye 3 --aim 110 --fov 28 --pan 4 --name west-chater` | 首輪 22 樓空中花園綠樹微穿出杏仁拱肋，且玻璃天空反射略蓋過細豎框格線 | 內縮 22 樓綠樹至 `-1.45` 米零穿出、調柔天空反射並銳化豎框與銀色水平 spandrel 紋理，與實景層次一致 |
 | 北面拱柱與標誌實景（北北西仰望門廳與全塔） | `compare the-henderson shots/the-henderson/refs/04.jpg --bearing 344 --distance 84 --eye 3 --aim 62 --fov 44 --pan 6 --name north-cradle` | 首輪西北行人天橋穿過右拱柱、南天橋與南拱柱交錯、東北金屬拱門阻擋橋面且螺旋樓梯未接天橋；另有樹幹與燈柱離地 | 重排北／南天橋嚴格避讓所有拱柱並將螺旋樓梯貼靠西北天橋加建連橋、將東北拱門降為橋底承托梁並加落地外柱、所有樹幹／燈柱／路標柱貫通落地至 `y <= 0` |
@@ -68,10 +68,10 @@
 |---|---|---|---|---|---|
 | 體量與比例 | west | 德輔道中全景實景 | 190 米三層洋紫荊收腰量體、西面三瓣由北向南錯落高度及西南瓣平順銜接一二層輪廓 | 符合 | 收斂二三層退台並拉遠 `west`/`east`/`night` 機位至 262 米完整收錄全塔，與 `compare-full-west` 疊圖吻合 |
 | 入口與動線 | north | 北面拱柱與標誌實景 | 懸空弧形玻璃底腹、左右雙金屬拱柱、白色「The Henderson」懸挑標誌、無縫接入之西北行人天橋及南面落客處雨棚 | 符合 | 將西北與東北天橋無縫銜接門廳並加落石基座，空間抽查證實北門淨空 6.35 米、南落客雨棚淨空 3.65 米 |
-| 專屬構件 | skygarden | 遮打花園西立面實景 | 下層 35 孔雙尖柳葉通風拱肋、22 樓 40 孔杏仁形空中花園拱肋、Cloud 39 天幕鋼拱、裙樓拱柱及藝術花園雕塑 | 符合 | 6 項 Blender 5.2.6 腳本重建 100% 位元組一致（雙近景各 6 具組件），補齊東封口面並內縮 22 樓綠植零穿出 |
+| 專屬構件 | skygarden | 遮打花園西立面實景 | 下層 35 孔雙尖柳葉通風拱肋、22 樓 40 孔杏仁形空中花園拱肋、Cloud 39 天幕鋼拱、裙樓拱柱及藝術花園雕塑 | 符合 | 4 項 Blender 5.2.6 腳本重建（雙近景各 4 具組件），補齊東封口面並內縮 22 樓綠植零穿出 |
 | 側背與屋頂 | crown | 地政總署航空照片 | 西半三瓣拱肋 Cloud 39 玻璃天幕、中央斜向屋頂結構肋、東半綠化天台、銀灰矩形機電通風井與東面銀灰百葉核心筒 | 符合 | 收斂天幕縱橫肋與斜肋嚴格止於女兒牆內並換用明亮銀灰東核心百葉，六向正射與正上方俯視均零破面 |
 | 材質與街區 | garden | 琳寶徑藝術花園實景 | 銀藍反光幕牆、拉絲香檳銀、方格石磚鋪面、白色三層曲線花槽、Ned Kahn《呼吸之樹》、羽狀南洋杉與夜間流光 | 近似 | 新增廣場方格石磚貼圖、羽狀多枝南洋杉及分格夜景窗光；個別灌木球位與夜間流光亮度依實景近似 |
-| 地圖近景 | map-close | 北面拱柱與標誌實景 | 地圖近景與單體完全一致載入 92,360 面與全部 6 組 Blender 構件，且桌面與手機地圖無鄰樓重疊或卡片遮擋 | 符合 | map-close 與 viewer 面數、材質及 6 具 Blender 組件完全一致；校準 `pinCoordinates`/`pinBearing:148°` 後手機卡片完全不遮擋建築 |
+| 地圖近景 | map-close | 北面拱柱與標誌實景 | 地圖近景與單體完全一致載入 92,360 面與全部 4 組 Blender 構件，且桌面與手機地圖無鄰樓重疊或卡片遮擋 | 符合 | map-close 與 viewer 面數、材質及 4 具 Blender 組件完全一致；校準 `pinCoordinates`/`pinBearing:148°` 後手機卡片完全不遮擋建築 |
 
 ## 空間抽查
 

@@ -1029,7 +1029,8 @@ window.buildTheCenter = function(detail) {
   // Contoured site plaza polygon hugging tower circular base + QRC front plaza (z<=60.5) + Cheung Fat Garden (x>=-41)
   const plazaPts = [
     [-39.5, -24.0], [-24.0, -37.0], [ 24.0, -37.0], [ 37.5, -22.0],
-    [ 37.5,  22.0], [ 23.0,  33.0], [ 23.0,  54.0], [ 14.0,  60.5],
+    [ 37.5,  22.0], [ 54.1,  28.4], [ 52.8,  32.4], [ 29.7,  24.7], // the Jubilee Street ramp, along the Haleson Building
+    [ 23.0,  33.0], [ 23.0,  54.0], [ 14.0,  60.5],
     [-12.0,  60.5], [-16.0,  42.0], [-39.5,  31.0],
   ];
   const pShape = new T.Shape();

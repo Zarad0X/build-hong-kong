@@ -192,7 +192,13 @@ window.buildTheCenterCloseDetails = function(ctx) {
   }, 0xa4dcd4, 0.22);
   // Pressed-metal wall, sign, blade canopy, planter and ramp of the Jubilee Street side (2021-09-12).
   // The wall is a grid of dark bronze sheets with small raised pads between slim steel posts.
-  const JX = 34.2, JZ0 = 1.9, JZ1 = 15.1, JL = JZ1 - JZ0, JZ = 8.5;
+  // It backs on to the north wall of the Haleson Building (OSM way/948571334), from the street at local +z
+  // to the plaza, and faces the ramp beside it, not the street.
+  const JX = 34.2, JZ0 = -6.9, JZ1 = 15.1, JL = JZ1 - JZ0, JZ = (JZ0 + JZ1) / 2, BAYS = 13;
+  const jubilee = new T.Group();
+  jubilee.position.set(27.18, 0, 59.53);
+  jubilee.rotation.y = Math.atan2(24, 8);
+  podium.add(jubilee);
   const pressedMat = new T.MeshStandardMaterial({
     color: 0xffffff, roughness: 0.42, metalness: 0.35,
     map: hk.canvas(1024, 1024, (c, w, h) => {
@@ -214,27 +220,27 @@ window.buildTheCenterCloseDetails = function(ctx) {
     }),
   });
   pressedMat.map.wrapT = T.RepeatWrapping;
-  pressedMat.map.repeat.set(2, 1);
+  pressedMat.map.repeat.set(JL / 6.6, 1);
   hk.satin(pressedMat, 0.42);
-  const add = (geo, mat, x, y, z) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; podium.add(m); return m; };
+  const add = (geo, mat, x, y, z) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; jubilee.add(m); return m; };
   add(new T.BoxGeometry(0.45, 5.2, JL), [pressedMat, pressedMat, mats.steelMat, mats.darkTrimMat, mats.darkTrimMat, mats.darkTrimMat], JX, 2.6, JZ);
   const jubSign = new T.Mesh(new T.BoxGeometry(0.18, 1.35, 11.4), [
     jubSignMat, mats.darkTrimMat, mats.darkTrimMat, mats.darkTrimMat, mats.darkTrimMat, mats.darkTrimMat,
   ]);
-  jubSign.position.set(34.5, 4.35, JZ);
-  podium.add(jubSign);
+  jubSign.position.set(34.5, 4.35, JZ1 - 6.3);
+  jubilee.add(jubSign);
   // Posts run up the wall, past a strip of frosted glass, and through the blade-shaped canopy.
-  const post = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), mats.steelMat, 22);
+  const post = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), mats.steelMat, BAYS * 2 + 6);
   let pn = 0;
   const bar = (x, y, z, sx, sy, sz) => { _d.position.set(x, y, z); _d.rotation.set(0, 0, 0); _d.scale.set(sx, sy, sz); _d.updateMatrix(); post.setMatrixAt(pn++, _d.matrix); };
-  for (let i = 0; i <= 8; i++) {
-    const z = JZ0 + 0.03 + i * (JL - 0.06) / 8;
+  for (let i = 0; i <= BAYS; i++) {
+    const z = JZ0 + 0.03 + i * (JL - 0.06) / BAYS;
     bar(JX + 0.25, 1.84, z, 0.06, 3.66, 0.07);
     bar(JX - 0.1, 5.95, z, 0.1, 1.5, 0.05);
   }
   bar(JX, 5.9, JZ, 0.06, 0.05, JL); bar(JX + 0.24, 5.2, JZ, 0.07, 0.06, JL); bar(JX + 0.24, 3.64, JZ, 0.07, 0.05, JL); bar(JX, 5.24, JZ, 0.12, 0.08, JL);
   post.instanceMatrix.needsUpdate = true;
-  podium.add(post);
+  jubilee.add(post);
   add(new T.BoxGeometry(0.03, 0.62, JL - 0.06), new T.MeshStandardMaterial({ color: 0x8d8f8c, roughness: 0.55, metalness: 0.05 }), JX, 5.56, JZ);
   const blade = new T.Shape();
   blade.moveTo(-0.75, 0.02); blade.quadraticCurveTo(0.2, 0.3, 2.1, 0.1); blade.quadraticCurveTo(0.6, -0.04, -0.75, 0.02);
@@ -243,7 +249,7 @@ window.buildTheCenterCloseDetails = function(ctx) {
 
   // Ramp: rises northwards between the planter and the street to a landing with five steps beyond.
   // Real levels are not surveyed; the 0.8 m rise is judged against the people in the photograph.
-  const RISE = 0.8, ZF = 14.2, ZT = 3.4, ZL = 1.2;
+  const RISE = 0.8, ZF = 14.2, ZT = -5.0, ZL = -7.0;
   const paleStone = new T.MeshStandardMaterial({ color: 0xa79d8f, roughness: 0.8, metalness: 0.03 });
   hk.masonry(paleStone, 1.2, 0.6, 1);
   const sideways = (points, x0, x1, mat) => { // a (z, y) outline carried from x0 to x1
@@ -272,8 +278,8 @@ window.buildTheCenterCloseDetails = function(ctx) {
   };
   const at = (z, y, up) => new T.Vector3(37.18, y + up, z);
   for (const up of [0.55, 0.95]) for (let i = 0; i < 2; i++) rod(at(...railPts[i], up), at(...railPts[i + 1], up), 0.022);
-  for (let k = 0; k <= 8; k++) {
-    const z = 13.9 - k * (13.9 - ZL) / 8, y = RISE * Math.max(0, Math.min(1, (ZF - z) / (ZF - ZT)));
+  for (let k = 0; k <= BAYS; k++) {
+    const z = 13.9 - k * (13.9 - ZL) / BAYS, y = RISE * Math.max(0, Math.min(1, (ZF - z) / (ZF - ZT)));
     rod(at(z, y, -0.02), at(z, y, 0.95), 0.025);
   }
   for (const g of rail) add(g, mats.steelMat, 0, 0, 0);
@@ -308,15 +314,15 @@ window.buildTheCenterCloseDetails = function(ctx) {
     }
   };
   const LIME = [0.30, 0.47, 0.10], DARK = [0.10, 0.20, 0.075], GOLD = [0.36, 0.33, 0.10];
-  for (let i = 0; i < 620; i++) {
+  for (let i = 0; i < 1030; i++) {
     const z = JZ0 + 0.1 + (JL - 0.2) * ((i * 0.6180340) % 1), q = lr(), front = q < 0.4;
     card(front ? 35.5 : 35.02 + lr() * 0.46, rimAt(z) + (front ? 0.02 + lr() * 0.16 : 0.2), z, front ? 1 : 0.15, front ? 0.45 : 1, 0, 0.17 + lr() * 0.08, LIME);
   }
   const coreMat = new T.MeshStandardMaterial({ color: 0x141d0b, roughness: 1 });
   sideways([[JZ1 - 0.06, rimAt(JZ1) - 0.07], ...zs.map((z, i) => [i ? (i === 3 ? z + 0.06 : z) : z - 0.06, rimAt(z) + 0.15]), [JZ0 + 0.06, rimAt(JZ0) - 0.07]], 35.05, 35.44, coreMat);
-  const cones = new T.InstancedMesh(new T.ConeGeometry(0.8, 1, 9), coreMat, 12);
-  for (let i = 0; i < 12; i++) {
-    const z = JZ0 + 0.55 + i * (JL - 1.1) / 11, h = 0.95 + lr() * 0.5, R = 0.36 + lr() * 0.08, y0 = rimAt(z) - 0.06, x = 34.86;
+  const cones = new T.InstancedMesh(new T.ConeGeometry(0.8, 1, 9), coreMat, 20);
+  for (let i = 0; i < 20; i++) {
+    const z = JZ0 + 0.55 + i * (JL - 1.1) / 19, h = 0.95 + lr() * 0.5, R = 0.36 + lr() * 0.08, y0 = rimAt(z) - 0.06, x = 34.86;
     _d.position.set(x, y0 + h * 0.47, z); _d.rotation.set(0, i, 0); _d.scale.set(R, h * 0.94, R); _d.updateMatrix(); cones.setMatrixAt(i, _d.matrix);
     const rgb = i % 4 === 2 ? GOLD : DARK;
     for (let k = 0; k < 130; k++) {
@@ -325,14 +331,14 @@ window.buildTheCenterCloseDetails = function(ctx) {
     }
   }
   cones.instanceMatrix.needsUpdate = true;
-  podium.add(cones);
+  jubilee.add(cones);
   const leaves = new T.BufferGeometry();
   leaves.setAttribute("position", new T.Float32BufferAttribute(lp, 3));
   leaves.setAttribute("normal", new T.Float32BufferAttribute(ln, 3));
   leaves.setAttribute("uv", new T.Float32BufferAttribute(lu, 2));
   leaves.setAttribute("color", new T.Float32BufferAttribute(lc, 3));
   add(leaves, leafMat, 0, 0, 0);
-  hk.contact(podium, 36.4, 0.012, 8, 3.4, 17, 0.35);
+  hk.contact(jubilee, 36.4, 0.012, JZ, 3.4, JL + 3.8, 0.35);
 
   // C. Queen's Road Central Plaza Low Granite Entry Marker (x = -4.2, z = +56.5)
   const totemSignMat = makeSignMat(512, 256, (c, w, h) => {

@@ -1510,7 +1510,7 @@ window.buildTheCenterGroundFloor = function(ctx) {
   // =========================================================================
   // 7. COVERED WAY from the hall's west doors to Queen's Road (2022-01 48, 2022-08 56, 2023-02 68):
   //    a row of glass posts between paired tubes on the garden side, taller than the roof, with ties
-  //    down to a slim glass roof that hangs out over the plaza and carries a fringe of glass drops.
+  //    down to a slim glass roof that hangs out over the plaza. The strings of lights on its edge in 2023-02 were seasonal.
   // =========================================================================
   const WAY0 = [-17.7, 30.2], WAY1 = [-13.2, 50.5], WIDE = 2.5, ROOF_IN = 3.0, ROOF_OUT = 3.3;
   const wayLen = Math.hypot(WAY1[0] - WAY0[0], WAY1[1] - WAY0[1]), wx = (WAY1[0] - WAY0[0]) / wayLen, wz = (WAY1[1] - WAY0[1]) / wayLen;
@@ -1541,15 +1541,4 @@ window.buildTheCenterGroundFloor = function(ctx) {
     return g;
   };
   mesh(ground, quad([way(-0.2, -0.15, roofY(0) + 0.09), way(wayLen + 0.2, -0.15, roofY(0) + 0.09), way(wayLen + 0.2, WIDE + 0.2, roofY(WIDE) + 0.11), way(-0.2, WIDE + 0.2, roofY(WIDE) + 0.11)]), mats.rotundaGlassMat, 0, 0, 0);
-  const drops = hk.canvas(256, 128, (c, w, h) => {
-    const r = hk.rng(6868);
-    c.clearRect(0, 0, w, h);
-    for (let x = 4; x < w; x += 10) {
-      const len = h * (0.55 + 0.4 * r());
-      c.fillStyle = "rgba(205,214,206,0.9)"; c.fillRect(x, 0, 1.6, len);
-      for (let y = 8 + r() * 8; y < len; y += 13) { c.fillStyle = r() > 0.4 ? "#eef3ec" : "#a9a690"; c.beginPath(); c.ellipse(x + 0.8, y, 2.7, 4.6, 0, 0, 7); c.fill(); }
-    }
-  });
-  const dropMat = new T.MeshStandardMaterial({ map: repeatTex(drops, wayLen / 1.1, 1), alphaTest: 0.35, side: T.DoubleSide, roughness: 0.25, metalness: 0.1 });
-  for (const v of [WIDE - 0.06, WIDE + 0.06]) mesh(ground, quad([way(0, v, roofY(v) - 0.62), way(wayLen, v, roofY(v) - 0.62), way(wayLen, v, roofY(v) - 0.04), way(0, v, roofY(v) - 0.04)]), dropMat, 0, 0, 0);
 };

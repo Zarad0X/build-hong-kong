@@ -28,7 +28,8 @@ window.buildTheHendersonCloseDetails = function({ T, root, hk, atlas, groups, ma
     opacity: 0.48,
     side: T.DoubleSide,
   });
-  const shared = { mountSculpt, stainlessMat, reflections, glassRailMat };
+  const lettering = window.buildTheHendersonLettering({ T, hk });
+  const shared = { mountSculpt, stainlessMat, reflections, glassRailMat, lettering };
   const parts = ["buildTheHendersonTower", "buildTheHendersonPodium", "buildTheHendersonGrounds"]
     .map(name => window[name]({ T, root, hk, atlas, groups, mats, math, petals, shared }));
   return { setNight(isNight) { for (const part of parts) if (part && part.setNight) part.setNight(isNight); } };

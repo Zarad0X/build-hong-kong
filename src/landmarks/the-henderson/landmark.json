@@ -1,0 +1,61 @@
+{
+  "id": "the-henderson",
+  "name": "恒基兆業大廈",
+  "short": "恒基兆業大廈",
+  "english": "The Henderson",
+  "district": "中環",
+  "year": 2024,
+  "builder": "buildTheHenderson",
+  "order": 680,
+  "builtBy": "bclz19",
+  "coordinates": [114.1621339, 22.2801592],
+  "heading": -164.58,
+  "height": 190,
+  "breadth": 64,
+  "color": "#8cb2cc",
+  "shape": "札哈·哈蒂建築事務所設計的 36 層洋紫荊花蕾造型曲面玻璃摩天大樓，三層錯落花瓣幕牆配鏤空拱肋與 Cloud 39 玻璃天幕，三樓大堂藏 Jeff Koons《氣球天鵝（紅色）》，北側琳寶徑藝術花園立有 Ned Kahn《呼吸之樹》。",
+  "credit": "Zaha Hadid Architects · 呂元祥建築師事務所 · 美利道 2 號 · 公共藝術：Ned Kahn《呼吸之樹》／Jeff Koons《氣球天鵝（紅色）》",
+  "sources": [
+    ["Zaha Hadid Architects 項目資料", "https://www.zaha-hadid.com/architecture/2-murray-road/"],
+    ["The Henderson 官方網站", "https://www.thehenderson.com.hk/"],
+    ["地政總署航空照片", "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428404/228846.png"],
+    ["遮打花園西立面實景", "https://commons.wikimedia.org/wiki/File:HK_Central_Chater_Garden_view_Admiralty_The_Henderson_September_2025_N13P_02.jpg"],
+    ["北面拱柱與標誌實景", "https://commons.wikimedia.org/wiki/File:HK_Central_Charter_Street_n_Murray_Road_The_Henderson_facade_May_2025_R12S_04.jpg"],
+    ["琳寶徑藝術花園實景", "https://commons.wikimedia.org/wiki/File:HK_Admiralty_The_Henderson_footbridge_view_Lambeth_Walk_Garden_Bank_of_America_September_2025_N13P.jpg"],
+    ["美利道門牌與入口實景", "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%BE%8E%E5%88%A9%E9%81%93_Murray_Road_%E7%90%B3%E5%AF%B3%E5%BE%91_Lambeth_Walk_The_Henderson_name_sign_May_2025_R12S_01.jpg"],
+    ["地圖輪廓", "https://www.openstreetmap.org/way/26434768"]
+  ],
+  "views": [
+    ["orbit", "花蕾全景"],
+    ["west", "遮打花園三瓣立面"],
+    ["north", "北門拱柱與標誌"],
+    ["east", "東面核心與綠牆"],
+    ["podium", "落客處與大堂雕塑"],
+    ["skygarden", "中層拱肋與空中花園"],
+    ["crown", "Cloud 39 玻璃天幕"],
+    ["garden", "琳寶徑藝術花園"],
+    ["night", "夜間流光幕牆"]
+  ],
+  "scenery": ["the_henderson_plaza", "the_henderson_garden", "the_henderson_footbridges", "the_henderson_night_lights"],
+  "shadows": true,
+  "closeUp": [56, 30, 78],
+  "azimuth": 0.92,
+  "focusZoom": 16.42,
+  "pinBearing": 148,
+  "pinCoordinates": [114.16180, 22.28068],
+  "mapShot": [4, 6, 148, 58, 17.05, 16.25],
+  "viewerLight": {
+    "study": true,
+    "reach": {
+      "*": 124,
+      "north": 56,
+      "podium": 48,
+      "garden": 60,
+      "skygarden": 54,
+      "crown": 58
+    },
+    "near": 4,
+    "far": 480,
+    "follow": "xz"
+  }
+}

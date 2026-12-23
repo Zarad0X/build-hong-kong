@@ -93,8 +93,8 @@ window.luiSengChunMaterials=L=>{
       vec3 n=lsN;vec2 q=lsFace(hkPos,n),w=lsUV(hkPos);float fw=lsFine(q),near=1.-smoothstep(.0015,.008,fw);
       vec2 pier=lsPier(w);float id=pier.x,h1=hsHash(vec2(id,3.)),h2=hsHash(vec2(id,11.)),h3=hsHash(vec2(id,23.));
       vec2 s=mat2(.82,.57,-.57,.82)*q+id*3.1;
-      float warp=hsValue(s*70.),g1=hsValue(s*vec2(215.,170.)+warp*3.),g2=hsValue(mat2(.5,.866,-.866,.5)*q*130.+warp*2.),g3=hsValue(s*46.);
-      vec3 tone=vec3(1.)+near*(vec3(-.50)*smoothstep(.70,.78,g1*.8+g3*.2)+vec3(.20,.19,.17)*smoothstep(.62,.80,g2)+vec3(.05,-.01,-.03)*smoothstep(.5,.8,g3)+vec3((g3-.5)*.12));
+      float warp=hsValue(s*70.),g1=hsValue(s*vec2(330.,270.)+warp),g2=hsValue(mat2(.5,.866,-.866,.5)*q*230.+warp),g3=hsValue(s*46.);
+      vec3 tone=vec3(1.)+near*(vec3(-.62)*smoothstep(.66,.76,g1*.82+g3*.18)+vec3(.24,.23,.21)*smoothstep(.52,.78,g2)-vec3(.16)*smoothstep(.45,.25,g2)+vec3(.05,-.01,-.03)*smoothstep(.5,.8,g3)+vec3((g3-.5)*.12));
       float blotch=hsValue(q*vec2(2.2,1.4)+hsValue(q*.7)*3.+id*7.),fine=hsValue(q*9.+id);
       tone*=.93+.12*blotch+.07*(fine-.5);
       // Traces of red lettering and paint under the capital; more on some piers than on others.
@@ -126,7 +126,7 @@ window.luiSengChunMaterials=L=>{
     vec3 n=lsN;vec2 q=lsFace(hkPos,n);float fw=lsFine(q);
     vec3 c=vec3(0.);float weight=0.;
     for(int s=0;s<2;s++){
-      float g=s==0?78.:190.;vec2 p=q*g+float(s)*9.,i=floor(p),r=fract(p);float best=9.,id=0.;
+      float g=s==0?118.:270.;vec2 p=q*g+float(s)*9.,i=floor(p),r=fract(p);float best=9.,id=0.;
       for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){
         vec2 o=vec2(float(x),float(y)),h=vec2(hsHash(i+o),hsHash(i+o+31.7)),d=o+.15+.7*h-r;
         float a=6.28*hsHash(i+o+5.),size=.45+.9*hsHash(i+o+51.),l=max(abs(d.x*cos(a)+d.y*sin(a))*1.6,abs(d.y*cos(a)-d.x*sin(a)))/size;
@@ -136,14 +136,14 @@ window.luiSengChunMaterials=L=>{
       c=mix(c,id>.62?vec3(${pale})*(.55+.95*(id-.62)):vec3(${dark}),w);weight=max(weight,w);
     }
     vec3 base=vec3(${ground})*(.80+.24*hsValue(q*2.3)+.18*hsValue(q*17.));
-    vec3 mean=mix(base,vec3(${pale})*.73,.13),col=mix(mix(base,c,weight),mean,smoothstep(.004,.014,fw));
+    vec3 mean=mix(base,vec3(${pale})*.73,.13),col=mix(mix(base,c,weight),mean,smoothstep(.003,.010,fw));
     // Worn, filled and scrubbed places.
     float worn=smoothstep(.56,.68,hsValue(q*vec2(1.5,2.1)+hsValue(q*5.)*.6+11.));col=mix(col,vec3(dot(col,vec3(.34)))*vec3(1.35,1.45,1.38)+.012,worn*.42);
     float lum=dot(outgoingLight,vec3(.333))/max(dot(diffuseColor.rgb,vec3(.333)),.01);
     vec3 ray=hsRay();float fres=pow(1.-abs(dot(n,ray)),4.);
     col*=1.-.22*smoothstep(.45,.85,hsValue(vec2(q.x*4.,q.y*.5)+3.));
     outgoingLight=col*lum*lsDay(hkPos,n)+hsSoft(hkPos,reflect(ray,n),.06)*(.02+.26*fres)*hkStrength*(1.-lsNight)*.6;`;
-  shade(m.green,"green",TERRAZZO(".108,.150,.128",".60,.66,.61",".050,.075,.062"));
+  shade(m.green,"green",TERRAZZO(".108,.150,.128",".47,.53,.48",".055,.080,.066"));
   shade(m.rose,"rose",TERRAZZO(".300,.178,.158",".60,.52,.48",".16,.09,.08"));
 
   // ---- Brown gloss paint on old timber: brush marks, rubbed edges, a dull shine.
@@ -229,7 +229,7 @@ window.luiSengChunMaterials=L=>{
 
   // ---- Lamps: plain bright surfaces whose strength changes at night.
   const lamp=(day,after)=>{const x=new T.MeshBasicMaterial();x.userData.levels=[new T.Color(...day),new T.Color(...after)];x.color.copy(x.userData.levels[0]);return x;};
-  const lamps={cove:lamp([.86,.66,.40],[1.5,1.08,.56]),panel:lamp([1.0,.80,.54],[1.5,1.1,.62]),spot:lamp([.92,.90,.84],[1.6,1.42,1.05]),shop:lamp([1.3,1.12,.85],[1.5,1.22,.8])};
+  const lamps={cove:lamp([.86,.66,.40],[1.5,1.08,.56]),panel:lamp([1.0,.80,.54],[1.5,1.1,.62]),spot:lamp([.92,.90,.84],[1.6,1.42,1.05]),arc:lamp([.22,.22,.21],[1.6,1.42,1.05]),shop:lamp([1.3,1.12,.85],[1.5,1.22,.8])};
   Object.assign(m,lamps);
   // A painted sheet: signs, plaques, name boards. `clear` keeps the ground transparent.
   L.sheet=(w,h,paint,{rough=.6,metal=0,clear=false,glow=0,day=true}={})=>{

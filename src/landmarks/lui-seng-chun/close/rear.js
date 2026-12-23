@@ -147,6 +147,6 @@ window.luiSengChunRear=L=>{
   // Two bronze figures on the paving beside the bed: a physician feels the pulse of a seated man.
   {const[x,z]=xz(4.45,-10.05);kit.emit(ground,L.figureMetal,window.luiSengChunSeatedFigures(T),x,G+.012,z,1,1,1,turn(-1,-.25));}
   // The plain wall by the yard: grey concrete with render seams, lift joints, rain marks and a few pipes; the inside is paler.
-  for(const[s,y0,y1,q]of[[9.62,.12,3.1,.022],[10.0,.12,2.7,.03]]){const p=yard.pt(s,0,.18);tube(base,m.grey,p[0],(y0+y1)/2,p[2],q,y1-y0,q,10);}
+  for(const[s,y0,y1,q]of[[S1-.22,.12,3.1,.022],[S1-.36,.12,2.7,.03]]){const p=yard.pt(s,0,.18);tube(base,m.grey,p[0],(y0+y1)/2,p[2],q,y1-y0,q,10);}
   return{};
 };

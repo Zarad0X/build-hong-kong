@@ -119,7 +119,7 @@ window.buildLuiSengChun=detail=>{
     iron:mat(0x26282a,.6,.2),bronze:mat(0x3b312b,.45,.3),steel:mat(0x5c5450,.55,.3),grey:mat(0x9d9fa1,.6,.2),
     fin:mat(0xa3a1a2,.82,0),blue:mat(0x2f58a0,.55,.05),white:mat(0xdedcd3,.8,0),
     room:mat(0xcfc6b2,.9,0),dark:mat(0x17181a,.95,0),
-    tile:mat(0x98685a,.88,0),deck:mat(0x6e4439,.8,0),
+    tile:mat(0x8a6659,.88,0),deck:mat(0x6e4439,.8,0),
     brick:mat(0x7c5b50,.93,0),kerb:mat(0xa09c94,.9,0),road:mat(0x56575a,.95,0),court:mat(0x86847f,.92,0),
     glass:far?mat(0x54453c,.6,0):new T.MeshStandardMaterial({color:0x20282c,roughness:.08,metalness:0,transparent:true,depthWrite:false,side:T.DoubleSide}),
     pane:far?null:new T.MeshStandardMaterial({color:0x20282c,roughness:.08,metalness:0,transparent:true,depthWrite:false,side:T.DoubleSide}),

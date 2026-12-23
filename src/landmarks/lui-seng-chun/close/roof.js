@@ -37,7 +37,7 @@ window.luiSengChunRoof=L=>{
     soil=new T.MeshStandardMaterial({color:0x35291f,roughness:1}),blossom=new T.MeshStandardMaterial({color:0xd43a86,roughness:.7,side:T.DoubleSide}),yellow=new T.MeshStandardMaterial({color:0xd8b63a,roughness:.7,side:T.DoubleSide});
   L.shade(blossom,"blossom","outgoingLight*=.75+.6*hsValue(hkPos.xz*40.+hkPos.y*31.);");
   const plants=window.HK_PROPS.garden({group:roof,seed:"lui-seng-chun-roof"}),r=hk.rng(1931),V=(a,b,c)=>new T.Vector3(a,b,c);
-  const petal=new T.CircleGeometry(.030,5),spots=[];
+  const petal=new T.CircleGeometry(.019,5),spots=[];
   // Along the stairhouse wall, along the rail and beyond it, round the far end behind the pediment, by the plant yard.
   for(let i=0;i<13;i++)spots.push([6.9+i*.40+r()*.12,-5.44-r()*.10]);for(let i=0;i<15;i++)spots.push([6.4+i*.43+r()*.14,-3.72+r()*.08]);for(let i=0;i<9;i++)spots.push([6.6+i*.66+r()*.2,-3.36+r()*.04]);
   for(let i=0;i<8;i++)spots.push([13.0+i*.26,-1.6-i*.12+r()*.2]);for(let i=0;i<11;i++){const a=-1.35+i*.27;spots.push([13.2+2.55*Math.cos(a),-4.4+3.1*Math.sin(a)]);}
@@ -45,7 +45,7 @@ window.luiSengChunRoof=L=>{
   spots.forEach(([u,v],i)=>{
     const[x,z]=xz(u,v),k=.13+r()*.09,h=.20+r()*.20,mt=pots[[0,3,1,0,4,2,0,3][i%8]],top=y+h;tube(roof,mt,x,y+h/2,z,k*(.70+.25*(i%3===1)),h,k,18);tube(roof,mt,x,top-.02,z,k*1.08,.05,k*1.08,18);tube(roof,soil,x,top-.005,z,k*.9,.03,k*.9,12);
     if(i===5||i===17||i===30){ // Bougainvillea: a loose bush covered in pink.
-      plants.clump(x,top-.02,z,"box",.7,{count:6,seed:i});for(let j=0;j<150;j++){const a=r()*7,q=.42*Math.sqrt(r()),e=.25+r()*.62;emit(roof,blossom,petal,x+Math.cos(a)*q,top+e,z+Math.sin(a)*q,1,1,1,new T.Quaternion().setFromEuler(new T.Euler(r()*6,r()*6,0)));}return;}
+      plants.clump(x,top-.02,z,"box",.7,{count:6,seed:i});for(let j=0;j<240;j++){const a=r()*7,q=.42*Math.sqrt(r()),e=.25+r()*.62;emit(roof,blossom,petal,x+Math.cos(a)*q,top+e,z+Math.sin(a)*q,1,1,1,new T.Quaternion().setFromEuler(new T.Euler(r()*6,r()*6,0)));}return;}
     const kind=(i*7+(i>28?1:0))%10;
     if(kind<1&&u<13)plants.broadleaf(x,top-.02,z,.75+r()*.45,{kind:"olive",spread:.42+r()*.15,base:.4,seed:i});
     else if(kind<3)plants.fern(x,top-.03,z,.35+r()*.2,{fronds:9,seed:i});

@@ -5,16 +5,16 @@ window.luiSengChunFacade=L=>{
 
   // ---- Sculpted parts from the Blender scripts.
   const baluster=mesh("Baluster"),cap=mesh("PilasterCapital"),bracket=mesh("SteppedBracket"),panels=[mesh("ParapetPediment"),mesh("RoadPediment")],name=mesh("Name");
-  for(const b of L.balusters)emit(body,m.trim,baluster,b.xz[0],b.y,b.xz[1],1.12,.80,1.12,b.r);
+  for(const b of L.balusters)emit(body,m.baluster,baluster,b.xz[0],b.y,b.xz[1],1.12,.80,1.12,b.r);
   for(const p of piers)emit(body,m.trim,cap,p.xz[0],Y.b3-.46,p.xz[1],1,1,1,p.r);
   const prow=turn(1,0),lck=turn(0,1),mid=-4.345;
   {const[x,z]=xz(17.05,mid);emit(body,m.trim,mesh("ProwArch"),x,Y.cap,z,1,1,1,prow);}
   for(const y of[Y.b3,Y.b4])for(const[v,r]of[[-2.72-.29,prow],[-5.97+.29,prow+Math.PI]]){const[x,z]=xz(17.05,v);emit(body,m.trim,bracket,x,y,z,.86,.98,1.1,r);}
-  const letters=new T.MeshStandardMaterial({color:0x34373a,roughness:.62,metalness:.1});
+  const letters=new T.MeshStandardMaterial({color:0x33383c,roughness:.62,metalness:.1});
   L.shade(letters,"letters","outgoingLight*=.8+.5*hsValue(hkPos.xy*21.+hkPos.z*13.);");
-  for(const[u,v,r,panel,up]of[[17.12,mid,prow,panels[0],.62],[7.02,.07,lck,panels[1],.50]]){const big=up<.6?1.32:1.06;
+  for(const[u,v,r,panel,up,big]of[[17.12,mid,prow,panels[0],.27,.87],[7.02,.07,lck,panels[1],.46,1]]){
     const[x,z]=xz(u,v);emit(roof,m.trim,panel,x,Y.r,z,1,1,1,r);
-    emit(roof,letters,name,x,Y.r+up,z,big,big,1.06,r);
+    emit(roof,letters,name,x,Y.r+up,z,big,big,1,r);
   }
 
   // ---- Piers: sunk panels, plain caps of the third floor with their small key block, paired blocks under the ledge.
@@ -88,8 +88,8 @@ window.luiSengChunFacade=L=>{
       float side=exp(-max(e-1.0,0.)*3.2)*.9,near=exp(-max(o-1.12,0.)*6.)*.45,back=exp(-max(2.06-o,0.)*4.6);
       vec3 tray=vec3(.22,.185,.14)+vec3(1.0,.60,.22)*(side*.7+near+back)*on*.85;
       c=mix(c,tray,t);c*=1.-.45*(1.-smoothstep(.0,.03+fw,abs(x)));}
-    outgoingLight=c*mix(1.,2.1,lsNight);`);
-  L.shade(m.recess,"recess","outgoingLight=diffuseColor.rgb*.24*vec3(1.,.93,.80)*(1.+lsNight*.9);");
+    outgoingLight=c*mix(1.,.42,lsNight);`);
+  L.shade(m.recess,"recess","outgoingLight=diffuseColor.rgb*.24*vec3(1.,.93,.80)*(1.-lsNight*.4);");
   bays.forEach((b,i)=>L.floors.forEach(([,y1],f)=>{
     const curve=b.id==="L0PL"||b.id==="PRT0",deep=curve?-2.1:-2.70,c=(b.s0+b.s1)/2,half=(b.s1-b.s0)/2-.02,id=(i*3+f+1)*100,plain=b.id==="return"?60:0;
     for(const k of[-1,1]){
@@ -100,7 +100,7 @@ window.luiSengChunFacade=L=>{
 
   // ---- Blinds as they hung in 2020 to 2022: [bay, floor, from, to, how far down].
   m.blind=new T.MeshStandardMaterial({color:0xcdc5b6,roughness:.95,side:T.DoubleSide});
-  L.shade(m.blind,"blind","vec2 q=vec2(dot(hkPos.xz,vec2(.7,.7)),hkPos.y);outgoingLight=outgoingLight*(.80+.08*hsValue(q*vec2(1.3,.4)))*(1.-lsNight*.4)+diffuseColor.rgb*vec3(1.,.8,.5)*.35*lsNight;");
+  L.shade(m.blind,"blind","vec2 q=vec2(dot(hkPos.xz,vec2(.7,.7)),hkPos.y);outgoingLight=outgoingLight*(.80+.08*hsValue(q*vec2(1.3,.4)))*(1.-lsNight*.4)+diffuseColor.rgb*vec3(1.,.8,.5)*.10*lsNight;");
   for(const[id,f,a,z,drop]of[["L3L2",0,0,1,.97],["L3L2",1,0,1,.97],["L3L2",2,0,1,.55],["PLPR",0,0,.5,.96],["PRT0",0,0,1,.92],["T0T1",0,.0,.55,.55],["T0T1",0,.55,1,.52],["T1T2",0,0,.52,.97],["T1T2",0,.54,1,.97],["return",0,.1,.52,.95],["L0PL",2,.0,.3,.9],["T1T2",2,.4,1,.2]]){
     const b=bays.find(q=>q.id===id),w=b.s1-b.s0-.9,s0=b.s0+.45+w*a+.012,s1=b.s0+.45+w*z-.012,[y0,y1]=L.floors[f];
     L.sweep(body,m.blind,[[-.52,y1-(y1-y0)*drop],[-.52,y1]],cut(s0,s1),false);

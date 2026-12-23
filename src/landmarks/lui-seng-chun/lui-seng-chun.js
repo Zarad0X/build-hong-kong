@@ -113,10 +113,10 @@ window.buildLuiSengChun=detail=>{
 
   // ---- 3. Colours ------------------------------------------------------------------------------------------
   const m={
-    cream:mat(0xd2c9b2,.86,0),trim:mat(0xdbd3bf,.84,0),rail:mat(0x7d6f5e,.92,0),
-    granite:mat(0xb3ada3,.88,0),plinth:mat(0x9b948a,.92,0),
+    cream:mat(0xd2c9b2,.86,0),trim:mat(0xdbd3bf,.84,0),rail:mat(0x77695b,.92,0),
+    granite:mat(0xb3ada3,.88,0),plinth:mat(0xa9a298,.92,0),
     green:mat(0x5d7466,.5,0),rose:mat(0x95736c,.5,0),timber:mat(0x57443e,.55,0),
-    iron:mat(0x26282a,.6,.2),bronze:mat(0x3b312b,.45,.3),steel:mat(0x585757,.55,.3),grey:mat(0x9d9fa1,.6,.2),
+    iron:mat(0x26282a,.6,.2),bronze:mat(0x3b312b,.45,.3),steel:mat(0x5c5450,.55,.3),grey:mat(0x9d9fa1,.6,.2),
     fin:mat(0xa3a1a2,.82,0),blue:mat(0x2f58a0,.55,.05),white:mat(0xdedcd3,.8,0),
     room:mat(0xcfc6b2,.9,0),dark:mat(0x17181a,.95,0),
     tile:mat(0x98685a,.88,0),deck:mat(0x6e4439,.8,0),
@@ -133,30 +133,22 @@ window.buildLuiSengChun=detail=>{
   const close=far?null:window.luiSengChunMaterials(L);
 
   // ---- 4. Ledges, beams and parapet --------------------------------------------------------------------------
-  const RUN=.6,straight=[[0,st.L0+RUN],[st.PL-RUN,st.PR+RUN],[st.T0-RUN,TOTAL]];
-  // The straight lengths of each ledge run on past the curve and stand a little proud of it.
-  function ledge(beam,lip,o0,o1,breaks){
-    const spans=breaks??[[0,TOTAL]];
-    for(const[a,b]of spans)sweep(body,m.trim,[...beam,...lip,[-.30,lip.at(-1)[1]],[-.30,beam[0][1]]],cut(a,b));
+  // The straight lengths of each ledge stand 2 cm proud of the curves and run on a hand's breadth past the joint.
+  const RUN=.22,straight=[[0,st.L0+RUN],[st.PL-RUN,st.PR+RUN],[st.T0-RUN,TOTAL]];
+  function ledge(beam,lip,breaks=[[0,TOTAL]]){
+    for(const[a,b]of breaks)sweep(body,m.trim,[...beam,...lip,[-.30,lip.at(-1)[1]],[-.30,beam[0][1]]],cut(a,b));
     if(far)return;
-    for(let[a,b]of straight){
-      if(breaks&&a>st.L0&&b<st.T0)continue;
-      const q=[];
-      if(a>0&&b<TOTAL||a===0)q.push(...tangent(a,b));else q.push(...tangent(a,st.T2),...path.filter(k=>k.s>=st.T2-.01).slice(0));
-      const out=lip.map(([o,y],i)=>[o+(i?.05:.0),y+(i===lip.length-1?.012:0)]);
-      sweep(body,m.trim,[...out,[o0,out.at(-1)[1]],[o0,lip[0][1]]],q);
+    for(const[a,b]of straight){
+      if(breaks.length>1&&a>st.L0&&b<st.T0)continue;
+      const out=lip.map(([o,y],i)=>[o+(i?.02:0),y+(i===lip.length-1?.006:0)]);
+      sweep(body,m.trim,[...out,[.2,out.at(-1)[1]],[.2,lip[0][1]]],cut(a,b));
     }
   }
-  // A straight run whose ends are carried on along the tangent.
-  function tangent(a,b){
-    const i=a===0?0:a<st.PR&&a>st.L0?1:2,[p,q,n]=[[[0,0],[st.L0+RUN,0],[0,1]],[[17.05,-2.72+RUN],[17.05,-5.97-RUN],[1,0]],[[T0[0]-TM[0]*RUN,T0[1]-TM[1]*RUN],T2,TN]][i];
-    return[{p,s:a,m:n,a:n,b:n},{p:q,s:b,m:n,a:n,b:n}].slice(0,i===2?1:2);
-  }
   const y=Y;
-  ledge([[-.30,y.cap],[.29,y.cap],[.29,y.cap+.16],[.31,y.cap+.17],[.31,y.cap+.34]],[[.36,4.80],[.42,4.88],[.60,4.93],[.62,4.95],[.62,5.07],[.59,y.f1]],.2,.62,[[0,st.PL+.12],[st.PR-.12,TOTAL]]);
+  ledge([[-.30,y.cap],[.29,y.cap],[.29,y.cap+.16],[.31,y.cap+.17],[.31,y.cap+.34]],[[.36,4.80],[.42,4.88],[.60,4.93],[.62,4.95],[.62,5.07],[.59,y.f1]],[[0,st.PL+.64],[st.PR-.64,TOTAL]]);
   sweep(body,m.cream,[[-.30,y.b2],[.10,y.b2],[.10,y.b2+.12],[.13,y.b2+.13],[.13,y.b2+.46],[.17,y.b2+.48],[.17,y.f2],[-.30,y.f2],[-.30,y.b2]]);
-  ledge([[-.30,y.b3],[.29,y.b3],[.29,y.b3+.20],[.31,y.b3+.21],[.31,y.b3+.52],[.35,y.b3+.54],[.35,y.b3+.62]],[[.40,12.72],[.50,12.84],[.64,12.93],[.68,12.96],[.68,13.10],[.64,y.f3]],.25,.68);
-  ledge([[-.30,y.b4],[.29,y.b4],[.29,y.b4+.11],[.31,y.b4+.12],[.31,y.b4+.44],[.35,y.b4+.46],[.35,y.b4+.50]],[[.38,16.25],[.42,16.40],[.50,16.53],[.57,16.58],[.60,16.60],[.60,16.73],[.56,y.r]],.25,.60);
+  ledge([[-.30,y.b3],[.29,y.b3],[.29,y.b3+.20],[.31,y.b3+.21],[.31,y.b3+.52],[.35,y.b3+.54],[.35,y.b3+.62]],[[.40,12.72],[.50,12.84],[.64,12.93],[.68,12.96],[.68,13.10],[.64,y.f3]]);
+  ledge([[-.30,y.b4],[.29,y.b4],[.29,y.b4+.11],[.31,y.b4+.12],[.31,y.b4+.44],[.35,y.b4+.46],[.35,y.b4+.50]],[[.38,16.25],[.42,16.40],[.50,16.53],[.57,16.58],[.60,16.60],[.60,16.76],[.57,y.r+.05]]);
   // Low kerb under the third-floor glass; roof parapet with its coping.
   sweep(body,m.cream,[[.02,y.f3],[.02,y.f3+.17],[-.36,y.f3+.17],[-.36,y.f3]]);
   sweep(roof,m.cream,[[.03,y.r],[.03,y.para-.16],[.07,y.para-.15],[.07,y.para-.02],[.05,y.para],[-.32,y.para+.02],[-.32,y.para-.08],[-.26,y.para-.09],[-.26,y.r-.25]]);
@@ -201,7 +193,7 @@ window.buildLuiSengChun=detail=>{
   for(let i=0;i<=(far?3:10);i++){const t=i/(far?3:10),k=1-t;REAR.gallery.push([k*k*9.1+2*k*t*8.0+t*t*6.2,k*k*-9.3+2*k*t*-7.35+t*t*-7.35]);}
   REAR.gallery.push([1.95,-7.35]);L.REAR=REAR;L.outline=outline;
   // Roof structures: [u from, to, v from, to].
-  const ROOF=L.ROOF={stair:[8.5,11.3,-4.95,-7.35],louvre:[7.4,12.4,-1.0,-3.3],plant:[1.9,6.1,-4.6,-8.9]};
+  const ROOF=L.ROOF={stair:[8.5,11.3,-4.95,-7.35],louvre:[7.4,12.4,-1.0,-3.3],plant:[1.2,6.1,-1.0,-8.9]};
   const core=[IN[0],IN[1],IN[2],IN[3],...REAR.inner,REAR.wing,[0,REAR.wing[1]]];
   const upper=[...rim(-.30),...REAR.gallery,REAR.wing,[0,REAR.wing[1]]];L.core=core;L.upper=upper;
   const P=poly=>poly.map(p=>xz(...p));
@@ -256,8 +248,8 @@ window.buildLuiSengChun=detail=>{
   if(far)flat(ground,m.brick,island,.115);
 
   const parts=far?[]:[window.luiSengChunFacade(L),window.luiSengChunArcade(L),window.luiSengChunRear(L),window.luiSengChunRoof(L),window.luiSengChunStreet(L)];
-  // Flagpole: tapered white steel with a ball, on the axis of the corner bay.
-  {const[x,z]=xz(15.3,-4.35);tube(roof,m.white,x,y.r+2.75,z,.075,5.5,.04,far?8:20);kit.oval(roof,m.white,x,y.r+5.56,z,.085,.085,.085);}
+  // Two flagpoles of tapered white steel with a ball: behind the corner pediment and behind the Lai Chi Kok Road one.
+  for(const[u,v]of[[15.3,-4.35],[6.85,-.75]]){const[x,z]=xz(u,v);tube(roof,m.white,x,y.r+2.65,z,.075,5.3,.05,far?6:20);if(!far)kit.oval(roof,m.white,x,y.r+5.36,z,.085,.085,.085);}
 
   for(const[g,by]of store)for(const[material,k]of by){
     const geo=new T.BufferGeometry();

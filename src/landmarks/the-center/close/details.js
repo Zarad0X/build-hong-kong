@@ -46,28 +46,35 @@ window.buildTheCenterCloseDetails = function(ctx) {
 
   // =========================================================================
   // 3. BLENDER SCULPTED ASSET #3: 8x PODIUM K-BRACE CHEVRONS (8 instances)
-  // Left bay '>' (scale.x = +1) & right bay '<' (scale.x = -1) on all 4 sides!
+  // Left bay '>' & right bay '<' on all 4 sides. An InstancedMesh does not flip its winding for a
+  // negative scale, so the right bays use a mirrored copy: x negated, triangles turned round.
   // =========================================================================
   if (typeof window.theCenterPodiumChevron === "function") {
-    const chevGeo = window.theCenterPodiumChevron(T);
-    const chevInst = new T.InstancedMesh(chevGeo, mats.braceMat, 8);
-    let idx = 0;
-    for (let s = 0; s < 4; s++) {
-      const ang = s * Math.PI * 0.5;
-      for (const side of [-1, 1]) {
-        const u = side * 14.5;
-        const rOut = 20.42;
+    const leftGeo = window.theCenterPodiumChevron(T), rightGeo = window.theCenterPodiumChevron(T);
+    for (const name of ["position", "normal"]) {
+      const a = rightGeo.attributes[name];
+      for (let i = 0; i < a.count; i++) a.setX(i, -a.getX(i));
+    }
+    const turn = rightGeo.index;
+    for (let i = 0; i < turn.count; i += 3) {
+      const q = turn.getX(i + 1);
+      turn.setX(i + 1, turn.getX(i + 2));
+      turn.setX(i + 2, q);
+    }
+    for (const [side, geo] of [[-1, leftGeo], [1, rightGeo]]) {
+      const chevInst = new T.InstancedMesh(geo, mats.braceMat, 4);
+      for (let s = 0; s < 4; s++) {
+        const ang = s * Math.PI * 0.5, u = side * 14.5, rOut = 20.42;
         _d.position.set(Math.cos(ang) * u + Math.sin(ang) * rOut, 0, -Math.sin(ang) * u + Math.cos(ang) * rOut);
         _d.rotation.set(0, ang, 0);
-        // side = -1 (left bay): '>' points inward (+x toward center). side = +1 (right bay): '<' points inward (-x).
-        _d.scale.set(side === -1 ? 1 : -1, 1, 1);
+        _d.scale.set(1, 1, 1);
         _d.updateMatrix();
-        chevInst.setMatrixAt(idx++, _d.matrix);
+        chevInst.setMatrixAt(s, _d.matrix);
       }
+      chevInst.instanceMatrix.needsUpdate = true;
+      chevInst.castShadow = chevInst.receiveShadow = true;
+      podium.add(chevInst);
     }
-    chevInst.instanceMatrix.needsUpdate = true;
-    chevInst.castShadow = chevInst.receiveShadow = true;
-    podium.add(chevInst);
   }
 
   // 4. The bronze buffalo pair (theCenterBronzeBulls) is mounted in close/ground-floor.js with the pool.

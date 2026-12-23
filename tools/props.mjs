@@ -6,7 +6,8 @@
 //   npm run props -- count               triangles per prop and detail, for a quick budget check
 //   npm run props -- rebuild             re-run the Blender recipe for the bus (studio/tools/hk-bus.py)
 //                                        in a temporary folder and check it reproduces
-//                                        src/shared/props/bus-*.js; needs Blender (BLENDER_BIN)
+//                                        src/shared/props/bus-*.js and the map shell in bus.js;
+//                                        needs Blender (BLENDER_BIN)
 //
 // The grids use the viewer's lights. Screenshots are not committed: attach them to the PR.
 import {mkdir, mkdtemp, readFile, readdir, rm, writeFile} from "node:fs/promises";
@@ -223,8 +224,9 @@ async function rebuild(){
     if(result.status!==0){console.error(result.error?.message??result.stderr);throw new Error("Blender did not finish. Set BLENDER_BIN to the Blender executable.");}
     const version=/Blender (\d+\.\d+\.\d+)/.exec(result.stdout)?.[1]??"?";
     const folder=path.join(source,"shared","props");
+    // bus-*.js hold the close model; bus.js carries the distant shell between markers.
     const made=(await readdir(temp)).filter(f=>f.endsWith(".js")).sort();
-    const kept=(await readdir(folder)).filter(f=>/^bus-.*\.js$/.test(f)).sort();
+    const kept=(await readdir(folder)).filter(f=>/^bus(-.*)?\.js$/.test(f)).sort();
     if(made.join()!==kept.join())throw new Error(`The recipe writes ${made.join(", ")}; the repository has ${kept.join(", ")}.`);
     for(const file of made){
       const [a,b]=await Promise.all([readFile(path.join(temp,file),"utf8"),readFile(path.join(folder,file),"utf8")]);

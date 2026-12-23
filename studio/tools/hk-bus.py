@@ -4,7 +4,9 @@ reusable meshes for src/shared/props/bus.js: the body shell with its wheel arche
 curved windscreens, lamps, mirrors, wipers, bumpers, engine grille, wheels, seats and
 seated passengers. Shape constants live in studio/tools/hk_bus_shape.py. Metres, +X front,
 +Y nearside (kerb), +Z up; the exporter turns this into three.js +X front, -Z nearside, +Y up.
-Writes bus-shell.js, bus-parts.js and bus-gear.js into the folder given after "--".
+Writes bus-shell.js, bus-parts.js and bus-gear.js (close model only) into the folder given
+after "--", and a copy of src/shared/props/bus.js with the distant model's shell replaced
+between its "<blender map shell>" markers, so the map tier needs no mesh file.
 """
 import bpy, bmesh, sys
 from math import pi, cos, sin, sqrt, atan2
@@ -12,7 +14,7 @@ from pathlib import Path
 from mathutils import Vector, Matrix
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from export_mesh import write_meshes
+from export_mesh import write_meshes, mesh_js
 import hk_bus_shape as S
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -106,10 +108,10 @@ def ring(z, n_side, n_corner_f, n_front, n_corner_r, n_rear):
 
 def shell_levels(fine):
     if not fine:
-        return [S.BOTTOM, 0.40, 0.62, 0.95, 1.00, 2.22, 2.95, 3.6, 4.02, 4.20, 4.32, 4.40]
-    zs = [S.BOTTOM, 0.30, 0.33, 0.36, 0.40, 0.48, 0.62, 0.80, 0.95, 0.975, 1.00]
+        return [S.BOTTOM, 0.42, 0.62, 0.95, 1.00, 2.22, 2.95, 3.6, 3.98, 4.22, 4.36, 4.40]
+    zs = [S.BOTTOM, 0.30, 0.33, 0.36, 0.40, 0.44, 0.48, 0.52, 0.56, 0.62, 0.80, 0.95, 0.975, 1.00]
     zs += [1.0 + 0.2 * i for i in range(1, 7)] + [2.22, 2.40, 2.55, 2.75, 2.95]
-    zs += [3.15, 3.40, 3.65, 3.90, 4.02]
+    zs += [3.15, 3.40, 3.65, 3.90, 3.98, 4.02]
     for i in range(1, 11):                          # the roof rounding
         a = pi / 2 * i / 10
         zs.append(4.02 + (S.H - 4.02) * sin(a))
@@ -118,7 +120,7 @@ def shell_levels(fine):
 
 def body_shell(fine=True):
     zs = shell_levels(fine)
-    counts = (40, 7, 6, 5, 5) if fine else (6, 2, 2, 2, 2)
+    counts = (40, 9, 6, 9, 5) if fine else (6, 3, 2, 2, 2)
     bm = bmesh.new()
     rows = []
     for z in zs:
@@ -231,7 +233,7 @@ def outward(mesh, sign=1):
 UPPER_SCREEN = (1.06, 2.98, 4.06)
 BAND = (1.10, 2.24, 2.98)
 LOWER_SCREEN = (1.12, 1.00, 2.24)
-REAR_SCREEN = (0.98, 3.00, 4.02)
+REAR_SCREEN = (0.94, 3.00, 4.06)
 
 
 def front_glass(spec, name, nu=24, nv=10, out=0.006):
@@ -452,8 +454,8 @@ def rear_lamps():
     """Nearside rear lamp cluster: a tall lens on the rear corner (stop/tail, indicator,
     reversing). UV v runs up, u round the corner, for the painted lamp layout."""
     def at(u, v):
-        z = 0.55 + 0.80 * v
-        t = 0.80 + 0.62 * u                           # unrolled metres from the rear centre
+        z = 0.48 + 0.62 * v
+        t = 0.98 + 0.38 * u                           # unrolled metres from the rear centre
         w = S.half_width(z)
         _, rcr = S.radii(z)
         straight = w - rcr
@@ -473,27 +475,15 @@ def rear_lamps():
     return m
 
 
-def engine_grille():
-    """The engine-bay door across the lower rear: a frame and angled louvres."""
-    bm = bmesh.new()
-    x = S.XR - 0.006
-    y0, y1 = -0.92, 0.92
-    z0, z1 = 0.46, 1.30
-    # frame
-    for (ya, yb, za, zb) in ((y0 - 0.05, y1 + 0.05, z1, z1 + 0.05), (y0 - 0.05, y1 + 0.05, z0 - 0.05, z0),
-                             (y0 - 0.05, y0, z0, z1), (y1, y1 + 0.05, z0, z1)):
-        g = bmesh.ops.create_cube(bm, size=1.0)
-        for v in g["verts"]:
-            v.co = Vector((x - 0.012 + v.co.x * 0.024, (ya + yb) / 2 + v.co.y * (yb - ya), (za + zb) / 2 + v.co.z * (zb - za)))
-    n = 14
-    for i in range(n):
-        z = z0 + (z1 - z0) * (i + 0.5) / n
-        g = bmesh.ops.create_cube(bm, size=1.0)
-        for v in g["verts"]:
-            v.co = Vector((v.co.x * 0.05, v.co.y * (y1 - y0), v.co.z * 0.012))
-        bmesh.ops.transform(bm, matrix=Matrix.Translation((x - 0.03, 0, z)) @ Matrix.Rotation(-0.6, 4, 'Y'), verts=g["verts"])
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    return from_bm(bm, "grille")
+def front_bar():
+    """The trim bar across the front between the headlamps, standing 1 cm proud."""
+    def at(u, v):
+        z = 0.785 + 0.055 * v
+        return S.surface_front(-0.60 + 1.20 * u, z, 0.006 + 0.008 * sin(pi * v))
+    m = patch(at, 12, 2, "front bar")
+    outward(m, 1)
+    smooth(m, 60)
+    return m
 
 
 def rear_bumper():
@@ -667,9 +657,17 @@ def passenger():
 OUT.mkdir(parents=True, exist_ok=True)
 shell = body_shell(True)
 low = body_shell(False)
-write_meshes([(shell, "makeHKBusShell", True, True), (low, "makeHKBusShellMap", True, True)],
-             OUT / "bus-shell.js",
-             "Enviro500 MMC 12.8 m body shell (close, map). Original Blender rebuild: studio/tools/hk-bus.py, 0.1 mm units.")
+write_meshes([(shell, "makeHKBusShell", True, True)], OUT / "bus-shell.js",
+             "Enviro500 MMC 12.8 m body shell (close model). Original Blender rebuild: studio/tools/hk-bus.py, 0.1 mm units.")
+# The distant shell lives in bus.js itself: the map tier loads no mesh file.
+RUNTIME = Path(__file__).resolve().parents[2] / "src" / "shared" / "props" / "bus.js"
+START, END = "  // <blender map shell>\n", "  // </blender map shell>\n"
+text = RUNTIME.read_text(encoding="utf8")
+head, rest = text.split(START, 1)
+_, tail = rest.split(END, 1)
+block = mesh_js(low, "MAP_SHELL", "Distant body shell, written by studio/tools/hk-bus.py; do not edit.", True, True)
+block = "".join("  " + line + "\n" for line in block.replace("window.MAP_SHELL=", "const MAP_SHELL=").splitlines())
+(OUT / "bus.js").write_text(head + START + block + END + tail, encoding="utf8", newline="\n")
 lens, cups, lamps, drl = headlamp_parts()
 arms, heads, mglass = mirrors()
 write_meshes([
@@ -682,7 +680,7 @@ write_meshes([
     (arms, "makeHKBusMirrorArms", False, True), (heads, "makeHKBusMirrorHeads", False, True),
     (mglass, "makeHKBusMirrorGlass", False, True), (wipers(), "makeHKBusWipers", False, True),
     (front_bumper(), "makeHKBusFrontBumper", True, True), (rear_bumper(), "makeHKBusRearBumper", True, True),
-    (rear_lamps(), "makeHKBusRearLamp", True, True), (engine_grille(), "makeHKBusGrille", False, True),
+    (rear_lamps(), "makeHKBusRearLamp", True, True), (front_bar(), "makeHKBusFrontBar", False, True),
     (arch_trim(), "makeHKBusArchTrim", False, True),
 ], OUT / "bus-parts.js", "Enviro500 MMC glazing, lamps, mirrors, wipers, bumpers. Original Blender rebuild: studio/tools/hk-bus.py, 0.1 mm units.")
 seat, rail = seat_pair()

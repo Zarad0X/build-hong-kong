@@ -60,9 +60,9 @@ bus.position.set(0,0,-4.6);group.add(bus);
 | 道具 | 遠景（`map`） | 近景 |
 |---|---|---|
 | 細葉榕 | 約 600 | 2,400–5,100，隨樹冠大小 |
-| 雙層巴士 | 668 | 27,000–36,000，隨乘客和廣告 |
+| 雙層巴士 | 716 | 27,000–37,000，隨乘客和廣告 |
 
-`npm test`（`tools/props.test.mjs`）檢查決定性、不同種子確實不同、明確參數被保留，以及這些上限（樹 800 / 6,000，巴士 800 / 40,000）。它也檢查 `bus-*.js`：每個檔案不超過 400 KB，每個工廠能載入，座標有限，法線是單位長度，UV 在 0–1 內。
+`npm test`（`tools/props.test.mjs`）檢查決定性、不同種子確實不同、明確參數被保留，以及這些上限（樹 800 / 6,000，巴士 800 / 40,000）。它也檢查 `bus-*.js`：每個檔案不超過 400 KB，每個工廠能載入，座標有限，法線是單位長度，UV 在 0–1 內；以及沒有 `bus-*.js` 時遠景巴士照樣能建，近景會報錯說要載入近景檔案。
 
 ## 巴士
 
@@ -75,28 +75,30 @@ bus.position.set(0,0,-4.6);group.add(bus);
 - [Kowloon Motor Bus ATENU104 SF5504 86K 2024-05-30](https://commons.wikimedia.org/wiki/File:(HKG-Hong_Kong)_Kowloon_Motor_Bus_ATENU104_SF5504_86K_2024-05-30.jpg)，Flickr 用戶，車頭近景、頭燈和下擋風玻璃
 - [Citybus Route 19P](https://commons.wikimedia.org/wiki/File:Citybus_Route_19P.JPG)，Dltl2010，城巴黃色塗裝的車頭
 - [CTB 8511 15-03-2024](https://commons.wikimedia.org/wiki/File:CTB_8511_15-03-2024(1).jpg)，LN9267，城巴側面
+- [ATENU1466 KMB 108(Rear) 22-05-2026](https://commons.wikimedia.org/wiki/File:ATENU1466_KMB_108(Rear)_22-05-2026.jpg) 和 [KMB ATENU Rear (51291771816)](https://commons.wikimedia.org/wiki/File:KMB_ATENU_Rear_(51291771816).jpg)，車尾：上層大後窗、角位標誌燈、通告板、引擎散熱百葉、豎向尾燈組
 - [3atenu1 ADL enviro500 12.8m prototype](https://commons.wikimedia.org/wiki/File:3atenu1_ADL_enviro500_12.8m_prototype_(14809259448).jpg)，Flickr 用戶，12.8 米原型車
 - 分類：Commons「Alexander Dennis Enviro500 MMC 12.8m buses of Kowloon Motor Bus」「…12m buses of KMB」「Alexander Dennis Enviro500 MMC of Citybus」
 
 **做法**：
 
-- `studio/tools/hk-bus.py` 是 Blender 配方，用 `studio/tools/hk_bus_shape.py` 的車身截面（闊度隨高度收窄、車頭兩層擋風玻璃的傾角、車頂圓角），建出車殼（近景和遠景兩個解析度）、上下擋風玻璃、頭燈組、倒後鏡、水撥、保險槓、尾燈、車尾散熱格柵、輪拱飾邊、輪胎、輪轂、座椅、扶手和乘客。輸出 `src/shared/props/bus-shell.js`、`bus-parts.js`、`bus-gear.js`，用 `export_mesh.py` 的 `write_mesh`，帶 UV 和 Blender 的法線。
+- `studio/tools/hk-bus.py` 是 Blender 配方，用 `studio/tools/hk_bus_shape.py` 的車身截面建車殼：平面上車頭圓角半徑 0.42 米、車尾 0.40 米，車頭下沿向內收 0.20 米、車尾 0.14 米、側裙 6 厘米，車頂側邊、前後穹頂都是圓弧，車頭兩層擋風玻璃各有傾角。另外建上下擋風玻璃、頭燈組、車頭飾條、倒後鏡、水撥、保險槓、豎向尾燈組、輪拱飾邊、輪胎、輪轂、座椅、扶手和乘客。
+- 輸出：近景用的 `src/shared/props/bus-shell.js`、`bus-parts.js`、`bus-gear.js`（`export_mesh.py` 的 `write_meshes`，帶 UV 和 Blender 的法線）；遠景車殼寫進 `bus.js` 自己的 `<blender map shell>` 標記之間，所以遠景只要 `bus.js`。按需載入合併後，`bus.js` 跟遠景層載入，`bus-*.js` 只跟近景層載入。
 - 車殼有一張展開的 UV：近側、遠側、車頂三條。`bus.js` 在 2048×1280 的畫布上畫塗裝、接縫、通風口、窗框黑邊、燈座和車門，窗和車門的位置挖空（alpha 0），透過去看到車廂。
 - 12 米版在車身中段把同一個車殼拉短，所以兩款的輪廓一致。
-- 材質：車漆有清漆層和每部車不同的深淺；玻璃和車漆反射一張畫出來的街景環境圖（日、夜兩張）；輪胎是啞光橡膠加胎壁字樣；污跡在著色器裏按高度、輪拱位置和種子疊加。
+- 材質：車漆有清漆層、每部車不同的深淺，以及一張同樣展開的凹凸圖（面板接縫、側裙分線、擦撞條、窗膠邊、車尾百葉、輪拱唇邊），不加面。玻璃是深茶色，斜看時按菲涅耳變得不透明、反射天空；白天車廂壓暗，從外面只隱約看到乘客；窗柱塗黑，整條窗帶連成深色帶。輪胎是啞光橡膠加胎壁字樣；污跡在著色器裏按高度、輪拱位置和種子疊加。
 - 輪胎、輪轂、座椅、扶手、乘客、企柱用 `InstancedMesh` 共用幾何。
-- `map` 只有 668 面的車殼，塗裝和窗用同一張圖的縮小版畫上去，輪廓和顏色與近景一致。
+- `map` 只有 716 面的車殼，塗裝和窗用同一張圖的縮小版畫上去，輪廓和顏色與近景一致。
 
 **重建**：
 
 ```sh
-BLENDER_BIN=/path/to/blender npm run props -- rebuild   # 在臨時資料夾重跑配方，必須和 src/shared/props/bus-*.js 逐字節相同
+BLENDER_BIN=/path/to/blender npm run props -- rebuild   # 在臨時資料夾重跑配方，bus-*.js 和 bus.js 都必須逐字節相同
 /path/to/blender -b --factory-startup --python-exit-code 1 -P studio/tools/hk-bus.py -- src/shared/props   # 改了配方後重新輸出
 ```
 
-**還沒做到的**：沒有真正的兩軸車身（香港的 Enviro500 MMC 都是三軸）；沒有 2020 年後的新款車頭；車身沒有公司標誌，廣告是自製佔位；車廂只有座位、扶手、樓梯和企柱。
+**還沒做到的**：沒有真正的兩軸車身（香港的 Enviro500 MMC 都是三軸）；沒有 2020 年後的新款車頭；車身沒有公司標誌和 ENVIRO500 字樣，廣告是自製佔位；車廂只有座位、扶手、樓梯和企柱。
 
-三個 `bus-*.js` 共約 320 KB，在按需載入完成前會加進共用腳本。
+三個 `bus-*.js` 共約 320 KB（近景），`bus.js` 約 73 KB（含遠景車殼）。在按需載入合併前它們仍在 `src/index.html` 裏，會加進共用腳本。
 
 ## 改生成器之前
 

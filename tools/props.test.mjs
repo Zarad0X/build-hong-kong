@@ -93,3 +93,14 @@ test("the bus meshes are well formed and within the file limit",async()=>{
   }
   assert(factories>=20,`only ${factories} factories`);
 });
+
+// The distant bus needs only bus.js: its shell is kept there, and the Blender meshes are
+// loaded with the close tier.
+test("the map bus needs no mesh file",async()=>{
+  const ctx=await atlasContext();
+  const vm=await import("node:vm");
+  vm.runInContext(`for(const k of Object.keys(globalThis))if(k.startsWith("makeHKBus"))delete globalThis[k];`,ctx);
+  const P=ctx.HK_PROPS,bus=P.bus({seed:4},"map");
+  assert(P.triangles(bus)>300&&P.triangles(bus)<=800,`map bus has ${P.triangles(bus)} triangles`);
+  assert.throws(()=>P.bus({seed:4}),/close tier/);
+});

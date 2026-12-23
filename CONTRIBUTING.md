@@ -40,6 +40,7 @@ npm run hybrid -- k11                   # inspect an existing hybrid model, then
 # After reviewing the recipe locally, use npm run hybrid -- k11 --rebuild with Blender.
 npm run compare -- blue-house photo.jpg --bearing 200 --distance 40   # a photograph beside the model
 npm run thumb -- blue-house                               # the list thumbnail
+npm run links -- blue-house                               # every cited source still answers
 npm run review -- blue-house                            # open shots/blue-house/review.html and record findings
 npm run ready                                             # every check CI runs, inspect, and a drafted PR description
 ```

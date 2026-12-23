@@ -3,7 +3,7 @@
 window.HK_PROPS=window.HK_PROPS||{};
 (()=>{
   "use strict";
-  const {T,TAU,clamp,mix,rng,noise3,once,painted,contact,builder,tube,bezier}=window.HK_PROPS.lib;
+  const {T,TAU,clamp,mix,rng,noise3,once,painted,dataTexture,gridNoise,foliage,contact,builder,tube,bezier}=window.HK_PROPS.lib;
   // ================================================================ Trees
   // Chinese banyan (Ficus microcarpa), the commonest old tree on Hong Kong streets, slopes and
   // temple yards (Kowloon Park, Nathan Road, temple forecourts):
@@ -30,19 +30,6 @@ window.HK_PROPS=window.HK_PROPS||{};
   // Linear values: the mean of the leaf picture and of the bark picture as the close model
   // shows them at a distance, measured from renders of both tiers side by side.
   const LEAF_MEAN=[.022,.031,.013],BARK=[.2,.185,.155];
-
-  // ---- Pixels drawn straight into arrays: works the same in the browser and in Node tests.
-  function dataTexture(key,w,h,fill,{srgb=true,repeat=true}={}){
-    return once("texture:"+key,()=>{
-      const data=new Uint8Array(w*h*4);fill(data,w,h);
-      const t=new T.DataTexture(data,w,h,T.RGBAFormat);
-      if(srgb)t.colorSpace=T.SRGBColorSpace;
-      if(repeat)t.wrapS=t.wrapT=T.RepeatWrapping;
-      t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;
-      t.anisotropy=8;t.flipY=false;t.needsUpdate=true;
-      return t;
-    });
-  }
 
   // ---- Leaves: eight clusters of sprays in a 4x2 atlas, each cell 1.2-1.7 m across on its
   // card, so a 6 cm leaf is about 20 pixels. A colour picture and a normal map are drawn with the same paths: each leaf is
@@ -132,20 +119,6 @@ window.HK_PROPS=window.HK_PROPS||{};
   // ---- Bark. A seamless 2 m x 4 m tile: smooth grey skin with vertical folds, short pale
   // lenticels across them, darker water stains running down, lichen spots. Alpha carries height
   // for bump shading. Mapped three ways (triplanar) in the shader, so there are no UV seams.
-  // Tileable value noise from a periodic random grid, gx by gy cells over the whole picture.
-  function gridNoise(W,H,gx,gy,seed){
-    const r=rng(seed),g=Float32Array.from({length:gx*gy},()=>r()),out=new Float32Array(W*H);
-    const f=v=>v*v*(3-2*v);
-    for(let y=0;y<H;y++){
-      const fy=y/H*gy,iy=Math.floor(fy),ty=f(fy-iy),y0=iy%gy*gx,y1=(iy+1)%gy*gx;
-      for(let x=0;x<W;x++){
-        const fx=x/W*gx,ix=Math.floor(fx),tx=f(fx-ix),x0=ix%gx,x1=(ix+1)%gx;
-        const a=g[y0+x0]+(g[y0+x1]-g[y0+x0])*tx,b=g[y1+x0]+(g[y1+x1]-g[y1+x0])*tx;
-        out[y*W+x]=a+(b-a)*ty;
-      }
-    }
-    return out;
-  }
   // Detail tile, 1 m across and 2 m up (2 mm a pixel): broad folds, fine vertical wrinkles a
   // centimetre apart and raised horizontal lenticels in the height (alpha); a near-neutral grey
   // in colour, which the mottle below and the vertex colours tint.
@@ -273,31 +246,6 @@ window.HK_PROPS=window.HK_PROPS||{};
       return m;
     });
   }
-  // Foliage cards keep the normals they were given on both faces, so a crown of crossing
-  // cards shades as one rounded volume instead of flickering card by card; the leaf normal map
-  // then tilts each leaf on top of that. A card seen edge-on fades out (its real plane is in
-  // the `card` attribute). Alpha is sharpened by its screen derivative and lifted in the
-  // smaller mipmaps, so the crown does not thin out as it recedes.
-  function foliage(material){
-    material.customProgramCacheKey=()=>"hk-prop-foliage-v3";
-    material.onBeforeCompile=s=>{
-      s.vertexShader="attribute vec3 card;varying float hkFacing;\n"+s.vertexShader.replace("#include <project_vertex>",`#include <project_vertex>
-        vec3 hkCard=normalize(normalMatrix*card);
-        hkFacing=abs(dot(hkCard,normalize(-mvPosition.xyz)));`);
-      s.fragmentShader="varying float hkFacing;\n"+s.fragmentShader
-        .replace("float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;","float faceDirection = 1.0;")
-        .replace("#include <alphatest_fragment>",`
-          {
-            vec2 hkTex=vMapUv*vec2(${ATLAS.w}.,${ATLAS.h}.);
-            float hkMip=max(0.,.5*log2(max(dot(dFdx(hkTex),dFdx(hkTex)),dot(dFdy(hkTex),dFdy(hkTex)))));
-            diffuseColor.a*=1.+hkMip*.28;
-            diffuseColor.a=(diffuseColor.a-.5)/max(fwidth(diffuseColor.a),.0001)+.5;
-          }
-          diffuseColor.a*=smoothstep(.1,.38,hkFacing);
-          #include <alphatest_fragment>`);
-    };
-    return material;
-  }
   function treeMaterials(far){
     return once("banyan-materials-v3-"+(far?"far":"close"),()=>{
       if(far) return {
@@ -308,7 +256,7 @@ window.HK_PROPS=window.HK_PROPS||{};
       return {
         bark:barkMaterial(),
         leaves:foliage(new T.MeshStandardMaterial({map:atlas.map,normalMap:atlas.normalMap,normalScale:new T.Vector2(.65,.65),
-          alphaTest:.5,side:T.DoubleSide,roughness:.56,metalness:0,vertexColors:true})),
+          alphaTest:.5,side:T.DoubleSide,roughness:.56,metalness:0,vertexColors:true}),ATLAS.w,ATLAS.h),
         roots:new T.MeshStandardMaterial({roughness:.86,metalness:0,vertexColors:true}),
         leafDepth:new T.MeshDepthMaterial({map:atlas.map,alphaTest:.5,depthPacking:T.RGBADepthPacking,side:T.DoubleSide}),
         curtain:new T.MeshStandardMaterial({map:rootTexture(),alphaTest:.5,side:T.DoubleSide,roughness:.9,vertexColors:true}),

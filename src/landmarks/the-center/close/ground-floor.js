@@ -879,15 +879,98 @@ window.buildTheCenterGroundFloor = function(ctx) {
     // where edges have been rubbed. The rubbing follows the relief: convex edges are found on the mesh
     // below and carried in the vertex colour.
     const bronzeMat = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45, metalness: 0.7, vertexColors: true });
-    hk.shader(bronzeMat, "tc-bronze-v5", `
+    // What the sculptor left in the wax, too fine for the mesh (2013-05): the hide bunched into lumps over
+    // shoulder and haunch, long folds down the neck, creases where the legs join, hair combed in strokes,
+    // pits of the casting. Painted as a height field over one flank, 2.6 m long by 1.7 m high in
+    // the animal's own frame, then turned into slopes (red, green) with the height kept in blue.
+    const hide = hk.canvas(2048, 1024, (c, w, h) => {
+      const r = hk.rng(6310), X = z => (z + 1.4) / 2.6 * w, Y = y => h - y / 1.7 * h, tau = Math.PI * 2;
+      c.fillStyle = "rgb(128,128,128)"; c.fillRect(0, 0, w, h);
+      c.lineCap = c.lineJoin = "round";
+      const lump = (x, y, a, b, turn, v, k) => {
+        c.save(); c.translate(x, y); c.rotate(turn); c.scale(a, b);
+        const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+        g.addColorStop(0, `rgba(${v},${v},${v},${k})`); g.addColorStop(0.55, `rgba(${v},${v},${v},${k * 0.7})`); g.addColorStop(1, `rgba(${v},${v},${v},0)`);
+        c.fillStyle = g; c.fillRect(-1, -1, 2, 2); c.restore();
+      };
+      // A valley with a rolled lip on one side, built up from ever narrower strokes.
+      const crease = (pts, width, k) => {
+        const run = (dx, v, a, q) => {
+          c.strokeStyle = `rgba(${v},${v},${v},${a})`; c.lineWidth = q; c.beginPath();
+          pts.forEach(([x, y], i) => {
+            if (!i) return c.moveTo(x + dx, y);
+            const [u, t] = pts[i - 1]; c.quadraticCurveTo(u + dx, t, (u + x) / 2 + dx, (t + y) / 2);
+          });
+          c.stroke();
+        };
+        for (let i = 5; i > 0; i--) { run(width * 0.75, 235, k * 0.13, width * i / 5 * 1.3); run(0, 10, k * 0.2, width * i / 5); }
+      };
+      const chunks = (z, y, sz, sy, n, big) => {
+        for (let i = 0; i < n; i++) {
+          const a = r() * tau, d = Math.sqrt(r()), x = X(z + Math.cos(a) * d * sz), v = Y(y + Math.sin(a) * d * sy), q = big * (0.55 + r() * 0.7);
+          lump(x, v + q * 0.35, q * 1.15, q * 0.8, r() * 3, 20, 0.34); lump(x, v, q, q * 0.72, r() * 3, 236, 0.5);
+        }
+        for (let i = 0; i < n * 0.4; i++) {
+          const a = r() * tau, d = Math.sqrt(r()); let x = X(z + Math.cos(a) * d * sz), v = Y(y + Math.sin(a) * d * sy), t = 1.2 + r() * 1.4; const pts = [[x, v]];
+          const bend = (r() - 0.5) * 1.1;
+          for (let j = 0; j < 5; j++) { t += bend + (r() - 0.5) * 0.5; x += Math.cos(t) * big * 0.36; v += Math.sin(t) * big * 0.36; pts.push([x, v]); }
+          crease(pts, 20 + r() * 16, 0.34);
+        }
+      };
+      for (let i = 0; i < 90; i++) lump(r() * w, r() * h, 40 + r() * 90, 30 + r() * 60, r() * 3, r() < 0.5 ? 60 : 196, 0.2);
+      for (let i = 0; i < 7; i++) crease([0, 1, 2, 3, 4].map(j => [X(-0.42 + i * 0.085 + 0.02 * Math.sin(j)) - j * 7, Y(1.2 - j * 0.12)]), 44, 0.12);
+      chunks(0.26, 1.0, 0.24, 0.26, 40, 66); chunks(-0.66, 0.98, 0.24, 0.32, 44, 66); chunks(0.3, 0.55, 0.12, 0.2, 14, 44); chunks(-0.7, 0.5, 0.18, 0.18, 14, 44);
+      for (let i = 0; i < 13; i++) {
+        const z = 0.44 + i * 0.042, o = r() * 0.03;
+        crease([[z, 1.46], [z + 0.045 + o, 1.28], [z + 0.03, 1.08], [z + 0.055 - o, 0.88], [z - 0.02, 0.66 + r() * 0.1]].map(([a, b]) => [X(a), Y(b)]), 20 + r() * 14, 0.3 + r() * 0.16);
+      }
+      for (const [z, y, s] of [[0.30, 0.66, 1], [-0.42, 0.70, -1]]) for (let i = 0; i < 3; i++) {
+        const q = 0.12 + i * 0.05 + r() * 0.02;
+        crease([0, 1, 2, 3, 4].map(j => { const a = -0.5 + j * 0.55; return [X(z + s * Math.cos(a) * q), Y(y + Math.sin(a) * q * (0.8 + r() * 0.35))]; }), 22, 0.4 - i * 0.1);
+      }
+      // Hair: down and back over the barrel, combed steeply on neck and brisket.
+      for (let i = 0; i < 15000; i++) {
+        const x = r() * w, y = r() * h, z = x / w * 2.6 - 1.4, neck = Math.min(1, Math.max(0, (z - 0.3) * 4)), l = 12 + r() * 26;
+        const a = Math.PI * 0.5 + 0.75 - 0.75 * neck + 0.5 * Math.sin(x * 0.011 + Math.sin(y * 0.013) * 1.7) + (r() - 0.5) * 0.35, v = r() < 0.5 ? 40 : 214;
+        c.strokeStyle = `rgba(${v},${v},${v},${0.05 + r() * 0.09 + neck * 0.07})`; c.lineWidth = 1.5 + r() * 2.2;
+        c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + Math.cos(a) * l * 0.5 + 2, y + Math.sin(a) * l * 0.5, x + Math.cos(a + 0.2) * l, y + Math.sin(a + 0.2) * l); c.stroke();
+      }
+      for (let i = 0; i < 420; i++) lump(r() * w, r() * h, 3 + r() * 5, 3 + r() * 4, 0, r() < 0.7 ? 30 : 225, 0.3);
+      const src = c.getImageData(0, 0, w, h), a = src.data, out = c.createImageData(w, h), d = out.data;
+      const at = (x, y) => a[(Math.min(h - 1, Math.max(0, y)) * w + ((x + w) % w)) * 4];
+      for (let y = 0, k = 0; y < h; y++) for (let x = 0; x < w; x++, k += 4) {
+        // Two reaches: a near one for hair and pits, a far one that reads the broad lumps without steps.
+        d[k] = 128 + (at(x + 1, y) - at(x - 1, y)) * 1.5 + (at(x + 7, y) - at(x - 7, y)) * 1.5;
+        d[k + 1] = 128 - (at(x, y + 1) - at(x, y - 1)) * 1.5 - (at(x, y + 7) - at(x, y - 7)) * 1.5;
+        d[k + 2] = a[k]; d[k + 3] = 255;
+      }
+      c.putImageData(out, 0, 0);
+    });
+    hide.wrapS = hide.wrapT = T.RepeatWrapping;
+    hide.colorSpace = T.NoColorSpace;
+    hide.anisotropy = 8;
+    const yc = Math.cos(bullYaw).toFixed(5), ys = Math.sin(bullYaw).toFixed(5);
+    hk.shader(bronzeMat, "tc-bronze-v6", `
       vec3 bn=tcAxis(inverseTransformDirection(normal,viewMatrix)),ray=tcRay();
+      // Into the animal's frame: vColor.g tells the rear one from the front one.
+      mat3 toLocal=mat3(${yc},0.,${ys},0.,1.,0.,-(${ys}),0.,${yc});
+      vec3 lp=toLocal*(hkPos-vec3(${BX.toFixed(2)},${TOP.toFixed(2)},${BZ.toFixed(2)}))/${bullScale.toFixed(2)},ln=toLocal*bn;
+      lp.z+=vColor.g>.5?.92:-1.;
+      vec3 bw=pow(abs(ln),vec3(3.));bw/=bw.x+bw.y+bw.z;
+      vec3 hs=texture2D(tcHide,vec2((lp.z+1.4)/2.6,lp.y/1.7)).rgb;
+      vec3 ht=texture2D(tcHide,vec2((lp.z+1.4)/2.6,(lp.x+1.)/1.7)).rgb;
+      vec3 hf=texture2D(tcHide,vec2((lp.x+2.05)/2.6,lp.y/1.7)).rgb;
+      float cav=(dot(vec3(hs.b,ht.b,hf.b),bw)-.5)*vColor.b;
+      vec3 slope=vec3(0.,hs.g-.5,hs.r-.5)*bw.x+vec3(ht.g-.5,0.,ht.r-.5)*bw.y*.7+vec3(hf.r-.5,hf.g-.5,0.)*bw.z*.8;
+      ln=normalize(ln-slope*1.8*vColor.b);
+      bn=normalize(ln*toLocal);
       vec2 pa=mat2(.8,.6,-.6,.8)*(hkPos.zy+hkPos.x*vec2(.7,.5)),pb=mat2(.5,-.87,.87,.5)*(hkPos.zy+hkPos.x*vec2(-.6,.8));
       vec3 d1=vec3(tcValue(pa*6.),tcValue(pb*6.4+4.),tcValue(pa*5.6+18.))-.5;
       vec3 d2=vec3(tcValue(pb*21.),tcValue(pa*23.+2.),tcValue(pb*22.+5.))-.5;
-      vec3 dn=normalize(bn+d1*.24+d2*.16);
+      vec3 dn=normalize(bn+d1*.14+d2*.10);
       float edge=smoothstep(.52,.86,vColor.r)*(1.-.85*smoothstep(.93,.985,vColor.r)),hollow=smoothstep(.48,.2,vColor.r);
-      float rub=clamp(edge*.55+smoothstep(.55,1.,bn.y)*.18+(tcValue(pa*1.3+3.)-.5)*.16,0.,1.);
-      vec3 base=mix(vec3(.034,.0225,.0155),vec3(.115,.066,.033),rub)*(1.-.45*hollow);
+      float rub=clamp(edge*.55+smoothstep(.55,1.,bn.y)*.18+(tcValue(pa*1.3+3.)-.5)*.16+cav*.75,0.,1.);
+      vec3 base=mix(vec3(.034,.0225,.0155),vec3(.115,.066,.033),rub)*(1.-.45*hollow)*(1.+min(cav,0.)*1.3);
       vec3 key=normalize(vec3(-.55,.75,.35));
       float dif=pow(max(dot(dn,key)*.5+.5,0.),2.2);
       vec3 r1=reflect(ray,dn);
@@ -896,7 +979,7 @@ window.buildTheCenterGroundFloor = function(ctx) {
       vec3 metal=mix(vec3(.21,.165,.13),vec3(.44,.31,.19),rub);
       float lit=min(dot(outgoingLight,vec3(1.)),.5);
       outgoingLight=(base*dif*2.1+(mir*.27+spec)*metal*(1.-.55*hollow))*(.72+.56*lit)*mix(.3,1.,hkStrength);
-    `, streetUniforms(), STREET);
+    `, { ...streetUniforms(), tcHide: { value: hide } }, STREET + "uniform sampler2D tcHide;");
     bullGeo = window.theCenterBronzeBulls(T);
     {
       // Mean bend of the surface along the edges at every vertex: above .5 convex, below hollow.
@@ -910,7 +993,21 @@ window.buildTheCenterGroundFloor = function(ctx) {
       });
       bend = bend.map((v, i) => { let t = v * 2, w = 2; for (const j of link[i]) { t += bend[j]; w++; } return t / w; });
       const col = new Float32Array(n * 3);
-      bend.forEach((v, i) => col.fill(0.5 + 0.5 * Math.tanh((v - 1.2) / 7), i * 3, i * 3 + 3));
+      // Which animal a loose piece belongs to (body, eyes, lids, nostrils): by the middle of the piece.
+      const rear = new Int8Array(n).fill(-1), small = new Uint8Array(n);
+      for (let i = 0; i < n; i++) if (rear[i] < 0) {
+        const part = [i]; rear[i] = 0;
+        for (let k = 0; k < part.length; k++) for (const j of link[part[k]]) if (rear[j] < 0) { rear[j] = 0; part.push(j); }
+        if (part.reduce((t, j) => t + P.getZ(j), 0) / part.length < 0.5) for (const j of part) rear[j] = 1;
+        if (part.length < 400) for (const j of part) small[j] = 1;
+      }
+      bend.forEach((v, i) => { 
+        col[i * 3] = 0.5 + 0.5 * Math.tanh((v - 1.2) / 7); col[i * 3 + 1] = rear[i];
+        // Blue: how much of the hide shows. Little on the face and horns, none on eyes, lids and nostrils.
+        const x = P.getX(i), y = P.getY(i), z = P.getZ(i), d = rear[i] ? Math.hypot(x + 0.53, y - 1.34, z - 0.17) : Math.hypot(x + 0.39, y - 1.33, z - 1.41);
+        const crown = rear[i] ? Math.hypot(x + 0.29, z + 0.18) : Math.hypot(x + 0.05, z - 1.66);
+        col[i * 3 + 2] = small[i] ? 0 : Math.max(0.16, Math.min(1, (d - 0.3) / 0.2) * Math.min(1, Math.max(0, ((crown < 0.64 ? 1.38 : 1.56) - y) / 0.1)));
+      });
       bullGeo.setAttribute("color", new T.BufferAttribute(col, 3));
     }
     const bulls = new T.Mesh(bullGeo, bronzeMat);

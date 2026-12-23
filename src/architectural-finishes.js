@@ -3,7 +3,9 @@ window.makeHKFinishes=function(root,detail){
   const T=window.THREE,far=detail==="map",atlas=detail==="mapExterior";
   const eye=new T.Vector3(),toLocal=new T.Matrix4(),strength={value:1},surfaces={};
   if(detail==="district")root.userData.toLocal=toLocal;
-  if(far||atlas)root.userData.facade={surfaces,view:{eye,toLocal,strength}};
+  // On the map the camera has no position of its own, so app.js hands every model the eye.
+  const onMap={value:atlas};
+  if(far||atlas)root.userData.facade={surfaces,view:{eye,toLocal,strength,onMap}};
   function rng(seed){return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)}
   function canvas(w,h,paint){
     const c=document.createElement("canvas");c.width=w;c.height=h;
@@ -11,8 +13,7 @@ window.makeHKFinishes=function(root,detail){
     const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;
     t.wrapS=T.RepeatWrapping;t.anisotropy=4;return t;
   }
-  // A painted infinity cylinder. No photographed skyline or live scene capture.
-  let skyline;
+  // A painted infinity cylinder, shared by every model. No photographed skyline or live scene capture.
   function city(c,w,h){
     const r=rng(719),g=c.createLinearGradient(0,0,0,h);
     for(const [k,col] of [[0,"#275783"],[.25,"#78aacc"],[.46,"#e6e7dc"],[.54,"#a3b6bc"],[.74,"#436273"],[1,"#213a4a"]])g.addColorStop(k,col);
@@ -65,14 +66,15 @@ window.makeHKFinishes=function(root,detail){
   }
   function glass(name,material,amount=.55,height=100,pitch=1.55){
     surfaces[name]=material;
-    if(far)return;
-    skyline??=canvas(1536,512,city);
-    material.skyline=skyline;
-    shader(material,"hk-glass-v1",`
+    // The distant model reflects too. Without a sky to mirror, dark glazing reads as a black hole.
+    const skyline=window.HK_SKYLINE??=canvas(1536,512,city);
+    shader(material,"hk-glass-v2",`
       vec3 n=inverseTransformDirection(normal,viewMatrix);
       vec3 incident=isOrthographic?-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(hkWorld-(hkAtlas?hkEye:cameraPosition));
       vec2 coord=vec2((hkPos.x+hkPos.z)/hkPitch,hkPos.y/4.2);
-      float seed=hkNoise(floor(coord));
+      // Panes smaller than a pixel would sparkle as the map moves, so they settle to the mean.
+      vec2 span=fwidth(coord);
+      float seed=mix(hkNoise(floor(coord)),.5,smoothstep(.3,.9,max(span.x,span.y)));
       vec3 reflected=reflect(incident,n);
       vec2 skyUV=vec2(.5+atan(reflected.z,reflected.x)*.159155+dot(hkPos.xz,vec2(-reflected.z,reflected.x))*.0012,
         .445+.215*clamp(hkPos.y/hkHeight,0.,1.)+reflected.y*.16);
@@ -82,7 +84,7 @@ window.makeHKFinishes=function(root,detail){
       vec3 tint=vec3(.55,.78,.96)*(.83+.17*seed);
       float f=(hkAmount+.13*fresnel)*hkStrength;
       outgoingLight=mix(outgoingLight,sky*tint+diffuseColor.rgb*.14,clamp(f,0.,.91));
-    `,{hkSky:{value:skyline},hkEye:{value:eye},hkStrength:strength,hkAtlas:{value:atlas},hkAmount:{value:amount},hkHeight:{value:height},hkPitch:{value:pitch}},
+    `,{hkSky:{value:skyline},hkEye:{value:eye},hkStrength:strength,hkAtlas:onMap,hkAmount:{value:amount},hkHeight:{value:height},hkPitch:{value:pitch}},
     "uniform bool hkAtlas;uniform float hkAmount,hkHeight,hkPitch,hkStrength;uniform sampler2D hkSky;uniform vec3 hkEye;");
   }
   // Broad reflected bands on satin aluminium. Keep the underlying daylight

@@ -12,8 +12,12 @@
 // - `detail` says which of three models to build. "map" is the distant one, one of dozens on
 //   screen: keep it light. "mapExterior" replaces it when the map comes close, and undefined is
 //   the single-model viewer: both carry every part and the surface finishes, and must look alike.
-// - Finishes (stone coursing, reflective glass, brushed metal) come from makeHKFinishes and
-//   only take effect in the two close models. Register glass under the same name in all three.
+// - Finishes (stone coursing, roof tiles, weathered plaster, reflective glass, brushed metal)
+//   come from makeHKFinishes and only take effect in the two close models. Register glass under
+//   the same name in all three.
+// - Triangles go to the silhouette and the main forms; realism on the big surfaces comes from
+//   texture, colour variation, weathering and roughness. A part under 0.3 m gets a few
+//   segments or a texture, not a fine sphere: npm test counts them (docs/realism.md).
 // - Give every top-level group a name. `npm run inspect -- {{id}}` lists them, and any name
 //   listed under `scenery` in landmark.json is drawn on the map but is not clickable.
 // - Reuse geometries and materials. On the map, meshes that share both are merged into one

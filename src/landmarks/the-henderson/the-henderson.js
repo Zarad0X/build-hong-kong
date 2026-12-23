@@ -703,6 +703,8 @@ window.buildTheHenderson = function(detail) {
       buildTierShellGeo(3, u => lobeStaggerLevels(u)[4] - 1.2, u => lobeStaggerLevels(u)[4] + 0.45, 36, 1, 0.24, 4),
       champagneMetalMat
     ));
+  }
+  if (far) { // podium
     // Simplified sculpted podium cradle piers & North sign fascia
     for (const [px, pz] of [[-12.2, 22.0], [5.8, 22.4], [17.8, 8.2], [18.0, -8.0], [10.0, -21.8], [-11.5, -21.6]]) {
       const pier = new T.Mesh(new T.BoxGeometry(2.4, 17.0, 2.0), champagneMetalMat);
@@ -712,6 +714,8 @@ window.buildTheHenderson = function(detail) {
     const farFascia = new T.Mesh(new T.BoxGeometry(13.6, 3.8, 1.0), champagneMetalMat);
     farFascia.position.set(-3.2, 7.6, 24.4);
     podium.add(farFascia);
+  }
+  if (far) { // grounds
     // Simplified Art Garden green beds & Breathing Tree silhouette
     addPolySlab(garden, [[-28.5, 33], [-10.0, 32.5], [-11.5, 43], [-27.5, 43.5]], 0.04, 0.9, shrubMat, false);
     addPolySlab(garden, [[-25, 46.5], [-5.5, 47.5], [-8.5, 55.2], [-24, 54.5]], 0.04, 0.9, shrubMat, false);

@@ -36,6 +36,7 @@
     ["garden", "琳寶徑藝術花園"],
     ["night", "夜間流光幕牆"]
   ],
+  "props": ["topiary"],
   "scenery": ["the_henderson_plaza", "the_henderson_garden", "the_henderson_footbridges", "the_henderson_night_lights"],
   "shadows": true,
   "closeUp": [56, 30, 78],

@@ -14,7 +14,10 @@ async function propsContext(){
 
 // The banyan's close model is mostly leaf cards and the Blender trunk; its detail is in the
 // leaf atlas, the bark and the trunk's shape (docs/props.md).
-const budgets={tree:{map:800,close:42000},bus:{map:800,close:40000}};
+const budgets={tree:{map:800,close:42000},bus:{map:800,close:40000},
+  topiary:{map:600,close:18000},pot:{map:200,close:3000}};
+const makers=P=>({tree:(seed,d)=>P.tree({seed},d),bus:(seed,d)=>P.bus({seed},d),
+  topiary:(seed,d)=>P.topiary({form:"tree",seed,bed:["none","square","round"][seed%3]},d),pot:(seed,d)=>P.topiary({form:"pot",seed},d)});
 const details=[["map","map"],["close","mapExterior"],["close",undefined]];
 
 // Geometry, vertex colours and what each material shows: buses of one model share their
@@ -47,7 +50,7 @@ test("tubes face outward, so a front-side material shows their near wall",async(
 
 test("props are deterministic per seed and differ between seeds",async()=>{
   const ctx=await propsContext(),P=ctx.HK_PROPS;
-  for(const make of [(seed,d)=>P.tree({species:"banyan",seed},d),(seed,d)=>P.bus({seed},d)]){
+  for(const make of Object.values(makers(P))){
     for(const [,detail] of details){
       assert.equal(fingerprint(make(5,detail)),fingerprint(make(5,detail)));
       const prints=new Set(Array.from({length:8},(_,seed)=>fingerprint(make(seed,detail))));
@@ -74,7 +77,7 @@ test("explicit facts are kept and do not shift the other random choices",async()
 
 test("props stay within their triangle budgets",async()=>{
   const ctx=await propsContext(),P=ctx.HK_PROPS;
-  for(const [kind,make] of [["tree",(seed,d)=>P.tree({seed},d)],["bus",(seed,d)=>P.bus({seed},d)]]){
+  for(const [kind,make] of Object.entries(makers(P))){
     for(const [tier,detail] of details)for(let seed=0;seed<16;seed++){
       const n=P.triangles(make(seed,detail));
       assert(n<=budgets[kind][tier],`${kind} seed ${seed} at ${detail??"viewer"}: ${n} triangles, budget ${budgets[kind][tier]}`);
@@ -86,8 +89,55 @@ test("unknown names fail with the list of known ones",async()=>{
   const ctx=await propsContext(),P=ctx.HK_PROPS;
   assert.throws(()=>P.tree({species:"oak"}),/Known: banyan/);
   assert.throws(()=>P.tree({form:"cone"}),/Known: dome/);
+  assert.throws(()=>P.topiary({form:"cone"}),/Known: tree, pot/);
+  assert.throws(()=>P.topiary({bed:"oval"}),/Known: none, square, round/);
   assert.throws(()=>P.bus({model:"4-axle"}),/Known: e500mmc-12.8, e500mmc-12/);
   assert.throws(()=>P.bus({livery:"some-operator"}),/Known: kmb, kmb-red/);
+});
+
+test("clipped plants keep their stated size, stand on the ground and match between tiers",async()=>{
+  const ctx=await propsContext(),P=ctx.HK_PROPS,T=ctx.THREE;
+  const box=o=>new T.Box3().setFromObject(o);
+  for(let seed=0;seed<8;seed++)for(const detail of ["map",undefined]){
+    const tree=P.topiary({seed,height:6,spread:5,crownBase:2.4},detail),crown=box(tree.getObjectByName(detail?"prop_topiary_crown":"prop_topiary_leaves"));
+    const width=Math.max(crown.max.x-crown.min.x,crown.max.z-crown.min.z),name=`seed ${seed} ${detail??"close"}`;
+    assert(Math.abs(crown.max.y-6)<.6,`${name}: ${crown.max.y.toFixed(2)} m tall, asked for 6`);
+    assert(Math.abs(width-5)<1.1,`${name}: ${width.toFixed(2)} m wide, asked for 5`);
+    assert(Math.abs(crown.min.y-2.4)<.6,`${name}: crown starts at ${crown.min.y.toFixed(2)} m, asked for 2.4`);
+    assert(box(tree).min.y>-.3&&box(tree).min.y<.02,`${name}: planted in the ground, from ${box(tree).min.y.toFixed(2)} m`);
+    // No twig pokes out through the clipped face.
+    const wood=box(tree.getObjectByName("prop_topiary_wood"));
+    assert(wood.max.y<crown.max.y&&wood.max.x<crown.max.x&&wood.min.x>crown.min.x&&wood.max.z<crown.max.z&&wood.min.z>crown.min.z,`${name}: wood outside the crown`);
+    const pot=box(P.topiary({form:"pot",seed,height:1.5,spread:.95},detail));
+    assert(Math.abs(pot.max.y-1.5)<.15&&pot.min.y>-.02,`pot ${name}: ${pot.min.y.toFixed(2)} to ${pot.max.y.toFixed(2)} m`);
+  }
+  const facts=P.topiary({seed:3}).userData.prop,asked=P.topiary({seed:3,height:6.2,bed:"round"}).userData.prop;
+  assert.deepEqual([asked.lean,asked.stems,asked.fresh,asked.height,asked.bed],[facts.lean,facts.stems,facts.fresh,6.2,"round"]);
+  assert.throws(()=>P.topiary({height:2,crownBase:1.8}),/at least 0.8 m/);
+});
+
+test("clipped plants need neither the banyan nor any close-only file",async()=>{
+  const ctx=await atlasContext();
+  assert.deepEqual([...ctx.HK_PROP_SCRIPTS.topiary.close],[],"topiary has no close files");
+  await ctx.HK_LOADER.loadProps(["topiary"],"close");
+  assert.equal(ctx.HK_BANYAN_TRUNKS,undefined,"the banyan trunks must not be downloaded");
+  assert.equal(ctx.HK_PROPS.tree,undefined);
+  for(const form of ctx.HK_PROPS.topiaryForms)assert(ctx.HK_PROPS.triangles(ctx.HK_PROPS.topiary({form,seed:1}))>1000);
+});
+
+// The banyan as it was when clipped plants were added (its leaf helpers moved to core.js then).
+// Changing the banyan on purpose? Look at the gallery, then update these numbers.
+test("the banyan's output has not drifted",async()=>{
+  const ctx=await propsContext(),out=[];
+  for(const detail of ["map",undefined])for(const seed of [0,3]){
+    let sum=0,count=0;
+    ctx.HK_PROPS.tree({seed},detail).traverse(o=>{
+      if(!o.isMesh)return;
+      for(const name of ["position","normal","color","uv"]){const a=o.geometry.attributes[name]?.array??[];count+=a.length;for(let i=0;i<a.length;i++)sum+=a[i]*((i%7)+1);}
+    });
+    out.push([count,Math.round(sum)]);
+  }
+  assert.deepEqual(out,[[2580,7893],[2580,6192],[242560,604355],[251108,448931]]);
 });
 
 // The Blender meshes (src/shared/props/bus-*.js, rebuilt by `npm run props -- rebuild`): every

@@ -53,6 +53,58 @@ window.HK_PROPS.lib=window.HK_PROPS.lib||(()=>{
       return t;
     });
   }
+  // ---- Pixels drawn straight into arrays: works the same in the browser and in Node tests.
+  function dataTexture(key,w,h,fill,{srgb=true,repeat=true}={}){
+    return once("texture:"+key,()=>{
+      const data=new Uint8Array(w*h*4);fill(data,w,h);
+      const t=new T.DataTexture(data,w,h,T.RGBAFormat);
+      if(srgb)t.colorSpace=T.SRGBColorSpace;
+      if(repeat)t.wrapS=t.wrapT=T.RepeatWrapping;
+      t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;
+      t.anisotropy=8;t.flipY=false;t.needsUpdate=true;
+      return t;
+    });
+  }
+
+  // Tileable value noise from a periodic random grid, gx by gy cells over the whole picture.
+  function gridNoise(W,H,gx,gy,seed){
+    const r=rng(seed),g=Float32Array.from({length:gx*gy},()=>r()),out=new Float32Array(W*H);
+    const f=v=>v*v*(3-2*v);
+    for(let y=0;y<H;y++){
+      const fy=y/H*gy,iy=Math.floor(fy),ty=f(fy-iy),y0=iy%gy*gx,y1=(iy+1)%gy*gx;
+      for(let x=0;x<W;x++){
+        const fx=x/W*gx,ix=Math.floor(fx),tx=f(fx-ix),x0=ix%gx,x1=(ix+1)%gx;
+        const a=g[y0+x0]+(g[y0+x1]-g[y0+x0])*tx,b=g[y1+x0]+(g[y1+x1]-g[y1+x0])*tx;
+        out[y*W+x]=a+(b-a)*ty;
+      }
+    }
+    return out;
+  }
+  // Foliage cards keep the normals they were given on both faces, so a crown of crossing
+  // cards shades as one rounded volume instead of flickering card by card; the leaf normal map
+  // then tilts each leaf on top of that. A card seen edge-on fades out (its real plane is in
+  // the `card` attribute). Alpha is sharpened by its screen derivative and lifted in the
+  // smaller mipmaps, so the crown does not thin out as it recedes. w, h: the leaf picture's pixels.
+  function foliage(material,w,h){
+    material.customProgramCacheKey=()=>`hk-prop-foliage-v3-${w}x${h}`;
+    material.onBeforeCompile=s=>{
+      s.vertexShader="attribute vec3 card;varying float hkFacing;\n"+s.vertexShader.replace("#include <project_vertex>",`#include <project_vertex>
+        vec3 hkCard=normalize(normalMatrix*card);
+        hkFacing=abs(dot(hkCard,normalize(-mvPosition.xyz)));`);
+      s.fragmentShader="varying float hkFacing;\n"+s.fragmentShader
+        .replace("float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;","float faceDirection = 1.0;")
+        .replace("#include <alphatest_fragment>",`
+          {
+            vec2 hkTex=vMapUv*vec2(${w}.,${h}.);
+            float hkMip=max(0.,.5*log2(max(dot(dFdx(hkTex),dFdx(hkTex)),dot(dFdy(hkTex),dFdy(hkTex)))));
+            diffuseColor.a*=1.+hkMip*.28;
+            diffuseColor.a=(diffuseColor.a-.5)/max(fwidth(diffuseColor.a),.0001)+.5;
+          }
+          diffuseColor.a*=smoothstep(.1,.38,hkFacing);
+          #include <alphatest_fragment>`);
+    };
+    return material;
+  }
   const rgb=hex=>{const c=new T.Color(hex);return [c.r,c.g,c.b];};
   const scale3=(c,k)=>[c[0]*k,c[1]*k,c[2]*k];
 
@@ -139,7 +191,7 @@ window.HK_PROPS.lib=window.HK_PROPS.lib||(()=>{
     return Math.round(n);
   }
 
-  return {T,TAU,clamp,mix,hash,rng,lattice,noise3,once,painted,rgb,scale3,contact,builder,tube,bezier,triangles};
+  return {T,TAU,clamp,mix,hash,rng,lattice,noise3,once,painted,dataTexture,gridNoise,foliage,rgb,scale3,contact,builder,tube,bezier,triangles};
 })();
 window.HK_PROPS.triangles=window.HK_PROPS.lib.triangles;
 window.HK_PROPS.rng=window.HK_PROPS.lib.rng;

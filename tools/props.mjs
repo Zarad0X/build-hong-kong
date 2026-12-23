@@ -131,6 +131,50 @@ const pages={
   busRear:`(()=>{${renderer}return busShot({seed:3,livery:"kmb-red"},[-12,1.8,-6],[0,1.9,0]);})()`,
   busWheel:`(()=>{${renderer}return busShot({seed:3,livery:"kmb",dirt:.5},[4.5,.9,-3.6],[3.7,.6,-1.2],45);})()`,
   busNight:`(()=>{${renderer}return busShot({seed:9,livery:"citybus-green",lightsOn:true},[13.5,1.7,-6.5],[0,1.9,0]);})()`,
+  topiaryClose:`(()=>{${renderer}
+    return grid((seed,detail)=>P.topiary({form:"tree",seed,bed:["none","square","round"][seed%3]},detail),undefined,{elevation:.1,margin:.8,caption:(p,s)=>{const d=p.userData.prop;
+      return "seed "+s+" · "+d.height.toFixed(1)+" m tall, "+d.spread.toFixed(1)+" m wide · "+d.stems+" stem · "+P.triangles(p).toLocaleString()+" tris";}});
+  })()`,
+  topiaryFar:`(()=>{${renderer}
+    return grid((seed,detail)=>P.topiary({form:"tree",seed,bed:["none","square","round"][seed%3]},detail),"map",{elevation:.5,margin:.8,caption:(p,s)=>"seed "+s+" · map · "+P.triangles(p)+" tris"});
+  })()`,
+  potClose:`(()=>{${renderer}
+    return grid((seed,detail)=>P.topiary({form:"pot",seed},detail),undefined,{elevation:.12,margin:.8,caption:(p,s)=>{const d=p.userData.prop;
+      return "seed "+s+" · "+d.height.toFixed(2)+" m tall, "+d.spread.toFixed(2)+" m wide · "+P.triangles(p).toLocaleString()+" tris";}});
+  })()`,
+  potFar:`(()=>{${renderer}
+    return grid((seed,detail)=>P.topiary({form:"pot",seed},detail),"map",{elevation:.5,margin:.8,caption:(p,s)=>"seed "+s+" · map · "+P.triangles(p)+" tris"});
+  })()`,
+  // A paved office plaza with a row of clipped trees either side of an entrance and a row of
+  // potted balls, after a photograph of The Center (August 2022).
+  topiaryPlaza:(eye,look,fov,{w=1800,h=1100,detail}={})=>`(()=>{${renderer}
+    const {canvas,renderer:r,scene,key}=stage(${w},${h});
+    scene.background=new T.Color("#ccd6db");
+    const yard=new T.Mesh(new T.PlaneGeometry(160,160).rotateX(-Math.PI/2),new T.MeshStandardMaterial({map:paving(),roughness:.9}));
+    yard.material.map.repeat.set(40,40);yard.receiveShadow=true;scene.add(yard);
+    const wall=new T.Mesh(new T.BoxGeometry(60,12,1),new T.MeshStandardMaterial({color:"#6f7f7a",roughness:.6}));wall.position.set(0,6,-14);wall.receiveShadow=true;scene.add(wall);
+    const detail=${JSON.stringify(detail)},put=(o,x,z)=>{const t=P.topiary(o,detail);t.position.set(x,0,z);shadows(t);scene.add(t);};
+    [[-5.4,3],[-5.8,-2.5],[-5.4,-8],[5.6,2.6],[5.9,-3.4],[5.4,-8.6]].forEach(([x,z],i)=>put({form:"tree",seed:[7,5,8,10,3,11][i],bed:"square"},x,z));
+    for(let i=0;i<5;i++)put({form:"pot",seed:i},-1.4+i*1.3,-6.4);
+    fitShadow(key,new T.Box3(new T.Vector3(-10,0,-14),new T.Vector3(10,8,8)));
+    const camera=new T.PerspectiveCamera(${fov},${w}/${h},.05,800);camera.position.set(${eye});camera.lookAt(${look});
+    return shoot(scene,r,canvas,camera);
+  })()`,
+  topiaryTiers:`(()=>{${renderer}
+    const W=1800,Hh=1100,out=document.createElement("canvas");out.width=W;out.height=Hh;const pen=out.getContext("2d");
+    for(const [detail,dist,k] of [["map",50,0],[undefined,50,1],["map",120,2],[undefined,120,3]]){
+      const {canvas,renderer:r,scene,key}=stage(W/2,Hh/2);scene.background=new T.Color("#c9d6dc");
+      const yard=new T.Mesh(new T.PlaneGeometry(600,600).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:"#a09a90",roughness:.96}));yard.receiveShadow=true;scene.add(yard);
+      for(let i=0;i<6;i++){const t=P.topiary({form:"tree",seed:i,bed:"square"},detail);t.position.set(-15+i*6,0,i%2*3);shadows(t);scene.add(t);}
+      for(let i=0;i<8;i++){const t=P.topiary({form:"pot",seed:i},detail);t.position.set(-7+i*2,0,9);shadows(t);scene.add(t);}
+      fitShadow(key,new T.Box3(new T.Vector3(-20,0,-6),new T.Vector3(20,8,12)));
+      const camera=new T.PerspectiveCamera(30,W/Hh,.5,3000);camera.position.set(dist*.4,dist*.55,dist*.73);camera.lookAt(0,2,2);
+      r.render(scene,camera);pen.drawImage(canvas,(k%2)*W/2,Math.floor(k/2)*Hh/2);
+      label(pen,(detail?"遠景 map":"近景 close")+" · "+dist+" m",(k%2)*W/2+8,Math.floor(k/2)*Hh/2+8);
+      r.dispose();r.forceContextLoss();
+    }
+    return out.toDataURL("image/png");
+  })()`,
   // A temple wall with two banyans in a granite yard, from a visitor's eye height.
   temple:`(()=>{${renderer}
     const {canvas,renderer:r,scene,key}=stage(1800,1100);
@@ -244,6 +288,16 @@ async function gallery(){
       ["banyan-under-crown",pages.banyanView("3.2,1.6,-2.4","-2,9,2",72,big)],
       ["banyan-avenue",pages.avenue],["banyan-tiers",pages.tiers],
       ["bus-front",pages.busFront],["bus-citybus",pages.busCitybus],["bus-rear",pages.busRear],["bus-wheel",pages.busWheel],["bus-night",pages.busNight],
+      ["topiary-grid-close",pages.topiaryClose],["topiary-grid-map",pages.topiaryFar],["pot-grid-close",pages.potClose],["pot-grid-map",pages.potFar],
+      ["topiary-crown-3m",pages.topiaryPlaza("1.6,1.65,3.4","5.6,3.4,2",52)],
+      ["topiary-stem-3m",pages.topiaryPlaza("3.2,1.5,4.6","5.6,1.1,2.6",50)],
+      ["topiary-under",pages.topiaryPlaza("4.1,1.6,3.8","6,3.4,2.2",70)],
+      ["topiary-tree-8m",pages.topiaryPlaza("-1,1.65,7.4","5.6,2.9,2.6",48)],
+      ["topiary-pots-3m",pages.topiaryPlaza("1.2,1.5,-3.2","1.2,.75,-6.4",50)],
+      ["topiary-plaza",pages.topiaryPlaza("1,1.6,12.5","0,4.4,-6",66,{w:1240,h:1100})],
+      ["topiary-photo-right",pages.topiaryPlaza("1.6,1.6,10.4","3.2,3.5,0",56,{w:650,h:1290})],
+      ["topiary-photo-left",pages.topiaryPlaza("-1.6,1.6,10","-4.6,3.3,0",56,{w:700,h:1400})],
+      ["topiary-tiers",pages.topiaryTiers],
       ["scene-street-day",pages.street(false)],["scene-street-night",pages.street(true)]];
     const only=process.argv.slice(4);
     for(const [name,code] of jobs.filter(([name])=>!only.length||only.some(part=>name.includes(part)))){
@@ -261,7 +315,8 @@ async function count(){
   const ctx=await atlasContext();
   await ctx.HK_LOADER.loadProps(Object.keys(ctx.HK_PROP_SCRIPTS),"close");
   const P=ctx.HK_PROPS;
-  for(const [kind,make] of [["banyan",(seed,d)=>P.tree({species:"banyan",seed},d)],["bus",(seed,d)=>P.bus({seed},d)]]){
+  for(const [kind,make] of [["banyan",(seed,d)=>P.tree({species:"banyan",seed},d)],["bus",(seed,d)=>P.bus({seed},d)],
+    ["topiary",(seed,d)=>P.topiary({form:"tree",seed,bed:"square"},d)],["pot",(seed,d)=>P.topiary({form:"pot",seed},d)]]){
     for(const detail of ["map",undefined]){
       const counts=Array.from({length:12},(_,seed)=>P.triangles(make(seed,detail)));
       console.log(`${kind.padEnd(7)} ${(detail??"close").padEnd(6)} triangles min ${Math.min(...counts)}  max ${Math.max(...counts)}`);

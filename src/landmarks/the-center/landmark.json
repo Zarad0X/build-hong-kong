@@ -12,7 +12,7 @@
   "height": 346,
   "breadth": 86,
   "color": "#6f8da0",
-  "shape": "73 層、346 米全鋼結構摩天大樓，平面以兩組互轉 45° 的 42.7 米正方形交疊成八角星形。四向凸出角塔於底座以倒金字塔幕牆懸挑，配不鏽鋼 K 形斜撐柱廊、圓形拉索玻璃大堂、長發花園、水池雙銅牛雕塑、階梯塔冠、透空鋼構塔尖及漸密彩色水平霓虹燈帶。",
+  "shape": "73 層、346 米全鋼結構摩天大樓，平面以兩組互轉 45° 的 42.7 米正方形交疊成八角星形。四向凸出角塔於底座以倒金字塔幕牆懸挑，配不鏽鋼 K 形斜撐柱廊、圓形拉索玻璃大堂、長發花園、水池雙銅牛雕塑、階梯塔冠、透空鋼構塔尖，以及 2022 年夜間的藍色水平燈帶與紫紅塔尖。",
   "credit": "劉榮廣伍振民建築師事務所（DLN） · 1998 年 · 皇后大道中 99 號",
   "builtBy": "bclz19",
   "sources": [
@@ -21,6 +21,10 @@
     ["倒金字塔懸挑仰視（2010）", "https://commons.wikimedia.org/wiki/File:The_Centre,_Hong_Kong_-_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_(5234982554).jpg"],
     ["長發花園與圓形玻璃廳（2015）", "https://commons.wikimedia.org/wiki/File:The_Center_Cheung_Fat_Garden_2015.jpg"],
     ["廣場水池與梁巨廷雙牛銅雕（2014）", "https://commons.wikimedia.org/wiki/File:HK_Central_The_Center_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_square_pool_n_OX_sculpture_Sep-2014.JPG"],
+    ["大堂速通閘與橢圓天花（2022）", "https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_office_lobby_entrance_gates_January_2022_Px3_01.jpg"],
+    ["皇后大道中正門與弧形雨篷（2022）", "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_99_Queen%27s_Road_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_August_2022_Px3_10.jpg"],
+    ["雙牛銅雕側影（2013）", "https://commons.wikimedia.org/wiki/File:HK_Central_The_Center_square_pool_May-2013.JPG"],
+    ["夜間藍色燈帶與紫紅塔尖（2022）", "https://commons.wikimedia.org/wiki/File:Statue_Square_bus_stop_03-09-2022.jpg"],
     ["夜間彩色霓虹燈帶（2011）", "https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0_%E5%8A%A0%E5%86%95%E8%87%BA_%E5%A4%9C%E6%99%AFCoronation_Terrace_view_night_IFC_Feb-2011.JPG"],
     ["地政總署 Z19 航拍正射圖", "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/19/428393/228839.png"],
     ["OSM 塔樓與地塊輪廓", "https://www.openstreetmap.org/way/148228888"]
@@ -33,7 +37,7 @@
     ["plaza", "廣場水池與銅牛"],
     ["garden", "長發花園玻璃廳"],
     ["lobby", "玻璃大堂與電梯"],
-    ["night", "夜間霓虹燈帶"]
+    ["night", "夜間燈帶"]
   ],
   "scenery": ["the-center_ground"],
   "shadows": true,

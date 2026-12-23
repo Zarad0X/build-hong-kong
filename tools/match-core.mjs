@@ -148,12 +148,20 @@ export async function search(evaluate,{starts,steps,bounds=[],keep=3,halvings=3,
 
 // ---- The local record a reviewer fills, shots/<id>/match.json.
 
+// The items of the general standard (studio/QUALITY.md「通用標準」): three viewing distances, then
+// the kinds of part. A finding names one of them, and a reviewer gives each a verdict every round.
 export const aspects={
-  massing:"體量與比例",bays:"層數與開間",roofline:"屋頂與脊飾",openings:"門窗與閘欄",materials:"材質與顏色",
-  signature:"專屬構件",interior:"室內氣氛",context:"周邊環境",scale:"人物與尺度",detail:"缺少的細節",
+  far:"地圖遠看",street:"街上看",near:"走近看",
+  massing:"體量與比例",metal:"金屬",glass:"玻璃",masonry:"石材磚瓦",signature:"標誌構件",
+  entrance:"入口與地面層",interior:"室內",planting:"綠植",context:"周邊",
 };
+const always=["far","street","near","massing"];
+export const verdicts={pass:"合格",fail:"不合格",na:"不適用",unknown:"照片不足"};
 export const severities={severe:"嚴重",moderate:"一般",minor:"輕微"};
-export const statuses={open:"未處理",fixed:"已修正",kept:"保留"};
+// "addressed" is the builder's word and "confirmed" a later reviewer's; only the second counts.
+export const statuses={open:"未處理",addressed:"建模者稱已處理",confirmed:"複核者確認已修正",kept:"保留"};
+const unrecorded="未記錄";
+const same=(a,b)=>String(a??"").trim().toLowerCase()===String(b??"").trim().toLowerCase();
 
 // Commons dates are free text ("2025-11-15", "2016", "3 July 2009"). A sortable YYYY[-MM[-DD]]
 // or "" when no year can be read.
@@ -164,8 +172,40 @@ export function dateKey(taken){
 }
 
 export function blankMatch(id,photos){
-  return {id,state:photos.map(p=>dateKey(p.taken)).filter(Boolean).sort().at(-1)?.slice(0,7)??"",round:1,reviewer:"",
+  return {id,state:photos.map(p=>dateKey(p.taken)).filter(Boolean).sort().at(-1)?.slice(0,7)??"",round:1,builder:"",reviews:[],
     photos:Object.fromEntries(photos.map(p=>[p.file,{relevant:null}])),findings:[]};
+}
+
+// Records made before each round named its reviewer and model. A difference marked "fixed" there
+// may have been marked by the builder, so it becomes the builder's claim and a new round has to
+// confirm it. Returns true when the record was converted.
+const oldAspects={bays:"massing",roofline:"massing",scale:"massing",openings:"entrance",detail:"near"};
+const material=(...texts)=>{for(const t of texts){if(/鋼|金屬|銅|鋁/.test(t))return "metal";if(/玻璃|幕牆/.test(t))return "glass";}return "masonry";};
+export function upgradeMatch(match){
+  if(!match||Array.isArray(match.reviews))return false;
+  match.builder??="";
+  if(!match.reviewer&&!match.findings?.length){delete match.reviewer;match.reviews=[];return true;}
+  match.reviews=Array.from({length:match.round||1},(_,i)=>({round:i+1,model:unrecorded,
+    reviewer:i+1===match.round&&match.reviewer||unrecorded,verdicts:{}}));
+  match.round=match.reviews.length+1;
+  delete match.reviewer;
+  for(const f of match.findings??[]){
+    f.aspect=f.aspect==="materials"?material(f.part,f.real):oldAspects[f.aspect]??f.aspect;
+    f.raised??=1;
+    if(f.status==="fixed")f.status="addressed";
+  }
+  return true;
+}
+
+// The entry of the current round, tied to the model that was rendered for it. A round that has
+// been reviewed belongs to the model its reviewer saw; a changed model needs another round.
+export function openRound(match,key,eye){
+  const review=match.reviews.find(r=>r.round===match.round);
+  if(review?.reviewer&&review.model!==key)
+    throw new Error(`The model has changed since round ${match.round} was reviewed, so that review no longer describes it. Set "round" to ${match.round+1} in match.json and run this again, then have a reviewer look at the new pictures.`);
+  if(review)return Object.assign(review,{model:key,eye});
+  match.reviews.push({round:match.round,reviewer:"",model:key,eye,verdicts:{}});
+  return match.reviews.at(-1);
 }
 
 // Returns a list of problems; empty means the record is usable.
@@ -174,6 +214,10 @@ export function checkMatch(match,photoFiles){
   if(!match||typeof match!=="object")return ["match.json is not an object."];
   if(!/^\d{4}(-\d{2})?$/.test(match.state??""))problems.push('state: the date of the real state being modelled, as "YYYY" or "YYYY-MM".');
   if(!Number.isInteger(match.round)||match.round<1)problems.push("round: a whole number from 1.");
+  const photo=(at,file)=>{
+    if(!files.has(file))problems.push(`${at}.photo: a photograph file from refs/index.json.`);
+    else if(match.photos?.[file]?.relevant===false)problems.push(`${at}.photo: ${file} is marked not relevant.`);
+  };
   for(const [file,entry] of Object.entries(match.photos??{})){
     if(!files.has(file))problems.push(`photos.${file}: no such photograph in refs/index.json.`);
     if(entry&&![true,false,null,undefined].includes(entry.relevant))problems.push(`photos.${file}.relevant: true, false or null.`);
@@ -183,40 +227,75 @@ export function checkMatch(match,photoFiles){
       problems.push(`photos.${file}.hint: bearing and distance, or from [lng, lat], plus optional eye, fov, pan, tilt; or view (one of the viewer's detail views).`);
     else if(hint&&("bearing" in hint)!==("distance" in hint))problems.push(`photos.${file}.hint: bearing and distance go together.`);
   }
+  const reviews=match.reviews??[];
+  reviews.forEach((r,i)=>{
+    const at=`reviews[${i}]`;
+    if(r.round!==i+1||r.round>match.round)problems.push(`${at}.round: one entry per round, from 1, none after the current round ${match.round}.`);
+    if(r.reviewer&&match.builder&&same(r.reviewer,match.builder))problems.push(`${at}.reviewer: ${r.reviewer} built the model; another person or a fresh agent reviews it.`);
+    for(const [key,v] of Object.entries(r.verdicts??{})){
+      const here=`${at}.verdicts.${key}`;
+      if(!(key in aspects)){problems.push(`${here}: one of ${Object.keys(aspects).join(", ")}.`);continue;}
+      if(!(v?.verdict in verdicts)){problems.push(`${here}.verdict: pass, fail, na or unknown.`);continue;}
+      if(!v.why)problems.push(`${here}.why: what the pictures show, or why the item does not apply or cannot be judged.`);
+      if(v.verdict==="pass")photo(here,v.photo);
+      if(v.verdict==="na"&&always.includes(key))problems.push(`${here}: every place is seen this way; use unknown when the photographs do not show it.`);
+    }
+  });
   (match.findings??[]).forEach((f,i)=>{
     const at=`findings[${i}]`;
     if(!(f.aspect in aspects))problems.push(`${at}.aspect: one of ${Object.keys(aspects).join(", ")}.`);
     if(!f.part)problems.push(`${at}.part: which part of the building.`);
-    if(!files.has(f.photo))problems.push(`${at}.photo: a photograph file from refs/index.json.`);
-    else if(match.photos?.[f.photo]?.relevant===false)problems.push(`${at}.photo: ${f.photo} is marked not relevant.`);
+    photo(at,f.photo);
     for(const key of ["real","model"])if(!f[key]||f[key].length<4)problems.push(`${at}.${key}: describe what the ${key==="real"?"photograph":"model"} shows.`);
     if(!(f.severity in severities))problems.push(`${at}.severity: severe, moderate or minor.`);
-    if(!(f.status in statuses))problems.push(`${at}.status: open, fixed or kept.`);
+    if(!Number.isInteger(f.raised)||f.raised<1||f.raised>match.round)problems.push(`${at}.raised: the round that found it.`);
+    if(f.status==="fixed")problems.push(`${at}.status: "fixed" does not say who judged it. The builder writes "addressed"; a reviewer in a later round writes "confirmed".`);
+    else if(!(f.status in statuses))problems.push(`${at}.status: open, addressed, confirmed or kept.`);
+    if(f.status==="confirmed"&&!(f.confirmed>f.raised&&reviews.some(r=>r.round===f.confirmed&&r.reviewer)))
+      problems.push(`${at}.confirmed: the later round whose named reviewer confirmed the fix. Until then the status is "addressed".`);
     if(f.status==="kept"&&!f.reason)problems.push(`${at}.reason: say why it is kept.`);
-    if(f.severity==="severe"&&f.status==="kept")problems.push(`${at}: a severe finding cannot be kept; fix it or argue it down to moderate.`);
-    if(!f.fix&&f.status!=="fixed")problems.push(`${at}.fix: how to close the gap.`);
+    if(f.severity==="severe"&&f.status==="kept")problems.push(`${at}: a severe finding cannot be kept; fix it, or a reviewer lowers its severity.`);
+    if(!f.fix&&f.status!=="confirmed")problems.push(`${at}.fix: how to close the gap.`);
   });
   return problems;
+}
+
+// Pictures in the last round that show an older model than the one its review names.
+export function mixedPictures(match){
+  const last=match.reviews?.at(-1);
+  return Object.entries(match.photos??{}).filter(([,p])=>p?.relevant&&p.solved&&p.solved.model!==last?.model).map(([file])=>file);
 }
 
 // ---- The public summary in studio/landmarks/<id>.md. No photographs and no local paths: each
 // row links the photograph's page and gives its date.
 
-const header="| 部位 | 項目 | 照片 | 實景 | 模型 | 嚴重度 | 處理 | 狀態 |";
+const tables={
+  rounds:["輪次","複核者","模型版本","行人視角"],
+  verdicts:["標準","結論","依據"],
+  findings:["部位","項目","照片","實景","模型","嚴重度","處理","輪次","狀態"],
+};
+const heads={rounds:"### 複核輪次",verdicts:"### 逐項結論",findings:"### 差異"};
 const cell=text=>String(text??"").replace(/\|/g,"\\|").replace(/\s+/g," ").trim();
+const eyeLabels={street:"街上",near:"近牆",views:"登記視角"};
+const eyeText=eye=>Object.entries(eyeLabels).filter(([k])=>eye?.[k]).map(([k,label])=>`${label} ${eye[k]}`).join("、")||"沒有";
 
 export function noteSection(match,index){
   const byFile=new Map(index.map(p=>[p.file,p]));
-  const lines=["## 差異清單","",
-    "由沒有參與建模的複核者，把模型和有日期的實景照片並排比對後填寫（`npm run match`，規範見 studio/QUALITY.md）。","",
-    `對照輪數 ${match.round}`,`實景狀態 ${match.state}`,`複核者 ${cell(match.reviewer)||"待填"}`,"",header,"|---|---|---|---|---|---|---|---|"];
-  for(const f of match.findings??[]){
-    const p=byFile.get(f.photo);
-    const photo=p?`[${dateKey(p.taken)||cell(p.taken)||"日期不明"}](${p.page})`:"待填";
-    const handled=f.status==="kept"?`${cell(f.fix)}；保留原因：${cell(f.reason)}`:cell(f.fix);
-    lines.push("| "+[cell(f.part),aspects[f.aspect]??"待填",photo,cell(f.real),cell(f.model),severities[f.severity]??"待填",handled||"—",statuses[f.status]??"待填"].join(" | ")+" |");
-  }
-  return lines.join("\n")+"\n";
+  const link=file=>{const p=byFile.get(file);return p?`[${dateKey(p.taken)||cell(p.taken)||"日期不明"}](${p.page})`:"待填";};
+  const reviews=match.reviews??[],last=reviews.at(-1);
+  const table=(name,rows)=>[heads[name],"",`| ${tables[name].join(" | ")} |`,"|"+"---|".repeat(tables[name].length),...rows.map(r=>`| ${r.join(" | ")} |`),""];
+  return ["## 差異清單","",
+    "由沒有參與建模的複核者，把模型和這裡有日期的實景照片並排比對後填寫（`npm run match`，標準見 studio/QUALITY.md）。","",
+    `實景狀態 ${match.state}`,"",`建模者 ${cell(match.builder)||"待填"}`,"",
+    ...table("rounds",reviews.map(r=>[r.round,cell(r.reviewer)||"待填",r.model||"待填",r.model===unrecorded?unrecorded:eyeText(r.eye)])),
+    ...table("verdicts",Object.entries(aspects).map(([key,label])=>{
+      const v=last?.verdicts?.[key];
+      return [label,verdicts[v?.verdict]??"待填",v?`${v.photo?link(v.photo)+" ":""}${cell(v.why)}`:"待填"];
+    })),
+    ...table("findings",(match.findings??[]).map(f=>[cell(f.part),aspects[f.aspect]??"待填",link(f.photo),cell(f.real),cell(f.model),severities[f.severity]??"待填",
+      (f.status==="kept"?`${cell(f.fix)}；保留原因：${cell(f.reason)}`:cell(f.fix))||"—",
+      f.status==="confirmed"?`${f.raised}→${f.confirmed}`:f.raised??"待填",statuses[f.status]??"待填"])),
+  ].join("\n").trimEnd()+"\n";
 }
 
 // Replace or insert the section: after 交付複核's own block, before the next "## ".
@@ -234,41 +313,94 @@ export function withSection(text,section){
   return text.replace(/\s*$/,"\n\n")+section;
 }
 
-// Structural check of the public 差異清單. CI cannot see the photographs, so this only holds
-// the record to its shape: dated, linked photographs; resolved severe findings; a second
-// round whenever something was fixed.
-export function readDiffs(text){
+// The tables of a note's 差異清單: arrays of cells under each heading.
+export function diffTables(text){
   const start=text.search(/^## 差異清單\s*$/m);
-  if(start<0)throw new Error("Missing ## 差異清單. Run npm run match -- <id>, have an independent reviewer fill shots/<id>/match.json, then npm run match -- <id> --note.");
-  const rest=text.slice(start).split("\n").slice(1).join("\n");
-  const end=rest.search(/^## /m),block=end<0?rest:rest.slice(0,end);
-  const line=name=>block.split("\n").map(l=>l.trim()).find(l=>l.startsWith(name+" "))?.slice(name.length+1).trim();
-  const rounds=Number(line("對照輪數"));
-  if(!Number.isInteger(rounds)||rounds<1)throw new Error("差異清單: 對照輪數 must be a whole number from 1.");
-  if(!/^\d{4}(-\d{2})?$/.test(line("實景狀態")??""))throw new Error("差異清單: 實景狀態 must be YYYY or YYYY-MM, the date of the state the model follows.");
-  const who=line("複核者");
-  if(!who||/待填/.test(who))throw new Error("差異清單: name the 複核者 (an independent reviewer, not the builder).");
-  const lines=block.split("\n").map(l=>l.trim()),first=lines.findIndex(l=>l.startsWith("|"));
-  const table=[];
-  if(first>=0)for(const l of lines.slice(first)){if(!l.startsWith("|"))break;table.push(l.replace(/^\||\|$/g,"").split(/(?<!\\)\|/).map(c=>c.trim()));}
-  const body=table.slice(1).filter(c=>!c.every(x=>/^:?-+:?$/.test(x)));
-  if(!body.length)throw new Error("差異清單: no rows. Even a close match leaves differences; record them.");
-  let fixed=0;
-  for(const cells of body){
-    const [part,aspect,photo,real,model,severity,handled,status]=cells;
-    const label=(part||"row").slice(0,30);
-    if(cells.length!==8||[part,aspect,photo,real,model,severity,status].some(c=>!c||/待填/.test(c)))throw new Error(`差異清單 "${label}": incomplete row.`);
-    if(!Object.values(aspects).includes(aspect))throw new Error(`差異清單 "${label}": unknown 項目 ${aspect}.`);
-    if(!/https?:\/\//.test(photo)||!/\d{4}/.test(photo))throw new Error(`差異清單 "${label}": 照片 needs the photograph's link and its date.`);
-    if(!Object.values(severities).includes(severity))throw new Error(`差異清單 "${label}": 嚴重度 is 嚴重, 一般 or 輕微.`);
-    if(!Object.values(statuses).includes(status))throw new Error(`差異清單 "${label}": 狀態 is 已修正, 保留 or 未處理.`);
-    if(severity==="嚴重"&&status!=="已修正")throw new Error(`差異清單 "${label}": a 嚴重 difference must be fixed before delivery.`);
-    if(severity==="一般"&&status==="未處理")throw new Error(`差異清單 "${label}": fix a 一般 difference or keep it with a reason.`);
-    if(status==="保留"&&!/保留原因：\S/.test(handled??""))throw new Error(`差異清單 "${label}": say why it is kept (保留原因：…).`);
-    if(status==="已修正")fixed++;
+  if(start<0)return null;
+  const rest=text.slice(start).split("\n").slice(1).join("\n"),end=rest.search(/^## /m),block=end<0?rest:rest.slice(0,end);
+  const lines=block.split("\n").map(l=>l.trim());
+  const line=name=>lines.find(l=>l.startsWith(name+" "))?.slice(name.length+1).trim();
+  const table=name=>{
+    const at=lines.indexOf(heads[name]);
+    if(at<0)return null;
+    const body=lines.slice(at+1),first=body.findIndex(l=>l.startsWith("|")),stop=body.findIndex(l=>l.startsWith("#"));
+    if(first<0||stop>=0&&stop<first)return [];
+    const out=[];
+    for(const l of body.slice(first)){if(!l.startsWith("|"))break;out.push(l.replace(/^\||\|$/g,"").split(/(?<!\\)\|/).map(c=>c.trim()));}
+    return out.slice(1).filter(c=>!c.every(x=>/^:?-+:?$/.test(x)));
+  };
+  return {line,rounds:table("rounds"),verdicts:table("verdicts"),findings:table("findings")};
+}
+
+// Structural check of the public 差異清單. CI cannot see the photographs or know who a reviewer
+// was, so this only holds the record to its shape: reviewed on this model version by someone not
+// named as the builder, a verdict on every item of the standard, dated and linked photographs,
+// and no severe or moderate difference resting on the builder's word.
+export function readDiffs(text,key){
+  const fail=message=>{throw new Error("差異清單: "+message);};
+  const found=diffTables(text);
+  if(!found)throw new Error("Missing ## 差異清單. Run npm run match -- <id>, have an independent reviewer fill shots/<id>/match.json, then npm run match -- <id> --note.");
+  const {line,rounds,verdicts:judged,findings}=found;
+  if(!rounds||!judged||!findings)fail("this is the older form, without the model version, a reviewer for each round and a verdict on each item of the standard. "+
+    "Run npm run match -- <id>: it converts shots/<id>/match.json (已修正 becomes 建模者稱已處理) and opens a new round. Have a reviewer who did not build the model judge that round, then npm run match -- <id> --note.");
+  const blank=c=>!c||/待填/.test(c),dated=c=>/https?:\/\//.test(c)&&/\[\d{4}/.test(c);
+  if(!/^\d{4}(-\d{2})?$/.test(line("實景狀態")??""))fail("實景狀態 must be YYYY or YYYY-MM, the date of the state the model follows.");
+  const builder=line("建模者");
+  if(blank(builder))fail("name the 建模者 (builder in match.json), so the reviewers can be told apart from them.");
+  if(!rounds.length)fail("no 複核輪次.");
+  rounds.forEach(([round,who,model],i)=>{
+    if(Number(round)!==i+1)fail("複核輪次 must run 1, 2, 3 …, one row each.");
+    if(blank(who))fail(`round ${round} names no 複核者 (an independent reviewer, not the builder).`);
+    if(same(who,builder))fail(`round ${round} was reviewed by ${who}, who built the model. Another person or a fresh agent reviews it.`);
+    if(!/^[0-9a-f]{20}$/.test(model)&&!(model===unrecorded&&i<rounds.length-1))fail(`round ${round} has no 模型版本.`);
+  });
+  const last=rounds.at(-1),count=rounds.length;
+  if(last[2]!==key)fail(`round ${count} reviewed model ${last[2]}, but the model is now ${key}. Its scripts or placement changed after the review: set "round" to ${count+1} in match.json, run npm run match -- <id>, and have the new pictures reviewed.`);
+  if(!/\d/.test(last[3]??""))fail("the last round has no picture from standing height (行人視角). Run npm run match -- <id>; where it finds no place to stand, compare a photograph with a registered view near 1.6 m (hint.view).");
+  const verdictOf=new Map();
+  for(const [label,verdict,why] of judged){
+    if(!Object.values(aspects).includes(label)||verdictOf.has(label))fail(`逐項結論: unknown or repeated item ${label}.`);
+    if(!Object.values(verdicts).includes(verdict))fail(`${label}: the 結論 is 合格, 不合格, 不適用 or 照片不足.`);
+    if(blank(why))fail(`${label}: say what the verdict rests on.`);
+    if(verdict==="合格"&&!dated(why))fail(`${label}: 合格 needs a linked, dated photograph of this place.`);
+    if(verdict==="不適用"&&always.some(k=>aspects[k]===label))fail(`${label}: applies to every place; use 照片不足 when no photograph shows it.`);
+    if(verdict==="不合格")fail(`${label}: 不合格. An item that applies and fails has to be fixed before delivery.`);
+    verdictOf.set(label,verdict);
   }
-  if(fixed&&rounds<2)throw new Error("差異清單: something was fixed, so match again after the fix and record 對照輪數 2 or more.");
-  return {rounds,rows:body.length,fixed};
+  const missing=Object.values(aspects).filter(a=>!verdictOf.has(a));
+  if(missing.length)fail("no 結論 for "+missing.join("、")+".");
+  if(!findings.length)fail("no differences listed. Even a close match leaves some; record them.");
+  let fixed=0;
+  for(const cells of findings){
+    const [part,aspect,photo,real,model,severity,handled,when,status]=cells;
+    const bad=message=>fail(`"${(part||"row").slice(0,30)}": ${message}`);
+    if(cells.length!==9||[part,aspect,photo,real,model,severity,when,status].some(blank))bad("incomplete row.");
+    if(!Object.values(aspects).includes(aspect))bad(`unknown 項目 ${aspect}.`);
+    if(!dated(photo))bad("照片 needs the photograph's link and its date.");
+    if(!Object.values(severities).includes(severity))bad("嚴重度 is 嚴重, 一般 or 輕微.");
+    if(!Object.values(statuses).includes(status))bad("狀態 is 未處理, 建模者稱已處理, 複核者確認已修正 or 保留.");
+    if(verdictOf.get(aspect)==="不適用")bad(`${aspect} is marked 不適用, yet a difference is listed under it.`);
+    if(status===statuses.confirmed){
+      const [raised,confirmed]=when.split("→").map(Number);
+      if(!(raised>=1&&confirmed>raised&&confirmed<=count))bad("a fix is confirmed by the reviewer of a later round (輪次 1→2).");
+      fixed++;
+    }else if(severity!=="輕微"&&status===statuses.addressed)bad("only the builder says this is fixed. A reviewer has to confirm it in a later round.");
+    else if(severity==="嚴重")bad("a 嚴重 difference must be fixed, and the fix confirmed by a reviewer, before delivery.");
+    else if(severity==="一般"&&status==="未處理")bad("fix a 一般 difference or keep it with a reason.");
+    if(status==="保留"&&!/保留原因：\S/.test(handled??""))bad("say why it is kept (保留原因：…).");
+  }
+  return {rounds:count,rows:findings.length,fixed,unknown:[...verdictOf].filter(([,v])=>v==="照片不足").map(([a])=>a)};
+}
+
+// The same item failing in several places is a rule, a shared material or a check waiting to be
+// written (studio/EVOLUTION.md). notes: [id, text]. Returns [item, ids] for two places or more.
+export function recurring(notes){
+  const by=new Map();
+  for(const [id,text] of notes)for(const cells of diffTables(text)?.findings??[]){
+    if(!["嚴重","一般"].includes(cells[5]))continue;
+    by.set(cells[1],(by.get(cells[1])??new Set()).add(id));
+  }
+  return [...by].filter(([,ids])=>ids.size>1).map(([item,ids])=>[item,[...ids]]).sort((a,b)=>b[1].length-a[1].length);
 }
 
 // Photographs older than the modelled state by more than `years` may show something that has

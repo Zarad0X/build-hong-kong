@@ -31,7 +31,7 @@ import path from "node:path";
 import {openPage,serve} from "./browser.mjs";
 import {atlasRoutes,loadRegistry,root,source} from "./registry.mjs";
 import {version} from "./quality.mjs";
-import {aspects,blankMatch,checkMatch,dateKey,distanceMap,edgeMap,edgeScore,modelEdges,noteSection,search,severities,stale,statuses,withSection} from "./match-core.mjs";
+import {aspects,blankMatch,checkMatch,dateKey,distanceMap,edgeMap,edgeScore,mixedPictures,modelEdges,noteSection,openRound,readDiffs,search,severities,stale,statuses,upgradeMatch,verdicts,withSection} from "./match-core.mjs";
 
 const usage=`Usage: npm run match -- <id> [options]
   --only 03,05     solve only these photographs (file names without .jpg)
@@ -169,7 +169,7 @@ const solveScript=(id,photo,job)=>`(async()=>{
     pen.drawImage(picture,0,56,W,H);pen.drawImage(plain,W,56);pen.drawImage(both,W*2,56);
     pen.font="600 26px system-ui, sans-serif";pen.textBaseline="middle";pen.fillStyle="#f4f3eb";
     job.caption.split("\\t").forEach((t,i)=>pen.fillText(t,i*W+14,28));
-    return {data:out.toDataURL("image/jpeg",.88)};
+    return {eye:camera.position.y-groundAt(camera.position.x,camera.position.z),data:out.toDataURL("image/jpeg",.88)};
   }
   if(job.point){
     // From a reviewer's hint the search stays close; from a phone's GPS it ranges wider.
@@ -248,6 +248,59 @@ const gridScript=(id,photo,start,step)=>`(async()=>{
   return {tiles,data:sheet.toDataURL("image/jpeg",.85)};
 })()`;
 
+// What a person on the pavement sees: eight sides of the model at standing height, first some way
+// off and then close to the wall. The wall is the median of a fan of level rays from outside, so
+// one tree or flagpole is not taken for it. A place inside something, or staring into something
+// close, moves sideways; where nothing works the side is left out. It suits buildings; for a
+// bridge or a park the reviewer adds a registered view near standing height (hint.view).
+const standing=1.6,streetDistances={street:8,near:3};
+const emptyPhoto="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000"/>');
+const streetScript=(id,heading)=>`(async()=>{
+  ${setup(id,emptyPhoto)}
+  const ray=new T.Raycaster(),solid=[],from=new T.Vector3(),along=new T.Vector3(),turn=${heading}*Math.PI/180;
+  model.traverseVisible(o=>{if(o.isMesh&&!lowly.includes(o)&&o.material?.depthWrite!==false&&o.name!=="studio_only_road_extension")solid.push(o);});
+  const first=(x,y,z,dx,dy,dz,far)=>{
+    along.set(dx,dy,dz).normalize();ray.set(from.set(x,y,z),along);ray.far=far;
+    return ray.intersectObjects(solid,false)[0]?.distance??Infinity;
+  };
+  const shots={street:[],near:[]};
+  for(let k=0;k<8;k++){
+    const a=k*Math.PI/4,ox=Math.sin(a),oz=Math.cos(a),sx=oz,sz=-ox,out=reach+30;
+    const east=ox*Math.cos(turn)-oz*Math.sin(turn),south=ox*Math.sin(turn)+oz*Math.cos(turn);
+    const bearing=Math.round((Math.atan2(east,-south)*180/Math.PI+360)%360),found=[];
+    for(const side of [-6,-3,0,3,6])for(const h of [2.2,4,7]){
+      const d=first(centre.x+ox*out+sx*side,box.min.y+h,centre.z+oz*out+sz*side,-ox,0,-oz,out*2);
+      if(d<Infinity)found.push(out-d);
+    }
+    if(found.length<4)continue;
+    const wall=found.sort((p,q)=>p-q)[found.length>>1];
+    for(const [kind,far] of Object.entries(${JSON.stringify(streetDistances)}))for(const [side,step] of [[0,1],[3,1],[-3,1],[6,1],[-6,1],[0,.7],[0,1.5]]){
+      const d=far*step,x=centre.x+ox*(wall+d)+sx*side,z=centre.z+oz*(wall+d)+sz*side,y=groundAt(x,z)+${standing};
+      let clear=Infinity;
+      for(let i=0;i<8;i++)clear=Math.min(clear,first(x,y,z,Math.sin(i*Math.PI/4),0,Math.cos(i*Math.PI/4),3));
+      if(clear<.7||first(x,y,z,-ox,.05,-oz,200)<d*.45)continue;
+      shots[kind].push({x,y,z,d,bearing,at:[x-ox*d,y+(kind==="street"?2.2:.1),z-oz*d]});break;
+    }
+  }
+  const tw=900,th=600,look=canvas(tw,th),r=new T.WebGLRenderer({canvas:look,antialias:true,preserveDrawingBuffer:true});
+  r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.15;scene.background=new T.Color(0x9fb6c4);
+  const sheets={};
+  for(const [kind,list] of Object.entries(shots)){
+    if(!list.length)continue;
+    const sheet=canvas(2*tw,Math.ceil(list.length/2)*(th+34)),pen=sheet.getContext("2d");pen.fillStyle="#0d1a21";pen.fillRect(0,0,sheet.width,sheet.height);
+    pen.font="600 22px system-ui, sans-serif";pen.textBaseline="middle";pen.fillStyle="#f4f3eb";
+    list.forEach((s,i)=>{
+      camera.fov=58;camera.aspect=tw/th;camera.near=.1;camera.position.set(s.x,s.y,s.z);camera.up.set(0,1,0);camera.lookAt(...s.at);camera.updateProjectionMatrix();
+      r.render(scene,camera);
+      const x=i%2*tw,y=Math.floor(i/2)*(th+34);
+      pen.drawImage(look,x,y+34);pen.fillText("從 "+s.bearing+"° 方向看 · 離牆約 "+s.d.toFixed(0)+" 米 · 眼高 ${standing} 米",x+12,y+18);
+    });
+    sheets[kind]={count:list.length,data:sheet.toDataURL("image/jpeg",.85)};
+  }
+  r.dispose();r.forceContextLoss();
+  return sheets;
+})()`;
+
 const contactScript=items=>`(async()=>{
   const items=${JSON.stringify(items)};
   const columns=5,cw=360,ch=330,rows=Math.ceil(items.length/columns);
@@ -287,17 +340,26 @@ async function main(args){
     console.log(`Started shots/${id}/match.json. The reviewer marks photos.<file>.relevant and fills findings.`);
   }
   const match=await readJson(matchFile);
+  if(upgradeMatch(match)){
+    await writeFile(matchFile,JSON.stringify(match,null,2)+"\n");
+    console.log(`shots/${id}/match.json was in the older form and has been converted. What was marked fixed is now the builder's claim (addressed)`+
+      ` until a reviewer confirms it in round ${match.round}. Check the item (aspect) of each finding, and fill in builder.`);
+  }
   const problems=checkMatch(match,index.map(p=>p.file));
   if(problems.length){console.error("shots/"+id+"/match.json:\n  "+problems.join("\n  "));process.exitCode=1;return;}
 
   if(opts.note){
     assert(match.findings?.length,"match.json has no findings yet. The independent reviewer fills them first.");
+    const mixed=mixedPictures(match);
+    assert(!mixed.length,`${mixed.length} photograph(s) (${mixed.slice(0,6).join(", ")}${mixed.length>6?", …":""}) show another version of the model than round ${match.reviews.at(-1)?.round}. Run npm run match -- ${id} for all the photographs, and have them reviewed.`);
     const notePath=path.join(root,"studio","landmarks",id+".md");
     const text=await readFile(notePath,"utf8");
-    await writeFile(notePath,withSection(text,noteSection(match,index)));
-    const open=match.findings.filter(f=>f.status==="open"),severe=open.filter(f=>f.severity==="severe");
+    const written=withSection(text,noteSection(match,index));
+    await writeFile(notePath,written);
+    try{readDiffs(written,await version(place));}catch(error){console.log("Not ready to deliver yet. "+error.message);}
+    const open=match.findings.filter(f=>["open","addressed"].includes(f.status)),severe=open.filter(f=>f.severity==="severe");
     console.log(`studio/landmarks/${id}.md: 差異清單 written, ${match.findings.length} rows, round ${match.round}.`+
-      (severe.length?`\n${severe.length} severe difference(s) still open: fix them, run npm run match -- ${id} again (round ${match.round+1}) and re-review.`:""));
+      (severe.length?`\n${severe.length} severe difference(s) not confirmed as fixed: fix them, mark them addressed, set round to ${match.round+1}, run npm run match -- ${id} again and have it re-reviewed.`:""));
     return;
   }
 
@@ -378,8 +440,13 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
     "look at shots/"+id+"/match/contact.jpg and mark photos.<file>.relevant true or false, then run again.\n");
 
   // Solve and render.
-  const key=await version(place),budget=Number(opts.budget)||1600,results=[];
+  const key=await version(place),budget=Number(opts.budget)||1600,results=[],eye={street:0,near:0,views:0};
+  openRound(match,key,eye);
   await withViewer(async viewer=>{
+    for(const [kind,sheet] of Object.entries(await viewer.evaluate(streetScript(id,place.heading)))){
+      eye[kind]=sheet.count;
+      await writeFile(path.join(out,`eye-${kind}-r${match.round}.jpg`),png(sheet.data));
+    }
     for(const photo of chosen){
       const entry=match.photos[photo.file]??={};
       const hint=entry.hint??{};
@@ -398,7 +465,7 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
         // (inside a hall, a close detail): no camera is solved.
         const r=await viewer.evaluate(solveScript(id,data,{view:hint.view,caption:caption([`模型 · 視角 ${hint.view} · 未對位`,"疊合 · 僅供比對材質與細節"])}));
         await writeFile(path.join(out,file),png(r.data));
-        entry.solved={view:hint.view,matched:false,by:"reviewer",model:key};
+        entry.solved={view:hint.view,eye:Math.round(r.eye*10)/10,matched:false,by:"reviewer",model:key};
         results.push({photo,matched:false,by:"view"});
         console.log(`${photo.file}  視角 ${hint.view}（未對位）`);
         continue;
@@ -422,13 +489,16 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
       console.log(`${photo.file}  ${label}  score ${r.score.toFixed(3)} (p ${r.precision.toFixed(2)}, r ${r.recall.toFixed(2)}, fill ${r.fill.toFixed(2)})  ${bearing}° ${distance} m eye ${eye.toFixed(1)} fov ${Math.round(fov)}  ${r.evals} renders, ${((Date.now()-started)/1000).toFixed(0)} s${matched?"":r.nearest?"  → "+r.nearest:""}`);
     }
   });
+  eye.views=Object.values(match.photos).filter(p=>p?.relevant&&p.solved?.model===key&&p.solved.eye>=.8&&p.solved.eye<=2.5).length;
+  if(!eye.street&&!eye.near&&!eye.views)console.log("No place to stand was found round this model. Register a view near 1.6 m (detailViews and views) and set hint.view on a photograph taken there.");
   await writeFile(matchFile,JSON.stringify(match,null,2)+"\n");
   await writePage(dir,place,match,index,key);
   const confirmed=results.filter(r=>r.by==="reviewer").length,auto=results.filter(r=>r.by==="auto"&&r.matched).length,views=results.filter(r=>r.by==="view").length;
   console.log(`\nshots/${id}/match.html · ${results.length} photograph(s): ${confirmed} camera(s) confirmed by the reviewer, ${auto} lined up automatically (score ≥ ${matchedScore}, still to confirm), ${results.length-confirmed-auto-views} not lined up, ${views} compared with a chosen view.
 An automatic camera is a proposal. Check it on the page; fix it with --grid <photo>, then --accept <photo>.
 Hand the page and studio/prompts/photo-match-reviewer.md to a reviewer who did not build the model.
-The reviewer records findings in shots/${id}/match.json; then npm run match -- ${id} --note.`);
+Standing height: ${eye.street} pictures from the street, ${eye.near} close to the wall, ${eye.views} registered view(s).
+The reviewer's findings and verdicts go into shots/${id}/match.json (round ${match.round}); then npm run match -- ${id} --note.`);
 }
 
 async function writePage(dir,place,match,index,key){
@@ -439,7 +509,9 @@ async function writePage(dir,place,match,index,key){
   const sevClass={severe:"s3",moderate:"s2",minor:"s1"};
   const finding=f=>`<tr><td><span class="sev ${sevClass[f.severity]}">${esc(severities[f.severity])}</span></td><td>${esc(f.part)}</td><td>${esc(aspects[f.aspect])}</td><td>${esc(f.real)}</td><td>${esc(f.model)}</td><td>${esc(f.fix)}${f.reason?`<br>保留原因：${esc(f.reason)}`:""}</td><td>${esc(statuses[f.status])}</td><td>${esc(f.photo)}</td></tr>`;
   const table=list=>list.length?`<table><tr><th>嚴重度</th><th>部位</th><th>項目</th><th>實景</th><th>模型</th><th>改法</th><th>狀態</th><th>照片</th></tr>${list.map(finding).join("")}</table>`:"<p>還沒有記錄。</p>";
-  const counts=Object.keys(aspects).map(a=>[a,(match.findings??[]).filter(f=>f.aspect===a).length]);
+  const review=match.reviews.find(r=>r.round===match.round);
+  const judged=Object.entries(aspects).map(([a,label])=>{const v=review?.verdicts?.[a];return `<tr><td>${esc(label)}</td><td>${esc(verdicts[v?.verdict]??"未看")}</td><td>${esc(v?.why)}</td><td>${(match.findings??[]).filter(f=>f.aspect===a).length}</td></tr>`;});
+  const eyes=["street","near"].map(k=>`eye-${k}-r${match.round}.jpg`).filter(f=>files.has(f));
   const html=`<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(place.name)} · 實景對照</title>
 <style>body{margin:2% auto;width:94%;max-width:1500px;background:#11222a;color:#ebf1ee;font:16px/1.6 system-ui}h2{color:#eac793;margin:30px 0 6px}
@@ -448,17 +520,19 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 .sev{display:inline-block;padding:0 8px;border-radius:9px;color:#fff;font-weight:700;white-space:nowrap}.s3{background:#c0392b}.s2{background:#b7791f}.s1{background:#5f7470}
 .tag{display:inline-block;padding:0 8px;border-radius:9px;font-weight:700}.ok{background:#2f7a4f}.auto{background:#3d5f7a}.no{background:#7a2f2f}.old{background:#6b4b1f}</style>
 <h1>${esc(place.name)} · 實景對照（第 ${match.round} 輪）</h1>
-<p>模型版本 ${key} · 實景狀態 ${esc(match.state)} · 複核者 ${esc(match.reviewer)||"未填"}。僅供本機查看，照片屬原作者，勿提交。</p>
+<p>模型版本 ${key} · 實景狀態 ${esc(match.state)} · 複核者 ${esc(review?.reviewer)||"未填"}。僅供本機查看，照片屬原作者，勿提交。</p>
 <p>先看黃色輪廓是否壓在照片的屋脊、牆角和門框上。「自動對位」只是程式的提議，要看過才算；對不準就用 <code>--grid</code> 逐步挑選，滿意後 <code>--accept</code>。「未對位」的只能比材質和細節，不能比比例。照片標「舊照」時以較新的照片為準。</p>
 <h2>差異</h2>${table(match.findings??[])}
-<h2>清單覆蓋</h2><p>${counts.map(([a,n])=>`${esc(aspects[a])} ${n}`).join(" · ")}。每一項都要看過；沒有差異也要在備註說明看了哪張照片。</p>
+<h2>逐項結論</h2><table><tr><th>標準</th><th>結論</th><th>依據</th><th>差異</th></tr>${judged.join("")}</table>
+<h2>行人視角</h2><p>眼高 1.6 米，由程式沿建築外圍取位。拿來判斷「街上看」和「走近看」；朝着空地、山坡或水面的不用理會。</p>
+${eyes.map(f=>`<figure><a href="match/${esc(f)}"><img loading="lazy" src="match/${esc(f)}" alt="${esc(f)}"></a></figure>`).join("")||"<p>程式找不到可以站的位置，請用眼高接近 1.6 米的登記視角（hint.view）。</p>"}
 <h2>照片與模型</h2>
 ${shown.map(p=>{
   const e=match.photos[p.file],s=e.solved;
   const rounds=[...files].filter(f=>f.startsWith(p.file.slice(0,-4)+"-r")).sort().reverse();
   return `<figure><img loading="lazy" src="match/${esc(rounds[0]??"")}" alt="${esc(p.file)}">
 <figcaption><b>${esc(p.file)}</b> · ${esc(p.taken||"日期不明")} ${stale(p.taken,match.state)?'<span class="tag old">舊照</span>':""}
-<span class="tag ${s.by==="reviewer"?"ok":s.matched?"auto":"no"}">${s.by==="reviewer"?"相機已確認":s.matched?"自動對位，待確認":"未對位"} ${s.score}</span>${s.nearestView?` · 改看單體機位 ${esc(s.nearestView)}`:""}
+<span class="tag ${s.by==="reviewer"?"ok":s.matched?"auto":"no"}">${s.by==="reviewer"?"相機已確認":s.matched?"自動對位，待確認":"未對位"} ${s.score??""}</span>${s.nearestView?` · 改看單體機位 ${esc(s.nearestView)}`:""}
 · <a href="${esc(p.page)}">${esc(p.title)}</a> · ${esc(p.author)} · ${esc(p.licence)}
 ${rounds.length>1?`<br>較早輪次：${rounds.slice(1).map(f=>`<a href="match/${esc(f)}">${esc(f)}</a>`).join(" ")}`:""}
 <br><code>${esc(s.compare)}</code></figcaption></figure>`;}).join("")}

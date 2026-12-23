@@ -13,9 +13,11 @@
 //              allowed, but each edit there can conflict with every other open pull request
 //   shared     everything else: src/*.js, src/shared/, src/districts/, tools/*.mjs, docs, ...
 //
-// Landmark files together with shared files fail. Indexes give a warning.
+// Landmark files together with shared files fail. Indexes give a warning. Checks that the branch
+// made easier to pass are listed with their old and new values (tools/limits.mjs).
 import {execFileSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
+import {askReason,loosenedSince} from "./limits.mjs";
 import {root} from "./registry.mjs";
 
 const records=new Set(["tools/map-budget.json","tools/terrain-baseline.json","tools/detail-baseline.json","tools/match-baseline.json"]);
@@ -49,15 +51,23 @@ export function verdict(groups){
   return {problems,warnings};
 }
 
-function main(){
+async function main(){
   const base=process.argv[2]??"origin/main";
-  const files=execFileSync("git",["diff","--name-only",`${base}...HEAD`],{cwd:root,encoding:"utf8"}).split("\n").filter(Boolean);
+  const files=execFileSync("git",["-c","core.quotePath=false","diff","--name-only",`${base}...HEAD`],{cwd:root,encoding:"utf8"}).split("\n").filter(Boolean);
   const groups=classify(files);
   const {problems,warnings}=verdict(groups);
   console.log(`${files.length} files changed against ${base}. Landmarks: ${[...groups.landmark.keys()].join(", ")||"none"}. Shared: ${groups.shared.length}.`);
   for(const line of warnings) console.log("warn  "+line);
+  const fork=execFileSync("git",["merge-base",base,"HEAD"],{cwd:root,encoding:"utf8"}).trim();
+  const loose=await loosenedSince(fork,files,"HEAD");
+  if(loose.length) console.log(`\nLOOSENED  ${loose.length} limit(s) are easier to meet than before this branch. ${askReason}`);
+  for(const line of loose){
+    console.log("  "+line);
+    // GitHub shows this on the pull request itself, not only in the log.
+    if(process.env.GITHUB_ACTIONS) console.log("::warning title=Loosened limit::"+line.replaceAll("%","%25"));
+  }
   for(const line of problems) console.log("FAIL  "+line);
   if(problems.length) process.exitCode=1;
 }
 
-if(process.argv[1]===fileURLToPath(import.meta.url)) main();
+if(process.argv[1]===fileURLToPath(import.meta.url)) await main();

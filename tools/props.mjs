@@ -8,7 +8,8 @@
 //                                        scenes; PNGs in shots/props/ by default. Names filter.
 //   npm run props -- count               triangles per prop and detail, for a quick budget check
 //   npm run props -- rebuild             reruns the Blender scripts behind the props (the banyan
-//                                        trunks) into a temporary folder and compares them with
+//                                        trunks, the bus meshes and the bus's distant shell in
+//                                        bus.js) into a temporary folder and compares them with
 //                                        the committed files. Needs Blender (BLENDER_BIN or
 //                                        \`blender\` on PATH); CI does not run it.
 //
@@ -98,6 +99,15 @@ const renderer=`
     for(let i=0;i<5000;i++){const k=60+rr()*40;g.fillStyle="rgba("+k+","+k+","+k+",.5)";g.fillRect(rr()*512,rr()*512,2,2);}
     const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;return t;
   }
+  function busShot(options,position,target,fov=42){
+    const {canvas,renderer,scene,key}=stage(1600,1000,{night:options.lightsOn});
+    scene.background=new T.Color(options.lightsOn?"#141c2b":"#bccbd2");
+    scene.add(ground(120,options.lightsOn?"#2a2b2d":"#7d7d7b"));
+    const bus=P.bus(options,options.detail);shadows(bus);scene.add(bus);
+    fitShadow(key,new T.Box3().setFromObject(bus));
+    const camera=new T.PerspectiveCamera(fov,1.6,.05,500);camera.position.set(...position);camera.lookAt(...target);
+    return shoot(scene,renderer,canvas,camera);
+  }
   function shoot(scene,renderer,canvas,camera){renderer.render(scene,camera);const d=canvas.toDataURL("image/png");renderer.dispose();renderer.forceContextLoss();return d;}
 `;
 
@@ -116,6 +126,11 @@ const pages={
   busFar:`(()=>{${renderer}
     return grid((seed,detail)=>P.bus({seed},detail),"map",{azimuth:2.25,elevation:.7,margin:.8,caption:(p,s)=>"seed "+s+" · map · "+P.triangles(p)+" tris"});
   })()`,
+  busFront:`(()=>{${renderer}return busShot({seed:4,model:"e500mmc-12.8",livery:"kmb",routeNumber:"86K",destination:["錦英苑","Kam Ying Court"]},[10.2,1.5,-2.2],[5,2,0],48);})()`,
+  busCitybus:`(()=>{${renderer}return busShot({seed:6,livery:"citybus",routeNumber:"E23",destination:["機場","Airport"],ad:2},[11.5,1.7,-7.5],[0,1.8,0]);})()`,
+  busRear:`(()=>{${renderer}return busShot({seed:3,livery:"kmb-red"},[-12,1.8,-6],[0,1.9,0]);})()`,
+  busWheel:`(()=>{${renderer}return busShot({seed:3,livery:"kmb",dirt:.5},[4.5,.9,-3.6],[3.7,.6,-1.2],45);})()`,
+  busNight:`(()=>{${renderer}return busShot({seed:9,livery:"citybus-green",lightsOn:true},[13.5,1.7,-6.5],[0,1.9,0]);})()`,
   // A temple wall with two banyans in a granite yard, from a visitor's eye height.
   temple:`(()=>{${renderer}
     const {canvas,renderer:r,scene,key}=stage(1800,1100);
@@ -199,9 +214,9 @@ const pages={
     walk.material.map.repeat.set(60,4);
     for(const m of [kerb,walk]){m.receiveShadow=m.castShadow=true;scene.add(m);}
     const facade=new T.Mesh(new T.BoxGeometry(120,30,1),new T.MeshStandardMaterial({color:night?"#3a3e44":"#c9c3b6",roughness:.9}));facade.position.set(0,15,-14.8);scene.add(facade);
-    const a=P.bus({seed:3,model:"3-axle",livery:"cream-red",routeNumber:"1",destination:["中環","Central"],lightsOn:night});a.position.set(-2,0,-4.6);
-    const b=P.bus({seed:8,model:"2-axle",livery:"yellow",routeNumber:"104",destination:["銅鑼灣","Causeway Bay"],lightsOn:night});b.position.set(-17,0,-4.6);
-    const c=P.bus({seed:5,model:"3-axle",livery:"white-blue",lightsOn:night});c.rotation.y=Math.PI;c.position.set(14,0,1.7);
+    const a=P.bus({seed:3,model:"e500mmc-12.8",livery:"kmb",routeNumber:"1",destination:["中環","Central"],lightsOn:night});a.position.set(-2,0,-4.6);
+    const b=P.bus({seed:8,model:"e500mmc-12",livery:"citybus",routeNumber:"104",destination:["銅鑼灣","Causeway Bay"],lightsOn:night});b.position.set(-17,0,-4.6);
+    const c=P.bus({seed:5,model:"e500mmc-12.8",livery:"citybus-green",lightsOn:night});c.rotation.y=Math.PI;c.position.set(14,0,1.7);
     const tree=P.tree({species:"banyan",seed:4,height:11,form:"lopsided",aerialRoots:.5});tree.position.set(-9,.15,-11);
     for(const o of [a,b,c,tree]){shadows(o);scene.add(o);}
     fitShadow(key,new T.Box3(new T.Vector3(-30,0,-16),new T.Vector3(30,14,8)));
@@ -228,6 +243,7 @@ async function gallery(){
       ["banyan-whole",pages.banyanView("21,4,25","0,6,0",45,big)],
       ["banyan-under-crown",pages.banyanView("3.2,1.6,-2.4","-2,9,2",72,big)],
       ["banyan-avenue",pages.avenue],["banyan-tiers",pages.tiers],
+      ["bus-front",pages.busFront],["bus-citybus",pages.busCitybus],["bus-rear",pages.busRear],["bus-wheel",pages.busWheel],["bus-night",pages.busNight],
       ["scene-street-day",pages.street(false)],["scene-street-night",pages.street(true)]];
     const only=process.argv.slice(4);
     for(const [name,code] of jobs.filter(([name])=>!only.length||only.some(part=>name.includes(part)))){
@@ -253,18 +269,24 @@ async function count(){
   }
 }
 
-// Blender scripts that write a prop's close-tier data: [script, committed output].
-export const rebuilt=[["studio/tools/banyan-trunks.py","src/shared/props/tree-trunks.js"]];
+// Blender scripts that write a prop's data: [script, committed outputs]. A script with one
+// output is given a file name; one with several is given a folder and writes them all there.
+export const rebuilt=[
+  ["studio/tools/banyan-trunks.py",["src/shared/props/tree-trunks.js"]],
+  ["studio/tools/hk-bus.py",["src/shared/props/bus.js","src/shared/props/bus-shell.js","src/shared/props/bus-parts.js","src/shared/props/bus-gear.js"]],
+];
 async function rebuild(){
   const blender=process.env.BLENDER_BIN||"blender",dir=await mkdtemp(path.join(os.tmpdir(),"props-"));
   try{
-    for(const [script,output] of rebuilt){
-      const fresh=path.join(dir,path.basename(output));
-      console.log(`${script} -> ${output}`);
-      execFileSync(blender,["-b","--factory-startup","--python-exit-code","1","-P",path.join(root,script),"--",fresh],{stdio:["ignore","ignore","inherit"]});
-      const same=(await readFile(fresh,"utf8")).replace(/\r\n/g,"\n")===(await readFile(path.join(root,output),"utf8")).replace(/\r\n/g,"\n");
-      console.log(same?"  identical":"  DIFFERS: the committed file was not made by this script, or the script changed without regenerating it.");
-      if(!same) process.exitCode=1;
+    for(const [script,outputs] of rebuilt){
+      const target=outputs.length===1?path.join(dir,path.basename(outputs[0])):dir;
+      console.log(`${script} -> ${outputs.join(", ")}`);
+      execFileSync(blender,["-b","--factory-startup","--python-exit-code","1","-P",path.join(root,script),"--",target],{stdio:["ignore","ignore","inherit"]});
+      for(const output of outputs){
+        const same=(await readFile(path.join(dir,path.basename(output)),"utf8")).replace(/\r\n/g,"\n")===(await readFile(path.join(root,output),"utf8")).replace(/\r\n/g,"\n");
+        console.log(same?`  identical ${path.basename(output)}`:`  DIFFERS ${path.basename(output)}: the committed file was not made by this script, or the script changed without regenerating it.`);
+        if(!same) process.exitCode=1;
+      }
     }
   }finally{await rm(dir,{recursive:true,force:true});}
 }

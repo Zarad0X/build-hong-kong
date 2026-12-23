@@ -67,13 +67,13 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
   // Flat walls beside the arches: brushed bronze boards.
   const boards = glsl(std(0x4a3820, 0.45, 0.4), "hd-boards-v1", `
     ${MN}
-    float bz=hkPos.z/.16,bw=fwidth(bz),bj=1.-smoothstep(.02,.05+bw,.5-abs(fract(bz)-.5));
-    vec3 c=vec3(.060,.039,.019)*(.72+.35*hdHash(vec2(floor(bz),4.))+.18*hdValue(vec2(hkPos.z*30.,hkPos.y*.7)))*(1.-.5*bj/(1.+bw*2.));
+    float bz=hkPos.z/1.3,bw=fwidth(bz),bj=1.-smoothstep(.004,.008+bw,.5-abs(fract(bz)-.5));
+    vec3 c=vec3(.060,.039,.019)*(.84+.14*hdHash(vec2(floor(bz),4.))+.12*hdValue(vec2(hkPos.z*30.,hkPos.y*.7)))*(1.-.7*bj*.02/(.02+bw));
     c*=.65+.75*smoothstep(FLOORY,FLOORY+4.2,hkPos.y);
     outgoingLight=c;`.replaceAll("FLOORY", FLOOR.toFixed(2)), ROOM);
   // Cream ceiling under the mezzanine.
   const cream2 = glsl(std(0xa79e8e, 0.9), "hd-soffit-v1", "outgoingLight=vec3(.235,.208,.165)*(.86+.2*smoothstep(-6.,6.,hkPos.x));");
-  const champagne = std(0x6b6555, 0.5, 0.3), black = std(0x131415, 0.5), white = std(0x7c776f, 0.5), dark = std(0x15181b, 0.9);
+  const champagne = std(0x6b6555, 0.5, 0.3), black = Object.assign(std(0x131415, 0.5), { side: T.DoubleSide }), white = std(0x7c776f, 0.5), dark = std(0x15181b, 0.9);
   const warm = new T.MeshBasicMaterial({ color: 0xffc56e });
   const railGlass = new T.MeshStandardMaterial({ color: 0xaebfc4, roughness: 0.1, transparent: true, opacity: 0.22, side: T.DoubleSide });
   // White marble with grey veins; it mirrors the bright windows, the ceiling and the gold wall.
@@ -127,9 +127,10 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
   const WELL = { x: 8.0, z: -4.2, a: 2.0, b: 5.6 };
   const ring = (grow, n = 40) => Array.from({ length: n }, (_, i) => {
     const q = i / n * Math.PI * 2, c = Math.cos(q), s = Math.sin(q);
-    return [WELL.x + Math.sign(c) * Math.abs(c) ** 0.55 * (WELL.a + grow), WELL.z + Math.sign(s) * Math.abs(s) ** 0.55 * (WELL.b + grow)];
+    const g = s > 0.5 ? 0 : grow;
+    return [WELL.x + Math.sign(c) * Math.abs(c) ** 0.55 * (WELL.a + g), WELL.z + Math.sign(s) * Math.abs(s) ** 0.55 * (WELL.b + g)];
   });
-  put(slab(flat(outline(FLOOR, -0.45)), FLOOR, ring(0)), marble);
+  put(slab(flat(outline(FLOOR, -0.45)), FLOOR, ring(0.16, 80)), marble); // the hole's edge lies hidden under the well's surround
   // The high ceiling runs back over the fifth floor to a wall that turns east along the glass.
   const back = -1.2, over = outline(CEILING, -0.4, p => p[0] > back), far = Math.max(...over.map(p => p[2])), near = Math.min(...over.map(p => p[2]));
   put(slab([...flat(over), [back, near], [back, far]].sort((p, q) => Math.atan2(p[1], p[0] - 9) - Math.atan2(q[1], q[0] - 9)), CEILING), plaster);
@@ -203,30 +204,36 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
   }
 
   // ---- Escalators ----
-  const plate = std(0x4a4b4d, 0.45, 0.3), comb = std(0x8a8a86, 0.4, 0.3), step = glsl(std(0x2e2f31, 0.6, 0.2), "hd-step-v1", `
+  const plate = std(0x35332f, 0.5), comb = std(0x77746d, 0.5), step = glsl(std(0x2e2f31, 0.6, 0.2), "hd-step-v1", `
     float sx=abs(hkPos.x)+abs(hkPos.z),sw=fwidth(sx);
     outgoingLight=vec3(.055,.056,.06)*(.55+.75*max(hdAxis(inverseTransformDirection(normal,viewMatrix)).y,0.))*(1.-.35*step(.5,fract(sx*24.))*(1.-smoothstep(.01,.03,sw)));`);
   function escalator(from, to, width = 1.05) {
     const g = new T.Group(), a = V(...from), b = V(...to), run = Math.hypot(b.x - a.x, b.z - a.z), rise = b.y - a.y;
     g.position.copy(a); g.rotation.y = Math.atan2(-(b.z - a.z), b.x - a.x);
     const mesh = (geo, mat) => { const m = new T.Mesh(geo, mat); g.add(m); return m; };
-    const line = off => new T.CatmullRomCurve3([V(-1.5, off, 0), V(-0.4, off, 0), V(0.9, off + rise * 0.06, 0), V(run - 0.9, rise * 0.94 + off, 0), V(run + 0.4, rise + off, 0), V(run + 1.5, rise + off, 0)], false, "catmullrom", 0.3);
+    // Level landing, an easy bend, the slope, a second bend; most points lie in the bends.
+    const bend = (x, y, up) => Array.from({ length: 9 }, (_, i) => { const t = i / 8, k = rise / run; return [x - 0.9 + 1.8 * t, y + (up ? k * 0.9 * t * t : -k * 0.9 * (1 - t) ** 2)]; });
+    const line = off => new T.CatmullRomCurve3([[-1.5, 0], ...bend(0, 0, true), ...bend(run, rise, false), [run + 1.5, rise]].map(([x, y]) => V(x, y + off, 0)), false, "centripetal");
     const count = Math.ceil(run / 0.4);
     const treads = new T.InstancedMesh(new T.BoxGeometry(0.42, 0.5, width), step, count), m = new T.Matrix4();
     for (let i = 0; i < count; i++) treads.setMatrixAt(i, m.makeTranslation((i + 0.5) * run / count, (i + 0.5) * rise / count - 0.25, 0));
     g.add(treads);
     for (const side of [-1, 1]) {
       const z = side * (width / 2 + 0.16);
-      const rail = line(0.95).getPoints(22), turn = (x, y, side) => Array.from({ length: 7 }, (_, k) => { const q = Math.PI * (k + 0.5) / 7; return V(x + side * 0.42 * Math.sin(q), y + 0.53 - 0.42 * Math.cos(q), 0); }), loop = turn(-1.5, 0, -1), loop2 = turn(run + 1.5, rise, 1).reverse();
-      mesh(new T.TubeGeometry(new T.CatmullRomCurve3([...loop, ...rail, ...loop2], false, "centripetal"), 76, 0.04, 6), black).position.z = z;
-      const base = line(0.1).getPoints(22), pos = [], skirt = [], idx = [];
+      const rail = line(0.95).getPoints(19), turn = (x, y, side) => Array.from({ length: 12 }, (_, k) => { const q = Math.PI * (k + 0.5) / 12; return V(x + side * 0.42 * Math.sin(q), y + 0.53 - 0.42 * Math.cos(q), 0); }), loop = turn(-1.5, 0, -1), loop2 = turn(run + 1.5, rise, 1).reverse();
+      const run3 = [...loop, ...rail, ...loop2];
+      mesh(sheetOf(run3.map((p, i) => {
+        const a = run3[Math.max(0, i - 1)], b = run3[Math.min(run3.length - 1, i + 1)], l = Math.hypot(b.x - a.x, b.y - a.y), nx = -(b.y - a.y) / l, ny = (b.x - a.x) / l;
+        return Array.from({ length: 7 }, (_, k) => { const q = k / 6 * Math.PI * 2; return [p.x + nx * Math.cos(q) * 0.028, p.y + ny * Math.cos(q) * 0.028, Math.sin(q) * 0.045]; });
+      })), black).position.z = z;
+      const base = line(0.1).getPoints(19), pos = [], skirt = [], idx = [];
       base.forEach((p, i) => { pos.push(p.x, p.y, 0, p.x, p.y + 0.85, 0); skirt.push(p.x, p.y - 1.05, 0, p.x, p.y + 0.02, 0); if (i) { const k = i * 2; idx.push(k - 2, k, k - 1, k - 1, k, k + 1); } });
       const panel = (data, mat, dz) => { const q = new T.BufferGeometry(); q.setAttribute("position", new T.Float32BufferAttribute(data, 3)); q.setIndex(idx); q.computeVertexNormals(); mesh(q, mat).position.z = z + dz; };
       panel(pos, railGlass, 0); panel(skirt, darkSteel, 0.07 * side);
       mesh(new T.TubeGeometry(line(0.06), 22, 0.022, 4), warm).position.z = z - 0.05 * side;
     }
     // Closed underside, comb plates and the steel landings at both ends.
-    const belly = line(-0.95).getPoints(22), half = width / 2 + 0.24;
+    const belly = line(-0.95).getPoints(19), half = width / 2 + 0.24;
     mesh(sheetOf(belly.map(p => [[p.x, p.y, -half], [p.x, p.y, half]])), darkSteel);
     for (const [x, y] of [[-0.8, 0.005], [run + 0.8, rise + 0.005]]) {
       mesh(new T.BoxGeometry(1.66, 0.03, width + 0.3), plate).position.set(x, y, 0);
@@ -254,18 +261,22 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
   // ---- Balloon Swan (Red), Jeff Koons: mirror-polished steel on a round white plinth. Sizes and the
   // outline are taken from the photograph of 2026-03-28, against the plinth's 5.2 m ----
   {
-    const wine = glsl(std(0x3a0208, 0.08, 0.8), "hd-balloon-v3", `
+    const wine = glsl(std(0x3a0208, 0.08, 0.8), "hd-balloon-v4", `
       ${MN}
-      // The room in a mirror as round as this: windows and bars only, no jagged skyline.
-      float az=atan(r.z,r.x)*6.,wx=max(fwidth(az),.02),bar=smoothstep(.40-min(wx,.2),.46+min(wx,.2),abs(fract(az)-.5))*(1.-smoothstep(.5,1.5,wx));
-      vec3 town=mix(vec3(.05,.075,.05),vec3(.62,.70,.78),smoothstep(-.04,.22,r.y+.03*sin(az*1.3)));
-      vec3 e=mix(vec3(.13,.095,.05),town*(1.-.8*bar),smoothstep(-.12,.12,r.x)*mix(1.,.12,hdNight));
-      e=mix(e,vec3(.23,.215,.19),smoothstep(.40,.60,r.y));e=mix(e,vec3(.12,.115,.105),smoothstep(-.02,-.26,r.y));
-      e=e*e*2.2+e*.10;
-      vec3 c=e*vec3(.40,.0075,.018)+vec3(.0060,.0004,.0008);
+      // What the photograph shows in it: the pale plinth and floor from below as a soft red, the dim ceiling
+      // with its clusters of lights as bright beads, and the windows as a few slim glints.
+      float g=.105*smoothstep(.15,-.75,r.y)*(1.-.5*smoothstep(-.75,-1.,r.y))+.020;
+      g+=.045*smoothstep(.1,.9,r.y);
+      float west=smoothstep(-.25,.75,r.x),band=smoothstep(-.06,.08,r.y)*smoothstep(.50,.26,r.y);
+      float az=atan(r.z,r.x)*6.,wx=clamp(fwidth(az),.02,.4),bar=smoothstep(.36-wx,.46+wx,abs(fract(az)-.5));
+      float pane=west*band*(1.-.85*bar*(1.-smoothstep(.2,.4,wx)));
+      g+=pane*.30*(.55+.45*hdValue(vec2(az*1.3,2.)));
+      vec2 lc=r.xz/max(r.y,.08)*1.9,lf=fract(lc)-.5,lw=fwidth(lc);
+      float lm=max(lw.x,lw.y),bead=(1.-smoothstep(.02,.035+lm*.7,length(abs(lf)-vec2(.085))))*smoothstep(.50,.62,r.y)*(1.-smoothstep(.86,.95,r.y))*(1.-smoothstep(.10,.22,lm))*step(.45,hdHash(floor(lc)));
+      vec3 c=g*vec3(.56,.012,.034)+vec3(.0040,.0004,.0008);
+      c+=pane*pane*vec3(.10,.055,.06)+bead*vec3(.62,.40,.30);
       float f=pow(1.-abs(dot(mn,ray)),5.);
-      c+=e*f*.35;
-      c+=vec3(.9,.55,.55)*pow(max(dot(r,normalize(vec3(.9,.42,-.15))),0.),180.);
+      c+=(g*.9+pane*.25)*f*vec3(.5,.36,.38);
       outgoingLight=c*mix(1.,.7,hdNight);`, ROOM);
     const swan = new T.Group(); swan.position.set(13.3, FLOOR, 0.2); lobby.add(swan);
     const m = (g, mat) => { const q = new T.Mesh(g, mat); swan.add(q); return q; };
@@ -343,26 +354,40 @@ window.buildTheHendersonLobby = function({ T, hk, groups, petals, shared, glass,
       outgoingLight=mix(vec3(.20,.183,.155)*cm.x,vec3(.085,.08,.074),cm.y*.6)*(.42+.45*max(mn.y,0.)+.30*max(mn.x,0.))+hdRoom(r)*.10;`, ROOM + shared.MARBLE);
     put(shared.pebble([[-2.9, -4.2], [-1.9, -2.6], [-1.55, -0.8], [-1.9, 1.0], [-2.9, 2.6]], 0.36, 1.06, FLOOR, 0.07), stone);
     put(shared.pebble([[-2.95, -3.9], [-2.05, -2.5], [-1.72, -0.8], [-2.05, 0.9], [-2.95, 2.3]], 0.22, 0.05, FLOOR + 1.06, 0.02), black);
-    // Coffee bar at the south end: layers of pale timber ripple round a niche behind a curved stone counter.
-    const timber = glsl(std(0x8a7050, 0.6), "hd-timber-v1", `
+    // Coffee bar at the south end (2025-05-02): one timber surface 5 m wide that ripples round a pale niche,
+    // tight up the left jamb, then in a long wave that swells to the right and curls down behind the counter.
+    const timber = glsl(std(0x8a7050, 0.6), "hd-timber-v2", `
       ${MN}
-      float tw=hdValue(vec2(hkPos.z*1.3+hkPos.x*4.,hkPos.y*24.))*.5+hdValue(vec2(hkPos.z*3.,hkPos.y*60.))*.5;
-      outgoingLight=vec3(.175,.118,.062)*(.45+.55*max(mn.x,0.)+.30*max(-mn.y,0.))*(.82+.3*tw);`);
-    const blob = (k, n = 72) => Array.from({ length: n }, (_, i) => {
-      const q = i / n * Math.PI * 2, c = Math.cos(q), w = Math.sin(q), wave = 1 + 0.05 * Math.sin(q * 3 + k * 5) + 0.035 * Math.sin(q * 5 - k * 7);
-      return new T.Vector2(Math.sign(c) * Math.abs(c) ** 0.6 * (1.35 + k * 1.35) * wave, Math.sign(w) * Math.abs(w) ** 0.6 * (0.62 + k * 1.0) * wave);
-    });
-    for (let i = 0; i < 6; i++) {
-      const shape = new T.Shape(blob((i + 1) / 6)); shape.holes.push(new T.Path(blob(i / 6)));
-      put(new T.ExtrudeGeometry(shape, { depth: 0.10, bevelEnabled: true, bevelSize: 0.035, bevelThickness: 0.05, bevelSegments: 1, curveSegments: 4 }).rotateY(Math.PI / 2), timber, X + 0.12 + i * 0.09, FLOOR + 2.25, -14);
+      float tw=hdValue(vec2(hkPos.z*1.3+hkPos.x*4.,hkPos.y*11.));
+      float seam=min(fract(vUv.y),1.-fract(vUv.y));
+      outgoingLight=vec3(.185,.140,.090)*(.34+.52*max(mn.x,0.)+.62*max(-mn.y,0.)+.10*max(mn.y,0.))*(.90+.14*tw)*(.38+.62*smoothstep(0.,.32,seam));`);
+    timber.side = T.DoubleSide;
+    {
+      const Z = -14, HALF = 2.5, BASE = FLOOR + 0.75, TOP = FLOOR + 3.62, R = 0.75, path = [], line = (a, b, n) => { for (let i = 0; i < n; i++) path.push(a.map((v, k) => v + (b[k] - v) * i / n)); };
+      // Seen from the room, right is towards -z: w runs from the left jamb to the right one.
+      line([-HALF, BASE], [-HALF, TOP - R], 8);
+      for (let i = 0; i < 8; i++) { const q = i / 8 * Math.PI / 2; path.push([-HALF + R - R * Math.cos(q), TOP - R + R * Math.sin(q)]); }
+      line([-HALF + R, TOP], [HALF - R, TOP], 34);
+      for (let i = 0; i < 8; i++) { const q = i / 8 * Math.PI / 2; path.push([HALF - R + R * Math.sin(q), TOP - R + R * Math.cos(q)]); }
+      line([HALF, TOP - R], [HALF, BASE], 8); path.push([HALF, BASE]);
+      const FOLDS = 6, ks = steps(0, FOLDS, 0.25), inner = path.map(([w, y]) => {
+        const f = (w + HALF) / (HALF * 2), up = T.MathUtils.smoothstep(y, BASE, TOP);
+        const drop = 0.50 + 0.22 * Math.sin(f * 5.2 + 0.4) + 0.72 * Math.exp(-(((f - 0.66) / 0.15) ** 2));
+        return [Math.max(-HALF + 0.42, Math.min(HALF - 0.62, w * 0.88)), y - drop * up];
+      });
+      put(sheetOf(path.map(([w, y], i) => ks.map(k => {
+        const f = k / FOLDS, crest = Math.abs(Math.sin(Math.PI * k)) ** 0.7;
+        return [X + 0.62 - 0.46 * f + 0.10 * crest, y + (inner[i][1] - y) * f, Z - (w + (inner[i][0] - w) * f)];
+      })), null, ks), timber);
+      put(sheetOf(path.map(([w, y]) => [[X + 0.05, y, Z - w], [X + 0.62, y, Z - w]]), null, [0.45, 0.55]), timber);
+      const back = glsl(std(0xa99a80, 0.8), "hd-niche-v1", `float glow=exp(-abs(hkPos.y-${(FLOOR + 1.62).toFixed(2)})*2.6);outgoingLight=vec3(.150,.130,.100)+vec3(.30,.19,.085)*glow*.55;`);
+      put(new T.PlaneGeometry(HALF * 2 - 0.5, 2.75).rotateY(Math.PI / 2), back, X + 0.15, FLOOR + 2.1, Z);
+      put(new T.BoxGeometry(0.26, 0.04, 4.1), std(0x6b5a42, 0.7), X + 0.3, FLOOR + 1.52, Z); put(new T.BoxGeometry(0.02, 0.03, 4.1), warm, X + 0.42, FLOOR + 1.49, Z);
+      const jar = new T.InstancedMesh(new T.CylinderGeometry(0.055, 0.06, 0.2, 10), std(0x4d4740, 0.4), 12), at = new T.Matrix4();
+      for (let i = 0; i < 12; i++) jar.setMatrixAt(i, at.makeTranslation(X + 0.3, FLOOR + 1.64, Z - 1.7 + i * 0.16 + (i > 5 ? 1.5 : 0)));
+      lobby.add(jar);
     }
-    put(new T.ShapeGeometry(new T.Shape(blob(0.02))).rotateY(Math.PI / 2), std(0x2a2017, 0.7), X + 0.13, FLOOR + 2.25, -14);
-    for (const y of [1.95, 2.4]) { put(new T.BoxGeometry(0.22, 0.03, 2.2), timber, X + 0.3, FLOOR + y, -14); put(new T.BoxGeometry(0.02, 0.02, 2.2), warm, X + 0.32, FLOOR + y - 0.03, -14); }
-    const jar = new T.InstancedMesh(new T.CylinderGeometry(0.055, 0.06, 0.2, 10), std(0x6d675c, 0.4), 12), at = new T.Matrix4();
-    for (let i = 0; i < 12; i++) jar.setMatrixAt(i, at.makeTranslation(X + 0.3, FLOOR + (i % 2 ? 2.52 : 2.07), -14.95 + (i >> 1) * 0.38));
-    lobby.add(jar);
     put(shared.pebble([[-3.6, -16.9], [-2.6, -15.6], [-2.35, -14], [-2.6, -12.4], [-3.6, -11.2]], 0.4, 1.02, FLOOR, 0.1), stone);
-    put(new T.BoxGeometry(0.42, 0.42, 0.75), postSteel(), -2.6, FLOOR + 1.24, -14.6);
+    put(new T.BoxGeometry(0.42, 0.42, 0.75), std(0x5b5a57, 0.5), -2.6, FLOOR + 1.24, -14.9);
   }
-  function postSteel() { return std(0x9a9c9d, 0.3, 0.3); }
 };

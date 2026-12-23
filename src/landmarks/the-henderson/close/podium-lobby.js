@@ -45,7 +45,7 @@ window.buildTheHendersonGroundLobby = function(ctx) {
   put(strip(round.filter(p => p.s < GLASS_END + 1), 1.25, 0.05, 0, 0.055), footlight, plaza);
   put(strip(round.filter(p => p.s < GLASS_END + 1), 1.29, 0.05, 1.25, 0.052), m.dark, plaza);
   // Framed double doors, slim and deep, set in the line of the glass, with long pulls.
-  const darkSteel = plain(0x4e5050, 0.35, 0.25);
+  const darkSteel = plain(0x3a3833, 0.45);
   for (const s of doorAt) {
     const p = at(wall, s), turn = -Math.atan2(p.nz, p.nx) + Math.PI / 2;
     const off = (dx, y, dn, w, h, d, mat) => put(box(w, h, d, p.x + Math.cos(turn) * dx + p.nx * dn, y, p.z - Math.sin(turn) * dx + p.nz * dn, turn), mat);
@@ -84,21 +84,23 @@ window.buildTheHendersonGroundLobby = function(ctx) {
   for (const material of [floorMat, footlight]) { material.polygonOffset = true; material.polygonOffsetFactor = -8; material.polygonOffsetUnits = -8; }
   put(flat(plan, 0.05), floorMat, podium, false);
   const flute = path([[-3.4, -14.6], [-1.6, -11.6], [0.3, -8.8], [1.6, -5], [2.2, 0], [2.0, 5], [0.2, 8], [-4, 9.4], [-10, 9.6], [-17, 9]], 0.1);
-  const foldMat = shader("hd-greengold-v1", new T.MeshStandardMaterial({ color: 0x5c6040, roughness: 0.3, metalness: 0.5, side: T.DoubleSide }), `
-    vec3 mn=hdAxis(inverseTransformDirection(normal,viewMatrix)),ray=hdRay(),r=reflect(ray,mn);
+  const foldMat = shader("hd-greengold-v2", new T.MeshStandardMaterial({ color: 0x5c6040, roughness: 0.3, metalness: 0.5, side: T.DoubleSide }), `
+    vec3 mn=hdAxis(inverseTransformDirection(normal,viewMatrix)),ray=hdRay();
+    // Worked out in plan, so the glints run on through the bend instead of meeting in a point.
+    vec3 r=reflect(normalize(vec3(ray.x,0.,ray.z)+1e-4),normalize(vec3(mn.x,0.,mn.z)+1e-4));
     vec3 c=hdFold(atan(r.x,r.z),vUv.x,hkPos.y);
     c+=vec3(.34,.31,.18)*pow(max(dot(normalize(vec3(r.x,0.,r.z)+1e-4),vec3(.78,0.,-.62)),0.),14.);
     // Pale daylight falls down the folds from the head; a fine lozenge etch.
-    c+=vec3(.20,.22,.15)*smoothstep(2.6,4.4,hkPos.y)*(.35+.65*hdValue(vec2(vUv.x*1.9,3.)));
+    c+=vec3(.10,.115,.08)*smoothstep(1.8,4.4,hkPos.y)*(.35+.65*hdValue(vec2(vUv.x*1.9,3.)));
     vec2 z=vec2(vUv.x+hkPos.y*.55,vUv.x-hkPos.y*.55)/.46,zd=abs(fract(z)-.5),zw=fwidth(z);
     c*=1.+.05*(max(smoothstep(.42,.5,zd.x),smoothstep(.42,.5,zd.y))-.4)*(1.-smoothstep(.15,.6,max(zw.x,zw.y)));
     c*=mix(1.,.72,smoothstep(.2,0.,hkPos.y));
     outgoingLight=c*c*1.25+c*.10;`, {}, FOLD);
-  // Convex folds 2.6 m wide that lean out into the ceiling at the head.
-  const heads = [[4.44, 1.05], [4.40, 0.72], [4.26, 0.42], [4.0, 0.2], [3.6, 0.06], [3, 0], [1.5, 0], [0.05, 0]];
-  put(loft(flute.map(p => { const o = 0.52 * Math.pow(Math.abs(Math.sin(p.s * Math.PI / 2.6)), 0.45); return heads.map(([y, lean]) => [p.x - p.nx * (o + lean), y, p.z - p.nz * (o + lean)]); }), flute.map(p => p.s)), foldMat, podium, false);
+  // Shallow convex panels, some wide and some narrow, rise from the floor and bend forward into the ceiling.
+  const heads = [[4.44, 1.9], [4.39, 1.3], [4.24, 0.78], [3.98, 0.38], [3.62, 0.13], [3.1, 0], [0.05, 0]], beat = s => s * Math.PI / 2.6 + 0.85 * Math.sin(s * 0.63) + 0.35 * Math.sin(s * 1.37 + 1);
+  put(loft(flute.map(p => { const o = 0.3 * Math.pow(Math.abs(Math.sin(beat(p.s))), 0.6); return heads.map(([y, lean]) => { const k = o * (1 - lean / 1.9) ** 2 + lean; return [p.x - p.nx * k, y, p.z - p.nz * k]; }); }), flute.map(p => p.s)), foldMat, podium, false);
   const lobbyCeiling = shader("hd-lobby-ceiling", new T.MeshStandardMaterial({ color: 0x9a9284, roughness: 0.9, side: T.DoubleSide }), `
-    outgoingLight=vec3(.125,.12,.092)*(.85+.3*hdValue(hkPos.xz*.25));`);
+    outgoingLight=vec3(.118,.122,.078)*(.80+.4*hdValue(hkPos.xz*.25));`);
   put(flat(plan, 4.445), lobbyCeiling, podium, false);
   const lamps = [];
   for (let x = -12; x <= 7; x += 1.9) for (let z = -12.5; z <= 12; z += 1.9) {
@@ -124,17 +126,23 @@ window.buildTheHendersonGroundLobby = function(ctx) {
     vec3 c=${base}*k*mix(.45,1.,hkStrength)+mir*vec3(.30,.235,.15)*hkStrength*.45;
     ${extra}
     outgoingLight=c*.34;`);
-  const leaf = bronze("leaf", "vec3(.235,.185,.125)", "c*=.98+.04*hdHash(floor(vec2(hkPos.z*60.,hkPos.y*2.)));");
-  const grain = bronze("grain", "vec3(.26,.185,.095)", "c*=.78+.44*(hdValue(vec2(hkPos.x*.25+hkPos.z*.25,hkPos.y*26.))*.6+hdValue(vec2(hkPos.x+hkPos.z,hkPos.y*9.))*.4);");
+  // Satin champagne bronze: the drive and the daylight behind it, blurred, with one broad upright sheen.
+  const leaf = bronze("leaf", "vec3(.235,.185,.125)", `vec3 soft=hdSoft(hkPos,normalize(r+vec3(0.,.10,0.)),.30);
+    float glow=.5+.5*dot(normalize(vec3(r.x,.0,r.z)+1e-4),vec3(.86,0.,-.51));
+    c=vec3(.58,.455,.29)*(soft*1.05+vec3(.10)+.85*pow(glow,7.)*(.55+.45*smoothstep(0.,2.6,hkPos.y)))*mix(.45,1.,hkStrength);
+    c+=vec3(.55,.27,.10)*.42*exp(-hkPos.y*2.2);
+    c*=.985+.03*hdHash(floor(vec2(hkPos.z*90.,1.)));`);
+  const grain = bronze("grain", "vec3(.26,.185,.095)", "c*=.78+.44*(hdValue(vec2(hkPos.x*.25+hkPos.z*.25,hkPos.y*26.))*.6+hdValue(vec2(hkPos.x+hkPos.z,hkPos.y*9.))*.4);c=c*.72+hdSoft(hkPos,normalize(r+vec3(0.,.15,0.)),.3)*vec3(.52,.36,.17)*.75;");
   const e = at(wall, GLASS_END), endTurn = -Math.atan2(e.nz, e.nx);
   put(box(0.24, 4.42, 0.16, e.x, 2.23, e.z, endTurn), m.dark);
   const jamb = steel("jamb", 9, [2.75], { tint: [0.5, 0.495, 0.48], blur: 0.16 });
   put(loft([[e.x, e.z + 0.02], [e.x - 0.28, e.z - 0.03], [DX + 0.16, Z_IN - 0.1], [DX + 0.06, Z_IN - 0.18], [DX + 0.06, Z_IN - 0.42]].map(([x, z]) => [[x, 4.6, z], [x, 0.03, z]]), [0, 0.28, 0.6, 0.72, 0.96]), jamb);
   // Behind the doors: the box they stand in, closed towards the lobby.
   put(loft([[DX - 0.2, Z_IN - 0.4], [DX - 0.2, Z_OUT]].map(([x, z]) => [[x, 4.6, z], [x, 0.03, z]])), grain);
-  put(loft([[DX + 0.06, Z_OUT], [-3.05, Z_OUT], [-3.05, -17.3]].map(([x, z]) => [[x, 4.6, z], [x, 0.03, z]])), grain);
-  put(strip(round.filter(p => p.s >= GLASS_END - 0.15), -0.03, 0.05, -0.03, 4.45), grain, podium, false);
-  put(box(0.3, 4.55, 0.14, DX - 0.09, 2.3, Z_OUT + 0.07), jamb);
+  put(loft([[DX - 0.1, Z_OUT], [-3.05, Z_OUT], [-3.05, -17.3]].map(([x, z]) => [[x, 4.6, z], [x, 0.03, z]])), grain);
+  // A hand's breadth behind the jamb, so the two never share a plane.
+  put(strip(round.filter(p => p.s >= GLASS_END + 0.05), -0.12, 0.05, -0.12, 4.44), grain, podium, false);
+  put(box(0.32, 4.55, 0.18, DX - 0.08, 2.3, Z_OUT + 0.065), jamb);
   for (const z of [-16.03, -17.23]) put(box(0.06, 2.62, 1.17, DX, 1.36, z), leaf);
   put(box(0.05, 2.62, 0.02, DX - 0.01, 1.36, -16.63), m.dark);
   put(box(0.05, 4.5, 0.04, DX - 0.16, 2.3, -15.42), m.dark);
@@ -165,13 +173,16 @@ window.buildTheHendersonGroundLobby = function(ctx) {
   put(loft([-18.62, -5.2].map(x => [[x, 8.72, 12.9], [x, 0.02, 12.9]]), [0, 13.4]), corePanel);
   // The south face beside the gold wall: steel panels on a granite foot, louvres and two flush service doors.
   put(loft([-18.62, -3.05].map(x => [[x, 4.6, -17.35], [x, 0.02, -17.35]]), [0, 15.6]), corePanel);
-  put(box(15.5, 0.42, 0.2, -10.8, 0.23, -17.42), ctx.granite());
+  for (const [a, b] of [[-18.55, -12.27], [-10.03, -3.05]]) put(box(b - a, 0.42, 0.2, (a + b) / 2, 0.23, -17.42), ctx.granite());
   for (const x of [-15.3, -7.0]) {
     put(box(3.6, 1.3, 0.1, x, 3.45, -17.4), m.dark);
     many(new T.BoxGeometry(3.5, 0.03, 0.1).rotateX(0.5), m.column, Array.from({ length: 14 }, (_, i) => [x, 2.88 + i * 0.09, -17.48]));
   }
+  // The doors match the panels, reach the paving and sit in a hairline of shadow.
+  const service = steel("service", 9, [], { tint: [0.3, 0.31, 0.32], blur: 0.2 });
+  put(box(2.24, 2.42, 0.04, -11.15, 1.23, -17.38), m.dark);
   for (const x of [-11.7, -10.6]) {
-    put(box(1.02, 2.3, 0.05, x, 1.2, -17.45), plain(0x55585a, 0.45, 0.5)); put(box(0.04, 0.34, 0.06, x + (x < -11 ? 0.38 : -0.38), 1.1, -17.5), m.lip);
+    put(box(1.07, 2.36, 0.05, x, 1.2, -17.42), service); put(box(0.04, 0.34, 0.06, x + (x < -11 ? 0.38 : -0.38), 1.1, -17.47), m.lip);
   }
 
   // ---- Second-floor lobby glass, set back over the ground lobby, with its slab edge and lit rooms

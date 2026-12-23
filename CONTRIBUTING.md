@@ -67,7 +67,7 @@ npm run studio -- check
 npm run build
 ```
 
-Attach `sheet.png`, `map-top.png`, a map screenshot and a viewer screenshot from `shots/<id>/` to the pull request description (drag them in; do not commit them). Fill in the notes file at `studio/landmarks/<id>.md`, put the name you want credited in `builtBy`, and add a paragraph to [docs/landmark-notes.md](docs/landmark-notes.md). One landmark or one topic per pull request.
+Attach `sheet.png`, `map-top.png`, a map screenshot and a viewer screenshot from `shots/<id>/` to the pull request description (drag them in; do not commit them). Fill in the notes file at `studio/landmarks/<id>.md`, put the name you want credited in `builtBy`, and write the reader-facing paragraph in `src/landmarks/<id>/about.md` and your sources in `src/landmarks/<id>/sources.json` and `sources.md`. The maintainer gathers these into [docs/landmark-notes.md](docs/landmark-notes.md), [research/SOURCES.md](research/SOURCES.md) and [research/sources.json](research/sources.json) with `npm run index` after merging; do not edit those three files in a landmark pull request, so landmark pull requests do not conflict with each other. One landmark or one topic per pull request.
 
 Reviews are done by the maintainer in spare time and can take a while. Deployment to the public site is handled by the maintainer after merge.
 

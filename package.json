@@ -27,9 +27,10 @@
     "hybrid": "node tools/hybrid.mjs",
     "test": "node --test \"tools/*.test.mjs\"",
     "budget": "node tools/budget.mjs",
+    "index": "node tools/research-index.mjs",
     "ready": "node tools/ready.mjs",
     "build": "node tools/build-site.mjs",
-    "pages:sync": "npm run build && node tools/pages.mjs sync",
+    "pages:sync": "node tools/research-index.mjs --check && npm run build && node tools/pages.mjs sync",
     "pages:check": "npm run build && node tools/pages.mjs check"
   },
   "devDependencies": {

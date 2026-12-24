@@ -148,7 +148,7 @@
 
 ## 交付複核
 
-模型版本 d207d1ccdcb43db6e9ca
+模型版本 2b17f0b98b56b81d2472
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
@@ -156,7 +156,7 @@
 | 入口與動線 | shopfront | 地下涼茶舖玻璃門對聯與牌匾（2022） | 迴廊貫通、四扇玻璃門、對聯、舖內櫃檯、玻璃櫃與瓷瓶 | 近似 | 櫃檯、家具與瓷瓶位置屬推定；瓶上花紋是概括的；臨時告示不放 |
 | 專屬構件 | balcony | 荔枝角道三開間立面與騎樓（2020） | 欄杆、回紋柱頭、階梯托臂、荔枝角道山牆與三字 | 近似 | 山牆分成兩件；三字按 2022 年看得到全字的照片重描 |
 | 側背與屋頂 | tongmi | 塘尾道立面與後方活化鋼梯（2020） | 露台、鋼樓梯、側牆直字、兩棵樹、灰藍院閘與院內銅像 | 近似 | 銅像衣褶比實物少；左邊的樹偏密；梯段走法與天台花盆位置屬推定 |
-| 材質與街區 | laichikok | 木板趟門與漆字鏡板（2020） | 趟門的啡色油漆、水磨石、花崗石與行人道磚 | 近似 | 水磨石貼近看石粒比照片大；污漬是概括的；東南端盆栽後的一叢綠葉外形太方；趟門油漆比照片略深，門板的橫檔、鐵拉手按 SS2 16 的位置 |
+| 材質與街區 | laichikok | 木板趟門與漆字鏡板（2020） | 趟門的啡色油漆、水磨石、花崗石與行人道磚 | 近似 | 水磨石貼近看底色比照片深；污漬是概括的；東南端盆栽比照片疏；趟門油漆比照片略深，門板的橫檔、鐵拉手按 SS2 16 的位置 |
 | 地圖近景 | map-close | 古蹟辦古蹟界線圖則 KM10792（2022） | 三角地段、路緣、背景樓與單體同一套構件 | 符合 | 背景樓不可點選，三檔都在 |
 
 ## 差異清單
@@ -174,22 +174,23 @@
 | 1 | 獨立複核子代理（未參與建模） | c2dd604f3fc8eb23ccab | 街上 8、近牆 8 |
 | 2 | 獨立複核子代理（未參與建模） | 0858969dc27a1583d3f1 | 街上 8、近牆 8 |
 | 3 | 獨立複核子代理（未參與建模） | d207d1ccdcb43db6e9ca | 街上 8、近牆 8 |
+| 4 | 獨立複核子代理（未參與建模） | 2b17f0b98b56b81d2472 | 街上 8、近牆 8 |
 
 ### 逐項結論
 
 | 標準 | 結論 | 依據 |
 |---|---|---|
 | 地圖遠看 | 合格 | [2020-12-16](https://commons.wikimedia.org/wiki/File:HK_%E5%A4%AA%E5%AD%90_Prince_Edward_near_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_169_Lai_Chi_Kok_Road_December_2020_SS2_01.jpg) 四層、圓角、兩道深挑簷、米白上層配花崗石柱廊，輪廓和明暗分塊與照片一致，縮小在地圖上也認得出（沿用第 1 輪） |
-| 街上看 | 合格 | [2022-04](https://commons.wikimedia.org/wiki/File:Lui_Seng_Chun_part_2_in_April_2022.jpg) 的士附牌已改成「的士上落客除外」；兩支牌柱、交通燈、騎樓舖面和地面層的深綠水刷石由對面馬路看與照片一致，夜間柱身照明上下連續。東南山牆和東北背面仍沒有白天近照，不當作看過 |
-| 走近看 | 合格 | [2020-12-16](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_06.jpg) 左邊銅像的頸已圓順地收入衣領，由前、後、側面和閘外看都沒有穿出的平面，兩人同坐花槽石邊；欄杆瓶與牆身同色。袍腳和木作舖面的拉手、橫檔列為輕微 |
+| 街上看 | 合格 | [2020-12-16](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_05.jpg) 由對面馬路看，地面層水刷石是深綠帶細點，與花崗石柱、木作和櫥窗的深淺關係接近照片；東南端盆栽沒有攔住過道，但比照片疏，列為輕微。東南山牆和東北背面仍沒有白天近照，不當作看過 |
+| 走近看 | 合格 | [2020-12-16](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_34.jpg) 說明牌旁的水刷石近看是細碎而大小不一的石粒，與照片相近；東南端每盆植物都有枝幹和完整盆口，不再穿過貨架。木作舖面拉手、銅像袍腳仍是輕微 |
 | 體量與比例 | 合格 | [2020-12-16](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_05.jpg) 與 50.jpg 對準後，層數、荔枝角道三開間加圓角、柱位、欄杆只在一二樓、山牆高低都重合；塘尾道一側的凹弧露台和鋼樓梯層位也對得上 52.jpg（沿用第 1 輪） |
-| 金屬 | 合格 | [2020-12-16](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_20.jpg) 塘尾道大閘和小閘已改回灰藍色，與照片很接近；鋼樓梯仍是褐灰色，沒有受影響，店內銅葫蘆保持啞光古銅 |
+| 金屬 | 合格 | [2020-12-16](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_20.jpg) 塘尾道大閘和小閘已改回灰藍色，與照片很接近；鋼樓梯仍是褐灰色，沒有受影響，店內銅葫蘆保持啞光古銅（沿用第 3 輪） |
 | 玻璃 | 合格 | [2020-12-16](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_05.jpg) 大玻璃有天空反光，看得見裏面的暖色燈槽和木門，左端開間是淺色捲簾，弧形玻璃的反光也與平面的不同（沿用第 1 輪） |
-| 石材磚瓦 | 合格 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_11.jpg) 在騎樓外幾米已看得到滿牆碎石，紅綠分色和深淺接近照片；後院和東南端的白牆和紅色條紋已消失，柱身色塊接縫也沒有了。水刷石近看石粒偏大、花崗石補漆的形狀列為輕微 |
+| 石材磚瓦 | 合格 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_11.jpg) 綠、紅水刷石的石粒已縮小約一半，黑粒和反差減少，有淡淡的磨白；轉角柱相鄰兩面粒度一致，由近到遠沒有突然轉變。花崗石補漆的形狀仍是輕微 |
 | 標誌構件 | 合格 | [2020-12-16](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_05.jpg) 兩面山牆的「雷生春」筆畫完整；轉角拱飾有凸起的缺角題匾、方齒和落在短簷上的弧線；兩支旗杆和百葉圍屏的位置對（沿用第 2 輪） |
 | 入口與地面層 | 合格 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_12.jpg) 荔枝角道玻璃門的近全高拉手集中在中縫兩旁，兩側是隸書對聯；轉角 119 號門的門套和木門仍與 55.jpg 相符（沿用第 2 輪） |
-| 室內 | 合格 | [2020-12-16](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_35.jpg) 摺閘中間的鮮紅直柱已變成深色，不再搶眼；地磚白斑消失；金匾、雕花木罩、嵌燈、蝙蝠木雕和鏡框與照片一致。冷氣機、盡頭的門、桌子和瓷瓶花紋列為輕微 |
-| 綠植 | 合格 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_20.jpg) 右樹的長葉和枝幹與照片一致，花槽和盆栽位置對。左樹偏密、天台的平片花和東南端的方形葉牆列為輕微 |
+| 室內 | 合格 | [2020-12-16](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_35.jpg) 摺閘中間的鮮紅直柱已變成深色，不再搶眼；地磚白斑消失；金匾、雕花木罩、嵌燈、蝙蝠木雕和鏡框與照片一致。冷氣機、盡頭的門、桌子和瓷瓶花紋列為輕微（沿用第 3 輪） |
+| 綠植 | 合格 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_20.jpg) 後院右樹與照片一致；東南端改成高低不同的盆栽，近看自然，但比 50.jpg 的連續灌木疏。左樹偏密和天台平片花仍是輕微 |
 | 周邊 | 合格 | [2020-12-16](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_07.jpg) 院牆旁的灰色舊樓有窗、喉管、批盪縫和水漬，院牆已調淺；路面、斑馬線和街牌沒有變差（沿用第 2 輪） |
 
 ### 差異
@@ -202,7 +203,7 @@
 | 兩道挑簷的弧直交接處 | 走近看 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_01.jpg) | 簷口從直段順着轉入弧段，只在接縫有一條很淺的線 | 直段和弧段的交接處各伸出一片尖角，簷底也錯開一級，從轉角、荔枝角道和俯視都看得到 | 一般 | 把直段和弧段的簷口斷面連成一條路徑掃出，或在交點共用同一條斷面，刪去伸出的端面 | 1→2 | 複核者確認已修正 |
 | 欄杆壓頂 | 走近看 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_11.jpg) | 灰褐色的舊石壓頂，顏色均勻，只有淺淺的風化 | 壓頂已是均勻的褐色，迷彩斑沒有了；欄杆瓶仍然明顯比牆身白，凹位沒有積塵 | 輕微 | 欄杆瓶調回與牆身相近的米白，凹位加少量積塵 | 1→3 | 複核者確認已修正 |
 | 騎樓花崗石柱 | 石材磚瓦 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_01.jpg) | 淺灰粉紅的細粒花崗石，兩道橫縫細而不齊，柱身有剝落、殘留紅漆和灰紫色補漆，每根不同 | 粉紅斑已每根柱不同，柱角的虛線小點消失，也有了灰紫色補漆；但補漆是一塊塊向下滴的尖角形，邊緣生硬（柱身下段和柱腳交界最明顯），56.jpg 的補漆是一整段平直的色帶 | 輕微 | 補漆改成由橫縫起的一整段平直色帶，邊緣加少量剝落 | 1 | 未處理 |
-| 地面層綠色水刷石 | 石材磚瓦 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_11.jpg) | 深灰綠，白色碎石大小不一，有磨白和補色；從對面馬路看近乎墨綠 | 由 56.jpg 的位置和對面馬路看已讀得出是水刷石，顏色也深了，平滑油漆的問題已解決。仍有兩點：貼近看碎石約為 69.jpg 的兩至三倍大，黑白反差太強、全牆一樣勻，沒有照片的磨白；轉角柱相鄰兩面一面粒粗而清、一面糊成碎葉狀，交界突然 | 輕微 | 近距離那一級的碎石縮小到現在的一半左右，減少黑粒和反差，加大片淡白磨痕；兩級貼圖的粒度拉近，令相鄰兩面一致 | 1 | 未處理 |
+| 地面層綠色水刷石 | 石材磚瓦 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2022_Px3_11.jpg) | 深灰綠，白色碎石大小不一，有磨白和補色；從對面馬路看近乎墨綠 | 由 56.jpg 的位置和對面馬路看已讀得出是水刷石，顏色也深了，平滑油漆的問題已解決。仍有兩點：貼近看碎石約為 69.jpg 的兩至三倍大，黑白反差太強、全牆一樣勻，沒有照片的磨白；轉角柱相鄰兩面一面粒粗而清、一面糊成碎葉狀，交界突然 | 輕微 | 近距離那一級的碎石縮小到現在的一半左右，減少黑粒和反差，加大片淡白磨痕；兩級貼圖的粒度拉近，令相鄰兩面一致 | 1→4 | 複核者確認已修正 |
 | 上層抹灰牆 | 石材磚瓦 | [2020-12-16](https://commons.wikimedia.org/wiki/File:HK_%E5%A4%AA%E5%AD%90_Prince_Edward_near_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_169_Lai_Chi_Kok_Road_December_2020_SS2_01.jpg) | 米白牆面均勻，只在線腳下和裂縫處有零星水跡，柱身由下至上同一顏色 | 整齊的水漬帶已消失，山牆字後乾淨；柱身在二樓樓面處仍有一段淺淺的色塊接縫，夜間亮起時較明顯 | 輕微 | 柱身上下用連續貼圖座標；夜間的自發光貼圖也要跨過樓層連續 | 1→3 | 複核者確認已修正 |
 | 東南端木門架外的過道 | 街上看 | [2012-07-28](https://commons.wikimedia.org/wiki/File:Lui_Seng_Chun_(Hong_Kong).jpg) | 木門架外行人路暢通，綠植貼着右邊的牆，外面接着有招牌、簷篷和貨架的店面 | 四盆赤陶盆小樹橫排在過道中央，把騎樓的路攔住；右邊是一間沒有招牌的灰色矮屋，只有綠篷和閘 | 一般 | 小樹移到右邊貼牆排成一列，留出過道，數量按 50.jpg 減少；矮屋加店面的凹位、貨架、冷氣機和無字招牌，不必寫店名 | 1→2 | 複核者確認已修正 |
 | 左邊櫥窗 | 街上看 | [2020-12-16](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_05.jpg) | 櫥窗裏是一面接近滿高的白色立面浮雕，有柱、欄杆和一格格窗，頂上有「春生雷」，前面是藍色「雷生春堂」直書 | 一面空白的灰褐色平牆，右邊貼着三排深色小方窗，沒有柱和欄杆，窗像浮在牆上 | 一般 | 做一塊白色淺浮雕背板（柱、橫簷、欄杆、窗洞），可用法線貼圖加少量幾何，亮度提高；藍字放在背板前面的玻璃上 | 1→2 | 複核者確認已修正 |
@@ -222,8 +223,9 @@
 | 塘尾道院閘 | 金屬 | [2020-12-16](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_20.jpg) | 大閘和小閘是灰色偏藍的油漆 | 跟鋼樓梯一起換成了褐色，比上一輪更遠離照片 | 輕微 | 院閘另用一個灰藍色油漆材質，不與鋼樓梯共用 | 2→3 | 複核者確認已修正 |
 | 木作舖面摺閘中間的直柱 | 室內 | [2020-12-16](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_16.jpg) | 摺閘開口裏只見黑色鐵閘和後面的店堂，沒有紅色直柱 | 開口中間有一條與開口同高的鮮磚紅色直柱，隔着閘很搶眼 | 輕微 | 查出這條柱是哪件室內構件，移開或換成深褐木色 | 2→3 | 複核者確認已修正 |
 | 後院和東南端的外牆 | 石材磚瓦 | [2020-12-16](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_06.jpg) | 門旁的牆是同一種米白色，一直落到地面 | 米黃外牆旁有一幅邊緣筆直、明顯較白的牆，底部露出一條深紅色的雜紋，像室內的牆和地磚透了出來；後院門旁和東南端盆栽後面都見到 | 輕微 | 把這兩幅牆換回外牆抹灰材質並補牆腳，或用外牆面蓋住露出的室內牆和地磚 | 2→3 | 複核者確認已修正 |
-| 東南端木門架外的綠植 | 綠植 | [2012-07-28](https://commons.wikimedia.org/wiki/File:Lui_Seng_Chun_(Hong_Kong).jpg) | 貼牆幾盆灌木，外形參差，盆口完整，枝葉由盆中長出 | 綠植是一面平頂直邊的方形葉牆，下緣離地、沒有枝幹，穿過貨架，並蓋住兩個花盆的盆口。上一輪已是這樣，當時沒有提出 | 輕微 | 葉牆頂部和兩側打散成幾叢高低不同的灌木，退後離開貨架和花盆，下部補枝幹或接到盆中 | 3 | 未處理 |
+| 東南端木門架外的綠植 | 綠植 | [2012-07-28](https://commons.wikimedia.org/wiki/File:Lui_Seng_Chun_(Hong_Kong).jpg) | 貼牆幾盆灌木，外形參差，盆口完整，枝葉由盆中長出 | 綠植是一面平頂直邊的方形葉牆，下緣離地、沒有枝幹，穿過貨架，並蓋住兩個花盆的盆口。上一輪已是這樣，當時沒有提出 | 輕微 | 葉牆頂部和兩側打散成幾叢高低不同的灌木，退後離開貨架和花盆，下部補枝幹或接到盆中 | 3→4 | 複核者確認已修正 |
 | 銅像下襬和花槽石邊 | 走近看 | [2020-12-16](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_06.jpg) | 袍腳寬闊，向外攤開貼着地面，前面露出方頭鞋；花槽石邊四面都是粗粒石面 | 袍腳向內收窄，沒有鞋，與地面之間沒有接觸的陰影；花槽只有銅像旁的一面有石粒，向閘的幾面是平滑的灰色漸變 | 輕微 | 袍腳加闊貼地，補方頭鞋和少量接觸陰影；花槽各面用同一石材貼圖 | 3 | 未處理 |
+| 東南端綠植的濃密程度 | 綠植 | [2020-12-16](https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mongkok_%E8%8D%94%E6%9E%9D%E8%A7%92%E9%81%93_119_Lai_Chi_Kok_Road_shop_%E9%9B%B7%E7%94%9F%E6%98%A5_Lui_Seng_Chun_%E5%A1%98%E5%B0%BE%E9%81%93_Tong_Mi_Road_December_2020_SS2_05.jpg) | 由對面馬路看，木門架開口的下半部被一片連續的深綠灌木填滿，由石柱一直到木柱，頂部大致齊平，前面另有盆栽 | 方形葉牆換成幾盆分開的灌木後，近看自然了，但只遮住開口右半，左半露出整排貨架和灰牆，比 50.jpg 疏得多。上一輪的葉牆在這個距離反而較接近；我上一輪只對了 11.jpg，沒有對 50.jpg | 輕微 | 保留現有盆栽，在後面貼牆加一排連續的深綠灌木，由木柱伸到石柱後，高約到下面一部冷氣機底；頂部略為參差，下部接地或入盆，不要穿過貨架和花盆 | 4 | 未處理 |
 
 ### 招牌和文字
 

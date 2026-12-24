@@ -40,7 +40,7 @@ window.centralFerrySurfaces=k=>{
       if(d<-.3)return 1.;
       // The open hall and the galleries get more light than the middle of a pier.
       float hall=step(14.2,abs(p.x))*step(p.z,-39.)*step(9.,p.y),in1=cfInside();
-      float want=mix(mix(mix(.25,.055,smoothstep(0.,6.,d)),mix(.54,.34,smoothstep(0.,8.,d)),in1),abs(p.x)>62.95||abs(p.x)<38.?mix(.46,.26,smoothstep(0.,6.,d)):mix(.52,.36,smoothstep(0.,8.,d)),hall);
+      float want=mix(mix(mix(.19,.045,smoothstep(0.,5.,d)),mix(.54,.34,smoothstep(0.,8.,d)),in1),abs(p.x)>62.95||abs(p.x)<38.?mix(.46,.26,smoothstep(0.,6.,d)):mix(.52,.36,smoothstep(0.,8.,d)),hall);
       want*=mix(1.,.86,abs(n.x)+abs(n.z)*.6);
       // Warm spot lamps under both ends of the beams in the hall.
       want+=hall*step(11.35,p.y)*step(abs(abs(p.x)-49.),11.)*.30*(exp(-(p.z+41.6)*(p.z+41.6)*.16)+exp(-(p.z+54.4)*(p.z+54.4)*.16));

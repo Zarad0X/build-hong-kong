@@ -2,7 +2,7 @@
 
 ## 範圍
 
-中環天星碼頭（七號）、毗鄰的八號碼頭（香港海事博物館），兩者之間的中環碼頭大樓與鐘樓，七號碼頭東泊位的天星小輪，以及前面的紅磚長廊、斜坡花園和民光街行人路。近景以 2014 至 2026 年照片為準。東鄰香港摩天輪（`wheel`）、南鄰國際金融中心（`ifc`），所以兩個地圖檔的幾何都收在局部 `X ∈ [-71.5, 72.5]`、`Z ∈ [-64, 59.3]`；單體檔的馬路另伸至 `Z = -79`，地圖上不畫。
+中環天星碼頭（七號）、毗鄰的八號碼頭（香港海事博物館），兩者之間的中環碼頭大樓與鐘樓，七號碼頭東泊位的天星小輪，以及前面的紅磚長廊、斜坡花園和民光街行人路。近景以 2014 至 2026 年照片為準。東鄰香港摩天輪（`wheel`）、南鄰國際金融中心（`ifc`），所以兩個地圖檔的幾何都收在局部 `X ∈ [-72.4, 72.4]`、`Z ∈ [-74, 59.3]`。地圖地面與長廊同高，街道一側由 4.7 米斜落地圖地面，東南角收窄，避開摩天輪的廣場；單體檔的街道、兩端廣場和長廊則平伸出去再漸隱，沒有擋牆。
 
 ## 證據
 
@@ -28,8 +28,20 @@
 | 長廊與七號碼頭（2010） | https://commons.wikimedia.org/wiki/File:HK_Star_Ferry_Central_Piers_facade_Sunday.jpg | 花崗石座塊的斜面與接縫、彎身扁鋼托架、人字形紅磚 | 公開照片，2010-01-31 |
 | 八號碼頭西面（2014） | https://commons.wikimedia.org/wiki/File:Hong_Kong_Maritime_Museum_20-12-2014.jpg | 西面：藍色船徽、三層玻璃下一段淺藍、二層開敞走廊、下層斜坡板 | 公開照片，2014-12-20 |
 | 七號碼頭東面入口（2016） | https://commons.wikimedia.org/wiki/File:East_Side_of_Central_Ferry_Pier_7.jpg | 下層入口白柱、藍箱、橋底筒燈與行人引路磚 | 公開照片，2016-07-10 |
+| 七號碼頭登船斜橋（2007） | https://commons.wikimedia.org/wiki/File:HK_Central_Pier_view3.jpg | 上層登船斜橋：紅色橫條板、右側黃帶、深綠圓管斜撐欄杆和鋼樑 | 公開照片，2007；年代較舊，未找到近年同一位置的照片 |
+| 七號碼頭下層候船處（2026） | https://commons.wikimedia.org/wiki/File:Central_Ferry_Pier_Star_Ferry%E2%80%99s_Water_Tour_counter_03-06-2026.jpg | 白天花、光管與喉管、灰米色小方磚、售票亭與燈箱「天星海港遊 Star Ferry's Water Tour」、圓黃燈牌、玻璃升降機、紅門、餐桌椅、立牌「往尖沙咀 登船 Boarding」 | 公開照片，2026-06-03 |
+| 上層走廊店舖（2026） | https://commons.wikimedia.org/wiki/File:HK_Central_Star_Ferry_Pier_mall_March_2026_N13P_04.jpg | 掛牌「自然派」「SUBWAY」、木條柱、坑板斜天花、圓鼓柱帽、穿孔鋼樑、小鐘形燈 | 公開照片，2026-03-06 |
+| 七號碼頭下層入口（2022） | https://commons.wikimedia.org/wiki/File:Central_Ferry_Pier_(Star_Ferry)_25-12-2022.jpg | 藍牌「天星小輪往尖沙咀（下層）」 | 公開照片，2022-12-25 |
+| 往公眾觀景層及餐廳牌（2026） | https://commons.wikimedia.org/wiki/File:HK_Central_Star_Ferry_Pier_mall_sign_Public_Viewing_Deck_and_restaurant_March_2026_N13P.jpg | 大堂橫額兩邊的「往公眾觀景層及餐廳」，後面一塊「天星小輪往尖沙咀（上層）」 | 公開照片，2026-03-06 |
+| 上層閘口（2010） | https://commons.wikimedia.org/wiki/File:HK_Star_Ferry_Central_Piers_interior_exit_2_TST.jpg | 上層閘口的「EXIT 出口」牌；下層沒有照片見到同樣的牌 | 公開照片，2010-01-31 |
+| 八號碼頭入口橫樑（2026） | https://commons.wikimedia.org/wiki/File:Central_Ferry_Pier_8_10-12-2026(1).jpg | 橋下橫樑上的「HONG KONG maritime museum 香港海事博物館」 | 公開照片，2026-12-10 |
+| 連接大樓東端扶手電梯（2026） | https://commons.wikimedia.org/wiki/File:Central_Ferry_Pier_10-12-2026.jpg | 東翼東端的扶手電梯、藍色側板「香港海事博物館 Hong Kong Maritime Museum」、東面磚地廣場 | 公開照片，2026-12-10 |
+| 連接大樓東翼街面（2023） | https://commons.wikimedia.org/wiki/File:2505_CTB_15C_13-07-2023.jpg | 民光街淺色混凝土路面、東翼前的樹與巴士站上蓋；2025 年兩張同類照片相同 | 公開照片，2023-07-13 |
+| 民光街夜景（2023） | https://commons.wikimedia.org/wiki/File:8_Big_Bus_Night_Vibes_Hong_Kong(Hong_Kong_Island_Tour)_02-11-2023.jpg | 地面層通透而有燈光，白色牆體配金屬門 | 公開照片，2023-11-02 |
+| 地面層圍板（2015） | https://commons.wikimedia.org/wiki/File:Cantonese_Phases_Decoration_in_Central_Star_Ferry_Pier_(1).JPG | 兩翼地面層白牆上的大幅圍板框；內容是當時的裝飾，不描 | 公開照片，2015-11-19 |
+| 民耀街行人天橋告示（2026） | https://commons.wikimedia.org/wiki/File:HK_中環_Central_民耀街_Man_Yiu_Street_恒基地產_Henderson_Land_Development_Central_Yards_建築地盤_construction_site_行人天橋_footbridge_March_2026_N13P_02.jpg | 告示：原有行人天橋 2026 年 2 月 19 日起封閉並拆卸，改行臨時通道 | 公開照片，2026-03-06 |
 
-還缺甚麼：沒有平面圖或剖面圖，柱距與層高由照片機位反算。候船室、餐廳和博物館內部只從外面看見的部分建模，隔牆位置是推定。八號碼頭西面最近的清晰照片是 2014 年，東面是 2023 年，兩面年代不同。早前模型在八號碼頭前院放了一座船錨，找不到照片證明它在那裏，已移除。
+還缺甚麼：沒有平面圖或剖面圖，柱距與層高由照片機位反算。七號碼頭下層只有售票亭一帶有 2026 年照片，再往內、上層候船室、餐廳和博物館內部按外面看得見的部分建模，隔牆位置是推定。八號碼頭西面最近的清晰照片是 2014 年，東面是 2023 年，兩面年代不同；天窗西坡沒有照片，照玻璃做。登船斜橋只有 2007 年照片。地面層沒有近年日間的正面照片，按 2023 年夜景和 2015 年圍板照片定為通透柱廊。早前模型在八號碼頭前院放了一座船錨，找不到照片證明它在那裏，已移除。
 
 ## 事實清單
 
@@ -44,27 +56,36 @@
 | 鐘樓：四面白鐘面配黑條時標，三、六、九、十二時為雙條；綠色疊級圓環；四角斜切並有珠串；挑檐在四角升起；圓頂四角各有一對渦卷和小窗 | 鐘樓與連接大樓實景、八號碼頭望鐘樓（2014） | 符合；高 31.3 m（由水面起，舊值 29.5 m 沒有計入街道高差） |
 | 大樓兩面紅字都是「中環碼頭」和弧形 CENTRAL PIER，不是 PIERS | 鐘樓與連接大樓實景、八號碼頭望鐘樓（2014） | 符合 |
 | 七號北山牆有弧形 CENTRAL PIER；八號北山牆是五格屋形窗，沒有字 | 海濱雙碼頭與海事博物館實景、八號碼頭海事博物館東立面實景 | 符合：八號按 2023 年 |
-| 八號東面每間兩扇：下段海藍、一道較淺的藍、上段深色玻璃；北端外挑一層淺色玻璃廊 | 八號碼頭海事博物館東立面實景 | 符合 |
+| 八號東面每間兩扇：下段海藍、一道較淺的藍、上段深色玻璃；玻璃廊只在北面，灰綠透明、細銀線分格、底下一條藍帶，東北角圓柱露在外面；山牆下已無吊架，一樓是藍窗，地面是白框玻璃小室 | 八號碼頭海事博物館東立面實景 | 符合 |
+| 八號山牆：啡灰粗面、四邊凹線、近頂一個淺色大圓盤，「香港海事博物館 HONG KONG maritime museum」，英文館名是小寫粗襯線體 | 八號碼頭海事博物館東立面實景 | 近似：字體取相近者；圓盤圖案只有西面讀得到 |
+| 八號脊窗上的銀板：東坡北三分一連續，中段是玻璃，南段零星幾塊 | 八號碼頭海事博物館東立面實景 | 符合；西坡沒有照片 |
+| 七號下層：長走道、光管與喉管、灰米色小方磚、白色售票亭、圓黃燈牌、玻璃升降機、紅門、近水餐桌椅 | 七號碼頭下層候船處（2026） | 近似：售票亭一帶照片可讀，西側酒吧櫃、閘機和再往內的房間是推定 |
+| 登船斜橋：紅色橫條板、黃帶、深綠圓管斜撐欄杆；外側有約一米高米色實心側板 | 七號碼頭登船斜橋（2007）、八號碼頭西面（2014） | 近似：顏色按 2007 年，長度與斜度推定 |
+| 上層走廊：深綠門框的店面、木條柱、米啡坑板斜天花、穿孔鋼樑、圓鼓白柱帽；掛牌讀得到 STAR、Laurence Lai、自然派、SUBWAY | 上層拱廊往尖沙咀（2026）、上層走廊店舖（2026） | 近似：只寫讀得到的店名；店內陳設是通用圖案 |
+| 鐘樓下地面：方磚斜鋪成菱形，淺灰與灰綠相間，鐘樓軸心有同心圓；兩翼地面層通透，柱腳有深色階級座 | 鐘樓與海濱夜景實景、八號碼頭望鐘樓（2014）、鐘樓與連接大樓實景、民光街夜景（2023） | 近似：拼花大小為目測 |
+| 七號橋頂露天平台：沿欄杆的圓形盆栽、收起的酒紅太陽傘、燈串、綠色花牆和星形燈 | 七號碼頭與花園（2026） | 近似：件數與位置推定 |
+| 東翼東端有扶手電梯上二層；東翼街邊有樹和巴士站上蓋 | 連接大樓東端扶手電梯（2026）、連接大樓東翼街面（2023） | 近似：樹種與站牌簡化 |
+| 西端行人天橋：2012 年仍接民耀街，2026 年 2 月 19 日起封閉並拆卸 | 民耀街行人天橋告示（2026） | 按現況不建 |
 | 小輪：兩頭同形，下層開敞綠柱、上層白色；每側近端九個方窗，其下掛白色救生圈；白煙囪黑頂黑星；船名「星 DAY STAR 晨」 | 日星號停泊七號碼頭（2023） | 符合：照片拍得此船停在這個泊位 |
 | 二樓大堂地面：淺綠碎石與赭色圓環、十二輻線、四個菱形、兩支長針，綠色範圍以階級狀接白磚 | 七號碼頭二樓入口與指南針地板 | 近似：圓環半徑由透視估算 |
-| 入口牌：白柱「7 STAR FERRY 天星小輪」與「8 公眾觀景層 博物館辦事處」、藍箱「往尖沙咀（下層入口）」、橋樑上的館名 | 七號碼頭柱牌與轉角旋轉樓梯、八號碼頭連橋入口與樓梯實景、七號碼頭東面入口（2016） | 符合；廣告位留白 |
+| 入口牌：白柱「7 STAR FERRY 天星小輪」與「8 公眾觀景層 博物館辦事處」、藍箱「往尖沙咀（下層入口）」、橋樑上的館名、大堂橋口兩塊直立藍牌「往尖沙咀渡輪（上層入口）」 | 七號碼頭柱牌與轉角旋轉樓梯、八號碼頭連橋入口與樓梯實景、七號碼頭東面入口（2016）、七號碼頭二樓入口與指南針地板、七號碼頭下層入口（2022）、往公眾觀景層及餐廳牌（2026）、八號碼頭入口橫樑（2026） | 符合；廣告位留白，「EXIT 出口」因下層無照片而刪去 |
 | 長廊：人字紅磚、約 1.5 m 長的花崗石座塊、彎身扁鋼托架承一條粗不銹鋼扶手、橙色救生圈 | 長廊與七號碼頭（2010）、七號碼頭與花園（2026） | 符合 |
-| 花園：參差的圓柏、黃綠與紫紅矮籬、大葉地被、兩翼前的王棕 | 八號碼頭望鐘樓（2014）、七號碼頭與花園（2026） | 近似：種類由照片辨認，逐株位置為推定 |
+| 花園：多幹、向外斜出的圓柏連成一片；底下滿鋪闊葉、帶葉地被和深紅灌木；王棕樹冠大而散，有枯葉下垂；石級矮牆盡頭有方形石墩 | 七號碼頭與花園（2026）、八號碼頭望鐘樓（2014） | 近似：種類由照片辨認，逐株位置為推定 |
 
 ## 專屬構件與工法
 
 | 構件 | 形態 | 工法 | 公開參考 | 選擇理由 | 重建腳本 | 實作檔（相對 src） | 工廠 | 視角 | 對照及限制 |
 |---|---|---|---|---|---|---|---|---|---|
-| 鐘樓頂：檐下托座與圓珠、四角升起的挑檐、渦卷、小窗、圓頂和旗桿 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Star_Ferry_Pier,_Central.JPG | 裝飾都在對角線上，檐線在四角折起，需要逐件造形 | studio/tools/central-ferry/clock_cupola.py | landmarks/central-ferry/close/clock-cupola.js | makeCentralFerryClockCupola | clock | 與 2008、2014 年照片同機位並排；角上小飾只見剪影 |
-| 雙頭小輪船體 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Day_Star_Star_Ferry_Central_to_Tsim_Sha_Tsui_07-04-2023.jpg | 圓匙形船頭、舷弧和木護舷是連續曲面 | studio/tools/central-ferry/ferry_hull.py | landmarks/central-ferry/close/ferry-hull.js | makeCentralFerryVesselHull | pier7 | 與 2023 年照片同側比較；水線以下未見 |
+| 鐘樓頂：檐下成對渦卷托座、四角升起的挑檐、渦卷、小窗、圓頂和旗桿 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Star_Ferry_Pier,_Central.JPG | 裝飾都在對角線上，檐線在四角折起，需要逐件造形 | studio/tools/central-ferry/clock_cupola.py | landmarks/central-ferry/close/clock-cupola.js | makeCentralFerryClockCupola | clock | 與 2008、2014 年照片同機位並排；角上小飾只見剪影 |
+| 雙頭小輪船體 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Day_Star_Star_Ferry_Central_to_Tsim_Sha_Tsui_07-04-2023.jpg | 尖窄 V 形船頭、近乎垂直的船首柱、舷弧和木護舷是連續曲面 | studio/tools/central-ferry/ferry_hull.py | landmarks/central-ferry/close/ferry-hull.js | makeCentralFerryVesselHull | pier7 | 與 2023 年照片同側比較；水線以下未見 |
 | 碼頭圓柱的淺綠柱礎 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Central_Pier_7_viewed_from_Hong_Kong_Maritime_Museum.jpg | 車削線腳重複百次，近看是碼頭最顯眼的細部 | studio/tools/central-ferry/edwardian_column.py | landmarks/central-ferry/close/edwardian-column.js | makeCentralFerryColumnCapital | pier7 | 2019、2023 年照片讀輪廓；遠景用方錐代替 |
 | 兩座碼頭、連橋、折返梯、大樓與斜坡花園 | measured | parametric | https://commons.wikimedia.org/wiki/File:Central_Pier_%E4%B8%AD%E7%92%B0%E7%A2%BC%E9%A0%AD_-_panoramio.jpg | 規則柱網和樓層由照片反算，三檔共用 | - | landmarks/central-ferry/central-ferry.js | - | harbour | 兩個機位聯解；沒有測量圖 |
-| 碼頭內部、泊位閘架、玻璃擋風屏、星飾橫樑、雨水管、博物館藍板 | measured | parametric | https://commons.wikimedia.org/wiki/File:Day_Star_Star_Ferry_Central_to_Tsim_Sha_Tsui_07-04-2023.jpg | 柱後的層次決定近看是否空洞 | - | landmarks/central-ferry/close/piers.js | - | pier7 | 室內隔牆位置為推定 |
-| 大樓牆面分格、齒飾、窗眉、大拱窗、鐘面、大堂樑與環形地面 | measured | parametric | https://commons.wikimedia.org/wiki/File:Central_Pier_7_Level_2_Entrance_2014.jpg | 逐條線腳可由照片量出 | - | landmarks/central-ferry/close/pavilion.js | - | concourse | 鐘依香港時間行走 |
+| 碼頭內部、售票亭、登船斜橋、泊位閘架、玻璃擋風屏、星飾橫樑、博物館藍板與北面玻璃廊、橋頂平台 | measured | parametric | https://commons.wikimedia.org/wiki/File:Day_Star_Star_Ferry_Central_to_Tsim_Sha_Tsui_07-04-2023.jpg | 柱後的層次決定近看是否空洞 | - | landmarks/central-ferry/close/piers.js | - | pier7 | 室內隔牆位置為推定 |
+| 大樓牆面分格、齒飾、窗眉、大拱窗、鐘面、大堂樑與環形地面、走廊店面、扶手電梯 | measured | parametric | https://commons.wikimedia.org/wiki/File:Central_Pier_7_Level_2_Entrance_2014.jpg | 逐條線腳可由照片量出 | - | landmarks/central-ferry/close/pavilion.js | - | concourse | 鐘依香港時間行走 |
 | 小輪上層建築、長椅、救生筏、桅和煙囪 | measured | parametric | https://commons.wikimedia.org/wiki/File:Day_Star_Star_Ferry_Central_to_Tsim_Sha_Tsui_07-04-2023.jpg | 重複窗列與舷弧同一公式 | - | landmarks/central-ferry/close/vessel.js | - | pier7 | 船內陳設簡化 |
-| 花崗石座塊、扶手、圓柏、矮籬、王棕與水面細波 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_Star_Ferry_Central_Piers_facade_Sunday.jpg | 重複件用實例；植物沿用共用花園工具 | - | landmarks/central-ferry/close/waterfront.js | - | clock | 逐株位置推定；王棕、圓柏由本檔自製 |
-| 紅字、入口牌、館名、船名 | graphic | vector | https://commons.wikimedia.org/wiki/File:HK_Central_Man_Yiu_Street_Star_Ferry_Pier_no_7_May-2013.JPG | 按照片重排字句，不描商號與廣告 | - | landmarks/central-ferry/close/signs.js | - | street | 字體取相近者，非原字 |
-| 褪色屋面、雨痕、潮痕、地磚、碎石板、人字磚、樓底陰影 | surface | material | https://commons.wikimedia.org/wiki/File:HK_Central_Star_Ferry_Pier_mall_view_Victoria_Harbour_March_2026_N13P_01.jpg | 以米計算的著色器，不加三角形 | - | landmarks/central-ferry/close/surfaces.js | - | roof | 污漬分布為程式生成 |
+| 花崗石座塊、扶手、圓柏、地被、王棕、街樹、街道與水面 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_Star_Ferry_Central_Piers_facade_Sunday.jpg | 重複件用實例；植物沿用共用花園工具；水面是一層短風浪，四種大小的波各在小於一像素之前淡出，沿視線取五點平均，所以碎光不閃 | - | landmarks/central-ferry/close/waterfront.js | - | clock | 逐株位置推定；王棕、圓柏由本檔自製 |
+| 紅字、入口牌、館名、船名 | graphic | vector | https://commons.wikimedia.org/wiki/File:HK_Central_Man_Yiu_Street_Star_Ferry_Pier_no_7_May-2013.JPG | 按照片重排字句，不描廣告；店名只寫讀得到的四個 | - | landmarks/central-ferry/close/signs.js | - | street | 字體取相近者，非原字 |
+| 褪色屋面、雨痕、海堤砌石與蠔殼、地磚、斜鋪方磚與同心圓、人字磚、樓底陰影、夜間洗牆光 | surface | material | https://commons.wikimedia.org/wiki/File:HK_Central_Star_Ferry_Pier_mall_view_Victoria_Harbour_March_2026_N13P_01.jpg | 以米計算的著色器，不加三角形 | - | landmarks/central-ferry/close/surfaces.js | - | roof | 污漬分布為程式生成 |
 
 ## 對照記錄
 
@@ -75,6 +96,8 @@
 | 八號碼頭海事博物館東立面實景（2023）、八號碼頭西面（2014） | 同機位並排 | 三層白色樓板切斷藍板；北山牆多了字；屋面太陽能板其實是脊窗上的蓋板 | 樓板退入牆後；除去字和斜面上的板 |
 | 七號碼頭與花園（2026）、長廊與七號碼頭（2010） | 同機位並排 | 地面是淡色平板，樓梯形狀不對 | 重做石座塊、扶手、磚、花園和兩段半圓梯台 |
 | 七號碼頭二樓入口與指南針地板（2014）、上層拱廊往尖沙咀（2026） | 相近機位並排 | 大堂正中有一根柱擋着去路，地面沒有階級邊 | 移去該柱，兩旁柱外移；地面加白磚與階級邊 |
+| 獨立複核的 34 項差異，逐項對 02、04、05、06、11、12、22、23、24、45、46、47、48、50、51 號照片（編號見 `shots/central-ferry/refs/index.json`） | 同機位並排，另由空中、民光街和夜間各看一次 | 屋面太薄荷綠且有斜紋、樓板厚白、水面像鏡、下層候船處全黑、玻璃盒包過轉角、街邊有擋牆 | 按照片重做；天橋因 2026 年拆卸不建，樓梯橫額屬廣告不建 |
+| 地圖近景由民光街向北 | 用地圖頁的鏡頭網址截圖，連同東鄰摩天輪一起看 | 街道一側在地圖上高出 2.1 米，成一道牆 | 改為斜落地面，東南角收窄 |
 
 ## 交付複核
 
@@ -104,8 +127,8 @@
 ## 現況
 
 - 三檔都按解出的尺寸重建；近景材料全部以米計算，水面只在單體檔出現。
-- 屬推定：候船室、餐廳與舖內隔牆，泊位跳板的角度，植物逐株位置，屋面與牆面污漬分布。
-- 沒有做：廣告、商店名稱、臨時告示、行人與車輛、泊位以外的其他船、觀景層上餐廳的傘與盆栽。
+- 屬推定：候船室、餐廳與舖內隔牆，店內陳設，西側酒吧櫃與閘機，登船斜橋的斜度，植物逐株位置，屋面與牆面污漬分布。
+- 沒有做：廣告與樓梯平台上的橫額、讀不到的店名、臨時告示、行人與車輛、泊位以外的其他船、民耀街行人天橋（2026 年 2 月起封閉拆卸）。
 - 八號碼頭東面按 2023 年，西面按 2014 年；若有較新的西面照片應更新。
 - 沒有在實體手機上測試。交付複核一節寫於這次重做之前，待獨立複核更新。
 
@@ -113,5 +136,8 @@
 
 - 一張照片單獨解機位可能得到錯的答案。兩張照片共用同一組未知高度一起解，才發現民光街比長廊高約 2.1 米；高差解出來後，樓梯、花園和連橋才對得上。
 - 柱後看來空洞，多半是陰影不對。場景的柔光不知道頭上有樓板，所以按「離開敞邊緣多遠」決定光度，比加很多家具有效。
-- 反射水面在畫面中途再渲染一次，會把裁切狀態留給之後的透明物件，使透明招牌和玻璃消失。之後補一次空渲染便復原。
+- 反射水面在畫面中途再渲染一次，曾把裁切狀態留給之後的透明物件；共用水面已修正，本檔不再補空渲染。
+- 水面不像海，通常不是波太小，而是倒影太完整。把倒影沿視線拉散、只佔反光的一半以下，再加按波面傾斜而亮的碎光，才像海港。
+- 樓底光度要分「人在裏面」和「人在外面」：同一個數值，外面看才夠深，走進去便全黑。
+- 著色器裏把負數常數直接接在減號後會變成 `--`，整個材質不顯示；代入常數要加括號，並在截圖工具裏印出編譯錯誤。
 - `pinCoordinates` 移向水面，可令手機底部資訊卡不遮碼頭。

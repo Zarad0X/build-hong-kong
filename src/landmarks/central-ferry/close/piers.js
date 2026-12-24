@@ -204,7 +204,7 @@ window.centralFerryPiers=k=>{
       const front=hk.canvas(1024,336,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,"#f4f7ea");g.addColorStop(.45,"#c9d9c4");g.addColorStop(.75,"#e9f0e2");g.addColorStop(1,"#b06a52");c.fillStyle=g;c.fillRect(0,0,w,h);
         // A small ferry in the operator's green and white.
         c.fillStyle="#3f7f59";c.beginPath();c.moveTo(330,205);c.quadraticCurveTo(600,238,890,196);c.lineTo(860,262);c.quadraticCurveTo(600,280,372,262);c.fill();c.fillStyle="#fbfbf6";c.fillRect(392,150,430,52);c.fillStyle="#2f4c44";for(let i=0;i<15;i++)c.fillRect(404+i*28,163,18,20);c.fillStyle="#fbfbf6";c.fillRect(585,104,44,46);c.fillStyle="#23292a";c.fillRect(585,92,44,18);c.fillRect(455,70,4,80);c.fillRect(765,70,4,80);
-        c.fillStyle="#fffdf2";c.strokeStyle="#5a6b60";c.lineWidth=7;c.lineJoin="round";c.textBaseline="middle";c.font='900 84px "PingFang TC","Noto Sans CJK TC",sans-serif';c.strokeText("天星海港遊",44,62);c.fillText("天星海港遊",44,62);c.lineWidth=5;c.font='700 40px "Avenir Next","Helvetica Neue",Arial,sans-serif';c.strokeText("Star Ferry's Water Tour",48,130);c.fillText("Star Ferry's Water Tour",48,130);});
+        c.fillStyle="#fffdf2";c.strokeStyle="#7d7440";c.lineWidth=15;c.lineJoin="round";c.textBaseline="middle";c.font='900 84px "PingFang TC","Noto Sans CJK TC",sans-serif';c.strokeText("天星海港遊",44,62);c.fillText("天星海港遊",44,62);c.lineWidth=9;c.font='700 40px "Avenir Next","Helvetica Neue",Arial,sans-serif';c.strokeText("Star Ferry's Water Tour",48,130);c.fillText("Star Ferry's Water Tour",48,130);});
       span(p,m.greySteel,x0+.16,x1-.16,deck+.14,deck+.98,z0-.03,z0+.02);sheet(lit(front,.7),cxx,deck+.56,z0-.045,2.3,.76,PI);
       sheet(board,x1+.012,deck+1.6,z1-.9,1.0,1.1,PI/2);
       // Round yellow sign on the corner of the booth.
@@ -238,6 +238,9 @@ window.centralFerryPiers=k=>{
     for(const[u,r,y]of[[-1.7,.07,.78],[-1.5,.035,.80],[1.9,.06,.74],[5.1,.05,.8],[-6.0,.055,.8],[-9.2,.04,.76],[9.4,.045,.78]])beam(p,m.white,v(X(u),l2-y,-13),v(X(u),l2-y,55),r,r,rod);
     for(const z of[-7.3,-1.1,4.2,9.9,27,33,44])beam(p,m.white,v(X(-11.6),l2-.92,z),v(X(11.6),l2-.92,z),.045,.045,rod);
     for(const z of[-9.4,2.4,30]){box(p,m.greySteel,X(-2.9),l2-.86,z,1.5,.5,.5);for(const d of[-.5,.5])post(p,m.iron,X(-2.9+d),z,l2-1.1,l2-.5,.03,rod);}
+    // Over the way in: two long tubes in metal trays and the box they are fed from.
+    for(const[u,z,yaw]of[[-1.2,-8.2,PI/2],[-4.6,-7.6,PI/2],[.9,-4.6,PI/2],[-1.0,-1.4,PI/2]]){box(p,m.greySteel,X(u),l2-.80,z,.22,.06,1.6,yaw);box(p,tube,X(u),l2-.86,z,.10,.06,1.5,yaw);for(const e of[-.6,.6])post(p,m.iron,X(u+e),z,l2-.8,l2-.5,.012,rod);}
+    box(p,m.white,X(-2.9),l2-.84,-8.2,1.0,.42,.3);beam(p,m.iron,v(X(-2.6),l2-.5,-8.2),v(X(-2.6),l2-.84,-8.2),.03,.03,rod);
     span(p,m.charcoal,X(1.15),X(1.5),deck+.012,deck+.02,-13,55);
     for(const z of[25.5,31,37,48.6])for(const s of[-1,1]){bench(X(s*12.2),deck,z,2.1);bench(X(s*8.6),l2,z,2.1);}
     for(const z of[27.9,40])post(p,dullRed,X(12.3),z,deck,deck+.85,.21);

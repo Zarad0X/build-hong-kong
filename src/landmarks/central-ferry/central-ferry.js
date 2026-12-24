@@ -588,10 +588,14 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
     if(onMap){
       // The map is flat and lies at the level of the promenade: Man Kwong Street and the plazas at both ends slope down
       // to it, so that no wall stands towards the street.
-      alongX(p,m.road,[[-64,F-.17],[-64,d-.3],[-79,d-.3],[-79,d+.02]],-64.6,64.6);
-      for(const s of[-1,1]){
-        alongZ(p,m.brick,[[s*64.6,F-.03],[s*72.4,d+.02],[s*72.4,d-.3],[s*64.6,d-.3]],-63.4,-38.5);
-        face(p,m.road,[v(s*64.6,F-.17,-64),v(s*64.6,d+.02,-79),v(s*72.4,d+.02,-64)],UP);face(p,m.brick,[v(s*64.6,F-.1,-64),v(s*72.4,d+.02,-64),v(s*72.4,d+.02,-63.4),v(s*64.6,F-.03,-63.4)],UP);
+      // The east corner is drawn in, clear of the plaza of the observation wheel.
+      const top=F-.17,low=d+.02,z0=-64,z1=-74;
+      face(p,m.road,[v(-64.6,top,z0),v(64.6,top,z0),v(64.6,low,z1),v(-56,low,z1)],UP);
+      for(const[x,x1,xe]of[[-64.6,-67.6,-56],[64.6,72.4,64.6]]){
+        const s=Math.sign(x),wide=s*72.4;
+        face(p,m.road,[v(x,top,z0),v(xe,low,z1),v(x1,low,z0)],UP);
+        face(p,m.brick,[v(x,F-.03,-63.4),v(x1,low,-63.4),v(wide,low,-38.5),v(x,F-.03,-38.5)],UP);face(p,m.brick,[v(x,top,z0),v(x1,low,z0),v(x1,low,-63.4),v(x,F-.03,-63.4)],UP);
+        face(p,m.concrete,[v(x,F-.03,-38.5),v(wide,low,-38.5),v(x,low,-38.5)],v(0,0,1));
       }
     }
     // Garden between the two levels, cut by the steps under the bridges and two narrow flights at the pavilion.

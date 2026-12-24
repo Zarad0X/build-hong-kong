@@ -133,11 +133,11 @@ window.centralFerryWaterfront=k=>{
   const leaf=frond(),bole=new T.LatheGeometry([[.27,0],[.20,.03],[.165,.12],[.175,.4],[.205,.62],[.17,.86],[.135,1]].map(([a,b])=>new T.Vector2(a,b)),12),shaft=new T.LatheGeometry([[.135,0],[.16,.10],[.145,.55],[.08,1]].map(([a,b])=>new T.Vector2(a,b)),10);
   const skin=new T.MeshStandardMaterial({color:"#a39b8c",roughness:.95}),sheath=new T.MeshStandardMaterial({color:"#6b7f4c",roughness:.6});
   mat.shade(skin,"palm","float ringed=hsValue(vec2(hkPos.y*7.,floor(hkPos.x)));outgoingLight*=.80+.26*ringed+.14*(hsValue(vec2(q.x*30.,hkPos.y*3.))-.5);outgoingLight*=1.-.25*near*smoothstep(.42,.5,abs(fract(hkPos.y/.13)-.5));");
-  const withered=new T.MeshStandardMaterial({color:"#8a6f4a",roughness:.9,side:T.DoubleSide,vertexColors:true});
+  const withered=new T.MeshStandardMaterial({color:"#a89468",roughness:.95,side:T.DoubleSide,vertexColors:true});
   const palms=[];for(const s of[-1,1])for(const[x,z,h]of[[16.6,-34.6,6.6],[21.2,-34.9,7.2],[27.9,-34.7,6.3],[31.7,-35.0,7.0],[37.4,-34.8,6.5],[60.4,-34.9,6.9]])palms.push([s*x,z,h+1.35]);
   palms.forEach(([x,z,h],i)=>{
     const y=F-.1,turn=i*1.7;put(p,bole,skin,x,y,z,1,h,1,turn);put(p,shaft,sheath,x,y+h,z,1,1.15,1,turn);
-    for(let j=0;j<14;j++){const a=j*2.4+turn+.35*Math.sin(j*7+i*3),old=j>11,up=old?-1.15-.2*(j%2):.75-1.35*(j/11)+.22*Math.sin(j*5+i);const q=new T.Quaternion().setFromEuler(new T.Euler(-up,a,0,"YXZ")),s=.82+.3*((j*7+i*3)%5)/5;put(p,leaf,old?withered:m.frond,x,y+h+(old?.72:1.0),z,old?s*.55:s,old?s*.75:s,old?s*.75:s,q);}
+    for(let j=0;j<14;j++){const a=j*2.4+turn+.35*Math.sin(j*7+i*3),old=j>11,up=old?-.98-.12*(j%2):.75-1.35*(j/11)+.22*Math.sin(j*5+i);const q=new T.Quaternion().setFromEuler(new T.Euler(-up,a,0,"YXZ")),s=.82+.3*((j*7+i*3)%5)/5;put(p,leaf,old?withered:m.frond,x,y+h+(old?.86:1.0),z,old?s*.26:s,old?s*.75:s,old?s*.75:s,q);}
     put(p,k.cyl,m.soil,x,F+.01,z,.6,.03,.6);
   });
   r.finish("street");
@@ -145,8 +145,8 @@ window.centralFerryWaterfront=k=>{
   // ---- Harbour, in the single model only; the atlas has its own.
   let water=null;
   if(!onMap){
-    const shape=new T.PlaneGeometry(420,250,1,1).rotateX(-PI/2);
-    water=window.taiOReflectiveWater(T,sea,0,420,250,{surfaceGeometry:shape,center:[0,84],shoreline:true,bodyTint:"#62b096",reflectionStrength:.56,rippleStrength:1.35,resolution:[900,560]});
+    const shape=new T.PlaneGeometry(420,340,1,1).rotateX(-PI/2);
+    water=window.taiOReflectiveWater(T,sea,0,420,340,{surfaceGeometry:shape,center:[0,129],shoreline:true,bodyTint:"#62b096",reflectionStrength:.56,rippleStrength:1.35,resolution:[900,560]});
     water.surface.name="central_ferry_harbour";
     // One sheet of short wind waves takes the place of the calm surface of the shared water. Four sizes of wave tilt it;
     // each fades out before it is smaller than a pixel and leaves its roughness behind, so nothing sparkles as one moves.
@@ -196,17 +196,17 @@ window.centralFerryWaterfront=k=>{
           sum+=one;
         }
         vec3 c=sum/5.;
-        float alpha=min(smoothstep(0.,.125,localUv.x),smoothstep(0.,.125,1.-localUv.x))*min(1.,smoothstep(0.,.145,1.-localUv.y)*smoothstep(0.,.145,localUv.y));
+        float alpha=min(smoothstep(0.,.125,localUv.x),smoothstep(0.,.125,1.-localUv.x))*min(1.,smoothstep(0.,.106,1.-localUv.y)*smoothstep(0.,.145,localUv.y));
         gl_FragColor=vec4(c,alpha);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`;
     water.surface.material.needsUpdate=true;
     // Deep green under the reflecting sheet, so that its soft outer edge never shows the background.
-    const deep=new T.Mesh(new T.PlaneGeometry(400,240).rotateX(-PI/2),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{dark:{value:0}},
+    const deep=new T.Mesh(new T.PlaneGeometry(400,330).rotateX(-PI/2),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{dark:{value:0}},
       vertexShader:"varying vec3 q;void main(){vec4 a=modelMatrix*vec4(position,1.);q=a.xyz;gl_Position=projectionMatrix*viewMatrix*a;}",
-      fragmentShader:"uniform float dark;varying vec3 q;void main(){vec2 e=smoothstep(vec2(200.,120.),vec2(120.,60.),abs(q.xz-vec2(0.,94.)));gl_FragColor=vec4(mix(vec3(.030,.095,.085),vec3(.006,.014,.018),dark),e.x*mix(1.,e.y,step(94.,q.z)));\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}"}));
-    deep.position.set(0,-.05,94);deep.renderOrder=-2;sea.add(deep);water.deep=deep;
+      fragmentShader:"uniform float dark;varying vec3 q;void main(){vec2 e=smoothstep(vec2(200.,165.),vec2(120.,105.),abs(q.xz-vec2(0.,139.)));gl_FragColor=vec4(mix(vec3(.030,.095,.085),vec3(.006,.014,.018),dark),e.x*mix(1.,e.y,step(139.,q.z)));\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}"}));
+    deep.position.set(0,-.05,139);deep.renderOrder=-2;sea.add(deep);water.deep=deep;
   }
   // Lamps after dark: soft pools on brick, tiles and slate.
   const pool=hk.canvas(128,128,(c,w)=>{const g=c.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);g.addColorStop(0,"rgba(255,226,172,.85)");g.addColorStop(.45,"rgba(255,206,140,.28)");g.addColorStop(1,"rgba(255,200,130,0)");c.fillStyle=g;c.fillRect(0,0,w,w);});

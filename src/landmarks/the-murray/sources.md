@@ -1,0 +1,18 @@
+## 香港美利酒店 · `the-murray`
+
+- [福斯特建築事務所美利酒店項目檔案](<https://www.fosterandpartners.com/projects/the-murray/>)
+- [香港美利酒店官方建築與古樹檔案](<https://www.niccolohotels.com/en/the-murray-hong-kong>)
+- [美利大廈 OSM 輪廓（way/85320844）](<https://www.openstreetmap.org/way/85320844>)
+- [地政總署正射航拍與數碼地圖](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+- [維基共享美利大廈全景與四十五度窗實景](<https://commons.wikimedia.org/wiki/File:Murray_Building.jpg>)
+- [維基共享美利酒店拱廊、前庭與節果決明實景](<https://commons.wikimedia.org/wiki/Category:The_Murray,_Hong_Kong>)
+- [維基共享美利酒店節果決明花期實景（2021）](<https://commons.wikimedia.org/wiki/Category:Cassia_javanica_at_The_Murray>)
+- [花園道近景（2021 年 1 月）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg>)
+- [紅棉路近景（2020 年 5 月）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg>)
+- [花園道路面（2018 年 9 月）](<https://commons.wikimedia.org/wiki/File:Garden_Road_2018.jpg>)
+- [落客區（2018 年）](<https://commons.wikimedia.org/wiki/File:The_Murray_Drop_off_area_2018.jpg>)
+- [拱廊斜道（2018 年 9 月）](<https://commons.wikimedia.org/wiki/File:The_Murray_Building_arches_view1_2018.jpg>)
+- [古樹花期（2021 年 4 月）](<https://commons.wikimedia.org/wiki/File:%E9%A6%99%E6%B8%AF%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_%E7%AF%80%E6%9E%9C%E6%B1%BA%E6%98%8E_Cassia_Javanica,_2021.04.jpg>)
+- [花園道正面（2022 年 7 月）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_The_Murray_July_2022_Px3_03.jpg>)
+- [西北面塔頂（2022 年 7 月）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_The_Murray_July_2022_Px3_02.jpg>)
+- [花園道下坡望塔身（2021 年 10 月）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_Garden_Road_October_2021_SS2.jpg>)

@@ -15,6 +15,7 @@
 //      renders the model from standing height on eight sides, and lists all wording on the model
 //      under "signs" in match.json, for the reviewer to find each on a photograph.
 //   4. Writes shots/<id>/match/<photo>-r<round>.jpg and shots/<id>/match.html. Earlier rounds stay.
+//      --look takes pictures from any cameras into shots/<id>/look/, with one sheet of them all.
 //   5. --note copies the reviewer's findings into the public 差異清單 of
 //      studio/landmarks/<id>.md: links and dates only, never the photographs or local paths.
 //
@@ -31,13 +32,17 @@ import path from "node:path";
 import {openPage,serve} from "./browser.mjs";
 import {atlasRoutes,loadRegistry,root,source} from "./registry.mjs";
 import {version} from "./quality.mjs";
-import {aspects,blankMatch,checkMatch,dateKey,distanceMap,edgeMap,edgeScore,likely,modelEdges,noteSection,openRound,openSigns,outdated,photosFor,readDiffs,search,severities,stale,statuses,unjudged,upgradeMatch,verdicts,withSection,wording} from "./match-core.mjs";
+import {aspects,blankMatch,checkMatch,dateKey,distanceMap,edgeMap,edgeScore,likely,modelEdges,noteSection,openRound,openSigns,outdated,photosFor,point,readDiffs,search,severities,stale,statuses,unjudged,upgradeMatch,verdicts,withSection,wording} from "./match-core.mjs";
 
 const usage=`Usage: npm run match -- <id> [options]
                    the first round renders every relevant photograph, later rounds those of
                    unsettled differences, each from roughly where it was taken
   --only 03,metal  only these photographs (file names without .jpg) or items of the standard
   --all            every relevant photograph again
+  --look cams.json [--only a,b]  pictures from cameras of your own, at any time and without a round:
+                   {"gate":{"photo":"03.jpg","at":[x,y,z],"to":[x,y,z],"fov":65,"roll":0}} in the
+                   model's own metres. "photo" (in refs/, or a path) may be left out. The same at,
+                   to, fov and roll in photos.<file>.hint put that photograph's camera there.
 Lining a camera up exactly, only when fine proportions or the place of a part are in doubt:
   --solve 03,05    search the camera of these photographs (--budget <n> renders each, default 1600)
   --grid 03        sixteen cameras around the current one for photograph 03, to line it up by eye
@@ -119,6 +124,14 @@ const setup=(id,photo)=>`
     if(b.max.y-box.min.y<.6||(b.max.y-b.min.y<.25&&Math.max(b.max.x-b.min.x,b.max.z-b.min.z)>6))lowly.push(o);
   });
   const scoring=on=>{scene.overrideMaterial=on?flat:null;for(const o of lowly)o.visible=!on;};
+  // As the viewer shows it: a generator may bring in water or a street only with a chosen view.
+  // By day, whatever the view; afterwards all is as before, so that the measurements stay the same.
+  function draw(r,view){
+    const shown=[];model.traverse(o=>shown.push([o,o.visible]));
+    model.userData.setPreviewView?.(!view||view==="night"?"orbit":view);
+    r.render(scene,camera);
+    for(const [o,visible] of shown)o.visible=visible;
+  }
   const camera=new T.PerspectiveCamera(50,aspect,.3,6000);
   // The eye is metres above the ground under the camera: courtyards, platforms and steps stand
   // above the model's lowest point. The ground is the highest upward-facing surface within six
@@ -233,7 +246,10 @@ const roughScript=(id,photo,job)=>`(async()=>{
   ${setup(id,photo)}
   const job=${JSON.stringify(job)},names=Object.keys(views).filter(n=>typeof views[n]?.theta==="number");
   let view=job.view,note=view?"視角 "+view:"";
-  if(!view&&job.point){
+  if(!view&&job.exact){
+    const c=job.exact;camera.near=Math.min(4,Math.max(.1,Math.hypot(...c.at.map((v,i)=>v-c.to[i]))/200));camera.aspect=aspect;camera.position.set(...c.at);camera.lookAt(...c.to);camera.rotateZ((c.roll??0)*Math.PI/180);
+    camera.fov=2*Math.atan(Math.tan((c.fov??65)*Math.PI/360)/aspect)*180/Math.PI;camera.updateProjectionMatrix();note="指定機位";
+  }else if(!view&&job.point){
     const [x,z]=job.point,eye=job.eye??1.6,y=groundAt(x,z)+eye,flat=Math.hypot(centre.x-x,centre.z-z);
     const ray=new T.Raycaster(new T.Vector3(x,y,z),new T.Vector3(centre.x-x,0,centre.z-z).normalize());
     const ahead=ray.intersectObject(model,true).find(h=>h.object.visible)?.distance??Infinity;
@@ -254,7 +270,7 @@ const roughScript=(id,photo,job)=>`(async()=>{
   }
   if(view){if(!views[view])throw new Error("No detail view "+view+". There are: "+names.join(", "));place({view});}
   const eye=camera.position.y-groundAt(camera.position.x,camera.position.z);
-  const r=lookRenderer(W,H);scene.background=new T.Color(0x9fb6c4);r.render(scene,camera);
+  const r=lookRenderer(W,H);scene.background=new T.Color(0x9fb6c4);draw(r,view);
   const out=canvas(W*2,H+56),pen=out.getContext("2d");pen.fillStyle="#0d1a21";pen.fillRect(0,0,out.width,out.height);
   pen.drawImage(picture,0,56,W,H);pen.drawImage(r.domElement,W,56);
   pen.font="600 26px system-ui, sans-serif";pen.textBaseline="middle";pen.fillStyle="#f4f3eb";
@@ -340,7 +356,7 @@ const streetScript=(id,heading)=>`(async()=>{
     pen.font="600 22px system-ui, sans-serif";pen.textBaseline="middle";pen.fillStyle="#f4f3eb";
     list.forEach((s,i)=>{
       camera.fov=58;camera.aspect=tw/th;camera.near=.1;camera.position.set(s.x,s.y,s.z);camera.up.set(0,1,0);camera.lookAt(...s.at);camera.updateProjectionMatrix();
-      r.render(scene,camera);
+      draw(r);
       const x=i%2*tw,y=Math.floor(i/2)*(th+34);
       pen.drawImage(look,x,y+34);pen.fillText("從 "+s.bearing+"° 方向看 · 離牆約 "+s.d.toFixed(0)+" 米 · 眼高 ${standing} 米",x+12,y+18);
     });
@@ -376,6 +392,28 @@ async function main(args){
   const place=(await loadRegistry()).find(p=>p.id===id);
   assert(place,`No landmark ${id}.`);
   const dir=path.join(root,"shots",id),refsIndex=path.join(dir,"refs","index.json"),matchFile=path.join(dir,"match.json");
+  if(opts.look){
+    const cams=await readJson(path.resolve(opts.look)),only=opts.only?.split(",").map(n=>n.trim()),folder=path.join(dir,"look"),made=[];
+    const names=Object.keys(cams).filter(n=>!only||only.includes(n));
+    assert(names.length,"No such camera. There are: "+Object.keys(cams).join(", "));
+    for(const n of names)assert(/^[\w.-]+$/.test(n)&&[cams[n]?.at,cams[n]?.to].every(point),`Camera ${n}: a plain name, with at and to as [x, y, z].`);
+    await mkdir(folder,{recursive:true});
+    await withViewer(async viewer=>{
+      for(const n of names){
+        const {photo,...exact}=cams[n],file=photo&&(path.isAbsolute(photo)?photo:path.join(dir,"refs",photo));
+        const r=await viewer.evaluate(roughScript(id,file?"data:image/jpeg;base64,"+(await readFile(file)).toString("base64"):emptyPhoto,{exact,trusted:true,caption:n+(photo?" · "+path.basename(photo):" · 沒有照片")}));
+        await writeFile(path.join(folder,n+".jpg"),png(r.data));made.push(r.data);
+      }
+      // One sheet, small enough to be read in one go.
+      const sheet=await viewer.evaluate(`(async()=>{const list=${JSON.stringify(made)},w=900,h=Math.round(w/2/1.5)+40,c=document.createElement("canvas");
+        c.width=w*2;c.height=h*Math.ceil(list.length/2);const p=c.getContext("2d");p.fillStyle="#0d1a21";p.fillRect(0,0,c.width,c.height);
+        for(const [i,src] of list.entries()){const m=new Image();m.src=src;await m.decode();const k=Math.min(w/m.width,h/m.height);p.drawImage(m,i%2*w+(w-m.width*k)/2,(i>>1)*h,m.width*k,m.height*k);}
+        return c.toDataURL("image/jpeg",.88);})()`);
+      await writeFile(path.join(folder,"sheet.jpg"),png(sheet));
+    });
+    console.log(`shots/${id}/look/: ${names.join(", ")} and sheet.jpg`);
+    return;
+  }
   if(!await exists(refsIndex)){
     console.log(`No reference photographs yet; running npm run references -- ${id}\n`);
     const run=spawnSync(process.execPath,[path.join(root,"tools","landmark.mjs"),"references",id],{stdio:"inherit",cwd:root});
@@ -506,7 +544,7 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
     const metres=([lng,lat])=>[(lng-place.coordinates[0])*111320*Math.cos(place.coordinates[1]*Math.PI/180),-(lat-place.coordinates[1])*110574];
     for(const photo of chosen){
       const entry=match.photos[photo.file]??={},hint=entry.hint??{},name=photo.file.slice(0,-4),started=Date.now(),data=await photoData(photo.file);
-      const job={eye:hint.eye,fov:hint.fov,pan:hint.pan,tilt:hint.tilt,view:hint.view,caption:`${name} · ${photo.taken||"日期不明"}${stale(photo.taken,match.state)?" · 舊照":""}`};
+      const job={eye:hint.eye,fov:hint.fov,pan:hint.pan,tilt:hint.tilt,view:hint.view,exact:hint.at&&{at:hint.at,to:hint.to,fov:hint.fov,roll:hint.roll},trusted:Boolean(hint.at),caption:`${name} · ${photo.taken||"日期不明"}${stale(photo.taken,match.state)?" · 舊照":""}`};
       if(hint.from||hint.bearing!==undefined){
         const b=hint.bearing*Math.PI/180;
         job.point=toFrame(...(hint.from?metres(hint.from):[Math.sin(b)*hint.distance,-Math.cos(b)*hint.distance]),place.heading);
@@ -541,7 +579,7 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
   await save();
   await writePage(dir,place,match,index,key);
   console.log(`\nshots/${id}/match.html · round ${match.round}, ${chosen.length} photograph(s) and ${eye.street+eye.near} pictures from standing height in ${((Date.now()-began)/1000).toFixed(0)} s. The page keeps the other photographs from their earlier round.
-Roughly the same side is enough.${guessed.length?` Nobody has checked the side of ${guessed.join(", ")}: look at each, set hint.view (or hint.bearing and hint.distance) so that both show the same part, then --only those.`:""}
+Roughly the same side is enough.${guessed.length?` Nobody has checked the side of ${guessed.join(", ")}: look at each, set hint.view (or hint.at and hint.to, or hint.bearing and hint.distance) so that both show the same part, then --only those.`:""}
 Look at the page yourself against your 事實清單 first. Then hand it to a reviewer who did not build the model, with studio/prompts/photo-match-reviewer.md;
 the answer goes into shots/${id}/match.json (round ${match.round}), then npm run match -- ${id} --note.`);
 }

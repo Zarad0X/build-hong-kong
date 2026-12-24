@@ -88,6 +88,7 @@ window.taiOReflectiveWater = (T, root, level, width, depth, options={}) => {
   const clipping=[across];
   const rgba=new T.Color();
   let capturing=false;
+  const nothing=new T.Scene();
   surface.onBeforeRender=(renderer,scene,camera)=>{
     if(capturing)return;
     const elevation=surface.position.y;
@@ -128,6 +129,14 @@ window.taiOReflectiveWater = (T, root, level, width, depth, options={}) => {
       renderer.shadowMap.autoUpdate=priorShadow;
       renderer.setClearColor(rgba,priorAlpha);
       surface.visible=true;
+      // Three keeps the mirror's clipping plane after a render inside a render, and with it cuts
+      // whatever transparent thing (glass, a sign) it draws after the water. Rendering an empty
+      // scene through the outer camera makes it take up the restored planes.
+      const priorClear=renderer.autoClear;
+      renderer.shadowMap.autoUpdate=renderer.autoClear=false;
+      renderer.render(nothing,camera);
+      renderer.autoClear=priorClear;
+      renderer.shadowMap.autoUpdate=priorShadow;
       capturing=false;
     }
   };

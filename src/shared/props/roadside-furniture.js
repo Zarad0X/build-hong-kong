@@ -1,0 +1,227 @@
+// Roadside furniture, close tier: HK_PROPS.roadside({hk, group, seed}). Needs core.js and roadside.js.
+//   rail, signal, lamp, floodlight, hydrant, bin   things that stand up
+//   line, cover, grate, tactile                    things that lie in the road or the pavement
+//   asphalt, bricks                                worn surfaces, worked out in the shader from metres
+// Place everything first, then call finish(): each kind of part becomes one instanced mesh, however many
+// there are. The seed decides lean, tone and dirt, so that two streets do not match; positions are yours
+// and need a photograph or a map record. First made for Langham Place from photographs of 2022 and 2025.
+window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
+  const T = window.THREE, { rng } = window.HK_PROPS.lib, PI = Math.PI, r = rng(seed + ":roadside");
+  const V = (...a) => new T.Vector3(...a), phase = (r() * 90).toFixed(2);
+  const metal = (color, roughness, metalness, extra = {}) => new T.MeshStandardMaterial({ color, roughness, metalness, ...extra });
+  const M = {}, material = (key, make) => M[key] ??= make();
+  const galvanised = () => material("galvanised", () => metal(0x8f9698, 0.5, 0.35));
+  const post = () => material("post", () => metal(0x6f7678, 0.5, 0.4));
+  const dark = () => material("dark", () => metal(0x24272a, 0.5, 0.25, { side: T.DoubleSide }));
+
+  // ---- Parts are collected by geometry and material, and drawn as instances.
+  const parts = new Map(), shapes = new Map(), dummy = new T.Object3D();
+  const shape = (key, make) => { if (!shapes.has(key)) shapes.set(key, make()); return shapes.get(key); };
+  const put = (key, make, mat, matrix, tone = 1) => {
+    const id = key + "|" + mat.uuid;
+    if (!parts.has(id)) parts.set(id, { geometry: shape(key, make), material: mat, list: [], tones: [] });
+    const p = parts.get(id); p.list.push(matrix); p.tones.push(tone);
+  };
+  // A thing standing at x, y, z and facing `heading` (0 looks along +z), leaning by up to `lean` radians.
+  const stand = (x, y, z, heading, lean = 0) => {
+    dummy.position.set(x, y, z); dummy.rotation.set((r() - 0.5) * lean, heading, (r() - 0.5) * lean); dummy.scale.set(1, 1, 1); dummy.updateMatrix();
+    return dummy.matrix.clone();
+  };
+  const at = (base, x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) => {
+    dummy.position.set(x, y, z); dummy.rotation.set(rx, ry, rz); dummy.scale.set(sx, sy, sz); dummy.updateMatrix();
+    return base.clone().multiply(dummy.matrix);
+  };
+  const box = () => new T.BoxGeometry(1, 1, 1);
+  const merge = list => {
+    const p = [], n = [];
+    for (const g of list) { const q = g.index ? g.toNonIndexed() : g; for (const v of q.attributes.position.array) p.push(v); for (const v of q.attributes.normal.array) n.push(v); }
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(p, 3)); g.setAttribute("normal", new T.Float32BufferAttribute(n, 3));
+    return g;
+  };
+  const pipe = (points, radius, steps) => new T.TubeGeometry(new T.CatmullRomCurve3(points, false, "catmullrom", 0.05), steps, radius, 6, false);
+
+  // ---- Tubular pedestrian railing: 2 m panels with rounded top corners along a line of [x, z] points.
+  // Leave a gap in the points where the photographs show one. The last panel is stretched a little to fit.
+  function rail(points, { y = 0, height = 1.06, panel = 2 } = {}) {
+    const make = () => merge([
+      pipe([V(-.465, 0, 0), V(-.465, .47, 0), V(-.465, .89, 0), V(-.45, .97, 0), V(-.405, 1, 0), V(0, 1, 0), V(.405, 1, 0), V(.45, .97, 0), V(.465, .89, 0), V(.465, .47, 0), V(.465, 0, 0)].map(v => V(v.x * 2, v.y * 1.06, 0)), .026, 34),
+      pipe([V(-.93, .56, 0), V(.93, .56, 0)], .018, 1), pipe([V(-.93, .16, 0), V(.93, .16, 0)], .018, 1)]);
+    for (let i = 0; i + 1 < points.length; i++) {
+      const [ax, az] = points[i], [bx, bz] = points[i + 1], length = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(length / panel));
+      for (let k = 0; k < n; k++) {
+        const t = (k + .5) / n;
+        put("rail", make, galvanised(), at(stand(ax + (bx - ax) * t, y, az + (bz - az) * t, Math.atan2(-(bz - az), bx - ax), .02), 0, 0, 0, 0, 0, 0, length / n / 2, height / 1.06, 1), .9 + .2 * r());
+      }
+    }
+  }
+
+  // ---- Traffic signal: red, amber and green, with a pedestrian head beside it. `show` is the lit lamp.
+  const lens = (key, color, lit) => material(`lens-${key}-${lit}`, () => metal(lit ? color : new T.Color(color).multiplyScalar(.28), .35, .05, lit ? { emissive: color, emissiveIntensity: .9 } : {}));
+  function signal(x, z, heading = 0, { y = 0, show = "red", pedestrian = true, pushButton = true } = {}) {
+    const base = stand(x, y, z, heading, .012);
+    put("signal-pole", () => new T.CylinderGeometry(.057, .057, 3.5, 12), post(), at(base, 0, 1.75, 0));
+    put("signal-foot", () => new T.CylinderGeometry(.09, .11, .12, 12), post(), at(base, 0, .06, 0));
+    const head = (px, py, pz, lamps, s) => {
+      put("box", box, dark(), at(base, px, py, pz, 0, 0, 0, .34 * s, (lamps.length * .31 + .06) * s, .2 * s));
+      lamps.forEach((lamp, i) => {
+        const yy = py + ((lamps.length - 1) / 2 - i) * .31 * s;
+        put("lens", () => new T.CircleGeometry(.105, 16), lamp, at(base, px, yy, pz + .101 * s, 0, 0, 0, s, s, s));
+        put("visor", () => new T.CylinderGeometry(.125, .125, .2, 14, 1, true, -PI * .62, PI * 1.24).rotateX(PI / 2), dark(), at(base, px, yy, pz + .19 * s, 0, 0, 0, s, s, s));
+      });
+    };
+    head(0, 3.05, .16, [["red", 0xd8261c], ["amber", 0xe09a1c], ["green", 0x1f9d63]].map(([k, c]) => lens(k, c, k === show)), 1);
+    if (pedestrian) head(.24, 2.45, -.02, [["man-red", 0xc8261c, show !== "red"], ["man-green", 0x1f9d63, show === "red"]].map(([k, c, lit]) => lens(k, c, lit)), .62);
+    if (pushButton) put("box", box, material("yellow-box", () => metal(0xe3b221, .5, .1)), at(base, 0, 1.12, .08, 0, 0, 0, .11, .17, .08));
+  }
+
+  // ---- Lighting column with a short arm that reaches along `heading`.
+  function lamp(x, z, heading = 0, { y = 0, height = 9.2, reach = 1.7 } = {}) {
+    const base = stand(x, y, z, heading, .008);
+    put("lamp-pole", () => new T.CylinderGeometry(.55, .95, 1, 14), post(), at(base, 0, height / 2, 0, 0, 0, 0, .09, height, .09));
+    put("lamp-foot", () => new T.CylinderGeometry(.12, .12, 1, 14), post(), at(base, 0, .5, 0));
+    put("lamp-arm", () => new T.CylinderGeometry(.03, .035, 1, 8).rotateX(PI / 2), post(), at(base, 0, height + .12, reach / 2, -.22, 0, 0, 1, 1, reach * 1.03));
+    put("box", box, galvanised(), at(base, 0, height + .28, reach + .3, 0, 0, 0, .26, .12, .75));
+    put("lamp-glass", box, material("lamp-glass", () => metal(0xe9e4d4, .3, 0)), at(base, 0, height + .212, reach + .34, 0, 0, 0, .19, .02, .5));
+  }
+
+  // ---- Small floodlight on a wall bracket, shining back at the wall it stands off from.
+  function floodlight(x, y, z, heading = 0, scale = .72) {
+    const make = () => {
+      const plate = new T.Shape([[0, 0], [.10, -.16], [.86, -.03], [.86, .03], [0, .03]].map(p => new T.Vector2(...p)));
+      const move = (g, px, py, pz, rx = 0) => g.rotateX(rx).translate(px, py, pz);
+      return merge([new T.ExtrudeGeometry(plate, { depth: .16, bevelEnabled: false }).translate(0, 0, -.08).rotateY(-PI / 2),
+        move(new T.BoxGeometry(.03, .22, .03), -.17, .13, .72), move(new T.BoxGeometry(.03, .22, .03), .17, .13, .72),
+        move(new T.CylinderGeometry(.15, .19, .30, 12), 0, .30, .70, -.95), move(new T.CylinderGeometry(.12, .15, .12, 12), 0, .18, .86, -.95),
+        move(new T.BoxGeometry(.40, .03, .34), 0, .46, .60, -.35)]);
+    };
+    put("floodlight", make, dark(), at(stand(x, y, z, heading, .05), 0, 0, 0, 0, 0, 0, scale, scale, scale));
+  }
+
+  // ---- Fire hydrant: barrel, bonnet, two capped outlets. Red for fresh water, yellow for salt water.
+  function hydrant(x, z, { y = 0, heading = r() * PI, color = "red" } = {}) {
+    const paint = material("hydrant-" + color, () => metal(color === "yellow" ? 0xd0a21c : 0xa81f1c, .42, .15)), base = stand(x, y, z, heading, .03), tone = .85 + .2 * r();
+    const profile = [[0, 0], [.17, 0], [.17, .05], [.12, .07], [.115, .52], [.15, .54], [.15, .6], [.125, .62], [.11, .72], [.06, .78], [.045, .86], [0, .86]];
+    put("hydrant", () => new T.LatheGeometry(profile.map(p => new T.Vector2(...p)), 16), paint, base, tone);
+    for (const s of [-1, 1]) {
+      put("outlet", () => new T.CylinderGeometry(.062, .062, .13, 12).rotateX(PI / 2), paint, at(base, 0, .44, s * .16), tone);
+      put("outlet-nut", () => new T.CylinderGeometry(.03, .03, .05, 6).rotateX(PI / 2), paint, at(base, 0, .44, s * .25), tone);
+    }
+    hk.contact(group, x, y + .03, z, .8, .8, .5);
+  }
+
+  // ---- Litter bin with a dark lid and a mouth on the side it faces.
+  function bin(x, z, heading = 0, { y = 0, color = 0x4a3b63 } = {}) {
+    const base = stand(x, y, z, heading, .02);
+    put("box", box, material("bin-" + color, () => metal(color, .6, .1)), at(base, 0, .5, 0, 0, 0, 0, .5, .95, .42), .85 + .2 * r());
+    put("box", box, dark(), at(base, 0, 1.0, 0, 0, 0, 0, .54, .07, .46));
+    put("box", box, dark(), at(base, 0, .78, .211, 0, 0, 0, .30, .16, .02));
+    hk.contact(group, x, y + .03, z, 1, .9, .5);
+  }
+
+  // ---- What lies flush: iron covers and gully grates, yellow tactile plates.
+  const sheet = (key, paint, W = 256, H = 256) => material(key, () => new T.MeshStandardMaterial({ map: hk.canvas(W, H, paint), roughness: .78, metalness: .15, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
+  const lay = (mat, x, z, wide, deep, turn, y) => put("lying", () => new T.PlaneGeometry(1, 1).rotateX(-PI / 2), mat, at(new T.Matrix4(), x, y + .012, z, 0, turn, 0, wide, 1, deep), .82 + .3 * r());
+  const iron = draw => (c, W, H) => {
+    const q = hk.rng(77); c.fillStyle = "#3b3936"; c.fillRect(0, 0, W, H); c.strokeStyle = "#1c1b1a"; c.lineWidth = 7; c.strokeRect(8, 8, W - 16, H - 16); draw(c, W, H);
+    for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(${q() < .5 ? "120,100,80" : "20,20,20"},.18)`; c.fillRect(q() * W, q() * H, 3, 3); }
+  };
+  const cover = (x, z, { y = 0, size = .7, turn = 0 } = {}) => lay(sheet("cover", iron((c, W, H) => {
+    c.fillStyle = "#56524c"; for (let j = 0; j < 9; j++) for (let i = 0; i < 9; i++) c.fillRect(24 + i * 24 + (j % 2) * 6, 24 + j * 24, 11, 11);
+    c.fillStyle = "#1a1918"; c.fillRect(W * .2, H * .47, 20, 9); c.fillRect(W * .74, H * .47, 20, 9);
+  })), x, z, size, size, turn, y);
+  const grate = (x, z, { y = 0, turn = 0 } = {}) => lay(sheet("grate", iron((c, W, H) => { c.fillStyle = "#0c0c0c"; for (let i = 0; i < 9; i++) c.fillRect(26 + i * 23, 18, 11, H - 36); }), 256, 128), x, z, .55, .3, turn, y);
+  // A row of `count` studded plates from x, z along `turn`.
+  const tactile = (x, z, { y = 0, count = 1, turn = 0, size = .4 } = {}) => {
+    const mat = sheet("tactile", (c, W, H) => {
+      const q = hk.rng(5); c.fillStyle = "#b69a58"; c.fillRect(0, 0, W, H);
+      for (let j = 0; j < 6; j++) for (let i = 0; i < 6; i++) { const px = 21 + i * 42.6, py = 21 + j * 42.6; c.fillStyle = "#8d7440"; c.beginPath(); c.arc(px + 2, py + 3, 11, 0, 7); c.fill(); c.fillStyle = "#c9ae6c"; c.beginPath(); c.arc(px, py, 10, 0, 7); c.fill(); }
+      for (let i = 0; i < 500; i++) { c.fillStyle = `rgba(60,50,35,${q() * .25})`; c.fillRect(q() * W, q() * H, 4, 3); }
+      c.strokeStyle = "#6f5e38"; c.lineWidth = 4; c.strokeRect(0, 0, W, H);
+    });
+    for (let i = 0; i < count; i++) lay(mat, x + Math.cos(turn) * i * size, z - Math.sin(turn) * i * size, size, size, turn, y);
+  };
+
+  // ---- Worn paint, 20 mm over the road: a line through [x, z] points, dashed when dash and gap are given.
+  const NOISE = `
+    float hrH(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+    float hrV(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hrH(i),hrH(i+vec2(1.,0.)),f.x),mix(hrH(i+vec2(0.,1.)),hrH(i+vec2(1.,1.)),f.x),f.y);}`;
+  const strips = new Map();
+  const paint = color => material("paint-" + color, () => {
+    const m = metal(color === "yellow" ? 0xb98a2a : 0xb9b8b1, .9, 0, { side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    hk.shader(m, "hk-road-paint-" + color + phase, `
+      vec2 w=hkPos.xz+${phase};float a=hrV(w*7.)*.5+hrV(w*31.)*.32+hrV(w*2.1)*.35,gone=smoothstep(${color === "yellow" ? ".72,.88" : ".68,.84"},a);
+      outgoingLight*=.86+.16*hrV(w*3.);
+      outgoingLight=mix(outgoingLight,vec3(.13,.128,.122)*dot(outgoingLight,vec3(.5)),gone*.85);`, {}, NOISE);
+    return m;
+  });
+  function line(points, { y = 0, color = "white", width = .1, dash = 0, gap = 0 } = {}) {
+    if (!strips.has(color)) strips.set(color, { p: [], i: [] });
+    const s = strips.get(color);
+    for (let k = 0; k + 1 < points.length; k++) {
+      const [ax, az] = points[k], [bx, bz] = points[k + 1], length = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / length, uz = (bz - az) / length;
+      const step = dash > 0 ? dash + gap : length, long = dash > 0 ? dash : length;
+      for (let t = 0; t < length - 1e-6; t += step) {
+        const e = Math.min(length, t + long), n = s.p.length / 3, h = width / 2;
+        for (const [d, side] of [[t, 1], [e, 1], [e, -1], [t, -1]]) s.p.push(ax + ux * d - uz * h * side, y + .02, az + uz * d + ux * h * side);
+        s.i.push(n, n + 1, n + 2, n, n + 2, n + 3);
+      }
+    }
+  }
+
+  // ---- Surfaces. Colours are linear and keep their own hue in shade; blue sky light would tint them.
+  const HOLD = "float lum0=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);vec2 w=hkPos.xz;float fw=max(length(fwidth(w))*.7,1e-4),near=1.-smoothstep(.004,.03,fw);";
+  const LINE = NOISE + "float hrLine(float d,float w,float fw){return (1.-smoothstep(w*.5,w*.5+fw,d))*min(1.,w/fw+.06);}";
+  // Grey asphalt: tyre tracks, reinstated trenches, cracks, oil. along: "x" or "z", the way the traffic runs.
+  function asphalt({ along = "z", tone = 1, lane = 3.3 } = {}) {
+    const m = metal(0xffffff, .95, 0);
+    hk.shader(m, `hk-asphalt-${along}-${tone}-${lane}-${phase}`, HOLD + `
+      vec2 s=w+${phase},a=${along === "x" ? "s" : "s.yx"};
+      vec3 c=mix(vec3(.080,.079,.077),vec3(.124,.122,.117),hrV(s*.16)*.65+hrV(s*1.1)*.35)*${tone.toFixed(3)};
+      c*=1.+near*(.34*(hrH(floor(s*140.))-.5)+.30*(hrV(s*70.)-.5));
+      float track=exp(-pow(abs(fract(${along === "x" ? "w.y" : "w.x"}/${(lane / 2).toFixed(3)})-.5)*3.2,2.));c*=mix(1.05,.87,track*.8);
+      c*=1.-.24*smoothstep(.62,.9,hrV(vec2(a.x*.35,a.y*2.6)+8.));
+      vec2 g=vec2(a.x/11.,a.y/2.7),cell=floor(g),q=fract(g);float has=step(.72,hrH(cell+5.)),far=.12+.7*hrH(cell+7.)*.9;
+      float cut=has*step(.12,q.x)*step(q.x,far+.05)*step(.14,q.y)*step(q.y,.86);c=mix(c,c*mix(.68,1.20,hrH(cell+9.)),cut);
+      float edge=min(min(abs(q.x-.12),abs(q.x-far-.05))*11.,min(abs(q.y-.14),abs(q.y-.86))*2.7);
+      c*=1.-.5*hrLine(edge,.03,fw)*has*step(.115,q.x)*step(q.x,far+.055)*step(.13,q.y)*step(q.y,.87);
+      float crack=abs(hrV(s*vec2(.8,.55)+hrV(s*3.)*.35)-.5);c*=1.-.42*near*(1.-smoothstep(.002,.007+fw*.5,crack))*smoothstep(.5,.7,hrV(s*.2+20.));
+      outgoingLight=c*lum0;`, {}, LINE);
+    return m;
+  }
+  // Brick pavers in running bond. from, to: the range of their colour, linear. size: along, across, in metres.
+  function bricks({ from = [.142, .116, .102], to = [.108, .094, .086], size = [.205, .103], turn = false } = {}) {
+    const m = metal(0xffffff, .92, 0), v = a => `vec3(${a.map(n => n.toFixed(3)).join(",")})`;
+    hk.shader(m, `hk-bricks-${from}-${to}-${size}-${turn}-${phase}`, HOLD + `
+      vec2 S=vec2(${size.map(n => n.toFixed(3)).join(",")}),b=w${turn ? ".yx" : ""},g=b/S;float row=floor(g.y);g.x+=mod(row,2.)*.5;
+      vec2 id=vec2(floor(g.x),row),f=fract(g),d=min(f,1.-f)*S,s=b+${phase};
+      vec3 c=mix(${v(from)},${v(to)},hrH(id))*(.80+.40*hrV(s*vec2(.7,.5)))*(.94+.12*hrH(id+40.));
+      c*=1.+near*(.30*(hrV(s*90.)-.5)+.12*(hrH(floor(s*300.))-.5));
+      c=mix(c,vec3(.10,.095,.09),hrLine(min(d.x,d.y),.006,fw)*.8);
+      // Old chewing gum, and trench repairs laid in newer bricks.
+      c*=1.-.35*step(.986,hrH(floor(s*6.)))*(1.-smoothstep(.02,.045,length(fract(s*6.)-.5)/6.))*near;
+      c=mix(c,c*vec3(1.22,.93,.86),step(.93,hrH(floor(s/vec2(2.6,1.9))+11.))*.8);
+      c*=.86+.18*hrV(s*2.3+7.);
+      outgoingLight=c*lum0;`, {}, LINE);
+    return m;
+  }
+
+  // Turns everything placed since the last call into meshes under `group`.
+  function finish(name = "roadside") {
+    const made = [], tint = new T.Color();
+    for (const { geometry, material: mat, list, tones } of parts.values()) {
+      const m = new T.InstancedMesh(geometry, mat, list.length);
+      list.forEach((matrix, i) => { m.setMatrixAt(i, matrix); m.setColorAt(i, tint.setScalar(tones[i])); });
+      m.computeBoundingBox(); m.computeBoundingSphere(); m.castShadow = m.receiveShadow = true; m.name = name; made.push(m);
+    }
+    for (const [color, { p, i }] of strips) {
+      const g = new T.BufferGeometry();
+      g.setAttribute("position", new T.Float32BufferAttribute(p, 3)); g.setAttribute("normal", new T.Float32BufferAttribute(p.map((_, k) => k % 3 === 1 ? 1 : 0), 3)); g.setIndex(i);
+      const m = new T.Mesh(g, paint(color)); m.receiveShadow = true; m.name = name + "_paint"; made.push(m);
+    }
+    parts.clear(); strips.clear();
+    if (made.length) group.add(...made);
+    return made;
+  }
+  return { rail, signal, lamp, floodlight, hydrant, bin, line, cover, grate, tactile, asphalt, bricks, finish };
+};

@@ -3,7 +3,9 @@ window.makeHKFinishes=function(root,detail){
   const T=window.THREE,far=detail==="map",atlas=detail==="mapExterior";
   const eye=new T.Vector3(),toLocal=new T.Matrix4(),strength={value:1},surfaces={};
   if(detail==="district")root.userData.toLocal=toLocal;
-  if(far||atlas)root.userData.facade={surfaces,view:{eye,toLocal,strength}};
+  // On the map the camera has no position of its own, so app.js hands every model the eye.
+  const onMap={value:atlas};
+  if(far||atlas)root.userData.facade={surfaces,view:{eye,toLocal,strength,onMap}};
   function rng(seed){return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)}
   function canvas(w,h,paint){
     const c=document.createElement("canvas");c.width=w;c.height=h;
@@ -11,8 +13,7 @@ window.makeHKFinishes=function(root,detail){
     const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;
     t.wrapS=T.RepeatWrapping;t.anisotropy=4;return t;
   }
-  // A painted infinity cylinder. No photographed skyline or live scene capture.
-  let skyline;
+  // A painted infinity cylinder, shared by every model. No photographed skyline or live scene capture.
   function city(c,w,h){
     const r=rng(719),g=c.createLinearGradient(0,0,0,h);
     for(const [k,col] of [[0,"#275783"],[.25,"#78aacc"],[.46,"#e6e7dc"],[.54,"#a3b6bc"],[.74,"#436273"],[1,"#213a4a"]])g.addColorStop(k,col);
@@ -65,14 +66,15 @@ window.makeHKFinishes=function(root,detail){
   }
   function glass(name,material,amount=.55,height=100,pitch=1.55){
     surfaces[name]=material;
-    if(far)return;
-    skyline??=canvas(1536,512,city);
-    material.skyline=skyline;
-    shader(material,"hk-glass-v1",`
+    // The distant model reflects too. Without a sky to mirror, dark glazing reads as a black hole.
+    const skyline=window.HK_SKYLINE??=canvas(1536,512,city);
+    shader(material,"hk-glass-v2",`
       vec3 n=inverseTransformDirection(normal,viewMatrix);
       vec3 incident=isOrthographic?-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(hkWorld-(hkAtlas?hkEye:cameraPosition));
       vec2 coord=vec2((hkPos.x+hkPos.z)/hkPitch,hkPos.y/4.2);
-      float seed=hkNoise(floor(coord));
+      // Panes smaller than a pixel would sparkle as the map moves, so they settle to the mean.
+      vec2 span=fwidth(coord);
+      float seed=mix(hkNoise(floor(coord)),.5,smoothstep(.3,.9,max(span.x,span.y)));
       vec3 reflected=reflect(incident,n);
       vec2 skyUV=vec2(.5+atan(reflected.z,reflected.x)*.159155+dot(hkPos.xz,vec2(-reflected.z,reflected.x))*.0012,
         .445+.215*clamp(hkPos.y/hkHeight,0.,1.)+reflected.y*.16);
@@ -82,7 +84,7 @@ window.makeHKFinishes=function(root,detail){
       vec3 tint=vec3(.55,.78,.96)*(.83+.17*seed);
       float f=(hkAmount+.13*fresnel)*hkStrength;
       outgoingLight=mix(outgoingLight,sky*tint+diffuseColor.rgb*.14,clamp(f,0.,.91));
-    `,{hkSky:{value:skyline},hkEye:{value:eye},hkStrength:strength,hkAtlas:{value:atlas},hkAmount:{value:amount},hkHeight:{value:height},hkPitch:{value:pitch}},
+    `,{hkSky:{value:skyline},hkEye:{value:eye},hkStrength:strength,hkAtlas:onMap,hkAmount:{value:amount},hkHeight:{value:height},hkPitch:{value:pitch}},
     "uniform bool hkAtlas;uniform float hkAmount,hkHeight,hkPitch,hkStrength;uniform sampler2D hkSky;uniform vec3 hkEye;");
   }
   // Broad reflected bands on satin aluminium. Keep the underlying daylight
@@ -130,6 +132,41 @@ window.makeHKFinishes=function(root,detail){
       outgoingLight*=k;
     `,{hkSize:{value:new T.Vector2(w,h)}},"uniform vec2 hkSize;");
   }
+  // Smooth value noise for the shaders below, and the surface normal in the landmark's own axes.
+  const local=`uniform mat4 hkLocal;
+    float hkHash(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+    float hkValue(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+      return mix(mix(hkHash(i),hkHash(i+vec2(1.,0.)),f.x),mix(hkHash(i+vec2(0.,1.)),hkHash(i+vec2(1.,1.)),f.x),f.y);}`;
+  const localNormal="normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz)";
+  // Roof tiles in courses down the slope: each tile rounded across, shadowed where the next
+  // course laps over it, and a little different in tone. Sizes in metres.
+  function tiles(m,width=.24,course=.3){
+    if(far)return;
+    shader(m,"hk-tiles",`
+      vec3 n=${localNormal};
+      vec3 down=vec3(n.x*n.y,n.y*n.y-1.,n.z*n.y);
+      down=length(down)>.05?normalize(down):vec3(0.,0.,1.);
+      vec3 along=normalize(cross(n,down));
+      vec2 q=vec2(dot(hkPos,along),dot(hkPos,down))/hkTile;
+      vec2 f=fract(q);
+      float k=(.86+.18*hkHash(floor(q))+.06*(hkValue(q*vec2(.15,.4))-.5))
+        *(.74+.26*sin(3.14159*f.x))*(1.-.38*smoothstep(.78,1.,f.y));
+      outgoingLight*=k;
+    `,{hkTile:{value:new T.Vector2(width,course)}},local+"uniform vec2 hkTile;");
+  }
+  // Paint and plaster that have lived outdoors: broad patches of tone, faint rain streaks and
+  // grime rising from the ground to `stain` metres.
+  function weathered(m,stain=1.2,patch=2.5){
+    if(far)return;
+    shader(m,"hk-weathered",`
+      vec3 n=abs(${localNormal});
+      vec2 p=n.y>.65?hkPos.xz:vec2(n.x>n.z?hkPos.z:hkPos.x,hkPos.y);
+      float k=(.93+.1*hkValue(p/hkWear.y)+.04*(hkValue(p*1.7)-.5))
+        *mix(.8,1.,smoothstep(0.,hkWear.x,hkPos.y))
+        *(1.-.07*smoothstep(.55,1.,hkValue(vec2(p.x*2.3,p.y*.08))));
+      outgoingLight*=k;
+    `,{hkWear:{value:new T.Vector2(stain,patch)}},local+"uniform vec2 hkWear;");
+  }
   let pad,fade;
   function contact(group,x,y,z,w,d,opacity=.55){
     if(far)return;
@@ -140,7 +177,7 @@ window.makeHKFinishes=function(root,detail){
       c.fillStyle=g;c.fillRect(0,0,128,128);
     });
     const o=new T.Mesh(pad,new T.MeshBasicMaterial({map:fade,transparent:true,opacity,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));
-    o.scale.set(w,1,d);o.position.set(x,y,z);group.add(o);
+    o.scale.set(w,1,d);o.position.set(x,y,z);group.add(o);return o;
   }
   // An instanced spray of folded, double-sided leaves in a unit ellipsoid.
   function spray(seed,count=30){
@@ -162,5 +199,5 @@ window.makeHKFinishes=function(root,detail){
       o.castShadow=o.receiveShadow=![].concat(o.material).some(m=>m.transparent||m.isMeshBasicMaterial);
     });
   }
-  return {far,atlas,toLocal,strength,shader,glass,satin,lettering,masonry,contact,spray,canvas,rng,finish};
+  return {far,atlas,toLocal,strength,shader,glass,satin,lettering,masonry,tiles,weathered,contact,spray,canvas,rng,finish};
 };

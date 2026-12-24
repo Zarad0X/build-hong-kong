@@ -1,8 +1,9 @@
+<!-- 由 npm run index 從 src/landmarks/*/about.md 生成，請改各地標資料夾裏的檔案。 -->
 # 地標製作說明
 
 各地標的範圍、採用的尺寸和近似處，寫給想知道「這個模型有多準」的讀者。量測細節寫進 [studio/landmarks/](../studio/landmarks/)。
 
-新增地標時在檔案末尾加一節：用 `## 名稱` 作標題，寫明重現的年代和範圍、依據甚麼資料、哪些已核對、哪些仍是估計。連結用正式網址，例如 `https://zarad0x.github.io/build-hong-kong/#<id>` 或 `?building=<id>&view=<視角>`。
+新增地標時寫在自己的資料夾 `src/landmarks/<id>/about.md`：用 `## 名稱` 作標題，寫明重現的年代和範圍、依據甚麼資料、哪些已核對、哪些仍是估計。這份文件由 `npm run index` 從各地標的 `about.md` 生成，不要直接修改；相對連結以 `docs/` 為起點。連結用正式網址，例如 `https://zarad0x.github.io/build-hong-kong/#<id>` 或 `?building=<id>&view=<視角>`。
 
 ## 中銀大廈
 
@@ -11,6 +12,18 @@
 ## 滙豐總行單體
 
 從 [滙豐總行檢視](http://127.0.0.1:8765/?building=hsbc) 開啟四個視角。南北退台、高跨鋼桅柱和懸掛桁架參考 Arup Journal 的圖 4–9、17–18。鋼桅柱格距按圖示 4.8 × 5.1 米，桁架東西主跨 33.6 米，典型層高 3.9 米。退台及桁架的絕對標高由公開剖面估讀。外牆、扶梯、維修吊臂、直升機坪和銅獅按照片近似建模。
+
+## 香港會議展覽中心新翼
+
+從 [會展中心新翼單體](http://127.0.0.1:8765/?building=hkcec) 打開維港立面、飛翼屋頂或金紫荊廣場。新翼的平面位置和朝向按 OpenStreetMap 輪廓定位，三層屋面、海濱玻璃大堂、博覽道東入口和中庭連接段參考 SOM 圖片及已發表平面。屋頂自由曲面的局部標高、幕牆內側、廣場和 2009 年中庭擴建細部為近似。
+
+## 尖沙咀鐘樓
+
+從 [尖沙咀鐘樓單體](http://127.0.0.1:8765/?building=clock) 打開整座鐘樓、鐘盤與鐘亭或水池步道。塔身按 44 米建模，頂部另有 7 米避雷針。四面直徑八英尺鐘盤用香港時間設定指針，保留羅馬數字 IIII 與放射紋飾。花崗石隅石、八角鐘亭、圓頂及海旁水池按史料和實景近似建模。
+
+## M+ 博物館
+
+從 [M+ 單體](http://127.0.0.1:8765/?building=mplus) 打開維港立面、懸挑與入口、天台花園或媒體幕牆。模型採博物館公布的 94 米總高、117 米平台寬度和 110 米媒體幕牆寬度。直向筒形陶瓦和橫向陶百葉參考博物館與建築師實景。天台依館方三樓平面和航拍重畫南北花園，加入海景廊架、天窗、升降機、欄杆與天台開口。地面按館方平面及照片復原藝術公園入口、海天長廊和海濱長廊入口的可見結構。植栽細節與公共入口進深屬近似建模，媒體幕牆展示原創燈光示意。
 
 ## 銅鑼灣 DONKI
 
@@ -23,18 +36,6 @@
 ## 國際金融中心二期
 
 從 [IFC 二期單體](http://127.0.0.1:8765/?building=ifc) 打開維港側整幢、鏤空塔冠或金融街入口。塔樓按 OpenStreetMap 輪廓定位，採用 CVU 的 412 米建築高度，57 米底部尺度和約 4.2 米標準層高取自工程資料。幕牆退台、鋁鰭、設備層及玻璃雨棚參考 Pelli 的詳圖及實景。中間標高、天台設備和相接一段商場平台為近似重建。
-
-## 香港會議展覽中心新翼
-
-從 [會展中心新翼單體](http://127.0.0.1:8765/?building=hkcec) 打開維港立面、飛翼屋頂或金紫荊廣場。新翼的平面位置和朝向按 OpenStreetMap 輪廓定位，三層屋面、海濱玻璃大堂、博覽道東入口和中庭連接段參考 SOM 圖片及已發表平面。屋頂自由曲面的局部標高、幕牆內側、廣場和 2009 年中庭擴建細部為近似。
-
-## M+ 博物館
-
-從 [M+ 單體](http://127.0.0.1:8765/?building=mplus) 打開維港立面、懸挑與入口、天台花園或媒體幕牆。模型採博物館公布的 94 米總高、117 米平台寬度和 110 米媒體幕牆寬度。直向筒形陶瓦和橫向陶百葉參考博物館與建築師實景。天台依館方三樓平面和航拍重畫南北花園，加入海景廊架、天窗、升降機、欄杆與天台開口。地面按館方平面及照片復原藝術公園入口、海天長廊和海濱長廊入口的可見結構。植栽細節與公共入口進深屬近似建模，媒體幕牆展示原創燈光示意。
-
-## 尖沙咀鐘樓
-
-從 [尖沙咀鐘樓單體](http://127.0.0.1:8765/?building=clock) 打開整座鐘樓、鐘盤與鐘亭或水池步道。塔身按 44 米建模，頂部另有 7 米避雷針。四面直徑八英尺鐘盤用香港時間設定指針，保留羅馬數字 IIII 與放射紋飾。花崗石隅石、八角鐘亭、圓頂及海旁水池按史料和實景近似建模。
 
 ## 維園網球區
 
@@ -114,14 +115,64 @@
 
 [座堂](https://zarad0x.github.io/build-hong-kong/?building=stjohn)的方塔下有三面開敞的[門廊](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=porch)。從鋸齒細柱往內看，吊燈下面是菱紋地磚，木門在另一端。[東窗](https://zarad0x.github.io/build-hong-kong/?building=stjohn&view=east)五道長窗上方有分叉石格和圓花。門拱、窗券、東窗石格、角塔與紀念十字架由 Blender 製作，近看地圖和單體都能見到。塔高與細部尺寸按照片推定，彩窗圖像、室內、碑文和附屬樓未完整重現。
 
-## 香港科技大學（紅鳥日晷與海景校園）
+## 舊油麻地警署
 
-[香港科技大學](https://zarad0x.github.io/build-hong-kong/?building=hkust)以 1:1 平面與 20 米山坡高差重現關善明與 Percy Thomas Partnership 設計的 1991 年清水灣海景校園核心區。[紅鳥日晷](https://zarad0x.github.io/build-hong-kong/?building=hkust&view=sundial)還原由澳洲雕塑家 Charles & Joan Walsh-Smith 創作（1991 年賽馬會捐建）的 8.5 米高鋼製紅鳥雕塑《時間之輪》（Circle of Time），附 22.34° 斜置不鏽鋼日晷針、7–5 時赤道刻度弧、五級同心圓基台水池與中國古代科技淺浮雕牆；[賽馬會大堂](https://zarad0x.github.io/build-hong-kong/?building=hkust&view=atrium)呈現藍色雙層空間網架筒形天幕與貫通東西視軸；[海景圖書館](https://zarad0x.github.io/build-hong-kong/?building=hkust&view=seaside)及[南翼綠棚](https://zarad0x.github.io/build-hong-kong/?building=hkust&view=canopy)涵蓋 55.5 米海景門樓「蘑菇」、弧形 12×12 幕牆李兆基圖書館、天一泉、何善衡體育館、南翼翠綠空間網架雨篷、華倫桁架橋、海景天橋與學術大樓梯級翼樓。紅鳥日晷《時間之輪》、12 跨賽馬會大堂筒形空間網架、南翼翠綠雨篷與鋸齒天窗，以及海景門樓「蘑菇」懸挑露台與弧形眉簷（共 15 件實例）由 Blender 製作，近看地圖和單體均可見到。南翼實驗室內庭細節與浮雕牆 39 項圖案採近似及紋理示意，山坡低層宿舍留待地圖底圖承接。見[製作筆記](../studio/landmarks/hkust.md)。
+[舊油麻地警署](https://zarad0x.github.io/build-hong-kong/?building=ymt-police)按廣東道 627 號大院現況重建 1922 年 V 字形愛德華式主樓與西側 1950 年代新翼。[轉角正門](https://zarad0x.github.io/build-hong-kong/?building=ymt-police&view=portico)設凹入式半圓門廊、三角山牆與不鏽鋼「油蔴地警署」門楣；[廣東道](https://zarad0x.github.io/build-hong-kong/?building=ymt-police&view=canton)與[眾坊街](https://zarad0x.github.io/build-hong-kong/?building=ymt-police&view=publicsq)兩翼地舖騎樓全段貫通，並還原北翼東斜瓦、西平頂的屋面分界。半圓門廊簷口、三座角樓的三連窄拱與古典圓柱、四處騎樓端拱、廊內圓拱門框及門廊浮雕警察徽章由 Blender 製作，近看地圖和單體均可見到。各層標高與新翼西面、內院細部按航拍及照片比例推定，不含展館內部展品。見[製作筆記](../studio/landmarks/ymt-police.md)。
+
+## 重慶大廈
+
+[重慶大廈](https://zarad0x.github.io/build-hong-kong/?building=chungking)以彌敦道 36–44 號 2011 年翻新後的現況重建三層 L 形商業基座與五座十七層塔樓（面向彌敦道的 H 形 A 座及後方兩對十字形 B–E 座）。[正門](https://zarad0x.github.io/build-hong-kong/?building=chungking&view=entrance)設六拼板墨綠黑麻石門罩、立體楷書金字、十四盞筒燈與 18 米深地面商場通廊；[重慶站入口](https://zarad0x.github.io/build-hong-kong/?building=chungking&view=cke)保留並列雙扶手電梯、慶方地庫口、全線常設商戶招牌、中央 LED 屏及深挑簷商舖；[北側後巷](https://zarad0x.github.io/build-hong-kong/?building=chungking&view=alley)配置冷氣支架與排風槽。黑麻石門罩、3D 楷書金字與銅框、南北角燈箱桁架、雙扶手電梯、波浪帳篷及後巷冷氣機架由 Blender 製作，近看地圖和單體均可見到。各層實測淨高與東側後巷細部按照片及航拍推定，會更換的 LED 商業廣告與花卉海報採原創佔位圖。見[製作筆記](../studio/landmarks/chungking.md)。
+
+## 中環中心
+
+[中環中心](https://zarad0x.github.io/build-hong-kong/?building=the-center)以 1:1 真實尺度重現皇后大道中 99 號由劉榮廣伍振民建築師事務所（DLN）設計、1998 年落成的 73 層 346 米全鋼結構八角星形摩天大樓。[皇后大道中主入口](https://zarad0x.github.io/build-hong-kong/?building=the-center&view=podium)與[懸挑倒錐幕牆](https://zarad0x.github.io/build-hong-kong/?building=the-center&view=corbel)呈現 12 支不鏽鋼巨柱、八組 K 形斜撐、點支拉索玻璃大堂與四向 45° 懸挑倒金字塔；[廣場水池與銅牛](https://zarad0x.github.io/build-hong-kong/?building=the-center&view=plaza)、[長發花園玻璃廳](https://zarad0x.github.io/build-hong-kong/?building=the-center&view=garden)與[階梯塔冠與塔尖](https://zarad0x.github.io/build-hong-kong/?building=the-center&view=crown)涵蓋梁巨廷 2012 年《雙牛》銅雕、296° 圓形拉索玻璃廳、54 米鋼構塔尖及[夜間霓虹燈帶](https://zarad0x.github.io/build-hong-kong/?building=the-center&view=night)。鋼構格構塔尖、45° 懸挑倒金字塔底錐、基座 K 形斜撐、梁巨廷《雙牛》鑄銅雕塑及圓形拉索玻璃廳結構單元（共 42 件實例）由 Blender 製作，近看地圖和單體均可見到。屋頂凹坑細部機電與德輔道中北段低層按航拍與對稱推算，不含地庫內部。見[製作筆記](../studio/landmarks/the-center.md)。
+
+## 恒基兆業大廈
+
+[恒基兆業大廈](https://zarad0x.github.io/build-hong-kong/?building=the-henderson)按 2025 年春夏的樣子重現美利道 2 號、由札哈·哈蒂建築事務所設計的 36 層曲面玻璃大樓。[落客處](https://zarad0x.github.io/build-hong-kong/?building=the-henderson&view=podium)有鏡面鋼天花和綠金色大堂，[東北入口](https://zarad0x.github.io/build-hong-kong/?building=the-henderson&view=north)的行人廊與門形支座是同一塊鋼殼；[三樓大堂](https://zarad0x.github.io/build-hong-kong/?building=the-henderson&view=lobby)放着 Jeff Koons《氣球天鵝（紅色）》，[琳寶徑花園](https://zarad0x.github.io/build-hong-kong/?building=the-henderson&view=garden)立有 Ned Kahn《呼吸之樹》。位置依地圖輪廓和航拍，細部按十八張有日期的照片逐張對照；氣球天鵝由 Blender 製作。總高按照片比例取街面以上約 185 米，發展商公佈的是 190 米。屋頂設備、東北門廳背面和大堂深處屬推定，不含地庫和辦公樓層裝修。見[製作筆記](../studio/landmarks/the-henderson.md)。
+
+## 香港美利酒店
+
+[香港美利酒店](https://zarad0x.github.io/build-hong-kong/?building=the-murray)重現中環紅棉路 22 號由工務司署 Ron Phillips 建於 1969 年、2018 年經福斯特建築事務所（Foster + Partners）活化為豪華酒店的前政府總部美利大廈。[拱廊與前庭](https://zarad0x.github.io/build-hong-kong/?building=the-murray&view=arches)與[古樹節果決明](https://zarad0x.github.io/build-hong-kong/?building=the-murray&view=tree)呈現 22 道高拱、平台下的落客區，以及四月花期的節果決明古樹；[斜向深凹方窗](https://zarad0x.github.io/build-hong-kong/?building=the-murray&view=facade)及[天台 Popinjays](https://zarad0x.github.io/build-hong-kong/?building=the-murray&view=rooftop)還原立面 880 扇 45° 斜向深凹防曬方窗與頂層玻璃銅框天台餐廳。拱廊單元、內凹尖拱轉角、長短兩面的斜向窗格及天台 Popinjays 屋頂（共 907 件）由 Blender 製作，近看地圖和單體均可見到。花園道和紅棉路的斜坡只在單體檢視鋪設，地圖保持平地。客房和大堂只做到隔着玻璃看得見的深度。見[製作筆記](../studio/landmarks/the-murray.md)。
+
+## 中環天星碼頭
+
+[中環天星碼頭](https://zarad0x.github.io/build-hong-kong/?building=central-ferry)重現民光街 11 號 2006 年啟用的中環七號、八號碼頭與兩者之間的鐘樓大樓；八號碼頭自 2013 年起為香港海事博物館。[鐘樓](https://zarad0x.github.io/build-hong-kong/?building=central-ferry&view=clock)四面鐘依香港時間行走，牆面分格、齒飾、紅字與玻璃雨棚按 2008 及 2014 年照片。[七號碼頭與小輪](https://zarad0x.github.io/build-hong-kong/?building=central-ferry&view=pier7)有星飾橫樑、按 2026 年照片做的下層候船處、紅色登船斜橋、泊位閘架、帶蠔殼的黑木樁，以及雙頭小輪「日星」；橋頂平台有盆栽和收起的太陽傘；[八號碼頭](https://zarad0x.github.io/build-hong-kong/?building=central-ferry&view=pier8)東面按 2023 年、西面按 2014 年照片。[候船大堂](https://zarad0x.github.io/build-hong-kong/?building=central-ferry&view=concourse)地上是環形鐘面拼花。長廊的人字紅磚、花崗石座塊、圓柏、滿鋪的地被和王棕都可走近看。鐘樓頂、船體和柱礎由 Blender 製作。廣告從略，走廊只寫照片讀得到的店名，舖內與候船室深處的陳設為簡化推定。見[製作筆記](../studio/landmarks/central-ferry.md)。
+
+## 朗豪坊
+
+[朗豪坊](https://zarad0x.github.io/build-hong-kong/?building=langham-place)按 2016–2025 年現況重現旺角亞皆老街 8 號及上海街 555–557 號由美國捷得（Jerde）與王歐陽（香港）設計、2004 年落成的三合一綜合巨構。[亞皆老街正門](https://zarad0x.github.io/build-hong-kong/?building=langham-place&view=argyle)與[玻璃天幕塔頂](https://zarad0x.github.io/build-hong-kong/?building=langham-place&view=crown)展現 255.1 米 59 層多柱束鏡面玻璃辦公大樓、V 形斜撐退縮帶、斜升發光玻璃圓頂及正門 Larry Bell 九米半銅雕《快樂人》；[商場玻璃中庭](https://zarad0x.github.io/build-hong-kong/?building=langham-place&view=atrium)、[上海街雙天橋](https://zarad0x.github.io/build-hong-kong/?building=langham-place&view=skybridge)及[康得思酒店](https://zarad0x.github.io/build-hong-kong/?building=langham-place&view=cordis)涵蓋 15 層弧形銀頂購物商場、跨上海街雙座玻璃天橋與 42 層香港康得思酒店。辦公大樓百葉塔冠、《快樂人》九米半銅雕、康得思橢圓天幕與小圓頂、雙天橋鋼門架、休憩處旋轉樓梯及立體「LP」標誌（共 34 件實例）由 Blender 製作，近看地圖和單體均可見到。各層確切淨高、山東街背側高層窗格與小巴總站內部依照片與航拍比例推定。見[製作筆記](../studio/landmarks/langham-place.md)。
+
+## 九龍清真寺暨伊斯蘭中心
+
+[九龍清真寺暨伊斯蘭中心](https://zarad0x.github.io/build-hong-kong/?building=kowloon-mosque)在尖沙咀彌敦道 105 號，1984 年落成，建築師是 I. M. Kadri。[彌敦道正面](https://zarad0x.github.io/build-hong-kong/?building=kowloon-mosque&view=nathan)有十五個尖拱，窗花的花紋和厚度按近照重做，雲石板有石紋、板縫和簷口下的水漬；[入口](https://zarad0x.github.io/build-hong-kong/?building=kowloon-mosque&view=entrance)退入底層，由兩段石級夾着花槽通上去，橫帶上的阿拉伯文由照片逐筆描出。[圓頂](https://zarad0x.github.io/build-hong-kong/?building=kowloon-mosque&view=dome)、[宣禮塔](https://zarad0x.github.io/build-hong-kong/?building=kowloon-mosque&view=minaret)、尖拱線腳、齒牆和鐵花閘由 Blender 製作。北面有[九龍公園樓梯](https://zarad0x.github.io/build-hong-kong/?building=kowloon-mosque&view=park)和梯級上的荷塘壁畫，南面有機房、紅磚花槽和扇葉葵；獨立觀看時，門前還有彌敦道中央的狐尾椰子。西面沒有貼牆照片，按其餘三面推定。見[製作筆記](../studio/landmarks/kowloon-mosque.md)。
+
+## 雷生春
+
+[雷生春](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun)是旺角荔枝角道 119 號的四層騎樓唐樓，W. H. Bourne 設計，1931 年落成，2012 年活化為香港浸會大學中醫藥學院－雷生春堂，2022 年列為法定古蹟。模型按 2020 至 2023 年的照片重現。[弧形轉角](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun&view=prow)有八根花崗石柱托起的迴廊、弧形門楣和「春生雷」山牆；[荔枝角道地下](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun&view=shopfront)依次是白色櫥窗、玻璃門涼茶舖和 1931 年的木板趟門；[塘尾道一面](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun&view=tongmi)看到後方露台、鋼樓梯和小院；[天台](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun&view=rooftop)是藥圃。欄杆柱、門楣、兩面山牆、字、兩種柱頭、托臂、銅茶鼎、門內木雕和院內銅像由 Blender 製作，近看地圖和單體均可見到。各層高度由照片量得；樓梯走法、舖內家具尺寸和背景樓的窗屬推定。見[製作筆記](../studio/landmarks/lui-seng-chun.md)。
 
 ## 中環核心區
 
-[街區聯覽](https://zarad0x.github.io/build-hong-kong/?building=central) 把交易廣場、怡和大廈、國金二期、文華東方、終審法院、滙豐總行、中銀大廈、中國銀行大廈、長江集團中心、置地廣場、渣打銀行大廈、香港大會堂及聖約翰座堂置於同一街道平面，可由機位列往返各單體。
+[街區聯覽](https://zarad0x.github.io/build-hong-kong/?building=central) 把交易廣場、怡和大廈、國金二期、文華東方、終審法院、滙豐總行、中銀大廈、中國銀行大廈、長江集團中心、置地廣場、渣打銀行大廈、香港大會堂、聖約翰座堂、太子大廈、歷山大廈、遮打大廈、環球大廈、畢打行、會德豐大廈、中建大廈及華人行置於同一街道平面，可由機位列往返各單體。
 
-[皇后像廣場](https://zarad0x.github.io/build-hong-kong/?building=central&view=square) 有水池、涼亭、Mario Raggi 的《昃臣爵士銅像》簡化造型和北段和平紀念碑。地圖拉近法院亦可見廣場。[畢打街](https://zarad0x.github.io/build-hong-kong/?building=central&view=bridges) 可見兩道接往歷山大廈的廊橋。歷山大廈、太子大廈及遮打大廈為銜接橋位而建的街景，沒有獨立頁。只重建部分街面、電車軌道、車站和行人連接，並非實時施工或通行資料。見[街區筆記](../studio/landmarks/central.md)。
+[皇后像廣場](https://zarad0x.github.io/build-hong-kong/?building=central&view=square) 有水池、涼亭、Mario Raggi 的《昃臣爵士銅像》簡化造型和北段和平紀念碑。地圖拉近法院亦可見廣場。[畢打街](https://zarad0x.github.io/build-hong-kong/?building=central&view=bridges) 可見兩道接往歷山大廈的廊橋。只重建部分街面、電車軌道、車站和行人連接，並非實時施工或通行資料。見[街區筆記](../studio/landmarks/central.md)。
 
 [渣打與滙豐](https://zarad0x.github.io/build-hong-kong/?building=central&view=chartered)由電車路望向兩個入口。[愛丁堡廣場](https://zarad0x.github.io/build-hong-kong/?building=central&view=edinburgh)連同天星碼頭停車場，保留拆卸前的街景。[炮台里](https://zarad0x.github.io/build-hong-kong/?building=central&view=battery)一帶補上花園道和律政中心主座、東座的街牆，地勢仍為平面。
+
+## 畢打街與遮打道
+
+從[四廈聯覽](https://zarad0x.github.io/build-hong-kong/?building=central&view=pedder)可切換到[雪廠街的橋底](https://zarad0x.github.io/build-hong-kong/?building=central&view=arcade)、[中環站 E 口](https://zarad0x.github.io/build-hong-kong/?building=central&view=station)和[環球大廈的轉角](https://zarad0x.github.io/build-hong-kong/?building=central&view=corner)。沿用置地廣場翻新前的主要街道關係，店面取自不同年份。電車與的士是靜態比例參照。橋面高度、機房、商場內部可見部分和街景擺設依照片推定。
+
+- [太子大廈](https://zarad0x.github.io/build-hong-kong/?building=prince&view=street)　用淺色斜口窗框、窗內橫檔及局部簾片分開前後兩排窗。東北角的黑白石面、另一角的銅色格柵和北面接往文華東方的橋頭各自落位。
+- [歷山大廈](https://zarad0x.github.io/build-hong-kong/?building=alexandra&view=entrance)　窄面兩組、長面三組帶窗。白色翼柱沿十字形平面轉折。南角挑高門面朝向電車彎道，另一側有金色格幕與中環站 H 口。
+- [遮打大廈](https://zarad0x.github.io/build-hong-kong/?building=chater&view=roof)　曲面玻璃分層收口，北面突出玻璃屏與百葉。沿遮打道的石牆下方留出一排矮櫥窗。
+- [環球大廈](https://zarad0x.github.io/build-hong-kong/?building=worldwide&view=street)　兩個相交的方形塔體有高差，深色橫帶在圓角延續。辦公門楣帶黃色雙語字，轉角雙屏採用原創圖案。約 107 米含機房，屬模型估值。
+
+## 畢打街南段與皇后大道中
+
+從[畢打行門前](https://zarad0x.github.io/build-hong-kong/?building=central&view=arches)看三拱與兩側門廊。沿街有[會德豐大廈外的巴士站](https://zarad0x.github.io/build-hong-kong/?building=central&view=stop)和[候車隊伍](https://zarad0x.github.io/build-hong-kong/?building=central&view=queue)。[跨街天橋](https://zarad0x.github.io/build-hong-kong/?building=central&view=crossing)連到中匯大廈的局部基座。街景綜合不同年份，車輛與行人靜置，站牌不提供出行資訊。
+
+- [畢打行](https://zarad0x.github.io/build-hong-kong/?building=pedder&view=detail)　窄端的三拱通往內層門廊，側巷另有入口。沿立體樓名往上看橢圓卷托、掌葉帶、石柱與三角楣。兩層有吊燈，門楣和樓上欄杆有卷鐵花。
+- [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
+- [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
+- [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。

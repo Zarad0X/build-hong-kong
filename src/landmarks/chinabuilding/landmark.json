@@ -1,0 +1,102 @@
+{
+  "id": "chinabuilding",
+  "name": "華人行",
+  "short": "華人行",
+  "english": "China Building",
+  "district": "中環",
+  "year": 1977,
+  "builder": "buildChinaBuilding",
+  "order": 590,
+  "coordinates": [
+    114.15683429,
+    22.28176822
+  ],
+  "heading": 322.6,
+  "height": 88,
+  "breadth": 49,
+  "thumbnailVersion": 1,
+  "color": "#8f9586",
+  "shape": "窄面直框與長向橫帶在街角交接，臨街基座有橫向招牌、金屬雨棚和黑石商場入口。",
+  "credit": "皇后大道中 29 號",
+  "sources": [
+    [
+      "街角分格",
+      "https://commons.wikimedia.org/wiki/File:China_Building.jpg"
+    ],
+    [
+      "光帶與扶梯",
+      "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%95%A2%E6%89%93%E8%A1%97_Pedder_Street_Pedder_Building_facade_n_China_Building_November_2022_Px3.jpg"
+    ],
+    [
+      "商場入口",
+      "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_Queen%27s_Road_%E8%8F%AF%E4%BA%BA%E8%A1%8C_China_Building_lobby_mall_July_2022_Px3_01.jpg"
+    ],
+    [
+      "商場內部",
+      "https://commons.wikimedia.org/wiki/File:HK_Aon_China_Building_Interior.jpg"
+    ],
+    [
+      "扶梯",
+      "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_Queen%27s_Road_%E8%8F%AF%E4%BA%BA%E8%A1%8C_China_Building_OTIS_escalators_July_2022_Px3.jpg"
+    ],
+    [
+      "業主樓層",
+      "https://www.ckah.com/zh-hant/hong-kong-properties/leasing/155"
+    ],
+    [
+      "落成年",
+      "https://www.midlandici.com.hk/zh-hk/building/-/B000007663"
+    ],
+    [
+      "沿街店面",
+      "https://commons.wikimedia.org/wiki/File:HK_Central_night_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_Queen%27s_Road_sign_view_%E8%8F%AF%E4%BA%BA%E8%A1%8C_Aon_China_Building_Tudor_Rolex_Sept-2010.JPG"
+    ],
+    [
+      "側街",
+      "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg"
+    ],
+    [
+      "地塊",
+      "https://www.openstreetmap.org/way/112685824"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "全景"
+    ],
+    [
+      "detail",
+      "金屬格框"
+    ],
+    [
+      "entrance",
+      "商場入口"
+    ],
+    [
+      "street",
+      "畢打街扶梯"
+    ],
+    [
+      "roof",
+      "塔頂"
+    ],
+    [
+      "reverse",
+      "側後橫窗"
+    ]
+  ],
+  "scenery": [
+    "chinabuilding_ground"
+  ],
+  "shadows": true,
+  "closeUp": [
+    44,
+    30,
+    78
+  ],
+  "azimuth": -0.78,
+  "focusZoom": 17.87,
+  "pinBearing": 198,
+  "focusPitch": 36
+}

@@ -1,0 +1,68 @@
+{
+  "status": "draft",
+  "sources": [
+    {
+      "label": "七號碼頭地圖輪廓",
+      "url": "https://www.openstreetmap.org/way/1483823681",
+      "kind": "map"
+    },
+    {
+      "label": "八號碼頭地圖輪廓",
+      "url": "https://www.openstreetmap.org/way/1483823685",
+      "kind": "map"
+    },
+    {
+      "label": "中環碼頭連接大樓輪廓",
+      "url": "https://www.openstreetmap.org/way/31821670",
+      "kind": "map"
+    },
+    {
+      "label": "鐘樓與連接大樓實景",
+      "url": "https://commons.wikimedia.org/wiki/File:Star_Ferry_Pier,_Central.JPG",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "海濱雙碼頭與海事博物館實景",
+      "url": "https://commons.wikimedia.org/wiki/File:Pier_7_-_Hong_Kong_-_Sarah_Stierch.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "鐘樓與海濱夜景實景",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Star_Ferry_Pier_Night.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "香港海事博物館",
+      "url": "https://www.hkmaritimemuseum.org/",
+      "kind": "page"
+    }
+  ],
+  "tile_recipes": [],
+  "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Central_Pier_7_viewed_from_Hong_Kong_Maritime_Museum.jpg",
+    "https://commons.wikimedia.org/wiki/File:Central_Star_Ferry_Pier_section.JPG",
+    "https://commons.wikimedia.org/wiki/File:Central_Pier_7_Level_2_Entrance_2014.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_Man_Yiu_Street_Star_Ferry_Pier_no_7_May-2013.JPG",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Maritime_Museum_14-01-2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Maritime_Museum_@_Central_Ferry_Pier_No_8_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_Star_Ferry_Pier_mall_view_Victoria_Harbour_March_2026_N13P_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_Star_Ferry_Pier_mall_March_2026_N13P_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Day_Star_Star_Ferry_Central_to_Tsim_Sha_Tsui_07-04-2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Central_Pier_%E4%B8%AD%E7%92%B0%E7%A2%BC%E9%A0%AD_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Star_Ferry_Central_Piers_facade_Sunday.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Maritime_Museum_20-12-2014.jpg",
+    "https://commons.wikimedia.org/wiki/File:East_Side_of_Central_Ferry_Pier_7.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_Pier_view3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Central_Ferry_Pier_Star_Ferry%E2%80%99s_Water_Tour_counter_03-06-2026.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_Star_Ferry_Pier_mall_March_2026_N13P_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Central_Ferry_Pier_(Star_Ferry)_25-12-2022.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_Star_Ferry_Pier_mall_sign_Public_Viewing_Deck_and_restaurant_March_2026_N13P.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Star_Ferry_Central_Piers_interior_exit_2_TST.jpg",
+    "https://commons.wikimedia.org/wiki/File:Central_Ferry_Pier_8_10-12-2026(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Central_Ferry_Pier_10-12-2026.jpg",
+    "https://commons.wikimedia.org/wiki/File:2505_CTB_15C_13-07-2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:8_Big_Bus_Night_Vibes_Hong_Kong(Hong_Kong_Island_Tour)_02-11-2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cantonese_Phases_Decoration_in_Central_Star_Ferry_Pier_(1).JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_中環_Central_民耀街_Man_Yiu_Street_恒基地產_Henderson_Land_Development_Central_Yards_建築地盤_construction_site_行人天橋_footbridge_March_2026_N13P_02.jpg"
+  ]
+}

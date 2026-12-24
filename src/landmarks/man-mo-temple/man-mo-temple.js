@@ -16,15 +16,21 @@ window.buildManMoTemple=detail=>{
   const qingBrick=mat(0x585c5e,.91,.02);
   const interiorBrick=mat(0x1e1b19,.95,.01);
   const gableCoping=mat(0x828078,.88,.02);
-  const forecourtStucco=mat(0xd3cdc0,.91,.01);
-  const virtueStucco=mat(0xd2d1cb,.90,.01);
+  const forecourtStucco=mat(0xdad5c7,.94,.01);
+  const virtueStucco=mat(0xd5d4cd,.90,.01);
+  const limeMortar=mat(0xe2dfd4,.92,.01);
   const granite=mat(0x9e9688,.87,.02);
   const graniteDark=mat(0x746d62,.89,.02);
   const graniteStep=mat(0x6c655a,.90,.02);
   const graniteMonolith=mat(0xb8b2a6,.85,.02);
   const forecourtPaving=mat(0x7e7160,.90,.02);
-  const tileGreen=mat(0x1a463d,.46,.08);
-  const tileGreenBright=mat(0x215247,.42,.08);
+  // Strict two-tone weathered green roof tiles (ref 25_manmo_2025_09.jpg & 26_manmo_2026_06.jpg):
+  // Main hall roofs = desaturated weathered blue-green / teal (#2b5c5b);
+  // Forecourt wall coping & gate pier caps = distinctly lighter weathered grass-green (#4d835b)!
+  const tileGreen=mat(0x285858,.48,.06);
+  const tileGreenBright=mat(0x346968,.46,.06);
+  const wallTileGreen=mat(0x497e58,.46,.06);
+  const wallTileBright=mat(0x5a9168,.44,.06);
   const tileRidge=mat(0x474a48,.70,.04);
   const slateRoof=mat(0x434a4e,.82,.08);
   const crimsonWood=mat(0x5c1315,.64,.05);
@@ -43,6 +49,8 @@ window.buildManMoTemple=detail=>{
   const amberGlow=mat(0xff9c2c,.40,0,{emissive:0xee6410,emissiveIntensity:1.25});
   const redTagMat=mat(0xb81924,.72,.02);
   const asphalt=mat(0x3f4348,.94,.01);
+  const ladderAsphalt=mat(0x3d4146,.94,.01);
+  const roadKerbMat=mat(0x767066,.88,.02);
   const paveStone=mat(0x9f9789,.90,.01);
   const handrailBlack=metal(0x202326,.36);
   const windowGlass=glass("win",0x1d2c2d,.58,14,1.2);
@@ -141,7 +149,8 @@ window.buildManMoTemple=detail=>{
     ],sy-sh-0.04,sh+0.04);
   }
 
-  // Forecourt perimeter wall (weathered warm-cream roughcast stucco + double-pitched green barrel-tile coping!)
+  // Forecourt perimeter wall (coarse roughcast off-white stucco + 3-stepped projecting cornice +
+  // lighter weathered grass-green double-pitched barrel-tile coping with exposed white lime mortar!)
   function wallSegment(x0,z0,x1,z1,hasOpenings=true,nBays=2){
     const len=Math.hypot(x1-x0,z1-z0),cx=(x0+x1)/2,cz=(z0+z1)/2;
     const ang=Math.atan2(z0-z1,x1-x0);
@@ -149,19 +158,24 @@ window.buildManMoTemple=detail=>{
     const nx=sa,nz=ca; // outward normal in XZ
     box(base,forecourtStucco,cx,FORE_Y+.34,cz,len,.56,.44,ang);
     box(base,graniteDark,cx,FORE_Y+.08,cz,len+.04,.18,.48,ang);
-    // Projecting white moulded cornice band right beneath double-pitched green tile coping (ref 04.jpg & 25.jpg!)
-    box(base,forecourtStucco,cx,FORE_Y+1.62,cz,len+.04,.22,.48,ang);
-    box(base,forecourtStucco,cx,FORE_Y+1.74,cz,len+.08,.08,.58,ang);
-    // Double-pitched green glazed tiled wall coping (sloped front & back eaves + central ridge roll)
-    const yLo=FORE_Y+1.77,yHi=FORE_Y+1.96,halfD=0.38;
+    // Projecting stepped window sill ledge directly beneath bamboo baluster openings (ref 25_manmo_2025_09.jpg & 26.jpg!)
+    if(hasOpenings) box(base,forecourtStucco,cx,FORE_Y+.59,cz,len+.02,.07,.50,ang);
+    // Projecting 3-tier stepped white cornice moulding directly beneath double-pitched grass-green tile coping!
+    box(base,forecourtStucco,cx,FORE_Y+1.56,cz,len+.02,.15,.46,ang);
+    box(base,forecourtStucco,cx,FORE_Y+1.66,cz,len+.05,.075,.53,ang);
+    box(base,forecourtStucco,cx,FORE_Y+1.73,cz,len+.08,.070,.61,ang);
+    // Exposed bright white lime-plaster bedding fillet under wall coping eaves (ref 25_manmo_2025_09.jpg & 26.jpg!)
+    box(base,limeMortar,cx,FORE_Y+1.785,cz,len+.06,.050,.68,ang);
+    // Double-pitched lighter weathered grass-green glazed tiled wall coping (sloped front & back eaves + central ridge roll)
+    const yLo=FORE_Y+1.785,yHi=FORE_Y+1.98,halfD=0.39;
     const ax0=x0-ca*.04,az0=z0+sa*.04,ax1=x1+ca*.04,az1=z1-sa*.04;
-    uvSlopeQuad(base,tileGreen,
+    uvSlopeQuad(base,wallTileGreen,
       [ax0+nx*halfD,yLo,az0+nz*halfD],[ax1+nx*halfD,yLo,az1+nz*halfD],
       [ax1,yHi,az1],[ax0,yHi,az0],len/2.2,.35);
-    uvSlopeQuad(base,tileGreen,
+    uvSlopeQuad(base,wallTileGreen,
       [ax1-nx*halfD,yLo,az1-nz*halfD],[ax0-nx*halfD,yLo,az0-nz*halfD],
       [ax0,yHi,az0],[ax1,yHi,az1],len/2.2,.35);
-    box(base,tileGreenBright,cx,yHi+.03,cz,len+.10,.09,.13,ang);
+    box(base,wallTileBright,cx,yHi+.03,cz,len+.10,.09,.13,ang);
     wallCopingSpecs.push({x0:ax0,z0:az0,x1:ax1,z1:az1,nx,nz,yLo,yHi,halfD,len,ang});
     if(hasOpenings){
       for(let i=0;i<=nBays;i++){
@@ -181,15 +195,17 @@ window.buildManMoTemple=detail=>{
   wallSegment(11.16,13.69,13.29,13.05,true,1);
   wallSegment(13.29,13.05,14.30,10.80,false,1);
 
-  // Four Sturdy Wide Forecourt Entrance Gate Piers (ref 04.jpg, 25.jpg, 26.jpg — chunky 0.94 m shafts + stepped plinths!)
+  // Four Sturdy Wide Forecourt Entrance Gate Piers (ref 25_manmo_2025_09.jpg, 25.jpg, 26.jpg — chunky 0.94 m shafts + stepped plinths & neck mouldings!)
   for(const px of [-9.45,-7.05,2.45,4.90]){
-    box(base,forecourtStucco,px,FORE_Y+.16,16.58,1.08,.32,1.08);
-    box(base,forecourtStucco,px,FORE_Y+.38,16.58,1.00,.14,1.00);
+    box(base,graniteDark,px,FORE_Y+.07,16.58,1.12,.14,1.12);
+    box(base,forecourtStucco,px,FORE_Y+.22,16.58,1.08,.22,1.08);
+    box(base,forecourtStucco,px,FORE_Y+.38,16.58,1.01,.12,1.01);
     box(base,forecourtStucco,px,FORE_Y+1.30,16.58,.94,1.76,.94);
+    box(base,forecourtStucco,px,FORE_Y+2.14,16.58,1.00,.08,1.00);
     if(far){
-      box(base,forecourtStucco,px,FORE_Y+2.26,16.58,1.22,.16,1.22);
-      box(base,tileGreenBright,px,FORE_Y+2.48,16.58,1.18,.30,1.18);
-      tube(base,tileGreenBright,px,FORE_Y+2.76,16.58,.12,.30,.11,8);
+      box(base,forecourtStucco,px,FORE_Y+2.26,16.58,1.24,.16,1.24);
+      box(base,wallTileBright,px,FORE_Y+2.48,16.58,1.20,.30,1.20);
+      tube(base,wallTileBright,px,FORE_Y+2.76,16.58,.12,.30,.11,8);
     }
   }
 
@@ -563,10 +579,10 @@ window.buildManMoTemple=detail=>{
   ],(x)=>roadY(x),-0.10);
 
   // Sloped granite kerb separating Hollywood Road tarmac & temple footpath
-  beam(ground,graniteStep,[-22.8,roadY(-22.8)+.08,21.35],[12.8,roadY(12.8)+.08,21.90],.26,.22);
+  beam(ground,roadKerbMat,[-22.8,roadY(-22.8)+.08,21.35],[12.8,roadY(12.8)+.08,21.90],.26,.22);
 
   // Flat Ladder Street asphalt apron extending cleanly PAST Shin Tak Kung doorway (down to z = -0.35!)
-  slab(ground,asphalt,[
+  slab(ground,ladderAsphalt,[
     [10.8,22.4],[14.8,23.2],[21.2,5.5],[21.8,-0.5],[19.2,-0.5],[16.6,5.8]
   ],-0.02,.11);
 
@@ -621,17 +637,23 @@ window.buildManMoTemple=detail=>{
     ground.add(banyan);
   }
 
+  // Dedicated non-clickable neighbouring-buildings scenery group (shown in viewer & match street views,
+  // hidden on map/mapExterior so it never overlaps OpenFreeMap extruded neighbour footprints on map-top.png!)
+  const neighbour=new T.Group();
+  neighbour.name="man-mo-temple_neighbour";
+  kit.root.add(neighbour);
+
   // =========================================================================
   // 7. ATTACH CLOSE-DETAIL MODULE (ONLY in mapExterior & viewer — NEVER in distant "map"!)
   // =========================================================================
   const fine=far?null:window.manMoTempleDetails(kit,{
-    FORE_Y,PORCH_Y,REAR_Y,vcNorm,roadY,
-    qingBrick,interiorBrick,gableCoping,forecourtStucco,virtueStucco,
+    detail,neighbour,FORE_Y,PORCH_Y,REAR_Y,vcNorm,roadY,
+    qingBrick,interiorBrick,gableCoping,forecourtStucco,virtueStucco,limeMortar,
     granite,graniteDark,graniteStep,graniteMonolith,forecourtPaving,
-    tileGreen,tileGreenBright,tileRidge,slateRoof,
+    tileGreen,tileGreenBright,wallTileGreen,wallTileBright,tileRidge,slateRoof,
     crimsonWood,darkWood,goldLacquer,brassMat,bronzeDark,ironDark,redIron,whiteIron,
     stonePlaque,darkInterior,tileFloor,courtyardFloor,lanternGlow,amberGlow,redTagMat,
-    asphalt,paveStone,windowGlass,roofSpecs,tierSpecs,hipSpecs,wallCopingSpecs,ltGrp
+    asphalt,ladderAsphalt,roadKerbMat,paveStone,windowGlass,roofSpecs,tierSpecs,hipSpecs,wallCopingSpecs,ltGrp
   });
 
   // =========================================================================
@@ -639,27 +661,34 @@ window.buildManMoTemple=detail=>{
   // =========================================================================
   const views={
     orbit:{theta:-.52,phi:1.02,target:[0.8,3.8,1.2],span:26,frameWidth:46,mobile:{span:34,frameWidth:48}},
-    front:{theta:-.08,phi:1.45,target:[-0.5,4.5,11.0],distance:29.5,fieldOfView:45,mobile:{distance:37,fieldOfView:48}},
+    front:{theta:-.06,phi:1.45,target:[0.6,4.6,11.0],distance:30.2,fieldOfView:54,mobile:{distance:37,fieldOfView:56}},
     portal:{theta:-.06,phi:1.50,target:[-8.24,3.1,11.2],distance:11.8,fieldOfView:46,mobile:{distance:15.5,fieldOfView:50}},
     litshing:{theta:.01,phi:1.54,target:[3.62,2.52,11.6],distance:10.6,fieldOfView:48,mobile:{distance:13.2,fieldOfView:52}},
     halls:{theta:.18,phi:1.46,target:[6.6,3.8,11.2],distance:16.2,fieldOfView:46,mobile:{distance:21,fieldOfView:50}},
-    ladder:{theta:1.22,phi:1.42,target:[16.6,4.1,0.5],distance:15.5,fieldOfView:52,mobile:{distance:19,fieldOfView:55}},
+    ladder:{theta:1.34,phi:1.44,target:[16.6,4.0,0.4],distance:12.6,fieldOfView:56,mobile:{distance:16,fieldOfView:58}},
     roofs:{theta:-.58,phi:.86,target:[-2.2,6.2,1.2],span:21,frameWidth:36,mobile:{span:28,frameWidth:42}},
-    courtyard:{theta:.08,phi:1.50,target:[-8.24,2.95,-2.5],distance:5.8,fieldOfView:68,lightScale:[0.48,0.42,0.56],exposure:0.94,mobile:{distance:6.3,fieldOfView:72}},
-    screen:{theta:.01,phi:1.80,target:[-8.24,3.62,6.20],distance:2.74,fieldOfView:86,lightScale:[0.56,0.48,0.62],exposure:0.98,mobile:{distance:2.85,fieldOfView:88}},
-    alcove:{theta:1.48,phi:1.54,target:[-14.1,2.50,6.1],distance:3.85,fieldOfView:68,lightScale:[0.50,0.44,0.58],exposure:0.96,mobile:{distance:4.2,fieldOfView:72}},
-    altar:{theta:.15,phi:1.54,target:[-8.45,2.85,-9.3],distance:5.45,fieldOfView:68,lightScale:[0.48,0.42,0.56],exposure:0.96,mobile:{distance:6.0,fieldOfView:72}},
+    courtyard:{theta:.08,phi:1.50,target:[-8.24,2.95,-2.5],distance:5.8,fieldOfView:68,lightScale:[0.62,0.56,0.68],exposure:1.04,mobile:{distance:6.3,fieldOfView:72}},
+    screen:{theta:.01,phi:1.80,target:[-8.24,3.62,6.20],distance:2.74,fieldOfView:86,lightScale:[0.74,0.68,0.82],exposure:1.08,mobile:{distance:2.85,fieldOfView:88}},
+    alcove:{theta:1.48,phi:1.54,target:[-14.1,2.45,5.95],distance:3.95,fieldOfView:70,lightScale:[0.76,0.70,0.82],exposure:1.08,mobile:{distance:4.3,fieldOfView:72}},
+    altar:{theta:.15,phi:1.54,target:[-8.45,2.85,-9.3],distance:5.45,fieldOfView:68,lightScale:[0.64,0.58,0.70],exposure:1.04,mobile:{distance:6.0,fieldOfView:72}},
     rear:{theta:2.82,phi:1.18,target:[0.5,4.5,-6.5],span:24,frameWidth:42,mobile:{span:32,frameWidth:46}},
     night:{theta:-.26,phi:1.40,target:[-2.5,3.8,11.0],distance:25,fieldOfView:45,lightScale:[0.30,0.27,0.38],exposure:0.96,mobile:{distance:33,fieldOfView:48}}
   };
 
   const root=done(views);
+  fine?.after?.(root);
+  // Keep flanking neighbour buildings visible in viewer & match.mjs (detail===undefined), hidden on map/mapExterior!
+  neighbour.visible=!far&&!hk.atlas;
   root.userData.setPreviewView=id=>{
     const isNight=id==="night";
     const isInner=id==="courtyard"||id==="screen"||id==="alcove"||id==="altar";
+    neighbour.visible=!far&&!hk.atlas&&id!=="orbit"&&id!=="roofs"&&id!=="rear";
     lanternGlow.emissiveIntensity=isNight?2.6:(isInner?2.4:1.45);
     amberGlow.emissiveIntensity=isNight?2.2:(isInner?2.1:1.25);
     if(hk.strength) hk.strength.value=isNight?0.15:(isInner?0.25:1.0);
+    if(fine?.innerLights){
+      for(const [lt,baseInt] of fine.innerLights) lt.intensity=isInner?baseInt*1.25:(isNight?baseInt*1.4:baseInt);
+    }
   };
   return root;
 };

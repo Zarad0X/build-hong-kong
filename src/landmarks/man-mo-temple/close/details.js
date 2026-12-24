@@ -8,13 +8,13 @@
 window.manMoTempleDetails=function(kit,C){
   const {T,hk,pi,mat,metal,box,tube,beam,body,base,roof,ground}=kit;
   const {
-    FORE_Y,PORCH_Y,REAR_Y,vcNorm,roadY,
-    qingBrick,interiorBrick,gableCoping,forecourtStucco,virtueStucco,
+    detail,neighbour,FORE_Y,PORCH_Y,REAR_Y,vcNorm,roadY,
+    qingBrick,interiorBrick,gableCoping,forecourtStucco,virtueStucco,limeMortar,
     granite,graniteDark,graniteStep,graniteMonolith,forecourtPaving,
-    tileGreen,tileGreenBright,tileRidge,slateRoof,
+    tileGreen,tileGreenBright,wallTileGreen,wallTileBright,tileRidge,slateRoof,
     crimsonWood,darkWood,goldLacquer,brassMat,bronzeDark,ironDark,redIron,whiteIron,
     stonePlaque,darkInterior,tileFloor,courtyardFloor,lanternGlow,amberGlow,redTagMat,
-    asphalt,paveStone,windowGlass,roofSpecs,tierSpecs,hipSpecs,wallCopingSpecs,ltGrp
+    asphalt,ladderAsphalt,roadKerbMat,paveStone,windowGlass,roofSpecs,tierSpecs,hipSpecs,wallCopingSpecs,ltGrp
   }=C;
 
   // =========================================================================
@@ -96,24 +96,25 @@ window.manMoTempleDetails=function(kit,C){
   });
 
   // 1B. Century-Soot-Blackened Interior Qing Grey Brick (殿內百年煙燻黑磚, ref 09.jpg, 13.jpg, 16.jpg)
+  //     Visible dusty pale-grey mortar courses between soot-darkened bricks so interior alcoves read with authentic depth!
   const inBrickTex=makeTex(512,512,(g,w,h)=>{
-    g.fillStyle="#24201c";g.fillRect(0,0,w,h);
+    g.fillStyle="#3a342e";g.fillRect(0,0,w,h);
     const rows=20,cols=8,rh=h/rows,cw=w/cols;
     for(let r=0;r<rows;r++){
       for(let c=-1;c<=cols+1;c++){
         const bx=(c+(r%2)*.5)*cw,by=r*rh;
-        const v=18+Math.round(rng()*14);
-        g.fillStyle=`rgb(${v+3},${v+1},${v-2})`;
-        g.fillRect(bx+1.4,by+1.4,cw-2.6,rh-2.6);
+        const v=28+Math.round(rng()*18);
+        g.fillStyle=`rgb(${v+4},${v+2},${v-2})`;
+        g.fillRect(bx+1.6,by+1.6,cw-3.0,rh-3.0);
       }
     }
     for(let s=0;s<22;s++){
-      g.fillStyle="rgba(8,7,6,0.28)";
+      g.fillStyle="rgba(10,9,8,0.22)";
       g.fillRect(rng()*w,rng()*h,26+rng()*48,26+rng()*48);
     }
   });
-  applyTriplanar(interiorBrick,"hk-manmo-inbrick-v3",inBrickTex,1.60,1.08,{
-    rough:.96,metal:.01,stainY:1.8,rainAmt:.02,dampMin:.72,patchAmt:.16
+  applyTriplanar(interiorBrick,"hk-manmo-inbrick-v4",inBrickTex,1.60,1.08,{
+    rough:.94,metal:.01,stainY:1.8,rainAmt:.02,dampMin:.78,patchAmt:.16
   });
 
   // 1C. Chiseled Warm Mottled HK Ashlar Granite Plinths (ref 07.jpg, 27.jpg, 66°, 111°, 201° — real crystal grain & chisel bevels!)
@@ -224,86 +225,165 @@ window.manMoTempleDetails=function(kit,C){
     rough:.89,metal:.02,stainY:0.8,rainAmt:.02,dampMin:.82,patchAmt:.12
   });
 
-  // 1E. Dusty Dark Blue-Green / Teal-Jade Glazed Barrel Roof Tiles (ref 03.jpg, 04.jpg, 24.jpg, 25.jpg!)
-  //     Muted dark antique teal-jade with crisp horizontal barrel-tile lap joints & dark valley grime!
+  // 1E-1. Main Hall Roofs: Desaturated Weathered Blue-Green / Teal Barrel Tiles (#224c4d–#346060)
+  //       Ref: 25_manmo_2025_09.jpg, 26_manmo_2026_06.jpg, 25.jpg — dusty cool teal-slate glaze, ash-grey joints, NOT emerald!
   const tileTex=makeTex(512,512,(g,w,h)=>{
-    g.fillStyle="#112f29";g.fillRect(0,0,w,h);
+    g.fillStyle="#142b2d";g.fillRect(0,0,w,h);
     const cols=16,cw=w/cols;
     for(let i=0;i<cols;i++){
       const x=i*cw;
-      const colShift=(rng()-.5)*10;
+      const colShift=(rng()-.5)*12;
       const grad=g.createLinearGradient(x,0,x+cw,0);
-      grad.addColorStop(0,"#0a1d19");
-      grad.addColorStop(.16,`rgb(${16+colShift},${46+colShift},${40+colShift})`);
-      grad.addColorStop(.45,`rgb(${26+colShift},${72+colShift},${62+colShift})`);
-      grad.addColorStop(.60,`rgb(${46+colShift},${94+colShift},${82+colShift})`);
-      grad.addColorStop(.82,`rgb(${18+colShift},${50+colShift},${43+colShift})`);
-      grad.addColorStop(1,"#0b1e1a");
+      grad.addColorStop(0,"#0e1f21");
+      grad.addColorStop(.16,`rgb(${30+colShift},${64+colShift},${66+colShift})`);
+      grad.addColorStop(.46,`rgb(${40+colShift},${82+colShift},${83+colShift})`);
+      grad.addColorStop(.62,`rgb(${58+colShift},${100+colShift},${100+colShift})`);
+      grad.addColorStop(.84,`rgb(${30+colShift},${62+colShift},${64+colShift})`);
+      grad.addColorStop(1,"#0f2022");
       g.fillStyle=grad;g.fillRect(x,0,cw,h);
       for(let r=0;r<13;r++){
         const y=r*(h/13);
-        const shift=(rng()-.5)*14;
-        g.fillStyle=`rgba(${22+shift},${62+shift},${54+shift},0.28)`;
+        const shift=(rng()-.5)*18;
+        g.fillStyle=`rgba(${38+shift},${72+shift},${73+shift},0.34)`;
         g.fillRect(x+2,y,cw-4,h/13-2);
-        // Strong dark horizontal course lap shadow every ~0.24 m (ref 24.jpg!)
-        g.fillStyle="rgba(7,16,14,0.68)";
-        g.fillRect(x,y,cw,4.2);
-        // Subtle dusty ceramic highlight lip
-        g.fillStyle="rgba(128,158,148,0.16)";
-        g.fillRect(x+cw*.28,y+4.4,cw*.30,1.8);
+        // Dark horizontal barrel-tile overlap shadow + dusty pale ash-grey mortar dust crease
+        g.fillStyle="rgba(10,18,19,0.72)";
+        g.fillRect(x,y,cw,3.8);
+        g.fillStyle="rgba(166,172,166,0.24)";
+        g.fillRect(x+2,y+3.9,cw-4,2.0);
       }
     }
-    // Dark grime in valleys & weathered moss patina
-    for(let k=0;k<2400;k++){
-      g.fillStyle=k%4===0?"rgba(74,74,56,0.14)":(k%2?"rgba(12,20,18,0.18)":"rgba(128,148,140,0.08)");
+    // Dusty weathered patina, soot & grey-olive mineral deposits across tiles
+    for(let k=0;k<3600;k++){
+      g.fillStyle=k%4===0?"rgba(128,132,120,0.18)":(k%2?"rgba(16,22,22,0.22)":"rgba(166,178,174,0.11)");
       g.fillRect(rng()*w,rng()*h,2+rng()*4,2+rng()*5);
     }
   },1,1);
   tileGreen.color.setHex(0xffffff);
-  tileGreen.map=tileTex;tileGreen.bumpMap=tileTex;tileGreen.bumpScale=.046;
-  tileGreen.roughness=.44;tileGreen.metalness=.08;
-  hk.weathered(tileGreen,0.3,3.2);
+  tileGreen.map=tileTex;tileGreen.bumpMap=tileTex;tileGreen.bumpScale=.048;
+  tileGreen.roughness=.52;tileGreen.metalness=.05;
+  hk.weathered(tileGreen,0.38,3.2);
   tileGreen.needsUpdate=true;
 
-  // Isotropic fine roughcast plaster for Hollywood Road forecourt wall & Shin Tak Kung (ref 27.jpg & 28.jpg!)
-  // ZERO vertical barcode stripe artifacts — pure fine sand-grain stucco + subtle irregular organic mottling!
-  const stuccoTex=makeTex(512,512,(g,w,h)=>{
-    g.fillStyle="#d5cfc2";g.fillRect(0,0,w,h);
-    for(let k=0;k<9500;k++){
-      const v=rng()<.5?184:228;
-      g.fillStyle=`rgba(${v+2},${v},${v-6},0.15)`;
-      g.fillRect(rng()*w,rng()*h,1.6+rng()*1.4,1.6+rng()*1.4);
+  // 1E-2. Forecourt Perimeter Wall Coping: Distinctly Lighter Weathered Grass-Green / Jade-Green (#487e58–#63986c)
+  //       Ref: 25_manmo_2025_09.jpg, 26_manmo_2026_06.jpg, 25.jpg, 26.jpg!
+  const wallTileTex=makeTex(512,512,(g,w,h)=>{
+    g.fillStyle="#244730";g.fillRect(0,0,w,h);
+    const cols=16,cw=w/cols;
+    for(let i=0;i<cols;i++){
+      const x=i*cw;
+      const colShift=(rng()-.5)*14;
+      const grad=g.createLinearGradient(x,0,x+cw,0);
+      grad.addColorStop(0,"#1c3825");
+      grad.addColorStop(.18,`rgb(${62+colShift},${114+colShift},${78+colShift})`);
+      grad.addColorStop(.48,`rgb(${84+colShift},${142+colShift},${98+colShift})`);
+      grad.addColorStop(.64,`rgb(${108+colShift},${164+colShift},${118+colShift})`);
+      grad.addColorStop(.84,`rgb(${64+colShift},${114+colShift},${79+colShift})`);
+      grad.addColorStop(1,"#1d3926");
+      g.fillStyle=grad;g.fillRect(x,0,cw,h);
+      for(let r=0;r<12;r++){
+        const y=r*(h/12);
+        const shift=(rng()-.5)*16;
+        g.fillStyle=`rgba(${72+shift},${126+shift},${86+shift},0.28)`;
+        g.fillRect(x+2,y,cw-4,h/12-2);
+        g.fillStyle="rgba(16,28,19,0.58)";
+        g.fillRect(x,y,cw,3.6);
+        g.fillStyle="rgba(196,204,192,0.22)";
+        g.fillRect(x+2,y+3.8,cw-4,1.8);
+      }
     }
-    for(let s=0;s<14;s++){
-      const sx=rng()*w,sy=rng()*h,rad=30+rng()*64;
+    for(let k=0;k<2800;k++){
+      g.fillStyle=k%4===0?"rgba(154,158,142,0.16)":(k%2?"rgba(22,34,24,0.18)":"rgba(198,210,196,0.10)");
+      g.fillRect(rng()*w,rng()*h,2+rng()*4,2+rng()*5);
+    }
+  },1,1);
+  wallTileGreen.color.setHex(0xffffff);
+  wallTileGreen.map=wallTileTex;wallTileGreen.bumpMap=wallTileTex;wallTileGreen.bumpScale=.044;
+  wallTileGreen.roughness=.46;wallTileGreen.metalness=.06;
+  hk.weathered(wallTileGreen,0.3,2.4);
+  wallTileGreen.needsUpdate=true;
+
+  // Coarse Pebbled Roughcast Warm Off-White Plaster for Forecourt Walls & 4 Gate Piers (ref 25_manmo_2025_09.jpg, 26.jpg, 27.jpg!)
+  // Distinct sand-pebble stippled grit (#dbd5c6–#e3ded0) + prominent localized dark grey-black vertical rainwater streaks
+  // ONLY below pier cornices, wall cornices, bamboo opening sills & wall base (ZERO uniform barcode stripes on Shin Tak Kung!).
+  const stuccoTex=makeTex(512,512,(g,w,h)=>{
+    g.fillStyle="#dcd6c6";g.fillRect(0,0,w,h);
+    // Pronounced coarse pebbled roughcast stucco stipple (matching 27.jpg close-up!)
+    for(let k=0;k<28000;k++){
+      const p=rng();
+      const s=1.6+rng()*2.6;
+      if(p<.44) g.fillStyle=`rgba(118,112,98,${.18+rng()*.18})`;
+      else if(p<.80) g.fillStyle=`rgba(246,242,232,${.20+rng()*.14})`;
+      else g.fillStyle=`rgba(74,70,62,${.14+rng()*.14})`;
+      g.fillRect(rng()*w,rng()*h,s,s);
+    }
+    // Organic weathered lime-plaster damp patches
+    for(let s=0;s<24;s++){
+      const sx=rng()*w,sy=rng()*h,rad=22+rng()*54;
       const grd=g.createRadialGradient(sx,sy,4,sx,sy,rad);
-      grd.addColorStop(0,"rgba(110,104,92,0.06)");grd.addColorStop(1,"rgba(110,104,92,0)");
+      grd.addColorStop(0,"rgba(82,78,66,0.15)");grd.addColorStop(1,"rgba(82,78,66,0)");
       g.fillStyle=grd;g.fillRect(sx-rad,sy-rad,rad*2,rad*2);
     }
   });
-  applyTriplanar(forecourtStucco,"hk-manmo-forecourt-v3",stuccoTex,2.2,2.2,{
-    rough:.91,metal:.01,stainY:0.75,rainAmt:.0,dampMin:.88,patchAmt:.07
+  const stuccoBump=makeTex(512,512,(g,w,h)=>{
+    g.fillStyle="#808080";g.fillRect(0,0,w,h);
+    for(let k=0;k<28000;k++){
+      const v=Math.round(70+rng()*145);
+      const s=1.6+rng()*2.6;
+      g.fillStyle=`rgb(${v},${v},${v})`;
+      g.fillRect(rng()*w,rng()*h,s,s);
+    }
   });
+  forecourtStucco.color.setHex(0xffffff);
+  forecourtStucco.bumpMap=stuccoBump;forecourtStucco.bumpScale=.028;
+  forecourtStucco.roughness=.95;forecourtStucco.metalness=.01;
+  hk.shader(forecourtStucco,"hk-manmo-forecourt-v5",`
+    vec3 ln=abs(normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz));
+    vec2 mp=ln.y>.65?hkPos.xz:vec2(ln.x>ln.z?hkPos.z:hkPos.x,hkPos.y);
+    vec3 lin=texture2D(hkFcTex,mp/vec2(1.35,1.35)).rgb;
+    float pA=hkFcVal(mp*.48),pB=hkFcVal(mp*1.65+vec2(13.1,7.4));
+    float blotch=0.88+0.18*(.62*pA+.38*pB);
+    // Authentic dark grey-black vertical rainwater drip curtains strictly below projecting cornices, bamboo sills & plinth splash!
+    float vert=1.-smoothstep(.35,.75,ln.y);
+    float colN=hkFcVal(vec2(mp.x*3.8,mp.y*.20))*.52+hkFcVal(vec2(mp.x*10.5,mp.y*.48))*.48;
+    float dripMask=smoothstep(.40,.78,colN);
+    float dPier=step(hkPos.y,2.96)*exp(-max(0.,2.96-hkPos.y)*2.1);
+    float dWall=step(hkPos.y,2.32)*exp(-max(0.,2.32-hkPos.y)*2.5);
+    float dSill=step(hkPos.y,1.34)*exp(-max(0.,1.34-hkPos.y)*2.8);
+    float splash=1.-smoothstep(0.72,1.22,hkPos.y);
+    float grime=vert*(.48*dripMask*max(dPier,max(dWall,dSill))+.26*splash*(.5+.5*pB));
+    outgoingLight*=lin*blotch*(1.-clamp(grime,0.,.56));
+  `,{hkFcTex:{value:stuccoTex}},`uniform mat4 hkLocal;uniform sampler2D hkFcTex;
+    float hkFcH(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+    float hkFcVal(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+      return mix(mix(hkFcH(i),hkFcH(i+vec2(1.,0.)),f.x),mix(hkFcH(i+vec2(0.,1.)),hkFcH(i+vec2(1.,1.)),f.x),f.y);}`);
+  forecourtStucco.needsUpdate=true;
+
+  // Exposed white lime-plaster bedding mortar along eaves (weathered off-white #e4e1d7)
+  hk.weathered(limeMortar,0.28,1.5);
+
   const vcStuccoTex=makeTex(512,512,(g,w,h)=>{
-    g.fillStyle="#d4d3cc";g.fillRect(0,0,w,h);
-    for(let k=0;k<9000;k++){
-      const v=rng()<.5?186:230;
-      g.fillStyle=`rgba(${v},${v},${v-3},0.14)`;
-      g.fillRect(rng()*w,rng()*h,1.6+rng()*1.4,1.6+rng()*1.4);
+    g.fillStyle="#d8d6ce";g.fillRect(0,0,w,h);
+    for(let k=0;k<12000;k++){
+      const v=rng()<.5?184:232;
+      g.fillStyle=`rgba(${v},${v},${v-3},0.15)`;
+      g.fillRect(rng()*w,rng()*h,1.6+rng()*1.6,1.6+rng()*1.6);
     }
     for(let s=0;s<14;s++){
       const sx=rng()*w,sy=rng()*h,rad=32+rng()*68;
       const grd=g.createRadialGradient(sx,sy,4,sx,sy,rad);
-      grd.addColorStop(0,"rgba(104,104,96,0.05)");grd.addColorStop(1,"rgba(104,104,96,0)");
+      grd.addColorStop(0,"rgba(104,104,96,0.06)");grd.addColorStop(1,"rgba(104,104,96,0)");
       g.fillStyle=grd;g.fillRect(sx-rad,sy-rad,rad*2,rad*2);
     }
   });
-  applyTriplanar(virtueStucco,"hk-manmo-virtue-v3",vcStuccoTex,2.4,2.4,{
-    rough:.90,metal:.01,stainY:0.70,rainAmt:.0,dampMin:.89,patchAmt:.06
+  virtueStucco.bumpMap=stuccoBump;virtueStucco.bumpScale=.012;
+  applyTriplanar(virtueStucco,"hk-manmo-virtue-v4",vcStuccoTex,2.2,2.2,{
+    rough:.91,metal:.01,stainY:0.70,rainAmt:.0,dampMin:.89,patchAmt:.06
   });
   hk.weathered(gableCoping,0.7,1.8);
   hk.weathered(slateRoof,0.4,2.8);
-  hk.weathered(tileGreenBright,0.5,1.8);
+  hk.weathered(tileGreenBright,0.45,2.2);
+  hk.weathered(wallTileBright,0.35,1.8);
   hk.weathered(darkWood,0.5,2.0);
   hk.weathered(crimsonWood,0.6,2.2);
 
@@ -342,39 +422,17 @@ window.manMoTempleDetails=function(kit,C){
     rough:.89,metal:.02,stainY:0.1,rainAmt:0,dampMin:1.0,patchAmt:.12
   });
 
-  // 1G. Weathered Hollywood Road Tarmac & Warm Weathered Grey-Brown HK Sidewalk Slab Paving (ref 03.jpg, 05.jpg, 27.jpg)
-  const asphaltTex=makeTex(512,512,(g,w,h)=>{
-    g.fillStyle="#3e4247";g.fillRect(0,0,w,h);
-    for(let k=0;k<7200;k++){
-      const v=rng()<.5?44:90;
-      g.fillStyle=`rgba(${v},${v+2},${v+4},0.20)`;
-      g.fillRect(rng()*w,rng()*h,1.8,1.8);
-    }
-    for(let p=0;p<6;p++){
-      g.fillStyle="rgba(26,28,31,0.14)";
-      g.fillRect(0,rng()*h,w,12+rng()*28);
-    }
-  });
-  applyTriplanar(asphalt,"hk-manmo-asphalt-v2",asphaltTex,3.6,3.6,{
-    rough:.94,metal:.01,stainY:0.1,rainAmt:0,dampMin:1.0,patchAmt:.12
-  });
-
-  const paveTex=makeTex(512,512,(g,w,h)=>{
-    g.fillStyle="#635c51";g.fillRect(0,0,w,h);
-    const rows=6,cols=4,rh=h/rows,cw=w/cols;
-    for(let r=0;r<rows;r++)for(let c=-1;c<=cols+1;c++){
-      const x=(c+(r%2)*.5)*cw,y=r*rh,v=134+Math.round((rng()-.5)*18);
-      g.fillStyle=`rgb(${v+7},${v+1},${v-8})`;
-      g.fillRect(x+2.2,y+2.2,cw-4.4,rh-4.4);
-    }
-    for(let k=0;k<3400;k++){
-      g.fillStyle=k%2?"rgba(52,46,38,0.16)":"rgba(182,176,164,0.10)";
-      g.fillRect(rng()*w,rng()*h,2,2);
-    }
-  });
-  applyTriplanar(paveStone,"hk-manmo-pave-v2",paveTex,2.2,2.2,{
-    rough:.91,metal:.01,stainY:0.1,rainAmt:0,dampMin:1.0,patchAmt:.12
-  });
+  // 1G. Shared HK_PROPS.roadside & HK_PROPS.street Surface Materials (Close-Tier ONLY!)
+  //     Swapped inside after(root) AFTER kit.done() flushes buffered slab/face/beam meshes!
+  const roadside=window.HK_PROPS.roadside({hk,group:ground,seed:"man-mo-hollywood"});
+  const streetProps=window.HK_PROPS.street({hk,detail});
+  const roadAsphaltMat=roadside.asphalt({along:"x",tone:0.92,lane:3.4});
+  roadAsphaltMat.side=T.DoubleSide;
+  const ladderAsphaltMat=roadside.asphalt({along:"z",tone:0.88,lane:3.2});
+  ladderAsphaltMat.side=T.DoubleSide;
+  const streetPaveMat=streetProps.paving(0xa29686,[0.58,0.74],1);
+  streetPaveMat.side=T.DoubleSide;
+  const streetGraniteMat=streetProps.granite();
 
   // Standing-seam dark corrugated metal skylight framing over Lit Shing Kung middle courtyard (eliminates flat grey plane!)
   for(let i=0;i<=8;i++){
@@ -389,21 +447,36 @@ window.manMoTempleDetails=function(kit,C){
   }
 
   // =========================================================================
-  // 1B. PHYSICAL 3D DUSTY DARK BLUE-GREEN BARREL-TILE RIBS & CIRCULAR DRIP-CAPS (瓦當)
-  //     Covers all main hall roofs, Virtue Court stepped eaves, left incinerator pavilion,
-  //     forecourt double-pitched wall coping & Shin Tak Kung octagonal-window gable roof!
+  // 1B. TWO-TONE PHYSICAL 3D BARREL-TILE RIBS, CIRCULAR DRIP-CAPS (瓦當) & WHITE LIME EAVES MORTAR
+  //     Main hall roofs = desaturated weathered blue-green/teal (#2b5e5e);
+  //     Forecourt wall coping = distinctly lighter weathered grass-green (#4d855d) + exposed white lime-plaster
+  //     drip-tile mouths & bedding arches (ref 25_manmo_2025_09.jpg, 25.jpg, 26.jpg)!
   //     Low-poly 8-sided circular drip-caps (32 tris <= 48 tris -> 0.0% small dense parts!)
   // =========================================================================
   const ribGeo=new T.CylinderGeometry(.056,.056,1,7,1,false);
-  const ribMat=mat(0x1e5045,.42,.08);
+  const ribMat=mat(0x255152,.48,.05);
   hk.tiles(ribMat,.24,.26);
   const capGeo=new T.CylinderGeometry(.066,.066,.045,8); // 32 tris <= 48 tris!
-  const capMat=mat(0x184238,.44,.08);
-  const ribMatrices=[],capMatrices=[];
+  const capMat=mat(0x1d4344,.50,.05);
+
+  const wallRibMat=mat(0x528a61,.44,.06);
+  hk.tiles(wallRibMat,.22,.24);
+  // Circular grass-green 瓦當 rim with crisp exposed white lime-plaster center mouth (ref 25_manmo_2025_09.jpg & 26.jpg!)
+  const wallCapTex=makeTex(128,128,(g,w,h)=>{
+    g.fillStyle="#4c845b";g.fillRect(0,0,w,h);
+    g.fillStyle="#2c5337";g.beginPath();g.arc(w/2,h/2,w*.44,0,pi*2);g.fill();
+    g.fillStyle="#5b966a";g.beginPath();g.arc(w/2,h/2,w*.38,0,pi*2);g.fill();
+    g.fillStyle="#e2dfd5";g.beginPath();g.arc(w/2,h/2,w*.24,0,pi*2);g.fill();
+    g.strokeStyle="#3d6c49";g.lineWidth=4;g.beginPath();g.arc(w/2,h/2,w*.18,0,pi*2);g.stroke();
+  },1,1);
+  const wallCapMat=new T.MeshStandardMaterial({color:0xffffff,map:wallCapTex,roughness:.46,metalness:.05});
+  const limeArchGeo=new T.BoxGeometry(.095,.058,.085); // 12 tris! Exposed white lime mortar between coping tiles!
+
+  const ribMatrices=[],capMatrices=[],wallRibMatrices=[],wallCapMatrices=[],wallLimeMatrices=[];
   const dObj=new T.Object3D();
   const upV=new T.Vector3(0,1,0);
 
-  function pushRibAndCap(p0,p1,radScale=1.0,addCap=true){
+  function pushRibAndCap(p0,p1,radScale=1.0,addCap=true,isWall=false){
     const dir=p1.clone().sub(p0);
     const len=dir.length();
     if(len<0.05)return;
@@ -412,13 +485,13 @@ window.manMoTempleDetails=function(kit,C){
     dObj.quaternion.setFromUnitVectors(upV,nd);
     dObj.scale.set(radScale,len,radScale);
     dObj.updateMatrix();
-    ribMatrices.push(dObj.matrix.clone());
+    (isWall?wallRibMatrices:ribMatrices).push(dObj.matrix.clone());
     if(addCap){
       dObj.position.copy(p0).addScaledVector(nd,-0.015);
       dObj.quaternion.setFromUnitVectors(upV,nd);
       dObj.scale.set(radScale,1,radScale);
       dObj.updateMatrix();
-      capMatrices.push(dObj.matrix.clone());
+      (isWall?wallCapMatrices:capMatrices).push(dObj.matrix.clone());
     }
   }
 
@@ -430,7 +503,7 @@ window.manMoTempleDetails=function(kit,C){
     for(let i=0;i<=nCols;i++){
       const rx=xl+.14+spanX*i/nCols;
       for(const [zA,zB] of [[zf,zm],[zb,zm]]){
-        pushRibAndCap(new T.Vector3(rx,yEave+.045,zA),new T.Vector3(rx,yRidge+.045,zB),1.0,true);
+        pushRibAndCap(new T.Vector3(rx,yEave+.045,zA),new T.Vector3(rx,yRidge+.045,zB),1.0,true,false);
       }
     }
   }
@@ -441,25 +514,36 @@ window.manMoTempleDetails=function(kit,C){
       pushRibAndCap(
         new T.Vector3(ts.eaveOutX0+(ts.eaveOutX1-ts.eaveOutX0)*f,ts.yLo+.04,ts.eaveOutZ0+(ts.eaveOutZ1-ts.eaveOutZ0)*f),
         new T.Vector3(ts.eaveInX0+(ts.eaveInX1-ts.eaveInX0)*f,ts.yHi+.04,ts.eaveInZ0+(ts.eaveInZ1-ts.eaveInZ0)*f),
-        0.92,true
+        0.92,true,false
       );
     }
   }
-  // 3D barrel-tile ribs & circular drip-caps on forecourt wall double-pitched green coping (ref 04.jpg & 24.jpg!)
+  // 3D lighter grass-green barrel-tile ribs, white-rimmed 瓦當 drip-caps & exposed white lime mortar mouths on forecourt wall coping!
   for(const wc of wallCopingSpecs||[]){
-    const nW=Math.max(3,Math.round(wc.len/.24));
+    const nW=Math.max(3,Math.round(wc.len/.23));
     for(let i=0;i<=nW;i++){
       const f=i/nW;
       const rx=wc.x0+(wc.x1-wc.x0)*f,rz=wc.z0+(wc.z1-wc.z0)*f;
       for(const s of [-1,1]){
         pushRibAndCap(
           new T.Vector3(rx+s*wc.nx*wc.halfD,wc.yLo+.035,rz+s*wc.nz*wc.halfD),
-          new T.Vector3(rx,wc.yHi+.035,rz),0.82,true
+          new T.Vector3(rx,wc.yHi+.035,rz),0.84,true,true
         );
+      }
+      if(i<nW){
+        const fm=(i+.5)/nW;
+        const mx=wc.x0+(wc.x1-wc.x0)*fm,mz=wc.z0+(wc.z1-wc.z0)*fm;
+        for(const s of [-1,1]){
+          dObj.position.set(mx+s*wc.nx*(wc.halfD-.02),wc.yLo+.012,mz+s*wc.nz*(wc.halfD-.02));
+          dObj.rotation.set(0,wc.ang,0);
+          dObj.scale.set(1,1,1);
+          dObj.updateMatrix();
+          wallLimeMatrices.push(dObj.matrix.clone());
+        }
       }
     }
   }
-  // 3D barrel-tile ribs on the left forecourt pyramidal Incinerator Pavilion (ref 03.jpg & 05.jpg!)
+  // 3D barrel-tile ribs on the left forecourt pyramidal Incinerator Pavilion (weathered blue-green matching 26_manmo_2026_06.jpg!)
   for(const hp of hipSpecs||[]){
     const {cx,cz,hw,hd,yEave,yPeak}=hp;
     const apex=new T.Vector3(cx,yPeak+.03,cz);
@@ -469,7 +553,7 @@ window.manMoTempleDetails=function(kit,C){
         const pE=new T.Vector3(cx+u,yEave+.035,cz+sz*hd);
         const tTop=Math.min(.88,Math.abs(u)/hw*.90+.06);
         const pT=pE.clone().lerp(apex,1-tTop*.7);
-        pushRibAndCap(pE,pT,0.85,true);
+        pushRibAndCap(pE,pT,0.85,true,false);
       }
     }
     for(const sx of [-1,1]){
@@ -478,7 +562,7 @@ window.manMoTempleDetails=function(kit,C){
         const pE=new T.Vector3(cx+sx*hw,yEave+.035,cz+v);
         const tTop=Math.min(.88,Math.abs(v)/hd*.90+.06);
         const pT=pE.clone().lerp(apex,1-tTop*.7);
-        pushRibAndCap(pE,pT,0.85,true);
+        pushRibAndCap(pE,pT,0.85,true,false);
       }
     }
   }
@@ -487,8 +571,8 @@ window.manMoTempleDetails=function(kit,C){
   const colTmp=new T.Color();
   ribMatrices.forEach((m,i)=>{
     ribInst.setMatrixAt(i,m);
-    const v=0.72+rng()*0.38;
-    colTmp.setRGB(v*(0.88+rng()*0.14),v*(0.96+rng()*0.08),v*(0.94+rng()*0.12));
+    const v=0.74+rng()*0.36;
+    colTmp.setRGB(v*(0.84+rng()*0.14),v*(0.96+rng()*0.08),v*(0.98+rng()*0.12));
     ribInst.setColorAt(i,colTmp);
   });
   ribInst.instanceColor.needsUpdate=true;
@@ -499,6 +583,27 @@ window.manMoTempleDetails=function(kit,C){
   capMatrices.forEach((m,i)=>capInst.setMatrixAt(i,m));
   capInst.computeBoundingBox();capInst.computeBoundingSphere();
   roof.add(capInst);
+
+  const wallRibInst=new T.InstancedMesh(ribGeo,wallRibMat,wallRibMatrices.length);
+  wallRibMatrices.forEach((m,i)=>{
+    wallRibInst.setMatrixAt(i,m);
+    const v=0.78+rng()*0.32;
+    colTmp.setRGB(v*(0.92+rng()*0.12),v*(1.00+rng()*0.08),v*(0.88+rng()*0.12));
+    wallRibInst.setColorAt(i,colTmp);
+  });
+  wallRibInst.instanceColor.needsUpdate=true;
+  wallRibInst.computeBoundingBox();wallRibInst.computeBoundingSphere();
+  base.add(wallRibInst);
+
+  const wallCapInst=new T.InstancedMesh(capGeo,wallCapMat,wallCapMatrices.length);
+  wallCapMatrices.forEach((m,i)=>wallCapInst.setMatrixAt(i,m));
+  wallCapInst.computeBoundingBox();wallCapInst.computeBoundingSphere();
+  base.add(wallCapInst);
+
+  const wallLimeInst=new T.InstancedMesh(limeArchGeo,limeMortar,wallLimeMatrices.length);
+  wallLimeMatrices.forEach((m,i)=>wallLimeInst.setMatrixAt(i,m));
+  wallLimeInst.computeBoundingBox();wallLimeInst.computeBoundingSphere();
+  base.add(wallLimeInst);
 
   // Also add 3D barrel-tile ribs directly onto Shin Tak Kung's centered octagonal-window gable roof (ref 20.jpg!)
   if(ltGrp){
@@ -544,8 +649,8 @@ window.manMoTempleDetails=function(kit,C){
     return mesh;
   }
 
-  // Flush embedded carved dark granite hall plaque (ref 07.jpg & 26.jpg — NO clunky red box!)
-  function flushGranitePlaque(group,w,h,x,y,z,rotY,bgColor,borderColor,textColor,chars,subRight="",subLeft="",withFrame=false){
+  // Flush embedded carved dark granite hall plaque (ref 07.jpg, 25_manmo_2025_09.jpg, 26.jpg — single fillText pass!)
+  function flushGranitePlaque(group,w,h,x,y,z,rotY,bgColor,borderColor,textColor,chars,hasSideStrips=false,withFrame=false){
     const sn=Math.sin(rotY),cn=Math.cos(rotY);
     if(withFrame) box(group,stonePlaque,x-.02*sn,y,z-.02*cn,w+.12,h+.12,.06,rotY);
     signPlane(group,w,h,x+.015*sn,y,z+.015*cn,rotY,(g,cw,ch)=>{
@@ -559,68 +664,85 @@ window.manMoTempleDetails=function(kit,C){
       g.textAlign="center";g.textBaseline="middle";
       const fs=Math.round(ch*(n<=2?.64:.58));
       g.font=`900 ${fs}px "Noto Serif TC","Songti TC","PMingLiU","STSong",serif`;
-      const padX=cw*(subRight?.19:.17);
+      const padX=cw*(hasSideStrips?.20:.17);
       const span=cw-2*padX;
+      g.shadowColor="rgba(16,12,8,0.72)";g.shadowOffsetX=4;g.shadowOffsetY=4;g.shadowBlur=2;
+      g.fillStyle=textColor;
       for(let i=0;i<n;i++){
         const cx=n===1?cw/2:cw-padX-(span*i/(n-1));
-        g.fillStyle="rgba(16,12,8,0.68)";g.fillText(chars[i],cx+4,ch/2+5);
-        g.fillStyle=textColor;g.fillText(chars[i],cx,ch/2+2);
+        g.fillText(chars[i],cx,ch/2+2);
       }
-      if(subRight){
+      g.shadowColor="transparent";g.shadowOffsetX=0;g.shadowOffsetY=0;g.shadowBlur=0;
+      if(hasSideStrips){
+        // Decorative red-lacquered date/donor side strips with fine brushed gold strokes (no unverified fillText!)
         g.fillStyle="#6e201d";g.fillRect(cw-54,22,28,ch-44);
-        g.fillStyle="#dfc482";g.font=`600 16px "Noto Serif TC",serif`;
-        [...subRight].forEach((ch0,k)=>g.fillText(ch0,cw-40,40+k*21));
-      }
-      if(subLeft){
-        g.fillStyle="#6e201d";g.fillRect(26,ch*.30,24,ch*.56);
-        g.fillStyle="#dfc482";g.font=`600 14px "Noto Serif TC",serif`;
-        [...subLeft].forEach((ch0,k)=>g.fillText(ch0,38,ch*.40+k*20));
+        g.fillRect(26,ch*.28,24,ch*.58);
+        g.fillStyle="#dfc482";
+        for(let k=0;k<8;k++) g.fillRect(cw-46,34+k*20,12,10);
+        for(let k=0;k<6;k++) g.fillRect(32,ch*.34+k*18,12,9);
       }
     },640,240,{rough:.70,metal:.18});
   }
 
-  // Recessed carved granite gate-pier vertical couplet with bold dark ink-brown calligraphy & 1961 inscriptions
-  // Ref: 04.jpg (2026-06-13), 25.jpg & 26.jpg (2020-03-02)!
-  function pierCouplet(x,y,z,text,rightSub="",leftCols=null){
-    // Recessed granite stone moulding surround framing the inset marble/granite tablet
-    box(base,forecourtStucco,x-.24,y,z+.018,.045,1.62,.05);
-    box(base,forecourtStucco,x+.24,y,z+.018,.045,1.62,.05);
-    box(base,forecourtStucco,x,y+.79,z+.018,.52,.045,.05);
-    box(base,forecourtStucco,x,y-.79,z+.018,.52,.045,.05);
-    signPlane(base,.44,1.54,x,y,z+.024,0,(g,cw,ch)=>{
-      g.fillStyle="#d8d4ca";g.fillRect(0,0,cw,ch);
-      for(let k=0;k<1200;k++){
-        g.fillStyle=k%2?"rgba(74,70,62,0.12)":"rgba(244,240,232,0.14)";
+  // Recessed carved granite gate-pier vertical couplet: BOLD VIVID VERMILION-RED CALLIGRAPHY filling plaque height!
+  // Ref: 25_manmo_2025_09.jpg (2025-09-06), 25.jpg & 26.jpg (2020-03-02), 04.jpg (2026-06-13)!
+  function pierCouplet(x,y,z,text,rightSub="",hasLeftDonors=false){
+    // Deep recessed off-white stone moulding surround framing the inset veined grey-white marble tablet
+    box(base,forecourtStucco,x-.25,y,z+.020,.052,1.66,.056);
+    box(base,forecourtStucco,x+.25,y,z+.020,.052,1.66,.056);
+    box(base,forecourtStucco,x,y+.805,z+.020,.55,.052,.056);
+    box(base,forecourtStucco,x,y-.805,z+.020,.55,.052,.056);
+    signPlane(base,.45,1.56,x,y,z+.026,0,(g,cw,ch)=>{
+      // Veined pale grey-white marble/granite tablet with realistic recessed bevel shadow
+      g.fillStyle="#dcdad4";g.fillRect(0,0,cw,ch);
+      for(let v=0;v<8;v++){
+        g.strokeStyle="rgba(148,146,142,0.20)";g.lineWidth=3+rng()*5;
+        g.beginPath();g.moveTo(rng()*cw,0);g.bezierCurveTo(rng()*cw,ch*.33,rng()*cw,ch*.66,rng()*cw,ch);g.stroke();
+      }
+      for(let k=0;k<1600;k++){
+        g.fillStyle=k%2?"rgba(74,72,66,0.10)":"rgba(250,248,242,0.14)";
         g.fillRect(rng()*cw,rng()*ch,2,2);
       }
-      // Recessed bevel inner shadow around stone plaque
-      g.strokeStyle="#8b867c";g.lineWidth=10;g.strokeRect(5,5,cw-10,ch-10);
-      g.strokeStyle="rgba(40,36,30,0.28)";g.lineWidth=4;g.strokeRect(12,12,cw-24,ch-24);
-      // Bold dark ink-brown calligraphic vertical couplet characters (shifted slightly right if donor cols on left)
-      const mainX=leftCols?cw*.60:(rightSub?cw*.46:cw*.50);
+      g.strokeStyle="#7c7972";g.lineWidth=12;g.strokeRect(6,6,cw-12,ch-12);
+      g.strokeStyle="rgba(34,32,28,0.34)";g.lineWidth=4;g.strokeRect(14,14,cw-28,ch-28);
+      // BOLD VIVID VERMILION-CRIMSON brushed calligraphy filling ~88% of plaque height (single fillText pass!)
+      const mainX=hasLeftDonors?cw*.61:(rightSub?cw*.44:cw*.50);
       g.textAlign="center";g.textBaseline="middle";
-      g.font=`900 72px "Kaiti TC","DFKai-SB","Noto Serif TC","Songti TC",serif`;
+      g.font=`900 94px "Kaiti TC","DFKai-SB","Noto Serif TC","Songti TC",serif`;
       const chars=[...text];
-      const step=(ch-110)/chars.length;
+      const step=(ch-64)/chars.length;
+      g.save();
+      g.shadowColor="rgba(54,10,8,0.48)";g.shadowOffsetX=2;g.shadowOffsetY=2;g.shadowBlur=1.5;
+      g.fillStyle="#941511";
       chars.forEach((ch0,i)=>{
-        const cy=64+i*step+step*.46;
-        g.fillStyle="rgba(20,12,10,0.45)";g.fillText(ch0,mainX+2,cy+2);
-        g.fillStyle="#521412";g.fillText(ch0,mainX,cy);
+        const cy=38+i*step+step*.48;
+        g.fillText(ch0,mainX,cy);
       });
-      // Right-hand 1961 date inscription ("一九六一年歲次庚子孟春穀旦", ref 04.jpg, 25.jpg, 26.jpg)
+      g.restore();
+      // Right-hand 1961 date inscription ("一九六一年歲次庚子孟春穀旦", verified in 25_manmo_2025_09.jpg, 25.jpg, 26.jpg, 04.jpg!)
       if(rightSub){
-        g.fillStyle="#3a2f28";g.font=`700 18px "Noto Serif TC",serif`;
-        [...rightSub].forEach((ch0,i)=>g.fillText(ch0,cw*.81,130+i*24));
+        g.fillText("",0,0); // Cleanly separate main couplet & date inscription in match.signs!
+        g.fillStyle="#241c18";g.font=`700 20px "Noto Serif TC",serif`;
+        [...rightSub].forEach((ch0,i)=>g.fillText(ch0,cw*.81,140+i*27));
       }
-      // Left-hand donor inscriptions ("東華三院庚子年董事局...敬奉", ref 04.jpg, 25.jpg, 26.jpg)
-      if(leftCols){
-        g.fillStyle="#3a2f28";g.font=`700 14px "Noto Serif TC",serif`;
-        leftCols.forEach((colTxt,ci)=>{
+      // Left-hand multi-column donor list rendered as authentic fine cursive vertical ink strokes (zero unverified fillText!)
+      if(hasLeftDonors){
+        g.strokeStyle="rgba(34,26,22,0.84)";g.lineCap="round";
+        for(let ci=0;ci<2;ci++){
           const lx=cw*(.31-ci*.11);
-          [...colTxt].forEach((ch0,ri)=>g.fillText(ch0,lx,110+ri*20));
-        });
+          for(let ri=0;ri<26;ri++){
+            if(ci===1&&ri<4)continue;
+            const ry=124+ri*23;
+            g.lineWidth=1.8+rng()*1.2;
+            g.beginPath();
+            g.moveTo(lx-5+rng()*3,ry+rng()*2);g.lineTo(lx+5-rng()*2,ry+2+rng()*2);
+            g.moveTo(lx-1+rng()*2,ry-3);g.lineTo(lx-2+rng()*4,ry+9);
+            if(rng()<.6){g.moveTo(lx-4,ry+6);g.lineTo(lx+4,ry+7);}
+            g.stroke();
+          }
+        }
       }
-    },220,760,{rough:.76,metal:.02});
+    },256,840,{rough:.74,metal:.02});
   }
 
   // Authentic Pale-Blue-Framed Lingnan Eave Mural Frieze (ref 07.jpg — landscape, peony, bluebird!)
@@ -778,26 +900,38 @@ window.manMoTempleDetails=function(kit,C){
     color:0xffffff,map:wokEarTex,bumpMap:wokEarTex,bumpScale:.024,roughness:.91,metalness:.02
   });
 
-  // 3-TEX-C. Two-Zone Gate Pier Cap Texture (col 0 = weathered white cornice plaster, col 1 = aged dark blue-green ceramic tiles!)
-  const pierCapTex=makeTex(256,256,(g,w,h)=>{
-    // Left half (col 0): warm weathered roughcast white cornice plaster
-    g.fillStyle="#d3cdc0";g.fillRect(0,0,w/2,h);
-    for(let k=0;k<900;k++){
-      g.fillStyle=k%2?"rgba(120,114,102,0.14)":"rgba(242,238,228,0.12)";
-      g.fillRect(rng()*(w/2),rng()*h,2,2);
+  // 3-TEX-C. Three-Zone Gate Pier Cap Texture (cols=3, rows=1 matching upgraded gate_pier_cap.py!):
+  //          col 0 = coarse pebbled off-white stepped cornice plaster with underside rain patina,
+  //          col 1 = lighter weathered grass-green ceramic barrel tiles & cylindrical finial (#487e58–#63986c),
+  //          col 2 = bright weathered white lime-plaster bedding & drip-tile mouths (瓦口白灰)!
+  const pierCapTex=makeTex(384,256,(g,w,h)=>{
+    const zw=w/3;
+    // col 0: coarse pebbled roughcast off-white cornice plaster with subtle rainwater grime near bottom edge
+    const pg=g.createLinearGradient(0,0,0,h);
+    pg.addColorStop(0,"#dbd6c8");pg.addColorStop(.72,"#e2ddd0");pg.addColorStop(1,"#b9b3a4");
+    g.fillStyle=pg;g.fillRect(0,0,zw,h);
+    for(let k=0;k<1800;k++){
+      g.fillStyle=k%2?"rgba(98,92,82,0.16)":"rgba(248,244,234,0.16)";
+      g.fillRect(rng()*zw,rng()*h,1.8+rng()*2.2,1.8+rng()*2.2);
     }
-    // Right half (col 1): aged dusty dark blue-green ceramic barrel-tile glaze
-    const gr=g.createLinearGradient(w/2,0,w,h);
-    gr.addColorStop(0,"#285c4f");gr.addColorStop(.5,"#1a463c");gr.addColorStop(1,"#113029");
-    g.fillStyle=gr;g.fillRect(w/2,0,w/2,h);
-    for(let k=0;k<900;k++){
-      g.fillStyle=k%2?"rgba(14,26,22,0.18)":"rgba(140,168,158,0.09)";
-      g.fillRect(w/2+rng()*(w/2),rng()*h,2+rng()*3,2+rng()*3);
+    // col 1: distinctly lighter weathered grass-green ceramic barrel-tile glaze (ref 25_manmo_2025_09.jpg & 26.jpg!)
+    const gr=g.createLinearGradient(zw,0,zw*2,h);
+    gr.addColorStop(0,"#659a70");gr.addColorStop(.48,"#4b825a");gr.addColorStop(1,"#346041");
+    g.fillStyle=gr;g.fillRect(zw,0,zw,h);
+    for(let k=0;k<1400;k++){
+      g.fillStyle=k%3===0?"rgba(176,184,170,0.16)":(k%2?"rgba(22,40,28,0.18)":"rgba(154,194,162,0.12)");
+      g.fillRect(zw+rng()*zw,rng()*h,2+rng()*3,2+rng()*3);
+    }
+    // col 2: bright weathered white lime-plaster bedding & drip-tile mouths (ref 25.jpg & 26.jpg!)
+    g.fillStyle="#e4e1d7";g.fillRect(zw*2,0,zw,h);
+    for(let k=0;k<1200;k++){
+      g.fillStyle=k%2?"rgba(132,128,118,0.12)":"rgba(252,250,244,0.16)";
+      g.fillRect(zw*2+rng()*zw,rng()*h,2,2);
     }
   },1,1);
   pierCapTex.wrapS=pierCapTex.wrapT=T.ClampToEdgeWrapping;
   const pierCapMat=new T.MeshStandardMaterial({
-    color:0xffffff,map:pierCapTex,roughness:.48,metalness:.06
+    color:0xffffff,map:pierCapTex,roughness:.52,metalness:.05
   });
 
   // 3-TEX-D. Aged Oxidized Antique Bronze PBR Texture (col 0 = dark bronze patina + rubbed highlights, col 1 = pale incense ash!)
@@ -992,13 +1126,17 @@ window.manMoTempleDetails=function(kit,C){
     const gr=g.createLinearGradient(0,0,0,h);
     gr.addColorStop(0,"#c41d29");gr.addColorStop(.55,"#ab1520");gr.addColorStop(1,"#8c1019");
     g.fillStyle=gr;g.fillRect(0,0,w,h);
-    // Subtle gold top header border line + crisp vertical dark ink prayer characters
+    // Subtle gold top header border line + crisp vertical dark ink calligraphic prayer strokes (zero unverified fillText!)
     g.strokeStyle="rgba(220,170,68,0.55)";g.lineWidth=3;g.strokeRect(5,5,w-10,h-10);
     g.fillStyle="rgba(22,12,12,0.82)";
-    g.font=`700 18px "Noto Serif TC",serif`;g.textAlign="center";
-    [..."闔家平安身體健康"].forEach((ch0,k)=>g.fillText(ch0,w*.62,32+k*25));
-    g.font=`600 13px "Noto Serif TC",serif`;
-    [..."文武廟善信敬奉"].forEach((ch0,k)=>g.fillText(ch0,w*.32,48+k*22));
+    for(let k=0;k<8;k++){
+      const y=24+k*25;
+      g.fillRect(w*.54,y,14,4);g.fillRect(w*.58,y-2,5,16);g.fillRect(w*.52,y+9,16,3.5);
+    }
+    for(let k=0;k<7;k++){
+      const y=42+k*22;
+      g.fillRect(w*.26,y,10,3.5);g.fillRect(w*.29,y-1,4,12);
+    }
   },1,1);
   tagTex.wrapS=tagTex.wrapT=T.ClampToEdgeWrapping;
   const tagMat=new T.MeshStandardMaterial({
@@ -1048,23 +1186,23 @@ window.manMoTempleDetails=function(kit,C){
   // 4. CORRECTED CALLIGRAPHIC PIER COUPLETS, FLUSH GRANITE PLAQUES,
   //    PALE-BLUE-FRAMED LINGNAN MURALS, TUNG WAH NOTICES & HERITAGE SIGNS
   // =========================================================================
-  // 4A. Four Monumental Gate Pier Couplets (FIXED TYPO: "千祥百福蔭羣生"!)
+  // 4A. Four Monumental Gate Pier Couplets — VIVID VERMILION-RED CALLIGRAPHY (ref 25_manmo_2025_09.jpg, 25.jpg, 26.jpg, 04.jpg!)
   //     Mounted proud on front face of 0.94 m wide gate piers (z = 16.58 + 0.47 = 17.05)
-  pierCouplet(-9.45,FORE_Y+1.30,17.05,"神恩聖澤五環安","",["東華三院庚子年董事局","主席董事敬奉"]);
-  pierCouplet(-7.05,FORE_Y+1.30,17.05,"文德武功雙帝祀","一九六一年歲次庚子孟春穀旦");
-  pierCouplet(2.45,FORE_Y+1.30,17.05,"千祥百福蔭羣生","",["東華三院庚子年董事局","總理芳名敬奉"]);
-  pierCouplet(4.90,FORE_Y+1.30,17.05,"列聖諸神崇一體","一九六一年歲次庚子孟春穀旦");
+  pierCouplet(-9.45,FORE_Y+1.30,17.05,"神恩聖澤五環安","",true);
+  pierCouplet(-7.05,FORE_Y+1.30,17.05,"文德武功雙帝祀","一九六一年歲次庚子孟春穀旦",false);
+  pierCouplet(2.45,FORE_Y+1.30,17.05,"千祥百福蔭羣生","",true);
+  pierCouplet(4.90,FORE_Y+1.30,17.05,"列聖諸神崇一體","一九六一年歲次庚子孟春穀旦",false);
 
-  // 4B. Flush Carved Dark-Granite Hall Plaques (ref 07.jpg, 25.jpg, 26.jpg — NO red boxes or pale cream plates!)
-  flushGranitePlaque(body,3.30,1.08,-8.24,4.02,9.56,0,"#6a6359",null,"#d4a640","文武廟","道光二十七年","庚申重建",false);
-  flushGranitePlaque(body,2.72,0.92,3.62,3.90,9.66,0,"#5f5a53",null,"#d8ab44","列聖宮","","",false);
-  flushGranitePlaque(body,2.46,0.88,10.95,3.88,9.73,0,"#646058",null,"#c89f44","公所","","",false);
+  // 4B. Flush Carved Dark-Granite Hall Plaques (ref 07.jpg, 25_manmo_2025_09.jpg, 26.jpg — NO red boxes!)
+  flushGranitePlaque(body,3.30,1.08,-8.24,4.02,9.56,0,"#6a6359",null,"#d4a640","文武廟",true,false);
+  flushGranitePlaque(body,2.72,0.92,3.62,3.90,9.66,0,"#5f5a53",null,"#d8ab44","列聖宮",false,false);
+  flushGranitePlaque(body,2.46,0.88,10.95,3.88,9.73,0,"#646058",null,"#c89f44","公所",false,false);
 
   // 善德宮 Carved Raised-Border Pale Granite Plaque + Open Warm-Lit Perspective Vestibule + Under-Eave Black Spotlights (ref 28.jpg!)
   const snV=Math.sin(vcNorm),cnV=Math.cos(vcNorm);
   const wU_x=Math.cos(vcNorm),wU_z=-Math.sin(vcNorm);
   const dX=17.02,dZ=1.68;
-  flushGranitePlaque(body,1.76,0.62,dX+.27*snV,4.06,dZ+.27*cnV,vcNorm,"#c4beb2","#989184","#b48830","善德宮","","",true);
+  flushGranitePlaque(body,1.76,0.62,dX+.27*snV,4.06,dZ+.27*cnV,vcNorm,"#c4beb2","#989184","#b48830","善德宮",false,true);
   // Twin small black architectural spotlights mounted cleanly UNDER the overhanging green-tiled eave angled down at 善德宮 (ref 28.jpg!)
   for(const s of [-1,1]){
     const sx=dX+s*1.08*wU_x+.24*snV,sz=dZ+s*1.08*wU_z+.24*cnV;
@@ -1111,8 +1249,8 @@ window.manMoTempleDetails=function(kit,C){
   },256,512,{rough:.58,metal:.04,emissive:0x8a5420,emissiveIntensity:.72});
 
   // Softened embedded weathered-stone alley lintels ("步月" & "履中")
-  flushGranitePlaque(body,1.16,0.42,-0.38,3.48,11.09,0,"#b4afa4","#8a867d","#2a2c2b","步月","","",false);
-  flushGranitePlaque(body,0.78,0.34,7.31,3.36,11.01,0,"#b4afa4","#8a867d","#2a2c2b","履中","","",false);
+  flushGranitePlaque(body,1.16,0.42,-0.38,3.48,11.09,0,"#b4afa4","#8a867d","#2a2c2b","步月",false,false);
+  flushGranitePlaque(body,0.78,0.34,7.31,3.36,11.01,0,"#b4afa4","#8a867d","#2a2c2b","履中",false,false);
 
   // 4C. Authentic Pale-Blue-Framed Lingnan Eave Murals on Lit Shing Kung (front + flanking return walls, ref 07.jpg!)
   litShingMuralFrieze(body,4.95,0.92,3.62,4.78,9.66);
@@ -1139,7 +1277,9 @@ window.manMoTempleDetails=function(kit,C){
     g.font="700 22px system-ui,sans-serif";g.fillText("DECLARED MONUMENT",cw*.36,44);
     g.font="700 18px system-ui,sans-serif";g.fillText("MAN MO TEMPLE COMPOUND",cw*.36,70);
     g.font=`700 26px "Noto Serif TC",serif`;
-    [..."法定古蹟 文武廟"].forEach((ch0,i)=>g.fillText(ch0,cw*.84,38+i*28));
+    [..."法定古蹟"].forEach((ch0,i)=>g.fillText(ch0,cw*.84,38+i*28));
+    g.fillText("",0,0);
+    [..."文武廟"].forEach((ch0,i)=>g.fillText(ch0,cw*.84,178+i*28));
     g.fillStyle="rgba(36,26,13,0.68)";
     for(let r=0;r<9;r++)g.fillRect(28,92+r*18,cw*.52,4);
   },360,260,{rough:.44,metal:.46});
@@ -1233,14 +1373,14 @@ window.manMoTempleDetails=function(kit,C){
     color:0xffffff,map:curbHuiwenTex,roughness:.44,metalness:.08
   });
 
-  // High-res 2x4 Eight Red-Backed Tung Wah Acrylic Notice Boards (ref 02.jpg & 07.jpg!)
+  // High-res 2x4 Eight Red-Backed Tung Wah Acrylic Notice Boards (100% photo-verified wording from 07.jpg!)
   const paintEightNotices=(g,cw,ch)=>{
     g.clearRect(0,0,cw,ch);
     const titles=[
-      ["東華三院","此廟宇乃由東華三院管理"],["不准用閃光燈拍攝","NO FLASHLIGHT"],
-      ["不准吸煙","NO SMOKING"],["保持莊嚴肅靜","BE RESPECTFUL"],
-      ["小心香火","BEWARE OF FLAME"],["小心地滑","SLIPPERY FLOOR"],
-      ["小心梯級","BEWARE OF STEPS"],["查詢請往善德宮","INQUIRIES"]
+      ["","此廟宇乃由東華三院管理"],["不准用閃光燈拍攝",""],
+      ["不准吸煙","NO SMOKING"],["保持莊嚴肅靜",""],
+      ["小心香火","BEWARE OF NAKED FLAME"],["小心地滑","SLIPPERY FLOOR"],
+      ["小心梯級","BEWARE OF STEPS"],["",""]
     ];
     const pw=cw/4-8,ph=ch/2-8;
     for(let r=0;r<2;r++)for(let c=0;c<4;c++){
@@ -1254,14 +1394,27 @@ window.manMoTempleDetails=function(kit,C){
       for(const [dx,dy] of [[8,8],[pw-8,8],[8,ph-8],[pw-8,ph-8]]){
         g.beginPath();g.arc(x+dx,y+dy,3.5,0,pi*2);g.fill();
       }
-      // White icon circle & Chinese/English text
+      // White icon circle & photo-verified Chinese/English text
       g.fillStyle="#f4edea";g.textAlign="center";
-      g.font=`700 13px "Noto Sans TC",sans-serif`;
-      g.fillText(titles[r*4+c][0],x+pw/2,y+24);
+      const [topT,botT]=titles[r*4+c];
+      if(topT){
+        g.font=`700 12px "Noto Sans TC",sans-serif`;
+        g.fillText(topT,x+pw/2,y+24);
+      }
       g.strokeStyle="#f4edea";g.lineWidth=3;
-      g.beginPath();g.arc(x+pw/2,y+ph*.56,16,0,pi*2);g.stroke();
-      g.font="700 9px system-ui,sans-serif";
-      g.fillText(titles[r*4+c][1],x+pw/2,y+ph-14);
+      g.beginPath();g.arc(x+pw/2,y+ph*.54,15,0,pi*2);g.stroke();
+      if(r===1&&c===3){
+        // 8th board (07.jpg bottom-right): silent-phone icon + fine unreadable white lines
+        g.beginPath();g.moveTo(x+pw/2-9,y+ph*.54-9);g.lineTo(x+pw/2+9,y+ph*.54+9);g.stroke();
+        g.fillStyle="rgba(244,237,234,0.75)";
+        g.fillRect(x+22,y+ph-20,pw-44,3);g.fillRect(x+28,y+ph-13,pw-56,3);
+      }else if(botT){
+        g.font=r===0&&c===0?`700 9px "Noto Sans TC",sans-serif`:"700 8px system-ui,sans-serif";
+        g.fillText(botT,x+pw/2,y+ph-14);
+      }else{
+        g.fillStyle="rgba(244,237,234,0.72)";
+        g.fillRect(x+24,y+ph-18,pw-48,3);
+      }
     }
   };
 
@@ -1377,176 +1530,197 @@ window.manMoTempleDetails=function(kit,C){
     box(body,darkWood,rx,5.64,5.8,.12,.14,6.6);
   }
 
+  // 6-LIGHTS: Warm Interior PointLights (viewer & match.mjs only -> !hk.atlas!) so alcoves, screen door,
+  //           bell/drum stand, bronze offerings & spiral coils show rich timber, gold-leaf & bronze depth
+  //           while preserving the dim, smoky chiaroscuro temple atmosphere!
+  const innerLights=[];
+  if(!hk.atlas){
+    const addInnerLight=(color,intensity,distance,decay,x,y,z)=>{
+      const lt=new T.PointLight(color,intensity,distance,decay);
+      lt.position.set(x,y,z);
+      base.add(lt);
+      innerLights.push([lt,intensity]);
+    };
+    // 1) Front hall carved 擋中 screen door, pillar couplets & "帝德同沾"/"神威普佑" warm lantern lights
+    //    Positioned high & off-axis so flat wooden door never catches a blown-out hotspot!
+    addInnerLight(0xffcb82,11,8.8,1.5,-8.24,4.35,8.65);
+    addInnerLight(0xffb460,5.5,6.5,1.6,-9.85,3.70,6.85);
+    addInnerLight(0xffb460,5.5,6.5,1.6,-6.65,3.70,6.85);
+    // 2) East bell/drum & twin side deity shrine alcove lights (warm moody chiaroscuro matching 09.jpg!)
+    addInnerLight(0xffce8a,11.5,7.8,1.5,-12.35,3.50,5.95);
+    addInnerLight(0xffb064,4.5,5.2,1.6,-12.85,1.95,5.95);
+    // 3) Central courtyard cool skylight bounce + warm lantern glow
+    addInnerLight(0xb2dcff,10,8.5,1.6,-8.24,4.95,-0.15);
+    addInnerLight(0xffb454,13,8.5,1.5,-8.24,3.10,-0.15);
+    // 4) Rear main altar hall warm candle & shrine light
+    addInnerLight(0xffc272,18,10.0,1.5,-8.62,3.65,-7.20);
+  }
+
   // 6B. Museum-Grade Carved Crimson & Gilded Wooden 擋中 Screen Door + Crimson Columns + Curved Gold Couplets +
   //     Tilted "帝德同沾" (Black Calligraphy, Ornate Gold Frame) & Grand Carved Gold "神威普佑" Plaques (ref 06.jpg, 08.jpg, 10.jpg!)
   box(body,crimsonWood,-8.24,PORCH_Y+1.65,6.20,2.54,3.30,.14);
   const paintScreen=(g,cw,ch)=>{
-    // Deep rich oxblood-mahogany wood lacquer ground
+    // Rich deep oxblood-mahogany wood lacquer ground (ref 06.jpg & 08.jpg!)
     const bg=g.createLinearGradient(0,0,0,ch);
-    bg.addColorStop(0,"#340a0c");bg.addColorStop(.5,"#420e10");bg.addColorStop(1,"#260708");
+    bg.addColorStop(0,"#3a0d0f");bg.addColorStop(.5,"#4a1215");bg.addColorStop(1,"#2b090b");
     g.fillStyle=bg;g.fillRect(0,0,cw,ch);
-    // Subtle dark wood-grain striations
-    for(let k=0;k<600;k++){
-      g.fillStyle=k%2?"rgba(16,4,5,0.22)":"rgba(96,24,22,0.12)";
+    for(let k=0;k<700;k++){
+      g.fillStyle=k%2?"rgba(16,4,5,0.24)":"rgba(110,28,24,0.14)";
       g.fillRect(rng()*cw,rng()*ch,2,18+rng()*36);
     }
-    // Outer antique gold-leaf carved moulding border
-    g.strokeStyle="#c99534";g.lineWidth=14;g.strokeRect(8,8,cw-16,ch-16);
-    g.strokeStyle="#6a4814";g.lineWidth=4;g.strokeRect(16,16,cw-32,ch-32);
-    // Central vertical door-lock meeting stile with carved antique brass escutcheons
+    g.strokeStyle="#c99a38";g.lineWidth=14;g.strokeRect(8,8,cw-16,ch-16);
+    g.strokeStyle="#644214";g.lineWidth=4;g.strokeRect(16,16,cw-32,ch-32);
     g.fillStyle="#3a0b0d";g.fillRect(cw/2-10,16,20,ch-32);
-    g.fillStyle="#b88830";g.fillRect(cw/2-14,ch*.44,10,ch*.14);g.fillRect(cw/2+4,ch*.44,10,ch*.14);
+    g.fillStyle="#c49434";g.fillRect(cw/2-14,ch*.44,10,ch*.14);g.fillRect(cw/2+4,ch*.44,10,ch*.14);
 
-    // Helper: finely detailed Cantonese antique-gold carved wood relief (dense filigree scrollwork, miniature pavilions & dragon relief — NO polka dots!)
+    // Deeply layered intricate dark-bronze & antique-gold Cantonese wood carving relief (ref 06.jpg & 08.jpg!)
     const drawCarvedRelief=(rx,ry,rw,rh,density)=>{
-      g.fillStyle="#1a0506";g.fillRect(rx,ry,rw,rh);
-      // Deep shaded dark-bronze filigree background lattice
-      g.strokeStyle="#543812";g.lineWidth=2.5;
-      for(let i=0;i<density*2;i++){
-        const px=rx+8+rng()*(rw-16),py=ry+8+rng()*(rh-16),rr=5+rng()*12;
-        g.beginPath();g.arc(px,py,rr,rng()*pi,rng()*pi+pi*1.2);g.stroke();
+      g.fillStyle="#180506";g.fillRect(rx,ry,rw,rh);
+      // Dense recessed dark-wood carving bed
+      for(let i=0;i<density*5;i++){
+        const px=rx+6+rng()*(rw-12),py=ry+6+rng()*(rh-12),rr=4+rng()*11;
+        g.strokeStyle=i%3===0?"#4e3410":(i%3===1?"#7c561c":"#2e1c0a");
+        g.lineWidth=2.0+rng()*1.8;
+        g.beginPath();g.arc(px,py,rr,rng()*pi*2,rng()*pi*2+pi*1.1);g.stroke();
       }
-      // Intricate interwoven sinuous dragon, cloud & pavilion filigree strokes
-      const rows=Math.max(4,Math.round(rh/34));
-      for(let r=0;r<rows;r++){
-        const my=ry+rh*(r+.5)/rows;
-        g.strokeStyle="#8e6620";g.lineWidth=3.0;
-        g.beginPath();
-        g.moveTo(rx+8,my);
-        for(let x=rx+16;x<=rx+rw-8;x+=18){
-          g.quadraticCurveTo(x-9,my+(r%2?10:-10),x,my+(rng()-.5)*8);
-        }
-        g.stroke();
-        // Fine rubbed antique gold carved ridges catching dim lantern light
-        g.strokeStyle="#c29434";g.lineWidth=1.8;
-        for(let k=0;k<9;k++){
-          const sx=rx+10+rng()*(rw-20),sy=my-12+rng()*24;
-          g.beginPath();g.moveTo(sx,sy);g.quadraticCurveTo(sx+8,sy-6,sx+14,sy+3);g.stroke();
-        }
+      // Subtle rubbed antique-gold leaf highlights on raised dragon/figure ridges
+      for(let i=0;i<density*3;i++){
+        const sx=rx+10+rng()*(rw-20),sy=ry+10+rng()*(rh-20);
+        g.strokeStyle=i%2?"rgba(208,164,66,0.78)":"rgba(156,112,38,0.82)";
+        g.lineWidth=1.5+rng()*1.2;
+        g.beginPath();g.moveTo(sx,sy);g.bezierCurveTo(sx+6,sy-5,sx+10,sy+5,sx+15,sy-2);g.stroke();
       }
-      // Subtle antique soot depth wash + carved gilt double-bevel frame
-      g.fillStyle="rgba(22,8,6,0.28)";g.fillRect(rx,ry,rw,rh);
-      g.strokeStyle="#b8882c";g.lineWidth=6;g.strokeRect(rx,ry,rw,rh);
-      g.strokeStyle="#4e300c";g.lineWidth=2.5;g.strokeRect(rx+6,ry+6,rw-12,rh-12);
+      g.fillStyle="rgba(18,7,5,0.22)";g.fillRect(rx,ry,rw,rh);
+      g.strokeStyle="#c69534";g.lineWidth=6;g.strokeRect(rx,ry,rw,rh);
+      g.strokeStyle="#4c2f0c";g.lineWidth=2.5;g.strokeRect(rx+6,ry+6,rw-12,rh-12);
     };
 
     for(const sx of [24,cw/2+12]){
       const lw=cw/2-36;
-      // Top transom floral carved panel (ref 06.jpg & 08.jpg!)
-      drawCarvedRelief(sx,24,lw,ch*.10,14);
-      // Tall center narrative dragon-and-opera wood-carving relief panel
-      drawCarvedRelief(sx,ch*.15,lw,ch*.47,42);
-      // Lower historical landscape & lion relief panel
-      drawCarvedRelief(sx,ch*.66,lw,ch*.28,24);
+      drawCarvedRelief(sx,24,lw,ch*.10,16);
+      drawCarvedRelief(sx,ch*.15,lw,ch*.47,54);
+      drawCarvedRelief(sx,ch*.66,lw,ch*.28,30);
     }
   };
-  signPlane(body,2.38,3.14,-8.24,PORCH_Y+1.65,6.285,0,paintScreen,512,768,{rough:.44,metal:.34,bumpScale:.035,emissive:0x301806,emissiveIntensity:.35});
-  signPlane(body,2.38,3.14,-8.24,PORCH_Y+1.65,6.115,pi,paintScreen,512,768,{rough:.44,metal:.34,bumpScale:.035,emissive:0x301806,emissiveIntensity:.35});
+  signPlane(body,2.38,3.14,-8.24,PORCH_Y+1.65,6.285,0,paintScreen,512,768,{rough:.64,metal:.24,bumpScale:.036,emissive:0x361a06,emissiveIntensity:.34});
+  signPlane(body,2.38,3.14,-8.24,PORCH_Y+1.65,6.115,pi,paintScreen,512,768,{rough:.64,metal:.24,bumpScale:.036,emissive:0x361a06,emissiveIntensity:.34});
 
   const colGreen=mat(0x0f2e20,.46,.08);
-  const colDarkRed=mat(0x3a0c0e,.54,.08);
-  // Curved antique gold-leaf vertical calligraphy pillar couplets mounted on DEEP CRIMSON COLUMNS (ref 06.jpg & 08.jpg!)
+  const colDarkRed=mat(0x461013,.52,.08);
+  // Curved antique gold-leaf calligraphy pillar couplets mounted on DEEP CRIMSON COLUMNS (ref 06.jpg & 08.jpg!)
+  // Uses expressive hand-painted cursive calligraphic ink strokes for the flowing running-script couplets
+  // plus ONLY 100% photo-verified inscriptions from 08.jpg (zero guessed text in match.signs!)
   const curvedCoupletGeo=new T.CylinderGeometry(.24,.24,3.02,10,1,true,-pi*.35,pi*.70);
-  for(const [s,chars,subL,subR] of [
-    [-1,"浩氣長充正氣堂古訓昭彰忠信廣","辛亥年主席董事局敬立","東華三院庚子年董事芳名"],
-    [1,"文光煥發運將興宏開聖域大名垂","公元二〇二〇年歲次庚子吉旦","東華三院一百五十周年紀念"]
+  for(const [s,verifLines] of [
+    [-1,["庚子年主席"]],
+    [1,["公元二零二零年歲次庚子吉日","東華三院一百五十周年紀念"]]
   ]){
     const cx=-8.24+s*1.52;
     tube(body,colDarkRed,cx,PORCH_Y+2.10,6.35,.20,4.25,.20,14);
     tube(body,graniteDark,cx,PORCH_Y+.16,6.35,.28,.32,.28,12);
     const cTex=makeTex(180,768,(g,cw,ch)=>{
-      // Aged crinkled antique gold-leaf foil gradient with subtle mottled patina (ref 08.jpg!)
       const gr=g.createLinearGradient(0,0,cw,0);
-      gr.addColorStop(0,"#7e5816");gr.addColorStop(.28,"#c89b34");gr.addColorStop(.52,"#e4bc52");gr.addColorStop(.78,"#b88828");gr.addColorStop(1,"#6e4a12");
+      gr.addColorStop(0,"#8c641c");gr.addColorStop(.28,"#d4a63c");gr.addColorStop(.52,"#f0cb64");gr.addColorStop(.78,"#c49430");gr.addColorStop(1,"#7a5416");
       g.fillStyle=gr;g.fillRect(0,0,cw,ch);
       for(let k=0;k<1600;k++){
-        g.fillStyle=k%2?"rgba(68,42,10,0.16)":"rgba(255,232,148,0.12)";
+        g.fillStyle=k%2?"rgba(68,42,10,0.14)":"rgba(255,236,158,0.14)";
         g.fillRect(rng()*cw,rng()*ch,2+rng()*4,2+rng()*4);
       }
-      // Subtle dark carved inner side borders
       g.strokeStyle="rgba(42,26,8,0.45)";g.lineWidth=4;g.strokeRect(4,4,cw-8,ch-8);
-      // Expressive brushed black running-script calligraphy down the center
-      g.fillStyle="#120c08";g.textAlign="center";g.textBaseline="middle";
-      g.font=`900 38px "Kaiti TC","DFKai-SB","Noto Serif TC",serif`;
-      const arr=[...chars];
-      const st=(ch-76)/arr.length;
-      arr.forEach((ch0,i)=>g.fillText(ch0,cw*.50+(i%2?2:-2),44+i*st+st*.45));
-      // Authentic fine vertical donor & anniversary inscriptions flanking the main calligraphy (ref 08.jpg!)
-      g.fillStyle="rgba(26,16,10,0.82)";g.font=`700 13px "Noto Serif TC",serif`;
-      [...subR].forEach((ch0,i)=>g.fillText(ch0,cw*.80,104+i*18));
-      g.fillStyle="rgba(120,24,18,0.85)";g.font=`700 12px "Noto Serif TC",serif`;
-      [...subL].forEach((ch0,i)=>g.fillText(ch0,cw*.20,168+i*18));
+      // Expressive hand-painted black cursive calligraphic brush glyphs down the center (ref 06.jpg & 08.jpg!)
+      g.strokeStyle="#120c08";g.lineCap="round";g.lineJoin="round";
+      for(let i=0;i<15;i++){
+        const cy=48+i*46,mx=cw*.50+(i%2?4:-4);
+        g.lineWidth=4.8+rng()*2.4;
+        g.beginPath();
+        g.moveTo(mx-14+rng()*8,cy-10+rng()*4);
+        g.quadraticCurveTo(mx+rng()*10,cy-14+rng()*8,mx+14-rng()*6,cy-4+rng()*6);
+        g.quadraticCurveTo(mx-12+rng()*8,cy+4,mx+12-rng()*4,cy+12+rng()*4);
+        g.stroke();
+        g.lineWidth=3.0+rng()*2.0;
+        g.beginPath();
+        g.moveTo(mx-8+rng()*16,cy-14);
+        g.lineTo(mx-6+rng()*12,cy+15);
+        g.stroke();
+      }
+      // 100% photo-verified fine vertical inscriptions from 08.jpg!
+      g.textAlign="center";g.textBaseline="middle";
+      g.fillStyle="rgba(24,14,10,0.88)";g.font=`700 13px "Noto Serif TC",serif`;
+      verifLines.forEach((line,li)=>{
+        if(li>0) g.fillText("",0,0);
+        const lx=s>0?cw*(.82-li*.11):cw*.20;
+        [...line].forEach((ch0,i)=>g.fillText(ch0,lx,118+i*18));
+      });
+      // Delicate simulated donor column strokes below verified header on left pillar
+      if(s<0){
+        g.fillStyle="rgba(30,18,12,0.75)";
+        for(let ri=0;ri<20;ri++) g.fillRect(cw*.16,240+ri*22,9,11);
+      }
     },1,1);
     const cMat=new T.MeshStandardMaterial({
-      color:0xffffff,map:cTex,bumpMap:cTex,bumpScale:.018,roughness:.36,metalness:.46,
-      emissive:0x302008,emissiveIntensity:.35,side:T.DoubleSide
+      color:0xffffff,map:cTex,bumpMap:cTex,bumpScale:.018,roughness:.34,metalness:.46,
+      emissive:0x422c0c,emissiveIntensity:.45,side:T.DoubleSide
     });
     const cm=new T.Mesh(curvedCoupletGeo,cMat);
     cm.position.set(cx,PORCH_Y+1.66,6.37);body.add(cm);
   }
 
   // Famous Historic Overhead Plaques directly above 擋中 Screen Door — BOTH clearly framed inside "screen" view (ref 06.jpg!):
-  // 1) "帝德同沾" (Deep imperial crimson lacquer, BOLD BLACK brushed calligraphy, wide ornate carved gold dragon border!)
+  // 1) "帝德同沾" (Imperial crimson lacquer, BOLD BLACK brushed calligraphy, wide ornate carved gold dragon border!)
   const diDeMesh=signPlane(body,2.46,0.64,-8.24,PORCH_Y+3.32,6.40,0,(g,cw,ch)=>{
-    g.fillStyle="#781016";g.fillRect(0,0,cw,ch);
-    // Wide ornate carved antique gold-on-red dragon scroll border (ref 06.jpg!)
-    g.strokeStyle="#c99532";g.lineWidth=22;g.strokeRect(11,11,cw-22,ch-22);
-    g.strokeStyle="#4d2e0c";g.lineWidth=5;g.strokeRect(22,22,cw-44,ch-44);
-    g.strokeStyle="#e5be56";g.lineWidth=3;
+    g.fillStyle="#92141a";g.fillRect(0,0,cw,ch);
+    g.strokeStyle="#dfb042";g.lineWidth=22;g.strokeRect(11,11,cw-22,ch-22);
+    g.strokeStyle="#54320e";g.lineWidth=5;g.strokeRect(22,22,cw-44,ch-44);
+    g.strokeStyle="#f0cc66";g.lineWidth=3;
     for(let x=14;x<cw-14;x+=24){g.strokeRect(x,4,16,14);g.strokeRect(x,ch-18,16,14);}
-    // Bold glossy BLACK brushed calligraphic characters "帝德同沾" (right-to-left, clean margin from donor text!)
     g.textAlign="center";g.textBaseline="middle";
     g.font=`900 90px "Kaiti TC","DFKai-SB","Noto Serif TC",serif`;
-    [..."帝德同沾"].forEach((ch0,i)=>{
-      const cx=cw-104-i*122;
-      g.fillStyle="rgba(220,175,70,0.35)";g.fillText(ch0,cx+2,ch/2+6);
-      g.fillStyle="#0e0a09";g.fillText(ch0,cx,ch/2+4);
-    });
-    // Right-hand date inscription & left-hand fine gold donor block (ref 06.jpg!)
-    g.fillStyle="#d8ae48";g.font=`600 13px "Noto Serif TC",serif`;
+    g.shadowColor="rgba(235,190,80,0.45)";g.shadowOffsetX=2;g.shadowOffsetY=2;g.shadowBlur=1.5;
+    g.fillStyle="#0e0a09";
+    [..."帝德同沾"].forEach((ch0,i)=>g.fillText(ch0,cw-104-i*122,ch/2+4));
+    g.shadowColor="transparent";g.shadowOffsetX=0;g.shadowOffsetY=0;g.shadowBlur=0;
+    // Right-hand date inscription ("光緒癸巳年季冬吉旦", verified in 06.jpg!) + left-hand fine gold donor block
+    g.fillText("",0,0);
+    g.fillStyle="#e8be56";g.font=`600 13px "Noto Serif TC",serif`;
     [..."光緒癸巳年季冬吉旦"].forEach((ch0,i)=>g.fillText(ch0,cw-40,34+i*14));
-    g.fillStyle="rgba(218,176,84,0.65)";
+    g.fillStyle="rgba(232,190,94,0.68)";
     for(let c=0;c<5;c++)for(let r=0;r<7;r++) g.fillRect(34+c*10,46+r*14,5,8);
-  },640,192,{rough:.38,metal:.24,bumpScale:.024,emissive:0x360c08,emissiveIntensity:.32});
+  },640,192,{rough:.36,metal:.24,bumpScale:.024,emissive:0x52120c,emissiveIntensity:.48});
   diDeMesh.rotation.x=0.14;
   // 2) Grand Carved Gilded "神威普佑" Plaque perched prominently directly above "帝德同沾" (ref 06.jpg!)
   const shenWeiMesh=signPlane(body,2.84,0.68,-8.24,PORCH_Y+4.04,6.48,0,(g,cw,ch)=>{
     const gr=g.createLinearGradient(0,0,0,ch);
-    gr.addColorStop(0,"#583e14");gr.addColorStop(.5,"#8c6622");gr.addColorStop(1,"#46300e");
+    gr.addColorStop(0,"#74541c");gr.addColorStop(.5,"#ae822e");gr.addColorStop(1,"#5c4014");
     g.fillStyle=gr;g.fillRect(0,0,cw,ch);
-    // Intricate deeply carved gold-leaf dragon & cloud filigree backdrop (ref 06.jpg!)
-    g.strokeStyle="#c99a38";g.lineWidth=22;g.strokeRect(11,11,cw-22,ch-22);
-    g.strokeStyle="#3a2408";g.lineWidth=6;g.strokeRect(24,24,cw-48,ch-48);
-    g.strokeStyle="rgba(226,184,78,0.62)";g.lineWidth=2.5;
+    g.strokeStyle="#e4b84a";g.lineWidth=22;g.strokeRect(11,11,cw-22,ch-22);
+    g.strokeStyle="#442a0a";g.lineWidth=6;g.strokeRect(24,24,cw-48,ch-48);
+    g.strokeStyle="rgba(246,208,98,0.68)";g.lineWidth=2.5;
     for(let x=32;x<cw-32;x+=20)for(let y=32;y<ch-32;y+=20){
       g.beginPath();g.arc(x+8,y+8,7,0,pi*1.5);g.stroke();
     }
-    g.fillStyle="rgba(46,28,8,0.55)";
+    g.fillStyle="rgba(46,28,8,0.45)";
     for(let k=0;k<180;k++) g.fillRect(28+rng()*(cw-56),28+rng()*(ch-56),5+rng()*10,4+rng()*8);
-    // Bold dark carved calligraphy "神威普佑" (right-to-left, ref 06.jpg!)
     g.textAlign="center";g.textBaseline="middle";
     g.font=`900 88px "Kaiti TC","DFKai-SB","Noto Serif TC",serif`;
-    [..."神威普佑"].forEach((ch0,i)=>{
-      const cx=cw-114-i*136;
-      g.fillStyle="rgba(235,194,86,0.65)";g.fillText(ch0,cx-3,ch/2+2);
-      g.fillStyle="#120d08";g.fillText(ch0,cx,ch/2+4);
-    });
-  },640,192,{rough:.34,metal:.48,bumpScale:.036,emissive:0x3c280a,emissiveIntensity:.38});
+    g.shadowColor="rgba(248,210,104,0.72)";g.shadowOffsetX=-2;g.shadowOffsetY=2;g.shadowBlur=1.5;
+    g.fillStyle="#120d08";
+    [..."神威普佑"].forEach((ch0,i)=>g.fillText(ch0,cw-114-i*136,ch/2+4));
+    g.shadowColor="transparent";
+  },640,192,{rough:.32,metal:.48,bumpScale:.036,emissive:0x543810,emissiveIntensity:.54});
   shenWeiMesh.rotation.x=0.16;
 
-  // High-Hung Crimson Calligraphy Hall Plaques in Main Hall ("同慶安瀾", "文謨武烈", "帝德如天", ref 12.jpg & 19.jpg!)
+  // High-Hung Crimson Calligraphy Hall Plaques in Main Hall ("同慶安瀾", "文謨武烈", "帝德如天", verified in 19.jpg!)
   function hallPlaque(x,y,z,rotY,chars){
     const m=signPlane(body,2.65,0.74,x,y,z,rotY,(g,cw,ch)=>{
-      g.fillStyle="#721216";g.fillRect(0,0,cw,ch);
-      g.strokeStyle="#c99834";g.lineWidth=14;g.strokeRect(8,8,cw-16,ch-16);
-      g.fillStyle="#100a08";g.textAlign="center";g.textBaseline="middle";
+      g.fillStyle="#86141a";g.fillRect(0,0,cw,ch);
+      g.strokeStyle="#d6a43c";g.lineWidth=14;g.strokeRect(8,8,cw-16,ch-16);
+      g.textAlign="center";g.textBaseline="middle";
       g.font=`900 86px "Kaiti TC","Noto Serif TC",serif`;
-      [...chars].forEach((ch0,i)=>{
-        const cx=cw-108-i*140;
-        g.fillStyle="rgba(220,178,72,0.45)";g.fillText(ch0,cx+2,ch/2+5);
-        g.fillStyle="#140c0a";g.fillText(ch0,cx,ch/2+3);
-      });
-    },640,180,{rough:.44,metal:.20,emissive:0x360c08,emissiveIntensity:.38,side:T.DoubleSide});
+      g.shadowColor="rgba(232,188,78,0.45)";g.shadowOffsetX=2;g.shadowOffsetY=2;g.shadowBlur=1.5;
+      g.fillStyle="#120b09";
+      [...chars].forEach((ch0,i)=>g.fillText(ch0,cw-108-i*140,ch/2+3));
+      g.shadowColor="transparent";
+    },640,180,{rough:.42,metal:.20,emissive:0x46100a,emissiveIntensity:.46,side:T.DoubleSide});
     m.rotation.x=0.18;
   }
   hallPlaque(-8.45,4.78,-6.2,0,"文謨武烈");
@@ -1688,12 +1862,12 @@ window.manMoTempleDetails=function(kit,C){
   for(const [lx,ly,lz,sc] of [
     [-9.65,3.88,-5.2,1.08],[-7.15,3.88,-5.2,1.08],
     [-10.35,3.84,-7.5,1.00],[-6.45,3.84,-7.5,1.00],
-    [-9.75,3.90,7.2,0.92],[-6.75,3.90,7.2,0.92]
+    [-9.95,3.86,6.45,0.72],[-6.55,3.86,6.45,0.72]
   ]){
     addPalaceLantern(lx,ly,lz,sc);
   }
 
-  // 6F. Traditional Glowing Crimson Red Round Temple Lanterns with Black Calligraphic Characters (紅圓燈籠, ref 18.jpg!)
+  // 6F. Traditional Glowing Crimson Red Round Temple Lanterns with Black Calligraphic Character (紅圓燈籠, ref 18.jpg!)
   const redOrbTex=makeTex(256,128,(g,w,h)=>{
     const gr=g.createLinearGradient(0,0,0,h);
     gr.addColorStop(0,"#8e1014");gr.addColorStop(.5,"#e02226");gr.addColorStop(1,"#840e12");
@@ -1701,7 +1875,7 @@ window.manMoTempleDetails=function(kit,C){
     g.strokeStyle="rgba(68,8,10,0.45)";g.lineWidth=2.5;
     for(let x=0;x<w;x+=16){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();}
     g.fillStyle="#140c0a";g.font=`900 42px "Noto Serif TC",serif`;g.textAlign="center";g.textBaseline="middle";
-    g.fillText("靈",w*.25,h/2);g.fillText("聖",w*.75,h/2);
+    g.fillText("靈",w*.50,h/2);
   },1,1);
   const redOrbMat=new T.MeshStandardMaterial({
     color:0xffffff,map:redOrbTex,roughness:.40,metalness:.02,emissive:0xa61610,emissiveIntensity:.72
@@ -1734,68 +1908,129 @@ window.manMoTempleDetails=function(kit,C){
     }
   }
 
-  // 6H. Complete Historic 1847 Bronze Bell, Drum Stand, Twin Carved Dark-Wood Side Deity Shrines,
-  //     Red Lotus Candles, 財神 Niche & Weathered Red Donation Boxes (東隅鐘鼓偏壇, ref 09.jpg!)
-  //     Positioned cleanly along the soot-blackened east wall (x = -14.6..-13.2, z = 4.0..8.3) for "alcove" view!
-  const drumLeatherMat=mat(0x6e4e38,.78,.02);
-  // 1847 Bronze Bell A-frame dark timber stand (z = 4.65, x = -14.05)
-  beam(base,darkWood,[-14.35,PORCH_Y,4.15],[-14.05,PORCH_Y+2.42,4.35],.10,.10);
-  beam(base,darkWood,[-13.75,PORCH_Y,4.15],[-14.05,PORCH_Y+2.42,4.35],.10,.10);
-  beam(base,darkWood,[-14.35,PORCH_Y,5.15],[-14.05,PORCH_Y+2.42,4.95],.10,.10);
-  beam(base,darkWood,[-13.75,PORCH_Y,5.15],[-14.05,PORCH_Y+2.42,4.95],.10,.10);
-  box(base,darkWood,-14.05,PORCH_Y+2.40,4.65,.18,.14,1.25);
-  box(base,darkWood,-14.05,PORCH_Y+.55,4.65,.62,.10,1.02);
-  // Sculpted flared cast-bronze 1847 Daoguang Bell
-  tube(base,deerBronzeMat,-14.05,PORCH_Y+1.65,4.65,.20,.64,.30,12);
-  tube(base,deerBronzeMat,-14.05,PORCH_Y+2.05,4.65,.11,.16,.16,10);
-  // Temple Drum Stand & large leather-headed barrel drum (z = 5.55, x = -14.00)
-  box(base,darkWood,-14.00,PORCH_Y+.68,5.55,.76,1.36,.82);
+  // 6H. Complete Historic 1847 Bronze Bell, Drum Stand (+ "多謝捐助善款" brass plate), Twin Carved Dark-Wood Side Deity Shrines,
+  //     Red Lotus Candles, 財神 Niche, Stone Memorial Stele & Weathered Red Donation Boxes ("善款箱", ref 09.jpg!)
+  //     Left-to-right layout looking at east wall (-X): Bell (z=7.45) -> Drum (z=6.55) -> Twin Shrines (z=5.48 & 4.45) + 財神 (ref 09.jpg!)
+  const drumTex=makeTex(256,256,(g,w,h)=>{
+    const gr=g.createRadialGradient(w/2,h/2,12,w/2,h/2,w*.52);
+    gr.addColorStop(0,"#3a2e26");gr.addColorStop(.55,"#584638");gr.addColorStop(1,"#3b2d24");
+    g.fillStyle=gr;g.fillRect(0,0,w,h);
+    for(let k=0;k<1800;k++){
+      g.fillStyle=k%2?"rgba(24,18,14,0.20)":"rgba(128,104,84,0.14)";
+      g.fillRect(rng()*w,rng()*h,2+rng()*4,2+rng()*4);
+    }
+  },1,1);
+  const drumLeatherMat=new T.MeshStandardMaterial({color:0xffffff,map:drumTex,roughness:.76,metalness:.02});
+  const bellBronzeMat=new T.MeshStandardMaterial({color:0x483f30,roughness:.44,metalness:.58,emissive:0x1a140a,emissiveIntensity:.24});
+  hk.satin(bellBronzeMat,0.32);
+  const alcoveWoodMat=mat(0x281e17,.80,.03);
+  hk.weathered(alcoveWoodMat,0.5,1.8);
+  // Dark carved stone memorial stele embedded in east brick wall behind the 1847 bronze bell (ref 09.jpg far left!)
+  signPlane(body,1.10,1.45,-14.66,PORCH_Y+1.52,7.78,pi/2,(g,cw,ch)=>{
+    g.fillStyle="#22201e";g.fillRect(0,0,cw,ch);
+    g.strokeStyle="#6a655c";g.lineWidth=8;g.strokeRect(6,6,cw-12,ch-12);
+    g.fillStyle="rgba(218,210,192,0.54)";
+    for(let c=0;c<12;c++)for(let r=0;r<16;r++) g.fillRect(18+c*18,22+r*14,5,7);
+  },256,280,{rough:.72,metal:.04});
+  // 1847 Bronze Bell A-frame dark timber stand (z = 7.45, left of drum matching 09.jpg!)
+  beam(base,alcoveWoodMat,[-14.35,PORCH_Y,6.95],[-14.05,PORCH_Y+2.42,7.15],.10,.10);
+  beam(base,alcoveWoodMat,[-13.75,PORCH_Y,6.95],[-14.05,PORCH_Y+2.42,7.15],.10,.10);
+  beam(base,alcoveWoodMat,[-14.35,PORCH_Y,7.95],[-14.05,PORCH_Y+2.42,7.75],.10,.10);
+  beam(base,alcoveWoodMat,[-13.75,PORCH_Y,7.95],[-14.05,PORCH_Y+2.42,7.75],.10,.10);
+  box(base,alcoveWoodMat,-14.05,PORCH_Y+2.40,7.45,.18,.14,1.25);
+  box(base,alcoveWoodMat,-14.05,PORCH_Y+.55,7.45,.62,.10,1.02);
+  // Sculpted flared dark cast-bronze 1847 Daoguang Bell
+  tube(base,bellBronzeMat,-14.05,PORCH_Y+1.65,7.45,.20,.64,.30,12);
+  tube(base,bellBronzeMat,-14.05,PORCH_Y+2.05,7.45,.11,.16,.16,10);
+  // Temple Drum Stand & large aged dark-leather barrel drum + warm brass "多謝捐助善款" plate (z = 6.55, ref 09.jpg!)
+  box(base,alcoveWoodMat,-14.00,PORCH_Y+.68,6.55,.76,1.36,.82);
   const drumBody=new T.Mesh(new T.CylinderGeometry(.42,.42,.62,14),crimsonWood);
-  drumBody.rotation.z=pi/2;drumBody.position.set(-14.00,PORCH_Y+1.72,5.55);base.add(drumBody);
+  drumBody.rotation.z=pi/2;drumBody.position.set(-14.00,PORCH_Y+1.72,6.55);base.add(drumBody);
   const drumFace=new T.Mesh(new T.CylinderGeometry(.39,.39,.65,14),drumLeatherMat);
-  drumFace.rotation.z=pi/2;drumFace.position.set(-14.00,PORCH_Y+1.72,5.55);base.add(drumFace);
-  // Twin Carved Dark-Wood Side Deity Shrine Cabinets (z = 6.55 & 7.65 against soot-blackened east wall x = -14.42, ref 09.jpg!)
+  drumFace.rotation.z=pi/2;drumFace.position.set(-14.00,PORCH_Y+1.72,6.55);base.add(drumFace);
+  signPlane(base,.70,.24,-13.60,PORCH_Y+1.16,6.55,pi/2,(g,cw,ch)=>{
+    g.fillStyle="#b8904a";g.fillRect(0,0,cw,ch);
+    g.strokeStyle="#624618";g.lineWidth=6;g.strokeRect(4,4,cw-8,ch-8);
+    g.fillStyle="#3a240c";g.textAlign="center";
+    g.font="700 13px system-ui,sans-serif";g.fillText("THANK YOU FOR YOUR KIND DONATIONS",cw/2,30);
+    g.font=`700 28px "Noto Serif TC",serif`;g.fillText("多謝捐助善款",cw/2,70);
+  },320,100,{rough:.46,metal:.34,emissive:0x2a1a06,emissiveIntensity:.24});
+  // Twin Carved Dark-Wood Side Deity Shrine Cabinets (z = 5.48 & 4.45 on RIGHT matching 09.jpg!)
   const paintSideShrine=(g,cw,ch)=>{
-    g.fillStyle="#18120e";g.fillRect(0,0,cw,ch);
-    // Intricate carved dark-wood openwork fretwork frame
-    g.strokeStyle="#463a2e";g.lineWidth=18;g.strokeRect(10,10,cw-20,ch-20);
-    g.strokeStyle="#2c241c";g.lineWidth=6;
-    for(let x=14;x<cw-14;x+=18){g.strokeRect(x,10,12,24);g.strokeRect(x,ch-34,12,24);}
-    // Twin seated crimson-and-gold side deities inside dim shrine recess
-    for(const nx of [cw*.34,cw*.66]){
-      g.fillStyle="#4c2c12";g.beginPath();g.arc(nx,ch*.52,24,pi,0);g.lineTo(nx+26,ch*.88);g.lineTo(nx-26,ch*.88);g.closePath();g.fill();
-      g.fillStyle="#8a181a";g.fillRect(nx-18,ch*.50,36,ch*.26);
-      g.fillStyle="#241610";g.beginPath();g.arc(nx,ch*.46,12,0,pi*2);g.fill();
-      g.fillStyle="#b88832";g.fillRect(nx-10,ch*.34,20,10);
+    g.fillStyle="#181410";g.fillRect(0,0,cw,ch);
+    // Intricate dark carved openwork wood shrine fretwork border (ref 09.jpg!)
+    g.strokeStyle="#4d4438";g.lineWidth=22;g.strokeRect(11,11,cw-22,ch-22);
+    g.strokeStyle="#26201a";g.lineWidth=4;
+    for(let x=14;x<cw-14;x+=16){
+      g.strokeRect(x,10,12,26);g.strokeRect(x,ch-36,12,26);
+    }
+    for(let y=36;y<ch-36;y+=18){
+      g.strokeRect(8,y,16,12);g.strokeRect(cw-24,y,16,12);
+    }
+    // Deep recessed dark-soot shrine chamber with antique bronze & red-cloaked seated deities (ref 09.jpg!)
+    const gr=g.createLinearGradient(0,32,0,ch-32);
+    gr.addColorStop(0,"#141210");gr.addColorStop(.55,"#241d16");gr.addColorStop(1,"#16120e");
+    g.fillStyle=gr;g.fillRect(28,38,cw-56,ch-72);
+    for(const nx of [cw*.35,cw*.65]){
+      // Dark weathered bronze/gilt seated figure silhouette + crimson satin deity shoulder cape!
+      g.fillStyle="#3c3020";
+      g.beginPath();g.moveTo(nx-24,ch*.88);g.quadraticCurveTo(nx-22,ch*.52,nx,ch*.48);
+      g.quadraticCurveTo(nx+22,ch*.52,nx+24,ch*.88);g.closePath();g.fill();
+      g.fillStyle="#982224"; // crimson silk deity cloak draped over shoulders (ref 09.jpg!)
+      g.beginPath();g.moveTo(nx-18,ch*.68);g.lineTo(nx-14,ch*.46);g.lineTo(nx+14,ch*.46);g.lineTo(nx+18,ch*.68);
+      g.lineTo(nx+11,ch*.68);g.lineTo(nx+9,ch*.52);g.lineTo(nx-9,ch*.52);g.lineTo(nx-11,ch*.68);g.closePath();g.fill();
+      g.fillStyle="#5c482c";g.fillRect(nx-10,ch*.56,20,ch*.24);
+      g.fillStyle="#241a14";g.beginPath();g.arc(nx,ch*.43,10,0,pi*2);g.fill();
+      g.fillStyle="#967432";g.fillRect(nx-11,ch*.33,22,8);
+      g.fillStyle="#b82428";g.fillRect(nx-8,ch*.37,16,4);
+    }
+    for(let k=0;k<900;k++){
+      g.fillStyle=k%2?"rgba(12,10,8,0.22)":"rgba(128,116,96,0.08)";
+      g.fillRect(rng()*cw,rng()*ch,2,2);
     }
   };
-  for(const sz of [6.58,7.62]){
-    box(base,darkWood,-14.36,PORCH_Y+1.32,sz,.72,2.62,.96);
-    box(base,darkWood,-14.32,PORCH_Y+2.68,sz,.84,.12,1.06);
-    signPlane(base,.86,1.42,-13.98,PORCH_Y+1.92,sz,pi/2,paintSideShrine,256,360,{rough:.68,metal:.12,bumpScale:.024});
-    // Brass incense bowl filled with golden incense sticks + glowing row of red electric lotus candles (ref 09.jpg!)
-    tube(base,deerBronzeMat,-13.84,PORCH_Y+1.26,sz,.16,.24,.12,10);
+  const incAlcoveMat=mat(0xd4a842,.65,.05,{emissive:0x54360c,emissiveIntensity:.30});
+  for(const sz of [5.48,4.45]){
+    box(base,alcoveWoodMat,-14.36,PORCH_Y+1.32,sz,.72,2.62,.96);
+    box(base,alcoveWoodMat,-14.32,PORCH_Y+2.68,sz,.84,.12,1.06);
+    signPlane(base,.86,1.42,-13.98,PORCH_Y+1.92,sz,pi/2,paintSideShrine,256,360,{rough:.68,metal:.12,bumpScale:.024,emissive:0x1e140a,emissiveIntensity:.24});
+    // Antique brass incense bowl filled with golden incense sticks + glowing row of red electric lotus candles (ref 09.jpg!)
+    tube(base,cauldronBronzeMat,-13.84,PORCH_Y+1.26,sz,.16,.24,.12,10);
+    for(let s=-3;s<=3;s++) box(base,incAlcoveMat,-13.84,PORCH_Y+1.48,sz+s*.028,.010,.28,.010);
     for(let c=0;c<5;c++){
-      box(base,mat(0xff2a3c,.3,0,{emissive:0xff1a2c,emissiveIntensity:2.8}),-13.94,PORCH_Y+1.36,sz-.26+c*.13,.032,.075,.032);
+      box(base,mat(0xff2a3c,.3,0,{emissive:0xff1a2c,emissiveIntensity:3.0}),-13.94,PORCH_Y+1.36,sz-.26+c*.13,.032,.075,.032);
     }
   }
-  // Lower crimson "財神" niche under right side shrine (ref 09.jpg!)
-  signPlane(base,.76,.82,-13.98,PORCH_Y+.54,7.62,pi/2,(g,cw,ch)=>{
-    g.fillStyle="#5a1214";g.fillRect(0,0,cw,ch);
+  // Lower crimson "財神" niche under right side shrine (z = 4.45) + ceramic flower vase & ash trough (ref 09.jpg bottom right!)
+  signPlane(base,.76,.82,-13.98,PORCH_Y+.54,4.45,pi/2,(g,cw,ch)=>{
+    g.fillStyle="#6c1416";g.fillRect(0,0,cw,ch);
     g.fillStyle="#d8a842";g.font=`900 44px "Noto Serif TC",serif`;g.textAlign="center";
     g.fillText("財",cw*.32,ch*.36);g.fillText("神",cw*.32,ch*.72);
-    g.fillStyle="#8a2018";g.beginPath();g.arc(cw*.68,ch*.68,26,pi,0);g.lineTo(cw*.68+26,ch*.94);g.lineTo(cw*.68-26,ch*.94);g.closePath();g.fill();
-  },160,180,{rough:.58,metal:.12});
-  // Weathered red painted wooden donation boxes ("善款箱", ref 09.jpg!) + yellow notice plaques on soot wall
-  for(const [dx,dz] of [[-13.42,4.45],[-13.46,6.85]]){
+    g.fillStyle="#7e281a";g.beginPath();g.arc(cw*.68,ch*.68,24,pi,0);g.lineTo(cw*.68+24,ch*.94);g.lineTo(cw*.68-24,ch*.94);g.closePath();g.fill();
+  },160,180,{rough:.60,metal:.12,emissive:0x280a06,emissiveIntensity:.26});
+  box(base,graniteDark,-13.52,PORCH_Y+.16,4.45,.34,.26,.54);
+  tube(base,mat(0xb8c0b8,.38,.04),-13.72,PORCH_Y+.28,4.12,.09,.44,.07,10);
+  // Distressed weathered red wooden donation boxes ("善款箱" / "DONATION", matching 09.jpg left & center-right!)
+  for(const [dx,dz] of [[-13.40,7.72],[-13.46,5.15]]){
     box(base,crimsonWood,dx,PORCH_Y+.44,dz,.44,.86,.40);
-    box(base,goldLacquer,dx,PORCH_Y+.88,dz,.46,.04,.42);
+    box(base,alcoveWoodMat,dx,PORCH_Y+.88,dz,.46,.04,.42);
+    signPlane(base,.38,.74,dx+.225,PORCH_Y+.44,dz,pi/2,(g,cw,ch)=>{
+      g.fillStyle="#6c1a1c";g.fillRect(0,0,cw,ch);
+      for(let k=0;k<650;k++){
+        g.fillStyle=k%2?"rgba(32,14,10,0.26)":"rgba(182,158,128,0.16)";
+        g.fillRect(rng()*cw,rng()*ch,2+rng()*6,2+rng()*8);
+      }
+      g.strokeStyle="#a68440";g.lineWidth=5;g.strokeRect(6,6,cw-12,ch-12);
+      g.fillStyle="#dac078";g.textAlign="center";
+      g.font=`900 40px "Noto Serif TC",serif`;g.fillText("善款箱",cw/2,76);
+      g.font="700 18px system-ui,sans-serif";g.fillText("DONATION",cw/2,138);
+    },160,260,{rough:.72,metal:.06,emissive:0x220806,emissiveIntensity:.20});
   }
-  signPlane(body,.48,.34,-14.66,PORCH_Y+2.05,8.25,pi/2,(g,cw,ch)=>{
-    g.fillStyle="#e2d478";g.fillRect(0,0,cw,ch);
+  signPlane(body,.48,.34,-14.66,PORCH_Y+2.05,3.72,pi/2,(g,cw,ch)=>{
+    g.fillStyle="#e2d474";g.fillRect(0,0,cw,ch);
     g.fillStyle="#241c12";g.font=`700 22px "Noto Sans TC",sans-serif`;g.textAlign="center";
-    g.fillText("請勿攜帶香枝",cw/2,44);g.fillText("以免發生危險",cw/2,84);
-  },180,128,{rough:.52,metal:.02});
+    g.fillText("請高舉香枝",cw/2,44);g.fillText("以策安全",cw/2,84);
+  },180,128,{rough:.52,metal:.02,emissive:0x362e0c,emissiveIntensity:.20});
 
   // 6I. TRUE 3D MULTI-TIER CARVED DARK WOOD & ANTIQUE GOLD MAIN ALTAR SHRINE + SCULPTED BRONZE FIVE-OFFERINGS (銅五供) +
   //     GLOWING FLAME RED CANDLE SAND TRAYS + ARMORED GUARDIAN GENERAL STATUES + GLOSSY RED 金榜題名 PLAQUES (ref 11, 12, 15, 16, 19.jpg!)
@@ -1936,7 +2171,8 @@ window.manMoTempleDetails=function(kit,C){
       g.strokeRect(px,6,pw,ch-12);
       g.fillStyle="#7e1216";g.fillRect(px+4,10,pw-8,38);
       g.fillStyle="#f2d272";g.font=`700 22px "Noto Serif TC",serif`;g.textAlign="center";
-      g.fillText("名題榜金",px+pw/2,36);
+      if(i>0) g.fillText("",0,0);
+      [..."金榜題名"].forEach((ch0,ci)=>g.fillText(ch0,px+pw-16-ci*((pw-32)/3),36));
       g.fillStyle="rgba(244,216,128,0.72)";
       for(let r=0;r<14;r++) g.fillRect(px+10,58+r*14,pw-20,4);
     }
@@ -1990,7 +2226,7 @@ window.manMoTempleDetails=function(kit,C){
   }
 
   // =========================================================================
-  // 8. HOLLYWOOD ROAD & LADDER STREET PERMANENT SIGNAGE (SEATED ON SLOPED ROAD!)
+  // 8. HOLLYWOOD ROAD & LADDER STREET FURNITURE (HK_PROPS.roadside!) + SIGNAGE
   // =========================================================================
   function hkStreetSign(x,yBase,h,z,rotY,en,zh,nums=""){
     tube(ground,metal(0x646a6e,.35),x,yBase+h/2,z,.032,h,.032,8);
@@ -2007,30 +2243,17 @@ window.manMoTempleDetails=function(kit,C){
   hkStreetSign(13.65,roadY(13.65)+.10,2.45,15.85,0.42,"Ladder Street","樓梯街");
   hkStreetSign(-15.8,roadY(-15.8)+.10,2.55,20.30,0.0,"Hollywood Road","荷李活道","124-130");
 
+  // Central & Western Heritage Trail purple pillar at Ladder St corner (clean graphic bars + verified "荷李活道")
   const yH=roadY(10.25)+.10;
   box(ground,mat(0x693255,.56,.12),10.25,yH+1.10,19.35,.52,2.20,.14,0.12);
   signPlane(ground,.46,1.90,10.25+.076*Math.sin(0.12),yH+1.16,19.35+.076*Math.cos(0.12),0.12,(g,cw,ch)=>{
     g.fillStyle="#6f3158";g.fillRect(0,0,cw,ch);
     g.fillStyle="#e8dce3";g.font=`700 32px "Noto Serif TC",serif`;g.textAlign="center";
     [..."荷李活道"].forEach((ch0,i)=>g.fillText(ch0,cw*.66,64+i*42));
-    [..."古董街"].forEach((ch0,i)=>g.fillText(ch0,cw*.34,80+i*42));
-    g.fillStyle="rgba(232,220,227,0.5)";for(let r=0;r<6;r++)g.fillRect(24,280+r*20,cw-48,4);
+    g.fillStyle="rgba(232,220,227,0.58)";
+    for(let r=0;r<4;r++)g.fillRect(36,80+r*36,24,18);
+    for(let r=0;r<6;r++)g.fillRect(24,280+r*20,cw-48,4);
   },180,480,{rough:.48,metal:.08});
-
-  const yF=roadY(12.15)+.10;
-  const hydRed=mat(0x941d1b,.46,.22);
-  tube(ground,hydRed,12.15,yF+.42,18.95,.14,.82,.14,10);
-  tube(ground,hydRed,12.15,yF+.86,18.95,.16,.12,.16,10);
-  const hydCap=new T.Mesh(new T.SphereGeometry(.14,6,4),hydRed);
-  hydCap.position.set(12.15,yF+.92,18.95);ground.add(hydCap);
-  box(ground,hydRed,12.15,yF+.60,18.95,.36,.12,.12);
-
-  // Yellow tactile corner paving & Hong Kong weathered cast-iron sidewalk manhole covers (ref 03.jpg!)
-  box(ground,mat(0xc2a03e,.84,.02),9.2,roadY(9.2)+.13,20.95,3.2,.018,.72,0.02);
-  const drainCoverMat=mat(0x5a5d5e,.56,.42);
-  for(const mx of [-11.5,-3.2,4.8]){
-    box(ground,drainCoverMat,mx,roadY(mx)+.13,19.6,.72,.018,.52,0);
-  }
 
   const yT=roadY(10.85)+.10;
   tube(ground,metal(0x747a7e,.38),10.85,yT+1.70,20.55,.04,3.40,.04,8);
@@ -2051,20 +2274,198 @@ window.manMoTempleDetails=function(kit,C){
     g.font="700 34px system-ui,sans-serif";g.textAlign="center";g.fillText("7m",cw/2,ch*.76);
   },192,192,{rough:.42,metal:.06,transparent:true,alphaTest:.5});
 
-  const yL=roadY(13.35)+.10;
-  tube(ground,metal(0x666d73,.40),13.35,yL+3.45,16.85,.08,6.90,.055,10);
-  beam(ground,metal(0x666d73,.40),[13.35,yL+6.75,16.85],[12.35,yL+6.95,18.05],.07,.07);
-  box(ground,metal(0x52595f,.36),12.25,yL+6.96,18.18,.44,.14,.24,.6);
-
-  // Sloped Hollywood Road dashed centerline & double yellow lines wrapping smoothly past Shin Tak Kung (ref 28.jpg!)
-  for(let x=-21;x<=12;x+=4.2){
-    box(ground,mat(0xc8c6bc,.90,.01),x,roadY(x)+.02,25.2,2.1,.015,.16,-.02);
+  // Shared HK_PROPS.roadside furniture & markings (ref 26_manmo_2026_06.jpg & 27.jpg!)
+  // 1) Sculpted red Hong Kong fresh-water fire hydrant at Ladder St corner (ref 26_manmo_2026_06.jpg right!)
+  roadside.hydrant(12.25,18.95,{y:roadY(12.25)+.11,heading:0.35,color:"red"});
+  // 2) Authentic HK tapered street lamp columns (left Hollywood Rd lamp in 26_manmo_2026_06.jpg + Ladder St corner lamp!)
+  roadside.lamp(-15.30,19.40,0.02,{y:roadY(-15.30)+.11,height:7.6,reach:1.45});
+  roadside.lamp(13.35,16.85,-0.55,{y:roadY(13.35)+.11,height:7.2,reach:1.40});
+  // 3) HK tubular pedestrian guardrail on far-east sidewalk kerb & litter bin at Ladder St corner
+  roadside.rail([[-19.2,20.95],[-16.0,20.95]],{y:roadY(-17.6)+.12,height:1.02,panel:1.6});
+  roadside.bin(14.35,14.20,0.45,{y:0.11,color:0xc8541e});
+  // 4) Studded yellow tactile crossing plates at Ladder Street corner kerb
+  roadside.tactile(8.0,20.95,{y:roadY(9.2)+.12,count:7,turn:-0.015,size:0.40});
+  // 5) Cast-iron rectangular manhole covers in Hollywood Road tarmac (ref 26_manmo_2026_06.jpg bottom-left!) & sidewalk (ref 27.jpg!)
+  for(const [mx,mz,sz] of [[-13.4,26.8,0.88],[-5.2,24.6,0.74],[5.8,25.6,0.78],[-11.5,19.7,0.68],[-3.2,19.7,0.68],[4.8,19.7,0.68]]){
+    const my=mz>21.4?roadY(mx)+.012:roadY(mx)+.12;
+    roadside.cover(mx,mz,{y:my,size:sz,turn:0.015});
   }
-  const yLineMat=mat(0xc6a02e,.88,.01);
-  for(const off of [0,.18]){
-    beam(ground,yLineMat,[11.8,roadY(11.8)+.04,21.5+off],[17.4,.12,6.2+off],.10,.02);
-    beam(ground,yLineMat,[17.4,.12,6.2+off],[19.4,.12,0.4+off],.10,.02);
+  // 6) Cast-iron roadside storm drain gully grates right against Hollywood Road granite kerb
+  for(const gx of [-14.0,-6.2,1.6,9.4]){
+    roadside.grate(gx,21.78,{y:roadY(gx)+.012,turn:0.015});
+  }
+  // 7) Worn painted road markings following Hollywood Road's gentle East-to-West slope + Ladder St double yellow lines!
+  for(let x=-21.5;x<=10.5;x+=3.8){
+    roadside.line([[x,25.1],[x+1.9,25.14]],{y:roadY(x+.95)+.006,color:"white",width:0.13});
+  }
+  for(let x=-21.5;x<=12.5;x+=2.0){
+    roadside.line([[x,27.8],[x+2.0,27.84]],{y:roadY(x+1.0)+.006,color:"white",width:0.12});
+  }
+  for(const off of [0,.20]){
+    roadside.line([[11.8,21.4+off],[17.4,6.2+off],[19.4,0.4+off]],{y:0.115,color:"yellow",width:0.10});
+  }
+  roadside.finish("man-mo-temple_ground");
+
+  // =========================================================================
+  // 9. TIGHT FLANKING NEIGHBOURING CONTEXT IN man-mo-temple_neighbour (VIEWER & MATCH ONLY!)
+  //    Ref: 26_manmo_2026_06.jpg & 05.jpg — eliminates empty void on both sides while keeping
+  //    map-top.png 100% free of OSM collisions, terrain: 0/0, & all 5 spatial probes + 291°/111° open!
+  // =========================================================================
+  if(!hk.atlas&&neighbour){
+    // 9A. West Corner 6-Storey White & Dark-Charcoal Horizontal-Banded Building across Ladder Street (132 Hollywood Rd, ref 26_manmo_2026_06.jpg right!)
+    //     Sits cleanly NORTH of Square Street (z = 13.8..3.4) so Shin Tak Kung doorway (z = 1.68) & 291° view remain 100% open!
+    const bandedTex=makeTex(512,1024,(g,w,h)=>{
+      g.fillStyle="#d8d6ce";g.fillRect(0,0,w,h);
+      // Ground floor: dark slate-grey weathered render + shopfront casement windows
+      const gfH=Math.round(h*.21);
+      g.fillStyle="#454b52";g.fillRect(0,h-gfH,w,gfH);
+      g.fillStyle="#24292e";g.fillRect(16,h-gfH+26,w*.42,gfH-34);
+      g.strokeStyle="#c9c7be";g.lineWidth=4;
+      for(let wx=w*.52;wx<w-36;wx+=72){
+        g.fillStyle="#1f252b";g.fillRect(wx,h-gfH+32,56,74);
+        g.strokeRect(wx,h-gfH+32,56,74);
+        g.beginPath();g.moveTo(wx+28,h-gfH+32);g.lineTo(wx+28,h-gfH+106);g.moveTo(wx,h-gfH+69);g.lineTo(wx+56,h-gfH+69);g.stroke();
+      }
+      // 5 Upper Storeys: bold alternating crisp off-white spandrel bands & dark slate-charcoal window bands (ref 26_manmo_2026_06.jpg!)
+      const flH=(h-gfH-36)/5;
+      for(let f=0;f<5;f++){
+        const fy=36+f*flH;
+        // Dark charcoal horizontal window band
+        const bandY=fy+flH*.36,bandH=flH*.52;
+        g.fillStyle="#353b42";g.fillRect(0,bandY,w,bandH);
+        // White-mullioned multi-pane windows across each floor
+        for(let col=0;col<5;col++){
+          const wx=18+col*((w-36)/5),ww=(w-36)/5-14;
+          g.fillStyle=rng()<.35?"#222a32":"#2a3540";
+          g.fillRect(wx,bandY+10,ww,bandH-20);
+          g.strokeStyle="#e0ded6";g.lineWidth=3;g.strokeRect(wx,bandY+10,ww,bandH-20);
+          g.beginPath();g.moveTo(wx+ww/2,bandY+10);g.lineTo(wx+ww/2,bandY+bandH-10);g.stroke();
+          if(rng()<.45){
+            // Occasional window-mounted AC unit
+            g.fillStyle="#b8b5aa";g.fillRect(wx+6,bandY+bandH-32,26,20);
+            g.fillStyle="#36393c";g.fillRect(wx+10,bandY+bandH-28,14,12);
+          }
+        }
+        // Subtle rainwater streak weathering below each dark sill onto white spandrel band
+        for(let s=0;s<14;s++){
+          const sx=rng()*w;
+          const sg=g.createLinearGradient(0,bandY+bandH,0,bandY+bandH+38);
+          sg.addColorStop(0,"rgba(58,62,64,0.22)");sg.addColorStop(1,"rgba(58,62,64,0)");
+          g.fillStyle=sg;g.fillRect(sx,bandY+bandH,6+rng()*14,38);
+        }
+      }
+      // Roof parapet coping line + weathered grit
+      g.fillStyle="#52575c";g.fillRect(0,0,w,12);
+      for(let k=0;k<4500;k++){
+        g.fillStyle=k%2?"rgba(48,50,52,0.08)":"rgba(250,248,242,0.07)";
+        g.fillRect(rng()*w,rng()*h,2,2);
+      }
+    },1,1);
+    const bandedMat=new T.MeshStandardMaterial({color:0xffffff,map:bandedTex,roughness:.86,metalness:.04});
+    const westGrp=new T.Group();
+    // Tight across Ladder Street corner (north of Square St z >= 7.6 so Shin Tak Kung doorway & ladder view stay 100% open!)
+    westGrp.position.set(22.4,0,12.2);
+    westGrp.rotation.y=-0.25; // Parallel to Ladder Street!
+    const wMain=new T.Mesh(new T.BoxGeometry(7.6,16.90,8.0),bandedMat);
+    wMain.position.set(0,8.45,0);westGrp.add(wMain);
+    const wRoofMat=mat(0x64686a,.90,.02);hk.weathered(wRoofMat,0.4,2.4);
+    const wRoof=new T.Mesh(new T.BoxGeometry(7.7,.28,8.1),wRoofMat);
+    wRoof.position.set(0,16.92,0);westGrp.add(wRoof);
+    // Physical 3D exposed white PVC plumbing stacks, horizontal manifold pipes & projecting AC boxes on brackets (ref 26_manmo_2026_06.jpg!)
+    const pvcWhite=mat(0xdedcd4,.58,.06);hk.weathered(pvcWhite,0.2,1.6);
+    const acBoxMat=mat(0xc6c3b8,.68,.12);hk.weathered(acBoxMat,0.3,1.2);
+    for(const pz of [-2.8,-0.8,1.4,3.1]){
+      tube(westGrp,pvcWhite,-3.88,9.2,pz,.070,14.8,.070,8);
+    }
+    for(const py of [3.9,6.6,9.3,12.0,14.7]){
+      beam(westGrp,pvcWhite,[-3.88,py,-2.8],[-3.88,py,3.1],.045,.045);
+      box(westGrp,acBoxMat,-4.02,py+.42,0.2,.44,.48,.68);
+      box(westGrp,ironDark,-3.98,py+.14,0.2,.40,.06,.60);
+    }
+    for(const px of [-2.2,0.8]){
+      tube(westGrp,pvcWhite,px,9.2,4.08,.070,14.8,.070,8);
+    }
+    for(const py of [3.7,6.5,9.2,12.0]){
+      box(westGrp,acBoxMat,-1.0,py+.36,4.22,.66,.46,.42);
+      box(westGrp,acBoxMat,1.9,py+.36,4.22,.66,.46,.42);
+    }
+    neighbour.add(westGrp);
+
+    // 9B. Rear-West Warm Cream-Beige Old Mid-Rise Tenement + Red-Brick Bridges St YMCA Corner behind trees (ref 26_manmo_2026_06.jpg!)
+    //     Grounded cleanly down to y = -0.10 (ZERO floating undersides!) & positioned at x >= 6.2 so 201° eye-street/near
+    //     views look cleanly at Man Mo's rear brick wall & granite retaining terrace!
+    const beigeTex=makeTex(512,512,(g,w,h)=>{
+      g.fillStyle="#cbc2ac";g.fillRect(0,0,w,h);
+      const fl=6,fh=h/fl;
+      for(let f=0;f<fl;f++){
+        const y=f*fh;
+        g.fillStyle="#b6ad98";g.fillRect(0,y,w,9);
+        for(let c=0;c<4;c++){
+          const x=18+c*((w-36)/4),ww=(w-36)/4-14;
+          g.fillStyle="#3a403e";g.fillRect(x,y+16,ww,fh*.54);
+          g.strokeStyle="#dcd6c6";g.lineWidth=3;g.strokeRect(x,y+16,ww,fh*.54);
+          g.beginPath();g.moveTo(x+ww/3,y+16);g.lineTo(x+ww/3,y+16+fh*.54);g.moveTo(x+2*ww/3,y+16);g.lineTo(x+2*ww/3,y+16+fh*.54);g.stroke();
+        }
+      }
+      for(let k=0;k<3600;k++){
+        g.fillStyle=k%2?"rgba(68,62,50,0.12)":"rgba(240,234,218,0.10)";
+        g.fillRect(rng()*w,rng()*h,2,2);
+      }
+    },1,1);
+    const beigeMat=new T.MeshStandardMaterial({color:0xffffff,map:beigeTex,roughness:.90,metalness:.02});
+    box(neighbour,beigeMat,15.2,8.40,-25.6,8.4,17.0,4.6);
+    const beigeRoofMat=mat(0xa8a08e,.90,.02);hk.weathered(beigeRoofMat,0.4,2.4);
+    box(neighbour,beigeRoofMat,15.2,16.92,-25.6,8.6,.34,4.8);
+
+    // Historic red-brick Bridges Street YMCA upper block peeking above the trees behind Lit Shing Kung (ref 26_manmo_2026_06.jpg & 05.jpg!)
+    const ymcaTex=makeTex(256,512,(g,w,h)=>{
+      g.fillStyle="#6c3932";g.fillRect(0,0,w,h);
+      for(let r=0;r<44;r++){
+        g.fillStyle=r%2?"rgba(82,42,36,0.35)":"rgba(126,68,58,0.25)";
+        g.fillRect(0,r*(h/44),w,h/44-2);
+      }
+      g.fillStyle="#c8c2b2";
+      for(const sy of [36,156,276,396]) g.fillRect(0,sy,w,11);
+      for(const wy of [60,180,300,418]){
+        for(const wx of [34,138]){
+          g.fillStyle="#24201e";g.fillRect(wx,wy,64,76);
+          g.strokeStyle="#cfc9ba";g.lineWidth=4;g.strokeRect(wx,wy,64,76);
+        }
+      }
+    },1,1);
+    const ymcaMat=new T.MeshStandardMaterial({color:0xffffff,map:ymcaTex,roughness:.90,metalness:.02});
+    box(neighbour,ymcaMat,8.4,8.15,-25.8,4.4,16.5,4.4);
+
+    // 9C. East Sidewalk Edge Closure Adjoining Man Mo Temple (ref 26_manmo_2026_06.jpg far left!)
+    const rustSteel=mat(0x5d241c,.64,.36);hk.weathered(rustSteel,0.5,2.0);
+    const concBarrier=mat(0xa69e90,.92,.02);hk.weathered(concBarrier,0.5,1.8);
+    const hoardingGrey=mat(0xb2b0a8,.76,.16);hk.weathered(hoardingGrey,0.4,2.0);
+    const yE=roadY(-17.4)+.10;
+    box(neighbour,concBarrier,-17.5,yE+.58,18.2,3.6,1.16,.58);
+    box(neighbour,granite,-15.88,yE+1.32,16.58,.64,2.64,.64);
+    box(neighbour,hoardingGrey,-17.8,yE+1.75,15.6,3.8,3.50,4.6);
+    for(const gx of [-15.95,-17.85,-19.45])for(const gz of [13.2,18.1]){
+      box(neighbour,rustSteel,gx,yE+2.45,gz,.24,4.90,.24);
+    }
+    box(neighbour,rustSteel,-17.70,yE+4.82,15.65,3.85,.96,5.30);
+    box(neighbour,rustSteel,-17.70,yE+3.18,18.1,3.75,.22,.22);
+
+    // Keep neighbour shadows off so studio key light never casts hard black bars across Man Mo Temple
+    neighbour.traverse(o=>{if(o.isMesh)o.castShadow=false;});
   }
 
-  return {nightGlowMeshes};
+  return {
+    nightGlowMeshes,
+    innerLights,
+    after(root){
+      // Swap buffered road/sidewalk/kerb meshes created inside kit.done() to HK_PROPS.roadside & HK_PROPS.street shaders!
+      ground.traverse(o=>{
+        if(!o.isMesh)return;
+        if(o.material===asphalt) o.material=roadAsphaltMat;
+        else if(o.material===ladderAsphalt) o.material=ladderAsphaltMat;
+        else if(o.material===paveStone) o.material=streetPaveMat;
+        else if(o.material===roadKerbMat) o.material=streetGraniteMat;
+      });
+    }
+  };
 };

@@ -41,8 +41,8 @@
     ["rear","南面後牆"],
     ["night","夜間香火"]
   ],
-  "scenery": ["man-mo-temple_ground"],
-  "props": ["tree"],
+  "scenery": ["man-mo-temple_ground","man-mo-temple_neighbour"],
+  "props": ["tree","roadside","street"],
   "shadows": true,
   "closeUp": [46,30,78],
   "azimuth": -0.52,

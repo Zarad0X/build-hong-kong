@@ -9,6 +9,7 @@
 - [地政總署地形圖與正射影像](<https://portal.csdi.gov.hk/>)
 - [文武廟地圖輪廓](<https://www.openstreetmap.org/way/1300658311>)
 - [文武廟正門與門柱對聯（2025）](<https://commons.wikimedia.org/wiki/File:20250906_Man_Mo_Temple.jpg>)
+- [荷李活道街景與樓梯街鄰樓（2026）](<https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_01.jpg>)
 - [文武廟石匾近照（2010）](<https://commons.wikimedia.org/wiki/File:HK_Man_Mo_Temple_IMG_5276.JPG>)
 - [列聖宮與步月巷近照（2015）](<https://commons.wikimedia.org/wiki/File:Man_Mo_Temple,_Hollywood_Road,_Hong_Kong_-_20151206-01.jpg>)
 - [荷李活道樓梯街轉角與公所（2020）](<https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93_Hollywood_Road_near_%E6%96%87%E6%AD%A6%E5%BB%9F_Man_Mo_Temple_%E6%A8%93%E6%A2%AF%E8%A1%97_Ladder_Street_March_2020_SS2_04.jpg>)

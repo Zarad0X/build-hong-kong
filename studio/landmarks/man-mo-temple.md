@@ -2,7 +2,7 @@
 
 ## 範圍
 
-香港上環荷李活道 124–130 號與樓梯街交界的法定古蹟「文武廟組群」（1847–1862 年建，2010 年 11 月 12 日列為法定古蹟，古蹟辦第 96 項），涵蓋三幢由東至西毗連的嶺南傳統青磚綠琉璃瓦殿宇——**文武廟**（兩進三開間及重檐歇山頂中央天井）、**列聖宮**（三進兩院式）及**公所**（一進式，後方銜接 1994 年加建之**善德宮**）——以及兩道巷弄（步月、履中）、階梯花崗岩前坪與綠釉竹節欄杆圍牆、四座綠琉璃瓦柱帽入口門柱、前坪紅磚化寶亭、文武廟天井懸掛巨型塔香與神龕室內，以及毗鄰荷李活道與樓梯街石級街景。外觀取 2011–2025 年常設保育面貌，不含 2017 年或 2026 年臨時修繕竹棚架、流動車輛、祭祀攤檔及周邊高層住宅大廈（西側距西港城約 450 m，東側預留逾 250 m 距離予元創方，完全無重疊）。
+香港上環荷李活道 124–130 號與樓梯街交界的法定古蹟「文武廟組群」（1847–1862 年建，2010 年 11 月 12 日列為法定古蹟，古蹟辦第 96 項），涵蓋三幢由東至西毗連的嶺南傳統青磚綠琉璃瓦殿宇——**文武廟**（兩進三開間及重檐歇山頂中央天井）、**列聖宮**（三進兩院式）及**公所**（一進式，後方銜接 1994 年加建之**善德宮**）——以及兩道巷弄（步月、履中）、階梯花崗岩前坪與綠釉竹節欄杆圍牆、四座綠琉璃瓦柱帽入口門柱、前坪紅磚化寶亭、文武廟天井懸掛巨型塔香與神龕室內，以及毗鄰荷李活道與樓梯街石級街景。外觀取 2025 年 9 月維修前之完整原貌（以 2025-09-06 實景照為主基準）：2026 年 6 月實景照（`HK_-_Man_Mo_Temple_(2026)_-_IMG_01.jpg`）顯示文武廟正搭設竹棚重修主脊，本模型不保留臨時修繕竹棚、帆布、流動車輛與祭祀攤檔，並在單體檢視補建緊貼荷李活道與樓梯街兩旁的鄰樓街廓背景（西側距離西港城約 450 m，東側預留逾 250 m 距離予元創方，地圖層隱藏鄰樓以免與底圖建築穿插）。
 
 ## 證據
 
@@ -12,7 +12,8 @@
 | 東華三院文武廟建築設計 | https://www.tungwah.org.hk/heritage/historic-architecture/man-mo-temple/architectural-design/ | 文武廟鑊耳曲線山牆與 1893 年石灣陶塑花脊（寶珠、粵劇人物、雙鰲魚）、列聖宮與公所人字山牆、步月與履中兩巷名稱及 1994 年後方善德宮加建史 | 東華三院官方文物專頁，現況檔案 |
 | 文武廟組群全景（2014） | https://commons.wikimedia.org/wiki/File:Man_Mo_Temple_Compound.jpg | 荷李活道無棚架正對三殿全景、圍牆竹節開間數（2＋4＋2 開間）、四座綠瓦柱帽門柱、前坪紅磚化寶亭、雙石獅位置、文武廟／列聖宮／公所／履中牌匾及 5 級花崗岩前坪石階 | 現場實景全景照片，2014 年 |
 | 荷李活道三殿立面（2022） | https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93_Hollywood_Road_Man_Mo_Temple_February_2022_Px3_01.jpg | 附 GPS（114.15018, 22.28439）跨荷李活道斜拍全景、三殿屋脊高差與 27° 坡度、石灣花脊輪廓、木雕白色獅子雀替、中西區文物徑紫色柱、7 米車長限制與單程藍箭頭牌 | 現場 GPS 實景照片，2022 年 2 月 |
-| 文武廟正門與門柱對聯（2025） | https://commons.wikimedia.org/wiki/File:20250906_Man_Mo_Temple.jpg | 正門左右門柱四坡綠琉璃筒瓦柱帽與寶瓶、「神恩聖澤五環安／文德武功雙帝祀」石刻對聯、灰褐花崗岩金字「文武廟」牌匾、紅鐵矛頭欄柵、白摺鐵閘與古蹟銅牌位置 | 現場高解析正門實景，2025 年 9 月 |
+| 文武廟正門與門柱對聯（2025） | https://commons.wikimedia.org/wiki/File:20250906_Man_Mo_Temple.jpg | 正門左右門柱四坡淺草綠琉璃筒瓦柱帽與白灰瓦口、「神恩聖澤五環安／文德武功雙帝祀」朱紅粗筆石刻對聯、灰褐花崗岩金字「文武廟」牌匾、紅鐵矛頭欄柵、白摺鐵閘與古蹟銅牌位置（2025 維修前主基準） | 現場高解析正門實景，2025 年 9 月 |
+| 荷李活道街景與樓梯街鄰樓（2026） | https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_01.jpg | 荷李活道磨損柏油路面、白色標線、鑄鐵渠蓋、街燈、消防栓、樓梯街轉角白黑橫條紋六層舊樓（連冷氣與外露白喉管）、公所後方暖米舊樓與紅磚樓角，以及東緣深紅棕構架；亦記錄 2026 年 6 月主脊重修竹棚（本模型保留 2025 年原貌） | 現場街景實景，2026 年 6 月 |
 | 文武廟石匾近照（2010） | https://commons.wikimedia.org/wiki/File:HK_Man_Mo_Temple_IMG_5276.JPG | 「文武廟」右至左金字石匾、左右紅色小字落款帶、紅漆木檐與紅鐵矛頭欄柵細部 | 現場近景照片，2010 年 11 月 |
 | 列聖宮與步月巷近照（2015） | https://commons.wikimedia.org/wiki/File:Man_Mo_Temple,_Hollywood_Road,_Hong_Kong_-_20151206-01.jpg | 列聖宮「列聖宮」金字石匾、檐下水墨山水壁畫帶、綠釉墀頭陶塑、紅漆封簷板與步月巷白灰門額「步月」及綠瓦雨檐（附 GPS 114.15016, 22.28399） | 現場近景實景照片，2015 年 12 月 |
 | 荷李活道樓梯街轉角與公所（2020） | https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93_Hollywood_Road_near_%E6%96%87%E6%AD%A6%E5%BB%9F_Man_Mo_Temple_%E6%A8%93%E6%A2%AF%E8%A1%97_Ladder_Street_March_2020_SS2_04.jpg | 公所藍灰刻字「公所」石匾、圍牆轉角斜切竹節開間、5 級轉角花崗岩台階、樓梯街黑白街牌、中西區文物徑紫柱、紅色消防栓與街燈 | 現場實景照片，2020 年 3 月 |
@@ -49,7 +50,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | 1893 石灣陶塑博古花脊 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93_Hollywood_Road_Man_Mo_Temple_February_2022_Px3_01.jpg | 層疊炭灰灰塑脊座、七開間縷空博古方格、連續捲草紋花脊屏、三座微型亭台、22 尊緊密陶塑人物浮雕、中軸雙龍戲珠及雙端灰白灰塑鰲魚正吻，於 Blender 放樣並展開百年舊化 UV | studio/tools/man-mo-temple/shiwan_ridge.py | landmarks/man-mo-temple/close/shiwan-ridge.js | manMoShiwanRidge | roofs | 掛接三殿及天井共 6 處主脊，整體呈統一深炭灰與舊化古釉質感配灰白灰塑鰲魚，吻合 2020–2026 實景 |
 | 廣式曲線鑊耳山牆屋脊 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Man_Mo_Temple_Compound.jpg | 鑊耳圓弧頂冠、S 形捲草側肩與層級出挑線腳屬連續非線性曲線山牆，須以 Blender 精確截面放樣並分區展開青磚與灰塑壓頂 UV | studio/tools/man-mo-temple/wok_ear_gable.py | landmarks/man-mo-temple/close/wok-ear-gable.js | manMoWokEarGable | front | 文武廟前後殿東西兩端共 4 處接入，山牆本體呈廣東清水青磚紋理配舊化灰石壓頂，與 2014/2022 實景吻合 |
-| 門柱四坡綠琉璃瓦帽與寶瓶 | sculpt | blender | https://commons.wikimedia.org/wiki/File:20250906_Man_Mo_Temple.jpg | 外挑三層白色階梯線腳、低緩內凹四坡攢尖瓦頂、各坡獨立筒瓦肋與瓦當及平頂圓筒綠釉寶頂須於 Blender 精細成形並分區展開灰泥與綠瓦 UV | studio/tools/man-mo-temple/gate_pier_cap.py | landmarks/man-mo-temple/close/gate-pier-cap.js | manMoGatePierCap | portal | 荷李活道前坪 4 座寬厚入口門柱全數接入，低緩瓦頂、三層白線腳與平頂圓筒寶頂符合 2020/2026 近照 |
+| 門柱四坡綠琉璃瓦帽與寶瓶 | sculpt | blender | https://commons.wikimedia.org/wiki/File:20250906_Man_Mo_Temple.jpg | 外挑三層粗顆粒米白階梯線腳、低緩內凹四坡淺草綠筒瓦頂、清晰外露白灰批盪瓦口與簷底灰漿帶及平頂圓筒綠釉寶頂，於 Blender 精細成形並分三區展開灰泥、綠瓦與白灰 UV | studio/tools/man-mo-temple/gate_pier_cap.py | landmarks/man-mo-temple/close/gate-pier-cap.js | manMoGatePierCap | portal | 荷李活道前坪 4 座寬厚入口門柱全數接入，淺草綠瓦面、外露白灰瓦口、三層外挑白線腳與平頂圓筒寶頂吻合 2025-09-06 近照 |
 | 廣式花崗岩圓雕守門石獅 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93_Hollywood_Road_%E6%96%87%E6%AD%A6%E5%BB%9F_Man_Mo_Temple_stone_lion_November_2017_IX1_01.jpg | 蹲坐雄健獅軀、張口獠牙獅首、九顆螺髻捲鬃、足踩繡球與背尾三簇花紋屬傳統立體石雕，須於 Blender 塑形 | studio/tools/man-mo-temple/guardian_lion.py | landmarks/man-mo-temple/close/guardian-lion.js | manMoGuardianLion | portal | 文武廟正門前坪東西石座對稱掛接 2 座並附風化灰褐麻石質感與紅絲球飾，細部鑿痕依近照抽象雕刻 |
 | 天井懸掛巨型錐形盤香 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Spiral_incense_in_Man_Mo_Temple,_Hollywood_Road._Aug._2015.JPG | 16 圈極細密連續錐形阿基米德空間螺旋盤香配幼鐵吊絲屬文武廟最具代表性的三維曲線構件（纖薄黑鐵承灰盤另置於長明燈架頂） | studio/tools/man-mo-temple/spiral_incense.py | landmarks/man-mo-temple/close/spiral-incense.js | manMoIncenseCoil | courtyard | 以單一 InstancedMesh 懸掛 84 盞暖啞深褐細密塔香於鋼管網架並垂掛深紅直書祈福紙牌，雙近景均實例化 |
 | 清代三足獅耳銅香爐 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Man_Mo_Temple_inner_view.jpg | 渾厚鼓腹車削銅爐體、三足外彎獸腿爐座、雙側獸面獅首耳環、雕花雙龍立耳與爐內香灰層屬複雜鑄銅器，須於 Blender 塑形並分區展開銅灰 UV | studio/tools/man-mo-temple/incense_burner.py | landmarks/man-mo-temple/close/incense-burner.js | manMoIncenseBurner | courtyard | 設於文武廟天井前後雙爐、正殿供案五供主爐及列聖宮殿門共 4 座，配深褐古銅氧化包漿與爐內香灰，符合 2026 室內照 |
@@ -70,22 +71,22 @@
 
 ## 交付複核
 
-模型版本 ac8a49a24fb4883a96c3
+模型版本 b0bcad11ec1754fef12d
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
 | 體量與比例 | front | 文武廟組群全景（2014） | 三幢殿宇由東至西寬度比例、27° 屋頂坡度、雙巷分隔間距、左側化寶爐綠瓦亭與隨荷李活道斜坡 2–4 級石階 | 近似 | 補建左側化寶爐綠瓦亭、移除中央多餘方盒並隨坡調整 2–4 級石階，因欠官方竣工施工圖故標高屬比例推定 |
-| 入口與動線 | portal | 文武廟正門與門柱對聯（2025） | 雙綠瓦柱帽門柱無錯字對聯（「千祥百福蔭羣生」）、細密直條紅矛頭鐵閘、八塊紅底告示牌、敞開「文武廟」門廊與樓梯街無阻善德宮暖光入口 | 符合 | 修正對聯錯字、列聖宮壁畫與善德宮階梯退讓，五條空間抽查於雙近景全數貫通無阻 |
-| 專屬構件 | roofs | 荷李活道三殿立面（2022） | 深炭灰百年舊化石灣花脊、廣式鑊耳山牆、低緩三層白線腳門柱瓦帽、風化麻石守門獅、麻石獅子雀替、84 盞暗土褐細密塔香、清代獅耳銅香爐與古銅鹿雕塑 | 符合 | 八組 Blender 5.2.6 構件全數重建位元組一致並於雙近景掛接共 112 實例，遠景零洩漏 |
-| 側背與屋頂 | ladder | 樓梯街善德宮與瓦頂（2011） | 善德宮四級跌級平滑白灰綠瓦西牆、居中紅框八角窗天窗樓、倒角整石麻石側門與暖光門廳、簷底雙射燈、樓梯街長石級及後側加高麻石擋土花台與山坡榕樹 | 近似 | 消除白牆垂直條紋並將廟後榕樹退上加高麻石擋土花台清出後巷通道，南面高窗依傳統形制推定 |
-| 材質與街區 | courtyard | 天井銅香爐與長明燈（2016） | 天井與側室香火燻黑牆頂、冷白格柵採光天窗、72 盞暖琥珀玻璃長明燈、金雕擋中屏門與雙匾、3D 正殿神壇銅五供與鐘鼓偏壇、深青綠搭接琉璃瓦及暖褐前院石板 | 符合 | 完成四輪獨立盲審精修，大面平塗僅 0.7%，細密小件 0.0%，荷李活道緩坡鋪地與後巷擋土台收口自然 |
-| 地圖近景 | map-close | 地政總署地形圖與正射影像 | 對照單體與地圖近景之三殿細部、深青綠搭接筒瓦、112 件 Blender 構件、街道對位與地圖點選反應 | 符合 | 地圖近景與單體完全同為 372,774 面與 112 件 Blender 實例，`terrain` 為 0/0，`map-top.png` 精準貼合底圖且距西港城逾 450 m |
+| 入口與動線 | portal | 文武廟正門與門柱對聯（2025） | 四支門柱飽滿朱紅粗筆對聯與微凹石框（含 1961 紀年與芳名落款）、細密直條紅矛頭鐵閘、八塊核實紅底告示牌、敞開「文武廟」門廊與樓梯街無阻善德宮暖光入口 | 符合 | 第五輪重繪四門柱朱紅粗筆大字並核實全模型 51 條文字（`### 招牌和文字`），五條空間抽查於雙近景全數貫通無阻 |
+| 專屬構件 | roofs | 荷李活道三殿立面（2022） | 深炭灰百年舊化石灣花脊、廣式鑊耳山牆、三層白線腳門柱淺草綠瓦帽（配瓦口白灰泥）、風化麻石守門獅、麻石獅子雀替、84 盞暗土褐細密塔香、清代獅耳銅香爐與古銅鹿雕塑 | 符合 | 八組 Blender 5.2.6 構件（含更新 3 UV 分區 `gate_pier_cap.py`）全數重建位元組一致並於雙近景掛接共 112 實例，遠景零洩漏 |
+| 側背與屋頂 | ladder | 樓梯街善德宮與瓦頂（2011） | 主殿褪色偏藍青綠瓦與前院矮牆淺草綠瓦雙色對比、善德宮四級跌級平滑白灰綠瓦西牆、居中紅框八角窗天窗樓、倒角整石麻石側門與暖光門廳、樓梯街長石級及後側加高麻石擋土花台與山坡榕樹 | 近似 | 第五輪嚴格分開大殿偏藍舊瓦與門牆淺草綠白口瓦，保持善德宮平滑白牆並留出後巷通道，南面高窗依傳統形制推定 |
+| 材質與街區 | courtyard | 天井銅香爐與長明燈（2016） | 前院粗顆粒舊化灰泥線腳與局部雨痕、東隅鐘鼓偏壇與雕花屏門清晰暖光室內、荷李活道與樓梯街 `HK_PROPS.roadside`／`street` 磨損柏油渠蓋格柵消防栓與緊貼兩旁鄰樓背景 | 符合 | 完成五輪獨立盲審（29/29 差異確認修正），大面平塗 0.6%、細密小件 0.0%；模型呈現 2025-09 維修前常態（註明 2026-06 主脊搭棚維修） |
+| 地圖近景 | map-close | 地政總署地形圖與正射影像 | 對照單體與地圖近景之三殿細部、雙色舊化綠筒瓦、112 件 Blender 構件、街道對位與鄰樓於地圖層妥善隱藏 | 符合 | 地圖近景與單體完全同為 387,306 面與 112 件 Blender 實例，`terrain` 為 0/0，`map-top.png` 精準貼合底圖零碰撞 |
 
 ## 差異清單
 
 由沒有參與建模的複核者，把模型和這裡有日期的實景照片並排比對後填寫（`npm run match`，標準見 studio/QUALITY.md）。
 
-實景狀態 2026-06
+實景狀態 2025-09
 
 建模者 bclz19
 
@@ -97,23 +98,24 @@
 | 2 | Independent Photo-Match Reviewer (research subagent) | 73e1c6dd43f2cf0afdb5 | 街上 8、近牆 8 |
 | 3 | Independent Photo-Match Reviewer (research subagent) | 1994ccc64cbf73501b77 | 街上 8、近牆 8 |
 | 4 | Independent Photo-Match Reviewer (research subagent) | ac8a49a24fb4883a96c3 | 街上 8、近牆 8 |
+| 5 | Independent Photo-Match Reviewer (research subagent) | b0bcad11ec1754fef12d | 街上 8、近牆 8、登記視角 5 |
 
 ### 逐項結論
 
 | 標準 | 結論 | 依據 |
 |---|---|---|
-| 地圖遠看 | 合格 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_01.jpg) 對照2026-06-13遠景照03.jpg、05.jpg及2009年20.jpg，第三輪進一步完成深灰古樸石灣花脊與廟後高大濃密深綠樹冠背景，連同深青綠舊化琉璃瓦頂、左側化寶爐綠瓦亭、隨坡2至4級台階、灰褐行人路與善德宮八角窗山牆，遠看街區尺度的輪廓、主色與明暗層次吻合實景；第四輪03-r4.jpg、05-r4.jpg及20-r4.jpg複核無退步。（沿用第 3 輪） |
-| 街上看 | 合格 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_01.jpg) 對照第四輪03-r4.jpg、05-r4.jpg、28-r4.jpg及eye-street-r4.jpg全部八個方向，荷李活道正面三殿開間、綠瓦圍牆帽、對聯門柱與隨坡石級、樓梯街善德宮暖光入口與跌級白牆表現穩定；廟後老榕樹已退讓並抬高至石砌擋土花台之上（eye-street-r4.jpg 201°、246°），156°至246°後巷通道暢通整潔，不再出現樹根穿插花槽或佔據路面，街上看核實合格。 |
-| 走近看 | 合格 | [2020-03-26](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%9B%9B%E6%96%B9%E8%A1%97_Square_Street_%E6%A8%93%E6%A2%AF%E8%A1%97_Ladder_Street_March_2020_SS2_01.jpg) 對照第四輪28-r4.jpg及eye-near-r4.jpg全部八個離牆3米視角：善德宮白灰泥平滑無條紋並配整石斑駁麻石門框與暖光室內景深（291°）；246°、201°與156°後巷通道已完全清空不再被巨型樹幹堵死，青磚與花崗岩牆腳接縫與石粒清晰（111°、156°、201°）；21°、336°、66°前殿鐵閘、八塊紅底告示牌、廊內大鼓、佛光普照門額、深青綠搭接瓦頂與深灰花脊細部到位，走近看核實合格。 |
-| 體量與比例 | 合格 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_02.jpg) 對照2026-06-13的03.jpg、05.jpg及2009年20.jpg、2020年28.jpg，三進建築開間與屋頂跌落、左側化寶爐綠瓦亭、無中央多餘方盒、左低右高2至4級台階、加寬門柱線腳、居中善德宮八角窗山牆與樓梯街跌級圍牆維持準確；第四輪03-r4.jpg、05-r4.jpg、20-r4.jpg及28-r4.jpg複核無退步。（沿用第 3 輪） |
-| 金屬 | 合格 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_12.jpg) 對照2026-06-13的13.jpg、14.jpg、15.jpg及04.jpg，天井古銅包漿三足香爐、古銅鹿與金屬吊香管網、前院細瘦紅框米白回紋鐵閘、各殿直條鐵閘、法定古蹟銅牌與正殿神案銅五供表現穩健；第四輪外景與行人視角複核無退步。（沿用第 3 輪） |
-| 玻璃 | 合格 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_11.jpg) 對照2026-06-13的13.jpg、14.jpg、18.jpg、19.jpg及20.jpg、28.jpg，天井密集暖琥珀玻璃小吊燈、正殿六角木宮燈、天井半透明採光天窗及外牆反光八角窗與高窗均達標；第四輪20-r4.jpg與28-r4.jpg外窗複核無退步。（沿用第 3 輪） |
-| 石材磚瓦 | 合格 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_03.jpg) 對照2026-06-13的03.jpg、04.jpg、07.jpg、09.jpg及2020年28.jpg，深青綠搭接琉璃筒瓦、圍牆瓦帽、青磚、斑駁花崗岩鋪地與牆腳、善德宮平滑白灰泥與整石麻石門框、石獅及室內燻黑磚牆均已達標；第四輪eye-near-r4.jpg與28-r4.jpg複核無退步。（沿用第 3 輪） |
-| 標誌構件 | 合格 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_11.jpg) 對照2026-06-13的04.jpg、06.jpg、07.jpg、12.jpg、13.jpg、14.jpg、19.jpg及2020年25.jpg，深灰浮雕石灣花脊、暗土褐細密塔香配紅紙牌與纖薄鐵架承灰盤、深紅金雕屏門、抱柱聯、「帝德同沾」「神威普佑」雙匾、前院無錯字對聯、列聖宮壁畫、古銅鹿、銅爐及六角木宮燈均已達標；第四輪外景花脊與對聯複核無退步。（沿用第 3 輪） |
-| 入口與地面層 | 合格 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_04.jpg) 對照2026-06-13的03.jpg、04.jpg、07.jpg及2020年28.jpg，荷李活道三殿入口與樓梯街善德宮入口（無石級阻擋、整石麻石門框、開敞暖光走廊景深、石額與簷底雙射燈）均清楚易進；第四輪28-r4.jpg與eye-near-r4.jpg（21°、66°、291°）複核無退步。（沿用第 3 輪） |
-| 室內 | 合格 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_11.jpg) 對照2026-06-13室內照06.jpg、08.jpg至19.jpg，天井與側室燻黑牆頂、天窗冷光與密集暖琥珀長明燈及燃燭煙霧對比鮮明，屏門廳、正殿神壇五供與金榜題名紅榜及側室鐘鼓財神壇陳設到位；第四輪透過eye-near-r4.jpg（21°、291°）門內可見室內景深無退步。（沿用第 3 輪） |
-| 綠植 | 合格 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_02.jpg) 對照第四輪03-r4.jpg、05-r4.jpg、20-r4.jpg、28-r4.jpg及eye-street-r4.jpg（246°、201°、156°）、eye-near-r4.jpg（246°），列聖宮、公所及善德宮後方高大濃密深綠山坡樹冠與實景高度位置相符；廟後喬木已正確退讓並抬高至獨立石砌擋土花台之上，完全消除氣根溢出花槽、壓佔通道、穿牆及246°近景遮擋問題，葉簇色澤與收口自然，綠植項核實合格。 |
-| 周邊 | 合格 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_01.jpg) 對照第四輪03-r4.jpg、05-r4.jpg、28-r4.jpg及eye-street-r4.jpg、eye-near-r4.jpg，荷李活道由東向西微斜配2至4級漸變石級與舊化香港行人路石板渠蓋，樓梯街石級扶手退讓善德宮入口，廟後邊界亦已加設整齊石砌擋土台收住山坡喬木、令246°至156°後巷鋪地暢通無阻；2026年竹棚帆布、綠帳篷及2020年節慶／疫情／商戶易拉架等臨時物維持合理省略，周邊項核實合格。 |
+| 地圖遠看 | 合格 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_01.jpg) 對照2026-06-13街景遠景照26_manmo_2026_06.jpg（及03-r5.jpg、05-r5.jpg、view-front.png、map-close.png），模型呈現2025年未搭棚常態：主殿褪色偏藍青綠舊瓦與前院矮牆門柱淺草綠瓦（配白灰瓦口）分層清晰，深灰古樸石灣花脊、左側化寶爐綠瓦亭、廟後高大深綠樹冠及兩旁舊樓街廓在遠景下的輪廓、主色塊與明暗分層均與實景吻合。 |
+| 街上看 | 合格 | [2025-09-06](https://commons.wikimedia.org/wiki/File:20250906_Man_Mo_Temple.jpg) 對照2025-09-06正面照25_manmo_2025_09-r5.jpg、26_manmo_2026_06-r5.jpg、04-r5.jpg、28-r5.jpg及eye-street-r5.jpg全部八個方向，前院四支門柱朱紅粗筆對聯與微凹石板比例醒目，粗顆粒舊化米白灰泥配三層立體線腳與簷下／窗台雨痕自然，淺草綠牆帽瓦口外露白灰清晰，荷李活道街具與鄰樓銜接穩固，樓梯街善德宮與廟後石砌花台喬木無懸空與穿插，街上看核實合格。 |
+| 走近看 | 合格 | [2025-09-06](https://commons.wikimedia.org/wiki/File:20250906_Man_Mo_Temple.jpg) 對照25_manmo_2025_09-r5.jpg、04-r5.jpg、28-r5.jpg及eye-near-r5.jpg全部八個離牆3米視角：336°近看前院矮牆呈現真實粗顆粒灰泥、立體外挑線腳、局部深灰雨漬及淺草綠瓦口白灰泥批盪；21°與66°鐵閘、八塊紅底告示牌、大鼓、佛光普照、偏藍舊化主殿筒瓦與深灰花脊細節銳利；291°善德宮整石麻石框與平滑白牆完好；246°至111°後巷青磚麻石腳清晰且通行暢通，走近看核實合格。 |
+| 體量與比例 | 合格 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_02.jpg) 對照2026-06-13的03.jpg、05.jpg及2020年28.jpg，三進建築開間與屋頂跌落、左側化寶爐綠瓦亭、無中央多餘方盒、左低右高2至4級台階、寬厚門柱、居中善德宮八角窗山牆與樓梯街跌級圍牆維持準確；第五輪03-r5.jpg、05-r5.jpg、28-r5.jpg及sheet.png複核無退步。（沿用第 4 輪） |
+| 金屬 | 合格 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_12.jpg) 對照2026-06-13的13.jpg、14.jpg、15.jpg及04.jpg，天井古銅包漿三足香爐、古銅鹿、金屬吊香管網、前院細瘦紅框回紋鐵閘、各殿直條鐵閘、法定古蹟銅牌與正殿銅五供表現穩健；第五輪04-r5.jpg、09-r5.jpg（銅鐘）、13-r5.jpg與15-r5.jpg複核無退步。（沿用第 4 輪） |
+| 玻璃 | 合格 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_11.jpg) 對照2026-06-13的13.jpg、14.jpg、18.jpg、19.jpg及20.jpg、28.jpg，天井密集暖琥珀玻璃小吊燈、正殿六角木宮燈、天井半透明採光天窗及外牆反光八角窗與高窗均達標；第五輪13-r5.jpg、19-r5.jpg與28-r5.jpg複核無退步。（沿用第 4 輪） |
+| 石材磚瓦 | 合格 | [2025-09-06](https://commons.wikimedia.org/wiki/File:20250906_Man_Mo_Temple.jpg) 對照2025-09-06正面照25_manmo_2025_09-r5.jpg、26_manmo_2026_06-r5.jpg、04-r5.jpg、28-r5.jpg及eye-near-r5.jpg（336°、66°、291°），大殿屋頂已呈現偏藍褪色舊化青綠筒瓦，門柱頂蓋與前院矮牆壓頂則獨立呈現較淺的舊化草綠筒瓦並清楚露出瓦口與簷底白色石灰泥批盪；前院門柱與矮牆灰泥具粗顆粒肌理、多層外挑立體線腳與自然雨痕污跡，同時善德宮保持細膩平滑白灰泥與整石麻石框，外牆青磚、斑駁花崗岩地磚及室內燻黑磚牆全面達標。 |
+| 標誌構件 | 合格 | [2025-09-06](https://commons.wikimedia.org/wiki/File:20250906_Man_Mo_Temple.jpg) 對照2025-09-06正面照25_manmo_2025_09-r5.jpg、04-r5.jpg、25-r5.jpg、26-r5.jpg及06-r5.jpg、13-r5.jpg，四支前院門柱（「神恩聖澤五環安」「文德武功雙帝祀」「千祥百福蔭羣生」「列聖諸神崇一體」）已重繪為醒目朱紅粗毛筆大字幾乎佔滿微凹石板高度，並配細密深色直行1961年紀年與芳名落款；連同深灰浮雕石灣花脊、列聖宮簷下壁畫、暗褐細密塔香與紅紙牌、古銅鹿與三足銅爐、金雕紅屏門、弧形金漆抱柱聯及「帝德同沾」「神威普佑」雙匾，全數標誌構件皆準確到位。 |
+| 入口與地面層 | 合格 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_04.jpg) 對照2026-06-13的03.jpg、04.jpg、07.jpg及2020年28.jpg，荷李活道三殿入口與樓梯街善德宮入口均清楚易進且細節到位；第五輪07-r5.jpg、25_manmo_2025_09-r5.jpg、28-r5.jpg及eye-near-r5.jpg（21°、291°）複核無退步。（沿用第 4 輪） |
+| 室內 | 合格 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_08.jpg) 對照2026-06-13室內照06.jpg、08.jpg、09.jpg、13.jpg、15.jpg、19.jpg及單體視角view-alcove.png、view-screen.png，第五輪室內暖光補光令東隅鐘鼓偏壇與文武廟雕花屏門保留幽暗古廟氛圍同時細節極為清晰可辨：09-r5.jpg與view-alcove.png清楚呈現古銅鐘木架、大鼓與「多謝捐助善款」牌、石碑、兩個紅金「善款箱 DONATION」、雙木雕神龕與焚香、財神壇、香沙盆及燻黑磚牆；06-r5.jpg、08-r5.jpg與view-screen.png清晰映出紅金鏤雕屏門、弧形金漆行草抱柱聯與「帝德同沾」「神威普佑」雙匾；天井塔香長明燈與正殿神壇（13-r5.jpg、15-r5.jpg、19-r5.jpg）維持優異水準。 |
+| 綠植 | 合格 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_02.jpg) 對照03-r5.jpg、05-r5.jpg、28-r5.jpg、eye-street-r5.jpg（246°、201°、156°）及eye-near-r5.jpg（246°、201°），廟後與樓梯街高大濃密深綠山坡樹冠高度自然，廟後喬木均穩坐於獨立石砌擋土花台之上，無根系溢出花槽、無穿牆亦無遮擋近景通行，第五輪複核無退步。（沿用第 4 輪） |
+| 周邊 | 合格 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_01.jpg) 對照2026-06-13街景照26_manmo_2026_06-r5.jpg、view-front.png、view-halls.png、eye-street-r5.jpg、sheet.png及map-top.png、map-close.png，荷李活道與樓梯街路面具備磨損深灰柏油、白虛線與邊線、矩形鑄鐵渠蓋、路緣集水格柵、舊化行人路石板、導盲磚、紅消防栓、高桿街燈、橘色垃圾桶、路牌與東側金屬護欄；單體與對照視角中妥善補建樓梯街轉角白黑條紋六層舊樓（含地舖、冷氣與外露白喉管）、廟後暖米舊樓與紅磚樓角及東側紅棕鋼架鄰牆且全部落地無懸空；map-top.png與map-close.png確認單體鄰樓於地圖層妥善隱藏，與底圖建築零碰撞。2026年6月主脊重修竹棚屬臨時工程，模型按2025-09常態省略合理。 |
 
 ### 差異
 
@@ -143,6 +145,67 @@
 | 遠景建築群主色塊、明暗層次與輪廓失真 | 地圖遠看 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_01.jpg) | 2026-06-13的03.jpg、05.jpg遠看整體色調沉穩厚重：深青綠偏暗的舊化瓦頂、深灰古樸花脊、暖米白微舊圍牆與後方濃密深綠樹冠層次分明，建築緊貼荷李活道緩坡自然落位。 | 遠看（01-r1.jpg、03-r1.jpg）屋頂過於螢光翠綠、屋脊過分五彩繽紛、白牆與路面過亮過平，加上7級高台階、中央突兀紅綠方盒與廟後光禿藍天，與實景沉穩古廟色塊和輪廓差異明顯。 | 嚴重 | 配合瓦頂降飽和加深青綠、屋脊轉深灰古色、補回左側綠瓦化寶爐亭與廟後濃密高大樹冠、修正前院坡度台階及壓低白牆與路面明度，讓建築群在街區遠景下的主色與明暗分塊吻合03.jpg與05.jpg。 | 1→2 | 複核者確認已修正 |
 | 善德宮及後院白灰泥外牆出現重複垂直灰條紋（第二輪新退步） | 石材磚瓦 | [2020-03-26](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%9B%9B%E6%96%B9%E8%A1%97_Square_Street_%E6%A8%93%E6%A2%AF%E8%A1%97_Ladder_Street_March_2020_SS2_01.jpg) | 2020-03-26舊照28.jpg及2020-03-02舊照27.jpg顯示，善德宮、樓梯街跌級圍牆與前院白灰泥牆面為細膩略帶粗糙顆粒的暖灰白色灰泥，僅在簷底、窗台與牆腳有不規則淡雅水漬，並無規律垂直條紋。 | 對比前後兩輪eye-street-r1/r2（291°、246°）、eye-near-r1/r2（291°、246°）及28-r2.jpg，第二輪新增的白牆舊化貼圖被縱向拉成密集規律的垂直淺灰條碼狀豎紋，布滿整片善德宮立面、樓梯街白牆與後院圍牆，視覺上像直紋浪板而非平滑灰泥。 | 一般 | 移除縱向拉伸的重複灰條紋貼圖，改用無方向性的細顆粒灰泥凹凸法線與高頻雜訊色差貼圖，僅於簷口正下方、窗角及接近地面處疊加局部柔和不規則的淺灰水漬。 | 2→3 | 複核者確認已修正 |
 | 廟後巷道巨型榕樹樹幹及氣根溢出花槽並佔據行人通道（第三輪退步） | 周邊 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_02.jpg) | 2026-06-13的03.jpg、05.jpg及2020年28.jpg顯示，高大深綠喬木生長於廟宇後方較高坡地與樓梯街圍牆內側，並非在廟後狹窄平地通道上擠出吞沒花槽、阻塞路面的巨型榕樹幹。 | 對比eye-street-r2/r3（246°、201°、156°）及eye-near-r2/r3（246°），第二輪原已收進石花槽的廟後榕樹在第三輪大幅放大後退步：龐大板根與氣根穿過並溢出石花槽鋪滿整個後巷鋪地，201°處巨幹更毫無花槽直接壓在行人地磚上，246°離牆3米視角逾半畫面被粗糙拉扯樹皮的巨型樹幹堵死。 | 一般 | 將提供正面與樓梯街高大樹冠背景的喬木退讓至廟後獨立加高花台／坡地內（切勿直接放大緊貼後牆狹窄通道上的老榕樹），確保所有樹幹基部與氣根完全收於尺寸匹配的泥土花槽內、不穿插石槽壁亦不阻擋eye-street／eye-near的246°與201°後巷鋪地。 | 3→4 | 複核者確認已修正 |
+| 四支前院門柱石刻對聯字色偏黑且字形偏細小 | 標誌構件 | [2025-09-06](https://commons.wikimedia.org/wiki/File:20250906_Man_Mo_Temple.jpg) | 2025-09-06正面特寫照25_manmo_2025_09.jpg（及2020年25.jpg、26.jpg）顯示，四支門柱上的石板對聯均為鮮明深紅／朱紅色粗勁毛筆大字，幾乎佔滿整塊微凹淺灰白石板高度，並配細小深色直行1961年紀年與捐獻落款。 | 25_manmo_2025_09-r5.jpg、04-r5.jpg、25-r5.jpg與26-r5.jpg顯示，四支前院門柱（「神恩聖澤五環安」「文德武功雙帝祀」「千祥百福蔭羣生」「列聖諸神崇一體」）均已改為飽滿醒目的朱紅色粗勁毛筆大字，幾乎佔滿微凹淺灰石板高度，並附清晰細小的深色直行「一九六一年歲次庚子孟春穀旦」及芳名落款，與2025-09-06實景照高度吻合。 | 一般 | 重繪全部四支門柱（神恩聖澤五環安、文德武功雙帝祀、千祥百福蔭羣生、列聖諸神崇一體）為高解析朱紅粗筆大字佔滿微凹石板，並保留1961年紀年及手繪細密落款筆觸。 | 4→5 | 複核者確認已修正 |
+| 大殿屋頂藍綠瓦與門柱矮牆淺草綠瓦缺乏色差及白灰瓦口 | 石材磚瓦 | [2025-09-06](https://commons.wikimedia.org/wiki/File:20250906_Man_Mo_Temple.jpg) | 2025-09-06的25_manmo_2025_09.jpg及2026-06-13的26_manmo_2026_06.jpg（連同25.jpg、26.jpg）清晰呈現兩種不同綠瓦色調：大殿屋頂為偏藍的褪色青綠／藍綠舊瓦，門柱頂蓋與矮圍牆壓頂則為明顯較淺的舊化草綠／玉綠，且瓦口圓圈內與簷底清楚露出白色石灰泥批盪。 | 25_manmo_2025_09-r5.jpg、26_manmo_2026_06-r5.jpg、eye-street-r5.jpg（21°、66°）及eye-near-r5.jpg（336°、66°）清晰呈現兩層綠瓦色差：大殿屋頂與化寶爐亭為偏藍褪色的舊化青綠筒瓦配灰塵瓦溝，四座門柱頂蓋與前院矮圍牆壓頂則明顯轉為較淺的舊化草綠筒瓦，且每顆瓦口圓孔內與瓦簷底部均清楚露出白色石灰泥批盪。 | 一般 | 將大殿屋頂改為偏藍褪色青綠舊瓦並加積塵灰縫；門柱頂蓋與矮圍牆獨立改用較淺舊化草綠瓦，於Blender門柱帽與矮牆壓頂補齊清晰外露的白色石灰泥瓦口與簷底灰漿帶。 | 4→5 | 複核者確認已修正 |
+| 前院白牆矮圍牆與門柱灰泥偏平白且缺立體線腳與局部雨痕 | 石材磚瓦 | [2025-09-06](https://commons.wikimedia.org/wiki/File:20250906_Man_Mo_Temple.jpg) | 2025-09-06的25_manmo_2025_09.jpg、2026-06-13的26_manmo_2026_06.jpg及2020年26.jpg、27.jpg顯示，前院門柱與矮圍牆為明顯粗糙顆粒肌理的舊化米白灰泥，柱頂瓦簷下與圍牆頂端具多層立體外挑線腳，線腳下方、綠竹節欄杆窗台下及柱腳帶有明顯垂直深灰黑雨水污跡與斑駁水漬。 | 25_manmo_2025_09-r5.jpg、04-r5.jpg、eye-near-r5.jpg（336°）及eye-street-r5.jpg（21°、66°）顯示，前院門柱與矮圍牆已具備明顯粗顆粒肌理的舊化米白灰泥質感、多層外挑立體頂部線腳與竹節窗台收口，線腳下方、窗台下與牆腳帶有自然斑駁的深灰雨水污跡；且28-r5.jpg與eye-near-r5.jpg（291°）確認善德宮平滑白牆未受影響。 | 一般 | 升級前院灰泥為粗顆粒凹凸舊化米白灰泥貼圖與高粗糙度材質，於四門柱頂及矮圍牆頂補建三層外挑立體線腳與竹節窗台線腳，並於線腳下、窗台下與柱腳局部疊加垂直深灰黑雨痕（不影響善德宮白牆）。 | 4→5 | 複核者確認已修正 |
+| 東隅鐘鼓偏壇與雕花屏門兩個殿內視角過暗難辨細節 | 室內 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_08.jpg) | 2026-06-13室內照06.jpg、08.jpg及09.jpg中，廟內雖香煙繚繞、幽暗古舊，但1847銅鐘木架、大鼓與多謝捐助善款牌、雙木雕神龕、財神壇、善款箱、燻黑青磚縫，以及紅金鏤雕擋中屏門與帝德同沾／神威普佑雙匾均能清楚辨識木質、金箔與青銅質感及立體輪廓。 | view-alcove.png、view-screen.png、06-r5.jpg、08-r5.jpg與09-r5.jpg的殿內暖琥珀補光與明度平衡優異：東隅鐘鼓偏壇清楚呈現古銅鐘木架、大鼓、「THANK YOU FOR YOUR KIND DONATIONS／多謝捐助善款」金牌、兩座紅金「善款箱 DONATION」、雙木雕神龕與焚香、財神壇、灰石香爐及燻黑磚牆；雕花屏門清晰呈現紅金鏤雕門面、弧形金漆抱柱聯與「帝德同沾」「神威普佑」雙匾，既有幽暗香火氣氛又細節畢現。 | 一般 | 於文武廟室內（單體與比對渲染）加入多盞暖琥珀色長明燈與香案點光源，調高alcove與screen視角光照與曝光並精修鐘鼓架、多謝捐助善款牌、善款箱、請高舉香枝告示及紅金屏門／雙匾金漆反光，令室內保留昏暗氛圍同時質感輪廓清晰可辨。 | 4→5 | 複核者確認已修正 |
+| 荷李活道與樓梯街街面設施偏單薄且欠缺兩旁鄰樓背景 | 周邊 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_01.jpg) | 2026-06-13街景照26_manmo_2026_06.jpg顯示，前方荷李活道為磨損深灰柏油配白色虛線／邊線、鑄鐵矩形渠蓋與路緣集水溝格柵，行人路磨損帶漬並設紅消防栓、高桿街燈、護欄及垃圾桶；兩旁緊鄰樓梯街轉角白黑橫條紋六層舊樓（連地舖、冷氣與外露白喉管）、公所後方暖米舊樓與紅磚樓角及東側深紅棕構架與鄰牆收口。 | 26_manmo_2026_06-r5.jpg、view-front.png、view-halls.png、eye-street-r5.jpg（336°、66°）及sheet.png顯示，荷李活道與樓梯街已換上磨損柏油路面、白色標線、矩形鑄鐵渠蓋、路緣集水格柵、舊化石板行人路、紅消防栓、高桿街燈、橘色垃圾桶、路牌與金屬護欄；兩旁亦補建穩固落地的樓梯街轉角白黑條紋六層舊樓（含冷氣與外露白喉管）、廟後暖米舊樓與紅磚樓角及東側紅棕鋼構鄰牆；map-top.png與map-close.png確認鄰樓於地圖模式妥善隱藏，與底圖建築零碰撞。 | 一般 | 全面採用共用道具HK_PROPS.roadside與HK_PROPS.street重做荷李活道磨損柏油、石板鋪地、白色標線、鑄鐵渠蓋、集水格柵、紅消防栓、街燈柱、護欄、導盲磚與垃圾桶；於非點擊單體鄰樓群組補建樓梯街轉角白黑條紋六層舊樓（連冷氣與外露白喉管）、廟後暖米舊樓／紅磚樓角與東側紅棕鋼構鄰牆收口（地圖層隱藏以免與底圖鄰樓衝突）。 | 4→5 | 複核者確認已修正 |
+
+### 招牌和文字
+
+| 模型上的文字 | 結論 | 依據 |
+|---|---|---|
+| 上中三市豬肉行敬送 | 另有來源 | https://temples.tungwahcsd.org |
+| 神恩聖澤五環安 | 照片讀得到 | [2025-09-06](https://commons.wikimedia.org/wiki/File:20250906_Man_Mo_Temple.jpg) |
+| 文德武功雙帝祀 | 照片讀得到 | [2025-09-06](https://commons.wikimedia.org/wiki/File:20250906_Man_Mo_Temple.jpg) |
+| 一九六一年歲次庚子孟春穀旦 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_03.jpg) |
+| 千祥百福蔭羣生 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_03.jpg) |
+| 列聖諸神崇一體 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_03.jpg) |
+| 文武廟 | 照片讀得到 | [2025-09-06](https://commons.wikimedia.org/wiki/File:20250906_Man_Mo_Temple.jpg) |
+| 列聖宮 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_04.jpg) |
+| 公所 | 另有來源 | https://www.amo.gov.hk/en/infocentre.php?id=205 |
+| 善德宮 | 照片讀得到 | [2020-03-26](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%9B%9B%E6%96%B9%E8%A1%97_Square_Street_%E6%A8%93%E6%A2%AF%E8%A1%97_Ladder_Street_March_2020_SS2_01.jpg) |
+| 步月 | 另有來源 | https://www.amo.gov.hk/en/infocentre.php?id=205 |
+| 履中 | 另有來源 | https://www.amo.gov.hk/en/infocentre.php?id=205 |
+| DECLARED MONUMENT | 另有來源 | https://www.amo.gov.hk/en/infocentre.php?id=205 |
+| MAN MO TEMPLE COMPOUND | 另有來源 | https://www.amo.gov.hk/en/infocentre.php?id=205 |
+| 法定古蹟 | 另有來源 | https://www.amo.gov.hk/en/infocentre.php?id=205 |
+| 東華三院 | 照片讀得到 | [2013-08-08](https://commons.wikimedia.org/wiki/File:Man_Mo_Temple_-_Hong_Kong_-_Sarah_Stierch_01.jpg) |
+| 此廟宇乃由東華三院管理 | 照片讀得到 | [2013-08-08](https://commons.wikimedia.org/wiki/File:Man_Mo_Temple_-_Hong_Kong_-_Sarah_Stierch_01.jpg) |
+| 不准用閃光燈拍攝 | 照片讀得到 | [2013-08-08](https://commons.wikimedia.org/wiki/File:Man_Mo_Temple_-_Hong_Kong_-_Sarah_Stierch_01.jpg) |
+| 不准吸煙 | 照片讀得到 | [2013-08-08](https://commons.wikimedia.org/wiki/File:Man_Mo_Temple_-_Hong_Kong_-_Sarah_Stierch_01.jpg) |
+| NO SMOKING | 照片讀得到 | [2013-08-08](https://commons.wikimedia.org/wiki/File:Man_Mo_Temple_-_Hong_Kong_-_Sarah_Stierch_01.jpg) |
+| 保持莊嚴肅靜 | 照片讀得到 | [2013-08-08](https://commons.wikimedia.org/wiki/File:Man_Mo_Temple_-_Hong_Kong_-_Sarah_Stierch_01.jpg) |
+| 小心香火 | 照片讀得到 | [2013-08-08](https://commons.wikimedia.org/wiki/File:Man_Mo_Temple_-_Hong_Kong_-_Sarah_Stierch_01.jpg) |
+| BEWARE OF NAKED FLAME | 照片讀得到 | [2013-08-08](https://commons.wikimedia.org/wiki/File:Man_Mo_Temple_-_Hong_Kong_-_Sarah_Stierch_01.jpg) |
+| 小心地滑 | 照片讀得到 | [2013-08-08](https://commons.wikimedia.org/wiki/File:Man_Mo_Temple_-_Hong_Kong_-_Sarah_Stierch_01.jpg) |
+| SLIPPERY FLOOR | 照片讀得到 | [2013-08-08](https://commons.wikimedia.org/wiki/File:Man_Mo_Temple_-_Hong_Kong_-_Sarah_Stierch_01.jpg) |
+| 小心梯級 | 照片讀得到 | [2013-08-08](https://commons.wikimedia.org/wiki/File:Man_Mo_Temple_-_Hong_Kong_-_Sarah_Stierch_01.jpg) |
+| BEWARE OF STEPS | 照片讀得到 | [2013-08-08](https://commons.wikimedia.org/wiki/File:Man_Mo_Temple_-_Hong_Kong_-_Sarah_Stierch_01.jpg) |
+| 購買寶燭請往 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_04.jpg) |
+| 文武廟櫃位 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_04.jpg) |
+| 佛光普照 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_04.jpg) |
+| 庚子年主席 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_07.jpg) |
+| 公元二零二零年歲次庚子吉日 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_07.jpg) |
+| 東華三院一百五十周年紀念 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_07.jpg) |
+| 帝德同沾 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_05.jpg) |
+| 光緒癸巳年季冬吉旦 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_05.jpg) |
+| 神威普佑 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_05.jpg) |
+| 文謨武烈 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_22.jpg) |
+| 同慶安瀾 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_22.jpg) |
+| 帝德如天 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_22.jpg) |
+| THANK YOU FOR YOUR KIND DONATIONS | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_08.jpg) |
+| 多謝捐助善款 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_08.jpg) |
+| 財神 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_08.jpg) |
+| 善款箱 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_08.jpg) |
+| DONATION | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_08.jpg) |
+| 請高舉香枝 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_08.jpg) |
+| 以策安全 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_08.jpg) |
+| 金榜題名 | 照片讀得到 | [2026-06-13](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_13.jpg) |
+| Ladder Street | 照片讀得到 | [2001-05-06](https://commons.wikimedia.org/wiki/File:Ladder_Street_%E6%A8%93%E6%A2%AF%E8%A1%97_(6934810305).jpg) |
+| 樓梯街 | 照片讀得到 | [2001-05-06](https://commons.wikimedia.org/wiki/File:Ladder_Street_%E6%A8%93%E6%A2%AF%E8%A1%97_(6934810305).jpg) |
+| Hollywood Road | 另有來源 | https://www.amo.gov.hk/en/infocentre.php?id=205 |
+| 荷李活道 | 另有來源 | https://www.amo.gov.hk/en/infocentre.php?id=205 |
 
 ## 空間抽查
 
@@ -156,7 +219,8 @@
 
 ## 現況
 
-- 已核對方向與部位：荷李活道北立面三幢毗連殿宇（文武廟、列聖宮、公所）、深青綠搭接舊化琉璃筒瓦與深炭灰古舊石灣花脊、左側化寶爐綠瓦亭、隨坡 2–4 級漸變石階、四座寬厚綠瓦柱帽門柱與更正後無錯字石刻對聯（「千祥百福蔭羣生」等，附 1961 年紀年落款）、列聖宮簷下嶺南壁畫與嵌牆石額、通頂細密直條紅矛頭鐵閘與東華八塊紅底告示牌、文武廟燻黑幽暗室內（84 盞暗土褐細密塔香與纖薄鐵架承灰盤、72 盞暖琥珀玻璃長明燈、冷白格柵採光天窗、古銅包漿獅耳香爐與銅鹿、紅金木雕擋中屏門、弧形金漆抱柱聯、「神威普佑」「帝德同沾」雙匾、六角木宮燈、3D 正殿神壇銅五供／神將／金榜題名紅榜及東隅 1847 鐘鼓偏壇）、樓梯街西側善德宮平滑白灰跌級牆／居中八角窗／整石麻石凹門與暖光門廳／簷底雙射燈，以及退入廟後加高麻石擋土花台的濃密深綠山坡喬木（後巷暢通無遮擋）。
+- 實景基準說明：2026 年 6 月照片（`HK_-_Man_Mo_Temple_(2026)_-_IMG_01.jpg`）顯示文武廟正搭棚重修主脊，本模型刻意保留維修前之 2025 年完整原貌（以 2025-09-06 實景照為主基準），不重現臨時工程竹棚架與帆布。
+- 已核對方向與部位：荷李活道北立面三幢毗連殿宇（文武廟、列聖宮、公所）、雙色區分舊化綠琉璃筒瓦（大殿偏藍褪色青綠 vs 門柱頂蓋與矮圍牆淺草綠配外露白灰批盪瓦口）、深炭灰古舊石灣花脊、左側化寶爐綠瓦亭、隨坡 2–4 級漸變石階、粗顆粒舊化米白灰泥與三層外挑線腳加局部深灰雨痕、四座門柱重描朱紅粗筆石刻對聯（「神恩聖澤五環安／文德武功雙帝祀」「千祥百福蔭羣生／列聖諸神崇一體」附 1961 紀年）、列聖宮簷下嶺南壁畫與嵌牆石額、通頂細密直條紅矛頭鐵閘與東華八塊實景核對紅底告示牌、文武廟提亮細節且保留昏暗煙燻氣氛的室內（補加暖光長明燈／香案點光源令東隅鐘鼓偏壇與雕花屏門清晰可讀，84 盞暗土褐細密塔香、72 盞暖琥珀玻璃長明燈、冷白採光天窗、古銅香爐與銅鹿、紅金雕花擋中與「神威普佑」「帝德同沾」雙匾、3D 正殿神壇銅五供與「金榜題名」紅榜）、樓梯街善德宮跌級白牆與暖光入口、採用共用 `HK_PROPS.roadside` 與 `HK_PROPS.street` 構建之磨損荷李活道柏油／標線／渠蓋／格柵／消防栓／街燈／護欄／垃圾桶及單體兩旁鄰樓背景，以及廟後擋土花台山坡榕樹。
 - 仍為估計或未核實之處：各殿屋脊與地坪確切施工標高（無公開竣工測繪圖，依多組照片疊圖校準）、南面後牆高窗細節（因背靠必列者士街護土牆及住宅高樓缺乏無阻正面照而按傳統嶺南青磚牆推定）及列聖宮／公所深處次要神壇佈局。
 - Blender 混合重建：使用 Blender 5.2.6 LTS 執行 `npm run hybrid -- man-mo-temple --rebuild`，八支腳本（`shiwan_ridge.py`、`wok_ear_gable.py`、`gate_pier_cap.py`、`guardian_lion.py`、`spiral_incense.py`、`incense_burner.py`、`bronze_deer.py`、`corbel_bracket.py`）全數重建位元組一致且無 `__pycache__`，地圖近景與單體均掛接 `manMoShiwanRidge × 6`、`manMoWokEarGable × 4`、`manMoGatePierCap × 4`、`manMoGuardianLion × 2`、`manMoIncenseCoil × 84`、`manMoIncenseBurner × 4`、`manMoBronzeDeer × 2`、`manMoCorbelBracket × 6`（共 112 實例），遠景模型零載入近景資產。
 - 檢查結果：遠景模型 6,940 三角面 / 48 次繪製 / 38 KB 腳本（遠低於 200k / 150 / 100 KB 預算）；近景與單體同為 372,774 面（遠低於 60 萬預算）、細密小件 0.0%、平塗大面 0.7%；`terrain` 為 0 / 0，`scope` 為 `Shared: 0`，`links` 30 條 0 死鏈，五條空間抽查全數通過；已完成四輪獨立實景比對盲審（`npm run match`，12/12 項標準全數合格，24/24 項差異全數經獨立複核者確認已修正）並通過 `npm run ready -- --base origin/main`。

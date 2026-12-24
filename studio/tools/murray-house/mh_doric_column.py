@@ -42,10 +42,10 @@ profile = [
     (3.655, 0.304),  # echinus rim
     (3.665, 0.306),
 ]
-b.lathe_y(profile, 0.0, 0.0, segs=22)
+b.lathe_y(profile, 0.0, 0.0, segs=18)
 
 # Stepped square Doric abacus (3.66..3.80 m)
 b.box(0.0, 3.710, 0.0, 0.62, 0.095, 0.62)
 b.box(0.0, 3.778, 0.0, 0.68, 0.044, 0.68)
 
-b.export("MurrayDoricColumn", "mhDoricColumn", bevel=0.004, split_angle=0.58)
+b.export("MurrayDoricColumn", "mhDoricColumn", bevel=0.0, split_angle=0.58)

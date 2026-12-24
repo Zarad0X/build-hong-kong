@@ -13,7 +13,7 @@
   "heading": -86.08,
   "height": 25.2,
   "breadth": 170,
-  "color": "#c9bfa9",
+  "color": "#c5bba6",
   "shape": "1846 年原建於中環、2000 年原石遷建赤柱海濱的三層古典花崗岩維多利亞官邸美利樓，配深邃多立克與愛奧尼克柱廊、中式四坡瓦頂與八座煙囪，南側毗連 1909 年愛德華鑄鐵鏤空拱頂的赤柱卜公碼頭伸入赤柱灣。",
   "credit": "美利樓（1846 · 2000 年赤柱原石重組）· 佳美道 23 號 · 赤柱卜公碼頭（1900 / 1909 鑄鐵上蓋 · 2007 年遷建）",
   "sources": [
@@ -22,9 +22,11 @@
     ["赤柱卜公碼頭上蓋輪廓（OSM）", "https://www.openstreetmap.org/way/1232203248"],
     ["美利樓與赤柱卜公碼頭海濱全景實景（2026）", "https://commons.wikimedia.org/wiki/File:Blake_Pier_and_Murray_House_in_Stanley_January_2026.jpg"],
     ["美利樓東北角與三層柱廊實景（2025）", "https://commons.wikimedia.org/wiki/File:Exterior_of_Murray_House.jpg"],
-    ["美利樓東立面海濱全景實景", "https://commons.wikimedia.org/wiki/File:Murray_House_Stanley_Hong_Kong.jpg"],
-    ["赤柱卜公碼頭入口銘牌與鑄鐵上蓋實景", "https://commons.wikimedia.org/wiki/File:Blake_Pier_at_Stanley_Entrance.jpg"]
+    ["赤柱美利樓海濱巨石護岸實景（2023）", "https://commons.wikimedia.org/wiki/File:Stanley_Coast_near_Murray_House.jpg"],
+    ["赤柱卜公碼頭入口銘牌與鑄鐵上蓋實景（2024）", "https://commons.wikimedia.org/wiki/File:Blake_Pier_at_Stanley_Entrance.jpg"],
+    ["赤柱卜公碼頭鑄鐵拱頂內部實景（2025）", "https://commons.wikimedia.org/wiki/File:Blake_Pier_at_Stanley_in_October_2025.jpg"]
   ],
+  "props": ["tree", "garden", "street", "roadside"],
   "views": [
     ["orbit", "海濱全貌"],
     ["waterfront", "美利樓東面柱廊"],
@@ -36,7 +38,7 @@
     ["roof", "中式瓦頂與八煙囪"],
     ["night", "赤柱海濱夜色"]
   ],
-  "scenery": ["murray-house_ground", "murray-house_water"],
+  "scenery": ["murray-house_ground", "murray-house_water", "studio_only_road_extension"],
   "shadows": true,
   "closeUp": [72, 42, 118],
   "azimuth": 0.58,

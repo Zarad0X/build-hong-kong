@@ -125,7 +125,7 @@ class MeshBuilder:
         if bevel > 0.0:
             mod = obj.modifiers.new("Bevel", "BEVEL")
             mod.width = bevel
-            mod.segments = 2
+            mod.segments = 1
             mod.angle_limit = 0.55
             mod.limit_method = "ANGLE"
         if split_angle is not None:

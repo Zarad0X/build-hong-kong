@@ -55,4 +55,4 @@ b.lathe_y(shaft_profile, 0.0, 0.0, segs=16)
 b.box(0.0, 3.720, 0.0, 0.36, 0.080, 0.36)
 b.box(0.0, 3.790, 0.0, 0.42, 0.060, 0.42)
 
-b.export("BlakePierIronColumn", "bpIronColumn", bevel=0.003, split_angle=0.58)
+b.export("BlakePierIronColumn", "bpIronColumn", bevel=0.0, split_angle=0.58)

@@ -1,12 +1,14 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/murray-house/stanley_boulder.py -- src/landmarks/murray-house/close/stanley-boulder.js
-Angular cleft Hong Kong coastal granite riprap armor boulder for the Stanley Bay seawall
-revetment fronting Murray House and wrapping the landward foot of Blake Pier.
-Origin at center (0, 0, 0); unit footprint ~2.0 x 1.3 x 1.7 m.
+Natural sea-worn sub-angular Hong Kong granite coastal riprap boulder for Stanley Bay
+(matching 2023-12-26 & 2026-01-06 photos: sturdy quarried monzogranite blocks whose sharp
+cleavage ridges have been softly bevelled by coastal weathering — neither smooth uniform beans
+nor razor-edged crystal shards).
+Origin at center (0, 0, 0); unit footprint ~1.72 x 1.18 x 1.46 m.
 """
 import sys
 sys.dont_write_bytecode = True
 
-from math import cos, sin, pi
+from math import cos, sin
 from pathlib import Path
 import bpy
 import bmesh
@@ -17,44 +19,48 @@ from export_mesh import write_mesh
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bm = bmesh.new()
-bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
+bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.08)
 
-# Sculpt natural cleft granite rock facets using deterministic angular cleavage planes
-planes = [
-    (Vector((0.0, 0.0, 1.0)), 0.64),     # broad slightly sloped top cleavage
-    (Vector((0.0, 0.0, -1.0)), 0.56),    # stable resting bottom
-    (Vector((0.92, 0.32, 0.22)).normalized(), 0.92),
-    (Vector((-0.88, 0.42, 0.20)).normalized(), 0.95),
-    (Vector((0.25, -0.94, 0.24)).normalized(), 0.78),
-    (Vector((-0.30, 0.91, 0.28)).normalized(), 0.80),
-    (Vector((0.65, -0.60, 0.46)).normalized(), 0.82),
-    (Vector((-0.62, -0.58, 0.52)).normalized(), 0.84),
-    (Vector((0.55, 0.65, -0.52)).normalized(), 0.88),
+# Quarried monzogranite fracture planes flattening sides while keeping natural bevelled shoulders
+fractures = [
+    (Vector((0.08, -0.14, 0.98)), 0.54, 0.80),   # pitched quarried top face
+    (Vector((-0.04, 0.06, -0.99)), 0.52, 0.90),  # resting base face
+    (Vector((0.94, 0.24, 0.20)), 0.78, 0.78),    # right split cheek
+    (Vector((-0.90, 0.34, 0.22)), 0.76, 0.78),   # steep left cleavage wall
+    (Vector((0.18, -0.94, 0.24)), 0.68, 0.80),   # seaward front fracture
+    (Vector((-0.24, 0.92, 0.26)), 0.70, 0.76),   # back fracture face
+    (Vector((0.62, -0.58, 0.50)), 0.72, 0.72),   # diagonal bevel shoulder
+    (Vector((-0.58, -0.58, 0.54)), 0.74, 0.72),  # opposing corner bevel
 ]
 
 for v in bm.verts:
-    # Subtle natural anisotropy (wider along X and Y than vertical Z in Blender)
-    p = Vector((v.co.x * 1.12, v.co.y * 0.92, v.co.z * 0.76))
-    # Deterministic micro-facet irregularity
-    bump = 1.0 + 0.11 * sin(p.x * 4.3 + p.y * 2.7) * cos(p.z * 5.1 - p.x * 1.9)
-    p *= bump
-    # Clip smoothly against granite fracture planes for crisp natural quarry edges
-    for n, d in planes:
+    p = Vector((v.co.x * 1.10, v.co.y * 0.92, v.co.z * 0.80))
+    # Subtle natural coastal granite surface irregularity
+    crag = (
+        0.07 * sin(p.x * 3.3 + p.y * 2.5) * cos(p.z * 3.9 - p.x * 1.4)
+        + 0.03 * cos(p.x * 6.8 - p.z * 5.7)
+    )
+    p *= (1.0 + crag)
+    for n_raw, dist, strength in fractures:
+        n = n_raw.normalized()
         proj = p.dot(n)
-        if proj > d:
-            p -= n * (proj - d) * 0.82
+        if proj > dist:
+            p -= n * (proj - dist) * strength
     v.co = p
 
 bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
-mesh = bpy.data.meshes.new("StanleyGraniteBoulder")
+mesh = bpy.data.meshes.new("StanleyGraniteBlock")
 bm.to_mesh(mesh)
 bm.free()
 
-obj = bpy.data.objects.new("StanleyGraniteBoulder", mesh)
+for poly in mesh.polygons:
+    poly.use_smooth = True
+
+obj = bpy.data.objects.new("StanleyGraniteBlock", mesh)
 bpy.context.collection.objects.link(obj)
 es = obj.modifiers.new("EdgeSplit", "EDGE_SPLIT")
 es.use_edge_angle = True
-es.split_angle = 0.45
+es.split_angle = 0.76
 
 deps = bpy.context.evaluated_depsgraph_get()
 eval_obj = obj.evaluated_get(deps)
@@ -64,4 +70,5 @@ write_mesh(
     "mhStanleyBoulder",
     out_path,
     "Murray House & Blake Pier. Generated from studio/tools/murray-house/stanley_boulder.py",
+    stable=True,
 )

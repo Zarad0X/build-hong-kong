@@ -41,7 +41,7 @@ profile = [
     (3.525, 0.242),
     (3.575, 0.228),
 ]
-b.lathe_y(profile, 0.0, 0.0, segs=22)
+b.lathe_y(profile, 0.0, 0.0, segs=18)
 
 # Four-way diagonal Scamozzi Ionic volute scrolls projecting at 45°, 135°, 225°, 315°
 # (so every facade and corner column displays crisp twin curling scrolls from all directions)
@@ -51,7 +51,7 @@ def add_corner_volute(angle):
     tu, td = -sa, ca
     # Curved cantilevered scroll arm sweeping outward along radial axis (r = 0.17..0.33 m)
     arm_rows = []
-    steps = 10
+    steps = 6
     for k in range(steps + 1):
         t = k / steps
         rad = 0.16 + 0.17 * t
@@ -71,8 +71,8 @@ def add_corner_volute(angle):
     eye_r = 0.315
     eye_y = 3.455
     drum_rows = []
-    drum_segs = 14
-    for sgn_w, scale_r in [(-0.086, 0.082), (-0.068, 0.094), (0.0, 0.084), (0.068, 0.094), (0.086, 0.082)]:
+    drum_segs = 10
+    for sgn_w, scale_r in [(-0.086, 0.082), (-0.064, 0.094), (0.064, 0.094), (0.086, 0.082)]:
         ring = []
         for i in range(drum_segs):
             th = 2.0 * pi * i / drum_segs
@@ -89,8 +89,8 @@ def add_corner_volute(angle):
         btn_rows = []
         for off, rr in [(0.086, 0.044), (0.102, 0.030)]:
             ring = []
-            for i in range(10):
-                th = 2.0 * pi * i / 10
+            for i in range(8):
+                th = 2.0 * pi * i / 8
                 u = (eye_r + rr * cos(th)) * ca + side * off * tu
                 d = (eye_r + rr * cos(th)) * sa + side * off * td
                 ring.append((u, eye_y + rr * sin(th), d))
@@ -104,4 +104,4 @@ for idx in range(4):
 b.box(0.0, 3.635, 0.0, 0.56, 0.080, 0.56)
 b.box(0.0, 3.712, 0.0, 0.64, 0.075, 0.64)
 
-b.export("MurrayIonicColumn", "mhIonicColumn", bevel=0.004, split_angle=0.58)
+b.export("MurrayIonicColumn", "mhIonicColumn", bevel=0.0, split_angle=0.58)

@@ -312,3 +312,18 @@ test("street materials get their own shader for every set of options",async()=>{
     assert(!/undefined|NaN|\[object/.test(shader.fragmentShader),"every option reaches the shader");
   }
 });
+
+// The bus texture runs from tail to nose on both sides. On the nearside the nose is to the
+// left, so whatever is written there must be drawn turned over, or it reads backwards.
+test("bus advertisements read the right way round on both sides",async()=>{
+  const ctx=await propsContext(),create=ctx.document.createElement,written=[];
+  ctx.document.createElement=()=>{
+    const canvas=create.call(ctx.document,"canvas"),inner=canvas.getContext("2d"),stack=[];let sign=1;
+    const own={save(){stack.push(sign);},restore(){sign=stack.pop();},scale(x){sign*=Math.sign(x);},
+      fillText(text){written.push({text,sign});}};
+    const context=new Proxy(inner,{get:(target,key)=>own[key]??target[key]});
+    return {style:{},width:0,height:0,toDataURL:()=>"",getContext:()=>context};
+  };
+  ctx.HK_PROPS.bus({seed:3,ad:2},"map");
+  assert.deepEqual(written.map(w=>w.sign),[-1,-1,1,1],"headline and small print: nearside turned over, offside not");
+});

@@ -1,5 +1,8 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/ocean-park/grand_aquarium_ribs.py -- src/landmarks/ocean-park/close/grand-aquarium-ribs.js
-Sculpt Ocean Park Hong Kong Grand Aquarium sweeping golden sculptural wave-ribbon fins (way/96936293).
+Sculpt Ocean Park Hong Kong Grand Aquarium wide full-sweep ochre-gold sculptural wave-ribbon fins (way/96936293).
+Verified directly against 08.jpg (2025-06), 09.jpg (2025-06), 22.jpg (2023-04) & 28.jpg (2013-08):
+Four dramatic broad sweeping ribbons sweeping across the entire curved chocolate-brown facade and coiling up
+around the tall pointed egg dome to razor-tapered scimitar tips, plus lower-east ground wave fin!
 Metres, same origin as Grand Aquarium dome base center on plaza level;
 Blender +X=West(+X Three.js), +Y=South(-Z Three.js), +Z=Up(+Y Three.js).
 """
@@ -44,15 +47,16 @@ def loft_ribbon(bm, ctrl_pts, heights, thicknesses, outward_hint, steps_per_seg=
     ht_pts = catmull_rom([(h, th, 0.0) for h, th in zip(heights, thicknesses)], steps_per_seg)
     n = len(pos_pts)
 
+    # Broad sculpted wave-fin cross-section: flat back hugging facade/dome, full convex swept face
     profile = [
-        (0.55, 0.00),
-        (0.42, 0.38),
-        (0.05, 0.50),
-        (-0.45, 0.36),
+        (0.62,  0.00),
+        (0.46,  0.40),
+        (0.06,  0.52),
+        (-0.44, 0.36),
         (-0.55, 0.00),
-        (-0.45, -0.36),
-        (0.05, -0.50),
-        (0.42, -0.38),
+        (-0.44, -0.36),
+        (0.06, -0.52),
+        (0.46, -0.40),
     ]
     ring_n = len(profile)
     rings = []
@@ -91,13 +95,26 @@ def loft_ribbon(bm, ctrl_pts, heights, thicknesses, outward_hint, steps_per_seg=
             for u_out, v_up in profile
         ])
 
+    uv_layer = bm.loops.layers.uv.verify()
     for i in range(n - 1):
         r0, r1 = rings[i], rings[i + 1]
+        ua = i / max(1, n - 1)
+        ub = (i + 1) / max(1, n - 1)
         for j in range(ring_n):
             jn = (j + 1) % ring_n
-            bm.faces.new((r0[j], r0[jn], r1[jn], r1[j]))
-    bm.faces.new(list(reversed(rings[0])))
-    bm.faces.new(rings[-1])
+            va = j / ring_n
+            vb = (j + 1) / ring_n
+            f = bm.faces.new((r0[j], r0[jn], r1[jn], r1[j]))
+            f.smooth = True
+            for lp, uv in zip(f.loops, ((ua, va), (ua, vb), (ub, vb), (ub, va))):
+                lp[uv_layer].uv = uv
+    f0 = bm.faces.new(list(reversed(rings[0])))
+    f1 = bm.faces.new(rings[-1])
+    f0.smooth = f1.smooth = True
+    for lp in f0.loops:
+        lp[uv_layer].uv = (0.0, 0.5)
+    for lp in f1.loops:
+        lp[uv_layer].uv = (1.0, 0.5)
 
 
 def radial_out(p):
@@ -111,96 +128,94 @@ def main():
     out_path = sys.argv[sys.argv.index("--") + 1]
     bm = bmesh.new()
 
-    # Verified directly against Aqua_City.jpg, Grand_aquarium.jpg, aquacity_boat.jpg & wf_2021_05.jpg!
+    # Verified directly against 08.jpg, 09.jpg, 22.jpg & 28.jpg:
     # 1. UPPER GRAND SWEEPING RIBBON:
-    #    Emerges smoothly out of the far east curved taupe wall (-44, 24, 9.2), sweeps horizontally
-    #    below the "海洋奇觀 THE GRAND AQUARIUM" facade sign, then coils gracefully up across the cobalt
-    #    egg dome to a razor-tapered scimitar tip at z = 18.2m!
+    #    Starts tapered cleanly FLUSH onto the curved dark-brown NE facade (ZERO detached stub poking out left!),
+    #    sweeps gracefully beneath "海洋奇觀 THE GRAND AQUARIUM" and coils smoothly up the tall egg dome to z=20.6m!
     loft_ribbon(
         bm,
         ctrl_pts=[
-            (-45.5, 25.0, 8.8),
-            (-36.5, 11.5, 8.8),
-            (-24.0, 0.5, 8.5),
-            (-12.5, -5.8, 10.2),
-            (-4.2, -11.4, 13.4),
-            (3.4, -10.8, 16.2),
-            (8.2, -6.6, 17.9),
+            (-40.2, 13.8,  9.2),
+            (-32.5,  5.5,  9.6),
+            (-23.0, -2.0,  9.8),
+            (-13.5, -7.8, 11.6),
+            ( -4.8, -12.0, 15.0),
+            (  2.8, -11.4, 18.4),
+            (  8.2,  -7.0, 20.6),
         ],
-        heights=    [0.9, 3.8, 4.3, 3.7, 2.9, 1.8, 0.16],
-        thicknesses=[0.8, 2.4, 2.6, 2.4, 2.1, 1.4, 0.16],
-        outward_hint=lambda p: (-0.65, -0.75, 0.1) if p.x < -12 else radial_out(p),
-        steps_per_seg=8,
+        heights=    [0.45, 4.4, 5.4, 5.0, 3.8, 2.2, 0.16],
+        thicknesses=[0.38, 2.6, 3.1, 2.9, 2.4, 1.5, 0.14],
+        outward_hint=lambda p: (-0.60, -0.80, 0.12) if p.x < -12 else radial_out(p),
+        steps_per_seg=9,
     )
 
     # 2. MIDDLE SWEEPING WAVE RIBBON:
-    #    Runs cleanly below Ribbon 1 across the entire curved Lagoon terrace, climbing sharply up the
-    #    front face of the cobalt egg dome to a pointed tip at z = 16.8m!
+    #    Sweeps boldly & smoothly across the lower-east facade (tapered flush onto the brown wall, zero overhang!),
+    #    arching cleanly under Ribbon 1 and soaring up the egg dome belly to z=19.2m!
     loft_ribbon(
         bm,
         ctrl_pts=[
-            (-42.0, 18.0, 3.4),
-            (-30.0, 4.5, 4.4),
-            (-16.5, -6.2, 5.2),
-            (-8.0, -11.3, 8.2),
-            (-0.6, -12.0, 11.9),
-            (5.8, -9.8, 15.1),
-            (9.4, -5.6, 16.8),
+            (-39.2, 10.6,  2.4),
+            (-30.5,  2.2,  4.4),
+            (-19.5, -5.8,  5.8),
+            ( -9.0, -11.8,  9.0),
+            ( -1.0, -12.5, 13.2),
+            (  5.4, -10.4, 17.0),
+            (  9.6,  -5.6, 19.2),
         ],
-        heights=    [0.8, 3.4, 3.8, 3.3, 2.6, 1.7, 0.16],
-        thicknesses=[0.8, 2.2, 2.4, 2.2, 1.9, 1.3, 0.16],
-        outward_hint=lambda p: (-0.55, -0.82, 0.1) if p.x < -12 else radial_out(p),
-        steps_per_seg=8,
+        heights=    [0.50, 4.6, 5.2, 4.4, 3.4, 2.0, 0.16],
+        thicknesses=[0.42, 2.5, 2.9, 2.6, 2.2, 1.4, 0.14],
+        outward_hint=lambda p: (-0.52, -0.84, 0.12) if p.x < -12 else radial_out(p),
+        steps_per_seg=9,
     )
 
-    # 3. FRONT ARCHING CLASP RIBBON:
-    #    Rises smoothly out of the plaza deck right beside the main aquarium portal (without sharp kink)
-    #    and arches up clockwise over the west-front curve of the blue egg dome to z = 15.4m!
+    # 3. ICONIC GRACEFUL FRONT-RIGHT DRAPING ARCH FIN (28.jpg!):
+    #    Broad sculptural S-ribbon sweeping out from the right-front lagoon plaza, arching boldly around the
+    #    front-right belly of the blue glass egg dome and curling smoothly to its upper right shoulder (z=18.8m)!
     loft_ribbon(
         bm,
         ctrl_pts=[
-            (3.6, -12.8, -0.2),
-            (1.6, -12.6, 4.2),
-            (1.2, -12.2, 8.6),
-            (4.5, -10.8, 12.6),
-            (8.8, -7.4, 14.9),
-            (11.4, -2.2, 15.5),
+            ( 6.4, -13.6, -0.2),
+            ( 3.2, -13.8,  4.8),
+            ( 1.6, -13.0, 10.4),
+            ( 4.6, -11.4, 15.2),
+            ( 8.8,  -7.6, 18.0),
+            (11.6,  -2.2, 18.8),
         ],
-        heights=    [3.8, 3.4, 2.8, 2.2, 1.4, 0.16],
-        thicknesses=[2.2, 2.1, 1.9, 1.7, 1.2, 0.16],
+        heights=    [5.8, 5.2, 4.2, 3.0, 1.7, 0.16],
+        thicknesses=[2.9, 2.7, 2.3, 1.9, 1.3, 0.14],
         outward_hint=radial_out,
-        steps_per_seg=8,
+        steps_per_seg=9,
     )
 
-    # 4. OUTER WEST EMBRACING RIBBON (beside blue outdoor escalator):
+    # 4. OUTER RIGHT-SWEEPING EMBRACING RIBBON (28.jpg! Sweeps wide around the right shoulder toward the west escalator):
     loft_ribbon(
         bm,
         ctrl_pts=[
-            (13.0, -6.5, -0.2),
-            (12.2, -3.2, 4.8),
-            (11.2, 1.6, 9.6),
-            (9.6, 6.2, 13.5),
-            (7.2, 8.8, 15.2),
+            (16.2, -9.2, -0.2),
+            (14.8, -4.6,  5.2),
+            (12.8,  0.8, 10.8),
+            (10.6,  5.6, 15.4),
+            ( 7.6,  8.8, 17.8),
         ],
-        heights=    [3.6, 3.1, 2.5, 1.7, 0.16],
-        thicknesses=[2.0, 1.9, 1.7, 1.3, 0.16],
+        heights=    [5.4, 4.6, 3.6, 2.2, 0.16],
+        thicknesses=[2.6, 2.4, 2.0, 1.5, 0.14],
         outward_hint=radial_out,
-        steps_per_seg=6,
+        steps_per_seg=7,
     )
 
-    # 5. LOWER EAST PROMENADE WAVE CRESCENT (tapered seamlessly at both ends):
+    # 5. LOWER EAST PROMENADE WAVE CRESCENT (tucked cleanly inside east frontage — ZERO protruding left chunk!):
     loft_ribbon(
         bm,
         ctrl_pts=[
-            (-47.0, 35.5, 0.0),
-            (-41.5, 22.0, 3.5),
-            (-33.5, 10.5, 4.4),
-            (-23.5, 1.5, 3.0),
-            (-15.5, -4.5, 0.0),
+            (-38.6, 10.2, -0.2),
+            (-32.0,  3.2,  3.8),
+            (-24.0, -3.2,  4.4),
+            (-16.0, -7.8, -0.2),
         ],
-        heights=    [0.8, 3.5, 3.7, 2.8, 0.8],
-        thicknesses=[0.8, 2.1, 2.2, 1.8, 0.8],
-        outward_hint=lambda p: (-0.80, -0.58, 0.12),
+        heights=    [0.55, 4.4, 3.8, 0.85],
+        thicknesses=[0.45, 2.3, 2.1, 0.70],
+        outward_hint=lambda p: (-0.70, -0.70, 0.12),
         steps_per_seg=7,
     )
 
@@ -213,7 +228,10 @@ def main():
         mesh,
         "oceanParkAquariumRibs",
         out_path,
-        "Ocean Park Grand Aquarium sweeping sculptural golden wave-ribbon fins, Blender 5.2.6 LTS.",
+        "Ocean Park Grand Aquarium wide full-sweep golden wave-ribbon fins, Blender 5.2.6 LTS.",
+        uv=True,
+        normals=True,
+        stable=True,
     )
 
 

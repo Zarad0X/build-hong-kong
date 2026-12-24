@@ -13,17 +13,19 @@
   "height": 49.8,
   "breadth": 285,
   "color": "#2876b8",
-  "shape": "黃竹坑海濱樂園核心：六峰張拉膜正門雨篷與海獅招牌、藍白海馬徽號、海濱禮品廊、夢幻水都人工湖、鈷藍多面蛋形「海洋奇觀」配金色波浪鰭翼，及雙迴路登山纜車海濱站與彩色圓形吊廂。",
+  "shape": "黃竹坑海濱樂園核心：六峰張拉膜正門雨篷與海獅招牌、馬賽克海魚噴泉與廣場海洋雕塑群、多色波浪磚鋪海濱廣場、海濱禮品廊、夢幻水都人工湖、鈷藍多面蛋形「海洋奇觀」配金色波浪鰭翼，及雙迴路登山纜車海濱站與彩色圓形吊廂。",
   "credit": "1977 年開幕 · 2011 年夢幻水都重建：PGAV Destinations · Aedas · 禮頓亞洲",
+  "props": ["garden", "topiary", "street", "roadside"],
   "sources": [
     ["海洋公園官方網站", "https://www.oceanpark.com.hk/"],
     ["OSM 海洋奇觀輪廓", "https://www.openstreetmap.org/way/96936293"],
     ["OSM 夢幻水都人工湖", "https://www.openstreetmap.org/way/96936294"],
     ["OSM 登山纜車海濱站", "https://www.openstreetmap.org/way/92191878"],
     ["地政總署航空正射影像", "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"],
-    ["正門波浪雨篷實景", "https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_main_entrance_front_square_April_2023_Px3_09.jpg"],
-    ["海洋奇觀與人工湖實景", "https://commons.wikimedia.org/wiki/File:Aqua_City.jpg"],
-    ["登山纜車海濱站實景", "https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_Cable_Car_Terminus_April_2023_Px3_01.jpg"]
+    ["正門波浪雨篷與廣場鋪地（2025）", "https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(1).jpg"],
+    ["正門海魚馬賽克噴泉與海洋雕塑（2024）", "https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_entrance_front_square_fountain_April_2024_R12S_04.jpg"],
+    ["夢幻水都人工湖與海洋奇觀（2025）", "https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(8).jpg"],
+    ["登山纜車海濱站實景（2023）", "https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_Cable_Car_Terminus_April_2023_Px3_01.jpg"]
   ],
   "azimuth": 0.42,
   "focusZoom": 14.98,
@@ -35,7 +37,7 @@
     ["aquarium", "海洋奇觀"],
     ["lagoon", "夢幻水都人工湖"],
     ["cablecar", "登山纜車海濱站"],
-    ["plaza", "噴泉與海馬廣場"],
+    ["plaza", "噴泉與海洋雕塑廣場"],
     ["arcades", "海濱禮品廊"],
     ["aerial", "海濱樂園鳥瞰"],
     ["night", "夢幻水都夜景"]

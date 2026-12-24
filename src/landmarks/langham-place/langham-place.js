@@ -155,7 +155,8 @@ window.buildLanghamPlace=detail=>{
       vec2 g=abs(fract(vec2(x/3.1,y/3.2))-.5);
       float win=smoothstep(.30,.24,g.x)*smoothstep(.27,.21,g.y);win=mix(win,.35,smoothstep(.3,1.1,w));
       c=mix(c,c*.32+vec3(.012,.018,.024),win);
-      float gap=smoothstep(0.,.05,f)*smoothstep(1.,.95,f)*step(.17,lpH(vec2(id,seed+11.)));
+      float gap=smoothstep(0.,.05,f)*smoothstep(1.,.95,f)*step(.17,lpH(vec2(id,seed+11.))),soft=min(1.,px*2.2);
+      gap=mix(gap,.78,soft);c=mix(c,vec3(.085,.09,.095),soft); // a round corner squeezes the row into one tone
       return vec4(c,gap*smoothstep(top+w,top-w,y));
     }
     vec3 lpCity(vec3 p,vec3 r,float px){
@@ -177,7 +178,7 @@ window.buildLanghamPlace=detail=>{
       vec3 t=normalize(cross(vec3(0.,1.,0.),mn)+vec3(1e-5));
       vec2 tilt=((vec2(lpH(id),lpH(id+7.3))-.5)*${wave.toFixed(4)}+(k-.5)*vec2(.012,.006))*near;
       vec3 r=reflect(ray,normalize(mn+t*tilt.x+vec3(0.,tilt.y,0.)));
-      float px=length(fwidth(reflect(ray,mn)))*1.3+.003,fres=pow(1.-abs(dot(mn,ray)),3.);
+      float px=length(fwidth(reflect(ray,mn)))*1.3+.003+min(.4,1.3*length(fwidth(mn))/max(length(fwidth(hkPos)),1e-4)),fres=pow(1.-abs(dot(mn,ray)),3.);
       float a=${amount.toFixed(3)}+(.96-${amount.toFixed(3)})*fres;
       vec3 mir=lpCity(hkPos,r,px)*vec3(${tint.map(v=>v.toFixed(3))})*(.95+.10*lpH(id+3.));
       vec3 inside=vec3(${body.map(v=>v.toFixed(3))})*(.75+.5*lpH(id+19.));
@@ -198,17 +199,17 @@ window.buildLanghamPlace=detail=>{
       outgoingLight=c;`,eyes,LP);
     return m;
   };
-  mirror(officeGlass,"office",{uv:true});
+  mirror(officeGlass,"office",{uv:true,bars:[.28,.64]});
 
   // 1B. Warm Pewter-Bronze Metallic Horizontal Louvers
   const louverMap=repeatTex(512,512,(c,W,H)=>{
     const r=hk.rng(200402);
-    c.fillStyle="#8a8172"; c.fillRect(0,0,W,H);
+    c.fillStyle="#8f8c84"; c.fillRect(0,0,W,H);
     const slats=36, sh=H/slats;
     for(let i=0;i<slats;i++){
       const y=i*sh;
-      c.fillStyle="#b6ac9b"; c.fillRect(0,y,W,sh*0.44);
-      c.fillStyle="#8b8171"; c.fillRect(0,y+sh*0.44,W,sh*0.24);
+      c.fillStyle="#b6b3aa"; c.fillRect(0,y,W,sh*0.44);
+      c.fillStyle="#8d8a81"; c.fillRect(0,y+sh*0.44,W,sh*0.24);
       c.fillStyle="#35312a"; c.fillRect(0,y+sh*0.68,W,sh*0.32);
     }
     for(let x=0;x<W;x+=W/2){
@@ -399,7 +400,7 @@ window.buildLanghamPlace=detail=>{
 
   // Deep shadow recessed gallery glass for Cordis curved East podium
   const cordisGalleryGlass=new T.MeshStandardMaterial({color:0x131b22,roughness:0.18,metalness:0.28});
-  hk.glass("cordis_gallery_glass",cordisGalleryGlass,0.22,36,2.0);
+  mirror(cordisGalleryGlass,"gallery",{pane:[1.9,3.72],bars:[.36],line:.05,pale:.20,amount:.34,tint:[.88,.90,.92],body:[.020,.024,.028]});
 
   // 1E. Glazing: Deep Blue-Green Atrium, Dark Mirror Entrance, Transparent Retail Shopfronts, Cordis Deep Teal Tower
   const atriumGlass=new T.MeshStandardMaterial({color:0x2c4250,roughness:0.2,metalness:0.1,transparent:!far,depthWrite:far});
@@ -452,47 +453,22 @@ window.buildLanghamPlace=detail=>{
 
   const ledScreenMat=mat(0x1c2a3c,.3,.05,{emissive:0x27405f,emissiveIntensity:.4});
 
-  // Cordis Hotel 42-Storey Tower Curtain Wall: HIGH-CONTRAST dark recessed emerald-teal windows vs crisp silver-white grid
+  // Hotel rooms: four storeys of 3.72 m a tile, counted on the 2016 photograph (ref 46); the glass colour is from the
+  // unprocessed ones (refs 03, 29). A dark opening pair between two curtained panes, room by room.
   const cordisMap=repeatTex(tHi,tHi,(c,W,H)=>{
-    const r=hk.rng(200408);
-    const cols=4, rows=4, pw=W/cols, fh=H/rows;
-    c.fillStyle="#dce2e6"; c.fillRect(0,0,W,H);
-    for(let row=0;row<rows;row++){
-      const y0=row*fh, spH=fh*0.30, winH=fh-spH;
-      c.fillStyle="#d8dfe4"; c.fillRect(0,y0+winH,W,spH);
-      for(let col=0;col<cols;col++){
-        const x0=col*pw;
-        for(let sub=0;sub<2;sub++){
-          const sx=x0+sub*(pw/2), sw=pw/2, t=r();
-          // Deep dark emerald-teal-blue recessed hotel guestroom glazing!
-          const vr=Math.round(16+t*12), vg=Math.round(44+t*16), vb=Math.round(52+t*16);
-          c.fillStyle=`rgb(${vr},${vg},${vb})`;
-          c.fillRect(sx+4,y0+4,sw-8,winH-7);
-          c.fillStyle="rgba(8,14,18,0.48)"; c.fillRect(sx+4,y0+4,sw-8,winH*0.26);
-          if(r()<0.38){
-            c.fillStyle="rgba(210,224,220,0.14)";
-            c.fillRect(sx+6,y0+6,(sw-12)*(0.24+r()*0.30),winH-12);
-          }
-          c.fillStyle="#cfd6dc"; c.fillRect(sx,y0,4.5,winH);
-        }
-        c.fillStyle="#8a949c"; c.fillRect(x0,y0+winH,2,spH);
-        c.fillStyle="#dce2e7"; c.fillRect(x0,y0,6.5,fh);
-      }
-      c.fillStyle="#223036"; c.fillRect(0,y0+winH-3,W,3.5);
-      c.fillStyle="#a6b0b8"; c.fillRect(0,y0+fh-2,W,2);
-    }
+    const r=hk.rng(200408),pw=W/8,m=H/14.88;c.fillStyle="#1b2a2d";c.fillRect(0,0,W,H);
+    for(let row=0;row<4;row++){const y=H-(.92+3.72*row+1.32)*m,h=2.64*m;
+      for(const dy of y<0?[0,H]:[0])for(let i=0;i<8;i++){const x=i*pw,q=((row*7+i)*37%11)/11,open=i%4===1||i%4===2;
+        c.fillStyle=open?`rgb(${26+q*16|0},${52+q*20|0},${56+q*20|0})`:`rgb(${84+q*44|0},${112+q*40|0},${106+q*38|0})`;c.fillRect(x,y+dy,pw,h);
+        if(open){c.fillStyle="rgba(150,176,166,.5)";c.fillRect(x+(i%4===1?0:pw*.72),y+dy,pw*.28*(.4+q),h);}
+        else for(let k=0;k<7;k++){c.fillStyle=k%2?"rgba(255,255,255,.10)":"rgba(20,40,36,.16)";c.fillRect(x+k*pw/7,y+dy,pw/9,h);}
+        c.fillStyle="rgba(10,18,20,.75)";c.fillRect(x-W*.002,y+dy,W*.005,h);if(open)c.fillRect(x,y+dy+h*.72,pw,H*.004);}
+      c.fillStyle="rgba(190,214,222,.16)";c.fillRect(0,y,W,h*.18);if(y<0)c.fillRect(0,y+H,W,h*.18);}
   });
-  const cordisRough=repeatTex(tHi/2,tHi/2,(c,W,H)=>{
-    const cols=4, rows=4, pw=W/cols, fh=H/rows;
-    c.fillStyle="#202020"; c.fillRect(0,0,W,H);
-    for(let row=0;row<rows;row++){
-      const y0=row*fh, winH=fh*0.70;
-      c.fillStyle="#6c6c6c"; c.fillRect(0,y0+winH,W,fh-winH);
-      for(let col=0;col<cols;col++){ c.fillStyle="#686868"; c.fillRect(col*pw,y0,3.5,fh); }
-    }
-  },true);
-  const cordisGlass=new T.MeshStandardMaterial({color:0xffffff,map:cordisMap,roughness:1.0,roughnessMap:cordisRough,metalness:0.28});
+  const cordisGlass=new T.MeshStandardMaterial({color:0xffffff,map:cordisMap,roughness:.22,metalness:.3});
   hk.glass("cordis_glass",cordisGlass,0.20,2400,2.0);
+  // Clear green glass round the foot of the hotel's south end, with a line at every floor (refs 02, 20).
+  const lowGlass=mirror(new T.MeshStandardMaterial({color:0x24403a,roughness:.2,metalness:.1}),"low",{pane:[1.55,3.84],bars:[.5],line:.06,pale:.42,amount:.30,tint:[.84,1.0,.92],body:[.060,.105,.088]});
 
   const mallVaultMat=mat(0x717984,.58,.22);mallVaultMat.side=T.DoubleSide;
   const pergolaWhite=mat(0xdce0e3,.64,.12);
@@ -680,8 +656,7 @@ window.buildLanghamPlace=detail=>{
   hk.weathered(gardenConcreteMat,1.2,3.0);
 
   // Sunken dark reflective water pool beneath spiral stair
-  const darkPoolMat=new T.MeshStandardMaterial({color:0x0b161c,roughness:0.07,metalness:0.26});
-  hk.glass("garden_pool_water",darkPoolMat,0.38,1200,1.0);
+  const darkPoolMat=mat(0x070a0a,.16,.1),bridgeStone=mat(0x454034,.22,.1),skybridgeGlassGreen=mat(0x1d7f63,.25,.1);
 
   // Light cool-grey stone tile paving for upper garden plaza & footpaths
   const gardenStoneMap=repeatTex(512,512,(c,W,H)=>{
@@ -733,7 +708,7 @@ window.buildLanghamPlace=detail=>{
     stone:[brazilGranite,graniteAccent],patch:graniteDark,column:officeColumn,panel:cordisPanelMat,silver:cordisSilver,podium:cordisPodiumStone,
     split:cordisSplitStone,travertine:cordisTravertine,soffit:skybridgeSoffit,plaza:plazaBrick,walk:sidewalkMat,road:roadAsphalt,kerb:curbMat,
     lawn:gardenLawnMat,wall:gardenRetainingMat,terrace:gardenPlazaMat,concrete:gardenConcreteMat,vault:mallVaultMat,louver:officeLouver,
-    darkLouver:darkLouverMat,rail:officeSpandrel,gallery:cordisGalleryGlass,pool:darkPoolMat,bronze:bronzeSculpt,emblem:goldMonogram,coffer:porteCochereMat});
+    darkLouver:darkLouverMat,rail:officeSpandrel,gallery:cordisGalleryGlass,bridge:bridgeStone,bronze:bronzeSculpt,emblem:goldMonogram,coffer:porteCochereMat});
   // Metric-UV merged collectors (1 draw call each!)
   const uvOffice=uvCollector(body,officeGlass);
   const uvOfficeRoof=uvCollector(roof,officeGlass);
@@ -753,7 +728,7 @@ window.buildLanghamPlace=detail=>{
   const uvDarkLouver=uvCollector(body,darkLouverMat);
   const uvWarmLouver=uvCollector(body,warmLouverMat);
   const uvAtrium=uvCollector(body,atriumGlass);
-  const uvEntrance=uvCollector(base,entranceGlass);
+  const uvEntrance=uvCollector(base,entranceGlass),lowSkin=uvCollector(body,lowGlass);
   const uvArgyleGlass=uvCollector(base,argyleEntranceGlass);
   const uvShopBack=uvCollector(base,warmShopGlow);
   const uvPlaza=uvCollector(ground,plazaBrick);
@@ -972,7 +947,7 @@ window.buildLanghamPlace=detail=>{
     box(base,darkMetal,-37.42,2.15,z+3.5,0.14,4.25,0.12);
     box(base,bronzeTrim,-9.02,2.20,z,0.44,4.35,0.50);
     box(base,officeColumn,-9.02,0.28,z,0.50,0.56,0.56);
-    box(base,darkMetal,-9.08,2.15,z+3.5,0.14,4.25,0.12);
+    if(z<40)box(base,darkMetal,-9.08,2.15,z+3.5,0.14,4.25,0.12);
   }
 
   // Round stone columns out on both pavements, under the overhang (2013, 2022-09-05).
@@ -1149,7 +1124,8 @@ window.buildLanghamPlace=detail=>{
     // OPAQUE silver-white seamed metal roof panels with flush eaves
     uvCordisPanel.ubox(cx,dy+5.42,bz,spanX,0.48,6.24,0,2.4,6.2);
     // Warm cream travertine walking deck + glowing warm interior ceiling light trough
-    box(body,cordisTravertine,cx,dy+0.06,bz,spanX-0.4,0.12,5.15);
+    // Green-brown stone with a pale strip down the middle, doors at both ends (refs 27, 35, 40).
+    box(body,bridgeStone,cx,dy+0.05,bz,spanX-0.4,0.12,5.15);box(body,cordisTravertine,cx,dy+0.06,bz,spanX-0.4,0.12,2.0);
     box(body,mat(0xfff0d4,.42,0,{emissive:0xffd898,emissiveIntensity:0.55}),cx,dy+5.05,bz,spanX-1.0,0.08,2.80);
     // Crisp slim-splayed pale-greenish reflective glass walls
     for(const s of [-1,1]){
@@ -1176,54 +1152,55 @@ window.buildLanghamPlace=detail=>{
 
   // 6. CORDIS, HONG KONG (42 storeys, ~171 m) & MONGKOK COMPLEX PODIUM
   //    WARM STONE PALETTE (travertine, split-face stone, beige-taupe stone — ZERO cool blue-grey tiles!)
-  // 6A. Mongkok Complex North Podium (557 Shanghai St, Z = +36.2 .. +69.3, y = 0 .. 21.5 m)
-  uvCordisPodium.ubox(31.5,10.75,52.75,27.6,21.5,33.1,0,5.4,4.0);
+  // 6A. Mongkok Complex North Podium (557 Shanghai St, Z = +36.2 .. +69.3; the bar terrace on it is at 12.3 m: refs 03 and 46 show the hotel's drum down to there)
+  uvCordisPodium.ubox(31.5,6.1,52.75,27.6,12.2,33.1,0,5.4,4.0);
   // Grounded dark honed granite street plinth wrapping Mongkok Complex & Cordis West base (eye-near 304°/259°/214°!)
   uvGraniteDark.ubox(31.5,0.68,52.75,27.85,1.36,33.35,0,5.4,2.8);
   // Warm buff-brown split-face stone rooftop terrace parapet
-  uvCordisSplit.ubox(17.95,21.8,52.75,0.62,2.20,33.1,0,4.8,3.0);
-  uvCordisSplit.ubox(45.05,21.8,52.75,0.62,2.20,33.1,0,4.8,3.0);
-  uvCordisSplit.ubox(31.5,21.8,69.05,27.6,2.20,0.62,0,4.8,3.0);
-  for(const yM of [7.2,14.8,20.6]) box(body,cordisSilver,31.5,yM,52.75,27.95,0.34,33.45);
+  uvCordisSplit.ubox(17.95,12.5,52.75,0.62,2.2,33.1,0,4.8,3.0);
+  uvCordisSplit.ubox(45.05,12.5,52.75,0.62,2.2,33.1,0,4.8,3.0);
+  uvCordisSplit.ubox(31.5,12.5,69.05,27.6,2.20,0.62,0,4.8,3.0);
+  for(const yM of [7.2]) box(body,cordisSilver,31.5,yM,52.75,27.95,0.34,33.45);
   // Articulated ground-floor open minibus-terminus colonnade & West street recessed bays (NO blank tile walls at 304°!)
   for(const zBay of [42.0,51.5,61.0]){
     box(base,shopGlass,17.68,2.9,zBay,0.18,5.4,6.8);
     uvShopBack.ubox(19.65,2.8,zBay,0.22,5.0,6.4,0,6.4,4.6);
     uvWarmLouver.ubox(17.64,6.1,zBay,0.20,1.2,6.8,0,1.8,1.8);
-    uvEntrance.ubox(17.68,12.8,zBay,0.22,6.2,6.4,0,3.2,3.1);
-    uvWarmLouver.ubox(17.64,16.4,zBay,0.20,1.1,6.4,0,1.8,1.8);
-    box(body,cordisSilver,17.56,9.65,zBay,0.46,0.32,6.8);
+    // Strip windows under a louvre, metal sheets and an upright grille between them (ref 27).
+    uvEntrance.ubox(17.66,8.5,zBay,0.2,1.9,6.4,0,1.6,2);
+    uvDarkLouver.ubox(17.62,9.9,zBay,0.20,.8,6.4,0,1.6,1.5);
+    uvCordisPanel.ubox(17.66,9.0,zBay+4.75,.2,2.9,2.9,0,1.24,1.24);
     // West (+X) articulated street-level architectural bays on Mongkok Complex (eye-street/near 304°!)
     box(body,darkMetal,45.32,4.2,zBay,0.34,5.0,6.2);
     uvEntrance.ubox(45.48,4.2,zBay,0.14,4.6,5.6,0,3.0,2.5);
     box(body,cordisTravertine,45.54,1.62,zBay,0.44,0.36,6.4);
     box(body,cordisTravertine,45.52,6.78,zBay,0.40,0.32,6.4);
-    uvWarmLouver.ubox(45.44,12.8,zBay,0.18,5.6,6.2,0,1.8,1.8);
+    uvWarmLouver.ubox(45.44,9.2,zBay,0.18,2.6,6.2,0,1.8,1.8);
   }
+  // The same brown stone runs on above the north part (ref 27).
+  uvCordisSplit.ubox(17.62,11.9,52.75,.3,3.0,33.0,0,4.8,3.0);
   // GROUNDED Mongkok Complex West white/travertine pilasters seated solidly on dark honed granite plinth pedestals (ZERO floating!)
   for(const zP of [37.25,46.75,56.25,65.75]){
     box(body,graniteDark,45.46,0.66,zP,0.62,1.44,1.38);
     box(body,cordisTravertine,45.46,1.42,zP,0.56,0.16,1.30);
-    box(body,cordisTravertine,45.42,11.41,zP,0.46,20.18,1.15);
+    box(body,cordisTravertine,45.42,6.3,zP,0.46,9.9,1.15);
   }
   for(const xBay of [23.0,31.5,40.0]){
     box(base,shopGlass,xBay,2.9,69.32,6.2,5.4,0.18);
     uvShopBack.ubox(xBay,2.8,67.35,5.8,5.0,0.22,0,6.0,4.6);
     uvWarmLouver.ubox(xBay,6.1,69.36,6.2,1.2,0.20,0,1.8,1.8);
-    uvEntrance.ubox(xBay,12.8,69.34,6.0,6.2,0.22,0,3.2,3.1);
-    uvWarmLouver.ubox(xBay,16.4,69.36,6.0,1.1,0.20,0,1.8,1.8);
-    box(body,cordisSilver,xBay,9.65,69.44,6.4,0.32,0.46);
+    uvEntrance.ubox(xBay,9.0,69.34,6.0,2.8,0.22,0,3.2,2.8);
   }
   // Natural stone paved landscaped rooftop garden terrace (NO neon green turf, NO white cross!)
-  box(body,roofDeck,31.5,21.48,52.75,26.6,0.24,32.0);
-  uvCordisSplit.ubox(34.5,21.82,56.5,14.8,0.68,18.2,0,4.8,3.0);
-  box(body,shrubBaseMat,34.5,22.12,56.5,14.0,0.28,17.4);
+  box(body,roofDeck,31.5,12.28,52.75,26.6,0.24,32.0);
+  uvCordisSplit.ubox(34.5,12.6,62.6,18.8,0.68,7.0,0,4.8,3.0);
+  box(body,shrubBaseMat,34.5,12.9,62.6,18.0,0.28,6.2);
 
   // 6B. Cordis Hotel Tall Warm Beige-Buff Honed Stone West Podium
   // Below 15.4 m the block fills the site; above, the hotel's round south end comes down to the garden side.
   uvCordisPodium.ubox(35.65,7.7,-4.1,19.3,15.4,80.4,0,5.2,3.8);
-  uvCordisPodium.ubox(35.65,31.2,1.05,19.3,31.6,70.1,0,5.2,3.8);
-  uvCordisPodium.ubox(42.15,31.2,-35.9,6.3,31.6,3.8,0,5.2,3.8);
+  uvCordisPanel.ubox(35.65,31.2,1.05,19.3,31.6,70.1,0,5.2,3.8);
+  uvCordisPanel.ubox(42.15,31.2,-35.9,6.3,31.6,3.8,0,5.2,3.8);
   // Grounded dark honed granite street plinth along West (+X) & South (-Z) Cordis podium base (eye-near 259°/214°!)
   uvGraniteDark.ubox(35.65,0.68,-4.1,19.55,1.36,80.65,0,5.2,2.8);
   // Street-level recessed architectural bays, GROUNDED stone pilasters, dark bronze doors & louvers along ENTIRE West (+X) & South (-Z) base!
@@ -1244,7 +1221,7 @@ window.buildLanghamPlace=detail=>{
     const zP=-38.2+c*10.4;
     box(body,graniteDark,45.46,0.66,zP,0.64,1.44,1.48);
     box(body,cordisTravertine,45.46,1.42,zP,0.58,0.18,1.38);
-    box(body,cordisTravertine,45.42,c?23.96:8.4,zP,0.48,c?45.28:14.2,1.25);
+    box(body,cordisTravertine,45.42,8.4,zP,0.48,14.2,1.25);
   }
   // Garden end: rose granite with a strip of windows under a louvre, a pale coping (2013-07, 2026-06-25).
   uvCordisSplit.ubox(35.65,8.2,-44.40,19.6,14.4,0.32,0,4.8,3.0);
@@ -1254,26 +1231,22 @@ window.buildLanghamPlace=detail=>{
   for(let k=0;k<5;k++) box(body,cordisSilver,33.9+k*2.35,10.9,-44.64,0.09,2.4,0.10);
   box(body,cordisTravertine,35.65,9.45,-44.62,19.6,0.36,0.24);
 
-  // Warm beige upper recessed mechanical ventilation grilles across West podium
-  for(let c=0;c<6;c++) uvWarmLouver.ubox(45.38,41.8,-30.0+c*11.0,0.20,5.6,7.6,0,1.8,1.8);
-  // Deeply recessed 3-row x 7-column dark-framed vertical windows on Cordis West podium
-  for(let r=0;r<3;r++){
-    const wy=13.2+r*8.9;
-    for(let c=0;c<7;c++){
-      const wz=-33.0+c*10.4;
-      box(body,darkMetal,45.24,wy,wz,0.42,6.1,6.7);
-      uvEntrance.ubox(45.46,wy,wz,0.14,5.6,6.1,0,3.0,2.8);
-      box(body,cordisTravertine,45.54,wy-3.12,wz,0.46,0.38,6.9);
-      box(body,cordisTravertine,45.50,wy+3.10,wz,0.38,0.30,6.8);
+  // Upper west front (ref 46): a blank band with faint grilles, below it five bays of tall windows, some with a buff lower sash.
+  for(let c=0;c<5;c++){
+    const z=30.0-c*13.2;
+    for(const y of [35.6,42.0]) for(const e of [-2.3,2.3]) uvCordisPodium.ubox(45.32,y,z+e,.08,4.4,3.6,0,1.8,1.8);
+    for(let r=0;r<(c?3:2);r++){
+      const y=11.6+r*7.44;
+      box(body,darkMetal,45.24,y,z,.3,6.0,7.0);uvEntrance.ubox(45.40,y,z,.14,5.7,6.7,0,3.0,2.8);
+      box(body,cordisPanelMat,45.46,y+1.1,z,.1,.14,6.8);
+      if((c+r)%2) box(body,cordisSplitStone,45.45,y-1.9,z,.12,1.9,6.6);
     }
   }
   box(body,cordisTravertine,45.42,9.2,-4.1,0.38,0.72,80.6);
-  box(body,cordisTravertine,45.42,37.4,-0.8,0.36,0.82,74);
   box(body,cordisTravertine,45.42,46.6,-0.8,0.42,0.72,74);
-  // West podium roof garden bed with warm stone deck & lush dark hedgerow border
-  box(body,shrubBaseMat,41.6,47.35,-3.0,6.2,0.72,56.0);
-  box(body,cordisTravertine,39.2,47.15,-3.0,4.6,0.42,50.0);
-  uvCordisSplit.ubox(45.0,47.65,-3.0,0.48,1.20,58.0,0,4.8,3.0);
+  // Roof terrace: buff deck behind a green glass fence (ref 46).
+  box(body,cordisTravertine,41.4,47.12,0,7.4,.3,66);
+  for(let k=0;k<7;k++) box(body,skybridgeGlassGreen,45.0,48.0,-29+k*9.3,.1,1.5,8.9);
 
   // 6C. CORDIS SHANGHAI STREET 3-STOREY TRANSPARENT GLASS LOBBY PAVILION
   //     Projecting boldly to X = 17.6, Z = -44.0 .. -16.2, y = 0 .. 14.8 m!
@@ -1385,15 +1358,17 @@ window.buildLanghamPlace=detail=>{
   // Street face below the terrace: rose granite parapet and piers, grey grilles between, dark shutters under (2022, 2025-10-11).
   uvCordisSplit.ubox(17.72,11.2,9.8,0.26,1.8,52.6,0,4.8,3.0);
   uvCordisSplit.ubox(17.72,4.55,9.8,0.22,0.7,52.6,0,4.8,3.0);
+  // Bays differ (ref 27): metal sheets, a band of windows under louvres, the driveway, grilles, a shutter.
+  uvCordisSplit.ubox(17.72,9.55,9.8,.2,1.5,52.6,0,4.8,3.0);
   for(let k=0;k<8;k++){
-    const z=-16.1+k*7.4;
-    uvCordisSplit.ubox(17.70,5.6,z,0.32,11.2,0.9,0,4.8,3.0);
-    if(k<7){
-      box(body,cordisSilver,17.70,7.6,z+3.7,0.18,5.4,5.9);
-      uvWarmLouver.ubox(17.60,7.6,z+3.7,0.10,4.9,5.4,0,1.8,1.8);
-      box(body,darkMetal,17.62,7.6,z+3.7,0.14,5.0,0.16);
-      if(k%3===1) box(base,shopGlass,17.66,2.2,z+3.7,0.14,4.0,6.0); else uvDarkLouver.ubox(17.66,2.2,z+3.7,0.14,4.0,6.0,0,1.6,1.5);
-    }
+    const z=-16.1+k*7.4,c=z+3.7,kind="gdwmgws"[k];
+    uvCordisSplit.ubox(17.70,5.6,z,.32,11.2,.9,0,4.8,3.0);
+    if(k>6) break;
+    if(kind==="d"){box(body,darkMetal,18.9,4.3,c,.2,8.6,6.5);for(const e of [-3,3])box(body,cordisPodiumStone,18.3,4.3,c+e,1.2,8.6,.4);box(body,cordisPodiumStone,18.3,6.6,c,1.2,4.0,6);box(base,uplightGlow,18.3,4.56,c,.5,.05,4.5);continue;}
+    if(kind==="w"){uvEntrance.ubox(17.68,6.6,c,.14,2.0,6.3,0,1.6,2);uvDarkLouver.ubox(17.66,8.1,c,.16,1.0,6.3,0,1.6,1.5);for(const e of [-2.1,0,2.1])box(body,cordisSilver,17.58,6.6,c+e,.1,2.0,.1);}
+    else if(kind==="g"){uvWarmLouver.ubox(17.62,6.9,c,.14,3.4,6.2,0,1.8,1.8);for(const e of [-3,-1,1,3])box(body,cordisSilver,17.56,6.9,c+e,.1,3.4,.12);}
+    else uvCordisPanel.ubox(17.66,6.9,c,.16,3.5,6.4,0,1.24,1.24);
+    if(kind==="s"||kind==="g") uvDarkLouver.ubox(17.66,2.2,c,.14,4.0,6.0,0,1.6,1.5); else uvCordisPanel.ubox(17.68,2.2,c,.12,4.1,6.1,0,1.24,1.24);
   }
   // Deeply recessed DARK SHADOW reflective gallery behind cantilevered warm-silver fins
   uvCordisGallery.ubox(22.6,18.1,9.8,7.4,12.2,50.4,0,4.2,3.2);
@@ -1405,16 +1380,18 @@ window.buildLanghamPlace=detail=>{
   }
   box(body,cordisPanelMat,20.4,24.2,9.8,5.4,0.24,51.6);
   for(const zc of [-14.2,-4.0,8.5,20.5,34.4]){
-    tube(body,officeColumn,18.3,22.0,zc,0.68,16.6,0.68,far?8:18);
+    tube(body,officeColumn,18.5,21.1,zc,0.64,18.2,0.64,far?8:18);
+    if(!far)tube(body,officeColumn,18.5,12.3,zc,.74,.6,.74,18);
   }
   // Luminous BRIGHT CHAMPAGNE-SILVER brushed aluminum panel cladding fascia with crisp dark grid seams
-  uvCordisPanel.ubox(22.6,34.3,9.8,9.6,8.6,52.4,0,3.6,2.2);
-  uvCordisPanel.cyl(22.6,35.6,4.8,30.0,38.6,far?12:24,3.6,2.2);
+  uvCordisPanel.ubox(22.6,38.4,9.8,9.6,16.8,52.4,0,3.6,2.2);
+  uvCordisPanel.ubox(23.2,38.4,36.6,8.4,16.8,1.2,0,3.6,2.2);uvCordisPanel.cyl(19.0,36.0,1.2,30.0,46.8,far?8:16,3.6,2.2);
   const uvBand=uvCollector(body,officeLouver);
   // Two fine dark louvre bands (2025-10-11): one a third of the way down, one low behind the lettering.
-  for(const [a,b] of [[35.2,36.5],[31.6,32.5]]){
+  for(const [a,b] of [[40.2,42.2],[33.4,35.2]]){
     uvBand.ubox(17.72,(a+b)/2,9.8,0.16,b-a,52.4,0,1.6,1.5);
-    uvBand.cyl(22.6,35.6,4.86,a,b,far?12:24,1.6,1.5);
+    uvBand.ubox(23.2,(a+b)/2,37.24,8.4,b-a,.16,0,1.6,1.5);uvBand.cyl(19,36,1.27,a,b,far?8:16,1.6,1.5);
+    uvBand.ubox(41.3,(a+b)/2,36.16,7.0,b-a,.16,0,1.6,1.5);
   }
 
   uvBand.finish();
@@ -1424,59 +1401,65 @@ window.buildLanghamPlace=detail=>{
     nDrum:[29.63,30.30], rNorth:7.45,
     midE:[21.79,-22.32], rMidE:5.05,
     swDrum:[39.14,-37.81], rSW:6.32,
-    yBase:38.0, yMidRef:93.5, yTop:162.0, yDomeBase:165.0
+    yBase:38.0, yMid:90.2, yTop:162.0, yDomeBase:165.0
   };
-  const cdTW=9.6, cdTH=12.2;
-  uvCordisGlass.ubox(28.6,100.0,3.9,16.8,124.0,52.8,0,cdTW,cdTH,true);
-  uvCordisGlass.cyl(CD.nDrum[0],CD.nDrum[1],CD.rNorth,CD.yBase,CD.yTop,far?14:32,cdTW,cdTH);
-  uvCordisGlass.stadium(...CD.midE,...CD.swDrum,CD.rSW-0.25,CD.yBase,CD.yTop,far?14:28,cdTW,cdTH);
-  uvCordisGlass.cyl(CD.swDrum[0],CD.swDrum[1],CD.rSW,CD.yBase,CD.yDomeBase,far?14:32,cdTW,cdTH);
-
-  // The south end below: dark glass on the slanting face, white ribbons round the drum, a louvre strip between them.
-  uvOffice.stadium(...CD.midE,...CD.swDrum,CD.rSW-0.25,15,CD.yBase,far?14:28,1,1);
-  uvCordisGlass.cyl(...CD.swDrum,CD.rSW,15,CD.yBase,far?14:32,cdTW,cdTH);
-  for(let y=16.2;y<38;y+=4.2){
-    tube(body,cordisWhite,CD.swDrum[0],y,CD.swDrum[1],CD.rSW+0.2,1.9,CD.rSW+0.2,far?14:32);
-    stadiumBand(body,cordisSilver,...CD.midE,...CD.swDrum,CD.rSW-0.15,y,0.16,far?12:24);
+  const cdTW=9.6,cdTH=14.88,FL=3.72,Y0=CD.yMid,dn=CD.nDrum,ds=CD.swDrum,sg=far?14:32;
+  uvCordisGlass.ubox(28.6,104.0,3.35,16.8,116.0,51.7,0,cdTW,cdTH,true);
+  uvCordisGlass.cyl(...dn,CD.rNorth,CD.yBase,CD.yTop,sg,cdTW,cdTH);
+  uvCordisGlass.stadium(...CD.midE,...ds,CD.rSW-.25,46.6,CD.yTop,far?14:28,cdTW,cdTH);
+  uvCordisGlass.cyl(...ds,CD.rSW,CD.yBase,CD.yDomeBase,sg,cdTW,cdTH);
+  // One pale band round everything, h high at y; `ledge` adds the thin shelf on the drums.
+  const ring=(y,h,ledge)=>{
+    box(body,cordisWhite,28.6,y,3.3,17.36,h,51.9);tube(body,cordisWhite,dn[0],y,dn[1],CD.rNorth+.3,h,CD.rNorth+.3,sg);
+    stadiumBand(body,cordisWhite,...CD.midE,...ds,CD.rSW+.08,y,h,far?12:24);tube(body,cordisWhite,ds[0],y,ds[1],CD.rSW+.3,h,CD.rSW+.3,sg);
+    if(ledge&&!far)for(const [p,r] of [[dn,CD.rNorth],[ds,CD.rSW]])tube(body,cordisSilver,p[0],y-h/2+.1,p[1],r+.6,.14,r+.6,sg);};
+  // 26 bedroom storeys above the podium garden, a refuge storey at 90 m between them, plant and a taller storey on top.
+  for(let k=-14;k<16;k++) if(k&&k!==-1) ring(Y0+FL*(k+.5),1.08,k%2===0);
+  ring(Y0,3.9,true);ring(Y0+FL*16.5+.35,1.9);ring(Y0+FL*17.5-.2,1.7,true);ring(CD.yTop-1.6,3.4);
+  if(!far) for(let i=0;i<5;i++)for(const x of [20,37.2]) box(body,i%2?darkMetal:cordisTravertine,x,Y0+.1,19.6-i*8.1,.12,1.0,5.2);
+  for(const x of [20.0,37.2]) box(body,darkMetal,x,Y0+FL*17-.02,3,.1,.95,42);
+  // Bays: broad piers, a slim round column where the north drum begins, a grey frame over the middle of the upper half.
+  const frame=mat(0x8b877f,.6,.1);
+  for(const [x,o] of [[37.12,1],[20.08,-1]]){
+    for(const z of [24.4,15.6,7.5,-.5,-8.6]) box(body,cordisWhite,x,102,z,.44,117,z>20?1.0:1.6);
+    tube(body,cordisWhite,x+o*.12,103,26.9,.72,120,.72,far?8:18);
+    for(const z of [15.6,7.5,-.5,-8.6]) box(body,frame,x+o*.14,121.8,z,.34,58.6,.95);
+    if(!far) for(let k=1;k<16;k+=2) box(body,frame,x+o*.16,Y0+FL*(k+.5),3.5,.34,.62,25.8);
+    uvCordisGallery.ubox(x+o*.04,101,-13.2,.5,103,7.0,0,1,1); // dark glass where the front turns
   }
+  // South-east end: a sheet of dark glass from the canopy to the top between the two rounded corners (refs 22, 43, 45).
+  uvCordisGallery.ubox(26.05,99,-35.02,17.6,104.8,.5,.729,1,1);
+  for(let k=-12;k<16;k++) if(!far||k%2) box(body,cordisSilver,25.86,Y0+FL*(k+.5),-35.23,17.6,.09,.12,.729);
+  // Plain metal collar over that end, up to the dome.
+  uvCordisPanel.ubox(26.19,157,-34.86,23.3,11.4,.7,.729,1.24,1.24);
+  for(const [p,r] of [[CD.midE,CD.rSW+.45],[ds,CD.rSW+.45]]) uvCordisPanel.cyl(...p,r,151.3,162.7,sg>>1,1.24,1.24,-3.87,Math.PI);
+  // The south end below: clear green glass on the slanting face, ribbons round the drum, a louvre strip between them.
+  lowSkin.stadium(...CD.midE,...ds,CD.rSW-.25,15,46.6,far?14:28,1,1);
+  uvCordisGallery.cyl(...ds,CD.rSW,15,CD.yBase,sg,1,1);
+  for(let y=16.2;y<38;y+=FL) tube(body,cordisPanelMat,ds[0],y,ds[1],CD.rSW+.2,1.5,CD.rSW+.2,sg);
   for(const [d,w,m] of [[-2.1,1.9,0],[0,2.2,1],[2.1,1.9,0]]){
     const x=34.95+d*.746,z=-42.52-d*.666,ry=.729;
-    if(m) uvWarmLouver.ubox(x,26.6,z,w,23.2,0.5,ry,1.6,1.5); else box(body,cordisWhite,x,26.6,z,w,23.2,0.44,ry);
+    if(m) uvWarmLouver.ubox(x,83,z,w,136,.5,ry,1.6,1.5); else if(!far||d<0) box(body,cordisWhite,x,83,z,w,136,.44,ry);
   }
-
-  // Prominent wider mid-height horizontal white transfer band
-  box(body,cordisWhite,28.6,CD.yMidRef,3.9,17.48,2.20,53.5);
-  tube(body,cordisWhite,CD.nDrum[0],CD.yMidRef,CD.nDrum[1],CD.rNorth+0.28,2.20,CD.rNorth+0.28,far?14:28);
-  stadiumBand(body,cordisWhite,...CD.midE,...CD.swDrum,CD.rSW-0.04,CD.yMidRef,2.20,far?12:24);
-  tube(body,cordisWhite,CD.swDrum[0],CD.yMidRef,CD.swDrum[1],CD.rSW+0.28,2.20,CD.rSW+0.28,far?14:28);
-
-  // Crisp protruding satin-white per-floor spandrel framing bands
-  const cdAccentStep=far?6.1:3.05;
-  for(let y=CD.yBase+1.2;y<=CD.yTop-1.0;y+=cdAccentStep){
-    const bh=far?0.90:0.68;
-    box(body,cordisWhite,28.6,y,3.9,17.24,bh,53.1);
-    tube(body,cordisWhite,CD.nDrum[0],y,CD.nDrum[1],CD.rNorth+0.20,bh,CD.rNorth+0.20,far?14:28);
-    stadiumBand(body,cordisWhite,...CD.midE,...CD.swDrum,CD.rSW-0.06,y,bh,far?12:24);
-    tube(body,cordisWhite,CD.swDrum[0],y,CD.swDrum[1],CD.rSW+0.20,bh,CD.rSW+0.20,far?14:28);
+  // North drum below the bedrooms: black glass and buff ribbons down to the bar terrace (refs 03, 46).
+  uvCordisGallery.cyl(...dn,8.35,12.2,47.6,sg,1,1);
+  for(let y=13.4;y<48;y+=FL) tube(body,cordisPanelMat,dn[0],y,dn[1],8.55,1.45,8.55,sg);
+  tube(body,cordisPanelMat,dn[0],29.9,dn[1],9.2,.24,9.2,sg);
+  // The end wall beside it: dark glass between buff bands under the metal box.
+  uvCordisGallery.ubox(41.4,21,36.14,7.4,17.6,.12,0,1,1);
+  for(let y=14.2;y<30;y+=FL) box(body,cordisPanelMat,41.4,y,36.2,7.4,1.3,.2);
+  // Red parasols of the terrace bar.
+  const red=mat(0xb3232a,.75);
+  for(const [x,z,r] of [[21.4,42.6,2.5],[25.6,44.4,2.7],[30.2,43.2,2.5],[34.6,44.8,2.7],[23.2,48.6,2.6],[28.0,49.4,2.5]]){tube(body,red,x,15.1,z,r,.75,.08,4);if(!far)tube(body,darkMetal,x,13.6,z,.05,2.8,.05,6);}
+  for(let y=Y0+FL*.7-FL*14;y<151;y+=FL*2){
+    tube(body,cordisNightBand,dn[0],y,dn[1],CD.rNorth+.42,.16,CD.rNorth+.42,far?12:24);tube(body,cordisNightBand,ds[0],y,ds[1],CD.rSW+.42,.16,CD.rSW+.42,far?12:24);
   }
-  // Bold West & East vertical silver-white mullions + central architectural bay frame
-  for(let z=-14;z<=24;z+=4.8){
-    box(body,cordisWhite,20.02,100.0,z,0.38,124.0,0.48);
-    box(body,cordisWhite,37.18,100.0,z,0.42,124.0,0.52);
-  }
-  for(const zFrame of [-14.0,19.6]) box(body,cordisWhite,37.28,126.0,zFrame,0.58,64.0,0.74);
-  box(body,cordisWhite,37.28,158.0,2.8,0.58,0.85,34.4);
 
   // Parapet crown ring & rooftop swimming pool deck (y = 162.0 m)
   box(roof,cordisWhite,28.6,CD.yTop+0.4,3.9,17.5,1.45,53.5);
   tube(roof,cordisWhite,CD.nDrum[0],CD.yTop+0.4,CD.nDrum[1],CD.rNorth+0.30,1.45,CD.rNorth+0.30,far?14:28);
   box(roof,cordisTravertine,28.8,CD.yTop+0.85,11.0,14.0,0.45,34.0);
   box(roof,poolWater,29.1,CD.yTop+1.12,13.5,6.8,0.18,22.0);
-
-  for(let y=46;y<160;y+=12.2){
-    tube(body,cordisNightBand,CD.nDrum[0],y,CD.nDrum[1],CD.rNorth+0.28,0.34,CD.rNorth+0.28,far?12:24);
-    tube(body,cordisNightBand,CD.swDrum[0],y,CD.swDrum[1],CD.rSW+0.28,0.34,CD.rSW+0.28,far?12:24);
-  }
 
   // Opaque metallic SW turret dome (close uses solid ribbed lpCordisCanopy; cDome lights up gold at night!)
   const cDome=new T.Mesh(domeGeo,cordisDomeGlow);
@@ -1494,7 +1477,7 @@ window.buildLanghamPlace=detail=>{
   uvGranite.finish(); uvGraniteAccent.finish(); uvGraniteDark.finish();
   uvCordisGlass.finish(); uvCordisPanel.finish(); uvCordisPodium.finish();
   uvCordisSplit.finish(); uvCordisTrav.finish(); uvCordisGallery.finish();
-  uvDarkLouver.finish(); uvWarmLouver.finish(); uvAtrium.finish(); uvEntrance.finish();
+  uvDarkLouver.finish(); uvWarmLouver.finish(); uvAtrium.finish(); uvEntrance.finish();lowSkin.finish();
   uvArgyleGlass.finish(); uvShopBack.finish();
   uvPlaza.finish(); uvSidewalk.finish(); uvRoad.finish();
   uvGardenWall.finish(); uvGardenLawn.finish(); uvPlayground.finish(); uvGardenPlaza.finish();

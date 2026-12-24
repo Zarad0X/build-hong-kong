@@ -1,4 +1,4 @@
-"""Blender 5.2.6 LTS recipe: Iconic curved concrete spiral staircase of Langham Place Public Open Space
+"""Blender 5.2.3 LTS recipe: Iconic curved concrete spiral staircase of Langham Place Public Open Space
 (山東街休憩處 / Cordis Hotel South Garden).
 
 Usage:
@@ -6,11 +6,11 @@ Usage:
 
 100% deterministic pure-math bmesh construction (zero randomness, zero non-deterministic modifiers).
 Calibrated to 24_open_space_2013.jpg (2013-07), 27_garden_2026_a.jpg (2026-06-25) & 32_garden_2022_29.jpg (2022-09):
-  - Sweeping ~370-degree helical grey concrete ribbon stair rising from ground level (z = 0.0 m)
+  - Two full turns and a bit of helical grey concrete ribbon stair (counted on the 2013 aerial) rising from ground level (z = 0.0 m)
     out of the sunken dark reflective water pool up to the upper terrace/playground deck (z = 4.65 m).
-  - Smooth sculpted curved underside soffit, crisp concrete risers & treads (28 steps), thick outer
+  - Smooth sculpted curved underside soffit, crisp concrete risers & treads (34 steps), thick outer
     & inner concrete edge curbs (to receive the curved glass balustrades), central cylindrical
-    support pier resting solidly inside the water pool, and an S-curved top landing tongue joining
+    support pier resting solidly inside the water pool (no outer piers), and an S-curved top landing tongue joining
     the upper terrace cleanly.
 Local origin: center of spiral well at ground datum (Three.js: x=29.2, y=0.0, z=-61.5).
 Blender Z-up -> Three.js Y-up (X, Z, -Y). Metres.
@@ -59,14 +59,14 @@ def add_cylinder(cx, cy, r, z0, z1, segs=24):
 R_IN = 1.15
 R_OUT = 3.15
 H_TOP = 4.65
-STEPS = 30
+STEPS = 34
 # Counter-clockwise in Blender XY == clockwise descending / counter-clockwise ascending in Three.js XZ (matches 24_open_space_2013.jpg!)
-# Starts at east poolside footpath (a = -160 deg -> Three.js X=27.2, Z=-60.8) and coils +430 deg to north crest (a = +270 deg -> tangent +X West!)
+# Starts at east poolside footpath (a = -160 deg -> Three.js X=27.2, Z=-60.8) and coils +790 deg to north crest (a = +270 deg -> tangent +X West!)
 A_START = math.radians(-160.0)
-A_SPAN = math.radians(430.0)
+A_SPAN = math.radians(790.0)
 
-SEGS = 64
-THICK = 0.44  # structural slab belly thickness
+SEGS = 104
+THICK = 0.24  # structural slab belly thickness
 CURB_H = 0.24 # raised concrete side curb holding glass balustrade shoes
 CURB_W = 0.16
 
@@ -100,7 +100,7 @@ for i in range(SEGS):
 bm.faces.new(list(reversed(rings[0])))
 bm.faces.new(rings[-1])
 
-# 2. Individual crisp horizontal concrete steps along the spiral (28 risers)
+# 2. Individual crisp horizontal concrete steps along the spiral (34 risers)
 for s in range(STEPS):
     u0 = s / STEPS
     u1 = (s + 1) / STEPS
@@ -165,11 +165,6 @@ bm.faces.new(l_rings[-1])
 
 # 4. Sturdy grounded structural piers rising cleanly from the sunken pool floor (z = -0.22 m) to support the concrete spiral
 add_cylinder(0.0, 0.0, 0.48, -0.22, 4.10, segs=20)
-for deg, h_p in [(-70, 1.15), (20, 2.05), (110, 2.95), (200, 3.85), (265, 4.35)]:
-    rad = math.radians(deg)
-    add_cylinder(r_mid * math.cos(rad), r_mid * math.sin(rad), 0.26, -0.22, h_p, segs=14)
-# Pier under S-curved upper landing tongue
-add_cylinder(landing_pts[8].x, landing_pts[8].y, 0.32, -0.22, H_TOP - 0.30, segs=16)
 
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 
@@ -203,7 +198,7 @@ write_mesh(
     eval_mesh,
     "lpGardenStair",
     out_path,
-    "Curved grey concrete spiral staircase of Langham Place Public Open Space south of Cordis Hotel (Blender 5.2.6 LTS, 0.1 mm units).",
+    "Curved grey concrete spiral staircase of Langham Place Public Open Space south of Cordis Hotel (Blender 5.2.3 LTS, 0.1 mm units).",
     uv=True,
 )
 eval_obj.to_mesh_clear()

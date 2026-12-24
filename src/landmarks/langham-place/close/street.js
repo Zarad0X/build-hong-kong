@@ -22,7 +22,8 @@ window.langhamPlaceStreet=(kit,S)=>{
   for(const x of [.38,.62,15.0,15.24]) y.bar(x,-93,x,88,.1);
   for(let z=-90;z<86;z+=6) if(Math.abs(z+40)>5) w.bar(8.0,z,8.0,z+2,.1);
   w.bar(12.5,-13,12.5,16,.12);for(let z=-12;z<15;z+=2.5) w.bar(12.6,z,14.85,z+1.9,.14);
-  for(let x=1.4;x<14.6;x+=1.2) w.bar(x,-41.8,x,-38.8,.58);
+  // The signal crossing is at Shantung Street, two broken lines (2025-10-11, ref 20); none before the hotel lobby.
+  for(const z of [-92.2,-88.6]) for(let x=1.0;x<14.8;x+=.75) w.bar(x,z,x+.38,z,.1);
   for(let x=1.2;x<15;x+=.9) w.bar(x,87.6,x+.5,87.6,.2);
   // Portland Street and Argyle Street kerb lanes.
   for(const x of [-48.55,-48.8]) y.bar(x,-75,x,86,.1);
@@ -32,11 +33,11 @@ window.langhamPlaceStreet=(kit,S)=>{
 
   // ---- Floodlights: a flat bracket plate, a yoke and a hooded lamp, all in one mesh, set out in rows.
   const parts=[];const add=(g,x,y0,z,rx=0)=>{g.rotateX(rx);g.translate(x,y0,z);parts.push(g.toNonIndexed());};
-  {const s=new T.Shape([[0,0],[.10,-.16],[.86,-.03],[.86,.03],[0,.03]].map(p=>new T.Vector2(...p)));
+  {const s=new T.Shape([[0,0],[.10,-.16],[2.06,-.03],[2.06,.03],[0,.03]].map(p=>new T.Vector2(...p)));
     const g=new T.ExtrudeGeometry(s,{depth:.16,bevelEnabled:false});g.translate(0,0,-.08);g.rotateY(-PI/2);parts.push(g);}
-  add(new T.BoxGeometry(.03,.22,.03),-.17,.13,.72);add(new T.BoxGeometry(.03,.22,.03),.17,.13,.72);
-  add(new T.CylinderGeometry(.15,.19,.30,12),0,.30,.70,-.95);add(new T.CylinderGeometry(.12,.15,.12,12),0,.18,.86,-.95);
-  add(new T.BoxGeometry(.40,.03,.34),0,.46,.60,-.35);
+  add(new T.BoxGeometry(.03,.22,.03),-.17,.13,1.92);add(new T.BoxGeometry(.03,.22,.03),.17,.13,1.92);
+  add(new T.CylinderGeometry(.15,.19,.30,12),0,.30,1.90,-.95);add(new T.CylinderGeometry(.12,.15,.12,12),0,.18,2.06,-.95);
+  add(new T.BoxGeometry(.40,.03,.34),0,.46,1.80,-.35);
   const merge=list=>{const p=[],n=[];for(const g of list){const q=g.index?g.toNonIndexed():g;p.push(...q.attributes.position.array);n.push(...q.attributes.normal.array);}
     const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setAttribute("normal",new T.Float32BufferAttribute(n,3));return g;};
   const lamps=[],o=new T.Object3D();
@@ -71,12 +72,12 @@ window.langhamPlaceStreet=(kit,S)=>{
         const v=new T.Mesh(new T.CylinderGeometry(.125*s,.125*s,.2*s,14,1,true,-PI*.62,PI*1.24),dark);v.rotation.x=PI/2;v.rotation.y=0;v.position.set(px,yy,pz+.19*s);g.add(v);});};
     head(0,3.05,.16,[red,amber,green]);head(.24,2.45,-.02,[man,green],true);
     box(g,mat(0xe3b221,.5,.1),0,1.12,.08,.11,.17,.08);};
-  signal(-46.9,-7.2,PI);signal(-47.0,83.0,PI*.75);signal(16.3,-44.6,PI);signal(-.9,-36.8,0);signal(-.9,86.6,.2);
+  signal(-46.9,-7.2,PI);signal(-47.0,83.0,PI*.75);signal(16.3,-92.6,PI);signal(-.9,-88.0,0);signal(-.9,86.6,.2);
   const plate=(x,z,ry,yy,wide,high,paint,W,H)=>{text(ground,wide,high,x+.05*Math.sin(ry),yy,z+.05*Math.cos(ry),ry,paint,W,H);const b=new T.Mesh(new T.PlaneGeometry(wide,high),post);b.position.set(x+.044*Math.sin(ry),yy,z+.044*Math.cos(ry));b.rotation.y=ry+PI;ground.add(b);};
-  const stop=(x,z,ry)=>{tube(ground,post,x,1.35,z,.03,2.7,.03,10);plate(x,z,ry,2.36,.46,.78,(c,W,H)=>{c.fillStyle="#d9d7cf";c.fillRect(0,0,W,H);c.fillStyle="#d8a11d";c.fillRect(0,0,W,H*.5);
-    c.beginPath();c.arc(W/2,H*.25,W*.34,0,7);c.fillStyle="#c5242b";c.fill();c.beginPath();c.arc(W/2,H*.25,W*.25,0,7);c.fillStyle="#1f4f9c";c.fill();
-    c.strokeStyle="#c5242b";c.lineWidth=W*.08;c.beginPath();c.moveTo(W*.32,H*.14);c.lineTo(W*.68,H*.36);c.moveTo(W*.68,H*.14);c.lineTo(W*.32,H*.36);c.stroke();
-    c.fillStyle="#17191b";c.textAlign="center";c.textBaseline="middle";c.font=`700 ${W*.15}px sans-serif`;c.fillText("上午 am 7",W/2,H*.62);c.fillText("至 to",W/2,H*.74);c.fillText("午夜 12",W/2,H*.87);},256,434);};
+  const stop=(x,z,ry)=>{tube(ground,post,x,1.35,z,.03,2.7,.03,10);plate(x,z,ry,2.28,.46,.94,(c,W,H)=>{c.fillStyle="#d9d7cf";c.fillRect(0,0,W,H);c.fillStyle="#d8a11d";c.fillRect(0,0,W,H*.42);
+    c.beginPath();c.arc(W/2,H*.21,W*.34,0,7);c.fillStyle="#c5242b";c.fill();c.beginPath();c.arc(W/2,H*.21,W*.25,0,7);c.fillStyle="#1f4f9c";c.fill();
+    c.strokeStyle="#c5242b";c.lineWidth=W*.08;c.beginPath();c.moveTo(W*.32,H*.115);c.lineTo(W*.68,H*.305);c.moveTo(W*.68,H*.115);c.lineTo(W*.32,H*.305);c.stroke();
+    c.fillStyle="#17191b";c.textAlign="center";c.textBaseline="middle";c.font=`700 ${W*.15}px sans-serif`;c.font=`700 ${W*.12}px sans-serif`;c.fillText("am 上午",W*.32,H*.49);c.fillText("midnight",W*.34,H*.66,W*.56);c.fillText("午夜",W*.32,H*.73);c.fillText("to 至",W*.5,H*.575);c.font=`700 ${W*.2}px sans-serif`;c.fillText("7",W*.8,H*.49);c.fillText("12",W*.8,H*.695);c.fillRect(0,H*.785,W,4);c.font=`600 ${W*.1}px sans-serif`;c.fillText("貨車除外",W/2,H*.84);c.fillText("Except goods vehicles",W/2,H*.93,W*.9);},256,523);};
   stop(-47.2,-3.4,PI);stop(-.95,12.6,0);stop(16.25,20,PI);
   {const x=16.35,z=-47.4;tube(ground,post,x,1.45,z,.035,2.9,.035,10);
     const d=new T.Mesh(new T.CircleGeometry(.36,32),new T.MeshStandardMaterial({roughness:.5,map:hk.canvas(256,256,(c,W)=>{c.fillStyle="#c2222a";c.fillRect(0,0,W,W);c.fillStyle="#efeee9";c.fillRect(W*.1,W*.42,W*.8,W*.16);})}));
@@ -102,9 +103,14 @@ window.langhamPlaceStreet=(kit,S)=>{
   flat(hk.canvas(256,128,(c,W,H)=>iron(c,W,H,()=>{c.fillStyle="#0c0c0c";for(let i=0;i<9;i++)c.fillRect(26+i*23,18,11,H-36);})),
     [-80,-52,-26,4,33,58,82].flatMap(z=>[[.18,z,.3,.55],[15.45,z+6,.3,.55]]).concat([-60,-30,0,30,60].map(z=>[-48.35,z,.3,.55])));
   flat(hk.canvas(256,256,(c,W,H)=>{const r=hk.rng(5);c.fillStyle="#b69a58";c.fillRect(0,0,W,H);for(let j=0;j<6;j++)for(let i=0;i<6;i++){const x=21+i*42.6,yy=21+j*42.6;c.fillStyle="#8d7440";c.beginPath();c.arc(x+2,yy+3,11,0,7);c.fill();c.fillStyle="#c9ae6c";c.beginPath();c.arc(x,yy,10,0,7);c.fill();}for(let i=0;i<500;i++){c.fillStyle=`rgba(60,50,35,${r()*.25})`;c.fillRect(r()*W,r()*H,4,3);}c.strokeStyle="#6f5e38";c.lineWidth=4;c.strokeRect(0,0,W,H);}),
-    [[-.75,1],[16.25,1]].flatMap(([x])=>[0,1,2,3,4,5,6,7].map(i=>[x,-41.7+i*.4,.4,.4])).concat([0,1,2,3,4,5,6,7,8,9].map(i=>[-46.6+i*.3,87.0-i*.3+1.2,.4,.4,PI/4])));
+    [[-.75,1],[16.25,1]].flatMap(([x])=>[0,1,2,3,4,5,6,7].map(i=>[x,-91.8+i*.4,.4,.4])).concat([0,1,2,3,4,5,6,7,8,9].map(i=>[-46.6+i*.3,87.0-i*.3+1.2,.4,.4,PI/4])));
+
+  // ---- The small lit red station box hanging under the arcade (2025-11-07, ref 49), without the operator's mark.
+  {const m=new T.MeshStandardMaterial({color:0x8f1712,emissive:0xd3231a,emissiveIntensity:.8,roughness:.4});
+    box(base,m,-7.6,5.25,34.6,.9,.62,.2);beam(base,dark,[-7.6,5.5,34.6],[-7.6,6.5,34.6],.05,.05);
+  }
 
   // ---- Bins, and planter boxes of rose granite before the tower on Shanghai Street.
-  for(const [x,z] of [[-1.6,24],[-46.4,40],[17.3,-9]]){box(ground,mat(0x4a3b63,.6,.1),x,.5,z,.5,.95,.42);box(ground,dark,x,1.0,z,.54,.07,.46);box(ground,dark,x-.255*Math.sign(x+20),.78,z,.02,.16,.3);hk.contact(ground,x,.03,z,1.0,.9,.5);}
-  for(const z of [56.8,59.6,62.4]) {box(ground,S.cordisSplitStone,-1.9,.36,z,1.1,.72,1.5);box(ground,S.shrubBaseMat,-1.9,.70,z,.9,.06,1.3);}
+  for(const [x,z,o] of [[-1.6,24],[-46.4,40],[17.3,-9],[-1.7,-49,1],[-1.7,-61,1]]){box(ground,mat(o?0xc4622a:0x4a3b63,.6,.1),x,.5,z,.5,.95,.42);box(ground,dark,x,1.0,z,.54,.07,.46);box(ground,dark,x-.255*Math.sign(x+20),.78,z,.02,.16,.3);hk.contact(ground,x,.03,z,1.0,.9,.5);}
+  for(const z of [56.8,59.6,62.4,-40,-46,-52,-58,-64,-70]) {box(ground,S.cordisSplitStone,-1.9,.36,z,1.1,.72,1.5);box(ground,S.shrubBaseMat,-1.9,.70,z,.9,.06,1.3);}
 };

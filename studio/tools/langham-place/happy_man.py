@@ -45,7 +45,7 @@ RIGHT_LEG = [(-.20, .00, 4.50, .31), (.16, -.02, 4.16, .27), (.26, -.10, 3.72, .
 RIGHT_FOOT = [(4.12, -1.10, .41, .40), (3.92, -1.62, .30, .27), (3.72, -2.10, .40, .38), (3.46, -2.52, .52, .52), (3.08, -2.84, .40, .36),
               (2.76, -2.98, .44, .29), (2.62, -2.98, .74, .265)]
 CHAINS = [TORSO, LEFT_ARM, HEAD, RIGHT_ARM, LEFT_LEG, LEFT_FOOT, RIGHT_LEG, RIGHT_FOOT]
-STEP, BLEND = .115, .10
+STEP, BLEND = .115, .22
 
 points = np.array([p for c in CHAINS for p in c])
 low = points[:, :3].min(0) - .85
@@ -55,14 +55,20 @@ gx, gy, gz = np.meshgrid(*[low[i] + STEP * np.arange(size[i]) for i in range(3)]
 grid = np.stack([gx, gy, gz], -1)
 
 
+def swell(points):
+    """The rod thickens towards a joint over its whole length; no station stands out as a ball."""
+    r = [p[3] for p in points]
+    return [tuple(p[:3]) + ((r[i - 1] + 2 * r[i] + r[i + 1]) / 4 if 0 < i < len(r) - 1 else r[i],) for i, p in enumerate(points)]
+
+
 def smooth(points):
     """Catmull-Rom through the stations, so that the rod bends instead of breaking at each one."""
-    p = [np.array(q) for q in points]
+    p = [np.array(q) for q in swell(points)]
     p = [2 * p[0] - p[1]] + p + [2 * p[-1] - p[-2]]
     out = []
     for i in range(1, len(p) - 2):
-        for k in range(3):
-            t = k / 3
+        for k in range(4):
+            t = k / 4
             q = .5 * (2 * p[i] + (p[i + 1] - p[i - 1]) * t + (2 * p[i - 1] - 5 * p[i] + 4 * p[i + 1] - p[i + 2]) * t * t
                       + (3 * p[i] - p[i - 1] - 3 * p[i + 1] + p[i + 2]) * t ** 3)
             out.append(q)

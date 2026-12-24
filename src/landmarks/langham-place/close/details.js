@@ -104,6 +104,24 @@ window.langhamPlaceDetails=(kit,S)=>{
     body.add(inst);
   }
 
+  // Ends of the two bridges. Mall side: a tall opening with a lit hall behind and a cream pier that carries the name
+  // (2020, ref 40). Hotel side: glass doors under a black ribbed lintel (2020, ref 35).
+  {
+    const make=window.langhamPlaceSigns(T),hall=mat(0x6d665a,.7,0,{emissive:0xffe2b4,emissiveIntensity:.28}),white=mat(0xd9d8d4,.4,.2),black=mat(0x17181a,.55,.2),cream=mat(0xcdbb9d,.6);
+    BRIDGES.forEach((br,i)=>{const y=br.deckY,z=br.z,xm=i?-5.42:-4.7,xh=i?17.5:18.78;
+      box(body,hall,xm-.02,y+2.35,z,.08,4.5,4.7);box(body,cordisSilver,xm+.1,y+4.72,z,.3,.3,5.3);
+      for(const s of [-1,1])box(body,cordisSilver,xm+.1,y+2.3,z+s*2.42,.3,4.6,.24);
+      for(const k of [-.8,.8])box(body,darkMetal,xm+.06,y+2.3,z+k,.06,4.4,.07);box(body,darkMetal,xm+.06,y+2.7,z,.06,.07,4.6);
+      box(body,cream,xm+.4,y+2.3,z-2.1,.5,4.6,.62);
+      {const g=make("LANGHAM PLACE MALL",{depth:.02/.17,gap:.16}),m=new T.Mesh(g,white);m.scale.setScalar(.17);m.rotation.set(0,Math.PI/2,0);m.rotateZ(-Math.PI/2);m.position.set(xm+.67,y+3.95,z-2.18);body.add(m);}
+      box(body,S.entranceGlass,xh+.05,y+1.75,z,.08,3.3,4.9);box(body,cordisPanelMat,xh+.07,y+2.6,z,.06,5.2,5.6);box(body,black,xh-.1,y+3.95,z,.24,1.05,5.1);
+      for(let k=0;k<7;k++)box(body,darkMetal,xh-.24,y+3.55+k*.14,z,.03,.04,5.05);
+      for(const k of [-2.4,-1.2,0,1.2,2.4])box(body,cordisSilver,xh-.08,y+1.75,z+k,.1,3.3,k?.07:.05);
+      for(const k of [-.12,.12])box(body,cordisSilver,xh-.16,y+1.15,z+k,.05,.9,.03);
+      {const h=.42,g=make("CORDIS HOTEL",{face:"serif",depth:.05/h,gap:.2,stroke:.07}),m=new T.Mesh(g,white);m.scale.setScalar(h);m.rotation.y=-Math.PI/2;m.position.set(xh-.29,y+3.76,z-g.width*h/2);body.add(m);}
+    });
+  }
+
   // (G) lpGardenStair x 1: Iconic Curved Concrete Spiral Staircase + Curved Tempered Glass Balustrades & Stainless Handrails!
   //     (Langham Place Public Open Space / 山東街休憩處 — verified intact 2013, 2022 & 2026-06-25!)
   const gsX=29.2, gsZ=-61.5;
@@ -118,7 +136,7 @@ window.langhamPlaceDetails=(kit,S)=>{
       color:0xa8ccd0, roughness:0.10, metalness:0.18, transparent:true, opacity:0.34, side:T.DoubleSide, depthWrite:false
     });
     const R_IN=1.15, R_OUT=3.15, H_TOP=4.65, CURB_H=0.24, RAIL_H=1.06;
-    const A_START=-160*Math.PI/180, A_SPAN=430*Math.PI/180, SEGS=56;
+    const A_START=-160*Math.PI/180, A_SPAN=790*Math.PI/180, SEGS=100;
     const gPos=[], gNor=[], gIdx=[];
     let gv=0;
     const pushPanel=(p0,p1,h)=>{
@@ -281,26 +299,14 @@ window.langhamPlaceDetails=(kit,S)=>{
   },1024,110,0.62));
 
   // 4D. Cordis, Hong Kong Signage
-  //     (1) Bold metallic rooftop 'CORDIS' signage on West (+X) & East (-X) V-strut halo rim
-  for(const [sx,ry] of [[38.10,Math.PI/2],[19.35,-Math.PI/2]]){
-    nightSigns.push(signPlane(roof,25.5,5.8,sx,CD.yTop+3.4,10.5,ry,(ctx,W,H)=>{
-      ctx.clearRect(0,0,W,H);
-      ctx.textAlign="center"; ctx.textBaseline="middle";
-      ctx.fillStyle="#24292e"; ctx.font="700 236px 'Liberation Sans', serif";
-      ctx.fillText("C O R D I S",W/2+7,H*0.54+7,W*0.94);
-      ctx.fillStyle="#f0f4f8";
-      ctx.fillText("C O R D I S",W/2,H*0.54,W*0.94);
-    },1536,340,0.48));
-  }
-  //     (2) Bold dark brushed-metallic 3D 'CORDIS HOTEL' mounted DIRECTLY on BRIGHT champagne-silver panels BELOW dark upper louver
-  nightSigns.push(signPlane(body,22.0,3.6,17.64,32.4,7.5,-Math.PI/2,(ctx,W,H)=>{
-    ctx.clearRect(0,0,W,H);
-    ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.font="700 182px 'Liberation Sans', serif";
-    ctx.fillStyle="#181a1e"; ctx.fillText("CORDIS HOTEL",W/2+9,H*0.54+8,W*0.92);
-    ctx.fillStyle="#4e545c"; ctx.fillText("CORDIS HOTEL",W/2+3,H*0.54+3,W*0.92);
-    ctx.fillStyle="#eef0f2"; ctx.fillText("CORDIS HOTEL",W/2,H*0.54,W*0.92);
-  },1536,280,0.22));
+  //     (1) CORDIS on the west front, white capitals over a storey high standing before the struts (2016, ref 46)
+  const letters=window.langhamPlaceSigns(T),pale=mat(0xf1f2f1,.4,.1);
+  {const h=5.0,g=letters("CORDIS",{face:"serif",depth:.7/h,gap:.30,wide:1.06}),m=new T.Mesh(g,pale);
+    m.scale.setScalar(h);m.rotation.y=Math.PI/2;m.position.set(38.3,CD.yTop-3.4,25.0);roof.add(m);nightSigns.push({mat:pale,day:.12,night:.9});pale.emissive=new T.Color(0xffffff);
+    for(const y of [.3,2.6])box(roof,cordisSilver,38.2,CD.yTop-3.4+y,25-g.width*h/2,.12,.12,g.width*h);}
+  //     (2) CORDIS HOTEL in dark metal capitals across the lower louvre band of the podium (2025-10-11, ref 03)
+  {const h=2.1,g=letters("CORDIS HOTEL",{face:"serif",depth:.28/h,gap:.16}),m=new T.Mesh(g,mat(0x3d4043,.4,.5));
+    m.scale.setScalar(h);m.rotation.y=-Math.PI/2;m.position.set(17.5,30.9,-14.0);body.add(m);}
 
   //     (3) Authentic dark bronze-black plaque 'CORDIS / HONG KONG / 555 SHANGHAI STREET' on smooth warm travertine pier
   nightSigns.push(signPlane(base,1.72,1.10,17.30,2.55,-17.6,-Math.PI/2,(ctx,W,H)=>{
@@ -331,8 +337,10 @@ window.langhamPlaceDetails=(kit,S)=>{
 
   // 4E. Authentic Hong Kong Hexagonal White Street Signs
   function hkStreetSign(x,z,ry,en,zh,numsL,numsR){
-    tube(ground,officeColumn,x,1.55,z,0.045,3.1,0.045,12);
-    signPlane(ground,1.42,0.44,x,2.85,z+0.07,ry,(ctx,W,H)=>{
+    // The plate stands in front of its post, with a dark back.
+    const X=x+.075*Math.sin(ry),Z=z+.075*Math.cos(ry);
+    tube(ground,officeColumn,x,1.5,z,0.045,3.0,0.045,12);box(ground,darkMetal,x+.05*Math.sin(ry),2.85,z+.05*Math.cos(ry),1.42,.44,.03,ry);
+    signPlane(ground,1.42,0.44,X,2.85,Z,ry,(ctx,W,H)=>{
       ctx.fillStyle="#181b1e"; ctx.fillRect(0,0,W,H);
       ctx.fillStyle="#ecebe4";
       ctx.beginPath();
@@ -351,7 +359,7 @@ window.langhamPlaceDetails=(kit,S)=>{
   }
   hkStreetSign(-46.6,88.0,0,"Argyle Street","亞 皆 老 街","24-16","8-2");
   hkStreetSign(-0.9,34.5,0,"Shanghai Street","上 海 街","645-611","599");
-  hkStreetSign(-46.8,36.0,-Math.PI/2,"Portland Street","砵 蘭 街","326-244","");
+  hkStreetSign(-46.8,36.0,-Math.PI/2,"Portland Street","砵 蘭 街","320-244","");
 
   const parts=[window.langhamPlaceShops(kit,S),window.langhamPlaceAtrium(kit,S),window.langhamPlaceLobby(kit,S)];
   nightSigns.push(...window.langhamPlaceEntrance(kit,S));
@@ -360,7 +368,7 @@ window.langhamPlaceDetails=(kit,S)=>{
 
   return {
     setNight(isNight){
-      for(const s of nightSigns) s.mat.emissiveIntensity=isNight?1.15:0.35;
+      for(const s of nightSigns) s.mat.emissiveIntensity=isNight?s.night??1.15:s.day??0.35;
       for(const p of parts) p.setNight(isNight);
     }
   };

@@ -19,7 +19,7 @@ window.langhamPlaceAtrium=(kit,S)=>{
   // Floor of the hall.
   const marble=mat(0x4f463a,.22,.05);
   hk.shader(marble,"lp-marble",`vec2 q=hkPos.xz;vec2 s=vec2(1.2),g=q/s,d=min(fract(g),1.-fract(g))*s;vec2 id=floor(g);float a=lpV(q*1.1+lpV(q*2.3+lpH(id)*9.)*2.6),v=1.-smoothstep(0.,.06,abs(a-.5));
-    vec3 c=mix(vec3(.55,.60,.44),vec3(1.12,.92,.72),smoothstep(.25,.75,lpV(q*.6+lpH(id)*5.)));c=mix(c,vec3(1.9,1.75,1.45),v*.35);float strip=step(abs(q.x+23.),.55);
+    vec3 c=mix(vec3(.70,.72,.60),vec3(1.02,.90,.76),smoothstep(.25,.75,lpV(q*.6+lpH(id)*5.)));c=mix(c,vec3(1.9,1.75,1.45),v*.10);float strip=step(abs(q.x+23.),.55);
     outgoingLight*=mix(c,vec3(2.3,2.3,2.2),strip)*(1.-.4*(1.-smoothstep(.004,.02,min(d.x,d.y))));`,eyes,LP);
   box(body,marble,-23,F-.03,13,27,.06,59);
   // Two pillars clad in leaves; the tubes inside them spread and curl overhead.

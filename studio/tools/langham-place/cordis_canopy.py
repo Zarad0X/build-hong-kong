@@ -126,7 +126,8 @@ def add_solid_dome(cx, cy, cz, r_base, h_dome, rings_phi=10, segs=32):
 # 1. Bold Solid-Rimmed Aerodynamic Oval Halo Wing Canopy over Cordis Rooftop Pool
 def canopy_z(by):
     t = (by - (-39.5)) / 62.0
-    return 5.40 + 1.85 * math.sin(math.pi * (0.10 + 0.80 * t))
+    # Low over the north drum, highest past the middle, lower again where it closes on the dome (2016 photograph).
+    return 3.75 + 1.55 * t + 3.1 * math.sin(math.pi * min(1.0, max(0.0, t)) ** 1.15)
 
 
 loop_pts = []
@@ -145,12 +146,13 @@ for i in range(1, 8):
 
 # Substantially thicker, sleek solid-rimmed airfoil wing profile matching 22.jpg & 23.jpg!
 airfoil = [
-    (-1.15,  0.00),  # crisp outer aerodynamic nose
-    (-0.25,  0.82),  # upper outer wing bevel
-    ( 2.45,  0.96),  # wide solid top deck rim
+    (-1.95,  0.00),  # drawn-out nose
+    (-1.20,  0.26),
+    ( 0.60,  0.52),
+    ( 2.45,  0.50),  # deck behind the rim
     ( 2.75,  0.00),  # inner fascia
-    ( 2.45, -0.76),  # inner bottom
-    (-0.25, -0.58),  # lower outer bevel
+    ( 2.45, -0.42),
+    (-0.40, -0.36),
 ]
 n_loop = len(loop_pts)
 n_prof = len(airfoil)
@@ -228,6 +230,6 @@ write_mesh(
     eval_mesh,
     "lpCordisCanopy",
     out_path,
-    "Cordis Hong Kong solid-rimmed oval halo wing canopy, V-struts & opaque ribbed metal SW turret dome (Blender 5.2.6 LTS, 0.1 mm units).",
+    "Cordis Hong Kong solid-rimmed oval halo wing canopy, V-struts & opaque ribbed metal SW turret dome (Blender 5.2.3 LTS, 0.1 mm units).",
 )
 eval_obj.to_mesh_clear()

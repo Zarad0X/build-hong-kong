@@ -18,6 +18,7 @@ window.langhamPlaceFinish=(kit,S)=>{
   };
   // ---- Sandstone: blocks 1.2 by 0.6 m, sawn, rose to buff, veined; rain runs and a dark foot along each lip.
   const stone=`
+    if(length(n.xz)>.5)q.y=hkPos.y; // courses keep the same height across every fold
     vec2 id;vec3 j=lpBond(q,vec2(1.2,.6),id);float h=lpH(id),h2=lpH(id+31.);
     vec3 c=mix(vec3(.95,.94,.92),vec3(1.07,1.05,1.02),h);
     c*=mix(vec3(1.),vec3(1.03,.96,.91),step(.72,h2)*.7);
@@ -29,8 +30,8 @@ window.langhamPlaceFinish=(kit,S)=>{
     c*=1.-.20*run*smoothstep(.2,.9,lpV(q*.13+5.));
     c*=.90+.20*lpV(q*.21+2.);
     c*=mix(vec3(1.),vec3(.70,.64,.57),smoothstep(.2,.95,-n.y)*.55);
-    outgoingLight*=c*(1.-.78*lpLine(j.z,.020,fw))*(1.+.07*near*(1.-smoothstep(.0,.03,j.z))*step(.009,j.z));`;
-  S.stone.forEach((m,i)=>own(m,"stone-"+i,i?0xccb9a6:0xc5af9a,stone,{rough:.86}));
+    outgoingLight*=c*(1.-.50*lpLine(j.z,.010,fw))*(1.+.07*near*(1.-smoothstep(.0,.03,j.z))*step(.009,j.z));`;
+  S.stone.forEach((m,i)=>own(m,"stone-"+i,i?0xcbbbaa:0xc3b2a0,stone,{rough:.86}));
   own(S.patch,"patch",0x7d6a55,`
     vec2 id;vec3 j=lpBond(q,vec2(.6,.6),id);vec2 g=abs(fract(q/.6)-.5)*.6;float h=lpH(floor(q/.6));
     outgoingLight*=(.72+.42*h+.16*lpV(q*vec2(9.,21.)))*(1.-.6*lpLine(.3-max(g.x,g.y),.014,fw));`,{rough:.7});
@@ -55,6 +56,9 @@ window.langhamPlaceFinish=(kit,S)=>{
     outgoingLight*=mix(.22,1.12,b)*(.93+.12*lpH(vec2(floor(q.x/2.4),floor(hkPos.y/3.))))*(1.-.5*lpLine(1.2-jx,.03,fw));`,{rough:.5,metal:.2});
   own(S.rail,"rail",0x8d9296,`outgoingLight*=.92+.16*smoothstep(-.4,.8,n.y);`,{rough:.4,metal:.35});
   own(S.soffit,"soffit",0x8b8d8d,`vec2 s=vec2(1.2,2.7),g=hkPos.xz/s,f=fract(g),d=min(f,1.-f)*s;outgoingLight*=(.95+.08*lpH(floor(g)))*(1.-.6*lpLine(min(d.x,d.y),.018,fw));`,{rough:.6,metal:.15});
+  own(S.bridge,"bridge",0x45433a,`
+    vec2 w=hkPos.xz,g=w/vec2(1.2,1.2),f=fract(g),d=min(f,1.-f)*1.2;float h=lpH(floor(g)),v=lpV(w*vec2(1.6,5.)+h*9.)*.6+lpV(w*7.+h*4.)*.4;
+    outgoingLight*=mix(vec3(.62,.66,.56),vec3(1.22,1.12,.92),v)*(.86+.2*h)*(1.-.4*lpLine(min(d.x,d.y),.008,fw));`,{rough:.25,metal:.05});
   // ---- Hotel stone: cream slabs with grey-brown drift (the 555 plaque, 2025-11-07).
   own(S.travertine,"travertine",0xd9c7b0,`
     vec2 s=vec2(1.8,1.22),g=q/s,id=floor(g),f=fract(g),d=min(f,1.-f)*s;float h=lpH(id);
@@ -77,10 +81,11 @@ window.langhamPlaceFinish=(kit,S)=>{
     vec3 c=vec3(.82+.26*h)*(.86+.24*lpV(q*vec2(1.1,.9)))*(1.+near*.16*(lpH(floor(q*150.))-.5));
     c=mix(c,vec3(.44,.47,.38),smoothstep(.55,.85,lpV(q*.8+3.)*.6+lpV(q*5.)*.4)*.6);
     outgoingLight*=c*(1.-.6*lpLine(j.z,.012,fw));`,{rough:.95});
-  own(S.concrete,"concrete",0xa39d92,`
-    float board=abs(fract(q.y/.15)-.5)*.15;vec3 c=vec3(.90+.14*lpH(vec2(floor(q.y/.15),floor(q.x/2.))))*(.84+.24*lpV(q*1.3));
-    c*=1.-.34*smoothstep(.45,.85,lpV(vec2(q.x*4.,q.y*.4))*.7+lpV(q*6.)*.3);
-    outgoingLight*=c*(1.-.28*lpLine(.075-board,.006,fw));`,{rough:.9});
+  own(S.concrete,"concrete",0x8b8880,`
+    float cloud=lpV(q*.9)*.6+lpV(q*3.7)*.4,pit=lpV(q*23.);
+    vec3 c=vec3(.80+.26*cloud)*(1.+near*.12*(pit-.5));
+    c*=1.-.26*smoothstep(.5,.9,lpV(vec2(q.x*3.,q.y*.5))*.7+cloud*.3);
+    outgoingLight*=c;`,{rough:.9});
   // ---- Brick pavers 200 by 100 mm, tan-brown at Argyle Street, grey-brown along Shanghai Street; gum, damp, lifted patches.
   const brick=(a,b,turn)=>`
     vec2 w=hkPos.xz${turn?".yx":""},id;bool band=mod(floor(w.x/3.4),4.)<1.;vec3 j=lpBond(band?w.yx:w,vec2(.205,.103),id);float h=lpH(id),h2=lpH(id+40.);
@@ -123,12 +128,14 @@ window.langhamPlaceFinish=(kit,S)=>{
     float s=abs(fract(hkPos.x/1.1)-.5)*1.1,t=abs(fract(hkPos.z/6.)-.5)*6.;
     outgoingLight*=(.92+.10*lpV(hkPos.xz*vec2(.6,.09))+.08*lpH(vec2(floor(hkPos.x/1.1+.5),floor(hkPos.z/6.+.5))))*(1.-.45*lpLine(.55-s,.05,fw))*(1.-.35*lpLine(3.-t,.04,fw));`,{rough:.55,metal:.2});
   // ---- Bronze: blue-grey and dull above, rubbed brown to red where hands and feet reach it.
+  // Blue-grey patina above the knees passing without a break into polished red-brown below, cloudy, never banded (2021-09-02).
   own(S.bronze,"bronze",0xffffff,`
-    vec3 ray=lpRay(),p3=hkPos*1.7;float a=lpV(p3.xy+p3.z),b=lpV(p3.zy*2.3+p3.x*1.1),high=smoothstep(.7,3.0,hkPos.y+1.3*(a-.5));
-    vec3 c=mix(mix(vec3(.026,.011,.008),vec3(.060,.026,.015),a),vec3(.040,.046,.054),clamp(high*.92+smoothstep(.45,.95,b)*.45,0.,1.));
-    float gloss=mix(.60,.20,high);vec3 r=reflect(ray,n);
-    vec3 mir=mix(mix(vec3(.17,.14,.115),vec3(.035,.04,.045),smoothstep(-.35,.02,r.y)),vec3(.86,.90,.94),smoothstep(.22,.80,r.y+.10*sin(atan(r.x,r.z)*2.+1.)));
-    outgoingLight=c*lum0*.95+mir*mix(c*5.,vec3(.50,.47,.45),.22)*(gloss*1.15+.35*pow(1.-abs(dot(n,ray)),4.))*hkStrength;`,{rough:.5,metal:.0});
+    vec3 ray=lpRay(),p3=hkPos*1.05;float a=lpV(p3.xy+p3.z*.8),b=lpV(p3.zy*1.25+p3.x*.7+5.),e=lpV(hkPos.xz*3.1+hkPos.y*2.3);
+    float high=smoothstep(.9,4.2,hkPos.y+1.5*(a-.5)),blue=clamp(high+(1.-high)*smoothstep(.42,.74,b)*.85,0.,1.);
+    vec3 c=mix(mix(vec3(.046,.014,.008),vec3(.082,.036,.018),a),mix(vec3(.022,.027,.033),mix(vec3(.040,.052,.063),vec3(.070,.086,.099),e*.5+b*.5),high),blue);
+    float gloss=mix(1.0,.50,high);vec3 r=reflect(ray,n);
+    vec3 mir=mix(vec3(.09,.075,.065),vec3(.86,.90,.94),.25*smoothstep(-.1,.3,r.y)+.75*smoothstep(.35,.85,r.y+.12*sin(atan(r.x,r.z)*2.+1.)));
+    outgoingLight=c*lum0*.95+mir*mix(c*4.,vec3(.46),.22)*(gloss*.9+.30*pow(1.-abs(dot(n,ray)),4.))*hkStrength;`,{rough:.5,metal:.0});
   // The LP emblem is lacquered metal in two tans, not polished gold.
   own(S.emblem,"emblem",0x9d7c5b,`outgoingLight*=mix(.80,1.12,smoothstep(-.3,.5,dot(n,normalize(vec3(-.2,.35,1.)))))*(.97+.05*lpV(hkPos.xy*2.));`,{rough:.5,metal:.1});
   // Coffered ceiling over the drive: amber panels between dark ribs, a brighter lamp in each (2026-06-25).

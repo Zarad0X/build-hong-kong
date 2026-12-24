@@ -81,25 +81,29 @@ window.buildTheMurray = function buildTheMurray(detail) {
 
   // ---- Dimensions in metres: plan from OSM way/85320844 and the Lands Department map, heights from photographs.
   const HX = 25.75, HZ = 14.90;                    // half length and half width of the tower
-  const CHAM = 1.90, CORNER_SPAN = 3.14;           // corner chamfer, corner pier
-  const BAY_L = 3.23, BAY_S = 2.94;                // 14 bays on the long sides, 8 on the short
-  const ARCH_L = 6.46, ARCH_S = 5.88;              // 7 arches on the long sides, 4 on the short
-  const Y_ARCH_TOP = 16.00, FLOORS = 21, FH = 3.32, Y_SHAFT_TOP = Y_ARCH_TOP + FLOORS * FH, Y_CROWN_TOP = 92.40;
+  const CHAM = 1.75;                               // corner chamfer
+  const BAY_L = 3.38, BAY_S = 3.20;                // 14 bays on the long sides, 8 on the short
+  const EL = 7 * BAY_L, ES = 4 * BAY_S;            // half length of the rows of bays: 23.66 and 12.80
+  const ARCH_L = 2 * BAY_L, ARCH_S = 2 * BAY_S;    // 7 arches on the long sides, 4 on the short
+  // 20 storeys: an opening of 2.33 m under a band of 1.10 m. The ribs and corner piers stand 0.24 m proud
+  // of the bands and stop two panel courses above the last opening; a plain crown rises behind them.
+  const Y_ARCH_TOP = 16.90, FLOORS = 20, FH = 3.43, OPEN = 2.33, PROUD = .24, RIB = .50;
+  const Y_SHAFT_TOP = Y_ARCH_TOP + FLOORS * FH, Y_RIB_TOP = 86.69, Y_CROWN_TOP = 92.40;
 
-  // One tile of facade per window: pale cheek, soffit shade cut on a slant, glass that is darker above.
+  // One tile of facade per window: a broad pale band over a recess with a grey cheek, a dark soffit and the pane.
   function facadeTexture(cols, rows, mirror) {
-    return hk.canvas(cols * 40, rows * 40, (c, w, h) => {
+    return hk.canvas(cols * 40, rows * 44, (c, w, h) => {
       const r = hk.rng(cols * 97), cw = w / cols, ch = h / rows, poly = (fill, pts) => { c.fillStyle = fill; c.beginPath(); pts.forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](x * cw, y * ch)); c.fill(); };
       c.fillStyle = "#cbcac6"; c.fillRect(0, 0, w, h);
       for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
         c.save(); c.translate(i * cw + (mirror ? cw : 0), j * ch); if (mirror) c.scale(-1, 1);
         const v = r();
-        poly("#b9b9b5", [[.09, .10], [.58, .10], [.58, .90], [.09, .90]]);          // cheek
-        poly("#8f908d", [[.09, .10], [.58, .10], [.58, .52]]);                       // its shade
-        poly("#7c7e7c", [[.09, .10], [.91, .10], [.58, .22]]);                       // soffit
-        poly("#2c3336", [[.57, .18], [.91, .10], [.91, .90], [.57, .84]]);           // glass and frame
-        poly(v < .4 ? "#5d676b" : v < .75 ? "#767c7c" : "#3e484d", [[.61, .52], [.88, .34], [.88, .84], [.61, .80]]);
-        poly("#d6d5d0", [[.09, .90], [.58, .84], [.91, .90]]);
+        poly("#a7a7a4", [[.08, .32], [.56, .32], [.56, 1], [.08, 1]]);               // cheek
+        poly("#7f807e", [[.08, .32], [.56, .32], [.56, .70]]);                       // its shade
+        poly("#1b1e20", [[.55, .32], [.93, .32], [.93, 1], [.55, 1]]);               // frame
+        poly(v < .45 ? "#7f8784" : v < .7 ? "#59656a" : "#33393b", [[.62, .56], [.90, .46], [.90, .94], [.62, .94]]);
+        poly("#565856", [[.08, .32], [.93, .32], [.55, .50]]);                       // soffit
+        poly("#dddcd8", [[.08, .30], [.93, .30], [.93, .325], [.08, .325]]);         // lit edge of the band
         c.restore();
       }
     });
@@ -110,14 +114,14 @@ window.buildTheMurray = function buildTheMurray(detail) {
     white: std(0xc6c4bf, .82), panel: std(0xc8c6c1, .75), bronze: std(0x7d6240, .5, .3), charcoal: std(0xaeaca6, .75),
     // Glazing is registered under the same names in every tier.
     glass: std(0x223039, .14, .28), glassClear: std(0x3a474b, .14, .2), glassRail: std(0x9cb9c2, .1, .18, {transparent: true, opacity: .36}), skylightGlass: std(0xaab4b6, .24, .16),
-    deck: std(0x858785, .9), court: std(0x8d8f8f, .85), paving: std(0x86827b, .9), shade: std(0x4a4b4a, .9),
+    deck: std(0x858785, .9), court: std(0x8d8f8f, .85), paving: std(0x86827b, .9), shade: std(0x4a4b4a, .9), dusk: std(0x26282a, .95),
     hedge: std(0x3d4a2c, .95), leaf: std(0x56693a, .95), leafDark: std(0x4a5a34, .95), blossom: std(0xb99a94, .95), blossomPale: std(0xc4aca5, .95), bark: std(0x43382f, .95),
     // Night only: the group they belong to is hidden by day.
     nightWarm: std(0xffe4b3, .35, 0, {emissive: 0xffc266, emissiveIntensity: 1.75, polygonOffset: true, polygonOffsetFactor: -2}),
     nightSoft: std(0xfff2d8, .45, 0, {emissive: 0xffd592, emissiveIntensity: 1.25, polygonOffset: true, polygonOffsetFactor: -2}),
     nightArch: std(0xffe6bc, .4, 0, {emissive: 0xffba5a, emissiveIntensity: 1.65}),
   };
-  hk.glass("murray_window_glass", mats.glass, .44, 185, 3.23);
+  hk.glass("murray_window_glass", mats.glass, .44, 185, 3.38);
   hk.glass("murray_lobby_glass", mats.glassClear, .40, 22, 2.25);
   hk.glass("murray_rail_glass", mats.glassRail, .52, 16, 1.8);
   hk.glass("murray_pavilion_roof", mats.skylightGlass, .30, 16, 2.4);
@@ -132,22 +136,34 @@ window.buildTheMurray = function buildTheMurray(detail) {
 
   if (far) {
     // ---- Tower, with one painted tile a window.
-    gTower.add(new T.Mesh(makeChamferedPrism(HX - .1, HZ - .1, CHAM, 15.4, Y_CROWN_TOP), mats.white));
+    gTower.add(new T.Mesh(makeChamferedPrism(HX - PROUD - .06, HZ - PROUD - .06, 1.85, 15.4, Y_CROWN_TOP), mats.white));
     const h = Y_SHAFT_TOP - Y_ARCH_TOP, y = (Y_ARCH_TOP + Y_SHAFT_TOP) / 2;
-    const long = std(0xffffff, .8, 0, {map: facadeTexture(14, 21, false)}), short = std(0xffffff, .8, 0, {map: facadeTexture(8, 21, true)});
-    for (const [m, w, x, z, ry] of [[long, 45.22, 0, HZ, 0], [long, 45.22, 0, -HZ, PI], [short, 23.52, HX, 0, PI / 2], [short, 23.52, -HX, 0, -PI / 2]]) {
+    const long = std(0xffffff, .8, 0, {map: facadeTexture(14, FLOORS, false)}), short = std(0xffffff, .8, 0, {map: facadeTexture(8, FLOORS, true)});
+    for (const [m, w, x, z, ry] of [[long, 2 * EL, 0, HZ - PROUD, 0], [long, 2 * EL, 0, PROUD - HZ, PI], [short, 2 * ES, HX - PROUD, 0, PI / 2], [short, 2 * ES, PROUD - HX, 0, -PI / 2]]) {
       const o = new T.Mesh(new T.PlaneGeometry(w, h), m); o.position.set(x, y, z); o.rotation.y = ry; gTower.add(o);
     }
+    // Ribs through all storeys, and the corner piers in the same plane.
+    const ry = (Y_ARCH_TOP + Y_RIB_TOP) / 2, rh = Y_RIB_TOP - Y_ARCH_TOP, corner = solid([[-2.39, 0], [-CHAM, 0], [0, -CHAM], [0, -2.39], [-1.9, -2.39], [-2.39, -1.9]], 0, rh);
+    for (const s of [1, -1]) {
+      for (let i = 1; i < 14; i++) addBox(gTower, mats.white, i * BAY_L - EL, ry, s * (HZ - .14), RIB, rh, .28);
+      for (let j = 1; j < 8; j++) addBox(gTower, mats.white, s * (HX - .14), ry, j * BAY_S - ES, .28, rh, RIB);
+    }
+    for (const [x, z, a] of [[HX, HZ, 0], [HX, -HZ, PI / 2], [-HX, -HZ, PI], [-HX, HZ, -PI / 2]]) pushInst(gTower, corner, mats.white, x, Y_ARCH_TOP, z, 1, 1, 1, 0, a, 0);
     // ---- Arcade: a wall with round-headed openings on each side, dark behind.
     const arcade = (n, pitch, base) => {
-      const half = n * pitch / 2 + 3.59, s = new T.Shape([[-half, base], [half, base], [half, 16.35], [-half, 16.35]].map(q => new T.Vector2(...q)));
-      const cut = (c, r, y0) => { const p = new T.Path(); p.moveTo(c - r, y0); p.lineTo(c + r, y0); p.lineTo(c + r, 12.1); p.absarc(c, 12.1, r, 0, PI, false); p.closePath(); s.holes.push(p); };
-      for (let i = 0; i < n; i++) cut(-n * pitch / 2 + (i + .5) * pitch, pitch * .413, base + .02);
+      // The last opening on either side is part of the same circle, cut off by the corner of the building.
+      const half = n * pitch / 2 + 2.54, q = half - 2.09, a = Math.acos(.8 / 2.89), s = new T.Shape();
+      s.moveTo(-q, base); s.lineTo(q, base); s.lineTo(q, 11.94); s.absarc(half + .8, 11.94, 2.89, PI, PI - a, true); s.lineTo(half, 16.90); s.lineTo(-half, 16.90); s.absarc(-half - .8, 11.94, 2.89, a, 0, true); s.closePath();
+      const cut = (c, r, y0) => { const p = new T.Path(); p.moveTo(c - r, y0); p.lineTo(c + r, y0); p.lineTo(c + r, 11.94); p.absarc(c, 11.94, r, 0, PI, false); p.closePath(); s.holes.push(p); };
+      for (let i = 0; i < n; i++) cut(-n * pitch / 2 + (i + .5) * pitch, pitch * .4275, base + .02);
       return new T.ExtrudeGeometry(s, {depth: 1.1, bevelEnabled: false, curveSegments: 9});
     };
     const wideFront = arcade(7, ARCH_L, .02), wide = arcade(7, ARCH_L, 3.8), narrow = arcade(4, ARCH_S, 3.8);
     for (const [g, x, z, ry] of [[wideFront, 0, 14.25, 0], [wide, 0, -14.25, PI], [narrow, 25.1, 0, PI / 2], [narrow, -25.1, 0, -PI / 2]]) { const o = new T.Mesh(g, mats.white); o.position.set(x, 0, z); o.rotation.y = ry; gArches.add(o); }
-    addBox(gArches, mats.shade, 0, 7.7, -1.2, 41, 15.3, 17); addBox(gArches, mats.panel, 0, 11.5, -1.2, 41.2, 2.4, 17.2); addBox(gArches, mats.glassClear, 0, 4.6, 7.4, 43.6, 9, .3);
+    for (const x of [1, -1]) for (const z of [1, -1]) addBox(gArches, mats.white, x * 23.55, 9.9, z * 12.7, 1.12, 12.2, 1.12);
+    // Deep shade under the ceiling, so that the row of arches reads from afar.
+    addBox(gArches, mats.dusk, 0, 14.7, 0, 46.4, 3.4, 24.8);
+    addBox(gArches, mats.dusk, 0, 7.7, -1.2, 41, 15.3, 17); addBox(gArches, mats.panel, 0, 11.5, -1.2, 41.2, 2.4, 17.2); addBox(gArches, mats.glassClear, 0, 4.6, 7.4, 43.6, 9, .3);
     // ---- Podium: deck with the open court, its parapet, the garden pavilion.
     const plan = [[-38.9, -7.4], [-38.9, 17.6], [-35.8, 20], [-23.5, 31], [-10.7, 31], [-10.7, 37], [-2.8, 37.3], [-2.8, 42.2], [7.8, 42.3], [7.85, 47.75], [25.4, 52], [27.5, 51.8], [28.35, 49.7], [28.9, -21.6], [27, -23.4], [-6.9, -23.4], [-7, -28.05], [-33, -28.2], [-35.2, -22.5], [-38.8, -17], [-38.8, -12], [-25.6, -12], [-25.6, -7.5]];
     const court = [[-22, 11.4], [20, 11.4], [20, 22], [18, 25.4], [14.6, 26.6], [-16, 26.6], [-20.6, 24.8], [-22, 21]];
@@ -177,7 +193,7 @@ window.buildTheMurray = function buildTheMurray(detail) {
     flushBatches();
   } else {
     window.buildTheMurrayClose({T, hk, detail, mats, gTower, gArches, gPodium, gRooftop, gSignage, gGround, gPlant, gNight, pushInst, addBox, addCyl, flushBatches, makeChamferedPrism,
-      HX, HZ, CHAM, CORNER_SPAN, BAY_L, BAY_S, ARCH_L, ARCH_S, Y_ARCH_TOP, FLOORS, FH, Y_SHAFT_TOP, Y_CROWN_TOP});
+      HX, HZ, CHAM, BAY_L, BAY_S, EL, ES, ARCH_L, ARCH_S, Y_ARCH_TOP, FLOORS, FH, OPEN, PROUD, RIB, Y_SHAFT_TOP, Y_RIB_TOP, Y_CROWN_TOP});
   }
 
   // Night glow group is OFF by default in daytime

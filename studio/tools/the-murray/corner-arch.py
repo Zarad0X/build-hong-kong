@@ -1,6 +1,6 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/the-murray/corner-arch.py -- src/landmarks/the-murray/close/corner-arch.js
-Corner of The Murray's arcade. The corner has no pier: a square notch 3.05 m deep is cut out of it, whose
-two return walls meet in an inside corner, and a vault of two quarter barrels (radius 2.67 m) closes it, so
+Corner of The Murray's arcade. The corner has no pier: a square notch 2.09 m deep is cut out of it, whose
+two return walls meet in an inside corner, and a vault of two quarter barrels (radius 2.89 m, like the other arches) closes it, so
 that on either street the last arch ends in a point at the edge of the building.
 Seen in "HK Central Garden Road hotel January 2021 SS2" and "Cotton Tree Drive May 2020 SS2 03".
 Local metres (Blender Z-up -> Three.js Y-up): the outer edge of the building is x = y = 0, the building lies
@@ -18,15 +18,14 @@ from export_mesh import write_mesh
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
-SPAN = 3.59      # from the outer edge to the middle of the last arch pier
-NOTCH = 3.05     # depth of the square notch
-BACK = 4.15      # inner side of the angled pier
+SPAN = 2.54      # from the outer edge to the middle of the last arch pier
+NOTCH = 2.09     # depth of the square notch
 DEEP = 2.70      # depth of the ordinary arches beside it
-SPRING, TOP, R, CENTRE = 8.25, 12.50, 2.67, 0.38
+SPRING, TOP, R, CENTRE = 8.09, 13.05, 2.89, -0.80   # the centre of the circle lies outside the building
 N = 20
 
 bm = bmesh.new()
-p = [(-SPAN, 0), (-NOTCH, 0), (-NOTCH, NOTCH), (0, NOTCH), (0, SPAN), (-DEEP, SPAN), (-DEEP, BACK), (-BACK, BACK), (-BACK, DEEP), (-SPAN, DEEP)]
+p = [(-SPAN, 0), (-NOTCH, 0), (-NOTCH, NOTCH), (0, NOTCH), (0, SPAN), (-DEEP, SPAN), (-DEEP, DEEP), (-SPAN, DEEP)]
 low = [bm.verts.new((x, y, 0)) for x, y in p]
 high = [bm.verts.new((x, y, TOP)) for x, y in p]
 for i in range(len(p)):
@@ -37,7 +36,7 @@ bm.faces.new(high)
 
 # Distances from the outer edge, spaced evenly along the arc so that the curve stays smooth.
 
-steps = [CENTRE + R * math.cos((math.pi / 2 + math.asin(CENTRE / R)) * k / N) for k in range(N + 1)]
+steps = [CENTRE + R * math.cos(math.acos(-CENTRE / R) * k / N) for k in range(N + 1)]
 height = [SPRING + math.sqrt(max(0.0, R * R - (d - CENTRE) ** 2)) for d in steps]
 under = [[bm.verts.new((-steps[i], steps[j], min(height[i], height[j]))) for j in range(N + 1)] for i in range(N + 1)]
 for i in range(N):

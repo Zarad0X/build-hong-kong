@@ -12,80 +12,77 @@ window.theMurrayMaterials = C => {
     // Light left under the deck: it comes in from the lane (x = 28.35) and from the open court (x < 20, z < 26.6).
     float mUnder(vec3 p){float c=max(p.x-20.,p.z-26.6),l=28.35-p.x;return p.y>3.3||p.z<11.||c<0.||l<0.?1.:mix(.10,1.,exp(-.62*min(c,l)));}
     float mLine(float d,float w,float fw){return (1.-smoothstep(w*.5,w*.5+fw,abs(d)))*min(1.,w/(fw*.8+w*.4));}`;
+  const {HX, HZ, CHAM, BAY_L, BAY_S, EL, ES, FH, OPEN, PROUD, Y_ARCH_TOP, Y_SHAFT_TOP, Y_RIB_TOP} = C, n4 = v => v.toFixed(4);
   // The window a point belongs to: x along the bay, y above its floor, z out of the face (negative inside).
   // cell.x counts bays, cell.y floors, cell.z faces (0 SE, 1 NW, 2 NE, 3 SW).
   const BAY = `
     vec3 mFace(vec3 v,float f){return f<.5?v:f<1.5?vec3(-v.x,v.y,-v.z):f<2.5?vec3(-v.z,v.y,v.x):vec3(v.z,v.y,-v.x);}
-    float mSide(vec3 p){vec2 a=vec2(25.75-abs(p.x),14.9-abs(p.z));
-      return abs(p.x)<22.66&&a.y<a.x+1.7?(p.z>0.?0.:1.):(p.x>0.?2.:3.);}
+    float mSide(vec3 p){vec2 a=vec2(${n4(HX)}-abs(p.x),${n4(HZ)}-abs(p.z));
+      return a.y<a.x?(p.z>0.?0.:1.):(p.x>0.?2.:3.);}
     vec3 mBay(vec3 p,float f,out vec2 cell){
-      vec3 q=mFace(p,f);bool l=f<1.5;float w=l?3.23:2.94,e=l?22.61:11.76;
-      cell=vec2(floor((q.x+e)/w),floor((p.y-16.)/3.32));
-      return vec3(q.x+e-(cell.x+.5)*w,p.y-16.-cell.y*3.32,q.z-(l?14.9:25.75));}
+      vec3 q=mFace(p,f);bool l=f<1.5;float w=l?${n4(BAY_L)}:${n4(BAY_S)},e=l?${n4(EL)}:${n4(ES)};
+      cell=vec2(floor((q.x+e)/w),floor((p.y-${n4(Y_ARCH_TOP)})/${n4(FH)}));
+      return vec3(q.x+e-(cell.x+.5)*w,p.y-${n4(Y_ARCH_TOP)}-cell.y*${n4(FH)},q.z-(l?${n4(HZ - PROUD)}:${n4(HX - PROUD)}));}
     // The short faces are handed the other way: mirror them, so that one set of numbers serves both.
     #define mHand(q,f) if(f>1.5){q.x=-q.x;}
     // How much sky a point inside the recess still sees. The soffit cuts the light off on a slant.
-    float mOpen(vec3 q){float d=max(-q.z,0.),s=smoothstep(-.55,.75,(3.08-q.y)-d*1.02);
-      return mix(.60,1.,s)*mix(1.,.88,smoothstep(.1,1.7,d));}`;
+    float mOpen(vec3 q){float d=max(-q.z,0.),s=smoothstep(-.50,.75,(${n4(OPEN)}-q.y)-d*1.02);
+      return mix(.62,1.,s)*mix(1.,.86,smoothstep(.1,1.35,d));}`;
   const NORMAL = "vec3 n=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz);vec3 p=hkPos;";
   const HOLD = "float lum=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);";
   const WALL = "vec2 w=abs(n.y)>.65?p.xz:vec2(abs(n.x)>abs(n.z)?p.z:p.x,p.y);float fw=max(length(fwidth(w))*.7,1e-4),near=1.-smoothstep(.004,.03,fw);";
 
-  // ---- The tower: painted precast concrete. Panel joints every half floor, rain streaks below ledges,
-  // grime where water stands, and soft daylight shade inside the slanted recesses.
-  m.tower = std(0xc9c8c5, .84);
-  hk.shader(m.tower, "murray-tower-1", NORMAL + WALL + HOLD + `
-    float k=1.,f=mSide(p),a=abs(f<1.5?p.x:p.z);vec2 cell;vec3 q=mBay(p,f,cell);mHand(q,f)
-    bool bays=a<(f<1.5?22.61:11.76)&&p.y<85.72;
-    k*=.955+.09*mV(w*vec2(.23,.31))+.03*(mV(w*2.3)-.5);
+  // ---- The tower. Ribs and bands are painted concrete, light grey and even; the corner piers and the crown are
+  // clad in rectangular white panels: three courses to a storey up to the rib tops, six above, with an upright
+  // joint a quarter in from either rib (photographs of 2007 and January 2021).
+  m.tower = std(0xcbcccc, .84);
+  hk.shader(m.tower, "murray-tower-2", NORMAL + WALL + HOLD + `
+    float k=1.,f=mSide(p),a=abs(f<1.5?p.x:p.z),e=f<1.5?${n4(EL)}:${n4(ES)};vec2 cell;vec3 q=mBay(p,f,cell);mHand(q,f)
+    float d=-q.z,rib=step(d,-.1)*step(a,e-.5),clad=step(e-.27,a);if(p.y>${n4(Y_SHAFT_TOP - FH + OPEN + .02)}&&rib<.5)clad=1.;
+    k*=.965+.07*mV(w*vec2(.23,.31))+.02*(mV(w*2.3)-.5);
     k*=1.+near*.05*(mH(floor(w*160.))-.5);
-    if(bays){
-      float d=-q.z;
-      if(d>.035||n.y<-.4){
+    vec3 tint=vec3(1.);
+    if(clad<.5){
+      if(d>.05||n.y<-.4){
         k*=mOpen(q);
-        if(n.y<-.4)k*=mix(1.45,.98,smoothstep(0.,1.6,d));
-        else if(n.y>.4)k*=mix(.96,.62,smoothstep(.1,1.5,d))*(.9+.14*mV(w*3.));
-        else k*=mix(1.02,.93,smoothstep(.2,1.4,d));
-        // Dust that rain washes down the slanted cheek.
-        if(abs(n.y)<.4)k*=1.-.06*smoothstep(.45,.85,mV(vec2(q.x*3.5+cell.x*9.,cell.y*7.+p.y*.35)));
+        if(n.y<-.4)k*=mix(.98,.72,smoothstep(0.,1.3,d));
+        else if(n.y>.4)k*=mix(.90,.52,smoothstep(.1,1.2,d));
+        else k*=mix(.92,.74,smoothstep(.0,1.2,d));
       }else{
-        // Ledges and piers: a joint at each floor, and dirt drawn down from the sill.
-        float j=mLine(q.y-.004,.012,fw);k*=1.-.38*j;
-        float under=smoothstep(.0,.3,3.32-q.y)*(1.-smoothstep(.0,.55,q.y));
-        k*=1.-.09*smoothstep(.45,.9,mV(vec2(p.x*4.2+p.z*4.2,cell.y*3.+p.y*.22)))*(.45+.55*under);
-        k*=1.-.05*smoothstep(1.1,1.6,abs(q.x));
+        // A cast joint across the ribs at every sill, and a little dirt below it.
+        k*=1.-.30*mLine(q.y-.10,.012,fw)*rib;k*=1.-.05*smoothstep(.55,.95,mV(vec2((p.x+p.z)*4.2,cell.y*3.+p.y*.22)));
+        if(rib<.5)k*=1.-.07*smoothstep(1.05,1.45,abs(q.x));else k*=mix(1.03,.80,step(.5,f<1.5?abs(n.x):abs(n.z)));
       }
     }else{
-      // Corner piers and the crown: panels 1.66 m high.
-      float edge=f<1.5?22.61:11.76;
-      float h=mod(p.y-16.,1.66);k*=1.-.30*mLine(min(h,1.66-h),.012,fw);
-      if(p.y>85.72&&a<edge){float b=f<1.5?3.23:2.94,u=mod(a+(f<1.5?0.:0.),b);k*=1.-.24*mLine(min(u,b-u),.012,fw);}
-      else k*=1.-.20*mLine(a-edge-.55,.010,fw);
-      k*=.985+.03*mH(vec2(floor((p.y-16.)/1.66),f*7.+step(edge,a)));
-      float streak=smoothstep(.5,.92,mV(vec2((p.x-p.z)*2.6,p.y*.10)));
-      k*=1.-.035*streak-.06*streak*smoothstep(3.,0.,92.4-p.y);
+      bool crown=p.y>${n4(Y_RIB_TOP)};float y=p.y-${n4(Y_RIB_TOP)},H=crown?.95167:1.14333,h=mod(y+H*200.,H);
+      k*=1.-.40*mLine(min(h,H-h),.014,fw);float slant=step(.4,min(abs(n.x),abs(n.z))),id=0.;
+      if(slant>.5){float u=abs(p.x)-abs(p.z)-${n4(HX - HZ)},c=${n4(CHAM)}-.30;k*=1.-.40*mLine(abs(u)-c,.018,fw);id=step(c,abs(u))*sign(u);}
+      else if(a<e){float v=mod(a+${n4(BAY_L)}*.25,.5*(f<1.5?${n4(BAY_L)}:${n4(BAY_S)}));if(f>1.5)v=mod(a+.8,1.6);k*=1.-.40*mLine(min(v,(f<1.5?${n4(BAY_L / 2)}:1.6)-v),.014,fw);id=floor(a/1.65);}
+      k*=.99+.022*mH(vec2(floor(y/H)+90.,f*7.+id+slant*3.));
+      k*=1.-.03*smoothstep(.6,.95,mV(vec2((p.x-p.z)*2.6,p.y*.10)));tint=vec3(1.045,1.065,1.075);
     }
-    vec3 c=diffuseColor.rgb*lum*k;
+    vec3 c=diffuseColor.rgb*tint*lum*k;
     // Overcast daylight: the shade in the recesses is a little cooler than the lit faces.
-    outgoingLight=mix(c*vec3(.955,.985,1.03),c,smoothstep(.45,.95,k));`, {}, NOISE + BAY + "uniform mat4 hkLocal;");
+    outgoingLight=mix(c*vec3(.965,.99,1.02),c,smoothstep(.45,.95,k));`, {}, NOISE + BAY + "uniform mat4 hkLocal;");
+  m.slot = std(0x4c4d4d, .9);
 
   // ---- The arcade: the same concrete, cast smooth, with a hairline joint at the springing of the arches.
   m.arch = std(0xc9c8c5, .84, 0, {side: T.DoubleSide});
-  hk.shader(m.arch, "murray-arch-1", NORMAL + WALL + HOLD + `
+  hk.shader(m.arch, "murray-arch-2", NORMAL + WALL + HOLD + `
     float k=.95+.09*mV(w*vec2(.21,.27))+.03*(mV(w*1.9)-.5);k*=1.+near*.05*(mH(floor(w*160.))-.5);
     vec2 a=vec2(26.2-abs(p.x),15.35-abs(p.z));float d=min(a.x,a.y);
-    if(p.y<16.4){
-      k*=1.-.42*mLine(p.y-12.10,.014,fw);
-      // Deep reveals: light comes from outside and is lost towards the ceiling.
-      k*=mix(1.,.62,smoothstep(.05,2.7,d)*(.45+.55*smoothstep(6.,14.6,p.y)));
-      k*=1.-.30*smoothstep(12.2,14.7,p.y)*smoothstep(.03,.7,d);
-      if(d<.1){float u=a.x<a.y?p.z:p.x,s=a.x<a.y?5.88:6.46,v=mod(u+s*8.+(a.x<a.y?0.:s*.5),s);k*=1.-.18*mLine(min(v,s-v),.010,fw)*step(14.7,p.y);}
-      float streak=smoothstep(.55,.92,mV(vec2((p.x+p.z)*2.9,p.y*.12)));k*=1.-.09*streak*smoothstep(9.,16.4,p.y);
+    if(p.y<16.95){
+      k*=1.-.42*mLine(p.y-11.94,.014,fw)*smoothstep(15.35-2.75,15.35-2.6,max(abs(p.z),abs(p.x)-10.85));
+      // Deep reveals: light comes from outside and from below, and fades without a break over the springing
+      // into the vault.
+      float in_=smoothstep(.03,2.5,d),up=smoothstep(5.,14.7,p.y);k*=mix(1.,.60,in_*(.35+.65*up));
+      k*=mix(1.,.76,smoothstep(.05,1.,-n.y)*smoothstep(.0,.25,d))*mix(1.,.90,smoothstep(.02,.2,d)*up);
+      if(d<.1){float u=a.x<a.y?p.z:p.x,s=a.x<a.y?6.40:6.76,v=mod(u+s*8.+(a.x<a.y?0.:s*.5),s);k*=1.-.18*mLine(min(v,s-v),.010,fw)*step(15.0,p.y);}
+      float streak=smoothstep(.55,.92,mV(vec2((p.x+p.z)*2.9,p.y*.12)));k*=1.-.09*streak*smoothstep(9.,16.9,p.y);
       // Splashes and scuffs at the foot.
       k*=mUnder(p);
-      k*=1.-.16*smoothstep(.9,.0,p.y-(p.z>12.2&&abs(p.x)<23.2?0.:3.85))*(.5+.6*mV(w*4.));
+      k*=1.-.16*smoothstep(.9,.0,p.y-(p.z>12.2&&abs(p.x)<24.2?0.:3.85))*(.5+.6*mV(w*4.));
     }
-    if(n.y<-.4)k*=.70;
     vec3 c=diffuseColor.rgb*lum*k;outgoingLight=mix(c*vec3(.955,.985,1.03),c,smoothstep(.5,.95,k));`, {}, NOISE + "uniform mat4 hkLocal;");
 
   // ---- Cladding of the 2018 podium: white panels 2.2 m long with open joints, a shade whiter than the tower.
@@ -121,35 +118,41 @@ window.theMurrayMaterials = C => {
   };
   m.bronze = bronze("bronze", [.50, .345, .205], ".72");
   m.bronzeDark = bronze("bronze-dark", [.155, .118, .085], ".6");
-  m.frame = std(0x2b2723, .55, .35);
+  // Bronze that catches the light: brushed, golden, with an upright joint every 2.25 m (July 2018, July 2022).
+  m.gold = bronze("gold", [.66, .435, .215], ".80");
+  m.goldLit = std(0xb98a3a, .5, 0, {emissive: 0xc98a2c, emissiveIntensity: .55}); m.ember = std(0xff9a4a, .6, 0, {emissive: 0xff7a26, emissiveIntensity: 1.0});
+  m.frame = std(0x15171a, .5, .2);
   m.steel = std(0x85898a, .55, .08);
 
   // ---- Window glass. It stands askew in the recess, so most of what it mirrors is the pale cheek beside it,
   // lit below and shaded above; only shallow rays escape to the street and the sky. Behind it are rooms with
   // sheer curtains and here and there a lamp.
-  hk.glass("murray_window_glass", m.glass, .44, 185, 3.23);
-  hk.shader(m.glass, "murray-window-glass-1", `
+  hk.glass("murray_window_glass", m.glass, .44, 185, 3.38);
+  hk.shader(m.glass, "murray-window-glass-2", `
     vec3 g=hsAxis(inverseTransformDirection(normal,viewMatrix)),ray=hsRay();
     vec3 p=hkPos;float f=mSide(p);vec2 cell;vec3 q=mBay(p,f,cell),r=mFace(reflect(ray,g),f),v=mFace(ray,f);
-    float hand=1.;if(f>1.5){q.x=-q.x;r.x=-r.x;v.x=-v.x;hand=-1.;}
+    if(f>1.5){q.x=-q.x;r.x=-r.x;v.x=-v.x;}
     float id=mH(cell+f*37.+3.),id2=mH(cell*1.7+f*11.+9.);
-    // What the pane mirrors: cheek (from -1.40,0 back to .20,-1.70), soffit, sill, or out through the opening.
-    float tc=1e3,ts=r.y>1e-4?(3.08-q.y)/r.y:r.y<-1e-4?(.24-q.y)/r.y:1e3,to=r.z>1e-4?-q.z/r.z:1e3;
-    vec3 cn=normalize(vec3(1.7,0.,1.6));float cd=dot(r,cn);if(cd<-1e-4)tc=max(0.,dot(vec3(-1.40,0.,0.)-vec3(q.x,0.,q.z),cn)/cd);
-    vec3 seen;
-    if(to<tc&&to<ts)seen=mix(hsStreet(p,reflect(ray,g)),vec3(.60,.66,.66),.30);
-    else{vec3 h=q+r*min(tc,ts);seen=tc<ts?vec3(.46,.47,.465)*(1.85*mOpen(h)-.85):r.y>0.?vec3(.085,.092,.09):vec3(.36,.365,.36)*mOpen(h);}
-    float cosv=clamp(abs(dot(g,ray)),0.,1.),fres=.35+.60*pow(1.-cosv,2.6);
-    // The room behind: a dark box with a paler ceiling, sheer curtains drawn to a different width in each.
-    vec3 gl=normalize(vec3(-.786,0.,.618));float s=dot(q-vec3(1.38,0.,-.16),normalize(vec3(-1.18,0.,-1.50)));
-    vec3 room=mix(vec3(.018,.017,.016),vec3(.050,.046,.040),smoothstep(1.4,3.,q.y+v.y*2.));
-    float drawn=id<.34?0.:id<.72?.34+.5*id2:2.2,side=step(.5,id2)*1.9,cs=abs(s-side);
-    float fold=.5+.5*sin(s*34.+sin(q.y*1.3+id*20.)*.7),cur=(1.-smoothstep(drawn-.02,drawn+.03,cs))*step(.01,drawn);
-    vec3 sheer=vec3(.125,.125,.117)*(.80+.24*fold)*mix(.72,1.05,mOpen(q));
-    room=mix(room,sheer,cur*.86);
-    float lit=step(.945,mH(cell*3.1+f*5.))*(1.-.5*cur);
-    room+=vec3(.30,.18,.075)*lit*(.18+.9*exp(-pow((q.y-1.35)*1.5,2.)-pow((s-.5-id2*.8)*1.7,2.)));
-    outgoingLight=mix(room,seen,fres)*hkStrength+outgoingLight*.05;`, street.uniforms(), street.STREET + NOISE + BAY);
+    // What the pane mirrors: cheek (from -1.44,0 back to .05,-1.34), soffit, sill, or out through the opening.
+    float tc=1e3,ts=r.y>1e-4?(${n4(OPEN)}-q.y)/r.y:r.y<-1e-4?-q.y/r.y:1e3,to=r.z>1e-4?-q.z/r.z:1e3;
+    vec3 cn=normalize(vec3(1.34,0.,1.49));float cd=dot(r,cn);if(cd<-1e-4)tc=max(0.,dot(vec3(-1.44,0.,0.)-vec3(q.x,0.,q.z),cn)/cd);
+    vec3 seen;float open=0.;
+    if(to<tc&&to<ts){open=1.;seen=mix(hsStreet(p,reflect(ray,g)),vec3(.60,.68,.72),.40);}
+    else{vec3 h=q+r*min(tc,ts);seen=tc<ts?vec3(.36,.37,.37)*(1.85*mOpen(h)-.85):r.y>0.?vec3(.085,.092,.09):vec3(.24,.245,.24)*mOpen(h);}
+    float cosv=clamp(abs(dot(g,ray)),0.,1.),fres=mix(.20,.42,open)+(1.-mix(.20,.42,open))*pow(1.-cosv,2.8);
+    // The room: ceiling with a few downlights over dark, or a pale greenish blind drawn over all or most of it.
+    vec3 gl=normalize(vec3(-.657,0.,.754));vec3 ax=normalize(vec3(-1.33,0.,-1.16));float s=dot(q-vec3(1.41,0.,-.14),ax);
+    vec3 in_=v-gl*2.*max(0.,dot(v,gl));float tz=max(.06,-dot(in_,gl)),tcl=(${n4(OPEN)}+.12-q.y)/max(in_.y,1e-4);vec3 hit=q+in_*tcl;
+    float up=step(.02,in_.y)*step(tcl*tz,4.2);vec3 brown=id2<.4?vec3(.095,.070,.052):id2<.75?vec3(.050,.052,.050):vec3(.105,.112,.106);
+    vec3 room=mix(vec3(.013,.014,.015),brown*(.55+.45*exp(-.35*tcl*tz)),up);
+    vec2 lp=vec2(dot(hit-vec3(1.41,0.,-.14),ax),tcl*tz)-vec2(.7+.5*id2,.9);lp.y-=1.3*floor(clamp(lp.y/1.3+.5,0.,2.));
+    room+=vec3(.75,.68,.55)*(1.-smoothstep(.05,.09,length(lp)))*up*step(.35,id2);
+    float blind=id<.42?1.:id<.52?step(.75+.5*id2,s):0.;
+    vec3 cloth=mix(vec3(.27,.31,.285),vec3(.335,.345,.315),id2)*(.93+.07*sin(s*21.))*(1.45*mOpen(q)-.45);
+    room=mix(room,cloth,blind*.92);
+    // An inner rim of dark grey, a finger's width inside the black frame.
+    float edge=min(min(s-.14,1.77-s),min(q.y-.22,${n4(OPEN)}-.15-q.y)),rim=1.-smoothstep(.045,.055,edge);
+    outgoingLight=mix(mix(room,seen,fres*mix(1.,.62,blind)),vec3(.045,.05,.055),rim*.85)*hkStrength+outgoingLight*.03;`, street.uniforms(), street.STREET + NOISE + BAY);
 
   // ---- Clear glazing: lobby, pavilion and roof restaurant. A streetscape in reflection over what stands behind.
   const clear = (key, color, opacity, amount) => {
@@ -197,7 +200,7 @@ window.theMurrayMaterials = C => {
     return s;
   };
   C.slabs = slabs;
-  m.forecourt = slabs("court", 0x989a9a, {slab: [.6, .3], cell: [6.46, 6.0], at: [0, 20.6], band: .36, dark: .55});
+  m.forecourt = slabs("court", 0x989a9a, {slab: [.6, .3], cell: [6.76, 6.0], at: [0, 20.6], band: .36, dark: .55});
   m.deck = slabs("deck", 0x8f918f, {slab: [.6, .3], cell: [4.6, 4.6], at: [1.2, 27.4], band: .26, turn: 45, dark: .64});
   m.ramp = slabs("ramp", 0x8f9394, {slab: [.6, .6], cell: [2.62, 2.62], at: [0, 12.1], band: .20, turn: 45, dark: .66, cross: 1});
   m.lane = slabs("lane", 0x727475, {slab: [.42, .30], cell: [7.6, 5.2], at: [30.5, 44.2], band: .34, turn: 0, dark: .58});
@@ -220,10 +223,18 @@ window.theMurrayMaterials = C => {
   hk.shader(m.pavRoof, "murray-pavilion-roof", NORMAL + HOLD + `vec2 w=p.xz,q=abs(fract(w/1.52)-.5)*1.52;float fw=max(length(fwidth(w))*.7,1e-4);
     float k=.92+.12*mV(w*.7);k*=1.-.45*max(mLine(.76-q.x,.03,fw),mLine(.76-q.y,.03,fw));outgoingLight=diffuseColor.rgb*lum*k;`, {}, NOISE + "uniform mat4 hkLocal;");
   m.lobbyFloor = std(0x26221e, .25, .1);
-  m.innerBand = panels("inner", 0xcfcdc8, 2.15, [11.5]); m.innerWall = panels("inner-wall", 0xcfcdc8, 2.15, [5.9, 8.2, 10.5]);
+  m.innerBand = panels("inner", 0xd3d2ce, 2.2535, [10.77]); m.innerWall = panels("inner-wall", 0xcfcdc8, 2.15, [5.9, 8.2, 10.45]);
   m.rampWall = panels("ramp", 0xd3d1cc, 2.2, []); m.innerBack = std(0x4a4c4e, .9);
-  m.rib = std(0x838484, .9); m.ceiling = std(0x606263, .95);
-  for (const [k, x] of [["rib", m.rib], ["ceiling", m.ceiling]]) hk.shader(x, "murray-" + k, NORMAL + HOLD + "outgoingLight=diffuseColor.rgb*min(lum,.9)*(n.y<-.5?1.05:.62);", {}, "uniform mat4 hkLocal;");
+  m.rib = std(0xb9bab9, .9); m.ceiling = std(0xa9abab, .95);
+  // Brightest over the ramp, where the court throws light up; dim on the Garden Road side.
+  for (const [k, x] of [["rib", m.rib], ["ceiling", m.ceiling]]) hk.shader(x, "murray-" + k, NORMAL + HOLD + "outgoingLight=diffuseColor.rgb*min(lum,.9)*(n.y<-.5?1.05:.74)*mix(.30,1.,smoothstep(-4.,8.,p.z))*(.80+.20*smoothstep(3.6,0.,min(26.2-abs(p.x),15.35-abs(p.z))-1.));", {}, "uniform mat4 hkLocal;");
+  // Tall bronze panels behind the arches: soft light from above in pools, dark slits in pairs.
+  m.bronzeWall = std(0x4c3321, .7);
+  hk.shader(m.bronzeWall, "murray-bronze-wall", NORMAL + WALL + HOLD + `float u=mod(w.x+400.,.5633),v=mod(w.x+400.+.3,3.38);
+    float pool=.55+.45*cos((w.x-.8)*1.86),k=(.34+.95*smoothstep(12.4,15.6,p.y)*pool)*(.92+.12*mV(vec2(w.x*9.,p.y*.5)));
+    k*=1.-.30*mLine(min(u,.5633-u),.012,fw);k*=1.-.8*mLine(v-1.7,.045,fw);outgoingLight=diffuseColor.rgb*mix(.35,1.,step(n.z,-.5))*k*mix(.55,1.,min(lum,1.));`, {}, NOISE + "uniform mat4 hkLocal;");
+  m.slats = std(0x6e4226, .7, 0, {emissive: 0x3a1c0a, emissiveIntensity: .5});
+  hk.shader(m.slats, "murray-slats", HOLD + `float b=abs(fract(hkPos.z/.16)-.5);outgoingLight=(diffuseColor.rgb*min(lum,.8)*.7+vec3(.10,.045,.015))*mix(.25,1.25,smoothstep(.12,.2,b));`);
   m.room = std(0x3a332b, .9); m.ceilingWarm = std(0x6b563f, .8, 0, {emissive: 0x3a2412, emissiveIntensity: .35});
   m.timberWall = std(0x54402f, .65);
   hk.shader(m.timberWall, "murray-timber", HOLD + `float u=hkPos.x+hkPos.z,b=fract(u/.14);outgoingLight=diffuseColor.rgb*lum*(.55+.5*smoothstep(.0,.25,b)*smoothstep(1.,.8,b))*(.85+.3*mV(vec2(u*7.,hkPos.y*.8)));`, {}, NOISE);

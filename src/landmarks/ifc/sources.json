@@ -1,0 +1,32 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "建築師圖與實景",
+   "url": "https://pcparch.com/work/ifc-hong-kong",
+   "kind": "page"
+  },
+  {
+   "label": "幕牆與塔冠詳圖",
+   "url": "https://architecture-history.org/books/Curtain%20Walls%20-%20Recent%20Developments%20by%20Cesar%20Pelli%20and%20Associates.pdf#page=54",
+   "kind": "pdf"
+  },
+  {
+   "label": "結構平面及剖面",
+   "url": "https://www.irbnet.de/daten/iconda/CIB10120.pdf#page=2",
+   "kind": "pdf"
+  },
+  {
+   "label": "高度資料",
+   "url": "https://www.skyscrapercenter.com/building/two-international-finance-centre/205",
+   "kind": "page"
+  },
+  {
+   "label": "地圖輪廓",
+   "url": "https://www.openstreetmap.org/way/25589595",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": []
+}

@@ -1,0 +1,32 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "橋梁尺度與工程",
+   "url": "https://www.neccontract.com/projects/tseung-kwan-o-promenade-southern-bridge-hong-kong",
+   "kind": "page"
+  },
+  {
+   "label": "主跨及斜坡設計",
+   "url": "https://www.hewson-consulting.com/projects/tseung-kwan-o-southern-footbridge-2/",
+   "kind": "page"
+  },
+  {
+   "label": "南橋實景",
+   "url": "https://www.youtube.com/watch?v=s0IUhoYbsCY",
+   "kind": "page"
+  },
+  {
+   "label": "橋身與兩岸航拍",
+   "url": "https://www.archina.com/index.php?a=show&g=portal&id=10462&m=index",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "地圖輪廓",
+   "url": "https://www.openstreetmap.org/way/1068263999",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": []
+}

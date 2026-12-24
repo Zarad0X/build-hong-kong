@@ -1,0 +1,47 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "建築師實景及構造圖",
+   "url": "https://reveryarchitecture.com/projects/xiqu-centre/",
+   "kind": "page"
+  },
+  {
+   "label": "抬升劇院及幕牆",
+   "url": "https://rlp.asia/en/project/xiqu-centre/",
+   "kind": "page"
+  },
+  {
+   "label": "鋁片工程節點",
+   "url": "https://www.usmodernist.org/AJ/A-2019-05.pdf#page=68",
+   "kind": "pdf"
+  },
+  {
+   "label": "中庭座席及行人動線",
+   "url": "https://webmedia.westkowloon.hk/documents/xc_atrium_floorplan_202408.pdf",
+   "kind": "pdf"
+  },
+  {
+   "label": "建築師平面與剖面",
+   "url": "https://www.archdaily.com/912940/xiqu-centre-revery-architecture",
+   "kind": "page"
+  },
+  {
+   "label": "主樓輪廓",
+   "url": "https://www.openstreetmap.org/way/545997140",
+   "kind": "map"
+  },
+  {
+   "label": "外觀、中庭穹頂及夜景實景（Wikimedia Commons）",
+   "url": "https://commons.wikimedia.org/wiki/Category:Xiqu_Centre",
+   "kind": "page"
+  }
+ ],
+ "tile_recipes": [],
+ "measurement_notes_heading": "西九戲曲中心核對資料",
+ "reference_urls": [
+  "https://www.arch2o.com/xiqu-centre-revery-architecture-rlp/",
+  "https://www.usmodernist.org/AJ/A-2019-05.pdf",
+  "https://api.openstreetmap.org/api/0.6/map?bbox=114.16360,22.30155,114.16726,22.30455"
+ ]
+}

@@ -92,18 +92,133 @@
 
 ## 交付複核
 
-> 以下是上一版模型的複核；本版已大幅改動，待獨立複核者重做。
-
-模型版本 099535b96303379135f0
+模型版本 90818212ea2e1d636283
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
-| 體量與比例 | orbit | 維基共享美利大廈全景與四十五度窗實景 | 核對 27 層 94.1 米純白板樓、51.5 × 29.8 米切角平面、14×8 開間、21 層方窗、7×4 拱廊與冠部比例 | 符合 | 拉遠 `orbit` 機位納入完整樓頂與前庭並抬升拱廊至淨高 10.15 米，`compare-classic.jpg` 疊圖逐層逐列吻合 |
-| 入口與動線 | garden | 維基共享美利酒店拱廊、前庭與節果決明實景 | 核對花園道第 4 拱中央行人入口、弧形白石銅帶牆、`THE MURRAY` 銅字、東南落客前庭及架空銅橋下穿動線 | 符合 | 補封東南內牆中帶並修正圓角頂蓋與有機盆栽，空間抽查證實雙向拱廊貫通 7.090／7.050 米、銅橋下車道淨空 25.350 米 |
-| 專屬構件 | tree | 維基共享美利酒店節果決明花期實景（2021） | 核對百年古樹節果決明斜傾老幹、6.5 米方井位置、支撐鋼柱、粉白花冠、以及 924 扇 45° 窗與 22 道巨拱之立體細節 | 符合 | 6 份 Blender 5.2.6 LTS 腳本位元組一致重建並於雙近景同量裝配（共 952 件實例），`view-tree.png` 與 `view-facade.png` 輪廓清晰 |
-| 側背與屋頂 | rooftop | 地政總署正射航拍與數碼地圖 | 核對 26 樓 Popinjays 懸挑深灰平頂、中央白色圓形天窗鼓、4 座矩形採光井、420 平方米環繞露台及西南／東北兩側背立面 | 符合 | 重寫封閉 `popinjays-crown.py` 修復首輪頂板透空，`map-top.png` 與 `view-rooftop.png` 精確對齊 Z20 航拍，空間抽查 2.680 米命中 |
-| 材質與街區 | arches | 福斯特建築事務所美利酒店項目檔案 | 核對純白石材分縫、拉絲香檳銅橋與吊燈、斜紋石磚前庭、紅棉路玻璃格柵亭、連續弧形進場引道及街區邊界收束 | 近似 | 以 32 段平滑彎道及多邊形地界貼合島狀路緣並外移遮擋燈柱，周邊鄰樓與大範圍公園景觀依規範留予底圖承接 |
-| 地圖近景 | map-close | 維基共享美利酒店拱廊、前庭與節果決明實景 | 對照 `map-close.png` 與單體、正俯視 `map-top.png` 鄰地標間距，以及桌面 `map.png` 與手機 `map-phone.png` 卡片淨空 | 符合 | `mapExterior` 與 `viewer` 同為 185,262 面及 952 件 Blender 實例，零鄰地標重疊，紅棉路行人道與燈柱全數收束於島內，手機卡片完全不遮擋底座與拱廊 |
+| 體量與比例 | orbit | 維基共享美利大廈全景與四十五度窗實景 | 塔身 20 排窗、厚水平帶、凸出直肋高過頂排窗約半層、四角切角與拱廊的高低 | 近似 | 層高和拱廊尺寸由三張照片聯合解出；2007 年照片是改建前的深色玻璃，窗色以近年照片為準 |
+| 入口與動線 | garden | 維基共享美利酒店拱廊、前庭與節果決明實景 | 花園道樹籬缺口後的入口、木條天花與暖燈、弧形白石牆和銅字、路邊的藍牌與指示柱 | 近似 | 門廳深度、層架和燈位是示意；第三塊藍牌下面的小字看不清，沒有寫 |
+| 專屬構件 | tree | 維基共享美利酒店節果決明花期實景（2021） | 古樹傾斜的單幹、偏向紅棉路的樹冠、成串粉紅花和下面的弧形樹池 | 近似 | 近看小葉仍偏粗，樹冠下半部偏空；樹池右端未伸到平台底下 |
+| 側背與屋頂 | rooftop | 地政總署正射航拍與數碼地圖 | 天台亭的大小和位置、一個圓頂、四個天窗，以及四周露台 | 近似 | 天台餐廳沒有近照，只核對外觀；露台家具和植物的位置是推定；西南面活化後沒有照片 |
+| 材質與街區 | arches | 福斯特建築事務所美利酒店項目檔案 | 白石板牆的分縫與銅線、古銅直板、菱格天花、灰色花崗石前庭與小橋 | 近似 | 菱格比照片大而疏，喉管沒有做；單體檢視西南面用素色底座收到地面，不是實景的牆 |
+| 地圖近景 | map-close | 維基共享美利酒店拱廊、前庭與節果決明實景 | 地圖近景與單體同一套拱廊、前庭和古樹，邊界止於酒店地塊，沒有蓋住底圖道路 | 符合 | 地圖沒有投影，所以拱內的暗位寫在材質；斜路和西南樹木只在單體出現 |
+
+## 差異清單
+
+由沒有參與建模的複核者，把模型和這裡有日期的實景照片並排比對後填寫（`npm run match`，標準見 studio/QUALITY.md）。
+
+實景狀態 2023-03
+
+建模者 bclz19；精修：建模子代理（Opus 5.6）
+
+### 複核輪次
+
+| 輪次 | 複核者 | 模型版本 | 行人視角 |
+|---|---|---|---|
+| 1 | 獨立複核子代理（Opus 5.6） | cd97525015871729bc19 | 街上 8、近牆 8 |
+| 2 | 獨立複核子代理（Opus 5.6） | 0d5230716adf9f4437ea | 街上 8、近牆 8 |
+| 3 | 獨立複核子代理（Opus 5.6） | 90818212ea2e1d636283 | 街上 8、近牆 8 |
+
+### 逐項結論
+
+| 標準 | 結論 | 依據 |
+|---|---|---|
+| 地圖遠看 | 合格 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) 淺灰白方塔、削角、頂部留白、拱列和粉紅花樹都在；東南面的拱在地圖近看時已看得到明暗，水平帶在遠處也分明（沿用第 2 輪） |
+| 街上看 | 合格 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) 通車口內看得到深啡直板和向內的地面，銅點已移到小橋高度；路牌、欄杆和路面字維持正確 |
+| 走近看 | 合格 | [2022-07-04](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_The_Murray_July_2022_Px3_03.jpg) 石板縫、古銅接縫和拱腹清楚；綠籬由街上看細密，貼到約兩米葉紋仍偏大，屬輕微 |
+| 體量與比例 | 合格 | [2007-11](https://commons.wikimedia.org/wiki/File:Murray_Building.jpg) 東南面 20 排、14 個開間，與照片相同；角拱、削角和女兒牆槽口的位置相符（沿用第 2 輪） |
+| 金屬 | 合格 | [2018](https://commons.wikimedia.org/wiki/File:The_Murray_Drop_off_area_2018.jpg) 古銅壓頂、橋身和飾線偏金、有拉絲和接縫（沿用第 2 輪） |
+| 玻璃 | 合格 | [2022-07-04](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_The_Murray_July_2022_Px3_03.jpg) 四邊有黑框，看得到捲簾、射燈和斜向的天空反光，每格不同（沿用第 2 輪） |
+| 石材磚瓦 | 合格 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) 平台轉角的白石板已完整，塔角和頂部看得到板縫，前庭分隔帶成對（沿用第 2 輪） |
+| 標誌構件 | 合格 | [2007-11](https://commons.wikimedia.org/wiki/File:Murray_Building.jpg) 直肋比牆深一級，側面有暗邊，由地面和遠處都看到一根根直上，並高出最高一排窗；窗格比例和角拱維持正確 |
+| 入口與地面層 | 合格 | [2022-07-04](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_The_Murray_July_2022_Px3_03.jpg) 花園道入口的金框門後有木條天花、小燈、金色層架和縱深，重複的淺色方牌已除去 |
+| 室內 | 合格 | [2022-07-04](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_The_Murray_July_2022_Px3_03.jpg) 拱廊上層有暖色牆板和亮着的圓環燈，01.jpg 的斜格天花也改淺了。這裏只算由外面看得到的部分；大堂和天台餐廳在這批照片裏沒有，未能核對（沿用第 2 輪） |
+| 綠植 | 合格 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) 古樹的偏側樹形、垂枝和花色與照片一致，綠籬剪平；45.jpg 角度下半部仍偏空、樹池右端偏短，屬輕微。天台植物沒有照片 |
+| 周邊 | 合格 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) 馬路、草地和車道的外緣都以素灰底座接到地面，沒有空隙或懸空的薄板；地圖上只有酒店地塊，邊緣乾淨。底座是展示用的收口，不是實景；西南面沒有活化後的照片，未能核對 |
+
+### 差異
+
+| 部位 | 項目 | 照片 | 實景 | 模型 | 嚴重度 | 處理 | 輪次 | 狀態 |
+|---|---|---|---|---|---|---|---|---|
+| 四面窗格的水平帶和直肋 | 標誌構件 | [2022-07-04](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_The_Murray_July_2022_Px3_03.jpg) | 每層有一條厚的水平帶，正面高度約佔層高三成，下緣再斜切入去，窗洞矮而橫；直肋凸出在水平帶前面，一氣呵成由拱廊頂直上，在最高一排窗之上再高出約大半層，30.jpg 和 24.jpg 的天際線上一根根清楚可見 | 水平帶已加厚到層高約三成，排數和窗洞比例都接近照片，這部分好了。直肋近看有凸出、頂部也伸出女兒牆面，但正面、側面和背後的牆幾乎同一顏色，由 24.jpg 和 30.jpg 的角度只剩一條幼線；照片的直肋略深一級，側面有清楚的暗邊，是一眼看到的直線條 | 一般 | 幾何大致可以保留，問題在明暗：直肋正面調深一級，側面和緊貼直肋的水平帶、女兒牆加一條窄陰影（頂點色或貼圖）；遠景模型同樣處理 | 1→3 | 複核者確認已修正 |
+| 塔身窗的排數 | 體量與比例 | [2007-11](https://commons.wikimedia.org/wiki/File:Murray_Building.jpg) | 東南面由拱廊頂到最高一排共 20 排窗（分段放大重疊點算）；26.jpg 西北面 2022 年也是 20 排 | 東南、西北兩面都是 21 排，每層因此較矮 | 一般 | 改為 20 排並重新分配層高，塔頂和拱廊頂的高度不變；先由照片再點算一次，不要由窗的總數倒推 | 1→2 | 複核者確認已修正 |
+| 拱廊四角的尖拱 | 標誌構件 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) | 環帶在轉角是一條銳利的直角邊，兩個半拱在這條邊上收成一個尖；拱內收窄，內壁的折線貼近花園道一側的墩柱，44.jpg 和 30.jpg 也一樣 | 轉角的凹位又闊又深，同一相機下比照片闊約一半，內壁折線在正中，像一個大壁龕；44.jpg 的角度裏轉角邊緣鈍了，分不出兩面 | 一般 | 收窄角拱，讓兩個半拱在直角邊上相交成尖，內壁折線按 29、44 兩張對位；保留銳利的豎邊和兩面明暗差 | 1→2 | 複核者確認已修正 |
+| 拱腹和起拱線 | 走近看 | [2022-07-04](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_The_Murray_July_2022_Px3_03.jpg) | 拱腹由側壁一直順滑捲上去，明暗慢慢過渡，起拱線只有一條幼縫 | 每個拱在起拱線有一條生硬的橫界：上面突然深灰，下面突然淺灰，像上了兩種油漆；逐個拱重複 | 一般 | 起拱線上下的頂點共用法線和烘焙陰影，或把陰影改成連續漸變；起拱線只留一條幼縫 | 1→2 | 複核者確認已修正 |
+| 拱廊內部的明暗 | 標誌構件 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) | 由對面看，拱內上半是深色的暗位，下半是白牆，拱形一眼分得出 | 東南面拱內的牆和外面的墩柱一樣白，正面和地圖近看（map-close）時拱形幾乎消失，只剩一條幼線 | 一般 | 拱廊內牆和天花下加環境遮蔽或較深的頂點色，遠景模型同樣處理；不用加面數 | 1→2 | 複核者確認已修正 |
+| 花園道一面拱廊上層 | 室內 | [2022-07-04](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_The_Murray_July_2022_Px3_03.jpg) | 拱內看得到暖色的古銅／木牆板、直向分縫，圓環吊燈亮着橙黃光 | 拱內是一片深藍灰的空牆，圓環燈是黑的，沒有暖光 | 一般 | 上層內牆換成古銅色直板（分縫、微反光），圓環燈加發光材質，牆上加一片暖光漸變 | 1→2 | 複核者確認已修正 |
+| 花園道入口和落地玻璃 | 入口與地面層 | [2022-07-04](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_The_Murray_July_2022_Px3_03.jpg) | 綠籬缺口後是金框玻璃門，看得到裏面的木條天花、暖燈和金色屏風；兩側上方是幼細橫向的黑色百葉連金色線條 | 現在有金色門框、金色橫線和金色格屏風，認得出門的位置。但門後是一片暗灰，沒有木條天花、暖燈和縱深；每格玻璃同一高度仍重複一塊淺色小方牌 | 一般 | 入口一格玻璃後加暖色發光的淺景（木條天花、兩三盞燈、櫃台），透明度提高；刪去重複的小方牌 | 1→3 | 複核者確認已修正 |
+| 客房窗 | 玻璃 | [2022-07-04](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_The_Murray_July_2022_Px3_03.jpg) | 玻璃四邊有粗黑框，看得到房內的天花和射燈、淺綠色的捲簾，靠上坡一側有明亮的斜向天空反光，每格不同 | 玻璃是中灰色的漸變，和混凝土側壁顏色接近，看不到天花或射燈；黑框的下角有鋸齒和圓角；遠看窗不夠深，立面對比偏低 | 一般 | 窗貼圖加入天花、射燈和半落捲簾的幾種變化，玻璃整體加深、反光加強；黑框四邊同闊、直角收口 | 1→2 | 複核者確認已修正 |
+| 拱廊天花 | 室內 | [2018-09](https://commons.wikimedia.org/wiki/File:The_Murray_Building_arches_view1_2018.jpg) | 淺灰白色的斜格樑，樑身幼、格內灰白而平，樑底最光；有消防喉管 | 格內是黑色，樑側深淺交錯，看似一堆立體方塊；樑多而密 | 一般 | 格內底板改淺灰，樑底最亮、側面略深，格距按照片放大；圓環燈保留，可加幾條幼喉管貼圖 | 1→2 | 複核者確認已修正 |
+| 平台東角的外牆飾面 | 石材磚瓦 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) | 「THE MURRAY」一段白色石板由頂邊古銅線一直完整落到下面的古銅線，顏色均勻 | 轉角一段白石板只做到一半，下面是一條鋸齒狀的深灰帶，向紅棉路一側越來越黑，像缺了一截 | 一般 | 檢查這段牆的頂點陰影或法線，讓白石板連續到下面的古銅線；下層牆的坑紋混凝土可保留 | 1→2 | 複核者確認已修正 |
+| 塔角和頂部飾面、牆身質感 | 石材磚瓦 | [2007-11](https://commons.wikimedia.org/wiki/File:Murray_Building.jpg) | 塔角和頂部是一格格清楚的長方形板，橫直縫都看得見；44.jpg（2020 年）塔角的橫縫仍然清楚 | 塔角只有極淡的縫，頂部看不到分格，反而全身有一道道灰色直水漬；整體偏米灰，照片是較冷的淺灰白 | 一般 | 塔角和頂部加長方形板的橫直縫貼圖，減弱均勻的直水漬，底色調冷調亮；30.jpg 東北面頂部左段的舊漬可以只放在那一處 | 1→2 | 複核者確認已修正 |
+| 前庭鋪地 | 石材磚瓦 | [2018](https://commons.wikimedia.org/wiki/File:The_Murray_Drop_off_area_2018.jpg) | 深淺不一的灰石板斜向或錯拼，深色分隔帶成對出現（兩條平行）；墩柱腳有黑色的排水槽 | 整齊同色的長方磚逐行錯縫，分隔帶只有單條，太闊太疏；墩柱腳沒有收口 | 一般 | 換成有色差的灰石板貼圖和斜向拼法，分隔帶改為兩條一組；墩柱腳加排水槽和幼縫 | 1→2 | 複核者確認已修正 |
+| 古樹的樹池 | 綠植 | [2018](https://commons.wikimedia.org/wiki/File:The_Murray_Drop_off_area_2018.jpg) | 樹池是淺灰色花崗石，弧形，比小橋的柱闊得多，直伸到平台底下 | 顏色已改成灰花崗石，也加長了；同一相機下右端仍是一個完整的圓頭，在平台邊之前收結，未伸到平台底下 | 輕微 | 右端再延長到平台底下 | 1 | 未處理 |
+| 節果決明古樹 | 綠植 | [2021-04-25](https://commons.wikimedia.org/wiki/File:%E9%A6%99%E6%B8%AF%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_%E7%AF%80%E6%9E%9C%E6%B1%BA%E6%98%8E_Cassia_Javanica,_2021.04.jpg) | 樹冠歪向一側，枝條長而下垂到拱的一半高；羽狀小葉細碎，樹冠疏落透光，花是帶桃色的粉紅，沿枝條成串；44.jpg 主幹是一條傾斜彎曲的粗幹 | 花串、垂枝和偏側的樹形比上一輪接近，由 44.jpg、25.jpg 的角度看一致；45.jpg 的角度小葉仍偏粗，樹冠下半部到欄杆之間仍比照片空 | 輕微 | 朝拱廊一側加幾條垂到欄杆高度的幼枝，小葉再縮小 | 1 | 未處理 |
+| 平台和花園道的綠籬 | 綠植 | [2022-07-04](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_The_Murray_July_2022_Px3_03.jpg) | 剪得很平的密葉綠籬，細葉、鮮綠至深綠，表面連續，看不到底 | 深墨綠色的方盒上貼着一叢叢大片的楓葉狀葉子，疏處露出盒面；東南面的偏枯黃；近看像迷彩布 | 一般 | 盒面換成密葉貼圖（細葉、深淺綠），葉片縮小並加密，只在邊緣加少量立體葉；取消黃褐色 | 1→2 | 複核者確認已修正 |
+| 紅棉路路面大字 | 街上看 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) | 三條行車線上有鮮白的大字：LOWER ALBERT ROAD 下亞厘畢道、MID-LEVELS 半山區、KENNEDY ROAD 堅尼地道；路邊線另有 BUS STOP 巴士站，左轉線有箭咀 | 字是深藍綠色，和路面幾乎同色，平視時完全看不見，由高處才見到暗影；沒有巴士站字和左轉箭咀 | 一般 | 和花園道的字一樣用白色油漆材質（檢查貼圖的顏色或透明度），補巴士站字和左轉箭咀 | 1→2 | 複核者確認已修正 |
+| 花園道路面大字和黃格 | 街上看 | [2018-09-04](https://commons.wikimedia.org/wiki/File:Garden_Road_2018.jpg) | 由下坡一端起依次是「ADMIRALTY,」「AND」「KOWLOON,」「金鐘」「及」「九龍」，英文先、中文後；靠路邊的行車線另有「ADMIRALTY, 金鐘」，再上坡重複一組；私家路口有黃色交叉格 | 次序相反，由下坡一端起是金鐘、及、九龍，之後才是英文；字形是普通幼體，不是拉長的路面字；只有一組；沒有黃格 | 一般 | 調換中英次序，字縱向拉長加粗，補逗號、路邊線的一組和上坡重複的一組；私家路口加黃色交叉格 | 1→2 | 複核者確認已修正 |
+| 私家路藍牌和行人指示牌 | 街上看 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) | 藍牌三塊由上而下逐塊加大，英文全大寫，第二塊是「全日開放／給予公眾車輛及行人」，第三塊下面有幾行小字；行人指示柱頂是白底直排「中環 Central」連栗紅標誌，之下三塊栗紅、一塊藍，牌較小並有箭咀和圖案 | 藍牌三塊差不多大，用大小寫混合字，寫成「全日開放車輛及行人使用」；柱頂是栗紅橫牌，茶具文物館用了紫藍底；牌過大而沒有箭咀 | 一般 | 按 29.jpg（及同一張的大尺寸版本）重畫貼圖和改正中文；換底色、縮小牌面並加箭咀；柱頂改為直身白牌 | 1→2 | 複核者確認已修正 |
+| 花園道行人路欄杆 | 街上看 | [2022-07-04](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_The_Murray_July_2022_Px3_03.jpg) | 連續的直枝欄杆，內側上坡一段是約兩米高的菱形鐵絲網圍欄；29.jpg 裏欄杆是一格接一格、有上下橫枝，靠車道一側坐在矮石壆上 | 一個個分開的倒 U 形鐵架，中間有空隙，兩排重複；沒有直枝、鐵絲網和石壆 | 一般 | 改用連續欄杆道具（立柱加直枝），上坡段加鐵絲網圍欄平面貼圖，車道邊加矮石壆 | 1→2 | 複核者確認已修正 |
+| 花園道上坡段的草地 | 街上看 | [2022-07-04](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_The_Murray_July_2022_Px3_03.jpg) | 綠籬和行人路之間是白色矮牆、欄杆和鐵絲網圍欄，沒有草地 | 行人路內側有一條鮮綠色的草帶 | 輕微 | 刪去草帶，換成矮牆和鋪地 | 1→2 | 複核者確認已修正 |
+| 花園道旁的私家斜路 | 入口與地面層 | [2018-09-04](https://commons.wikimedia.org/wiki/File:Garden_Road_2018.jpg) | 由私家路口沿平台牆一直斜上，接到上面的路面，旁有梯級、箭咀和標誌；29.jpg 有車正由這條斜路駛落 | 斜路走到一半被一道白色直牆封死，上面是一塊平的鋪地 | 一般 | 斜路按 43.jpg 一直接上去並取消封牆；與梯級分開，路面加箭咀。上端被樹和牆遮住，接法另找照片 | 1→2 | 複核者確認已修正 |
+| 平台底下的北角 | 街上看 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) | 古銅線下近轉角是一個深色的通車口，有一排高身白色長方花槽向內排列；其右是一道向內彎的白石板牆，一直到斜路 | 同一位置是一大片平的木條牆，佔到白牆應有的位置；花槽矮，橫排在牆前，植物過大 | 一般 | 白石板彎牆向轉角延長，木條只留在內側陰影裏，做出通車口的深度；花槽加高並向內排成一列 | 1→2 | 複核者確認已修正 |
+| 女兒牆的長方槽口 | 體量與比例 | [2022-07-04](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_The_Murray_July_2022_Px3_02.jpg) | 西北面最高一排窗上方、直肋頂之間有一列扁長槽口，至少五個；30.jpg 東北面的兩個也在直肋頂旁邊 | 西北面沒有槽口；東北面兩個做得太高，貼近女兒牆頂邊 | 輕微 | 按 26、30 兩張補西北面，東北面降低到直肋頂的位置；用凹入貼圖即可 | 1→2 | 複核者確認已修正 |
+| 路面外緣 | 周邊 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) | 紅棉路對面是行人路、巴士站、公園的石牆和欄杆，路連着地面 | 紅棉路和花園道外緣已接到地面，對面行人路已補完。西南面的草地仍是一塊薄板，下面懸空，看得到平台外牆的底和空隙；兩段彎曲的車道牆由低處看是浮在空中的長條 | 一般 | 草地和車道的外緣同樣加落地側面或淡出，封好下面的空隙 | 1→3 | 複核者確認已修正 |
+| 古銅壓頂和飾線 | 金屬 | [2018](https://commons.wikimedia.org/wiki/File:The_Murray_Drop_off_area_2018.jpg) | 壓頂和橋身是帶光澤的金棕色，受光處偏金，有直向接縫 | 頂面是平塗的啡色，近看像木板或油漆，只有側面有漸變；沒有接縫 | 輕微 | 提高金屬感、底色偏金，加幼拉絲和接縫；不加面數 | 1→2 | 複核者確認已修正 |
+| 行人路鋪面 | 街上看 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) | 酒店一側的花園道行人路是灰褐色窄路；43.jpg 裏紅磚只在私家路口以下（花旗一側） | 整條酒店一側都是粉紅磚 | 輕微 | 紅磚只留在路口以下，上坡段改灰褐色鋪面 | 1→2 | 複核者確認已修正 |
+| 墩柱上的銅牌燈 | 街上看 | [2018](https://commons.wikimedia.org/wiki/File:The_Murray_Drop_off_area_2018.jpg) | 前庭第二個墩柱側面有兩行共八粒古銅色圓點（按鈕或標記） | 已加上，但在較近的一個墩柱上，位置較低，圓點也較大；照片在第二個墩柱、約小橋橋面的高度 | 輕微 | 移到照片的墩柱和高度，縮小 | 1→3 | 複核者確認已修正 |
+| 兩條馬路外側的石牆 | 周邊 | [2018-09-04](https://commons.wikimedia.org/wiki/File:Garden_Road_2018.jpg) | 花園道對面的行人路與路面大致同高，旁邊是欄杆、矮石牆和樓宇；44.jpg 紅棉路對面是行人路和公園的牆，沒有向下的高牆 | 兩條路的外側都是一道由路面落到地面的高石牆，最高約有幾層樓，磚紋很搶眼；由對面望，馬路像架在石堤上 | 輕微 | 作為底座可以保留，但改成素色、低對比，不要像真的擋土牆 | 2→3 | 複核者確認已修正 |
+| 北角通車口 | 街上看 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) | 通車口雖暗，仍看得到裏面的深啡色直板和地面向內延伸 | 通車口內是一片純黑，像貼了黑紙，沒有深度 | 輕微 | 內壁換成深啡直板，地面接入去，由外至內漸暗 | 2→3 | 複核者確認已修正 |
+| 綠籬近看 | 走近看 | [2022-07-04](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_The_Murray_July_2022_Px3_03.jpg) | 細小密葉，表面均勻，邊角略鬆 | 由街上看已細密均勻；約兩米近看仍是大塊葉紋，邊上有幾叢鬆散的大葉 | 輕微 | 貼圖重複次數再加密，邊緣的葉片縮小 | 2 | 未處理 |
+
+### 招牌和文字
+
+| 模型上的文字 | 結論 | 依據 |
+|---|---|---|
+| THE | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| MURRAY | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| ADMIRALTY, | 照片讀得到 | [2018-09-04](https://commons.wikimedia.org/wiki/File:Garden_Road_2018.jpg) |
+| AND | 照片讀得到 | [2018-09-04](https://commons.wikimedia.org/wiki/File:Garden_Road_2018.jpg) |
+| KOWLOON, | 照片讀得到 | [2018-09-04](https://commons.wikimedia.org/wiki/File:Garden_Road_2018.jpg) |
+| 金鐘 | 照片讀得到 | [2018-09-04](https://commons.wikimedia.org/wiki/File:Garden_Road_2018.jpg) |
+| 九龍 | 照片讀得到 | [2018-09-04](https://commons.wikimedia.org/wiki/File:Garden_Road_2018.jpg) |
+| LOWER | 照片讀得到 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) |
+| ALBERT | 照片讀得到 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) |
+| ROAD | 照片讀得到 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) |
+| 下亞厘 | 照片讀得到 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) |
+| 畢道 | 照片讀得到 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) |
+| MID | 照片讀得到 | [2008](https://commons.wikimedia.org/wiki/File:Cotton_Tree_Drive,_Hong_Kong_-_panoramio.jpg) |
+| LEVELS | 照片讀得到 | [2008](https://commons.wikimedia.org/wiki/File:Cotton_Tree_Drive,_Hong_Kong_-_panoramio.jpg) |
+| 半山區 | 照片讀得到 | [2007-11](https://commons.wikimedia.org/wiki/File:Cotton_Tree_Drive.jpg) |
+| KENNEDY | 照片讀得到 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) |
+| 堅尼 | 照片讀得到 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) |
+| 地道 | 照片讀得到 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) |
+| BUS | 照片讀得到 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) |
+| STOP | 照片讀得到 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) |
+| 巴士 | 照片讀得到 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) |
+| 24 hrs | 照片讀得到 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) |
+| 全日 | 照片讀得到 | [2020-05-05](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B4%85%E6%A3%89%E9%81%93_Cotton_Tree_Drive_near_%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_view_Mid-levels_buildings_May_2020_SS2_01.jpg) |
+| i中環 | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| Central | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| 香港公園 | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| Hong Kong Park | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| 茶具文物館 | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| Museum of Teaware | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| 香港動植物公園 | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| HK Zoological & Botanical Gdn | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| 山頂纜車 | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| Peak Tram | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| Private Road | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| 私家路 | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| OPEN FOR PUBLIC VEHICULAR | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| AND PEDESTRIAN TRAFFIC | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| FOR 24 HOURS | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| 全日開放 | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| 給予公眾車輛及行人 | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| VEHICLE IMPOUNDING ZONE | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| NO WAITING / PARKING | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| 鎖扣車輛區域 | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
+| 不准等候或停泊 | 照片讀得到 | [2021-01-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg) |
 
 ## 空間抽查
 

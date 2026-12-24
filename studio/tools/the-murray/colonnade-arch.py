@@ -1,10 +1,10 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/the-murray/colonnade-arch.py -- src/landmarks/the-murray/close/colonnade-arch.js
 Sculpt one 3-to-4-storey soaring white curved colonnade arch bay for The Murray, Hong Kong (22 Cotton Tree Drive).
-Reference: The_Murray_Building_arches_view1_2018.jpg, HK_Central_Garden_Road_hotel_January_2021_SS2.jpg, The_Murray_Drop_off_area_2018.jpg.
+Reference: "HK Central Garden Road hotel January 2021 SS2" (camera solved), "The Murray Drop off area 2018".
 Local metres (Blender Z-up -> Three.js Y-up via export_mesh.write_mesh):
-  X in [-3.22, +3.22] (pitch 6.44 m; scaled by 0.9255 on short facades for 5.96 m pitch),
-  Y in [0.00, 1.35] (Y=0 outer facade face, Y=+1.35 inner colonnade face -> Three.js Z in [-1.35, 0.00]),
-  Z in [0.00, 12.20] (Z=0 pier foot at forecourt y=3.80 m, springline Z=6.40 m, arch apex Z=9.06 m, fascia top Z=12.20 m).
+  X in [-3.23, +3.23] (pitch 6.46 m; scaled by 0.910 on the short sides for a pitch of 5.88 m),
+  Y in [0.00, 2.70] (Y = 0 street face, Y = +2.70 gallery side),
+  Z in [0.00, 12.50] (Z = 0 is the deck at 3.85 m, springing 8.25, crown 10.92, top of the fascia 12.50).
 """
 import sys
 sys.dont_write_bytecode = True
@@ -24,9 +24,9 @@ def build_colonnade_arch():
 
     HALF_W = 3.23       # total bay width = 6.46 m (7 bays = 45.22 m; scaled X=5.88/6.46 on short facades)
     R_ARCH = 2.67       # clear semicircular opening = 5.34 m, pier half-width = 0.56 m (full pier = 1.12 m)
-    Z_SPRING = 7.48     # springline above pier base (clear apex = 10.15 m, sleek 2.05 m spandrel fascia verified on compare-garden!)
-    Z_TOP = 12.20       # top of monolithic white arch spandrel fascia (meets sill of 1st window row)
-    DEPTH = 1.35        # deep sculpted monolithic arch wall thickness
+    Z_SPRING = 8.25     # springing 8.25 m above the deck (y = 12.10), solved from the photograph of January 2021
+    Z_TOP = 12.50       # top of the fascia, a small ledge below the first windows (y = 16.35)
+    DEPTH = 2.70        # depth of the reveal
     CHAMFER = 0.035     # refined stone edge chamfer along outer & inner arch intrados
     N_ARC = 32          # ultra-smooth semicircular arch curve
 

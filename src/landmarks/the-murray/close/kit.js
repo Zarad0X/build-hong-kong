@@ -5,16 +5,16 @@ window.theMurrayKit = C => {
   const {T} = C, bins = new Map();
   const bin = (parent, mat) => {
     const key = parent.uuid + "|" + mat.uuid;
-    if (!bins.has(key)) bins.set(key, {parent, mat, p: [], n: [], i: []});
+    if (!bins.has(key)) bins.set(key, {parent, mat, p: [], n: [], uv: [], i: []});
     return bins.get(key);
   };
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const unit = v => { const l = Math.hypot(...v) || 1; return v.map(c => c / l); };
   // Four corners anticlockwise as seen from the front.
-  function quad(parent, mat, a, b, c, d, normals) {
+  function quad(parent, mat, a, b, c, d, normals, uv = [0, 0, 1, 0, 1, 1, 0, 1]) {
     const s = bin(parent, mat), k = s.p.length / 3, n = unit(cross(sub(c, a), sub(d, b)));
-    s.p.push(...a, ...b, ...c, ...d);
+    s.p.push(...a, ...b, ...c, ...d); s.uv.push(...uv);
     (normals ?? [n, n, n, n]).forEach(v => s.n.push(...v));
     s.i.push(k, k + 1, k + 2, k, k + 2, k + 3);
   }
@@ -61,7 +61,7 @@ window.theMurrayKit = C => {
     if (T.ShapeUtils.isClockWise(outer)) outer.reverse();
     inner.forEach(h => { if (!T.ShapeUtils.isClockWise(h)) h.reverse(); });
     const all = [...outer, ...inner.flat()], s = bin(parent, mat), k = s.p.length / 3;
-    for (const q of all) { s.p.push(q.x, val(y, q.x, q.y), q.y); s.n.push(0, down ? -1 : 1, 0); }
+    for (const q of all) { s.p.push(q.x, val(y, q.x, q.y), q.y); s.n.push(0, down ? -1 : 1, 0); s.uv.push(q.x, q.y); }
     // The ring is anticlockwise in x, z, which is clockwise from above: turn the triangles over.
     for (const [a, b, c] of T.ShapeUtils.triangulateShape(outer, inner)) s.i.push(k + a, k + (down ? b : c), k + (down ? c : b));
   }
@@ -75,7 +75,8 @@ window.theMurrayKit = C => {
     if (bottom) field(parent, mat, ring, y0, {down: true});
   }
   // A strip draped over the ground between two paths with the same number of points, cut into short pieces.
-  function drape(parent, mat, left, right, y, across = 6, step = 3) {
+  // Its uv is in metres (u along, v across from the left path), or 0..1 with unit.
+  function drape(parent, mat, left, right, y, {across = 6, step = 3, unit: whole = false} = {}) {
     const s = bin(parent, mat), k0 = s.p.length / 3;
     const cut = path => {
       const out = [path[0]];
@@ -85,10 +86,12 @@ window.theMurrayKit = C => {
       }
       return out;
     };
-    const L = cut(left), R = cut(right), e = .05;
+    const L = cut(left), R = cut(right), e = .05, len = [0];
+    for (let i = 1; i < L.length; i++) len.push(len[i - 1] + (Math.hypot(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]) + Math.hypot(R[i][0] - R[i - 1][0], R[i][1] - R[i - 1][1])) / 2);
     for (let i = 0; i < L.length; i++) for (let j = 0; j <= across; j++) {
       const t = j / across, x = L[i][0] + (R[i][0] - L[i][0]) * t, z = L[i][1] + (R[i][1] - L[i][1]) * t;
-      s.p.push(x, val(y, x, z), z); s.n.push(...unit([-(val(y, x + e, z) - val(y, x - e, z)) / 2 / e, 1, -(val(y, x, z + e) - val(y, x, z - e)) / 2 / e]));
+      s.p.push(x, val(y, x, z), z);
+      s.uv.push(...(whole ? [len[i] / len.at(-1), 1 - t] : [len[i], t * Math.hypot(R[i][0] - L[i][0], R[i][1] - L[i][1])])); s.n.push(...unit([-(val(y, x + e, z) - val(y, x - e, z)) / 2 / e, 1, -(val(y, x, z + e) - val(y, x, z - e)) / 2 / e]));
     }
     const area = (L[1][0] - L[0][0]) * (R[0][1] - L[0][1]) - (L[1][1] - L[0][1]) * (R[0][0] - L[0][0]);
     for (let i = 0; i + 1 < L.length; i++) for (let j = 0; j < across; j++) {
@@ -114,6 +117,14 @@ window.theMurrayKit = C => {
     });
     return out;
   }
+  // The same path cut into n equal pieces, so that two edges of a road can be paired.
+  function resample(path, n) {
+    const l = [0]; for (let i = 1; i < path.length; i++) l.push(l[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));
+    return Array.from({length: n + 1}, (_, k) => {
+      const t = l.at(-1) * k / n; let i = 1; while (i < l.length - 1 && l[i] < t) i++;
+      const u = (t - l[i - 1]) / (l[i] - l[i - 1]); return [path[i - 1][0] + (path[i][0] - path[i - 1][0]) * u, path[i - 1][1] + (path[i][1] - path[i - 1][1]) * u];
+    });
+  }
   // Points every `step` metres along a path, with heading (0 looks along +z).
   function along(path, step, start = 0) {
     const out = []; let next = start, done = 0;
@@ -125,12 +136,12 @@ window.theMurrayKit = C => {
     return out;
   }
   function flush() {
-    for (const {parent, mat, p, n, i} of bins.values()) {
+    for (const {parent, mat, p, n, uv, i} of bins.values()) {
       const g = new T.BufferGeometry();
-      g.setAttribute("position", new T.Float32BufferAttribute(p, 3)); g.setAttribute("normal", new T.Float32BufferAttribute(n, 3)); g.setIndex(i);
+      g.setAttribute("position", new T.Float32BufferAttribute(p, 3)); g.setAttribute("normal", new T.Float32BufferAttribute(n, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2)); g.setIndex(i);
       parent.add(new T.Mesh(g, mat));
     }
     bins.clear();
   }
-  return {quad, wall, field, prism, drape, round, along, outline, flush};
+  return {quad, wall, field, prism, drape, round, resample, along, outline, flush};
 };

@@ -1,11 +1,11 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/the-murray/popinjays-crown.py -- src/landmarks/the-murray/close/popinjays-crown.js
 Sculpt the sleek cantilevered dark-bronze & charcoal rooftop pavilion roof canopy of Popinjays (26/F)
 at The Murray, Hong Kong (2018 conversion by Foster + Partners), including its tapered overhanging fascia,
-solid recessed roof deck, 4 rectangular skylight curbs, and signature central circular oculus skylight drum
+solid recessed roof deck, 4 rectangular skylight curbs, and a round drum with a shallow white dome
 verified on HK LandsD Z20 ortho imagery.
 Local metres (Blender Z-up -> Three.js Y-up via write_mesh):
-  Origin (0, 0, 0) at center of Popinjays pavilion roof underside (placed at x=-0.75, y=92.60, z=-0.90 in Three.js).
-  Length X = 36.2 m ([-18.1, +18.1]), Width Y = 18.6 m ([-9.3, +9.3]), Z in [0.00, 1.48] m.
+  Origin (0, 0, 0) at the middle of the roof's underside (placed at x = 0.70, y = 93.05, z = 1.30 in Three.js).
+  Length X = 39.8 m, width Y = 19.8 m, measured on the aerial photograph; Z in [0.00, 1.05] m, dome included.
 """
 import sys
 sys.dont_write_bytecode = True
@@ -81,17 +81,17 @@ def build_popinjays_crown():
     bm = bmesh.new()
 
     # 1. Tapered cantilevered roof soffit slab (solid bottom at Z=0.00, solid roof deck at Z=0.72!)
-    add_solid_oct_slab(bm, 16.80, 8.00, 18.10, 9.30, 0.00, 0.36, c0=0.45, c1=0.55)
-    add_solid_oct_slab(bm, 18.10, 9.30, 18.10, 9.30, 0.36, 0.72, c0=0.55, c1=0.55)
+    add_solid_oct_slab(bm, 18.90, 8.90, 19.90, 9.90, 0.00, 0.30, c0=0.45, c1=0.55)
+    add_solid_oct_slab(bm, 19.90, 9.90, 19.90, 9.90, 0.30, 0.68, c0=0.55, c1=0.55)
 
     # 2. Raised roof perimeter parapet coping rim (Z = 0.72 .. 0.96)
-    add_parapet_ring(bm, 18.10, 9.30, 0.58, 0.72, 0.96, cham=0.55)
+    add_parapet_ring(bm, 19.90, 9.90, 0.40, 0.68, 0.80, cham=0.55)
 
     # 3. Signature central circular oculus skylight drum visible on LandsD Z20 ortho imagery
-    oc_x, oc_y = 0.25, -1.65
-    R_OUT, R_IN = 1.68, 1.36
+    oc_x, oc_y = -1.00, -2.40
+    R_OUT, R_IN = 1.60, 1.42
     N_SEG = 36
-    z_base, z_top = 0.72, 1.48
+    z_base, z_top = 0.68, 0.86
     bo, to, bi, ti = [], [], [], []
     for i in range(N_SEG):
         a = 2.0 * math.pi * i / N_SEG
@@ -109,12 +109,26 @@ def build_popinjays_crown():
 
     # 4. Four beveled rectangular skylight curbs matching LandsD Z20 ortho layout
     for sx, sy, shx, shy in [
-        (-8.2, -1.2, 1.45, 1.15),
-        (-3.2,  1.6, 1.25, 1.25),
-        ( 6.8,  1.4, 1.40, 1.10),
-        (11.6, -2.8, 1.20, 0.95),
+        (-9.4,  3.1, 1.45, 1.10),
+        (-1.4,  3.3, 1.25, 1.10),
+        (10.1,  4.1, 1.40, 1.10),
+        (10.6, -4.4, 1.20, 1.00),
     ]:
-        add_rect_curb(bm, sx, sy, shx, shy, 0.22, 0.72, 1.16)
+        add_rect_curb(bm, sx, sy, shx, shy, 0.16, 0.68, 0.94)
+
+    # 5. Shallow white dome inside the drum
+    rings = []
+    for k in range(7):
+        a = 0.5 * math.pi * k / 7
+        rings.append([bm.verts.new((oc_x + R_IN * math.cos(a) * math.cos(t), oc_y + R_IN * math.cos(a) * math.sin(t), 0.80 + 0.25 * math.sin(a)))
+                      for t in (2 * math.pi * i / N_SEG for i in range(N_SEG))])
+    peak = bm.verts.new((oc_x, oc_y, 1.05))
+    for k in range(6):
+        for i in range(N_SEG):
+            j = (i + 1) % N_SEG
+            bm.faces.new([rings[k][i], rings[k][j], rings[k + 1][j], rings[k + 1][i]])
+    for i in range(N_SEG):
+        bm.faces.new([rings[6][i], rings[6][(i + 1) % N_SEG], peak])
 
     # Triangulate large n-gon caps cleanly before export so zero concave/degenerate faces occur!
     bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])

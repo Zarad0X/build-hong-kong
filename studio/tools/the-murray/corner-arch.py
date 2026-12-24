@@ -1,12 +1,10 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/the-murray/corner-arch.py -- src/landmarks/the-murray/close/corner-arch.js
-Sculpt the monolithic 45-degree chamfered corner arch pier uniting the long & short colonnade walls of The Murray, Hong Kong.
-Reference: HK_Central_Garden_Road_hotel_January_2021_SS2.jpg & HK_Central_Cotton_Tree_Drive_May_2020_SS2_01.jpg.
-Local metres (Blender Z-up -> Three.js Y-up):
-  Origin at theoretical sharp rectangle corner (0, 0, 0) for the (+X, +Z) corner in Three.js
-  (which is Blender X=0, Y=0 with long facade running along -X and short facade running along +Y).
-  45-degree chamfer cuts 1.90 m off both X and Y edges; pier extends to X=-3.21 m (meets long arch)
-  and Y=+2.98 m (meets short arch), wall depth 1.35 m, height Z in [0.00, 12.20] m with crisp beveled arrises
-  and recessed architectural course grooves matching the stone-clad chamfered corner tower above.
+Corner of The Murray's arcade. The corner has no pier: a square notch 3.05 m deep is cut out of it, whose
+two return walls meet in an inside corner, and a vault of two quarter barrels (radius 2.67 m) closes it, so
+that on either street the last arch ends in a point at the edge of the building.
+Seen in "HK Central Garden Road hotel January 2021 SS2" and "Cotton Tree Drive May 2020 SS2 03".
+Local metres (Blender Z-up -> Three.js Y-up): the outer edge of the building is x = y = 0, the building lies
+towards -x and +y, z = 0 is the deck (y = 3.85 on the model). Symmetrical about its diagonal.
 """
 import sys
 sys.dont_write_bytecode = True
@@ -20,110 +18,59 @@ from export_mesh import write_mesh
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
+SPAN = 3.59      # from the outer edge to the middle of the last arch pier
+NOTCH = 3.05     # depth of the square notch
+BACK = 4.15      # inner side of the angled pier
+DEEP = 2.70      # depth of the ordinary arches beside it
+SPRING, TOP, R, CENTRE = 8.25, 12.50, 2.67, 0.38
+N = 20
 
-def build_corner_arch():
-    bm = bmesh.new()
+bm = bmesh.new()
+p = [(-SPAN, 0), (-NOTCH, 0), (-NOTCH, NOTCH), (0, NOTCH), (0, SPAN), (-DEEP, SPAN), (-DEEP, BACK), (-BACK, BACK), (-BACK, DEEP), (-SPAN, DEEP)]
+low = [bm.verts.new((x, y, 0)) for x, y in p]
+high = [bm.verts.new((x, y, TOP)) for x, y in p]
+for i in range(len(p)):
+    j = (i + 1) % len(p)
+    bm.faces.new([low[i], low[j], high[j], high[i]])
+bm.faces.new(low)
+bm.faces.new(high)
 
-    CHAM = 1.90     # 45-degree chamfer cut from theoretical corner (0, 0)
-    SPAN_X = 3.14   # meets end of 7-arch long facade at X = -3.14 (51.50 = 45.22 + 2*3.14)
-    SPAN_Y = 3.14   # meets end of 4-arch short facade at Y = +3.14 (29.80 = 23.52 + 2*3.14)
-    DEPTH = 1.35    # matches colonnade arch wall thickness
-    Z_TOP = 12.20   # top of arch spandrel fascia
+# Distances from the outer edge, spaced evenly along the arc so that the curve stays smooth.
 
-    # Clean L-shaped chamfered corner pier footprint in Blender XY (CCW):
-    # Outer faces: long wall along Y=0 from X=-SPAN_X to X=-CHAM,
-    # 45-deg chamfer from (-CHAM, 0) to (0, CHAM),
-    # short wall along X=0 from Y=CHAM to Y=SPAN_Y.
-    # Inner colonnade faces stepped inward by DEPTH:
-    # (-DEPTH, SPAN_Y) -> (-DEPTH, CHAM+0.55) -> (-CHAM-0.55, DEPTH) -> (-SPAN_X, DEPTH).
-    # Wait: compute exact inner miter offset by DEPTH=1.35 perpendicular to chamfer (normal (+1,-1)/sqrt(2)):
-    # Outer chamfer line: x - y = -CHAM  => inner parallel line shifted inward by DEPTH: x - y = -CHAM - DEPTH*sqrt(2)
-    off = CHAM + DEPTH * math.sqrt(2.0)  # 1.90 + 1.909 = 3.809 -> check intersection with y=DEPTH and x=-DEPTH:
-    # At y = DEPTH: x = DEPTH - off = 1.35 - 3.809 = -2.459 (cleanly inside SPAN_X=3.21!)
-    # At x = -DEPTH: y = -DEPTH + off = -1.35 + 3.809 = +2.459 (cleanly inside SPAN_Y=2.98!)
-    ix_cut = DEPTH - off   # -2.459
-    iy_cut = off - DEPTH   # +2.459
+steps = [CENTRE + R * math.cos((math.pi / 2 + math.asin(CENTRE / R)) * k / N) for k in range(N + 1)]
+height = [SPRING + math.sqrt(max(0.0, R * R - (d - CENTRE) ** 2)) for d in steps]
+under = [[bm.verts.new((-steps[i], steps[j], min(height[i], height[j]))) for j in range(N + 1)] for i in range(N + 1)]
+for i in range(N):
+    for j in range(N):
+        a, b, c, d = under[i][j], under[i + 1][j], under[i + 1][j + 1], under[i][j + 1]
+        if i == j:
+            bm.faces.new([a, b, c])
+            bm.faces.new([a, c, d])
+        else:
+            bm.faces.new([a, b, c, d])
+# Faces on the two streets, above the curve.
+for side in (0, 1):
+    lip = [under[k][N] if side == 0 else under[N][k] for k in range(N + 1)]
+    rim = [bm.verts.new((v.co.x, v.co.y, TOP)) for v in lip]
+    for k in range(N):
+        bm.faces.new([lip[k], lip[k + 1], rim[k + 1], rim[k]])
+bm.faces.new([bm.verts.new(q) for q in ((-NOTCH, 0, TOP), (0, 0, TOP), (0, NOTCH, TOP), (-NOTCH, NOTCH, TOP))])
 
-    poly = [
-        (-SPAN_X, 0.0),
-        (-CHAM, 0.0),
-        (0.0, CHAM),
-        (0.0, SPAN_Y),
-        (-DEPTH, SPAN_Y),
-        (-DEPTH, iy_cut),
-        (ix_cut, DEPTH),
-        (-SPAN_X, DEPTH),
-    ]
-
-    # Stack vertical courses with subtle 1.2 cm shadow reveals at Z=3.80, 6.40, 9.06 (matching colonnade proportions)
-    z_levels = [
-        (0.00, 0.0),
-        (3.77, 0.0), (3.79, -0.015), (3.81, -0.015), (3.83, 0.0),
-        (7.45, 0.0), (7.47, -0.015), (7.49, -0.015), (7.51, 0.0),
-        (10.12, 0.0), (10.14, -0.015), (10.16, -0.015), (10.18, 0.0),
-        (Z_TOP, 0.0),
-    ]
-
-    n = len(poly)
-    rings = []
-    # Compute slight inward normal at outer vertices (indices 0..3) for crisp architectural reveal lines
-    outer_normals = [
-        (0.0, 1.0),
-        (0.38, 0.92),
-        (-0.92, 0.38),
-        (-1.0, 0.0),
-    ]
-    for z, inset in z_levels:
-        ring = []
-        for i, (px, py) in enumerate(poly):
-            if inset != 0.0 and i < 4:
-                nx, ny = outer_normals[i]
-                ring.append(bm.verts.new((px - nx * inset, py - ny * inset, z)))
-            else:
-                ring.append(bm.verts.new((px, py, z)))
-        rings.append(ring)
-
-    for k in range(len(rings) - 1):
-        r0, r1 = rings[k], rings[k + 1]
-        for i in range(n):
-            inext = (i + 1) % n
-            bm.faces.new([r0[i], r0[inext], r1[inext], r1[i]])
-
-    # Bottom and top caps
-    bm.faces.new(list(reversed(rings[0])))
-    bm.faces.new(rings[-1])
-
-    mesh = bpy.data.meshes.new("TheMurrayCornerArch")
-    bm.to_mesh(mesh)
-    bm.free()
-    obj = bpy.data.objects.new("TheMurrayCornerArch", mesh)
-    bpy.context.collection.objects.link(obj)
-    return obj
-
-
-obj = build_corner_arch()
+bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0004)
+bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+mesh = bpy.data.meshes.new("TheMurrayCornerArch")
+bm.to_mesh(mesh)
+bm.free()
+obj = bpy.data.objects.new("TheMurrayCornerArch", mesh)
+bpy.context.collection.objects.link(obj)
 bpy.context.view_layer.objects.active = obj
-obj.select_set(True)
-
-bpy.ops.object.mode_set(mode="EDIT")
-bpy.ops.mesh.select_all(action="SELECT")
-bpy.ops.mesh.remove_doubles(threshold=0.0004)
-bpy.ops.mesh.normals_make_consistent(inside=False)
-bpy.ops.object.mode_set(mode="OBJECT")
-
 es = obj.modifiers.new("EdgeSplit", "EDGE_SPLIT")
 es.split_angle = math.radians(28.0)
 bpy.ops.object.modifier_apply(modifier=es.name)
+for axis in range(3):
+    v = [q.co[axis] for q in obj.data.vertices]
+    print("xyz"[axis], round(min(v), 3), round(max(v), 3))
 
-xs = [v.co.x for v in obj.data.vertices]
-ys = [v.co.y for v in obj.data.vertices]
-zs = [v.co.z for v in obj.data.vertices]
-print(f"CornerArch bounds: X=[{min(xs):.2f},{max(xs):.2f}] Y=[{min(ys):.2f},{max(ys):.2f}] Z=[{min(zs):.2f},{max(zs):.2f}]")
-
-out_path = sys.argv[sys.argv.index("--") + 1]
-write_mesh(
-    obj.data,
-    "theMurrayCornerArch",
-    out_path,
-    "The Murray Hong Kong 45-degree chamfered monolithic corner arch pier, Blender 5.2.6 LTS, 0.1 mm units.",
-)
+write_mesh(obj.data, "theMurrayCornerArch", sys.argv[sys.argv.index("--") + 1],
+           "The Murray: re-entrant corner of the arcade with its pointed vault, 0.1 mm units.")

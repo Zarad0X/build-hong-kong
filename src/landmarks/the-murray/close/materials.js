@@ -97,7 +97,7 @@ window.theMurrayMaterials = C => {
         k*=.985+.035*mH(vec2(floor((run+400.)/${length.toFixed(3)}),${rows.map(y => `step(${y.toFixed(3)},p.y)`).join("+") || "0."}));
         ${ribs ? `float r=abs(fract(run/${ribs.toFixed(3)})-.5);k*=mix(.93,mix(.70,1.04,smoothstep(.06,.30,r)),1.-smoothstep(.02,.07,fw));` : ""}
         k*=1.-.08*smoothstep(.55,.92,mV(vec2(run*3.1,p.y*.35)));
-        k*=1.-.14*smoothstep(.55,0.,p.y-${base.toFixed(2)})*(.4+.7*mV(w*3.));
+        k*=1.-.14*smoothstep(.55,0.,p.y-(${base.toFixed(2)}))*(.4+.7*mV(w*3.));
       }else k*=.93+.05*mV(w*4.);
       outgoingLight=diffuseColor.rgb*lum*k${warm ? "*vec3(1.02,1.,.965)" : ""};`, {}, NOISE + "uniform mat4 hkLocal;");
     return s;
@@ -160,6 +160,7 @@ window.theMurrayMaterials = C => {
     return s;
   };
   m.glassClear = clear("lobby", 0x2f3a3c, .30, .10);
+  m.lobbyGlass = clear("hall", 0x1a1d1d, .42, .13);
   m.glassRail = clear("rail", 0x86a49c, .16, .07);
   hk.glass("murray_rail_glass", m.glassRail0 = std(0x9cb9c2, .1, .18), .52, 16, 1.8);
   hk.glass("murray_lobby_glass", m.glassLobby0 = std(0x5d7784, .1, .24), .58, 22, 2.25);
@@ -208,8 +209,24 @@ window.theMurrayMaterials = C => {
     float k=.82+.30*mV(w*vec2(1.1,1.9))+near*.24*(mH(floor(w*120.))-.5);float run=abs(n.x)>abs(n.z)?p.z:p.x,u=mod(run+300.,.98);
     k*=1.-.5*mLine(min(u,.98-u),.012,fw);k*=1.-.30*smoothstep(.45,.95,mV(vec2(run*2.2,p.y*.5)))*step(abs(n.y),.6);outgoingLight=diffuseColor.rgb*lum*k;`, {}, NOISE + "uniform mat4 hkLocal;");
   m.soil = std(0x4a3d30, .96);
+  m.lawn = std(0x5c7a33, .95);
+  hk.shader(m.lawn, "murray-lawn", HOLD + `vec2 w=hkPos.xz;float fw=length(fwidth(w));outgoingLight=diffuseColor.rgb*lum*(.62+.5*mV(w*2.1)+.45*(mV(w*vec2(46.,38.))-.4)*(1.-smoothstep(.02,.08,fw)));`, {}, NOISE);
+  m.hedgeCore = std(0x18220f, 1);
+  // Pavilion roof: flat white panels about 1.5 m square with thin joints and a little dust (aerial photograph).
+  m.pavRoof = std(0xcfcdc6, .7);
+  hk.shader(m.pavRoof, "murray-pavilion-roof", NORMAL + HOLD + `vec2 w=p.xz,q=abs(fract(w/1.52)-.5)*1.52;float fw=max(length(fwidth(w))*.7,1e-4);
+    float k=.92+.12*mV(w*.7);k*=1.-.45*max(mLine(.76-q.x,.03,fw),mLine(.76-q.y,.03,fw));outgoingLight=diffuseColor.rgb*lum*k;`, {}, NOISE + "uniform mat4 hkLocal;");
+  m.lobbyFloor = std(0x26221e, .25, .1);
+  m.innerBand = panels("inner", 0xcfcdc8, 2.15, [11.5]); m.innerWall = panels("inner-wall", 0xcfcdc8, 2.15, [5.9, 8.2, 10.5]);
+  m.rampWall = panels("ramp", 0xd3d1cc, 2.2, []); m.innerBack = std(0x4a4c4e, .9);
+  m.rib = std(0x8f9090, .9); m.ceiling = std(0x5a5b5c, .95);
+  m.room = std(0x3a332b, .9); m.ceilingWarm = std(0x6b563f, .8, 0, {emissive: 0x3a2412, emissiveIntensity: .35});
+  m.timberWall = std(0x5a3f2a, .6);
+  hk.shader(m.timberWall, "murray-timber", HOLD + `float u=hkPos.x+hkPos.z,b=fract(u/.14);outgoingLight=diffuseColor.rgb*lum*(.55+.5*smoothstep(.0,.25,b)*smoothstep(1.,.8,b))*(.85+.3*mV(vec2(u*7.,hkPos.y*.8)));`, {}, NOISE);
   m.white = m.arch; m.whitePanel = m.arch; m.whiteWarm = m.wallPlain;
 
+  m.carpet = std(0x73767a, .95); m.roofTop = std(0xaeaca6, .72);
+  hk.shader(m.roofTop, "murray-roof-top", NORMAL + HOLD + `vec2 w=p.xz;float k=.88+.16*mV(w*.5)+.06*mV(w*3.);outgoingLight=diffuseColor.rgb*lum*k*(n.y<.5?.45:1.);`, {}, NOISE + "uniform mat4 hkLocal;");
   // Rooms seen through glass: matt, dark enough for daylight, with lamps that stay weak by day.
   m.roomBack = std(0x3c3a37, .92); m.timber = std(0x6a4a31, .6); m.lobbyDark = std(0x1d1c1b, .35, .1);
   m.lobbyMarble = std(0xcfc9bd, .4); m.curtain = std(0xb9b3a7, .9, 0, {side: T.DoubleSide});

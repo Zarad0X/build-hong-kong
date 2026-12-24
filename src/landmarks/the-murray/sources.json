@@ -1,0 +1,42 @@
+{
+  "status": "draft",
+  "sources": [
+    {
+      "label": "福斯特建築事務所美利酒店項目檔案",
+      "url": "https://www.fosterandpartners.com/projects/the-murray/",
+      "kind": "page"
+    },
+    {
+      "label": "香港美利酒店官方建築與古樹檔案",
+      "url": "https://www.niccolohotels.com/en/the-murray-hong-kong",
+      "kind": "page"
+    },
+    {
+      "label": "美利大廈 OSM 輪廓（way/85320844）",
+      "url": "https://www.openstreetmap.org/way/85320844",
+      "kind": "map"
+    },
+    {
+      "label": "地政總署正射航拍與數碼地圖",
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+      "kind": "map"
+    },
+    {
+      "label": "維基共享美利大廈全景與四十五度窗實景",
+      "url": "https://commons.wikimedia.org/wiki/File:Murray_Building.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "維基共享美利酒店拱廊、前庭與節果決明實景",
+      "url": "https://commons.wikimedia.org/wiki/Category:The_Murray,_Hong_Kong",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "維基共享美利酒店節果決明花期實景（2021）",
+      "url": "https://commons.wikimedia.org/wiki/Category:Cassia_javanica_at_The_Murray",
+      "kind": "photo_or_gallery"
+    }
+  ],
+  "tile_recipes": [],
+  "reference_urls": []
+}

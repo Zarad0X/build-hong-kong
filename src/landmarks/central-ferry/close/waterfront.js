@@ -58,13 +58,11 @@ window.centralFerryWaterfront=k=>{
       for(const[x1,z1]of[[67.5,-58],[70,-47]])r.cover(s*x1,z1,{y:F-.03});
     }
     span(sea,m.granite,-68,68,F-.17,F-.02,far1-.16,far1);
-    // Kerb-side double yellow lines, a broken white line between every two lanes, solid at the crossing, arrows.
+    // Kerb-side double yellow lines, a broken white line between every two lanes. No arrows: none is in the photographs.
     const road=F-.15;
     for(const z of[-64.25,-64.45,far1+.25,far1+.45])for(const[a,b]of z<-70?[[-68,68]]:[[-68,-46],[-18,68]])r.line([[a,z],[b,z]],{y:road,color:"yellow",width:.10});
-    for(const z of[-67.4,-74.2])r.line([[-70,z],[70,z]],{y:road,dash:2,gap:4,width:.12});
-    for(const e of[-.11,.11])r.line([[-70,-70.8+e],[70,-70.8+e]],{y:road,width:.10});
+    for(const z of[-67.4,-70.8,-74.2])r.line([[-70,z],[70,z]],{y:road,dash:2,gap:4,width:.12});
     r.line([[-47,-66.9],[-17.5,-66.9]],{y:road,color:"yellow",width:.12});
-    for(const[x,z,g]of[[-52,-65.8,1],[14,-65.8,1],[48,-69.1,1],[-8,-69.1,1],[-30,-72.5,-1],[26,-72.5,-1],[-58,-75.9,-1],[4,-75.9,-1]]){r.line([[x-g*1.6,z],[x+g*1.2,z]],{y:road,width:.16});for(const e of[-1,1])r.line([[x+g*1.9,z],[x+g*.9,z+e*.42]],{y:road,width:.18});}
     for(const[x,z]of[[-37,-69],[-3,-65.9],[29,-72.3],[52,-65.6],[-61,-74.9],[10,-76.4]])r.cover(x,z,{y:road});
     for(let x=-60;x<61;x+=20)r.grate(x,far1+.6,{y:road});
     for(const x of[-44,30])r.lamp(x,far1-.8,0,{y:F-.02});

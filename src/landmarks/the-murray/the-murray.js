@@ -97,7 +97,7 @@ window.buildTheMurray = function buildTheMurray(detail) {
         poly("#b9b9b5", [[.09, .10], [.58, .10], [.58, .90], [.09, .90]]);          // cheek
         poly("#8f908d", [[.09, .10], [.58, .10], [.58, .52]]);                       // its shade
         poly("#7c7e7c", [[.09, .10], [.91, .10], [.58, .22]]);                       // soffit
-        poly("#363d40", [[.57, .18], [.91, .10], [.91, .90], [.57, .84]]);           // glass and frame
+        poly("#2c3336", [[.57, .18], [.91, .10], [.91, .90], [.57, .84]]);           // glass and frame
         poly(v < .4 ? "#5d676b" : v < .75 ? "#767c7c" : "#3e484d", [[.61, .52], [.88, .34], [.88, .84], [.61, .80]]);
         poly("#d6d5d0", [[.09, .90], [.58, .84], [.91, .90]]);
         c.restore();
@@ -200,8 +200,8 @@ window.buildTheMurray = function buildTheMurray(detail) {
       mobile: {target: [12.5, 11.8, 21.8], theta: 0.42, phi: 1.34, distance: 32, fieldOfView: 50}
     },
     loggia: {
-      target: [8.0, 7.8, 12.15], theta: -1.57, phi: 1.50, distance: 19.5, fieldOfView: 50,
-      mobile: {target: [8.0, 7.8, 12.15], theta: -1.57, phi: 1.50, distance: 23.0, fieldOfView: 52}
+      target: [-8.0, 7.2, 8.8], theta: -1.571, phi: 1.60, distance: 25.5, fieldOfView: 48,
+      mobile: {target: [-8.0, 7.6, 8.8], theta: -1.571, phi: 1.60, distance: 27.0, fieldOfView: 56}
     },
     facade: {
       target: [3.0, 48.0, 12.0], theta: -0.62, phi: 1.32, distance: 44, fieldOfView: 40,

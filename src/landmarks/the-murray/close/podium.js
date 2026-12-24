@@ -82,7 +82,7 @@ window.buildTheMurrayPodium = C => {
   const P0 = 35.4, P1 = 41.5, L = -2.8, R = 27.75, TOP = 6.95;
   const roof = [[L, P1], [L, 31.3], [4, 31.3], [4, P0], [17.5, P0], [17.5, 31.7], [R, 31.7], [R, P1]];
   K.prism(gPodium, m.pavRoof, roof, TOP - .02, TOP + .02);
-  K.wall(gPodium, m.bronze, [...roof].reverse(), TOP - .52, TOP + .10, .24, {closed: true, proud: .32});
+  K.wall(gPodium, m.bronze, [...roof].reverse(), TOP - .52, TOP + .10, .24, {closed: true, proud: .23, bottom: true});
   K.field(gPodium, m.timber, roof.map(q => q), TOP - .5, {down: true});
   // Glazed front: posts every 2.2 m, a transom at door height, glass set back 6 cm.
   const glazed = (path, step = 2.2) => {
@@ -125,10 +125,12 @@ window.buildTheMurrayPodium = C => {
   C.seat = seat;
   const table = (x, z, r = .36, h = .62) => { addCyl(gPodium, m.graniteDark, x, DECK + h, z, r, .03); addCyl(gPodium, m.frame, x, DECK + h / 2, z, .03, h); addCyl(gPodium, m.frame, x, DECK + .02, z, r * .7, .03); };
   C.table = table;
+  const rib = new T.BoxGeometry(.03, .03, 2.7).rotateX(.222).translate(0, 0, 1.35);
   const canopy = new T.ConeGeometry(1, 1, 4, 1, true).rotateY(PI / 4);
   for (const [x, z] of [[11.2, 45.2], [15.6, 45.9], [20, 46.6], [24.2, 47.2]]) {
-    C.pushInst(gPodium, canopy, m.linen, x, DECK + 2.95, z, 2.75, .55, 2.75);
-    for (const [dx, dz, ry] of [[0, 1.945, 0], [0, -1.945, 0], [1.945, 0, PI / 2], [-1.945, 0, PI / 2]]) addBox(gPodium, m.linen, x + dx, DECK + 2.60, z + dz, 3.9, .18, .015, ry);
+    C.pushInst(gPodium, canopy, m.canvas, x, DECK + 2.99, z, 2.75, .62, 2.75);
+    for (let k = 0; k < 4; k++) C.pushInst(gPodium, rib, m.frame, x, DECK + 2.94, z, 1, 1, 1, 0, PI / 4 + k * PI / 2);
+    for (const [dx, dz, ry] of [[0, 1.945, 0], [0, -1.945, 0], [1.945, 0, PI / 2], [-1.945, 0, PI / 2]]) addBox(gPodium, m.canvas, x + dx, DECK + 2.60, z + dz, 3.9, .18, .015, ry);
     addCyl(gPodium, m.frame, x, DECK + 1.6, z, .035, 3.2); addBox(gPodium, m.graniteDark, x, DECK + .06, z, .8, .12, .8);
     table(x + 1.1, z + .2); for (const a of [0, PI / 2, PI, -PI / 2]) seat(x + 1.1 + Math.sin(a) * -.95, z + .2 - Math.cos(a) * .95, a);
   }
@@ -154,12 +156,20 @@ window.buildTheMurrayPodium = C => {
       }
     }
   };
-  C.hedge = hedge;
-  hedge([[23.2, -22.7], [2.5, -22.7]], DECK, x => 7.0 - (23.2 - x) * .022, 1.15);
-  hedge([[-3.4, -22.5], [-6.0, -22.5]], DECK, 6.9, 1.1); hedge([[-7.9, -27.2], [-32, -27.4]], DECK, x => Math.max(6.9, H(x) + 1.5), 1.1, {density: 26});
-  hedge(K.round([[8.6, 46.9], [27.4, 51.35], [27.5, 42.3]], [0, 2.4, 0], {seg: 5}), DECK, 6.72, 1.0, {fresh: .22, rough: .2});
+  // Short ends of a hedge, which face people walking along it.
+  const ends = (path, y0, y1, w, density, tone) => {
+    for (const [p, q] of [[path[0], path[1]], [path.at(-1), path.at(-2)]]) {
+      const l = Math.hypot(p[0] - q[0], p[1] - q[1]), d = [(p[0] - q[0]) / l, (p[1] - q[1]) / l], s = p === path[0] ? 1 : -1, n = [d[1] * s, -d[0] * s];
+      const lo = typeof y0 === "function" ? y0(...p) : y0, hi = typeof y1 === "function" ? y1(...p) : y1;
+      for (let k = Math.round(w * (hi - lo) * density); k-- > 0;) { const u = r(), f = r(); plants.clip(V(p[0] - n[0] * w * u + d[0] * .06, lo + (hi - lo) * f, p[1] - n[1] * w * u + d[1] * .06), V(d[0], 0, d[1]), .20 + .13 * r(), tone * (.5 + .5 * f) * (.74 + .5 * r()), r, 0); }
+    }
+  };
+  C.hedge = (path, y0, y1, w, o = {}) => { hedge(path, y0, y1, w, o); ends(path, y0, y1, w, (o.density ?? 46) * 1.3, o.tone ?? 1.6); };
+  C.hedge([[23.2, -22.7], [2.5, -22.7]], DECK, x => 7.0 - (23.2 - x) * .022, 1.15);
+  C.hedge([[-3.4, -22.5], [-6.0, -22.5]], DECK, 6.9, 1.1); C.hedge([[-7.9, -27.2], [-32, -27.4]], DECK, x => Math.max(6.9, H(x) + 1.5), 1.1, {density: 26});
+  C.hedge(K.round([[8.6, 46.9], [27.4, 51.35], [27.5, 42.3]], [0, 2.4, 0], {seg: 5}), DECK, 6.72, 1.0, {fresh: .22, rough: .2});
   // Planting between the terraces and the road: a tall clipped bank.
-  hedge([[-23.0, 32.0], [-11.6, 38.3], [-3.6, 41.9], [6.6, 46.0]], x => H(x), x => Math.max(5.3, H(x) + 1.7), 1.6, {density: 22, tone: 1.45, rough: .3});
+  C.hedge([[-23.0, 32.0], [-11.6, 38.3], [-3.6, 41.9], [6.6, 46.0]], x => H(x), x => Math.max(5.3, H(x) + 1.7), 1.6, {density: 22, tone: 1.45, rough: .3});
   plants.plant("hedges");
   // The shared leaves are a deeper green than these; greyer and a little browner here.
   { const o = gPlant.children.find(q => q.name === "garden_hedges_leaves"), a = o.material, b = a.clone(); b.onBeforeCompile = a.onBeforeCompile; b.customProgramCacheKey = a.customProgramCacheKey; b.color.setRGB(2.1, 1.02, 1.5); o.material = b; }
@@ -177,7 +187,7 @@ window.buildTheMurrayPodium = C => {
   name("#453c33", 2.25, 28.42, 3.80, 45.25, PI / 2); name("#b08c4c", 2.35, 22.3, 3.82, -23.43, PI);
 
   // ---- Under the rounded corner by Garden Road: a recessed timber wall and white planter boxes.
-  K.wall(gPodium, m.timber, [[28.2, -8], [23.4, -19.2], [22.6, -23]], 0, 3.02, 0);
+  K.wall(gPodium, m.timberWall, [[28.2, -8], [23.4, -19.2], [22.6, -23]], 0, 3.02, 0); K.field(gPodium, m.lane, [[28.3, -7.8], [28.3, -23.5], [22.5, -23.5], [23.3, -19.2]], .011);
   for (let i = 0; i < 4; i++) { addBox(gPodium, m.wallPlain, 23.9 + i * 1.15, .38, -22.6 + i * .22, .85, .76, .85); plants.broadleaf(23.9 + i * 1.15, .7, -22.6 + i * .22, 1.25, {kind: "shrub", spread: .95, seed: i, base: .1}); }
   plants.plant("boxes");
   // Lane side north of the court: bronze doors in white panels below the band.

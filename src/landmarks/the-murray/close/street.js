@@ -114,7 +114,8 @@ window.buildTheMurrayStreet = C => {
   for (let i = 0; i < 5; i++) addBox(gGround, m.graniteDark, 2.02, H(2) + (3.85 - H(2)) * (i + 1) / 5 - .6, -23.6 + i * .34, 1.8, 1.2, .36);
   K.drape(gGround, m.pave, [[3, -29.75], [1.0, -29.75]], [[3, -23.6], [1.0, -23.6]], x => Math.max(H(x), 0) + .1, {across: 1});
   K.drape(gGround, m.pave, [[1.0, -29.75], [-6.9, -29.75]], [[1.0, -23.3], [-6.9, -23.3]], x => H(x) + .1, {across: 1});
-  // Service lane below the podium wall.
+  // Service lane below the podium wall, closed at its upper end by the raised pavement.
+  K.wall(gGround, m.wallPlain, [[3.05, -23.3], [3.05, -29.9]], 0, x => Math.max(H(x), 0) + .95, .16);
   K.drape(gGround, m.asphaltPlain = road.asphalt({along: "x", tone: 1.05}), [[31, -30], [3.1, -30]], [[31, -23.3], [3.1, -23.3]], x => .012 + .02 * Math.max(0, 27 - x), {across: 2, step: 3});
 
   // Arrival bay cut into the deck at its south-west end.
@@ -146,7 +147,7 @@ window.buildTheMurrayStreet = C => {
     for (const [x, z, h] of [[-42.6, 4.5, 6.2], [-43.8, 11.2, 5.4], [-41.4, -2.6, 5.0], [-44.5, -19.5, 7.2], [-41, -25.4, 6.4], [-52, -15, 7.6]]) plants.broadleaf(x, H(x) + .1, z, h, {kind: "olive", spread: h * .85, base: .3, seed: x});
   }
   // Pinkish refuge at the mouth of the lane, and plain paving towards Three Garden Road.
-  if (viewer) { K.field(gGround, fadePave(), [[41.7, -23], [50, -23], [50, 46], [41.7, 45.1]], .05); K.field(gGround, m.bricks, [[41.8, 45.2], [50, 47.3], [52, 58.6], [45.6, 57.7], [44.8, 52.3]], P); K.wall(gGround, m.kerb, [[45.7, 57.75], [44.85, 52.3], [41.8, 45.2]].reverse(), 0, P, .25); }
+  if (viewer) { K.field(gGround, fadePave(), [[41.55, -32.45], [56, -32.45], [56, 48.9], [41.6, 45.2]], .05); K.field(gGround, m.bricks, [[41.8, 45.2], [50, 47.3], [52, 58.6], [45.6, 57.7], [44.8, 52.3]], P); K.wall(gGround, m.kerb, [[45.7, 57.75], [44.85, 52.3], [41.8, 45.2]].reverse(), 0, P, .25); }
   // White arrow and edge lines in the lane.
   road.line([[34, 46.4], [34, 42.8]], {width: .14}); for (const s of [-1, 1]) road.line([[34 + s * .42, 45.3], [34, 46.6]], {width: .16});
   road.line([[36.7, 53.6], [36.5, 30]], {width: .10}); road.line([[31.2, 38.5], [31.2, 28.2]], {width: .10, dash: 1, gap: 1}); road.line([[36.9, 48], [36.8, 34]], {color: "yellow", width: .1, dash: 1.1, gap: 2.2});

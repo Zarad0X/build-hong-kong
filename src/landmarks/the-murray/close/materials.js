@@ -10,7 +10,7 @@ window.theMurrayMaterials = C => {
     float mH(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
     float mV(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mH(i),mH(i+vec2(1.,0.)),f.x),mix(mH(i+vec2(0.,1.)),mH(i+vec2(1.,1.)),f.x),f.y);}
     // Light left under the deck: it comes in from the lane (x = 28.35) and from the open court (x < 20, z < 26.6).
-    float mUnder(vec3 p){float c=max(p.x-20.,p.z-26.6),l=28.35-p.x;return p.y>3.3||c<0.||l<0.?1.:mix(.10,1.,exp(-.62*min(c,l)));}
+    float mUnder(vec3 p){float c=max(p.x-20.,p.z-26.6),l=28.35-p.x;return p.y>3.3||p.z<11.||c<0.||l<0.?1.:mix(.10,1.,exp(-.62*min(c,l)));}
     float mLine(float d,float w,float fw){return (1.-smoothstep(w*.5,w*.5+fw,abs(d)))*min(1.,w/(fw*.8+w*.4));}`;
   // The window a point belongs to: x along the bay, y above its floor, z out of the face (negative inside).
   // cell.x counts bays, cell.y floors, cell.z faces (0 SE, 1 NW, 2 NE, 3 SW).
@@ -33,7 +33,7 @@ window.theMurrayMaterials = C => {
 
   // ---- The tower: painted precast concrete. Panel joints every half floor, rain streaks below ledges,
   // grime where water stands, and soft daylight shade inside the slanted recesses.
-  m.tower = std(0xcecdca, .84);
+  m.tower = std(0xc9c8c5, .84);
   hk.shader(m.tower, "murray-tower-1", NORMAL + WALL + HOLD + `
     float k=1.,f=mSide(p),a=abs(f<1.5?p.x:p.z);vec2 cell;vec3 q=mBay(p,f,cell);mHand(q,f)
     bool bays=a<(f<1.5?22.61:11.76)&&p.y<85.72;
@@ -70,7 +70,7 @@ window.theMurrayMaterials = C => {
     outgoingLight=mix(c*vec3(.955,.985,1.03),c,smoothstep(.45,.95,k));`, {}, NOISE + BAY + "uniform mat4 hkLocal;");
 
   // ---- The arcade: the same concrete, cast smooth, with a hairline joint at the springing of the arches.
-  m.arch = std(0xcecdca, .84, 0, {side: T.DoubleSide});
+  m.arch = std(0xc9c8c5, .84, 0, {side: T.DoubleSide});
   hk.shader(m.arch, "murray-arch-1", NORMAL + WALL + HOLD + `
     float k=.95+.09*mV(w*vec2(.21,.27))+.03*(mV(w*1.9)-.5);k*=1.+near*.05*(mH(floor(w*160.))-.5);
     vec2 a=vec2(26.2-abs(p.x),15.35-abs(p.z));float d=min(a.x,a.y);
@@ -225,7 +225,7 @@ window.theMurrayMaterials = C => {
   m.rib = std(0x838484, .9); m.ceiling = std(0x606263, .95);
   for (const [k, x] of [["rib", m.rib], ["ceiling", m.ceiling]]) hk.shader(x, "murray-" + k, NORMAL + HOLD + "outgoingLight=diffuseColor.rgb*min(lum,.9)*(n.y<-.5?1.05:.62);", {}, "uniform mat4 hkLocal;");
   m.room = std(0x3a332b, .9); m.ceilingWarm = std(0x6b563f, .8, 0, {emissive: 0x3a2412, emissiveIntensity: .35});
-  m.timberWall = std(0x5a3f2a, .6);
+  m.timberWall = std(0x54402f, .65);
   hk.shader(m.timberWall, "murray-timber", HOLD + `float u=hkPos.x+hkPos.z,b=fract(u/.14);outgoingLight=diffuseColor.rgb*lum*(.55+.5*smoothstep(.0,.25,b)*smoothstep(1.,.8,b))*(.85+.3*mV(vec2(u*7.,hkPos.y*.8)));`, {}, NOISE);
   m.white = m.arch; m.whitePanel = m.arch; m.whiteWarm = m.wallPlain;
 
@@ -237,7 +237,7 @@ window.theMurrayMaterials = C => {
   hk.shader(m.curtain, "murray-curtain", HOLD + `float u=hkPos.x+hkPos.z;outgoingLight=diffuseColor.rgb*lum*(.62+.42*(.5+.5*sin(u*38.+sin(hkPos.y*1.1+u)*.6)));`);
   m.shelfWarm = std(0x8a6238, .8, 0, {emissive: 0xc07a34, emissiveIntensity: .42});
   m.lampWarm = std(0xffe2b8, .5, 0, {emissive: 0xffb765, emissiveIntensity: .85});
-  m.linen = std(0xd9d2c4, .85, 0, {side: T.DoubleSide}); m.rattan = std(0x6e543a, .8); m.fabric = std(0x8d9296, .9); m.fabricBlue = std(0x1d5470, .85);
+  m.linen = std(0xd9d2c4, .85, 0, {side: T.DoubleSide}); m.canvas = std(0xb5aa97, .9, 0, {side: T.DoubleSide}); m.rattan = std(0x6e543a, .8); m.fabric = std(0x8d9296, .9); m.fabricBlue = std(0x1d5470, .85);
   // Greys that stand in open shade keep their own hue instead of taking on the blue of the sky.
   const grey = C.grey = (x, k = 1) => hk.shader(x, "murray-grey-" + k, HOLD + `outgoingLight=mix(diffuseColor.rgb*lum*${k.toFixed(2)},outgoingLight,.12);`);
   grey(m.steel); grey(m.innerBack, .5); grey(m.room, .8); grey(m.lobbyDark); grey(m.linen); grey(m.rattan); grey(m.fabric); grey(m.soil); grey(m.hedgeCore); grey(m.carpet, .8); grey(m.lobbyFloor);

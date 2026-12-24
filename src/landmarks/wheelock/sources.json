@@ -1,0 +1,69 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "銀肋及機房",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_Wheelock_House.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "入口扶梯",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_Wheelock_House_Enterance.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "銀行街角",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_tram_169_tour_view_%E4%B8%AD%E7%92%B0_Central_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_Wheelock_House_Pedder_Street_Landmark_August_2020_SS2_01.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "站牌與銀行",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_Central_Pedder_Street_Wheelock_House_Citibank.JPG",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "外牆",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_Tram_tour_view_July_2020_SS2_1301_12.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "樓層資料",
+   "url": "https://www.luxstate.com/hk-commercial/hong-kong/central/wheelock-house",
+   "kind": "page"
+  },
+  {
+   "label": "街道",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_12_Pedder_Street_Pedder_Building_n_Wheelock_House_facades_October_2020_SS2.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "地塊",
+   "url": "https://www.openstreetmap.org/way/112685825",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [
+  {
+   "url_template": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/{z}/{x}/{y}.png",
+   "zoom": 19
+  }
+ ],
+ "reference_urls": [
+  "https://www.openstreetmap.org/way/233137283",
+  "https://www.openstreetmap.org/way/233135905",
+  "https://www.openstreetmap.org/way/233137287",
+  "https://www.openstreetmap.org/way/929729630",
+  "https://www.openstreetmap.org/way/1270638648",
+  "https://www.openstreetmap.org/node/4359039664",
+  "https://www.openstreetmap.org/node/5706802491",
+  "https://www.openstreetmap.org/node/7925365721",
+  "https://www.openstreetmap.org/node/469604875",
+  "https://commons.wikimedia.org/wiki/File:2502_CTB_15C_31-03-2025.jpg",
+  "https://commons.wikimedia.org/wiki/File:HK_tram_tour_view_July_2019_IX2_22.jpg",
+  "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%95%A2%E6%89%93%E8%A1%97_Pedder_Street_taxi_stand_visitor_queue_Wheelock_House_Bank_of_Communications_October_2021_SS2_01.jpg",
+  "https://commons.wikimedia.org/wiki/File:HK_Central_Pedder_Street_Wheelock_House_Citibank.JPG",
+  "https://commons.wikimedia.org/wiki/File:HK_Central_Pedder_Street_Crosswalk_LV_Citibank_Bus_Taxi.JPG",
+  "https://www.citybus.com.hk/routes/routeinfo.aspx?company=7&intLangID=2&route=15C&routenumber=15&routetype=D&searchtype=1",
+  "https://www.citybus.com.hk/routes/routeinfo.aspx?company=7&intLangID=3&route=15&routenumber=15&routetype=M&searchtype=1"
+ ]
+}

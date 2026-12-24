@@ -160,7 +160,3 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
-
-## 山頂纜車中環總站
-
-[山頂纜車中環總站](https://zarad0x.github.io/build-hong-kong/?building=peak-tram)重現花園道 33 號 1888 年通車、2022 年經 AGC Design 與奧雅納升級擴建的中環總站、第六代「纜車綠」雙卡纜車、山坡高架路軌及上蓋 1983 年關吳黃設計的聖約翰大廈。[無限之眼雕塑](https://zarad0x.github.io/build-hong-kong/?building=peak-tram&view=eye)與[花園道入口廣場](https://zarad0x.github.io/build-hong-kong/?building=peak-tram&view=plaza)呈現李林迪 10 米鑄青銅雕塑《無限之眼》水池與深灰花崗岩門廊；[第六代山頂纜車](https://zarad0x.github.io/build-hong-kong/?building=peak-tram&view=tram)、[登車月台與天幕](https://zarad0x.github.io/build-hong-kong/?building=peak-tram&view=platform)及[螺旋天幕通道](https://zarad0x.github.io/build-hong-kong/?building=peak-tram&view=travelator)涵蓋自動行人道、懸挑白鋁月台與攀坡軌道。《無限之眼》雕塑、第六代纜車弧殼與全景天窗弧頂、月台懸挑白鋁天幕及聖約翰大廈轉角窗鋁板模組（共 96 件實例）由 Blender 製作，近看地圖和單體均可見到。聖約翰大廈辦公室隔間與地下展廳僅建至入口可見深度。見[製作筆記](../studio/landmarks/peak-tram.md)。

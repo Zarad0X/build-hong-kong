@@ -5183,65 +5183,6 @@
     "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856797/457692.png",
     "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856797/457693.png"
    ]
-  },
-  {
-   "id": "peak-tram",
-   "name_zh": "山頂纜車中環總站",
-   "name_en": "Peak Tram Central Terminus",
-   "status": "draft",
-   "longitude": 114.15889,
-   "latitude": 22.2774,
-   "model_heading_degrees": 317,
-   "sources": [
-    {
-     "label": "山頂纜車官方介紹與第六代升級",
-     "url": "https://www.thepeak.com.hk/en/experience/the-peak-tram",
-     "kind": "page"
-    },
-    {
-     "label": "李林迪《無限之眼》官方製作檔案（UAP）",
-     "url": "https://www.uapcompany.com/projects/eye-of-infinity",
-     "kind": "page"
-    },
-    {
-     "label": "奧雅納中環總站翻新與軌道工程",
-     "url": "https://www.arup.com/projects/the-peak-tram-upgrade-project/",
-     "kind": "page"
-    },
-    {
-     "label": "聖約翰大廈與中環總站 OSM 輪廓",
-     "url": "https://www.openstreetmap.org/way/179091496",
-     "kind": "map"
-    },
-    {
-     "label": "擴建月台與纜車路軌 OSM 輪廓",
-     "url": "https://www.openstreetmap.org/way/1046739314",
-     "kind": "map"
-    },
-    {
-     "label": "地政總署正射航拍與數碼地圖",
-     "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
-     "kind": "map"
-    },
-    {
-     "label": "維基共享中環總站與第六代纜車實景",
-     "url": "https://commons.wikimedia.org/wiki/Category:Garden_Road_(Peak_Tram)",
-     "kind": "photo_or_gallery"
-    }
-   ],
-   "tile_recipes": [],
-   "reference_urls": [
-    "https://commons.wikimedia.org/wiki/File:Peak_Tram_Central_Terminus_202610.jpg",
-    "https://commons.wikimedia.org/wiki/File:Peak_Tram_Central_Terminus_27-08-2022(2).jpg",
-    "https://commons.wikimedia.org/wiki/File:Peak_Tram_Central_Terminus_27-08-2022.jpg",
-    "https://commons.wikimedia.org/wiki/File:Central_Terminus_03-03-2023.jpg",
-    "https://commons.wikimedia.org/wiki/File:Peak_Tram_Central_Terminus_roof_27-08-2022.jpg",
-    "https://commons.wikimedia.org/wiki/File:Peak_Tram_Central_Terminus_alighting_platform_27-08-2022.jpg",
-    "https://commons.wikimedia.org/wiki/File:20251024_Peak_Tram_at_Central_Terminus.jpg",
-    "https://commons.wikimedia.org/wiki/File:Peak_Tram(Green_light)_27-08-2022(2).jpg",
-    "https://commons.wikimedia.org/wiki/File:St._John%27s_Building_2009.jpg",
-    "https://commons.wikimedia.org/wiki/File:HK_StJohnsBuilding.jpg"
-   ]
   }
  ]
 }

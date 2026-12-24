@@ -48,62 +48,39 @@ window.langhamPlaceDetails=(kit,S)=>{
     roof.add(rm);
   }
 
-  // (B) lpHappyMan x 1: Larry Bell's ~12.8 m asymmetrical bronze sculpture 'Happy Man' + 3 visible dark pebble benches (02.jpg, 19.jpg, 20.jpg, 21.jpg!)
+  // (B) lpHappyMan x 1: Larry Bell's ~12.8 m asymmetrical bronze sculpture 'Happy Man' + 3 visible dark pebble benches
   if(window.lpHappyMan){
     const hm=new T.Mesh(window.lpHappyMan(T),bronzeSculpt);
-    hm.position.set(-40.20,0.0,78.60);
+    hm.position.set(-41.4,0.0,78.2);
     hm.rotation.y=-Math.PI/4+0.10;
     base.add(hm);
-    hk.contact(ground,-40.20,0.03,78.60,8.2,5.2,0.56);
+    hk.contact(ground,-41.0,0.03,79.6,7.4,6.0,0.42);
   }
-  // 3 smooth glossy dark charcoal-basalt pebble benches right beside Happy Man's left foot in FULL VIEW of argyle camera (02.jpg!)
-  const pebbleMat=mat(0x202226,.22,.22);
-  hk.satin(pebbleMat,0.28);
-  for(const [bx,bz,rx,ry,rz,ang] of [
-    [-42.7,76.0,0.68,0.40,0.54,0.4],
-    [-43.5,77.6,0.64,0.38,0.50,-0.4],
-    [-41.9,77.9,0.58,0.36,0.46,0.8]
-  ]){
-    oval(ground,pebbleMat,bx,ry*0.76,bz,rx,ry,rz,ang);
-    hk.contact(ground,bx,0.025,bz,rx*2.3,rz*2.3,0.46);
-  }
-
-  // Argyle St recessed entrance dark mullions, 12 glowing warm porch downlights & left shimmering crystal-rod curtain (19.jpg, 21.jpg!)
+  // Entrance: dark posts, small lamps let into the black ceiling, the curtain of rods on the left (2019-07).
   for(const u of [-7.5,-3.9,3.9,7.5]){
     const ex=-31.8+u*0.7071, ez=72.0+u*0.7071;
     box(base,darkMetal,ex,11.6,ez,0.14,8.8,0.32,-Math.PI/4);
   }
-  // 12 crisp glowing warm circular recessed porch ceiling downlights (21.jpg top!)
   for(const u of [-5.2,-2.6,0.0,2.6,5.2]){
-    for(const depth of [0.2,2.6]){
+    for(const depth of [-3.4,-0.6,2.2]){
       const lx=-35.8+u*0.7071+depth*0.7071, lz=76.0+u*0.7071-depth*0.7071;
-      tube(base,uplightGlow,lx,15.62,lz,0.26,0.06,0.26,10);
+      tube(base,uplightGlow,lx,23.37,lz,0.17,0.05,0.17,10);
     }
   }
   for(const u of [-2.4,0.0,2.4]){
     const px=-33.2+u*0.7071, pz=73.4+u*0.7071;
     tube(base,uplightGlow,px,4.28,pz,0.22,0.06,0.22,10);
   }
-  // Left flagship shimmering vertical silver-champagne metallic crystal-rod curtain cornice (19.jpg, 21.jpg left!)
-  const prismTex=hk.canvas(512,128,(c,W,H)=>{
-    const r=hk.rng(200499);
-    c.fillStyle="#2c2b2a"; c.fillRect(0,0,W,H);
-    for(let x=0;x<W;x+=3){
-      const k=Math.round(165+r()*90);
-      c.fillStyle=`rgb(${k},${k-2},${k-6})`;
-      c.fillRect(x,4+r()*18,2.2,H-8-r()*24);
-    }
-    c.fillStyle="#d8d6d0"; c.fillRect(0,0,W,4); c.fillRect(0,H-4,W,4);
-  });
-  const prismMat=new T.MeshStandardMaterial({color:0xffffff,map:prismTex,roughness:0.20,metalness:0.78});
-  hk.satin(prismMat,0.52);
-  box(base,prismMat,-40.0,5.80,70.3,6.9,2.25,1.15,-Math.PI/4);
-
-  // (C) lpMallVault x 1: Sweeping barrel-vault silver roof canopy with screened louvered skylight bays
-  if(window.lpMallVault){
-    const vault=new T.Mesh(window.lpMallVault(T),mallVaultMat);
-    vault.position.set(-23.50,66.8,-18.0);
-    roof.add(vault);
+  // Left flagship shimmering vertical silver-champagne metallic crystal-rod curtain cornice
+  {
+    const steel=mat(0xc3c3c0,.3,.55),q=new T.Object3D(),list=[],rr=hk.rng(200499),c=Math.SQRT1_2;
+    box(base,mat(0xa8a49c,.6,.2),-40.0,5.70,70.3,6.7,2.3,1.0,-Math.PI/4);
+    // Rods of uneven length hang in front of the pale box and turn both corners (2019-07).
+    const rod=(u,d,ry)=>{const h=1.5+rr()*.9;q.position.set(-40.0+u*c-d*c,5.75+(rr()-.5)*.5,70.3+u*c+d*c);q.rotation.set(0,ry,0);q.scale.set(.035+rr()*.03,h,.03+rr()*.05);q.updateMatrix();list.push(q.matrix.clone());};
+    for(let u=-3.5;u<3.5;u+=.062) rod(u,.58+rr()*.14,-Math.PI/4+rr());
+    for(const s of [-1,1]) for(let d=-.6;d<.6;d+=.062) rod(s*(3.5+rr()*.12),d,-Math.PI/4+rr());
+    const m=new T.InstancedMesh(new T.BoxGeometry(1,1,1),steel,list.length),k=new T.Color();
+    list.forEach((o,n)=>{m.setMatrixAt(n,o);const v=.55+rr()*.65;m.setColorAt(n,k.setRGB(v,v*.97,v*.92));});m.computeBoundingBox();m.computeBoundingSphere();base.add(m);
   }
 
   // (D) lpCordisCanopy x 1: Bold solid-rimmed halo oval wing canopy, thick V-struts & OPAQUE ribbed metal SW turret dome
@@ -124,7 +101,7 @@ window.langhamPlaceDetails=(kit,S)=>{
     roof.add(rm);
   }
 
-  // (E) lpSkybridgeRib x 28 (14 slim white aluminum portal mullions per STAGGERED bridge! 16.jpg, 17.jpg!)
+  // (E) lpSkybridgeRib x 28
   if(window.lpSkybridgeRib){
     const ribGeo=window.lpSkybridgeRib(T);
     const ribMatrices=[], dummy=new T.Object3D();
@@ -152,7 +129,7 @@ window.langhamPlaceDetails=(kit,S)=>{
     m1.scale.set(1.14,1.14,1.35);
     base.add(m1);
   }
-  // Subtle smoked dark-gold vertical restaurant banners ('八月花 / JASMINE') glowing softly behind near-black Argyle glass (25_argyle_2021_08.jpg!)
+  // Subtle smoked dark-gold vertical restaurant banners ('八月花 / JASMINE') glowing softly behind near-black Argyle glass
   for(const uOff of [-5.8,5.8]){
     const bx=-32.02+uOff*0.7071, bz=72.22+uOff*0.7071;
     signPlane(base,1.10,2.75,bx,12.75,bz,-Math.PI/4,(ctx,W,H)=>{
@@ -235,14 +212,14 @@ window.langhamPlaceDetails=(kit,S)=>{
     gGeo.setIndex(gIdx);
     gGeo.computeBoundingBox(); gGeo.computeBoundingSphere();
     base.add(new T.Mesh(gGeo,railGlass));
-    // Lower-left retaining wall footpath glass balustrade (visible left of 27_garden_2026_a.jpg!)
+    // Lower-left retaining wall footpath glass balustrade
     box(base,railGlass,33.3,0.62,-69.2,0.06,1.10,5.2);
     box(base,officeColumn,33.3,1.18,-69.2,0.06,0.06,5.2);
     for(const gz of [-71.6,-69.9,-68.2,-66.7]) tube(base,officeColumn,33.3,0.62,gz,0.032,1.12,0.032,6);
   }
 
   // =========================================================================
-  // 1B. CORDIS SOUTH GARDEN CLOSE-UP DETAILS (24_open_space_2013.jpg, 27, 29, 32!)
+  // 1B. CORDIS SOUTH GARDEN CLOSE-UP DETAILS
   //     Wooden playground structure, timber benches, warm bollards, silver railing, red HK street sign & porte-cochère cars!
   // =========================================================================
   {
@@ -250,7 +227,7 @@ window.langhamPlaceDetails=(kit,S)=>{
     const gazeboRoof=mat(0xd8ccb8,.78,.02);
     const slideMat=mat(0xb86246,.38,.12);
     const bollardGlow=mat(0xffe6b0,.25,0,{emissive:0xffb84d,emissiveIntensity:0.95});
-    // (a) Wooden Multi-Tower Children's Playground Structure on turquoise deck (y=4.74 m, 24_open_space_2013.jpg!)
+    // (a) Wooden Multi-Tower Children's Playground Structure on turquoise deck
     const py=4.74;
     // Gazebo tower (east)
     for(const [dx,dz] of [[-0.9,-0.9],[0.9,-0.9],[-0.9,0.9],[0.9,0.9]]){
@@ -271,7 +248,7 @@ window.langhamPlaceDetails=(kit,S)=>{
     }
     box(base,timberMat,28.8,py+1.25,-50.5,1.65,0.14,1.65);
     beam(base,slideMat,[29.5,py+1.22,-50.5],[31.2,py+0.12,-51.4],0.68,0.16);
-    // Two playful white palm-leaf shade posts beside playground structure (24_open_space_2013.jpg!)
+    // Two playful white palm-leaf shade posts beside playground structure
     for(const [sx,sz] of [[25.8,-48.2],[28.4,-48.6]]){
       tube(base,cordisWhite,sx,py+1.35,sz,0.07,2.70,0.07,8);
       for(let a=0;a<5;a++){
@@ -279,7 +256,7 @@ window.langhamPlaceDetails=(kit,S)=>{
         beam(base,cordisWhite,[sx,py+2.68,sz],[sx+Math.cos(ang)*0.85,py+2.48,sz+Math.sin(ang)*0.85],0.22,0.05);
       }
     }
-    // (b) 6 Timber-Slat & Dark-Steel Park Benches along lawn & upper terrace (27 & 32_garden_2022_29.jpg!)
+    // (b) 6 Timber-Slat & Dark-Steel Park Benches along lawn & upper terrace
     for(const [bx,by,bz,ry] of [
       [25.8,0.09,-69.8, 0.0],
       [26.0,0.09,-73.2, 0.0],
@@ -295,7 +272,7 @@ window.langhamPlaceDetails=(kit,S)=>{
       box(gB,timberMat,-0.22,0.74,0,0.07,0.42,1.82);
       ground.add(gB);
     }
-    // (c) 12 Warm Glowing Low Garden Bollard Lamps (27_garden_2026_a.jpg & 32_garden_2022_29.jpg!)
+    // (c) 12 Warm Glowing Low Garden Bollard Lamps
     for(const [lx,ly,lz] of [
       [24.9,0.09,-58.6],[24.9,0.09,-62.4],[24.9,0.09,-66.2],[25.6,0.09,-71.4],
       [21.2,0.09,-75.6],[26.8,0.09,-75.6],[29.5,0.09,-75.6],[32.8,0.09,-68.5],
@@ -305,10 +282,7 @@ window.langhamPlaceDetails=(kit,S)=>{
       tube(ground,bollardGlow,lx,ly+0.68,lz,0.068,0.16,0.068,8);
       tube(ground,darkMetal,lx,ly+0.78,lz,0.085,0.05,0.085,8);
     }
-    // (d) Shanghai St Low Silver Metal Park Railing & Iconic Red HK Directional Street Sign (29_garden_2022_25.jpg!)
-    for(let z=-91.5;z<=-57.0;z+=2.4) tube(ground,cordisSilver,18.05,0.44,z,0.025,0.88,0.025,6);
-    box(ground,cordisSilver,18.05,0.84,-74.25,0.04,0.04,34.8);
-    box(ground,cordisSilver,18.05,0.46,-74.25,0.03,0.03,34.8);
+    // (d) Shanghai St Low Silver Metal Park Railing & Iconic Red HK Directional Street Sign
     tube(ground,darkMetal,17.35,1.42,-67.8,0.045,2.84,0.045,8);
     signPlane(ground,1.25,0.44,17.35,2.52,-67.18,Math.PI/2,(ctx,W,H)=>{
       ctx.fillStyle="#b8243c"; ctx.fillRect(0,0,W,H);
@@ -322,15 +296,6 @@ window.langhamPlaceDetails=(kit,S)=>{
       ctx.font="700 56px 'Liberation Sans', sans-serif"; ctx.textAlign="right";
       ctx.fillText("→",W-20,H*0.28); ctx.fillText("→",W-20,H*0.78);
     },512,184,0.12,true);
-    // (e) Two sleek dark sedans parked inside the warm-lit Cordis porte-cochère (27_garden_2026_a.jpg!)
-    const carBody=metal(0x16191e,.22), carGlass=metal(0x1a2630,.12);
-    for(const [cx,cz] of [[23.2,-49.6],[29.6,-48.8]]){
-      box(ground,carBody,cx,0.52,cz,4.55,0.68,1.82);
-      box(ground,carGlass,cx-0.18,1.06,cz,2.35,0.48,1.58);
-      for(const [wx,wz] of [[-1.35,-0.88],[1.35,-0.88],[-1.35,0.88],[1.35,0.88]]){
-        tube(ground,darkMetal,cx+wx,0.34,cz+wz,0.34,0.22,0.34,10);
-      }
-    }
   }
 
   // =========================================================================
@@ -339,75 +304,26 @@ window.langhamPlaceDetails=(kit,S)=>{
   //     ZERO adjacent duplicate bays, ZERO invented brand names (verified LANGHAM BEAUTY / LANGHAM PLACE only!)
   // =========================================================================
   {
-    const shopOrder=[0,1,2,3,4,5,6,7,2,5,0,4,7,1]; // 14 bays — ZERO adjacent or nearby repeats!
-    const shopMats=[];
-    const buildBackMat=(idx)=>{
-      const map=hk.canvas(512,384,(c,W,H)=>{
-        if(idx===0){ // Bright cream LANGHAM BEAUTY cosmetics wall
-          const g=c.createLinearGradient(0,0,0,H); g.addColorStop(0,"#f4ebe0"); g.addColorStop(1,"#dfd1be");
-          c.fillStyle=g; c.fillRect(0,0,W,H);
-          c.fillStyle="#2c2420"; c.fillRect(28,36,W-56,H*0.18);
-          c.fillStyle="#f6ead6"; c.font="600 34px 'Liberation Sans', sans-serif"; c.textAlign="center"; c.textBaseline="middle";
-          c.fillText("LANGHAM BEAUTY",W/2,36+H*0.09);
-          for(let i=0;i<3;i++){
-            c.fillStyle="#fff8ee"; c.fillRect(36+i*152,130,132,200);
-            c.strokeStyle="#c4a984"; c.lineWidth=4; c.strokeRect(36+i*152,130,132,200);
-          }
-        }else if(idx===1){ // Warm dark walnut & champagne fashion boutique
-          c.fillStyle="#3a281d"; c.fillRect(0,0,W,H);
-          for(let x=0;x<W;x+=28){ c.fillStyle="rgba(22,14,10,0.24)"; c.fillRect(x,0,4,H); }
-          c.fillStyle="#ecdcc4"; c.fillRect(46,56,164,250);
-          c.fillStyle="#d4b892"; c.fillRect(268,48,196,268);
-          c.fillStyle="#4c382a"; c.fillRect(282,64,168,236);
-          c.fillStyle="#ffdfb0"; c.fillRect(298,82,136,160);
-        }else if(idx===2){ // Bright illuminated marble mall entrance vestibule (LANGHAM PLACE)
-          const g=c.createLinearGradient(0,0,0,H); g.addColorStop(0,"#2a2420"); g.addColorStop(0.22,"#f2d5a4"); g.addColorStop(1,"#c8ae86");
-          c.fillStyle=g; c.fillRect(0,0,W,H);
-          c.fillStyle="#fff6e0"; c.fillRect(92,58,W-184,H-82);
-          c.fillStyle="#24201c"; c.fillRect(116,24,W-232,42);
-          c.fillStyle="#f2e4c8"; c.font="600 26px 'Liberation Sans', sans-serif"; c.textAlign="center"; c.textBaseline="middle";
-          c.fillText("LANGHAM PLACE",W/2,45);
-        }else if(idx===3){ // Dark charcoal & champagne-gold jewellery vitrine wall
-          c.fillStyle="#1a1c20"; c.fillRect(0,0,W,H);
-          for(let x=12;x<W;x+=16){ c.fillStyle="rgba(180,152,102,0.16)"; c.fillRect(x,20,3,H-40); }
-          c.fillStyle="#26282e"; c.fillRect(58,64,158,244); c.fillRect(296,64,158,244);
-          c.strokeStyle="#cfa968"; c.lineWidth=6; c.strokeRect(58,64,158,244); c.strokeRect(296,64,158,244);
-          c.fillStyle="#fff0d2"; c.fillRect(88,120,98,118); c.fillRect(326,120,98,118);
-        }else if(idx===4){ // Minimalist warm terracotta & oak café / lifestyle interior
-          c.fillStyle="#b87654"; c.fillRect(0,0,W,H);
-          c.fillStyle="#e8d8c2"; c.fillRect(0,H*0.56,W,H*0.44);
-          for(let x=24;x<W;x+=20){ c.fillStyle="#8a563a"; c.fillRect(x,28,8,H*0.48); }
-          c.fillStyle="#fff4dc"; c.beginPath(); c.arc(140,120,34,0,Math.PI*2); c.arc(372,120,34,0,Math.PI*2); c.fill();
-        }else if(idx===5){ // Cool architectural concrete & linear LED sportswear display wall
-          c.fillStyle="#4e545c"; c.fillRect(0,0,W,H);
-          c.fillStyle="#d8e6f2"; c.fillRect(30,32,W-60,12);
-          for(let r=0;r<4;r++){
-            c.fillStyle="#22262c"; c.fillRect(42,96+r*62,W-84,8);
-            for(let k=0;k<5;k++){
-              c.fillStyle=(r+k)%2===0?"#e4e8ec":"#c45646";
-              c.fillRect(62+k*82,70+r*62,54,24);
-            }
-          }
-        }else if(idx===6){ // Deep emerald-teal & brass apothecary / optical wall
-          c.fillStyle="#1f3b3c"; c.fillRect(0,0,W,H);
-          c.strokeStyle="#c6a264"; c.lineWidth=6;
-          for(const ax of [128,384]){
-            c.fillStyle="#f4e6cc";
-            c.beginPath(); c.arc(ax,124,78,Math.PI,0); c.lineTo(ax+78,318); c.lineTo(ax-78,318); c.closePath(); c.fill(); c.stroke();
-          }
-        }else{ // Warm gallery limestone & bold red-ochre geometric artwork interior
-          c.fillStyle="#ddd4c6"; c.fillRect(0,0,W,H);
-          c.fillStyle="#9c3234"; c.fillRect(46,48,180,264);
-          c.fillStyle="#28384a"; c.fillRect(268,66,198,148);
-          c.fillStyle="#e4b862"; c.beginPath(); c.arc(367,264,46,0,Math.PI*2); c.fill();
-        }
-      });
-      return new T.MeshStandardMaterial({
-        color:0xffffff, map, roughness:0.52, metalness:0.06,
-        emissive:idx===5?0xdceaff:0xffe0aa, emissiveMap:map, emissiveIntensity:0.50
-      });
-    };
-    for(let i=0;i<8;i++) shopMats.push(buildBackMat(i));
+    const shopOrder=[0,1,3,5,2,6,4,7,1,5,0,6,3,4],shopMats=[],WALL=["#d8cbb8","#4a382c","#cdb48c","#34363b","#a9805f","#5b6066","#33504e","#c8bfb1"];
+    // Back walls painted as shelving, rails and lit niches with stock on them; no names, no readable packaging.
+    const paintWall=(bay,kind)=>hk.canvas(640,400,(c,W,H)=>{
+      const r=hk.rng(9100+bay*37),tone=(l,k=18)=>`hsl(${[24,32,205,350,140,48][r()*6|0]},${r()*k+4|0}%,${l+r()*16|0}%)`;
+      c.fillStyle=WALL[kind];c.fillRect(0,0,W,H);const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(255,236,200,.34)");g.addColorStop(.35,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.36)");c.fillStyle=g;c.fillRect(0,0,W,H);
+      const units=3+(bay%3);
+      for(let u=0;u<units;u++){const x=18+u*(W-36)/units,w=(W-36)/units-14,style=(kind+u+(bay>>1))%4;
+        c.fillStyle="rgba(20,16,12,.35)";c.fillRect(x-3,44,w+6,H-70);
+        if(style===0||style===2){const rows=style?4:6;for(let k=0;k<rows;k++){const y=54+k*(H-90)/rows,h=(H-90)/rows-8;const l=c.createLinearGradient(0,y,0,y+h);l.addColorStop(0,"rgba(255,234,196,.75)");l.addColorStop(1,"rgba(140,112,82,.45)");c.fillStyle=l;c.fillRect(x,y,w,h);
+            for(let q=x+4;q<x+w-8;){const b=(style?15:7)+r()*(style?16:9),t=h*(.38+r()*.44);c.fillStyle=tone(style?30:44,34);c.fillRect(q,y+h-t,b,t);c.fillStyle="rgba(255,255,255,.22)";c.fillRect(q,y+h-t,b*.28,t);q+=b+2+r()*5;}
+            c.fillStyle="rgba(28,20,14,.8)";c.fillRect(x-2,y+h,w+4,5);}}
+        else if(style===1){for(const y of [92,232]){c.fillStyle="#b9ab95";c.fillRect(x,y,w,4);for(let q=x+4;q<x+w-9;q+=8+r()*7){const t=78+r()*34,b=8+r()*7;c.fillStyle=tone(24+r()*34,24);c.beginPath();c.moveTo(q,y+12);c.lineTo(q+b/2,y+4);c.lineTo(q+b,y+12);c.lineTo(q+b+2,y+t);c.lineTo(q-2,y+t);c.fill();}}}
+        else{c.fillStyle="#efdcb8";c.fillRect(x+w*.1,60,w*.8,H-150);c.fillStyle="rgba(80,60,44,.55)";c.fillRect(x+w*.1,60,w*.8,5);c.fillRect(x+w*.24,150,w*.52,90);c.fillStyle="rgba(255,248,230,.7)";c.fillRect(x+w*.27,154,w*.46,82);c.fillStyle="#5a4635";c.fillRect(x+w*.05,H-86,w*.9,50);}
+      }
+      for(let k=0;k<9;k++){const x=40+k*70,a=c.createRadialGradient(x,26,0,x,60,70);a.addColorStop(0,"rgba(255,244,214,.75)");a.addColorStop(1,"rgba(255,240,205,0)");c.fillStyle=a;c.fillRect(x-70,0,140,140);}
+    });
+    const wallMat=(bay,kind)=>{const map=paintWall(bay,kind);return new T.MeshStandardMaterial({map,roughness:.7,emissive:0xffe2b4,emissiveMap:map,emissiveIntensity:.30});};
+    for(let i=0;i<14;i++) shopMats.push(wallMat(i,shopOrder[i]));
+    // The shops round the tower's foot show the same kind of stocked walls.
+    {const map=paintWall(2,3),old=S.warmShopGlow;map.wrapS=map.wrapT=T.RepeatWrapping;old.map=map;if(old.emissiveMap)old.emissiveMap=map;old.needsUpdate=true;}
     const sideWalls=[mat(0xd8ccb8,.75,.04),mat(0x3a2c24,.72,.04),mat(0x282b30,.68,.06),mat(0x263e3c,.72,.04),mat(0x5c6066,.74,.05)];
     const brassProp=metal(0xc8a464,.26);
     const oakProp=mat(0xa88258,.72,.04);
@@ -425,13 +341,13 @@ window.langhamPlaceDetails=(kit,S)=>{
       const backRot=sideSign>0?Math.PI/2:-Math.PI/2;
       for(let b=0;b<14;b++){
         const zc=-52.5+b*7.0;
-        const arch=shopOrder[(b+(sideSign<0?3:0))%shopOrder.length];
+        const bay=(b+(sideSign<0?5:0))%14,arch=shopOrder[bay];
         const swMat=sideWalls[arch%sideWalls.length];
         // Physical recessed floor, backwall mural, left/right 3D return walls & ceiling recessed spotlights!
         box(base,shopFloors[arch%shopFloors.length],xMid,0.08,zc,depth,0.16,6.50);
         box(base,swMat,xMid,2.15,zc-3.22,depth,4.15,0.14);
         box(base,swMat,xMid,2.15,zc+3.22,depth,4.15,0.14);
-        const bm=new T.Mesh(new T.PlaneGeometry(6.36,4.05),shopMats[arch]);
+        const bm=new T.Mesh(new T.PlaneGeometry(6.36,4.05),shopMats[bay]);
         bm.position.set(xBack+sideSign*0.04,2.16,zc); bm.rotation.y=backRot; base.add(bm);
         // 3 physical recessed warm ceiling spotlights inside every alcove
         for(const dz of [-1.9,0.0,1.9]) tube(base,spotMat,xMid+sideSign*0.18,4.24,zc+dz,0.13,0.04,0.13,8);
@@ -493,52 +409,51 @@ window.langhamPlaceDetails=(kit,S)=>{
   }
 
   // =========================================================================
-  // 2. RICH GRAND ATRIUM INTERIOR (13.jpg, 10.jpg, 11.jpg):
+  // 2. RICH GRAND ATRIUM INTERIOR:
   //    Dense white tubular 3D space-trusses, twin Expresscalators, warm Spiral mezzanines,
   //    canted sandstone LED media box & curved dark-blue Office Tower core descending into atrium!
   // =========================================================================
   const whiteSteel=metal(0xe4e8ec,.28);
-  // (a) Dense white tubular 3D space-truss frames flanking BOTH Portland St (-X) & Shanghai St (+X) atrium walls (13.jpg!)
+  // (a) Lattice masts behind the glass of both streets: two chords, zigzag bracing, pale green-white tube (2025-10-11, 2016).
+  const mastTube=metal(0xb9cfc8,.34);
+  const eaveAt=(side,z)=>{const e=side<0?.9:.1,zN=43.4-15.5*e;return S.MALL.roof(e,Math.max(0,(zN-z)/(zN+20.5))).low-.6;};
+  const round=(a,b,r)=>{const d=new T.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]),l=d.length(),m=new T.Mesh(tubeGeo,mastTube);
+    m.scale.set(r,l,r);m.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());masts.push(m);};
+  const tubeGeo=new T.CylinderGeometry(1,1,1,7,1,true),masts=[];
   for(const side of [-1,1]){
-    const xOut=side<0?-36.4:-9.7, xIn=side<0?-33.6:-12.5;
-    for(let iz=0;iz<7;iz++){
-      const z=-3.5+iz*7.4;
-      tube(body,whiteSteel,xOut,45.0,z,0.22,58.0,0.22,8);
-      tube(body,whiteSteel,xIn,45.0,z,0.20,58.0,0.20,8);
-      for(let jy=0;jy<7;jy++){
-        const y0=17.0+jy*8.2, y1=y0+8.2;
-        beam(body,whiteSteel,[xOut,y0,z],[xIn,y0,z],0.16,0.16);
-        beam(body,whiteSteel,[xOut,y0,z],[xIn,y1,z],0.14,0.14);
-        if(iz<6){
-          beam(body,whiteSteel,[xOut,y0,z],[xOut,y0,z+7.4],0.16,0.16);
-          beam(body,whiteSteel,[xIn,y0,z],[xIn,y0,z+7.4],0.15,0.15);
-          beam(body,whiteSteel,[xOut,y0,z],[xOut,y1,z+7.4],0.13,0.13);
-        }
-      }
+    const xo=side<0?-36.3:-9.9,xi=side<0?-34.0:-12.2,zs=side<0?[-5.5,1.5,8.5,15.5,22.5,27.5]:[-9.5,-1,7.5,16,24.5,33,40.5];
+    for(const z of zs){
+      const y0=5.4,y1=eaveAt(side,z),n=Math.round((y1-y0)/3.6);
+      round([xo,y0,z],[xo,y1,z],.21);round([xi,y0,z],[xi,y1,z],.21);
+      for(let k=0;k<n;k++){const a=y0+(y1-y0)*k/n,b=y0+(y1-y0)*(k+1)/n;round(k%2?[xo,a,z]:[xi,a,z],k%2?[xi,b,z]:[xo,b,z],.10);round([xo,b,z],[xi,b,z],.08);}
     }
+    for(let k=0;k+1<zs.length;k++)for(let y=12;y<eaveAt(side,Math.max(zs[k],zs[k+1]))-2;y+=9.5){
+      round([xi,y,zs[k]],[xi,y,zs[k+1]],.13);round([xi,y,zs[k]],[xi,y+9.5,zs[k+1]],.09);}
   }
-  // (b) Curved dark-blue reflective Office Tower core descending into North end of Grand Atrium (13.jpg top-center!)
-  tube(body,officeGlass,-23.0,49.0,42.0,9.5,52.0,9.5,24);
-  // (c) Iconic canted warm-sandstone LED media screen box projecting boldly into atrium (visible through Portland St glass! 13.jpg!)
+  {const m=new T.InstancedMesh(tubeGeo,mastTube,masts.length);masts.forEach((o,i)=>{o.updateMatrix();m.setMatrixAt(i,o.matrix);});m.computeBoundingBox();m.computeBoundingSphere();body.add(m);}
+  // (b) Office tower drum behind the hall
+  tube(body,officeGlass,-23.0,36.0,42.0,9.5,38.0,9.5,24);
+  // (c) Iconic canted warm-sandstone LED media screen box projecting boldly into atrium
   box(body,brazilGranite,-25.5,27.0,28.5,14.0,7.2,6.2,0.28);
   box(body,ledScreenMat,-26.8,27.2,25.2,10.2,4.6,0.24,0.28);
-  // (d) Warm sandy-terracotta 'The Spiral' mezzanine decks, glowing golden strip lights & bold floor numbers (10.jpg, 11.jpg!)
+  // (d) Warm sandy-terracotta 'The Spiral' mezzanine decks, glowing golden strip lights & bold floor numbers
   const spiralPlaster=mat(0xdabca4,.74,.04,{emissive:0x6e4a22,emissiveIntensity:0.28});
   hk.weathered(spiralPlaster,0.8,3.2);
   for(let fl=0;fl<6;fl++){
-    const yy=20.0+fl*8.8;
+    const yy=20.0+fl*8.2;if(fl>4) break;
     // South Spiral deck + warm honey-terracotta plaster parapet + glowing amber underside cove light + bright shopfront
     box(body,cordisTravertine,-23.0,yy,-2.5,23.6,0.55,10.2);
     box(body,spiralPlaster,-23.0,yy+0.95,2.45,23.6,1.45,0.38);
     box(body,uplightGlow,-23.0,yy-0.25,2.20,22.8,0.22,0.55);
     box(body,warmShopGlow,-23.0,yy+2.6,-6.8,21.5,3.8,0.24);
     // North upper mezzanine balconies + glowing commercial bays
+    if(yy>50) continue;
     box(body,cordisTravertine,-23.0,yy,37.0,23.6,0.55,10.5);
     box(body,spiralPlaster,-23.0,yy+0.95,31.9,23.6,1.45,0.38);
     box(body,uplightGlow,-23.0,yy-0.25,32.2,22.8,0.22,0.55);
     box(body,warmShopGlow,-23.0,yy+2.6,41.6,21.5,3.8,0.24);
   }
-  // Colored Spiral floor numerals (10 yellow, 11 blue, 12 grey + green ring accent, facing BOTH South AND Portland St -X! 10.jpg, 11.jpg!)
+  // Colored Spiral floor numerals
   const paintSpiralNums=(ctx,W,H)=>{
     ctx.clearRect(0,0,W,H);
     ctx.strokeStyle="#2fa058"; ctx.lineWidth=20;
@@ -549,12 +464,12 @@ window.langhamPlaceDetails=(kit,S)=>{
     ctx.fillStyle="#dce0e4"; ctx.fillText("12",W*0.76,H*0.34);
   };
   signPlane(body,14.0,5.2,-23.0,49.0,2.65,0,paintSpiralNums,1024,384,0.55);
-  signPlane(body,18.0,6.8,-14.3,46.0,16.0,-Math.PI/2,paintSpiralNums,1024,384,0.58);
+  signPlane(body,18.0,6.8,-20.9,44.0,12.0,-Math.PI/2,paintSpiralNums,1024,384,0.58);
 
-  // (e) Beefy Twin Expresscalators (通天電梯, 13.jpg bottom-center) with dark treads, brushed steel sides & warm golden/cyan rails!
+  // (e) Beefy Twin Expresscalators with dark treads, brushed steel sides & warm golden/cyan rails!
   for(const [x1,x2,yA,zA,yB,zB] of [
     [-26.2,-20.2,16.5,31.0,41.5,1.5],
-    [-25.6,-20.8,42.0, 2.0,66.0,32.5]
+    [-25.6,-20.8,42.0, 2.0,53.0,20.0]
   ]){
     for(const ox of [x1,x2]){
       beam(body,officeColumn,[ox,yA,zA],[ox,yB,zB],1.95,1.45);
@@ -565,25 +480,9 @@ window.langhamPlaceDetails=(kit,S)=>{
   }
 
   // =========================================================================
-  // 3. CURVED GUNMETAL SWAN-NECK REFLECTOR-HOOD UPLIGHT SCONCES ALONG CANTED SANDSTONE LIPS (15.jpg, 16.jpg!)
+  // 3. FLOODLIGHTS ON THE SOUTH WING (the street rows are in street.js)
   // =========================================================================
   const gunmetalHood=metal(0x3a3f46,.36);
-  for(let z=-6;z<=40;z+=2.0){
-    // Portland St curved swan-neck J-arm bracket + wide scoop reflector hood (15.jpg!)
-    beam(base,gunmetalHood,[-38.8,5.42,z],[-39.65,5.32,z],0.09,0.09);
-    beam(base,gunmetalHood,[-39.65,5.32,z],[-40.35,5.78,z],0.09,0.09);
-    beam(base,gunmetalHood,[-40.35,5.78,z],[-40.42,6.22,z],0.09,0.09);
-    box(base,gunmetalHood,-40.32,6.28,z,0.46,0.14,0.58);
-    box(base,uplightGlow,-40.28,6.36,z,0.34,0.08,0.42);
-    // Shanghai St curved swan-neck J-arm bracket + wide scoop reflector hood (skip ONLY low north bridge z=19..25! 16.jpg!)
-    if(z<19.0||z>25.0){
-      beam(base,gunmetalHood,[-8.2,5.42,z],[-7.35,5.32,z],0.09,0.09);
-      beam(base,gunmetalHood,[-7.35,5.32,z],[-6.65,5.78,z],0.09,0.09);
-      beam(base,gunmetalHood,[-6.65,5.78,z],[-6.58,6.22,z],0.09,0.09);
-      box(base,gunmetalHood,-6.68,6.28,z,0.46,0.14,0.58);
-      box(base,uplightGlow,-6.72,6.36,z,0.34,0.08,0.42);
-    }
-  }
   for(let x=-24;x<=-8;x+=3.0){
     beam(base,gunmetalHood,[x,5.2,-92.3],[x,5.4,-92.95],0.09,0.09);
     beam(base,gunmetalHood,[x,5.4,-92.95],[x,6.0,-93.25],0.09,0.09);
@@ -595,23 +494,16 @@ window.langhamPlaceDetails=(kit,S)=>{
   // 4. VERIFIED PERMANENT ARCHITECTURAL SIGNAGE (REMOVED ALL FICTIONAL SIGNS!)
   // =========================================================================
 
-  // 4A. Tightly aligned brushed champagne-silver 'LANGHAM / PLACE' directly under 3D LP monogram (19.jpg, 21.jpg!)
-  nightSigns.push(signPlane(base,6.2,1.85,-32.25,8.65,72.45,-Math.PI/4,(ctx,W,H)=>{
-    ctx.clearRect(0,0,W,H);
-    ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.fillStyle="#14161a";
-    ctx.font="700 116px 'Liberation Sans', sans-serif";
-    ctx.fillText("LANGHAM",W/2+5,H*0.33+5,W*0.94);
-    ctx.font="600 108px 'Liberation Sans', sans-serif";
-    ctx.fillText("PLACE",W/2+5,H*0.74+5,W*0.72);
-    ctx.fillStyle="#e2d8c2";
-    ctx.font="700 116px 'Liberation Sans', sans-serif";
-    ctx.fillText("LANGHAM",W/2,H*0.33,W*0.94);
-    ctx.font="600 108px 'Liberation Sans', sans-serif";
-    ctx.fillText("PLACE",W/2,H*0.74,W*0.72);
-  },1024,320,0.40));
+  // 4A. 'LANGHAM / PLACE' in outlined silver letters under the emblem, PLACE set to the right (2019-07).
+  nightSigns.push(signPlane(base,6.6,2.1,-32.0,8.15,72.7,-Math.PI/4,(ctx,W,H)=>{
+    ctx.clearRect(0,0,W,H);ctx.textBaseline="middle";ctx.lineJoin="round";
+    ctx.font="700 150px 'Helvetica Neue','Liberation Sans',sans-serif";
+    for(const [t,y] of [["LANGHAM",.28],["PLACE",.74]]){ctx.textAlign="right";
+      ctx.lineWidth=16;ctx.strokeStyle="#c9cccd";ctx.strokeText(t,W-22,H*y,W*(t==="PLACE"?.66:.94));
+      ctx.fillStyle="#23272a";ctx.fillText(t,W-22,H*y,W*(t==="PLACE"?.66:.94));}
+  },1024,326,0.40));
 
-  // 4B. Crisp slender dark doorway fascia text proud of recessed doorway transom bar (21.jpg!)
+  // 4B. Crisp slender dark doorway fascia text proud of recessed doorway transom bar
   nightSigns.push(signPlane(base,7.6,0.44,-33.72,4.22,73.92,-Math.PI/4,(ctx,W,H)=>{
     ctx.fillStyle="#191b1f"; ctx.fillRect(0,0,W,H);
     ctx.fillStyle="#ece6d8"; ctx.textAlign="center"; ctx.textBaseline="middle";
@@ -621,20 +513,14 @@ window.langhamPlaceDetails=(kit,S)=>{
     ctx.fillText("LANGHAM PLACE  8 Argyle St",W*0.73,H*0.52,W*0.48);
   },1280,104,0.42,true));
 
-  // 4C. Warm champagne-bronze mall arcade fascia signage on BOTH Shanghai St (+X) AND Portland St (-X) (16.jpg, eye-near 124°/79°/34°!)
-  const paintFascia=txt=>(ctx,W,H)=>{
-    ctx.clearRect(0,0,W,H);
-    ctx.fillStyle="#fff6e6"; ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.font="600 84px 'Liberation Sans', sans-serif";
-    ctx.fillText(txt,W/2,H*0.54,W*0.92);
-  };
-  for(const [sz,txt] of [[-36.0,"LANGHAM PLACE"],[-20.0,"LANGHAM BEAUTY"],[-4.0,"LANGHAM PLACE"],[12.0,"LANGHAM BEAUTY"],[28.0,"LANGHAM PLACE"]]){
-    nightSigns.push(signPlane(base,6.4,0.56,-8.76,4.72,sz,Math.PI/2,paintFascia(txt),1024,128,0.62));
-    nightSigns.push(signPlane(base,6.4,0.56,-37.74,4.72,sz,-Math.PI/2,paintFascia(txt),1024,128,0.62));
-  }
+  // 4C. The one fascia name that can be read on Shanghai Street (2025-11-07).
+  nightSigns.push(signPlane(base,5.2,0.56,-8.74,4.72,7.6,Math.PI/2,(ctx,W,H)=>{
+    ctx.clearRect(0,0,W,H);ctx.fillStyle="#fff6e6";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.font="600 84px 'Helvetica Neue','Liberation Sans',sans-serif";ctx.fillText("LANGHAM BEAUTY",W/2,H*.54,W*.92);
+  },1024,110,0.62));
 
-  // 4D. Cordis, Hong Kong Signage (16.jpg, 17.jpg, 18.jpg, 22.jpg!)
-  //     (1) Bold metallic rooftop 'CORDIS' signage on West (+X) & East (-X) V-strut halo rim (22.jpg!)
+  // 4D. Cordis, Hong Kong Signage
+  //     (1) Bold metallic rooftop 'CORDIS' signage on West (+X) & East (-X) V-strut halo rim
   for(const [sx,ry] of [[38.10,Math.PI/2],[19.35,-Math.PI/2]]){
     nightSigns.push(signPlane(roof,25.5,5.8,sx,CD.yTop+3.4,10.5,ry,(ctx,W,H)=>{
       ctx.clearRect(0,0,W,H);
@@ -645,7 +531,7 @@ window.langhamPlaceDetails=(kit,S)=>{
       ctx.fillText("C O R D I S",W/2,H*0.54,W*0.94);
     },1536,340,0.48));
   }
-  //     (2) Bold dark brushed-metallic 3D 'CORDIS HOTEL' mounted DIRECTLY on BRIGHT champagne-silver panels BELOW dark upper louver (17.jpg!)
+  //     (2) Bold dark brushed-metallic 3D 'CORDIS HOTEL' mounted DIRECTLY on BRIGHT champagne-silver panels BELOW dark upper louver
   nightSigns.push(signPlane(body,22.0,3.6,17.64,32.4,7.5,-Math.PI/2,(ctx,W,H)=>{
     ctx.clearRect(0,0,W,H);
     ctx.textAlign="center"; ctx.textBaseline="middle";
@@ -655,7 +541,7 @@ window.langhamPlaceDetails=(kit,S)=>{
     ctx.fillStyle="#eef0f2"; ctx.fillText("CORDIS HOTEL",W/2,H*0.54,W*0.92);
   },1536,280,0.22));
 
-  //     (3) Authentic dark bronze-black plaque 'CORDIS / HONG KONG / 555 SHANGHAI STREET' on smooth warm travertine pier (16.jpg left!)
+  //     (3) Authentic dark bronze-black plaque 'CORDIS / HONG KONG / 555 SHANGHAI STREET' on smooth warm travertine pier
   nightSigns.push(signPlane(base,1.72,1.10,17.30,2.55,-17.6,-Math.PI/2,(ctx,W,H)=>{
     ctx.fillStyle="#181614"; ctx.fillRect(0,0,W,H);
     ctx.strokeStyle="#3e3932"; ctx.lineWidth=10; ctx.strokeRect(10,10,W-20,H-20);
@@ -668,7 +554,7 @@ window.langhamPlaceDetails=(kit,S)=>{
     ctx.fillText("555 SHANGHAI STREET",W/2,H*0.79,W*0.82);
   },512,320,0.18));
 
-  //     (4) 4 Tall Alternating Charcoal-Black & Burnt-Orange Vertical 'CORDIS' Banners inside transparent glass lobby (18.jpg!)
+  //     (4) 4 Tall Alternating Charcoal-Black & Burnt-Orange Vertical 'CORDIS' Banners inside transparent glass lobby
   [-21.2,-27.0,-32.8,-38.6].forEach((bz,idx)=>{
     const isOrange=idx%2===1;
     signPlane(base,1.45,8.6,18.75,8.2,bz,-Math.PI/2,(ctx,W,H)=>{
@@ -682,7 +568,7 @@ window.langhamPlaceDetails=(kit,S)=>{
     },192,768,0.28,true);
   });
 
-  //     (5) 5 Tall Metallic Flagpoles with Fluttering Flags on Cordis planted entrance canopy roof (08.jpg right, 18.jpg!)
+  //     (5) 5 Tall Metallic Flagpoles with Fluttering Flags on Cordis planted entrance canopy roof
   const flagSpecs=[
     [-21.5,0xe8ecee],[-25.8,0xc9222a],[-30.0,0xb81e24],[-34.2,0xd8a846],[-38.5,0xe6e8ea]
   ];
@@ -691,9 +577,9 @@ window.langhamPlaceDetails=(kit,S)=>{
     box(base,mat(col,.68,.04),19.4,24.8,fz+0.88,0.05,1.25,1.75);
   }
 
-  // 4E. Authentic Hong Kong Hexagonal White Street Signs (19.jpg!)
+  // 4E. Authentic Hong Kong Hexagonal White Street Signs
   function hkStreetSign(x,z,ry,en,zh,numsL,numsR){
-    tube(ground,darkMetal,x,1.55,z,0.055,3.1,0.055,8);
+    tube(ground,officeColumn,x,1.55,z,0.045,3.1,0.045,12);
     signPlane(ground,1.42,0.44,x,2.85,z+0.07,ry,(ctx,W,H)=>{
       ctx.fillStyle="#181b1e"; ctx.fillRect(0,0,W,H);
       ctx.fillStyle="#ecebe4";
@@ -705,69 +591,22 @@ window.langhamPlaceDetails=(kit,S)=>{
       ctx.font="600 54px 'Liberation Sans', sans-serif";
       ctx.fillText(en,W/2,H*0.33,W*0.78);
       ctx.font="700 66px 'Noto Sans CJK TC', sans-serif";
-      ctx.fillText(zh,W/2,H*0.72,W*0.56);
+      ctx.fillText(zh,W/2,H*0.72,W*0.40);
       ctx.font="600 40px 'Liberation Sans', sans-serif";
-      if(numsL) ctx.fillText(numsL,W*0.18,H*0.72,W*0.22);
-      if(numsR) ctx.fillText(numsR,W*0.82,H*0.72,W*0.22);
+      if(numsL) ctx.fillText(numsL,W*0.175,H*0.72,W*0.19);
+      if(numsR) ctx.fillText(numsR,W*0.825,H*0.72,W*0.19);
     },640,200,0.08);
   }
-  hkStreetSign(-45.5,87.4,0,"Argyle Street","亞 皆 老 街","24-16","8-2");
+  hkStreetSign(-46.6,88.0,0,"Argyle Street","亞 皆 老 街","24-16","8-2");
   hkStreetSign(-0.9,34.5,0,"Shanghai Street","上 海 街","645-611","599");
   hkStreetSign(-46.8,36.0,-Math.PI/2,"Portland Street","砵 蘭 街","326-244","");
 
-  // =========================================================================
-  // 5. OFFICE TOWER SCATTERED NIGHT-LIT WINDOWS, GUARDRAILS (BROKEN AT CORDIS DROP-OFF!) & HK HYDRANT
-  // =========================================================================
-  const rng=hk.rng(200410);
-  const litGeo=new T.BoxGeometry(3.4,1.55,0.18);
-  const litMats=[], dObj=new T.Object3D();
-  const drumList=[
-    [OT.s0[0],OT.s0[1],OT.rMain+0.12,240],
-    [OT.s3[0],OT.s3[1],OT.rMain+0.12,218],
-    [OT.neA[0],OT.neA[1],OT.rNE+0.12,208],
-    [OT.swB[0],OT.swB[1],OT.rSW+0.12,208]
-  ];
-  for(let fl=0;fl<54;fl++){
-    const yy=24.0+fl*3.95;
-    if((yy>60&&yy<72)||(yy>164&&yy<176)) continue;
-    for(const [dx,dz,rad,maxY] of drumList){
-      if(yy>maxY) continue;
-      for(let k=0;k<4;k++){
-        if(rng()>0.22) continue;
-        const ang=rng()*Math.PI*2;
-        dObj.position.set(dx+rad*Math.cos(ang),yy,dz+rad*Math.sin(ang));
-        dObj.rotation.set(0,-ang+Math.PI/2,0);
-        dObj.updateMatrix();
-        litMats.push(dObj.matrix.clone());
-      }
-    }
-  }
-  const litInst=new T.InstancedMesh(litGeo,officeNightWin,litMats.length);
-  litMats.forEach((m,i)=>litInst.setMatrixAt(i,m));
-  litInst.computeBoundingBox(); litInst.computeBoundingSphere();
-  litInst.visible=false;
-  body.add(litInst);
-
-  // Pedestrian guardrails along Argyle St & Shanghai St (BROKEN cleanly across Cordis drop-off Z = -44..-16! 16.jpg, 18.jpg!)
-  for(let x=-44;x<=-8;x+=3.2) box(ground,darkMetal,x,0.55,88.6,0.06,1.1,0.06);
-  box(ground,darkMetal,-26.0,1.02,88.6,36.5,0.07,0.07);
-  box(ground,darkMetal,-26.0,0.48,88.6,36.5,0.05,0.05);
-  // Site A (Mall side) continuous guardrail
-  for(let z=-34;z<=44;z+=4.0) box(ground,darkMetal,-0.85,0.55,z,0.06,1.1,0.06);
-  box(ground,darkMetal,-0.85,1.02,5.0,0.07,0.07,78.0);
-  // Site B (Cordis side) guardrail ONLY north of hotel drop-off (Z = -12 .. +44, open drop-off at Z = -44..-16!)
-  for(let z=-12;z<=44;z+=4.0) box(ground,darkMetal,16.45,0.55,z,0.06,1.1,0.06);
-  box(ground,darkMetal,16.45,1.02,16.0,0.07,0.07,56.0);
-
-  // Authentic Hong Kong red cast-iron fire hydrant on Cordis Shanghai St kerb (16.jpg!)
-  const hydrantRed=mat(0xb82220,.38,.32);
-  tube(ground,hydrantRed,16.65,0.42,-14.8,0.14,0.84,0.12,10);
-  oval(ground,hydrantRed,16.65,0.88,-14.8,0.15,0.12,0.15);
+  window.langhamPlaceStreet(kit,S);
+  window.langhamPlacePlanting(kit,S);
 
   return {
     setNight(isNight){
       for(const s of nightSigns) s.mat.emissiveIntensity=isNight?1.15:0.35;
-      litInst.visible=isNight;
     }
   };
 };

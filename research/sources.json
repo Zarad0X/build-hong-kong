@@ -5183,69 +5183,6 @@
     "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856797/457692.png",
     "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856797/457693.png"
    ]
-  },
-  {
-   "id": "west-kowloon-stn",
-   "name_zh": "香港西九龍站",
-   "name_en": "Hong Kong West Kowloon Station",
-   "status": "draft",
-   "longitude": 114.16535,
-   "latitude": 22.30375,
-   "model_heading_degrees": -10,
-   "sources": [
-    {
-     "label": "Aedas 項目資料",
-     "url": "https://www.aedas.com/en/what-we-do/featured-projects/hong-kong-west-kowloon-station",
-     "kind": "page"
-    },
-    {
-     "label": "ArchDaily 建築圖說與實景",
-     "url": "https://www.archdaily.com/904251/west-kowloon-station-andrew-bromberg-at-aedas",
-     "kind": "page"
-    },
-    {
-     "label": "地政總署航空照片",
-     "url": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/18/214204/114403.png",
-     "kind": "map"
-    },
-    {
-     "label": "南立面與摺翼懸挑實景",
-     "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_West_Kowloon_Station_exterior%EF%BC%88East%EF%BC%892021_08_part1.jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "西南側疊翼與綠化坡道",
-     "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_West_Kowloon_Station_(20181005131909).jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "東南側拱翼與匯民道實景",
-     "url": "https://commons.wikimedia.org/wiki/File:Southeast_facade_of_Hong_Kong_West_Kowloon_Station_(20180909112523).jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "中庭 V 形鋼柱實景",
-     "url": "https://commons.wikimedia.org/wiki/File:Atrium_of_HK_West_Kowloon_Station_(20180923074943).jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "地圖輪廓",
-     "url": "https://www.openstreetmap.org/way/623740603",
-     "kind": "map"
-    }
-   ],
-   "tile_recipes": [],
-   "reference_urls": [
-    "https://commons.wikimedia.org/wiki/File:Hong_Kong_West_Kowloon_Station_(20180825164803).jpg",
-    "https://commons.wikimedia.org/wiki/File:Exit_H_of_HK_West_Kowloon_Station_(20180921130704).jpg",
-    "https://commons.wikimedia.org/wiki/File:West_Kowloon_Station_name_board_23-09-2018.jpg",
-    "https://commons.wikimedia.org/wiki/File:HK_West_Kowloon_Station_Level_2_Sky_Corridor_201809.jpg",
-    "https://commons.wikimedia.org/wiki/File:HK_West_Kowloon_Station_Level_2_Sightseeing_Deck_201809.jpg",
-    "https://commons.wikimedia.org/wiki/File:Sightseeing_Deck_of_West_Kowloon_Station.jpg",
-    "https://commons.wikimedia.org/wiki/File:Hong_Kong_West_Kowloon_Station_exterior%EF%BC%88West%EF%BC%892021_08_part2.jpg",
-    "https://commons.wikimedia.org/wiki/File:South_side_of_West_Kowloon_Station_at_night.jpg",
-    "https://commons.wikimedia.org/wiki/File:Southeast_side_of_West_Kowloon_Station_at_night.jpg"
-   ]
   }
  ]
 }

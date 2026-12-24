@@ -1,0 +1,32 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "Arup 結構圖",
+   "url": "https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-1985-issue-4.pdf#page=4",
+   "kind": "pdf"
+  },
+  {
+   "label": "Foster 原圖",
+   "url": "https://www.moma.org/collection/works/361",
+   "kind": "page"
+  },
+  {
+   "label": "滙豐施工照片",
+   "url": "https://history.hsbc.com/collections/snapshots/housing-the-bank/taking-shape-1986-hong-kong-head-office",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "高度資料",
+   "url": "https://www.skyscrapercenter.com/building/hong-kong-and-shanghai-bank/2408",
+   "kind": "page"
+  },
+  {
+   "label": "地圖輪廓",
+   "url": "https://www.openstreetmap.org/way/295407347",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": []
+}

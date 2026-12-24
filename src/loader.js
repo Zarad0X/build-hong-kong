@@ -3,6 +3,8 @@
 // registry.js lists every landmark with two groups of scripts (see tools/registry.mjs):
 //   map    what the distant map model needs; fetched when the landmark is about to be built
 //   close  what only the close exterior and the viewer need; fetched on the first approach
+//   props  shared street props a landmark lists in landmark.json ("props": ["tree"]): each kind's
+//          map scripts come with the landmark's map tier, its close scripts with the close tier
 // The page starts with the shared code only, so the first view does not wait for
 // every landmark in the territory, and heavy close-up data never reaches a visitor
 // who does not come near.
@@ -14,6 +16,7 @@
     ["central",{builder:"buildCentralDistrict",site:window.centralSite}],
     ["tst",{builder:"buildTstDistrict",site:window.tstSite}],
   ]);
+  const propScripts=window.HK_PROP_SCRIPTS??{};
   const requested=new Map(),done=new Set();
 
   function script(url){
@@ -38,7 +41,14 @@
     const place=places.get(id);
     if(!place) throw new Error(`沒有登記 ${id}`);
     const own=tier==="close"?[...place.scripts.map,...place.scripts.close]:place.scripts.map;
-    return [...(place.uses??[]).flatMap(other=>urls(other,tier,seen)),...own];
+    return [...propUrls(place.props??[],tier),...(place.uses??[]).flatMap(other=>urls(other,tier,seen)),...own];
+  }
+  function propUrls(kinds,tier){
+    return kinds.flatMap(kind=>{
+      const entry=propScripts[kind];
+      if(!entry) throw new Error(`沒有共用道具 ${kind}`);
+      return tier==="close"?[...entry.map,...entry.close]:entry.map;
+    });
   }
   const tierFor=detail=>detail==="map"?"map":"close";
 
@@ -46,6 +56,8 @@
     // Resolves once the scripts for `tier` ("map" or "close") have run.
     load(id,tier="close"){return Promise.all(urls(id,tier).map(script)).then(()=>undefined);},
     ready(id,tier="close"){return urls(id,tier).every(url=>done.has(url));},
+    // Shared props without a landmark, for tools such as npm run props: loadProps(["tree"],"close").
+    loadProps(kinds,tier="close"){return Promise.all(propUrls(kinds,tier).map(script)).then(()=>undefined);},
     // Starts fetching without waiting, for landmarks that are likely to be needed next.
     prefetch(id,tier="map"){loader.load(id,tier).catch(()=>{});},
   };

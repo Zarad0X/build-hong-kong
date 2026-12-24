@@ -1,0 +1,53 @@
+{
+  "id": "central-ferry",
+  "name": "中環天星碼頭",
+  "short": "中環天星碼頭",
+  "english": "Central Star Ferry Pier 7 & 8",
+  "district": "中環海濱",
+  "year": 2006,
+  "builder": "buildCentralFerry",
+  "order": 710,
+  "coordinates": [114.1615709,22.286736],
+  "pinCoordinates": [114.16194,22.28758],
+  "heading": -157.8,
+  "mapDatum": -2.6,
+  "height": 31.3,
+  "breadth": 136,
+  "color": "#4f9a94",
+  "shape": "2006 年啟用的新愛德華式雙碼頭：中央大樓上有四面鐘樓與白色圓頂，西邊七號碼頭停着綠白雙頭天星小輪，東邊八號碼頭是香港海事博物館。",
+  "credit": "民光街 11 號 · 中環七及八號碼頭 · 2006 年啟用 · 2013 年海事博物館進駐",
+  "builtBy": "bclz19",
+  "sources": [
+    ["七號碼頭地圖輪廓","https://www.openstreetmap.org/way/1483823681"],
+    ["八號碼頭地圖輪廓","https://www.openstreetmap.org/way/1483823685"],
+    ["中環碼頭連接大樓輪廓","https://www.openstreetmap.org/way/31821670"],
+    ["鐘樓與連接大樓實景","https://commons.wikimedia.org/wiki/File:Star_Ferry_Pier,_Central.JPG"],
+    ["海濱雙碼頭與海事博物館實景","https://commons.wikimedia.org/wiki/File:Pier_7_-_Hong_Kong_-_Sarah_Stierch.jpg"],
+    ["鐘樓與海濱夜景實景","https://commons.wikimedia.org/wiki/File:Central_Star_Ferry_Pier_Night.jpg"],
+    ["八號碼頭望鐘樓（2014）","https://commons.wikimedia.org/wiki/File:Central_Pier_%E4%B8%AD%E7%92%B0%E7%A2%BC%E9%A0%AD_-_panoramio.jpg"],
+    ["香港海事博物館","https://www.hkmaritimemuseum.org/"]
+  ],
+  "azimuth": -0.32,
+  "focusZoom": 16.92,
+  "pinBearing": 196,
+  "views": [
+    ["harbour","維港雙碼頭"],
+    ["clock","愛德華鐘樓"],
+    ["street","民光街正門"],
+    ["pier7","七號碼頭與小輪"],
+    ["concourse","候船大堂入口"],
+    ["pier8","八號海事博物館"],
+    ["roof","雙碼頭屋頂"],
+    ["night","維港海濱夜景"]
+  ],
+  "closeUp": [60,30,78],
+  "scenery": [
+    "central_ferry_promenade",
+    "central_ferry_harbour_water",
+    "central_ferry_night_lighting"
+  ],
+  "props": ["garden","street","roadside"],
+  "shadows": true,
+  "mapShot": [0,4,198,54,17.28],
+  "viewerLight": {"study":true}
+}

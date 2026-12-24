@@ -1,0 +1,27 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "發展局 · 改建設計與現場照片",
+   "url": "https://www.devb.gov.hk/en/home/my_blog/index_id_373.html",
+   "kind": "page"
+  },
+  {
+   "label": "建築署 · 平面及立面",
+   "url": "https://www.archdaily.com/944097/expansion-and-renovation-of-the-hong-kong-museum-of-art-architectural-services-department",
+   "kind": "page"
+  },
+  {
+   "label": "建築輪廓",
+   "url": "https://www.openstreetmap.org/way/37664699",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": [
+  "https://oss.gooood.cn/uploads/2021/07/003-RENOVATION-AND-EXTENSION-OF-THE-HONG-KONG-MUSEUM-OF-ART-by-Architectural-Services-Department-Hong-Kong-SAR-Government.jpg",
+  "https://destinasian.com/_next/image?q=75&url=https%3A%2F%2Fstaging.destinasian.com%2Fwp-content%2Fuploads%2FSheraton-Hong-Kong-Hotel-Towers-Victoria-Harbour-View.jpg&w=3840",
+  "https://www.kmb.hk/minisite/hk1/images/day/1/4.jpg",
+  "https://media.timeout.com/images/106147702/image.jpg"
+ ]
+}

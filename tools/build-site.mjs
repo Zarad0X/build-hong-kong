@@ -4,6 +4,8 @@
 //   landmarks.<hash>.js               registry + shared scripts from index.html, in page order
 //   landmarks/<id>.map.<hash>.js      src/landmarks/<id>/*.js        (the distant map model)
 //   landmarks/<id>.close.<hash>.js    src/landmarks/<id>/close/*.js  (close exterior and viewer)
+//   props/core.<hash>.js              src/shared/props/core.js        (any landmark with "props")
+//   props/<kind>.map|close.<hash>.js  src/shared/props/<kind>.js, <kind>-*.js
 //
 // File names carry a content hash, so a changed landmark is fetched again and an unchanged
 // one stays cached. The generators, textures and thumbnails are not altered.
@@ -39,13 +41,28 @@ for(const place of places){
   bundled.set(place.id,files);
 }
 
+// Shared props: core once, then each kind's tiers, fetched only by landmarks that list the kind.
+const propChunks={};
+const coreCode=await join(["shared/props/core.js"]),coreName=`props/core.${stamp(coreCode)}.js`;
+let propsUsed=false;
+for(const [kind,files] of Object.entries(places.props)){
+  propChunks[kind]={map:[coreName],close:[]};
+  for(const tier of tiers){
+    const own=files[tier].filter(name=>name!=="shared/props/core.js");
+    if(!own.length) continue;
+    const code=await join(own),name=`props/${kind}.${tier}.${stamp(code)}.js`;
+    chunks.set(name,code);propChunks[kind][tier].push(name);propsUsed=true;
+  }
+}
+if(propsUsed) chunks.set(coreName,coreCode);
+
 let page=await readFile(path.join(source,"index.html"),"utf8");
 const tag=/[ \t]*<script defer src="(?!vendor\/)([^"?]+)(?:\?[^"]*)?"><\/script>\n/g;
 const scripts=[...page.matchAll(tag)].map(match=>match[1]);
 if(!scripts.includes("registry.js")||!scripts.includes("loader.js")) throw new Error("src/index.html must load registry.js and loader.js");
 const parts=[];
 for(const name of scripts){
-  const code=name==="registry.js"?registryScript(places,place=>bundled.get(place.id)):await readFile(path.join(source,name),"utf8");
+  const code=name==="registry.js"?registryScript(places,place=>bundled.get(place.id),propChunks):await readFile(path.join(source,name),"utf8");
   parts.push(await minify(name,code));
 }
 const bundle=parts.join("\n;\n")+"\n";
@@ -66,6 +83,7 @@ page=page.replace(styleTag,`<link rel="stylesheet" href="${cssName}">`);
 
 await rm(output,{recursive:true,force:true});
 await mkdir(path.join(output,"landmarks"),{recursive:true});
+await mkdir(path.join(output,"props"),{recursive:true});
 await Promise.all([
   writeFile(path.join(output,"index.html"),page),
   writeFile(path.join(output,bundleName),bundle),
@@ -77,5 +95,5 @@ await Promise.all([
   cp(path.join(source,"og.jpg"),path.join(output,"og.jpg")),
 ]);
 const kb=bytes=>(bytes/1024).toFixed(0)+" KB";
-const total=tier=>[...chunks].filter(([name])=>name.includes(`.${tier}.`)).reduce((sum,[,code])=>sum+code.length,0);
-console.log(`${scripts.length} shared scripts -> ${bundleName} (${kb(bundle.length)}); ${places.length} landmarks -> ${chunks.size} chunks in landmarks/ (map ${kb(total("map"))}, close ${kb(total("close"))}) in ${path.relative(process.cwd(),output)||"."}`);
+const total=tier=>[...chunks].filter(([name])=>name.startsWith("landmarks/")&&name.includes(`.${tier}.`)).reduce((sum,[,code])=>sum+code.length,0);
+console.log(`${scripts.length} shared scripts -> ${bundleName} (${kb(bundle.length)}); ${places.length} landmarks -> chunks in landmarks/ (map ${kb(total("map"))}, close ${kb(total("close"))}); props ${kb([...chunks].filter(([name])=>name.startsWith("props/")).reduce((sum,[,code])=>sum+code.length,0))} in props/ in ${path.relative(process.cwd(),output)||"."}`);

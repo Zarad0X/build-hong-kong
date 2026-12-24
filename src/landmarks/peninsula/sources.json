@@ -1,0 +1,32 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "半島酒店資料",
+   "url": "https://www.peninsula.com/-/media/news-room/2025/phk/hotel-factsheet_en.pdf",
+   "kind": "pdf"
+  },
+  {
+   "label": "酒店外觀與車庭",
+   "url": "https://www.peninsula.com/-/media/01-hong-kong-property/meetings-and-events-factsheet-14012024.pdf#page=2",
+   "kind": "pdf"
+  },
+  {
+   "label": "酒店主樓輪廓",
+   "url": "https://www.openstreetmap.org/way/120833435",
+   "kind": "map"
+  },
+  {
+   "label": "塔樓輪廓",
+   "url": "https://www.openstreetmap.org/way/152073879",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": [
+  "https://www.pci-china.com/Uploads/editor/image/2023-11-15/1700015316513886.png",
+  "https://upload.wikimedia.org/wikipedia/commons/e/e1/The_Peninsula_Hong_Kong_%28full_view%29.jpg",
+  "https://destinasian.com/_next/image?q=75&url=https%3A%2F%2Fstaging.destinasian.com%2Fwp-content%2Fuploads%2F2023%2F06%2FThe-Peninsula-Hong-Kong-1.jpg&w=3840",
+  "https://sojournplanet.com/storage/images/sights/images/6JA8149pwmltzd44YgLQNU8pf1vmXr4EM6Qcxgi2.webp"
+ ]
+}

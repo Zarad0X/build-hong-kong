@@ -1,0 +1,47 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "設計圖與照片",
+   "url": "https://pcf-prod.typeco.de/projects/bank-of-china-tower/",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "高度資料",
+   "url": "https://www.bochk.com/en/aboutus/corpprofile/boctower.html",
+   "kind": "page"
+  },
+  {
+   "label": "地圖輪廓",
+   "url": "https://www.openstreetmap.org/way/25604760",
+   "kind": "map"
+  },
+  {
+   "label": "幕牆工程",
+   "url": "https://www.permasteelisagroup.com/historic-project/bank-of-china-tower/",
+   "kind": "page"
+  },
+  {
+   "label": "南面車廊",
+   "url": "https://commons.wikimedia.org/wiki/File:Bank_of_China_tower_south_entrance.JPG",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "石拱門與燈柱",
+   "url": "https://ak-d.tripcdn.com/images/0100y12000bd0jwvjB9D6.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "地政總署正射影像",
+   "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+   "kind": "map"
+  },
+  {
+   "label": "地政總署地形圖",
+   "url": "https://static.csdi.gov.hk/csdi-webpage/apidoc/TopographicMapAPI",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": []
+}

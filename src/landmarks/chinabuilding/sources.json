@@ -1,0 +1,62 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "街角分格",
+   "url": "https://commons.wikimedia.org/wiki/File:China_Building.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "光帶與扶梯",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%95%A2%E6%89%93%E8%A1%97_Pedder_Street_Pedder_Building_facade_n_China_Building_November_2022_Px3.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "商場入口",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_Queen%27s_Road_%E8%8F%AF%E4%BA%BA%E8%A1%8C_China_Building_lobby_mall_July_2022_Px3_01.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "商場內部",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_Aon_China_Building_Interior.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "扶梯",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_Queen%27s_Road_%E8%8F%AF%E4%BA%BA%E8%A1%8C_China_Building_OTIS_escalators_July_2022_Px3.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "業主樓層",
+   "url": "https://www.ckah.com/zh-hant/hong-kong-properties/leasing/155",
+   "kind": "page"
+  },
+  {
+   "label": "落成年",
+   "url": "https://www.midlandici.com.hk/zh-hk/building/-/B000007663",
+   "kind": "page"
+  },
+  {
+   "label": "沿街店面",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_Central_night_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_Queen%27s_Road_sign_view_%E8%8F%AF%E4%BA%BA%E8%A1%8C_Aon_China_Building_Tudor_Rolex_Sept-2010.JPG",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "側街",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%AD%E6%A1%82%E5%9D%8A_Lan_Kwai_Fong_%E5%BE%B7%E5%B7%B1%E7%AB%8B%E8%A1%97_D%27Aguilar_Street_Queen%27s_Road_%E5%A8%9B%E6%A8%82%E8%A1%8C_Entertainment_Building_February_2023_Px3_01.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "地塊",
+   "url": "https://www.openstreetmap.org/way/112685824",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [
+  {
+   "url_template": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/{z}/{x}/{y}.png",
+   "zoom": 19
+  }
+ ],
+ "reference_urls": []
+}

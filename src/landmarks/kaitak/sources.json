@@ -1,0 +1,47 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "主場館官方資料",
+   "url": "https://www.kaitaksportspark.com.hk/tc/venues-spaces/kai-tak-stadium",
+   "kind": "page"
+  },
+  {
+   "label": "建築師照片",
+   "url": "https://populous.com/showcases/kai-tak-sports-park",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "幕牆與開合屋頂",
+   "url": "https://www.arup.com/en-us/projects/kai-tak-stadium/",
+   "kind": "page"
+  },
+  {
+   "label": "屋頂開口尺寸",
+   "url": "https://www.sbp.de/en/project/kai-tak-sports-park/",
+   "kind": "page"
+  },
+  {
+   "label": "F 閘與入口實景",
+   "url": "https://commons.wikimedia.org/wiki/File:Kai_tak_stadium_entrance.jpg",
+   "kind": "image"
+  },
+  {
+   "label": "官方閘口平面",
+   "url": "https://hksevens.com/assets/uploads/uploads/images/250312_KTS-Map-General-Ticket-app-v2.8.pdf",
+   "kind": "pdf"
+  },
+  {
+   "label": "地圖輪廓",
+   "url": "https://www.openstreetmap.org/way/609099609",
+   "kind": "map"
+  },
+  {
+   "label": "鋁板與通風口實景",
+   "url": "https://www.istructe.org/structural-awards/projects/2025/kai-tak-stadium,-kai-tak-sports-park/",
+   "kind": "page"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": []
+}

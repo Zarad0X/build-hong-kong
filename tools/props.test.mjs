@@ -278,6 +278,29 @@ test("garden plants are deterministic per seed, stay within their budgets and re
   assert.throws(()=>far.HK_PROPS.garden({}),/close detail only/);assert.throws(()=>far.HK_PROPS.street({}),/close detail only/);
 });
 
+const furnished=(ctx,seed)=>{
+  const T=ctx.THREE,group=new T.Group(),hk=ctx.makeHKFinishes(new T.Group(),undefined),k=ctx.HK_PROPS.roadside({hk,group,seed});
+  k.rail([[0,0],[9,0],[9,5]]);for(const x of [0,4,8]){k.signal(x,1);k.lamp(x,2);k.hydrant(x,3);k.bin(x,4);k.floodlight(x,3,5);k.cover(x,6);k.grate(x,7);}
+  k.tactile(0,8,{count:6});k.line([[0,9],[20,9]],{dash:2,gap:4});k.line([[0,10],[20,10]],{color:"yellow"});
+  return {group,k,made:k.finish("road")};
+};
+test("roadside furniture is deterministic per seed, drawn as instances and close range only",async()=>{
+  const ctx=await propsContext(),P=ctx.HK_PROPS,a=furnished(ctx,"a"),b=furnished(ctx,"a"),c=furnished(ctx,"b");
+  const matrices=o=>o.made.filter(m=>m.isInstancedMesh).map(m=>[...m.instanceMatrix.array].map(v=>v.toFixed(4)).join()).join("|");
+  assert.equal(matrices(a),matrices(b),"the same seed gives the same street");
+  assert.notEqual(matrices(a),matrices(c),"another seed leans and turns differently");
+  assert(a.made.length<=30,`${a.made.length} meshes for everything placed`);
+  assert.equal(a.k.finish().length,0,"nothing is drawn twice");
+  // The dashes: four of 2 m in 20 m, so four quads.
+  assert.equal(a.made.find(m=>m.name==="road_paint").geometry.index.count,4*6);
+  const T=ctx.THREE,far=new T.Box3().setFromObject(a.group);
+  assert(far.min.y>-.05&&far.max.y<11,"everything stands on the ground");
+  const keys=[a.k.asphalt(),a.k.asphalt({along:"x"}),a.k.bricks(),a.k.bricks({turn:true}),c.k.asphalt()].map(m=>m.customProgramCacheKey());
+  assert.equal(new Set(keys).size,keys.length,"surfaces that differ in code must not share a program");
+  const map=await atlasContext();await map.HK_LOADER.loadProps(["roadside"],"map");
+  assert.throws(()=>map.HK_PROPS.roadside({}),/close detail only/);
+});
+
 test("street materials get their own shader for every set of options",async()=>{
   const ctx=await propsContext(),T=ctx.THREE,hk=ctx.makeHKFinishes(new T.Group(),undefined),s=ctx.HK_PROPS.street({hk}),t=ctx.HK_PROPS.street({hk,ground:"c*=.9;"});
   const all=[s.sheets("a",2.2,[.98]),s.sheets("a",3,[.98]),s.sheets("a",2.2),t.sheets("a",2.2),s.setts("a",0x777777,[.24,.14]),s.setts("a",0x777777,[.1,.1]),

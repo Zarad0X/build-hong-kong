@@ -292,6 +292,9 @@ export function openRound(match,key,eye){
   return match.reviews.at(-1);
 }
 
+// A place in the model's own metres.
+export const point=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
+
 // Returns a list of problems; empty means the record is usable.
 export function checkMatch(match,photoFiles){
   const problems=[],files=new Set(photoFiles);
@@ -306,10 +309,11 @@ export function checkMatch(match,photoFiles){
     if(!files.has(file))problems.push(`photos.${file}: no such photograph in refs/index.json.`);
     if(entry&&![true,false,null,undefined].includes(entry.relevant))problems.push(`photos.${file}.relevant: true, false or null.`);
     const hint=entry?.hint;
-    const known=["bearing","distance","from","eye","fov","pan","tilt","view"];
+    const known=["bearing","distance","from","eye","fov","pan","tilt","view","at","to","roll"];
     if(hint&&(typeof hint!=="object"||!Object.keys(hint).length||Object.keys(hint).some(k=>!known.includes(k))))
-      problems.push(`photos.${file}.hint: bearing and distance, or from [lng, lat], plus optional eye, fov, pan, tilt; or view (one of the viewer's detail views).`);
+      problems.push(`photos.${file}.hint: bearing and distance, or from [lng, lat], plus optional eye, fov, pan, tilt; or view (one of the viewer's detail views); or at and to, plus optional fov, roll.`);
     else if(hint&&("bearing" in hint)!==("distance" in hint))problems.push(`photos.${file}.hint: bearing and distance go together.`);
+    else if(hint&&("at" in hint||"to" in hint)&&![hint.at,hint.to].every(point))problems.push(`photos.${file}.hint: at and to go together, each [x, y, z] in the model's own metres.`);
   }
   const reviews=match.reviews??[];
   reviews.forEach((r,i)=>{

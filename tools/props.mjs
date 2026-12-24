@@ -159,6 +159,20 @@ const pages={
     put(new T.BoxGeometry(3,.9,1.2),s.granite(),-3.6,.45,-2.4);
     fitShadow(key,new T.Box3(new T.Vector3(-10,0,-12),new T.Vector3(16,6,2)));
     const camera=new T.PerspectiveCamera(${fov},1.9,.1,400);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
+  // A road corner with every piece of roadside furniture, on its asphalt and bricks. Another seed, another street.
+  roadside:(eye,look,fov,seed="gallery")=>`(()=>{${renderer}
+    const {canvas,renderer,scene,key}=stage(1900,1000);scene.background=new T.Color("#c3d2d8");
+    const hk=window.makeHKFinishes(scene,undefined),g=new T.Group(),k=P.roadside({hk,group:g,seed:"${seed}"});scene.add(g);
+    const slab=(m,x0,z0,x1,z1,y)=>{const o=new T.Mesh(new T.BoxGeometry(x1-x0,.3,z1-z0),m);o.position.set((x0+x1)/2,y-.15,(z0+z1)/2);o.receiveShadow=true;scene.add(o);};
+    slab(k.asphalt({along:"x"}),-30,-7,30,3,0);slab(k.bricks(),-30,3,30,12,.14);slab(k.bricks({from:[.19,.128,.098],to:[.142,.1,.08],turn:true}),-30,-16,30,-7,.14);
+    for(const d of [2.4,2.62])k.line([[-30,d],[30,d]],{color:"yellow"});k.line([[-30,-2],[4,-2]],{dash:2,gap:4});for(let i=0;i<8;i++)k.line([[8,-6.4+i*1.15],[11,-6.4+i*1.15]],{width:.58});
+    k.rail([[-12,3.4],[6,3.4]],{y:.14});k.signal(7.2,3.5,Math.PI,{y:.14});k.signal(12,-7.6,0,{y:.14,show:"green"});k.lamp(-6,3.8,Math.PI,{y:.14});k.lamp(14,-7.8,0,{y:.14});
+    k.hydrant(-1,4.6,{y:.14});k.hydrant(13.4,4.4,{y:.14,color:"yellow"});k.bin(1.6,4.8,Math.PI,{y:.14});k.tactile(8,3.3,{y:.14,count:8});k.tactile(8,-7.3,{y:.14,count:8});
+    for(const x of [-9,-1,5])k.cover(x,-4.5+x*.2);for(const x of [-10,-3,4])k.grate(x,2.86);k.cover(3,6,{y:.14,size:.6});
+    const wall=new T.Mesh(new T.BoxGeometry(24,7,1),new T.MeshStandardMaterial({color:0xb7a48e,roughness:.9}));wall.position.set(-6,3.5,-16);wall.receiveShadow=true;scene.add(wall);for(let i=0;i<12;i++)k.floodlight(-16+i*1.7,4.2,-15.5,0);
+    k.finish();const man=new T.Mesh(new T.CapsuleGeometry(.2,1.3,4,12).translate(0,.99,0),new T.MeshStandardMaterial({color:0x6d7f8c}));man.position.set(4.2,0,5);scene.add(man);shadows(man);
+    fitShadow(key,new T.Box3(new T.Vector3(-18,0,-17),new T.Vector3(18,9,9)));
+    const camera=new T.PerspectiveCamera(${fov},1.9,.1,400);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
   topiaryClose:`(()=>{${renderer}
     return grid((seed,detail)=>P.topiary({form:"tree",seed,bed:["none","square","round"][seed%3]},detail),undefined,{elevation:.1,margin:.8,caption:(p,s)=>{const d=p.userData.prop;
       return "seed "+s+" · "+d.height.toFixed(1)+" m tall, "+d.spread.toFixed(1)+" m wide · "+d.stems+" stem · "+P.triangles(p).toLocaleString()+" tris";}});
@@ -328,6 +342,7 @@ async function gallery(){
       ["topiary-tiers",pages.topiaryTiers],
       ["garden-all",pages.garden("0,5.5,25","0,4.6,-4",52)],["garden-low",pages.garden("1,1.6,6.4","1,.7,0",70)],
       ["street-all",pages.materials("2,2.2,5.5","2,1.4,-5",68)],["street-near",pages.materials("-3.4,1.6,.8","-2.6,1.2,-5",64)],["street-setts",pages.materials("9.4,1.7,3","11,0,-3",60)],
+      ["roadside-all",pages.roadside("2,3.2,13","0,1.2,-3",64)],["roadside-near",pages.roadside("3.2,1.65,7.2","7.4,1.3,1",62)],["roadside-seed",pages.roadside("2,3.2,13","0,1.2,-3",64,"other")],
       ["scene-street-day",pages.street(false)],["scene-street-night",pages.street(true)]];
     const only=process.argv.slice(4);
     for(const [name,code] of jobs.filter(([name])=>!only.length||only.some(part=>name.includes(part)))){

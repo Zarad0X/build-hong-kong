@@ -52,6 +52,8 @@ window.langhamPlaceShops=(kit,S)=>{
   // ---- The two long street fronts: bays of 7 m between piers.
   const west=[4,1,6,8,5,3,2,7,9,4,1,10,0,8],east=[6,8,4,10,1,5,9,2,8,3,4,1,7,5];
   for(let b=0;b<14;b++){const z=-52.5+b*7;bay(place(-9.18,z,PI/2),6.45,4.25,1.15,west[b],100+b);bay(place(-37.32,z,-PI/2),6.45,4.25,1.15,east[b],140+b);}
+  // The rows end in a stone return.
+  for(const z of [-55.9,41.9]){box(base,S.graniteDark,-9.75,2.15,z,1.5,4.3,.22);box(base,S.graniteDark,-36.75,2.15,z,1.5,4.3,.22);}
   // LANGHAM BEAUTY: a rose fascia over four bays, pink marble beside the windows.
   const rose=mat(0xa9786c,.42,.35);hk.satin(rose,.2);box(base,rose,-8.72,4.74,3.5,.12,.98,28.2);
   // ---- Shops round the tower's foot.

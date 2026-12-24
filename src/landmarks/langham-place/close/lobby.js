@@ -1,5 +1,5 @@
 // The hotel lobby on Shanghai Street seen through its glass (2022-12-17, ref 02; from above 2013, ref 45): olive-green panes
-// held by star fittings on ladder trusses, four banners, a cream stone wall with arches, a few plants, flags on the canopy.
+// held by star fittings on ladder trusses, a cream stone wall with arches, a few plants, flags on the canopy.
 window.langhamPlaceLobby=(kit,S)=>{
   const {T,hk,base,mat,box,tube,beam}=kit,PI=Math.PI,X=18.25,Z0=-42.6,Z1=-17.4,steel=mat(0x9aa09c,.4,.45),night=[];
   const inst=(geo,m,list)=>{const o=new T.InstancedMesh(geo,m,list.length);list.forEach((q,i)=>o.setMatrixAt(i,q));o.computeBoundingBox();o.computeBoundingSphere();base.add(o);return o;};
@@ -29,7 +29,7 @@ window.langhamPlaceLobby=(kit,S)=>{
   for(const [z,k] of [[-36.9,1.2],[-33.4,.8],[-26.6,.8],[-22.6,1.25],[-18.8,.9]]){tube(base,pot,20.6,.45,z,.34*k,.7,.26*k,16);for(let i=0;i<30;i++)blades.push(mtx(20.6,.75,z,-.15-r()*.7,r()*6.3,0,k*(.7+r()*.7)));}
   {q.rotation.order="YXZ";const L=blades.map((b,i)=>b);inst(blade,leaf,L);}
   // Flags: five poles; cloth that hangs and folds in the wind.
-  [[-21.5,0xe8ecee],[-25.8,0xc9222a],[-30.0,0xb81e24],[-34.2,0xd8a846],[-38.5,0xe6e8ea]].forEach(([z,c],n)=>{
+  [[-30.6,0xe8ecee],[-33.4,0xc9222a],[-36.2,0xb81e24],[-39.0,0xd8a846],[-41.8,0xe6e8ea]].forEach(([z,c],n)=>{
     tube(base,S.officeColumn,19.4,20.4,z,.065,10.6,.045,10);kit.oval(base,S.officeColumn,19.4,25.75,z,.09,.09,.09);
     const g=new T.PlaneGeometry(1.95,1.3,18,8),p=g.attributes.position,ph=n*1.7;
     for(let i=0;i<p.count;i++){const u=(p.getX(i)+.975)/1.95,v=p.getY(i);p.setXYZ(i,.05+u*1.72,v-u*u*(.45+.1*n%3*.3)+.05*Math.sin(u*9+ph),.20*u*Math.sin(u*8.5+ph+v*.9));}g.computeVertexNormals();

@@ -50,6 +50,10 @@ window.langhamPlaceDetails=(kit,S)=>{
   // (B) lpHappyMan x 1: Larry Bell's ~12.8 m asymmetrical bronze sculpture 'Happy Man' + 3 visible dark pebble benches
   if(window.lpHappyMan){
     const hm=new T.Mesh(window.lpHappyMan(T),bronzeSculpt);
+    // Polished bronze shows every ripple of the mesh: average each normal with its neighbours a few times.
+    {const n=hm.geometry.attributes.normal,ix=hm.geometry.index.array,a=n.array;
+      for(let k=0;k<3;k++){const s=new Float32Array(a.length);for(let i=0;i<ix.length;i+=3)for(let c=0;c<3;c++){const t=a[ix[i]*3+c]+a[ix[i+1]*3+c]+a[ix[i+2]*3+c];for(let m=0;m<3;m++)s[ix[i+m]*3+c]+=t;}
+        for(let v=0;v<a.length;v+=3){const l=Math.hypot(s[v],s[v+1],s[v+2])||1;a[v]=s[v]/l;a[v+1]=s[v+1]/l;a[v+2]=s[v+2]/l;}}}
     hm.position.set(-41.4,0.0,78.2);
     hm.rotation.y=-Math.PI/4+0.10;
     base.add(hm);
@@ -104,16 +108,16 @@ window.langhamPlaceDetails=(kit,S)=>{
     body.add(inst);
   }
 
-  // Ends of the two bridges. Mall side: a tall opening with a lit hall behind and a cream pier that carries the name
+  // Ends of the two bridges. Mall side: a tall opening through the stone into the hall (close/atrium.js) and a tan pier that carries the name
   // (2020, ref 40). Hotel side: glass doors under a black ribbed lintel (2020, ref 35).
   {
-    const make=window.langhamPlaceSigns(T),hall=mat(0x6d665a,.7,0,{emissive:0xffe2b4,emissiveIntensity:.28}),white=mat(0xd9d8d4,.4,.2),black=mat(0x17181a,.55,.2),cream=mat(0xcdbb9d,.6);
+    const make=window.langhamPlaceSigns(T),white=mat(0xd9d8d4,.4,.2),black=mat(0x17181a,.55,.2),tan=mat(0x9d7551,.55);
     BRIDGES.forEach((br,i)=>{const y=br.deckY,z=br.z,xm=i?-5.42:-4.7,xh=i?17.5:18.78;
-      box(body,hall,xm-.02,y+2.35,z,.08,4.5,4.7);box(body,cordisSilver,xm+.1,y+4.72,z,.3,.3,5.3);
+      box(body,cordisSilver,xm+.1,y+4.72,z,.3,.3,5.3);
       for(const s of [-1,1])box(body,cordisSilver,xm+.1,y+2.3,z+s*2.42,.3,4.6,.24);
-      for(const k of [-.8,.8])box(body,darkMetal,xm+.06,y+2.3,z+k,.06,4.4,.07);box(body,darkMetal,xm+.06,y+2.7,z,.06,.07,4.6);
-      box(body,cream,xm+.4,y+2.3,z-2.1,.5,4.6,.62);
-      {const g=make("LANGHAM PLACE MALL",{depth:.02/.17,gap:.16}),m=new T.Mesh(g,white);m.scale.setScalar(.17);m.rotation.set(0,Math.PI/2,0);m.rotateZ(-Math.PI/2);m.position.set(xm+.67,y+3.95,z-2.18);body.add(m);}
+
+      box(body,tan,xm+.4,y+2.3,z-1.90,.5,4.6,1.0);
+      {const h=.25,g=make("LANGHAM PLACE MALL",{depth:.03/.25,gap:.16,stroke:.16}),m=new T.Mesh(g,white);m.scale.setScalar(h);m.rotation.set(0,Math.PI/2,0);m.rotateZ(-Math.PI/2);m.position.set(xm+.67,y+2.3+g.width*h/2,z-1.86);body.add(m);}
       box(body,S.entranceGlass,xh+.05,y+1.75,z,.08,3.3,4.9);box(body,cordisPanelMat,xh+.07,y+2.6,z,.06,5.2,5.6);box(body,black,xh-.1,y+3.95,z,.24,1.05,5.1);
       for(let k=0;k<7;k++)box(body,darkMetal,xh-.24,y+3.55+k*.14,z,.03,.04,5.05);
       for(const k of [-2.4,-1.2,0,1.2,2.4])box(body,cordisSilver,xh-.08,y+1.75,z+k,.1,3.3,k?.07:.05);
@@ -321,19 +325,7 @@ window.langhamPlaceDetails=(kit,S)=>{
     ctx.fillText("555 SHANGHAI STREET",W/2,H*0.79,W*0.82);
   },512,320,0.18));
 
-  //     (4) 4 Tall Alternating Charcoal-Black & Burnt-Orange Vertical 'CORDIS' Banners inside transparent glass lobby
-  [-21.2,-27.0,-32.8,-38.6].forEach((bz,idx)=>{
-    const isOrange=idx%2===0;
-    signPlane(base,1.45,8.6,18.75,8.2,bz,-Math.PI/2,(ctx,W,H)=>{
-      ctx.fillStyle=isOrange?"#c8582c":"#23272c"; ctx.fillRect(0,0,W,H);
-      ctx.fillStyle="#ebe6dc"; ctx.textAlign="center"; ctx.textBaseline="middle";
-      ctx.font="600 44px Georgia, serif";
-      ctx.fillText("CORDIS",W/2,H*0.84,W*0.82);
-      ctx.strokeStyle="#ebe6dc"; ctx.lineWidth=5;
-      ctx.beginPath(); ctx.moveTo(W/2,H*0.72); ctx.lineTo(W*0.64,H*0.75);
-      ctx.lineTo(W/2,H*0.78); ctx.lineTo(W*0.36,H*0.75); ctx.closePath(); ctx.stroke();
-    },192,768,0.28,true);
-  });
+  // The glass hall is bare: the four banners of 2022 are gone in October 2025 (ref 20).
 
   // 4E. Authentic Hong Kong Hexagonal White Street Signs
   function hkStreetSign(x,z,ry,en,zh,numsL,numsR){

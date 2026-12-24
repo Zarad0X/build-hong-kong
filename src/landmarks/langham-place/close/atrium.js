@@ -20,8 +20,18 @@ window.langhamPlaceAtrium=(kit,S)=>{
   const marble=mat(0x4f463a,.22,.05);
   hk.shader(marble,"lp-marble",`vec2 q=hkPos.xz;vec2 s=vec2(1.2),g=q/s,d=min(fract(g),1.-fract(g))*s;vec2 id=floor(g);float a=lpV(q*1.1+lpV(q*2.3+lpH(id)*9.)*2.6),v=1.-smoothstep(0.,.06,abs(a-.5));
     vec3 c=mix(vec3(.70,.72,.60),vec3(1.02,.90,.76),smoothstep(.25,.75,lpV(q*.6+lpH(id)*5.)));c=mix(c,vec3(1.9,1.75,1.45),v*.10);float strip=step(abs(q.x+23.),.55);
-    outgoingLight*=mix(c,vec3(2.3,2.3,2.2),strip)*(1.-.4*(1.-smoothstep(.004,.02,min(d.x,d.y))));`,eyes,LP);
-  box(body,marble,-23,F-.03,13,27,.06,59);
+    outgoingLight*=mix(c,vec3(2.3,2.3,2.2),strip)*(1.-.4*(1.-smoothstep(.004,.02,min(d.x,d.y))));
+    // Polished: sky and the white masts stand in it as upright streaks.
+    vec3 ray=lpRay(),rr=reflect(ray,vec3(0.,1.,0.));float az=atan(rr.x,rr.z),mast=smoothstep(.62,.8,lpV(vec2(az*14.,q.x*.15+q.y*.1)));
+    outgoingLight+=step(.5,lpN.y)*(lpSky(rr)*.55+vec3(.3)*mast)*(.07+.5*pow(1.-abs(ray.y),3.))*hkStrength;`,eyes,LP);
+  // The hall floor leaves a well along Shanghai Street, so that both bridges come in under the open height (ref 40).
+  const well=[-15,-9.5,-4,26];
+  box(body,marble,-25.75,F-.03,13,21.5,.06,59);for(const [z,d] of [[-10.25,12.5],[34.25,16.5]])box(body,marble,-12.25,F-.03,z,5.5,.06,d);
+  box(body,S.skybridgeGlass,well[0],F+.55,11,.05,1.1,30);box(body,darkMetal,well[0],F+1.12,11,.09,.07,30);
+  for(const z of [well[2],well[3]]){box(body,S.skybridgeGlass,-12.25,F+.55,z,5.5,1.1,.05);box(body,darkMetal,-12.25,F+1.12,z,5.5,.07,.09);}
+  box(body,marble,-23,5.24,-2,27,.06,90);
+  box(body,marble,-20.4,6.90,20,31,.1,43);box(body,marble,-20.4,12.10,-2.7,31,.1,11.6);
+  box(body,darkMetal,-20.4,11.9,-2.7,31,.3,11.6);box(body,S.skybridgeGlass,-20.4,12.7,3.05,31,1.1,.05);
   // Two pillars clad in leaves; the tubes inside them spread and curl overhead.
   const leaf=mat(0x24402a,.8),r=hk.rng(1305),leaves=[];
   for(const [x,z,h,R] of [[-28.6,9.5,7.2,1.7],[-17.6,21.5,6.4,1.5]]){
@@ -57,9 +67,13 @@ window.langhamPlaceAtrium=(kit,S)=>{
   [20,28.2,36.4,44.6,52.8].forEach((y,i)=>deck(y,-8.2,2.6,1,i));
   // A dark timber canopy and a green and cream railway carriage at the edge of the hall (ref 15).
   {const x=-31.2,z=-1.2;box(body,green,x,F+.65,z,8.4,1.3,2.4);box(body,cream,x,F+1.75,z,8.42,.95,2.42);box(body,green,x,F+2.45,z,8.4,.45,2.4);for(let i=-1;i<=1;i++)for(const s of [-1,1])box(body,black,x+i*2.5,F+1.75,z+s*1.22,1.5,.7,.05);for(let i=0;i<20;i++)box(body,brown,x-4.6+i*.48,F+3.35,z+.5,.24,.4,3.6);}
-  // Long escalators: brushed sides, dark treads, black handrails.
+  // Two shop fronts under the hall floor, opposite the bridges.
+  for(const [y,z,w,k] of [[6.95,20,23,1],[12.15,-2.2,11,0]]){const q=new T.Mesh(new T.PlaneGeometry(w,3.2),fronts[k]);q.position.set(-26,y+1.6,z);q.rotation.y=PI/2;body.add(q);box(body,stone,-26.2,y+1.6,z,.3,3.3,w+.6);}
+  // Long escalators: brushed sides, dark level treads, black handrails.
+  const steps=[],tread=mat(0x34383a,.45,.4);
   for(const [xs,a,b] of [[[-26.2,-20.2],[F,31.0],[41.5,1.5]],[[-25.6,-20.8],[44.9,2.0],[53,20.0]]])for(const x of xs){
-    const p=(dx,dy,q)=>[x+dx,q[0]+dy,q[1]];beam(body,officeColumn,p(0,-.3,a),p(0,-.3,b),1.9,.9);beam(body,black,p(0,.2,a),p(0,.2,b),1.2,.12);
+    const p=(dx,dy,q)=>[x+dx,q[0]+dy,q[1]];beam(body,officeColumn,p(0,-.3,a),p(0,-.3,b),1.9,.9);{const run=b[1]-a[1],n=Math.floor(Math.abs(run)/.4),q=new T.Object3D();for(let i=0;i<=n;i++){const t=i/n;q.position.set(x,a[0]+(b[0]-a[0])*t+.27,a[1]+run*t);q.updateMatrix();steps.push(q.matrix.clone());}}
     for(const s of [-.72,.72]){beam(body,rail,p(s,.65,a),p(s,.65,b),.05,.9);beam(body,black,p(s,1.14,a),p(s,1.14,b),.12,.1);}}
+  {const m=new T.InstancedMesh(new T.BoxGeometry(1.24,.22,.385),tread,steps.length);steps.forEach((q,i)=>m.setMatrixAt(i,q));m.computeBoundingBox();m.computeBoundingSphere();body.add(m);}
   return {setNight(n){for(const m of night)m.emissiveIntensity=n?1.1:.42;}};
 };

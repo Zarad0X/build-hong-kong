@@ -49,6 +49,15 @@ window.buildLanghamPlace=detail=>{
     const skin=(rows,out)=>{for(let i=0;i+1<rows.length;i++)for(let k=0;k+1<rows[i].length;k++){
       const [a,b,c,d]=[rows[i][k],rows[i+1][k],rows[i+1][k+1],rows[i][k+1]],o=typeof out==="function"?out(a):out;
       if((i+k)%2){tri(a,b,c,o);tri(a,c,d,o);}else{tri(a,b,d,o);tri(b,c,d,o);}}};
+    // One smooth sheet over rows[i][k]: u runs in metres along i at mid height, v is the height, or the length along k.
+    function sheet(rows,out,level=true){
+      const K=rows[0].length,I=rows.length,D=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]),b=vCount,mid=K>>1;let u=0,flip=false;
+      rows.forEach((row,i)=>{if(i)u+=D(row[mid],rows[i-1][mid]);let v=0;row.forEach((p,k)=>{if(k)v+=D(p,row[k-1]);
+        const A=rows[Math.min(i+1,I-1)][k],B=rows[Math.max(i-1,0)][k],C=row[Math.min(k+1,K-1)],E=row[Math.max(k-1,0)],s=[0,1,2].map(j=>A[j]-B[j]),t=[0,1,2].map(j=>C[j]-E[j]);
+        let n=[s[1]*t[2]-s[2]*t[1],s[2]*t[0]-s[0]*t[2],s[0]*t[1]-s[1]*t[0]];const l=Math.hypot(...n)||1;
+        flip=n[0]*(out[0]-p[0])+n[1]*(out[1]-p[1])+n[2]*(out[2]-p[2])<0;n=n.map(c=>c/(flip?-l:l));pushV(...p,...n,u,level?p[1]:v);});});
+      for(let i=0;i+1<I;i++)for(let k=0;k+1<K;k++){const a=b+i*K+k,c=a+K;if(flip)idx.push(a,c+1,c,a,a+1,c+1);else idx.push(a,c,c+1,a,c+1,a+1);}
+    }
     function cyl(cx,cz,r,y0,y1,segs,tileW,tileH,aStart=0,aSpan=pi*2){
       const perim=Math.abs(aSpan)*r, v0=y0/tileH, v1=y1/tileH, baseIdx=vCount;
       for(let i=0;i<=segs;i++){
@@ -120,7 +129,7 @@ window.buildLanghamPlace=detail=>{
       targetGroup.add(m);
       return m;
     }
-    return {quad,tri,four,skin,cyl,ubox,stadium,uslab,finish};
+    return {quad,tri,four,skin,sheet,cyl,ubox,stadium,uslab,finish};
   }
 
   // 1. CALIBRATED ARCHITECTURAL TEXTURES & MATERIALS
@@ -147,29 +156,30 @@ window.buildLanghamPlace=detail=>{
       return mix(s,vec3(.76,.79,.81),.74*smoothstep(.46,.82,c)*smoothstep(-.05,.40,r.y));
     }
     // One row of blocks round the site: their tops sink as you climb the tower.
-    vec4 lpRow(vec3 p,vec3 r,float wide,float seed,float near,float px){
+    // far: 0 at street distance, 1 from the air; there single blocks melt into one haze with a wide, soft top edge.
+    vec4 lpRow(vec3 p,vec3 r,float wide,float seed,float near,float px,float far){
       float az=atan(r.x,r.z)*wide+seed,id=floor(az),f=fract(az),h=lpH(vec2(id,seed)),d=near+30.*lpH(vec2(id,seed+3.));
-      float top=22.+46.*h+58.*smoothstep(.76,.94,h),y=p.y+r.y/max(length(r.xz),.05)*d,w=.3+px*d;
+      float soft=max(min(1.,px*2.2),far),top=mix(22.+46.*h+58.*smoothstep(.76,.94,h),50.,soft),y=p.y+r.y/max(length(r.xz),.05)*mix(d,near+15.,soft),w=.3+px*d+soft*46.;
       float b=lpH(vec2(id,seed+7.)),x=f*d*6.283/wide/6.283*6.;
       vec3 c=mix(vec3(.022,.028,.034),vec3(.20,.20,.195),b*b*b);
       vec2 g=abs(fract(vec2(x/3.1,y/3.2))-.5);
       float win=smoothstep(.30,.24,g.x)*smoothstep(.27,.21,g.y);win=mix(win,.35,smoothstep(.3,1.1,w));
       c=mix(c,c*.32+vec3(.012,.018,.024),win);
-      float gap=smoothstep(0.,.05,f)*smoothstep(1.,.95,f)*step(.17,lpH(vec2(id,seed+11.))),soft=min(1.,px*2.2);
-      gap=mix(gap,.78,soft);c=mix(c,vec3(.085,.09,.095),soft); // a round corner squeezes the row into one tone
+      float gap=smoothstep(0.,.05,f)*smoothstep(1.,.95,f)*step(.17,lpH(vec2(id,seed+11.)));
+      gap=mix(gap,.62,soft)*(1.-.45*far);c=mix(c,vec3(.115,.13,.145),soft); // a round corner squeezes the row into one tone
       return vec4(c,gap*smoothstep(top+w,top-w,y));
     }
-    vec3 lpCity(vec3 p,vec3 r,float px){
+    vec3 lpCity(vec3 p,vec3 r,float px,float far){
       vec3 c=lpSky(r);float el=r.y/max(length(r.xz),.05);
-      c=mix(c,mix(vec3(.105,.132,.155),vec3(.065,.085,.09),lpV(vec2(atan(r.x,r.z)*5.,2.))),smoothstep(.012,-.012,el-.05*lpV(vec2(atan(r.x,r.z)*4.,1.))+p.y*.0002));
-      vec4 a=lpRow(p,r,9.,11.,62.,px),b=lpRow(p,r,7.,31.,32.,px);
+      c=mix(c,mix(vec3(.105,.132,.155),vec3(.065,.085,.09),lpV(vec2(atan(r.x,r.z)*5.,2.))),smoothstep(.012+.5*far,-.012-.6*far,el-.05*lpV(vec2(atan(r.x,r.z)*4.,1.))+p.y*.0002)*(1.-.35*far));
+      vec4 a=lpRow(p,r,9.,11.,62.,px,far),b=lpRow(p,r,7.,31.,32.,px,far);
       c=mix(c,a.rgb+.02,a.a);c=mix(c,b.rgb,b.a);
       float h=p.y+r.y/max(length(r.xz),.05)*22.;
-      return mix(c,vec3(.075,.076,.076)*(.7+.6*lpV(p.xz*.2+r.xz*9.)),smoothstep(1.5,-2.5,h));
+      return mix(c,vec3(.075,.076,.076)*(.7+.6*lpV(p.xz*.2+r.xz*9.)),smoothstep(1.5+30.*far,-2.5-60.*far,h)*(1.-.6*far));
     }`;
   // pane: width and height in metres. bars: extra transoms as fractions of the height. pale: brightness of the
   // metal lines. clear: glass you see through; alpha is then what the reflection hides.
-  const mirror=(m,key,{pane=[1.31,4.23],bars=[.28],line=.05,pale=.30,amount=.60,tint=[.84,.95,1.04],body=[.026,.040,.054],wave=.012,uv=false,clear=0}={})=>{
+  const mirror=(m,key,{pane=[1.31,4.23],bars=[.28],line=.05,pale=.30,amount=.60,tint=[.84,.95,1.04],body=[.026,.040,.054],wave=.012,uv=false,rooms=uv,clear=0}={})=>{
     if(uv) m.defines={...m.defines,USE_UV:""};
     hk.shader(m,"lp-mirror-"+key,`
       vec3 mn=lpN,ray=lpRay();if(dot(mn,ray)>0.)mn=-mn;
@@ -180,7 +190,8 @@ window.buildLanghamPlace=detail=>{
       vec3 r=reflect(ray,normalize(mn+t*tilt.x+vec3(0.,tilt.y,0.)));
       float px=length(fwidth(reflect(ray,mn)))*1.3+.003+min(.4,1.3*length(fwidth(mn))/max(length(fwidth(hkPos)),1e-4)),fres=pow(1.-abs(dot(mn,ray)),3.);
       float a=${amount.toFixed(3)}+(.96-${amount.toFixed(3)})*fres;
-      vec3 mir=lpCity(hkPos,r,px)*vec3(${tint.map(v=>v.toFixed(3))})*(.95+.10*lpH(id+3.));
+      float far=smoothstep(60.,230.,length(hkWorld-(hkAtlas?hkEye:cameraPosition))*smoothstep(.30,-.12,-ray.y)+(isOrthographic?300.:0.));
+      vec3 mir=lpCity(hkPos,r,px,far)*vec3(${tint.map(v=>v.toFixed(3))})*(.95+.10*lpH(id+3.));
       vec3 inside=vec3(${body.map(v=>v.toFixed(3))})*(.75+.5*lpH(id+19.));
       vec2 d=min(k,1.-k)*S;${bars.map(b=>`d.y=min(d.y,abs(k.y-${b.toFixed(3)})*S.y);`).join("")}
       vec2 on=(1.-smoothstep(vec2(${(line/2).toFixed(4)}),vec2(${(line/2).toFixed(4)})+fw,d))*min(vec2(1.),vec2(${line.toFixed(4)})/fw+.02);
@@ -194,7 +205,7 @@ window.buildLanghamPlace=detail=>{
       c=mix(c,vec3(.016,.020,.025),max(on.x*.85,on.y));
       c=mix(c,vec3(${pale.toFixed(3)})*vec3(.92,.98,1.04),hi*.8);`}
       float day=smoothstep(.13,1.,hkStrength);
-      ${uv?`vec2 room=vec2(floor(id.x/4.+lpH(vec2(id.y,3.))*4.),id.y);float lit=step(.74,lpH(room+5.))*step(.10,lpH(id+9.))*step(.28,k.y)*(1.-day);
+      ${rooms?`vec2 room=vec2(floor(id.x/4.+lpH(vec2(id.y,3.))*4.),id.y);float lit=step(.74,lpH(room+5.))*step(.10,lpH(id+9.))*step(.28,k.y)*(1.-day);
       c=mix(c*mix(.10,1.,day),mix(vec3(.62,.47,.28),vec3(.42,.47,.50),step(.6,lpH(room+8.)))*(.35+.5*k.y),lit*(1.-max(on.x,on.y)));`:clear?"c*=mix(.12,1.,day);diffuseColor.a*=mix(.45,1.,day);":"c*=mix(.10,1.,day);"}
       outgoingLight=c;`,eyes,LP);
     return m;
@@ -344,6 +355,8 @@ window.buildLanghamPlace=detail=>{
   });
   const cordisSplitStone=new T.MeshStandardMaterial({color:0xffffff,map:splitStoneMap,roughness:0.88,metalness:0.02});
   hk.weathered(cordisSplitStone,1.8,3.6);
+  // Podium walls on Shanghai Street: larger beige blocks with straight joints (ref 27).
+  const wallStone=new T.MeshStandardMaterial({color:0xdde2ee,map:splitStoneMap,roughness:.86,metalness:.02});
 
   //     (3) Warm beige-buff honed limestone/sandstone ashlar
   const westStoneMap=repeatTex(512,512,(c,W,H)=>{
@@ -413,7 +426,7 @@ window.buildLanghamPlace=detail=>{
   // Smoked curtain wall behind the LP emblem: it mirrors the street darkly.
   const argyleEntranceGlass=new T.MeshStandardMaterial({color:0x10151a,roughness:0.2,metalness:0.1});
   hk.glass("argyle_entrance_glass",argyleEntranceGlass,0.14,1600,1.6);
-  mirror(argyleEntranceGlass,"argyle",{pane:[1.65,3.3],bars:[],amount:.24,pale:.10,body:[.012,.016,.021],wave:.02});
+  mirror(argyleEntranceGlass,"argyle",{uv:true,rooms:false,pane:[1.65,3.3],bars:[],amount:.24,pale:.10,body:[.012,.016,.021],wave:.02});
   const argyleMezzGlass=new T.MeshStandardMaterial({color:0x0e1318,roughness:0.2,metalness:0.1,transparent:!far,depthWrite:far});
   hk.glass("argyle_mezz_glass",argyleMezzGlass,0.14,1600,1.6);
   mirror(argyleMezzGlass,far?"mezz-far":"mezz",{pane:[1.75,4.4],bars:[],amount:.16,pale:.10,clear:far?0:.18});
@@ -710,7 +723,7 @@ window.buildLanghamPlace=detail=>{
   const roundStone=mat(0xa89780,.85);
   if(!far&&window.langhamPlaceFinish) window.langhamPlaceFinish(kit,{LP,eyes,detail,roundStone,
     stone:[brazilGranite,graniteAccent],patch:graniteDark,column:officeColumn,panel:cordisPanelMat,silver:cordisSilver,podium:cordisPodiumStone,
-    split:cordisSplitStone,travertine:cordisTravertine,soffit:skybridgeSoffit,plaza:plazaBrick,walk:sidewalkMat,road:roadAsphalt,kerb:curbMat,
+    split:cordisSplitStone,ashlar:wallStone,pond:darkPoolMat,travertine:cordisTravertine,soffit:skybridgeSoffit,plaza:plazaBrick,walk:sidewalkMat,road:roadAsphalt,kerb:curbMat,
     lawn:gardenLawnMat,wall:gardenRetainingMat,terrace:gardenPlazaMat,concrete:gardenConcreteMat,vault:mallVaultMat,louver:officeLouver,
     darkLouver:darkLouverMat,rail:officeSpandrel,gallery:cordisGalleryGlass,bridge:bridgeStone,bronze:bronzeSculpt,emblem:goldMonogram,coffer:porteCochereMat});
   // Metric-UV merged collectors (1 draw call each!)
@@ -727,6 +740,7 @@ window.buildLanghamPlace=detail=>{
   const uvCordisPanel=uvCollector(body,cordisPanelMat);
   const uvCordisPodium=uvCollector(body,cordisPodiumStone);
   const uvCordisSplit=uvCollector(body,cordisSplitStone);
+  const uvWall=uvCollector(body,wallStone);
   const uvCordisTrav=uvCollector(base,cordisTravertine);
   const uvCordisGallery=uvCollector(body,cordisGalleryGlass);
   const uvDarkLouver=uvCollector(body,darkLouverMat);
@@ -914,9 +928,9 @@ window.buildLanghamPlace=detail=>{
     stadium(base,argyleMezzGlass,...OT.neA,...OT.neB,OT.rNE-.1,23.4,23.8,far?12:28);
     uvOffice.stadium(...OT.s0,...OT.s3,8.0,0,OT.foot,far?12:24,1,1); // core behind the entrance
     const n=far?5:12,m=far?2:8,out=ENT(0,14,3),q=(t,s)=>ENT(s*(10.6-4*t),5-5.4*Math.sin(t*pi/2),6.8);
-    for(let j=0;j<n;j++){const a=funnel(j/n),b=funnel((j+1)/n);
-      for(let i=0;i<m;i++){const s=i/m*2-1,e=(i+1)/m*2-1;uvArgyleGlass.four(ENT(a.w*s,a.d,a.y),ENT(a.w*e,a.d,a.y),ENT(b.w*e,b.d,b.y),ENT(b.w*s,b.d,b.y),out);}
-      for(const s of [-1,1]) uvOffice.four(ENT(a.w*s,a.d,a.y),ENT(b.w*s,b.d,b.y),q((j+1)/n,s),q(j/n,s),ENT(0,8,9));}
+    const run=(c,g)=>Array.from({length:c+1},(_,i)=>g(i/c));
+    uvArgyleGlass.sheet(run(m,s=>run(n,t=>{const a=funnel(t);return ENT(a.w*(s*2-1),a.d,a.y);})),out,false);
+    for(const s of [-1,1]) uvOffice.sheet(run(n,t=>{const a=funnel(t),p=q(t,s),e=ENT(a.w*s,a.d,a.y);return run(far?1:6,h=>p.map((c,j)=>c+(e[j]-c)*h));}),ENT(0,8,9));
     uvOffice.four(ENT(-10.5,5.7,19.6),ENT(10.5,5.7,19.6),ENT(10.5,5.7,23.9),ENT(-10.5,5.7,23.9),out);
     uvArgyleGlass.four(ENT(-6.7,-.42,4.4),ENT(6.7,-.42,4.4),ENT(6.7,-.42,10.4),ENT(-6.7,-.42,10.4),out);
     beam(base,darkMetal,ENT(-10.5,5.72,19.6),ENT(10.5,5.72,19.6),.2,.24);
@@ -1161,14 +1175,13 @@ window.buildLanghamPlace=detail=>{
   // Grounded dark honed granite street plinth wrapping Mongkok Complex & Cordis West base (eye-near 304°/259°/214°!)
   uvGraniteDark.ubox(31.5,0.68,52.75,27.85,1.36,33.35,0,5.4,2.8);
   // Warm buff-brown split-face stone rooftop terrace parapet
-  uvCordisSplit.ubox(17.95,12.5,52.75,0.62,2.2,33.1,0,4.8,3.0);
-  uvCordisSplit.ubox(45.05,12.5,52.75,0.62,2.2,33.1,0,4.8,3.0);
-  uvCordisSplit.ubox(31.5,12.5,69.05,27.6,2.20,0.62,0,4.8,3.0);
+  uvWall.ubox(17.95,12.5,52.75,0.62,2.2,33.1,0,4.8,3.0);
+  uvWall.ubox(45.05,12.5,52.75,0.62,2.2,33.1,0,4.8,3.0);
+  uvWall.ubox(31.5,12.5,69.05,27.6,2.20,0.62,0,4.8,3.0);
   for(const yM of [7.2]) box(body,cordisSilver,31.5,yM,52.75,27.95,0.34,33.45);
   // Articulated ground-floor open minibus-terminus colonnade & West street recessed bays (NO blank tile walls at 304°!)
   for(const zBay of [42.0,51.5,61.0]){
-    box(base,shopGlass,17.68,2.9,zBay,0.18,5.4,6.8);
-    uvShopBack.ubox(19.65,2.8,zBay,0.22,5.0,6.4,0,6.4,4.6);
+    uvDarkLouver.ubox(17.66,2.9,zBay,.16,4.6,6.4,0,1.6,1.5);
     uvWarmLouver.ubox(17.64,6.1,zBay,0.20,1.2,6.8,0,1.8,1.8);
     // Strip windows under a louvre, metal sheets and an upright grille between them (ref 27).
     uvEntrance.ubox(17.66,8.5,zBay,0.2,1.9,6.4,0,1.6,2);
@@ -1182,7 +1195,7 @@ window.buildLanghamPlace=detail=>{
     uvWarmLouver.ubox(45.44,9.2,zBay,0.18,2.6,6.2,0,1.8,1.8);
   }
   // The same brown stone runs on above the north part (ref 27).
-  uvCordisSplit.ubox(17.62,11.9,52.75,.3,3.0,33.0,0,4.8,3.0);
+  uvWall.ubox(17.62,11.9,52.75,.3,3.0,33.0,0,4.8,3.0);
   // GROUNDED Mongkok Complex West white/travertine pilasters seated solidly on dark honed granite plinth pedestals (ZERO floating!)
   for(const zP of [37.25,46.75,56.25,65.75]){
     box(body,graniteDark,45.46,0.66,zP,0.62,1.44,1.38);
@@ -1190,14 +1203,12 @@ window.buildLanghamPlace=detail=>{
     box(body,cordisTravertine,45.42,6.3,zP,0.46,9.9,1.15);
   }
   for(const xBay of [23.0,31.5,40.0]){
-    box(base,shopGlass,xBay,2.9,69.32,6.2,5.4,0.18);
-    uvShopBack.ubox(xBay,2.8,67.35,5.8,5.0,0.22,0,6.0,4.6);
     uvWarmLouver.ubox(xBay,6.1,69.36,6.2,1.2,0.20,0,1.8,1.8);
     uvEntrance.ubox(xBay,9.0,69.34,6.0,2.8,0.22,0,3.2,2.8);
   }
   // Natural stone paved landscaped rooftop garden terrace (NO neon green turf, NO white cross!)
   box(body,roofDeck,31.5,12.28,52.75,26.6,0.24,32.0);
-  uvCordisSplit.ubox(34.5,12.6,62.6,18.8,0.68,7.0,0,4.8,3.0);
+  uvWall.ubox(34.5,12.6,62.6,18.8,0.68,7.0,0,4.8,3.0);
   box(body,shrubBaseMat,34.5,12.9,62.6,18.0,0.28,6.2);
 
   // 6B. Cordis Hotel Tall Warm Beige-Buff Honed Stone West Podium
@@ -1243,7 +1254,7 @@ window.buildLanghamPlace=detail=>{
       const y=11.6+r*7.44;
       box(body,darkMetal,45.24,y,z,.3,6.0,7.0);uvEntrance.ubox(45.40,y,z,.14,5.7,6.7,0,3.0,2.8);
       box(body,cordisPanelMat,45.46,y+1.1,z,.1,.14,6.8);
-      if((c+r)%2) box(body,cordisSplitStone,45.45,y-1.9,z,.12,1.9,6.6);
+      if((c+r)%2) box(body,wallStone,45.45,y-1.9,z,.12,1.9,6.6);
     }
   }
   box(body,cordisTravertine,45.42,9.2,-4.1,0.38,0.72,80.6);
@@ -1360,13 +1371,13 @@ window.buildLanghamPlace=detail=>{
   // 6D. Cordis East Curved Champagne-Silver Panel Podium & Deeply Recessed Dark Shadow Gallery
   uvCordisPodium.ubox(22.2,6.0,9.8,8.8,12.0,52.5,0,5.2,3.8);
   // Street face below the terrace: rose granite parapet and piers, grey grilles between, dark shutters under (2022, 2025-10-11).
-  uvCordisSplit.ubox(17.72,11.2,9.8,0.26,1.8,52.6,0,4.8,3.0);
-  uvCordisSplit.ubox(17.72,4.55,9.8,0.22,0.7,52.6,0,4.8,3.0);
+  uvWall.ubox(17.72,11.2,9.8,0.26,1.8,52.6,0,4.8,3.0);
+  uvWall.ubox(17.72,4.55,9.8,0.22,0.7,52.6,0,4.8,3.0);
   // Bays differ (ref 27): metal sheets, a band of windows under louvres, the driveway, grilles, a shutter.
-  uvCordisSplit.ubox(17.72,9.55,9.8,.2,1.5,52.6,0,4.8,3.0);
+  uvWall.ubox(17.72,9.55,9.8,.2,1.5,52.6,0,4.8,3.0);
   for(let k=0;k<8;k++){
     const z=-16.1+k*7.4,c=z+3.7,kind="gdwmgws"[k];
-    uvCordisSplit.ubox(17.70,5.6,z,.32,11.2,.9,0,4.8,3.0);
+    uvWall.ubox(17.70,5.6,z,.32,11.2,.9,0,4.8,3.0);
     if(k>6) break;
     if(kind==="d"){box(body,darkMetal,18.9,4.3,c,.2,8.6,6.5);for(const e of [-3,3])box(body,cordisPodiumStone,18.3,4.3,c+e,1.2,8.6,.4);box(body,cordisPodiumStone,18.3,6.6,c,1.2,4.0,6);box(base,uplightGlow,18.3,4.56,c,.5,.05,4.5);continue;}
     if(kind==="w"){uvEntrance.ubox(17.68,6.6,c,.14,2.0,6.3,0,1.6,2);uvDarkLouver.ubox(17.66,8.1,c,.16,1.0,6.3,0,1.6,1.5);for(const e of [-2.1,0,2.1])box(body,cordisSilver,17.58,6.6,c+e,.1,2.0,.1);}
@@ -1488,31 +1499,19 @@ window.buildLanghamPlace=detail=>{
   uvLouver.finish(); uvLouverRoof.finish(); uvFoot.finish(); uvRoofStone.finish(); uvRoofSlot.finish();
   uvGranite.finish(); uvGraniteAccent.finish(); uvGraniteDark.finish();
   uvCordisGlass.finish(); uvCordisPanel.finish(); uvCordisPodium.finish();
-  uvCordisSplit.finish(); uvCordisTrav.finish(); uvCordisGallery.finish();
+  uvCordisSplit.finish(); uvWall.finish(); uvCordisTrav.finish(); uvCordisGallery.finish();
   uvDarkLouver.finish(); uvWarmLouver.finish(); uvAtrium.finish(); uvEntrance.finish();lowSkin.finish();
   uvArgyleGlass.finish(); uvShopBack.finish();
   uvPlaza.finish(); uvSidewalk.finish(); uvRoad.finish();
   uvGardenWall.finish(); uvGardenLawn.finish(); uvPlayground.finish(); uvGardenPlaza.finish();
 
-  // 7. SHARED HONG KONG PROPS: NATURAL BROADLEAF TREES (HK_PROPS.tree) & KMB BUS (HK_PROPS.bus)
+  // 7. SHARED HONG KONG PROPS: NATURAL BROADLEAF TREES (HK_PROPS.tree)
   const P=window.HK_PROPS;
   // The far tier keeps simple crowns; close up the garden kit plants everything (close/planting.js).
   if(far&&P&&P.tree) for(const [tx,ty,tz,h,sp,seed] of [[21.6,4.7,-46.2,7,7.6,4601],[19.8,.08,-62.2,9,8,4602],[20.2,.08,-77.6,9.4,8.6,4603],[25.6,.08,-86.2,9,8.4,4604],
     [39.2,4.68,-67.8,8.6,8.8,4605],[41.4,4.68,-54.8,7.6,7.4,4606]]){
     const tr=P.tree({species:"banyan",height:h,spread:sp,aerialRoots:0.08,density:0.88,seed},detail);tr.position.set(tx,ty,tz);(ty>9?body:base).add(tr);
   }
-  // Southbound KMB red Enviro500 MMC bus on Shanghai St (clear of x=7.8 centerline probe & North bridge 6.2 m soffit!)
-  if(P&&P.bus){
-    const bus=P.bus({
-      model:"e500mmc-12",livery:"kmb-red",
-      routeNumber:"36B",destination:["佐敦","Jordan"],
-      passengers:0.55,dirt:0.24,seed:46,ad:0
-    },detail);
-    bus.position.set(3.2,0.0,8.0);
-    bus.rotation.y=pi/2;
-    ground.add(bus);
-  }
-
   // 8. CLOSE-UP DETAILS & ALL 7 BLENDER 5.2.6 SCULPTED ASSETS
   let nightRefs=null;
   if(!far&&window.langhamPlaceDetails){

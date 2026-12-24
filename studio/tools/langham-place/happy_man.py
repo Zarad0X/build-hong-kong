@@ -4,7 +4,7 @@ Usage:
   blender -b --factory-startup --python-exit-code 1 -P studio/tools/langham-place/happy_man.py -- src/landmarks/langham-place/close/happy-man.js
 
 The sculpture is one continuous rod of bronze that swells at every joint, so it is built as a field:
-tapered capsules joined with a smooth minimum, then skinned with surface nets on a 0.115 m grid
+tapered capsules joined with a smooth minimum, then skinned with surface nets on a 0.098 m grid
 and settled on the true surface.
 Pure arithmetic on a fixed grid, so every build writes the same bytes.
 
@@ -45,7 +45,7 @@ RIGHT_LEG = [(-.20, .00, 4.50, .31), (.16, -.02, 4.16, .27), (.26, -.10, 3.72, .
 RIGHT_FOOT = [(4.12, -1.10, .41, .40), (3.92, -1.62, .30, .27), (3.72, -2.10, .40, .38), (3.46, -2.52, .52, .52), (3.08, -2.84, .40, .36),
               (2.76, -2.98, .44, .29), (2.62, -2.98, .74, .265)]
 CHAINS = [TORSO, LEFT_ARM, HEAD, RIGHT_ARM, LEFT_LEG, LEFT_FOOT, RIGHT_LEG, RIGHT_FOOT]
-STEP, BLEND = .115, .22
+STEP, BLEND = .098, .24
 
 points = np.array([p for c in CHAINS for p in c])
 low = points[:, :3].min(0) - .85
@@ -67,8 +67,8 @@ def smooth(points):
     p = [2 * p[0] - p[1]] + p + [2 * p[-1] - p[-2]]
     out = []
     for i in range(1, len(p) - 2):
-        for k in range(4):
-            t = k / 4
+        for k in range(10):
+            t = k / 10
             q = .5 * (2 * p[i] + (p[i + 1] - p[i - 1]) * t + (2 * p[i - 1] - 5 * p[i] + 4 * p[i + 1] - p[i + 2]) * t * t
                       + (3 * p[i] - p[i - 1] - 3 * p[i + 1] + p[i + 2]) * t ** 3)
             out.append(q)
@@ -86,7 +86,7 @@ def chain(points, at):
 
 
 def bronze(at):
-    """Signed distance to the bronze, flat underneath where it rests on the paving."""
+    """Signed distance to the bronze, flat underneath where it rests on the paving, with a rounded lower edge."""
     total = None
     for c in CHAINS:
         d = chain(smooth(c), at)
@@ -95,7 +95,9 @@ def bronze(at):
         else:
             h = np.clip(.5 + .5 * (total - d) / BLEND, 0, 1)
             total = total * (1 - h) + d * h - BLEND * h * (1 - h)
-    return np.maximum(total, -at[..., 2])
+    k = .16
+    h = np.clip(.5 + .5 * (total + at[..., 2]) / k, 0, 1)
+    return total * h - at[..., 2] * (1 - h) + k * h * (1 - h)
 
 
 field = bronze(grid)
@@ -119,12 +121,6 @@ for c in cells.tolist():
             total = [total[i] + pa[i] + (pb[i] - pa[i]) * t for i in range(3)]
             n += 1
     verts.append([low[i] + STEP * total[i] / n for i in range(3)])
-# Settle every vertex on the true surface: averaged crossings leave ripples that a polished bronze shows.
-verts = np.array(verts)
-for _ in range(4):
-    slope = np.stack([(bronze(verts + e) - bronze(verts - e)) / .02 for e in np.eye(3) * .01], axis=-1)
-    verts = verts - (bronze(verts) / np.maximum((slope ** 2).sum(axis=-1), .25))[:, None] * slope
-verts = [tuple(round(float(x), 5) for x in v) for v in verts]
 faces = []
 for axis in range(3):
     u, v = [(1, 2), (2, 0), (0, 1)][axis]
@@ -141,6 +137,21 @@ for axis in range(3):
             return index[tuple(q)]
         quad = [at(1, 1), at(0, 1), at(0, 0), at(1, 0)]
         faces.append(quad if inside[tuple(p)] else quad[::-1])
+
+# Even out the cells along the surface and settle every vertex on the true surface: crowded and stretched
+# cells leave ripples that a polished bronze shows.
+verts = np.array(verts)
+quads = np.array(faces)
+pairs = np.concatenate([quads[:, [k, (k + 1) % 4]] for k in range(4)])
+pairs = np.concatenate([pairs, pairs[:, ::-1]])
+degree = np.bincount(pairs[:, 0], minlength=len(verts))[:, None]
+for step in range(14):
+    if step < 12:
+        near = np.stack([np.bincount(pairs[:, 0], weights=verts[pairs[:, 1], c], minlength=len(verts)) for c in range(3)], axis=-1) / degree
+        verts = verts + .6 * (near - verts)
+    slope = np.stack([(bronze(verts + e) - bronze(verts - e)) / .02 for e in np.eye(3) * .01], axis=-1)
+    verts = verts - (bronze(verts) / np.maximum((slope ** 2).sum(axis=-1), .25))[:, None] * slope
+verts = [tuple(round(float(x), 5) for x in v) for v in verts]
 
 mesh = bpy.data.meshes.new("HappyMan")
 mesh.from_pydata(verts, [], faces)

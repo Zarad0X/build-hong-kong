@@ -111,7 +111,7 @@ window.buildTheMurray = function buildTheMurray(detail) {
 
   const std = (color, roughness = .8, metalness = 0, extra = {}) => new T.MeshStandardMaterial({color, roughness, metalness, ...extra});
   const mats = {
-    white: std(0xc6c4bf, .82), panel: std(0xc8c6c1, .75), bronze: std(0x7d6240, .5, .3), charcoal: std(0xaeaca6, .75),
+    white: std(0xc6c4bf, .82), rib: std(0xa9a8a4, .84), ribEdge: std(0x787875, .9), panel: std(0xc8c6c1, .75), bronze: std(0x7d6240, .5, .3), charcoal: std(0xaeaca6, .75),
     // Glazing is registered under the same names in every tier.
     glass: std(0x223039, .14, .28), glassClear: std(0x3a474b, .14, .2), glassRail: std(0x9cb9c2, .1, .18, {transparent: true, opacity: .36}), skylightGlass: std(0xaab4b6, .24, .16),
     deck: std(0x858785, .9), court: std(0x8d8f8f, .85), paving: std(0x86827b, .9), shade: std(0x4a4b4a, .9), dusk: std(0x26282a, .95),
@@ -142,11 +142,11 @@ window.buildTheMurray = function buildTheMurray(detail) {
     for (const [m, w, x, z, ry] of [[long, 2 * EL, 0, HZ - PROUD, 0], [long, 2 * EL, 0, PROUD - HZ, PI], [short, 2 * ES, HX - PROUD, 0, PI / 2], [short, 2 * ES, PROUD - HX, 0, -PI / 2]]) {
       const o = new T.Mesh(new T.PlaneGeometry(w, h), m); o.position.set(x, y, z); o.rotation.y = ry; gTower.add(o);
     }
-    // Ribs through all storeys, and the corner piers in the same plane.
+    // Ribs through all storeys, a shade darker and with a dark edge on the wall beside them, and the corner piers in the same plane.
     const ry = (Y_ARCH_TOP + Y_RIB_TOP) / 2, rh = Y_RIB_TOP - Y_ARCH_TOP, corner = solid([[-2.39, 0], [-CHAM, 0], [0, -CHAM], [0, -2.39], [-1.9, -2.39], [-2.39, -1.9]], 0, rh);
     for (const s of [1, -1]) {
-      for (let i = 1; i < 14; i++) addBox(gTower, mats.white, i * BAY_L - EL, ry, s * (HZ - .14), RIB, rh, .28);
-      for (let j = 1; j < 8; j++) addBox(gTower, mats.white, s * (HX - .14), ry, j * BAY_S - ES, .28, rh, RIB);
+      for (let i = 1; i < 14; i++) { addBox(gTower, mats.rib, i * BAY_L - EL, ry, s * (HZ - .14), RIB, rh, .28); addBox(gTower, mats.ribEdge, i * BAY_L - EL, ry, s * (HZ - PROUD), RIB + .30, rh, .16); }
+      for (let j = 1; j < 8; j++) { addBox(gTower, mats.rib, s * (HX - .14), ry, j * BAY_S - ES, .28, rh, RIB); addBox(gTower, mats.ribEdge, s * (HX - PROUD), ry, j * BAY_S - ES, .16, rh, RIB + .30); }
     }
     for (const [x, z, a] of [[HX, HZ, 0], [HX, -HZ, PI / 2], [-HX, -HZ, PI], [-HX, HZ, -PI / 2]]) pushInst(gTower, corner, mats.white, x, Y_ARCH_TOP, z, 1, 1, 1, 0, a, 0);
     // ---- Arcade: a wall with round-headed openings on each side, dark behind.

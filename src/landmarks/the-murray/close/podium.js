@@ -73,7 +73,7 @@ window.buildTheMurrayPodium = C => {
 
   // ---- The tree stands in a long planter of light grey granite with round ends, which runs on under the deck (July 2018).
   const oval = (cx, cz, l, w, n = 14) => { const o = []; for (const s of [1, -1]) for (let i = 0; i <= n; i++) { const a = -PI / 2 + PI * i / n; o.push([cx + s * (l / 2 - w / 2 + Math.cos(a) * w / 2), cz + s * Math.sin(a) * w / 2]); } return o; };
-  const bed = oval(13.6, 22.9, 15.6, 6.4), lawn = oval(13.6, 22.9, 14.8, 5.6);
+  const bed = oval(13.9, 23.9, 17.0, 8.2), lawn = oval(13.9, 23.9, 16.2, 7.4);
   K.prism(gPodium, m.graniteLight, bed, 0, .98, {top: m.graniteLight}); K.wall(gPodium, m.graniteDark, [...bed].reverse(), 0, .10, .05, {closed: true, proud: .04});
   K.field(gPlant, m.lawn, lawn, .995);
 
@@ -144,13 +144,13 @@ window.buildTheMurrayPodium = C => {
     for (let i = 0; i + 1 < path.length; i++) {
       const [ax, az] = path[i], [ex, ez] = path[i + 1], l = Math.hypot(ex - ax, ez - az), n = [-(ez - az) / l, (ex - ax) / l];
       for (const [side, share] of [[0, 1], [1, .7], [2, 1]]) {
-        const hh = side === 2 ? w : top(ax, az) - low(ax, az), count = Math.round(l * hh * density * share);
+        const hh = side === 2 ? w : top(ax, az) - low(ax, az), count = Math.round(l * hh * density * share * 1.35);
         for (let k = 0; k < count; k++) {
           const t = r() * l, u = r(), x = ax + (ex - ax) * t / l, z = az + (ez - az) * t / l, wob = (window.HK_PROPS.lib.noise3(x * 1.3, u * 3, z * 1.3, 4) - .5) * rough * 2;
           const yy = side === 2 ? top(x, z) + wob : low(x, z) + (top(x, z) - low(x, z)) * u, off = side === 0 ? wob : side === 1 ? -w - wob : -w * u;
           const nn = side === 2 ? V(0, 1, 0) : V(n[0] * (side ? -1 : 1), 0, n[1] * (side ? -1 : 1));
           const f = (yy - low(x, z)) / (top(x, z) - low(x, z));
-          plants.clip(V(x + n[0] * off, yy, z + n[1] * off), nn, .11 + .07 * r(), tone * (.5 + .5 * f) * (.74 + .5 * r()), r, r() < fresh ? 1 : 0);
+          plants.clip(V(x + n[0] * off, yy, z + n[1] * off), nn, .072 + .045 * r(), tone * (.5 + .5 * f) * (.74 + .5 * r()), r, r() < fresh ? 1 : 0);
         }
       }
     }
@@ -160,7 +160,7 @@ window.buildTheMurrayPodium = C => {
     for (const [p, q] of [[path[0], path[1]], [path.at(-1), path.at(-2)]]) {
       const l = Math.hypot(p[0] - q[0], p[1] - q[1]), d = [(p[0] - q[0]) / l, (p[1] - q[1]) / l], s = p === path[0] ? 1 : -1, n = [d[1] * s, -d[0] * s];
       const lo = typeof y0 === "function" ? y0(...p) : y0, hi = typeof y1 === "function" ? y1(...p) : y1;
-      for (let k = Math.round(w * (hi - lo) * density); k-- > 0;) { const u = r(), f = r(); plants.clip(V(p[0] - n[0] * w * u + d[0] * .06, lo + (hi - lo) * f, p[1] - n[1] * w * u + d[1] * .06), V(d[0], 0, d[1]), .11 + .07 * r(), tone * (.5 + .5 * f) * (.74 + .5 * r()), r, 0); }
+      for (let k = Math.round(w * (hi - lo) * density); k-- > 0;) { const u = r(), f = r(); plants.clip(V(p[0] - n[0] * w * u + d[0] * .06, lo + (hi - lo) * f, p[1] - n[1] * w * u + d[1] * .06), V(d[0], 0, d[1]), .072 + .045 * r(), tone * (.5 + .5 * f) * (.74 + .5 * r()), r, 0); }
     }
   };
   C.hedge = (path, y0, y1, w, o = {}) => { hedge(path, y0, y1, w, o); ends(path, y0, y1, w, (o.density ?? 26) * 1.3, o.tone ?? 1.6); };
@@ -195,8 +195,8 @@ window.buildTheMurrayPodium = C => {
   // Lane side north of the court: bronze doors in white panels below the band.
   K.wall(gPodium, m.wallLower, [[28.55, 15.4], [28.7, -8]], 0, B0, .3);
   for (const z of [12.2, 9.4]) { addBox(gPodium, m.glassClear, 28.66, 1.12, z, .05, 2.1, 1.9); addBox(gPodium, m.lobbyDark, 28.60, 1.12, z, .04, 2.2, 2.1); for (const dz of [-.98, 0, .98]) addBox(gPodium, m.bronze, 28.68, 1.12, z + dz, .09, 2.24, .08); addBox(gPodium, m.bronze, 28.68, 2.2, z, .09, .1, 2.04); }
-  // Two rows of four small bronze studs on the side of the second court pier (July 2018), and the drains at the pier feet.
-  for (let i = 0; i < 2; i++) for (let j = 0; j < 4; j++) addCyl(gPodium, m.gold, -C.EL + 2 * C.ARCH_L - .50, 1.75 + j * .17, 14.3 + i * .16, .045, .03, 0, PI / 2);
+  // Two rows of four small bronze studs on the side of the second pier along the court (July 2018), and the drains at the pier feet.
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 4; j++) addCyl(gPodium, m.gold, -C.EL + 3 * C.ARCH_L - .50, 4.50 + j * .15, 14.9 + i * .15, .034, .03, 0, PI / 2);
   for (let i = 1; i < 7; i++) addBox(gPodium, m.graniteDark, -C.EL + i * C.ARCH_L, .03, 15.52, 1.7, .03, .16);
   K.wall(gPodium, m.wallPlain, [[20.5, 15.6], [28.35, 15.6]], 0, 3.02, 0);
 };

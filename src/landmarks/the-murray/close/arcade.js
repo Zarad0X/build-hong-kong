@@ -48,17 +48,24 @@ window.buildTheMurrayArcade = C => {
   const sides = [[[CORE.x, -CORE.z], [-CORE.x, -CORE.z]], [[CORE.x, S], [CORE.x, -CORE.z]], [[-CORE.x, -CORE.z], [-CORE.x, S]]];
   for (const [a, b] of sides) {
     const l = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(-(b[1] - a[1]), b[0] - a[0]);
-    K.wall(gArches, m.lobbyGlass, [a, b], DECK, 7.66, 0); K.wall(gArches, m.louverDark, [a, b], 7.88, 9.34, 0); K.wall(gArches, m.gold, [a, b], 7.66, 7.88, .14, {proud: .06}); K.wall(gArches, m.gold, [a, b], DECK, DECK + .12, .12, {proud: .04});
+    K.wall(gArches, a[1] === b[1] ? m.entryGlass : m.lobbyGlass, [a, b], DECK, 7.66, 0); K.wall(gArches, m.louverDark, [a, b], 7.88, 9.34, 0); K.wall(gArches, m.gold, [a, b], 7.66, 7.88, .14, {proud: .06}); K.wall(gArches, m.gold, [a, b], DECK, DECK + .12, .12, {proud: .04});
     for (const y of [8.45, 8.90]) K.wall(gArches, m.gold, [a, b], y, y + .035, .05, {proud: .05});
     for (let u = P / 2; u < l / 2; u += P) for (const k of [-1, 1]) { const t = .5 + k * u / l; addBox(gArches, m.gold, a[0] + (b[0] - a[0]) * t, (DECK + 9.34) / 2, a[1] + (b[1] - a[1]) * t, .055, 9.34 - DECK, .12, ry); }
   }
   // Behind the glass: floor, dark back wall, a timber slat ceiling and warm lamps; sheer curtains in some bays.
-  K.wall(gArches, m.room, [[-15, 5.4], [15, 5.4], [15, -3.4], [-15, -3.4]], DECK, 7.7, 0, {closed: true}); K.field(gArches, m.lobbyFloor, [[-19, -8.4], [19, -8.4], [19, 6.7], [-19, 6.7]], DECK + .02); K.field(gArches, m.slats, [[-19, -8.4], [19, -8.4], [19, 6.8], [-19, 6.8]], 7.60, {down: true});
+  K.wall(gArches, m.room, [[3.32, -3.4], [15, -3.4], [15, 5.4], [-15, 5.4], [-15, -3.4], [-3.32, -3.4]].reverse(), DECK, 7.7, 0); K.field(gArches, m.lobbyFloor, [[-19, -8.4], [19, -8.4], [19, 6.7], [-19, 6.7]], DECK + .02); K.field(gArches, m.slats, [[-19, -8.4], [19, -8.4], [19, 6.8], [-19, 6.8]], 7.60, {down: true});
   for (const [a, b] of [[17.6, 13.8], [9.0, 7.2], [-9.4, -12.6], [-16, -18.4]]) K.wall(gArches, m.curtain, [[a, -7.9], [b, -7.9]], DECK + .05, 7.55, 0);
   // The entrance in the middle arch: a gold-framed door, a lit niche in depth, and a gold lattice in the next bay.
   for (const x of [.70, -.56]) addBox(gArches, m.gold, x, DECK + 1.42, -CORE.z - .04, .09, 2.84, .14); addBox(gArches, m.gold, .07, DECK + 2.82, -CORE.z - .04, 1.34, .09, .14);
-  addBox(gArches, m.timberWall, 1.2, DECK + 1.75, -5.0, .2, 3.5, 3.0); addBox(gArches, m.shelfWarm, .25, DECK + 1.75, -3.46, .75, .10, .06); addBox(gArches, m.shelfWarm, .25, DECK + 1.15, -3.46, .75, .06, .06); addBox(gArches, m.timberWall, .25, DECK + 1.5, -3.5, 1.3, 2.4, .05); addBox(gArches, m.lobbyMarble, -1.2, DECK + .5, -4.4, 1.6, 1.0, .5);
-  for (const [x, y, z] of [[.2, 6.9, -4.6], [-1.6, 6.6, -5.2], [2.6, 6.8, -5.4], [-3.4, 6.9, -4.8], [6.2, 6.7, -5.4], [11.2, 6.8, -5.0], [-14.4, 6.8, -5.2]]) addCyl(gArches, m.lampWarm, x, y, z, .10, .22);
+  // The hall runs back between boarded walls under a lower ceiling of red-brown slats, with shelves glowing at the
+  // far end and small lamps on the way (July 2022).
+  { const w0 = -3.32, w1 = 3.32, z0 = -8.25, z1 = 2.6, top = 7.25;
+    K.wall(gArches, m.hall, [[w1, z0], [w1, z1], [w0, z1], [w0, z0]], DECK, top, 0); K.field(gArches, m.hallFloor, [[w0, z0], [w1, z0], [w1, z1], [w0, z1]], DECK + .04);
+    K.field(gArches, m.hallSlats, [[w0, z0], [w1, z0], [w1, z1], [w0, z1]], top, {down: true}); K.wall(gArches, m.hall, [[w1, z0 - .02], [w0, z0 - .02]], top, 7.66, 0);
+    for (const [x, y, w] of [[1.5, 5.05, 1.9], [1.5, 5.5, 1.9], [1.5, 5.95, 1.9], [-1.7, 5.05, 1.3], [-1.7, 5.5, 1.3]]) addBox(gArches, m.hallGlow, x, y, z1 - .1, w, .10, .06);
+    addBox(gArches, m.timber, 1.5, DECK + .5, .9, 2.2, 1.0, .6); addBox(gArches, m.hallGlow, 1.5, DECK + 1.02, .62, 2.1, .04, .05); addBox(gArches, m.hall, -.75, DECK + 1.5, -2.4, .16, 3.0, 2.2);
+    for (const [x, z] of [[2.1, -6.2], [1.0, -4.1], [2.2, -1.9], [-2.3, -5.1], [-1.9, -1.2]]) addCyl(gArches, m.hallGlow, x, top - .03, z, .07, .05, 0, 0, true);
+    for (const [x, y, z] of [[2.5, 6.15, -3.4], [-2.4, 6.35, -3.0]]) { addCyl(gArches, m.hallGlow, x, y, z, .085, .15, 0, 0, true); addCyl(gArches, m.frame, x, (y + top) / 2, z, .012, top - y, 0, 0, true); } }
   for (let i = 0; i <= 6; i++) addBox(gArches, m.goldLit, -5.0 - i * .36, 5.72, -7.7, .035, 1.62, .05); for (let j = 0; j <= 7; j++) addBox(gArches, m.goldLit, -6.08, 4.92 + j * .23, -7.7, 2.2, .03, .05);
   // White podium wall that closes the arcade behind the outer piers on the short sides stays open to the deck.
 

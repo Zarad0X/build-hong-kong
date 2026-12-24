@@ -51,7 +51,7 @@ window.theMurrayMaterials = C => {
       }else{
         // A cast joint across the ribs at every sill, and a little dirt below it.
         k*=1.-.30*mLine(q.y-.10,.012,fw)*rib;k*=1.-.05*smoothstep(.55,.95,mV(vec2((p.x+p.z)*4.2,cell.y*3.+p.y*.22)));
-        if(rib<.5)k*=1.-.07*smoothstep(1.05,1.45,abs(q.x));else k*=mix(1.03,.80,step(.5,f<1.5?abs(n.x):abs(n.z)));
+        if(rib<.5)k*=1.-.07*smoothstep(1.05,1.45,abs(q.x));
       }
     }else{
       bool crown=p.y>${n4(Y_RIB_TOP)};float y=p.y-${n4(Y_RIB_TOP)},H=crown?.95167:1.14333,h=mod(y+H*200.,H);
@@ -60,6 +60,12 @@ window.theMurrayMaterials = C => {
       else if(a<e){float v=mod(a+${n4(BAY_L)}*.25,.5*(f<1.5?${n4(BAY_L)}:${n4(BAY_S)}));if(f>1.5)v=mod(a+.8,1.6);k*=1.-.40*mLine(min(v,(f<1.5?${n4(BAY_L / 2)}:1.6)-v),.014,fw);id=floor(a/1.65);}
       k*=.99+.022*mH(vec2(floor(y/H)+90.,f*7.+id+slant*3.));
       k*=1.-.03*smoothstep(.6,.95,mV(vec2((p.x-p.z)*2.6,p.y*.10)));tint=vec3(1.045,1.065,1.075);
+    }
+    // The ribs are a shade darker than the bands, their flanks darker again, and they leave a narrow dark edge on
+    // the band and the crown beside them (photographs 24, 28 and 30).
+    if(p.y<${n4(Y_RIB_TOP + .02)}&&a<e-.1){
+      if(rib>.5)k*=mix(.84,.50,step(.5,f<1.5?abs(n.x):abs(n.z)));
+      else if(d<.06&&n.y>-.4&&n.y<.4){float w2=f<1.5?${n4(BAY_L / 2)}:${n4(BAY_S / 2)},s=w2-.25-abs(q.x);k*=1.-.46*(1.-smoothstep(.05,.17+fw,s));}
     }
     vec3 c=diffuseColor.rgb*tint*lum*k;
     // Overcast daylight: the shade in the recesses is a little cooler than the lit faces.
@@ -169,6 +175,7 @@ window.theMurrayMaterials = C => {
   };
   m.glassClear = clear("lobby", 0x2f3a3c, .30, .10);
   m.lobbyGlass = clear("hall", 0x1a1d1d, .42, .13);
+  m.entryGlass = clear("entry", 0x140d08, .20, .05);
   m.glassRail = clear("rail", 0x86a49c, .16, .07);
   hk.glass("murray_rail_glass", m.glassRail0 = std(0x9cb9c2, .1, .18), .52, 16, 1.8);
   hk.glass("murray_lobby_glass", m.glassLobby0 = std(0x5d7784, .1, .24), .58, 22, 2.25);
@@ -206,17 +213,16 @@ window.theMurrayMaterials = C => {
   m.deck = slabs("deck", 0x8f918f, {slab: [.6, .3], cell: [4.6, 4.6], at: [1.2, 27.4], band: .26, turn: 45, dark: .64, vary: .28});
   m.ramp = slabs("ramp", 0x8f9394, {slab: [.6, .6], cell: [2.62, 2.62], at: [0, 12.1], band: .20, turn: 45, dark: .66, cross: 1});
   m.lane = slabs("lane", 0x727475, {slab: [.42, .30], cell: [7.6, 5.2], at: [30.5, 44.2], band: .34, turn: 0, dark: .58, vary: .26});
-  m.laneDeep = slabs("lane-deep", 0x2f3031, {slab: [.42, .30]}); m.walk = slabs("walk", 0x6d665d, {slab: [.4, .2], vary: .2});
+  m.laneDeep = slabs("lane-deep", 0x4a4a49, {slab: [.42, .30]}); m.walk = slabs("walk", 0x6d665d, {slab: [.4, .2], vary: .2});
   m.pave = slabs("pave", 0x7f7b75, {slab: [.6, .3], turn: 0});
   m.roofDeck = slabs("roof", 0x9b9a95, {slab: [.9, .45], turn: 45});
   // Light grey granite of the tree planter, in stones 1.2 m long.
-  m.graniteLight = std(0xa9a8a3, .8);
+  m.graniteLight = std(0x84857f, .8);
   hk.shader(m.graniteLight, "murray-light-granite", NORMAL + WALL + HOLD + `lum*=mix(.55,1.,mUnder(p));float k=.9+.16*mV(w*2.3)+near*.22*(mH(floor(w*210.))-.5),u=mod((abs(n.x)>abs(n.z)?p.z:p.x)+300.,1.2);
     if(abs(n.y)<.5){k*=1.-.45*mLine(min(u,1.2-u),.012,fw);k*=1.-.35*mLine(p.y-.80,.012,fw);k*=1.-.18*smoothstep(.5,0.,p.y);}outgoingLight=diffuseColor.rgb*lum*k;`, {}, NOISE + "uniform mat4 hkLocal;");
-  // Coursed stone of the park and school walls across the two roads.
-  m.masonry = std(0x77736a, .95, 0, {side: T.DoubleSide});
-  hk.shader(m.masonry, "murray-masonry", NORMAL + WALL + HOLD + `vec2 g=vec2(w.x/.55+.5*mod(floor(w.y/.27),2.)+.4*mH(vec2(floor(w.y/.27),3.)),w.y/.27),i=floor(g),e=min(fract(g),1.-fract(g))*vec2(.55,.27);
-    float k=.70+.55*mH(i)+.2*(mV(w*6.)-.5);k*=1.-.55*mLine(min(e.x,e.y),.022,fw);outgoingLight=diffuseColor.rgb*lum*k;`, {}, NOISE + "uniform mat4 hkLocal;");
+  // Plain render below the outer edges of the two roads: a base, not a wall anyone has photographed, so it stays quiet.
+  m.base = std(0x7d7b75, .95, 0, {side: T.DoubleSide});
+  hk.shader(m.base, "murray-base", NORMAL + WALL + HOLD + `outgoingLight=diffuseColor.rgb*lum*(.90+.12*mV(w*vec2(.35,.6)));`, {}, NOISE + "uniform mat4 hkLocal;");
   m.graniteDark = std(0x3c3e40, .7);
   hk.shader(m.graniteDark, "murray-dark-granite", NORMAL + WALL + HOLD + `lum*=mUnder(p);
     float k=.9+.2*mV(w*2.)+near*.5*(mH(floor(w*190.))-.5);float u=mod(w.x+300.,1.2);k*=1.-.5*mLine(min(u,1.2-u),.010,fw)*step(abs(n.y),.6);outgoingLight=diffuseColor.rgb*lum*k;`, {}, NOISE + "uniform mat4 hkLocal;");
@@ -230,8 +236,8 @@ window.theMurrayMaterials = C => {
   hk.shader(m.lawn, "murray-lawn", HOLD + `vec2 w=hkPos.xz;float fw=length(fwidth(w));outgoingLight=diffuseColor.rgb*lum*(.62+.5*mV(w*2.1)+.45*(mV(w*vec2(46.,38.))-.4)*(1.-smoothstep(.02,.08,fw)));`, {}, NOISE);
   // Clipped foliage: leaves of 5 to 8 cm computed over the face of the hedge, glossy on top, dark in the gaps.
   m.hedgeCore = std(0x3c5a22, .9);
-  hk.shader(m.hedgeCore, "murray-hedge-face", NORMAL + WALL + HOLD + `float fade=1.-smoothstep(.02,.07,fw),best=0.,tone=.5;
-    for(int L=0;L<3;L++){float c=.105-.016*float(L);vec2 g=w/c+float(L)*7.3,i=floor(g);
+  hk.shader(m.hedgeCore, "murray-hedge-face", NORMAL + WALL + HOLD + `float fade=1.-smoothstep(.013,.045,fw),best=0.,tone=.5;
+    for(int L=0;L<3;L++){float c=.066-.010*float(L);vec2 g=w/c+float(L)*7.3,i=floor(g);
       for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++){vec2 k=i+vec2(float(a),float(b));float h=mH(k+float(L)*31.);vec2 o=g-k-vec2(mH(k+3.7),mH(k+9.1));float t=h*6.283;o=mat2(cos(t),-sin(t),sin(t),cos(t))*o;
         float leaf=1.-smoothstep(.78,1.,length(o*vec2(1.25,2.5)));if(leaf>.2&&h+.35*float(L)>best){best=h+.35*float(L);tone=(.42+.85*mH(k+17.))*(.72+.28*float(L))*(1.-.35*smoothstep(.0,.12,abs(o.y)-.02)*.6)*(.8+.4*step(0.,o.y));}}}
     float lit=best>0.?tone:.12;vec3 c=mix(vec3(.012,.022,.008),vec3(.074,.099,.042),clamp(lit,0.,1.2));c=mix(c,vec3(.108,.140,.062),step(.93,mH(floor(w/.21)))*.35*fade);
@@ -253,8 +259,16 @@ window.theMurrayMaterials = C => {
     k*=1.-.30*mLine(min(u,.5633-u),.012,fw);k*=1.-.8*mLine(v-1.7,.045,fw);outgoingLight=diffuseColor.rgb*mix(.16,1.,step(n.z,-.5))*k*mix(.55,1.,min(lum,1.));`, {}, NOISE + "uniform mat4 hkLocal;");
   m.slats = std(0x6e4226, .7, 0, {emissive: 0x3a1c0a, emissiveIntensity: .5});
   hk.shader(m.slats, "murray-slats", HOLD + `float g=hkPos.z/.20,b=abs(fract(g)-.5),fw=fwidth(g);outgoingLight=(diffuseColor.rgb*min(lum,.8)*.7+vec3(.10,.045,.015))*mix(mix(.25,1.2,smoothstep(.12,.2,b)),.8,smoothstep(.25,.7,fw));`);
-  m.room = std(0x3a332b, .9); m.ceilingWarm = std(0x6b563f, .8, 0, {emissive: 0x3a2412, emissiveIntensity: .35});
-  m.timberDeep = std(0x17120e, .8); m.timberWall = std(0x54402f, .65);
+  m.room = std(0x43301f, .9); m.ceilingWarm = std(0x6b563f, .8, 0, {emissive: 0x3a2412, emissiveIntensity: .35});
+  m.timberDeep = std(0x5a4232, .8, 0, {side: T.DoubleSide});
+  // Dark brown boards under the north corner; daylight comes in from the opening (z = -23) and dies away inside.
+  hk.shader(m.timberDeep, "murray-timber-deep", NORMAL + HOLD + `float u=abs(n.y)>.5||abs(n.x)>.5?p.z:p.x,b=abs(fract(u/.24)-.5);outgoingLight=diffuseColor.rgb*mix(.35,1.,min(lum,1.))*mix(.16,.85,smoothstep(-8.,-22.,p.z))*(abs(n.y)>.5?.6:1.)*mix(1.,.45,smoothstep(.44,.49,b));`, {}, "uniform mat4 hkLocal;");
+  // The entrance hall behind the Garden Road glazing: red-brown boards, lit from the back and from the ceiling.
+  m.hall = std(0x38241a, .8, 0, {side: T.DoubleSide});
+  hk.shader(m.hall, "murray-hall", NORMAL + HOLD + `float u=abs(n.x)>.5?p.z:p.x,b=abs(fract(u/.55)-.5);outgoingLight=diffuseColor.rgb*(.30+.95*smoothstep(-7.,2.,p.z)*(.55+.45*smoothstep(4.2,6.8,p.y)))*mix(1.,.55,smoothstep(.47,.49,b));`, {}, "uniform mat4 hkLocal;");
+  m.hallSlats = std(0x64351f, .7, 0, {side: T.DoubleSide});
+  hk.shader(m.hallSlats, "murray-hall-slats", HOLD + `float g=hkPos.x/.26,b=abs(fract(g)-.5),fw=fwidth(g);outgoingLight=diffuseColor.rgb*mix(mix(.12,1.15,smoothstep(.14,.22,b)),.62,smoothstep(.3,.8,fw))*(.7+.5*smoothstep(-8.,0.,hkPos.z));`);
+  m.hallGlow = new T.MeshBasicMaterial({color: 0xd9913f}); m.hallFloor = std(0x2c1f16, .5); m.timberWall = std(0x54402f, .65);
   hk.shader(m.timberWall, "murray-timber", HOLD + `float u=hkPos.x+hkPos.z,b=fract(u/.14);outgoingLight=diffuseColor.rgb*lum*(.55+.5*smoothstep(.0,.25,b)*smoothstep(1.,.8,b))*(.85+.3*mV(vec2(u*7.,hkPos.y*.8)));`, {}, NOISE);
   m.white = m.arch; m.whitePanel = m.arch; m.whiteWarm = m.wallPlain;
 

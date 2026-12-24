@@ -55,10 +55,10 @@ window.buildTheMurrayStreet = C => {
     K.drape(gGround, asphalt("garden", 3.28, .2, `
       float d1=w.y-3.48,d2=w.y-6.70,d3=w.y-10.1;wh=rBar(d1,.05,fw)*step(fract(w.x/6.),.34);wh=max(wh,rBar(d2,.055,fw)*(1.-step(.92,fract(w.x/9.))));wh=max(wh,rBar(d3,.05,fw)*step(fract(w.x/6.+.3),.34));
       ye=max(max(rBar(w.y-.28,.05,fw),rBar(w.y-.50,.05,fw)),max(rBar(w.y-13.87,.05,fw),rBar(w.y-13.65,.05,fw)))*step(hkPos.x,30.);ye=max(ye,max(rBar(w.y-.28,.05,fw),rBar(w.y-.50,.05,fw))*step(42.,hkPos.x));`, LONG), gN, gS, up, {across: 8, step: 2});
-    // The far sides: a pavement, then the stone walls of the park and of the school, which carry the ground outside.
+    // The far sides: a pavement, then a low plain parapet that carries the edge of the model down to the ground.
     const off = (path, d) => { const o = K.outline(path); return path.map((_, i) => o.at(i, d)); };
-    for (const [near, back, h, end] of [[gS, false, 1.0, LONG], [b, true, 1.55, FADE]]) {
-      const far = back ? off(near, 3) : near.map(q => [q[0], q[1] - 3]), pave = fading(m.walk, "walk" + h, end), stone = fading(m.masonry, "stone" + h, end);
+    for (const [near, back, h, end] of [[gS, false, .45, LONG], [b, true, .8, FADE]]) {
+      const far = back ? off(near, 3) : near.map(q => [q[0], q[1] - 3]), pave = fading(m.walk, "walk" + h, end), stone = fading(m.base, "base" + h, end);
       K.drape(gGround, pave, near, far, kerbTop, {across: 1, step: 3});
       K.wall(gGround, fading(m.kerb, "kerb" + h, end), [...near].reverse(), (x, z) => H(x) - .05, kerbTop, .28);
       // Faces the road, and on its other side goes down to the level of the lane.
@@ -91,8 +91,8 @@ window.buildTheMurrayStreet = C => {
     c.fillStyle = "#ffffff"; c.textAlign = "center"; c.textBaseline = "middle";
     // Chinese characters are painted taller than the Latin capitals; both are stretched along the road.
     const cjk = t => t.charCodeAt(0) > 9999, share = lines.map(t => cjk(t) ? 1.35 : 1), unit = Hh / share.reduce((a, b) => a + b, 0); let y = 0;
-    lines.forEach((text, i) => { const each = unit * share[i]; c.save(); c.translate(W / 2, y + each / 2); y += each; c.font = `700 100px ${cjk(text) ? '"PingFang HK","Noto Sans CJK TC",' : ""}"Arial Narrow",Arial,sans-serif`;
-      const wide = c.measureText(text).width; c.scale(Math.min(W * .96 / wide, cjk(text) ? 9 : W * .20 / 60), each * (cjk(text) ? .82 : .98) / 100); c.lineWidth = cjk(text) ? 1.5 : 4; c.strokeStyle = "#ffffff"; c.fillText(text, 0, 0); c.strokeText(text, 0, 0); c.restore(); });
+    lines.forEach((text, i) => { const each = unit * share[i]; c.save(); c.translate(W / 2, y + each / 2); y += each; c.font = `900 100px ${cjk(text) ? '"PingFang HK","Noto Sans CJK TC",' : ""}"Arial Narrow",Arial,sans-serif`;
+      const wide = c.measureText(text).width; c.scale(Math.min(W * .96 / wide, cjk(text) ? 9 : W * .20 / 60), each * (cjk(text) ? .82 : .98) / 100); c.fillText(text, 0, 0); c.restore(); });
   });
   // Garden Road, downhill lanes: the reader comes from -x and looks towards +x, so letters stand towards +x and the
   // first line lies farthest downhill (July 2018).
@@ -178,9 +178,12 @@ window.buildTheMurrayStreet = C => {
     const outer = [[-38.9, -11.95], [-45, -11], [-50.4, -7.7], [-53.8, -2.6], [-54.4, 3.9], [-55.5, 8.4]], inner = [[-38.9, -7.6], [-44.4, -6.9], [-47.8, -4.3], [-49.7, -.2], [-49.6, 4.8], [-48.6, 10]];
     const fall = (x, z) => { const t = Math.min(1, Math.max(0, (-38.9 - x) / 11 + Math.max(0, z + 4) / 16)); return 3.86 + (H(-52) - 3.86) * t * t * (3 - 2 * t); };
     K.drape(gGround, asphalt("drive", 9, 0, ""), outer, inner, (x, z) => fall(x, z) + .02, {across: 4, step: 1.5});
-    K.wall(gGround, m.kerb, [...outer].slice(0, 5).reverse(), fall, (x, z) => Math.max(fall(x, z), H(x)) + .7, .25); K.wall(gGround, m.kerb, inner.slice(0, 5), fall, (x, z) => Math.max(fall(x, z), H(x)) + .5, .25);
+    K.wall(gGround, m.kerb, [...outer].slice(0, 5).reverse(), -.3, (x, z) => Math.max(fall(x, z), H(x)) + .7, .25); K.wall(gGround, m.kerb, inner.slice(0, 5), -.3, (x, z) => Math.max(fall(x, z), H(x)) + .5, .25);
     K.field(gGround, m.lawn, [[-39, -7.4], [-39, 17.7], [-36, 20.6], [-45.4, 12], [-48.8, 8], [-49.8, 4.6], [-49.9, -.2], [-48, -4], [-44.4, -6.6]], x => H(x) + .1);
     K.field(gGround, m.lawn, [[-7.2, -28.2], [-33.1, -28.4], [-35.4, -22.6], [-39, -17.1], [-39, -12.2], [-45, -11.3], [-50.6, -7.9], [-54, -2.6], [-54.6, 4], [-56, 6], [-62, 0], [-62, -28.4], [-33.1, -28.4]].slice(1), x => H(x) + .1);
+    // The lawns, the mouth of the drive and the pavement are closed down to the level of the lane.
+    for (const edge of [[[-48.6, 10], [-45.4, 12.05], [-36, 20.6]], [[-33, -28.4], [-62, -28.4], [-62, 0], [-56, 6], [-55.5, 8.4]]]) K.wall(gGround, m.base, edge, -.3, x => H(x) + .14, .25);
+    K.wall(gGround, m.base, [[-55.5, 8.4], [-48.6, 10]], -.3, (x, z) => fall(x, z) - .06, .2); K.wall(gGround, m.base, [[-62, -29.85], [-6.9, -29.85]], -.3, x => H(x) + .08, .2); K.wall(gGround, m.base, [[-62, -28.3], [-62, -29.85]], -.3, x => H(x) + .09, .2);
     K.drape(gGround, m.walk, [[-6.9, -28.1], [-62, -28.35]], [[-6.9, -29.85], [-62, -29.85]], x => H(x) + .11, {across: 1, step: 3});
     for (const [x, z, h] of [[-42.6, 4.5, 6.2], [-43.8, 11.2, 5.4], [-41.4, -2.6, 5.0], [-44.5, -19.5, 7.2], [-41, -25.4, 6.4], [-52, -15, 7.6]]) plants.broadleaf(x, H(x) + .1, z, h, {kind: "olive", spread: h * .85, base: .3, seed: x});
   }

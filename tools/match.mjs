@@ -12,7 +12,8 @@
 //   3. Renders the model for each: from hint.view, else from where the hint or the photograph's
 //      GPS puts the camera, else from the nearest of the viewer's views. The first round covers
 //      every relevant photograph, later ones those of unsettled differences. Every round also
-//      renders the model from standing height on eight sides.
+//      renders the model from standing height on eight sides, and lists all wording on the model
+//      under "signs" in match.json, for the reviewer to find each on a photograph.
 //   4. Writes shots/<id>/match/<photo>-r<round>.jpg and shots/<id>/match.html. Earlier rounds stay.
 //   5. --note copies the reviewer's findings into the public 差異清單 of
 //      studio/landmarks/<id>.md: links and dates only, never the photographs or local paths.
@@ -30,7 +31,7 @@ import path from "node:path";
 import {openPage,serve} from "./browser.mjs";
 import {atlasRoutes,loadRegistry,root,source} from "./registry.mjs";
 import {version} from "./quality.mjs";
-import {aspects,blankMatch,checkMatch,dateKey,distanceMap,edgeMap,edgeScore,modelEdges,noteSection,openRound,outdated,photosFor,readDiffs,search,severities,stale,statuses,upgradeMatch,verdicts,withSection} from "./match-core.mjs";
+import {aspects,blankMatch,checkMatch,dateKey,distanceMap,edgeMap,edgeScore,likely,modelEdges,noteSection,openRound,openSigns,outdated,photosFor,readDiffs,search,severities,stale,statuses,unjudged,upgradeMatch,verdicts,withSection,wording} from "./match-core.mjs";
 
 const usage=`Usage: npm run match -- <id> [options]
                    the first round renders every relevant photograph, later rounds those of
@@ -79,7 +80,18 @@ const setup=(id,photo)=>`
   const picture=new Image();picture.src=${JSON.stringify(photo)};await picture.decode();
   const H=900,W=Math.round(picture.naturalWidth/picture.naturalHeight*H),aspect=W/H;
   // The model, the scene and the renderers are built once and serve every photograph.
-  const kept=window.hkMatch??={},model=kept.model??=window.buildHongKongLandmark(${JSON.stringify(id)});
+  const kept=window.hkMatch??={},model=kept.model??=(()=>{
+    // Everything written on the textures is noted, so that a reviewer can check each sign.
+    const pen=CanvasRenderingContext2D.prototype,sheets=new Map(),own={};kept.words=[];
+    for(const name of ["fillText","strokeText"]){
+      own[name]=pen[name];
+      pen[name]=function(text,...rest){
+        if(!sheets.has(this.canvas))sheets.set(this.canvas,sheets.size);
+        kept.words.push([sheets.get(this.canvas),String(text)]);return own[name].call(this,text,...rest);
+      };
+    }
+    try{return window.buildHongKongLandmark(${JSON.stringify(id)});}finally{Object.assign(pen,own);}
+  })();
   const box=new T.Box3();model.updateMatrixWorld(true);
   model.traverseVisible(o=>{if(o.isMesh&&o.name!=="studio_only_road_extension")box.expandByObject(o);});
   const centre=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),reach=Math.hypot(size.x,size.z)/2;
@@ -115,14 +127,21 @@ const setup=(id,photo)=>`
   function groundAt(x,z){
     const k=Math.round(x*2)+","+Math.round(z*2);
     if(groundCache.has(k))return groundCache.get(k);
-    down.set(new T.Vector3(x,box.max.y+5,z),new T.Vector3(0,-1,0));
-    let y=box.min.y;
-    for(const hit of down.intersectObject(model,true)){
-      if(!hit.object.visible||!hit.face)continue;
-      const n=hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
-      if(n.y>.7&&hit.point.y<=box.min.y+6){y=Math.max(y,hit.point.y);}
+    const here=levels(x,z);
+    let base=box.min.y;
+    if(!here.some(y=>y<=base+6)){
+      // Nothing near the bottom: the site climbs, or this is a bridge over ground nobody modelled.
+      // On a hillside most spots around have ground too, and its height is that of the lowest.
+      const around=[here,...[0,1,2,3,4,5,6,7].map(i=>levels(x+8*Math.sin(i*Math.PI/4),z+8*Math.cos(i*Math.PI/4)))].filter(list=>list.length);
+      if(here.length&&around.length>4)base=Math.max(base,Math.min(Math.min(...here),Math.min(...around.map(list=>Math.min(...list)))+6));
     }
+    const y=Math.max(base,...here.filter(y=>y<=base+6));
     groundCache.set(k,y);return y;
+  }
+  // Heights of the upward-facing surfaces above and below one spot.
+  function levels(x,z){
+    down.set(new T.Vector3(x,box.max.y+5,z),new T.Vector3(0,-1,0));
+    return down.intersectObject(model,true).filter(hit=>hit.object.visible&&hit.face&&hit.face.normal.clone().transformDirection(hit.object.matrixWorld).y>.7).map(hit=>hit.point.y);
   }
   const views=model.userData.detailViews??{};
   function place(p){
@@ -218,7 +237,9 @@ const roughScript=(id,photo,job)=>`(async()=>{
     const [x,z]=job.point,eye=job.eye??1.6,y=groundAt(x,z)+eye,flat=Math.hypot(centre.x-x,centre.z-z);
     const ray=new T.Raycaster(new T.Vector3(x,y,z),new T.Vector3(centre.x-x,0,centre.z-z).normalize());
     const ahead=ray.intersectObject(model,true).find(h=>h.object.visible)?.distance??Infinity;
-    if(flat>5&&ahead>3&&(job.trusted||Math.max(size.x,size.y,size.z)>flat*.6)){
+    // Off the edge of a modelled hillside there is no ground to stand on, and the spot is under it.
+    const buried=!levels(x,z).length&&[.25,.5,.75].some(s=>groundAt(x+(centre.x-x)*s,z+(centre.z-z)*s)>box.min.y+6.5);
+    if(flat>5&&ahead>3&&!buried&&(job.trusted||Math.max(size.x,size.y,size.z)>flat*.6)){
       const pitch=Math.atan2(centre.y-y,flat)*180/Math.PI,fov=job.fov??65;
       // Few people tilt a camera far up: a tower near by is seen by its foot, as in the photograph.
       place([x,z,eye,fov,job.pan??0,(job.tilt??0)+Math.min(pitch,eye>20?0:22)-pitch]);note="照片的大致位置";
@@ -377,6 +398,8 @@ async function main(args){
 
   if(opts.note){
     assert(match.findings?.length,"match.json has no findings yet. The independent reviewer fills them first.");
+    const unseen=unjudged(match);
+    assert(!unseen.length||!match.reviews.at(-1)?.reviewer,`Nobody has said whether these photographs show this place: ${unseen.join(", ")}. The reviewer opens shots/${id}/match/contact.jpg and sets photos.<file>.relevant to true or false; the newest street photographs matter most.`);
     const old=outdated(match);
     assert(!old.length,`Round ${match.reviews.at(-1)?.round} rests on pictures of an older model: ${old.join(", ")}. Run npm run match -- ${id} --only ${old.map(f=>f.slice(0,-4)).join(",")} and have them looked at.`);
     const notePath=path.join(root,"studio","landmarks",id+".md");
@@ -448,7 +471,7 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
 
   // Contact sheet, newest first, date large.
   const byDate=[...index].sort((a,b)=>dateKey(b.taken).localeCompare(dateKey(a.taken)));
-  const guess=p=>p.named||p.found==="category";
+  const start=new Set(likely(index,place.breadth)),guess=p=>start.has(p);
   const relevantOf=p=>match.photos?.[p.file]?.relevant;
   const contact=async page=>{
    const server=await serve(dir,0);
@@ -468,7 +491,7 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
   const marked=index.some(p=>relevantOf(p)===true),wanted=[...names(opts.only??""),...names(opts.solve??"")];
   const picked=wanted.length?photosFor(match,wanted):opts.all||match.round===1?index.filter(marked?p=>relevantOf(p)===true:guess).map(p=>p.file):photosFor(match);
   const chosen=picked.map(f=>byFile.get(f)).filter(Boolean),guessed=[];
-  if(!marked)console.log("No photograph is marked relevant in match.json yet. Using the ones whose title or category names this place;\n"+
+  if(!marked)console.log("No photograph is marked relevant in match.json yet. Using the ones that name this place and the newest taken beside it;\n"+
     "look at shots/"+id+"/match/contact.jpg and mark photos.<file>.relevant true or false, then run again.\n");
   if(match.round>2)console.log(`Round ${match.round}: two rounds is the usual limit. If a severe difference is still there, stop and leave it to the maintainer.\n`);
 
@@ -479,6 +502,7 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
       eye[kind]=sheet.count;
       await writeFile(path.join(out,`eye-${kind}-r${match.round}.jpg`),png(sheet.data));
     }
+    openSigns(match,wording(await viewer.evaluate("window.hkMatch.words")));
     const metres=([lng,lat])=>[(lng-place.coordinates[0])*111320*Math.cos(place.coordinates[1]*Math.PI/180),-(lat-place.coordinates[1])*110574];
     for(const photo of chosen){
       const entry=match.photos[photo.file]??={},hint=entry.hint??{},name=photo.file.slice(0,-4),started=Date.now(),data=await photoData(photo.file);
@@ -544,6 +568,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 <p>模型版本 ${key} · 實景狀態 ${esc(match.state)} · 複核者 ${esc(review?.reviewer)||"未填"}。僅供本機查看，照片屬原作者，勿提交。</p>
 <p>照片和模型只是<b>大致同角度</b>（標「角度未核」的可能連拍的部位都不同，先改 <code>hint.view</code>）：比材質、細節、構件、層數、開間和明顯的比例錯誤。標「同一相機」並有黃線的才可以比細微比例。標「舊照」時以較新的照片為準。</p>
 <h2>差異</h2>${table(match.findings??[])}
+${Object.keys(match.signs??{}).length?`<h2>模型上的文字</h2><p>逐句在照片原尺寸裏找。讀不到、寫法或底色不同的都要列出來。</p><table><tr><th>文字</th><th>照片</th><th>說明</th></tr>${Object.entries(match.signs).map(([t,a])=>`<tr><td>${esc(t)}</td><td>${a.seen===true?esc(a.photo):a.seen===false?"讀不到":"未看"}</td><td>${esc(a.source||a.why)}</td></tr>`).join("")}</table>`:""}
 <h2>逐項結論</h2><table><tr><th>標準</th><th>結論</th><th>依據</th><th>差異</th></tr>${judged.join("")}</table>
 <h2>行人視角</h2><p>眼高 1.6 米，由程式沿建築外圍取位。拿來判斷「街上看」和「走近看」；朝着空地、山坡或水面的不用理會。</p>
 ${eyes.map(([f,n])=>`<figure><a href="match/${esc(f)}"><img loading="lazy" src="match/${esc(f)}" alt="${esc(f)}"></a><figcaption>第 ${n} 輪${n<match.round?"（上一輪，用來看有沒有變差）":""}</figcaption></figure>`).join("")||"<p>程式找不到可以站的位置，請用眼高接近 1.6 米的登記視角（hint.view）。</p>"}

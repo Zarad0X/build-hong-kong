@@ -5,7 +5,7 @@ window.centralFerryPiers=k=>{
   const foot=window.makeCentralFerryColumnCapital(T);
   for(const[p,x,y,z,r,h]of feet)put(p,foot,m.sage,x,y,z,r,h,r);
   const roofY=u=>ridge-Math.abs(u)*slope;
-  const clear=new T.MeshStandardMaterial({color:"#a9c4bf",roughness:.12,transparent:true,opacity:.26,depthWrite:false,side:T.DoubleSide});
+  const clear=new T.MeshStandardMaterial({color:"#5d7a72",roughness:.18,transparent:true,opacity:.22,depthWrite:false,side:T.DoubleSide});
   const orange=new T.MeshStandardMaterial({color:"#c4552a",roughness:.7}),yellow=new T.MeshStandardMaterial({color:"#b9992e",roughness:.7}),
     dullRed=new T.MeshStandardMaterial({color:"#7c332d",roughness:.7}),red=new T.MeshStandardMaterial({color:"#b5342a",roughness:.6}),
     tube=new T.MeshStandardMaterial({color:"#fbf8ee",roughness:.5,emissive:"#fff6e2",emissiveIntensity:.95}),deckRed=new T.MeshStandardMaterial({color:"#8d2f2c",roughness:.75});

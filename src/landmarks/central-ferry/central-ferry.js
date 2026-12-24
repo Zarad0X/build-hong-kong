@@ -38,10 +38,10 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
   const m={
     cream:std("#d9d0ba",.86),white:std("#eceae2",.84),sage:std("#a2b08d",.84),stone:std("#8f9088",.9),
     gutter:std("#49665a",.6),darkFascia:std("#4a5d55",.62),coping:std("#d6caa6",.86),
-    roof:std("#4b9296",.82,two),roofBox:std("#4a8286",.7),slab:std("#c6c4ba",.86),
+    roof:std("#478a90",.82,two),roofBox:std("#467c82",.7),slab:std("#c6c4ba",.86),
     rail:std("#587a80",.55),capital:std("#cfd0ba",.84),frame:std("#2e403b",.55),steel:std("#b9bdbc",.4),greySteel:std("#7c8482",.6),
     fender:std("#26262a",.95),void:std("#1b1f20",1),concrete:std("#a39d8f",.92),
-    tile:std("#a5a69f",.85),terrace:std("#7d827b",.88),brick:std("#855d4b",.9),granite:std("#b3aca2",.85),
+    tile:std("#9f988f",.85),terrace:std("#7d827b",.88),brick:std("#855d4b",.9),granite:std("#b3aca2",.85),
     asphalt:std("#6b6e6f",.95),road:std("#8f8c84",.95),soil:std("#4d4537",1),
     charcoal:std("#3d4246",.8),cobalt:std("#2a76ad",.45),paleBlue:std("#5b9cc8",.4),grey:std("#a9aba8",.86),
     glassPier:std("#2a3a3d",.2,two),glassMuseum:std("#25404e",.18,two),glassBox:std("#5d7672",.2,two),

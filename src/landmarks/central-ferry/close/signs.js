@@ -73,7 +73,7 @@ window.centralFerrySigns=k=>{
   // Shop names that can be read in the gallery of the west wing (6 March 2026), plain lettering on their hanging boards.
   {
     const gz=-43.02;
-    const oval=(x,s,bg,ink,font,wide=1)=>{const y=Y(9.02),z=gz+.62;k.beam(hall,m.frame,v(x,y+.42,gz),v(x,y+.42,z+.5),.035,.035);for(const yaw of[PI/2,-PI/2]){const o=print(hall,.98,.52,x+Math.sin(yaw)*.02,y,z,yaw,(c,w,h)=>{c.fillStyle="#e7dfc8";c.beginPath();c.ellipse(w/2,h/2,w/2,h/2,0,0,7);c.fill();c.fillStyle=bg;c.beginPath();c.ellipse(w/2,h/2,w/2-.03,h/2-.03,0,0,7);c.fill();text(c,s,w/2,h/2,.2*wide,font,ink,"center",w-.2);},{clear:true,res:300,glow:.4});}};
+    const oval=(x,s,bg,ink,font,wide=1)=>{const y=Y(9.02),z=gz+.62;k.beam(hall,m.frame,v(x,y+.42,gz),v(x,y+.42,z+.5),.035,.035);for(const yaw of[PI/2,-PI/2]){const o=print(hall,.78,.42,x+Math.sin(yaw)*.02,y,z,yaw,(c,w,h)=>{c.fillStyle="#e7dfc8";c.beginPath();c.ellipse(w/2,h/2,w/2,h/2,0,0,7);c.fill();c.fillStyle=bg;c.beginPath();c.ellipse(w/2,h/2,w/2-.03,h/2-.03,0,0,7);c.fill();text(c,s,w/2,h/2,.17*wide,font,ink,"center",w-.16);},{clear:true,res:300,glow:.4});}};
     oval(26.2,"Laurence Lai","#22312f","#d8d6c4",ROMAN,.72);oval(31.9,"自然派","#c4502c","#fbf4e2",SONG);oval(36.4,"SUBWAY","#1f2e33","#c9d3d0",SANS,.75);
     print(hall,1.9,.62,21.3,Y(9.13),gz+.12,0,(c,w,h)=>{text(c,"STAR",w/2,h/2,"900 .62",SANS,"#e2a51f","center",w);},{clear:true,res:260,glow:.9});
   }

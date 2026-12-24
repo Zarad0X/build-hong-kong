@@ -104,7 +104,7 @@ window.centralFerryWaterfront=k=>{
   for(let i=0;i<edges.length;i+=2){
     const a=edges[i],b=edges[i+1];if(b-a<2)continue;
     // Leaves over all of the soil: strap leaves by the promenade, broad ones higher up.
-    const cell=atlas?.52:.36;
+    const cell=atlas?.50:.31;
     for(let x=a+.35;x<b-.3;x+=cell)for(let z=g1+.25;z<g0-.45;z+=cell){
       const low=z>-30.2,q=.62+.62*rnd(),strap=rnd()<(low?.62:.30),t=rnd()<.24?lime:rnd()<.5?green:fresh,f=v(rnd()-.5,strap?.35:.9,rnd()-.2).normalize();
       G.card(v(x+(rnd()-.5)*cell,yAt(z)+(strap?.0:.15+.12*rnd()),z+(rnd()-.5)*cell),strap?v(rnd()-.5,.25,rnd()-.5).normalize():f,strap?v((rnd()-.5)*.5,1,(rnd()-.5)*.5).normalize():v(rnd()-.5,.45,rnd()-.5).normalize(),strap?.6:.46,strap?.52+.2*rnd():.46,strap?"grass":"big",v(0,1,0),[t[0]*q*.8,t[1]*q*.8,t[2]*q*.8],rnd);

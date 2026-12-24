@@ -118,7 +118,7 @@ window.centralFerryPavilion=k=>{
       for(const s of[0,1])for(let y=0;y<3;y++)for(let i=0;i<8;i++){const t=i/8,x=s?w-t*w*.2:t*w*.2,q=(1-t*.45);c.fillStyle=goods[Math.floor(r()*3)];c.fillRect(x+(s?-22:4),110+y*85*q+t*40,18*q,(30+r()*34)*q);}
       // Counter and stock.
       c.fillStyle="#8a6d4c";c.fillRect(w*.56,280,w*.25,90);c.fillStyle="#2a2521";c.fillRect(w*.56,274,w*.25,8);for(let i=0;i<4;i++){c.fillStyle=["#b08b5b","#a47d4c"][i%2];c.fillRect(60+i*38,h-70-(i%2)*46,46,62);}
-      c.fillStyle="rgba(18,26,24,"+(on?0:.40)+")";c.fillRect(0,0,w,h);
+      c.fillStyle="rgba(18,26,24,"+(on?0:.56)+")";c.fillRect(0,0,w,h);
       // Posters on the glass, no words; a curtain of clear strips in the doorway.
       for(let i=0;i<4;i++){const x=[34,170,690,860][i],b=90+r()*60;if((i+n)%4===3)continue;c.fillStyle=["#dcd8c8","#c9d8cf","#e2c9a0","#cdd6dd"][Math.floor(r()*4)];c.fillRect(x,150+40*r(),104,b+60);c.fillStyle=goods[Math.floor(r()*3)];c.fillRect(x+10,165+44*r(),84,b*.55);}
       c.fillStyle="rgba(210,222,218,.16)";for(let x=430;x<580;x+=18)c.fillRect(x,64,13,h-70);
@@ -159,7 +159,7 @@ window.centralFerryPavilion=k=>{
     for(let i=-4;i<=4;i++){const a=v(U(fan(i,0)),Y(9.72),-40.2),b=v(U(fan(i,1)),Y(9.72),-55.8);beam(p,m.white,a,b,.34,.36);beam(p,m.sage,a.clone().add(v(0,-.19,0)),b.clone().add(v(0,-.19,0)),.24,.03);
       if(i%2)for(const t of[.09,.91]){put(p,new T.CylinderGeometry(1,1,1,12),k.tube,U(fan(i,t)),Y(9.44),-40.2-15.6*t,.12,.06,.12);put(p,new T.CylinderGeometry(1,1,1,12),m.greySteel,U(fan(i,t)),Y(9.51),-40.2-15.6*t,.15,.10,.15);}
       for(const e of[-.8,.8])beam(p,m.white,v(U(fan(i+e*.5,.05)),Y(9.82),-41),v(U(fan(i+e*.5,.95)),Y(9.82),-55),.03,.03,rod);}
-    for(const x of[-5.4,5.4])for(const z of[-45,-51]){post(p,m.frame,U(cx+x*.5),z,Y(9.2),Y(9.9),.012,rod);put(p,new T.CylinderGeometry(.45,1,1,12),m.frame,U(cx+x*.5),Y(9.1),z,.17,.2,.17);put(p,new T.SphereGeometry(1,10,6),k.tube,U(cx+x*.5),Y(8.99),z,.1,.09,.1);}
+    for(const x of[-5.4,5.4])for(const z of[-45,-51]){post(p,m.frame,U(cx+x*.5),z,Y(9.2),Y(9.9),.012,rod);put(p,new T.CylinderGeometry(.45,1,1,12),m.frame,U(cx+x*.5),Y(9.12),z,.13,.16,.13);put(p,new T.SphereGeometry(1,10,6),k.tube,U(cx+x*.5),Y(9.03),z,.075,.07,.075);}
     for(const x of s>0?[38.5,59.6]:[38.5])for(const z of[-53,-43])k.column(p,U(x),z,fy,Y(9.9),{r:.34,foot:0,ring:Y(9.3)});
   }
   // Ground floor of the wings: stepped stone feet to the columns, framed blank boards and steel doors on the white block.

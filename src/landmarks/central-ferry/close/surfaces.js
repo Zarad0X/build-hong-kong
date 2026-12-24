@@ -40,7 +40,7 @@ window.centralFerrySurfaces=k=>{
       if(d<-.3)return 1.;
       // The open hall and the galleries get more light than the middle of a pier.
       float hall=step(14.2,abs(p.x))*step(p.z,-39.)*step(9.,p.y),in1=cfInside();
-      float want=mix(mix(mix(.25,.055,smoothstep(0.,6.,d)),mix(.54,.34,smoothstep(0.,8.,d)),in1),mix(.55,.38,smoothstep(0.,8.,d)),hall);
+      float want=mix(mix(mix(.25,.055,smoothstep(0.,6.,d)),mix(.54,.34,smoothstep(0.,8.,d)),in1),abs(p.x)>62.95||abs(p.x)<38.?mix(.46,.26,smoothstep(0.,6.,d)):mix(.52,.36,smoothstep(0.,8.,d)),hall);
       want*=mix(1.,.86,abs(n.x)+abs(n.z)*.6);
       // Warm spot lamps under both ends of the beams in the hall.
       want+=hall*step(11.35,p.y)*step(abs(abs(p.x)-49.),11.)*.30*(exp(-(p.z+41.6)*(p.z+41.6)*.16)+exp(-(p.z+54.4)*(p.z+54.4)*.16));
@@ -50,12 +50,12 @@ window.centralFerrySurfaces=k=>{
     // After dark: tube lights under the floors; floodlights at the parapets wash the clock building from the top down.
     vec3 cfGlow(vec3 p,vec3 n){
       float d=cfIn(p);
-      vec3 g=vec3(1.,.95,.84)*(.26+.42*cfTube(p))*smoothstep(-.7,1.2,d)*(p.x<-30.&&p.z>-14.&&p.y>8.5?.2:1.);
+      vec3 g=vec3(1.,.95,.84)*((abs(p.x)<14.4&&p.y<8.?.62:.26)+.42*cfTube(p))*smoothstep(-.7,1.2,d)*(p.x<-30.&&p.z>-14.&&p.y>8.5?.2:1.);
       float front=step(abs(p.x),14.6)*step(abs(p.z+48.),13.4),w=0.;
-      if(p.y>7.9&&p.y<15.9)w=.20+1.05*exp((p.y-15.5)*.36);
-      else if(p.y>=15.9&&p.y<18.2)w=abs(p.x)<5.9?.30+.75*exp((p.y-18.)*.5):.14;
-      else if(p.y>=18.2&&p.y<25.4)w=.40+.62*exp((18.4-p.y)*.30);
-      else if(p.y>=25.4&&p.y<29.)w=.95;
+      if(p.y>7.9&&p.y<15.9)w=.42+1.75*exp((p.y-15.5)*.30);
+      else if(p.y>=15.9&&p.y<18.2)w=abs(p.x)<5.9?.55+1.25*exp((p.y-18.)*.4):.22;
+      else if(p.y>=18.2&&p.y<25.4)w=.75+.85*exp((18.4-p.y)*.30);
+      else if(p.y>=25.4&&p.y<29.)w=1.05;
       float side=abs(n.x)>.7&&p.y<18.2?.32:1.;
       return g+front*w*side*vec3(1.,.98,.92)*mix(1.,.25,abs(n.y)*step(p.y,25.4));
     }`;
@@ -158,11 +158,11 @@ window.centralFerrySurfaces=k=>{
   const GRID=`float cfJoint(vec2 p,float s,float w,float fw){vec2 d=(.5-abs(fract(p/s)-.5))*s;return(1.-smoothstep(w*.5,w*.5+fw,min(d.x,d.y)))*min(1.,w/fw+.05);}`;
   shade(m.tile,"tile",`
     vec2 p=hkPos.xz;float fl=max(length(fwidth(p))*.7,1e-4),far1=smoothstep(.04,.16,fl);
-    vec2 id=floor(p/.15);float h=mix(hsHash(id),.5,far1);
+    vec2 id=floor(p/.105);float h=mix(hsHash(id),.5,far1);
     outgoingLight*=.90+.14*(h-.5)+.10*hsValue(p*.5);
     // A darker course every 3 m.
     vec2 b=step(abs(fract(p/3.+.5)-.5)*3.,vec2(.15));outgoingLight*=mix(1.,.70,max(b.x*step(1.,mod(floor(p.x/3.+.5),2.)),b.y));
-    outgoingLight*=1.-.55*cfJoint(p,.15,.007,fl);
+    outgoingLight*=1.-.55*cfJoint(p,.105,.007,fl);
     outgoingLight*=.93+.10*smoothstep(.3,.7,hsValue(p*vec2(1.3,.35)));`,{decl:GRID});
   // Under the clock building (2007, 2014): square slabs laid on the diagonal in two greys, gathered into larger
   // diamonds, with rings of setts round the axis of the tower. The roof terraces have plain cement tiles.
@@ -206,7 +206,8 @@ window.centralFerrySurfaces=k=>{
   shade(m.stone,"stone",`
     outgoingLight*=.86+.20*hsValue(q*1.4)+.08*(hsValue(q*vec2(9.,5.))-.5)+near*.10*(hsValue(q*80.)-.5);
     outgoingLight*=mix(1.,.82,smoothstep(.6,.9,n.y)*hsValue(q*3.));`);
-  shade(m.soil,"soil","outgoingLight*=.7+.6*hsValue(hkPos.xz*3.1);");
+  // Soil: hardly any of it shows, low creepers cover it between the plants.
+  shade(m.soil,"soil","float s0=hsValue(hkPos.xz*3.1),s1=hsValue(hkPos.xz*17.),s2=hsValue(hkPos.xz*41.);vec3 leafy=vec3(.052,.098,.022)*lum0*(.45+1.1*s1)*(.6+.8*s2);outgoingLight=mix(outgoingLight*(.55+.5*s0),leafy,smoothstep(.22,.42,s1*.6+s0*.4)*step(hkPos.z,-24.)*step(-34.5,hkPos.z));");
   shade(m.void,"void","outgoingLight*=.7;",{end:""});
   shade(m.red,"red","outgoingLight*=.90+.14*hsValue(q*3.)-.08*smoothstep(.5,.9,hsValue(vec2(q.x*14.,q.y*.6)));");
   shade(m.blue,"blue","outgoingLight*=.94+.1*hsValue(q*2.);");

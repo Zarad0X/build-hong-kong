@@ -49,7 +49,7 @@ window.langhamPlaceFinish=(kit,S)=>{
   own(S.podium,"podium",0xb4b1a9,`
     vec2 s=vec2(1.5,.9),g=q/s,id=floor(g),f=fract(g),d=min(f,1.-f)*s;
     outgoingLight*=(.92+.12*lpH(id)+.06*lpV(q*.5))*(1.-.5*lpLine(min(d.x,d.y),.014,fw))*(1.-.16*smoothstep(.5,.9,lpV(vec2(q.x*2.6,q.y*.14))));`);
-  for(const [m,key,color,pitch] of [[S.louver,"louver",0x8d847a,.16],[S.darkLouver,"dark-louver",0x3c3736,.15]]) own(m,key,color,`
+  for(const [m,key,color,pitch] of [[S.louver,"louver",0xa39f96,.16],[S.darkLouver,"dark-louver",0x3c3736,.15]]) own(m,key,color,`
     float k=fract(hkPos.y/${pitch.toFixed(2)}),f=fwidth(hkPos.y)/${pitch.toFixed(2)},b=mix(smoothstep(0.,.12,k)*(1.-smoothstep(.55,.78,k)),.52,smoothstep(.25,.8,f));
     float jx=abs(fract(q.x/2.4)-.5)*2.4;
     outgoingLight*=mix(.22,1.12,b)*(.93+.12*lpH(vec2(floor(q.x/2.4),floor(hkPos.y/3.))))*(1.-.5*lpLine(1.2-jx,.03,fw));`,{rough:.5,metal:.2});
@@ -119,9 +119,9 @@ window.langhamPlaceFinish=(kit,S)=>{
     vec3 c=mix(vec3(.052,.078,.026),vec3(.118,.142,.050),a*.45+b*.3+tuft*.25);
     c=mix(c,vec3(.150,.122,.074),smoothstep(.62,.86,lpV(w*.9+5.)*.65+b*.35)*.75);
     c*=1.+near*.75*(blade-.5)+.25*(tuft-.5);outgoingLight=c*lum0;`,{rough:.98});
-  own(S.vault,"vault",0x63666a,`
+  own(S.vault,"vault",0x737b88,`
     float s=abs(fract(hkPos.x/1.1)-.5)*1.1,t=abs(fract(hkPos.z/6.)-.5)*6.;
-    outgoingLight*=(.86+.22*lpV(hkPos.xz*vec2(.6,.09))+.08*lpH(vec2(floor(hkPos.x/1.1+.5),floor(hkPos.z/6.+.5))))*(1.-.45*lpLine(.55-s,.05,fw))*(1.-.35*lpLine(3.-t,.04,fw));`,{rough:.55,metal:.2});
+    outgoingLight*=(.92+.10*lpV(hkPos.xz*vec2(.6,.09))+.08*lpH(vec2(floor(hkPos.x/1.1+.5),floor(hkPos.z/6.+.5))))*(1.-.45*lpLine(.55-s,.05,fw))*(1.-.35*lpLine(3.-t,.04,fw));`,{rough:.55,metal:.2});
   // ---- Bronze: blue-grey and dull above, rubbed brown to red where hands and feet reach it.
   own(S.bronze,"bronze",0xffffff,`
     vec3 ray=lpRay(),p3=hkPos*1.7;float a=lpV(p3.xy+p3.z),b=lpV(p3.zy*2.3+p3.x*1.1),high=smoothstep(.7,3.0,hkPos.y+1.3*(a-.5));

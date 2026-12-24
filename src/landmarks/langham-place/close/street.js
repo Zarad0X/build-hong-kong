@@ -48,16 +48,9 @@ window.langhamPlaceStreet=(kit,S)=>{
     row(west,-62,-58,1.2,1,.42,1);row(west,-46,-42,1.2,1,.55,1);row(east,-70,-10,2.2,1,.06,-1);}
   {const m=new T.InstancedMesh(merge(parts),dark,lamps.length);lamps.forEach((q,i)=>m.setMatrixAt(i,q));m.computeBoundingBox();m.computeBoundingSphere();m.castShadow=true;body.add(m);}
 
-  // ---- Pale LP emblem and dark letters over dark stone, Shanghai Street end of the wall (2025-11-07).
   const text=(parent,wide,high,x,y0,z,ry,paint,W=1024,H=256,glow=0)=>{const map=hk.canvas(W,H,paint);
     const m=new T.MeshStandardMaterial({map,transparent:true,roughness:.6,alphaTest:.02});if(glow){m.emissive.set(0xffffff);m.emissiveMap=map;m.emissiveIntensity=glow;}
     const s=new T.Mesh(new T.PlaneGeometry(wide,high),m);s.position.set(x,y0,z);s.rotation.y=ry;parent.add(s);return s;};
-  {const x=-5.95,z=36.8;
-    box(body,S.graniteDark,-6.12,9.35,z,.16,1.55,6.4);
-    if(window.lpMonogram){const m=new T.Mesh(window.lpMonogram(T),mat(0xc9c2b8,.7,.05));m.position.set(x+.12,12.0,z);m.rotation.y=PI/2;m.scale.set(.78,.78,.9);body.add(m);}
-    text(body,5.0,1.7,x+.34,9.6,z,PI/2,(c,W,H)=>{c.clearRect(0,0,W,H);c.textAlign="right";c.textBaseline="middle";c.font="700 150px 'Helvetica Neue','Liberation Sans',sans-serif";
-      for(const [d,f] of [[7,"#16181a"],[0,"#5b5f62"]]){c.fillStyle=f;c.fillText("LANGHAM",W-20+d,H*.28+d,W*.94);c.fillText("PLACE",W-20+d,H*.72+d,W*.6);}},1024,350);
-  }
 
   // ---- Tubular railings: panels 2 m long with rounded top corners.
   const pipe=(pts,r=.024,n=20)=>new T.TubeGeometry(new T.CatmullRomCurve3(pts,false,"catmullrom",.05),n,r,6,false);

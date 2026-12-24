@@ -252,7 +252,7 @@ window.buildLanghamPlace=detail=>{
   const officeColumn=new T.MeshStandardMaterial({color:0xdce1e6,roughness:0.24,metalness:0.72});
   hk.satin(officeColumn,0.44);
   const darkMetal=metal(0x262b30,.28);
-  const crownMetal=metal(0x8c877c,.36);
+  const crownMetal=mat(0x9b9f9c,.45,.35);
   const bronzeTrim=metal(0x8a755e,.36); // warm champagne-bronze arcade fascia
 
   // 1C. Refined Narrow Horizontal-Course Warm Sandstone
@@ -404,7 +404,7 @@ window.buildLanghamPlace=detail=>{
   // 1E. Glazing: Deep Blue-Green Atrium, Dark Mirror Entrance, Transparent Retail Shopfronts, Cordis Deep Teal Tower
   const atriumGlass=new T.MeshStandardMaterial({color:0x2c4250,roughness:0.2,metalness:0.1,transparent:!far,depthWrite:far});
   hk.glass("atrium_glass",atriumGlass,0.48,82,2.0);
-  mirror(atriumGlass,far?"atrium-far":"atrium",{pane:[1.45,1.9],bars:[],line:.03,pale:.16,amount:far?.52:.40,tint:[.62,.84,1.0],body:[.020,.050,.085],clear:far?0:.30});
+  mirror(atriumGlass,far?"atrium-far":"atrium",{pane:[2.1,1.9],bars:[],line:.04,pale:.30,amount:far?.46:.36,tint:[.60,.92,.90],body:[.018,.062,.060],clear:far?0:.30});
 
   const entranceGlass=new T.MeshStandardMaterial({color:0x232c33,roughness:0.2,metalness:0.1});
   hk.glass("entrance_glass",entranceGlass,0.34,1200,1.6);
@@ -435,142 +435,22 @@ window.buildLanghamPlace=detail=>{
     transparent:!far, opacity:far?1.0:0.24, depthWrite:far
   });
   hk.glass("cordis_lobby_glass",lobbyGlass,far?0.38:0.24,16,2.2);
-  if(!far) mirror(lobbyGlass,"lobby",{pane:[2.75,3.6],bars:[],line:.02,pale:.3,amount:.22,tint:[.72,.98,.92],body:[.035,.085,.075],clear:.16});
+  if(!far) mirror(lobbyGlass,"lobby",{pane:[2.1,1.95],bars:[],line:.018,pale:.34,amount:.20,tint:[.86,1.0,.86],body:[.060,.085,.058],clear:.17});
 
-  // Rich dark-contrast luxury retail boutique interiors
-  const shopInteriorMap=repeatTex(1024,512,(c,W,H)=>{
-    const r=hk.rng(200407);
-    c.fillStyle="#1a1614"; c.fillRect(0,0,W,H);
-    const bays=4, bw=W/bays;
-    const wallCols=["#3b2a22","#232a36","#342428","#2a2d24"];
-    const posterCols=["#8a2a38","#1f4b6e","#9c6c2e","#563058"];
-    for(let i=0;i<bays;i++){
-      const x0=i*bw;
-      // Deep architectural interior perspective gradient (dark ceiling & floor, warm golden spotlight zone!)
-      const g=c.createLinearGradient(0,0,0,H);
-      g.addColorStop(0,"#1c1816"); g.addColorStop(0.14,wallCols[i]);
-      g.addColorStop(0.68,"#2b231e"); g.addColorStop(1,"#161311");
-      c.fillStyle=g; c.fillRect(x0+8,10,bw-16,H-18);
-      // Warm amber ceiling spotlight cones falling into boutique interior
-      for(let s=0;s<3;s++){
-        const sx=x0+bw*(0.24+s*0.26);
-        const cg=c.createRadialGradient(sx,32,4,sx,H*0.42,bw*0.36);
-        cg.addColorStop(0,"rgba(255,232,184,0.72)");
-        cg.addColorStop(0.45,"rgba(255,204,132,0.22)");
-        cg.addColorStop(1,"rgba(255,180,100,0)");
-        c.fillStyle=cg; c.fillRect(x0+10,12,bw-20,H*0.84);
-        c.fillStyle="#fff6dc"; c.beginPath(); c.arc(sx,24,6,0,pi*2); c.fill();
-      }
-      // Illuminated boutique vitrine display cabinet with glowing backlit product shelves
-      c.fillStyle="#181412"; c.fillRect(x0+18,H*0.22,bw*0.38,H*0.66);
-      c.fillStyle="#ffe7bf"; c.fillRect(x0+22,H*0.25,bw*0.34,H*0.44);
-      for(let sh=0;sh<3;sh++){
-        const sy=H*(0.35+sh*0.11);
-        c.fillStyle="#3a2d24"; c.fillRect(x0+22,sy,bw*0.34,5);
-        for(let p=0;p<4;p++){
-          c.fillStyle=p%2===0?"#c89c54":"#d46a6a";
-          c.fillRect(x0+26+p*(bw*0.075),sy-14,10,14);
-        }
-      }
-      // Backlit fashion/cosmetics vertical brand poster lightbox on right half
-      c.fillStyle=posterCols[i]; c.fillRect(x0+bw*0.52,H*0.18,bw*0.38,H*0.64);
-      const pg=c.createLinearGradient(x0+bw*0.52,H*0.18,x0+bw*0.90,H*0.82);
-      pg.addColorStop(0,"rgba(255,235,200,0.35)"); pg.addColorStop(1,"rgba(20,16,24,0.45)");
-      c.fillStyle=pg; c.fillRect(x0+bw*0.52,H*0.18,bw*0.38,H*0.64);
-      c.fillStyle="rgba(255,246,228,0.82)";
-      c.fillRect(x0+bw*0.58,H*0.26,bw*0.26,10);
-      c.fillRect(x0+bw*0.62,H*0.72,bw*0.18,6);
-      // Recessed dark-anodized glass shop entry door with stainless handles on bays 1 & 3
-      if(i===1||i===3){
-        c.fillStyle="#14161a"; c.fillRect(x0+bw*0.28,H*0.20,bw*0.44,H*0.78);
-        const dg=c.createLinearGradient(0,H*0.20,0,H);
-        dg.addColorStop(0,"#ffdda2"); dg.addColorStop(0.55,"#b88856"); dg.addColorStop(1,"#32241c");
-        c.fillStyle=dg; c.fillRect(x0+bw*0.31,H*0.24,bw*0.38,H*0.72);
-        c.fillStyle="#181a1e"; c.fillRect(x0+bw*0.495,H*0.24,4,H*0.72);
-        c.fillStyle="#d8dde2"; c.fillRect(x0+bw*0.46,H*0.52,3,26); c.fillRect(x0+bw*0.52,H*0.52,3,26);
-      }
-      // Crisp dark anodized vertical architectural shopfront frame
-      c.fillStyle="#18191c"; c.fillRect(x0,0,10,H);
-      c.fillStyle="#484a50"; c.fillRect(x0+10,0,2,H);
-    }
-    c.fillStyle="#1c1b19"; c.fillRect(0,H-14,W,14);
+  // Shop interiors as seen from far off; the close tier builds its own (close/shops.js).
+  const shopInteriorMap=repeatTex(512,256,(c,W,H)=>{
+    const r=hk.rng(200407),w=W/6;
+    for(let i=0;i<6;i++){const g=c.createLinearGradient(0,0,0,H),k=["#6a5140","#8f8577","#4a4744","#7d6a5e","#5d5a50","#927c68"][i];
+      g.addColorStop(0,"#fff0cf");g.addColorStop(.2,k);g.addColorStop(1,"#1d1a18");c.fillStyle=g;c.fillRect(i*w,0,w-5,H);
+      for(let j=0;j<9;j++){c.fillStyle=`rgba(${120+r()*120|0},${100+r()*90|0},${80+r()*90|0},.6)`;c.fillRect(i*w+6+r()*(w-24),H*(.35+r()*.45),8+r()*14,10+r()*26);}
+      c.fillStyle="#18191c";c.fillRect(i*w-3,0,6,H);}
   });
   const warmShopGlow=new T.MeshStandardMaterial({
     color:0xffffff, map:shopInteriorMap, roughness:0.50, metalness:0.05,
     emissive:0xffd292, emissiveMap:shopInteriorMap, emissiveIntensity:0.52
   });
 
-  // Rich dark athletic flagship interior & backlit brand wall for right Argyle shopfront
-  const ledScreenMap=repeatTex(512,512,(c,W,H)=>{
-    c.fillStyle="#141a24"; c.fillRect(0,0,W,H);
-    const g=c.createLinearGradient(0,0,0,H);
-    g.addColorStop(0,"#1c2e4a"); g.addColorStop(0.5,"#18365c"); g.addColorStop(1,"#101822");
-    c.fillStyle=g; c.fillRect(16,18,W-32,H-36);
-    // Warm overhead spotlights + illuminated sportswear display racks & deep navy media screen
-    for(let s=0;s<4;s++){
-      const sx=W*(0.16+s*0.22);
-      const rg=c.createRadialGradient(sx,24,4,sx,H*0.45,W*0.24);
-      rg.addColorStop(0,"rgba(220,238,255,0.65)"); rg.addColorStop(1,"rgba(24,54,92,0)");
-      c.fillStyle=rg; c.fillRect(16,18,W-32,H-36);
-      c.fillStyle="#eef6ff"; c.beginPath(); c.arc(sx,22,5,0,pi*2); c.fill();
-    }
-    c.fillStyle="#2462a8"; c.fillRect(W*0.08,H*0.18,W*0.48,H*0.64);
-    c.fillStyle="rgba(255,255,255,0.22)";
-    c.beginPath(); c.moveTo(W*0.12,H*0.72); c.lineTo(W*0.36,H*0.26); c.lineTo(W*0.50,H*0.72); c.closePath(); c.fill();
-    c.fillStyle="#f0e8dc"; c.fillRect(W*0.64,H*0.22,W*0.26,H*0.58);
-    for(let sh=0;sh<4;sh++){ c.fillStyle="#262a30"; c.fillRect(W*0.66,H*(0.32+sh*0.11),W*0.22,4); }
-    c.fillStyle="#181c22"; c.fillRect(0,0,12,H); c.fillRect(W-12,0,12,H); c.fillRect(W*0.58,0,8,H);
-  });
-  const ledScreenMat=new T.MeshStandardMaterial({
-    color:0xffffff, map:ledScreenMap, roughness:0.32, metalness:0.08,
-    emissive:0xcfe4ff, emissiveMap:ledScreenMap, emissiveIntensity:0.55
-  });
-
-  // Rich warm golden mall lobby interior backdrop visible through Argyle automatic doors
-  const lobbyDepthMap=repeatTex(1024,384,(c,W,H)=>{
-    // A deep hall seen through the doors: dark ceiling with rows of lights, shop fronts receding on both sides.
-    const r=hk.rng(200480);c.fillStyle="#2a2420";c.fillRect(0,0,W,H);
-    const X=W/2,Y=H*.52,at=(x,y,d)=>[X+(x-X)*d,Y+(y-Y)*d];
-    const quad=(p,f)=>{c.fillStyle=f;c.beginPath();p.forEach((q,i)=>c[i?"lineTo":"moveTo"](...q));c.fill();};
-    quad([at(0,H,1),at(W,H,1),at(W,H,.2),at(0,H,.2)],"#8d7a63");quad([at(0,0,1),at(W,0,1),at(W,0,.2),at(0,0,.2)],"#191614");
-    for(const e of [0,W])for(let k=0;k<6;k++){const a=1-k*.14,b=a-.115;quad([at(e,H*.94,a),at(e,H*.94,b),at(e,H*.16,b),at(e,H*.16,a)],["#c9a877","#8f6f4d","#d8c5a5","#6f6358","#b98f5c","#e0cfae"][(k+(e?3:0))%6]);
-      for(let j=0;j<4;j++)quad([at(e,H*(.3+j*.16),a-.01),at(e,H*(.3+j*.16),b+.01),at(e,H*(.35+j*.16),b+.01),at(e,H*(.35+j*.16),a-.01)],`rgba(${40+r()*120|0},${40+r()*70|0},${40+r()*60|0},.75)`);}
-    quad([at(0,H,.2),at(W,H,.2),at(W,0,.2),at(0,0,.2)],"#d9bb86");
-    for(let k=0;k<7;k++)for(let i=0;i<5;i++){const [x,y]=at(W*(.18+i*.16),H*.04,1-k*.12);c.fillStyle="#fff2d4";c.beginPath();c.ellipse(x,y,9*(1-k*.12),4*(1-k*.12),0,0,7);c.fill();}
-  });
-  const argyleLobbyMat=new T.MeshStandardMaterial({
-    color:0xffffff, map:lobbyDepthMap, roughness:0.42, metalness:0.04,
-    emissive:0xffd896, emissiveMap:lobbyDepthMap, emissiveIntensity:0.68
-  });
-
-  // Warm golden illuminated Spiral commercial gallery backdrop for Grand Atrium interior
-  const spiralAtriumMap=repeatTex(1024,512,(c,W,H)=>{
-    const r=hk.rng(200477);
-    c.fillStyle="#7e5f44"; c.fillRect(0,0,W,H);
-    const rows=4, rh=H/rows;
-    for(let j=0;j<rows;j++){
-      const y0=j*rh;
-      // Warm glowing honey-amber commercial shopfront level
-      const sg=c.createLinearGradient(0,y0,0,y0+rh*0.68);
-      sg.addColorStop(0,"#fff0c8"); sg.addColorStop(0.5,"#f0c482"); sg.addColorStop(1,"#b88856");
-      c.fillStyle=sg; c.fillRect(0,y0,W,rh*0.66);
-      // Shop partitions & warm lit display windows
-      for(let i=0;i<6;i++){
-        const x0=i*(W/6);
-        c.fillStyle="#4a382a"; c.fillRect(x0,y0,5,rh*0.66);
-        c.fillStyle=i%2===0?"#ffdfa4":"#f6c696"; c.fillRect(x0+10,y0+10,W/6-20,rh*0.48);
-        c.fillStyle="rgba(255,252,238,0.85)"; c.fillRect(x0+18,y0+14,W/6-36,10);
-      }
-      // Warm sandy-terracotta curved Spiral plaster balustrade band
-      c.fillStyle="#d8bea8"; c.fillRect(0,y0+rh*0.66,W,rh*0.30);
-      c.fillStyle="#ffe2a4"; c.fillRect(0,y0+rh*0.64,W,5);
-      c.fillStyle="#7a6250"; c.fillRect(0,y0+rh*0.95,W,rh*0.05);
-    }
-  });
-  const spiralAtriumMat=new T.MeshStandardMaterial({
-    color:0xffffff, map:spiralAtriumMap, roughness:0.46, metalness:0.04,
-    emissive:0xffcf84, emissiveMap:spiralAtriumMap, emissiveIntensity:0.65
-  });
+  const ledScreenMat=mat(0x1c2a3c,.3,.05,{emissive:0x27405f,emissiveIntensity:.4});
 
   // Cordis Hotel 42-Storey Tower Curtain Wall: HIGH-CONTRAST dark recessed emerald-teal windows vs crisp silver-white grid
   const cordisMap=repeatTex(tHi,tHi,(c,W,H)=>{
@@ -614,7 +494,7 @@ window.buildLanghamPlace=detail=>{
   const cordisGlass=new T.MeshStandardMaterial({color:0xffffff,map:cordisMap,roughness:1.0,roughnessMap:cordisRough,metalness:0.28});
   hk.glass("cordis_glass",cordisGlass,0.20,2400,2.0);
 
-  const mallVaultMat=mat(0x5d6163,.62,.20);mallVaultMat.side=T.DoubleSide;
+  const mallVaultMat=mat(0x717984,.58,.22);mallVaultMat.side=T.DoubleSide;
   const pergolaWhite=mat(0xdce0e3,.64,.12);
   hk.weathered(pergolaWhite,0.8,3.2);
   const cordisWhite=metal(0xdce2e6,.28);
@@ -858,7 +738,7 @@ window.buildLanghamPlace=detail=>{
   const uvOffice=uvCollector(body,officeGlass);
   const uvOfficeRoof=uvCollector(roof,officeGlass);
   const uvLouver=uvCollector(body,officeLouver);
-  const mallFascia=mat(0x999d9e,.6,.15),uvRoofStone=uvCollector(roof,roofDeck),uvRoofSlot=uvCollector(roof,darkMetal);
+  const mallFascia=mat(0x999d9e,.6,.15),uvRoofStone=uvCollector(roof,roofDeck),uvRoofSlot=uvCollector(roof,darkMetal),uvFascia=uvCollector(roof,mallFascia);
   const uvFoot=uvCollector(body,darkLouverMat);
   const uvLouverRoof=uvCollector(roof,officeLouver);
   const uvGranite=uvCollector(body,brazilGranite,[9.6,6.8]);
@@ -876,9 +756,6 @@ window.buildLanghamPlace=detail=>{
   const uvEntrance=uvCollector(base,entranceGlass);
   const uvArgyleGlass=uvCollector(base,argyleEntranceGlass);
   const uvShopBack=uvCollector(base,warmShopGlow);
-  const uvLobbyDepth=uvCollector(base,argyleLobbyMat);
-  const uvSpiralAtrium=uvCollector(body,spiralAtriumMat);
-  const uvLed=uvCollector(base,ledScreenMat);
   const uvPlaza=uvCollector(ground,plazaBrick);
   const uvSidewalk=uvCollector(ground,sidewalkMat);
   const uvRoad=uvCollector(ground,roadAsphalt);
@@ -925,7 +802,7 @@ window.buildLanghamPlace=detail=>{
     rMain:10.85, rStep:10.82, rNE:5.42, rSW:5.62,
     // Storeys and belts measured on the 2025-11-07 photograph from Argyle Street and checked on the 2006 one.
     storey:4.23, foot:23.8, ref1:[83.2,89.6], ref2:[184.8,191.6],
-    hCheek:236.0, hS3:240.0, hS2:243.5, hS1:240.0, hS0:240.0, hDomeTop:253.2
+    hCheek:228.6, hS3:240.0, hS2:242.6, hS1:244.4, rDome:10.4, hDome:244.8
   };
   const segT=far?24:52, otTW=1, otTH=1; // uv in metres; mirror() draws the panes
 
@@ -948,16 +825,20 @@ window.buildLanghamPlace=detail=>{
     stadiumBand(body,officeSpandrel,...OT.s0,...OT.s3,OT.rMain+0.15,y,0.30,segT);
   }
 
-  // Sleek continuous flush-radius horizontally-louvered curved crown
-  // Recessed dark weathered gravel roof decks inside slim metallic coping rings (NO bright flat grey pancakes!)
+  // Two louvred terraces step up from the west to the dome on the highest lobe (refs 22, 29, 43).
   stadiumBand(roof,roofDeck,...OT.s0,...OT.s3,OT.rMain-0.24,OT.hS3-0.14,0.28,segT);
   stadiumBand(roof,officeSpandrel,...OT.s0,...OT.s3,OT.rMain+0.10,OT.hS3+0.12,0.52,segT);
-  // Subtle curved louvered transition shoulder wrapping s0..s2 seamlessly into the full-radius lpTowerCrown on s0!
-  uvLouverRoof.stadium(...OT.s0,...OT.s2,OT.rStep,OT.hS3,OT.hS2,segT,3.0,3.0);
-  stadiumBand(roof,roofDeck,...OT.s0,...OT.s2,OT.rStep-0.24,OT.hS2-0.14,0.28,segT);
-  stadiumBand(roof,officeSpandrel,...OT.s0,...OT.s2,OT.rStep+0.10,OT.hS2+0.10,0.44,segT);
-  stadiumBand(roof,crownRimGlow,...OT.s0,...OT.s2,OT.rStep+0.18,OT.hS2-0.35,0.26,segT);
-  tube(roof,crownRimGlow,OT.s0[0],OT.hS0+11.2,OT.s0[1],OT.rMain+0.16,0.28,OT.rMain+0.16,segT);
+  for(const [e,r,y0,y1] of [[OT.s2,OT.rStep-.2,OT.hS3,OT.hS2],[OT.s1,OT.rStep-.6,OT.hS2,OT.hS1]]){
+    uvLouverRoof.stadium(...OT.s0,...e,r,y0,y1,segT,3.0,3.0);
+    stadiumBand(roof,roofDeck,...OT.s0,...e,r-0.24,y1-0.14,0.28,segT);
+    stadiumBand(roof,officeSpandrel,...OT.s0,...e,r+0.16,y1+0.10,0.40,segT);
+    stadiumBand(roof,crownRimGlow,...OT.s0,...e,r+0.12,y1-0.25,0.20,segT);
+  }
+
+  uvLouverRoof.cyl(...OT.s0,OT.rMain+.12,234.2,239.4,segT,3.0,3.0,pi*.75,pi);
+  // The upper half of the south-west lobe ends one floor higher (ref 29).
+  uvOffice.stadium(...OT.swA,-15.2,55.5,OT.rSW-.05,OT.hCheek,OT.hCheek+4.2,far?14:24,1,1);
+  stadiumBand(roof,roofDeck,...OT.swA,-15.2,55.5,OT.rSW-.25,OT.hCheek+4.1,.24,far?14:24);
 
   // Flanking diagonal cheek lobes + bright white structural columns & V-braces inside recessed refuge crevices
   for(const [ax,az,bx,bz,r,isNE] of [
@@ -1022,13 +903,17 @@ window.buildLanghamPlace=detail=>{
     for(const [a,b,r] of [[OT.neA,OT.neB,OT.rNE],[OT.swA,OT.swB,OT.rSW]]) stadiumBand(body,darkMetal,...a,...b,r+0.45,y,1.0,far?14:30);
   }
 
-  // Night-only golden glowing drum core tucked cleanly inside full-radius louvered lpTowerCrown (NO wire dome!)
+  // The dome: slats over a dark core that glows at night. Near by, the slats come from Blender.
   const domeGeo=new T.SphereGeometry(1,far?16:36,far?10:18,0,pi*2,0,pi/2);
-  if(far){
-    uvLouverRoof.cyl(OT.s0[0],OT.s0[1],OT.rMain,OT.hS0,OT.hS0+11.2,16,3.0,3.0);
-    tube(roof,crownMetal,OT.s0[0],OT.hS0+11.5,OT.s0[1],OT.rMain-0.3,1.2,OT.rMain-2.8,16);
-  }else{
-    tube(roof,towerDomeGlow,OT.s0[0],OT.hS0+5.6,OT.s0[1],OT.rMain-0.22,11.0,OT.rMain-0.22,28);
+  {
+    const [x,z]=OT.s0,R=OT.rDome,core=new T.Mesh(domeGeo,towerDomeGlow);
+    core.position.set(x,OT.hDome,z);core.scale.setScalar(R-.7);roof.add(core);
+    tube(roof,darkMetal,x,OT.hDome-.9,z,R-.35,1.8,R-.35,far?24:48);
+    if(far){
+      const pr=[[R+.35,-1.7],[R+.35,-.1]];
+      for(let k=0;k<9;k++){const a=(3+k*9.6)*pi/180,b=a+.115;pr.push([(R-.6)*Math.cos(a),(R-.6)*Math.sin(a)],[R*Math.cos(a),R*Math.sin(a)],[R*Math.cos(b),R*Math.sin(b)],[(R-.6)*Math.cos(b),(R-.6)*Math.sin(b)]);}
+      const m=new T.Mesh(new T.LatheGeometry(pr.map(q=>new T.Vector2(...q)),24),crownMetal);m.position.set(x,OT.hDome,z);roof.add(m);
+    }
   }
 
   // Free-standing columns in rolled stainless steel, two storeys clear of the glass, up to the slab edge.
@@ -1037,56 +922,30 @@ window.buildLanghamPlace=detail=>{
     tube(base,officeColumn,OT.s3[0]+(OT.rMain-1.0)*Math.cos(a),12.0,OT.s3[1]+(OT.rMain-1.0)*Math.sin(a),0.80,24.0,0.80,far?10:28);
   }
   for(const a of [2.9,3.5,4.1]) tube(base,officeColumn,OT.s0[0]+(OT.rMain-1.0)*Math.cos(a),12.0,OT.s0[1]+(OT.rMain-1.0)*Math.sin(a),0.80,24.0,0.80,far?10:28);
-  uvShopBack.cyl(OT.swB[0],OT.swB[1],OT.rSW-1.2,0.1,4.4,far?8:18,7.5,5.0,-1.4,2.2);
-  uvShopBack.cyl(OT.s3[0],OT.s3[1],OT.rMain-2.12,0.1,4.4,far?10:20,7.5,5.0,-0.45,3.2);
+  if(far)uvShopBack.cyl(OT.swB[0],OT.swB[1],OT.rSW-1.2,0.1,4.4,far?8:18,7.5,5.0,-1.4,2.2);
+  if(far)uvShopBack.cyl(OT.s3[0],OT.s3[1],OT.rMain-2.12,0.1,4.4,far?10:20,7.5,5.0,-0.45,3.2);
   for(const [cx,cz,r] of [[-44.10,68.20,0.84],[-27.95,84.10,0.84]]) tube(base,officeColumn,cx,12.0,cz,r,24.0,r,far?10:28);
 
-  // 3B. TRULY CARVED 5.5 m DEEP RECESSED ARGYLE STREET MAIN ENTRANCE PORCH
-  //     ZERO steps! ZERO blocking blue wall! Deep dark downlit porch + open glass sliding doors + warm lobby!
-  //     Spatial probe #1 (-36.5,2.0,76.7) -> (0.707,0,-0.707) passes straight through open doors & hits lobby at (-31.23,71.43) = 7.45 m!
-  const entRot=-pi/4;
-  // Deep overhanging dark charcoal double-height porch soffit ceiling (y = 15.85 m, projects out over porch to -36.0, 76.2!)
-  stadium(base,argyleMezzGlass,...OT.neA,...OT.neB,OT.rNE-.1,23.4,23.8,far?12:28);
-  // Core behind the entrance, so that nothing shows through under the tower.
-  uvOffice.stadium(...OT.s0,...OT.s3,8.0,0,OT.foot,far?12:24,1,1);
-  // Near-black smoked charcoal glass curtain wall behind thick bevelled champagne-gold LP & LANGHAM PLACE
-  uvArgyleGlass.ubox(-31.8,15.4,72.0,21.4,16.4,0.28,entRot,3.4,3.6);
-  // Dark smoked charcoal mezzanine glazing above entrance doorway
-  box(base,argyleMezzGlass,-32.4,5.82,72.6,8.6,2.75,0.14,entRot);
-  box(base,mat(0x161a20,.65,.08),-31.3,5.82,71.5,8.2,2.65,0.22,entRot);
-  // Deep recessed lower porch dark ceiling soffit right above doorway (y = 4.42 m, tucked cleanly inside porch!)
-  box(base,darkMetal,-33.2,4.42,73.4,8.6,0.26,3.6,entRot);
-  // BRIGHT WARM GOLDEN ILLUMINATED MALL LOBBY INTERIOR at exact probe #1 target (-31.05, 71.25 -> hits at 7.45 m!)
-  uvLobbyDepth.ubox(-31.05,2.22,71.25,11.6,4.44,0.34,entRot,11.6,4.44);
-  // Recessed dark-anodized automatic glass doorway portal at (-33.4, 73.6): 4.2 m WIDE OPEN center + flanked glass door leaves!
-  box(base,darkMetal,-36.0,2.15,71.0,0.22,4.30,0.28,entRot);
-  box(base,darkMetal,-34.9,2.15,72.1,0.16,4.30,0.24,entRot);
-  box(base,darkMetal,-31.9,2.15,75.1,0.16,4.30,0.24,entRot);
-  box(base,darkMetal,-30.8,2.15,76.2,0.22,4.30,0.28,entRot);
-  box(base,shopGlass,-35.45,2.15,71.55,1.45,4.20,0.10,entRot);
-  box(base,shopGlass,-31.35,2.15,75.65,1.45,4.20,0.10,entRot);
-  box(base,darkMetal,-33.4,4.22,73.6,7.8,0.44,0.36,entRot); // crisp slender dark doorway fascia transom
-
-  for(const u of [-8.7,8.7]){
-    const x=-32.6+u*.7071,z=72.8+u*.7071;
-    box(base,argyleMezzGlass,x,14.2,z,3.0,2.9,1.7,entRot+Math.sign(u)*.22);
-    for(const e of [-1.47,1.47]) box(base,bronzeTrim,x,14.2+e,z,3.1,.12,1.8,entRot+Math.sign(u)*.22);
+  // 3B. Argyle Street entrance. Black glass runs back from the edge of the tower and curves down to the doors like
+  //     a funnel, with folded mirror glass on both sides (refs 24, 25, 47). ENT turns (along, outwards, y) into x, y, z.
+  //     Doors, lamps, letters and shops: close/entrance.js.
+  const ENT=(u,d,y)=>[-32.6+(u-d)*Math.SQRT1_2,y,72.8+(u+d)*Math.SQRT1_2],entRot=-pi/4;
+  const funnel=t=>({d:5.7-6.1*Math.sin(t*pi/2),y:19.6-9.4*(1-Math.cos(t*pi/2)),w:10.4-3.8*t});
+  {
+    stadium(base,argyleMezzGlass,...OT.neA,...OT.neB,OT.rNE-.1,23.4,23.8,far?12:28);
+    uvOffice.stadium(...OT.s0,...OT.s3,8.0,0,OT.foot,far?12:24,1,1); // core behind the entrance
+    const n=far?5:12,m=far?2:8,out=ENT(0,14,3),q=(t,s)=>ENT(s*(10.6-4*t),5-5.4*Math.sin(t*pi/2),6.8);
+    for(let j=0;j<n;j++){const a=funnel(j/n),b=funnel((j+1)/n);
+      for(let i=0;i<m;i++){const s=i/m*2-1,e=(i+1)/m*2-1;uvArgyleGlass.four(ENT(a.w*s,a.d,a.y),ENT(a.w*e,a.d,a.y),ENT(b.w*e,b.d,b.y),ENT(b.w*s,b.d,b.y),out);}
+      for(const s of [-1,1]) uvOffice.four(ENT(a.w*s,a.d,a.y),ENT(b.w*s,b.d,b.y),q((j+1)/n,s),q(j/n,s),ENT(0,8,9));}
+    uvOffice.four(ENT(-10.5,5.7,19.6),ENT(10.5,5.7,19.6),ENT(10.5,5.7,23.9),ENT(-10.5,5.7,23.9),out);
+    uvArgyleGlass.four(ENT(-6.7,-.42,4.4),ENT(6.7,-.42,4.4),ENT(6.7,-.42,10.4),ENT(-6.7,-.42,10.4),out);
+    beam(base,darkMetal,ENT(-10.5,5.72,19.6),ENT(10.5,5.72,19.6),.2,.24);
+    // Corner shops left and right of the doors: pale fascia boxes over glass.
+    for(const [u,y,h,w,e] of [[-7.1,5.8,2.5,6.7,3.2],[7.7,5.9,2.6,7.4,3.0]]){const p=ENT(u,e,y);uvCordisPanel.ubox(...p,w,h,3.2,entRot,1.24,1.24);
+      if(far) uvShopBack.ubox(...ENT(u,e+.9,2.3),w,4.6,.3,entRot,7,4.6);}
+    if(far) uvShopBack.ubox(...ENT(0,-.6,2.2),12,4.4,.3,entRot,8,4.4);
   }
-  // Authentic Projecting 2-Storey Corner Flagship Shopfronts framing the recessed Argyle entrance
-  // Left Flagship (Swarovski-style curved boutique): dark-framed transparent reflective vitrine + glowing boutique interior + silver crystal-rod fascia!
-  box(base,darkMetal,-39.5,4.62,69.8,6.9,0.26,2.8,entRot);
-  box(base,shopGlass,-40.3,2.30,70.6,6.6,4.60,0.16,entRot);
-  uvShopBack.ubox(-38.6,2.30,68.9,6.2,4.50,0.26,entRot,6.2,4.5);
-  box(base,shopGlass,-42.6,2.30,68.3,0.08,4.60,2.8,entRot);
-  box(base,shopGlass,-37.4,2.30,73.5,0.08,4.60,2.8,entRot);
-  box(base,darkMetal,-39.6,2.30,71.3,0.14,4.60,0.22,entRot);
-  // Right Flagship: warm travertine upper box + dark smoked reflective glass vitrine over warm interior
-  uvCordisPanel.ubox(-28.8,5.88,80.1,7.4,2.55,3.2,entRot,7.2,5.1);
-  box(base,argyleMezzGlass,-29.6,2.30,80.9,7.0,4.60,0.16,entRot);
-  uvShopBack.ubox(-27.9,2.30,79.2,6.6,4.50,0.26,entRot,6.6,4.5);
-  box(base,shopGlass,-31.4,2.30,77.9,0.08,4.60,2.2,entRot);
-  box(base,shopGlass,-26.8,2.30,82.8,0.08,4.60,2.2,entRot);
-  box(base,darkMetal,-29.6,2.30,80.9,0.14,4.60,0.22,entRot);
 
   // 4. LANGHAM PLACE SHOPPING MALL (15 storeys, inward-canted sandstone prow & glass atrium)
   // 4A. Ground-Floor Active Luxury Retail Arcade
@@ -1103,6 +962,9 @@ window.buildLanghamPlace=detail=>{
     uvShopBack.ubox(-35.25,2.15,-8.0,0.24,4.20,102.0,0,10.5,4.2);
     uvShopBack.ubox(-11.25,2.15,-6.0,0.24,4.20,98.0,0,10.5,4.2);
   }
+  // Dark stone closes the wall between the shop beam and the overhanging stone (ref 04).
+  uvGraniteDark.ubox(-36.6,5.0,-41.5,2.2,.7,69.8,0,7.2,5.4);uvGraniteDark.ubox(-10.2,5.0,-46,2.6,.7,60.8,0,7.2,5.4);
+  uvGraniteDark.ubox(-34.2,2.7,-75.6,8.6,5.4,1.5,0,7.2,5.4);
   // Articulated arcade piers with dark mullion reveals & brushed stainless-steel base plinths
   for(let z=-56;z<=42;z+=7.0){
     box(base,bronzeTrim,-37.48,2.20,z,0.44,4.35,0.50);
@@ -1120,26 +982,28 @@ window.buildLanghamPlace=detail=>{
   const MALL={
     // The wedge that hangs over the Portland Street pavement: south face, long street face, north end.
     A:[-42.2,7.2,4.3],P:[-43.0,16.2,10.2],SB:[-37.0,7.2,3.9],ST:[-37.4,10.8,4.9],NB:[-45.0,11.2,43.6],NT:[-46.2,21.8,45.0],
-    // Eave of the arched roof: s runs 0 (Shanghai Street) to 1 (Portland Street), t from the tower end to the south.
-    roof(s,t){const zN=43.4-15.5*s,z=zN+(-20.5-zN)*t,rise=Math.sin(t*pi/2);
-      return {x:-6.8-(34.4-2.9*t)*s,z,low:57.5+11.5*rise,top:58.6+18.5*rise+9*rise*Math.sin(pi*s)};},
-    // West and east stone walls of the southern block, z from south to north.
-    east:[[[-37.6,5.1,-76.4],[-42.4,6.2,-76.4],[-43.6,22,-76.4],[-43.2,70,-76.4]],
-      [[-37.6,5.1,-58],[-43.2,7.6,-58],[-44.6,31,-58],[-42.2,70.5,-58]],
-      [[-37.6,5.1,-38],[-42.4,6.0,-38],[-43.0,19,-38],[-44.6,73,-38]],
-      [[-37.6,5.1,-20],[-41.0,8.6,-20],[-44.4,34,-20],[-43.4,74,-20]],
-      [[-37.0,5.1,-7.6],[-38.2,9.0,-7.6],[-39.0,27,-7.6],[-41.6,74,-7.6]]],
-    west:[[[-9.0,5.1,-76.4],[-7.4,7.6,-76.4],[-6.8,21,-76.4],[-8.6,70,-76.4]],
-      [[-9.0,5.1,-55],[-5.0,9.6,-55],[-4.4,24,-55],[-9.2,70.5,-55]],
-      [[-9.0,5.1,-34],[-4.2,8.4,-34],[-3.6,17,-34],[-7.4,73,-34]],
-      [[-9.0,5.1,-13],[-4.0,7.2,-13],[-4.4,28,-13],[-9.2,74,-13]],
+    // The arched roof: s runs 0 (Shanghai Street) to 1 (Portland Street), z from the tower to the south end.
+    // It rises over the hall, crests south of the middle and comes down to the south corner (refs 22, 46).
+    roof(s,t){const zN=43.4-15.5*s,z=zN+(-80-zN)*t,top=59.2+(20.9+2.5*s)*Math.sin(t*pi/2/(.67-.07*s))+1.4*Math.sin(pi*s)*Math.sin(pi*t);
+      return {x:-6.8-34.4*s,z,top,low:Math.min(top-1.3,58+(14.3-1.8*s)*(1-(1-t)**6))};},
+    at(s,z){const zN=43.4-15.5*s;return this.roof(s,Math.min(1,Math.max(0,(zN-z)/(zN+80))));},
+    // East and west stone walls of the southern block, z from south to north. In the east the top edge falls to the south corner.
+    east:[[[-37.6,5.1,-76.4],[-42.4,6.2,-76.4],[-43.6,22,-76.4],[-43.3,47,-76.4]],
+      [[-37.6,5.1,-54],[-43.2,7.6,-54],[-44.6,31,-54],[-43.4,61.5,-54]],
+      [[-37.6,5.1,-38],[-42.4,6.0,-38],[-43.0,19,-38],[-44.2,62.5,-38]],
+      [[-37.6,5.1,-20],[-41.0,8.6,-20],[-44.4,34,-20],[-43.4,64,-20]],
+      [[-37.0,5.1,-7.6],[-38.2,9.0,-7.6],[-39.0,27,-7.6],[-41.8,65,-7.6]]],
+    west:[[[-9.0,5.1,-76.4],[-7.4,7.6,-76.4],[-6.8,21,-76.4],[-7.6,65,-76.4]],
+      [[-9.0,5.1,-55],[-5.0,9.6,-55],[-4.4,24,-55],[-7.4,65,-55]],
+      [[-9.0,5.1,-34],[-4.2,8.4,-34],[-3.6,17,-34],[-6.4,65,-34]],
+      [[-9.0,5.1,-13],[-4.0,7.2,-13],[-4.4,28,-13],[-7.4,65,-13]],
       [[-9.0,5.1,-3.0],[-4.6,6.9,-3.0],[-5.0,21,-3.0],[-9.0,30,-3.0]],
       [[-9.0,5.1,13],[-5.4,6.4,13],[-4.8,11.4,13],[-9.0,17.4,13]],
       [[-9.0,5.1,30],[-6.2,6.2,30],[-6.0,11.0,30],[-9.0,15.4,30]],
       [[-9.0,5.1,46.5],[-7.1,6.2,46.5],[-6.7,11.0,46.5],[-9.0,15.4,46.5]]]
   };
   {
-    const {A,P,SB,ST,NB,NT,east,west}=MALL,E=[-90,20,20],W=[40,20,0],down=[-30,-90,10],up=[-30,200,0],N=[-23,20,200],S=[-23,20,-200];
+    const prowSteel=mat(0x5c676d,.45,.35),{A,P,SB,ST,NB,NT,east,west}=MALL,E=[-90,20,20],W=[40,20,0],down=[-30,-90,10],up=[-30,200,0],N=[-23,20,200],S=[-23,20,-200];
     uvGranite.four(SB,A,P,ST,[-40,10,-80]);
     uvGranite.tri(A,NB,NT,E);uvGranite.tri(A,NT,P,E);
     const nIn=[-38.0,15.4,45.2],nLow=[-38.0,8.2,43.4],sIn=[-36.8,5.2,3.6];
@@ -1156,10 +1020,25 @@ window.buildLanghamPlace=detail=>{
     tube(body,cordisWhite,-43.6,39.0,-8.6,0.62,32.0,0.10,far?8:16);
     tube(body,cordisWhite,-43.6,20.6,-8.6,0.16,4.8,0.62,far?8:16);
     beam(body,cordisWhite,[-43.6,30,-8.6],[-39.8,30,-9.4],0.3,0.3);
-    uvGranite.skin(east,E);uvGranite.skin(west,W);
-    // Ends and flat roofs of the southern block.
-    const cap=(rows,i,out)=>{const r=rows[i];for(let k=1;k+1<r.length;k++)uvGranite.tri([-23,5.1,r[0][2]],r[k],r[k+1],out);uvGranite.tri([-23,5.1,r[0][2]],r[r.length-1],[-23,72,r[0][2]],out);};
-    cap(east,0,S);cap(west,0,S);cap(east,4,N);
+    const under=o=>a=>a[1]<5.2?[a[0]+Math.sign(o[0]),-90,a[2]]:o; // the lowest strip is a soffit and faces down
+    uvGranite.skin(east,under(E));uvGranite.skin(west,under(W));
+    // Ends of the southern block, the ledge behind the top of its walls and the dark storey set back under the roof.
+    const cap=(rows,i,out,y)=>{const r=rows[i],q=[-23,5.1,r[0][2]];for(let k=1;k+1<r.length;k++)uvGranite.tri(q,r[k],r[k+1],out);uvGranite.tri(q,r[r.length-1],[-23,y,r[0][2]],out);};
+    cap(east,0,S,62);cap(west,0,S,65);cap(east,4,N,65);
+    for(const [rows,x,s,out] of [[east,-39.4,.95,E],[west,-10.8,.1,W]])for(let i=rows===east?1:0;i<(rows===east?4:3);i++){
+      const a=rows[i][3],b=rows[i+1][3],c=[x,a[1]-.8,a[2]],d=[x,b[1]-.8,b[2]];
+      uvRoofStone.four([a[0],a[1]-.8,a[2]],[b[0],b[1]-.8,b[2]],d,c,up);
+      uvFascia.four(c,d,[x,MALL.at(s,b[2]).low+.4,b[2]],[x,MALL.at(s,a[2]).low+.4,a[2]],out);
+      beam(roof,mallFascia,a,b,.5,.35);
+    }
+    // Plant boxes on the ledge (ref 22).
+    for(const [z,l,h,y] of [[-46,10,2.0,61.6],[-31,12,2.6,62.6],[-19,8.5,4.4,63.6],[-11,4.5,3.2,64.2]]){box(roof,cordisTravertine,-41.3,y+h/2,z,2.9,h,l);box(roof,roofDeck,-41.3,y+h+.06,z,3.1,.14,l+.2);}
+    // South corner: a wedge of green glass between the sloping stone edge and the roof, on two raking columns.
+    {const z=-76.4,V=east[0][3],J=east[1][3],K=[-43.4,65.2,-54],C=[-43.3,62.3,z],w=[-30.2,56.7,z],u=[-30.2,64.6,z],i=[-39.4,65.2,-54],S1=MALL.at(.95,-54).low+.3,S2=MALL.at(.8,-76).low+.3;
+      uvAtrium.four(V,J,K,C,E);uvAtrium.four(V,w,u,C,S);uvAtrium.four(C,K,i,u,up);
+      uvAtrium.four(i,u,[u[0],S2,z],[i[0],S1,-54],E);uvAtrium.four(u,[-9,64.6,z],[-9,S2,z],[u[0],S2,z],S);
+      for(const [a,b] of [[V,C],[C,K],[C,u],[K,i],[V,J],[V,w]]) beam(body,prowSteel,a,b,.3,.3);
+      for(const b of [[-41.4,62.6,-75.6],[-37.2,63,-74.6]]) beam(body,cordisWhite,[-40.0,MALL.at(.95,-78).low,-78],b,.75,.75);}
     uvGranite.skin([[...west[7]],[[-14,5.1,49],[-14,6.2,49],[-14,11,49],[-14,15.4,49]]],N);uvGranite.ubox(-23,7.7,46,27,15.4,5.6,0,9.6,6.8);
     for(let i=0;i<4;i++){
       const a=east[i][3],b=east[i+1][3],m=[-23,72,a[2]],n=[-23,72,b[2]];
@@ -1182,11 +1061,10 @@ window.buildLanghamPlace=detail=>{
   }
 
   // Stepped South Shantung Street Wing (Z = -92.2 .. -76.5, X = -30.2 .. -2.7)
-  uvGranite.ubox(-16.45,27.0,-84.35,27.46,54.0,15.7,0,9.6,6.8);
-  box(body,roofDeck,-16.45,54.15,-84.35,26.6,0.30,14.8);
-  uvGraniteDark.ubox(-16.45,54.7,-92.0,27.5,1.2,0.55,0,9.6,6.8);
-  uvGraniteDark.ubox(-30.0,54.7,-84.35,0.55,1.2,15.7,0,9.6,6.8);
-  uvGraniteDark.ubox(-2.9,54.7,-84.35,0.55,1.2,15.7,0,9.6,6.8);
+  uvGranite.ubox(-16.45,32.4,-84.35,27.46,64.8,15.7,0,9.6,6.8);
+  box(body,roofDeck,-16.45,64.9,-84.35,26.6,0.30,14.8);
+  for(const [x,z,w,d] of [[-16.45,-92.0,27.5,.5],[-30.0,-84.35,.5,15.7],[-2.9,-84.35,.5,15.7]]) uvGranite.ubox(x,65.5,z,w,1.5,d,0,9.6,6.8);
+  box(body,cordisTravertine,-17.6,67.8,-85.6,20.5,5.6,10.2);box(body,roofDeck,-17.6,70.7,-85.6,20.9,.24,10.6);
   for(const xCol of [-24.0,-16.45,-8.9]){
     uvWarmLouver.ubox(xCol,21.0,-92.24,4.8,3.2,0.16,0,1.8,1.8);
     uvWarmLouver.ubox(xCol,33.0,-92.24,4.8,3.2,0.16,0,1.8,1.8);
@@ -1198,17 +1076,16 @@ window.buildLanghamPlace=detail=>{
   // 4D. Glass walls under the arched roof: flat planes with a fine grid, no heavy mullions; the lattice
   //     masts stand inside them (2025-10-11, 2016 aerial).
   {
-    const E=[-90,40,10],W=[60,40,10],N=[-23,40,200],eave=(s,t)=>MALL.roof(s,t);
-    const wall=(x,s,z0,z1,y0,out)=>{const n=8;for(let i=0;i<n;i++){const at=u=>{const z=z0+(z1-z0)*u,zN=43.4-15.5*s,t=Math.max(0,(zN-z)/(zN+20.5));return [z,eave(s,t).low+.6];};
+    const E=[-90,40,10],W=[60,40,10],N=[-23,40,200];
+    const wall=(x,s,z0,z1,y0,out)=>{const n=8;for(let i=0;i<n;i++){const at=u=>{const z=z0+(z1-z0)*u;return [z,MALL.at(s,z).low+.6];};
       const [a,ya]=at(i/n),[b,yb]=at((i+1)/n);uvAtrium.four([x,y0,a],[x,y0,b],[x,yb,b],[x,ya,a],out);}};
     wall(-37.2,.9,-7.6,29,5.2,E);wall(-9.0,.08,-13,42.6,14.6,W);
     // Lower glazed link between the hall and the tower.
-    uvAtrium.four([-37.0,5.2,29],[-37.0,5.2,43.5],[-37.0,56,43.5],[-37.0,56,29],E);
-    uvAtrium.four([-37.0,14,43.5],[-9.0,14,43.5],[-9.0,56,43.5],[-37.0,56,43.5],N);
-    box(body,roofDeck,-23.0,56.0,36.4,28.2,.4,14.6);
+    uvAtrium.four([-37.0,5.2,29],[-37.0,5.2,43.5],[-37.0,50,43.5],[-37.0,50,29],E);
+    uvAtrium.four([-37.0,14,43.5],[-9.0,14,43.5],[-9.0,50,43.5],[-37.0,50,43.5],N);
+    box(body,roofDeck,-23.0,50.0,36.4,28.2,.4,14.6);
     // The faceted glass prow over the wedge.
-    const prowSteel=mat(0x5c676d,.45,.35);
-    const top=[[-37.3,27.4,-5],[-42,25.5,11.5],[-37.3,27,18]],mid=[[-38.6,18.4,-1.5],[-41.6,19.3,9.2],[-37.3,19.6,15]],low=[[-37.3,15.4,0],[-40,15.8,8.9],[-37.3,16,13]],up=[-39,99,6],back=[[-37.2,30.5,-7],[-37.2,30.5,10],[-37.2,30.5,20]];
+    const prowSteel=mat(0x5c676d,.45,.35),top=[[-37.3,27.4,-5],[-42,25.5,11.5],[-37.3,27,18]],mid=[[-38.6,18.4,-1.5],[-41.6,19.3,9.2],[-37.3,19.6,15]],low=[[-37.3,15.4,0],[-40,15.8,8.9],[-37.3,16,13]],up=[-39,99,6],back=[[-37.2,30.5,-7],[-37.2,30.5,10],[-37.2,30.5,20]];
     const out=a=>[a[0]-60,a[1],a[2]+(a[2]>10?40:-40)];
     for(const [r,q] of [[low,mid],[mid,top]]){uvAtrium.four(r[0],r[1],q[1],q[0],[-90,18,-60]);uvAtrium.four(r[1],r[2],q[2],q[1],[-90,18,120]);}
     uvAtrium.four(top[0],top[1],back[1],back[0],up);uvAtrium.four(top[1],top[2],back[2],back[1],up);
@@ -1222,31 +1099,39 @@ window.buildLanghamPlace=detail=>{
     for(let k=0;k<3;k++){beam(body,prowSteel,top[k],mid[k],w,w);beam(body,prowSteel,mid[k],low[k],w,w);beam(body,prowSteel,top[k],back[k],.2,.2);}
   }
   box(body,graniteAccent,-23.05,15.2,16.0,27.0,0.60,54.0);
-  uvSpiralAtrium.ubox(-20.5,36.0,12.0,0.35,40.0,34.0,0,16.0,18.0);
 
-  // 4E. The arched roof: it climbs from the tower end to the south, with a deep fascia along both streets
-  //     and a ladder of openings near the top.
+  // 4E. The arched roof over the whole mall: deep fascia along both streets and a ladder of seven openings
+  //     from the crest down to the south end (ref 22).
   {
-    const nS=far?8:14,nT=far?8:20,geo=new T.BufferGeometry(),p=[],ix=[];
-    for(let j=0;j<=nT;j++)for(let i=0;i<=nS;i++){const r=MALL.roof(i/nS,j/nT);p.push(r.x,r.top,r.z);}
-    for(let j=0;j<nT;j++)for(let i=0;i<nS;i++){const a=j*(nS+1)+i,b=a+1,c=a+nS+1,d=c+1;ix.push(a,b,c,b,d,c);}
+    const sL=[0,.03,.07,.3,.5,.7,.76,.95,.98,1],bays=7,t0=.50,t1=.93,dt=(t1-t0)/bays,tL=[];
+    for(let j=0;j<=(far?5:10);j++)tL.push(t0*j/(far?5:10));
+    for(let b=0;b<bays;b++){tL.push(t0+dt*(b+.14),t0+dt*(b+.86));}
+    tL.push(t1,.955,1);
+    const geo=new T.BufferGeometry(),p=[],ix=[],n=sL.length,hole=(i,j)=>i>1&&i<6&&j>(far?5:10)&&(j-(far?5:10))%2===1&&j<tL.length-3;
+    for(const t of tL)for(const s of sL){const r=MALL.roof(s,t);p.push(r.x,r.top,r.z);}
+    for(let j=0;j+1<tL.length;j++)for(let i=0;i+1<n;i++){if(hole(i,j))continue;const a=j*n+i,b=a+1,c=a+n,d=c+1;ix.push(a,b,c,b,d,c);}
     geo.setAttribute("position",new T.Float32BufferAttribute(p,3));
     geo.setAttribute("uv",new T.Float32BufferAttribute(p.filter((v,i)=>i%3!==1).map(v=>v/3),2));
     geo.setIndex(ix);geo.computeVertexNormals();
-    if(geo.attributes.normal.getY(nS*2)<0){geo.setIndex(ix.reverse());geo.computeVertexNormals();}
+    if(geo.attributes.normal.getY(n*2)<0){geo.setIndex(ix.reverse());geo.computeVertexNormals();}
     roof.add(new T.Mesh(geo,mallVaultMat));
-    const col=uvCollector(roof,mallFascia),P=(s,t,k)=>{const r=MALL.roof(s,t);return [r.x,r[k],r.z];};
-    for(let j=0;j<nT;j++)for(const s of [0,1]) col.four(P(s,j/nT,"low"),P(s,(j+1)/nT,"low"),P(s,(j+1)/nT,"top"),P(s,j/nT,"top"),[s?-99:60,50,0]);
-    for(let i=0;i<nS;i++){const a=i/nS,b=(i+1)/nS;
-      col.four(P(a,0,"low"),P(b,0,"low"),P(b,0,"top"),P(a,0,"top"),[-23,60,200]);
-      const c=P(a,1,"top"),d=P(b,1,"top");uvGranite.four([c[0],60,c[2]],[d[0],60,d[2]],d,c,[-23,60,-200]);
-      for(let j=0;j<nT;j+=2) col.four(P(a,j/nT,"low"),P(b,j/nT,"low"),P(b,Math.min(1,(j+2)/nT),"low"),P(a,Math.min(1,(j+2)/nT),"low"),[-23,-90,0]);}
+    const col=uvFascia,P=(s,t,k,e=0)=>{const r=MALL.roof(s,t);return [r.x,r[k]+e,r.z];};
+    for(let j=0;j+1<tL.length;j++){const a=tL[j],b=tL[j+1];
+      for(const s of [0,1]) col.four(P(s,a,"low"),P(s,b,"low"),P(s,b,"top"),P(s,a,"top"),[s?-199:160,50,0]);
+      col.four(P(0,a,"low"),P(1,a,"low"),P(1,b,"low"),P(0,b,"low"),[-23,-90,0]);}
+    for(const [t,z] of [[0,200],[1,-200]])for(let i=0;i<4;i++) col.four(P(i/4,t,"low"),P(i/4+.25,t,"low"),P(i/4+.25,t,"top"),P(i/4,t,"top"),[-23,60,z]);
     col.finish();
-    // Openings: dark slots between ribs.
-    for(let i=0;i<6;i++){const s0=.10+i*.135,s1=s0+.10;
-      const q=(s,t,e)=>{const r=MALL.roof(s,t);return [r.x,r.top+e,r.z];};
-      uvRoofSlot.four(q(s0,.80,.10),q(s1,.80,.10),q(s1,.95,.10),q(s0,.95,.10),[-23,300,0]);
-      for(const [a,b] of [[q(s0,.79,.2),q(s1,.79,.2)],[q(s0,.96,.2),q(s1,.96,.2)],[q(s0,.79,.2),q(s0,.96,.2)],[q(s1,.79,.2),q(s1,.96,.2)]]) beam(roof,mallFascia,a,b,.4,.5);}
+    // Pits under the openings, with a beam across each and plant boxes; a joint line runs round the raised field.
+    for(let b=0;b<bays;b++){const a=t0+dt*(b+.14),c=t0+dt*(b+.86),e=-3.2,q=(s,t,d)=>P(s,t,"top",d);
+      uvRoofSlot.four(q(.07,a,e),q(.76,a,e),q(.76,c,e),q(.07,c,e),[-23,300,0]);
+      for(const [m,o] of [[a,c],[c,a]]){const k=P(.4,o,"top");uvRoofSlot.four(q(.07,m,e),q(.76,m,e),q(.76,m,0),q(.07,m,0),k);}
+      for(const [m,o] of [[.07,.76],[.76,.07]])uvRoofSlot.four(q(m,a,e),q(m,c,e),q(m,c,0),q(m,a,0),P(o,a,"top"));
+      const h=(a+c)/2,r=k=>MALL.roof(k,h),l=Math.abs(MALL.roof(.4,a).z-MALL.roof(.4,c).z)*.72;
+      for(const k of [.3,.53])beam(roof,mallFascia,P(k,a,"top",-.4),P(k,c,"top",-.4),.35,.5);
+      for(const [k,w,y] of [[.185,4.6,1.6],[.415,(b*37%5)+2.4,1.1+b%3*.5],[.645,5.2-(b%3),1.9-b%2*.6]])box(roof,(b+Math.round(k*9))%3?cordisTravertine:roofDeck,r(k).x,r(k).top-3.2+y/2,r(k).z,w,y,l);
+    }
+    for(const s of [.03,.97])for(let j=far?5:10;j+2<tL.length;j+=2)beam(roof,darkMetal,P(s,tL[j],"top",.02),P(s,tL[j+2],"top",.02),.34,.1);
+    beam(roof,darkMetal,P(.03,.955,"top",.02),P(.97,.955,"top",.02),.34,.1);
   }
 
   // 5. STAGGERED TWIN GLASS SKYBRIDGES CROSSING SHANGHAI STREET
@@ -1399,13 +1284,12 @@ window.buildLanghamPlace=detail=>{
   uvCordisTrav.ubox(17.75,4.2,-42.4,0.85,8.4,1.95,0,3.2,2.6);
   // Crystal-clear 3-storey spider-glazed curtain wall + slender silver mullion grid
   box(base,lobbyGlass,18.25,7.4,-30.0,0.16,14.4,25.2);
-  for(let z=-41.0;z<=-19.0;z+=2.75) box(base,cordisSilver,18.20,7.4,z,0.10,14.4,0.08);
-  for(const yM of [3.6,7.2,10.8,14.2]) box(base,cordisSilver,18.20,yM,-30.0,0.10,0.08,25.2);
+  if(far) for(let z=-41.0;z<=-19.0;z+=2.75) box(base,cordisSilver,18.20,7.4,z,0.10,14.4,0.08);
+  if(far) for(const yM of [3.6,7.2,10.8,14.2]) box(base,cordisSilver,18.20,yM,-30.0,0.10,0.08,25.2);
   // Bright warm cream-travertine lobby interior (floor, arches, lit ceiling & clear framed automatic glass doors!)
   uvCordisTrav.ubox(22.4,0.10,-30.0,8.2,0.20,25.6,0,3.2,3.2);
   box(base,mat(0xfff1d6,.42,0,{emissive:0xffd896,emissiveIntensity:0.65}),22.4,14.1,-30.0,7.8,0.16,24.8);
-  uvCordisTrav.ubox(26.2,7.4,-30.0,0.45,14.6,25.6,0,3.6,3.2);
-  uvShopBack.ubox(25.8,3.2,-30.0,0.22,6.2,18.0,0,9.0,6.0);
+  box(base,mat(0xa8977a,.8),26.2,7.4,-30.0,0.45,14.6,25.6);
   // Crisp white-travertine framed hotel lobby main doorway opening flush at sidewalk level
   box(base,cordisTravertine,18.12,3.45,-30.0,0.52,0.44,4.8);
   box(base,cordisTravertine,18.12,1.72,-32.3,0.52,3.45,0.42);
@@ -1611,7 +1495,7 @@ window.buildLanghamPlace=detail=>{
   uvCordisGlass.finish(); uvCordisPanel.finish(); uvCordisPodium.finish();
   uvCordisSplit.finish(); uvCordisTrav.finish(); uvCordisGallery.finish();
   uvDarkLouver.finish(); uvWarmLouver.finish(); uvAtrium.finish(); uvEntrance.finish();
-  uvArgyleGlass.finish(); uvShopBack.finish(); uvLobbyDepth.finish(); uvSpiralAtrium.finish(); uvLed.finish();
+  uvArgyleGlass.finish(); uvShopBack.finish();
   uvPlaza.finish(); uvSidewalk.finish(); uvRoad.finish();
   uvGardenWall.finish(); uvGardenLawn.finish(); uvPlayground.finish(); uvGardenPlaza.finish();
 
@@ -1627,7 +1511,7 @@ window.buildLanghamPlace=detail=>{
     const bus=P.bus({
       model:"e500mmc-12",livery:"kmb-red",
       routeNumber:"36B",destination:["佐敦","Jordan"],
-      passengers:0.55,dirt:0.24,seed:46
+      passengers:0.55,dirt:0.24,seed:46,ad:0
     },detail);
     bus.position.set(3.2,0.0,8.0);
     bus.rotation.y=pi/2;
@@ -1638,7 +1522,7 @@ window.buildLanghamPlace=detail=>{
   let nightRefs=null;
   if(!far&&window.langhamPlaceDetails){
     nightRefs=window.langhamPlaceDetails(kit,{
-      OT,CD,BRIDGES,
+      OT,CD,BRIDGES,ENT,funnel,repeatTex,uvCollector,
       officeGlass,officeSpandrel,officeLouver,officeColumn,darkMetal,crownMetal,bronzeTrim,
       brazilGranite,graniteAccent,graniteDark,mallVaultMat,pergolaWhite,atriumGlass,shopGlass,skybridgeGlass,
       cordisWhite,cordisSilver,cordisPanelMat,cordisPodiumStone,LP,eyes,mirror,MALL,officeMezz:argyleMezzGlass,warmLouverMat,darkLouverMat,skybridgeSoffit,entranceGlass,gardenLawnMat,cordisGalleryGlass,shrubBaseMat,plazaCurb:curbMat,cordisTravertine,cordisSplitStone,

@@ -1,0 +1,3 @@
+## 九龍清真寺暨伊斯蘭中心
+
+[九龍清真寺暨伊斯蘭中心](https://zarad0x.github.io/build-hong-kong/?building=kowloon-mosque)在尖沙咀彌敦道 105 號，1984 年落成，建築師是 I. M. Kadri。[彌敦道正面](https://zarad0x.github.io/build-hong-kong/?building=kowloon-mosque&view=nathan)有十五個尖拱，窗花的花紋和厚度按近照重做，雲石板有石紋、板縫和簷口下的水漬；[入口](https://zarad0x.github.io/build-hong-kong/?building=kowloon-mosque&view=entrance)退入底層，由兩段石級夾着花槽通上去，橫帶上的阿拉伯文由照片逐筆描出。[圓頂](https://zarad0x.github.io/build-hong-kong/?building=kowloon-mosque&view=dome)、[宣禮塔](https://zarad0x.github.io/build-hong-kong/?building=kowloon-mosque&view=minaret)、尖拱線腳、齒牆和鐵花閘由 Blender 製作。北面有[九龍公園樓梯](https://zarad0x.github.io/build-hong-kong/?building=kowloon-mosque&view=park)和梯級上的荷塘壁畫，南面有機房、紅磚花槽和扇葉葵；獨立觀看時，門前還有彌敦道中央的狐尾椰子。西面沒有貼牆照片，按其餘三面推定。見[製作筆記](../studio/landmarks/kowloon-mosque.md)。

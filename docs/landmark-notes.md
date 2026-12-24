@@ -160,7 +160,3 @@
 - [會德豐大廈](https://zarad0x.github.io/build-hong-kong/?building=wheelock&view=entrance)　立面的銀肋與層間板分開建模。畢打街入口的兩道扶梯夾著石階，基座另有銀行櫥窗和中環站出入口。
 - [中建大廈](https://zarad0x.github.io/build-hong-kong/?building=centralbuilding&view=detail)　青綠色拱篷沿著兩個街面折回去。斜角商店用金屬直條包面。從皇后大道中一側看長面入口和西橋。
 - [華人行](https://zarad0x.github.io/build-hong-kong/?building=chinabuilding&view=entrance)　兩個街面分別用直框和橫帶。黑石門廊內分兩行頂燈，畢打街面有通往首層的扶梯。屏幕用原創的山形圖案。
-
-## 傲璇
-
-[傲璇](https://zarad0x.github.io/build-hong-kong/?building=opus-hk)以 1:1 尺度重現東半山司徒拔道 53 號由法蘭克·蓋瑞（Frank Gehry）聯同呂元祥建築師事務所設計、2012 年落成的 12 層 46.9 米雕塑住宅大樓。[維港正面全景](https://zarad0x.github.io/build-hong-kong/?building=opus-hk&view=harbour)與[玻璃蘆葦柱仰視](https://zarad0x.github.io/build-hong-kong/?building=opus-hk&view=reeds)呈現五瓣落地曲面玻璃花瓣體量與 21 支海綠色玻璃包覆的螺旋「蘆葦」鋼柱；[琥珀石角樓與落客區](https://zarad0x.github.io/build-hong-kong/?building=opus-hk&view=stone)與[司徒拔道入口與石礦基座](https://zarad0x.github.io/build-hong-kong/?building=opus-hk&view=entrance)展現錯動西班牙琥珀砂岩角樓、階梯狀石礦基座與天台花園。21 支外置螺旋鋼柱、21 支海綠色曲面玻璃外罩、12 層弧形露台與船甲板、柚木扶手、錯動砂岩角樓及石礦護土基座（共 6 件整體實例）由 Blender 製作，近看地圖和單體均可見到。無屋宇署竣工剖面圖，閘門細部、室內隔間及個別植栽按風格與照片比例近似。見[製作筆記](../studio/landmarks/opus-hk.md)。

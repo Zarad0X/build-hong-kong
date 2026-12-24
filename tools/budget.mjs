@@ -32,9 +32,8 @@ export async function readBudget(){
   catch(error){if(error.code==="ENOENT") return {};throw error;}
 }
 
-// Builds the distant model in `ctx` (map tier must be loaded) and measures it.
-export async function mapCost(ctx,place,sceneryNames){
-  const model=ctx.buildHongKongLandmark(place.id,"map");
+// Triangles in a model, instances counted.
+export function countTriangles(model){
   let triangles=0;
   model.traverse(object=>{
     if(!object.isMesh) return;
@@ -42,6 +41,13 @@ export async function mapCost(ctx,place,sceneryNames){
     const count=geometry.index?geometry.index.count:geometry.attributes.position?.count??0;
     triangles+=count/3*(object.isInstancedMesh?object.count:1);
   });
+  return Math.round(triangles);
+}
+
+// Builds the distant model in `ctx` (map tier must be loaded) and measures it.
+export async function mapCost(ctx,place,sceneryNames){
+  const model=ctx.buildHongKongLandmark(place.id,"map");
+  const triangles=countTriangles(model);
   ctx.batchLandmarkForMap(model,name=>sceneryNames.has(name));
   let drawCalls=0;
   model.traverseVisible(object=>{
@@ -51,7 +57,29 @@ export async function mapCost(ctx,place,sceneryNames){
   let bytes=0;
   // Line endings are counted as LF, so a Windows checkout measures the same.
   for(const file of place.scripts.map) bytes+=Buffer.byteLength((await readFile(path.join(source,file),"utf8")).replace(/\r\n/g,"\n"));
-  return {triangles:Math.round(triangles),drawCalls,scriptKB:Math.ceil(bytes/1024)};
+  return {triangles,drawCalls,scriptKB:Math.ceil(bytes/1024)};
+}
+
+// The close budget. The close exterior ("mapExterior") is built for at most two landmarks at
+// a time and the viewer for one, so it may be far richer than the distant model. Triangle
+// count says little about how faithful a model is, so this is advice, never a failure: above
+// 600,000 triangles (the larger of the two close models, instances counted) npm test and
+// npm run budget print a warning asking whether the extra faces are on surfaces a visitor
+// actually looks at.
+export const closeLimit={warn:600000};
+
+// Builds both close models in `ctx` (close tier must be loaded) and returns the larger count.
+export function closeCost(ctx,place){
+  return Math.max(...["mapExterior",undefined].map(detail=>countTriangles(ctx.buildHongKongLandmark(place.id,detail))));
+}
+
+// Warnings, as sentences, for a close model of `triangles`; empty when it is within the advice.
+export function closeWarnings(id,triangles){
+  const n=value=>value.toLocaleString("en");
+  if(triangles<=closeLimit.warn) return [];
+  return [`${id}: the close model has ${n(triangles)} triangles, over the ${n(closeLimit.warn)} a phone draws comfortably. `+
+    `Check that the faces sit on surfaces a visitor looks at: instance repeated parts, simplify what is never seen up close, `+
+    `and put the detail into materials and textures instead (docs/realism.md). This is a warning, not a failure.`];
 }
 
 // Sentences describing where `cost` exceeds what `place` is allowed; empty when it fits.
@@ -83,20 +111,26 @@ async function main(){
   if(unknown.length){console.error(`No such landmark: ${unknown.join(", ")}`);process.exit(1);}
   const chosen=ids.length?places.filter(place=>ids.includes(place.id)):places;
   const budget=await readBudget();
-  const rows=[];let failed=false;
+  const rows=[],notes=[];let failed=false;
   for(const place of chosen){
     const ctx=await atlasContext();
     await ctx.HK_LOADER.load(place.id,"map");
     const cost=await mapCost(ctx,place,scenery);
     const problems=overBudget(place.id,cost,budget);
+    await ctx.HK_LOADER.load(place.id,"close");
+    const close=closeCost(ctx,place);
+    const closeNotes=closeWarnings(place.id,close);
     failed||=problems.length>0&&!write;
+    notes.push(...closeNotes);
     const was=budget[place.id];
-    rows.push({id:place.id,...cost,budget:was?metrics.map(m=>was[m]).join(" / "):"(new)",status:write?"recorded":problems.length?"OVER":"ok"});
+    rows.push({id:place.id,...cost,budget:was?metrics.map(m=>was[m]).join(" / "):"(new)",close,
+      status:write?"recorded":problems.length?"OVER":closeNotes.length?"close heavy":"ok"});
     if(write) budget[place.id]=cost;
   }
   console.table(rows);
   const total=metric=>rows.reduce((sum,row)=>sum+row[metric],0);
-  console.log(`${rows.length} landmarks: ${total("triangles").toLocaleString()} triangles, ${total("drawCalls")} draw calls, ${total("scriptKB")} KB of map scripts.`);
+  console.log(`${rows.length} landmarks: ${total("triangles").toLocaleString()} triangles, ${total("drawCalls")} draw calls, ${total("scriptKB")} KB of map scripts. The close column is the larger close model.`);
+  for(const line of notes) console.log(line);
   if(write){
     const ordered=Object.fromEntries(Object.keys(budget).sort().map(id=>[id,budget[id]]));
     await writeFile(budgetFile,JSON.stringify(ordered,null,1).replace(/\{\n\s+("triangles[^}]*)\n\s+\}/g,(_,body)=>`{${body.replace(/\n\s+/g," ")}}`)+"\n");

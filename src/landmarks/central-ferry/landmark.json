@@ -11,10 +11,10 @@
   "pinCoordinates": [114.16194,22.28758],
   "heading": -157.8,
   "mapDatum": -2.6,
-  "height": 29.5,
+  "height": 31.3,
   "breadth": 136,
   "color": "#4f9a94",
-  "shape": "2006 年新愛德華式海濱雙碼頭：中央連接大樓矗立四面鐘樓與銅綠穹頂，西翼七號碼頭停泊綠白雙頭天星小輪，東翼八號碼頭為香港海事博物館。",
+  "shape": "2006 年啟用的新愛德華式雙碼頭：中央大樓上有四面鐘樓與白色圓頂，西邊七號碼頭停着綠白雙頭天星小輪，東邊八號碼頭是香港海事博物館。",
   "credit": "民光街 11 號 · 中環七及八號碼頭 · 2006 年啟用 · 2013 年海事博物館進駐",
   "builtBy": "bclz19",
   "sources": [
@@ -24,6 +24,7 @@
     ["鐘樓與連接大樓實景","https://commons.wikimedia.org/wiki/File:Star_Ferry_Pier,_Central.JPG"],
     ["海濱雙碼頭與海事博物館實景","https://commons.wikimedia.org/wiki/File:Pier_7_-_Hong_Kong_-_Sarah_Stierch.jpg"],
     ["鐘樓與海濱夜景實景","https://commons.wikimedia.org/wiki/File:Central_Star_Ferry_Pier_Night.jpg"],
+    ["八號碼頭望鐘樓（2014）","https://commons.wikimedia.org/wiki/File:Central_Pier_%E4%B8%AD%E7%92%B0%E7%A2%BC%E9%A0%AD_-_panoramio.jpg"],
     ["香港海事博物館","https://www.hkmaritimemuseum.org/"]
   ],
   "azimuth": -0.32,
@@ -45,6 +46,7 @@
     "central_ferry_harbour_water",
     "central_ferry_night_lighting"
   ],
+  "props": ["garden","street","roadside"],
   "shadows": true,
   "mapShot": [0,4,198,54,17.28],
   "viewerLight": {"study":true}

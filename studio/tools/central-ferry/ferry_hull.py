@@ -1,108 +1,89 @@
 import sys
 sys.dont_write_bytecode = True
 
-"""Double-ended Hong Kong Star Ferry hull (35.6 m length, 8.5 m beam) sculpted in Blender.
-Symmetrical fore/aft spoon bows, flared sheer line, curved chine, heavy rub-rails, and recessed
-boarding deck openings. Local origin at water plane center (Y=0 in Three.js -> Z=0 in Blender).
-Length runs along Blender Y (Three.js -Z/+Z), beam along Blender X (Three.js X).
+"""Hull of a double-ended Star Ferry, 35.6 x 8.57 m: round bilge, raked spoon stems, a heavy timber fender
+that runs out to a beak at both ends, bulwark and lower deck. Half-breadths follow the vessel at the
+Tsim Sha Tsui pier in this atlas; the ends follow the photograph of Day Star of 7 April 2023.
+Origin on the water line amidships. Length along Blender Y, breadth along X.
 """
 import math
 from pathlib import Path
 import bpy
 import bmesh
-from mathutils import Matrix
 
 TOOLS_DIR = Path(__file__).resolve().parent.parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 from export_mesh import write_mesh
 
+HALF = [(0, 4.28), (4, 4.28), (7.9, 4.19), (10.9, 3.98), (12.95, 3.65), (14.55, 3.11), (16.01, 2.28), (17.09, 1.22), (17.8, 0.03)]
+STATIONS = [0, 2, 4, 6, 7.9, 9.4, 10.9, 12, 12.95, 13.8, 14.55, 15.3, 16.01, 16.6, 17.09, 17.5, 17.8]
 
-def clear_scene():
+
+def half(z):
+    z = abs(z)
+    for (a, wa), (b, wb) in zip(HALF, HALF[1:]):
+        if z <= b:
+            t = (z - a) / (b - a)
+            return wa + (wb - wa) * t
+    return 0.03
+
+
+def sheer(z):
+    return 0.42 * (abs(z) / 17.8) ** 2.6
+
+
+# Bands of (height, inset from the deck line, how far the end is drawn back), each smooth in itself.
+BANDS = [
+    [(-0.75, 1.55, 2.3), (-0.35, 0.92, 1.7), (0.10, 0.50, 1.15), (0.60, 0.24, 0.66), (1.05, 0.10, 0.30), (1.34, 0.03, 0.08)],
+    [(1.34, 0.03, 0.08), (1.36, -0.17, -0.30)],
+    [(1.36, -0.17, -0.30), (1.50, -0.20, -0.36), (1.62, -0.17, -0.30)],
+    [(1.62, -0.17, -0.30), (1.64, 0.02, 0.0)],
+    [(1.64, 0.02, 0.0), (2.00, 0.01, -0.04), (2.32, 0.0, -0.08)],
+    [(2.32, 0.0, -0.08), (2.36, -0.05, -0.12), (2.40, 0.0, -0.08), (2.40, 0.10, 0.10)],
+    [(2.40, 0.10, 0.10), (1.52, 0.12, 0.14)],
+]
+
+
+def build_hull():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-
-
-def half_beam_profile(u):
-    """Symmetric Star Ferry planform half-beam for u in [-1, 1] (fore-aft normalized)."""
-    a = abs(u)
-    if a <= 0.42:
-        return 4.25
-    t = (a - 0.42) / 0.58
-    # Classic Star Ferry rounded spoon bow/stern taper
-    return 4.25 * (max(0.0, math.cos(t * math.pi * 0.5)) ** 0.62)
-
-
-def build_ferry_hull():
-    clear_scene()
     bm = bmesh.new()
+    zs = [-z for z in reversed(STATIONS[1:])] + STATIONS
 
-    half_len = 17.80  # 35.60 m overall length (matches real Star Ferry Twinkling/Morning Star)
-    n_stations = 34   # smooth longitudinal stations from stern to bow
-    # Vertical cross-section profile (height z in metres, beam multiplier, sheer weight)
-    # z=0.0 is waterline; hull extends slightly below to -0.18 and rises to lower-deck bulwark top at 2.15 m
-    z_profile = [
-        (-0.18, 0.72, 0.0),   # underwater bilge chine
-        (0.18, 0.86, 0.08),   # waterline flare
-        (0.65, 0.96, 0.25),   # mid freeboard
-        (1.18, 1.00, 0.55),   # main deck level / rub-rail
-        (1.26, 1.05, 0.62),   # projecting timber/steel rub-rail outer lip
-        (1.40, 1.05, 0.68),   # rub-rail upper lip
-        (1.46, 0.99, 0.74),   # main deck bulwark base
-        (2.18, 0.98, 1.00),   # bulwark rail crest
-        (2.18, 0.91, 1.00),   # bulwark inner rail crest
-        (1.42, 0.90, 0.74),   # inner deck edge
-    ]
+    def point(z, y, inset, back, s):
+        # Drawing the ends back below the fender gives the raked stem.
+        f = 1 - back / 17.8 * (abs(z) / 17.8) ** 6
+        w = max(half(z) - inset * min(1.0, half(z) / 1.6), 0.03 + max(0.0, -inset) * 0.5)
+        return (s * w, z * f, y + sheer(z))
 
-    # Build starboard and port closed cross-section rings along longitudinal stations
-    rings = []
-    for i in range(n_stations + 1):
-        u = -1.0 + 2.0 * (i / n_stations)
-        y = u * half_len
-        hb = half_beam_profile(u)
-        # Authentic Star Ferry sheer: bows/sterns rise gently ~0.48 m above midship!
-        sheer = 0.48 * (u * u) ** 1.45
-        # At the very ends (|u| == 1), collapse smoothly to a crisp rounded stem post
-        stem = max(hb, 0.14)
-
-        ring = []
-        # Starboard side (bottom -> top -> inner)
-        for z0, bm_mul, sw in z_profile:
-            x = stem * bm_mul
-            z = z0 + sheer * sw
-            ring.append(bm.verts.new((x, y, z)))
-        # Port side mirrored (inner -> top -> bottom) so the ring forms one closed loop per station
-        for z0, bm_mul, sw in reversed(z_profile):
-            x = -stem * bm_mul
-            z = z0 + sheer * sw
-            ring.append(bm.verts.new((x, y, z)))
-        rings.append(ring)
-
-    n_pts = len(rings[0])
-    for i in range(n_stations):
-        r0 = rings[i]
-        r1 = rings[i + 1]
-        for j in range(n_pts):
-            jn = (j + 1) % n_pts
-            bm.faces.new((r0[j], r0[jn], r1[jn], r1[j]))
-
-    # Cap stern (i=0) and bow (i=n_stations) cleanly
-    bm.faces.new(list(reversed(rings[0])))
-    bm.faces.new(rings[-1])
-
-    # Fore and aft raised wooden deck aprons & curved bow bollards
-    for sgn in (-1.0, 1.0):
-        # Curved twin steel mooring bitts on fore & aft open decks
-        for sx in (-1.15, 1.15):
-            m = Matrix.Translation((sx, sgn * 14.3, 2.02))
-            bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=0.14, radius2=0.12, depth=0.44, matrix=m)
-            m2 = Matrix.Translation((sx, sgn * 14.3, 2.26))
-            bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=0.18, radius2=0.18, depth=0.07, matrix=m2)
-
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    sharp = [e for e in bm.edges if len(e.link_faces) == 2 and e.calc_face_angle(0.0) > math.radians(40.0)]
-    if sharp:
-        bmesh.ops.split_edges(bm, edges=sharp)
-
+    for s in (-1, 1):
+        for band in BANDS:
+            rows = [[bm.verts.new(point(z, y, i, b, s)) for z in zs] for y, i, b in band]
+            for a, b in zip(rows, rows[1:]):
+                for j in range(len(zs) - 1):
+                    q = (a[j], a[j + 1], b[j + 1], b[j])
+                    bm.faces.new(q if s > 0 else tuple(reversed(q)))
+    # Close both stems, band by band.
+    for z in (zs[0], zs[-1]):
+        for band in BANDS[:6]:
+            for a, b in zip(band, band[1:]):
+                q = [bm.verts.new(point(z, a[0], a[1], a[2], 1)), bm.verts.new(point(z, a[0], a[1], a[2], -1)),
+                     bm.verts.new(point(z, b[0], b[1], b[2], -1)), bm.verts.new(point(z, b[0], b[1], b[2], 1))]
+                bm.faces.new(q if z > 0 else tuple(reversed(q)))
+    # Lower deck.
+    left = [bm.verts.new(point(z, 1.55, 0.12, 0.14, -1)) for z in zs]
+    right = [bm.verts.new(point(z, 1.55, 0.12, 0.14, 1)) for z in zs]
+    for j in range(len(zs) - 1):
+        bm.faces.new((left[j], right[j], right[j + 1], left[j + 1]))
+    # Mooring bitts on both fore decks.
+    for z in (-15.0, 15.0):
+        for x in (-0.9, 0.9):
+            for r, lo, hi in ((0.13, 1.6, 2.35), (0.19, 2.35, 2.45)):
+                ring = [[bm.verts.new((x + r * math.cos(k * math.pi / 5), z + r * math.sin(k * math.pi / 5), h + sheer(z))) for k in range(10)] for h in (lo, hi)]
+                for k in range(10):
+                    n = (k + 1) % 10
+                    bm.faces.new((ring[0][k], ring[0][n], ring[1][n], ring[1][k]))
+                bm.faces.new(ring[1])
     mesh = bpy.data.meshes.new("CentralFerryVesselHull")
     bm.to_mesh(mesh)
     bm.free()
@@ -111,15 +92,9 @@ def build_ferry_hull():
 
 
 def main():
-    argv = sys.argv
-    out = argv[argv.index("--") + 1]
-    mesh = build_ferry_hull()
-    write_mesh(
-        mesh,
-        "makeCentralFerryVesselHull",
-        out,
-        "Original Blender 5.2.6 LTS mesh: Star Ferry double-ended sculpted naval hull with flared sheer and rub-rails.",
-    )
+    out = sys.argv[sys.argv.index("--") + 1]
+    write_mesh(build_hull(), "makeCentralFerryVesselHull", out,
+               "Original Blender 5.2.3 LTS mesh: double-ended Star Ferry hull with fender, bulwark and lower deck.")
 
 
 if __name__ == "__main__":

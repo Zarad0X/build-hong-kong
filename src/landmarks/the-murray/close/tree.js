@@ -56,9 +56,9 @@ window.buildTheMurrayTree = C => {
   // Crown: an umbrella 26 m by 16 m whose rim droops. shell() is 1 on its surface.
   const inside = p => { const e = V((p.x - 8.2) / (p.x < 8.2 ? 14.4 : 14.0), (p.y - 9.6) / 9.6, (p.z - 24) / (p.z < 24 ? 7.4 : 9.0)); return e.length(); };
   const boughs = [], twigs = [];
-  const dirs = [[-1, .05, .30], [-.86, .34, .16], [-.45, .72, .55], [.05, .95, .62], [.58, .62, .72], [.98, .18, .36], [.92, -.22, .40], [.35, -.42, .80], [-.40, -.40, .74]];
+  const dirs = [[-1, .05, .30], [-.86, .34, .16], [-.45, .72, .55], [.05, .95, .62], [.58, .62, .72], [.98, .18, .36], [.92, -.22, .40], [.35, -.42, .80], [-.40, -.40, .74], [-.20, .14, .79], [.30, .26, .78]];
   dirs.forEach(([x, z, up], i) => {
-    const end = V(8.4 + x * 9.6, 10.4 + up * 8.0 + r() * .6, 23.6 + z * 6.2), start = trunk[i < 2 ? 14 : i > 6 ? 15 : 16], mid = start.clone().lerp(end, .42).add(V((r() - .5) * 1.5, 1.5 + r() * 1.1, (r() - .5) * 1.4)), p = crooked(start, mid, end, 14, 1.5);
+    const end = V(8.4 + x * 9.6, 10.4 + up * 8.0 + r() * .6, 23.6 + z * 6.2), start = trunk[i < 2 ? 14 : i > 6 && i < 9 ? 15 : 16], mid = start.clone().lerp(end, .42).add(V((r() - .5) * 1.5, 1.5 + r() * 1.1, (r() - .5) * 1.4)), p = crooked(start, mid, end, 14, 1.5);
     limb(p, i % 3 ? .20 : .25, .075, 11); boughs.push(p);
   });
   const outward = p => V((p.x - 8.2) / 14, .12, (p.z - 23.6) / 8).normalize();

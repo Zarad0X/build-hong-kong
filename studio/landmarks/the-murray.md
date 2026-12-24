@@ -60,7 +60,7 @@
 | 長面斜向窗格 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Murray_Building.jpg | 斜牆、窗台、窗楣相交不成直角 | studio/tools/the-murray/window-bay.py | landmarks/the-murray/close/window-bay.js | theMurrayWindowBay | facade | 每件 76 面，588 件；沒有改動 |
 | 短面斜向窗格 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_Garden_Road_October_2021_SS2.jpg | 開間較窄，方向與長面相反 | studio/tools/the-murray/window-bay-short.py | landmarks/the-murray/close/window-bay-short.js | theMurrayWindowBayShort | facade | 每件 76 面，336 件；沒有改動 |
 | 天台亭屋頂 | sculpt | blender | https://www.fosterandpartners.com/projects/the-murray/ | 屋簷漸薄，圓頂和天窗框與屋面相連 | studio/tools/the-murray/popinjays-crown.py | landmarks/the-murray/close/popinjays-crown.js | theMurrayPopinjaysCrown | rooftop | 每件 1,000 面，1 件。平面按航拍 |
-| 古樹節果決明 | sculpt | parametric | https://commons.wikimedia.org/wiki/File:%E9%A6%99%E6%B8%AF%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_%E7%AF%80%E6%9E%9C%E6%B1%BA%E6%98%8E_Cassia_Javanica,_2021.04.jpg | 枝條按生長規律逐級分叉，花串貼着枝走；用程式生成並配自繪花葉圖集，比單一雕刻樹幹細緻，也易調整花量 | - | landmarks/the-murray/close/tree.js | - | tree | 取代舊的 Blender 樹幹（`cassia-tree` 已刪）。樹腳、樹高、冠幅按照片，個別枝條不是逐枝對應 |
+| 古樹節果決明 | measured | parametric | https://commons.wikimedia.org/wiki/File:%E9%A6%99%E6%B8%AF%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_%E7%AF%80%E6%9E%9C%E6%B1%BA%E6%98%8E_Cassia_Javanica,_2021.04.jpg | 屬植物，與共用樹木套件一樣由程式生成：樹腳、樹高、冠幅是量得的控制尺寸，枝條逐級分叉，花串貼着枝走，配自繪花葉圖集，比單一雕刻樹幹細緻，也易調整花量 | - | landmarks/the-murray/close/tree.js | - | tree | 取代舊的 Blender 樹幹（`cassia-tree` 已刪）。樹腳、樹高、冠幅按照片，個別枝條不是逐枝對應 |
 | 斜道、肋天花、吊扇、大堂 | measured | parametric | https://commons.wikimedia.org/wiki/File:The_Murray_Building_arches_view1_2018.jpg | 都是直線和規則格，有可量的尺寸 | - | landmarks/the-murray/close/arcade.js | - | loggia | 大堂室內只做隔玻璃看得到的深度，擺設是示意 |
 | 弧形基座、平台、玻璃橋、花園亭、露台 | measured | parametric | https://commons.wikimedia.org/wiki/File:The_Murray_Drop_off_area_2018.jpg | 平面按地圖，立面是等高帶 | - | landmarks/the-murray/close/podium.js | - | arches | 家具數目和位置按 2018 年照片及航拍，屬近似 |
 | 斜路、行人路、欄杆、標誌、行人橋 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_hotel_January_2021_SS2.jpg | 路緣按地圖，高度按量得的斜度 | - | landmarks/the-murray/close/street.js | - | garden | 紅棉路斜度和西南車道是推定；路面文字按照片 |
@@ -103,13 +103,13 @@
 | 沿私家路駛入，水平穿過平台和玻璃橋下，直到落客區西南端（落客區貫通） | 24,1.5,20 | -1,0,0 | 46.0 | 49.0 |
 | 由西南端射入斜道，打到上斜的路面（斜道通向塔內） | -30,8,8.8 | 1,0,0 | 29.0 | 31.5 |
 | 古樹樹幹在地面石圈內，由南面水平量度 | 12.8,5,29 | 0,0,-1 | 5.2 | 6.4 |
-| 由南露台水平射向花園亭玻璃 | 14,5.2,45 | 0,0,-1 | 3.4 | 4.2 |
+| 由南露台水平射向花園亭，穿過玻璃打到室內木牆（亭是通透的） | 14,5.2,45 | 0,0,-1 | 5.0 | 5.7 |
 | 由天台上方向下打到亭頂 | -4,96,-1 | 0,-1,0 | 2.0 | 2.6 |
 
 ## 現況
 
 - 本輪重做材質、拱廊、基座、落客區、街道、古樹、天台及遠景模型。
-- 遠景 3,524 面、22 次繪製、15 KB 腳本；單體檢視約 37.7 萬面，地圖近景少一些（沒有斜路和西南樹木）。
+- 遠景 3,524 面、22 次繪製、15 KB 腳本；單體檢視約 39 萬面，地圖近景約 38 萬面（沒有斜路和西南樹木）。
 - Blender 零件共 951 件：拱 22、轉角 4、長窗格 588、短窗格 336、天台亭頂 1。
 - 刻意不做：私家路口的白色貝殼形雕塑（作者和名稱未能核實）、會更換的草地雕塑、看不清文字的牌、車輛和行人。
 - 推定的部分：紅棉路斜度、西南車道及樹木、天台和露台家具的確實位置、窗簾與亮燈的分佈。

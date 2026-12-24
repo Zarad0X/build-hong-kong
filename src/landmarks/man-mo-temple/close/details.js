@@ -303,82 +303,90 @@ window.manMoTempleDetails=function(kit,C){
   hk.weathered(wallTileGreen,0.3,2.4);
   wallTileGreen.needsUpdate=true;
 
-  // Coarse Pebbled Roughcast Warm Off-White Plaster for Forecourt Walls & 4 Gate Piers (ref 25_manmo_2025_09.jpg, 26.jpg, 27.jpg!)
-  // Distinct sand-pebble stippled grit (#dbd5c6–#e3ded0) + prominent localized dark grey-black vertical rainwater streaks
-  // ONLY below pier cornices, wall cornices, bamboo opening sills & wall base (ZERO uniform barcode stripes on Shin Tak Kung!).
+  // Warm Aged Beige-Yellow Roughcast Plaster for Forecourt Walls & 4 Gate Piers (ref 25_manmo_2025_09.jpg, 04.jpg, 26.jpg, 27.jpg!)
+  // Authentic warm creamy beige-yellow roughcast plaster (#d5cab0) with blue-sky hue hold (central-ferry technique!)
+  // + rich dark grey-brown vertical rainwater streaks beneath every cornice, moulding, bamboo sill & pier foot!
   const stuccoTex=makeTex(512,512,(g,w,h)=>{
-    g.fillStyle="#dcd6c6";g.fillRect(0,0,w,h);
-    // Pronounced coarse pebbled roughcast stucco stipple (matching 27.jpg close-up!)
+    g.fillStyle="#d5cab0";g.fillRect(0,0,w,h);
+    // Fine-medium pebbled roughcast lime plaster stipple (matching 25_manmo_2025_09.jpg without harsh dark sand speckle!)
     for(let k=0;k<28000;k++){
       const p=rng();
-      const s=1.6+rng()*2.6;
-      if(p<.44) g.fillStyle=`rgba(118,112,98,${.18+rng()*.18})`;
-      else if(p<.80) g.fillStyle=`rgba(246,242,232,${.20+rng()*.14})`;
-      else g.fillStyle=`rgba(74,70,62,${.14+rng()*.14})`;
+      const s=1.4+rng()*2.1;
+      if(p<.46) g.fillStyle=`rgba(128,118,96,${.14+rng()*.12})`;
+      else if(p<.84) g.fillStyle=`rgba(238,230,208,${.18+rng()*.14})`;
+      else g.fillStyle=`rgba(86,78,64,${.11+rng()*.10})`;
       g.fillRect(rng()*w,rng()*h,s,s);
     }
-    // Organic weathered lime-plaster damp patches
+    // Broad subtle aged ochre & damp plaster patina patches
     for(let s=0;s<24;s++){
-      const sx=rng()*w,sy=rng()*h,rad=22+rng()*54;
+      const sx=rng()*w,sy=rng()*h,rad=24+rng()*58;
       const grd=g.createRadialGradient(sx,sy,4,sx,sy,rad);
-      grd.addColorStop(0,"rgba(82,78,66,0.15)");grd.addColorStop(1,"rgba(82,78,66,0)");
+      grd.addColorStop(0,"rgba(96,88,70,0.14)");grd.addColorStop(1,"rgba(96,88,70,0)");
       g.fillStyle=grd;g.fillRect(sx-rad,sy-rad,rad*2,rad*2);
     }
   });
   const stuccoBump=makeTex(512,512,(g,w,h)=>{
     g.fillStyle="#808080";g.fillRect(0,0,w,h);
-    for(let k=0;k<28000;k++){
-      const v=Math.round(70+rng()*145);
-      const s=1.6+rng()*2.6;
+    for(let k=0;k<26000;k++){
+      const v=Math.round(84+rng()*112);
+      const s=1.4+rng()*2.2;
       g.fillStyle=`rgb(${v},${v},${v})`;
       g.fillRect(rng()*w,rng()*h,s,s);
     }
   });
   forecourtStucco.color.setHex(0xffffff);
-  forecourtStucco.bumpMap=stuccoBump;forecourtStucco.bumpScale=.028;
+  forecourtStucco.bumpMap=stuccoBump;forecourtStucco.bumpScale=.024;
   forecourtStucco.roughness=.95;forecourtStucco.metalness=.01;
-  hk.shader(forecourtStucco,"hk-manmo-forecourt-v5",`
+  hk.shader(forecourtStucco,"hk-manmo-forecourt-v7",`
     vec3 ln=abs(normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz));
     vec2 mp=ln.y>.65?hkPos.xz:vec2(ln.x>ln.z?hkPos.z:hkPos.x,hkPos.y);
-    vec3 lin=texture2D(hkFcTex,mp/vec2(1.35,1.35)).rgb;
+    vec3 lin=texture2D(hkFcTex,mp/vec2(1.30,1.30)).rgb;
+    // Keep warm beige-yellow hue in blue sky light (same hue-hold technique as central-ferry!)
+    float lum0=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
+    outgoingLight=mix(outgoingLight,vec3(lum0)*vec3(1.03,0.98,0.88),0.60);
     float pA=hkFcVal(mp*.48),pB=hkFcVal(mp*1.65+vec2(13.1,7.4));
-    float blotch=0.88+0.18*(.62*pA+.38*pB);
-    // Authentic dark grey-black vertical rainwater drip curtains strictly below projecting cornices, bamboo sills & plinth splash!
+    float blotch=0.88+0.18*(.60*pA+.40*pB);
+    // Authentic dark olive-charcoal vertical rainwater streaks below every projecting cornice, moulding, bamboo sill & wall foot!
     float vert=1.-smoothstep(.35,.75,ln.y);
-    float colN=hkFcVal(vec2(mp.x*3.8,mp.y*.20))*.52+hkFcVal(vec2(mp.x*10.5,mp.y*.48))*.48;
-    float dripMask=smoothstep(.40,.78,colN);
-    float dPier=step(hkPos.y,2.96)*exp(-max(0.,2.96-hkPos.y)*2.1);
-    float dWall=step(hkPos.y,2.32)*exp(-max(0.,2.32-hkPos.y)*2.5);
-    float dSill=step(hkPos.y,1.34)*exp(-max(0.,1.34-hkPos.y)*2.8);
-    float splash=1.-smoothstep(0.72,1.22,hkPos.y);
-    float grime=vert*(.48*dripMask*max(dPier,max(dWall,dSill))+.26*splash*(.5+.5*pB));
-    outgoingLight*=lin*blotch*(1.-clamp(grime,0.,.56));
+    float colN=hkFcVal(vec2(mp.x*3.6,mp.y*.16))*.52+hkFcVal(vec2(mp.x*10.2,mp.y*.42))*.48;
+    float dripMask=smoothstep(.38,.74,colN);
+    float dPier=step(hkPos.y,2.96)*exp(-max(0.,2.96-hkPos.y)*1.55);
+    float dNeck=step(hkPos.y,2.85)*exp(-max(0.,2.85-hkPos.y)*2.4);
+    float dWall=step(hkPos.y,2.34)*exp(-max(0.,2.34-hkPos.y)*1.95);
+    float dSill=step(hkPos.y,1.34)*exp(-max(0.,1.34-hkPos.y)*2.2);
+    float splash=1.-smoothstep(0.72,1.26,hkPos.y);
+    float run=max(max(dPier,dNeck),max(dWall,dSill));
+    float grime=vert*(.54*dripMask*run+.26*splash*(.45+.55*pB)+.11*run);
+    // Top horizontal moulding shelves darkened with accumulated grime (ref 25_manmo_2025_09.jpg!)
+    float topDirty=smoothstep(.65,.95,ln.y)*(.20+.16*pB);
+    vec3 aged=lin*blotch*mix(vec3(1.),vec3(.62,.60,.52),clamp(grime,0.,.58))*(1.-topDirty);
+    outgoingLight*=aged;
   `,{hkFcTex:{value:stuccoTex}},`uniform mat4 hkLocal;uniform sampler2D hkFcTex;
     float hkFcH(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
     float hkFcVal(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
       return mix(mix(hkFcH(i),hkFcH(i+vec2(1.,0.)),f.x),mix(hkFcH(i+vec2(0.,1.)),hkFcH(i+vec2(1.,1.)),f.x),f.y);}`);
   forecourtStucco.needsUpdate=true;
 
-  // Exposed white lime-plaster bedding mortar along eaves (weathered off-white #e4e1d7)
-  hk.weathered(limeMortar,0.28,1.5);
+  // Exposed warm off-white lime-plaster bedding mortar along eaves (weathered #d4cbb5)
+  hk.weathered(limeMortar,0.34,1.6);
 
   const vcStuccoTex=makeTex(512,512,(g,w,h)=>{
-    g.fillStyle="#d8d6ce";g.fillRect(0,0,w,h);
+    g.fillStyle="#d0cabd";g.fillRect(0,0,w,h);
     for(let k=0;k<12000;k++){
-      const v=rng()<.5?184:232;
-      g.fillStyle=`rgba(${v},${v},${v-3},0.15)`;
+      const v=rng()<.5?178:224;
+      g.fillStyle=`rgba(${v},${v-2},${v-8},0.15)`;
       g.fillRect(rng()*w,rng()*h,1.6+rng()*1.6,1.6+rng()*1.6);
     }
     for(let s=0;s<14;s++){
       const sx=rng()*w,sy=rng()*h,rad=32+rng()*68;
       const grd=g.createRadialGradient(sx,sy,4,sx,sy,rad);
-      grd.addColorStop(0,"rgba(104,104,96,0.06)");grd.addColorStop(1,"rgba(104,104,96,0)");
+      grd.addColorStop(0,"rgba(96,92,82,0.08)");grd.addColorStop(1,"rgba(96,92,82,0)");
       g.fillStyle=grd;g.fillRect(sx-rad,sy-rad,rad*2,rad*2);
     }
   });
   virtueStucco.bumpMap=stuccoBump;virtueStucco.bumpScale=.012;
-  applyTriplanar(virtueStucco,"hk-manmo-virtue-v4",vcStuccoTex,2.2,2.2,{
-    rough:.91,metal:.01,stainY:0.70,rainAmt:.0,dampMin:.89,patchAmt:.06
+  applyTriplanar(virtueStucco,"hk-manmo-virtue-v5",vcStuccoTex,2.2,2.2,{
+    rough:.92,metal:.01,stainY:0.70,rainAmt:.0,dampMin:.87,patchAmt:.07
   });
   hk.weathered(gableCoping,0.7,1.8);
   hk.weathered(slateRoof,0.4,2.8);
@@ -422,17 +430,50 @@ window.manMoTempleDetails=function(kit,C){
     rough:.89,metal:.02,stainY:0.1,rainAmt:0,dampMin:1.0,patchAmt:.12
   });
 
-  // 1G. Shared HK_PROPS.roadside & HK_PROPS.street Surface Materials (Close-Tier ONLY!)
-  //     Swapped inside after(root) AFTER kit.done() flushes buffered slab/face/beam meshes!
+  // 1G. Shared HK_PROPS.roadside & HK_PROPS.street Surface Materials WITH SMOOTH OUTER EDGE FEATHERING!
+  //     Modeled on central-ferry & lui-seng-chun: roads, sidewalks & outer kerbs fade smoothly outward into
+  //     the dark map road / studio backdrop with ZERO hard cut edges or bright rectangular plate glare!
   const roadside=window.HK_PROPS.roadside({hk,group:ground,seed:"man-mo-hollywood"});
   const streetProps=window.HK_PROPS.street({hk,detail});
-  const roadAsphaltMat=roadside.asphalt({along:"x",tone:0.92,lane:3.4});
-  roadAsphaltMat.side=T.DoubleSide;
-  const ladderAsphaltMat=roadside.asphalt({along:"z",tone:0.88,lane:3.2});
-  ladderAsphaltMat.side=T.DoubleSide;
-  const streetPaveMat=streetProps.paving(0xa29686,[0.58,0.74],1);
-  streetPaveMat.side=T.DoubleSide;
-  const streetGraniteMat=streetProps.granite();
+  const onMap=Boolean(hk.atlas);
+  const edgeFadeGLSL=onMap?`
+    float mmEdge(vec3 p){
+      float fN=1.-smoothstep(23.0,28.2,p.z);
+      float fS=smoothstep(-23.4,-20.6,p.z);
+      float fE=smoothstep(-17.4,-14.6,p.x);
+      float wEdge=p.z>13.0?14.6:(p.z>-16.0?19.6+(13.0-p.z)*0.19:24.2);
+      float fW=1.-smoothstep(wEdge-3.2,wEdge+0.6,p.x);
+      return clamp(fN*fS*fE*fW,0.,1.);
+    }`:`
+    float mmEdge(vec3 p){
+      float fN=1.-smoothstep(25.0,29.2,p.z);
+      float fS=smoothstep(-29.0,-25.8,p.z);
+      float fE=smoothstep(-21.4,-18.4,p.x);
+      float fW=1.-smoothstep(25.4,28.6,p.x);
+      return clamp(fN*fS*fE*fW,0.,1.);
+    }`;
+  function wrapEdgeFade(mat0,keySuffix,darkMapBlend=false){
+    const m=mat0.clone();
+    m.transparent=true;m.depthWrite=false;m.side=T.DoubleSide;
+    const prev=mat0.onBeforeCompile,prevKey=mat0.customProgramCacheKey?mat0.customProgramCacheKey():"";
+    m.userData={...mat0.userData};
+    m.customProgramCacheKey=()=>prevKey+"-mmfade2-"+keySuffix+(onMap?"-map":"-view");
+    m.onBeforeCompile=s=>{
+      if(prev) prev(s);
+      s.fragmentShader=s.fragmentShader
+        .replace("void main() {",edgeFadeGLSL+"\nvoid main() {")
+        .replace("#include <opaque_fragment>",
+          `float mmA=mmEdge(hkPos);`+
+          (darkMapBlend&&onMap?`outgoingLight=mix(vec3(.011,.023,.032),outgoingLight,smoothstep(.04,.98,mmA));`:"")+
+          `diffuseColor.a*=mmA;\n#include <opaque_fragment>`);
+    };
+    return m;
+  }
+  const roadAsphaltMat=wrapEdgeFade(roadside.asphalt({along:"x",tone:onMap?0.68:0.86,lane:3.4}),"asph",true);
+  const ladderAsphaltMat=wrapEdgeFade(roadside.asphalt({along:"z",tone:onMap?0.68:0.84,lane:3.2}),"lad",true);
+  const streetPaveMat=wrapEdgeFade(streetProps.paving(onMap?0x68635a:0x8e8374,[0.58,0.74],1),"pave",true);
+  const streetGraniteMat=wrapEdgeFade(streetProps.granite(),"kerb",true);
+  streetGraniteMat.depthWrite=true;
 
   // Standing-seam dark corrugated metal skylight framing over Lit Shing Kung middle courtyard (eliminates flat grey plane!)
   for(let i=0;i<=8;i++){
@@ -662,8 +703,8 @@ window.manMoTempleDetails=function(kit,C){
       if(borderColor){g.strokeStyle=borderColor;g.lineWidth=8;g.strokeRect(6,6,cw-12,ch-12);}
       const n=chars.length;
       g.textAlign="center";g.textBaseline="middle";
-      const fs=Math.round(ch*(n<=2?.64:.58));
-      g.font=`900 ${fs}px "Noto Serif TC","Songti TC","PMingLiU","STSong",serif`;
+      const fs=Math.round(ch*(n<=2?.66:.60));
+      g.font=`900 ${fs}px "AR PL UKai HK","AR PL UKai TW","Kaiti TC","DFKai-SB","Noto Serif TC",serif`;
       const padX=cw*(hasSideStrips?.20:.17);
       const span=cw-2*padX;
       g.shadowColor="rgba(16,12,8,0.72)";g.shadowOffsetX=4;g.shadowOffsetY=4;g.shadowBlur=2;
@@ -684,65 +725,111 @@ window.manMoTempleDetails=function(kit,C){
     },640,240,{rough:.70,metal:.18});
   }
 
-  // Recessed carved granite gate-pier vertical couplet: BOLD VIVID VERMILION-RED CALLIGRAPHY filling plaque height!
+  // Recessed carved granite gate-pier vertical couplet: HEAVY THICK-BRUSH DEEP-CRIMSON CALLIGRAPHY!
   // Ref: 25_manmo_2025_09.jpg (2025-09-06), 25.jpg & 26.jpg (2020-03-02), 04.jpg (2026-06-13)!
+  // Renders each Kai character ("AR PL UKai HK") ONCE onto an offscreen stamp canvas (so match.signs records exact
+  // undoubled wording!), then applies authentic calligraphic slanted-nib multi-pass brush dilation via drawImage so
+  // every character spans ~54% of the marble plaque width and runs continuously top-to-bottom with rich brush weight!
   function pierCouplet(x,y,z,text,rightSub="",hasLeftDonors=false){
-    // Deep recessed off-white stone moulding surround framing the inset veined grey-white marble tablet
-    box(base,forecourtStucco,x-.25,y,z+.020,.052,1.66,.056);
-    box(base,forecourtStucco,x+.25,y,z+.020,.052,1.66,.056);
-    box(base,forecourtStucco,x,y+.805,z+.020,.55,.052,.056);
-    box(base,forecourtStucco,x,y-.805,z+.020,.55,.052,.056);
-    signPlane(base,.45,1.56,x,y,z+.026,0,(g,cw,ch)=>{
-      // Veined pale grey-white marble/granite tablet with realistic recessed bevel shadow
-      g.fillStyle="#dcdad4";g.fillRect(0,0,cw,ch);
-      for(let v=0;v<8;v++){
-        g.strokeStyle="rgba(148,146,142,0.20)";g.lineWidth=3+rng()*5;
+    // Deep recessed warm beige-stone moulding surround framing the inset veined pale grey-beige marble tablet
+    box(base,forecourtStucco,x-.265,y,z+.020,.052,1.68,.058);
+    box(base,forecourtStucco,x+.265,y,z+.020,.052,1.68,.058);
+    box(base,forecourtStucco,x,y+.815,z+.020,.58,.052,.058);
+    box(base,forecourtStucco,x,y-.815,z+.020,.58,.052,.058);
+    signPlane(base,.48,1.58,x,y,z+.026,0,(g,cw,ch)=>{
+      // Aged veined pale grey-beige marble/granite tablet with realistic recessed V-bevel shadow (ref 25_manmo_2025_09.jpg!)
+      g.fillStyle="#cfc9bd";g.fillRect(0,0,cw,ch);
+      for(let v=0;v<10;v++){
+        g.strokeStyle="rgba(126,120,108,0.22)";g.lineWidth=3+rng()*6;
         g.beginPath();g.moveTo(rng()*cw,0);g.bezierCurveTo(rng()*cw,ch*.33,rng()*cw,ch*.66,rng()*cw,ch);g.stroke();
       }
-      for(let k=0;k<1600;k++){
-        g.fillStyle=k%2?"rgba(74,72,66,0.10)":"rgba(250,248,242,0.14)";
+      for(let k=0;k<2200;k++){
+        g.fillStyle=k%2?"rgba(68,64,54,0.12)":"rgba(242,236,222,0.14)";
         g.fillRect(rng()*cw,rng()*ch,2,2);
       }
-      g.strokeStyle="#7c7972";g.lineWidth=12;g.strokeRect(6,6,cw-12,ch-12);
-      g.strokeStyle="rgba(34,32,28,0.34)";g.lineWidth=4;g.strokeRect(14,14,cw-28,ch-28);
-      // BOLD VIVID VERMILION-CRIMSON brushed calligraphy filling ~88% of plaque height (single fillText pass!)
-      const mainX=hasLeftDonors?cw*.61:(rightSub?cw*.44:cw*.50);
-      g.textAlign="center";g.textBaseline="middle";
-      g.font=`900 94px "Kaiti TC","DFKai-SB","Noto Serif TC","Songti TC",serif`;
+      // Subtle vertical rainwater stain darkening upper edge of marble tablet
+      const topGr=g.createLinearGradient(0,0,0,120);
+      topGr.addColorStop(0,"rgba(58,54,44,0.28)");topGr.addColorStop(1,"rgba(58,54,44,0)");
+      g.fillStyle=topGr;g.fillRect(0,0,cw,120);
+      g.strokeStyle="#706b60";g.lineWidth=14;g.strokeRect(7,7,cw-14,ch-14);
+      g.strokeStyle="rgba(32,28,22,0.38)";g.lineWidth=5;g.strokeRect(16,16,cw-32,ch-32);
+
+      // Offscreen Hong Kong Kai brush calligraphy stamp canvas (1 fillText per char -> clean match.signs!)
+      const stamp=document.createElement("canvas");
+      stamp.width=240;stamp.height=240;
+      const sg=stamp.getContext("2d");
+      const shadowStamp=document.createElement("canvas");
+      shadowStamp.width=240;shadowStamp.height=240;
+      const shg=shadowStamp.getContext("2d");
+
       const chars=[...text];
-      const step=(ch-64)/chars.length;
-      g.save();
-      g.shadowColor="rgba(54,10,8,0.48)";g.shadowOffsetX=2;g.shadowOffsetY=2;g.shadowBlur=1.5;
-      g.fillStyle="#941511";
+      const mainX=hasLeftDonors?cw*.60:(rightSub?cw*.44:cw*.50);
+      const topPad=28,botPad=24;
+      const step=(ch-topPad-botPad)/chars.length;
+      // Crisp slanted calligraphic brush-nib dilation (tight 2.3px press along 45° brush axis -> thick bold strokes with crisp open counters!)
+      const nibOffsets=[
+        [-2.2,-1.5],[0,-1.8],[1.9,-1.1],
+        [-2.4,0],[0,0],[2.3,0],
+        [-1.7,1.6],[0.6,2.1],[2.3,1.5]
+      ];
       chars.forEach((ch0,i)=>{
-        const cy=38+i*step+step*.48;
-        g.fillText(ch0,mainX,cy);
+        const cy=topPad+i*step+step*.50;
+        sg.clearRect(0,0,240,240);
+        sg.textAlign="center";sg.textBaseline="middle";
+        sg.font=`700 184px "AR PL UKai HK","AR PL UKai TW","Kaiti TC","STKaiti","DFKai-SB",serif`;
+        sg.fillStyle="#7c100d";
+        sg.fillText(ch0,120,124); // Single fillText call per character!
+
+        // Build deep recessed stone V-groove shadow copy from alpha mask via compositing (zero extra fillText!)
+        shg.clearRect(0,0,240,240);
+        shg.globalCompositeOperation="source-over";
+        shg.drawImage(stamp,0,0);
+        shg.globalCompositeOperation="source-in";
+        shg.fillStyle="rgba(34,5,4,0.68)";
+        shg.fillRect(0,0,240,240);
+        shg.globalCompositeOperation="source-over";
+
+        // Authentic bold calligraphic scale (~58-62% of 320px plaque width, filling top-to-bottom!) & subtle brush rhythm
+        const drawW=cw*(0.61+((i*7)%3-1)*0.02);
+        const drawH=step*1.06;
+        const rot=((i*11)%5-2)*0.011;
+        g.save();
+        g.translate(mainX,cy);
+        g.rotate(rot);
+        // 1) Carved stone groove bevel shadow
+        g.drawImage(shadowStamp,-drawW/2+2.4,-drawH/2+2.8,drawW,drawH);
+        // 2) Thick crisp slanted calligraphic brush nib stamp (bold deep crimson brushwork, crisp open counters!)
+        for(const [ox,oy] of nibOffsets){
+          g.drawImage(stamp,-drawW/2+ox,-drawH/2+oy,drawW,drawH);
+        }
+        g.restore();
       });
-      g.restore();
+
       // Right-hand 1961 date inscription ("一九六一年歲次庚子孟春穀旦", verified in 25_manmo_2025_09.jpg, 25.jpg, 26.jpg, 04.jpg!)
       if(rightSub){
         g.fillText("",0,0); // Cleanly separate main couplet & date inscription in match.signs!
-        g.fillStyle="#241c18";g.font=`700 20px "Noto Serif TC",serif`;
-        [...rightSub].forEach((ch0,i)=>g.fillText(ch0,cw*.81,140+i*27));
+        g.fillStyle="#241612";g.textAlign="center";g.textBaseline="middle";
+        g.font=`700 24px "AR PL UKai HK","AR PL UKai TW","Noto Serif TC",serif`;
+        [...rightSub].forEach((ch0,i)=>g.fillText(ch0,cw*.84,116+i*30));
       }
       // Left-hand multi-column donor list rendered as authentic fine cursive vertical ink strokes (zero unverified fillText!)
       if(hasLeftDonors){
-        g.strokeStyle="rgba(34,26,22,0.84)";g.lineCap="round";
+        g.strokeStyle="rgba(30,22,18,0.86)";g.lineCap="round";
         for(let ci=0;ci<2;ci++){
-          const lx=cw*(.31-ci*.11);
-          for(let ri=0;ri<26;ri++){
+          const lx=cw*(.24-ci*.10);
+          for(let ri=0;ri<28;ri++){
             if(ci===1&&ri<4)continue;
-            const ry=124+ri*23;
+            const ry=116+ri*25;
             g.lineWidth=1.8+rng()*1.2;
             g.beginPath();
             g.moveTo(lx-5+rng()*3,ry+rng()*2);g.lineTo(lx+5-rng()*2,ry+2+rng()*2);
-            g.moveTo(lx-1+rng()*2,ry-3);g.lineTo(lx-2+rng()*4,ry+9);
+            g.moveTo(lx-1+rng()*2,ry-3);g.lineTo(lx-2+rng()*4,ry+10);
             if(rng()<.6){g.moveTo(lx-4,ry+6);g.lineTo(lx+4,ry+7);}
             g.stroke();
           }
         }
       }
-    },256,840,{rough:.74,metal:.02});
+    },320,960,{rough:.76,metal:.02});
   }
 
   // Authentic Pale-Blue-Framed Lingnan Eave Mural Frieze (ref 07.jpg — landscape, peony, bluebird!)
@@ -901,18 +988,18 @@ window.manMoTempleDetails=function(kit,C){
   });
 
   // 3-TEX-C. Three-Zone Gate Pier Cap Texture (cols=3, rows=1 matching upgraded gate_pier_cap.py!):
-  //          col 0 = coarse pebbled off-white stepped cornice plaster with underside rain patina,
+  //          col 0 = warm aged beige-yellow roughcast stepped cornice plaster with heavy underside rain patina,
   //          col 1 = lighter weathered grass-green ceramic barrel tiles & cylindrical finial (#487e58–#63986c),
-  //          col 2 = bright weathered white lime-plaster bedding & drip-tile mouths (瓦口白灰)!
+  //          col 2 = warm weathered off-white lime-plaster bedding & drip-tile mouths (瓦口白灰)!
   const pierCapTex=makeTex(384,256,(g,w,h)=>{
     const zw=w/3;
-    // col 0: coarse pebbled roughcast off-white cornice plaster with subtle rainwater grime near bottom edge
+    // col 0: warm aged beige-yellow roughcast cornice plaster calibrated under cool sky to match forecourtStucco seamlessly!
     const pg=g.createLinearGradient(0,0,0,h);
-    pg.addColorStop(0,"#dbd6c8");pg.addColorStop(.72,"#e2ddd0");pg.addColorStop(1,"#b9b3a4");
+    pg.addColorStop(0,"#b5a580");pg.addColorStop(.32,"#c6b894");pg.addColorStop(.78,"#bdb08c");pg.addColorStop(1,"#84775c");
     g.fillStyle=pg;g.fillRect(0,0,zw,h);
-    for(let k=0;k<1800;k++){
-      g.fillStyle=k%2?"rgba(98,92,82,0.16)":"rgba(248,244,234,0.16)";
-      g.fillRect(rng()*zw,rng()*h,1.8+rng()*2.2,1.8+rng()*2.2);
+    for(let k=0;k<2200;k++){
+      g.fillStyle=k%2?"rgba(94,84,66,0.14)":"rgba(236,226,200,0.15)";
+      g.fillRect(rng()*zw,rng()*h,1.6+rng()*2.0,1.6+rng()*2.0);
     }
     // col 1: distinctly lighter weathered grass-green ceramic barrel-tile glaze (ref 25_manmo_2025_09.jpg & 26.jpg!)
     const gr=g.createLinearGradient(zw,0,zw*2,h);
@@ -922,16 +1009,16 @@ window.manMoTempleDetails=function(kit,C){
       g.fillStyle=k%3===0?"rgba(176,184,170,0.16)":(k%2?"rgba(22,40,28,0.18)":"rgba(154,194,162,0.12)");
       g.fillRect(zw+rng()*zw,rng()*h,2+rng()*3,2+rng()*3);
     }
-    // col 2: bright weathered white lime-plaster bedding & drip-tile mouths (ref 25.jpg & 26.jpg!)
-    g.fillStyle="#e4e1d7";g.fillRect(zw*2,0,zw,h);
+    // col 2: warm weathered white lime-plaster bedding & drip-tile mouths (ref 25_manmo_2025_09.jpg & 26.jpg!)
+    g.fillStyle="#d8d1be";g.fillRect(zw*2,0,zw,h);
     for(let k=0;k<1200;k++){
-      g.fillStyle=k%2?"rgba(132,128,118,0.12)":"rgba(252,250,244,0.16)";
+      g.fillStyle=k%2?"rgba(116,110,94,0.14)":"rgba(244,238,224,0.16)";
       g.fillRect(zw*2+rng()*zw,rng()*h,2,2);
     }
   },1,1);
   pierCapTex.wrapS=pierCapTex.wrapT=T.ClampToEdgeWrapping;
   const pierCapMat=new T.MeshStandardMaterial({
-    color:0xffffff,map:pierCapTex,roughness:.52,metalness:.05
+    color:0xffffff,map:pierCapTex,bumpMap:pierCapTex,bumpScale:.018,roughness:.72,metalness:.03
   });
 
   // 3-TEX-D. Aged Oxidized Antique Bronze PBR Texture (col 0 = dark bronze patina + rubbed highlights, col 1 = pale incense ash!)
@@ -2312,78 +2399,83 @@ window.manMoTempleDetails=function(kit,C){
   //    map-top.png 100% free of OSM collisions, terrain: 0/0, & all 5 spatial probes + 291°/111° open!
   // =========================================================================
   if(!hk.atlas&&neighbour){
-    // 9A. West Corner 6-Storey White & Dark-Charcoal Horizontal-Banded Building across Ladder Street (132 Hollywood Rd, ref 26_manmo_2026_06.jpg right!)
-    //     Sits cleanly NORTH of Square Street (z = 13.8..3.4) so Shin Tak Kung doorway (z = 1.68) & 291° view remain 100% open!
+    // 9A. West Corner 6-Storey Muted Warm-Grey & Soft Blue-Slate Horizontal-Banded Building across Ladder Street (132 Hollywood Rd, ref 26_manmo_2026_06.jpg right!)
+    //     FIRMLY GROUNDED into the Ladder Street slope via a recessed dark stone plinth base (y = -0.35..0.55) on top of
+    //     extended solid sidewalk/apron ground, with softened low-contrast weathered Hong Kong colours so it recedes behind Man Mo!
     const bandedTex=makeTex(512,1024,(g,w,h)=>{
-      g.fillStyle="#d8d6ce";g.fillRect(0,0,w,h);
-      // Ground floor: dark slate-grey weathered render + shopfront casement windows
+      g.fillStyle="#ada99e";g.fillRect(0,0,w,h); // Softened weathered warm-grey spandrels (recedes gently behind Man Mo!)
+      // Ground floor: soft weathered slate-grey concrete render + shopfront casement windows
       const gfH=Math.round(h*.21);
-      g.fillStyle="#454b52";g.fillRect(0,h-gfH,w,gfH);
-      g.fillStyle="#24292e";g.fillRect(16,h-gfH+26,w*.42,gfH-34);
-      g.strokeStyle="#c9c7be";g.lineWidth=4;
+      g.fillStyle="#5f646a";g.fillRect(0,h-gfH,w,gfH);
+      g.fillStyle="#434950";g.fillRect(16,h-gfH+26,w*.42,gfH-34);
+      g.strokeStyle="#9a9890";g.lineWidth=4;
       for(let wx=w*.52;wx<w-36;wx+=72){
-        g.fillStyle="#1f252b";g.fillRect(wx,h-gfH+32,56,74);
+        g.fillStyle="#414850";g.fillRect(wx,h-gfH+32,56,74);
         g.strokeRect(wx,h-gfH+32,56,74);
         g.beginPath();g.moveTo(wx+28,h-gfH+32);g.lineTo(wx+28,h-gfH+106);g.moveTo(wx,h-gfH+69);g.lineTo(wx+56,h-gfH+69);g.stroke();
       }
-      // 5 Upper Storeys: bold alternating crisp off-white spandrel bands & dark slate-charcoal window bands (ref 26_manmo_2026_06.jpg!)
+      // 5 Upper Storeys: low-contrast weathered grey spandrels & dusty blue-slate window bands (ref 26_manmo_2026_06.jpg!)
       const flH=(h-gfH-36)/5;
       for(let f=0;f<5;f++){
         const fy=36+f*flH;
-        // Dark charcoal horizontal window band
         const bandY=fy+flH*.36,bandH=flH*.52;
-        g.fillStyle="#353b42";g.fillRect(0,bandY,w,bandH);
-        // White-mullioned multi-pane windows across each floor
+        g.fillStyle="#636a72";g.fillRect(0,bandY,w,bandH);
         for(let col=0;col<5;col++){
           const wx=18+col*((w-36)/5),ww=(w-36)/5-14;
-          g.fillStyle=rng()<.35?"#222a32":"#2a3540";
+          g.fillStyle=rng()<.35?"#485059":"#535c66";
           g.fillRect(wx,bandY+10,ww,bandH-20);
-          g.strokeStyle="#e0ded6";g.lineWidth=3;g.strokeRect(wx,bandY+10,ww,bandH-20);
+          g.strokeStyle="#9e9c95";g.lineWidth=3;g.strokeRect(wx,bandY+10,ww,bandH-20);
           g.beginPath();g.moveTo(wx+ww/2,bandY+10);g.lineTo(wx+ww/2,bandY+bandH-10);g.stroke();
           if(rng()<.45){
-            // Occasional window-mounted AC unit
-            g.fillStyle="#b8b5aa";g.fillRect(wx+6,bandY+bandH-32,26,20);
-            g.fillStyle="#36393c";g.fillRect(wx+10,bandY+bandH-28,14,12);
+            g.fillStyle="#9c9990";g.fillRect(wx+6,bandY+bandH-32,26,20);
+            g.fillStyle="#505458";g.fillRect(wx+10,bandY+bandH-28,14,12);
           }
         }
-        // Subtle rainwater streak weathering below each dark sill onto white spandrel band
-        for(let s=0;s<14;s++){
+        // Subtle rainwater weathering below sills onto muted spandrel bands
+        for(let s=0;s<16;s++){
           const sx=rng()*w;
-          const sg=g.createLinearGradient(0,bandY+bandH,0,bandY+bandH+38);
-          sg.addColorStop(0,"rgba(58,62,64,0.22)");sg.addColorStop(1,"rgba(58,62,64,0)");
-          g.fillStyle=sg;g.fillRect(sx,bandY+bandH,6+rng()*14,38);
+          const sg=g.createLinearGradient(0,bandY+bandH,0,bandY+bandH+42);
+          sg.addColorStop(0,"rgba(66,68,66,0.20)");sg.addColorStop(1,"rgba(66,68,66,0)");
+          g.fillStyle=sg;g.fillRect(sx,bandY+bandH,6+rng()*14,42);
         }
       }
-      // Roof parapet coping line + weathered grit
-      g.fillStyle="#52575c";g.fillRect(0,0,w,12);
-      for(let k=0;k<4500;k++){
-        g.fillStyle=k%2?"rgba(48,50,52,0.08)":"rgba(250,248,242,0.07)";
+      // Dusty urban grime gradient from bottom + soft parapet coping
+      const baseG=g.createLinearGradient(0,h-140,0,h);
+      baseG.addColorStop(0,"rgba(50,52,50,0)");baseG.addColorStop(1,"rgba(46,48,46,0.28)");
+      g.fillStyle=baseG;g.fillRect(0,h-140,w,140);
+      g.fillStyle="#6c7074";g.fillRect(0,0,w,12);
+      for(let k=0;k<5200;k++){
+        g.fillStyle=k%2?"rgba(56,58,58,0.10)":"rgba(220,218,210,0.08)";
         g.fillRect(rng()*w,rng()*h,2,2);
       }
     },1,1);
-    const bandedMat=new T.MeshStandardMaterial({color:0xffffff,map:bandedTex,roughness:.86,metalness:.04});
+    const bandedMat=new T.MeshStandardMaterial({color:0xffffff,map:bandedTex,roughness:.92,metalness:.02});
     const westGrp=new T.Group();
     // Tight across Ladder Street corner (north of Square St z >= 7.6 so Shin Tak Kung doorway & ladder view stay 100% open!)
     westGrp.position.set(22.4,0,12.2);
     westGrp.rotation.y=-0.25; // Parallel to Ladder Street!
-    const wMain=new T.Mesh(new T.BoxGeometry(7.6,16.90,8.0),bandedMat);
-    wMain.position.set(0,8.45,0);westGrp.add(wMain);
-    const wRoofMat=mat(0x64686a,.90,.02);hk.weathered(wRoofMat,0.4,2.4);
+    // Solid dark granite/concrete foundation plinth anchored deeply (-0.40..0.42 m) into Ladder St slope -> ZERO floating gap!
+    const wPlinthMat=mat(0x525558,.92,.02);hk.weathered(wPlinthMat,0.5,2.2);
+    const wPlinth=new T.Mesh(new T.BoxGeometry(7.9,0.82,8.3),wPlinthMat);
+    wPlinth.position.set(0,0.01,0);westGrp.add(wPlinth);
+    const wMain=new T.Mesh(new T.BoxGeometry(7.6,16.85,8.0),bandedMat);
+    wMain.position.set(0,8.52,0);westGrp.add(wMain);
+    const wRoofMat=mat(0x6e7173,.92,.02);hk.weathered(wRoofMat,0.4,2.4);
     const wRoof=new T.Mesh(new T.BoxGeometry(7.7,.28,8.1),wRoofMat);
-    wRoof.position.set(0,16.92,0);westGrp.add(wRoof);
-    // Physical 3D exposed white PVC plumbing stacks, horizontal manifold pipes & projecting AC boxes on brackets (ref 26_manmo_2026_06.jpg!)
-    const pvcWhite=mat(0xdedcd4,.58,.06);hk.weathered(pvcWhite,0.2,1.6);
-    const acBoxMat=mat(0xc6c3b8,.68,.12);hk.weathered(acBoxMat,0.3,1.2);
+    wRoof.position.set(0,16.94,0);westGrp.add(wRoof);
+    // Physical 3D exposed weathered pale-grey PVC plumbing stacks, manifold pipes & muted AC boxes on brackets
+    const pvcWhite=mat(0xb8b6ae,.68,.04);hk.weathered(pvcWhite,0.3,1.8);
+    const acBoxMat=mat(0xa8a59c,.76,.08);hk.weathered(acBoxMat,0.3,1.4);
     for(const pz of [-2.8,-0.8,1.4,3.1]){
-      tube(westGrp,pvcWhite,-3.88,9.2,pz,.070,14.8,.070,8);
+      tube(westGrp,pvcWhite,-3.88,9.2,pz,.068,14.8,.068,8);
     }
     for(const py of [3.9,6.6,9.3,12.0,14.7]){
-      beam(westGrp,pvcWhite,[-3.88,py,-2.8],[-3.88,py,3.1],.045,.045);
+      beam(westGrp,pvcWhite,[-3.88,py,-2.8],[-3.88,py,3.1],.042,.042);
       box(westGrp,acBoxMat,-4.02,py+.42,0.2,.44,.48,.68);
       box(westGrp,ironDark,-3.98,py+.14,0.2,.40,.06,.60);
     }
     for(const px of [-2.2,0.8]){
-      tube(westGrp,pvcWhite,px,9.2,4.08,.070,14.8,.070,8);
+      tube(westGrp,pvcWhite,px,9.2,4.08,.068,14.8,.068,8);
     }
     for(const py of [3.7,6.5,9.2,12.0]){
       box(westGrp,acBoxMat,-1.0,py+.36,4.22,.66,.46,.42);
@@ -2391,55 +2483,54 @@ window.manMoTempleDetails=function(kit,C){
     }
     neighbour.add(westGrp);
 
-    // 9B. Rear-West Warm Cream-Beige Old Mid-Rise Tenement + Red-Brick Bridges St YMCA Corner behind trees (ref 26_manmo_2026_06.jpg!)
-    //     Grounded cleanly down to y = -0.10 (ZERO floating undersides!) & positioned at x >= 6.2 so 201° eye-street/near
-    //     views look cleanly at Man Mo's rear brick wall & granite retaining terrace!
+    // 9B. Rear-West Muted Warm Cream-Beige Old Mid-Rise Tenement + Red-Brick Bridges St YMCA Corner behind trees (ref 26_manmo_2026_06.jpg!)
+    //     Grounded firmly down to y = -0.30 & softened in contrast so they recede naturally behind the temple!
     const beigeTex=makeTex(512,512,(g,w,h)=>{
-      g.fillStyle="#cbc2ac";g.fillRect(0,0,w,h);
+      g.fillStyle="#bab29e";g.fillRect(0,0,w,h);
       const fl=6,fh=h/fl;
       for(let f=0;f<fl;f++){
         const y=f*fh;
-        g.fillStyle="#b6ad98";g.fillRect(0,y,w,9);
+        g.fillStyle="#a8a08c";g.fillRect(0,y,w,9);
         for(let c=0;c<4;c++){
           const x=18+c*((w-36)/4),ww=(w-36)/4-14;
-          g.fillStyle="#3a403e";g.fillRect(x,y+16,ww,fh*.54);
-          g.strokeStyle="#dcd6c6";g.lineWidth=3;g.strokeRect(x,y+16,ww,fh*.54);
+          g.fillStyle="#4e5452";g.fillRect(x,y+16,ww,fh*.54);
+          g.strokeStyle="#c8c2b2";g.lineWidth=3;g.strokeRect(x,y+16,ww,fh*.54);
           g.beginPath();g.moveTo(x+ww/3,y+16);g.lineTo(x+ww/3,y+16+fh*.54);g.moveTo(x+2*ww/3,y+16);g.lineTo(x+2*ww/3,y+16+fh*.54);g.stroke();
         }
       }
       for(let k=0;k<3600;k++){
-        g.fillStyle=k%2?"rgba(68,62,50,0.12)":"rgba(240,234,218,0.10)";
+        g.fillStyle=k%2?"rgba(68,62,50,0.12)":"rgba(232,226,210,0.09)";
         g.fillRect(rng()*w,rng()*h,2,2);
       }
     },1,1);
-    const beigeMat=new T.MeshStandardMaterial({color:0xffffff,map:beigeTex,roughness:.90,metalness:.02});
-    box(neighbour,beigeMat,15.2,8.40,-25.6,8.4,17.0,4.6);
-    const beigeRoofMat=mat(0xa8a08e,.90,.02);hk.weathered(beigeRoofMat,0.4,2.4);
+    const beigeMat=new T.MeshStandardMaterial({color:0xffffff,map:beigeTex,roughness:.92,metalness:.02});
+    box(neighbour,beigeMat,15.2,8.30,-25.6,8.4,17.2,4.6);
+    const beigeRoofMat=mat(0x9a9384,.92,.02);hk.weathered(beigeRoofMat,0.4,2.4);
     box(neighbour,beigeRoofMat,15.2,16.92,-25.6,8.6,.34,4.8);
 
-    // Historic red-brick Bridges Street YMCA upper block peeking above the trees behind Lit Shing Kung (ref 26_manmo_2026_06.jpg & 05.jpg!)
+    // Historic muted red-brick Bridges Street YMCA upper block peeking above the trees behind Lit Shing Kung
     const ymcaTex=makeTex(256,512,(g,w,h)=>{
-      g.fillStyle="#6c3932";g.fillRect(0,0,w,h);
+      g.fillStyle="#6c453d";g.fillRect(0,0,w,h);
       for(let r=0;r<44;r++){
-        g.fillStyle=r%2?"rgba(82,42,36,0.35)":"rgba(126,68,58,0.25)";
+        g.fillStyle=r%2?"rgba(82,50,44,0.32)":"rgba(122,76,66,0.22)";
         g.fillRect(0,r*(h/44),w,h/44-2);
       }
-      g.fillStyle="#c8c2b2";
+      g.fillStyle="#b2aca0";
       for(const sy of [36,156,276,396]) g.fillRect(0,sy,w,11);
       for(const wy of [60,180,300,418]){
         for(const wx of [34,138]){
-          g.fillStyle="#24201e";g.fillRect(wx,wy,64,76);
-          g.strokeStyle="#cfc9ba";g.lineWidth=4;g.strokeRect(wx,wy,64,76);
+          g.fillStyle="#35312e";g.fillRect(wx,wy,64,76);
+          g.strokeStyle="#b8b2a4";g.lineWidth=4;g.strokeRect(wx,wy,64,76);
         }
       }
     },1,1);
-    const ymcaMat=new T.MeshStandardMaterial({color:0xffffff,map:ymcaTex,roughness:.90,metalness:.02});
-    box(neighbour,ymcaMat,8.4,8.15,-25.8,4.4,16.5,4.4);
+    const ymcaMat=new T.MeshStandardMaterial({color:0xffffff,map:ymcaTex,roughness:.92,metalness:.02});
+    box(neighbour,ymcaMat,8.4,8.05,-25.8,4.4,16.7,4.4);
 
     // 9C. East Sidewalk Edge Closure Adjoining Man Mo Temple (ref 26_manmo_2026_06.jpg far left!)
-    const rustSteel=mat(0x5d241c,.64,.36);hk.weathered(rustSteel,0.5,2.0);
-    const concBarrier=mat(0xa69e90,.92,.02);hk.weathered(concBarrier,0.5,1.8);
-    const hoardingGrey=mat(0xb2b0a8,.76,.16);hk.weathered(hoardingGrey,0.4,2.0);
+    const rustSteel=mat(0x5b3028,.72,.28);hk.weathered(rustSteel,0.5,2.0);
+    const concBarrier=mat(0x989082,.94,.02);hk.weathered(concBarrier,0.5,1.8);
+    const hoardingGrey=mat(0xa4a198,.82,.12);hk.weathered(hoardingGrey,0.4,2.0);
     const yE=roadY(-17.4)+.10;
     box(neighbour,concBarrier,-17.5,yE+.58,18.2,3.6,1.16,.58);
     box(neighbour,granite,-15.88,yE+1.32,16.58,.64,2.64,.64);
@@ -2458,13 +2549,20 @@ window.manMoTempleDetails=function(kit,C){
     nightGlowMeshes,
     innerLights,
     after(root){
-      // Swap buffered road/sidewalk/kerb meshes created inside kit.done() to HK_PROPS.roadside & HK_PROPS.street shaders!
+      // Swap buffered road/sidewalk/kerb meshes created inside kit.done() to smoothly alpha-feathered
+      // HK_PROPS.roadside & HK_PROPS.street shaders (and feather road paint lines at outer edges too!)
+      const paintFadeCache=new Map();
       ground.traverse(o=>{
         if(!o.isMesh)return;
-        if(o.material===asphalt) o.material=roadAsphaltMat;
-        else if(o.material===ladderAsphalt) o.material=ladderAsphaltMat;
-        else if(o.material===paveStone) o.material=streetPaveMat;
-        else if(o.material===roadKerbMat) o.material=streetGraniteMat;
+        if(o.material===asphalt){o.material=roadAsphaltMat;o.renderOrder=-1;}
+        else if(o.material===ladderAsphalt){o.material=ladderAsphaltMat;o.renderOrder=-1;}
+        else if(o.material===paveStone){o.material=streetPaveMat;o.renderOrder=-2;}
+        else if(o.material===roadKerbMat){o.material=streetGraniteMat;}
+        else if(o.name==="man-mo-temple_ground_paint"){
+          if(!paintFadeCache.has(o.material)) paintFadeCache.set(o.material,wrapEdgeFade(o.material,"paint",false));
+          o.material=paintFadeCache.get(o.material);
+          o.renderOrder=0;
+        }
       });
     }
   };

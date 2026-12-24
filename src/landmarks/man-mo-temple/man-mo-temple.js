@@ -16,14 +16,15 @@ window.buildManMoTemple=detail=>{
   const qingBrick=mat(0x585c5e,.91,.02);
   const interiorBrick=mat(0x1e1b19,.95,.01);
   const gableCoping=mat(0x828078,.88,.02);
-  const forecourtStucco=mat(0xdad5c7,.94,.01);
-  const virtueStucco=mat(0xd5d4cd,.90,.01);
-  const limeMortar=mat(0xe2dfd4,.92,.01);
-  const granite=mat(0x9e9688,.87,.02);
-  const graniteDark=mat(0x746d62,.89,.02);
-  const graniteStep=mat(0x6c655a,.90,.02);
-  const graniteMonolith=mat(0xb8b2a6,.85,.02);
-  const forecourtPaving=mat(0x7e7160,.90,.02);
+  // Warm aged Hong Kong beige-yellow plaster (ref 25_manmo_2025_09.jpg — never glaring bright white on dark map!)
+  const forecourtStucco=mat(far?0xa4977b:0xcbc0a4,.95,.01);
+  const virtueStucco=mat(far?0xa6a092:0xc8c2b2,.91,.01);
+  const limeMortar=mat(far?0xb2aa96:0xd4cbb5,.92,.01);
+  const granite=mat(far?0x676156:0x8e8678,.87,.02);
+  const graniteDark=mat(far?0x3a4046:0x665f54,.89,.02);
+  const graniteStep=mat(far?0x48443d:0x645d52,.90,.02);
+  const graniteMonolith=mat(far?0x847e73:0xaea79a,.85,.02);
+  const forecourtPaving=mat(far?0x585247:0x766958,.90,.02);
   // Strict two-tone weathered green roof tiles (ref 25_manmo_2025_09.jpg & 26_manmo_2026_06.jpg):
   // Main hall roofs = desaturated weathered blue-green / teal (#2b5c5b);
   // Forecourt wall coping & gate pier caps = distinctly lighter weathered grass-green (#4d835b)!
@@ -48,10 +49,10 @@ window.buildManMoTemple=detail=>{
   const lanternGlow=mat(0xffba42,.35,0,{emissive:0xff8814,emissiveIntensity:1.45});
   const amberGlow=mat(0xff9c2c,.40,0,{emissive:0xee6410,emissiveIntensity:1.25});
   const redTagMat=mat(0xb81924,.72,.02);
-  const asphalt=mat(0x3f4348,.94,.01);
-  const ladderAsphalt=mat(0x3d4146,.94,.01);
-  const roadKerbMat=mat(0x767066,.88,.02);
-  const paveStone=mat(0x9f9789,.90,.01);
+  const asphalt=mat(0x2b3035,.94,.01);
+  const ladderAsphalt=mat(0x2a2f34,.94,.01);
+  const roadKerbMat=mat(0x6f685e,.88,.02);
+  const paveStone=mat(0x746c60,.90,.01);
   const handrailBlack=metal(0x202326,.36);
   const windowGlass=glass("win",0x1d2c2d,.58,14,1.2);
 
@@ -78,6 +79,14 @@ window.buildManMoTemple=detail=>{
       face(parent,material,low[a],low[b],low[c]);
     }
     poly.forEach((_,i)=>{const j=(i+1)%poly.length;face(parent,material,low[i],low[j],high[j],high[i]);});
+  }
+  // Helper: top-only sloped ground sheet for smoothly alpha-feathered roads & sidewalks (zero hard cut skirts!)
+  function slopedTop(parent,material,poly,yFn){
+    const pts=poly.map(([x,z])=>new T.Vector2(x,z));
+    const high=poly.map(([x,z])=>[x,yFn(x,z),z]);
+    for(const [a,b,c] of T.ShapeUtils.triangulateShape(pts,[])){
+      face(parent,material,high[c],high[b],high[a]);
+    }
   }
 
   // Helper: UV-mapped quad/tri mesh for pitched roof slopes
@@ -566,25 +575,42 @@ window.buildManMoTemple=detail=>{
 
   // =========================================================================
   // 6. STREETSCAPE CONTEXT IN SCENERY GROUP (man-mo-temple_ground — non-clickable)
-  //    Sloped Hollywood Road (East->West) + UNOBSTRUCTED Ladder Street plaza & granite steps!
+  //    Distant map ("map"): tight dark foundation plinth (no bright slab sticking into dark map road!).
+  //    Close ("mapExterior" & viewer): smoothly alpha-feathered Hollywood Road & Ladder St surfaces
+  //    with zero hard-cut edges, extending solidly under viewer neighbouring buildings!
   // =========================================================================
-  // Sloped HK buff-grey concrete footpath along Hollywood Road wrapping smoothly around Ladder St & rear slope
-  slopedSlab(ground,paveStone,[
-    [-22.5,22.5],[14.2,22.5],[22.0,5.5],[26.2,-17.5],[24.5,-24.2],[-20.5,-24.2],[-20.5,18.0]
-  ],(x,z)=>z>15.0?roadY(x)+0.12:(z>0.0?Math.max(0.08,roadY(x)*0.5):0.10),-0.10);
-
-  // Sloped Hollywood Road weathered tarmac carriageway (gentle East-to-West downgrade!)
-  slopedSlab(ground,asphalt,[
-    [-23.5,21.4],[13.5,22.0],[16.0,29.8],[-23.5,28.8]
-  ],(x)=>roadY(x),-0.10);
-
-  // Sloped granite kerb separating Hollywood Road tarmac & temple footpath
-  beam(ground,roadKerbMat,[-22.8,roadY(-22.8)+.08,21.35],[12.8,roadY(12.8)+.08,21.90],.26,.22);
-
-  // Flat Ladder Street asphalt apron extending cleanly PAST Shin Tak Kung doorway (down to z = -0.35!)
-  slab(ground,ladderAsphalt,[
-    [10.8,22.4],[14.8,23.2],[21.2,5.5],[21.8,-0.5],[19.2,-0.5],[16.6,5.8]
-  ],-0.02,.11);
+  const paveY=(x,z)=>z>15.0?roadY(x)+0.12:(z>0.0?Math.max(0.08,roadY(x)*0.5):0.10);
+  if(far){
+    slopedSlab(ground,graniteDark,[
+      [-15.4,17.4],[14.0,17.4],[19.8,4.8],[23.2,-14.6],[21.8,-22.4],[-15.6,-22.4]
+    ],(x,z)=>Math.min(0.28,paveY(x,z)*0.58),-0.08);
+  }else if(hk.atlas){
+    // Close map ("mapExterior"): tight top-only sloped sidewalk & road slabs alpha-feathered seamlessly into dark basemap!
+    slopedTop(ground,paveStone,[
+      [-17.2,21.8],[14.0,22.0],[21.4,5.2],[24.8,-16.8],[23.4,-23.4],[-16.8,-23.4],[-17.2,17.5]
+    ],paveY);
+    slopedTop(ground,asphalt,[
+      [-18.8,21.35],[14.6,22.0],[16.6,28.6],[-18.8,28.4]
+    ],(x)=>roadY(x));
+    beam(ground,roadKerbMat,[-17.8,roadY(-17.8)+.08,21.35],[12.8,roadY(12.8)+.08,21.90],.26,.22);
+    slopedTop(ground,ladderAsphalt,[
+      [10.8,22.2],[15.2,23.0],[21.2,5.5],[21.8,-0.5],[19.0,-0.5],[16.4,5.8]
+    ],()=>0.105);
+  }else{
+    // Single-model viewer & photo-match: compact solid ground extending cleanly beneath flanking east/west/rear neighbours
+    // and feathering smoothly outward along every outer edge (ZERO floating neighbours, ZERO oversized hard-cut plates!)
+    slopedTop(ground,paveStone,[
+      [-21.5,21.8],[28.8,22.0],[28.8,2.5],[25.5,-18.0],[24.2,-29.2],[-20.5,-29.2],[-21.5,17.5]
+    ],paveY);
+    slopedTop(ground,asphalt,[
+      [-22.0,21.35],[28.8,22.0],[28.8,29.4],[-22.0,29.0]
+    ],(x)=>roadY(x));
+    beam(ground,roadKerbMat,[-21.2,roadY(-21.2)+.08,21.35],[12.8,roadY(12.8)+.08,21.90],.26,.22);
+    beam(ground,roadKerbMat,[18.4,roadY(18.4)+.08,21.95],[28.2,roadY(28.2)+.08,22.00],.26,.22);
+    slopedTop(ground,ladderAsphalt,[
+      [10.8,22.2],[18.6,23.2],[22.6,5.5],[21.8,-0.5],[19.0,-0.5],[16.4,5.8]
+    ],()=>0.105);
+  }
 
   // Historic Weathered Granite Steps of Ladder Street (樓梯街) — STARTING SOUTH OF 善德宮 DOORWAY (z = -0.45)!
   // Zero obstruction across Shin Tak Kung's bevelled granite entrance (ref 28.jpg & 20.jpg)!
@@ -617,11 +643,12 @@ window.buildManMoTemple=detail=>{
   // Man Mo & upper Ladder Street, cleanly behind the open 3.8 m rear walkway (z in [-18.0..-23.0], 5.0 m deep soil bed!).
   // Using compact height (11.8–13.4 m) + aerialRoots:0 on top of the 2.55 m granite retaining terrace keeps every trunk &
   // root flare 100% INSIDE the deep soil terrace (ZERO root overflow, ZERO walkway blockage, ZERO wall clipping, ZERO lollipop shapes!).
-  const soilMat=mat(0x3a352b,.96,.01);
-  // Stepped ashlar granite Bridges Street hillside retaining wall + coping + 5.0 m deep recessed soil bed
+  const soilMat=mat(0x2e271e,.97,.01);
+  if(!far) hk.weathered(soilMat,0.7,1.4);
+  // Stepped ashlar granite Bridges Street hillside retaining wall + coping + 5.0 m deep recessed soil bed (proud 2 cm inside coping!)
   box(ground,graniteDark,4.0,1.28,-20.5,35.6,2.56,5.00);
   box(ground,graniteStep,4.0,2.60,-20.5,35.8,.12,5.16);
-  box(ground,soilMat,4.0,2.58,-20.5,34.4,.14,4.20);
+  box(ground,soilMat,4.0,2.61,-20.5,34.4,.14,4.20);
   const P=window.HK_PROPS;
   for(const [tx,tz,th,sp,fm,ln,sd] of [
     [-8.6,-20.5,12.2,11.6,"dome",0.0,1847],      // Organic hillside tree behind Man Mo Temple (ref 03.jpg & 05.jpg!)

@@ -1,27 +1,28 @@
-// Close-detail & 7-piece Blender sculpted assembly for full 800 m Central–Mid-Levels Escalator (mapExterior & viewer ONLY)
-// Instantiates ALL 7 Blender 5.2.6 LTS sculpted geometries identically in mapExterior (flat y=0) and viewer (135 m hillside):
-//   1. mleCanopyArch (281 barrel-vault arch ribs across Central, SoHo & Mid-Levels)
-//   2. mleViaductPier (19 slender vertical-ribbed tiled piers in Central & Mid-Levels; 7 road piers are chamfered square concrete T-piers)
-//   3. mleEscalatorNewel (72 sculpted curved 180-deg stainless balustrade newels from 5T to 23E)
-//   4. mleStairHood (25 curved barrel-vault staircase exit hood bays incl. 2021 QRC steel stair & Robinson Rd stair)
-//   5. mleStreetSignPost (14 official HK double-arrow street sign posts from QRC to Conduit Rd)
-//   6. mleLampPost (22 HK Highways Dept cobra-head street lamps along the full 800 m corridor)
-//   7. mleConduitPortal (sculpted Conduit Road Terminus 23E curved portal canopy & twin rounded entry piers)
-window.mleMakeCloseMats=(T,hk,mat,repeatTex)=>{
+// Close-detail, HK_PROPS.roadside/street/garden & 7-piece Blender sculpted assembly for Central–Mid-Levels Escalator
+// Hero detailed streetscape segments:
+//   A. Cochrane St & Lyndhurst Terrace (QRC to Hollywood Rd, 2024-09 to 2025-02)
+//   B. SoHo Shelley St to Caine Rd (Hollywood Rd, Staunton St, Elgin St, Caine Rd, 2017-01 to 2025-01)
+// Upper Mid-Levels (south of Caine Rd to Conduit Rd 23E): complete 800m escalator + simple sloped streets, retaining walls & greenery.
+// ZERO invented shop names: every text string is verified from dated Wikimedia Commons photographs in refs/; unread signs stay blank.
+window.mleMakeCloseMats=(T,hk,mat,repeatTex,detail)=>{
+  const P=window.HK_PROPS||{};
+  const st=P.street?P.street({hk,detail}):null;
+  const rsSurf=P.roadside?P.roadside({hk,group:new T.Group(),seed:"midlevels-escalator-surf"}):null;
+
   const weatheredGirderTex=repeatTex(hk.canvas(256,256,(c,w,h)=>{
     const rng=hk.rng(40911);
-    c.fillStyle="#cbc7bf";c.fillRect(0,0,w,h);
+    c.fillStyle="#c6c2ba";c.fillRect(0,0,w,h);
     for(let i=0;i<160;i++){
-      c.fillStyle=rng()<0.5?"rgba(82,78,70,0.08)":"rgba(235,232,224,0.08)";
+      c.fillStyle=rng()<0.5?"rgba(76,72,64,0.09)":"rgba(232,229,220,0.08)";
       c.fillRect(rng()*w,rng()*h,8+rng()*28,12+rng()*36);
     }
-    for(let k=0;k<36;k++){
-      const x=rng()*w, len=h*(0.32+rng()*0.58), gw=2+rng()*6;
+    for(let k=0;k<40;k++){
+      const x=rng()*w, len=h*(0.34+rng()*0.58), gw=2+rng()*6;
       const sg=c.createLinearGradient(0,0,0,len);
-      sg.addColorStop(0,"rgba(58,56,50,0.24)");sg.addColorStop(1,"rgba(58,56,50,0)");
+      sg.addColorStop(0,"rgba(52,50,44,0.28)");sg.addColorStop(1,"rgba(52,50,44,0)");
       c.fillStyle=sg;c.fillRect(x,0,gw,len);
     }
-    c.fillStyle="rgba(64,62,56,0.26)";
+    c.fillStyle="rgba(60,58,52,0.28)";
     for(let x=0;x<w;x+=64) c.fillRect(x,0,2,h);
   }),1,1);
 
@@ -48,26 +49,150 @@ window.mleMakeCloseMats=(T,hk,mat,repeatTex)=>{
   }),1,1);
 
   const soffitPanelTex=repeatTex(hk.canvas(256,256,(c,w,h)=>{
-    c.fillStyle="#9e9c96";c.fillRect(0,0,w,h);
+    c.fillStyle="#98968f";c.fillRect(0,0,w,h);
     const rng=hk.rng(707);
     for(let i=0;i<180;i++){
-      c.fillStyle=rng()<0.5?"rgba(70,68,62,0.08)":"rgba(210,208,200,0.07)";
+      c.fillStyle=rng()<0.5?"rgba(64,62,56,0.10)":"rgba(205,202,194,0.08)";
       c.fillRect(rng()*w,rng()*h,16+rng()*42,10+rng()*30);
     }
-    c.fillStyle="#52524e";c.fillRect(w*0.5-2,0,4,h);
-    for(let y=0;y<h;y+=64){c.fillStyle="#565650";c.fillRect(0,y,w,3);c.fillStyle="#b8b6b0";c.fillRect(0,y+3,w,2);}
+    c.fillStyle="#4c4c48";c.fillRect(w*0.5-2,0,4,h);
+    for(let y=0;y<h;y+=64){c.fillStyle="#50504a";c.fillRect(0,y,w,3);c.fillStyle="#b2b0a8";c.fillRect(0,y+3,w,2);}
   }),1,4);
 
-  const asphaltTex=repeatTex(hk.canvas(256,256,(c,w,h)=>{
-    const rng=hk.rng(1118);
-    c.fillStyle="#494d52";c.fillRect(0,0,w,h);
-    for(let i=0;i<1400;i++){
-      const v=56+Math.floor(rng()*40);
-      c.fillStyle=`rgba(${v},${v+2},${v+4},0.35)`;
-      c.fillRect(rng()*w,rng()*h,2+rng()*3,2+rng()*3);
+  // Dark weathered broom-swept Shelley St concrete slope (38_shelley_2025_08.jpg — NO clean pale slab!)
+  const conSlopeTex=repeatTex(hk.canvas(256,256,(c,w,h)=>{
+    const rng=hk.rng(38025);
+    c.fillStyle="#6c6962";c.fillRect(0,0,w,h);
+    for(let i=0;i<1600;i++){
+      const d=rng()<0.55;
+      c.fillStyle=d?"rgba(36,35,32,0.18)":"rgba(155,152,144,0.14)";
+      c.fillRect(rng()*w,rng()*h,2+rng()*6,1+rng()*3);
     }
-    c.fillStyle="rgba(30,32,36,0.22)";c.fillRect(w*0.20,0,w*0.18,h);c.fillRect(w*0.62,0,w*0.18,h);
+    // Worn pedestrian walking track & rainwater stains + concrete patch repair
+    c.fillStyle="rgba(42,40,36,0.14)";
+    for(let i=0;i<24;i++) c.fillRect(rng()*w,rng()*h,18+rng()*54,14+rng()*42);
+    c.fillStyle="rgba(128,125,118,0.16)";
+    c.fillRect(28,110,96,64);
+    // Broom-swept horizontal anti-slip grooves & dark expansion joints
+    c.fillStyle="rgba(34,33,30,0.12)";
+    for(let y=0;y<h;y+=4) c.fillRect(0,y,w,1);
+    c.strokeStyle="rgba(30,29,26,0.52)";c.lineWidth=3;
+    c.strokeRect(1.5,1.5,w-3,h-3);
+    c.beginPath();c.moveTo(0,h/2);c.lineTo(w,h/2);c.stroke();
   }),1,1);
+
+  // Weathered darker under-viaduct box pavers with oil & pedestrian grime (07/35/36!)
+  const underBoxPaveTex=repeatTex(hk.canvas(256,256,(c,w,h)=>{
+    const rng=hk.rng(3507);
+    c.fillStyle="#706d66";c.fillRect(0,0,w,h);
+    c.fillStyle="#525454";
+    for(let r=0;r<2;r++) for(let k=0;k<2;k++) c.fillRect(k*128+18,r*128+18,92,92);
+    for(let i=0;i<900;i++){
+      c.fillStyle=rng()<0.5?"rgba(28,28,26,0.16)":"rgba(156,152,144,0.12)";
+      c.fillRect(rng()*w,rng()*h,2+rng()*4,2+rng()*4);
+    }
+    c.strokeStyle="rgba(34,34,32,0.52)";c.lineWidth=2;
+    for(let i=0;i<=w;i+=16){c.beginPath();c.moveTo(i,0);c.lineTo(i,h);c.stroke();c.beginPath();c.moveTo(0,i);c.lineTo(w,i);c.stroke();}
+  }),1,1);
+
+  // World-space weathered HK facade shader: metric mosaic tiles or aged stucco + rainwater drip streaks + damp grime (ZERO UV stretching!)
+  const FAC_NOISE=`
+    float hfH(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+    float hfV(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+      return mix(mix(hfH(i),hfH(i+vec2(1.,0.)),f.x),mix(hfH(i+vec2(0.,1.)),hfH(i+vec2(1.,1.)),f.x),f.y);}
+  `;
+  function makeWeatheredFac(key,hex,{tile=[0,0],grime=0.30,streak=0.36,patch=0.18,rough=0.88,seed=1}={}){
+    const m=mat(hex,rough,0.02);
+    const ph=(seed*19.7).toFixed(2);
+    const tileCode=tile[0]>0
+      ? `vec2 tg=vec2(u/${tile[0].toFixed(3)},y/${tile[1].toFixed(3)}),tf=fract(tg),tid=floor(tg);
+         vec2 td=min(tf,1.-tf)*vec2(${tile[0].toFixed(3)},${tile[1].toFixed(3)});
+         float j=1.-smoothstep(.003,.009+fw,min(td.x,td.y));
+         k*=.91+.18*hfH(tid+${ph});
+         k*=1.-.38*j*near;`
+      : `float pl=hfV(vec2(u,y)*1.5+${ph})*.58+hfV(vec2(u,y)*6.2+${ph})*.42;
+         k*=.88+.24*pl;`;
+    hk.shader(m,`mle-fac-${key}`,`
+      vec3 wp=hkPos;
+      vec3 fn=abs(normalize(cross(dFdx(wp),dFdy(wp))+vec3(1e-6)));
+      float isWall=1.-smoothstep(.55,.85,fn.y);
+      float u=(fn.x>fn.z)?wp.z:wp.x, y=wp.y;
+      float fw=max(length(fwidth(vec2(u,y))),1e-4), near=1.-smoothstep(.016,.09,fw);
+      float k=1.;
+      ${tileCode}
+      // Broad faded paint blotches & spalling plaster aging
+      float blot=hfV(vec2(u*.24,y*.20)+${ph})*.62+hfV(vec2(u*.78,y*.62)+${ph}+11.)*.38;
+      k*=1.+(blot-.5)*${(patch*2).toFixed(3)};
+      // Vertical black rainwater drip streaks below every ~3.2m storey sill line & parapet
+      float band=fract((y+${(seed*0.41).toFixed(2)})/3.2);
+      float colN=hfV(vec2(u*2.6+${ph},floor((y+${(seed*0.41).toFixed(2)})/3.2)*7.3));
+      float drip=smoothstep(.44,.90,colN)*smoothstep(.12,.96,band)*smoothstep(1.,.80,band);
+      float longS=smoothstep(.56,.93,hfV(vec2(u*1.8+${ph}+3.7,y*.09)))*(.48+.52*hfV(vec2(u*8.5,y*.42)));
+      k*=1.-isWall*${streak.toFixed(3)}*(drip*.70+longS*.48);
+      // Grime & damp mottling
+      float damp=smoothstep(.52,.92,hfV(vec2(u*.42,y*.42)+${ph}+17.));
+      k*=1.-${grime.toFixed(3)}*damp*.44;
+      outgoingLight*=clamp(k,.38,1.15);
+    `,{},FAC_NOISE);
+    return m;
+  }
+
+  // Concrete breeze-block stair lattice (通花磚, 43_shelley_elgin_2023_02.jpg!)
+  const breezeTex=repeatTex(hk.canvas(128,128,(c,w,h)=>{
+    c.fillStyle="#7f7c75";c.fillRect(0,0,w,h);
+    const n=4, cell=w/n;
+    for(let r=0;r<n;r++) for(let k=0;k<n;k++){
+      const x=k*cell, y=r*cell;
+      c.fillStyle="#222426";c.fillRect(x+4,y+4,cell-8,cell-8);
+      c.strokeStyle="#8b877f";c.lineWidth=3.5;
+      c.beginPath();c.moveTo(x+cell/2,y+3);c.lineTo(x+cell-3,y+cell/2);c.lineTo(x+cell/2,y+cell-3);c.lineTo(x+3,y+cell/2);c.closePath();c.stroke();
+    }
+    c.fillStyle="rgba(34,32,28,0.22)";c.fillRect(0,0,w,10);
+  }),2,6);
+  const breezeBlock=mat(0xffffff,.90,.02,{map:breezeTex});
+
+  // Corrugated HK shop roller shutters (teal-silver Good Spring 33_cochrane_2025_02.jpg, silver, dark charcoal)
+  function makeShutterMat(baseHex,ribHex,darkHex,seed){
+    const tex=hk.canvas(128,256,(c,w,h)=>{
+      const rng=hk.rng(seed);
+      c.fillStyle=baseHex;c.fillRect(0,0,w,h);
+      for(let y=0;y<h;y+=9){
+        c.fillStyle=ribHex;c.fillRect(0,y,w,4);
+        c.fillStyle=darkHex;c.fillRect(0,y+4,w,2);
+      }
+      // Subtle lower street splash grime & handle slot
+      const g=c.createLinearGradient(0,h*0.68,0,h);
+      g.addColorStop(0,"rgba(28,26,24,0)");g.addColorStop(1,"rgba(28,26,24,0.34)");
+      c.fillStyle=g;c.fillRect(0,h*0.68,w,h*0.32);
+      c.fillStyle="rgba(22,22,22,0.55)";c.fillRect(w*0.42,h*0.84,w*0.16,8);
+      for(let i=0;i<140;i++){c.fillStyle="rgba(40,38,34,0.10)";c.fillRect(rng()*w,rng()*h,4,3);}
+    });
+    return mat(0xffffff,.56,.42,{map:tex});
+  }
+  const shutterTeal=makeShutterMat("#5f8384","#7ea2a2","#385052",3301);
+  const shutterSilver=makeShutterMat("#989ea2","#b6bcc0","#60656a",3302);
+  const shutterDark=makeShutterMat("#42484e","#565c62","#262a2e",3303);
+
+  const fac={
+    cream:      makeWeatheredFac("cream",     0xd2cab9,{tile:[0,0],      grime:0.36,streak:0.44,patch:0.22,seed:1}),
+    grey:       makeWeatheredFac("grey",      0xb0ada5,{tile:[0.22,0.11],grime:0.34,streak:0.42,patch:0.20,seed:2}),
+    grimyGrey:  makeWeatheredFac("grimy",     0x94918a,{tile:[0,0],      grime:0.46,streak:0.52,patch:0.26,seed:3}),
+    ochre:      makeWeatheredFac("ochre",     0xcab68c,{tile:[0,0],      grime:0.36,streak:0.42,patch:0.24,seed:4}),
+    coral:      makeWeatheredFac("coral",     0xcba08e,{tile:[0.20,0.10],grime:0.32,streak:0.38,patch:0.20,seed:5}),
+    mint:       makeWeatheredFac("mint",      0x9db4ab,{tile:[0.18,0.09],grime:0.32,streak:0.40,patch:0.20,seed:6}),
+    blue:       makeWeatheredFac("blue",      0x6b869e,{tile:[0.16,0.08],grime:0.30,streak:0.38,patch:0.18,seed:7}),
+    lav:        makeWeatheredFac("lav",       0xa79cb0,{tile:[0.22,0.11],grime:0.34,streak:0.42,patch:0.22,seed:8}),
+    mossGreen:  makeWeatheredFac("moss",      0x587260,{tile:[0,0],      grime:0.44,streak:0.50,patch:0.24,seed:9}),
+    terra:      makeWeatheredFac("terra",     0xa66552,{tile:[0.24,0.10],grime:0.34,streak:0.38,patch:0.20,seed:10}),
+    churchPink: makeWeatheredFac("chpink",    0xcf9488,{tile:[0.15,0.075],grime:0.28,streak:0.34,patch:0.16,seed:11}),
+    whiteTile:  makeWeatheredFac("whtile",    0xdcd8cf,{tile:[0.16,0.08],grime:0.32,streak:0.40,patch:0.18,seed:12}),
+    mosaicWhite:makeWeatheredFac("mosaic",    0xd8d5cc,{tile:[0.09,0.09],grime:0.34,streak:0.38,patch:0.18,seed:13}),
+    jadeGranite:makeWeatheredFac("jadegr",    0xb2a592,{tile:[0.90,0.52],grime:0.22,streak:0.26,patch:0.12,rough:0.64,seed:14}),
+    breezeBlock,shutterTeal,shutterSilver,shutterDark,
+    yellowShop: makeWeatheredFac("yshop",     0xd8b43c,{tile:[0,0],      grime:0.28,streak:0.30,patch:0.16,seed:15}),
+    greenShop:  makeWeatheredFac("gshop",     0x2d6246,{tile:[0,0],      grime:0.26,streak:0.28,patch:0.14,seed:16}),
+    orangeShop: makeWeatheredFac("oshop",     0xdc6e26,{tile:[0,0],      grime:0.22,streak:0.24,patch:0.12,seed:17}),
+  };
 
   function makeShopMat(kind){
     const tex=hk.canvas(256,256,(c,w,h)=>{
@@ -120,9 +245,24 @@ window.mleMakeCloseMats=(T,hk,mat,repeatTex)=>{
     const isCool=(kind===5||kind===3);
     return mat(isCool?0xe4ecf0:0xe8d8c2,.42,.04,{map:tex,emissive:isCool?0xd8ecff:0xffd896,emissiveMap:tex,emissiveIntensity:isCool?0.48:0.54});
   }
-  return {weatheredGirderTex,brushedSteelTex,railPicketTex,soffitPanelTex,asphaltTex,shopMats:[0,1,2,3,4,5].map(makeShopMat)};
+
+  // Official HK_PROPS.roadside & HK_PROPS.street world-space worn street surfaces (ZERO flat pale plates!)
+  const asphaltX=rsSurf?rsSurf.asphalt({along:"x",tone:0.92,lane:3.4}):mat(0x494d52,.92,.02);
+  const asphaltZ=rsSurf?rsSurf.asphalt({along:"z",tone:0.92,lane:3.2}):asphaltX;
+  const bricksGrey=rsSurf?rsSurf.bricks({from:[0.165,0.162,0.156],to:[0.100,0.098,0.094],size:[0.205,0.103],turn:false}):mat(0xb8b2a6,.88,.01);
+  const bricksRed=rsSurf?rsSurf.bricks({from:[0.175,0.104,0.090],to:[0.114,0.070,0.062],size:[0.205,0.103],turn:false}):mat(0x9c5a4f,.88,.01);
+  const pavingGranite=st?st.paving(0x9a9790,[0.46,0.75],1):mat(0x94989c,.84,.02);
+  const graniteStone=st?st.granite():pavingGranite;
+  const applySteel=st?(m=>st.steel(m,{tint:[0.68,0.70,0.72],blur:0.10,wave:0.03,grain:0.55,key:"mle"})):null;
+
+  return {
+    weatheredGirderTex,brushedSteelTex,railPicketTex,soffitPanelTex,conSlopeTex,underBoxPaveTex,
+    asphaltX,asphaltZ,bricksGrey,bricksRed,pavingGranite,graniteStone,applySteel,fac,
+    shopMats:[0,1,2,3,4,5].map(makeShopMat)
+  };
 };
-// Clamps only bottom surface root flare (y < 0.28) on this landmark's column-trunk HK_PROPS.tree instance so single trunk seats neatly inside granite tree pit!
+
+// Clamps only bottom surface root flare (y < 0.30) on column-trunk HK_PROPS.tree instances so trunk seats cleanly inside granite tree pit
 window.mleSeatTreeInPit=(tr,maxR=0.74)=>{
   tr.traverse(o=>{
     if(!o.isMesh||o.name.includes("leaf")||o.name.includes("crown")||o.name.includes("contact")) return;
@@ -142,18 +282,19 @@ window.mleSeatTreeInPit=(tr,maxR=0.74)=>{
     p.needsUpdate=true;
   });
 };
+
 window.mleDetails=(kit,M)=>{
   const {T,hk,body,base,roof,ground,box,tube}=kit;
   const {
     flatMap,OX,OZ,Lx,Lz,gY,gYHill,deckYMain,conduitBaseY,girderGrey,girderWarm,burgundy,taupeStripe,
     soffitGrey,whiteTile,pierTile,pierConcrete,pierWarm,pierBase,tealTile,troughTaupe,canopyEaves,eavesGreen,
     railGreen,railPicketMat,eavesTan,ribChampagne,spineGrey,steelSatin,galvSteel,railBronze,rubberBlack,deckSteel,tileWalk,tileTerra,
-    yellowSafety,polyRoof,asphalt,concreteRd,brickPave,boxPave,redSidewalk,granite,qrcGranite,retainStone,kerbDark,
-    soilDark,leafDark,leafLight,plasterGrey,plasterCream,concreteHood,plasterSage,plasterMint,plasterBlue,plasterLav,
-    plasterPink,plasterPeach,plasterTerra,mosqueGreen,bronzeCross,purpleFin,limeGreen,graniteBeige,darkMetal,
+    yellowSafety,polyRoof,asphalt,concreteRd,brickPave,boxPave,redSidewalk,granite,kerbGranite,qrcGranite,retainStone,kerbDark,
+    soilDark,leafDark,leafLight,plasterGrey,plasterGrimy,plasterCream,plasterOchre,concreteHood,plasterSage,plasterMint,plasterBlue,plasterLav,
+    plasterMoss,plasterPink,plasterPeach,plasterTerra,mosqueGreen,bronzeCross,purpleFin,limeGreen,graniteBeige,mosaicWhite,tongWhite,darkMetal,
     frameMetal,voronoiWhite,voronoiLouver,woodSign,woodWarm,awningRed,awningGreen,blue1F,hoardingGrey,roofDark,
     roofLight,acWhite,innerDark,balGlass,towerGlass,winGlass,shopGlass,liftGlass,tubeGlow,soffitGlow,shopGlow,
-    coolShopGlow,lanternGlow,arrowGreen,stopRed,lampAmber
+    coolShopGlow,lanternGlow,arrowGreen,stopRed,lampAmber,fac
   }=M;
 
   const bBox=(g,m,x,y,z,w,h,d)=>box(g,m,Lx(x),y,Lz(z),w,h,d);
@@ -209,8 +350,39 @@ window.mleDetails=(kit,M)=>{
     return mesh;
   }
 
-  // Projecting Hong Kong street signboard with twin steel brackets & double-sided graphic panels
-  function addProjectingSign(wallX,y,z,dirX,w,h,bg,border,fg,zh,en,vertical=false){
+  // Blank unlettered projecting Hong Kong street signboard (ZERO invented text — real layered sign density!)
+  function addBlankProjectingSign(wallX,y,z,dirX,w,h,bg,border,accent){
+    const cx=wallX+dirX*(0.28+w*0.5);
+    bBox(body,steelSatin,wallX+dirX*(0.15+w*0.25),y+h*0.42,z,0.34+w*0.5,0.035,0.035);
+    bBox(body,steelSatin,wallX+dirX*(0.15+w*0.25),y-h*0.42,z,0.34+w*0.5,0.035,0.035);
+    bBox(body,frameMetal,cx,y,z,w+0.06,h+0.06,0.12);
+    const paint=(c,W,H)=>{
+      c.fillStyle=bg;c.fillRect(0,0,W,H);
+      c.strokeStyle=border;c.lineWidth=10;c.strokeRect(10,10,W-20,H-20);
+      c.fillStyle=accent;c.fillRect(22,H*0.22,W-44,H*0.14);
+      c.fillStyle="rgba(255,255,255,0.12)";c.fillRect(22,H*0.52,W-44,H*0.22);
+      const gr=c.createLinearGradient(0,0,0,H);
+      gr.addColorStop(0,"rgba(24,22,18,0.16)");gr.addColorStop(0.5,"rgba(0,0,0,0)");gr.addColorStop(1,"rgba(24,22,18,0.14)");
+      c.fillStyle=gr;c.fillRect(0,0,W,H);
+    };
+    const vertical=(h>w*1.3);
+    const cw=vertical?128:256, ch=vertical?256:128;
+    signPanel(body,w,h,cx,y,z+0.068,0,paint,cw,ch,0.22);
+    signPanel(body,w,h,cx,y,z-0.068,Math.PI,paint,cw,ch,0.22);
+  }
+
+  // Blank weathered shop fascia board (for shops whose names aren't legible in dated photos — ZERO invented text!)
+  function addBlankFascia(w,h,x,y,z,rotY,bg,stripe){
+    const paint=(c,W,H)=>{
+      c.fillStyle=bg;c.fillRect(0,0,W,H);
+      c.fillStyle=stripe;c.fillRect(0,H-14,W,14);
+      c.fillStyle="rgba(30,28,24,0.16)";c.fillRect(0,0,W,10);
+    };
+    signPanel(body,w,h,x,y,z,rotY,paint,256,80,0.18);
+  }
+
+  // Verified vertical projecting sign (ONLY for photo-verified names like 基督教香港潮人生命堂!)
+  function addVerifiedVerticalSign(wallX,y,z,dirX,w,h,bg,border,fg,charsText){
     const cx=wallX+dirX*(0.28+w*0.5);
     bBox(body,steelSatin,wallX+dirX*(0.15+w*0.25),y+h*0.42,z,0.34+w*0.5,0.035,0.035);
     bBox(body,steelSatin,wallX+dirX*(0.15+w*0.25),y-h*0.42,z,0.34+w*0.5,0.035,0.035);
@@ -219,39 +391,25 @@ window.mleDetails=(kit,M)=>{
       c.fillStyle=bg;c.fillRect(0,0,W,H);
       c.strokeStyle=border;c.lineWidth=10;c.strokeRect(10,10,W-20,H-20);
       c.fillStyle=fg;c.textAlign="center";c.textBaseline="middle";
-      if(vertical){
-        const chars=[...zh];
-        const step=(H-56)/Math.max(1,chars.length);
-        c.font="700 58px 'Noto Serif TC','PingFang HK',serif";
-        chars.forEach((ch,i)=>c.fillText(ch,W/2,36+step*(i+0.42)));
-        c.font="700 20px system-ui,sans-serif";
-        c.fillText(en,W/2,H-22);
-      }else{
-        c.font="700 66px 'Noto Serif TC','PingFang HK',serif";c.fillText(zh,W/2,H*0.38);
-        c.font="700 30px system-ui,sans-serif";c.fillText(en,W/2,H*0.76);
-      }
+      const chars=[...charsText];
+      const step=(H-36)/Math.max(1,chars.length);
+      c.font="700 44px 'Noto Serif TC','PingFang HK',serif";
+      chars.forEach((ch,i)=>c.fillText(ch,W/2,24+step*(i+0.5)));
     };
-    const cw=vertical?160:384, ch=vertical?384:180;
-    signPanel(body,w,h,cx,y,z+0.068,0,paint,cw,ch,0.30);
-    signPanel(body,w,h,cx,y,z-0.068,Math.PI,paint,cw,ch,0.30);
+    signPanel(body,w,h,cx,y,z+0.068,0,paint,160,512,0.28);
+    signPanel(body,w,h,cx,y,z-0.068,Math.PI,paint,160,512,0.28);
   }
 
-  // Alpha-tested feathered pinnate tropical palm frond & soft organic leafy shrub card textures + geometries (05/07.jpg — ZERO origami spikes!)
+  // Alpha-tested feathered pinnate tropical palm frond & soft leafy shrub cards (05/07.jpg!)
   const palmFrondTex=hk.canvas(256,256,(c,w,h)=>{
     c.clearRect(0,0,w,h);
-    // Arching central rachis stem
     c.strokeStyle="#3c6e2c";c.lineWidth=5;c.lineCap="round";
     c.beginPath();c.moveTo(w*0.5,h*0.97);c.quadraticCurveTo(w*0.5,h*0.48,w*0.5,h*0.04);c.stroke();
-    // 28 delicate tapered pinnate palm leaflets fanning gracefully along both sides
     for(let i=0;i<14;i++){
-      const t=0.10+i*0.062;
-      const y=h*(1-t);
-      const len=w*(0.44*Math.sin(Math.pow(t,0.75)*Math.PI*0.94)+0.06);
-      const droop=14+t*26;
+      const t=0.10+i*0.062, y=h*(1-t), len=w*(0.44*Math.sin(Math.pow(t,0.75)*Math.PI*0.94)+0.06), droop=14+t*26;
       for(const s of [-1,1]){
         c.fillStyle=(i%3===0)?"#4d8e3b":((i%3===1)?"#36722f":"#62a447");
-        c.beginPath();
-        c.moveTo(w*0.5,y+2);
+        c.beginPath();c.moveTo(w*0.5,y+2);
         c.quadraticCurveTo(w*0.5+s*len*0.55,y-10-t*6,w*0.5+s*len,y+droop);
         c.quadraticCurveTo(w*0.5+s*len*0.52,y+2-t*2,w*0.5,y-3);
         c.closePath();c.fill();
@@ -259,48 +417,32 @@ window.mleDetails=(kit,M)=>{
     }
   });
   palmFrondTex.colorSpace=T.SRGBColorSpace;
-  const palmFrondMat=new T.MeshStandardMaterial({
-    map:palmFrondTex,alphaTest:0.36,roughness:0.74,metalness:0.01,side:T.DoubleSide
-  });
+  const palmFrondMat=new T.MeshStandardMaterial({map:palmFrondTex,alphaTest:0.36,roughness:0.74,metalness:0.01,side:T.DoubleSide});
 
   const shrubCardTex=hk.canvas(256,256,(c,w,h)=>{
     c.clearRect(0,0,w,h);
-    const rngL=hk.rng(7741);
-    const cols=["#2d5e2c","#3a7434","#4b8c3f","#5ea14a","#244d24","#6ab050"];
+    const rngL=hk.rng(7741), cols=["#2d5e2c","#3a7434","#4b8c3f","#5ea14a","#244d24","#6ab050"];
     for(let i=0;i<36;i++){
-      const ang=rngL()*Math.PI*2, rad=rngL()*76;
-      const cx=w*0.5+Math.cos(ang)*rad, cy=h*0.54+Math.sin(ang)*rad*0.86;
-      const rx=18+rngL()*22, ry=9+rngL()*11;
+      const ang=rngL()*Math.PI*2, rad=rngL()*76, cx=w*0.5+Math.cos(ang)*rad, cy=h*0.54+Math.sin(ang)*rad*0.86;
       c.save();c.translate(cx,cy);c.rotate(ang+(rngL()-0.5)*0.9);
       c.fillStyle=cols[Math.floor(rngL()*cols.length)];
-      c.beginPath();c.ellipse(0,0,rx,ry,0,0,Math.PI*2);c.fill();
+      c.beginPath();c.ellipse(0,0,18+rngL()*22,9+rngL()*11,0,0,Math.PI*2);c.fill();
       c.restore();
     }
   });
   shrubCardTex.colorSpace=T.SRGBColorSpace;
-  const shrubCardMat=new T.MeshStandardMaterial({
-    map:shrubCardTex,alphaTest:0.36,roughness:0.78,metalness:0.01,side:T.DoubleSide
-  });
+  const shrubCardMat=new T.MeshStandardMaterial({map:shrubCardTex,alphaTest:0.36,roughness:0.78,metalness:0.01,side:T.DoubleSide});
 
   function buildFeatheredPalmGeo(){
-    const pos=[], uv=[];
-    const frondCount=9, segs=4;
+    const pos=[], uv=[], frondCount=9, segs=4;
     for(let f=0;f<frondCount;f++){
-      const ang=(f/frondCount)*Math.PI*2+(f%2)*0.18;
-      const ca=Math.cos(ang), sa=Math.sin(ang), tx=-sa, tz=ca;
-      const reach=0.86+(f%3)*0.16, apexY=0.82+(f%2)*0.20, halfW=0.34+(f%2)*0.06;
-      const pts=[];
-      for(let s=0;s<=segs;s++){
-        const v=s/segs;
-        const r=0.05+reach*v;
-        const y=0.04+apexY*Math.sin(v*Math.PI*0.72)-0.22*v*v;
-        pts.push([ca*r,y,sa*r,v]);
-      }
+      const ang=(f/frondCount)*Math.PI*2+(f%2)*0.18, ca=Math.cos(ang), sa=Math.sin(ang), tx=-sa, tz=ca;
+      const reach=0.86+(f%3)*0.16, apexY=0.82+(f%2)*0.20, halfW=0.34+(f%2)*0.06, pts=[];
+      for(let s=0;s<=segs;s++){const v=s/segs;pts.push([ca*(0.05+reach*v),0.04+apexY*Math.sin(v*Math.PI*0.72)-0.22*v*v,sa*(0.05+reach*v),v]);}
       for(let s=0;s<segs;s++){
         const [x0,y0,z0,v0]=pts[s], [x1,y1,z1,v1]=pts[s+1];
-        const a=[x0-tx*halfW,y0,z0-tz*halfW], b=[x0+tx*halfW,y0,z0+tz*halfW];
-        const c=[x1+tx*halfW,y1,z1+tz*halfW], d=[x1-tx*halfW,y1,z1-tz*halfW];
-        pos.push(...a,...b,...c,...a,...c,...d);
+        pos.push(x0-tx*halfW,y0,z0-tz*halfW, x0+tx*halfW,y0,z0+tz*halfW, x1+tx*halfW,y1,z1+tz*halfW,
+                 x0-tx*halfW,y0,z0-tz*halfW, x1+tx*halfW,y1,z1+tz*halfW, x1-tx*halfW,y1,z1-tz*halfW);
         uv.push(0,v0, 1,v0, 1,v1, 0,v0, 1,v1, 0,v1);
       }
     }
@@ -312,15 +454,11 @@ window.mleDetails=(kit,M)=>{
   }
 
   function buildShrubCardGeo(){
-    const pos=[], uv=[];
-    const cards=[0, Math.PI/3, 2*Math.PI/3, Math.PI/6];
+    const pos=[], uv=[], cards=[0,Math.PI/3,2*Math.PI/3,Math.PI/6];
     for(let i=0;i<cards.length;i++){
-      const ang=cards[i], ca=Math.cos(ang), sa=Math.sin(ang);
-      const tilt=(i===3)?0.42:0.14;
-      const r=0.52, h=0.72;
-      const a=[-ca*r,0.0,-sa*r], b=[ca*r,0.0,sa*r];
-      const c=[ca*r-sa*tilt,h,sa*r+ca*tilt], d=[-ca*r-sa*tilt,h,-sa*r+ca*tilt];
-      pos.push(...a,...b,...c,...a,...c,...d);
+      const ang=cards[i], ca=Math.cos(ang), sa=Math.sin(ang), tilt=(i===3)?0.42:0.14, r=0.52, h=0.72;
+      pos.push(-ca*r,0,-sa*r, ca*r,0,sa*r, ca*r-sa*tilt,h,sa*r+ca*tilt,
+               -ca*r,0,-sa*r, ca*r-sa*tilt,h,sa*r+ca*tilt, -ca*r-sa*tilt,h,-sa*r+ca*tilt);
       uv.push(0,0, 1,0, 1,1, 0,0, 1,1, 0,1);
     }
     const g=new T.BufferGeometry();
@@ -359,28 +497,23 @@ window.mleDetails=(kit,M)=>{
     buildInstanced(roof,archGeo,eavesTan,archMid);
 
     // =======================================================================
-    // 2. BLENDER SCULPT #2: SLENDER VERTICAL-RIBBED TILED VIADUCT PIERS (mleViaductPier × 19; concrete road T-piers built in main script!)
+    // 2. BLENDER SCULPT #2: SLENDER VERTICAL-RIBBED TILED VIADUCT PIERS (mleViaductPier)
     // =======================================================================
     const pierGeo=window.mleViaductPier(T);
-    const piersTiled=pierCoords.filter(p=>p[4]==="tiled").map(([px,pyTop,pz,yaw])=>[px,pyTop,pz,0,yaw,0]);
-    const piersMid=pierCoords.filter(p=>p[4]==="mid").map(([px,pyTop,pz,yaw])=>[px,pyTop,pz,0,yaw,0]);
-    buildInstanced(base,pierGeo,pierTile,piersTiled);
-    buildInstanced(base,pierGeo,pierWarm,piersMid);
+    buildInstanced(base,pierGeo,pierTile,pierCoords.filter(p=>p[4]==="tiled").map(([px,pyTop,pz,yaw])=>[px,pyTop,pz,0,yaw,0]));
+    buildInstanced(base,pierGeo,pierWarm,pierCoords.filter(p=>p[4]==="mid").map(([px,pyTop,pz,yaw])=>[px,pyTop,pz,0,yaw,0]));
 
     // =======================================================================
     // 3. BLENDER SCULPT #3: ESCALATOR BALUSTRADE NEWELS (mleEscalatorNewel)
     // =======================================================================
     const newelTransforms=[];
     function addNewelPair(x,y,z,yaw,faceForward,isWide){
-      const rx=-Math.cos(yaw),rz=Math.sin(yaw);
-      const nyaw=faceForward?(yaw+Math.PI):yaw;
-      const offs=isWide?[-0.34,-1.58]:[-0.62,0.62];
-      for(const off of offs) newelTransforms.push([x+rx*off,y+0.02,z+rz*off,0,nyaw,0]);
+      const rx=-Math.cos(yaw),rz=Math.sin(yaw), nyaw=faceForward?(yaw+Math.PI):yaw;
+      for(const off of (isWide?[-0.34,-1.58]:[-0.62,0.62])) newelTransforms.push([x+rx*off,y+0.02,z+rz*off,0,nyaw,0]);
     }
     for(const [x0,y0,z0,x1,y1,z1,kind,zone,ref] of viaductSpans){
       if(kind!=="travel"&&kind!=="escal") continue;
-      const dx=x1-x0,dy=y1-y0,dz=z1-z0,horiz=Math.hypot(dx,dz);
-      const yaw=Math.atan2(dx,dz);
+      const dx=x1-x0,dy=y1-y0,dz=z1-z0,horiz=Math.hypot(dx,dz), yaw=Math.atan2(dx,dz);
       const isWide=(zone==="central")||ref==="15E"||ref==="19E"||ref==="20E"||ref==="21E";
       const tIn=Math.min(0.15,0.65/horiz), tOut=1-tIn;
       addNewelPair(x0+dx*tIn,y0+dy*tIn,z0+dz*tIn,yaw,false,isWide);
@@ -389,7 +522,7 @@ window.mleDetails=(kit,M)=>{
     buildInstanced(body,window.mleEscalatorNewel(T),steelSatin,newelTransforms);
 
     // =======================================================================
-    // 4. BLENDER SCULPT #4: CURVED STAIRCASE EXIT HOOD BAYS (mleStairHood — incl. 2021 QRC dark-grey steel!)
+    // 4. BLENDER SCULPT #4: CURVED STAIRCASE EXIT HOOD BAYS (mleStairHood)
     // =======================================================================
     const stairHoodGeo=window.mleStairHood(T);
     const hoodSteel2021=[], hoodCentral=[], hoodSoho=[], hoodMid=[];
@@ -418,10 +551,10 @@ window.mleDetails=(kit,M)=>{
       [  6.60, -29.80,  1.57, "Gage Street",         "結 志 街",      "2-24",   "1-19"   ],
       [  1.55, -39.20,  2.88, "Lyndhurst Terrace",   "擺 花 街",      "60-44",  "38-2"   ],
       [-14.50, -96.50, -0.30, "Hollywood Road",      "荷 李 活 道",   "32-58",  "15-39"  ],
-      [ -9.40,-130.00,  1.57, "Shelley Street",      "些 利 街",      "1-19",   "2-20"   ],
+      [ -9.40,-130.00,  1.57, "Shelley Street",      "些 利 街",      "14-20",  "15-29"  ],
       [ -9.40,-165.50,  3.10, "Staunton Street",     "士 丹 頓 街",   "18-36",  "15-33"  ],
-      [ -1.40,-231.50,  3.08, "Elgin Street",        "依 利 近 街",   "28-52",  "25-47"  ],
-      [-12.00,-266.00,  0.10, "Caine Road",          "堅 道",         "38-68",  "41-71"  ],
+      [ -1.40,-231.50,  3.08, "Elgin Street",        "伊 利 近 街",   "28-52",  "25-47"  ],
+      [-11.80,-260.30,  1.57, "Caine Road",          "堅 道",         "38-68",  "41-71"  ],
       [ -8.80,-410.00,  3.10, "Mosque Street",       "摩 羅 廟 街",   "10-34",  "9-31"   ],
       [  8.50,-496.50,  0.02, "Robinson Road",       "羅 便 臣 道",   "21-55",  "18-50"  ],
       [-28.50,-560.50,  3.08, "Conduit Road",        "干 德 道",      "18-38",  "15-35"  ],
@@ -429,7 +562,7 @@ window.mleDetails=(kit,M)=>{
     buildInstanced(body,window.mleStreetSignPost(T),steelSatin,streetSigns.map(([x,z,ry])=>[x,Math.max(0.25,gY(z)+0.13),z,0,ry,0]));
     for(const [x,z,ry,en,zh,nL,nR] of streetSigns){
       const baseY=Math.max(0.25,gY(z)+0.13), sy=baseY+2.28, ox=Math.sin(ry)*0.022, oz=Math.cos(ry)*0.022;
-      if(flatMap) bBox(ground,granite,x,0.13,z,0.28,0.26,0.28);
+      if(flatMap) bBox(ground,kerbGranite,x,0.13,z,0.28,0.26,0.28);
       hk.contact(ground,Lx(x),gY(z)+0.03,Lz(z),0.75,0.75,0.40);
       const paintSign=(c,w,h)=>{
         c.fillStyle="#181b1e";c.fillRect(0,0,w,h);
@@ -448,6 +581,19 @@ window.mleDetails=(kit,M)=>{
       signPanel(body,1.08,0.32,x+ox,sy,z+oz,ry,paintSign,512,160,0.16,false);
       signPanel(body,1.08,0.32,x+bx,sy,z+bz,ry+Math.PI,paintSign,512,160,0.16,false);
     }
+    // Wall-mounted HK street plaques verified in 33_cochrane_2025_02.jpg (Stanley St) & 41_shelley_church_2025_01.jpg (Shelley St)!
+    for(const [wx,wy,wz,rotY,en,zh,nL,nR] of [
+      [-6.08, gY(70.5)+4.35, 70.20, Math.PI/2, "Stanley Street",  "士 丹 利 街", "50-74","33-49"],
+      [-9.68, gY(-225.2)+3.60,-225.2,Math.PI/2,"Shelley Street",  "些 利 街",    "14-20","15-29"],
+    ]){
+      signPanel(body,0.96,0.28,wx,wy,wz,rotY,(c,w,h)=>{
+        c.fillStyle="#f4f2eb";c.fillRect(0,0,w,h);c.strokeStyle="#181b1e";c.lineWidth=8;c.strokeRect(4,4,w-8,h-8);
+        c.fillStyle="#14171a";c.textAlign="center";c.textBaseline="middle";
+        c.font="700 36px system-ui,sans-serif";c.fillText(en,w/2,h*0.34);
+        c.font="700 42px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText(zh,w/2,h*0.72);
+        c.font="700 20px system-ui,sans-serif";c.textAlign="left";c.fillText(nL,16,h*0.74);c.textAlign="right";c.fillText(nR,w-16,h*0.74);
+      },420,130,0.12);
+    }
 
     // =======================================================================
     // 6. BLENDER SCULPT #6: 22 HONG KONG STREET LAMP POSTS (mleLampPost)
@@ -458,7 +604,7 @@ window.mleDetails=(kit,M)=>{
       [ -6.8, -23.5, 0.2], [  7.5,  33.0, 3.14], [  7.8,   4.0, 3.14],
       [ 11.2, -39.8, 1.95],[-24.0, -90.0, 0.5],  [ -9.6,-125.0, 0.0],
       [  0.4,-162.0, 3.14],[ -9.4,-196.0, 0.0],  [  0.6,-230.0, 3.14],
-      [-14.0,-268.0, 0.0], [  8.0,-268.0, 3.14], [ -8.8,-335.0, 0.0],
+      [-14.0,-260.2, 1.57], [  8.0,-275.8,-1.57], [ -8.8,-335.0, 0.0],
       [  0.4,-385.0, 3.14],[ 14.0,-443.0, 1.57], [ 12.0,-498.0, 0.0],
       [-24.0,-560.0, 1.57],
     ];
@@ -466,7 +612,7 @@ window.mleDetails=(kit,M)=>{
     for(const [x,z,ry] of lampSpecs){
       const by=Math.max(0.35,gY(z)+0.13);
       bBox(body,lampAmber,x+Math.cos(ry)*1.46,by+6.52,z-Math.sin(ry)*1.46,0.34,0.06,0.20);
-      if(flatMap) bBox(ground,granite,x,0.18,z,0.36,0.36,0.36);
+      if(flatMap) bBox(ground,kerbGranite,x,0.18,z,0.36,0.36,0.36);
       hk.contact(ground,Lx(x),gY(z)+0.03,Lz(z),0.95,0.95,0.42);
     }
 
@@ -490,13 +636,13 @@ window.mleDetails=(kit,M)=>{
         c.strokeStyle="#2a3038";c.lineWidth=4;c.strokeRect(4,4,w-8,h-8);
         c.fillStyle="#182a46";c.fillRect(4,4,w-8,h*0.30);
         c.fillStyle="#ffffff";c.textAlign="center";c.textBaseline="middle";
-        c.font="700 32px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("23E · 干德道終點",w/2,h*0.16);
-        c.fillStyle="#1a2028";c.font="700 24px system-ui,sans-serif";c.fillText("CONDUIT ROAD TERMINUS",w/2,h*0.48);
+        c.font="700 32px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("干 德 道",w/2,h*0.16);
+        c.fillStyle="#1a2028";c.font="700 24px system-ui,sans-serif";c.fillText("CONDUIT ROAD",w/2,h*0.48);
         c.font="600 20px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("中環至半山自動扶手電梯系統",w/2,h*0.76);
       },360,240,0.20,true,true);
       for(const gx of [-2.4,-5.4]){
         box(cg,retainStone,gx,1.25,0.4,0.82,2.50,0.82);
-        const sph=new T.Mesh(new T.SphereGeometry(0.28,10,8),granite);
+        const sph=new T.Mesh(new T.SphereGeometry(0.28,10,8),kerbGranite);
         sph.position.set(gx,2.70,0.4);cg.add(sph);
       }
       box(cg,darkMetal,-3.4,1.60,1.6,0.09,3.20,0.09);
@@ -513,18 +659,10 @@ window.mleDetails=(kit,M)=>{
         c.font="700 22px 'Noto Sans TC','PingFang HK',sans-serif";
         c.fillText("中環至半山自動扶梯 →",14,h*0.86);
       },420,200,0.24,true,true);
-      // Open wide foreground access to 23E yellow-hatch entrance (guardrail ONLY along right drop-off edge! 19.jpg!)
-      bBox(ground,granite,-32.2,gY(-562.2)+0.14,-562.2,11.8,0.24,2.8);
-      spanBox(body,galvSteel,-31.2,gY(-563.2)+0.98,-563.2,-26.5,gY(-563.2)+0.98,-563.2,0.06,0.06);
-      spanBox(body,galvSteel,-31.2,gY(-563.2)+0.52,-563.2,-26.5,gY(-563.2)+0.52,-563.2,0.04,0.04);
-      for(let bx=-31.2;bx<=-26.6;bx+=1.5){
-        const by=gY(-563.2)+0.12;
-        bCyl(body,galvSteel,bx,by,-563.2,bx,by+0.90,-563.2,0.032,8);
-      }
-      // Bollards flanking the open Conduit Rd entrance path (NEVER blocking yellow hatch or hitting signpost!)
+      bBox(ground,kerbGranite,-32.2,gY(-562.2)+0.14,-562.2,11.8,0.24,2.8);
       for(const [px,pz] of [[-30.4,-561.2],[-28.2,-561.2],[-37.8,-561.6]]){
         const py=gY(pz)+0.12;
-        bCyl(body,granite,px,py,pz,px,py+0.92,pz,0.085,10);
+        bCyl(body,kerbGranite,px,py,pz,px,py+0.92,pz,0.085,10);
         bCyl(body,whiteTile,px,py+0.72,pz,px,py+0.82,pz,0.089,10);
         bCyl(body,darkMetal,px,py+0.88,pz,px,py+0.94,pz,0.088,10);
       }
@@ -534,11 +672,18 @@ window.mleDetails=(kit,M)=>{
     // 8. STAINLESS POSTS, PAIRED OVERHEAD CCTV CAMERAS, TWIN SOFFIT DOWNLIGHTS & STEPS
     // =======================================================================
     const pMatsSteel=[], stepMats=[], noseMats=[], soffitMats=[], soffitFrameMats=[], cctvMats=[];
-    const pushM=(arr,x,y,z,ry=0,sx=1,sy=1,sz=1,rx=0)=>{
+    const pushM=(arr,x,y,z,ry=0,sx=1,sy=1,sz=1,rx=0,rz=0)=>{
       dummy.position.set(Lx(x),y,Lz(z));
       dummy.rotation.order="YXZ";
-      dummy.rotation.set(rx,ry,0);dummy.scale.set(sx,sy,sz);dummy.updateMatrix();
+      dummy.rotation.set(rx,ry,rz);dummy.scale.set(sx,sy,sz);dummy.updateMatrix();
       arr.push(dummy.matrix.clone());
+    };
+    const commitIM=(parent,geo,m,arr)=>{
+      if(!arr.length) return;
+      const im=new T.InstancedMesh(geo,m,arr.length);
+      arr.forEach((mt,i)=>im.setMatrixAt(i,mt));
+      im.instanceMatrix.needsUpdate=true;
+      parent.add(im);
     };
     for(const [x0,y0,z0,x1,y1,z1,kind,zone,ref] of viaductSpans){
       if(kind==="cross") continue;
@@ -546,7 +691,6 @@ window.mleDetails=(kit,M)=>{
       const ux=dx/horiz,uz=dz/horiz,rx=-uz,rz=ux,yaw=Math.atan2(dx,dz);
       const isViaduct=(zone==="central")||ref==="15E"||ref==="Caine"||ref==="19E"||ref==="MJct"||ref==="20E"||ref==="21E"||ref==="RobN"||ref==="RobS";
       const isCentral=(zone==="central");
-
       if(isViaduct){
         const nP=Math.max(4,Math.round(horiz/1.25));
         for(let i=1;i<nP;i++){
@@ -555,7 +699,6 @@ window.mleDetails=(kit,M)=>{
           if(isCentral&&kind==="bridge") pushM(pMatsSteel,px+rx*1.90,py+0.64,pz+rz*1.90);
           if(kind!=="bridge") pushM(pMatsSteel,px-rx*0.02,py+0.64,pz-rz*0.02);
         }
-        // Twin rows of recessed square soffit downlights protruding crisply below precast soffit underside (07.jpg!)
         const nSof=Math.max(2,Math.round(horiz/5.4));
         for(let i=1;i<nSof;i++){
           const t=i/nSof, px=x0+dx*t, py=y0+dy*t-0.895, pz=z0+dz*t;
@@ -565,7 +708,6 @@ window.mleDetails=(kit,M)=>{
           }
         }
       }
-      // Paired horizontal cylindrical CCTV bullet cameras mounted along the grey central lighting spine (23.jpg!)
       const nCam=Math.max(1,Math.round(horiz/8.5));
       for(let i=1;i<nCam;i++){
         const t=i/nCam, cx=x0+dx*t, cy=y0+dy*t+(isViaduct?2.88:2.76), cz=z0+dz*t;
@@ -577,23 +719,14 @@ window.mleDetails=(kit,M)=>{
         }
       }
       if(kind==="escal"){
-        const nSt=Math.max(8,Math.min(28,Math.round(horiz*1.1)));
-        const lat=isViaduct?-0.96:0.0;
+        const nSt=Math.max(8,Math.min(28,Math.round(horiz*1.1))), lat=isViaduct?-0.96:0.0;
         for(let i=0;i<nSt;i++){
-          const t=(i+0.5)/nSt;
-          const sx=x0+dx*t+rx*lat,sy=y0+dy*t+0.24,sz=z0+dz*t+rz*lat;
+          const t=(i+0.5)/nSt, sx=x0+dx*t+rx*lat, sy=y0+dy*t+0.24, sz=z0+dz*t+rz*lat;
           pushM(stepMats,sx,sy,sz,yaw);
           pushM(noseMats,sx,sy+0.085,sz,yaw);
         }
       }
     }
-    const commitIM=(parent,geo,m,arr)=>{
-      if(!arr.length) return;
-      const im=new T.InstancedMesh(geo,m,arr.length);
-      arr.forEach((mt,i)=>im.setMatrixAt(i,mt));
-      im.instanceMatrix.needsUpdate=true;
-      parent.add(im);
-    };
     commitIM(body,new T.BoxGeometry(0.036,0.90,0.036),steelSatin,pMatsSteel);
     commitIM(body,new T.BoxGeometry(1.04,0.16,0.42),deckSteel,stepMats);
     commitIM(body,new T.BoxGeometry(1.02,0.025,0.05),yellowSafety,noseMats);
@@ -601,10 +734,10 @@ window.mleDetails=(kit,M)=>{
     commitIM(body,new T.BoxGeometry(0.32,0.04,0.32),soffitGlow,soffitMats);
     commitIM(roof,new T.CylinderGeometry(0.055,0.068,0.28,8),spineGrey,cctvMats);
 
-    // Yellow cross-hatched keep-clear safety decals at ALL key entries/exits (03/06/13/19.jpg!)
+    // Yellow cross-hatched keep-clear safety decals at entries/exits
     const hatchTex=hk.canvas(256,128,(c,w,h)=>{
-      c.fillStyle="#8a8278";c.fillRect(0,0,w,h);
-      c.strokeStyle="#ecc022";c.lineWidth=12;c.strokeRect(8,8,w-16,h-16);
+      c.fillStyle="#7e7870";c.fillRect(0,0,w,h);
+      c.strokeStyle="#e4b822";c.lineWidth=12;c.strokeRect(8,8,w-16,h-16);
       for(let x=-h;x<w+h;x+=34){
         c.beginPath();c.moveTo(x,8);c.lineTo(x+h-16,h-8);c.stroke();
         c.beginPath();c.moveTo(x+h-16,8);c.lineTo(x,h-8);c.stroke();
@@ -613,29 +746,27 @@ window.mleDetails=(kit,M)=>{
     const hatchMat=new T.MeshStandardMaterial({map:hatchTex,roughness:0.84});
     const yQrc=spanByRef["QRC"][4], yWell=spanByRef["Well"][4], yLynd0=spanByRef["Lynd"][1], yLynd1=spanByRef["Lynd"][4];
     for(const [ex,ey,ez,ry,sw,sd,onSlope] of [
-      [  0.0, yQrc+0.055,  106.8, 0,    4.6, 3.8, false], // Spacious 100 QRC atrium landing yellow cross-hatch (06.jpg!)
-      [ -0.9, yQrc+0.055,  103.4, 0,    2.4, 1.8, false], // 5T entry mouth
+      [  0.0, yQrc+0.055,  106.8, 0,    4.6, 3.8, false],
+      [ -0.9, yQrc+0.055,  103.4, 0,    2.4, 1.8, false],
       [ -0.2, yWell+0.055,  38.6, 0,    3.3, 1.8, false],
       [ -0.2, yLynd0+0.055,-31.4, 0,    3.3, 1.8, false],
       [-11.8, yLynd1+0.055,-44.4, 0.65, 3.3, 1.8, false],
-      [ -3.8, 0.0,        -105.0, 0,    2.6, 1.8, true ], // Hollywood / 8E entry
-      [ -4.9, 0.0,        -144.2, 0,    2.8, 2.1, true ], // Shelley St 11E frontal entry landing (03/08.jpg!)
-      [ -5.1, 0.0,        -165.0, 0,    2.6, 1.9, true ], // Staunton St 12E
-      [ -6.5, 0.0,        -226.4, 0,    2.6, 1.8, true ], // Elgin St north side (13.jpg!)
-      [ -6.7, 0.0,        -232.0, 0,    2.6, 1.8, true ], // Elgin St south side 14E (13.jpg!)
-      [ -7.4, 0.0,        -270.0, 0,    2.6, 1.8, true ], // Caine Rd entry
-      [ -1.5, 0.0,        -409.5, 0,    2.6, 1.9, true ], // Mosque St entry
-      [-35.5, conduitBaseY+0.05, -559.8, 0.28, 2.8, 2.2, !flatMap], // Conduit Rd 23E open terminus (19.jpg!)
+      [ -3.8, 0.0,        -105.0, 0,    2.6, 1.8, true ],
+      [ -4.9, 0.0,        -144.2, 0,    2.8, 2.1, true ],
+      [ -5.1, 0.0,        -165.0, 0,    2.6, 1.9, true ],
+      [ -6.5, 0.0,        -226.4, 0,    2.6, 1.8, true ],
+      [ -6.7, 0.0,        -232.0, 0,    2.6, 1.8, true ],
+      [ -1.5, 0.0,        -409.5, 0,    2.6, 1.9, true ],
+      [-35.5, conduitBaseY+0.05, -559.8, 0.28, 2.8, 2.2, !flatMap],
     ]){
       const m=new T.Mesh(new T.PlaneGeometry(sw,sd),hatchMat);
       const yPos=onSlope?(gY(ez)+0.12):ey;
       const slopeTilt=(onSlope&&!flatMap)?Math.atan2(gY(ez-sd*0.5)-gY(ez+sd*0.5),sd):0;
-      m.rotation.order="YXZ";
-      m.rotation.set(-Math.PI/2+slopeTilt,ry,0);
+      m.rotation.order="YXZ";m.rotation.set(-Math.PI/2+slopeTilt,ry,0);
       m.position.set(Lx(ex),yPos,Lz(ez));body.add(m);
     }
 
-    // Rounded overhead directional lightboxes: Glowing Green UP Arrow on front, Red NO-ENTRY Circle on reverse (02/06/08/10/12.jpg!)
+    // Rounded overhead directional lightboxes (Green UP Arrow / Red NO-ENTRY Circle)
     const ledUpTex=hk.canvas(256,128,(c,w,h)=>{
       c.fillStyle="#787e84";c.fillRect(0,0,w,h);
       c.fillStyle="#181c20";c.beginPath();c.roundRect(10,10,w-20,h-20,22);c.fill();
@@ -653,33 +784,30 @@ window.mleDetails=(kit,M)=>{
     });
     ledStopTex.colorSpace=T.SRGBColorSpace;
     const ledStopMat=new T.MeshStandardMaterial({map:ledStopTex,roughness:0.30,metalness:0.12,emissive:0xffffff,emissiveMap:ledStopTex,emissiveIntensity:0.85});
-
     function addLedBox(x,y,z,rotY){
       const g=new T.Group();g.position.set(Lx(x),y,Lz(z));g.rotation.y=rotY;body.add(g);
       box(g,steelSatin,0,0,0,0.92,0.46,0.16);
-      const front=new T.Mesh(new T.PlaneGeometry(0.86,0.40),ledUpMat);
-      front.position.set(0,0,0.084);g.add(front);
-      const back=new T.Mesh(new T.PlaneGeometry(0.86,0.40),ledStopMat);
-      back.position.set(0,0,-0.084);back.rotation.y=Math.PI;g.add(back);
+      const front=new T.Mesh(new T.PlaneGeometry(0.86,0.40),ledUpMat);front.position.set(0,0,0.084);g.add(front);
+      const back=new T.Mesh(new T.PlaneGeometry(0.86,0.40),ledStopMat);back.position.set(0,0,-0.084);back.rotation.y=Math.PI;g.add(back);
       tube(g,steelSatin,-0.30,0.48,0,0.018,0.52,0.018,6);
       tube(g,steelSatin, 0.30,0.48,0,0.018,0.52,0.018,6);
     }
-    addLedBox( -0.85, yQrc+2.20,               106.8, 0);    // 100 QRC Atrium (06.jpg!)
-    addLedBox( -0.95, deckYMain(82.0)+2.16,     82.0, 0);    // 5T mid
-    addLedBox( -0.95, yWell+2.18,               37.5, 0);    // Wellington St
-    addLedBox( -0.95, deckYMain(8.0)+2.16,       8.0, 0);    // 6T mid (visible in deck view!)
-    addLedBox( -0.95, deckYMain(-18.0)+2.16,   -18.0, 0);    // 6T upper (visible in deck view 10.jpg!)
-    addLedBox(-12.6,  yLynd1+2.18,             -45.2, 0.65); // Lyndhurst / 7T
-    addLedBox( -3.8,  spanByRef["8E/9E"][1]+2.08,-105.0, 0); // 8E/9E entry
-    addLedBox( -4.9,  spanByRef["11E"][1]+2.08,-146.2, 0);   // 11E frontal entry portal (03/08.jpg!)
-    addLedBox( -5.1,  spanByRef["12E"][1]+2.06,-167.8, 0);   // 12E Staunton
-    addLedBox( -6.2,  spanByRef["13E"][1]+2.06,-205.5, 0);   // 13E entry
-    addLedBox( -6.7,  spanByRef["14E"][1]+2.06,-233.2, 0);   // 14E Elgin (13.jpg!)
-    addLedBox( -6.0,  spanByRef["16E"][1]+2.06,-302.5, 0);   // 16E Caine
-    addLedBox( -0.7,  spanByRef["19E"][1]+2.06,-413.0,-0.5); // 19E Mosque
-    addLedBox(-19.6,  spanByRef["RobS"][4]+2.06,-506.2,0.28);// Robinson Rd
+    addLedBox( -0.85, yQrc+2.20,               106.8, 0);
+    addLedBox( -0.95, deckYMain(82.0)+2.16,     82.0, 0);
+    addLedBox( -0.95, yWell+2.18,               37.5, 0);
+    addLedBox( -0.95, deckYMain(8.0)+2.16,       8.0, 0);
+    addLedBox( -0.95, deckYMain(-18.0)+2.16,   -18.0, 0);
+    addLedBox(-12.6,  yLynd1+2.18,             -45.2, 0.65);
+    addLedBox( -3.8,  spanByRef["8E/9E"][1]+2.08,-105.0, 0);
+    addLedBox( -4.9,  spanByRef["11E"][1]+2.08,-146.2, 0);
+    addLedBox( -5.1,  spanByRef["12E"][1]+2.06,-167.8, 0);
+    addLedBox( -6.2,  spanByRef["13E"][1]+2.06,-205.5, 0);
+    addLedBox( -6.7,  spanByRef["14E"][1]+2.06,-233.2, 0);
+    addLedBox( -6.0,  spanByRef["16E"][1]+2.06,-302.5, 0);
+    addLedBox( -0.7,  spanByRef["19E"][1]+2.06,-413.0,-0.5);
+    addLedBox(-19.6,  spanByRef["RobS"][4]+2.06,-506.2,0.28);
 
-    // Amber dot-matrix LED direction & schedule boards inside covered corridor (23-28.jpg!)
+    // Amber dot-matrix LED direction & schedule boards (23-28.jpg!)
     const dotMatrixTex=hk.canvas(512,128,(c,w,h)=>{
       c.fillStyle="#14181e";c.fillRect(0,0,w,h);
       c.strokeStyle="#6a7078";c.lineWidth=8;c.strokeRect(4,4,w-8,h-8);
@@ -701,12 +829,12 @@ window.mleDetails=(kit,M)=>{
     }
     addDotMatrixBoard( 0.0, deckYMain(92.0)+2.32,  92.0, 0);
     addDotMatrixBoard( 0.0, deckYMain(24.0)+2.32,  24.0, 0);
-    addDotMatrixBoard( 0.0, deckYMain(-2.0)+2.32,  -2.0, 0);  // Right inside `deck` view (23-28.jpg!)
+    addDotMatrixBoard( 0.0, deckYMain(-2.0)+2.32,  -2.0, 0);
     addDotMatrixBoard(-22.0,spanByRef["7T"][1]+(spanByRef["7T"][4]-spanByRef["7T"][1])*0.5+2.30,-61.0,0.56);
     addDotMatrixBoard(-5.3, spanByRef["12E"][1]+2.22,-176.0, 0);
     addDotMatrixBoard(-6.9, spanByRef["14E"][1]+2.22,-242.0, 0);
 
-    // Flush column-mounted cream bilingual escalator usage rules plaques on front (+Z) face of stout tiled cylindrical entry piers (03/08.jpg!)
+    // Flush column-mounted cream bilingual escalator usage rules plaques (03/08.jpg!)
     const rulesTex=hk.canvas(256,340,(c,w,h)=>{
       c.fillStyle="#ebeae2";c.fillRect(0,0,w,h);
       c.strokeStyle="#2c4a3a";c.lineWidth=8;c.strokeRect(4,4,w-8,h-8);
@@ -714,52 +842,45 @@ window.mleDetails=(kit,M)=>{
       c.fillStyle="#ffffff";c.textAlign="center";c.textBaseline="middle";
       c.font="700 22px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("自動扶梯使用守則",w/2,26);
       c.font="700 14px system-ui,sans-serif";c.fillText("GUIDELINES FOR USE",w/2,50);
-      c.fillStyle="#222a24";c.textAlign="left";
       for(let i=0;i<6;i++){
-        c.fillStyle=i%2?"#2e5440":"#1a2024";
-        c.fillRect(22,84+i*38,24,24);
+        c.fillStyle=i%2?"#2e5440":"#1a2024";c.fillRect(22,84+i*38,24,24);
         c.fillStyle="#2a3034";c.fillRect(58,88+i*38,w-80,7);c.fillRect(58,100+i*38,w-105,5);
       }
     });
     rulesTex.colorSpace=T.SRGBColorSpace;
     const rulesMat=new T.MeshStandardMaterial({map:rulesTex,roughness:0.46,metalness:0.06});
     for(const [rx,ry,rz,rotY] of [
-      [ 2.24, yQrc+1.22,               107.0,-Math.PI/2], // Flush on 100 QRC east white-tiled parapet (06.jpg!)
-      [-3.60, spanByRef["11E"][1]+1.42,-145.32, 0.0],     // Flush on front (+Z) face of 11E right tiled cylindrical pier (03/08.jpg!)
-      [-6.20, spanByRef["11E"][1]+1.42,-145.32, 0.0],     // Flush on front (+Z) face of 11E left tiled cylindrical pier
-      [-3.80, spanByRef["12E"][1]+1.42,-166.90, 0.0],     // Flush on 12E Staunton St right tiled entry pier
-      [-5.40, spanByRef["14E"][1]+1.42,-232.50, 0.0],     // Flush on 14E Elgin St right tiled entry pier
+      [ 2.24, yQrc+1.22,               107.0,-Math.PI/2],
+      [-3.60, spanByRef["11E"][1]+1.42,-145.32, 0.0],
+      [-6.20, spanByRef["11E"][1]+1.42,-145.32, 0.0],
+      [-3.80, spanByRef["12E"][1]+1.42,-166.90, 0.0],
+      [-5.40, spanByRef["14E"][1]+1.42,-232.50, 0.0],
     ]){
       const m=new T.Mesh(new T.PlaneGeometry(0.48,0.68),rulesMat);
       m.position.set(Lx(rx),ry,Lz(rz));m.rotation.y=rotY;body.add(m);
     }
 
-    // Overhead system title headers (positioned strictly forward of fan ribs & spine beam — ZERO clipping in 29-r3!) & hanging safety signs
+    // Verified overhead system title headers & hanging safety signs (10/29/37!)
     bBox(body,canopyEaves,0.4,yQrc+2.34,110.50,3.88,0.62,0.10);
     signPanel(body,3.8,0.56,0.4,yQrc+2.34,110.58,0,(c,w,h)=>{
-      c.fillStyle="#24384e";c.fillRect(0,0,w,h);
-      c.fillStyle="#c83044";c.fillRect(0,h-14,w,14);
+      c.fillStyle="#24384e";c.fillRect(0,0,w,h);c.fillStyle="#c83044";c.fillRect(0,h-14,w,14);
       c.fillStyle="#f7f6f0";c.textAlign="center";c.textBaseline="middle";
       c.font="700 44px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("中環至半山自動扶手電梯系統",w/2,h*0.36);
       c.font="700 28px system-ui,sans-serif";c.fillText("CENTRAL – MID-LEVELS ESCALATOR · 100QRC",w/2,h*0.72);
     },680,120,0.28,true);
     signPanel(body,3.55,0.52,0.0,yWell+2.54,47.0,0,(c,w,h)=>{
-      c.fillStyle="#24384e";c.fillRect(0,0,w,h);
-      c.fillStyle="#c83044";c.fillRect(0,h-14,w,14);
+      c.fillStyle="#24384e";c.fillRect(0,0,w,h);c.fillStyle="#c83044";c.fillRect(0,h-14,w,14);
       c.fillStyle="#f7f6f0";c.textAlign="center";c.textBaseline="middle";
       c.font="700 44px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("中環至半山自動扶手電梯系統",w/2,h*0.36);
       c.font="700 28px system-ui,sans-serif";c.fillText("CENTRAL – MID-LEVELS ESCALATOR",w/2,h*0.72);
     },640,120,0.26,true);
     const paintSafety=(c,w,h)=>{
-      c.fillStyle="#f2f3f0";c.fillRect(0,0,w,h);
-      c.strokeStyle="#2c3238";c.lineWidth=6;c.strokeRect(4,4,w-8,h-8);
+      c.fillStyle="#f2f3f0";c.fillRect(0,0,w,h);c.strokeStyle="#2c3238";c.lineWidth=6;c.strokeRect(4,4,w-8,h-8);
       c.fillStyle="#182028";c.textAlign="center";c.textBaseline="middle";
       c.font="700 32px system-ui,sans-serif";c.fillText("STEEP GRADIENT · HOLD THE HANDRAIL",w/2,h*0.35);
       c.font="700 38px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("小心斜路 · 緊握扶手",w/2,h*0.72);
     };
-    for(const sz of [76.0, 18.0, -10.5]){
-      signPanel(body,1.55,0.44,0.0,deckYMain(sz)+2.25,sz,0,paintSafety,512,140,0.20,true);
-    }
+    for(const sz of [76.0, 18.0, -10.5]) signPanel(body,1.55,0.44,0.0,deckYMain(sz)+2.25,sz,0,paintSafety,512,140,0.20,true);
     const yHollyMid=(spanByRef["Holly"][1]+spanByRef["Holly"][4])*0.5;
     signPanel(body,1.8,0.62,-19.2,yHollyMid+2.20,-92.4,0.95,(c,w,h)=>{
       c.fillStyle="#9e2a56";c.fillRect(0,0,w,h);c.strokeStyle="#fff";c.lineWidth=3;c.strokeRect(4,4,w-8,h-8);
@@ -776,30 +897,23 @@ window.mleDetails=(kit,M)=>{
     },480,160,0.28,true);
 
     // =======================================================================
-    // 9. MTR FARE SAVER KIOSK (港鐵特惠站) & NEAT ROBINSON RD UNDER-EAVE HANGING BASKETS (18.jpg!)
+    // 9. MTR FARE SAVER KIOSK, FINGERPOSTS & ROBINSON RD HANGING BASKETS
     // =======================================================================
-    const shrubCardGeo=buildShrubCardGeo();
-    const shrubMats=[];
+    const shrubCardGeo=buildShrubCardGeo(), shrubMats=[];
     {
       const yLyndMid=(yLynd0+yLynd1)*0.5;
-      const kx=-4.35,ky=yLyndMid+0.02,kz=-37.15,kry=0.72;
-      const kg=new T.Group();kg.position.set(Lx(kx),ky,Lz(kz));kg.rotation.y=kry;body.add(kg);
-      box(kg,steelSatin,0,0.94,0,0.58,1.88,0.26);
-      box(kg,darkMetal,0,1.72,0.01,0.58,0.34,0.27);
-      box(kg,yellowSafety,-0.30,0.94,0.02,0.05,1.86,0.24);
-      box(kg,yellowSafety, 0.30,0.94,0.02,0.05,1.86,0.24);
+      const kg=new T.Group();kg.position.set(Lx(-4.35),yLyndMid+0.02,Lz(-37.15));kg.rotation.y=0.72;body.add(kg);
+      box(kg,steelSatin,0,0.94,0,0.58,1.88,0.26);box(kg,darkMetal,0,1.72,0.01,0.58,0.34,0.27);
+      box(kg,yellowSafety,-0.30,0.94,0.02,0.05,1.86,0.24);box(kg,yellowSafety,0.30,0.94,0.02,0.05,1.86,0.24);
       box(kg,darkMetal,0,0.72,0.20,0.38,0.28,0.24);
-      const pad=new T.Mesh(new T.BoxGeometry(0.24,0.05,0.18),yellowSafety);
-      pad.position.set(0,0.88,0.22);pad.rotation.x=0.35;kg.add(pad);
+      const pad=new T.Mesh(new T.BoxGeometry(0.24,0.05,0.18),yellowSafety);pad.position.set(0,0.88,0.22);pad.rotation.x=0.35;kg.add(pad);
       signPanel(kg,0.52,1.76,0,0.98,0.165,0,(c,w,h)=>{
-        c.fillStyle="#d8dce0";c.fillRect(0,0,w,h);
-        c.fillStyle="#182a46";c.fillRect(0,0,w,h*0.18);
+        c.fillStyle="#d8dce0";c.fillRect(0,0,w,h);c.fillStyle="#182a46";c.fillRect(0,0,w,h*0.18);
         c.fillStyle="#ffffff";c.textAlign="center";c.textBaseline="middle";
         c.font="700 42px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("港鐵特惠站",w/2,h*0.075);
         c.font="700 28px system-ui,sans-serif";c.fillText("MTR Fare Saver",w/2,h*0.142);
         c.fillStyle="#1e88d8";c.fillRect(24,h*0.23,w-48,h*0.26);
-        c.fillStyle="#ffffff";
-        c.font="700 54px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("拍一拍",w/2,h*0.32);
+        c.fillStyle="#ffffff";c.font="700 54px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("拍一拍",w/2,h*0.32);
         c.font="700 48px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("即慳 $2",w/2,h*0.42);
         c.fillStyle="#ffffff";c.fillRect(24,h*0.54,w-48,h*0.20);
         c.fillStyle="#222";c.font="600 20px system-ui,sans-serif";c.fillText("Tap Adult Octopus Card",w/2,h*0.60);
@@ -819,10 +933,7 @@ window.mleDetails=(kit,M)=>{
       bCyl(body,steelSatin,-7.9,yLyndMid+2.54,-39.9,-7.9,yLyndMid+3.05,-39.9,0.018,6);
       bCyl(body,steelSatin,-7.3,yLyndMid+2.54,-40.5,-7.3,yLyndMid+3.05,-40.5,0.018,6);
     }
-
-    // Neat small terracotta hanging baskets tucked cleanly UNDER Robinson Rd bridge eaves (ZERO baskets on Lyndhurst; ZERO piercing of concrete bridge wall! 18.jpg!)
-    const terraPot=kit.mat(0x9a5436,.84,.02);
-    hk.weathered(terraPot,0.4,1.2);
+    const terraPot=kit.mat(0x9a5436,.84,.02);hk.weathered(terraPot,0.4,1.2);
     {
       const rS=spanByRef["RobS"];
       for(const t of [0.18,0.38,0.58,0.78]){
@@ -835,140 +946,58 @@ window.mleDetails=(kit,M)=>{
         }
       }
     }
-    // Lyndhurst Terrace magenta pedestrian fingerpost
-    {
-      const fx=-0.8,fy=gY(-32.0)+0.14,fz=-32.0;
+    // Pedestrian magenta/blue fingerposts at Lyndhurst & Elgin/Shelley Church corner (41_shelley_church_2025_01.jpg!)
+    const magenta=kit.mat(0xb21e5a,.52,.06);
+    for(const [fx,fz,rot,l1,l2,l3] of [
+      [-0.8,-32.0,0.25,"← 大館 (中區警署建築群)","Tai Kwun","← 荷南美食區  SoHo"],
+      [-9.2,-225.4,0.05,"← 孫中山紀念館","Dr Sun Yat-sen Museum","← 荷李活道  Hollywood Rd"],
+    ]){
+      const fy=gY(fz)+0.14;
       bCyl(body,darkMetal,fx,fy,fz,fx,fy+3.15,fz,0.055,10);
-      const magenta=kit.mat(0xb21e5a,.52,.06);
       bBox(body,magenta,fx,fy+2.95,fz,0.28,0.48,0.28);
-      signPanel(body,1.18,0.24,fx+0.42,fy+2.58,fz+0.02,0.25,(c,w,h)=>{
+      signPanel(body,1.18,0.24,fx+0.42,fy+2.58,fz+0.02,rot,(c,w,h)=>{
         c.fillStyle="#b21e5a";c.fillRect(0,0,w,h);c.fillStyle="#ffffff";c.textAlign="left";c.textBaseline="middle";
-        c.font="700 30px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("← 大館 (中區警署建築群)",16,h*0.36);
-        c.font="600 22px system-ui,sans-serif";c.fillText("Tai Kwun",46,h*0.74);
+        c.font="700 28px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText(l1,16,h*0.36);
+        c.font="600 20px system-ui,sans-serif";c.fillText(l2,46,h*0.74);
       },420,96,0.22,true);
-      signPanel(body,1.10,0.24,fx+0.38,fy+2.26,fz+0.02,0.25,(c,w,h)=>{
-        c.fillStyle="#b21e5a";c.fillRect(0,0,w,h);c.fillStyle="#ffffff";c.textAlign="left";c.textBaseline="middle";
-        c.font="700 32px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("← 荷南美食區  SoHo",18,h*0.52);
+      signPanel(body,1.10,0.24,fx+0.38,fy+2.26,fz+0.02,rot,(c,w,h)=>{
+        c.fillStyle="#18529a";c.fillRect(0,0,w,h);c.fillStyle="#ffffff";c.textAlign="left";c.textBaseline="middle";
+        c.font="700 30px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText(l3,18,h*0.52);
       },420,96,0.22,true);
     }
 
     // =======================================================================
-    // 10. VERIFIED PERMANENT HK SHOP, HERITAGE & PROJECTING STREET SIGNS
+    // 10. PHOTO-VERIFIED SHOPS & ARCHITECTURAL FEATURES + BLANK SIGNS (ZERO INVENTED NAMES!)
     // =======================================================================
-    // 100 QRC cyan architectural signage mounted cleanly on stepped stone arcade lower fascia (04.jpg!) & upper fascia (ZERO bridge burial!)
+    // 100 QRC (04/06/29.jpg)
     const paint100Qrc=(c,w,h)=>{
       c.fillStyle="#1c252e";c.fillRect(0,0,w,h);c.fillStyle="#52b8d8";c.textAlign="center";c.textBaseline="middle";
       c.font="900 84px system-ui,sans-serif";c.fillText("100QRC",w/2,h*0.52);
     };
     signPanel(body,4.6,0.92,-8.06,gY(96.0)+8.55,100.0,Math.PI/2,paint100Qrc,420,108,0.42);
     signPanel(body,3.2,0.72,-8.08,gY(96.0)+3.25,94.8,Math.PI/2,paint100Qrc,380,96,0.42);
-    signPanel(body,4.8,1.10,-6.05,gY(67.0)+4.05,67.0,Math.PI/2,(c,w,h)=>{
-      c.fillStyle="#5e2418";c.fillRect(0,0,w,h);c.strokeStyle="#d6ad52";c.lineWidth=6;c.strokeRect(6,6,w-12,h-12);
-      c.fillStyle="#e6be58";c.textAlign="center";c.textBaseline="middle";
-      c.font="700 72px 'Noto Serif TC','Songti TC',serif";c.fillText("行 藥 堂 回 春",w/2,h*0.42);
-      c.font="italic 600 24px Georgia,serif";c.fillText("Good Spring Company Limited",w/2,h*0.80);
-    },512,130,0.26);
 
-    // Classic projecting HK vertical & horizontal shop signs along Cochrane St & SoHo Shelley St (04/05/11/13/14.jpg!)
-    addProjectingSign(-6.2,gY(65.0)+7.8, 65.0, 1,0.95,2.45,"#1a3828","#d8b254","#f5e4a8","春回堂涼茶","HERBAL TEA",true);
-    addProjectingSign( 5.8,gY(62.0)+6.8, 62.0,-1,1.65,0.88,"#b82428","#f6e8c8","#ffffff","茶餐廳","CAFE",false);
-    addProjectingSign( 5.8,gY(57.5)+6.2, 57.5,-1,1.75,0.88,"#d43228","#ffffff","#fff4d4","優の良品","SNACKS",false);
-    addProjectingSign(-9.5,gY(14.0)+6.4, 14.0, 1,1.85,0.92,"#a81e24","#f2d282","#fff4d4","年華時裝","LINVA TAILOR",false);
-    addProjectingSign(-9.4,gY(9.2)+8.2,   9.2, 1,0.90,2.30,"#1c3e5e","#d6c494","#f4f2ec","中環茶室","TEA HOUSE",true);
-    addProjectingSign(-7.9,gY(-9.0)+6.6, -9.0, 1,1.65,0.86,"#1b5c3e","#e8d89c","#ffffff","洋服裁縫","TAILOR",false);
-    addProjectingSign( 4.9,gY(-16.5)+7.2,-16.5,-1,0.88,2.20,"#6c2230","#e8c87a","#fff0d0","舊城畫廊","GALLERY",true);
-    addProjectingSign(-8.2,gY(-51.5)+6.4,-51.5,-1,1.55,0.86,"#c82428","#f8e8c8","#ffffff","美心 MX","MAXIM'S MX",false);
-    addProjectingSign(-10.0,gY(-136.0)+6.5,-136.0, 1,1.55,0.82,"#223c52","#e0c688","#f8f4e8","蘇豪餐室","SOHO BISTRO",false);
-    addProjectingSign(  0.6,gY(-154.0)+6.0,-154.0,-1,0.84,2.10,"#8c2428","#f2d488","#ffffff","利豐瓷藝","ANTIQUES",true);
-    addProjectingSign(-10.0,gY(-155.5)+6.2,-155.5, 1,1.55,0.82,"#6a2834","#f0d494","#ffffff","荷南酒廊","SOHO BAR",false);
-    addProjectingSign(-10.2,gY(-185.0)+6.8,-185.0, 1,1.60,0.84,"#245642","#e6d696","#ffffff","藝苑咖啡","CAFE & BAR",false);
-    addProjectingSign(  0.2,gY(-192.0)+6.4,-192.0,-1,0.86,2.15,"#283044","#d8a852","#f6e6b8","荷南小館","DINING",true);
-    addProjectingSign(-9.8, gY(-220.0)+9.0,-220.0, 1,0.92,2.40,"#f2efe8","#8c2428","#9e1e24","潮人生命堂","CHURCH",true);
-    addProjectingSign(-11.5,gY(-248.0)+7.0,-248.0, 1,1.55,0.84,"#5c2848","#f0d088","#fff6de","半山書店","BOOKSHOP",false);
-
-    // SER WONG FUN RESTAURANT 蛇王芬飯店 (30 Cochrane St)
+    // Good Spring Company 春回堂藥行 (33_cochrane_2025_02.jpg: teal-silver shutter + transom grille + UNOBSTRUCTED gold sign + high dark canopy ABOVE sign!)
     {
-      const y0=gY(4.8);
-      signPanel(body,4.15,3.25,-9.06,y0+1.82,4.8,Math.PI/2,(c,w,h)=>{
-        c.fillStyle="#2e1e12";c.fillRect(0,0,w,h);
-        const grd=c.createLinearGradient(0,0,0,h);
-        grd.addColorStop(0,"#5a3b20");grd.addColorStop(0.5,"#c88a42");grd.addColorStop(1,"#3a2414");
-        c.fillStyle=grd;c.fillRect(24,24,w-48,h-48);
-        c.fillStyle="#2a190e";
-        c.fillRect(0,0,w,26);c.fillRect(0,h-26,w,26);c.fillRect(0,0,26,h);c.fillRect(w-26,0,26,h);
-        c.fillRect(w*0.36,0,18,h);c.fillRect(w*0.72,0,18,h);c.fillRect(0,h*0.56,w,16);
-        c.fillStyle="#ffe49e";
-        for(const lx of [0.18,0.54,0.86]){c.beginPath();c.arc(w*lx,h*0.20,16,0,Math.PI*2);c.fill();}
-        c.fillStyle="#f4ead0";
-        for(let i=0;i<5;i++){c.fillRect(w*0.40+i*28,h*0.62,22,42);c.fillRect(w*0.75+i*22,h*0.62,18,40);}
-      },512,384,0.44);
-      signPanel(body,4.35,0.88,-8.88,y0+3.55,4.8,Math.PI/2,(c,w,h)=>{
-        c.fillStyle="#24150d";c.fillRect(0,0,w,h);c.strokeStyle="#c99e42";c.lineWidth=6;c.strokeRect(8,8,w-16,h-16);
-        c.fillStyle="#e2ba52";c.textAlign="center";c.textBaseline="middle";
-        c.font="700 84px 'Noto Serif TC','Songti TC',serif";c.fillText("店 飯 芬 王 蛇",w/2,h*0.52);
-      },640,140,0.28);
-      for(const lz of [3.2,4.0,4.8,5.6,6.4]){
-        const lan=new T.Mesh(new T.SphereGeometry(0.16,8,6),lanternGlow);
-        lan.scale.set(1,1.15,1);lan.position.set(Lx(-8.60),y0+2.92,Lz(lz));body.add(lan);
-      }
-      const sx=-7.45,sy=y0+5.75,sz=5.2;
-      bBox(body,steelSatin,-8.35,sy+0.88,sz,1.8,0.04,0.04);
-      bBox(body,steelSatin,-8.35,sy-0.88,sz,1.8,0.04,0.04);
-      bBox(body,whiteTile,sx,sy,sz,2.05,1.82,0.14);
-      const paintSWF=(c,w,h)=>{
-        c.fillStyle="#f4f6f2";c.fillRect(0,0,w,h);c.strokeStyle="#1d6e42";c.lineWidth=14;c.strokeRect(10,10,w-20,h-20);
-        c.textAlign="center";c.textBaseline="middle";
-        c.fillStyle="#c82026";c.font="700 104px 'Noto Serif TC','PingFang HK',serif";c.fillText("蛇王芬",w/2,h*0.30);
-        c.fillStyle="#18663a";c.font="700 66px 'Noto Serif TC','PingFang HK',serif";c.fillText("蛇羹專家",w/2,h*0.62);
-        c.fillStyle="#1d442e";c.font="700 36px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("燉品靚湯  晚飯小菜",w/2,h*0.84);
-      };
-      signPanel(body,2.02,1.78,sx,sy,sz+0.085,0,paintSWF,384,340,0.34);
-      signPanel(body,2.02,1.78,sx,sy,sz-0.085,Math.PI,paintSWF,384,340,0.34);
+      const yG=gY(66.5);
+      bBox(body,fac.shutterTeal,-5.96,yG+1.35,66.6,0.12,2.40,5.60);
+      for(let gz=64.0;gz<=69.2;gz+=0.38) bBox(body,darkMetal,-5.94,yG+3.02,gz,0.06,0.88,0.035);
+      bBox(body,darkMetal,-5.94,yG+2.62,66.6,0.08,0.06,5.60);
+      bBox(body,darkMetal,-5.94,yG+3.44,66.6,0.08,0.06,5.60);
+      signPanel(body,5.4,1.02,-5.42,yG+4.18,66.6,Math.PI/2,(c,w,h)=>{
+        c.fillStyle="#5a2016";c.fillRect(0,0,w,h);c.strokeStyle="#d6ad52";c.lineWidth=6;c.strokeRect(6,6,w-12,h-12);
+        c.fillStyle="#e6be58";c.textAlign="center";c.textBaseline="middle";
+        c.font="700 72px 'Noto Serif TC','Songti TC',serif";c.fillText("行 藥 堂 回 春",w/2,h*0.40);
+        c.font="italic 600 24px Georgia,serif";c.fillText("Good Spring Company Limited",w/2,h*0.80);
+      },512,130,0.26);
+      // High sloped dark-plum canopy positioned strictly ABOVE the signboard (matching 33_cochrane_2025_02.jpg!)
+      spanBox(body,awningRed,-6.18,yG+4.98,66.6,-4.92,yG+4.78,66.6,5.9,0.08);
+      // Adjacent small shop #54-62: half-pulled silver corrugated roller shutter + blank dark fascia
+      bBox(body,fac.shutterSilver,-5.96,yG+2.20,58.6,0.10,1.50,4.80);
+      addBlankFascia(5.4,0.82,-5.82,yG+4.05,58.6,Math.PI/2,"#2a323c","#b8a068");
     }
 
-    // 18 COCHRANE ST (Alice PIZZA + Fox Optical + Kam Bong) & ZEROONE & JADE CENTRE
-    {
-      const y0=gY(49.5);
-      const paintAlice=(c,w,h)=>{
-        c.fillStyle="#a87948";c.fillRect(0,0,w,h);c.fillStyle="#8a5e32";for(let x=0;x<w;x+=14)c.fillRect(x,0,4,h);
-        c.fillStyle="#ffffff";c.textAlign="center";c.textBaseline="middle";
-        c.font="italic 700 64px Georgia,serif";c.fillText("Alice  PIZZA",w*0.42,h*0.52);
-        c.font="700 30px system-ui,sans-serif";c.fillText("ROME 1989",w*0.84,h*0.54);
-      };
-      signPanel(body,4.75,0.88,-11.0,y0+3.95,47.24,Math.PI,paintAlice,512,110,0.30);
-      signPanel(body,4.75,0.88,-8.44,y0+3.95,50.1,Math.PI/2,paintAlice,512,110,0.30);
-      signPanel(body,0.72,0.72,-8.43,y0+5.35,47.8,Math.PI/2,(c,w,h)=>{
-        c.fillStyle="#669462";c.fillRect(0,0,w,h);c.fillStyle="#f2d67c";c.textAlign="center";c.textBaseline="middle";
-        c.font="700 64px system-ui,sans-serif";c.fillText("18",w/2,h/2);
-      },128,128,0.12);
-      signPanel(body,3.15,0.88,-15.2,y0+3.65,47.24,Math.PI,(c,w,h)=>{
-        c.fillStyle="#16181c";c.fillRect(0,0,w,h);c.fillStyle="#f4f4f0";c.textAlign="center";c.textBaseline="middle";
-        c.font="700 44px 'Noto Serif TC','PingFang HK',serif";c.fillText("霍 士 眼 鏡",w/2,h*0.36);
-        c.font="600 22px system-ui,sans-serif";c.fillText("FOX OPTICAL CO., LTD.",w/2,h*0.74);
-      },420,120,0.24);
-      signPanel(body,2.65,0.88,-18.35,y0+3.65,47.24,Math.PI,(c,w,h)=>{
-        c.fillStyle="#18362a";c.fillRect(0,0,w,h);c.fillStyle="#e2ca88";c.textAlign="center";c.textBaseline="middle";
-        c.font="700 44px 'Noto Serif TC','PingFang HK',serif";c.fillText("錦 邦 珠 寶",w/2,h*0.42);
-        c.font="600 18px system-ui,sans-serif";c.fillText("KAM BONG JEWELLERY",w/2,h*0.78);
-      },380,120,0.20);
-      const y83=gY(51.0);
-      signPanel(body,3.2,0.72,9.8,y83+4.05,48.64,Math.PI,(c,w,h)=>{
-        c.fillStyle="#e6e4de";c.fillRect(0,0,w,h);c.fillStyle="#1a1d20";c.textAlign="center";c.textBaseline="middle";
-        c.font="700 56px system-ui,sans-serif";c.fillText("ZEROONE",w/2,h*0.52);
-      },384,96,0.22);
-      const yJ=gY(27.5);
-      signPanel(body,3.8,0.74,-11.54,yJ+4.65,27.2,Math.PI/2,(c,w,h)=>{
-        c.fillStyle="#24282e";c.fillRect(0,0,w,h);c.fillStyle="#e8e6e0";c.textAlign="center";c.textBaseline="middle";
-        c.font="700 42px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("翡 翠 中 心",w/2,h*0.38);
-        c.font="600 22px system-ui,sans-serif";c.fillText("JADE CENTRE · 98 WELLINGTON ST",w/2,h*0.76);
-      },480,110,0.22);
-      signPanel(body,4.8,0.82,-18.2,yJ+4.25,35.96,0,(c,w,h)=>{
-        c.fillStyle="#8a1e24";c.fillRect(0,0,w,h);c.fillStyle="#f8df8a";c.textAlign="center";c.textBaseline="middle";
-        c.font="700 48px 'Noto Serif TC','PingFang HK',serif";c.fillText("沾 仔 記  TSIM CHAI KEE",w/2,h*0.52);
-      },512,96,0.30);
-    }
-
-    // LUSH, 7-ELEVEN, SWATOW CHURCH, JAMIA MOSQUE, LINLEE, ONE DIM SUM, THE MOOD, NATURES VILLAGE
+    // Cochrane Bldg 閣麟大廈 — 7-Eleven orange corner + King's Tailor + small shop (33_cochrane_2025_02.jpg!)
     const paint711=(c,w,h)=>{
       c.fillStyle="#ffffff";c.fillRect(0,0,w,h);
       c.fillStyle="#f07820";c.fillRect(0,0,w,h*0.26);
@@ -988,6 +1017,110 @@ window.mleDetails=(kit,M)=>{
       c.fillStyle="#505860";c.fillRect(w*0.33,0,10,h);c.fillRect(w*0.66,0,10,h);
     };
     {
+      const yC=gY(64.0);
+      bBox(body,fac.orangeShop,5.68,yC+2.10,70.9,0.22,4.0,0.85); // 7-Eleven signature orange side wall (33!)
+      signPanel(body,5.6,0.88,5.64,yC+3.95,68.0,-Math.PI/2,paint711,420,96,0.48);
+      signPanel(body,4.8,0.86,5.64,yC+3.95,62.3,-Math.PI/2,(c,w,h)=>{
+        c.fillStyle="#1c2228";c.fillRect(0,0,w,h);c.strokeStyle="#c9a24c";c.lineWidth=6;c.strokeRect(6,6,w-12,h-12);
+        c.fillStyle="#f0d484";c.textAlign="center";c.textBaseline="middle";
+        c.font="italic 700 52px Georgia,serif";c.fillText("King's Tailor",w/2,h*0.52);
+      },420,96,0.26);
+      addBlankFascia(4.8,0.82,5.64,yC+3.95,56.8,-Math.PI/2,"#224a38","#e2d4a8");
+      signPanel(body,2.8,0.72,5.66,yC+6.20,67.5,-Math.PI/2,(c,w,h)=>{
+        c.fillStyle="#ece8de";c.fillRect(0,0,w,h);c.fillStyle="#24282e";c.textAlign="center";c.textBaseline="middle";
+        c.font="700 54px 'Noto Serif TC','PingFang HK',serif";c.fillText("閣 麟 大 廈",w/2,h*0.52);
+      },320,96,0.16);
+      // Wings Bldg blank individual shop fascias (ZERO invented names)
+      const yW=gY(98.0);
+      addBlankFascia(5.8,0.82,9.02,yW+4.10,88.2,-Math.PI/2,"#283a34","#d4c496");
+      addBlankFascia(5.8,0.82,9.02,yW+4.10,95.1,-Math.PI/2,"#682428","#e8d298");
+      addBlankFascia(5.6,0.82,9.02,yW+4.10,101.8,-Math.PI/2,"#2c3038","#c8ccd0");
+    }
+
+    // 18 Cochrane St (Alice PIZZA verified 36_cochrane_2024_07.jpg) & Jade Centre (翡翠中心, Silk., Tommy Yummy verified 36!)
+    {
+      const y0=gY(49.5);
+      const paintAlice=(c,w,h)=>{
+        c.fillStyle="#a87948";c.fillRect(0,0,w,h);c.fillStyle="#8a5e32";for(let x=0;x<w;x+=14)c.fillRect(x,0,4,h);
+        c.fillStyle="#ffffff";c.textAlign="center";c.textBaseline="middle";
+        c.font="italic 700 66px Georgia,serif";c.fillText("Alice  PIZZA",w/2,h*0.52);
+      };
+      signPanel(body,4.75,0.88,-11.0,y0+3.95,47.24,Math.PI,paintAlice,440,110,0.30);
+      signPanel(body,4.75,0.88,-8.44,y0+3.95,50.1,Math.PI/2,paintAlice,440,110,0.30);
+      signPanel(body,0.72,0.72,-8.43,y0+5.35,47.8,Math.PI/2,(c,w,h)=>{
+        c.fillStyle="#669462";c.fillRect(0,0,w,h);c.fillStyle="#f2d67c";c.textAlign="center";c.textBaseline="middle";
+        c.font="700 64px system-ui,sans-serif";c.fillText("18",w/2,h/2);
+      },128,128,0.12);
+      // Blank shop fascias for adjacent Wellington shops (NO invented names)
+      addBlankFascia(3.15,0.84,-15.2,y0+3.65,47.24,Math.PI,"#1e2228","#c8ccd0");
+      addBlankFascia(2.65,0.84,-18.35,y0+3.65,47.24,Math.PI,"#1a382c","#d8c284");
+      addBlankFascia(3.2,0.72,9.8,gY(51.0)+4.05,48.64,Math.PI,"#dedcd4","#262a30");
+
+      const yJ=gY(27.5);
+      // Jade Centre stepped granite wall beside lobby arch (36_cochrane_2024_07.jpg!)
+      bBox(body,kerbGranite,-11.35,yJ+0.90,24.8,0.72,1.80,1.4);
+      signPanel(body,4.1,0.76,-11.00,yJ+4.68,27.8,Math.PI/2,(c,w,h)=>{
+        c.fillStyle="#24282e";c.fillRect(0,0,w,h);c.fillStyle="#e8e6e0";c.textAlign="center";c.textBaseline="middle";
+        c.font="700 44px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("翡 翠 中 心",w/2,h*0.38);
+        c.font="600 24px system-ui,sans-serif";c.fillText("JADE CENTRE",w/2,h*0.76);
+      },420,110,0.24);
+      // Verified 2024-09 ground shops at Jade Centre: Silk. & Tommy Yummy cleanly proud & centered (ZERO arch/frame clipping!)
+      signPanel(body,4.4,0.84,-11.00,yJ+4.42,32.6,Math.PI/2,(c,w,h)=>{
+        c.fillStyle="#e8e2d4";c.fillRect(0,0,w,h);c.fillStyle="#284c44";c.textAlign="center";c.textBaseline="middle";
+        c.font="italic 700 72px Georgia,serif";c.fillText("Silk.",w/2,h*0.54);
+      },320,96,0.28);
+      signPanel(body,5.0,0.84,-11.00,yJ+4.42,22.4,Math.PI/2,(c,w,h)=>{
+        c.fillStyle="#3a281c";c.fillRect(0,0,w,h);c.fillStyle="#f4d68c";c.textAlign="center";c.textBaseline="middle";
+        c.font="700 50px system-ui,sans-serif";c.fillText("Tommy Yummy",w/2,h*0.54);
+      },420,96,0.28);
+      addBlankFascia(4.8,0.82,-18.2,yJ+4.25,35.96,0,"#7e2024","#e8c876");
+    }
+
+    // SER WONG FUN 蛇王芬飯店 (35_cochrane_2024_05.jpg & 2018 photo — ONLY verified text!)
+    {
+      const y0=gY(4.8);
+      signPanel(body,4.15,3.25,-9.06,y0+1.82,4.8,Math.PI/2,(c,w,h)=>{
+        c.fillStyle="#2e1e12";c.fillRect(0,0,w,h);
+        const grd=c.createLinearGradient(0,0,0,h);
+        grd.addColorStop(0,"#5a3b20");grd.addColorStop(0.5,"#c88a42");grd.addColorStop(1,"#3a2414");
+        c.fillStyle=grd;c.fillRect(24,24,w-48,h-48);
+        c.fillStyle="#2a190e";
+        c.fillRect(0,0,w,26);c.fillRect(0,h-26,w,26);c.fillRect(0,0,26,h);c.fillRect(w-26,0,26,h);
+        c.fillRect(w*0.36,0,18,h);c.fillRect(w*0.72,0,18,h);c.fillRect(0,h*0.56,w,16);
+        c.fillStyle="#ffe49e";
+        for(const lx of [0.18,0.54,0.86]){c.beginPath();c.arc(w*lx,h*0.20,16,0,Math.PI*2);c.fill();}
+      },512,384,0.44);
+      signPanel(body,4.35,0.88,-8.88,y0+3.55,4.8,Math.PI/2,(c,w,h)=>{
+        c.fillStyle="#24150d";c.fillRect(0,0,w,h);c.strokeStyle="#c99e42";c.lineWidth=6;c.strokeRect(8,8,w-16,h-16);
+        c.fillStyle="#e2ba52";c.textAlign="center";c.textBaseline="middle";
+        c.font="700 84px 'Noto Serif TC','Songti TC',serif";c.fillText("店 飯 芬 王 蛇",w/2,h*0.52);
+      },640,140,0.28);
+      for(const lz of [3.2,4.0,4.8,5.6,6.4]){
+        const lan=new T.Mesh(new T.SphereGeometry(0.16,8,6),lanternGlow);
+        lan.scale.set(1,1.15,1);lan.position.set(Lx(-8.60),y0+2.92,Lz(lz));body.add(lan);
+      }
+      const sx=-7.45,sy=y0+5.75,sz=5.2;
+      bBox(body,steelSatin,-8.35,sy+0.88,sz,1.8,0.04,0.04);
+      bBox(body,steelSatin,-8.35,sy-0.88,sz,1.8,0.04,0.04);
+      bBox(body,whiteTile,sx,sy,sz,2.05,1.82,0.14);
+      const paintSWF=(c,w,h)=>{
+        c.fillStyle="#f4f6f2";c.fillRect(0,0,w,h);c.strokeStyle="#1d6e42";c.lineWidth=14;c.strokeRect(10,10,w-20,h-20);
+        c.textAlign="center";c.textBaseline="middle";
+        c.fillStyle="#c82026";c.font="700 104px 'Noto Serif TC','PingFang HK',serif";c.fillText("蛇王芬",w/2,h*0.38);
+        c.fillStyle="#18663a";c.font="700 42px system-ui,sans-serif";c.fillText("SER WONG FUN",w/2,h*0.76);
+      };
+      signPanel(body,2.02,1.78,sx,sy,sz+0.085,0,paintSWF,384,340,0.34);
+      signPanel(body,2.02,1.78,sx,sy,sz-0.085,Math.PI,paintSWF,384,340,0.34);
+      // Corrugated dark shutter & blank fascias on neighbouring Cochrane walk-ups (#26, #28, #36, #38)
+      bBox(body,fac.shutterSilver,-9.16,gY(9.6)+1.70,9.6,0.10,3.10,3.60);
+      addBlankFascia(3.8,0.78,-9.12,gY(14.2)+3.90,14.2,Math.PI/2,"#2e221a","#d4a852");
+      addBlankFascia(3.8,0.78,-9.02,gY(9.6)+3.90,9.6,Math.PI/2,"#222c38","#c8d0d8");
+      addBlankFascia(4.4,0.78,-7.52,gY(-9.0)+3.90,-9.0,Math.PI/2,"#244638","#dce2c8");
+      addBlankFascia(4.2,0.78,-7.32,gY(-14.2)+3.90,-14.2,Math.PI/2,"#5a2024","#e8cc88");
+    }
+
+    // LUSH / LUSH SPA, Cheung Hing 7-Eleven, LINLEE (42_lyndhurst_2025_02.jpg!)
+    {
       const y0=gY(-21.0);
       const paintLush=(c,w,h)=>{c.fillStyle="#1d2024";c.fillRect(0,0,w,h);c.fillStyle="#fff";c.textAlign="center";c.textBaseline="middle";c.font="800 84px system-ui,sans-serif";c.fillText("L U S H",w/2,h*0.52);};
       signPanel(body,4.6,1.05,-6.82,y0+4.55,-21.0,Math.PI/2,paintLush,420,110,0.40);
@@ -996,38 +1129,14 @@ window.mleDetails=(kit,M)=>{
       const paintSpa=(c,w,h)=>{c.fillStyle="#181b1f";c.fillRect(0,0,w,h);c.fillStyle="#fff";c.textAlign="center";c.textBaseline="middle";c.font="800 54px system-ui,sans-serif";c.fillText("LUSH",w/2,h*0.36);c.font="700 44px system-ui,sans-serif";c.fillText("SPA",w/2,h*0.72);};
       signPanel(body,1.30,1.20,-6.25,y0+7.8,-24.47,0,paintSpa,256,240,0.36);
       signPanel(body,1.30,1.20,-6.25,y0+7.8,-24.73,Math.PI,paintSpa,256,240,0.36);
-    }
-    {
+
       const y7=gY(-21.5);
       signPanel(body,7.6,0.92,4.72,y7+4.04,-25.6,-Math.PI/2,paint711,512,96,0.52);
       signPanel(body,5.2,0.92,8.35,y7+4.04,-30.56,Math.PI,paint711,420,96,0.52);
       signPanel(body,7.8,3.2,4.80,y7+1.82,-25.6,-Math.PI/2,paint711Int,512,280,0.56);
-      const y7s=gY(64.0);
-      signPanel(body,5.6,0.88,5.64,y7s+3.95,64.0,-Math.PI/2,paint711,420,96,0.50);
-      const y7e=gY(-218.0);
-      signPanel(body,8.8,0.92,4.2,y7e+3.95,-225.72,Math.PI,paint711,512,96,0.54);
-      signPanel(body,8.4,3.1,4.2,y7e+1.80,-225.65,Math.PI,paint711Int,512,280,0.54);
-      signPanel(body,2.8,0.68,7.4,y7e+5.25,-225.66,Math.PI,(c,w,h)=>{
-        c.fillStyle="#eeeae3";c.fillRect(0,0,w,h);c.fillStyle="#181c22";c.textAlign="center";c.textBaseline="middle";
-        c.font="700 68px system-ui,sans-serif";c.fillText("urban:",w/2,h*0.52);
-      },256,84,0.16);
-      signPanel(body,5.2,0.86,-9.66,y7e+4.8,-218.0,Math.PI/2,(c,w,h)=>{
-        c.fillStyle="#b87e74";c.fillRect(0,0,w,h);c.strokeStyle="#eeeae3";c.lineWidth=4;c.strokeRect(4,4,w-8,h-8);
-        c.fillStyle="#fff";c.textAlign="center";c.textBaseline="middle";
-        c.font="700 42px 'Noto Serif TC','PingFang HK',sans-serif";c.fillText("基督教香港潮人生命堂",w/2,h*0.38);
-        c.font="600 22px system-ui,sans-serif";c.fillText("HONG KONG SWATOW CHRISTIAN CHURCH",w/2,h*0.76);
-      },560,112,0.22);
-      const yM=gY(-370.0);
-      signPanel(body,4.6,0.84,-7.35,yM+4.4,-370.5,Math.PI/2,(c,w,h)=>{
-        c.fillStyle="#245c46";c.fillRect(0,0,w,h);c.strokeStyle="#e0c268";c.lineWidth=5;c.strokeRect(6,6,w-12,h-12);
-        c.fillStyle="#f4e6b4";c.textAlign="center";c.textBaseline="middle";
-        c.font="700 40px 'Noto Serif TC','PingFang HK',sans-serif";c.fillText("回 教 清 真 禮 拜 總 堂",w/2,h*0.38);
-        c.font="700 24px Georgia,serif";c.fillText("JAMIA MOSQUE · EST. 1890",w/2,h*0.76);
-      },512,112,0.24);
-    }
-    {
+
       const yL=gY(-41.0);
-      for(let s=0;s<9;s++) bBox(body,darkMetal,2.48,yL+0.35+s*0.29,-42.5,0.03,0.04,2.44);
+      bBox(body,fac.shutterSilver,2.46,yL+1.55,-42.5,0.08,2.68,2.48); // Silver roller shutter (42!)
       const duckYel=kit.mat(0xf5c828,.42,.04), duckOrng=kit.mat(0xe86c20,.45,.04);
       const duckS=new T.Mesh(new T.SphereGeometry(0.54,10,8),duckYel);duckS.position.set(Lx(5.4),yL+1.95,Lz(-39.68));body.add(duckS);
       const duckH=new T.Mesh(new T.SphereGeometry(0.36,10,8),duckYel);duckH.position.set(Lx(5.4),yL+2.58,Lz(-39.65));body.add(duckH);
@@ -1039,72 +1148,295 @@ window.mleDetails=(kit,M)=>{
       };
       signPanel(body,5.2,1.25,5.4,yL+3.85,-39.68,0,paintLinlee,420,128,0.44);
       signPanel(body,5.2,1.25,2.48,yL+3.85,-42.5,-Math.PI/2,paintLinlee,420,128,0.44);
-      signPanel(body,7.4,0.95,13.0,yL+4.05,-40.02,0,(c,w,h)=>{
-        c.fillStyle="#dcd6c8";c.fillRect(0,0,w,h);c.fillStyle="#fff";c.textAlign="center";c.textBaseline="middle";
-        c.shadowColor="#ffb850";c.shadowBlur=10;c.font="700 54px system-ui,sans-serif";c.fillText("ONE DIM SUM  一點心",w/2,h*0.52);
-      },640,104,0.54);
-      const yM=gY(-44.0);
-      const g=new T.Group();g.position.set(Lx(-24.2),0,Lz(-45.2));g.rotation.y=-0.58;body.add(g);
-      signPanel(g,2.3,0.42,-4.55,yM+3.65,6.84,0,(c,w,h)=>{
-        c.fillStyle="#eeeae3";c.fillRect(0,0,w,h);c.fillStyle="#22262c";c.textAlign="center";c.textBaseline="middle";
-        c.font="700 44px system-ui,sans-serif";c.fillText("THE MOOD",w/2,h*0.52);
-      },320,72,0.22,false,true);
-      const y36=gY(-37.0);
+      // Blank modern fascias on Lyndhurst Bldg & 34-36 Lyndhurst (ZERO invented text)
+      addBlankFascia(7.4,0.92,13.0,yL+4.05,-40.02,0,"#d6d0c2","#524c44");
       const g2=new T.Group();g2.position.set(Lx(-30.4),0,Lz(-37.8));g2.rotation.y=-0.58;body.add(g2);
-      signPanel(g2,5.4,0.72,0,y36+3.85,5.12,0,(c,w,h)=>{
-        c.fillStyle="#f4f2ec";c.fillRect(0,0,w,h);c.fillStyle="#28683e";c.textAlign="center";c.textBaseline="middle";
-        c.font="700 42px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("樂 健 坊  Natures Village",w/2,h*0.52);
-      },480,84,0.26,false,true);
+      signPanel(g2,5.4,0.72,0,gY(-37.0)+3.85,5.12,0,(c,w,h)=>{c.fillStyle="#ebe8e0";c.fillRect(0,0,w,h);c.fillStyle="#2e6844";c.fillRect(0,h-16,w,16);},256,64,0.20,false,true);
     }
 
-    // Cultural poster frames mid-bay along Cochrane St
+    // HERO SEGMENT B: SOHO SHELLEY ST, ELGIN ST & CAINE RD VERIFIED SHOPS + BREEZE-BLOCK TONG LAU (30/31/32/38/39/40/41/43!)
+    {
+      const y7e=gY(-218.0);
+      // 7-Eleven + urban: + EL CERDO corner (31/39/40/43!)
+      signPanel(body,7.2,0.92,2.7,y7e+3.95,-225.72,Math.PI,paint711,512,96,0.52);
+      signPanel(body,6.8,3.1,2.7,y7e+1.80,-225.65,Math.PI,paint711Int,512,280,0.52);
+      // Projecting 7-Eleven box sign at Elgin/Shelley corner (39_shelley_elgin_2025_01.jpg!)
+      bBox(body,frameMetal,-2.15,y7e+4.40,-225.3,1.05,0.95,0.16);
+      signPanel(body,0.98,0.88,-2.15,y7e+4.40,-225.20,0,paint711,256,220,0.48);
+      signPanel(body,0.98,0.88,-2.15,y7e+4.40,-225.40,Math.PI,paint711,256,220,0.48);
+      signPanel(body,2.8,0.68,5.6,y7e+5.25,-226.06,Math.PI,(c,w,h)=>{
+        c.fillStyle="#e8e4dc";c.fillRect(0,0,w,h);c.fillStyle="#181c22";c.textAlign="center";c.textBaseline="middle";
+        c.font="700 68px system-ui,sans-serif";c.fillText("urban:",w/2,h*0.52);
+      },256,84,0.16);
+      signPanel(body,4.6,0.88,9.2,y7e+3.95,-225.72,Math.PI,(c,w,h)=>{
+        c.fillStyle="#2a1c14";c.fillRect(0,0,w,h);c.strokeStyle="#c89e56";c.lineWidth=6;c.strokeRect(6,6,w-12,h-12);
+        c.fillStyle="#f4e8d0";c.textAlign="center";c.textBaseline="middle";
+        c.font="700 58px Georgia,serif";c.fillText("EL CERDO",w/2,h*0.52);
+      },384,96,0.26);
+
+      // Swatow Christian Church 基督教香港潮人生命堂 (39/41/43: vertical bronze facade chars + vertical red-on-white sign!)
+      signPanel(body,1.15,6.8,-9.64,y7e+10.5,-224.2,Math.PI/2,(c,w,h)=>{
+        c.fillStyle="#c98e82";c.fillRect(0,0,w,h);c.fillStyle="#482c18";c.textAlign="center";c.textBaseline="middle";
+        const chars=[..."基督教香港潮人生命堂"];
+        c.font="700 50px 'Noto Serif TC','PingFang HK',serif";
+        chars.forEach((ch,i)=>c.fillText(ch,w/2,38+i*((h-64)/chars.length)));
+      },128,640,0.14);
+      addVerifiedVerticalSign(-9.8,y7e+8.4,-225.4,1,0.78,3.60,"#f2efe8","#a42024","#b21c22","基督教香港潮人生命堂");
+
+      // Verified SoHo Shelley St projecting signs right next to Swatow Church (31/38/43_shelley_elgin_2023_02.jpg!):
+      // CAPO CENTRALE (black) & Sole Mio (warm yellow) projecting from the west/right Elgin-south building!
+      bBox(body,steelSatin,-10.9,gY(-236.5)+8.8,-236.8,1.2,0.04,0.04);
+      bBox(body,darkMetal,-10.1,gY(-236.5)+8.0,-236.8,1.55,1.70,0.14);
+      const paintCapo=(c,w,h)=>{
+        c.fillStyle="#18181a";c.fillRect(0,0,w,h);c.strokeStyle="#36383e";c.lineWidth=8;c.strokeRect(6,6,w-12,h-12);
+        c.fillStyle="#f4f2ea";c.textAlign="center";c.textBaseline="middle";
+        c.font="800 72px system-ui,sans-serif";c.fillText("CAPO",w/2,h*0.42);
+        c.fillStyle="#c83034";c.font="700 30px system-ui,sans-serif";c.fillText("CENTRALE",w/2,h*0.74);
+      };
+      signPanel(body,1.50,1.64,-10.1,gY(-236.5)+8.0,-236.71,0,paintCapo,256,280,0.28);
+      signPanel(body,1.50,1.64,-10.1,gY(-236.5)+8.0,-236.89,Math.PI,paintCapo,256,280,0.28);
+
+      bBox(body,steelSatin,-10.9,gY(-236.5)+5.8,-236.5,1.1,0.04,0.04);
+      bBox(body,woodSign,-10.15,gY(-236.5)+5.1,-236.5,1.25,1.45,0.12);
+      const paintSole=(c,w,h)=>{
+        c.fillStyle="#e2b82a";c.fillRect(0,0,w,h);c.strokeStyle="#8a2024";c.lineWidth=10;c.strokeRect(8,8,w-16,h-16);
+        c.fillStyle="#241c14";c.textAlign="center";c.textBaseline="middle";
+        c.font="italic 700 56px Georgia,serif";c.fillText("Sole Mio",w/2,h*0.50);
+      };
+      signPanel(body,1.20,1.40,-10.15,gY(-236.5)+5.1,-236.42,0,paintSole,220,256,0.26);
+      signPanel(body,1.20,1.40,-10.15,gY(-236.5)+5.1,-236.58,Math.PI,paintSole,220,256,0.26);
+
+      // Gritty 5F Breeze-Block (通花磚) Tong Lau at Elgin South (43_shelley_elgin_2023_02.jpg!):
+      // Twin full-height vertical concrete breeze-block stair screens + bright yellow & dark-green painted 1F shopfronts + timber bench!
+      const yElS=gY(-241.5);
+      bBox(body,fac.breezeBlock,-0.50,yElS+9.6,-238.2,0.24,10.8,2.4);
+      bBox(body,fac.breezeBlock,-0.50,yElS+9.6,-244.2,0.24,10.8,2.4);
+      bBox(body,fac.yellowShop,-0.52,yElS+2.05,-238.4,0.18,3.8,5.2);
+      bBox(body,fac.greenShop,-0.52,yElS+2.05,-244.6,0.18,3.8,5.8);
+      addBlankFascia(4.8,0.74,-0.56,yElS+3.95,-238.4,-Math.PI/2,"#c89c28","#262420");
+      addBlankFascia(5.2,0.74,-0.56,yElS+3.95,-244.6,-Math.PI/2,"#1e4a34","#dcd4b0");
+      // Timber street bench on Elgin/Shelley paved corner (43_shelley_elgin_2023_02.jpg!)
+      const yBn=gY(-235.6)+0.14;
+      bBox(ground,woodWarm,-1.7,yBn+0.44,-235.6,0.52,0.08,1.80);
+      bBox(ground,darkMetal,-1.7,yBn+0.22,-236.2,0.46,0.44,0.08);
+      bBox(ground,darkMetal,-1.7,yBn+0.22,-235.0,0.46,0.44,0.08);
+
+      // Caine Rd NORTH-SIDE (LEFT looking east in 32_caine_shelley.jpg!) BANK OF CHINA cleanly proud & above red top lintel (ZERO clipping!)
+      const yCaN=gY(-259.6);
+      signPanel(body,6.6,0.96,7.8,yCaN+4.48,-260.40,Math.PI,(c,w,h)=>{
+        c.fillStyle="#8a1826";c.fillRect(0,0,w,h);c.fillStyle="#ffffff";c.textAlign="center";c.textBaseline="middle";
+        c.font="700 44px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("中國銀行(香港)",w/2,h*0.36);
+        c.font="700 28px system-ui,sans-serif";c.fillText("BANK OF CHINA",w/2,h*0.76);
+      },512,112,0.30);
+      addBlankFascia(4.6,0.82,14.2,yCaN+4.44,-260.38,Math.PI,"#8c2224","#f0e4cc");
+      addBlankFascia(5.4,0.82,0.1,yCaN+4.26,-260.38,Math.PI,"#1c382a","#d4c8a2");
+      addBlankFascia(5.8,0.82,-15.0,yCaN+4.26,-260.38,Math.PI,"#32241c","#e2c48c");
+      addBlankFascia(5.8,0.82,-21.7,yCaN+4.26,-260.38,Math.PI,"#28303c","#c8ccd0");
+
+      // Caine Rd SOUTH-SIDE lush living vertical plant wall (32_caine_shelley.jpg — textured multi-species foliage + 3D protruding leaf clusters!)
+      const yCaS=gY(-276.8);
+      const gwTex=hk.canvas(512,256,(c,w,h)=>{
+        const rG=hk.rng(32017);
+        c.fillStyle="#182616";c.fillRect(0,0,w,h);
+        const greens=["#1d421e","#295826","#38702e","#4c8636","#649c42","#224a24","#78ad48","#183519"];
+        for(let i=0;i<680;i++){
+          const cx=rG()*w, cy=rG()*h, rx=8+rG()*18, ry=5+rG()*12;
+          c.save();c.translate(cx,cy);c.rotate((rG()-0.5)*1.4);
+          c.fillStyle=greens[Math.floor(rG()*greens.length)];
+          c.beginPath();c.ellipse(0,0,rx,ry,0,0,Math.PI*2);c.fill();
+          c.restore();
+        }
+        // Dark vertical planter pocket shading for living depth
+        for(let x=0;x<w;x+=42){c.fillStyle="rgba(12,18,10,0.22)";c.fillRect(x,0,4,h);}
+      });
+      gwTex.colorSpace=T.SRGBColorSpace;
+      const gwMat=new T.MeshStandardMaterial({map:gwTex,roughness:0.86,metalness:0.01});
+      bBox(body,darkMetal,9.8,yCaS+7.2,-276.66,12.8,3.85,0.22);
+      bBox(body,gwMat,9.8,yCaS+7.2,-276.50,12.4,3.55,0.18);
+      for(let row=0;row<4;row++) for(let col=0;col<10;col++){
+        const gx=4.0+col*1.28+(row%2)*0.30, gy=yCaS+5.55+row*0.86;
+        pushM(shrubMats,gx,gy,-276.24,col*0.7+row,1.22,1.10,0.62,0.28);
+      }
+    }
+
+    // Blank unlettered projecting HK vertical & horizontal lightboxes along Cochrane St & SoHo Shelley St (real sign density, ZERO fake names!)
+    const blankSigns=[
+      [-6.2, gY(60.5)+6.8,  60.5, 1, 0.85, 2.20, "#1c382a","#c9a854","#2e5a44"],
+      [ 5.8, gY(61.0)+6.6,  61.0,-1, 1.55, 0.82, "#a82428","#f0e2c0","#c83834"],
+      [ 5.8, gY(56.5)+5.8,  56.5,-1, 1.45, 0.78, "#223a52","#d8ccb0","#345878"],
+      [-9.5, gY(14.5)+6.4,  14.5, 1, 1.65, 0.86, "#8e2024","#e8cc84","#b43230"],
+      [-9.4, gY(9.5)+7.8,    9.5, 1, 0.82, 2.15, "#1c3c56","#d2c298","#2e587a"],
+      [-7.9, gY(-9.2)+6.4,  -9.2, 1, 1.55, 0.82, "#1c543a","#e0d096","#2c7452"],
+      [-7.7, gY(-14.2)+7.2,-14.2, 1, 0.80, 2.05, "#60242e","#e2c47e","#863442"],
+      [ 4.9, gY(-17.0)+6.8,-17.0,-1, 0.82, 2.10, "#243448","#d8c494","#3c526e"],
+      [-8.2, gY(-51.5)+6.4,-51.5,-1, 1.50, 0.82, "#b42828","#f2e2c2","#d04238"],
+      [-10.0,gY(-132.0)+6.4,-132.0,1,1.48, 0.80, "#243c50","#dcc488","#3a5c76"],
+      [ 0.6, gY(-154.0)+6.0,-154.0,-1,0.80,1.98, "#822428","#eccf86","#a83438"],
+      [-10.2,gY(-175.0)+6.2,-175.0,1,1.45, 0.78, "#5e2832","#e8cf94","#803846"],
+      [-10.2,gY(-186.5)+7.4,-186.5,1,0.80, 2.05, "#245240","#dfd096","#34745c"],
+      [ 0.2, gY(-187.5)+6.4,-187.5,-1,0.82,2.05, "#283044","#d4a652","#3e4864"],
+      [-10.2,gY(-197.5)+6.2,-197.5,1,1.45, 0.78, "#4c3824","#e6cc8a","#6c5236"],
+      [-11.5,gY(-242.0)+6.8,-242.0,1,1.48, 0.80, "#542842","#ead08a","#74385c"],
+      [ -0.4,gY(-243.5)+6.6,-243.5,-1,0.82,2.10, "#224a38","#e2d49c","#346c52"],
+      [ -4.0,gY(-276.8)+6.4,-276.8,1,1.50, 0.82, "#243852","#e2d6b4","#385678"],
+    ];
+    for(const bs of blankSigns) addBlankProjectingSign(...bs);
+
+    // Pure geometric architectural mid-bay corridor frames (ZERO invented exhibition text!)
     [
-      ["中環街區建築展","CENTRAL HERITAGE WALK","#254b6e","#e8b648", 7],
-      ["香港半山步行史","HILLSIDE STEPS 1993","#6e2a38","#f2e6d0", 11],
-      ["城中慢步導賞","SOHO ART TRAIL","#2a5a44","#e8d8a8", 15],
-      ["舊城中環光影","OLD TOWN CENTRAL","#3a325c","#f0c46c", 19],
-    ].forEach(([zh,en,bg,fg,k])=>{
-      const pz=37.7-(k+0.5)*(68.55/23),py=deckYMain(pz)+1.74;
+      ["#254b6e","#e8b648", 7],["#6e2a38","#f2e6d0",11],["#2a5a44","#e8d8a8",15],["#3a325c","#f0c46c",19],
+    ].forEach(([bg,fg,k])=>{
+      const pz=37.7-(k+0.5)*(68.55/23), py=deckYMain(pz)+1.74;
       bBox(body,steelSatin,1.90,py,pz,0.05,1.16,0.82);
       bCyl(body,steelSatin,1.90,py+0.58,pz-0.28,1.90,deckYMain(pz)+2.46,pz-0.28,0.015,6);
       bCyl(body,steelSatin,1.90,py+0.58,pz+0.28,1.90,deckYMain(pz)+2.46,pz+0.28,0.015,6);
-      const paintPoster=(c,w,h)=>{
-        c.fillStyle=bg;c.fillRect(0,0,w,h);c.strokeStyle=fg;c.lineWidth=8;c.strokeRect(14,14,w-28,h-28);
-        c.fillStyle=fg;c.textAlign="center";c.textBaseline="middle";
-        c.font="700 34px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText(zh,w/2,h*0.36);
-        c.font="700 22px system-ui,sans-serif";c.fillText(en,w/2,h*0.64);
+      const paintArt=(c,w,h)=>{
+        c.fillStyle=bg;c.fillRect(0,0,w,h);c.strokeStyle=fg;c.lineWidth=8;c.strokeRect(16,16,w-32,h-32);
+        c.fillStyle=fg;c.beginPath();c.arc(w*0.5,h*0.42,w*0.24,Math.PI,0);c.fill();
+        c.fillRect(w*0.22,h*0.56,w*0.56,12);c.fillRect(w*0.28,h*0.66,w*0.44,10);c.fillRect(w*0.34,h*0.76,w*0.32,8);
       };
-      signPanel(body,0.74,1.08,1.865,py,pz,-Math.PI/2,paintPoster,256,360,0.14);
-      signPanel(body,0.74,1.08,1.935,py,pz, Math.PI/2,paintPoster,256,360,0.14);
+      signPanel(body,0.74,1.08,1.865,py,pz,-Math.PI/2,paintArt,192,256,0.14);
+      signPanel(body,0.74,1.08,1.935,py,pz, Math.PI/2,paintArt,192,256,0.14);
     });
 
     // =======================================================================
-    // 11. FEATHERED ALPHA-TESTED PALM PLANTERS (05/07.jpg!), BROKEN GUARDRAILS, SIGNALS, DRAINAGE & ROAD ARROWS
+    // 11. ARCHITECTURAL CLUTTER (AC UNITS + BRACKETS, EXPOSED DRAINPIPES, CORRUGATED TIN CANOPIES!)
     // =======================================================================
-    const rng=hk.rng(58019);
-    const palmGeo=buildFeatheredPalmGeo();
-    const palmMats=[];
+    const acList=[], acDarkList=[], brkList=[], pipeWList=[], pipeDList=[], canopyTinList=[];
+    const rngC=hk.rng(202502);
+    const rustTinMat=kit.mat(0x6d6860,.74,.44);hk.weathered(rustTinMat,0.6,1.8);
+    const pipePvcMat=kit.mat(0xd6d4cc,.62,.04);hk.weathered(pipePvcMat,0.4,1.2);
+    const acWeathMat=kit.mat(0xa8a69e,.68,.20);hk.weathered(acWeathMat,0.5,1.4);
+
+    function addAC(x,y,z,dirX,dirZ,ry=0){
+      const arr=(rngC()<0.55)?acList:acDarkList;
+      const sx=0.46+rngC()*0.18, sy=0.34+rngC()*0.12, sz=0.44+rngC()*0.18;
+      pushM(arr,x+dirX*(sx*0.48),y,z+dirZ*(sz*0.48),ry,sx,sy,sz);
+      // Twin dark steel L-brackets supporting AC condenser
+      pushM(brkList,x+dirX*(sx*0.44),y-sy*0.54,z+dirZ*(sz*0.44)-(dirX?0.18:0),ry,dirX?sx:0.05,0.04,dirZ?sz:0.05);
+      pushM(brkList,x+dirX*(sx*0.44),y-sy*0.54,z+dirZ*(sz*0.44)+(dirX?0.18:0),ry,dirX?sx:0.05,0.04,dirZ?sz:0.05);
+    }
+    function addDrainPipe(x,y0,y1,z,isWhite=true){
+      const h=y1-y0;
+      if(h<1.2) return;
+      pushM(isWhite?pipeWList:pipeDList,x,(y0+y1)*0.5,z,0,0.065,h,0.065);
+      for(let py=y0+2.2;py<y1-0.6;py+=3.2) pushM(brkList,x,py,z,0,0.16,0.06,0.16);
+    }
+    function addTinCanopy(x,y,z,dirX,dirZ,span){
+      const depth=0.78+rngC()*0.32;
+      if(dirX!==0) pushM(canopyTinList,x+dirX*depth*0.5,y,z,0,depth,0.05,span,0,-dirX*0.26);
+      else pushM(canopyTinList,x,y,z+dirZ*depth*0.5,0,span,0.05,depth,dirZ*0.26,0);
+    }
+
+    // Hero Segment A: Cochrane St & Lyndhurst Terrace clutter (33/35/36/42!)
+    // Exact 3 AC units on brackets strictly ABOVE Good Spring canopy (33_cochrane_2025_02.jpg!)
+    for(const az of [64.4, 66.6, 68.8]) addAC(-6.18,gY(66.5)+5.36,az,1,0);
+    for(let fl=1;fl<=4;fl++) for(const az of [55.4,58.8,61.6,65.2,68.4]) if(rngC()<0.78) addAC(-6.18,gY(62.0)+fl*3.4+1.35,az,1,0);
+    for(let fl=1;fl<=3;fl++) for(const az of [55.2,58.6,62.4,66.2,69.6]) if(rngC()<0.75) addAC(5.78,gY(64.0)+fl*3.4+1.35,az,-1,0);
+    for(let fl=1;fl<=4;fl++) for(const az of [-15.2,-12.6,-9.8,-7.2,-3.8,0.2,3.8,6.2,9.4,11.0,14.2,15.6]) addAC((az<-6?-7.85:(az<7.4?-9.18:-9.45)),gY(az)+fl*3.15+1.45,az,1,0);
+    for(let fl=1;fl<=3;fl++) for(const az of [-28.5,-24.6,-20.2,-15.8,-13.6]) addAC(4.88,gY(-21.5)+fl*3.3+1.40,az,-1,0);
+    for(let fl=1;fl<=6;fl++) for(const ax of [7.8,9.8,12.4,15.6]) if(rngC()<0.72) addAC(ax,gY(-41.0)+fl*3.3+1.35,-40.18,0,1); // Lyndhurst Bldg ACs (42!)
+    for(let fl=1;fl<=4;fl++) for(const ax of [-18.4,-14.8,-11.2]) addAC(ax,gY(49.5)+fl*3.1+1.35,47.38,0,-1);
+    for(let fl=1;fl<=3;fl++) for(const ax of [10.4,13.6,16.0]) addAC(ax,gY(34.0)+fl*3.1+1.35,41.52,0,1);
+
+    // Hero Segment B: SoHo Shelley St, Swatow Church, Elgin St & Caine Rd dense HK AC clutter (30/31/32/38/39/41/43!)
+    // Swatow Church ACs mounted along pink tile wall bays (39/41!)
+    for(const az of [-223.0,-218.2,-213.2,-208.4]) for(const fl of [0,1]) addAC(-9.78,gY(-218.0)+fl*3.6+2.2,az,1,0);
+    // urban:/7-Eleven corner tong lau ACs (39/40/43!)
+    for(let fl=1;fl<=3;fl++){
+      for(const ax of [0.8,4.6,8.8]) addAC(ax,gY(-218.0)+fl*3.1+1.3,-226.02,0,-1);
+      for(const az of [-223.2,-218.6,-214.0,-209.2]) addAC(-1.62,gY(-218.0)+fl*3.1+1.3,az,-1,0);
+    }
+    // Shelley St west & east old tong lau staggered ACs (30/31/38/43!)
+    for(let fl=1;fl<=4;fl++){
+      for(const az of [-112.0,-118.5,-128.5,-133.8,-140.2,-145.5,-153.5,-158.2,-172.0,-176.8,-183.2,-188.6,-195.0,-200.2,-238.5,-243.8,-251.0,-255.8]){
+        const wx=(az<-234)?-11.48:(az<-168?-10.18:-9.98);
+        if(rngC()<0.84) addAC(wx,gY(az)+fl*3.15+1.35,az,1,0);
+      }
+      for(const az of [-130.0,-137.5,-152.5,-157.8,-173.5,-178.8,-185.0,-189.8,-195.8,-200.8,-237.8,-241.5,-245.6,-251.2,-256.4]){
+        const ex=(az<-234)?-0.42:(az<-168?0.18:(az<-146?0.58:2.78));
+        if(rngC()<0.84) addAC(ex,gY(az)+fl*3.12+1.32,az,-1,0);
+      }
+    }
+    // Caine Rd north-side colourful tong lau row dense ACs (32_caine_shelley.jpg!)
+    for(let fl=1;fl<=4;fl++){
+      for(const ax of [5.2,8.4,11.6,15.0,-1.8,1.4,-23.6,-20.0,-16.4,-13.0]){
+        if(rngC()<0.84) addAC(ax,gY(-259.6)+fl*3.1+1.30,-259.62,0,-1);
+      }
+      for(const ax of [-23.8,-19.8,-15.8,-11.8]){
+        if(rngC()<0.75) addAC(ax,gY(-276.8)+fl*3.1+1.30,-276.78,0,1);
+      }
+    }
+
+    // Exposed vertical exterior drainpipes (white PVC & dark cast-iron) on Cochrane, Swatow Church, Shelley & Caine facades (30/31/33/38/41/43!)
+    for(const [px,pz,h,wh] of [
+      [-6.12, 69.8, 17.6, true ], [-6.12, 54.8, 17.6, false], [ 5.72, 70.6, 11.2, false], [ 5.72, 54.4, 11.2, true ],
+      [-9.42, 16.2, 14.2, true ], [-9.32,  7.6, 15.8, false], [-9.12,  7.1, 17.6, false], [-9.12, -5.1, 17.6, true ],
+      [-7.82,-11.4, 14.8, true ], [-7.62,-16.4, 13.0, false], [ 4.82,-13.0, 14.0, true ], [ 4.82,-29.8, 14.0, false],
+      [ 6.12,-40.3, 27.5, false], [17.45,-40.3, 27.5, true ],
+      // Shelley St west walls (right side looking up in 38_shelley_2025_08.jpg!) + iconic white PVC pipe on Swatow Church south corner (41/43!)
+      [-9.92,-121.4,13.4, false], [-9.92,-135.4,12.6, true ], [-9.92,-147.8,14.8, false], [-9.92,-160.2,13.6, true ],
+      [-10.12,-170.2,12.8,true ], [-10.12,-179.4,12.8,false], [-10.12,-181.2,15.2,true ], [-10.12,-190.8,15.2,false],
+      [-10.12,-192.6,12.2,true ], [-10.12,-202.2,12.2,false], [-9.70,-225.8,22.8,true ],  // Swatow Church white PVC pipe (41/43!)
+      [-11.42,-236.2,14.8,true ], [-11.42,-246.4,14.8,false], [-11.42,-257.8,13.8,true ],
+      // Shelley St east walls & Elgin breeze-block tong lau (30/31/43!)
+      [ 2.72,-126.8,12.8, true ], [ 0.52,-150.2,11.0, false], [ 0.12,-171.6,11.4, true ], [ 0.12,-181.0,11.4, false],
+      [ 0.12,-192.0,14.4, true ], [ 0.12,-202.8,12.6, false], [-1.52,-207.2,13.4, true ], [11.95,-225.7,13.4, false],
+      [-0.48,-236.0,15.2, true ], [-0.48,-247.4,15.2, false], [-0.48,-258.8,13.0, true ],
+      // Caine Rd south row pipes (32!)
+      [-25.1,-276.7,18.2, false], [-12.3,-276.7,18.2, true ], [-11.3,-276.7,15.8, false], [ 1.5,-276.7,15.8, true ], [17.1,-276.7,16.8, false],
+    ]){
+      const yb=gY(pz);
+      addDrainPipe(px,yb+0.2,yb+h,pz,wh);
+    }
+
+    // Sloped weathered corrugated tin rain canopies above old tong lau windows & 1F shopfronts (30/31/33/38/43!)
+    for(const [cx,fl,cz,dx,dz,sp] of [
+      [-6.2, 1, 66.6, 1, 0, 5.8], [-6.2, 1, 58.6, 1, 0, 5.2], [ 5.8, 1, 62.3,-1, 0, 4.6],
+      [-9.5, 2, 14.2, 1, 0, 3.8], [-9.4, 1,  9.6, 1, 0, 3.8], [-9.2, 2, -2.5, 1, 0, 4.2],
+      [-7.9, 1, -9.0, 1, 0, 4.2], [-7.7, 2,-14.2, 1, 0, 4.0], [ 4.9, 1,-17.0,-1, 0, 5.6],
+      [-10.0,1,-130.5,1, 0, 4.4], [-10.0,2,-142.5,1, 0, 5.2], [-10.0,1,-155.5,1, 0, 4.8],
+      [-10.2,1,-174.5,1, 0, 4.8], [-10.2,2,-186.0,1, 0, 5.4], [-10.2,1,-197.5,1, 0, 4.6],
+      [ 0.6, 1,-155.0,-1,0, 4.4], [ 0.2, 1,-176.2,-1,0, 4.8], [ 0.2, 2,-187.2,-1,0, 4.6],
+      [ 0.2, 1,-198.2,-1,0, 4.8], [-11.5,1,-241.2,1, 0, 5.4], [-11.5,2,-253.0,1, 0, 5.2],
+      [-0.4, 1,-238.4,-1,0, 4.8], [-0.4, 2,-244.6,-1,0, 5.4],
+      [ 7.8, 1,-259.6, 0,-1,6.0], [ 0.1, 1,-259.6, 0,-1,5.2], [-18.0,1,-259.6,0,-1,6.2], [-17.6,1,-276.8,0,1,6.4],
+    ]){
+      addTinCanopy(cx,gY(cz)+fl*3.2+0.68,cz,dx,dz,sp);
+    }
+    commitIM(body,new T.BoxGeometry(1,1,1),acWhite,acList);
+    commitIM(body,new T.BoxGeometry(1,1,1),acWeathMat,acDarkList);
+    commitIM(body,new T.BoxGeometry(1,1,1),darkMetal,brkList);
+    commitIM(body,new T.CylinderGeometry(1,1,1,8),pipePvcMat,pipeWList);
+    commitIM(body,new T.CylinderGeometry(1,1,1,8),darkMetal,pipeDList);
+    commitIM(body,new T.BoxGeometry(1,1,1),rustTinMat,canopyTinList);
+
+    // =======================================================================
+    // 12. FEATHERED PALM PLANTERS, 16-30 LYNDHURST WEATHERED SHOPHOUSE & ROBINSON STAIR CHEEK
+    // =======================================================================
+    const rng=hk.rng(58019), palmGeo=buildFeatheredPalmGeo(), palmMats=[];
     for(const [pz0,pz1] of [[56.0,67.5],[12.5,21.5],[-2.5,7.5],[-16.5,-7.5]]){
-      const pm=(pz0+pz1)/2,plen=pz1-pz0,yLo=gY(pz1),yHi=gY(pz0);
-      const wallBot=Math.max(0.0,yLo),wallTop=yHi+0.72;
+      const pm=(pz0+pz1)/2, plen=pz1-pz0, yLo=gY(pz1), yHi=gY(pz0);
+      const wallBot=Math.max(0.0,yLo), wallTop=yHi+0.72;
       bBox(ground,tealTile,0.0,(wallBot+wallTop)/2,pm,2.08,wallTop-wallBot,plen);
-      bBox(ground,granite,0.0,wallTop+0.04,pm,2.16,0.08,plen+0.08);
+      bBox(ground,kerbGranite,0.0,wallTop+0.04,pm,2.16,0.08,plen+0.08);
       bBox(ground,soilDark,0.0,wallTop+0.06,pm,1.84,0.05,plen-0.22);
       hk.contact(ground,Lx(0.0),wallBot+0.03,Lz(pm),2.6,plen+0.6,0.42);
-      // Lush feathered alpha-tested tropical palms + soft leafy underplanting (05/07.jpg!)
       const nPalms=Math.max(5,Math.round(plen*0.72));
       for(let i=0;i<nPalms;i++){
-        const sz=pz0+0.75+(plen-1.5)*(i/(nPalms-1))+(rng()-0.5)*0.22, sx=(rng()-0.5)*0.52;
-        const sc=1.08+rng()*0.34;
+        const sz=pz0+0.75+(plen-1.5)*(i/(nPalms-1))+(rng()-0.5)*0.22, sx=(rng()-0.5)*0.52, sc=1.08+rng()*0.34;
         pushM(palmMats,sx,wallTop+0.05,sz,rng()*Math.PI*2,sc,sc*(1.05+rng()*0.26),sc);
       }
       const nShrub=Math.max(12,Math.round(plen*1.6));
       for(let i=0;i<nShrub;i++){
-        const sz=pz0+0.40+(plen-0.8)*(i/(nShrub-1))+(rng()-0.5)*0.20, sx=(rng()-0.5)*0.88, sy=wallTop+0.04;
-        pushM(shrubMats,sx,sy,sz,rng()*Math.PI*2,0.72+rng()*0.28,0.62+rng()*0.26,0.72+rng()*0.28);
+        const sz=pz0+0.40+(plen-0.8)*(i/(nShrub-1))+(rng()-0.5)*0.20, sx=(rng()-0.5)*0.88;
+        pushM(shrubMats,sx,wallTop+0.04,sz,rng()*Math.PI*2,0.72+rng()*0.28,0.62+rng()*0.26,0.72+rng()*0.28);
       }
     }
-    // Robinson Rd Pocket Rest Terrace wooden benches + grounded solid stair cheek walls & bottom landing plinth (ZERO floating green polygons under bridge! 18.jpg!)
+    commitIM(ground,palmGeo,palmFrondMat,palmMats);
+    commitIM(ground,shrubCardGeo,shrubCardMat,shrubMats);
+
+    // Robinson Rd Pocket Rest Terrace benches & grounded stair cheek walls (clean upper segment — ZERO generic backdrop boxes!)
     {
       const ty=gY(-494.0)+(flatMap?0.30:5.65);
       for(const bz of [-494.5,-490.0]){
@@ -1112,30 +1444,26 @@ window.mleDetails=(kit,M)=>{
         bBox(ground,darkMetal,17.2,ty+0.22,bz-0.65,0.48,0.44,0.08);
         bBox(ground,darkMetal,17.2,ty+0.22,bz+0.65,0.48,0.44,0.08);
       }
-      // Solid grounded side cheek walls & bottom granite landing plinth closing exitStairs[4] bottom cleanly on Robinson Rd south sidewalk (18-r4.jpg!)
       const yRobG=gY(-506.0), yRobTop=spanByRef["RobS"][4]-0.1;
       for(let s=0;s<6;s++){
-        const xA=-14.5+s*3.0, xB=xA+3.05;
-        const tMid=(s+0.5)/6;
-        const ySt=yRobTop*(1-tMid)+(yRobG+0.22)*tMid;
-        const hW=Math.max(0.35,ySt-yRobG-0.18);
+        const xA=-14.5+s*3.0, xB=xA+3.05, tMid=(s+0.5)/6;
+        const ySt=yRobTop*(1-tMid)+(yRobG+0.22)*tMid, hW=Math.max(0.35,ySt-yRobG-0.18);
         bBox(body,girderWarm,(xA+xB)*0.5,yRobG+hW*0.5,-506.0,3.06,hW,2.16);
       }
-      bBox(body,granite,3.6,yRobG+0.24,-506.0,3.2,0.48,2.45);
-      bBox(body,granite,5.6,yRobG+0.12,-506.0,1.2,0.24,2.45);
+      bBox(body,kerbGranite,3.6,yRobG+0.24,-506.0,3.2,0.48,2.45);
+      bBox(body,kerbGranite,5.6,yRobG+0.12,-506.0,1.2,0.24,2.45);
       hk.contact(ground,Lx(4.2),yRobG+0.03,Lz(-506.0),3.2,2.8,0.44);
     }
-    // Close-tier urban horizon closure buildings (0 KB distant script cost! Closes 11-r4, 18-r4 & 19-r4 sky gaps cleanly!)
+    // 16-30 Lyndhurst Terrace weathered shophouse (Hero Segment A west closure, +11.9 m clear of Tai Kwun!)
     {
-      // A. 16-30 Lyndhurst Terrace 6F commercial shophouse west of LUSH (xOld >= -35.2, +11.9 m clear of Tai Kwun! Closes 11-r4 right sky gap!)
       const y16=gY(-20.0), y16Bot=flatMap?0.0:Math.max(0.0,y16-0.5), h16=22.0;
-      bBox(body,plasterCream,-27.5,(y16Bot+y16+h16)*0.5,-19.4,15.4,y16+h16-y16Bot,10.8);
+      bBox(body,plasterOchre,-27.5,(y16Bot+y16+h16)*0.5,-19.4,15.4,y16+h16-y16Bot,10.8);
       bBox(roof,roofLight,-27.5,y16+h16+0.06,-19.4,15.0,0.12,10.4);
       bBox(body,darkMetal,-27.5,y16+2.1,-24.85,14.2,3.8,0.22);
       bBox(body,shopGlow,-27.5,y16+2.0,-24.95,13.4,3.4,0.06);
       bBox(body,shopGlass,-27.5,y16+2.0,-25.00,13.6,3.5,0.03);
       for(let k=0;k<5;k++) bBox(body,darkMetal,-33.2+k*2.85,y16+2.0,-25.02,0.09,3.5,0.08);
-      bBox(body,granite,-27.5,y16+0.12,-25.02,14.4,0.24,0.36);
+      bBox(body,kerbGranite,-27.5,y16+0.12,-25.02,14.4,0.24,0.36);
       for(let fl=1;fl<=5;fl++){
         const fy=y16+fl*3.4+1.3;
         for(let k=0;k<4;k++){
@@ -1144,169 +1472,190 @@ window.mleDetails=(kit,M)=>{
           bBox(body,concreteHood,wx,fy+0.92,-25.02,2.65,0.12,0.34);
         }
       }
-      if(!flatMap){
-        // B. Robinson Rd far-west turning backdrop tower & granite wall closing far asphalt horizon into sky (18-r4.jpg! Viewer-only, zero flatMap effect!)
-        const yRb=gY(-500.0);
-        bBox(ground,retainStone,-38.8,yRb+2.2,-499.5,2.2,4.6,22.0);
-        bBox(body,plasterCream,-42.5,yRb+14.5,-499.5,7.2,29.0,20.0);
-        bBox(roof,roofLight,-42.5,yRb+29.1,-499.5,6.8,0.16,19.6);
-        for(let fl=1;fl<=8;fl++){
-          const fy=yRb+fl*3.2+1.2;
-          for(let k=0;k<4;k++){
-            const wz=-506.5+k*4.6;
-            bBox(body,winGlass,-38.86,fy,wz,0.06,1.65,2.8);
-            bBox(body,concreteHood,-38.72,fy+0.92,wz,0.34,0.12,3.0);
-          }
+    }
+
+    // =======================================================================
+    // 13. OFFICIAL HK_PROPS.roadside FURNITURE + BELISHA BEACONS + SLOPED SHELLEY DRAINS
+    // =======================================================================
+    if(window.HK_PROPS&&window.HK_PROPS.roadside){
+      const rs=window.HK_PROPS.roadside({hk,group:ground,seed:"midlevels-escalator"});
+      const pt=(x,z)=>[Lx(x),Lz(z)];
+
+      // Rounded-top HK tubular pedestrian guardrails (broken cleanly around EVERY pier, planter, bin & crossing!)
+      rs.rail([pt(-3.4,110.2),pt(0.4,110.2)],{y:gY(110.2)+0.12,panel:2.2});
+      rs.rail([pt(2.8,110.2),pt(6.2,110.2)],{y:gY(110.2)+0.12,panel:2.2});
+      rs.rail([pt(-16.0,71.6),pt(-6.6,71.6)],{y:gY(71.6)+0.12,panel:2.4});
+      rs.rail([pt(7.4,71.6),pt(16.0,71.6)],{y:gY(71.6)+0.12,panel:2.4});
+      rs.rail([pt(-16.5,47.2),pt(-6.0,47.2)],{y:gY(47.2)+0.12,panel:2.4});
+      rs.rail([pt(-7.4,-47.4),pt(-2.0,-47.4)],{y:gY(-47.4)+0.12,panel:2.2});
+      rs.rail([pt(-20.0,-225.4),pt(-10.2,-225.4)],{y:gY(-225.4)+0.14,panel:2.4});
+      rs.rail([pt(1.2,-225.6),pt(10.8,-225.6)],{y:gY(-225.6)+0.14,panel:2.4});
+      rs.rail([pt(-24.0,-260.6),pt(-10.0,-260.6)],{y:gY(-260.6)+0.14,panel:2.5});
+      rs.rail([pt(1.5,-260.6),pt(17.5,-260.6)],{y:gY(-260.6)+0.14,panel:2.5});
+      rs.rail([pt(-24.0,-275.4),pt(-9.5,-275.4)],{y:gY(-275.4)+0.14,panel:2.5});
+      rs.rail([pt(2.5,-275.4),pt(17.5,-275.4)],{y:gY(-275.4)+0.14,panel:2.5});
+      rs.rail([pt(-16.5,-504.7),pt(13.5,-504.7)],{y:gY(-504.7)+0.16,panel:2.6});
+      rs.rail([pt(-31.2,-563.2),pt(-26.5,-563.2)],{y:gY(-563.2)+0.14,panel:2.3});
+
+      // Stepped horizontal HK tubular railings along sloped Cochrane & Shelley St sidewalks (matching 38_shelley_2025_08.jpg!)
+      function addSteppedRail(x,z0,z1,step=2.4){
+        const dir=z1>z0?1:-1, len=Math.abs(z1-z0), n=Math.max(1,Math.round(len/step));
+        for(let i=0;i<n;i++){
+          const za=z0+dir*(len*i/n), zb=z0+dir*(len*(i+1)/n), yLow=Math.min(gY(za),gY(zb))+0.04;
+          rs.rail([pt(x,za),pt(x,zb)],{y:yLow,panel:len/n});
         }
-        // C. Conduit Rd right-side white tiled square-window residential tower wing (19.jpg! Viewer-only, zero flatMap effect!)
-        const yCd=gY(-548.0);
-        bBox(body,voronoiWhite,-42.4,yCd+17.0,-547.2,9.8,34.0,22.6);
-        bBox(roof,roofLight,-42.4,yCd+34.1,-547.2,9.4,0.16,22.2);
-        for(let fl=1;fl<=9;fl++){
-          const fy=yCd+fl*3.3+1.4;
-          for(let k=0;k<3;k++){
-            const wx=-45.4+k*3.0;
-            bBox(body,darkMetal,wx,fy,-558.56,1.55,1.55,0.12);
-            bBox(body,winGlass,wx,fy,-558.60,1.35,1.35,0.06);
-            bBox(body,concreteHood,wx,fy+0.88,-558.72,1.72,0.12,0.32);
-          }
-        }
       }
-    }
-    commitIM(ground,palmGeo,palmFrondMat,palmMats);
-    commitIM(ground,shrubCardGeo,shrubCardMat,shrubMats);
+      addSteppedRail( 2.0,  36.0,  24.0, 2.4);
+      addSteppedRail( 2.0,   6.0, -14.0, 2.5);
+      addSteppedRail(-1.65,-141.5,-144.2, 2.4);
+      addSteppedRail(-1.65,-150.5,-161.2, 2.5);
+      addSteppedRail(-8.8, -142.0,-161.2, 2.5);
+      addSteppedRail(-9.0, -171.0,-224.0, 2.6);
+      addSteppedRail(-2.2, -171.0,-224.0, 2.6);
 
-    // Galvanized HK Highways Dept tubular street pedestrian guardrails — CLEANLY BROKEN around EVERY pier, planter & litter bin! (02/08/11/14/18/29.jpg!)
-    function addGalvGuardrail(x0,z0,x1,z1){
-      const y0=gY(z0)+0.06, y1=gY(z1)+0.06, len=Math.hypot(x1-x0,z1-z0);
-      spanBox(body,galvSteel,x0,y0+0.96,z0,x1,y1+0.96,z1,0.048,0.048);
-      spanBox(body,galvSteel,x0,y0+0.54,z0,x1,y1+0.54,z1,0.036,0.036);
-      const nPosts=Math.max(2,Math.round(len/1.6));
-      for(let i=0;i<=nPosts;i++){
-        const t=i/nPosts, px=x0+(x1-x0)*t, pz=z0+(z1-z0)*t, py=gY(pz)+0.06;
-        bCyl(body,galvSteel,px,py,pz,px,py+0.96,pz,0.026,6);
-      }
-    }
-    addGalvGuardrail(-3.4, 110.2,  0.4, 110.2); // QRC 2021 kerb guardrail west of tiled column (29.jpg!)
-    addGalvGuardrail( 2.8, 110.2,  6.2, 110.2); // QRC 2021 kerb guardrail east of traffic pole (29.jpg!)
-    addGalvGuardrail( 2.0,  36.0,  2.0,  24.0); // Cochrane St east kerb (07.jpg!)
-    addGalvGuardrail( 2.0,   6.0,  2.0, -14.0);
-    addGalvGuardrail(-6.0,  47.2,-17.5,  47.2); // Wellington St corner kerb
-    addGalvGuardrail(-7.4, -47.4, -2.0, -47.4); // Lyndhurst kerb — stops cleanly BEFORE concrete bridge piers (11.jpg!)
-    addGalvGuardrail(-1.65,-141.5,-1.65,-144.3);// Shelley St east kerb south of planter (cleanly broken around planter & bin! 02/08.jpg!)
-    addGalvGuardrail(-1.65,-150.4,-1.65,-161.2);// Shelley St east kerb north of purple bin (ZERO piercing!)
-    addGalvGuardrail(-8.8,-142.0, -8.8,-161.2); // Shelley St west sidewalk slope rail (14.jpg!)
-    addGalvGuardrail(-9.0,-171.0, -9.0,-224.0); // Staunton-Elgin pedestrian slope rail (14.jpg!)
-    addGalvGuardrail(-2.2,-171.0, -2.2,-224.0);
-    addGalvGuardrail(-18.5,-504.7, 14.0,-504.7);// Robinson Rd south raised sidewalk terrace kerb rail (18.jpg!)
+      // Traffic signals (29 QRC, 33 Stanley, Wellington, 11 Lyndhurst, 39 Elgin, 32 Caine!)
+      rs.signal(Lx( 2.0),Lz( 109.6), 0.0,  {y:gY(109.6)+0.12,show:"green",pedestrian:true});
+      rs.signal(Lx(-6.4),Lz(  72.2), 0.15, {y:gY(72.2)+0.12, show:"red",  pedestrian:true});
+      rs.signal(Lx(-7.4),Lz(  47.0), 0.20, {y:gY(47.0)+0.12, show:"green",pedestrian:true});
+      rs.signal(Lx(-9.6),Lz( -47.2), 0.60, {y:gY(-47.2)+0.12,show:"red",  pedestrian:true});
+      rs.signal(Lx(-14.0),Lz(-260.4),1.57, {y:gY(-260.4)+0.14,show:"green",pedestrian:true}); // Caine Rd (32!)
+      rs.signal(Lx( 10.0),Lz(-275.6),-1.57,{y:gY(-275.6)+0.14,show:"red",  pedestrian:true});
 
-    // HK Traffic Signals (29.jpg QRC pedestrian signal right in front of tiled round column + Wellington / Hollywood / Elgin signals!)
-    function addTrafficSignal(x,z,rotY,hasVehicleHead=false){
-      const y=gY(z)+0.06;
-      const sg=new T.Group();sg.position.set(Lx(x),y,Lz(z));sg.rotation.y=rotY;body.add(sg);
-      tube(sg,darkMetal,0,1.85,0,0.065,3.70,0.065,8);
-      box(sg,whiteTile,0,1.20,0,0.138,0.42,0.138); // HK pole white stripe band
-      box(sg,darkMetal,0,2.55,0.14,0.26,0.56,0.20); // Pedestrian green-man / red-man box
-      box(sg,stopRed,0,2.68,0.245,0.14,0.14,0.02);
-      box(sg,arrowGreen,0,2.42,0.245,0.14,0.14,0.02);
-      if(hasVehicleHead){
-        box(sg,darkMetal,0,3.45,0.16,0.32,0.88,0.24);
-        box(sg,stopRed,0,3.72,0.285,0.16,0.16,0.02);
-        box(sg,lampAmber,0,3.45,0.285,0.16,0.16,0.02);
-        box(sg,arrowGreen,0,3.18,0.285,0.16,0.16,0.02);
-      }
-      hk.contact(ground,Lx(x),y,Lz(z),0.65,0.65,0.38);
-    }
-    addTrafficSignal( 2.0, 109.6, 0.0,  true ); // 29.jpg QRC traffic light right in front of x=1.5 tiled round column!
-    addTrafficSignal(-7.4,  47.0, 0.2,  true ); // Wellington St intersection
-    addTrafficSignal(-9.6, -47.2, 0.6,  true ); // Lyndhurst / Hollywood Rd (11.jpg!)
-    addTrafficSignal(-9.4,-227.5, 0.0,  false); // Elgin St pedestrian signal (13.jpg!)
+      // Authentic HK fire hydrants (red fresh-water & yellow salt-water — exact 33 Stanley corner & 42 LINLEE kerb!)
+      rs.hydrant(Lx(-6.1), Lz( 71.2), {y:gY(71.2)+0.12, color:"red"});    // Good Spring corner hydrant (33_cochrane_2025_02.jpg!)
+      rs.hydrant(Lx( 4.8), Lz( 74.0), {y:gY(74.0)+0.12, color:"yellow"});
+      rs.hydrant(Lx(-8.2), Lz( 37.8), {y:gY(37.8)+0.12, color:"red"});
+      rs.hydrant(Lx( 2.6), Lz(-38.6), {y:gY(-38.6)+0.14,color:"red"});    // LINLEE corner hydrant (42_lyndhurst_2025_02.jpg!)
+      rs.hydrant(Lx(-8.8), Lz(-165.0),{y:gY(-165.0)+0.12,color:"red"});
+      rs.hydrant(Lx(-1.4), Lz(-234.6),{y:gY(-234.6)+0.14,color:"red"});
+      rs.hydrant(Lx(-15.5),Lz(-275.4),{y:gY(-275.4)+0.14,color:"yellow"});// Caine Rd (32!)
+      rs.hydrant(Lx( 11.0),Lz(-497.0),{y:gY(-497.0)+0.14,color:"red"});
 
-    // Cast-iron street drainage grates (03/07.jpg) & rectangular manhole covers on Shelley St slope (14.jpg!)
+      // HK FEHD purple litter bins, Mid-Levels orange bins + 3-colour HK recycling bin trio at Elgin St (30_soho_jetsun_8.jpg!)
+      for(const [bx,bz,col,hdg] of [
+        [ 3.8, 105.0,0x523670, 0.0], [ 4.2,  71.4,0x523670, 3.1], [ 3.9,  47.5,0x523670, 0.0],
+        [-5.6,  22.2,0x523670, 1.5], [ 3.8, -27.5,0x523670,-1.5], [-6.6, -25.8,0x523670, 1.5],
+        [-1.85,-149.4,0x523670,1.5], [-8.6,-167.0,0x523670, 1.5], [-8.6,-229.0,0x523670, 1.5],
+        [-13.5,-260.4,0x523670,3.1], [16.0,-492.0,0xd45a20,-1.5], [-37.4,-560.8,0xd45a20,0.0],
+        // 3-colour HK recycling bins (blue paper / yellow aluminium / brown plastics) at Elgin St corner (30!)
+        [ 1.2, -234.8,0x2258a8, 0.0], [ 1.85,-234.8,0xd8a620, 0.0], [ 2.50,-234.8,0x6e4428, 0.0],
+      ]) rs.bin(Lx(bx),Lz(bz),hdg,{y:gY(bz)+0.12,color:col});
+
+      // Wall floodlights illuminating hero verified signs (Good Spring raised cleanly above high canopy!)
+      for(const [fx,fy,fz,hdg] of [
+        [-6.15, gY(66.5)+5.06, 66.6, Math.PI/2], [-8.95, gY(4.8)+4.35, 4.8, Math.PI/2],
+        [-11.1, gY(27.5)+5.30, 27.8, Math.PI/2],
+      ]) rs.floodlight(Lx(fx),fy,Lz(fz),hdg,0.72);
+
+      // Flush manhole covers & cast-iron gully grates on flat cross streets & gentle Cochrane St (33/36/39/40/42/32!)
+      for(const [cx,cz,sz,tr] of [
+        [-2.5,109.8,0.72,0], [ 4.5,109.2,0.68,0], [-4.2,75.5,0.72,0], [ 3.5,74.8,0.70,0], [ 1.8,76.8,0.65,0],
+        [-3.5, 43.0,0.72,0], [ 4.2, 42.5,0.68,0], [-5.5,31.0,0.68,0], [-3.5,14.0,0.68,0], [-3.5,-8.0,0.68,0],
+        [-5.2,-38.5,0.72,0.2],[ 1.2,-41.5,0.68,0.2],[-10.5,-96.0,0.70,0.3],
+        [-6.2,-164.5,0.68,0],[-12.5,-230.2,0.72,0],[ 4.5,-230.0,0.72,0],[ 8.2,-229.5,0.65,0],
+        [-14.5,-267.5,0.74,0],[-2.5,-268.2,0.72,0],[ 9.5,-267.8,0.72,0],[ 2.5,-500.5,0.72,0],
+      ]) rs.cover(Lx(cx),Lz(cz),{y:gY(cz)+0.05,size:sz,turn:tr});
+
+      for(const [gx,gz,tr] of [
+        [ 1.8,102.0,1.57],[ 1.8, 86.0,1.57],[ 1.8, 68.0,1.57],[ 1.8, 26.0,1.57],[ 1.8, 4.0,1.57],[ 1.8,-14.0,1.57],
+        [-3.5, 72.4,0.0 ],[ 3.8, 72.4,0.0 ],[-6.5, 46.4,0.0 ],[ 3.2, 46.4,0.0 ],
+        [ 2.0,-37.5,0.2 ],[-6.5,-44.5,0.2 ],[-8.5,-162.0,0.0],[-2.5,-167.5,0.0],
+        // Iconic 5 gully grates lined right across Elgin St zebra crossing (39/40_elgin_711_2025_01.jpg!)
+        [-9.2,-227.0,0.0],[-7.4,-227.0,0.0],[-5.6,-227.0,0.0],[-3.8,-227.0,0.0],[-2.0,-227.0,0.0],
+        [-8.8,-233.6,0.0],[-4.0,-233.6,0.0],[ 3.5,-233.6,0.0],
+        [-14.0,-261.4,0.0],[ 4.5,-261.4,0.0],[-10.0,-274.6,0.0],[ 8.0,-274.6,0.0],
+      ]) rs.grate(Lx(gx),Lz(gz),{y:gY(gz)+0.055,turn:tr});
+
+      // Yellow studded tactile paving at crossings (QRC, Stanley, Wellington, Lyndhurst, Staunton, Elgin 39/40/43, Caine 32!)
+      rs.tactile(Lx(-2.4),Lz(107.6),{y:gY(107.6)+0.13,count:7,turn:0});
+      rs.tactile(Lx(-4.2),Lz( 71.8),{y:gY(71.8)+0.13, count:6,turn:0});
+      rs.tactile(Lx( 2.4),Lz( 47.2),{y:gY(47.2)+0.13, count:6,turn:0});
+      rs.tactile(Lx(-6.2),Lz(-46.8),{y:gY(-46.8)+0.14,count:6,turn:0});
+      rs.tactile(Lx(-8.8),Lz(-225.8),{y:gY(-225.8)+0.14,count:8,turn:0}); // Elgin north tactile paving (39/40/43!)
+      rs.tactile(Lx(-8.8),Lz(-234.6),{y:gY(-234.6)+0.14,count:8,turn:0}); // Elgin south tactile paving (39/43!)
+      rs.tactile(Lx(-9.0),Lz(-260.4),{y:gY(-260.4)+0.14,count:6,turn:0}); // Caine Rd crossing (32!)
+
+      // Worn road markings via rs.line: double yellow no-stopping lines, white centerlines, zebra bars (32/33/39/40/42/29!)
+      for(const dz of [72.4,72.65,78.4,78.65]) rs.line([pt(-22.0,dz),pt(18.0,dz)],{y:gY(dz)+0.04,color:"yellow",width:0.10});
+      for(const dz of [39.45,39.70,46.30,46.55]) rs.line([pt(-23.0,dz),pt(16.5,dz)],{y:gY(dz)+0.04,color:"yellow",width:0.10});
+      // QRC dashed white centerline (29.jpg!)
+      rs.line([pt(-20.0,110.5),pt(19.0,110.5)],{y:gY(110.5)+0.04,color:"white",width:0.16,dash:2.6,gap:2.8});
+      // Lyndhurst dashed lane centerline (11/42!)
+      rs.line([pt(-22.0,-31.2),pt(18.0,-38.4)],{y:gY(-34.8)+0.06,color:"white",width:0.16,dash:2.8,gap:2.8});
+      // Hollywood Rd centerline
+      rs.line([pt(-26.0,-96.0),pt(16.0,-96.0)],{y:gY(-96.0)+0.05,color:"white",width:0.14,dash:3.0,gap:3.2});
+      // Caine Rd twin solid white centerlines + double yellow kerb lines (32_caine_shelley.jpg!)
+      for(const cz of [-267.75,-268.05]) rs.line([pt(-25.0,cz),pt(19.5,cz)],{y:gY(cz)+0.05,color:"white",width:0.12});
+      for(const cz of [-261.4,-261.65,-274.35,-274.6]) rs.line([pt(-25.0,cz),pt(19.5,cz)],{y:gY(cz)+0.05,color:"yellow",width:0.10});
+      // Wellington & Lyndhurst worn zebra crossing bars
+      for(let i=-3;i<=3;i++) rs.line([pt(i*1.15+3.5,41.8),pt(i*1.15+3.5,44.2)],{y:gY(43.0)+0.05,color:"white",width:0.50});
+      for(let i=-2;i<=2;i++) rs.line([pt(-4.8+i*1.10,-45.4),pt(-4.8+i*1.10,-47.6)],{y:gY(-46.5)+0.06,color:"white",width:0.46});
+      // Robinson Rd twin solid white centerlines (18!)
+      for(const ro of [-0.14,0.14]) rs.line([pt(-34.0,-501.2+ro),pt(-6.0,-500.2+ro),pt(24.0,-498.8+ro)],{y:gY(-500.0)+0.06,color:"white",width:0.12});
+
+      rs.finish("midlevels-escalator_roadside");
+    }
+
+    // Sloped Cochrane Z-axis double yellow lines (follow slope cleanly!) & Elgin St Belisha beacons (39/40_elgin_711_2025_01.jpg!)
+    for(const dx of [2.28,2.50,7.38,7.60]) spanBox(ground,yellowSafety,dx,gY(36.0)+0.05,36.0,dx,gY(-26.0)+0.05,-26.0,0.09,0.02);
+    for(const [bx,bz] of [[-9.6,-226.0],[-1.8,-226.0],[-9.6,-234.5],[-1.8,-234.5]]){
+      const by=gY(bz)+0.14;
+      for(let k=0;k<7;k++) bCyl(body,k%2?whiteTile:innerDark,bx,by+k*0.34,bz,bx,by+(k+1)*0.34,bz,0.048,8);
+      const glb=new T.Mesh(new T.SphereGeometry(0.16,10,8),lampAmber);
+      glb.position.set(Lx(bx),by+2.54,Lz(bz));body.add(glb);
+    }
+
+    // Slope-tilted transverse trench drain grates & rectangular manhole covers on steep Shelley St slope (38/43 — zero poking corners!)
     const grateTex=hk.canvas(128,128,(c,w,h)=>{
-      c.fillStyle="#2c3035";c.fillRect(0,0,w,h);
-      c.fillStyle="#525860";c.strokeStyle="#525860";c.lineWidth=8;c.strokeRect(4,4,w-8,h-8);
+      c.fillStyle="#24272b";c.fillRect(0,0,w,h);
+      c.fillStyle="#4c5258";c.strokeStyle="#4c5258";c.lineWidth=8;c.strokeRect(4,4,w-8,h-8);
       for(let x=14;x<w-10;x+=14) c.fillRect(x,10,6,h-20);
       c.fillRect(8,h/2-4,w-16,8);
     });
-    const grateMat=new T.MeshStandardMaterial({map:grateTex,roughness:0.62,metalness:0.48});
-    const grateMats=[];
+    const grateMat=new T.MeshStandardMaterial({map:grateTex,roughness:0.64,metalness:0.46});
+    const slopeGrates=[];
     for(const [gx,gz,sx,sz] of [
-      [ 1.8, 102.0, 0.62, 0.44],[ 1.8,  86.0, 0.62, 0.44],[ 1.8,  68.0, 0.62, 0.44],
-      [ 1.8,  26.0, 0.62, 0.44],[ 1.8,   4.0, 0.62, 0.44],[ 1.8, -14.0, 0.62, 0.44],
-      [-3.5,  14.0, 0.56, 0.56],[-3.5,  -8.0, 0.56, 0.56],
-      [-4.9,-142.9, 2.50, 0.36],[-2.5,-141.2, 0.74, 0.56],[-7.2,-142.0, 0.60, 0.46], // 11E entry trench grate & manhole covers (03/08/14.jpg!)
-      [-2.6,-152.5, 0.74, 0.56],[-7.5,-158.0, 0.74, 0.56],[-7.6,-178.0, 0.70, 0.54],
-      [-2.8,-196.0, 0.60, 0.46],[-7.8,-214.0, 0.70, 0.54],[-8.0,-244.0, 0.70, 0.54],[-2.4,-298.0, 0.70, 0.54],
+      [-4.9,-142.9,2.50,0.36],[-2.5,-141.2,0.74,0.56],[-7.2,-142.0,0.60,0.46],
+      [-2.6,-152.5,0.74,0.56],[-7.5,-158.0,0.74,0.56],[-7.6,-178.0,0.70,0.54],
+      [-5.5,-185.0,2.80,0.34],[-2.8,-196.0,0.60,0.46],[-7.8,-214.0,0.70,0.54],
+      [-8.0,-244.0,0.70,0.54],[-2.4,-298.0,0.70,0.54],
     ]){
-      pushM(grateMats,gx,gY(gz)+0.085,gz,0,sx,0.03,sz);
+      const tilt=flatMap?0:Math.atan2(gY(gz-sz*0.5)-gY(gz+sz*0.5),sz);
+      pushM(slopeGrates,gx,gY(gz)+0.09,gz,0,sx,0.03,sz,tilt);
     }
-    commitIM(ground,new T.BoxGeometry(1,1,1),grateMat,grateMats);
-
-    // Properly scaled weathered Hong Kong fire hydrants (0.68 m tall, slender 0.085 m barrel — NO cartoon giant!)
-    const hydRed=kit.mat(0x9e2428,.56,.16);
-    hk.weathered(hydRed,0.5,1.2);
-    for(const [hx,hz] of [[4.8,74.0],[-8.2,37.8],[2.8,-38.6],[-8.8,-165.0],[-1.8,-231.0],[11.0,-497.0]]){
-      const hy=gY(hz)+0.10;
-      bCyl(ground,hydRed,hx,hy,hz,hx,hy+0.68,hz,0.085,8);
-      bCyl(ground,hydRed,hx,hy+0.66,hz,hx,hy+0.74,hz,0.060,8);
-      bBox(ground,hydRed,hx,hy+0.44,hz,0.24,0.09,0.09);
-      hk.contact(ground,Lx(hx),hy-0.06,Lz(hz),0.45,0.45,0.34);
-    }
-
-    // Authentic HK Government FEHD purple round litter bins (02.jpg!) + Mid-Levels orange bins (strictly clear of guardrails & signposts!)
-    const binPurple=kit.mat(0x5b3b7c,.48,.10), binOrange=kit.mat(0xd85c22,.50,.08);
-    for(const [bx,bz,isOrange] of [
-      [ 3.8, 105.0, false],[ 3.9,  47.5, false],[-5.6,  22.2, false],[ 3.8, -27.5, false],
-      [-6.6, -25.8, false],[-1.85,-149.4,false],[-8.6,-167.0, false],[-8.6,-229.0, false],
-      [16.0,-492.0, true ],[-37.4,-560.8, true ],
-    ]){
-      const by=gY(bz)+0.10;
-      bCyl(ground,isOrange?binOrange:binPurple,bx,by,bz,bx,by+0.86,bz,0.20,10);
-      bCyl(ground,steelSatin,bx,by+0.86,bz,bx,by+0.94,bz,0.21,10);
-      bBox(ground,innerDark,bx,by+0.62,bz+0.19,0.18,0.14,0.04);
-      hk.contact(ground,Lx(bx),by-0.06,Lz(bz),0.68,0.68,0.36);
-    }
-
-    // Road markings, kerbs, zebra crossings & crisp white carriageway lane arrows (QRC 29.jpg, Lyndhurst 11.jpg, Elgin 13.jpg, Robinson 18.jpg!)
-    for(const dz of [39.45,39.68,46.35,46.58]) spanBox(ground,yellowSafety,-23.0,gY(dz)+0.05,dz,16.5,gY(dz)+0.05,dz,0.10,0.02);
-    for(const dx of [2.25,2.45,7.35,7.55]) spanBox(ground,yellowSafety,dx,gY(36.0)+0.05,36.0,dx,gY(-26.0)+0.05,-26.0,0.10,0.02);
-    // QRC dashed white lane centerline (29.jpg!)
-    for(let k=0;k<7;k++) spanBox(ground,whiteTile,-18.0+k*5.5,gY(110.8)+0.05,110.8,-15.2+k*5.5,gY(110.8)+0.05,110.8,0.16,0.02);
-    // Zebra crossing stripes at Wellington St & Lyndhurst (Elgin/Staunton aligned cleanly inside kerbs by kind==="cross"!)
-    for(let i=-3;i<=3;i++) bBox(ground,whiteTile,i*1.15+3.5,gY(43.0)+0.05,43.0,0.52,0.02,2.4);
-    for(let i=-2;i<=2;i++) bBox(ground,whiteTile,-4.8+i*1.10,gY(-46.5)+0.05,-46.5,0.48,0.02,2.2);
-    // Lyndhurst Terrace bold white carriageway lane dashes & foreground straight road turn arrow (11.jpg!)
-    for(let k=0;k<6;k++){
-      const lx0=-18.0+k*6.4, lx1=lx0+3.2;
-      const lz0=-31.8-(lx0+18.0)*0.18, lz1=-31.8-(lx1+18.0)*0.18;
-      spanBox(ground,whiteTile,lx0,gY(lz0)+0.08,lz0,lx1,gY(lz1)+0.08,lz1,0.16,0.02);
-    }
-    spanBox(ground,whiteTile,-4.5,gY(-42.5)+0.09,-42.5,-8.5,gY(-41.8)+0.09,-41.8,0.30,0.02);
-    spanBox(ground,whiteTile,-7.4,gY(-42.4)+0.09,-42.4,-8.7,gY(-41.8)+0.09,-41.8,0.22,0.02);
-    spanBox(ground,whiteTile,-7.2,gY(-41.3)+0.09,-41.3,-8.7,gY(-41.8)+0.09,-41.8,0.22,0.02);
-    // Road center lane dashes on Hollywood Rd & crisp double white curved centerline on Robinson Rd (18.jpg!)
-    for(let k=0;k<6;k++) spanBox(ground,whiteTile,-26.0+k*7.2,gY(-96.0)+0.05,-96.0,-22.5+k*7.2,gY(-96.0)+0.05,-96.0,0.14,0.02);
-    for(const roff of [-0.14, 0.14]){
-      for(let k=0;k<9;k++){
-        const rx0=-34.0+k*6.8, rx1=rx0+6.8;
-        const rz0=-500.2+roff+(rx0<-6?(-6-rx0)*0.04:(rx0+6)*0.045), rz1=-500.2+roff+(rx1<-6?(-6-rx1)*0.04:(rx1+6)*0.045);
-        spanBox(ground,whiteTile,rx0,gY(rz0)+0.07,rz0,rx1,gY(rz1)+0.07,rz1,0.12,0.02);
-      }
-    }
-
-    // Instanced Hong Kong wall-mounted A/C units across Central, SoHo & Mid-Levels facades
-    const acMats=[];
-    for(let fl=2;fl<=4;fl++) for(const az of [-15.2,-9.8,-3.5,0.5,4.5,9.5,14.2]) pushM(acMats,-8.85+(az<-6?1.15:0),gY(az)+fl*3.1+1.55,az);
-    for(let fl=1;fl<=3;fl++) for(const az of [-28.0,-23.0,-18.0,-14.5]) pushM(acMats,4.62,gY(-21.5)+fl*3.3+1.45,az);
-    for(let fl=1;fl<=4;fl++) for(const az of [58.0,63.0,68.0]) pushM(acMats,-5.92,gY(az)+fl*3.3+1.3,az);
-    for(let fl=1;fl<=3;fl++) for(const az of [-114.0,-134.0,-142.0,-155.0,-180.0,-188.0,-196.0,-242.0,-252.0,-295.0,-332.0]) pushM(acMats,-9.85,gY(az)+fl*3.2+1.4,az);
-    for(let fl=1;fl<=3;fl++) for(const az of [-154.0,-180.0,-194.0,-214.0,-221.0,-244.0,-254.0]) pushM(acMats,-0.25,gY(az)+fl*3.2+1.35,az);
-    for(let fl=1;fl<=3;fl++) for(const az of [-462.0,-474.0,-516.0,-522.0]) pushM(acMats,29.9,gY(az)+fl*3.3+1.4,az);
-    commitIM(body,new T.BoxGeometry(0.56,0.40,0.50),acWhite,acMats);
+    commitIM(ground,new T.BoxGeometry(1,1,1),grateMat,slopeGrates);
 
     // =======================================================================
-    // 12. FULL 800 m NIGHT MODE LUMINOUS CANOPY RIBBON & VIEWER-ONLY LIGHTS
+    // 14. UPPER MID-LEVELS & HOLLYWOOD HILLSIDE GREENERY (HK_PROPS.garden — lush natural hillside!)
+    // =======================================================================
+    if(window.HK_PROPS&&window.HK_PROPS.garden){
+      const gd=window.HK_PROPS.garden({group:ground,seed:"midlevels-escalator"});
+      for(const [tx,tz,h,kind,sp,sd] of [
+        [ 14.5,-101.0, 6.8,"airy",  4.8, 10], // Hollywood Rd corner tree
+        [-24.5,-258.8, 8.6,"olive", 6.2,  9], // Caine Rd far-east north-sidewalk tree (strictly off asphalt!)
+        [-14.5,-298.0, 7.6,"airy",  5.2, 11], [ 11.5,-304.0, 8.2,"big",   5.8, 12],
+        [-11.5,-358.6, 7.4,"olive", 5.2, 13], [  2.2,-396.0, 7.8,"airy",  5.6, 14],
+        [ 14.0,-422.0, 8.4,"olive", 5.8, 17], [-14.0,-432.0, 7.8,"slim",  4.8, 18],
+        [ 28.0,-468.0, 9.2,"big",   6.8, 19], [-16.0,-495.5, 8.4,"olive", 6.0, 21],
+        [-25.0,-496.5, 8.6,"big",   6.2, 28], [-22.0,-518.0, 8.6,"olive", 6.2, 29], // Robinson Rd sidewalk trees strictly grounded in granite tree pits!
+        [-30.0,-532.0, 8.4,"airy",  5.8, 22], [ -6.0,-546.0, 8.4,"olive", 5.8, 24],
+        [-33.0,-548.0, 8.8,"big",   6.4, 30], [-37.6,-562.0, 7.6,"airy",  5.4, 26], [-23.5,-559.2, 6.8,"big",4.8,27],
+      ]){
+        const ty=gY(tz)+(flatMap?0.06:0.02);
+        gd.broadleaf(Lx(tx),ty,Lz(tz),h,{kind,spread:sp,seed:sd});
+      }
+      for(let i=0;i<10;i++){
+        const fx=-28.0+i*5.2, fz=-508.8, fy=gY(fz)+(flatMap?0.12:0.08);
+        gd.fern(Lx(fx),fy,Lz(fz),1.40,{fronds:6,seed:30+i});
+      }
+      for(const [px,pz] of [[-16.0,-495.5],[-25.0,-496.5]]){
+        bBox(ground,kerbGranite,px,gY(pz)+0.14,pz,1.90,0.28,1.90);
+      }
+      gd.plant("midlevels-escalator_garden");
+    }
+
+    // =======================================================================
+    // 15. FULL 800 m NIGHT MODE LUMINOUS CANOPY RIBBON & VIEWER-ONLY LIGHTS
     // =======================================================================
     const nightCanopyWash=kit.mat(0xeef6ff,.2,0,{emissive:0xd8eeff,emissiveIntensity:2.5,transparent:true,opacity:0.62});
     for(const [x0,y0,z0,x1,y1,z1,kind,zone,ref] of viaductSpans){
@@ -1317,9 +1666,8 @@ window.mleDetails=(kit,M)=>{
     const warmAccent=kit.mat(0xffcf70,.2,0,{emissive:0xffa830,emissiveIntensity:3.0});
     bBox(nightGroup,warmAccent,-8.86,gY(4.8)+4.08,4.8,0.12,0.08,4.5);
     bBox(nightGroup,warmAccent,5.4,gY(-41.0)+4.68,-39.65,5.3,0.10,0.08);
-    bBox(nightGroup,warmAccent,4.2,gY(-218.0)+4.45,-225.7,8.8,0.10,0.08);
+    bBox(nightGroup,warmAccent,2.7,gY(-218.0)+4.45,-225.7,7.2,0.10,0.08);
 
-    // Viewer-only atmospheric point lights along the full 800 m climb (NEVER in mapExterior!)
     if(!hk.atlas){
       for(const [col,inten,dist,lx,ly,lz] of [
         [0xd8eeff, 34, 48,   0.0,  10.0,  80.0],

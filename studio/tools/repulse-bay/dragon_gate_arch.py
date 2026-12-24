@@ -1,10 +1,10 @@
 """blender -b --factory-startup --python-exit-code 1 -P studio/tools/repulse-bay/dragon_gate_arch.py -- src/landmarks/repulse-bay/close/dragon-gate-arch.js
-Sculpted segmental-arched peach-blush portal surround & 3-step recessed soffit for the
+Sculpted segmental barrel-vaulted peach-blush portal surround & 3-step recessed soffit for the
 iconic giant Feng Shui "Dragon Gate" aperture (風水洞) of The Repulse Bay (109 Repulse Bay Rd).
 Verified against 2012/2016/2024 close-up photography & LandsD CSDI curved wave footprint:
-  - Sweeps along exact Harston-Nicholson S-curve from x=22.4 m to x=45.4 m.
-  - Origin at local world (0, 0, 0) so arch lintel sits at y = 73.2..77.6 m and framed
-    side piers run down to y = 47.0 m (exact 8-storey void height).
+  - Narrowed portrait aperture (clear width ~19.4 m, ~16.2 m to east balcony tips, height ~27.5 m)
+    matching 02.jpg / 04.jpg / 15.jpg tall vertical rectangle proportions.
+  - Smooth high-segment barrel vault (rise 2.45 m, 36 segs) + subtle upward wave crest on top lintel.
 """
 import sys
 sys.dont_write_bytecode = True
@@ -31,7 +31,6 @@ def lerp_curve(knots, x):
     return knots[-1][1]
 
 
-# Exact LandsD CSDI front & rear wave curve across the Harston-Nicholson Dragon Gate zone
 FRONT_KNOTS = [
     (21.6, -18.26), (25.5, -17.16), (29.1, -15.84),
     (34.75, -13.53), (40.0, -11.38), (45.0, -9.34), (46.97, -8.53),
@@ -43,33 +42,33 @@ BACK_KNOTS = [
 
 b = MeshBuilder()
 
-# 1. Main arched header beam with deep curved soffit + 3 concentric stepped face mouldings
-# Spans x in [22.2, 45.4], top flat/stepped at y=77.45 m, soft segmental arch rise +1.05 m
-x0, x1 = 22.2, 45.4
-y_top = 77.55
-y_spring = 73.25
-arch_rise = 1.05
-n_seg = 24
+# 1. Smoothly arched peach-blush barrel-vault header with 3 stepped face reveals & gentle upper wave crest
+x0, x1 = 22.8, 44.8
+y_top_base = 77.55
+y_spring = 72.90
+arch_rise = 2.45
+n_seg = 36
 
-# Outer curved body + stepped recessed front/back reveal bands
 rows_main = []
 for i in range(n_seg + 1):
     s = i / n_seg
     x = x0 + (x1 - x0) * s
-    zf = lerp_curve(FRONT_KNOTS, x) + 0.34
-    zb = lerp_curve(BACK_KNOTS, x) - 0.24
-    # Smooth segmental arch rise across the clear opening (s in [0.06..0.94])
+    zf = lerp_curve(FRONT_KNOTS, x) + 0.42
+    zb = lerp_curve(BACK_KNOTS, x) - 0.26
     u_arch = max(0.0, min(1.0, (s - 0.05) / 0.90))
-    y_bot = y_spring + arch_rise * (sin(pi * u_arch) ** 0.85)
-    # 10-point cross-section creating 3 stepped shadow reveals along the front face and clean rear drip
+    # Smooth plump elliptical barrel-vault curve (04.jpg & 15.jpg)
+    c_val = max(0.0, 1.0 - (2.0 * u_arch - 1.0) ** 2)
+    y_bot = y_spring + arch_rise * (c_val ** 0.62)
+    # Subtle upward wave-ripple camber along the top edge of the peach lintel
+    y_top = y_top_base + 0.58 * sin(pi * u_arch)
     pts = [
         (x, y_top, zb),
         (x, y_top, zf),
-        (x, y_bot + 1.25, zf),
-        (x, y_bot + 1.25, zf - 0.22),
-        (x, y_bot + 0.62, zf - 0.22),
-        (x, y_bot + 0.62, zf - 0.44),
-        (x, y_bot, zf - 0.44),
+        (x, y_bot + 1.35, zf),
+        (x, y_bot + 1.35, zf - 0.24),
+        (x, y_bot + 0.68, zf - 0.24),
+        (x, y_bot + 0.68, zf - 0.48),
+        (x, y_bot, zf - 0.48),
         (x, y_bot, zb + 0.36),
         (x, y_bot + 0.55, zb + 0.36),
         (x, y_bot + 0.55, zb),
@@ -77,23 +76,21 @@ for i in range(n_seg + 1):
     rows_main.append(b.row(pts))
 b.loft(rows_main, closed=False, cap_ends=True)
 
-# 2. Left (West, Harston) & Right (East, Nicholson) peach-blush vertical portal cheek frames
-# Running from hole floor y=47.0 m cleanly up to the top of the arch fascia y=77.65 m
+# 2. Substantial blush-peach portal cheek piers narrowing clear opening to tall portrait ratio
 y_floor = 47.00
-for (px0, px1) in [(22.20, 23.35), (44.25, 45.40)]:
-    zf0, zf1 = lerp_curve(FRONT_KNOTS, px0) + 0.34, lerp_curve(FRONT_KNOTS, px1) + 0.34
-    zb0, zb1 = lerp_curve(BACK_KNOTS, px0) - 0.24, lerp_curve(BACK_KNOTS, px1) - 0.24
-    # Vertical prism with subtle outer chamfered projection
+for (px0, px1) in [(22.80, 24.08), (43.65, 44.85)]:
+    zf0, zf1 = lerp_curve(FRONT_KNOTS, px0) + 0.42, lerp_curve(FRONT_KNOTS, px1) + 0.42
+    zb0, zb1 = lerp_curve(BACK_KNOTS, px0) - 0.26, lerp_curve(BACK_KNOTS, px1) - 0.26
     r_bot = b.row([(px0, y_floor, zf0), (px1, y_floor, zf1), (px1, y_floor, zb1), (px0, y_floor, zb0)])
-    r_top = b.row([(px0, y_top, zf0), (px1, y_top, zf1), (px1, y_top, zb1), (px0, y_top, zb0)])
+    r_top = b.row([(px0, y_top_base, zf0), (px1, y_top_base, zf1), (px1, y_top_base, zb1), (px0, y_top_base, zb0)])
     b.loft([r_bot, r_top], closed=False, cap_ends=True)
 
-# 3. Bottom sill lip framing the base of the 8-storey void (y=46.85..47.35 m)
+# 3. Bottom sill lip framing the base of the 8-storey void (y=46.85..47.38 m)
 rows_sill = []
 for i in range(n_seg + 1):
     s = i / n_seg
     x = x0 + (x1 - x0) * s
-    zf = lerp_curve(FRONT_KNOTS, x) + 0.26
+    zf = lerp_curve(FRONT_KNOTS, x) + 0.30
     zb = lerp_curve(BACK_KNOTS, x) - 0.18
     rows_sill.append(b.row([
         (x, 46.85, zb),
@@ -103,4 +100,4 @@ for i in range(n_seg + 1):
     ]))
 b.loft(rows_sill, closed=False, cap_ends=True)
 
-b.export("RepulseBayDragonGateArch", "rbDragonGateArch", bevel=0.03, split_angle=0.52)
+b.export("RepulseBayDragonGateArch", "rbDragonGateArch", bevel=0.02, split_angle=0.58)

@@ -37,6 +37,7 @@
     ["night", "淺水灣夜色"]
   ],
   "scenery": ["repulse-bay_ground"],
+  "props": ["garden", "street", "roadside"],
   "shadows": true,
   "closeUp": [60, 30, 78],
   "azimuth": -0.42,

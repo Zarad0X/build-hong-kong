@@ -134,4 +134,5 @@ class MeshBuilder:
             factory,
             out_path,
             f"The Repulse Bay (109 Repulse Bay Road). Generated from studio/tools/repulse-bay/{script_name}",
+            stable=True,
         )

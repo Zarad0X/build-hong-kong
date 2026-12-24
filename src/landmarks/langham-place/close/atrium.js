@@ -23,15 +23,17 @@ window.langhamPlaceAtrium=(kit,S)=>{
     outgoingLight*=mix(c,vec3(2.3,2.3,2.2),strip)*(1.-.4*(1.-smoothstep(.004,.02,min(d.x,d.y))));
     // Polished: sky and the white masts stand in it as upright streaks.
     vec3 ray=lpRay(),rr=reflect(ray,vec3(0.,1.,0.));float az=atan(rr.x,rr.z),mast=smoothstep(.62,.8,lpV(vec2(az*14.,q.x*.15+q.y*.1)));
-    outgoingLight+=step(.5,lpN.y)*(lpSky(rr)*.55+vec3(.3)*mast)*(.07+.5*pow(1.-abs(ray.y),3.))*hkStrength;`,eyes,LP);
+    outgoingLight+=step(.5,lpN.y)*(lpSky(rr)*vec3(.62,.52,.40)+vec3(.62,.56,.46)*mast*mast)*(.05+.24*pow(1.-abs(ray.y),3.))*hkStrength;`,eyes,LP);
   // The hall floor leaves a well along Shanghai Street, so that both bridges come in under the open height (ref 40).
   const well=[-15,-9.5,-4,26];
   box(body,marble,-25.75,F-.03,13,21.5,.06,59);for(const [z,d] of [[-10.25,12.5],[34.25,16.5]])box(body,marble,-12.25,F-.03,z,5.5,.06,d);
   box(body,S.skybridgeGlass,well[0],F+.55,11,.05,1.1,30);box(body,darkMetal,well[0],F+1.12,11,.09,.07,30);
   for(const z of [well[2],well[3]]){box(body,S.skybridgeGlass,-12.25,F+.55,z,5.5,1.1,.05);box(body,darkMetal,-12.25,F+1.12,z,5.5,.07,.09);}
   box(body,marble,-23,5.24,-2,27,.06,90);
-  box(body,marble,-20.4,6.90,20,31,.1,43);box(body,marble,-20.4,12.10,-2.7,31,.1,11.6);
-  box(body,darkMetal,-20.4,11.9,-2.7,31,.3,11.6);box(body,S.skybridgeGlass,-20.4,12.7,3.05,31,1.1,.05);
+  // Both stop behind the stone wall; only the doorways reach the bridges.
+  box(body,marble,-21.7,6.90,20,28.4,.1,43);box(body,marble,-6.2,6.90,22.04,2.6,.1,4.5);
+  box(body,marble,-20.7,12.10,-2.7,30.4,.1,11.6);box(body,marble,-5.1,12.10,-.7,.8,.1,4.5);
+  box(body,darkMetal,-20.7,11.9,-2.7,30.4,.3,11.6);box(body,S.skybridgeGlass,-20.7,12.7,3.05,30.4,1.1,.05);
   // Two pillars clad in leaves; the tubes inside them spread and curl overhead.
   const leaf=mat(0x24402a,.8),r=hk.rng(1305),leaves=[];
   for(const [x,z,h,R] of [[-28.6,9.5,7.2,1.7],[-17.6,21.5,6.4,1.5]]){

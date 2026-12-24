@@ -69,7 +69,7 @@ window.langhamPlaceStreet=(kit,S)=>{
     const d=new T.Mesh(new T.CircleGeometry(.36,32),new T.MeshStandardMaterial({roughness:.5,map:hk.canvas(256,256,(c,W)=>{c.fillStyle="#c2222a";c.fillRect(0,0,W,W);c.fillStyle="#efeee9";c.fillRect(W*.1,W*.42,W*.8,W*.16);})}));
     d.position.set(x,2.5,z-.05);d.rotation.y=PI;ground.add(d);const b=new T.Mesh(new T.CircleGeometry(.36,32),post);b.position.set(x,2.5,z-.03);ground.add(b);}
   // Lighting columns, a short arm over the road; the lane at x 7.8 stays clear.
-  for(const [x,z,s] of [[-1.05,-24,1],[-1.05,20,1],[-1.05,62,1],[16.7,-68,-1],[-47.4,14,-1],[-47.4,-44,-1]]) R.lamp(x,z,s*PI/2);
+  for(const [x,z,s] of [[-1.05,-24,1],[-1.05,31,1],[-1.05,62,1],[16.7,-68,-1],[-47.4,14,-1],[-47.4,-44,-1]]) R.lamp(x,z,s*PI/2);
 
   // ---- Hydrants: two red, the yellow one on Portland Street (2021-09-02).
   R.hydrant(16.6,-14.6);R.hydrant(-.95,46.5);R.hydrant(-47.0,44.5,{color:"yellow"});

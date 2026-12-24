@@ -179,7 +179,7 @@ window.buildLanghamPlace=detail=>{
     }`;
   // pane: width and height in metres. bars: extra transoms as fractions of the height. pale: brightness of the
   // metal lines. clear: glass you see through; alpha is then what the reflection hides.
-  const mirror=(m,key,{pane=[1.31,4.23],bars=[.28],line=.05,pale=.30,amount=.60,tint=[.84,.95,1.04],body=[.026,.040,.054],wave=.012,uv=false,rooms=uv,clear=0}={})=>{
+  const mirror=(m,key,{pane=[1.31,4.23],bars=[.28],line=.05,pale=.30,amount=.60,tint=[.84,.95,1.04],body=[.026,.040,.054],wave=.012,uv=false,rooms=uv,clear=0,deep=false}={})=>{
     if(uv) m.defines={...m.defines,USE_UV:""};
     hk.shader(m,"lp-mirror-"+key,`
       vec3 mn=lpN,ray=lpRay();if(dot(mn,ray)>0.)mn=-mn;
@@ -190,8 +190,11 @@ window.buildLanghamPlace=detail=>{
       vec3 r=reflect(ray,normalize(mn+t*tilt.x+vec3(0.,tilt.y,0.)));
       float px=length(fwidth(reflect(ray,mn)))*1.3+.003+min(.4,1.3*length(fwidth(mn))/max(length(fwidth(hkPos)),1e-4)),fres=pow(1.-abs(dot(mn,ray)),3.);
       float a=${amount.toFixed(3)}+(.96-${amount.toFixed(3)})*fres;
-      float far=smoothstep(60.,230.,length(hkWorld-(hkAtlas?hkEye:cameraPosition))*smoothstep(.30,-.12,-ray.y)+(isOrthographic?300.:0.));
-      vec3 mir=lpCity(hkPos,r,px,far)*vec3(${tint.map(v=>v.toFixed(3))})*(.95+.10*lpH(id+3.));
+      float dist=isOrthographic?500.:length(hkWorld-(hkAtlas?hkEye:cameraPosition)),far=smoothstep(60.,230.,dist*(isOrthographic?1.:smoothstep(.30,-.12,-ray.y)));
+      vec3 mir=lpCity(hkPos,r,px,far)*vec3(${tint.map(v=>v.toFixed(3))})*(.95+.10*lpH(id+3.));${deep?`
+      // From afar and from the air the glass is steel blue, and darker the more it looks down (refs 22, 29, 43).
+      float dp=smoothstep(110.,330.,dist)*(1.-smoothstep(.30,.80,r.y));
+      mir=mix(mir,mix(vec3(dot(mir,vec3(.3,.5,.2))),mir,.35)*vec3(.47,.85,1.12)*mix(.88,.56,smoothstep(.12,-.65,r.y)),dp);`:""}
       vec3 inside=vec3(${body.map(v=>v.toFixed(3))})*(.75+.5*lpH(id+19.));
       vec2 d=min(k,1.-k)*S;${bars.map(b=>`d.y=min(d.y,abs(k.y-${b.toFixed(3)})*S.y);`).join("")}
       vec2 on=(1.-smoothstep(vec2(${(line/2).toFixed(4)}),vec2(${(line/2).toFixed(4)})+fw,d))*min(vec2(1.),vec2(${line.toFixed(4)})/fw+.02);
@@ -210,7 +213,7 @@ window.buildLanghamPlace=detail=>{
       outgoingLight=c;`,eyes,LP);
     return m;
   };
-  mirror(officeGlass,"office",{uv:true,bars:[.28,.64]});
+  mirror(officeGlass,"office",{uv:true,deep:true,bars:[.28,.64]});
 
   // 1B. Warm Pewter-Bronze Metallic Horizontal Louvers
   const louverMap=repeatTex(512,512,(c,W,H)=>{

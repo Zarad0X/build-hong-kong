@@ -1,11 +1,5 @@
 {
-  "id": "nam-shan-estate",
-  "name_zh": "南山邨",
-  "name_en": "Nam Shan Estate",
   "status": "draft",
-  "longitude": 114.1711771,
-  "latitude": 22.3340217,
-  "model_heading_degrees": 26,
   "sources": [
     {
       "label": "地政總署建築物輪廓及高程（CSDI）",
@@ -49,5 +43,35 @@
     }
   ],
   "tile_recipes": [],
-  "reference_urls": []
+  "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Playground_21-02-2024(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Playground_21-02-2024(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Playground_21-02-2024(3).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Playground_21-02-2024(4).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Playground_21-02-2024(6).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Playground_21-02-2024(7).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Playground_21-02-2024(8).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_21-02-2024(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_21-02-2024(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_21-02-2024(3).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_21-02-2024(4).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_15-02-2024.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_21-02-2024(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_(blue_sky).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Dai_Pai_Dong_21-02-2024(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Dai_Pai_Dong_21-02-2024(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Dai_Pai_Dong_21-02-2024(4).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Market_21-02-2024(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Market_21-02-2024(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Market_21-02-2024(4).jpg",
+    "https://commons.wikimedia.org/wiki/File:The_address_of_Nam_Shan_Estate_in_March_2021.jpg",
+    "https://commons.wikimedia.org/wiki/File:Housing_Department_Nam_Shan_Estate_office_Kowloon_West_%26_Sai_Kung_District_Tenancy_Management_office_(4)_Tai_Hang_Tung_Estate_Sub_-_office_in_August_2021.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Open_Space_201503.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Elderly_Health_Centre_201503.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_2015.jpg",
+    "https://commons.wikimedia.org/wiki/File:Banheunglau.jpg",
+    "https://commons.wikimedia.org/wiki/File:NamShanEstate_NamMingHouse.jpg",
+    "https://commons.wikimedia.org/wiki/File:Overlook_Nam_Shan_Estate.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Chuen_Road_2026.jpg"
+  ]
 }

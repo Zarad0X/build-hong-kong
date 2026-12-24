@@ -35,6 +35,7 @@
     ["roofs","天台俯瞰"],
     ["night","平台夜色"]
   ],
+  "props": ["tree","garden","street","roadside"],
   "scenery": ["nam-shan-estate_ground"],
   "shadows": true,
   "closeUp": [60,30,78],

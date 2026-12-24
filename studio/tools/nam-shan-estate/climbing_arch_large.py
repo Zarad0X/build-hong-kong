@@ -63,11 +63,11 @@ bm = bmesh.new()
 HALF_W = 0.36          # 0.72 m width between twin rails
 Y_RAD = 1.66           # 3.32 m span
 STRAIGHT_H = 0.22      # vertical foot leg height; crown z = 1.88 m
-RAIL_R = 0.026         # 52 mm OD painted steel pipe
-RUNG_R = 0.0175        # 35 mm OD horizontal rung pipe
-COLLAR_R = 0.023
-FLANGE_R = 0.058
-FLANGE_H = 0.026
+RAIL_R = 0.032         # 64 mm OD chunky painted steel pipe (matching 15/45.jpg)
+RUNG_R = 0.022         # 44 mm OD horizontal rung pipe
+COLLAR_R = 0.028
+FLANGE_R = 0.066
+FLANGE_H = 0.028
 
 # Twin parallel semicircular curved tubular rails with short straight vertical legs
 for side in (-1.0, 1.0):

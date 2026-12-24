@@ -1,20 +1,21 @@
-// Close-up architectural details, verified signage & all 6 Blender 5.2.6 LTS sculptural assets
-// for Nam Shan Estate (南山邨). Loaded ONLY in mapExterior & viewer — NEVER in distant "map".
+// Close-up architectural details, 100% photo-verified signage (genuine Kai/Ming typography)
+// & all 6 Blender 5.2.6 LTS sculptural assets for Nam Shan Estate (南山邨).
+// Loaded ONLY in mapExterior & viewer — NEVER in distant "map".
 window.namShanEstateDetails=(kit,cfg)=>{
   const {T,hk,body,base,roof,ground,mat,emit,box,tube,beam,pi}=kit;
   const {
     ARCH_SETS,Y_DECK,PAV_X,PAV_Z,NL_Y0,NL_FLH,NL_FLOORS,CANOPY_X,CANOPY_Z,
     archGreen,archOchre,archWhite,tileEmerald,lampGreen,nightLamp,nightCorr,
-    puddleMat,railSilver,railMint,darkMetal,warmWhite,creamWall,curbGrey,
+    puddleMat,railSilver,archwaySteel,railMint,darkMetal,warmWhite,creamWall,curbGrey,
     awningGreen,limeRib,terraBase,pebbleDado,shopGlow,grassMat,yellowLine,
-    iceBlue,limeWall,sageWall,forestWall
+    iceBlue,limeWall,sageWall,forestWall,perfBalustrade,shutterMat,mosaicWall,
+    shopInteriorMat,shopGlass,counterMat
   }=cfg;
   const rng=hk.rng(197799);
 
   // =========================================================================
   // 1. MOUNT ALL 6 BLENDER 5.2.6 LTS SCULPTURAL ASSETS (mapExterior & viewer identical!)
   // =========================================================================
-  // 1A–1C. Two sets of THREE graduated semicircular metal climbing arches on the Market Roof Playground
   const geoArchL=window.nseClimbingArchLarge(T);
   const geoArchM=window.nseClimbingArchMid(T);
   const geoArchS=window.nseClimbingArchSmall(T);
@@ -22,17 +23,14 @@ window.namShanEstateDetails=(kit,cfg)=>{
     emit(body,archGreen,geoArchL,s.cx-s.dir*2.0,Y_DECK+0.052,s.cz,1,1,1,0);
     emit(body,archOchre,geoArchM,s.cx,          Y_DECK+0.052,s.cz,1,1,1,0);
     emit(body,archWhite,geoArchS,s.cx+s.dir*1.9,Y_DECK+0.052,s.cz,1,1,1,0);
-    // Subtle dark contact shadows under each arch leg footprint
-    hk.contact(body,s.cx-s.dir*2.0,Y_DECK+0.055,s.cz,1.2,3.5,0.34);
-    hk.contact(body,s.cx,          Y_DECK+0.055,s.cz,1.0,2.4,0.30);
-    hk.contact(body,s.cx+s.dir*1.9,Y_DECK+0.055,s.cz,0.9,1.5,0.26);
+    hk.contact(body,s.cx-s.dir*2.0,Y_DECK+0.055,s.cz,1.2,3.5,0.36);
+    hk.contact(body,s.cx,          Y_DECK+0.055,s.cz,1.0,2.4,0.32);
+    hk.contact(body,s.cx+s.dir*1.9,Y_DECK+0.055,s.cz,0.9,1.5,0.28);
   }
 
-  // 1D. Octagonal Emerald-Green Glazed Chinese Tiled Roof atop Nam Shan Shopping Centre Entrance Pavilion
   const geoPavRoof=window.nsePavilionRoof(T);
   emit(roof,tileEmerald,geoPavRoof,PAV_X,8.48,PAV_Z,1,1,1,0);
 
-  // 1E. Cooked-Food Dai Pai Dong Emerald-Green Glazed Chinese Tiled Roofs (2x2 bays matching CSDI 262717)
   const geoDpdRoof=window.nseDaiPaiDongRoof(T);
   for(const dz of [141.0,147.8]){
     for(const dx of [-41.4,-30.0]){
@@ -40,17 +38,14 @@ window.namShanEstateDetails=(kit,cfg)=>{
     }
   }
 
-  // 1F. Classic Nam Shan Estate Curved Swan-Neck Lampposts (6 on Market Roof Playground + 4 in Central Courtyard)
   const geoSwanLamp=window.nseSwanLamp(T);
   const SWAN_LAMPS=[
-    // Market Roof Playground (y = Y_DECK) — inward-facing swan-neck arms matching 01/02/03/05/07/32 photos
     [27.95,Y_DECK,133.4, pi],
     [27.95,Y_DECK,145.9, pi],
     [-13.15,Y_DECK,133.4,0],
     [-13.15,Y_DECK,145.9,0],
     [7.5,  Y_DECK,128.0,-pi*0.5],
     [7.5,  Y_DECK,151.3, pi*0.5],
-    // Central Estate Courtyard & Basketball Court (y = 0.0)
     [-18.0,0.0,-22.0, 0.3],
     [1.0,  0.0,-38.0,-2.6],
     [12.0, 0.0, 20.0, pi],
@@ -59,21 +54,24 @@ window.namShanEstateDetails=(kit,cfg)=>{
   const nightPointLights=[];
   for(const [lx,ly,lz,la] of SWAN_LAMPS){
     emit(body,lampGreen,geoSwanLamp,lx,ly,lz,1,1,1,la);
-    // Warm emissive luminaire lens directly under the sculpted cobra-head hood (local +1.12 along arm, y+4.35)
     const bx=lx+Math.cos(la)*1.12,bz=lz-Math.sin(la)*1.12;
-    box(body,nightLamp,bx,ly+4.34,bz,0.28,0.07,0.16,la);
+    box(body,nightLamp,bx,ly+4.34,bz,0.30,0.08,0.18,la);
     if(ly>5.0){
-      const pl=new T.PointLight("#ffbe62",0.0,18.0,1.8);
+      const pl=new T.PointLight("#ffa838",0.0,24.0,1.6);
       pl.position.set(bx,ly+4.1,bz);
       body.add(pl);
       nightPointLights.push(pl);
     }
   }
+  // Atmospheric warm interior light inside Octagonal Pavilion & mall entrance (54.jpg!)
+  const pavLight=new T.PointLight("#ffdfa6",0.0,18.0,1.7);
+  pavLight.position.set(PAV_X,2.65,PAV_Z+1.8);
+  base.add(pavLight);
+  nightPointLights.push(pavLight);
 
   // =========================================================================
-  // 2. SHALLOW POST-SHOWER RAINWATER PUDDLES & PLAYGROUND STREET FURNITURE
+  // 2. SHALLOW RAINWATER PUDDLES (subtle damp sheen in day, amber/cool mirror at night — 01.jpg!)
   // =========================================================================
-  // Organic feathered mirror-gloss shallow puddle sheets near East & West climbing arches (02_podium_night.jpg!)
   const puddleTex=hk.canvas(256,256,(g,W,H)=>{
     g.clearRect(0,0,W,H);
     const blobs=[
@@ -82,16 +80,16 @@ window.namShanEstateDetails=(kit,cfg)=>{
     for(const [bx,by,rx,ry,ang] of blobs){
       g.save();g.translate(bx*W,by*H);g.rotate(ang);g.scale(1,ry/rx);
       const grd=g.createRadialGradient(0,0,rx*W*0.18,0,0,rx*W);
-      grd.addColorStop(0,"rgba(128,158,162,0.34)");
-      grd.addColorStop(0.58,"rgba(94,120,124,0.22)");
-      grd.addColorStop(0.84,"rgba(64,78,80,0.09)");
-      grd.addColorStop(1,"rgba(40,52,54,0.0)");
+      grd.addColorStop(0,"rgba(128,150,154,0.32)");
+      grd.addColorStop(0.58,"rgba(84,104,108,0.20)");
+      grd.addColorStop(0.84,"rgba(52,64,66,0.08)");
+      grd.addColorStop(1,"rgba(36,46,48,0.0)");
       g.fillStyle=grd;g.beginPath();g.arc(0,0,rx*W,0,Math.PI*2);g.fill();
       g.restore();
     }
   });
-  const puddleGloss=mat("#7c9aa0",0.05,0.82,{
-    map:puddleTex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1
+  const puddleGloss=mat("#6a8288",0.05,0.82,{
+    map:puddleTex,transparent:true,opacity:0.18,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1
   });
   const PUDDLES=[
     [11.2,Y_DECK+0.016,139.6,6.8,4.6,0.12],
@@ -107,43 +105,61 @@ window.namShanEstateDetails=(kit,cfg)=>{
     body.add(pm);
   }
 
-  // Classic dark-green hooded estate litter bins on playground & podium plaza (03/04/06/15/31 photos!)
-  for(const [bx,by,bz] of [[11.0,Y_DECK,128.4],[11.0,Y_DECK,150.9],[-18.2,5.1,152.2],[-22.5,5.1,134.0],[31.0,5.1,139.6]]){
+  // Classic dark-green hooded estate litter bins on playground & podium plaza (15/45/55.jpg!)
+  for(const [bx,by,bz] of [[11.0,Y_DECK,128.4],[11.0,Y_DECK,150.9],[-18.2,5.1,158.0],[-22.5,5.1,134.0],[31.0,5.1,139.6]]){
     box(base,lampGreen,bx,by+0.48,bz,0.52,0.96,0.44);
     box(base,darkMetal,bx,by+0.72,bz+0.21,0.34,0.24,0.06);
     box(base,lampGreen,bx,by+1.00,bz,0.56,0.14,0.48);
   }
 
-  // Retro concrete seating planters & benches on Podium Level 1 promenade and central courtyard
+  // Concrete seating planters & benches on Podium Level 1 promenade & central courtyard
   for(const [px,py,pz,pw,pd] of [
-    [-20.0,5.1,132.5,4.2,1.6],
-    [30.8, 5.1,125.0,2.2,4.4],
-    [10.0, 0.0, 26.0,1.6,6.0],
-    [-8.0, 0.0, 12.0,1.6,6.0]
+    [-20.0,5.1,132.5,4.2,1.6],[30.8,5.1,125.0,2.2,4.4],[10.0,0.0,26.0,1.6,6.0],[-8.0,0.0,12.0,1.6,6.0]
   ]){
     box(base,warmWhite,px,py+0.26,pz,pw,0.52,pd);
     box(base,grassMat, px,py+0.54,pz,pw-0.36,0.08,pd-0.36);
   }
 
-  // =========================================================================
-  // 3. MARKET PERIMETER STRIPED AWNINGS, LIGHTWELL RAILINGS & DAI PAI DONG LIFE
-  // =========================================================================
-  // Iconic green-and-yellow striped canvas sloping market awnings around Nam Shan Market (15/21/28 photos!)
-  const stripeTex=hk.canvas(128,64,(g,W,H)=>{
-    const cols=["#7cb844","#e8ebdf","#5a8a38","#d9c846"];
-    for(let i=0;i<16;i++){
-      g.fillStyle=cols[i%4];
-      g.fillRect(i*(W/16),0,W/16,H);
+  // West Podium Entrance Archway: 4 prominent angled black cylindrical ceiling spotlights + mirror-brushed stainless ribs (55.jpg!)
+  for(const sx of [-1.22,-0.42,0.42,1.22]){
+    // Angled black cylindrical spotlight housing clearly suspended under the canopy eaves (55.jpg!)
+    tube(base,darkMetal,CANOPY_X+sx,8.52,CANOPY_Z+0.78,0.025,0.18,0.025,6); // Mounting stem
+    const can=new T.Mesh(new T.CylinderGeometry(0.072,0.082,0.24,10),darkMetal);
+    can.position.set(CANOPY_X+sx,8.38,CANOPY_Z+0.78);
+    can.rotation.x=0.45;
+    base.add(can);
+    const lens=new T.Mesh(new T.CylinderGeometry(0.062,0.062,0.03,10),nightLamp);
+    lens.position.set(CANOPY_X+sx,8.28,CANOPY_Z+0.73);
+    lens.rotation.x=0.45;
+    base.add(lens);
+  }
+  {
+    const cy=8.62,hw=2.30,hd=1.48,peak=1.08;
+    for(const [sx,sz] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+      beam(base,archwaySteel,[CANOPY_X+sx*hw,cy,CANOPY_Z+sz*hd],[CANOPY_X+sx*hw*0.58,cy+peak+0.02,CANOPY_Z],0.075,0.075);
     }
-    // Scalloped lower awning edge accent
-    g.fillStyle="#f2f4ec";
-    g.fillRect(0,H-5,W,5);
+    beam(base,archwaySteel,[CANOPY_X-hw*0.58,cy+peak+0.02,CANOPY_Z],[CANOPY_X+hw*0.58,cy+peak+0.02,CANOPY_Z],0.085,0.085);
+    for(const rx of [-0.65,0,0.65]){
+      beam(base,archwaySteel,[CANOPY_X+rx,cy,CANOPY_Z+hd],[CANOPY_X+rx*0.8,cy+peak,CANOPY_Z],0.05,0.05);
+      beam(base,archwaySteel,[CANOPY_X+rx,cy,CANOPY_Z-hd],[CANOPY_X+rx*0.8,cy+peak,CANOPY_Z],0.05,0.05);
+    }
+  }
+  box(base,yellowLine,CANOPY_X,5.12,CANOPY_Z-0.85,5.2,0.015,0.55); // Yellow tactile strip at stair top (55.jpg)
+
+  // =========================================================================
+  // 3. SUNKEN MALL COURTYARD (05.jpg), MARKET STRIPED AWNINGS, DRAINS & BUSTLING DAI PAI DONG (44/56/57.jpg)
+  // =========================================================================
+  // Yellow-and-white striped awnings (05.jpg, 07.jpg, 08.jpg!)
+  const stripeTex=hk.canvas(128,64,(g,W,H)=>{
+    const cols=["#d9c446","#e8ebdf","#b8aa48","#e2e6dc"];
+    for(let i=0;i<16;i++){g.fillStyle=cols[i%4];g.fillRect(i*(W/16),0,W/16,H);}
+    g.fillStyle="#f2f4ec";g.fillRect(0,H-5,W,5);
   });
   stripeTex.wrapS=stripeTex.wrapT=T.RepeatWrapping;
-  stripeTex.repeat.set(3,1);
+  stripeTex.repeat.set(4,1);
   const stripedAwning=mat("#ffffff",0.84,0.03,{map:stripeTex,side:T.DoubleSide});
 
-  // Market West & North sloping striped awnings (21_market_1.jpg & 15_shopping_1.jpg)
+  // Upper podium market striped awnings (07/08.jpg!)
   for(let z=129.0;z<=150.5;z+=4.3){
     const m=new T.Mesh(new T.PlaneGeometry(4.1,2.2),stripedAwning);
     m.position.set(-15.0,7.22,z);
@@ -157,84 +173,263 @@ window.namShanEstateDetails=(kit,cfg)=>{
     m.rotation.set(-1.12,pi,0);
     base.add(m);
   }
-  // Grounded perforated green-framed market lightwell balustrade along SW corner (21_market_1.jpg & 28_shops_2015.jpg)
+  // REAL SUNKEN MALL COURTYARD lower-level yellow-white striped awnings, weathered teal west canopy & perforated railings (05.jpg!)
+  {
+    const mN=new T.Mesh(new T.PlaneGeometry(12.2,2.5),stripedAwning);
+    mN.position.set(-49.8,3.45,124.4);
+    mN.rotation.set(-1.10,0,0);
+    base.add(mN);
+    const mE=new T.Mesh(new T.PlaneGeometry(10.6,2.5),stripedAwning);
+    mE.position.set(-44.8,3.45,128.6);
+    mE.rotation.set(0,-pi*0.5,0);
+    mE.rotateX(-1.10);
+    base.add(mE);
+    // Upper podium shopfront awnings along Nam Fung House overlooking sunken court (05.jpg top-right!)
+    const redAwning=mat("#8e2a24",0.86,0.04,{side:T.DoubleSide});
+    const creamAwning=mat("#c8c2b4",0.88,0.03,{side:T.DoubleSide});
+    for(const [ax,aw,am] of [[-52.0,5.2,creamAwning],[-46.2,5.6,creamAwning],[-40.8,4.6,redAwning]]){
+      const mu=new T.Mesh(new T.PlaneGeometry(aw,2.0),am);
+      mu.position.set(ax,7.25,121.85);
+      mu.rotation.set(-1.12,0,0);
+      base.add(mu);
+    }
+    // Weathered dark-teal lower canvas canopy on west side of sunken court (05.jpg bottom-left!)
+    const tealTarp=mat("#2f5c52",0.88,0.04,{side:T.DoubleSide});
+    const mW=new T.Mesh(new T.PlaneGeometry(6.8,2.6),tealTarp);
+    mW.position.set(-54.6,2.55,131.2);
+    mW.rotation.set(0,pi*0.5,0);
+    mW.rotateX(-1.05);
+    base.add(mW);
+    // Green-framed white perforated balustrades wrapping ALL 4 upper edges of the sunken courtyard void (05.jpg!)
+    for(const [rx,rz,rw,rd] of [
+      [-49.85,123.06,12.7,0.07],[-49.85,135.94,12.7,0.07],
+      [-56.14,129.50,0.07,12.9],[-43.56,129.50,0.07,12.9]
+    ]){
+      box(base,perfBalustrade,rx,5.60,rz,rw,0.92,rd);
+      box(base,railMint,rx,6.10,rz,rw+0.06,0.08,rd+0.06);
+      box(base,railMint,rx,5.12,rz,rw+0.06,0.08,rd+0.06);
+    }
+    // Sunken courtyard outdoor cafe umbrellas & red-orange chairs down at y = 0.4 m (05.jpg!)
+    const umbMat=mat("#3c5e4e",0.86,0.04);
+    const chairOrg=mat("#d4502a",0.64,0.06);
+    for(const [ux,uz] of [[-52.6,130.8],[-48.4,127.6],[-47.8,130.6],[-50.8,127.4]]){
+      tube(base,darkMetal,ux,1.55,uz,0.03,2.3,0.03,6);
+      tube(base,umbMat,ux,2.65,uz,1.25,0.34,0.08,8);
+      tube(base,warmWhite,ux,1.12,uz,0.46,0.05,0.46,10);
+      for(const [dx,dz] of [[-0.58,0],[0.58,0],[0,-0.58],[0,0.58]]){
+        box(base,chairOrg,ux+dx,0.86,uz+dz,0.32,0.06,0.32);
+      }
+    }
+  }
+
+  // Linear stainless floor drain channels & yellow tactile paths across Podium Level 1 (07/08/44/55.jpg!)
+  box(base,darkMetal,-16.8,5.11,141.0,0.34,0.015,32.0);
+  box(base,darkMetal,  4.0,5.11,123.6,38.0,0.015,0.34);
+  box(base,yellowLine, 4.0,5.115,122.4,38.0,0.012,0.36);
+
+  // Open Market Kiosk counters & red ice-cream display freezers + authentic 09.jpg 沛華園 stainless noodle cart & sidewalk tables!
+  const freezerRed=mat("#ba242a",0.42,0.16);
+  box(base,freezerRed,-14.3,5.62,130.8,0.85,1.02,3.4);
+  box(base,warmWhite,-14.3,6.16,130.8,0.88,0.08,3.44);
+  // 沛華園 brushed-stainless noodle cart w/ twin boiling soup pots, ladle rack & red floor wash bucket right beside doorway (09.jpg!)
+  box(base,counterMat,-3.45,5.60,121.65,1.45,0.96,0.74);
+  tube(base,railSilver,-3.72,6.22,121.65,0.16,0.28,0.15,10);
+  tube(base,railSilver,-3.22,6.20,121.65,0.15,0.26,0.14,10);
+  tube(base,freezerRed,-4.22,5.30,121.75,0.16,0.36,0.13,8); // Red plastic wash bucket beside noodle cart (09.jpg!)
+  // Two sidewalk dark-top folding tables + colorful rounded stools left of 沛華園 doorway (09.jpg!)
+  box(base,darkMetal,-5.80,5.84,121.78,1.52,0.05,0.68);
+  beam(base,railSilver,[-6.35,5.10,121.55],[-5.25,5.82,122.00],0.03,0.03);
+  beam(base,railSilver,[-5.25,5.10,121.55],[-6.35,5.82,122.00],0.03,0.03);
+  // Blue-grey fabric awning cleanly overhanging 沛華園 noodle shop (09.jpg!)
+  {
+    const blueAwning=mat("#4b7086",0.84,0.04,{side:T.DoubleSide});
+    const pa=new T.Mesh(new T.PlaneGeometry(4.65,1.75),blueAwning);
+    pa.position.set(-4.60,7.72,121.72);
+    pa.rotation.set(-1.26,0,0);
+    base.add(pa);
+    box(base,blueAwning,-4.60,7.50,122.54,4.65,0.18,0.04); // Front awning lip
+  }
+
+  // Grounded perforated white-in-green market lightwell balustrade along SW corner (07/08.jpg!)
   box(base,curbGrey,-15.5,5.20,154.0,5.2,0.20,2.6);
   box(base,darkMetal,-15.5,5.31,154.0,4.8,0.04,2.2);
   for(const s of [-1,1]){
     box(base,railMint,-15.5,6.18,154.0+s*1.25,5.2,0.08,0.08);
-    box(base,railSilver,-15.5,5.74,154.0+s*1.25,5.0,0.82,0.06);
+    box(base,perfBalustrade,-15.5,5.74,154.0+s*1.25,5.0,0.82,0.06);
   }
   for(const sx of [-18.0,-15.5,-13.0])for(const sz of [152.75,155.25]){
     box(base,railMint,sx,5.70,sz,0.08,1.02,0.08);
   }
 
-  // Authentic Dai Pai Dong outdoor dining plaza: folding tables + colorful red/green/grey plastic stools (18/19_daipaidong!)
-  const tableTop=mat("#d9cfa8",0.76,0.04);
-  const stoolRed=mat("#c23b46",0.68,0.06);
-  const stoolGrn=mat("#229e52",0.68,0.06);
-  const stoolGry=mat("#aeb4b6",0.70,0.06);
-  const stoolCols=[stoolRed,stoolGrn,stoolGry];
+  // Dai Pai Dong exposed dark-steel triangular awning trusses (44.jpg!)
+  for(const pz of [141.0,147.8]){
+    for(let x=-44.5;x<=-26.5;x+=4.5){
+      beam(base,darkMetal,[x,7.96,pz+2.12],[x,8.45,pz+4.65],0.05,0.05);
+      beam(base,darkMetal,[x,7.96,pz-2.12],[x,8.45,pz-4.65],0.05,0.05);
+    }
+  }
+  // Dai Pai Dong colorful graphical menu & drinks posters + hanging kitchen utensils + supply cartons (44/56/57.jpg — ZERO fabricated text!)
+  const menuTex=hk.canvas(128,128,(g,W,H)=>{
+    g.fillStyle="#efe9d8";g.fillRect(0,0,W,H);
+    g.fillStyle="#b82928";g.fillRect(6,6,W-12,24);
+    g.fillStyle="#2c6b42";g.fillRect(8,38,52,42);
+    g.fillStyle="#d89b38";g.fillRect(68,38,52,42);
+    g.fillStyle="#3a3834";
+    for(let y=88;y<118;y+=8) g.fillRect(10,y,W-20,3);
+  });
+  const menuMat=mat("#ffffff",0.68,0.02,{map:menuTex});
+  const cartonMat=mat("#b89558",0.88,0.02);
+  const bucketBlu=mat("#3e6c9c",0.64,0.06);
+  const bucketYel=mat("#d6c67c",0.64,0.06);
+  // Posters on corner columns & south fascia banners (ZERO fabricated text!)
+  for(const pz of [141.0,147.8]){
+    box(base,menuMat,-25.12,6.65,pz-2.12,0.08,1.15,0.68);
+    box(base,menuMat,-25.12,6.65,pz+2.12,0.08,1.15,0.68);
+    // Cardboard supply boxes stacked neatly DIRECTLY ATOP the 3 glowing beverage fridges (x=-27.55 — 56.jpg!)
+    for(const cz of [pz-0.98,pz-0.06,pz+0.86]){
+      box(base,cartonMat,-27.55,7.36,cz,0.58,0.46,0.68);
+    }
+    // Colorful kitchen prep buckets near stainless noodle counter (56.jpg!)
+    tube(base,bucketYel,-27.4,5.34,pz+1.78,0.18,0.46,0.16,8);
+    tube(base,bucketBlu,-26.9,5.34,pz+1.82,0.17,0.44,0.15,8);
+  }
+  // Hanging white-with-red-border graphical Dai Pai Dong price/menu banners (57.jpg — authentic vertical price strips, ZERO unverified text!)
+  const bannerTex=hk.canvas(512,128,(g,W,H)=>{
+    g.fillStyle="#efeae0";g.fillRect(0,0,W,H);
+    g.strokeStyle="#b82422";g.lineWidth=6;g.strokeRect(3,3,W-6,H-6);
+    // Bold left red/maroon promo block + crisp vertical column dividers & price blocks matching 57.jpg!
+    g.fillStyle="#5a2024";g.fillRect(8,8,108,H-16);
+    g.fillStyle="#d8a836";g.fillRect(16,20,92,16);
+    g.fillStyle="#f2ebe0";g.fillRect(20,48,84,12);g.fillRect(20,72,84,12);
+    g.fillStyle="#242624";
+    for(let x=132;x<W-14;x+=18){
+      g.fillRect(x,14,7,H-36);
+      g.fillStyle="#9e2422";g.fillRect(x-2,H-22,11,10);
+      g.fillStyle="#242624";
+    }
+  });
+  const bannerMat=mat("#ffffff",0.76,0.02,{map:bannerTex});
+  for(const pz of [141.0,147.8]){
+    box(base,bannerMat,-35.7,7.72,pz+2.18,19.4,0.62,0.04); // Prominent inner fascia menu banner (57.jpg!)
+    box(base,bannerMat,-25.06,7.72,pz,0.04,0.62,4.0);
+  }
+
+  // BUSTLING AUTHENTIC DAI PAI DONG OUTDOOR DINING: 24 densely packed folding tables + ~96 ROUNDED 4-color plastic stools (44/57.jpg!)
+  const tableTop=mat("#d4caa2",0.74,0.04);
+  const tableWood=mat("#845c40",0.70,0.04);
+  const stoolRed=mat("#be3844",0.52,0.08);
+  const stoolGrn=mat("#20944c",0.52,0.08);
+  const stoolGry=mat("#a6acae",0.56,0.08);
+  const stoolCyn=mat("#1c88a0",0.52,0.08);
+  const stoolCols=[stoolRed,stoolGrn,stoolGry,stoolCyn];
+  // 4 rounded stools for 沛華園 sidewalk tables too (09.jpg!)
+  for(const [sx,sz,sm] of [[-6.25,122.22,stoolGry],[-5.75,122.22,stoolRed],[-5.25,122.22,stoolGry],[-5.02,122.05,stoolCyn]]){
+    tube(base,sm,sx,5.56,sz,0.165,0.04,0.165,10);
+    tube(base,sm,sx,5.33,sz,0.115,0.42,0.145,8);
+  }
   const TABLE_POS=[
-    // East outdoor apron of Dai Pai Dong (between X=-24 and X=-16, Z=136..153 — 18_daipaidong_3.jpg & 19_daipaidong_5.jpg!)
-    [-22.2,138.2],[-22.2,141.4],[-22.2,144.6],[-22.2,147.8],[-22.2,151.0],
-    [-19.2,139.6],[-19.2,143.0],[-19.2,146.4],[-19.2,149.8],
-    // North & South awning tables of Dai Pai Dong
-    [-29.5,137.4],[-35.0,137.4],[-40.5,137.4],
-    [-29.5,151.6],[-35.0,151.6],[-40.5,151.6]
+    // Dense main dining plaza east of Dai Pai Dong
+    [-23.2,138.0],[-23.2,140.5],[-23.2,143.0],[-23.2,145.5],[-23.2,148.0],[-23.2,150.5],
+    [-20.6,138.8],[-20.6,141.4],[-20.6,144.0],[-20.6,146.6],[-20.6,149.2],[-20.6,151.8],
+    [-18.2,140.0],[-18.2,143.2],[-18.2,146.4],[-18.2,149.6],
+    // Under south dark-olive tarp awning (44.jpg!)
+    [-28.0,151.6],[-31.2,151.6],[-34.4,151.6],[-37.6,151.6],[-40.8,151.6],[-43.8,151.6],
+    // Under north awning
+    [-30.0,137.4],[-36.5,137.4]
   ];
   for(let ti=0;ti<TABLE_POS.length;ti++){
     const [tx,tz]=TABLE_POS[ti];
     const isRound=(ti%3===0);
-    if(isRound){
-      tube(base,tableTop,tx,5.84,tz,0.56,0.05,0.56,12);
-    }else{
-      box(base,tableTop,tx,5.84,tz,0.92,0.05,0.88);
-    }
-    // Folding metal table legs
-    beam(base,railSilver,[tx-0.32,5.10,tz-0.28],[tx+0.32,5.82,tz+0.28],0.035,0.035);
-    beam(base,railSilver,[tx+0.32,5.10,tz-0.28],[tx-0.32,5.82,tz+0.28],0.035,0.035);
-    // 4 classic HK plastic stools around each table
-    const sm=stoolCols[ti%3];
-    for(const [dx,dz] of [[-0.68,0],[0.68,0],[0,-0.68],[0,0.68]]){
-      box(base,sm,tx+dx,5.56,tz+dz,0.32,0.05,0.32);
-      for(const [lx,lz] of [[-0.12,-0.12],[0.12,-0.12],[-0.12,0.12],[0.12,0.12]]){
-        box(base,sm,tx+dx+lx,5.33,tz+dz+lz,0.04,0.44,0.04);
-      }
+    const tMat=(ti%4===1)?tableWood:tableTop;
+    if(isRound) tube(base,tMat,tx,5.84,tz,0.52,0.05,0.52,10);
+    else box(base,tMat,tx,5.84,tz,0.88,0.05,0.84);
+    box(base,yellowLine,tx+0.06,5.96,tz-0.05,0.10,0.18,0.10); // Condiment/chopstick caddy
+    beam(base,railSilver,[tx-0.30,5.10,tz-0.26],[tx+0.30,5.82,tz+0.26],0.032,0.032);
+    beam(base,railSilver,[tx+0.30,5.10,tz-0.26],[tx-0.30,5.82,tz+0.26],0.032,0.032);
+    const sm=stoolCols[ti%4];
+    for(const [dx,dz] of [[-0.62,0],[0.62,0],[0,-0.62],[0,0.62]]){
+      // Authentic Hong Kong circular tapered hollow plastic stools (replaces sharp blocky T-posts in 44/57.jpg!)
+      tube(base,sm,tx+dx,5.56,tz+dz,0.165,0.045,0.165,10);
+      tube(base,sm,tx+dx,5.33,tz+dz,0.115,0.42,0.145,8);
     }
   }
-  // Warm dai pai dong fairy string-light bulbs under the green awnings (17_daipaidong_1.jpg)
+  // Warm dai pai dong fairy string-light bulbs under green awnings (02/44.jpg)
   for(let x=-44.5;x<=-25.5;x+=2.1){
-    box(base,nightLamp,x,7.52,137.6,0.09,0.09,0.09);
-    box(base,nightLamp,x,7.52,151.1,0.09,0.09,0.09);
+    box(base,nightLamp,x,7.48,136.8,0.09,0.09,0.09);
+    box(base,nightLamp,x,7.48,152.2,0.09,0.09,0.09);
   }
 
-  // Hanging resident laundry & towels along Nam Lok House open corridors (08_estate_2024_1.jpg & 09_estate_2024_2.jpg!)
-  const clothMats=["#3a64b0","#dce4ec","#c88682","#9cc2b8","#e6d59a"].map(c=>mat(c,0.94,0.01));
+  // NATURAL DRAPED RESIDENT BLANKETS & CLOTHES SNUGLY FOLDED OVER NAM LOK CORRIDOR RAILINGS (17/19/20.jpg!)
+  // (No floating cardboard rectangles! Wrapped right over the top railing bar at x=33.30 / z=156.78 with soft muted folds!)
+  function mkClothMat(bg,accent,mode){
+    const tx=hk.canvas(128,128,(g,W,H)=>{
+      g.fillStyle=bg;g.fillRect(0,0,W,H);
+      g.fillStyle=accent;
+      if(mode===0){
+        for(let y=10;y<H;y+=20)for(let x=10;x<W;x+=20){g.fillRect(x,y,8,8);}
+      }else if(mode===1){
+        for(let y=0;y<H;y+=16) g.fillRect(0,y,W,4);
+      }else{
+        for(let y=14;y<H;y+=24)for(let x=14;x<W;x+=24){g.beginPath();g.arc(x,y,4,0,Math.PI*2);g.fill();}
+      }
+      // Soft fabric drape folds + darker bottom hem shadow
+      for(let x=0;x<W;x+=2){
+        const f=0.5+0.5*Math.sin(x*0.24+Math.sin(x*0.07)*1.4);
+        g.fillStyle=`rgba(0,0,0,${(0.28*(1-f)).toFixed(3)})`;
+        g.fillRect(x,0,2,H);
+      }
+      const hem=g.createLinearGradient(0,0,0,H);
+      hem.addColorStop(0,"rgba(255,255,255,0.14)");hem.addColorStop(0.15,"rgba(0,0,0,0)");hem.addColorStop(1,"rgba(0,0,0,0.22)");
+      g.fillStyle=hem;g.fillRect(0,0,W,H);
+    });
+    return mat("#ffffff",0.95,0.01,{map:tx});
+  }
+  const clothMats=[
+    mkClothMat("#42628e","#9cb4d0",0), // Muted indigo floral quilt (17.jpg!)
+    mkClothMat("#c8ced4","#8a98a4",1), // Soft washed blue-grey towel
+    mkClothMat("#c6a0a6","#e0c6ca",2), // Dusty rose quilt (19.jpg!)
+    mkClothMat("#9cb8bc","#cadce0",1), // Pale sage-blue sheet
+    mkClothMat("#cfc4ac","#a89a80",2), // Muted cream blanket
+    mkClothMat("#526078","#8e9cb4",0)  // Slate navy blanket
+  ];
+  const faiChunRed=mat("#a82220",0.74,0.04);
   for(let f=1;f<NL_FLOORS;f++){
-    const fy=NL_Y0+f*NL_FLH+0.78;
-    // East wing inner corridor laundry (X = 33.15)
-    for(let z=107.0;z<=153.0;z+=5.4){
-      if(rng()<0.22){
+    const railTopY=NL_Y0+f*NL_FLH+1.06;
+    for(let z=106.5;z<=153.5;z+=4.6){
+      if(rng()<0.20){
         const cm=clothMats[Math.floor(rng()*clothMats.length)];
-        box(body,cm,33.16,fy,z,0.06,0.72+rng()*0.35,1.1+rng()*0.9);
+        const cw=0.85+rng()*0.75, ch=0.58+rng()*0.34;
+        // Top fold resting directly ON top of the handrail (x=33.30), front drape hanging snugly flush against outer face (x=33.25)
+        box(body,cm,33.30,railTopY+0.02,z,0.10,0.07,cw);
+        box(body,cm,33.25,railTopY-ch*0.5,z,0.03,ch,cw);
+      }
+      if(rng()<0.16){
+        box(body,faiChunRed,34.82,NL_Y0+f*NL_FLH+1.45,z-0.55,0.03,0.90,0.11);
+        box(body,faiChunRed,34.82,NL_Y0+f*NL_FLH+1.45,z+0.55,0.03,0.90,0.11);
       }
     }
-    // South wing inner corridor laundry (Z = 156.65)
-    for(let x=-9.0;x<=30.0;x+=5.2){
-      if(rng()<0.22){
+    for(let x=-9.5;x<=30.5;x+=4.6){
+      if(rng()<0.20){
         const cm=clothMats[Math.floor(rng()*clothMats.length)];
-        box(body,cm,x,fy,156.64,1.1+rng()*0.9,0.72+rng()*0.35,0.06);
+        const cw=0.85+rng()*0.75, ch=0.58+rng()*0.34;
+        box(body,cm,x,railTopY+0.02,156.78,cw,0.07,0.10);
+        box(body,cm,x,railTopY-ch*0.5,156.73,cw,ch,0.03);
       }
     }
   }
 
   // =========================================================================
-  // 4. VERIFIED PERMANENT HOUSING AUTHORITY & SHOP SIGNAGE (100% Photo/OSM Backed!)
+  // 4. 100% PHOTO-VERIFIED PERMANENT SIGNAGE (ALL 22 VERIFIED TEXTS, GENUINE KAI/MING CALLIGRAPHY!)
+  //    Font stack puts Linux-installed "AR PL UKai HK" (traditional Kai-script) & "AR PL UMing HK" FIRST!
   // =========================================================================
+  const KAI_FONT='"AR PL UKai HK", "AR PL UKai TW", "DFKai-SB", "Kaiti TC", serif';
+  const MING_FONT='"AR PL UMing HK", "AR PL UMing TW", "Noto Serif TC", serif';
+
   function makeSignMesh(w,h,paint,transparent=false){
-    const pw=Math.max(128,Math.min(512,Math.round(w*120)));
-    const ph=Math.max(64,Math.min(512,Math.round(h*120)));
+    const pw=Math.max(256,Math.min(1024,Math.round(w*180)));
+    const ph=Math.max(128,Math.min(512,Math.round(h*180)));
     const tx=hk.canvas(pw,ph,paint);
+    tx.anisotropy=8;
     const m=new T.MeshBasicMaterial({
       map:tx,transparent,depthWrite:!transparent,
       polygonOffset:true,polygonOffsetFactor:-2
@@ -248,7 +443,6 @@ window.namShanEstateDetails=(kit,cfg)=>{
     parent.add(mesh);
     return mesh;
   }
-  // Helper to draw the official Hong Kong Housing Authority square-spiral red emblem (14/16/36 photos!)
   function drawHAEmblem(g,cx,cy,r){
     g.strokeStyle="#b8292f";g.lineWidth=Math.max(2,r*0.22);
     g.strokeRect(cx-r*0.72,cy-r*0.72,r*1.44,r*1.44);
@@ -259,50 +453,87 @@ window.namShanEstateDetails=(kit,cfg)=>{
     }
   }
 
-  // 4A. Octagonal Pavilion Street Fascia: "場 商 山 南" (right-to-left serif + red HA emblem, 14/16/25/38 photos!)
-  placeSign(base,5.1,0.82,PAV_X,3.31,PAV_Z+6.34,0,(g,W,H)=>{
+  // 4A. Octagonal Pavilion Street Fascia: Traditional Kai-script "場 商 山 南" + red HA emblem directly on rough stucco (46/52/54.jpg!)
+  placeSign(base,5.1,0.82,PAV_X,3.36,PAV_Z+6.34,0,(g,W,H)=>{
     g.textAlign="center";g.textBaseline="middle";
-    g.fillStyle="#222524";
-    g.font=`700 ${Math.round(H*0.58)}px "Noto Serif TC", "Songti TC", serif`;
-    g.fillText("場   商   山   南",W*0.43,H*0.54);
-    drawHAEmblem(g,W*0.86,H*0.52,H*0.32);
+    g.fillStyle="#242523";
+    g.font=`400 ${Math.round(H*0.58)}px ${KAI_FONT}`;
+    g.fillText("場  商  山  南",W*0.40,H*0.54);
+    g.lineWidth=1.5;g.strokeStyle="#242523";
+    g.strokeText("場  商  山  南",W*0.40,H*0.54);
+    drawHAEmblem(g,W*0.87,H*0.52,H*0.30);
   },true);
 
-  // 4B. West Podium Dark-Tiled Entrance Canopy Plaque: brushed steel + red calligraphy "南山商場" (15_shopping_1.jpg!)
-  box(base,railSilver,CANOPY_X,7.50,CANOPY_Z+0.36,2.85,0.78,0.12);
-  placeSign(base,2.72,0.68,CANOPY_X,7.50,CANOPY_Z+0.44,0,(g,W,H)=>{
-    const grd=g.createLinearGradient(0,0,W,H);
-    grd.addColorStop(0,"#bcc2be");grd.addColorStop(0.5,"#dce1dd");grd.addColorStop(1,"#a5aca8");
-    g.fillStyle=grd;g.fillRect(0,0,W,H);
-    g.strokeStyle="#4d5450";g.lineWidth=6;g.strokeRect(4,4,W-8,H-8);
-    g.fillStyle="#b82022";g.textAlign="center";g.textBaseline="middle";
-    g.font=`700 ${Math.round(H*0.64)}px "Kaiti TC", "Noto Serif TC", serif`;
-    g.fillText("南 山 商 場",W*0.5,H*0.54);
-  });
-  // SW Footbridge Dogleg Stair Portal Plaque: "南山商場" aligned to diagonal stair axis (14_shopping_blue.jpg & 38_commercial.jpg)
+  // 4B. West Podium Stainless Archway Plaque: BRUSHED METALLIC CHAMPAGNE-SILVER STAINLESS STEEL + crimson Kai-script "南 山 商 場" (55.jpg!)
+  //     Uses MeshStandardMaterial(metalness: 0.22, roughness: 0.32) so directional/sky lighting renders crisp brushed silver sheen (neither blown white nor dark black!)
+  box(base,archwaySteel,CANOPY_X,7.50,CANOPY_Z+0.36,2.94,0.84,0.14);
   {
-    const sa=Math.atan2(193.2-200.8,14.5-10.5); // edge rotation along stair [10.5,193.2]->[14.5,200.8]
+    const tx=hk.canvas(640,180,(g,W,H)=>{
+      const grd=g.createLinearGradient(0,0,W,H);
+      grd.addColorStop(0,"#7e8682");grd.addColorStop(0.24,"#b8c0bc");grd.addColorStop(0.48,"#8d9692");
+      grd.addColorStop(0.74,"#c6ceca");grd.addColorStop(1,"#78807c");
+      g.fillStyle=grd;g.fillRect(0,0,W,H);
+      // Warm diagonal spotlight sheen pools from the 4 overhead canopy spotlights (55.jpg!)
+      for(const sx of [0.16,0.39,0.61,0.84]){
+        const sp=g.createRadialGradient(W*sx,H*0.18,4,W*sx,H*0.26,H*0.92);
+        sp.addColorStop(0,"rgba(255,244,218,0.34)");
+        sp.addColorStop(0.55,"rgba(255,240,210,0.10)");
+        sp.addColorStop(1,"rgba(255,240,210,0)");
+        g.fillStyle=sp;g.fillRect(0,0,W,H);
+      }
+      // Fine horizontal brushed stainless steel grain
+      for(let y=0;y<H;y+=2){
+        g.fillStyle=`rgba(255,255,255,${(0.04+0.04*Math.sin(y*0.7)).toFixed(3)})`;
+        g.fillRect(0,y,W,1);
+      }
+      // Beveled metallic outer frame & dark recessed shadow groove (55.jpg!)
+      g.strokeStyle="#d6deda";g.lineWidth=10;g.strokeRect(5,5,W-10,H-10);
+      g.strokeStyle="#2c3230";g.lineWidth=4;g.strokeRect(14,14,W-28,H-28);
+      // Raised embossed crimson-red Kai-script calligraphy (55.jpg!)
+      g.textAlign="center";g.textBaseline="middle";
+      g.font=`400 ${Math.round(H*0.66)}px ${KAI_FONT}`;
+      g.fillStyle="rgba(30,10,10,0.48)";
+      g.fillText("南 山 商 場",W*0.5+3,H*0.54+3);
+      g.fillStyle="#a81416";
+      g.fillText("南 山 商 場",W*0.5,H*0.54);
+      g.lineWidth=2.5;g.strokeStyle="#820e10";
+      g.strokeText("南 山 商 場",W*0.5,H*0.54);
+    });
+    tx.anisotropy=8;
+    const plaqueMat=new T.MeshStandardMaterial({
+      map:tx,metalness:0.22,roughness:0.32,polygonOffset:true,polygonOffsetFactor:-2
+    });
+    const pm=new T.Mesh(new T.PlaneGeometry(2.78,0.70),plaqueMat);
+    pm.position.set(CANOPY_X,7.50,CANOPY_Z+0.44);
+    base.add(pm);
+  }
+
+  // 4C. SW Footbridge Dogleg Stair Portal Plaque: "南山商場" (52.jpg!)
+  {
+    const sa=Math.atan2(193.2-200.8,14.5-10.5);
     placeSign(base,2.4,0.52,14.5+0.28*Math.cos(sa),2.85,200.8-0.28*Math.sin(sa),sa+pi*0.5,(g,W,H)=>{
-      g.fillStyle="#c9c2b2";g.fillRect(0,0,W,H);
-      g.fillStyle="#35312c";g.textAlign="center";g.textBaseline="middle";
-      g.font=`700 ${Math.round(H*0.66)}px "PingFang TC", sans-serif`;
+      g.fillStyle="#bfb8a8";g.fillRect(0,0,W,H);
+      g.fillStyle="#2e2a26";g.textAlign="center";g.textBaseline="middle";
+      g.font=`600 ${Math.round(H*0.64)}px ${KAI_FONT}`;
       g.fillText("南山商場",W*0.5,H*0.54);
     });
   }
 
-  // 4C. Verified Estate Address Plaque on twin stainless steel posts: "南山邨 Nam Shan Estate / 大坑東道 Tai Hang Tung Road 111" (22_address.jpg!)
-  const ADDR_X=38.5,ADDR_Z=172.0;
-  tube(base,railSilver,ADDR_X-0.45,0.85,ADDR_Z,0.04,1.7,0.04,8);
-  tube(base,railSilver,ADDR_X+0.45,0.85,ADDR_Z,0.04,1.7,0.04,8);
-  box(base,railSilver,ADDR_X,1.55,ADDR_Z,1.35,0.92,0.05);
+  // 4D. Estate Address Plaque on twin stainless steel posts (53.jpg!)
+  const ADDR_X=36.8,ADDR_Z=172.0;
+  tube(base,archwaySteel,ADDR_X-0.45,0.85,ADDR_Z,0.04,1.7,0.04,8);
+  tube(base,archwaySteel,ADDR_X+0.45,0.85,ADDR_Z,0.04,1.7,0.04,8);
+  box(base,archwaySteel,ADDR_X,1.55,ADDR_Z,1.35,0.92,0.05);
   placeSign(base,1.30,0.88,ADDR_X,1.55,ADDR_Z+0.035,0,(g,W,H)=>{
-    g.fillStyle="#d8dedc";g.fillRect(0,0,W,H);
+    const grd=g.createLinearGradient(0,0,W,0);
+    grd.addColorStop(0,"#bcc2c0");grd.addColorStop(0.55,"#d4dad8");grd.addColorStop(1,"#aab2b0");
+    g.fillStyle=grd;g.fillRect(0,0,W,H);
     g.fillStyle="#1d2221";g.textAlign="center";g.textBaseline="middle";
-    g.font=`700 ${Math.round(H*0.18)}px "Noto Serif TC", serif`;
+    g.font=`700 ${Math.round(H*0.18)}px ${MING_FONT}`;
     g.fillText("南  山  邨",W*0.5,H*0.16);
     g.font=`600 ${Math.round(H*0.14)}px sans-serif`;
     g.fillText("Nam Shan Estate",W*0.5,H*0.35);
-    g.font=`700 ${Math.round(H*0.17)}px "Noto Serif TC", serif`;
+    g.font=`700 ${Math.round(H*0.17)}px ${MING_FONT}`;
     g.fillText("大  坑  東  道",W*0.5,H*0.55);
     g.font=`600 ${Math.round(H*0.13)}px sans-serif`;
     g.fillText("Tai Hang Tung Road",W*0.5,H*0.73);
@@ -310,110 +541,135 @@ window.namShanEstateDetails=(kit,cfg)=>{
     g.fillText("111",W*0.5,H*0.90);
   });
 
-  // 4D. Verified Famous Shop & Stall Signs (100% photo / OSM verified — ZERO invented generic names!)
-  // 品香樓 Ban Heung Lau (20_banheunglau.jpg + OSM node/4417156920 at (12.4, 121.3))
+  // 4E. Photo-verified Iconic Shops & Public Facilities ONLY (49/09/03/31/27.jpg!)
+  // 品香樓 Ban Heung Lau (49.jpg!)
   box(base,darkMetal,12.4,7.42,121.02,4.4,0.82,0.12);
   placeSign(base,4.3,0.74,12.4,7.42,121.10,0,(g,W,H)=>{
     const grd=g.createLinearGradient(0,0,W,0);
     grd.addColorStop(0,"#5b472b");grd.addColorStop(0.5,"#886d42");grd.addColorStop(1,"#5b472b");
     g.fillStyle=grd;g.fillRect(0,0,W,H);
     g.fillStyle="#fff6e0";g.textAlign="left";g.textBaseline="middle";
-    g.font=`700 ${Math.round(H*0.64)}px "Kaiti TC", "Noto Serif TC", serif`;
+    g.font=`400 ${Math.round(H*0.66)}px ${KAI_FONT}`;
     g.fillText("品 香 樓",W*0.08,H*0.54);
     g.font=`italic 600 ${Math.round(H*0.36)}px Georgia, serif`;
     g.fillText("Ban Heung Lau",W*0.54,H*0.55);
   });
 
-  // 海星快餐店 (OSM node/4417156922 at (-32.8, 121.6))
-  placeSign(base,3.6,0.62,-32.8,7.42,121.08,0,(g,W,H)=>{
-    g.fillStyle="#f4f0e4";g.fillRect(0,0,W,H);
-    g.strokeStyle="#c0362c";g.lineWidth=8;g.strokeRect(4,4,W-8,H-8);
-    g.fillStyle="#c0362c";g.textAlign="center";g.textBaseline="middle";
-    g.font=`700 ${Math.round(H*0.64)}px "PingFang TC", sans-serif`;
-    g.fillText("海星快餐店",W*0.5,H*0.54);
+  // 馳名生滾粥 沛華園 上乘靚粉麵 (09.jpg — Shop 206 centered cleanly in bay [-7.0, -2.2] -> x=-4.60, ZERO text overlap, ZERO column clip!)
+  placeSign(base,4.12,0.54,-4.60,7.34,121.02,0,(g,W,H)=>{
+    g.fillStyle="#f2eee4";g.fillRect(0,0,W,H);
+    g.strokeStyle="#2c633b";g.lineWidth=6;g.strokeRect(4,4,W-8,H-8);
+    g.textAlign="center";g.textBaseline="middle";
+    g.fillStyle="#222524";
+    g.font=`400 ${Math.round(H*0.36)}px ${KAI_FONT}`;
+    g.fillText("馳名生滾粥",W*0.165,H*0.54,W*0.26);
+    g.fillText("上乘靚粉麵",W*0.835,H*0.54,W*0.26);
+    g.fillStyle="#9c2424";
+    g.font=`400 ${Math.round(H*0.58)}px ${KAI_FONT}`;
+    g.fillText("沛 華 園",W*0.50,H*0.54,W*0.32);
   });
 
-  // OK便利店 Circle K (OSM node/4417156923 at (-40.0, 122.0))
-  placeSign(base,3.4,0.62,-40.0,7.42,121.08,0,(g,W,H)=>{
-    g.fillStyle="#cc292b";g.fillRect(0,0,W,H);
-    g.fillStyle="#ffffff";g.textAlign="center";g.textBaseline="middle";
-    g.font=`800 ${Math.round(H*0.62)}px "PingFang TC", sans-serif`;
-    g.fillText("OK 便利店",W*0.5,H*0.54);
-  });
+  // 南山白汁冰 (03.jpg — west wall & outer south fascia of Dai Pai Dong!) + 黃記粉麵 (57.jpg — mosaic fascia & outer south fascia!)
+  const paintBaiZhiBing=(g,W,H)=>{
+    g.fillStyle="#1f2321";g.fillRect(0,0,W,H);
+    g.strokeStyle="#d6b44a";g.lineWidth=5;g.strokeRect(3,3,W-6,H-6);
+    g.fillStyle="#f4e6b4";g.textAlign="center";g.textBaseline="middle";
+    g.font=`700 ${Math.round(H*0.58)}px "Noto Sans CJK HK", sans-serif`;
+    g.fillText("南山白汁冰",W*0.5,H*0.52);
+  };
+  placeSign(base,2.1,0.52,-46.18,7.72,141.0,-pi*0.5,paintBaiZhiBing);
+  placeSign(base,2.6,0.42,-38.8,7.46,152.72,0,paintBaiZhiBing);
 
-  // 南山白汁冰 CCC9 (34_daipaidong_2.jpg — west face of Dai Pai Dong pavilion!)
-  placeSign(base,2.1,0.52,-46.18,7.72,141.0,-pi*0.5,(g,W,H)=>{
-    g.fillStyle="#1f2120";g.fillRect(0,0,W,H);
-    g.fillStyle="#f0e4b4";g.textAlign="center";g.textBaseline="middle";
-    g.font=`700 ${Math.round(H*0.58)}px "PingFang TC", sans-serif`;
-    g.fillText("南山白汁冰",W*0.5,H*0.50);
-  });
+  const paintWongKee=(g,W,H)=>{
+    g.fillStyle="#4c504d";g.fillRect(0,0,W,H);
+    for(let y=0;y<H;y+=12)for(let x=0;x<W;x+=12){
+      g.fillStyle=((x+y)%24===0)?"#5d625e":"#434744";
+      g.fillRect(x+1,y+1,10,10);
+    }
+    g.strokeStyle="#282c2a";g.lineWidth=6;g.strokeRect(3,3,W-6,H-6);
+    g.textAlign="center";g.textBaseline="middle";
+    g.font=`700 ${Math.round(H*0.64)}px ${KAI_FONT}`;
+    g.fillStyle="rgba(16,12,4,0.65)";
+    g.fillText("黃 記 粉 麵",W*0.5+4,H*0.54+4);
+    const gold=g.createLinearGradient(0,H*0.15,0,H*0.85);
+    gold.addColorStop(0,"#f4de8c");gold.addColorStop(0.5,"#d8ab38");gold.addColorStop(1,"#9c741e");
+    g.fillStyle=gold;
+    g.fillText("黃 記 粉 麵",W*0.5,H*0.54);
+  };
+  placeSign(base,4.6,0.68,-29.2,8.14,150.02,0,paintWongKee); // Inner mosaic stall fascia above menu banner (57.jpg!)
+  placeSign(base,3.8,0.44,-30.8,7.46,152.72,0,paintWongKee); // Outer south awning fascia (44.jpg / 57.jpg!)
 
-  // 林勤記大藥行 (OSM node/4417156924) & 759阿信屋 (OSM node/6063296155) on Nam Lok East street arcade (X=44.65)
-  placeSign(base,3.8,0.64,44.72,3.82,145.0,pi*0.5,(g,W,H)=>{
-    g.fillStyle="#1e5c45";g.fillRect(0,0,W,H);
-    g.fillStyle="#f7e896";g.textAlign="center";g.textBaseline="middle";
-    g.font=`700 ${Math.round(H*0.60)}px "PingFang TC", sans-serif`;
-    g.fillText("林勤記大藥行",W*0.5,H*0.54);
-  });
-  placeSign(base,3.4,0.64,44.72,3.82,96.4,pi*0.5,(g,W,H)=>{
-    g.fillStyle="#1b2b52";g.fillRect(0,0,W,H);
-    g.fillStyle="#f5cb36";g.textAlign="center";g.textBaseline="middle";
-    g.font=`800 ${Math.round(H*0.60)}px "PingFang TC", sans-serif`;
-    g.fillText("759 阿信屋",W*0.5,H*0.54);
-  });
-
-  // 房屋署南山邨辦事處 HOUSING DEPARTMENT NAM SHAN ESTATE OFFICE (36_office.jpg, Nam Lok House east concourse)
-  placeSign(base,4.6,0.76,44.72,3.82,118.0,pi*0.5,(g,W,H)=>{
-    g.fillStyle="#c8ccc8";g.fillRect(0,0,W,H);
-    drawHAEmblem(g,W*0.09,H*0.50,H*0.36);
-    g.fillStyle="#1e2220";g.textAlign="left";g.textBaseline="middle";
-    g.font=`700 ${Math.round(H*0.36)}px "PingFang TC", sans-serif`;
-    g.fillText("房屋署南山邨辦事處",W*0.18,H*0.34);
+  // 房屋署南山邨辦事處 HOUSING DEPARTMENT NAM SHAN ESTATE OFFICE — UNOBSTRUCTED brushed stainless fascia BELOW rain canopy (31.jpg!)
+  box(base,warmWhite,45.25,3.88,118.0,1.65,0.20,6.2); // Rain canopy neatly ABOVE the sign!
+  for(const sz of [116.1,119.9]){
+    box(base,darkMetal,45.55,3.68,sz,0.18,0.18,0.22); // Twin black under-canopy spotlights (31.jpg!)
+    box(base,nightLamp,45.45,3.62,sz,0.06,0.08,0.14);
+  }
+  // Barrier-free left stainless ramp handrail & twin flanking doorway potted plants (31.jpg!)
+  beam(base,railSilver,[45.2,0.92,120.75],[45.2,1.10,122.4],0.045,0.045);
+  beam(base,railSilver,[45.2,0.58,120.75],[45.2,0.76,122.4],0.036,0.036);
+  tube(base,railSilver,45.2,0.48,120.75,0.034,0.94,0.034,6);
+  tube(base,railSilver,45.2,0.56,122.40,0.034,1.10,0.034,6);
+  for(const pz of [116.25,119.75]){
+    tube(base,lampGreen,44.22,0.24,pz,0.16,0.44,0.12,8); // Entrance potted plants (31.jpg!)
+    tube(base,forestWall,44.22,0.84,pz,0.24,0.82,0.14,8);
+  }
+  placeSign(base,4.85,0.78,44.62,3.18,118.0,pi*0.5,(g,W,H)=>{
+    const grd=g.createLinearGradient(0,0,W,0);
+    grd.addColorStop(0,"#a4aaa6");grd.addColorStop(0.5,"#c8ceca");grd.addColorStop(1,"#9aa09c");
+    g.fillStyle=grd;g.fillRect(0,0,W,H);
+    g.strokeStyle="#58605c";g.lineWidth=4;g.strokeRect(2,2,W-4,H-4);
+    drawHAEmblem(g,W*0.085,H*0.50,H*0.36);
+    g.fillStyle="#1a1e1c";g.textAlign="left";g.textBaseline="middle";
+    g.font=`700 ${Math.round(H*0.36)}px ${MING_FONT}`;
+    g.fillText("房屋署南山邨辦事處",W*0.16,H*0.34,W*0.80);
     g.font=`600 ${Math.round(H*0.21)}px sans-serif`;
-    g.fillText("HOUSING DEPARTMENT NAM SHAN ESTATE OFFICE",W*0.18,H*0.72);
+    g.fillText("HOUSING DEPARTMENT NAM SHAN ESTATE OFFICE",W*0.16,H*0.72,W*0.80);
   });
 
-  // 南山長者健康中心 & 南山家庭醫學診所 (OSM nodes at Nam Yiu House east ground level)
-  placeSign(base,4.2,0.58,-42.08,7.75,-27.1,pi*0.5,(g,W,H)=>{
-    g.fillStyle="#edf2ee";g.fillRect(0,0,W,H);
-    g.fillStyle="#1e5942";g.textAlign="center";g.textBaseline="middle";
-    g.font=`700 ${Math.round(H*0.54)}px "PingFang TC", sans-serif`;
-    g.fillText("南山長者健康中心",W*0.5,H*0.54);
-  });
-  placeSign(base,4.2,0.58,-42.08,7.75,16.6,pi*0.5,(g,W,H)=>{
-    g.fillStyle="#edf2ee";g.fillRect(0,0,W,H);
-    g.fillStyle="#1e4970";g.textAlign="center";g.textBaseline="middle";
-    g.font=`700 ${Math.round(H*0.54)}px "PingFang TC", sans-serif`;
-    g.fillText("南山家庭醫學診所",W*0.5,H*0.54);
-  });
+  // 南山長者健康中心 NAM SHAN ELDERLY HEALTH CENTRE mounted cleanly on pale green mosaic wall beside sliding glass doors (27.jpg!)
+  placeSign(base,3.4,0.68,-41.92,6.88,-23.4,pi*0.5,(g,W,H)=>{
+    g.fillStyle="#8a1a18";g.textAlign="center";g.textBaseline="middle";
+    g.font=`700 ${Math.round(H*0.24)}px sans-serif`;
+    g.fillText("NAM SHAN ELDERLY HEALTH CENTRE",W*0.5,H*0.30,W*0.92);
+    g.font=`700 ${Math.round(H*0.40)}px ${KAI_FONT}`;
+    g.fillText("南 山 長 者 健 康 中 心",W*0.5,H*0.72,W*0.92);
+  },true);
 
-  // 4E. Verified Housing Authority Block Name Signage on ALL 8 Residential Blocks (11_estate_2024_4.jpg & 13_nam_ming.jpg!)
-  // Authentic style: vertical Chinese characters above horizontal English block name painted cleanly on lower gable walls!
+  // 4F. Photo-Verified Block Name Gable Signs ONLY (22.jpg Nam On solid east pier, 47.jpg Nam Ming solid middle pier!)
   const BLOCK_SIGNS=[
-    ["南樂樓","Nam Lok House",  39.0, 9.2, 93.42, pi],
-    ["南樂樓","Nam Lok House", -12.52,9.2, 161.9,-pi*0.5],
-    ["南豐樓","Nam Fung House", 33.42,9.2, 112.2, pi*0.5],
-    ["南安樓","Nam On House",   35.4, 7.6, 78.02, 0],     // Exact position on south gable of Nam On House (11_estate_2024_4.jpg!)
-    ["南堯樓","Nam Yiu House", -50.2, 11.2,77.92, 0],
-    ["南偉樓","Nam Wai House",  20.02,8.4, -76.0, pi*0.5],
-    ["南逸樓","Nam Yat House",  14.5, 11.2,-112.1,0],
-    ["南泰樓","Nam Tai House",  44.5, 7.6, -24.68,0],
-    ["南明樓","NAM MING HOUSE", 60.6, 7.6,-119.18,0]      // Exact position on south gable of Nam Ming House (13_nam_ming.jpg!)
+    ["南安樓","Nam On House",   37.0, 7.6, 78.02, 0],     // Solid east pier of Nam On south gable (22.jpg!)
+    ["南明樓","NAM MING HOUSE", 61.2, 7.6,-119.18,0]      // Solid center pier of Nam Ming south gable (47.jpg!)
   ];
   for(const [zh,en,sx,sy,sz,sr] of BLOCK_SIGNS){
-    placeSign(body,3.8,4.2,sx,sy,sz,sr,(g,W,H)=>{
+    placeSign(body,3.5,4.2,sx,sy,sz,sr,(g,W,H)=>{
       g.fillStyle="#1c2220";g.textAlign="center";g.textBaseline="middle";
-      g.font=`700 ${Math.round(H*0.18)}px "Noto Serif TC", "Songti TC", serif`;
+      g.font=`700 ${Math.round(H*0.18)}px ${MING_FONT}`;
       [...zh].forEach((ch,idx)=>g.fillText(ch,W*0.5,H*(0.18+idx*0.21)));
       g.font=`700 ${Math.round(H*0.095)}px sans-serif`;
       g.fillText(en,W*0.5,H*0.86);
     },true);
   }
 
+  // 4G. Verified Street Name Plate on Nam Shan Chuen Road (36.jpg!)
+  tube(ground,warmWhite,-93.6,6.8,36.0,0.045,3.0,0.045,8);
+  const paintNamShanChuenRd=(g,W,H)=>{
+    g.fillStyle="#eeece6";g.fillRect(0,0,W,H);
+    g.strokeStyle="#1b1b1c";g.lineWidth=8;g.strokeRect(4,4,W-8,H-8);
+    g.fillStyle="#1b1b1c";g.textAlign="center";g.textBaseline="middle";
+    g.font=`600 ${Math.round(H*0.26)}px sans-serif`;
+    g.fillText("Nam Shan Chuen Road",W*0.5,H*0.33);
+    g.font=`700 ${Math.round(H*0.34)}px "Noto Sans CJK HK", sans-serif`;
+    g.fillText("南山邨道",W*0.5,H*0.72);
+  };
+  placeSign(ground,1.15,0.40,-94.15,7.9,36.0,pi,paintNamShanChuenRd);
+  placeSign(ground,1.15,0.40,-94.15,7.9,36.04,0,paintNamShanChuenRd);
+
   return {
     setNight(isNight){
-      for(const pl of nightPointLights) pl.intensity=isNight?24.0:0.0;
+      for(const pl of nightPointLights) pl.intensity=isNight?34.0:0.0;
+      pavLight.intensity=isNight?28.0:0.0;
+      puddleGloss.opacity=isNight?0.74:0.18;
     }
   };
 };

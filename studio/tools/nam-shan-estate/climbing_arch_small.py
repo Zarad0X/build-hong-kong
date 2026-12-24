@@ -55,11 +55,11 @@ bm = bmesh.new()
 HALF_W = 0.27          # 0.54 m width between twin rails
 Y_RAD = 0.66           # 1.32 m span
 STRAIGHT_H = 0.15      # crown height = 0.81 m
-RAIL_R = 0.021
-RUNG_R = 0.015
-COLLAR_R = 0.019
-FLANGE_R = 0.048
-FLANGE_H = 0.022
+RAIL_R = 0.026
+RUNG_R = 0.019
+COLLAR_R = 0.023
+FLANGE_R = 0.055
+FLANGE_H = 0.024
 
 for side in (-1.0, 1.0):
     x = side * HALF_W

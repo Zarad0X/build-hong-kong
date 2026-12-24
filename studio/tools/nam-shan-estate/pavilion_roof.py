@@ -50,16 +50,16 @@ bm = bmesh.new()
 
 N_SIDES = 8
 ROT0 = math.pi / 8.0      # Flat edges align with X and Y axes (matching street facade)
-R_OUT = 7.85              # Eaves circumradius
-R_IN = 2.55               # Inner central courtyard skylight oculus ring (seen on LandsD ortho)
-H_TOP = 1.98              # Top ridge height above eaves
-THICK = 0.22              # Roof deck slab thickness
-SAGS = 6                  # Concave curvature subdivisions along slope
+R_OUT = 7.75              # Eaves circumradius (straight flat octagonal eaves, matching 46.jpg & 52.jpg!)
+R_IN = 0.38               # Tight octagonal ridge apex cap (NO white flat open hole!)
+H_TOP = 2.08              # Top apex height above eaves
+THICK = 0.24              # Roof deck slab thickness
+SAGS = 5                  # Subtle nearly-straight Chinese hipped slope subdivisions
 
 
 def roof_z(s):
-    # s = 0 at outer eaves, s = 1 at inner crown ridge; gentle Chinese concave profile
-    return H_TOP * (s ** 1.18)
+    # s = 0 at outer eaves, s = 1 at octagonal apex; clean straight-eave Hong Kong 1970s glazed pavilion pitch (46/52.jpg)
+    return H_TOP * (s ** 1.05)
 
 
 def oct_pt(r, k, z):
@@ -89,35 +89,36 @@ for si in range(SAGS):
         bm.faces.new((top_rings[si][k], top_rings[si][kn], top_rings[si + 1][kn], top_rings[si + 1][k]))
         bm.faces.new((bot_rings[si][kn], bot_rings[si][k], bot_rings[si + 1][k], bot_rings[si + 1][kn]))
 
-# Outer eaves drip lip and inner oculus rim wall
+# Outer eaves drip lip + solid enclosed octagonal top apex cap (NO open hole / white cap!)
 for k in range(N_SIDES):
     kn = (k + 1) % N_SIDES
     bm.faces.new((bot_rings[0][k], bot_rings[0][kn], top_rings[0][kn], top_rings[0][k]))
-    bm.faces.new((top_rings[SAGS][k], top_rings[SAGS][kn], bot_rings[SAGS][kn], bot_rings[SAGS][k]))
+apex_top = bm.verts.new(Vector((0.0, 0.0, H_TOP + 0.16)))
+apex_bot = bm.verts.new(Vector((0.0, 0.0, H_TOP - THICK)))
+for k in range(N_SIDES):
+    kn = (k + 1) % N_SIDES
+    bm.faces.new((top_rings[SAGS][k], top_rings[SAGS][kn], apex_top))
+    bm.faces.new((bot_rings[SAGS][kn], bot_rings[SAGS][k], apex_bot))
 
-# 2. Raised glazed-tile hip ridges (8 corners) with upturned corner eaves accents
+# 2. Straight glazed-tile hip ridges (8 corners, straight horizontal eaves — ZERO upturned temple corners!)
 for k in range(N_SIDES):
     for si in range(SAGS):
         s0, s1 = si / SAGS, (si + 1) / SAGS
         r0 = R_OUT + (R_IN - R_OUT) * s0
         r1 = R_OUT + (R_IN - R_OUT) * s1
-        p0 = oct_pt(r0, k, roof_z(s0) + 0.09)
-        p1 = oct_pt(r1, k, roof_z(s1) + 0.09)
-        add_beam(bm, p0, p1, 0.22, 0.16)
-    # Upturned eaves hip finial tip
-    tip0 = oct_pt(R_OUT - 0.15, k, 0.10)
-    tip1 = oct_pt(R_OUT + 0.24, k, 0.22)
-    add_beam(bm, tip0, tip1, 0.20, 0.16)
+        p0 = oct_pt(r0, k, roof_z(s0) + 0.08)
+        p1 = oct_pt(r1, k, roof_z(s1) + 0.08)
+        add_beam(bm, p0, p1, 0.20, 0.14)
 
-# 3. Inner octagonal ridge curb around the open skylight well
+# 3. Compact glazed octagonal apex crown ring
 for k in range(N_SIDES):
     kn = (k + 1) % N_SIDES
-    p0 = oct_pt(R_IN, k, H_TOP + 0.12)
-    p1 = oct_pt(R_IN, kn, H_TOP + 0.12)
-    add_beam(bm, p0, p1, 0.26, 0.24)
+    p0 = oct_pt(R_IN, k, H_TOP + 0.08)
+    p1 = oct_pt(R_IN, kn, H_TOP + 0.08)
+    add_beam(bm, p0, p1, 0.18, 0.16)
 
-# 4. Sculpted green bamboo-tile ribs (10 flutes per octagonal facet) + eaves drip bosses
-RIBS_PER_FACET = 10
+# 4. Sculpted green bamboo-tile ribs (12 flutes per octagonal facet) + flat eaves drip-tile bosses (瓦當)
+RIBS_PER_FACET = 12
 for k in range(N_SIDES):
     kn = (k + 1) % N_SIDES
     for j in range(1, RIBS_PER_FACET):

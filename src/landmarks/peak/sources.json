@@ -1,0 +1,66 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "Farrells 建築師實景",
+   "url": "https://farrells.com/project/peak-tower/",
+   "kind": "page"
+  },
+  {
+   "label": "現有摩天台與纜車沿革",
+   "url": "https://www.thepeak.com.hk/en/heritage/history-of-the-peak-tower",
+   "kind": "page"
+  },
+  {
+   "label": "2006 年擴建剖面與三座露台",
+   "url": "https://www.hkengineer.org.hk/issue/vol34-oct2006/cover_story/",
+   "kind": "page"
+  },
+  {
+   "label": "露台平面及工程照片",
+   "url": "https://www.building.hk/feature/2007_0618peaktower.pdf#page=5",
+   "kind": "pdf"
+  },
+  {
+   "label": "第六代車身照片及軌道資料",
+   "url": "https://oitaf2024.com/wp-content/uploads/2024/07/OITAF-Congress-2024_Samuel-LEE_presentation-powerpoint-LOW.pdf#page=18",
+   "kind": "pdf"
+  },
+  {
+   "label": "凌霄閣平面定位",
+   "url": "https://www.openstreetmap.org/way/143716612",
+   "kind": "map"
+  },
+  {
+   "label": "山頂斜坡軌線",
+   "url": "https://www.openstreetmap.org/way/4338940",
+   "kind": "map"
+  },
+  {
+   "label": "山脊高程取樣",
+   "url": "https://elevation3d.arcgis.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer",
+   "kind": "map"
+  },
+  {
+   "label": "OSM 1117280223",
+   "url": "https://www.openstreetmap.org/way/1117280223",
+   "kind": "map"
+  },
+  {
+   "label": "營運方工程簡報，第六代纜車及軌道規格",
+   "url": "https://oitaf2024.com/wp-content/uploads/2024/07/OITAF-Congress-2024_Samuel-LEE_presentation-powerpoint-LOW.pdf#page=22",
+   "kind": "pdf"
+  }
+ ],
+ "tile_recipes": [],
+ "measurement_notes_heading": "山頂凌霄閣與纜車核對資料",
+ "reference_urls": [
+  "https://farrells.com/project-details/peak-tower",
+  "https://www.building.hk/feature/2007_0618peaktower.pdf",
+  "https://beltandroad.hktdc.com/sites/default/files/2021-11/TFP%20Farrells%20Project%20Presentations_English%20Version_0.pdf",
+  "https://api.openstreetmap.org/api/0.6/map?bbox=114.1463,22.2674,114.1525,22.2721",
+  "https://tiles.arcgis.com/tiles/6j1KwZfY2fZrfNMR/arcgis/rest/services/HK_DTM/ImageServer?f=pjson",
+  "https://www.doppelmayr.com/wp-content/uploads/2022/11/MM_210-FUL_Peak-Tram_EN.pdf",
+  "https://oitaf2024.com/wp-content/uploads/2024/07/OITAF-Congress-2024_Samuel-LEE_presentation-powerpoint-LOW.pdf"
+ ]
+}

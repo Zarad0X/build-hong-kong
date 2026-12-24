@@ -76,3 +76,33 @@ test("calling and discarding a factory, or only using it in one tier, fails",()=
     assert.throws(()=>traceMeshes("example",ctx,["makePart"]),new RegExp("no attached visible mesh in "+missing));
   }
 });
+
+// --rebuild across Blender patch releases: same shape, different numbering, still passes.
+import {compareMeshes,parseMesh} from "./hybrid.mjs";
+const factory=(p,i)=>`// test\nwindow.t=T=>{\n  const g=new T.BufferGeometry();\n  g.setAttribute("position",new T.Float32BufferAttribute(${JSON.stringify(p)},3));\n  g.setIndex(${JSON.stringify(i)});\n  g.scale(.0001,.0001,.0001);\n  g.computeVertexNormals();return g;\n}};\n`;
+// A 1 m square plate on a 5 x 5 grid, in 0.1 mm units.
+const plate=(shift=[0,0,0],order=false)=>{
+  const p=[],i=[];
+  for(let z=0;z<5;z++)for(let x=0;x<5;x++)p.push(x*2500+shift[0],shift[1],z*2500+shift[2]);
+  for(let z=0;z<4;z++)for(let x=0;x<4;x++){
+    const a=z*5+x,b=a+1,c=a+5,d=a+6;
+    i.push(...(order?[a,b,d,a,d,c]:[a,b,c,b,d,c]));
+  }
+  if(!order) return {p,i};
+  const map=[...Array(25).keys()].reverse(),q=[];
+  for(const old of map)q.push(p[3*old],p[3*old+1],p[3*old+2]);
+  return {p:q,i:i.map(v=>map.indexOf(v))};
+};
+test("a rebuild that only renumbers and retriangulates counts as the same shape",()=>{
+  const a=plate(),b=plate([0,0,0],true);
+  assert.deepEqual(compareMeshes(parseMesh(factory(b.p,b.i)),parseMesh(factory(a.p,a.i))),[]);
+  const near=plate([0,5,0]);
+  assert.deepEqual(compareMeshes(parseMesh(factory(near.p,near.i)),parseMesh(factory(a.p,a.i))),[],"half a millimetre is within tolerance");
+});
+test("a moved or missing part fails the rebuild",()=>{
+  const a=plate(),moved=plate([0,300,0]);
+  assert.notDeepEqual(compareMeshes(parseMesh(factory(moved.p,moved.i)),parseMesh(factory(a.p,a.i))),[]);
+  const cut=plate();cut.i=cut.i.slice(0,-6);
+  assert.notDeepEqual(compareMeshes(parseMesh(factory(cut.p,cut.i)),parseMesh(factory(a.p,a.i))),[]);
+  assert.equal(parseMesh("window.x=1;"),null);
+});

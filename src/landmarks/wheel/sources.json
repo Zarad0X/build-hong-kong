@@ -1,0 +1,63 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "摩天輪及海濱公園",
+   "url": "https://www.hkow.hk/zh-hk",
+   "kind": "page"
+  },
+  {
+   "label": "製造商尺寸與營運實景",
+   "url": "https://www.dutchwheels.com/en/portfolio/hong-kong-observation-wheel",
+   "kind": "page"
+  },
+  {
+   "label": "雙輪緣、支架與吊艙工程圖",
+   "url": "https://www.hfc.org.hk/filemanager/files/TFHK_20140519_ppt_item4.pdf#page=9",
+   "kind": "pdf"
+  },
+  {
+   "label": "月台及海濱用地平面",
+   "url": "https://www.hfc.org.hk/filemanager/files/TFHK_20160525_ppt_item5.pdf#page=37",
+   "kind": "pdf"
+  },
+  {
+   "label": "水晶吊艙",
+   "url": "https://www.aia.com.hk/zh-hk/aia-alta/privilege-observation-wheel-crystal-gondola",
+   "kind": "page"
+  },
+  {
+   "label": "夜間燈光",
+   "url": "https://www.geg.asia/aboutus",
+   "kind": "page"
+  },
+  {
+   "label": "基座地圖定位",
+   "url": "https://www.openstreetmap.org/way/323202868",
+   "kind": "map"
+  },
+  {
+   "label": "第九號公共碼頭雨棚",
+   "url": "https://www.canon.com.hk/en/club/article/itemDetail.do?itemId=10316",
+   "kind": "page"
+  },
+  {
+   "label": "第十號公共碼頭現況照片",
+   "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Public_Pier_10,_Central_2025.jpg",
+   "kind": "photo_or_gallery"
+  }
+ ],
+ "tile_recipes": [],
+ "measurement_notes_heading": "香港摩天輪核對資料",
+ "reference_urls": [
+  "https://dw-media.wenweipo.com/dams/share/image/202207/15/5f7814ffe4b01f39e7e8e9c6.jpg",
+  "https://www.aia.com.hk/content/dam/hk-wise/images/photos/aia-alta/private-crystal-gondola-banner.jpg",
+  "https://blog-imgs-184.fc2.com/k/a/m/kamakurajun/hk55.jpg",
+  "https://cdn-imgix.headout.com/media/images/2971981d049d74084309e0619770d98d-5.jpg",
+  "https://image.kkday.com/v2/image/get/s1.kkday.com/product_147025/20230714101812_PFaA5/jpg",
+  "https://www.pelago.com/img/products/HK-Hong%20Kong%20SAR%2C%20China/hong-kong-observation-wheel-at-aia-vitality-park/1714c5c7-0ee1-4dfd-b1c7-9e7ea7886707_hong-kong-observation-wheel-at-aia-vitality-park.jpg",
+  "https://www.poma.net/en/work/hong-kong-wheel/",
+  "https://www.hfc.org.hk/filemanager/files/TFHK_20140519_ppt_item4.pdf",
+  "https://api.openstreetmap.org/api/0.6/map?bbox=114.1593,22.2833,114.1648,22.2875"
+ ]
+}

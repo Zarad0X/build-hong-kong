@@ -28,6 +28,9 @@ test("Central district members exist and new footprints generate finite map geom
     assert(!bounds.isEmpty()&&[...bounds.min,...bounds.max].every(Number.isFinite),id);
     assert(Math.abs(bounds.max.y-place.height)<1,id+" height");
     assert(Object.keys(g.userData.facade.surfaces).length,id+" finish keys");
+    // Only two landmarks at a time get their close exterior. The rest must mirror the sky as they are, or dark glass turns black.
+    for(const [key,glass] of Object.entries(g.userData.facade.surfaces))
+      assert(/^hk-glass/.test(glass.customProgramCacheKey())&&glass.userData.mergeable,id+" "+key+" has no reflection in the distant model");
     for(const [key] of place.views)assert(g.userData.detailViews[key],id+" / "+key);
     for(const group of place.scenery)assert(g.getObjectByName(group),id+" scenery");
   }

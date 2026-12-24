@@ -1,43 +1,44 @@
 /* Close-exterior & viewer architectural detailing for Kowloon Walled City Park (九龍寨城公園).
  * Mounts all seven Blender 5.2.6 LTS sculpted assets identically in mapExterior and viewer,
- * plus authentic permanent plaques, Walled City cutaway mural, South Gate Remnants stone
- * plaques, Yamen litters & interior desk, barrel tile ribs, lotus pads, chessboards & night lights. */
+ * plus 100% photo-verified permanent plaques, dense calligraphic Park Stele (33.jpg),
+ * ultra-fine Walled City cutaway mural with glass sheen (48.jpg), physically fractured low-lying
+ * South Gate Remnants granite plaques (44.jpg), detailed Yamen Middle Hall furniture, guardian lions
+ * & low-mounted "墨緣" rubbing (12.jpg/15.jpg), flush river-pebble xiangqi boards (45.jpg),
+ * sculpted round ribbed red silk lanterns & architectural night lighting. */
 window.buildKwcParkCloseDetails=function buildKwcParkCloseDetails(k){
-  const {T,arch,ground,planting,lights,hk,m,greens,v,PI,TAU,mix,rand,
-    box,col,beam,mesh,inst,tileCyl,cyl,tuftGeo,localFrame,closeQueue,
-    SOUTH_POND,UPPER_POND,Y_POND_S,Y_POND_U,Y_PLAZA,Y_RUINS,Y_YAMEN_FORE,Y_YAMEN_1,Y_YAMEN_2,Y_YAMEN_3}=k;
+  const {T,arch,ground,planting,lights,hk,m,v,PI,TAU,rand,
+    box,col,mesh,inst,localFrame,closeQueue,
+    Y_POND_S,Y_POND_U,Y_PLAZA,Y_RUINS,Y_YAMEN_FORE,Y_YAMEN_1,Y_YAMEN_2,Y_YAMEN_3}=k;
   const dummy=new T.Object3D();
 
   // =========================================================================
   // 1. MOUNT ALL SEVEN BLENDER 5.2.6 LTS SCULPTED ASSETS (Identical mapExterior & viewer)
   // =========================================================================
 
-  // (1) Historic 1802 Qing Coastal Defense Cannons (嘉慶七年古炮 × 2 flanking Yamen forecourt)
+  // (1) Historic 1802 Qing Coastal Defense Cannons (嘉慶七年古炮 × 2 — SYMMETRICALLY splayed WSW & ESE, 04.jpg/10.jpg/17.jpg!)
   if(typeof window.kwcParkCannon==="function"){
     const geo=window.kwcParkCannon(T);
     const im=new T.InstancedMesh(geo,m.cannonIron,2);
-    [13.5,26.8].forEach((cx,i)=>{
-      dummy.position.set(cx,Y_YAMEN_FORE+1.18,24.8);
-      dummy.rotation.set(0,PI,0); // muzzle aims SSE (+Z) out across forecourt
+    [[13.4,-1.18],[26.8,1.18]].forEach(([cx,yawC],i)=>{
+      dummy.position.set(cx,Y_YAMEN_FORE+1.16,24.6);
+      dummy.rotation.set(0,PI+yawC,0);
       dummy.scale.setScalar(1.08);
       dummy.updateMatrix();
       im.setMatrixAt(i,dummy.matrix);
-      // Small bronze heritage nameplate on the wooden carriage cheek (yamen_cannon.jpg)
-      box(arch,m.bronze,cx+.46,Y_YAMEN_FORE+.96,24.6,.04,.16,.28);
     });
     im.castShadow=true;im.receiveShadow=true;
     arch.add(im);
   }
 
-  // (2) Yamen Lingnan Boat-Shaped Grey-Plaster Roof Ridges (嶺南灰塑船脊 × 3 halls)
+  // (2) Yamen Refined Slender Lingnan Boat-Shaped Roof Ridges (嶺南灰塑船脊 × 3 halls, seated flush on lowered roofs!)
   if(typeof window.kwcParkYamenRidge==="function"){
     const geo=window.kwcParkYamenRidge(T);
     const specs=[
-      {x:20.05,y:Y_YAMEN_1+6.22,z:18.10,sx:1.00},
-      {x:20.34,y:Y_YAMEN_2+6.84,z:-2.69,sx:1.10},
-      {x:20.39,y:Y_YAMEN_3+6.32,z:-22.59,sx:1.00},
+      {x:20.05,y:Y_YAMEN_1+5.84,z:18.10,sx:1.00},
+      {x:20.34,y:Y_YAMEN_2+6.34,z:-2.69,sx:1.10},
+      {x:20.39,y:Y_YAMEN_3+5.92,z:-22.59,sx:1.00},
     ];
-    const im=new T.InstancedMesh(geo,m.granite,specs.length);
+    const im=new T.InstancedMesh(geo,m.tileRidge,specs.length);
     specs.forEach((s,i)=>{
       dummy.position.set(s.x,s.y,s.z);
       dummy.rotation.set(0,0,0);
@@ -49,41 +50,73 @@ window.buildKwcParkCloseDetails=function buildKwcParkCloseDetails(k){
     arch.add(im);
   }
 
-  // (3) 1:200 Cast Bronze Scale Model of Kowloon Walled City (九龍寨城銅鑄模型 × 1)
+  // (3) 1:200 Cast Bronze Scale Model of Kowloon Walled City + Engraved Street Baseplate (43.jpg/48.jpg!)
   if(typeof window.kwcParkBronzeModel==="function"){
     const modelMesh=mesh(arch,m.bronze,window.kwcParkBronzeModel(T),true);
-    modelMesh.position.set(19.74,Y_PLAZA+1.02,48.50);
+    modelMesh.position.set(19.74,Y_PLAZA+.99,48.50);
     modelMesh.rotation.y=-.06;
+    // Engraved bronze/pewter street-relief baseplate naming "東頭村道" & "TUNG TAU TSUEN ROAD" (verified verbatim in 43.jpg!)
+    const baseTex=hk.canvas(768,512,(c,w,h)=>{
+      const r=hk.rng(43001);
+      c.fillStyle="#7f7c70";c.fillRect(0,0,w,h);
+      for(let i=0;i<2600;i++){
+        c.fillStyle=i%2?"rgba(45,42,36,.16)":"rgba(210,205,190,.14)";
+        c.fillRect(r()*w,r()*h,2.5,2.5);
+      }
+      // Subtle cast relief road lines curving along bottom edge (facing viewer on North side of pedestal, 43.jpg!)
+      c.strokeStyle="#4e4b42";c.lineWidth=6;
+      c.beginPath();c.moveTo(20,h-92);c.quadraticCurveTo(w*.5,h-118,w-20,h-76);c.stroke();
+      c.beginPath();c.moveTo(20,h-42);c.quadraticCurveTo(w*.5,h-66,w-20,h-26);c.stroke();
+      c.fillStyle="#35322b";c.textAlign="center";c.textBaseline="middle";
+      c.font="700 32px 'STKaiti','KaiTi','Noto Serif CJK TC',serif";
+      c.fillText("東頭村道",w*.18,h-64);
+      c.font="700 28px 'Helvetica Neue','Arial',sans-serif";
+      c.fillText("TUNG TAU TSUEN ROAD",w*.56,h-64);
+    });
+    baseTex.wrapS=T.ClampToEdgeWrapping;baseTex.wrapT=T.ClampToEdgeWrapping;
+    const fMod=localFrame(arch,19.74,Y_PLAZA,48.50,-.06);
+    const bp=mesh(arch,new T.MeshStandardMaterial({map:baseTex,roughness:.52,metalness:.32}),new T.PlaneGeometry(2.58,1.86),false);
+    const bwp=fMod.toW(0,.986,0);
+    // Rotate 180 deg so curved "東頭村道 TUNG TAU TSUEN ROAD" sits along the NORTH viewing edge (43.jpg!)
+    bp.position.copy(bwp);bp.rotation.set(-PI*.5,0,PI-.06,"YXZ");
   }
 
-  // (4) Kuixing Half-Pavilion Soaring Flying-Eave Roof (魁星半亭飛簷翹角屋頂 × 1)
+  // (4) Kuixing Half-Pavilion Soaring Crescent Flying-Eave Roof (魁星半亭飛簷翹角屋頂 × 1, 47.jpg)
   if(typeof window.kwcParkKuixingRoof==="function"){
     const kRoof=mesh(arch,m.tile,window.kwcParkKuixingRoof(T),true);
     kRoof.position.set(1.22,Y_PLAZA+3.36,45.20);
   }
 
-  // (5) Guibi Taihu Scholar's Rock Monolith (歸璧石太湖石峯 × 1)
+  // (5) Guibi Taihu Scholar's Rock Monolith (歸璧石太湖石峯 × 1, 32.jpg — offset cleanly to south-side garden mound!)
   if(typeof window.kwcParkGuibiRock==="function"){
     const gRock=mesh(arch,m.taihuRock,window.kwcParkGuibiRock(T),true);
-    gRock.position.set(-6.44,Y_PLAZA+.08,45.52);
+    gRock.position.set(-9.2,Y_PLAZA+.08,51.4);
+    gRock.rotation.y=.18;
   }
 
-  // (6) Sculpted Taihu Limestone Rockeries (太湖石疊山群 — instanced across park scenic zones)
-  if(closeQueue.taihuRocks.length&&typeof window.kwcParkTaihuRock==="function"){
+  // (6) Sculpted Organic Taihu Limestone Rockeries (× 24), Commander Rock Huangshi Boulders (× 7, 40.jpg) & Mossy Ruins Footings (× 6, 44.jpg)
+  if(typeof window.kwcParkTaihuRock==="function"){
     const geo=window.kwcParkTaihuRock(T);
-    const im=new T.InstancedMesh(geo,m.taihuRock,closeQueue.taihuRocks.length);
-    closeQueue.taihuRocks.forEach((r,i)=>{
-      dummy.position.set(r.x,r.y,r.z);
-      dummy.rotation.set(0,r.yaw,0);
-      dummy.scale.setScalar(r.s);
-      dummy.updateMatrix();
-      im.setMatrixAt(i,dummy.matrix);
-    });
-    im.castShadow=true;im.receiveShadow=true;
-    arch.add(im);
+    const mountRockGroup=(list,matRef)=>{
+      if(!list||!list.length)return;
+      const im=new T.InstancedMesh(geo,matRef,list.length);
+      list.forEach((r,i)=>{
+        dummy.position.set(r.x,r.y,r.z);
+        dummy.rotation.set(0,r.yaw,0);
+        if(r.sx!==undefined)dummy.scale.set(r.sx,r.sy,r.sz);
+        else dummy.scale.setScalar(r.s);
+        dummy.updateMatrix();
+        im.setMatrixAt(i,dummy.matrix);
+      });
+      im.castShadow=true;im.receiveShadow=true;
+      arch.add(im);
+    };
+    mountRockGroup(closeQueue.taihuRocks,m.taihuRock);
+    mountRockGroup(closeQueue.yellowRocks,m.yellowRock);
+    mountRockGroup(closeQueue.ruinRocks,m.ruinRock);
   }
 
-  // (7) Jiangnan Lotus-Gourd Pavilion Roof Finial Spires (江南寶瓶尖頂屋剎)
+  // (7) Jiangnan Lotus-Gourd Pavilion Roof Finial Spires (江南寶瓶尖頂屋剎 × 7, 08.jpg)
   if(closeQueue.finials.length&&typeof window.kwcParkPavilionFinial==="function"){
     const geo=window.kwcParkPavilionFinial(T);
     const im=new T.InstancedMesh(geo,m.tileRidge,closeQueue.finials.length);
@@ -99,193 +132,308 @@ window.buildKwcParkCloseDetails=function buildKwcParkCloseDetails(k){
   }
 
   // =========================================================================
-  // 2. SOUTH GATE SPIRIT WALL: PARK STELE (南面碑記) & WALLED CITY CUTAWAY MURAL (北面剖面圖)
+  // 2. SOUTH GATE SPIRIT WALL: DENSE CALLIGRAPHIC STELE (33.jpg) & ULTRA-FINE CUTAWAY MURAL (48.jpg)
   // =========================================================================
   {
     const fStele=localFrame(arch,19.6,Y_PLAZA,51.7,-.06);
-    // South Face: Dark polished granite stele "九龍寨城公園碑記" (garden_tablet.jpg & r12s_106.jpg!)
-    const steleTex=hk.canvas(768,320,(c,w,h)=>{
-      c.fillStyle="#242926";c.fillRect(0,0,w,h);
-      c.strokeStyle="#8b9088";c.lineWidth=6;c.strokeRect(10,10,w-20,h-20);
-      c.fillStyle="#c5c9be";c.textAlign="center";c.textBaseline="middle";
+    // South Face: Deep ink-green granite stele "九龍寨城公園碑記" (33.jpg!)
+    // Verified title via fillText cleanly inside upper-right margin; flowing organic multi-stroke calligraphic essay (ZERO repeated "土" glyphs!)
+    const steleTex=hk.canvas(1024,420,(c,w,h)=>{
+      const r=hk.rng(1995032);
+      // Deep ink-jade honed granite slab matching 33.jpg
+      c.fillStyle="#28312c";c.fillRect(0,0,w,h);
+      for(let i=0;i<3600;i++){
+        c.fillStyle=i%2?"rgba(170,178,168,.045)":"rgba(12,18,14,.08)";
+        c.fillRect(r()*w,r()*h,2.5,2.5);
+      }
+      // Moulded recessed grey granite bevel frame (33.jpg!)
+      c.strokeStyle="#6a7068";c.lineWidth=14;c.strokeRect(7,7,w-14,h-14);
+      c.strokeStyle="#90968c";c.lineWidth=4;c.strokeRect(18,18,w-36,h-36);
+      c.strokeStyle="#1a211e";c.lineWidth=3;c.strokeRect(23,23,w-46,h-46);
+      // Right-column title "九龍寨城公園碑記" positioned cleanly so EVERY character (including 記) sits high above shrubs!
+      c.fillStyle="#c9cdc0";c.textAlign="center";c.textBaseline="middle";
       const title=Array.from("九龍寨城公園碑記");
-      c.font="700 26px 'STKaiti','KaiTi','Noto Serif CJK TC',serif";
-      title.forEach((ch,i)=>c.fillText(ch,w-46,38+i*33));
-      // Fine incised historical essay columns right-to-left
-      c.fillStyle="#9da297";c.font="400 10px 'Noto Serif CJK TC',serif";
-      const lines=[
-        "九龍寨城依山臨海地平土堅與香港之紅香爐山",
-        "隔海對峙扼維港咽喉風景佳勝東望鯉魚門直出",
-        "大洋西臨尖沙咀內通虎門海闊灣長形勢險要",
-        "自香港割讓以後清廷遣大鵬協副將及九龍司",
-        "巡檢進駐九龍駐寨捕盜緝私保境安民道光廿",
-        "六年肇建一八四七年落成城內建武帝廟龍津",
-        "義學重兵操練移民實邊海濱鄒魯振興文教",
-        "一九八七年中英同意宣佈清拆九龍寨城一九",
-        "九四年清拆完成香港政府乃於原址興建九龍",
-        "寨城公園依清初江南園林風格保存古蹟衙門",
-        "南門遺蹟石額古炮廣蔭庭六藝台魁星半亭歸",
-        "璧石邀山樓龍南榭竹桐軒弈園童樂苑八徑異",
-        "趣疊石成山鑿池引水亭台相映綠蔭重重成香",
-        "港市民遊賞懷古之勝境謹勒石以誌其源流云"
-      ];
-      lines.forEach((ln,colIdx)=>{
-        const x=w-92-colIdx*44;
-        if(x<32)return;
-        Array.from(ln).forEach((ch,rIdx)=>{
-          if(30+rIdx*14<h-22)c.fillText(ch,x,32+rIdx*14);
-        });
-      });
+      c.font="700 34px 'STKaiti','KaiTi','Noto Serif CJK TC',serif";
+      title.forEach((ch,i)=>c.fillText(ch,w-64,58+i*38));
+      // 32 flowing vertical columns of organic varied running-script (行楷) brush-stroke glyphs (zero repeated symbols!)
+      c.lineCap="round";c.lineJoin="round";
+      for(let colIdx=0;colIdx<32;colIdx++){
+        const x=w-116-colIdx*26.5;
+        if(x<48)break;
+        const isSign=colIdx>=30;
+        const topY=isSign?125:48;
+        const nRows=isSign?(colIdx===30?11:8):(19+Math.floor(r()*2));
+        for(let rowIdx=0;rowIdx<nRows;rowIdx++){
+          const y=topY+rowIdx*16.2+(r()-.5)*1.4;
+          if(y>h-42)break;
+          c.strokeStyle=`rgba(196,202,188,${(.44+r()*.26).toFixed(2)})`;
+          c.lineWidth=1.05+r()*.65;
+          // Draw 4 to 7 genuinely varied calligraphic brush strokes per character cell (diagonals, sweeps, enclosures, dots)
+          const nStr=4+Math.floor(r()*4);
+          for(let s=0;s<nStr;s++){
+            const kind=Math.floor(r()*5);
+            const sx=x+(r()-.5)*10,sy=y+(r()-.5)*10;
+            c.beginPath();
+            if(kind===0){
+              // Sweeping horizontal / rising brush stroke
+              c.moveTo(sx-5-r()*2,sy+1);c.quadraticCurveTo(sx,sy-1.5,sx+5+r()*2,sy-1);
+            }else if(kind===1){
+              // Sweeping curved pie (撇) down-left
+              c.moveTo(sx+2,sy-4);c.quadraticCurveTo(sx,sy,sx-4-r()*2,sy+5);
+            }else if(kind===2){
+              // Sweeping na (捺) down-right with press
+              c.moveTo(sx-3,sy-3);c.quadraticCurveTo(sx,sy+1,sx+5+r()*2,sy+4);
+            }else if(kind===3){
+              // Hooked vertical / enclosure turn (折鉤)
+              c.moveTo(sx-3,sy-4);c.lineTo(sx+3,sy-4);c.lineTo(sx+2,sy+4);c.lineTo(sx-1,sy+2.5);
+            }else{
+              // Ink dot / short accent flick
+              c.moveTo(sx-1.5,sy-1.5);c.lineTo(sx+2,sy+2);
+            }
+            c.stroke();
+          }
+        }
+      }
     });
     steleTex.wrapS=T.ClampToEdgeWrapping;steleTex.wrapT=T.ClampToEdgeWrapping;
-    const sFace=mesh(arch,new T.MeshBasicMaterial({map:steleTex}),new T.PlaneGeometry(5.1,2.05),false);
-    const sp=fStele.toW(0,1.68,.46);
+    const sFace=mesh(arch,new T.MeshStandardMaterial({map:steleTex,roughness:.40,metalness:.08}),new T.PlaneGeometry(5.2,2.14),false);
+    const sp=fStele.toW(0,1.76,.46);
     sFace.position.copy(sp);sFace.rotation.y=-.06;
 
-    // North Face: Iconic Panoramic Kowloon Walled City Cutaway Cross-Section Mural (main_exhibit.jpg!)
-    const muralTex=hk.canvas(1024,320,(c,w,h)=>{
-      const r=hk.rng(1993);
-      c.fillStyle="#0d1012";c.fillRect(0,0,w,h);
-      // Ground street slab base
-      c.fillStyle="#6c7574";c.fillRect(20,h-28,w-40,14);
-      // Dense 14-storey Kowloon Walled City tenement cutaway skyline
-      let x=38;
-      while(x<w-52){
-        const bw=28+Math.round(r()*36);
-        const floors=8+Math.round(r()*7);
-        const fh=14,bh=floors*fh,y0=h-28-bh;
-        c.fillStyle="#24292b";c.fillRect(x,y0,bw-2,bh);
-        c.strokeStyle="#c7d0cc";c.lineWidth=1.4;c.strokeRect(x,y0,bw-2,bh);
-        for(let f=0;f<floors;f++){
-          const fy=y0+f*fh;
-          c.strokeStyle="#aeb8b4";c.lineWidth=1.0;
-          c.beginPath();c.moveTo(x,fy);c.lineTo(x+bw-2,fy);c.stroke();
-          // Tiny interior room partitions, ladders & warm lit cubicles
-          const rooms=2+Math.floor(bw/16);
-          for(let k=0;k<rooms;k++){
-            const rx=x+k*(bw-2)/rooms;
-            c.beginPath();c.moveTo(rx,fy);c.lineTo(rx,fy+fh);c.stroke();
-            if(r()>.58){
-              c.fillStyle=r()>.82?"#d9a58b":"#8f9b98";
-              c.fillRect(rx+2,fy+4,(bw-2)/rooms-4,fh-6);
+    // North Face: Ultra-Dense Fine Silver-White-on-Black Kowloon Walled City Cross-Section Architectural Drawing + Glass Cover (48.jpg!)
+    const muralTex=hk.canvas(1280,384,(c,w,h)=>{
+      const r=hk.rng(199304);
+      c.fillStyle="#0e1112";c.fillRect(0,0,w,h);
+      // Subtle etched stone ground horizon line
+      c.fillStyle="#4e5352";c.fillRect(24,h-30,w-48,12);
+      // 38 tightly packed irregular Kowloon Walled City tenement stacks with microscopic room interiors, staircases, pipes & roof aerials!
+      let x=34;
+      while(x<w-46){
+        const bw=18+Math.round(r()*26);
+        const floors=11+Math.round(r()*8);
+        const fh=12+Math.round(r()*3),bh=Math.min(floors*fh,h-74),y0=h-30-bh;
+        c.fillStyle="#181c1d";c.fillRect(x,y0,bw-1,bh);
+        c.strokeStyle="#aeb4b0";c.lineWidth=1.0;c.strokeRect(x,y0,bw-1,bh);
+        const nF=Math.floor(bh/11);
+        for(let f=0;f<nF;f++){
+          const fy=y0+f*11;
+          c.strokeStyle="rgba(188,194,188,.72)";c.lineWidth=.75;
+          c.beginPath();c.moveTo(x,fy);c.lineTo(x+bw-1,fy);c.stroke();
+          // Tiny packed rooms, furniture silhouettes, staircases & hanging cages
+          const rooms=2+Math.floor(bw/9);
+          for(let kk=0;kk<rooms;kk++){
+            const rx=x+kk*(bw-1)/rooms,rw2=(bw-1)/rooms;
+            c.beginPath();c.moveTo(rx,fy);c.lineTo(rx,fy+11);c.stroke();
+            if(r()>.42){
+              c.fillStyle=r()>.75?"rgba(175,172,162,.62)":"rgba(130,136,134,.55)";
+              c.fillRect(rx+1.5,fy+3,Math.max(1.5,rw2-3),5);
+            }
+            if(r()>.78){
+              // Tiny diagonal interior staircase or hanging wire detail
+              c.strokeStyle="rgba(210,214,208,.55)";c.lineWidth=.6;
+              c.beginPath();c.moveTo(rx+1,fy+10);c.lineTo(rx+rw2-1,fy+2);c.stroke();
             }
           }
         }
-        // Rooftop TV aerials, water tanks & illegal shacks
-        c.strokeStyle="#d2dbd7";c.lineWidth=1.1;
-        c.fillStyle="#9da8a4";c.fillRect(x+4,y0-10,bw*.45,10);
-        for(let a=0;a<3;a++){
-          const ax=x+6+r()*(bw-12);
-          c.beginPath();c.moveTo(ax,y0);c.lineTo(ax,y0-16-r()*12);c.stroke();
-          c.beginPath();c.moveTo(ax-4,y0-13);c.lineTo(ax+4,y0-13);c.stroke();
+        // Tangled rooftop huts, water tanks & fine fishbone TV aerials (48.jpg!)
+        c.fillStyle="#6c7270";
+        if(r()>.30)c.fillRect(x+2,y0-8-r()*7,bw*.55,8+r()*6);
+        c.strokeStyle="rgba(205,210,206,.78)";c.lineWidth=.8;
+        for(let a=0;a<4;a++){
+          const ax=x+3+r()*(bw-6),ah=10+r()*18;
+          c.beginPath();c.moveTo(ax,y0);c.lineTo(ax,y0-ah);c.stroke();
+          c.beginPath();c.moveTo(ax-3,y0-ah*.72);c.lineTo(ax+3,y0-ah*.72);c.stroke();
         }
         x+=bw;
       }
-      c.strokeStyle="#5c6361";c.lineWidth=5;c.strokeRect(4,4,w-8,h-8);
+      c.strokeStyle="#4d5250";c.lineWidth=6;c.strokeRect(4,4,w-8,h-8);
     });
     muralTex.wrapS=T.ClampToEdgeWrapping;muralTex.wrapT=T.ClampToEdgeWrapping;
-    const nFace=mesh(arch,new T.MeshBasicMaterial({map:muralTex}),new T.PlaneGeometry(6.35,2.05),false);
+    const nFace=mesh(arch,new T.MeshStandardMaterial({map:muralTex,roughness:.24,metalness:.14}),new T.PlaneGeometry(6.38,2.08),false);
     const np=fStele.toW(0,1.98,-.46);
     nFace.position.copy(np);nFace.rotation.y=PI-.06;
+    // Protective glass cover pane with subtle grazing sheen (48.jpg!)
+    const nGlass=mesh(arch,m.exhibitGlass,new T.PlaneGeometry(6.40,2.10),false);
+    const ngp=fStele.toW(0,1.98,-.49);
+    nGlass.position.copy(ngp);nGlass.rotation.y=PI-.06;
   }
 
   // =========================================================================
-  // 3. SOUTH GATE REMNANTS SUNKEN PIT: UNEARTHED STONE PLAQUES & WALL TILES
+  // 3. SOUTH GATE REMNANTS SUNKEN PIT: SLOTTED GRATES, PHYSICALLY FRACTURED LOW-LYING GRANITE PLAQUES & WALL TILES (44.jpg)
   // =========================================================================
   {
     const fRuins=localFrame(arch,44.75,Y_RUINS,53.50,.08);
-    // Cast-iron slotted perimeter drainage trench lining all 4 inner edges (south_gate_plaques.jpg!)
     const rw=11.4,rd=11.7;
-    for(const sz of [-1,1])fRuins.box(m.darkMetal,0,.02,sz*(rd*.5-.26),rw-.3,.04,.34);
-    for(const sx of [-1,1])fRuins.box(m.darkMetal,sx*(rw*.5-.26),.02,0,.34,.04,rd-.3);
+    // Authentic cast-iron slotted perimeter drainage grates (44.jpg!)
+    for(const sz of [-1,1])fRuins.box(m.grate,0,.025,sz*(rd*.5-.26),rw-.3,.04,.38);
+    for(const sx of [-1,1])fRuins.box(m.grate,sx*(rw*.5-.26),.025,0,.38,.04,rd-.3);
 
-    // Unearthed carved granite plaque "南門" (left smaller tablet lying on lawn!)
-    function carvedStonePlaque(cx,cz,pw,pd,yaw,text,brokenBottom=false){
+    function lowCarvedStonePlaque(cx,cz,pw,pd,yaw,text,jaggedEdge="none"){
       const tex=hk.canvas(256,512,(c,w,h)=>{
-        c.fillStyle="#c9c7bc";c.fillRect(0,0,w,h);
-        c.strokeStyle="#8b8a80";c.lineWidth=14;c.strokeRect(18,18,w-36,h-36);
-        c.strokeStyle="#e5e3d8";c.lineWidth=4;c.strokeRect(28,28,w-56,h-56);
-        c.fillStyle="#575952";c.textAlign="center";c.textBaseline="middle";
+        const r=hk.rng(text.length*917+jaggedEdge.length*31);
+        // Warm weathered buff-tan ancient Hong Kong granite matching 44.jpg (NOT stark white!)
+        c.fillStyle="#b4aa93";c.fillRect(0,0,w,h);
+        for(let i=0;i<2600;i++){
+          c.fillStyle=i%2?"rgba(72,68,56,.20)":"rgba(222,214,195,.16)";
+          c.fillRect(r()*w,r()*h,2.5,2.5);
+        }
+        // Mossy damp stains near stone edges
+        for(let i=0;i<18;i++){
+          c.fillStyle="rgba(78,92,48,.16)";
+          c.beginPath();c.arc(r()*w,r()*h,12+r()*24,0,TAU);c.fill();
+        }
+        c.strokeStyle="#766e5c";c.lineWidth=14;c.strokeRect(18,18,w-36,h-36);
+        c.strokeStyle="#cec6b2";c.lineWidth=4;c.strokeRect(28,28,w-56,h-56);
+        c.fillStyle="#484438";c.textAlign="center";c.textBaseline="middle";
         const chars=Array.from(text);
-        const step=(h-96)/chars.length;
-        c.font=`700 ${Math.min(108,Math.round(step*.80))}px 'STKaiti','KaiTi','Noto Serif CJK TC',serif`;
-        chars.forEach((ch,i)=>c.fillText(ch,w*.5,52+step*(i+.5)));
-        if(brokenBottom){
-          c.strokeStyle="#42443e";c.lineWidth=9;
-          c.beginPath();c.moveTo(0,h*.68);c.lineTo(w*.45,h*.62);c.lineTo(w,h*.74);c.stroke();
+        const step=(h-86)/chars.length;
+        c.font=`700 ${Math.min(112,Math.round(step*.82))}px 'STKaiti','KaiTi','Noto Serif CJK TC',serif`;
+        chars.forEach((ch,i)=>c.fillText(ch,w*.5,44+step*(i+.5)));
+        if(jaggedEdge==="bottom"){
+          c.fillStyle="#524d40";
+          c.beginPath();c.moveTo(0,h-18);c.lineTo(w*.45,h-30);c.lineTo(w,h-14);c.lineTo(w,h);c.lineTo(0,h);c.closePath();c.fill();
+        }else if(jaggedEdge==="top"){
+          c.fillStyle="#524d40";
+          c.beginPath();c.moveTo(0,0);c.lineTo(w,0);c.lineTo(w,22);c.lineTo(w*.48,12);c.lineTo(0,26);c.closePath();c.fill();
         }
       });
       tex.wrapS=T.ClampToEdgeWrapping;tex.wrapT=T.ClampToEdgeWrapping;
-      const pf=localFrame(arch,fRuins.toW(cx,.16,cz).x,Y_RUINS+.14,fRuins.toW(cx,.16,cz).z,.08+yaw);
-      pf.box(m.granite,0,0,0,pw,.26,pd);
-      const top=mesh(arch,new T.MeshBasicMaterial({map:tex}),new T.PlaneGeometry(pw*.94,pd*.94),false);
-      const wp=pf.toW(0,.138,0);
+      // Low & flush resting directly into the grass turf (0.11 m thick — NO elevated white table!)
+      const wp0=fRuins.toW(cx,.055,cz);
+      const pf=localFrame(arch,wp0.x,Y_RUINS+.055,wp0.z,.08+yaw);
+      pf.box(m.granite,0,0,0,pw,.11,pd);
+      const top=mesh(arch,new T.MeshStandardMaterial({map:tex,roughness:.90}),new T.PlaneGeometry(pw*.95,pd*.95),false);
+      const wp=pf.toW(0,.058,0);
       top.position.copy(wp);top.rotation.set(-PI*.5,0,.08+yaw,"YXZ");
     }
-    // Faithful diagonal placement matching south_gate_plaques.jpg & south_gate_old.jpg!
-    carvedStonePlaque(-3.45,2.45,1.12,1.80,-.42,"南門",false);
-    carvedStonePlaque(-1.05,2.25,1.32,3.45,-.38,"九龍寨城",true);
-    // Offset fractured lower tip of "九龍寨城" stone tablet resting slightly rotated
-    fRuins.box(m.graniteLight,-1.85,.13,3.95,1.18,.24,.94,-.24);
+    // Physically separated low-lying unearthed granite plaques matching 44.jpg!
+    lowCarvedStonePlaque(-3.35,2.55,1.06,1.68,-.40,"南門","none");
+    // Physically fractured into TWO separate granite pieces with real grass gap between "九龍寨" and "城"!
+    lowCarvedStonePlaque(-.75,1.72,1.22,2.35,-.38,"九龍寨","bottom");
+    lowCarvedStonePlaque(-1.72,3.46,1.18,1.05,-.24,"城","top");
 
-    // Four white ceramic tiles "南 門 懷 古" (R-to-L) mounted on north-east inner grey-brick wall!
     const tileChars=["南","門","懷","古"];
     tileChars.forEach((ch,idx)=>{
       const wp=fRuins.toW(4.0-idx*.92,1.12,-5.76);
       closeQueue.plaques.push({
         x:wp.x,y:wp.y,z:wp.z,yaw:.08,w:.52,h:.52,
-        text:ch,vertical:false,reverse:false,bg:"#ecebe6",ink:"#2f3538"
+        text:ch,vertical:false,reverse:false,bg:"#dcdad0",ink:"#2d3336",stone:true
       });
     });
   }
 
   // =========================================================================
-  // 4. YAMEN VERANDA SEDANS (八人大轎), POTTED BONSAI & MIDDLE HALL INTERIOR
+  // 4. YAMEN VERANDA SEDAN CHAIRS, MIDDLE HALL 4-LEG DESK, ARMCHAIRS, GUARDIAN LIONS & "墨緣" RUBBING (12.jpg/15.jpg!)
   // =========================================================================
   {
     const fFront=localFrame(arch,20.05,Y_YAMEN_1,18.1,0);
-    // Two carved black-wood Qing sedan chairs (litters) tucked inside left & right veranda bays (r12s_329.jpg!)
+    // Detailed Qing official sedan chairs (八人大轎) under porch wings (06.jpg/07.jpg)
     for(const sx of [-1,1]){
       const lx=sx*4.55,lz=2.35;
-      fFront.box(m.darkMetal,lx,.58,lz,1.28,1.16,1.18);
-      fFront.box(m.timberDark,lx,1.52,lz,1.22,.72,1.12);
-      fFront.box(m.doorShadow,lx,1.48,lz+.58,.72,.52,.06);
-      fFront.box(m.tile,lx,1.98,lz,1.54,.24,1.42);
-      fFront.col(m.darkMetal,lx,2.16,lz,.12,.14);
-      // Glazed ceramic bonsai pot flanking each front granite pillar (yamen_front.jpg!)
-      fFront.col(m.timberDark,sx*3.25,.28,3.38,.36,.52);
-      const bp=fFront.toW(sx*3.25,.65,3.38);
-      col(planting,m.bark,bp.x,bp.y+.25,bp.z,.07,.55);
-      inst(planting,greens[1],tuftGeo,bp.x,bp.y+.85,bp.z,.62,.42,.56,sx);
-      inst(planting,greens[0],tuftGeo,bp.x+sx*.18,bp.y+1.18,bp.z-.1,.45,.32,.42,0);
+      fFront.box(m.timberDark,lx,.48,lz,1.22,.96,1.16);
+      fFront.box(m.timberWarm,lx,.98,lz,1.28,.08,1.22);
+      for(const px of [-.66,.66])fFront.box(m.timberWarm,lx+px,.62,lz,.07,.07,2.45);
+      for(const px of [-.54,.54])for(const pz of [-.50,.50])fFront.box(m.timberDark,lx+px,1.42,lz+pz,.09,.82,.09);
+      fFront.box(m.doorShadow,lx,1.40,lz,1.00,.72,.94);
+      for(const mx of [-.26,0,.26])fFront.box(m.timberWarm,lx+mx,1.40,lz+.50,.03,.66,.04);
+      fFront.box(m.timberWarm,lx,1.40,lz+.50,.96,.03,.04);
+      fFront.box(m.timberDark,lx,1.82,lz,1.26,.09,1.20);
+      fFront.box(m.tile,lx,1.94,lz,1.56,.14,1.46);
+      fFront.box(m.tile,lx,2.08,lz,1.16,.14,1.08);
+      fFront.box(m.tile,lx,2.20,lz,.66,.11,.62);
+      fFront.col(m.bronze,lx,2.32,lz,.09,.14);
     }
 
-    // Middle Hall interior official magistrate's desk, chair & "墨緣" calligraphy plaque (yamen_middle.jpg!)
+    // Middle Hall interior: real 4-legged magistrate desk & chair, side-wall rosewood/marble armchairs,
+    // pair of carved stone guardian lions, rear bird-and-flower beam & low-mounted "墨緣" stone rubbing (12.jpg/15.jpg!)
     const fMid=localFrame(arch,20.34,Y_YAMEN_2,-2.69,0);
-    fMid.box(m.timberWarm,0,.46,2.15,2.05,.86,.82);
-    fMid.box(m.timber,0,.55,1.55,.72,1.02,.56);
-    const inkP=fMid.toW(-4.2,2.10,1.32);
-    closeQueue.plaques.push({x:inkP.x,y:inkP.y,z:inkP.z,yaw:0,w:.62,h:1.45,text:"墨緣",vertical:true,reverse:false,bg:"#252320",ink:"#c22820"});
+    // (a) Real 4-legged carved wooden magistrate desk (四足公案, 12.jpg!)
+    fMid.box(m.timberWarm,0,.84,2.15,2.10,.09,.86);
+    fMid.box(m.timber,0,.69,2.15,1.96,.24,.76);
+    for(const dx of [-.92,.92])for(const dz of [1.80,2.50])fMid.box(m.timberDark,dx,.42,dz,.09,.82,.09);
+    // High-back magistrate's armchair behind desk
+    fMid.box(m.timber,0,.48,1.52,.66,.07,.54);
+    fMid.box(m.timberDark,0,.88,1.28,.64,.78,.08);
+    for(const dx of [-.28,.28])for(const dz of [1.28,1.76])fMid.box(m.timberDark,dx,.24,dz,.06,.48,.06);
+
+    // (b) Rows of traditional rosewood & marble-inlaid armchairs + tea tables lining BOTH side walls (酸枝雲石太師椅, 12.jpg!)
+    for(const sx of [-1,1]){
+      const wx=sx*5.75;
+      for(const cz of [-.6,1.2,2.6]){
+        fMid.box(m.timber,wx,.48,cz,.62,.08,.68);
+        fMid.box(m.timberDark,wx+sx*.26,.92,cz,.09,.84,.66);
+        fMid.col(m.whiteStone,wx+sx*.21,.95,cz,.19,.04); // round white marble backrest inset!
+        for(const ox of [-.24,.24])for(const oz of [-.26,.26])fMid.box(m.timberDark,wx+ox,.24,cz+oz,.06,.48,.06);
+      }
+      // Small side tea table between armchairs
+      fMid.box(m.timberWarm,wx,.68,.30,.50,.07,.50);
+      for(const ox of [-.20,.20])for(const oz of [.10,.50])fMid.box(m.timberDark,wx+ox,.34,oz,.05,.68,.05);
+    }
+
+    // (c) Pair of sculpted stone guardian lions (石獅瑞獸) flanking Middle Hall central columns (15.jpg!)
+    for(const sx of [-1,1]){
+      const lx=sx*1.82,lz=3.35;
+      fMid.box(m.granite,lx,.14,lz,.54,.28,.64);
+      fMid.box(m.whiteStone,lx,.44,lz,.38,.36,.52);
+      fMid.col(m.whiteStone,lx,.68,lz+.12,.17,.26); // sculpted lion head & mane
+      fMid.box(m.whiteStone,lx,.56,lz-.16,.32,.26,.24);
+    }
+
+    // (d) Low-mounted weathered dark-stone rubbing "墨緣" on left brick wall (12.jpg!)
+    const inkP=fMid.toW(-4.35,1.26,1.32);
+    closeQueue.plaques.push({
+      x:inkP.x,y:inkP.y,z:inkP.z,yaw:0,w:.56,h:1.22,
+      text:"墨緣",vertical:true,reverse:false,bg:"#3b3e3a",ink:"#8e201a",stone:true
+    });
   }
 
   // =========================================================================
-  // 5. AUTHENTIC PERMANENT HERITAGE PLAQUES & COUPLETS
+  // 5. 100% PHOTO-VERIFIED PERMANENT HERITAGE PLAQUES, COUPLETS & CURVED FAN TABLET (StandardMaterial!)
   // =========================================================================
   const plaqueCache=new Map();
   function buildPlaqueMat(p){
-    const key=[p.text,p.vertical,p.reverse,p.bg,p.ink,p.latin,p.stone].join("|");
+    const key=[p.text,p.vertical,p.reverse,p.bg,p.ink,p.latin,p.stone,!!p.fan].join("|");
     if(plaqueCache.has(key))return plaqueCache.get(key);
-    const W=p.vertical?180:520,H=p.vertical?640:200;
+    const W=p.vertical?180:520,H=p.vertical?640:(p.fan?260:200);
     const tex=hk.canvas(W,H,(c,w,h)=>{
+      const r=hk.rng(p.text.length*313+W);
+      if(p.fan){
+        // Authentic curved fan-shaped stone tablet ("星魁", 29.jpg!) with transparent outer corners
+        c.clearRect(0,0,w,h);
+        const cx=w*.5,cy=h*1.95,rOut=h*1.84,rIn=h*1.04,a0=-PI*.5-.30,a1=-PI*.5+.30;
+        c.beginPath();c.arc(cx,cy,rOut,a0,a1);c.arc(cx,cy,rIn,a1,a0,true);c.closePath();
+        c.fillStyle=p.bg;c.fill();
+        c.save();c.clip();
+        for(let i=0;i<900;i++){
+          c.fillStyle=i%2?"rgba(0,0,0,.07)":"rgba(255,255,255,.06)";
+          c.fillRect(r()*w,r()*h,2.5,2.5);
+        }
+        c.restore();
+        c.strokeStyle="#5c6258";c.lineWidth=10;c.stroke();
+        c.beginPath();c.arc(cx,cy,rOut-14,a0+.018,a1-.018);c.arc(cx,cy,rIn+14,a1-.018,a0+.018,true);c.closePath();
+        c.strokeStyle="#828a7c";c.lineWidth=3.5;c.stroke();
+        c.fillStyle=p.ink;c.textAlign="center";c.textBaseline="middle";
+        const chars=Array.from(p.text);
+        const shown=p.reverse?chars.reverse().join("  "):chars.join("  ");
+        c.font="700 96px 'STKaiti','KaiTi','Noto Serif CJK TC',serif";
+        c.fillText(shown,w*.5,h*.54,w*.68);
+        return;
+      }
       c.fillStyle=p.bg;c.fillRect(0,0,w,h);
-      if(!p.latin){
-        c.strokeStyle=p.stone?"#7e8078":p.ink;
-        c.lineWidth=p.vertical?4:5;c.strokeRect(10,10,w-20,h-20);
+      for(let i=0;i<1100;i++){
+        c.fillStyle=i%2?"rgba(0,0,0,.07)":"rgba(255,255,255,.05)";
+        c.fillRect(r()*w,r()*h,2,2);
+      }
+      if(!p.latin&&!p.stone){
+        c.strokeStyle=p.ink;c.globalAlpha=.42;c.lineWidth=p.vertical?3:4;c.strokeRect(10,10,w-20,h-20);c.globalAlpha=1;
+      }else if(p.stone){
+        c.strokeStyle="rgba(68,70,64,.62)";c.lineWidth=5;c.strokeRect(8,8,w-16,h-16);
       }
       c.fillStyle=p.ink;c.textAlign="center";c.textBaseline="middle";
       if(p.latin){
-        c.font="700 72px 'Helvetica Neue','Arial',sans-serif";
-        c.fillText(p.text,w*.5,h*.54,w-32);
+        // Tight compact carved "ALMSHOUSE" lettering centered cleanly on warm buff granite (06.jpg!)
+        c.font="700 66px 'Helvetica Neue','Arial',sans-serif";
+        c.fillText(p.text,w*.5,h*.54,w*.64);
       }else if(p.vertical){
         const chars=Array.from(p.text);
         const step=(h-44)/chars.length;
@@ -301,7 +449,10 @@ window.buildKwcParkCloseDetails=function buildKwcParkCloseDetails(k){
       }
     });
     tex.wrapS=T.ClampToEdgeWrapping;tex.wrapT=T.ClampToEdgeWrapping;
-    const pm=new T.MeshBasicMaterial({map:tex});
+    const pm=new T.MeshStandardMaterial({
+      map:tex,roughness:p.stone?.88:.68,metalness:.03,
+      ...(p.fan?{alphaTest:.45}:{})
+    });
     plaqueCache.set(key,pm);
     return pm;
   }
@@ -314,13 +465,22 @@ window.buildKwcParkCloseDetails=function buildKwcParkCloseDetails(k){
   }
 
   // =========================================================================
-  // 6. CHESS GARDEN INLAID PEBBLE XIANGQI BOARDS (象棋盤 × 4, chess_garden.jpg!)
+  // 6. CHESS GARDEN FLUSH BUFF RIVER-PEBBLE XIANGQI BOARDS ON CHARCOAL COURT (45.jpg!)
   // =========================================================================
   {
     const chessTex=hk.canvas(512,384,(c,w,h)=>{
-      c.fillStyle="#d5ccb8";c.fillRect(0,0,w,h);
-      c.strokeStyle="#3d4240";c.lineWidth=4;
-      const mrg=28,gw=w-mrg*2,gh=h-mrg*2,dx=gw/9,dy=gh/8;
+      const r=hk.rng(45001);
+      // Warm weathered buff-ochre pebble mortar ground matching 45.jpg (NO bright white concrete!)
+      c.fillStyle="#6c6252";c.fillRect(0,0,w,h);
+      for(let i=0;i<11500;i++){
+        const px=r()*w,py=r()*h,rx=1.4+r()*1.9,ry=1.0+r()*1.5;
+        const sh=128+Math.round(r()*68);
+        c.fillStyle=`rgb(${sh+10},${sh},${sh-18})`;
+        c.beginPath();c.ellipse(px,py,rx,ry,r()*PI,0,TAU);c.fill();
+      }
+      // Fine weathered dark-charcoal inlaid stone grid lines (45.jpg!)
+      c.strokeStyle="#2d302e";c.lineWidth=2.6;
+      const mrg=22,gw=w-mrg*2,gh=h-mrg*2,dx=gw/9,dy=gh/8;
       c.strokeRect(mrg,mrg,gw,gh);
       for(let i=1;i<9;i++){
         c.beginPath();c.moveTo(mrg+i*dx,mrg);c.lineTo(mrg+i*dx,mrg+gh);c.stroke();
@@ -329,61 +489,69 @@ window.buildKwcParkCloseDetails=function buildKwcParkCloseDetails(k){
         c.beginPath();c.moveTo(mrg,mrg+j*dy);c.lineTo(mrg+4*dx,mrg+j*dy);c.stroke();
         c.beginPath();c.moveTo(mrg+5*dx,mrg+j*dy);c.lineTo(mrg+gw,mrg+j*dy);c.stroke();
       }
-      // Nine-palace diagonal crosses on both sides
       for(const ox of [mrg,mrg+7*dx]){
         c.beginPath();c.moveTo(ox,mrg+3*dy);c.lineTo(ox+2*dx,mrg+5*dy);c.stroke();
         c.beginPath();c.moveTo(ox+2*dx,mrg+3*dy);c.lineTo(ox,mrg+5*dy);c.stroke();
       }
     });
-    const chessMat=new T.MeshBasicMaterial({map:chessTex});
+    const chessMat=new T.MeshStandardMaterial({map:chessTex,roughness:.90});
     const fCh=localFrame(arch,42.6,3.50,-50.1,-.38);
     for(const cx of [-3.9,3.9])for(const cz of [-2.8,2.8]){
-      const b=mesh(ground,chessMat,new T.PlaneGeometry(4.75,3.35),false);
-      const wp=fCh.toW(cx,.155,cz);
+      // Flush directly on seamless charcoal pebble court (ZERO white concrete curb!)
+      const b=mesh(ground,chessMat,new T.PlaneGeometry(5.15,3.70),false);
+      const wp=fCh.toW(cx,.106,cz);
       b.position.copy(wp);b.rotation.set(-PI*.5,0,-.38,"YXZ");
     }
   }
 
   // =========================================================================
-  // 7. BARREL CERAMIC ROOF TILE RIBS (筒瓦), FLOATING LOTUS & HANGING RED LANTERNS
+  // 7. SCULPTED ROUND RIBBED RED SILK LANTERNS (15.jpg/46.jpg), COVE LILIES & CONTACT SHADOWS
   // =========================================================================
-  for(const {f,ptFn,spanW} of closeQueue.roofRibs){
-    const nTiles=Math.max(6,Math.round(spanW/.62));
-    for(let i=0;i<=nTiles;i++){
-      const u=i/nTiles;
-      for(let j=0;j<3;j++){
-        const a=ptFn(u,j/3).add(v(0,.045,0));
-        const b=ptFn(u,(j+1)/3).add(v(0,.045,0));
-        f.beam(i%3===0?m.tileRidge:m.tile,a,b,.044,.044,tileCyl);
+  if(closeQueue.redLanterns.length){
+    const lSphere=new T.SphereGeometry(1,10,7);
+    const lIm=new T.InstancedMesh(lSphere,m.lanternRed,closeQueue.redLanterns.length);
+    closeQueue.redLanterns.forEach((rl,i)=>{
+      col(arch,m.darkMetal,rl.x,rl.y+.24,rl.z,.016,.24);
+      col(arch,m.bronze,rl.x,rl.y+rl.h*.56,rl.z,rl.r*.46,.04);
+      col(arch,m.bronze,rl.x,rl.y-rl.h*.56,rl.z,rl.r*.44,.04);
+      col(arch,m.lanternGlow,rl.x,rl.y-rl.h*.85,rl.z,.024,.14);
+      dummy.position.set(rl.x,rl.y,rl.z);
+      dummy.rotation.set(0,0,0);
+      dummy.scale.set(rl.r*1.12,rl.h*.64,rl.r*1.12);
+      dummy.updateMatrix();
+      lIm.setMatrixAt(i,dummy.matrix);
+    });
+    arch.add(lIm);
+  }
+
+  // Natural notched-leaf lily pads tucked into calm pond coves
+  {
+    const s=new T.Shape();
+    const segs=12;
+    s.moveTo(0,0);
+    for(let i=0;i<=segs;i++){
+      const a=.22+i/segs*(TAU-.44);
+      s.lineTo(Math.cos(a),Math.sin(a));
+    }
+    s.closePath();
+    const padGeo=new T.ShapeGeometry(s);
+    padGeo.rotateX(-PI*.5);
+    const coves=[
+      [-55.5,Y_POND_S,52.5,3.2],[-64.5,Y_POND_S,33.5,3.0],[-88.5,Y_POND_S,42.5,2.8],
+      [-85.0,Y_POND_U,16.0,2.8],[-63.5,Y_POND_U,6.0,2.5],[-94.0,Y_POND_U,-13.0,2.8]
+    ];
+    for(const [kx,ky,kz,rad] of coves){
+      for(let j=0;j<7;j++){
+        const ang=rand()*TAU,dist=rand()*rad;
+        const px=kx+Math.cos(ang)*dist,pz=kz+Math.sin(ang)*dist;
+        const r=.22+rand()*.20;
+        inst(planting,m.lotusPad,padGeo,px,ky+.025,pz,r,1,r,ang);
       }
-      const e0=ptFn(u,0).add(v(0,.040,0)),e1=ptFn(u,.055).add(v(0,.040,0));
-      f.beam(m.tileRim,e0,e1,.064,.064,cyl);
     }
   }
 
-  // Hanging red silk lanterns (Yamen porches, Bamboo Pavilion & Lung Nam Pavilion)
-  for(const rl of closeQueue.redLanterns){
-    col(arch,m.darkMetal,rl.x,rl.y+.24,rl.z,.018,.26);
-    col(arch,m.lanternRed,rl.x,rl.y,rl.z,rl.r,rl.h);
-    col(arch,m.lanternGlow,rl.x,rl.y-.19,rl.z,.03,.12);
-  }
-
-  // Floating emerald lotus lily pads & pink/white lotus blossoms on Southern & Upper Ponds!
-  const padGeo=new T.CylinderGeometry(1,1,.025,10);
-  const clusters=[
-    [-64,Y_POND_S,42,5.5],[-57,Y_POND_S,49,5.0],[-68,Y_POND_S,35,4.8],[-86,Y_POND_S,44,4.6],
-    [-85,Y_POND_U,16,4.2],[-64,Y_POND_U,6,3.8],[-94,Y_POND_U,-13,4.2]
-  ];
-  for(const [kx,ky,kz,rad] of clusters){
-    for(let j=0;j<16;j++){
-      const ang=rand()*TAU,dist=rand()*rad;
-      const px=kx+Math.cos(ang)*dist,pz=kz+Math.sin(ang)*dist;
-      const r=.28+rand()*.28;
-      inst(planting,m.lotusPad,padGeo,px,ky+.02,pz,r,1,r,ang);
-      if(j<5){
-        inst(planting,j%2?m.lotusPink:m.lotusWhite,tuftGeo,px,ky+.14,pz,.13,.15,.13,ang);
-      }
-    }
+  for(const c of closeQueue.contacts){
+    hk.contact(ground,c.x,c.y,c.z,c.w,c.d,c.op);
   }
 
   // =========================================================================
@@ -393,14 +561,14 @@ window.buildKwcParkCloseDetails=function buildKwcParkCloseDetails(k){
     const l=new T.PointLight(color,intensity,dist,1.5);
     l.position.set(x,y,z);lights.add(l);
   }
-  addLight(20.1,Y_YAMEN_1+3.4,22.2,85,"#ffbe66",34);    // Yamen front facade & cannons
-  addLight(20.3,Y_YAMEN_2+3.6,3.5,68,"#ffae52",28);     // Yamen front courtyard & Middle Hall
-  addLight(19.7,Y_PLAZA+3.2,48.5,64,"#ffd084",26);      // Bronze scale model & cutaway mural
-  addLight(44.7,Y_PLAZA+2.6,53.5,72,"#ffe09c",28);      // South Gate Remnants sunken pit uplight
-  addLight(-1.2,Y_PLAZA+3.4,45.2,58,"#ffc474",24);      // Kuixing Half-Pavilion & Guibi Rock
-  addLight(-15.5,Y_PLAZA+3.8,16.5,56,"#ffba62",26);     // Bamboo Pavilion & Six Arts Terrace
-  addLight(-76.0,4.2,50.5,72,"#ffc876",32);             // Lung Nam Pavilion & lotus pond reflection
-  addLight(54.0,9.5,-5.3,76,"#ffc472",32);              // Mountain View Pavilion 2nd-storey glow
+  addLight(20.1,Y_YAMEN_1+3.4,22.2,85,"#ffbe66",34);
+  addLight(20.3,Y_YAMEN_2+3.6,3.5,68,"#ffae52",28);
+  addLight(19.7,Y_PLAZA+3.2,48.5,64,"#ffd084",26);
+  addLight(44.7,Y_PLAZA+2.6,53.5,72,"#ffe09c",28);
+  addLight(-1.2,Y_PLAZA+3.4,45.2,58,"#ffc474",24);
+  addLight(-15.5,Y_PLAZA+3.8,16.5,56,"#ffba62",26);
+  addLight(-76.0,4.2,50.5,72,"#ffc876",32);
+  addLight(54.0,9.5,-5.3,76,"#ffc472",32);
   for(const lp of closeQueue.wallLamps.slice(0,6)){
     addLight(lp.x,lp.y,lp.z,22,"#ffe4a8",16);
   }

@@ -1,9 +1,9 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/kwc-park/guibi-rock.py -- src/landmarks/kwc-park/close/guibi-rock.js
-Guibi Rock (歸璧石) — monumental Anhui Taihu scholar's limestone monolith (~3.65 m tall)
-standing directly west of Kuixing Half-Pavilion, featuring a tapered waist, overhanging craggy
-shoulder, taller right crest, deeply eroded karst crevices and 4 pierced through-holes (瘦・皺・漏・透).
+Guibi Rock (歸璧石) — monumental Anhui Taihu scholar's limestone monolith (~3.75 m tall)
+featuring organic porous karst cavities, craggy eroded silhouettes and 5 pierced through-holes (瘦・皺・漏・透),
+smoothly shaded without flat origami facets.
 Metres, origin at base center on ground, Z up.
-Ref: Guibi Rock.jpg.
+Ref: Guibi Rock.jpg (32.jpg).
 """
 import sys
 sys.dont_write_bytecode = True
@@ -25,31 +25,32 @@ def make_rock_mesh():
     for v in bm.verts:
         x, y, z = v.co.x, v.co.y, v.co.z
         t = (z + 1.0) * 0.5
-        h = t * 3.65
-        # Dramatic Taihu scholar's silhouette matching Guibi Rock.jpg:
-        # narrower fluted waist around t=0.18..0.28, flaring overhanging left lobe & taller right crest
-        waist = 0.46 + 0.68 * math.sin(min(1.0, t * 1.15) * math.pi) ** 0.75
-        if t < 0.22:
-            waist = max(waist, 0.70 - 0.95 * t)
-        width_y = 1.28 * waist
-        thick_x = 0.56 * (0.76 + 0.36 * math.sin(t * math.pi))
-        y_shift = 0.20 * math.sin(t * 2.5) + 0.14 * max(0.0, t - 0.52)
+        h = t * 3.75
+        # Organic narrow-waisted scholar's rock with rugged asymmetric right pillar & fluted left shoulder (32.jpg)
+        waist = 0.44 + 0.66 * math.sin(min(1.0, t * 1.12) * math.pi) ** 0.78
+        if t < 0.24:
+            waist = max(waist, 0.68 - 0.85 * t)
+        width_y = 1.24 * waist
+        thick_x = 0.58 * (0.74 + 0.34 * math.sin(t * math.pi))
+        y_shift = 0.18 * math.sin(t * 2.6) + 0.16 * max(0.0, t - 0.48)
         h_mod = h
-        if y > 0.22 and t > 0.62:
-            h_mod += 0.38 * ((y - 0.22) / 0.78) * ((t - 0.62) / 0.38)
-        elif -0.18 < y < 0.26 and t > 0.76:
-            h_mod -= 0.24 * (1.0 - abs(y - 0.04) / 0.26)
+        # Taller right crag crest matching 32.jpg ("歸璧" shoulder on upper right)
+        if y > 0.20 and t > 0.58:
+            h_mod += 0.46 * ((y - 0.20) / 0.80) * ((t - 0.58) / 0.42)
+        elif -0.16 < y < 0.22 and t > 0.74:
+            h_mod -= 0.28 * (1.0 - abs(y - 0.03) / 0.22)
 
-        # Deep sharp karst flutes, concave water-eroded scoops & craggy ribs (皺)
-        n1 = math.sin(x * 4.2 + y * 5.3 + t * 9.8)
-        n2 = math.cos(y * 8.6 - t * 14.4 + x * 6.4)
-        n3 = math.sin(x * 13.5 - y * 11.2 + t * 21.0)
-        crevice = abs(math.sin(y * 6.2 + t * 7.5)) - 0.5
-        disp = 1.0 + 0.19 * n1 + 0.12 * n2 + 0.06 * n3 + 0.11 * crevice
+        # Organic multi-octave karst cavities & water-worn hollows (NO linear stripes!)
+        n1 = math.sin(x * 3.8 + y * 4.7 + t * 8.4)
+        n2 = math.cos(y * 7.9 - t * 13.1 + x * 5.9)
+        n3 = math.sin(x * 14.3 - y * 12.7 + t * 19.3)
+        n4 = math.cos(x * 21.1 + y * 18.7 - t * 27.5)
+        pocket = max(0.0, math.sin(y * 5.4 + t * 9.2) * math.cos(x * 5.8 - t * 7.4))
+        disp = 1.0 + 0.18 * n1 + 0.11 * n2 + 0.07 * n3 + 0.04 * n4 - 0.14 * pocket
 
         nx = x * thick_x * disp
-        ny = (y * width_y + y_shift) * (0.92 + 0.14 * n1 + 0.07 * n2)
-        nz = max(0.0, h_mod + 0.11 * n2 * math.sin(t * math.pi))
+        ny = (y * width_y + y_shift) * (0.94 + 0.13 * n1 + 0.07 * n2)
+        nz = max(0.0, h_mod + 0.12 * n2 * math.sin(t * math.pi) + 0.05 * n3)
         v.co = Vector((nx, ny, nz))
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
@@ -65,11 +66,11 @@ def make_hole_cutter(name, cy, cz, ry, rz, tilt=0.0):
     bm = bmesh.new()
     bmesh.ops.create_cone(
         bm, cap_ends=True, cap_tris=False, segments=14,
-        radius1=1.0, radius2=0.86, depth=2.8
+        radius1=1.0, radius2=0.84, depth=2.8
     )
     for v in bm.verts:
         px, py, pz = v.co.z, v.co.x * ry, v.co.y * rz
-        w = 1.0 + 0.16 * math.sin(py * 10.0 + pz * 8.0)
+        w = 1.0 + 0.18 * math.sin(py * 11.0 + pz * 9.0)
         ct, st = math.cos(tilt), math.sin(tilt)
         ry2 = py * ct - pz * st
         rz2 = py * st + pz * ct
@@ -85,12 +86,13 @@ def make_hole_cutter(name, cy, cz, ry, rz, tilt=0.0):
 
 rock = make_rock_mesh()
 
-# Four prominent pierced through-holes matching Guibi Rock.jpg
+# Five irregular eroded karst through-holes matching 32.jpg
 cutters = [
-    make_hole_cutter("Hole1", -0.36, 2.52, 0.27, 0.31, 0.25),
-    make_hole_cutter("Hole2", 0.34, 2.25, 0.22, 0.27, -0.30),
-    make_hole_cutter("Hole3", -0.24, 1.66, 0.22, 0.26, 0.42),
-    make_hole_cutter("Hole4", 0.22, 1.32, 0.18, 0.22, -0.22),
+    make_hole_cutter("Hole1", -0.38, 2.72, 0.22, 0.25, 0.22),
+    make_hole_cutter("Hole2", 0.04, 2.95, 0.14, 0.17, -0.18),
+    make_hole_cutter("Hole3", -0.16, 2.12, 0.24, 0.28, 0.36),
+    make_hole_cutter("Hole4", 0.34, 1.88, 0.19, 0.22, -0.28),
+    make_hole_cutter("Hole5", -0.08, 1.24, 0.18, 0.21, 0.14),
 ]
 
 for c in cutters:
@@ -100,7 +102,7 @@ for c in cutters:
     mod.object = c
 
 dec = rock.modifiers.new(name="Decimate", type='DECIMATE')
-dec.ratio = 0.72
+dec.ratio = 0.78
 
 depsgraph = bpy.context.evaluated_depsgraph_get()
 eval_obj = rock.evaluated_get(depsgraph)
@@ -109,8 +111,8 @@ eval_mesh = bpy.data.meshes.new_from_object(eval_obj)
 bm_out = bmesh.new()
 bm_out.from_mesh(eval_mesh)
 bmesh.ops.recalc_face_normals(bm_out, faces=bm_out.faces)
-# Crisp rock facets everywhere over ~20 deg dihedral so every karst crevice catches directional light
-sharp = [e for e in bm_out.edges if len(e.link_faces) == 2 and e.calc_face_angle(0.0) > 0.35]
+# Keep organic karst surfaces smooth except around deeply undercut >58 deg rims (eliminates flat origami facets!)
+sharp = [e for e in bm_out.edges if len(e.link_faces) == 2 and e.calc_face_angle(0.0) > 1.02]
 if sharp:
     bmesh.ops.split_edges(bm_out, edges=sharp)
 
@@ -119,4 +121,5 @@ bm_out.to_mesh(final_mesh)
 bm_out.free()
 
 write_mesh(final_mesh, "kwcParkGuibiRock", sys.argv[sys.argv.index("--") + 1],
-           "Kowloon Walled City Park Guibi Taihu scholar rock monolith with through-holes, Blender 5.2.6 LTS, 0.1 mm units.")
+           "Kowloon Walled City Park Guibi Taihu scholar rock monolith with 5 eroded karst holes, Blender 5.2.6 LTS, 0.1 mm units.",
+           stable=True)

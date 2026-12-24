@@ -8,7 +8,7 @@
   "order": 920,
   "coordinates": [114.1902678, 22.3321831],
   "heading": -15,
-  "height": 16.5,
+  "height": 18.8,
   "breadth": 255,
   "color": "#586853",
   "shape": "建於昔日九龍寨城原址的清初江南園林公園。中央完整保留 1847 年三進兩院青磚麻石清代衙門與嘉慶古炮，南門廣場設九龍寨城公園碑記影壁、1:200 銅鑄寨城模型及下沉式南門懷古法定古蹟遺址，西側串聯魁星半亭、歸璧石、廣蔭庭、六藝台竹桐軒、龍南榭蓮池曲橋與白牆瀑布，東側依山勢建邀山樓、童樂苑及弈園。",
@@ -36,6 +36,7 @@
     ["night", "園林夜景"]
   ],
   "scenery": ["kwc_park_ground", "kwc_park_planting", "kwc_park_night_lights"],
+  "props": ["tree", "topiary", "garden", "street", "roadside"],
   "shadows": true,
   "closeUp": [68, 34, 86],
   "azimuth": -0.45,

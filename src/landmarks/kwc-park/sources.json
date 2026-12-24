@@ -1,0 +1,135 @@
+{
+ "status": "draft",
+ "sources": [
+  {
+   "label": "OpenStreetMap 九龍寨城公園及各亭台平面",
+   "url": "https://www.openstreetmap.org/relation/1650915",
+   "kind": "map"
+  },
+  {
+   "label": "OpenStreetMap 前九龍寨城衙門平面",
+   "url": "https://www.openstreetmap.org/relation/18506822",
+   "kind": "map"
+  },
+  {
+   "label": "地政總署數碼正射影像（CSDI）",
+   "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+   "kind": "map"
+  },
+  {
+   "label": "公園鳥瞰全景（2018-07）",
+   "url": "https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_Overview_201807.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "南門青磚門柱與碑記影壁（2025-06）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_KCD_%E4%B9%9D%E9%BE%8D%E5%9F%8E_Kln_City_%E4%B9%9D%E9%BE%8D%E5%AF%A8%E5%9F%8E%E5%85%AC%E5%9C%92_Kowloon_Walled_City_Park_n_%E8%B3%88%E7%82%B3%E9%81%94%E9%81%93%E5%85%AC%E5%9C%92_Carpenter_Road_Park_June_2025_R12S_106.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "清代衙門正立面與古炮（2014-08）",
+   "url": "https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_front_view,_Kowloon_Walled_City_Park_(Hong_Kong).jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "衙門正門 ALMSHOUSE 與楹聯（2014-08）",
+   "url": "https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_front_entrance,_Kowloon_Walled_City_Park_(Hong_Kong).jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "衙門前院與中進屏門（2014-08）",
+   "url": "https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_front_courtyard,_Kowloon_Walled_City_Park_(Hong_Kong).jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "衙門中進雕花屏門與墨緣（2014-08）",
+   "url": "https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_middle_hall,_Kowloon_Walled_City_Park_(Hong_Kong).jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "衙門後院舊青磚與木窗（2014-08）",
+   "url": "https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_rear_courtyard,_Kowloon_Walled_City_Park_(Hong_Kong).jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "嘉慶古炮木架細部（2012-09）",
+   "url": "https://commons.wikimedia.org/wiki/File:Cannon_in_front_of_the_Yamen_building.JPG",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "南門懷古下沉遺址與出土石額（2014-08）",
+   "url": "https://commons.wikimedia.org/wiki/File:Remnants_of_the_South_Gate_of_Kowloon_Walled_City,_South_Gate_and_Kowloon_Walled_City_stone_plaques,_Kowloon_City_(Hong_Kong).jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "九龍寨城銅鑄模型與剖面圖壁（2018-04）",
+   "url": "https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_Main_Entrance_Exhibit.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "九龍寨城銅鑄模型俯視（2013-02）",
+   "url": "https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Statue.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "九龍寨城公園碑記（2015-03）",
+   "url": "https://commons.wikimedia.org/wiki/File:Garden_Tablet.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "魁星半亭與花街鋪地（2012-05）",
+   "url": "https://commons.wikimedia.org/wiki/File:Fui_Sing_Pavilion,_Kowloon_Walled_City_Park_(Hong_Kong).jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "魁星月洞門東面石匾與對聯（2011-12）",
+   "url": "https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_03.JPG",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "歸璧石太湖石峯（2015-03）",
+   "url": "https://commons.wikimedia.org/wiki/File:Guibi_Rock.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "竹桐軒正面與卵石鋪地（2015-03）",
+   "url": "https://commons.wikimedia.org/wiki/File:Bamboo_Pavilion.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "龍南榭蓮池與白牆瀑布（2015-03）",
+   "url": "https://commons.wikimedia.org/wiki/File:Lung_Nam_Pavilion.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "龍南榭與曲橋全景（2007-11）",
+   "url": "https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_%E4%B9%9D%E9%BE%8D%E5%AF%A8%E5%9F%8E%E5%85%AC%E5%9C%92_(6701738425).jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "邀山樓與太湖疊石（2015-03）",
+   "url": "https://commons.wikimedia.org/wiki/File:Mountain_View_Pavilion.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "弈園四座卵石象棋盤（2015-03）",
+   "url": "https://commons.wikimedia.org/wiki/File:Chess_Garden.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "敬惜字紙亭與竹籬（2015-03）",
+   "url": "https://commons.wikimedia.org/wiki/File:Hill_Top_Pavilion.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "東正門青磚門柱（2011-12）",
+   "url": "https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_01.JPG",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "八徑異趣花街卵石小徑（2015-03）",
+   "url": "https://commons.wikimedia.org/wiki/File:Fragrant_Flowers_Path.jpg",
+   "kind": "photo_or_gallery"
+  }
+ ]
+}

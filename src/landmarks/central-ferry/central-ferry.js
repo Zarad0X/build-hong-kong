@@ -577,9 +577,9 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
     const p=land,d=S.deck,g0=-28.1,g1=-33.6;
     span(p,m.concrete,-70.6,71.6,-1.2,d-.02,-22.4,-20.7);
     span(p,m.brick,-70.6,71.6,d-.4,d,-34,-21.6);
-    span(p,m.concrete,-71.4,-70.6,-1.2,d-.02,-38.5,-20.7);span(p,m.concrete,71.6,72.4,-1.2,d-.02,-38.5,-20.7);
+    if(onMap){span(p,m.concrete,-71.4,-70.6,-1.2,d-.02,-38.5,-20.7);span(p,m.concrete,71.6,72.4,-1.2,d-.02,-38.5,-20.7);}
     for(const[a,b]of[[-70.6,-64.6],[64.6,71.6]])span(p,m.brick,a,b,d-.4,d,-38.5,-34);
-    for(const x of[-64.7,64.7])span(p,m.concrete,x-.1,x+.1,-1.2,F+.02,-63.4,g1);
+    for(const x of[-64.7,64.7])span(p,m.concrete,x-.1,x+.1,onMap?-1.2:d,F+.02,onMap?-63.4:-38.6,g1);
     // The street side, with a retaining wall towards the garden.
     span(p,m.terrace,-64.6,64.6,d-.5,F,-59.6,g1);
     span(p,m.concrete,-64.6,64.6,F-.02,F+.14,g1-.22,g1+.04);

@@ -217,7 +217,7 @@ window.centralFerryPavilion=k=>{
     // Polished: each spot lamp under the beams draws a long streak on the stone, broken by the joints.
     vec3 rr=reflect(hsRay(),n);float shine=0.;
     for(int i=0;i<4;i++){float ii=float(i)*2.-3.;vec3 l=vec3(${S.px.toFixed(2)}+ii*1.79,11.55,-41.6)-hkPos;vec3 ld=normalize(l);vec2 e=vec2(dot(ld.xz-rr.xz,normalize(vec2(-rr.z,rr.x)+1e-4)),ld.y-rr.y);shine+=exp(-e.x*e.x*900.-e.y*e.y*26.)*(.55+.45*hsHash(floor(cell)));}
-    shineOut=shine;`,{decl:"float shineOut=0.;",end:k.mat.END+"outgoingLight+=vec3(1.,.86,.62)*shineOut*.34;"});
+    shineOut=shine;`,{decl:"float shineOut=0.;",end:k.mat.END+"outgoingLight+=vec3(1.,.86,.62)*shineOut*.22;"});
   const mosaic=new T.Mesh(new T.PlaneGeometry(20,14.6).rotateX(-PI/2),floor);mosaic.position.set(S.px,Y(7)+.022,-48.2);p.add(mosaic);
   return{tick};
 };

@@ -40,13 +40,14 @@ window.centralFerryWaterfront=k=>{
     outgoingLight*=1.-.22*smoothstep(.55,.9,hsValue(p*vec2(.21,1.1)+9.))-.12*smoothstep(.7,.9,hsValue(p*2.1));`;
   mat.shade(m.road,"road",ROAD);
   if(!onMap){
-    const FADE="vec2 ef=vec2(max(abs(hkPos.x)-70.,0.)/38.,max(-80.-hkPos.z,0.)/30.);diffuseColor.a*=1.-smoothstep(0.,1.,length(ef));",soft=(color,key,body)=>{const q=new T.MeshStandardMaterial({color,roughness:.95,transparent:true,depthWrite:true});mat.shade(q,key,body,{end:mat.END+FADE,decl:mat.GRID});return q;};
+    const FADE="vec2 ef=vec2(max(abs(hkPos.x)-88.,0.)/40.,max(-80.-hkPos.z,0.)/30.);diffuseColor.a*=1.-smoothstep(0.,1.,length(ef));",soft=(color,key,body)=>{const q=new T.MeshStandardMaterial({color,roughness:.95,transparent:true,depthWrite:true});mat.shade(q,key,body,{end:mat.END+FADE,decl:mat.GRID});return q;};
     const lanes=soft("#99968d","road-open",ROAD),plaza=soft("#855d4b","brick-open",mat.BRICK+"outgoingLight*=mix(vec3(.74,.70,.70),vec3(1.20,1.08,1.),h)*(.90+.20*hsValue(w0*.45));outgoingLight=mix(outgoingLight,vec3(.20,.17,.145)*lum0,(1.-smoothstep(.03,.07+fl,min(e.x,e.y)))*min(1.,.09/fl+.04)*.75);"),wall=soft("#a39d8f","wall-open","outgoingLight*=.78+.24*hsValue(q*vec2(.8,1.3));outgoingLight=mix(outgoingLight,vec3(.07,.068,.048)*lum0,(1.-smoothstep(.45,1.05,hkPos.y))*.8);");
     const ground=(q,w,l,x,y,z)=>{const o=new T.Mesh(new T.PlaneGeometry(w,l,1,1).rotateX(-PI/2),q);o.position.set(x,y,z);o.userData.ground=true;o.renderOrder=-.2;sea.add(o);};
-    ground(lanes,220,48,0,F-.15,-88);
+    ground(lanes,260,48,0,F-.15,-88);
     for(const s of[-1,1]){
-      ground(plaza,43.4,24.9,s*86.3,F-.03,-51.05);ground(plaza,37,17.8,s*(s>0?90.9:89.9),d,-29.6);
-      for(const[z,y0,y1]of[[-38.55,d,F-.03],[-20.7,-1.2,d]]){const o=new T.Mesh(new T.PlaneGeometry(z<-30?43.4:37,y1-y0),wall);o.position.set(s*(z<-30?86.3:s>0?90.9:89.9),(y0+y1)/2,z);o.userData.ground=true;sea.add(o);}
+      ground(plaza,65.4,25.4,s*97.3,F-.03,-51.3);ground(plaza,59,17.8,s*(s>0?101.1:100.1),d,-29.6);
+      const kerb=new T.Mesh(new T.PlaneGeometry(65.4,.16),wall);kerb.position.set(s*97.3,F-.10,-64.005);kerb.rotation.y=PI;kerb.userData.ground=true;sea.add(kerb);
+      for(const[z,y0,y1]of[[-38.55,d,F-.03],[-20.7,-1.2,d]]){const o=new T.Mesh(new T.PlaneGeometry(z<-30?65.4:59,y1-y0),wall);o.position.set(s*(z<-30?97.3:s>0?101.1:100.1),(y0+y1)/2,z);o.userData.ground=true;sea.add(o);}
     }
     for(const z of[-66.9,-67.1])r.line([[-52,z],[52,z]],{y:F-.15,dash:z<-67?0:1.2,gap:z<-67?0:1.2});
     r.line([[-68,-71]  ,[68,-71]],{y:F-.15,dash:4,gap:5});r.line([[-64,-63.75],[-20,-63.75]],{y:F-.15,color:"yellow"});r.line([[20,-63.75],[64,-63.75]],{y:F-.15,color:"yellow"});

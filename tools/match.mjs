@@ -127,14 +127,21 @@ const setup=(id,photo)=>`
   function groundAt(x,z){
     const k=Math.round(x*2)+","+Math.round(z*2);
     if(groundCache.has(k))return groundCache.get(k);
-    down.set(new T.Vector3(x,box.max.y+5,z),new T.Vector3(0,-1,0));
-    let y=box.min.y;
-    for(const hit of down.intersectObject(model,true)){
-      if(!hit.object.visible||!hit.face)continue;
-      const n=hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
-      if(n.y>.7&&hit.point.y<=box.min.y+6){y=Math.max(y,hit.point.y);}
+    const here=levels(x,z);
+    let base=box.min.y;
+    if(!here.some(y=>y<=base+6)){
+      // Nothing near the bottom: the site climbs, or this is a bridge over ground nobody modelled.
+      // On a hillside most spots around have ground too, and its height is that of the lowest.
+      const around=[here,...[0,1,2,3,4,5,6,7].map(i=>levels(x+8*Math.sin(i*Math.PI/4),z+8*Math.cos(i*Math.PI/4)))].filter(list=>list.length);
+      if(here.length&&around.length>4)base=Math.max(base,Math.min(Math.min(...here),Math.min(...around.map(list=>Math.min(...list)))+6));
     }
+    const y=Math.max(base,...here.filter(y=>y<=base+6));
     groundCache.set(k,y);return y;
+  }
+  // Heights of the upward-facing surfaces above and below one spot.
+  function levels(x,z){
+    down.set(new T.Vector3(x,box.max.y+5,z),new T.Vector3(0,-1,0));
+    return down.intersectObject(model,true).filter(hit=>hit.object.visible&&hit.face&&hit.face.normal.clone().transformDirection(hit.object.matrixWorld).y>.7).map(hit=>hit.point.y);
   }
   const views=model.userData.detailViews??{};
   function place(p){
@@ -230,7 +237,9 @@ const roughScript=(id,photo,job)=>`(async()=>{
     const [x,z]=job.point,eye=job.eye??1.6,y=groundAt(x,z)+eye,flat=Math.hypot(centre.x-x,centre.z-z);
     const ray=new T.Raycaster(new T.Vector3(x,y,z),new T.Vector3(centre.x-x,0,centre.z-z).normalize());
     const ahead=ray.intersectObject(model,true).find(h=>h.object.visible)?.distance??Infinity;
-    if(flat>5&&ahead>3&&(job.trusted||Math.max(size.x,size.y,size.z)>flat*.6)){
+    // Off the edge of a modelled hillside there is no ground to stand on, and the spot is under it.
+    const buried=!levels(x,z).length&&[.25,.5,.75].some(s=>groundAt(x+(centre.x-x)*s,z+(centre.z-z)*s)>box.min.y+6.5);
+    if(flat>5&&ahead>3&&!buried&&(job.trusted||Math.max(size.x,size.y,size.z)>flat*.6)){
       const pitch=Math.atan2(centre.y-y,flat)*180/Math.PI,fov=job.fov??65;
       // Few people tilt a camera far up: a tower near by is seen by its foot, as in the photograph.
       place([x,z,eye,fov,job.pan??0,(job.tilt??0)+Math.min(pitch,eye>20?0:22)-pitch]);note="照片的大致位置";

@@ -175,6 +175,23 @@ export function dateKey(taken){
 // year often comes last ("Taken on 1 March 2015").
 export const takenOn=text=>/^\d{4}/.test(text)?text.slice(0,10):text.slice(0,40);
 
+// The Wikimedia Commons files a text links to, each once, under the name Commons gives them.
+export function citedFiles(text){
+  const files=new Set();
+  for(const [,raw] of text.matchAll(/commons\.(?:m\.)?wikimedia\.org\/wiki\/File:([^\s"'<>|\]]+)/g)){
+    // A Markdown link ends at its bracket, while a title may contain a pair of its own.
+    let name=raw,depth=0;
+    for(let i=0;i<raw.length;i++){
+      if(raw[i]==="(")depth++;
+      else if(raw[i]===")"&&--depth<0){name=raw.slice(0,i);break;}
+    }
+    name=name.replace(/[?#].*$/,"").replace(/[.,;:。，；、）]+$/,"");
+    try{name=decodeURIComponent(name);}catch{/* a lone percent sign in a title */}
+    if(/\.\w{3,4}$/.test(name))files.add(name.replaceAll("_"," "));
+  }
+  return [...files];
+}
+
 export function blankMatch(id,photos){
   return {id,state:photos.map(p=>dateKey(p.taken)).filter(Boolean).sort().at(-1)?.slice(0,7)??"",round:1,builder:"",reviews:[],
     photos:Object.fromEntries(photos.map(p=>[p.file,{relevant:null}])),findings:[]};
@@ -217,7 +234,7 @@ function carried(match){
 // and they are the ones that show its shops as they are now.
 export const besideLimit=20;
 export function likely(photos,breadth=0){
-  const about=p=>p.named||p.found==="category";
+  const about=p=>p.named||p.found==="category"||p.found==="cited";
   const beside=photos.filter(p=>!about(p)&&p.placed&&p.distance<=breadth/2+40)
     .sort((a,b)=>dateKey(b.taken).localeCompare(dateKey(a.taken))).slice(0,besideLimit);
   return photos.filter(p=>about(p)||beside.includes(p));

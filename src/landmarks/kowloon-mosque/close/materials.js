@@ -148,7 +148,7 @@ window.kowloonMosqueMaterials=L=>{
       else c=mix(vec3(.17,.17,.155),vec3(.24,.25,.24),smoothstep(y0,y1,o.y+d.y*t))*(.85+.25*step(.5,fract(h.x*.21)));
       float col=1e3;for(int i=0;i<2;i++){float z=(i==0?2.6:6.4);if(up>.5&&i==1)break;float xx=x0+side*z/into;if(z/into<t&&abs(fract(xx/3.96)-.5)*3.96<.24)col=min(col,z);}
       if(col<1e2)c=vec3(.34,.34,.32)*(1.-.05*col);
-      return c*mix(vec3(.30),vec3(1.65,1.62,1.45),kmNight)*(1.-.35*smoothstep(0.,9.,h.y)*(1.-kmNight));}`;
+      return c*mix(vec3(.30),vec3(1.35,1.38,1.30),kmNight)*(1.-.35*smoothstep(0.,9.,h.y)*(1.-kmNight));}`;
   shade(m.jali=std(0xd3cab0,.7),"jali",`
     vec3 n=kmN,ray=hsRay();vec2 q=kmFace(hkPos,n);float up=step(14.3,hkPos.y),pitch=mix(1.98,1.7505,up);
     float cx=q.x-(up>.5?(abs(q.x)>3.2?sign(q.x)*6.35:0.):0.),bay=floor(cx/pitch+.5);cx-=bay*pitch;
@@ -166,7 +166,7 @@ window.kowloonMosqueMaterials=L=>{
     float light=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
     // The slab lies a foot behind the arch: shaded at the head and at the jambs.
     float day=kmDay(hkPos,n)*(.80+.20*smoothstep(0.,.16,.86*pitch/1.98-abs(cx)))*(1.-.25*smoothstep(2.6,3.8,p.y/(up>.5?.785:1.)));
-    vec3 lit=stone*light*day;if(kmNight>.5)lit+=stone*vec3(.17,.16,.17);
+    vec3 lit=stone*light*day;if(kmNight>.5)lit+=stone*vec3(.10,.10,.11);
     vec3 room=kmHall(hkPos,ray,up);
     vec3 side=lit*(.62-.30*lay)+stone*.22*kmNight;
     vec3 c=mix(lay>1.5?room*(.75+.25*(1.-kmNight)):side,lit,first);
@@ -187,7 +187,7 @@ window.kowloonMosqueMaterials=L=>{
       vec2 u=r/.0985;vec2 best=vec2(9.);
       for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){vec2 k=floor(u+.5)+vec2(float(x),float(y)),w=abs(k);if(mod(k.y,2.)>.5)k.x+=.5;vec2 j=(vec2(hsHash(w+3.),hsHash(w+8.))-.5)*.5*sign(k+.01);float d=length(u-k-j);best=d<best.x?vec2(d,best.x):vec2(best.x,min(best.y,d));}
       float bar=smoothstep(.13+fw*5.,.09-fw*5.,(best.y-best.x)*.5);float mean=.62,far1=smoothstep(.012,.04,fw);bar=mix(max(bar,smoothstep(-.012,-.008,o)),mean,far1);
-      vec3 cream=mix(vec3(.40,.37,.29),vec3(.70,.66,.52),kmNight)*(.9+.14*hsHash(id));vec3 back=mix(vec3(.045,.038,.030),vec3(.72,.70,.60),kmNight*.8);
+      vec3 cream=mix(vec3(.40,.37,.29),vec3(.70,.66,.52),kmNight)*(.9+.14*hsHash(id));vec3 back=mix(vec3(.045,.038,.030),vec3(.74,.76,.71),kmNight*.8);
       vec3 tile=mix(back,cream,bar);float in1=smoothstep(aa,-aa,o);
       // Tiles end where the doors begin.
       float hole=step(q.y,4.46)*step(min(min(abs(q.x),abs(q.x-7.088)),abs(q.x+7.088)),2.66);in1*=1.-hole;
@@ -212,7 +212,9 @@ window.kowloonMosqueMaterials=L=>{
     vec2 j=vec2(abs(fract(q.x/1.24+floor(hkPos.y/.147+.2)*.5)-.5)*1.24,9.);tone*=1.-.35*(1.-smoothstep(.003,.007+fw,.62-j.x))*min(1.,.012/fw+.1);
     if(abs(n.y)<.5)tone*=vec3(.62,.60,.57)*mix(1.25,.72,fract(hkPos.y/.1467+.02));
     else tone*=mix(vec3(1.),vec3(1.10,1.09,1.06),smoothstep(.45,.75,b));
-    outgoingLight*=tone*mix(1.,kmDay(hkPos,n),.8);${LAMPS}`);
+    outgoingLight*=tone*mix(1.,kmDay(hkPos,n),.8);${LAMPS}
+    // Warm strips under the edges of the front steps wash the risers and the treads below them.
+    if(kmNight>.5&&hkPos.z>18.3&&hkPos.z<23.&&abs(hkPos.x)<8.8&&hkPos.y<2.19)outgoingLight+=vec3(.95,.50,.13)*(abs(n.y)<.5?.30+.55*smoothstep(.2,1.,fract(hkPos.y/.1467+.02)):.26)*(.85+.3*a);`);
   // ---- Painted concrete: plinths, planters, the south blocks and the north wall. Rain runs from every top edge.
   const PAINT=`
     vec3 n=kmN;vec2 q=kmFace(hkPos,n);float fw=kmFine(q),near=1.-smoothstep(.004,.02,fw);

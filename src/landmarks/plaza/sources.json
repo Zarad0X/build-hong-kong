@@ -1,0 +1,46 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "業主圖集與報時燈",
+   "url": "https://www.centralplaza.com.hk/",
+   "kind": "page"
+  },
+  {
+   "label": "業主技術手冊 第 3.2–3.3",
+   "url": "https://www.centralplaza.com.hk/wp-content/uploads/2022/12/Technical-Fitting-Out-Guides-MK-FRD010Rev.7.pdf",
+   "kind": "pdf"
+  },
+  {
+   "label": "幕牆及尖頂實景",
+   "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_200906(cropped).jpg",
+   "kind": "page"
+  },
+  {
+   "label": "主樓輪廓",
+   "url": "https://www.openstreetmap.org/way/27087018",
+   "kind": "map"
+  },
+  {
+   "label": "裙樓",
+   "url": "https://www.openstreetmap.org/way/1064828773",
+   "kind": "map"
+  },
+  {
+   "label": "噴泉",
+   "url": "https://www.openstreetmap.org/way/1059821099",
+   "kind": "map"
+  },
+  {
+   "label": "行人天橋",
+   "url": "https://www.openstreetmap.org/way/107497681",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": [
+  "https://www.openstreetmap.org/way/40491215",
+  "https://www.centralplaza.com.hk/wp-content/uploads/2023/02/centralplaza-6.jpg",
+  "https://www.centralplaza.com.hk/wp-content/uploads/2023/02/centralplaza-4.jpg"
+ ]
+}

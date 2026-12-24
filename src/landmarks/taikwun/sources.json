@@ -1,0 +1,102 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "落成樓層平面、剖面與實景",
+   "url": "https://www.herzogdemeuron.com/projects/296-tai-kwun-centre-for-heritage-art/",
+   "kind": "page"
+  },
+  {
+   "label": "大館各座歷史建築與照片",
+   "url": "https://app.taikwun.hk/en/about/heritage-conservation/buildings",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "古蹟導覽與各入口",
+   "url": "https://www.taikwun.hk/en/map-and-directory",
+   "kind": "page"
+  },
+  {
+   "label": "警察總部北立面",
+   "url": "https://www.taikwun.hk/tactile-audio-interactive-experience/en-US/police-headquarters-block-north-elevation-the-making-of-authority-in-architecture",
+   "kind": "page"
+  },
+  {
+   "label": "營房四層拱廊",
+   "url": "https://www.taikwun.hk/tactile-audio-interactive-experience/en-US/barrack-block-witnessing-the-polices-early-development",
+   "kind": "page"
+  },
+  {
+   "label": "鑄鋁幕牆工程及構件尺寸",
+   "url": "https://www.arup.com/globalassets/downloads/arup-journal/arup-journal-2020-issue-2.pdf#page=6",
+   "kind": "pdf"
+  },
+  {
+   "label": "第四座古蹟最新工程紀錄",
+   "url": "https://www.taikwun.hk/en/about/heritage-conservation/construction-updates",
+   "kind": "page"
+  },
+  {
+   "label": "建築群地理外框",
+   "url": "https://www.openstreetmap.org/way/591035975",
+   "kind": "map"
+  },
+  {
+   "label": "古物諮詢委員會 2026 年 2 月工程進度",
+   "url": "https://www.aab.gov.hk/filemanager/aab/common/212meeting/aab_17_2025-26-a-en.pdf#page=1",
+   "kind": "pdf"
+  }
+ ],
+ "tile_recipes": [],
+ "measurement_notes_heading": "大館核對資料",
+ "reference_urls": [
+  "https://www.aab.gov.hk/filemanager/aab/common/206meeting/aab_35_2023-24-annex-en.pdf",
+  "https://www.aab.gov.hk/filemanager/aab/common/212meeting/aab_17_2025-26-a-en.pdf",
+  "https://picturepark.cdn.herzogdemeuron.com/v/vlgHU3HF/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/vkGjtpFS/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/b6NDiXtY/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/ekTVUsPW/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/3sbWxAfy/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/G7JBLuBs/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/F9pd24PG/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/Z3Mlz1sX/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/rJX0ojtu/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/Oc2uYC7d/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/7JTWxfka/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/6IYRNCt5/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/DSAIUH6m/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/AT44yMGa/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/msnpkYJd/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/9H6xD9cB/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/YWiwLHXU/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/8Ybup3ze/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/HsZoql9F/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/FbcD6gRS/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/dv5q0KNu/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/iDrFkLwn/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/Yc6k9Su0/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/HsO1p0AP/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/ieAjtfF5/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/iQBFQ38t/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/mxI5okgK/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/WeGCBySs/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/EbQrteEZ/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/U8QS3iBS/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/HiIYHYOE/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/nG6NmCyX/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/iFsYPzvQ/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/nfhJJbc1/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/ptksNrv1/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/LlisR2gj/",
+  "https://picturepark.cdn.herzogdemeuron.com/v/aEAuDgCu/",
+  "https://www.usmodernist.org/AR/AR-2018-08.pdf",
+  "https://www.herzogdemeuron.com/projects/296-tai-kwun-centre-for-heritage-art/lightbox/71257/",
+  "https://www.arup.com/en-us/projects/tai-kwun-centre-for-heritage-and-arts/",
+  "https://www.taikwun.hk/assets/filemanager/userfiles/2._Programme_-_Marcom/2025/Heritage_Map/TaiKwun_Heritage_Map_Leaflet_OnlinePreview_V2.pdf",
+  "https://www.taikwun.hk/assets/uploads/files/20220428_Tai_Kwun_Terms_and_Conditions_of_Hire_2023.pdf",
+  "https://www.taikwun.hk/en/venues/venue-hire",
+  "https://api.openstreetmap.org/api/0.6/map?bbox=114.15240,22.28028,114.15560,22.28212",
+  "https://www.taikwun.hk/assets/uploads/press_entries/oi0vCgyh2x.pdf",
+  "https://www.taikwun.hk/assets/filemanager/userfiles/2._Programme_-_Venue_Hire/2024/venue_hire/TK_venue_hire_brochure_2024_design_0115as.pdf"
+ ]
+}

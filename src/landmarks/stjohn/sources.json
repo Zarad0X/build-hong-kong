@@ -1,0 +1,85 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "古蹟辦 · 座堂",
+   "url": "https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_60/index.html",
+   "kind": "page"
+  },
+  {
+   "label": "鐘樓銘記",
+   "url": "https://www.amo.gov.hk/tc/heritage-trails/maritime-silk-road-trail/theme-3/st-johns-cathedral/index.html",
+   "kind": "page"
+  },
+  {
+   "label": "座堂網站",
+   "url": "https://stjohnscathedral.org.hk/Page.aspx?id=141&lang=2",
+   "kind": "page"
+  },
+  {
+   "label": "平面及設施",
+   "url": "https://www.eduhk.hk/religious-buildings-multimedia/documents/AA_%E8%B5%B0%E9%80%B2%E8%81%96%E7%B4%84%E7%BF%B0%E5%BA%A7%E5%A0%82.pdf#page=4",
+   "kind": "pdf"
+  },
+  {
+   "label": "北立面及屋脊",
+   "url": "https://commons.wikimedia.org/wiki/File:St_John_Cathedral_Hong_Kong_%28cropped%29.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "鐘樓西面",
+   "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_018.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "東窗",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_StJohnsCathedral.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "紀念十字架",
+   "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_017.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "庭園",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E6%94%BF%E5%BA%9C%E5%B1%B1_Government_Hill_near_%E9%95%B7%E6%B1%9F%E5%85%AC%E5%9C%92_Cheung_Kong_Park_n_Queen%27s_Road_Central_May_2020_SS2_02.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "座堂平面",
+   "url": "https://www.openstreetmap.org/way/107497695",
+   "kind": "map"
+  },
+  {
+   "label": "辦事處",
+   "url": "https://www.openstreetmap.org/way/107497702",
+   "kind": "map"
+  },
+  {
+   "label": "書樓",
+   "url": "https://www.openstreetmap.org/way/253336420",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": [
+  "https://www.doj.gov.hk/en/contact/index.html",
+  "https://www.heritage.gov.hk/filemanager/heritage/en/content_253/Chapter2-Understanding.pdf#page=53",
+  "https://www.openstreetmap.org/way/295407283",
+  "https://www.openstreetmap.org/way/25604713",
+  "https://www.openstreetmap.org/way/295407298",
+  "https://www.openstreetmap.org/way/295407300",
+  "https://www.openstreetmap.org/way/31821565",
+  "https://www.stjohnscathedral.org.hk/Location.aspx?id=51&lang=1",
+  "https://commons.wikimedia.org/wiki/File:M0060_St._John%27s_Cathedral_04.JPG",
+  "https://commons.wikimedia.org/wiki/File:HONG_KONG_20191223_130228.jpg",
+  "https://commons.wikimedia.org/wiki/File:M0060_St._John%27s_Cathedral_02.JPG",
+  "https://commons.wikimedia.org/wiki/File:Tower_of_St_John%27s_Cathedral%2C_Hong_Kong.jpg",
+  "https://commons.wikimedia.org/wiki/File:M0060_St._John%27s_Cathedral_03.JPG",
+  "https://commons.wikimedia.org/wiki/File:Hong_Kong_St._John%27s_Cathedral_15-04-2026.jpg",
+  "https://commons.wikimedia.org/wiki/File:HONG_KONG_20191223_130208.jpg",
+  "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_021.jpg",
+  "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_020.jpg"
+ ]
+}

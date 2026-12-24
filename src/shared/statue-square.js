@@ -1,10 +1,10 @@
 // OSM, © OpenStreetMap contributors. Coordinates relative to Exchange Square,
 // east and south in metres. Street and podium heights are not survey levels.
 window.buildPedderFrontages=(kit,onMap=false)=>{
-  const {far,mat,glass,metal,ring,slab,gallery,ground:g}=kit;
+  const {far,mat,glass,metal,gallery,ground:g}=kit;
   const stone=mat(0xcfc4b1),white=mat(0xddd8ca),trim=metal(0xbcb4a1),iron=metal(0x50535a);
-  const dark=glass("retail",0x363333,.21,16,2.1),grey=glass("prince",0x52545a,.31,83,2.32);
-  const blue=glass("chater",0x446577,.49,115,1.6);
+  const grey=glass("prince",0x52545a,.31,83,2.32);
+  window.buildPedderStreet(kit,local,{stone,white,trim,iron,grey});
   kit.hk.masonry(stone,1.2,.86);
   // Map indices belong to the Landmark. In the district the same geometry
   // is already in the parent coordinate system.
@@ -13,47 +13,6 @@ window.buildPedderFrontages=(kit,onMap=false)=>{
     const a=-37.5*Math.PI/180,u=x+21,v=z-319;
     return [u*Math.cos(a)+v*Math.sin(a),v*Math.cos(a)-u*Math.sin(a)];
   }
-  function frontage(outline,tower,top,n,kind){
-    const base=outline.map(local),wall=tower.map(local);
-    const prince=kind==="prince",chater=kind==="chater",y0=prince?16:14.2;
-    slab(g,dark,base,.15,y0);
-    ring(base,({panel:p,w})=>{
-      const n=Math.max(1,Math.ceil(w/3.25));
-      for(let j=0;j<=n;j++)p(g,trim,w*(j/n-.5),y0/2,.093,.15,y0,.24);
-      for(const y of [4.7,8.05,y0])p(g,stone,0,y,.13,w+.29,.62,.52);
-      if(!far)for(let j=0;j<n;j++){
-        const x=w*((j+.5)/n-.5);
-        p(g,iron,x,2.63,.21,w/n-.19,4.02,.33);
-        p(g,grey,x,2.61,.46,w/n-.59,3.65,.2);
-        p(g,trim,x,2.61,.6,.072,3.65,.12);
-      }
-      p(g,white,0,y0+.34,.04,w+.48,.52,.55);
-    });
-    slab(g,chater?blue:grey,wall,y0,top-y0);
-    ring(wall,({panel:p,w},i)=>{
-      const bays=Math.ceil(w/(prince?2.52:chater?1.71:3.48));
-      const dy=(top-y0)/n;
-      for(let j=0;j<=n;j++){
-        const y=y0+dy*j;
-        p(g,prince?stone:chater?iron:trim,0,y,.2,w+.48,chater?.23:.78,.59);
-        if(!far&&!chater)p(g,white,0,y+.38,.36,w+.35,.13,.43);
-      }
-      for(let j=0;j<bays;j++){
-        const x=w*(j/bays-.5);
-        p(g,chater?trim:white,x,(top+y0)/2,.28,j===0&&!chater?1.21:prince?.48:.148,top-y0,.63);
-        if(!far&&!chater)p(g,iron,x+w/bays*.5,(top+y0)/2,.11,.071,top-y0,.17);
-      }
-      if(prince)for(let j=0;j<bays;j++)p(g,white,w*(j/bays-.5),top-1.44,.51,.36,4.48,.68);
-      if(!prince&&!chater&&w<6)p(g,white,0,(top+y0)/2,.38,w,top-y0,.73);
-      p(g,stone,0,top+.31,0,w+.24,.59,.42);
-    });
-  }
-  frontage([[85.4,331.93],[137.69,346.62],[156.84,278.46],[104.55,263.77]],
-    [[147.75,280.31],[111.35,270.1],[109.45,276.83],[107.04,276.15],[93.98,322.66],[96.39,323.34],[94.61,329.66],[131.02,339.88],[132.79,333.56],[135.2,334.23],[148.26,287.73],[145.85,287.05]],83.7,23,"prince");
-  frontage([[28.49,240.61],[26.51,245.2],[19.41,250.98],[68.96,317.7],[77.49,312.09],[93.38,259.19]],
-    [[75.05,280.96],[78.45,285.57],[61.82,297.84],[58.42,293.24],[53.8,296.63],[34.9,271.02],[39.5,267.61],[36.1,263],[52.73,250.74],[56.13,255.35],[60.74,251.94],[79.65,277.57]],124,34,"alexandra");
-  frontage([[84.59,182.68],[71.48,229.32],[1.98,209.75],[.09,205.36],[25.92,166.08]],
-    [[31.39,170.83],[32.2,167.99],[36.08,169.17],[79.5,181.25],[68.97,219.06],[13.3,203.56],[20.67,177.12],[22.05,177.51],[24.44,168.89]],136.4,27,"chater");
   for(const [a,b,y] of [[[80.99,300.42],[93.29,303.86],9.95],[[38.31,219.98],[32.35,241.7],6.79]]){
     gallery(g,local(a),local(b),y,4.1,stone,trim,grey);
   }

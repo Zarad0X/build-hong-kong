@@ -37,10 +37,14 @@ export async function atlasContext(){
   const places=await loadRegistry();
   const ctx=vm.createContext({console:{warn(){},log(){},info(){},error:console.error},performance,setTimeout,clearTimeout,queueMicrotask,atob,btoa,Path2D});
   ctx.window=ctx;ctx.self=ctx;
+  let queue=Promise.resolve();
   ctx.document={
     createElement:tag=>tag==="script"?{tagName:"SCRIPT",remove(){}}:canvas(),
+    // Scripts run in the order they were added, as a page does with async=false: a prop kind
+    // needs core.js to have run first.
     head:{append(tag){
-      read(tag.src).then(code=>{
+      const code=read(tag.src);
+      queue=queue.then(()=>code).then(code=>{
         try{vm.runInContext(code,ctx,{filename:tag.src});}
         catch(error){console.error(error);tag.onerror?.();return;}
         tag.onload?.();

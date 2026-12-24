@@ -53,44 +53,55 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
     base.visible=level!==2;
     enhanced.model.visible=level===2;
     const source=level===1?enhanced.facade:original;
-    for(const {mesh,key} of surfaces)mesh.material=(source.surfaces??source)[key];
+    // A close model that lacks one of these finishes leaves the distant one in place: a mesh
+    // without a material stops the renderer, and every landmark on the map disappears.
+    const finish=source.surfaces??source,own=original.surfaces??original;
+    for(const {mesh,key} of surfaces)mesh.material=finish[key]??own[key];
     if(level)cache.touch(api);
     Object.assign(target,level===2?enhanced.pick:coarse);
   }
 
   let pixels=0,focus=1;
+  const top=new T.Vector4();
+  // The point between two projected ones that is nearest the centre of the screen, and how far off it is.
+  function nearest(p,q){
+    const dx=q.x-p.x,dy=q.y-p.y;
+    const t=T.MathUtils.clamp(-(p.x*dx+p.y*dy)/(dx*dx+dy*dy||1),0,1);
+    const x=p.x+t*dx,y=p.y+t*dy,w=p.w+t*(q.w-p.w);
+    return {w,score:(x*x+y*y)/(w*w)};
+  }
   function measure(projection,width,is3D){
     pixels=0;
     if(is3D&&frustum.setFromProjectionMatrix(projection).intersectsBox(coarse.bounds)){
-      // Horizontal span in CSS pixels at the building datum.
+      // Horizontal span in CSS pixels at the part of the building that is being looked at.
       const e=projection.elements;
-      clip.set(base.position.x,base.position.y,base.position.z,1).applyMatrix4(projection);
-      // In a dense block, a small landmark under the centre of the screen
-      // should not lose its close exterior to two larger neighbours off-axis.
+      const at=({w,score})=>{
+        // In a dense block, a small landmark under the centre of the screen
+        // should not lose its close exterior to two larger neighbours off-axis.
+        focus=1/(1+2.4*score);
+        pixels=span*.5*base.scale.x*width*Math.hypot(e[0],e[8])/Math.max(.001,w);
+      };
       // A long promenade can be in close view hundreds of metres from its origin.
       // Project the nearest point on each span, retaining the same cache budget.
       const path=base.userData.lodPath;
       if(path){
-        let best=Infinity,px=0,py=0,pw=0;
+        let best=null;
+        top.w=0;
         for(const [x,z] of path){
           clip.set(x,0,z,1).applyMatrix4(base.matrixWorld).applyMatrix4(projection);
-          if(pw>0&&clip.w>0){
-            const dx=clip.x-px,dy=clip.y-py;
-            const t=T.MathUtils.clamp(-(px*dx+py*dy)/(dx*dx+dy*dy||1),0,1);
-            const a=px+t*dx,b=py+t*dy,w=pw+t*(clip.w-pw),score=(a*a+b*b)/(w*w);
-            if(score<best){
-              best=score;
-              focus=1/(1+2.4*score);
-              pixels=span*.5*base.scale.x*width*Math.hypot(e[0],e[8])/w;
-            }
+          if(top.w>0&&clip.w>0){
+            const point=nearest(top,clip);
+            if(!best||point.score<best.score)best=point;
           }
-          px=clip.x;py=clip.y;pw=clip.w;
+          top.copy(clip);
         }
-        if(best<Infinity)return;
-        clip.set(base.position.x,base.position.y,base.position.z,1).applyMatrix4(projection);
+        if(best){at(best);return;}
       }
-      focus=1/(1+2.4*(clip.x**2+clip.y**2)/Math.max(.001,clip.w**2));
-      pixels=span*.5*base.scale.x*width*Math.hypot(e[0],e[8])/Math.max(.001,clip.w);
+      // A tower is measured anywhere from its foot to its roof: with the roof in the middle of the
+      // screen the foot is far below the edge, and the roof is much nearer the eye than the street.
+      clip.set(base.position.x,base.position.y,base.position.z,1).applyMatrix4(projection);
+      top.set(base.position.x,Math.max(base.position.y,coarse.bounds.max.y),base.position.z,1).applyMatrix4(projection);
+      at(top.w>0&&clip.w>0?nearest(clip,top):{w:clip.w,score:(clip.x**2+clip.y**2)/Math.max(.001,clip.w**2)});
     }
   }
   function update(inverse,selected){
@@ -110,7 +121,6 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
     // image of (0,0,1,0), not the origin of Three's identity view matrix.
     clip.set(0,0,1,0).applyMatrix4(inverse);
     view.eye.set(clip.x,clip.y,clip.z).divideScalar(clip.w);
-    view.strength.value=T.MathUtils.smoothstep(pixels,mid*.73,mid*1.5);
   }
   function stop(){
     if(pending!==null)cancel(pending);

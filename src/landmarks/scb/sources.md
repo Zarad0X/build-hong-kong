@@ -1,0 +1,15 @@
+## 渣打銀行大廈 · Standard Chartered Bank Building
+
+- [地址](<https://www.sc.com/en/investors/>)
+- [建築師 · 物料與入口](<https://web.p-t-group.com/en/project-detail.php?projects_id=3>)
+- [大廈資料](<https://property.jll.com.hk/en/office-lease/hong-kong/central/standard-chartered-bank-building-hkg-p-000hhi>)
+- [塔身與退台](<https://commons.wikimedia.org/wiki/File:Standard_Chartered_Bank_Building.jpg>)
+- [門前石階](<https://commons.wikimedia.org/wiki/File:HK_Central_Des_Voeux_Road_Standard_Chartered_Bank_Building_frontdoor_stairs.JPG>)
+- [基座](<https://www.openstreetmap.org/way/295407326>)
+- [階梯邊界](<https://www.openstreetmap.org/way/1188411137>)
+- [塔身分段 1](<https://www.openstreetmap.org/way/295407510>)
+- [塔身分段 2](<https://www.openstreetmap.org/way/295407488>)
+- [塔身分段 3](<https://www.openstreetmap.org/way/295407483>)
+- [塔身分段 4](<https://www.openstreetmap.org/way/295407481>)
+- [塔身分段 5](<https://www.openstreetmap.org/way/295407457>)
+- [塔身分段 6](<https://www.openstreetmap.org/way/295407522>)

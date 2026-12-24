@@ -1,0 +1,49 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "館方建築介紹",
+   "url": "https://www.hkpm.org.hk/en/about/the-building",
+   "kind": "page"
+  },
+  {
+   "label": "落成外觀照片及建築平剖面",
+   "url": "https://www.archdaily.com/993693/hong-kong-palace-museum-rocco-design-architects-associates",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "三座中庭及懸挑工程",
+   "url": "https://www.arup.com/projects/hong-kong-palace-museum/",
+   "kind": "page"
+  },
+  {
+   "label": "曲面鋁板外牆",
+   "url": "https://www.wahtungfacade.com/en/projects/%E6%95%85%E5%AE%AE%E6%96%87%E5%8C%96%E5%8D%9A%E7%89%A9%E9%A4%A8-",
+   "kind": "page"
+  },
+  {
+   "label": "展館樓層及廣場導覽",
+   "url": "https://www.hkpm.org.hk/files/guide-map/HKPM_GuideMap_2024_V.24-1723445296.pdf",
+   "kind": "pdf"
+  },
+  {
+   "label": "主樓屋頂輪廓",
+   "url": "https://www.openstreetmap.org/way/791245504",
+   "kind": "map"
+  },
+  {
+   "label": "環評附圖，PDF 第 41–46 頁",
+   "url": "https://www.epd.gov.hk/eia/files/applications/en/pp_237/eia_1820/progress/action_170812/HKPM.pdf#page=42",
+   "kind": "pdf"
+  }
+ ],
+ "tile_recipes": [],
+ "measurement_notes_heading": "香港故宮文化博物館核對資料",
+ "reference_urls": [
+  "https://constructionmanagement.co.uk/wp-content/uploads/2022/06/HK-Palace-Museum-Top-Pic-CM.jpeg",
+  "https://newsstatic.rthk.hk/images/mfile_1721143_1_L_20231002221212.jpg",
+  "https://www.jjckb.cn/1310742461_16953413931291n.jpg",
+  "https://www.news.cn/gangao/2022-07/03/1128800074_16568365467381n.jpg",
+  "https://api.openstreetmap.org/api/0.6/map?bbox=114.15130,22.29980,114.15545,22.30315"
+ ]
+}

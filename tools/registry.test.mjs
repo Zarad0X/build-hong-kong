@@ -4,8 +4,10 @@
 import assert from "node:assert/strict";
 import {readFile, readdir} from "node:fs/promises";
 import path from "node:path";
+import {fileURLToPath} from "node:url";
 import test from "node:test";
-import {lintRegistry, loadRegistry, source, viewerLightProblems} from "./registry.mjs";
+import {shardOf, shards} from "./landmark-checks.mjs";
+import {lintRegistry, loadRegistry, propProblems, source, viewerLightProblems} from "./registry.mjs";
 import {atlasContext} from "./sandbox.mjs";
 
 test("every landmark folder is a complete, valid register entry",async()=>{
@@ -29,7 +31,7 @@ test("no loose scripts in src/: each belongs to a landmark folder, shared/, dist
   const page=await readFile(path.join(source,"index.html"),"utf8");
   const listed=new Set([...page.matchAll(/<script defer src="([^"?]+)/g)].map(match=>match[1]));
   const loose=(await readdir(source)).filter(name=>name.endsWith(".js")&&!listed.has(name));
-  assert.deepEqual(loose,[],"A landmark's script goes in src/landmarks/<id>/ (or close/). Code several landmarks share goes in src/shared/ and is listed in index.html.");
+  assert.deepEqual(loose,[],"A landmark's script goes in src/landmarks/<id>/ (or close/). Code several landmarks share goes in src/shared/ and is listed in index.html, or is a prop kind in src/shared/props/.");
   for(const folder of ["shared","districts"]){
     for(const name of (await readdir(path.join(source,folder))).filter(name=>name.endsWith(".js")))
       assert(listed.has(`${folder}/${name}`),`src/${folder}/${name} is not loaded by index.html`);
@@ -49,6 +51,7 @@ test("shared code has no landmark special cases",async()=>{
   const ids=(await loadRegistry()).map(place=>place.id);
   const files=["app.js","loader.js",...(await readdir(source)).filter(name=>name.endsWith(".js")&&!["app.js","loader.js"].includes(name)),
     ...(await readdir(path.join(source,"shared"))).map(name=>`shared/${name}`),
+    ...(await readdir(path.join(source,"shared","props"))).map(name=>`shared/props/${name}`),
     ...(await readdir(path.join(source,"districts"))).map(name=>`districts/${name}`)].filter(name=>name.endsWith(".js"));
   const found=[];
   for(const file of files){
@@ -59,6 +62,17 @@ test("shared code has no landmark special cases",async()=>{
     });
   }
   assert.deepEqual([...new Set(found)],[],"Describe the landmark in src/landmarks/<id>/landmark.json (fields: docs/architecture.md#登記欄位), or give its generator a hook (userData.detailViews, setPreviewView, mapDatum), instead of a special case in shared code. A new kind of behaviour becomes a new field for every landmark.");
+});
+
+test("a landmark lists the prop kinds its scripts call, and only kinds that exist",()=>{
+  const kinds=["bus","tree"];
+  assert.deepEqual(propProblems(undefined,"group.add(box)",kinds),[]);
+  assert.deepEqual(propProblems(["tree"],"const a=HK_PROPS.tree({seed:1},detail)",kinds),[]);
+  assert.match(propProblems(undefined,"const a=window.HK_PROPS.tree({seed:1},detail)",kinds).join(),/does not list "tree"/);
+  assert.match(propProblems(["tree"],"P=HK_PROPS; HK_PROPS.bus({},d); HK_PROPS.tree({},d)",kinds).join(),/does not list "bus"/);
+  assert.match(propProblems(["oak"],"",kinds).join(),/"oak", which is not a prop kind/);
+  assert.match(propProblems("tree","",kinds).join(),/must be a list/);
+  assert.deepEqual(propProblems([],"HK_PROPS.triangles(model)",kinds),[],"helpers are not kinds");
 });
 
 test("district specs are well formed",async()=>{
@@ -73,4 +87,14 @@ test("district specs are well formed",async()=>{
       assert(site.members.includes(id),`${name}.${table} names "${id}", which is not a member`);
     assert(typeof site.linkLabel==="string"&&site.linkLabel,`${name}.linkLabel is missing`);
   }
+});
+
+test("the landmark checks are dealt out once each, with one test file per shard",async()=>{
+  const places=await loadRegistry(),all=[...Array(shards).keys()];
+  assert.deepEqual(all.flatMap(shard=>shardOf(places,shard).map(place=>place.id)).sort(),places.map(place=>place.id).sort());
+  const here=fileURLToPath(new URL(".",import.meta.url));
+  const files=(await readdir(here)).filter(name=>/^landmarks-\d+\.test\.mjs$/.test(name));
+  const run=[];
+  for(const file of files) run.push(...[...(await readFile(path.join(here,file),"utf8")).matchAll(/checkLandmarks\((\d+)\)/g)].map(match=>Number(match[1])));
+  assert.deepEqual(run.sort((a,b)=>a-b),all,"tools/landmarks-<n>.test.mjs must run every shard in landmark-checks.mjs once");
 });

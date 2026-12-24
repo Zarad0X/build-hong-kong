@@ -1,0 +1,85 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "酒店外觀與地址",
+   "url": "https://www.mandarinoriental.com/en/hong-kong/victoria-harbour/gallery",
+   "kind": "page"
+  },
+  {
+   "label": "建築師項目檔案",
+   "url": "https://www.leighorange.com/wp-content/uploads/2026/08/Commercial-Lifestyle_20260920.pdf#page=34",
+   "kind": "pdf"
+  },
+  {
+   "label": "石階、地氈及門廊燈飾照片",
+   "url": "https://princeoftravel.com/reviews/mandarin-oriental-hong-kong/",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "石材立面與窗格",
+   "url": "https://commons.wikimedia.org/wiki/Category:Exterior_of_Mandarin_Oriental,_Hong_Kong",
+   "kind": "page"
+  },
+  {
+   "label": "基座與酒店塔身",
+   "url": "https://www.openstreetmap.org/way/42293822",
+   "kind": "map"
+  },
+  {
+   "label": "遮打道行人天橋",
+   "url": "https://www.openstreetmap.org/way/242113674",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": [
+  "https://fpf.ccidahk.gov.hk/common/images/location/00101/00101a.jpg",
+  "https://fpf.ccidahk.gov.hk/common/images/location/00101/00101b.jpg",
+  "https://fpf.ccidahk.gov.hk/common/images/location/00101/00101c.jpg",
+  "https://fpf.ccidahk.gov.hk/common/images/location/00101/00101d.jpg",
+  "https://fpf.ccidahk.gov.hk/common/images/location/00101/00101e.jpg",
+  "https://fpf.ccidahk.gov.hk/common/images/location/00101/00101f.jpg",
+  "https://fpf.ccidahk.gov.hk/common/images/location/00101/00101g.jpg",
+  "https://fpf.ccidahk.gov.hk/common/images/location/00101/00101h.jpg",
+  "https://fpf.ccidahk.gov.hk/common/images/location/00101/00101i.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/1/10/Mandarin_Oriental_Hong_Kong.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/1/17/HK_Connaught_Garden_Mandarin_Oriental_hotel.JPG",
+  "https://upload.wikimedia.org/wikipedia/commons/2/2e/HK_%E4%B8%AD%E7%92%B0_Central_%E5%B9%B2%E8%AB%BE%E9%81%93%E4%B8%AD_Connaught_Road_%E9%A6%99%E6%B8%AF%E6%96%87%E8%8F%AF%E6%9D%B1%E6%96%B9%E9%85%92%E5%BA%97_Mandarin_Hotel_facade_n_red_flags_Sept_2019_SSG.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/3/30/HK_Central_Jackson_Road_n_Charter_Road.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/3/35/Legislative_Council_building_and_Mandarin_Oriental,_Hong_Kong.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/5/56/Mandarin_Oriental_Hong_Kong_in_April_2022.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/7/79/HK_%E4%B8%AD%E7%92%B0_Central_%E9%9B%AA%E5%BB%A0%E8%A1%97_Ice_House_Street_%E5%BC%B5%E5%9C%8B%E6%A6%AE_Leslie_Cheung_%E7%B4%80%E5%BF%B5_memorial_party_April_2018_IX2_visitors_01.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/8/86/HK_%E4%B8%AD%E7%92%B0_Central_%E5%B9%B2%E8%AB%BE%E9%81%93%E4%B8%AD_Connaught_Road_Mandarin_Oriental_Hotel_January_2020_SS2_03.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/8/86/HK_%E4%B8%AD%E7%92%B0_Central_%E9%9B%AA%E5%BB%A0%E8%A1%97_Ice_House_Street_%E5%BC%B5%E5%9C%8B%E6%A6%AE_Leslie_Cheung_%E7%B4%80%E5%BF%B5_memorial_party_flowers_April_2018_IX2_visitors_01.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/8/8d/HK_%E4%B8%AD%E7%92%B0_Central_%E9%81%AE%E6%89%93%E9%81%93_Chater_Road_Harry_Winston_shop_at_%E9%A6%99%E6%B8%AF%E6%96%87%E8%8F%AF%E6%9D%B1%E6%96%B9%E9%85%92%E5%BA%97_Mandarin_Oriental_Hotel_Sunday_morning_December_2019_SSG_02.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/9/91/HK_Central_Edinburgh_Place_view_Mandarin_Oriental_hotel_Jardine_House_HSBC_May-2012.JPG",
+  "https://upload.wikimedia.org/wikipedia/commons/9/9f/HK_Central_Jackson_Road_n_Charter_Road_a.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/a/a3/Hong_Kong_(2017)_-_1,146.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/a/a4/HK_%E4%B8%AD%E7%92%B0_Central_Ice_House_Street_Chater_Road_Mandarin_Oriental_Hong_Kong_Hotel_shop_October_2020_SS2.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/a/ae/Ice_House_Street_towards_Chater_Road.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/b/b6/HK_Connaught_Road_Central_Flag_poles_Mandarin_Oriental_Hotel_April-2012.JPG",
+  "https://upload.wikimedia.org/wikipedia/commons/c/c3/HK_Chater_Road_Mandarin_Oriental_hotel.JPG",
+  "https://upload.wikimedia.org/wikipedia/commons/c/c3/View_from_the_Bank_of_China_%E4%B8%AD%E5%9C%8B%E9%8A%80%E8%A1%8C%E6%99%AF_(6707471381).jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/c/c8/HK_%E4%B8%AD%E7%92%B0_Central_%E5%B9%B2%E8%AB%BE%E9%81%93%E4%B8%AD_Connaught_Road_HSBC_HQ_Mandarin_Oriental_Hotel_October_2021_SS2_01.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/c/c8/Mandarin_Oriental_Hong_Kong_1.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/d/d1/Mandarin_Oriental_Hong_Kong_in_night.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/d/d2/Two_IFC_and_Legislative_Council.JPG",
+  "https://upload.wikimedia.org/wikipedia/commons/d/d5/HK_Mandarine_Oriental_Hotel_610_taxi_stop.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/e/e1/HK_%E4%B8%AD%E7%92%B0_Central_%E5%B9%B2%E8%AB%BE%E9%81%93%E4%B8%AD_Connaught_Road_Mandarin_Hotel_facade_August_2018_SSG.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/f/f5/HK_Central_%E4%B8%AD%E7%92%B0_%E9%81%AE%E6%89%93%E9%81%93_Chater_Road_air-con_footbridge_July-2012.JPG",
+  "https://upload.wikimedia.org/wikipedia/commons/8/8c/HK_Edinburgh_Place_%E6%96%87%E8%8F%AF%E6%9D%B1%E6%96%B9%E9%85%92%E5%BA%97_Mandarin_Oriental_Hotel_Connaught_Road_C.JPG",
+  "https://upload.wikimedia.org/wikipedia/commons/7/72/Mandarin_Oriental_Hong_Kong_Exterior.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/b/bd/HK_Central_HSBC_HQ_night_Xmas_decor_lighting_Mandarin_Oriental_hotel_Prince%27s_Building_Dec-2015_DSC.JPG",
+  "https://d1k1989q2ysl57.cloudfront.net/media/roughmaps/2025/9/18/17582107071794017e4dab518c1039a6c472777b78f2efdd7a.jpg",
+  "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/02/09/1ab7e8d3-9101-4109-a846-c80b7c230ecc_8050c39b.jpg?itok=Eva2JHK0&v=1770652393",
+  "https://cdn.enprimeurclub.com/storage/v1/object/public/images/hotels/9ec5e928-961f-4bcf-994d-6e4fcf9df8cd/hero1.jpg?quality=75&width=2048",
+  "https://princeoftravel.com/wp-content/uploads/2023/04/Oriental-Mandarin-Hong-Kong-93.jpg",
+  "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/02/10/c1b70595-1826-459f-b258-d15926d31397_a2e8dea2.jpg",
+  "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/irwKJlKjptXg/v3/-1x-1.webp",
+  "https://res.klook.com/klook-hotel/image/upload/fl_lossy.progressive%2Cw_1200%2Ch_630%2Cc_fill%2Cq_85/travelapi/1000000/10000/6100/6095/74ca90f2_z.jpg",
+  "https://image.hkhl.hk/f/1024p0/0x0/100/none/a1a3f8d5426456121302940d2ccbf240/2025-08/02_28.jpg",
+  "https://media.ffycdn.net/eu/mandarin-oriental-hotel-group/N4muZhtmyPWB2JbofbQL.jpg",
+  "https://media.ffycdn.net/eu/mandarin-oriental-hotel-group/2bJxqdcyXaJpZPdyegHM.jpg"
+ ]
+}

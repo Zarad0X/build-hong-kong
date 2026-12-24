@@ -194,7 +194,9 @@ window.buildLanghamPlace=detail=>{
       vec3 mir=lpCity(hkPos,r,px,far)*vec3(${tint.map(v=>v.toFixed(3))})*(.95+.10*lpH(id+3.));${deep?`
       // From afar and from the air the glass is steel blue, and darker the more it looks down (refs 22, 29, 43).
       float dp=smoothstep(110.,330.,dist)*(1.-smoothstep(.30,.80,r.y));
-      mir=mix(mir,mix(vec3(dot(mir,vec3(.3,.5,.2))),mir,.35)*vec3(.47,.85,1.12)*mix(.88,.56,smoothstep(.12,-.65,r.y)),dp);`:""}
+      mir=mix(mir,mix(vec3(dot(mir,vec3(.3,.5,.2))),mir,.35)*vec3(.47,.85,1.12)*mix(.88,.56,smoothstep(.12,-.65,r.y)),dp);
+      // The atlas is dark blue all round: there the glass takes more of the sky, or the tower sinks into the blocks.
+      if(hkAtlas)mir=mir*(1.+.95*dp)+vec3(.012,.022,.030)*dp;`:""}
       vec3 inside=vec3(${body.map(v=>v.toFixed(3))})*(.75+.5*lpH(id+19.));
       vec2 d=min(k,1.-k)*S;${bars.map(b=>`d.y=min(d.y,abs(k.y-${b.toFixed(3)})*S.y);`).join("")}
       vec2 on=(1.-smoothstep(vec2(${(line/2).toFixed(4)}),vec2(${(line/2).toFixed(4)})+fw,d))*min(vec2(1.),vec2(${line.toFixed(4)})/fw+.02);

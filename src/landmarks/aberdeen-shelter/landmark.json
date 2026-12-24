@@ -11,7 +11,7 @@
   "coordinates": [114.1532, 22.24739],
   "pinCoordinates": [114.1530, 22.24495],
   "heading": 9.9,
-  "height": 17.2,
+  "height": 20.4,
   "breadth": 276,
   "color": "#3d827b",
   "shape": "香港仔海濱公園與避風塘核心岸段：西起魚類批發市場東翼與鴨脷洲街渡、觀光舢舨浮躉碼頭，經大帆船觀景台、木船造型涼亭、象棋亭、青銅漁民雕塑及翠華南丫島渡輪碼頭，灣內泊滿紅架拖網漁船、彩色篷布舢舨、木製街渡與住家艇。",
@@ -31,6 +31,7 @@
   "pinBearing": 12,
   "views": [
     ["orbit", "避風塘全貌"],
+    ["walk", "海濱長廊步視"],
     ["pontoons", "街渡與舢舨浮躉"],
     ["deck", "大帆船觀景台"],
     ["chess", "象棋亭與長廊"],
@@ -49,6 +50,7 @@
     "ab_boats",
     "ab_night"
   ],
+  "props": ["tree", "garden", "street", "roadside"],
   "shadows": true,
   "mapShot": [4, 16, 14, 54, 16.6, 15.9],
   "viewerLight": {
@@ -59,6 +61,7 @@
     "reach": {
       "*": 75,
       "orbit": 195,
+      "walk": 46,
       "aerial": 215,
       "pontoons": 65,
       "deck": 52,

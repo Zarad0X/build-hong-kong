@@ -131,6 +131,10 @@
 
 [恒基兆業大廈](https://zarad0x.github.io/build-hong-kong/?building=the-henderson)按 2025 年春夏的樣子重現美利道 2 號、由札哈·哈蒂建築事務所設計的 36 層曲面玻璃大樓。[落客處](https://zarad0x.github.io/build-hong-kong/?building=the-henderson&view=podium)有鏡面鋼天花和綠金色大堂，[東北入口](https://zarad0x.github.io/build-hong-kong/?building=the-henderson&view=north)的行人廊與門形支座是同一塊鋼殼；[三樓大堂](https://zarad0x.github.io/build-hong-kong/?building=the-henderson&view=lobby)放着 Jeff Koons《氣球天鵝（紅色）》，[琳寶徑花園](https://zarad0x.github.io/build-hong-kong/?building=the-henderson&view=garden)立有 Ned Kahn《呼吸之樹》。位置依地圖輪廓和航拍，細部按十八張有日期的照片逐張對照；氣球天鵝由 Blender 製作。總高按照片比例取街面以上約 185 米，發展商公佈的是 190 米。屋頂設備、東北門廳背面和大堂深處屬推定，不含地庫和辦公樓層裝修。見[製作筆記](../studio/landmarks/the-henderson.md)。
 
+## 雷生春
+
+[雷生春](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun)是旺角荔枝角道 119 號的四層騎樓唐樓，W. H. Bourne 設計，1931 年落成，2012 年活化為香港浸會大學中醫藥學院－雷生春堂，2022 年列為法定古蹟。模型按 2020 至 2023 年的照片重現。[弧形轉角](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun&view=prow)有八根花崗石柱托起的迴廊、弧形門楣和「春生雷」山牆；[荔枝角道地下](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun&view=shopfront)依次是白色櫥窗、玻璃門涼茶舖和 1931 年的木板趟門；[塘尾道一面](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun&view=tongmi)看到後方露台、鋼樓梯和小院；[天台](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun&view=rooftop)是藥圃。欄杆柱、門楣、兩面山牆、字、兩種柱頭、托臂、銅茶鼎、門內木雕和院內銅像由 Blender 製作，近看地圖和單體均可見到。各層高度由照片量得；樓梯走法、舖內家具尺寸和背景樓的窗屬推定。見[製作筆記](../studio/landmarks/lui-seng-chun.md)。
+
 ## 中環核心區
 
 [街區聯覽](https://zarad0x.github.io/build-hong-kong/?building=central) 把交易廣場、怡和大廈、國金二期、文華東方、終審法院、滙豐總行、中銀大廈、中國銀行大廈、長江集團中心、置地廣場、渣打銀行大廈、香港大會堂、聖約翰座堂、太子大廈、歷山大廈、遮打大廈、環球大廈、畢打行、會德豐大廈、中建大廈及華人行置於同一街道平面，可由機位列往返各單體。

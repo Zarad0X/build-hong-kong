@@ -197,7 +197,7 @@ MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供，授權文件見 `src
 | `npm run new -- <id> <中文名> "<English>" <經度>,<緯度>` | 建立 `src/landmarks/<id>/`：登記資料、可以立即顯示的生成器骨架、縮圖佔位和工作筆記，不改任何共用檔案。最後一項可改為 `way/<OSM way 編號>`，位置、朝向和輪廓會一併填好 |
 | `npm run inspect -- <id>` | 檢查登記資料，量度模型，在地圖上實際點一次模型，並把六向視圖、正上方俯視、單體和地圖截圖存到 `shots/<id>/` |
 | `npm run compare -- <id> <照片> --bearing <度> --distance <米>` | 從攝影者的位置渲染模型，與照片並排和疊合。不帶參數會列出全部選項 |
-| `npm run references -- <id>` | 從維基共享資源、維基數據和維基百科取回照片、已登記的事實和條目全文，存到 `shots/<id>/refs/`，並給每張有拍攝位置的照片備好 `compare` 命令 |
+| `npm run references -- <id>` | 從維基共享資源、維基數據和維基百科取回照片、已登記的事實和條目全文，存到 `shots/<id>/refs/`。筆記、`sources.json` 和 `landmark.json` 引用過的維基共享資源照片一定會取回，不受數量上限限制；並給每張有拍攝位置的照片備好 `compare` 命令 |
 | `npm run context -- <id>` | 列出 OpenStreetMap 在地標周圍記錄的入口、街道、車站、樓梯、樹、街燈和鄰樓，位置換算成模型座標，完整資料存到 `shots/<id>/context.json` |
 | `npm run thumb -- <id>` | 生成目錄縮圖（160 × 160，透明底） |
 | `npm run outline -- <OSM way 編號或網址>` | 從 OpenStreetMap 輪廓算出中心座標、朝向、各面朝向、寬度和以米計的輪廓點 |

@@ -23,7 +23,7 @@ window.buildKowloonMosque=detail=>{
   // ---- Seen from the map: the same outline with painted sheets for arches, tiles and merlons.
   function distant(){
     const stone=mat(0xbdbab2,.8),soffit=mat(0xa8a399,.9),shell=mat(0xbcbcb8,.75),red=mat(0x7c453d,.95),felt=mat(0x5c5a56,.95),grey=mat(0xaeaca5,.9),
-      lawn=mat(0x44563a,.95),leaf=mat(0x35472c,.95),pave=mat(0x8b8981,.95),road=mat(0x85837d,.95),dark=mat(0x4a443e,.9),green=mat(0x2c5847,.7),brick=mat(0x804b3a,.95),step=mat(0x86817a,.95),steel=mat(0x8d8b84,.6,.3);
+      lawn=mat(0x44563a,.95),leaf=mat(0x35472c,.95),pave=mat(0x8b8981,.95),road=mat(0x34474f,.95),dark=mat(0x4a443e,.9),green=mat(0x2c5847,.7),brick=mat(0x804b3a,.95),step=mat(0x86817a,.95),steel=mat(0x8d8b84,.6,.3);
     const picture=(w,h,paint)=>{const m=mat(0xffffff,.85);m.map=hk.canvas(w,h,paint);m.map.anisotropy=8;return m;};
     const arches=(n,groups)=>picture(1024,groups?192:160,(c,W,Q)=>{c.fillStyle="#d6d5ce";c.fillRect(0,0,W,Q);const u=W/(groups?20.4:N*PITCH);
       for(const x of groups??Array.from({length:N},(_,i)=>(i+.5)*PITCH)){const cx=x*u,a=(groups?.76:.87)*u,y=Q,sp=Q*(groups?.30:.385),top=Q*(groups?.12:.135);c.fillStyle="#97907a";c.beginPath();c.moveTo(cx-a,y);c.lineTo(cx-a,sp);c.quadraticCurveTo(cx-a*.75,top+(sp-top)*.35,cx,top);c.quadraticCurveTo(cx+a*.75,top+(sp-top)*.35,cx+a,sp);c.lineTo(cx+a,y);c.fill();
@@ -53,7 +53,7 @@ window.buildKowloonMosque=detail=>{
       for(const[y,h,w]of[[14.9,1.3,2.9],[15.75,.5,1.9],[16.25,.6,1.35],[16.85,.7,1.05]]){box(roof,stone,a-x*w/2,y,z*16.87,w,h,.2);box(roof,stone,x*16.87,y,b-z*w/2,.2,h,w);}}
     // South blocks, north wall and steps, forecourt.
     box(body,grey,-23.7,7.3,9.15,6.2,14.6,4.1);box(body,dark,-23.7,12.65,9.15,6.24,2.4,3.5);box(body,dark,-23.7,12.65,9.15,5.6,2.4,4.14);box(body,grey,-24.4,5.8,1.1,8,11.6,7.4);box(body,dark,-24.4,9.6,1.1,7.4,2.5,7.44);box(body,dark,-24.4,9.6,1.1,8.04,2.5,6.8);box(body,grey,-18.4,6.6,13.3,2.4,3.7,7.2);
-    slab(ground,pave,[[-40,18],[-28,18],[-28,29.3],[-40,29.3]],-.15,.15);slab(ground,pave,[[-29,-17.2],[31,-17.2],[31,29.3],[-29,29.3]],-.15,.15);slab(ground,road,[[-29,29.3],[31,29.3],[31,37.4],[-29,37.4]],-.18,.14);
+    slab(ground,pave,[[-40,18],[-28,18],[-28,29.3],[-40,29.3]],-.15,.15);slab(ground,pave,[[-29,-17.2],[31,-17.2],[31,29.3],[-29,29.3]],-.15,.15);slab(ground,road,[[-29,29.3],[31,29.3],[31,32.4],[-29,32.4]],-.18,.14);
     box(base,step,0,.75,20.4,13.6,1.5,4.2);box(ground,leaf,0,1.55,20.2,2.8,1.4,3.6);for(const[x,w]of[[-13.4,9.2],[13,9]])box(ground,leaf,x,.75,20.6,w,1.5,4.4);
     box(ground,steel,-12.5,1.3,23.3,14.2,1.6,.08);box(ground,steel,12.6,1.3,23.3,12.4,1.6,.08);box(ground,steel,.4,1.2,23.3,10.8,2.2,.06);
     for(const[x,l]of[[-25,8],[-8,10.9],[9.6,5.5],[24,13]])box(ground,green,x,2.72,27.6,l,.14,1.7);

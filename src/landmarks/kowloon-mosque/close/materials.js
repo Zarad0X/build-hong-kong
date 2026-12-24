@@ -265,7 +265,7 @@ window.kowloonMosqueMaterials=L=>{
   shade(m.soil=std(0x4a3d2e,.98),"soil",`vec2 q=hkPos.xz;float g=hsValue(q*1.7)*.6+hsValue(q*6.)*.4;outgoingLight*=.65+.5*g;outgoingLight=mix(outgoingLight,outgoingLight*vec3(.70,1.05,.50),smoothstep(.42,.62,g)*.9);outgoingLight*=.85+.3*hsHash(floor(q*45.));`);
   // Lamps: plain bright surfaces that change at night.
   const lamp=(day,after)=>{const x=new T.MeshBasicMaterial();x.userData.levels=[new T.Color(...day),new T.Color(...after)];x.color.copy(x.userData.levels[0]);return x;};
-  const lamps={globe:lamp([.62,.62,.60],[1.9,1.72,1.32]),strip:lamp([.16,.145,.125],[1.9,1.02,.26]),spot:lamp([.60,.60,.58],[1.8,1.8,1.7]),stepLamp:lamp([.55,.52,.44],[2.0,1.62,.85])};
+  const lamps={globe:lamp([.62,.62,.60],[1.9,1.72,1.32]),strip:lamp([.16,.145,.125],[1.9,1.02,.26]),spot:lamp([.60,.60,.58],[1.8,1.8,1.7]),lantern:lamp([.062,.062,.055],[1.8,1.8,1.7]),stepLamp:lamp([.55,.52,.44],[2.0,1.62,.85])};
   Object.assign(m,lamps);
   // Lamps of the foyer: tiers of glass beads on gilt wire, light behind them.
   shade(m.crystal=std(0xffffff,.4),"crystal",`float c0=floor(hkPos.x/7.088+.5)*7.088,a=atan(hkPos.x-c0,hkPos.z-11.6);vec2 g=vec2(a*7.64,hkPos.y*24.);g.x+=mod(floor(g.y),2.)*.5;vec2 r=fract(g)-.5;float bead=1.-smoothstep(.16,.44,length(r)),fl=hsHash(floor(g));vec3 c=mix(vec3(.42,.27,.09),vec3(.92,.82,.60),bead*(.55+.45*fl));c+=vec3(.8,.75,.6)*step(.80,fl)*bead;outgoingLight=c*mix(.95,1.7,kmNight);`);

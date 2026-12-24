@@ -14,9 +14,9 @@ lathe(bm, [(0.80, -0.05), (0.80, 7.92), (0.835, 7.94), (0.835, 8.01), (0.805, 8.
 # Lantern: four walls with pointed openings.
 w, z0, z1 = 0.66, 9.02, 10.42
 o = [(0.40, 0.10), (0.40, 0.78)]
-for i in range(1, 8):
-    t = i / 7
-    o.append((0.40 * (1 - t) ** 0.62, 0.78 + 0.50 * math.sin(t * math.pi / 2) ** 0.95))
+for i in range(1, 11):
+    t = i / 10
+    o.append((0.40 * (1 - t ** 2.1), 0.78 + 0.50 * t))
 hole = o + [(-x, z) for x, z in reversed(o[:-1])]
 from mathutils import Matrix
 for k in range(4):
@@ -34,7 +34,8 @@ def square(rows):
         for s in range(4):
             bm.faces.new((a[s], a[(s + 1) % 4], b[(s + 1) % 4], b[s]))
     bm.faces.new(rings[-1])
-square([(0.70, z1 - 0.02), (0.74, z1 + 0.05), (0.95, z1 + 0.14), (0.99, z1 + 0.15), (0.99, z1 + 0.24), (0.965, z1 + 0.25), (0.965, z1 + 0.34), (0.60, z1 + 0.40)])
+# The first ring lies inside the walls, so that no daylight shows between them and the eave.
+square([(w - 0.02, z1 - 0.05), (0.70, z1 - 0.045), (0.70, z1 - 0.02), (0.74, z1 + 0.05), (0.95, z1 + 0.14), (0.99, z1 + 0.15), (0.99, z1 + 0.24), (0.965, z1 + 0.25), (0.965, z1 + 0.34), (0.60, z1 + 0.40)])
 # Two thirds of a ball on a low ring.
 t0 = z1 + 0.38
 ball = [(0.60 * math.cos(math.radians(a)), t0 + 0.32 + 0.60 * math.sin(math.radians(a))) for a in range(-22, 90, 8)]

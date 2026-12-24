@@ -56,7 +56,7 @@ window.kowloonMosqueBuilding=L=>{
   for(const[x,z,r]of[[mp,mp,0],[mp,-mp,pi/2],[-mp,-mp,pi],[-mp,mp,-pi/2]]){emit(roof,m.parapet,minaret,x,Y.ledge,z,1,1,1,r);
     // Door at the foot, on the terrace side.
     const s=Math.SQRT1_2,dx=-Math.sign(x)*s,dz=-Math.sign(z)*s;kit.box(roof,m.iron,x+dx*.78,Y.terrace+.92,z+dz*.78,.62,1.75,.10,Math.atan2(dx,dz));kit.box(roof,m.parapet,x+dx*.76,Y.terrace+.95,z+dz*.76,.78,1.92,.09,Math.atan2(dx,dz));
-    kit.tube(roof,m.spot,x,Y.ledge+10.30,z,.13,.12,.10,14);}
+    kit.tube(roof,m.lantern,x,Y.ledge+10.352,z,.22,.016,.22,18);}
 
   // ---- Terrace: worn red coating with pale expansion joints, patches where the dark layer shows.
   const red=L.std(0xa4604e,.9);

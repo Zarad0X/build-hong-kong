@@ -2,8 +2,10 @@
 // Shelters and stops: OpenStreetMap; look of them: photographs of 2022, 2023 and 2026. The pictures in the boxes are made up of shapes, without words or marks.
 window.kowloonMosqueStreet=L=>{
   const {kit,m,pi,quad,shade,std}=L,{T,hk,box,tube,beam,emit,ground}=kit,KERB=29.4,G=0;
-  const EDGE=`float kmEdge(vec3 p){return smoothstep(${L.atlas?"p.z<29.41?-46.:-34.":"-46."},${L.atlas?"p.z<29.41?-40.:-30.":"-40."},p.x)*(1.-smoothstep(28.,32.,p.x))*(1.-smoothstep(${L.atlas?"34.6,38.6":"51.,58."},p.z));}`;
-  const fade=(x,key,body,extra="")=>{x.transparent=true;x.depthWrite=false;x.userData.quiet="studio_only_road_extension";shade(x,key,body+"diffuseColor.a=kmEdge(hkPos);",EDGE+extra);return x;};
+  const EDGE=`float kmEdge(vec3 p){return smoothstep(${L.atlas?"p.z<29.41?-46.:-34.":"-46."},${L.atlas?"p.z<29.41?-40.:-30.":"-40."},p.x)*(1.-smoothstep(28.,32.,p.x))*(1.-smoothstep(${L.atlas?"32.2,33.6":"51.,58."},p.z));}`;
+  // On the map only the kerb lane is drawn; it and both ends of the footway pass over into the dark road of the base map.
+  const DUSK=L.atlas?`outgoingLight=mix(outgoingLight,vec3(.014,.032,.041),max(smoothstep(29.5,32.2,hkPos.z),max(1.-smoothstep(hkPos.z<29.41?-44.:-32.,hkPos.z<29.41?-37.:-25.,hkPos.x),smoothstep(23.5,30.5,hkPos.x)))*.96);`:"";
+  const fade=(x,key,body,extra="")=>{x.transparent=true;x.depthWrite=false;x.userData.quiet="studio_only_road_extension";shade(x,key,body+DUSK+"diffuseColor.a=kmEdge(hkPos);",EDGE+extra);return x;};
   // ---- Footway: grey concrete blocks, older poured panels in front of the gate, a yellow tactile line at the stops.
   const walk=fade(std(0x8b8a86,.95),"walk",`
     vec2 q=hkPos.xz;float fw=kmFine(q),near=1.-smoothstep(.003,.014,fw);bool gate=q.x>-6.2&&q.x<7.&&q.y>22.&&q.y<27.;
@@ -37,11 +39,11 @@ window.kowloonMosqueStreet=L=>{
     #define KM_BAR(v,h) (1.-smoothstep((h)-fw*.5,(h)+fw*.5,abs(v)))
     w=max(w,KM_BAR(q.y-33.25,.06)*step(fract(q.x/3.),.5));
     float a=mod(q.x+34.,17.)-3.2;vec2 t=vec2((q.y-31.35)/2.9+.5,a/8.6);
-    if(t.x>0.&&t.x<1.&&t.y>0.&&t.y<1.)w=max(w,texture2D(kmWords,t).a);
+    if(t.x>0.&&t.x<1.&&t.y>0.&&t.y<1.)w=max(w,texture2D(kmWords,t).a*${L.atlas?"0.":"1."});
     c=mix(c,vec3(.46,.29,.04)*(.8+.3*n2),KM_BAR(q.y-29.85,.05)*mix(.4,.95,worn));c=mix(c,vec3(.46,.46,.43)*(.85+.25*n2),w*mix(.35,.92,worn));
     float light=dot(outgoingLight,vec3(.333))/max(dot(diffuseColor.rgb,vec3(.333)),.01);outgoingLight=c*light*.92;if(kmNight>.5)outgoingLight+=c*vec3(.75,.62,.45)*.45;`,"");
   {const old=road.onBeforeCompile,key=road.customProgramCacheKey?.();road.onBeforeCompile=(s,r)=>{old(s,r);s.uniforms.kmWords={value:words};s.fragmentShader="uniform sampler2D kmWords;\n"+s.fragmentShader;};if(key)road.customProgramCacheKey=()=>key+"-words";}
-  const RX=L.atlas?-34:-46;quad(ground,road,[RX,-.15,L.atlas?39:59],[32,-.15,L.atlas?39:59],[32,-.15,KERB],[RX,-.15,KERB]);
+  const RX=L.atlas?-34:-46;quad(ground,road,[RX,-.15,L.atlas?33.7:59],[32,-.15,L.atlas?33.7:59],[32,-.15,KERB],[RX,-.15,KERB]);
 
   // ---- Shelters: pale green roof in shallow bays with rounded lips, light underneath, on a line of posts.
   const green=std(0x48695a,.5,.1);shade(green,"green",L.HOLD+`outgoingLight*=.82+.26*hsValue(vec2(hkPos.x*1.3,hkPos.y*5.+hkPos.z));if(kmNight>.5)outgoingLight+=diffuseColor.rgb*.12;`);

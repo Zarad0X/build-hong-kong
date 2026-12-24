@@ -1,0 +1,68 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "活化後的建築和街道實景",
+   "url": "https://www.ura.org.hk/en/project/heritage-preservation-and-revitalisation/central-market",
+   "kind": "page"
+  },
+  {
+   "label": "古物諮詢委員會歷史建築評估",
+   "url": "https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/599_Appraisal_En.pdf",
+   "kind": "pdf"
+  },
+  {
+   "label": "街道、步行系統和保育圖則",
+   "url": "https://www.tpb.gov.hk/en/uploads/MPC/general/3-19_MainPaper.pdf",
+   "kind": "pdf"
+  },
+  {
+   "label": "立面、剖面和三層軸測",
+   "url": "https://static1.squarespace.com/static/591e6a001b631bff6312f919/t/644341135849fc12ad893e84/1682129263187/HKIPJ2022.pdf#page=60",
+   "kind": "pdf"
+  },
+  {
+   "label": "水磨石樓梯及復修記錄",
+   "url": "https://www.chinachemgroup.com/news/lifeplus-magazine/issue/02/central-markets-restoration/",
+   "kind": "page"
+  },
+  {
+   "label": "天井、檔位和通道的營運方圖則",
+   "url": "https://www.centralmarket.hk/data/data-local/download/Central%20Market%20Event%20Venue%20Application%20Form%20-%2020250731.pdf#page=9",
+   "kind": "pdf"
+  },
+  {
+   "label": "屋頂俯拍與室內設計",
+   "url": "https://www.archify.com/hk/archifynow/green-property-developers-environmental-design-green-building-central-market-shadow-design",
+   "kind": "page"
+  },
+  {
+   "label": "地圖輪廓",
+   "url": "https://www.openstreetmap.org/way/988672084",
+   "kind": "map"
+  },
+  {
+   "label": "保留檔位數量、組別與活化審議紀錄",
+   "url": "https://www.tpb.gov.hk/en/meetings/MPC/Minutes/m565mpc_e.pdf#page=30",
+   "kind": "pdf"
+  }
+ ],
+ "tile_recipes": [],
+ "measurement_notes_heading": "中環街市核對資料",
+ "reference_urls": [
+  "https://static1.squarespace.com/static/591e6a001b631bff6312f919/t/648b0538db5de70a3b8c3560/1686832536117/HKIPJ%2B06062023_compressed.pdf",
+  "https://www.chinachemgroup.com/media/y2yp2fbq/selected-one_cm-photo.jpg",
+  "https://www.chinachemgroup.com/news/lifeplus-magazine/issue/03/central-market-to-commence-operations-phase-one/",
+  "https://www.centralmarket.hk/data/data-local/download/shopping_guide_v13.pdf",
+  "https://www.centralmarket.hk/en/history-timeline",
+  "https://www.ura.org.hk/f/project/297/Picture2_1508205057.png",
+  "https://api.openstreetmap.org/api/0.6/map?bbox=114.1544,22.28325,114.1561,22.28505",
+  "https://www.centralmarket.hk/en/floor-directory",
+  "https://static1.squarespace.com/static/591e6a001b631bff6312f919/t/644341135849fc12ad893e84/1682129263187/HKIPJ2022.pdf",
+  "https://www.shadowdesign.hk/centralmarket",
+  "https://www.hkis.org.hk/archive/materials/category/202108-_1_56__Med.pdf",
+  "https://www.ura.org.hk/f/project/297/central_market_site_plan.jpg",
+  "https://www.ura.org.hk/en/news-centre/press-releases/20210823_cm",
+  "https://www.centralmarket.hk/data/data-local/download/Central%20Market%20Event%20Venue%20Application%20Form%20-%2020250731.pdf"
+ ]
+}

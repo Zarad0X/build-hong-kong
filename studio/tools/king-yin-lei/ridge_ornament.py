@@ -101,26 +101,28 @@ def add_box(pos, size, rot=(0.0, 0.0, 0.0)):
         bm.faces.new([vs[i] for i in f])
 
 
-# 1. Molded ridge saddle gripping the green ceramic roof ridge
-add_box((0.02, 0.0, 0.055), (0.48, 0.24, 0.11))
-add_box((0.04, 0.0, 0.135), (0.40, 0.20, 0.07))
+# 1. Heavy square-cut Lingnan ridge saddle & plinth gripping the ceramic roof ridge (43.jpg, 48.jpg, 03.jpg)
+add_box((0.02, 0.0, 0.08), (0.64, 0.34, 0.16))
+add_box((0.02, 0.0, 0.20), (0.56, 0.30, 0.11))
 
-# 2. Sweeping Lingnan dragon-scroll body curving high & curling back inward (DM085_2)
+# 2. Chunky square-shouldered Lingnan Chiwen torso & vertical back crest (stocky architectural silhouette matching 43.jpg & 48.jpg!)
+add_box((-0.02, 0.0, 0.46), (0.44, 0.26, 0.46))
+add_box((-0.08, 0.0, 0.72), (0.36, 0.22, 0.26))
 spine = [
-    (0.16, 0.0, 0.15),
-    (0.02, 0.0, 0.22),
-    (-0.11, 0.0, 0.34),
-    (-0.19, 0.0, 0.50),
-    (-0.20, 0.0, 0.67),
-    (-0.14, 0.0, 0.82),
-    (-0.04, 0.0, 0.90),
-    (0.08, 0.0, 0.88),
-    (0.15, 0.0, 0.79),
-    (0.12, 0.0, 0.69),
-    (0.04, 0.0, 0.66),
+    (0.20, 0.0, 0.18),
+    (0.02, 0.0, 0.26),
+    (-0.15, 0.0, 0.40),
+    (-0.24, 0.0, 0.58),
+    (-0.24, 0.0, 0.76),
+    (-0.14, 0.0, 0.90),
+    (0.00, 0.0, 0.93),
+    (0.13, 0.0, 0.87),
+    (0.18, 0.0, 0.76),
+    (0.12, 0.0, 0.66),
+    (0.04, 0.0, 0.63),
 ]
-rx_l = [0.14, 0.155, 0.15, 0.14, 0.125, 0.11, 0.095, 0.082, 0.068, 0.052, 0.036]
-ry_l = [0.11, 0.115, 0.105, 0.095, 0.085, 0.075, 0.065, 0.058, 0.050, 0.042, 0.032]
+rx_l = [0.19, 0.205, 0.20, 0.19, 0.175, 0.16, 0.145, 0.125, 0.105, 0.082, 0.062]
+ry_l = [0.155, 0.16, 0.15, 0.14, 0.13, 0.12, 0.11, 0.098, 0.086, 0.072, 0.058]
 add_sweep(spine, rx_l, ry_l, segs=12)
 
 # 3. Inner curling foliate crest scroll filling the dragon loop

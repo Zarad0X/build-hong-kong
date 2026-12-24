@@ -112,20 +112,19 @@ for k in range(8):
     add_petal(ang, 0.50, 0.14, 0.25, 0.135, 0.046, 0.095)
     add_petal(ang + math.pi / 8.0, 0.54, 0.12, 0.23, 0.115, 0.042, 0.068)
 
-# 4. Glazed emerald crowning orb (寶珠) + tapered lotus bud spire
+# 4. Prominent glossy spherical glazed pearl (寶珠 · 03.jpg / 48.jpg: fat round orb atop lotus calyx, no tall cone spire)
 orb_prof = []
-cz, rz, rx = 0.89, 0.19, 0.185
-for j in range(13):
-    t = j / 12.0
+cz, rz, rx = 0.88, 0.22, 0.225
+for j in range(15):
+    t = j / 14.0
     phi = math.pi * (1.0 - t)
-    r = max(0.015, rx * math.sin(phi))
+    r = max(0.014, rx * math.sin(phi))
     z = cz + rz * math.cos(phi)
     orb_prof.append((r, z))
-# Delicate spire point at crown (seen on pavilion finials)
+# Tiny glazed button finial crown (matches 03.jpg round bead silhouette)
 orb_prof.extend([
-    (0.036, 1.09),
-    (0.022, 1.16),
-    (0.010, 1.24),
+    (0.032, 1.11),
+    (0.012, 1.14),
 ])
 add_lathe(orb_prof, segs=18)
 

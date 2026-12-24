@@ -11,9 +11,9 @@
   "coordinates": [114.180909, 22.266748],
   "pinCoordinates": [114.18124, 22.26778],
   "heading": -171.96,
-  "height": 24.5,
+  "height": 32.5,
   "breadth": 112,
-  "color": "#b45740",
+  "color": "#9a5743",
   "shape": "1937 年落成的法定古蹟「中國文藝復興」豪宅：立於半山十餘米擋土牆半圓前院之上，以清水紅磚配翡翠綠琉璃重簷歇山頂，集三合院八角內庭、六角重簷涼亭、下沉泳池、廊屋方亭、車庫副樓與水刷石「景賢里」外門樓於一體。",
   "credit": "厘份則師樓（A.R.F. Raven）· 1937 年建 · 2008 年列為法定古蹟 · 2010 年復修 · 司徒拔道 45 號",
   "sources": [
@@ -36,6 +36,7 @@
     ["roofs", "綠琉璃重簷與閣樓"],
     ["night", "夜間點燈"]
   ],
+  "props": ["tree", "garden", "street", "roadside"],
   "scenery": ["kyl_terrain", "kyl_planting", "kyl_night"],
   "shadows": true,
   "viewerLight": {

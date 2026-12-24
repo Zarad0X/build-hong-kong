@@ -66,12 +66,12 @@ window.buildKowloonMosque=detail=>{
   }
   return done({
     orbit:{target:[0,11.5,2],theta:.52,phi:1.10,span:50,frameWidth:64},
-    nathan:{target:[0,11.0,15],theta:-.10,phi:1.19,distance:46,fieldOfView:44},
+    nathan:{target:[0,13.2,15],theta:-.10,phi:1.19,distance:52,fieldOfView:44},
     entrance:{target:[0,4.7,17.2],theta:.10,phi:1.49,distance:17,fieldOfView:45},
     dome:{target:[0,20.5,1.5],theta:.56,phi:1.25,distance:30,fieldOfView:42},
     minaret:{target:[-15.6,19.2,15.4],theta:-.52,phi:1.40,distance:19.5,fieldOfView:42},
     park:{target:[17,8.5,4],theta:.80,phi:1.22,distance:37,fieldOfView:46},
     roofs:{target:[0,15,0],theta:.42,phi:.62,span:52,frameWidth:66},
-    night:{target:[0,9.6,14.5],theta:-.12,phi:1.17,distance:41,fieldOfView:46,lightScale:[.22,.28,.24],exposure:1.26,note:"入夜：石級燈帶、窗花後的燈光、大堂與門廊；亮度按 2019、2022 年照片估計"}
+    night:{target:[0,11.6,14.5],theta:-.12,phi:1.17,distance:46,fieldOfView:46,lightScale:[.22,.28,.24],exposure:1.26,note:"入夜：石級燈帶、窗花後的燈光、大堂與門廊；亮度按 2019、2022 年照片估計"}
   });
 };

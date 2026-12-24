@@ -1,0 +1,116 @@
+{
+ "name_zh": "都爹利街石階及煤氣路燈",
+ "name_en": "Duddell Street Steps and Gas Lamps",
+ "status": "in_development",
+ "sources": [
+  {
+   "label": "古物古蹟辦事處紀錄與完工照",
+   "url": "https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_08/index.html",
+   "kind": "page"
+  },
+  {
+   "label": "路政署文物影響評估，第 25–27 頁的踏步、石欄與煤氣燈量測",
+   "url": "https://www.amo.gov.hk/filemanager/amo/common/form/HIA_Report_Duddell_Street.pdf#page=25",
+   "kind": "pdf"
+  },
+  {
+   "label": "修復記錄，第 177–185 頁的石牆掃描、石欄與燈具",
+   "url": "https://www.amo.gov.hk/filemanager/amo/common/form/2022_AMO_Summit-EN.pdf#page=177",
+   "kind": "pdf"
+  },
+  {
+   "label": "香港電影服務統籌科實景相冊",
+   "url": "https://fpf.ccidahk.gov.hk/en/location/detail.php?id=146",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "燈具製造商的 Rochester 型號記錄",
+   "url": "https://williamsugghistory.co.uk/lighting/street-lamps/rochester-littleton-2/",
+   "kind": "page"
+  },
+  {
+   "label": "石階地圖輪廓",
+   "url": "https://www.openstreetmap.org/way/995500381",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [
+  {
+   "url_template": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/{z}/{x}/{y}.png",
+   "zoom": 20
+  },
+  {
+   "url_template": "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/{z}/{x}/{y}.png",
+   "zoom": 20
+  }
+ ],
+ "reference_urls": [
+  "https://www.amo.gov.hk/filemanager/amo/common/form/HIA_Report_Duddell_Street.pdf",
+  "https://www.williamsugg.co.uk/case-study-archive/",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856792/457691.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856792/457692.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856792/457693.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856792/457694.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856792/457695.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856793/457690.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856793/457691.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856793/457692.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856793/457693.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856793/457694.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856793/457695.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856794/457690.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856794/457691.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856794/457692.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856794/457693.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856794/457694.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856794/457695.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856795/457690.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856795/457691.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856795/457692.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856795/457693.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856795/457694.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856795/457695.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856796/457690.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856796/457691.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856796/457692.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856796/457693.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856797/457690.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856797/457691.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856797/457692.png",
+  "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856797/457693.png",
+  "https://api.openstreetmap.org/api/0.6/map.json?bbox=114.15605,22.27913,114.15758,22.28033",
+  "https://i-discoverasia.com/walks/ding-ding/locations/duddell-gas-lamps/",
+  "https://www.amo.gov.hk/filemanager/amo/common/form/2022_AMO_Summit-EN.pdf",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856792/457691.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856792/457692.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856792/457693.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856792/457694.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856792/457695.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856793/457690.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856793/457691.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856793/457692.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856793/457693.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856793/457694.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856793/457695.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856794/457690.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856794/457691.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856794/457692.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856794/457693.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856794/457694.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856794/457695.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856795/457690.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856795/457691.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856795/457692.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856795/457693.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856795/457694.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856795/457695.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856796/457690.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856796/457691.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856796/457692.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856796/457693.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856797/457690.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856797/457691.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856797/457692.png",
+  "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856797/457693.png"
+ ]
+}

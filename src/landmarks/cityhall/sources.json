@@ -1,0 +1,91 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "古蹟辦 · 大會堂",
+   "url": "https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_132/index.html",
+   "kind": "page"
+  },
+  {
+   "label": "康文署 · 紀念花園",
+   "url": "https://www.lcsd.gov.hk/tc/hkch/facilities/memorialgarden.html",
+   "kind": "page"
+  },
+  {
+   "label": "電影服務統籌科 · 場景",
+   "url": "https://fpf.ccidahk.gov.hk/tc/location/detail.php?id=118",
+   "kind": "page"
+  },
+  {
+   "label": "臨海全景",
+   "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_City_Hall_2017.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "高座北面",
+   "url": "https://commons.wikimedia.org/wiki/File:City_Hall_Hong_Kong_High_Block_201207.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "高座南面",
+   "url": "https://commons.wikimedia.org/wiki/File:City_Hall_from_Statue_Square.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "低座",
+   "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_City_Hall_View_2014.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "高座平面",
+   "url": "https://www.openstreetmap.org/way/25608273",
+   "kind": "map"
+  },
+  {
+   "label": "低座平面",
+   "url": "https://www.openstreetmap.org/way/101959153",
+   "kind": "map"
+  },
+  {
+   "label": "紀念花園",
+   "url": "https://www.openstreetmap.org/way/46870356",
+   "kind": "map"
+  },
+  {
+   "label": "紀念龕",
+   "url": "https://www.openstreetmap.org/way/392192445",
+   "kind": "map"
+  },
+  {
+   "label": "水池",
+   "url": "https://www.openstreetmap.org/way/1267787223",
+   "kind": "map"
+  },
+  {
+   "label": "南廊",
+   "url": "https://www.openstreetmap.org/way/101959243",
+   "kind": "map"
+  },
+  {
+   "label": "展城館",
+   "url": "https://www.openstreetmap.org/way/180123948",
+   "kind": "map"
+  },
+  {
+   "label": "停車場",
+   "url": "https://www.openstreetmap.org/way/101959336",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": [
+  "https://www.td.gov.hk/tc/traffic_notices/index_id_89855.html",
+  "https://www.openstreetmap.org/way/821493447",
+  "https://www.openstreetmap.org/way/148784076",
+  "https://www.openstreetmap.org/way/918684213",
+  "https://www.openstreetmap.org/way/1267787221",
+  "https://www.openstreetmap.org/way/1267787222",
+  "https://www.openstreetmap.org/way/1267787211",
+  "https://www.lcsd.gov.hk/en/ticket/common/docs/cal/ticket_202611_cal.pdf#page=2"
+ ]
+}

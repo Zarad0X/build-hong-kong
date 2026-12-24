@@ -13,3 +13,6 @@
 - [落客區（2018 年）](<https://commons.wikimedia.org/wiki/File:The_Murray_Drop_off_area_2018.jpg>)
 - [拱廊斜道（2018 年 9 月）](<https://commons.wikimedia.org/wiki/File:The_Murray_Building_arches_view1_2018.jpg>)
 - [古樹花期（2021 年 4 月）](<https://commons.wikimedia.org/wiki/File:%E9%A6%99%E6%B8%AF%E7%BE%8E%E5%88%A9%E9%85%92%E5%BA%97_The_Murray_%E7%AF%80%E6%9E%9C%E6%B1%BA%E6%98%8E_Cassia_Javanica,_2021.04.jpg>)
+- [花園道正面（2022 年 7 月）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_The_Murray_July_2022_Px3_03.jpg>)
+- [西北面塔頂（2022 年 7 月）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_The_Murray_July_2022_Px3_02.jpg>)
+- [花園道下坡望塔身（2021 年 10 月）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_Garden_Road_October_2021_SS2.jpg>)

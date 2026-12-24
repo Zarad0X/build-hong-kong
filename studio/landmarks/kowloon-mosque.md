@@ -28,7 +28,7 @@
 | 大閘與石級（2019，Wikimedia） | https://commons.wikimedia.org/wiki/File:Hong_Kong_IMG_2858_(48930171656).jpg | 九扇閘的分法、鐵花、門柱燈、石級顏色、門前舊混凝土地面 | 實景照片，2019 年 10 月 |
 | 門廳（2024，Wikimedia） | https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_Ground_floor_Foyer_2024.JPG | 門廳地面、白牆、柱、布告板和櫃台 | 實景照片，2024 年 |
 | 主禮拜堂（2024，Wikimedia） | https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_Main_Prayer_Hall_2024.jpg | 窗花後的綠地毯、白柱和光管 | 實景照片，2024 年 |
-| 梯級壁畫（2015，Wikimedia） | https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_Nathan_Road_Kln_Park_stairs_painting_picture_%E6%9F%8F%E9%BA%97%E8%B3%BC%E7%89%A9%E5%A4%A7%E9%81%93_Park_Lane_Shopper's_Boulevard_Nov-2015.JPG | 壁畫內容：荷葉、天鵝、三孔石橋、樹和草地；梯級和扶手的分段 | 實景照片，2015 年 11 月 |
+| 梯級壁畫（2015，Wikimedia） | https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_Nathan_Road_Kln_Park_stairs_painting_picture_%E6%9F%8F%E9%BA%97%E8%B3%BC%E7%89%A9%E5%A4%A7%E9%81%93_Park_Lane_Shopper%27s_Boulevard_Nov-2015.JPG | 壁畫內容：荷葉、天鵝、三孔石橋、樹和草地；梯級和扶手的分段 | 實景照片，2015 年 11 月 |
 | 北立面夜景（2009，Wikimedia） | https://commons.wikimedia.org/wiki/File:%E4%B9%9D%E9%BE%8D%E6%B8%85%E7%9C%9F%E5%AF%BA.JPG | 北面窗花是另一種圓角網紋、北面冷氣百葉、閣樓中央一個拱是門口、雙球燈 | 實景照片，2009 年 3 月 3 日 |
 | 門牌（2005，Wikimedia） | https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_2005_2.jpg | 門柱上白底綠字「NATHAN ROAD 105」和球燈 | 實景照片，2005 年 |
 | 建築輪廓（OSM way 149352980） | https://www.openstreetmap.org/way/149352980 | 主樓平面、中心 [114.1717202, 22.2987256] 和朝向 | © OpenStreetMap contributors，ODbL |

@@ -16,7 +16,7 @@
 - [大閘與石級（2019，Wikimedia）](<https://commons.wikimedia.org/wiki/File:Hong_Kong_IMG_2858_(48930171656).jpg>)
 - [門廳（2024，Wikimedia）](<https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_Ground_floor_Foyer_2024.JPG>)
 - [主禮拜堂（2024，Wikimedia）](<https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_Main_Prayer_Hall_2024.jpg>)
-- [梯級壁畫（2015，Wikimedia）](<https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_Nathan_Road_Kln_Park_stairs_painting_picture_%E6%9F%8F%E9%BA%97%E8%B3%BC%E7%89%A9%E5%A4%A7%E9%81%93_Park_Lane_Shopper's_Boulevard_Nov-2015.JPG>)
+- [梯級壁畫（2015，Wikimedia）](<https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_Nathan_Road_Kln_Park_stairs_painting_picture_%E6%9F%8F%E9%BA%97%E8%B3%BC%E7%89%A9%E5%A4%A7%E9%81%93_Park_Lane_Shopper%27s_Boulevard_Nov-2015.JPG>)
 - [北立面夜景（2009，Wikimedia）](<https://commons.wikimedia.org/wiki/File:%E4%B9%9D%E9%BE%8D%E6%B8%85%E7%9C%9F%E5%AF%BA.JPG>)
 - [門牌（2005，Wikimedia）](<https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_2005_2.jpg>)
 - [建築輪廓（OSM way 149352980）](<https://www.openstreetmap.org/way/149352980>)

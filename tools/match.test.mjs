@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {aspects,blankMatch,checkMatch,dateKey,edgeMap,edgeScore,likely,modelEdges,noteSection,openRound,openSigns,outdated,photosFor,readDiffs,recurring,search,stale,takenOn,unjudged,upgradeMatch,verdicts,withSection,wording} from "./match-core.mjs";
+import {aspects,blankMatch,checkMatch,citedFiles,dateKey,edgeMap,edgeScore,likely,modelEdges,noteSection,openRound,openSigns,outdated,photosFor,readDiffs,recurring,search,stale,takenOn,unjudged,upgradeMatch,verdicts,withSection,wording} from "./match-core.mjs";
 
 // A synthetic photograph: a light box with a darker inner panel on a dark ground, plus a
 // distracting post and some grain, as any photograph has. The "model" is the same box rendered as depth: the panel stands a metre
@@ -280,4 +280,16 @@ test("wording that no photograph or source shows stops delivery",()=>{
   assert(checkMatch(m({"百年粥店":{seen:true}}),files).some(p=>/signs.*photo/.test(p)));
   assert(checkMatch(m({"百年粥店":{seen:false}}),files).some(p=>/signs.*why/.test(p)));
   assert.deepEqual(checkMatch(m({"百年粥店":{seen:null}}),files),[]);
+});
+
+test("photographs cited in the notes are found by their Commons name", () => {
+  const text=`| 正門 | https://commons.wikimedia.org/wiki/File:Langham_Place_Enterance_201907.jpg | 2019 |
+[塔](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_01.jpg)、[again](https://commons.m.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_01.jpg?uselang=zh)
+"https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E8%A1%97_555.jpg", https://commons.wikimedia.org/wiki/Category:Langham_Place`;
+  assert.deepEqual(citedFiles(text),["Langham Place Enterance 201907.jpg","HK - Man Mo Temple (2026) - IMG 01.jpg","上海街 555.jpg"]);
+});
+
+test("a cited photograph is compared even when it neither names the place nor was taken beside it", () => {
+  const photos=[{file:"01.jpg",found:"near",distance:900,placed:true,taken:"2025-01-01"},{file:"02.jpg",found:"cited",distance:900,placed:true,taken:"2006-05"}];
+  assert.deepEqual(likely(photos,60).map(p=>p.file),["02.jpg"]);
 });

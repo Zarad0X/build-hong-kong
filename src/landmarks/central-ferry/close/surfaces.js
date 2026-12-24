@@ -36,15 +36,21 @@ window.centralFerrySurfaces=k=>{
       return exp(-du*du*.55-dz*dz*.17);
     }
     float cfLevel(vec3 p,vec3 n,float d,float lum){
-      if(p.y<5.&&p.z<-13.&&p.z>-40.)return mix(1.,.66/max(lum,.3),.9*smoothstep(-.9,5.,d));
+      if(p.y<5.&&p.z<-13.&&p.z>-40.){
+        // Under the bridges the shade comes in softly from all four sides.
+        float u=abs(abs(p.x)-${f(S.px)});d=min(7.2-u,(p.z+38.)*.8);if(p.z>-19.)d=max(d,min(13.2-u,p.z+14.));
+        return mix(1.,.70/max(lum,.3),.85*smoothstep(-.9,5.5,d));
+      }
       if(d<-.3)return 1.;
       // The open hall and the galleries get more light than the middle of a pier.
       float hall=step(14.2,abs(p.x))*step(p.z,-39.)*step(9.,p.y),in1=cfInside();
       float want=mix(mix(mix(.19,.045,smoothstep(0.,5.,d)),mix(.54,.34,smoothstep(0.,8.,d)),in1),abs(p.x)>62.95||abs(p.x)<38.?mix(.46,.26,smoothstep(0.,6.,d)):mix(.52,.36,smoothstep(0.,8.,d)),hall);
+      // The north front of Pier 7 seen from the harbour: deep shade behind a row of white columns.
+      float north=smoothstep(36.,52.,p.z)*step(20.,p.x)*(1.-in1);want*=mix(1.,.42,north);d+=north*.5;
       want*=mix(1.,.86,abs(n.x)+abs(n.z)*.6);
       // Warm spot lamps under both ends of the beams in the hall.
       want+=hall*step(11.35,p.y)*step(abs(abs(p.x)-49.),11.)*.30*(exp(-(p.z+41.6)*(p.z+41.6)*.16)+exp(-(p.z+54.4)*(p.z+54.4)*.16));
-      want+=cfTube(p)*(n.y<-.5?1.:.45)*mix(.08,.38,in1);
+      want+=cfTube(p)*(n.y<-.5?1.:.45)*mix(.08*(1.-.7*north),.38,in1);
       return mix(1.,want/max(lum,.05),.97*smoothstep(-.3,1.8,d));
     }
     // After dark: tube lights under the floors; floodlights at the parapets wash the clock building from the top down.
@@ -52,10 +58,10 @@ window.centralFerrySurfaces=k=>{
       float d=cfIn(p);
       vec3 g=vec3(1.,.95,.84)*((abs(p.x)<14.4&&p.y<8.?.62:.26)+.42*cfTube(p))*smoothstep(-.7,1.2,d)*(p.x<-30.&&p.z>-14.&&p.y>8.5?.2:1.);
       float front=step(abs(p.x),14.6)*step(abs(p.z+48.),13.4),w=0.;
-      if(p.y>7.9&&p.y<15.9)w=.42+1.75*exp((p.y-15.5)*.30);
+      if(p.y>7.9&&p.y<15.9)w=.20+1.95*exp((p.y-15.5)*.42);
       else if(p.y>=15.9&&p.y<18.2)w=abs(p.x)<5.9?.55+1.25*exp((p.y-18.)*.4):.22;
-      else if(p.y>=18.2&&p.y<25.4)w=.75+.85*exp((18.4-p.y)*.30);
-      else if(p.y>=25.4&&p.y<29.)w=1.05;
+      else if(p.y>=18.2&&p.y<25.4)w=.34+.95*exp((18.4-p.y)*.42);
+      else if(p.y>=25.4&&p.y<29.)w=.42+.30*max(dot(n,normalize(vec3(.3,-.5,-.8))),0.)+.20*abs(n.x);
       float side=abs(n.x)>.7&&p.y<18.2?.32:1.;
       return g+front*w*side*vec3(1.,.98,.92)*mix(1.,.25,abs(n.y)*step(p.y,25.4));
     }`;
@@ -88,7 +94,9 @@ window.centralFerrySurfaces=k=>{
     outgoingLight*=1.-.20*(1.-smoothstep(0.,.55,foot))*(.4+.8*hsValue(q*vec2(5.,2.)));
     outgoingLight*=mix(vec3(1.),vec3(1.06,.99,.91),smoothstep(.3,.95,-n.y));`;
   m.board=new T.MeshStandardMaterial({color:"#8f8d86",roughness:.95});
-  for(const id of["white","cream","sage","coping","grey","slab","capital","board"])shade(m[id],"paint",PAINT,{decl:ledge});
+  for(const id of["white","cream","sage","coping","grey","slab","capital"])shade(m[id],"paint",PAINT,{decl:ledge});
+  // The board and the roundel over the berths stand clear of every ledge: grain and a little rain, no lines across.
+  for(const id of["disc","discWest","board"])shade(m[id],"plate","outgoingLight*=.90+.14*hsValue(q*vec2(1.1,.5))+near*.10*(hsValue(q*46.)-.5);outgoingLight*=1.-.12*smoothstep(.6,.95,hsValue(vec2(q.x*5.,q.y*.35)));");
   // Dark green fascias: pale lime streaks instead of dark ones.
   for(const id of["gutter","darkFascia"])shade(m[id],"fascia",`
     float s=hsValue(vec2(q.x*2.1,3.)),t=hsValue(vec2(q.x*13.,hkPos.y*.6));
@@ -156,6 +164,8 @@ window.centralFerrySurfaces=k=>{
 
   // ---- Floors
   const GRID=`float cfJoint(vec2 p,float s,float w,float fw){vec2 d=(.5-abs(fract(p/s)-.5))*s;return(1.-smoothstep(w*.5,w*.5+fw,min(d.x,d.y)))*min(1.,w/fw+.05);}`;
+  // Slab edges of Pier 7: pale along the sides, dark towards the harbour, where the photographs have them in shade.
+  shade(m.deck,"deck7","outgoingLight*=.92+.12*hsValue(q*1.7);if(hkPos.y>5.)outgoingLight*=mix(1.,.30,smoothstep(52.,55.2,hkPos.z)*(1.-cfInside()));");
   shade(m.tile,"tile",`
     vec2 p=hkPos.xz;float fl=max(length(fwidth(p))*.7,1e-4),far1=smoothstep(.04,.16,fl);
     vec2 id=floor(p/.105);float h=mix(hsHash(id),.5,far1);

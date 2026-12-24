@@ -81,7 +81,7 @@ window.centralFerrySigns=k=>{
     },{glow:.8,res:420});
   }
   // Blue side of the escalator (2025, 2026).
-  {const e=k.escalator,q=e.at(.56,-.12,e.z),o=print(hall,6.2,.62,q.x,q.y,q.z,PI,(c,w,h)=>{text(c,"香港海事博物館",1.35,h/2,.33,HEI);text(c,"Hong Kong Maritime Museum",4.35,h/2,.27,SANS);},{clear:true,res:200,glow:.5});o.rotation.order="YXZ";o.rotation.z=-e.roll;}
+  {const e=k.escalator,q=e.at(.56,-.12,e.z),o=print(hall,6.2,.62,q.x,q.y,q.z,PI,(c,w,h)=>{text(c,"香港海事博物館",w/2,h/2,.36,HEI);},{clear:true,res:200,glow:.5});o.rotation.order="YXZ";o.rotation.z=-e.roll;}
   // Shop names that can be read in the gallery of the west wing (6 March 2026), plain lettering on their hanging boards.
   {
     const gz=-43.02;
@@ -92,17 +92,17 @@ window.centralFerrySigns=k=>{
   // ---- Museum: name on the bridge (2015), and on the gables over the berths (2014 with the junk, 2023 a plain grey disc).
   const b=S.l3-.62;
   print(pier8,11.6,.95,-S.px+6.93,b,-30,PI/2,(c,w,h)=>{text(c,"香港海事博物館",2.3,h/2,.56,SONG,"#27509a");junk(c,w/2-.35,h/2-.05,.42,"#3a78b8");text(c,"HONG KONG  MARITIME MUSEUM",w-2.75,h/2,.40,SANS,"#27509a","center",5.1);},{clear:true,res:170});
-  for(const s of[-1,1])print(pier8,4.8,2.1,-S.px+s*(hw+.775),10.62,gable,s*PI/2,(c,w)=>{const q=s>0?"#2b5488":"#2f3231";text(c,"香港海事博物館",w/2,.44,`900 .56`,SONG,q);text(c,"HONG KONG",w/2,1.04,`700 .36`,SANS,q);text(c,"maritime museum",w/2,1.58,`900 .66`,DIDONE,q,"center",4.5);},{clear:true,res:200});
-  print(pier8,1.8,1.8,-S.px+hw+.80,13.12,gable,PI/2,(c,w)=>junk(c,w/2,w/2-.05,.72,"#2f6fb0"),{clear:true});
+  for(const s of[-1,1])print(pier8,4.8,2.1,-S.px+s*(hw+1.01),10.62,gable,s*PI/2,(c,w)=>{const q=s>0?"#2b5488":"#2f3231";text(c,"香港海事博物館",w/2,.44,`900 .56`,SONG,q);text(c,"HONG KONG",w/2,1.04,`700 .36`,SANS,q);text(c,"maritime museum",w/2,1.58,`900 .66`,DIDONE,q,"center",4.5);},{clear:true,res:200});
+  print(pier8,1.8,1.8,-S.px+hw+1.05,13.12,gable,PI/2,(c,w)=>junk(c,w/2,w/2-.05,.72,"#2f6fb0"),{clear:true});
 
   // ---- Name of the ferry on both bows, as on the boat photographed at this berth in 2023 and 2025.
   for(const s of[-1,1])for(const e of[-1,1]){
     const z=e*13.1,x=k.bx+s*(k.half(z)+.11),
-      g=print(k.boat,2.7,.42,x,1.98+k.sheer(z),k.bz+z,s*PI/2,(c,w,h)=>{text(c,"星",.22,h/2,"900 .34",SONG,"#e0bd66");c.letterSpacing=".045px";text(c,"DAY STAR",w/2,h/2,"900 .31",ROMAN,"#e0bd66");c.letterSpacing="0px";text(c,"晨",w-.22,h/2,"900 .34",SONG,"#e0bd66");},{clear:true,res:300});
+      g=print(k.boat,2.7,.42,x,1.98+k.sheer(z),k.bz+z,s*PI/2,(c,w,h)=>{text(c,"星",.17,h/2,"900 .32",SONG,"#e0bd66");c.letterSpacing=".045px";text(c,"DAY STAR",w/2+.02,h/2,"900 .27",ROMAN,"#e0bd66","center",w-1.05);c.letterSpacing="0px";text(c,"晨",w-.17,h/2,"900 .32",SONG,"#e0bd66");},{clear:true,res:300});
     // Turn with the curve of the bow.
     g.rotation.y=Math.atan2(s,-(k.half(z+.9)-k.half(z-.9))/1.8);
     // White draught marks beside the stem: 10, 9, 8 going down.
-    const zz=e*16.55,q=print(k.boat,.34,1.15,k.bx+s*.58,.86,k.bz+zz,Math.atan2(s,e*1.1),(c,w)=>["10","9","8"].forEach((t,i)=>text(c,t,w/2,.17+i*.38,"700 .24",SANS,"#e8e8e0")),{clear:true,res:200});q.rotation.order="YXZ";q.rotation.x=.12;
+    const zz=e*16.55,q=print(k.boat,.34,1.15,k.bx+s*.62,1.02,k.bz+zz,Math.atan2(s,e*1.1),(c,w)=>["10","9","8"].forEach((t,i)=>text(c,t,w/2,.17+i*.38,"700 .24",SANS,"#e8e8e0")),{clear:true,res:200});q.rotation.order="YXZ";q.rotation.x=.12;
   }
   return{setNight(on){for(const[q,g]of lit)q.emissiveIntensity=on?g:0;}};
 };

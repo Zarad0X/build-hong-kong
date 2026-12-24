@@ -5,7 +5,7 @@ window.centralFerryPiers=k=>{
   const foot=window.makeCentralFerryColumnCapital(T);
   for(const[p,x,y,z,r,h]of feet)put(p,foot,m.sage,x,y,z,r,h,r);
   const roofY=u=>ridge-Math.abs(u)*slope;
-  const clear=new T.MeshStandardMaterial({color:"#5d7a72",roughness:.18,transparent:true,opacity:.22,depthWrite:false,side:T.DoubleSide});
+  const clear=new T.MeshStandardMaterial({color:"#33473f",roughness:.18,transparent:true,opacity:.24,depthWrite:false,side:T.DoubleSide});
   const orange=new T.MeshStandardMaterial({color:"#c4552a",roughness:.7}),yellow=new T.MeshStandardMaterial({color:"#b9992e",roughness:.7}),
     dullRed=new T.MeshStandardMaterial({color:"#7c332d",roughness:.7}),red=new T.MeshStandardMaterial({color:"#b5342a",roughness:.6}),
     tube=new T.MeshStandardMaterial({color:"#fbf8ee",roughness:.5,emissive:"#fff6e2",emissiveIntensity:.95}),deckRed=new T.MeshStandardMaterial({color:"#8d2f2c",roughness:.75});
@@ -36,7 +36,7 @@ window.centralFerryPiers=k=>{
     for(const z of cols)for(const[y,h]of[[l2-.5,.34],[l3-.62,.30],[l4-.35,.42]]){
       if(museum&&y>l3)continue;
       const w=y>l3?12.9:y>l2?11.6:!museum&&z>S.slot.z0&&z<S.slot.z1?S.slot.u0:12.6;
-      span(p,m.white,X(-w),X(w),y-h,y+.02,z-.19,z+.19);
+      span(p,!museum&&z>48?m.deck:m.white,X(-w),X(w),y-h,y+.02,z-.19,z+.19);
     }
     for(const u of[-6.45,6.45])for(const[y,h]of[[l2-.5,.26],[l3-.62,.24]])span(p,m.white,X(u-.16),X(u+.16),y-h,y+.02,zs,end-1);
     // Inner columns.
@@ -329,7 +329,9 @@ window.centralFerryPiers=k=>{
     for(const[a,b]of[[-12.1,-10.2],[-10.15,-8.2],[-5.1,-3.6],[-3.55,-2.05],[-2,-.6]])span(p,m.cobalt,X(a),X(b),l2+.12,y0-.1,back,back+.08);
     span(p,m.glassMuseum,X(.8),X(9),l2+.1,y0-.1,back,back+.05);span(p,m.charcoal,X(-12),X(0),deck,l2-.5,54,54.1);
     // The gable board: rough brown-grey render, sunk between raised edges.
-    for(const s of[-1,1]){const x=X(s*(hw+.72));span(p,m.board,x,x+s*.03,9.5,14.55,gable-2.55,gable+2.55);for(const g of[-1,1])span(p,m.slab,x,x+s*.09,9.45,13.6,gable+g*2.55,gable+g*2.75);span(p,m.slab,x,x+s*.09,9.4,9.55,gable-2.75,gable+2.75);}
+    for(const s of[-1,1]){const x=X(s*(hw+.72));// Five-sided, held inside the sloping copings, and in front of the eaves line that runs behind it.
+      const five=(w,y0,d,top)=>[[gable-w,y0],[gable+w,y0],[gable+w,top-.668*w],[gable,top],[gable-w,top-.668*w]];
+      alongX(p,m.disc,five(2.74,9.42,0,15.20),x-s*.02,x+s*.24);alongX(p,m.board,five(2.56,9.58,0,15.02),x+s*.2,x+s*.27);}
     // Sheets laid over the glazing of the roof monitor. East slope as in 2023: unbroken over the northern third, none in
     // the middle, a few in the south. No photograph shows the west slope, which stays plain glass.
     const foil=new T.MeshStandardMaterial({color:"#c3c6c4",roughness:.5,side:T.DoubleSide});k.mat.shade(foil,"foil","outgoingLight*=.80+.34*hsValue(vec2(hkPos.z*1.9,hkPos.y*2.3))-.10*hsValue(q*9.);");

@@ -105,28 +105,61 @@ window.centralFerryPavilion=k=>{
 
   // ---- Wings
   // Shop fronts painted as one looks into them: green frames, a lit ceiling, shelves in perspective, plain posters.
+  // Every shop has a room of its own. Only the restaurant is plain to see in the photographs (March 2026); what the
+  // others hold is not legible there, so they are quiet, unlettered interiors.
   const front=n=>{
     const paint=on=>hk.canvas(1024,440,(c,w,h)=>{
-      const r=hk.rng(40+n),wall=["#5d5140","#4a5552","#6a5a44","#3f4a4e","#5b4a40"][n],goods=[["#c9973f","#a8452f","#d8c79a"],["#7d8f97","#c7c2b0","#50636b"],["#b5562c","#d8a24a","#6f8a4a"],["#8a9aa0","#cfcabb","#3f5a66"],["#a33f35","#d9b06a","#6a7f5a"]][n];
-      c.fillStyle=wall;c.fillRect(0,0,w,h);
-      // Room: ceiling with tubes, back wall, floor.
-      c.fillStyle=on?"#efe6cc":"#8b8678";c.beginPath();c.moveTo(0,0);c.lineTo(w,0);c.lineTo(w*.78,110);c.lineTo(w*.22,110);c.fill();
-      c.fillStyle="#fff8e2";for(let i=0;i<4;i++){c.save();c.translate(w*(.2+.2*i),30+20*(i%2));c.fillRect(-52,-4,104,8);c.restore();}
-      c.fillStyle="#74695a";c.beginPath();c.moveTo(0,h);c.lineTo(w,h);c.lineTo(w*.78,300);c.lineTo(w*.22,300);c.fill();
-      c.fillStyle="#4e463a";c.fillRect(w*.22,110,w*.56,190);
-      for(let y=0;y<4;y++){c.fillStyle="#2c2721";c.fillRect(w*.22,150+y*45,w*.56,4);for(let x=w*.225;x<w*.77;x+=11+r()*8){const q=14+r()*22;c.fillStyle=goods[Math.floor(r()*3)];c.fillRect(x,150+y*45-q,9,q);}}
-      for(const s of[0,1])for(let y=0;y<3;y++)for(let i=0;i<8;i++){const t=i/8,x=s?w-t*w*.2:t*w*.2,q=(1-t*.45);c.fillStyle=goods[Math.floor(r()*3)];c.fillRect(x+(s?-22:4),110+y*85*q+t*40,18*q,(30+r()*34)*q);}
-      // Counter and stock.
-      c.fillStyle="#8a6d4c";c.fillRect(w*.56,280,w*.25,90);c.fillStyle="#2a2521";c.fillRect(w*.56,274,w*.25,8);for(let i=0;i<4;i++){c.fillStyle=["#b08b5b","#a47d4c"][i%2];c.fillRect(60+i*38,h-70-(i%2)*46,46,62);}
-      c.fillStyle="rgba(18,26,24,"+(on?0:.56)+")";c.fillRect(0,0,w,h);
-      // Posters on the glass, no words; a curtain of clear strips in the doorway.
-      for(let i=0;i<4;i++){const x=[34,170,690,860][i],b=90+r()*60;if((i+n)%4===3)continue;c.fillStyle=["#dcd8c8","#c9d8cf","#e2c9a0","#cdd6dd"][Math.floor(r()*4)];c.fillRect(x,150+40*r(),104,b+60);c.fillStyle=goods[Math.floor(r()*3)];c.fillRect(x+10,165+44*r(),84,b*.55);}
-      c.fillStyle="rgba(210,222,218,.16)";for(let x=430;x<580;x+=18)c.fillRect(x,64,13,h-70);
-      // Frames: transom, door, mullions.
-      c.fillStyle="#21423c";c.fillRect(0,0,w,16);c.fillRect(0,h-30,w,30);c.fillRect(0,58,w,12);for(const x of[0,204,414,586,794,w-18])c.fillRect(x,0,18,h);c.fillStyle="#335a52";for(const x of[3,207,417,589,797])c.fillRect(x,0,4,h);c.fillStyle="#c9cbc6";c.fillRect(566,190,6,90);
+      const r=hk.rng(40+n),B=(q,x,y,a,b)=>{c.fillStyle=q;c.fillRect(x,y,a,b);},O=(q,x,y,a,b=a)=>{c.fillStyle=q;c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fill();},P=(q,...z)=>{c.fillStyle=q;c.beginPath();z.forEach(([x,y],i)=>c[i?"lineTo":"moveTo"](x,y));c.fill();};
+      // ceiling, side walls, back wall, floor
+      const room=(ceil,side,back,floor,x0=190,x1=834,y0=112,y1=306)=>{B(side,0,0,w,h);P(ceil,[0,0],[w,0],[x1,y0],[x0,y0]);P(floor,[0,h],[w,h],[x1,y1],[x0,y1]);B(back,x0,y0,x1-x0,y1-y0);};
+      const glow=(x,y,a,q)=>{const g=c.createRadialGradient(x,y,0,x,y,a);g.addColorStop(0,q);g.addColorStop(1,"rgba(255,190,110,0)");c.fillStyle=g;c.fillRect(x-a,y-a,2*a,2*a);};
+      let dim=.5;
+      if(n===0){
+        // Restaurant: dark timber, pendant lamps over tables laid for guests, a bar at the back.
+        room("#1c1714","#33251c","#46301f","#3a2c22");dim=.12;
+        B("#5a3b24",190,232,644,74);B("#22170f",190,226,644,8);for(let i=0;i<19;i++){const x=212+i*33;B(["#7a5a2c","#3f5a3c","#8c6a3a"][i%3],x,186,7,30);B("#9a7a48",x+2,176,3,10);}B("#2a1c13",190,216,644,5);
+        for(const[x,y,z]of[[118,352,1.5],[318,330,1.05],[500,356,1.4],[688,330,1.05],[900,352,1.5]]){
+          for(const s of[-1,1]){B("#1d1410",x+s*62*z-11*z,y-52*z,22*z,56*z);B("#7a2a22",x+s*62*z-14*z,y-6*z,28*z,9*z);}
+          B("#8a5c34",x-46*z,y-8*z,92*z,8*z);B("#1d1410",x-3*z,y,6*z,52*z);O("#efe9da",x-20*z,y-10*z,11*z,3*z);O("#efe9da",x+20*z,y-10*z,11*z,3*z);B("#d8b45a",x-2*z,y-20*z,4*z,11*z);
+        }
+        for(const[x,y]of[[120,96],[318,88],[500,100],[688,88],[900,96]]){B("#0c0a08",x-1,0,2,y);P("#b8842e",[x-7,y],[x+7,y],[x+21,y+20],[x-21,y+20]);O("#fff0c4",x,y+21,16,5);glow(x,y+24,on?125:78,on?"rgba(255,196,110,.62)":"rgba(255,186,100,.40)");}
+      }else if(n===1){
+        // White room with framed pictures under small spots, one low bench.
+        room("#d8d6cf","#c4c2ba","#dedcd3","#8b8478");dim=.34;
+        for(const[x,y,a,b,q]of[[236,150,92,104,"#6f8791"],[356,140,120,84,"#b08e62"],[506,152,76,100,"#4b5a54"],[610,138,150,92,"#93a08e"],[782,156,34,80,"#8a5b48"],[62,120,74,150,"#7a7f8c"],[892,120,74,150,"#a58f6c"]]){B("#2c2a27",x-5,y-5,a+10,b+10);B("#efede6",x,y,a,b);const g=c.createLinearGradient(x,y,x+a,y+b);g.addColorStop(0,q);g.addColorStop(1,"#d9d2c2");c.fillStyle=g;c.fillRect(x+a*.14,y+b*.14,a*.72,b*.72);}
+        for(let i=0;i<8;i++){const x=110+i*115;B("#6d6c68",x-4,40+(i%2)*26,8,12);glow(x,84+(i%2)*26,42,"rgba(255,246,220,.5)");}
+        P("#6b5a45",[400,344],[660,344],[680,366],[380,366]);B("#4c4032",396,366,10,34);B("#4c4032",654,366,10,34);
+      }else if(n===2){
+        // Low timber counters with jars and baskets, plants hanging above.
+        room("#c9bfa8","#8f7a58","#b59d74","#7b6a50");dim=.40;
+        for(const[x,y,a]of[[205,262,280],[545,262,275]]){B("#8d6a40",x,y,a,48);B("#6a4d2d",x,y-5,a,6);for(let i=0;i<9;i++){const u=x+16+i*30;i%3===2?(B("#a67c48",u-13,y-18,26,14),O("#7f9a4e",u,y-20,12,6)):(O("#e8e2d0",u,y-14,9,11),B("#7d5c38",u-7,y-28,14,5));}}
+        for(const[x,y,z]of[[130,340,1],[900,340,1]]){B("#8d6a40",x-86,y,172,66);for(let i=0;i<4;i++){const u=x-62+i*41;B("#b58b54",u-17,y-16,34,18);O(["#c98f3a","#7c9850","#b5533a","#d9c27a"][i],u,y-17,15,9);}}
+        for(let i=0;i<9;i++){const x=90+i*106,y=66+(i%3)*16;B("#4a3c2a",x-1,0,2,y);for(let j=0;j<16;j++)O(j%2?"#55763c":"#6f8f4c",x+(r()-.5)*44,y+r()*34,7,4);}
+      }else if(n===3){
+        // Sandwich bar: long glass counter, white tiles, blank lit panels above.
+        room("#cfd3cf","#b9beb9","#dfe2dc","#77776f");dim=.36;
+        c.fillStyle="#b7bcb6";for(let y=118;y<300;y+=13)c.fillRect(190,y,644,1.5);for(let x=190;x<834;x+=26)c.fillRect(x,112,1.5,190);
+        for(let i=0;i<4;i++){B("#2f3a36",236+i*142,126,128,50);B("#f4edcf",241+i*142,131,118,40);for(let j=0;j<3;j++)O(["#c98f3a","#9a4a2e","#7c9850"][(i+j)%3],264+i*142+j*34,151,13,7);}
+        B("#e9ebe6",150,300,560,92);B("#4f7f56",150,336,560,16);P("rgba(190,214,210,.75)",[150,300],[170,250],[690,250],[710,300]);for(let i=0;i<12;i++)B(["#7c9850","#b5402e","#e0c25a","#d8d2c0"][i%4],180+i*43,280,34,14);
+        for(const x of[800,880,960]){O("#4b5a54",x,342,24,7);B("#6d7470",x-3,346,6,60);}
+      }else if(n===4){
+        // Clothes on two rails, a mirror and a round stand.
+        room("#9d978c","#6f6a62","#8e8778","#5b5248");dim=.36;
+        for(const[x,y,a,z]of[[70,176,300,1.35],[640,176,320,1.35],[380,160,250,.9]]){B("#c5c4be",x,y,a,4);for(let u=x+8;u<x+a-20;u+=19*z+r()*7){const q=["#3f5266","#8b5b4a","#b9b2a0","#5e6b54","#a0843f","#2f3236","#c9c4ba"][Math.floor(r()*7)],l=(84+r()*34)*z;P(q,[u,y+6],[u+15*z,y+6],[u+19*z,y+18],[u+17*z,y+l],[u-2*z,y+l],[u-4*z,y+18]);}}
+        B("#4c4032",474,250,76,150);B("#aab5b4",481,257,62,136);
+      }else{
+        // Shut for the day: a slatted roller door, half in shade.
+        B("#7d827e",0,0,w,h);for(let y=0;y<h;y+=13){B("#949a95",0,y,w,7);B("#5c615e",0,y+10,w,3);}dim=.22;
+      }
+      if(n<5)c.fillStyle="rgba(16,22,21,"+(on?dim*.15:dim)+")",c.fillRect(0,0,w,h);
+      // Glass: posters without words (dishes on the restaurant's), clear strips in one doorway.
+      if(n===0)for(const[x,y]of[[30,196],[884,190],[806,206]]){B("#8d2b22",x,y,104,150);for(let i=0;i<4;i++){const u=x+28+(i%2)*48,z=y+34+(i>>1)*54;O("#f3ead6",u,z,20,18);O(["#b5672c","#7f9a4e","#c23f2a","#d9a441"][i],u,z,13,11);}B("#f0d79a",x+12,y+126,80,8);}
+      else if(n<5)for(const[x,a,b,q]of[[34,84,118,"#d9d6ca"],[846,96,130,["","#c9d2cd","#dcc59a","#c6d6c4","#d3cfc6"][n]]].slice(n%2)){B(q,x,186,a,b);B("rgba(70,78,74,.5)",x+10,198,a-20,b*.55);}
+      if(n===3){c.fillStyle="rgba(214,226,222,.2)";for(let x=430;x<580;x+=18)c.fillRect(x,64,13,h-70);}
+      B("#21423c",0,0,w,16);B("#21423c",0,h-30,w,30);B("#21423c",0,58,w,12);for(const x of n===5?[0,w-18]:[0,204,414,586,794,w-18])B("#21423c",x,0,18,h);for(const x of n===5?[3]:[3,207,417,589,797])B("#335a52",x,0,4,h);if(n<5)B("#c9cbc6",566,190,6,90);
     });
-    const q=new T.MeshStandardMaterial({map:paint(false),roughness:.25,emissive:"#fff",emissiveMap:paint(true),emissiveIntensity:.10});k.lit.push([q,.85,.10]);return q;
-  },shops=[0,1,2,3,4].map(front);
+    const q=new T.MeshStandardMaterial({map:paint(false),roughness:.25,emissive:"#fff",emissiveMap:paint(true),emissiveIntensity:n?.10:.16});k.lit.push([q,n===5?.05:.85,n?.10:.16]);return q;
+  },shops=[0,1,2,3,4,5].map(front),order={"1,-1":[0,1,2],"1,1":[3,4,5],"-1,-1":[4,2,1],"-1,1":[5,1,3]};
   for(const s of[-1,1]){
     const U=x=>s*x,z0=-56.7,z1=-39.3,fy=Y(7);
     const well=S.well,plate=(mm,a,b,y0,y1,c,d)=>{
@@ -147,7 +180,7 @@ window.centralFerryPavilion=k=>{
       for(let x=19.8;x<37;x+=3.1){post(p,m.frame,U(x),ze+g*2.1,Y(9.2),Y(9.7),.012,rod);put(p,new T.CylinderGeometry(.45,1,1,12),m.frame,U(x),Y(9.1),ze+g*2.1,.17,.2,.17);put(p,new T.SphereGeometry(1,10,6),m.lamp,U(x),Y(8.99),ze+g*2.1,.1,.09,.1);}
       for(let x=21.4;x<36;x+=5.8)seat(U(x),fy,ze+g*.62,g>0?0:PI);
       // Three shops between posts clad in timber laths, each front painted with what stands behind its glass.
-      [[18.62,24.05],[25.15,30.05],[31.15,36.48]].forEach(([a,b],i)=>{const o=new T.Mesh(k.panel,shops[(i+(g>0?1:0)+(s>0?0:2))%shops.length]);o.scale.set(b-a,2.28,1);o.position.set(U((a+b)/2),Y(8.15),ze+g*3.70);if(g>0)o.rotation.y=PI;p.add(o);});
+      [[18.62,24.05],[25.15,30.05],[31.15,36.48]].forEach(([a,b],i)=>{const o=new T.Mesh(k.panel,shops[order[s+","+g][i]]);o.scale.set(b-a,2.28,1);o.position.set(U((a+b)/2),Y(8.15),ze+g*3.70);if(g>0)o.rotation.y=PI;p.add(o);});
       for(const y of[7.05,9.3])span(p,m.frame,U(18.6),U(36.5),Y(y)-.06,Y(y)+.06,ze+g*3.72,ze+g*3.8);
     }
     for(const x of[18.55,36.55])span(p,m.white,U(x-.12),U(x+.12),fy,Y(9.9),-53,-43);
@@ -161,6 +194,11 @@ window.centralFerryPavilion=k=>{
       for(const e of[-.8,.8])beam(p,m.white,v(U(fan(i+e*.5,.05)),Y(9.82),-41),v(U(fan(i+e*.5,.95)),Y(9.82),-55),.03,.03,rod);}
     for(const x of[-5.4,5.4])for(const z of[-45,-51]){post(p,m.frame,U(cx+x*.5),z,Y(9.2),Y(9.9),.012,rod);put(p,new T.CylinderGeometry(.45,1,1,12),m.frame,U(cx+x*.5),Y(9.12),z,.13,.16,.13);put(p,new T.SphereGeometry(1,10,6),k.tube,U(cx+x*.5),Y(9.03),z,.075,.07,.075);}
     for(const x of s>0?[38.5,59.6]:[38.5])for(const z of[-53,-43])k.column(p,U(x),z,fy,Y(9.9),{r:.34,foot:0,ring:Y(9.3)});
+  }
+  // A menu on an easel and a few cartons at the restaurant's door (March 2026).
+  {
+    const fy=Y(7),z=-42.35;for(const e of[-.24,.24]){beam(p,m.timber,v(22.9+e,fy,z+.24),v(22.9+e*.7,fy+1.35,z),.035,.03);}beam(p,m.timber,v(22.9,fy,z-.25),v(22.9,fy+1.2,z),.03,.03);box(p,m.charcoal,22.9,fy+.92,z+.05,.56,.74,.03);box(p,m.slab,22.9,fy+.92,z+.07,.46,.62,.02);
+    for(const[x,y,w]of[[19.1,.19,.52],[19.15,.55,.46],[19.75,.17,.44]])box(p,m.timber,x,fy+y,z-.05,w,.34,.38);
   }
   // Ground floor of the wings: stepped stone feet to the columns, framed blank boards and steel doors on the white block.
   for(const s of[-1,1]){

@@ -31,33 +31,50 @@ window.centralFerryWaterfront=k=>{
   // Railings with gaps at the crossings, on the street side of the pavement.
   for(const[a,b]of[[-62,-44],[-38,-21],[21,38],[44,62]])r.rail([[a,-63.15],[b,-63.15]],{y:F});
   r.line([[-64,-62.7],[64,-62.7]],{y:F-.018,color:"yellow",width:.12});
-  // Man Kwong Street: pale concrete lanes with expansion joints (2023 to 2025). In the single model the street, the
-  // plazas at both ends and the quay run on past the edges and fade out, so the model has no cliff around it.
+  // Man Kwong Street: worn concrete lanes with joints, patches, oil down the middle of each lane (2008, 2023 to 2025).
   const ROAD=`vec2 p=hkPos.xz;float a=hsValue(p*vec2(.16,.7)),b=hsValue(p*vec2(1.3,5.)),fl=max(length(fwidth(p))*.7,1e-4);
-    outgoingLight*=.86+.16*a+.10*(b-.5)+near*.12*(hsValue(p*90.)-.5);
-    vec2 j=vec2((.5-abs(fract(p.x/5.)-.5))*5.,(.5-abs(fract((p.y+64.)/3.75)-.5))*3.75);
+    outgoingLight*=.80+.18*a+.10*(b-.5)+near*.14*(hsValue(p*90.)-.5);
+    float lane=abs(fract((p.y+64.5)/3.4)-.5)*3.4;outgoingLight*=1.-.20*smoothstep(1.0,.2,lane)*(.5+hsValue(p*vec2(.35,.9)));
+    vec2 slab=floor(vec2(p.x/6.,(p.y+64.5)/3.4));float h=hsHash(slab);outgoingLight*=.93+.14*h;outgoingLight*=mix(1.,.72,step(.90,h));
+    vec2 j=vec2((.5-abs(fract(p.x/6.)-.5))*6.,(.5-abs(fract((p.y+64.5)/3.4)-.5))*3.4);
     outgoingLight*=1.-.5*(1.-smoothstep(.012,.02+fl,min(j.x,j.y)))*min(1.,.03/fl);
-    outgoingLight*=1.-.22*smoothstep(.55,.9,hsValue(p*vec2(.21,1.1)+9.))-.12*smoothstep(.7,.9,hsValue(p*2.1));`;
+    outgoingLight*=1.-.16*smoothstep(.6,.9,hsValue(p*2.1));${onMap?"outgoingLight=mix(outgoingLight,vec3(.014,.032,.041),smoothstep(-66.5,-72.6,hkPos.z)*.94);":""}`;
   mat.shade(m.road,"road",ROAD);
   if(!onMap){
-    const FADE="vec2 ef=vec2(max(abs(hkPos.x)-88.,0.)/40.,max(-80.-hkPos.z,0.)/30.);diffuseColor.a*=1.-smoothstep(0.,1.,length(ef));",soft=(color,key,body)=>{const q=new T.MeshStandardMaterial({color,roughness:.95,transparent:true,depthWrite:true});mat.shade(q,key,body,{end:mat.END+FADE,decl:mat.GRID});return q;};
-    const lanes=soft("#99968d","road-open",ROAD),plaza=soft("#855d4b","brick-open",mat.BRICK+"outgoingLight*=mix(vec3(.74,.70,.70),vec3(1.20,1.08,1.),h)*(.90+.20*hsValue(w0*.45));outgoingLight=mix(outgoingLight,vec3(.20,.17,.145)*lum0,(1.-smoothstep(.03,.07+fl,min(e.x,e.y)))*min(1.,.09/fl+.04)*.75);"),wall=soft("#a39d8f","wall-open","outgoingLight*=.78+.24*hsValue(q*vec2(.8,1.3));outgoingLight=mix(outgoingLight,vec3(.07,.068,.048)*lum0,(1.-smoothstep(.45,1.05,hkPos.y))*.8);");
+    // Four lanes, the far kerb and its footway; there and past both ends the ground fades out.
+    const far1=-77.6,soft=(color,key,body,x0,dx,z0,dz)=>{const q=new T.MeshStandardMaterial({color,roughness:.95,transparent:true,depthWrite:true});mat.shade(q,key,body,{end:mat.END+`vec2 ef=vec2(max(abs(hkPos.x)-${x0.toFixed(1)},0.)/${dx.toFixed(1)},max(${z0.toFixed(1)}-hkPos.z,0.)/${dz.toFixed(1)});diffuseColor.a*=1.-smoothstep(0.,1.,length(ef));`,decl:mat.GRID});return q;};
+    // Red paving: bays between dark joints, whole bays relaid in newer or older brick, damp patches (December 2026).
+    const PAVE=mat.BRICK+`outgoingLight*=mix(vec3(.74,.70,.70),vec3(1.16,1.05,.98),h)*(.86+.24*hsValue(w0*.45));outgoingLight=mix(outgoingLight,vec3(.20,.17,.145)*lum0,(1.-smoothstep(.03,.07+fl,min(e.x,e.y)))*min(1.,.09/fl+.04)*.75);
+      vec2 bay=vec2(5.2,4.1);float f0=max(length(fwidth(w0))*.7,1e-4),hb=hsHash(floor(w0/bay)+7.);outgoingLight*=mix(vec3(.88,.90,.92),vec3(1.10,1.02,.96),hb);outgoingLight*=mix(1.,.66,step(.84,hb));
+      vec2 jb=(.5-abs(fract(w0/bay)-.5))*bay;outgoingLight*=1.-.55*(1.-smoothstep(.05,.06+f0,min(jb.x,jb.y)))*min(1.,.10/f0);outgoingLight*=1.-.22*smoothstep(.55,.85,hsValue(w0*vec2(.31,.23)+3.));`;
+    const lanes=soft("#827e74","road-open",ROAD,74,18,-77.5,4),plaza=soft("#855d4b","brick-open",PAVE,69.5,13,-63.9,1),walk=soft("#7e5a4a","brick-far",PAVE,60,18,far1-1.4,3.2),wall=soft("#a39d8f","wall-open","outgoingLight*=.78+.24*hsValue(q*vec2(.8,1.3));outgoingLight=mix(outgoingLight,vec3(.07,.068,.048)*lum0,(1.-smoothstep(.45,1.05,hkPos.y))*.8);",69.5,13,-90,1);
     const ground=(q,w,l,x,y,z)=>{const o=new T.Mesh(new T.PlaneGeometry(w,l,1,1).rotateX(-PI/2),q);o.position.set(x,y,z);o.userData.ground=true;o.renderOrder=-.2;sea.add(o);};
-    ground(lanes,260,48,0,F-.15,-88);
+    ground(lanes,190,far1*-1-64+.1,0,F-.15,(far1-64)/2);ground(walk,170,4.8,0,F-.02,far1-2.4);
     for(const s of[-1,1]){
-      ground(plaza,65.4,25.4,s*97.3,F-.03,-51.3);ground(plaza,59,17.8,s*(s>0?101.1:100.1),d,-29.6);
-      const kerb=new T.Mesh(new T.PlaneGeometry(65.4,.16),wall);kerb.position.set(s*97.3,F-.10,-64.005);kerb.rotation.y=PI;kerb.userData.ground=true;sea.add(kerb);
-      for(const[z,y0,y1]of[[-38.55,d,F-.03],[-20.7,-1.2,d]]){const o=new T.Mesh(new T.PlaneGeometry(z<-30?65.4:59,y1-y0),wall);o.position.set(s*(z<-30?97.3:s>0?101.1:100.1),(y0+y1)/2,z);o.userData.ground=true;sea.add(o);}
+      const w=20,x=64.6+w/2,wq=s>0?12:13,xq=(s>0?71.6:70.6)+wq/2;
+      ground(plaza,w,25.4,s*x,F-.03,-51.3);ground(plaza,wq,17.8,s*xq,d,-29.6);
+      const kerb=new T.Mesh(new T.PlaneGeometry(w,.16),wall);kerb.position.set(s*x,F-.10,-64.005);kerb.rotation.y=PI;kerb.userData.ground=true;sea.add(kerb);
+      for(const[z,y0,y1]of[[-38.55,d,F-.03],[-20.7,-1.2,d]]){const o=new T.Mesh(new T.PlaneGeometry(z<-30?w:wq,y1-y0),wall);o.position.set(s*(z<-30?x:xq),(y0+y1)/2,z);o.userData.ground=true;sea.add(o);}
+      for(const[x1,z1]of[[67.5,-58],[70,-47]])r.cover(s*x1,z1,{y:F-.03});
     }
-    for(const z of[-66.9,-67.1])r.line([[-52,z],[52,z]],{y:F-.15,dash:z<-67?0:1.2,gap:z<-67?0:1.2});
-    r.line([[-68,-71]  ,[68,-71]],{y:F-.15,dash:4,gap:5});r.line([[-64,-63.75],[-20,-63.75]],{y:F-.15,color:"yellow"});r.line([[20,-63.75],[64,-63.75]],{y:F-.15,color:"yellow"});
-    r.line([[-64,-63.95],[-20,-63.95]],{y:F-.15,color:"yellow"});r.line([[20,-63.95],[64,-63.95]],{y:F-.15,color:"yellow"});
-    for(let x=-51.5;x<52;x+=12.9)r.line([[x,-64.1],[x,-66.9]],{y:F-.15});
-    for(const x of[-37,-3,29])r.cover(x,-69,{y:F-.15});
+    span(sea,m.granite,-68,68,F-.17,F-.02,far1-.16,far1);
+    // Kerb-side double yellow lines, a broken white line between every two lanes, solid at the crossing, arrows.
+    const road=F-.15;
+    for(const z of[-64.25,-64.45,far1+.25,far1+.45])for(const[a,b]of z<-70?[[-68,68]]:[[-68,-46],[-18,68]])r.line([[a,z],[b,z]],{y:road,color:"yellow",width:.10});
+    for(const z of[-67.4,-74.2])r.line([[-70,z],[70,z]],{y:road,dash:2,gap:4,width:.12});
+    for(const e of[-.11,.11])r.line([[-70,-70.8+e],[70,-70.8+e]],{y:road,width:.10});
+    r.line([[-47,-66.9],[-17.5,-66.9]],{y:road,color:"yellow",width:.12});
+    for(const[x,z,g]of[[-52,-65.8,1],[14,-65.8,1],[48,-69.1,1],[-8,-69.1,1],[-30,-72.5,-1],[26,-72.5,-1],[-58,-75.9,-1],[4,-75.9,-1]]){r.line([[x-g*1.6,z],[x+g*1.2,z]],{y:road,width:.16});for(const e of[-1,1])r.line([[x+g*1.9,z],[x+g*.9,z+e*.42]],{y:road,width:.18});}
+    for(const[x,z]of[[-37,-69],[-3,-65.9],[29,-72.3],[52,-65.6],[-61,-74.9],[10,-76.4]])r.cover(x,z,{y:road});
+    for(let x=-60;x<61;x+=20)r.grate(x,far1+.6,{y:road});
+    for(const x of[-44,30])r.lamp(x,far1-.8,0,{y:F-.02});
+    // Barrier at the kerb before the east plaza, and the round tree that stands towards the water (December 2026).
+    r.rail([[-65,-63.4],[-77,-63.4]],{y:F-.03});
   }
   // Street trees with flat layers of small leaves, and the bus shelters below them, before the east wing (2023, 2025).
   const street=window.HK_PROPS.garden({group:p,seed:"man-kwong"});
   [[-22.5,8.9,9.2],[-32,9.6,10],[-42,8.6,8.8]].forEach(([x,h,w],i)=>{street.broadleaf(x,F,-61.7,h,{kind:"feather",spread:w,base:.44,seed:i+3});put(p,k.cyl,m.soil,x,F+.01,-61.7,.75,.03,.75);});
+  if(!onMap){street.broadleaf(-68.6,d,-31.6,7.6,{kind:"feather",spread:7,base:.3,seed:9});span(p,m.granite,-69.7,-67.5,d,d+.42,-32.7,-30.5);}
   street.plant("street-trees");
   for(let i=0;i<4;i++){
     const x=-47.2+i*7.4,z=-62.0;

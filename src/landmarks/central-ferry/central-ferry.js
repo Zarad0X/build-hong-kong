@@ -38,11 +38,11 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
   const m={
     cream:std("#d9d0ba",.86),white:std("#eceae2",.84),sage:std("#a2b08d",.84),stone:std("#8f9088",.9),
     gutter:std("#49665a",.6),darkFascia:std("#4a5d55",.62),coping:std("#d6caa6",.86),
-    roof:std("#478a90",.82,two),roofBox:std("#467c82",.7),slab:std("#c6c4ba",.86),
+    roof:std("#478a90",.82,two),roofBox:std("#467c82",.7),slab:std("#c6c4ba",.86),disc:std("#c6c4ba",.88),discWest:std("#eceae2",.86),deck:std(far?"#8b8d85":"#c6c4ba",.88),
     rail:std("#587a80",.55),capital:std("#cfd0ba",.84),frame:std("#2e403b",.55),steel:std("#b9bdbc",.4),greySteel:std("#7c8482",.6),
     fender:std("#26262a",.95),void:std("#1b1f20",1),concrete:std("#a39d8f",.92),
     tile:std("#9f988f",.85),terrace:std("#7d827b",.88),brick:std("#855d4b",.9),granite:std("#b3aca2",.85),
-    asphalt:std("#6b6e6f",.95),road:std("#8f8c84",.95),soil:std("#4d4537",1),
+    asphalt:std("#6b6e6f",.95),road:std(far?"#4b5250":"#827e74",.95),soil:std("#4d4537",1),
     charcoal:std("#3d4246",.8),cobalt:std("#2a76ad",.45),paleBlue:std("#5b9cc8",.4),grey:std("#a9aba8",.86),
     glassPier:std("#2a3a3d",.2,two),glassMuseum:std("#25404e",.18,two),glassBox:std("#5d7672",.2,two),
     glassClerestory:std("#649f97",.3,two),glassWarm:std("#4d5a58",.3),
@@ -195,7 +195,9 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
       if(x>slot.u1)for(const s of[-1,1])for(const[a,b]of[[slot.z0,gable-2.4],[gable+2.4,slot.z1]])span(p,mat,X(s*slot.u1),X(s*x),y0,y1,a,b);
     };
     S.floor2=floor2;
-    floor2(m.slab,l2-.3,l2-.02,hw,zs-1.2,end-.5);floor2(m.white,l2-.5,l2-.3,hw-1,zs-1.2,end-1.6);
+    // Pier 7: slabs end behind the columns of the north front, in the shade, so that the front reads as dark openings.
+    const edge=museum?m.slab:m.deck,back=museum?0:.55;
+    floor2(edge,l2-.3,l2-.02,hw,zs-1.2,end-.5);floor2(museum?m.white:m.deck,l2-.5,l2-.3,hw-1,zs-1.2,end-1.6);
     const lip=[[0,l2-.2],[.12,l2-.18],[.12,l2-.1],[.2,l2-.07],[.2,l2+.02],[-.4,l2+.02]];
     if(museum)mould(p,m.sage,lip,rect(X(-hw),X(hw),zs-1.2,end-.5).reverse(),{closed:true,side:1});
     else{
@@ -203,15 +205,15 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
       mould(p,m.sage,lip,[[X(hw),gable+2.4],[X(hw),end-.5],[X(-hw),end-.5],[X(-hw),gable+2.4]],{side:1});
     }
     const hole=museum?null:[2.9,-1.5];
-    const floor3=(mat,y0,y1,x)=>{
-      if(!hole){span(p,mat,X(-x),X(x),y0,y1,zs-1.2,end-.8);return;}
-      span(p,mat,X(-x),X(-hole[0]),y0,y1,zs-1.2,end-.8);span(p,mat,X(hole[0]),X(x),y0,y1,zs-1.2,end-.8);
-      span(p,mat,X(-hole[0]),X(hole[0]),y0,y1,hole[1],end-.8);
+    const floor3=(mat,y0,y1,x,z1)=>{
+      if(!hole){span(p,mat,X(-x),X(x),y0,y1,zs-1.2,z1);return;}
+      span(p,mat,X(-x),X(-hole[0]),y0,y1,zs-1.2,z1);span(p,mat,X(hole[0]),X(x),y0,y1,zs-1.2,z1);
+      span(p,mat,X(-hole[0]),X(hole[0]),y0,y1,hole[1],z1);
     };
     // A thin edge behind the columns; the deeper part of the slab stays in the shade. The museum's dark walls pass in
     // front of its floor.
-    floor3(m.slab,l3-.3,l3,museum?12.1:hw-.55);floor3(m.white,l3-.62,l3-.3,museum?11.9:hw-2);
-    span(p,m.white,X(-hw+.4),X(hw-.4),l4-.35,l4-.02,zs-1.2,end-.6);
+    floor3(edge,l3-(museum?.3:.22),l3,museum?12.1:hw-.55,end-.8-back);floor3(museum?m.white:m.deck,l3-.62,l3-(museum?.3:.22),museum?11.9:hw-2,end-.8-back*4);
+    span(p,museum?m.white:m.deck,X(-hw+.4),X(hw-.4),l4-.35,l4-.02,zs-1.2,end-.6-back);
     // Giant columns stand on the first floor, short ones below it.
     for(const z of S.cols)for(const s of[-1,1]){
       const jamb=Math.abs(z-gable)<3;
@@ -273,8 +275,8 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
         fan.position.set(X(s*(hw+.78)),11.95,gable);fan.rotation.y=s*PI/2;p.add(fan);
         span(p,m.white,x1,X(s*(hw+.78)),9.9,11.55,gable-1.75,gable+1.75);
       }else{
-        const disc=new T.Mesh(new T.CircleGeometry(s>0?.98:1.12,far?14:32),s>0?m.white:m.slab);
-        disc.position.set(X(s*(hw+.79)),13.05,gable);disc.rotation.y=s*PI/2;p.add(disc);
+        const disc=new T.Mesh(new T.CircleGeometry(s>0?.98:1.12,far?14:32),s>0?m.discWest:m.disc);
+        disc.position.set(X(s*(hw+1.03)),13.05,gable);disc.rotation.y=s*PI/2;p.add(disc);
       }
     }
     // Porch over the head of each stair, facing out sideways.
@@ -589,7 +591,7 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
       // The map is flat and lies at the level of the promenade: Man Kwong Street and the plazas at both ends slope down
       // to it, so that no wall stands towards the street.
       // The east corner is drawn in, clear of the plaza of the observation wheel.
-      const top=F-.17,low=d+.02,z0=-64,z1=-74;
+      const top=F-.17,low=d+.02,z0=-64,z1=-73;
       face(p,m.road,[v(-64.6,top,z0),v(64.6,top,z0),v(64.6,low,z1),v(-56,low,z1)],UP);
       for(const[x,x1,xe]of[[-64.6,-67.6,-56],[64.6,72.4,64.6]]){
         const s=Math.sign(x),wide=s*72.4;
@@ -673,7 +675,7 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
     const dark=view==="night";
     night.visible=!onMap&&dark;sea.visible=!onMap;
     hk.strength.value=dark?.16:1;
-    m.dial.emissiveIntensity=dark?.85:0;m.lamp.emissiveIntensity=dark?1.9:.25;
+    m.dial.emissiveIntensity=dark?.42:0;m.lamp.emissiveIntensity=dark?1.9:.25;
     close?.setView(view,dark);
   };
   if(close?.tick)root.userData.tick=close.tick;

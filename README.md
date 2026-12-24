@@ -53,7 +53,7 @@ npm run build    # minified bundle in site/, used for deployment
 | [`studio/`](studio/) | How landmarks are made: the [playbook](studio/PLAYBOOK.md), the [lessons library](studio/EVOLUTION.md), per-landmark working notes, acceptance evidence, and Blender and test scripts. |
 | [`research/`](research/) | [Sources by landmark](research/SOURCES.md) and [measurement notes](research/MODEL-NOTES.md). Links only; no third-party drawings or photographs are stored here. |
 | [`tools/`](tools/) | `new`, `inspect` and `thumb` for working on a landmark, the `studio` lessons command, bundling and publishing. |
-| [`docs/`](docs/) | [Code structure](docs/architecture.md), [per-landmark notes](docs/landmark-notes.md), [wishlist](docs/WISHLIST.md), [publishing](docs/publishing.md). |
+| [`docs/`](docs/) | [Code structure](docs/architecture.md), [per-landmark notes](docs/landmark-notes.md), [realism](docs/realism.md), [wishlist](docs/WISHLIST.md), [publishing](docs/publishing.md). |
 
 Models are procedural: no imported meshes, textures drawn on canvas. The map is [MapLibre GL JS](https://maplibre.org/) with a [Three.js](https://threejs.org/) custom layer.
 

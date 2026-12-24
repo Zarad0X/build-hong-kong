@@ -1,0 +1,67 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "正面與頂層",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%95%A2%E6%89%93%E8%A1%97_Pedder_Street_Pedder_Building_facade_n_China_Building_November_2022_Px3.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "托座與浮雕",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_Central_Pedder_Street_Pedder_Building_windows_lamps_Sept-2012.JPG",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "三拱門廊",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_Central_Pedder_Street_Pedder_Building_Shanghai_Tang_Shop_a.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "側牆與樓層",
+   "url": "https://commons.wikimedia.org/wiki/File:%E7%95%A2%E6%89%93%E8%A1%8C_Pedder_Building_%28Horizontal%29%2C_2019.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "後段側牆",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_88_Des_Voeux_Road_Central_September_2020_SS2_67.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "巷口",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0%E7%AB%99Central_Station_entrance_%E7%95%A2%E6%89%93%E8%A1%97_Pedder_Street_Pedder_House_visitors_Oct-2011.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "古蹟辦",
+   "url": "https://www.amo.gov.hk/en/heritage-trails/cw-trails/central/section-c/c36/index.html",
+   "kind": "page"
+  },
+  {
+   "label": "夜景",
+   "url": "https://commons.wikimedia.org/wiki/File:Pedder_Building_night_view_201612.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "門楣",
+   "url": "https://commons.wikimedia.org/wiki/File:Pedder_entrance.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "室內樓梯",
+   "url": "https://commons.wikimedia.org/wiki/File:Pedder_Building_stairs_2018.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "地塊",
+   "url": "https://www.openstreetmap.org/way/112685823",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [
+  {
+   "url_template": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/{z}/{x}/{y}.png",
+   "zoom": 19
+  }
+ ],
+ "reference_urls": []
+}

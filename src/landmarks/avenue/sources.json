@@ -1,0 +1,48 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "景觀設計及平面",
+   "url": "https://www.fieldoperations.net/project/avenue-of-the-stars",
+   "kind": "page"
+  },
+  {
+   "label": "曲面花架結構",
+   "url": "https://www.eocengineers.com/projects/avenue-of-stars-salisbury-gardens-398/",
+   "kind": "page"
+  },
+  {
+   "label": "海旁小亭",
+   "url": "https://www.e-architect.com/hong-kong/harbour-kiosk-by-the-entrance-to-the-avenue-of-stars-hong-kong",
+   "kind": "page"
+  },
+  {
+   "label": "棧道走線",
+   "url": "https://www.openstreetmap.org/way/667356811",
+   "kind": "page"
+  },
+  {
+   "label": "OpenStreetMap 667673539",
+   "url": "https://www.openstreetmap.org/way/667673539",
+   "kind": "page"
+  },
+  {
+   "label": "OpenStreetMap 1103355691",
+   "url": "https://www.openstreetmap.org/way/1103355691",
+   "kind": "page"
+  }
+ ],
+ "tile_recipes": [
+  {
+   "url_template": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+   "zoom": 19
+  }
+ ],
+ "reference_urls": [
+  "https://www.eocengineers.com/cdn-cgi/image/format%3Davif/wp-content/uploads/2022/09/Avenue-of-Stars_Large_1.jpg",
+  "https://images.squarespace-cdn.com/content/v1/5260d046e4b0c0ba62540470/1548849524157-VLTT6IW5D5JH6EWFSHDR/Trellis.jpg",
+  "https://cdn.i-scmp.com/sites/default/files/styles/1020x680/public/d8/images/methode/2020/03/31/3651fae0-5506-11ea-8948-c9a8d8f9b667_image_hires_060254.jpg?itok=hDdrHeix&v=1585605789",
+  "https://www.ourchinastory.com/images/content/hong-kong/2022/04/%E7%95%B6%E4%BB%A3%E4%B8%AD%E5%9C%8B-%E9%A3%9B%E5%87%A1%E9%A6%99%E6%B8%AF-%E7%95%B6%E5%B9%B4%E4%BB%8A%E6%97%A5%E8%B5%B0%E9%80%B2%E6%98%9F%E5%85%89%E5%A4%A7%E9%81%93%E8%BF%BD%E8%B9%A4%E6%9D%8E%E5%B0%8F%E9%BE%8D%E6%A2%85%E8%89%B7%E8%8A%B36_x1.jpg",
+  "https://lovelifehkg.com/documents/img/2019/01/avenue-of-stars-2019-02.jpg"
+ ]
+}

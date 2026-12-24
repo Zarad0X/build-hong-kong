@@ -1,0 +1,89 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "路政署橋跨、橋塔及雙層橋面資料",
+   "url": "https://www.hyd.gov.hk/tc/information_corner/hyd_factsheets/doc/C_Tsing_Ma_Bridge.pdf",
+   "kind": "pdf"
+  },
+  {
+   "label": "工程團隊的索塔立面與橋面剖面",
+   "url": "https://www.wcu.edu/pmi/1997/97CO02.PDF#page=3",
+   "kind": "pdf"
+  },
+  {
+   "label": "橋樑設計顧問日夜實景照片",
+   "url": "https://yee.co.uk/tsing-ma-bridge-hong-kong/",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "地政總署地形及航拍",
+   "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+   "kind": "map"
+  },
+  {
+   "label": "地政總署五米數碼地面模型",
+   "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/landsd_rcd_1638158088368_93806",
+   "kind": "map"
+  },
+  {
+   "label": "地政總署地形圖",
+   "url": "https://static.csdi.gov.hk/csdi-webpage/apidoc/TopographicMapAPI",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "measurement_notes_heading": "青馬大橋核對資料",
+ "reference_urls": [
+  "https://const-infobank.org/wp-content/uploads/2016/12/Airport-Core-Project-in-1990s.pdf",
+  "https://onlinepubs.trb.org/Onlinepubs/conf/1995/cp7/cp7v1-029.pdf",
+  "https://paperzz.com/doc/8030206/modal-analysis-of-tower-cable-system-of-tsing-ma-long",
+  "https://www.e-periodica.ch/cntmng?pid=bse-re-003%3A1991%3A64%3A%3A104",
+  "https://www.ieindia.org/webui/ajax/Downloads/WebUI_PDF/Publication/Dr_AN_Khosla_Memorial_Lecture.pdf?v.20210203.1=",
+  "https://thebridgeeng.com/learn/tsing-ma-bridge-construction-record",
+  "https://www.hyd.gov.hk/en/information_corner/hyd_factsheets/doc/e_Tsing_Ma_Bridge.pdf",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-025-00936-8/MediaObjects/13349_2025_936_Fig1_HTML.png",
+  "https://media.springernature.com/w72/springer-static/cover-hires/journal/13349?as=webp",
+  "https://media.springernature.com/w215h120/springer-static/image/art%3A10.1007%2Fs13349-018-0279-2/MediaObjects/13349_2018_279_Fig1_HTML.gif",
+  "https://media.springernature.com/w215h120/springer-static/image/art%3A10.1007%2Fs00190-024-01913-7/MediaObjects/190_2024_1913_Fig1_HTML.png",
+  "https://media.springernature.com/w215h120/springer-static/image/art%3Aplaceholder%2Fimages/placeholder-figure-springernature.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig1_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig2_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig3_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig4_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig5_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig6_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig7_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig8_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig9_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig10_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig11_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig12_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig13_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig14_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig15_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig16_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig17_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig18_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig19_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig20_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig21_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig22_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig23_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig24_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig25_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig26_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig27_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig28_HTML.png",
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs13349-024-00842-5/MediaObjects/13349_2024_842_Fig29_HTML.png",
+  "https://link.springer.com/article/10.1007/s13349-024-00842-5",
+  "https://www.wcu.edu/pmi/1997/97CO02.PDF",
+  "https://upload.wikimedia.org/wikipedia/commons/0/0a/Tsing_Ma_Bridge-2.JPG",
+  "https://upload.wikimedia.org/wikipedia/commons/b/b1/Tsing_Ma_Bridge.JPG",
+  "https://www.checkerboardhill.com/2017/03/driving-through-tsing-ma-bridge-lantau-link-lower-deck/",
+  "https://cdn3.am730.com.hk/s3fs-public/styles/article_image/public/news_image/1544134351_UR.jpg",
+  "https://yee.co.uk/app/uploads/Tsing-Ma-night1.jpg",
+  "https://yee.co.uk/app/uploads/tsing-ma-tsing-Yi.jpg",
+  "https://yee.co.uk/app/uploads/Tsing-Ma-HK-2.jpg"
+ ]
+}

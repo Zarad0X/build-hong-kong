@@ -1,0 +1,91 @@
+{
+ "status": "draft",
+ "sources": [
+  {
+   "label": "古諮會歷史建築簡要（第 320 項）",
+   "url": "https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/320_Appraisal_En.pdf",
+   "kind": "pdf"
+  },
+  {
+   "label": "油蔴地警署光影之旅官方頁",
+   "url": "https://fpf.ccidahk.gov.hk/tc/ymtps/ymtps.html",
+   "kind": "page"
+  },
+  {
+   "label": "轉角正門實景（2023）",
+   "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Old_Yau_Ma_Tei_Police_Station.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "轉角與兩翼立面（2022）",
+   "url": "https://commons.wikimedia.org/wiki/File:Old_Yau_Ma_Tei_Police_Station_in_April_2022.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "正門半圓門廊近照（2026）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_30.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "眾坊街立面與新翼（2026）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_44.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "廣東道南端與騎樓（2018）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_facade_December_2018_SSG_03.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "轉角三連拱與圓柱（2018）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_facade_December_2018_SSG_02.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "廣東道騎樓通廊（2018）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_corridor_December_2018_SSG_01.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "眾坊街騎樓拱門（2010）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yaumatei_Police_Station_05_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_Perspective_view_corridor.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "拱廊圓拱門與鐵閘（2018）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_corridor_December_2018_SSG_05_door.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "香港警察徽章與門牌（2018）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_01.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "地政總署數碼正射影像",
+   "url": "https://portal.csdi.gov.hk/",
+   "kind": "map"
+  },
+  {
+   "label": "大院地圖輪廓",
+   "url": "https://www.openstreetmap.org/way/160323966",
+   "kind": "map"
+  },
+  {
+   "label": "舊翼主樓輪廓",
+   "url": "https://www.openstreetmap.org/way/160323973",
+   "kind": "map"
+  },
+  {
+   "label": "新翼大樓輪廓",
+   "url": "https://www.openstreetmap.org/way/160323971",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": [
+  "https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Reporting_Centre.jpg",
+  "https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_sign_December_2018_SSG_02.jpg",
+  "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_40.jpg"
+ ]
+}

@@ -99,6 +99,8 @@ window.theMurrayMaterials = C => {
         k*=1.-.08*smoothstep(.55,.92,mV(vec2(run*3.1,p.y*.35)));
         k*=1.-.14*smoothstep(.55,0.,p.y-(${base.toFixed(2)}))*(.4+.7*mV(w*3.));
       }else k*=.93+.05*mV(w*4.);
+      // Walls behind the court arches sit in shade; the flat map casts none, so it is painted, stronger from afar.
+      if(p.y>3.9&&p.z>0.&&p.z<11.7&&abs(p.x)<23.7)k*=mix(.84,.36,smoothstep(.008,.045,fw))*(1.-.25*smoothstep(8.,14.,p.y));
       k*=mUnder(p);outgoingLight=diffuseColor.rgb*lum*k${warm ? "*vec3(1.02,1.,.965)" : ""};`, {}, NOISE + "uniform mat4 hkLocal;");
     return s;
   };

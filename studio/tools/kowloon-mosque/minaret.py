@@ -9,20 +9,20 @@ from shapes import start, plate, lathe, box, finish
 
 bm = start()
 SEG = 40
-# Shaft, flare in three shallow rings, balcony slab.
-lathe(bm, [(0.80, -0.05), (0.80, 7.78), (0.83, 7.80), (0.83, 7.90), (0.88, 7.93), (0.98, 8.06), (1.10, 8.27), (1.22, 8.52), (1.29, 8.62), (1.32, 8.68), (1.32, 8.98), (1.27, 9.02), (0.0, 9.03)], SEG)
+# Shaft, thin ring, hollow curve out to a shallow bowl with a thin rim.
+lathe(bm, [(0.80, -0.05), (0.80, 7.92), (0.835, 7.94), (0.835, 8.01), (0.805, 8.03), (0.82, 8.16), (0.87, 8.30), (0.96, 8.43), (1.08, 8.53), (1.22, 8.60), (1.32, 8.63), (1.36, 8.66), (1.37, 8.72), (1.37, 8.88), (1.34, 8.94), (1.27, 8.95), (1.24, 9.02), (0.0, 9.03)], SEG)
 # Lantern: four walls with pointed openings.
 w, z0, z1 = 0.66, 9.02, 10.42
-o = [(0.40, 0.22), (0.40, 0.70), (0.37, 0.74), (0.385, 0.80)]
+o = [(0.44, 0.10), (0.44, 0.72), (0.41, 0.76), (0.425, 0.82)]
 for i in range(1, 8):
     t = i / 7
-    o.append((0.385 * (1 - t) ** 0.62, 0.80 + 0.40 * math.sin(t * math.pi / 2) ** 0.95))
+    o.append((0.425 * (1 - t) ** 0.62, 0.82 + 0.46 * math.sin(t * math.pi / 2) ** 0.95))
 hole = o + [(-x, z) for x, z in reversed(o[:-1])]
 from mathutils import Matrix
 for k in range(4):
     before = set(bm.verts)
     wall = [(-w, 0.0), (w, 0.0), (w, z1 - z0), (-w, z1 - z0)]
-    plate(bm, [wall, hole[::-1]], -w, -w + 0.15)
+    plate(bm, [wall, hole[::-1]], -w, -w + 0.12)
     turn = Matrix.Rotation(k * math.pi / 2, 4, "Z")
     for v in set(bm.verts) - before:
         v.co = turn @ (v.co + __import__("mathutils").Vector((0, 0, z0)))
@@ -34,10 +34,11 @@ def square(rows):
         for s in range(4):
             bm.faces.new((a[s], a[(s + 1) % 4], b[(s + 1) % 4], b[s]))
     bm.faces.new(rings[-1])
-square([(0.70, z1 - 0.02), (0.72, z1 + 0.06), (0.94, z1 + 0.17), (0.94, z1 + 0.27), (0.62, z1 + 0.31)])
-# Neck, dome, little knob.
-t0 = z1 + 0.30
-lathe(bm, [(0.50, t0), (0.50, t0 + 0.10), (0.55, t0 + 0.13), (0.565, t0 + 0.27), (0.55, t0 + 0.42), (0.49, t0 + 0.58), (0.39, t0 + 0.71), (0.26, t0 + 0.80), (0.12, t0 + 0.855), (0.05, t0 + 0.875), (0.055, t0 + 0.92), (0.03, t0 + 0.965), (0.0, t0 + 0.98)], 28)
+square([(0.70, z1 - 0.02), (0.74, z1 + 0.05), (0.95, z1 + 0.14), (0.99, z1 + 0.15), (0.99, z1 + 0.24), (0.965, z1 + 0.25), (0.965, z1 + 0.34), (0.60, z1 + 0.40)])
+# Two thirds of a ball on a low ring.
+t0 = z1 + 0.38
+ball = [(0.60 * math.cos(math.radians(a)), t0 + 0.32 + 0.60 * math.sin(math.radians(a))) for a in range(-22, 90, 8)]
+lathe(bm, [(0.52, t0), (0.52, t0 + 0.07)] + ball + [(0.0, t0 + 0.92)], 28)
 # Curved parapet ends, one along each front, in the plane of the parapet (outer face 0.75 m out from the axis).
 c = [(-2.90, 1.17), (-2.45, 1.16), (-2.05, 1.19), (-1.70, 1.30), (-1.38, 1.50), (-1.13, 1.78), (-0.95, 2.12), (-0.84, 2.50), (-0.78, 2.90), (-0.60, 2.96), (-0.60, -0.05), (-2.90, -0.05)]
 for k in (0, 1):

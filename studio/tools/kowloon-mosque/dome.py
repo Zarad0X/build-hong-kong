@@ -1,12 +1,13 @@
-# Dome of the roof pavilion. Origin at y = 19.30. Profile measured on the aerial views of 2003 and the street views of
-# 2006 and 2026: a drum of 1.9 m whose wall already leans out, a seam, the widest place 3.6 m up, a soft point at 10.58 m.
+# Dome of the roof pavilion. Origin at y = 19.30. Outline fitted to 48 points on its edge in three photographs, with their
+# solved cameras: the street view of December 2006 and both aerial views of February 2003 (left over: 0.1 m). A drum of
+# 1.9 m, a seam, full shoulders, widest 4 m up, round until the last tenth, a small soft point at 10.36 m.
 import sys, math; sys.dont_write_bytecode = True
 from pathlib import Path
 import bpy
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from shapes import start, lathe, finish
 
-keys = [(1.94, 4.80), (2.7, 4.99), (3.6, 5.08), (4.5, 5.04), (5.4, 4.87), (6.3, 4.54), (7.2, 4.04), (8.0, 3.42), (8.7, 2.75), (9.3, 2.05), (9.8, 1.36), (10.2, 0.74), (10.45, 0.29), (10.58, 0.0)]
+keys = [(1.94, 4.95), (2.4, 5.12), (3.0, 5.26), (4.0, 5.35), (5.1, 5.28), (6.1, 5.00), (7.1, 4.50), (8.1, 3.69), (8.9, 2.72), (9.5, 1.78), (9.9, 1.05), (10.15, 0.53), (10.30, 0.18), (10.36, 0.0)]
 
 
 def radius(z):
@@ -21,11 +22,11 @@ def radius(z):
 
 
 bm = start()
-prof = [(4.70, 0.0), (4.72, 0.9), (4.75, 1.86), (4.72, 1.88), (4.72, 1.92)]
+prof = [(4.86, 0.0), (4.88, 0.9), (4.92, 1.86), (4.88, 1.88), (4.88, 1.92)]
 n = 38
 for i in range(n + 1):
     t = i / n
-    z = 1.94 + (10.58 - 1.94) * (1 - (1 - t) ** 1.25)
+    z = 1.94 + (10.36 - 1.94) * (1 - (1 - t) ** 1.25)
     prof.append((max(radius(z), 0.004), z))
 lathe(bm, prof, 72)
 finish(bm, "kowloonMosqueDome", "dome", "Kowloon Mosque, dome and drum of the roof pavilion.", 40)

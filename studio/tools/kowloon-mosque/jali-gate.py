@@ -1,6 +1,6 @@
 # One leaf of the gate on Nathan Road, used for the fence panels too. Seen from near on the photographs of October 2019
 # and June 2026: stainless frame, seven bars that cross a rail and then bend into a net of pointed arches, a wide arch over
-# them, scrolls in the corners, spikes and balls on the top rail. 1.28 m wide, 2.20 m high without the spikes.
+# them, scrolls in the corners, nine spear points close together on the top rail. 1.28 m wide, 2.20 m high without the spikes.
 import sys, math; sys.dont_write_bytecode = True
 from pathlib import Path
 import bpy
@@ -19,7 +19,8 @@ S, R = 1.42, 0.61
 
 def big(t):
     """t 0 at the spring, 1 at the point; right half."""
-    return 0.585 * (1 - t) ** 0.70, S + R * math.sin(t * math.pi / 2) ** 1.05
+    # Round shoulder, then nearly straight to a clear point.
+    return 0.585 * (1 - t * t), S + 2 * t * (1 - t) * 0.36 + t * t * R
 
 
 right = [big(i / 9) for i in range(10)]
@@ -61,12 +62,8 @@ for s in (-1, 1):
         bar(bm, pts, 0.011, 0.012)
 
 
-def top(x, spike):
-    prof = [(0.018, 0), (0.030, 0.015), (0.036, 0.042), (0.030, 0.07), (0.010, 0.082)]
-    if spike:
-        prof += [(0.024, 0.098), (0.027, 0.118), (0.020, 0.138), (0.013, 0.146), (0.022, 0.152), (0.012, 0.205), (0.0, 0.262)]
-    else:
-        prof += [(0.0, 0.086)]
+def top(x):
+    prof = [(0.020, 0), (0.034, 0.018), (0.037, 0.040), (0.028, 0.064), (0.012, 0.074), (0.026, 0.086), (0.030, 0.100), (0.020, 0.116), (0.012, 0.124), (0.027, 0.132), (0.015, 0.205), (0.0, 0.285)]
     before = set(bm.verts)
     lathe(bm, prof, 8)
     for v in set(bm.verts) - before:
@@ -75,5 +72,5 @@ def top(x, spike):
 
 
 for i in range(9):
-    top(-0.56 + 1.12 * i / 8, i in (0, 1, 4, 7, 8))
+    top(-0.56 + 1.12 * i / 8)
 finish(bm, "kowloonMosqueGateArch", "jali-gate", "Kowloon Mosque, one stainless leaf of the gate and fence on Nathan Road.", 36)

@@ -36,7 +36,7 @@ window.kowloonMosqueBuilding=L=>{
     for(let i=0;i<L.N;i++){
       const u=(i-(L.N-1)/2)*L.PITCH;
       place(body,m.arch,arch,k,u,Y.sill,H-.35);
-      place(body,m.jali,sheet,k,u,Y.sill+1.95,H-.335,1.84,3.9);
+      place(body,m.jali,sheet,k,u,Y.sill+2.215,H-.335,1.96,4.43);
     }
     for(const s of[-1,1]){
       const a=s<0?-H:span,b=s<0?-span:H;wall(body,m.marble,k,a,b,Y.sill,top,H);
@@ -83,7 +83,7 @@ window.kowloonMosqueBuilding=L=>{
       place(roof,m.arch,arch,k,u,sill,P-.35,PS,PH,1);
       // One arch of the middle group on the north side is an open doorway.
       if(k===1&&c===0&&i===0){block(roof,m.door,k,u-.76,u+.76,Y.terrace+.02,sill+2.95,P-.9,P-.88);continue;}
-      place(roof,m.jali,sheet,k,u,sill+1.53,P-.335,1.63,3.06);}
+      place(roof,m.jali,sheet,k,u,sill+1.74,P-.335,1.74,3.48);}
     for(const[a,b]of[[-P,-6.35-grp],[-6.35+grp,-grp],[grp,6.35-grp],[6.35+grp,P]]){
       wall(roof,m.marble,k,a,b,sill,ptop,P);
       for(const[e,s]of[[a,-1],[b,1]])if(Math.abs(e)<P)quad(roof,m.marble,...(s<0?[at(k,e,sill,P-.36),at(k,e,sill,P),at(k,e,ptop,P),at(k,e,ptop,P-.36)].reverse():[at(k,e,sill,P-.36),at(k,e,sill,P),at(k,e,ptop,P),at(k,e,ptop,P-.36)].reverse()));
@@ -108,12 +108,12 @@ window.kowloonMosqueBuilding=L=>{
   quad(roof,felt,[-9.8,19.32,9.8],[9.8,19.32,9.8],[9.8,19.32,-9.8],[-9.8,19.32,-9.8]);
   const dome=new T.Mesh(window.kowloonMosqueDome(T),m.dome);dome.position.set(0,19.3,0);roof.add(dome);
 
-  // ---- Folding awnings on the south terrace, seen above the parapet in 2026: pale canvas on thin steel frames.
-  const canvas=L.std(0x9d9b94,.9,.0,{side:T.DoubleSide});L.shade(canvas,"canvas",L.HOLD+`outgoingLight*=.84+.2*hsValue(vec2(hkPos.z*3.,hkPos.x*.8));if(kmNight>.5)outgoingLight+=diffuseColor.rgb*.07;`);
+  // ---- Folding awnings on the south terrace, seen above the parapet in 2023 and 2026: worn sheets, uneven, on dark iron frames.
+  const canvas=L.std(0x85817a,.9,.0,{side:T.DoubleSide});L.shade(canvas,"canvas",L.HOLD+`vec2 q=hkPos.xz;float a=hsValue(q*vec2(.9,1.4)),b=hsValue(q*vec2(5.,3.));outgoingLight*=(.52+.6*a)*(.85+.3*b);outgoingLight*=1.-.35*smoothstep(.62,.72,a*.5+b*.5);if(kmNight>.5)outgoingLight+=diffuseColor.rgb*.07;`);
   for(let i=0;i<5;i++){const z=-10.6+i*4.55,x0=-16.55,x1=-14.5,y=16.95;
-    quad(roof,canvas,[x0,y-.42,z+2.05],[x1,y,z+2.05],[x1,y,z-2.05],[x0,y-.42,z-2.05]);
-    for(const s of[-2,2]){for(const[x,yy]of[[x0,y-.44],[x1,y-.02]])kit.beam(roof,m.galv,[x,Y.terrace,z+s],[x,yy,z+s],.045);kit.beam(roof,m.galv,[x0-.1,y-.46,z+s],[x1+.1,y-.01,z+s],.04);}
-    for(const[x,yy]of[[x0,y-.45],[x1,y-.03]])kit.beam(roof,m.galv,[x,yy,z-2.05],[x,yy,z+2.05],.04);}
+    {const n=5,q=[],w=(a,b)=>y-.42*(1-a)-.16*Math.sin(b*pi)*(.5+.5*Math.sin(i*2.1+a*3))+.10*Math.sin(i*5.3+b*9+a*4)-.18*(i%2)*b*(1-a);for(let j=0;j<n;j++)for(let l=0;l<3;l++){const p=(a,b)=>[x0+(x1-x0)*a+(a?0:.12*Math.sin(i*3+b*11)),w(a,b),z+2.05-4.1*b+(b===1?.25*Math.sin(i*4.7+a*8):0)];q.push([p(l/3,j/n),p((l+1)/3,j/n),p((l+1)/3,(j+1)/n),p(l/3,(j+1)/n)]);}for(const f of q)quad(roof,canvas,...f);}
+    for(const s of[-2,2]){for(const[x,yy]of[[x0,y-.44],[x1,y-.02]])kit.beam(roof,m.iron,[x,Y.terrace,z+s],[x,yy,z+s],.045);kit.beam(roof,m.iron,[x0-.1,y-.46,z+s],[x1+.1,y-.01,z+s],.04);}
+    for(const[x,yy]of[[x0,y-.45],[x1,y-.03]])kit.beam(roof,m.iron,[x,yy,z-2.05],[x,yy,z+2.05],.04);}
 
   // ---- North side: silver louvres low on the eastern end, and what hangs on the wall.
   block(body,m.iron,1,-14.7,-9.0,5.70,8.38,H,H+.18);
@@ -128,12 +128,13 @@ window.kowloonMosqueBuilding=L=>{
     const ac=m.white;for(const[z,w,h]of[[15.6,1.0,.95],[14.2,.95,.85],[12.6,1.1,.95],[11.0,.95,.85]]){const x=x0+.85;kit.box(body,ac,x,y1+.10+h/2,z,.42,h,w);kit.tube(body,m.iron,x-.215,y1+.12+h/2,z-.1,.30,.02,.30,20);kit.emit(body,m.iron,L.disc??=new T.CylinderGeometry(1,1,1,24).rotateZ(pi/2),x-.215,y1+.12+h/2,z-.12,.02,.33,.33);for(let j=0;j<4;j++)kit.box(body,m.louvre,x-.235,y1+.12+h/2+(j-1.5)*.16,z-.12,.012,.018,.66);}
     // Below it: the glazed side door, green canopy, wall.
     kit.box(body,m.wall,(x0+x1)/2+.15,2.45,(z0+z1)/2,x1-x0-.3,4.8,z1-z0-.3);
-    const pane=L.std(0x4e6f6b,.25,.1);L.shade(pane,"shopgreen",`vec3 n=kmN,ray=hsRay();outgoingLight=vec3(.055,.095,.09)+hsSoft(hkPos,reflect(ray,n),.05)*(.10+.5*pow(1.-abs(dot(n,ray)),4.))*hkStrength*(1.-.8*kmNight)+vec3(.35,.42,.36)*kmNight;`);L.green=pane;
+    const pane=L.std(0x4e6f6b,.25,.1);L.shade(pane,"shopgreen",`vec3 n=kmN,ray=hsRay();outgoingLight=mix(vec3(.030,.050,.047),vec3(.10,.145,.13),smoothstep(2.3,4.6,hkPos.y)*(.6+.4*step(.5,fract(hkPos.x*1.3+hkPos.z*1.3))))+hsStreet(hkPos,reflect(ray,n))*(.16+.6*pow(1.-abs(dot(n,ray)),4.))*hkStrength*(1.-.8*kmNight)+vec3(.35,.42,.36)*kmNight;`);L.green=pane;
     kit.box(body,pane,(x0+x1)/2,3.55,z1-.12,1.5,2.3,.05);for(const s of[-.78,0,.78])kit.box(body,m.louvre,(x0+x1)/2+s,3.55,z1-.09,.06,2.36,.06);kit.box(body,m.louvre,(x0+x1)/2,4.72,z1-.09,1.62,.06,.06);
     const awn=L.std(0x2d5a4a,.85,0,{side:T.DoubleSide});L.shade(awn,"greenawn",`outgoingLight*=.8+.3*hsValue(hkPos.xz*4.);`);quad(body,awn,[x0-.1,4.55,z1+.9],[x1,4.55,z1+.9],[x1,4.85,z1],[x0-.1,4.85,z1]);
   }
   // Two service blocks to the south (OSM ways 724436709 and 724436710): board-marked painted concrete, a band of upright fins
   // under the roof, one tall opening on the street side of the higher one.
+  L.pit=L.std(0x55504a,.9);L.shade(L.pit,"pit",`vec3 n=kmN;vec2 q=kmFace(hkPos,n);float pipe=smoothstep(.40,.46,abs(fract(q.x/1.7)-.5));outgoingLight=diffuseColor.rgb*(.16+.30*hsValue(vec2(q.x*.8,q.y*.6))+.22*pipe)*(1.-.4*kmNight);`);
   const vent=(x0,x1,z0,z1,h,band,fins)=>{
     const g=body,b0=h-band-.75,b1=h-.75,i=.32,w=.42,hr=h-.40,cx=(x0+x1)/2,cz=(z0+z1)/2;
     kit.box(g,m.concrete,cx,b0/2,cz,x1-x0,b0,z1-z0);kit.box(g,m.concrete,cx,(b1+hr)/2,cz,x1-x0,hr-b1,z1-z0);
@@ -141,11 +142,11 @@ window.kowloonMosqueBuilding=L=>{
     for(const s of[-1,1]){kit.box(g,m.concrete,cx,(hr+h)/2,cz+s*((z1-z0-w)/2),x1-x0,h-hr,w);kit.box(g,m.concrete,cx+s*((x1-x0-w)/2),(hr+h)/2,cz,w,h-hr,z1-z0-2*w);}
     quad(g,m.flat,[x0+w,hr+.01,z1-w],[x1-w,hr+.01,z1-w],[x1-w,hr+.01,z0+w],[x0+w,hr+.01,z0+w]);
     for(const x of[x0+i/2,x1-i/2])for(const z of[z0+i/2,z1-i/2])kit.box(g,m.concrete,x,(b0+b1)/2,z,i,b1-b0,i);
-    kit.box(g,m.dark,(x0+x1)/2,(b0+b1)/2,(z0+z1)/2,x1-x0-.9,b1-b0,z1-z0-.9);
-    for(const[a,b,z]of[[x0+i,x1-i,z1],[x0+i,x1-i,z0]])for(let j=0;j<=fins;j++){const x=a+(b-a)*j/fins;kit.box(g,j%fins?m.fin:m.concrete,x,(b0+b1)/2,z-(z===z1?.24:-.24),.07,b1-b0,.44);}
-    for(const x of[x0,x1]){const n=Math.round((z1-z0)/.75);for(let j=0;j<=n;j++)kit.box(g,m.fin,x+(x===x0?.24:-.24),(b0+b1)/2,z0+i+(z1-z0-2*i)*j/n,.44,b1-b0,.07);}
+    kit.box(g,L.pit,(x0+x1)/2,(b0+b1)/2,(z0+z1)/2,x1-x0-1.5,b1-b0,z1-z0-1.5);
+    for(const[a,b,z]of[[x0+i,x1-i,z1],[x0+i,x1-i,z0]])for(let j=0;j<=fins;j++){const x=a+(b-a)*j/fins;kit.box(g,j%fins?m.fin:m.concrete,x,(b0+b1)/2,z-(z===z1?.17:-.17),j%fins?.055:.10,b1-b0,j%fins?.20:.34);}
+    for(const x of[x0,x1]){const n=Math.round((z1-z0)/.92);for(let j=0;j<=n;j++)kit.box(g,m.fin,x+(x===x0?.17:-.17),(b0+b1)/2,z0+i+(z1-z0-2*i)*j/n,.20,b1-b0,.055);}
   };
-  vent(-29.3,-22.7,7.8,12.5,15.9,2.1,8);vent(-29.2,-23.6,-1.2,7.8,12.8,2.4,8);
+  vent(-29.3,-22.7,7.8,12.5,15.9,2.1,7);vent(-29.2,-23.6,-1.2,7.8,12.8,2.4,7);
   // The tall opening on its south side, with frame and cross-bars.
   kit.box(body,m.fin,-29.31,11.1,10.4,.10,4.3,1.35);kit.box(body,m.dark,-29.34,11.1,10.4,.08,4.1,1.13);for(const y of[9.9,11.4])kit.box(body,m.fin,-29.38,y,10.4,.06,.08,1.2);
 };

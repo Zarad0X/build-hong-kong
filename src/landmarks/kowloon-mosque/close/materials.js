@@ -22,7 +22,7 @@ window.kowloonMosqueMaterials=L=>{
     }
     // Street lamps and the lit entrance after dark.
     vec3 kmLamps(vec3 p,vec3 n){
-      vec3 c=vec3(.30,.27,.27)*(.35+.65*exp(-max(p.y-3.,0.)*.09))*(.75+.25*n.z);
+      vec3 c=vec3(.21,.20,.215)*(.13+.87*exp(-max(p.y-3.,0.)*.17))*(.7+.3*n.z);
       if(p.y>2.&&p.y<6.78&&p.z>14.7&&p.z<17.3&&abs(p.x)<14.7)c+=vec3(1.02,.98,.93)*mix(.45,1.,smoothstep(2.,6.5,p.y));
       if(p.z>17.&&p.z<27.&&p.y<4.&&abs(p.x)<12.)c+=vec3(.55,.50,.42)*exp(-(p.z-17.)*.28);
       return c;
@@ -33,6 +33,8 @@ window.kowloonMosqueMaterials=L=>{
   const LAMPS=`if(kmNight>.5)outgoingLight+=diffuseColor.rgb*kmLamps(hkPos,n)*.55;`;
   const shade=(x,key,body,extra="",more={})=>hk.shader(x,"km-"+key,body,{...uniforms(),...more},DECL+extra);
   const std=(color,roughness=.75,metalness=.02,extra={})=>new T.MeshStandardMaterial({color,roughness,metalness,...extra});
+  // Leaves of palms are lit as one mass: thin sheets that face every way would flicker between white and black.
+  const FROND=`outgoingLight=mix(outgoingLight,diffuseColor.rgb*(.46+.24*smoothstep(-.4,.9,kmN.y)+.16*hsValue(hkPos.xz*1.7+hkPos.y))*(.45+.55*hkStrength),.78);if(kmNight>.5)outgoingLight+=diffuseColor.rgb*.05;`;L.FROND=FROND;
   L.shade=shade;L.std=std;L.HOLD=HOLD;L.LAMPS=LAMPS;L.street=street;L.night=night;
 
   // ---- Marble slabs. The size of a slab depends on the place: narrow uprights on the frieze, large courses on the
@@ -43,12 +45,13 @@ window.kowloonMosqueMaterials=L=>{
     vec2 s=frieze?vec2(.655,9.):crown?vec2(1.02,9.):vec2(1.32,1.42),o=frieze?vec2(.5,.5):crown?vec2(.5,.35):vec2(.24,.44);
     if(flat0)s=vec2(1.02);
     vec2 g=q/s+o,id=floor(g),r=min(fract(g),1.-fract(g))*s;float h=hsHash(id+floor(n.xz*3.)*7.),joint=min(r.x,r.y);
-    // Veins: warped noise, thin dark lines on broad grey clouds, turned a little differently on every slab.
-    float a=(h-.5)*1.4;vec2 v=mat2(cos(a),-sin(a),sin(a),cos(a))*(q+h*17.);
-    float w1=hsValue(v*vec2(1.1,2.3)+hsValue(v*3.1)*1.3),w2=hsValue(v*vec2(3.,6.)+hsValue(v*7.)*.9);
-    float cloud=smoothstep(.35,.85,w1),line1=1.-smoothstep(.0,.045+fw*.6,abs(w1-.52)),line2=1.-smoothstep(.0,.05+fw,abs(w2-.5));
-    vec3 tone=vec3(.985+.05*(h-.5))*mix(vec3(1.),vec3(.90,.905,.915),cloud*.75);
-    tone*=1.-.13*line1*(.4+.6*near)-.055*line2*near;
+    // Veins: warped noise, faint, slanting, broken at every joint and turned a little differently on every slab.
+    float a=.62+(h-.5)*.7;if(hsHash(id+5.)>.72)a=-a;vec2 v=mat2(cos(a),-sin(a),sin(a),cos(a))*(q+h*23.);v.x+=.10*hsValue(v.yy*vec2(2.1,1.)+h*9.);
+    // Drawn out along the slant: soft grey drifts, and in them a few hair-thin lines that fade in and out.
+    float w1=hsValue(v*vec2(4.2,.42)),w2=hsValue(v*vec2(11.,.8)+3.),gate1=smoothstep(.48,.80,hsValue(v*vec2(1.3,.7)+7.));
+    float cloud=smoothstep(.45,.95,w1*.65+w2*.35),line1=pow(1.-abs(2.*w2-1.),14.)*gate1,line2=pow(1.-abs(2.*hsValue(v*vec2(23.,1.3))-1.),10.)*gate1;
+    vec3 tone=vec3(.985+.05*(h-.5))*mix(vec3(1.),vec3(.90,.91,.925),cloud*.8);
+    tone*=1.-(.12*line1+.05*line2)*min(1.,.02/fw);
     tone=mix(tone,tone*vec3(1.03,.985,.92),.5*smoothstep(.55,.9,hsValue(q*.6+9.)));
     // Weather: rust and algae start at the sill and the joints; black runs hang from the lip of the cornice.
     float c1=hsValue(vec2(q.x*7.3,3.)),c2=hsValue(vec2(q.x*1.9,8.)),c3=hsValue(vec2(q.x*23.,y*.7));
@@ -73,7 +76,7 @@ window.kowloonMosqueMaterials=L=>{
     // Undersides see the street, not the sky; the slanted soffit reads warm grey.
     outgoingLight*=mix(vec3(1.),vec3(1.48,1.38,1.22),smoothstep(.15,.7,-n.y));
     ${LAMPS}`;
-  shade(m.marble=std(0xb5b3ad,.55),"marble",MARBLE);
+  shade(m.marble=std(0xbcbcb9,.55),"marble",MARBLE);
   // ---- White mosaic, 22 mm pieces. From afar only clouds of dirt remain.
   const MOSAIC=(key,grime)=>`
     vec3 n=kmN;float round1=${key==="round"?"1.":"0."},rnd=0.;vec2 q=kmFace(hkPos,n);
@@ -92,7 +95,7 @@ window.kowloonMosqueMaterials=L=>{
   shade(m.parapet=std(0xb8b8b4,.6),"parapet",MOSAIC("round",`
     bool main1=y<16.4||rnd>.5;float foot=y<14.2?0.:main1?14.29:19.21,gap=main1?15.5:20.05;
     if(abs(n.y)<.7&&y<21.){float d=gap-y;
-      tone=mix(tone,tone*vec3(.70,.68,.62),streak*.62*(1.-rnd)*step(0.,d)*(1.-smoothstep(.1,.5+.8*c2,d)));
+      tone=mix(tone,tone*vec3(.70,.68,.62),streak*.26*(1.-rnd)*step(0.,d)*(1.-smoothstep(.1,.5+.8*c2,d)));
       tone*=1.-.34*exp(-max(y-foot,0.)*11.)*(.4+.8*c1);
       tone=mix(tone,tone*vec3(.72,.71,.66),.45*(1.-rnd)*smoothstep(.55,.82,hsValue(q*vec2(5.,2.2)+7.))*step(d,0.));}
     if(n.y>.7)tone*=vec3(.70,.69,.65)*(.8+.3*c1);
@@ -122,7 +125,7 @@ window.kowloonMosqueMaterials=L=>{
     float kmRing(vec2 p,vec2 c,float r,float w){return w-abs(length(p-c)-r);}
     // p in one tile, -1 to 1. Greater than 0 is stone.
     float kmTile(vec2 p){
-      vec2 a=abs(p);float s=max(a.x,a.y)-.86;                                     // frame
+      vec2 a=abs(p);float s=max(a.x,a.y)-.885;                                    // frame
       vec2 b=a.x>a.y?a:a.yx;
       float lens=length(b-vec2(.29,-.30))-.44;lens=max(lens,-9.);                 // four petals from the middle
       float petal=max(length(b-vec2(.31,.27))-.415,length(b-vec2(.31,-.27))-.415);s=max(s,.030-abs(petal+.02));
@@ -143,38 +146,38 @@ window.kowloonMosqueMaterials=L=>{
       float into=max(-dot(d.xz,f),.02),side=dot(d.xz,vec2(f.y,-f.x)),x0=dot(p.xz,vec2(f.y,-f.x));
       float tb=(up>.5?4.4:9.)/into,ty=d.y>0.?(y1-p.y)/max(d.y,1e-3):(y0-p.y)/min(d.y,-1e-3),t=min(tb,ty);
       vec3 c;vec2 h=vec2(x0+side*t,into*t);
-      if(ty<tb){c=d.y>0.?vec3(.30,.31,.30):vec3(.045,.10,.075)*(.8+.4*step(.5,fract(h.y*1.2)));
+      if(ty<tb){c=d.y>0.?vec3(.30,.31,.30):vec3(.045,.10,.075)*(.8+.4*step(.5,fract(h.y*1.2)))*(1.-.75*kmNight);
         if(d.y>0.){float tube1=(1.-smoothstep(.05,.11,abs(fract(h.y/2.3)-.5)*2.3))*step(.12,abs(fract(h.x/1.5)-.5));c=mix(c,vec3(1.7,1.8,1.75)*mix(.55,1.5,kmNight),tube1);}}
       else c=mix(vec3(.17,.17,.155),vec3(.24,.25,.24),smoothstep(y0,y1,o.y+d.y*t))*(.85+.25*step(.5,fract(h.x*.21)));
       float col=1e3;for(int i=0;i<2;i++){float z=(i==0?2.6:6.4);if(up>.5&&i==1)break;float xx=x0+side*z/into;if(z/into<t&&abs(fract(xx/3.96)-.5)*3.96<.24)col=min(col,z);}
       if(col<1e2)c=vec3(.34,.34,.32)*(1.-.05*col);
       return c*mix(vec3(.30),vec3(1.35,1.38,1.30),kmNight)*(1.-.35*smoothstep(0.,9.,h.y)*(1.-kmNight));}`;
-  shade(m.jali=std(0xd3cab0,.7),"jali",`
+  shade(m.jali=std(0xd8d5ca,.7),"jali",`
     vec3 n=kmN,ray=hsRay();vec2 q=kmFace(hkPos,n);float up=step(14.3,hkPos.y),pitch=mix(1.98,1.7505,up);
     float cx=q.x-(up>.5?(abs(q.x)>3.2?sign(q.x)*6.35:0.):0.),bay=floor(cx/pitch+.5);cx-=bay*pitch;
     vec2 size=up>.5?vec2(.5127,.444):vec2(.58,.5667),p=vec2(cx,hkPos.y-(up>.5?14.86:8.48));
     vec3 tg=normalize(vec3(n.z,0.,-n.x)+1e-5);float in0=max(-dot(ray,n),.12);vec2 slope=vec2(dot(ray,tg),ray.y)/in0;
-    float fw=kmFine(q)/size.x*2.,far1=smoothstep(.10,.42,fw);
+    float fw=kmFine(q)/size.x*2.,far1=smoothstep(.07,.28,fw);
     vec2 tile=floor(vec2(p.x/size.x+1.5,p.y/size.y));
     bool net=n.x>.7;float first=0.,lay=1.;const float deep=.055;
     if(far1<1.)for(int i=0;i<8;i++){float t=float(i)/7.;vec2 u=p+slope*deep*t;u=(fract(vec2(u.x/size.x+.5,u.y/size.y))-.5)*2.;
       float s=net?kmNet(u):kmTile(u);if(i==0)first=smoothstep(-fw*.6,fw*.6,s);if(s>0.){lay=t;break;}if(i==7)lay=2.;}
     float hTile=hsHash(tile+bay*11.+floor(n.xz*2.)*5.);
-    float rust=smoothstep(.45,.85,hsValue(vec2(q.x*4.,q.y*1.1))*.6+hsValue(q*vec2(13.,3.))*.4);
-    vec3 stone=diffuseColor.rgb*(.62+.09*hTile)*mix(vec3(1.),vec3(.90,.74,.48),rust*.55);
-    vec2 e=abs(fract(vec2(p.x/size.x+.5,p.y/size.y))-.5)*2.;stone=mix(stone,stone*vec3(.86,.70,.46),.5*smoothstep(.90,.99,max(e.x,e.y))*hsValue(q*6.));
+    float rust=smoothstep(.62,.90,hsValue(vec2(q.x*4.,q.y*1.1))*.6+hsValue(q*vec2(13.,3.))*.4)*step(.55,hsHash(vec2(bay,floor(n.x*2.+3.))));
+    vec3 stone=diffuseColor.rgb*(.72+.08*hTile)*mix(vec3(1.),vec3(.92,.80,.58),rust*.5);
+    vec2 e=abs(fract(vec2(p.x/size.x+.5,p.y/size.y))-.5)*2.;stone=mix(stone,stone*vec3(.88,.78,.60),.35*smoothstep(.90,.99,max(e.x,e.y))*hsValue(q*6.));
     float light=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
     // The slab lies a foot behind the arch: shaded at the head and at the jambs.
     float day=kmDay(hkPos,n)*(.80+.20*smoothstep(0.,.16,.86*pitch/1.98-abs(cx)))*(1.-.25*smoothstep(2.6,3.8,p.y/(up>.5?.785:1.)));
     vec3 lit=stone*light*day;if(kmNight>.5)lit+=stone*vec3(.10,.10,.11);
-    vec3 room=kmHall(hkPos,ray,up);
+    vec3 room=kmHall(hkPos,ray,up)*mix(.52,.30+.75*step(.42,hsHash(vec2(bay,up+floor(n.x*2.+n.z*3.)))),kmNight);
     vec3 side=lit*(.62-.30*lay)+stone*.22*kmNight;
     vec3 c=mix(lay>1.5?room*(.75+.25*(1.-kmNight)):side,lit,first);
-    float rim=smoothstep(.78,.92,max(e.x,e.y))*(1.-smoothstep(.5,1.6,fw));outgoingLight=mix(c,mix(room*.7+lit*.05,lit*.92,mix(.50-.12*(1.-smoothstep(.5,1.6,fw)),1.,rim)),far1);`,JALI);
+    float rim=smoothstep(.80,.92,max(e.x,e.y))*(1.-smoothstep(.6,1.9,fw));outgoingLight=mix(c,mix(room*.55+lit*vec3(.030,.024,.016),lit*mix(vec3(.96,.86,.70),vec3(.96),rim),mix(.13,.84,rim)),far1);`,JALI);
 
   // ---- Entrance wall: polished red-brown marble, 26 columns of pierced cream tiles, a white eight-pointed star at
   // every crossing. The dark end panels are the same stone without tiles.
-  shade(m.wine=std(0x442721,.34,.04),"wine",`
+  shade(m.wine=std(0x57352d,.34,.04),"wine",`
     vec3 n=kmN,ray=hsRay();vec2 q=kmFace(hkPos,n);float fw=kmFine(q),near=1.-smoothstep(.003,.015,fw);
     float a=hsValue(q*2.1+hsValue(q*5.)),b=hsValue(q*37.);vec3 stone=diffuseColor.rgb*(.86+.26*a+near*.22*(b-.5));
     bool wall1=n.z>.7&&abs(hkPos.z-15.)<.03&&abs(hkPos.x)<11.52;
@@ -201,16 +204,16 @@ window.kowloonMosqueMaterials=L=>{
     outgoingLight+=hsSoft(hkPos,reflect(ray,n),.08)*(.022+.30*fres)*gloss*hkStrength*(1.-.8*kmNight)*day;`);
 
   // ---- Carved doors: dark red-brown gloss paint; panels are geometry, the carving is a shallow drawing.
-  shade(m.door=std(0x371b16,.45),"door",HOLD+`vec3 n=kmN;vec2 q=kmFace(hkPos,n);float fw=kmFine(q);
-    outgoingLight*=.86+.2*hsValue(vec2(q.x*70.,q.y*2.))*(1.-smoothstep(.004,.02,fw))+.12*hsValue(q*3.);
+  shade(m.door=std(0x613a30,.45),"door",HOLD+`vec3 n=kmN;vec2 q=kmFace(hkPos,n);float fw=kmFine(q);
+    outgoingLight*=.86+.2*hsValue(vec2(q.x*70.,q.y*2.))*(1.-smoothstep(.004,.02,fw))+.12*hsValue(q*3.);if(hkPos.z>14.9&&hkPos.z<15.24)outgoingLight*=mix(.42,1.12,smoothstep(.03,.075,min(hkPos.z-15.085,.09)+.0));
     outgoingLight+=hsSoft(hkPos,reflect(hsRay(),n),.12)*(.03+.2*pow(1.-abs(dot(n,hsRay())),4.))*hkStrength*(1.-.8*kmNight);outgoingLight*=kmDay(hkPos,n);${LAMPS}`);
-  // ---- Stone of the steps and landing: grey-brown, wet dark patches, pale rubbed edges.
-  shade(m.step=std(0x6b655d,.85),"step",HOLD+`
+  // ---- Stone of the steps and landing: cool grey, wet dark patches, pale rubbed edges.
+  shade(m.step=std(0x6d6e6d,.85),"step",HOLD+`
     vec3 n=kmN;vec2 q=kmFace(hkPos,n);float fw=kmFine(q),near=1.-smoothstep(.002,.012,fw);
     float a=hsValue(q*vec2(1.1,1.7)),b=hsValue(q*6.),c=hsHash(floor(q*260.));
     vec3 tone=vec3(.72+.34*a+.12*(b-.5)+near*.16*(c-.5));
     vec2 j=vec2(abs(fract(q.x/1.24+floor(hkPos.y/.147+.2)*.5)-.5)*1.24,9.);tone*=1.-.35*(1.-smoothstep(.003,.007+fw,.62-j.x))*min(1.,.012/fw+.1);
-    if(abs(n.y)<.5)tone*=vec3(.62,.60,.57)*mix(1.25,.72,fract(hkPos.y/.1467+.02));
+    if(abs(n.y)<.5)tone*=vec3(.74,.74,.735)*mix(1.12,.80,fract(hkPos.y/.1467+.02));
     else tone*=mix(vec3(1.),vec3(1.10,1.09,1.06),smoothstep(.45,.75,b));
     outgoingLight*=tone*mix(1.,kmDay(hkPos,n),.8);${LAMPS}
     // Warm strips under the edges of the front steps wash the risers and the treads below them.
@@ -231,15 +234,26 @@ window.kowloonMosqueMaterials=L=>{
   const paint=(key,color,run=.55,foot="0.")=>{const x=std(color,.85);shade(x,"paint-"+key,PAINT.replace(/KM_RUN/g,run.toFixed(2)).replace(/KM_FOOT/g,foot));return x;};
   L.paint=paint;m.white=paint("white",0xb6b4ad,.35);m.concrete=paint("block",0xadaca7,.75);m.wall=paint("wall",0xa9a69e,.60);m.planter=paint("planter",0x7f7a72,.5);
   // ---- Plain parts.
-  shade(m.room=std(0xe8e3d4,.8),"room",`vec3 n=kmN;float deep=clamp((15.-hkPos.z)/7.,0.,1.);vec2 q=kmFace(hkPos,n);
+  shade(m.room=std(0xe4d9c1,.8),"room",`vec3 n=kmN;float deep=clamp((15.-hkPos.z)/7.,0.,1.);vec2 q=kmFace(hkPos,n);
     vec3 c=diffuseColor.rgb;
     if(n.y>.6){vec2 g=hkPos.xz/2.1,r=abs(fract(g)-.5)*2.1;float bord=step(.62,max(r.x,r.y));float v=hsValue(hkPos.xz*2.3+hsValue(hkPos.xz*5.)*1.4);c=mix(vec3(.50,.42,.30)*(.9+.2*hsValue(hkPos.xz*vec2(2.,14.))),mix(vec3(.70,.66,.57),vec3(.48,.34,.18),smoothstep(.45,.95,v)*.45),bord);}
-    float spot=0.;for(int i=0;i<3;i++){vec3 d=hkPos-vec3(float(i-1)*7.088,5.1,11.6);spot+=1./(1.+1.1*dot(d,d));}
-    float l=(.17+.05*n.y)*(1.-.45*deep)+.62*spot;outgoingLight=c*l*mix(vec3(1.,.97,.90),vec3(2.0,1.94,1.72),kmNight);`);
+    if(abs(n.y)<.5)c=mix(vec3(.66,.53,.37),vec3(.80,.69,.51),hsValue(vec2(q.x*.7,q.y*17.))*.7+hsValue(q*5.)*.3)*(1.-.22*(1.-smoothstep(.0,.012,abs(fract(q.x/.92)-.5)*.92)));
+    float spot=0.,beam=0.;for(int i=0;i<3;i++){vec3 d=hkPos-vec3(float(i-1)*7.088,5.0,11.6);spot+=1./(1.+1.1*dot(d,d));
+      // Glass prisms throw rays over the ceiling.
+      if(n.y<-.6){float r=length(d.xz),a=atan(d.x,d.z);beam+=(.35+.65*hsValue(vec2(a*13.,3.)))*exp(-r*.85)*smoothstep(.3,.55,r);}}
+    float l=(.17+.05*n.y)*(1.-.45*deep)+.62*spot+.75*beam;vec3 lit=c*l*mix(vec3(1.05,.97,.84),vec3(2.0,1.88,1.58),kmNight);
+    if(n.y>.6&&hkPos.y<2.4){
+      // Polished floor: the lamps, the pale ceiling and the dark counter come back from it.
+      vec3 ray=hsRay(),r=reflect(ray,vec3(0.,1.,0.));vec3 at1=hkPos+r*((5.0-hkPos.y)/max(r.y,.02));float f=.07+.55*pow(1.-abs(ray.y),3.);vec3 m1=vec3(.30,.27,.22);
+      for(int i=0;i<3;i++){vec2 d=at1.xz-vec2(float(i-1)*7.088,11.6);m1+=vec3(2.4,2.1,1.5)*exp(-dot(d,d)*2.2);}
+      if(at1.z<8.)m1=mix(vec3(.22,.17,.11),m1,.25);lit+=m1*f*mix(.8,1.5,kmNight)*(.85+.3*hsValue(hkPos.xz*3.));}
+    outgoingLight=lit;`);
   shade(m.dark=std(0x2b2826,.9),"dark","outgoingLight=diffuseColor.rgb*.30;");
   shade(m.iron=std(0x24262a,.5,.3),"iron",`vec3 n=kmN;outgoingLight*=.8+.4*hsValue(hkPos.xy*17.+hkPos.z*9.);outgoingLight+=vec3(.03)*pow(max(n.y*.5+.5,0.),2.)*hkStrength;`);
-  shade(m.gold=std(0xc79a42,.35,.35),"gold",`vec3 n=kmN,ray=hsRay();vec3 r=hsSoft(hkPos,reflect(ray,n),.16);outgoingLight=diffuseColor.rgb*(.50*dot(outgoingLight,vec3(.333))/.30+r*1.1*hkStrength*(1.-.85*kmNight));
+  shade(m.gold=std(0xb99c5c,.35,.35),"gold",`vec3 n=kmN,ray=hsRay();vec3 r=hsSoft(hkPos,reflect(ray,n),.16);outgoingLight=diffuseColor.rgb*(.50*dot(outgoingLight,vec3(.333))/.30+r*1.1*hkStrength*(1.-.85*kmNight));
     if(kmNight>.5)outgoingLight=diffuseColor.rgb*(vec3(.38)+kmLamps(hkPos,n)*.7);`);
+  // Gate and fence: polished once, now with brown streaks.
+  street.steel(m.gate=std(0xa39a8e,.32,.65),{tint:[.60,.55,.48],blur:.10,grain:.25,key:"kmgate",body:`float g1=hsValue(hkPos.xy*vec2(11.,1.7)+hkPos.z*3.),g2=hsValue(hkPos.xy*vec2(37.,9.));outgoingLight*=mix(vec3(1.06),vec3(.60,.45,.33),smoothstep(.42,.80,g1*.7+g2*.3)*.85);`});
   street.steel(m.steel=std(0xaaa9a4,.34,.6),{tint:[.60,.585,.55],blur:.14,grain:.2,key:"km"});
   street.steel(m.galv=std(0x9a9c9c,.4,.5),{tint:[.52,.53,.53],blur:.22,grain:.2,key:"km2"});
   shade(m.tubeWhite=std(0xc2c1bb,.55),"tubewhite",HOLD+`vec3 n=kmN;float k=hsValue(vec2(hkPos.x*9.+hkPos.z*7.,hkPos.y*8.));outgoingLight*=.9+.12*k;outgoingLight=mix(outgoingLight,outgoingLight*vec3(.55,.50,.44),smoothstep(.72,.86,k)*.8);${LAMPS}`);
@@ -251,8 +265,10 @@ window.kowloonMosqueMaterials=L=>{
   shade(m.soil=std(0x4a3d2e,.98),"soil",`vec2 q=hkPos.xz;float g=hsValue(q*1.7)*.6+hsValue(q*6.)*.4;outgoingLight*=.65+.5*g;outgoingLight=mix(outgoingLight,outgoingLight*vec3(.70,1.05,.50),smoothstep(.42,.62,g)*.9);outgoingLight*=.85+.3*hsHash(floor(q*45.));`);
   // Lamps: plain bright surfaces that change at night.
   const lamp=(day,after)=>{const x=new T.MeshBasicMaterial();x.userData.levels=[new T.Color(...day),new T.Color(...after)];x.color.copy(x.userData.levels[0]);return x;};
-  const lamps={globe:lamp([.62,.62,.60],[1.9,1.72,1.32]),strip:lamp([.16,.145,.125],[1.9,1.02,.26]),spot:lamp([.60,.60,.58],[1.8,1.8,1.7]),crystal:lamp([1.0,.93,.76],[2.2,1.9,1.35]),stepLamp:lamp([.55,.52,.44],[2.0,1.62,.85])};
+  const lamps={globe:lamp([.62,.62,.60],[1.9,1.72,1.32]),strip:lamp([.16,.145,.125],[1.9,1.02,.26]),spot:lamp([.60,.60,.58],[1.8,1.8,1.7]),stepLamp:lamp([.55,.52,.44],[2.0,1.62,.85])};
   Object.assign(m,lamps);
+  // Lamps of the foyer: tiers of glass beads on gilt wire, light behind them.
+  shade(m.crystal=std(0xffffff,.4),"crystal",`float c0=floor(hkPos.x/7.088+.5)*7.088,a=atan(hkPos.x-c0,hkPos.z-11.6);vec2 g=vec2(a*7.64,hkPos.y*24.);g.x+=mod(floor(g.y),2.)*.5;vec2 r=fract(g)-.5;float bead=1.-smoothstep(.16,.44,length(r)),fl=hsHash(floor(g));vec3 c=mix(vec3(.42,.27,.09),vec3(.92,.82,.60),bead*(.55+.45*fl));c+=vec3(.8,.75,.6)*step(.80,fl)*bead;outgoingLight=c*mix(.95,1.7,kmNight);`);
   shade(m.flat=std(0x5f574e,.95),"flatroof",`vec2 q=hkPos.xz;float a=hsValue(q*.8),b=hsValue(q*vec2(3.1,2.3)+4.),c=hsHash(floor(q*60.));outgoingLight*=.62+.42*a+.30*(b-.5)+.10*(c-.5);outgoingLight*=1.-.3*smoothstep(.62,.8,b);if(kmNight>.5)outgoingLight+=diffuseColor.rgb*.05;`);
   L.sheet=(w,h,paintIt,{rough=.6,metal=0,clear=false,glow=0,after=glow}={})=>{
     const map=hk.canvas(w,h,paintIt);map.wrapS=map.wrapT=T.ClampToEdgeWrapping;map.anisotropy=8;

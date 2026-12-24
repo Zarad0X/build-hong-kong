@@ -1,6 +1,7 @@
 // Kowloon Mosque, close range: the recessed entrance, doors, foyer seen through them, lettering, steps with the
 // planter in the middle, stainless gate and fence. Read off the photographs of 2017, 2019, 2022 and 2026.
 window.kowloonMosqueEntrance=L=>{
+  L.leafs??=new L.kit.T.PlaneGeometry(1,1);
   const {kit,m,H,Y,pi,quad,wall,block,at}=L,{T,hk,box,tube,beam,oval,emit,base,body,ground}=kit;
   const F=Y.floor,ZW=15,HEAD=4.46,DOORS=[-7.088,0,7.088],OPEN=1.62;
   // ---- Red-brown wall with three openings. Its tiles are part of the finish.
@@ -30,8 +31,8 @@ window.kowloonMosqueEntrance=L=>{
       tube(base,m.gold,c+s*(OPEN+.18),F+1.05,ZW+.21,.018,.34,.018,10);}
     box(base,m.door,c,HEAD+.02,ZW-.02,2*OPEN+2.7,.12,.40);
   }
-  // The display above the middle door is shown switched off: what it says changes daily.
-  box(base,m.iron,0,4.89,ZW+.10,3.46,.84,.16);{const s=L.std(0x14181b,.22,.1);L.shade(s,"screen",`vec3 n=kmN,ray=hsRay();vec2 g=fract(hkPos.xy/vec2(.425,.38));outgoingLight=vec3(.022,.026,.029)*(.9+.2*step(.03,min(g.x,g.y)))+hsSoft(hkPos,reflect(ray,n),.08)*(.05+.3*pow(1.-abs(dot(n,ray)),4.))*hkStrength*(1.-.8*kmNight);`);box(base,s,0,4.89,ZW+.185,3.36,.74,.012);}
+  // The display above the middle door is lit, as in 2026. Its words change daily: only the blue field is shown.
+  box(base,m.iron,0,4.89,ZW+.10,3.46,.84,.16);{const s=L.sheet(512,112,(c,W,Q)=>{const g=c.createLinearGradient(0,0,0,Q);g.addColorStop(0,"#0f4fb4");g.addColorStop(.6,"#2c86dc");g.addColorStop(1,"#7fc0ee");c.fillStyle=g;c.fillRect(0,0,W,Q);const q=hk.rng(7);for(let i=0;i<26;i++){c.fillStyle=`rgba(235,246,255,${.05+q()*.10})`;c.beginPath();c.ellipse(q()*W,Q*(.55+.45*q()),30+q()*70,6+q()*14,0,0,7);c.fill();}},{rough:.3,glow:.85,after:1.15});const p=new T.Mesh(L.leafs,s);p.scale.set(3.36,.74,1);p.position.set(0,4.89,ZW+.186);base.add(p);}
 
   // ---- Foyer: patterned floor, pale walls, three crystal lamps, notice boards and a counter along the back.
   {const x=11.6,z0=8,z1=ZW-.02,y1=5.12,b=m.room;
@@ -41,11 +42,14 @@ window.kowloonMosqueEntrance=L=>{
     for(const u of[-3.6,3.6])box(base,b,u,(F+y1)/2,9.6,.62,y1-F,.62);
     const wood=L.std(0x4a2a1c,.6);L.shade(wood,"counter",`outgoingLight=diffuseColor.rgb*(.55+.2*hsValue(hkPos.xy*vec2(3.,20.)))*mix(1.,1.8,kmNight)*(.7+.3*kmN.z);`);
     box(base,wood,1.4,F+.52,8.95,5.4,1.04,.7);box(base,wood,-7.6,F+.45,8.75,2.2,.9,.6);box(base,wood,8.0,F+1.05,8.2,1.3,2.1,.12);
-    const paper=L.std(0xc9cdca,.8);L.shade(paper,"board",`vec2 q=hkPos.xy;vec2 g=fract(q/vec2(.31,.24));float card=step(.10,g.x)*step(.12,g.y)*step(.25,hsHash(floor(q/vec2(.31,.24))));outgoingLight=mix(vec3(.10,.09,.08),vec3(.42,.45,.43)*(.8+.3*hsHash(floor(q/vec2(.31,.24))+3.)),card)*mix(1.,1.9,kmNight)*(1.-.25*step(.5,fract(q.y*22.))*card);`);
+    L.book=[0x6a2b24,0x2c4a3c,0x27405e,0xb7a681].map((h,i)=>{const x=L.std(h,.7);L.shade(x,"book"+i,"outgoingLight=diffuseColor.rgb*mix(.55,1.2,kmNight);");return x;});
+    const paper=L.std(0xc9cdca,.8);L.shade(paper,"board",`vec2 q=hkPos.xy;vec2 g=fract(q/vec2(.31,.24));float card=step(.10,g.x)*step(.12,g.y)*step(.25,hsHash(floor(q/vec2(.31,.24))));outgoingLight=mix(vec3(.05,.06,.055),mix(vec3(.46,.46,.42),mix(vec3(.16,.26,.30),vec3(.42,.34,.20),hsHash(floor(q/vec2(.31,.24))+8.)),step(.6,hsHash(floor(q/vec2(.31,.24))+3.)))*(.65+.45*g.y),card)*mix(1.,1.9,kmNight)*(1.-.25*step(.5,fract(q.y*22.))*card);`);
     for(const[u,w]of[[-8.0,1.6],[-1.3,1.7],[1.6,2.6],[6.2,1.5]]){box(base,wood,u,3.95,8.06,w+.14,1.08,.06);box(base,paper,u,3.95,8.10,w,.94,.03);}
     // Stairs up at the north end.
     for(let i=0;i<9;i++)box(base,b,10.4,F+.09+i*.17,11.6-i*.30,2.0,.17,.31);beam(base,m.iron,[9.4,F+.95,11.7],[9.4,F+2.4,9.1],.05);for(let i=0;i<8;i++)beam(base,m.iron,[9.4,F+.1+i*.18,11.6-i*.33],[9.4,F+.95+i*.18,11.6-i*.33],.02);
-    for(const c of DOORS){tube(base,m.gold,c,y1-.05,11.6,.30,.05,.30,20);for(const[r,y,h]of[[.44,y1-.14,.10],[.34,y1-.24,.10],[.21,y1-.34,.10],[.09,y1-.43,.08]])tube(base,m.crystal,c,y,11.6,r,h,r*1.1,18);}
+    // Table with a white cloth and books, benches, a glass case.
+    {const cloth=m.room;box(base,cloth,5.6,F+.40,9.1,2.6,.80,.8);const q=hk.rng(17);for(let i=0;i<26;i++){const x0=4.45+(i%9)*.29,z=8.9+.2*(i/9|0),h=.04+q()*.12;box(base,L.book[i%4],x0,F+.80+h/2,z,.20,h,.15,q()*.4);}for(const x of[-10.4,-5.6])box(base,wood,x,F+.24,8.5,1.7,.46,.45);box(base,wood,3.4,F+.42,10.9,1.3,.84,.7);box(base,L.green,3.4,F+1.05,10.9,1.2,.42,.6);}
+    for(const c of DOORS){tube(base,m.gold,c,y1-.05,11.6,.30,.05,.30,20);for(const[r,y]of[[.462,y1-.085],[.36,y1-.19],[.23,y1-.29]])tube(base,m.gold,c,y,11.6,r,.018,r,24);for(const[r,y,h]of[[.44,y1-.14,.10],[.34,y1-.24,.10],[.21,y1-.34,.10],[.09,y1-.43,.08]])tube(base,m.crystal,c,y,11.6,r,h,r*1.1,18);}
     for(const u of[-9.4,-5,-2.2,2.2,5,9.4])tube(base,m.spot,u,y1-.012,13.4,.10,.02,.10,14);}
 
   // ---- Round lamps under the soffit.
@@ -53,7 +57,7 @@ window.kowloonMosqueEntrance=L=>{
 
   // ---- Lettering.
   {const shapes=window.kowloonMosqueArabic.map(loops=>{const pts=a=>{const r=[];for(let i=0;i<a.length;i+=2)r.push(new T.Vector2(a[i]/1000,a[i+1]/1000));return r;};const s=new T.Shape(pts(loops[0]));for(const h of loops.slice(1))s.holes.push(new T.Path(pts(h)));return s;});
-    const g=new T.ExtrudeGeometry(shapes,{depth:.085,bevelEnabled:false});emit(body,m.gold,g,0,7.6,H+.12,1,1,1);}
+    const g=new T.ExtrudeGeometry(shapes,{depth:.12,bevelEnabled:true,bevelThickness:.022,bevelSize:.010,bevelSegments:1});emit(body,m.gold,g,0,7.6,H+.12,1,1,1);}
   const letters=(w,h,x,y,paint)=>{const s=L.sheet(1024,Math.round(1024*h/w),(c,W,Q)=>{c.clearRect(0,0,W,Q);c.fillStyle="#c9a052";c.textAlign="center";c.textBaseline="middle";paint(c,W,Q);},{clear:true,rough:.4,metal:.2});
     for(const z of[.045,.030]){const p=new T.Mesh(L.leafs??=new T.PlaneGeometry(1,1),s);p.scale.set(w,h,1);p.position.set(x,y,ZW+z);base.add(p);}};
   const LAT='"Optima","Candara","Gill Sans","Segoe UI",sans-serif',HAN='"Songti TC","Noto Serif CJK TC","PMingLiU","STSong",serif';
@@ -88,8 +92,8 @@ window.kowloonMosqueEntrance=L=>{
   L.globe=(g,x,y,z,r,post)=>{if(post)tube(g,m.iron,x,y+post/2,z,r*.20,post,r*.16,12);tube(g,m.iron,x,y+post+.03,z,r*.36,.07,r*.62,18);oval(g,m.globe,x,y+post+r*.98,z,r,r,r);
     const band=L.band??=new T.TorusGeometry(1.012,.030,6,40).rotateX(pi/2),hoop=L.hoop??=new T.TorusGeometry(1.012,.024,6,20,pi).rotateZ(pi);emit(g,m.iron,band,x,y+post+r*.98,z,r,r,r);for(const a of[0,pi/3,2*pi/3])emit(g,m.iron,hoop,x,y+post+r*.98,z,r,r,r,a);};
   for(const s of[-1,1]){L.globe(base,s*1.05,L.bed(0,21.25)-.1,21.25,.25,1.55);L.globe(base,s*.95,F,18.55,.19,1.75);}
-  // The platform of the stair lift, folded, at the foot of the planter.
-  box(base,m.white,-.05,.58,Z0+.32,1.25,.78,.24);box(base,m.white,-.05,1.02,Z0+.30,1.32,.10,.30);box(base,m.steel,.72,.78,Z0+.30,.26,1.5,.20);
+  // The platform of the stair lift, folded, with its white hoop, at the foot of the planter (2019).
+  box(base,m.white,-.05,.58,Z0+.32,1.25,.78,.24);box(base,m.white,-.05,1.02,Z0+.30,1.32,.10,.30);for(const s of[-.6,.6])tube(base,m.tubeWhite,-.05+s,1.32,Z0+.34,.022,.60,.022,8);beam(base,m.tubeWhite,[-.65,1.61,Z0+.34],[.55,1.61,Z0+.34],.045);
   // White rail along the edge of the landing, on both sides of the steps, over a white plinth.
   for(const[a,b]of[[-H,-8.8],[8.6,H]]){box(base,m.white,(a+b)/2,F/2-.02,18.24,b-a,F+.06,.20);const n=Math.round((b-a)/1.35);rail(Array.from({length:n+1},(_,i)=>[a+.06+(b-a-.12)*i/n,F,18.24]),1,.98);}
   for(const s of[-1,1])rail([[s*(H-.05),F,18.24],[s*(H-.05),F,17.25]],1,.98);
@@ -97,18 +101,16 @@ window.kowloonMosqueEntrance=L=>{
 
   // ---- Gate of nine leaves (four, one, four) and the fence on its low wall.
   const net=window.kowloonMosqueGateArch(T),ZF=23.3,GL=-5.0,GW=1.2;
-  for(let i=0;i<9;i++)emit(ground,m.steel,net,GL+GW*(i+.5),.05,ZF,GW/1.29,1.06,1);
-  for(const x of[GL+4*GW,GL+5*GW]){box(ground,m.steel,x,1.23,ZF,.13,2.46,.13);
-    // Black carriage lamps on both posts of the middle leaf.
-    tube(ground,m.iron,x,2.50,ZF,.09,.06,.07,8);tube(ground,m.globe,x,2.66,ZF,.075,.24,.11,6);tube(ground,m.iron,x,2.83,ZF,.15,.10,.05,6);tube(ground,m.iron,x,2.90,ZF,.02,.07,.01,6);for(let k=0;k<6;k++){const a=k*pi/3;beam(ground,m.iron,[x+Math.cos(a)*.078,2.53,ZF+Math.sin(a)*.078],[x+Math.cos(a)*.112,2.79,ZF+Math.sin(a)*.112],.012);}}
-  for(const x of[-3.8,-2.6,-1.4,2.2,3.4,4.6])box(ground,m.steel,x,1.2,ZF+.0,.045,2.36,.055);
+  for(let i=0;i<9;i++)emit(ground,m.gate,net,GL+GW*(i+.5),.05,ZF,GW/1.29,1.06,1);
+  for(const x of[GL+4*GW,GL+5*GW]){box(ground,m.gate,x,1.23,ZF,.13,2.46,.13);L.globe(ground,x,2.44,ZF,.155,.05);}
+  for(const x of[-3.8,-2.6,-1.4,2.2,3.4,4.6])box(ground,m.gate,x,1.2,ZF+.0,.045,2.36,.055);
   const pier=x=>{box(ground,m.white,x,1.12,ZF,.56,2.26,.56);box(ground,m.white,x,2.30,ZF,.70,.12,.70);box(ground,m.white,x,.09,ZF,.64,.18,.64);L.globe(ground,x,2.35,ZF,.24,.10);};
   pier(-5.34);pier(6.14);
   const run=(a,b)=>{ // a, b: ends of the fence, seen from outside left to right
     const w=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.round(w/1.32),r=Math.atan2(a[1]-b[1],b[0]-a[0]),p=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
     const[cx,cz]=p(.5);box(ground,m.white,cx,.27,cz,w,.58,.30,r);box(ground,m.white,cx,.58,cz,w+.02,.06,.36,r);
-    for(let i=0;i<n;i++){const[x,z]=p((i+.5)/n);emit(ground,m.steel,net,x,.56,z,(w/n-.11)/1.29,.80,1,r);}
-    for(let i=0;i<=n;i++){const[x,z]=p(i/n);box(ground,m.steel,x,1.48,z,.10,1.78,.10,r);if(i%2===0&&i&&i<n)L.globe(ground,x,2.37,z,.13,.04);else box(ground,m.steel,x,2.39,z,.13,.04,.13,r);}
+    for(let i=0;i<n;i++){const[x,z]=p((i+.5)/n);emit(ground,m.gate,net,x,.56,z,(w/n-.11)/1.29,.80,1,r);}
+    for(let i=0;i<=n;i++){const[x,z]=p(i/n);box(ground,m.gate,x,1.48,z,.10,1.78,.10,r);if(i%2===0&&i&&i<n)L.globe(ground,x,2.37,z,.13,.04);else box(ground,m.gate,x,2.39,z,.13,.04,.13,r);}
   };
   run([-19.7,ZF],[-5.62,ZF]);run([6.42,ZF],[18.75,ZF]);run([-19.7,17.6],[-19.7,ZF]);
   // House number on the south pier (photograph of 2005).

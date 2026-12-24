@@ -1,0 +1,87 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "改建設計及中庭",
+   "url": "https://www.kpf.com/project/landmark",
+   "kind": "page"
+  },
+  {
+   "label": "約克大廈結構",
+   "url": "https://www.hkengineer.org.hk/issue/vol35-dec2007/cover_story/",
+   "kind": "page"
+  },
+  {
+   "label": "中庭及畢打街",
+   "url": "https://zh.wikipedia.org/wiki/置地廣場",
+   "kind": "page"
+  },
+  {
+   "label": "告羅士打大廈",
+   "url": "https://commons.wikimedia.org/wiki/Category:Gloucester_Tower",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "商場開業",
+   "url": "https://www.scmp.com/lifestyle/interiors-living/article/1932855/how-landmark-mall-revived-central-after-hours-and-lived",
+   "kind": "page"
+  },
+  {
+   "label": "改建計劃",
+   "url": "https://hklandblob.blob.core.windows.net/assets/press-release/2024/en/hll_20240626a.pdf",
+   "kind": "pdf"
+  },
+  {
+   "label": "平台",
+   "url": "https://www.openstreetmap.org/way/42293794",
+   "kind": "map"
+  },
+  {
+   "label": "告羅士打大廈",
+   "url": "https://www.openstreetmap.org/way/107302745",
+   "kind": "map"
+  },
+  {
+   "label": "公爵大廈",
+   "url": "https://www.openstreetmap.org/way/107302750",
+   "kind": "map"
+  },
+  {
+   "label": "約克大廈",
+   "url": "https://www.openstreetmap.org/way/107302749",
+   "kind": "map"
+  },
+  {
+   "label": "北橋",
+   "url": "https://www.openstreetmap.org/way/42293796",
+   "kind": "map"
+  },
+  {
+   "label": "南橋",
+   "url": "https://www.openstreetmap.org/way/42293798",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": [
+  "https://commons.wikimedia.org/wiki/File:The_Landmark_Atrium_201501.jpg",
+  "https://commons.wikimedia.org/wiki/File:The_Landmark_Gloucester_Tower_201501.jpg",
+  "https://www.skyscrapercenter.com/building/chater-house/21291",
+  "https://www.kpf.com/project/chater-house",
+  "https://en.wikipedia.org/wiki/Prince%27s_Building",
+  "https://en.wikipedia.org/wiki/Alexandra_House",
+  "https://www.openstreetmap.org/way/42293731",
+  "https://www.openstreetmap.org/way/107302756",
+  "https://www.openstreetmap.org/way/107302743",
+  "https://www.openstreetmap.org/way/42293759",
+  "https://www.openstreetmap.org/way/42293788",
+  "https://www.openstreetmap.org/way/107324768",
+  "https://www.openstreetmap.org/way/1323550621",
+  "https://www.openstreetmap.org/way/42293818",
+  "https://www.openstreetmap.org/way/42293819",
+  "https://www.openstreetmap.org/way/242113674",
+  "https://www.openstreetmap.org/way/107302748",
+  "https://www.openstreetmap.org/way/1356576713",
+  "https://commons.wikimedia.org/wiki/File:Louis_Vuitton_The_Landmark_Hong_Kong_2017.jpg"
+ ]
+}

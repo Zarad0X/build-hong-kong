@@ -1,0 +1,63 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "建築高度",
+   "url": "https://www.skyscrapercenter.com/building/cheung-kong-centre/618",
+   "kind": "page"
+  },
+  {
+   "label": "項目及外牆",
+   "url": "https://www.rlb.com/asia/projects/cheung-kong-centre/",
+   "kind": "page"
+  },
+  {
+   "label": "入口石材",
+   "url": "https://swensonstone.com/projects/cheung-kong-center",
+   "kind": "page"
+  },
+  {
+   "label": "立面",
+   "url": "https://commons.wikimedia.org/wiki/File:Cheung_Kong_Center.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "落客區",
+   "url": "https://commons.wikimedia.org/wiki/File:Cheung_Kong_Center_Car_Entrance.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "石牆",
+   "url": "https://commons.wikimedia.org/wiki/File:Cheung_Kong_Center_sign.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "塔樓",
+   "url": "https://www.openstreetmap.org/way/64897826",
+   "kind": "map"
+  },
+  {
+   "label": "地塊",
+   "url": "https://www.openstreetmap.org/way/295407286",
+   "kind": "map"
+  },
+  {
+   "label": "公園",
+   "url": "https://www.openstreetmap.org/way/295407287",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": [
+  "https://fpf.ccidahk.gov.hk/en/location/detail.php?id=580",
+  "https://commons.wikimedia.org/wiki/Category:Cheung_Kong_Center",
+  "https://www.e-architect.com/hong-kong/cheung-kong-centre",
+  "https://www.openstreetmap.org/way/295407328",
+  "https://www.openstreetmap.org/way/295407430",
+  "https://www.openstreetmap.org/way/699757714",
+  "https://www.openstreetmap.org/way/699757715",
+  "https://www.openstreetmap.org/way/699757716",
+  "https://commons.wikimedia.org/wiki/File:Cheung_Kong_center.jpg",
+  "https://commons.wikimedia.org/wiki/File:HK_Central_Connaught_Road_Central_near_City_Hall_view_office_buildings_HSBC_HQ_n_Cheung_Kong_Center_n_Bank_of_China_Tower_n_SCBank_HQ_March_2026_N13P_01.jpg"
+ ]
+}

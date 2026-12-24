@@ -104,7 +104,10 @@ export async function openPage({width=1280,height=800,scale=1}={}){
     async goto(url){
       const loaded=new Promise(done=>listeners.set("Page.loadEventFired",done));
       await send("Page.navigate",{url});
-      await Promise.race([loaded,sleep(30000)]);
+      // The timer is cleared, or it would hold the finished program open for the rest of the 30 s.
+      let timer;
+      await Promise.race([loaded,new Promise(done=>{timer=setTimeout(done,30000);})]);
+      clearTimeout(timer);
     },
     // Runs an expression in the page and returns its JSON value. Promises are awaited.
     async evaluate(expression){

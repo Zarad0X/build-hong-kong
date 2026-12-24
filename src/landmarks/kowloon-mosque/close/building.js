@@ -63,7 +63,7 @@ window.kowloonMosqueBuilding=L=>{
   L.shade(red,"terrace",`vec2 q=hkPos.xz;float fw=kmFine(q),near=1.-smoothstep(.004,.02,fw);
     vec2 g=q/vec2(3.35);vec2 r=min(fract(g+.5),1.-fract(g+.5))*3.35;float h=hsHash(floor(g+.5));
     float a=hsValue(q*.38+h*3.),b=hsValue(q*1.6+5.),c=hsValue(q*7.);
-    vec3 c0=mix(vec3(.150,.047,.040),vec3(.185,.070,.060),a)*(.86+.22*h);
+    vec3 c0=mix(vec3(.150,.055,.047),vec3(.185,.080,.069),a)*(.86+.22*h);
     c0=mix(c0,vec3(.20,.120,.102),.45*smoothstep(.50,.85,b*.7+c*.35));
     // Places where the coating is gone.
     float worn=smoothstep(.60,.68,hsValue(q*.55+20.)*.72+c*.30);c0=mix(c0,vec3(.060,.046,.044)*(.8+.5*b),worn*.72);
@@ -82,7 +82,7 @@ window.kowloonMosqueBuilding=L=>{
     for(const c of[-6.35,0,6.35])for(const i of[-1,0,1]){const u=c+i*1.7505;
       place(roof,m.arch,arch,k,u,sill,P-.35,PS,PH,1);
       // One arch of the middle group on the north side is an open doorway.
-      if(k===1&&c===0&&i===0){block(roof,m.dark,k,u-.76,u+.76,Y.terrace+.02,sill+2.95,P-.9,P-.88);continue;}
+      if(k===1&&c===0&&i===0){block(roof,m.door,k,u-.76,u+.76,Y.terrace+.02,sill+2.95,P-.9,P-.88);continue;}
       place(roof,m.jali,sheet,k,u,sill+1.53,P-.335,1.63,3.06);}
     for(const[a,b]of[[-P,-6.35-grp],[-6.35+grp,-grp],[grp,6.35-grp],[6.35+grp,P]]){
       wall(roof,m.marble,k,a,b,sill,ptop,P);

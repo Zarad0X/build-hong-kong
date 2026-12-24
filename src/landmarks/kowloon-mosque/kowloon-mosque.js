@@ -19,7 +19,7 @@ window.buildKowloonMosque=detail=>{
 
   // ---- Seen from the map: the same outline with painted sheets for arches, tiles and merlons.
   function distant(){
-    const stone=mat(0xcfcdc5,.8),soffit=mat(0xa8a399,.9),shell=mat(0xc9c9c5,.75),red=mat(0x93594a,.95),felt=mat(0x595b5b,.95),grey=mat(0xaeaca5,.9),
+    const stone=mat(0xbdbab2,.8),soffit=mat(0xa8a399,.9),shell=mat(0xbcbcb8,.75),red=mat(0x7c453d,.95),felt=mat(0x5c5a56,.95),grey=mat(0xaeaca5,.9),
       lawn=mat(0x44563a,.95),leaf=mat(0x35472c,.95),pave=mat(0x8b8981,.95),road=mat(0x85837d,.95),dark=mat(0x4a443e,.9),green=mat(0x2c5847,.7),brick=mat(0x804b3a,.95),step=mat(0x86817a,.95),steel=mat(0x8d8b84,.6,.3);
     const picture=(w,h,paint)=>{const m=mat(0xffffff,.85);m.map=hk.canvas(w,h,paint);m.map.anisotropy=8;return m;};
     const arches=(n,groups)=>picture(1024,groups?192:160,(c,W,Q)=>{c.fillStyle="#d6d5ce";c.fillRect(0,0,W,Q);const u=W/(groups?20.4:N*PITCH);
@@ -64,7 +64,7 @@ window.buildKowloonMosque=detail=>{
     entrance:{target:[0,4.7,17.2],theta:.10,phi:1.49,distance:17,fieldOfView:45},
     dome:{target:[0,20.5,1.5],theta:.56,phi:1.25,distance:30,fieldOfView:42},
     minaret:{target:[-15.6,19.2,15.4],theta:-.52,phi:1.40,distance:19.5,fieldOfView:42},
-    park:{target:[15.5,9.5,3],theta:.95,phi:1.40,distance:36,fieldOfView:46},
+    park:{target:[17,8.5,4],theta:.80,phi:1.22,distance:37,fieldOfView:46},
     roofs:{target:[0,15,0],theta:.42,phi:.62,span:52,frameWidth:66},
     night:{target:[0,9.5,14.5],theta:-.12,phi:1.46,distance:38,fieldOfView:46,lightScale:[.22,.28,.24],exposure:1.26,note:"入夜：石級燈帶、窗花後的燈光、大堂與門廊；亮度按 2019、2022 年照片估計"}
   });

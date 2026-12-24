@@ -35,7 +35,7 @@ window.kowloonMosqueEntrance=L=>{
 
   // ---- Foyer: patterned floor, pale walls, three crystal lamps, notice boards and a counter along the back.
   {const x=11.6,z0=8,z1=ZW-.02,y1=5.12,b=m.room;
-    quad(base,b,[-x,F+.01,z1],[x,F+.01,z1],[x,F+.01,z0],[-x,F+.01,z0]);quad(base,b,[-x,y1,z0],[x,y1,z0],[x,y1,z1],[-x,y1,z1]);
+    quad(base,b,[-x,F+.01,ZW+.06],[x,F+.01,ZW+.06],[x,F+.01,z0],[-x,F+.01,z0]);quad(base,b,[-x,y1,z0],[x,y1,z0],[x,y1,z1],[-x,y1,z1]);
     quad(base,b,[-x,F,z0],[x,F,z0],[x,y1,z0],[-x,y1,z0]);quad(base,b,[-x,F,z1],[-x,F,z0],[-x,y1,z0],[-x,y1,z1]);quad(base,b,[x,F,z0],[x,F,z1],[x,y1,z1],[x,y1,z0]);
     box(base,b,0,y1-.09,10.0,2*x,.18,1.0);
     for(const u of[-3.6,3.6])box(base,b,u,(F+y1)/2,9.6,.62,y1-F,.62);

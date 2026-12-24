@@ -231,20 +231,20 @@ window.kowloonMosqueMaterials=L=>{
   // ---- Plain parts.
   shade(m.room=std(0xe8e3d4,.8),"room",`vec3 n=kmN;float deep=clamp((15.-hkPos.z)/7.,0.,1.);vec2 q=kmFace(hkPos,n);
     vec3 c=diffuseColor.rgb;
-    if(n.y>.6){vec2 g=hkPos.xz/2.1,r=abs(fract(g)-.5)*2.1;float bord=step(.62,max(r.x,r.y));float v=hsValue(hkPos.xz*2.3+hsValue(hkPos.xz*5.)*1.4);c=mix(vec3(.50,.42,.30)*(.9+.2*hsValue(hkPos.xz*vec2(2.,14.))),mix(vec3(.70,.66,.57),vec3(.48,.34,.18),smoothstep(.55,.75,v)),bord);}
+    if(n.y>.6){vec2 g=hkPos.xz/2.1,r=abs(fract(g)-.5)*2.1;float bord=step(.62,max(r.x,r.y));float v=hsValue(hkPos.xz*2.3+hsValue(hkPos.xz*5.)*1.4);c=mix(vec3(.50,.42,.30)*(.9+.2*hsValue(hkPos.xz*vec2(2.,14.))),mix(vec3(.70,.66,.57),vec3(.48,.34,.18),smoothstep(.45,.95,v)*.45),bord);}
     float spot=0.;for(int i=0;i<3;i++){vec3 d=hkPos-vec3(float(i-1)*7.088,5.1,11.6);spot+=1./(1.+1.1*dot(d,d));}
     float l=(.17+.05*n.y)*(1.-.45*deep)+.62*spot;outgoingLight=c*l*mix(vec3(1.,.97,.90),vec3(2.0,1.94,1.72),kmNight);`);
   shade(m.dark=std(0x2b2826,.9),"dark","outgoingLight=diffuseColor.rgb*.30;");
   shade(m.iron=std(0x24262a,.5,.3),"iron",`vec3 n=kmN;outgoingLight*=.8+.4*hsValue(hkPos.xy*17.+hkPos.z*9.);outgoingLight+=vec3(.03)*pow(max(n.y*.5+.5,0.),2.)*hkStrength;`);
   shade(m.gold=std(0xc79a42,.35,.35),"gold",`vec3 n=kmN,ray=hsRay();vec3 r=hsSoft(hkPos,reflect(ray,n),.16);outgoingLight=diffuseColor.rgb*(.50*dot(outgoingLight,vec3(.333))/.30+r*1.1*hkStrength*(1.-.85*kmNight));
-    if(kmNight>.5)outgoingLight=diffuseColor.rgb*(vec3(.16)+kmLamps(hkPos,n)*.6);`);
+    if(kmNight>.5)outgoingLight=diffuseColor.rgb*(vec3(.38)+kmLamps(hkPos,n)*.7);`);
   street.steel(m.steel=std(0xaaa9a4,.34,.6),{tint:[.60,.585,.55],blur:.14,grain:.2,key:"km"});
   street.steel(m.galv=std(0x9a9c9c,.4,.5),{tint:[.52,.53,.53],blur:.22,grain:.2,key:"km2"});
   shade(m.tubeWhite=std(0xc2c1bb,.55),"tubewhite",HOLD+`vec3 n=kmN;float k=hsValue(vec2(hkPos.x*9.+hkPos.z*7.,hkPos.y*8.));outgoingLight*=.9+.12*k;outgoingLight=mix(outgoingLight,outgoingLight*vec3(.55,.50,.44),smoothstep(.72,.86,k)*.8);${LAMPS}`);
   shade(m.louvre=std(0xb9bab7,.55,.2),"louvre",HOLD+`vec3 n=kmN;vec2 q=kmFace(hkPos,n);outgoingLight*=(.88+.18*hsValue(q*vec2(1.3,7.)))*mix(1.,.55,smoothstep(.3,.9,-n.y));${LAMPS}`);
   shade(m.fin=std(0x5a5048,.7),"fin",`vec3 n=kmN;outgoingLight*=.7+.5*hsValue(vec2(hkPos.x*9.+hkPos.z*9.,hkPos.y*2.));`);
-  shade(m.brick=std(0x8a4b38,.9),"brick",HOLD+`vec3 n=kmN;vec2 q=kmFace(hkPos,n),s=vec2(.225,.075),g=q/s;g.x+=mod(floor(g.y),2.)*.5;vec2 r=min(fract(g),1.-fract(g))*s;float fw=kmFine(q);
-    outgoingLight*=(.78+.42*hsHash(floor(g)))*(.88+.2*hsValue(q*1.1));outgoingLight=mix(outgoingLight,vec3(.36,.32,.28)*lum0,(1.-smoothstep(.004,.008+fw,min(r.x,r.y)))*min(1.,.014/fw)*.8);outgoingLight*=1.-.2*exp(-hkPos.y*2.);${LAMPS}`);
+  shade(m.brick=std(0x7f4b39,.9),"brick",HOLD+`vec3 n=kmN;vec2 q=kmFace(hkPos,n),s=vec2(.225,.075),g=q/s;g.x+=mod(floor(g.y),2.)*.5;vec2 r=min(fract(g),1.-fract(g))*s;float fw=kmFine(q);
+    outgoingLight*=(.78+.42*hsHash(floor(g)))*(.88+.2*hsValue(q*1.1));outgoingLight=mix(outgoingLight,vec3(.36,.32,.28)*lum0,(1.-smoothstep(.004,.008+fw,min(r.x,r.y)))*min(1.,.014/fw)*.5);outgoingLight*=1.-.2*exp(-hkPos.y*2.);${LAMPS}`);
   shade(m.leafbase=std(0x2e3a22,.95),"leafbase",`vec2 q=hkPos.xz;outgoingLight*=.55+.6*hsValue(q*3.)+.5*(hsHash(floor(q*22.))-.5);`);
   shade(m.soil=std(0x4a3d2e,.98),"soil",`vec2 q=hkPos.xz;float g=hsValue(q*1.7)*.6+hsValue(q*6.)*.4;outgoingLight*=.65+.5*g;outgoingLight=mix(outgoingLight,outgoingLight*vec3(.70,1.05,.50),smoothstep(.42,.62,g)*.9);outgoingLight*=.85+.3*hsHash(floor(q*45.));`);
   // Lamps: plain bright surfaces that change at night.

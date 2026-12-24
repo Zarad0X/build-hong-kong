@@ -10,7 +10,7 @@ window.kowloonMosqueStreet=L=>{
     vec2 s=gate?vec2(1.55,1.9):vec2(.60,.30),g=q/s;if(!gate)g.x+=mod(floor(g.y),2.)*.5;vec2 id=floor(g),r=min(fract(g),1.-fract(g))*s;float h=hsHash(id);
     vec3 c=mix(vec3(.205,.200,.192),vec3(.255,.248,.236),h)*(.82+.30*hsValue(q*.5));
     if(!gate&&hsHash(floor(q/vec2(3.6,2.4)))>.86)c=mix(c,vec3(.33,.22,.15),.6);
-    if(gate)c*=.90+.16*step(.5,fract(q.y*34.))*near;
+    if(gate)c*=.66+.12*step(.5,fract(q.y*34.))*near;
     c*=1.-.5*(1.-smoothstep(.003,.007+fw,min(r.x,r.y)))*min(1.,.012/fw);
     c*=1.+near*.22*(hsHash(floor(q*190.))-.5);c*=1.-.30*smoothstep(.62,.80,hsValue(q*vec2(1.1,.8)+7.)*.6+hsValue(q*4.)*.4);
     c*=1.-.40*step(.985,hsHash(floor(q*6.)))*(1.-smoothstep(.03,.05,length(fract(q*6.)-.5)*.166))*near;
@@ -37,7 +37,7 @@ window.kowloonMosqueStreet=L=>{
     #define KM_BAR(v,h) (1.-smoothstep((h)-fw*.5,(h)+fw*.5,abs(v)))
     w=max(w,KM_BAR(q.y-33.25,.06)*step(fract(q.x/3.),.5));
     float a=mod(q.x+34.,17.)-3.2;vec2 t=vec2((q.y-31.35)/2.9+.5,a/8.6);
-    if(t.x>0.&&t.x<1.&&t.y>0.&&t.y<1.)w=max(w,texture2D(kmWords,vec2(t.x,1.-t.y)).a);
+    if(t.x>0.&&t.x<1.&&t.y>0.&&t.y<1.)w=max(w,texture2D(kmWords,t).a);
     c=mix(c,vec3(.46,.29,.04)*(.8+.3*n2),KM_BAR(q.y-29.85,.05)*mix(.4,.95,worn));c=mix(c,vec3(.46,.46,.43)*(.85+.25*n2),w*mix(.35,.92,worn));
     float light=dot(outgoingLight,vec3(.333))/max(dot(diffuseColor.rgb,vec3(.333)),.01);outgoingLight=c*light*.92;if(kmNight>.5)outgoingLight+=c*vec3(.75,.62,.45)*.45;`,"");
   {const old=road.onBeforeCompile,key=road.customProgramCacheKey?.();road.onBeforeCompile=(s,r)=>{old(s,r);s.uniforms.kmWords={value:words};s.fragmentShader="uniform sampler2D kmWords;\n"+s.fragmentShader;};if(key)road.customProgramCacheKey=()=>key+"-words";}
@@ -48,7 +48,7 @@ window.kowloonMosqueStreet=L=>{
   const roofing=std(0x6d7d74,.6,.1);shade(roofing,"roofing",L.HOLD+`vec3 n=kmN;vec2 q=hkPos.xz;outgoingLight*=n.y>.3?vec3(.62,.68,.62)*(.8+.4*hsValue(q*vec2(.8,2.))):vec3(1.05);if(kmNight>.5)outgoingLight+=n.y<0.?vec3(.34,.33,.28):diffuseColor.rgb*.08;`);
   const postgrey=std(0x4c5450,.5,.3);shade(postgrey,"postgrey",L.HOLD+`outgoingLight*=.9+.2*hsValue(hkPos.xy*vec2(9.,3.));`);
   const red=std(0xa8382a,.6);shade(red,"collar",`outgoingLight*=.9;`);
-  const poster=std(0xcfd3cf,.35);shade(poster,"poster",`vec3 n=kmN,ray=hsRay();vec2 q=vec2(hkPos.x,hkPos.y);float g=smoothstep(.5,2.3,q.y);outgoingLight=mix(vec3(.085,.105,.11),vec3(.17,.20,.20),g)*(.96+.05*hsValue(q*vec2(1.,3.)))*mix(1.,3.4,kmNight)+hsSoft(hkPos,reflect(ray,n),.05)*(.05+.4*pow(1.-abs(dot(n,ray)),4.))*hkStrength*(1.-.8*kmNight);`);
+  const poster=std(0xcfd3cf,.35);shade(poster,"poster",`vec3 n=kmN,ray=hsRay();vec2 q=vec2(hkPos.x,hkPos.y);float g=smoothstep(.5,2.3,q.y);outgoingLight=mix(vec3(.085,.105,.11),vec3(.17,.20,.20),g)*(.96+.05*hsValue(q*vec2(1.,3.)))*mix(1.,2.3,kmNight)+hsSoft(hkPos,reflect(ray,n),.05)*(.05+.4*pow(1.-abs(dot(n,ray)),4.))*hkStrength*(1.-.8*kmNight);`);
   const pane=std(0x6f8784,.2,.0,{transparent:true,depthWrite:false});shade(pane,"pane",`vec3 n=kmN,ray=hsRay();float f=.05+.6*pow(1.-abs(dot(n,ray)),4.);outgoingLight=hsStreet(hkPos,reflect(ray,n))*f*(1.-.8*kmNight)+vec3(.02);diffuseColor.a=clamp(f+.10,0.,.9);outgoingLight/=diffuseColor.a;`);
   const shelter=(x0,x1)=>{
     const n=Math.max(1,Math.round((x1-x0)/2.75)),w=(x1-x0)/n,zb=26.95,z1=28.55;
@@ -74,7 +74,7 @@ window.kowloonMosqueStreet=L=>{
   const r=window.HK_PROPS.roadside({hk,group:ground,seed:"kowloon-mosque"});
   // Guard rails with green posts, as in 2023 and 2026.
   for(const[a,b]of[[-30,-17.2],[-13,-5.4],[-.8,1.2],[2.8,5.0],[6.4,13.6]]){r.rail([[a,29.12],[b,29.12]],{});for(const x of[a-.12,b+.12]){box(ground,green,x,.56,29.12,.11,1.12,.11);box(ground,green,x,1.15,29.12,.15,.07,.15);}}
-  r.cover(-3.2,25.4,{size:.6});r.cover(9.0,24.8,{size:.7});r.cover(-11,31.6,{y:-.15,size:.7,turn:.2});r.grate(3.2,29.72,{y:-.15,turn:0});r.grate(-19,29.72,{y:-.15,turn:0});
+  r.cover(-3.2,25.4,{size:.6});r.cover(9.0,24.8,{size:.7});r.cover(-6.6,31.9,{y:-.15,size:.7,turn:.2});r.grate(3.2,29.72,{y:-.15,turn:0});r.grate(-19,29.72,{y:-.15,turn:0});
   r.finish("street");
   // A northbound bus at the third stop, kerb on its left.
   const bus=window.HK_PROPS.bus({model:"e500mmc-12",livery:"kmb",routeNumber:"1",destination:["樂富","Lok Fu"],ad:0,seed:105,passengers:.4},L.atlas?"mapExterior":"viewer");bus.position.set(20.4,-.15,31.15);bus.name="kowloon-mosque_bus";ground.add(bus);

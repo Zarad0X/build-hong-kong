@@ -52,7 +52,9 @@ window.kowloonMosquePark=L=>{
   const boxes=L.hedges=[];
   for(const[x0,x1,n]of[[19.4,21.15,8],[30.3,31.4,7]]){const L0=19.6,L1=1.6,w=(L0-L1)/n;for(let i=0;i<n;i++){const z=L0-w*(i+.5),y=stepAt(z)+(x0<20?.95:.55);box(ground,m.planter,(x0+x1)/2,y/2,z,x1-x0,y,w-.02);boxes.push([(x0+x1)/2,y,z,x1-x0-.12,w-.16,i,x0<20]);
       if(x0<20){const e=x1+.012;box(ground,m.steel,e,y-.34,z+.3,.05,.17,.34);box(ground,m.stepLamp,e+.012,y-.34,z+.3,.05,.12,.28);}}}
-  box(ground,m.wall,X1+1.35,4.6,10.4,.25,9.2,18.8);
+  // Foot of the white wall of the neighbouring arcade.
+  {const x=X1+1.24,w=.24,a=[1,9.0],b=[19.8,3.0];for(const[s,z0,z1]of[[-1,a,b],[1,b,a]]){const X=s<0?x:x+w;quad(ground,m.wall,[X,-.05,z0[0]],[X,-.05,z1[0]],[X,z1[1],z1[0]],[X,z0[1],z0[0]]);}
+    quad(ground,m.wall,[x,b[1],b[0]],[x+w,b[1],b[0]],[x+w,a[1],a[0]],[x,a[1],a[0]]);quad(ground,m.wall,[x,-.05,b[0]],[x+w,-.05,b[0]],[x+w,b[1],b[0]],[x,b[1],b[0]]);quad(ground,m.wall,[x+w,-.05,a[0]],[x,-.05,a[0]],[x,a[1],a[0]],[x+w,a[1],a[0]]);}
   // Stainless handrails: at both sides and two double ones in the middle, a piece for every flight.
   const rail=(x,twin)=>{for(const[z,y,n,d]of FL){const i=FL.findIndex(q=>q[0]===z),h=H[i],z1=z-(n-1)*d,a=[x,y+1.0,z+.25],b=[x,y+h+.95,z1-.1];for(const o of twin?[-.075,.075]:[0])beam(ground,m.steel,[x+o,a[1],a[2]],[x+o,b[1],b[2]],.05);if(!twin)beam(ground,m.steel,[x,a[1]-.42,a[2]],[x,b[1]-.42,b[2]],.035);
       for(const t of[0.02,.5,.98]){const zz=a[2]+(b[2]-a[2])*t,yy=a[1]+(b[1]-a[1])*t;for(const o of twin?[-.075,.075]:[0])box(ground,m.steel,x+o,yy-.52,zz,.045,1.04,.045);}}};
@@ -89,6 +91,8 @@ window.kowloonMosquePark=L=>{
   for(let i=0;i<13;i++){const h=(i+1)*2.4/13;box(ground,teal,-31.5,h/2,22.4-i*.33,5.0,h,.34);}
   box(ground,m.step,-31.5,1.2,15.3,5.0,2.4,5.8);for(let i=0;i<30;i++)box(ground,m.step,-31.6,1.2+i*.08,12.4-i*.42,4.6,2.4+i*.16,.43);
   box(ground,m.brick,-34.1,1.9,16.2,.3,3.8,12.6);
+  // Side wall of the upper flight.
+  for(const x of[-34.05,-29.15])for(let i=0;i<30;i+=5){const h=2.4+(i+5)*.16+.35;if(x<-30||i<12)box(ground,m.wall,x,h/2,12.4-(i+2)*.42,.26,h,2.12);}
   for(const x of[-33.6,-31.4,-29.2]){beam(ground,m.steel,[x,1.05,22.7],[x,3.4,18.3],.05);beam(ground,m.steel,[x,.62,22.7],[x,2.97,18.3],.035);for(const t of[0,.5,1])box(ground,m.steel,x,.5+2.35*t,22.7-4.4*t,.05,1.1,.05);}
   // White gate to the park at the head of the steps.
   for(const x of[-33.8,-31.6,-29.4])box(ground,m.white,x,3.5,13.6,.14,2.2,.14);for(const[a,b]of[[-33.7,-31.7],[-31.5,-29.5]]){for(let i=0;i<=10;i++)box(ground,m.white,a+(b-a)*i/10,3.45,13.6,.03,1.9,.03);for(const y of[2.55,3.4,4.35])box(ground,m.white,(a+b)/2,y,13.6,b-a,.05,.05);}

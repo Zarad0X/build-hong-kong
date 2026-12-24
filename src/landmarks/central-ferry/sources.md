@@ -1,0 +1,15 @@
+## 中環天星碼頭 · `central-ferry`
+
+- [七號碼頭地圖輪廓](<https://www.openstreetmap.org/way/1483823681>)
+- [八號碼頭地圖輪廓](<https://www.openstreetmap.org/way/1483823685>)
+- [中環碼頭連接大樓輪廓](<https://www.openstreetmap.org/way/31821670>)
+- [鐘樓與連接大樓實景](<https://commons.wikimedia.org/wiki/File:Star_Ferry_Pier,_Central.JPG>)
+- [海濱雙碼頭與海事博物館實景](<https://commons.wikimedia.org/wiki/File:Pier_7_-_Hong_Kong_-_Sarah_Stierch.jpg>)
+- [鐘樓與海濱夜景實景](<https://commons.wikimedia.org/wiki/File:Central_Star_Ferry_Pier_Night.jpg>)
+- [香港海事博物館](<https://www.hkmaritimemuseum.org/>)
+- [七號碼頭東立面實景](<https://commons.wikimedia.org/wiki/File:Central_Pier_7_viewed_from_Hong_Kong_Maritime_Museum.jpg>)
+- [七號碼頭與天星小輪停泊實景](<https://commons.wikimedia.org/wiki/File:Central_Star_Ferry_Pier_section.JPG>)
+- [七號碼頭二樓入口與指南針地板](<https://commons.wikimedia.org/wiki/File:Central_Pier_7_Level_2_Entrance_2014.jpg>)
+- [七號碼頭柱牌與轉角旋轉樓梯](<https://commons.wikimedia.org/wiki/File:HK_Central_Man_Yiu_Street_Star_Ferry_Pier_no_7_May-2013.JPG>)
+- [八號碼頭海事博物館東立面實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Maritime_Museum_14-01-2023.jpg>)
+- [八號碼頭連橋入口與樓梯實景](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Maritime_Museum_@_Central_Ferry_Pier_No_8_01.jpg>)

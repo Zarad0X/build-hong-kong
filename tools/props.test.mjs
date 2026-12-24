@@ -1,0 +1,314 @@
+// The shared props are seeded generators: the same parameters always give the same model,
+// another seed gives another individual, explicit facts are kept, and every detail stays
+// within its triangle budget.
+import assert from "node:assert/strict";
+import test from "node:test";
+import {atlasContext} from "./sandbox.mjs";
+
+// A context with every prop kind loaded at the close tier, as a landmark listing them would get.
+async function propsContext(){
+  const ctx=await atlasContext();
+  await ctx.HK_LOADER.loadProps(Object.keys(ctx.HK_PROP_SCRIPTS),"close");
+  return ctx;
+}
+
+// The banyan's close model is mostly leaf cards and the Blender trunk; its detail is in the
+// leaf atlas, the bark and the trunk's shape (docs/props.md).
+const budgets={tree:{map:800,close:42000},bus:{map:800,close:40000},
+  topiary:{map:600,close:18000},pot:{map:200,close:3000}};
+const makers=P=>({tree:(seed,d)=>P.tree({seed},d),bus:(seed,d)=>P.bus({seed},d),
+  topiary:(seed,d)=>P.topiary({form:"tree",seed,bed:["none","square","round"][seed%3]},d),pot:(seed,d)=>P.topiary({form:"pot",seed},d)});
+const details=[["map","map"],["close","mapExterior"],["close",undefined]];
+
+// Geometry, vertex colours and what each material shows: buses of one model share their
+// geometry and differ in paint, pictures and grime.
+function fingerprint(group){
+  let sum=0,count=0;const looks=[];
+  group.traverse(o=>{
+    if(!o.isMesh)return;
+    for(const name of ["position","color"]){
+      const a=o.geometry.attributes[name]?.array??[];
+      for(let i=0;i<a.length;i++)sum+=a[i]*((i%7)+1);
+      count+=a.length;
+    }
+    for(const m of [].concat(o.material))looks.push(m.color?.getHexString(),m.map?.uuid,m.emissiveMap?.uuid,m.userData.grime?.dirt?.toFixed(3));
+  });
+  return `${count}:${sum.toFixed(4)}:${looks.join(",")}`;
+}
+
+test("tubes face outward, so a front-side material shows their near wall",async()=>{
+  const ctx=await atlasContext();
+  await ctx.HK_LOADER.loadProps(["tree"],"close");
+  const {T,builder,tube}=ctx.HK_PROPS.lib,b=builder();
+  tube(b,[new T.Vector3(0,0,0),new T.Vector3(1,0,0),new T.Vector3(2,0,0)],()=>.5,8,()=>[1,1,1]);
+  const g=b.geometry(),pos=g.attributes.position,index=g.index.array;
+  const p=[0,1,2].map(k=>new T.Vector3().fromBufferAttribute(pos,index[k]));
+  const n=new T.Vector3().crossVectors(p[1].clone().sub(p[0]),p[2].clone().sub(p[0]));
+  const centre=p[0].clone().add(p[1]).add(p[2]).multiplyScalar(1/3),out=new T.Vector3(0,centre.y,centre.z);
+  assert(n.dot(out)>0,"the first face of a tube points away from its axis");
+});
+
+test("props are deterministic per seed and differ between seeds",async()=>{
+  const ctx=await propsContext(),P=ctx.HK_PROPS;
+  for(const make of Object.values(makers(P))){
+    for(const [,detail] of details){
+      assert.equal(fingerprint(make(5,detail)),fingerprint(make(5,detail)));
+      const prints=new Set(Array.from({length:8},(_,seed)=>fingerprint(make(seed,detail))));
+      assert(prints.size>=7,`only ${prints.size} different models from 8 seeds at detail ${detail}`);
+    }
+  }
+});
+
+test("explicit facts are kept and do not shift the other random choices",async()=>{
+  const ctx=await propsContext(),P=ctx.HK_PROPS,T=ctx.THREE;
+  const tree=P.tree({species:"banyan",seed:3,height:14,spread:20,form:"dome"});
+  const box=new T.Box3().setFromObject(tree);
+  assert(Math.abs(box.max.y-14)<14*.15,`banyan asked for 14 m is ${box.max.y.toFixed(1)} m tall`);
+  assert.equal(tree.userData.prop.form,"dome");
+  assert.equal(P.tree({seed:3,height:14}).userData.prop.lean,P.tree({seed:3}).userData.prop.lean);
+  const bus=P.bus({seed:2,model:"e500mmc-12",livery:"citybus",routeNumber:"104",destination:["銅鑼灣","Causeway Bay"]});
+  assert.deepEqual([bus.userData.prop.model,bus.userData.prop.livery,bus.userData.prop.routeNumber],["e500mmc-12","citybus","104"]);
+  assert.equal(P.bus({seed:2}).userData.prop.dirt,P.bus({seed:2,livery:"kmb"}).userData.prop.dirt);
+  for(const [model,length] of [["e500mmc-12",12],["e500mmc-12.8",12.8]])for(const detail of ["map",undefined]){
+    const size=new T.Box3().setFromObject(P.bus({seed:1,model},detail).getObjectByName("prop_bus_body")).getSize(new T.Vector3());
+    assert(Math.abs(size.x-length)<.02&&Math.abs(size.y-4.12)<.02&&Math.abs(size.z-2.55)<.02,`${model} ${detail??"close"} body is ${size.toArray().map(v=>v.toFixed(2))}`);
+  }
+});
+
+test("props stay within their triangle budgets",async()=>{
+  const ctx=await propsContext(),P=ctx.HK_PROPS;
+  for(const [kind,make] of Object.entries(makers(P))){
+    for(const [tier,detail] of details)for(let seed=0;seed<16;seed++){
+      const n=P.triangles(make(seed,detail));
+      assert(n<=budgets[kind][tier],`${kind} seed ${seed} at ${detail??"viewer"}: ${n} triangles, budget ${budgets[kind][tier]}`);
+    }
+  }
+});
+
+test("unknown names fail with the list of known ones",async()=>{
+  const ctx=await propsContext(),P=ctx.HK_PROPS;
+  assert.throws(()=>P.tree({species:"oak"}),/Known: banyan/);
+  assert.throws(()=>P.tree({form:"cone"}),/Known: dome/);
+  assert.throws(()=>P.topiary({form:"cone"}),/Known: tree, pot/);
+  assert.throws(()=>P.topiary({bed:"oval"}),/Known: none, square, round/);
+  assert.throws(()=>P.bus({model:"4-axle"}),/Known: e500mmc-12.8, e500mmc-12/);
+  assert.throws(()=>P.bus({livery:"some-operator"}),/Known: kmb, kmb-red/);
+});
+
+test("clipped plants keep their stated size, stand on the ground and match between tiers",async()=>{
+  const ctx=await propsContext(),P=ctx.HK_PROPS,T=ctx.THREE;
+  const box=o=>new T.Box3().setFromObject(o);
+  for(let seed=0;seed<8;seed++)for(const detail of ["map",undefined]){
+    const tree=P.topiary({seed,height:6,spread:5,crownBase:2.4},detail),crown=box(tree.getObjectByName(detail?"prop_topiary_crown":"prop_topiary_leaves"));
+    const width=Math.max(crown.max.x-crown.min.x,crown.max.z-crown.min.z),name=`seed ${seed} ${detail??"close"}`;
+    assert(Math.abs(crown.max.y-6)<.6,`${name}: ${crown.max.y.toFixed(2)} m tall, asked for 6`);
+    assert(Math.abs(width-5)<1.1,`${name}: ${width.toFixed(2)} m wide, asked for 5`);
+    assert(Math.abs(crown.min.y-2.4)<.6,`${name}: crown starts at ${crown.min.y.toFixed(2)} m, asked for 2.4`);
+    assert(box(tree).min.y>-.3&&box(tree).min.y<.02,`${name}: planted in the ground, from ${box(tree).min.y.toFixed(2)} m`);
+    // No twig pokes out through the clipped face.
+    const wood=box(tree.getObjectByName("prop_topiary_wood"));
+    assert(wood.max.y<crown.max.y&&wood.max.x<crown.max.x&&wood.min.x>crown.min.x&&wood.max.z<crown.max.z&&wood.min.z>crown.min.z,`${name}: wood outside the crown`);
+    const pot=box(P.topiary({form:"pot",seed,height:1.5,spread:.95},detail));
+    assert(Math.abs(pot.max.y-1.5)<.15&&pot.min.y>-.02,`pot ${name}: ${pot.min.y.toFixed(2)} to ${pot.max.y.toFixed(2)} m`);
+  }
+  const facts=P.topiary({seed:3}).userData.prop,asked=P.topiary({seed:3,height:6.2,bed:"round"}).userData.prop;
+  assert.deepEqual([asked.lean,asked.stems,asked.fresh,asked.height,asked.bed],[facts.lean,facts.stems,facts.fresh,6.2,"round"]);
+  assert.throws(()=>P.topiary({height:2,crownBase:1.8}),/at least 0.8 m/);
+});
+
+test("clipped plants need neither the banyan nor any close-only file",async()=>{
+  const ctx=await atlasContext();
+  assert.deepEqual([...ctx.HK_PROP_SCRIPTS.topiary.close],[],"topiary has no close files");
+  await ctx.HK_LOADER.loadProps(["topiary"],"close");
+  assert.equal(ctx.HK_BANYAN_TRUNKS,undefined,"the banyan trunks must not be downloaded");
+  assert.equal(ctx.HK_PROPS.tree,undefined);
+  for(const form of ctx.HK_PROPS.topiaryForms)assert(ctx.HK_PROPS.triangles(ctx.HK_PROPS.topiary({form,seed:1}))>1000);
+});
+
+// The banyan as it was when clipped plants were added (its leaf helpers moved to core.js then).
+// Changing the banyan on purpose? Look at the gallery, then update these numbers.
+test("the banyan's output has not drifted",async()=>{
+  const ctx=await propsContext(),out=[];
+  for(const detail of ["map",undefined])for(const seed of [0,3]){
+    let sum=0,count=0;
+    ctx.HK_PROPS.tree({seed},detail).traverse(o=>{
+      if(!o.isMesh)return;
+      for(const name of ["position","normal","color","uv"]){const a=o.geometry.attributes[name]?.array??[];count+=a.length;for(let i=0;i<a.length;i++)sum+=a[i]*((i%7)+1);}
+    });
+    out.push([count,Math.round(sum)]);
+  }
+  assert.deepEqual(out,[[2580,7893],[2580,6192],[242560,604355],[251108,448931]]);
+});
+
+// The Blender meshes (src/shared/props/bus-*.js, rebuilt by `npm run props -- rebuild`): every
+// factory loads, is finite, has unit normals and texture coordinates inside the atlas.
+test("the bus meshes are well formed and within the file limit",async()=>{
+  const {readFile,readdir}=await import("node:fs/promises");
+  const path=await import("node:path");
+  const folder=path.join(import.meta.dirname,"..","src","shared","props");
+  const files=(await readdir(folder)).filter(f=>/^bus-.*\.js$/.test(f));
+  assert(files.length>=3,"bus-shell.js, bus-parts.js and bus-gear.js");
+  const ctx=await propsContext(),T=ctx.THREE;
+  let factories=0;
+  for(const file of files){
+    const text=await readFile(path.join(folder,file),"utf8");
+    assert(Buffer.byteLength(text)<=400*1024,file+" is over 400 KB");
+    for(const [,name] of text.matchAll(/window\.(makeHKBus\w+)=/g)){
+      factories++;
+      const g=ctx[name](T),p=g.attributes.position.array,n=g.attributes.normal?.array,uv=g.attributes.uv?.array;
+      assert(p.length&&p.every(Number.isFinite),name+": positions");
+      assert(n,name+": normals");
+      for(let i=0;i<n.length;i+=3)assert(Math.abs(Math.hypot(n[i],n[i+1],n[i+2])-1)<.02,name+": normal "+i/3);
+      if(uv)assert(uv.every(v=>v>=0&&v<=1),name+": uv outside 0..1");
+    }
+  }
+  assert(factories>=20,`only ${factories} factories`);
+});
+
+// The distant bus needs only the map tier (core.js and bus.js, which keeps the distant shell);
+// the Blender meshes in bus-*.js come with the close tier.
+test("the map bus loads without the close files",async()=>{
+  const ctx=await atlasContext();
+  await ctx.HK_LOADER.loadProps(["bus"],"map");
+  assert.equal(ctx.makeHKBusShell,undefined,"bus-shell.js must not load with the map tier");
+  const P=ctx.HK_PROPS,bus=P.bus({seed:4},"map");
+  assert(P.triangles(bus)>300&&P.triangles(bus)<=800,`map bus has ${P.triangles(bus)} triangles`);
+  assert.throws(()=>P.bus({seed:4}),/close tier/);
+});
+
+test("props load on demand: nothing in the shared bundle, a kind's close files only with the close tier",async()=>{
+  const ctx=await atlasContext();
+  assert.equal(ctx.HK_PROPS,undefined,"HK_PROPS must not be in the page's shared scripts");
+  const kinds=ctx.HK_PROP_SCRIPTS;
+  assert(kinds.tree&&kinds.bus,"tree and bus are prop kinds");
+  for(const [kind,files] of Object.entries(kinds)){
+    assert.equal(files.map[0],"shared/props/core.js");
+    assert(files.close.every(file=>file.startsWith(`shared/props/${kind}-`)),`${kind}: close files are <kind>-*.js`);
+  }
+  await ctx.HK_LOADER.loadProps(["tree"],"map");
+  assert.equal(typeof ctx.HK_PROPS.tree,"function");
+  assert.equal(ctx.HK_PROPS.bus,undefined,"loading trees must not load buses");
+  ctx.HK_PROPS.tree({seed:1},"map");
+});
+
+test("the banyan trunks from Blender decode, sit on the ground and carry their limb sockets",async()=>{
+  const ctx=await atlasContext();
+  await ctx.HK_LOADER.loadProps(["tree"],"close");
+  const trunks=ctx.HK_BANYAN_TRUNKS;
+  assert(Array.isArray(trunks)&&trunks.length>=4,"tree-trunks.js holds the trunk variants");
+  for(const entry of trunks){
+    const bytes=Buffer.from(entry.data,"base64"),n=entry.vertices;
+    assert.equal(bytes.length,n*6+n+(n%2)+entry.triangles*6,`${entry.name}: packed size`);
+    const pos=new Int16Array(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+n*6));
+    const index=new Uint16Array(bytes.buffer.slice(bytes.byteOffset+n*7+n%2,bytes.byteOffset+bytes.length));
+    assert(index.every(i=>i<n),`${entry.name}: triangle indices in range`);
+    let minY=Infinity;for(let i=1;i<pos.length;i+=3)minY=Math.min(minY,pos[i]);
+    assert(minY>=-80&&minY<=0,`${entry.name}: the cut at the ground is at ${minY} mm`);
+    assert(entry.sockets.length>=3&&entry.sockets.every(s=>s.length===7&&s[1]>entry.fork-.5&&s[6]>0),`${entry.name}: limb sockets above the fork`);
+    // The trunk's top is the fork's dome: round its middle, the highest point in each of 12
+    // directions stays under a metre above the fork for most directions. Strands climbing
+    // past the fork and turning back would stand there as a ring of posts.
+    const ring=new Array(12).fill(0);
+    for(let i=0;i<n;i++){
+      const x=pos[i*3]/1000,y=pos[i*3+1]/1000,z=pos[i*3+2]/1000,h=Math.hypot(x,z);
+      if(h<entry.radius*.3||h>entry.radius*.8)continue;
+      const k=Math.floor((Math.atan2(z,x)+Math.PI)/(2*Math.PI)*12)%12;ring[k]=Math.max(ring[k],y);
+    }
+    const median=ring.sort((a,b)=>a-b)[6];
+    assert(median<entry.fork+.9,`${entry.name}: round the trunk's top the strands reach ${median.toFixed(2)} m, the fork is at ${entry.fork} m`);
+    // Each socket is measured on the mesh: what lies beyond it is within its radius, so the
+    // branch grown there wraps the end of the limb.
+    for(const s of entry.sockets){
+      let worst=0;
+      for(let i=0;i<n;i++){
+        const v=[pos[i*3]/1000-s[0],pos[i*3+1]/1000-s[1],pos[i*3+2]/1000-s[2]],t=v[0]*s[3]+v[1]*s[4]+v[2]*s[5];
+        if(t<.02)continue;
+        const perp=Math.hypot(v[0]-t*s[3],v[1]-t*s[4],v[2]-t*s[5]);
+        if(perp<s[6]*2)worst=Math.max(worst,perp-s[6]);
+      }
+      assert(worst<.02,`${entry.name}: the limb end beyond a socket sticks out ${worst.toFixed(3)} m`);
+    }
+  }
+  // Every seed picks a trunk, scales it and continues its limbs: the trunk is in the model.
+  const names=new Set();
+  for(let seed=0;seed<16;seed++){
+    const tree=ctx.HK_PROPS.tree({seed});
+    assert(tree.getObjectByName("prop_banyan_trunk"),"the close banyan has the Blender trunk");
+    names.add(tree.userData.prop.trunk);
+  }
+  assert(names.size>=3,`16 seeds use only ${names.size} trunk variants`);
+});
+
+// three.js runs onBeforeCompile before it expands #include, so a replacement aimed at text inside
+// a chunk silently does nothing.
+test("leaf cards are lit the same on both faces",async()=>{
+  const ctx=await propsContext(),P=ctx.HK_PROPS,T=ctx.THREE;
+  for(const [name,group] of [["banyan",P.tree({species:"banyan",seed:1})],["topiary",P.topiary({form:"tree",seed:1})],["pot",P.topiary({form:"pot",seed:1})]]){
+    let leaves=0;
+    group.traverse(o=>{
+      if(!o.geometry?.attributes.card)return;
+      const {vertexShader,fragmentShader}=T.ShaderLib.standard,shader={vertexShader,fragmentShader,uniforms:{}};
+      o.material.onBeforeCompile(shader);
+      assert.match(shader.fragmentShader,/float faceDirection = 1\.0;/,`${name}: ${o.name}`);
+      assert.doesNotMatch(shader.fragmentShader,/#include <normal_fragment_begin>/);
+      leaves++;
+    });
+    assert(leaves>0,`${name} has no leaf cards`);
+  }
+});
+
+// The garden and the street materials exist only close up (docs/props.md).
+const planted=(P,T,seed)=>{
+  const group=new T.Group(),k=P.garden({group,seed}),sizes={},measure=(name,make)=>{
+    const before=P.triangles(group);make();k.plant(name);sizes[name]=P.triangles(group)-before;};
+  measure("norfolk",()=>k.norfolk(0,0,0,14,{age:.6}));measure("hoopPine",()=>k.hoopPine(8,0,0,15));
+  for(const kind of ["airy","big","feather","olive","slim"])measure(kind,()=>k.broadleaf(16,0,0,5.5,{kind}));
+  measure("fern",()=>k.fern(0,0,8,1.1));measure("clump",()=>k.clump(4,0,8,"white",.6));measure("bottleTree",()=>k.bottleTree(8,0,8,5));
+  return {group,sizes};
+};
+test("garden plants are deterministic per seed, stay within their budgets and refuse the map tier",async()=>{
+  const ctx=await propsContext(),P=ctx.HK_PROPS,T=ctx.THREE,a=planted(P,T,"a"),b=planted(P,T,"a"),c=planted(P,T,"b");
+  assert.equal(fingerprint(a.group),fingerprint(b.group),"the same seed gives the same garden");
+  assert.notEqual(fingerprint(a.group),fingerprint(c.group),"another seed gives another garden");
+  const most={norfolk:9000,hoopPine:9000,airy:2500,big:6000,feather:6000,olive:7000,slim:6000,fern:200,clump:12,bottleTree:3500};
+  for(const [name,n] of Object.entries(a.sizes)){
+    assert(n>0,`${name}: something grows`);assert(n<=most[name],`${name}: ${n} triangles, at most ${most[name]}`);
+  }
+  const far=await atlasContext();await far.HK_LOADER.loadProps(["garden","street"],"map");
+  assert.throws(()=>far.HK_PROPS.garden({}),/close detail only/);assert.throws(()=>far.HK_PROPS.street({}),/close detail only/);
+});
+
+const furnished=(ctx,seed)=>{
+  const T=ctx.THREE,group=new T.Group(),hk=ctx.makeHKFinishes(new T.Group(),undefined),k=ctx.HK_PROPS.roadside({hk,group,seed});
+  k.rail([[0,0],[9,0],[9,5]]);for(const x of [0,4,8]){k.signal(x,1);k.lamp(x,2);k.hydrant(x,3);k.bin(x,4);k.floodlight(x,3,5);k.cover(x,6);k.grate(x,7);}
+  k.tactile(0,8,{count:6});k.line([[0,9],[20,9]],{dash:2,gap:4});k.line([[0,10],[20,10]],{color:"yellow"});
+  return {group,k,made:k.finish("road")};
+};
+test("roadside furniture is deterministic per seed, drawn as instances and close range only",async()=>{
+  const ctx=await propsContext(),P=ctx.HK_PROPS,a=furnished(ctx,"a"),b=furnished(ctx,"a"),c=furnished(ctx,"b");
+  const matrices=o=>o.made.filter(m=>m.isInstancedMesh).map(m=>[...m.instanceMatrix.array].map(v=>v.toFixed(4)).join()).join("|");
+  assert.equal(matrices(a),matrices(b),"the same seed gives the same street");
+  assert.notEqual(matrices(a),matrices(c),"another seed leans and turns differently");
+  assert(a.made.length<=30,`${a.made.length} meshes for everything placed`);
+  assert.equal(a.k.finish().length,0,"nothing is drawn twice");
+  // The dashes: four of 2 m in 20 m, so four quads.
+  assert.equal(a.made.find(m=>m.name==="road_paint").geometry.index.count,4*6);
+  const T=ctx.THREE,far=new T.Box3().setFromObject(a.group);
+  assert(far.min.y>-.05&&far.max.y<11,"everything stands on the ground");
+  const keys=[a.k.asphalt(),a.k.asphalt({along:"x"}),a.k.bricks(),a.k.bricks({turn:true}),c.k.asphalt()].map(m=>m.customProgramCacheKey());
+  assert.equal(new Set(keys).size,keys.length,"surfaces that differ in code must not share a program");
+  const map=await atlasContext();await map.HK_LOADER.loadProps(["roadside"],"map");
+  assert.throws(()=>map.HK_PROPS.roadside({}),/close detail only/);
+});
+
+test("street materials get their own shader for every set of options",async()=>{
+  const ctx=await propsContext(),T=ctx.THREE,hk=ctx.makeHKFinishes(new T.Group(),undefined),s=ctx.HK_PROPS.street({hk}),t=ctx.HK_PROPS.street({hk,ground:"c*=.9;"});
+  const all=[s.sheets("a",2.2,[.98]),s.sheets("a",3,[.98]),s.sheets("a",2.2),t.sheets("a",2.2),s.setts("a",0x777777,[.24,.14]),s.setts("a",0x777777,[.1,.1]),
+    s.setts("a",0x777777,[.1,.1],{circle:[2,3]}),s.paving(0x999999,[.4,.75]),s.granite()];
+  const keys=all.map(m=>m.customProgramCacheKey());
+  assert.equal(new Set(keys).size,keys.length,"materials that differ in code must not share a program");
+  for(const m of all){
+    const shader={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <opaque_fragment>"};m.onBeforeCompile(shader);
+    assert(!/undefined|NaN|\[object/.test(shader.fragmentShader),"every option reaches the shader");
+  }
+});

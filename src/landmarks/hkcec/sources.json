@@ -1,0 +1,32 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "SOM 設計與照片",
+   "url": "https://www.som.com/projects/hong-kong-convention-and-exhibition-centre/",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "原新翼平面",
+   "url": "https://www.usmodernist.org/WORLD/WA-1998-71.pdf#page=94",
+   "kind": "pdf"
+  },
+  {
+   "label": "中庭擴建",
+   "url": "https://www.wongouyang.com/projects/hong-kong-convention-and-exhibition-centre/",
+   "kind": "page"
+  },
+  {
+   "label": "海濱實景",
+   "url": "https://www.eoc.org.hk/s/thewayweare/en/Photo.asp?ID=20",
+   "kind": "page"
+  },
+  {
+   "label": "地圖輪廓",
+   "url": "https://www.openstreetmap.org/way/26490011",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": []
+}

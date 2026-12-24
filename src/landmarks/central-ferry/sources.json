@@ -1,0 +1,49 @@
+{
+  "status": "draft",
+  "sources": [
+    {
+      "label": "七號碼頭地圖輪廓",
+      "url": "https://www.openstreetmap.org/way/1483823681",
+      "kind": "map"
+    },
+    {
+      "label": "八號碼頭地圖輪廓",
+      "url": "https://www.openstreetmap.org/way/1483823685",
+      "kind": "map"
+    },
+    {
+      "label": "中環碼頭連接大樓輪廓",
+      "url": "https://www.openstreetmap.org/way/31821670",
+      "kind": "map"
+    },
+    {
+      "label": "鐘樓與連接大樓實景",
+      "url": "https://commons.wikimedia.org/wiki/File:Star_Ferry_Pier,_Central.JPG",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "海濱雙碼頭與海事博物館實景",
+      "url": "https://commons.wikimedia.org/wiki/File:Pier_7_-_Hong_Kong_-_Sarah_Stierch.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "鐘樓與海濱夜景實景",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Star_Ferry_Pier_Night.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "香港海事博物館",
+      "url": "https://www.hkmaritimemuseum.org/",
+      "kind": "page"
+    }
+  ],
+  "tile_recipes": [],
+  "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Central_Pier_7_viewed_from_Hong_Kong_Maritime_Museum.jpg",
+    "https://commons.wikimedia.org/wiki/File:Central_Star_Ferry_Pier_section.JPG",
+    "https://commons.wikimedia.org/wiki/File:Central_Pier_7_Level_2_Entrance_2014.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_Man_Yiu_Street_Star_Ferry_Pier_no_7_May-2013.JPG",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Maritime_Museum_14-01-2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Maritime_Museum_@_Central_Ferry_Pier_No_8_01.jpg"
+  ]
+}

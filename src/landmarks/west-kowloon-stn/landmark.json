@@ -15,14 +15,18 @@
   "shape": "流線型鋁板波浪屋頂在南端摺出雙翼懸挑雨棚，弧形玻璃幕牆透出室內巨型傾斜 V 形鋼柱，西側綠化空間盤旋登上天空走廊與維港觀景台。",
   "credit": "Andrew Bromberg at Aedas · 港鐵公司 · 柯士甸道西 3 號",
   "builtBy": "bclz19",
+  "props": ["street", "garden", "roadside", "tree"],
   "sources": [
     ["Aedas 項目資料", "https://www.aedas.com/en/what-we-do/featured-projects/hong-kong-west-kowloon-station"],
-    ["ArchDaily 建築圖說與實景", "https://www.archdaily.com/904251/west-kowloon-station-andrew-bromberg-at-aedas"],
+    ["港鐵高速鐵路車站介紹", "https://www.highspeed.mtr.com.hk/en/about/station-intro.html"],
     ["地政總署航空照片", "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/18/214204/114403.png"],
-    ["南立面與摺翼懸挑實景", "https://commons.wikimedia.org/wiki/File:Hong_Kong_West_Kowloon_Station_exterior%EF%BC%88East%EF%BC%892021_08_part1.jpg"],
-    ["西南側疊翼與綠化坡道", "https://commons.wikimedia.org/wiki/File:Hong_Kong_West_Kowloon_Station_(20181005131909).jpg"],
-    ["東南側拱翼與匯民道實景", "https://commons.wikimedia.org/wiki/File:Southeast_facade_of_Hong_Kong_West_Kowloon_Station_(20180909112523).jpg"],
-    ["中庭 V 形鋼柱實景", "https://commons.wikimedia.org/wiki/File:Atrium_of_HK_West_Kowloon_Station_(20180923074943).jpg"],
+    ["南立面與摺翼懸挑實景（2023-12）", "https://commons.wikimedia.org/wiki/File:Hong_Kong_West_Kowloon_Station_exterior%EF%BC%88East%EF%BC%892023_12_part1.jpg"],
+    ["西面入口與廣場鋪磚實景（2023-12）", "https://commons.wikimedia.org/wiki/File:Hong_Kong_West_Kowloon_Station_exterior%EF%BC%88West%EF%BC%892023_12_part2.jpg"],
+    ["南立面與前庭護欄實景（2021-08）", "https://commons.wikimedia.org/wiki/File:Hong_Kong_West_Kowloon_Station_exterior%EF%BC%88East%EF%BC%892021_08_part1.jpg"],
+    ["綠化空間與天空走廊實景（2021-08）", "https://commons.wikimedia.org/wiki/File:Hong_Kong_West_Kowloon_Station_Green_Plaza_and_Sky_Corridor_2021_08_part1.jpg"],
+    ["天空走廊植栽與石階實景（2021-08）", "https://commons.wikimedia.org/wiki/File:Hong_Kong_West_Kowloon_Station_Vegeration_Coverage_at_Sky_Corridor_2021_08_part2.jpg"],
+    ["東南側拱翼與匯民道實景（2020-10）", "https://commons.wikimedia.org/wiki/File:Hong_Kong_West_Kowloon_Station_2020_10_part1.jpg"],
+    ["中庭大堂與 V 形鋼柱實景（2023-01）", "https://commons.wikimedia.org/wiki/File:Hong_Kong_West_Kowloon_Station_B3_16-01-2023.jpg"],
     ["地圖輪廓", "https://www.openstreetmap.org/way/623740603"]
   ],
   "views": [

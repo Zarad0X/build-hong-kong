@@ -1,7 +1,7 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/kaitak-cruise/nw_prow_loop.py -- src/landmarks/kaitak-cruise/close/nw-prow-loop.js
-Sculpted NW rounded-arch terminal nose loop curving over North Terrace & Shing Fung Road vehicle entrance (Foster + Partners, 2013).
-Origin in Three.js local metres: mounted at (x=-179.0, y=11.6, z=-2.47), extending along -X to x=-73.8 (world x=-252.8).
-Verified against ref_17_night_roundabout.jpg, ref_24_roof_terrace.jpg, ref_03_aerial_2023.png, landsd_strip_nw.png.
+Sculpted NW low-profile rounded-arch terminal nose loop curving tightly over North Terrace & Shing Fung Road entrance (Foster + Partners, 2013).
+Origin in Three.js local metres: mounted at (x=-190.0, y=11.6, z=-2.47), extending along -X to x=-63.0 (world x=-253.0).
+Verified against 05.jpg (2013-11), 03.jpg (2014-11), and 02.jpg (2020-12).
 """
 import sys
 sys.dont_write_bytecode = True
@@ -22,64 +22,63 @@ def to_bl(tx, ty, tz):
 bm = bmesh.new()
 
 HALF_W = 35.17
-LOOP_LEN = 61.0  # extends along -X from 0 (world x=-192.0) to -61.0 (world x=-253.0)
+LOOP_LEN = 63.0  # extends along -X from 0 (world x=-190.0) to -63.0 (world x=-253.0)
 
 def outer_plan(s):
     a = abs(s)
     sgn = 1.0 if s >= 0 else -1.0
-    if a >= 0.65:
-        t = (1.0 - a) / 0.35
-        x = -22.0 * t
+    if a >= 0.68:
+        t = (1.0 - a) / 0.32
+        x = -24.0 * t
         z = sgn * HALF_W
     else:
-        ang = (a / 0.65) * (math.pi * 0.5)
+        ang = (a / 0.68) * (math.pi * 0.5)
         ca = math.cos(ang)
         sa = math.sin(ang)
-        # NW end has a slightly squarer rounded-rectangle prow than the parabolic SE end (landsd_strip_nw.png!)
-        x = -22.0 - (LOOP_LEN - 22.0) * (ca ** 0.72)
+        x = -24.0 - (LOOP_LEN - 24.0) * (ca ** 0.72)
         z = sgn * HALF_W * (sa ** 0.78)
     return x, z
 
 def inner_plan(s):
     a = abs(s)
     sgn = 1.0 if s >= 0 else -1.0
-    if a >= 0.65:
-        t = (1.0 - a) / 0.35
-        x = -18.0 * t
+    if a >= 0.68:
+        t = (1.0 - a) / 0.32
+        x = -20.0 * t
         z = sgn * (HALF_W - 12.6)
     else:
-        ang = (a / 0.65) * (math.pi * 0.5)
+        ang = (a / 0.68) * (math.pi * 0.5)
         ca = math.cos(ang)
         sa = math.sin(ang)
-        x = -18.0 - 31.5 * (ca ** 0.76)
-        z = sgn * (HALF_W - 11.4) * (sa ** 0.80)
+        x = -20.0 - 30.5 * (ca ** 0.76)
+        z = sgn * (HALF_W - 11.6) * (sa ** 0.80)
     return x, z
 
 def shell_profile(s, v):
+    """Low, sleek, compact NW collar arch hugging the L2 North Terrace glass balustrade (05.jpg!)."""
     ox, oz = outer_plan(s)
     ix, iz = inner_plan(s)
     a = abs(s)
-    # NW loop rises gently above the open North Terrace balcony (ref_17_night_roundabout.jpg & ref_24_roof_terrace.jpg!)
-    # Clear arched opening beneath the NW collar framing the sky view above the terrace!
-    u_arch = max(0.0, math.cos(a * math.pi * 0.5)) ** 1.35
+    u_arch = max(0.0, math.cos(a * math.pi * 0.5)) ** 1.45
 
-    y_bot_edge = 0.0 + 11.4 * (u_arch ** 1.25)   # clear portal opening above terrace (world y~23m)
-    y_top_edge = 10.6 + 3.6 * (u_arch ** 1.1)    # sleek crown reaches y=14.2m (world y=25.8m)
+    # Low compact arch opening directly above L2 terrace railing (world y~17.6m soffit, ~21.0m crown — never floating high!)
+    y_bot_edge = 0.0 + 6.0 * (u_arch ** 1.25)    # world y = 11.6m at flanks -> 17.6m low sleek portal above terrace!
+    y_top_edge = 10.6 - 0.6 * (u_arch ** 1.1)    # world y = 22.2m at flanks -> 21.6m tight crown hugging terrace (05.jpg!)
 
     theta = v * (math.pi * 0.5)
-    t_plan = (1.0 - math.cos(theta)) * (1.0 - 0.30 * u_arch) + v * (0.30 * u_arch)
+    t_plan = (1.0 - math.cos(theta)) * (1.0 - 0.28 * u_arch) + v * (0.28 * u_arch)
     px = ox + (ix - ox) * t_plan
     pz = oz + (iz - oz) * t_plan
 
     y_flank = y_bot_edge + (y_top_edge - y_bot_edge) * (math.sin(theta) ** 0.78)
-    y_apex = y_bot_edge + (y_top_edge - y_bot_edge) * (1.0 - 0.32 * ((v - 0.35) ** 2))
+    y_apex = y_bot_edge + (y_top_edge - y_bot_edge) * (0.18 + 0.82 * (math.sin(theta) ** 0.72))
     py = y_flank * (1.0 - u_arch) + y_apex * u_arch
 
     # Gentle aerodynamic nose bevel at outer NW lip
-    px -= 1.6 * (u_arch ** 1.5) * ((1.0 - v) ** 1.6)
+    px -= 1.1 * (u_arch ** 1.4) * ((1.0 - v) ** 1.5)
     return Vector((px, py, pz))
 
-NS = 52
+NS = 56
 NV = 12
 
 pts = []
@@ -100,11 +99,11 @@ for i in range(NS + 1):
             nrm = Vector((0, 1, 0))
         else:
             nrm.normalize()
-        to_out = p - Vector((-22.0, 2.0, 0.0))
+        to_out = p - Vector((-24.0, 2.0, 0.0))
         if nrm.dot(to_out) < 0:
             nrm = -nrm
         v_frac = j / NV
-        thick = 0.36 + 0.86 * (math.sin(v_frac * math.pi) ** 0.6)
+        thick = 0.30 + 0.42 * (math.sin(v_frac * math.pi) ** 0.65)
         p_out = p + nrm * (thick * 0.5)
         p_in = p - nrm * (thick * 0.5)
         o_row.append(bm.verts.new(to_bl(p_out.x, p_out.y, p_out.z)))
@@ -143,5 +142,5 @@ write_mesh(
     obj.data,
     "ktctNwProwLoop",
     sys.argv[sys.argv.index("--") + 1],
-    "Kai Tak Cruise Terminal sculpted NW rounded-arch terminal nose loop (Blender 5.2.6, 0.1 mm units).",
+    "Kai Tak Cruise Terminal sculpted NW low-profile rounded-arch terminal nose loop (Blender 5.2.6, 0.1 mm units).",
 )

@@ -1,10 +1,8 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/kaitak-cruise/facade_rib_bay.py -- src/landmarks/kaitak-cruise/close/facade-rib-bay.js
-Sculpted 11.3m curved silver-aluminium Level 2 promenade shell bay with crisp rounded-triangle arch cutout (Foster + Partners, 2013).
-Origin in Three.js local metres:
-  X in [-5.65..+5.65] (11.3m structural bay pitch)
-  Y in [0.0..+10.6]   (mounted at L2 cornice y=11.6m -> rises to roof edge y=22.2m!)
-  Z in [-12.6..0.0]   (0.0 at outer facade edge, sweeping inward -12.6m onto rooftop park edge; rotate ry=pi for NE flank!)
-Verified against ref_09_level2_2016.jpg, ref_05_june_2014.jpg, ref_07_2021_part2.jpg, ref_25_kwun_tong_side.jpg.
+Sculpted 11.75m curved champagne-silver Level 2 promenade shell bay with wide, bottom-hugging rounded-triangle cutout (Foster + Partners, 2013).
+39 bays per flank from x=-190.0 to +268.25 (bay #20 centered at x=+50.875m -> clears Spatial Probe #2 at x=50.95, y=14.2!).
+Cutout ratio ~1.55:1 (W:H ~9.9m x 6.35m) hugging the bottom cornice with slender sloped ribs, wide solid metallic curved roof shoulder above,
+and smooth 66-segment / 6-step rounded inner reveal bevel matching 32.jpg, 36.jpg, 29.jpg, 23.jpg, and 14.jpg!
 """
 import sys
 sys.dont_write_bytecode = True
@@ -24,10 +22,11 @@ def to_bl(tx, ty, tz):
 
 bm = bmesh.new()
 
-HALF_X = 5.65     # total bay width = 11.30m
+HALF_X = 5.875    # total bay width = 11.75m (39 bays = 458.25m, -190.0..+268.25)
 SHELL_H = 10.6    # matches SE prow & NW loop flank height (world y=11.6..22.2m)
 SHELL_D = 12.6    # curves inward 12.6m from outer facade edge onto roof park perimeter
-THICK = 0.72      # sculptural thickness of the curved aluminum shell (ref_09_level2_2016.jpg!)
+THICK = 0.68      # sculptural thickness of the curved aluminum shell (32.jpg!)
+ARC_S = 14.8      # metric mapping scale along v in [0, 1]
 
 def surf_pt(u, v):
     """Map parametric (u in [-1, 1], v in [0, 1]) onto the smooth Foster aerodynamic quarter-ellipse shell."""
@@ -43,24 +42,17 @@ def surf_pt(u, v):
     nrm = Vector((0.0, ny / nlen, nz / nlen))
     return Vector((x, y, z)), nrm
 
-def build_rounded_triangle_loop(n_total=48):
-    """Build exact convex flat-bottomed rounded triangle in (u, v) matching ref_05, ref_09, ref_25!
-    Zero bottom dimple, zero pear pinch: straight level sill along v=0.075, crisp gently sloping sides,
-    generously rounded bottom corners and apex!
+def build_rounded_triangle_loop():
+    """Build crisp wide flat-bottomed rounded triangle (~1.55:1 W:H) hugging bottom sill (v_bot ~ 0.025)
+    with wide uninterrupted champagne-silver curved shell above (v > 0.455), matching 36.jpg, 29.jpg, 32.jpg!
     """
-    # Three triangle corners (u, v) before corner filleting:
-    # Wide base: (-0.82, 0.075) to (+0.82, 0.075), tall apex at (0.0, 0.72)
-    # Build piecewise cubic/quadratic rounded corners around 3 arcs + 3 straight/gently-bowed edges!
-    # Arc centers & radii in scaled aspect-normalized space (u_scale = HALF_X=5.65, v_scale = ~12.5m arc len):
-    # Work in metric-ish 2D coords (mx = u * 5.65, my = v * 13.5) so fillets are circular & clean!
     P = [
-        Vector(( 4.55, 0.90)),   # bottom-right
-        Vector(( 0.00, 7.55)),   # top apex (v=0.56 -> stays strictly on curved flank face, leaving roof shoulder sleek & solid like ref_11!)
-        Vector((-4.55, 0.90)),   # bottom-left
+        Vector(( 4.96, 0.36)),   # bottom-right (hugs bottom sill, slender rib to neighbor!)
+        Vector(( 0.00, 6.68)),   # top apex (v=0.451 -> wide solid silver shell above!)
+        Vector((-4.96, 0.36)),   # bottom-left
     ]
-    R = [0.95, 0.95, 0.95]       # smooth fillet radii in metres (bottom-R, apex, bottom-L)
+    R = [0.92, 1.05, 0.92]       # generous smooth Foster fillet radii (metres)
 
-    # Compute exact fillet circle centers & tangent start/end angles for each vertex!
     arcs = []
     for i in range(3):
         p_prev = P[(i - 1) % 3]
@@ -68,7 +60,6 @@ def build_rounded_triangle_loop(n_total=48):
         p_next = P[(i + 1) % 3]
         d1 = (p_prev - p_curr).normalized()
         d2 = (p_next - p_curr).normalized()
-        # Interior half-angle
         cos_a = max(-0.99, min(0.99, d1.dot(d2)))
         half_ang = math.acos(cos_a) * 0.5
         rad = R[i]
@@ -79,35 +70,30 @@ def build_rounded_triangle_loop(n_total=48):
         center = p_curr + bis * (rad / math.sin(half_ang))
         a1 = math.atan2(t1.y - center.y, t1.x - center.x)
         a2 = math.atan2(t2.y - center.y, t2.x - center.x)
-        # Ensure counterclockwise sweep from a1 -> a2
         da = (a2 - a1) % (2.0 * math.pi)
         arcs.append((center, rad, a1, da, t1, t2))
 
-    # Sample perimeter evenly: 3 arcs (8 pts each = 24) + 3 straight sides (8 pts each = 24) = 48 pts total!
-    # Start right at bottom-right mid-edge or right corner so angular order matches ray from centroid (0, 3.6)
+    # High smoothness: 12 segments per corner arc + 10 per straight edge = 66 pts around aperture (zero faceting in 32.jpg!)
     pts_m = []
     for i in range(3):
         center, rad, a1, da, t1, t2 = arcs[i]
-        # Arc i (8 segments)
-        for k in range(8):
-            ang = a1 + da * (k / 8.0)
+        for k in range(12):
+            ang = a1 + da * (k / 12.0)
             pts_m.append(Vector((center.x + rad * math.cos(ang), center.y + rad * math.sin(ang))))
-        # Straight side from t2 of arc i to t1 of arc (i+1)%3 (8 segments)
         p_start = t2
         p_end = arcs[(i + 1) % 3][4]
-        for k in range(8):
-            f = k / 8.0
+        for k in range(10):
+            f = k / 10.0
             pts_m.append(p_start.lerp(p_end, f))
 
-    # Convert back to (u, v)
-    return [(p.x / HALF_X, p.y / 13.5) for p in pts_m]
+    return [(p.x / HALF_X, p.y / ARC_S) for p in pts_m]
 
-inner_uv = build_rounded_triangle_loop(48)
+inner_uv = build_rounded_triangle_loop()
 N_ANG = len(inner_uv)
 
-# Map each inner point radially from centroid (0, 0.30) to outer bay rectangle u in [-1, 1], v in [0, 1]
+# Map each inner point radially from centroid (0, 0.20) to outer bay rectangle u in [-1, 1], v in [0, 1]
 outer_uv = []
-uc, vc = 0.0, 0.30
+uc, vc = 0.0, 0.20
 for (u0, v0) in inner_uv:
     du = u0 - uc
     dv = v0 - vc
@@ -144,10 +130,10 @@ for ir in range(N_RAD):
         bm.faces.new((out_rings[ir][ia], out_rings[ir+1][ia], out_rings[ir+1][ian], out_rings[ir][ian]))
         bm.faces.new((in_rings[ir][ia], in_rings[ir][ian], in_rings[ir+1][ian], in_rings[ir+1][ia]))
 
-# Smooth 4-step rounded reveal lip around the crisp rounded-triangle opening (ref_09!)
-N_BEV = 4
+# Silky 6-step rounded reveal lip around the rounded-triangle opening (32.jpg!)
+N_BEV = 6
 bev_rings = [out_rings[0]]
-pc_3d, _ = surf_pt(0.0, 0.26)
+pc_3d, _ = surf_pt(0.0, 0.20)
 pc_bl = to_bl(pc_3d.x, pc_3d.y, pc_3d.z)
 for ib in range(1, N_BEV):
     ang_b = (ib / N_BEV) * math.pi
@@ -160,7 +146,7 @@ for ib in range(1, N_BEV):
         to_c = (pc_bl - mid)
         if to_c.length > 1e-4:
             to_c.normalize()
-        pt = mid + half_vec * math.cos(ang_b) + to_c * (0.08 * math.sin(ang_b))
+        pt = mid + half_vec * math.cos(ang_b) + to_c * (0.07 * math.sin(ang_b))
         ring.append(bm.verts.new(pt))
     bev_rings.append(ring)
 bev_rings.append(in_rings[0])
@@ -176,7 +162,7 @@ for ia in range(N_ANG):
     bm.faces.new((out_rings[N_RAD][ia], in_rings[N_RAD][ia], in_rings[N_RAD][ian], out_rings[N_RAD][ian]))
 
 # Sleek rounded aluminum roof coping bullnose tube along top edge (v=1, z=-12.6, y=10.6)
-R_TUBE = 0.34
+R_TUBE = 0.32
 NT = 10
 tube_l, tube_r = [], []
 for k in range(NT):
@@ -207,5 +193,5 @@ write_mesh(
     obj.data,
     "ktctFacadeRibBay",
     sys.argv[sys.argv.index("--") + 1],
-    "Kai Tak Cruise Terminal 11.3m curved silver promenade bay with rounded-triangle cutout (Blender 5.2.6, 0.1 mm units).",
+    "Kai Tak Cruise Terminal 11.75m curved silver promenade bay with wide bottom-hugging rounded-triangle cutout (Blender 5.2.6, 0.1 mm units).",
 )

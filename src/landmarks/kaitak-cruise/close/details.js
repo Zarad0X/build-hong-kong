@@ -1,16 +1,18 @@
-// Close-up & viewer details for Kai Tak Cruise Terminal (kaitak-cruise).
+// Close-up & viewer master assembly for Kai Tak Cruise Terminal (kaitak-cruise).
 // Loaded on demand for mapExterior and viewer only — never loaded for distant "map".
 // Mounts all five Blender 5.2.6 LTS sculpted geometries with identical visible instance counts in both close tiers:
-//   ktctSeProwArch x 1, ktctNwProwLoop x 1, ktctRadarTower x 1, ktctFacadeRibBay x 84, ktctBoardingGangway x 6.
+//   ktctSeProwArch x 1, ktctNwProwLoop x 1, ktctRadarTower x 1, ktctFacadeRibBay x 78 (39+39), ktctBoardingGangway x 5 (2 NW + 3 SE).
+// Builds Level 2 Promenade (32.jpg), Waiting Hall B interior (17.jpg), Radar Tower deck hardware (08.jpg/37.jpg),
+// SW piled marine quay & repositioned bollards (29.jpg), NE tower louvers & security wire fence (14.jpg).
+// Delegates NW entrance/roundabout/drop-off hall to close/entrance.js and 2.3 ha rooftop park to close/park.js.
 window.buildKaitakCruiseCloseDetails = function(ctx) {
-  const { T, root, hk, groups, mats, consts, nightGroup, dayGlassMats } = ctx;
-  const { podium, shell, roof, gangways, apron, landscaping, roundabout } = groups;
+  const { T, hk, atlas, groups, mats, consts, nightGroup } = ctx;
+  const { podium, shell, gangways, apron } = groups;
   const {
-    silverShellMat, silverPanelMat, darkPodiumMat, darkTrimMat, corniceSilverMat,
-    orangeAccentMat, curtainMat, concourseGlassMat, skylightMat, pergolaGlassMat,
-    balustradeGlassMat, concreteMat, parkPaveMat, lawnMat, waterPoolMat, radomeMat,
+    silverShellMat, corniceSilverMat, darkTrimMat, balustradeGlassMat,
+    concreteMat, radomeMat, darkPodiumMat,
   } = mats;
-  const { Z_NE, Z_SW, Z_MID, HALF_W, Y_L1, Y_L2, Y_ROOF, BAY_W, BAY_START, BAY_COUNT, ATRIUM_XS, PBB_XS } = consts;
+  const { Z_NE, Z_SW, Z_MID, Y_L1, Y_L2, Y_ROOF, BAY_W, BAY_START, BAY_COUNT, PBB_XS } = consts;
 
   const dummy = new T.Object3D();
   function addInst(parent, geo, mat, list, shadow = true) {
@@ -31,96 +33,124 @@ window.buildKaitakCruiseCloseDetails = function(ctx) {
     return im;
   }
 
-  // Close-only specialty finishes
+  // Sleek light-grey architectural metallic finish for the 5 telescopic boarding bridges (02.jpg & 29.jpg!)
   const gangwayMat = new T.MeshStandardMaterial({
-    color: 0x58626b,
-    roughness: 0.44,
-    metalness: 0.42,
+    color: 0xaab2b8,
+    roughness: 0.38,
+    metalness: 0.44,
   });
-  hk.satin(gangwayMat, 0.22);
+  hk.satin(gangwayMat, 0.24);
 
+  const gangwayGlassMat = new T.MeshStandardMaterial({
+    color: 0x3a4d5c,
+    roughness: 0.16,
+    metalness: 0.30,
+  });
+
+  const timberTex = hk.canvas(256, 128, (c, w, h) => {
+    c.fillStyle = "#b47842";
+    c.fillRect(0, 0, w, h);
+    const r = hk.rng(2031);
+    for (let y = 0; y < h; y += 16) {
+      const d = Math.floor((r() - 0.5) * 18);
+      c.fillStyle = `rgb(${178 + d},${116 + Math.floor(d * 0.7)},${62 + Math.floor(d * 0.5)})`;
+      c.fillRect(0, y + 1, w, 13);
+      c.fillStyle = "rgba(44,28,16,0.52)";
+      c.fillRect(0, y + 14, w, 2);
+    }
+  });
+  timberTex.wrapS = timberTex.wrapT = T.RepeatWrapping;
   const timberMat = new T.MeshStandardMaterial({
-    color: 0x9c673b,
-    roughness: 0.64,
+    color: 0xffffff,
+    map: timberTex,
+    roughness: 0.62,
     metalness: 0.04,
   });
 
+  // Satin gunmetal-grey metallic paint for park pergolas, atrium frames & bench legs (06.jpg, 09.jpg, 10.jpg, 35.jpg!)
   const steelPostMat = new T.MeshStandardMaterial({
-    color: 0x3b434a,
-    roughness: 0.42,
-    metalness: 0.48,
+    color: 0x676f77,
+    roughness: 0.36,
+    metalness: 0.44,
   });
+  hk.satin(steelPostMat, 0.28);
 
   const bollardYellowMat = new T.MeshStandardMaterial({
-    color: 0xd9a82b,
+    color: 0xdeae2c,
     roughness: 0.46,
-    metalness: 0.24,
+    metalness: 0.22,
   });
 
   const rubberMat = new T.MeshStandardMaterial({
-    color: 0x1e2226,
-    roughness: 0.86,
+    color: 0x202428,
+    roughness: 0.88,
     metalness: 0.05,
   });
+  hk.weathered(rubberMat, 0.8, 1.8);
 
-  const stoneCurbMat = new T.MeshStandardMaterial({
-    color: 0xc8c7c0,
-    roughness: 0.72,
-    metalness: 0.04,
-  });
+  const stoneCurbMat = ctx.streetProps
+    ? ctx.streetProps.granite()
+    : new T.MeshStandardMaterial({ color: 0xbcbab2, roughness: 0.74, metalness: 0.04 });
 
-  const trunkMat = new T.MeshStandardMaterial({
-    color: 0x5c4734,
-    roughness: 0.88,
-  });
-
-  const foliageA = new T.MeshStandardMaterial({
-    color: 0x3a6e32,
-    vertexColors: true,
-    roughness: 0.84,
-    side: T.DoubleSide,
-  });
-  const foliageB = new T.MeshStandardMaterial({
-    color: 0x50843c,
-    vertexColors: true,
-    roughness: 0.82,
-    side: T.DoubleSide,
-  });
-  const shrubBurgundy = new T.MeshStandardMaterial({
-    color: 0x5c2d3a,
-    vertexColors: true,
-    roughness: 0.86,
-    side: T.DoubleSide,
-  });
+  const helpers = { addInst, steelPostMat, stoneCurbMat, timberMat, bollardYellowMat, rubberMat };
 
   // =========================================================================
-  // 1. BLENDER ASSET #1: ktctSeProwArch (x 1) — Soaring SE Lei Yue Mun Prow Arch
+  // 1. ALL FIVE BLENDER 5.2.6 LTS SCULPTED ASSETS (86 VISIBLE INSTANCES!)
   // =========================================================================
+  // #1: ktctSeProwArch (x 1) — Upward-Sweeping SE Lei Yue Mun Prow Arch (mounted flush at x=+268.25!)
   const seProwMesh = new T.Mesh(window.ktctSeProwArch(T), silverShellMat);
-  seProwMesh.position.set(282.0, Y_L2, Z_MID);
+  seProwMesh.position.set(268.25, Y_L2, Z_MID);
   seProwMesh.castShadow = seProwMesh.receiveShadow = true;
   shell.add(seProwMesh);
 
-  // =========================================================================
-  // 2. BLENDER ASSET #2: ktctNwProwLoop (x 1) — Sweeping NW Rounded Terminal Loop
-  // =========================================================================
+  // #2: ktctNwProwLoop (x 1) — Low-Profile NW Rounded Terminal Loop (mounted flush at x=-190.0!)
   const nwLoopMesh = new T.Mesh(window.ktctNwProwLoop(T), silverShellMat);
-  nwLoopMesh.position.set(-192.0, Y_L2, Z_MID);
+  nwLoopMesh.position.set(-190.0, Y_L2, Z_MID);
   nwLoopMesh.castShadow = nwLoopMesh.receiveShadow = true;
   shell.add(nwLoopMesh);
 
-  // =========================================================================
-  // 3. BLENDER ASSET #3: ktctRadarTower (x 1) — Marine Dept VTS Egg Radar Tower
-  // =========================================================================
+  // #3: ktctRadarTower (x 1) — Marine Dept VTS Paneled Shaft & Forward-Tilted Elongated Egg Radome
   const radarMesh = new T.Mesh(window.ktctRadarTower(T), radomeMat);
   radarMesh.position.set(327.0, Y_ROOF, 18.5);
   radarMesh.castShadow = radarMesh.receiveShadow = true;
   shell.add(radarMesh);
 
-  // =========================================================================
-  // 4. BLENDER ASSET #4: ktctFacadeRibBay (x 84) — Curved Silver Triangular-Cutout Promenade Arcade
-  //    42 continuous bays along SW harbour flank + 42 bays along NE Kwun Tong flank (x=-192..+282.6)!
-  // =========================================================================
+  // Radar Tower Open Dark-Gunmetal Pipe Railing + Microwave Dish Antennas + Brackets (08.jpg & 37.jpg!)
+  const radarHw = new T.Group();
+  radarHw.position.set(327.0, Y_ROOF, 18.5);
+  for (const ry of [16.18, 16.78]) {
+    const ring = new T.Mesh(new T.TorusGeometry(4.20, 0.045, 6, 32), steelPostMat);
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = ry;
+    radarHw.add(ring);
+  }
+  const radarPostList = [];
+  for (let k = 0; k < 16; k++) {
+    const a = (k / 16) * Math.PI * 2;
+    radarPostList.push({ x: Math.cos(a) * 4.20, y: 16.25, z: Math.sin(a) * 4.20, sx: 0.07, sy: 1.15, sz: 0.07 });
+  }
+  addInst(radarHw, new T.CylinderGeometry(0.5, 0.5, 1, 6), steelPostMat, radarPostList, false);
+  // 2 Parabolic White/Grey Microwave Antenna Dishes & Steel Sensor Masts on Gallery Deck (08.jpg!)
+  for (const [dx, dz, rotY] of [[-2.95, 1.85, -2.35], [2.95, -1.65, 0.65]]) {
+    const mast = new T.Mesh(new T.CylinderGeometry(0.08, 0.09, 1.75, 8), steelPostMat);
+    mast.position.set(dx, 16.55, dz);
+    const dish = new T.Mesh(new T.CylinderGeometry(0.68, 0.42, 0.24, 14), corniceSilverMat);
+    dish.position.set(dx * 1.06, 17.05, dz * 1.06);
+    dish.rotation.set(0, rotY, Math.PI / 2);
+    const feed = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 0.45, 6), steelPostMat);
+    feed.position.set(dx * 1.10, 17.05, dz * 1.10);
+    feed.rotation.set(0, rotY, Math.PI / 2);
+    radarHw.add(mast, dish, feed);
+  }
+  // Dark equipment cabinets tucked around upper radome neck (08.jpg!)
+  for (const [ex, ez] of [[1.95, 2.35], [-2.25, -2.10]]) {
+    const eq = new T.Mesh(new T.BoxGeometry(0.95, 1.15, 0.68), darkTrimMat);
+    eq.position.set(ex, 16.30, ez);
+    radarHw.add(eq);
+  }
+  shell.add(radarHw);
+
+  // #4: ktctFacadeRibBay (x 78) — 39 SW + 39 NE Wide Bottom-Hugging Rounded-Triangle Bays (36.jpg & 29.jpg!)
   const ribBayGeo = window.ktctFacadeRibBay(T);
   const ribBayList = [];
   for (let i = 0; i < BAY_COUNT; i++) {
@@ -130,490 +160,485 @@ window.buildKaitakCruiseCloseDetails = function(ctx) {
   }
   addInst(shell, ribBayGeo, silverShellMat, ribBayList, true);
 
-  // =========================================================================
-  // 5. BLENDER ASSET #5: ktctBoardingGangway (x 6) — Articulated Rail-Mounted Cruise PBB Gantries
-  //    3 on Berth 1 (NW) + 3 on Berth 2 (SE), aligned to LandsD Z18 orthophoto & ref_04!
-  // =========================================================================
+  // #5: ktctBoardingGangway (x 5: 2 NW + 3 SE) — Sleek Light-Grey Telescopic Glazed Boarding Bridges (02.jpg & 29.jpg!)
   const pbbGeo = window.ktctBoardingGangway(T);
   const pbbList = PBB_XS.map(x => ({ x, y: 0.0, z: Z_SW }));
   addInst(gangways, pbbGeo, gangwayMat, pbbList, true);
 
-  // =========================================================================
-  // 6. LEVEL 2 OPEN-AIR PROMENADE BALUSTRADES, CEILING BAFFLES & CONCOURSE MULLIONS (ref_09!)
-  // =========================================================================
-  // Continuous stainless-steel & clear-glass safety balustrades inside both curved promenades
-  const baffleCeilingMat = new T.MeshStandardMaterial({ color: 0x767f87, roughness: 0.56, metalness: 0.24 });
-  for (const sgn of [-1, 1]) {
-    const zBal = sgn > 0 ? Z_SW - 2.3 : Z_NE + 2.3;
-    const balGlass = new T.Mesh(new T.BoxGeometry(476.0, 1.25, 0.08), balustradeGlassMat);
-    balGlass.position.set(45.3, Y_L2 + 0.95, zBal);
-    const balRail = new T.Mesh(new T.BoxGeometry(476.0, 0.12, 0.14), corniceSilverMat);
-    balRail.position.set(45.3, Y_L2 + 1.60, zBal);
-    podium.add(balGlass, balRail);
+  // Continuous recessed dark-tinted glazed tunnel window bands + yellow bogie bumpers on all 5 PBBs!
+  const pbbGlazeList = [];
+  const pbbBumperList = [];
+  for (const px of PBB_XS) {
+    // Glazed side strips along the 4 folded telescopic corridors + seaward arm
+    pbbGlazeList.push({ x: px, y: 11.08, z: Z_SW + 6.2, rz: -0.064, sx: 11.8, sy: 1.05, sz: 2.38 });
+    pbbGlazeList.push({ x: px, y: 10.22, z: Z_SW + 10.6, rz: 0.056, sx: 11.8, sy: 1.02, sz: 2.28 });
+    pbbGlazeList.push({ x: px, y: 9.96,  z: Z_SW + 14.8, rz: 0.024, sx: 11.8, sy: 1.02, sz: 2.32 });
+    pbbGlazeList.push({ x: px + 3.1, y: 10.55, z: Z_SW + 19.2, rz: -0.095, sx: 5.6, sy: 1.00, sz: 2.24 });
+    pbbGlazeList.push({ x: px, y: 11.00, z: Z_SW + 24.3, rx: -0.075, sx: 2.02, sy: 0.96, sz: 3.4 });
+    for (const dx of [-8.28, 8.28]) {
+      for (const rz of [3.2, 22.6]) {
+        pbbBumperList.push({ x: px + dx, y: 0.56, z: Z_SW + rz, sx: 0.24, sy: 0.54, sz: 0.96 });
+      }
+    }
+  }
+  addInst(gangways, new T.BoxGeometry(1, 1, 1), gangwayGlassMat, pbbGlazeList, false);
+  addInst(gangways, new T.BoxGeometry(1, 1, 1), bollardYellowMat, pbbBumperList, false);
 
-    // Medium-grey slatted ceiling acoustic baffles overhead along Level 2 promenade (ref_09_level2_2016.jpg!)
-    const zBaf = sgn > 0 ? Z_SW - 6.8 : Z_NE + 6.8;
-    const baffle = new T.Mesh(new T.BoxGeometry(476.0, 0.25, 4.4), baffleCeilingMat);
-    baffle.position.set(45.3, Y_ROOF - 0.85, zBaf);
+  // =========================================================================
+  // 2. LEVEL 2 OPEN-AIR PROMENADE (32.jpg!)
+  //    Full-length stainless-framed clear glass seaward railing + recessed silver drainage gutter,
+  //    dark charcoal flamed granite pavers + dark border strip, fine linear metallic strip ceiling
+  //    with tiny crisp pin downlights, large smooth silver aluminum wall panels & 6-seat curved-leg benches!
+  // =========================================================================
+  const baffleTex = hk.canvas(512, 256, (c, w, h) => {
+    // Fine dense parallel metallic silver-grey linear ceiling louver strips (32.jpg top!)
+    c.fillStyle = "#1d2126";
+    c.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 6) {
+      c.fillStyle = "#7a828a";
+      c.fillRect(0, y, w, 2.2);
+      c.fillStyle = "#485058";
+      c.fillRect(0, y + 2.2, w, 1.0);
+    }
+    // Tiny crisp pin LED downlights recessed neatly between linear strips (NO big yellow pancakes!)
+    c.fillStyle = "#fff4d8";
+    for (const x of [64, 192, 320, 448]) {
+      for (const y of [63, 189]) {
+        c.beginPath(); c.arc(x, y, 2.8, 0, Math.PI * 2); c.fill();
+      }
+    }
+  });
+  baffleTex.wrapS = baffleTex.wrapT = T.RepeatWrapping;
+  baffleTex.repeat.set(92, 1);
+
+  const baffleEmissiveTex = hk.canvas(512, 256, (c, w, h) => {
+    c.fillStyle = "#000000";
+    c.fillRect(0, 0, w, h);
+    c.fillStyle = "#fff2cc";
+    for (const x of [64, 192, 320, 448]) {
+      for (const y of [63, 189]) {
+        c.beginPath(); c.arc(x, y, 3.2, 0, Math.PI * 2); c.fill();
+      }
+    }
+  });
+  baffleEmissiveTex.wrapS = baffleEmissiveTex.wrapT = T.RepeatWrapping;
+  baffleEmissiveTex.repeat.set(92, 1);
+
+  const baffleCeilingMat = new T.MeshStandardMaterial({
+    color: 0xffffff,
+    map: baffleTex,
+    emissive: new T.Color(0xffe8b8),
+    emissiveMap: baffleEmissiveTex,
+    emissiveIntensity: 1.0,
+    roughness: 0.44,
+    metalness: 0.48,
+  });
+
+  const seatShellMat = new T.MeshStandardMaterial({ color: 0x42352f, roughness: 0.38, metalness: 0.22 });
+  const darkTileBorderMat = new T.MeshStandardMaterial({ color: 0x383d42, roughness: 0.80, metalness: 0.06 });
+  const stainlessMat = new T.MeshStandardMaterial({ color: 0xd4dae0, roughness: 0.22, metalness: 0.72 });
+  hk.satin(stainlessMat, 0.30);
+  const warmDownMat = new T.MeshStandardMaterial({
+    color: 0xfff4d8,
+    emissive: new T.Color(0xffd98a),
+    emissiveIntensity: 1.15,
+    roughness: 0.2,
+  });
+
+  for (const sgn of [-1, 1]) {
+    const zBal = sgn > 0 ? Z_SW - 2.35 : Z_NE + 2.35;
+    // Crisp stainless-steel-framed clear glass seaward railing (32.jpg left!)
+    const balGlass = new T.Mesh(new T.BoxGeometry(460.0, 1.12, 0.06), balustradeGlassMat);
+    balGlass.position.set(39.0, Y_L2 + 0.96, zBal);
+    const balTopRail = new T.Mesh(new T.BoxGeometry(460.0, 0.09, 0.11), stainlessMat);
+    balTopRail.position.set(39.0, Y_L2 + 1.56, zBal);
+    const balMidRail = new T.Mesh(new T.BoxGeometry(460.0, 0.04, 0.08), stainlessMat);
+    balMidRail.position.set(39.0, Y_L2 + 0.40, zBal);
+    // Recessed brushed-silver aluminum gutter/drainage channel between railing and curved shell (32.jpg bottom-left!)
+    const gutterDeck = new T.Mesh(new T.BoxGeometry(460.0, 0.08, 1.85), corniceSilverMat);
+    gutterDeck.position.set(39.0, Y_L2 + 0.36, zBal + sgn * 0.98);
+    // Darker charcoal flamed-granite accent border strip running along walkway (32.jpg!)
+    const borderStrip = new T.Mesh(new T.BoxGeometry(460.0, 0.03, 0.78), darkTileBorderMat);
+    borderStrip.position.set(39.0, Y_L2 + 0.35, zBal - sgn * 1.15);
+    const innerBorderStrip = new T.Mesh(new T.BoxGeometry(460.0, 0.03, 0.88), darkTileBorderMat);
+    innerBorderStrip.position.set(39.0, Y_L2 + 0.35, Z_MID + sgn * 24.0);
+    podium.add(balGlass, balTopRail, balMidRail, gutterDeck, borderStrip, innerBorderStrip);
+
+    // Fine linear metal strip ceiling panel recessed cleanly between concrete cross-beams (32.jpg top!)
+    const zBaf = sgn > 0 ? Z_SW - 6.6 : Z_NE + 6.6;
+    const baffle = new T.Mesh(new T.BoxGeometry(460.0, 0.14, 4.4), baffleCeilingMat);
+    baffle.position.set(39.0, Y_ROOF - 0.76, zBaf);
     podium.add(baffle);
   }
 
-  // Promenade balustrade stanchion posts & waiting benches along L2 deck (ref_09!)
+  // Stainless balustrade posts every 2.4m, transverse precast beams, recessed service doors & 6-seat curved-leg benches (32.jpg!)
   const postList = [];
-  const promBenchList = [];
-  for (let x = -188; x <= 278; x += 4.5) {
-    postList.push({ x, y: Y_L2 + 0.95, z: Z_SW - 2.3, sx: 0.09, sy: 1.35, sz: 0.10 });
-    postList.push({ x, y: Y_L2 + 0.95, z: Z_NE + 2.3, sx: 0.09, sy: 1.35, sz: 0.10 });
+  const promBeamList = [];
+  const promSeatList = [];
+  const promBackList = [];
+  const promLegList = [];
+  const promBarList = [];
+  const promDoorList = [];
+  for (let x = -188; x <= 266; x += 2.4) {
+    postList.push({ x, y: Y_L2 + 0.96, z: Z_SW - 2.35, sx: 0.075, sy: 1.24, sz: 0.095 });
+    postList.push({ x, y: Y_L2 + 0.96, z: Z_NE + 2.35, sx: 0.075, sy: 1.24, sz: 0.095 });
   }
-  for (let x = -160; x <= 260; x += 28.0) {
-    promBenchList.push({ x, y: Y_L2 + 0.62, z: Z_SW - 9.2, sx: 3.4, sy: 0.52, sz: 0.65 });
-    promBenchList.push({ x, y: Y_L2 + 0.62, z: Z_NE + 9.2, sx: 3.4, sy: 0.52, sz: 0.65 });
+  for (let x = -184; x <= 264; x += BAY_W) {
+    promBeamList.push({ x, y: Y_ROOF - 0.92, z: Z_SW - 6.6, sx: 0.72, sy: 0.56, sz: 5.4 });
+    promBeamList.push({ x, y: Y_ROOF - 0.92, z: Z_NE + 6.6, sx: 0.72, sy: 0.56, sz: 5.4 });
   }
-  addInst(podium, new T.BoxGeometry(1, 1, 1), corniceSilverMat, postList, false);
-  addInst(podium, new T.BoxGeometry(1, 1, 1), timberMat, promBenchList, false);
-
-  // Subtle interior waiting hall floor & structural transverse ribs behind L2 glass so close views have real depth!
-  const hallRibList = [];
-  for (let x = -210; x <= 298; x += 22.6) {
-    hallRibList.push({ x, y: Y_ROOF - 1.1, z: Z_MID, sx: 0.9, sy: 1.1, sz: 46.5 });
-  }
-  addInst(podium, new T.BoxGeometry(1, 1, 1), corniceSilverMat, hallRibList, false);
-
-  // =========================================================================
-  // 7. KAI TAK CRUISE TERMINAL PARK: SWEEPING LENTICULAR SHADED PERGOLAS,
-  //    SKYLIGHT LANTERNS, WATER GARDEN BRIDGE, AMPHITHEATRE STEPS, FLAGPOLES & BENCHES!
-  //    Verified 1:1 from ref_11_park_aerial_2020.jpg, ref_13, ref_14, ref_15, ref_26!
-  // =========================================================================
-  const pergolaColList = [];
-  const pergolaBeamList = [];
-  const pergolaGlassList = [];
-  const parkBenchList = [];
-  const curbList = [];
-
-  // Helper to build a gracefully arcing Foster steel-and-glass shaded pergola walkway (ref_14_park_walkway.jpg!)
-  function addCurvedPergola(xStart, xEnd, zBase, zArchAmp, width = 3.8, segs = 14) {
-    const pts = [];
-    for (let i = 0; i <= segs; i++) {
-      const t = i / segs;
-      const x = xStart + (xEnd - xStart) * t;
-      const z = zBase + zArchAmp * Math.sin(t * Math.PI);
-      pts.push([x, z]);
-    }
-    for (let i = 0; i < segs; i++) {
-      const [x0, z0] = pts[i], [x1, z1] = pts[i + 1];
-      const mx = (x0 + x1) * 0.5, mz = (z0 + z1) * 0.5;
-      const len = Math.hypot(x1 - x0, z1 - z0);
-      const ang = -Math.atan2(z1 - z0, x1 - x0);
-      // Tinted cantilevered glass canopy roof (y = Y_ROOF + 3.45m)
-      pergolaGlassList.push({ x: mx, y: Y_ROOF + 3.45, z: mz, ry: ang, sx: len + 0.15, sy: 0.10, sz: width });
-      // Dark steel longitudinal roof fascia beams
-      pergolaBeamList.push({ x: mx, y: Y_ROOF + 3.30, z: mz, ry: ang, sx: len + 0.12, sy: 0.24, sz: 0.36 });
-      // Cylindrical steel columns spaced along spine + warm timber benches underneath (ref_14!)
-      if (i % 2 === 0) {
-        pergolaColList.push({ x: x0, y: Y_ROOF + 1.65, z: z0, sx: 0.28, sy: 3.30, sz: 0.28 });
-        // Transverse cantilevered steel cross-arm supporting glass roof
-        pergolaBeamList.push({ x: x0, y: Y_ROOF + 3.32, z: z0, ry: ang, sx: 0.22, sy: 0.22, sz: width * 0.96 });
-      }
-      if (i % 3 === 1) {
-        parkBenchList.push({ x: mx, y: Y_ROOF + 0.48, z: mz, ry: ang, sx: 2.6, sy: 0.48, sz: 0.62 });
-      }
-    }
-    pergolaColList.push({ x: pts[segs][0], y: Y_ROOF + 1.65, z: pts[segs][1], sx: 0.28, sy: 3.30, sz: 0.28 });
-  }
-
-  // Build sweeping lenticular eye-shaped shaded pergolas in all 3 Park Courts (LandsD Z18 + ref_11!)
-  const courtSpans = [
-    [-147, -40],   // Court A: Botanical & Water Garden
-    [-2, 105],     // Court B: Central Event Lawn & Amphitheatre
-    [143, 250],    // Court C: Park Plaza & Rain Plaza
-  ];
-  for (const [x0, x1] of courtSpans) {
-    // SW inner sweeping eye-curve pergola
-    addCurvedPergola(x0, x1, Z_MID + 6.5, +12.5, 3.8, 14);
-    // NE inner sweeping eye-curve pergola
-    addCurvedPergola(x0, x1, Z_MID - 6.5, -11.5, 3.8, 14);
-    // Outer NE arched promenade pergola along Kwun Tong side (clearly visible in landsd_strip_mid.png!)
-    addCurvedPergola(x0 + 18, x1 - 18, Z_MID - 18.0, -9.0, 3.4, 10);
-  }
-
-  // Timber park benches also placed under all 4 Atrium skylight canopies (ref_13_park_skylight.jpg!)
-  for (const ax of ATRIUM_XS) {
-    for (const dx of [-8.0, 0.0, 8.0]) {
-      parkBenchList.push({ x: ax + dx, y: Y_ROOF + 0.48, z: Z_MID - 12.2, sx: 2.8, sy: 0.50, sz: 0.68 });
-      parkBenchList.push({ x: ax + dx, y: Y_ROOF + 0.48, z: Z_MID + 12.2, sx: 2.8, sy: 0.50, sz: 0.68 });
-    }
-  }
-
-  addInst(roof, new T.CylinderGeometry(0.5, 0.5, 1, 10), steelPostMat, pergolaColList, true);
-  addInst(roof, new T.BoxGeometry(1, 1, 1), steelPostMat, pergolaBeamList, true);
-  addInst(roof, new T.BoxGeometry(1, 1, 1), pergolaGlassMat, pergolaGlassList, false);
-  addInst(roof, new T.BoxGeometry(1, 1, 1), timberMat, parkBenchList, true);
-
-  // 6 Rectangular Pitched Glass Skylight Lanterns (2 per court, ref_11_park_aerial_2020.jpg!)
-  const lanternXs = [-121.0, -66.0, 32.0, 72.0, 168.0, 224.0];
-  const lanternFrameList = [];
-  const lanternGlassList = [];
-  for (const lx of lanternXs) {
-    // Low raised granite skylight curb + dark-steel mullioned glazed skylight dome
-    lanternFrameList.push({ x: lx, y: Y_ROOF + 0.65, z: Z_MID, sx: 14.5, sy: 1.30, sz: 10.6 });
-    lanternGlassList.push({ x: lx, y: Y_ROOF + 1.48, z: Z_MID, sx: 13.8, sy: 0.42, sz: 9.8 });
-  }
-  addInst(roof, new T.BoxGeometry(1, 1, 1), darkTrimMat, lanternFrameList, true);
-  addInst(roof, new T.BoxGeometry(1, 1, 1), skylightMat, lanternGlassList, false);
-
-  // Water Garden (Court A): iconic diagonal granite pedestrian bridge & pool curbing (ref_11!)
-  const wgBridge = new T.Mesh(new T.BoxGeometry(41.0, 0.28, 3.2), stoneCurbMat);
-  wgBridge.position.set(-93.5, Y_ROOF + 0.26, Z_MID);
-  wgBridge.rotation.y = 0.38;
-  roof.add(wgBridge);
-  // Stepping pier square in center of Water Garden (visible in ref_11!)
-  const wgPier = new T.Mesh(new T.BoxGeometry(5.5, 0.30, 5.5), stoneCurbMat);
-  wgPier.position.set(-93.5, Y_ROOF + 0.26, Z_MID);
-  roof.add(wgPier);
-  // Water Garden perimeter stone edge curbs
-  for (const dz of [-9.0, 9.0]) {
-    curbList.push({ x: -93.5, y: Y_ROOF + 0.25, z: Z_MID + dz, sx: 45.0, sy: 0.45, sz: 0.55 });
-  }
-
-  // Central Event Lawn (Court B): Curved Terraced Green-and-Granite Amphitheatre Steps (ref_15_park_amphitheatre.jpg!)
-  for (let tier = 0; tier < 4; tier++) {
-    const stepH = 0.42;
-    const zPos = Z_MID + 12.2 + tier * 1.45;
-    const len = 56.0 - tier * 5.0;
-    // White granite step riser edge + stepped lawn terrace behind it
-    const stepGrass = new T.Mesh(new T.BoxGeometry(len, stepH * (4 - tier), 1.35), lawnMat);
-    stepGrass.position.set(51.5, Y_ROOF + stepH * (4 - tier) * 0.5, zPos);
-    landscaping.add(stepGrass);
-    curbList.push({ x: 51.5, y: Y_ROOF + stepH * (4 - tier) - 0.12, z: zPos + 0.68, sx: len + 0.3, sy: 0.28, sz: 0.26 });
-  }
-  addInst(roof, new T.BoxGeometry(1, 1, 1), stoneCurbMat, curbList, false);
-
-  // Flagpole Plaza (x=+294): semicircular paved podium & 3 tall stainless flagpoles (ref_11!)
-  const flagPoleList = [];
-  for (const dz of [-5.2, 0.0, 5.2]) {
-    flagPoleList.push({ x: 294.5, y: Y_ROOF + 5.8, z: Z_MID + dz, sx: 0.16, sy: 11.6, sz: 0.16 });
-  }
-  addInst(roof, new T.CylinderGeometry(0.35, 0.55, 1, 8), corniceSilverMat, flagPoleList, true);
-
-  // SE Prow glazed panoramic viewing pavilion / upper lounge tucked neatly at SE deck (ref_02 & ref_05!)
-  const sePavGlass = new T.Mesh(new T.BoxGeometry(16.0, 3.4, 24.0), concourseGlassMat);
-  sePavGlass.position.set(300.0, Y_ROOF + 1.7, Z_MID);
-  const sePavRoof = new T.Mesh(new T.BoxGeometry(17.2, 0.35, 25.2), corniceSilverMat);
-  sePavRoof.position.set(300.0, Y_ROOF + 3.55, Z_MID);
-  roof.add(sePavGlass, sePavRoof);
-
-  // Rooftop lift / service kiosks (dark charcoal glazed boxes flanking Atrium decks, ref_11 & ref_24!)
-  const kioskList = [
-    { x: -232.0, y: Y_ROOF + 2.1, z: Z_MID + 14.0, sx: 9.0, sy: 4.2, sz: 6.5 },
-    { x: -143.0, y: Y_ROOF + 2.0, z: Z_MID - 22.0, sx: 10.5, sy: 4.0, sz: 6.0 },
-    { x: -45.0,  y: Y_ROOF + 2.0, z: Z_MID - 22.0, sx: 9.0,  sy: 4.0, sz: 5.5 },
-    { x: 102.0,  y: Y_ROOF + 2.0, z: Z_MID - 22.0, sx: 9.5,  sy: 4.0, sz: 5.5 },
-    { x: 244.0,  y: Y_ROOF + 2.0, z: Z_MID - 22.0, sx: 10.0, sy: 4.0, sz: 6.0 },
-  ];
-  addInst(roof, new T.BoxGeometry(1, 1, 1), darkPodiumMat, kioskList, true);
-
-  // Slanted perimeter rooftop viewing balustrades along open viewing terraces (ref_26_apron_close1.jpg!)
-  const viewBalGlass = [];
-  const viewBalPost = [];
-  for (const [x0, x1] of [[-244, -196], [-145, -42], [-2, 104], [142, 248], [286, 336]]) {
-    const cx = (x0 + x1) * 0.5, len = x1 - x0;
+  for (let x = -162; x <= 252; x += 15.5) {
     for (const sgn of [-1, 1]) {
-      const zb = Z_MID + sgn * 23.2;
-      viewBalGlass.push({ x: cx, y: Y_ROOF + 0.72, z: zb, rx: sgn * 0.22, sx: len, sy: 1.35, sz: 0.08 });
-      for (let xp = x0; xp <= x1; xp += 4.0) {
-        viewBalPost.push({ x: xp, y: Y_ROOF + 0.72, z: zb, rx: sgn * 0.22, sx: 0.10, sy: 1.40, sz: 0.12 });
+      // Place 6-seat curved-leg terminal waiting benches OUTSIDE the L2 silver inner wall (zFace = Z_MID ± 24.75 -> bench on promenade at ±25.45, 32.jpg!)
+      const zSeat = Z_MID + sgn * 25.48;
+      const zBack = Z_MID + sgn * 25.18;
+      // 6-seat contoured dark bronze-brown airport bench row on sleek curved aluminum legs (32.jpg right!)
+      promBarList.push({ x, y: Y_L2 + 0.62, z: zSeat, sx: 3.65, sy: 0.08, sz: 0.11 });
+      for (let s = 0; s < 6; s++) {
+        const sx = x - 1.55 + s * 0.62;
+        promSeatList.push({ x: sx, y: Y_L2 + 0.72, z: zSeat, sx: 0.52, sy: 0.07, sz: 0.48 });
+        promBackList.push({ x: sx, y: Y_L2 + 1.04, z: zBack, rx: sgn * 0.16, sx: 0.52, sy: 0.46, sz: 0.07 });
       }
+      // Curved splayed aluminum leg pairs (4 open leg brackets along the 6-seat beam!)
+      for (const lx of [-1.45, -0.48, 0.48, 1.45]) {
+        promLegList.push({ x: x + lx, y: Y_L2 + 0.48, z: zSeat - sgn * 0.18, rx: sgn * 0.48, sx: 0.07, sy: 0.36, sz: 0.09 });
+        promLegList.push({ x: x + lx, y: Y_L2 + 0.48, z: zSeat + sgn * 0.18, rx: -sgn * 0.48, sx: 0.07, sy: 0.36, sz: 0.09 });
+      }
+      // Subtle flush silver service door recess on promenade face of inner wall
+      promDoorList.push({ x: x + 7.6, y: Y_L2 + 1.55, z: Z_MID + sgn * 24.94, sx: 1.7, sy: 2.65, sz: 0.08 });
     }
   }
-  addInst(roof, new T.BoxGeometry(1, 1, 1), balustradeGlassMat, viewBalGlass, false);
-  addInst(roof, new T.BoxGeometry(1, 1, 1), corniceSilverMat, viewBalPost, false);
+  addInst(podium, new T.BoxGeometry(1, 1, 1), stainlessMat, postList, false);
+  addInst(podium, new T.BoxGeometry(1, 1, 1), concreteMat, promBeamList, false);
+  addInst(podium, new T.BoxGeometry(1, 1, 1), seatShellMat, promSeatList, false);
+  addInst(podium, new T.BoxGeometry(1, 1, 1), seatShellMat, promBackList, false);
+  addInst(podium, new T.BoxGeometry(1, 1, 1), stainlessMat, promBarList, false);
+  addInst(podium, new T.BoxGeometry(1, 1, 1), stainlessMat, promLegList, false);
+  addInst(podium, new T.BoxGeometry(1, 1, 1), corniceSilverMat, promDoorList, false);
 
   // =========================================================================
-  // 8. LUSH ROOFTOP & NW WING TROPICAL LANDSCAPING (hk.spray instanced trees & shrubs!)
-  //    Verified against ref_11, ref_12, ref_15 & landsd_strip_nw.png!
+  // 3. SIMPLIFIED LEVEL 2 WAITING HALL B INTERIOR (17.jpg!)
+  //    White curved precast concrete roof arch ribs, deep-blue linear louver ceiling bays,
+  //    polished dark-charcoal & light-speckled floor strips, curved-leg brown waiting chairs!
+  //    Provides authentic translucent depth behind exterior curtain walls AND crisp 17.jpg match!
   // =========================================================================
-  const rng = hk.rng(20130612);
-  const trunkList = [];
-  const canopyAList = [];
-  const canopyBList = [];
-  const shrubList = [];
+  const hallBlueLouverTex = hk.canvas(256, 256, (c, w, h) => {
+    // Signature deep-blue linear acoustic louver ceiling bays in Hall B (17.jpg top!)
+    c.fillStyle = "#163058";
+    c.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 7) {
+      c.fillStyle = "#2b5692";
+      c.fillRect(0, y, w, 3.2);
+    }
+    c.fillStyle = "#fff2cc";
+    for (const x of [48, 128, 208]) {
+      for (const y of [64, 192]) { c.beginPath(); c.arc(x, y, 4.0, 0, Math.PI * 2); c.fill(); }
+    }
+  });
+  hallBlueLouverTex.wrapS = hallBlueLouverTex.wrapT = T.RepeatWrapping;
+  hallBlueLouverTex.repeat.set(36, 4);
+  const hallBlueEmissiveTex = hk.canvas(256, 256, (c, w, h) => {
+    c.fillStyle = "#122648";
+    c.fillRect(0, 0, w, h);
+    c.fillStyle = "#264d84";
+    for (let y = 0; y < h; y += 7) c.fillRect(0, y, w, 2.5);
+    c.fillStyle = "#fff2cc";
+    for (const x of [48, 128, 208]) {
+      for (const y of [64, 192]) { c.beginPath(); c.arc(x, y, 4.5, 0, Math.PI * 2); c.fill(); }
+    }
+  });
+  hallBlueEmissiveTex.wrapS = hallBlueEmissiveTex.wrapT = T.RepeatWrapping;
+  hallBlueEmissiveTex.repeat.set(36, 4);
+  const hallCeilingMat = new T.MeshStandardMaterial({
+    color: 0xffffff,
+    map: hallBlueLouverTex,
+    emissive: new T.Color(0xffffff),
+    emissiveMap: hallBlueEmissiveTex,
+    emissiveIntensity: 0.42,
+    roughness: 0.44,
+    metalness: 0.22,
+    side: T.DoubleSide,
+  });
 
-  function plantTree(x, y, z, scale = 1.0) {
-    const h = (2.8 + rng() * 2.2) * scale;
-    const r = (2.2 + rng() * 1.4) * scale;
-    trunkList.push({ x, y: y + h * 0.42, z, sx: 0.24 * scale, sy: h * 0.85, sz: 0.24 * scale });
-    const entry = { x, y: y + h * 0.92, z, ry: rng() * Math.PI * 2, sx: r, sy: r * 0.78, sz: r };
-    if (rng() > 0.45) canopyAList.push(entry); else canopyBList.push(entry);
+  const hallFloorTex = hk.canvas(512, 512, (c, w, h) => {
+    // Polished dark-charcoal & pale grey-beige speckled terrazzo strips (17.jpg bottom!)
+    c.fillStyle = "#c8c5be";
+    c.fillRect(0, 0, w, h);
+    c.fillStyle = "#3a4046";
+    c.fillRect(0, 0, w, 130);
+    c.fillRect(0, 382, w, 130);
+    const r = hk.rng(1717);
+    for (let k = 0; k < 2400; k++) {
+      c.fillStyle = r() > 0.5 ? "rgba(255,255,255,0.10)" : "rgba(40,44,48,0.10)";
+      c.fillRect(r() * w, r() * h, 2, 2);
+    }
+    c.strokeStyle = "rgba(80,82,84,0.28)";
+    c.lineWidth = 2;
+    for (let x = 0; x < w; x += 64) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
+    for (let y = 0; y < h; y += 64) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+  });
+  hallFloorTex.wrapS = hallFloorTex.wrapT = T.RepeatWrapping;
+  hallFloorTex.repeat.set(32, 3);
+  const hallFloorMat = new T.MeshStandardMaterial({
+    color: 0xffffff,
+    map: hallFloorTex,
+    roughness: 0.28,
+    metalness: 0.12,
+  });
+  const hallRibMat = new T.MeshStandardMaterial({
+    color: 0xe6e4de,
+    emissive: new T.Color(0xfff0d0),
+    emissiveIntensity: 0.10,
+    roughness: 0.58,
+  });
+
+  // Hall B polished terrazzo floor & deep-blue linear louver ceiling slab (spanning x=-220..-40 & +10..+240, clear of open atrium wells!)
+  for (const [hx0, hx1] of [[-220, -174], [-156, -30], [-12, 115], [133, 258]]) {
+    const hw = hx1 - hx0;
+    const hcx = (hx0 + hx1) * 0.5;
+    const hf = new T.Mesh(new T.PlaneGeometry(hw, 47.0), hallFloorMat);
+    hf.rotation.x = -Math.PI / 2;
+    hf.position.set(hcx, Y_L2 + 0.36, Z_MID);
+    const hc = new T.Mesh(new T.PlaneGeometry(hw, 47.0), hallCeilingMat);
+    hc.rotation.x = Math.PI / 2;
+    hc.position.set(hcx, Y_ROOF - 0.78, Z_MID);
+    podium.add(hf, hc);
   }
 
-  function plantShrub(x, y, z, scale = 1.0) {
-    const r = (1.3 + rng() * 1.1) * scale;
-    const entry = { x, y: y + r * 0.42, z, ry: rng() * Math.PI * 2, sx: r * 1.3, sy: r * 0.62, sz: r * 1.1 };
-    if (rng() > 0.72) shrubList.push(entry); else canopyBList.push(entry);
-  }
+  // Iconic curved white precast concrete arched roof ribs + longitudinal spine beam in Hall B (17.jpg!)
+  const hallRibShape = new T.Shape();
+  hallRibShape.moveTo(-23.5, 0);
+  hallRibShape.quadraticCurveTo(0, 2.25, 23.5, 0);
+  hallRibShape.lineTo(23.5, 1.25);
+  hallRibShape.quadraticCurveTo(0, 2.85, -23.5, 1.25);
+  hallRibShape.closePath();
+  const hallRibGeo = new T.ExtrudeGeometry(hallRibShape, { depth: 0.92, bevelEnabled: false });
+  hallRibGeo.translate(0, 0, -0.46);
+  hallRibGeo.rotateY(Math.PI / 2);
 
-  // Plant rich organic groves along the 3 rooftop park courts' flanking garden beds (ref_11, ref_12, ref_15!)
-  for (const [x0, x1] of courtSpans) {
-    for (let x = x0 + 6; x <= x1 - 6; x += 6.5) {
-      // NE garden berm
-      plantTree(x + (rng() - 0.5) * 2.4, Y_ROOF + 0.55, Z_MID - 21.5 + (rng() - 0.5) * 3.5, 0.95);
-      plantShrub(x + (rng() - 0.5) * 3.0, Y_ROOF + 0.55, Z_MID - 17.0 + (rng() - 0.5) * 2.2, 1.0);
-      // SW garden berm (slightly lower near amphitheatre to preserve Victoria Harbour sightline!)
-      const isAmph = (x > 22 && x < 80);
-      if (!isAmph) {
-        plantTree(x + (rng() - 0.5) * 2.4, Y_ROOF + 0.55, Z_MID + 20.5 + (rng() - 0.5) * 3.0, 0.85);
+  // Signature rounded white longitudinal HVAC/structural ceiling spine beam running down Hall B (17.jpg top-right!)
+  const hallSpine = new T.Mesh(new T.CylinderGeometry(1.15, 1.15, 126.0, 12), hallRibMat);
+  hallSpine.rotation.z = Math.PI / 2;
+  hallSpine.scale.set(1, 1, 1.5);
+  hallSpine.position.set(-93.0, Y_ROOF - 1.55, Z_MID - 6.5);
+  podium.add(hallSpine);
+
+  const hallRibInst = [];
+  for (let x = -212; x <= 254; x += BAY_W) {
+    if (Math.abs(x + 165) < 7.5 || Math.abs(x + 21) < 7.5 || Math.abs(x - 124) < 7.5) continue;
+    hallRibInst.push({ x, y: Y_ROOF - 2.6, z: Z_MID });
+  }
+  addInst(podium, hallRibGeo, hallRibMat, hallRibInst, false);
+
+  // Rows of brown waiting hall chairs inside Hall B (around x=-145..-45 for 17.jpg interior match!)
+  const hallChairSeat = [];
+  const hallChairBack = [];
+  const hallChairLeg = [];
+  const hallWarmStrip = [];
+  for (let x = -148; x <= -42; x += 6.5) {
+    hallWarmStrip.push({ x, y: Y_ROOF - 0.84, z: Z_MID - 14.0, sx: 4.0, sy: 0.08, sz: 0.35 });
+    hallWarmStrip.push({ x, y: Y_ROOF - 0.84, z: Z_MID + 14.0, sx: 4.0, sy: 0.08, sz: 0.35 });
+    for (const cz of [-12.0, -6.0, 6.0, 12.0]) {
+      for (let s = 0; s < 5; s++) {
+        const sx = x - 1.3 + s * 0.65;
+        hallChairSeat.push({ x: sx, y: Y_L2 + 0.80, z: Z_MID + cz, sx: 0.54, sy: 0.07, sz: 0.48 });
+        hallChairBack.push({ x: sx, y: Y_L2 + 1.12, z: Z_MID + cz - 0.22, sx: 0.54, sy: 0.46, sz: 0.07 });
       }
-      plantShrub(x + (rng() - 0.5) * 3.0, Y_ROOF + 0.55, Z_MID + 17.5 + (rng() - 0.5) * 2.0, 0.95);
+      hallChairLeg.push({ x: x - 1.1, y: Y_L2 + 0.56, z: Z_MID + cz, sx: 0.08, sy: 0.42, sz: 0.48 });
+      hallChairLeg.push({ x: x + 1.1, y: Y_L2 + 0.56, z: Z_MID + cz, sx: 0.08, sy: 0.42, sz: 0.48 });
     }
   }
-  // North Terrace & SE Viewing Lawn border clusters (ref_11 foreground & background!)
-  for (let x = -238; x <= -196; x += 8.0) {
-    plantTree(x, Y_ROOF + 0.25, Z_MID - 17.5, 0.9);
-    plantTree(x, Y_ROOF + 0.25, Z_MID + 17.5, 0.85);
-  }
-  for (const [tx, tz] of [[292, -17], [300, -18], [308, -16], [292, 16], [302, 17]]) {
-    plantTree(tx, Y_ROOF + 0.25, Z_MID + tz, 0.9);
-  }
-  // Linear row of rooftop planter trees along the NW 224m service wing (landsd_strip_nw.png!)
-  for (let x = -460; x <= -264; x += 12.0) {
-    plantTree(x, 10.0, 8.4, 0.82);
-  }
-
-  const sprayGeo = hk.spray(2013, 28);
-  addInst(landscaping, new T.CylinderGeometry(0.42, 0.58, 1, 6), trunkMat, trunkList, true);
-  addInst(landscaping, sprayGeo, foliageA, canopyAList, true);
-  addInst(landscaping, sprayGeo, foliageB, canopyBList, true);
-  addInst(landscaping, sprayGeo, shrubBurgundy, shrubList, false);
+  addInst(podium, new T.BoxGeometry(1, 1, 1), seatShellMat, hallChairSeat, false);
+  addInst(podium, new T.BoxGeometry(1, 1, 1), seatShellMat, hallChairBack, false);
+  addInst(podium, new T.BoxGeometry(1, 1, 1), stainlessMat, hallChairLeg, false);
+  addInst(podium, new T.BoxGeometry(1, 1, 1), warmDownMat, hallWarmStrip, false);
 
   // =========================================================================
-  // 9. NW SHING FUNG ROAD ENTRANCE, ROUNDABOUT, COVERED ESCALATOR & PERMANENT SIGNAGE!
-  //    Verified 1:1 from ref_17_night_roundabout.jpg, ref_20_name_sign.jpg, ref_21, ref_22, landsd_strip_nw.png!
+  // 4. SW QUAY APRON 3D HARDWARE, RECESSED PILED MARINE WHARF, REPOSITIONED BOLLARDS & FLOODLIGHTS!
+  //    Verified against 29.jpg, 37.jpg, 02.jpg!
   // =========================================================================
-  // Shing Fung Road forecourt & circular landscaped roundabout (landsd_strip_nw.png: center x=-288, z=-24!)
-  const roadMat = new T.MeshStandardMaterial({ color: 0x4a4f54, roughness: 0.90 });
-  const forecourt = new T.Mesh(new T.BoxGeometry(88.0, 0.16, 48.0), roadMat);
-  forecourt.position.set(-296.0, -0.08, -22.0);
-  roundabout.add(forecourt);
-
-  // Raised circular planted roundabout island (ref_17 foreground!)
-  const islandCurb = new T.Mesh(new T.CylinderGeometry(11.5, 11.8, 0.45, 24), stoneCurbMat);
-  islandCurb.position.set(-289.0, 0.22, -23.5);
-  const islandLawn = new T.Mesh(new T.CylinderGeometry(10.8, 10.8, 0.28, 24), lawnMat);
-  islandLawn.position.set(-289.0, 0.48, -23.5);
-  roundabout.add(islandCurb, islandLawn);
-  // Lush roundabout shrubs matching ref_17 foreground
-  const rbShrubs = [];
-  for (let k = 0; k < 14; k++) {
-    const a = (k / 14) * Math.PI * 2;
-    rbShrubs.push({ x: -289.0 + Math.cos(a) * 7.2, y: 1.05, z: -23.5 + Math.sin(a) * 7.2, ry: a, sx: 2.2, sy: 1.0, sz: 2.2 });
+  const steelRailMat = new T.MeshStandardMaterial({ color: 0x525a62, roughness: 0.34, metalness: 0.65 });
+  for (const rz of [35.9, 55.3]) {
+    const rail = new T.Mesh(new T.BoxGeometry(844.0, 0.08, 0.22), steelRailMat);
+    rail.position.set(-70.0, 0.03, rz);
+    apron.add(rail);
   }
-  addInst(roundabout, sprayGeo, foliageA, rbShrubs, false);
+  const quayCurb = new T.Mesh(new T.BoxGeometry(850.5, 0.16, 0.56), stoneCurbMat);
+  quayCurb.position.set(-70.0, 0.07, 60.75);
+  apron.add(quayCurb);
 
-  // Satin pewter-grey aluminum entrance signage backing wall right beside NW vehicle portal (z=-10.8..+3.2, 100% clear of NW wing!)
-  const signWallMat = new T.MeshStandardMaterial({ color: 0x7a848e, roughness: 0.42, metalness: 0.30 });
-  hk.satin(signWallMat, 0.22);
-  const signWall = new T.Mesh(new T.BoxGeometry(0.42, 5.6, 14.0), signWallMat);
-  signWall.position.set(-252.62, 2.8, -3.8);
-  podium.add(signWall);
+  // Deep dark recessed under-wharf cavity beneath cantilevered concrete deck edge (29.jpg & 37.jpg!)
+  const wharfShadowMat = new T.MeshStandardMaterial({ color: 0x101519, roughness: 0.96 });
+  const wharfVoid = new T.Mesh(new T.BoxGeometry(850.0, 1.32, 3.2), wharfShadowMat);
+  wharfVoid.position.set(-70.0, -1.04, 58.6);
+  apron.add(wharfVoid);
 
-  // Exterior slanted covered escalator & stair bridge positioned cleanly SW of the entrance sign (ref_22!)
-  const escGrp = new T.Group();
-  escGrp.position.set(-256.8, 6.2, 16.5);
-  escGrp.rotation.y = Math.PI / 2;
-  const escBody = new T.Mesh(new T.BoxGeometry(22.0, 1.4, 3.2), corniceSilverMat);
-  escBody.rotation.z = -0.44;
-  const escCanopy = new T.Mesh(new T.BoxGeometry(22.5, 0.22, 3.6), pergolaGlassMat);
-  escCanopy.position.set(0, 3.2, 0);
-  escCanopy.rotation.z = -0.44;
-  const escSide = new T.Mesh(new T.BoxGeometry(21.8, 1.1, 3.0), balustradeGlassMat);
-  escSide.position.set(0, 1.15, 0);
-  escSide.rotation.z = -0.44;
-  escGrp.add(escBody, escCanopy, escSide);
-  podium.add(escGrp);
-
-  // Drop-off interior concrete ceiling ribs & warm orange wayfinding signs visible inside NW portal (ref_08!)
-  const ribInsideList = [];
-  for (let z = -31; z <= -8; z += 5.5) {
-    ribInsideList.push({ x: -232.0, y: 5.45, z, sx: 38.0, sy: 0.55, sz: 0.8 });
-  }
-  addInst(podium, new T.BoxGeometry(1, 1, 1), stoneCurbMat, ribInsideList, false);
-
-  // PERMANENT REAL ENTRANCE SIGNAGE: "啟德郵輪碼頭 / Kai Tak Cruise Terminal" (ref_20, ref_21, ref_22!)
-  // Mounted prominently & unobstructed on the satin pewter wall beside the Shing Fung Rd vehicle portal (x=-252.9, z=-0.8)!
-  const signTex = hk.canvas(1024, 320, (c, w, h) => {
-    c.clearRect(0, 0, w, h);
-    c.shadowColor = "rgba(10,16,22,0.55)";
-    c.shadowBlur = 8;
-    c.shadowOffsetX = 4;
-    c.shadowOffsetY = 5;
-    // Bold deep navy-charcoal 3D channel letters "啟德郵輪碼頭" with crisp white-silver rim (ref_20!)
-    c.font = 'bold 132px "Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif';
-    c.textAlign = "center";
-    c.textBaseline = "middle";
-    c.fillStyle = "#182436";
-    c.fillText("啟德郵輪碼頭", w * 0.5, h * 0.37);
-    c.strokeStyle = "rgba(232,240,248,0.85)";
-    c.lineWidth = 3;
-    c.strokeText("啟德郵輪碼頭", w * 0.5, h * 0.37);
-    // Bold terracotta-orange English lettering "Kai Tak Cruise Terminal" right below (ref_20 & ref_21!)
-    c.font = 'bold 64px "Helvetica Neue",Arial,sans-serif';
-    c.fillStyle = "#e05226";
-    c.fillText("Kai Tak Cruise Terminal", w * 0.55, h * 0.77);
-  });
-  const signMat = new T.MeshStandardMaterial({
-    map: signTex,
-    transparent: true,
-    roughness: 0.30,
-    metalness: 0.20,
-    depthWrite: false,
-  });
-  const mainSign = new T.Mesh(new T.PlaneGeometry(12.6, 3.9), signMat);
-  mainSign.position.set(-252.92, 3.45, -3.8);
-  mainSign.rotation.y = -Math.PI / 2;
-  podium.add(mainSign);
-
-  // Subtle dark-blue road directional sign "Cruise Terminal 郵輪碼頭" at portal entry (ref_17 & ref_22!)
-  const dirTex = hk.canvas(512, 256, (c, w, h) => {
-    c.fillStyle = "#184785";
-    c.fillRect(0, 0, w, h);
-    c.strokeStyle = "#ffffff";
-    c.lineWidth = 10;
-    c.strokeRect(10, 10, w - 20, h - 20);
-    c.fillStyle = "#ffffff";
-    c.textAlign = "center";
-    c.font = "bold 54px Arial,sans-serif";
-    c.fillText("Cruise Terminal", w * 0.5, 92);
-    c.font = 'bold 66px "Noto Sans CJK TC",sans-serif';
-    c.fillText("郵輪碼頭", w * 0.5, 182);
-  });
-  const dirSign = new T.Mesh(new T.BoxGeometry(0.18, 1.35, 2.7), new T.MeshStandardMaterial({ map: dirTex, roughness: 0.4 }));
-  dirSign.position.set(-254.0, 3.1, -18.5);
-  podium.add(dirSign);
-  const dirPost = new T.Mesh(new T.CylinderGeometry(0.08, 0.08, 2.6, 8), corniceSilverMat);
-  dirPost.position.set(-254.0, 1.3, -18.5);
-  podium.add(dirPost);
-
-  // Official LCSD terracotta-orange rooftop park directory totems "啟德郵輪碼頭公園 Kai Tak Cruise Terminal Park" (ref_10 & ref_14!)
-  const parkTotemTex = hk.canvas(256, 512, (c, w, h) => {
-    c.fillStyle = "#d95628";
-    c.fillRect(0, 0, w, h);
-    c.fillStyle = "#3a4248";
-    c.fillRect(20, 24, w - 40, h - 48);
-    c.fillStyle = "#f2f4f6";
-    c.textAlign = "center";
-    c.font = 'bold 26px "Noto Sans CJK TC",sans-serif';
-    c.fillText("啟德郵輪碼頭公園", w * 0.5, 86);
-    c.font = "bold 16px Arial,sans-serif";
-    c.fillText("Kai Tak Cruise Terminal Park", w * 0.5, 118);
-    c.fillStyle = "#5c8c4a";
-    c.fillRect(42, 148, w - 84, 290);
-  });
-  const parkTotemMat = new T.MeshStandardMaterial({ map: parkTotemTex, roughness: 0.44 });
-  const totemPositions = [[-165, 14], [-21, 14], [124, 14], [267, 14]];
-  for (const [tx, tz] of totemPositions) {
-    const totem = new T.Mesh(new T.BoxGeometry(1.05, 2.35, 0.24), [
-      orangeAccentMat, orangeAccentMat, orangeAccentMat, orangeAccentMat, parkTotemMat, parkTotemMat,
-    ]);
-    totem.position.set(tx, Y_ROOF + 1.18, Z_MID + tz);
-    roof.add(totem);
-  }
-
-  // Waterside permanent fascia plaque "啟德郵輪碼頭 KAI TAK CRUISE TERMINAL" along SW Berth 2 apron wall
-  const quaySignTex = hk.canvas(1024, 160, (c, w, h) => {
-    c.fillStyle = "#263544";
-    c.fillRect(0, 0, w, h);
-    c.strokeStyle = "#9fb3c4";
-    c.lineWidth = 4;
-    c.strokeRect(6, 6, w - 12, h - 12);
-    c.fillStyle = "#f0f4f8";
-    c.textAlign = "center";
-    c.textBaseline = "middle";
-    c.font = 'bold 54px "Noto Sans CJK TC",Arial,sans-serif';
-    c.fillText("啟德郵輪碼頭  KAI TAK CRUISE TERMINAL", w * 0.5, h * 0.52);
-  });
-  const quaySign = new T.Mesh(
-    new T.PlaneGeometry(26.0, 3.6),
-    new T.MeshStandardMaterial({ map: quaySignTex, roughness: 0.36, metalness: 0.2 })
-  );
-  quaySign.position.set(258.0, 8.75, Z_SW + 0.24);
-  podium.add(quaySign);
-
-  // =========================================================================
-  // 10. QUAY APRON MARINE HARDWARE: MOORING BOLLARDS, RUBBER FENDERS, WHARF PILES & FLOODLIGHT MASTS!
-  //     Verified against ref_02, ref_05, ref_16 & landsd_strip_se.png!
-  // =========================================================================
   const bollardBaseList = [];
   const bollardPostList = [];
   const fenderList = [];
+  const fenderYellowList = [];
   const pileList = [];
-  const lampPostList = [];
+  const utilityHatchList = [];
+  const swBollardGuardList = [];
+  const swOverhangLightList = [];
 
+  // Dense rhythmic concrete wharf piles receding into deep tidal shadow (every 8m, 29.jpg & 37.jpg!)
+  for (let x = -490; x <= 356; x += 8.0) {
+    pileList.push({ x, y: -0.96, z: 60.25, sx: 1.05, sy: 1.28, sz: 1.05 });
+  }
   for (let x = -485; x <= 345; x += 18.0) {
-    // Double-bitt mooring bollards along quay coping edge (z=+59.5)
-    bollardBaseList.push({ x, y: 0.14, z: 59.5, sx: 1.55, sy: 0.28, sz: 0.90 });
-    bollardPostList.push({ x: x - 0.38, y: 0.58, z: 59.5, sx: 0.36, sy: 0.65, sz: 0.36 });
-    bollardPostList.push({ x: x + 0.38, y: 0.58, z: 59.5, sx: 0.36, sy: 0.65, sz: 0.36 });
-    // Heavy black marine rubber dock fenders & wharf support pier caps along z=+61.0 (ref_05 & ref_16!)
-    fenderList.push({ x, y: -0.58, z: 61.1, sx: 2.2, sy: 1.05, sz: 0.65 });
-    pileList.push({ x: x + 9.0, y: -0.62, z: 60.5, sx: 1.35, sy: 1.15, sz: 1.25 });
+    bollardBaseList.push({ x, y: 0.14, z: 59.75, sx: 1.58, sy: 0.28, sz: 0.92 });
+    bollardPostList.push({ x: x - 0.38, y: 0.58, z: 59.75, sx: 0.36, sy: 0.66, sz: 0.36 });
+    bollardPostList.push({ x: x + 0.38, y: 0.58, z: 59.75, sx: 0.36, sy: 0.66, sz: 0.36 });
+    // Tall black vertical marine rubber dock fenders projecting past quay lip (29.jpg & 37.jpg!)
+    fenderList.push({ x, y: -0.78, z: 61.18, sx: 1.65, sy: 1.38, sz: 0.72 });
+    if (Math.round((x + 485) / 18) % 3 === 0) {
+      fenderYellowList.push({ x: x + 4.5, y: -0.24, z: 61.12, sx: 1.05, sy: 0.42, sz: 0.14 });
+    }
+    utilityHatchList.push({ x: x + 6.0, y: 0.04, z: 57.6, sx: 1.4, sy: 0.08, sz: 0.9 });
   }
-  // Curved roundabout streetlamps + quay apron floodlight masts (ref_02, ref_17!)
-  for (let x = -440; x <= 340; x += 55.0) {
-    lampPostList.push({ x, y: 5.5, z: 34.4, sx: 0.24, sy: 11.0, sz: 0.24 });
+  // CRITICAL FIX (eye-street/near): Yellow protective bollards placed FLANKING THE PILASTERS between shutters (NEVER blocking doorway centers!)
+  for (let i = 0; i < 44; i++) {
+    const x = -238.0 + i * 11.2;
+    if (x > 256.0) break;
+    // Place pairs of yellow bollards at x - 3.35 and x + 3.35 (strictly beside shutter frames!)
+    swBollardGuardList.push({ x: x - 3.45, y: 0.45, z: Z_SW + 0.58, sx: 0.20, sy: 0.90, sz: 0.20 });
+    swBollardGuardList.push({ x: x + 3.45, y: 0.45, z: Z_SW + 0.58, sx: 0.20, sy: 0.90, sz: 0.20 });
+    swOverhangLightList.push({ x, y: Y_L1 - 0.24, z: Z_SW + 0.32, sx: 0.90, sy: 0.10, sz: 0.26 });
   }
-  for (const [lx, lz] of [[-266, -35], [-266, 2.5], [-282, -37], [-302, -35], [-302, -12]]) {
-    lampPostList.push({ x: lx, y: 4.6, z: lz, sx: 0.20, sy: 9.2, sz: 0.20 });
+
+  // Horizontal dark mechanical louver bands on NE core towers & cantilevered boxes (14.jpg!)
+  const neLouverTex = hk.canvas(256, 128, (c, w, h) => {
+    c.fillStyle = "#181c20";
+    c.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 6) {
+      c.fillStyle = "#484e54";
+      c.fillRect(0, y, w, 2.2);
+    }
+    c.strokeStyle = "#2d3339";
+    c.lineWidth = 4;
+    for (let x = 0; x <= w; x += 64) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
+  });
+  const neLouverMat = new T.MeshStandardMaterial({ map: neLouverTex, roughness: 0.54, metalness: 0.30 });
+  const neTowerXs = [-204, -146, -88, -30, 28, 86, 144, 202, 260, 318, 347];
+  const nePierLouverList = [];
+  for (let idx = 0; idx < neTowerXs.length; idx++) {
+    const tx = neTowerXs[idx];
+    // Wide crisp louver ribbon across each dark charcoal NE tower face (14.jpg right!)
+    nePierLouverList.push({ x: tx, y: 5.9, z: Z_NE - 0.14, sx: 11.8, sy: 2.5, sz: 0.12 });
+    // Cantilevered upper louver box grilles facing NE (-Z) and SE (+X) (14.jpg center-left!)
+    if (idx < neTowerXs.length - 1 && (neTowerXs[idx + 1] - tx) > 35) {
+      nePierLouverList.push({ x: tx + 10.7, y: 8.35, z: Z_NE - 0.64, sx: 6.2, sy: 3.6, sz: 0.12 });
+    }
+  }
+  addInst(podium, new T.BoxGeometry(1, 1, 1), neLouverMat, nePierLouverList, false);
+
+  // NE Landside Security Wire Fence & Slim Silver Roadside Streetlights (14.jpg foreground, viewer only!)
+  if (!atlas) {
+    const wireTex = hk.canvas(128, 128, (c, w, h) => {
+      c.clearRect(0, 0, w, h);
+      c.strokeStyle = "rgba(182,190,196,0.58)";
+      c.lineWidth = 2;
+      for (let i = -h; i < w + h; i += 16) {
+        c.beginPath(); c.moveTo(i, 0); c.lineTo(i + h, h); c.stroke();
+        c.beginPath(); c.moveTo(i + h, 0); c.lineTo(i, h); c.stroke();
+      }
+      c.strokeStyle = "rgba(148,156,162,0.75)";
+      c.lineWidth = 4;
+      c.beginPath(); c.moveTo(0, 4); c.lineTo(w, 4); c.stroke();
+      c.beginPath(); c.moveTo(0, h - 4); c.lineTo(w, h - 4); c.stroke();
+    });
+    wireTex.wrapS = wireTex.wrapT = T.RepeatWrapping;
+    wireTex.repeat.set(180, 1);
+    const wireMat = new T.MeshStandardMaterial({
+      map: wireTex, transparent: true, alphaTest: 0.08, side: T.DoubleSide, roughness: 0.5, metalness: 0.4,
+    });
+    const neFence = new T.Mesh(new T.PlaneGeometry(608.0, 2.05), wireMat);
+    neFence.position.set(54.0, 1.12, Z_NE - 4.1);
+    apron.add(neFence);
+
+    const fencePostList = [];
+    const neLampPoleList = [];
+    const neLampArmList = [];
+    for (let x = -248; x <= 356; x += 4.2) {
+      fencePostList.push({ x, y: 1.15, z: Z_NE - 4.1, sx: 0.08, sy: 2.20, sz: 0.08 });
+    }
+    for (let x = -232; x <= 344; x += 32.0) {
+      neLampPoleList.push({ x, y: 4.4, z: Z_NE - 4.35, sx: 0.16, sy: 8.8, sz: 0.16 });
+      neLampArmList.push({ x, y: 8.65, z: Z_NE - 5.15, sx: 0.12, sy: 0.14, sz: 1.65 });
+    }
+    addInst(apron, new T.CylinderGeometry(0.5, 0.5, 1, 6), corniceSilverMat, fencePostList, false);
+    addInst(apron, new T.CylinderGeometry(0.36, 0.55, 1, 8), corniceSilverMat, neLampPoleList, false);
+    addInst(apron, new T.BoxGeometry(1, 1, 1), corniceSilverMat, neLampArmList, false);
+  }
+
+  // Tapered twin-head apron floodlight masts along SW facade edge
+  const mastPoleList = [];
+  const mastBarList = [];
+  const mastHeadList = [];
+  const mastLampList = [];
+  for (let x = -440; x <= 340; x += 52.0) {
+    mastPoleList.push({ x, y: 5.5, z: 34.4, sx: 0.24, sy: 11.0, sz: 0.24 });
+    mastBarList.push({ x, y: 11.05, z: 34.4, sx: 1.80, sy: 0.16, sz: 0.20 });
+    for (const dx of [-0.62, 0.62]) {
+      mastHeadList.push({ x: x + dx, y: 11.24, z: 34.62, rx: 0.38, sx: 0.46, sy: 0.22, sz: 0.52 });
+      mastLampList.push({ x: x + dx, y: 11.12, z: 34.72, rx: 0.38, sx: 0.36, sy: 0.08, sz: 0.36 });
+    }
   }
   addInst(apron, new T.BoxGeometry(1, 1, 1), darkTrimMat, bollardBaseList, false);
   addInst(apron, new T.CylinderGeometry(0.45, 0.52, 1, 8), bollardYellowMat, bollardPostList, true);
   addInst(apron, new T.BoxGeometry(1, 1, 1), rubberMat, fenderList, false);
+  addInst(apron, new T.BoxGeometry(1, 1, 1), bollardYellowMat, fenderYellowList, false);
   addInst(apron, new T.BoxGeometry(1, 1, 1), concreteMat, pileList, false);
-  addInst(apron, new T.CylinderGeometry(0.35, 0.55, 1, 8), corniceSilverMat, lampPostList, true);
+  addInst(apron, new T.BoxGeometry(1, 1, 1), steelPostMat, utilityHatchList, false);
+  addInst(apron, new T.CylinderGeometry(0.5, 0.5, 1, 8), bollardYellowMat, swBollardGuardList, false);
+  addInst(podium, new T.BoxGeometry(1, 1, 1), warmDownMat, swOverhangLightList, false);
+  addInst(apron, new T.CylinderGeometry(0.32, 0.56, 1, 8), corniceSilverMat, mastPoleList, true);
+  addInst(apron, new T.BoxGeometry(1, 1, 1), corniceSilverMat, mastBarList, false);
+  addInst(apron, new T.BoxGeometry(1, 1, 1), steelPostMat, mastHeadList, false);
+  addInst(apron, new T.BoxGeometry(1, 1, 1), warmDownMat, mastLampList, false);
 
   // =========================================================================
-  // 11. DRAMATIC DUSK / NIGHT ILLUMINATION (ref_19_dusk_2016.png, ref_01_aerial_2016.jpg, ref_21!)
-  //     Blue-violet LED facade grazing strips, warm golden atrium lanterns, rooftop bollard stars,
-  //     halo-backlit entrance sign & red VTS radar aviation warning beacon!
+  // 5. MOUNT NW ENTRANCE / DROP-OFF HALL & ROOFTOP KAI TAK CRUISE TERMINAL PARK!
   // =========================================================================
-  const blueLedMat = new T.MeshBasicMaterial({ color: 0x5688ff, toneMapped: false });
-  const warmGlowMat = new T.MeshBasicMaterial({ color: 0xffd284, toneMapped: false });
+  if (typeof window.buildKaitakCruiseEntrance === "function") {
+    window.buildKaitakCruiseEntrance(ctx, helpers);
+  }
+  if (typeof window.buildKaitakCruisePark === "function") {
+    window.buildKaitakCruisePark(ctx, helpers);
+  }
+
+  // =========================================================================
+  // 6. DUSK / NIGHT ARCHITECTURAL ILLUMINATION (07.jpg & 35.jpg!)
+  // =========================================================================
+  const blueLedMat = new T.MeshBasicMaterial({ color: 0x5282f4, toneMapped: false });
+  const warmGlowMat = new T.MeshBasicMaterial({ color: 0xffd488, toneMapped: false });
   const redBeaconMat = new T.MeshBasicMaterial({ color: 0xff2b22, toneMapped: false });
 
-  // Signature sapphire-blue LED architectural wash ribbons grazing BOTH flanks & prow underside (ref_19!)
   for (const sgn of [-1, 1]) {
-    const strip = new T.Mesh(new T.BoxGeometry(530.0, 0.36, 0.36), blueLedMat);
-    strip.position.set(50.0, Y_L2 + 0.35, sgn > 0 ? Z_SW - 0.5 : Z_NE + 0.5);
+    const strip = new T.Mesh(new T.BoxGeometry(490.0, 0.34, 0.34), blueLedMat);
+    strip.position.set(42.0, Y_L2 + 0.34, sgn > 0 ? Z_SW - 0.5 : Z_NE + 0.5);
     nightGroup.add(strip);
   }
-  // Sparkling warm-gold rooftop park bollard lamps tracing the sweeping lenticular curves (ref_01_aerial_2016.jpg!)
-  const bollardLightList = [];
-  for (const [x0, x1] of courtSpans) {
+
+  const nightStarList = [];
+  for (const [x0, x1] of [[-147, -40], [-2, 105], [143, 250]]) {
     for (let i = 0; i <= 10; i++) {
       const t = i / 10;
       const x = x0 + (x1 - x0) * t;
       const s = Math.sin(t * Math.PI);
-      bollardLightList.push({ x, y: Y_ROOF + 0.95, z: Z_MID + 6.5 + 12.5 * s, sx: 0.42, sy: 0.85, sz: 0.42 });
-      bollardLightList.push({ x, y: Y_ROOF + 0.95, z: Z_MID - 6.5 - 11.5 * s, sx: 0.42, sy: 0.85, sz: 0.42 });
+      nightStarList.push({ x, y: Y_ROOF + 0.88, z: Z_MID + 6.5 + 12.0 * s, sx: 0.34, sy: 0.68, sz: 0.34 });
+      nightStarList.push({ x, y: Y_ROOF + 0.88, z: Z_MID - 6.5 - 11.2 * s, sx: 0.34, sy: 0.68, sz: 0.34 });
     }
   }
-  // Warm drop-off tunnel & apron uplights (ref_17 & ref_19)
-  for (let x = -245; x <= 335; x += 28.0) {
-    bollardLightList.push({ x, y: 5.1, z: Z_SW + 0.35, sx: 1.4, sy: 0.35, sz: 0.35 });
-    bollardLightList.push({ x, y: 5.1, z: Z_NE - 0.35, sx: 1.4, sy: 0.35, sz: 0.35 });
+  for (let x = -245; x <= 335; x += 24.0) {
+    nightStarList.push({ x, y: 5.2, z: Z_SW + 0.4, sx: 1.4, sy: 0.28, sz: 0.28 });
+    nightStarList.push({ x, y: 5.2, z: Z_NE - 0.4, sx: 1.4, sy: 0.28, sz: 0.28 });
   }
-  addInst(nightGroup, new T.BoxGeometry(1, 1, 1), warmGlowMat, bollardLightList, false);
+  addInst(nightGroup, new T.BoxGeometry(1, 1, 1), warmGlowMat, nightStarList, false);
 
-  // Halo-backlit entrance sign glow backing at night (ref_21_name_sign_night.jpg!)
-  const signHalo = new T.Mesh(
-    new T.PlaneGeometry(12.9, 4.1),
-    new T.MeshBasicMaterial({ map: signTex, color: 0xfff3dc, transparent: true, opacity: 0.92, depthWrite: false, toneMapped: false })
-  );
-  signHalo.position.set(-252.98, 3.45, -3.8);
-  signHalo.rotation.y = -Math.PI / 2;
-  nightGroup.add(signHalo);
-
-  // Iconic red aviation warning beacon glowing atop the VTS egg radome (ref_19_dusk_2016.png!)
-  const beacon = new T.Mesh(new T.SphereGeometry(0.65, 10, 8), redBeaconMat);
-  beacon.position.set(327.0, Y_ROOF + 25.1, 18.5);
+  // Authentic small crisp red aviation warning beacon atop the VTS radome spire (08.jpg & 07.jpg — NOT oversized globe!)
+  const beacon = new T.Mesh(new T.SphereGeometry(0.22, 10, 8), redBeaconMat);
+  beacon.position.set(327.0, Y_ROOF + 25.48, 18.5);
   nightGroup.add(beacon);
 };

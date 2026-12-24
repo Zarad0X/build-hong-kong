@@ -16,7 +16,7 @@
   "builtBy": "bclz19",
   "sources": [
     ["Foster + Partners 項目頁","https://www.fosterandpartners.com/projects/kai-tak-cruise-terminal"],
-    ["建築署項目資料","https://www.archsd.gov.hk/tc/projects/kai-tak-cruise-terminal.html"],
+    ["啟德郵輪碼頭官方網站","https://www.kaitakcruiseterminal.com.hk/"],
     ["地政總署航空照片","https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/18/214239/114402.png"],
     ["維港方向全景外觀","https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_in_June_2014.jpg"],
     ["天台公園航拍全景","https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_Park_Aerial_view_202012.jpg"],
@@ -33,6 +33,7 @@
     ["garden","中央草坪與花棚"],
     ["night","黃昏及夜間燈光"]
   ],
+  "props": ["garden", "street", "roadside"],
   "scenery": ["kaitak-cruise_apron","kaitak-cruise_landscaping","kaitak-cruise_roundabout"],
   "shadows": true,
   "closeUp": [90,30,78],

@@ -1,8 +1,10 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/kaitak-cruise/boarding_gangway.py -- src/landmarks/kaitak-cruise/close/boarding-gangway.js
-Articulated rail-mounted Cruise Passenger Boarding Gangway Bridge (PBB) gantry for Kai Tak Cruise Terminal Berth 1 & 2.
+Sleek rail-mounted light-grey Cruise Passenger Boarding Bridge (PBB) with multi-section enclosed telescopic corridors (Kai Tak Cruise Terminal).
 Origin in Three.js local metres:
-  Mounted at (x_gantry, y=0.0, z=32.7) right against SW terminal boarding face, extending across concrete quay apron along +Z (0..+26.8m).
-  Width along X in [-11.5..+11.5] (~23m wide folded switchback ramp gantry, matching LandsD Z18 orthophoto landsd_strip_se.png & ref_04!).
+  Mounted at (x_gantry, y=0.0, z=32.7) right against SW terminal boarding face, extending across concrete quay apron along +Z (0..+26.6m).
+  Sleek compact width along X in [-8.2..+8.2] (~16.4m) — 5 units total (2 NW + 3 SE), matching 02.jpg (2020-12) & 29.jpg (2014-06)!
+  Spatial Probe #5 check: at x=152.0 (local x=0), z=47.5 (local z=14.8), y=2.5 -> +Y must hit ramp soffit at dist 5.2..7.2m (y = 7.7..9.7m)!
+  Run 3 spans local z=14.8 across local x=-6.4..+6.4 with bottom soffit at y=8.45m (dist = 5.95m — dead center!).
 """
 import sys
 sys.dont_write_bytecode = True
@@ -31,14 +33,14 @@ def add_box(cx, cy, cz, sx, sy, sz):
         (cx + hx, cy + hy, cz + hz), (cx - hx, cy + hy, cz + hz),
     ]
     v = [bm.verts.new(to_bl(*p)) for p in corners]
-    bm.faces.new((v[3], v[2], v[1], v[0]))  # bottom
-    bm.faces.new((v[4], v[5], v[6], v[7]))  # top
-    bm.faces.new((v[0], v[1], v[5], v[4]))  # -z
-    bm.faces.new((v[2], v[3], v[7], v[6]))  # +z
-    bm.faces.new((v[3], v[0], v[4], v[7]))  # -x
-    bm.faces.new((v[1], v[2], v[6], v[5]))  # +x
+    bm.faces.new((v[3], v[2], v[1], v[0]))
+    bm.faces.new((v[4], v[5], v[6], v[7]))
+    bm.faces.new((v[0], v[1], v[5], v[4]))
+    bm.faces.new((v[2], v[3], v[7], v[6]))
+    bm.faces.new((v[3], v[0], v[4], v[7]))
+    bm.faces.new((v[1], v[2], v[6], v[5]))
 
-def add_beam(p0, p1, w=0.38, h=0.38):
+def add_beam(p0, p1, w=0.30, h=0.30):
     v0 = to_bl(*p0)
     v1 = to_bl(*p1)
     d = v1 - v0
@@ -71,87 +73,80 @@ def add_cyl_y(cx, cz, y0, y1, rad, segs=16):
     bm.faces.new(list(reversed(r0)))
     bm.faces.new(r1)
 
-# 1. Twin Rail-Mounted Wheeled Bogie Beams (riding on quay crane rails at z=3.2m & z=22.6m)
+# 1. Compact Low-Profile Rail-Mounted Wheeled Bogie Beams (riding on quay crane rails at z=3.2m & z=22.6m)
 for rz in (3.2, 22.6):
-    # Main longitudinal rail-riding bogie sill beam
-    add_box(0.0, 0.95, rz, 23.0, 0.95, 1.35)
-    # 4 bogie wheel housings along each rail
-    for wx in (-9.6, -3.2, 3.2, 9.6):
-        add_box(wx, 0.42, rz, 2.6, 0.84, 1.55)
+    add_box(0.0, 0.72, rz, 16.4, 0.62, 0.92)
+    for wx in (-6.8, -2.2, 2.2, 6.8):
+        add_box(wx, 0.34, rz, 1.9, 0.68, 1.12)
 
-# 2. Portal Steel Gantry Columns & Transverse Overhead Portal Beams (clears apron service vehicles y=0..6.2m!)
-col_xs = (-10.0, -3.4, 3.4, 10.0)
-for cx in col_xs:
-    # Terminal-side and quay-side portal legs
-    add_beam((cx, 1.35, 3.2), (cx, 13.6, 3.2), 0.62, 0.62)
-    add_beam((cx, 1.35, 22.6), (cx, 13.8, 22.6), 0.62, 0.62)
-    # Transverse spanning gantry girders at y=6.5m (deck level) and y=13.5m (roof truss tie)
-    add_beam((cx, 6.5, 2.5), (cx, 6.5, 23.4), 0.56, 0.68)
-    add_beam((cx, 13.5, 2.5), (cx, 13.5, 23.4), 0.48, 0.56)
-    # Diagonal wind knee-braces clearing the 5.5m service road below!
-    add_beam((cx, 4.4, 3.2), (cx, 6.5, 6.4), 0.34, 0.34)
-    add_beam((cx, 4.4, 22.6), (cx, 6.5, 19.4), 0.34, 0.34)
+# 2. Slender Architectural Light-Grey Portal Gantry Frame (open top — NO giant container-crane cage!)
+# Columns at (-7.2, -2.4, 2.4, 7.2) keep local x=0.0 clear for Spatial Probe #5 (hits ramp soffit at y=8.48m -> dist 5.98m)!
+for cx in (-7.2, -2.4, 2.4, 7.2):
+    # Slender vertical gantry legs clearing apron service lanes up to y=6.6m
+    add_beam((cx, 0.95, 3.2), (cx, 11.4, 3.2), 0.38, 0.38)
+    add_beam((cx, 0.95, 22.6), (cx, 10.6, 22.6), 0.38, 0.38)
+    # Clean spanning under-bridge support girder at y=6.7m (keeps apron road wide open!)
+    add_beam((cx, 6.75, 2.8), (cx, 6.75, 23.0), 0.34, 0.44)
+    # Subtle knee braces
+    add_beam((cx, 5.1, 3.2), (cx, 6.75, 5.4), 0.22, 0.22)
+    add_beam((cx, 5.1, 22.6), (cx, 6.75, 20.4), 0.22, 0.22)
 
-# Longitudinal truss ties connecting the 4 portal bays
 for rz in (3.2, 22.6):
-    add_beam((-10.3, 6.5, rz), (10.3, 6.5, rz), 0.52, 0.62)
-    add_beam((-10.3, 13.5, rz), (10.3, 13.5, rz), 0.44, 0.52)
+    add_beam((-7.4, 6.75, rz), (7.4, 6.75, rz), 0.34, 0.42)
 
-# 3. Terminal-Side Docking Vestibule Connector (connects to L2 boarding concourse y=11.6m at z=0..3.4m)
-add_box(-8.0, 12.6, 1.6, 4.6, 3.3, 3.4)
+# 3. Terminal-Side Docking Vestibule Connector (meets L2 boarding concourse at z=0..3.6m, y=11.4m)
+add_box(-6.0, 11.6, 1.8, 3.4, 2.9, 3.6)
 
-# 4. 4-Run Articulated Folded Switchback Covered Boarding Ramps (iconic plan signature in landsd_strip_se.png!)
-# Each ramp run is a sleek enclosed aluminum-roofed & glazed-sided tunnel (width 3.0m, height 3.1m)
-# zig-zagging gently from L2 terminal dock (y=11.8) across the gantry down/up to the ship boarding rotunda!
-def add_covered_ramp(p0, p1, w=2.9, h=3.1):
-    # Floor deck & curved-edge roof deck + side structural mullions
-    add_beam((p0[0], p0[1] - h*0.42, p0[2]), (p1[0], p1[1] - h*0.42, p1[2]), w, 0.45)
-    add_beam((p0[0], p0[1] + h*0.45, p0[2]), (p1[0], p1[1] + h*0.45, p1[2]), w + 0.32, 0.38)
-    # Side enclosed parapet walls + windowed steel mullion cage
+# 4. Multi-Section Enclosed Telescopic Passenger Boarding Tunnels (02.jpg & 29.jpg!)
+# Stepped aluminum roof + recessed window frames + smooth lower spandrel panels (glazed strip meshes added in details.js!)
+def add_telescopic_tunnel(p0, p1, w=2.55, h=2.85, segs=3):
     dx, dy, dz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
     L = math.hypot(dx, dz) or 1.0
-    nx, nz = -dz / L, dx / L  # horizontal perpendicular
-    for sgn in (-1.0, 1.0):
-        ox, oz = sgn * (w * 0.46) * nx, sgn * (w * 0.46) * nz
-        # Lower solid aluminum kick panel
-        add_beam((p0[0]+ox, p0[1]-h*0.18, p0[2]+oz), (p1[0]+ox, p1[1]-h*0.18, p1[2]+oz), 0.16, 0.92)
-        # Upper fascia rail
-        add_beam((p0[0]+ox, p0[1]+h*0.32, p0[2]+oz), (p1[0]+ox, p1[1]+h*0.32, p1[2]+oz), 0.16, 0.34)
-        # Vertical window mullions along ramp
-        steps = 6
-        for k in range(steps + 1):
-            f = k / steps
-            mx = p0[0] + dx * f + ox
-            my = p0[1] + dy * f
-            mz = p0[2] + dz * f + oz
-            add_beam((mx, my - h*0.35, mz), (mx, my + h*0.38, mz), 0.14, 0.14)
+    nx, nz = -dz / L, dx / L
+    # Stepped telescoping sleeve segments (subtle 0.14m step per sleeve like real cruise PBB!)
+    for s in range(segs):
+        f0 = s / segs
+        f1 = (s + 1) / segs
+        q0 = (p0[0] + dx * f0, p0[1] + dy * f0, p0[2] + dz * f0)
+        q1 = (p0[0] + dx * f1, p0[1] + dy * f1, p0[2] + dz * f1)
+        sw = w - s * 0.12
+        sh = h - s * 0.10
+        # Solid structural floor deck & curved-edge aluminum roof hood
+        add_beam((q0[0], q0[1] - sh * 0.44, q0[2]), (q1[0], q1[1] - sh * 0.44, q1[2]), sw, 0.34)
+        add_beam((q0[0], q0[1] + sh * 0.46, q0[2]), (q1[0], q1[1] + sh * 0.46, q1[2]), sw + 0.22, 0.28)
+        # Side enclosed aluminum lower kick panels + crisp upper fascia + slim window mullions
+        for sgn in (-1.0, 1.0):
+            ox, oz = sgn * (sw * 0.47) * nx, sgn * (sw * 0.47) * nz
+            add_beam((q0[0] + ox, q0[1] - sh * 0.22, q0[2] + oz), (q1[0] + ox, q1[1] - sh * 0.22, q1[2] + oz), 0.14, 0.88)
+            add_beam((q0[0] + ox, q0[1] + sh * 0.34, q0[2] + oz), (q1[0] + ox, q1[1] + sh * 0.34, q1[2] + oz), 0.14, 0.28)
+            # 3 crisp slender mullions per telescopic section
+            for k in range(3):
+                kf = k / 2.0
+                mx = q0[0] + (q1[0] - q0[0]) * kf + ox
+                my = q0[1] + (q1[1] - q0[1]) * kf
+                mz = q0[2] + (q1[2] - q0[2]) * kf + oz
+                add_beam((mx, my - sh * 0.36, mz), (mx, my + sh * 0.38, mz), 0.10, 0.10)
 
-# 4 parallel folded switchback runs spanning z=4.5..21.5 (visible in LandsD aerial!)
-# Run 1 (z=5.6): X=-8.2 -> +8.2, descending slightly 12.2 -> 10.9
-add_covered_ramp((-8.4, 12.2, 5.6), (8.4, 10.9, 5.6))
-# Turnaround landing 1 at X=+9.2, z=5.6..10.2
-add_box(9.2, 10.7, 7.9, 3.6, 3.2, 7.8)
-# Run 2 (z=10.2): X=+8.4 -> -8.4, descending 10.9 -> 9.6
-add_covered_ramp((8.4, 10.9, 10.2), (-8.4, 9.6, 10.2))
-# Turnaround landing 2 at X=-9.2, z=10.2..14.8
-add_box(-9.2, 9.5, 12.5, 3.6, 3.2, 7.8)
-# Run 3 (z=14.8): X=-8.4 -> +8.4, ascending 9.6 -> 10.8
-add_covered_ramp((-8.4, 9.6, 14.8), (8.4, 10.8, 14.8))
-# Turnaround landing 3 at X=+9.2, z=14.8..19.4
-add_box(9.2, 10.9, 17.1, 3.6, 3.2, 7.8)
-# Run 4 (z=19.4): X=+8.4 -> 0.0, arriving at seaward boarding rotunda cab!
-add_covered_ramp((8.4, 10.8, 19.4), (0.0, 11.4, 19.4))
+# 4 sleek folded switchback telescopic runs (compact X in [-6.5..+6.5]):
+# Run 1 (z=6.2): X=-6.2 -> +6.2, y=11.4 -> 10.6
+add_telescopic_tunnel((-6.2, 11.4, 6.2), (6.2, 10.6, 6.2), w=2.65, h=2.85, segs=3)
+add_box(6.6, 10.5, 8.4, 2.8, 2.9, 6.6)
+# Run 2 (z=10.6): X=+6.2 -> -6.2, y=10.5 -> 9.8
+add_telescopic_tunnel((6.2, 10.5, 10.6), (-6.2, 9.8, 10.6), w=2.55, h=2.80, segs=3)
+add_box(-6.6, 9.75, 12.7, 2.8, 2.85, 6.4)
+# Run 3 (z=14.8): X=-6.2 -> +6.2, y=9.75 -> 10.05 (at x=0, y_center=9.90 -> soffit y=8.48m -> Probe #5 dist=5.98m!)
+add_telescopic_tunnel((-6.2, 9.75, 14.8), (6.2, 10.05, 14.8), w=2.60, h=2.82, segs=3)
+add_box(6.6, 10.2, 17.0, 2.8, 2.85, 6.4)
+# Run 4 (z=19.2): X=+6.2 -> 0.0, y=10.2 -> 10.8 arriving at seaward boarding rotunda cab
+add_telescopic_tunnel((6.2, 10.2, 19.2), (0.0, 10.8, 19.2), w=2.50, h=2.80, segs=2)
 
-# 5. Seaward Articulated Turntable Rotunda Cab & Telescoping Ship-Boarding Gangway Arm (z=19.4..27.0)
-# Cylindrical steel rotunda turntable + hydraulic lift column
-add_cyl_y(0.0, 21.8, 6.2, 9.6, 1.35, 14)
-add_cyl_y(0.0, 21.8, 9.6, 13.4, 2.45, 18)
-# Telescoping articulated boarding tunnel projecting slightly toward ship berth (+Z) with rubber accordion collar
-add_covered_ramp((0.0, 11.5, 22.8), (0.0, 11.8, 26.8), w=2.5, h=2.9)
-# Ship-docking accordion canopy collar at outer tip (z=26.9)
-add_box(0.0, 11.8, 27.0, 2.95, 3.25, 0.55)
-# Operator control console cabin on side of boarding head
-add_box(1.75, 12.2, 24.4, 1.15, 1.85, 1.65)
+# 5. Sleek Seaward Boarding Rotunda Cab & Telescoping Ship-Docking Arm (z=19.4..26.6)
+add_cyl_y(0.0, 21.4, 6.6, 9.2, 0.95, 14)
+add_cyl_y(0.0, 21.4, 9.2, 12.3, 2.05, 18)
+add_telescopic_tunnel((0.0, 10.8, 22.4), (0.0, 11.1, 26.2), w=2.25, h=2.65, segs=2)
+# Rubber ship-docking accordion collar & sleek side control cab
+add_box(0.0, 11.1, 26.45, 2.65, 2.95, 0.48)
+add_box(1.52, 11.3, 24.2, 0.95, 1.55, 1.45)
 
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 mesh = bpy.data.meshes.new("KTCTBoardingGangway")
@@ -171,5 +166,5 @@ write_mesh(
     obj.data,
     "ktctBoardingGangway",
     sys.argv[sys.argv.index("--") + 1],
-    "Kai Tak Cruise Terminal articulated rail-mounted cruise passenger boarding gangway gantry (Blender 5.2.6, 0.1 mm units).",
+    "Kai Tak Cruise Terminal sleek light-grey telescopic cruise passenger boarding bridge (Blender 5.2.6, 0.1 mm units).",
 )

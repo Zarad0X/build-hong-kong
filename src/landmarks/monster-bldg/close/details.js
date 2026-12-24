@@ -6,7 +6,7 @@ window.monsterBldgDetails=(kit,R)=>{
   const {T,hk,pi,mat,metal,box,tube,beam,body,base,roof,ground}=kit;
   const {
     Y,CORNER,DOME_POS,VENT_POS,bayCanopySlots,laundrySlots,isViewer,ymSlopeY,
-    kingWhite,parapetCol,concreteSlab,darkConcrete,
+    kingWhite,parapetCol,concreteSlab,darkConcrete,podiumStucco,bayPeach,
     ventMint,awningTeal,awningGreen,aluFrame,darkMetal,rustMetal,canopyMetal,canopyGreen,
     steelPipe,acBoxMat,acWhiteMat,acRustMat,eastRedSign,curbMat,shopGlass,innerDark,
     arabicaWhite,arcadeCeil,arcadeLight,winNiche,zebraYellow,GLSL_NOISE,LOCAL_N
@@ -541,9 +541,6 @@ window.monsterBldgDetails=(kit,R)=>{
     for(const [px,py] of [[298,188],[308,182],[318,182],[328,188]]){
       c.beginPath(); c.arc(px,py,4.5,0,Math.PI*2); c.fill();
     }
-    c.fillStyle="#486074"; c.font="15px sans-serif";
-    c.fillText("應診時間 Consultation Hours",282,248);
-    c.fillText("10:00 AM - 7:30 PM",282,274);
     // Small colorful pet-care bulletin posters on left glass pane (no personal text)
     c.fillStyle="#e26250"; c.fillRect(48,136,54,68);
     c.fillStyle="#4e8cb8"; c.fillRect(114,142,56,64);
@@ -756,29 +753,107 @@ window.monsterBldgDetails=(kit,R)=>{
     c.fillStyle="#545048"; for(let y=86;y<172;y+=9) c.fillRect(296,y,36,2);
   },0.68,1.38);
 
-  // 7. 祐民五金漆油 dark perforated roller shutter WITH inset rusty-brown framed personnel door (22_yauman_2024_12.jpg!)
+  // 7. 祐民五金漆油 heavily weathered & rust-stained perforated galvanized steel roller shutter (22_yauman_2024_12.jpg!)
+  // Paired with REAL 3D PHYSICAL INSET WICKET DOOR (frame, hinges, latch, padlock) on the lower-right!
   const ymHardwareShutterTex=hk.canvas(512,512,(c,W,H)=>{
-    c.fillStyle="#6c7074"; c.fillRect(0,0,W,H);
+    c.fillStyle="#8a8b87"; c.fillRect(0,0,W,H);
+    const r=hk.rng(2212);
     for(let y=0;y<H;y+=12){
+      const d=Math.floor((r()-.5)*16);
       const sg=c.createLinearGradient(0,y,0,y+12);
-      sg.addColorStop(0,"rgba(202,208,214,0.38)"); sg.addColorStop(0.45,"#6c7074"); sg.addColorStop(1,"rgba(18,20,22,0.72)");
+      sg.addColorStop(0,`rgba(${224+d},${226+d},${222+d},0.55)`);
+      sg.addColorStop(0.45,`rgb(${140+d},${141+d},${136+d})`);
+      sg.addColorStop(1,"rgba(34,34,30,0.74)");
       c.fillStyle=sg; c.fillRect(0,y,W,12);
     }
     // Signature horizontal rows of dark ventilation perforation slots across upper shutter (22_yauman_2024_12.jpg!)
-    c.fillStyle="#181a1c";
-    for(let y=42;y<=150;y+=12) for(let x=14;x<W-14;x+=18) c.fillRect(x,y+3,11,5);
-    // Distinct inset rectangular pass-through personnel door with rusty-brown steel perimeter frame on lower-right!
-    const dx=W*0.64, dy=H*0.36, dw=W*0.24, dh=H*0.60;
-    c.strokeStyle="#6a4636"; c.lineWidth=10; c.strokeRect(dx,dy,dw,dh);
-    c.fillStyle="#3a2820"; c.fillRect(dx+6,dy+dh*0.54,14,18); // Padlock hasp on left jamb of inset door
-    const g=c.createLinearGradient(0,H*0.76,0,H);
-    g.addColorStop(0,"rgba(30,24,18,0)"); g.addColorStop(1,"rgba(30,24,18,0.44)");
-    c.fillStyle=g; c.fillRect(0,H*0.76,W,H*0.24);
+    c.fillStyle="#1e2022";
+    for(let y=36;y<=156;y+=12) for(let x=14;x<W-14;x+=18) c.fillRect(x,y+3,11,5);
+    // Authentic horizontal scuff wear, white scraped patches & warm orange-brown rust/oil stains (22_yauman_2024_12.jpg!)
+    for(let i=0;i<72;i++){
+      const sx=r()*W, sy=r()*H, sw=14+r()*76, sh=6+r()*30;
+      c.fillStyle=r()<0.58?`rgba(154,78,38,${(0.22+r()*0.30).toFixed(2)})`:`rgba(226,224,214,${(0.18+r()*0.26).toFixed(2)})`;
+      c.fillRect(sx,sy,sw,sh);
+    }
+    for(let i=0;i<30;i++){
+      const rx=r()*W, rw=4+r()*14, rh=70+r()*280;
+      const rg=c.createLinearGradient(0,0,0,rh);
+      rg.addColorStop(0,`rgba(142,68,32,${(0.36+r()*0.26).toFixed(2)})`); rg.addColorStop(1,"rgba(142,68,32,0)");
+      c.fillStyle=rg; c.fillRect(rx,r()*45,rw,rh);
+    }
+    const g=c.createLinearGradient(0,H*0.72,0,H);
+    g.addColorStop(0,"rgba(46,34,22,0)"); g.addColorStop(1,"rgba(42,30,18,0.52)");
+    c.fillStyle=g; c.fillRect(0,H*0.72,W,H*0.28);
   });
   const ymHardwareShutterMat=new T.MeshStandardMaterial({
-    color:0xffffff,map:ymHardwareShutterTex,bumpMap:shutterMat.bumpMap,bumpScale:0.048,roughness:0.38,metalness:0.62
+    color:0xffffff,map:ymHardwareShutterTex,bumpMap:shutterMat.bumpMap,bumpScale:0.056,roughness:0.58,metalness:0.34
   });
-  hk.satin(ymHardwareShutterMat,0.20);
+  hk.satin(ymHardwareShutterMat,0.14);
+
+  // Printed HK retail product carton / tissue pack textures (ZERO plain solid-color blocks on sidewalk racks!)
+  function makeProductBoxMat(bg,band,accent,seed){
+    const tex=hk.canvas(128,128,(c,W,H)=>{
+      c.fillStyle=bg; c.fillRect(0,0,W,H);
+      c.fillStyle=band; c.fillRect(0,0,W,H*0.36);
+      c.fillStyle=accent; c.fillRect(10,H*0.44,W*0.44,H*0.22);
+      c.fillStyle="rgba(255,255,255,0.82)"; c.fillRect(14,12,W-28,16);
+      c.fillStyle="rgba(34,36,40,0.45)";
+      for(let y=H*0.74;y<H-10;y+=7) c.fillRect(12,y,W-24,3);
+      c.strokeStyle="rgba(30,32,36,0.32)"; c.lineWidth=4; c.strokeRect(2,2,W-4,H-4);
+    });
+    return new T.MeshStandardMaterial({color:0xffffff,map:tex,roughness:0.74,metalness:0.02});
+  }
+  const prodTissueBlue=makeProductBoxMat("#eef2f6","#1f4e8c","#d43a2c",1);
+  const prodHerbalGold=makeProductBoxMat("#f4e8c8","#a82822","#d89e28",2);
+  const prodMintPack=makeProductBoxMat("#e8f0ea","#2b6e4c","#e0b838",3);
+  const prodCreamBox=makeProductBoxMat("#efeae0","#3d5274","#c85a32",4);
+
+  // Dark ribbed rubber / coir entrance doormat & Salon pink-centered doormat (22_yauman_2024_12.jpg!)
+  const makeMatTex=(centerCol)=>hk.canvas(128,96,(c,W,H)=>{
+    c.fillStyle="#24272a"; c.fillRect(0,0,W,H);
+    c.strokeStyle="#16181a"; c.lineWidth=4; c.strokeRect(3,3,W-6,H-6);
+    for(let y=8;y<H-8;y+=6){ c.fillStyle="rgba(82,86,90,0.38)"; c.fillRect(8,y,W-16,2); }
+    if(centerCol){
+      c.fillStyle=centerCol; c.fillRect(22,18,W-44,H-36);
+      c.strokeStyle="#383034"; c.lineWidth=3; c.strokeRect(22,18,W-44,H-36);
+    }
+  });
+  const doormatDark=new T.MeshStandardMaterial({color:0xffffff,map:makeMatTex(null),roughness:0.96,metalness:0.01});
+  const doormatSalon=new T.MeshStandardMaterial({color:0xffffff,map:makeMatTex("#c87886"),roughness:0.94,metalness:0.01});
+  // Textured corrugated cardboard shipping/cat box (replaces plain beige block at 凱運!)
+  const cardboardTex=hk.canvas(128,128,(c,W,H)=>{
+    c.fillStyle="#b88e5c"; c.fillRect(0,0,W,H);
+    const r=hk.rng(2188);
+    for(let i=0;i<300;i++){ c.fillStyle=`rgba(82,58,32,${(0.06+r()*0.10).toFixed(2)})`; c.fillRect(r()*W,r()*H,8+r()*24,2); }
+    c.fillStyle="rgba(220,206,170,0.55)"; c.fillRect(0,0,W,12); // Packing tape strip across top seam
+    c.strokeStyle="#5c4224"; c.lineWidth=3; c.strokeRect(2,2,W-4,H-4);
+    // Cutout arched cat-door entrance hole on front face (21_yauman_2024_11.jpg!)
+    c.fillStyle="#201812"; c.beginPath(); c.arc(W*0.5,H*0.66,22,Math.PI,0); c.lineTo(W*0.5+22,H); c.lineTo(W*0.5-22,H); c.closePath(); c.fill();
+  });
+  const cardboardMat=new T.MeshStandardMaterial({color:0xffffff,map:cardboardTex,roughness:0.92,metalness:0.01});
+  // Textured slatted red plastic grocery crate (replaces plain solid red boxes at New Asia Mart!)
+  const redCrateTex=hk.canvas(128,96,(c,W,H)=>{
+    c.fillStyle="#b82c24"; c.fillRect(0,0,W,H);
+    c.fillStyle="#3a100e";
+    for(let r=0;r<3;r++) for(let k=0;k<5;k++) c.fillRect(10+k*23,18+r*22,16,13);
+    c.strokeStyle="#d64238"; c.lineWidth=5; c.strokeRect(3,3,W-6,H-6);
+    c.fillStyle="#7e1a14"; c.fillRect(W*0.34,5,W*0.32,9);
+  });
+  const redCrateMat=new T.MeshStandardMaterial({color:0xffffff,map:redCrateTex,roughness:0.74,metalness:0.04});
+  // Pale mosaic-tile / yellow-tiled shop apron mat for Yau Man St shop thresholds (21 & 22_yauman_2024!)
+  const mosaicApronTex=hk.canvas(128,128,(c,W,H)=>{
+    c.fillStyle="#d4cfc4"; c.fillRect(0,0,W,H);
+    const r=hk.rng(2204);
+    for(let y=0;y<H;y+=16) for(let x=0;x<W;x+=16){
+      const v=194+Math.floor(r()*28);
+      c.fillStyle=`rgb(${v},${v-3},${v-10})`;
+      c.fillRect(x+1,y+1,14,14);
+    }
+    c.fillStyle="rgba(60,54,44,0.18)"; c.fillRect(0,H-24,W,24);
+  });
+  mosaicApronTex.wrapT=T.RepeatWrapping; mosaicApronTex.repeat.set(3,1);
+  const mosaicApronMat=new T.MeshStandardMaterial({color:0xffffff,map:mosaicApronTex,roughness:0.72,metalness:0.04});
+  const salonTileApronMat=new T.MeshStandardMaterial({color:0xd8ca84,map:mosaicApronTex,roughness:0.68,metalness:0.04});
 
   // Classic spinning red-white-blue helical barber pole texture (Salon, 22_yauman_2024_12.jpg!)
   const barberPoleTex=hk.canvas(128,256,(c,W,H)=>{
@@ -1079,28 +1154,43 @@ window.monsterBldgDetails=(kit,R)=>{
 
   // =========================================================================
   // 2. REUSABLE RECESSED GROUND-FLOOR HK SHOPFRONT BAY BUILDER
-  // Clean non-overlapping piers (ZERO top black stripe z-fighting!), roller shutter guide tracks & realistic interiors!
+  // Supports true 3D recessed interior rooms (recessDepth > 0), real threshold steps + doormats,
+  // 3D boxed signboard cabinets w/ side returns & galvanized brackets, and roller shutter guide tracks!
   // =========================================================================
   function buildShopBay(x,yBase,z,nx,nz,w,h,{
     mode="open",          // "open" | "half" | "closed"
     interior=shopIntRetail,
     shutter=shutterMat,
     fascia=null,
-    hasTubeLight=false
+    hasTubeLight=false,
+    recessDepth=0,        // > 0 builds a true walkable 3D recessed room behind the doorway/glass!
+    openDoor=false,       // Leaves center/side walk-in doorway unglazed so 3D room interior is crystal-clear!
+    roomWall=arcadeCeil,
+    roomFloor=yickFatFloorMat,
+    warmLight=true,
+    doormat=null,         // doormatDark | doormatSalon | null
+    stepMat=curbMat,
+    apronMat=null
   }={}){
     const ry=Math.atan2(nx,nz);
     const ux=Math.cos(ry), uz=-Math.sin(ry);
     const ym=yBase+h*0.5;
     const pierW=0.28;
-    const innerW=w-pierW*2-0.02; // Strictly INSIDE flanking piers -> ZERO Z-fighting!
+    const innerW=w-pierW*2-0.02;
     // Left & right weathered terrazzo/granite pilasters framing recessed shop bay
     for(const s of [-1,1]){
       box(base,pierTerrazzoMat,x+ux*(s*(w*0.5-pierW*0.5))+nx*0.16,ym,z+uz*(s*(w*0.5-pierW*0.5))+nz*0.16,pierW,h+0.08,0.36,ry);
     }
-    // Overhead rolled-shutter steel housing box (strictly between piers!) + recessed stainless floor channel & concrete threshold
+    // Overhead rolled-shutter steel housing box + REAL THRESHOLD STEP (梯級) with stainless nosing & optional doormat (地墊)!
     box(base,darkMetal,x+nx*0.14,yBase+h-0.14,z+nz*0.14,innerW,0.28,0.26,ry);
-    box(base,curbMat,x+nx*0.14,yBase+0.06,z+nz*0.14,w,0.12,0.34,ry);
-    box(base,stainlessRailMat,x+nx*0.14,yBase+0.13,z+nz*0.14,innerW,0.02,0.12,ry);
+    box(base,stepMat,x+nx*0.24,yBase+0.075,z+nz*0.24,w-0.08,0.15,0.52,ry); // Projecting physical threshold step!
+    box(base,stainlessRailMat,x+nx*0.49,yBase+0.145,z+nz*0.49,innerW,0.022,0.045,ry); // Anti-slip metal stair nosing!
+    if(apronMat){
+      box(base,apronMat,x+nx*0.72,yBase+0.015,z+nz*0.72,w-0.04,0.03,0.92,ry);
+    }
+    if(doormat){
+      box(base,doormat,x+nx*0.78,yBase+0.032,z+nz*0.78,1.18,0.024,0.68,ry);
+    }
     // Real protruding 3D U-shaped galvanized steel side roller-shutter guide channel rails!
     for(const s of [-1,1]){
       const gx=x+ux*(s*(innerW*0.5-0.04));
@@ -1111,13 +1201,49 @@ window.monsterBldgDetails=(kit,R)=>{
     }
 
     const openH=h-0.38;
-    const openY=yBase+0.14+openH*0.5;
+    const openY=yBase+0.15+openH*0.5;
     if(mode==="closed"){
       box(base,shutter,x+nx*0.09,openY,z+nz*0.09,innerW-0.06,openH,0.08,ry);
+      // Physical bottom steel T-bar handle & central lock plate on closed shutters
+      box(base,darkMetal,x+nx*0.15,yBase+0.24,z+nz*0.15,innerW-0.14,0.06,0.06,ry);
+      box(base,stainlessRailMat,x+nx*0.16,yBase+0.78,z+nz*0.16,0.14,0.16,0.04,ry);
     }else if(mode==="half"){
       box(base,interior,x+nx*0.04,openY,z+nz*0.04,innerW-0.08,openH-0.04,0.06,ry);
       box(base,shopGlass,x+nx*0.10,openY-openH*0.24,z+nz*0.10,innerW-0.06,openH*0.50,0.04,ry);
       box(base,shutter,x+nx*0.13,openY+openH*0.25,z+nz*0.13,innerW-0.06,openH*0.50,0.08,ry);
+    }else if(recessDepth>0){
+      // TRUE 3D RECESSED WALK-IN SHOP ROOM (depth = recessDepth into carved podium bay — ZERO flat sticker!)
+      const rd=recessDepth;
+      const roomMidX=x-nx*(rd*0.5), roomMidZ=z-nz*(rd*0.5);
+      // Recessed back wall w/ shop mural/shelving backdrop pushed 1.55 m deep inside!
+      box(base,interior,x-nx*(rd-0.06),openY,z-nz*(rd-0.06),innerW-0.04,openH,0.06,ry);
+      // Real 3D interior floor, illuminated ceiling & left/right recessed walls
+      box(base,roomFloor,roomMidX,yBase+0.15,roomMidZ,innerW,0.08,rd+0.10,ry);
+      box(base,arcadeCeil,roomMidX,yBase+h-0.22,roomMidZ,innerW,0.08,rd+0.10,ry);
+      for(const s of [-1,1]){
+        box(base,roomWall,roomMidX+ux*(s*(innerW*0.5-0.04)),openY,roomMidZ+uz*(s*(innerW*0.5-0.04)),0.08,openH,rd+0.06,ry);
+      }
+      // Real glowing 3D overhead ceiling light bars inside the recessed room (warm amber or crisp white fluorescent!)
+      const tubeMat=warmLight?arcadeLight:mat(0xf4faff,.2,0,{emissive:0xe8f4ff,emissiveIntensity:1.45});
+      box(base,tubeMat,x-nx*(rd*0.36),yBase+h-0.29,z-nz*(rd*0.36),innerW*0.66,0.05,0.16,ry);
+      box(base,tubeMat,x-nx*(rd*0.74),yBase+h-0.29,z-nz*(rd*0.74),innerW*0.58,0.05,0.14,ry);
+      // Translucent glazed storefront panes & stainless mullions (leaving open walk-in doorway when openDoor is true!)
+      if(openDoor){
+        const sideW=innerW*0.28;
+        for(const s of [-1,1]){
+          box(base,clearLobbyGlass,x+ux*(s*(innerW*0.5-sideW*0.5))+nx*0.08,openY,z+uz*(s*(innerW*0.5-sideW*0.5))+nz*0.08,sideW,openH,0.03,ry);
+          box(base,darkMetal,x+ux*(s*(innerW*0.5-sideW))+nx*0.10,openY,z+uz*(s*(innerW*0.5-sideW))+nz*0.10,0.055,openH,0.07,ry);
+        }
+        box(base,darkMetal,x+nx*0.10,yBase+h-0.78,z+nz*0.10,innerW-0.04,0.055,0.07,ry);
+      }else{
+        box(base,clearLobbyGlass,x+nx*0.08,openY,z+nz*0.08,innerW-0.04,openH,0.03,ry);
+        box(base,darkMetal,x+ux*(-innerW*0.18)+nx*0.11,openY,z+uz*(-innerW*0.18)+nz*0.11,0.055,openH,0.07,ry);
+        box(base,darkMetal,x+ux*( innerW*0.20)+nx*0.11,openY,z+uz*( innerW*0.20)+nz*0.11,0.055,openH,0.07,ry);
+        box(base,darkMetal,x+nx*0.11,yBase+h-0.78,z+nz*0.11,innerW-0.04,0.05,0.07,ry);
+        // Physical brushed stainless vertical door push-handles on double glass entrance doors!
+        box(base,stainlessRailMat,x+ux*(-0.06)+nx*0.15,yBase+1.16,z+uz*(-0.06)+nz*0.15,0.025,0.52,0.05,ry);
+        box(base,stainlessRailMat,x+ux*( 0.08)+nx*0.15,yBase+1.16,z+uz*( 0.08)+nz*0.15,0.025,0.52,0.05,ry);
+      }
     }else{
       box(base,interior,x+nx*0.04,openY,z+nz*0.04,innerW-0.08,openH-0.04,0.06,ry);
       box(base,shopGlass,x+nx*0.12,openY,z+nz*0.12,innerW-0.04,openH,0.04,ry);
@@ -1129,8 +1255,18 @@ window.monsterBldgDetails=(kit,R)=>{
       const fh=fascia.h||0.66;
       const fy=yBase+h+fh*0.5-0.02;
       const fw=fascia.fullW?(w-0.06):(innerW+0.04);
-      box(base,darkMetal,x+nx*0.15,fy,z+nz*0.15,fw+0.08,fh+0.05,0.14,ry);
-      signPlate(base,fw,fh,x+nx*0.24,fy,z+nz*0.24,ry,(c,W,H)=>{
+      const fd=fascia.depth||0.30; // TRUE 3D BOX SIGNBOARD DEPTH (0.30 m) w/ metal side returns & top flashing!
+      box(base,darkMetal,x+nx*(fd*0.5+0.04),fy,z+nz*(fd*0.5+0.04),fw+0.08,fh+0.06,fd,ry);
+      // Brushed metal side-return end caps & top drip flashing hood + exposed galvanized L-brackets into concrete lintel!
+      for(const s of [-1,1]){
+        box(base,aluFrame,x+ux*(s*(fw*0.5+0.045))+nx*(fd*0.5+0.05),fy,z+uz*(s*(fw*0.5+0.045))+nz*(fd*0.5+0.05),0.025,fh+0.08,fd+0.02,ry);
+      }
+      box(base,aluFrame,x+nx*(fd*0.5+0.06),fy+fh*0.5+0.04,z+nz*(fd*0.5+0.06),fw+0.12,0.03,fd+0.06,ry);
+      for(const bt of [-0.36, 0.36]){
+        const bx=x+ux*(fw*bt), bz=z+uz*(fw*bt);
+        beam(base,rustMetal,[bx+nx*0.02,fy+fh*0.5+0.26,bz+nz*0.02],[bx+nx*(fd+0.02),fy+fh*0.5+0.03,bz+nz*(fd+0.02)],0.03,0.03);
+      }
+      signPlate(base,fw,fh,x+nx*(fd+0.05),fy,z+nz*(fd+0.05),ry,(c,W,H)=>{
         if(fascia.paint){
           fascia.paint(c,W,H);
         }else{
@@ -1300,7 +1436,7 @@ window.monsterBldgDetails=(kit,R)=>{
     {z:49.8, w:5.8, mode:"half",   interior:shopIntRetail,   shutter:shutterMat, hasTubeLight:true},
     {z:43.8, w:5.8, mode:"open",   interior:shopIntRetail,   hasTubeLight:true},
     {z:37.8, w:5.8, mode:"closed", shutter:shutterMat},
-    {z:31.8, w:5.8, mode:"open",   interior:shopIntHardware, fascia:{txt:"慶成建築工程有限公司",bg:"#e8e4da",fg:"#1e3628",border:"#486652",h:0.56}, hasTubeLight:true},
+    {z:31.8, w:5.8, mode:"open",   interior:shopIntHardware, fascia:{txt:"",bg:"#e8e4da",fg:"#1e3628",border:"#486652",h:0.56}, hasTubeLight:true},
     {z:25.8, w:5.8, mode:"open",   interior:shopIntFood,     fascia:{txt:"泰 歡 迎",sub:"THAI WELCOME",bg:"#153268",fg:"#ffe27a",border:"#e4be58",em:0.34,h:0.60}, hasTubeLight:true},
     {z:19.8, w:5.8, mode:"half",   interior:shopIntFood},
     {z:13.8, w:5.8, mode:"open",   interior:shopIntRetail,   hasTubeLight:true},
@@ -1381,7 +1517,7 @@ window.monsterBldgDetails=(kit,R)=>{
     const z=47.0-i*6.2;
     buildShopBay(montaneWallX(z),Y.deck+0.20,z, 1,0, 5.8,2.60,{
       mode:wModes[i], interior:wInts[i], shutter:shutterMat,
-      fascia:i===6?{txt:"美 佳 洗 衣 店",sub:"LAUNDRY",bg:"#f4f5f8",fg:"#204286",border:"#c42828",em:0.34,h:0.56}:null,
+      fascia:i===6?{txt:"LAUNDRY",bg:"#f4f5f8",fg:"#204286",border:"#c42828",em:0.34,h:0.56}:null,
       hasTubeLight:(i%2===1)
     });
     buildShopBay(-1.80,Y.deck+0.20,z+1.5, -1,0, 5.8,2.60,{
@@ -1389,8 +1525,8 @@ window.monsterBldgDetails=(kit,R)=>{
       hasTubeLight:(i%2===0)
     });
   }
-  // Real projecting illuminated "美佳洗衣店 LAUNDRY" hanging sign inside West Courtyard (07_montane_lobby_2018.jpg!)
-  addHangingLightbox(-16.9,Y.deck+2.38,-14.5,1.58,0.60,"美 佳 洗 衣 店","LAUNDRY","#f6f7fa","#1c428a","#c82228");
+  // Real projecting illuminated "LAUNDRY" hanging sign inside West Courtyard (07_montane_lobby_2018.jpg; Chinese characters obscured by glare)
+  addHangingLightbox(-16.9,Y.deck+2.38,-14.5,1.58,0.60,"LAUNDRY",null,"#f6f7fa","#1c428a","#c82228");
   buildShopBay(-16.9,Y.deck+0.20,-24.60, 0,1, 4.4,2.60,{mode:"closed",shutter:shutterMat});
   buildShopBay(-6.0,Y.deck+0.20,-24.60, 0,1, 7.6,2.60,{mode:"half",interior:shopIntRetail});
 
@@ -1803,18 +1939,21 @@ window.monsterBldgDetails=(kit,R)=>{
   const ymNorm=z=>z<24?[1.0,0.0,pi/2]:[0.98,-0.19,Math.atan2(0.98,-0.19)];
 
   // --- SHOP 1 (Z = -20.5, w = 5.2 m): 金峰靚靚粥麵 (No. 2 Yau Man St — 19_yauman_2024_03.jpg!) ---
+  // TRUE 1.55 m deep amber-lit walk-in congee shop + DENSE CONTINUOUS GALVANIZED EXHAUST DUCT BANK & CLUSTERED ACs OVERHEAD!
   {
     const z=-20.5, w=5.2, sx=ymWallX(z), sy=ymSlopeY(z), [nx,nz,ry]=ymNorm(z);
+    const congeeWall=mat(0xa88254,.84,.02), congeeFloor=mat(0x7c644c,.78,.04), warmWood=mat(0x6e4728,.76,.04);
     buildShopBay(sx,sy,z, nx,nz, w,2.78,{
-      mode:"open", interior:shopIntCongee,
+      mode:"open", interior:shopIntCongee, recessDepth:1.55,
+      roomWall:congeeWall, roomFloor:congeeFloor, warmLight:true,
+      doormat:doormatDark, stepMat:curbMat,
       fascia:{
-        h:0.84, em:0.56, cw:1024, ch:192, fullW:true,
+        h:0.84, em:0.56, cw:1024, ch:192, fullW:true, depth:0.32,
         paint:(c,W,H)=>{
           const g=c.createLinearGradient(0,0,0,H);
           g.addColorStop(0,"#f8e490"); g.addColorStop(0.55,"#f4da78"); g.addColorStop(1,"#e4c05e");
           c.fillStyle=g; c.fillRect(0,0,W,H);
           c.strokeStyle="#a65c28"; c.lineWidth=8; c.strokeRect(10,10,W-20,H-20);
-          // Gold-orange calligraphy with crisp dark crimson outline: 金峰靚靚粥麵!
           c.font="bold 112px serif"; c.textAlign="center"; c.textBaseline="middle";
           c.lineWidth=9; c.strokeStyle="#8e1e18";
           c.strokeText("金 峰 靚 靚 粥 麵",W/2,H*0.50,W*0.88);
@@ -1825,67 +1964,159 @@ window.monsterBldgDetails=(kit,R)=>{
         }
       }
     });
-    // Row of 7 warm glowing SPHERICAL globe lamps directly beneath the 金峰靚靚粥麵 signboard overhang (19_yauman_2024_03.jpg!)
-    box(base,darkMetal,sx+0.26,sy+2.82,z,0.34,0.08,w);
+    // REAL 3D RECESSED INTERIOR FURNITURE inside 金峰靚靚粥麵 (wooden tables, stools, glowing dome pendants, glass menu sheets!)
+    for(const dz of [-1.25, 1.25]){
+      box(base,warmWood,sx-0.86,sy+0.78,z+dz,0.72,0.06,0.92); // Wooden tabletop
+      box(base,darkMetal,sx-0.86,sy+0.44,z+dz,0.12,0.68,0.12); // Table pedestal
+      box(base,warmWood,sx-0.46,sy+0.44,z+dz,0.34,0.44,0.34); // Dining stool
+    }
+    box(base,warmWood,sx-1.32,sy+0.64,z,0.36,0.96,1.65); // Back warm congee kitchen pass counter
+    // Authentic warm yellow paper menu posters taped inside the left & right glass storefront panes (19_yauman_2024_03.jpg!)
+    for(const mz of [z+1.38, z-1.38]){
+      signPlate(base,0.74,1.08,sx+0.05,sy+1.42,mz,ry,(c,W,H)=>{
+        c.fillStyle="#f4e6be"; c.fillRect(0,0,W,H);
+        c.strokeStyle="#a83224"; c.lineWidth=6; c.strokeRect(4,4,W-8,H-8);
+        c.fillStyle="#b8241c"; c.fillRect(8,8,W-16,32);
+        c.fillStyle="#523c28";
+        for(let y=54;y<H-16;y+=16){ c.fillRect(14,y,W*0.56,5); c.fillRect(W*0.76,y,W*0.14,5); }
+      },0.22,160,224);
+    }
+    const domeShade=mat(0xffeab0,.24,0,{emissive:0xffd878,emissiveIntensity:1.35});
+    for(const dz of [-1.20, 0.0, 1.20]){
+      tube(base,darkMetal,sx-0.68,sy+2.42,z+dz,0.014,0.38,0.014,6);
+      tube(base,domeShade,sx-0.68,sy+2.20,z+dz,0.16,0.14,0.08,8);
+    }
+    // Lower second terracotta threshold step riser (19_yauman_2024_03.jpg shows 2 tiled steps!)
+    box(base,curbMat,sx+0.52,sy+0.04,z,0.34,0.08,w-0.16);
+    // Row of 7 warm glowing SPHERICAL globe lamps directly beneath the 金峰靚靚粥麵 signboard overhang!
+    box(base,darkMetal,sx+0.26,sy+2.82,z,0.38,0.08,w);
     const bulbGlow=mat(0xfff6d2,.18,0,{emissive:0xffdf88,emissiveIntensity:1.75});
     const globeGeo=new T.SphereGeometry(0.105,6,4);
     for(let k=0;k<7;k++){
       const bz=z-w*0.42+(w*0.84)*(k/6);
       const gl=new T.Mesh(globeGeo,bulbGlow);
-      gl.position.set(sx+0.34,sy+2.68,bz); base.add(gl);
+      gl.position.set(sx+0.36,sy+2.68,bz); base.add(gl);
     }
     // Flanking white vertical calligraphy menu strips mounted cleanly IN FRONT of the granite piers ("生滾靚粥" left +Z / "銀杏白粥" right -Z!)
     for(const [offZ,txt] of [[w*0.435,"生 滾 靚 粥"],[-w*0.435,"銀 杏 白 粥"]]){
-      signPlate(base,0.38,2.24,sx+0.32,sy+1.42,z+offZ,ry,(c,W,H)=>{
+      signPlate(base,0.38,2.24,sx+0.34,sy+1.42,z+offZ,ry,(c,W,H)=>{
         c.fillStyle="#f6f3ec"; c.fillRect(0,0,W,H);
         c.fillStyle="#c82824"; c.fillRect(10,18,16,16); c.fillStyle="#244898"; c.fillRect(W-26,42,14,14);
         c.fillStyle="#9c1e1a"; c.font="bold 54px serif"; c.textAlign="center"; c.textBaseline="middle";
         txt.split(" ").forEach((ch,i)=>c.fillText(ch,W/2,H*(0.24+i*0.18),W*0.82));
       },0.28,128,512);
     }
-    // MASSIVE ICONIC OVERHEAD KITCHEN EXHAUST DUCT COWLS + WIRE GRILLES + BRACKETS + WHITE AC FAN (19_yauman_2024_03.jpg!)
-    const ductGalv=mat(0xa8acb0,.52,.44); hk.weathered(ductGalv,1.0,2.2);
-    const ductGrille=hk.canvas(128,128,(c,W,H)=>{
-      c.fillStyle="#222528"; c.fillRect(0,0,W,H);
-      c.strokeStyle="#94989c"; c.lineWidth=2;
-      for(let k=0;k<W;k+=10){ c.beginPath(); c.moveTo(k,0); c.lineTo(k,H); c.stroke(); c.beginPath(); c.moveTo(0,k); c.lineTo(W,k); c.stroke(); }
+    // DENSE CONTINUOUS BANK OF WEATHERED GALVANIZED SHEET-METAL EXHAUST DUCTS + CLUSTERED ACs + MOTTLED 1/F WALL (R12S_03!)
+    // Heavily mottled/water-stained weathered 1/F concrete stucco backing panel (ZERO clean flat grey wall behind ducts!)
+    const wallGrimeTex=hk.canvas(256,128,(c,W,H)=>{
+      c.fillStyle="#8a8c88"; c.fillRect(0,0,W,H);
+      const r=hk.rng(1933);
+      for(let i=0;i<700;i++){
+        const v=96+Math.floor(r()*68);
+        c.fillStyle=`rgba(${v},${v-2},${v-6},0.28)`;
+        c.fillRect(r()*W,r()*H,8+r()*30,6+r()*22);
+      }
+      // Peeling dusty-pink & warm-ochre aged paint patches + vertical black-brown rain/grease streaks (R12S_03!)
+      c.fillStyle="rgba(164,116,112,0.48)"; c.fillRect(14,8,68,H-16); c.fillRect(154,12,56,H-20);
+      for(let i=0;i<42;i++){
+        const x=r()*W, rw=3+r()*10;
+        const g=c.createLinearGradient(0,0,0,H);
+        g.addColorStop(0,`rgba(48,44,36,${(0.26+r()*0.26).toFixed(2)})`); g.addColorStop(1,"rgba(48,44,36,0.06)");
+        c.fillStyle=g; c.fillRect(x,0,rw,H);
+      }
     });
-    const ductGrilleMat=new T.MeshStandardMaterial({color:0xffffff,map:ductGrille,roughness:0.65,metalness:0.45});
-    // Lower weathered galvanized grease-stained horizontal plenum & louvered exhaust box right above sign (y = sy+3.95..4.52)
-    box(base,ductGalv,sx+0.44,sy+4.18,z-0.15,0.84,0.48,4.35);
-    box(base,rustMetal,sx+0.50,sy+4.22,z-0.30,0.82,0.52,2.10);
-    box(base,ductGrilleMat,sx+0.92,sy+4.22,z-0.30,0.04,0.40,1.72);
-    // 3 huge staggered rectangular sheet-metal exhaust cowls stepping UP toward the RIGHT (-Z) exactly like 19_yauman_2024_03.jpg!
-    for(const [dz,dw,dh,dd,dy] of [[1.75,0.88,0.84,0.72,4.85],[0.35,1.12,1.02,0.88,5.15],[-1.30,1.42,1.26,0.92,5.30]]){
-      box(base,ductGalv,sx+dd*0.5,sy+dy,z+dz,dd,dh,dw);
-      box(base,ductGrilleMat,sx+dd+0.02,sy+dy,z+dz,0.04,dh-0.14,dw-0.14);
-      beam(base,rustMetal,[sx+0.06,sy+dy-dh*0.5-0.35,z+dz-dw*0.38],[sx+dd*0.92,sy+dy-dh*0.5,z+dz-dw*0.38],0.04,0.04);
-      beam(base,rustMetal,[sx+0.06,sy+dy-dh*0.5-0.35,z+dz+dw*0.38],[sx+dd*0.92,sy+dy-dh*0.5,z+dz+dw*0.38],0.04,0.04);
+    const wallGrimeMat=new T.MeshStandardMaterial({color:0xffffff,map:wallGrimeTex,roughness:0.94,metalness:0.01});
+    box(base,wallGrimeMat,sx+0.03,sy+5.62,z,0.08,2.65,w+1.10);
+    box(base,winNiche,sx+0.09,sy+5.92,z+1.55,1.55,1.45,0.12,ry); // Dirty 1/F multi-pane window peeking behind left exhaust ducts (R12S_03!)
+    box(base,winNiche,sx+0.09,sy+5.92,z+0.05,1.45,1.45,0.12,ry);
+    box(base,winNiche,sx+0.09,sy+5.92,z-1.65,1.50,1.45,0.12,ry);
+
+    const ductTex=hk.canvas(256,256,(c,W,H)=>{
+      c.fillStyle="#9ca0a2"; c.fillRect(0,0,W,H);
+      const r=hk.rng(1903);
+      for(let i=0;i<900;i++){
+        const v=116+Math.floor(r()*70);
+        c.fillStyle=`rgba(${v},${v-2},${v-4},0.22)`;
+        c.fillRect(r()*W,r()*H,8+r()*28,4+r()*18);
+      }
+      // Riveted galvanized sheet-metal seam lines & grease/rust patina around bottom edges!
+      c.strokeStyle="rgba(46,48,50,0.48)"; c.lineWidth=3;
+      c.strokeRect(4,4,W-8,H-8); c.beginPath(); c.moveTo(0,H*0.5); c.lineTo(W,H*0.5); c.stroke();
+      const rg=c.createLinearGradient(0,H*0.65,0,H);
+      rg.addColorStop(0,"rgba(76,52,32,0)"); rg.addColorStop(1,"rgba(58,40,26,0.58)");
+      c.fillStyle=rg; c.fillRect(0,H*0.65,W,H*0.35);
+      const tg=c.createLinearGradient(0,0,0,H*0.28);
+      tg.addColorStop(0,"rgba(44,48,46,0.38)"); tg.addColorStop(1,"rgba(44,48,46,0)");
+      c.fillStyle=tg; c.fillRect(0,0,W,H*0.28);
+    });
+    const ductGalv=new T.MeshStandardMaterial({color:0xffffff,map:ductTex,roughness:0.56,metalness:0.46});
+    const ductGrease=new T.MeshStandardMaterial({color:0x6e6a64,map:ductTex,roughness:0.74,metalness:0.32});
+    const ductPinkCheek=mat(0x9a6d78,.72,.28); // Signature faded pink painted sheet-metal side panel visible in R12S_03!
+    const ductGrille=hk.canvas(128,128,(c,W,H)=>{
+      c.fillStyle="#181a1c"; c.fillRect(0,0,W,H);
+      c.strokeStyle="#868a8e"; c.lineWidth=2;
+      for(let k=0;k<W;k+=9){ c.beginPath(); c.moveTo(k,0); c.lineTo(k,H); c.stroke(); c.beginPath(); c.moveTo(0,k); c.lineTo(W,k); c.stroke(); }
+      c.strokeStyle="#5c605e"; c.lineWidth=6; c.strokeRect(3,3,W-6,H-6);
+    });
+    const ductGrilleMat=new T.MeshStandardMaterial({color:0xffffff,map:ductGrille,roughness:0.68,metalness:0.44});
+
+    // Lower dense continuous soffit ducting, blackened plenum louvers, floodlights, support steel & pipes spanning full width (z-2.7..z+2.9!)
+    box(base,ductGrease,sx+0.42,sy+4.04,z+0.15,0.80,0.46,5.55);
+    box(base,rustMetal,sx+0.52,sy+4.16,z+0.25,0.88,0.56,2.15);
+    box(base,ductGrilleMat,sx+0.97,sy+4.16,z+0.25,0.04,0.44,1.88);
+    // Angled galvanized exhaust collector elbow on right end + tangled black conduit/drainage runs under ducts
+    box(base,ductGalv,sx+0.56,sy+4.14,z-1.72,0.92,0.52,1.65);
+    box(base,ductGrilleMat,sx+1.03,sy+4.14,z-1.72,0.04,0.40,1.42);
+    for(const py of [3.74, 3.88, 4.38]){
+      tube(base,darkMetal,sx+0.34,sy+py,z+0.1,0.032,5.6,0.032,6);
     }
-    // White split AC condenser mounted FLAT parallel to +X wall with fan facing outward onto Yau Man St (19_yauman_2024_03.jpg!)
-    box(base,acWhiteMat,sx+0.22,sy+6.18,z-0.35,0.78,0.56,0.34,ry);
-    beam(base,aluFrame,[sx+0.04,sy+5.88,z-0.66],[sx+0.42,sy+5.88,z-0.66],0.035,0.035);
-    beam(base,aluFrame,[sx+0.04,sy+5.88,z-0.04],[sx+0.42,sy+5.88,z-0.04],0.035,0.035);
+    for(const fz of [z-1.5, z+0.2, z+1.7]) box(base,darkMetal,sx+0.62,sy+3.72,fz,0.24,0.12,0.30); // Signboard floodlights
+
+    // FIVE CONTINUOUS SIDE-BY-SIDE FLANGED GALVANIZED SHEET-METAL EXHAUST COWLS + VERTICAL RISERS spanning z+2.65 to z-2.55 (R12S_03!)
+    const cowls=[
+      [ 2.52, 0.78, 0.72, 0.66, 4.72, false], // Far-left smaller exhaust duct overhanging pier
+      [ 1.56, 0.96, 0.92, 0.84, 4.94, false], // Left cowl
+      [ 0.42, 1.18, 1.12, 0.96, 5.18, true ], // Center-left big cowl w/ faded pink side cheek (exact R12S_03 detail!)
+      [-0.98, 1.46, 1.32, 1.04, 5.34, false], // Massive main right cowl w/ fine wire-mesh hood
+      [-2.24, 0.86, 1.16, 0.78, 5.26, false]  // Far-right vertical galvanized duct trunk & flange riser!
+    ];
+    for(const [dz,dw,dh,dd,dy,pinkSide] of cowls){
+      // Main flanged galvanized sheet-metal duct body + protruding lip rim + recessed wire grille
+      box(base,ductGalv,sx+dd*0.5,sy+dy,z+dz,dd,dh,dw);
+      // Outer protruding flanged collar lip (rust/grease weathered around mouth!)
+      box(base,ductGrease,sx+dd-0.05,sy+dy+dh*0.5,z+dz,0.12,0.06,dw+0.08);
+      box(base,rustMetal,sx+dd-0.05,sy+dy-dh*0.5,z+dz,0.14,0.07,dw+0.08);
+      box(base,ductGalv,sx+dd-0.05,sy+dy,z+dz-dw*0.5,0.12,dh+0.06,0.06);
+      box(base,pinkSide?ductPinkCheek:ductGalv,sx+dd-0.05,sy+dy,z+dz+dw*0.5,0.12,dh+0.06,0.06);
+      box(base,ductGrilleMat,sx+dd+0.01,sy+dy,z+dz,0.04,dh-0.14,dw-0.14);
+      // Heavy rusted angle-iron L-brackets & diagonal struts supporting every cowl!
+      beam(base,rustMetal,[sx+0.04,sy+dy-dh*0.5-0.36,z+dz-dw*0.40],[sx+dd*0.95,sy+dy-dh*0.5,z+dz-dw*0.40],0.04,0.04);
+      beam(base,rustMetal,[sx+0.04,sy+dy-dh*0.5-0.36,z+dz+dw*0.40],[sx+dd*0.95,sy+dy-dh*0.5,z+dz+dw*0.40],0.04,0.04);
+    }
+    // Clustered AC units tightly integrated into the duct bank: large white split AC atop center-right cowls + aged AC on left!
+    box(base,acWhiteMat,sx+0.28,sy+6.14,z-0.22,0.88,0.62,0.38,ry);
+    box(base,acBoxMat,sx+0.26,sy+6.02,z+1.38,0.62,0.44,0.36,ry);
+    box(base,acRustMat,sx+0.28,sy+6.08,z-1.78,0.72,0.50,0.36,ry);
+    beam(base,aluFrame,[sx+0.04,sy+5.80,z-0.58],[sx+0.48,sy+5.80,z-0.58],0.035,0.035);
+    beam(base,aluFrame,[sx+0.04,sy+5.80,z+0.14],[sx+0.48,sy+5.80,z+0.14],0.035,0.035);
   }
 
   // --- SHOP 2 (Z = -15.0, w = 4.8 m): Shuttered Bay w/ 美聯旺舖 Estate Rental Boards & Overhead Split ACs (20_yauman_2024_04.jpg!) ---
   {
     const z=-15.0, w=4.8, sx=ymWallX(z), sy=ymSlopeY(z), [nx,nz,ry]=ymNorm(z);
     buildShopBay(sx,sy,z, nx,nz, w,2.78,{
-      mode:"closed", shutter:shutterMat,
+      mode:"closed", shutter:ymHardwareShutterMat,
       fascia:{
-        h:0.86, em:0.20, cw:768, ch:192, fullW:true,
+        h:0.86, em:0.20, cw:768, ch:192, fullW:true, depth:0.28,
         paint:(c,W,H)=>{
           c.fillStyle="#d8d6ce"; c.fillRect(0,0,W,H);
-          // Multi-panel estate rental boards matching 20_yauman_2024_04.jpg right foreground ("美聯旺舖" yellow/black + red/blue boards)
           c.fillStyle="#1c4488"; c.fillRect(10,12,W*0.24,H-24);
           c.fillStyle="#f4f6fa"; c.fillRect(18,52,W*0.24-16,H-78);
           c.fillStyle="#c82420"; c.fillRect(24,66,W*0.24-28,44);
           c.fillStyle="#f6d838"; c.fillRect(W*0.27,12,W*0.26,H-24);
           c.strokeStyle="#202020"; c.lineWidth=6; c.strokeRect(W*0.27+4,16,W*0.26-8,H-32);
           c.fillStyle="#1a1a1a"; c.font="bold 46px sans-serif"; c.textAlign="center"; c.textBaseline="middle";
-          c.fillText("美聯旺舖",W*0.40,H*0.36);
-          c.fillStyle="#b81e1c"; c.font="bold 28px sans-serif"; c.fillText("旺舖招租",W*0.40,H*0.72);
+          c.fillText("美聯旺舖",W*0.40,H*0.50);
           c.fillStyle="#f2f0e8"; c.fillRect(W*0.56,12,W*0.42,H-24);
           c.fillStyle="#d63028"; c.fillRect(W*0.58,24,W*0.18,54);
           c.fillStyle="#1e5498"; c.fillRect(W*0.78,24,W*0.18,54);
@@ -1893,7 +2124,7 @@ window.monsterBldgDetails=(kit,R)=>{
         }
       }
     });
-    // Overhead white split AC condensers mounted FLAT parallel to +X wall on L-brackets (wide along Z, thin in X, fan facing +X!)
+    // Overhead white split AC condensers mounted FLAT parallel to +X wall on L-brackets + 1/F window & retracted roll awning!
     for(const az of [z-1.1, z+0.8]){
       box(base,acWhiteMat,sx+0.23,sy+4.12,az,0.84,0.58,0.36,ry);
       beam(base,aluFrame,[sx+0.04,sy+3.80,az-0.34],[sx+0.44,sy+3.80,az-0.34],0.035,0.035);
@@ -1902,58 +2133,68 @@ window.monsterBldgDetails=(kit,R)=>{
       beam(base,aluFrame,[sx+0.04,sy+3.52,az+0.34],[sx+0.38,sy+3.80,az+0.34],0.03,0.03);
     }
     box(base,mat(0x3a6494,.72,.08),sx+0.32,sy+4.80,z,0.22,0.18,w);
+    box(base,winNiche,sx+0.07,sy+5.90,z-0.2,2.20,1.35,0.12,ry);
   }
 
-  // --- SHOP 3 (Z = -10.0, w = 4.8 m): 豐達西藥房(香港)有限公司 + Realistic Muted HK Pharmacy Racks (20_yauman_2024_04.jpg!) ---
+  // --- SHOP 3 (Z = -10.0, w = 4.8 m): 豐達西藥房(香港)有限公司 — REAL 3D RECESSED DISPENSARY + OPEN 3D WIRE RACKS (ZERO light-blue grid blocks!) ---
   {
     const z=-10.0, w=4.8, sx=ymWallX(z), sy=ymSlopeY(z), [nx,nz,ry]=ymNorm(z);
+    const pharmWall=mat(0xdce2e8,.72,.04);
     buildShopBay(sx,sy,z, nx,nz, w,2.78,{
-      mode:"open", interior:shopIntDispensary,
+      mode:"open", interior:shopIntDispensary, recessDepth:1.55, openDoor:true,
+      roomWall:pharmWall, roomFloor:yickFatFloorMat, warmLight:false,
+      doormat:doormatDark, stepMat:curbMat,
       fascia:{
         txt:"豐達西藥房(香港)有限公司", sub:"FUNG TAT DISPENSARY (H.K.) CO., LTD.",
-        bg:"#1d3d86", fg:"#ffffff", border:"#dce4f4", h:0.84, em:0.34, fullW:true
+        bg:"#1d3d86", fg:"#ffffff", border:"#dce4f4", h:0.84, em:0.34, fullW:true, depth:0.30
       }
     });
-    // Realistic HK dispensary sidewalk racks packed with off-white/soft-blue/cream tissue packs, lotion & medicine cartons (NO neon rainbow!)
-    const pharmRackTex=hk.canvas(256,384,(c,W,H)=>{
-      c.fillStyle="#343c44"; c.fillRect(0,0,W,H);
-      const r=hk.rng(202499);
-      const pals=["#eceee8","#d6e0ec","#e6dfd0","#c2d2e4","#d0dcd4","#e8dcc4","#6c8cb4","#baa48a","#f0f0ec","#8ca4bc"];
-      for(let row=0;row<5;row++){
-        const y=14+row*74;
-        c.fillStyle="#222830"; c.fillRect(6,y,W-12,64);
-        c.fillStyle="#c8d0d8"; c.fillRect(4,y+62,W-8,6);
-        let x=10;
-        while(x<W-22){
-          const pw=22+Math.floor(r()*22), ph=36+Math.floor(r()*22);
-          c.fillStyle=pals[Math.floor(r()*pals.length)];
-          c.fillRect(x,y+62-ph,pw,ph);
-          c.fillStyle="rgba(34,58,96,0.34)"; c.fillRect(x+3,y+68-ph,pw-6,8);
-          c.fillStyle="rgba(168,54,48,0.42)"; c.fillRect(x+4,y+80-ph,pw-8,4);
-          c.strokeStyle="rgba(40,46,52,0.28)"; c.lineWidth=1; c.strokeRect(x,y+62-ph,pw,ph);
-          x+=pw+4;
+    // Real 3D pharmacy counter & stocked side shelves INSIDE the recessed dispensary room!
+    box(base,arabicaWhite,sx-1.08,sy+0.56,z,0.44,0.82,2.60);
+    box(base,mat(0x1d3d86,.52,.08),sx-0.85,sy+0.96,z,0.48,0.06,2.64);
+    // ASYMMETRIC OPEN 3D CHROME-WIRE SIDEWALK DISPLAY RACKS + PRINTED RETAIL CARTONS (ZERO plain solid-color blocks!)
+    const pkgMats=[prodTissueBlue,prodHerbalGold,prodMintPack,prodCreamBox,cardboardMat];
+    const pRng=hk.rng(202499);
+    for(const [rz,rH,tiers] of [[z-1.62, 1.54, 4],[z+1.58, 1.24, 3]]){
+      const rx=sx+0.44;
+      for(const [dx,dz] of [[-0.22,-0.40],[0.22,-0.40],[-0.22,0.40],[0.22,0.40]]){
+        box(base,stainlessRailMat,rx+dx,sy+rH*0.5,rz+dz,0.024,rH,0.024);
+      }
+      for(let t=0;t<tiers;t++){
+        const ty=sy+0.12+t*((rH-0.22)/(tiers-1));
+        box(base,aluFrame,rx,ty,rz,0.48,0.024,0.86);
+        // Varied real 3D tissue cartons, medicine boxes & cylindrical lotion/shampoo bottles on each open wire shelf!
+        for(let k=-1;k<=1;k++){
+          const pm=pkgMats[Math.floor(pRng()*pkgMats.length)];
+          const iz=rz+k*0.24+(pRng()-.5)*0.04;
+          if(t===tiers-1 && k===0){
+            tube(base,pm,rx,ty+0.13,iz,0.065,0.22,0.065,8);
+            tube(base,pkgMats[0],rx+0.10,ty+0.11,iz+0.12,0.055,0.18,0.055,8);
+          }else{
+            const pw=0.22+pRng()*0.14, ph=0.18+pRng()*0.12, pd=0.16+pRng()*0.07;
+            box(base,pm,rx+(pRng()-.5)*0.06,ty+ph*0.5+0.015,iz,pw,ph,pd);
+          }
         }
       }
-      c.strokeStyle="#949ea8"; c.lineWidth=8; c.strokeRect(4,4,W-8,H-8);
-    });
-    const pharmRackMat=new T.MeshStandardMaterial({color:0xffffff,map:pharmRackTex,roughness:0.62,metalness:0.08});
-    for(const rz of [z-1.65, z+1.55]){
-      box(base,pharmRackMat,sx+0.42,sy+0.82,rz,0.56,1.62,0.96);
     }
+    // Stacked brown promo cardboard carton at right corner of dispensary rack
+    box(base,cardboardMat,sx+0.88,sy+0.18,z-1.68,0.36,0.34,0.42,0.12);
     box(base,canopyMetal,sx+0.68,sy+3.68,z,w+0.1,0.08,1.25,ry);
   }
 
-  // --- SHOP 4 (Z = -4.8, w = 5.2 m): 大業特色粉麵茶餐廳 (No. 8 Yau Man St — 23_yauman_2024_20.jpg!) ---
+  // --- SHOP 4 (Z = -4.8, w = 5.2 m): 大業特色粉麵茶餐廳 (No. 8 Yau Man St — REAL 3D RECESSED EATERY ROOM, 23_yauman_2024_20.jpg!) ---
   {
     const z=-4.8, w=5.2, sx=ymWallX(z), sy=ymSlopeY(z), [nx,nz,ry]=ymNorm(z);
+    const eaterWall=mat(0x9cb4a8,.72,.04);
     buildShopBay(sx,sy,z, nx,nz, w,2.78,{
-      mode:"open", interior:shopIntDaihYip,
+      mode:"open", interior:shopIntDaihYip, recessDepth:1.55, openDoor:true,
+      roomWall:eaterWall, roomFloor:yickFatFloorMat, warmLight:true,
+      doormat:doormatDark, stepMat:curbMat,
       fascia:{
-        h:0.86, em:0.44, cw:1024, ch:192, fullW:true,
+        h:0.86, em:0.44, cw:1024, ch:192, fullW:true, depth:0.30,
         paint:(c,W,H)=>{
           c.fillStyle="#b81e1c"; c.fillRect(0,0,W,H);
-          // Classic dark vintage left accent + crisp red fascia on right (23_yauman_2024_20.jpg!)
-          c.fillStyle="#241816"; c.fillRect(0,0,W*0.24,H);
+          c.fillStyle="#8a1816"; c.fillRect(0,0,W*0.24,H);
           c.strokeStyle="#e6ded2"; c.lineWidth=6; c.strokeRect(4,4,W-8,H-8);
           c.fillStyle="#f4ece2"; c.fillRect(0,H-20,W,12);
           c.fillStyle="#ffffff"; c.font="bold 88px sans-serif"; c.textAlign="center"; c.textBaseline="middle";
@@ -1963,31 +2204,60 @@ window.monsterBldgDetails=(kit,R)=>{
         }
       }
     });
-    // Prominent VERTICAL projecting backlit white lightbox ("營業中 飯麵") on LEFT (+Z south) jamb matching 23_yauman_2024_20.jpg!
+    // Left half front dense Cantonese menu wall & unobstructed "秘製蒜香雞扒飯" blue header (23_yauman_2024_20.jpg!)
+    signPlate(base,2.15,2.34,sx+0.04,sy+1.34,z+1.10,ry,(c,W,H)=>{
+      c.fillStyle="#f2eee4"; c.fillRect(0,0,W,H);
+      c.fillStyle="#1854a4"; c.fillRect(0,0,W,H*0.18);
+      c.fillStyle="#ffffff"; c.font="bold 40px sans-serif"; c.textAlign="center"; c.textBaseline="middle";
+      c.fillText("秘製蒜香雞扒飯",W/2,H*0.095,W*0.92);
+      const cols=["#2258a0","#c43228","#2a7444","#d47e1c"];
+      for(let i=0;i<4;i++){
+        const mx=12+i*98;
+        c.fillStyle=cols[i]; c.fillRect(mx,H*0.21,88,26);
+        c.fillStyle="#fffdf6"; c.fillRect(mx,H*0.21+28,88,H*0.48);
+        c.strokeStyle="#9a9488"; c.lineWidth=2; c.strokeRect(mx,H*0.21+28,88,H*0.48);
+        c.fillStyle="#3a3630";
+        for(let ly=H*0.21+40;ly<H*0.66;ly+=16) c.fillRect(mx+8,ly,72,5);
+      }
+      // Lower wooden wainscot & photo food posters
+      c.fillStyle="#c8b896"; c.fillRect(0,H*0.72,W,H*0.28);
+      for(let i=0;i<4;i++){
+        c.fillStyle=cols[(i+1)%4]; c.fillRect(16+i*96,H*0.76,80,H*0.18);
+      }
+    },0.28,416,448);
+    // REAL 3D CHA CHAAN TENG DINING ROOM INSIDE RIGHT DOORWAY (round folding table, 2 stools & wall TV behind PVC strip curtains!)
+    tube(base,mat(0xd8c89c,.65,.04),sx-0.78,sy+0.78,z-0.96,0.40,0.05,0.40,12); // Round table top
+    tube(base,darkMetal,sx-0.78,sy+0.44,z-0.96,0.04,0.68,0.04,6);
+    const redStool=mat(0xcc2820,.58,.04);
+    for(const [tx,tz] of [[-0.78,-0.44],[-0.78,-1.48]]) tube(base,redStool,sx+tx,sy+0.36,z+tz,0.16,0.44,0.14,8);
+    box(base,darkMetal,sx-1.36,sy+2.05,z-0.96,0.08,0.52,0.86); // Wall-mounted TV inside dining room
+    // Prominent VERTICAL projecting backlit white lightbox ("營業中 飯麵") on LEFT (+Z south) jamb w/ steel mounting brackets!
     const blZ=z+w*0.46;
-    box(base,darkMetal,sx+0.50,sy+1.74,blZ,0.68,1.42,0.16);
+    box(base,darkMetal,sx+0.52,sy+1.74,blZ,0.68,1.42,0.18);
+    beam(base,rustMetal,[sx+0.04,sy+2.36,blZ],[sx+0.46,sy+2.36,blZ],0.035,0.035);
+    beam(base,rustMetal,[sx+0.04,sy+1.12,blZ],[sx+0.46,sy+1.12,blZ],0.035,0.035);
     for(const s of [-1,1]){
-      signPlate(base,0.60,1.34,sx+0.50,sy+1.74,blZ+s*0.09,s>0?0:pi,(c,W,H)=>{
+      signPlate(base,0.60,1.34,sx+0.52,sy+1.74,blZ+s*0.10,s>0?0:pi,(c,W,H)=>{
         c.fillStyle="#f8f8f6"; c.fillRect(0,0,W,H);
         c.fillStyle="#c81e24"; c.font="bold 88px sans-serif"; c.textAlign="center"; c.textBaseline="middle";
         ["營","業","中"].forEach((ch,i)=>c.fillText(ch,W/2,H*(0.17+i*0.22)));
         c.font="bold 64px sans-serif"; c.fillText("飯麵",W/2,H*0.84,W*0.86);
       },0.62,160,360);
     }
-    // Clear hanging PVC strip curtains draped over open RIGHT (-Z) entrance doorway + stacked bright red stools at threshold (23_yauman!)
+    // Clear hanging PVC strip curtains draped over open RIGHT (-Z) entrance doorway + 6 stacked 3D tapered red stools!
     box(base,tarpCurtainMat,sx+0.26,sy+1.44,z-0.25,0.03,2.30,0.44,ry);
     box(base,tarpCurtainMat,sx+0.26,sy+1.44,z-1.65,0.03,2.30,0.44,ry);
-    const redStool=mat(0xd42620,.55,.04);
-    for(let k=0;k<6;k++) box(base,redStool,sx+0.36,sy+0.12+k*0.14,z-0.08,0.34,0.12,0.34);
+    for(let k=0;k<6;k++) tube(base,redStool,sx+0.36,sy+0.22+k*0.12,z-0.08,0.16,0.14,0.19,8);
     box(base,canopyGreen,sx+0.78,sy+3.70,z,w+0.12,0.08,1.45,ry);
   }
 
   // --- STREET-SIDE GREEN-TARPAULIN WOODEN KIOSK & WHEELIE BIN on Yau Man St Kerb (opposite 豐達/美聯, 20_yauman_2024_04.jpg!) ---
   {
     const kz=-11.6, kx=56.6, ky=ymSlopeY(kz);
-    // Rough weathered timber street stall enclosure + sloped dark-green tarpaulin canopy on steel poles
     box(ground,timberPlankMat,kx,ky+0.88,kz,1.35,1.52,3.10);
     box(ground,darkConcrete,kx,ky+0.12,kz,1.50,0.24,3.30);
+    // Rough slatted wooden shutters & corrugated tin side patch nailed to street kiosk (20_yauman_2024_04.jpg!)
+    box(ground,canopyMetal,kx-0.69,ky+1.16,kz+0.55,0.04,0.88,1.35);
     for(const [dx,dz,h] of [[-0.68,-1.55,2.45],[0.68,-1.55,2.15],[-0.68,1.55,2.45],[0.68,1.55,2.15]]){
       tube(ground,darkMetal,kx+dx,ky+h*0.5,kz+dz,0.032,h,0.032,6);
     }
@@ -1995,9 +2265,10 @@ window.monsterBldgDetails=(kit,R)=>{
     tarpRoof.position.set(kx-0.12,ky+2.36,kz);
     tarpRoof.rotation.z=-0.20;
     ground.add(tarpRoof);
-    // Green HK municipal wheelie bin & weathered slatted dark-grey plastic delivery crates tucked beside kiosk (ZERO bare neon-blue cube!)
-    box(ground,wheelieBinGreen,kx-0.55,ky+0.52,kz+2.15,0.58,0.96,0.68);
-    box(ground,darkMetal,kx-0.55,ky+1.03,kz+2.15,0.62,0.08,0.72);
+    // Green HK municipal wheelie bin (w/ hinged lid & wheels) + weathered slatted dark-grey delivery crates!
+    box(ground,wheelieBinGreen,kx-0.55,ky+0.54,kz+2.15,0.56,0.92,0.66);
+    box(ground,darkMetal,kx-0.55,ky+1.03,kz+2.15,0.60,0.08,0.70);
+    for(const wz of [-0.26, 0.26]) tube(ground,darkMetal,kx-0.82,ky+0.12,kz+2.15+wz,0.10,0.06,0.10,8);
     const crateTex=hk.canvas(128,96,(c,W,H)=>{
       c.fillStyle="#4c5660"; c.fillRect(0,0,W,H);
       c.fillStyle="#242a30";
@@ -2010,24 +2281,24 @@ window.monsterBldgDetails=(kit,R)=>{
     box(ground,crateMat,kx-0.46,ky+0.46,kz-2.02,0.48,0.28,0.60,0.08);
   }
 
-  // --- SHOP 5 (Z = +0.6, RIGHT in 21_yauman_2024_11.jpg!): 凱運裝修水電工程 — CREAM-YELLOW BACKLIT SIGN W/ STACKED 「裝修／水電」 + UPPER-LEFT RUSTED EXHAUST FAN! ---
+  // --- SHOP 5 (Z = +0.6, RIGHT in 21_yauman_2024_11.jpg!): 凱運裝修水電工程 — REAL 3D WHITE-TILED SANITARYWARE SHOWROOM! ---
   {
     const z=0.6, w=5.2, sx=ymWallX(z), sy=ymSlopeY(z), [nx,nz,ry]=ymNorm(z);
+    const tileWhiteWall=mat(0xe6eaec,.52,.04);
     buildShopBay(sx,sy,z, nx,nz, w,2.78,{
-      mode:"open", interior:shopIntSanitary,
+      mode:"open", interior:shopIntSanitary, recessDepth:1.55, openDoor:true,
+      roomWall:tileWhiteWall, roomFloor:mosaicApronMat, warmLight:false,
+      doormat:doormatDark, stepMat:curbMat, apronMat:mosaicApronMat,
       fascia:{
-        h:1.12, em:0.56, cw:1024, ch:256, fullW:true,
+        h:1.12, em:0.56, cw:1024, ch:256, fullW:true, depth:0.32,
         paint:(c,W,H)=>{
-          // Iconic warm cream-yellow backlit lightbox (#f6eeca) with authentic stacked red calligraphy ("凱運 裝修/水電 工程", 21_yauman_2024_11.jpg!)
           const g=c.createLinearGradient(0,0,0,H);
           g.addColorStop(0,"#f6f0d2"); g.addColorStop(0.55,"#f8efcc"); g.addColorStop(1,"#e6d8a6");
           c.fillStyle=g; c.fillRect(0,0,W,H);
           c.strokeStyle="#8a7a5c"; c.lineWidth=6; c.strokeRect(4,4,W-8,H-8);
-          // Lower-left red trades column ("室內油漆 設計做木") placed cleanly BELOW the upper-left exhaust fan (ZERO overlap!)
           c.fillStyle="#b42a22"; c.font="bold 40px serif"; c.textAlign="center"; c.textBaseline="middle";
           c.fillText("室內",W*0.085,H*0.64); c.fillText("油漆",W*0.085,H*0.86);
           c.fillText("設計",W*0.205,H*0.64); c.fillText("做木",W*0.205,H*0.86);
-          // Prominent outer headline columns ("凱", "運", "工", "程") + sub-trades cleanly underneath
           const sideCols=[
             [0.34,"凱","潔具","泥水"],
             [0.45,"運","通渠","椆牆"],
@@ -2041,7 +2312,6 @@ window.monsterBldgDetails=(kit,R)=>{
             c.fillText(mid,W*cx,H*0.68,W*0.10);
             c.fillText(bot,W*cx,H*0.87,W*0.10);
           }
-          // Authentic stacked bold centerpiece: 「裝 修」 directly over 「水 電」 (matching 21_yauman_2024_11.jpg!), with registration footnote below!
           c.font="bold 66px serif"; c.fillStyle="#bc261e";
           c.fillText("裝",W*0.57,H*0.20); c.fillText("修",W*0.69,H*0.20);
           c.fillText("水",W*0.57,H*0.48); c.fillText("電",W*0.69,H*0.48);
@@ -2051,7 +2321,27 @@ window.monsterBldgDetails=(kit,R)=>{
         }
       }
     });
-    // LARGE RUSTED CIRCULAR METAL EXHAUST FAN perched HIGH in the blank upper-left above 室內/設計 (sy+3.46..4.02 -> ZERO obscured red text!)
+    // REAL 3D SANITARYWARE DISPLAYS INSIDE 凱運 SHOWROOM (gleaming white porcelain toilet suite, washbasins & chrome hardware shelf!)
+    const porcelainMat=mat(0xf8fafc,.14,.06);
+    // Real 3D white porcelain toilet cistern + bowl + pedestal on right showroom floor
+    box(base,porcelainMat,sx-1.02,sy+0.78,z-0.88,0.22,0.48,0.42);
+    tube(base,porcelainMat,sx-0.78,sy+0.44,z-0.88,0.22,0.34,0.16,10);
+    // Right glass display shelf unit w/ framed wood cheeks, white ceramic sinks, chrome tap mixers & boxed fittings!
+    box(base,mat(0x6e5c4a,.74,.06),sx-0.78,sy+1.25,z-1.12,0.52,1.98,0.05);
+    box(base,mat(0x6e5c4a,.74,.06),sx-0.78,sy+1.25,z-2.04,0.52,1.98,0.05);
+    for(const sy0 of [0.84, 1.38, 1.92]){
+      box(base,stainlessRailMat,sx-0.68,sy+sy0,z-1.58,0.46,0.03,0.90);
+      tube(base,porcelainMat,sx-0.62,sy+sy0+0.11,z-1.36,0.16,0.14,0.13,10);
+      tube(base,stainlessRailMat,sx-0.62,sy+sy0+0.24,z-1.36,0.025,0.16,0.025,6); // Chrome basin faucet
+      box(base,prodCreamBox,sx-0.64,sy+sy0+0.12,z-1.78,0.24,0.20,0.30);
+    }
+    // Left steel hardware & plumbing fitting shelving inside room stocked w/ printed hardware cartons!
+    for(const [idx,sy0] of [0.58, 1.08, 1.58, 2.04].entries()){
+      box(base,aluFrame,sx-0.82,sy+sy0,z+1.35,0.48,0.03,1.25);
+      box(base,idx%2?prodTissueBlue:prodCreamBox,sx-0.76,sy+sy0+0.13,z+1.06,0.30,0.22,0.34);
+      box(base,cardboardMat,sx-0.76,sy+sy0+0.12,z+1.58,0.28,0.20,0.38);
+    }
+    // LARGE RUSTED CIRCULAR METAL EXHAUST FAN perched HIGH in the blank upper-left above 室內/設計 (ZERO obscured red text!)
     const fanZ=z+w*0.35, fanY=sy+3.76;
     const fanFaceTex=hk.canvas(128,128,(c,W,H)=>{
       c.fillStyle="#5a472e"; c.fillRect(0,0,W,H);
@@ -2066,29 +2356,34 @@ window.monsterBldgDetails=(kit,R)=>{
       c.strokeStyle="#8a7456"; c.lineWidth=4; c.strokeRect(2,2,W-4,H-4);
     });
     const fanFaceMat=new T.MeshStandardMaterial({color:0xffffff,map:fanFaceTex,roughness:0.78,metalness:0.35});
-    box(base,rustMetal,sx+0.26,fanY,fanZ,0.40,0.58,0.68); // Compact weathered fan collar sitting strictly above red lettering!
+    box(base,rustMetal,sx+0.28,fanY,fanZ,0.44,0.58,0.68);
     const fanDrum=new T.Mesh(new T.CylinderGeometry(0.28,0.28,0.20,14),rustMetal);
-    fanDrum.rotation.z=pi/2; fanDrum.position.set(sx+0.46,fanY,fanZ); base.add(fanDrum);
-    box(base,fanFaceMat,sx+0.57,fanY,fanZ,0.03,0.52,0.52);
-    // 3 black floodlight spotlights perched along top of 凱運 signboard + weathered overhead canopy
-    for(const lz of [z-2.1, z-0.9, z+0.3]) box(base,darkMetal,sx+0.42,sy+3.98,lz,0.22,0.16,0.20);
+    fanDrum.rotation.z=pi/2; fanDrum.position.set(sx+0.50,fanY,fanZ); base.add(fanDrum);
+    box(base,fanFaceMat,sx+0.61,fanY,fanZ,0.03,0.52,0.52);
+    // 3 black floodlight spotlights on conduit brackets along top of 凱運 signboard + weathered overhead canopy
+    for(const lz of [z-2.1, z-0.9, z+0.3]){
+      box(base,darkMetal,sx+0.48,sy+3.98,lz,0.24,0.14,0.20);
+      beam(base,darkMetal,[sx+0.06,sy+3.94,lz],[sx+0.42,sy+3.98,lz],0.024,0.024);
+    }
     box(base,canopyMetal,sx+0.82,sy+4.22,z,w+0.15,0.08,1.55,ry);
-    // Warm cardboard cat-box perched at doorway threshold (charming real detail from 21_yauman_2024_11.jpg!)
-    box(base,mat(0xc09868,.88,.02),sx+0.48,sy+0.20,z-1.25,0.44,0.38,0.56);
+    // Textured corrugated cardboard cat-box w/ dark arched cat entrance at threshold (replaces solid beige block, 21_yauman!)
+    box(base,cardboardMat,sx+0.54,sy+0.20,z-1.25,0.44,0.38,0.54,ry);
   }
 
-  // --- SHOP 6 (Z = +6.0, LEFT in 21_yauman_2024_11.jpg!): New Asia Mart + Drink Fridge + Open 3-Tier Crate Rack + Dividing Blade! ---
+  // --- SHOP 6 (Z = +6.0, LEFT in 21_yauman_2024_11.jpg!): New Asia Mart — REAL 3D RECESSED GROCERY + OPEN 3-TIER CRATE RACK! ---
   {
     const z=6.0, w=5.2, sx=ymWallX(z), sy=ymSlopeY(z), [nx,nz,ry]=ymNorm(z);
+    const greenWood=mat(0x1b402c,.68,.06);
     buildShopBay(sx,sy,z, nx,nz, w,2.78,{
-      mode:"open", interior:shopIntAsiaMart,
+      mode:"open", interior:shopIntAsiaMart, recessDepth:1.55, openDoor:true,
+      roomWall:mat(0x7c867e,.82,.02), roomFloor:yickFatFloorMat, warmLight:false,
+      doormat:doormatDark, stepMat:curbMat,
       fascia:{
-        h:0.88, em:0.44, cw:1024, ch:192, fullW:true,
+        h:0.88, em:0.44, cw:1024, ch:192, fullW:true, depth:0.30,
         paint:(c,W,H)=>{
           const g=c.createLinearGradient(0,0,W,H);
           g.addColorStop(0,"#9cd084"); g.addColorStop(0.55,"#d8e8c8"); g.addColorStop(1,"#a8d492");
           c.fillStyle=g; c.fillRect(0,0,W,H);
-          // Orange & green shopping cart emblem above title
           c.strokeStyle="#2c7a38"; c.lineWidth=8;
           c.beginPath(); c.moveTo(W*0.44,32); c.lineTo(W*0.47,62); c.lineTo(W*0.55,62); c.lineTo(W*0.57,36); c.stroke();
           c.fillStyle="#df7020"; c.beginPath(); c.arc(W*0.51,34,14,Math.PI,0); c.fill();
@@ -2097,7 +2392,6 @@ window.monsterBldgDetails=(kit,R)=>{
           c.fillStyle="#c83822"; c.fillRect(W*0.24,H*0.74,W*0.52,22);
           c.fillStyle="#ffffff"; c.font="bold 16px sans-serif";
           c.fillText("stock up your pantry with us",W/2,H*0.80);
-          // Illustrated spice & grocery basket vignettes on left & right wings (matching 21_yauman_2024_11.jpg!)
           const r=hk.rng(2104);
           for(const bx of [24, W-164]){
             c.fillStyle="#b87836"; c.fillRect(bx,112,138,62);
@@ -2110,10 +2404,18 @@ window.monsterBldgDetails=(kit,R)=>{
         }
       }
     });
+    // Physical 3D dark forest-green wood mullioned display frames flanking the open entrance + 3D interior grocery shelves!
+    for(const s of [-1,1]){
+      const mz=z+s*1.58;
+      for(const gy of [0.95, 1.75]) box(base,greenWood,sx+0.12,sy+gy,mz,0.06,0.06,1.26);
+      box(base,greenWood,sx+0.12,sy+1.38,mz,0.06,2.40,0.06);
+      // Real 3D receding wooden grocery shelves inside the shop on left & right walls!
+      for(const sy0 of [0.62, 1.18, 1.74]) box(base,mat(0x6e5842,.82,.02),sx-0.78,sy+sy0,z+s*1.85,1.25,0.04,0.44);
+    }
     // Crisp white horizontal louvered exhaust grille strip spanning above New Asia Mart fascia (21_yauman_2024_11.jpg!)
-    box(base,arabicaWhite,sx+0.18,sy+3.88,z,0.22,0.44,w);
-    for(let gy=0;gy<5;gy++) box(base,darkMetal,sx+0.30,sy+3.72+gy*0.08,z,0.03,0.025,w-0.16);
-    // 3D upright illuminated glass cold-drink refrigerator on RIGHT (-Z, next to 凱運) w/ realistic beverage bottle rows!
+    box(base,arabicaWhite,sx+0.18,sy+3.88,z,0.26,0.44,w);
+    for(let gy=0;gy<5;gy++) box(base,darkMetal,sx+0.32,sy+3.72+gy*0.08,z,0.03,0.025,w-0.16);
+    // 3D upright illuminated glass cold-drink refrigerator on RIGHT (-Z, next to 凱運) w/ chrome door handle & bottle rows!
     const fridgeTex=hk.canvas(128,256,(c,W,H)=>{
       c.fillStyle="#242c30"; c.fillRect(0,0,W,H);
       const bCols=["#2c6438","#c44028","#d8b24c","#e6ece8","#326296","#8a5a32"];
@@ -2132,28 +2434,27 @@ window.monsterBldgDetails=(kit,R)=>{
     box(base,arabicaWhite,sx+0.44,sy+0.96,z-1.72,0.58,1.88,0.72);
     box(base,mat(0x2e8846,.5,.05,{emissive:0x2e8846,emissiveIntensity:0.35}),sx+0.74,sy+1.74,z-1.72,0.03,0.26,0.64);
     box(base,fridgeMat,sx+0.74,sy+0.94,z-1.72,0.03,1.28,0.62);
-    // OPEN 3-TIER STEEL DISPLAY RACK on LEFT (+Z) holding visible red & dark plastic grocery crates & spice bags (ZERO plain grey cube!)
-    const rkX=sx+0.44, rkZ=z+1.75;
+    box(base,stainlessRailMat,sx+0.78,sy+1.06,z-1.44,0.03,0.44,0.03); // Chrome fridge door handle
+    // OPEN 3-TIER STEEL DISPLAY RACK on LEFT (+Z) holding TEXTURED SLATTED RED CRATES & ROUNDED JARS/BAGS (ZERO plain solid blocks!)
+    const rkX=sx+0.48, rkZ=z+1.75;
     for(const [dx,dz] of [[-0.20,-0.42],[0.20,-0.42],[-0.20,0.42],[0.20,0.42]]){
-      box(base,stainlessRailMat,rkX+dx,sy+0.56,rkZ+dz,0.028,1.12,0.028);
+      box(base,stainlessRailMat,rkX+dx,sy+0.56,rkZ+dz,0.026,1.12,0.026);
     }
     for(const ty of [0.10, 0.52, 0.94]){
-      box(base,aluFrame,rkX,sy+ty,rkZ,0.44,0.028,0.88);
+      box(base,aluFrame,rkX,sy+ty,rkZ,0.44,0.026,0.88);
     }
-    const redCrate=mat(0xb82e26,.72,.04), darkCrate=mat(0x3a4046,.78,.04), spiceBagA=mat(0xd4b67c,.82,.02), spiceBagB=mat(0x5a7e4a,.82,.02);
-    // Bottom & middle tiers: visible red/dark slatted plastic crates (matching 21_yauman_2024_11.jpg!)
-    box(base,redCrate,rkX,sy+0.25,rkZ-0.20,0.38,0.24,0.38);
-    box(base,redCrate,rkX,sy+0.25,rkZ+0.22,0.38,0.24,0.38);
-    box(base,darkCrate,rkX,sy+0.67,rkZ-0.20,0.38,0.24,0.38);
-    box(base,redCrate,rkX,sy+0.67,rkZ+0.22,0.38,0.24,0.38);
-    // Top tier: neatly stacked packaged grocery bags & jars
-    box(base,spiceBagA,rkX,sy+1.09,rkZ-0.24,0.32,0.26,0.28);
-    box(base,spiceBagB,rkX,sy+1.07,rkZ+0.08,0.30,0.22,0.26);
-    box(base,redCrate,rkX,sy+1.06,rkZ+0.32,0.28,0.20,0.20);
-    // Perpendicular projecting "NEW ASIA MART" side blade on dividing pier between New Asia Mart (+6.0) & 凱運 (+0.6)!
-    box(base,darkMetal,sx+0.52,sy+3.18,z-w*0.50,0.74,1.12,0.12);
+    box(base,redCrateMat,rkX,sy+0.25,rkZ-0.21,0.38,0.24,0.38,ry);
+    box(base,redCrateMat,rkX,sy+0.25,rkZ+0.21,0.38,0.24,0.38,ry);
+    box(base,cardboardMat,rkX,sy+0.67,rkZ-0.21,0.36,0.24,0.36,ry);
+    box(base,redCrateMat,rkX,sy+0.67,rkZ+0.21,0.38,0.24,0.38,ry);
+    // Top tier: varied cylindrical spice/oil jars & textured grocery packets
+    tube(base,mat(0xc88a34,.45,.08),rkX,sy+1.09,rkZ-0.26,0.075,0.26,0.075,8);
+    tube(base,mat(0x4a7644,.52,.06),rkX+0.04,sy+1.07,rkZ-0.06,0.065,0.22,0.065,8);
+    box(base,cardboardMat,rkX,sy+1.07,rkZ+0.22,0.30,0.22,0.34,ry);
+    // Perpendicular projecting "NEW ASIA MART" side blade on dividing pier w/ steel brackets!
+    box(base,darkMetal,sx+0.52,sy+3.18,z-w*0.50,0.74,1.12,0.14);
     for(const s of [-1,1]){
-      signPlate(base,0.66,1.04,sx+0.52,sy+3.18,z-w*0.50+s*0.07,s>0?0:pi,(c,W,H)=>{
+      signPlate(base,0.66,1.04,sx+0.52,sy+3.18,z-w*0.50+s*0.08,s>0?0:pi,(c,W,H)=>{
         c.fillStyle="#f4f6f4"; c.fillRect(0,0,W,H);
         c.fillStyle="#1e3c78"; c.fillRect(0,H*0.58,W,H*0.42);
         c.fillStyle="#247238"; c.beginPath(); c.arc(W/2,H*0.30,36,0,Math.PI*2); c.fill();
@@ -2163,15 +2464,14 @@ window.monsterBldgDetails=(kit,R)=>{
     }
   }
 
-  // --- SHOP 7 (Z = +11.4, RIGHT in 22_yauman_2024_12.jpg!): 祐民五金漆油 — WHITE/RED VINYL BANNER + RUSTED ROLLER SHAFT + INSET DOOR SHUTTER! ---
+  // --- SHOP 7 (Z = +11.4, RIGHT in 22_yauman_2024_12.jpg!): 祐民五金漆油 — RUSTED SHUTTER + PHYSICAL 3D INSET WICKET DOOR (小門)! ---
   {
     const z=11.4, w=5.2, sx=ymWallX(z), sy=ymSlopeY(z), [nx,nz,ry]=ymNorm(z);
     buildShopBay(sx,sy,z, nx,nz, w,2.78,{
-      mode:"closed", shutter:ymHardwareShutterMat,
+      mode:"closed", shutter:ymHardwareShutterMat, apronMat:mosaicApronMat,
       fascia:{
-        h:0.88, em:0.18, cw:1024, ch:192, fullW:true,
+        h:0.88, em:0.18, cw:1024, ch:192, fullW:true, depth:0.26,
         paint:(c,W,H)=>{
-          // Taut weathered white vinyl banner with bold crimson-red Chinese lettering "祐民五金漆油"!
           const g=c.createLinearGradient(0,0,0,H);
           g.addColorStop(0,"#e6e4de"); g.addColorStop(0.5,"#eceae4"); g.addColorStop(1,"#d8d5ce");
           c.fillStyle=g; c.fillRect(0,0,W,H);
@@ -2182,6 +2482,22 @@ window.monsterBldgDetails=(kit,R)=>{
         }
       }
     });
+    // REAL 3D PHYSICAL INSET WICKET DOOR (小門) on lower-right (-Z) of shutter w/ proud shutter panel, rusty frame, 2 hinges & steel padlock!
+    const wdZ=z-1.15, wdW=1.02, wdH=1.62, wdY=sy+0.15+wdH*0.5;
+    box(base,ymHardwareShutterMat,sx+0.13,wdY,wdZ,0.04,wdH-0.06,wdW-0.06); // Proud inset door leaf
+    // 4 protruding rusty-brown steel angle-iron outer perimeter jamb bars
+    box(base,rustMetal,sx+0.16,wdY,wdZ-wdW*0.5,0.07,wdH+0.04,0.06);
+    box(base,rustMetal,sx+0.16,wdY,wdZ+wdW*0.5,0.07,wdH+0.04,0.06);
+    box(base,rustMetal,sx+0.16,wdY+wdH*0.5,wdZ,0.07,0.06,wdW+0.06);
+    box(base,rustMetal,sx+0.16,wdY-wdH*0.5,wdZ,0.07,0.06,wdW+0.06);
+    // Physical 3D steel butt hinges on right jamb (-Z) + sliding bolt latch & brass/steel padlock on left jamb (+Z)!
+    for(const hy of [-0.46, 0.46]) tube(base,darkMetal,sx+0.20,wdY+hy,wdZ-wdW*0.5,0.024,0.12,0.024,6);
+    box(base,stainlessRailMat,sx+0.20,wdY-0.06,wdZ+wdW*0.46,0.05,0.06,0.14); // Steel hasp bar
+    box(base,mat(0xb89642,.38,.68),sx+0.22,wdY-0.13,wdZ+wdW*0.46,0.04,0.09,0.07); // Hanging brass/steel padlock!
+    // Weathered concrete lintel beam, peeling plaster patch & horizontal electrical conduit pipes above 祐民五金漆油 (R12S_12!)
+    box(base,concreteSlab,sx+0.18,sy+3.98,z,0.32,0.28,w+0.20);
+    box(base,parapetCol,sx+0.22,sy+4.64,z,0.24,0.34,w+0.30);
+    tube(base,aluFrame,sx+0.14,sy+4.26,z,0.026,w+0.2,0.026,6);
     // EXPOSED RUSTED STEEL ROLLER-SHUTTER AXLE SHAFT + 4 CAST-IRON BARREL COLLARS right below the white banner!
     const shaft=new T.Mesh(new T.CylinderGeometry(0.05,0.05,w-0.25,10),rustMetal);
     shaft.rotation.x=pi/2; shaft.position.set(sx+0.24,sy+2.64,z); base.add(shaft);
@@ -2191,18 +2507,20 @@ window.monsterBldgDetails=(kit,R)=>{
     }
   }
 
-  // --- SHOP 8 (Z = +16.8, LEFT in 22_yauman_2024_12.jpg!): Salon (No. 20 Yau Man St — Barber Pole on Right + 3 White Split ACs Overhead!) ---
+  // --- SHOP 8 (Z = +16.8, LEFT in 22_yauman_2024_12.jpg!): Salon — REAL 3D RECESSED HAIR SALON ROOM + STEP + PINK DOORMAT + 3 SPLIT ACs! ---
   {
     const z=16.8, w=5.0, sx=ymWallX(z), sy=ymSlopeY(z), [nx,nz,ry]=ymNorm(z);
+    const salonWall=mat(0xc2b094,.76,.02), salonWood=mat(0x5c422c,.68,.06);
     buildShopBay(sx,sy,z, nx,nz, w,2.78,{
-      mode:"open", interior:shopIntSalon,
+      mode:"open", interior:shopIntSalon, recessDepth:1.55,
+      roomWall:salonWall, roomFloor:mat(0xdad4c6,.48,.06), warmLight:true,
+      doormat:doormatSalon, stepMat:mat(0xd8d2c6,.62,.04), apronMat:salonTileApronMat,
       fascia:{
-        h:0.84, em:0.46, cw:1024, ch:192, fullW:true,
+        h:0.84, em:0.46, cw:1024, ch:192, fullW:true, depth:0.32,
         paint:(c,W,H)=>{
           c.fillStyle="#8a827a"; c.fillRect(0,0,W,H);
           c.fillStyle="#1a1c1e"; c.fillRect(28,16,W-56,H-32);
           c.strokeStyle="#e4e6e8"; c.lineWidth=4; c.strokeRect(30,18,W-60,H-36);
-          // Glowing warm-yellow organic brush-cloud emblem in center (22_yauman_2024_12.jpg!)
           const gr=c.createRadialGradient(W*0.48,H*0.50,12,W*0.48,H*0.50,120);
           gr.addColorStop(0,"#fffce0"); gr.addColorStop(0.6,"#f6e68a"); gr.addColorStop(1,"rgba(246,230,138,0)");
           c.fillStyle=gr; c.fillRect(W*0.30,24,W*0.36,H-48);
@@ -2215,6 +2533,44 @@ window.monsterBldgDetails=(kit,R)=>{
         }
       }
     });
+    // REAL 3D RECESSED HAIR SALON FURNITURE visible through the clear glass doors (22_yauman_2024_12.jpg!):
+    // 2 hydraulic black styling chairs + warm illuminated backlit mirrors on left/center + HOLLOW open-front product display cabinet on right!
+    const vanityGlow=mat(0xfff0c8,.22,0,{emissive:0xffe2a2,emissiveIntensity:1.15});
+    for(const dz of [0.92, -0.08]){
+      box(base,darkMetal,sx-0.86,sy+0.58,z+dz,0.46,0.44,0.46); // Chair seat/back
+      box(base,darkMetal,sx-1.06,sy+0.92,z+dz,0.08,0.48,0.44);
+      tube(base,stainlessRailMat,sx-0.86,sy+0.26,z+dz,0.16,0.22,0.04,8); // Chrome hydraulic base
+      box(base,salonWood,sx-1.44,sy+1.48,z+dz,0.05,1.26,0.78); // Wood mirror surround
+      box(base,mat(0xe6eff4,.10,.42),sx-1.40,sy+1.48,z+dz,0.03,1.14,0.64); // Framed salon mirror
+      box(base,vanityGlow,sx-1.40,sy+2.08,z+dz,0.04,0.05,0.64); // Warm mirror vanity light strip
+    }
+    // Right-hand HOLLOW OPEN-FRONT illuminated wooden product display showcase facing +X (R12S_12 right window!)
+    box(base,salonWood,sx-1.02,sy+1.26,z-1.48,0.06,2.10,1.08); // Back wood panel
+    box(base,salonWood,sx-0.78,sy+0.44,z-1.48,0.50,0.72,1.08); // Closed lower storage cabinet base
+    box(base,salonWood,sx-0.78,sy+1.52,z-0.96,0.50,1.46,0.05); // Left (+Z) cabinet side cheek
+    box(base,salonWood,sx-0.78,sy+1.52,z-2.00,0.50,1.46,0.05); // Right (-Z) cabinet side cheek
+    box(base,salonWood,sx-0.78,sy+2.28,z-1.48,0.52,0.06,1.08); // Top cornice
+    box(base,vanityGlow,sx-0.97,sy+1.52,z-1.48,0.03,1.38,0.96); // Warm illuminated showcase backboard!
+    const botPink=mat(0xe0788a,.38,.06), botGold=mat(0xead28a,.38,.08), botWhite=mat(0xf2f0ec,.34,.06);
+    for(const sy0 of [1.06, 1.48, 1.88]){
+      box(base,salonWood,sx-0.76,sy+sy0,z-1.48,0.42,0.03,0.96);
+      for(let k=-2;k<=2;k++){
+        const bm=(k%3===0)?botPink:(k%3===1?botGold:botWhite);
+        tube(base,bm,sx-0.68,sy+sy0+0.11,z-1.48+k*0.17,0.036,0.18,0.036,6);
+      }
+    }
+    // Vertical laminated price-list card on right glass mullion (22_yauman_2024_12.jpg!)
+    signPlate(base,0.34,0.72,sx+0.10,sy+1.68,z-0.62,ry,(c,W,H)=>{
+      c.fillStyle="#f4f2ec"; c.fillRect(0,0,W,H);
+      c.strokeStyle="#827c74"; c.lineWidth=4; c.strokeRect(3,3,W-6,H-6);
+      c.fillStyle="#3a3834"; for(let y=18;y<H-14;y+=12) c.fillRect(10,y,W-20,4);
+    },0.20,96,192);
+    // Dark recessed soffit hood right above Salon fascia (exact black overhang visible under the 3 split ACs in R12S_12!)
+    box(base,darkMetal,sx+0.32,sy+3.84,z,0.72,0.38,w+0.10);
+    // Weathered plaster header + 1/F aluminum windows peeking above Salon & 祐民五金漆油 (R12S_12!)
+    box(base,parapetCol,sx+0.12,sy+4.92,z,0.16,0.22,w+0.20);
+    box(base,winNiche,sx+0.08,sy+5.65,z+0.8,2.10,1.25,0.12,ry);
+    box(base,winNiche,sx+0.08,sy+5.65,z-2.6,2.10,1.25,0.12,ry);
     // Classic red-white-blue spinning BARBER POLE mounted on RIGHT (-Z, next to 祐民五金漆油) storefront jamb (22_yauman_2024_12.jpg!)
     tube(base,barberPoleMat,sx+0.28,sy+1.96,z-w*0.46,0.10,0.88,0.10,12);
     tube(base,stainlessRailMat,sx+0.28,sy+2.44,z-w*0.46,0.11,0.10,0.11,10);
@@ -2223,31 +2579,29 @@ window.monsterBldgDetails=(kit,R)=>{
     const washTex=hk.canvas(128,192,(c,W,H)=>{
       c.fillStyle="#ecece8"; c.fillRect(0,0,W,H);
       c.strokeStyle="#b8bcb8"; c.lineWidth=3; c.strokeRect(2,2,W-4,H-4);
-      // Top control panel: detergent drawer left + rotary dial center + LED indicators right
       c.fillStyle="#dcded8"; c.fillRect(4,4,W-8,34);
       c.strokeStyle="#9ca2a8"; c.lineWidth=2; c.strokeRect(8,9,36,22);
       c.fillStyle="#6c7278"; c.beginPath(); c.arc(W*0.52,20,9,0,Math.PI*2); c.fill();
       c.fillStyle="#283238"; c.fillRect(W*0.68,12,26,14);
-      // Circular silver/chrome metallic bezel ring + dark tinted glass porthole drum door!
       c.fillStyle="#bfc6cc"; c.beginPath(); c.arc(W*0.5,H*0.56,42,0,Math.PI*2); c.fill();
       c.strokeStyle="#828a92"; c.lineWidth=3; c.stroke();
       c.fillStyle="#1e242a"; c.beginPath(); c.arc(W*0.5,H*0.56,31,0,Math.PI*2); c.fill();
-      // Subtle specular reflection arc on curved porthole glass + stainless drum center
       c.fillStyle="#3a444e"; c.beginPath(); c.arc(W*0.5,H*0.56,16,0,Math.PI*2); c.fill();
       c.strokeStyle="rgba(220,234,246,0.45)"; c.lineWidth=4;
       c.beginPath(); c.arc(W*0.5,H*0.56,24,-2.4,-0.8); c.stroke();
-      c.fillStyle="#b8bec4"; c.fillRect(6,H-20,W-12,14); // Lower service kick-plate
+      c.fillStyle="#b8bec4"; c.fillRect(6,H-20,W-12,14);
     });
     const washFrontMat=new T.MeshStandardMaterial({color:0xffffff,map:washTex,roughness:0.32,metalness:0.22});
     box(base,arabicaWhite,sx+0.42,sy+0.42,z+w*0.38,0.54,0.82,0.58);
     box(base,washFrontMat,sx+0.70,sy+0.42,z+w*0.38,0.58,0.82,0.03,ry);
-    // THREE PROMINENT WHITE SPLIT AC CONDENSERS mounted FLAT parallel to +X wall (wide along Z, thin in X, fan facing +X onto Yau Man St!)
+    // THREE PROMINENT WHITE SPLIT AC CONDENSERS mounted FLAT parallel to +X wall w/ L-brackets & refrigerant pipe loops!
     for(const [dz,aw,ah] of [[1.55,0.92,0.78],[0.10,0.92,0.78],[-1.35,0.80,0.62]]){
       box(base,acWhiteMat,sx+0.25,sy+4.46,z+dz,aw,ah,0.38,ry);
       beam(base,aluFrame,[sx+0.04,sy+4.46-ah*0.5-0.02,z+dz-aw*0.36],[sx+0.48,sy+4.46-ah*0.5-0.02,z+dz-aw*0.36],0.035,0.035);
       beam(base,aluFrame,[sx+0.04,sy+4.46-ah*0.5-0.02,z+dz+aw*0.36],[sx+0.48,sy+4.46-ah*0.5-0.02,z+dz+aw*0.36],0.035,0.035);
       beam(base,aluFrame,[sx+0.04,sy+4.46-ah*0.5-0.30,z+dz-aw*0.36],[sx+0.42,sy+4.46-ah*0.5-0.02,z+dz-aw*0.36],0.03,0.03);
       beam(base,aluFrame,[sx+0.04,sy+4.46-ah*0.5-0.30,z+dz+aw*0.36],[sx+0.42,sy+4.46-ah*0.5-0.02,z+dz+aw*0.36],0.03,0.03);
+      beam(base,darkMetal,[sx+0.28,sy+4.16,z+dz-aw*0.46],[sx+0.08,sy+3.92,z+dz-aw*0.20],0.022,0.022); // Hanging black conduit pipe
     }
   }
 
@@ -2349,6 +2703,18 @@ window.monsterBldgDetails=(kit,R)=>{
     for(let p=0;p<=nPost;p++){
       const t=p/nPost, py=y0+(y1-y0)*t;
       box(ground,aluFrame,x0+(x1-x0)*t,py+0.52,z0+(z1-z0)*t,0.045,1.04,0.045);
+    }
+  }
+  // Opposite (east) Yau Man St kerb pedestrian guardrail framing the opposite brick footway & street trees (20_yauman_2024_04.jpg left!)
+  {
+    const ox=65.9, z0=-24.0, z1=46.0, y0=ymSlopeY(z0), y1=ymSlopeY(z1);
+    beam(ground,aluFrame,[ox,y0+1.02,z0],[ox,y1+1.02,z1],0.052,0.052);
+    beam(ground,aluFrame,[ox,y0+0.68,z0],[ox,y1+0.68,z1],0.032,0.032);
+    beam(ground,aluFrame,[ox,y0+0.26,z0],[ox,y1+0.26,z1],0.032,0.032);
+    const nP=Math.round((z1-z0)/2.2);
+    for(let p=0;p<=nP;p++){
+      const t=p/nP, zp=z0+(z1-z0)*t, py=ymSlopeY(zp);
+      box(ground,aluFrame,ox,py+0.52,zp,0.045,1.04,0.045);
     }
   }
   // Community banner FLUSH-MOUNTED directly onto guardrail bars (abstract neutral printed bands — ZERO fabricated slogans!)

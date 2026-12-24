@@ -12,6 +12,7 @@ window.buildMonsterBuilding=detail=>{
   const kit=window.makeLandmarkParts("monster-bldg",detail);
   const {T,hk,root,far,pi,mat,metal,glass,box,tube,beam,slab,body,base,roof,ground,done}=kit;
   const isViewer=(detail===undefined);
+  const onMap=!isViewer;
 
   // =========================================================================
   // 1. WEATHERED 1970s HK PAINTED CONCRETE STUCCO & 3-ZONE CALIBRATED PALETTE
@@ -349,50 +350,91 @@ window.buildMonsterBuilding=detail=>{
     `,{},GLSL_NOISE);
   }
 
-  // Hong Kong interlocking concrete block pavement (sidewalks)
-  const sidewalkMat=mat(0x888a8a,.93,.02);
-  if(!far){
-    hk.shader(sidewalkMat,"mb-sidewalk",`
-      vec2 wp=hkPos.xz;
-      vec2 q=wp/vec2(.26,.20);
-      q.x+=mod(floor(q.y),2.)*.5;
-      vec2 d=min(fract(q),1.-fract(q))*vec2(.26,.20);
-      float joint=1.-smoothstep(0.,.009,min(d.x,d.y));
-      float perBlock=.91+.16*mbHash(floor(q));
-      float dirt=mbFbm(wp*.30);
-      float k=perBlock*(.86+.20*dirt)*(1.-.26*joint);
-      outgoingLight*=k;
-    `,{},GLSL_NOISE);
-  }
+  // Smooth outer edge-feathering helper (fades road & sidewalk softly into dark map / studio void — ZERO hard-cut rectangle!)
+  const EDGE_FADE_FN=`
+    float mbEdgeFade(vec2 p){
+      // North boundary follows curved King's Road + 2.5 m fade skirt
+      float zRoad=(p.x<10.0)?(-44.2+(p.x-10.0)*0.305):(-44.2+(p.x-10.0)*0.118);
+      float fN=smoothstep(zRoad-3.2,zRoad-8.2,p.y);
+      // West boundary follows Oceanic/Montane west flank
+      float xWest=mix(-45.2,-57.2,smoothstep(-10.0,-34.0,p.y));
+      float fW=smoothstep(xWest-1.2,xWest-6.8,p.x);
+      // East boundary sits past opposite Yau Man St footway & trees
+      float fE=smoothstep(65.5,71.2,p.x);
+      // South boundary sits past south podium gables
+      float fS=smoothstep(56.2,62.2,p.y);
+      // Softly feather west & east ends of King's Road carriageway
+      float fKW=smoothstep(-54.0,-61.5,p.x)*step(p.y,-34.0);
+      float fKE=smoothstep(63.5,70.5,p.x)*step(p.y,-26.0);
+      return 1.0-(1.0-fN)*(1.0-fW)*(1.0-fE)*(1.0-fS)*(1.0-fKW)*(1.0-fKE);
+    }`;
+  const EDGE_APPLY_COLOR=onMap
+    ?`float ef=mbEdgeFade(hkPos.xz); outgoingLight=mix(outgoingLight,vec3(0.014,0.028,0.038),ef*0.88); diffuseColor.a*=(1.0-ef);`
+    :`float ef=mbEdgeFade(hkPos.xz); diffuseColor.a*=(1.0-ef);`;
+  const applyEdgeFade=(m,key)=>{
+    m.transparent=true; m.depthWrite=true;
+    hk.shader(m,"mb-fade-"+key+(onMap?"-m":"-v"),EDGE_APPLY_COLOR,{},GLSL_NOISE+EDGE_FADE_FN);
+    return m;
+  };
 
-  // Textured Hong Kong asphalt carriageway with fine aggregate & subtle worn longitudinal lanes
+  // Weathered REDDISH-BROWN Hong Kong interlocking brick paving (19_yauman_2024_03 & 20_yauman_2024_04 — 紅褐色行人路磚!)
+  // Includes per-brick terracotta/rose-brown tonal variation, dark mortar joints, grease/damp stains, concrete repair patches & outer edge fade!
+  const sidewalkMat=mat(0x9a6a5e,.93,.01,{transparent:true,depthWrite:true});
+  hk.shader(sidewalkMat,"mb-hk-redbrick"+(onMap?"-m":"-v")+(far?"-f":"-c"),`
+    vec2 wp=hkPos.xz;
+    float lum0=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
+    vec2 sz=vec2(.21,.105);
+    vec2 q=wp/sz;
+    q.x+=mod(floor(q.y),2.)*.5;
+    vec2 id=floor(q), f=fract(q), d=min(f,1.-f)*sz;
+    float fw=max(length(fwidth(wp))*.7,1e-4);
+    float joint=(1.-smoothstep(.003,.007+fw,min(d.x,d.y)))*min(1.,.020/(fw+.004));
+    // Authentic weathered Hong Kong terracotta / reddish-brown paving brick palette (linear RGB calibrated to R12S_03 & R12S_04!)
+    float h=mbHash(id), h2=mbHash(id+19.3);
+    vec3 brick=mix(vec3(.215,.108,.088),vec3(.138,.076,.066),h)*(.90+.20*h2);
+    // Occasional pale warm-grey utility trench concrete patch (exact patch visible in R12S_04!)
+    vec2 patchId=floor(wp/vec2(3.6,2.8));
+    float isPatch=step(.88,mbHash(patchId+7.1));
+    brick=mix(brick,vec3(.155,.152,.146)*(.88+.22*mbVal(wp*2.5)),isPatch*.82);
+    // Pedestrian grease grime, damp gutter darkening near Yau Man St kerb (x~59) & King's Rd kerb, chewing-gum specks
+    float grime=mbFbm(wp*.34);
+    float oil=smoothstep(.52,.86,mbFbm(wp*.75+vec2(4.3,8.1)));
+    float gutter=exp(-abs(wp.x-59.1)*1.4)*.32;
+    brick*=(.80+.34*grime)*(1.-.30*oil)*(1.-gutter);
+    brick=mix(brick,vec3(.042,.038,.035),joint*.72);
+    brick*=1.-.38*step(.984,mbHash(floor(wp*6.5)))*(1.-smoothstep(.018,.040,length(fract(wp*6.5)-.5)/6.5));
+    outgoingLight=brick*lum0;
+    ${EDGE_APPLY_COLOR}
+  `,{},GLSL_NOISE+EDGE_FADE_FN);
+
+  // Textured Hong Kong asphalt carriageway with worn tyre tracks, aggregate & smooth outer edge fade!
   const roadTex=hk.canvas(512,512,(c,W,H)=>{
-    c.fillStyle="#45494e"; c.fillRect(0,0,W,H);
+    c.fillStyle="#3e4247"; c.fillRect(0,0,W,H);
     const r=hk.rng(102601);
     for(let i=0;i<4400;i++){
-      const v=54+Math.floor(r()*36);
+      const v=48+Math.floor(r()*34);
       c.fillStyle=`rgb(${v},${v+2},${v+5})`;
       c.fillRect(r()*W,r()*H,2+r()*3,2+r()*3);
     }
     for(const ty of [0.16,0.32,0.68,0.84]){
       const g=c.createLinearGradient(0,H*(ty-0.06),0,H*(ty+0.06));
-      g.addColorStop(0,"rgba(105,108,112,0)"); g.addColorStop(0.5,"rgba(112,115,118,0.18)"); g.addColorStop(1,"rgba(105,108,112,0)");
+      g.addColorStop(0,"rgba(96,100,104,0)"); g.addColorStop(0.5,"rgba(104,108,112,0.18)"); g.addColorStop(1,"rgba(96,100,104,0)");
       c.fillStyle=g; c.fillRect(0,H*(ty-0.06),W,H*0.12);
     }
     for(let i=0;i<40;i++){
-      c.fillStyle=`rgba(28,30,34,${(0.06+r()*0.10).toFixed(2)})`;
+      c.fillStyle=`rgba(24,26,30,${(0.08+r()*0.12).toFixed(2)})`;
       c.fillRect(r()*W,r()*H,22+r()*60,8+r()*16);
     }
   });
   roadTex.wrapT=T.RepeatWrapping; roadTex.repeat.set(3,1);
-  const roadMat=new T.MeshStandardMaterial({color:0xffffff,map:roadTex,roughness:0.95,metalness:0.01});
-  const curbMat=applyAgedStucco(mat(0xa4a6a2,.90,.02),"curb",{grimeH:0.4,streak:0.25});
-  const zebraYellow=mat(0xd4a22c,.86,.02); hk.weathered(zebraYellow,0.2,1.2);
-  const roadWhite=mat(0xdadcd8,.86,.02); hk.weathered(roadWhite,0.2,1.2);
+  const roadMat=applyEdgeFade(new T.MeshStandardMaterial({color:0xffffff,map:roadTex,roughness:0.95,metalness:0.01}),"road");
+  const curbMat=applyEdgeFade(applyAgedStucco(mat(0x989690,.90,.02),"curb",{grimeH:0.4,streak:0.25}),"curb");
+  const zebraYellow=applyEdgeFade(mat(0xd4a22c,.86,.02),"zyel"); hk.weathered(zebraYellow,0.2,1.2);
+  const roadWhite=applyEdgeFade(mat(0xdadcd8,.86,.02),"rwhi"); hk.weathered(roadWhite,0.2,1.2);
   // Crisp gleaming double-track Hong Kong Tramways steel rails + dark recessed rail grooves!
-  const tramRailMat=metal(0xb6bec6,.22);
-  const tramGrooveMat=mat(0x202326,.94,.05);
-  const tramBedMat=applyAgedStucco(mat(0x5c6064,.94,.01),"trambed",{grimeH:0.2,streak:0.2});
+  const tramRailMat=applyEdgeFade(metal(0xb6bec6,.22),"trail");
+  const tramGrooveMat=applyEdgeFade(mat(0x202326,.94,.05),"tgrv");
+  const tramBedMat=applyEdgeFade(applyAgedStucco(mat(0x52565a,.94,.01),"trambed",{grimeH:0.2,streak:0.2}),"tbed");
 
   // =========================================================================
   // 1b. DEEP DARK MULTI-PANE HK RESIDENTIAL WINDOWS + SUBTLE hk.glass + NIGHT GLOW
@@ -572,14 +614,27 @@ window.buildMonsterBuilding=detail=>{
   const ymSlopeY=z=>isViewer?Math.max(0,Math.min(2.0,(z+26.0)*(2.0/82.0))):0.0;
 
   // =========================================================================
-  // 3. TIGHTLY BOUNDED GROUND, KING'S ROAD DOUBLE TRAMWAY & COURTYARD DECKS
+  // 3. TIGHTLY BOUNDED FEATHERED GROUND, KING'S ROAD TRAMWAY & COURTYARD DECKS
+  // Flush ground sheet on map/mapExterior -> ZERO hard-cut bright polygon rim!
   // =========================================================================
   const sitePoly=[
-    [-58.5,-59.0],[-36.0,-53.5],[-10.0,-45.2],[26.0,-38.2],[54.5,-36.0],
-    [59.5,-28.0],[59.5,57.5],[42.0,61.0],[-32.0,61.0],[-48.0,55.0],
-    [-49.5,-12.0],[-58.5,-33.0]
+    [-62.0,-60.0],[-36.0,-54.0],[-10.0,-45.2],[26.0,-38.2],[54.5,-36.0],
+    [60.2,-28.0],[60.2,61.5],[42.0,62.5],[-32.0,62.5],[-52.0,57.0],
+    [-53.0,-12.0],[-62.0,-33.0]
   ];
-  slab(ground,sidewalkMat,sitePoly,-0.22,0.22);
+  if(onMap){
+    const sSh=new T.Shape();
+    sitePoly.forEach(([x,z],i)=>i?sSh.lineTo(x,-z):sSh.moveTo(x,-z));
+    sSh.closePath();
+    const sGeo=new T.ShapeGeometry(sSh);
+    sGeo.rotateX(-pi/2);
+    const sMesh=new T.Mesh(sGeo,sidewalkMat);
+    sMesh.position.y=0.01;
+    sMesh.receiveShadow=true;
+    ground.add(sMesh);
+  }else{
+    slab(ground,sidewalkMat,sitePoly,-0.22,0.22);
+  }
 
   // Raised East & West Courtyard 24 cm dark-grout concrete tile decks (y = 0 .. 1.25 m)
   slab(body,deckTile,[[17.65,-14.85],[33.95,-14.85],[32.45,54.00],[17.65,54.00]],0.0,Y.deck);
@@ -587,13 +642,18 @@ window.buildMonsterBuilding=detail=>{
 
   // King's Road curved carriageway & crisp Hong Kong Tramways double steel rails along North frontage (-Z)
   const kingsPts=[
-    [-58.0,-64.5],[-38.0,-58.0],[-14.0,-49.8],[10.0,-44.2],[34.0,-40.6],[58.5,-38.6]
+    [-62.0,-66.2],[-38.0,-58.0],[-14.0,-49.8],[10.0,-44.2],[34.0,-40.6],[70.0,-37.4]
   ];
   for(let i=0;i<kingsPts.length-1;i++){
     const [x0,z0]=kingsPts[i],[x1,z1]=kingsPts[i+1];
     const len=Math.hypot(x1-x0,z1-z0), ang=Math.atan2(z0-z1,x1-x0);
     const mx=(x0+x1)/2, mz=(z0+z1)/2;
-    box(ground,roadMat,mx,-0.10,mz,len+0.6,0.16,9.8,ang);
+    if(onMap){
+      const rp=new T.Mesh(new T.PlaneGeometry(len+0.6,12.5).rotateX(-pi/2),roadMat);
+      rp.position.set(mx,-0.01,mz); rp.rotation.y=ang; rp.receiveShadow=true; ground.add(rp);
+    }else{
+      box(ground,roadMat,mx,-0.10,mz,len+0.6,0.16,12.5,ang);
+    }
     const nx=Math.sin(ang), nz=Math.cos(ang);
     box(ground,curbMat,mx+nx*4.90,0.03,mz+nz*4.90,len+0.5,0.10,0.34,ang);
     // Concrete tram track bed & 4 unmistakable steel tram rails flanked by recessed dark rail grooves!
@@ -609,18 +669,24 @@ window.buildMonsterBuilding=detail=>{
     box(ground,zebraYellow,mx+nx*4.52,-0.008,mz+nz*4.52,len+0.3,0.012,0.10,ang);
     box(ground,zebraYellow,mx+nx*4.32,-0.008,mz+nz*4.32,len+0.3,0.012,0.10,ang);
   }
-  // Yau Man Street (+X): flat on map/mapExterior (terrain 0 m²); ONE smooth continuous tilted uphill ramp in standalone viewer (06/20!)
+  // Yau Man Street (+X) + Opposite East Footway (X=65.5..71.0) lined with street trees (20_yauman_2024_04.jpg!):
+  // Flat & feathered on map/mapExterior (terrain 0 m²); smooth continuous uphill ramp in standalone viewer!
   if(isViewer){
-    const zStart=-26.0, zEnd=56.0, zLen=zEnd-zStart, zMid=(zStart+zEnd)/2;
+    const zStart=-26.0, zEnd=60.0, zLen=zEnd-zStart, zMid=(zStart+zEnd)/2;
     const yEnd=ymSlopeY(zEnd), yMid=yEnd*0.5, tilt=Math.atan2(yEnd,zLen);
     // Level intersection pad at King's Road junction (Z = -36..-26)
-    box(ground,roadMat,62.4,-0.10,-31.0,10.6,0.16,6.2,pi/2);
+    box(ground,roadMat,62.5,-0.10,-31.0,10.6,0.16,6.4,pi/2);
     box(ground,curbMat,59.35,0.03,-31.0,0.30,0.10,10.2);
-    // Single smooth continuous uphill carriageway, kerb & sidewalk ramp (ZERO transverse steps, NEVER below y=-0.20!)
-    const rObj=new T.Mesh(new T.BoxGeometry(6.2,0.14,zLen+0.5),roadMat);
-    rObj.position.set(62.4,yMid-0.07,zMid); rObj.rotation.x=-tilt; ground.add(rObj);
+    // Single smooth continuous uphill carriageway, BOTH kerbs & BOTH reddish-brown brick sidewalks (ZERO transverse steps!)
+    const rObj=new T.Mesh(new T.BoxGeometry(6.4,0.14,zLen+0.5),roadMat);
+    rObj.position.set(62.5,yMid-0.07,zMid); rObj.rotation.x=-tilt; ground.add(rObj);
     const swObj=new T.Mesh(new T.BoxGeometry(8.2,0.16,zLen+0.5),sidewalkMat);
     swObj.position.set(55.4,yMid-0.08,zMid); swObj.rotation.x=-tilt; ground.add(swObj);
+    // Opposite (east) Yau Man St kerb & reddish-brown brick footway strip supporting the opposite street trees (R12S_04 left side!)
+    const swOpp=new T.Mesh(new T.BoxGeometry(5.6,0.16,zLen+8.0),sidewalkMat);
+    swOpp.position.set(68.4,yMid-0.08,zMid-3.0); swOpp.rotation.x=-tilt; ground.add(swOpp);
+    const cbOpp=new T.Mesh(new T.BoxGeometry(0.32,0.14,zLen+0.4),curbMat);
+    cbOpp.position.set(65.65,yMid+0.02,zMid); cbOpp.rotation.x=-tilt; ground.add(cbOpp);
     const cbObj=new T.Mesh(new T.BoxGeometry(0.34,0.14,zLen+0.4),curbMat);
     cbObj.position.set(59.35,yMid+0.02,zMid); cbObj.rotation.x=-tilt; ground.add(cbObj);
     // Exact triangular curb filler apron from zStart (y=0) to zEnd (y=2.0) with flat bottom strictly at y=-0.18!
@@ -630,22 +696,27 @@ window.buildMonsterBuilding=detail=>{
     apronGeo.rotateY(-pi/2);
     const skirt=new T.Mesh(apronGeo,darkConcrete);
     skirt.position.set(59.50,0,zStart); ground.add(skirt);
-    for(let rz=-20;rz<=50;rz+=10.0){
+    for(let rz=-20;rz<=52;rz+=10.0){
       const dash=new T.Mesh(new T.BoxGeometry(0.12,0.02,4.0),roadWhite);
-      dash.position.set(62.4,ymSlopeY(rz)+0.008,rz); dash.rotation.x=-tilt; ground.add(dash);
+      dash.position.set(62.5,ymSlopeY(rz)+0.008,rz); dash.rotation.x=-tilt; ground.add(dash);
     }
   }else{
-    box(ground,roadMat,62.4,-0.10,12.0,96.0,0.16,6.2,pi/2);
+    // Flush feathered Yau Man St carriageway + opposite east footway strip on map/mapExterior
+    const ymRoad=new T.Mesh(new T.PlaneGeometry(6.4,99.0).rotateX(-pi/2),roadMat);
+    ymRoad.position.set(62.5,-0.005,12.5); ymRoad.receiveShadow=true; ground.add(ymRoad);
+    const ymOpp=new T.Mesh(new T.PlaneGeometry(5.6,96.0).rotateX(-pi/2),sidewalkMat);
+    ymOpp.position.set(68.4,0.01,14.0); ymOpp.receiveShadow=true; ground.add(ymOpp);
     box(ground,curbMat,59.35,0.03,12.0,0.30,0.10,95.0);
-    for(let rz=-20;rz<=52;rz+=9.0) box(ground,roadWhite,62.4,-0.008,rz,0.12,0.012,4.2);
+    box(ground,curbMat,65.65,0.03,14.0,0.30,0.10,92.0);
+    for(let rz=-20;rz<=52;rz+=9.0) box(ground,roadWhite,62.5,-0.002,rz,0.12,0.012,4.2);
   }
-  for(let zx=59.8;zx<=64.6;zx+=0.95){
-    box(ground,zebraYellow,zx,-0.008,-28.5,0.48,0.016,3.20);
+  for(let zx=59.8;zx<=64.8;zx+=0.95){
+    box(ground,zebraYellow,zx,-0.004,-28.5,0.48,0.016,3.20);
   }
 
   // =========================================================================
-  // 3b. SHARED STREET PROPS: KING'S ROAD CITYBUS & QUARRY BAY ST TREES ONLY
-  // Removed all symmetrical black-pot lollipop courtyard spheres & stray 138° street ball tree!
+  // 3b. SHARED STREET PROPS: KING'S ROAD CITYBUS & AUTHENTIC HK STREET TREES
+  // Replaced ALL spherical topiary trees with official HK_PROPS.tree (+ HK_PROPS.garden broadleaf across Yau Man St)!
   // =========================================================================
   if(window.HK_PROPS){
     const P=window.HK_PROPS;
@@ -655,22 +726,38 @@ window.buildMonsterBuilding=detail=>{
       const bus=P.bus({
         model:"e500mmc-12", livery:"citybus-green",
         routeNumber:"2", destination:["中環（港澳碼頭）","Central"],
-        dirt:0.32, passengers:0.45, ad:2, seed:1046
+        dirt:0.32, passengers:0.45, ad:0, seed:1046
       },detail);
       bus.position.set(16.2+bnx*3.12, -0.02, -43.25+bnz*3.12);
       bus.rotation.y=pi+bAng;
       ground.add(bus);
     }
-    if(P.topiary){
-      // Only the 2 real west-side Quarry Bay Street trees verified in LandsD ortho_z19.png!
-      for(const [tx,tz,h,sp,sd] of [
-        [-44.8, 26.0, 5.8, 4.3, 11],
-        [-41.2, 44.5, 5.5, 4.0, 23]
+    if(P.tree){
+      // Authentic shared HK_PROPS.tree replacing ALL lollipop trees on Quarry Bay St + framing opposite Yau Man St!
+      for(const [tx,ty,tz,h,sp,sd] of [
+        [-44.8, 0.0,               26.0, 7.2, 6.2, 11], // Quarry Bay St west side (LandsD Z19 ortho!)
+        [-41.2, 0.0,               44.5, 6.8, 5.8, 23], // Quarry Bay St south-west side
+        [ 67.2, ymSlopeY(-2.5),    -2.5,11.2, 8.8, 37]  // Opposite east side of Yau Man St overhanging carriageway (20_yauman_2024_04.jpg!)
       ]){
-        const tr=P.topiary({form:"tree",height:h,spread:sp,bed:"square",bedSize:1.45,fresh:0.35,seed:sd},detail);
-        tr.position.set(tx,0.0,tz);
+        const tr=P.tree({species:"banyan",height:h,spread:sp,form:"spreading",aerialRoots:0.12,density:0.76,seed:sd},detail);
+        tr.position.set(tx,ty,tz);
         ground.add(tr);
       }
+    }
+    if(!far && P.garden){
+      // Lush leafy Hong Kong street tree corridor lining the opposite east footway of Yau Man St (20_yauman_2024_04.jpg left side!)
+      const gTree=P.garden({group:ground,seed:"monster-bldg-yauman"});
+      for(const [tx,tz,h,sp,kind,sd] of [
+        [67.2, -21.5, 10.6, 7.8, "feather", 101], // Opposite King's Rd / Yau Man St corner (06_kings_rd_2020 left!)
+        [67.0, -12.0, 11.4, 8.4, "airy",    102], // Opposite 金峰/豐達 (20_yauman_2024_04!)
+        [66.9,   7.5, 12.0, 8.8, "feather", 103], // Opposite 凱運/New Asia Mart (20_yauman_2024_04!)
+        [67.0,  18.5, 11.8, 8.6, "airy",    104], // Opposite Salon/祐民五金
+        [67.2,  30.5, 11.4, 8.4, "feather", 105], // Uphill south Yau Man St
+        [67.4,  43.0, 10.8, 7.8, "airy",    106]  // Far uphill Yau Man St canopy
+      ]){
+        gTree.broadleaf(tx, ymSlopeY(tz), tz, h, {kind, spread:sp, base:0.36, seed:sd});
+      }
+      gTree.plant("yauman-street-trees");
     }
   }
 
@@ -679,26 +766,34 @@ window.buildMonsterBuilding=detail=>{
   // =========================================================================
   slab(body,podiumStucco,POLY_MONTANE,0.0,Y.podTop);
   slab(body,podiumStucco,POLY_YICK_CHEONG,0.0,Y.podTop);
-  const yfSouthPoly=[
+  // Yick Fat South Podium: physically RECESSED 1.65 m inward along Yau Man St ground floor (Y=0..4.35, Z=-14.76..+20.0)
+  // so every Yau Man St shopfront has genuine 3D recessed interior room depth (ZERO flat stickers!)
+  const yfSouthPodLow=[
+    [33.86,-14.76],[50.70,-14.76],[49.85,20.00],[51.41,20.20],[51.41,24.09],[51.55,31.63],[52.07,37.11],
+    [52.96,41.95],[54.82,47.78],[57.27,53.69],[49.32,53.52],[49.26,54.98],
+    [41.32,54.80],[41.31,55.44],[32.30,55.16]
+  ];
+  const yfSouthPodHi=[
     [33.86,-14.76],[52.50,-14.76],[51.41,24.09],[51.55,31.63],[52.07,37.11],
     [52.96,41.95],[54.82,47.78],[57.27,53.69],[49.32,53.52],[49.26,54.98],
     [41.32,54.80],[41.31,55.44],[32.30,55.16]
   ];
-  slab(body,podiumStucco,yfSouthPoly,0.0,Y.podTop);
+  slab(body,podiumStucco,yfSouthPodLow,0.0,4.35);
+  slab(body,podiumStucco,yfSouthPodHi,4.35,Y.podTop-4.35);
 
-  // East Pavilion NE corner: G/F core recessed 2.6 m deep around curved mall portal (Y=0..3.65)
-  // under overhanging warm cream-white satin aluminum upper drum (Y=3.65..7.00)!
+  // East Pavilion NE corner: G/F core recessed 2.6 m around curved mall portal AND 1.65 m deep along 金峰靚靚粥麵 (Z=-23.3..-14.76)!
+  // Upper 1/F south of East Pavilion corner (Z=-23.3..-14.76) uses weathered mottled podiumStucco (NOT blank white panel!) behind dense exhaust ducts!
   const yfNorthEastPodLow=[
     [26.80,-35.50],[36.25,-34.55],[44.80,-33.80],[45.65,-31.40],[47.80,-30.30],
-    [49.85,-28.35],[51.30,-26.60],[52.50,-14.76],[26.80,-14.76]
+    [49.85,-28.35],[51.30,-26.60],[52.20,-23.40],[50.70,-23.20],[50.70,-14.76],[26.80,-14.76]
   ];
   const yfNorthEastPodHi=[
     [26.80,-35.50],[36.25,-34.55],[45.96,-33.76],[47.63,-33.50],[49.15,-32.98],
     [50.36,-32.31],[51.28,-31.43],[52.15,-30.29],[52.65,-28.80],[52.87,-27.29],
     [52.50,-14.76],[26.80,-14.76]
   ];
-  slab(body,podiumStucco,yfNorthEastPodLow,0.0,3.65);
-  slab(body,kingWhite,yfNorthEastPodHi,3.65,Y.podTop-3.65);
+  slab(body,podiumStucco,yfNorthEastPodLow,0.0,4.15);
+  slab(body,podiumStucco,yfNorthEastPodHi,4.15,Y.podTop-4.15);
 
   // Fook Cheong & Yick Cheong North Podium:
   // Lower level (y=0..3.65) physically indented 2.1 m inward at:
@@ -769,7 +864,8 @@ window.buildMonsterBuilding=detail=>{
     box(base,eastTrimMat,px,7.10,pz,chord+0.02,0.08,0.34,-am);
   }
   box(base,eastPanelMat,35.56,5.38,-34.70,20.8,3.46,0.26,-0.090);
-  box(base,eastPanelMat,52.85,5.38,-20.2,0.28,3.46,13.8,0.02);
+  // East Pavilion white aluminum cladding ENDS cleanly at the corner (Z=-23.35) — does NOT cover 金峰靚靚粥麵's mottled 1/F exhaust wall (R12S_03)!
+  box(base,eastPanelMat,52.80,5.38,-25.4,0.28,3.46,4.10,0.02);
 
   // =========================================================================
   // 5. FIVE INTERCONNECTED 19-STOREY RESIDENTIAL TOWERS (y = 7.00 .. 56.30/59.20 m)
@@ -918,8 +1014,8 @@ window.buildMonsterBuilding=detail=>{
             const patchM=rng()<0.45?bayBeige:(rng()<0.75?bayPeach:bayMint);
             box(body,patchM,faceX+nx*0.03,yBot+0.62,faceZ+nz*0.03,projW*(0.82+rng()*0.18),0.88,0.07,ry);
           }
-          // 1. Irregular protruding iron flower cage / canopy module (~15% on street fronts) OR tilted varied-depth eave (~58%)
-          if(streetClutter && roll<0.15){
+          // 1. Irregular protruding iron flower cage / canopy module (~10% on street fronts) OR tilted varied-depth eave (~58%)
+          if(streetClutter && roll<0.10){
             const sx=(0.76+rng()*0.32)*(projW/2.72);
             const shU=(rng()-.5)*projW*0.18;
             bayCanopySlots.push([faceX+ux*shU, yBot+flH-0.28, faceZ+uz*shU, ry, sx]);
@@ -1207,7 +1303,7 @@ window.buildMonsterBuilding=detail=>{
   if(!far&&window.monsterBldgDetails){
     nightRefs=window.monsterBldgDetails(kit,{
       Y,CORNER,DOME_POS,VENT_POS,bayCanopySlots,laundrySlots,isViewer,ymSlopeY,
-      kingWhite,parapetCol,concreteSlab,darkConcrete,podiumStucco,
+      kingWhite,parapetCol,concreteSlab,darkConcrete,podiumStucco,bayPeach,
       ventMint,awningTeal,awningGreen,aluFrame,darkMetal,rustMetal,canopyMetal,canopyGreen,
       steelPipe,acBoxMat,acWhiteMat,acRustMat,eastRedSign,curbMat,shopGlass,innerDark,shopGlow,
       arabicaWhite,arcadeCeil,arcadeLight,nightWarm,nightCool,nightSoft,winNiche,winDayA,
@@ -1245,8 +1341,8 @@ window.buildMonsterBuilding=detail=>{
                     note:"英皇道北向弧形正立面、連續水平層板、西端行人天橋、電車雙軌與西行城巴"},
     corner:        {target:[48.5,7.8,-29.8],  theta:2.35,  phi:1.47, distance:26.5, fieldOfView:50,
                     note:"英皇道與祐民街交界益發大廈弧形轉角 · 東匯坊瘦高3D招牌與深凹商場入口"},
-    yauman:        {target:[53.2,6.2,3.0],    theta:2.93,  phi:1.73, distance:26.5, fieldOfView:62,
-                    note:"祐民街實景街貌 · 豐達西藥房、大業茶餐廳、路邊綠帆布檔口與錯落上層冷氣晾衣外牆"},
+    yauman:        {target:[55.4,6.4,4.0],    theta:3.03,  phi:1.72, distance:26.2, fieldOfView:62,
+                    note:"祐民街實景街貌 · 紅磚行人路、對面綠樹行道、豐達西藥房、大業茶餐廳、路邊綠帆布檔口與錯落上層外牆"},
     "yauman-congee":{target:[52.5,3.35,-20.5],theta:1.54,  phi:1.68, distance:7.2,  fieldOfView:62,
                     note:"祐民街 2 號金峰靚靚粥麵 · 暖黃燈箱、圓球燈泡與上方大型金屬抽油煙風管組"},
     "yauman-daih": {target:[52.2,2.15,-4.8],  theta:1.50,  phi:1.58, distance:4.7,  fieldOfView:64,

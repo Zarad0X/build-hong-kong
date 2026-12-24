@@ -2,7 +2,7 @@
 
 ## 範圍
 
-香港鰂魚涌英皇道 1026–1056 號及祐民街 2–32 號「怪獸大廈」連體商住建築群（原柏架山道重建發展，1972 年落成，以 2018–2024-11 實景為本）。範圍涵蓋呈巨大 E 形排列的五座十九層連體綜合大廈——西北段沿英皇道彎轉的**海景樓（Oceanic Mansion）**、西翼面向鰂魚涌街退台的**海山樓（Montane Mansion）**、北側中段橫貫兩庭的**福昌樓（Fook Cheong Building）**、中央長條翼**益昌大廈（Yick Cheong Building）**，以及東北弧形轉角（東匯坊）與東翼沿祐民街延伸的**益發大廈（Yick Fat Building）**；連同東、西兩道深邃 U 形中庭峽谷內的架高 24 厘米細格風化水泥磚平台（+1.25 m）、排水渠蓋、左側不對稱花槽熱帶棕櫚／龍血樹高株與雜陳瓦盆綠植、紅白垃圾桶、南端入庭八級混凝土階梯配不鏽鋼彎管扶手、東庭三座 2020 年現狀微斜頂剝落淺薄荷綠通風井平台（配深灰水泥封板、紙通告及白色方管鐵絲網防攀圍籠；西庭不設通風井）、雙側 46 組連續風化半透明藍綠／暗綠波浪斜簷篷（配深灰舊漆鋼管、透明雨簾與舊式商舖掛燈箱）、緊貼帳篷上緣落位的十八層中庭住宅凸窗、凹入式底層商舖水磨石／花崗石門柱、導軌捲閘、寫實室內燈光陳設與經實景照片及 OSM 逐一核實之常設招牌（瘦高立體暗紅啡「東匯坊 EAST PAVILION」、% Arabica、真惠乾洗公司、泰歡迎 THAI WELCOME、慶成建築工程有限公司、美佳洗衣店、大家樂 Café de Coral、世紀21 高雄行、四季冰室、NCB 南洋商業銀行、大眾銀行（香港）、鰂魚涌寵物診所、五座樓名門牌，以及依 2024 年 11 月實照還原的祐民街全段高密度商舖：金峰靚靚粥麵與巨型抽油煙風管、美聯旺舖、豐達西藥房(香港)有限公司及店外貨架、大業特色粉麵茶餐廳與「營業中 飯麵」直牌／膠簾／紅櫈、路邊綠帆布舊木售貨亭、New Asia Mart、凱運裝修水電工程米黃紅字燈箱及生鏽圓抽氣扇、Salon 與旋轉燈柱及三台分體冷氣、祐民五金漆油橫額與外露捲閘軸及帶小門暗灰捲閘；凡參考照不可讀之店面一律留空不捏造字樣）、兩條南北貫通英皇道與中庭且具室內裝修的半開放穿堂大堂（海山樓菱格水磨石地／米啡條紋磚柱／條紋天花筒燈／管理處及益發大廈平滑光面深啡瓷磚／不鏽鋼信箱陣／寵物診所，已移除獸醫個人姓名）、東匯坊深凹暖光商場入口及圓角天台冠頂、英皇道及祐民街逐戶不規則錯落冷氣／花籠／斜簷篷／晾衫外牆、拼塊風化防水天台連機房護欄與三座白色球頂水箱，以及緊貼用地北緣的英皇道弧形瀝青路面、雙線香港電車鋼軌、西端大眾銀行前灰色混凝土桁架行人天橋及樓梯、西行城巴雙層巴士（`HK_PROPS.bus`）、連貫銀灰轉角及沿祐民街上斜行人欄杆、玻璃巴士候車亭、街燈、不准駛入路牌、橙色廢屑箱、鰂魚涌街西側街樹（`HK_PROPS.topiary`）及祐民街（單體檢視平滑上斜坡道）斑馬線與全高石壆交通燈。不重現南側康蕙花園、西側鰂魚涌市政大廈、北側英皇道 1001 號或住戶室內陳設。
+香港鰂魚涌英皇道 1026–1056 號及祐民街 2–32 號「怪獸大廈」連體商住建築群（原柏架山道重建發展，1972 年落成，以 2018–2024-11 實景為本）。範圍涵蓋呈巨大 E 形排列的五座十九層連體綜合大廈——西北段沿英皇道彎轉的**海景樓（Oceanic Mansion）**、西翼面向鰂魚涌街退台的**海山樓（Montane Mansion）**、北側中段橫貫兩庭的**福昌樓（Fook Cheong Building）**、中央長條翼**益昌大廈（Yick Cheong Building）**，以及東北弧形轉角（東匯坊）與東翼沿祐民街延伸的**益發大廈（Yick Fat Building）**；連同東、西兩道深邃 U 形中庭峽谷內的架高 24 厘米細格風化水泥磚平台（+1.25 m）、排水渠蓋、左側不對稱花槽熱帶棕櫚／龍血樹高株與雜陳瓦盆綠植、紅白垃圾桶、南端入庭八級混凝土階梯配不鏽鋼彎管扶手、東庭三座 2020 年現狀微斜頂剝落淺薄荷綠通風井平台（配深灰水泥封板、紙通告及白色方管鐵絲網防攀圍籠；西庭不設通風井）、雙側 46 組連續風化半透明藍綠／暗綠波浪斜簷篷（配深灰舊漆鋼管、透明雨簾與舊式商舖掛燈箱）、緊貼帳篷上緣落位的十八層中庭住宅凸窗、凹入式底層商舖水磨石／花崗石門柱、導軌捲閘、寫實室內燈光陳設與經實景照片及 OSM 逐一核實之常設招牌（瘦高立體暗紅啡「東匯坊 EAST PAVILION」、% Arabica、真惠乾洗公司、泰歡迎 THAI WELCOME、LAUNDRY、大家樂 Café de Coral、世紀21 高雄行、四季冰室、NCB 南洋商業銀行、大眾銀行（香港）、鰂魚涌寵物診所、五座樓名門牌，以及依 2024 年 11 月實照還原的祐民街全段高密度商舖：金峰靚靚粥麵與巨型抽油煙風管、美聯旺舖、豐達西藥房(香港)有限公司及店外貨架、大業特色粉麵茶餐廳與「營業中 飯麵」直牌／膠簾／紅櫈、路邊綠帆布舊木售貨亭、New Asia Mart、凱運裝修水電工程米黃紅字燈箱及生鏽圓抽氣扇、Salon 與旋轉燈柱及三台分體冷氣、祐民五金漆油橫額與外露捲閘軸及帶小門暗灰捲閘；凡參考照不可讀之店面一律留空不捏造字樣）、兩條南北貫通英皇道與中庭且具室內裝修的半開放穿堂大堂（海山樓菱格水磨石地／米啡條紋磚柱／條紋天花筒燈／管理處及益發大廈平滑光面深啡瓷磚／不鏽鋼信箱陣／寵物診所，已移除獸醫個人姓名）、東匯坊深凹暖光商場入口及圓角天台冠頂、英皇道及祐民街逐戶不規則錯落冷氣／花籠／斜簷篷／晾衫外牆、拼塊風化防水天台連機房護欄與三座白色球頂水箱，以及緊貼用地北緣的英皇道弧形瀝青路面、雙線香港電車鋼軌、西端大眾銀行前灰色混凝土桁架行人天橋及樓梯、西行城巴雙層巴士（`HK_PROPS.bus`）、風化紅褐色香港聯鎖磚行人路（地圖外緣平滑漸隱融入深色底圖）、連貫銀灰轉角及沿祐民街雙側上斜行人欄杆、玻璃巴士候車亭、街燈、不准駛入路牌、橙色廢屑箱、鰂魚涌街西側及祐民街對面共用榕樹與闊葉行道樹（`HK_PROPS.tree`、`HK_PROPS.garden`，全面取代圓球樹）及祐民街（單體檢視平滑上斜坡道）斑馬線與全高石壆交通燈。不重現南側康蕙花園、西側鰂魚涌市政大廈、北側英皇道 1001 號或住戶室內陳設。
 
 ## 證據
 
@@ -39,7 +39,7 @@
 | 建築主體為兩層商業基座（高 7.00 m）托起 17 層住宅（每層 2.90 m，總計 19 層），主天台高 56.30 m、女兒牆頂 57.50 m，西北翼海景樓高出一層至女兒牆 60.40 m，天台機房與圓頂水箱最高 63.26 m | 英皇道東段與東匯坊轉角（2022）、英皇道西段與海景樓立面（2022）、東中庭正北立面與底層店招（2015）、五座連體建築輪廓（OSM way 296725043 等） | 近似，17 層住宅窗數與高寬比吻合 2015／2022 實景疊圖，各層實測淨高無施工圖故為比例推定 |
 | 東中庭寬約 15.3 m、深約 70 m，西側益昌大廈外牆呈黃／桃粉／薄荷綠／米白／粉藍凸窗柱，東側益發大廈呈醒目磚紅／米白／暖杏凸窗柱，北端福昌樓牆面正中呈粉藍配磚紅雙直帶；西庭院海山樓與益昌西牆以風化米白／粉桃／淡藍為主，每戶普遍配波形鐵皮雨篷、鐵窗花籠、冷氣機與晾衫架 | 中庭仰望實景（2024）、海山樓西庭院仰望（2024）、中庭階梯與彩色凸窗立面（2015）、東中庭正北立面與底層店招（2015） | 符合，兩庭均以實體三維外挑凸窗與 631 組 Blender 波形簷篷窗花冷氣組件逐層構成，色彩分帶與仰望視覺吻合實景 |
 | 兩座中庭均設高出南面通道約 1.25 m 的架高方磚混凝土平台，南端設八級帶中分隔牆與彎管不鏽鋼扶手的混凝土階梯，平台中軸排設薄荷綠四坡頂混凝土通風井（貼有紅白「告示／NOTICE」牌），兩側底層商舖上方連排綠／青綠色波浪斜簷篷 | 益昌中庭平台與通風井（2018）、怪獸大廈平台近照（2020）、中庭階梯與彩色凸窗立面（2015） | 符合，以 Blender 塑造階梯扶手（×2）、通風井平台（×5）與波浪斜簷篷（×42），並重現花槽盆栽與紅白告示牌 |
-| 益發大廈東北圓弧轉角為暖米白鋁板基座配立體暗紅「東匯坊 EAST PAVILION」招牌；沿英皇道、祐民街（2024-11 實照）及中庭實設世紀21 高雄行、四季冰室、大家樂、NCB 南洋商業銀行、大眾銀行（香港）、金峰靚靚粥麵、美聯旺舖、豐達西藥房(香港)有限公司、大業特色粉麵茶餐廳（營業中 飯麵）、New Asia Mart、凱運裝修水電工程（米黃底紅字）、Salon、祐民五金漆油、% Arabica、真惠乾洗公司、泰歡迎、慶成建築工程有限公司、美佳洗衣店等實景核實招牌（不捏造不可讀店名），並保留五座樓名牌及貫通地面商場通道（內見平滑光面啡磚、不鏽鋼信箱列、管理處及僅標診所名之鰂魚涌寵物診所） | 英皇道東段與東匯坊轉角（2022）、英皇道西段與海景樓立面（2022）、祐民街街口金峰靚靚粥麵（2024-11）、祐民街高密度街舖與上層外牆（2024-11）、祐民街 New Asia Mart 與凱運裝修（2024-11）、祐民街 Salon 與祐民五金漆油（2024-11）、祐民街大業特色粉麵茶餐廳（2024-11）、海山樓大堂內景（2018）、益發大廈商場通道內景（2018）、五座連體建築輪廓（OSM way 296725043 等） | 符合，全模型每塊招牌皆逐一核對實景照片或 OSM（零虛構商戶、零獸醫個人姓名），七項空間抽查證實兩條地面商場通道與雙中庭完全貫通 |
+| 益發大廈東北圓弧轉角為暖米白鋁板基座配立體暗紅「東匯坊 EAST PAVILION」招牌；沿英皇道、祐民街（2024-11 實照）及中庭實設世紀21 高雄行、四季冰室、大家樂、NCB 南洋商業銀行、大眾銀行（香港）、金峰靚靚粥麵、美聯旺舖、豐達西藥房(香港)有限公司、大業特色粉麵茶餐廳（營業中 飯麵）、New Asia Mart、凱運裝修水電工程（米黃底紅字）、Salon、祐民五金漆油、% Arabica、真惠乾洗公司、泰歡迎、LAUNDRY 等實景核實招牌（不捏造不可讀店名），並保留五座樓名牌及貫通地面商場通道（內見平滑光面啡磚、不鏽鋼信箱列、管理處及僅標診所名之鰂魚涌寵物診所） | 英皇道東段與東匯坊轉角（2022）、英皇道西段與海景樓立面（2022）、祐民街街口金峰靚靚粥麵（2024-11）、祐民街高密度街舖與上層外牆（2024-11）、祐民街 New Asia Mart 與凱運裝修（2024-11）、祐民街 Salon 與祐民五金漆油（2024-11）、祐民街大業特色粉麵茶餐廳（2024-11）、海山樓大堂內景（2018）、益發大廈商場通道內景（2018）、五座連體建築輪廓（OSM way 296725043 等） | 符合，全模型每塊招牌皆逐一核對實景照片或 OSM（零虛構商戶、零獸醫個人姓名），七項空間抽查證實兩條地面商場通道與雙中庭完全貫通 |
 | 天台呈連續 E 形外圍女兒牆包圍拼塊灰／米／鏽／薄荷色防水屋面，分佈多座樓梯與升降機機房，並於益發東北角、福昌樓及海景樓天台各設一座白色球頂圓筒水箱 | 地政總署數碼正射影像 | 符合，外圍女兒牆連貫無內部多餘橫線，三座 Blender 圓頂水箱對位 Z19 正射影像 |
 | 北面緊貼弧形英皇道，設行人路、黑色行人欄杆、巴士候車亭、街燈、雙線香港電車鋼軌及祐民街口斑馬線與交通燈 | 福昌樓英皇道遠景（2018）、英皇道東段與東匯坊轉角（2022）、英皇道西段與海景樓立面（2022）、祐民街與東匯坊近景（2020） | 符合，路面、電車路軌及街道設施緊貼用地邊界且無突兀截斷 |
 
@@ -47,14 +47,14 @@
 
 | 構件 | 形態 | 工法 | 公開參考 | 選擇理由 | 重建腳本 | 實作檔（相對 src） | 工廠 | 視角 | 對照及限制 |
 |---|---|---|---|---|---|---|---|---|---|
-| 住宅凸窗波形鐵皮簷篷、鐵窗花籠、冷氣支架與晾衫架組件 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Monster_Building_courtyard_upward_view_Quarry_Bay_Hong_Kong_2024_dllu.jpg | 怪獸大廈最具辨識度的零散薄波形金屬雨篷、五柱外挑鐵窗花籠、窗台冷氣支架與雙桿晾衫架具複雜立體輪廓與負空間 | studio/tools/monster-bldg/bay_module.py | landmarks/monster-bldg/close/bay-module.js | mbBayCanopy | courtyard | 精簡至 324 面並以不規則節奏掛接 699 實例（含英皇道及祐民街錯落外牆），疊加風化鍍鋅鏽漬著色器，另沿天井內角補 28 道貫穿外露排水立管 |
+| 住宅凸窗波形鐵皮簷篷、鐵窗花籠、冷氣支架與晾衫架組件 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Monster_Building_courtyard_upward_view_Quarry_Bay_Hong_Kong_2024_dllu.jpg | 怪獸大廈最具辨識度的零散薄波形金屬雨篷、五柱外挑鐵窗花籠、窗台冷氣支架與雙桿晾衫架具複雜立體輪廓與負空間 | studio/tools/monster-bldg/bay_module.py | landmarks/monster-bldg/close/bay-module.js | mbBayCanopy | courtyard | 精簡至 324 面並以不規則節奏掛接 673 實例（含英皇道及祐民街錯落外牆），疊加風化鍍鋅鏽漬著色器，另沿天井內角補 28 道貫穿外露排水立管 |
 | 東匯坊弧形轉角 3D 招牌（東匯坊 EAST PAVILION） | graphic | blender | https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part1.jpg | 益發大廈東北圓弧暖米白鋁塑板轉角上的瘦高暗紅啡立體書法字形及緊湊無襯線英文須倒角擠出再精準彎貼於 R=7.42 m 弧面 | studio/tools/monster-bldg/east_pavilion_sign.py | landmarks/monster-bldg/close/east-pavilion-sign.js | mbEastPavilionSign | corner | 重塑 3,252 面瘦高書法「東匯坊」與緊湊無襯線「EAST PAVILION」，底牆改暖米白半光鋁塑板配極細板縫，下方設 2.6 m 深凹暖光商場入口 |
 | 中庭商舖波浪形斜簷篷與深灰鋼管支架 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Yick_Cheong_Building_Podium_201803.jpg | 連貫中庭兩側的斜坡波浪頂蓋、斜撐桁條與細圓鋼柱為平台前景核心構件，並須直接頂接最底層住宅凸窗底緣 | studio/tools/monster-bldg/courtyard_awning.py | landmarks/monster-bldg/close/courtyard-awning.js | mbCourtyardAwning | podium | 移除白色波浪花邊並精簡至 460 面共 46 實例，頂緣對齊 4.95 m 消除 3 米空白灰牆，以線性著色呈現深灰舊漆鋼管與風化半透明藍綠坑紋膠片 |
 | 東中庭架高剝落薄荷綠微斜頂混凝土通風井平台 | sculpt | blender | https://commons.wikimedia.org/wiki/File:%E6%80%AA%E7%8D%B8%E5%A4%A7%E5%BB%88%E5%B9%B3%E5%8F%B0,_2020.08.22.jpg | 標誌性打卡高台於 2020 年呈加大微起脊斜坡混凝土頂蓋、重度剝落薄荷綠批盪、中柱隔開之雙塊平滑舊灰水泥封板及白色方管鐵絲網防攀圍籠 | studio/tools/monster-bldg/podium_vent.py | landmarks/monster-bldg/close/podium-vent.js | mbPodiumVent | podium | 僅設於益昌／益發東中庭共 3 實例（436 面，已刪海山樓錯置井），四面皆為中柱隔開雙塊平滑舊灰水泥板配紙通告與 2.26 m 白框網籠 |
 | 中庭南端入庭舊化混凝土階梯與不鏽鋼管扶手 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Yick_Cheong_Building_and_Yick_Fat_Building._Aug._2015.A.JPG | 八級帶出挑踏沿的舊化污漬混凝土階梯與中央斜脊分隔牆須實體放樣，左右配高金屬度拉絲不鏽鋼直柵欄杆扶手 | studio/tools/monster-bldg/courtyard_stairs.py | landmarks/monster-bldg/close/courtyard-stairs.js | mbCourtyardStairs | stairs | 東、西中庭南口共 2 實例（240 面）配黑灰踩踏舊化著色器，兩側另裝 `hk.satin` 304 不鏽鋼管柵式斜扶手，於 `stairs` 視角完整入鏡 |
 | 天台球頂圓筒水箱與攀爬鋼梯 | sculpt | blender | https://portal.csdi.gov.hk/ | 地政總署正射影像中清晰可見三座帶肋球頂圓筒水箱與法蘭邊圈，曲面結構須以 Blender 旋轉放樣 | studio/tools/monster-bldg/rooftop_dome.py | landmarks/monster-bldg/close/rooftop-dome.js | mbRooftopDome | roofs | 於益發東北角、福昌樓及海景樓天台精準掛接 3 實例，並補東匯坊圓角冠頂、天台升降機機房與女兒牆護欄剪影 |
-| E 形五座連體十九層樓體、連續水平層板與凸窗網格 | measured | parametric | https://www.openstreetmap.org/way/296725043 | 依五條 OSM 多邊形參數化組裝主體、英皇道連續懸挑水平層板、逐戶隨機錯落冷氣／斜簷／花籠／晾衣、中庭 4.95 m 落位十八層凸窗與兩條貫通大堂通道 | - | landmarks/monster-bldg/monster-bldg.js | - | orbit | 壓低住宅反光窗藍天權重呈現深暗多格室內景深，並於 `night` 視角以真實夜空點亮冷暖窗燈；全模型 55.2 萬近景面數 |
-| 實景常設招牌、祐民街 2024 街舖、穿堂大堂室內與行人天橋 | graphic | vector | https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_04.jpg | 依 2024-11 實照逐間建立祐民街全段 8 組實名街舖（金峰靚靚粥麵、美聯旺舖、豐達西藥房、大業茶餐廳、凱運裝修、New Asia Mart、祐民五金漆油、Salon）連路邊木檔口、海山／益發大堂裝修（平磚與去個資診所門）及大眾銀行天橋 | - | landmarks/monster-bldg/close/details.js | - | yauman | 全面清查刪淨所有未證實店名及獸醫姓名，補齊祐民街 5 組街舖檢視鏡頭、平順上斜坡道與高密度街頭雜物 |
+| E 形五座連體十九層樓體、連續水平層板與凸窗網格 | measured | parametric | https://www.openstreetmap.org/way/296725043 | 依五條 OSM 多邊形參數化組裝主體、英皇道連續懸挑水平層板、逐戶隨機錯落冷氣／斜簷／花籠／晾衣、中庭 4.95 m 落位十八層凸窗、祐民街物理開鑿 1.65 m 地舖凹槽與兩條貫通大堂通道 | - | landmarks/monster-bldg/monster-bldg.js | - | orbit | 壓低住宅反光窗藍天權重呈現深暗多格室內景深，並於 `night` 視角以真實夜空點亮冷暖窗燈；全模型 59.4 萬近景面數，地圖外緣路面與紅磚行人路平滑漸隱 |
+| 實景常設招牌、祐民街 2024 街舖、穿堂大堂室內與行人天橋 | graphic | vector | https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_04.jpg | 依 2024-11 實照逐間建立祐民街全段 8 組實名 3D 內凹景深街舖（金峰靚靚粥麵＋密集五組鍍鋅風管陣、美聯旺舖、豐達西藥房＋開放絲架、大業茶餐廳＋3D 堂食室、路邊木檔口、凱運潔具座廁展廳、New Asia Mart＋紅膠籃架、祐民五金鏽漬捲閘＋實體小門、Salon＋暖光美髮陳列櫃與椅子）、海山／益發大堂裝修及大眾銀行天橋 | - | landmarks/monster-bldg/close/details.js | - | yauman | 全面清查刪淨所有未證實店名及獸醫姓名，全部地舖具真實室內縱深、立體招牌盒支架、門檻梯級與防滑地墊，徹底消除平面貼圖與純色方塊 |
 | 三區校準舊油漆混凝土灰泥、24 厘米中庭細磚與夜景窗燈 | surface | material | https://commons.wikimedia.org/wiki/File:Montane_Mansion_(Hong_Kong)_Pixel_2_Nightsight_-_Flickr_-_Studio_Incendo.jpg | 以細顆粒舊油漆混凝土灰泥貼圖配三向雨漬剝落著色器，嚴格區分英皇道粉白、益昌褪色暗紅／芥黃與海山樓暖米灰，平塗大面僅 0.1% | - | landmarks/monster-bldg/monster-bldg.js | - | night | 全面撤換方格瓷磚紋，平塗大面維持 0.1%，外牆雨漬、窗框景深與夜間冷暖窗燈全面貼近 2018–2024 實景 |
 
 ## 對照記錄
@@ -68,16 +68,16 @@
 
 ## 交付複核
 
-模型版本 2562080b0020090faaa8
+模型版本 1c62ac8897315904da8c
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
-| 體量與比例 | orbit | 五座連體建築輪廓（OSM way 296725043 等） | 核對五座連體 E 形平面、中庭帳篷直頂最底層凸窗（無 3 米空白夾層）、英皇道連續懸挑水平層板及海景樓高一層退台 | 近似 | 輪廓、18 層中庭壓迫比例及英皇道水平條帶吻合 2022–2024 實景，各層實測淨高無施工圖故為比例推定 |
-| 入口與動線 | podium | 怪獸大廈平台近照（2020） | 核對南端階梯與不鏽鋼扶手、24 厘米細格污舊水泥磚平台、2020 白框防攀網籠通風井（僅東庭）、無裁切 % Arabica、不對稱熱帶棕櫚瓦盆及兩條帶室內裝修穿堂大堂（益發平磚去個資診所） | 符合 | 刪除西庭錯置通風井與對稱球樹，益發大堂牆磚壓平為光面陶瓷磚且診所門僅留診所名稱與營業時間，七條空間抽查全數貫通 |
-| 專屬構件 | courtyard | 中庭仰望實景（2024） | 核對東中庭及英皇道／祐民街外牆 699 組不規則風化 Blender 波形簷篷窗花冷氣支架組件、瘦高 3D「東匯坊」、46 組無花邊斜簷篷、3 座 2020 通風井、2 組階梯與 3 座球頂水箱 | 符合 | 六支 Blender 5.2.6 腳本重建字節一致並雙近景掛接 754 實例，近景總面數 55.2 萬（低於 60 萬預算）且英皇道外牆打破逐層整齊重複 |
+| 體量與比例 | orbit | 五座連體建築輪廓（OSM way 296725043 等） | 核對五座連體 E 形平面、中庭帳篷直頂最底層凸窗（無 3 米空白夾層）、英皇道連續懸挑水平層板、祐民街物理開鑿 1.65 m 地舖凹槽及海景樓高一層退台 | 近似 | 輪廓、18 層中庭壓迫比例及英皇道水平條帶吻合 2022–2024 實景，各層實測淨高無施工圖故為比例推定 |
+| 入口與動線 | podium | 怪獸大廈平台近照（2020） | 核對南端階梯與不鏽鋼扶手、24 厘米細格污舊水泥磚平台、2020 白框防攀網籠通風井（僅東庭）、無裁切 % Arabica、不對稱熱帶棕櫚瓦盆、祐民街各舖門檻梯級地墊與實體捲閘小門及兩條貫通穿堂大堂 | 符合 | 刪除西庭錯置通風井與對稱球樹，全部祐民街開門地舖均設實體梯級、防滑地墊與 1.55 m 內凹室內空間，七條空間抽查全數貫通 |
+| 專屬構件 | courtyard | 中庭仰望實景（2024） | 核對東中庭及英皇道／祐民街外牆 673 組不規則風化 Blender 波形簷篷窗花冷氣支架組件、瘦高 3D「東匯坊」、46 組無花邊斜簷篷、3 座 2020 通風井、2 組階梯與 3 座球頂水箱 | 符合 | 六支 Blender 5.2.6 腳本重建字節一致並雙近景掛接 728 實例，近景總面數 59.4 萬（低於 60 萬預算）且英皇道外牆打破逐層整齊重複 |
 | 側背與屋頂 | roofs | 地政總署數碼正射影像 | 核對 E 形連續女兒牆、東匯坊轉角圓角冠頂、天台升降機機房與三座球頂水箱，以及海山樓西側／南端基座捲閘、地腳線、立管與電錶箱 | 近似 | 補齊東匯坊轉角冠頂、天台機房護欄及西／南側基座立管電箱細節，部分天台次要雜物與低層後巷為估計 |
-| 材質與街區 | yauman | 祐民街高密度街舖與上層外牆（2024-11） | 核對三區舊油漆混凝土灰泥、2024-11 祐民街全段 8 組核實店舖與街頭雜物（金峰靚靚粥麵、美聯旺舖、豐達西藥房、大業茶餐廳、綠帆布木檔口、凱運紅字燈箱、New Asia Mart、祐民五金漆油、Salon）、英皇道錯落冷氣花籠晾衣與大眾銀行前天橋 | 符合 | 全面清查刪除全模型所有無實景佐證之捏造店名，平塗大面維持 0.2%、小而密部件 0.0%，單體祐民街改為單片平順上斜坡道 |
-| 地圖近景 | map-close | 中庭階梯與彩色凸窗立面（2015） | 對看 map-close 與 viewer 的雙中庭階梯、東庭 2020 白籠通風井、開放無井海山樓西庭、祐民街高密度店舖與巴士街樹，並核對正常地圖對位 | 符合 | 地圖近景與單體同為 55.2 萬面（低於 60 萬預算）與 754 件 Blender 實例，`terrain` 為 0/0，底圖零偏移 |
+| 材質與街區 | yauman | 祐民街高密度街舖與上層外牆（2024-11） | 核對三區舊油漆混凝土灰泥、風化紅褐色香港聯鎖磚行人路、祐民街對面綠樹行道與護欄、金峰靚靚粥麵上方五組密集鍍鋅抽油煙風管與斑駁一樓外牆，以及全段 8 組 3D 內凹核實街舖與立體招牌盒 | 符合 | 徹底消除平面貼圖、潔白風管背板、冷灰方磚、重複藍格架與純色方塊，平塗大面維持 0.2%、小而密部件 0.0% |
+| 地圖近景 | map-close | 中庭階梯與彩色凸窗立面（2015） | 對看 map-close 與 viewer 的雙中庭階梯、東庭 2020 白籠通風井、開放無井海山樓西庭、紅磚行人路與外緣漸隱融合至深色底圖，以及全面改用官方 `HK_PROPS.tree` 取代圓球樹 | 符合 | 地圖近景 59.4 萬面（低於 60 萬預算）與 728 件 Blender 實例，全面撤除圓球樹且外圍路面無硬切矩形邊，`terrain` 為 0/0，底圖零偏移 |
 
 ## 差異清單
 
@@ -96,23 +96,25 @@
 | 3 | Independent Photo-Match Reviewer (research subagent) | 86933b514487e9a36fbe | 街上 8、近牆 8、登記視角 4 |
 | 4 | Independent Photo-Match Reviewer (research subagent) | cb6eda7aa408e9f44a06 | 街上 8、近牆 8、登記視角 6 |
 | 5 | Independent Photo-Match Reviewer (research subagent) | 2562080b0020090faaa8 | 街上 8、近牆 8、登記視角 5 |
+| 6 | Independent Photo-Match Reviewer (research subagent) | 99e4b693f1076983a121 | 街上 8、近牆 8 |
+| 7 | Independent Photo-Match Reviewer (research subagent) | 1c62ac8897315904da8c | 街上 8、近牆 8 |
 
 ### 逐項結論
 
 | 標準 | 結論 | 依據 |
 |---|---|---|
-| 地圖遠看 | 合格 | [2022-07-10](https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part2.jpg) 遠看達標且第五輪無退步，維持第三輪合格結論。（沿用第 3 輪） |
-| 街上看 | 合格 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) 第五輪徹底修妥第四輪三處街景瑕疵：22照 Salon 上方 3 部及 19照金峰靚靚粥麵上方 1 部（與美聯旺舖上方）分體冷氣室外機已全部轉正平行貼牆；21照「凱運 裝修／水電 工程」還原雙層主標題且左上生鏽圓抽氣扇移至「室內 設計」上方留白不再遮字；20照木售貨亭旁改疊放透孔膠箱、21照 New Asia Mart 左外改三層鐵架紅膠籃；eye-street-r5 全 8 方向與 19–23 照皆銜接自然無穿插退步。 |
-| 走近看 | 合格 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) 對照 19–23 照與 eye-near-r5 全 8 方向，近看全面過關：21照 New Asia Mart 左外純灰方塊已改為開放三層鐵架疊放紅膠籃與貨品，店內及 20／23照與 93° 豐達西藥房已全面替換為柔和真實貨架（徹底消除卡通鮮艷彩虹條）；21照凱運窗內補上深色五金架與白磁磚潔具展區；20照木售貨亭旁改多孔灰藍疊箱；22照 Salon 洗衣機改圓形玻璃滾筒門配操作面板；19／22照分體冷氣皆正面貼牆具圓風扇格柵細節，全 8 方向無退步。 |
-| 體量與比例 | 合格 | [2022-07-10](https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part1.jpg) 體量與比例達標且第五輪無退步，維持第三輪合格結論。（沿用第 3 輪） |
-| 金屬 | 合格 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_12.jpg) 第五輪已徹底修正分體冷氣轉向錯誤：22照 Salon 上方 3 部（大小遞變貼合實照）及 19照金峰靚靚粥麵上方 1 部白色分體冷氣室外機皆寬面平行貼牆安裝於金屬 L 形托架上，圓形風扇保護網正面向街；結合 19照大型金屬抽油煙風管、20照高空鐵管架、21照生鏽圓抽氣扇與三層鐵架、22照外露生鏽捲閘軸與穿孔帶小門捲閘，及 eye-near-r5 捲閘槽軌，金屬構件全面合格。 |
-| 玻璃 | 合格 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Yick_Fat_Building_Lobby_2018.jpg) 玻璃表現達標且第五輪 19–23 照與 eye-near-r5 地舖櫥窗均維持良好無退步。（沿用第 4 輪） |
-| 石材磚瓦 | 合格 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Yick_Fat_Building_Lobby_2018.jpg) 石材磚瓦與灰泥表現達標且第五輪無退步。（沿用第 4 輪） |
-| 標誌構件 | 合格 | [2020-04-25](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E8%8B%B1%E7%9A%87%E9%81%93_King%27s_Road_building_facades_16pm_April_2020_SSG_24.jpg) 標誌構件達標且第五輪 19／21／22／23 照祐民街店招（含修正後的凱運裝修水電工程燈箱）均準確無退步。（沿用第 4 輪） |
-| 入口與地面層 | 合格 | [2020-04-25](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E8%8B%B1%E7%9A%87%E9%81%93_King%27s_Road_building_facades_16pm_April_2020_SSG_24.jpg) 入口與地面層達標且第五輪 eye-street-r5 與 eye-near-r5 各主要入口均保持清晰無退步。（沿用第 4 輪） |
-| 室內 | 合格 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Yick_Fat_Building_Lobby_2018.jpg) 室內表現達標，且第五輪 21照 New Asia Mart、凱運潔具展廳及 20／23照豐達西藥房店內陳設更趨自然真實，無退步。（沿用第 4 輪） |
-| 綠植 | 合格 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Yick_Cheong_Building_Podium_201803.jpg) 綠植達標且第五輪 eye-street-r5（138°）確認無退步，維持第三輪合格結論。（沿用第 3 輪） |
-| 周邊 | 合格 | [2022-07-10](https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part2.jpg) 周邊設施達標且第五輪 20照木售貨亭旁膠箱更趨真實、318° 行人天橋與雙線電車路軌無退步，維持第三輪合格結論。（沿用第 3 輪） |
+| 地圖遠看 | 合格 | [2022-07-10](https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part2.jpg) 經 map.png、viewer.png 與 sheet.png 複核，第七輪無任何幾何或遠景退步。（沿用第 6 輪） |
+| 街上看 | 合格 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_04.jpg) 經 03、07、20 及 eye-street-r7 全 8 方向核實：03 照平台左側未驗證招牌「慶成建築工程有限公司」已清空為素色底板，07 照遠景燈箱已移除「美佳洗衣店」僅保留已驗證「LAUNDRY」，20 照美聯旺舖已去除「旺舖招租」，3° 與街面巴士車身亦無四條通用廣告標語；街景與招牌全部維持高還原度且零退步。 |
+| 走近看 | 合格 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Yick_Cheong_Building_Podium_201803.jpg) 經 eye-near-r7 全 8 方向及 03、08、20 照近景核實：移除 8 組未驗證字串後門楣、診所玻璃門與地舖近景自然乾淨，紅褐色工字路磚、3D 內凹室內與門柱捲閘肌理皆零退步。 |
+| 體量與比例 | 合格 | [2022-07-10](https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part1.jpg) 經 sheet.png 與 viewer.png 確認第七輪零幾何變動，體量與比例維持合格。（沿用第 6 輪） |
+| 金屬 | 合格 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_03.jpg) 經 08、20 與 eye-near-r7 確認不鏽鋼信箱、捲閘槽軌、鐵管架與護欄等金屬構件零退步。（沿用第 6 輪） |
+| 玻璃 | 合格 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Yick_Fat_Building_Lobby_2018.jpg) 經 08_yick_fat_lobby_2018-r7.jpg 與 eye-near-r7 核實：寵物診所霧白玻璃門已徹底清除「應診時間 Consultation Hours」，僅保留已驗證之「鰂魚涌寵物診所／QUARRY BAY VETERINARY CLINIC」與藍色腳印圖示，版面乾淨自然，其餘櫥窗玻璃無退步。 |
+| 石材磚瓦 | 合格 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_04.jpg) 經 03、08、20 與 eye-near-r7 確認平台剝落薄荷綠通風井、舊化地磚、益發平光啡磚與紅褐色行人路磚皆零退步。（沿用第 6 輪） |
+| 標誌構件 | 合格 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Yick_Cheong_Building_Podium_201803.jpg) 經 03、07、08、20 與 eye-street-r7 複核：8 組未驗證店招與廣告字串均已乾淨移除，保留之所有地標與店舖招牌皆具實照或官方依據，無錯漏或穿切。 |
+| 入口與地面層 | 合格 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Montane_Mansion_Lobby_2018.jpg) 經 07、08、20 及 eye-street-r7／eye-near-r7 複核：海山樓與益發穿堂入口、英皇道大堂／大眾銀行入口及祐民街各舖門檻地墊均清晰可步入且零退步。 |
+| 室內 | 合格 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Yick_Fat_Building_Lobby_2018.jpg) 經 07、08 及 eye-near-r7 核實：益發大堂診所玻璃門移除「應診時間 Consultation Hours」後更簡潔貼近原照，海山樓大堂與祐民街 3D 內凹商舖室內均無退步。 |
+| 綠植 | 合格 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_04.jpg) 經 20、map.png、viewer.png 與 sheet.png 確認祐民街對面行道樹與全模型共用樹零退步。（沿用第 6 輪） |
+| 周邊 | 合格 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_04.jpg) 經 20、map.png、sheet.png 與 eye-street-r7（318°）確認行人天橋、電車路軌、對面護欄行道樹與地圖邊緣漸隱皆零退步。（沿用第 6 輪） |
 
 ### 差異
 
@@ -141,6 +143,79 @@
 | 益發大廈走廊啡色光面瓷磚壓平及寵物診所移除獸醫個人姓名 | 室內 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Yick_Fat_Building_Lobby_2018.jpg) | 08 照益發大廈走廊牆身為平滑、清晰映出天花光管倒影的深啡色光面長方陶瓷磚（並無鼓包軟墊立體感），且基於隱私規範寵物診所門面不應標示獸醫個人姓名與學歷。 | 第四輪經 08_yick_fat_lobby_2018-r4.jpg 與 view-lobby-yickfat.png 確認：走廊兩側深啡色長方陶瓷磚已徹底壓平且具清晰平滑的天花光管反光（鼓包軟墊感完全消除）；右側寵物診所玻璃門已完全刪除獸醫個人姓名與學歷，僅保留「鰂魚涌寵物診所 / QUARRY BAY VETERINARY CLINIC」、藍色腳印圖示及「應診時間 Consultation Hours 10:00 AM - 7:30 PM」。 | 一般 | 移除益發大廈牆磚之 bumpMap 與磚內漸層，改為平直均勻的深啡色光面長方陶瓷磚並保留細直灰縫與清晰光管高光倒影；寵物診所玻璃門徹底刪除獸醫個人姓名與學歷，僅保留「鰂魚涌寵物診所 / QUARRY BAY VETERINARY CLINIC」、動物圖示與一般應診時間。 | 3→4 | 複核者確認已修正 |
 | 祐民街地面／1樓分體冷氣室外機旋轉90度側擺 | 金屬 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_12.jpg) | 22照 Salon 上方 3 部白色分體冷氣室外機及 19照金峰靚靚粥麵上方 1 部室外機皆寬面平行貼牆安裝，大面積圓形風扇保護網正面向外朝向街心，厚度僅約 0.35 米。 | 第五輪經 22_yauman_2024_12-r5.jpg、19_yauman_2024_03-r5.jpg 與 20_yauman_2024_04-r5.jpg 確認：Salon 上方 3 部（左中大、右略小）、金峰靚靚粥麵上方 1 部及美聯旺舖上方分體冷氣室外機均已繞垂直軸轉正 90°，寬面平行貼牆並穩坐於金屬 L 形托架上，圓形風扇格柵正面朝向祐民街，與 2024-11 實照一致。 | 一般 | 將祐民街（+X 側面）地面至 1 樓這 6 部新裝分體冷氣室外機繞 Y 軸旋轉 90°（或對調寬深方向），使其寬面平行牆身、正面圓形風扇格柵朝向祐民街並穩坐於 L 形金屬托架上。 | 4→5 | 複核者確認已修正 |
 | 凱運裝修水電工程圓抽氣扇遮擋文字及主標題遺漏「水電」 | 街上看 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) | 21照凱運暖米黃紅字燈箱主標題醒目排列「凱運 裝修／水電 工程」，左上生鏽圓抽氣扇位於「室內 設計」上方留白處，並未遮住紅字；店內為明亮磁磚潔具展廳（見白色座廁與五金貨架）。 | 第五輪經 21_yauman_2024_11-r5.jpg 與 eye-street-r5（93°）確認：凱運暖米黃紅字燈箱主標題已還原「凱運 裝修／水電 工程」雙層排列，左上生鏽圓抽氣扇上移至「室內 設計」上方留白區，所有紅字清晰無遮擋，店內亦已補上五金架與淺白磁磚潔具展廳層次。 | 輕微 | 將凱運燈箱文字略向右／下微調並把圓抽氣扇略向上移以免遮擋「室內 設計」，主標題還原「凱運 裝修／水電 工程」雙層排列；同時改善店內貼圖補上淺白磁磚、座廁潔具與五金陳列層次，並將 New Asia Mart 左外純灰方塊改為多層鐵架紅膠籃、木售貨亭旁亮藍方塊改為有紋理雜物膠箱、Salon 洗衣機改圓形玻璃門，以及替換 New Asia Mart 與豐達西藥房店內卡通彩虹條紋貼圖。 | 4→5 | 複核者確認已修正 |
+| 祐民街地舖 3D 內凹景深室內、捲閘鏽跡與實體小門、立體招牌框、門檻梯級地墊及貨架雜物重構 | 走近看 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_12.jpg) | 2024-11 祐民街實照（22、21、20、23、19照）顯示沿街商舖具真實內凹三維景深與室內燈光陳設（Salon 美髮椅鏡牆與暖光櫃、凱運潔具座廁與五金架、New Asia Mart 綠木格框、大業茶餐廳圓枱膠櫈、豐達藥房與金峰粥麵堂食空間）、厚身立體招牌盒與鐵支架、門口梯級與深色／粉心防滑地墊，祐民五金漆油暗灰捲閘具明顯鏽漬並設實體鐵框鉸鏈小門，街外無重複淺藍方格架或純色方塊。 | 第六輪已在祐民街東立面地舖牆身物理鑿開 1.65 米深室內凹槽，為全部六間開門地舖建立 1.55 米深三維室內空間（發光光管／吊燈天花、立體桌椅／美髮椅鏡牆／瓷質座廁與木櫃貨架），全部店招改厚身 0.26–0.32 米鋁邊立體盒加防雨頂簷與斜撐支架，每舖入口加實體不鏽鋼邊梯級、拼磚地台及深色／粉心防滑地墊；祐民五金漆油捲閘加強鏽漬舊化並加上實體角鐵框、雙鉸鏈與掛鎖小門；徹底移除所有重複淺藍格架及純色方塊，改以開放金屬絲架、鏤空紅膠籃與瓦楞紙箱等寫實三維擺設替代。 | 嚴重 | 為祐民街全部開門地舖物理開鑿內凹三維室內空間與燈光陳設、將所有門楣改為帶側邊與鐵支架的立體招牌盒、補齊每舖入口梯級與地墊、於祐民五金漆油鏽漬捲閘加裝實體框架鉸鏈小門，並以多樣化三維貨架、鏤空紅膠籃與紙箱取代全部重複淺藍方格架及純色方塊。 | 5→6 | 複核者確認已修正 |
+| 金峰靚靚粥麵上方密集鍍鋅鐵皮抽油煙風管陣、冷氣群與斑駁混凝土外牆 | 金屬 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_03.jpg) | 19照（2024-11）顯示金峰靚靚粥麵上方並無潔白鋁板背牆，而是由五組緊密並排、帶法蘭油污鏽漬的舊鍍鋅鐵皮抽油煙風管與三台冷氣室外機、喉管射燈密集覆蓋整面斑駁水漬混凝土與殘舊粉紅批盪一樓外牆。 | 第六輪已將東匯坊白色鋁塑板帶收止於轉角 Z=-23.35，徹底移除金峰靚靚粥麵後方的潔白背板；改以斑駁舊化灰泥外牆配殘舊暗粉批盪與一樓多格舊鋁窗作底，並架設五組緊密並排的舊化鍍鋅鐵皮法蘭抽油煙罩／風管（含鐵絲網進風口、粉紅側板、熏黑下集風箱、金屬喉管及投射燈）與三台密集排列的分體冷氣室外機。 | 嚴重 | 截斷並移除金峰靚靚粥麵後方的潔白鋁塑板背牆，還原斑駁水漬混凝土一樓外牆，並在招牌上方滿排密集相鄰的舊化鍍鋅鐵皮抽油煙風管組、冷氣機群與喉管支架。 | 5→6 | 複核者確認已修正 |
+| 祐民街及英皇道行人路改為風化紅褐色香港聯鎖地磚 | 石材磚瓦 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_04.jpg) | 20照（2024-11）顯示祐民街行人路實為紅褐色香港聯鎖水泥路磚，磚縫深暗並帶明顯街面污漬、油印、渠口潮濕暗痕與局部舊水泥修補塊，而非淺灰藍色方格磚。 | 第六輪已將全線行人路著色器由冷灰藍方磚改為風化紅褐色香港聯鎖路磚（0.21×0.105 米工字鋪砌），並疊加深暗磚縫、油污黑點、路邊潮濕暗帶與局部水泥修補斑塊。 | 一般 | 將行人路材質由冷灰藍方格磚徹底改換為帶深灰縫、油漬污痕與修補塊的風化紅褐色香港聯鎖水泥磚。 | 5→6 | 複核者確認已修正 |
+| 街道對面補種行道樹、路面邊緣漸層融入深色底圖及全面以共用樹取代地圖圓球樹 | 周邊 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_04.jpg) | 20照顯示祐民街對面行人路立有連排綠樹與行人護欄圍合街景；地圖模型邊界路面應自然淡出融入深色地圖底面而非硬邊矩形截斷，且地圖遠近景街樹應使用標準香港共用榕樹／闊葉街樹而非幾何圓球樹。 | 第六輪已徹底移除全部 HK_PROPS.topiary 圓球樹，改為掛載官方 HK_PROPS.tree（鰂魚涌街西側兩棵與祐民街東側對面一棵，涵蓋地圖遠景與近景）並沿祐民街東側新增對面紅磚行人路、行人護欄與五棵 HK_PROPS.garden 闊葉行道樹；同時參照中環碼頭做法將地圖路面與行人路改為貼地平面並於外緣向深色地圖底面平滑透明漸隱，徹底消除硬切矩形邊界。 | 一般 | 全數以官方 HK_PROPS.tree 取代地圖及近景所有圓球樹，在祐民街對面增設紅磚行人路、護欄與行道樹（HK_PROPS.tree／HK_PROPS.garden），並為外圍瀝青路面與行人路加上外緣漸隱融合至深色底圖。 | 5→6 | 複核者確認已修正 |
+
+### 招牌和文字
+
+| 模型上的文字 | 結論 | 依據 |
+|---|---|---|
+| 中環（港澳碼頭） | 另有來源 | https://zh.wikipedia.org/wiki/%E5%9F%8E%E5%B7%B42%E7%B7%9A — 城巴 2 號線沿鰂魚涌英皇道（怪獸大廈／海景樓門前）往「中環（港澳碼頭）」之官方路線目的地（refs 實照中巴士目的地牌未可辨認）。 |
+| CENTRAL | 另有來源 | https://en.wikipedia.org/wiki/Citybus_Route_2 — 城巴 2 號線沿鰂魚涌英皇道往中環（Central）之官方英文路線目的地（refs 實照中巴士目的地牌未可辨認）。 |
+| 鰂魚涌寵物診所 | 照片讀得到 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Yick_Fat_Building_Lobby_2018.jpg) |
+| QUARRY BAY | 照片讀得到 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Yick_Fat_Building_Lobby_2018.jpg) |
+| VETERINARY CLINIC | 照片讀得到 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Yick_Fat_Building_Lobby_2018.jpg) |
+| 歡迎光臨 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_03.jpg) |
+| 秘製蒜香雞扒飯 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_20.jpg) |
+| 鋁窗維修 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| 泰歡迎 | 照片讀得到 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Yick_Cheong_Building_Podium_201803.jpg) |
+| THAI WELCOME | 照片讀得到 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Yick_Cheong_Building_Podium_201803.jpg) |
+| % ΔRΔBICΔ | 另有來源 | https://arabicacoffee.hk/ — % Arabica 香港官方網站列明「% Arabica Hong Kong Monster Mansion」門市位於鰂魚涌英皇道 1048–1056 號益發大廈地下 3 號舖（refs 中 03 照拍於開店前）。 |
+| 真惠乾洗公司 | 另有來源 | https://hk.geoview.info/ — 15_yc_yf_2015_C.jpg 右下綠白吊牌可辨「真惠」及「全新環保…」字樣，公開地標資料庫載明英皇道 1048 號地下店名為「真惠乾洗公司」。 |
+| 真惠乾洗 | 另有來源 | https://hk.geoview.info/ — 15_yc_yf_2015_C.jpg 右下招牌可辨「真惠」二字，為英皇道 1048 號地下「真惠乾洗公司」之簡稱。 |
+| LAUNDRY | 照片讀得到 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Montane_Mansion_Lobby_2018.jpg) |
+| QUARRY BAY VETERINARY CLINIC | 照片讀得到 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Yick_Fat_Building_Lobby_2018.jpg) |
+| 海山樓海景樓 | 照片讀得到 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Montane_Mansion_Lobby_2018.jpg) |
+| 業主立案法團管理處 | 照片讀得到 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Montane_Mansion_Lobby_2018.jpg) |
+| 東匯坊 | 照片讀得到 | [2020-04-25](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E8%8B%B1%E7%9A%87%E9%81%93_King%27s_Road_building_facades_16pm_April_2020_SSG_24.jpg) |
+| 世紀21 高雄行 | 照片讀得到 | [2022-07-10](https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part1.jpg) |
+| 四季冰室 | 照片讀得到 | [2022-07-10](https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part1.jpg) |
+| 益發大廈 1048–1056 | 另有來源 | https://zh.wikipedia.org/wiki/%E6%80%AA%E7%8D%B8%E5%A4%A7%E5%BB%88 — 益發大廈官方中文名稱與英皇道 1048–1056 號門牌（亦見於香港上訴審裁小組 atb.gov.hk 及 % Arabica 官方地址；08 照牆上通告可見「益發大廈」）。 |
+| YICK FAT BUILDING | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| 大家樂 Café de Coral | 照片讀得到 | [2022-07-10](https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part1.jpg) |
+| 益昌大廈 1046 | 另有來源 | https://zh.wikipedia.org/wiki/%E6%80%AA%E7%8D%B8%E5%A4%A7%E5%BB%88 — 益昌大廈官方中文名稱及鰂魚涌英皇道 1046 號官方門牌。 |
+| YICK CHEONG BUILDING | 另有來源 | https://en.wikipedia.org/wiki/Monster_Building_(Hong_Kong) — 益昌大廈官方英文大廈名稱（Yick Cheong Building）。 |
+| 福昌樓 1032–1044 | 另有來源 | https://www.midland.com.hk/ — 福昌樓官方中文名稱及鰂魚涌英皇道 1032–1044 號門牌（亦見香港維基「怪獸大廈」及美聯物業屋苑資料庫）。 |
+| FOOK CHEONG BUILDING | 另有來源 | https://en.wikipedia.org/wiki/Monster_Building_(Hong_Kong) — 福昌樓官方英文大廈名稱（Fook Cheong Building）。 |
+| 海山樓 · 海景樓 | 照片讀得到 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Montane_Mansion_Lobby_2018.jpg) |
+| MONTANE · OCEANIC | 另有來源 | https://en.wikipedia.org/wiki/Monster_Building_(Hong_Kong) — 海山樓（Montane Mansion）與海景樓（Oceanic Mansion）官方英文大廈名稱簡稱。 |
+| NCB 南洋商業銀行 | 照片讀得到 | [2022-07-10](https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part2.jpg) |
+| NCB南洋商業銀行 | 照片讀得到 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Fook_Cheong_Building_201803.jpg) |
+| 大眾銀行 (香港) | 照片讀得到 | [2022-07-10](https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part2.jpg) |
+| PUBLIC BANK (HONG KONG) | 照片讀得到 | [2022-07-10](https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part2.jpg) |
+| 金峰靚靚粥麵 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_03.jpg) |
+| 生滾靚粥 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_03.jpg) |
+| 銀杏白粥 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_03.jpg) |
+| 美聯旺舖 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_04.jpg) |
+| 豐達西藥房(香港)有限公司 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_04.jpg) |
+| FUNG TAT DISPENSARY (H.K.) CO., LTD. | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_04.jpg) |
+| 大業特色粉麵茶餐廳 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_20.jpg) |
+| 祐民街8號地舖 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_20.jpg) |
+| 營業中 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_20.jpg) |
+| 飯麵 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_20.jpg) |
+| 室內 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| 油漆 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| 設計 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| 做木 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| 潔具 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| 泥水 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| 通渠 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| 椆牆 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| 電燈 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| 冷氣 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| 水喉 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| 雪櫃 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| 裝修水電 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| 政府註冊 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| 承辦商 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| 水電工程 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| New Asia Mart | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| stock up your pantry with us | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| NEW ASIA MART | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
+| 祐民五金漆油 | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_12.jpg) |
+| Salon | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_12.jpg) |
 
 ## 空間抽查
 
@@ -156,10 +231,10 @@
 
 ## 現況
 
-- 已核對方向與部位：五座連體 E 形平面（海景樓、海山樓、福昌樓、益昌大廈、益發大廈）、三區校準舊油漆混凝土灰泥外牆、中庭 4.95 m 緊貼帳篷落位之十八層彩色／暖米灰凸窗、英皇道連續懸挑水平層板與逐戶錯落不規則冷氣／花籠／多色斜簷篷／晾曬衣物、深暗多格鋁窗與夜間萬家燈火、24 厘米細格污舊水泥磚平台與八級入庭階梯不鏽鋼扶手、東庭三座 2020 白框防攀網籠剝落通風井（西庭無井）、無裁切 % Arabica 與全線寫實商舖室內、海山樓與益發貫通穿堂大堂（益發改平直光面啡磚並刪淨獸醫姓名）、東匯坊暖米白細縫鋁板與瘦高 3D 招牌及深凹入口、西端大眾銀行前混凝土行人天橋、雙線電車軌、依 2024 年 11 月五幅實景照還原之祐民街高密度街舖（金峰靚靚粥麵＋抽油煙風管、美聯旺舖、豐達西藥房＋貨架、大業特色粉麵茶餐廳＋「營業中 飯麵」＋膠簾紅櫈、路邊綠帆布木檔口、凱運裝修水電工程米黃紅字燈箱＋生鏽圓抽氣扇、New Asia Mart、祐民五金漆油＋外露捲閘軸與小門鐵閘、Salon＋燈柱＋三台冷氣）連單體平滑上斜坡道與連貫上斜欄杆、不對稱熱帶高株盆栽、轉角圓角冠頂連天台機房與三座球頂水箱。
+- 已核對方向與部位：五座連體 E 形平面（海景樓、海山樓、福昌樓、益昌大廈、益發大廈）、三區校準舊油漆混凝土灰泥外牆、中庭 4.95 m 緊貼帳篷落位之十八層彩色／暖米灰凸窗、英皇道連續懸挑水平層板與逐戶錯落不規則冷氣／花籠／多色斜簷篷／晾曬衣物、深暗多格鋁窗與夜間萬家燈火、24 厘米細格污舊水泥磚平台與八級入庭階梯不鏽鋼扶手、東庭三座 2020 白框防攀網籠剝落通風井（西庭無井）、無裁切 % Arabica 與全線寫實商舖室內、海山樓與益發貫通穿堂大堂（益發改平直光面啡磚並刪淨獸醫姓名）、東匯坊暖米白細縫鋁板與瘦高 3D 招牌及深凹入口、西端大眾銀行前混凝土行人天橋、雙線電車軌、風化紅褐色香港聯鎖磚行人路（地圖外緣平滑透明漸隱融入深色底圖）、依 2024 年 11 月五幅實景照升級之祐民街全段 3D 內凹景深地舖（金峰靚靚粥麵＋五組密集鍍鋅抽油煙風管陣與斑駁一樓外牆、美聯旺舖、豐達西藥房＋開放絲架印刷紙盒、大業特色粉麵茶餐廳＋3D 堂食室與膠簾紅櫈、路邊綠帆布木檔口、凱運裝修水電工程＋3D 座廁與木框潔具櫃、New Asia Mart＋3D 木框與鏤空紅膠籃架、祐民五金漆油＋鏽漬捲閘與實體角鐵鉸鏈掛鎖小門、Salon＋暖光開放陳列櫃／美髮椅鏡牆／黃磚地台與粉心地墊）連全部立體招牌盒、門檻梯級與地墊、祐民街對面紅磚行人路護欄與共用街樹（`HK_PROPS.tree` + `HK_PROPS.garden`，全面撤除地圖及近景圓球樹）、不對稱熱帶高株盆栽、轉角圓角冠頂連天台機房與三座球頂水箱。
 - 仍為估計或未核實之處：未取得屋宇署竣工施工圖，各層確切淨高、海山樓西側面向鰂魚涌街的低層細節及部分天台次要雜物由多角度照片與正射影像反推推定；個別住宅窗口冷氣機、窗簾與晾衫位置採代表性取樣；凡參考照無法辨讀字樣之地舖一律留空純色門楣或純櫥窗／捲閘，不作任何字面捏造。
-- Blender 混合重建：使用 Blender 5.2.6 LTS 執行 `npm run hybrid -- monster-bldg --rebuild`，六支腳本（`bay_module.py`、`east_pavilion_sign.py`、`courtyard_awning.py`、`podium_vent.py`、`courtyard_stairs.py`、`rooftop_dome.py`）全數重建字節一致，地圖近景與單體各掛接 `mbBayCanopy × 699`（324 面）、`mbEastPavilionSign × 1`（3,252 面）、`mbCourtyardAwning × 46`（460 面）、`mbPodiumVent × 3`（436 面）、`mbCourtyardStairs × 2`（240 面）、`mbRooftopDome × 3`（共 754 實例），遠景模型零洩漏，無 `__pycache__`。
-- 檢查結果：遠景模型 57,094 三角面、63 次繪製、73 KB 腳本（遠低於 200k / 150 / 100 KB 預算）；近景與單體同為 552,326 三角面（低於 60 萬預算，無 `close heavy` 提示）、0.0% 小而密部件、0.2% 平塗大面；掛載共用道具 `HK_PROPS.bus`（英皇道西行城巴 2 號線）及 `HK_PROPS.topiary`（鰂魚涌街西側街樹 × 2）；`npm run studio -- notes monster-bldg`、`npm run terrain -- monster-bldg`（0 / 0）、`npm run scope -- origin/main`（Shared: 0）、`npm run links -- --changed origin/main`（20 條 0 dead）、7/7 空間抽查及 `npm run ready -- --base origin/main` 全數通過；第五輪獨立實景盲審（`2562080b0020090faaa8`，涵蓋 2024-11 祐民街全段五幅實照與全周人眼高度 `eye-street-r5.jpg`、`eye-near-r5.jpg`）**12/12 全部合格**，累計 **23/23 項差異 100% 確認修正**。
+- Blender 混合重建：使用 Blender 5.2.6 LTS 執行 `npm run hybrid -- monster-bldg --rebuild`，六支腳本（`bay_module.py`、`east_pavilion_sign.py`、`courtyard_awning.py`、`podium_vent.py`、`courtyard_stairs.py`、`rooftop_dome.py`）全數重建字節一致，地圖近景與單體各掛接 `mbBayCanopy × 673`（324 面）、`mbEastPavilionSign × 1`（3,252 面）、`mbCourtyardAwning × 46`（460 面）、`mbPodiumVent × 3`（436 面）、`mbCourtyardStairs × 2`（240 面）、`mbRooftopDome × 3`（共 728 實例），遠景模型零洩漏，無 `__pycache__`。
+- 檢查結果：遠景模型 57,502 三角面、67 次繪製、80 KB 腳本（遠低於 200k / 150 / 100 KB 預算）；近景 593,523／單體 593,615 三角面（低於 60 萬預算，無 `close heavy` 提示）、0.0% 小而密部件、0.2% 平塗大面；掛載共用道具 `HK_PROPS.bus`（英皇道西行城巴 2 號線）、`HK_PROPS.tree`（鰂魚涌街西側 × 2 及祐民街對面 × 1，全面取代圓球樹）及 `HK_PROPS.garden`（祐民街對面闊葉行道樹 × 6）；`npm run studio -- notes monster-bldg`、`npm run terrain -- monster-bldg`（0 / 0）、`npm run scope -- origin/main`（Shared: 0）、`npm run links -- --changed origin/main`（20 條 0 dead）及 7/7 空間抽查全數通過；第七輪模型（`1c62ac8897315904da8c`）已刪除全部 8 項未由參考照直接辨讀之文字（停用巴士預設廣告、移除寵物診所營業時間字樣、移除中庭兩處反光／暗影難辨中文店名及美聯招租副標），全模型僅餘 64 條經實景核實文字，已獲獨立盲審第 7 輪全部 12/12 項合格與 27/27 項差異確認修正，`npm run ready -- --base origin/main` 全數 5 項檢查通過。
 
 ## 學到甚麼
 

@@ -49,7 +49,7 @@
     ["night","中庭萬家燈火"]
   ],
   "scenery": ["monster-bldg_ground"],
-  "props": ["bus", "topiary"],
+  "props": ["bus", "tree", "garden"],
   "shadows": true,
   "closeUp": [84,38,112],
   "azimuth": 0.42,

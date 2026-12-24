@@ -191,8 +191,8 @@ window.centralFerryWaterfront=k=>{
           vec3 body=deep*(1.+2.4*clamp(-dot(g,ahead),-.35,.6));
           vec3 one=mix(body,mix(sky,mirror,mix(.55,.38,smoothstep(20.,120.,away))),clamp(fres*1.15,0.,.8));
           // Broken light: facets that lean away catch the bright low sky.
-          float soft=.022+.09*lost,glint=smoothstep(.10-soft,.10+soft,-dot(g,ahead)+.20*(bright-.62))*smoothstep(.36,.66,bright);
-          one+=mix(vec3(.50,.56,.57),vec3(.05,.045,.03),dusk)*glint*(.10+.72*pow(1.-max(toEye.y,0.),3.5));
+          float soft=.022+.09*lost+.06*(1.-smoothstep(5.,30.,away)),glint=smoothstep(.10-soft,.10+soft,-dot(g,ahead)+.20*(bright-.62))*smoothstep(.36,.66,bright);
+          one+=mix(vec3(.50,.56,.57),vec3(.05,.045,.03),dusk)*glint*(.10+.72*pow(1.-max(toEye.y,0.),3.5))*mix(.4,1.,smoothstep(5.,30.,away));
           sum+=one;
         }
         vec3 c=sum/5.;

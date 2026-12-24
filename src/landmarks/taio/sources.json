@@ -1,0 +1,48 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "吊橋、引橋及橋頭實景",
+   "url": "https://www.islands.gov.hk/en/explores-tai-o-tai-chung-bridge-tai-o-creek-pedestrian-bridge.php",
+   "kind": "page"
+  },
+  {
+   "label": "棚屋、棚頭及落水梯",
+   "url": "https://www.islands.gov.hk/en/explores-tai-o-tai-o-stilt-houses.php",
+   "kind": "page"
+  },
+  {
+   "label": "街市街一號歷史建築評估",
+   "url": "https://www.aab.gov.hk/filemanager/aab/en/content_4/20130627_en.pdf#page=6",
+   "kind": "pdf"
+  },
+  {
+   "label": "地政總署大澳地形圖",
+   "url": "https://www.landsd.gov.hk/doc/en/mapping/ehkg/MapPages/GeoPDF/IS08_TaiO.pdf",
+   "kind": "pdf"
+  },
+  {
+   "label": "地政總署航照",
+   "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+   "kind": "map"
+  },
+  {
+   "label": "地政總署 5 米地形模型",
+   "url": "https://data.gov.hk/en-data/dataset/hk-landsd-openmap-5m-grid-dtm",
+   "kind": "map"
+  },
+  {
+   "label": "棚屋研究與測繪平面",
+   "url": "https://ira.lib.polyu.edu.hk/handle/10397/112613",
+   "kind": "page"
+  },
+  {
+   "label": "街道、橋梁與地圖輪廓",
+   "url": "https://www.openstreetmap.org/way/507688251",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "measurement_notes_heading": "大澳涌棚屋與大涌橋核對資料",
+ "reference_urls": []
+}

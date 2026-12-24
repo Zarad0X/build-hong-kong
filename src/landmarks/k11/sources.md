@@ -1,0 +1,17 @@
+## K11 MUSEA · `k11`
+
+- [KPF 外牆綠化說明](<https://www.kpf.com/project/k11-musea>)
+- [KPF / RLP 建築及立面相片](<https://www.archdaily.com/927244/k11-musea-hong-kong-kpf-plus-rlp>)
+- [建築師圖與照片](<https://www.kpf.com/project/victoria-dockside>)
+- [入口、綠牆和露天空間](<https://www.k11musea.com/zh-cn/art-and-culture/architecture/>)
+- [石灰岩飾面](<https://stonebyportugal.com/en/projetos/k11-musea-2/>)
+- [7樓波希米亞花園](<https://www.laab.pro/en/work/bohemian-garden/>)
+- [退台花園與草坪](<https://www.fieldoperations.net/project/k11-musea>)
+- [8樓溫室與種植台](<https://www.laab.pro/en/work/nature-discovery-park/>)
+- [天台種植平面及航拍](<https://www.iflaapr.com/sites/default/files/content-files/2021%20LA%20%26%20Luminary%20Awards/IFLA%20LA%20Awards%202021%20e-publication_compressed.pdf#page=188>)
+- [海濱通道](<https://www.leighorange.com/project/visual-corridor-artwork-victoria-dockside/>)
+- [Art House 大堂設計](<https://www.oft.studio/projects/cozy-cottage-design-new-retail>)
+- [海濱金立方](<https://www.oma.com/projects/kube>)
+- [地圖輪廓](<https://www.openstreetmap.org/way/1044263638>)
+- [景觀設計方提交的平面、航拍與完工照片](<https://iflaapr.org/sites/default/files/content-files/2021%20LA%20%26%20Luminary%20Awards/IFLA%20LA%20Awards%202021%20e-publication_compressed.pdf#page=188>)
+- [香港旅發局波希米亞花園照片](<https://www.discoverhongkong.com/tc/place-to-go/travel.guide-k11-musea.html>)

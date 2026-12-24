@@ -139,12 +139,26 @@ window.luiSengChunStreet=L=>{
   {const w=wall([-.28,-2.95],[-.28,-.35]);w.box(ground,m.timber,0,w.w,3.62,3.86,-.09,.09);for(const[a,b]of[[.28,.85],[2.32,1.75]])beam(ground,m.timber,w.pt(a,3.1,0),w.pt(b,3.64,0),.10);}
   const clay=new T.MeshStandardMaterial({color:0xa0533a,roughness:.9});shade(clay,"clay2","outgoingLight*=.78+.35*hsValue(hkPos.xz*13.+hkPos.y*9.);");
   const plants=window.HK_PROPS.garden({group:ground,seed:"lui-seng-chun-street"});
-  // The way through stays clear: the pots stand in one row against the wall on the right.
-  for(const[u,v,h]of[[-.72,-3.30,1.55],[-1.35,-3.36,1.25],[-1.95,-3.40,1.45]]){const[x,z]=xz(u,v);tube(ground,clay,x,G+.17,z,.15,.34,.20,18);tube(ground,clay,x,G+.33,z,.215,.05,.215,18);plants.broadleaf(x,G+.3,z,h,{kind:"shrub",spread:h*.5,seed:u*9});}
-  // A tall clipped hedge on the wall of the next lot, two air conditioners and a green awning above it (SS2_05, refs 11).
-  {const r=hk.rng(115),V=(a,b,c)=>new T.Vector3(a,b,c),[nx,nz]=[-L.C,L.S];
-    for(let i=0;i<620;i++){const u=-.62-r()*2.1,h=.2+2.25*Math.pow(r(),.85),top=2.25+.35*hk.rng(Math.floor(u*4)+99)();if(h>top)continue;const bulge=.36+.22*Math.sin(u*3.1+h*2.2)+.14*r(),[x,z]=xz(u,-3.9+bulge);
-      plants.clip(V(x,G+h,z),V(nx*(.8+r()*.4),.25+r()*.4,nz*(.8+r()*.4)).normalize(),.30+.2*r(),(.34+.42*h/2.4)*(.7+.6*r()),r,r()<.1?.6:0);}}
+  // The way through stays clear: potted shrubs of different height and habit stand against the wall on the right, the tall
+  // dark ones behind, low ones in front (SS2_05, SS2_01). Kinds of plant are guessed.
+  const pot=(u,v,k)=>{const[x,z]=xz(u,v);tube(ground,clay,x,G+.16*k,z,.145*k,.32*k,.195*k,18);tube(ground,clay,x,G+.315*k,z,.21*k,.05*k,.21*k,18);return[x,G+.31*k,z];};
+  const shrub=(u,v,k,h,wide,stems,shade,seed)=>{
+    const r=hk.rng(seed),[,y]=pot(u,v,k),V=(a,b,c)=>new T.Vector3(...((q)=>[q[0],b,q[1]])(xz(u+a,v+c)));
+    for(let i=0;i<stems;i++){
+      const a=i*2.4+r()*.9,reach=wide*(.22+.30*r()),top=h*(.55+.45*r())*(i?1:1.05),bend=(r()-.5)*.8,at=t=>{const q=reach*Math.pow(t,1.3);return[Math.cos(a+bend*t)*q+.03*Math.cos(a),y-.03+top*t-.10*h*t*t*t,Math.sin(a+bend*t)*q+.03*Math.sin(a)];};
+      plants.limb([0,.35,.7,1].map(t=>V(...at(t))),.011+.004*h,.004,5,[.34,.29,.23]);
+      // Leaves in loose tufts from a third of the way up, thinning at the tips, with gaps between the stems.
+      const n=Math.round(9+13*h);for(let j=0;j<n;j++){
+        const t=.30+.72*Math.pow(j/n,.8),p=at(Math.min(1,t)),b=r()*6.283,q=(.05+.13*r())*(1.25-.55*t)*wide*1.5,c=[p[0]+Math.cos(b)*q,p[1]+(r()-.4)*.16,p[2]+Math.sin(b)*q];
+        if(v+c[2]<-3.88||u+c[0]>-.12)continue;
+        const out=V(...c).sub(V(0,c[1]-.25-.2*r(),0)).normalize();
+        plants.clip(V(...c),out,.17+.13*r(),shade*(.55+.55*(c[1]-y)/h)*(.75+.5*r()),r,r()<.18?.8:0);
+      }
+    }};
+  shrub(-.66,-3.50,1.15,1.95,.95,9,.58,115);shrub(-1.66,-3.56,1.10,1.46,.90,7,.74,232);shrub(-1.16,-3.60,.95,.98,.72,6,.88,119);
+  {const[a,b,c]=pot(-1.10,-3.17,.72);plants.clump(a,b-.02,c,"big",.44,{count:5,seed:3,tint:[.8,.86,.8]});
+    const[d,e,f]=pot(-2.10,-3.52,.90);plants.clump(d,e-.02,f,"lance",.66,{count:7,seed:5,tint:[.82,.88,.8]});
+    const[g,h,i]=pot(-1.72,-3.12,.62);plants.fern(g,h-.02,i,.34,{fronds:10,seed:7});}
   plants.plant("street");
 
   // ---- Lai Po Building, fourteen storeys, and the low block on the lots beside it: stained render, steel windows,

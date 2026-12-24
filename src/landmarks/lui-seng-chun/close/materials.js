@@ -127,33 +127,40 @@ window.luiSengChunMaterials=L=>{
       outgoingLight*=tone*mix(1.,.72,smoothstep(.6,.95,-n.y))*mix(1.,lsDay(hkPos,n),.75);`);
   }
 
-  // ---- Terrazzo: broken marble chips of three sizes in a coloured ground, ground flat and even in colour.
-  // Each size fades to its own average when it falls below the pixels, the fine ones first, so that the speckle thins
-  // out bit by bit with distance; a loose scatter of pale spots carries it to the far side of the street.
-  const TERRAZZO=(ground,pale,dark)=>`
-    vec3 n=lsN;vec2 q=lsFace(hkPos,n);float fw=lsFine(q);
-    vec3 c=vec3(0.),mid=mix(vec3(${dark}),vec3(${pale})*.80,.70);float weight=0.;
-    for(int s=0;s<3;s++){
-      float g=s==0?52.:s==1?118.:270.,few=s==0?.60:.50;vec2 p=q*g+float(s)*9.,i=floor(p),r=fract(p);float best=9.,id=0.;
-      float gone=smoothstep(.45,1.25,fw*g);if(gone>=1.){float w=(s==0?.15:.20)*(1.-weight);c=mix(c,mid,w/max(weight+w,.001));weight+=w;continue;}
+  // ---- Terrazzo: broken marble chips, 2 to 9 mm, thickly but unevenly strewn in a coloured ground (measured against
+  // the plaque in SS2_34). With distance the largest size passes step by step into clusters a pixel or two wide, each step
+  // blended into the next, so that the wall keeps its speckle. The pixel is taken by its area, or a face seen at a slant
+  // would lose its chips before the one beside it.
+  const CHIPS=`
+    // Cover (w) and tone of one size of chip; tone 0 is a dark chip, .4 to 1 a pale one.
+    vec2 lsChips(vec2 q,float g,float few,float px){
+      vec2 p=q*g+g*.37,i=floor(p),r=fract(p);float best=9.,id=0.;
       for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){
-        vec2 o=vec2(float(x),float(y)),h=vec2(hsHash(i+o),hsHash(i+o+31.7)),d=o+.15+.7*h-r;
-        float a=6.28*hsHash(i+o+5.),size=.45+.9*hsHash(i+o+51.),l=max(abs(d.x*cos(a)+d.y*sin(a))*1.6,abs(d.y*cos(a)-d.x*sin(a)))/size;
+        vec2 o=vec2(float(x),float(y)),h=vec2(hsHash(i+o),hsHash(i+o+31.7)),d=o+.10+.8*h-r;
+        float a=6.28*hsHash(i+o+5.),b=hsHash(i+o+51.),size=.35+1.05*b*b,l=max(abs(d.x*cos(a)+d.y*sin(a))*(1.2+.9*h.x),abs(d.y*cos(a)-d.x*sin(a)))/size;
         if(l<best){best=l;id=hsHash(i+o+77.);}
       }
-      float in1=(1.-smoothstep(.30,.36+fw*g*.6,best))*step(few,id),w=mix(in1,s==0?.15:.20,gone)*(1.-weight);
-      vec3 chip=mix(id>few+.12?vec3(${pale})*(.62+.95*(id-few-.12)):vec3(${dark}),mid,gone);
-      c=mix(c,chip,w/max(weight+w,.001));weight+=w;
-    }
-    vec3 col=vec3(${ground})*(.92+.16*hsValue(q*61.))*(1.-weight)+c*weight;
-    float spot=smoothstep(.56,.74,hsValue(q*53.+7.))+smoothstep(.56,.74,hsValue(q*31.));
-    col*=1.+(.40*spot-.14)*smoothstep(.006,.016,fw)*(1.-smoothstep(.03,.07,fw));
+      return vec2((1.-smoothstep(.36-min(.2,px*g*.3),.40+px*g*.45,best))*step(few,id),step(few+.10,id)*(.4+.6*(id-few-.10)/(.9-few)));
+    }`;
+  const TERRAZZO=(ground,pale,dark)=>`
+    vec3 n=lsN;vec2 q=lsFace(hkPos,n),dx=dFdx(q),dy=dFdy(q);float px=max(sqrt(abs(dx.x*dy.y-dx.y*dy.x)),1e-5);
+    float crowd=.16*(hsValue(q*5.)-.5)+.14*(hsValue(q*17.+3.)-.5);
+    vec3 col=vec3(${ground})*(.94+.12*hsValue(q*97.)),mid=mix(vec3(${dark}),vec3(${pale})*.68,.75);
+    // Fine grit, medium and large chips; a size smaller than the pixel is only its average.
+    for(int s=0;s<2;s++){float g=s==0?390.:185.,gone=smoothstep(.45,1.1,px*g);vec2 c=gone<1.?lsChips(q,g,.42-crowd,px):vec2(0.);
+      col=mix(col,mix(vec3(${dark}),vec3(${pale})*c.y,step(.01,c.y)),c.x*(1.-gone)*.85);col=mix(col,mid,.20*gone);}
+    float far=max(0.,log2(px*88.*1.9)),step0=floor(far),part=fract(far),big=88./exp2(step0),calm=1./(1.+.16*far);
+    vec2 c0=lsChips(q,big,.46-crowd,px),c1=part>.001?lsChips(q,big*.5,.46-crowd,px):vec2(0.);
+    vec3 a0=mix(col,mix(vec3(${dark}),vec3(${pale})*c0.y,step(.01,c0.y)),c0.x*calm),a1=mix(col,mix(vec3(${dark}),vec3(${pale})*c1.y,step(.01,c1.y)),c1.x*calm);
+    col=mix(a0,a1,part);
+    // Rubbed places, seen only from near.
+    col=mix(col,vec3(${pale})*.52,.24*smoothstep(.50,.80,hsValue(q*vec2(3.1,2.3)+hsValue(q*9.)*.8+11.))*(1.-smoothstep(.0015,.005,px)));
     float lum=dot(outgoingLight,vec3(.333))/max(dot(diffuseColor.rgb,vec3(.333)),.01);
     vec3 ray=hsRay();float fres=pow(1.-abs(dot(n,ray)),4.);
     col*=1.-.07*smoothstep(.45,.85,hsValue(vec2(q.x*4.,q.y*.5)+3.));
     outgoingLight=col*lum*lsDay(hkPos,n)+hsSoft(hkPos,reflect(ray,n),.12)*(.015+.24*fres)*hkStrength*(1.-lsNight)*.45;`;
-  shade(m.green,"green",TERRAZZO(".070,.112,.090",".43,.50,.44",".040,.062,.050"));
-  shade(m.rose,"rose",TERRAZZO(".235,.128,.112",".56,.47,.43",".12,.065,.058"));
+  shade(m.green,"green",TERRAZZO(".082,.126,.101",".47,.54,.48",".042,.066,.053"),CHIPS);
+  shade(m.rose,"rose",TERRAZZO(".225,.130,.114",".56,.46,.42",".115,.066,.058"),CHIPS);
 
   // ---- Brown gloss paint on old timber: brush marks, rubbed edges, a dull shine.
   shade(m.timber,"timber",HOLD+`

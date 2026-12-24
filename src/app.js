@@ -229,9 +229,6 @@
     lighting(scene);
     // A landmark can also list its own non-clickable groups as `scenery` in landmark.json.
     for(const place of landmarks) for(const name of place.scenery??[]) landscape.add(name);
-    // A landmark can declare legacy context stubs from neighbours to remove on the atlas map.
-    const superseded=new Set();
-    for(const place of landmarks) for(const name of place.replacesScenery??[]) superseded.add(name);
     const isScenery=name=>landscape.has(name);
     // Eye positions of the distant models, whose glass reflects the sky like the close ones.
     const glazed=[];
@@ -259,10 +256,6 @@
     }
         function addLandmark(place){
       const model=window.buildHongKongLandmark(place.id,"map");
-      for(const name of superseded){
-        const stub=model.getObjectByName(name);
-        if(stub?.parent)stub.parent.remove(stub);
-      }
       const here=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates,0);
       const ratio=here.meterInMercatorCoordinateUnits()/metre;
       // A model whose origin is not at street level says how far to lift it (metres, before scaling).

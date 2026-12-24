@@ -5183,61 +5183,6 @@
     "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856797/457692.png",
     "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/20/856797/457693.png"
    ]
-  },
-  {
-   "id": "chi-lin",
-   "name_zh": "志蓮淨苑",
-   "name_en": "Chi Lin Nunnery",
-   "status": "draft",
-   "longitude": 114.2051099,
-   "latitude": 22.340541,
-   "model_heading_degrees": 30,
-   "sources": [
-    {
-     "label": "OpenStreetMap 志蓮淨苑園區輪廓",
-     "url": "https://www.openstreetmap.org/way/109743814",
-     "kind": "map"
-    },
-    {
-     "label": "OpenStreetMap 天王殿與大雄殿平面",
-     "url": "https://www.openstreetmap.org/way/109743732",
-     "kind": "map"
-    },
-    {
-     "label": "維基百科 · 志蓮淨苑建築形制",
-     "url": "https://zh.wikipedia.org/wiki/%E5%BF%97%E8%93%AE%E6%B7%A8%E8%8B%91",
-     "kind": "page"
-    },
-    {
-     "label": "Wikimedia Commons · 山門與平橋正面",
-     "url": "https://commons.wikimedia.org/wiki/File:20260807_Shan_Men,_Chi_Lin_Nunnery.jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "Wikimedia Commons · 蓮池院與天王殿軸線",
-     "url": "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_9,_Mar_06.JPG",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "Wikimedia Commons · 大雄殿正面及台階",
-     "url": "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993843949).jpg",
-     "kind": "photo_or_gallery"
-    },
-    {
-     "label": "Wikimedia Commons · 鎏金鴟尾與屋脊構件",
-     "url": "https://commons.wikimedia.org/wiki/File:Detail_of_the_roof_of_Chi-Lin_nunnery_2.JPG",
-     "kind": "photo_or_gallery"
-    }
-   ],
-   "tile_recipes": [],
-   "reference_urls": [
-    "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_19,_Mar_06.JPG",
-    "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_11,_Mar_06.JPG",
-    "https://commons.wikimedia.org/wiki/File:Hong_Kong_-_Chi_Lin_Nunnery_main_building.jpg",
-    "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_(218927973).jpeg",
-    "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993841667).jpg",
-    "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_East_Gate_(Hong_Kong).jpg"
-   ]
   }
  ]
 }

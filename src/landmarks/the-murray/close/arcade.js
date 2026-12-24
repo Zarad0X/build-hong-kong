@@ -57,7 +57,7 @@ window.buildTheMurrayArcade = C => {
   for (const [a, b] of [[17.6, 13.8], [9.0, 7.2], [-9.4, -12.6], [-16, -18.4]]) K.wall(gArches, m.curtain, [[a, -7.9], [b, -7.9]], DECK + .05, 7.55, 0);
   // The entrance in the middle arch: a gold-framed door, a lit niche in depth, and a gold lattice in the next bay.
   for (const x of [.70, -.56]) addBox(gArches, m.gold, x, DECK + 1.42, -CORE.z - .04, .09, 2.84, .14); addBox(gArches, m.gold, .07, DECK + 2.82, -CORE.z - .04, 1.34, .09, .14);
-  addBox(gArches, m.timberWall, 1.2, DECK + 1.75, -5.0, .2, 3.5, 3.0); addBox(gArches, m.shelfWarm, .3, DECK + 1.5, -3.5, 1.3, 2.3, .06); addBox(gArches, m.lobbyMarble, -1.2, DECK + .5, -4.4, 1.6, 1.0, .5);
+  addBox(gArches, m.timberWall, 1.2, DECK + 1.75, -5.0, .2, 3.5, 3.0); addBox(gArches, m.shelfWarm, .25, DECK + 1.75, -3.46, .75, .10, .06); addBox(gArches, m.shelfWarm, .25, DECK + 1.15, -3.46, .75, .06, .06); addBox(gArches, m.timberWall, .25, DECK + 1.5, -3.5, 1.3, 2.4, .05); addBox(gArches, m.lobbyMarble, -1.2, DECK + .5, -4.4, 1.6, 1.0, .5);
   for (const [x, y, z] of [[.2, 6.9, -4.6], [-1.6, 6.6, -5.2], [2.6, 6.8, -5.4], [-3.4, 6.9, -4.8], [6.2, 6.7, -5.4], [11.2, 6.8, -5.0], [-14.4, 6.8, -5.2]]) addCyl(gArches, m.lampWarm, x, y, z, .10, .22);
   for (let i = 0; i <= 6; i++) addBox(gArches, m.goldLit, -5.0 - i * .36, 5.72, -7.7, .035, 1.62, .05); for (let j = 0; j <= 7; j++) addBox(gArches, m.goldLit, -6.08, 4.92 + j * .23, -7.7, 2.2, .03, .05);
   // White podium wall that closes the arcade behind the outer piers on the short sides stays open to the deck.

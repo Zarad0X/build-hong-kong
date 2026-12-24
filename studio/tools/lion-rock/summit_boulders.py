@@ -1,12 +1,13 @@
 import sys
 sys.dont_write_bytecode = True
 
-"""Blender 5.2.6 LTS recipe: Weathered Kowloon Granite summit tor boulder cluster.
+"""Blender 5.2.6 LTS recipe: Organically weathered Kowloon Granite summit tor boulder formation (Round 3).
 
-Models the iconic angular fractured granite summit tors visible in foregrounds of
-Lion Head crown (File:Lion Rock 2.jpg), Middle Peak viewing ledge (File:Lion Rock View1 201602.jpg),
-and the perched granite boulder behind the East Peak cliff warning sign (File:Lion Rock 10.jpg).
-Origin at base center (0, 0, 0); scaled & instanced cleanly across the summit crest.
+Spheroidally weathered stacked Hong Kong granite tors documented in File:Lion_Rock_2.jpg (2008),
+File:Lion_Rock_10.jpg (2021), and File:Lion_Rock_Summit.jpg (2019).
+Round 3 upgrade: softer weathered curvature & smooth normal shading (split_angle_deg = 46 deg) so
+foreground boulders combine crisp rock contours with rich triplanar granite bump & lichen grain
+instead of flat-faceted clay blocks.
 """
 from pathlib import Path
 import bpy
@@ -24,17 +25,24 @@ OUTPUT = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else str(
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bm = bmesh.new()
 
-# Crisp angular weathered Kowloon Granite summit tor stack (base boulders + perched mushroom cap tor)
-fracture_block(bm, bmesh, (-0.55, 0.85,  0.20), (2.05, 1.38, 1.60), yaw= 0.18, pitch= 0.04, subdiv=3, seed=911, cleave=0.26, flat_top=0.40)
-fracture_block(bm, bmesh, ( 1.28, 0.72, -0.35), (1.50, 1.18, 1.35), yaw=-0.42, pitch=-0.05, subdiv=2, seed=912, cleave=0.27, flat_top=0.32)
-fracture_block(bm, bmesh, (-1.68, 0.52, -0.55), (1.18, 0.92, 1.08), yaw= 0.62, pitch= 0.08, subdiv=2, seed=913, cleave=0.28, flat_top=0.28)
-fracture_block(bm, bmesh, (-0.18, 2.26, -0.04), (1.36, 1.10, 1.15), yaw=-0.22, pitch= 0.06, subdiv=3, seed=914, cleave=0.24, flat_top=0.44)
-fracture_block(bm, bmesh, ( 0.42, 0.46,  1.30), (1.02, 0.74, 0.86), yaw= 0.85, pitch=-0.04, subdiv=2, seed=915, cleave=0.28, flat_top=0.24)
+# Stacked spheroidally-weathered HK granite tor (plinth blocks + perched mushroom-cap boulder)
+fracture_block(bm, bmesh, (-0.48, 0.50,  0.18), (2.10, 1.28, 1.62), yaw= 0.16, pitch= 0.04,
+               subdiv=3, seed=911, cleave=0.20, flat_top=0.14, flare_base=0.26)
+fracture_block(bm, bmesh, ( 1.28, 0.42, -0.32), (1.52, 1.12, 1.34), yaw=-0.42, pitch=-0.05,
+               subdiv=3, seed=912, cleave=0.21, flat_top=0.12, flare_base=0.24)
+fracture_block(bm, bmesh, (-1.60, 0.34, -0.50), (1.26, 0.94, 1.12), yaw= 0.62, pitch= 0.07,
+               subdiv=3, seed=913, cleave=0.22, flat_top=0.12, flare_base=0.24)
+# Perched mushroom-cap tor boulder (iconic Lion_Rock_10.jpg & Lion_Rock_2.jpg silhouette!)
+fracture_block(bm, bmesh, (-0.16, 1.92, -0.06), (1.42, 1.04, 1.18), yaw=-0.20, pitch= 0.05,
+               subdiv=3, seed=914, cleave=0.18, flat_top=0.18, overhang_x=-0.10)
+fracture_block(bm, bmesh, ( 0.44, 0.28,  1.26), (1.10, 0.76, 0.92), yaw= 0.85, pitch=-0.04,
+               subdiv=2, seed=915, cleave=0.21, flat_top=0.12, flare_base=0.22)
+fracture_block(bm, bmesh, (-0.86, 0.18,  1.02), (0.90, 0.66, 0.80), yaw=-0.72, pitch= 0.06,
+               subdiv=2, seed=916, cleave=0.20, flat_top=0.12, flare_base=0.20)
 
 finalize_and_export(
     bpy, bm, bmesh,
     "SummitBoulders", "lrSummitBoulders", OUTPUT,
-    "Weathered angular Kowloon Granite summit tor cluster (Blender 5.2.6 LTS, 0.1 mm units).",
-    split_angle_deg=32.0,
-    split_uv_cones=True,
+    "Organically weathered Kowloon Granite summit tor formation (Blender 5.2.6 LTS, stable).",
+    split_angle_deg=46.0,
 )

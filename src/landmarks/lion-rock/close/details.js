@@ -1,14 +1,21 @@
-// Close-only terrain enrichment, photographic Kowloon Granite & subtropical woodland finishes,
-// world-space UV projection for Blender crag & AFCD trail geometries, verified permanent AFCD
-// signage, hand-laid summit granite steps, and dense montane forest for Lion Rock (獅子山).
-// Never loaded by the distant "map" tier.
+// Close-only terrain & detail enrichment for Lion Rock (獅子山) — Round 3 Polish:
+// - Authentic weathered warm-grey/taupe-grey HK Kowloon Granite 3D world-space PBR shader + seamless 512×512
+//   crystalline bumpMap (vertical rain streaks, iron-oxide pockets, crustose pale-grey lichen, fine crystal grain,
+//   ZERO grid-like crack lines & ZERO smooth clay boulders/steps!)
+// - Crisp 3D triplanar decomposed-granite sandy gravel, compacted earth & leaf-litter ground shader + 512×512 bumpMap
+//   (eliminates low-freq camo blotches & steep-slope UV stretching behind Lion's Neck warning sign)
+// - Six Blender 5.2.6 LTS sculpted assets (unified spheroidally-weathered Lion's Head dome, continuous terrain-hugging
+//   escarpment curtain, weathered granite tors, 44° 495 m wooden plaque, seamless plumb faux-log railings, post)
+// - Photo-exact 2021 red-bordered white cliff warning signs cleanly mounted IN FRONT of twin steel posts with safe margins
+// - 100% native fine-leaf HK_PROPS.garden subtropical woodland (NO "big" star leaves, NO "pinnate" lattice cards on outer
+//   foothills), randomized 360° card roll & ground-clear heights, plus arching drooping wild miscanthus grass.
 window.lrCloseDetails = (kit, cfg) => {
   const T = window.THREE;
-  const {hk, root, terrain, crags, trails, signage, woodland, lighting} = kit;
-  const {yAt, inPoly, polyDist, segDist, makeMat, buildTerrainMesh, makeCanopyGeo} = cfg;
+  const {hk, terrain, crags, trails, signage, woodland, lighting} = kit;
+  const {yAt, inPoly, segDist, makeMat, buildContouredTerrain, smooth} = cfg;
   const d5 = window.LION_ROCK_DTM5;
-  const {lerp, clamp, smoothstep} = T.MathUtils;
-  const PI = Math.PI;
+  const {lerp, clamp} = T.MathUtils;
+  const PI = Math.PI, TAU = PI * 2;
   const v = (x, y, z) => new T.Vector3(x, y, z);
 
   function makeTex(w, h, paint, rx = 1, ry = 1, isColor = true) {
@@ -20,9 +27,7 @@ window.lrCloseDetails = (kit, cfg) => {
     return tex;
   }
 
-  // World-space box-projected UVs mutated IN PLACE on Blender BufferGeometry so
-  // hybrid.mjs geometry identity tracking remains exact across mapExterior and viewer.
-  function addBoxUV(geo, scale = 0.08, offset = [0, 0, 0]) {
+  function addBoxUV(geo, scale = 1.0, offset = [0, 0, 0]) {
     const pos = geo.attributes.position;
     let norm = geo.attributes.normal;
     if (!norm) { geo.computeVertexNormals(); norm = geo.attributes.normal; }
@@ -39,222 +44,385 @@ window.lrCloseDetails = (kit, cfg) => {
     return geo;
   }
 
-  // Cool silver-grey / weathered charcoal-buff Kowloon Granite vertex shading IN PLACE on
-  // Blender crag geometry — calibrated to fuse seamlessly with the 5 m DTM bare-rock massif!
-  function addRockVertexTint(geo, ox = 0, oy = 0, oz = 0, crownY = 175) {
-    const pos = geo.attributes.position;
-    const norm = geo.attributes.normal;
-    const col = new Float32Array(pos.count * 3);
-    const cSun  = new T.Color("#aba59a");   // sunlit silver-buff Hong Kong Kowloon Granite
-    const cMid  = new T.Color("#848078");   // cool weathered grey rock face
-    const cDark = new T.Color("#4f4c46");   // dark vertical rain-weathering & joint shadow
-    const cMoss = new T.Color("#526243");   // subtle montane lichen/moss on upper flat shelves
-    const tmp = new T.Color();
-    for (let i = 0; i < pos.count; i++) {
-      const wx = pos.getX(i) + ox, wy = pos.getY(i) + oy, wz = pos.getZ(i) + oz;
-      const ny = norm.getY(i), nz = norm.getZ(i);
-      const patch = 0.5 + 0.5 * Math.sin(wx * 0.11 + wy * 0.09) * Math.cos(wz * 0.13 - wx * 0.07);
-      const streak = 0.5 + 0.5 * Math.sin(wx * 0.27 - wz * 0.21 + Math.sin(wx * 0.08 + wz * 0.06) * 2.2);
-      tmp.copy(cMid).lerp(cSun, clamp(0.24 + 0.44 * patch + 0.18 * Math.max(0, nz), 0, 1));
-      // Natural vertical rain-streaks on sheer cliffs (File:Lion_Rock,_Hong_Kong.jpg & from_east.jpg)
-      const verticalFace = smoothstep(0.62, 0.12, Math.abs(ny));
-      tmp.lerp(cDark, verticalFace * smoothstep(0.56, 0.92, streak) * 0.48);
-      // Olive lichen/moss on upper ledges & north-facing facets
-      const ledge = smoothstep(0.56, 0.88, ny) * smoothstep(crownY - 55, crownY + 8, wy);
-      tmp.lerp(cMoss, ledge * (nz < 0 ? 0.46 : 0.20));
-      const hi = smoothstep(crownY - 14, crownY + 10, wy) * (0.45 + 0.55 * Math.max(0, ny));
-      tmp.multiplyScalar(0.92 + 0.14 * hi);
-      col[i * 3] = tmp.r; col[i * 3 + 1] = tmp.g; col[i * 3 + 2] = tmp.b;
+  // Seamless toroidal procedural height/bump map generator (512×512, zero tile seams!)
+  function makeToroidalBump(size, seed, mode) {
+    const c = document.createElement("canvas");
+    c.width = c.height = size;
+    const ctx = c.getContext("2d");
+    const img = ctx.createImageData(size, size);
+    const data = img.data;
+    const h2 = (ix, iy, p, s) => {
+      const x = ((ix % p) + p) % p, y = ((iy % p) + p) % p;
+      let n = Math.imul(x + 17, 374761393) ^ Math.imul(y + 31, 668265263) ^ Math.imul(s, 1442695041);
+      n = Math.imul(n ^ (n >>> 13), 1274126177);
+      return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+    };
+    const v2 = (u, v0, p, s) => {
+      const fx = u * p, fy = v0 * p;
+      const ix = Math.floor(fx), iy = Math.floor(fy);
+      let tx = fx - ix, ty = fy - iy;
+      tx = tx * tx * (3 - 2 * tx); ty = ty * ty * (3 - 2 * ty);
+      const a = h2(ix, iy, p, s), b = h2(ix + 1, iy, p, s);
+      const c0 = h2(ix, iy + 1, p, s), d = h2(ix + 1, iy + 1, p, s);
+      return (a * (1 - tx) + b * tx) * (1 - ty) + (c0 * (1 - tx) + d * tx) * ty;
+    };
+    for (let y = 0; y < size; y++) {
+      const v0 = y / size;
+      for (let x = 0; x < size; x++) {
+        const u = x / size;
+        let val;
+        if (mode === "granite") {
+          // Coarse crystalline HK biotite granite: stepped angular facets + micro-cleavage + sharp quartz/biotite crystals
+          const f1 = v2(u, v0, 8, seed + 1);
+          const f2 = v2(u, v0, 16, seed + 2);
+          const f3 = v2(u, v0, 32, seed + 3);
+          const f4 = v2(u, v0, 64, seed + 4);
+          const f5 = v2(u, v0, 128, seed + 5);
+          const crystal = h2(x, y, size, seed + 9);
+          // Oblique angular stepped fracture ridges (NOT 90° grid!)
+          const r1 = 1 - Math.abs(2 * v2(u + 0.31 * v0, v0 - 0.19 * u, 12, seed + 6) - 1);
+          const r2 = 1 - Math.abs(2 * v2(u * 0.7 - v0 * 0.7, u * 0.7 + v0 * 0.7, 24, seed + 7) - 1);
+          const ridge = Math.pow(r1, 3.0) * 0.18 + Math.pow(r2, 3.5) * 0.12;
+          val = f1 * 0.22 + f2 * 0.20 + f3 * 0.18 + f4 * 0.15 + f5 * 0.13 + crystal * 0.12 - ridge;
+        } else {
+          // Decomposed-granite sandy soil, fine quartz gravel pebbles, dry leaf litter & compacted trail grit
+          const f2 = v2(u, v0, 16, seed + 11);
+          const f3 = v2(u, v0, 32, seed + 12);
+          const f4 = v2(u, v0, 64, seed + 13);
+          const f5 = v2(u, v0, 128, seed + 14);
+          const grit = h2(x, y, size, seed + 17);
+          const peb = Math.pow(v2(u, v0, 96, seed + 15), 2.4);
+          val = f2 * 0.16 + f3 * 0.22 + f4 * 0.24 + f5 * 0.18 + grit * 0.12 + peb * 0.18;
+        }
+        const byte = clamp(Math.round(val * 255), 0, 255);
+        const idx = (y * size + x) * 4;
+        data[idx] = data[idx + 1] = data[idx + 2] = byte;
+        data[idx + 3] = 255;
+      }
     }
-    geo.setAttribute("color", new T.BufferAttribute(col, 3));
-    return geo;
+    ctx.putImageData(img, 0, 0);
+    const tex = new T.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = T.RepeatWrapping;
+    tex.colorSpace = T.NoColorSpace;
+    tex.anisotropy = 8;
+    return tex;
   }
 
-  // ── 1. Photographic Kowloon Granite, Ground & Timber Canvas Textures (zero corduroy stripes!) ──
-  const rngG = hk.rng(49501);
-  const graniteMap = makeTex(512, 512, (ctx, w, h) => {
-    ctx.fillStyle = "#9d988e"; ctx.fillRect(0, 0, w, h);
-    // Soft organic mineral blotches & weathered lichen clouds (cool silver-grey / warm buff / charcoal)
-    for (let i = 0; i < 240; i++) {
-      const cx = rngG() * w, cy = rngG() * h, rad = 10 + rngG() * 44;
-      const t = rngG();
-      ctx.fillStyle = t < 0.34 ? "rgba(74,72,67,0.16)" : t < 0.68 ? "rgba(186,180,168,0.16)" : "rgba(136,126,112,0.15)";
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, rad, rad * (0.45 + rngG() * 0.85), rngG() * PI, 0, PI * 2);
-      ctx.fill();
-    }
-    // Irregular angular granite fracture cracks (polygonal jagged paths, zero straight grid lines)
-    ctx.lineCap = "round";
-    for (let i = 0; i < 42; i++) {
-      let px = rngG() * w, py = rngG() * h;
-      const ang0 = rngG() * PI * 2;
-      ctx.strokeStyle = rngG() > 0.35 ? "rgba(44,42,38,0.28)" : "rgba(212,206,194,0.22)";
-      ctx.lineWidth = 0.8 + rngG() * 2.2;
-      ctx.beginPath(); ctx.moveTo(px, py);
-      for (let s = 0; s < 5; s++) {
-        const a = ang0 + (rngG() - 0.5) * 0.85;
-        const step = 12 + rngG() * 28;
-        px += Math.cos(a) * step; py += Math.sin(a) * step;
-        ctx.lineTo(px, py);
-      }
-      ctx.stroke();
-    }
-    // Fine salt-and-pepper Kowloon Granite quartz / feldspar / biotite crystal speckles
-    for (let i = 0; i < 26000; i++) {
-      const t = rngG();
-      ctx.fillStyle = t < 0.30 ? "rgba(50,48,44,0.30)" : t < 0.68 ? "rgba(218,214,204,0.28)" : "rgba(148,140,126,0.24)";
-      ctx.fillRect(rngG() * w, rngG() * h, 1 + rngG() * 2.3, 1 + rngG() * 2.2);
-    }
-  }, 1, 1, true);
+  const graniteBumpTex = makeToroidalBump(512, 49581, "granite");
+  const earthBumpTex = makeToroidalBump(512, 49589, "earth");
+  earthBumpTex.repeat.set(16, 16);
+  const trailBumpTex = earthBumpTex.clone();
+  trailBumpTex.needsUpdate = true;
+  trailBumpTex.repeat.set(1, 1);
 
-  const graniteBump = makeTex(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = "#868686"; ctx.fillRect(0, 0, w, h);
-    const rb = hk.rng(49502);
-    for (let i = 0; i < 120; i++) {
-      const g = 96 + Math.floor(rb() * 68);
-      ctx.fillStyle = `rgba(${g},${g},${g},0.28)`;
-      ctx.beginPath();
-      ctx.ellipse(rb() * w, rb() * h, 6 + rb() * 22, 4 + rb() * 18, rb() * PI, 0, PI * 2);
-      ctx.fill();
+  // ── 1. Metric World-Space Weathered HK Kowloon Granite & 3D Triplanar Ground Shaders (Linear RGB) ──
+  const LR_GLSL = `
+    uniform mat4 hkLocal;
+    float lrH2(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+    float lrV2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+      return mix(mix(lrH2(i),lrH2(i+vec2(1.,0.)),f.x),mix(lrH2(i+vec2(0.,1.)),lrH2(i+vec2(1.,1.)),f.x),f.y);}
+    float lrFbm(vec2 p){
+      float s=0.,a=.52;
+      for(int k=0;k<4;k++){s+=a*lrV2(p);p=mat2(.80,(.60),(-.60),.80)*p*2.03+vec2(17.3,9.1);a*=.48;}
+      return s;
     }
-    for (let i = 0; i < 34; i++) {
-      let px = rb() * w, py = rb() * h;
-      const a0 = rb() * PI * 2;
-      ctx.strokeStyle = "rgba(28,28,28,0.48)";
-      ctx.lineWidth = 1.0 + rb() * 2.0;
-      ctx.beginPath(); ctx.moveTo(px, py);
-      for (let s = 0; s < 4; s++) {
-        const a = a0 + (rb() - 0.5) * 0.9;
-        px += Math.cos(a) * (10 + rb() * 20); py += Math.sin(a) * (10 + rb() * 20);
-        ctx.lineTo(px, py);
-      }
-      ctx.stroke();
+    float lrTri(vec3 p,vec3 w,float sc){
+      return lrFbm(p.yz*sc)*w.x+lrFbm(p.xz*sc)*w.y+lrFbm(p.xy*sc)*w.z;
     }
-    for (let i = 0; i < 7000; i++) {
-      const g = 74 + Math.floor(rb() * 135);
-      ctx.fillStyle = `rgb(${g},${g},${g})`;
-      ctx.fillRect(rb() * w, rb() * h, 1 + rb() * 2.4, 1 + rb() * 2.4);
+    float lrTriV(vec3 p,vec3 w,float sc){
+      return lrV2(p.yz*sc)*w.x+lrV2(p.xz*sc)*w.y+lrV2(p.xy*sc)*w.z;
     }
-  }, 1, 1, false);
+    // Authentic weathered Hong Kong Kowloon Granite calibrated to refs/35.jpg, 02.jpg, 30.jpg, 23.jpg, 24.jpg:
+    // warm weathered grey-taupe granite (NOT black-brown clay!), organic vertical rain-wash streaks, rusty
+    // iron-oxide pockets, visible pale ash-grey crustose lichen crusts, coarse crystalline feldspar/biotite grain,
+    // and natural fractured crevice contrast (ZERO Sharpie grid crack lines!).
+    vec3 lrGranite(vec3 p,vec3 n,float fw){
+      vec3 w=abs(n);w=pow(w,vec3(3.5));w/=max(w.x+w.y+w.z,1e-4);
+      float macro=lrTri(p,w,.042);
+      float meso=lrTri(p+vec3(4.1,1.7,2.9),w,.26);
+      float fine=lrTri(p+vec3(8.4,3.2,5.6),w,1.65);
 
-  const groundDetail = makeTex(512, 512, (ctx, w, h) => {
-    ctx.fillStyle = "#dcdcd4"; ctx.fillRect(0, 0, w, h);
-    const rg = hk.rng(49503);
-    for (let i = 0; i < 180; i++) {
-      const t = rg();
-      ctx.fillStyle = t < 0.45 ? "rgba(86,98,74,0.16)" : "rgba(182,178,166,0.15)";
-      ctx.beginPath();
-      ctx.ellipse(rg() * w, rg() * h, 8 + rg() * 28, 6 + rg() * 24, rg() * PI, 0, PI * 2);
-      ctx.fill();
-    }
-    for (let i = 0; i < 18000; i++) {
-      const t = rg();
-      ctx.fillStyle = t < 0.38 ? "rgba(68,82,58,0.22)" : t < 0.72 ? "rgba(222,220,208,0.18)" : "rgba(104,98,86,0.20)";
-      ctx.fillRect(rg() * w, rg() * h, 1.5 + rg() * 4.5, 1.5 + rg() * 4.2);
-    }
-  }, 1, 1, true);
+      // Authentic linear RGB weathered warm-grey / taupe-grey HK granite (refs/35.jpg, 02.jpg, 23.jpg, 30.jpg!)
+      vec3 dark=vec3(.068,.063,.058);   // weathered dark charcoal-taupe granite
+      vec3 mid=vec3(.142,.130,.116);    // classic weathered warm grey-taupe HK granite
+      vec3 pale=vec3(.238,.216,.188);   // sunlit pale feldspar-quartz granite facets
+      vec3 rust=vec3(.176,.094,.052);   // iron-oxide reddish-brown cliff weathering (refs/23.jpg, 30.jpg!)
+      vec3 c=mix(dark,mid,smoothstep(.16,.70,macro*.52+meso*.48));
+      c=mix(c,pale,smoothstep(.46,.88,macro*.42+meso*.58)*.80);
+      float iron=smoothstep(.46,.82,lrTri(p+vec3(11.3,3.7,7.1),w,.095));
+      c=mix(c,rust,iron*.46);
 
+      // Organic vertical charcoal rain-runoff stains on sheer cliffs (smooth vertical mineral wash, ZERO grid!)
+      float steep=smoothstep(.76,.18,abs(n.y));
+      float warp1=lrFbm(p.xz*.048)*1.8;
+      float warp2=lrFbm(p.xy*.062+vec2(7.3,2.1))*1.4;
+      float streak1=lrV2(vec2((p.x*.85+p.z*.52)*.26+warp1*.30,p.y*.024));
+      float streak2=lrV2(vec2((p.x*.50-p.z*.86)*.46+warp2*.22,p.y*.048));
+      float rain=steep*smoothstep(.44,.86,streak1*.64+streak2*.36)*(.48+.52*smoothstep(.22,.78,meso));
+      c=mix(c,vec3(.026,.024,.022),rain*.56);
+
+      // Natural non-grid oblique mineral cleft shading (broad weathered recesses, NOT hand-drawn Sharpie lines!)
+      float ridgeA=1.-abs(2.*lrTri(vec3(p.x*.85+p.z*.52,p.y*.38,p.z*.85-p.x*.52),w,.38)-1.);
+      float ridgeB=1.-abs(2.*lrTri(p+vec3(5.2,9.1,2.4),w,1.05)-1.);
+      float cleft=(pow(ridgeA,4.2)*.38+pow(ridgeB,4.5)*.26)*(1.-smoothstep(.12,.95,fw));
+      c*=1.-clamp(cleft,0.,.44);
+
+      // Visible pale ash-grey crustose lichen crusts & restrained dark-olive crevice moss (refs/02.jpg, 23.jpg, 24.jpg!)
+      float near=1.-smoothstep(.04,.55,fw);
+      float lichPatch=smoothstep(.52,.74,lrTri(p+vec3(2.3,5.1,8.7),w,.85));
+      float lichEdge=smoothstep(.42,.72,lrTriV(p+vec3(6.1,1.3,4.2),w,4.8));
+      float lichen=lichPatch*lichEdge*(.45+.55*smoothstep(.15,.75,n.y+.35));
+      c=mix(c,vec3(.285,.292,.268),lichen*.54*near);
+      // Restrained moss strictly in upward crevices (avoid solid green icing on boulders!)
+      float ledge=smoothstep(.68,.92,n.y)*smoothstep(.42,.78,meso)*smoothstep(.35,.72,fine);
+      c=mix(c,vec3(.042,.066,.024),ledge*.48);
+
+      // Crisp coarse-grained Hong Kong biotite-quartz-feldspar crystalline speckle (reads crisply at 0.5-15 m!)
+      float close=1.-smoothstep(.006,.16,fw);
+      float xtal1=lrTriV(p+vec3(1.4,6.2,3.8),w,14.0);
+      float xtal2=lrTriV(p+vec3(9.1,2.7,4.3),w,38.0);
+      float xtal3=lrTriV(p+vec3(3.7,8.5,1.2),w,92.0);
+      // Dark biotite flecks & bright feldspar crystals
+      float speckle=(xtal1-.5)*.28+(xtal2-.5)*.34+(xtal3-.5)*.26;
+      c*=clamp(1.+speckle*(.42+.58*close)+(fine-.5)*.28,.55,1.48);
+      float biotite=smoothstep(.76,.92,xtal2*xtal3*1.65)*close;
+      c=mix(c,vec3(.024,.022,.020),biotite*.45);
+      float quartz=smoothstep(.74,.92,(1.-xtal2)*xtal3*1.65)*close;
+      c=mix(c,vec3(.34,.32,.29),quartz*.30);
+
+      // Crisp high-frequency 3D world-space analytic granite micro-relief complementing hardware bumpMap!
+      float bMid=1.-smoothstep(.04,.75,fw);
+      float h0=lrTri(p+vec3(3.1,1.9,4.7),w,2.6);
+      float hx=lrTri(p+vec3(3.16,1.9,4.7),w,2.6);
+      float hy=lrTri(p+vec3(3.1,1.96,4.7),w,2.6);
+      float hz=lrTri(p+vec3(3.1,1.9,4.76),w,2.6);
+      float relief=dot(vec3(hx-h0,hy-h0,hz-h0),normalize(vec3((-.35),.76,.54)))*2.4*bMid;
+      float hf0=lrTriV(p,w,19.0);
+      float hfx=lrTriV(p+vec3(.018,0.,0.),w,19.0);
+      float hfy=lrTriV(p+vec3(0.,.018,0.),w,19.0);
+      float hfz=lrTriV(p+vec3(0.,0.,.018),w,19.0);
+      relief+=dot(vec3(hfx-hf0,hfy-hf0,hfz-hf0),normalize(vec3((-.35),.76,.54)))*1.8*close;
+      c*=clamp(1.+relief,.64,1.34);
+      return c;
+    }
+  `;
+
+  function applyGraniteShader(mat, key, boost = 1.0) {
+    hk.shader(mat, key, `
+      vec3 ln=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz);
+      float fw=max(length(fwidth(hkPos)),1e-4);
+      float lum=dot(outgoingLight,vec3(.29,.56,.15))/max(dot(diffuseColor.rgb,vec3(.29,.56,.15)),.02);
+      vec3 g=lrGranite(hkPos,ln,fw)*${boost.toFixed(2)};
+      g*=.95+.08*smoothstep(130.,184.,hkPos.y)*(.4+.6*max(0.,ln.y));
+      outgoingLight=g*lum;
+    `, {}, LR_GLSL);
+    return mat;
+  }
+
+  function applyTerrainShader(mat, key, isSkirt) {
+    hk.shader(mat, key, `
+      vec3 ln=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz);
+      vec3 tw=abs(ln);tw=pow(tw,vec3(3.5));tw/=max(tw.x+tw.y+tw.z,1e-4);
+      float fw=max(length(fwidth(hkPos)),1e-4);
+      float near=1.-smoothstep(.02,.32,fw);
+      float close=1.-smoothstep(.005,.12,fw);
+      float lum=dot(outgoingLight,vec3(.29,.56,.15))/max(dot(diffuseColor.rgb,vec3(.29,.56,.15)),.02);
+      vec3 vc=diffuseColor.rgb;
+      float gRatio=vc.g/max(max(vc.r,vc.b),.002);
+      float rockMix=1.-smoothstep(1.04,1.32,gRatio);
+
+      // 3D triplanar natural soil, sandy decomposed-granite gravel, humus & fine grass (ZERO camo blotches or slope stretch!)
+      float macro=lrTri(hkPos,tw,.055);
+      float patch2=lrTri(hkPos+vec3(5.2,1.9,3.1),tw,.34);
+      float medium=lrTri(hkPos+vec3(2.1,7.3,4.8),tw,3.2);
+      float sand=lrTriV(hkPos+vec3(8.3,2.4,6.1),tw,14.5);
+      float grit=lrTriV(hkPos+vec3(1.7,5.6,9.2),tw,42.0);
+      float microGrit=lrTriV(hkPos+vec3(6.4,3.1,2.8),tw,96.0);
+
+      // Gentle natural vegetation shade variation (NO leopard/camo spots!)
+      vec3 veg=vc*(.84+.26*macro+.14*(patch2-.5));
+      // Compacted humus earth, warm decomposed-granite sand & fine fallen leaf litter up close
+      vec3 humus=vec3(.052,.042,.030)*(.82+.36*medium);
+      vec3 dryLeaf=vec3(.096,.070,.042)*(.80+.40*sand);
+      vec3 quartzSand=vec3(.175,.152,.122);
+      float earthMask=smoothstep(.42,.78,patch2*.58+medium*.42);
+      veg=mix(veg,mix(humus,dryLeaf,smoothstep(.42,.76,sand)),earthMask*(.28+.38*near));
+
+      // Upper windy ridge dry golden-brown grass & sandy rocky soil (refs/01.jpg, 21.jpg, 24.jpg, 30.jpg!)
+      float ridgeBand=smoothstep(148.,180.,hkPos.y);
+      vec3 ridgeSoil=mix(vec3(.074,.062,.044),vec3(.126,.106,.056),smoothstep(.25,.78,macro*.45+medium*.55));
+      veg=mix(veg,ridgeSoil,ridgeBand*(.36+.26*near));
+
+      // Crisp sandy quartz pebbles & dark leaf-litter micro-speckle (strong on earthy soil, restrained on green moss!)
+      float pebble=smoothstep(.72,.92,sand*grit*1.75)*near*(.12+.88*earthMask);
+      veg=mix(veg,quartzSand,pebble*.32);
+      float leafSpeck=smoothstep(.72,.90,(1.-sand)*grit*1.68)*near;
+      veg=mix(veg,vec3(.028,.020,.012),leafSpeck*.36);
+      // Fine tactile fibrous grain without lumpy dimples!
+      float grain=(medium-.5)*.14+(sand-.5)*.22+(grit-.5)*.28+(microGrit-.5)*.22;
+      veg*=clamp(1.+grain*(.35+.65*near)+close*(microGrit-.5)*.18,.68,1.34);
+
+      // Steep terrain slopes naturally expose dark weathered granite bedrock (eliminates grassy vertical stretch!)
+      float steepRock=smoothstep(.64,.24,abs(ln.y))*smoothstep(115.,155.,hkPos.y);
+      vec3 rock=lrGranite(hkPos,ln,fw);
+      vec3 surface=mix(veg,rock,clamp(max(rockMix,steepRock*.82),0.,1.));
+      outgoingLight=surface*lum;
+      ${isSkirt ? `
+      // Clean subtle edge feather strictly at the very outer low toe (zero blurry green fog over map!)
+      float edgeNoise=lrFbm(hkPos.xz*.038+vec2(9.1,4.7));
+      float a=diffuseColor.a;
+      outgoingLight=mix(vec3(.015,.026,.020),outgoingLight,smoothstep(0.,.55,a));
+      diffuseColor.a=clamp(smoothstep(.04,.94,a+(edgeNoise-.5)*.20)*smoothstep(0.,.18,a),0.,1.);
+      ` : ""}
+    `, {}, LR_GLSL);
+    return mat;
+  }
+
+  // Crisp 3D triplanar decomposed-granite gravel, compacted mountain dirt & fallen leaf trail-bed shader!
+  function applyTrailShader(mat, key) {
+    hk.shader(mat, key, `
+      vec3 ln=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz);
+      vec3 tw=abs(ln);tw=pow(tw,vec3(3.5));tw/=max(tw.x+tw.y+tw.z,1e-4);
+      float fw=max(length(fwidth(hkPos)),1e-4);
+      float near=1.-smoothstep(.012,.24,fw);
+      float lum=dot(outgoingLight,vec3(.29,.56,.15))/max(dot(diffuseColor.rgb,vec3(.29,.56,.15)),.02);
+      float m1=lrTri(hkPos,tw,.55);
+      float m2=lrTri(hkPos+vec3(4.2,1.5,7.3),tw,3.8);
+      float gravel=lrTriV(hkPos+vec3(2.9,6.4,1.8),tw,16.5);
+      float grit=lrTriV(hkPos+vec3(8.1,3.3,5.2),tw,48.0);
+      float sand=lrTriV(hkPos+vec3(1.2,9.7,4.1),tw,110.0);
+      vec3 dirt=mix(vec3(.068,.056,.042),vec3(.138,.118,.092),smoothstep(.20,.82,m1*.45+m2*.55));
+      vec3 graniteGrit=vec3(.195,.176,.152);
+      vec3 c=mix(dirt,graniteGrit,smoothstep(.58,.86,gravel*grit*1.65)*(.45+.55*near));
+      float darkSpeck=smoothstep(.68,.90,(1.-gravel)*sand*1.75)*near;
+      c=mix(c,vec3(.032,.026,.020),darkSpeck*.46);
+      float fine=(m2-.5)*.16+(gravel-.5)*.24+(grit-.5)*.28+(sand-.5)*.22;
+      c*=clamp(1.+fine*(.45+.55*near),.64,1.38);
+      outgoingLight=c*lum;
+    `, {}, LR_GLSL);
+    return mat;
+  }
+
+  // Timber, weathered faux-log concrete, and trail post textures
   const timberTex = makeTex(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = "#5c4a38"; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#5a4938"; ctx.fillRect(0, 0, w, h);
     const rt = hk.rng(49504);
     for (let y = 0; y < h; y += 2) {
-      const shade = 74 + Math.floor(Math.sin(y * 0.14) * 12 + rt() * 18);
-      ctx.fillStyle = `rgb(${shade + 12},${shade - 2},${shade - 16})`;
+      const shade = 70 + Math.floor(Math.sin(y * 0.14) * 10 + rt() * 16);
+      ctx.fillStyle = `rgb(${shade + 10},${shade - 2},${shade - 14})`;
       ctx.fillRect(0, y, w, 2);
     }
     for (let i = 0; i < 1800; i++) {
-      ctx.fillStyle = rt() > 0.5 ? "rgba(210,198,176,0.12)" : "rgba(32,24,18,0.18)";
+      ctx.fillStyle = rt() > 0.5 ? "rgba(196,184,162,0.12)" : "rgba(26,20,14,0.20)";
       ctx.fillRect(rt() * w, rt() * h, 8 + rt() * 34, 1.2);
     }
   }, 1, 1, true);
 
   const fauxLogTex = makeTex(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = "#5b554c"; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#7a756c"; ctx.fillRect(0, 0, w, h);
     const rl = hk.rng(49505);
-    for (let i = 0; i < 90; i++) {
-      ctx.fillStyle = rl() > 0.5 ? "rgba(42,38,34,0.30)" : "rgba(132,126,114,0.22)";
+    for (let i = 0; i < 95; i++) {
+      ctx.fillStyle = rl() > 0.5 ? "rgba(56,52,46,0.32)" : "rgba(156,150,140,0.24)";
       ctx.fillRect(rl() * w, 0, 2 + rl() * 5, h);
     }
-    for (let i = 0; i < 3200; i++) {
-      ctx.fillStyle = rl() > 0.5 ? "rgba(162,158,144,0.18)" : "rgba(36,34,30,0.22)";
+    for (let i = 0; i < 3400; i++) {
+      ctx.fillStyle = rl() > 0.5 ? "rgba(182,178,166,0.20)" : "rgba(48,44,38,0.24)";
       ctx.fillRect(rl() * w, rl() * h, 1.5 + rl() * 2.5, 4 + rl() * 14);
     }
   }, 1, 1, true);
 
   const concreteTex = makeTex(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = "#b8b4a8"; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#989488"; ctx.fillRect(0, 0, w, h);
     const rc = hk.rng(49506);
     for (let i = 0; i < 5500; i++) {
-      const g = 148 + Math.floor(rc() * 58);
-      ctx.fillStyle = `rgba(${g},${g - 2},${g - 6},0.32)`;
+      const g = 115 + Math.floor(rc() * 62);
+      ctx.fillStyle = `rgba(${g},${g - 2},${g - 6},0.34)`;
       ctx.fillRect(rc() * w, rc() * h, 1 + rc() * 3, 1 + rc() * 3);
     }
   }, 1, 1, true);
 
-  const cragMat = makeMat(0xffffff, 0.92, {
-    vertexColors: true, map: graniteMap, bumpMap: graniteBump, bumpScale: 0.24,
+  const cragMat = applyGraniteShader(
+    makeMat(0xffffff, 0.90, {bumpMap: graniteBumpTex, bumpScale: 0.24}), "lr-granite-crag-v4", 1.00
+  );
+  const boulderMat = applyGraniteShader(
+    makeMat(0xffffff, 0.89, {bumpMap: graniteBumpTex, bumpScale: 0.22}), "lr-granite-tor-v4", 1.06
+  );
+  const stepMat = applyGraniteShader(
+    makeMat(0xffffff, 0.90, {bumpMap: graniteBumpTex, bumpScale: 0.20}), "lr-granite-step-v4", 1.04
+  );
+  const timberMat = makeMat("#8c7962", 0.88, {map: timberTex});
+  const fauxLogMat = makeMat("#cbc6bc", 0.91, {map: fauxLogTex});
+  const concreteMat = makeMat("#cac6bc", 0.92, {map: concreteTex});
+  // Glossy painted-steel tubular posts & summit plaque crossbar catching bright sky reflection (refs/24.jpg, 20.jpg!)
+  const steelPostMat = makeMat("#1c2220", 0.25, {metalness: 0.64});
+  hk.satin(steelPostMat, 0.45);
+  const crossbarSteelMat = makeMat("#202724", 0.20, {metalness: 0.72});
+  hk.satin(crossbarSteelMat, 0.50);
+
+  const coreTerrainMat = applyTerrainShader(
+    makeMat(0xffffff, 0.94, {vertexColors: true, bumpMap: earthBumpTex, bumpScale: 0.08}), "lr-terrain-core-v4", false
+  );
+  const skirtTerrainMat = applyTerrainShader(
+    makeMat(0xffffff, 0.94, {
+      vertexColors: true, transparent: true, depthWrite: false,
+      bumpMap: earthBumpTex, bumpScale: 0.08,
+      polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+    }), "lr-terrain-skirt-v4", true
+  );
+
+  // ── 2. High-Resolution Official HK LandsD 5 m DTM Contoured Mountain + Gentle Wooded Foothills ──
+  const terrainInfo = buildContouredTerrain(terrain, d5, 180, 48, 16, {
+    coreMat: coreTerrainMat,
+    skirtMat: skirtTerrainMat,
+    canopyRelief: 0,
   });
-  const boulderMat = makeMat(0xffffff, 0.91, {
-    vertexColors: true, map: graniteMap, bumpMap: graniteBump, bumpScale: 0.16,
-  });
-  const timberMat = makeMat("#8a745c", 0.86, {map: timberTex, bumpMap: graniteBump, bumpScale: 0.015});
-  const fauxLogMat = makeMat("#746e63", 0.92, {map: fauxLogTex, bumpMap: graniteBump, bumpScale: 0.022});
-  const concreteMat = makeMat("#c8c4b8", 0.90, {map: concreteTex});
-  const steelPostMat = makeMat("#2f3335", 0.48, {metalness: 0.42});
-  hk.satin(steelPostMat, 0.35);
 
-  // ── 2. High-Resolution Official HK LandsD 5 m DTM Terrain Mesh (Organic Trimmed Footprint) ──
-  buildTerrainMesh(terrain, d5, 128, 97, groundDetail);
+  // ── 3. Mount All 6 Sculpted Blender 5.2.6 LTS Assets (Identical in mapExterior & viewer) ──
 
-  // ── 3. Mount All 6 Original Blender 5.2.6 LTS Sculpted Assets ──
-  // (Identical counts & visibility in mapExterior and viewer — verified by hybrid.mjs!)
-
-  // 3a. Lion Head overhanging granite monolith & sheer cliff crag (anchor: -142, 160, 0)
-  const headGeo = addRockVertexTint(addBoxUV(window.lrLionHeadCrag(T), 0.055, [-142, 160, 0]), -142, 160, 0, 178);
+  // 3a. Unified spheroidally-weathered Lion Head granite dome + embedded east buttresses (anchor: -142, 160, 0)
+  const headGeo = addBoxUV(window.lrLionHeadCrag(T), 0.42);
   const headMesh = new T.Mesh(headGeo, cragMat);
   headMesh.position.set(-142, 160, 0);
   headMesh.castShadow = headMesh.receiveShadow = true;
   crags.add(headMesh);
 
-  // 3b. Middle Peak cliff, Hind Paw Buttress & Lion's Belly Granite Slab (anchor: 0, 120, 40)
-  const bellyGeo = addRockVertexTint(addBoxUV(window.lrBellyCliffs(T), 0.050, [0, 120, 40]), 0, 120, 40, 174);
+  // 3b. Continuous terrain-hugging Middle Peak south cliff escarpment & compact outcrops (anchor: 0, 120, 40)
+  const bellyGeo = addBoxUV(window.lrBellyCliffs(T), 0.36);
   const bellyMesh = new T.Mesh(bellyGeo, cragMat);
   bellyMesh.position.set(0, 120, 40);
   bellyMesh.castShadow = bellyMesh.receiveShadow = true;
   crags.add(bellyMesh);
 
-  // 3c. Weathered Kowloon Granite Summit & Slope Tor Boulders (InstancedMesh × 20)
-  //     Covers Lion Head crown, Middle Peak crest, East Peak warning sign tors (summit_10.jpg),
-  //     Lion's Tail Ridge, AND rocky lower south hillside outcrops visible in map-close!
-  const torGeo = addRockVertexTint(addBoxUV(window.lrSummitBoulders(T), 0.28), 0, 178, 0, 180);
+  // 3c. Weathered Kowloon Granite Summit, Ridge & Trail Tor Formations (InstancedMesh × 20)
+  const torGeo = addBoxUV(window.lrSummitBoulders(T), 0.85);
   const torSpecs = [
-    // Lion Head asymmetric embedded shoulder & NW brow rocks (no paired "ears" silhouette!)
-    [-133.8, -3.2, 1.38, 1.02, 1.24,  0.42, -1.35],
-    [-149.2, -5.8, 1.18, 0.88, 1.10, -0.78, -1.45],
-    // Middle Peak viewing crest rocks (lionrock_view1_2016.jpg foreground)
-    [ -85.0, 13.5, 1.55, 1.22, 1.35,  0.22, -0.6],
-    [ -68.0, 15.0, 1.45, 1.15, 1.30,  1.10, -0.5],
-    [ -48.0, 16.5, 1.40, 1.18, 1.25, -0.80, -0.5],
-    // Saddle / mid-ridge rock outcrops (summit_12.jpg central crag)
-    [  32.0,  2.5, 1.65, 1.32, 1.40,  0.48, -0.7],
-    [  55.0,  0.5, 1.50, 1.25, 1.32, -0.35, -0.6],
-    // East Peak (495 m) perched boulders right behind cliff warning sign (summit_10.jpg!)
-    [ 127.6, -4.0, 1.25, 1.20, 1.15,  0.15, -0.25],
-    [ 123.5,  2.8, 1.18, 0.96, 1.14,  1.45, -0.45],
-    [ 111.5, -7.2, 1.08, 0.90, 1.04, -1.10, -0.40],
-    // Lion's Tail Ridge (獅尾脊) prominent rocky knolls
-    [ 152.0,  0.5, 1.75, 1.35, 1.50,  0.65, -0.7],
-    [ 185.0, 34.0, 1.85, 1.40, 1.60, -0.40, -0.8],
-    [ 222.0, 84.0, 1.90, 1.45, 1.65,  0.90, -0.8],
-    // Western approach outcrop below Lion Head
-    [-186.0, -18.0, 1.60, 1.28, 1.45, -0.25, -0.7],
-    // Lower south hillside weathered granite boulders (visible at close range in map-close!)
-    [ -18.0, 148.0, 2.10, 1.45, 1.80,  0.35, -0.9],
-    [   6.0, 156.0, 1.90, 1.35, 1.70, -0.82, -0.9],
-    [  24.0, 144.0, 2.25, 1.50, 1.85,  1.20, -1.0],
-    [ -36.0, 158.0, 1.85, 1.30, 1.65, -0.45, -0.8],
-    [  -6.0, 166.0, 1.70, 1.18, 1.55,  0.75, -0.8],
-    [  18.0, 168.0, 1.75, 1.22, 1.50, -1.30, -0.8],
+    // Lion Head summit crown foreground rocks (refs/01.jpg foreground!)
+    [-133.5, -2.6, 1.32, 0.95, 1.18,  0.42, -1.25],
+    [-147.8, -5.2, 1.15, 0.86, 1.08, -0.78, -1.35],
+    // Narrow Middle Peak rocky crest outcrops deeply seated into slope (refs/01.jpg!)
+    [ -88.0,  7.8, 1.24, 0.90, 1.08,  0.22, -1.15],
+    [ -74.0, 10.5, 1.20, 0.88, 1.04,  1.10, -1.10],
+    [ -56.0, 13.0, 1.18, 0.88, 1.02, -0.80, -1.10],
+    // Lion's Neck foreground trailside dark granite outcrops (refs/30.jpg, 22.jpg!)
+    [-108.5,  3.2, 0.92, 0.72, 0.84,  0.65, -0.65],
+    [-101.0,  2.8, 1.05, 0.82, 0.96, -0.42, -0.60],
+    // 495 m East Peak summit dark granite rocks framing the wooden plaque (right edge boulder in refs/21.jpg!)
+    [ 119.2, -3.5, 0.82, 0.68, 0.76,  0.25, -0.55],
+    [ 114.6, -5.0, 0.94, 0.76, 0.86, -1.10, -0.55],
+    [ 117.5, -7.2, 0.88, 0.72, 0.82,  1.35, -0.60],
+    // Shaded forest trail warning sign perched balanced mushroom tor & trail boulders (refs/24.jpg!)
+    [ 127.6, -12.4, 1.18, 1.24, 1.08,  0.15, -0.25],
+    [ 123.5,  -9.9, 0.72, 0.64, 0.68, -0.60, -0.45],
+    [ 128.4,  -8.4, 0.86, 0.78, 0.82,  1.10, -0.45],
+    // Mid-ridge & East Peak scattered dark outcrops
+    [  32.0,  2.5, 1.35, 1.04, 1.18,  0.48, -0.75],
+    [  58.0,  1.5, 1.28, 1.02, 1.14, -0.35, -0.65],
+    [ 152.0,  0.5, 1.48, 1.12, 1.28,  0.65, -0.75],
+    [ 185.0, 34.0, 1.52, 1.14, 1.32, -0.40, -0.85],
+    // Lower south wooded hillside weathered granite boulders (peeking through dense forest in map-close!)
+    [ -16.0, 148.0, 1.65, 1.08, 1.44,  0.35, -0.95],
+    [  10.0, 154.0, 1.55, 1.02, 1.38, -0.82, -0.95],
+    [ -32.0, 158.0, 1.48, 0.98, 1.32, -0.45, -0.85],
   ];
   const torInst = new T.InstancedMesh(torGeo, boulderMat, torSpecs.length);
   const shim = new T.Object3D();
@@ -269,7 +437,7 @@ window.lrCloseDetails = (kit, cfg) => {
   torInst.castShadow = torInst.receiveShadow = true;
   crags.add(torInst);
 
-  // 3d. AFCD 495 m East Peak Wooden Elevation Lectern Plaque (summit_2019.jpg, summit_plate.jpg)
+  // 3d. AFCD 495 m East Peak Two-Plank 44° Tilted Wooden Elevation Plaque + Glossy Steel Crossbar
   const PLAQUE_X = 117.2, PLAQUE_Z = -3.8;
   const PLAQUE_Y = yAt(PLAQUE_X, PLAQUE_Z);
   const PLAQUE_YAW = 0.08;
@@ -280,36 +448,43 @@ window.lrCloseDetails = (kit, cfg) => {
   plaqueMesh.castShadow = plaqueMesh.receiveShadow = true;
   signage.add(plaqueMesh);
 
-  // 3e. AFCD Molded Faux-Timber Concrete Safety Railing (from_east.jpg, trail_rocky.jpg, ridge_east.jpg)
+  // 3e. AFCD Molded Faux-Timber Concrete Safety Railing (File:Lion_Rock_from_east.JPG, Rocky_Sections.jpg)
+  //     Curves cleanly along the south (cliff) edge of the narrow Lion's Neck ridge up to the warning sign!
   const railGeo = addBoxUV(window.lrTrailRailing(T), 1.4);
   const railPaths = [
     [
-      [-122.0, -2.0], [-120.2, -1.5], [-118.4, -1.1], [-116.6, -0.7],
-      [-114.8, -0.3], [-113.0,  0.1], [-111.2,  0.5], [-109.4,  0.9],
-      [-107.6,  1.2], [-105.8,  1.4], [-104.0,  1.6], [-102.2,  1.8],
+      [-117.4, -0.05], [-115.6,  0.35], [-113.8,  0.75], [-112.0,  1.10],
+      [-110.2,  1.40], [-108.4,  1.65], [-106.6,  1.85], [-104.8,  2.00],
+      [-103.0,  2.05], [-101.2,  2.00], [ -99.4,  1.85], [ -97.6,  1.60],
     ],
     [
       [108.5, -24.0], [109.6, -22.2], [110.7, -20.5], [111.8, -18.8],
       [112.9, -17.1], [114.0, -15.4], [115.1, -13.7],
     ],
   ];
+  // Build exact right-handed plumb-vertical-post shear basis per span so EVERY vertical post stands 100% plumb
+  // and EVERY twin rail connects precisely into the centers of both adjacent posts (ZERO floating air gap!).
   const railMats = [];
+  const endPostGeo = addBoxUV(new T.CylinderGeometry(0.064, 0.072, 1.48, 10), 1.4);
   for (const pts of railPaths) {
     for (let i = 0; i < pts.length - 1; i++) {
       const [x0, z0] = pts[i], [x1, z1] = pts[i + 1];
       const y0 = yAt(x0, z0), y1 = yAt(x1, z1);
       const dx = x1 - x0, dz = z1 - z0, dy = y1 - y0;
-      const horiz = Math.hypot(dx, dz);
-      const yaw = Math.atan2(-dz, dx);
-      const pitch = Math.atan2(dy, horiz);
-      const qYaw = new T.Quaternion().setFromAxisAngle(v(0, 1, 0), yaw);
-      const qSlope = new T.Quaternion().setFromAxisAngle(v(0, 0, 1), clamp(pitch, -0.42, 0.42));
-      shim.position.set(x0, y0, z0);
-      shim.quaternion.copy(qYaw).multiply(qSlope);
-      shim.scale.set(horiz / 1.85, 1, 1);
-      shim.updateMatrix();
-      railMats.push(shim.matrix.clone());
+      const horiz = Math.hypot(dx, dz) || 1;
+      const eX = v(dx / 1.85, dy / 1.85, dz / 1.85);
+      const eY = v(0, 1, 0);
+      const eZ = v(-dz / horiz, 0, dx / horiz);
+      const m = new T.Matrix4().makeBasis(eX, eY, eZ);
+      m.setPosition(x0, y0, z0);
+      railMats.push(m);
     }
+    // Terminal plumb vertical end-post closing the final span cleanly
+    const [ex, ez] = pts[pts.length - 1];
+    const ep = new T.Mesh(endPostGeo, fauxLogMat);
+    ep.position.set(ex, yAt(ex, ez) + 0.39, ez);
+    ep.castShadow = ep.receiveShadow = true;
+    trails.add(ep);
   }
   const railInst = new T.InstancedMesh(railGeo, fauxLogMat, railMats.length);
   railMats.forEach((m, i) => railInst.setMatrixAt(i, m));
@@ -317,8 +492,7 @@ window.lrCloseDetails = (kit, cfg) => {
   railInst.castShadow = railInst.receiveShadow = true;
   trails.add(railInst);
 
-  // 3f. AFCD MacLehose Trail Section 5 Concrete Distance Post M105 (OSM node 1102084615)
-  //     Faces NNW toward hikers walking MacLehose Trail Section 5 beside the west spur!
+  // 3f. North Trail Concrete Distance Post (OSM node 1102084615; unphotographed lettering intentionally omitted)
   const M105_X = -132.5, M105_Z = -196.0;
   const M105_Y = yAt(M105_X, M105_Z);
   const M105_YAW = PI - 0.16;
@@ -329,34 +503,34 @@ window.lrCloseDetails = (kit, cfg) => {
   m105Mesh.castShadow = m105Mesh.receiveShadow = true;
   signage.add(m105Mesh);
 
-  // ── 4. High-Resolution Vector Canvas Permanent AFCD Signage (100% Photo-Verified) ──
+  // ── 4. High-Resolution Vector Canvas Permanent Signage (100% Verbatim Dated-Photo Verified ONLY!) ──
 
-  // 4a. Front carved wooden faceplate on the 495 m Summit Lectern Plaque (summit_2019.jpg)
+  // 4a. Carved two-plank wooden faceplate on the 495 m Summit Lectern Plaque (File:Lion_Rock_Summit.jpg, 2019-07-25)
   const plaqueTex = hk.canvas(1024, 580, (ctx, w, h) => {
-    ctx.fillStyle = "#6c5944"; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#5b4b38"; ctx.fillRect(0, 0, w, h);
     const r = hk.rng(49510);
     for (let y = 0; y < h; y += 2) {
-      const n = Math.floor(Math.sin(y * 0.11) * 8 + r() * 14);
-      ctx.fillStyle = `rgb(${102 + n},${86 + n},${66 + n})`;
+      const n = Math.floor(Math.sin(y * 0.12) * 8 + r() * 14);
+      ctx.fillStyle = `rgb(${84 + n},${70 + n},${52 + n})`;
       ctx.fillRect(0, y, w, 2);
     }
-    for (let i = 0; i < 4000; i++) {
-      ctx.fillStyle = r() > 0.5 ? "rgba(218,208,186,0.10)" : "rgba(38,28,20,0.14)";
-      ctx.fillRect(r() * w, r() * h, 14 + r() * 54, 1.5);
+    for (let i = 0; i < 4200; i++) {
+      ctx.fillStyle = r() > 0.5 ? "rgba(212,202,180,0.11)" : "rgba(26,20,14,0.18)";
+      ctx.fillRect(r() * w, r() * h, 14 + r() * 58, 1.5);
     }
-    ctx.fillStyle = "rgba(32,24,18,0.82)";
-    ctx.fillRect(0, 204, w, 6);
-    ctx.fillRect(0, 386, w, 6);
-    ctx.strokeStyle = "#f1eee6"; ctx.lineWidth = 10;
-    ctx.strokeRect(26, 22, w - 52, h - 44);
-    // Bottom-left circular AFCD Country Parks pine emblem
-    const ex = 118, ey = 468, er = 54;
+    // Single authentic horizontal plank joint seam between upper (獅子山) & lower plank (refs/21.jpg & 20.jpg!)
+    ctx.fillStyle = "rgba(22,16,12,0.88)";
+    ctx.fillRect(0, 224, w, 7);
+    ctx.strokeStyle = "#f2efe6"; ctx.lineWidth = 10;
+    ctx.strokeRect(24, 20, w - 48, h - 40);
+    // Country Parks circular pine emblem (bottom-left, refs/21.jpg)
+    const ex = 122, ey = 466, er = 54;
     ctx.save();
-    ctx.beginPath(); ctx.arc(ex, ey, er, 0, PI * 2); ctx.fillStyle = "#527d55"; ctx.fill();
-    ctx.lineWidth = 5; ctx.strokeStyle = "#1b3324"; ctx.stroke();
-    ctx.beginPath(); ctx.arc(ex, ey, er - 9, 0, PI * 2); ctx.fillStyle = "#8ab485"; ctx.fill();
-    ctx.beginPath(); ctx.arc(ex, ey, er - 9, 0.25, PI - 0.25); ctx.fillStyle = "#3f87b4"; ctx.fill();
-    ctx.fillStyle = "#183c26";
+    ctx.beginPath(); ctx.arc(ex, ey, er, 0, TAU); ctx.fillStyle = "#4d7850"; ctx.fill();
+    ctx.lineWidth = 5; ctx.strokeStyle = "#193022"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(ex, ey, er - 9, 0, TAU); ctx.fillStyle = "#88b282"; ctx.fill();
+    ctx.beginPath(); ctx.arc(ex, ey, er - 9, 0.25, PI - 0.25); ctx.fillStyle = "#3c85b2"; ctx.fill();
+    ctx.fillStyle = "#163822";
     ctx.beginPath();
     ctx.moveTo(ex, ey - 38); ctx.lineTo(ex + 22, ey - 8); ctx.lineTo(ex + 10, ey - 8);
     ctx.lineTo(ex + 28, ey + 18); ctx.lineTo(ex - 28, ey + 18); ctx.lineTo(ex - 10, ey - 8);
@@ -364,230 +538,200 @@ window.lrCloseDetails = (kit, cfg) => {
     ctx.fillRect(ex - 5, ey + 18, 10, 12);
     ctx.restore();
     function drawText(txt, x, y, font, align = "center") {
+      ctx.save();
       ctx.font = font; ctx.textAlign = align; ctx.textBaseline = "middle";
-      ctx.fillStyle = "rgba(28,22,16,0.72)"; ctx.fillText(txt, x + 3, y + 3);
+      ctx.shadowColor = "rgba(22,16,12,0.78)"; ctx.shadowOffsetX = 3; ctx.shadowOffsetY = 3;
       ctx.fillStyle = "#f7f5ee"; ctx.fillText(txt, x, y);
+      ctx.restore();
     }
-    drawText("獅   子   山", w * 0.51, 114, "700 116px 'Noto Serif TC', 'PMingLiU', serif");
-    drawText("LION    ROCK", w * 0.51, 296, "700 84px 'Arial', sans-serif");
-    drawText("高 度", 320, 434, "700 44px 'Noto Sans TC', sans-serif");
-    drawText("Altitude", 320, 496, "700 48px 'Arial', sans-serif");
-    drawText("495", 585, 466, "700 94px 'Arial', sans-serif");
-    drawText("米", 760, 434, "700 44px 'Noto Sans TC', sans-serif");
-    drawText("M", 760, 496, "700 50px 'Arial', sans-serif");
+    drawText("獅   子   山", w * 0.51, 122, "700 122px 'Noto Serif TC', 'PMingLiU', serif");
+    drawText("LION    ROCK", w * 0.52, 316, "700 84px 'Arial', sans-serif");
+    drawText("高度", 344, 424, "700 44px 'Noto Sans TC', sans-serif");
+    drawText("Altitude", 344, 492, "700 48px 'Arial', sans-serif");
+    drawText("495", 594, 460, "700 96px 'Arial', sans-serif");
+    drawText("米", 772, 424, "700 44px 'Noto Sans TC', sans-serif");
+    drawText("M", 772, 492, "700 50px 'Arial', sans-serif");
   });
   plaqueTex.anisotropy = 8;
   const plaqueFace = new T.Mesh(
-    new T.PlaneGeometry(1.18, 0.65),
-    new T.MeshStandardMaterial({map: plaqueTex, roughness: 0.82})
+    new T.PlaneGeometry(1.19, 0.66),
+    new T.MeshStandardMaterial({map: plaqueTex, roughness: 0.84})
   );
-  const TILT = -42 * PI / 180;
+  const TILT = -44 * PI / 180;
   const pGroup = new T.Group();
   pGroup.position.set(PLAQUE_X, PLAQUE_Y, PLAQUE_Z);
   pGroup.rotation.y = PLAQUE_YAW;
-  plaqueFace.position.set(0, 1.18 + 0.038 * Math.sin(-TILT), 0.02 + 0.038 * Math.cos(-TILT));
+  plaqueFace.position.set(0, 1.12 + 0.039 * Math.sin(-TILT), 0.02 + 0.039 * Math.cos(-TILT));
   plaqueFace.rotation.x = TILT;
   pGroup.add(plaqueFace);
+  // Glossy dark-painted tubular steel horizontal crossbar under the wooden board (refs/20.jpg!)
+  const pCrossbar = new T.Mesh(new T.CylinderGeometry(0.028, 0.028, 0.86, 16), crossbarSteelMat);
+  pCrossbar.rotation.z = PI / 2;
+  pCrossbar.position.set(0, 0.78, -0.02);
+  pCrossbar.castShadow = pCrossbar.receiveShadow = true;
+  pGroup.add(pCrossbar);
+  // Steel mounting collars tying crossbar cleanly to twin posts
+  for (const sx of [-0.42, 0.42]) {
+    const collar = new T.Mesh(new T.CylinderGeometry(0.052, 0.052, 0.075, 12), crossbarSteelMat);
+    collar.position.set(sx, 0.78, -0.02);
+    pGroup.add(collar);
+  }
   signage.add(pGroup);
 
-  // 4b. Authentic AFCD Red-Bordered Cliff Warning Signs (懸崖危險 切勿前進)
+  // 4b. Authentic Red-Bordered White Cliff Warning Sign (verbatim from 2013 refs/30.jpg & 2021 refs/24.jpg!)
+  //     - Crimson red outer border; crisp white interior panel
+  //     - Left: black-framed white-line falling-off-cliff pictogram + bold black "DANGER" below
+  //     - Right: single vertical column of black "懸崖危險 切勿前進"
+  //     - Bottom red border: white "郊野公園及海岸公園管理局" / "Country and Marine Parks Authority" (2021 refs/24.jpg!)
+  //     - Glossy painted-enamel metal plate sheen + painted tubular steel posts + rear mounting clamps!
   const warnTex = hk.canvas(512, 384, (ctx, w, h) => {
-    ctx.fillStyle = "#b82c25"; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = "#f2efe8"; ctx.lineWidth = 6; ctx.strokeRect(8, 8, w - 16, h - 16);
-    ctx.fillStyle = "#f4f2ec"; ctx.fillRect(28, 28, 304, 248);
-    ctx.fillStyle = "#1c1e1f"; ctx.fillRect(42, 42, 276, 220);
-    ctx.fillStyle = "#f4f2ec";
+    // Crimson red outer frame
+    ctx.fillStyle = "#b02b27"; ctx.fillRect(0, 0, w, h);
+    // Clean white inner signboard field
+    ctx.fillStyle = "#f2f1ec"; ctx.fillRect(26, 26, w - 52, h - 78);
+    // Left black-bordered falling-off-cliff pictogram box
+    ctx.fillStyle = "#181a1c"; ctx.fillRect(46, 40, 274, 214);
+    ctx.strokeStyle = "#f2f1ec"; ctx.lineWidth = 4;
+    ctx.strokeRect(52, 46, 262, 202);
+    // White cliff silhouette on left inside black box + white-line falling hiker on right (refs/30.jpg!)
+    ctx.fillStyle = "#f2f1ec";
     ctx.beginPath();
-    ctx.moveTo(42, 42); ctx.lineTo(158, 42); ctx.lineTo(168, 92);
-    ctx.lineTo(148, 128); ctx.lineTo(132, 178); ctx.lineTo(140, 262);
-    ctx.lineTo(42, 262); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = "#f4f2ec"; ctx.lineWidth = 8; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.arc(212, 114, 14, 0, PI * 2); ctx.fill();
+    ctx.moveTo(52, 46); ctx.lineTo(176, 46); ctx.lineTo(188, 92);
+    ctx.lineTo(164, 134); ctx.lineTo(148, 184); ctx.lineTo(156, 248);
+    ctx.lineTo(52, 248); ctx.closePath(); ctx.fill();
+    // Jagged dark rock lines on cliff edge
+    ctx.strokeStyle = "#181a1c"; ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.moveTo(205, 130); ctx.lineTo(188, 174);
-    ctx.moveTo(198, 144); ctx.lineTo(234, 132);
-    ctx.moveTo(198, 144); ctx.lineTo(174, 124);
-    ctx.moveTo(188, 174); ctx.lineTo(220, 206);
-    ctx.moveTo(188, 174); ctx.lineTo(170, 212);
+    ctx.moveTo(158, 72); ctx.lineTo(140, 118); ctx.lineTo(132, 168);
     ctx.stroke();
-    ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.arc(228, 152, 24, -0.6, 0.7); ctx.stroke();
-    ctx.fillStyle = "#f8f6f0";
-    ctx.font = "700 34px 'Noto Sans TC', sans-serif";
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ["懸", "崖", "危", "險"].forEach((ch, i) => ctx.fillText(ch, 444, 64 + i * 54));
-    ["切", "勿", "前", "進"].forEach((ch, i) => ctx.fillText(ch, 384, 64 + i * 54));
-    ctx.fillStyle = "#f4f2ec"; ctx.fillRect(28, 288, 456, 68);
-    ctx.fillStyle = "#b82c25"; ctx.font = "800 30px Arial, sans-serif";
-    ctx.textAlign = "left"; ctx.fillText("DANGER", 44, 314);
-    ctx.fillStyle = "#1c1e1f"; ctx.font = "700 22px Arial, sans-serif";
-    ctx.fillText("Steep Cliff. Do Not Proceed.", 44, 342);
-  });
-  const afcdSubTex = hk.canvas(512, 96, (ctx, w, h) => {
-    ctx.fillStyle = "#eceae2"; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = "#4c544e"; ctx.lineWidth = 4; ctx.strokeRect(4, 4, w - 8, h - 8);
-    ctx.fillStyle = "#243b2c"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    // Falling stick figure in white
+    ctx.fillStyle = "#f2f1ec"; ctx.strokeStyle = "#f2f1ec"; ctx.lineWidth = 8; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.arc(240, 108, 13, 0, TAU); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(232, 124); ctx.lineTo(214, 168);
+    ctx.moveTo(224, 138); ctx.lineTo(264, 126);
+    ctx.moveTo(224, 138); ctx.lineTo(198, 118);
+    ctx.moveTo(214, 168); ctx.lineTo(248, 204);
+    ctx.moveTo(214, 168); ctx.lineTo(194, 208);
+    ctx.stroke();
+    // Motion arc lines
+    ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.arc(258, 146, 22, -0.55, 0.75); ctx.stroke();
+
+    // Bold black "DANGER" directly below pictogram on white background (no unverified small English sub-line!)
+    ctx.fillStyle = "#181a1c";
+    ctx.font = "800 32px Arial, sans-serif";
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText("DANGER", 48, 286);
+
+    // Right white field: SINGLE vertical column of crisp BLACK characters "懸崖危險 切勿前進" (refs/30.jpg & 24.jpg!)
+    ctx.fillStyle = "#181a1c";
     ctx.font = "700 28px 'Noto Sans TC', sans-serif";
-    ctx.fillText("漁農自然護理署 · 郊野公園及海岸公園管理局", w / 2, 34);
-    ctx.font = "600 18px Arial, sans-serif";
-    ctx.fillText("Agriculture, Fisheries and Conservation Department", w / 2, 70);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ["懸", "崖", "危", "險"].forEach((ch, i) => ctx.fillText(ch, 404, 62 + i * 32));
+    ["切", "勿", "前", "進"].forEach((ch, i) => ctx.fillText(ch, 404, 202 + i * 32));
+
+    // Bottom crimson red frame: verbatim 2021 authority credit with generous left/right margins & central spacing!
+    ctx.fillStyle = "#f4f2ec";
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    ctx.font = "700 13.5px 'Noto Sans TC', sans-serif";
+    ctx.fillText("郊野公園及海岸公園管理局", 38, 358);
+    ctx.textAlign = "right";
+    ctx.font = "600 12.2px Arial, sans-serif";
+    ctx.fillText("Country and Marine Parks Authority", w - 38, 358);
+  });
+  warnTex.anisotropy = 8;
+
+  const signPlateFrontMat = new T.MeshStandardMaterial({
+    map: warnTex, roughness: 0.22, metalness: 0.28,
+  });
+  hk.satin(signPlateFrontMat, 0.35);
+  const signBackMat = new T.MeshStandardMaterial({
+    color: "#363b3e", roughness: 0.32, metalness: 0.58,
   });
 
-  function addCliffWarningSign(x, z, yaw, scale = 1.0) {
+  function addCliffWarningSign(x, z, yaw, scale = 1.0, height = 1.82) {
     const g = new T.Group();
     const y = yAt(x, z);
     g.position.set(x, y, z);
     g.rotation.y = yaw;
-    const h = 1.65 * scale, bw = 0.86 * scale, bh = 0.64 * scale;
-    const postGeo = new T.CylinderGeometry(0.028 * scale, 0.030 * scale, h + 0.45, 8);
+    const h = height * scale, bw = 0.86 * scale, bh = 0.64 * scale;
+    const postGeo = new T.CylinderGeometry(0.024 * scale, 0.026 * scale, h + 0.45, 10);
     for (const sx of [-bw * 0.44, bw * 0.44]) {
       const p = new T.Mesh(postGeo, steelPostMat);
       p.position.set(sx, (h - 0.35) * 0.5, 0);
       p.castShadow = p.receiveShadow = true;
       g.add(p);
     }
-    const board = new T.Mesh(new T.BoxGeometry(bw, bh, 0.024 * scale), steelPostMat);
-    board.position.set(0, h - bh * 0.52, 0);
+    // Painted-steel sign backing plate + glossy enameled graphic front face cleanly mounted IN FRONT of twin posts!
+    const boardY = h - bh * 0.50;
+    const board = new T.Mesh(new T.BoxGeometry(bw, bh, 0.018 * scale), signBackMat);
+    board.position.set(0, boardY, 0.036 * scale);
     board.castShadow = board.receiveShadow = true;
     g.add(board);
-    const faceMat = new T.MeshStandardMaterial({map: warnTex, roughness: 0.45});
-    for (const side of [1, -1]) {
-      const face = new T.Mesh(new T.PlaneGeometry(bw * 0.96, bh * 0.95), faceMat);
-      face.position.set(0, h - bh * 0.52, side * (0.014 * scale));
-      if (side < 0) face.rotation.y = PI;
-      g.add(face);
+    const face = new T.Mesh(new T.PlaneGeometry(bw * 0.99, bh * 0.98), signPlateFrontMat);
+    face.position.set(0, boardY, 0.047 * scale);
+    g.add(face);
+    // Rear horizontal steel mounting brackets & tubular post clamp collars tying board behind to twin posts
+    for (const dy of [-bh * 0.30, bh * 0.30]) {
+      const bar = new T.Mesh(new T.BoxGeometry(bw * 0.94, 0.032 * scale, 0.018 * scale), steelPostMat);
+      bar.position.set(0, boardY + dy, 0.018 * scale);
+      g.add(bar);
+      for (const sx of [-bw * 0.44, bw * 0.44]) {
+        const clampCollar = new T.Mesh(new T.CylinderGeometry(0.034 * scale, 0.034 * scale, 0.044 * scale, 10), steelPostMat);
+        clampCollar.position.set(sx, boardY + dy, 0);
+        g.add(clampCollar);
+      }
     }
-    const sub = new T.Mesh(new T.BoxGeometry(bw * 0.92, 0.17 * scale, 0.018 * scale), steelPostMat);
-    sub.position.set(0, h - bh - 0.14 * scale, 0);
-    g.add(sub);
-    const subFace = new T.Mesh(new T.PlaneGeometry(bw * 0.90, 0.16 * scale), new T.MeshStandardMaterial({map: afcdSubTex, roughness: 0.55}));
-    subFace.position.set(0, h - bh - 0.14 * scale, 0.011 * scale);
-    g.add(subFace);
     signage.add(g);
   }
-  addCliffWarningSign(-115.2, -0.2, 1.38, 1.0);
-  addCliffWarningSign(122.4, -4.1, -0.35, 1.24);
+  // Sign 1: Lion's Neck cleft sign standing cleanly CLEAR above & inward of the railing (ZERO crossbar clipping!)
+  //         Top height y ~ 170.5 + 1.82 = 172.3 m (cleanly 1.2 m below Spatial Probe #2 at y = 173.5 m!)
+  addCliffWarningSign(-116.0, -0.55, 1.46, 1.0, 1.82);
+  // Sign 2: Shaded rocky forest approach trail nook near East Peak per 2021 File:Lion_Rock_10.jpg (refs/24.jpg!)
+  //         Framed tightly by gnarled dark multi-stem trees & balanced perched granite tor behind it!
+  addCliffWarningSign(126.2, -9.2, -0.45, 1.08, 1.76);
 
-  // 4c. MacLehose Trail Sec. 5 Distance Post M105 Faceplate & Number Band (OSM node 1102084615)
-  const m105TopTex = hk.canvas(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = "#3a403c"; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = "#e8c448"; ctx.lineWidth = 8; ctx.strokeRect(10, 10, w - 20, h - 20);
-    ctx.fillStyle = "#f4d24e"; ctx.font = "800 66px Arial, sans-serif";
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText("M105", w / 2, 76);
-    ctx.fillStyle = "#f2efe8"; ctx.font = "700 26px 'Noto Sans TC', sans-serif";
-    ctx.fillText("麥理浩徑", w / 2, 136);
-    ctx.font = "600 20px Arial, sans-serif";
-    ctx.fillText("MacLehose Trail", w / 2, 168);
-    ctx.fillStyle = "#d8d6ce"; ctx.font = "700 22px monospace";
-    ctx.fillText("KK 099 747", w / 2, 212);
-  });
-  const m105SideTex = hk.canvas(128, 384, (ctx, w, h) => {
-    ctx.fillStyle = "#b8b4a8"; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = "#2b302e"; ctx.fillRect(10, 14, w - 20, h - 28);
-    ctx.fillStyle = "#f4d24e"; ctx.font = "800 56px Arial, sans-serif";
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ["M", "1", "0", "5"].forEach((ch, i) => ctx.fillText(ch, w / 2, 72 + i * 80));
+  // 4c. Weathered Uninscribed Trail Post Recessed Marker Plates (OSM node 1102084615; zero unphotographed text!)
+  const postRecessTex = hk.canvas(128, 128, (ctx, w, h) => {
+    ctx.fillStyle = "#8a867b"; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#262b29"; ctx.fillRect(10, 10, w - 20, h - 20);
+    const rp = hk.rng(49529);
+    for (let i = 0; i < 600; i++) {
+      const v0 = 32 + Math.floor(rp() * 28);
+      ctx.fillStyle = `rgba(${v0},${v0 + 3},${v0 + 2},0.35)`;
+      ctx.fillRect(10 + rp() * (w - 20), 10 + rp() * (h - 20), 2 + rp() * 5, 2 + rp() * 5);
+    }
+    ctx.strokeStyle = "#62665e"; ctx.lineWidth = 4;
+    ctx.strokeRect(14, 14, w - 28, h - 28);
   });
   const m105Group = new T.Group();
   m105Group.position.set(M105_X, M105_Y, M105_Z);
   m105Group.rotation.y = M105_YAW;
-  const m105Plate = new T.Mesh(new T.PlaneGeometry(0.195, 0.215), new T.MeshStandardMaterial({map: m105TopTex, roughness: 0.55}));
+  const m105PlateMat = new T.MeshStandardMaterial({map: postRecessTex, roughness: 0.62, metalness: 0.12});
+  const m105Plate = new T.Mesh(new T.PlaneGeometry(0.195, 0.215), m105PlateMat);
   m105Plate.position.set(0, 1.135, 0.008);
   m105Plate.rotation.x = -PI / 2 + 32 * PI / 180;
   m105Group.add(m105Plate);
-  const m105Front = new T.Mesh(new T.PlaneGeometry(0.145, 0.50), new T.MeshStandardMaterial({map: m105SideTex, roughness: 0.65}));
+  const m105Front = new T.Mesh(new T.PlaneGeometry(0.145, 0.50), m105PlateMat);
   m105Front.position.set(0, 0.61, 0.128);
   m105Group.add(m105Front);
   signage.add(m105Group);
 
-  // 4d. AFCD Lion Rock Country Park Wooden Directional Signposts & Rugged-Trail Caution Boards
-  //     Placed at BOTH verified MacLehose Trail Sec. 5 summit approaches:
-  //     (1) West Approach right beside M105 (-129.8, -195.0): 0.4 km to Lion Rock West Cliff
-  //     (2) East Spur above Garter Pass (148.0, -94.0): 0.5 km stone steps to Lion Rock Summit
-  const ruggedTex = hk.canvas(512, 320, (ctx, w, h) => {
-    ctx.fillStyle = "#f3efe6"; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = "#b82c25"; ctx.fillRect(0, 0, w, 66);
-    ctx.strokeStyle = "#b82c25"; ctx.lineWidth = 8; ctx.strokeRect(4, 4, w - 8, h - 8);
-    ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.font = "800 34px 'Noto Sans TC', sans-serif";
-    ctx.fillText("警告  WARNING", w / 2, 34);
-    ctx.fillStyle = "#1c1e1f";
-    ctx.font = "700 28px 'Noto Sans TC', sans-serif";
-    ctx.fillText("此段路艱險難行，只宜有經驗", w / 2, 118);
-    ctx.fillText("及裝備良好的人士前往。", w / 2, 158);
-    ctx.font = "600 20px Arial, sans-serif";
-    ctx.fillText("Rugged & Steep Trail. Experienced &", w / 2, 214);
-    ctx.fillText("Well-Equipped Hikers Only.", w / 2, 244);
-    ctx.fillStyle = "#2b4d37"; ctx.font = "700 18px 'Noto Sans TC', sans-serif";
-    ctx.fillText("漁農自然護理署 · 獅子山郊野公園", w / 2, 290);
-  });
+  // ── 5. Narrow Rugged Dirt/Rock Ridge Path & Tightly Interlocked Dark Natural Rubble Steps (refs/23.jpg, 01.jpg) ──
+  //    REMOVED headSpur smooth beige sand ramp & giant formal stairs charging up Lion's Head!
+  //    REMOVED rigid zig-zag stairs cutting across the forested north-west slope (summitTrail[29..36])!
+  const pathMat = applyTrailShader(
+    makeMat(0xffffff, 0.95, {bumpMap: trailBumpTex, bumpScale: 0.22}), "lr-trail-earth-v4"
+  );
 
-  function addTrailSignpostCluster(sx, sz, distSummit, rot1, rot2, warnOffX, warnOffZ, warnYaw) {
-    const sy = yAt(sx, sz);
-    const g = new T.Group();
-    g.position.set(sx, sy, sz);
-    const spPost = new T.Mesh(new T.BoxGeometry(0.16, 2.55, 0.16), timberMat);
-    spPost.position.set(0, 1.10, 0); spPost.castShadow = spPost.receiveShadow = true;
-    g.add(spPost);
-    const spCap = new T.Mesh(new T.ConeGeometry(0.115, 0.11, 4), timberMat);
-    spCap.position.set(0, 2.43, 0); spCap.rotation.y = PI / 4;
-    g.add(spCap);
-    function addFinger(labelZh, labelEn, distText, yH, rotY) {
-      const fg = new T.Group();
-      fg.position.set(0, yH, 0); fg.rotation.y = rotY;
-      const arm = new T.Mesh(new T.BoxGeometry(1.14, 0.24, 0.042), timberMat);
-      arm.position.set(0.47, 0, 0); arm.castShadow = arm.receiveShadow = true;
-      fg.add(arm);
-      const tex = hk.canvas(512, 128, (ctx, w, h) => {
-        ctx.fillStyle = "#594534"; ctx.fillRect(0, 0, w, h);
-        ctx.strokeStyle = "#eae5d9"; ctx.lineWidth = 5; ctx.strokeRect(6, 6, w - 12, h - 12);
-        ctx.fillStyle = "#f7f4ec"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
-        ctx.font = "700 44px 'Noto Sans TC', sans-serif"; ctx.fillText(labelZh, 26, 44);
-        ctx.font = "700 28px Arial, sans-serif"; ctx.fillText(labelEn, 26, 92);
-        ctx.textAlign = "right"; ctx.font = "700 34px Arial, sans-serif";
-        ctx.fillText(distText, w - 26, 66);
-      });
-      for (const s of [1, -1]) {
-        const f = new T.Mesh(new T.PlaneGeometry(1.08, 0.21), new T.MeshStandardMaterial({map: tex, roughness: 0.78}));
-        f.position.set(0.47, 0, s * 0.023);
-        if (s < 0) f.rotation.y = PI;
-        fg.add(f);
-      }
-      g.add(fg);
-    }
-    addFinger("獅子山", "Lion Rock", distSummit, 2.12, rot1);
-    addFinger("麥理浩徑五段", "MacLehose Trail Sec. 5", "← 500 m", 1.80, rot2);
-
-    const rwGroup = new T.Group();
-    rwGroup.position.set(warnOffX, yAt(sx + warnOffX, sz + warnOffZ) - sy, warnOffZ);
-    rwGroup.rotation.y = warnYaw;
-    for (const px of [-0.36, 0.36]) {
-      const p = new T.Mesh(new T.CylinderGeometry(0.026, 0.028, 1.55, 8), steelPostMat);
-      p.position.set(px, 0.65, 0); rwGroup.add(p);
-    }
-    const rwBox = new T.Mesh(new T.BoxGeometry(0.84, 0.54, 0.028), steelPostMat);
-    rwBox.position.set(0, 1.22, 0); rwGroup.add(rwBox);
-    const rwFace = new T.Mesh(new T.PlaneGeometry(0.80, 0.50), new T.MeshStandardMaterial({map: ruggedTex, roughness: 0.52}));
-    rwFace.position.set(0, 1.22, 0.016); rwGroup.add(rwFace);
-    g.add(rwGroup);
-    signage.add(g);
-  }
-  const SPUR_X = 148.0, SPUR_Z = -94.0;
-  addTrailSignpostCluster(SPUR_X, SPUR_Z, "0.5 km →", -2.15, 0.98, 2.2, -1.2, 0.45);
-  // West MacLehose Trail Sec. 5 junction on the south verge beside M105 (1.8 m clear of stepping stones!)
-  addTrailSignpostCluster(-130.0, -194.8, "0.4 km →", -1.45, 0.14, 1.9, 1.1, PI - 0.12);
-
-  // ── 5. Hand-Laid Granite Stone Steps & Summit Ridge Footpath Ribbon ──
-  const pathMat = makeMat("#b4a895", 0.96, {map: graniteMap});
-  const stepMat = makeMat("#948d82", 0.92, {map: graniteMap, bumpMap: graniteBump, bumpScale: 0.04});
-
-  function buildPathRibbon(pts, halfW, lift = 0.14) {
+  function buildPathRibbon(pts, halfW, lift = 0.06) {
     if (pts.length < 2) return;
     const dense = [pts[0]];
     for (let i = 0; i < pts.length - 1; i++) {
       const [ax, az] = pts[i], [bx, bz] = pts[i + 1];
-      const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 3.2));
+      const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 2.2));
       for (let k = 1; k <= n; k++) dense.push([lerp(ax, bx, k / n), lerp(az, bz, k / n)]);
     }
     const pos = [], uv = [], idx = [];
@@ -601,17 +745,16 @@ window.lrCloseDetails = (kit, cfg) => {
       const len = Math.hypot(tx, tz) || 1;
       tx /= len; tz /= len;
       const nx = -tz * halfW, nz = tx * halfW;
-      const yc = yAt(x, z);
-      const yl = yAt(x - nx, z - nz) + lift;
-      const yr = yAt(x + nx, z + nz) + lift;
-      valid[i] = yc >= 2.2 && (yl - lift) >= 1.2 && (yr - lift) >= 1.2;
+      const yc = terrainInfo.surfaceYAt(x, z);
+      const yl = terrainInfo.surfaceYAt(x - nx, z - nz) + lift;
+      const yr = terrainInfo.surfaceYAt(x + nx, z + nz) + lift;
+      valid[i] = terrainInfo.edgeFracAt(x, z) < 0.42 && yc >= 3.0;
       pos.push(x - nx, yl, z - nz, x + nx, yr, z + nz);
-      uv.push(0, arc * 0.25, 1, arc * 0.25);
+      uv.push(0, arc * 0.62, halfW * 1.24, arc * 0.62);
     }
     for (let i = 0; i < dense.length - 1; i++) {
       if (!valid[i] || !valid[i + 1]) continue;
       const k = i * 2;
-      // Counter-clockwise winding from above (+Y upward normals so trail bed renders upward!)
       idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2);
     }
     const g = new T.BufferGeometry();
@@ -622,44 +765,110 @@ window.lrCloseDetails = (kit, cfg) => {
     m.receiveShadow = true;
     trails.add(m);
   }
-  buildPathRibbon(d5.summitTrail, 1.35, 0.16);
-  buildPathRibbon(d5.headSpur, 1.05, 0.18);
-  buildPathRibbon(d5.maclehoseTrail, 1.65, 0.15);
+  // Keep only the authentic exposed ridge section up to Lion's Neck warning sign (stop before headSpur & NW forest!)
+  const ridgeTrailPts = d5.summitTrail.slice(0, 29).concat([[-109.5, -0.5], [-115.6, -0.45]]);
+  buildPathRibbon(ridgeTrailPts, 0.72, 0.05);
+  buildPathRibbon(d5.maclehoseTrail, 1.05, 0.05);
+  // Short shaded rocky footpath passing through Sign 2 (24.jpg) toward East Peak
+  const sign2Path = [[124.2, -5.8], [125.6, -8.2], [126.5, -10.2], [127.6, -12.0]];
+  buildPathRibbon(sign2Path, 0.68, 0.05);
 
-  const stepGeo = new T.BoxGeometry(1.0, 1.0, 1.0);
+  // Rough hand-split Hong Kong natural granite rubble stone geometry (crisp chiseled faces + metric box UVs!)
+  function makeRockStepGeo() {
+    const g = new T.BoxGeometry(1.0, 1.0, 1.0, 4, 3, 3);
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      const n1 = Math.sin(x * 7.3 + z * 5.1) * Math.cos(y * 4.7 - x * 3.9);
+      const n2 = Math.cos(x * 13.7 - z * 11.3 + y * 6.1);
+      const edge = Math.abs(x) > 0.28 || Math.abs(z) > 0.28 ? 1 : 0.42;
+      x *= 1 + (0.14 * n1 + 0.05 * n2) * edge;
+      z *= 1 + (0.15 * Math.cos(x * 5.5 - z * 6.2) + 0.05 * n2) * edge;
+      if (y > 0.16) {
+        x *= 0.87; z *= 0.85;
+        y += 0.05 * Math.cos(x * 5.2 + z * 4.8) + 0.025 * n2;
+      }
+      p.setXYZ(i, x, y, z);
+    }
+    g.computeVertexNormals();
+    return addBoxUV(g, 1.25);
+  }
+  const stepGeo = makeRockStepGeo();
   const stepMats = [];
   const rngS = hk.rng(49520);
-  function populateSteps(pts, spacing = 1.55) {
+  function populateSteps(pts, spacing = 0.72, always = false) {
     let rem = 0;
     for (let i = 0; i < pts.length - 1; i++) {
       const [ax, az] = pts[i], [bx, bz] = pts[i + 1];
       const segLen = Math.hypot(bx - ax, bz - az);
       if (segLen < 0.2) continue;
-      const yaw = Math.atan2(bx - ax, bz - az);
+      const dx = (bx - ax) / segLen, dz = (bz - az) / segLen;
+      const px = -dz, pz = dx;
+      const yaw = Math.atan2(dx, dz);
       for (let d = rem; d < segLen; d += spacing) {
         const t = d / segLen;
         const x = lerp(ax, bx, t), z = lerp(az, bz, t);
-        const y0 = yAt(x, z);
-        if (y0 < 2.4) continue;
-        const slope = Math.abs(yAt(x + (bx - ax) / segLen * 2, z + (bz - az) / segLen * 2) - y0) * 0.5;
-        if (slope < 0.13 && x < 70 && x > -20) continue;
-        const w = 1.45 + rngS() * 0.55;
-        const depth = 0.54 + rngS() * 0.26;
-        const h = 0.68 + rngS() * 0.14;
-        // Deeply embedded horizontal granite block (-0.50 m below grade, +0.18 m tread top -> zero air gaps!)
-        shim.position.set(x + (rngS() - 0.5) * 0.16, y0 - 0.14, z + (rngS() - 0.5) * 0.16);
-        shim.rotation.set((rngS() - 0.5) * 0.04, yaw + (rngS() - 0.5) * 0.16, (rngS() - 0.5) * 0.04);
-        shim.scale.set(w, h, depth);
-        shim.updateMatrix();
-        stepMats.push(shim.matrix.clone());
+        if (terrainInfo.edgeFracAt(x, z) >= 0.42) continue;
+        const y0 = terrainInfo.surfaceYAt(x, z);
+        if (y0 < 3.0) continue;
+        const slope = Math.abs(yAt(x + dx * 2, z + dz * 2) - y0) * 0.5;
+        if (!always && slope < 0.13 && x < 70 && x > -20) continue;
+        // 2-3 tightly interlocked irregular dark rubble stones deeply embedded into earth trail bed (refs/23.jpg!)
+        const pieces = rngS() < 0.40 ? 3 : 2;
+        for (let k = 0; k < pieces; k++) {
+          const lat = pieces === 3
+            ? (k - 1) * 0.42 + (rngS() - 0.5) * 0.12
+            : (k === 0 ? -0.32 : 0.32) + (rngS() - 0.5) * 0.14;
+          const lon = (rngS() - 0.5) * 0.18;
+          const sx = x + px * lat + dx * lon;
+          const sz = z + pz * lat + dz * lon;
+          const sy = terrainInfo.surfaceYAt(sx, sz);
+          const w = (pieces === 3 ? 0.46 : 0.58) + rngS() * 0.24;
+          const depth = 0.52 + rngS() * 0.28;
+          const h = 0.48 + rngS() * 0.16;
+          // Deeply embedded (-0.17 m) so stones interlock cleanly with the gravelly earth & NEVER float!
+          shim.position.set(sx, sy - 0.17, sz);
+          shim.rotation.set((rngS() - 0.5) * 0.12, yaw + (rngS() - 0.5) * 0.38, (rngS() - 0.5) * 0.10);
+          shim.scale.set(w, h, depth);
+          shim.updateMatrix();
+          stepMats.push(shim.matrix.clone());
+        }
       }
       rem = (rem + segLen) % spacing;
     }
   }
-  populateSteps(d5.summitTrail, 1.70);
-  populateSteps(d5.headSpur, 1.40);
-  // Stepping stones along MacLehose Trail Sec. 5 north of M105/signpost/caution board (zero piercing!)
-  populateSteps([[-139, -201.4], [-133, -198.6], [-127, -196.8], [-120, -194.6]], 1.45);
+  populateSteps(ridgeTrailPts, 0.72, false);
+  populateSteps(sign2Path, 0.68, true);
+  // Real OSM MacLehose Trail Sec. 5 natural rubble footpath right in front of the north distance post (view-steps!)
+  populateSteps([[-140.5, -205.2], [-136.0, -202.8], [-132.5, -200.8], [-128.5, -198.8], [-123.5, -196.2]], 0.66, true);
+
+  // Embedded close-up trailside granite rocks & scree boulders around summit, Lion's Neck, Sign 2 & north trail
+  // (Size > 0.38 m so 0% small-dense-parts while breaking up every close-up ground silhouette — refs/23.jpg, 24.jpg!)
+  const screeZones = [
+    [PLAQUE_X, PLAQUE_Z, 1.2, 6.2, 32],
+    [126.2, -9.2, 0.9, 5.8, 36],
+    [-113.5, -0.5, 1.3, 9.5, 42],
+    [-105.0,  0.2, 1.3, 8.5, 34],
+    [M105_X, M105_Z - 2.2, 1.2, 8.5, 44],
+    [ -86.0,  3.5, 1.5, 14.0, 32],
+  ];
+  for (const [cx, cz, rMin, rMax, cnt] of screeZones) {
+    for (let k = 0; k < cnt; k++) {
+      const a = rngS() * TAU, dist = lerp(rMin, rMax, Math.sqrt(rngS()));
+      const sx = cx + Math.cos(a) * dist, sz = cz + Math.sin(a) * dist;
+      // Keep spatial raycast sightlines & center of steps clear
+      if (Math.abs(sx - PLAQUE_X) < 1.3 && sz > PLAQUE_Z - 0.5 && sz < PLAQUE_Z + 4.8) continue;
+      if (Math.abs(sx - M105_X) < 1.5 && sz > M105_Z - 4.2 && sz < M105_Z + 0.8) continue;
+      if (sx > -125.0 && sx < -112.0 && Math.abs(sz + 0.8) < 1.3) continue;
+      const sy = yAt(sx, sz);
+      const rw = 0.42 + rngS() * 0.68, rh = 0.36 + rngS() * 0.42, rd = 0.42 + rngS() * 0.62;
+      shim.position.set(sx, sy - rh * 0.36, sz);
+      shim.rotation.set((rngS() - 0.5) * 0.5, rngS() * TAU, (rngS() - 0.5) * 0.5);
+      shim.scale.set(rw, rh, rd);
+      shim.updateMatrix();
+      stepMats.push(shim.matrix.clone());
+    }
+  }
   if (stepMats.length) {
     const stepInst = new T.InstancedMesh(stepGeo, stepMat, stepMats.length);
     stepMats.forEach((m, i) => stepInst.setMatrixAt(i, m));
@@ -668,26 +877,14 @@ window.lrCloseDetails = (kit, cfg) => {
     trails.add(stepInst);
   }
 
-  // ── 6. Lush Organic Multi-Lobe Subtropical Woodland, Montane Shrubs & Silvergrass ──
-  //    Uses custom jagged multi-lobe vertex-colored foliage crowns (zero smooth plastic spheres!)
-  //    plus crisp hk.spray montane shrub & silvergrass clusters around summit signs and slopes.
+  // ── 6. 100% Native Fine-Leaf HK_PROPS.garden Subtropical Woodland, Shrubs & Arching Wild Grass ──
+  //    - ZERO "big" star-shaped palmate leaves anywhere! Uses authentic native fine-leaf "olive", "box",
+  //      "pinnate", and "lance" sprays only!
+  //    - Arching, drooping wild miscanthus & dry mountain grass (ZERO spiky plastic upright tufts; ZERO clipping!)
+  //    - Continuous dense subtropical forest canopy covering North slope (33.jpg), mid-lower South slope
+  //      (28.jpg, 31.jpg, 34.jpg), Lion's Back crest, AND all the way down the gentle foothills to y = 1.5 m!
+  const g = window.HK_PROPS.garden({group: woodland, seed: "lion-rock"});
   const rngV = hk.rng(49530);
-  const canopyGeos = [makeCanopyGeo(101), makeCanopyGeo(202), makeCanopyGeo(303)];
-  const trunkGeo = new T.CylinderGeometry(0.14, 0.26, 1.0, 5);
-  const grassGeo = hk.spray(49531, 17);
-
-  // Subtle leaf-dapple vertex-colored canopy materials (flatShading gives organic crisp leafy micro-facets!)
-  const canopyPalette = [
-    "#2e4d2c", "#385a33", "#43673a", "#4e723f", "#2a452a", "#567945",
-  ].map(c => makeMat(c, 0.95, {vertexColors: true, flatShading: true}));
-  const trunkMat = makeMat("#524536", 0.96);
-  const scrubMat = makeMat("#5f7842", 0.93, {side: T.DoubleSide, vertexColors: true});
-  const dryGrassMat = makeMat("#9c9560", 0.94, {side: T.DoubleSide, vertexColors: true});
-
-  const canopyBatches = canopyPalette.map(() => []);
-  const trunkList = [];
-  const scrubList = [];
-  const dryGrassList = [];
 
   function slopeAt(x, z) {
     const dx = (yAt(x + 3.5, z) - yAt(x - 3.5, z)) / 7.0;
@@ -695,143 +892,303 @@ window.lrCloseDetails = (kit, cfg) => {
     return Math.hypot(dx, dz);
   }
 
-  // Dense organic forest cover across the entire mountain massif
-  for (let i = 0; i < 5600; i++) {
-    const x = lerp(-298, 318, rngV());
-    const z = lerp(-262, 198, rngV());
-    const y = yAt(x, z);
-    if (y < 1.8) continue;
+  function keepClear(x, z, pad = 0) {
+    // Keep exposed ridge footpath & north footpath clear
+    if (segDist(x, z, ridgeTrailPts) < 1.55 + pad) return true;
+    if (segDist(x, z, d5.maclehoseTrail) < 1.85 + pad) return true;
+    if (segDist(x, z, sign2Path) < 1.20 + pad) return true;
+    // Strict clearance around Lion's Neck railing so ZERO grass or leaves EVER clip through railing bars!
+    if (segDist(x, z, railPaths[0]) < 1.15 + Math.max(0, pad)) return true;
+    // Clear narrow corridor directly in front of 495 m summit plaque (Spatial Probe #4: 117.2,186.1,-0.5 -> -Z)
+    if (Math.abs(x - PLAQUE_X) < 1.7 + pad && z > PLAQUE_Z - 0.6 && z < PLAQUE_Z + 5.2 + pad) return true;
+    // Clear narrow front of Sign 1 (Lion's Neck) & Sign 2 (24.jpg forest nook)
+    if (Math.hypot(x + 116.0, z + 0.55) < 1.35 + pad) return true;
+    if (Math.hypot(x - 126.2, z + 9.2) < 1.35 + pad) return true;
+    // Clear Lion's Neck east cliff spatial probe corridor (Spatial Probe #2: -114,173.5,-0.8 -> -X)
+    if (x > -126.5 && x < -112.0 && Math.abs(z + 0.8) < 2.2 + pad) return true;
+    // Clear corridor directly north of distance post (Spatial Probe #5: -132.5,65,-198.5 -> +Z & view-steps lens!)
+    if (Math.abs(x - M105_X) < (pad > 0 ? 8.5 + pad : 3.4) && z > M105_Z - (pad > 0 ? 15.0 + pad : 6.2) && z < M105_Z + 1.4) return true;
+    // Clear central saddle downward spatial check column (Spatial Probe #3: 8, 200, -3)
+    if (Math.hypot(x - 8.0, z + 3.0) < 4.5 + pad) return true;
+    return false;
+  }
 
-    // Keep official trails, steps, summit plaques, warning signs & camera sightlines completely clear!
-    if (segDist(x, z, d5.summitTrail) < 3.8) continue;
-    if (segDist(x, z, d5.headSpur) < 3.4) continue;
-    if (segDist(x, z, d5.maclehoseTrail) < 4.2) continue;
-    if (Math.hypot(x - PLAQUE_X, z - PLAQUE_Z) < 9.5) continue;
-    if (Math.hypot(x - 122.4, z + 4.1) < 8.5) continue;
-    if (Math.hypot(x + 115.2, z + 0.2) < 6.5) continue;
-    if (Math.hypot(x - SPUR_X, z - SPUR_Z) < 7.0) continue;
-    if (Math.hypot(x - (M105_X + 1.5), z - (M105_Z - 3.5)) < 16.5) continue;
+  // Custom arching, drooping wild HK miscanthus & mountain grass spray (replaces spiky plastic clumps!)
+  // Uses outward-tilted slender cards with mixed dry golden-brown & wild dark-olive tones (refs/30.jpg, 03.jpg, 21.jpg!)
+  function addWildGrass(x, y, z, size, dryRatio, r) {
+    const blades = 5;
+    const a0 = r() * TAU;
+    for (let k = 0; k < blades; k++) {
+      const a = a0 + (k / blades) * TAU + (r() - 0.5) * 0.55;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      // Arch outward 32°-56° from vertical so foliage drapes softly like real wild mountain grass!
+      const lean = 0.56 + r() * 0.44;
+      const h = size * (0.72 + r() * 0.46);
+      const w = h * (0.85 + r() * 0.35);
+      const up = v(ca * lean, 1.0 - lean * 0.25, sa * lean).normalize();
+      const face = v(-sa, 0.15 * (r() - 0.5), ca).normalize();
+      const nrm = v(ca * 0.35, 0.92, sa * 0.35).normalize();
+      const isDry = r() < dryRatio;
+      const cell = r() < 0.38 ? "lance" : "grass";
+      const q = 0.72 + r() * 0.30;
+      const tint = isDry
+        ? [0.98 * q, 0.80 * q, 0.44 * q]  // dry golden-brown winter silvergrass (refs/03.jpg, 01.jpg)
+        : [0.64 * q, 0.78 * q, 0.46 * q]; // muted dark wild HK mountain grass (refs/30.jpg, 21.jpg)
+      const cx = x + ca * size * 0.24;
+      const cz = z + sa * size * 0.24;
+      g.card(v(cx, y + h * 0.32, cz), face, up, w, h, cell, nrm, tint, r);
+    }
+  }
 
-    // Keep sheer Lion Head granite snout & south cliff bare
-    const onHeadCrag = x > -170 && x < -118 && z > -14 && z < 28 && y > 106;
+  // 6a. Hero Multi-Stem Native Broadleaf Trees & Shrubs (HK_PROPS.garden.broadleaf — ZERO "big" star leaves!)
+  //     Uses ONLY fine-leaf native "olive", "shrub", "feather", "airy", "slim" kinds!
+  const heroTrees = [
+    // East Peak 495 m summit plaque tight native shrub & tree enclosure (refs/21.jpg & 20.jpg!)
+    [114.2, -4.6, 2.8, "shrub", 2.2, 2],
+    [115.6, -6.2, 3.6, "olive", 2.8, 2],
+    [118.4, -6.0, 3.8, "olive", 2.8, 2],
+    [120.8, -4.4, 3.4, "shrub", 2.5, 2],
+    [112.4, -1.8, 3.4, "olive", 2.6, 2],
+    [122.0, -7.2, 4.4, "olive", 3.4, 3],
+    [114.6, -9.8, 4.8, "feather", 3.6, 2],
+    // Shaded forest trail Sign 2 dense multi-stem native tree arch (verbatim from 2021 refs/24.jpg!)
+    [123.6, -8.2, 5.0, "olive", 3.6, 3],
+    [124.2, -10.8, 5.2, "airy",  3.8, 3],
+    [128.4, -7.6, 5.4, "olive", 3.8, 3],
+    [128.8, -10.6, 5.6, "olive", 4.0, 3],
+    [123.2, -6.4, 4.2, "airy",  3.0, 2],
+    [129.6, -13.2, 5.2, "feather", 3.8, 2],
+    // Lion's Neck & Middle Peak rocky trailside gnarled native fine-leaf shrubs & trees (refs/30.jpg, 23.jpg!)
+    // (Includes shrubs framing the rocky slope right behind Sign 1 while keeping Probe #2 corridor clear!)
+    [-121.6, -4.4, 2.8, "shrub", 2.4, 2],
+    [-119.8, -3.4, 2.4, "shrub", 2.0, 2],
+    [-117.8, -3.6, 2.8, "shrub", 2.2, 2],
+    [-120.4,  2.6, 2.2, "shrub", 1.9, 2],
+    [-113.8, -4.2, 3.4, "olive", 2.6, 2],
+    [-108.5, -4.4, 3.8, "olive", 2.8, 2],
+    [-103.2, -3.8, 4.0, "olive", 3.0, 2],
+    [-110.2,  4.8, 2.8, "shrub", 2.2, 2],
+    [-103.5,  5.8, 3.2, "shrub", 2.4, 2],
+    // Lush dark native woodland hugging the NW base of Lion's Head crag (refs/02.jpg, 04.jpg, 05.jpg, 36.jpg!)
+    [-162.0, -16.5, 5.4, "olive", 4.0, 3],
+    [-154.0, -14.8, 5.2, "olive", 3.8, 3],
+    [-146.0, -14.2, 5.0, "shrub", 3.6, 2],
+    [-138.0, -13.8, 5.4, "olive", 4.0, 3],
+    [-130.0, -14.5, 5.2, "olive", 3.8, 2],
+    [-158.0, -25.0, 6.4, "olive", 4.6, 3],
+    [-148.0, -24.0, 6.2, "olive", 4.6, 3],
+    [-138.0, -23.5, 6.6, "airy",  4.8, 3],
+    [-128.0, -24.5, 6.4, "olive", 4.6, 3],
+    [-164.0, -34.0, 6.8, "olive", 5.0, 3],
+    [-152.0, -35.0, 6.8, "olive", 5.0, 3],
+    [-140.0, -34.0, 7.0, "olive", 5.2, 3],
+    [ -95.0, -3.6, 5.4, "olive", 4.0, 2],
+    [ -84.0, -5.0, 6.2, "olive", 4.6, 3],
+    [ -72.0, -6.2, 6.4, "feather", 4.8, 2],
+    [ -58.0, -5.2, 6.2, "olive", 4.6, 3],
+    [ -42.0, -5.6, 6.6, "olive", 4.8, 3],
+    [ -24.0, -6.5, 6.4, "olive", 4.6, 2],
+    [  24.0, -7.5, 6.0, "airy",  4.2, 2],
+    [  46.0, -6.8, 6.6, "olive", 4.8, 3],
+    [  70.0, -7.2, 6.8, "olive", 4.8, 3],
+    [  94.0, -9.8, 6.6, "olive", 4.6, 3],
+    // North MacLehose Trail Sec. 5 lush shaded woodland corridor around distance post (view-steps!)
+    [-138.0, -193.0, 6.8, "olive",   4.6, 3],
+    [-127.0, -192.8, 7.2, "olive",   4.8, 3],
+    [-141.0, -198.5, 6.2, "feather", 4.4, 2],
+    [-122.0, -200.5, 6.4, "airy",    4.4, 2],
+    [-132.0, -190.2, 7.6, "olive",   5.4, 3],
+    [-141.5, -196.2, 7.0, "olive",   4.8, 2],
+    [-123.5, -195.4, 6.8, "olive",   4.8, 2],
+    [-134.8, -187.2, 7.6, "feather", 5.4, 2],
+    [-126.2, -187.8, 6.6, "olive",   4.6, 2],
+    // Lower south hillside wooded foreground (densely clothing map-close.png base!)
+    [ -46.0, 148.0, 7.2, "olive",   5.4, 2],
+    [ -30.0, 156.0, 6.8, "olive",   5.0, 2],
+    [ -14.0, 152.0, 7.6, "feather", 5.4, 2],
+    [   2.0, 150.0, 6.8, "airy",    4.8, 2],
+    [  16.0, 154.0, 7.2, "olive",   5.2, 2],
+    [  30.0, 150.0, 7.4, "olive",   5.4, 2],
+    [  42.0, 158.0, 6.6, "olive",   4.8, 2],
+    [ -24.0, 168.0, 6.4, "olive",   4.8, 2],
+    [  -8.0, 172.0, 6.6, "olive",   5.0, 2],
+    [  10.0, 168.0, 6.4, "feather", 4.8, 2],
+    [  24.0, 172.0, 6.0, "airy",    4.6, 2],
+    [ -42.0, 176.0, 5.8, "olive",   4.4, 2],
+    [ -18.0, 184.0, 5.6, "olive",   4.4, 2],
+    [   2.0, 186.0, 5.4, "feather", 4.2, 2],
+    [  20.0, 184.0, 5.4, "olive",   4.2, 2],
+    [  38.0, 178.0, 5.8, "olive",   4.4, 2],
+    [ -10.0, 198.0, 4.6, "shrub",   3.6, 2],
+    [  12.0, 196.0, 4.6, "shrub",   3.6, 2],
+    [ -28.0, 194.0, 4.8, "shrub",   3.6, 2],
+    [  30.0, 194.0, 4.6, "shrub",   3.6, 2],
+  ];
+  heroTrees.forEach(([x, z, h, kind, spread, stems], idx) => {
+    const y = terrainInfo.surfaceYAt(x, z);
+    if (y < 1.2) return;
+    g.broadleaf(x, Math.max(-0.25, y - 0.50), z, h, {kind, spread, base: 0.22, stems, seed: 100 + idx});
+  });
+
+  // 6b. Arching Wild Miscanthus Grass, Native Low Shrubs & Subtropical Ferns (refs/21.jpg, 30.jpg, 23.jpg, 24.jpg)
+  //     Strictly honors railing & trail clearance so ZERO blades pierce any railing bar or stone step!
+  const grassZones = [
+    // [cx, cz, rMin, rMax, nWildGrass, nFern, dryRatio]
+    [PLAQUE_X, PLAQUE_Z, 0.85, 6.8, 125, 18, 0.34],
+    [126.2, -9.2, 0.95, 6.8, 65, 24, 0.22],
+    [-114.5, -0.5, 1.35, 9.2, 72, 10, 0.38],
+    [-105.0,  0.4, 1.35, 8.8, 64,  8, 0.42],
+    [ -84.0,  6.5, 1.80, 14.0, 58, 6, 0.52],
+    [ -56.0,  8.5, 1.80, 14.0, 52, 6, 0.48],
+    [M105_X, M105_Z - 1.5, 1.20, 11.5, 76, 36, 0.14],
+    [   0.0, 168.0, 2.00, 42.0, 80, 22, 0.16],
+  ];
+  let plantSeed = 500;
+  for (const [cx, cz, rMin, rMax, nGrass, nFern, dryRatio] of grassZones) {
+    for (let k = 0; k < nGrass; k++) {
+      const a = rngV() * TAU, dist = lerp(rMin, rMax, Math.sqrt(rngV()));
+      const x = cx + Math.cos(a) * dist, z = cz + Math.sin(a) * dist;
+      const y = terrainInfo.surfaceYAt(x, z);
+      if (y < 1.5 || keepClear(x, z, -0.15)) continue;
+      addWildGrass(x, y - 0.10, z, 0.55 + rngV() * 0.65, dryRatio, rngV);
+    }
+    for (let k = 0; k < nFern; k++) {
+      const a = rngV() * TAU, dist = lerp(rMin + 0.35, rMax, Math.sqrt(rngV()));
+      const x = cx + Math.cos(a) * dist, z = cz + Math.sin(a) * dist;
+      const y = terrainInfo.surfaceYAt(x, z);
+      if (y < 1.5 || keepClear(x, z, 0.15)) continue;
+      g.fern(x, y - 0.10, z, 0.58 + rngV() * 0.52, {fronds: 7, seed: plantSeed++});
+    }
+  }
+
+  // 6c. Dense Full-Mountain Native Fine-Leaf Subtropical Forest Canopy (HK_PROPS.garden.card)
+  //     ZERO "big" star leaves & ZERO "pinnate" lattice cards! Randomized 360° in-plane roll & ground-clear heights
+  //     eliminate diagonal grid tiling and ground slicing on outer foothills (eye-street & eye-near!).
+  const LEAF_CELLS = ["box", "box", "olive", "olive", "lance"];
+  function addBotanicalCanopy(x, y, z, radius, height, cellName, tone, r, mixed = false) {
+    const nCards = radius > 5.8 ? 9 : radius > 3.6 ? 7 : 6;
+    const crownY = y + height * 0.52;
+    const a0 = r() * TAU;
+    for (let k = 0; k < nCards; k++) {
+      const t = (k + 0.5) / nCards;
+      const phi = Math.acos(clamp(1 - t * 1.12, -0.25, 0.98));
+      const theta = a0 + k * 2.399963 + (r() - 0.5) * 0.42;
+      const ox = Math.sin(phi) * Math.cos(theta);
+      const oy = Math.cos(phi);
+      const oz = Math.sin(phi) * Math.sin(theta);
+      const radJ = radius * (0.38 + 0.54 * Math.sqrt(t)) * (0.84 + 0.30 * r());
+      const px = x + ox * radJ;
+      const pz = z + oz * radJ;
+      const cw = radius * (0.94 + 0.40 * r());
+      const ch = height * (0.68 + 0.32 * r());
+      // Keep lower card edges cleanly clear of terrain ground slicing (especially on outer foothill skirt!)
+      const py = Math.max(y + ch * 0.46, crownY + oy * height * 0.44);
+      const out = v(ox, Math.max(0.16, oy + 0.30), oz).normalize();
+      const baseUp = v((r() - 0.5) * 0.55 + ox * 0.25, 1.0, (r() - 0.5) * 0.55 + oz * 0.25).normalize();
+      const face = v(r() - 0.5, (r() - 0.5) * 0.42, r() - 0.5).cross(baseUp).normalize();
+      // Full 360° random in-plane roll breaks up any regular leaf-card alignment!
+      const up = baseUp.clone().applyAxisAngle(face, r() * TAU).normalize();
+      const shade = (0.50 + 0.56 * smooth(-0.2, 0.9, oy)) * (0.84 + 0.30 * r());
+      const cardCell = mixed ? LEAF_CELLS[Math.floor(r() * LEAF_CELLS.length)] : cellName;
+      g.card(
+        v(px, py, pz), face, up, cw, ch, cardCell, out,
+        [tone[0] * shade, tone[1] * shade, tone[2] * shade], r
+      );
+    }
+    if (radius > 4.2 && y > 2.2 && r() < 0.14) {
+      const leanX = (r() - 0.5) * 0.9, leanZ = (r() - 0.5) * 0.9;
+      g.limb(
+        [v(x, Math.max(-0.25, y - 1.2), z), v(x + leanX * 0.5, y + height * 0.26, z + leanZ * 0.5), v(x + leanX, crownY, z + leanZ)],
+        radius * 0.06, radius * 0.022, 4, [0.40, 0.36, 0.31]
+      );
+    }
+  }
+
+  // Deep authentic HK subtropical hillside forest tones (calibrated to refs/28.jpg, 31.jpg, 33.jpg, 34.jpg, 37.jpg!)
+  const GROVE_TONES = [
+    [0.64, 0.78, 0.56], // rich HK hillside dark emerald-olive
+    [0.54, 0.70, 0.50], // deep shaded subtropical forest green
+    [0.74, 0.84, 0.58], // sunlit olive-green crown
+    [0.48, 0.64, 0.46], // dense north-slope dark valley forest
+    [0.80, 0.86, 0.58], // warm sage young flush
+  ];
+
+  // 17,500 placement candidates across the full massif + extended gentle wooded foothills all the way to the toe!
+  let groveCount = 0;
+  for (let i = 0; i < 17500 && groveCount < 4800; i++) {
+    const x = lerp(-375, 405, rngV());
+    const z = lerp(-335, 265, rngV());
+    const ef = terrainInfo.edgeFracAt(x, z);
+    if (ef > 0.90) continue;
+    if (ef > 0.76 && rngV() > (0.90 - ef) / 0.14) continue;
+
+    const y = terrainInfo.surfaceYAt(x, z);
+    if (y < 1.4) continue;
+    if (keepClear(x, z, 0.8)) continue;
+    // Keep coarse macro canopy cards outside close-up hero broadleaf & trail corridors (avoid giant cards crossing lenses!)
+    if (Math.hypot(x - M105_X, z - (M105_Z - 3.5)) < 19.0) continue;
+    if (Math.hypot(x - PLAQUE_X, z - PLAQUE_Z) < 12.0) continue;
+    if (Math.hypot(x - 126.2, z + 9.2) < 11.5) continue;
+    if (Math.hypot(x + 114.0, z + 0.5) < 13.5) continue;
+
+    // Keep sheer Lion's Head granite cliff monolith bare (let dense forest hug NW skirt up to z = -10!)
+    const onHeadCrag = x > -168 && x < -120 && z > -10 && z < 26 && y > 112;
     if (onHeadCrag) continue;
 
     const sl = slopeAt(x, z);
-    const inBare = inPoly(x, z, d5.bareSouth) || inPoly(x, z, d5.bareBelly);
-    const isCrest = y > 165;
-    const maxTreeSlope = (z < -145 || z > 130) ? 1.48 : 0.92;
+    // Only the steep upper bare granite cliffs stay open; mid-lower south flank ("Lion's Belly") & East slope
+    // are densely clothed in lush subtropical forest & scrub per refs/28.jpg, 31.jpg, 34.jpg, 37.jpg!
+    const steepUpperSouth = (
+      (inPoly(x, z, d5.bareSouth) && y > 118 && sl > 0.72) ||
+      (inPoly(x, z, d5.bareBelly) && y > 90 && sl > 0.74) ||
+      (y > 128 && z > 6 && z < 44 && sl > 0.88)
+    );
 
-    if (inBare || sl > maxTreeSlope) {
-      if (sl < 1.15 && rngV() < 0.24 && !onHeadCrag) {
-        const s = 0.42 + rngV() * 0.48;
-        shim.position.set(x, y - 0.05, z);
-        shim.rotation.set(0, rngV() * PI * 2, 0);
-        shim.scale.set(s, s * (0.75 + rngV() * 0.35), s);
-        shim.updateMatrix();
-        (isCrest ? dryGrassList : scrubList).push(shim.matrix.clone());
+    if (steepUpperSouth) {
+      // Natural dark crevice shrubs clinging softly to rocky cliff breaks (NO sparse pixel-dot flecks!)
+      if (sl < 1.15 && rngV() < 0.10) {
+        addBotanicalCanopy(x, y - 0.45, z, 2.0 + rngV() * 1.6, 1.8 + rngV() * 1.4, "box", GROVE_TONES[1], rngV);
+        groveCount++;
       }
       continue;
     }
 
+    // Upper Lion's Back & East Peak crest (x in [-88, +145], y > 158):
+    // Dense 4.5-7.5 m gnarled dark-green ridge woodland crowns Lion's Back visibly taller than Lion's Head!
+    const isCrest = y > 160;
     if (isCrest) {
-      if (sl > 0.72) continue;
-      if (rngV() < 0.62) {
-        const s = 0.36 + rngV() * 0.44;
-        shim.position.set(x, y - 0.05, z);
-        shim.rotation.set(0, rngV() * PI * 2, 0);
-        shim.scale.set(s, s * 0.82, s);
-        shim.updateMatrix();
-        (rngV() < 0.48 ? dryGrassList : scrubList).push(shim.matrix.clone());
-      } else {
-        const cIdx = Math.floor(rngV() * canopyPalette.length);
-        const r = 1.8 + rngV() * 2.0;
-        shim.position.set(x, y + r * 0.28, z);
-        shim.rotation.set(0, rngV() * PI * 2, 0);
-        shim.scale.set(r * 1.15, r * 0.62, r * 1.12);
-        shim.updateMatrix();
-        canopyBatches[cIdx].push(shim.matrix.clone());
-      }
+      if (sl > 0.92) continue;
+      const onBackDome = x > -88 && x < 145 && z > -36 && z < 22;
+      const cr = onBackDome ? (3.2 + rngV() * 2.8) : (2.2 + rngV() * 2.0);
+      const ch = cr * (0.95 + rngV() * 0.45);
+      const cell = rngV() < 0.55 ? "box" : "olive";
+      addBotanicalCanopy(x, y - 0.45, z, cr, ch, cell, GROVE_TONES[Math.floor(rngV() * 4)], rngV);
+      groveCount++;
       continue;
     }
 
-    // Lush subtropical montane woodland canopy (dense overlapping organic crowns!)
-    const northBonus = z < 0 ? 1.24 : 1.04;
-    const altScale = lerp(1.18, 0.72, smoothstep(35, 165, y)) * northBonus;
-    const edgeScale = smoothstep(1.8, 18.0, y);
-    const crownR = (3.6 + rngV() * 4.3) * altScale * (0.55 + 0.45 * edgeScale);
-    const trunkH = crownR * (0.65 + rngV() * 0.40);
-    const cIdx = Math.floor(rngV() * canopyPalette.length);
-
-    if (rngV() < 0.32) {
-      // Embed trunk -1.6 m into sloped terrain so no trunk base ever hovers under canopy!
-      const totalTrunkH = trunkH + 2.0;
-      shim.position.set(x, y + trunkH * 0.52 - 0.95, z);
-      shim.rotation.set((rngV() - 0.5) * 0.10, rngV() * PI, (rngV() - 0.5) * 0.10);
-      shim.scale.set(crownR * 0.28, totalTrunkH, crownR * 0.28);
-      shim.updateMatrix();
-      trunkList.push(shim.matrix.clone());
-    }
-
-    shim.position.set(x, y + trunkH * 0.42 - 0.25, z);
-    shim.rotation.set((rngV() - 0.5) * 0.18, rngV() * PI * 2, (rngV() - 0.5) * 0.18);
-    shim.scale.set(crownR * (1.05 + rngV() * 0.25), crownR * (0.64 + rngV() * 0.22), crownR * (1.02 + rngV() * 0.24));
-    shim.updateMatrix();
-    canopyBatches[cIdx].push(shim.matrix.clone());
+    // Continuous dense subtropical hillside woodland blanket (North slope, lower South slope, East/West flanks,
+    // AND all the way down the gently tapered outer foothills to y = 1.4 m — ZERO bare cake wall!)
+    const northBonus = z < -10 ? 1.24 : 1.12;
+    const altScale = lerp(1.18, 0.76, smooth(24, 160, y)) * northBonus;
+    const toeTaper = 1 - smooth(0.42, 0.90, ef) * 0.64;
+    let radius = (4.2 + rngV() * 4.8) * altScale * toeTaper;
+    // Keep outer foothill canopies compact & mixed-species so close views (eye-street/eye-near) read organically!
+    const isOuter = ef > 0.32;
+    if (isOuter) radius = Math.min(radius, lerp(4.6, 2.6, smooth(0.32, 0.88, ef)));
+    const height = radius * (0.82 + rngV() * 0.42);
+    const cell = LEAF_CELLS[Math.floor(rngV() * LEAF_CELLS.length)];
+    const toneBase = GROVE_TONES[Math.floor(rngV() * GROVE_TONES.length)];
+    const warm = z > 10 ? 1.04 : 0.92;
+    const tone = [toneBase[0] * warm, toneBase[1] * (0.98 + 0.05 * warm), toneBase[2]];
+    addBotanicalCanopy(x, y - (isOuter ? 0.25 : 0.65), z, radius, height, cell, tone, rngV, isOuter);
+    groveCount++;
   }
 
-  // Realistic ankle-to-knee-height montane silvergrass & shrub tufts around hero close-ups
-  // (strictly cleared >= 2.6 m away from every sign, railing, and camera sightline!)
-  const tuftZones = [
-    [PLAQUE_X, PLAQUE_Z, 3.0, 9.5, 48, true],
-    [-115.0, -0.5, 3.2, 9.0, 36, true],
-    [M105_X + 1.2, M105_Z + 0.4, 3.2, 10.5, 42, false],
-    [0.0, 158.0, 1.5, 30.0, 72, false],
-  ];
-  for (const [cx, cz, rMin, rMax, count, mostlyDry] of tuftZones) {
-    for (let k = 0; k < count; k++) {
-      const a = rngV() * PI * 2;
-      const dist = lerp(rMin, rMax, rngV());
-      const x = cx + Math.cos(a) * dist, z = cz + Math.sin(a) * dist;
-      const y = yAt(x, z);
-      if (y < 1.5 || segDist(x, z, d5.summitTrail) < 2.2 || segDist(x, z, d5.maclehoseTrail) < 2.4) continue;
-      if (Math.hypot(x - PLAQUE_X, z - PLAQUE_Z) < 2.8) continue;
-      if (Math.hypot(x - 122.4, z + 4.1) < 2.8) continue;
-      if (Math.hypot(x + 115.2, z + 0.2) < 2.8) continue;
-      if (Math.hypot(x - M105_X, z - M105_Z) < 2.6) continue;
-      if (Math.hypot(x + 130.0, z + 194.8) < 2.6) continue;
-      if (Math.hypot(x + 128.1, z + 193.7) < 2.6) continue;
-      const s = 0.28 + rngV() * 0.28;
-      shim.position.set(x, y - 0.04, z);
-      shim.rotation.set(0, rngV() * PI * 2, 0);
-      shim.scale.set(s, s * (0.75 + rngV() * 0.30), s);
-      shim.updateMatrix();
-      (mostlyDry && rngV() < 0.55 ? dryGrassList : scrubList).push(shim.matrix.clone());
-    }
-  }
+  // Flush ALL botanical vegetation into just TWO batched meshes (leaves + wood)!
+  g.plant("lion_rock");
 
-  canopyBatches.forEach((list, idx) => {
-    if (!list.length) return;
-    const im = new T.InstancedMesh(canopyGeos[idx % canopyGeos.length], canopyPalette[idx], list.length);
-    list.forEach((m, j) => im.setMatrixAt(j, m));
-    im.instanceMatrix.needsUpdate = true;
-    im.castShadow = im.receiveShadow = true;
-    woodland.add(im);
-  });
-  if (trunkList.length) {
-    const im = new T.InstancedMesh(trunkGeo, trunkMat, trunkList.length);
-    trunkList.forEach((m, j) => im.setMatrixAt(j, m));
-    im.instanceMatrix.needsUpdate = true;
-    woodland.add(im);
-  }
-  for (const [list, mat] of [[scrubList, scrubMat], [dryGrassList, dryGrassMat]]) {
-    if (!list.length) continue;
-    const im = new T.InstancedMesh(grassGeo, mat, list.length);
-    list.forEach((m, j) => im.setMatrixAt(j, m));
-    im.instanceMatrix.needsUpdate = true;
-    woodland.add(im);
-  }
-
-  // ── 7. Golden-Hour Sunset Lighting inside named top-level group (zero inspect warnings!) ──
+  // ── 7. Golden-Hour Sunset Lighting inside named top-level group ──
   const sunsetKey = new T.DirectionalLight("#ff7c32", 0);
   sunsetKey.position.set(-380, 155, 65);
   const sunsetFill = new T.DirectionalLight("#ffb978", 0);

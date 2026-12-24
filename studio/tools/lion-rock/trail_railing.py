@@ -82,9 +82,11 @@ add_faux_log((0.0, -0.35, 0.0), (0.0, 1.12, 0.0), 0.072, 0.064, rings=10, segs=1
 for ry, sd in ((0.56, 21), (0.98, 22)):
     add_faux_log((0.0, ry - 0.055, 0.0), (0.0, ry + 0.055, 0.0), 0.082, 0.082, rings=3, segs=10, seed=sd, bark_amp=0.002)
 
-# 3. Twin horizontal imitation-log concrete rails spanning x = [0.02, 1.88] m
-add_faux_log((0.02, 0.98, 0.0), (1.88, 0.98, 0.0), 0.046, 0.044, rings=10, segs=8, seed=31, bark_amp=0.004)
-add_faux_log((0.02, 0.56, 0.0), (1.88, 0.56, 0.0), 0.044, 0.043, rings=10, segs=8, seed=32, bark_amp=0.004)
+# 3. Twin horizontal imitation-log concrete rails spanning x = [-0.02, 1.88] m
+#    (extends slightly into both adjacent vertical posts at x = 0.00 and x = 1.85 so a vertical-post
+#     shear basis joins every bay seamlessly with ZERO air gaps across undulating slopes!)
+add_faux_log((-0.02, 0.98, 0.0), (1.88, 0.98, 0.0), 0.046, 0.045, rings=10, segs=8, seed=31, bark_amp=0.004)
+add_faux_log((-0.02, 0.56, 0.0), (1.88, 0.56, 0.0), 0.044, 0.044, rings=10, segs=8, seed=32, bark_amp=0.004)
 
 finalize_and_export(
     bpy, bm, bmesh,

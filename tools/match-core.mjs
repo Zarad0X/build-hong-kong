@@ -171,6 +171,27 @@ export function dateKey(taken){
   return s.match(/\b(1[89]\d{2}|20\d{2})\b/)?.[1]??"";
 }
 
+// What to keep of a Commons date: the day of a timestamp, or the words of a written date, whose
+// year often comes last ("Taken on 1 March 2015").
+export const takenOn=text=>/^\d{4}/.test(text)?text.slice(0,10):text.slice(0,40);
+
+// The Wikimedia Commons files a text links to, each once, under the name Commons gives them.
+export function citedFiles(text){
+  const files=new Set();
+  for(const [,raw] of text.matchAll(/commons\.(?:m\.)?wikimedia\.org\/wiki\/File:([^\s"'<>|\]]+)/g)){
+    // A Markdown link ends at its bracket, while a title may contain a pair of its own.
+    let name=raw,depth=0;
+    for(let i=0;i<raw.length;i++){
+      if(raw[i]==="(")depth++;
+      else if(raw[i]===")"&&--depth<0){name=raw.slice(0,i);break;}
+    }
+    name=name.replace(/[?#].*$/,"").replace(/[.,;:。，；、）]+$/,"");
+    try{name=decodeURIComponent(name);}catch{/* a lone percent sign in a title */}
+    if(/\.\w{3,4}$/.test(name))files.add(name.replaceAll("_"," "));
+  }
+  return [...files];
+}
+
 export function blankMatch(id,photos){
   return {id,state:photos.map(p=>dateKey(p.taken)).filter(Boolean).sort().at(-1)?.slice(0,7)??"",round:1,builder:"",reviews:[],
     photos:Object.fromEntries(photos.map(p=>[p.file,{relevant:null}])),findings:[]};
@@ -208,6 +229,37 @@ function carried(match){
   return Object.fromEntries(Object.entries(last?.verdicts??{}).filter(([key,v])=>!again.has(key)&&v.verdict!=="fail").map(([key,v])=>[key,{...v,from:v.from??last.round}]));
 }
 
+// Photographs to start from while nobody has judged them: those that name the place, and the newest
+// ones taken beside it. Pictures of the street carry the name of the street, not of the building,
+// and they are the ones that show its shops as they are now.
+export const besideLimit=20;
+export function likely(photos,breadth=0){
+  const about=p=>p.named||p.found==="category"||p.found==="cited";
+  const beside=photos.filter(p=>!about(p)&&p.placed&&p.distance<=breadth/2+40)
+    .sort((a,b)=>dateKey(b.taken).localeCompare(dateKey(a.taken))).slice(0,besideLimit);
+  return photos.filter(p=>about(p)||beside.includes(p));
+}
+export const unjudged=match=>Object.entries(match.photos??{}).filter(([,p])=>typeof p?.relevant!=="boolean").map(([f])=>f);
+
+// What the model says in writing, from the text drawn on its textures: [canvas, text] in the order
+// drawn. Letters painted one by one are put together again; numbers and single letters are left out.
+export function wording(calls){
+  const out=[];let last,run="";
+  const flush=()=>{if(run)out.push(run);run="";};
+  for(const [sheet,raw] of calls){
+    const text=String(raw).trim();
+    if([...text].length===1){if(sheet!==last)flush();run+=text;last=sheet;continue;}
+    flush();last=sheet;out.push(text);
+  }
+  flush();
+  const tidy=t=>t.replace(/\s+/g," ").replace(/(?<=\p{Script=Han}) (?=\p{Script=Han})/gu,"");
+  return [...new Set(out.map(tidy))].filter(t=>/\p{Script=Han}{2}|\p{L}{3}/u.test(t));
+}
+// Keeps the reviewer's answer for wording that is still on the model.
+export function openSigns(match,words){
+  match.signs=Object.fromEntries(words.map(w=>[w,match.signs?.[w]??{seen:null}]));
+}
+
 // The photographs to render: the named files or items of the standard; without names, all the
 // relevant ones in the first round and those of unsettled differences afterwards.
 export function photosFor(match,names=[]){
@@ -240,6 +292,9 @@ export function openRound(match,key,eye){
   return match.reviews.at(-1);
 }
 
+// A place in the model's own metres.
+export const point=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
+
 // Returns a list of problems; empty means the record is usable.
 export function checkMatch(match,photoFiles){
   const problems=[],files=new Set(photoFiles);
@@ -254,10 +309,11 @@ export function checkMatch(match,photoFiles){
     if(!files.has(file))problems.push(`photos.${file}: no such photograph in refs/index.json.`);
     if(entry&&![true,false,null,undefined].includes(entry.relevant))problems.push(`photos.${file}.relevant: true, false or null.`);
     const hint=entry?.hint;
-    const known=["bearing","distance","from","eye","fov","pan","tilt","view"];
+    const known=["bearing","distance","from","eye","fov","pan","tilt","view","at","to","roll"];
     if(hint&&(typeof hint!=="object"||!Object.keys(hint).length||Object.keys(hint).some(k=>!known.includes(k))))
-      problems.push(`photos.${file}.hint: bearing and distance, or from [lng, lat], plus optional eye, fov, pan, tilt; or view (one of the viewer's detail views).`);
+      problems.push(`photos.${file}.hint: bearing and distance, or from [lng, lat], plus optional eye, fov, pan, tilt; or view (one of the viewer's detail views); or at and to, plus optional fov, roll.`);
     else if(hint&&("bearing" in hint)!==("distance" in hint))problems.push(`photos.${file}.hint: bearing and distance go together.`);
+    else if(hint&&("at" in hint||"to" in hint)&&![hint.at,hint.to].every(point))problems.push(`photos.${file}.hint: at and to go together, each [x, y, z] in the model's own metres.`);
   }
   const reviews=match.reviews??[];
   reviews.forEach((r,i)=>{
@@ -278,6 +334,12 @@ export function checkMatch(match,photoFiles){
       if(v.verdict==="na"&&always.includes(key))problems.push(`${here}: every place is seen this way; use unknown when the photographs do not show it.`);
     }
   });
+  for(const [words,a] of Object.entries(match.signs??{})){
+    const at=`signs["${words}"]`;
+    if(![true,false,null].includes(a?.seen))problems.push(`${at}.seen: true, false or null.`);
+    else if(a.seen)photo(at,a.photo);
+    else if(a.seen===false&&!a.why&&!a.source)problems.push(`${at}.why: what the photographs show there instead, or that none shows it; or a link as source.`);
+  }
   (match.findings??[]).forEach((f,i)=>{
     const at=`findings[${i}]`;
     if(!(f.aspect in aspects))problems.push(`${at}.aspect: one of ${Object.keys(aspects).join(", ")}.`);
@@ -313,8 +375,10 @@ const tables={
   rounds:["輪次","複核者","模型版本","行人視角"],
   verdicts:["標準","結論","依據"],
   findings:["部位","項目","照片","實景","模型","嚴重度","處理","輪次","狀態"],
+  signs:["模型上的文字","結論","依據"],
 };
-const heads={rounds:"### 複核輪次",verdicts:"### 逐項結論",findings:"### 差異"};
+const heads={rounds:"### 複核輪次",verdicts:"### 逐項結論",findings:"### 差異",signs:"### 招牌和文字"};
+const signSeen="照片讀得到",signElse="另有來源",signNone="沒有依據";
 const cell=text=>String(text??"").replace(/\|/g,"\\|").replace(/\s+/g," ").trim();
 const eyeLabels={street:"街上",near:"近牆",views:"登記視角"};
 const eyeText=eye=>Object.entries(eyeLabels).filter(([k])=>eye?.[k]).map(([k,label])=>`${label} ${eye[k]}`).join("、")||"沒有";
@@ -335,6 +399,9 @@ export function noteSection(match,index){
     ...table("findings",(match.findings??[]).map(f=>[cell(f.part),aspects[f.aspect]??"待填",link(f.photo),cell(f.real),cell(f.model),severities[f.severity]??"待填",
       (f.status==="kept"?`${cell(f.fix)}；保留原因：${cell(f.reason)}`:cell(f.fix))||"—",
       f.status==="confirmed"?`${f.raised}→${f.confirmed}`:f.raised??"待填",statuses[f.status]??"待填"])),
+    ...(Object.keys(match.signs??{}).length?table("signs",Object.entries(match.signs).map(([text,a])=>[cell(text),
+      a.seen===true?signSeen:a.seen===false?a.source?signElse:signNone:"待填",
+      a.seen===true?link(a.photo):a.seen===false?cell(a.source||a.why):"待填"])):[]),
   ].join("\n").trimEnd()+"\n";
 }
 
@@ -369,7 +436,7 @@ export function diffTables(text){
     for(const l of body.slice(first)){if(!l.startsWith("|"))break;out.push(l.replace(/^\||\|$/g,"").split(/(?<!\\)\|/).map(c=>c.trim()));}
     return out.slice(1).filter(c=>!c.every(x=>/^:?-+:?$/.test(x)));
   };
-  return {line,rounds:table("rounds"),verdicts:table("verdicts"),findings:table("findings")};
+  return {line,rounds:table("rounds"),verdicts:table("verdicts"),findings:table("findings"),signs:table("signs")};
 }
 
 // Structural check of the public 差異清單. CI cannot see the photographs or know who a reviewer
@@ -380,7 +447,7 @@ export function readDiffs(text,key){
   const fail=message=>{throw new Error("差異清單: "+message);};
   const found=diffTables(text);
   if(!found)throw new Error("Missing ## 差異清單. Run npm run match -- <id>, have an independent reviewer fill shots/<id>/match.json, then npm run match -- <id> --note.");
-  const {line,rounds,verdicts:judged,findings}=found;
+  const {line,rounds,verdicts:judged,findings,signs}=found;
   if(!rounds||!judged||!findings)fail("this is the older form, without the model version, a reviewer for each round and a verdict on each item of the standard. "+
     "Run npm run match -- <id>: it converts shots/<id>/match.json (已修正 becomes 建模者稱已處理) and opens a new round. Have a reviewer who did not build the model judge that round, then npm run match -- <id> --note.");
   const blank=c=>!c||/待填/.test(c),dated=c=>/https?:\/\//.test(c)&&/\[\d{4}/.test(c);
@@ -434,6 +501,11 @@ export function readDiffs(text,key){
     else if(severity==="嚴重")bad("a 嚴重 difference must be fixed, and the fix confirmed by a reviewer, before delivery.");
     else if(severity==="一般"&&status==="未處理")bad("fix a 一般 difference or keep it with a reason.");
     if(status==="保留"&&!/保留原因：\S/.test(handled??""))bad("say why it is kept (保留原因：…).");
+  }
+  // Records made before the wording was listed have no such table.
+  for(const [words,verdict,basis] of signs??[]){
+    if(verdict===signSeen?!dated(basis??""):verdict!==signElse||!/https?:\/\//.test(basis??""))
+      fail(`招牌和文字 "${words}": no photograph or other source shows this wording. Correct it from a photograph or take it off the model.`);
   }
   return {rounds:count,rows:findings.length,fixed,unknown:[...verdictOf].filter(([,v])=>v==="照片不足").map(([a])=>a)};
 }

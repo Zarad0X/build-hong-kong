@@ -26,6 +26,9 @@
 | `tree.js` | `HK_PROPS.tree`，遠景和近景的生成器 | 遠景層 |
 | `tree-trunks.js` | 四款 Blender 榕樹樹幹，由 `studio/tools/banyan-trunks.py` 生成 | 近景層 |
 | `topiary.js` | `HK_PROPS.topiary`：修剪街樹和盆栽圓球灌木，遠景和近景都在這裏，沒有近景專用檔 | 遠景層 |
+| `garden.js`、`garden-plants.js` | `HK_PROPS.garden`：松、喬木、灌木、花、蕨和修剪綠球；只有近景 | 遠景層只有一行提示，植物在近景層 |
+| `street.js`、`street-surfaces.js` | `HK_PROPS.street`：不鏽鋼、壓型鋼板、花崗石鋪地、石塊路面、花崗石；只有近景 | 同上 |
+| `roadside.js`、`roadside-furniture.js` | `HK_PROPS.roadside`：護欄、交通燈、燈柱、投光燈、消防栓、垃圾桶、標線、渠蓋、觸覺磚、舊柏油、磚鋪行人路；只有近景 | 同上 |
 | `bus.js` | `HK_PROPS.bus`，以及遠景車殼（Blender 寫進 `<blender map shell>` 標記之間） | 遠景層 |
 | `bus-shell.js`、`bus-parts.js`、`bus-gear.js` | Blender 巴士網格：近景車殼、玻璃、燈、輪、座椅、乘客，由 `studio/tools/hk-bus.py` 生成 | 近景層 |
 
@@ -103,6 +106,74 @@ npm run props -- rebuild    # 在臨時資料夾重建並和提交的檔案比�
 - **樹幹**細而略斜，灰褐色，有細縱皺、皮孔和修枝後的圓疤；約兩米處分成幾條斜枝。沒有氣根和大根盤，只有小根頸。
 - **盆**是收口、寬肩、窄腳的黑釉圓盆，盆口露出幾根細莖。
 - **遠景**用同一個修剪面，顏色按近景在 50 米和 120 米處的平均值校準。
+
+### `garden({group, seed})`
+
+花園和花槽的植物，只在近景（`close/*.js`）用。先種，再用 `plant(名稱)` 收成兩個網格（葉、木），整個花園只多兩次繪製。最初為恒基兆業大廈的琳寶徑花園而做，依據是 2025 年 3 月、8 月和 9 月的照片。
+
+```js
+const k=window.HK_PROPS.garden({group:garden,seed:"lui-seng-chun"});
+k.broadleaf(3,0,-2,5.5,{kind:"airy",spread:3,seed:1});
+for(let i=0;i<9;i++)k.clump(i*.4,.45,2,"white",.6,{seed:i});
+k.plant("front");
+```
+
+| 方法 | 種甚麼 | 近景面數 |
+|---|---|---|
+| `norfolk(x,y,z,高,{age,spread,bare,lean,seed})` | 南洋杉；`age` 0 是疏落分層的幼樹，1 是濃密下垂的老樹 | 約 4,700 |
+| `hoopPine(x,y,z,高,{spread,seed})` | 肯氏南洋杉：高直樹幹，枝端有針葉簇 | 約 5,400 |
+| `broadleaf(x,y,z,高,{kind,spread,base,stems,seed})` | 闊葉樹。`kind`：`airy` 疏朗小葉、`big` 大葉、`feather` 羽葉分層、`olive` 濃密橄欖綠、`slim` 瘦身、`shrub` 灌木、`bare` 近乎落葉 | 約 900–1,900 |
+| `bottleTree(x,y,z,高,{seed})` | 瓶形樹幹、葉很少 | 約 2,200 |
+| `clump(x,y,z,名稱,大小,{count,tint,wide,seed})` | 一叢低矮植物：`grass`、`white`、`blue`、`foxglove`、`hydrangea`、`orange` | 6 |
+| `fern(x,y,z,大小,{fronds,trunk,seed})` | 蕨；`trunk` 大於 0 是樹蕨 | 約 100 |
+| `clip(點,法線,大小,明暗,r,fresh)` | 一片貼着修剪面的葉，用來蓋滿自訂形狀的綠球或綠籬 | 2 |
+
+品種、位置和高度要有照片或航拍依據，其餘由種子決定。廣場上修剪成圓頂的細葉榕用 `topiary`，老榕樹用 `tree`。
+
+### `street({hk, detail, ground})`
+
+街道常見的材質，只在近景用，全部按米在 shader 計算：貼近看仍然清晰，不加三角面。`hk` 是地標自己的 `makeHKFinishes(...)`，`detail` 是生成器收到的參數。
+
+| 方法 | 是甚麼 |
+|---|---|
+| `steel(材質,{tint,blur,wave,grain,key,body})` | 不鏽鋼：映出一條街（天空、樓宇、樹、地面），所以弧面有亮有暗。`blur` 小於 0.04 是鏡面，0.1 是拉絲，0.2 是啞面 |
+| `sheets(名稱,板長,[縫的位置],選項)` | 壓型鋼板：同上，另加 12 毫米深色板縫。幾何的 UV 要用米：u 沿長度，v 由中線起計 |
+| `paving(顏色,[石長,石帶寬],patch)` | 火燒面花崗石鋪地，三種灰分區；`patch` 為 0 是單一灰的石板 |
+| `setts(名稱,顏色,[長,寬],{jitter,vary,gap,circle,layer})` | 石塊路面和鵝卵石；`circle:[x,z]` 令石塊圍着一點排成圓環。UV 要用米 |
+| `granite()` | 有晶粒的灰花崗石，用於花槽、柱座和石級 |
+
+鋼材向下反射時預設見到一片普通鋪地。`ground` 可以加一段 GLSL，按 `g`（本地 x、z，米）改 `c`（顏色），放入這一處真正有的花床、大堂燈光或車道；兩個地標的 `ground` 不同，著色器會自動分開。
+
+同一材質在不同地標要按照片調 `tint`、`blur` 和石塊尺寸，不要原封不動地搬。中環中心和恒基兆業大廈在這套材質之前完成，仍用自己的版本。
+
+### `roadside({hk, group, seed})`
+
+馬路邊的東西，只在近景用。先逐件放好，最後呼叫一次 `finish(名稱)`：同一種零件不論放多少件都只多一次繪製。最初為朗豪坊的上海街和砵蘭街而做，依據是 2022 年 12 月、2025 年 10 月和 11 月的照片。
+
+```js
+const r=window.HK_PROPS.roadside({hk,group:ground,seed:"langham-place"});
+r.rail([[-.75,-34],[-.75,-8]],{y:.14});
+r.signal(16.3,-44.6,Math.PI,{y:.14,show:"green"});
+r.line([[8,-90],[8,86]],{dash:2,gap:4});
+road.material=r.asphalt({along:"z"});
+r.finish("street");
+```
+
+`heading` 是弧度，0 朝 +z。`y` 是所在地面的高度，行人路一般比馬路高 0.14 米。
+
+| 方法 | 是甚麼 |
+|---|---|
+| `rail([[x,z],…],{y,height,panel})` | 圓角鋼管護欄，每格約 2 米。照片裏有缺口的地方分兩次放 |
+| `signal(x,z,heading,{show,pedestrian,pushButton})` | 交通燈；`show` 是亮着的燈（`red`、`amber`、`green`），行人燈相應轉換 |
+| `lamp(x,z,heading,{height,reach})` | 街燈柱，燈臂伸向 `heading` |
+| `floodlight(x,y,z,heading)` | 牆上的小投光燈，`heading` 是離牆的方向 |
+| `hydrant(x,z,{color})`、`bin(x,z,heading,{color})` | 消防栓（`red` 淡水、`yellow` 鹹水）和垃圾桶 |
+| `line([[x,z],…],{color,width,dash,gap})` | 磨損的路面標線，`white` 或 `yellow` |
+| `cover(x,z,{size,turn})`、`grate(x,z,{turn})`、`tactile(x,z,{count,turn})` | 渠蓋、集水溝格柵、一排黃色觸覺磚 |
+| `asphalt({along,tone,lane})` | 舊柏油：車轍、補過的坑、裂縫；`along` 是行車方向 |
+| `bricks({from,to,size,turn})` | 磚鋪行人路：色差、香口膠、用新磚補過的一塊；`from`、`to` 是線性顏色的範圍 |
+
+位置、數量和消防栓的顏色要有照片或地圖記錄；歪斜、深淺和污漬由種子決定，所以兩條街不會一樣。路牌、店名和停車牌上的字不在這裏，由地標自己按照片寫。
 
 ### `bus(options, detail)`
 

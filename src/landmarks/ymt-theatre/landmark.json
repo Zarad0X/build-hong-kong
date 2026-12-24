@@ -10,11 +10,11 @@
   "coordinates": [114.16940,22.31243],
   "pinCoordinates": [114.16928,22.31274],
   "heading": 169.47,
-  "height": 13.2,
+  "height": 41.2,
   "breadth": 62,
   "color": "#c9a88a",
-  "shape": "窩打老道與新填地街交界的 1930 年二級歷史戲院及對街 1895 年一級歷史紅磚屋，前者以荷蘭式山牆立面、喜悲劇面具圓柱、懸掛玻璃雨篷及六座屋脊氣樓著稱，後者配五連圓拱游廊與鑄鐵排水斗。",
-  "credit": "窩打老道 6 號（1930）· 上海街 344 號紅磚屋（1895）",
+  "shape": "窩打老道與新填地街交界的 1930 年二級歷史戲院及對街 1895 年一級歷史紅磚屋，前者以荷蘭式山牆立面、喜悲劇面具圓柱、懸掛玻璃雨篷及八座屋脊氣樓著稱，後者配五連圓拱游廊與鑄鐵排水斗；兩者之間是二期新翼。",
+  "credit": "窩打老道 6 號（1930）· 二期新翼（2026）· 上海街 344 號紅磚屋（1895）",
   "builtBy": "bclz19",
   "sources": [
     ["古諮會第 229 項（戲院）","https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/229_Appraisal_En.pdf"],
@@ -26,15 +26,18 @@
     ["紅磚屋上海街立面（2012）","https://commons.wikimedia.org/wiki/File:Engineer%27s_Office_of_the_Former_Pumping_Station_(Hong_Kong).jpg"],
     ["地政總署正射影像","https://portal.csdi.gov.hk/"]
   ],
+  "props": ["garden","street","roadside"],
   "views": [
     ["orbit","全景鳥瞰"],
     ["front","窩打老道正門"],
     ["portal","戲院入口與面具柱"],
     ["reclamation","新填地街立面"],
     ["rear","南端玻璃山牆"],
+    ["newwing","二期新翼與上海街"],
     ["redbrick","上海街紅磚屋"],
     ["courtyard","紅磚屋東院與辦事處"],
-    ["roofs","屋頂與氣樓"]
+    ["roofs","屋頂與氣樓"],
+    ["night","夜景"]
   ],
   "scenery": ["ymt-theatre_ground"],
   "shadows": true,

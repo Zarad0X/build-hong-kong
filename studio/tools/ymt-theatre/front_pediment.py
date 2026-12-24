@@ -1,15 +1,15 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/ymt-theatre/front_pediment.py -- src/landmarks/ymt-theatre/close/front-pediment.js
-Sculpted 1930 Yau Ma Tei Theatre Waterloo Road upper front pediment:
-- Concave Dutch-gable swept wing shoulders with continuous moulded coping
-- Central stepped Art Deco screen with 10 recessed frieze coffers & shallow gable apex
-- True semicircular Palladian/Diocletian blind arch cutout (R=2.42 m) framed by 11 radiating stepped voussoirs
-Local coords: u along facade (-8.85..+8.85 m), y up from canopy base (0..5.05 m), d forward (+Z, -0.58..+0.20 m).
+Upper front of Yau Ma Tei Theatre, above the canopy: plain low gable, two-step cornice, frieze of 16 raised
+blocks, stepped voussoirs that turn into level courses, keystone, side piers and concave shoulders.
+Joints and block count after https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Theatre_25-02-2024.jpg ;
+sizes after the measured section B-B in the Heritage Impact Assessment of 2019.
+Local coords: u from the middle of the front, y from the footway, d = 0 at the wall face, +d to the street.
 """
 import sys
 
 sys.dont_write_bytecode = True
 
-from math import cos, sin, pi
+from math import cos, sin, pi, tan, radians
 from pathlib import Path
 import bpy
 
@@ -18,189 +18,99 @@ from moulding import Builder
 
 b = Builder()
 
-D_BACK = -0.56
-D_FRONT = 0.0
-R_ARCH = 2.42
-Y_ARCH_C = 0.0  # Arch springs at canopy top (y = 0 -> world y = 5.30 m)
-Y_FRIEZE_BOT = 3.42
-Y_FRIEZE_TOP = 3.96
-Y_CORNICE = 4.28
-Y_APEX = 4.92
-U_CENTRE = 5.10
-U_STEP = 5.62
-U_WING_END = 8.48
-U_OUTER = 8.85
-
-# 1. Central arched body built radially from the semicircular arch ring out to the rectangular border
-# This guarantees a clean, watertight circular opening without boolean artifacts.
-N_ARC = 28
+BACK, FACE, SUNK = -0.44, 0.0, -0.022
+GAP = 0.010                       # half a joint
+U = 3.985                         # half width of the middle block
+YC, R = 4.70, 2.20                # centre and radius of the arch
+LIP = 7.55                        # underside of the frieze
+N = 40
 
 
-def outer_border_point(ang):
-    """Map arch angle ang in [0, pi] (0=+u right, pi=-u left) onto the outer rectangular boundary of the central block."""
-    ca, sa = cos(ang), sin(ang)
-    # Ray from (0, 0) in direction (ca, sa) hits |u| = U_CENTRE or y = Y_FRIEZE_BOT
-    tx = (U_CENTRE / abs(ca)) if abs(ca) > 1e-6 else 1e9
-    ty = (Y_FRIEZE_BOT / sa) if sa > 1e-6 else 1e9
-    t = min(tx, ty)
-    return (ca * t, sa * t)
+def arc(a0, a1, n):
+    return [(R * cos(a0 + (a1 - a0) * i / n), YC + R * sin(a0 + (a1 - a0) * i / n)) for i in range(n + 1)]
 
 
-# Build central arched spandrel slab as ring of radial quads extruded from D_BACK to D_FRONT
-for i in range(N_ARC):
-    a0 = pi * i / N_ARC
-    a1 = pi * (i + 1) / N_ARC
-    p0_in = (R_ARCH * cos(a0), max(0.0, R_ARCH * sin(a0)))
-    p1_in = (R_ARCH * cos(a1), max(0.0, R_ARCH * sin(a1)))
-    p0_out = outer_border_point(a0)
-    p1_out = outer_border_point(a1)
-    # Subdivide corner jump cleanly when crossing the upper-right / upper-left corner
-    b.prism([p0_in, p0_out, p1_out, p1_in], D_BACK, D_FRONT)
+def both(poly, d0, d1):
+    b.prism(poly, d0, d1)
+    b.prism([(-u, y) for u, y in reversed(poly)], d0, d1)
 
-# Fill the two upper corners precisely where rays skip past (±U_CENTRE, Y_FRIEZE_BOT)
-for s in (-1, 1):
-    # Find ray angles bracketing the corner
-    a_corner = (pi / 2 - s * (pi / 2 - 0.59))  # rough check; exact triangle fill using closest vertices
-    pts = [outer_border_point(pi * i / N_ARC) for i in range(N_ARC + 1)]
-    c_u = s * U_CENTRE
-    # Find the two adjacent border points straddling the corner (one on vertical wall, one on top edge)
-    for i in range(N_ARC):
-        x0, y0 = pts[i]
-        x1, y1 = pts[i + 1]
-        if (abs(x0 - c_u) < 0.02 and abs(y1 - Y_FRIEZE_BOT) < 0.02) or (
-            abs(x1 - c_u) < 0.02 and abs(y0 - Y_FRIEZE_BOT) < 0.02
-        ):
-            b.prism([(x0, y0), (c_u, Y_FRIEZE_BOT), (x1, y1)], D_BACK, D_FRONT)
 
-# 2. Inner recessed curved arch reveal lip + 11 radiating stepped Art Deco / Neo-Classical voussoirs
-N_VOUSS = 11
-R_VOUSS_OUT = 3.22
-for k in range(N_VOUSS):
-    a0 = pi * k / N_VOUSS + 0.014
-    a1 = pi * (k + 1) / N_VOUSS - 0.014
-    # Center keystone (k==5) and alternating voussoirs step prouder & taller per 14_Yau_Ma_Tei_Theatre_25-02-2024.jpg
-    is_key = k == N_VOUSS // 2
-    r_outer = R_VOUSS_OUT + (0.20 if is_key else (0.08 if k % 2 == 1 else 0.0))
-    d_proud = 0.075 if is_key else (0.052 if k % 2 == 1 else 0.036)
-    am = 0.5 * (a0 + a1)
-    poly = [
-        ((R_ARCH - 0.01) * cos(a0), max(0.0, (R_ARCH - 0.01) * sin(a0))),
-        (r_outer * cos(a0), min(Y_FRIEZE_BOT - 0.04, r_outer * sin(a0))),
-        (r_outer * cos(am), min(Y_FRIEZE_BOT - 0.04, r_outer * sin(am))),
-        (r_outer * cos(a1), min(Y_FRIEZE_BOT - 0.04, r_outer * sin(a1))),
-        ((R_ARCH - 0.01) * cos(a1), max(0.0, (R_ARCH - 0.01) * sin(a1))),
-    ]
-    b.prism(poly, D_FRONT - 0.02, D_FRONT + d_proud)
+# The wall behind the joints: two halves that meet over the crown.
+both([(R, YC), (U, YC), (U, LIP), (0.0, LIP)] + arc(pi / 2, 0.0, N // 2)[:-1], BACK, SUNK)
+# Reveal of the arch comes forward to the face of the stones.
 
-# Molded archivolts trim rim right around the semicircular opening
-arch_path = [(R_ARCH * cos(pi * i / N_ARC), max(0.0, R_ARCH * sin(pi * i / N_ARC))) for i in range(N_ARC + 1)]
-arch_sec = [
-    (-0.02, -0.34),
-    (-0.02, 0.095),
-    (0.09, 0.095),
-    (0.11, 0.065),
-    (0.11, -0.02),
-    (-0.02, -0.34),
-]
-b.sweep_elevation(arch_path, arch_sec, closed=False)
+# Stepped voussoirs. Course i lies between LEVEL[i] and LEVEL[i + 1]; its joint turns down to the arch at ANGLE[i].
+LEVEL = [LIP - 0.39 * i for i in range(8)]
+ANGLE = [radians(a) for a in (53.0, 44.4, 35.8, 27.2, 18.6, 10.0)]
+KEY = radians(84.2)
 
-# 3. Upper Art Deco frieze band (with 10 crisp recessed coffers) + stepped crown cornice + shallow gable peak
-# Backing wall for frieze and top crown
-b.box(0.0, 0.5 * (Y_FRIEZE_BOT + Y_CORNICE), 0.5 * (D_BACK + D_FRONT - 0.06), 2 * U_CENTRE, Y_CORNICE - Y_FRIEZE_BOT, D_FRONT - 0.06 - D_BACK)
 
-# Horizontal band below and above the 10 coffers
-b.box(0.0, Y_FRIEZE_BOT + 0.055, 0.02, 2 * U_CENTRE + 0.06, 0.11, 0.14)
-b.box(0.0, Y_FRIEZE_TOP + 0.055, 0.02, 2 * U_CENTRE + 0.06, 0.11, 0.14)
+def ray(angle, y):
+    return ((y - YC) / tan(angle), y)
 
-# 11 piers framing the 10 recessed rectangular Art Deco coffers
-N_COFF = 10
-span = 2 * U_CENTRE - 0.36
-step_c = span / N_COFF
-for i in range(N_COFF + 1):
-    uc = -span / 2 + i * step_c
-    b.box(uc, 0.5 * (Y_FRIEZE_BOT + Y_FRIEZE_TOP), 0.005, 0.17, Y_FRIEZE_TOP - Y_FRIEZE_BOT, 0.13)
-# Outer end piers of frieze
-for s in (-1, 1):
-    b.box(s * (U_CENTRE - 0.09), 0.5 * (Y_FRIEZE_BOT + Y_FRIEZE_TOP), 0.005, 0.18, Y_FRIEZE_TOP - Y_FRIEZE_BOT, 0.13)
 
-# Multi-stepped Art Deco crown cornice across central screen
-b.box(0.0, Y_CORNICE - 0.14, 0.04, 2 * U_CENTRE + 0.14, 0.12, 0.20)
-b.box(0.0, Y_CORNICE - 0.02, 0.08, 2 * U_CENTRE + 0.24, 0.12, 0.26)
-# Coping return over top of central rectangular parapet
-b.box(0.0, Y_CORNICE + 0.07, -0.24, 2 * U_CENTRE + 0.20, 0.08, 0.68)
+def inset(poly, g):
+    """Move every edge of a clockwise or anticlockwise simple polygon inwards by g."""
+    area = sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(poly, poly[1:] + poly[:1]))
+    s = 1.0 if area > 0 else -1.0
+    out, n = [], len(poly)
+    for i in range(n):
+        p, q, r = poly[i - 1], poly[i], poly[(i + 1) % n]
+        e0, e1 = (q[0] - p[0], q[1] - p[1]), (r[0] - q[0], r[1] - q[1])
+        l0, l1 = (e0[0] ** 2 + e0[1] ** 2) ** 0.5, (e1[0] ** 2 + e1[1] ** 2) ** 0.5
+        n0, n1 = (-e0[1] / l0 * s, e0[0] / l0 * s), (-e1[1] / l1 * s, e1[0] / l1 * s)
+        k = 1.0 + n0[0] * n1[0] + n0[1] * n1[1]
+        out.append((q[0] + (n0[0] + n1[0]) / k * g, q[1] + (n0[1] + n1[1]) / k * g))
+    return out
 
-# Shallow triangular gable apex behind/above the crown cornice (clearly visible in 05 & 14)
-b.prism([
-    (-U_CENTRE + 0.05, Y_CORNICE + 0.04),
-    (U_CENTRE - 0.05, Y_CORNICE + 0.04),
-    (U_CENTRE - 0.05, Y_CORNICE + 0.22),
-    (0.0, Y_APEX),
-    (-U_CENTRE + 0.05, Y_CORNICE + 0.22),
-], D_BACK, D_FRONT - 0.04)
-# Sloped apex coping trim
-for s in (-1, 1):
-    apex_path = [(0.0, Y_APEX), (s * (U_CENTRE - 0.02), Y_CORNICE + 0.22)]
-    if s < 0:
-        apex_path = apex_path[::-1]
-    b.sweep_elevation(apex_path, [(-0.04, D_BACK - 0.03), (-0.04, 0.05), (0.09, 0.05), (0.09, D_BACK - 0.03)], closed=False)
 
-# 4. Left & right stepped pilasters + concave Dutch-gable swept wing shoulders
-N_WING = 14
-for s in (-1, 1):
-    # Inner vertical step pier (|u| = 5.10 .. 5.62, y = 0 .. 3.55)
-    b.box(s * 0.5 * (U_CENTRE + U_STEP), 1.775, 0.5 * (D_BACK + D_FRONT), U_STEP - U_CENTRE, 3.55, D_FRONT - D_BACK)
-    # Stepped pier cap
-    b.box(s * 0.5 * (U_CENTRE + U_STEP), 3.60, -0.22, U_STEP - U_CENTRE + 0.10, 0.11, 0.72)
+def stone(poly, d1=FACE):
+    both(inset(poly, GAP), SUNK, d1)
 
-    # Concave quarter-ellipse Dutch-gable wing curve from (U_STEP, 3.32) down to (U_WING_END, 0.72)
-    curve_pts = []
-    for i in range(N_WING + 1):
-        t = (pi / 2) * i / N_WING
-        # Concave sweep: starts steep downward at U_STEP, flattens horizontally at U_WING_END
-        cu = U_STEP + (U_WING_END - U_STEP) * (1.0 - cos(t))
-        cy = 0.72 + (3.32 - 0.72) * (1.0 - sin(t))
-        curve_pts.append((s * cu, cy))
 
-    # Build solid wing body below the curve down to y = 0
-    for i in range(N_WING):
-        u0, y0 = curve_pts[i]
-        u1, y1 = curve_pts[i + 1]
-        poly = [(u0, 0.0), (u1, 0.0), (u1, y1), (u0, y0)] if s > 0 else [(u1, 0.0), (u0, 0.0), (u0, y0), (u1, y1)]
-        b.prism(poly, D_BACK, D_FRONT)
+corners = [ray(ANGLE[i], LEVEL[i + 1]) for i in range(6)]
+for i in range(6):
+    u1, y1 = corners[i]
+    # Level course from the side of the block to the upright joint.
+    stone([(u1, LEVEL[i + 1]), (U, LEVEL[i + 1]), (U, LEVEL[i]), (u1, LEVEL[i])])
+    if i == 0:
+        continue
+    u0, y0 = corners[i - 1]
+    a0, a1 = ANGLE[i - 1], ANGLE[i]
+    stone([(u0, y0), (u1, y0), (u1, y1)] + arc(a1, a0, 4))
+# Straight radials below the frieze, from the last stepped one to the key.
+TOP = [ANGLE[0], radians(61.5), radians(69.5), radians(77.0), KEY]
+for k in range(4):
+    a0, a1 = TOP[k], TOP[k + 1]
+    outer = [ray(a1, LIP), ray(a0, LIP)] if k else [ray(a1, LIP), (corners[0][0], LIP), corners[0]]
+    stone(outer + arc(a0, a1, 4))
+# Last springers beside the arch, down to the canopy.
+stone([(corners[5][0], corners[5][1]), (U, corners[5][1]), (U, YC), (R, YC)] + arc(0.0, ANGLE[5], 4)[1:])
+# Key: a flat band with a narrower one in front, up to the frieze.
+b.prism(inset([(-0.30, LIP), (0.30, LIP), (0.22, YC + 1.0 * R), (-0.22, YC + 1.0 * R)], 0.0), SUNK, 0.022)
+b.prism([(-0.21, LIP), (0.21, LIP), (0.155, YC + 0.995 * R), (-0.155, YC + 0.995 * R)], SUNK, 0.055)
 
-    # Outer end step block (|u| = U_WING_END .. U_OUTER, y = 0 .. 0.72)
-    b.box(s * 0.5 * (U_WING_END + U_OUTER), 0.36, 0.5 * (D_BACK + D_FRONT), U_OUTER - U_WING_END, 0.72, D_FRONT - D_BACK)
-    b.box(s * 0.5 * (U_WING_END + U_OUTER), 0.76, -0.22, U_OUTER - U_WING_END + 0.08, 0.09, 0.68)
+# Frieze: a lip, sixteen raised blocks, two-step cornice, plain gable above.
+b.box(0.0, 8.02, 0.5 * (BACK + 0.018), 2 * U + 0.03, 0.94, 0.018 - BACK)
+for i in range(16):
+    uc = (i - 7.5) * 2 * U / 16
+    b.prism([(uc - 0.205, 7.64), (uc + 0.205, 7.64), (uc + 0.205, 8.16), (uc - 0.205, 8.16)], 0.0, 0.050)
+b.box(0.0, 8.43, 0.5 * (BACK + 0.075), 2 * U + 0.14, 0.24, 0.075 - BACK)
+b.box(0.0, 8.575, 0.5 * (BACK + 0.120), 2 * U + 0.23, 0.05, 0.120 - BACK)
+b.prism([(-U, 8.55), (U, 8.55), (U, 8.96), (0.0, 9.30), (-U, 8.96)], BACK, -0.01)
 
-    # Moulded coping sweeping cleanly along the concave Dutch-gable shoulder curve
-    sweep_pts = curve_pts if s > 0 else curve_pts[::-1]
-    coping_sec = [
-        (-0.04, D_BACK - 0.03),
-        (-0.04, 0.075),
-        (0.06, 0.115),
-        (0.15, 0.115),
-        (0.15, D_BACK - 0.03),
-    ]
-    b.sweep_elevation(sweep_pts, coping_sec, closed=False)
+# Side piers with their own joints, concave shoulders and the flat ends.
+for i in range(8):
+    y1, y0 = 7.37 - 0.39 * i, max(YC, 7.37 - 0.39 * (i + 1))
+    if y1 - y0 > 0.05:
+        stone([(U + 0.02, y0), (4.345, y0), (4.345, y1), (U + 0.02, y1)], -0.045)
+both([(U, YC), (4.345, YC), (4.345, 7.37), (U, 7.37)], BACK, -0.061)
+M = 18
+curve = [(4.345 + 1.66 * (1.0 - cos(pi / 2 * i / M)), 7.20 - 1.35 * sin(pi / 2 * i / M)) for i in range(M + 1)]
+wing = [(4.345, YC), (6.36, YC), (6.36, 5.85)] + curve[::-1]
+both(wing, BACK, -0.075)
+# A narrow raised margin follows the curve; a sunk panel lies below it.
+rim = curve + [(6.36, 5.85), (6.36, 5.74), (6.0, 5.74)] + [(max(4.345, u - 0.02), y - 0.12) for u, y in curve[::-1]][1:]
+both(rim, -0.08, -0.045)
 
-    # Decorative inner curved border rib inset ~0.35 m inside the Dutch-gable curve (visible in 05 & 08)
-    rib_pts = []
-    for i in range(N_WING + 1):
-        t = (pi / 2) * i / N_WING
-        cu = (U_STEP + 0.20) + (U_WING_END - U_STEP - 0.55) * (1.0 - cos(t))
-        cy = 0.36 + (2.75 - 0.36) * (1.0 - sin(t))
-        rib_pts.append((s * cu, cy))
-    rib_sweep = rib_pts if s > 0 else rib_pts[::-1]
-    b.sweep_elevation(rib_sweep, [(-0.05, -0.01), (-0.05, 0.042), (0.05, 0.042), (0.05, -0.01)], closed=False)
-
-# 5. Crisp horizontal stucco rustication courses on the flanking wings & central piers
-for y_line in (0.48, 0.96, 1.44, 1.92, 2.40, 2.88):
-    for s in (-1, 1):
-        # Compute how far out the Dutch gable reaches at this height
-        if y_line < 3.30:
-            # Horizontal relief strip proud by 0.016 m with thin shadow gap
-            u_in = max(R_VOUSS_OUT + 0.12 if y_line < R_VOUSS_OUT else 0.0, 3.35)
-            if y_line < 3.15:
-                b.box(s * (0.5 * (u_in + U_STEP - 0.06)), y_line, 0.012, (U_STEP - 0.06 - u_in), 0.36, 0.024)
-
-b.export("YmtFrontPediment", "ymtFrontPediment", bevel=0.0, split_angle=0.52)
+b.export("YmtFrontPediment", "ymtFrontPediment", bevel=0.0, split_angle=0.30)

@@ -1,688 +1,263 @@
-// 油麻地戲院及紅磚屋 · Yau Ma Tei Theatre & Red Brick Building (6 Waterloo Rd, 1930 / 344 Shanghai St, 1895)
-// Local metres with heading=169.47°: +Z faces 349.47° NNW onto Waterloo Road (Theatre front facade),
-// +X faces 259.47° WSW onto Reclamation Street, -X faces 79.47° ENE across Shanghai Street to the Red Brick Building,
-// and -Z faces 169.47° SSE onto Shek Lung Street.
-// Footprints derived from OSM ways 446811353, 694530940, 694530941 and HK LandsD Z20 orthophoto.
+// 油麻地戲院及紅磚屋 · Yau Ma Tei Theatre (1930), its Phase 2 (2026) and the Red Brick House (1895).
+// Local metres, heading 169.47°: +Z looks to Waterloo Road, +X to Reclamation Street, -X across Shanghai Street,
+// -Z to Shek Lung Street. y = 0 is the footway; the whole model stands LIFT above the map so that kerbs show.
+// Theatre and Phase 2 after the drawings in the 2019 Heritage Impact Assessment and LegCo paper PWSC(2022-23)14.
 window.buildYmtTheatre=detail=>{
   const kit=window.makeLandmarkParts("ymt-theatre",detail);
-  const {T,far,hk,pi,glass,metal,mat,emit,box,tube,beam,face,slab,edge,body,base,roof,ground,done}=kit;
+  const {T,far,hk,pi,mat,metal,glass,emit,box,tube,beam,face,slab,edge,body,base,roof,ground,done}=kit;
+  const LIFT=.12;
+  for(const g of[body,base,roof,ground])g.position.y=LIFT;
 
-  // Palette calibrated to 2012-2024 daylight photos (04/05/08/13/14/15/22/23/24/26/27/30)
-  const stucco=mat(0xddd6c6,.86,.02);
-  const stuccoTrim=mat(0xe7e1d4,.80,.02);
-  const stuccoShade=mat(0xc3bba9,.88,.02);
-  const plinth=mat(0x4c5055,.84,.04);
-  const darkRoof=mat(0x272c31,.82,.06);
-  const roofRib=mat(0x1f2429,.86,.08);
-  const flatRoof=mat(0xb8b5ac,.92,.02);
-  const darkMetal=metal(0x252a30,.30);
-  const louverDark=mat(0x1a1e22,.74,.14);
-  const bronzeMetal=metal(0x523f2a,.42);
-  const whiteSteel=metal(0xe3e5e6,.32);
-  const stainless=metal(0xcfd5da,.56);
-  const doorGlass=far?glass("doors",0x1c2832,.36,5,2.4):mat(0x1e2c36,.22,.18,{transparent:true,opacity:.54,depthWrite:false});
-  const canopyGlass=mat(0x9fb8c4,.16,.12,{transparent:true,opacity:.48,depthWrite:false});
-  const rearGlass=glass("rearGable",0x7c8a92,.14,8,2.8);
-  const innerDark=mat(0x14191e,.95,.02);
-  const warmGlow=mat(0xf5dba4,.42,0,{emissive:0xf0be6e,emissiveIntensity:.62});
-
-  // Red Brick Building 1895 palette (warm Victorian fair-faced red clay brick, dressed HK granite,
-  // bright terracotta barrel tiles, weathered slate-grey cast iron, deep heritage-green shutters)
-  const redBrick=mat(0xa85239,.88,.02);
-  const redBrickDark=mat(0x883e2b,.90,.02);
-  const granite=mat(0xb8b5ab,.82,.02);
-  const terraRoof=mat(0x9e3f32,.84,.03);
-  const terraRidge=mat(0x843328,.88,.03);
-  const castIron=metal(0x5d6970,.34);
-  const shutterDark=mat(0x232d29,.76,.05);
-  const woodWhite=mat(0xdedcd3,.72,.02);
-  const woodDoor=mat(0x2a2f2e,.78,.04);
-  const ironRail=metal(0x3f524d,.32);
-  const brickWinGlass=glass("brickWin",0x21303a,.46,8,2.2);
-
-  // Streetscape & paving materials (calibrated to dark weathered HK asphalt & muted granite on map/viewer)
-  const plazaPave=mat(0x787b7e,.92,.01);
-  const redPave=mat(0x965746,.92,.01);
-  const asphalt=mat(0x4a4f54,.95,.01);
-  const concreteRd=mat(0x50555b,.94,.01);
-  const curbGrey=mat(0x8a8d90,.88,.02);
-  const rearSteel=metal(0x5c646c,.32);
-
-  hk.masonry(plazaPave,.9,.9,1);
-  hk.masonry(flatRoof,1.8,1.8,1);
-
-  // Exact OSM-aligned site coordinates
-  const T_CX=21.45, T_HW=9.02;                   // Theatre X in [12.43 .. 30.47] (18.04 m)
-  const T_ZN=23.40, T_ZS=-21.40;                 // Theatre Z in [-21.40 .. 23.40] (44.80 m)
-  const T_FOYER_Z=17.20;                         // North foyer block Z in [17.20 .. 23.40] (6.20 m)
-  const T_BACK_Z=-16.00;                         // Main auditorium Z in [-16.00 .. 17.20] (33.20 m = 8 x 4.15 m)
-  const T_EAVE=7.25, T_RIDGE=12.05;              // Auditorium eaves & 28 deg gable ridge calibrated to 04 & 08
-
-  const R_CX=-22.62, R_HW=4.62;                  // Red Brick Building X in [-27.24 .. -18.00] (9.24 m)
-  const R_ZN=-10.66, R_ZS=-22.98;                // Red Brick Building Z in [-22.98 .. -10.66] (12.32 m)
-  const R_GF=3.65, R_EAVE=7.15, R_RIDGE=9.75;    // 2-storey Victorian office heights
-  const R_VER_D=2.05;                            // 1/F open verandah depth along Shanghai St (X = -20.05..-18.00)
-
-  // Key edge helpers (outward +t faces away from each building)
-  const tFront=edge([T_CX-T_HW,T_ZN],[T_CX+T_HW,T_ZN]);     // Waterloo Rd (+Z)
-  const tWest=edge([T_CX+T_HW,T_ZN],[T_CX+T_HW,T_ZS]);      // Reclamation St (+X)
-  const tEast=edge([T_CX-T_HW,T_ZS],[T_CX-T_HW,T_ZN]);      // East side (-X)
-  const tSouth=edge([T_CX+T_HW,T_ZS],[T_CX-T_HW,T_ZS]);     // Shek Lung St rear (-Z)
-
-  const rWest=edge([R_CX+R_HW,R_ZN],[R_CX+R_HW,R_ZS]);      // Shanghai St 5-bay verandah (+X)
-  const rEast=edge([R_CX-R_HW,R_ZS],[R_CX-R_HW,R_ZN]);      // East courtyard facade (-X)
-  const rNorth=edge([R_CX-R_HW,R_ZN],[R_CX+R_HW,R_ZN]);     // North gable (+Z)
-  const rSouth=edge([R_CX+R_HW,R_ZS],[R_CX-R_HW,R_ZS]);     // South gable Shek Lung St (-Z)
-
-  // Close-detail module (only loaded in mapExterior & viewer, never in distant "map")
-  const fine=far?null:window.ymtTheatreDetails(kit,{
-    stucco,stuccoTrim,stuccoShade,plinth,darkRoof,roofRib,flatRoof,darkMetal,louverDark,
-    bronzeMetal,whiteSteel,stainless,doorGlass,canopyGlass,rearGlass,innerDark,warmGlow,
-    redBrick,redBrickDark,granite,terraRoof,terraRidge,castIron,shutterDark,woodWhite,
-    woodDoor,ironRail,brickWinGlass,plazaPave,redPave,asphalt,concreteRd,curbGrey,
-    T_CX,T_HW,T_ZN,T_ZS,T_FOYER_Z,T_BACK_Z,T_EAVE,T_RIDGE,
-    R_CX,R_HW,R_ZN,R_ZS,R_GF,R_EAVE,R_RIDGE,R_VER_D,
-    tFront,tWest,tEast,tSouth,rWest,rEast,rNorth,rSouth
-  });
-
-  // =========================================================================
-  // 1. YAU MA TEI THEATRE (油麻地戲院, 6 Waterloo Road, 1930)
-  // =========================================================================
-
-  // 1A. Raised front foyer terrace & entrance portal (Z = 17.20 .. 23.40)
-  // Solid plinth under flanking bays + open central portal (X in [18.50 .. 24.40], Y in [0.65 .. 4.50])
-  const portHW=2.95; // 5.90 m wide portal opening
-  const sideW=T_HW-portHW; // 6.07 m each side
-  // Full raised foyer floor slab (Y = 0 .. 0.65)
-  box(base,plinth,T_CX,0.325,(T_ZN+T_FOYER_Z)/2,2*T_HW,0.65,T_ZN-T_FOYER_Z);
-  // Left & right foyer walls flanking the open central portal (front Z = 21.55..23.40)
-  for(const s of [-1,1]){
-    const sx=T_CX+s*(portHW+sideW/2);
-    box(body,stucco,sx,3.10,22.48,sideW,4.90,1.84);
-    // Horizontal Art Deco rustication grooves on front lower wall
-    if(!far){
-      for(const gy of [1.45,2.30,3.15,4.00,4.85])
-        box(body,stuccoShade,sx,gy,T_ZN+0.004,sideW-0.08,0.035,0.03);
-    }
-    // Side walls of foyer block (east & west, Z = 17.20 .. 21.56)
-    box(body,stucco,T_CX+s*(T_HW-0.55),3.10,19.38,1.10,4.90,4.36);
-    // Raised corner stepped parapet block along sides of foyer (matches 04 NW corner)
-    box(body,stuccoTrim,T_CX+s*(T_HW-0.30),5.78,20.30,0.68,0.62,6.28);
-    box(body,stuccoTrim,T_CX+s*(T_HW-0.26),6.12,20.30,0.78,0.14,6.36);
-    // Bold stepped cornice returning around the corner block
-    box(body,stuccoTrim,T_CX+s*(T_HW-0.02),5.46,20.30,0.34,0.22,6.42);
-  }
-  // Central entrance lintel / stepped architrave above portal (Y = 4.50 .. 5.55)
-  box(body,stucco,T_CX,5.02,22.48,2*portHW+0.24,1.05,1.84);
-  box(body,stuccoTrim,T_CX,4.56,T_ZN+0.04,2*portHW+0.36,0.14,0.16);
-  box(body,stuccoTrim,T_CX,4.82,T_ZN+0.06,2*portHW+0.44,0.12,0.18);
-  box(body,stuccoTrim,T_CX,5.42,T_ZN+0.08,2*T_HW+0.16,0.24,0.22);
-
-  // Recessed glazed entrance wall & warm illuminated lobby behind portal (Z = 21.65, lobby back at Z = 19.60)
-  // Top foyer slab / projection room ceiling over recessed lobby (Y = 4.45 .. 5.45)
-  box(body,stucco,T_CX,4.95,19.45,2*T_HW-0.20,1.00,4.50);
-  box(body,flatRoof,T_CX,5.47,20.10,2*T_HW-0.80,0.06,5.60);
-  // Warm illuminated lobby back wall + heritage ticket booth silhouette visible through glass doors!
-  box(base,stuccoShade,T_CX,0.67,20.65,2*portHW+0.6,0.06,4.20);
-  box(base,warmGlow,T_CX,2.55,19.40,2*portHW+0.2,3.70,0.20);
-  if(!far){
-    // Interior foyer ceiling soffit with warm recessed downlights & historic ticket counter silhouette
-    box(base,stucco,T_CX,4.36,20.55,2*portHW,0.14,2.40);
-    for(const lx of [-1.5,0,1.5]) box(base,warmGlow,T_CX+lx,4.28,20.65,0.42,0.04,0.42);
-    box(base,bronzeMetal,T_CX,1.22,19.72,3.20,1.10,0.55); // foyer counter base
-    box(base,woodWhite,T_CX,1.80,19.72,3.30,0.08,0.62);   // counter marble top
-    box(base,bronzeMetal,T_CX-1.45,2.55,19.72,0.12,1.50,0.12);
-    box(base,bronzeMetal,T_CX+1.45,2.55,19.72,0.12,1.50,0.12);
-  }
-  for(const s of [-1,1]) box(base,stuccoShade,T_CX+s*(portHW+0.02),2.55,21.55,0.22,3.85,4.10);
-  // 4-bay dark charcoal steel-framed foyer entrance doors at Z = 21.65 (recessed 1.75 m inside front facade!)
-  box(base,doorGlass,T_CX,2.45,21.65,5.15,3.55,0.06);
-  box(base,darkMetal,T_CX,4.34,21.68,5.35,0.32,0.16);
-  for(const dx of [-2.62,-1.32,0,1.32,2.62])
-    box(base,darkMetal,T_CX+dx,2.45,21.69,0.11,3.62,0.14);
-  for(const gy of [0.72,1.65,2.60,3.45,4.18])
-    box(base,darkMetal,T_CX,gy,21.69,5.30,0.07,0.12);
-  if(!far){
-    for(const s of [-1,1]) box(base,stainless,T_CX+s*0.14,1.62,21.79,0.04,0.68,0.08);
-  }
-  // Distant fallback columns (close view mounts sculpted Blender Comedy/Tragedy mask columns!)
-  if(far){
-    for(const s of [-1,1]) tube(base,stuccoTrim,T_CX+s*2.62,2.58,23.08,0.27,3.85,0.26,12);
-  }
-
-  // Front entrance steps (4 granite steps descending from Y=0.65 down to Y=0) & flanking ramps
-  for(let i=0;i<4;i++){
-    const sh=0.65*(4-i)/4;
-    box(base,plinth,T_CX,sh/2,T_ZN+0.34*i+0.17,5.80,sh,0.34);
-  }
-  // Symmetrical wheelchair access ramps flanking the steps (climbing from outer corners toward center)
-  for(const s of [-1,1]){
-    const xOut=T_CX+s*(T_HW-0.25), xIn=T_CX+s*(portHW+0.20);
-    const z0=T_ZN+0.02, z1=T_ZN+1.18;
-    // Sloped ramp solid wedge
-    const xA=Math.min(xOut,xIn), xB=Math.max(xOut,xIn);
-    const yA=s>0?0.64:0.06, yB=s>0?0.06:0.64;
-    face(base,curbGrey,[xA,yA,z0],[xB,yB,z0],[xB,yB,z1],[xA,yA,z1]);
-    face(base,plinth,[xA,0,z1],[xB,0,z1],[xB,yB,z1],[xA,yA,z1]);
-    face(base,plinth,[xA,0,z0],[xA,yA,z0],[xA,yA,z1],[xA,0,z1]);
-    face(base,plinth,[xB,0,z0],[xB,0,z1],[xB,yB,z1],[xB,yB,z0]);
-  }
-
-  // Suspended steel-and-glass front canopy (width 13.2 m, projecting 2.05 m forward at Y = 5.02 m)
-  const canW=13.20, canD=2.05, canY=5.04;
-  box(base,whiteSteel,T_CX,canY,T_ZN+canD,canW,0.16,0.14);
-  box(base,whiteSteel,T_CX,canY,T_ZN+0.08,canW,0.16,0.16);
-  for(let i=0;i<=6;i++){
-    const cx=T_CX-canW/2+canW*i/6;
-    box(base,whiteSteel,cx,canY,T_ZN+canD/2,0.11,0.15,canD);
-  }
-  box(base,canopyGlass,T_CX,canY+0.09,T_ZN+canD/2,canW-0.12,0.035,canD-0.12);
-  // Two white diagonal steel tension tie-rods anchoring canopy up to front pediment
-  for(const s of [-1,1]){
-    beam(base,whiteSteel,[T_CX+s*4.10,canY+0.08,T_ZN+canD-0.18],[T_CX+s*4.38,8.85,T_ZN+0.04],0.065);
-    box(base,darkMetal,T_CX+s*4.02,canY+0.22,T_ZN+canD-0.36,0.22,0.24,0.24); // floodlight uplight clear of signage
-  }
-
-  // Front Upper Stepped Art Deco / Dutch-Gable Pediment + Semicircular Diocletian Louvered Arch
-  // Backing semicircular dark louvered blind arch (R = 2.42 m centered at Y = 5.30, Z = 23.06)
-  const archR=2.42, archYC=5.30;
-  const archPts=[];
-  for(let i=0;i<=18;i++){
-    const a=pi*i/18;
-    archPts.push([T_CX+archR*Math.cos(a),archYC+archR*Math.sin(a)]);
-  }
-  for(let i=0;i<18;i++){
-    const [x0,y0]=archPts[i],[x1,y1]=archPts[i+1];
-    face(body,innerDark,[T_CX,archYC,T_ZN-0.36],[x0,y0,T_ZN-0.36],[x1,y1,T_ZN-0.36]);
-  }
-  // Horizontal dark metal louver slats filling the semicircular arch (clearly visible in 05 & 14)
-  const nSlats=far?7:20;
-  for(let i=1;i<nSlats;i++){
-    const dy=(archR-0.08)*i/nSlats;
-    const hw=Math.sqrt(Math.max(0,archR*archR-dy*dy))-0.04;
-    if(hw>0.15) box(body,louverDark,T_CX,archYC+dy,T_ZN-0.20,2*hw,0.055,0.16);
-  }
-  // Distant fallback front pediment (close view replaces this with sculpted Blender ymtFrontPediment!)
-  if(far){
-    box(body,stucco,T_CX,7.60,T_ZN-0.28,10.20,4.35,0.56);
-    for(const s of [-1,1]) box(body,stucco,T_CX+s*6.80,6.65,T_ZN-0.28,3.60,2.45,0.56);
-    face(body,stucco,[T_CX-5.10,9.75,T_ZN-0.28],[T_CX+5.10,9.75,T_ZN-0.28],[T_CX,10.35,T_ZN-0.28]);
-  }
-  // Small rooftop chiller plant tucked low behind front pediment (matches ortho_z20.png)
-  box(roof,flatRoof,T_CX+3.8,6.10,19.40,2.8,1.25,2.2);
-  box(roof,flatRoof,T_CX-3.6,6.05,19.50,2.6,1.15,2.1);
-
-  // 1B. Main Auditorium (Z = -16.00 .. +17.20, length 33.20 m = 8 bays x 4.15 m)
-  const audLen=T_FOYER_Z-T_BACK_Z; // 33.20 m
-  const audZC=(T_FOYER_Z+T_BACK_Z)/2; // +0.60 m
-  // Core interior mass recessed 0.90 m on West & East to allow TRUE deep recessed loading/exit bays!
-  box(body,stucco,T_CX,T_EAVE/2,audZC,2*T_HW-1.80,T_EAVE,audLen);
-  // Solid plinth strip on East & West
-  for(const s of [-1,1]){
-    box(body,plinth,T_CX+s*(T_HW-0.22),0.28,audZC,0.46,0.56,audLen);
-    // Multi-stepped Art Deco eaves cornice along both long side walls (Y = 6.32 .. 7.25)
-    box(body,stucco,T_CX+s*(T_HW-0.45),6.55,audZC,0.96,0.95,audLen+0.12);
-    box(body,stuccoTrim,T_CX+s*(T_HW+0.04),6.58,audZC,0.22,0.16,audLen+0.20);
-    box(body,stuccoTrim,T_CX+s*(T_HW+0.11),6.84,audZC,0.34,0.18,audLen+0.26);
-    box(body,stuccoTrim,T_CX+s*(T_HW+0.18),7.12,audZC,0.44,0.22,audLen+0.34);
-  }
-
-  // 9 vertical pilasters & 8 structural bays along BOTH West (Reclamation St) and East sides
-  const nBays=8, bayW=audLen/nBays; // 4.15 m
-  for(let i=0;i<=nBays;i++){
-    const pz=T_FOYER_Z-i*bayW;
-    for(const s of [-1,1]){
-      box(body,stuccoTrim,T_CX+s*(T_HW-0.18),3.35,pz,0.62,6.45,0.68);
-      box(body,plinth,T_CX+s*(T_HW-0.14),0.32,pz,0.68,0.64,0.74);
-    }
-  }
-  // Fill each of the 8 auditorium wall bays — with authentic recessed fire exit alcoves & Bay 7 tall 3.50m loading door!
-  for(let bIdx=0;bIdx<nBays;bIdx++){
-    const bz=T_FOYER_Z-(bIdx+0.5)*bayW;
-    // West facade (Reclamation St, +X): verified bay-by-bay against 04, 13, 15
-    // Bay 2 (idx 1), Bay 4 (idx 3), Bay 6 (idx 5) = recessed exit doors; Bay 7 (idx 6) = tall 3.50 m stage loading door!
-    const isLoading=(bIdx===6);
-    const isExit=(bIdx===1||bIdx===3||bIdx===5);
-    if(isLoading||isExit){
-      const dw=isLoading?2.10:1.85;
-      const dh=isLoading?3.50:2.48;
-      const rec=isLoading?0.85:0.65;
-      const wallX=T_CX+T_HW-0.28;
-      const sideW2=(bayW-0.68-dw)/2;
-      // Upper wall lintel above opening
-      box(body,stucco,wallX,(dh+6.35)/2,bz,0.56,6.35-dh,bayW-0.62);
-      // Left & right wall cheeks flanking opening
-      for(const ds of [-1,1])
-        box(body,stucco,wallX,dh/2,bz+ds*(dw/2+sideW2/2),0.56,dh,sideW2+0.04);
-      // Recessed door jambs, lintel soffit & cream double steel doors
-      box(body,stuccoTrim,wallX+0.26,dh+0.08,bz,0.16,0.16,dw+0.28);
-      box(base,stuccoShade,T_CX+T_HW-rec-0.05,dh/2,bz,0.12,dh,dw);
-      box(base,darkMetal,T_CX+T_HW-rec+0.02,dh/2,bz,0.05,dh-0.06,0.06); // center door split seam
-      for(const ds of [-1,1])
-        box(base,stuccoTrim,T_CX+T_HW-rec/2,dh/2,bz+ds*(dw/2+0.02),rec,dh,0.08);
-      box(base,stuccoTrim,T_CX+T_HW-rec/2,dh-0.03,bz,rec,0.08,dw);
-      if(!far){
-        for(const ds of [-1,1]) box(base,stainless,T_CX+T_HW-rec+0.06,1.15,bz+ds*0.18,0.06,0.28,0.05);
-      }
-    } else {
-      // Solid cream wall bay (poster boards mounted on Bays 1, 3, 5, 8 in close/details.js)
-      box(body,stucco,T_CX+T_HW-0.28,3.25,bz,0.56,6.25,bayW-0.62);
-    }
-
-    // Symmetrical East facade (-X): solid pilastered bays with 2 muted emergency exits (Bays 3 & 6)
-    if(bIdx===2||bIdx===5){
-      const dw=1.80, dh=2.45, rec=0.55;
-      const wallX=T_CX-T_HW+0.28;
-      const sideW2=(bayW-0.68-dw)/2;
-      box(body,stucco,wallX,(dh+6.35)/2,bz,0.56,6.35-dh,bayW-0.62);
-      for(const ds of [-1,1])
-        box(body,stucco,wallX,dh/2,bz+ds*(dw/2+sideW2/2),0.56,dh,sideW2+0.04);
-      box(base,stuccoShade,T_CX-T_HW+rec+0.05,dh/2,bz,0.12,dh,dw);
-      box(base,darkMetal,T_CX-T_HW+rec-0.02,dh/2,bz,0.05,dh-0.06,0.06);
-    } else {
-      box(body,stucco,T_CX-T_HW+0.28,3.25,bz,0.56,6.25,bayW-0.62);
-    }
-  }
-
-  // North & South auditorium triangular gable walls + main dark charcoal pitched roof
-  const gHalf=T_HW+0.08;
-  // North auditorium gable wall at Z = T_FOYER_Z (17.20) with upper dark louvered ventilation arch visible in 04 & 08
-  for(const dz of [0,-0.45]){
-    face(body,stucco,[T_CX-gHalf,T_EAVE,T_FOYER_Z+dz],[T_CX+gHalf,T_EAVE,T_FOYER_Z+dz],[T_CX,T_RIDGE,T_FOYER_Z+dz]);
-  }
-  box(body,stucco,T_CX,6.35,T_FOYER_Z-0.22,2*gHalf,1.80,0.48);
-  // Dark louvered upper auditorium gable opening peeking behind Dutch-gable shoulders (calibrated to 04 & 08!)
-  // Trapezoidal/pentagonal shape hugging the pitched roof slope inside a clean cream stucco border
-  box(body,louverDark,T_CX,7.15,T_FOYER_Z+0.05,10.20,1.60,0.14);
-  face(body,louverDark,[T_CX-5.10,7.95,T_FOYER_Z+0.12],[T_CX+5.10,7.95,T_FOYER_Z+0.12],[T_CX,10.35,T_FOYER_Z+0.12]);
-  if(!far){
-    for(let i=0;i<14;i++){
-      const ly=6.42+i*0.24;
-      const lw=ly<=7.95?10.20:10.20*(10.35-ly)/(10.35-7.95);
-      if(lw>0.5) box(body,darkMetal,T_CX,ly,T_FOYER_Z+0.14,lw,0.045,0.08);
-    }
-    // Flanking dark acoustic intake side baffles peeking neatly inside the Dutch-gable concave scoop (04 & 08!)
-    for(const s of [-1,1]) box(body,darkMetal,T_CX+s*5.22,7.30,T_FOYER_Z+0.36,0.58,1.76,0.72);
-  }
-  // Raking gable coping trim along North auditorium gable slopes
-  for(const s of [-1,1]){
-    beam(roof,stuccoTrim,[T_CX,T_RIDGE+0.12,T_FOYER_Z-0.15],[T_CX+s*(gHalf+0.12),T_EAVE-0.05,T_FOYER_Z-0.15],0.34,0.68);
-  }
-  // South auditorium gable wall at Z = T_BACK_Z (-16.00)
-  face(body,stucco,[T_CX+gHalf,T_EAVE,T_BACK_Z],[T_CX-gHalf,T_EAVE,T_BACK_Z],[T_CX,T_RIDGE,T_BACK_Z]);
-
-  // Main dark charcoal pitched roof slopes (Z = -16.00 .. +17.20)
-  const rOver=0.35;
-  for(const s of [-1,1]){
-    const xE=T_CX+s*(T_HW+rOver);
-    const yE=T_EAVE-0.12;
-    const xR=T_CX, yR=T_RIDGE+0.06;
-    const lenS=Math.hypot(xE-xR,yR-yE);
-    const midX=(xE+xR)/2, midY=(yE+yR)/2;
-    const tilt=s*Math.atan2(yR-yE,Math.abs(xE-xR));
-    const q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-tilt);
-    emit(roof,darkRoof,new T.BoxGeometry(lenS,0.18,audLen+0.40),midX,midY,audZC,1,1,1,q);
-    // Roof eaves gutters & subtle standing-seam pitch ribs
-    box(roof,darkMetal,xE,yE-0.08,audZC,0.18,0.16,audLen+0.42);
-    if(!far){
-      for(let k=0;k<=16;k++){
-        const rz=T_FOYER_Z-audLen*k/16;
-        emit(roof,roofRib,new T.BoxGeometry(lenS-0.1,0.06,0.08),midX,midY+0.10,rz,1,1,1,q);
-      }
-    }
-  }
-  // Ridge cap beam along top of pitched roof
-  box(roof,roofRib,T_CX,T_RIDGE+0.12,audZC,0.44,0.18,audLen+0.42);
-  // Distant fallback for 6 rooftop ridge ventilators (close view replaces with Blender ymtRidgeVent!)
-  const ventZs=[14.2,8.6,3.0,-2.6,-8.2,-13.4];
-  if(far){
-    for(const vz of ventZs){
-      tube(roof,darkMetal,T_CX,T_RIDGE+0.36,vz,0.48,0.45,0.48,8);
-      tube(roof,darkMetal,T_CX,T_RIDGE+0.78,vz,0.82,0.42,0.08,8);
-    }
-  }
-
-  // 1C. South Backstage Annex & Iconic Gridded Steel-and-Glass Rear Gable (Z = -21.40 .. -16.00, verified in 13!)
-  const bkLen=T_BACK_Z-T_ZS; // 5.40 m
-  const bkZC=(T_BACK_Z+T_ZS)/2; // -18.70 m
-  const bkH=5.45;
-  box(body,stucco,T_CX,bkH/2,bkZC,2*T_HW,bkH,bkLen);
-  box(body,plinth,T_CX,0.28,bkZC,2*T_HW+0.06,0.56,bkLen+0.06);
-  box(body,stuccoTrim,T_CX,bkH-0.14,bkZC,2*T_HW+0.26,0.28,bkLen+0.22);
-  box(body,flatRoof,T_CX,bkH+0.04,bkZC,2*T_HW-0.30,0.08,bkLen-0.20);
-  // Protruding service/duct stair block on SW Reclamation St corner (clearly visible in 13!)
-  box(body,stucco,T_CX+T_HW-0.85,2.55,-17.25,2.25,5.10,2.60);
-  box(body,plinth,T_CX+T_HW-0.85,0.28,-17.25,2.30,0.56,2.65);
-  // Small metal exit door & recessed louvered grille window on South Shek Lung St wall (readable steel grey in shadow, 13!)
-  box(base,stuccoShade,T_CX+T_HW-1.45,1.32,T_ZS-0.02,1.28,2.28,0.12);
-  box(base,rearSteel,T_CX+T_HW-1.45,1.32,T_ZS-0.06,1.10,2.12,0.06);
-  if(!far){
-    box(base,darkMetal,T_CX+T_HW-1.45,1.32,T_ZS-0.09,1.14,0.05,0.04);
-    box(base,stainless,T_CX+T_HW-1.08,1.12,T_ZS-0.11,0.04,0.22,0.05);
-  }
-  box(body,stuccoTrim,T_CX+T_HW-4.35,1.95,T_ZS-0.01,2.80,1.90,0.14);
-  box(body,darkMetal,T_CX+T_HW-4.35,1.95,T_ZS-0.04,2.60,1.70,0.10);
-  if(!far){
-    for(let i=0;i<8;i++) box(body,rearSteel,T_CX+T_HW-4.35,1.18+i*0.22,T_ZS-0.09,2.56,0.065,0.06);
-    for(const gx of [-1.28,-0.42,0.42,1.28]) box(body,rearSteel,T_CX+T_HW-4.35+gx,1.95,T_ZS-0.10,0.06,1.72,0.06);
-    for(const gy of [1.10,2.80]) box(body,rearSteel,T_CX+T_HW-4.35,gy,T_ZS-0.10,2.64,0.06,0.06);
-  }
-  // Rooftop HVAC ductwork tucked on backstage flat roof (visible behind rear parapet in 13)
-  box(roof,stuccoShade,T_CX+4.2,bkH+0.68,-18.0,6.4,1.25,2.6);
-  box(roof,stuccoShade,T_CX-3.5,bkH+0.55,-18.2,5.0,1.00,2.4);
-  // Iconic Triangular Steel-and-Glass Gridded Rear Gable rising from Y = 5.45 to 12.05 at Z = -20.85 (13!)
-  const rgZ=T_ZS+0.48, rgHW=7.65;
-  // Smooth concave curved white stucco Dutch-gable haunch cheeks flanking rear glass gable (matching 13!)
-  for(const s of [-1,1]){
-    const nH=10, zF=rgZ-0.28, zB=rgZ+0.28;
-    const xIn=T_CX+s*rgHW, xOut=T_CX+s*(rgHW+1.34);
-    const yBot=bkH, yTop=8.35;
-    const curve=[];
-    for(let k=0;k<=nH;k++){
-      const t=(pi/2)*k/nH;
-      curve.push([xIn+s*1.34*(1-Math.cos(t)), yBot+0.42+(yTop-yBot-0.42)*(1-Math.sin(t))]);
-    }
-    for(let k=0;k<nH;k++){
-      const [x0,y0]=curve[k],[x1,y1]=curve[k+1];
-      const q0=[x0,yBot],q1=[x1,yBot];
-      // Front & back faces + top smooth curved edge
-      face(body,stucco,[x0,y0,zF],[x1,y1,zF],[q1[0],q1[1],zF],[q0[0],q0[1],zF]);
-      face(body,stucco,[x1,y1,zB],[x0,y0,zB],[q0[0],q0[1],zB],[q1[0],q1[1],zB]);
-      face(body,stuccoTrim,[x0,y0,zF],[x0,y0,zB],[x1,y1,zB],[x1,y1,zF]);
-    }
-    // Outer & inner vertical end caps of haunch
-    face(body,stucco,[xOut,yBot,zF],[xOut,yBot+0.42,zF],[xOut,yBot+0.42,zB],[xOut,yBot,zB]);
-    face(body,stucco,[xIn,yBot,zF],[xIn,yTop,zF],[xIn,yTop,zB],[xIn,yBot,zB]);
-  }
-  // Translucent gridded glass triangle filling the rear gable (front & back faces + structural dark steel grid)
-  const rgBaseY=bkH+0.25, rgEaveY=7.55, rgPeakY=T_RIDGE+0.02;
-  // Lower rectangle (rgBaseY .. rgEaveY) + upper triangle (rgEaveY .. rgPeakY)
-  box(roof,rearGlass,T_CX,(rgBaseY+rgEaveY)/2,rgZ,2*rgHW,rgEaveY-rgBaseY,0.14);
-  face(roof,rearGlass,[T_CX-rgHW,rgEaveY,rgZ-0.05],[T_CX+rgHW,rgEaveY,rgZ-0.05],[T_CX,rgPeakY,rgZ-0.05]);
-  face(roof,rearGlass,[T_CX+rgHW,rgEaveY,rgZ+0.05],[T_CX-rgHW,rgEaveY,rgZ+0.05],[T_CX,rgPeakY,rgZ+0.05]);
-  // Dark steel pitched gable outer frame + crisp grid mullions (matches 13 upper right!)
-  for(const s of [-1,1]){
-    beam(roof,darkMetal,[T_CX,rgPeakY,rgZ],[T_CX+s*rgHW,rgEaveY,rgZ],0.16,0.22);
-    box(roof,darkMetal,T_CX+s*rgHW,(rgBaseY+rgEaveY)/2,rgZ,0.16,rgEaveY-rgBaseY,0.22);
-  }
-  box(roof,darkMetal,T_CX,rgBaseY,rgZ,2*rgHW+0.16,0.16,0.22);
-  // Vertical & horizontal steel mullions clipped precisely inside the triangle
-  const nRgCols=8;
-  for(let i=1;i<nRgCols;i++){
-    const ux=-rgHW+2*rgHW*i/nRgCols;
-    const topY=rgEaveY+(rgPeakY-rgEaveY)*(1-Math.abs(ux)/rgHW);
-    box(roof,darkMetal,T_CX+ux,(rgBaseY+topY)/2,rgZ,0.08,topY-rgBaseY,0.18);
-  }
-  for(const hy of [6.65,7.55,8.75,9.95]){
-    const hw=hy<=rgEaveY?rgHW:rgHW*(rgPeakY-hy)/(rgPeakY-rgEaveY);
-    if(hw>0.3) box(roof,darkMetal,T_CX,hy,rgZ,2*hw,0.08,0.18);
-  }
-  // Roof continuation deck linking auditorium ridge to rear gridded glass gable
-  for(const s of [-1,1]){
-    const xE=T_CX+s*rgHW, yE=rgEaveY, xR=T_CX, yR=rgPeakY;
-    const lenS=Math.hypot(xE-xR,yR-yE);
-    const tilt=s*Math.atan2(yR-yE,Math.abs(xE-xR));
-    const q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-tilt);
-    emit(roof,flatRoof,new T.BoxGeometry(lenS,0.16,bkLen-0.45),(xE+xR)/2,(yE+yR)/2,(T_BACK_Z+rgZ)/2,1,1,1,q);
-  }
-
-  // =========================================================================
-  // 2. RED BRICK BUILDING (紅磚屋 · 前水務署抽水站工程師辦公室, 344 Shanghai St, 1895)
-  // =========================================================================
-  const rLen=R_ZN-R_ZS; // 12.32 m
-  const rW=2*R_HW;      // 9.24 m
-  const rZC=(R_ZN+R_ZS)/2; // -16.82 m
-
-  // 2A. Ground floor solid red-brick mass (Y = 0 .. 3.65, full 9.24 x 12.32 m footprint)
-  box(body,redBrick,R_CX,R_GF/2,rZC,rW,R_GF,rLen);
-  // Subtle dark brick damp plinth along ground
-  box(body,redBrickDark,R_CX,0.16,rZC,rW+0.03,0.32,rLen+0.03);
-
-  // Dressed granite 1/F floor stringcourse band along Shanghai St (+X) wrapping round North & South verandah bays
-  box(body,granite,R_CX+R_HW+0.03,R_GF,rZC,0.18,0.17,rLen+0.12);
-  for(const zs of [R_ZN,R_ZS]){
-    box(body,granite,R_CX+R_HW-R_VER_D/2-0.10,R_GF,zs+(zs===R_ZN?0.03:-0.03),R_VER_D+0.42,0.17,0.16);
-  }
-
-  // 2B. First floor enclosed brick office core (recessed behind West 2.05 m open verandah!)
-  // Enclosed core runs X in [-27.24 .. -20.05] (width 7.19 m), Z in [-22.98 .. -10.66], Y in [3.65 .. 7.15]
-  const coreW=rW-R_VER_D; // 7.19 m
-  const coreCX=R_CX-R_VER_D/2; // -23.645 m
-  box(body,redBrick,coreCX,(R_GF+R_EAVE)/2,rZC,coreW,R_EAVE-R_GF,rLen);
-  // Open verandah floor slab & timber ceiling deck tucked cleanly inside N/S arch walls (X in [-20.05 .. -18.24])
-  box(body,redPave,R_CX+R_HW-R_VER_D/2,R_GF+0.03,rZC,R_VER_D-0.12,0.08,rLen-0.56);
-  box(body,woodDoor,R_CX+R_HW-R_VER_D/2-0.08,R_EAVE-0.22,rZC,R_VER_D-0.36,0.10,rLen-0.72);
-
-  // 1/F 5-Bay Open Arched Verandah along Shanghai St (X = -18.00) + North/South wrap-around end bays!
-  // 6 red-brick piers along West face (center-to-center 2.33 m, clear opening 1.76 m matching ymtBrickArch!)
-  const pierZs=[-10.98,-13.31,-15.64,-17.97,-20.30,-22.63];
-  const impY=5.82; // top of granite impost block (arch springs at y = 5.90 m)
-  for(let i=0;i<pierZs.length;i++){
-    const pz=pierZs[i];
-    const pw=(i===0||i===5)?0.66:0.57;
-    box(body,redBrick,R_CX+R_HW-0.23,(R_GF+impY)/2,pz,0.46,impY-R_GF,pw);
-    // Dressed granite impost springing block at top of every brick pier (verified in 22, 25, 26, 27!)
-    box(body,granite,R_CX+R_HW-0.22,impY+0.04,pz,0.52,0.18,pw+0.05);
-  }
-  // Inner brick end-piers at North & South verandah returns (X = -20.05) + granite impost blocks
-  for(const zs of [R_ZN-0.23,R_ZS+0.23]){
-    box(body,redBrick,R_CX+R_HW-R_VER_D-0.08,(R_GF+impY)/2,zs,0.52,impY-R_GF,0.46);
-    box(body,granite,R_CX+R_HW-R_VER_D-0.08,impY+0.04,zs,0.56,0.18,0.52);
-  }
-  // Continuous solid red-brick spandrel header sealing top of all 7 verandah arches (y=6.60..6.86) watertight into eaves
-  box(body,redBrick,R_CX+R_HW-0.23,6.73,rZC,0.46,0.28,rLen);
-  for(const zs of [R_ZN-0.23,R_ZS+0.23])
-    box(body,redBrick,R_CX+R_HW-R_VER_D/2,6.73,zs,R_VER_D,0.28,0.46);
-  // Distant fallback verandah arch spandrels (close view replaces all 7 with sculpted Blender ymtBrickArch!)
-  if(far){
-    box(body,redBrick,R_CX+R_HW-0.23,6.54,rZC,0.46,1.24,rLen);
-    for(const zs of [R_ZN-0.23,R_ZS+0.23])
-      box(body,redBrick,R_CX+R_HW-R_VER_D/2,6.54,zs,R_VER_D,1.24,0.46);
-  }
-  // Continuous stepped red-brick corbelled dentil eaves cornice along West (+X) and East (-X)
-  for(const s of [-1,1]){
-    box(body,redBrick,R_CX+s*(R_HW-0.14),6.84,rZC,0.44,0.16,rLen+0.04);
-    box(body,redBrickDark,R_CX+s*(R_HW-0.06),7.00,rZC,0.54,0.14,rLen+0.08);
-    box(body,redBrick,R_CX+s*(R_HW+0.02),7.12,rZC,0.62,0.12,rLen+0.12);
-  }
-
-  // Verandah balustrade granite coping rails (all 5 West bays + North & South end bays)
-  for(let i=0;i<5;i++){
-    const bz=(pierZs[i]+pierZs[i+1])/2;
-    box(body,granite,R_CX+R_HW-0.22,4.66,bz,0.34,0.10,1.80);
-    // Distant simplified iron balustrade bar (close view adds full Victorian X-and-circle ironwork!)
-    if(far) box(body,ironRail,R_CX+R_HW-0.22,4.18,bz,0.06,0.86,1.76);
-  }
-  for(const zs of [R_ZN-0.22,R_ZS+0.22]){
-    box(body,granite,R_CX+R_HW-1.17,4.66,zs,1.44,0.10,0.34);
-    if(far) box(body,ironRail,R_CX+R_HW-1.17,4.18,zs,1.40,0.86,0.06);
-  }
-
-  // 2C. North & South Triangular Red-Brick Gables + Stepped Granite Coping + Granite Skew Corbels (Kneelers!)
-  for(const [zs,dir] of [[R_ZN,1],[R_ZS,-1]]){
-    // Solid triangular red-brick gable wall (thickness 0.42 m)
-    const zOut=zs, zIn=zs-dir*0.42;
-    face(body,redBrick,[R_CX-R_HW,R_EAVE,zOut],[R_CX+R_HW,R_EAVE,zOut],[R_CX,R_RIDGE,zOut]);
-    face(body,redBrick,[R_CX+R_HW,R_EAVE,zIn],[R_CX-R_HW,R_EAVE,zIn],[R_CX,R_RIDGE,zIn]);
-    // Stepped granite gable coping slopes + granite skew corbel kneeler stones at eaves corners (22, 24, 27!)
-    for(const sx of [-1,1]){
-      beam(roof,granite,[R_CX,R_RIDGE+0.12,zs-dir*0.21],[R_CX+sx*(R_HW+0.18),R_EAVE-0.04,zs-dir*0.21],0.20,0.48);
-      // Carved granite kneeler / skew corbel trimmed tightly to brick gable corner (matches 22/24/25/27!)
-      box(roof,granite,R_CX+sx*(R_HW-0.06),R_EAVE-0.26,zs-dir*0.21,0.42,0.62,0.45);
-      box(roof,granite,R_CX+sx*(R_HW+0.03),R_EAVE-0.02,zs-dir*0.21,0.24,0.24,0.46);
-      // Flush stepped granite gable-verge tooth stones embedded cleanly into the brickwork (24 & 25!)
-      if(!far){
-        for(let step=1;step<=5;step++){
-          const frac=step/6;
-          const gx=R_CX+sx*(R_HW*(1-frac));
-          const gy=R_EAVE+(R_RIDGE-R_EAVE)*frac-0.20;
-          box(roof,granite,gx,gy,zs-dir*0.21,0.54,0.24,0.43);
-        }
-      }
-    }
-    // Granite apex pad stone at ridge peak
-    box(roof,granite,R_CX,R_RIDGE+0.06,zs-dir*0.21,0.48,0.30,0.48);
-  }
-
-  // 2D. Red Brick Building Pitched Terracotta Chinese Barrel-Tile Roof + Ridge Chimney Stack (22, 23, 26!)
-  for(const sx of [-1,1]){
-    const xE=R_CX+sx*(R_HW+0.26), yE=R_EAVE-0.02;
-    const xR=R_CX, yR=R_RIDGE+0.02;
-    const lenS=Math.hypot(xE-xR,yR-yE);
-    const tilt=sx*Math.atan2(yR-yE,Math.abs(xE-xR));
-    const q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-tilt);
-    emit(roof,terraRoof,new T.BoxGeometry(lenS,0.16,rLen-0.24),(xE+xR)/2,(yE+yR)/2,rZC,1,1,1,q);
-    // Chinese terracotta barrel-tile rolls marching down the roof pitch (visible in 22, 23, 26!)
-    if(!far){
-      const nRolls=24;
-      for(let i=0;i<=nRolls;i++){
-        const rz=R_ZS+0.34+(rLen-0.68)*i/nRolls;
-        emit(roof,terraRidge,new T.BoxGeometry(lenS-0.06,0.09,0.11),(xE+xR)/2,(yE+yR)/2+0.09,rz,1,1,1,q);
-      }
-    }
-  }
-  // Terracotta ridge roll cap
-  box(roof,terraRidge,R_CX,R_RIDGE+0.12,rZC,0.36,0.22,rLen-0.20);
-
-  // Historic Red-Brick Chimney Stack on roof ridge slightly north of center (Z = -15.30, Y = 9.40..11.15)
-  const chZ=-15.30;
-  box(roof,redBrick,R_CX,10.02,chZ,0.62,1.15,1.18);
-  box(roof,redBrickDark,R_CX,10.56,chZ,0.70,0.14,1.26);
-  // Twin side flue ventilation openings between 3 brick piers under granite cap (exact shape in 22, 23, 26!)
-  for(const dz of [-0.46,0,0.46]) box(roof,redBrick,R_CX,10.80,chZ+dz,0.58,0.34,0.24);
-  box(roof,granite,R_CX,11.04,chZ,0.74,0.16,1.32);
-
-  // 2E. Historic Red-Brick Windows & Doors on ALL 4 Elevations of Red Brick Building (verified in 22/23/24/25/26/27/30)
-  function brickOpening(e,u,yBot,w,h,kind="casement"){
-    const yc=yBot+h/2;
-    // Recessed dark interior + dressed granite lintel & sill + rough red-brick relieving arch
-    e.panel(body,innerDark,u,yc,-0.02,w-0.04,h-0.04,0.10);
-    e.panel(body,granite,u,yBot+h+0.11,0.03,w+0.36,0.22,0.18); // granite lintel
-    if(kind!=="door") e.panel(body,granite,u,yBot-0.08,0.07,w+0.26,0.16,0.24); // granite sill
-    // Shallow segmental rough-brick relieving arch above granite lintel
-    if(!far){
-      for(let k=-2;k<=2;k++){
-        const ax=u+k*(w*0.21), ay=yBot+h+0.30-0.018*k*k;
-        e.panel(body,redBrickDark,ax,ay,0.02,w*0.19,0.16,0.06);
-      }
-    }
-    if(kind==="door"){
-      e.panel(base,woodDoor,u,yc,0.01,w-0.06,h-0.04,0.08);
-      if(!far){
-        for(const s of [-1,1]) e.panel(base,darkMetal,u+s*(w/2-0.04),yc,0.04,0.06,h,0.06);
-        e.panel(base,darkMetal,u,yBot+h-0.04,0.04,w,0.06,0.06);
-      }
-      return;
-    }
-    if(kind==="barred"){
-      e.panel(body,brickWinGlass,u,yc,0.01,w-0.08,h-0.08,0.05);
-      // Dark vertical wrought-iron security bars (seen on Shanghai St G/F & South Shek Lung St G/F in 24 & 27!)
-      const nb=far?3:6;
-      for(let i=0;i<nb;i++){
-        const bx=u-w/2+w*(i+0.5)/nb;
-        e.panel(body,darkMetal,bx,yc,0.05,0.03,h-0.06,0.035);
-      }
-      e.panel(body,darkMetal,u,yc,0.05,w-0.06,0.035,0.04);
-      return;
-    }
-    // White-framed 6-pane Victorian wooden casement window + folded-open dark heritage-green louvered shutters!
-    e.panel(body,brickWinGlass,u,yc,0.01,w-0.10,h-0.10,0.05);
-    e.panel(body,woodWhite,u,yc,0.035,0.07,h-0.06,0.06);
-    for(const s of [-1,1]){
-      e.panel(body,woodWhite,u+s*(w/2-0.045),yc,0.035,0.08,h-0.04,0.06);
-      e.panel(body,woodWhite,u,yc+s*(h/2-0.045),0.035,w-0.04,0.08,0.06);
-    }
-    if(!far){
-      for(const ry of [-0.26,0.26]) e.panel(body,woodWhite,u,yc+ry*h,0.035,w-0.10,0.04,0.05);
-      // Folded-open dark timber louvered shutters flanking left & right (verified in 22, 23, 24, 25, 27!)
-      const shW=w*0.44;
-      for(const s of [-1,1]){
-        const sx=u+s*(w/2+shW/2+0.03);
-        e.panel(body,shutterDark,sx,yc,0.055,shW,h-0.02,0.05);
-        for(let j=0;j<8;j++) e.panel(body,darkMetal,sx,yBot+0.12+j*(h-0.24)/7,0.082,shW-0.08,0.025,0.02);
-      }
-    }
-  }
-
-  // West (Shanghai St) G/F single barred window at Bay 4 (u = +2.30 along rWest, Z = -19.12)
-  brickOpening(rWest,2.30,1.15,0.96,1.52,"barred");
-
-  // North Gable (+Z, Z = -10.66): 1/F 2 shuttered casement windows (East/Center) + G/F entrance door & shuttered window
-  brickOpening(rNorth,-2.60,4.38,1.06,1.62,"casement");
-  brickOpening(rNorth,-0.15,4.38,1.06,1.62,"casement");
-  brickOpening(rNorth,-1.55,1.08,1.04,1.50,"barred");
-  brickOpening(rNorth,1.25,0.02,1.12,2.38,"door");
-
-  // South Gable (Shek Lung St, -Z, Z = -22.98): 1/F 1 shuttered casement window + G/F 3 barred windows
-  brickOpening(rSouth,1.55,4.38,1.06,1.62,"casement");
-  for(const su of [-3.05,0.00,3.05]) brickOpening(rSouth,su,1.05,0.96,1.50,"barred");
-
-  // East Courtyard Wall (-X, X = -27.24): 1/F 3 shuttered casement windows + G/F 3 recessed doorways (verified in 23!)
-  for(const eu of [-4.15,0.00,4.15]) brickOpening(rEast,eu,4.38,1.06,1.62,"casement");
-  for(const eu of [-1.95,0.00,1.95]) brickOpening(rEast,eu,0.02,1.08,2.38,"door");
-
-  // 2F. Historic L-Shaped Red-Brick Courtyard Boundary Wall & Twin Granite-Capped Gate Piers (North of Red Brick Bldg!)
-  // Verified directly in 22, 25, 26: runs along Shanghai St (X = -18.18) with open 1.65 m courtyard gateway!
-  const bwX=-18.18;
-  // South stub wall connecting North wall of Red Brick Bldg to south gate pier (Z = -10.66 .. -9.18)
-  box(body,redBrick,bwX,1.04,-9.92,0.34,2.08,1.48);
-  box(body,granite,bwX,2.14,-9.92,0.44,0.14,1.52);
-  // South gate pier (Z = -9.12) & North gate pier (Z = -7.32) — 1.40 m clear open gateway between them!
-  for(const gpz of [-9.12,-7.32]){
-    box(body,redBrick,bwX,1.18,gpz,0.52,2.36,0.52);
-    box(body,granite,bwX,0.22,gpz,0.56,0.44,0.56);
-    box(body,granite,bwX,2.44,gpz,0.64,0.18,0.64);
-    box(body,granite,bwX,2.58,gpz,0.50,0.12,0.50);
-  }
-  // North boundary wall extending north from North gate pier (Z = -7.12 .. -3.80) with recessed brick panels
-  box(body,redBrick,bwX,1.04,-5.46,0.34,2.08,3.32);
-  box(body,granite,bwX,2.14,-5.46,0.44,0.14,3.42);
-  if(!far){
-    for(const pz of [-6.25,-4.65]) box(body,redBrickDark,bwX+0.15,1.12,pz,0.08,1.25,1.25);
-  }
-
-  // =========================================================================
-  // 3. LINKING STREETSCAPE & GROUND APRON (non-overlapping slabs, zero z-fighting)
-  // =========================================================================
-  // Theatre sidewalk & linking granite heritage plaza (X = -5.5 .. 32.6, Z = -22.4 .. 27.2; top y = 0.0)
-  box(ground,plazaPave,13.55,-0.04,2.40,38.10,0.08,49.60);
-  // Waterloo Road asphalt carriageway (+Z, X = -14.8 .. 36.4, Z = 27.2 .. 32.5; top y = -0.04)
-  box(ground,asphalt,10.80,-0.08,29.85,51.20,0.08,5.30);
-  box(ground,curbGrey,13.55,-0.01,27.12,38.10,0.14,0.24);
-  // Reclamation Street asphalt carriageway (+X, strictly between Z = -23.8 .. 27.2; ZERO overlap with Waterloo/Shek Lung!)
-  box(ground,asphalt,34.50,-0.08,1.70,3.80,0.08,51.00);
-  box(ground,curbGrey,32.52,-0.01,2.40,0.24,0.14,49.60);
-  // Shek Lung Street asphalt carriageway (-Z, Z = -26.6 .. -23.8 across full width + Z = -23.8 .. -22.4 under Theatre!)
-  box(ground,asphalt,3.30,-0.08,-25.20,66.20,0.08,2.80);
-  box(ground,asphalt,13.55,-0.08,-23.10,38.10,0.08,1.40);
-  box(ground,curbGrey,13.55,-0.01,-22.42,38.10,0.14,0.24);
-  // Shanghai Street dark weathered asphalt carriageway (X = -14.8 .. -5.5, strictly between Z = -23.8 .. 27.2!)
-  box(ground,concreteRd,-10.15,-0.08,1.70,9.30,0.08,51.00);
-  box(ground,curbGrey,-5.58,-0.01,2.40,0.24,0.14,49.60);
-  box(ground,curbGrey,-14.72,-0.01,-13.15,0.24,0.14,21.30);
-  // Red-clay heritage brick sidewalk & courtyard paving wrapping Red Brick Building (X = -29.8 .. -14.8, Z = -23.8 .. -2.5)
-  box(ground,redPave,-22.30,-0.04,-13.15,15.00,0.08,21.30);
-
-  // Close-detail assembly (6 Blender sculpted assets, GLSL shaders, verified signs, shutters, street furniture)
-  if(fine) fine.decorate();
-
-  // Contact shadows grounding both historic buildings onto their sidewalks
-  if(!far){
-    hk.contact(ground,T_CX,0.015,1.0,20.5,47.0,.36);
-    hk.contact(ground,R_CX,0.015,rZC,11.6,14.8,.38);
-  }
-
-  // Camera presets calibrated for clean unclipped framing on both desktop and mobile viewports
-  const views={
-    orbit:{target:[2,4.5,-2],theta:-0.44,phi:1.12,span:42,frameWidth:86,mobile:{theta:-0.40,phi:1.10,span:50,frameWidth:80}},
-    front:{target:[T_CX,5.2,T_ZN],theta:0.28,phi:1.42,distance:28.5,fieldOfView:44,mobile:{theta:0.28,phi:1.40,distance:33,fieldOfView:48}},
-    portal:{target:[T_CX,3.6,T_ZN-0.4],theta:0.08,phi:1.48,distance:14.2,fieldOfView:42,mobile:{distance:17,fieldOfView:46}},
-    reclamation:{target:[T_CX+T_HW-1,5.2,-2],theta:1.18,phi:1.38,distance:36,fieldOfView:45,mobile:{distance:42,fieldOfView:48}},
-    rear:{target:[T_CX,5.6,T_ZS],theta:2.55,phi:1.36,distance:26.5,fieldOfView:45,mobile:{distance:32,fieldOfView:48}},
-    redbrick:{target:[R_CX+1.5,4.6,rZC+1.0],theta:0.86,phi:1.42,distance:20.5,fieldOfView:42,mobile:{distance:24,fieldOfView:46}},
-    courtyard:{target:[R_CX-1.0,4.5,rZC],theta:-2.15,phi:1.40,distance:19.5,fieldOfView:44,mobile:{distance:23,fieldOfView:48}},
-    roofs:{target:[1,4.5,-2],theta:0.48,phi:0.62,span:62,frameWidth:94,mobile:{span:66,frameWidth:84}}
+  const m={
+    cream:mat(0xddd0ba,.9,0),trim:mat(0xe1d5c0,.88,0),plinth:mat(0x6a6a68,.9,0),louvre:mat(0x1c1f22,.7,.1),
+    black:mat(0x232425,.62,.15),roofing:mat(0x46474a,.95,0),flat:mat(0x8a877e,.95,0),white:mat(0xe3e3df,.55,.05),
+    steel:metal(0xa3a39f,.4),grey:mat(0x84867f,.6,.25),door:mat(0xd3c9b4,.75,.02),greyDoor:mat(0x8b9092,.6,.25),
+    lobby:mat(0xb79c74,.9,0),lamp:mat(0xffe3b0,.4,0,{emissive:0xffcf88,emissiveIntensity:.35}),
+    pane:mat(0x1d2529,.25,.1),cage:mat(0x8f989c,.35,.12),bronze:metal(0x6d4a2c,.35),
+    brick:mat(0xaa674e,.92,0),brickDark:mat(0x8b5240,.92,0),granite:mat(0xb5aea1,.92,0),tile:mat(0x90564a,.8,.02),tileRoll:mat(0x9a5b4d,.75,.02),
+    pipe:metal(0x85867f,.2),wood:mat(0x25292a,.8,0),sash:mat(0xddd9cd,.75,0),dark:mat(0x15181a,.95,0),deck:mat(0x7c4a3b,.9,0),
+    screen:mat(0xe6e8e6,.55,.1),panel:mat(0x7f858a,.5,.3),veil:mat(0x25282b,.6,.15),stone:mat(0x444443,.7,.1),
+    green:mat(0x64763f,.95,0),pv:mat(0x1c2a3d,.3,.2),balustrade:mat(0xa9c0c0,.15,.05,{transparent:true,opacity:.28,depthWrite:false}),
+    grey1:mat(0x8a8985,.95,0),red1:mat(0x8d5546,.95,0),kerb:mat(0x9a968e,.95,0),
   };
+  if(far){glass("ymt-pane",m.pane.color,.4,10,2);}
 
-  return done(views);
+  // ---- Boxes given by their limits, and walls with openings.
+  const B=(g,mt,x0,x1,y0,y1,z0,z1)=>box(g,mt,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,Math.abs(x1-x0),Math.abs(y1-y0),Math.abs(z1-z0));
+  // A wall along frame e from u0 to u1, its face at t = 0 and `thick` deep, with openings [u0,u1,y0,y1].
+  function pierced(g,mt,e,u0,u1,y0,y1,thick,holes=[],t=0){
+    const cuts=[...new Set([u0,u1,...holes.flatMap(h=>[h[0],h[1]])])].filter(u=>u>=u0&&u<=u1).sort((a,b)=>a-b);
+    for(let i=0;i+1<cuts.length;i++){
+      const a=cuts[i],b=cuts[i+1],here=holes.filter(h=>h[0]<b-1e-6&&h[1]>a+1e-6).sort((p,q)=>p[2]-q[2]);
+      let y=y0;
+      for(const h of[...here,[0,0,y1,y1]]){if(h[2]>y+1e-4)e.panel(g,mt,(a+b)/2,(y+h[2])/2,t-thick/2,b-a,h[2]-y,thick);y=Math.max(y,h[3]);}
+    }
+  }
+  const P=(e,g,mt,u0,u1,y0,y1,t0,t1)=>e.panel(g,mt,(u0+u1)/2,(y0+y1)/2,(t0+t1)/2,u1-u0,y1-y0,t1-t0);
+
+  // ======== 1. Theatre ========
+  const C=21.45,XW=30.47,XE=12.43,ZN=23.40,ZF=17.20,ZB=-17.95,ZS=-21.40;
+  const PAR=5.45,FL=.70,RIDGE=12.0,EAVE=6.95;
+  const D={C,XW,XE,ZN,ZF,ZB,ZS,PAR,FL,RIDGE,EAVE,LIFT,PIL:[16.75,12.42,8.10,3.80,-.47,-4.77,-9.02,-13.3,-17.55]};
+  const tF=edge([XE,ZN],[XW,ZN]),tW=edge([XW,ZN],[XW,ZS]),tE=edge([XE,ZS],[XE,ZN]),tS=edge([XW,ZS],[XE,ZS]);
+  const midZ=(ZN+ZS)/2,uW=z=>midZ-z,uE=z=>z-midZ;           // z to the coordinate along each long side
+
+  // Front block: a doorway 6 m wide, jointed walls, parapet with a sunk panel, corner cornices.
+  const PH=3.02,PT=3.78;
+  pierced(body,m.cream,tF,-9.02,9.02,0,4.70,.55,[[-PH,PH,0,PT]]);
+  for(const s of[-1,1])B(body,m.cream,C+s*6.36,C+s*9.02,4.70,PAR,ZN-.32,ZN);
+  B(body,m.cream,C-9.02,C+9.02,4.55,4.70,ZF,ZN-.3);B(roof,m.flat,XE+.3,XW-.3,4.70,4.74,ZF,ZN-.3);
+  const doorsW=[[uW(20.75),uW(18.85),.02,2.62],[uW(21.95),uW(21.35),2.55,3.02]];
+  pierced(body,m.cream,tW,-22.4+.55,uW(ZF),0,PAR,.5,doorsW);pierced(body,m.cream,tE,uE(ZF),22.4-.55,0,PAR,.5);
+  for(const[e,u0,u1]of[[tW,-22.4,uW(ZF)],[tE,uE(ZF),22.4]]){
+    P(e,body,m.plinth,u0,e===tW?uW(20.75)-.02:u1,0,.62,-.05,.05);if(e===tW)P(e,body,m.plinth,uW(18.85)+.02,u1,0,.62,-.05,.05);
+    // Heavy slab at the street corner, a lower one behind it, coping.
+    const a=e===tW?-1:1,q=(z0,z1)=>e===tW?[uW(z1),uW(z0)]:[uE(z0),uE(z1)];
+    P(e,body,m.trim,...q(20.35,23.40),4.14,4.46,0,.34);P(e,body,m.trim,...q(20.45,23.40),4.02,4.14,0,.22);
+    P(e,body,m.trim,...q(17.2,20.1),3.94,4.24,0,.26);P(e,body,m.trim,...q(17.2,23.4),PAR-.12,PAR,-.35,.05);
+  }
+  for(const s of[-1,1]){
+    B(body,m.trim,C+s*7.75,C+s*9.36,4.14,4.46,ZN,ZN+.34);B(body,m.trim,C+s*7.85,C+s*9.24,4.02,4.14,ZN,ZN+.22);
+    B(body,m.trim,C+s*6.36,C+s*9.07,PAR-.12,PAR,ZN-.35,ZN+.05);
+  }
+  // Pediment: the carved one close up, its outline on the map.
+  if(far){
+    const out=[[-3.985,4.7],[-3.985,8.96],[0,9.3],[3.985,8.96],[3.985,4.7]].map(([u,y])=>[C+u,y,ZN]);
+    face(body,m.cream,out[0],out[4],out[3],out[1]);face(body,m.cream,out[1],out[3],out[2]);
+    B(body,m.cream,C-3.98,C+3.98,4.7,8.9,ZN-.44,ZN-.02);
+    for(const s of[-1,1]){const c=[[3.98,7.2],[4.6,6.55],[5.2,6.1],[6.36,5.85]];for(let i=0;i<3;i++)face(body,m.cream,[C+s*c[i][0],4.7,ZN-.06],[C+s*c[i+1][0],4.7,ZN-.06],[C+s*c[i+1][0],c[i+1][1],ZN-.06],[C+s*c[i][0],c[i][1],ZN-.06]);}
+    B(body,m.trim,C-4.1,C+4.1,8.3,8.6,ZN,ZN+.1);
+    const n=8;for(let i=0;i<n;i++){const a=pi*i/n,b=pi*(i+1)/n;face(body,m.louvre,[C,4.7,ZN+.02],[C+2.2*Math.cos(a),4.7+2.2*Math.sin(a),ZN+.02],[C+2.2*Math.cos(b),4.7+2.2*Math.sin(b),ZN+.02]);}
+  }
+  if(far)B(body,m.pane,C-PH,C+PH,FL,PT,ZN-.9,ZN-.8);
+  // Steps, landing, ramp walls on both sides.
+  const Z1=ZN+1.45;
+  B(base,m.plinth,C-9.0,C+9.0,0,FL-.02,ZF,ZN-.02);
+  B(base,m.stone,C-3.35,C+3.35,0,FL,ZN-.6,ZN+.36);
+  for(let i=1;i<5;i++)B(base,m.stone,C-3.35,C+3.35,0,FL-.14*i,ZN+.36+.33*(i-1),ZN+.36+.33*i);
+  for(const s of[-1,1]){
+    B(base,m.plinth,C+s*3.35,C+s*3.55,0,FL+.08,ZN,ZN+1.68);
+    B(base,m.plinth,C+s*3.55,C+s*9.02,0,FL+.08,Z1,Z1+.18);
+    const a=[C+s*3.55,FL],b=[C+s*8.9,.04];
+    face(base,m.stone,[a[0],a[1],ZN],[a[0],a[1],Z1],[b[0],b[1],Z1],[b[0],b[1],ZN]);
+  }
+  // Canopy of white steel and glass.
+  const CY=4.62,CZ=ZN+2.05;
+  B(base,m.white,C-7,C+7,CY-.10,CY+.10,CZ-.06,CZ+.06);B(base,m.white,C-7,C+7,CY-.02,CY+.16,ZN+.02,ZN+.12);
+  B(base,m.balustrade,C-7.1,C+7.1,CY+.17,CY+.19,ZN+.1,CZ+.16);
+
+  // Hall: walls between nine pilasters; doors where the photographs show them on the west.
+  // [middle z, width, foot, head, kind]
+  D.doorsW=[[13.3,1.15,.02,2.55,"exit"],[5.95,1.75,.02,2.55,"pair"],[-6.85,1.75,.02,2.55,"pair"],[-11.25,2.35,.02,3.62,"load"]];
+  D.doorsE=[[-6.3,2.1,.02,2.7,"link"],[8.6,1.7,.02,2.45,"pair"]];
+  const IN=.25,HY=5.62;
+  pierced(body,m.cream,tW,uW(ZF),uW(ZB),0,HY,.42,D.doorsW.map(([z,w,a,b])=>[uW(z)-w/2,uW(z)+w/2,a,b]),-IN);
+  pierced(body,m.cream,tE,uE(ZB),uE(ZF),0,HY,.42,D.doorsE.map(([z,w,a,b])=>[uE(z)-w/2,uE(z)+w/2,a,b]),-IN);
+  for(const[e,u,list]of[[tW,uW,D.doorsW],[tE,uE,D.doorsE]]){
+    for(const z of D.PIL){P(e,body,m.cream,u(z)-.41,u(z)+.41,0,HY,-IN,0);P(e,body,m.plinth,u(z)-.44,u(z)+.44,0,.60,-IN,.03);}
+    // Dark plinth between the doors.
+    const cut=[Math.min(u(ZF),u(ZB)),...list.map(d=>[u(d[0])-d[1]/2-.02,u(d[0])+d[1]/2+.02]).sort((a,b)=>a[0]-b[0]).flat(),Math.max(u(ZF),u(ZB))];
+    for(let i=0;i<cut.length;i+=2)P(e,body,m.plinth,cut[i],cut[i+1],0,.60,-IN-.05,-IN+.05);
+    const[a,b]=[Math.min(u(ZF),u(ZB)),Math.max(u(ZF),u(ZB))],n=e===tW?[a,b+.35]:[a-.35,b];
+    // Cornice in three steps, wall and louvre strip under the eaves.
+    P(e,body,m.trim,n[0]+.1,n[1]-.1,5.40,5.62,-.45,.08);P(e,body,m.trim,n[0]+.05,n[1]-.05,5.62,5.86,-.45,.20);P(e,body,m.trim,...n,5.86,6.12,-.45,.36);
+    P(e,body,m.cream,a,b,6.12,EAVE,-.62,-.24);P(e,body,m.white,a+.4,b-.4,6.50,6.80,-.24,-.12);
+    P(e,roof,m.black,a+.3,b-.3,6.80,6.94,-.24,.04);
+    for(const d of list){const c=u(d[0]);P(e,base,d[4]==="load"||d[4]==="pair"||d[4]==="exit"?m.door:m.greyDoor,c-d[1]/2,c+d[1]/2,d[2],d[3],-IN-.40,-IN-.33);}
+  }
+  P(tW,base,m.door,uW(20.75),uW(18.85),.02,2.62,-.4,-.3);
+  // Two gable walls that stand above the roof, with a rounded coping, and the roof between them.
+  const slope=(RIDGE-.32-EAVE)/8.9,ry=x=>RIDGE-.32-slope*Math.abs(x-C);
+  for(const[z0,z1]of[[ZF-.42,ZF],[ZB,ZB+.42]]){
+    slab(body,m.cream,[[XE+.12,z0],[XW-.12,z0],[XW-.12,z1],[XE+.12,z1]],4.6,2.35);
+    const y=[[C-8.9,6.95],[C+8.9,6.95],[C+8.9,7.08],[C+8.62,7.30],[C+.18,RIDGE-.05],[C,RIDGE],[C-.18,RIDGE-.05],[C-8.62,7.30],[C-8.9,7.08]];
+    for(const z of[z0,z1]){for(let i=1;i+1<y.length;i++)face(body,m.cream,[...y[0],z],[...y[i],z],[...y[i+1],z]);}
+    for(let i=2;i+1<y.length;i++)face(body,m.trim,[...y[i],z0],[...y[i+1],z0],[...y[i+1],z1],[...y[i],z1]);
+    for(const i of[[1,2],[8,0]])face(body,m.trim,[...y[i[0]],z0],[...y[i[1]],z0],[...y[i[1]],z1],[...y[i[0]],z1]);
+  }
+  for(const s of[-1,1]){
+    const xe=C+s*9.0,q=[[C,ry(C),ZF-.42],[C,ry(C),ZB+.42],[xe,ry(xe),ZB+.42],[xe,ry(xe),ZF-.42]];
+    face(roof,m.roofing,...(s>0?[q[3],q[2],q[1],q[0]]:q));
+    face(roof,m.black,...q.map(p=>[p[0],p[1]-.12,p[2]]));
+    B(roof,m.black,xe-.02,xe+.02,ry(xe)-.14,ry(xe)+.01,ZB+.42,ZF-.42);
+  }
+  B(roof,m.roofing,C-.16,C+.16,ry(C)-.08,ry(C)+.06,ZB+.42,ZF-.42);
+  D.ry=ry;D.VENTS=[14.6,10.5,6.4,2.3,-1.8,-5.9,-10.0,-14.1];
+  if(far)for(const z of D.VENTS){tube(roof,m.black,C,ry(C)+.3,z,.45,.6,.45,8);tube(roof,m.black,C,ry(C)+.75,z,.8,.4,.06,8);}
+
+  // Back of house: a low cream block, a wall with a hollow shoulder, and the glazed frame against the gable.
+  const BT=5.55,holeS=[uS(29.6),uS(26.25),.78,2.38];
+  function uS(x){return (XW+XE)/2-x;}
+  pierced(body,m.cream,tS,-9.02,9.02,0,BT,.4,[holeS]);
+  B(body,m.cream,XW-.55,XW-.35,0,BT,ZS+.4,ZB);B(body,m.cream,XE,XE+.4,0,BT,ZS+.4,ZB);B(body,m.cream,XW-.7,XW+.12,0,BT-.02,-19.55,ZB);
+  B(body,m.cream,XW-.35,XW,0,2.72,ZS,-19.55);B(body,m.trim,XW-.4,XW+.10,2.72,2.90,ZS-.02,-19.55);
+  B(roof,m.flat,XE+.3,XW-.3,5.02,5.06,ZS+.3,ZB);
+  P(tS,body,m.trim,-9.06,9.06,4.92,5.10,0,.13);P(tS,body,m.trim,-9.1,9.1,5.10,5.24,0,.20);
+  P(tS,body,m.plinth,-9.06,9.06,0,.60,-.05,.05);B(body,m.plinth,XW-.05,XW+.05,0,.60,ZS,-20.75);B(body,m.plinth,XW+.02,XW+.16,0,.60,-19.6,ZB);
+  const GW=5.75,GY=5.30,GE=8.75,GP=11.45,GZ=ZS+.16;D.gable={GW,GY,GE,GP,GZ};
+  B(roof,m.cage,C-GW,C+GW,GY,GE,GZ-.02,GZ+.02);
+  face(roof,m.cage,[C-GW,GE,GZ],[C+GW,GE,GZ],[C,GP,GZ]);
+  for(const s of[-1,1]){
+    beam(roof,m.grey,[C,GP,GZ],[C+s*GW,GE,GZ],.16,.2);B(roof,m.grey,C+s*GW-.08,C+s*GW+.08,GY,GE,GZ-.1,GZ+.1);
+    beam(roof,m.grey,[C+s*GW,GE,GZ],[C+s*GW,GE,ZB],.12,.14);
+    const c=[];for(let i=0;i<=(far?4:12);i++){const a=pi/2*i/(far?4:12);c.push([C+s*(GW+.12+1.35*(1-Math.cos(a))),8.25-1.35*Math.sin(a)]);}
+    c.push([C+s*(GW+1.95),6.90]);
+    for(let i=0;i+1<c.length;i++){const[p,q]=[c[i],c[i+1]];for(const z of[ZS,ZS+.36])face(body,m.cream,[p[0],BT-.3,z],[q[0],BT-.3,z],[...q,z],[...p,z]);face(body,m.trim,[...p,ZS],[...q,ZS],[...q,ZS+.36],[...p,ZS+.36]);}
+    const x=C+s*(GW+1.95);face(body,m.trim,[x,BT-.3,ZS],[x,BT-.3,ZS+.36],[x,6.9,ZS+.36],[x,6.9,ZS]);
+    const xi=C+s*(GW+.12);face(body,m.trim,[xi,BT-.3,ZS],[xi,BT-.3,ZS+.36],[xi,8.25,ZS+.36],[xi,8.25,ZS]);
+  }
+  beam(roof,m.grey,[C,GP,GZ],[C,GP-.05,ZB],.12,.14);
+
+  // ======== 2. Phase 2, between the theatre and Shanghai Street ========
+  // Plan from the ground and first-floor plans, levels from section A-A of PWSC(2022-23)14.
+  const A={x0:.20,x1:10.35,z0:-21.35,z1:4.06,g:3.55,top:38.55,   // high block
+    c1:9.65,lz0:10.98,lz1:23.20,lx1:10.35,lg:3.55,lt:7.37};      // courtyard and low block
+  D.A=A;
+  const hS=edge([A.x1,A.z0],[A.x0,A.z0]),hE=edge([A.x0,A.z0],[A.x0,A.z1]),hN=edge([A.x0,A.z1],[A.x1,A.z1]),hW=edge([A.x1,A.z1],[A.x1,A.z0]);
+  D.frames={tF,tW,tE,tS,hS,hE,hN,hW,uW,uE,uS};
+  B(body,m.panel,A.x0,A.x1,A.g,A.top,A.z0,A.z0+.4);
+  B(body,m.screen,A.x0,A.x1,A.g,A.top,A.z0+.4,A.z1);
+  B(roof,m.flat,A.x0+.3,A.x1-.3,A.top-.9,A.top-.55,A.z0+.3,A.z1-.3);
+  // Close up two stair lobbies on Shanghai Street are open, 1.7 m deep.
+  A.stairs=[[-4.3,0],[1.4,3.1]];
+  B(body,m.stone,A.x0+(far?.5:2.4),A.x1-.1,0,A.g,A.z0+1.0,A.z1-.05);
+  // Low block: glass behind a dark lace of metal, garden on the roof.
+  B(body,m.veil,A.x0,A.lx1,3.55,A.lt,A.c1,A.lz1);
+  B(roof,m.green,A.x0+.5,A.lx1-.5,A.lt-.16,A.lt-.06,A.c1+3.2,A.lz1-.4);
+  B(roof,m.stone,A.x0+2.4,A.lx1-2.2,A.lt-.2,A.lt+2.5,A.c1+.6,A.c1+3.2);
+  // Bridges over the courtyard, links to the theatre.
+  B(body,m.veil,A.lx1-1.55,A.lx1,3.55,A.lt,A.z1,A.c1);B(body,m.veil,A.x0,A.x0+1.5,3.55,A.lt,A.z1,A.c1);
+  B(body,m.stone,A.x1-.2,XE+.3,0,3.75,-8.55,-4.05);
+  if(far)B(body,m.pane,A.x0+.3,A.lx1-.2,0,3.55,A.lz0,A.lz1-.2);
+
+  // ======== 3. Red Brick House ========
+  const R={C:-22.62,H:4.62,N:-10.66,S:-22.98,g:3.65,e:7.15,r:9.75,v:2.05};
+  const RW=R.C+R.H,RE=R.C-R.H,rL=R.N-R.S,rZ=(R.N+R.S)/2;
+  R.W=RW;R.E=RE;R.Z=rZ;R.PIER=[-10.98,-13.31,-15.64,-17.97,-20.30,-22.63];D.R=R;
+  const rW=edge([RW,R.N],[RW,R.S]),rE=edge([RE,R.S],[RE,R.N]),rN=edge([RE,R.N],[RW,R.N]),rS=edge([RW,R.S],[RE,R.S]);
+  Object.assign(D.frames,{rW,rE,rN,rS});
+  // Openings [middle, sill, width, height, kind]; u runs left to right as seen from outside.
+  R.open={
+    W:[[2.30,1.55,.72,1.25,"barred"]],
+    N:[[-2.70,4.42,.98,1.60,"sash"],[.20,4.42,.98,1.60,"sash"],[-.85,1.02,1.0,1.50,"shut"],[1.55,.02,1.02,2.32,"door"],[-3.20,.02,1.25,2.25,"door"]],
+    S:[[1.30,4.42,.98,1.60,"sash"],[-3.05,1.15,1.05,1.62,"barred"],[.20,1.15,.90,1.50,"barred"],[3.35,1.15,.85,1.45,"barred"]],
+    E:[[-4.70,4.42,.98,1.60,"sash"],[-.16,4.42,.98,1.60,"sash"],[3.35,4.42,.98,1.60,"sash"],[-2.12,.02,.92,2.45,"door"],[-1.12,.02,1.0,2.40,"gate"],[-.10,.02,.96,2.45,"door"],[2.02,.02,1.0,2.45,"door"]],
+  };
+  const cutOf=(list,shift=0)=>list.map(([u,y,w,h])=>[u-w/2+shift,u+w/2+shift,y,y+h]),WALL=.42;
+  pierced(body,m.brick,rW,-rL/2,rL/2,0,R.g,WALL,cutOf(R.open.W));
+  pierced(body,m.brick,rE,-rL/2,rL/2,0,R.e,WALL,cutOf(R.open.E));
+  // The gable ends: solid from the back wall to the verandah, brick only below it.
+  for(const[e,list,s]of[[rN,R.open.N,1],[rS,R.open.S,-1]]){
+    const a=s>0?[-R.H+WALL,R.H-R.v]:[-R.H+R.v,R.H-WALL],b=s>0?[R.H-R.v,R.H-WALL]:[-R.H+WALL,-R.H+R.v];
+    pierced(body,m.brick,e,...a,0,R.e,WALL,cutOf(list));pierced(body,m.brick,e,...b,0,R.g,WALL,cutOf(list));
+    const z=s>0?R.N:R.S,zi=z-s*WALL;
+    face(body,m.brick,[RE,R.e,z],[RW,R.e,z],[R.C,R.r,z]);face(body,m.brick,[RW,R.e,zi],[RE,R.e,zi],[R.C,R.r,zi]);
+    for(const q of[-1,1]){
+      beam(roof,m.granite,[R.C,R.r+.10,z-s*.20],[R.C+q*(R.H+.16),R.e-.02,z-s*.20],.17,.48);
+      box(roof,m.granite,R.C+q*(R.H-.08),R.e-.26,z-s*.20,.44,.50,.45);box(roof,m.granite,R.C+q*(R.H+.03),R.e-.03,z-s*.20,.26,.20,.46);
+    }
+    box(roof,m.granite,R.C,R.r+.07,z-s*.20,.42,.24,.47);
+  }
+  // Inside: floors and a core that closes the view, set back from the windows.
+  B(body,m.lobby,RE+1.6,RW-R.v-1.2,.05,R.e-.1,R.S+1.6,R.N-1.6);B(body,m.deck,RE+.3,RW-.05,R.g-.12,R.g+.05,R.S+.25,R.N-.25);
+  B(body,m.wood,RE+.3,RW-.3,R.e-.32,R.e-.22,R.S+.3,R.N-.3);
+  R.back=RW-R.v;                                             // back wall of the verandah, with five doors
+  const rI=edge([R.back,R.N],[R.back,R.S]);D.frames.rI=rI;
+  R.inner=[0,1,2,3,4].map(i=>rZ-(R.PIER[i]+R.PIER[i+1])/2);
+  pierced(body,m.brick,rI,-rL/2+.4,rL/2-.4,R.g,R.e-.2,.3,R.inner.map(u=>[u-.52,u+.52,R.g+.06,R.g+2.35]));
+  for(const u of R.inner)P(rI,body,m.wood,u-.52,u+.52,R.g+.06,R.g+2.35,-.24,-.17);
+  // Verandah: six piers, granite springers, string course and rail.
+  B(body,m.granite,RW-.05,RW+.11,R.g-.09,R.g+.08,R.S-.05,R.N+.05);
+  for(const[z,s]of[[R.N,1],[R.S,-1]])B(body,m.granite,RW-R.v-.35,RW+.11,R.g-.09,R.g+.08,z-(s>0?.05:.11),z+(s>0?.11:.05));
+  R.PIER.forEach((z,i)=>{const w=i%5?.57:.66;box(body,m.brick,RW-.23,(R.g+5.82)/2,z,.46,5.82-R.g,w);box(body,m.granite,RW-.22,5.86,z,.52,.18,w+.05);});
+  for(const z of[R.N-.23,R.S+.23]){box(body,m.brick,RW-R.v-.08,(R.g+5.82)/2,z,.52,5.82-R.g,.46);box(body,m.granite,RW-R.v-.08,5.86,z,.56,.18,.52);}
+  B(body,m.brick,RW-.46,RW,6.59,6.87,R.S,R.N);for(const z of[R.N-.23,R.S+.23])box(body,m.brick,RW-R.v/2,6.73,z,R.v,.28,.46);
+  if(far){B(body,m.brick,RW-.46,RW-.01,6.2,6.6,R.S,R.N);for(const z of[R.N-.23,R.S+.23])box(body,m.brick,RW-R.v/2,6.4,z,R.v,.4,.46);}
+  for(const z of[R.N-.23,R.S+.23])box(body,m.brick,RW-R.v/2-.3,6.99,z,R.v+.6,.34,.44);
+  // Brick corbels under the eaves on both long sides.
+  for(const s of[-1,1])for(const[y,h,out]of[[6.84,.15,.05],[6.99,.15,.11],[7.12,.12,.17]])B(body,y===6.99?m.brickDark:m.brick,R.C+s*(R.H-.4),R.C+s*(R.H+out),y-h/2,y+h/2,R.S+.02,R.N-.02);
+  for(let i=0;i<5;i++)box(body,m.granite,RW-.22,4.66,(R.PIER[i]+R.PIER[i+1])/2,.34,.11,1.80);
+  for(const z of[R.N-.22,R.S+.22])box(body,m.granite,RW-1.17,4.66,z,1.44,.11,.34);
+  // Tiled roof and the chimney north of the middle.
+  const rs=(R.r-R.e+.04)/(R.H+.30),rq=x=>R.r+.02-rs*Math.abs(x-R.C);R.y=rq;
+  for(const s of[-1,1]){const x=R.C+s*(R.H+.34);const q=[[R.C,rq(R.C)+.08,R.N-.42],[R.C,rq(R.C)+.08,R.S+.42],[x,rq(x)+.08,R.S+.42],[x,rq(x)+.08,R.N-.42]];
+    face(roof,m.tile,...(s>0?[q[3],q[2],q[1],q[0]]:q));face(roof,m.wood,...q.map(p=>[p[0],p[1]-.1,p[2]]));}
+  box(roof,m.tileRoll,R.C,R.r+.20,rZ,.30,.20,rL-.84);
+  const cz=-16.0;
+  box(roof,m.brick,R.C,10.02,cz,.62,1.15,1.18);box(roof,m.brickDark,R.C,10.56,cz,.72,.14,1.28);
+  for(const d of[-.48,0,.48])box(roof,m.brick,R.C,10.80,cz+d,.58,.34,.22);box(roof,m.dark,R.C,10.80,cz,.30,.34,1.0);box(roof,m.granite,R.C,11.04,cz,.78,.15,1.36);
+  // Yard wall north of the house with two granite-capped piers.
+  const yx=-18.18;
+  B(body,m.brick,yx-.17,yx+.17,0,1.86,-10.6,-9.35);B(body,m.granite,yx-.25,yx+.25,1.98,2.12,-10.6,-9.35);B(body,m.brick,yx-.22,yx+.22,1.86,1.98,-10.6,-9.35);
+  for(const z of[-9.12,-7.32]){box(body,m.brick,yx,1.18,z,.54,2.36,.54);box(body,m.granite,yx,.2,z,.58,.4,.58);box(body,m.granite,yx,2.44,z,.70,.17,.70);box(body,m.granite,yx,2.57,z,.54,.1,.54);}
+  B(body,m.brick,yx-.17,yx+.17,0,1.86,-7.06,-3.3);B(body,m.brick,yx-.22,yx+.22,1.86,1.98,-7.06,-3.25);B(body,m.granite,yx-.25,yx+.25,1.98,2.12,-7.06,-3.2);
+
+  // ======== 4. Ground ========
+  // Kerb lines from the orthophoto and the survey plan of the Heritage Impact Assessment.
+  const arc=(x,z,r,a0,a1,n=far?3:9)=>Array.from({length:n+1},(_,i)=>{const a=(a0+(a1-a0)*i/n)*pi/180;return[+(x+r*Math.cos(a)).toFixed(3),+(z+r*Math.sin(a)).toFixed(3)];});
+  D.island=[...arc(30.9,24.4,3.5,0,90),...arc(.2,23.4,4.5,90,180),...arc(-1.3,-20.6,3,180,270),...arc(31.4,-20.6,3,270,360)];
+  if(far){
+    slab(ground,m.kerb,D.island,-.12,.10);
+    slab(ground,m.red1,[[-15.6,-24.5],[-15.6,-2],[-29.5,-2],[-29.5,-24.5]],-.12,.10);
+  }
+
+  const L={kit,detail,far,m,D,B,P,pierced,edge};
+  const parts=far?[]:[window.ymtMaterials(L),window.ymtFront(L),window.ymtHall(L),window.ymtPhase2(L),window.ymtRedHouse(L),window.ymtStreet?.(L)];
+  if(!far){hk.contact(ground,C,.02,1,20.4,46.6,.3);hk.contact(ground,R.C,.02,rZ,11,14,.3);}
+
+  const root=done({
+    orbit:{target:[3,13.5,2],theta:.62,phi:1.16,span:84,frameWidth:78,mobile:{theta:.62,phi:1.12,span:100,frameWidth:76}},
+    front:{target:[C-.5,5.0,ZN],theta:.40,phi:1.50,distance:22,fieldOfView:52,mobile:{theta:.4,phi:1.49,distance:28,fieldOfView:56}},
+    portal:{target:[C,2.9,ZN],theta:.16,phi:1.53,distance:9.5,fieldOfView:50,mobile:{distance:13,fieldOfView:54}},
+    reclamation:{target:[XW,4.2,-1],theta:1.02,phi:1.50,distance:30,fieldOfView:50,mobile:{distance:36,fieldOfView:54}},
+    rear:{target:[C+1,5.4,ZS],theta:2.55,phi:1.50,distance:21,fieldOfView:52,mobile:{distance:27,fieldOfView:56}},
+    newwing:{target:[4.5,15,2],theta:-.62,phi:1.50,distance:52,fieldOfView:50,mobile:{distance:62,fieldOfView:54}},
+    redbrick:{target:[R.C+1.5,4.3,rZ+1],theta:.86,phi:1.51,distance:17.5,fieldOfView:50,mobile:{distance:22,fieldOfView:54}},
+    courtyard:{target:[R.C-2,4.3,rZ],theta:-2.15,phi:1.51,distance:17,fieldOfView:50,mobile:{distance:22,fieldOfView:54}},
+    roofs:{target:[8,8,0],theta:.45,phi:.62,span:58,frameWidth:78,mobile:{span:76,frameWidth:74}},
+    night:{target:[C-2,5.2,ZN],theta:.46,phi:1.515,distance:26,fieldOfView:54,exposure:1.25,lightScale:[.16,.15,.24],mobile:{distance:32,fieldOfView:58}},
+  });
+  for(const part of parts)part?.after?.(root);
+  root.userData.setPreviewView=view=>{const on=view==="night";hk.strength.value=on?.14:1;for(const part of parts)part?.setNight?.(on);};
+  return root;
 };

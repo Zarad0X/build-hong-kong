@@ -1,13 +1,14 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/ymt-theatre/mask_column.py -- src/landmarks/ymt-theatre/close/mask-column.js
-Sculpted 1930 Yau Ma Tei Theatre classical entrance column with bold carved Art Deco
-Comedy & Tragedy theatrical mask relief wrapping the cylindrical shaft (AAB #229 & photos 05/07/14).
+Entrance column of Yau Ma Tei Theatre. The shaft is covered with low masks of comedy and tragedy whose
+eyes, brows and lips run on into winding raised bands, all the way round and up
+(https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Theatre.JPG).
 Local coords: y = 0 at plinth bottom (terrace level) to y = 3.85 m at abacus top; +Z faces street (+d).
 """
 import sys
 
 sys.dont_write_bytecode = True
 
-from math import cos, sin, pi, exp
+from math import cos, sin, pi
 from pathlib import Path
 import bpy
 
@@ -50,74 +51,41 @@ cap_profile = [
 b.lathe(cap_profile, segs=24)
 
 
-# 4. Sculpted cylindrical shaft (y = 0.42 .. 3.38 m) with bold carved Art Deco Comedy & Tragedy masks
-# Crisp negative-incised contour channels + proud 3.5 cm relief ridges catch real raking shadows (07 & 14).
-def mask_relief(ang, y):
-    """Return radial emboss height (m) for angle ang in [-pi, pi] (0 = +Z front) and height y."""
-    if abs(ang) > 1.82 or y < 0.48 or y > 3.32:
-        return 0.0
-    fade_a = 1.0 - max(0.0, (abs(ang) - 1.56) / 0.26) ** 2
-    fade_y = min(1.0, (y - 0.48) / 0.09, (3.32 - y) / 0.09)
-    if fade_a <= 0.0 or fade_y <= 0.0:
-        return 0.0
-
-    # Recessed Art Deco panel field (-0.012 m) framed by bold raised fillets (+0.022 m)
-    val = -0.012
-    if abs(abs(ang) - 1.56) < 0.085 or abs(y - 0.56) < 0.055 or abs(y - 3.24) < 0.055:
-        val = 0.024
-
-    # Two stacked theatrical mask medallions: upper Comedy (y=2.36), lower Tragedy (y=1.30)
-    for yc, smile in ((2.36, 1.0), (1.30, -1.0)):
-        dy = (y - yc) / 0.44
-        da = ang / 0.90
-        r2 = da * da + dy * dy
-        if r2 < 1.55:
-            # Outer oval mask border ridge
-            rim = exp(-((r2 ** 0.5 - 0.92) / 0.11) ** 2) * 0.038
-            # Bold arched Art Deco eyebrows
-            brow_y = 0.35 + 0.14 * cos(abs(da) * 3.1) - 0.10 * smile * abs(da)
-            brow = exp(-((dy - brow_y) / 0.10) ** 2) * exp(-((abs(da) - 0.38) / 0.28) ** 2) * 0.042
-            # Deep carved almond eyes with crisp raised eyelids
-            ey_d = ((abs(da) - 0.36) / 0.22) ** 2 + ((dy - 0.08) / 0.14) ** 2
-            eye_rim = exp(-((ey_d ** 0.5 - 0.88) / 0.24) ** 2) * 0.036
-            eye_cut = -exp(-(ey_d / 0.34)) * 0.026
-            # Sculptural nose bridge
-            nose = exp(-((da / 0.12) ** 2)) * exp(-(((dy + 0.08) / 0.28) ** 2)) * 0.034
-            # Dramatic comedy (up-curved) or tragedy (down-curved) mouth arch
-            m_y = -0.44 + smile * (0.16 * da * da - 0.07)
-            mouth_rim = exp(-((dy - m_y) / 0.11) ** 2) * exp(-((da / 0.50) ** 2)) * 0.040
-            mouth_cut = -exp(-(((dy - (m_y - 0.08 * smile)) / 0.07) ** 2)) * exp(-((da / 0.38) ** 2)) * 0.020
-            # Swirling forehead & chin scroll borders
-            scroll = exp(-((abs(dy) - 0.72 - 0.14 * cos(da * 4.4)) / 0.09) ** 2) * exp(-((da / 0.88) ** 2)) * 0.032
-            feat = -0.012 + rim + brow + eye_rim + nose + mouth_rim + scroll + eye_cut + mouth_cut
-            val = max(val, feat) if feat > -0.012 else min(val, feat)
-
-    # Swirling Art Deco wave/cloud bands at bottom (0.76), mid-shaft (1.83), and top (3.02)
-    for ys in (0.76, 1.83, 3.02):
-        dy_s = (y - ys) / 0.17
-        if abs(dy_s) < 1.35:
-            wave = 0.38 * sin(ang * 4.2)
-            ribbon = -0.012 + exp(-((dy_s - wave) / 0.30) ** 2) * 0.034
-            val = max(val, ribbon)
-
-    return val * fade_a * fade_y
+# 4. Shaft with winding raised bands, under two centimetres proud, flat on top and steep at the sides.
+SHAFT = 0.262
+EYES = [(-0.55, 2.98), (0.62, 2.80), (0.10, 2.20), (-0.75, 2.02), (0.80, 1.74), (-0.20, 1.36), (0.66, 1.05), (-0.62, 0.86)]
+EYES += [(a + pi, y - 0.31) for a, y in EYES if y > 1.0]
 
 
-SEGS_A = 40
-SEGS_Y = 50
-Y0, Y1 = 0.42, 3.38
+def step(a, b0, x):
+    t = max(0.0, min(1.0, (x - a) / (b0 - a)))
+    return t * t * (3 - 2 * t)
+
+
+def relief(ang, y):
+    # Whole numbers in front of ang close the pattern round the back.
+    f = sin(2 * pi * (y / 0.31 + 0.92 * sin(ang * 2 + y * 4.3) + 0.55 * sin(ang * 3 - y * 7.9 + 1.3) + 0.12 * sin(ang * 5 + y * 13.0)))
+    h = step(0.05, 0.50, f)
+    for ea, ey in EYES:
+        da = (ang - ea + pi) % (2 * pi) - pi
+        d = ((da * SHAFT) ** 2 + ((y - ey) * 0.86) ** 2) ** 0.5
+        # An eye: a disc, a groove round it, a ring; the bands stop at the ring.
+        eye = max(1 - step(0.016, 0.028, d), step(0.040, 0.052, d) * (1 - step(0.070, 0.084, d)))
+        h = h * step(0.088, 0.112, d) + eye * (1 - step(0.084, 0.10, d))
+    return 0.017 * h * step(0.44, 0.52, y) * (1 - step(3.27, 3.35, y))
+
+
+SEGS_A, SEGS_Y, Y0, Y1 = 66, 122, 0.42, 3.38
 rows = []
 for iy in range(SEGS_Y + 1):
-    t = iy / SEGS_Y
-    y = Y0 + (Y1 - Y0) * t
-    r_base = 0.268 - 0.010 * t + 0.004 * sin(pi * t)
+    y = Y0 + (Y1 - Y0) * iy / SEGS_Y
     ring = []
     for ia in range(SEGS_A):
         ang = -pi + 2 * pi * ia / SEGS_A
-        r = r_base + mask_relief(ang, y)
+        r = SHAFT - 0.008 * iy / SEGS_Y + relief(ang, y)
         ring.append((r * sin(ang), y, r * cos(ang)))
     rows.append(b.row(ring))
 
 b.loft(rows, closed=False, cap_ends=True)
 
-b.export("YmtMaskColumn", "ymtMaskColumn", bevel=0.0, split_angle=0.45)
+b.export("YmtMaskColumn", "ymtMaskColumn", bevel=0.0, split_angle=0.9)

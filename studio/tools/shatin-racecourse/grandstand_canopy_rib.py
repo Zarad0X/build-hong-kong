@@ -70,14 +70,17 @@ for i in range(steps + 1):
 lower_chord_poly = bot_pts + list(reversed(top_edge))
 add_profile_extrusion(lower_chord_poly, 0.30)
 
-# Sculpted front cantilevered fascia nose cap (crisp angled profile with lip)
+# Sculpted front cantilevered fascia nose cap (crisp angled profile with lip & roofline light mount)
 nose_cap = [
     (-19.2, 2.36),
     (-20.45, 2.52),
-    (-20.75, 3.32),
-    (-19.55, 3.25),
+    (-20.75, 3.36),
+    (-19.55, 3.28),
 ]
 add_profile_extrusion(nose_cap, 0.44)
+# Overhead roof-edge stadium floodlight bracket perched atop front fascia lip (Public_Platform_2014.jpg)
+add_box(0.0, -20.15, 3.68, 0.56, 0.24, 0.62)
+add_box(0.0, -20.38, 3.92, 0.92, 0.34, 0.42)
 
 # Open diagonal & vertical web struts inside the tapered cantilever truss depth
 for i in range(steps):
@@ -93,8 +96,6 @@ for i in range(steps):
         add_box(0.0, y0, 0.5 * (zt0 + zb0), 0.36, 0.24, zt0 - zb0)
     # Diagonal truss brace
     if i < steps - 1 and (zt0 - zb1) > 0.35:
-        dy = y1 - y0
-        dz = zb1 - zt0
         diag_poly = [
             (y0 - 0.14, zt0),
             (y0 + 0.14, zt0),
@@ -133,4 +134,5 @@ write_mesh(
     "makeShatinCanopyRib",
     out_path,
     "Sha Tin Racecourse Grandstands I & II tapered cantilevered steel roof truss rib, Blender 5.2, 0.1 mm units.",
+    stable=True,
 )

@@ -2,11 +2,8 @@
 
 Sculpt the iconic dark-green open steel lattice Stewards' Patrol / Broadcast Camera Tower
 standing around Sha Tin Racecourse turf & straight tracks (instanced x4).
-Verified against Royal_Ascot.JPG, Sha_Tin_Racecourse_23-10-2022_1_.jpg, and Penfold_Park_Overview_2009.jpg.
-
-Local metres, origin at ground center of the concrete base plinth:
-  Footprint 3.2 m x 3.2 m tapering gently to 2.7 m x 2.7 m across 5 cross-braced steel lattice tiers,
-  topped by a projecting glazed-bay observation cabin frame (y=11.8..14.4 m) and cantilevered camera roof deck (15.8 m).
+Updated in Round 2 (F19): added the prominent open dark-green steel-frame broadcast camera
+gantry rising 2.5 m above the observation cabin roof (verified in Sha_Tin_Racecourse_23-10-2022(1).jpg).
 """
 import sys
 sys.dont_write_bytecode = True
@@ -54,7 +51,7 @@ def add_box(cx, cy, cz, sx, sy, sz):
         v.co.z = v.co.z * sz + cz
 
 
-# Concrete footing pads
+# Concrete footing pad
 add_box(0.0, 0.0, 0.25, 3.7, 3.7, 0.50)
 
 # 5-tier open cross-braced steel lattice shaft (z = 0.50 -> 11.75 m)
@@ -69,13 +66,11 @@ def corner_pts(z):
     return [(-hw, -hw, z), (hw, -hw, z), (hw, hw, z), (-hw, hw, z)]
 
 
-# Four continuous corner angle legs
 c_bot = corner_pts(Z_START)
 c_top = corner_pts(Z_END)
 for k in range(4):
     add_strut(c_bot[k], c_top[k], 0.11, 4)
 
-# Horizontal girts and X-diagonals on all 4 faces of each tier
 for i in range(TIERS):
     z0 = Z_START + (Z_END - Z_START) * (i / TIERS)
     z1 = Z_START + (Z_END - Z_START) * ((i + 1) / TIERS)
@@ -87,10 +82,9 @@ for i in range(TIERS):
         add_strut(p0[k], p1[nk], 0.052, 4)
         add_strut(p0[nk], p1[k], 0.052, 4)
 
-# Cantilevered observation cabin platform & ribbed octagonal-chamfered booth frame (z = 11.75 .. 14.35 m)
-add_box(0.0, 0.0, 11.90, 3.45, 3.45, 0.30)  # cabin floor slab
-add_box(0.0, 0.0, 12.45, 3.10, 3.10, 0.86)  # lower opaque steel parapet walls
-# Corner mullions framing the wraparound viewing windows (z = 12.88 .. 14.18 m)
+# Observation cabin platform & booth frame (z = 11.75 .. 14.35 m)
+add_box(0.0, 0.0, 11.90, 3.45, 3.45, 0.30)
+add_box(0.0, 0.0, 12.45, 3.10, 3.10, 0.86)
 for sx in (-1.42, 1.42):
     for sy in (-1.42, 1.42):
         add_box(sx, sy, 13.52, 0.18, 0.18, 1.35)
@@ -98,26 +92,38 @@ for s in (-1.42, 1.42):
     add_box(s, 0.0, 13.52, 0.12, 0.14, 1.35)
     add_box(0.0, s, 13.52, 0.14, 0.12, 1.35)
 
-# Upper cantilevered camera deck roof overhang & tubular safety railings (z = 14.20 .. 15.65 m)
+# Roof deck slab & perimeter safety guardrail
 add_box(0.0, 0.0, 14.32, 3.85, 3.85, 0.28)
-# Upper camera roof guardrail posts & double rails
 R_HW = 1.82
 for sx in (-R_HW, 0.0, R_HW):
     for sy in (-R_HW, R_HW):
         add_box(sx, sy, 15.00, 0.07, 0.07, 1.12)
-for sy in (0.0,):
-    for sx in (-R_HW, R_HW):
-        add_box(sx, sy, 15.00, 0.07, 0.07, 1.12)
+for sx in (-R_HW, R_HW):
+    add_box(sx, 0.0, 15.00, 0.07, 0.07, 1.12)
 for zr in (15.02, 15.52):
     add_box(0.0, -R_HW, zr, 2 * R_HW + 0.08, 0.06, 0.06)
     add_box(0.0, +R_HW, zr, 2 * R_HW + 0.08, 0.06, 0.06)
     add_box(-R_HW, 0.0, zr, 0.06, 2 * R_HW + 0.08, 0.06)
     add_box(+R_HW, 0.0, zr, 0.06, 2 * R_HW + 0.08, 0.06)
 
-# Cantilevered front camera hood frame (seen clearly in Sha_Tin_Racecourse_23-10-2022_1_.jpg)
-add_box(0.0, 1.88, 15.58, 2.40, 0.65, 0.16)
-add_strut((-1.15, 1.82, 14.40), (-1.15, 2.15, 15.55), 0.055, 4)
-add_strut((+1.15, 1.82, 14.40), (+1.15, 2.15, 15.55), 0.055, 4)
+# Prominent tall open steel-frame broadcast camera gantry rising above roof deck (z = 14.4..17.1 m, 23-10-2022(1).jpg!)
+G_HW = 1.55
+Z_G0, Z_G1 = 14.42, 17.05
+g_bot = [(-G_HW, -G_HW, Z_G0), (G_HW, -G_HW, Z_G0), (G_HW, G_HW, Z_G0), (-G_HW, G_HW, Z_G0)]
+g_top = [(-G_HW, -G_HW, Z_G1), (G_HW, -G_HW, Z_G1), (G_HW, G_HW, Z_G1), (-G_HW, G_HW, Z_G1)]
+for k in range(4):
+    nk = (k + 1) % 4
+    add_strut(g_bot[k], g_top[k], 0.085, 4)
+    add_strut(g_top[k], g_top[nk], 0.080, 4)
+    # Side X-bracing on left, right & back faces (leaving front trackside open for camera lens!)
+    if k != 2:
+        add_strut(g_bot[k], g_top[nk], 0.048, 4)
+        add_strut(g_bot[nk], g_top[k], 0.048, 4)
+# Cantilevered upper camera weather hood & equipment bar projecting toward the track (+Y)
+add_box(0.0, G_HW + 0.35, Z_G1 + 0.05, 3.25, 0.85, 0.16)
+add_box(0.0, 0.0, Z_G1 + 0.05, 3.25, 3.25, 0.12)
+for sx in (-1.2, 0.0, 1.2):
+    add_box(sx, G_HW + 0.55, Z_G1 - 0.32, 0.38, 0.56, 0.34)  # broadcast camera & lamp housings
 
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 
@@ -139,5 +145,6 @@ write_mesh(
     obj.data,
     "makeShatinPatrolTower",
     out_path,
-    "Sha Tin Racecourse open steel lattice Stewards' Patrol & Camera Tower, Blender 5.2, 0.1 mm units.",
+    "Sha Tin Racecourse open steel lattice Stewards' Patrol & Tall Broadcast Camera Tower, Blender 5.2, 0.1 mm units.",
+    stable=True,
 )

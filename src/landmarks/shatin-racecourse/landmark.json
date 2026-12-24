@@ -15,11 +15,18 @@
   "shape": "城門河畔的香港賽馬會旗艦馬場：綿延近五百米的雙層懸挑看台、六支斜拉塔柱撐起的五跨可開合馬匹亮相圈天幕、雙層橢圓草地及全天候跑道、內圈彭福公園湖景與七十米彩色大螢幕。",
   "credit": "香港賽馬會（1978 啟用）· Leigh & Orange · Aedas LPT／MHS（亮相圈天幕 2004）",
   "builtBy": "bclz19",
+  "props": [
+    "garden",
+    "roadside",
+    "street"
+  ],
   "sources": [
     ["沙田馬場全景實景", "https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Overview_2009.jpg"],
     ["看台公眾平台與懸挑天幕實景", "https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Public_Platform_2014.jpg"],
+    ["香港打吡大賽公眾看台階梯座椅實景", "https://commons.wikimedia.org/wiki/File:Hong_Kong_Derby_20240324_(stand).jpg"],
     ["馬匹亮相圈五跨可開合天幕實景", "https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Covered_Parade_Ring_2014.jpg"],
     ["終點柱黃色拱門與大螢幕實景", "https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Display_2014.jpg"],
+    ["香港國際賽事大螢幕近景", "https://commons.wikimedia.org/wiki/File:HKIR_20231210_Sha_Tin_Racecourse_Hong_Kong_Cup.jpg"],
     ["大埔公路斜拉塔柱與圓窗走廊實景", "https://commons.wikimedia.org/wiki/File:ShaTinRaceCourse_Front.jpg"],
     ["彭福公園內圈湖景實景", "https://commons.wikimedia.org/wiki/File:Penfold_Park_Overview_2009.jpg"],
     ["地政總署數碼正射影像 API", "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"],

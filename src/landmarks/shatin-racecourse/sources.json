@@ -1,0 +1,74 @@
+{
+ "status": "in_development",
+ "sources": [
+  {
+   "label": "沙田馬場全景實景（2009）",
+   "url": "https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Overview_2009.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "看台公眾平台與懸挑天幕實景（2014）",
+   "url": "https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Public_Platform_2014.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "馬匹亮相圈五跨可開合天幕實景（2014）",
+   "url": "https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Covered_Parade_Ring_2014.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "終點柱黃色拱門與大螢幕實景（2014）",
+   "url": "https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Display_2014.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "大埔公路斜拉塔柱與圓窗走廊實景（2006）",
+   "url": "https://commons.wikimedia.org/wiki/File:ShaTinRaceCourse_Front.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "彭福公園內圈湖景實景（2009）",
+   "url": "https://commons.wikimedia.org/wiki/File:Penfold_Park_Overview_2009.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "香港國際賽事大螢幕近景（2023）",
+   "url": "https://commons.wikimedia.org/wiki/File:HKIR_20231210_Sha_Tin_Racecourse_Hong_Kong_Cup.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "香港打吡大賽公眾看台階梯座椅實景（2024）",
+   "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Derby_20240324_(stand).jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "跑道起跑閘廂與草地白欄實景（2023）",
+   "url": "https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_11-03-2023.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "地政總署數碼正射影像 API",
+   "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+   "kind": "map"
+  },
+  {
+   "label": "OpenStreetMap 第一座看台及亮相圈輪廓",
+   "url": "https://www.openstreetmap.org/way/775258668",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": [
+  "https://commons.wikimedia.org/wiki/File:Parade_Ring_(6834953843).jpg",
+  "https://commons.wikimedia.org/wiki/File:Southeast_Panorama_over_the_Sha_Tin_Horse_Race_course_Hong_Kong.JPG",
+  "https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Grass_Track_2010.jpg",
+  "https://commons.wikimedia.org/wiki/File:ShatinRacecourse_MudTrack.jpg",
+  "https://commons.wikimedia.org/wiki/File:HK_Olympic_Torch_Relay_Shek_Mun_Dragon_Boat_06.JPG",
+  "https://commons.wikimedia.org/wiki/File:Penfold_Park_Lake_View_2010.jpg",
+  "https://commons.wikimedia.org/wiki/File:PenfoldPark_LakeFountain.jpg",
+  "https://commons.wikimedia.org/wiki/File:ShatinRacecoursePenfoldPark.jpg",
+  "https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_23-10-2022(1).jpg",
+  "https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_23-10-2022(3).jpg",
+  "https://commons.wikimedia.org/wiki/File:World_famous_Sha-Tin_race-corse_in_Night_raceng_at_Classics.jpg"
+ ]
+}

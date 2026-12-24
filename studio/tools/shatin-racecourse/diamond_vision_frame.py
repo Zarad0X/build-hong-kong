@@ -2,13 +2,9 @@
 
 Sculpt the monumental 70.4 m Mitsubishi Diamond Vision Infield Tote Scoreboard architectural
 housing (unveiled Aug 2003, Guinness World Record longest video screen) at Sha Tin Racecourse.
-Verified against Sha_Tin_Racecourse_Display_2014.jpg, HKIR_20231210_Sha_Tin_Racecourse_Hong_Kong_Cup.jpg,
-Southeast_Panorama_over_the_Sha_Tin_Horse_Race_course_Hong_Kong.JPG, and LandsD Z19 orthophoto.
-
-Local metres, origin at ground center of the scoreboard along the inner AWT rail (world X=77.0, Z=127.0):
-  Blender +X -> Three.js +X (74.0 m total width, recessed 62.0 m x 8.0 m LED display opening)
-  Blender +Y -> Three.js -Z (front display face looking NW toward Grandstand I)
-  Blender +Z -> Three.js +Y (Up: piers 0..2.8 m, monolith casing 2.8..12.6 m)
+Updated in Round 2 (F1): lowered monolith onto continuous grounded concrete/control-room plinth
+with all 11 rear vertical structural steel ribs extending solidly down to ground (y = 0.0 m) —
+zero floating ribs or tall stilt gaps!
 """
 import sys
 sys.dont_write_bytecode = True
@@ -54,43 +50,44 @@ def add_ring_disc(cx, cy, cz, r_in, r_out, depth, segs=24):
 
 W_TOTAL = 74.0
 W_SCREEN = 61.6
-Z_BOT = 2.60
-Z_TOP = 12.60
+Z_BOT = 1.20
+Z_TOP = 11.40
 H_BOX = Z_TOP - Z_BOT
 D_BOX = 3.20
 
-# 1. Rear solid structural casing spine behind the recessed LED screen
+# 1. Continuous solid grounded base plinth & enclosed control-room core (y=0..Z_BOT, zero floating stilt gap!)
+add_box(0.0, -0.15, 0.5 * Z_BOT, W_TOTAL - 0.8, D_BOX - 0.30, Z_BOT + 0.08)
+add_box(0.0, -0.15, 0.16, W_TOTAL + 0.4, D_BOX + 0.40, 0.32)
+# Grounded enclosed rear broadcast control-room housing along the back base
+add_box(0.0, -0.5 * D_BOX - 1.05, 1.35, W_TOTAL - 6.0, 2.20, 2.70)
+
+# 2. Rear solid structural casing spine behind the recessed LED screen
 add_box(0.0, -0.45, Z_BOT + 0.5 * H_BOX, W_TOTAL, D_BOX - 0.90, H_BOX)
 
-# 2. Iconic wide white left & right architectural side cheeks flanking the screen (each 6.2 m wide)
+# 3. Iconic wide white left & right architectural side cheeks flanking the screen (vertical cladding reveals per HKIR_2023!)
 cheek_w = 0.5 * (W_TOTAL - W_SCREEN)  # 6.2 m
 for sx in (-1.0, 1.0):
     cx = sx * (0.5 * W_SCREEN + 0.5 * cheek_w)
     add_box(cx, 0.0, Z_BOT + 0.5 * H_BOX, cheek_w, D_BOX, H_BOX)
-    # Recessed cladding vertical panel reveal pilasters at outer edge (seen in HKIR_2023.jpg!)
-    add_box(sx * (0.5 * W_TOTAL + 0.14), -0.05, Z_BOT + 0.5 * H_BOX, 0.28, D_BOX + 0.16, H_BOX + 0.22)
+    # Architectural vertical panel pilasters on outer edge & cheek cladding seams
+    add_box(sx * (0.5 * W_TOTAL + 0.12), -0.05, Z_BOT + 0.5 * H_BOX, 0.24, D_BOX + 0.16, H_BOX + 0.22)
     # Sculpted circular bezel ring framing the blue-and-gold HKJC medallion on BOTH front cheeks
     add_ring_disc(cx, 0.5 * D_BOX, Z_BOT + 0.52 * H_BOX, 1.88, 2.18, 0.22, 24)
 
-# 3. Crisp top hood cornice & bottom apron sill creating a deep architectural shadow recess around the 61.6 m LED screen
-add_box(0.0, 0.12, Z_TOP - 0.52, W_TOTAL + 0.36, D_BOX + 0.48, 1.04)  # projecting top visor fascia
-add_box(0.0, 0.08, Z_BOT + 0.44, W_TOTAL + 0.24, D_BOX + 0.34, 0.88)  # lower sill beam
-add_box(0.0, 0.0, Z_TOP + 0.18, W_TOTAL + 0.56, D_BOX + 0.62, 0.28)   # stepped roof coping parapet
+# 4. Crisp top hood cornice & lower sill fascia framing the 61.6 m LED screen recess
+add_box(0.0, 0.12, Z_TOP - 0.50, W_TOTAL + 0.36, D_BOX + 0.48, 1.00)
+add_box(0.0, 0.08, Z_BOT + 0.42, W_TOTAL + 0.24, D_BOX + 0.34, 0.84)
+add_box(0.0, 0.0, Z_TOP + 0.18, W_TOTAL + 0.56, D_BOX + 0.62, 0.28)
 
-# 4. Seven tapered concrete support piers grounding the 74 m housing cleanly onto the infield plinth
-for i in range(7):
-    px = -33.0 + i * 11.0
-    add_box(px, -0.10, 1.30, 1.45, 2.30, 2.60)
-    add_box(px, -0.10, 0.24, 1.95, 2.85, 0.48)
-
-# 5. Rear structural steel maintenance walkway & vertical gantry stiffener ribs (visible from Penfold Park side!)
-add_box(0.0, -0.5 * D_BOX - 0.55, Z_BOT + 1.20, W_TOTAL - 3.0, 1.10, 0.24)  # lower catwalk
-add_box(0.0, -0.5 * D_BOX - 0.55, Z_BOT + 5.20, W_TOTAL - 3.0, 1.10, 0.24)  # upper catwalk
+# 5. Rear structural steel maintenance catwalks & 11 vertical gantry ribs GROUNDED ALL THE WAY TO z = 0.0!
+add_box(0.0, -0.5 * D_BOX - 0.60, Z_BOT + 2.40, W_TOTAL - 3.0, 1.15, 0.26)
+add_box(0.0, -0.5 * D_BOX - 0.60, Z_BOT + 6.40, W_TOTAL - 3.0, 1.15, 0.26)
 for i in range(11):
     rx = -32.5 + i * 6.5
-    add_box(rx, -0.5 * D_BOX - 0.22, Z_BOT + 0.5 * H_BOX, 0.36, 0.65, H_BOX - 0.4)
+    # Grounded from z = 0.0 all the way up to Z_TOP - 0.2 (ZERO floating steel ends!)
+    add_box(rx, -0.5 * D_BOX - 0.28, 0.5 * (Z_TOP - 0.2), 0.42, 0.72, Z_TOP - 0.2)
 
-# 6. Top international ceremonial flagpoles (5 slender masts along the top coping, seen in Display_2014.jpg & HKIR_2023.jpg)
+# 6. Top international ceremonial flagpoles (5 slender masts along the top coping, Display_2014 & HKIR_2023)
 for fx in (-18.0, -9.0, 0.0, 9.0, 18.0):
     add_box(fx, -0.4, Z_TOP + 3.6, 0.14, 0.14, 7.0)
     add_box(fx, -0.4, Z_TOP + 7.15, 0.28, 0.28, 0.28)
@@ -121,5 +118,6 @@ write_mesh(
     obj.data,
     "makeShatinToteFrame",
     out_path,
-    "Sha Tin Racecourse 70.4 m Diamond Vision architectural tote scoreboard monolith, Blender 5.2, 0.1 mm units.",
+    "Sha Tin Racecourse 70.4 m Diamond Vision grounded monolith housing with full-height rear ribs, Blender 5.2, 0.1 mm units.",
+    stable=True,
 )

@@ -256,3 +256,74 @@ test("leaf cards are lit the same on both faces",async()=>{
     assert(leaves>0,`${name} has no leaf cards`);
   }
 });
+
+// The garden and the street materials exist only close up (docs/props.md).
+const planted=(P,T,seed)=>{
+  const group=new T.Group(),k=P.garden({group,seed}),sizes={},measure=(name,make)=>{
+    const before=P.triangles(group);make();k.plant(name);sizes[name]=P.triangles(group)-before;};
+  measure("norfolk",()=>k.norfolk(0,0,0,14,{age:.6}));measure("hoopPine",()=>k.hoopPine(8,0,0,15));
+  for(const kind of ["airy","big","feather","olive","slim"])measure(kind,()=>k.broadleaf(16,0,0,5.5,{kind}));
+  measure("fern",()=>k.fern(0,0,8,1.1));measure("clump",()=>k.clump(4,0,8,"white",.6));measure("bottleTree",()=>k.bottleTree(8,0,8,5));
+  return {group,sizes};
+};
+test("garden plants are deterministic per seed, stay within their budgets and refuse the map tier",async()=>{
+  const ctx=await propsContext(),P=ctx.HK_PROPS,T=ctx.THREE,a=planted(P,T,"a"),b=planted(P,T,"a"),c=planted(P,T,"b");
+  assert.equal(fingerprint(a.group),fingerprint(b.group),"the same seed gives the same garden");
+  assert.notEqual(fingerprint(a.group),fingerprint(c.group),"another seed gives another garden");
+  const most={norfolk:9000,hoopPine:9000,airy:2500,big:6000,feather:6000,olive:7000,slim:6000,fern:200,clump:12,bottleTree:3500};
+  for(const [name,n] of Object.entries(a.sizes)){
+    assert(n>0,`${name}: something grows`);assert(n<=most[name],`${name}: ${n} triangles, at most ${most[name]}`);
+  }
+  const far=await atlasContext();await far.HK_LOADER.loadProps(["garden","street"],"map");
+  assert.throws(()=>far.HK_PROPS.garden({}),/close detail only/);assert.throws(()=>far.HK_PROPS.street({}),/close detail only/);
+});
+
+const furnished=(ctx,seed)=>{
+  const T=ctx.THREE,group=new T.Group(),hk=ctx.makeHKFinishes(new T.Group(),undefined),k=ctx.HK_PROPS.roadside({hk,group,seed});
+  k.rail([[0,0],[9,0],[9,5]]);for(const x of [0,4,8]){k.signal(x,1);k.lamp(x,2);k.hydrant(x,3);k.bin(x,4);k.floodlight(x,3,5);k.cover(x,6);k.grate(x,7);}
+  k.tactile(0,8,{count:6});k.line([[0,9],[20,9]],{dash:2,gap:4});k.line([[0,10],[20,10]],{color:"yellow"});
+  return {group,k,made:k.finish("road")};
+};
+test("roadside furniture is deterministic per seed, drawn as instances and close range only",async()=>{
+  const ctx=await propsContext(),P=ctx.HK_PROPS,a=furnished(ctx,"a"),b=furnished(ctx,"a"),c=furnished(ctx,"b");
+  const matrices=o=>o.made.filter(m=>m.isInstancedMesh).map(m=>[...m.instanceMatrix.array].map(v=>v.toFixed(4)).join()).join("|");
+  assert.equal(matrices(a),matrices(b),"the same seed gives the same street");
+  assert.notEqual(matrices(a),matrices(c),"another seed leans and turns differently");
+  assert(a.made.length<=30,`${a.made.length} meshes for everything placed`);
+  assert.equal(a.k.finish().length,0,"nothing is drawn twice");
+  // The dashes: four of 2 m in 20 m, so four quads.
+  assert.equal(a.made.find(m=>m.name==="road_paint").geometry.index.count,4*6);
+  const T=ctx.THREE,far=new T.Box3().setFromObject(a.group);
+  assert(far.min.y>-.05&&far.max.y<11,"everything stands on the ground");
+  const keys=[a.k.asphalt(),a.k.asphalt({along:"x"}),a.k.bricks(),a.k.bricks({turn:true}),c.k.asphalt()].map(m=>m.customProgramCacheKey());
+  assert.equal(new Set(keys).size,keys.length,"surfaces that differ in code must not share a program");
+  const map=await atlasContext();await map.HK_LOADER.loadProps(["roadside"],"map");
+  assert.throws(()=>map.HK_PROPS.roadside({}),/close detail only/);
+});
+
+test("street materials get their own shader for every set of options",async()=>{
+  const ctx=await propsContext(),T=ctx.THREE,hk=ctx.makeHKFinishes(new T.Group(),undefined),s=ctx.HK_PROPS.street({hk}),t=ctx.HK_PROPS.street({hk,ground:"c*=.9;"});
+  const all=[s.sheets("a",2.2,[.98]),s.sheets("a",3,[.98]),s.sheets("a",2.2),t.sheets("a",2.2),s.setts("a",0x777777,[.24,.14]),s.setts("a",0x777777,[.1,.1]),
+    s.setts("a",0x777777,[.1,.1],{circle:[2,3]}),s.paving(0x999999,[.4,.75]),s.granite()];
+  const keys=all.map(m=>m.customProgramCacheKey());
+  assert.equal(new Set(keys).size,keys.length,"materials that differ in code must not share a program");
+  for(const m of all){
+    const shader={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <opaque_fragment>"};m.onBeforeCompile(shader);
+    assert(!/undefined|NaN|\[object/.test(shader.fragmentShader),"every option reaches the shader");
+  }
+});
+
+// The bus texture runs from tail to nose on both sides. On the nearside the nose is to the
+// left, so whatever is written there must be drawn turned over, or it reads backwards.
+test("bus advertisements read the right way round on both sides",async()=>{
+  const ctx=await propsContext(),create=ctx.document.createElement,written=[];
+  ctx.document.createElement=()=>{
+    const canvas=create.call(ctx.document,"canvas"),inner=canvas.getContext("2d"),stack=[];let sign=1;
+    const own={save(){stack.push(sign);},restore(){sign=stack.pop();},scale(x){sign*=Math.sign(x);},
+      fillText(text){written.push({text,sign});}};
+    const context=new Proxy(inner,{get:(target,key)=>own[key]??target[key]});
+    return {style:{},width:0,height:0,toDataURL:()=>"",getContext:()=>context};
+  };
+  ctx.HK_PROPS.bus({seed:3,ad:2},"map");
+  assert.deepEqual(written.map(w=>w.sign),[-1,-1,1,1],"headline and small print: nearside turned over, offside not");
+});

@@ -76,13 +76,15 @@ for(let i=0;i<colours.count;i++){const k=.9+.2*r();colours.setXYZ(i,k,k,k*.98);}
 
 ### 5. 啞光與反光
 
-不要讓所有材質都是同一個 `roughness`。灰泥和瓦約 0.8–0.95，打磨石材 0.4–0.6，漆金屬 0.3–0.5，拉絲金屬可以用 `hk.satin`，玻璃用 `hk.glass`。同一棟樓裏有反光和不反光的分別，看起來才立體。
+不要讓所有材質都是同一個 `roughness`。灰泥和瓦約 0.8–0.95，打磨石材 0.4–0.6，漆金屬 0.3–0.5，拉絲金屬可以用 `hk.satin`；近看的不鏽鋼外殼、花崗石鋪地和石塊路面用共用的 [`HK_PROPS.street`](props.md#streethk-detail-ground)，舊柏油、磚鋪行人路和路邊設施用 [`HK_PROPS.roadside`](props.md#roadsidehk-group-seed)，玻璃用 `hk.glass`。同一棟樓裏有反光和不反光的分別，看起來才立體。
 
 ### 6. 陰影與接觸
 
 柱腳、牆根、花槽底用 `hk.contact` 加一片接觸陰影。凹進去的門洞和窗洞，可以在貼圖裏把內側畫暗，代替環境光遮蔽。`hk.finish()` 會統一設定投影。
 
 ### 7. 樹
+
+花槽和花園的喬木、灌木、花和蕨用共用的 [`HK_PROPS.garden`](props.md#gardengroup-seed)，修剪街樹和盆栽用 `topiary`，老榕樹用 `tree`，不要另畫一套葉片。
 
 常見街樹（例如細葉榕）先用共用道具 `HK_PROPS.tree`，在 `landmark.json` 的 `"props"` 聲明，傳入品種、高度、樹冠寬度和種子（見[共用街道道具](props.md)）。它的遠景只有幾百面，近景的樹幹由 Blender 製作，樹皮和葉片靠貼圖，近看也站得住。
 

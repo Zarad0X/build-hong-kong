@@ -1,0 +1,71 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "法定古蹟沿革及庭院實景",
+   "url": "https://www.amo.gov.hk/tc/heritage-trails/hku-heritage-sights-and-sites/hku-heritage/index.html",
+   "kind": "page"
+  },
+  {
+   "label": "1910 年北立面和一樓原圖",
+   "url": "https://www.alumni.hku.hk/gwhk/ch2.pdf#page=9",
+   "kind": "pdf"
+  },
+  {
+   "label": "四院現況平面和陸佑堂",
+   "url": "https://www.civil.hku.hk/cpd/laram/Innotech_Forum_Venue_New.pdf#page=1",
+   "kind": "pdf"
+  },
+  {
+   "label": "正門花崗石梯實景",
+   "url": "https://www.cedars.hku.hk/registration-and-induction/files/Registration_Route.pdf#page=2",
+   "kind": "pdf"
+  },
+  {
+   "label": "陸佑堂室內實景",
+   "url": "https://caes.hku.hk/conference2026/files/2026/05/LYH-1024x768.jpeg",
+   "kind": "image"
+  },
+  {
+   "label": "港大文物與校園實景",
+   "url": "https://www.giving.hku.hk/named-building/main-building",
+   "kind": "page"
+  },
+  {
+   "label": "地圖輪廓及四個內院",
+   "url": "https://www.openstreetmap.org/relation/2424275",
+   "kind": "map"
+  },
+  {
+   "label": "香港古物古蹟辦事處港大古蹟資料與內院照片",
+   "url": "https://www.amo.gov.hk/en/heritage-trails/hku-heritage-sights-and-sites/hku-heritage/index.html",
+   "kind": "photo_or_gallery"
+  }
+ ],
+ "tile_recipes": [],
+ "measurement_notes_heading": "香港大學本部大樓核對資料",
+ "reference_urls": [
+  "https://digitalrepository.lib.hku.hk/catalog/mc87vz628",
+  "https://www.hk-atlas.com/buildings/hku-main-building",
+  "https://www.estates.hku.hk/download_file/view_inline/2072",
+  "https://www.estates.hku.hk/newmap/photos/5000421.jpg",
+  "https://www.alumni.hku.hk/gwhk/ch2.pdf",
+  "https://lead.hku.hk/media/f5ogli4x/0001.webp",
+  "https://lead.hku.hk/media/1mabwuoz/0003.webp",
+  "https://lead.hku.hk/en/article/2025/03/hku-reopens-east-gate-with-renovations-and-preserved-heritage/",
+  "https://www.estates.hku.hk/newmap/mb.html",
+  "https://hkatlas.co/drawings/plate-045-hku-main-building.jpg",
+  "https://dw-media.tkww.hk/epaper/wwp/20250721/TXT_JPG/a14a2.jpg",
+  "https://arthistory.hku.hk/HKinTransition/files/photo/v3/1440w/201503/201503326.JPG",
+  "https://www.estates.hku.hk/application/files/6214/4231/2238/002b_Loke_Yew_Hall.jpg",
+  "https://arthistory.hku.hk/HKinTransition/files/photo/v3/1440w/201503/201503337.JPG",
+  "https://www.summerinstitute.hku.hk/hkusi-gallery",
+  "https://learning.hku.hk/ccch9051/group-41/items/show/22",
+  "https://learning.hku.hk/ccch9051/group-41/files/fullsize/0cac42ae560280c62be12b10b2f2de8c.jpg",
+  "https://100.hku.hk/v1/indexc4f7.html?p=7",
+  "https://digitalrepository.lib.hku.hk/catalog/s1784s36h",
+  "https://api.openstreetmap.org/api/0.6/map?bbox=114.13594,22.28175,114.14183,22.28595",
+  "https://www.civil.hku.hk/cpd/laram/Innotech_Forum_Venue_New.pdf",
+  "https://www.cedars.hku.hk/registration-and-induction/files/Registration_Route.pdf"
+ ]
+}

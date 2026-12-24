@@ -35,6 +35,7 @@
     ["garden", "花園道入口"],
     ["night", "美利夜景"]
   ],
+  "props": ["tree", "garden", "street", "roadside"],
   "scenery": [
     "the_murray_ground",
     "the_murray_landscaping",

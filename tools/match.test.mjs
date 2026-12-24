@@ -93,6 +93,8 @@ test("match.json validation names each problem",()=>{
   bad(m=>{m.photos["01.jpg"].relevant="yes";},/relevant: true, false or null/);
   bad(m=>{m.photos["01.jpg"].hint={bearing:40};},/bearing and distance go together/);
   bad(m=>{m.photos["01.jpg"].hint={angle:40};},/hint/);
+  bad(m=>{m.photos["01.jpg"].hint={at:[1,2,3]};},/at and to go together/);
+  bad(m=>{m.photos["01.jpg"].hint={at:[1,2,3],to:[1,2]};},/at and to go together/);
   bad(m=>{m.findings[0].aspect="colour";},/aspect/);
   bad(m=>{m.findings[0].photo="02.jpg";m.photos["02.jpg"].relevant=false;},/marked not relevant/);
   bad(m=>{m.findings[0].real="綠";},/real/);
@@ -107,6 +109,8 @@ test("match.json validation names each problem",()=>{
   bad(m=>{delete m.reviews[1].verdicts.metal.photo;},/verdicts\.metal\.photo/);
   bad(m=>{m.reviews[1].verdicts.near={verdict:"na",why:"看不到"};},/every place is seen this way/);
   const hinted=structuredClone(ok);hinted.photos["03.jpg"].hint={view:"courtyard"};hinted.photos["01.jpg"].hint={bearing:40,distance:20,eye:1.6};
+  assert.deepEqual(checkMatch(hinted,files),[]);
+  hinted.photos["01.jpg"].hint={at:[10,1.6,-20],to:[0,8,0],fov:60,roll:1};
   assert.deepEqual(checkMatch(hinted,files),[]);
 });
 

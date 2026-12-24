@@ -1,0 +1,38 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "建築師設計及立面",
+   "url": "https://www.kpf.com/project/rosewood-hong-kong",
+   "kind": "page"
+  },
+  {
+   "label": "發展項目及樓高",
+   "url": "https://www.k11atelier.com/hk/victoria-dockside/premises-info/",
+   "kind": "page"
+  },
+  {
+   "label": "塔樓平面",
+   "url": "https://www.openstreetmap.org/way/668219664",
+   "kind": "page"
+  },
+  {
+   "label": "OpenStreetMap 693489168",
+   "url": "https://www.openstreetmap.org/way/693489168",
+   "kind": "page"
+  }
+ ],
+ "tile_recipes": [
+  {
+   "url_template": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+   "zoom": 19
+  }
+ ],
+ "reference_urls": [
+  "https://www.cathaypacific.com/content/dam/focal-point/cx/inspiration/2019/12/Avenue-of-Star_CEDAR-CATHAY-TST-DERRY-AINSWORTH-HI-RES-0170.renditionimage.900.900.jpg",
+  "https://s3.amazonaws.com/images.skyscrapercenter.com/thumbs/68812_500x650.jpg",
+  "https://i.pinimg.com/originals/92/86/49/928649ae955b0a9afe1fb5b6858ecfcf.jpg",
+  "https://www.hommesmalaysia.com/_next/image?q=75&url=https%3A%2F%2Fwww.datocms-assets.com%2F95287%2F1710912923-victoria-dockside_02-scaled-jpg.webp%3Fauto%3Dformat%252Ccompress%26cs%3Dsrgb&w=1920",
+  "https://ak-d.tripcdn.com/images/1mi2m224x98m2kbz2B315_Q90.jpg?proc=source%2Ftrip"
+ ]
+}

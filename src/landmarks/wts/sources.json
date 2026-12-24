@@ -1,0 +1,43 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "嗇色園歷史與殿宇",
+   "url": "https://www2.siksikyuen.org.hk/en/aboutssy/history",
+   "kind": "page"
+  },
+  {
+   "label": "軸線、牌坊、屋脊及殿內照片",
+   "url": "https://www.eduhk.hk/religious-buildings/ssy-teachers.html",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "園區平面",
+   "url": "https://www.tichk.org/sites/default/files/2021-03/2018_12_03c.pdf#page=2",
+   "kind": "pdf"
+  },
+  {
+   "label": "雲龍階石的彩繪",
+   "url": "https://www.youtube.com/watch?v=TKKSouWYZaM",
+   "kind": "page"
+  },
+  {
+   "label": "從心苑蓮池觀音",
+   "url": "https://www2.siksikyuen.org.hk/religious-affairs/news/content/2024/01/30/6ab212ca-fa8e-4538-9f76-042191b91c85",
+   "kind": "page"
+  },
+  {
+   "label": "園林及大殿現況",
+   "url": "https://scholars.cityu.edu.hk/ws/portalfiles/portal/316851636/308451688.pdf#page=7",
+   "kind": "pdf"
+  },
+  {
+   "label": "大殿輪廓",
+   "url": "https://www.openstreetmap.org/way/264463013",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "measurement_notes_heading": "嗇色園黃大仙祠核對資料",
+ "reference_urls": []
+}

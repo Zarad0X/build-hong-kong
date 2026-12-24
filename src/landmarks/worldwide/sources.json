@@ -1,0 +1,81 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "雙塔與天橋",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_World_Wide_House.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "辦公門廳",
+   "url": "https://commons.wikimedia.org/wiki/File:World_Wide_House_Office_Entrance_201506.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "轉角雙屏",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_Central_Des_Voeux_Road_Central_Pedder_Street_Worldwide_House_ads_BEA_Bank_November_2020_SS2.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "港鐵入口",
+   "url": "https://commons.wikimedia.org/wiki/File:Central_Exit_A_18-11-2021.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "商場",
+   "url": "https://commons.wikimedia.org/wiki/File:Interior_of_World-wide_House_shopping_arcade.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "建築師說明",
+   "url": "https://www.wongouyang.com/projects/worldwide-house/",
+   "kind": "page"
+  },
+  {
+   "label": "樓層資料",
+   "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2009/0730/ltn20090730833_c.pdf#page=163",
+   "kind": "pdf"
+  },
+  {
+   "label": "地塊",
+   "url": "https://www.openstreetmap.org/way/42293733",
+   "kind": "map"
+  },
+  {
+   "label": "樓身輪廓",
+   "url": "https://www.openstreetmap.org/way/295407372",
+   "kind": "map"
+  },
+  {
+   "label": "步行網絡",
+   "url": "https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118",
+   "kind": "pdf"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": [
+  "https://www.openstreetmap.org/way/42293819",
+  "https://www.openstreetmap.org/way/42293818",
+  "https://www.openstreetmap.org/way/42293821",
+  "https://www.openstreetmap.org/way/295407445",
+  "https://www.openstreetmap.org/way/295407411",
+  "https://www.openstreetmap.org/way/995099168",
+  "https://www.openstreetmap.org/way/295407422",
+  "https://www.openstreetmap.org/way/995099001",
+  "https://www.openstreetmap.org/way/295407426",
+  "https://www.openstreetmap.org/way/248797822",
+  "https://www.openstreetmap.org/way/248797823",
+  "https://www.openstreetmap.org/way/308826976",
+  "https://www.openstreetmap.org/way/308826977",
+  "https://www.openstreetmap.org/way/308827003",
+  "https://www.openstreetmap.org/way/308827004",
+  "https://www.openstreetmap.org/way/492431183",
+  "https://www.openstreetmap.org/way/492432145",
+  "https://www.openstreetmap.org/node/2555348136",
+  "https://www.openstreetmap.org/node/3112114534",
+  "https://www.openstreetmap.org/node/3112114533",
+  "https://www.openstreetmap.org/node/3141194116",
+  "https://www.openstreetmap.org/node/3141194092",
+  "https://www.hktramways.com/en/our-story/"
+ ]
+}

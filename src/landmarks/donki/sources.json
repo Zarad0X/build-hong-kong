@@ -1,0 +1,32 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "門店官方資料",
+   "url": "https://www.donki.com/en/store/shop_list.php?pref=53",
+   "kind": "page"
+  },
+  {
+   "label": "開幕外觀存檔",
+   "url": "https://ppih.co.jp/news/pdf/news_200623.pdf#page=2",
+   "kind": "pdf"
+  },
+  {
+   "label": "入口實景",
+   "url": "https://www.hongkong-ouchi.com/donki-cwb-daybefore/",
+   "kind": "page"
+  },
+  {
+   "label": "轉角實景",
+   "url": "https://www.leasinghub.com/building/jp-plaza-1108",
+   "kind": "page"
+  },
+  {
+   "label": "珠城大廈輪廓",
+   "url": "https://www.openstreetmap.org/way/171882806",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": []
+}

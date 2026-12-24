@@ -1,0 +1,32 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "法定古蹟資料",
+   "url": "https://www.amo.gov.hk/en/historic-buildings/monuments/kowloon/monuments_43/index.html",
+   "kind": "page"
+  },
+  {
+   "label": "歷史圖則及立面",
+   "url": "https://www.amo.gov.hk/filemanager/amo/common/download-area/pamphlet/clock_tower.pdf#page=3",
+   "kind": "pdf"
+  },
+  {
+   "label": "鐘盤及鐘亭資料",
+   "url": "https://www.hkculturalcentre.gov.hk/en/hkcc/TSTClockTower/AmazingFacts.html",
+   "kind": "page"
+  },
+  {
+   "label": "水池及塔身實景",
+   "url": "https://commons.wikimedia.org/wiki/File:Former_Kowloon-Canton_Railway_Clock_Tower,_Tsim_Sha_Tsui_(Hong_Kong).jpg",
+   "kind": "image"
+  },
+  {
+   "label": "地圖輪廓",
+   "url": "https://www.openstreetmap.org/way/37664321",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": []
+}

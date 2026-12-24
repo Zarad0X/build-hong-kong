@@ -1,0 +1,63 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "古蹟圖則及報時塔、馬廄近照",
+   "url": "https://www.amo.gov.hk/en/heritage-trails/maritime-silk-road-trail/theme-2/former-marine-police-headquarters-compound/index.html",
+   "kind": "page"
+  },
+  {
+   "label": "古物古蹟辦事處測繪平面",
+   "url": "https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_51.pdf",
+   "kind": "pdf"
+  },
+  {
+   "label": "已建平台、景觀及立面對照圖",
+   "url": "https://www.tpb.gov.hk/en/papers/MPC/TWK/A_K1_260/A_K1_260_Plans.pdf#page=6",
+   "kind": "pdf"
+  },
+  {
+   "label": "營運方各層圖與海圖廣場",
+   "url": "https://www.1881heritage.com/floorplan.php",
+   "kind": "page"
+  },
+  {
+   "label": "活化建築師項目與實景",
+   "url": "https://www.atdesign.hk/project/1881-heritage-tsim-sha-shui-kowloon-retail-conservation-monument/",
+   "kind": "page"
+  },
+  {
+   "label": "舊九龍消防局與宿舍歷史建築評估",
+   "url": "https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/360_Appraisal_En.pdf",
+   "kind": "pdf"
+  },
+  {
+   "label": "實景照片與各層動線",
+   "url": "https://fpf.ccidahk.gov.hk/en/location/detail.php?id=1546",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "地政總署航空影像",
+   "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+   "kind": "map"
+  },
+  {
+   "label": "2025 年城規會綜合發展區檢討",
+   "url": "https://www.tpb.gov.hk/uploads/page/meetings/20250523/2025_CDA_Review_MPC_Appendix.pdf#page=15",
+   "kind": "pdf"
+  }
+ ],
+ "tile_recipes": [],
+ "measurement_notes_heading": "1881 Heritage 前水警總部核對資料",
+ "reference_urls": [
+  "https://www.1881heritage.com/about.php?lang=en",
+  "https://www.hotel-icon.com/public/images/9_YTM_1_1881_1.jpeg",
+  "https://www.tourism.gov.hk/resources/english/paperreport_doc/legco/2002-07-03/peannexb.pdf",
+  "https://www.amo.gov.hk/en/historic-buildings/monuments/kowloon/monuments_51/index.html",
+  "https://www.1881heritage.com/floorplan.php?lang=en",
+  "https://www.fwdhouse1881.com/overview.html",
+  "https://www.epd.gov.hk/eia/files/applications/en/pp_457/dir_914/profile/chp01.pdf",
+  "https://www.1881heritage.com/download.php?lang=en",
+  "https://www.studioscenic.com/project/1881-heritage-tsim-sha-tsui/"
+ ]
+}

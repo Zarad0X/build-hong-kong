@@ -22,7 +22,9 @@ const files = ["index.html", "icon.png", "og.jpg", ...(await readdir(site)).filt
 assert.equal(files.length, 5, "Expected one JS and one CSS bundle");
 // landmarks/ holds one or two hashed chunks per landmark, fetched on demand by loader.js.
 const chunk = /^[a-z0-9-]+\.(?:map|close)\.[a-f0-9]{10}\.js$/;
-for (const folder of ["thumbs", "vendor", "landmarks"]) {
+// props/ holds the shared trees and buses, which landmarks load the same way.
+const prop = /^[a-z0-9-]+(?:\.(?:map|close))?\.[a-f0-9]{10}\.js$/;
+for (const folder of ["thumbs", "vendor", "landmarks", "props"]) {
   for (const entry of await readdir(join(site, folder), {withFileTypes:true})) {
     assert(entry.isFile() && !entry.name.startsWith("."), "Unexpected asset in " + folder);
     files.push(folder + "/" + entry.name);
@@ -30,6 +32,11 @@ for (const folder of ["thumbs", "vendor", "landmarks"]) {
 }
 assert.deepEqual(files.filter(f => f.startsWith("thumbs/")).sort(), ids.map(id => "thumbs/" + id + ".png").sort());
 assert(files.filter(f => f.startsWith("landmarks/")).every(f => chunk.test(f.slice(10))), "Unexpected file in landmarks/");
+assert(files.filter(f => f.startsWith("props/")).every(f => prop.test(f.slice(6))), "Unexpected file in props/");
+// Everything the bundle loads on demand has to be published with it.
+const named = /(?:landmarks|props)\/[a-z0-9-]+(?:\.(?:map|close))?\.[a-f0-9]{10}\.js/g;
+const loaded = (await readFile(join(site, files.find(f => /^landmarks\.[a-f0-9]{10}\.js$/.test(f))), "utf8")).match(named) ?? [];
+assert.deepEqual([...new Set(loaded)].filter(f => !files.includes(f)), [], "The bundle loads files that would not be published");
 assert.deepEqual([...new Set(files.filter(f => f.startsWith("landmarks/") && f.includes(".map.")).map(f => f.slice(10).split(".")[0]))].sort(), [...ids].sort(), "Every landmark needs a map chunk");
 const counts = [/\b\d+(?= Hong Kong landmarks\b)/g, /(?<=Build Hong Kong places )\d+(?= landmarks\b)/g];
 
@@ -47,14 +54,16 @@ async function sync() {
   for (const path of [dest, join(dest,"thumbs"), join(dest,"vendor"), page]) {
     assert.equal(await realpath(path), path, "Unexpected symlink in website checkout");
   }
-  await mkdir(join(dest,"landmarks"), {recursive:true});
-  assert.equal(await realpath(join(dest,"landmarks")), join(dest,"landmarks"), "Unexpected symlink in website checkout");
+  for (const folder of ["landmarks", "props"]) {
+    await mkdir(join(dest,folder), {recursive:true});
+    assert.equal(await realpath(join(dest,folder)), join(dest,folder), "Unexpected symlink in website checkout");
+  }
   // Tabs opened before this deploy still hold the previous register and fetch its chunks on
   // demand, so the chunks the deployed bundle names are kept for one more release.
   const previous = new Set();
   for (const name of await readdir(dest)) {
     if (!/^landmarks\.[a-f0-9]{10}\.js$/.test(name)) continue;
-    for (const match of (await readFile(join(dest,name), "utf8")).matchAll(/landmarks\/([a-z0-9-]+\.(?:map|close)\.[a-f0-9]{10}\.js)/g)) previous.add(match[1]);
+    for (const match of (await readFile(join(dest,name), "utf8")).matchAll(named)) previous.add(match[0]);
   }
   const original = await readFile(page, "utf8");
   let text = original;
@@ -76,9 +85,10 @@ async function sync() {
   for (const name of await readdir(dest)) {
     if (bundle.test(name) && !files.includes(name)) await unlink(join(dest,name));
   }
-  // Older chunks are removed: the folder holds what this build and the one before it load.
-  for (const name of await readdir(join(dest,"landmarks"))) {
-    if (chunk.test(name) && !files.includes("landmarks/" + name) && !previous.has(name)) await unlink(join(dest,"landmarks",name));
+  // Older chunks are removed: the folders hold what this build and the one before it load.
+  for (const [folder, pattern] of [["landmarks", chunk], ["props", prop]]) for (const name of await readdir(join(dest,folder))) {
+    const file = folder + "/" + name;
+    if (pattern.test(name) && !files.includes(file) && !previous.has(file)) await unlink(join(dest,folder,name));
   }
   if (text !== original) await writeFile(page,text);
   console.log(git("status","--short","--",atlas,project) || "Website checkout already matches.");

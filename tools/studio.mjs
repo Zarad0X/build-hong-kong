@@ -7,6 +7,7 @@ import {loadRegistry} from "./registry.mjs";
 import {checkReviews} from "./quality.mjs";
 import {checkAll} from "./hybrid.mjs";
 import {checkNote, legacyNotes} from "./notes.mjs";
+import {recurring} from "./match-core.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = path => readFile(join(root, path), "utf8");
@@ -128,6 +129,9 @@ ${record.title}
         r.status === "trial" ? "review trial" : "one landmark";
       console.log(r.key, "[" + next + "]", r.retest);
     }
+    // Differences reviewers keep finding, from the 差異清單 of every working note.
+    const notes = await Promise.all((await readdir(join(root,"studio/landmarks"))).filter(n => n.endsWith(".md")).map(async n => [n.slice(0,-3), await read("studio/landmarks/"+n)]));
+    for (const [item, ids] of recurring(notes)) console.log("差異清單 " + item, "[" + ids.length + " landmarks]", ids.join(", ") + ". Is it one cause? Then make it a rule, a shared material or a check (studio/EVOLUTION.md).");
   } else throw new Error("Use find [terms], show <key>, init <id>, notes [id], check or review.");
 }
 main(process.argv.slice(2)).catch(err => { console.error(err.message); process.exitCode = 1; });

@@ -1,0 +1,82 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "建築師圖與照片",
+   "url": "https://www.kpf.com/project/victoria-dockside",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "入口、綠牆和露天空間",
+   "url": "https://www.k11musea.com/zh-cn/art-and-culture/architecture/",
+   "kind": "page"
+  },
+  {
+   "label": "石灰岩飾面",
+   "url": "https://stonebyportugal.com/en/projetos/k11-musea-2/",
+   "kind": "page"
+  },
+  {
+   "label": "7樓波希米亞花園",
+   "url": "https://www.laab.pro/en/work/bohemian-garden/",
+   "kind": "page"
+  },
+  {
+   "label": "退台花園與草坪",
+   "url": "https://www.fieldoperations.net/project/k11-musea",
+   "kind": "page"
+  },
+  {
+   "label": "8樓溫室與種植台",
+   "url": "https://www.laab.pro/en/work/nature-discovery-park/",
+   "kind": "page"
+  },
+  {
+   "label": "天台種植平面及航拍",
+   "url": "https://www.iflaapr.com/sites/default/files/content-files/2021%20LA%20%26%20Luminary%20Awards/IFLA%20LA%20Awards%202021%20e-publication_compressed.pdf#page=188",
+   "kind": "pdf"
+  },
+  {
+   "label": "海濱通道",
+   "url": "https://www.leighorange.com/project/visual-corridor-artwork-victoria-dockside/",
+   "kind": "page"
+  },
+  {
+   "label": "Art House 大堂設計",
+   "url": "https://www.oft.studio/projects/cozy-cottage-design-new-retail",
+   "kind": "page"
+  },
+  {
+   "label": "海濱金立方",
+   "url": "https://www.oma.com/projects/kube",
+   "kind": "page"
+  },
+  {
+   "label": "地圖輪廓",
+   "url": "https://www.openstreetmap.org/way/1044263638",
+   "kind": "map"
+  },
+  {
+   "label": "景觀設計方提交的平面、航拍與完工照片",
+   "url": "https://iflaapr.org/sites/default/files/content-files/2021%20LA%20%26%20Luminary%20Awards/IFLA%20LA%20Awards%202021%20e-publication_compressed.pdf#page=188",
+   "kind": "pdf"
+  },
+  {
+   "label": "香港旅發局波希米亞花園照片",
+   "url": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-k11-musea.html",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "KPF 外牆綠化說明",
+   "url": "https://www.kpf.com/project/k11-musea",
+   "kind": "page"
+  },
+  {
+   "label": "KPF / RLP 建築及立面相片",
+   "url": "https://www.archdaily.com/927244/k11-musea-hong-kong-kpf-plus-rlp",
+   "kind": "photo_or_gallery"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": []
+}

@@ -1,0 +1,47 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "樓層與天台平面",
+   "url": "https://webmedia.mplus.org.hk/documents/202611-mplus-map-en.pdf#page=7",
+   "kind": "pdf"
+  },
+  {
+   "label": "出入口與天台通道",
+   "url": "https://webmedia.westkowloon.hk/documents/mplus-access-guide-202610-en-tagged-20261023.pdf#page=12",
+   "kind": "pdf"
+  },
+  {
+   "label": "海景廊架",
+   "url": "https://webmedia.mplus.org.hk/documents/individual-venue-fact-sheet-combined-en_SNN8qmi.pdf#page=10",
+   "kind": "pdf"
+  },
+  {
+   "label": "博物館設計與陶瓦",
+   "url": "https://www.mplus.org.hk/en/the-building/design/",
+   "kind": "page"
+  },
+  {
+   "label": "建築師圖與照片",
+   "url": "https://www.herzogdemeuron.com/projects/415-m-plus/",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "建築尺寸",
+   "url": "https://www.mplus.org.hk/en/the-building/facts-stats/",
+   "kind": "page"
+  },
+  {
+   "label": "媒體幕牆系統",
+   "url": "https://iart.ch/en/work/mplus",
+   "kind": "page"
+  },
+  {
+   "label": "地圖輪廓",
+   "url": "https://www.openstreetmap.org/way/549702815",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": []
+}

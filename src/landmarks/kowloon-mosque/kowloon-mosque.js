@@ -7,12 +7,15 @@ window.buildKowloonMosque=detail=>{
   const kit=window.makeLandmarkParts("kowloon-mosque",detail),{T,hk,root,far,pi,mat,emit,box,slab,tree,body,base,roof,ground,done}=kit;
   const H=17.2,N=15,PITCH=1.98;
   const Y={floor:2.2,soffit:6.75,sill:8.48,lip:14.03,ledge:14.28,terrace:14.45,gap:15.50,pSill:14.86};
+  // Outer edge of the raised ground, from the north-east corner round the back to the south steps: x, z, height. From here
+  // the ground falls away as a planted bank to the level of the map.
+  const BANK=[[31.5,19.6,.6],[31.5,13,2.9],[31.5,7.2,5.1],[31.5,1.6,7.2],[31.5,-24.6,7.2],[-34,-24.6,7.2],[-34,.4,7.2],[-34,12.2,2.6],[-34,18.2,2.4],[-34,22.6,.15]];
   let night=null;
   if(far)distant();
   else{
-    const L={kit,H,N,PITCH,Y,pi,atlas:detail==="mapExterior"};
+    const L={kit,H,N,PITCH,Y,pi,BANK,atlas:detail==="mapExterior"};
     const mats=window.kowloonMosqueMaterials(L);
-    for(const part of["Building","Entrance","Street","Park","Planting"])window["kowloonMosque"+part]?.(L);
+    for(const part of["Building","Entrance","Street","Park","Planting","Median"])window["kowloonMosque"+part]?.(L);
     L.flush();night=on=>{mats.setNight(on);L.setNight?.(on);};L.after?.(root);
   }
   root.userData.setPreviewView=id=>{const on=id==="night";hk.strength.value=on?.14:1;night?.(on);};
@@ -43,8 +46,8 @@ window.buildKowloonMosque=detail=>{
     for(let k=0;k<4;k++){const r=k*pi/2,at=d=>[d*Math.sin(r),d*Math.cos(r)];const[x,z]=at(H-.33);box(roof,stone,x,14.88,z,26.65,1.24,.2,r);put(roof,T1,k,0,15.82,H-.33,26.65,.66);const[a,b]=at(9.9);box(roof,stone,a,19.62,b,20,.86,.2,r);put(roof,T2,k,0,20.38,9.9,20,.66);}
     box(roof,stone,0,16.6,0,20.4,4.4,20.4);frust(roof,soffit,10.3,10.95,18.55,18.95);box(roof,stone,0,19.08,0,22,.26,22);box(roof,felt,0,19.24,0,19.6,.1,19.6);
     const lathe=(p,n)=>new T.LatheGeometry(p.map(q=>new T.Vector2(...q)),n);
-    emit(roof,shell,lathe([[4.7,0],[4.75,1.9],[5.0,2.8],[5.08,3.6],[4.8,5.4],[4.0,7],[2.9,8.2],[1.6,9.3],[.6,10.05],[0,10.58]],24),0,19.3,0,1,1,1);
-    const mina=lathe([[.8,-.05],[.8,7.8],[.98,8.06],[1.3,8.65],[1.32,9],[.0,9.02]],12),cup=lathe([[.5,0],[.56,.25],[.49,.55],[.26,.78],[0,.9]],10);
+    emit(roof,shell,lathe([[4.86,0],[4.92,1.9],[5.2,2.7],[5.35,4],[5.05,6],[4.5,7.1],[3.69,8.1],[2.3,9.2],[1.05,9.9],[.2,10.28],[0,10.36]],24),0,19.3,0,1,1,1);
+    const mina=lathe([[.8,-.05],[.8,8.1],[.95,8.42],[1.34,8.65],[1.37,8.9],[.0,9.02]],12),cup=lathe([[.54,0],[.6,.32],[.52,.62],[.3,.84],[0,.92]],10);
     for(const x of[-1,1])for(const z of[-1,1]){const a=x*16.22,b=z*16.22;emit(roof,stone,mina,a,14.28,b,1,1,1);box(roof,grey,a,24,b,1.1,1.4,1.1);for(const i of[-1,1])for(const j of[-1,1])box(roof,stone,a+i*.56,24,b+j*.56,.2,1.4,.2);box(roof,stone,a,24.82,b,1.88,.22,1.88);emit(roof,stone,cup,a,24.98,b,1,1,1);
       // Curved ends of the parapet.
       for(const[y,h,w]of[[14.9,1.3,2.9],[15.75,.5,1.9],[16.25,.6,1.35],[16.85,.7,1.05]]){box(roof,stone,a-x*w/2,y,z*16.87,w,h,.2);box(roof,stone,x*16.87,y,b-z*w/2,.2,h,w);}}
@@ -54,18 +57,21 @@ window.buildKowloonMosque=detail=>{
     box(base,step,0,.75,20.4,13.6,1.5,4.2);box(ground,leaf,0,1.55,20.2,2.8,1.4,3.6);for(const[x,w]of[[-13.4,9.2],[13,9]])box(ground,leaf,x,.75,20.6,w,1.5,4.4);
     box(ground,steel,-12.5,1.3,23.3,14.2,1.6,.08);box(ground,steel,12.6,1.3,23.3,12.4,1.6,.08);box(ground,steel,.4,1.2,23.3,10.8,2.2,.06);
     for(const[x,l]of[[-25,8],[-8,10.9],[9.6,5.5],[24,13]])box(ground,green,x,2.72,27.6,l,.14,1.7);
-    for(let i=0;i<9;i++)box(ground,step,26,.4*(i+1),17.6-i*1.85,8,.8*(i+1),1.86);box(ground,lawn,-24.4,1,16.4,7.6,2,5.8);box(ground,brick,-24.4,.9,19.4,7.7,1.8,.2);
-    box(ground,grey,18.6,3.5,-1.5,1.0,7,32);box(ground,step,25.4,3.6,-9,12.6,7.2,16.6);slab(ground,lawn,[[-29,-26],[31,-26],[31,-17.2],[-29,-17.2]],0,7.2);
+    for(let i=0;i<9;i++)box(ground,step,26,.4*(i+1),17.6-i*1.85,8,.8*(i+1),1.86);box(ground,lawn,-24.4,1,16.4,7.6,2,5.8);box(ground,step,-31.4,1.2,15.4,5,2.4,6);for(let i=0;i<6;i++)box(ground,step,-31.4,1.2+i*.4,11.4-i*2,4.8,2.4+i*.8,2.02);box(ground,brick,-24.4,.9,19.4,7.7,1.8,.2);
+    box(ground,grey,18.6,3.5,-1.5,1.0,7,32);box(ground,step,25.4,3.6,-9,12.2,7.2,16.6);slab(ground,lawn,[[-34,-24.6],[31.5,-24.6],[31.5,-17.2],[-34,-17.2]],0,7.2);slab(ground,lawn,[[-34,-17.2],[-28.4,-17.2],[-28.4,.4],[-34,.4]],0,7.2);
+    {const out=(i,w)=>{const a=BANK[Math.max(0,i-1)],b=BANK[i],c=BANK[Math.min(BANK.length-1,i+1)],n=(p,q)=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1;return[-(q[1]-p[1])/l,(q[0]-p[0])/l];},u=i?n(a,b):n(b,c),v=i<BANK.length-1?n(b,c):u,k=w/Math.max(.5,1+u[0]*v[0]+u[1]*v[1]);return[b[0]+(u[0]+v[0])*k,0,b[1]+(u[1]+v[1])*k];},p=[];
+      for(let i=1;i<BANK.length;i++){const a=[BANK[i-1][0],BANK[i-1][2],BANK[i-1][1]],b=[BANK[i][0],BANK[i][2],BANK[i][1]],c=out(i,6.5),d=out(i-1,6.5);p.push(...a,...c,...b,...a,...d,...c);}
+      const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.computeVertexNormals();const x=mat(0x3d4d31,.95);x.side=T.DoubleSide;ground.add(new T.Mesh(g,x));}
     for(const[x,y,z,h]of[[11.8,.8,21.6,13.5],[-22,7,-20.5,13],[-13,7,-22,14],[-3,7,-22,15],[8,7,-22,14],[17.5,7,-21,13],[27,7,-20,12],[-24,2,14.5,8]])tree(ground,x,y,z,h);
   }
   return done({
     orbit:{target:[0,11.5,2],theta:.52,phi:1.10,span:50,frameWidth:64},
-    nathan:{target:[0,11.2,16.5],theta:-.10,phi:1.47,distance:44,fieldOfView:44},
+    nathan:{target:[0,11.0,15],theta:-.10,phi:1.19,distance:46,fieldOfView:44},
     entrance:{target:[0,4.7,17.2],theta:.10,phi:1.49,distance:17,fieldOfView:45},
     dome:{target:[0,20.5,1.5],theta:.56,phi:1.25,distance:30,fieldOfView:42},
     minaret:{target:[-15.6,19.2,15.4],theta:-.52,phi:1.40,distance:19.5,fieldOfView:42},
     park:{target:[17,8.5,4],theta:.80,phi:1.22,distance:37,fieldOfView:46},
     roofs:{target:[0,15,0],theta:.42,phi:.62,span:52,frameWidth:66},
-    night:{target:[0,9.5,14.5],theta:-.12,phi:1.46,distance:38,fieldOfView:46,lightScale:[.22,.28,.24],exposure:1.26,note:"入夜：石級燈帶、窗花後的燈光、大堂與門廊；亮度按 2019、2022 年照片估計"}
+    night:{target:[0,9.6,14.5],theta:-.12,phi:1.17,distance:41,fieldOfView:46,lightScale:[.22,.28,.24],exposure:1.26,note:"入夜：石級燈帶、窗花後的燈光、大堂與門廊；亮度按 2019、2022 年照片估計"}
   });
 };

@@ -39,7 +39,7 @@
     ["roofs", "天台露台俯瞰"],
     ["night", "彌敦道夜景"]
   ],
-  "props": ["street", "garden", "roadside", "tree", "bus"],
+  "props": ["street", "garden", "roadside", "tree"],
   "scenery": ["kowloon-mosque_ground"],
   "shadows": true,
   "closeUp": [46, 30, 78],

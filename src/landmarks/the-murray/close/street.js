@@ -19,13 +19,13 @@ window.buildTheMurrayStreet = C => {
     hk.shader(s, "murray-road-" + key, `
       vec2 w=vMapUv;float fw=max(length(fwidth(hkPos.xz))*.7,1e-4),near=1.-smoothstep(.004,.03,fw);
       float lum=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
-      vec3 c=mix(vec3(.088,.086,.083),vec3(.130,.127,.121),rV(w*vec2(.12,.35))*.6+rV(w*.9)*.4);
+      vec3 c=mix(vec3(.080,.077,.075),vec3(.104,.100,.096),rV(w*vec2(.12,.35))*.6+rV(w*.9)*.4);
       c*=1.+near*(.32*(rH(floor(w*140.))-.5)+.26*(rV(w*64.)-.5));
       float l=(w.y-${first.toFixed(2)})/${lane.toFixed(2)},t=abs(fract(l)-.5);c*=1.-.15*exp(-pow((t-.24)*9.,2.))+.05*exp(-pow(t*7.,2.));
       vec2 g=vec2(w.x/13.,l),i=floor(g),q=fract(g);float has=step(.70,rH(i+5.)),far=.15+.7*rH(i+7.);
       float cut=has*step(.1,q.x)*step(q.x,far+.1)*step(.12,q.y)*step(q.y,.80);c*=mix(1.,mix(.72,1.18,rH(i+9.)),cut);
       float crack=abs(rV(w*vec2(.6,.8)+rV(w*3.)*.35)-.5);c*=1.-.4*near*(1.-smoothstep(.002,.007+fw*.5,crack))*smoothstep(.45,.7,rV(w*.2+20.));
-      c*=1.-.22*smoothstep(.55,.9,rV(vec2(w.x*.3,w.y*2.4)+8.));
+      c*=1.-.10*smoothstep(.6,.95,rV(vec2(w.x*.3,w.y*2.4)+8.));
       float wh=0.,ye=0.;${marks}
       float worn=smoothstep(.60,.86,rV(w*7.)*.5+rV(w*29.)*.34+rV(w*2.1)*.3);
       c=mix(c,vec3(.50,.50,.475)*(.86+.2*rV(w*3.)),wh*(1.-.75*worn));c=mix(c,vec3(.52,.33,.045)*(.86+.2*rV(w*3.)),ye*(1.-.7*worn));
@@ -113,18 +113,25 @@ window.buildTheMurrayStreet = C => {
   // Steps up from the pavement to the deck, between the two walls.
   for (let i = 0; i < 5; i++) addBox(gGround, m.graniteDark, 2.02, H(2) + (3.85 - H(2)) * (i + 1) / 5 - .6, -23.6 + i * .34, 1.8, 1.2, .36);
   K.drape(gGround, m.pave, [[3, -29.75], [1.0, -29.75]], [[3, -23.6], [1.0, -23.6]], x => Math.max(H(x), 0) + .1, {across: 1});
+  K.drape(gGround, m.pave, [[1.0, -29.75], [-6.9, -29.75]], [[1.0, -23.3], [-6.9, -23.3]], x => H(x) + .1, {across: 1});
   // Service lane below the podium wall.
-  K.drape(gGround, m.asphaltPlain = road.asphalt({along: "x", tone: 1.05}), [[31, -29.6], [3.1, -29.6]], [[31, -23.3], [3.1, -23.3]], x => .012 + .02 * Math.max(0, 27 - x), {across: 2, step: 3});
+  K.drape(gGround, m.asphaltPlain = road.asphalt({along: "x", tone: 1.05}), [[31, -30], [3.1, -30]], [[31, -23.3], [3.1, -23.3]], x => .012 + .02 * Math.max(0, 27 - x), {across: 2, step: 3});
+
+  // Arrival bay cut into the deck at its south-west end.
+  K.field(gGround, m.asphaltPlain, [[-38.75, -12.1], [-25.5, -12.0], [-25.5, -7.4], [-38.75, -7.4]], 3.84);
 
   // ---- Lane beside Three Garden Road: granite setts with darker bands, white arrow, private.
-  K.field(gGround, m.lane, [[28.2, -23.4], [31, -23.4], [31, -32.3], [41.6, -32.3], [41.6, 47], [45.5, 57.8], [30.6, 55.1], [30.7, 40], [28.3, 38.9]], .012);
-  K.field(gGround, m.forecourt, [[-23.5, 11.9], [28.35, 11.9], [28.35, 34.9], [6, 34.9], [6, 26.9], [-23.5, 26.9]], .02);
+  K.field(gGround, m.lane, [[28.2, -23.4], [31, -23.4], [31, -32.3], [41.6, -32.3], [41.6, 45.2], [30.7, 48.2], [30.7, 40], [28.3, 38.9]], .012);
+  // Where the lane meets the street the granite gives way to worn, slightly pink asphalt.
+  K.field(gGround, m.apron = road.asphalt({along: "z", tone: 1.35, lane: 9}), [[30.6, 48.25], [41.6, 45.25], [44.6, 52.4], [45.4, 57.85], [28.6, 54.75], [29.0, 54.7], [30.5, 53]], .01);
+  K.field(gGround, m.forecourt, [[-23.5, 10.9], [28.35, 10.9], [28.35, 34.9], [6, 34.9], [6, 30.6], [-23.5, 30.6]], .02);
   // Pavement at the corner, 2.2 m wide, and the strip along Cotton Tree Drive.
   const corner = [[28.36, 38.9], [30.1, 39.5], [30.65, 40.6], [30.6, 53.0], [29.0, 54.75], [21.5, 52.9], [11.4, 50.5], [7.9, 49.1], [7.9, 47.9], [25.3, 52.1], [27.4, 52.0], [28.36, 50.2]];
   K.field(gGround, m.pave, corner, kerbTop);
   K.wall(gGround, m.kerb, corner.slice(0, 8).reverse(), (x, z) => H(x) - .05, kerbTop, .28, {ends: false});
+  K.field(gGround, m.kerb, [[27.6, 51], [31.4, 51], [31.4, 55.2], [27.6, 54.6]], .004); K.field(gGround, m.kerb, [[27, -29.4], [43, -29.4], [43, -32.7], [27, -32.7]], .006);
   // Weathered parapet and planting bed between the climbing road and the terraces.
-  const kerbSide = K.resample(cN.slice(2, 7), 16);
+  const kerbSide = K.resample([...cN.slice(2, 7), [18, 52], [24.5, 53.55]], 20);
   K.wall(gGround, m.kerb, kerbSide, (x, z) => H(x) - .05, (x, z) => H(x) + .78, .28);
   const bed = [[7.7, 48.8], [1.3, 46.2], [-12.8, 39.3], [-24, 31.5], [-35.8, 20.8], [-23.5, 31.1], [-10.8, 31.1], [-10.8, 37.1], [-2.9, 37.4], [-2.9, 42.3], [7.7, 42.4]];
   K.field(gGround, m.soil, bed, (x, z) => H(x) + .12);
@@ -136,8 +143,10 @@ window.buildTheMurrayStreet = C => {
     K.wall(gGround, m.kerb, [...outer].slice(0, 5).reverse(), fall, (x, z) => Math.max(fall(x, z), H(x)) + .7, .25); K.wall(gGround, m.kerb, inner.slice(0, 5), fall, (x, z) => Math.max(fall(x, z), H(x)) + .5, .25);
     K.field(gGround, m.lawn, [[-39, -7.4], [-39, 17.7], [-36, 20.6], [-45.4, 12], [-48.8, 8], [-49.8, 4.6], [-49.9, -.2], [-48, -4], [-44.4, -6.6]], x => H(x) + .1);
     K.field(gGround, m.lawn, [[-7.2, -28.2], [-33.1, -28.4], [-35.4, -22.6], [-39, -17.1], [-39, -12.2], [-45, -11.3], [-50.6, -7.9], [-54, -2.6], [-54.6, 4], [-56, 6], [-62, 0], [-62, -29.8], [-7.2, -29.8]], x => H(x) + .1);
-    for (const [x, z, h] of [[-42.6, 4.5, 6.2], [-43.8, 11.2, 5.4], [-41.4, -2.6, 5.0], [-44.5, -19.5, 7.2], [-41, -25.4, 6.4], [-52, -15, 7.6]]) plants.broadleaf(x, H(x) + .1, z, h, {kind: "airy", spread: h * .8, seed: x});
+    for (const [x, z, h] of [[-42.6, 4.5, 6.2], [-43.8, 11.2, 5.4], [-41.4, -2.6, 5.0], [-44.5, -19.5, 7.2], [-41, -25.4, 6.4], [-52, -15, 7.6]]) plants.broadleaf(x, H(x) + .1, z, h, {kind: "olive", spread: h * .85, base: .3, seed: x});
   }
+  // Pinkish refuge at the mouth of the lane, and plain paving towards Three Garden Road.
+  if (viewer) { K.field(gGround, fadePave(), [[41.7, -23], [50, -23], [50, 46], [41.7, 45.1]], .05); K.field(gGround, m.bricks, [[41.8, 45.2], [50, 47.3], [52, 58.6], [45.6, 57.7], [44.8, 52.3]], P); K.wall(gGround, m.kerb, [[45.7, 57.75], [44.85, 52.3], [41.8, 45.2]].reverse(), 0, P, .25); }
   // White arrow and edge lines in the lane.
   road.line([[34, 46.4], [34, 42.8]], {width: .14}); for (const s of [-1, 1]) road.line([[34 + s * .42, 45.3], [34, 46.6]], {width: .16});
   road.line([[36.7, 53.6], [36.5, 30]], {width: .10}); road.line([[31.2, 38.5], [31.2, 28.2]], {width: .10, dash: 1, gap: 1}); road.line([[36.9, 48], [36.8, 34]], {color: "yellow", width: .1, dash: 1.1, gap: 2.2});
@@ -176,8 +185,11 @@ window.buildTheMurrayStreet = C => {
   // Corner of Cotton Tree Drive: no entry and no pedestrians on one post, facing the junction.
   const ne = 1.05; post(30.35, 51.4, P, 2.75); disc("entry", 30.41, 2.62, 51.45, ne); disc("walk", 30.41, 1.96, 51.45, ne);
   for (const [x, z] of [[30.1, 43.1], [30.0, 42.1]]) { post(x, z, P, 3.0); disc("stop", x + .05, 2.82, z, PI / 2, .45); }
-  post(43.6, 52.6, P, 2.9); disc("entry", 43.66, 2.75, 52.7, ne); disc("right", 43.66, 2.08, 52.7, ne);
-  road.signal(44.6, 54.4, PI * .62, {y: .05, show: "green", pedestrian: false, pushButton: false});
+  if (viewer) {
+    post(45.9, 56.3, P, 2.9); disc("entry", 45.96, 2.66, 56.35, ne); post(45.4, 54.9, P, 2.4); disc("right", 45.46, 2.05, 54.95, ne);
+    road.signal(45.7, 55.6, PI * .62, {y: P, show: "green", pedestrian: false, pushButton: false});
+    post(43.6, 48.4, P, 2.3); plate("24 hrs", .5, 1.0, 43.64, 1.95, 48.45, ne, (c, W, h) => { c.fillStyle = "#e7e4db"; c.fillRect(0, 0, W, h); c.fillStyle = "#d99a1e"; c.fillRect(0, 0, W, h * .44); c.fillStyle = "#23418a"; c.beginPath(); c.arc(W / 2, h * .22, W * .3, 0, 7); c.fill(); c.strokeStyle = "#a8242a"; c.lineWidth = W * .07; c.stroke(); c.beginPath(); c.moveTo(W * .3, h * .12); c.lineTo(W * .7, h * .32); c.moveTo(W * .7, h * .12); c.lineTo(W * .3, h * .32); c.stroke(); c.fillStyle = "#1c1c1c"; c.textAlign = "center"; c.textBaseline = "middle"; c.font = `700 ${h * .15}px Arial,sans-serif`; c.fillText("24 hrs", W / 2, h * .58); c.font = `600 ${h * .2}px "PingFang HK","Noto Sans CJK TC",sans-serif`; c.fillText("全日", W / 2, h * .81); });
+  }
   // Garden Road: finger post and three blue plates.
   const y0 = H(27) + P; addCyl(gGround, m.frame, 27, y0 + 1.75, -31.9, .045, 3.5);
   const finger = (en, zh, y, col, side) => plate(en, 1.15, .21, 27 + side * .6, y0 + y, -31.86, PI, (c, W, h) => { c.fillStyle = col; c.fillRect(0, 0, W, h); c.fillStyle = "#efece4"; c.textBaseline = "middle"; c.textAlign = "center"; c.font = `600 ${h * .40}px "PingFang HK","Noto Sans CJK TC",Arial,sans-serif`; c.fillText(zh, W / 2, h * .29, W * .94); c.font = `600 ${h * .32}px Arial,sans-serif`; c.fillText(en, W / 2, h * .73, W * .94); }, {px: 96});
@@ -187,9 +199,7 @@ window.buildTheMurrayStreet = C => {
   for (const x of [28.65, 29.55]) post(x, -30.96, H(29) + .02, 2.75, .03);
   blue(["Private Road", "私家路"], 2.55, 1.05, .36); blue(["Open for public vehicular and", "pedestrian traffic for 24 hours", "全日開放車輛及行人使用"], 2.13, 1.35, .42); blue(["Vehicle impounding zone", "no waiting / parking", "鎖扣車輛區域 不准等候或停泊"], 1.68, 1.35, .42);
 
-  // Low planting at the edge of the lane and along the kerb planters.
-  for (let i = 0; i < 30; i++) plants.clump(42.1 + (i % 2) * .5, .1, 12 + i * 1.05, "grass", .7, {seed: i, tint: [.9, 1, .7]});
-  K.wall(gGround, m.kerb, [[41.65, 46.5], [41.65, -23]], 0, .32, .25); K.field(gGround, m.soil, [[41.65, -23], [43.4, -23], [43.4, 46.5], [41.65, 46.5]], .2);
+  K.wall(gGround, m.kerb, [[41.65, 45.1], [41.65, -23]], 0, .14, .25);
   plants.plant("street");
-  road.finish("roadside");
+  for (const o of road.finish("roadside")) if (o.material.metalness > .3) { o.material.metalness = .05; o.material.color.set(0x74726c); C.grey(o.material); }
 };

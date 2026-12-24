@@ -26,7 +26,7 @@ window.buildTheMurrayRoof = C => {
   for (const [x, z] of [[8.2, -.5], [12, -1.5], [15.6, .2], [8.6, -4.3], [12.4, -4.6], [16, -3.6], [-14.6, .4], [-14.8, -3.4]]) top(x, z, 4);
   const sofa = new T.CylinderGeometry(1.5, 1.4, .82, 28, 1, true, -.9, 1.8); pushInst(gRooftop, sofa, m.fabricBlue, 2.6, F + .5, 5.6, 1, 1, 1, 0, 0, 0); pushInst(gRooftop, sofa, m.fabricBlue, 2.6, F + .5, 5.5, .93, 1, .93, 0, 0, 0);
   const shade = new T.ConeGeometry(.17, .07, 14, 1, true);
-  for (const [x, z] of [[-10, 5.4], [1, 5.2], [8, 4.8], [13, -2]]) for (let i = 0; i < 7; i++) { const a = i * 2.4, d = .3 + .14 * i, y = SOFFIT - .45 - .1 * (i % 4); pushInst(gRooftop, shade, m.lampWarm, x + Math.cos(a) * d, y, z + Math.sin(a) * d); addCyl(gRooftop, m.frame, x + Math.cos(a) * d, (y + SOFFIT) / 2, z + Math.sin(a) * d, .007, SOFFIT - y, 0, 0, true); }
+  for (const [x, z] of [[-10, 5.4], [1, 5.2], [8, 4.8], [13, -2]]) for (let i = 0; i < 7; i++) { const a = i * 2.4, d = .3 + .14 * i, y = SOFFIT - .45 - .1 * (i % 4); pushInst(gRooftop, shade, m.lampWarm, x + Math.cos(a) * d, y, z + Math.sin(a) * d, 1, 1, 1); addCyl(gRooftop, m.frame, x + Math.cos(a) * d, (y + SOFFIT) / 2, z + Math.sin(a) * d, .007, SOFFIT - y, 0, 0, true); }
 
   // ---- Service strips behind the parapet, roofed with flat white panels (north-west and south-west).
   addBox(gRooftop, m.pavRoof, -.6, 92.0, -11.55, 44, .5, 4.9); addBox(gRooftop, m.pavRoof, -22.2, 92.0, 1.6, 4.7, .5, 21); K.wall(gRooftop, m.bronze, [[21.4, -9.08], [-19.82, -9.08], [-19.82, 12.1]].reverse(), 91.72, 92.28, .06, {proud: .03});

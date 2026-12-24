@@ -40,11 +40,11 @@ window.buildTheMurrayPodium = C => {
   K.wall(gPodium, m.wallPlain, [[1.1, -16.5], [1.1, -23.2]], 0, B2, .3);
 
   // ---- Deck: granite with darker bands, cut open over the court.
-  const court = K.round([[-23.6, 15.35], [-23.6, 26.6], [26.1, 26.6], [26.1, 15.35]], [0, 7.6, 7.2, 0], {seg: 12});
+  const court = K.round([[-23.6, 15.35], [-23.6, 26.6], [20, 26.6], [20, 15.35]], [0, 7.6, 5.6, 0], {seg: 12});
   const deck = [...K.round([[7.7, 47.6], [28.0, 52.4], [28.6, -23.1], [2.95, -23.1]], [0, 2.9, 2.2, 0], {seg: 10}), [2.95, -16.6], [1.1, -16.6], [1.1, -23], [-6.8, -23.1],
     [-6.8, -27.8], [-32.8, -27.9], [-35, -22.3], [-38.5, -17], [-38.5, -12], [-25.6, -11.9], [-25.6, -7.5], [-38.6, -7.5], [-38.6, 17.4], [-35.6, 19.7], [-23.3, 30.7], [-10.5, 30.7], [-10.5, 36.8], [-2.6, 37.1], [-2.6, 42], [7.7, 42.1]];
   // Inside the arcade the court runs on to the lobby front; the tower's core needs no floor.
-  const hole = [...court, [23.1, 15.35], [23.1, 12.3], [20.4, 12.3], [20.4, 11.9], [-22.6, 11.9], [-22.6, 15.35]];
+  const hole = [...court, [20, 11.2], [-22.6, 11.2], [-22.6, 15.35]];
   K.field(gPodium, m.deck, deck, DECK, {holes: [hole]});
   K.field(gPodium, m.soffit, deck, 3.02, {holes: [hole], down: true});
   // Parapet round the opening, the same band, seen from below as well as from the deck.
@@ -69,12 +69,12 @@ window.buildTheMurrayPodium = C => {
   // Columns that carry the edge of the deck over the driveway.
   for (const [x, z, r] of [[23.4, 28.4, .56], [13.6, 30.2, .46], [25.9, 20.2, .46]]) { addCyl(gPodium, m.wallPlain, x, 1.55, z, r, 3.1); hk.contact(gPodium, x, .02, z, r * 4.4, r * 4.4, .5); }
   // Back wall of the space under the garden, with a dark service door and a planter in front.
-  K.wall(gPodium, m.wallPlain, [[28.35, 34.9], [6.0, 34.9], [6.0, 26.9], [-23.5, 26.9], [-23.5, 11.9]], 0, 3.02, 0);
+  K.wall(gPodium, m.wallPlain, [[28.35, 34.9], [6.0, 34.9], [6.0, 30.6], [-23.5, 30.6], [-23.5, 11.0]], 0, 3.02, 0);
   addBox(gPodium, m.frame, 11.5, 1.2, 34.86, 2.4, 2.4, .08); addBox(gPodium, m.graniteDark, 19.5, .45, 33.9, 9, .9, 1.1);
 
   // ---- The tree stands on a lawn in a long dark-granite planter with round ends.
   const oval = (cx, cz, l, w, n = 14) => { const o = []; for (const s of [1, -1]) for (let i = 0; i <= n; i++) { const a = -PI / 2 + PI * i / n; o.push([cx + s * (l / 2 - w / 2 + Math.cos(a) * w / 2), cz + s * Math.sin(a) * w / 2]); } return o; };
-  const bed = oval(12.9, 22.9, 13.4, 5.4), lawn = oval(12.9, 22.9, 12.8, 4.8);
+  const bed = oval(12.2, 22.6, 12.4, 5.2), lawn = oval(12.2, 22.6, 11.8, 4.6);
   K.prism(gPodium, m.graniteDark, bed, 0, .98, {top: m.graniteDark});
   K.field(gPlant, m.lawn, lawn, .995);
 
@@ -98,7 +98,8 @@ window.buildTheMurrayPodium = C => {
   for (const x of [17.7, 22.5, 27.4]) addBox(gPodium, m.bronzeDark, x, 5.1, 31.9, .12, 2.6, .12);
   glazed([[R - .2, P0 + .2], [17.5, P0 + .2]]);
   // Back of the rooms: panelled wall, bar, warm lamps.
-  K.wall(gPodium, m.timber, [[27.3, 39.6], [-2.4, 39.6]], DECK, TOP - .5, .1);
+  K.wall(gPodium, m.timberWall, [[27.3, 39.6], [-2.4, 39.6]], DECK, TOP - .5, .1);
+  addBox(gPodium, m.shelfWarm, 11, 5.35, 39.5, 6.6, .9, .06); for (let i = 0; i < 24; i++) addBox(gPodium, i % 3 ? m.bronzeDark : m.fabricBlue, 7.9 + i * .27, 5.06 + (i % 2) * .42, 39.4, .07, .24 + (i % 4) * .04, .07);
   K.field(gPodium, m.lobbyFloor, [[L, 39.6], [L, 31.6], [4, 31.6], [4, P0], [R, P0], [R, 39.6]], DECK + .02);
   addBox(gPodium, m.lobbyDark, 11, DECK + .55, 38.4, 7.4, 1.1, .7); addBox(gPodium, m.lobbyMarble, 11, DECK + 1.12, 38.4, 7.6, .06, .85);
   for (let i = 0; i < 9; i++) addBox(gPodium, m.lampWarm, -1.4 + i * 3.4, 5.9, 39.45, .12, .34, .12);
@@ -114,16 +115,19 @@ window.buildTheMurrayPodium = C => {
   // ---- South terrace: four square parasols, rattan armchairs and low tables.
   const seat = (x, z, a, s = 1) => {
     const c = Math.cos(a), sn = Math.sin(a), p = (dx, dz) => [x + dx * c + dz * sn, z - dx * sn + dz * c];
-    addBox(gPodium, m.rattan, x, DECK + .22, z, .62 * s, .30, .60, a); addBox(gPodium, m.linen, x, DECK + .41, z, .54 * s, .10, .52, a);
-    const [qx, qz] = p(0, -.29); addBox(gPodium, m.rattan, qx, DECK + .56, qz, .62 * s, .50, .07, a);
-    for (const k of [-1, 1]) { const [ax, az] = p(k * .29 * s, 0); addBox(gPodium, m.rattan, ax, DECK + .47, az, .06, .24, .56, a); }
+    addBox(gPodium, m.rattan, x, DECK + .33, z, .60 * s, .05, .58, a); addBox(gPodium, m.linen, x, DECK + .42, z, .54 * s, .13, .52, a);
+    const [qx, qz] = p(0, -.27), [cx, cz] = p(0, -.20); addBox(gPodium, m.rattan, qx, DECK + .58, qz, .60 * s, .50, .03, a, -.12); addBox(gPodium, m.linen, cx, DECK + .64, cz, .52 * s, .36, .11, a, -.14);
+    for (const k of [-1, 1]) {
+      const [ax, az] = p(k * .29 * s, .02); addBox(gPodium, m.rattan, ax, DECK + .60, az, .05, .035, .54, a);
+      for (const j of [-1, 1]) { const [lx, lz] = p(k * .28 * s, j * .26); addBox(gPodium, m.rattan, lx, DECK + .30, lz, .03, .60, .03, a); }
+    }
   };
   C.seat = seat;
   const table = (x, z, r = .36, h = .62) => { addCyl(gPodium, m.graniteDark, x, DECK + h, z, r, .03); addCyl(gPodium, m.frame, x, DECK + h / 2, z, .03, h); addCyl(gPodium, m.frame, x, DECK + .02, z, r * .7, .03); };
   C.table = table;
   const canopy = new T.ConeGeometry(1, 1, 4, 1, true).rotateY(PI / 4);
   for (const [x, z] of [[11.2, 45.2], [15.6, 45.9], [20, 46.6], [24.2, 47.2]]) {
-    C.pushInst(gPodium, canopy, m.linen, x, DECK + 2.95, z, 2.75, .55, 2.75); addBox(gPodium, m.linen, x, DECK + 2.60, z, 3.9, .18, .02); addBox(gPodium, m.linen, x, DECK + 2.60, z, .02, .18, 3.9);
+    C.pushInst(gPodium, canopy, m.linen, x, DECK + 2.95, z, 2.75, .55, 2.75);
     for (const [dx, dz, ry] of [[0, 1.945, 0], [0, -1.945, 0], [1.945, 0, PI / 2], [-1.945, 0, PI / 2]]) addBox(gPodium, m.linen, x + dx, DECK + 2.60, z + dz, 3.9, .18, .015, ry);
     addCyl(gPodium, m.frame, x, DECK + 1.6, z, .035, 3.2); addBox(gPodium, m.graniteDark, x, DECK + .06, z, .8, .12, .8);
     table(x + 1.1, z + .2); for (const a of [0, PI / 2, PI, -PI / 2]) seat(x + 1.1 + Math.sin(a) * -.95, z + .2 - Math.cos(a) * .95, a);
@@ -133,7 +137,7 @@ window.buildTheMurrayPodium = C => {
 
   // ---- Hedges. Clipped faces are clothed with leaves; a dark core stops the light.
   const r = window.HK_PROPS.lib.rng("murray-hedge"), V = (...a) => new T.Vector3(...a);
-  const hedge = (path, y0, y1, w, {density = 34, fresh = .16, tone = .82, rough = .1} = {}) => {
+  const hedge = (path, y0, y1, w, {density = 46, fresh = .16, tone = 1.6, rough = .1} = {}) => {
     K.wall(gPlant, m.hedgeCore, path, y0, typeof y1 === "function" ? (x, z) => y1(x, z) - .1 : y1 - .1, w - .2, {proud: -.1});
     const top = typeof y1 === "function" ? y1 : () => y1, low = typeof y0 === "function" ? y0 : () => y0;
     for (let i = 0; i + 1 < path.length; i++) {
@@ -151,12 +155,14 @@ window.buildTheMurrayPodium = C => {
     }
   };
   C.hedge = hedge;
-  hedge([[23.2, -22.7], [2.5, -22.7]], DECK, x => 7.35 - (23.2 - x) * .032, 1.15);
+  hedge([[23.2, -22.7], [2.5, -22.7]], DECK, x => 7.0 - (23.2 - x) * .022, 1.15);
   hedge([[-3.4, -22.5], [-6.0, -22.5]], DECK, 6.9, 1.1); hedge([[-7.9, -27.2], [-32, -27.4]], DECK, x => Math.max(6.9, H(x) + 1.5), 1.1, {density: 26});
   hedge(K.round([[8.6, 46.9], [27.4, 51.35], [27.5, 42.3]], [0, 2.4, 0], {seg: 5}), DECK, 6.72, 1.0, {fresh: .22, rough: .2});
   // Planting between the terraces and the road: a tall clipped bank.
-  hedge([[-23.0, 32.0], [-11.6, 38.3], [-3.6, 41.9], [6.6, 46.0]], x => H(x), x => Math.max(5.3, H(x) + 1.7), 1.6, {density: 22, tone: .72, rough: .3});
+  hedge([[-23.0, 32.0], [-11.6, 38.3], [-3.6, 41.9], [6.6, 46.0]], x => H(x), x => Math.max(5.3, H(x) + 1.7), 1.6, {density: 22, tone: 1.45, rough: .3});
   plants.plant("hedges");
+  // The shared leaves are a deeper green than these; greyer and a little browner here.
+  { const o = gPlant.children.find(q => q.name === "garden_hedges_leaves"), a = o.material, b = a.clone(); b.onBeforeCompile = a.onBeforeCompile; b.customProgramCacheKey = a.customProgramCacheKey; b.color.setRGB(2.1, 1.02, 1.5); o.material = b; }
 
   // ---- Name: dark letters on the lane side, gold ones on Garden Road.
   const name = (color, w, x, y, z, ry) => {
@@ -168,7 +174,7 @@ window.buildTheMurrayPodium = C => {
     const o = new T.Mesh(new T.PlaneGeometry(w, w / 8), new T.MeshStandardMaterial({map, transparent: true, roughness: .45, metalness: .35, polygonOffset: true, polygonOffsetFactor: -2}));
     o.position.set(x, y, z); o.rotation.y = ry; gSignage.add(o);
   };
-  name("#453c33", 2.25, 28.42, 3.80, 45.25, PI / 2); name("#a07f45", 2.35, 22.3, 3.82, -23.43, PI);
+  name("#453c33", 2.25, 28.42, 3.80, 45.25, PI / 2); name("#b08c4c", 2.35, 22.3, 3.82, -23.43, PI);
 
   // ---- Under the rounded corner by Garden Road: a recessed timber wall and white planter boxes.
   K.wall(gPodium, m.timber, [[28.2, -8], [23.4, -19.2], [22.6, -23]], 0, 3.02, 0);

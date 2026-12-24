@@ -17,22 +17,21 @@ window.buildTheMurrayTree = C => {
     const stroke = (pts, width, col) => { c.strokeStyle = normals ? "rgb(128,128,255)" : `rgb(${col})`; c.lineWidth = width; c.lineCap = "round"; c.beginPath(); c.moveTo(...pts[0]); for (let i = 1; i < pts.length; i++) c.lineTo(...pts[i]); c.stroke(); };
     for (const cell of [0, 1]) {
       const x0 = cell * S; stroke([[x0 + S / 2, S], [x0 + S / 2 + 8, 0]], 9, [84, 58, 52]);
-      const flowers = Array.from({length: cell ? 150 : 210}, () => { const y = 26 + q() * (S - 52), side = (q() + q() + q() - 1.5) / 1.5; return [x0 + S / 2 + side * S * (.38 + .05 * Math.sin(y * .06)), y, q()]; }).sort((a, b) => a[2] - b[2]);
+      const flowers = Array.from({length: cell ? 230 : 320}, () => { const y = 26 + q() * (S - 52), side = (q() + q() + q() - 1.5) / 1.5; return [x0 + S / 2 + side * S * (.38 + .05 * Math.sin(y * .06)), y, q()]; }).sort((a, b) => a[2] - b[2]);
       for (const [x, y, d] of flowers) {
-        const k = .66 + .38 * d, size = 17 + 8 * q(), turn = q() * TAU, pink = q(), col = [246, mix(205, 232, pink), mix(204, 222, pink)];
+        const k = .66 + .38 * d, size = 17 + 8 * q(), turn = q() * TAU, pink = q(), col = [244, mix(196, 224, pink), mix(194, 212, pink)];
         for (let i = 0; i < 5; i++) petal(x, y, turn + i * TAU / 5, size, size * .72, col, k * (.92 + .12 * q()));
         petal(x - 3, y, 0, 7, 7, [214, 168, 92], .95); if (q() < .5) petal(x + (q() - .5) * 40, y + (q() - .5) * 40, q() * TAU, 11, 9, [206, 116, 128], k);
       }
     }
-    for (const cell of [2, 3]) {
-      const x0 = cell * S, fronds = cell === 2 ? 6 : 8;
-      for (let k = 0; k < fronds; k++) {
-        const a = -Math.PI / 2 + (k - (fronds - 1) / 2) * (cell === 2 ? .42 : .34) + (q() - .5) * .16, len = S * (.60 + .30 * q()), x = x0 + S / 2, y = S - 10, bend = (k - (fronds - 1) / 2) * .06;
-        const p = u => [x + Math.cos(a + bend * u) * len * u * .92, y + Math.sin(a + bend * u) * len * u]; stroke([p(0), p(.3), p(.6), p(1)], 3, [120, 128, 62]);
-        const tone = .68 + .34 * q();
-        for (let i = 2; i <= 13; i++) for (const s of [-1, 1]) { const u = i / 13, o = p(u), b = a + bend * u + s * (1.12 - .4 * u); petal(o[0], o[1], b, 46 * Math.sin(Math.PI * (.2 + .62 * u)) + 12, 17, [74 + 24 * q(), 106 + 22 * q(), 46], tone * (s < 0 ? 1.08 : .88) * (.9 + .2 * q())); }
-      }
-    }
+    // A hanging twig with pinnate leaves on either side, and a single pair of longer leaves.
+    const frond = (x, y, a, len, sag, col, k) => {
+      const p = u => [x + Math.cos(a) * len * u, y + Math.sin(a) * len * u + sag * u * u]; stroke([p(0), p(.3), p(.6), p(1)], 2.5, [120, 128, 62]);
+      for (let i = 1; i <= 17; i++) for (const s of [-1, 1]) { const u = i / 17, o = p(u), b = Math.atan2(Math.sin(a) * len + 2 * sag * u, Math.cos(a) * len) + s * (1.22 - .35 * u); petal(o[0], o[1], b, 27 * Math.sin(Math.PI * (.2 + .66 * u)) + 7, 8.5, col.map(v => v + 16 * (q() - .5)), k * (s < 0 ? 1.08 : .86) * (.9 + .2 * q())); }
+    };
+    { const x0 = 2 * S + S / 2; stroke([[x0, S], [x0 + 10, S * .5], [x0 - 4, S * .12]], 5, [92, 84, 52]);
+      for (let k = 0; k < 9; k++) { const t = k / 8, s = k % 2 ? 1 : -1; frond(x0 + 6 * Math.sin(t * 5), S * (.90 - .76 * t), -Math.PI / 2 + s * (1.18 - .55 * t) + (q() - .5) * .2, S * (.42 - .08 * t), 46, k > 6 ? [122, 152, 62] : [78, 104, 52], .72 + .30 * t); } }
+    { const x0 = 3 * S + S / 2; for (let k = 0; k < 5; k++) frond(x0, S - 8, -Math.PI / 2 + (k - 2) * .46, S * (.78 - .05 * Math.abs(k - 2)), 30 * Math.abs(k - 2), k % 2 ? [80, 106, 52] : [98, 126, 56], .74 + .06 * k); }
   };
   const map = painted("murray-cassia-colour", S * 4, S, draw(false), {repeat: false}), normalMap = painted("murray-cassia-normal", S * 4, S, draw(true), {srgb: false, repeat: false});
   const mat = foliage(new T.MeshStandardMaterial({map, normalMap, normalScale: new T.Vector2(.5, .5), alphaTest: .5, side: T.DoubleSide, roughness: .8, metalness: 0, vertexColors: true}), S * 4, S);
@@ -59,33 +58,38 @@ window.buildTheMurrayTree = C => {
   const boughs = [], twigs = [];
   const dirs = [[-1, .05, .30], [-.86, .34, .16], [-.45, .72, .55], [.05, .95, .62], [.58, .62, .72], [.98, .18, .36], [.92, -.22, .40], [.35, -.42, .80], [-.40, -.40, .74]];
   dirs.forEach(([x, z, up], i) => {
-    const end = V(8.4 + x * 9.4, 10.6 + up * 6.6 + r() * .6, 23.6 + z * 6.2), start = trunk[i < 2 ? 14 : i > 6 ? 15 : 16], mid = start.clone().lerp(end, .42).add(V((r() - .5) * 1.5, 1.5 + r() * 1.1, (r() - .5) * 1.4)), p = crooked(start, mid, end, 14, 1.5);
+    const end = V(8.4 + x * 9.6, 10.4 + up * 8.0 + r() * .6, 23.6 + z * 6.2), start = trunk[i < 2 ? 14 : i > 6 ? 15 : 16], mid = start.clone().lerp(end, .42).add(V((r() - .5) * 1.5, 1.5 + r() * 1.1, (r() - .5) * 1.4)), p = crooked(start, mid, end, 14, 1.5);
     limb(p, i % 3 ? .20 : .25, .075, 11); boughs.push(p);
   });
   const outward = p => V((p.x - 8.2) / 14, .12, (p.z - 23.6) / 8).normalize();
-  for (const b of boughs) for (let j = 0; j < 8; j++) {
-    const start = b[Math.round(mix(4, 14, j / 7))], out = outward(start), a = (r() - .5) * 2.4, d = V(out.x * Math.cos(a) - out.z * Math.sin(a), .15 + .75 * r(), out.x * Math.sin(a) + out.z * Math.cos(a)).normalize(), len = 2.6 + 2.6 * r();
+  for (const b of boughs) for (let j = 0; j < 9; j++) {
+    const start = b[Math.round(mix(4, 14, j / 8))], out = outward(start), a = (r() - .5) * 2.4, d = V(out.x * Math.cos(a) - out.z * Math.sin(a), .15 + .75 * r(), out.x * Math.sin(a) + out.z * Math.cos(a)).normalize(), len = 2.6 + 2.6 * r();
     let end = start.clone().addScaledVector(d, len); for (let k = 0; k < 8 && inside(end) > .93; k++) end.lerp(start, .15);
     if (end.z < 16.6) end.z = 16.6 + r();
     const p = crooked(start, start.clone().lerp(end, .5).add(V(0, .7, 0)), end, 9, .8); limb(p, .072, .028, 7);
     for (let k = 0; k < 6; k++) {
       const s = p[Math.round(mix(2, 9, k / 5))], o2 = outward(s), a2 = (r() - .5) * 3.0, d2 = V(o2.x * Math.cos(a2) - o2.z * Math.sin(a2), .35 * r(), o2.x * Math.sin(a2) + o2.z * Math.cos(a2)).normalize(), l2 = 1.5 + 1.9 * r();
-      const e = s.clone().addScaledVector(d2, l2).add(V(0, -.25 - .9 * r() - .5 * clamp(inside(s)), 0)); if (e.z < 16.1) e.z = 16.1; if (e.y < 5.9) e.y = 5.9 + r();
+      const e = s.clone().addScaledVector(d2, l2).add(V(0, -.3 - 1.3 * r() - 1.1 * clamp(inside(s)) * clamp((14 - s.y) / 5, .15, 1.4), 0)); if (e.z < 16.1) e.z = 16.1; if (e.y < 5.9) e.y = 5.9 + r();
       const t = crooked(s, s.clone().lerp(e, .55).add(V(0, .55, 0)), e, 7, .35); limb(t, .026, .009, 5); twigs.push(t);
     }
+  }
+  // Long shoots that hang from the rim, the ropes of flowers in the photograph of April 2021.
+  for (const t of twigs.slice()) if (r() < .20 && inside(t.at(-1)) > .62) {
+    const s = t[6], e = s.clone().add(V((r() - .5) * 1.1, -1.1 - 1.5 * r(), (r() - .5) * 1.1)); if (e.y < 5.6) continue;
+    const o = outward(s), h = crooked(s, s.clone().addScaledVector(o, .7).add(V(0, -.1, 0)), e, 9, .4); limb(h, .02, .008, 4); twigs.push(h);
   }
   // ---- Flowers clothe about two thirds of the outer twigs, more on the sunny side towards the road.
   const at = (p, t) => { const i = Math.min(p.length - 2, Math.floor(t * (p.length - 1))), f = t * (p.length - 1) - i; return [p[i].clone().lerp(p[i + 1], f), p[i + 1].clone().sub(p[i]).normalize()]; };
   const shadeAt = p => clamp(.52 + .055 * (p.y - 7) + .22 * (inside(p) - .6), .50, 1.0);
   for (const t of twigs) {
-    const tip = t.at(-1), len = t.reduce((s, p, i) => i ? s + p.distanceTo(t[i - 1]) : 0, 0), sunny = .80 + .02 * (tip.z - 23) + .035 * (tip.y - 11) + .25 * (inside(tip) - .7);
+    const tip = t.at(-1), len = t.reduce((s, p, i) => i ? s + p.distanceTo(t[i - 1]) : 0, 0), sunny = .88 + .02 * (tip.z - 23) + .035 * (tip.y - 11) + .25 * (inside(tip) - .7);
     const bloom = r() < clamp(sunny, .30, .94);
-    if (bloom) { const n = Math.round(len / .125), a0 = .10 + .25 * r(); for (let i = 0; i < n; i++) {
+    if (bloom) { const n = Math.round(len / .105), a0 = .02 + .2 * r(); for (let i = 0; i < n; i++) {
       const u = mix(a0, 1, i / n), [p, g] = at(t, u), face = V(r() - .5, r() - .5, r() - .5).cross(g).normalize(), k = shadeAt(p) * (.86 + .26 * r()), w = (.36 + .20 * r()) * (u > .9 ? .8 : 1), pale = r();
-      card(p.add(V((r() - .5) * .10, (r() - .5) * .10, (r() - .5) * .10)), g, face, w, .40 + .16 * r(), r() < .6 ? 0 : 1, [k * 1.02, k * mix(.90, .97, pale), k * mix(.90, .96, pale)]);
+      card(p.add(V((r() - .5) * .10, (r() - .5) * .10, (r() - .5) * .10)), g, face, w, .40 + .16 * r(), r() < .6 ? 0 : 1, [k * 1.04, k * mix(.88, .97, pale), k * mix(.87, .95, pale)]);
     } }
-    const sprays = bloom ? 3 : 7; for (let i = 0; i < sprays; i++) {
-      const u = bloom ? .82 + .18 * r() : .25 + .75 * Math.sqrt(r()), [p, g] = at(t, u), hang = g.clone().multiplyScalar(.5).add(V((r() - .5) * 1.5, -.55 + .9 * r(), (r() - .5) * 1.5)).normalize(), face = V(r() - .5, .5 + r(), r() - .5).cross(hang).cross(hang).normalize(), s = .52 + .42 * r(), k = shadeAt(p) * (.72 + .45 * r()), fresh = u > .8 ? 1.12 : .86;
+    const sprays = bloom ? 7 : 26; for (let i = 0; i < sprays; i++) {
+      const u = bloom ? .82 + .18 * r() : .25 + .75 * Math.sqrt(r()), [p, g] = at(t, u), hang = g.clone().multiplyScalar(.5).add(V((r() - .5) * 1.5, -.55 + .9 * r(), (r() - .5) * 1.5)).normalize(), face = V(r() - .5, .5 + r(), r() - .5).cross(hang).cross(hang).normalize(), s = .38 + .30 * r(), k = shadeAt(p) * (.72 + .45 * r()), fresh = u > .8 ? 1.12 : .86;
       card(p.clone().addScaledVector(hang, s * .42), hang, face, s * .95, s, r() < .5 ? 2 : 3, [k * .92 * fresh, k * fresh, k * (fresh > 1 ? .80 : .96)]);
     }
   }

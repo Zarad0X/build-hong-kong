@@ -157,9 +157,13 @@ window.HK_PROPS=window.HK_PROPS||{};
     const schemes=[["#f4efe6","#c8102e","#1d2b4f"],["#0e3b5c","#f6c445","#ffffff"],["#e9f3ee","#1f7a4d","#23312a"],["#2a1f3d","#ff7aa8","#f5f0ff"],["#fff6df","#e0701f","#3a2a1a"]];
     const [bg,hi,ink]=schemes[(variant-1)%schemes.length];
     const words=["全新登場","城市生活","健康每一天","輕鬆出行","優惠進行中","香港好去處"];
-    const x0=lay.door2[0]-.1,x1=h.strip==="near"?lay.door1[1]-.25:lay.cab[1]-.3;
+    // Between the doors on the nearside; behind the little stair window on the offside.
+    const near=h.strip==="near",x0=near?lay.door2[0]-.1:-lay.L/2+1.1,x1=near?lay.door1[1]-.25:lay.stairs[1]+.25;
     const c=h.c,X0=h.U(h.sideU(x0)),X1=h.U(h.sideU(x1)),Y0=h.Y(2.86),Y1=h.Y(2.32),W=X1-X0,H=Y1-Y0;
     c.save();c.beginPath();c.rect(X0,Y0,W,H);c.clip();
+    // The texture runs from tail to nose on both sides, so on the nearside (nose to the
+    // left) it is seen in reverse: draw the poster turned over there, or its words mirror.
+    if(near){c.translate(X0+X1,0);c.scale(-1,1);}
     c.fillStyle=bg;c.fillRect(X0,Y0,W,H);
     const left=r()<.5,px=left?X0:X1-W*.38;
     const g=c.createRadialGradient(px+W*.19,Y0+H*.45,H*.1,px+W*.19,Y0+H*.5,W*.25);

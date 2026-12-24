@@ -1,0 +1,76 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "建築師及層數",
+   "url": "https://web.p-t-group.com/en/project-detail.php?projects_id=2",
+   "kind": "page"
+  },
+  {
+   "label": "M+ 圖則目錄",
+   "url": "https://www.mplus.org.hk/en/collection/archives/drawings-exchange-square-19831988-hong-kong-ca12-2/",
+   "kind": "page"
+  },
+  {
+   "label": "富臨閣",
+   "url": "https://www.aedas.com/en/project/the-forum/",
+   "kind": "page"
+  },
+  {
+   "label": "中環行人網絡",
+   "url": "https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118",
+   "kind": "pdf"
+  },
+  {
+   "label": "塔樓及平台照片",
+   "url": "https://en.wikipedia.org/wiki/Exchange_Square_(Hong_Kong)",
+   "kind": "page"
+  },
+  {
+   "label": "主平台",
+   "url": "https://www.openstreetmap.org/way/26434739",
+   "kind": "map"
+  },
+  {
+   "label": "一座",
+   "url": "https://www.openstreetmap.org/way/32530560",
+   "kind": "map"
+  },
+  {
+   "label": "二座",
+   "url": "https://www.openstreetmap.org/way/148554953",
+   "kind": "map"
+  },
+  {
+   "label": "三座",
+   "url": "https://www.openstreetmap.org/way/148554950",
+   "kind": "map"
+  },
+  {
+   "label": "富臨閣平面",
+   "url": "https://www.openstreetmap.org/way/32530568",
+   "kind": "map"
+  },
+  {
+   "label": "康樂廣場天橋",
+   "url": "https://www.openstreetmap.org/way/107302753",
+   "kind": "map"
+  },
+  {
+   "label": "行人天橋走線",
+   "url": "https://www.openstreetmap.org/way/1356576713",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": [
+  "https://www.openstreetmap.org/#map=17/22.28215/114.1595",
+  "https://www.openstreetmap.org/way/295407418",
+  "https://www.openstreetmap.org/way/148784038",
+  "https://www.openstreetmap.org/way/295407290",
+  "https://www.openstreetmap.org/way/46870356",
+  "https://commons.wikimedia.org/wiki/File:HK_Central_Exchange_Square_Two_2.JPG",
+  "https://commons.wikimedia.org/wiki/File:Three_Exchange_Square.JPG",
+  "https://commons.wikimedia.org/wiki/File:The_Forum_at_Exchange_Square_201501.jpg"
+ ]
+}

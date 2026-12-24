@@ -216,10 +216,10 @@ window.buildTheMurray = function buildTheMurray(detail) {
       mobile: {target: [8.0, 10.5, -15.5], theta: 2.58, phi: 1.42, distance: 58, fieldOfView: 48}
     },
     night: {
-      target: [0, 46, 2], theta: -0.56, phi: 1.16, distance: 162, fieldOfView: 40,
-      lightScale: [0.22, 0.24, 0.34],
+      target: [0, 45, 2], theta: -0.56, phi: 1.24, distance: 158, fieldOfView: 40,
+      lightScale: [0.20, 0.22, 0.32],
       exposure: 1.14,
-      note: "夜幕低垂 · 四十五度暖光客房、22 道巨型白色拱廊上照、節果決明夜韻與天台 Popinjays 玻璃冠",
+      note: "夜幕低垂 · 斜窗客房透出暖光，拱廊天花上照，天台 Popinjays 亮起",
       mobile: {target: [0, 45, 2], theta: -0.56, phi: 1.16, distance: 154, fieldOfView: 42}
     }
   };

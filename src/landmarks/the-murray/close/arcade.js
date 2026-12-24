@@ -77,7 +77,13 @@ window.buildTheMurrayArcade = C => {
   addBox(gArches, m.lobbyMarble, -6.4, .62, 4.2, 5.2, 1.15, .9); addBox(gArches, m.lobbyDark, -6.4, 1.22, 4.2, 5.4, .06, 1.05);
   for (let i = 0; i < 8; i++) { addBox(gArches, m.lampWarm, -18.5 + i * 5.2, 2.2, 1.3, .16, 1.0, .08); addCyl(gArches, m.lampWarm, -17 + i * 4.9, 3.36, 8.4, .11, .02); }
   for (let i = 0; i < 6; i++) addBox(gArches, m.lampWarm, -9 + i * 5.4, 6.4, 6.05, .2, .9, .08);
-  // Evening light on the soffits and in the halls.
-  for (let i = 0; i < 7; i++) for (const s of [1, -1]) addCyl(gNight, m.nightArch, -22.61 + (i + .5) * ARCH_L, 12.98, s * 10.6, .5, .03);
+  // Evening light on the soffits and in the halls. Washes brighten what is behind them, strongest at the top.
+  const beam = hk.canvas(8, 128, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#fff"); g.addColorStop(.35, "#8a8a8a"); g.addColorStop(1, "#000"); c.fillStyle = g; c.fillRect(0, 0, w, h); });
+  const wash = new T.MeshBasicMaterial({color: 0x8a5c2c, map: beam, transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide}), sky = wash.clone(); sky.map = null; sky.color.set(0x4a3118);
+  const veil = (w, y0, y1, x, z, ry) => { const o = new T.Mesh(new T.PlaneGeometry(w, y1 - y0), wash); o.position.set(x, (y0 + y1) / 2, z); o.rotation.y = ry; gNight.add(o); };
+  veil(38.8, 4, 12.9, 0, -CORE.z - .42, PI); veil(38.8, 5, 12.9, 0, S + .42, 0); for (const s of [1, -1]) veil(S + CORE.z + .8, 4, 12.9, s * (CORE.x + .42), (S - CORE.z) / 2, s * PI / 2);
+  for (const [x0, x1, za, zb] of [[-23.4, 23.4, 6.5, 12.6], [-23.4, 23.4, -12.6, -9], [19.6, 23.4, -9, 6.5], [-23.4, -19.6, -9, 6.5]]) K.field(gNight, sky, [[x0, za], [x1, za], [x1, zb], [x0, zb]], 14.62, {down: true});
+  // The faces of the piers that look into the arcade.
+  for (const s of [1, -1]) for (let i = 1; i < 7; i++) veil(1.5, 4.2, 12.9, -22.61 + i * ARCH_L, s * 12.55, 0);
   addBox(gNight, m.nightWarm, 0, 1.75, G - .3, 43, 3.1, .04); addBox(gNight, m.nightWarm, 0, 5.6, -CORE.z + .3, 37, 3.2, .04); addBox(gNight, m.nightSoft, 0, 12.92, -CORE.z + .6, 37, .1, .3); 
 };

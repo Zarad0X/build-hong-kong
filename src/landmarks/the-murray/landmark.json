@@ -13,8 +13,8 @@
   "heading": -49.8,
   "height": 94.1,
   "breadth": 76,
-  "color": "#eeece5",
-  "shape": "1969 年由工務司署 Ron Phillips 設計的前政府總部美利大廈，2018 年經福斯特建築事務所活化為豪華酒店：純白板樓立面滿佈 924 扇四十五度斜向深凹方窗，底層由 22 道三層高巨型白色拱廊托起，紅棉路前庭環抱百年古樹名木節果決明，頂層加建玻璃銅框 Popinjays 天台餐廳。",
+  "color": "#d6d4ce",
+  "shape": "1969 年由工務司署 Ron Phillips 設計的前政府總部美利大廈，2018 年經福斯特建築事務所活化為豪華酒店：淺灰白混凝土板樓立面滿佈 924 扇四十五度斜向深凹方窗，底層由 22 道三層高巨型白色拱廊托起，紅棉路前庭環抱百年古樹名木節果決明，頂層加建玻璃銅框 Popinjays 天台餐廳。",
   "credit": "工務司署 Ron Phillips（美利大廈，1969）· 福斯特建築事務所 Foster + Partners（活化酒店，2018）· 紅棉路 22 號",
   "sources": [
     ["福斯特建築事務所美利酒店項目檔案", "https://www.fosterandpartners.com/projects/the-murray/"],
@@ -35,7 +35,7 @@
     ["garden", "花園道入口"],
     ["night", "美利夜景"]
   ],
-  "props": ["tree", "garden", "street", "roadside"],
+  "props": ["garden", "street", "roadside"],
   "scenery": [
     "the_murray_ground",
     "the_murray_landscaping",

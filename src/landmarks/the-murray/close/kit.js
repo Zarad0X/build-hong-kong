@@ -36,6 +36,11 @@ window.theMurrayKit = C => {
   // A wall along a path of [x, z]. The outer face looks to the side of `dirs`; thickness t goes the other way.
   // y0 and y1 may be functions of x and z. ends: close the two ends.
   function wall(parent, mat, path, y0, y1, t = .3, {closed = false, proud = 0, top = mat, ends = true, bottom = false} = {}) {
+    // Heights that vary along the wall need points between the corners, or a long wall would cut across a curved slope.
+    if (typeof y0 === "function" || typeof y1 === "function") path = path.flatMap((a, i) => {
+      const b = path[(i + 1) % path.length]; if (i === path.length - 1 && !closed) return [a];
+      const k = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2.5)); return Array.from({length: k}, (_, j) => [a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k]);
+    });
     const o = outline(path, closed), n = path.length, last = closed ? n : n - 1;
     const pt = (i, d, y) => { const [x, z] = o.at(i, d); return [x, val(y, path[i % n][0], path[i % n][1]), z]; };
     for (let i = 0; i < last; i++) {

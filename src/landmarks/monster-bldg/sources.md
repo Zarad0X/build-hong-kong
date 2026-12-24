@@ -15,3 +15,8 @@
 - [海山樓大堂內景（2018）](<https://commons.wikimedia.org/wiki/File:Montane_Mansion_Lobby_2018.jpg>)
 - [益發大廈商場通道內景（2018）](<https://commons.wikimedia.org/wiki/File:Yick_Fat_Building_Lobby_2018.jpg>)
 - [東中庭萬家燈火夜景（2019）](<https://commons.wikimedia.org/wiki/File:Montane_Mansion_(Hong_Kong)_Pixel_2_Nightsight_-_Flickr_-_Studio_Incendo.jpg>)
+- [祐民街金峰靚靚粥麵（2024）](<https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_03.jpg>)
+- [祐民街街景與豐達西藥房（2024）](<https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_04.jpg>)
+- [祐民街凱運裝修與 New Asia Mart（2024）](<https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg>)
+- [祐民街 Salon 與祐民五金漆油（2024）](<https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_12.jpg>)
+- [祐民街大業特色粉麵茶餐廳（2024）](<https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_20.jpg>)

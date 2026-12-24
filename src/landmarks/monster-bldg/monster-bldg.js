@@ -285,37 +285,51 @@ window.buildMonsterBuilding=detail=>{
   }
   const canopyMetal=makeEaveMat("#827e78",7711);     // Weathered rusty-grey galvanized eave
   const canopyGreen=makeEaveMat("#5a6c60",7722);     // Faded dusty-green corrugated eave
+  const canopyBlue =makeEaveMat("#5a6b78",7733);     // Faded dusty-blue weathered eave
+  const canopyRust =makeEaveMat("#6d5244",7744);     // Heavily rusted corrugated eave
 
-  // Aged pale-yellowish Hong Kong window-type AC unit (front louvered grille + circular fan ONLY on +Z face!)
-  const acFrontTex=hk.canvas(256,192,(c,W,H)=>{
-    c.fillStyle="#cbc4b2"; c.fillRect(0,0,W,H); // Aged yellowed ivory casing
-    const g=c.createLinearGradient(0,0,0,H);
-    g.addColorStop(0,"rgba(78,70,58,0.16)"); g.addColorStop(0.72,"rgba(0,0,0,0)"); g.addColorStop(1,"rgba(96,58,34,0.34)");
-    c.fillStyle=g; c.fillRect(0,0,W,H);
-    c.strokeStyle="#706b60"; c.lineWidth=6; c.strokeRect(3,3,W-6,H-6);
-    c.fillStyle="#3a3e42"; c.beginPath(); c.arc(W*0.33,H*0.50,H*0.28,0,Math.PI*2); c.fill();
-    c.strokeStyle="#908c80"; c.lineWidth=4; c.stroke();
-    c.strokeStyle="#787872"; c.lineWidth=3;
-    for(let y=H*0.22;y<=H*0.78;y+=10){ c.beginPath(); c.moveTo(W*0.10,y); c.lineTo(W*0.56,y); c.stroke(); }
-    c.fillStyle="#4c4f52"; c.fillRect(W*0.61,H*0.18,W*0.30,H*0.64);
-    c.fillStyle="#b8b2a2";
-    for(let y=H*0.20;y<H*0.80;y+=8) c.fillRect(W*0.62,y,W*0.28,4);
-    c.fillStyle="#664b38"; c.fillRect(0,H-8,W,8);
-  });
-  const acSideTex=hk.canvas(128,128,(c,W,H)=>{
-    c.fillStyle="#c0b9a8"; c.fillRect(0,0,W,H);
-    const r=hk.rng(7290);
-    for(let i=0;i<140;i++){
-      c.fillStyle=r()<.42?`rgba(102,64,38,${(.06+r()*.14).toFixed(2)})`:`rgba(44,40,34,${(.05+r()*.10).toFixed(2)})`;
-      c.fillRect(r()*W,r()*H,4+r()*16,4+r()*16);
-    }
-    c.strokeStyle="#726d62"; c.lineWidth=4; c.strokeRect(2,2,W-4,H-4);
-    c.fillStyle="rgba(52,52,50,0.42)";
-    for(let y=28;y<96;y+=10) c.fillRect(22,y,W-44,3);
-  });
-  const acFrontMat=new T.MeshStandardMaterial({color:0xffffff,map:acFrontTex,roughness:0.70,metalness:0.14});
-  const acSideMat=new T.MeshStandardMaterial({color:0xffffff,map:acSideTex,roughness:0.74,metalness:0.16});
-  const acBoxMat=far?acSideMat:[acSideMat,acSideMat,acSideMat,acSideMat,acFrontMat,acSideMat];
+  // 3 distinct Hong Kong AC finishes: aged yellowed window AC, newer white split condenser, rusty old unit!
+  function makeACSet(frontBg,sideBg,stainCol,isSplit,seed){
+    const r=hk.rng(seed);
+    const fTex=hk.canvas(256,192,(c,W,H)=>{
+      c.fillStyle=frontBg; c.fillRect(0,0,W,H);
+      const g=c.createLinearGradient(0,0,0,H);
+      g.addColorStop(0,"rgba(78,70,58,0.14)"); g.addColorStop(0.72,"rgba(0,0,0,0)"); g.addColorStop(1,stainCol);
+      c.fillStyle=g; c.fillRect(0,0,W,H);
+      c.strokeStyle="#706b60"; c.lineWidth=6; c.strokeRect(3,3,W-6,H-6);
+      const fx=isSplit?W*0.36:W*0.33, fr=isSplit?H*0.35:H*0.28;
+      c.fillStyle="#2e3236"; c.beginPath(); c.arc(fx,H*0.50,fr,0,Math.PI*2); c.fill();
+      c.strokeStyle="#908c80"; c.lineWidth=4; c.stroke();
+      c.strokeStyle=isSplit?"#c8c8c4":"#787872"; c.lineWidth=isSplit?2.5:3;
+      for(let y=H*0.16;y<=H*0.84;y+=9){ c.beginPath(); c.moveTo(fx-fr,y); c.lineTo(fx+fr,y); c.stroke(); }
+      if(isSplit){
+        c.fillStyle="#c82824"; c.fillRect(W*0.74,H*0.14,24,10); // Tiny brand badge on white split condenser (22_yauman!)
+        c.fillStyle="#a8a69e"; c.fillRect(W*0.72,H*0.32,W*0.20,H*0.50);
+      }else{
+        c.fillStyle="#4c4f52"; c.fillRect(W*0.61,H*0.18,W*0.30,H*0.64);
+        c.fillStyle="#b8b2a2";
+        for(let y=H*0.20;y<H*0.80;y+=8) c.fillRect(W*0.62,y,W*0.28,4);
+      }
+      c.fillStyle="#664b38"; c.fillRect(0,H-8,W,8);
+    });
+    const sTex=hk.canvas(128,128,(c,W,H)=>{
+      c.fillStyle=sideBg; c.fillRect(0,0,W,H);
+      for(let i=0;i<120;i++){
+        c.fillStyle=r()<.42?`rgba(102,64,38,${(.05+r()*.12).toFixed(2)})`:`rgba(44,40,34,${(.04+r()*.09).toFixed(2)})`;
+        c.fillRect(r()*W,r()*H,4+r()*16,4+r()*16);
+      }
+      c.strokeStyle="#726d62"; c.lineWidth=4; c.strokeRect(2,2,W-4,H-4);
+      c.fillStyle="rgba(52,52,50,0.40)";
+      for(let y=28;y<96;y+=10) c.fillRect(22,y,W-44,3);
+    });
+    const fM=new T.MeshStandardMaterial({color:0xffffff,map:fTex,roughness:isSplit?0.58:0.72,metalness:0.14});
+    const sM=new T.MeshStandardMaterial({color:0xffffff,map:sTex,roughness:isSplit?0.62:0.76,metalness:0.16});
+    return far?sM:[sM,sM,sM,sM,fM,sM];
+  }
+  const acBoxMat  =makeACSet("#cbc4b2","#c0b9a8","rgba(96,58,34,0.34)",false,7290); // Aged yellowed window AC
+  const acWhiteMat=makeACSet("#e8e6e0","#dddad2","rgba(76,72,64,0.18)",true, 7291); // Newer white split condenser (09/10/20/22!)
+  const acRustMat =makeACSet("#9e9484","#908576","rgba(104,54,28,0.48)",false,7292); // Heavily rusted old AC
+  const acChoices=[acBoxMat,acBoxMat,acWhiteMat,acWhiteMat,acRustMat];
 
   // Courtyard paving: 0.24 m x 0.24 m GRIMY dark-grout weathered old HK cement tiles (03_podium_2018 & 04_podium_2020!)
   const deckTile=mat(0x5c5c56,.95,.01);
@@ -595,26 +609,30 @@ window.buildMonsterBuilding=detail=>{
     box(ground,zebraYellow,mx+nx*4.52,-0.008,mz+nz*4.52,len+0.3,0.012,0.10,ang);
     box(ground,zebraYellow,mx+nx*4.32,-0.008,mz+nz*4.32,len+0.3,0.012,0.10,ang);
   }
-  // Yau Man Street (+X): flat on map/mapExterior (terrain 0 m²); gently ramped uphill southward in standalone viewer (06_kings_rd_2020!)
+  // Yau Man Street (+X): flat on map/mapExterior (terrain 0 m²); ONE smooth continuous tilted uphill ramp in standalone viewer (06/20!)
   if(isViewer){
-    const nSeg=8, zStart=-26.0, zEnd=56.0, segL=(zEnd-zStart)/nSeg;
+    const zStart=-26.0, zEnd=56.0, zLen=zEnd-zStart, zMid=(zStart+zEnd)/2;
+    const yEnd=ymSlopeY(zEnd), yMid=yEnd*0.5, tilt=Math.atan2(yEnd,zLen);
     // Level intersection pad at King's Road junction (Z = -36..-26)
     box(ground,roadMat,62.4,-0.10,-31.0,10.6,0.16,6.2,pi/2);
     box(ground,curbMat,59.35,0.03,-31.0,0.30,0.10,10.2);
-    for(let k=0;k<nSeg;k++){
-      const z0=zStart+k*segL, z1=z0+segL, zm=(z0+z1)/2;
-      const y0=ymSlopeY(z0), y1=ymSlopeY(z1), ym=(y0+y1)/2;
-      const tilt=Math.atan2(y1-y0,segL);
-      const rObj=new T.Mesh(new T.BoxGeometry(6.2,0.18,segL+0.3),roadMat);
-      rObj.position.set(62.4,ym-0.09,zm); rObj.rotation.x=-tilt; ground.add(rObj);
-      const swObj=new T.Mesh(new T.BoxGeometry(7.6,0.22+ym,segL+0.25),sidewalkMat);
-      swObj.position.set(55.6,(ym-0.22)*0.5,zm); ground.add(swObj);
-      const cbObj=new T.Mesh(new T.BoxGeometry(0.32,0.14,segL+0.2),curbMat);
-      cbObj.position.set(59.35,ym+0.04,zm); cbObj.rotation.x=-tilt; ground.add(cbObj);
-      if(k%2===0){
-        const dash=new T.Mesh(new T.BoxGeometry(0.12,0.02,4.0),roadWhite);
-        dash.position.set(62.4,ym+0.008,zm); dash.rotation.x=-tilt; ground.add(dash);
-      }
+    // Single smooth continuous uphill carriageway, kerb & sidewalk ramp (ZERO transverse steps, NEVER below y=-0.20!)
+    const rObj=new T.Mesh(new T.BoxGeometry(6.2,0.14,zLen+0.5),roadMat);
+    rObj.position.set(62.4,yMid-0.07,zMid); rObj.rotation.x=-tilt; ground.add(rObj);
+    const swObj=new T.Mesh(new T.BoxGeometry(8.2,0.16,zLen+0.5),sidewalkMat);
+    swObj.position.set(55.4,yMid-0.08,zMid); swObj.rotation.x=-tilt; ground.add(swObj);
+    const cbObj=new T.Mesh(new T.BoxGeometry(0.34,0.14,zLen+0.4),curbMat);
+    cbObj.position.set(59.35,yMid+0.02,zMid); cbObj.rotation.x=-tilt; ground.add(cbObj);
+    // Exact triangular curb filler apron from zStart (y=0) to zEnd (y=2.0) with flat bottom strictly at y=-0.18!
+    const apronShape=new T.Shape();
+    apronShape.moveTo(0,-0.18); apronShape.lineTo(zLen,-0.18); apronShape.lineTo(zLen,yEnd-0.04); apronShape.lineTo(0,-0.04); apronShape.closePath();
+    const apronGeo=new T.ExtrudeGeometry(apronShape,{depth:0.32,bevelEnabled:false});
+    apronGeo.rotateY(-pi/2);
+    const skirt=new T.Mesh(apronGeo,darkConcrete);
+    skirt.position.set(59.50,0,zStart); ground.add(skirt);
+    for(let rz=-20;rz<=50;rz+=10.0){
+      const dash=new T.Mesh(new T.BoxGeometry(0.12,0.02,4.0),roadWhite);
+      dash.position.set(62.4,ymSlopeY(rz)+0.008,rz); dash.rotation.x=-tilt; ground.add(dash);
     }
   }else{
     box(ground,roadMat,62.4,-0.10,12.0,96.0,0.16,6.2,pi/2);
@@ -889,12 +907,70 @@ window.buildMonsterBuilding=detail=>{
             box(body,acBoxMat,faceX+ux*(projW*0.30)+nx*0.22,yBot+1.26,faceZ+uz*(projW*0.30)+nz*0.22,0.48,0.34,0.36,ry);
           }
         }else{
-          // Exterior street facades: sparse weathered eave & sill-level AC units tucked along continuous floor ledges
-          if(rng()<0.32){
-            box(body,rng()<0.35?canopyGreen:canopyMetal,faceX+nx*0.18,yBot+flH-0.22,faceZ+nz*0.18,projW*0.86,0.035,0.36,ry);
+          // EXTERIOR STREET FACADES (King's Road & Yau Man St — 09/10_yc_yf_2022 & 20_yauman_2024!):
+          // Deliberately chaotic, organic per-flat PRNG irregularity breaking up floor-to-floor uniformity:
+          // sloped varied-depth weathered eaves (4 tones), deep iron flower cages, 0-3 mismatched ACs,
+          // occasional owner-repainted spandrel patches, and bold scattered colorful laundry!
+          const streetClutter=continuousLedges; // True on King's Road & Yau Man St primary street facades
+          const eaveMats=[canopyMetal,canopyGreen,canopyBlue,canopyRust];
+          // Occasional individual owner-repainted spandrel patch on King's Road (~14% subtle muted tint)
+          if(streetClutter && rng()<0.14){
+            const patchM=rng()<0.45?bayBeige:(rng()<0.75?bayPeach:bayMint);
+            box(body,patchM,faceX+nx*0.03,yBot+0.62,faceZ+nz*0.03,projW*(0.82+rng()*0.18),0.88,0.07,ry);
           }
-          if(rng()<0.65){
-            box(body,acBoxMat,faceX+ux*(projW*0.30)+nx*0.18,yBot+1.26,faceZ+uz*(projW*0.30)+nz*0.18,0.48,0.32,0.34,ry);
+          // 1. Irregular protruding iron flower cage / canopy module (~15% on street fronts) OR tilted varied-depth eave (~58%)
+          if(streetClutter && roll<0.15){
+            const sx=(0.76+rng()*0.32)*(projW/2.72);
+            const shU=(rng()-.5)*projW*0.18;
+            bayCanopySlots.push([faceX+ux*shU, yBot+flH-0.28, faceZ+uz*shU, ry, sx]);
+            if(rng()<0.65) laundrySlots.push([faceX+nx*0.58+ux*(shU+0.42), yBot+flH-1.45, faceZ+nz*0.58+uz*(shU+0.42), ry]);
+          }else{
+            if(rng()<(streetClutter?0.58:0.28)){
+              const ew=projW*(0.40+rng()*0.68);
+              const eOff=(rng()-.5)*Math.max(0.05,projW-ew*0.72);
+              const eDepth=streetClutter?(0.46+rng()*0.44):(0.30+rng()*0.30);
+              const em=eaveMats[Math.floor(rng()*eaveMats.length)];
+              const eMesh=new T.Mesh(new T.BoxGeometry(ew,0.055,eDepth),em);
+              eMesh.position.set(faceX+ux*eOff+nx*(eDepth*0.48),yBot+flH-0.24-(rng()*0.14),faceZ+uz*eOff+nz*(eDepth*0.48));
+              eMesh.rotation.order="YXZ";
+              eMesh.rotation.set(0.22+rng()*0.12,ry,0); // Downward-sloped hood casting bold real shadows on King's Rd!
+              body.add(eMesh);
+            }
+            // Protruding rusted iron window flower cage frame on ~30% of King's Rd / Yau Man St flats
+            if(streetClutter && rng()<0.30){
+              const cw=projW*(0.42+rng()*0.40);
+              const cOff=(rng()-.5)*(projW-cw)*0.75;
+              const cd=0.46+rng()*0.24;
+              const cMat=rng()<0.55?rustMetal:darkMetal;
+              const cx=faceX+ux*cOff+nx*(cd*0.5), cz=faceZ+uz*cOff+nz*(cd*0.5);
+              box(body,cMat,cx,yBot+1.16,cz,cw,0.045,cd,ry);
+              box(body,cMat,cx,yBot+2.36,cz,cw,0.045,cd,ry);
+              box(body,cMat,cx+ux*(-cw*0.48)+nx*(cd*0.48),yBot+1.76,cz+uz*(-cw*0.48)+nz*(cd*0.48),0.045,1.24,0.045,ry);
+              box(body,cMat,cx+ux*( cw*0.48)+nx*(cd*0.48),yBot+1.76,cz+uz*( cw*0.48)+nz*(cd*0.48),0.045,1.24,0.045,ry);
+              box(body,cMat,cx+nx*(cd*0.48),yBot+1.76,cz+nz*(cd*0.48),cw,0.035,0.035,ry);
+            }
+          }
+          // 2. Chaotic per-flat AC condensers (0, 1, 2 or 3 units at irregular offsets, heights, sizes & finishes!)
+          const acRoll=rng();
+          const nAC=streetClutter?(acRoll<0.16?0:acRoll<0.50?1:acRoll<0.84?2:3):(acRoll<0.38?0:1);
+          for(let a=0;a<nAC;a++){
+            const acM=acChoices[Math.floor(rng()*acChoices.length)];
+            const isSplit=(acM===acWhiteMat);
+            const aw=isSplit?(0.60+rng()*0.20):(0.46+rng()*0.16);
+            const ah=isSplit?(0.48+rng()*0.14):(0.32+rng()*0.10);
+            const ad=isSplit?0.36:0.40;
+            const slotU=(a===0?(-0.38+rng()*0.26):a===1?(0.10+rng()*0.32):(-0.16+rng()*0.30))*projW;
+            const highMount=(rng()<0.32);
+            const ay=highMount?(yBot+2.24):(yBot+1.22+rng()*0.16);
+            box(body,acM,faceX+ux*slotU+nx*(ad*0.62),ay,faceZ+uz*slotU+nz*(ad*0.62),aw,ah,ad,ry);
+          }
+          // 3. Organic colorful hanging laundry racks scattered randomly across King's Rd & Yau Man St flats (09/10/20!)
+          if(streetClutter && rng()<0.32){
+            const lOff=(rng()-.5)*projW*0.58;
+            const lPole=0.68+rng()*0.44;
+            const lx=faceX+ux*lOff+nx*0.56, lz=faceZ+uz*lOff+nz*0.56, ly=yBot+1.62+rng()*0.58;
+            box(body,aluFrame,lx,ly,lz,lPole,0.03,0.03,ry);
+            laundrySlots.push([lx, ly-0.02, lz, ry]);
           }
         }
       }
@@ -975,15 +1051,27 @@ window.buildMonsterBuilding=detail=>{
       const wx=CORNER.cx+rWin*Math.sin(a);
       const wz=CORNER.cz-rWin*Math.cos(a);
       box(body,pickWindowMat(false),wx,wy,wz,1.76,1.38,0.16,ryC);
-      if(!far&&rng()<0.48){
-        box(body,acBoxMat,CORNER.cx+(rWin+0.16)*Math.sin(a+0.04),yBot+1.24,CORNER.cz-(rWin+0.16)*Math.cos(a+0.04),0.44,0.32,0.34,ryC);
+      if(!far){
+        if(rng()<0.58){
+          const acM=acChoices[Math.floor(rng()*acChoices.length)];
+          const da=(rng()-.5)*0.07;
+          box(body,acM,CORNER.cx+(rWin+0.18)*Math.sin(a+da),yBot+(rng()<0.25?2.22:1.24),CORNER.cz-(rWin+0.18)*Math.cos(a+da),0.48,0.35,0.34,ryC);
+        }
+        if(rng()<0.30){
+          const em=rng()<0.4?canopyGreen:canopyMetal;
+          box(body,em,CORNER.cx+(rWin+0.20)*Math.sin(a),yBot+Y.flH-0.22,CORNER.cz-(rWin+0.20)*Math.cos(a),1.55,0.04,0.38,ryC);
+        }
+        if(rng()<0.18){
+          laundrySlots.push([CORNER.cx+(rWin+0.36)*Math.sin(a), yBot+1.68, CORNER.cz-(rWin+0.36)*Math.cos(a), ryC]);
+        }
       }
     }
   }
 
   // --- D. EAST FLANK (Yau Man St), WEST FLANK (Quarry Bay St) & SOUTH END WALLS ---
-  buildCourtyardFacade(52.8,-27.0,51.4,24.0, 1,0,[bayKingWhite,bayKingIvory],Y.nRes,false,{continuousLedges:true,altWhite:bayKingWhite});
-  buildCourtyardFacade(51.5,24.2,57.1,53.2, 0.98,-0.19,[bayKingWhite,bayKingIvory],Y.nRes,false,{continuousLedges:true,altWhite:bayKingWhite});
+  // Yau Man St upper facade includes subtle occasional dusty-rose & chalky off-white plaster patches (20_yauman_2024_04.jpg!)
+  buildCourtyardFacade(52.8,-27.0,51.4,24.0, 1,0,[bayKingWhite,bayKingIvory,bayPeach,bayKingWhite,bayKingIvory,bayKingWhite],Y.nRes,false,{continuousLedges:true,altWhite:bayKingWhite});
+  buildCourtyardFacade(51.5,24.2,57.1,53.2, 0.98,-0.19,[bayKingWhite,bayKingIvory,bayPeach,bayKingWhite],Y.nRes,false,{continuousLedges:true,altWhite:bayKingWhite});
   buildCourtyardFacade(-56.3,-33.0,-56.7,-56.2, -1,0,[bayKingWhite,bayKingIvory],Y.nRes+1,false,{altWhite:bayKingWhite});
   buildCourtyardFacade(-52.5,-30.6,-52.5,-33.1, -1,0,[bayKingIvory],Y.nRes+1,false,{altWhite:bayKingWhite});
   buildCourtyardFacade(-37.65,-17.7,-37.73,-30.6, -1,0,[bayMontC,bayMontA,bayMontB],Y.nRes+1,false,{altWhite:bayMontC});
@@ -1121,7 +1209,7 @@ window.buildMonsterBuilding=detail=>{
       Y,CORNER,DOME_POS,VENT_POS,bayCanopySlots,laundrySlots,isViewer,ymSlopeY,
       kingWhite,parapetCol,concreteSlab,darkConcrete,podiumStucco,
       ventMint,awningTeal,awningGreen,aluFrame,darkMetal,rustMetal,canopyMetal,canopyGreen,
-      steelPipe,acBoxMat,eastRedSign,curbMat,shopGlass,innerDark,shopGlow,
+      steelPipe,acBoxMat,acWhiteMat,acRustMat,eastRedSign,curbMat,shopGlass,innerDark,shopGlow,
       arabicaWhite,arcadeCeil,arcadeLight,nightWarm,nightCool,nightSoft,winNiche,winDayA,
       zebraYellow,roadWhite,GLSL_NOISE,LOCAL_N
     });
@@ -1156,7 +1244,17 @@ window.buildMonsterBuilding=detail=>{
     kingsrd:       {target:[4.0,25.0,-38.0],  theta:2.82,  phi:1.46, distance:84.0, fieldOfView:52,
                     note:"英皇道北向弧形正立面、連續水平層板、西端行人天橋、電車雙軌與西行城巴"},
     corner:        {target:[48.5,7.8,-29.8],  theta:2.35,  phi:1.47, distance:26.5, fieldOfView:50,
-                    note:"英皇道與祐民街交界益發大廈弧形轉角 · 東匯坊瘦高3D招牌、深凹商場入口與伸出街招"},
+                    note:"英皇道與祐民街交界益發大廈弧形轉角 · 東匯坊瘦高3D招牌與深凹商場入口"},
+    yauman:        {target:[53.2,6.2,3.0],    theta:2.93,  phi:1.73, distance:26.5, fieldOfView:62,
+                    note:"祐民街實景街貌 · 豐達西藥房、大業茶餐廳、路邊綠帆布檔口與錯落上層冷氣晾衣外牆"},
+    "yauman-congee":{target:[52.5,3.35,-20.5],theta:1.54,  phi:1.68, distance:7.2,  fieldOfView:62,
+                    note:"祐民街 2 號金峰靚靚粥麵 · 暖黃燈箱、圓球燈泡與上方大型金屬抽油煙風管組"},
+    "yauman-daih": {target:[52.2,2.15,-4.8],  theta:1.50,  phi:1.58, distance:4.7,  fieldOfView:64,
+                    note:"祐民街 8 號大業特色粉麵茶餐廳 · 垂直「營業中 飯麵」燈箱、密排餐牌、膠簾與紅膠櫈"},
+    "yauman-shops":{target:[52.1,2.75,3.3],   theta:1.56,  phi:1.63, distance:7.6,  fieldOfView:64,
+                    note:"祐民街 New Asia Mart 與凱運裝修水電工程 · 米黃底紅字書法燈箱、大型生鏽圓抽氣扇與潔具陳列"},
+    "yauman-salon":{target:[51.9,2.95,14.1],  theta:1.56,  phi:1.64, distance:7.6,  fieldOfView:64,
+                    note:"祐民街 20 號 Salon 與祐民五金漆油 · 旋轉燈柱、三台冷氣外機與白底紅字橫額配帶小門鐵閘"},
     montane:       {target:[-10.4,43.0,-4.0], theta:0.0,   phi:2.64, distance:44.0, fieldOfView:76,
                     note:"海山樓與海景樓西庭院仰望 · 暖米灰風化混凝土凸窗與密集冷氣花籠"},
     "lobby-montane":{target:[-12.4,2.75,-21.5],theta:pi-0.01,phi:1.58,distance:13.2, fieldOfView:66,

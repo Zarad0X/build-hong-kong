@@ -14,7 +14,17 @@ window.centralFerryVessel=k=>{
   deckPlate(m.boatWhite,3.40,.05,16.9,1.2,-1);deckPlate(m.timber,3.84,.1,16.6,1.2,1);
   for(const s of[-1,1]){
     for(let z=-14.4;z<14.5;z+=1.92){if(Math.abs(z)<1.2)continue;const a=at(s,z,2.38,.12),b=at(s,z,3.4,.12);beam(p,m.hull,a,b,.09,.11);}
-    for(const e of[-1,1])strake(m.hull,2.38,3.36,.0,e>0?.15:-1.45,e>0?1.45:-.15,.7);
+    if(s>0){
+      // Closed green doors amidships with ribs, plated green quarters, and a cream bulkhead before the fore deck.
+      strake(m.hull,2.38,3.36,.0,-1.75,1.75,.7);
+      for(const z of[-1.7,-.9,-.05,.05,.9,1.7])for(const g of[-1,1])beam(p,m.hull,at(g,z,2.42,-.04),at(g,z,3.34,-.04),.07,.07);
+      for(const e of[-1,1]){
+        strake(m.hull,2.38,3.36,.01,e>0?13.3:-14.2,e>0?14.2:-13.3,.45);strake(m.hull,2.38,2.86,.01,e>0?6.6:-13.3,e>0?13.3:-6.6,.7);
+        const z=e*12.4,w=half(z)-.35,y=sheer(z);box(p,cream,bx,2.52+y,bz+z,w*2,1.86,.09);
+        for(const g of[-1,1]){box(p,m.boatDark,bx+g*w*.5,2.75+y,bz+z+e*.05,.9,.62,.03);box(p,m.timber,bx+g*w*.12,2.45+y,bz+z+e*.05,.62,1.6,.04);}
+        for(let i=0;i<3;i++)put(p,new T.TorusGeometry(.27,.1,7,14).rotateX(PI/2),m.timber,bx+(i-1)*1.1,1.70+sheer(14),bz+e*(13.7+.25*(i%2)),1,1,1);
+      }
+    }
     for(const e of[-1,1])strake(m.hull,2.62,2.70,.12,e>0?1.5:-14.4,e>0?14.4:-1.5,1.9);
     // Upper deck: solid white side, long openings amidships, nine square windows towards each end.
     strake(m.boatWhite,3.9,4.66,0,-16.5,16.5,.55);strake(m.boatWhite,5.44,5.92,0,-16.5,16.5,.55);
@@ -24,7 +34,8 @@ window.centralFerryVessel=k=>{
       wall(5.75,6.35);for(let i=0;i<=9;i++)wall(7.12+i*.98-.0,7.12+i*.98+.21);
       strake(pane,4.66,5.44,.07,Math.min(e*6.3,e*16.3),Math.max(e*6.3,e*16.3),.6);
       // Rounded lower corners and thin rails in the long openings.
-      for(const[z,g]of[[1.15,1],[5.75,-1]])for(let i=0;i<4;i++)wall(z+g*i*.09,z+g*(i+1)*.09,4.62,4.62+.38*(1-Math.sqrt(1-((4-i)/4-.12)**2))+.02);
+      for(const[z,g,r]of[[1.15,1,.34],[5.75,-1,.84]])for(let i=0;i<9;i++){const u=1-(i+.5)/9;wall(z+g*i*r/9,z+g*(i+1)*r/9,4.62,4.62+r*(1-Math.sqrt(1-u*u))+.01);
+        if(g>0)wall(z+g*i*r/9,z+g*(i+1)*r/9,5.47-r*(1-Math.sqrt(1-u*u)),5.48);}
       for(const z of[2.7,4.25])beam(p,m.boatWhite,at(s,e*z,4.6,.05),at(s,e*z,5.5,.05),.07,.07);
       beam(p,m.boatWhite,at(s,e*1.2,4.93,.05),at(s,e*5.7,4.93,.05),.035,.035,rod);
     }
@@ -59,8 +70,11 @@ window.centralFerryVessel=k=>{
   }
   // Roof: white sheet with a lip, liferafts under red covers, funnel with a black top and star.
   deckPlate(m.boatWhite,5.98,-.12,16.6,1.2,1);deckPlate(m.boatWhite,5.90,-.10,16.6,1.2,-1);strake(m.boatWhite,5.89,5.99,-.12,-16.6,16.6,.6);
-  for(const s of[-1,1])for(const z of[-8.2,-4.2,4.2,8.2]){const y=6.02+sheer(z),x=bx+s*2.55;
-    box(p,m.boatWhite,x,y+.18,bz+z,1.25,.24,2.7);box(p,m.boatWhite,x,y+.44,bz+z,1.02,.24,2.4);for(const d of[-.62,.62])box(p,raft,x,y+.45,bz+z+d,1.05,.26,.42);}
+  for(const s of[-1,1])for(const z of[-8.2,-4.2,4.2,8.2]){const y=6.02+sheer(z),x=bx+s*2.45,lean=new T.Quaternion().setFromAxisAngle(v(0,0,1),-s*.21),o=(dx,dy)=>[x+dx*Math.cos(.21)+s*dy*Math.sin(.21),y+.42+dy*Math.cos(.21)-s*dx*Math.sin(.21)];
+    // Buoyant boxes two feet deep on sloping cradles, banded red and white.
+    for(const d of[-.95,.95])box(p,m.greySteel,x,y+.12,bz+z+d,1.5,.24,.08);
+    for(const[dy,h,w]of[[-.10,.30,1.5],[.20,.28,1.34]]){const[X,Yy]=o(0,dy);put(p,cube,m.boatWhite,X,Yy,bz+z,w,h,2.75,lean);for(const d of[-.86,0,.86])put(p,cube,raft,X,Yy,bz+z+d,w+.02,h+.015,.42,lean);}
+    for(const d of[-1.38,1.38]){const[X,Yy]=o(0,.05);put(p,cube,m.boatWhite,X,Yy,bz+z+d,1.2,.4,.04,lean);}}
   post(p,m.boatWhite,bx,bz,5.9,7.35,.74);post(p,m.boatDark,bx,bz,7.33,7.86,.76);post(p,m.boatDark,bx,bz,7.86,8.02,.5);
   const star=new T.Shape();for(let i=0;i<10;i++){const a=PI/2+i*PI/5,r=i%2?.115:.30;star[i?"lineTo":"moveTo"](Math.cos(a)*r,Math.sin(a)*r);}
   for(const s of[-1,1]){const g=new T.Mesh(new T.ShapeGeometry(star),m.boatDark);g.position.set(bx+s*.755,6.86,bz);g.rotation.y=s*PI/2;p.add(g);}

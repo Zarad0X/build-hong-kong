@@ -1,8 +1,8 @@
 import sys
 sys.dont_write_bytecode = True
 
-"""Top of the clock tower at Central Pier: dentilled frieze, deep eaves with raised corner blocks and
-horns, a squat dome, and at each corner a small window between two scrolled cheeks. Proportions solved
+"""Top of the clock tower at Central Pier: plain white frieze with two pairs of scrolled brackets on every
+side, deep eaves with raised corner blocks and horns, a squat dome, and at each corner a small window between two scrolled cheeks. Proportions solved
 from the street photograph of 2008 and checked against the harbour side of 2014.
 Origin at the foot of the frieze, on the axis of the tower (height 22.3 in that solution).
 """
@@ -78,20 +78,31 @@ def cheek(bm, turn, side):
         last = q
 
 
+def bracket(bm, turn, u):
+    """Scrolled bracket: deep under the eaves, an S-curve down the wall, a small coil at the foot."""
+    outline = [(2.03, 0.96), (2.46, 0.96), (2.47, 0.84), (2.42, 0.74), (2.30, 0.66), (2.21, 0.56), (2.17, 0.44),
+               (2.20, 0.36), (2.19, 0.27), (2.12, 0.22), (2.03, 0.24)]
+    rot = Matrix.Rotation(turn, 4, "Z")
+    sides = [[bm.verts.new(rot @ Vector((u + d, -y, z))) for y, z in outline] for d in (-0.09, 0.09)]
+    n = len(outline)
+    for s in sides:
+        # Fans from the wall edge follow the hollow front.
+        for i in range(1, n - 1):
+            bm.faces.new((s[0], s[i], s[i + 1]))
+    for i in range(n - 1):
+        bm.faces.new((sides[0][i], sides[0][i + 1], sides[1][i + 1], sides[1][i]))
+
+
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bm = bmesh.new()
     # Frieze and thin flared eaves, 0 to 1.6.
-    square(bm, [(2.05, 0.0), (2.13, 0.04), (2.13, 0.14), (2.06, 0.20), (2.06, 0.92)])
+    square(bm, [(2.04, 0.0), (2.04, 0.92)])
     square(bm, [(2.06, 0.92), (2.20, 1.00), (2.32, 1.14), (2.58, 1.24), (2.62, 1.30), (2.72, 1.48), (2.68, 1.53), (1.2, 1.60)])
     for side in range(4):
         a = side * math.pi / 2
-        for u in (-1.42, -0.86, 0.86, 1.42):
-            # Bracket and the round drop under it.
-            box(bm, u, -2.17, 0.83, 0.18, 0.26, 0.22, a)
-            box(bm, u, -2.11, 0.62, 0.15, 0.16, 0.22, a)
-            bmesh.ops.create_uvsphere(bm, u_segments=8, v_segments=5, radius=0.105,
-                                      matrix=Matrix.Rotation(a, 4, "Z") @ Matrix.Translation((u, -2.10, 0.42)))
+        for u in (-1.36, -1.02, 1.02, 1.36):
+            bracket(bm, a, u)
     # The eaves rise a step at the corners; each corner carries a small horn.
     for k in range(4):
         a = math.pi / 4 + k * math.pi / 2

@@ -2,7 +2,7 @@
 // the bent flat brackets of the hand rail follow photographs of 2010, 2014, 2020, 2021 and 2026.
 window.centralFerryWaterfront=k=>{
   const{T,S,F,m,v,PI,TAU,put,span,box,post,beam,face,solid,alongX,rail,rod,cube,land:p,sea,night,hk,onMap,atlas,mat}=k,d=S.deck,{g0,g1,edges}=S.garden;
-  const steel=m.steel,orange=new T.MeshStandardMaterial({color:"#c9602c",roughness:.7});
+  const Y7=k.Y(7),steel=m.steel,orange=new T.MeshStandardMaterial({color:"#c9602c",roughness:.7});
   mat.shade(orange,"buoy","outgoingLight*=.88+.2*hsValue(q*6.);");
   // ---- Sea wall blocks: canted, rounded on top, 1.5 m long with open joints; one fat steel rail on curved flats.
   const block=[[-22.06,0],[-21.98,.30],[-21.78,.52],[-21.60,.58],[-20.86,.58],[-20.74,.50],[-20.70,.05],[-20.70,-.5],[-22.06,-.02]],B=1.5;
@@ -16,8 +16,8 @@ window.centralFerryWaterfront=k=>{
     for(let x=a+3;x<b;x+=6)beam(p,m.greySteel,v(x-.05,d+1.21,-21.36),v(x+.05,d+1.21,-21.36),.066,.066,k.cyl);
     for(let x=a+7;x<b;x+=17.5){put(p,new T.TorusGeometry(.34,.075,8,24),orange,x,d+.52,-22.10,1,1,1,new T.Quaternion().setFromAxisAngle(v(1,0,0),-.32));put(p,cube,m.greySteel,x+2.2,d+.16,-22.03,.30,.18,.02,new T.Quaternion().setFromAxisAngle(v(1,0,0),.26));}
   }
-  // The old rubble face of the wall under the stairs, and the quay's shadow line.
-  span(p,m.stone,-70.5,71.5,-1.2,d-.52,-20.74,-20.66);
+  // The old stone face of the wall.
+  span(p,m.concrete,-70.5,71.5,-1.2,d-.52,-20.74,-20.66);
 
   // ---- Street furniture from the shared kits
   const r=window.HK_PROPS.roadside({hk,group:p,seed:"central-ferry"});
@@ -25,20 +25,43 @@ window.centralFerryWaterfront=k=>{
   for(const c of[S.px,-S.px]){for(let x=-6.6;x<6.7;x+=.62)r.grate(c+x,-22.2,{y:d});
     r.tactile(c-1.2,-23,{y:d,count:7});r.tactile(c,-29.4,{y:d,count:4,turn:PI/2});for(let z=-28.4;z<-23.6;z+=1.6)r.tactile(c+1.6,z,{y:d,count:4,turn:PI/2});r.tactile(c-1.2,-30.2,{y:d,count:7});r.tactile(c-1.2,-35.7,{y:F,count:7});}
   for(const[x,z]of[[-24,-25],[-6,-26.4],[17,-24.6],[30.5,-26]])r.cover(x,z,{y:d});
+  for(const u of[-6.6,6.6])r.bin(S.px+u,-40.6,0,{y:Y7,color:0x7a2f2c});
   r.bin(28,-27.3,0,{y:d,color:0xc58f1e});r.bin(-29,-27.3,0,{y:d,color:0xc58f1e});r.bin(37,-34.8,0,{y:F,color:0x8a5a2a});
   for(let x=-60;x<61;x+=8)r.cover(x+(x*7%3),-61.4,{y:F});
   // Railings with gaps at the crossings, on the street side of the pavement.
   for(const[a,b]of[[-62,-44],[-38,-21],[21,38],[44,62]])r.rail([[a,-63.15],[b,-63.15]],{y:F});
   r.line([[-64,-62.7],[64,-62.7]],{y:F-.018,color:"yellow",width:.12});
+  // Man Kwong Street: pale concrete lanes with expansion joints (2023 to 2025). In the single model the street, the
+  // plazas at both ends and the quay run on past the edges and fade out, so the model has no cliff around it.
+  const ROAD=`vec2 p=hkPos.xz;float a=hsValue(p*vec2(.16,.7)),b=hsValue(p*vec2(1.3,5.)),fl=max(length(fwidth(p))*.7,1e-4);
+    outgoingLight*=.86+.16*a+.10*(b-.5)+near*.12*(hsValue(p*90.)-.5);
+    vec2 j=vec2((.5-abs(fract(p.x/5.)-.5))*5.,(.5-abs(fract((p.y+64.)/3.75)-.5))*3.75);
+    outgoingLight*=1.-.5*(1.-smoothstep(.012,.02+fl,min(j.x,j.y)))*min(1.,.03/fl);
+    outgoingLight*=1.-.22*smoothstep(.55,.9,hsValue(p*vec2(.21,1.1)+9.))-.12*smoothstep(.7,.9,hsValue(p*2.1));`;
+  mat.shade(m.road,"road",ROAD);
   if(!onMap){
-    // Man Kwong Street with its lay-by, only where there is no map around the model.
-    span(p,m.concrete,-64.6,64.6,-1.2,F-.2,-79,-64);
-    const road=new T.Mesh(new T.PlaneGeometry(129.2,15.6).rotateX(-PI/2),r.asphalt({along:"x"}));road.position.set(0,F-.15,-71.2);p.add(road);
+    const FADE="vec2 ef=vec2(max(abs(hkPos.x)-70.,0.)/38.,max(-80.-hkPos.z,0.)/30.);diffuseColor.a*=1.-smoothstep(0.,1.,length(ef));",soft=(color,key,body)=>{const q=new T.MeshStandardMaterial({color,roughness:.95,transparent:true,depthWrite:true});mat.shade(q,key,body,{end:mat.END+FADE,decl:mat.GRID});return q;};
+    const lanes=soft("#99968d","road-open",ROAD),plaza=soft("#855d4b","brick-open",mat.BRICK+"outgoingLight*=mix(vec3(.74,.70,.70),vec3(1.20,1.08,1.),h)*(.90+.20*hsValue(w0*.45));outgoingLight=mix(outgoingLight,vec3(.20,.17,.145)*lum0,(1.-smoothstep(.03,.07+fl,min(e.x,e.y)))*min(1.,.09/fl+.04)*.75);"),wall=soft("#a39d8f","wall-open","outgoingLight*=.78+.24*hsValue(q*vec2(.8,1.3));outgoingLight=mix(outgoingLight,vec3(.07,.068,.048)*lum0,(1.-smoothstep(.45,1.05,hkPos.y))*.8);");
+    const ground=(q,w,l,x,y,z)=>{const o=new T.Mesh(new T.PlaneGeometry(w,l,1,1).rotateX(-PI/2),q);o.position.set(x,y,z);o.userData.ground=true;o.renderOrder=-.2;sea.add(o);};
+    ground(lanes,220,48,0,F-.15,-88);
+    for(const s of[-1,1]){
+      ground(plaza,43.4,24.9,s*86.3,F-.03,-51.05);ground(plaza,37,17.8,s*(s>0?90.9:89.9),d,-29.6);
+      for(const[z,y0,y1]of[[-38.55,d,F-.03],[-20.7,-1.2,d]]){const o=new T.Mesh(new T.PlaneGeometry(z<-30?43.4:37,y1-y0),wall);o.position.set(s*(z<-30?86.3:s>0?90.9:89.9),(y0+y1)/2,z);o.userData.ground=true;sea.add(o);}
+    }
     for(const z of[-66.9,-67.1])r.line([[-52,z],[52,z]],{y:F-.15,dash:z<-67?0:1.2,gap:z<-67?0:1.2});
-    r.line([[-64,-71]  ,[64,-71]],{y:F-.15,dash:4,gap:5});r.line([[-64,-63.75],[-20,-63.75]],{y:F-.15,color:"yellow"});r.line([[20,-63.75],[64,-63.75]],{y:F-.15,color:"yellow"});
+    r.line([[-68,-71]  ,[68,-71]],{y:F-.15,dash:4,gap:5});r.line([[-64,-63.75],[-20,-63.75]],{y:F-.15,color:"yellow"});r.line([[20,-63.75],[64,-63.75]],{y:F-.15,color:"yellow"});
     r.line([[-64,-63.95],[-20,-63.95]],{y:F-.15,color:"yellow"});r.line([[20,-63.95],[64,-63.95]],{y:F-.15,color:"yellow"});
     for(let x=-51.5;x<52;x+=12.9)r.line([[x,-64.1],[x,-66.9]],{y:F-.15});
-    span(p,m.granite,-64.6,64.6,F-.3,F,-79,-78.6);
+    for(const x of[-37,-3,29])r.cover(x,-69,{y:F-.15});
+  }
+  // Street trees with flat layers of small leaves, and the bus shelters below them, before the east wing (2023, 2025).
+  const street=window.HK_PROPS.garden({group:p,seed:"man-kwong"});
+  [[-22.5,8.9,9.2],[-32,9.6,10],[-42,8.6,8.8]].forEach(([x,h,w],i)=>{street.broadleaf(x,F,-61.7,h,{kind:"feather",spread:w,base:.44,seed:i+3});put(p,k.cyl,m.soil,x,F+.01,-61.7,.75,.03,.75);});
+  street.plant("street-trees");
+  for(let i=0;i<4;i++){
+    const x=-47.2+i*7.4,z=-62.0;
+    box(p,m.frame,x,F+2.62,z-.1,6.2,.10,1.75);box(p,m.greySteel,x,F+2.52,z-.1,6.0,.12,1.55);for(const u of[-2.7,0,2.7])post(p,m.greySteel,x+u,z+.55,F,F+2.55,.055);
+    span(p,m.glassWarm,x-2.65,x-.1,F+.45,F+2.2,z+.56,z+.59);span(p,m.frame,x+.75,x+2.1,F+.25,F+2.25,z+.48,z+.64);span(p,m.paleBlue,x+.83,x+2.02,F+.36,F+2.15,z+.46,z+.66);box(p,m.steel,x-1.4,F+.47,z+.3,2.2,.05,.34);
   }
   span(p,m.granite,-64.6,64.6,F-.3,F,-64.02,-63.4);
   // Tall grey lamps with a dish head by the promenade, twin tall columns on the street.
@@ -49,56 +72,58 @@ window.centralFerryWaterfront=k=>{
   };
   for(const x of[-34,-16.5,16.5,34])lamp(x,-28.6,d+.3,5.2,.9,1);
   for(const x of[-56,-28,28,56])lamp(x,-63.0,F,9.6,1.6,-1);
-  // Benches: dark slats on cast frames beside the garden wall.
-  for(const x of[-38,-20.5,-5,6.5,20.5,38]){for(const e of[-.8,0,.8])box(p,m.iron,x+e,d+.22,-27.4,.06,.44,.42);for(const e of[-.16,-.04,.08])box(p,m.timber,x,d+.45,-27.4+e,1.9,.035,.10);for(const h of[.62,.74,.86])box(p,m.timber,x,d+h,-27.64-h*.06,1.9,.085,.03);}
 
-  // ---- Garden: ragged dark junipers, clipped yellow-green and purple hedges, big-leaved ground cover, royal palms.
+  // ---- Garden as in March 2026: dark junipers of several stems that lean apart and run together, no bare soil under
+  // them: broad and strap leaves, yellow-green and dark red mounds; royal palms along the terrace.
   const G=window.HK_PROPS.garden({group:p,seed:"central-ferry"}),rnd=G.near("beds");
   const yAt=z=>d+.38+(F-.55-d-.38)*Math.min(1,Math.max(0,(g0-.3-z)/(g0-.3-g1)));
-  // One juniper, set out many times: upright tufts on an uneven cone, open at the edge and black inside.
-  const conifer=[];
-  for(let q=0;q<3;q++){
-    const kit=new T.Group(),J=window.HK_PROPS.garden({group:kit,seed:"juniper-"+q}),t=J.near("t"),n=atlas?130:200,lean=(t()-.5)*.2;
-    J.limb([v(0,-.1,0),v(lean*.5,1,0),v(lean,1.8,0)],.07,.02,5,[.35,.3,.25]);
-    // Several leaders of different height, each a ragged spire; clipped now and then, never smooth.
-    const lead=[[0,0,1.02,.27]];for(let j=0;j<5;j++){const a=j*1.257+t(),r=.17+.17*t();lead.push([Math.cos(a)*r,Math.sin(a)*r,.48+.42*t(),.20+.07*t()]);}
+  // Four junipers, set out many times: three to six leaning stems, each a ragged torch of tufts, black inside.
+  const conifer=[],N=4;
+  for(let q=0;q<N;q++){
+    const kit=new T.Group(),J=window.HK_PROPS.garden({group:kit,seed:"juniper-"+q}),t=J.near("t"),n=atlas?150:250,stems=[4,6,3,5][q],lead=[];
+    for(let j=0;j<stems;j++){const a=j*TAU/stems+t()*1.1,out=j?.24+.34*t():.06,top=j?.62+.42*t():1.04;lead.push([Math.cos(a)*out,Math.sin(a)*out,top,.17+.09*t()]);J.limb([v(0,-.1,0),v(Math.cos(a)*out*.35,top*.7,Math.sin(a)*out*.35),v(Math.cos(a)*out,top*1.7,Math.sin(a)*out)],.05,.015,4,[.30,.25,.2]);}
     for(let i=0;i<n;i++){
-      const[lx,lz,top,wide]=lead[i%3?1+(i*7)%5:0],u=t(),h=.08+(top-.06)*Math.pow(u,.8),a=i*2.4+t(),r0=wide*Math.pow(1.06-u,.7)*(.45+.85*t()),o=v(Math.cos(a)+lx*2,.30,Math.sin(a)+lz*2).normalize(),y=h*1.95;
-      const up=v(o.x*.5,1,o.z*.5).normalize(),f=v(Math.cos(a+1.4*(t()-.5)),0,Math.sin(a+1.4*(t()-.5)));f.addScaledVector(up,-f.dot(up)).normalize();
-      const s=.22+.26*t(),x0=lx*(.5+.5*u)+lean*h,zz=lz*(.5+.5*u),out=Math.min(1,Math.hypot(x0+Math.cos(a)*r0,zz+Math.sin(a)*r0)/.42),z=(.34+.72*out)*(.75+.4*h)*(.85+.3*t());
-      J.card(v(x0+Math.cos(a)*r0,y,zz+Math.sin(a)*r0),f,up,s*.8,s*1.7,"tuft",o,[z*.72,z*.80,z*.46],t);
+      const[lx,lz,top,wide]=lead[i%stems],u=t(),h=.10+(top-.08)*Math.pow(u,.85),a=i*2.4+t(),bulge=Math.sin(PI*Math.min(1,.16+.84*u)),r0=wide*(.35+.75*bulge)*(.45+.95*t()),lift=Math.pow(h/top,1.2),x0=lx*lift,z0=lz*lift,y=h*1.95;
+      const o=v(Math.cos(a)+lx*1.5,.35,Math.sin(a)+lz*1.5).normalize(),up=v(lx*.9+Math.cos(a)*.35,1,lz*.9+Math.sin(a)*.35).normalize(),f=v(Math.cos(a+1.4*(t()-.5)),0,Math.sin(a+1.4*(t()-.5)));f.addScaledVector(up,-f.dot(up)).normalize();
+      const s=.24+.26*t(),z=(.30+.75*Math.min(1,r0/(wide*1.1)))*(.72+.42*h)*(.8+.4*t());
+      J.card(v(x0+Math.cos(a)*r0,y,z0+Math.sin(a)*r0),f,up,s*.85,s*1.75,"tuft",o,[z*.62,z*.76,z*.50],t);
     }
     J.plant("juniper");conifer.push(kit);
   }
   const instances=conifer.map(()=>[]),spot=new T.Object3D();
-  function juniper(x,z,h){spot.position.set(x,yAt(z)-.05,z);spot.rotation.set(0,rnd()*TAU,0);spot.scale.set(h/2*(.85+rnd()*.35),h/2,h/2*(.85+rnd()*.35));spot.updateMatrix();instances[Math.floor(rnd()*3)].push(spot.matrix.clone());}
-  // A clipped block of leaves following the slope: loose cards over a dark core.
-  function hedge(x0,x1,z0,z1,h,tint,fresh){
-    const y=z=>yAt(z),step=atlas?.26:.165;
-    solid(p,m.leafDark,[v(x0+.05,y(z0)-.05,z0+.05),v(x1-.05,y(z0)-.05,z0+.05),v(x1-.05,y(z1)-.05,z1-.05),v(x0+.05,y(z1)-.05,z1-.05)],[v(x0+.08,y(z0)+h-.13,z0+.08),v(x1-.08,y(z0)+h-.13,z0+.08),v(x1-.08,y(z1)+h-.13,z1-.08),v(x0+.08,y(z1)+h-.13,z1-.08)]);
-    const put1=(x,yy,z,n,s)=>{const f=v((rnd()-.5),(rnd()-.5),(rnd()-.5)).multiplyScalar(.9).add(n).normalize(),up=v(rnd()-.5,rnd()-.5,rnd()-.5).cross(f).normalize(),q=s*(.75+.5*rnd());
-      G.card(v(x,yy,z),f,up,.27,.27,"box",n.clone().add(v(0,.25,0)).normalize(),[tint[0]*q,tint[1]*q,tint[2]*q],rnd);};
-    for(let x=x0+.08;x<x1;x+=step)for(let z=z0+.08;z<z1;z+=step)put1(x+(rnd()-.5)*step,y(z)+h+(rnd()-.5)*.09,z+(rnd()-.5)*step,v(0,1,0),fresh);
-    for(let x=x0+.05;x<x1;x+=step)for(let hh=.1;hh<h;hh+=step)for(const[z,n]of[[z0,-1],[z1,1]])put1(x+(rnd()-.5)*.1,y(z)+hh,z,v(0,.1,n),.55+.35*hh/h);
-    for(let z=z0;z<z1;z+=step)for(let hh=.1;hh<h;hh+=step)for(const[x,n]of[[x0,-1],[x1,1]])put1(x,y(z)+hh,z+(rnd()-.5)*.1,v(n,.1,0),.55+.35*hh/h);
+  function juniper(x,z,h){spot.position.set(x,yAt(z)-.05,z);spot.rotation.set(0,rnd()*TAU,0);spot.scale.set(h/2*(1.0+rnd()*.45),h/2,h/2*(1.0+rnd()*.45));spot.updateMatrix();instances[Math.floor(rnd()*N)].push(spot.matrix.clone());}
+  // A low mound: leaves standing on a flattened dome over a dark core.
+  const dome=new T.SphereGeometry(1,8,3,0,TAU,0,PI/2);
+  function mound(x,z,rx,rz,h,tint,kind="box",size=.3){
+    const y=yAt(z);put(p,dome,m.leafDark,x,y-.05,z,rx*.86,h*.86,rz*.86);
+    const n=Math.round((atlas?13:24)*(rx*rz+.5*h*(rx+rz)));
+    for(let i=0;i<n;i++){const a=i*2.4+rnd()*.5,q=Math.sqrt((i+.5)/n),up=Math.sqrt(Math.max(0,1-q*q)),o=v(Math.cos(a)*q/rx,up/h*.6,Math.sin(a)*q/rz).normalize(),s=(.55+.5*up)*(.7+.6*rnd());
+      G.card(v(x+Math.cos(a)*q*rx,yAt(z+Math.sin(a)*q*rz)+h*up+.02,z+Math.sin(a)*q*rz),v(o.x+(rnd()-.5)*.8,o.y+(rnd()-.5)*.6,o.z+(rnd()-.5)*.8).normalize(),v(rnd()-.5,1,rnd()-.5).normalize(),size*(.8+.5*rnd()),size*(.8+.5*rnd()),kind,o,[tint[0]*s,tint[1]*s,tint[2]*s],rnd);}
   }
-  const lime=[3.3,2.7,.75],plum=[2.7,.62,1.6],green=[1.2,1.3,.7];
+  const lime=[2.7,2.35,.80],plum=[1.55,.42,.62],green=[1.25,1.45,.80],fresh=[1.7,1.75,.72];
   for(let i=0;i<edges.length;i+=2){
     const a=edges[i],b=edges[i+1];if(b-a<2)continue;
-    // Low rows by the promenade, junipers behind them, broad leaves up to the terrace wall.
-    for(let x=a+.5;x<b-1.6;){const w=Math.min(b-.5-x,1.7+rnd()*1.9),kind=rnd();hedge(x,x+w,-29.7,-28.75,.42+.14*rnd(),kind<.52?lime:kind<.74?plum:green,1);x+=w+.12;}
-    for(let x=a+1.2;x<b-1.8;){const w=Math.min(b-1-x,1.3+rnd()*1.5);if(rnd()<.9)hedge(x,x+w,-32.1,-31.2,.40,rnd()<.4?plum:lime,.95);x+=w+.55;}
-    for(let x=a+.8;x<b-.6;x+=1.5+rnd()*1.1)juniper(x,-30.5+(rnd()-.5)*.7,1.7+rnd()*1.3);
-    for(let x=a+1.4;x<b-.8;x+=2.1+rnd()*1.7)juniper(x,-32.7+(rnd()-.5)*.6,1.5+rnd()*1.5);
-    for(let x=a+.4;x<b-.3;x+=atlas?.62:.46)for(const z of[-30.9,-32.5,-33.2]){if(rnd()<.1)continue;G.card(v(x+(rnd()-.5)*.3,yAt(z)+.20,z+(rnd()-.5)*.4),v(rnd()-.5,.75,rnd()-.5).normalize(),v(rnd()-.5,.45,rnd()-.5).normalize(),.55,.55,"big",v(0,1,0),[1.0+.5*rnd(),1.1+.4*rnd(),.6],rnd);}
+    // Leaves over all of the soil: strap leaves by the promenade, broad ones higher up.
+    const cell=atlas?.52:.36;
+    for(let x=a+.35;x<b-.3;x+=cell)for(let z=g1+.25;z<g0-.45;z+=cell){
+      const low=z>-30.2,q=.62+.62*rnd(),strap=rnd()<(low?.62:.30),t=rnd()<.24?lime:rnd()<.5?green:fresh,f=v(rnd()-.5,strap?.35:.9,rnd()-.2).normalize();
+      G.card(v(x+(rnd()-.5)*cell,yAt(z)+(strap?.0:.15+.12*rnd()),z+(rnd()-.5)*cell),strap?v(rnd()-.5,.25,rnd()-.5).normalize():f,strap?v((rnd()-.5)*.5,1,(rnd()-.5)*.5).normalize():v(rnd()-.5,.45,rnd()-.5).normalize(),strap?.6:.46,strap?.52+.2*rnd():.46,strap?"grass":"big",v(0,1,0),[t[0]*q*.8,t[1]*q*.8,t[2]*q*.8],rnd);
+    }
+    for(let x=a+1;x<b-1;x+=2.0+rnd()*2.2){const t=rnd();mound(x,-29.4+(rnd()-.5)*.8,.7+.6*rnd(),.55+.3*rnd(),.34+.2*rnd(),t<.36?plum:t<.70?lime:fresh);}
+    for(let x=a+1.6;x<b-1;x+=2.6+rnd()*2.6)mound(x,-32.1+(rnd()-.5)*1.3,.6+.6*rnd(),.5+.4*rnd(),.4+.3*rnd(),rnd()<.45?plum:green);
+    // Junipers in groups, nearly touching, with a gap here and there.
+    for(let x=a+1;x<b-.8;x+=rnd()<.2?2.9:1.25+rnd()*.7)juniper(x,-30.7+(rnd()-.5)*1.5,1.5+rnd()*1.7);
+    for(let x=a+1.8;x<b-.8;x+=rnd()<.25?3.6:1.7+rnd()*1.2)juniper(x,-32.6+(rnd()-.5)*.7,1.2+rnd()*1.6);
+    // Square granite posts end the sloping walls beside the steps.
+    for(const x of[a,b])if(Math.abs(x)<60){span(p,m.granite,x-.26,x+.26,d,d+.98,g0-.12,g0+.40);span(p,m.granite,x-.31,x+.31,d+.98,d+1.06,g0-.17,g0+.45);}
   }
   G.plant("beds");
   conifer.forEach((kit,i)=>{for(const o of[...kit.children]){const q=new T.InstancedMesh(o.geometry,o.material,instances[i].length);instances[i].forEach((x,j)=>q.setMatrixAt(j,x));q.computeBoundingBox();q.computeBoundingSphere();if(o.customDepthMaterial)q.customDepthMaterial=o.customDepthMaterial;q.name="central_ferry_junipers";p.add(q);}});
   // Royal palms: a grey ringed trunk that swells below a smooth green crownshaft, and long arching leaves.
   function frond(){
-    const pos=[],col=[],idx=[],L=3.0,n=atlas?34:54,mid=t=>v(0,L*(.52*t-.98*t*t),L*(.93*t-.13*t*t));
+    const pos=[],col=[],idx=[],L=3.7,n=atlas?38:58,mid=t=>v(0,L*(.52*t-.98*t*t),L*(.93*t-.13*t*t));
     const push=(q,c)=>{pos.push(q.x,q.y,q.z);col.push(...c);return pos.length/3-1;};
-    for(let i=0;i<n;i++){const t=.10+.89*i/n,c=mid(t),w=.56*Math.sin(PI*(.10+.86*t))+.08,e=mid(Math.min(1,t+.03)).sub(c).normalize();
+    for(let i=0;i<n;i++){const t=.10+.89*i/n,c=mid(t),w=.68*Math.sin(PI*(.10+.86*t))+.08,e=mid(Math.min(1,t+.03)).sub(c).normalize();
       for(const s of[-1,1]){const jig=((i*37+s*11)%17)/17,out=v(s*(.80+.12*jig),-.28-.42*t-.2*jig,.0).addScaledVector(e,.55).normalize(),tip=c.clone().addScaledVector(out,w),half=e.clone().multiplyScalar(.019),g=.62+.45*jig;
         const a=push(c.clone().sub(half),[g*.8,g*.86,g*.7]),b=push(c.clone().add(half),[g*.8,g*.86,g*.7]),q=c.clone().lerp(tip,.62).add(v(0,.05,0)),x=push(q.clone().add(half),[g,g,g]),y=push(q.clone().sub(half),[g,g,g]),z=push(tip.add(v(0,-.10,0)),[g*1.1,g*1.05,g*.8]);idx.push(a,b,x,a,x,y,y,x,z);}}
     for(let i=0;i<9;i++){const a=mid(i/9),b=mid((i+1)/9),w=.045*(1-i/10);const q=[a.clone().add(v(-w,0,0)),a.clone().add(v(w,0,0)),b.clone().add(v(w,0,0)),b.clone().add(v(-w,0,0))].map(o=>push(o,[1.1,1.15,.75]));idx.push(q[0],q[1],q[2],q[0],q[2],q[3]);}
@@ -107,10 +132,11 @@ window.centralFerryWaterfront=k=>{
   const leaf=frond(),bole=new T.LatheGeometry([[.27,0],[.20,.03],[.165,.12],[.175,.4],[.205,.62],[.17,.86],[.135,1]].map(([a,b])=>new T.Vector2(a,b)),12),shaft=new T.LatheGeometry([[.135,0],[.16,.10],[.145,.55],[.08,1]].map(([a,b])=>new T.Vector2(a,b)),10);
   const skin=new T.MeshStandardMaterial({color:"#a39b8c",roughness:.95}),sheath=new T.MeshStandardMaterial({color:"#6b7f4c",roughness:.6});
   mat.shade(skin,"palm","float ringed=hsValue(vec2(hkPos.y*7.,floor(hkPos.x)));outgoingLight*=.80+.26*ringed+.14*(hsValue(vec2(q.x*30.,hkPos.y*3.))-.5);outgoingLight*=1.-.25*near*smoothstep(.42,.5,abs(fract(hkPos.y/.13)-.5));");
+  const withered=new T.MeshStandardMaterial({color:"#8a6f4a",roughness:.9,side:T.DoubleSide,vertexColors:true});
   const palms=[];for(const s of[-1,1])for(const[x,z,h]of[[16.6,-34.6,6.6],[21.2,-34.9,7.2],[27.9,-34.7,6.3],[31.7,-35.0,7.0],[37.4,-34.8,6.5],[60.4,-34.9,6.9]])palms.push([s*x,z,h+1.35]);
   palms.forEach(([x,z,h],i)=>{
     const y=F-.1,turn=i*1.7;put(p,bole,skin,x,y,z,1,h,1,turn);put(p,shaft,sheath,x,y+h,z,1,1.15,1,turn);
-    for(let j=0;j<11;j++){const a=j*2.4+turn,up=.55-1.25*(j/13)+.12*Math.sin(j*5+i);const q=new T.Quaternion().setFromEuler(new T.Euler(-up,a,0,"YXZ")),s=.82+.3*((j*7+i*3)%5)/5;put(p,leaf,m.frond,x,y+h+1.0,z,s,s,s,q);}
+    for(let j=0;j<14;j++){const a=j*2.4+turn+.35*Math.sin(j*7+i*3),old=j>11,up=old?-1.15-.2*(j%2):.75-1.35*(j/11)+.22*Math.sin(j*5+i);const q=new T.Quaternion().setFromEuler(new T.Euler(-up,a,0,"YXZ")),s=.82+.3*((j*7+i*3)%5)/5;put(p,leaf,old?withered:m.frond,x,y+h+(old?.72:1.0),z,old?s*.55:s,old?s*.75:s,old?s*.75:s,q);}
     put(p,k.cyl,m.soil,x,F+.01,z,.6,.03,.6);
   });
   r.finish("street");
@@ -121,47 +147,64 @@ window.centralFerryWaterfront=k=>{
     const shape=new T.PlaneGeometry(420,250,1,1).rotateX(-PI/2);
     water=window.taiOReflectiveWater(T,sea,0,420,250,{surfaceGeometry:shape,center:[0,84],shoreline:true,bodyTint:"#62b096",reflectionStrength:.56,rippleStrength:1.35,resolution:[900,560]});
     water.surface.name="central_ferry_harbour";
-    // Three keeps the mirror's clipping plane after a render inside a render, and would cut every transparent thing
-    // drawn after the water. An empty render puts the state right.
-    const mirror=water.surface.onBeforeRender,nothing=new T.Scene();
-    water.surface.onBeforeRender=(renderer,scene,camera)=>{
-      // Seen from far off, waves smaller than a pixel would tear the reflection.
-      const from=camera.getWorldPosition(new T.Vector3()).length();
-      water.surface.material.uniforms.rippleScale.value=1.35*Math.min(1,70/Math.max(from,1));
-      mirror(renderer,scene,camera);
-      if(scene===nothing)return;
-      const clear=renderer.autoClear,shadow=renderer.shadowMap.autoUpdate;
-      renderer.autoClear=renderer.shadowMap.autoUpdate=false;renderer.render(nothing,camera);
-      renderer.autoClear=clear;renderer.shadowMap.autoUpdate=shadow;
-    };
+    // One sheet of short wind waves takes the place of the calm surface of the shared water. Four sizes of wave tilt it;
+    // each fades out before it is smaller than a pixel and leaves its roughness behind, so nothing sparkles as one moves.
+    // Through such water a mirror image is only a stain drawn out downwards, never a second pier.
+    water.surface.material.uniforms.reach={value:new T.Vector2(1/900,1/560)};
+    water.surface.material.fragmentShader=`
+      uniform sampler2D sceneReflection;uniform float dusk;
+      varying vec3 pointOnWater;varying vec4 reflectedPoint;varying vec2 localUv;
+      float h1(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+      // Value noise with its slope.
+      vec3 nd(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.),du=30.*f*f*(f*(f-2.)+1.);float a=h1(i),b=h1(i+vec2(1,0)),c=h1(i+vec2(0,1)),d=h1(i+1.);
+        return vec3(a+(b-a)*u.x+(c-a)*u.y+(a-b-c+d)*u.x*u.y,du*(vec2(b-a,c-a)+(a-b-c+d)*u.yx));}
+      // Slope of the water at p; px is what one pixel covers there, lost the waves too small for it.
+      vec2 waves(vec2 p,float px,out float lost){
+        vec2 g=vec2(0.),bend=vec2(nd(p*.11).x,nd(p*.11+7.).x)*2.2;lost=0.;
+        // Wave length, direction and steepness of each size; crests lie across the wind.
+        vec4 W[4];W[0]=vec4(.24,.62,.34,.075);W[1]=vec4(.80,1.75,-.30,.120);W[2]=vec4(2.1,4.3,.50,.125);W[3]=vec4(5.2,10.,-.12,.085);
+        for(int i=0;i<4;i++){
+          float c=cos(W[i].z),s=sin(W[i].z);mat2 m=mat2(c,-s,s,c);vec2 q=m*(p+bend*(i<2?1.:.4))*W[i].xy;
+          float keep=1.-smoothstep(.22,.6,px*W[i].y);vec3 w=nd(q+float(i)*17.);
+          g+=keep*W[i].w*1.35*((w.yz*vec2(W[i].x/W[i].y,1.))*m);lost+=(1.-keep)*W[i].w*W[i].w;
+        }
+        float gust=.70+.65*nd(p*vec2(.021,.034)+3.).x;lost=sqrt(lost)*gust;return g*gust;
+      }
+      void main(){
+        vec2 p=pointOnWater.xz;vec3 toEye=cameraPosition-pointOnWater;float away=length(toEye);toEye/=away;
+        // Seen flat, a pixel is a long strip of water: five places along it are looked at and averaged.
+        vec2 fx=dFdx(p),fy=dFdy(p);float lx=length(fx),ly=length(fy);vec2 strip=lx>ly?fx:fy;float px=max(min(lx,ly),max(lx,ly)/5.);
+        vec2 uv=reflectedPoint.xy/max(abs(reflectedPoint.w),1e-5),ahead=normalize(toEye.xz+1e-4);
+        vec3 sum=vec3(0.);float bright=nd(p*vec2(.030,.052)+11.).x*.65+nd(p*vec2(.11,.2)+5.).x*.35;
+        vec3 deep=mix(vec3(.004,.040,.043),vec3(.007,.066,.062),nd(p*.03).x)*mix(1.,.16,dusk);
+        for(int k=0;k<5;k++){
+          float lost;vec2 q=p+strip*(float(k)/5.-.4),g=waves(q,px,lost);
+          vec3 n=normalize(vec3(-g.x,1.,-g.y));float c=dot(n,toEye);c=max(c,.03)+lost*1.7+.05;
+          float fres=.022+.978*pow(1.-min(c,1.),5.);
+          vec3 r=reflect(-toEye,n);float up=clamp(abs(r.y)+lost*1.5,0.,1.);
+          vec3 sky=mix(vec3(.52,.58,.60),vec3(.17,.25,.31),smoothstep(.04,.6,up));sky=mix(sky,vec3(.010,.016,.026),dusk);
+          // The mirror image, pushed about and drawn out along the line of sight.
+          float t=float(k)/4.-.35,smear=clamp(5.5/away,.012,.14)*(.7+lost*3.);
+          vec3 mirror=texture2D(sceneReflection,clamp(uv+vec2(g.x*.10,g.y*.40)+vec2(0.,t*smear),vec2(.002),vec2(.998))).rgb;
+          // Backs of the small waves let the green through, their faces stay dark.
+          vec3 body=deep*(1.+2.4*clamp(-dot(g,ahead),-.35,.6));
+          vec3 one=mix(body,mix(sky,mirror,mix(.55,.38,smoothstep(20.,120.,away))),clamp(fres*1.15,0.,.8));
+          // Broken light: facets that lean away catch the bright low sky.
+          float soft=.022+.09*lost,glint=smoothstep(.10-soft,.10+soft,-dot(g,ahead)+.20*(bright-.62))*smoothstep(.36,.66,bright);
+          one+=mix(vec3(.50,.56,.57),vec3(.05,.045,.03),dusk)*glint*(.10+.72*pow(1.-max(toEye.y,0.),3.5));
+          sum+=one;
+        }
+        vec3 c=sum/5.;
+        float alpha=min(smoothstep(0.,.125,localUv.x),smoothstep(0.,.125,1.-localUv.x))*min(1.,smoothstep(0.,.145,1.-localUv.y)*smoothstep(0.,.145,localUv.y));
+        gl_FragColor=vec4(c,alpha);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`;
+    water.surface.material.needsUpdate=true;
     // Deep green under the reflecting sheet, so that its soft outer edge never shows the background.
     const deep=new T.Mesh(new T.PlaneGeometry(400,240).rotateX(-PI/2),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{dark:{value:0}},
       vertexShader:"varying vec3 q;void main(){vec4 a=modelMatrix*vec4(position,1.);q=a.xyz;gl_Position=projectionMatrix*viewMatrix*a;}",
       fragmentShader:"uniform float dark;varying vec3 q;void main(){vec2 e=smoothstep(vec2(200.,120.),vec2(120.,60.),abs(q.xz-vec2(0.,94.)));gl_FragColor=vec4(mix(vec3(.030,.095,.085),vec3(.006,.014,.018),dark),e.x*mix(1.,e.y,step(94.,q.z)));\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}"}));
-    // Short wind waves over the mirror: each tilts towards the sky or towards the dark water. Every size of wave
-    // fades out before it is smaller than a pixel, so the far water stays calm instead of glittering.
-    const chop=new T.Mesh(new T.PlaneGeometry(400,240).rotateX(-PI/2),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{dark:deep.material.uniforms.dark},
-      vertexShader:"varying vec3 q;void main(){vec4 a=modelMatrix*vec4(position,1.);q=a.xyz;gl_Position=projectionMatrix*viewMatrix*a;}",
-      fragmentShader:`uniform float dark;varying vec3 q;
-        float h1(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
-        float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y);}
-        float ridge(vec2 p){return 1.-abs(2.*vn(p)-1.);}
-        void main(){
-          vec2 p=q.xz,w=vec2(vn(p*.21),vn(p*.21+9.))*1.6;float px=length(fwidth(p)),s=0.;
-          vec2 a=mat2(.94,-.34,.34,.94)*p+w,b=mat2(.80,.60,-.60,.80)*p-w;
-          s+=(ridge(a*vec2(.60,1.9))-.5)*.55*(1.-smoothstep(.16,.60,px));
-          s+=(ridge(b*vec2(1.5,4.1))-.5)*.75*(1.-smoothstep(.07,.27,px));
-          s+=(ridge(a*vec2(3.6,9.3)+3.)-.5)*.65*(1.-smoothstep(.03,.12,px));
-          s*=.55+.9*vn(p*.045+4.);
-          vec3 eye=normalize(cameraPosition-q);float low=pow(1.-max(eye.y,0.),2.);
-          float up=smoothstep(.22,.85,s),down=smoothstep(.10,-.65,s);
-          vec3 sky=mix(vec3(.40,.52,.55),vec3(.05,.07,.10),dark),deepc=mix(vec3(.018,.060,.055),vec3(.003,.007,.010),dark);
-          vec2 e=smoothstep(vec2(200.,120.),vec2(120.,60.),abs(q.xz-vec2(0.,94.)));
-          gl_FragColor=vec4(mix(deepc,sky,step(.16,s)),(up*(.07+.42*low)+down*(.34+.12*low))*e.x*mix(1.,e.y,step(94.,q.z)));
-          #include <tonemapping_fragment>
-          #include <colorspace_fragment>
-        }`}));
-    chop.position.set(0,.012,94);chop.renderOrder=-.5;chop.name="central_ferry_chop";sea.add(chop);
     deep.position.set(0,-.05,94);deep.renderOrder=-2;sea.add(deep);water.deep=deep;
   }
   // Lamps after dark: soft pools on brick, tiles and slate.

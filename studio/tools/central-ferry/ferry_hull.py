@@ -1,8 +1,8 @@
 import sys
 sys.dont_write_bytecode = True
 
-"""Hull of a double-ended Star Ferry, 35.6 x 8.57 m: round bilge, raked spoon stems, a heavy timber fender
-that runs out to a beak at both ends, bulwark and lower deck. Half-breadths follow the vessel at the
+"""Hull of a double-ended Star Ferry, 35.6 x 8.57 m: round bilge amidships, fine V-shaped ends on a nearly
+upright stem bar, a strong sheer, a heavy timber fender that runs out to a beak at both ends, bulwark and lower deck. Half-breadths follow the vessel at the
 Tsim Sha Tsui pier in this atlas; the ends follow the photograph of Day Star of 7 April 2023.
 Origin on the water line amidships. Length along Blender Y, breadth along X.
 """
@@ -16,7 +16,7 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 from export_mesh import write_mesh
 
-HALF = [(0, 4.28), (4, 4.28), (7.9, 4.19), (10.9, 3.98), (12.95, 3.65), (14.55, 3.11), (16.01, 2.28), (17.09, 1.22), (17.8, 0.03)]
+HALF = [(0, 4.28), (4, 4.28), (7.9, 4.19), (10.9, 3.98), (12.95, 3.65), (14.55, 2.98), (16.01, 2.03), (17.09, 1.0), (17.8, 0.03)]
 STATIONS = [0, 2, 4, 6, 7.9, 9.4, 10.9, 12, 12.95, 13.8, 14.55, 15.3, 16.01, 16.6, 17.09, 17.5, 17.8]
 
 
@@ -30,12 +30,12 @@ def half(z):
 
 
 def sheer(z):
-    return 0.42 * (abs(z) / 17.8) ** 2.6
+    return 0.78 * (abs(z) / 17.8) ** 2.3
 
 
 # Bands of (height, inset from the deck line, how far the end is drawn back), each smooth in itself.
 BANDS = [
-    [(-0.75, 1.55, 2.3), (-0.35, 0.92, 1.7), (0.10, 0.50, 1.15), (0.60, 0.24, 0.66), (1.05, 0.10, 0.30), (1.34, 0.03, 0.08)],
+    [(-0.95, 1.55, 1.05), (-0.45, 0.92, 0.80), (0.10, 0.50, 0.56), (0.60, 0.24, 0.35), (1.05, 0.10, 0.16), (1.34, 0.03, 0.06)],
     [(1.34, 0.03, 0.08), (1.36, -0.17, -0.30)],
     [(1.36, -0.17, -0.30), (1.50, -0.20, -0.36), (1.62, -0.17, -0.30)],
     [(1.62, -0.17, -0.30), (1.64, 0.02, 0.0)],
@@ -54,6 +54,10 @@ def build_hull():
         # Drawing the ends back below the fender gives the raked stem.
         f = 1 - back / 17.8 * (abs(z) / 17.8) ** 6
         w = max(half(z) - inset * min(1.0, half(z) / 1.6), 0.03 + max(0.0, -inset) * 0.5)
+        # Under the fender the sides draw in towards the stem: a V, sharper the deeper it goes.
+        if y < 1.34:
+            fine = min(1.0, (1.34 - y) / 1.5) ** 0.7
+            w = max(w * (1 - 0.78 * fine * max(0.0, (abs(z) - 5.0) / 12.8) ** 1.5), 0.03)
         return (s * w, z * f, y + sheer(z))
 
     for s in (-1, 1):
@@ -70,6 +74,16 @@ def build_hull():
                 q = [bm.verts.new(point(z, a[0], a[1], a[2], 1)), bm.verts.new(point(z, a[0], a[1], a[2], -1)),
                      bm.verts.new(point(z, b[0], b[1], b[2], -1)), bm.verts.new(point(z, b[0], b[1], b[2], 1))]
                 bm.faces.new(q if z > 0 else tuple(reversed(q)))
+    # Stem bar, almost upright, from the keel to the bulwark.
+    for e in (-1, 1):
+        rows = [[bm.verts.new((x, e * (17.8 - back + out), y + sheer(17.8))) for x, out in ((-0.07, -0.10), (-0.07, 0.07), (0.07, 0.07), (0.07, -0.10))]
+                for y, back in ((-0.95, 1.05), (0.10, 0.56), (1.05, 0.16), (1.40, 0.02), (2.42, -0.10))]
+        for a, b in zip(rows, rows[1:]):
+            for j in range(4):
+                n = (j + 1) % 4
+                q = (a[j], a[n], b[n], b[j])
+                bm.faces.new(q if e < 0 else tuple(reversed(q)))
+        bm.faces.new(rows[-1] if e < 0 else tuple(reversed(rows[-1])))
     # Lower deck.
     left = [bm.verts.new(point(z, 1.55, 0.12, 0.14, -1)) for z in zs]
     right = [bm.verts.new(point(z, 1.55, 0.12, 0.14, 1)) for z in zs]

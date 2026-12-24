@@ -20,8 +20,12 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
     gable:19.52,gableW:2.95,
     cols:[-12.6,-6.73,-.86,5.01,10.88,16.75,22.3,28.17,34.04,39.91,45.78,51.65,56.2],
     slope:(18.2-13.6)/14.55,
+    well:{x0:52.4,x1:60.4,z0:-50.8,z1:-47.2},slot:{u0:9.35,u1:11.75,z0:19.52-14.6,z1:19.52+14.6},
     tower:-48.1,boat:[30.05,19.52]
   };
+  // Lettering over the arch: narrow heavy capitals set close along a circle, each turned to the centre.
+  S.serif='"Hoefler Text",Georgia,"Times New Roman",serif';S.song='"Songti TC","Noto Serif CJK TC","Noto Serif TC","PMingLiU",serif';
+  S.arc=(word,draw,r=5.72,spread=86)=>{[...word].forEach((ch,i)=>{if(ch===" ")return;const a=(90+spread/2-spread*(i+(i>6?-.25:.0))/(word.length-1.25))*Math.PI/180;draw(ch,Math.cos(a)*r,Math.sin(a)*r,a-Math.PI/2,ch==="I"?.62:.60);});};
   // Heights of the clock building were solved from the street photograph with its floor at 2.6; it stands 2.1 higher.
   const Y=y=>y+2.1;
 
@@ -34,25 +38,29 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
   const m={
     cream:std("#d9d0ba",.86),white:std("#eceae2",.84),sage:std("#a2b08d",.84),stone:std("#8f9088",.9),
     gutter:std("#49665a",.6),darkFascia:std("#4a5d55",.62),coping:std("#d6caa6",.86),
-    roof:std("#5fa79c",.82,two),roofBox:std("#4f8f86",.7),
-    rail:std("#40594f",.55),frame:std("#2e403b",.55),steel:std("#b9bdbc",.4),greySteel:std("#7c8482",.6),
+    roof:std("#4b9296",.82,two),roofBox:std("#4a8286",.7),slab:std("#c6c4ba",.86),
+    rail:std("#587a80",.55),capital:std("#cfd0ba",.84),frame:std("#2e403b",.55),steel:std("#b9bdbc",.4),greySteel:std("#7c8482",.6),
     fender:std("#26262a",.95),void:std("#1b1f20",1),concrete:std("#a39d8f",.92),
     tile:std("#a5a69f",.85),terrace:std("#7d827b",.88),brick:std("#855d4b",.9),granite:std("#b3aca2",.85),
-    asphalt:std("#6b6e6f",.95),soil:std("#4d4537",1),
+    asphalt:std("#6b6e6f",.95),road:std("#8f8c84",.95),soil:std("#4d4537",1),
     charcoal:std("#3d4246",.8),cobalt:std("#2a76ad",.45),paleBlue:std("#5b9cc8",.4),grey:std("#a9aba8",.86),
-    glassPier:std("#2a3a3d",.2,two),glassMuseum:std("#25404e",.18,two),
+    glassPier:std("#2a3a3d",.2,two),glassMuseum:std("#25404e",.18,two),glassBox:std("#5d7672",.2,two),
     glassClerestory:std("#649f97",.3,two),glassWarm:std("#4d5a58",.3),
-    canopy:std("#37675a",.3,{transparent:!far,opacity:far?1:.80,depthWrite:far,...two}),
+    canopy:std("#2c574b",.3,{transparent:!far,opacity:far?1:.88,depthWrite:far,...two}),
     red:std("#b3262b",.55),blue:std("#1f3f93",.5),
     hull:std("#37674c",.5),boatWhite:std("#efeee8",.6),boatDark:std("#28302f",.7),timber:std("#735a43",.8),
     dial:std("#f4f1e6",.5,{emissive:"#fff0c4",emissiveIntensity:0}),
     lamp:std("#f6f1df",.5,{emissive:"#ffe9bd",emissiveIntensity:.25}),
     leaf:std("#4b6d38",.95),leafDark:std("#2f4d30",.95),bark:std("#857c70",.95)
   };
+  // Close to, the big arches and the round-headed windows show the rooms behind them.
+  m.glassArch=far?m.glassPier:std("#ffffff",.2);m.glassWin=far?m.glassPier:std("#1f2b29",.2,{emissive:"#dfe9d2",emissiveIntensity:0});
+  if(!far){hk.glass("arch",m.glassArch,.07,16,.78);hk.glass("window",m.glassWin,.10,16,.37);}
   // The same reflecting surfaces, under the same names, in every tier.
   hk.glass("pier",m.glassPier,.16,16,1.2);
   hk.glass("museum",m.glassMuseum,.13,16,1.4);
   hk.glass("clerestory",m.glassClerestory,.17,22,1.5);
+  hk.glass("box",m.glassBox,.16,16,1.2);
   hk.glass("shop",m.glassWarm,.03,14,1.6);
 
   // ---- Shapes. Repeats are instanced; flat pieces of one material in one group become one mesh.
@@ -145,13 +153,14 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
 
   // ---- Columns: a flared pale green foot, a white shaft and, on the tall ones, a green ring near the top.
   const feet=[];
-  function column(p,x,z,y0,y1,{r=.33,foot=1.12,ring=0}={}){
+  function column(p,x,z,y0,y1,{r=.33,foot=1.12,ring=0,drum=false}={}){
     post(p,m.white,x,z,y0+(foot?foot*.8:0),y1,r);
     if(foot){
       if(far)put(p,plinth,m.sage,x,y0+foot/2,z,r*3.2,foot,r*3.2);
       else feet.push([p,x,y0,z,r/.33,foot/1.12]);
     }
-    if(ring)for(const[dy,k,h]of far?[[0,1.5,.2]]:[[0,1.22,.10],[.12,1.5,.13],[.25,1.32,.09]])post(p,m.sage,x,z,ring+dy-h/2,ring+dy+h/2,r*k);
+    if(drum){post(p,m.capital,x,z,ring-.1,ring+.12,r*1.62);post(p,m.white,x,z,ring+.12,y1,r*1.18);if(!far)post(p,m.capital,x,z,ring-.2,ring-.1,r*1.3);}
+    else if(ring)for(const[dy,k,h]of far?[[0,1.5,.2]]:[[0,1.22,.10],[.12,1.5,.13],[.25,1.32,.09]])post(p,m.sage,x,z,ring+dy-h/2,ring+dy+h/2,r*k);
   }
 
   // ---- 1. The two finger piers
@@ -179,17 +188,29 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
       span(p,m.fender,X(s*14.2),X(s*14.6),-1,3.15,t+k-.17,t+k+.17);box(p,m.fender,X(s*14.4),3.2,t+k,.52,.13,.46);
     }
     // Floors. The one at 9.1 is level with the link bridge; a ramp goes down through it to the upper deck of Pier 7.
-    span(p,m.white,X(-hw),X(hw),l2-.5,l2-.02,zs-1.2,end-.5);
-    mould(p,m.sage,[[0,l2-.32],[.14,l2-.3],[.14,l2-.16],[.24,l2-.12],[.24,l2+.02],[-.4,l2+.02]],rect(X(-hw),X(hw),zs-1.2,end-.5).reverse(),{closed:true,side:1});
+    // On Pier 7 the floor at 5.95 is cut along both sides for the gangways that fall to the berths.
+    const slot=S.slot,floor2=(mat,y0,y1,x,za,zb)=>{
+      if(museum){span(p,mat,X(-x),X(x),y0,y1,za,zb);return;}
+      span(p,mat,X(-x),X(x),y0,y1,za,slot.z0);span(p,mat,X(-x),X(x),y0,y1,slot.z1,zb);span(p,mat,X(-slot.u0),X(slot.u0),y0,y1,slot.z0,slot.z1);
+      if(x>slot.u1)for(const s of[-1,1])for(const[a,b]of[[slot.z0,gable-2.4],[gable+2.4,slot.z1]])span(p,mat,X(s*slot.u1),X(s*x),y0,y1,a,b);
+    };
+    S.floor2=floor2;
+    floor2(m.slab,l2-.3,l2-.02,hw,zs-1.2,end-.5);floor2(m.white,l2-.5,l2-.3,hw-1,zs-1.2,end-1.6);
+    const lip=[[0,l2-.2],[.12,l2-.18],[.12,l2-.1],[.2,l2-.07],[.2,l2+.02],[-.4,l2+.02]];
+    if(museum)mould(p,m.sage,lip,rect(X(-hw),X(hw),zs-1.2,end-.5).reverse(),{closed:true,side:1});
+    else{
+      mould(p,m.sage,lip,[[X(-hw),gable-2.4],[X(-hw),zs-1.2],[X(hw),zs-1.2],[X(hw),gable-2.4]],{side:1});
+      mould(p,m.sage,lip,[[X(hw),gable+2.4],[X(hw),end-.5],[X(-hw),end-.5],[X(-hw),gable+2.4]],{side:1});
+    }
     const hole=museum?null:[2.9,-1.5];
-    const floor3=(mat,y0,y1,out)=>{
-      // The museum's dark walls pass in front of its floor.
-      const x=(museum?12.1:hw-.35)+out;
+    const floor3=(mat,y0,y1,x)=>{
       if(!hole){span(p,mat,X(-x),X(x),y0,y1,zs-1.2,end-.8);return;}
       span(p,mat,X(-x),X(-hole[0]),y0,y1,zs-1.2,end-.8);span(p,mat,X(hole[0]),X(x),y0,y1,zs-1.2,end-.8);
       span(p,mat,X(-hole[0]),X(hole[0]),y0,y1,hole[1],end-.8);
     };
-    floor3(m.white,l3-.62,l3,0);
+    // A thin edge behind the columns; the deeper part of the slab stays in the shade. The museum's dark walls pass in
+    // front of its floor.
+    floor3(m.slab,l3-.3,l3,museum?12.1:hw-.55);floor3(m.white,l3-.62,l3-.3,museum?11.9:hw-2);
     span(p,m.white,X(-hw+.4),X(hw-.4),l4-.35,l4-.02,zs-1.2,end-.6);
     // Giant columns stand on the first floor, short ones below it.
     for(const z of S.cols)for(const s of[-1,1]){
@@ -199,13 +220,13 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
         if(!far)for(const y of[deck,l2])span(p,m.sage,X(s*(col-.5)),X(s*(col+.72)),y,y+.55,z-.52,z+.52);
         continue;
       }
-      column(p,X(s*col),z,deck,l2-.45,{r:.32});
+      column(p,X(s*col),z,deck,l2-.25,{r:.32});
       column(p,X(s*col),z,l2,l4,{r:.35,foot:1.2,ring:11.35});
     }
     for(const u of[-6.45,0,6.45]){
-      column(p,X(u),zn,deck,l2-.45,{r:.32});
+      column(p,X(u),zn,deck,l2-.25,{r:.32});
       if(!museum)column(p,X(u),zn,l2,l4,{r:.35,foot:1.2,ring:11.35});
-      else column(p,X(u),zn,l2,l3-.6,{r:.33,foot:1.2});
+      else column(p,X(u),zn,l2,l3,{r:.33,foot:1.2});
     }
     // Entablature, broken by the gables over the two berths and by the porches of the south stairs.
     for(const s of[-1,1]){
@@ -252,7 +273,7 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
         fan.position.set(X(s*(hw+.78)),11.95,gable);fan.rotation.y=s*PI/2;p.add(fan);
         span(p,m.white,x1,X(s*(hw+.78)),9.9,11.55,gable-1.75,gable+1.75);
       }else{
-        const disc=new T.Mesh(new T.CircleGeometry(.98,far?14:32),s>0?m.white:m.greySteel);
+        const disc=new T.Mesh(new T.CircleGeometry(s>0?.98:1.12,far?14:32),s>0?m.white:m.slab);
         disc.position.set(X(s*(hw+.79)),13.05,gable);disc.rotation.y=s*PI/2;p.add(disc);
       }
     }
@@ -265,7 +286,7 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
         const zz=k<0?a-.12:b+.12;
         alongX(p,m.coping,[[zz,e-.1],[zz,e+.32],[c,apex+.32],[c,apex-.1]],X(s*(hw+.35)),X(s*(hw+1.12)));
         alongX(p,m.white,[[zz,e-.22],[zz,e-.1],[c,apex-.1],[c,apex-.22]],x0,x1);
-        face(p,m.roof,[v(X(s*(hw+.36)),e+.16,zz),v(X(s*(hw+.36)),apex+.2,c),v(X(s*3),apex+.2,c),v(X(s*8),e+.16,zz)],v(0,2,k));
+        face(p,m.roof,[v(X(s*(hw+.36)),e+.16,zz),v(X(s*(hw+.36)),apex+.2,c),v(X(s*3),apex+.2,k<0?Math.max(c,-17.6):c),v(X(s*8),e+.16,k<0?-17.62:zz)],v(0,2,k));
         span(p,m.coping,X(s*(hw+.35)),X(s*(hw+1.1)),k<0?l4:l4+.9,e,zz-k*.0,zz-k*.5);
       }
       span(p,m.white,x0,X(s*7.2),l4,16.3,a+t,b-t);span(p,m.frame,X(s*7.3),X(s*7.44),l4,l4+2.2,c-.95,c+.95);
@@ -281,12 +302,12 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
     // From far away the floors need something dark behind the columns.
     if(far){
       if(museum){
-        span(p,m.charcoal,X(-12.2),X(12.2),deck,12.3,zs-.6,52.5);
-        for(let i=0;i<11;i++)if(i!==5)for(const s of[-1,1]){
+        span(p,m.charcoal,X(-12.2),X(12.2),deck,12.3,zs-.6,55.9);
+        for(let i=0;i<12;i++)if(i!==5)for(const s of[-1,1]){
           const a=S.cols[i]+.9,b=S.cols[i+1]-.9,x=X(s*12.2),o=X(s*12.32);
           span(p,s<0?m.cobalt:m.charcoal,x,o,l2+.1,8.9,a,b);span(p,m.paleBlue,x,o,8.9,9.7,a,b);span(p,m.glassMuseum,x,o,9.7,12.1,a,b);
         }
-        span(p,m.white,X(-13.85),X(13.85),l3-.5,l3-.05,50.2,58.1);span(p,m.paleBlue,X(-13.85),X(13.85),l3-.05,l3+.62,50.2,58.1);span(p,m.glassClerestory,X(-13.8),X(13.8),l3+.62,12.2,50.2,58.05);
+        span(p,m.cobalt,X(-12.35),X(12.35),l3-.32,l3+.45,55.9,57.75);span(p,m.glassBox,X(-12.35),X(12.35),l3+.45,12.3,55.9,57.7);
         face(p,m.glassPier,[[-2.9,14.15],[2.9,14.15],[2.9,15.75],[0,16.75],[-2.9,15.75]].map(([x,y])=>v(X(x),y,end+.03)),v(0,0,1));
       }else{
         span(p,m.frame,X(-9.6),X(9.6),l3,l4-.3,2,54);span(p,m.greySteel,X(-5),X(5),l2,l3-.6,2,44);span(p,m.greySteel,X(-4.2),X(4.2),deck,l2-.5,-4.5,40);
@@ -396,6 +417,12 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
     mould(p,m.sage,midCap,flip(mid),{closed:true});
     for(const s of[-1,1])span(p,m.terrace,s*5.5,s*14,Y(13.86),Y(13.95),-58.9,-37.1);
     span(p,m.terrace,-5.7,5.7,Y(15.98),Y(16.08),-57.4,-38.6);
+    // From across the water the red letters are one printed sheet, so that they stay letters and not dots.
+    const lettering=far&&new T.MeshStandardMaterial({roughness:.6,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,map:hk.canvas(912,480,(c,w)=>{
+      c.scale(80,80);c.fillStyle=c.strokeStyle="#b3262b";c.textAlign="center";c.textBaseline="middle";c.lineJoin="round";
+      S.arc("CENTRAL PIER",(ch,x,y,roll,wide)=>{c.save();c.translate(5.7+x,7.75-y);c.rotate(-roll);c.scale(wide,1);c.font=`900 1.5px ${S.serif}`;c.lineWidth=.08;c.fillText(ch,0,.05);c.strokeText(ch,0,.05);c.restore();});
+      c.font=`900 .95px ${S.song}`;c.lineWidth=.07;[..."中環碼頭"].forEach((ch,i)=>{c.fillText(ch,5.7+(i-1.5)*1.95,.95);c.strokeText(ch,5.7+(i-1.5)*1.95,.95);});
+    })});
     for(const[z,dir]of front){
       const zc=z-dir*1.5,at=d=>z+dir*d;
       // The big arch: a wall with a round-headed hole, a deep reveal, and glass behind two broad mullions.
@@ -409,20 +436,18 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
         face(p,mat,[q(r1,a,zc),q(r1,b,zc),q(r1,b,zb),q(r1,a,zb)],c.clone().negate());
       }};
       ring(4.78,5.12,zc-dir*.5,zc+dir*.13,m.sage);ring(4.62,4.78,zc-dir*.5,zc-dir*.18,m.cream);
-      const glass=new T.Mesh(new T.CircleGeometry(4.75,far?14:40,0,PI),m.glassPier);
+      const glass=new T.Mesh(new T.CircleGeometry(4.75,far?14:40,0,PI),m.glassArch);
       glass.position.set(0,cy,zc-dir*.42);if(dir<0)glass.rotation.y=PI;p.add(glass);
       for(const x of[-2.3,2.3]){const h=Math.sqrt(4.7**2-x*x);box(p,m.cream,x,cy+h/2,zc-dir*.32,.26,h,.2);}
       span(p,m.cream,-4.9,4.9,cy-.14,cy+.06,zc-dir*.42,zc+dir*.12);
       if(far){
-        // Lettering seen from across the water is two strokes of red.
-        for(let i=0;i<4;i++)box(p,m.red,(i-1.5)*2*-dir,Y(14.62),zc+dir*.08,.62,.62,.08);
-        for(let i=0;i<11;i++){if(i===7)continue;const a=PI*(133-i*8.6)/180;box(p,m.red,Math.cos(a)*5.75*dir,cy+Math.sin(a)*5.75,zc+dir*.08,.5,.55,.08);}
+        const o=new T.Mesh(new T.PlaneGeometry(11.4,6),lettering);o.position.set(0,cy+4.75,zc+dir*.15);if(dir<0)o.rotation.y=PI;p.add(o);
       }
       // Side blocks: round-headed window between tall panels, green piers at the corners.
       for(const s of[-1,1]){
         for(const x of[5.77,13.88])box(p,m.sage,s*x,(Y(7.7)+Y(13.25))/2,at(.05),.74,Y(13.25)-Y(7.7),.14);
         const g=new T.Shape(),w=.74,hh=3.02;g.moveTo(-w,0);g.lineTo(w,0);g.lineTo(w,hh);g.quadraticCurveTo(0,hh+.52,-w,hh);g.closePath();
-        const win=new T.Mesh(new T.ShapeGeometry(g,far?3:10),m.glassPier);win.position.set(s*9.75,Y(8.2),at(.03));if(dir<0)win.rotation.y=PI;p.add(win);
+        const win=new T.Mesh(new T.ShapeGeometry(g,far?3:10),m.glassWin);win.position.set(s*9.75,Y(8.2),at(.03));if(dir<0)win.rotation.y=PI;p.add(win);
         if(far){box(p,m.cream,s*9.75,Y(12.3),at(.03),7.4,.5,.06);box(p,m.cream,s*7.95,Y(10.6),at(.03),.4,5,.06);box(p,m.cream,s*11.6,Y(10.6),at(.03),.4,5,.06);}
       }
     }
@@ -465,7 +490,12 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
     // Wings: tall round columns, an open gallery on the upper floor and hipped ribbed roofs.
     for(const s of[-1,1]){
       const x0=17.9,x1=63,z0=-56.7,z1=-39.3,U=x=>s*x,xs=[U(x0),U(x1)].sort((a,b)=>a-b);
-      span(p,m.white,U(14.25),U(x1),Y(6.15),Y(7),z0,z1);
+      if(s>0)span(p,m.white,U(14.25),U(x1),Y(6.15),Y(7),z0,z1);
+      else{
+        // An escalator climbs through the east end (10 December 2026).
+        const{x0:a,x1:b,z0:c,z1:d}=S.well;
+        span(p,m.white,U(14.25),U(a),Y(6.15),Y(7),z0,z1);span(p,m.white,U(b),U(x1),Y(6.15),Y(7),z0,z1);span(p,m.white,U(a),U(b),Y(6.15),Y(7),z0,c);span(p,m.white,U(a),U(b),Y(6.15),Y(7),d,z1);
+      }
       span(p,m.white,U(x0),U(x1),Y(9.9),Y(10.1),z0+.2,z1-.2);
       // The low piece that ties the wing to the pavilion.
       span(p,m.darkFascia,U(14.25),U(x0),Y(9.55),Y(10.65),z0+.25,z1-.25);
@@ -482,7 +512,7 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
         // The way out to the bridge is wider: no column on its axis, its neighbours moved apart.
         for(const z of[z0-.05,z1+.05]){
           if(z>-48&&i===5)continue;
-          column(p,z>-48&&(i===4||i===6)?U(S.px+(i-5)*5.8):x,z,F,Y(10),{r:.36,foot:0,ring:Y(9.15)});
+          column(p,z>-48&&(i===4||i===6)?U(S.px+(i-5)*5.8):x,z,F,Y(10),{r:.36,foot:0,ring:Y(9.02),drum:true});
         }
         if(!far)for(const z of[z0+4.2,z1-4.2])column(p,x,z,F,Y(6.2),{r:.4,foot:0});
       }
@@ -494,9 +524,10 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
       rail(p,v(U(x1-.12),Y(7),z0+.2),v(U(x1-.12),Y(7),z1-.2));
       // Shops behind the galleries: glass and timber, no names. The middle of the west wing is an open hall.
       for(const[a,b]of[[18.6,36.5],[60.5,62.4]]){
-        if(b-a<3){span(p,m.white,U(a),U(b),Y(7),Y(9.9),-51,-45);continue;}
+        if(b-a<3){if(s>0)span(p,m.white,U(a),U(b),Y(7),Y(9.9),-51,-45);continue;}
         span(p,m.glassWarm,U(a),U(b),Y(7),Y(9.6),-52.9,-43.1);span(p,m.white,U(a-.1),U(b+.1),Y(9.35),Y(9.9),-53,-43);
-        span(p,m.glassWarm,U(a),U(b),F,Y(6.1),-51.6,-44.6);span(p,m.white,U(a-.1),U(b+.1),Y(5.5),Y(6.2),-51.7,-44.5);
+        // Under the wings the ground floor is an open colonnade round one plain white block (2015, 2023).
+        span(p,m.white,U(21),U(31.5),F,Y(6.2),-51.2,-45);
       }
     }
     // Glass canopy along the street front, stepping in over the middle.
@@ -517,9 +548,9 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
   }
 
   // ---- 3. Ferry at the east berth of Pier 7: outline and heights shared by both versions
-  const[bx,bz]=S.boat,HB=[[0,4.28],[4,4.28],[7.9,4.19],[10.9,3.98],[12.95,3.65],[14.55,3.11],[16.01,2.28],[17.09,1.22],[17.8,.03]];
+  const[bx,bz]=S.boat,HB=[[0,4.28],[4,4.28],[7.9,4.19],[10.9,3.98],[12.95,3.65],[14.55,2.98],[16.01,2.03],[17.09,1.0],[17.8,.03]];
   const half=z=>{z=Math.abs(z);for(let i=1;i<HB.length;i++)if(z<=HB[i][0]){const[a,b]=[HB[i-1],HB[i]],t=(z-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*t;}return .03;};
-  const sheer=z=>.42*(Math.abs(z)/17.8)**2.6;
+  const sheer=z=>.78*(Math.abs(z)/17.8)**2.3;
   // A band of the ship's side from y0 to y1, set in by `inset`, between two stations.
   function strake(mat,y0,y1,inset,z0,z1,step=1.2){
     const n=Math.max(1,Math.ceil((z1-z0)/step));
@@ -554,6 +585,15 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
     span(p,m.concrete,-64.6,64.6,F-.02,F+.14,g1-.22,g1+.04);
     span(p,m.brick,-64.6,64.6,d-.5,F-.03,-63.4,-59.6);
     span(p,m.asphalt,-64.6,64.6,d-.5,F-.17,-64,-63.4);
+    if(onMap){
+      // The map is flat and lies at the level of the promenade: Man Kwong Street and the plazas at both ends slope down
+      // to it, so that no wall stands towards the street.
+      alongX(p,m.road,[[-64,F-.17],[-64,d-.3],[-79,d-.3],[-79,d+.02]],-64.6,64.6);
+      for(const s of[-1,1]){
+        alongZ(p,m.brick,[[s*64.6,F-.03],[s*72.4,d+.02],[s*72.4,d-.3],[s*64.6,d-.3]],-63.4,-38.5);
+        face(p,m.road,[v(s*64.6,F-.17,-64),v(s*64.6,d+.02,-79),v(s*72.4,d+.02,-64)],UP);face(p,m.brick,[v(s*64.6,F-.1,-64),v(s*72.4,d+.02,-64),v(s*72.4,d+.02,-63.4),v(s*64.6,F-.03,-63.4)],UP);
+      }
+    }
     // Garden between the two levels, cut by the steps under the bridges and two narrow flights at the pavilion.
     const gaps=[[-55.6,-42.5],[-11,-8.4],[8.4,11],[42.5,55.6]],edges=[-64.6,...gaps.flat(),64.6];
     for(let i=0;i<edges.length;i+=2)if(edges[i+1]-edges[i]>1){
@@ -570,6 +610,8 @@ window.buildCentralFerry=function buildCentralFerry(detail="studio"){
         if(gaps.some(([a,b])=>x>a-.7&&x<b+.7))continue;
         const h=2+.9*Math.abs(Math.sin(x*3.7));put(p,cone,m.leafDark,x,d+.9+h/2,-30.6+.5*Math.sin(x*5),.62,h,.62,x);
       }
+      // Spreading trees on the street side of the east wing.
+      for(const[x,r]of[[-22.5,4.4],[-32,4.8],[-42,4.2]]){post(p,m.bark,x,-61.8,F,F+5,.2,rod);put(p,new T.IcosahedronGeometry(1,1),m.leaf,x,F+6.6,-61.6,r,1.7,r*.82);}
       for(const s of[-1,1])for(const x of[16.6,21.2,27.9,31.7,37.4,60.4]){post(p,m.bark,s*x,-34.8,F,F+8.2,.17,rod);put(p,crown,m.leaf,s*x,F+9,-34.8,2.3,1.5,2.3,x);}
     }
     for(const[a,b]of gaps){

@@ -2,7 +2,7 @@
 window.centralFerrySigns=k=>{
   const{T,S,Y,m,hk,v,PI,span,hall,pier7,pier8}=k,{deck,l2,l3,l4,hw,gable}=S;
   const SONG='"Songti TC","Noto Serif CJK TC","Noto Serif TC","PMingLiU",serif',KAI='"Kaiti TC","BiauKai","DFKai-SB","LXGW WenKai TC",'+SONG,HEI='"PingFang TC","Noto Sans CJK TC","Noto Sans TC","Microsoft JhengHei",sans-serif',
-    ROMAN='"Hoefler Text","Big Caslon",Georgia,"Times New Roman",serif',SANS='"Frutiger","Myriad Pro","Helvetica Neue",Arial,sans-serif',NARROW='"Avenir Next Condensed","Helvetica Neue Condensed","Arial Narrow","Liberation Sans Narrow",Impact,sans-serif';
+    DIDONE='"Bodoni 72","Bodoni MT","Didot","Playfair Display",Georgia,serif',ROMAN='"Hoefler Text","Big Caslon",Georgia,"Times New Roman",serif',SANS='"Frutiger","Myriad Pro","Helvetica Neue",Arial,sans-serif',NARROW='"Avenir Next Condensed","Helvetica Neue Condensed","Arial Narrow","Liberation Sans Narrow",Impact,sans-serif';
   const panel=new T.PlaneGeometry(1,1),blue="#254a86";
   // A printed face. paint draws on a canvas of w by h metres at `res` pixels a metre.
   function print(p,w,h,x,y,z,yaw,paint,{res=220,clear=false,glow=0}={}){
@@ -27,8 +27,8 @@ window.centralFerrySigns=k=>{
   function raised(p,ch,size,x,y,z,yaw,roll,font,wide=1){
     const key=ch+font;
     if(!letters.has(key)){
-      const map=hk.canvas(256,256,(c,w)=>{c.textAlign="center";c.textBaseline="middle";c.font=`900 196px ${font}`;c.fillStyle=c.strokeStyle="#fff";c.lineWidth=9;c.lineJoin="round";c.fillText(ch,w/2,w*.54);c.strokeText(ch,w/2,w*.54);});
-      const make=color=>{const q=new T.MeshStandardMaterial({color,map,alphaTest:.5,roughness:.5,side:T.DoubleSide});return q;};
+      const map=hk.canvas(512,512,(c,w)=>{c.textAlign="center";c.textBaseline="middle";c.font=`900 392px ${font}`;c.fillStyle=c.strokeStyle="#fff";c.lineWidth=font===S.song?26:20;c.lineJoin="round";c.fillText(ch,w/2,w*.54);c.strokeText(ch,w/2,w*.54);});
+      const make=color=>{const q=new T.MeshStandardMaterial({color,map,alphaTest:.5,roughness:.5,side:T.DoubleSide});q.emissive=new T.Color(color);q.emissiveMap=map;q.emissiveIntensity=0;lit.push([q,.55]);return q;};
       letters.set(key,[make("#7d1b1f"),make("#c0282d")]);
     }
     const g=new T.Group();g.position.set(x,y,z);g.rotation.y=yaw;
@@ -37,14 +37,10 @@ window.centralFerrySigns=k=>{
   }
   for(const[z,dir]of[[-38.4,1],[-57.6,-1]]){
     const yaw=dir>0?0:PI;
-    [..."中環碼頭"].forEach((c,i)=>raised(hall,c,.78,(i-1.5)*2*dir,Y(14.62),z+dir*.01,yaw,0,SONG));
-    const word="CENTRAL PIER",a0=132.5,a1=47.5;
-    [...word].forEach((c,i)=>{if(c===" ")return;const a=(a0+(a1-a0)*i/(word.length-1))*PI/180;raised(hall,c,.82,Math.cos(a)*5.72*dir,Y(7.87)+Math.sin(a)*5.72,z+dir*.01,yaw,a-PI/2,NARROW,c==="I"?.8:.95);});
+    [..."中環碼頭"].forEach((c,i)=>raised(hall,c,.86,(i-1.5)*1.95*dir,Y(14.95),z+dir*.01,yaw,0,S.song));
+    S.arc("CENTRAL PIER",(c,x,y,roll,wide)=>raised(hall,c,1.04,x*dir,Y(7.87)+y,z+dir*.01,yaw,roll,S.serif,wide));
   }
-  {
-    const word="CENTRAL PIER",a0=134,a1=46;
-    [...word].forEach((c,i)=>{if(c===" ")return;const a=(a0+(a1-a0)*i/(word.length-1))*PI/180;raised(pier7,c,.52,S.px+Math.cos(a)*3.5,14+Math.sin(a)*3.5,S.end+.01,0,a-PI/2,NARROW,c==="I"?.8:.95);});
-  }
+  S.arc("CENTRAL PIER",(c,x,y,roll,wide)=>raised(pier7,c,.70,S.px+x,14+y,S.end+.01,0,roll,S.serif,wide*1.05),3.5,86);
 
   // ---- Lower entrance of Pier 7 (2013, 2022): white pillars with a blue box on top, a long blue board between.
   for(const s of[-1,1]){
@@ -66,21 +62,35 @@ window.centralFerrySigns=k=>{
   // Over the west door of the pavilion, read on the way out to the pier.
   back(hall,14.55,Y(9.2),-41.6,.1,.44,4.4);
   print(hall,4.3,.4,14.49,Y(9.2),-41.6,-PI/2,(c,w,h)=>{c.fillStyle=blue;c.fillRect(0,0,w,h);text(c,"往 尖 沙 咀",1.1,.21,.27,KAI);text(c,"To  Tsim  Sha  Tsui",3,.22,.25,SANS);},{glow:.8,res:260});
-  // Exit signs on both floors.
-  for(const y of[l2-.86,l3-.98])for(const z of[-9,17])print(pier7,1.1,.36,S.px+1.4,y,z,PI,(c,w,h)=>{c.fillStyle="#eef4ee";c.fillRect(0,0,w,h);text(c,"EXIT 出口",w/2,h/2,.23,HEI,"#1c8a55");},{glow:1});
+  // The beam over the way in to Pier 8 (10 December 2026).
+  print(pier8,5.2,1.5,-S.px-1.9,6.65,-19.86,PI,(c,w)=>{text(c,"HONG KONG",.25,.24,.26,SANS,"#24356e","left");text(c,"maritime museum",1.35,.66,"700 .46",DIDONE,"#24356e","left");text(c,"香港海事博物館",1.35,1.17,.46,SONG,"#24356e","left");},{clear:true,res:200,glow:.4});
 
+  // Two blue boards on stands at the mouth of the bridge repeat it (2014).
+  for(const s of[-1,1]){const x=S.px+s*2.95;back(hall,x,Y(7)+1.0,-39.7,.78,1.9,.12);
+    print(hall,.74,1.84,x,Y(7)+1.0,-39.77,PI,(c,w,h)=>{c.fillStyle=blue;c.fillRect(0,0,w,h);text(c,"往尖沙咀",w/2,.16,.14,KAI);text(c,"(上層入口)",w/2,.33,.12,KAI);text(c,"To Tsim Sha Tsui",w/2,.49,.08,SANS,"#fff","center",w-.08);arrow(c,w/2,.70,.2,s>0?PI*.75:-PI*.75);text(c,"往公眾觀景層",w/2,1.0,.11,KAI);text(c,"及餐廳",w/2,1.14,.11,KAI);text(c,"Public Viewing Deck",w/2,1.30,.07,SANS,"#fff","center",w-.08);text(c,"& Restaurant",w/2,1.40,.07,SANS);arrow(c,w/2,1.62,.2,s>0?PI*.75:-PI*.75);},{glow:.8,res:380});}
+  // Blue side of the escalator (2025, 2026).
+  {const e=k.escalator,q=e.at(.56,-.12,e.z),o=print(hall,6.2,.62,q.x,q.y,q.z,PI,(c,w,h)=>{text(c,"香港海事博物館",1.35,h/2,.33,HEI);text(c,"Hong Kong Maritime Museum",4.35,h/2,.27,SANS);},{clear:true,res:200,glow:.5});o.rotation.order="YXZ";o.rotation.z=-e.roll;}
+  // Shop names that can be read in the gallery of the west wing (6 March 2026), plain lettering on their hanging boards.
+  {
+    const gz=-43.02;
+    const oval=(x,s,bg,ink,font,wide=1)=>{const y=Y(9.02),z=gz+.62;k.beam(hall,m.frame,v(x,y+.42,gz),v(x,y+.42,z+.5),.035,.035);for(const yaw of[PI/2,-PI/2]){const o=print(hall,.98,.52,x+Math.sin(yaw)*.02,y,z,yaw,(c,w,h)=>{c.fillStyle="#e7dfc8";c.beginPath();c.ellipse(w/2,h/2,w/2,h/2,0,0,7);c.fill();c.fillStyle=bg;c.beginPath();c.ellipse(w/2,h/2,w/2-.03,h/2-.03,0,0,7);c.fill();text(c,s,w/2,h/2,.2*wide,font,ink,"center",w-.2);},{clear:true,res:300,glow:.4});}};
+    oval(26.2,"Laurence Lai","#22312f","#d8d6c4",ROMAN,.72);oval(31.9,"自然派","#c4502c","#fbf4e2",SONG);oval(36.4,"SUBWAY","#1f2e33","#c9d3d0",SANS,.75);
+    print(hall,1.9,.62,21.3,Y(9.13),gz+.12,0,(c,w,h)=>{text(c,"STAR",w/2,h/2,"900 .62",SANS,"#e2a51f","center",w);},{clear:true,res:260,glow:.9});
+  }
   // ---- Museum: name on the bridge (2015), and on the gables over the berths (2014 with the junk, 2023 a plain grey disc).
   const b=S.l3-.62;
   print(pier8,11.6,.95,-S.px+6.93,b,-30,PI/2,(c,w,h)=>{text(c,"香港海事博物館",2.3,h/2,.56,SONG,"#27509a");junk(c,w/2-.35,h/2-.05,.42,"#3a78b8");text(c,"HONG KONG  MARITIME MUSEUM",w-2.75,h/2,.40,SANS,"#27509a","center",5.1);},{clear:true,res:170});
-  for(const s of[-1,1])print(pier8,4.7,2.1,-S.px+s*(hw+.765),10.72,gable,s*PI/2,(c,w)=>{const q=s>0?"#2b5488":"#3e4241";text(c,"香港海事博物館",w/2,.42,.52,SONG,q);text(c,"HONG KONG",w/2,1.05,.40,SANS,q);text(c,"MARITIME MUSEUM",w/2,1.6,.46,SANS,q,"center",4.4);},{clear:true,res:200});
-  print(pier8,1.8,1.8,-S.px+hw+.80,13.05,gable,PI/2,(c,w)=>junk(c,w/2,w/2-.05,.72,"#2f6fb0"),{clear:true});
+  for(const s of[-1,1])print(pier8,4.8,2.1,-S.px+s*(hw+.775),10.62,gable,s*PI/2,(c,w)=>{const q=s>0?"#2b5488":"#2f3231";text(c,"香港海事博物館",w/2,.44,`900 .56`,SONG,q);text(c,"HONG KONG",w/2,1.04,`700 .36`,SANS,q);text(c,"maritime museum",w/2,1.58,`900 .66`,DIDONE,q,"center",4.5);},{clear:true,res:200});
+  print(pier8,1.8,1.8,-S.px+hw+.80,13.12,gable,PI/2,(c,w)=>junk(c,w/2,w/2-.05,.72,"#2f6fb0"),{clear:true});
 
   // ---- Name of the ferry on both bows, as on the boat photographed at this berth in 2023 and 2025.
   for(const s of[-1,1])for(const e of[-1,1]){
     const z=e*13.1,x=k.bx+s*(k.half(z)+.11),
-      g=print(k.boat,2.7,.42,x,1.98+k.sheer(z),k.bz+z,s*PI/2,(c,w,h)=>{text(c,"星",.22,h/2,.35,SONG,"#d9b45a");text(c,"DAY STAR",w/2,h/2,.33,SANS,"#d9b45a");text(c,"晨",w-.22,h/2,.35,SONG,"#d9b45a");},{clear:true,res:300});
+      g=print(k.boat,2.7,.42,x,1.98+k.sheer(z),k.bz+z,s*PI/2,(c,w,h)=>{text(c,"星",.22,h/2,"900 .34",SONG,"#e0bd66");c.letterSpacing=".045px";text(c,"DAY STAR",w/2,h/2,"900 .31",ROMAN,"#e0bd66");c.letterSpacing="0px";text(c,"晨",w-.22,h/2,"900 .34",SONG,"#e0bd66");},{clear:true,res:300});
     // Turn with the curve of the bow.
     g.rotation.y=Math.atan2(s,-(k.half(z+.9)-k.half(z-.9))/1.8);
+    // White draught marks beside the stem: 10, 9, 8 going down.
+    const zz=e*16.55,q=print(k.boat,.34,1.15,k.bx+s*.58,.86,k.bz+zz,Math.atan2(s,e*1.1),(c,w)=>["10","9","8"].forEach((t,i)=>text(c,t,w/2,.17+i*.38,"700 .24",SANS,"#e8e8e0")),{clear:true,res:200});q.rotation.order="YXZ";q.rotation.x=.12;
   }
   return{setNight(on){for(const[q,g]of lit)q.emissiveIntensity=on?g:0;}};
 };

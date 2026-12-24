@@ -28,6 +28,14 @@ window.centralFerryPavilion=k=>{
       put(p,cube,m.white,x,Y(y)+.20,zz+dir*1.12,.44,.16,.34,new T.Quaternion().setFromAxisAngle(v(1,0,0),dir*.45));
     }
   }
+  // What shows through the arches by day: a dark room, ceiling beams, hanging lamps. After dark the room is lit.
+  {
+    const paint=on=>hk.canvas(512,512,(c,w)=>{c.fillStyle=on?"#b9c2a0":"#1a2421";c.fillRect(0,0,w,w);const g=c.createLinearGradient(0,0,0,256);g.addColorStop(0,on?"#6c7760":"#111816");g.addColorStop(.6,on?"#d9ddb9":"#2b3732");g.addColorStop(1,on?"#8b9276":"#18211e");c.fillStyle=g;c.fillRect(0,0,w,256);
+      c.fillStyle=on?"#8d947b":"#3a4741";for(let i=0;i<9;i++){c.beginPath();const x=256+(i-4)*66,q=256+(i-4)*24;c.moveTo(x-9,0);c.lineTo(x+9,0);c.lineTo(q+4,120);c.lineTo(q-4,120);c.fill();}c.fillRect(0,118,w,5);
+      c.fillStyle=on?"#fffbe0":"#b9b48e";for(const[x,y,a]of[[120,96,8],[196,108,6],[256,92,9],[322,108,6],[398,96,8],[230,140,4],[284,140,4]]){c.beginPath();c.arc(x,y,a,0,7);c.fill();}
+      c.fillStyle=on?"#5f6852":"#0f1513";for(const[x,a,b]of[[70,30,70],[150,12,48],[205,46,40],[300,14,52],[352,60,34],[440,18,60]])c.fillRect(x,256-b,a,b);});
+    m.glassArch.map=paint(false);m.glassArch.emissive=new T.Color("#fff");m.glassArch.emissiveMap=paint(true);m.glassArch.emissiveIntensity=0;k.lit.push([m.glassArch,.75],[m.glassWin,.55]);
+  }
   // Flanks: one broad white field in a cream border.
   for(const s of[-1,1]){
     const x=s*14.25,q=(z0,z1,y0,y1,mm=m.cream,d=.05)=>span(p,mm,x,x+s*d,Y(y0),Y(y1),z0,z1);
@@ -45,7 +53,9 @@ window.centralFerryPavilion=k=>{
   mat.shade(paint,"cupola",`
     float r=length(hkPos.xz-vec2(0.,${tz.toFixed(2)})),y=hkPos.y-${Y(22.3).toFixed(2)};
     vec3 green=vec3(.362,.434,.266)/vec3(.694,.638,.503);
-    float trim=y<1.665||r>2.62?1.:0.;outgoingLight*=mix(vec3(1.),green,trim);
+    // The frieze is wall, white like the chamber under it; brackets, corners and eaves are green.
+    vec2 fd=abs(hkPos.xz-vec2(0.,${tz.toFixed(2)}));float wall=step(y,.93)*step(max(fd.x,fd.y),2.05)*step(min(fd.x,fd.y),1.63);
+    float trim=(y<1.665||r>2.62?1.:0.)*(1.-wall);outgoingLight*=mix(vec3(1.),vec3(.93,.92,.88)/vec3(.85,.82,.74),wall);outgoingLight*=mix(vec3(1.),green,trim);
     // The dome is pale and streaked; the little windows are dark inside.
     float a=hsValue(vec2(atan(hkPos.x,hkPos.z+${(-tz).toFixed(2)})*7.,y*.7)),b=hsValue(q*vec2(4.,3.));
     outgoingLight*=.90+.12*b;outgoingLight*=mix(vec3(1.),vec3(.76,.75,.68),smoothstep(.55,.85,a)*.8);
@@ -68,12 +78,12 @@ window.centralFerryPavilion=k=>{
     add(lathe,m.sage,0,0,0);add(disc,m.dial,0,0,.05,.965);
     // Keystone over the dial, cut like a wedge.
     const at=(x,y,z)=>v(x,y,z).applyAxisAngle(v(0,1,0),a).add(g.position);
-    k.solid(p,m.sage,[at(-.24,1.30,0),at(.24,1.30,0),at(.36,1.86,0),at(-.36,1.86,0)],[at(-.24,1.30,.46),at(.24,1.30,.46),at(.36,1.86,.46),at(-.36,1.86,.46)]);
+    k.solid(p,m.sage,[at(-.22,1.30,0),at(.22,1.30,0),at(.36,2.12,0),at(-.36,2.12,0)],[at(-.22,1.30,.40),at(.22,1.30,.40),at(.36,2.12,.46),at(-.36,2.12,.46)]);
     const pair=[[.52,.062,.075,"h"],[.80,.045,.095,"m"]].map(([l,w,z,id])=>{const o=new T.Mesh(new T.PlaneGeometry(w,l+.16).translate(0,l/2-.08,0),ink);o.position.z=z;g.add(o);return[id,o];});
     add(new T.CircleGeometry(.05,14),ink,0,0,.10);hands.push(Object.fromEntries(pair));
     // Bead drops down the chamfered corner.
     const c=a+PI/4,x=Math.sin(c)*2.53,z=tz+Math.cos(c)*2.53;
-    box(p,m.sage,x,Y(21.98),z,.62,.14,.16,c);for(let j=0;j<6;j++)put(p,bead,m.white,x*1.012,Y(21.72)-j*.27,tz+(z-tz)*1.012,.12,.145,.09,c);
+    box(p,m.sage,x,Y(22.28),z,.62,.12,.16,c);for(let j=0;j<6;j++)put(p,bead,m.white,x*1.012,Y(21.72)-j*.27,tz+(z-tz)*1.012,.12,.145,.09,c);
   }
   const zone=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Hong_Kong",hour:"numeric",minute:"numeric",second:"numeric",hourCycle:"h23"});
   let shown=-1;
@@ -94,29 +104,88 @@ window.centralFerryPavilion=k=>{
   for(const x of[-14.6,-11.4,-8.2,-3.4,0,3.4,8.2,11.4,14.6])put(p,cube,m.greySteel,x,Y(6.72),-61.5+(Math.abs(x)<5?.7:0),.5,.18,.3,new T.Quaternion().setFromAxisAngle(v(1,0,0),.5));
 
   // ---- Wings
+  // Shop fronts painted as one looks into them: green frames, a lit ceiling, shelves in perspective, plain posters.
+  const front=n=>{
+    const paint=on=>hk.canvas(1024,440,(c,w,h)=>{
+      const r=hk.rng(40+n),wall=["#5d5140","#4a5552","#6a5a44","#3f4a4e","#5b4a40"][n],goods=[["#c9973f","#a8452f","#d8c79a"],["#7d8f97","#c7c2b0","#50636b"],["#b5562c","#d8a24a","#6f8a4a"],["#8a9aa0","#cfcabb","#3f5a66"],["#a33f35","#d9b06a","#6a7f5a"]][n];
+      c.fillStyle=wall;c.fillRect(0,0,w,h);
+      // Room: ceiling with tubes, back wall, floor.
+      c.fillStyle=on?"#efe6cc":"#8b8678";c.beginPath();c.moveTo(0,0);c.lineTo(w,0);c.lineTo(w*.78,110);c.lineTo(w*.22,110);c.fill();
+      c.fillStyle="#fff8e2";for(let i=0;i<4;i++){c.save();c.translate(w*(.2+.2*i),30+20*(i%2));c.fillRect(-52,-4,104,8);c.restore();}
+      c.fillStyle="#74695a";c.beginPath();c.moveTo(0,h);c.lineTo(w,h);c.lineTo(w*.78,300);c.lineTo(w*.22,300);c.fill();
+      c.fillStyle="#4e463a";c.fillRect(w*.22,110,w*.56,190);
+      for(let y=0;y<4;y++){c.fillStyle="#2c2721";c.fillRect(w*.22,150+y*45,w*.56,4);for(let x=w*.225;x<w*.77;x+=11+r()*8){const q=14+r()*22;c.fillStyle=goods[Math.floor(r()*3)];c.fillRect(x,150+y*45-q,9,q);}}
+      for(const s of[0,1])for(let y=0;y<3;y++)for(let i=0;i<8;i++){const t=i/8,x=s?w-t*w*.2:t*w*.2,q=(1-t*.45);c.fillStyle=goods[Math.floor(r()*3)];c.fillRect(x+(s?-22:4),110+y*85*q+t*40,18*q,(30+r()*34)*q);}
+      // Counter and stock.
+      c.fillStyle="#8a6d4c";c.fillRect(w*.56,280,w*.25,90);c.fillStyle="#2a2521";c.fillRect(w*.56,274,w*.25,8);for(let i=0;i<4;i++){c.fillStyle=["#b08b5b","#a47d4c"][i%2];c.fillRect(60+i*38,h-70-(i%2)*46,46,62);}
+      c.fillStyle="rgba(18,26,24,"+(on?0:.40)+")";c.fillRect(0,0,w,h);
+      // Posters on the glass, no words; a curtain of clear strips in the doorway.
+      for(let i=0;i<4;i++){const x=[34,170,690,860][i],b=90+r()*60;if((i+n)%4===3)continue;c.fillStyle=["#dcd8c8","#c9d8cf","#e2c9a0","#cdd6dd"][Math.floor(r()*4)];c.fillRect(x,150+40*r(),104,b+60);c.fillStyle=goods[Math.floor(r()*3)];c.fillRect(x+10,165+44*r(),84,b*.55);}
+      c.fillStyle="rgba(210,222,218,.16)";for(let x=430;x<580;x+=18)c.fillRect(x,64,13,h-70);
+      // Frames: transom, door, mullions.
+      c.fillStyle="#21423c";c.fillRect(0,0,w,16);c.fillRect(0,h-30,w,30);c.fillRect(0,58,w,12);for(const x of[0,204,414,586,794,w-18])c.fillRect(x,0,18,h);c.fillStyle="#335a52";for(const x of[3,207,417,589,797])c.fillRect(x,0,4,h);c.fillStyle="#c9cbc6";c.fillRect(566,190,6,90);
+    });
+    const q=new T.MeshStandardMaterial({map:paint(false),roughness:.25,emissive:"#fff",emissiveMap:paint(true),emissiveIntensity:.10});k.lit.push([q,.85,.10]);return q;
+  },shops=[0,1,2,3,4].map(front);
   for(const s of[-1,1]){
     const U=x=>s*x,z0=-56.7,z1=-39.3,fy=Y(7);
-    span(p,m.tile,U(14.3),U(62.9),fy-.02,fy+.014,z0+.15,z1-.15);span(p,m.white,U(14.3),U(17.86),Y(9.48),Y(9.56),z0+.3,z1-.3);span(p,m.white,U(14.3),U(62.9),Y(6.15)-.02,Y(6.15)+.02,z0+.2,z1-.2);
+    const well=S.well,plate=(mm,a,b,y0,y1,c,d)=>{
+      if(s>0){span(p,mm,U(a),U(b),y0,y1,c,d);return;}
+      span(p,mm,U(a),U(well.x0),y0,y1,c,d);span(p,mm,U(well.x1),U(b),y0,y1,c,d);span(p,mm,U(well.x0),U(well.x1),y0,y1,c,well.z0);span(p,mm,U(well.x0),U(well.x1),y0,y1,well.z1,d);
+    };
+    plate(m.tile,14.3,62.9,fy-.02,fy+.014,z0+.15,z1-.15);span(p,m.white,U(14.3),U(17.86),Y(9.48),Y(9.56),z0+.3,z1-.3);plate(m.white,14.3,62.9,Y(6.15)-.02,Y(6.15)+.02,z0+.2,z1-.2);
     // Beams below the upper floor.
-    for(let x=18;x<63;x+=3.2)span(p,m.white,U(x-.16),U(x+.16),Y(5.8),Y(6.2),z0+.1,z1-.1);
+    for(let x=18;x<63;x+=3.2)if(s>0||x<well.x0||x>well.x1)span(p,m.white,U(x-.16),U(x+.16),Y(5.8),Y(6.2),z0+.1,z1-.1);
     // Galleries: sloping white slats overhead, hanging bell lamps, black cast seats, dark shop frames.
     for(const[ze,g]of[[z0,1],[z1,-1]]){
-      for(let x=18.4;x<36.8;x+=.62)beam(p,m.white,v(U(x),Y(9.45),ze+g*.5),v(U(x),Y(9.9),ze+g*3.8),.16,.07);
+      face(p,m.slat,[v(U(18.1),Y(9.42),ze+g*.35),v(U(37),Y(9.42),ze+g*.35),v(U(37),Y(9.86),ze+g*3.8),v(U(18.1),Y(9.86),ze+g*3.8)],v(0,-1,0));
+      for(let x=18.6;x<38;x+=2.15)beam(p,m.capital,v(U(x),Y(9.36),ze+g*.35),v(U(x-1.1),Y(9.80),ze+g*3.8),.16,.11);
+      beam(p,m.white,v(U(18.1),Y(9.3),ze+g*.62),v(U(37),Y(9.3),ze+g*.62),.06,.06,rod);
+      // Pierced beams with a star at either end run from column to column.
+      {const at=[];for(let i=0;i<=7;i++){if(g<0&&i===5)continue;at.push(g<0&&(i===4||i===6)?S.px+(i-5)*5.8:19+6.129*i);}
+        for(let i=0;i+1<at.length;i++){const a=at[i]+.42,b=at[i+1]-.42;put(p,k.panel,k.fascia,U((a+b)/2),Y(9.68),ze-g*.05,b-a,.46,1,0);span(p,m.frame,U(a),U(b),Y(9.90),Y(9.95),ze-g*.05-.13,ze-g*.05+.13);}}
       for(let x=19.8;x<37;x+=3.1){post(p,m.frame,U(x),ze+g*2.1,Y(9.2),Y(9.7),.012,rod);put(p,new T.CylinderGeometry(.45,1,1,12),m.frame,U(x),Y(9.1),ze+g*2.1,.17,.2,.17);put(p,new T.SphereGeometry(1,10,6),m.lamp,U(x),Y(8.99),ze+g*2.1,.1,.09,.1);}
       for(let x=21.4;x<36;x+=5.8)seat(U(x),fy,ze+g*.62,g>0?0:PI);
-      for(const[y0,y1,zz]of[[7,9.35,ze+g*3.78],[F-2.1,5.5,ze+g*5.08]])for(let x=18.7;x<36.6;x+=1.5)span(p,m.frame,U(x-.04),U(x+.04),Y(y0),Y(y1),zz-g*.05,zz+g*.03);
+      // Three shops between posts clad in timber laths, each front painted with what stands behind its glass.
+      [[18.62,24.05],[25.15,30.05],[31.15,36.48]].forEach(([a,b],i)=>{const o=new T.Mesh(k.panel,shops[(i+(g>0?1:0)+(s>0?0:2))%shops.length]);o.scale.set(b-a,2.28,1);o.position.set(U((a+b)/2),Y(8.15),ze+g*3.70);if(g>0)o.rotation.y=PI;p.add(o);});
       for(const y of[7.05,9.3])span(p,m.frame,U(18.6),U(36.5),Y(y)-.06,Y(y)+.06,ze+g*3.72,ze+g*3.8);
     }
     for(const x of[18.55,36.55])span(p,m.white,U(x-.12),U(x+.12),fy,Y(9.9),-53,-43);
     span(p,m.frame,U(18.36),U(18.44),fy,Y(9.3),-52.2,-43.8);
     for(let z=-51.9;z<-44.2;z+=1.56)span(p,k.m.inner,U(18.30),U(18.38),fy+.12,Y(9.15),z,z+1.4);
-    for(const x of[24.6,30.6])span(p,m.timber,U(x-.55),U(x+.55),fy,Y(9.4),-52.98,-43.02);
+    for(const x of[24.6,30.6]){span(p,m.timber,U(x-.55),U(x+.55),fy,Y(9.4),-53.02,-42.98);for(let i=0;i<7;i++)for(const z of[-53.05,-42.95])span(p,m.timber,U(x-.53+i*.16),U(x-.43+i*.16),fy,Y(9.4),z-.03,z+.03);}
     // Open hall at the head of the bridge: beams that fan out towards the street, bell lamps on rods.
     const cx=S.px,fan=(i,t)=>cx+i*(1.7+1.0*t);
     for(let i=-4;i<=4;i++){const a=v(U(fan(i,0)),Y(9.72),-40.2),b=v(U(fan(i,1)),Y(9.72),-55.8);beam(p,m.white,a,b,.34,.36);beam(p,m.sage,a.clone().add(v(0,-.19,0)),b.clone().add(v(0,-.19,0)),.24,.03);
-      if(i%2)put(p,new T.CylinderGeometry(1,1,1,12),m.lamp,U(fan(i,.1)),Y(9.48),-41.6,.11,.05,.11);}
-    for(const x of[-5.4,5.4])for(const z of[-45,-51]){post(p,m.frame,U(cx+x*.5),z,Y(9.4),Y(9.9),.012,rod);put(p,new T.CylinderGeometry(.4,1,1,14),m.white,U(cx+x*.5),Y(9.3),z,.2,.24,.2);}
-    for(const x of[38.5,59.6])for(const z of[-53,-43])k.column(p,U(x),z,fy,Y(9.9),{r:.34,foot:0,ring:Y(9.3)});
+      if(i%2)for(const t of[.09,.91]){put(p,new T.CylinderGeometry(1,1,1,12),k.tube,U(fan(i,t)),Y(9.44),-40.2-15.6*t,.12,.06,.12);put(p,new T.CylinderGeometry(1,1,1,12),m.greySteel,U(fan(i,t)),Y(9.51),-40.2-15.6*t,.15,.10,.15);}
+      for(const e of[-.8,.8])beam(p,m.white,v(U(fan(i+e*.5,.05)),Y(9.82),-41),v(U(fan(i+e*.5,.95)),Y(9.82),-55),.03,.03,rod);}
+    for(const x of[-5.4,5.4])for(const z of[-45,-51]){post(p,m.frame,U(cx+x*.5),z,Y(9.2),Y(9.9),.012,rod);put(p,new T.CylinderGeometry(.45,1,1,12),m.frame,U(cx+x*.5),Y(9.1),z,.17,.2,.17);put(p,new T.SphereGeometry(1,10,6),k.tube,U(cx+x*.5),Y(8.99),z,.1,.09,.1);}
+    for(const x of s>0?[38.5,59.6]:[38.5])for(const z of[-53,-43])k.column(p,U(x),z,fy,Y(9.9),{r:.34,foot:0,ring:Y(9.3)});
+  }
+  // Ground floor of the wings: stepped stone feet to the columns, framed blank boards and steel doors on the white block.
+  for(const s of[-1,1]){
+    for(let i=0;i<=7;i++)for(const z of[-56.75,-39.25]){if(z>-48&&i===5)continue;const x=s*(z>-48&&(i===4||i===6)?S.px+(i-5)*5.8:19+6.129*i);post(p,m.stone,x,z,F,F+.24,.66);post(p,m.stone,x,z,F+.24,F+.42,.53);}
+    for(const[z,g]of[[-51.2,-1],[-45,1]]){
+      for(const[a,b]of[[21.5,25.4],[25.7,28.2]]){span(p,m.greySteel,s*a,s*b,F+.32,F+3.0,z,z+g*.05);span(p,m.slab,s*(a+.09),s*(b-.09),F+.41,F+2.91,z,z+g*.065);}
+      for(const x of[29.3,30.45]){span(p,m.steel,s*(x-.54),s*(x+.54),F+.03,F+2.3,z,z+g*.05);for(const u of[-.22,.22])for(const y of[1.5,1.75,2])span(p,m.greySteel,s*(x+u-.15),s*(x+u+.15),F+y,F+y+.07,z,z+g*.065);}
+      span(p,m.stone,s*21,s*31.5,F,F+.16,z,z+g*.03);
+    }
+    for(const x of[21,31.5])span(p,m.greySteel,s*x,s*(x+(x<25?-.05:.05)),F+.32,F+3,-50.4,-45.8);
+    for(let x=20;x<62;x+=6.13)for(const z of[-54.2,-41.8])if(s>0||x<50)box(p,k.tube,s*x,Y(6.02),z,1.25,.06,.14);
+  }
+  // The escalator to the museum and its blue side panel.
+  {
+    const w=S.well,a=v(-61.9,F,0),b=v(-w.x0-.2,Y(7),0),blue=new T.MeshStandardMaterial({color:"#1f3f6d",roughness:.45}),pane=new T.MeshStandardMaterial({color:"#a9c4bf",roughness:.1,transparent:true,opacity:.25,depthWrite:false,side:T.DoubleSide}),mid=(w.z0+w.z1)/2;
+    mat.shade(blue,"museumblue","outgoingLight*=.9+.16*hsValue(q*1.7);");
+    const at=(t,y,z)=>v(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t+y,z);
+    for(const[z0,z1]of[[mid-1.45,mid-.2],[mid+.2,mid+1.45]]){
+      k.solid(p,m.greySteel,[at(0,-.05,z0),at(1,-.05,z0),at(1,-.75,z0),at(.1,-.45,z0)],[at(0,-.05,z1),at(1,-.05,z1),at(1,-.75,z1),at(.1,-.45,z1)]);
+      for(let i=0;i<26;i++){const q=at((i+.5)/26,.02,(z0+z1)/2);box(p,m.iron,q.x,q.y,q.z,.30,.16,z1-z0-.22);}
+      for(const z of[z0,z1]){face(p,pane,[at(0,0,z),at(1,0,z),at(1,.92,z),at(0,.92,z)]);beam(p,m.iron,at(-.03,.95,z),at(1.03,.95,z),.08,.09);}
+    }
+    k.solid(p,blue,[at(.02,.42,mid-1.52),at(1,.42,mid-1.52),at(1,-.95,mid-1.52),at(.16,-.70,mid-1.52)],[at(.02,.42,mid-1.47),at(1,.42,mid-1.47),at(1,-.95,mid-1.47),at(.16,-.70,mid-1.47)]);
+    k.escalator={at,z:mid-1.535,roll:Math.atan2(b.y-a.y,b.x-a.x)};
+    for(const z of[w.z0,w.z1])rail(p,v(-w.x0,Y(7),z),v(-w.x1,Y(7),z));rail(p,v(-w.x1,Y(7),w.z0),v(-w.x1,Y(7),w.z1));
   }
   function seat(x,y,z,yaw){
     const c=Math.cos(yaw),q=(dx,h,dz,w,t,d)=>box(p,m.iron,x+dx,y+h,z+c*dz,w,t,d);
@@ -142,10 +211,13 @@ window.centralFerryPavilion=k=>{
     vec2 cell=r<4.05?vec2(a*max(floor(r/.045),1.)*1.1,r/.045):p/.045;float h=hsHash(floor(cell)),gone=smoothstep(.02,.07,fl);
     // The pale green field ends in steps against white tiles.
     vec2 sq=p/.45;bool white=length((floor(sq)+.5)*.45)>5.6&&length(p-vec2(5.1,2.9))>1.95;
-    vec3 stone=mix(vec3(.72,.86,.80),vec3(1.0,1.02,.96),mix(h,.5,gone));stone*=.95+.1*hsValue(p*1.1);
+    vec3 stone=mix(vec3(.76,.90,.84),vec3(1.06,1.07,1.02),mix(h,.5,gone));stone*=.95+.1*hsValue(p*1.1);
     if(white){vec2 e=(.5-abs(fract(p/.15)-.5))*.15;stone=vec3(1.10,1.05,1.0)*(1.-.35*(1.-smoothstep(.004,.004+fl,min(e.x,e.y)))*min(1.,.008/fl+.1));o=0.;}
-    outgoingLight*=mix(stone,vec3(.80,.49,.20)*(.9+.2*mix(h,.5,gone)),o);
-    vec3 rr=reflect(hsRay(),n);outgoingLight+=vec3(.10)*smoothstep(.5,1.,rr.y)*hsValue(p*.8+rr.xz*3.);`);
+    outgoingLight*=mix(stone,vec3(1.06,.74,.42)*(.9+.2*mix(h,.5,gone)),o);
+    // Polished: each spot lamp under the beams draws a long streak on the stone, broken by the joints.
+    vec3 rr=reflect(hsRay(),n);float shine=0.;
+    for(int i=0;i<4;i++){float ii=float(i)*2.-3.;vec3 l=vec3(${S.px.toFixed(2)}+ii*1.79,11.55,-41.6)-hkPos;vec3 ld=normalize(l);vec2 e=vec2(dot(ld.xz-rr.xz,normalize(vec2(-rr.z,rr.x)+1e-4)),ld.y-rr.y);shine+=exp(-e.x*e.x*900.-e.y*e.y*26.)*(.55+.45*hsHash(floor(cell)));}
+    shineOut=shine;`,{decl:"float shineOut=0.;",end:k.mat.END+"outgoingLight+=vec3(1.,.86,.62)*shineOut*.34;"});
   const mosaic=new T.Mesh(new T.PlaneGeometry(20,14.6).rotateX(-PI/2),floor);mosaic.position.set(S.px,Y(7)+.022,-48.2);p.add(mosaic);
   return{tick};
 };

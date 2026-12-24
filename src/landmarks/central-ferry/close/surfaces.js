@@ -27,20 +27,37 @@ window.centralFerrySurfaces=k=>{
       if(p.y>1.5&&p.y<6.2&&b.x<4.6&&b.y<17.)d=max(d,3.*min(3.95-b.x,15.8-b.y));
       return d;
     }
+    // Whoever stands under cover sees it brighter than somebody out in the sun does, as an eye or a camera would.
+    float cfInside(){return smoothstep(-1.,2.,cfIn((hkLocal*vec4(cameraPosition,1.)).xyz));}
+    // Tube lights hang in four rows, one to every bay of a pier.
+    float cfTube(vec3 p){
+      if(p.z<-13.||p.y>9.2||abs(p.z-19.5)<2.2)return 0.;
+      float u=abs(abs(p.x)-${f(S.px)}),z=p.z<19.5?p.z+9.665:p.z-25.235,dz=(abs(fract(z/5.87+.5)-.5))*5.87,du=min(abs(u-3.6),abs(u-10.));
+      return exp(-du*du*.55-dz*dz*.17);
+    }
     float cfLevel(vec3 p,vec3 n,float d,float lum){
+      if(p.y<5.&&p.z<-13.&&p.z>-40.)return mix(1.,.66/max(lum,.3),.9*smoothstep(-.9,5.,d));
       if(d<-.3)return 1.;
       // The open hall and the galleries get more light than the middle of a pier.
-      float hall=step(14.2,abs(p.x))*step(p.z,-39.)*step(9.,p.y);
-      float want=mix(mix(.27,.06,smoothstep(0.,6.,d)),mix(.50,.27,smoothstep(0.,8.,d)),hall)*mix(1.,.86,abs(n.x)+abs(n.z)*.6);
+      float hall=step(14.2,abs(p.x))*step(p.z,-39.)*step(9.,p.y),in1=cfInside();
+      float want=mix(mix(mix(.25,.055,smoothstep(0.,6.,d)),mix(.54,.34,smoothstep(0.,8.,d)),in1),mix(.55,.38,smoothstep(0.,8.,d)),hall);
+      want*=mix(1.,.86,abs(n.x)+abs(n.z)*.6);
+      // Warm spot lamps under both ends of the beams in the hall.
+      want+=hall*step(11.35,p.y)*step(abs(abs(p.x)-49.),11.)*.30*(exp(-(p.z+41.6)*(p.z+41.6)*.16)+exp(-(p.z+54.4)*(p.z+54.4)*.16));
+      want+=cfTube(p)*(n.y<-.5?1.:.45)*mix(.08,.38,in1);
       return mix(1.,want/max(lum,.05),.97*smoothstep(-.3,1.8,d));
     }
-    // After dark: tube lights under the floors, floodlights on the cornices of the clock building.
+    // After dark: tube lights under the floors; floodlights at the parapets wash the clock building from the top down.
     vec3 cfGlow(vec3 p,vec3 n){
-      float d=cfIn(p),u=abs(abs(p.x)-${f(S.px)});
-      vec3 g=vec3(1.,.93,.78)*.55*smoothstep(-.7,1.2,d)*(p.x<-30.&&p.z>-14.&&p.y>8.5?.25:1.);
-      float hall=step(abs(p.x),14.6)*step(abs(p.z+48.),13.4)*step(7.9,p.y)*step(p.y,28.);
-      float wash=p.y<16.2?.62+.30*smoothstep(12.,15.6,p.y):.52+.22*smoothstep(25.,20.,p.y);
-      return g+hall*wash*vec3(1.,.96,.84)*mix(1.,.3,abs(n.y));
+      float d=cfIn(p);
+      vec3 g=vec3(1.,.95,.84)*(.26+.42*cfTube(p))*smoothstep(-.7,1.2,d)*(p.x<-30.&&p.z>-14.&&p.y>8.5?.2:1.);
+      float front=step(abs(p.x),14.6)*step(abs(p.z+48.),13.4),w=0.;
+      if(p.y>7.9&&p.y<15.9)w=.20+1.05*exp((p.y-15.5)*.36);
+      else if(p.y>=15.9&&p.y<18.2)w=abs(p.x)<5.9?.30+.75*exp((p.y-18.)*.5):.14;
+      else if(p.y>=18.2&&p.y<25.4)w=.40+.62*exp((18.4-p.y)*.30);
+      else if(p.y>=25.4&&p.y<29.)w=.95;
+      float side=abs(n.x)>.7&&p.y<18.2?.32:1.;
+      return g+front*w*side*vec3(1.,.98,.92)*mix(1.,.25,abs(n.y)*step(p.y,25.4));
     }`;
   const uniforms=()=>({...street.uniforms(),cfNight:night});
   // Painted surfaces keep their own colour in shade; the blue sky light of the scene would tint them.
@@ -70,7 +87,8 @@ window.centralFerrySurfaces=k=>{
     float foot=min(min(step(2.55,hkPos.y)*(hkPos.y-2.6),9.),abs(hkPos.z+48.)<16.&&abs(hkPos.x)<64.6?hkPos.y-4.7:9.);
     outgoingLight*=1.-.20*(1.-smoothstep(0.,.55,foot))*(.4+.8*hsValue(q*vec2(5.,2.)));
     outgoingLight*=mix(vec3(1.),vec3(1.06,.99,.91),smoothstep(.3,.95,-n.y));`;
-  for(const id of["white","cream","sage","coping","grey"])shade(m[id],"paint",PAINT,{decl:ledge});
+  m.board=new T.MeshStandardMaterial({color:"#8f8d86",roughness:.95});
+  for(const id of["white","cream","sage","coping","grey","slab","capital","board"])shade(m[id],"paint",PAINT,{decl:ledge});
   // Dark green fascias: pale lime streaks instead of dark ones.
   for(const id of["gutter","darkFascia"])shade(m[id],"fascia",`
     float s=hsValue(vec2(q.x*2.1,3.)),t=hsValue(vec2(q.x*13.,hkPos.y*.6));
@@ -85,38 +103,46 @@ window.centralFerrySurfaces=k=>{
     float seam=(1.-smoothstep(.014,.022+fx,abs(x)))*min(1.,.05/(fx+.012));
     ${body}`;
   shade(m.roof,"roof",RIB(.55,`
-    float lap=floor(w/6.2+hsHash(vec2(id*.07,1.))*.0),h=hsHash(vec2(id,lap)),h2=hsHash(vec2(floor(id/7.),lap+9.));
-    float sun=hsValue(vec2(u*.055,w*.16)+4.),grime=hsValue(vec2(u*.9,w*.10)+20.),fine=hsValue(vec2(u*4.7,w*.35));
-    vec3 pale=vec3(1.38,1.20,1.17),deep=vec3(.70,.84,.84);
-    outgoingLight*=mix(deep,pale,clamp(sun*1.05+(h-.5)*.34*seen+(h2-.5)*.30,0.,1.));
-    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.64,.64,.56),smoothstep(.50,.88,grime*.7+fine*.35)*.62);
-    outgoingLight*=1.-.10*near*(hsValue(vec2(u*23.,w*2.))-.3);
+    // Everything runs with the seams: one sheet a little paler than the next, thin water marks down the slope, soot at
+    // the foot. Nothing crosses the ribs but the laps.
+    float lap=floor(w/6.2),h=hsHash(vec2(id,lap)),h2=hsHash(vec2(id,3.)),streak=hsValue(vec2(u*3.1,w*.055+7.)),thin=hsValue(vec2(u*11.,w*.09));
+    outgoingLight*=mix(vec3(1.),mix(vec3(.93,.955,.96),vec3(1.075,1.05,1.045),h),seen);
+    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.80,.80,.76),smoothstep(.62,.95,streak*.75+thin*.35)*.55);
+    outgoingLight=mix(outgoingLight,outgoingLight*1.14+.012,smoothstep(.70,.97,hsValue(vec2(u*2.3+40.,w*.04))*.8+h2*.25)*.45);
+    outgoingLight*=1.-.08*near*(hsValue(vec2(u*23.,w*.6))-.3);
     // The seam stands up: lit on one side, dark on the other.
-    outgoingLight*=1.-.46*seam*seen;outgoingLight*=1.+.16*seen*smoothstep(.02,.03+fx,x)*(1.-smoothstep(.05,.06+fx,x));
-    outgoingLight*=1.-.22*(1.-smoothstep(.006,.02+fw,abs(fract(w/6.2)-.0)*6.2))*seen;`),{end:"if(cfNight>.5)outgoingLight*=.8;"});
+    outgoingLight*=1.-.40*seam*seen;outgoingLight*=1.+.14*seen*smoothstep(.02,.03+fx,x)*(1.-smoothstep(.05,.06+fx,x));
+    outgoingLight*=1.-.14*(1.-smoothstep(.006,.02+fw,abs(fract(w/6.2)-.0)*6.2))*seen;`),{end:"if(cfNight>.5)outgoingLight*=.8;"});
   shade(m.roofBox,"roofbox","outgoingLight*=.85+.25*hsValue(q*2.);");
 
   // ---- Timber and steel of the quay
   shade(m.fender,"fender",`
-    float y=hkPos.y,a=hsValue(q*vec2(6.,2.5)),b=hsValue(q*vec2(19.,14.)),line=.62+.22*hsValue(vec2(hkPos.x*.31+hkPos.z*.37,3.));
-    outgoingLight*=.75+.55*a;
+    float y=hkPos.y,a=hsValue(q*vec2(9.,1.7)),b=mix(.5,hsValue(q*vec2(74.,61.))*.55+hsValue(q*vec2(171.,150.))*.45,1.-smoothstep(.006,.03,fw)),c=hsValue(q*vec2(27.,21.)+5.),line=.72+.26*hsValue(vec2(hkPos.x*.31+hkPos.z*.37,3.));
+    outgoingLight*=.75+.45*a+near*.35*(hsValue(vec2(q.x*61.,q.y*2.3))-.5);
     // Barnacles and dried lime between the tides, weed below, bleached heads.
     float tide=smoothstep(line+.30,line-.05,y);
-    outgoingLight=mix(outgoingLight,vec3(.120,.112,.092)*lum0*(.45+.75*b),tide*smoothstep(.30,.72,a*.55+b*.5));
-    outgoingLight=mix(outgoingLight,vec3(.030,.045,.026)*lum0,smoothstep(.22,-.05,y)*.8);
-    outgoingLight=mix(outgoingLight,vec3(.30,.29,.27)*lum0,smoothstep(1.9,2.4,y)*smoothstep(.62,.9,b*.6+a*.4)*.3);`);
+    // Shells a couple of centimetres across, thinning out upwards.
+    float shell=smoothstep(.50,.62,b*.62+c*.38+.34*tide-.17-.30*smoothstep(.25,line+.30,y));
+    outgoingLight=mix(outgoingLight,vec3(.132,.124,.104)*lum0*(.35+1.1*b),tide*shell*.9);
+    outgoingLight=mix(outgoingLight,vec3(.026,.040,.022)*lum0*(.6+.8*c),smoothstep(.34,.02,y)*(.5+.4*c));
+    outgoingLight*=1.+.35*smoothstep(2.1,2.44,y)*(.4+.6*a);`);
   shade(m.concrete,"concrete",`
     float y=hkPos.y,a=hsValue(q*vec2(.8,1.3)),b=hsValue(q*vec2(7.,3.)),c=hsValue(vec2(q.x*3.1,y*.25));
     outgoingLight*=.80+.22*a+.12*(b-.5);
     outgoingLight*=1.-.35*smoothstep(.55,.85,c)*step(abs(n.y),.6);
-    float tide=(1.-smoothstep(.55,1.25,y+.4*(a-.5)))*step(abs(n.y),.6);
-    outgoingLight=mix(outgoingLight,vec3(.105,.095,.070)*lum0*(.6+.8*b),tide*.85);
+    // The lower half of the sea wall is coursed stone (2019), brown-grey and wet, under a cast concrete head.
+    float wall=step(abs(n.y),.6)*step(y,1.72),row=floor(y/.42),ux=q.x/.92+.5*mod(row,2.)+.2*hsHash(vec2(row,1.));
+    vec2 st=vec2((.5-abs(fract(ux)-.5))*.92,(.5-abs(fract(y/.42)-.5))*.42);float who=hsHash(vec2(floor(ux),row)),fine=hsValue(q*vec2(38.,33.)),finer=hsValue(q*vec2(120.,105.));
+    outgoingLight=mix(outgoingLight,vec3(.185,.165,.132)*lum0*(.72+.5*who)*(.78+.3*a+.26*(fine-.5)+near*.3*(finer-.5)),wall*.92);
+    outgoingLight*=1.-wall*.55*(1.-smoothstep(.008,.03+fw,min(st.x,st.y)))*min(1.,.04/fw);
+    float tide=(1.-smoothstep(.45,1.05,y+.3*(a-.5)))*step(abs(n.y),.6);
+    outgoingLight=mix(outgoingLight,vec3(.070,.068,.048)*lum0*(.55+.55*fine+near*.5*(finer-.5)),tide*.8);
     // Rust under the reinforcement.
     outgoingLight=mix(outgoingLight,outgoingLight*vec3(1.05,.70,.45),smoothstep(.80,.95,b*.5+c*.55)*step(y,2.3)*.8);
     // A worn yellow edge along the mooring deck.
     float u=abs(abs(hkPos.x)-${f(S.px)});
     if(n.y>.7&&y<2.7&&hkPos.z>-14.&&u>13.75)outgoingLight=mix(outgoingLight,vec3(.50,.34,.07)*lum0,smoothstep(.30,.55,b*.5+a*.5));`);
-  shade(m.rail,"rail",`outgoingLight*=.86+.24*hsValue(q*vec2(3.,1.2));outgoingLight+=vec3(.05,.055,.05)*pow(max(n.y,0.),2.)*lum0;
+  shade(m.rail,"rail",`outgoingLight*=.90+.18*hsValue(q*vec2(3.,1.2));outgoingLight+=vec3(.05,.055,.055)*pow(max(n.y,0.),2.)*lum0;
     outgoingLight=mix(outgoingLight,outgoingLight*vec3(1.5,1.0,.7),near*smoothstep(.78,.9,hsValue(q*9.))*.35);`);
   shade(m.frame,"frame","outgoingLight*=.85+.3*hsValue(q*2.3);");
   for(const id of["charcoal","greySteel"])shade(m[id],"louvre-"+id,id==="charcoal"?`
@@ -138,15 +164,28 @@ window.centralFerrySurfaces=k=>{
     vec2 b=step(abs(fract(p/3.+.5)-.5)*3.,vec2(.15));outgoingLight*=mix(1.,.70,max(b.x*step(1.,mod(floor(p.x/3.+.5),2.)),b.y));
     outgoingLight*=1.-.55*cfJoint(p,.15,.007,fl);
     outgoingLight*=.93+.10*smoothstep(.3,.7,hsValue(p*vec2(1.3,.35)));`,{decl:GRID});
-  // Broken slate on the terrace of the clock building.
+  // Under the clock building (2007, 2014): square slabs laid on the diagonal in two greys, gathered into larger
+  // diamonds, with rings of setts round the axis of the tower. The roof terraces have plain cement tiles.
   shade(m.terrace,"slate",`
-    vec2 p=hkPos.xz/.62,i=floor(p),g=fract(p);float a=9.,b=9.;vec2 who=vec2(0.);
-    for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 o=vec2(float(x),float(y)),c=o+vec2(hsHash(i+o),hsHash(i+o+17.))*.86-g;float d=dot(c,c);if(d<a){b=a;a=d;who=i+o;}else if(d<b)b=d;}
-    float fl=cfFine(hkPos.xz)/.62,gap=sqrt(b)-sqrt(a);
-    float h=hsHash(who+5.),t=hsHash(who+31.);
-    outgoingLight*=mix(vec3(.80,.83,.80),vec3(1.16,1.13,1.02),h)*mix(vec3(1.),vec3(.88,1.,.95),step(.6,t));
-    outgoingLight*=1.+.10*(hsValue(hkPos.xz*6.)-.5)+near*.10*(hsValue(hkPos.xz*60.)-.5);
-    outgoingLight*=1.-.42*(1.-smoothstep(.02,.05+fl,gap))*min(1.,.08/fl);`);
+    vec2 p0=hkPos.xz;float fl=max(length(fwidth(p0))*.7,1e-4);
+    if(hkPos.y>6.){float h=hsHash(floor(p0/.3));outgoingLight*=(1.12+.10*(mix(h,.5,smoothstep(.05,.2,fl))-.5)+.12*(hsValue(p0*.5)-.5))*(1.-.35*cfJoint(p0,.3,.008,fl));}
+    else{
+      vec2 p=mat2(.7071,-.7071,.7071,.7071)*p0;float s=.6;vec2 id=floor(p/s),big=floor(p/3.6);float gone=smoothstep(.06,.25,fl),h=mix(hsHash(id),.5,gone);
+      // Every diamond of six slabs has a darker border and a middle in the other grey.
+      vec2 e=abs(fract(p/3.6)-.5)*3.6;float border=step(1.2,max(e.x,e.y)),mid=step(max(e.x,e.y),.6),odd=mod(big.x+big.y,2.);
+      vec3 pale=vec3(1.30,1.29,1.22),green=vec3(.94,1.03,.95);
+      vec3 tone=mix(odd>.5?pale:mix(pale,green,.55),green,border);tone=mix(tone,odd>.5?green*.9:pale,mid);
+      float joint=cfJoint(p,s,.010,fl);
+      float r=length(p0-vec2(0.,${f(S.tower)}));
+      if(r<5.7){
+        float k=floor(r/.36),a=atan(p0.x,p0.y-(${f(S.tower)}))*max(k,1.)*1.75;h=mix(hsHash(vec2(k,floor(a))),.5,gone);
+        tone=mix(green*.92,pale,step(1.,mod(k,4.)));
+        vec2 g=vec2((.5-abs(fract(r/.36)-.5))*.36,(.5-abs(fract(a)-.5))*.36);joint=(1.-smoothstep(.005,.005+fl,min(g.x,g.y)))*min(1.,.012/fl+.05);
+      }
+      outgoingLight*=tone*(.90+.20*h)*(.92+.14*hsValue(p0*.6));
+      outgoingLight*=1.+near*.12*(hsValue(p0*70.)-.5);outgoingLight*=1.-.45*joint;
+      outgoingLight*=1.-.18*smoothstep(.62,.9,hsValue(p0*1.7+8.));
+    }`,{decl:GRID});
   // Red-brown brick in herringbone, laid at 45 degrees to the quay.
   const BRICK=`vec2 w0=hkPos.xz,p=mat2(.7071,-.7071,.7071,.7071)*w0/.105,i=floor(p),g=fract(p);float c=mod(i.x-i.y,4.),fl=cfFine(p);
     vec2 id,l,size;if(c<2.){id=vec2(i.x-c,i.y);l=vec2(g.x+c,g.y);size=vec2(2.,1.);}else{float t=3.-c;id=vec2(i.x,i.y-t)+.5;l=vec2(g.x,g.y+t);size=vec2(1.,2.);}
@@ -175,7 +214,7 @@ window.centralFerrySurfaces=k=>{
   street.steel(m.steel,{blur:.12,grain:.6,key:"cf-quay",tint:[.36,.37,.38]});
 
   // ---- The ferry. sheer lifts the bands towards both ends.
-  const SHIP=`float cfSheer(float z){return .42*pow(abs(z-${f(S.boat[1])})/17.8,2.6);}`;
+  const SHIP=`float cfSheer(float z){return .78*pow(abs(z-${f(S.boat[1])})/17.8,2.3);}`;
   shade(m.hull,"hull",`
     float y=hkPos.y-cfSheer(hkPos.z),z=hkPos.z-${f(S.boat[1])},a=hsValue(q*vec2(.7,2.)),b=hsValue(vec2(q.x*7.,y*.7)),c=hsValue(q*23.);
     outgoingLight*=.86+.20*a+near*.05*(c-.5);
@@ -211,7 +250,9 @@ window.centralFerrySurfaces=k=>{
     vec3 r=reflect(hsRay(),n);outgoingLight=diffuseColor.rgb*(.24+.34*lum0)*(.9+.2*hsValue(q*.8));
     outgoingLight+=vec3(.30,.36,.36)*smoothstep(0.,.9,abs(r.y))*pow(1.-abs(dot(n,hsRay())),3.)*hkStrength;
     outgoingLight*=1.-.15*hsValue(vec2(hkPos.x*9.,hkPos.z*.7));`,{end:"if(cfNight>.5)outgoingLight*=.7;"});
+  // Beige ribbed sheet over the galleries.
+  m.slat=new T.MeshStandardMaterial({color:"#a39a83",roughness:.85});shade(m.slat,"slat","float l=fract(hkPos.x/.21);outgoingLight*=(.92+.12*hsValue(q*1.3))*mix(1.,.62+.5*smoothstep(0.,.5,l)-.35*smoothstep(.86,1.,l),1.-smoothstep(.04,.14,fw));");
   m.frond=new T.MeshStandardMaterial({color:"#42582f",roughness:.8,side:T.DoubleSide,vertexColors:true});
   hk.shader(m.frond,"cf-frond","float lum=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);outgoingLight=mix(outgoingLight,diffuseColor.rgb*lum,.7);");
-  return{shade,street,night,DECL,HOLD,END,uniforms};
+  return{shade,street,night,DECL,HOLD,END,uniforms,BRICK,GRID};
 };

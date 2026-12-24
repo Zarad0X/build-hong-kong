@@ -4,7 +4,7 @@
 // Theatre and Phase 2 after the drawings in the 2019 Heritage Impact Assessment and LegCo paper PWSC(2022-23)14.
 window.buildYmtTheatre=detail=>{
   const kit=window.makeLandmarkParts("ymt-theatre",detail);
-  const {T,far,hk,pi,mat,metal,glass,emit,box,tube,beam,face,slab,edge,body,base,roof,ground,done}=kit;
+  const {T,far,hk,pi,mat,metal,emit,box,tube,beam,face,slab,edge,body,base,roof,ground,done}=kit;
   const LIFT=.12;
   for(const g of[body,base,roof,ground])g.position.y=LIFT;
 
@@ -20,7 +20,6 @@ window.buildYmtTheatre=detail=>{
     green:mat(0x64763f,.95,0),pv:mat(0x1c2a3d,.3,.2),balustrade:mat(0xa9c0c0,.15,.05,{transparent:true,opacity:.28,depthWrite:false}),
     grey1:mat(0x8a8985,.95,0),red1:mat(0x8d5546,.95,0),kerb:mat(0x9a968e,.95,0),
   };
-  if(far){glass("ymt-pane",m.pane.color,.4,10,2);}
 
   // ---- Boxes given by their limits, and walls with openings.
   const B=(g,mt,x0,x1,y0,y1,z0,z1)=>box(g,mt,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,Math.abs(x1-x0),Math.abs(y1-y0),Math.abs(z1-z0));
@@ -251,7 +250,7 @@ window.buildYmtTheatre=detail=>{
     portal:{target:[C,2.9,ZN],theta:.16,phi:1.53,distance:9.5,fieldOfView:50,mobile:{distance:13,fieldOfView:54}},
     reclamation:{target:[XW,4.2,-1],theta:1.02,phi:1.50,distance:30,fieldOfView:50,mobile:{distance:36,fieldOfView:54}},
     rear:{target:[C+1,5.4,ZS],theta:2.55,phi:1.50,distance:21,fieldOfView:52,mobile:{distance:27,fieldOfView:56}},
-    newwing:{target:[4.5,15,2],theta:-.62,phi:1.50,distance:52,fieldOfView:50,mobile:{distance:62,fieldOfView:54}},
+    newwing:{target:[4.5,18,2],theta:-.62,phi:1.50,distance:60,fieldOfView:50,mobile:{distance:62,fieldOfView:54}},
     redbrick:{target:[R.C+1.5,4.3,rZ+1],theta:.86,phi:1.51,distance:17.5,fieldOfView:50,mobile:{distance:22,fieldOfView:54}},
     courtyard:{target:[R.C-2,4.3,rZ],theta:-2.15,phi:1.51,distance:17,fieldOfView:50,mobile:{distance:22,fieldOfView:54}},
     roofs:{target:[8,8,0],theta:.45,phi:.62,span:58,frameWidth:78,mobile:{span:76,frameWidth:74}},

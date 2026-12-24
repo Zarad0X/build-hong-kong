@@ -97,5 +97,5 @@ window.ymtFront=L=>{
   // Plain wall of the hall behind, black louvred opening between the screens.
   B(roof,m.dark,C-3.6,C+3.6,4.74,8.4,ZF,ZF+.05);for(let i=0;i<28;i++)B(roof,m.louvre,C-3.6,C+3.6,4.9+i*.122,4.93+i*.122,ZF+.05,ZF+.14);
   B(roof,m.flat,C-3.5,C+3.5,4.74,6.3,18.9,21.4);
-  return{setNight(on){letters.emissiveIntensity=on?1.6:0;}};
+  return{setNight(on){letters.emissiveIntensity=on?2.8:0;}};
 };

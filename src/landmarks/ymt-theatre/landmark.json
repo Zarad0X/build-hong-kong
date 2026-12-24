@@ -17,14 +17,19 @@
   "credit": "窩打老道 6 號（1930）· 二期新翼（2026）· 上海街 344 號紅磚屋（1895）",
   "builtBy": "bclz19",
   "sources": [
-    ["古諮會第 229 項（戲院）","https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/229_Appraisal_En.pdf"],
-    ["古諮會第 185 項（紅磚屋）","https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/185_Appraisal_En.pdf"],
-    ["康文署油麻地戲院","https://www.lcsd.gov.hk/tc/ymtt/"],
-    ["戲院正門與新填地街（2012）","https://commons.wikimedia.org/wiki/File:HK_YaumatiTheatre_2012.JPG"],
-    ["戲院招牌與戲名石碑（2017）","https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Theatre_2017.jpg"],
-    ["南端山牆與新填地街（2023）","https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E6%96%B0%E5%A1%AB%E5%9C%B0%E8%A1%97_Reclamation_Street_Yau_Ma_Tei_Theatre_night_April_2023_Px3.jpg"],
-    ["紅磚屋上海街立面（2012）","https://commons.wikimedia.org/wiki/File:Engineer%27s_Office_of_the_Former_Pumping_Station_(Hong_Kong).jpg"],
-    ["地政總署正射影像","https://portal.csdi.gov.hk/"]
+    ["古諮會第 229 項（戲院）", "https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/229_Appraisal_En.pdf"],
+    ["古諮會第 185 項（紅磚屋）", "https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/185_Appraisal_En.pdf"],
+    ["康文署油麻地戲院", "https://www.lcsd.gov.hk/tc/ymtt/"],
+    ["立法會文件 PWSC(2022-23)14（二期）", "https://www.legco.gov.hk/yr2022/chinese/fc/pwsc/papers/p22-14c.pdf"],
+    ["文物影響評估報告（2019 年 12 月）", "https://web.archive.org/web/20210514164955/http://www.aab.gov.hk/form/HIA_Report_YMTT.pdf"],
+    ["石龍街（2026）", "https://commons.wikimedia.org/wiki/File:Shek_Lung_Street_2026.jpg"],
+    ["正門山牆與招牌（2024）", "https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Theatre_25-02-2024.jpg"],
+    ["新填地街（2024）", "https://commons.wikimedia.org/wiki/File:HK_YTM_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E6%96%B0%E5%A1%AB%E5%9C%B0%E8%A1%97_Reclamation_Street_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E6%88%B2%E9%99%A2_Yaumati_Theatre_night_June_2024_R12S_03.jpg"],
+    ["南端玻璃山牆與路牌（2023）", "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E6%96%B0%E5%A1%AB%E5%9C%B0%E8%A1%97_Reclamation_Street_Yau_Ma_Tei_Theatre_night_April_2023_Px3.jpg"],
+    ["正門（2017）", "https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Theatre_2017.jpg"],
+    ["紅磚屋上海街一面（2012）", "https://commons.wikimedia.org/wiki/File:Engineer%27s_Office_of_the_Former_Pumping_Station_(Hong_Kong).jpg"],
+    ["紅磚屋北面（2024）", "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E4%B8%8A%E6%B5%B7%E8%A1%97_Shanghai_Street_%E7%B4%85%E7%A3%9A%E5%B1%8B_brick_building_blue_sky_July_2024_R12S_01.jpg"],
+    ["地政總署正射影像", "https://portal.csdi.gov.hk/"]
   ],
   "props": ["garden","street","roadside"],
   "views": [

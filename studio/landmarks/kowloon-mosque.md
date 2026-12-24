@@ -16,7 +16,7 @@
 | 東北面鳥瞰（2003，Wikimedia） | https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_from_East_2.jpg | 北面十五拱、灰色屋面、公園樓梯三段的走向、擋土牆、背後樹木 | 實景照片，2003 年 2 月 22 日 |
 | 正面（2006，Wikimedia） | https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_-_3-12-2006_1-06-52.jpg | 東面十五拱、齒牆數目、各層高度，解機位的主圖 | 實景照片，2006 年 12 月 3 日 |
 | 正面（2026 年 7 月，Wikimedia） | https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_21-07-2026.jpg | 現時牆面水漬、窗花顏色、巴士站、行人路護欄、路牌「35-101 彌敦道 101-213」、入口上方的顯示屏、北草地大樹的大小、分隔帶的棕櫚、灌木和混凝土圍欄 | 實景照片，2026 年 7 月 21 日，最新 |
-| 東南面（2026 年 5 月，Wikimedia） | https://commons.wikimedia.org/wiki/File:HK_TST_Tsim_Sha_Tsui_Nathan_Road_Kowloon_Mosque_and_Islamic_Centre_May_2026_R12S_01.jpg | 南側機房的百葉、直身窗、扇葉葵、紅磚花槽、藍綠磚梯級、方箱小樹、地面磚 | 實景照片，2026 年 5 月 5 日 |
+| 東南面（2026 年 5 月，Wikimedia） | https://commons.wikimedia.org/wiki/File:HK_TST_Tsim_Sha_Tsui_Nathan_Road_Kowloon_Mosque_and_Islamic_Centre_May_2026_R12S_01.jpg | 南側機房的百葉、直身窗、扇葉葵和下面的枯葉裙、散尾葵、紅磚花槽、藍綠磚梯級、梯頂平台和白色閘門、玻璃欄板、方箱小樹、地面磚 | 實景照片，2026 年 5 月 5 日 |
 | 公園樓梯（2026 年 6 月，Wikimedia） | https://commons.wikimedia.org/wiki/File:HK_-_Kowloon_Masjid_and_Islamic_Centre_(2026_JUN)_-_img_01.jpg | 擋土牆、褪色的梯級壁畫、不鏽鋼扶手、修剪過的樹籬、白色門架、北草地的大樹 | 實景照片，2026 年 6 月 14 日 |
 | 大閘近照（2026 年 6 月，Wikimedia） | https://commons.wikimedia.org/wiki/File:HK_-_Kowloon_Masjid_and_Islamic_Centre_(2026_JUN)_-_img_02.jpg | 尖拱鐵花、欄頂一枝貼一枝的矛頭、閘柱上的白球燈、入口上方亮着的顯示屏 | 實景照片，2026 年 6 月 14 日 |
 | 對街東南面（2026 年 6 月，Wikimedia） | https://commons.wikimedia.org/wiki/File:HK_-_Kowloon_Masjid_and_Islamic_Centre_(2026_JUN)_-_img_03.jpg | 簷口下的黑色水漬、旗桿、冷氣百葉箱、機房頂的百葉、中央分隔帶的狐尾椰子和混凝土圍欄 | 實景照片，2026 年 6 月 14 日 |
@@ -59,6 +59,7 @@
 | 宣禮塔有淺碗形挑台、四面高身尖拱的塔亭、方形出簷和約三分二個球的小圓頂；角上通往露台處有深色小門 | 窗花與齒牆近照（2017，Wikimedia）、東南面（2026 年 5 月，Wikimedia）、東面鳥瞰（2003，Wikimedia） | 符合 |
 | 南面有兩座白色機房，高的約 15.9 米，低的約 12.8 米，頂部是直身百葉和下沉的深色屋面；樓角有冷氣百葉箱 | 東面鳥瞰（2003，Wikimedia）、東南面（2026 年 5 月，Wikimedia）、對街東南面（2026 年 6 月，Wikimedia） | 近似；後面的一段沒有照片 |
 | 北面白色擋土牆、三段公園樓梯、荷塘壁畫、分級花槽、不鏽鋼扶手和頂上的白色門架 | 公園樓梯（2026 年 6 月，Wikimedia）、梯級壁畫（2015，Wikimedia）、北面公園樓梯（2022，Wikimedia） | 近似；壁畫重新繪畫，按 2026 年的褪色程度處理 |
+| 南面藍綠磚梯級闊約 10.7 米，左邊是矮磚牆，頂上有平台和一排白色閘門；街角有黑色石腳的玻璃欄板 | 東南面（2026 年 5 月，Wikimedia） | 近似；由一張照片解機位估計位置，欄板向南的長度沒有依據，在路面淡出處收結 |
 | 彌敦道行人路、四個巴士站上蓋、綠柱護欄、混凝土路面和「巴士站 BUS STOP」字樣 | 正面（2026 年 7 月，Wikimedia）、巴士上看東南面（2023，Wikimedia）、東南面（2026 年 5 月，Wikimedia）、圍牆與附屬建築（OSM way 724436707） | 近似；紅色和黃藍兩款站牌都不寫號碼，燈箱裏的圖畫是為模型另畫的風景和圖形，沒有文字和商標 |
 | 彌敦道中央分隔帶：狐尾椰子約 7 米一棵，樹頂高過大簷口；下面是灌木和分段的深灰混凝土圍欄 | 正面（2026 年 7 月，Wikimedia）、對街東南面（2026 年 6 月，Wikimedia） | 近似；七月照片裏三棵的位置由機位量出，其餘按同一間距推定，共八棵 |
 | 北草地一棵深色闊葉大樹，樹冠高過齒牆，遮住約五個窗，像芒果樹；南面三棵扇葉葵和一叢散尾葵，樹籬黃綠與暗紅相間 | 公園樓梯（2026 年 6 月，Wikimedia）、正面（2026 年 7 月，Wikimedia）、東南面（2026 年 5 月，Wikimedia） | 近似；樹種按外形判斷。2023 年照片裏南草地的樹在 2026 年已不見，不做 |
@@ -77,10 +78,10 @@
 | 入口、石級、花槽與門廳 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_church_night_August_2022_Px3_09.jpg | 門、方磚、石級和扶手都有固定尺寸 | - | landmarks/kowloon-mosque/close/entrance.js | - | entrance | 門廳只做到由門口看得見的部分 |
 | 阿拉伯文牌匾 | graphic | vector | https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E4%B9%9D%E9%BE%8D%E6%B8%85%E7%9C%9F%E5%AF%BA_Kowloon_Masjid_and_Islamic_Centre_name_sign_June_2017_IX1.jpg | 由近照逐筆描出，不用電腦字體 | - | landmarks/kowloon-mosque/close/lettering.js | - | entrance | 疊回照片核對過，沒有左右倒轉 |
 | 雲石、小磚、窗花與水漬 | surface | material | https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E4%B9%9D%E9%BE%8D%E6%B8%85%E7%9C%9F%E5%AF%BA_Kowloon_Masjid_and_Islamic_Centre_name_sign_June_2017_IX1.jpg | 以米為單位計算的石紋、分縫、鏤空深度和水漬 | - | landmarks/kowloon-mosque/close/materials.js | - | nathan | 窗花用視線逐層計算，側看有厚度；不增加三角面 |
-| 公園樓梯、擋土牆、花槽與南面梯級 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_-_Kowloon_Masjid_and_Islamic_Centre_(2026_JUN)_-_img_01.jpg | 樓梯分段和擋土牆按照片與地圖量位 | - | landmarks/kowloon-mosque/close/park.js | - | park | 公園在地台外以種滿灌木的斜坡收邊，是模型的邊緣，不是實景 |
+| 公園樓梯、擋土牆、花槽與南面梯級 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_-_Kowloon_Masjid_and_Islamic_Centre_(2026_JUN)_-_img_01.jpg | 樓梯分段和擋土牆按照片與地圖量位 | - | landmarks/kowloon-mosque/close/park.js | - | park | 公園在地台外以種滿灌木的斜坡收邊，是模型的邊緣，不是實景；斜坡不伸到南面梯級前 |
 | 彌敦道與巴士站 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_YTM_%E4%B9%9D%E9%BE%8D%E5%B7%B4%E5%A3%AB_KMBus_6_tour_view_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_February_2023_Px3_12_Kowloon_Mosque_and_Islamic_Centre.jpg | 站亭和路緣按地圖，路面字樣在材質裏 | - | landmarks/kowloon-mosque/close/street.js | - | nathan | 路面邊緣淡出 |
 | 彌敦道中央分隔帶 | measured | parametric | https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_21-07-2026.jpg | 圍欄斷面、樹距和樹高按照片 | - | landmarks/kowloon-mosque/close/median.js | - | orbit | 只在獨立觀看時出現；兩端的樹按間距推定 |
-| 樹木與樹籬 | measured | parametric | https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_21-07-2026.jpg | 共用植物套件的葉片，加上本棟的芒果樹冠、扇葉和羽葉 | - | landmarks/kowloon-mosque/close/planting.js | - | orbit | 公園樹的位置屬推定 |
+| 樹木與樹籬 | measured | parametric | https://commons.wikimedia.org/wiki/File:Kowloon_Masjid_and_Islamic_Centre_21-07-2026.jpg | 共用植物套件的葉片，加上本棟的芒果樹冠、扇葉（逐條裂片，尖端下垂）和羽葉 | - | landmarks/kowloon-mosque/close/planting.js | - | orbit | 公園樹的位置屬推定 |
 
 ## 對照記錄
 
@@ -91,6 +92,7 @@
 | 阿拉伯文牌匾（2017） | 把描出的字形疊回照片 | 電腦字體與實物筆勢不同 | 改用描出的外形 |
 | 公園樓梯（2015、2026） | 大致同角度並排 | 原來的梯級壁畫是分色踏面；沒有扶手分段 | 壁畫畫在梯級立面並做褪色；扶手分三段 |
 | 正面、東南面和大閘（2026 年 6 月、7 月） | 同機位並排，量棕櫚和大樹在畫面的位置 | 路中央的棕櫚沒有做；大樹太小太疏；窗花遠看太淺；石級門牆太黑；閘頂只有疏落的尖和球 | 加上分隔帶；大樹和棕櫚重做；窗花孔加深；牆改紅褐；矛頭和球燈按 2026 年重做 |
+| 東南面（2026 年 5 月） | 用九個點解機位，再同機位並排 | 扇葉葵像圓球；斜坡遮住白閘和機房下半幅牆 | 扇葉逐條裂片重做並按照片移位；斜坡退後，改為平台、磚牆和加闊的梯級 |
 | 行人視角 | 沿四周每約十米一個眼高機位，共二十個 | 門檻有一條縫；地台在南面缺一塊；宣禮塔下段多了一圈暗色 | 已修正 |
 
 ## 空間抽查

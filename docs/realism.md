@@ -76,7 +76,7 @@ for(let i=0;i<colours.count;i++){const k=.9+.2*r();colours.setXYZ(i,k,k,k*.98);}
 
 ### 5. 啞光與反光
 
-不要讓所有材質都是同一個 `roughness`。灰泥和瓦約 0.8–0.95，打磨石材 0.4–0.6，漆金屬 0.3–0.5，拉絲金屬可以用 `hk.satin`；近看的不鏽鋼外殼、花崗石鋪地和石塊路面用共用的 [`HK_PROPS.street`](props.md#streethk-detail-ground)，玻璃用 `hk.glass`。同一棟樓裏有反光和不反光的分別，看起來才立體。
+不要讓所有材質都是同一個 `roughness`。灰泥和瓦約 0.8–0.95，打磨石材 0.4–0.6，漆金屬 0.3–0.5，拉絲金屬可以用 `hk.satin`；近看的不鏽鋼外殼、花崗石鋪地和石塊路面用共用的 [`HK_PROPS.street`](props.md#streethk-detail-ground)，舊柏油、磚鋪行人路和路邊設施用 [`HK_PROPS.roadside`](props.md#roadsidehk-group-seed)，玻璃用 `hk.glass`。同一棟樓裏有反光和不反光的分別，看起來才立體。
 
 ### 6. 陰影與接觸
 

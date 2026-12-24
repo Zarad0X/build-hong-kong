@@ -1,241 +1,51 @@
-import sys; sys.dont_write_bytecode = True
-import math
+# Corner minaret with the two curved parapet ends that lean against it. Origin on the axis at the top of the main
+# cornice (y = 14.30 in the model). Measured with cameras solved from the aerial views of 2003 and the street views
+# of 2006 and 2026: shaft radius 0.80 m, flared balcony of 1.32 m, square lantern open on four sides, small dome at 26.0 m.
+import sys, math; sys.dont_write_bytecode = True
 from pathlib import Path
 import bpy
-import bmesh
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from shapes import start, plate, lathe, box, finish
 
-bpy.ops.wm.read_factory_settings(use_empty=True)
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from export_mesh import write_mesh
-
-# Slender 11 m corner minaret of Kowloon Mosque (4 corner instances on main roof terrace).
-# Calibrated from 01_east_2026.jpg, 08_east_1.jpg, 09_east_2.jpg, 20_nathan_3024.jpg, 30_zh.jpg:
-#   - Origin (0,0,0) at minaret center on top of main roof cornice (y = 14.35 m in Three.js)
-#   - Sweeping concave quarter-circle parapet haunches extending in -X and +Y (Three.js -Z)
-#   - Slightly tapering smooth cylindrical white marble shaft (r = 0.84 -> 0.72 m)
-#   - Curved corbel bracket & circular cantilevered balcony (sherefe, r = 1.38 m)
-#   - Open 4-pier square lantern kiosk (chhatri) with 4 Mughal pointed-arch openings
-#   - Projecting sloped square chhajja eave & white marble peach-shaped cupola dome (apex z = 10.75 m)
-
-bm = bmesh.new()
-
-
-def add_revolve(profile, n_seg=32, cap_bot=True, cap_top=True):
-    rings = []
-    for r, z in profile:
-        ring = []
-        for s in range(n_seg):
-            a = 2.0 * math.pi * s / n_seg
-            ring.append(bm.verts.new((r * math.cos(a), r * math.sin(a), z)))
-        rings.append(ring)
-    for i in range(len(rings) - 1):
-        r0, r1 = rings[i], rings[i + 1]
-        for s in range(n_seg):
-            s2 = (s + 1) % n_seg
-            bm.faces.new((r0[s], r0[s2], r1[s2], r1[s]))
-    if cap_bot:
-        c = bm.verts.new((0.0, 0.0, profile[0][1]))
-        for s in range(n_seg):
-            bm.faces.new((rings[0][(s + 1) % n_seg], rings[0][s], c))
-    if cap_top:
-        c = bm.verts.new((0.0, 0.0, profile[-1][1]))
-        for s in range(n_seg):
-            bm.faces.new((rings[-1][s], rings[-1][(s + 1) % n_seg], c))
-
-
-def add_box(cx, cy, cz, wx, wy, wz):
-    hx, hy, hz = wx * 0.5, wy * 0.5, wz * 0.5
-    pts = [
-        (cx - hx, cy - hy, cz - hz), (cx + hx, cy - hy, cz - hz),
-        (cx + hx, cy + hy, cz - hz), (cx - hx, cy + hy, cz - hz),
-        (cx - hx, cy - hy, cz + hz), (cx + hx, cy - hy, cz + hz),
-        (cx + hx, cy + hy, cz + hz), (cx - hx, cy + hy, cz + hz),
-    ]
-    vs = [bm.verts.new(p) for p in pts]
-    for f in [
-        (0, 3, 2, 1), (4, 5, 6, 7),
-        (0, 1, 5, 4), (2, 3, 7, 6),
-        (1, 2, 6, 5), (3, 0, 4, 7),
-    ]:
-        bm.faces.new([vs[k] for k in f])
-
-
-def add_extruded_poly_x(pts_yz, x0, x1):
-    """Extrude 2D polygon in (y, z) plane along X from x0 to x1."""
-    n = len(pts_yz)
-    v0 = [bm.verts.new((x0, y, z)) for (y, z) in pts_yz]
-    v1 = [bm.verts.new((x1, y, z)) for (y, z) in pts_yz]
-    bm.faces.new(list(reversed(v0)))
-    bm.faces.new(v1)
-    for i in range(n):
-        j = (i + 1) % n
-        bm.faces.new((v0[i], v0[j], v1[j], v1[i]))
-
-
-def add_extruded_poly_y(pts_xz, y0, y1):
-    """Extrude 2D polygon in (x, z) plane along Y from y0 to y1."""
-    n = len(pts_xz)
-    v0 = [bm.verts.new((x, y0, z)) for (x, z) in pts_xz]
-    v1 = [bm.verts.new((x, y1, z)) for (x, z) in pts_xz]
-    bm.faces.new(v0)
-    bm.faces.new(list(reversed(v1)))
-    for i in range(n):
-        j = (i + 1) % n
-        bm.faces.new((v0[i], v1[i], v1[j], v0[j]))
-
-
-# 1. Sweeping concave quarter-circle parapet haunches (I.M. Kadri signature!)
-# Placed flush with outer roof parapet centerline (offset 0.84 m from minaret center):
-#   - along -X at y = -0.98..-0.70 (Three.js z = +0.70..+0.98)
-#   - along +Y (Three.js -Z) at x = +0.70..+0.98
-# When minaret sits at (±16.45, ±16.02), outer parapet wall aligns seamlessly at (±17.29, ±16.86)!
-haunch_n = 14
-haunch_pts_x = [(-3.00, 0.0), (0.0, 0.0), (0.0, 2.40)]
-for i in range(1, haunch_n + 1):
-    t = i / haunch_n
-    u = 0.0 - (0.68 + 2.32 * (1.0 - math.cos(t * math.pi * 0.5)))
-    z = 0.75 + 1.65 * (1.0 - math.sin(t * math.pi * 0.5))
-    haunch_pts_x.append((u, z))
-haunch_pts_x.append((-3.00, 0.75))
-add_extruded_poly_y(haunch_pts_x, -0.98, -0.70)
-
-haunch_pts_y = [(3.00, 0.0), (0.0, 0.0), (0.0, 2.40)]
-for i in range(1, haunch_n + 1):
-    t = i / haunch_n
-    v = 0.68 + 2.32 * (1.0 - math.cos(t * math.pi * 0.5))
-    z = 0.75 + 1.65 * (1.0 - math.sin(t * math.pi * 0.5))
-    haunch_pts_y.append((v, z))
-haunch_pts_y.append((3.00, 0.75))
-add_extruded_poly_x(haunch_pts_y, 0.70, 0.98)
-
-# 2. Tapering cylindrical shaft + curved corbel + circular balcony (sherefe)
-shaft_profile = [
-    (0.92, -0.05),
-    (0.92, 0.16),
-    (0.84, 0.24),
-    (0.82, 1.50),
-    (0.79, 3.20),
-    (0.75, 4.90),
-    (0.72, 6.18),
-    # Neck ring
-    (0.77, 6.24),
-    (0.77, 6.32),
-    # Smooth flared corbel underside
-    (0.84, 6.42),
-    (0.98, 6.54),
-    (1.18, 6.66),
-    (1.36, 6.76),
-    # Circular balcony outer parapet drum
-    (1.40, 6.84),
-    (1.40, 7.46),
-    (1.34, 7.56),
-    (1.16, 7.56),
-    (1.14, 7.48),
-    # Recessed balcony floor
-    (1.14, 6.96),
-]
-add_revolve(shaft_profile, n_seg=32, cap_bot=True, cap_top=True)
-
-# 3. Open 4-pier square lantern kiosk (chhatri) with 4 sculpted Mughal pointed-arch spandrels
-# Square outer dimension: 1.66 x 1.66 m (half = 0.83 m), thickness = 0.24 m, z = 6.96 .. 9.04 m
-K_H = 0.83
-K_IN = 0.59
-K_Z0 = 6.96
-K_SPRING = 8.10
-K_APEX = 8.76
-K_TOP = 9.04
-PIER_W = 0.30
-
-# 4 corner piers
-for sx in (-1, 1):
-    for sy in (-1, 1):
-        px = sx * (K_H - PIER_W * 0.5)
-        py = sy * (K_H - PIER_W * 0.5)
-        add_box(px, py, (K_Z0 + K_TOP) * 0.5, PIER_W, PIER_W, K_TOP - K_Z0)
-        # Molded pier base plinth & capital band
-        add_box(px, py, K_Z0 + 0.16, PIER_W + 0.06, PIER_W + 0.06, 0.32)
-        add_box(px, py, K_SPRING - 0.04, PIER_W + 0.05, PIER_W + 0.05, 0.09)
-
-# 4 sculpted pointed-arch spandrels connecting the 4 corner piers (open beneath!)
-half_span = K_H - PIER_W  # 0.53 m
-arch_steps = 10
-spandrel_2d = [(-half_span - 0.04, K_TOP), (half_span + 0.04, K_TOP), (half_span + 0.04, K_SPRING)]
-# Right-to-left Mughal shouldered pointed arch curve
-for i in range(arch_steps + 1):
-    t = i / arch_steps
-    # Right half (0..0.5) -> apex -> Left half (0.5..1.0)
-    if t <= 0.5:
-        u = t * 2.0  # 0 at right spring, 1 at apex
-        # Slight shoulder pinch then graceful ogival point
-        x = half_span * (1.0 - u) ** 0.78 * (1.0 - 0.08 * math.sin(u * math.pi))
-        z = K_SPRING + (K_APEX - K_SPRING) * (math.sin(u * math.pi * 0.5) ** 0.85)
-    else:
-        u = (1.0 - t) * 2.0
-        x = -half_span * (1.0 - u) ** 0.78 * (1.0 - 0.08 * math.sin(u * math.pi))
-        z = K_SPRING + (K_APEX - K_SPRING) * (math.sin(u * math.pi * 0.5) ** 0.85)
-    spandrel_2d.append((x, z))
-spandrel_2d.append((-half_span - 0.04, K_SPRING))
-
-# Place on all 4 faces of square kiosk
-add_extruded_poly_y(spandrel_2d, -K_H, -K_IN)
-add_extruded_poly_y(spandrel_2d, K_IN, K_H)
-add_extruded_poly_x(spandrel_2d, -K_H, -K_IN)
-add_extruded_poly_x(spandrel_2d, K_IN, K_H)
-
-# 4. Flared sloped square chhajja cornice eave & square roof cap above kiosk
-def add_frustum_square(w0, z0, w1, z1):
-    h0, h1 = w0 * 0.5, w1 * 0.5
-    v0 = [bm.verts.new((-h0, -h0, z0)), bm.verts.new((h0, -h0, z0)),
-          bm.verts.new((h0, h0, z0)), bm.verts.new((-h0, h0, z0))]
-    v1 = [bm.verts.new((-h1, -h1, z1)), bm.verts.new((h1, -h1, z1)),
-          bm.verts.new((h1, h1, z1)), bm.verts.new((-h1, h1, z1))]
-    bm.faces.new(list(reversed(v0)))
-    bm.faces.new(v1)
-    for i in range(4):
-        j = (i + 1) % 4
-        bm.faces.new((v0[i], v0[j], v1[j], v1[i]))
-
-add_frustum_square(1.70, 9.00, 2.22, 9.22)
-add_box(0.0, 0.0, 9.30, 2.22, 2.22, 0.16)
-add_frustum_square(2.22, 9.38, 1.72, 9.54)
-
-# 5. Sculpted white marble peach-shaped cupola dome crowning the minaret
-cupola = [
-    (0.74, 9.52),
-    (0.74, 9.66),
-    (0.68, 9.72),
-    (0.68, 9.94),
-]
-c_z0, c_z1 = 9.94, 10.74
-c_steps = 12
-for i in range(1, c_steps + 1):
-    t = i / c_steps
-    z = c_z0 + (c_z1 - c_z0) * t
-    if t < 0.25:
-        r = 0.68 + 0.05 * math.sin((t / 0.25) * math.pi * 0.5)
-    else:
-        u = (t - 0.25) / 0.75
-        r = 0.73 * (0.55 * math.cos(u * math.pi * 0.5) + 0.45 * ((1.0 - u) ** 0.74))
-        r = max(0.02, r)
-    cupola.append((r, z))
-cupola.append((0.015, 10.78))
-add_revolve(cupola, n_seg=24, cap_bot=True, cap_top=True)
-
-bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-
-# Split crisp edges while keeping cylindrical shaft, corbel, balcony & cupola silky smooth
-sharp_edges = [e for e in bm.edges if len(e.link_faces) == 2 and e.calc_face_angle(0.0) > math.radians(38.0)]
-if sharp_edges:
-    bmesh.ops.split_edges(bm, edges=sharp_edges)
-
-mesh = bpy.data.meshes.new("KowloonMosqueMinaret")
-bm.to_mesh(mesh)
-bm.free()
-
-out_path = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else "shots/kowloon-mosque/minaret.js"
-write_mesh(
-    mesh,
-    "kowloonMosqueMinaret",
-    out_path,
-    "Kowloon Mosque 11 m sculpted corner minaret with parapet haunches, circular sherefe balcony, 4-arch chhatri kiosk and peach cupola (Blender 5.2.6 LTS).",
-)
+bm = start()
+SEG = 40
+# Shaft, flare in three shallow rings, balcony slab.
+lathe(bm, [(0.80, -0.05), (0.80, 7.78), (0.83, 7.80), (0.83, 7.90), (0.88, 7.93), (0.98, 8.06), (1.10, 8.27), (1.22, 8.52), (1.29, 8.62), (1.32, 8.68), (1.32, 8.98), (1.27, 9.02), (0.0, 9.03)], SEG)
+# Lantern: four walls with pointed openings.
+w, z0, z1 = 0.66, 9.02, 10.42
+o = [(0.40, 0.22), (0.40, 0.70), (0.37, 0.74), (0.385, 0.80)]
+for i in range(1, 8):
+    t = i / 7
+    o.append((0.385 * (1 - t) ** 0.62, 0.80 + 0.40 * math.sin(t * math.pi / 2) ** 0.95))
+hole = o + [(-x, z) for x, z in reversed(o[:-1])]
+from mathutils import Matrix
+for k in range(4):
+    before = set(bm.verts)
+    wall = [(-w, 0.0), (w, 0.0), (w, z1 - z0), (-w, z1 - z0)]
+    plate(bm, [wall, hole[::-1]], -w, -w + 0.15)
+    turn = Matrix.Rotation(k * math.pi / 2, 4, "Z")
+    for v in set(bm.verts) - before:
+        v.co = turn @ (v.co + __import__("mathutils").Vector((0, 0, z0)))
+box(bm, -w + 0.1, w - 0.1, -w + 0.1, w - 0.1, z1 - 0.06, z1)
+# Eave with a sloping underside.
+def square(rows):
+    rings = [[bm.verts.new((x * r, y * r, z)) for x, y in ((1, 1), (-1, 1), (-1, -1), (1, -1))] for r, z in rows]
+    for a, b in zip(rings, rings[1:]):
+        for s in range(4):
+            bm.faces.new((a[s], a[(s + 1) % 4], b[(s + 1) % 4], b[s]))
+    bm.faces.new(rings[-1])
+square([(0.70, z1 - 0.02), (0.72, z1 + 0.06), (0.94, z1 + 0.17), (0.94, z1 + 0.27), (0.62, z1 + 0.31)])
+# Neck, dome, little knob.
+t0 = z1 + 0.30
+lathe(bm, [(0.50, t0), (0.50, t0 + 0.10), (0.55, t0 + 0.13), (0.565, t0 + 0.27), (0.55, t0 + 0.42), (0.49, t0 + 0.58), (0.39, t0 + 0.71), (0.26, t0 + 0.80), (0.12, t0 + 0.855), (0.05, t0 + 0.875), (0.055, t0 + 0.92), (0.03, t0 + 0.965), (0.0, t0 + 0.98)], 28)
+# Curved parapet ends, one along each front, in the plane of the parapet (outer face 0.75 m out from the axis).
+c = [(-2.90, 1.17), (-2.45, 1.16), (-2.05, 1.19), (-1.70, 1.30), (-1.38, 1.50), (-1.13, 1.78), (-0.95, 2.12), (-0.84, 2.50), (-0.78, 2.90), (-0.60, 2.96), (-0.60, -0.05), (-2.90, -0.05)]
+for k in (0, 1):
+    before = set(bm.verts)
+    plate(bm, [c[::-1]], -0.75, -0.55)
+    if k:
+        # Mirror across the diagonal: this one runs back along the other front.
+        for v in set(bm.verts) - before:
+            x, y, z = v.co
+            v.co = (-y, -x, z)
+finish(bm, "kowloonMosqueMinaret", "minaret", "Kowloon Mosque, corner minaret with balcony, lantern, small dome and two curved parapet ends.", 34)

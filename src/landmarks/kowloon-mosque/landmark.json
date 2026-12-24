@@ -10,10 +10,10 @@
   "coordinates": [114.1717202, 22.2987256],
   "pinCoordinates": [114.17184, 22.29832],
   "heading": -93.08,
-  "height": 29,
+  "height": 30,
   "breadth": 50,
   "color": "#edece8",
-  "shape": "彌敦道 105 號四層純白雲石清真寺，立面圍繞十四道尖拱窗花拱廊及三葉齒牆，抬升石階與星月花圃通入深退大門，頂部設紅磚露台、四角十一米宣禮塔及中央白石桃形穹頂。",
+  "shape": "彌敦道 105 號四層清真寺，樓身鋪灰白雲石：四面各有十五道尖拱窗花，斜面簷口上立花瓣形齒牆；大門退入正面底層，兩段石級夾着中央花槽；頂部是紅色露台、四角宣禮塔、方形閣樓和桃形圓頂。",
   "credit": "印度建築師 I. M. Kadri 設計 · 彌敦道 105 號 · 1984 年落成",
   "builtBy": "bclz19",
   "sources": [
@@ -36,6 +36,7 @@
     ["roofs", "天台露台俯瞰"],
     ["night", "彌敦道夜景"]
   ],
+  "props": ["street", "garden", "roadside", "tree", "bus"],
   "scenery": ["kowloon-mosque_ground"],
   "shadows": true,
   "closeUp": [46, 30, 78],

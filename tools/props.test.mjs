@@ -256,3 +256,36 @@ test("leaf cards are lit the same on both faces",async()=>{
     assert(leaves>0,`${name} has no leaf cards`);
   }
 });
+
+// The garden and the street materials exist only close up (docs/props.md).
+const planted=(P,T,seed)=>{
+  const group=new T.Group(),k=P.garden({group,seed}),sizes={},measure=(name,make)=>{
+    const before=P.triangles(group);make();k.plant(name);sizes[name]=P.triangles(group)-before;};
+  measure("norfolk",()=>k.norfolk(0,0,0,14,{age:.6}));measure("hoopPine",()=>k.hoopPine(8,0,0,15));
+  for(const kind of ["airy","big","feather","olive","slim"])measure(kind,()=>k.broadleaf(16,0,0,5.5,{kind}));
+  measure("fern",()=>k.fern(0,0,8,1.1));measure("clump",()=>k.clump(4,0,8,"white",.6));measure("bottleTree",()=>k.bottleTree(8,0,8,5));
+  return {group,sizes};
+};
+test("garden plants are deterministic per seed, stay within their budgets and refuse the map tier",async()=>{
+  const ctx=await propsContext(),P=ctx.HK_PROPS,T=ctx.THREE,a=planted(P,T,"a"),b=planted(P,T,"a"),c=planted(P,T,"b");
+  assert.equal(fingerprint(a.group),fingerprint(b.group),"the same seed gives the same garden");
+  assert.notEqual(fingerprint(a.group),fingerprint(c.group),"another seed gives another garden");
+  const most={norfolk:9000,hoopPine:9000,airy:2500,big:6000,feather:6000,olive:7000,slim:6000,fern:200,clump:12,bottleTree:3500};
+  for(const [name,n] of Object.entries(a.sizes)){
+    assert(n>0,`${name}: something grows`);assert(n<=most[name],`${name}: ${n} triangles, at most ${most[name]}`);
+  }
+  const far=await atlasContext();await far.HK_LOADER.loadProps(["garden","street"],"map");
+  assert.throws(()=>far.HK_PROPS.garden({}),/close detail only/);assert.throws(()=>far.HK_PROPS.street({}),/close detail only/);
+});
+
+test("street materials get their own shader for every set of options",async()=>{
+  const ctx=await propsContext(),T=ctx.THREE,hk=ctx.makeHKFinishes(new T.Group(),undefined),s=ctx.HK_PROPS.street({hk}),t=ctx.HK_PROPS.street({hk,ground:"c*=.9;"});
+  const all=[s.sheets("a",2.2,[.98]),s.sheets("a",3,[.98]),s.sheets("a",2.2),t.sheets("a",2.2),s.setts("a",0x777777,[.24,.14]),s.setts("a",0x777777,[.1,.1]),
+    s.setts("a",0x777777,[.1,.1],{circle:[2,3]}),s.paving(0x999999,[.4,.75]),s.granite()];
+  const keys=all.map(m=>m.customProgramCacheKey());
+  assert.equal(new Set(keys).size,keys.length,"materials that differ in code must not share a program");
+  for(const m of all){
+    const shader={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <opaque_fragment>"};m.onBeforeCompile(shader);
+    assert(!/undefined|NaN|\[object/.test(shader.fragmentShader),"every option reaches the shader");
+  }
+});

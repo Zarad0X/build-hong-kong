@@ -22,6 +22,7 @@ import {atlasContext} from "./sandbox.mjs";
 import {mapCost, newLandmark, overBudget, readBudget, sceneryOf} from "./budget.mjs";
 import {version} from "./quality.mjs";
 import {checkNote, legacyNotes} from "./notes.mjs";
+import {citedFiles, takenOn} from "./match-core.mjs";
 
 const read=file=>readFile(path.join(root,file),"utf8");
 const write=(file,content,options)=>writeFile(path.join(root,file),content,options);
@@ -240,7 +241,7 @@ async function inspect(id){
     async function map(name,phone,hash=`#${id}`,alone=false){
       await page.resize(phone?390:1280,phone?844:800,phone?2:1,phone);
       await page.goto("about:blank");
-      await page.goto(url+(alone?"?alone":"")+hash);
+      await page.goto(url+(alone?"?alone="+encodeURIComponent(id):"")+hash);
       if(!await page.waitFor(`document.getElementById("map").dataset.ready==="true"`,45000)){
         errors.push(`${id}: the map page did not get as far as building models.`);
         return false;
@@ -286,10 +287,16 @@ async function inspect(id){
   });
 
   if(stats) judge(place,stats,warnings,notes);
+  // Where the viewer model's triangles go, measured without the browser (tools/detail.mjs).
+  const {detailReport,detailProblems,readDetailBaseline,table}=await import("./detail.mjs");
+  const detail=await detailReport(place);
+  const spent=detailProblems(id,detail,await readDetailBaseline());
+  warnings.push(...spent.warnings);errors.push(...spent.problems);
   await writeFile(path.join(root,folder,"report.json"),JSON.stringify({id,version:reviewed,captured,stats,errors,warnings},null,2)+"\n");
 
   console.log(`\n${place.name} · ${place.english} (${id})\n`);
   for(const note of notes) console.log("  "+note);
+  console.log("\n"+table(detail).split("\n").map(row=>"  "+row).join("\n"));
   console.log(`\n  images  ${folder}/sheet.png (six orthographic views), map-top.png (straight down, north up), map-close.png (the map near the ground, neighbouring blocks hidden: compare it with viewer.png), map.png, map-phone.png, viewer.png, viewer-phone.png${(place.views??[]).length?", view-*.png":""}`);
   console.log("          Open them. Numbers cannot tell you whether it looks like the place.\n");
   for(const warning of warnings) console.log("  warn  "+warning);
@@ -589,7 +596,8 @@ The image contains someone else's photograph: keep it out of commits and pull re
 }
 
 // Gathers what can be looked up about the real place before any modelling: geotagged and
-// named photographs from Wikimedia Commons, and facts and text from Wikidata and Wikipedia.
+// named photographs from Wikimedia Commons, those the landmark's own notes and sources cite, and
+// facts and text from Wikidata and Wikipedia.
 // Everything is saved under shots/<id>/refs/, which is not committed.
 async function references(args){
   const opts=options(args),[id]=opts._;
@@ -606,7 +614,7 @@ async function references(args){
   const named=text=>words.some(word=>text.toLowerCase().includes(word.toLowerCase()));
   const info={prop:"coordinates|imageinfo",colimit:"max",coprop:"type|name",coprimary:"all",iiprop:"url|extmetadata|size|mime",iiurlwidth:"1280",
     iiextmetadatafilter:"LicenseShortName|Artist|DateTimeOriginal|ImageDescription"};
-  const photos=new Map();
+  const photos=new Map(),cited=new Set();
   const take=(pages,found)=>{
     for(const page of Object.values(pages??{})){
       const image=page.imageinfo?.[0];
@@ -614,7 +622,7 @@ async function references(args){
       const meta=image.extmetadata??{},camera=(page.coordinates??[]).find(point=>point.type==="camera")??(page.coordinates??[])[0];
       const about=`${page.title} ${plain(meta.ImageDescription?.value)}`;
       const photo={title:page.title.replace(/^File:/,""),page:image.descriptionurl,image:image.thumburl,licence:plain(meta.LicenseShortName?.value)||"see page",
-        author:plain(meta.Artist?.value).slice(0,80)||"see page",taken:plain(meta.DateTimeOriginal?.value).slice(0,10),named:named(about),found};
+        author:plain(meta.Artist?.value).slice(0,80)||"see page",taken:takenOn(plain(meta.DateTimeOriginal?.value)),named:named(about),found};
       if(camera){
         const de=(camera.lon-lng)*east,ds=-(camera.lat-lat)*110574;
         photo.camera=[Number(camera.lon.toFixed(6)),Number(camera.lat.toFixed(6))];
@@ -625,7 +633,13 @@ async function references(args){
     }
   };
   let facts=null,articles=[];
+  const records=await Promise.all([`src/landmarks/${id}/landmark.json`,`src/landmarks/${id}/sources.json`,`studio/landmarks/${id}.md`].map(file=>read(file).catch(()=>"")));
   try{
+    // Whoever wrote the notes already found these. A search ranks by title and may miss them.
+    const files=citedFiles(records.join("\n"));
+    for(let i=0;i<files.length;i+=40)
+      take((await api("commons.wikimedia.org",{action:"query",titles:files.slice(i,i+40).map(file=>`File:${file}`).join("|"),...info})).query?.pages,"cited");
+    for(const title of photos.keys()) cited.add(title);
     take((await api("commons.wikimedia.org",{action:"query",generator:"geosearch",ggscoord:`${lat}|${lng}`,ggsradius:String(radius),ggsnamespace:"6",ggslimit:"300",...info})).query?.pages,"near");
     for(const phrase of new Set([place.english.split(/[·,(]/)[0].trim(),place.name]))
       take((await api("commons.wikimedia.org",{action:"query",generator:"search",gsrsearch:`"${phrase}" Hong Kong`,gsrnamespace:"6",gsrlimit:"40",...info})).query?.pages,"name");
@@ -678,6 +692,8 @@ async function references(args){
     chosen.push(photo);
     if(chosen.length>=limit) break;
   }
+  // Cited photographs come on top of the limit, wherever they were taken from.
+  for(const title of cited) if(!chosen.includes(photos.get(title))) chosen.push(photos.get(title));
 
   const folder=path.join("shots",id,"refs");
   await mkdir(path.join(root,folder),{recursive:true});
@@ -737,6 +753,7 @@ async function references(args){
   }else console.log("No Wikidata item near this point matches the landmark's name.\n");
   for(const article of articles) console.log(`Article  ${article.url}  (${article.text.length} characters, saved as text)`);
   console.log(`\nPhotographs  ${saved} saved to ${folder}/ from ${photos.size} found on Wikimedia Commons
+  cited in the notes or sources: ${kept.filter(photo=>photo.found==="cited").length} of ${cited.size}
   with a usable camera position: ${placed.length}, seen from ${names.filter((_,index)=>covered.has(index)).join(" ")||"nowhere"}
   no photograph yet from: ${names.filter((_,index)=>!covered.has(index)).join(" ")||"none, every side is covered"}
   ${folder}/sheet.jpg shows them all; ${folder}/index.json has each one's page, author, licence and a ready compare command.
@@ -892,6 +909,11 @@ The id is short, lowercase, with hyphens if needed. It appears in links and file
   const json=JSON.stringify(entry,null,2).replace(/\[\n\s+([^\[\]{}]*?)\n\s+\]/g,(whole,inner)=>"["+inner.split(/,\n\s+/).join(",")+"]");
   await write(`${folder}/landmark.json`,json+"\n",{flag:"wx"});
   await write(`studio/landmarks/${id}.md`,fill(await read("studio/templates/landmark.md")),{flag:"wx"}).catch(()=>{});
+  // Research and reader notes, gathered into the shared indexes by `npm run index` after merging.
+  const outline=wayId?[{label:"地圖輪廓",url:`https://www.openstreetmap.org/way/${wayId}`,kind:"map"}]:[];
+  await write(`${folder}/sources.json`,JSON.stringify({status:"in_development",sources:outline,tile_recipes:[],reference_urls:[]},null,1)+"\n",{flag:"wx"});
+  await write(`${folder}/sources.md`,`## ${name} · \`${id}\`\n\n${outline.map(s=>`- [${s.label}](<${s.url}>)`).join("\n")||"- 待填：主要來源，每行一個連結"}\n`,{flag:"wx"});
+  await write(`${folder}/about.md`,`## ${name}\n\n待填：重現的年代和範圍、依據甚麼資料、哪些已核對、哪些仍是估計。連結用 https://zarad0x.github.io/build-hong-kong/?building=${id}。\n`,{flag:"wx"});
   // A one-pixel placeholder keeps the list intact until `npm run thumb` replaces it.
   await write(`src/thumbs/${id}.png`,Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==","base64"),{flag:"wx"});
   console.log(`Created ${folder}/ with landmark.json and ${id}.js (${builder}), and studio/landmarks/${id}.md.
@@ -901,6 +923,9 @@ Nothing else needs editing: the atlas finds the folder by itself.
   ${folder}/*.js            what the distant map model needs; keep it light.
   ${folder}/close/*.js      anything only the close exterior and viewer use (large tables,
                               interiors, statues). It is fetched only when someone comes close.
+  ${folder}/sources.json, sources.md, about.md
+                            your sources and the reader's note; they become your entries in
+                            research/ and docs/landmark-notes.md. Do not edit those shared files.
 
 Next:
   npm start                    then open http://127.0.0.1:8765/#${id}

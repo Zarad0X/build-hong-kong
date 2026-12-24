@@ -26,8 +26,8 @@ def to_bl(tx, ty, tz):
     return Vector((tx, -tz, ty))
 
 
-def add_rail_strip(pts_xz, y_rail, hw=0.056, hh=0.044):
-    """Sweep a smooth rounded-profile mahogany/teak top handrail along 2D points at elevation y_rail."""
+def add_rail_strip(pts_xz, y_rail, hw=0.056, hh=0.042):
+    """Sweep a smooth 6-sided rounded mahogany/teak top handrail along 2D points at elevation y_rail."""
     n = len(pts_xz)
     if n < 2:
         return
@@ -42,41 +42,34 @@ def add_rail_strip(pts_xz, y_rail, hw=0.056, hh=0.044):
             tx, tz = pts_xz[i + 1][0] - pts_xz[i - 1][0], pts_xz[i + 1][1] - pts_xz[i - 1][1]
         tl = math.hypot(tx, tz) or 1.0
         nx, nz = -tz / tl, tx / tl
+        # Smooth oval-crowned hardwood profile matching opus03a, opus06 & OPUS-9980
         prof = [
-            (x - nx * hw, y_rail - hh, z - nz * hw),
-            (x + nx * hw, y_rail - hh, z + nz * hw),
-            (x + nx * hw, y_rail + hh, z + nz * hw),
-            (x - nx * hw, y_rail + hh, z - nz * hw),
+            (x - nx * hw * 0.72, y_rail - hh,        z - nz * hw * 0.72),
+            (x + nx * hw * 0.72, y_rail - hh,        z + nz * hw * 0.72),
+            (x + nx * hw,        y_rail + hh * 0.10, z + nz * hw),
+            (x + nx * hw * 0.56, y_rail + hh,        z + nz * hw * 0.56),
+            (x - nx * hw * 0.56, y_rail + hh,        z - nz * hw * 0.56),
+            (x - nx * hw,        y_rail + hh * 0.10, z - nz * hw),
         ]
         rings.append([bm.verts.new(to_bl(*p)) for p in prof])
+    nv = 6
     for i in range(n - 1):
-        for j in range(4):
-            nj = (j + 1) % 4
+        for j in range(nv):
+            nj = (j + 1) % nv
             bm.faces.new((rings[i][j], rings[i][nj], rings[i + 1][nj], rings[i + 1][j]))
     bm.faces.new(list(reversed(rings[0])))
     bm.faces.new(rings[-1])
 
 
-def add_post(x, z, y0, y1, r=0.026):
-    offs = [(-r, -r), (r, -r), (r, r), (-r, r)]
-    vb = [bm.verts.new(to_bl(x + dx, y0, z + dz)) for dx, dz in offs]
-    vt = [bm.verts.new(to_bl(x + dx, y1, z + dz)) for dx, dz in offs]
-    for j in range(4):
-        nj = (j + 1) % 4
-        bm.faces.new((vb[j], vb[nj], vt[nj], vt[j]))
-
-
-RAIL_H = 1.08
+RAIL_H = 1.09
 
 for petal in M.PETALS:
     for k in range(petal["start_k"], M.N_STOREYS + 1):
         y_slab = M.level_y(k)
         y_rail = y_slab + RAIL_H
-        n_u = 10
-        arc = [M.petal_arc_pt(petal, i / n_u, k, -0.06) for i in range(n_u + 1)]
-        add_rail_strip(arc, y_rail, hw=0.056, hh=0.044)
-        for i in (0, 5, 10):
-            add_post(arc[i][0], arc[i][1], y_slab, y_rail - 0.03, r=0.026)
+        n_u = 14
+        arc = [M.petal_arc_pt(petal, i / n_u, k, -0.05) for i in range(n_u + 1)]
+        add_rail_strip(arc, y_rail, hw=0.048, hh=0.036)
 
         if 1 <= k <= M.N_STOREYS - 1:
             q = M.petal_prow_quad(petal, k)
@@ -88,16 +81,12 @@ for petal in M.PETALS:
                     vx, vz = x - cx, z - cz
                     vl = math.hypot(vx, vz) or 1.0
                     qi.append((x - (vx / vl) * 0.08, z - (vz / vl) * 0.08))
-                add_rail_strip([qi[0], qi[1], qi[2], qi[3]], y_rail, hw=0.056, hh=0.044)
-                for pt in (qi[1], qi[2]):
-                    add_post(pt[0], pt[1], y_slab, y_rail - 0.03, r=0.026)
+                add_rail_strip([qi[0], qi[1], qi[2], qi[3]], y_rail, hw=0.048, hh=0.036)
 
-# Garden pool infinity edge teak rails (opus06.jpg!)
+# Garden pool infinity edge teak rails (opus06.jpg!) — stainless posts built separately in details.js
 for pool in (M.EAST_POOL_POLY, M.WEST_POOL_POLY):
     rim = pool[:3]
-    add_rail_strip(rim, M.GARDEN_Y + 1.15, hw=0.060, hh=0.045)
-    for pt in rim:
-        add_post(pt[0], pt[1], M.GARDEN_Y + 0.08, M.GARDEN_Y + 1.12, r=0.030)
+    add_rail_strip(rim, M.GARDEN_Y + 1.48, hw=0.055, hh=0.040)
 
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 mesh = bpy.data.meshes.new("OpusBalconyRails")

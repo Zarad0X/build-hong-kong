@@ -87,13 +87,13 @@ for blk in M.CORE_BULKHEADS:
 add_beveled_rot_box(-6.4, -2.2, 5.2, 4.0, math.radians(21.0), 45.7, 46.25, bev=0.05)
 add_beveled_rot_box(3.5, -1.7, 4.6, 3.8, math.radians(18.0), 46.3, 46.65, bev=0.05)
 
-# Recessed stone cleft anchor walls tucked deep inside petal junctions (matching dark narrow clefts in opus01a.jpg!)
+# Recessed sandstone cleft anchor walls tucked deep inside petal junctions (matches deep dark amber-stone clefts in 01.jpg & opus01a!)
 cleft_walls = [
-    (-7.2, 2.8, 1.4, 2.6, 32.0, 4.0, 42.6),
-    (-0.2, 3.6, 1.4, 2.8,  4.0, 4.0, 42.6),
-    ( 8.0, 2.6, 1.4, 2.6,-28.0, 4.0, 42.6),
-    (-9.4,-3.0, 1.6, 2.6,-55.0, 4.0, 42.6),
-    ( 9.8,-2.2, 1.6, 2.6, 52.0, 4.0, 42.6),
+    (-7.3, 2.7, 2.2, 3.0, 32.0, 4.0, 42.6),
+    (-0.2, 3.3, 2.6, 3.0,  4.0, 4.0, 42.6),
+    ( 8.2, 2.5, 2.2, 3.0,-28.0, 4.0, 42.6),
+    (-9.4,-3.0, 1.8, 2.6,-55.0, 4.0, 42.6),
+    ( 9.8,-2.2, 1.8, 2.6, 52.0, 4.0, 42.6),
 ]
 for cx, cz, w, d, ang, y0, y1 in cleft_walls:
     add_beveled_rot_box(cx, cz, w, d, math.radians(ang), y0, y1, bev=0.04)

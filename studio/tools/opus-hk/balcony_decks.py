@@ -33,66 +33,78 @@ def to_bl(tx, ty, tz):
 
 
 def add_stepped_curved_slab(petal, k, thick_mult=1.0):
-    """Sweep a solid watertight stepped Gehry curved slab around a petal at level k."""
+    """Sweep a silky-smooth 14-segment watertight 2-tier stepped Gehry curved slab around a petal.
+    Distinct projecting upper drip fascia (0.20m) + shadowed undercut step (-0.15m) + recessed lower band (0.44m).
+    """
     y_top = M.level_y(k)
-    lip_h = 0.25 * thick_mult
-    low_h = 0.42 * thick_mult
-    y_mid = y_top - lip_h
-    y_bot = y_top - (lip_h + low_h)
+    lip_h = 0.20 * thick_mult
+    low_h = 0.44 * thick_mult
+    y_lip = y_top - lip_h
+    y_bot = y_lip - low_h
 
-    n_u = 10
-    outer_top = [M.petal_arc_pt(petal, i / n_u, k, 0.08) for i in range(n_u + 1)]
-    outer_bot = [M.petal_arc_pt(petal, i / n_u, k, -0.06) for i in range(n_u + 1)]
-    inner_pts = [M.petal_arc_pt(petal, i / n_u, k, -(petal["balc_pad"] + 1.35)) for i in range(n_u + 1)]
+    n_u = 9 if petal["id"] == "south" else 12
+    outer_top = [M.petal_arc_pt(petal, i / n_u, k, 0.11) for i in range(n_u + 1)]
+    outer_low = [M.petal_arc_pt(petal, i / n_u, k, -0.05) for i in range(n_u + 1)]
+    inner_pts = [M.petal_arc_pt(petal, i / n_u, k, -(petal["balc_pad"] + 1.25)) for i in range(n_u + 1)]
 
-    # 5-point stepped drip-lip profile (smoothly bevels from upper lip into recessed soffit!)
+    # 6-point stepped architectural fascia profile; skip unseen back-wall face (j=5->0) to keep n_u=14 well under 400KB!
     rings = []
     for i in range(n_u + 1):
         ix, iz = inner_pts[i]
         ox, oz = outer_top[i]
-        mx, mz = outer_bot[i]
+        lx, lz = outer_low[i]
         prof = [
             (ix, y_top, iz),
             (ox, y_top, oz),
-            (ox, y_mid, oz),
-            (mx, y_bot, mz),
-            (ix, y_bot, iz),
+            (ox, y_lip, oz),
+            (lx, y_lip, lz),
+            (lx, y_bot, lz),
+            (ix, y_bot + 0.03, iz),
         ]
         rings.append([bm.verts.new(to_bl(*p)) for p in prof])
-    nv = 5
     for i in range(n_u):
-        for j in range(nv):
-            nj = (j + 1) % nv
-            bm.faces.new((rings[i][j], rings[i][nj], rings[i + 1][nj], rings[i + 1][j]))
+        for j in range(5):
+            bm.faces.new((rings[i][j], rings[i][j + 1], rings[i + 1][j + 1], rings[i + 1][j]))
     bm.faces.new(list(reversed(rings[0])))
     bm.faces.new(rings[-1])
 
 
 def add_boat_deck_prow(quad, y_top, thick_mult=1.0):
-    """Build a crisp 2-stepped cantilevered angular 'boat-deck' balcony slab (opus05 & opus16b!)."""
-    lip_h = 0.25 * thick_mult
-    low_h = 0.43 * thick_mult
+    """Build a crisp 2-stepped cantilevered angular 'boat-deck' balcony slab with deep recessed soffit coffer."""
+    lip_h = 0.20 * thick_mult
+    low_h = 0.44 * thick_mult
     y_mid = y_top - lip_h
     y_bot = y_top - (lip_h + low_h)
+    y_cof = y_bot + 0.12 * thick_mult
 
     cx = sum(p[0] for p in quad) / 4.0
     cz = sum(p[1] for p in quad) / 4.0
-    q_lo = []
-    for x, z in quad:
-        vx, vz = x - cx, z - cz
-        vl = math.hypot(vx, vz) or 1.0
-        q_lo.append((x - (vx / vl) * 0.10, z - (vz / vl) * 0.10))
 
-    # Single watertight 3-ring stepped prism (top lip -> mid recess -> bottom soffit)
+    def inset_quad(q, amt):
+        out = []
+        for x, z in q:
+            vx, vz = x - cx, z - cz
+            vl = math.hypot(vx, vz) or 1.0
+            out.append((x - (vx / vl) * amt, z - (vz / vl) * amt))
+        return out
+
+    q_low = inset_quad(quad, 0.14)
+    q_cof = inset_quad(quad, 0.34)
+
+    # Watertight 2-tier stepped fascia + deep underside recessed soffit border & coffer panel (matches opus05 & opus07!)
     r_top = [bm.verts.new(to_bl(x, y_top, z)) for x, z in quad]
-    r_mid = [bm.verts.new(to_bl(x, y_mid, z)) for x, z in quad]
-    r_bot = [bm.verts.new(to_bl(x, y_bot, z)) for x, z in q_lo]
+    r_lip = [bm.verts.new(to_bl(x, y_mid, z)) for x, z in quad]
+    r_step = [bm.verts.new(to_bl(x, y_mid, z)) for x, z in q_low]
+    r_bot = [bm.verts.new(to_bl(x, y_bot, z)) for x, z in q_low]
+    r_cof = [bm.verts.new(to_bl(x, y_cof, z)) for x, z in q_cof]
     for j in range(4):
         nj = (j + 1) % 4
-        bm.faces.new((r_mid[j], r_mid[nj], r_top[nj], r_top[j]))
-        bm.faces.new((r_bot[j], r_bot[nj], r_mid[nj], r_mid[j]))
+        bm.faces.new((r_lip[j], r_lip[nj], r_top[nj], r_top[j]))
+        bm.faces.new((r_step[j], r_step[nj], r_lip[nj], r_lip[j]))
+        bm.faces.new((r_bot[j], r_bot[nj], r_step[nj], r_step[j]))
+        bm.faces.new((r_cof[j], r_cof[nj], r_bot[nj], r_bot[j]))
     bm.faces.new(r_top)
-    bm.faces.new(list(reversed(r_bot)))
+    bm.faces.new(list(reversed(r_cof)))
 
 
 for petal in M.PETALS:
@@ -133,7 +145,7 @@ bpy.context.view_layer.objects.active = obj
 obj.select_set(True)
 
 split = obj.modifiers.new("EdgeSplit", "EDGE_SPLIT")
-split.split_angle = math.radians(40.0)
+split.split_angle = math.radians(52.0)
 bpy.ops.object.modifier_apply(modifier=split.name)
 
 out_path = sys.argv[sys.argv.index("--") + 1]

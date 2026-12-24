@@ -64,12 +64,12 @@ def add_glass_sleeve(pts, r_outer=0.37, n_sides=12):
 
 for petal in M.PETALS:
     for reed in petal["reeds"]:
-        n_seg = 16
-        # Jacket starts slightly above base anchor and extends ~0.18m past inner steel tip (matches OPUS-9894!)
+        n_seg = 18
+        # Jacket extends ~0.16m past inner steel tip (matches 03.jpg, 04.jpg & db_04_opus07!)
         pts = [M.reed_column_pt(petal, reed, i / n_seg) for i in range(n_seg + 1)]
         x_end, y_end, z_end = pts[-1]
-        pts[-1] = (x_end, y_end + 0.22, z_end)
-        add_glass_sleeve(pts, r_outer=0.365, n_sides=12)
+        pts[-1] = (x_end, y_end + 0.16, z_end)
+        add_glass_sleeve(pts, r_outer=0.365, n_sides=14)
 
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 mesh = bpy.data.meshes.new("OpusReedGlass")

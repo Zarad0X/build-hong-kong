@@ -1,1 +1,3 @@
-法蘭克·蓋瑞亞洲首座住宅作品：十二層螺旋花瓣玻璃塔樓以玻璃包覆扭曲鋼柱環繞如隨風搖曳蘆葦，下承階梯狀西班牙石礦基座與半山綠林。
+## 傲璇
+
+[傲璇](https://zarad0x.github.io/build-hong-kong/?building=opus-hk)重現東半山司徒拔道 53 號、由法蘭克·蓋瑞設計的 12 層螺旋花瓣玻璃住宅。[維港正面](https://zarad0x.github.io/build-hong-kong/?building=opus-hk&view=harbour)由五瓣雙曲面玻璃塔體、21 支海綠玻璃套筒包覆搖曳鋼柱與懸挑船甲板露台構成，[玻璃蘆葦柱仰視](https://zarad0x.github.io/build-hong-kong/?building=opus-hk&view=reeds)可見兩級倒角白色露台底板、不鏽鋼蜘蛛夾扣與柚木扶手無框玻璃欄杆；[琥珀石角樓](https://zarad0x.github.io/build-hong-kong/?building=opus-hk&view=stone)以逐層微轉之西班牙砂岩分縫角樓配外挑拉絲鋁窗盒，[司徒拔道入口](https://zarad0x.github.io/build-hong-kong/?building=opus-hk&view=entrance)下承階梯狀石礦基座、深黑玄武岩無邊際泳池與半山多樹種綠林。位置依地圖輪廓與地政總署 Z20 航拍校準，螺旋鋼柱、玻璃外罩、露台板、柚木扶手、石材角樓與石礦基座六項專屬構件由 Blender 5.2.6 製作。不含地庫內部與各單位室內隔間，司徒拔道閘口細節因欠缺公開近照屬按建築風格推估且不寫入未核實文字。見[製作筆記](../studio/landmarks/opus-hk.md)。

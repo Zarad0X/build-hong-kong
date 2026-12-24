@@ -28,7 +28,7 @@ def to_bl(tx, ty, tz):
     return Vector((tx, -tz, ty))
 
 
-def add_stone_block(cx, cz, w, d, ang_deg, y0, y1, bev=0.05):
+def add_stone_block(cx, cz, w, d, ang_deg, y0, y1, bev=0.05, coping=False):
     ang = math.radians(ang_deg)
     ca, sa = math.cos(ang), math.sin(ang)
     hw, hd = w * 0.5, d * 0.5
@@ -52,6 +52,29 @@ def add_stone_block(cx, cz, w, d, ang_deg, y0, y1, bev=0.05):
             bm.faces.new((rings[s][j], rings[s][nj], rings[s + 1][nj], rings[s + 1][j]))
     bm.faces.new(list(reversed(rings[0])))
     bm.faces.new(rings[-1])
+    if coping:
+        # Projecting beveled Spanish-stone coping stone cap atop retaining/planter wall (matches 02.jpg & opus12!)
+        cw, cd = hw + 0.065, hd + 0.065
+        c_specs = [
+            (y1 - 0.01, cw - 0.025, cd - 0.025),
+            (y1 + 0.02, cw, cd),
+            (y1 + 0.11, cw, cd),
+            (y1 + 0.135, cw - 0.03, cd - 0.03),
+        ]
+        crings = []
+        for yy, rx, rz in c_specs:
+            ring = []
+            for lx, lz in [(-rx, -rz), (rx, -rz), (rx, rz), (-rx, rz)]:
+                wx = cx + lx * ca - lz * sa
+                wz = cz + lx * sa + lz * ca
+                ring.append(bm.verts.new(to_bl(wx, yy, wz)))
+            crings.append(ring)
+        for s in range(len(crings) - 1):
+            for j in range(4):
+                nj = (j + 1) % 4
+                bm.faces.new((crings[s][j], crings[s][nj], crings[s + 1][nj], crings[s + 1][j]))
+        bm.faces.new(list(reversed(crings[0])))
+        bm.faces.new(crings[-1])
 
 
 def add_poly_prism(pts_xz, y0, y1):
@@ -132,7 +155,7 @@ quarry_blocks = [
     ( 37.4,  8.5, 3.8, 5.0, -14.0, -0.6, 1.75),
 ]
 for cx, cz, w, d, ang, y0, y1 in quarry_blocks:
-    add_stone_block(cx, cz, w, d, ang, y0, y1, bev=0.055)
+    add_stone_block(cx, cz, w, d, ang, y0, y1, bev=0.05, coping=True)
 
 # =============================================================================
 # 3. ICONIC 3-BOX STEPPED SW TAN-STONE PAVILION WING (opus01a right, opus02a lower-left, Z20!)
@@ -205,8 +228,8 @@ arrival_walls = [
     ( 50.6, -17.4, 4.4, 1.35,  48.0, -0.45, 2.85),  # Flanking stone gate pier wall on Stubbs Rd outer side
     ( 41.2, -20.8, 3.6, 3.2,   48.0, -0.45, 3.40),  # Discreet Spanish-stone security guard pavilion just inside gate
 ]
-for cx, cz, w, d, ang, y0, y1 in arrival_walls:
-    add_stone_block(cx, cz, w, d, ang, y0, y1, bev=0.05)
+for idx_w, (cx, cz, w, d, ang, y0, y1) in enumerate(arrival_walls):
+    add_stone_block(cx, cz, w, d, ang, y0, y1, bev=0.05, coping=(idx_w in (0, 1, 2, 5)))
 
 # Cascading stepped stone planter wall along SSE Mount Cameron hillside behind arrival court (opus02a!) — grounded to y0=-0.45!
 sse_hill_blocks = [
@@ -218,7 +241,7 @@ sse_hill_blocks = [
     ( 23.2, -19.0, 6.2, 3.6, -28.0, -0.45, 4.6),
 ]
 for cx, cz, w, d, ang, y0, y1 in sse_hill_blocks:
-    add_stone_block(cx, cz, w, d, ang, y0, y1, bev=0.05)
+    add_stone_block(cx, cz, w, d, ang, y0, y1, bev=0.05, coping=True)
 
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 mesh = bpy.data.meshes.new("OpusQuarryPodium")

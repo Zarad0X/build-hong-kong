@@ -112,30 +112,25 @@ def add_strut(p0, p1, half_w=0.075, half_h=0.10):
 for petal in M.PETALS:
     cx, cz = petal["cx"], petal["cz"]
     for reed in petal["reeds"]:
-        # 1. Main continuous swaying inner brushed-steel structural column
-        n_seg = 12
+        # 1. Main continuous swaying inner ivory-painted structural steel column (clear gap inside glass jacket!)
+        n_seg = 18
         pts = [M.reed_column_pt(petal, reed, i / n_seg) for i in range(n_seg + 1)]
-        add_swept_tube(pts, radius=0.205, n_sides=10, cap=True)
+        add_swept_tube(pts, radius=0.195, n_sides=12, cap=True)
 
-        # 2. Storey-level spider clamping rings + slab tie-back struts
+        # 2. Structural slab tie-back steel struts connecting every reed column cleanly back to balcony fascia (opus16b!)
         y0 = pts[0][1]
         y1 = pts[-1][1]
         for k in range(petal["start_k"], M.N_STOREYS + 1):
-            yk = M.level_y(k) - 0.28
-            if yk < y0 + 0.1 or yk > y1 - 0.35:
+            yk = M.level_y(k) - 0.30
+            if yk < y0 + 0.1 or yk > y1 - 0.22:
                 continue
             t = (yk - y0) / (y1 - y0)
             p_m = M.reed_column_pt(petal, reed, t)
-            p_p = M.reed_column_pt(petal, reed, min(1.0, t + 0.015))
-            p_n = M.reed_column_pt(petal, reed, max(0.0, t - 0.015))
-            tang = to_bl(*p_p) - to_bl(*p_n)
-            add_collar_band(p_m, tang, r_out=0.392, half_h=0.052, n_sides=8)
-
             rx, _, rz = p_m
             vx, vz = cx - rx, cz - rz
             vl = math.hypot(vx, vz) or 1.0
-            ix, iz = rx + (vx / vl) * 0.90, rz + (vz / vl) * 0.90
-            add_strut((rx, yk, rz), (ix, yk, iz), half_w=0.075, half_h=0.10)
+            ix, iz = rx + (vx / vl) * 0.92, rz + (vz / vl) * 0.92
+            add_strut((rx, yk, rz), (ix, yk, iz), half_w=0.088, half_h=0.105)
 
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 mesh = bpy.data.meshes.new("OpusReedColumns")

@@ -34,6 +34,7 @@
     ["night", "夜間燈光"]
   ],
   "scenery": ["opus_hk_terrain", "opus_hk_landscaping", "opus_hk_night_lights"],
+  "props": ["tree", "garden", "street", "roadside"],
   "shadows": true,
   "closeUp": [46, 30, 78],
   "azimuth": 0.28,

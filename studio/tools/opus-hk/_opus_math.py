@@ -80,16 +80,17 @@ PETALS = [
         "a0": math.radians(114.0), "a1": math.radians(244.0),
         "start_k": 0,
         "scallop_amp": 0.42, "scallop_phase": 0.35,
-        "prow_a_lo": math.radians(146.0), "prow_a_hi": math.radians(204.0),
-        "prow_w": 3.55, "prow_d": 2.05, "prow_twist": 0.14,
+        # Reeds & boat-deck prows sweep +26 deg together; prow glides cleanly between reeds 1 & 2 (ZERO piercing!)
+        "prow_a_lo": math.radians(167.0), "prow_a_hi": math.radians(193.0),
+        "prow_w": 2.82, "prow_d": 1.92, "prow_twist": 0.10,
         "balc_pad": 1.28,
         "root_a": (-8.0, 3.6), "root_b": (-11.2, -3.2),
-        # 4 reed columns sweeping along Petal 1
+        # 4 sweeping helical reed columns with staggered organic top terminations
         "reeds": [
-            (math.radians(125.0), math.radians(144.0),  0.18, 1.55),
-            (math.radians(156.0), math.radians(177.0), -0.22, 1.85),
-            (math.radians(188.0), math.radians(212.0),  0.25, 1.40),
-            (math.radians(222.0), math.radians(238.0), -0.15, 1.25),
+            (math.radians(116.0), math.radians(142.0),  0.22, -2.60),
+            (math.radians(140.0), math.radians(166.0), -0.22,  0.80),
+            (math.radians(194.0), math.radians(220.0),  0.24,  0.50),
+            (math.radians(216.0), math.radians(242.0), -0.18,  0.28),
         ],
     },
     {
@@ -99,17 +100,18 @@ PETALS = [
         "a0": math.radians(20.0), "a1": math.radians(164.0),
         "start_k": 0,
         "scallop_amp": 0.45, "scallop_phase": 0.10,
-        "prow_a_lo": math.radians(128.0), "prow_a_hi": math.radians(78.0),
-        "prow_w": 3.60, "prow_d": 2.10, "prow_twist": -0.18,
+        # Bold -28 deg diagonal helical lean matching 01.jpg & opus01a; prow glides cleanly between reeds 2 & 3!
+        "prow_a_lo": math.radians(114.0), "prow_a_hi": math.radians(86.0),
+        "prow_w": 2.88, "prow_d": 1.94, "prow_twist": -0.10,
         "balc_pad": 1.32,
         "root_a": (-0.6, 5.4), "root_b": (-7.8, 4.2),
-        # 5 reed columns sweeping along Petal 2
+        # 5 sweeping helical reed columns with staggered top heights (just above roof parapet / upper terrace)
         "reeds": [
-            (math.radians(28.0),  math.radians(46.0),  -0.18, 1.35),
-            (math.radians(58.0),  math.radians(74.0),   0.22, 1.80),
-            (math.radians(88.0),  math.radians(108.0), -0.24, 1.95),
-            (math.radians(118.0), math.radians(136.0),  0.20, 1.65),
-            (math.radians(146.0), math.radians(160.0), -0.16, 1.30),
+            (math.radians( 50.0), math.radians( 22.0), -0.20,  0.32),
+            (math.radians( 72.0), math.radians( 44.0),  0.22,  0.90),
+            (math.radians( 86.0), math.radians( 58.0), -0.20,  0.66),
+            (math.radians(142.0), math.radians(114.0),  0.22,  0.48),
+            (math.radians(162.0), math.radians(134.0), -0.18, -2.40),
         ],
     },
     {
@@ -119,17 +121,18 @@ PETALS = [
         "a0": math.radians(14.0), "a1": math.radians(156.0),
         "start_k": 2,  # Cantilevered above G/F + 1/F open double-height porch & huge round stone pier!
         "scallop_amp": 0.44, "scallop_phase": -0.15,
-        "prow_a_lo": math.radians(122.0), "prow_a_hi": math.radians(66.0),
-        "prow_w": 3.55, "prow_d": 2.05, "prow_twist": 0.16,
+        # Bold -26 deg helical lean parallel with ne_harbour; prow glides cleanly between reeds 1 & 2!
+        "prow_a_lo": math.radians(101.0), "prow_a_hi": math.radians(75.0),
+        "prow_w": 2.84, "prow_d": 1.90, "prow_twist": 0.09,
         "balc_pad": 1.30,
         "root_a": (8.8, 3.8), "root_b": (1.8, 5.2),
-        # 5 reed columns starting at transfer slab k=2 (y=10.60m)!
+        # 5 sweeping reed columns starting at transfer slab k=2 (y=10.60m), staggered natural tops!
         "reeds": [
-            (math.radians(22.0),  math.radians(42.0),   0.18, 1.45),
-            (math.radians(52.0),  math.radians(72.0),  -0.25, 1.90),
-            (math.radians(84.0),  math.radians(106.0),  0.24, 1.80),
-            (math.radians(116.0), math.radians(134.0), -0.20, 1.55),
-            (math.radians(144.0), math.radians(155.0),  0.14, 1.25),
+            (math.radians( 42.0), math.radians( 16.0),  0.20,  0.38),
+            (math.radians( 72.0), math.radians( 46.0), -0.22,  0.88),
+            (math.radians(130.0), math.radians(104.0),  0.22,  0.62),
+            (math.radians(145.0), math.radians(119.0), -0.18,  0.40),
+            (math.radians(156.0), math.radians(132.0),  0.16, -2.20),
         ],
     },
     {
@@ -139,16 +142,17 @@ PETALS = [
         "a0": math.radians(-68.0), "a1": math.radians(74.0),
         "start_k": 0,
         "scallop_amp": 0.40, "scallop_phase": 0.25,
-        "prow_a_lo": math.radians(44.0), "prow_a_hi": math.radians(-14.0),
-        "prow_w": 3.45, "prow_d": 2.00, "prow_twist": -0.16,
+        # Bold -28 deg helical lean; prow glides cleanly between reeds 1 & 2!
+        "prow_a_lo": math.radians(15.0), "prow_a_hi": math.radians(-13.0),
+        "prow_w": 2.80, "prow_d": 1.88, "prow_twist": -0.09,
         "balc_pad": 1.28,
         "root_a": (12.2, -2.0), "root_b": (10.5, 3.6),
-        # 4 reed columns sweeping along Petal 4
+        # 4 sweeping helical reed columns with staggered organic tops
         "reeds": [
-            (math.radians(-56.0), math.radians(-36.0), -0.18, 1.35),
-            (math.radians(-22.0), math.radians(  0.0),  0.22, 1.75),
-            (math.radians( 12.0), math.radians( 34.0), -0.24, 1.85),
-            (math.radians( 46.0), math.radians( 64.0),  0.16, 1.45),
+            (math.radians(-38.0), math.radians(-66.0), -0.20, -2.50),
+            (math.radians(-12.0), math.radians(-40.0),  0.22,  0.72),
+            (math.radians( 42.0), math.radians( 14.0), -0.22,  0.86),
+            (math.radians( 68.0), math.radians( 40.0),  0.18,  0.42),
         ],
     },
     {
@@ -158,15 +162,16 @@ PETALS = [
         "a0": math.radians(-156.0), "a1": math.radians(-22.0),
         "start_k": 0,
         "scallop_amp": 0.36, "scallop_phase": 0.0,
-        "prow_a_lo": math.radians(-66.0), "prow_a_hi": math.radians(-116.0),
-        "prow_w": 2.75, "prow_d": 1.45, "prow_twist": 0.12,
+        # Bold -24 deg helical lean; prow glides cleanly between reeds 0 & 1!
+        "prow_a_lo": math.radians(-87.0), "prow_a_hi": math.radians(-111.0),
+        "prow_w": 2.48, "prow_d": 1.42, "prow_twist": 0.08,
         "balc_pad": 1.05,
         "root_a": (-2.8, -5.8), "root_b": (5.1, -5.2),
-        # 3 reed columns sweeping along Petal 6 (visible center in opus04.jpg!)
+        # 3 sweeping reed columns along Petal 6 (visible center in opus04.jpg!)
         "reeds": [
-            (math.radians(-140.0), math.radians(-124.0),  0.16, 1.40),
-            (math.radians( -98.0), math.radians( -82.0), -0.20, 1.75),
-            (math.radians( -56.0), math.radians( -40.0),  0.15, 1.35),
+            (math.radians(-118.0), math.radians(-142.0),  0.18,  0.42),
+            (math.radians( -56.0), math.radians( -80.0), -0.20,  0.82),
+            (math.radians( -28.0), math.radians( -52.0),  0.16,  0.30),
         ],
     },
 ]
@@ -197,13 +202,12 @@ def petal_arc_pt(petal, u, k_float, offset=0.0):
 def petal_prow_quad(petal, k):
     """Compute the 4 corners (inner-L, outer-L, outer-R, inner-R) of the cantilevered
     angular rectangular 'boat-deck' balcony projection at integer storey k (0..11).
-    Returns None if this storey is below start_k or on ground floor (k==0).
+    Glides helically in parallel with the flanking reed columns so ZERO reed ever pierces a balcony!
     """
     if k < petal["start_k"] or k == 0:
         return None
-    kf = clamp((k - 1) / float(N_STOREYS - 1), 0.0, 1.0)
-    # Helical sweep + subtle architectural stagger (visible in OPUS-9581 & opus07!)
-    stagger = 0.045 * math.sin(k * 1.35)
+    kf = clamp((k - petal["start_k"]) / float(N_STOREYS - petal["start_k"]), 0.0, 1.0)
+    stagger = 0.022 * math.sin(k * 1.35)
     a_mid = petal["prow_a_lo"] + (petal["prow_a_hi"] - petal["prow_a_lo"]) * kf + stagger
     u_mid = clamp((a_mid - petal["a0"]) / (petal["a1"] - petal["a0"]), 0.14, 0.86)
     cx, cz = petal_arc_pt(petal, u_mid, k, offset=-0.35)
@@ -211,8 +215,8 @@ def petal_prow_quad(petal, k):
     ang = a_mid + petal["prow_twist"] * (0.5 - kf)
     nx, nz = math.cos(ang), math.sin(ang)
     tx, tz = -nz, nx
-    hw = petal["prow_w"] * 0.5 * (0.94 + 0.12 * math.sin(k * 0.9))
-    d_out = petal["prow_d"] * (0.92 + 0.16 * math.cos(k * 0.7))
+    hw = petal["prow_w"] * 0.5 * (0.95 + 0.08 * math.sin(k * 0.9))
+    d_out = petal["prow_d"] * (0.93 + 0.12 * math.cos(k * 0.7))
     d_in = 1.65  # solidly embedded into the curved petal slab
     il = (cx - nx * d_in - tx * hw, cz - nz * d_in - tz * hw)
     ol = (cx + nx * d_out - tx * hw, cz + nz * d_out - tz * hw)
@@ -223,19 +227,19 @@ def petal_prow_quad(petal, k):
 
 def reed_column_pt(petal, reed_spec, t):
     """3D point (x, y, z) along one swaying external reed column for t in [0, 1].
-    Column starts at y_start = level_y(petal['start_k']) and rises to ROOF_Y + top_ext.
-    Stays cleanly outboard of the curved balcony slab edge (offset = +0.52m).
+    Sweeps helically WITH the petal storeys (kf) cleanly outside every curved and boat-deck balcony!
     """
     a_bot, a_top, sway_amp, top_ext = reed_spec
     y0 = level_y(petal["start_k"]) - (0.35 if petal["start_k"] == 2 else 0.25)
     y1 = ROOF_Y + top_ext
     y = y0 + (y1 - y0) * t
     k_float = (y - GARDEN_Y) / FLOOR_H
-    # Smooth helical + organic S-curve sway ("reeds swaying in the wind")
-    a = a_bot + (a_top - a_bot) * (t ** 0.96) + sway_amp * 0.12 * math.sin(math.pi * t * 1.15)
+    # Parameterize angular sweep by storey fraction so shorter flank reeds match parallel diagonal lean!
+    kf = clamp((k_float - petal["start_k"]) / float(N_STOREYS - petal["start_k"]), 0.0, 1.12)
+    a = a_bot + (a_top - a_bot) * kf + sway_amp * 0.075 * math.sin(math.pi * clamp(kf, 0.0, 1.0) * 1.1)
     u = (a - petal["a0"]) / (petal["a1"] - petal["a0"])
-    # Place reed jacket center 0.54m outboard of balcony slab edge (clear of teak rail!)
-    radial_sway = 0.54 + 0.14 * math.sin(math.pi * t)
+    # Place reed jacket center 0.55m outboard of curved balcony slab edge (clear of handrail!)
+    radial_sway = 0.55 + 0.12 * math.sin(math.pi * t)
     x, z = petal_arc_pt(petal, u, clamp(k_float, 0.0, float(N_STOREYS)), offset=radial_sway)
     return x, y, z
 
@@ -244,33 +248,31 @@ def reed_column_pt(petal, reed_spec, t):
 # 3. TWO STEPPED TWISTING AMBER-STONE TOWERS (Petals 5 SW & 7 SE) + CORE BULKHEADS
 # Calibrated 1:1 to OSM way/406440164 (verts 31..39 and 57..67) + opus04/OPUS-9894!
 # Each stone tower consists of two adjoined twisted rectangular blocks that step
-# and rotate incrementally floor-by-floor.
+# and rotate incrementally floor-by-floor with bold Gehry horizontal shadow overhangs.
 # =============================================================================
-# Format: (cx, cz, w, d, base_ang_deg, top_y, twist_deg_total, shift_amp, win_faces)
-# win_faces: list of side indices (0=+local_z, 1=-local_z, 2=+local_x, 3=-local_x) carrying projecting silver windows
 STONE_SHAFTS = [
     # Petal 7A (SE outer stone shaft — vertices 31..34)
     {
         "id": "se_outer", "cx": -10.85, "cz": -8.15, "w": 4.45, "d": 5.15,
-        "ang0": -28.0, "top_y": 44.8, "twist": 9.5, "shift": 0.38,
+        "ang0": -28.0, "top_y": 44.8, "twist": 12.0, "shift": 0.56,
         "win_faces": [1, 3],
     },
     # Petal 7B (SE inner tall stone shaft — vertices 35..38, tallest corner crown in opus01a/full_view!)
     {
         "id": "se_inner", "cx": -6.75, "cz": -9.45, "w": 4.35, "d": 4.85,
-        "ang0": -8.0, "top_y": 46.2, "twist": -8.5, "shift": 0.34,
+        "ang0": -8.0, "top_y": 46.2, "twist": -11.0, "shift": 0.52,
         "win_faces": [1, 3],
     },
     # Petal 5A (SW inner stone shaft — vertices 59..62)
     {
         "id": "sw_inner", "cx": 8.65, "cz": -7.55, "w": 4.10, "d": 5.05,
-        "ang0": 16.0, "top_y": 45.4, "twist": 8.0, "shift": 0.35,
+        "ang0": 16.0, "top_y": 45.4, "twist": 10.5, "shift": 0.54,
         "win_faces": [1, 2],
     },
     # Petal 5B (SW outer stone shaft — vertices 63..66)
     {
         "id": "sw_outer", "cx": 11.75, "cz": -5.95, "w": 4.15, "d": 4.55,
-        "ang0": 36.0, "top_y": 44.3, "twist": -9.0, "shift": 0.36,
+        "ang0": 36.0, "top_y": 44.3, "twist": -11.5, "shift": 0.55,
         "win_faces": [1, 2],
     },
 ]
@@ -284,20 +286,20 @@ CORE_BULKHEADS = [
     # Connecting central spine
     {"cx": -1.4, "cz": -0.6, "w": 7.5, "d": 5.8, "ang": 19.0, "y0": 0.0, "y1": 44.0},
     # Harbor-side inner core neck (links Petals 1,2,3,4 smoothly to central core)
-    {"cx": -1.6, "cz": 3.2, "w": 9.8, "d": 4.8, "ang": 4.0, "y0": 4.2, "y1": 42.6},
+    {"cx": -1.6, "cz": 2.9, "w": 9.4, "d": 4.4, "ang": 4.0, "y0": 4.2, "y1": 42.6},
 ]
 
 
 def stone_shaft_box(shaft, k):
     """Return (cx, cz, w, d, ang_rad) for storey k of a stepped amber-stone tower shaft."""
     kf = clamp(k / float(N_STOREYS), 0.0, 1.0)
-    # Stepped Gehry organic block displacement & slight rotation per floor (matches opus04 & OPUS-9894!)
-    ang = math.radians(shaft["ang0"] + shaft["twist"] * (kf - 0.35) + 2.4 * math.sin(k * 1.15))
-    sx = shaft["shift"] * math.sin(k * 0.85 + (0.0 if shaft["cx"] < 0 else 1.7))
-    sz = shaft["shift"] * 0.85 * math.cos(k * 0.95 + (0.5 if shaft["cx"] < 0 else 2.2))
-    # Subtle step-in/out of width/depth for crisp Gehry shadow reveals
-    dw = 0.22 * math.sin(k * 1.4)
-    dd = 0.22 * math.cos(k * 1.25)
+    # Pronounced stepped Gehry block displacement, overhang & rotation per floor (matches opus04 & 02.jpg!)
+    ang = math.radians(shaft["ang0"] + shaft["twist"] * (kf - 0.35) + 3.6 * math.sin(k * 1.25))
+    sx = shaft["shift"] * math.sin(k * 1.05 + (0.0 if shaft["cx"] < 0 else 1.7))
+    sz = shaft["shift"] * 0.92 * math.cos(k * 1.10 + (0.5 if shaft["cx"] < 0 else 2.2))
+    # Distinct storey-by-storey step-in/out overhangs creating crisp horizontal shadow bands (02.jpg!)
+    dw = 0.38 * math.sin(k * 1.55)
+    dd = 0.38 * math.cos(k * 1.35)
     return shaft["cx"] + sx, shaft["cz"] + sz, shaft["w"] + dw, shaft["d"] + dd, ang
 
 

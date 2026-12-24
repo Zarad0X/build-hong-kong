@@ -1,0 +1,608 @@
+// Close-tier procedural materials and metric GLSL shaders for Opus Hong Kong (傲璇, 53 Stubbs Road).
+// All shader base tones are calibrated in linear RGB for Three.js ACESFilmic tone mapping against dated photos:
+//   - Harmonious warm honey-amber Spanish sandstone ashlar (0.45m courses, subtle veining, rainwater weathering: 02.jpg, opus04, opus08, opus10)
+//   - Semi-transparent helical curved curtain walls reflecting pure HK sky, clouds & Mid-Levels green hillside (ZERO skyscrapers!) over real recessed interior depth & curved ceiling coves (04.jpg)
+//   - Glossy translucent seafoam-green cylindrical reed glass sleeves with specular sheen & 1.6m joints (03.jpg, 04.jpg, opus07)
+//   - Crisp frameless tempered balustrade glass with sea-green tinted edge bands & zero moire
+//   - Warm cream-white stepped GRC balcony fascias with deep soffit shadow & muted weathered teak decking
+//   - Bright brushed-silver Gehry aluminum window hoods, gleaming brushed stainless clamps/channels, architectural bronze
+//   - Luminous reflective blue-teal tiled infinity pools, natural olive-emerald lawns & rocky mossy hillside soil
+window.opusHkMaterials = function(T, hk, detail, mats) {
+  const street = window.HK_PROPS.street({
+    hk,
+    detail: detail === "mapExterior" ? "mapExterior" : "viewer",
+    ground: `
+      // Warm honey-amber Spanish sandstone terrace surrounded by deep Mid-Levels green forest
+      float pod = smoothstep(32., 22., length(g * vec2(.82, 1.15)));
+      c = mix(vec3(.028, .052, .020), vec3(.24, .18, .11), pod);
+      c = mix(c, vec3(.14, .14, .13), smoothstep(28., 38., length(g)));
+    `,
+  });
+  const night = { value: 0 };
+
+  const ENV = street.STREET + `
+    uniform float opNight;
+    vec3 opNormal(vec3 v){return normalize((hkLocal*vec4(v,0.)).xyz);}
+    #define opN opNormal(inverseTransformDirection(normal,viewMatrix))
+    vec2 opFace(vec3 p,vec3 n){
+      if(abs(n.y)>.65)return p.xz;
+      vec2 t=normalize(vec2(n.z,-n.x)+vec2(1e-5,0.));
+      return vec2(dot(p.xz,t),p.y);
+    }
+    // Pure Mid-Levels hillside environment: clear Hong Kong blue sky, soft clouds & lush green mountain canopy.
+    // Deliberately ZERO urban skyscraper grids or high-frequency stripes!
+    vec3 opSky(vec3 r){
+      float y=clamp(r.y,0.,1.);
+      vec3 horizon=vec3(.50,.65,.80),zenith=vec3(.055,.18,.46);
+      vec3 sky=mix(horizon,zenith,smoothstep(-.04,.74,y));
+      vec2 cu=r.xz*1.65/(.42+abs(r.y));
+      float cl=hsValue(cu+3.1)*.58+hsValue(cu*2.1+9.7)*.28+hsValue(cu*4.2+1.4)*.14;
+      sky=mix(sky,vec3(.92,.94,.96),.68*smoothstep(.46,.82,cl)*(1.-.26*y));
+      return sky;
+    }
+    vec3 opEnv(vec3 p,vec3 r,float px){
+      vec3 c=opSky(r);
+      float horiz=length(r.xz);
+      float az=atan(r.x,r.z);
+      float el=r.y/max(horiz,.04);
+      float north=smoothstep(-.15,.55,r.z);
+      // Soft atmospheric mist right along horizon
+      c=mix(c,vec3(.58,.68,.76),smoothstep(.16,0.,abs(el))*.28);
+      // Distant soft shimmering Victoria Harbour hint strictly below horizon on NNW side (smooth, no buildings!)
+      float water=north*smoothstep(-.01,-.08,el)*smoothstep(-.34,-.12,el);
+      vec3 hCol=mix(vec3(.14,.28,.38),vec3(.24,.40,.50),hsValue(vec2(az*4.5,el*10.)));
+      c=mix(c,hCol,water*.58);
+      // Smooth undulating Mid-Levels forested mountain silhouette strictly below eye-horizon
+      float ridge=mix(-.03,-.14,north)+.042*hsValue(vec2(az*2.4,5.))+.016*hsValue(vec2(az*5.8,2.));
+      float hillMask=smoothstep(ridge+.035,ridge-.035,el)*smoothstep(-.62,-.14,el);
+      float canopy=hsValue(vec2(az*6.5,el*8.))*.65+hsValue(vec2(az*14.,el*14.))*.35;
+      vec3 foliage=mix(vec3(.018,.044,.018),vec3(.048,.088,.034),canopy);
+      c=mix(c,foliage,hillMask*.82);
+      // Shaded hillside & warm limestone terrace reflected on downward glances
+      if(r.y<-.20){
+        float gF=smoothstep(-.20,-.56,r.y);
+        float tex=hsValue(r.xz*3.5+p.xz*.06);
+        vec3 gnd=mix(vec3(.035,.052,.028),vec3(.14,.11,.07),smoothstep(.35,.72,tex));
+        c=mix(c,gnd,gF*.62);
+      }
+      // Calm midnight Hong Kong sky with warm distant harbour glow at night
+      vec3 nEnv=mix(vec3(.012,.022,.042),vec3(.048,.042,.034),north*smoothstep(.12,-.12,el));
+      return mix(c,nEnv,opNight*.90);
+    }
+  `;
+  const HOLD = `float opLum=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
+    outgoingLight=mix(outgoingLight,diffuseColor.rgb*opLum,.80);`;
+  const baseUniforms = () => ({ ...street.uniforms(), opNight: night });
+
+  // =========================================================================
+  // 1. WARM LOW-CONTRAST HONEY-AMBER SPANISH SANDSTONE ASHLAR (0.45m courses!)
+  // Calibrated closely to 02.jpg, db_07_opus04.jpg, db_08_opus10.jpg & db_09_opus08.jpg:
+  // harmonious honey-amber tones, delicate horizontal sedimentary veins, subtle 9mm joints,
+  // realistic 0.45m x 0.94m stone cladding courses across towers & podium retaining walls!
+  // =========================================================================
+  const stoneShader = (cellW, cellH, isPodium) => `
+    vec3 n=opN;
+    vec2 q=opFace(hkPos,n);
+    float fw=max(length(fwidth(q)),1e-4);
+    float near=1.-smoothstep(.003,.024,fw);
+    float topFace=smoothstep(.65,.92,abs(n.y));
+    vec2 sz=topFace>.5?vec2(${isPodium ? ".88,.88" : ".96,.96"}):vec2(${cellW.toFixed(2)},${cellH.toFixed(2)});
+    vec2 g=q/sz;
+    float row=floor(g.y);
+    if(topFace<.5) g.x+=mod(row,2.)*.5+.14*hsHash(vec2(row,3.7));
+    else g.x+=mod(row,2.)*.5;
+    vec2 cell=vec2(floor(g.x),row),f=fract(g);
+    vec2 d=min(f,1.-f)*sz;
+    // Fine 9mm honed architectural stone joints (never chunky cartoon mortar!)
+    float jw=.009;
+    vec2 jLine=(1.-smoothstep(vec2(jw*.32),vec2(jw)+fw*1.05,d))*min(vec2(1.),vec2(jw*1.4)/(fw*.8+vec2(jw*.38)));
+    float joint=max(jLine.x,jLine.y);
+    // Harmonious warm honey-amber Spanish sandstone (low block-to-block contrast, ZERO checkerboard!)
+    float h1=hsHash(cell+1.3),h2=hsHash(cell+17.9),h3=hsHash(cell+41.2);
+    vec3 pale=vec3(.55,.40,.22),warm=vec3(.48,.33,.17),deep=vec3(.40,.26,.13);
+    vec3 blockCol=mix(mix(pale,warm,h1),deep,smoothstep(.58,.96,h2)*.36);
+    // Gentle regional stone warmth drift across multi-block quarries
+    blockCol*=.94+.12*hsValue(q*.18+2.1);
+    // Natural sedimentary sandstone horizontal veining & creamy calcite clouds per slab
+    vec2 vp=q*vec2(1.1,5.4)+vec2(h1*9.,h2*6.);
+    float vein=hsValue(vp+hsValue(vp*1.9)*.85)*.62+hsValue(vp*3.6+5.)*.38;
+    blockCol*=.89+.22*vein;
+    // Fine natural porous sandstone micro-grain close up (3m inspection!)
+    float grain=hsValue(q*48.+h3*19.)*.55+hsValue(q*135.+h1*7.)*.25+hsHash(floor(q*240.))*.20;
+    blockCol*=1.+near*(grain-.5)*.14;
+    // Delicate upper-edge catchlight & recessed stone joint shadow
+    float topEdge=smoothstep(.032,0.,(1.-f.y)*sz.y)*near*(1.-topFace);
+    blockCol*=(1.+.055*topEdge)*(1.-.46*joint);
+    // Subtle rainwater streaking beneath stepped floor ledges (every 3.20m) & wall copings
+    float flrFrac=fract((hkPos.y-4.20)/3.20);
+    float underStep=(1.-smoothstep(0.,.52,1.-flrFrac))*step(4.2,hkPos.y)*(1.-topFace);
+    float streak=hsValue(vec2(q.x*3.4,hkPos.y*.24))*.65+hsValue(vec2(q.x*10.,hkPos.y*.58))*.35;
+    blockCol*=1.-.14*underStep*smoothstep(.38,.84,streak);
+    // Subtle organic damp patina near hillside ground & base of retaining walls
+    float baseDamp=(1.-smoothstep(0.,1.15,hkPos.y))*${isPodium ? "1." : ".45"};
+    blockCol*=1.-.18*baseDamp*(.55+.45*hsValue(q*2.6));
+    // Honed limestone coping tops & podium travertine terrace paving
+    if(topFace>.5){
+      vec3 deckCol=mix(vec3(.50,.40,.27),vec3(.57,.47,.33),hsHash(cell+5.1));
+      deckCol*=.93+.14*hsValue(q*.52);
+      blockCol=mix(blockCol,deckCol,${isPodium ? ".74" : ".48"});
+      blockCol*=1.-.34*joint;
+    }
+    float lum=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
+    vec3 lit=blockCol*lum*mix(vec3(1.),vec3(.74,.71,.68),smoothstep(.35,.95,-n.y));
+    if(opNight>.5){
+      float wash=exp(-max(hkPos.y-3.5,0.)*.085)*.16+.03;
+      lit+=blockCol*vec3(1.,.74,.44)*wash;
+    }
+    outgoingLight=lit;
+  `;
+
+  hk.shader(mats.amberStoneMat, "opus-amber-stone-v3", stoneShader(0.94, 0.45, false), baseUniforms(), ENV);
+  hk.shader(mats.quarryStoneMat, "opus-quarry-stone-v3", stoneShader(0.92, 0.45, true), baseUniforms(), ENV);
+
+  // =========================================================================
+  // 2. SEMI-TRANSPARENT CURVED CURTAIN-WALL GLASS (04.jpg, db_05_opus05.jpg!)
+  // Clear enough in daylight to reveal REAL 3D recessed interior depth, floor ceilings
+  // & glowing warm curved ceiling coves behind crisp sky/hillside reflections & mullions!
+  // =========================================================================
+  mats.facadeGlassMat.transparent = true;
+  mats.facadeGlassMat.depthWrite = false;
+  mats.facadeGlassMat.roughness = 0.05;
+  mats.facadeGlassMat.metalness = 0.14;
+  mats.facadeGlassMat.side = T.DoubleSide;
+  mats.facadeGlassMat.defines = { ...mats.facadeGlassMat.defines, USE_UV: "" };
+  hk.shader(mats.facadeGlassMat, "opus-facade-glass-v3", `
+    vec3 n=opN,ray=hsRay();
+    if(dot(n,ray)>0.)n=-n;
+    float bayW=1.52,flrH=3.20;
+    vec2 grid=vec2(vUv.x*4.0/bayW,(hkPos.y-4.20)/flrH);
+    vec2 cell=floor(grid),f=fract(grid);
+    float seed=hsHash(cell+7.3);
+    // Gentle per-pane reflection bow breaking bright HK sky & cloud reflections naturally
+    vec3 tx=normalize(cross(vec3(0.,1.,0.),n)+vec3(1e-5,0.,0.));
+    vec2 tilt=(vec2(seed-.5,hsHash(cell+19.1)-.5)*.018)+(f-.5)*vec2(.014,.008);
+    vec3 n2=normalize(n+tx*tilt.x+vec3(0.,tilt.y,0.));
+    vec3 refl=reflect(ray,n2);
+    float px=max(length(fwidth(refl)),.004);
+    vec3 mir=opEnv(hkPos,refl,px)*vec3(.88,.97,1.06)*(.94+.12*seed);
+    float cosv=abs(dot(n,ray));
+    float fres=pow(1.-cosv,2.6);
+    float spec=pow(max(dot(refl,normalize(vec3(-.35,.78,.52))),0.),36.)*(1.-opNight*.85);
+    // Subtle dark-tinted low-iron architectural glass coating
+    vec3 glassCol=mix(vec3(.018,.032,.040),mir,clamp(.45+.50*fres,0.,.95))+vec3(.95,.98,1.)*spec*.45;
+    // Crisp satin silver-champagne curtain-wall mullions & sliding door transom (opaque!)
+    vec2 d=min(f,1.-f)*vec2(bayW,flrH);
+    vec2 fw=max(vec2(length(fwidth(vUv.x*4.0)),fwidth(hkPos.y)),vec2(1e-4));
+    float vFrame=(1.-smoothstep(.024,.040+fw.x,d.x))*min(1.,.048/(fw.x+.018));
+    float hFrame=(1.-smoothstep(.024,.040+fw.y,d.y))*min(1.,.048/(fw.y+.018));
+    float transom=(1.-smoothstep(.014,.026+fw.y,abs(f.y-.84)*flrH))*min(1.,.032/(fw.y+.014));
+    float mull=max(max(vFrame,hFrame),transom*.75);
+    vec3 frameCol=mix(vec3(.56,.58,.57)*(.72+.28*opEnv(hkPos,refl,.1).b),vec3(.09,.10,.11),opNight*.78);
+    // Clear enough at steep incidence to see real dark interiors & warm coves; reflective at oblique angles!
+    float glassAlpha=mix(clamp(.24+.58*fres+spec*.28,.22,.88),clamp(.12+.26*fres,.12,.42),opNight);
+    outgoingLight=mix(glassCol,frameCol,mull*.92);
+    diffuseColor.a=max(glassAlpha,mull*.96);
+  `, baseUniforms(), ENV);
+
+  // =========================================================================
+  // 3. GLOSSY SEAFOAM-GREEN CYLINDRICAL REED GLASS SLEEVES (02.jpg, 03.jpg, 04.jpg, db_04!)
+  // High-gloss translucent seafoam/jade tempered glass with bright sky specular streaks
+  // & crisp dark horizontal silicone joints every 1.60m (2 segments per storey)!
+  // =========================================================================
+  mats.reedGlassMat.transparent = true;
+  mats.reedGlassMat.depthWrite = false;
+  mats.reedGlassMat.side = T.DoubleSide;
+  hk.shader(mats.reedGlassMat, "opus-reed-glass-v3", `
+    vec3 n=opN,ray=hsRay();
+    if(dot(n,ray)>0.)n=-n;
+    float cosv=abs(dot(n,ray));
+    float fres=pow(1.-cosv,1.85);
+    vec3 refl=reflect(ray,n);
+    vec3 mir=opEnv(hkPos,refl,.012);
+    // Authentic glossy seafoam / jade-green curved tempered glass (NOT matte dusty blue!)
+    vec3 seafoam=mix(vec3(.42,.80,.66),vec3(.12,.46,.35),fres);
+    // Segmented glass joints every 1.60m (matching collar bands at slab & mid-storey!)
+    float segH=1.60;
+    float fy=fract((hkPos.y-3.92)/segH);
+    float dy=min(fy,1.-fy)*segH;
+    float fwy=max(fwidth(hkPos.y),1e-4);
+    float hSeam=(1.-smoothstep(.008,.020+fwy,dy))*min(1.,.028/(fwy+.006));
+    // Crisp high-gloss cylindrical specular highlights catching HK sky & sun (db_04_opus07!)
+    float spec1=pow(max(dot(refl,normalize(vec3(-.38,.76,.52))),0.),44.)*(1.-opNight*.85);
+    float spec2=pow(max(dot(refl,normalize(vec3(.42,.68,.60))),0.),16.)*(1.-opNight*.85);
+    vec3 base=mix(vec3(.14,.38,.30),mir*seafoam,.68+.30*fres);
+    vec3 col=mix(base,vec3(.03,.09,.07),hSeam*.90)+vec3(.92,1.,.96)*(spec1*.95+spec2*.35);
+    // Subtle glowing seafoam architectural uplight along lower reed tubes at night
+    col+=vec3(.22,.72,.58)*opNight*(.12+.26*fres)*exp(-max(hkPos.y-4.2,0.)*.065);
+    float alpha=clamp(.19+.68*fres+hSeam*.68+spec1*.42,0.,.95);
+    alpha=mix(alpha,clamp(.18+.44*fres+hSeam*.42,0.,.70),opNight);
+    outgoingLight=col;
+    diffuseColor.a=alpha;
+  `, baseUniforms(), ENV);
+
+  // =========================================================================
+  // 4. CRISP FRAMELESS TEMPERED GLASS BALUSTRADES (03.jpg, 04.jpg, db_04!)
+  // Clean anti-aliased sea-green tinted glass edges & soft sky reflection — ZERO moire!
+  // =========================================================================
+  mats.railGlassMat.transparent = true;
+  mats.railGlassMat.depthWrite = false;
+  mats.railGlassMat.side = T.DoubleSide;
+  mats.railGlassMat.defines = { ...mats.railGlassMat.defines, USE_UV: "" };
+  hk.shader(mats.railGlassMat, "opus-rail-glass-v3", `
+    vec3 n=opN,ray=hsRay();
+    if(dot(n,ray)>0.)n=-n;
+    float cosv=abs(dot(n,ray));
+    float fres=pow(1.-cosv,2.2);
+    vec3 refl=reflect(ray,n);
+    vec3 mir=opEnv(hkPos,refl,.025);
+    float uPane=vUv.x*4.0/1.55;
+    float fu=fract(uPane),du=min(fu,1.-fu)*1.55;
+    float fwu=max(fwidth(vUv.x*4.0),1e-4);
+    // Softly anti-aliased glass panel butt-joint (fades cleanly at distance to eliminate moire!)
+    float nearFade=1.-smoothstep(.018,.075,fwu);
+    float vJoint=(1.-smoothstep(.005,.014+fwu,du))*nearFade*.65;
+    // Distinct green-tinted tempered glass top/bottom laminated edge band (03.jpg & 04.jpg!)
+    float edgeBand=1.-smoothstep(.015,.085,min(vUv.y,1.-vUv.y));
+    vec3 tint=mix(vec3(.52,.78,.72),vec3(.22,.56,.48),fres*.65+edgeBand*.55);
+    vec3 col=mix(mir*tint,vec3(.12,.38,.32),edgeBand*.55+vJoint*.55);
+    float alpha=clamp(.24+.52*fres+edgeBand*.38+vJoint*.30,0.,.88);
+    outgoingLight=col;
+    diffuseColor.a=alpha;
+  `, baseUniforms(), ENV);
+
+  // =========================================================================
+  // 5. WARM CREAM-WHITE STEPPED BALCONY FASCIAS & SOFFITS (03.jpg, 04.jpg, db_05!)
+  // =========================================================================
+  mats.ivoryConcreteMat.color.setHex(0xeee8dc);
+  mats.ivoryConcreteMat.roughness = 0.68;
+  hk.shader(mats.ivoryConcreteMat, "opus-fascia-v3", `
+    vec3 n=opN;
+    vec2 q=opFace(hkPos,n);
+    float fw=max(length(fwidth(q)),1e-4);
+    float near=1.-smoothstep(.003,.022,fw);
+    float seg=1.95;
+    float fx=fract(q.x/seg),dx=min(fx,1.-fx)*seg;
+    float seam=(1.-smoothstep(.004,.010+fw,dx))*min(1.,.015/(fw+.005))*(1.-smoothstep(.65,.9,abs(n.y)));
+    float panelVar=.97+.05*hsHash(vec2(floor(q.x/seg),floor(hkPos.y/3.2)));
+    float grain=1.+near*(hsValue(q*42.)-.5)*.06;
+    float soffit=smoothstep(.20,.88,-n.y);
+    float topSurf=smoothstep(.65,.95,n.y);
+    // Warm cream-white limestone/GRC tone in true linear RGB (never sterile dead white!)
+    vec3 creamBase=vec3(.74,.70,.61);
+    float lum=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
+    vec3 lit=creamBase*lum*panelVar*grain*(1.-.26*seam);
+    // Rich shadowed stepped soffit overhang contrast (matches 03.jpg, 04.jpg & db_05!)
+    lit*=mix(vec3(1.),vec3(.56,.54,.50),soffit);
+    lit*=mix(vec3(1.),vec3(.88,.85,.80),topSurf*.38);
+    if(opNight>.5){
+      float litFlr=step(.32,hsHash(vec2(floor(q.x/5.5),floor(hkPos.y/3.2))));
+      lit+=vec3(1.0,.74,.40)*soffit*(.10+.26*litFlr);
+    }
+    outgoingLight=lit;
+  `, baseUniforms(), ENV);
+
+  // =========================================================================
+  // 6. METALS: BRIGHT BRUSHED STAINLESS, SATIN SILVER ALUMINUM, IVORY STEEL REEDS, BRONZE
+  // =========================================================================
+  mats.steelReedMat.color.setHex(0xebe8e0);
+  mats.steelReedMat.roughness = 0.34;
+  mats.steelReedMat.metalness = 0.22;
+  hk.shader(mats.steelReedMat, "opus-ivory-steel-v3", `
+    vec3 n=opN,ray=hsRay();
+    vec3 mir=hsSoft(hkPos,reflect(ray,n),.16);
+    float fres=pow(1.-abs(dot(n,ray)),3.2);
+    float fine=.97+.06*hsValue(vec2(hkPos.x*14.+hkPos.z*14.,hkPos.y*6.));
+    ${HOLD}
+    outgoingLight=outgoingLight*fine+mir*vec3(.30,.32,.32)*(.10+.30*fres)*hkStrength;
+  `, baseUniforms(), ENV);
+
+  // Gleaming bright brushed stainless steel for reed collar bands, spider bolts & balcony clamps!
+  const stainlessMat = street.steel(
+    new T.MeshStandardMaterial({ color: 0xe2e6e8, roughness: 0.18, metalness: 0.90 }),
+    { tint: [0.84, 0.86, 0.88], blur: 0.06, wave: 0.010, grain: 0.52, key: "opus-ss-v3" }
+  );
+  // Crisp bright brushed satin silver aluminum for Gehry projecting slanted window boxes (02.jpg, db_07, db_08, db_09!)
+  street.steel(mats.alumMat, { tint: [0.82, 0.84, 0.85], blur: 0.10, wave: 0.008, grain: 0.38, key: "opus-alum-v3" });
+
+  // Dedicated bright satin silver-white brushed aluminum for the 3D projecting Gehry window hoods:
+  // Keeps vertical flared wings gleaming crisp brushed silver even on eye-level elevations (never dull grey!)
+  const hoodAlumMat = new T.MeshStandardMaterial({ color: 0xe6e9eb, roughness: 0.28, metalness: 0.58 });
+  hk.shader(hoodAlumMat, "opus-hood-alum-v1", `
+    vec3 n=opN,ray=hsRay();
+    vec3 refl=reflect(ray,n);
+    vec3 skyMir=opSky(vec3(refl.x,max(refl.y,.18),refl.z));
+    float fres=pow(1.-abs(dot(n,ray)),2.6);
+    float brush=.96+.08*hsValue(vec2(hkPos.x*32.+hkPos.z*32.,hkPos.y*90.));
+    float lum=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
+    vec3 base=vec3(.64,.66,.68)*lum*brush;
+    outgoingLight=mix(base,skyMir*vec3(.88,.91,.95),clamp(.22+.36*fres,.20,.62)*(1.-opNight*.82));
+  `, baseUniforms(), ENV);
+
+  const bronzeMat = street.steel(
+    new T.MeshStandardMaterial({ color: 0x453222, roughness: 0.34, metalness: 0.74 }),
+    { tint: [0.38, 0.28, 0.20], blur: 0.14, wave: 0.018, grain: 0.40, key: "opus-bronze-v3" }
+  );
+  const darkMetalMat = street.steel(
+    new T.MeshStandardMaterial({ color: 0x1e2124, roughness: 0.40, metalness: 0.65 }),
+    { tint: [0.18, 0.19, 0.21], blur: 0.16, wave: 0.018, grain: 0.28, key: "opus-darkm-v3" }
+  );
+
+  // =========================================================================
+  // 7. DARK OILED MAHOGANY HANDRAILS & MUTED NATURAL WEATHERED TEAK DECKING
+  // =========================================================================
+  mats.teakRailMat.color.setHex(0x4c2818);
+  mats.teakRailMat.roughness = 0.28;
+  mats.teakRailMat.metalness = 0.06;
+  hk.shader(mats.teakRailMat, "opus-teak-rail-v3", `
+    vec3 n=opN,ray=hsRay();
+    vec2 q=opFace(hkPos,n);
+    float grain=hsValue(vec2(q.x*3.5,q.y*65.+hkPos.y*24.))*.65+hsValue(vec2(q.x*14.,q.y*130.))*.35;
+    float fres=pow(1.-abs(dot(n,ray)),3.4);
+    vec3 mir=hsSoft(hkPos,reflect(ray,n),.12);
+    ${HOLD}
+    outgoingLight*=.82+.30*grain;
+    outgoingLight+=mir*vec3(.30,.22,.16)*(.05+.26*fres)*hkStrength;
+  `, baseUniforms(), ENV);
+
+  // Desaturated natural weathered teak terrace planking (NEVER bright orange!)
+  const teakDeckTex = hk.canvas(512, 512, (c, W, H) => {
+    c.fillStyle = "#5a4a3a";
+    c.fillRect(0, 0, W, H);
+    const r = hk.rng(5301);
+    const plankH = 24;
+    for (let y = 0; y < H; y += plankH) {
+      let x = 0;
+      while (x < W) {
+        const pw = 96 + Math.floor(r() * 140);
+        const sh = Math.floor((r() - 0.5) * 20);
+        c.fillStyle = `rgb(${88 + sh},${74 + Math.floor(sh * 0.82)},${58 + Math.floor(sh * 0.68)})`;
+        c.fillRect(x, y, pw, plankH - 3);
+        for (let g = 2; g < plankH - 4; g += 4) {
+          c.fillStyle = r() < 0.5 ? "rgba(32,24,18,0.14)" : "rgba(148,134,116,0.10)";
+          c.fillRect(x, y + g, pw, 1.5);
+        }
+        c.fillStyle = "#29211a";
+        c.fillRect(x + pw - 2, y, 2, plankH);
+        x += pw;
+      }
+      c.fillStyle = "#241d17";
+      c.fillRect(0, y + plankH - 3, W, 3);
+    }
+  });
+  teakDeckTex.wrapS = teakDeckTex.wrapT = T.RepeatWrapping;
+  teakDeckTex.repeat.set(0.45, 0.45);
+  const teakDeckMat = new T.MeshStandardMaterial({ map: teakDeckTex, roughness: 0.62, metalness: 0.04 });
+  hk.shader(teakDeckMat, "opus-teak-deck-v3", `
+    float wear=.88+.18*hsValue(hkPos.xz*.9)+.07*(hsValue(hkPos.xz*4.5)-.5);
+    ${HOLD}
+    outgoingLight*=wear;
+  `, baseUniforms(), ENV);
+
+  // =========================================================================
+  // 8. REAL 3D RECESSED INTERIOR WALLS, CEILING COVES, STONE WINDOWS, POOLS, PAVING & HILLSIDE
+  // =========================================================================
+  // Recessed dark architectural interior chamber behind curved glass: dark warm shadows by day,
+  // room-by-room varied warm luxury lighting at night!
+  const interiorRoomMat = new T.MeshStandardMaterial({ color: 0x161412, roughness: 0.88, metalness: 0.02, side: T.DoubleSide });
+  hk.shader(interiorRoomMat, "opus-interior-room-v1", `
+    vec3 n=opN;
+    float flr=floor((hkPos.y-4.20)/3.20);
+    float fy=fract((hkPos.y-4.20)/3.20);
+    float az=atan(hkPos.x,hkPos.z);
+    float rm=floor(az*5.2)+flr*17.;
+    float h1=hsHash(vec2(rm,3.1)),h2=hsHash(vec2(rm,9.7));
+    // Day: rich dark walnut walls & shaded plaster ceilings so real interior depth reads through curved glass (04.jpg!)
+    float ceilMask=smoothstep(.5,.95,-n.y);
+    vec3 wallDay=mix(vec3(.012,.012,.013),vec3(.032,.028,.024),smoothstep(.1,.85,fy));
+    vec3 ceilDay=vec3(.048,.042,.034);
+    vec3 dayCol=mix(wallDay,ceilDay,ceilMask);
+    // Subtle warm sunlit/interior drape hints on selected rooms in daylight
+    float dayLit=step(.58,h1);
+    dayCol+=vec3(.14,.09,.042)*smoothstep(.65,.96,fy)*dayLit;
+    // Night: authentic lived-in suite-by-suite variation (~55% warm lit, ~45% dim/unlit, varied warm Kelvins!)
+    float suiteOn=step(.44,h1);
+    float suiteDim=step(.24,h1)*(1.-suiteOn);
+    vec3 warmTone=mix(vec3(1.15,.74,.32),vec3(.96,.68,.38),h2);
+    float wallGrad=.26+.62*smoothstep(.10,.90,fy);
+    vec3 nightCol=vec3(.006,.008,.012)
+      +warmTone*suiteOn*(ceilMask*.95+(1.-ceilMask)*wallGrad)
+      +vec3(.36,.24,.12)*suiteDim*(.35+.45*ceilMask);
+    outgoingLight=mix(dayCol,nightCol,opNight);
+  `, baseUniforms(), ENV);
+
+  // Curved glowing warm gold ceiling cove strips tucked inside residential ceilings (visible in 04.jpg by day & rich at night!)
+  const interiorCoveMat = new T.MeshStandardMaterial({ color: 0xf6c978, roughness: 0.4, metalness: 0.0, side: T.DoubleSide });
+  hk.shader(interiorCoveMat, "opus-interior-cove-v2", `
+    float flr=floor((hkPos.y-4.20)/3.20);
+    float az=atan(hkPos.x,hkPos.z);
+    float rm=floor(az*5.2)+flr*17.;
+    float h=hsHash(vec2(rm,3.1));
+    float dayOn=step(.40,h);
+    float nightOn=step(.34,h);
+    vec3 cDay=mix(vec3(.04,.035,.03),vec3(1.22,.78,.28),dayOn);
+    vec3 cNight=mix(vec3(.02,.02,.025),vec3(1.65,1.08,.44),nightOn);
+    outgoingLight=mix(cDay,cNight,opNight);
+  `, baseUniforms(), ENV);
+
+  // Projecting stone-tower window glass: deep dark reflective glazing mirroring pure sky & clouds (02.jpg, db_08!)
+  const stoneWinGlassMat = new T.MeshStandardMaterial({ color: 0x0e1c26, roughness: 0.05, metalness: 0.20 });
+  hk.shader(stoneWinGlassMat, "opus-stone-win-v3", `
+    vec3 n=opN,ray=hsRay();
+    if(dot(n,ray)>0.)n=-n;
+    vec2 id=floor(vec2(hkPos.x*.35+hkPos.z*.35,hkPos.y/3.2));
+    float sd=hsHash(id+5.);
+    vec3 refl=reflect(ray,normalize(n+vec3((sd-.5)*.018,.12,(hsHash(id+13.)-.5)*.018)));
+    vec3 mir=opEnv(hkPos,refl,.015)*vec3(.88,.96,1.06);
+    float fres=pow(1.-abs(dot(n,ray)),2.4);
+    vec3 room=mix(vec3(.012,.018,.024),vec3(.85,.58,.26)*step(.52,sd),opNight);
+    outgoingLight=mix(room,mir,mix(.38+.52*fres,.08+.18*fres,opNight));
+  `, baseUniforms(), ENV);
+
+  // Transparent glossy architectural lobby glass doors for SSE porte-cochere drop-off (revealing lit foyer inside!)
+  const lobbyGlassMat = new T.MeshStandardMaterial({
+    color: 0x182c34, roughness: 0.05, metalness: 0.16, transparent: true, opacity: 0.36, depthWrite: false, side: T.DoubleSide,
+  });
+  hk.shader(lobbyGlassMat, "opus-lobby-glass-v1", `
+    vec3 n=opN,ray=hsRay();
+    if(dot(n,ray)>0.)n=-n;
+    vec3 refl=reflect(ray,n);
+    vec3 mir=opEnv(hkPos,refl,.02)*vec3(.86,.94,1.02);
+    float fres=pow(1.-abs(dot(n,ray)),2.5);
+    outgoingLight=mix(vec3(.015,.022,.028),mir,.42+.52*fres);
+    diffuseColor.a=mix(clamp(.26+.54*fres,.24,.82),clamp(.14+.24*fres,.14,.42),opNight);
+  `, baseUniforms(), ENV);
+
+  // Luminous deep blue-teal tiled pool floor & sky-reflecting infinity pool water (opus06.jpg!)
+  const poolSlateMat = new T.MeshStandardMaterial({ color: 0x164a5c, roughness: 0.42, metalness: 0.08 });
+  hk.shader(poolSlateMat, "opus-pool-slate-v3", `
+    vec2 p=hkPos.xz,sz=vec2(.48,.24);
+    vec2 g=p/sz; g.x+=mod(floor(g.y),2.)*.5;
+    vec2 id=floor(g),f=fract(g),d=min(f,1.-f)*sz;
+    float fw=max(length(fwidth(p)),1e-4);
+    float j=(1.-smoothstep(.003,.008+fw,min(d.x,d.y)))*min(1.,.012/(fw+.004));
+    vec3 tile=mix(vec3(.042,.175,.245),vec3(.065,.235,.315),hsHash(id))*(1.-.38*j);
+    float lum=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
+    outgoingLight=tile*lum;
+  `, baseUniforms(), ENV);
+
+  const poolCopingMat = street.granite().clone();
+  poolCopingMat.color.setHex(0x6b6a67);
+  poolCopingMat.roughness = 0.62;
+
+  mats.poolWaterMat.color.setHex(0x1f6e86);
+  mats.poolWaterMat.roughness = 0.04;
+  mats.poolWaterMat.metalness = 0.14;
+  mats.poolWaterMat.transparent = true;
+  mats.poolWaterMat.opacity = 0.86;
+  hk.shader(mats.poolWaterMat, "opus-pool-water-v3", `
+    vec3 n=opN,ray=hsRay();
+    vec2 p=hkPos.xz;
+    float rip=(hsValue(p*2.6)-.5)*.024+(hsValue(p*6.8+3.)-.5)*.012;
+    vec3 rn=normalize(n+vec3(rip,0.,rip*.85));
+    vec3 mir=opEnv(hkPos,reflect(ray,rn),.02);
+    float fres=pow(1.-abs(dot(rn,ray)),2.2);
+    // Crisp submerged blue-teal ceramic mosaic tiles glowing softly beneath sky-reflecting water!
+    vec2 tg=p/vec2(.52,.26); tg.x+=mod(floor(tg.y),2.)*.5;
+    vec2 tf=fract(tg),td=min(tf,1.-tf)*vec2(.52,.26);
+    float grout=1.-smoothstep(.005,.014,min(td.x,td.y));
+    float caustic=.86+.28*hsValue(p*3.2+vec2(1.4,2.8));
+    vec3 tileCol=vec3(.055,.24,.34)*(.86+.24*hsHash(floor(tg)))*caustic*(1.-.35*grout);
+    tileCol+=vec3(.12,.58,.72)*opNight*.95;
+    float reflMix=mix(clamp(.34+.54*fres,.30,.88),clamp(.12+.25*fres,.12,.42),opNight);
+    outgoingLight=mix(tileCol,mir*vec3(.82,.96,1.08),reflMix);
+    diffuseColor.a=clamp(.78+.18*fres,0.,.95);
+  `, baseUniforms(), ENV);
+
+  // Architectural teal-slate waterproof roof membrane with panel seams (opus02a.jpg!)
+  mats.slateRoofMat.color.setHex(0x2d4e4b);
+  mats.slateRoofMat.roughness = 0.76;
+  hk.shader(mats.slateRoofMat, "opus-slate-roof-v3", `
+    vec2 p=hkPos.xz;
+    float fw=max(length(fwidth(p)),1e-4);
+    vec2 g=p/vec2(1.2,1.2),f=fract(g),d=min(f,1.-f)*1.2;
+    float seam=(1.-smoothstep(.006,.014+fw,min(d.x,d.y)))*min(1.,.02/(fw+.006));
+    float patchN=.86+.22*hsValue(p*.42)+.08*(hsValue(p*2.1)-.5);
+    ${HOLD}
+    outgoingLight*=patchN*(1.-.28*seam);
+  `, baseUniforms(), ENV);
+
+  // Warm mid-grey-taupe flamed granite/porphyry private driveway & arrival court (opus02a.jpg!)
+  const drivewayMat = street.paving(0x94877c, [0.46, 0.74], 1);
+  const curbMat = street.granite();
+
+  // Textured rocky/mossy Mid-Levels subtropical forest floor & weathered hillside earth (ZERO smooth plastic green!)
+  mats.hillMat.color.setHex(0x2c3c22);
+  mats.hillMat.roughness = 0.97;
+  hk.shader(mats.hillMat, "opus-hillside-v3", `
+    vec3 n=opN;
+    vec2 p=hkPos.xz;
+    float fw=max(length(fwidth(p)),1e-4);
+    float near=1.-smoothstep(.005,.04,fw);
+    float macro=hsValue(p*.16+2.3),mid=hsValue(p*.85+7.1),clump=hsValue(p*3.2+4.5),fine=hsValue(p*12.5+1.2);
+    float grit=hsHash(floor(p*45.));
+    // True linear RGB: rich dark forest soil, fallen leaf humus, deep olive-emerald moss & weathered HK granite boulders
+    vec3 humus=vec3(.048,.038,.022),moss=vec3(.028,.056,.016),olive=vec3(.046,.068,.024),rock=vec3(.135,.120,.096);
+    vec3 c=mix(humus,moss,smoothstep(.26,.76,macro));
+    c=mix(c,olive,smoothstep(.42,.82,clump)*.55);
+    c=mix(c,humus*.85,smoothstep(.50,.85,mid)*.48);
+    // Natural granite outcrop boulders poking through hillside slope
+    float rockPatch=smoothstep(.64,.82,hsValue(p*.48+11.3));
+    c=mix(c,rock*(.78+.36*fine),rockPatch*.72);
+    // Steep faces & site boundary skirts read as weathered granite rock/moss embankment
+    float steep=1.-smoothstep(.52,.86,n.y);
+    float rStreak=hsValue(vec2((p.x+p.y)*1.9,hkPos.y*.42));
+    vec3 slopeRock=mix(rock,humus,.32)*(.76+.38*fine)*(1.-.26*smoothstep(.44,.82,rStreak));
+    c=mix(c,slopeRock,steep*.86);
+    c*=.76+.36*clump+near*(grit-.5)*.22;
+    float lum=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
+    outgoingLight=c*lum;
+  `, baseUniforms(), ENV);
+
+  // Natural desaturated olive-emerald garden lawns beside duplex pools (ZERO neon artificial turf!)
+  const lawnMat = new T.MeshStandardMaterial({ color: 0x3c5228, roughness: 0.94, metalness: 0.0 });
+  hk.shader(lawnMat, "opus-lawn-v3", `
+    vec2 p=hkPos.xz;
+    float n1=hsValue(p*.55+4.),n2=hsValue(p*3.4+1.),blade=hsHash(floor(p*36.));
+    vec3 turfA=vec3(.042,.076,.024),turfB=vec3(.068,.108,.034),soil=vec3(.058,.048,.028);
+    vec3 c=mix(turfA,turfB,n1*.65+n2*.35);
+    c=mix(c,soil,smoothstep(.68,.94,hsValue(p*2.1+9.))*.28);
+    c*=.84+.30*blade;
+    float lum=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
+    outgoingLight=c*lum;
+  `, baseUniforms(), ENV);
+
+  const louverTex = hk.canvas(256, 256, (c, W, H) => {
+    c.fillStyle = "#3f3b35";
+    c.fillRect(0, 0, W, H);
+    for (let y = 0; y < H; y += 14) {
+      c.fillStyle = "#777064";
+      c.fillRect(6, y + 2, W - 12, 5);
+      c.fillStyle = "#22201d";
+      c.fillRect(6, y + 7, W - 12, 5);
+    }
+    c.strokeStyle = "#8e877a";
+    c.lineWidth = 8;
+    c.strokeRect(4, 4, W - 8, H - 8);
+  });
+  const louverMat = new T.MeshStandardMaterial({ map: louverTex, roughness: 0.52, metalness: 0.44 });
+  const soffitLampMat = new T.MeshBasicMaterial({ color: 0xf6ebd2, toneMapped: false });
+
+  // Warm illuminated architectural limestone foyer interior for SSE porte-cochere lobby
+  const interiorTex = hk.canvas(512, 512, (c, W, H) => {
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#ffe4b5");
+    g.addColorStop(0.18, "#c9a67a");
+    g.addColorStop(0.55, "#876c4d");
+    g.addColorStop(1, "#3d3124");
+    c.fillStyle = g;
+    c.fillRect(0, 0, W, H);
+    c.fillStyle = "rgba(255,240,206,0.68)";
+    c.fillRect(24, 18, W - 48, 36);
+    c.fillStyle = "rgba(42,30,18,0.32)";
+    for (let x = 64; x < W; x += 96) c.fillRect(x, 60, 6, H - 60);
+  });
+  interiorTex.wrapS = interiorTex.wrapT = T.RepeatWrapping;
+  const interiorMat = new T.MeshStandardMaterial({ map: interiorTex, roughness: 0.72, metalness: 0.04 });
+
+  return {
+    street,
+    night,
+    stainlessMat,
+    hoodAlumMat,
+    bronzeMat,
+    darkMetalMat,
+    teakDeckMat,
+    interiorRoomMat,
+    interiorCoveMat,
+    stoneWinGlassMat,
+    lobbyGlassMat,
+    poolSlateMat,
+    poolCopingMat,
+    drivewayMat,
+    curbMat,
+    lawnMat,
+    louverMat,
+    soffitLampMat,
+    interiorMat,
+  };
+};

@@ -2,7 +2,8 @@
 // Designed by Frank Gehry (Gehry Partners LLP) with Ronald Lu & Partners, developed by Swire Properties.
 // 1:1 footprint calibrated to OSM way/406440164 (102 nodes), site way/321778544 & HK LandsD Z20 orthophoto
 // (origin [114.1742319, 22.2693189], heading 149.85 deg).
-// Distant "map" stays lightweight (< 15k tris, < 30 draw calls, < 30 KB); mapExterior & viewer load close/ Blender sculptures & details identically.
+// Distant "map" stays lightweight (< 20k tris, < 35 draw calls, < 30 KB); mapExterior & viewer load close/ Blender sculptures,
+// metric GLSL architectural finishes, and shared HK_PROPS (tree, garden, street, roadside) identically.
 window.buildOpusHk = function(detail) {
   const T = window.THREE;
   const root = new T.Group();
@@ -36,67 +37,67 @@ window.buildOpusHk = function(detail) {
       id: "east", cx: -11.90, cz: 1.35, rx: 5.12, rz: 5.02,
       a0: deg(114), a1: deg(244), startK: 0,
       scallopAmp: 0.42, scallopPhase: 0.35,
-      prowALo: deg(146), prowAHi: deg(204), prowW: 3.55, prowD: 2.05, prowTwist: 0.14, balcPad: 1.28,
-      innerRoot: [[-10.2, -2.4], [-9.4, 0.8], [-9.2, 3.2]],
+      prowALo: deg(167), prowAHi: deg(193), prowW: 2.82, prowD: 1.92, prowTwist: 0.10, balcPad: 1.28,
+      innerRoot: [[-10.6, -1.8], [-10.0, 0.9], [-10.4, 3.3]],
       reeds: [
-        [deg(125), deg(144),  0.18, 1.55], [deg(156), deg(177), -0.22, 1.85],
-        [deg(188), deg(212),  0.25, 1.40], [deg(222), deg(238), -0.15, 1.25],
+        [deg(116), deg(142),  0.22, -2.60], [deg(140), deg(166), -0.22,  0.80],
+        [deg(194), deg(220),  0.24,  0.50], [deg(216), deg(242), -0.18,  0.28],
       ],
     },
     {
       id: "ne_harbour", cx: -4.95, cz: 7.45, rx: 4.65, rz: 4.75,
       a0: deg(20), a1: deg(164), startK: 0,
       scallopAmp: 0.45, scallopPhase: 0.10,
-      prowALo: deg(128), prowAHi: deg(78), prowW: 3.60, prowD: 2.10, prowTwist: -0.18, balcPad: 1.32,
-      innerRoot: [[-7.4, 4.6], [-4.5, 4.2], [-1.4, 4.9]],
+      prowALo: deg(114), prowAHi: deg(86), prowW: 2.88, prowD: 1.94, prowTwist: -0.10, balcPad: 1.32,
+      innerRoot: [[-7.4, 5.4], [-4.8, 4.9], [-2.0, 5.6]],
       reeds: [
-        [deg(28),  deg(46),  -0.18, 1.35], [deg(58),  deg(74),   0.22, 1.80],
-        [deg(88),  deg(108), -0.24, 1.95], [deg(118), deg(136),  0.20, 1.65],
-        [deg(146), deg(160), -0.16, 1.30],
+        [deg(50),  deg(22),  -0.20,  0.32], [deg(72),  deg(44),   0.22,  0.90],
+        [deg(86),  deg(58),  -0.20,  0.66], [deg(142), deg(114),  0.22,  0.48],
+        [deg(162), deg(134), -0.18, -2.40],
       ],
     },
     {
       id: "nw_harbour", cx: 6.25, cz: 6.00, rx: 4.55, rz: 4.45,
       a0: deg(14), a1: deg(156), startK: 2,
       scallopAmp: 0.44, scallopPhase: -0.15,
-      prowALo: deg(122), prowAHi: deg(66), prowW: 3.55, prowD: 2.05, prowTwist: 0.16, balcPad: 1.30,
-      innerRoot: [[2.4, 4.5], [5.8, 3.8], [8.5, 3.9]],
+      prowALo: deg(101), prowAHi: deg(75), prowW: 2.84, prowD: 1.90, prowTwist: 0.09, balcPad: 1.30,
+      innerRoot: [[3.3, 5.2], [6.1, 4.4], [8.8, 4.8]],
       reeds: [
-        [deg(22),  deg(42),   0.18, 1.45], [deg(52),  deg(72),  -0.25, 1.90],
-        [deg(84),  deg(106),  0.24, 1.80], [deg(116), deg(134), -0.20, 1.55],
-        [deg(144), deg(155),  0.14, 1.25],
+        [deg(42),  deg(16),   0.20,  0.38], [deg(72),  deg(46),  -0.22,  0.88],
+        [deg(130), deg(104),  0.22,  0.62], [deg(145), deg(119), -0.18,  0.40],
+        [deg(156), deg(132),  0.16, -2.20],
       ],
     },
     {
       id: "west", cx: 13.75, cz: 1.85, rx: 4.95, rz: 4.65,
       a0: deg(-68), a1: deg(74), startK: 0,
       scallopAmp: 0.40, scallopPhase: 0.25,
-      prowALo: deg(44), prowAHi: deg(-14), prowW: 3.45, prowD: 2.00, prowTwist: -0.16, balcPad: 1.28,
-      innerRoot: [[11.0, 3.1], [10.8, 0.4], [11.6, -1.6]],
+      prowALo: deg(15), prowAHi: deg(-13), prowW: 2.80, prowD: 1.88, prowTwist: -0.09, balcPad: 1.28,
+      innerRoot: [[13.2, 3.6], [12.4, 1.4], [13.2, -1.2]],
       reeds: [
-        [deg(-56), deg(-36), -0.18, 1.35], [deg(-22), deg(0),   0.22, 1.75],
-        [deg(12),  deg(34),  -0.24, 1.85], [deg(46),  deg(64),  0.16, 1.45],
+        [deg(-38), deg(-66), -0.20, -2.50], [deg(-12), deg(-40),  0.22,  0.72],
+        [deg(42),  deg(14),  -0.22,  0.86], [deg(68),  deg(40),   0.18,  0.42],
       ],
     },
     {
       id: "south", cx: 0.90, cz: -6.30, rx: 4.15, rz: 4.15,
       a0: deg(-156), a1: deg(-22), startK: 0,
       scallopAmp: 0.36, scallopPhase: 0.0,
-      prowALo: deg(-66), prowAHi: deg(-116), prowW: 2.75, prowD: 1.45, prowTwist: 0.12, balcPad: 1.05,
-      innerRoot: [[4.1, -5.2], [0.9, -4.6], [-2.4, -5.3]],
+      prowALo: deg(-87), prowAHi: deg(-111), prowW: 2.48, prowD: 1.42, prowTwist: 0.08, balcPad: 1.05,
+      innerRoot: [[3.6, -5.6], [0.9, -5.2], [-1.9, -5.7]],
       reeds: [
-        [deg(-140), deg(-124),  0.16, 1.40],
-        [deg(-98),  deg(-82),  -0.20, 1.75],
-        [deg(-56),  deg(-40),   0.15, 1.35],
+        [deg(-118), deg(-142),  0.18,  0.42],
+        [deg( -56), deg( -80), -0.20,  0.82],
+        [deg( -28), deg( -52),  0.16,  0.30],
       ],
     },
   ];
 
   const STONE_SHAFTS = [
-    { id: "se_outer", cx: -10.85, cz: -8.15, w: 4.45, d: 5.15, ang0: -28, topY: 44.8, twist:  9.5, shift: 0.38, winFaces: [1, 3] },
-    { id: "se_inner", cx:  -6.75, cz: -9.45, w: 4.35, d: 4.85, ang0:  -8, topY: 46.2, twist: -8.5, shift: 0.34, winFaces: [1, 3] },
-    { id: "sw_inner", cx:   8.65, cz: -7.55, w: 4.10, d: 5.05, ang0:  16, topY: 45.4, twist:  8.0, shift: 0.35, winFaces: [1, 2] },
-    { id: "sw_outer", cx:  11.75, cz: -5.95, w: 4.15, d: 4.55, ang0:  36, topY: 44.3, twist: -9.0, shift: 0.36, winFaces: [1, 2] },
+    { id: "se_outer", cx: -10.85, cz: -8.15, w: 4.45, d: 5.15, ang0: -28, topY: 44.8, twist:  12.0, shift: 0.56, winFaces: [1, 3] },
+    { id: "se_inner", cx:  -6.75, cz: -9.45, w: 4.35, d: 4.85, ang0:  -8, topY: 46.2, twist: -11.0, shift: 0.52, winFaces: [1, 3] },
+    { id: "sw_inner", cx:   8.65, cz: -7.55, w: 4.10, d: 5.05, ang0:  16, topY: 45.4, twist:  10.5, shift: 0.54, winFaces: [1, 2] },
+    { id: "sw_outer", cx:  11.75, cz: -5.95, w: 4.15, d: 4.55, ang0:  36, topY: 44.3, twist: -11.5, shift: 0.55, winFaces: [1, 2] },
   ];
 
   const CORE_BULKHEADS = [
@@ -125,6 +126,17 @@ window.buildOpusHk = function(detail) {
   const EAST_POOL_POLY = [[-18.4, 11.8], [-14.2, 17.5], [-9.2, 16.0], [-11.0, 11.2], [-15.5, 9.8]];
   const WEST_POOL_POLY = [[17.8, 10.6], [22.6, 15.6], [27.6, 11.2], [23.2, 6.8], [18.4, 7.8]];
 
+  // Mature Mid-Levels hillside banyan canopy trees shared cleanly across map & close tiers via HK_PROPS.tree.
+  // Seated strictly deep inside SITE_POLY (>= 3.1m from boundary) and >= 6.5m clear of the driveway curb,
+  // with trunks sunk into the sloped hillside berm so ZERO buttress roots ever float or overhang!
+  const HILLSIDE_BANYANS = [
+    { x:  26.5, y: 1.72, z: -28.0, height: 11.2, spread: 12.2, form: "dome",      aerialRoots: 0.20, seed: 5301 },
+    { x:   6.5, y: 1.75, z: -28.6, height: 12.2, spread: 13.4, form: "spreading", aerialRoots: 0.22, seed: 5302 },
+    { x: -14.5, y: 1.75, z: -27.2, height: 11.5, spread: 12.8, form: "tiered",    aerialRoots: 0.18, seed: 5303 },
+    { x:  35.2, y: 0.85, z: -25.8, height:  9.6, spread: 10.6, form: "dome",      aerialRoots: 0.16, seed: 5304 },
+    { x: -26.8, y: 1.55, z: -21.2, height: 10.4, spread: 11.4, form: "lopsided",  aerialRoots: 0.18, seed: 5305 },
+  ];
+
   function petalArcPt(p, u, kFloat, offset = 0) {
     const a = p.a0 + (p.a1 - p.a0) * u;
     const kf = clamp(kFloat / N_STOREYS, 0, 1);
@@ -139,16 +151,16 @@ window.buildOpusHk = function(detail) {
 
   function petalProwQuad(p, k) {
     if (k < p.startK || k === 0) return null;
-    const kf = clamp((k - 1) / (N_STOREYS - 1), 0, 1);
-    const stagger = 0.045 * Math.sin(k * 1.35);
+    const kf = clamp((k - p.startK) / (N_STOREYS - p.startK), 0, 1);
+    const stagger = 0.022 * Math.sin(k * 1.35);
     const aMid = p.prowALo + (p.prowAHi - p.prowALo) * kf + stagger;
     const uMid = clamp((aMid - p.a0) / (p.a1 - p.a0), 0.14, 0.86);
     const [cx, cz] = petalArcPt(p, uMid, k, -0.35);
     const ang = aMid + p.prowTwist * (0.5 - kf);
     const nx = Math.cos(ang), nz = Math.sin(ang);
     const tx = -nz, tz = nx;
-    const hw = p.prowW * 0.5 * (0.94 + 0.12 * Math.sin(k * 0.9));
-    const dOut = p.prowD * (0.92 + 0.16 * Math.cos(k * 0.7));
+    const hw = p.prowW * 0.5 * (0.95 + 0.08 * Math.sin(k * 0.9));
+    const dOut = p.prowD * (0.93 + 0.12 * Math.cos(k * 0.7));
     const dIn = 1.65;
     return [
       [cx - nx * dIn - tx * hw, cz - nz * dIn - tz * hw],
@@ -163,94 +175,52 @@ window.buildOpusHk = function(detail) {
     const y0 = levelY(p.startK) - (p.startK === 2 ? 0.35 : 0.25);
     const y1 = ROOF_Y + topExt;
     const y = y0 + (y1 - y0) * t;
-    const kf = (y - GARDEN_Y) / FLOOR_H;
-    const a = aBot + (aTop - aBot) * Math.pow(t, 0.96) + swayAmp * 0.12 * Math.sin(Math.PI * t * 1.15);
+    const kFloat = (y - GARDEN_Y) / FLOOR_H;
+    const kf = clamp((kFloat - p.startK) / (N_STOREYS - p.startK), 0, 1.12);
+    const a = aBot + (aTop - aBot) * kf + swayAmp * 0.075 * Math.sin(Math.PI * clamp(kf, 0, 1) * 1.1);
     const u = (a - p.a0) / (p.a1 - p.a0);
-    const radialSway = 0.54 + 0.14 * Math.sin(Math.PI * t);
-    const [x, z] = petalArcPt(p, u, clamp(kf, 0, N_STOREYS), radialSway);
+    const radialSway = 0.55 + 0.12 * Math.sin(Math.PI * t);
+    const [x, z] = petalArcPt(p, u, clamp(kFloat, 0, N_STOREYS), radialSway);
     return [x, y, z];
   }
 
   function stoneShaftBox(s, k) {
     const kf = clamp(k / N_STOREYS, 0, 1);
-    const ang = deg(s.ang0 + s.twist * (kf - 0.35) + 2.4 * Math.sin(k * 1.15));
-    const sx = s.shift * Math.sin(k * 0.85 + (s.cx < 0 ? 0.0 : 1.7));
-    const sz = s.shift * 0.85 * Math.cos(k * 0.95 + (s.cx < 0 ? 0.5 : 2.2));
-    const dw = 0.22 * Math.sin(k * 1.4);
-    const dd = 0.22 * Math.cos(k * 1.25);
+    const ang = deg(s.ang0 + s.twist * (kf - 0.35) + 3.6 * Math.sin(k * 1.25));
+    const sx = s.shift * Math.sin(k * 1.05 + (s.cx < 0 ? 0.0 : 1.7));
+    const sz = s.shift * 0.92 * Math.cos(k * 1.10 + (s.cx < 0 ? 0.5 : 2.2));
+    const dw = 0.38 * Math.sin(k * 1.55);
+    const dd = 0.38 * Math.cos(k * 1.35);
     return [s.cx + sx, s.cz + sz, s.w + dw, s.d + dd, ang];
   }
 
   // =========================================================================
-  // 2. SHARED ARCHITECTURAL MATERIALS (calibrated to real Opus Hong Kong photos)
+  // 2. BASE ARCHITECTURAL MATERIALS (close/materials.js upgrades all in !far!)
   // =========================================================================
-  const facadeGlassMat = new T.MeshStandardMaterial({
-    color: 0x224652, roughness: 0.10, metalness: 0.26,
-    transparent: !far, opacity: far ? 1.0 : 0.82,
-  });
-  hk.glass("opus_facade_glass", facadeGlassMat, 0.58, 46, 1.35);
-
+  const facadeGlassMat = new T.MeshStandardMaterial({ color: 0x244652, roughness: 0.08, metalness: 0.20 });
   const reedGlassMat = new T.MeshStandardMaterial({
-    color: 0x98d4c0, roughness: 0.07, metalness: 0.15,
-    transparent: !far, opacity: far ? 1.0 : 0.42,
-    depthWrite: far, side: far ? T.FrontSide : T.DoubleSide,
+    color: 0x7bcbb4, roughness: 0.04, metalness: 0.16,
+    transparent: !far, opacity: far ? 1.0 : 0.44, depthWrite: far, side: far ? T.FrontSide : T.DoubleSide,
   });
-  hk.glass("opus_reed_glass", reedGlassMat, 0.46, 46, 0.72);
-
   const railGlassMat = new T.MeshStandardMaterial({
-    color: 0x7cb8ad, roughness: 0.08, metalness: 0.14,
+    color: 0x6cb5a4, roughness: 0.06, metalness: 0.14,
     transparent: true, opacity: 0.38, depthWrite: false, side: T.DoubleSide,
   });
-  hk.glass("opus_rail_glass", railGlassMat, 0.34, 44, 0.9);
+  const steelReedMat = new T.MeshStandardMaterial({ color: 0xebe8e0, roughness: 0.32, metalness: 0.24 });
+  const alumMat = new T.MeshStandardMaterial({ color: 0xdce0e2, roughness: 0.24, metalness: 0.74 });
+  const ivoryConcreteMat = new T.MeshStandardMaterial({ color: 0xeee8dc, roughness: 0.68, metalness: 0.02 });
+  const teakRailMat = new T.MeshStandardMaterial({ color: 0x4c2818, roughness: 0.32, metalness: 0.06 });
+  const amberStoneMat = new T.MeshStandardMaterial({ color: 0xcda97b, roughness: 0.78, metalness: 0.02 });
+  const quarryStoneMat = new T.MeshStandardMaterial({ color: 0xd1b386, roughness: 0.78, metalness: 0.02 });
+  const slateRoofMat = new T.MeshStandardMaterial({ color: 0x2b4b48, roughness: 0.74, metalness: 0.06 });
+  const poolWaterMat = new T.MeshStandardMaterial({ color: 0x1c657c, roughness: 0.04, metalness: 0.16 });
+  const hillMat = new T.MeshStandardMaterial({ color: 0x2a4020, roughness: 0.96, metalness: 0.0 });
 
-  const steelReedMat = new T.MeshStandardMaterial({
-    color: 0xe8e9e4, roughness: 0.30, metalness: 0.62,
-  });
-  hk.satin(steelReedMat, 0.36);
-
-  const alumMat = new T.MeshStandardMaterial({
-    color: 0xcbd2d5, roughness: 0.28, metalness: 0.68,
-  });
-  hk.satin(alumMat, 0.34);
-
-  const ivoryConcreteMat = new T.MeshStandardMaterial({
-    color: 0xf0ede3, roughness: 0.62, metalness: 0.04,
-  });
-
-  const teakRailMat = new T.MeshStandardMaterial({
-    color: 0x522a17, roughness: 0.36, metalness: 0.08,
-  });
-
-  const amberStoneMat = new T.MeshStandardMaterial({
-    color: 0xcba16e, roughness: 0.74, metalness: 0.03,
-  });
-  hk.masonry(amberStoneMat, 1.35, 0.58, 1);
-
-  const quarryStoneMat = new T.MeshStandardMaterial({
-    color: 0xd0b384, roughness: 0.78, metalness: 0.02,
-  });
-  hk.masonry(quarryStoneMat, 1.50, 0.64, 1);
-
-  const slateRoofMat = new T.MeshStandardMaterial({
-    color: 0x264442, roughness: 0.72, metalness: 0.08,
-  });
-
-  const poolWaterMat = new T.MeshStandardMaterial({
-    color: 0x166475, roughness: 0.08, metalness: 0.20,
-  });
-  hk.glass("opus_pool_water", poolWaterMat, 0.52, 24, 1.2);
-
-  const drivewayMat = new T.MeshStandardMaterial({
-    color: 0x7c6457, roughness: 0.84, metalness: 0.02,
-  });
-
-  const hillMat = new T.MeshStandardMaterial({
-    color: 0x2b4b25, roughness: 0.94, metalness: 0.0,
-  });
-
-  const foliageDarkMat = new T.MeshStandardMaterial({ color: 0x234721, roughness: 0.92, flatShading: true });
-  const foliageMidMat = new T.MeshStandardMaterial({ color: 0x335d29, roughness: 0.90, flatShading: true });
-  const foliageWarmMat = new T.MeshStandardMaterial({ color: 0x456e30, roughness: 0.88, flatShading: true });
+  if (far) {
+    hk.glass("opus_facade_glass", facadeGlassMat, 0.58, 46, 1.35);
+    hk.glass("opus_reed_glass", reedGlassMat, 0.48, 46, 0.72);
+    hk.glass("opus_pool_water", poolWaterMat, 0.55, 24, 1.2);
+  }
 
   function makePolyShape(pts) {
     const sh = new T.Shape();
@@ -280,6 +250,7 @@ window.buildOpusHk = function(detail) {
   // =========================================================================
   // 3. DISTANT "MAP" MODEL (lightweight, faithful silhouette, ZERO close/ leakage)
   // =========================================================================
+  let closeMaterials = null;
   if (far) {
     for (const p of PETALS) {
       const y0 = levelY(p.startK);
@@ -329,26 +300,25 @@ window.buildOpusHk = function(detail) {
     addPolyDeck(podium, WEST_POOL_POLY, GARDEN_Y, GARDEN_Y + 0.35, poolWaterMat);
     // Exact OSM site-polygon hillside base strictly inside Stubbs Road (no round disc!)
     addPolyDeck(terrain, SITE_POLY, -0.35, 0.08, hillMat);
-    const treeSpot = [
-      [-26, 22, 4.8], [-12, 25, 4.6], [4, 25, 4.8], [20, 25, 4.6], [36, 22, 4.8],
-      [43, 8, 5.0], [42, -8, 4.8], [-31, -6, 5.2], [-22, -26, 6.0],
-      [-4, -29, 6.4], [14, -28, 6.0], [31, -24, 5.4],
-    ];
-    const crownGeo = new T.DodecahedronGeometry(1, 0);
-    const inst = new T.InstancedMesh(crownGeo, foliageMidMat, treeSpot.length);
-    const dummy = new T.Object3D();
-    treeSpot.forEach(([x, z, r], i) => {
-      dummy.position.set(x, r * 0.55, z);
-      dummy.scale.set(r, r * 0.72, r);
-      dummy.updateMatrix();
-      inst.setMatrixAt(i, dummy.matrix);
-    });
-    landscaping.add(inst);
+    const P = window.HK_PROPS;
+    for (const tr of HILLSIDE_BANYANS) {
+      const b = P.tree({ species: "banyan", height: tr.height, spread: tr.spread, form: tr.form, aerialRoots: tr.aerialRoots, seed: tr.seed }, detail);
+      b.position.set(tr.x, tr.y, tr.z);
+      landscaping.add(b);
+    }
   } else {
     // =========================================================================
     // 4. FULL DETAIL MODEL (IDENTICAL IN BOTH mapExterior & viewer!)
-    // Mounts all 6 Blender 5.2.6 sculpted geometries + close/details.js
+    // Upgrades finishes via close/materials.js, mounts all 6 Blender 5.2.6 sculptures + close/details.js
     // =========================================================================
+    const baseMats = {
+      facadeGlassMat, reedGlassMat, railGlassMat, steelReedMat, alumMat,
+      ivoryConcreteMat, teakRailMat, amberStoneMat, quarryStoneMat,
+      slateRoofMat, poolWaterMat, hillMat,
+    };
+    closeMaterials = window.opusHkMaterials(T, hk, detail, baseMats);
+    const allMats = { ...baseMats, ...closeMaterials };
+
     const mReedCols = new T.Mesh(window.opusReedColumns(T), steelReedMat);
     mReedCols.name = "opus_reed_columns";
     reeds.add(mReedCols);
@@ -375,16 +345,12 @@ window.buildOpusHk = function(detail) {
     podium.add(mQuarry);
 
     window.buildOpusHkDetails(T, {
-      root, hk, tower, reeds, podium, roof, terrain, landscaping, nightGroup,
+      detail, root, hk, tower, reeds, podium, roof, terrain, landscaping, nightGroup,
       GARDEN_Y, FLOOR_H, N_STOREYS, ROOF_Y, levelY, deg, clamp,
       PETALS, STONE_SHAFTS, CORE_BULKHEADS, SITE_POLY, DRIVEWAY_PTS, EAST_POOL_POLY, WEST_POOL_POLY,
+      HILLSIDE_BANYANS,
       petalArcPt, petalProwQuad, reedColumnPt, stoneShaftBox, makePolyShape, addPolyDeck, addBox,
-      mats: {
-        facadeGlassMat, reedGlassMat, railGlassMat, steelReedMat, alumMat,
-        ivoryConcreteMat, teakRailMat, amberStoneMat, quarryStoneMat,
-        slateRoofMat, poolWaterMat, drivewayMat, hillMat,
-        foliageDarkMat, foliageMidMat, foliageWarmMat,
-      },
+      mats: allMats,
     });
   }
 
@@ -426,9 +392,9 @@ window.buildOpusHk = function(detail) {
   root.userData.setPreviewView = (id) => {
     const isNight = id === "night";
     nightGroup.visible = isNight;
-    if (!far) {
-      facadeGlassMat.opacity = isNight ? 0.36 : 0.82;
-      facadeGlassMat.needsUpdate = true;
+    if (closeMaterials) {
+      closeMaterials.night.value = isNight ? 1.0 : 0.0;
+      closeMaterials.soffitLampMat.color.setHex(isNight ? 0xffe29b : 0xeae2cc);
     }
     if (hk.strength) hk.strength.value = isNight ? 0.14 : 1.0;
   };

@@ -21,7 +21,7 @@ half_w = 3.40
 rise = 1.48
 thick = 0.24
 depth = 3.50
-arch_segs = 32
+arch_segs = 48
 depth_ribs = [0.0, 0.16, 1.15, 2.35, 3.22, 3.36, 3.50]
 
 bm = bmesh.new()
@@ -108,4 +108,5 @@ write_mesh(
     "makeScienceStreetCanopy",
     sys.argv[sys.argv.index("--") + 1],
     "Hong Kong Science Museum Granville Road barrel-arch stainless canopy, Blender 5.2, 0.1 mm units.",
+    stable=True,
 )

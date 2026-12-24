@@ -121,4 +121,5 @@ write_mesh(
     "makeScienceRoofDome",
     sys.argv[sys.argv.index("--") + 1],
     "Hong Kong Science Museum hemispherical oculus roof tower, Blender 5.2, 0.1 mm units.",
+    stable=True,
 )

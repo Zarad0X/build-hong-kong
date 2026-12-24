@@ -1,5 +1,6 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/science-museum/roof-cone.py -- src/landmarks/science-museum/close/roof-cone.js
-Iconic pink conical rooftop tower of the Hong Kong Science Museum.
+Iconic tall slender smooth pink conical rooftop tower of the Hong Kong Science Museum
+(evidenced in 01.jpg & 27.jpg: rises prominently above parapet with smooth flush pale-pink cone shell).
 Local metres: origin at roof deck center (Y=0 in Three.js), Z up in Blender.
 """
 import sys
@@ -14,38 +15,24 @@ from export_mesh import write_mesh
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
-# Profile (radius, z) in metres for the main blush-pink conical shell.
-# Base sits on a stepped circular roof curb (R=4.95m -> 4.78m), tapers smoothly
-# at ~22.5 deg half-angle up to the brushed-metal spire collar at z=9.55m (R=0.92m).
-# Subtle recessed horizontal cladding seam bands add crisp architectural shadow lines.
+# Taller, more slender smooth profile (radius, z) in metres for the blush-pink conical shell.
+# Base curb R=4.60 -> 4.44 m (z=0..0.46 m), then completely smooth uninterrupted conical taper
+# up to the silver-grey spire collar at z=11.15 m (R=0.88 m) with NO horizontal step rings!
 profile = [
-    (4.96, 0.00),
-    (4.96, 0.42),
-    (4.84, 0.46),
-    (4.78, 0.50),
-    (4.74, 0.56),
-    (3.96, 2.40),
-    (3.91, 2.44),
-    (3.91, 2.50),
-    (3.93, 2.54),
-    (3.15, 4.38),
-    (3.10, 4.42),
-    (3.10, 4.48),
-    (3.12, 4.52),
-    (2.34, 6.36),
-    (2.29, 6.40),
-    (2.29, 6.46),
-    (2.31, 6.50),
-    (1.52, 8.34),
-    (1.47, 8.38),
-    (1.47, 8.44),
-    (1.49, 8.48),
-    (0.95, 9.52),
-    (0.90, 9.56),
-    (0.00, 9.56),
+    (4.60, 0.00),
+    (4.60, 0.40),
+    (4.46, 0.44),
+    (4.44, 0.50),
+    (3.73, 2.63),
+    (3.02, 4.76),
+    (2.31, 6.89),
+    (1.60, 9.02),
+    (0.89, 11.15),
+    (0.86, 11.18),
+    (0.00, 11.18),
 ]
 
-segs = 48
+segs = 64
 bm = bmesh.new()
 rings = []
 for r, z in profile:
@@ -58,7 +45,6 @@ for r, z in profile:
             ring.append(bm.verts.new((r * math.cos(a), r * math.sin(a), z)))
         rings.append(ring)
 
-# Bottom cap
 bm.faces.new(list(reversed(rings[0])))
 
 for k in range(len(rings) - 1):
@@ -84,8 +70,6 @@ bpy.context.collection.objects.link(obj)
 bpy.context.view_layer.objects.active = obj
 obj.select_set(True)
 
-# Split sharp horizontal seam edges so smooth conical curvature stays silky
-# while curb steps and cladding grooves stay crisp.
 split = obj.modifiers.new("EdgeSplit", "EDGE_SPLIT")
 split.use_edge_angle = True
 split.split_angle = math.radians(32.0)
@@ -95,5 +79,6 @@ write_mesh(
     obj.data,
     "makeScienceRoofCone",
     sys.argv[sys.argv.index("--") + 1],
-    "Hong Kong Science Museum pink conical rooftop tower, Blender 5.2, 0.1 mm units.",
+    "Hong Kong Science Museum tall smooth pink conical rooftop tower, Blender 5.2, 0.1 mm units.",
+    stable=True,
 )

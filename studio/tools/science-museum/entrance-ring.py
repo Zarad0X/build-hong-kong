@@ -1,5 +1,6 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/science-museum/entrance-ring.py -- src/landmarks/science-museum/close/entrance-ring.js
 Signature cantilevered mirror-stainless circular halo ring piercing the Upper Piazza glass portal.
+Slim smooth mirror-polished circular drum with NO horizontal grooves (evidenced in Nov 2017 26.jpg & 27.jpg).
 Local metres: origin at center of ring at its bottom edge (Y=0 in Three.js), Z up in Blender.
 """
 import sys
@@ -14,34 +15,21 @@ from export_mesh import write_mesh
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
-# Closed cross-section profile (radius, z) swept 360 deg around Z axis.
-# Outer radius 3.05 m, inner clear opening radius 2.60 m, height 1.06 m,
-# with two horizontal recessed architectural shadow-reveal grooves on the outer drum
-# (visible in DiscoverHK main entrance photo) and crisp beveled soffit lips.
+# Slim smooth closed cross-section (radius, z) swept 360 deg around Z axis.
+# Outer radius 2.94 m, inner clear radius 2.68 m (0.26 m sleek wall), height 0.72 m,
+# completely smooth vertical mirror-stainless drum with crisp 1.5 cm top/bottom chamfers.
 section = [
-    (2.60, 0.00),
-    (3.02, 0.00),
-    (3.05, 0.04),
-    (3.05, 0.30),
-    (3.00, 0.32),
-    (3.00, 0.36),
-    (3.05, 0.38),
-    (3.05, 0.68),
-    (3.00, 0.70),
-    (3.00, 0.74),
-    (3.05, 0.76),
-    (3.05, 1.02),
-    (3.02, 1.06),
-    (2.60, 1.06),
-    (2.58, 1.02),
-    (2.58, 0.90),
-    (2.64, 0.86),
-    (2.64, 0.20),
-    (2.58, 0.16),
-    (2.58, 0.04),
+    (2.70, 0.00),
+    (2.925, 0.00),
+    (2.94, 0.015),
+    (2.94, 0.705),
+    (2.925, 0.72),
+    (2.70, 0.72),
+    (2.68, 0.70),
+    (2.68, 0.02),
 ]
 
-segs = 64
+segs = 80
 bm = bmesh.new()
 n_prof = len(section)
 grid = []
@@ -79,5 +67,6 @@ write_mesh(
     obj.data,
     "makeScienceEntranceRing",
     sys.argv[sys.argv.index("--") + 1],
-    "Hong Kong Science Museum main entrance cantilevered stainless halo ring, Blender 5.2, 0.1 mm units.",
+    "Hong Kong Science Museum main entrance slim smooth cantilevered mirror-stainless halo ring, Blender 5.2, 0.1 mm units.",
+    stable=True,
 )

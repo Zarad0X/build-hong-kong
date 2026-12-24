@@ -54,26 +54,35 @@ window.kowloonMosquePlanting=L=>{
   // Feather frond: rib with hanging leaflets on a sheet that is folded along the rib and bends over to its tip.
   const frondTex=hk.canvas(256,1024,(c,W,H)=>{c.clearRect(0,0,W,H);const q=hk.rng(21);for(let i=0;i<78;i++){const y=H-60-i*12,t=i/77,l=112*Math.sin(pi*(.16+.76*t));for(const s of[-1,1]){const e=y-54-q()*26,k=.85+q()*.55;c.strokeStyle=`rgb(${78*k|0},${104*k|0},${46*k|0})`;c.lineWidth=4.6;c.lineCap="round";c.beginPath();c.moveTo(128,y);c.quadraticCurveTo(128+s*l*.55,y-46,128+s*l,e+44);c.stroke();}}
     c.strokeStyle="#8d8f4c";c.lineWidth=6;c.beginPath();c.moveTo(128,H);c.lineTo(128,18);c.stroke();});
-  const feather=L.std(0xc6c0ae,.7,0,{map:frondTex,alphaTest:.4,side:T.DoubleSide});L.shade(feather,"feather",L.FROND);
-  const frondGeo=(()=>{const g=new T.PlaneGeometry(1,1,2,7).translate(0,.5,0),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),a=y*1.45;p.setXYZ(i,x*.92,Math.sin(a)/1.45-Math.abs(x)*.42*Math.sin(a),(1-Math.cos(a))/1.45*1.15-Math.abs(x)*.42*Math.cos(a));}g.computeVertexNormals();return g;})();
+  const feather=L.std(0xe6e2b8,.7,0,{map:frondTex,alphaTest:.4,side:T.DoubleSide});L.shade(feather,"feather",L.FROND);
+  const frondGeo=(()=>{const g=new T.PlaneGeometry(1,1,2,7).translate(0,.5,0),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),a=y*1.45;p.setXYZ(i,x*.92,Math.sin(a)/1.45+Math.abs(x)*.36*Math.sin(a),(1-Math.cos(a))/1.45*1.15-Math.abs(x)*.36*Math.cos(a));}g.computeVertexNormals();return g;})();
   const turn3=new T.Object3D(),blade=(mt,geo,p,a,e,w,h,roll=0)=>{turn3.rotation.set(0,0,0,"YXZ");turn3.rotation.y=a;turn3.rotation.x=pi/2-e;turn3.rotateY(roll);turn3.updateMatrix();kit.emit(ground,mt,geo,p.x,p.y,p.z,w,h,w,turn3.quaternion.clone());};
-  const areca=(x,y,z,h,n)=>{for(let i=0;i<n;i++){const a=i*2.4+r(),q=.20*Math.sqrt(i)*1.5,hh=h*(.38+.62*r()),b=V(x+Math.cos(a)*q,y,z+Math.sin(a)*q),t=b.clone().add(V(Math.cos(a)*hh*.12,hh*.50,Math.sin(a)*hh*.12));k.limb([b,b.clone().lerp(t,.5),t],.045,.03,7,[.44,.46,.26]);for(let j=0;j<10;j++)blade(feather,frondGeo,t,j*2.4+a,1.46-.085*j-.15*r(),hh*.25,hh*(.52+.16*r()),(r()-.5)*.5);}};
-  areca(-25.8,3,14.4,7.2,13);areca(-23.6,3,14.0,7.8,14);areca(-21.4,2.2,14.2,7.4,12);areca(-28.0,2.2,14.8,6.6,12);areca(-20.8,2.2,11.6,6.0,7);areca(-26.8,2.2,17.6,4.6,9);
-  // Fan leaf: some forty segments, joined for two thirds, the free tips split and hanging like threads.
-  const fanTex=hk.canvas(512,512,(c,W,H)=>{c.clearRect(0,0,W,H);const q=hk.rng(8);c.lineCap="round";for(let i=0;i<44;i++){const a=-pi*1.06+i*pi*1.12/43,l=(205+q()*36)*(.86+.14*Math.sin(-a)),x=256,y=262,m=.34;c.strokeStyle=["#6b8a42","#7d9d4e","#58763a","#8aa957"][i%4];c.lineWidth=8.5;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*l*m,y+Math.sin(a)*l*m);c.stroke();
-      for(const s of[-1,1]){c.lineWidth=6.5;const b=a+s*.035;c.beginPath();c.moveTo(x+Math.cos(a)*l*(m-.04),y+Math.sin(a)*l*(m-.04));c.quadraticCurveTo(x+Math.cos(b)*l*.92,y+Math.sin(b)*l*.92,x+Math.cos(b)*l*.98+q()*8-4,y+Math.sin(b)*l*.98+26+q()*44);c.stroke();}}
-    c.strokeStyle="#8f8f4c";c.lineWidth=11;c.beginPath();c.moveTo(256,262);c.lineTo(256,512);c.stroke();});
-  const fanMat=(hex,key)=>{const x=L.std(hex,.75,0,{map:fanTex,alphaTest:.4,side:T.DoubleSide});L.shade(x,key,L.FROND);return x;},live=fanMat(0xb3a99a,"fan"),dead=fanMat(0xa88f68,"fandead");
-  const fanGeo=(()=>{const g=new T.PlaneGeometry(1,1,6,5).translate(0,.5,0),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,-.95*x*x+.03*(i%2?1:-1)-.62*Math.max(0,y-.45)*Math.max(0,y-.45));}g.computeVertexNormals();return g;})();
+  // Areca palm: a clump of thin ringed canes of every height, each with a loose plume of arching feather leaves.
+  const areca=(x,y,z,h,n)=>{for(let i=0;i<n;i++){const a=i*2.4+r(),q=.15*Math.sqrt(i)*1.6,hh=h*(i<2?.92+.08*r():.34+.58*r()),b=V(x+Math.cos(a)*q,y,z+Math.sin(a)*q),t=b.clone().add(V(Math.cos(a)*hh*.13,hh*.74,Math.sin(a)*hh*.13));k.limb([b,b.clone().lerp(t,.5).add(V(0,.1,0)),t],.042,.028,7,[.62,.62,.30]);
+      for(let j=0;j<8;j++)blade(feather,frondGeo,t,j*2.4+a,1.44-.135*j-.12*r(),.78+.18*r(),1.75+.55*r(),(r()-.5)*.5);}};
+  areca(-28.2,2.2,13.6,4.8,9);areca(-27.0,2.2,18.0,2.9,5);areca(-24.2,3,14.0,7.0,10);areca(-21.5,2.2,13.9,7.6,10);areca(-20.8,2.2,11.4,5.2,5);
+  const leafMat=(hex,key)=>{const x=L.std(hex,.75,0,{side:T.DoubleSide});L.shade(x,key,`outgoingLight*=.80+.36*hsValue(hkPos.xz*5.+hkPos.y*3.);`+L.FROND);return x;},live=leafMat(0x5a6b4c,"fan"),dead=leafMat(0x635241,"fandead");
+  // One fan leaf, already tilted: a stalk, then narrow segments that touch for half their length and hang from there, the
+  // last bit as a thread. Weight pulls them down whatever the tilt, so every tilt is its own shape.
+  const fanLeaf=(tilt,spread,n,hang,seed)=>{const q=hk.rng(seed),p=[],id=[],c=Math.cos(tilt),s=Math.sin(tilt),out=(x,d,u)=>[x,d*s+u*c,d*c-u*s],put3=v=>(p.push(...v),p.length/3-1),STALK=.95;
+    const strip=rows=>{let l=null;for(const[a,b]of rows){const r2=[put3(a),put3(b)];if(l)id.push(l[0],l[1],r2[1],l[0],r2[1],r2[0]);l=r2;}};
+    strip([[out(-.022,0,0),out(.022,0,0)],[out(-.018,STALK*.5,.03),out(.018,STALK*.5,.03)],[out(-.016,STALK,0),out(.016,STALK,0)]]);
+    for(let i=0;i<n;i++){const a=(i/(n-1)*2-1)*spread,L1=(1.02+.12*Math.cos(a))*(.86+.28*q()),dx=Math.sin(a),dd=Math.cos(a),drop=hang*(.7+.7*q());
+      strip([[.04,.012],[.42,.066],[.62,.050],[.82,.022],[1,.006]].map(([t,w])=>{const r=t*L1,sag=drop*Math.pow(Math.max(0,t-.36)/.64,1.7)*L1,pull=1-.38*Math.pow(Math.max(0,t-.45)/.55,2)*hang,m=out(dx*r*pull,STALK+dd*r*pull,-.20*Math.abs(dx)*r);m[1]-=sag;const e=out(dd*w,-dx*w,0),o=out(0,0,0);return[[m[0]-e[0]+o[0],m[1]-e[1],m[2]-e[2]],[m[0]+e[0],m[1]+e[1],m[2]+e[2]]];}));}
+    const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setIndex(id);g.computeVertexNormals();return g;};
+  const TILT=[1.25,.85,.45,.08,-.30,-.68],fans=TILT.map((t,i)=>fanLeaf(t,2.05,18,.34+.13*i,30+i)),skirts=[-1.18,-1.36].map((t,i)=>fanLeaf(t,.95,9,.12,50+i));
   const bark=L.std(0x4d4338,.95);L.shade(bark,"palmbark",L.HOLD+`vec3 n=kmN;float y=hkPos.y;outgoingLight*=.72+.3*step(.5,fract(y*7.))*(1.-smoothstep(.01,.05,fwidth(y)))+.35*hsValue(vec2(y*3.,hkPos.x*9.+hkPos.z*7.));if(kmNight>.5)outgoingLight+=diffuseColor.rgb*.08;`);
-  const fan=(x,y,z,h,lean,turn,skirt)=>{const at=t=>V(x+Math.cos(turn)*lean*t*t,y+h*t,z+Math.sin(turn)*lean*t*t),c=new T.CatmullRomCurve3([0,.3,.65,1].map(at)),g=new T.TubeGeometry(c,18,.17,10,false),p=g.attributes.position;const m=new T.Mesh(g,bark);ground.add(m);const top=at(1);
-    const leafs=(mt,n,hi,lo,s)=>{for(let i=0;i<n;i++){const e=hi+(lo-hi)*(i+.5)/n+(r()-.5)*.35,q=s*(.85+.3*r());blade(mt,fanGeo,top,i*2.4+r()*.4,e,q*.92,q*1.15,(r()-.5)*1.1);}};
-    leafs(live,70,1.5,-.85,2.25);leafs(dead,skirt?46:34,-.85,-1.45,skirt?2.1:1.9);};
-  fan(-27.7,2.2,16.7,10.0,-1.3,.6,true);fan(-25.5,3.0,14.0,12.2,.5,2.1,false);fan(-23.2,3.0,15.3,13.2,.35,-.6,false);
+  const fan=(x,y,z,h,lean,turn,skirt)=>{const at=t=>V(x+Math.cos(turn)*lean*t*t,y+h*t,z+Math.sin(turn)*lean*t*t),c=new T.CatmullRomCurve3([0,.3,.65,1].map(at)),g=new T.TubeGeometry(c,18,.17,10,false);const m=new T.Mesh(g,bark);ground.add(m);const top=at(1);
+    const leaf=(mt,geo,py,a,s,lean1)=>{turn3.rotation.set((r()-.5)*lean1,a,(r()-.5)*lean1,"YXZ");turn3.updateMatrix();kit.emit(ground,mt,geo,top.x,py,top.z,s,s,s,turn3.quaternion.clone());};
+    for(let i=0;i<36;i++){const f=(i+.5)/36,j=Math.min(5,Math.floor(Math.pow(f,.85)*6));leaf(live,fans[j],top.y+.25-.35*f,i*2.4+r()*.5,1.02+.42*r()-(j===0?.18:0),.34);}
+    for(let i=0;i<skirt;i++){const f=i/skirt;leaf(dead,skirts[i%2],top.y-.05-1.25*f*(.6+.5*r()),i*2.4+r()*.6,.78+.40*r(),.20);}};
+  fan(-28.3,2.2,16.9,8.2,3.3,3.35,40);fan(-28.0,2.2,15.0,12.3,2.1,3.05,40);fan(-26.7,2.2,14.8,12.9,1.7,3.05,30);
   // ---- The planted bank round the raised ground: ground cover, shrubs, a few small trees; lower towards its foot.
-  L.bankLength.forEach((len,i)=>{for(let s=.6;s<len;s+=1.25){const t=Math.min(1,s/len);for(let j=0;j<2;j++){const o=.05+.34*j+.30*r(),[x,y,z]=L.bankAt(i,t,o);if(y<.8)continue;const big=(1-o)*(.8+r()),h=.7+1.5*big*r();
-      if(j===0&&r()<.30&&len>8&&y>2.5)k.broadleaf(x,y-.1,z,4.2+r()*2.6,{kind:["olive","airy","big"][s*3%3|0],spread:3.4+r()*1.6,seed:i*40+s*7|0});else lump(V(x,y+h*.30,z),.7+.6*r()+.3*big,h*.62,20,r()<.65?"big":"box",.62,[[.72,.85,.60],[.60,.74,.52],[.95,1.0,.55]][r()*3|0],.3);}
+  L.bankLength.forEach((len,i)=>{for(let s=.5;s<len;s+=1.0){const t=Math.min(1,s/len);for(let j=0;j<3;j++){const o=.04+.21*j+.17*r(),[x,y,z]=L.bankAt(i,t,o);if(y<.8)continue;const h=.55+.75*(1-o)*r();
+      if(j===0&&r()<.24&&len>9&&y>2.5&&z<4)k.broadleaf(x,y-.1,z,4.2+r()*2.6,{kind:["olive","airy","big"][s*3%3|0],spread:3.4+r()*1.6,seed:i*40+s*7|0});else lump(V(x,y+h*.12,z),.62+.45*r(),h*.62,15,r()<.5?"big":"box",.40,[[.62,.74,.54],[.55,.66,.48],[.80,.84,.50]][r()*3|0],.3);}
       const[x,y,z]=L.bankAt(i,t,.55+.35*r());if(y>.8)k.clump(x,y-.05,z,r()<.5?"grass":"fern",.45+r()*.35,{count:4,seed:900+i*50+s*3|0,tint:[.75,.88,.6]});}});
+  // The wedge of earth between the upper stairs and the terrace.
+  for(let i=0;i<9;i++){const u=r(),v=Math.sqrt(r()),z=.4+6.0*v,x=-34.3-5.2*u*v;lump(V(x,7.2-4.8*v+.12,z),.55+.3*r(),.45,15,i%2?"big":"box",.40,[.62,.74,.54],.3);}
   k.plant("site");
   // Two small trees in white lattice boxes on the plaza (May 2026).
   for(const[x,z,h]of[[-27.6,24.8,4.6],[-23.0,24.6,4.2]]){k.broadleaf(x,.55,z,h,{kind:"slim",spread:3.8,base:.4,seed:x|0});kit.box(ground,L.m.white,x,.30,z,1.5,.60,1.5);kit.box(ground,L.m.soil,x,.602,z,1.36,.01,1.36);}

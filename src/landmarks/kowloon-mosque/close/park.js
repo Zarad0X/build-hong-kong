@@ -75,7 +75,7 @@ window.kowloonMosquePark=L=>{
   {const B=L.BANK,WD=6.5,n2=(p,q)=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1;return[-(q[1]-p[1])/l,(q[0]-p[0])/l];},nor=i=>{const u=i?n2(B[i-1],B[i]):n2(B[0],B[1]),v=i<B.length-1?n2(B[i],B[i+1]):u,k=1/Math.max(.5,1+u[0]*v[0]+u[1]*v[1]);return[(u[0]+v[0])*k,(u[1]+v[1])*k];};
     const at2=L.bankAt=(i,t,o)=>{const a=B[i],b=B[i+1],na=nor(i),nb=nor(i+1),w=WD*o,h=a[2]+(b[2]-a[2])*t,x=a[0]+(b[0]-a[0])*t+(na[0]+(nb[0]-na[0])*t)*w,z=a[1]+(b[1]-a[1])*t+(na[1]+(nb[1]-na[1])*t)*w,f=1-o;
       return[x,Math.max(-.02,h*(f*f*(3-2*f))+.16*Math.sin(x*1.3+z*.9)*Math.sin(z*1.1)*o*f*4),z];};
-    const bank=std(0x4a3d2e,.98,0,{transparent:true,depthWrite:true});
+    const bank=L.bankMat=std(0x4a3d2e,.98,0,{transparent:true,depthWrite:true});
     shade(bank,"bank",`vec2 q=hkPos.xz;float g=hsValue(q*1.7)*.6+hsValue(q*6.)*.4;outgoingLight*=.55+.5*g;outgoingLight=mix(outgoingLight,outgoingLight*vec3(.62,1.05,.42),smoothstep(.34,.56,g)*.95);outgoingLight*=.85+.3*hsHash(floor(q*45.));diffuseColor.a=smoothstep(.02,.9,hkPos.y);`);
     L.bankLength=B.slice(1).map((b,i)=>Math.hypot(b[0]-B[i][0],b[1]-B[i][1]));
     for(let i=0;i<B.length-1;i++){const n=Math.max(1,Math.ceil(L.bankLength[i]/1.6)),m1=7;for(let j=0;j<n;j++)for(let k=0;k<m1;k++)quad(ground,bank,at2(i,j/n,k/m1),at2(i,j/n,(k+1)/m1),at2(i,(j+1)/n,(k+1)/m1),at2(i,(j+1)/n,k/m1));}}
@@ -94,12 +94,19 @@ window.kowloonMosquePark=L=>{
   {const n=14,a=[-25.6,19.8],b=[-21.2,16.3],r=Math.atan2(a[1]-b[1],b[0]-a[0]),w=1.5,nx=Math.sin(r),nz=Math.cos(r);for(let i=0;i<n;i++){const t=(i+.5)/n,h=(i+1)*2.2/n;box(ground,m.step,a[0]+(b[0]-a[0])*t,h/2,a[1]+(b[1]-a[1])*t,Math.hypot(b[0]-a[0],b[1]-a[1])/n+.01,h,w,r);}
     for(const s of[-1,1]){const p=(t,h)=>[a[0]+(b[0]-a[0])*t+nx*s*w/2,h+2.2*t,a[1]+(b[1]-a[1])*t+nz*s*w/2];beam(ground,m.iron,p(0,1.05),p(1,1.05),.05);beam(ground,m.iron,p(0,.18),p(1,.18),.04);for(let i=0;i<=22;i++)beam(ground,m.iron,p(i/22,.1),p(i/22,1.05),i%11?.018:.05);}}
   const teal=std(0x4d8583,.8);shade(teal,"teal",L.HOLD+`vec3 n=kmN;vec2 q=kmFace(hkPos,n);float fw=kmFine(q);if(abs(n.y)<.5){vec2 g=q/vec2(.10,.10),r=min(fract(g),1.-fract(g));outgoingLight*=(.72+.45*hsHash(floor(g)))*(1.-.35*(1.-smoothstep(.05,.10+fw*10.,min(r.x,r.y))));outgoingLight=mix(outgoingLight,vec3(.32,.27,.20)*lum0,.75*smoothstep(.48,.72,hsValue(q*vec2(1.1,3.))));}else outgoingLight=vec3(.30,.27,.22)*lum0*(.8+.3*hsValue(q*3.));if(kmNight>.5)outgoingLight+=diffuseColor.rgb*.10;`);
-  for(let i=0;i<13;i++){const h=(i+1)*2.4/13;box(ground,teal,-31.5,h/2,22.4-i*.33,5.0,h,.34);}
+  for(let i=0;i<13;i++){const h=(i+1)*2.4/13;box(ground,teal,-34.35,h/2,22.4-i*.33,10.7,h,.34);}
   box(ground,m.step,-31.5,1.2,15.3,5.0,2.4,5.8);for(let i=0;i<30;i++)box(ground,m.step,-31.6,1.2+i*.08,12.4-i*.42,4.6,2.4+i*.16,.43);
-  box(ground,m.brick,-34.1,1.35,15.3,.3,2.7,6.0);box(ground,m.brick,-34.1,1.37+.03,15.3,.36,.08,6.1);box(ground,m.brick,-34.1,.55,20.4,.3,1.1,4.4);
+  box(ground,m.brick,-39.85,1.55,14.9,.34,3.1,7.0);box(ground,m.brick,-39.85,3.13,14.9,.42,.08,7.1);for(let i=0;i<4;i++)box(ground,m.brick,-39.85,(2.9-i*.62)/2,18.95+i*1.1,.34,2.9-i*.62,1.1);
   // Side wall of the upper flight.
   for(const x of[-34.05,-29.15])for(let i=0;i<30;i+=5){const h=2.4+(i+5)*.16+.10;if(x<-30||i<12)box(ground,m.wall,x,h/2,12.4-(i+2)*.42,.26,h,2.12);}
-  for(const x of[-33.6,-31.4,-29.2]){beam(ground,m.steel,[x,1.05,22.7],[x,3.4,18.3],.05);beam(ground,m.steel,[x,.62,22.7],[x,2.97,18.3],.035);for(const t of[0,.5,1])box(ground,m.steel,x,.5+2.35*t,22.7-4.4*t,.05,1.1,.05);}
+  for(const x of[-39.4,-36.6,-33.9,-31.4,-29.2]){beam(ground,m.steel,[x,1.05,22.7],[x,3.4,18.3],.05);beam(ground,m.steel,[x,.62,22.7],[x,2.97,18.3],.035);for(const t of[0,.5,1])box(ground,m.steel,x,.5+2.35*t,22.7-4.4*t,.05,1.1,.05);}
+  // Terrace at the head of the steps, at the height of the gate (May 2026). Beyond it the ground falls away.
+  quad(ground,pave,[-39.9,2.4,18.2],[-34,2.4,18.2],[-34,2.4,6.6],[-39.9,2.4,6.6]);quad(ground,L.bankMat,[-39.9,2.4,6.6],[-34,2.4,6.6],[-34,7.2,.4],[-34.02,7.2,.4]);
+  // Glass balustrade of the forecourt next door: panes on a plinth of black granite, a short run without plinth towards the steps.
+  {const dark=std(0x23272a,.25,.1);shade(dark,"plinth",`vec3 n=kmN,ray=hsRay();vec2 q=kmFace(hkPos,n);float j=abs(fract(q.x/1.5)-.5)*1.5;outgoingLight*=.7+.35*hsHash(floor(q*90.));outgoingLight+=hsStreet(hkPos,reflect(ray,n))*(.05+.45*pow(1.-abs(dot(n,ray)),4.))*(1.-.8*kmNight);outgoingLight*=1.-.6*smoothstep(.742,.746,j);`);
+    const Z=25.0,x0=-43.6,x1=-36.8;box(ground,dark,(x0+x1)/2,.36,Z,x1-x0,.72,.34);
+    for(let x=x0;x<x1-.1;x+=1.7){box(ground,L.pane,x+.85,1.24,Z,1.64,.98,.02);}for(let x=x0;x<=x1+.01;x+=1.7)box(ground,m.steel,x,1.24,Z+.03,.045,1.06,.05);box(ground,m.steel,(x0+x1)/2,1.77,Z,x1-x0+.05,.045,.06);
+    for(const x of[-36.7,-35.1])box(ground,m.steel,x,.58,Z-.9,.05,1.16,.05);box(ground,L.pane,-35.9,.62,Z-.9,1.5,.94,.02);box(ground,m.steel,-35.9,1.16,Z-.9,1.65,.045,.06);}
   // White gate to the park at the head of the steps.
-  for(const x of[-33.8,-31.6,-29.4])box(ground,m.white,x,3.5,13.6,.14,2.2,.14);for(const[a,b]of[[-33.7,-31.7],[-31.5,-29.5]]){for(let i=0;i<=10;i++)box(ground,m.white,a+(b-a)*i/10,3.45,13.6,.03,1.9,.03);for(const y of[2.55,3.4,4.35])box(ground,m.white,(a+b)/2,y,13.6,b-a,.05,.05);}
+  for(const x of[-39.5,-37.6,-35.7,-33.8,-31.6,-29.4])box(ground,m.white,x,3.5,13.6,.14,2.2,.14);for(const[a,b]of[[-39.4,-37.7],[-37.5,-35.8],[-35.6,-33.9],[-33.7,-31.7],[-31.5,-29.5]]){for(let i=0;i<=10;i++)box(ground,m.white,a+(b-a)*i/10,3.45,13.6,.03,1.9,.03);for(const y of[2.55,3.4,4.35])box(ground,m.white,(a+b)/2,y,13.6,b-a,.05,.05);}
 };

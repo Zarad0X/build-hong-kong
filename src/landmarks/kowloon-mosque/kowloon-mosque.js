@@ -9,7 +9,7 @@ window.buildKowloonMosque=detail=>{
   const Y={floor:2.2,soffit:6.75,sill:8.48,lip:14.03,ledge:14.28,terrace:14.45,gap:15.50,pSill:14.86};
   // Outer edge of the raised ground, from the north-east corner round the back to the south steps: x, z, height. From here
   // the ground falls away as a planted bank to the level of the map.
-  const BANK=[[31.5,19.6,.6],[31.5,13,2.9],[31.5,7.2,5.1],[31.5,1.6,7.2],[31.5,-24.6,7.2],[-34,-24.6,7.2],[-34,.4,7.2],[-34,12.2,2.6],[-34,18.2,2.4],[-34,22.6,.15]];
+  const BANK=[[31.5,19.6,.6],[31.5,13,2.9],[31.5,7.2,5.1],[31.5,1.6,7.2],[31.5,-24.6,7.2],[-34,-24.6,7.2],[-34,.4,7.2],[-39.9,6.6,2.4],[-39.9,18.2,2.4],[-39.9,22.6,.1]];
   let night=null;
   if(far)distant();
   else{
@@ -53,11 +53,11 @@ window.buildKowloonMosque=detail=>{
       for(const[y,h,w]of[[14.9,1.3,2.9],[15.75,.5,1.9],[16.25,.6,1.35],[16.85,.7,1.05]]){box(roof,stone,a-x*w/2,y,z*16.87,w,h,.2);box(roof,stone,x*16.87,y,b-z*w/2,.2,h,w);}}
     // South blocks, north wall and steps, forecourt.
     box(body,grey,-23.7,7.3,9.15,6.2,14.6,4.1);box(body,dark,-23.7,12.65,9.15,6.24,2.4,3.5);box(body,dark,-23.7,12.65,9.15,5.6,2.4,4.14);box(body,grey,-24.4,5.8,1.1,8,11.6,7.4);box(body,dark,-24.4,9.6,1.1,7.4,2.5,7.44);box(body,dark,-24.4,9.6,1.1,8.04,2.5,6.8);box(body,grey,-18.4,6.6,13.3,2.4,3.7,7.2);
-    slab(ground,pave,[[-29,-17.2],[31,-17.2],[31,29.3],[-29,29.3]],-.15,.15);slab(ground,road,[[-29,29.3],[31,29.3],[31,37.4],[-29,37.4]],-.18,.14);
+    slab(ground,pave,[[-40,18],[-28,18],[-28,29.3],[-40,29.3]],-.15,.15);slab(ground,pave,[[-29,-17.2],[31,-17.2],[31,29.3],[-29,29.3]],-.15,.15);slab(ground,road,[[-29,29.3],[31,29.3],[31,37.4],[-29,37.4]],-.18,.14);
     box(base,step,0,.75,20.4,13.6,1.5,4.2);box(ground,leaf,0,1.55,20.2,2.8,1.4,3.6);for(const[x,w]of[[-13.4,9.2],[13,9]])box(ground,leaf,x,.75,20.6,w,1.5,4.4);
     box(ground,steel,-12.5,1.3,23.3,14.2,1.6,.08);box(ground,steel,12.6,1.3,23.3,12.4,1.6,.08);box(ground,steel,.4,1.2,23.3,10.8,2.2,.06);
     for(const[x,l]of[[-25,8],[-8,10.9],[9.6,5.5],[24,13]])box(ground,green,x,2.72,27.6,l,.14,1.7);
-    for(let i=0;i<9;i++)box(ground,step,26,.4*(i+1),17.6-i*1.85,8,.8*(i+1),1.86);box(ground,lawn,-24.4,1,16.4,7.6,2,5.8);box(ground,step,-31.4,1.2,15.4,5,2.4,6);for(let i=0;i<6;i++)box(ground,step,-31.4,1.2+i*.4,11.4-i*2,4.8,2.4+i*.8,2.02);box(ground,brick,-24.4,.9,19.4,7.7,1.8,.2);
+    for(let i=0;i<9;i++)box(ground,step,26,.4*(i+1),17.6-i*1.85,8,.8*(i+1),1.86);box(ground,lawn,-24.4,1,16.4,7.6,2,5.8);box(ground,step,-34.2,1.2,12.4,10.8,2.4,12);for(let i=0;i<6;i++)box(ground,step,-31.4,1.2+i*.4,11.4-i*2,4.8,2.4+i*.8,2.02);box(ground,brick,-24.4,.9,19.4,7.7,1.8,.2);
     box(ground,grey,18.6,3.5,-1.5,1.0,7,32);box(ground,step,25.4,3.6,-9,12.2,7.2,16.6);slab(ground,lawn,[[-34,-24.6],[31.5,-24.6],[31.5,-17.2],[-34,-17.2]],0,7.2);slab(ground,lawn,[[-34,-17.2],[-28.4,-17.2],[-28.4,.4],[-34,.4]],0,7.2);
     {const out=(i,w)=>{const a=BANK[Math.max(0,i-1)],b=BANK[i],c=BANK[Math.min(BANK.length-1,i+1)],n=(p,q)=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1;return[-(q[1]-p[1])/l,(q[0]-p[0])/l];},u=i?n(a,b):n(b,c),v=i<BANK.length-1?n(b,c):u,k=w/Math.max(.5,1+u[0]*v[0]+u[1]*v[1]);return[b[0]+(u[0]+v[0])*k,0,b[1]+(u[1]+v[1])*k];},p=[];
       for(let i=1;i<BANK.length;i++){const a=[BANK[i-1][0],BANK[i-1][2],BANK[i-1][1]],b=[BANK[i][0],BANK[i][2],BANK[i][1]],c=out(i,6.5),d=out(i-1,6.5);p.push(...a,...c,...b,...a,...d,...c);}

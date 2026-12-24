@@ -2,7 +2,7 @@
 // Shelters and stops: OpenStreetMap; look of them: photographs of 2022, 2023 and 2026. The pictures in the boxes are made up of shapes, without words or marks.
 window.kowloonMosqueStreet=L=>{
   const {kit,m,pi,quad,shade,std}=L,{T,hk,box,tube,beam,emit,ground}=kit,KERB=29.4,G=0;
-  const EDGE=`float kmEdge(vec3 p){return smoothstep(-34.,-30.,p.x)*(1.-smoothstep(28.,32.,p.x))*(1.-smoothstep(${L.atlas?"34.6,38.6":"51.,58."},p.z));}`;
+  const EDGE=`float kmEdge(vec3 p){return smoothstep(${L.atlas?"p.z<29.41?-46.:-34.":"-46."},${L.atlas?"p.z<29.41?-40.:-30.":"-40."},p.x)*(1.-smoothstep(28.,32.,p.x))*(1.-smoothstep(${L.atlas?"34.6,38.6":"51.,58."},p.z));}`;
   const fade=(x,key,body,extra="")=>{x.transparent=true;x.depthWrite=false;x.userData.quiet="studio_only_road_extension";shade(x,key,body+"diffuseColor.a=kmEdge(hkPos);",EDGE+extra);return x;};
   // ---- Footway: grey concrete blocks, older poured panels in front of the gate, a yellow tactile line at the stops.
   const walk=fade(std(0x8b8a86,.95),"walk",`
@@ -17,8 +17,8 @@ window.kowloonMosqueStreet=L=>{
     c*=mix(.72,1.,smoothstep(23.4,24.2,q.y));
     float light=dot(outgoingLight,vec3(.333))/max(dot(diffuseColor.rgb,vec3(.333)),.01);outgoingLight=c*light*.80;if(kmNight>.5)outgoingLight+=c*kmLamps(hkPos,vec3(0.,1.,0.))*.9;`);
   const kerb=fade(std(0x8f8c85,.9),"kerb",`vec3 n=kmN;vec2 q=hkPos.xz;float fw=kmFine(q);float j=abs(fract(q.x/.92)-.5)*.92;outgoingLight*=.72+.2*hsHash(vec2(floor(q.x/.92),2.))+.14*(hsValue(q*24.)-.5);outgoingLight*=1.-.5*smoothstep(.45,.457,j)*min(1.,.012/fw);outgoingLight*=mix(.68,1.,smoothstep(-.13,.0,hkPos.y));if(kmNight>.5)outgoingLight+=diffuseColor.rgb*.10;`);
-  quad(ground,walk,[-34,G,KERB-.28],[32,G,KERB-.28],[32,G,19.0],[-34,G,19.0]);quad(ground,walk,[-34,G,19.0],[-19.6,G,19.0],[-19.6,G,12.4],[-34,G,12.4]);
-  quad(ground,kerb,[-34,G,KERB],[32,G,KERB],[32,G,KERB-.28],[-34,G,KERB-.28]);quad(ground,kerb,[-34,G-.16,KERB],[32,G-.16,KERB],[32,G,KERB],[-34,G,KERB]);
+  quad(ground,walk,[-46,G,KERB-.28],[32,G,KERB-.28],[32,G,19.0],[-46,G,19.0]);quad(ground,walk,[-46,G,19.0],[-34,G,19.0],[-34,G,16.5],[-46,G,16.5]);quad(ground,walk,[-34,G,19.0],[-19.6,G,19.0],[-19.6,G,12.4],[-34,G,12.4]);
+  quad(ground,kerb,[-46,G,KERB],[32,G,KERB],[32,G,KERB-.28],[-46,G,KERB-.28]);quad(ground,kerb,[-46,G-.16,KERB],[32,G-.16,KERB],[32,G,KERB],[-46,G,KERB]);
 
   // ---- Concrete carriageway in bays, words of the bus stops painted for drivers coming from the south.
   const words=hk.canvas(256,1024,(c,W,Q)=>{c.clearRect(0,0,W,Q);c.fillStyle="#fff";c.textAlign="center";c.textBaseline="middle";
@@ -41,7 +41,7 @@ window.kowloonMosqueStreet=L=>{
     c=mix(c,vec3(.46,.29,.04)*(.8+.3*n2),KM_BAR(q.y-29.85,.05)*mix(.4,.95,worn));c=mix(c,vec3(.46,.46,.43)*(.85+.25*n2),w*mix(.35,.92,worn));
     float light=dot(outgoingLight,vec3(.333))/max(dot(diffuseColor.rgb,vec3(.333)),.01);outgoingLight=c*light*.92;if(kmNight>.5)outgoingLight+=c*vec3(.75,.62,.45)*.45;`,"");
   {const old=road.onBeforeCompile,key=road.customProgramCacheKey?.();road.onBeforeCompile=(s,r)=>{old(s,r);s.uniforms.kmWords={value:words};s.fragmentShader="uniform sampler2D kmWords;\n"+s.fragmentShader;};if(key)road.customProgramCacheKey=()=>key+"-words";}
-  quad(ground,road,[-34,-.15,L.atlas?39:59],[32,-.15,L.atlas?39:59],[32,-.15,KERB],[-34,-.15,KERB]);
+  const RX=L.atlas?-34:-46;quad(ground,road,[RX,-.15,L.atlas?39:59],[32,-.15,L.atlas?39:59],[32,-.15,KERB],[RX,-.15,KERB]);
 
   // ---- Shelters: pale green roof in shallow bays with rounded lips, light underneath, on a line of posts.
   const green=std(0x48695a,.5,.1);shade(green,"green",L.HOLD+`outgoingLight*=.82+.26*hsValue(vec2(hkPos.x*1.3,hkPos.y*5.+hkPos.z));if(kmNight>.5)outgoingLight+=diffuseColor.rgb*.12;`);
@@ -58,6 +58,7 @@ window.kowloonMosqueStreet=L=>{
     (c,W,Q,q)=>{sky(c,W,Q,"#2a2f66","#d06a86");let x=0;while(x<W){const w=W*(.06+q()*.10),h=Q*(.18+q()*.42);c.fillStyle="#191b38";c.fillRect(x,Q-h,w,h);for(let y=Q-h+8;y<Q-6;y+=12)for(let u=x+5;u<x+w-5;u+=9)if(q()>.45){c.fillStyle="#f3cf78";c.fillRect(u,y,4,6);}x+=w+2;}}];
   const pictures=art.map((f,i)=>L.sheet(320,360,(c,W,Q)=>f(c,W,Q,hk.rng(60+i)),{rough:.3,glow:.10,after:.85}));let shown=0;
   const pane=std(0x6f8784,.2,.0,{transparent:true,depthWrite:false});shade(pane,"pane",`vec3 n=kmN,ray=hsRay();float f=.05+.6*pow(1.-abs(dot(n,ray)),4.);outgoingLight=hsStreet(hkPos,reflect(ray,n))*f*(1.-.8*kmNight)+vec3(.02);diffuseColor.a=clamp(f+.10,0.,.9);outgoingLight/=diffuseColor.a;`);
+  L.pane=pane;
   const shelter=(x0,x1,plan)=>{
     const n=plan.length,w=(x1-x0)/n,zb=26.95,z1=28.55,LIP=[[zb-.32,2.62],[zb-.30,2.72],[zb-.18,2.79],[z1-.22,2.93],[z1-.05,2.91],[z1+.03,2.84],[z1+.03,2.74]];
     for(let i=0;i<=n;i++){const x=x0+.06+(x1-x0-.12)*i/n;box(ground,postgrey,x,1.32,zb,.11,2.64,.14);box(ground,red,x,2.54,zb,.13,.05,.16);beam(ground,postgrey,[x,2.58,zb],[x,2.72,z1-.1],.07,.09);}

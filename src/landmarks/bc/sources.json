@@ -1,0 +1,32 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "戲院官方資料",
+   "url": "https://www.cinema.com.hk/en/cinema/8",
+   "kind": "page"
+  },
+  {
+   "label": "原改建圖及照片",
+   "url": "https://www.edgedesign.com.hk/1995-broadway-cinematheque-1",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "廣場立面照片",
+   "url": "https://www.discoverhongkong.com/eng/neighbourhoods/west-kowloon/walking-tour-through-west-kowloon-artistic-neighbourhoods.html",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "入口與大堂實景",
+   "url": "https://commons.wikimedia.org/wiki/Category:Broadway_Cinematheque",
+   "kind": "page"
+  },
+  {
+   "label": "建築輪廓",
+   "url": "https://www.openstreetmap.org/way/160323956",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": []
+}

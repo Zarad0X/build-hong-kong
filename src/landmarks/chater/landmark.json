@@ -1,0 +1,101 @@
+{
+  "id": "chater",
+  "name": "遮打大廈",
+  "short": "遮打",
+  "english": "Chater House",
+  "district": "中環",
+  "year": 2002,
+  "builder": "buildChater",
+  "order": 540,
+  "coordinates": [
+    114.15842546,
+    22.2822032
+  ],
+  "heading": 15.7,
+  "height": 137,
+  "breadth": 81,
+  "thumbnailVersion": 1,
+  "color": "#6e98b0",
+  "shape": "銀藍幕牆轉過圓角，屋頂的玻璃屏與深色百葉錯開。沿遮打道的石質店面，連廊伸向歷山和環球大廈。",
+  "credit": "干諾道中 8 號 · KPF",
+  "sources": [
+    [
+      "北面玻璃冠頂",
+      "https://commons.wikimedia.org/wiki/File:Chater_House_2008.jpg"
+    ],
+    [
+      "轉角與連廊",
+      "https://commons.wikimedia.org/wiki/File:HK_Chater_House.jpg"
+    ],
+    [
+      "玻璃折面",
+      "https://commons.wikimedia.org/wiki/File:Chater_House.jpg"
+    ],
+    [
+      "沿街櫥窗",
+      "https://commons.wikimedia.org/wiki/File:HK_Central_Pedder_Street_Chater_House_Sotheby%27s_Auction_outdoor_ads_March_2026_N13P_01.jpg"
+    ],
+    [
+      "大堂",
+      "https://commons.wikimedia.org/wiki/File:HK_CH_%E4%B8%AD%E7%92%B0_Central_Chater_House_mall_signs_n_footbridge_April_2022_Px3_01.jpg"
+    ],
+    [
+      "設計說明",
+      "https://www.kpf.com/project/chater-house"
+    ],
+    [
+      "高度",
+      "https://www.skyscrapercenter.com/building/chater-house/21291"
+    ],
+    [
+      "地塊",
+      "https://www.openstreetmap.org/way/42293731"
+    ],
+    [
+      "樓身輪廓",
+      "https://www.openstreetmap.org/way/107302756"
+    ],
+    [
+      "步行網絡",
+      "https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf#page=118"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "全景"
+    ],
+    [
+      "detail",
+      "弧形幕牆"
+    ],
+    [
+      "entrance",
+      "干諾道入口"
+    ],
+    [
+      "street",
+      "遮打道店面"
+    ],
+    [
+      "roof",
+      "玻璃屏風"
+    ],
+    [
+      "reverse",
+      "東側店面"
+    ]
+  ],
+  "scenery": [
+    "chater_ground"
+  ],
+  "shadows": true,
+  "closeUp": [
+    53,
+    30,
+    78
+  ],
+  "azimuth": -2.51,
+  "focusZoom": 17.68,
+  "pinBearing": 249
+}

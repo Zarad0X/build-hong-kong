@@ -42,6 +42,7 @@
 | 民耀街行人天橋告示（2026） | https://commons.wikimedia.org/wiki/File:HK_中環_Central_民耀街_Man_Yiu_Street_恒基地產_Henderson_Land_Development_Central_Yards_建築地盤_construction_site_行人天橋_footbridge_March_2026_N13P_02.jpg | 告示：原有行人天橋 2026 年 2 月 19 日起封閉並拆卸，改行臨時通道 | 公開照片，2026-03-06 |
 
 還缺甚麼：沒有平面圖或剖面圖，柱距與層高由照片機位反算。七號碼頭下層只有售票亭一帶有 2026 年照片，再往內、上層候船室、餐廳和博物館內部按外面看得見的部分建模，隔牆位置是推定。八號碼頭西面最近的清晰照片是 2014 年，東面是 2023 年，兩面年代不同；天窗西坡沒有照片，照玻璃做。登船斜橋只有 2007 年照片。地面層沒有近年日間的正面照片，按 2023 年夜景和 2015 年圍板照片定為通透柱廊。早前模型在八號碼頭前院放了一座船錨，找不到照片證明它在那裏，已移除。
+| 大堂街市（2022） | https://commons.wikimedia.org/wiki/File:HK_Central_Star_Ferry_Pier_fresh_vegetable_market_October_2022_Px3_01.jpg | 大堂藍牌「天星小輪往尖沙咀 (上層) Star Ferry to Tsim Sha Tsui (Upper Deck)」；日間樑端射燈沒有亮 | 公開照片，2022-10-19 |
 
 ## 事實清單
 
@@ -156,7 +157,7 @@
 | 夜景燈光 | 室內 | [2007-11](https://commons.wikimedia.org/wiki/File:Central_Star_Ferry_Pier_Night.jpg) | 2007 年夜：外牆由簷口射燈由上而下照亮，近簷最光；拱窗和小窗透出室內燈光；走廊店舖有紅、黃、白的光；白圓頂和四面鐘面最亮 | 泛光、窗和店舖都亮了，紅字也讀得到；但鐘面白成一片，只剩兩支針，沒有數字和刻度；圓頂也沒有明暗；牆面由上至下一樣亮 | 輕微 | 鐘面自發光減弱，保留數字；圓頂和牆腳的亮度減低 | 1 | 未處理 |
 | 連接大樓上層走廊的店舖 | 街上看 | [2026-03-06](https://commons.wikimedia.org/wiki/File:HK_Central_Star_Ferry_Pier_mall_March_2026_N13P_03.jpg) | 2026-03：一間接一間的店，深綠門框，有「STAR」黃色燈泡大字、橢圓掛牌（Laurence Lai、自然派、SUBWAY）、海報、餐牌、門簾和貨箱；店與店之間是啡色木條柱 | 有了 STAR、Laurence Lai、自然派、SUBWAY 的招牌、木條柱和綠框，但每間玻璃後都是同一種滿架彩色長條，整條走廊像書店，夜景和街上也看得見。照片裏 STAR 是餐廳：深色室內、吊燈、枱椅，玻璃上貼食物海報，門口有餐牌架和紙箱 | 一般 | STAR 換成深色餐廳室內（吊燈、枱椅）加食物海報；其餘各店用不同的室內貼圖，不要共用書架；門口加一塊餐牌架 | 1→3 | 複核者確認已修正 |
 | 連接大樓上層走廊的天花和外排柱 | 街上看 | [2026-03-06](https://commons.wikimedia.org/wiki/File:HK_Central_Star_Ferry_Pier_mall_March_2026_N13P_04.jpg) | 2026-03：斜天花是米啡色坑板，配一道道米黃斜樑，縫裏透光；外排每兩條柱之間有一道深色穿孔鋼樑，兩端星形；白色柱帽是圓鼓形 | 坑板天花、鐘形燈和穿孔鋼樑都有了；柱帽仍是兩塊疊起的扁圓片，照片是圓鼓形收邊 | 輕微 | 柱帽改用碼頭柱同一款圓鼓線腳 | 1 | 未處理 |
-| 模型上五句讀不到出處的字 | 街上看 | [2014-09-29](https://commons.wikimedia.org/wiki/File:Central_Pier_7_Level_2_Entrance_2014.jpg) | 照片裏只讀到「往尖沙咀（上層入口）」和「往公眾觀景層及餐廳」一組藍牌，讀不到「天星小輪往尖沙咀（上層／下層）」和「EXIT 出口」 | （上層）（下層）中英文四句仍沒有登記照片；但 Commons 照片讀得到：2022-10-19 的大堂街市照片有整句（上層），2022-12-25 的入口照片有整句（下層）。字本身有依據，只差登記 | 輕微 | 登記 2022-12-25 和 2026-03-06 兩張 Commons 照片，字就有出處 | 1 | 未處理 |
+| 模型上五句讀不到出處的字 | 街上看 | [2014-09-29](https://commons.wikimedia.org/wiki/File:Central_Pier_7_Level_2_Entrance_2014.jpg) | 照片裏只讀到「往尖沙咀（上層入口）」和「往公眾觀景層及餐廳」一組藍牌，讀不到「天星小輪往尖沙咀（上層／下層）」和「EXIT 出口」 | （上層）（下層）中英文四句仍沒有登記照片；但 Commons 照片讀得到：2022-10-19 的大堂街市照片有整句（上層），2022-12-25 的入口照片有整句（下層）。字本身有依據，只差登記 | 輕微 | 登記 2022-12-25 和 2026-03-06 兩張 Commons 照片，字就有出處 | 1 | 建模者稱已處理 |
 | 八號碼頭山牆的館名 | 街上看 | [2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Maritime_Museum_14-01-2023.jpg) | 2023 年東面：牆是啡灰色粗面，四邊凹入；上面一個淺灰白的大圓盤；中文和「HONG KONG」下面是小寫粗襯線體「maritime museum」，立體黑字，差不多佔滿牆寬 | 牆是平的淺灰，圓盤比牆更深色、也較小；英文是大寫細長無襯線體「MARITIME MUSEUM」，字小，左右留白多 | 一般 | 英文改為小寫粗襯線體並放大到佔滿牆寬；圓盤改淺色並放大，貼近山牆尖；牆面換成啡灰粗面貼圖，加一圈凹線 | 1→2 | 複核者確認已修正 |
 | 八號碼頭東北角的玻璃盒 | 體量與比例 | [2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Maritime_Museum_14-01-2023.jpg) | 2023 年：玻璃盒只做在北面，東北角的白色圓柱由一樓直通簷口，完整露在盒外；盒底是一條藍色玻璃帶，下面沒有厚樓板 | 玻璃盒包過轉角，佔去東面最北一整個開間，遮住角柱上半截；盒底是一塊約半米厚的白色樓板 | 一般 | 把盒縮回北面，東面最北一間恢復成與其他開間一樣的藍白玻璃和通高角柱；盒底收成藍色玻璃帶 | 1→2 | 複核者確認已修正 |
 | 七號碼頭北面和外廊的樓板 | 體量與比例 | [2013-08-07](https://commons.wikimedia.org/wiki/File:Pier_7_-_Hong_Kong_-_Sarah_Stierch.jpg) | 2013 年：柱由一樓直通簷口，中間樓板薄而退後，整面是深色的開口配白柱，白色只有幾道細線 | 樓板略為後退，但北面三層仍是一條條白邊，室內是中灰色；同角度遠看，七號碼頭整座比照片淺很多，照片裏是深色室內前面一排白柱，頂層樓板只是一條暗線 | 一般 | 七號碼頭北面兩個開間的天花、內牆調到深灰，頂層樓板邊改暗灰並再退後；柱保持白色 | 1→3 | 複核者確認已修正 |
@@ -212,8 +213,8 @@
 | (下層入口) | 照片讀得到 | [2013-05-08](https://commons.wikimedia.org/wiki/File:HK_Central_Man_Yiu_Street_Star_Ferry_Pier_no_7_May-2013.JPG) |
 | To Tsim Sha Tsui | 照片讀得到 | [2026-03-06](https://commons.wikimedia.org/wiki/File:HK_Central_Star_Ferry_Pier_mall_March_2026_N13P_03.jpg) |
 | (Lower Deck Entrance) | 照片讀得到 | [2013-05-08](https://commons.wikimedia.org/wiki/File:HK_Central_Man_Yiu_Street_Star_Ferry_Pier_no_7_May-2013.JPG) |
-| 天星小輪往尖沙咀 (下層) | 沒有依據 | match.json 的照片都拍不到這塊牌。工作資料夾另有一張 2022-12-25 的 Commons 照片「Central Ferry Pier (Star Ferry) 25-12-2022.jpg」讀得到同一句，把它登記進 refs 就可以改為讀得到 |
-| Star Ferry to Tsim Sha Tsui (Lower Deck) | 沒有依據 | match.json 的照片都拍不到這塊牌。工作資料夾另有一張 2022-12-25 的 Commons 照片「Central Ferry Pier (Star Ferry) 25-12-2022.jpg」讀得到同一句，把它登記進 refs 就可以改為讀得到 |
+| 天星小輪往尖沙咀 (下層) | 另有來源 | https://commons.wikimedia.org/wiki/File:Central_Ferry_Pier_(Star_Ferry)_25-12-2022.jpg 下層入口藍牌整句讀得到（2022-12-25） |
+| Star Ferry to Tsim Sha Tsui (Lower Deck) | 另有來源 | https://commons.wikimedia.org/wiki/File:Central_Ferry_Pier_(Star_Ferry)_25-12-2022.jpg 下層入口藍牌整句讀得到（2022-12-25） |
 | 公眾觀景層 | 照片讀得到 | [2016](https://commons.wikimedia.org/wiki/File:Hong_Kong_Maritime_Museum_@_Central_Ferry_Pier_No_8_01.jpg) |
 | Public Viewing Deck | 照片讀得到 | [2016](https://commons.wikimedia.org/wiki/File:Hong_Kong_Maritime_Museum_@_Central_Ferry_Pier_No_8_01.jpg) |
 | 博物館辦事處 | 照片讀得到 | [2016](https://commons.wikimedia.org/wiki/File:Hong_Kong_Maritime_Museum_@_Central_Ferry_Pier_No_8_01.jpg) |
@@ -222,8 +223,8 @@
 | Public Viewing Deck & Restaurant | 照片讀得到 | [2014-09-29](https://commons.wikimedia.org/wiki/File:Central_Pier_7_Level_2_Entrance_2014.jpg) |
 | 往尖沙咀 (上層入口) | 照片讀得到 | [2014-09-29](https://commons.wikimedia.org/wiki/File:Central_Pier_7_Level_2_Entrance_2014.jpg) |
 | To Tsim Sha Tsui (Upper Deck Entrance) | 照片讀得到 | [2014-09-29](https://commons.wikimedia.org/wiki/File:Central_Pier_7_Level_2_Entrance_2014.jpg) |
-| 天星小輪往尖沙咀 (上層) | 沒有依據 | match.json 的照片都拍不到這塊牌。工作資料夾另有一張 2026-03-06 的 Commons 照片「HK Central Star Ferry Pier mall sign Public Viewing Deck and restaurant March 2026 N13P.jpg」讀得到大部分（左端被柱擋住），登記進 refs 就可以改為讀得到 |
-| Star Ferry to Tsim Sha Tsui (Upper Deck) | 沒有依據 | match.json 的照片都拍不到這塊牌。工作資料夾另有一張 2026-03-06 的 Commons 照片「HK Central Star Ferry Pier mall sign Public Viewing Deck and restaurant March 2026 N13P.jpg」讀得到大部分（左端被柱擋住），登記進 refs 就可以改為讀得到 |
+| 天星小輪往尖沙咀 (上層) | 另有來源 | https://commons.wikimedia.org/wiki/File:HK_Central_Star_Ferry_Pier_fresh_vegetable_market_October_2022_Px3_01.jpg 大堂藍牌整句讀得到（2022-10-19） |
+| Star Ferry to Tsim Sha Tsui (Upper Deck) | 另有來源 | https://commons.wikimedia.org/wiki/File:HK_Central_Star_Ferry_Pier_fresh_vegetable_market_October_2022_Px3_01.jpg 大堂藍牌整句讀得到（2022-10-19） |
 | HONG KONG | 照片讀得到 | [2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Maritime_Museum_14-01-2023.jpg) |
 | maritime museum | 照片讀得到 | [2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Maritime_Museum_14-01-2023.jpg) |
 | 香港海事博物館 | 照片讀得到 | [2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Maritime_Museum_14-01-2023.jpg) |

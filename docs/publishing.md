@@ -9,6 +9,12 @@
 3. 檢查個人網站的差異，僅提交和推送上述兩處的相關變更。同步指令只寫本機檔案。
 4. 個人站的 Astro 部署成功後，從本倉庫執行 `npm run pages:check`，重新打包並逐檔比對正式網址，核對專案介紹的地圖連結與可選地標數量。再從正式地圖打開本次改動的地標，測試相關操作。
 
+## 合併地標 PR 之後
+
+來源索引和製作說明分散在各地標資料夾（`sources.json`、`sources.md`、`about.md`），PR 不改共用的 `research/sources.json`、`research/SOURCES.md` 和 `docs/landmark-notes.md`，所以多個地標 PR 互不衝突。合併一批後在 `main` 執行 `npm run index`，提交這三份檔案的變化。`pages:sync` 開頭會用 `npm run index -- --check` 確認它們已更新。
+
+仍按舊方式把段落直接加進共用索引的分支：合併時兩邊的段落都保留，然後執行 `npm run index -- --split`，它把沒有對應檔案的段落和條目拆到該地標資料夾（不覆蓋已存在的檔案；認不出歸屬的標題會列出來，標題末尾加 `` `<id>` `` 即可），再執行 `npm run index`。
+
 ## 其他靜態部署
 
 `src/` 的登記資料分散在各地標資料夾，頁面要的 `registry.js` 由 `npm start` 或 `npm run build` 生成，所以 `src/` 不能直接交給靜態伺服器。部署用 `npm run build` 的輸出 `site/`：以 Git 倉庫接入 Cloudflare Pages 時，建置指令填 `npm ci && npm run build`，輸出目錄選 `site`。底圖仍由 OpenFreeMap 提供。

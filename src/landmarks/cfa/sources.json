@@ -1,0 +1,69 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "文物影響評估 第 2.7 節",
+   "url": "https://www.legco.gov.hk/yr11-12/chinese/panels/ajls/papers/aj0710cb4-47-1-ec.pdf#page=29",
+   "kind": "pdf"
+  },
+  {
+   "label": "古物古蹟辦事處",
+   "url": "https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_26/index.html",
+   "kind": "page"
+  },
+  {
+   "label": "正義女神尺寸",
+   "url": "https://app7.legco.gov.hk/rpdb/en/uploads/2002-2003/IN/IN26_02-03_20030520_en.pdf#page=4",
+   "kind": "pdf"
+  },
+  {
+   "label": "現址及入口",
+   "url": "https://www.hkcfa.hk/en/faqs/cfa_bldg/index.html",
+   "kind": "page"
+  },
+  {
+   "label": "西面與屋頂",
+   "url": "https://commons.wikimedia.org/wiki/File:Court_of_Final_Appeal_Building.jpg",
+   "kind": "page"
+  },
+  {
+   "label": "柱廊",
+   "url": "https://commons.wikimedia.org/wiki/File:Legislative_Council_building.JPG",
+   "kind": "page"
+  },
+  {
+   "label": "輪廓",
+   "url": "https://www.openstreetmap.org/way/42293414",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": [
+  "https://www.openstreetmap.org/way/737551135",
+  "https://www.openstreetmap.org/way/88695241",
+  "https://www.openstreetmap.org/way/308827004",
+  "https://www.openstreetmap.org/way/295407515",
+  "https://www.openstreetmap.org/way/295407517",
+  "https://www.openstreetmap.org/way/295407519",
+  "https://www.openstreetmap.org/way/295407520",
+  "https://www.openstreetmap.org/way/1242565441",
+  "https://fpf.ccidahk.gov.hk/en/location/detail.php?id=1369",
+  "https://www.amo.gov.hk/en/heritage-trails/cw-trails/central/section-a/central-a2/index.html",
+  "https://en.wikipedia.org/wiki/Statue_of_Sir_Thomas_Jackson%2C_1st_Baronet",
+  "https://www.openstreetmap.org/node/9705188417",
+  "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-statue-square.html",
+  "https://www.openstreetmap.org/way/737551130",
+  "https://www.openstreetmap.org/way/248797821",
+  "https://www.openstreetmap.org/way/1223098397",
+  "https://www.openstreetmap.org/way/1242565444",
+  "https://www.openstreetmap.org/way/1242565445",
+  "https://www.openstreetmap.org/way/1242565448",
+  "https://www.openstreetmap.org/way/1242565450",
+  "https://www.openstreetmap.org/way/1242565456",
+  "https://www.openstreetmap.org/way/242113710",
+  "https://www.openstreetmap.org/way/308827003",
+  "https://www.openstreetmap.org/way/242113713",
+  "https://www.openstreetmap.org/way/242113714",
+  "https://www.openstreetmap.org/way/308826965"
+ ]
+}

@@ -242,7 +242,7 @@ window.buildYmtTheatre=detail=>{
   }
 
   const L={kit,detail,far,m,D,B,P,pierced,edge};
-  const parts=far?[]:[window.ymtMaterials(L),window.ymtFront(L),window.ymtHall(L),window.ymtPhase2(L),window.ymtRedHouse(L),window.ymtStreet?.(L)];
+  const parts=far?[]:[window.ymtMaterials(L),window.ymtFront(L),window.ymtHall(L),window.ymtPhase2(L),window.ymtRedHouse(L),window.ymtStreet(L)];
   if(!far){hk.contact(ground,C,.02,1,20.4,46.6,.3);hk.contact(ground,R.C,.02,rZ,11,14,.3);}
 
   const root=done({

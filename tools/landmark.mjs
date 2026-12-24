@@ -22,6 +22,7 @@ import {atlasContext} from "./sandbox.mjs";
 import {mapCost, newLandmark, overBudget, readBudget, sceneryOf} from "./budget.mjs";
 import {version} from "./quality.mjs";
 import {checkNote, legacyNotes} from "./notes.mjs";
+import {takenOn} from "./match-core.mjs";
 
 const read=file=>readFile(path.join(root,file),"utf8");
 const write=(file,content,options)=>writeFile(path.join(root,file),content,options);
@@ -620,7 +621,7 @@ async function references(args){
       const meta=image.extmetadata??{},camera=(page.coordinates??[]).find(point=>point.type==="camera")??(page.coordinates??[])[0];
       const about=`${page.title} ${plain(meta.ImageDescription?.value)}`;
       const photo={title:page.title.replace(/^File:/,""),page:image.descriptionurl,image:image.thumburl,licence:plain(meta.LicenseShortName?.value)||"see page",
-        author:plain(meta.Artist?.value).slice(0,80)||"see page",taken:plain(meta.DateTimeOriginal?.value).slice(0,10),named:named(about),found};
+        author:plain(meta.Artist?.value).slice(0,80)||"see page",taken:takenOn(plain(meta.DateTimeOriginal?.value)),named:named(about),found};
       if(camera){
         const de=(camera.lon-lng)*east,ds=-(camera.lat-lat)*110574;
         photo.camera=[Number(camera.lon.toFixed(6)),Number(camera.lat.toFixed(6))];

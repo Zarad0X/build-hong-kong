@@ -232,7 +232,10 @@
     const isScenery=name=>landscape.has(name);
     // Eye positions of the distant models, whose glass reflects the sky like the close ones.
     const glazed=[];
-    const lods=[],cache=window.createExteriorCache(release);
+    // How many landmarks may show their close exterior at once. Several towers fill the screen in a
+    // dense district; a phone has neither the memory nor the pixels for more than two.
+    const handheld=smallScreen()||matchMedia("(pointer: coarse)").matches;
+    const lods=[],cache=window.createExteriorCache(release,handheld?2:4);
     // Parts of the distant models that would cover well under a pixel are not drawn.
     // They are switched by layer, leaving each generator's own visibility flags alone.
     // A part returns before it reaches the size at which it was dropped.

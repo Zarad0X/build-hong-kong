@@ -1,0 +1,47 @@
+{
+ "status": "published",
+ "sources": [
+  {
+   "label": "KPF 建築師資料",
+   "url": "https://www.kpf.com/project/international-commerce-centre",
+   "kind": "page"
+  },
+  {
+   "label": "高度、結構及工程介紹",
+   "url": "https://www.arup.com/en-us/projects/international-commerce-center/",
+   "kind": "page"
+  },
+  {
+   "label": "幕牆模組和龍尾",
+   "url": "https://www.archdaily.com/250681/international-commerce-centre-kpf",
+   "kind": "page"
+  },
+  {
+   "label": "實景、剖面與九龍站總平面",
+   "url": "https://www.architecturalrecord.com/articles/7887-international-commerce-centre",
+   "kind": "page"
+  },
+  {
+   "label": "塔身平面與方向",
+   "url": "https://www.openstreetmap.org/way/25590249",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "measurement_notes_heading": "環球貿易廣場（ICC）核對資料",
+ "reference_urls": [
+  "https://www.arup.com/globalassets/images/projects/i/international-commerce-center/icc_cover_zhou_ruogu_architecture_photography.webp",
+  "https://www.arup.com/globalassets/images/projects/i/international-commerce-center/icc_facade_night_marcel_lam_photography.jpg",
+  "https://www.arup.com/globalassets/images/projects/i/international-commerce-center/icc_west_kowloon_cultural_district_marcel_lam_photography.webp",
+  "https://www.building.com.hk/feature/2011_0517icc.pdf",
+  "https://e1.nmcdn.io/assets/kpf2024/wp-content/uploads/imported-files/International-Commerce-Centre_P1-1440x984.webp",
+  "https://e1.nmcdn.io/assets/kpf2024/wp-content/uploads/imported-files/International-Commerce-Centre_P2L-1440x1996.webp",
+  "https://e1.nmcdn.io/assets/kpf2024/wp-content/uploads/imported-files/International-Commerce-Centre_P2R-1440x1999.webp",
+  "https://www.wongouyang.com/inc/uploads/2019/11/Kowloon-Station-03-ICC.png",
+  "https://old.skyscraper.org/EXHIBITIONS/SUPERTALL/icc.php",
+  "https://api.openstreetmap.org/api/0.6/map?bbox=114.15510,22.30023,114.16148,22.30543",
+  "https://www.architecturalrecord.com/articles/7886-from-the-ground-up",
+  "https://www.uniqhotels.com/media/hotels/5e/1.%20hotel%20exterior%20%285%29.jpg",
+  "https://users.metu.edu.tr/archstr/BS536/documents/Projects/International%20Commerce%20Centre%20-%20Meysam%20Farhoudi.pdf"
+ ]
+}

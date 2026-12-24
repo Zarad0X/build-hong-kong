@@ -1,35 +1,130 @@
 {
-  "id": "peak-tram",
-  "name": "山頂纜車中環總站",
-  "english": "Peak Tram Central Terminus",
+  "status": "draft",
   "sources": [
     {
       "label": "山頂纜車官方介紹與第六代升級",
-      "url": "https://www.thepeak.com.hk/en/experience/the-peak-tram"
+      "url": "https://www.thepeak.com.hk/en/experience/the-peak-tram",
+      "kind": "page"
     },
     {
       "label": "李林迪《無限之眼》官方製作檔案（UAP）",
-      "url": "https://www.uapcompany.com/projects/eye-of-infinity"
+      "url": "https://www.uapcompany.com/projects/eye-of-infinity",
+      "kind": "page"
     },
     {
-      "label": "奧雅納中環總站翻新與軌道工程",
-      "url": "https://www.arup.com/projects/the-peak-tram-upgrade-project/"
+      "label": "維基百科：山頂纜車與第六代升級",
+      "url": "https://zh.wikipedia.org/wiki/%E5%B1%B1%E9%A0%82%E7%BA%9C%E8%BB%8A",
+      "kind": "page"
     },
     {
       "label": "聖約翰大廈與中環總站 OSM 輪廓",
-      "url": "https://www.openstreetmap.org/way/179091496"
+      "url": "https://www.openstreetmap.org/way/179091496",
+      "kind": "map"
     },
     {
       "label": "擴建月台與纜車路軌 OSM 輪廓",
-      "url": "https://www.openstreetmap.org/way/1046739314"
+      "url": "https://www.openstreetmap.org/way/1046739314",
+      "kind": "map"
     },
     {
       "label": "地政總署正射航拍與數碼地圖",
-      "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+      "kind": "map"
     },
     {
-      "label": "維基共享中環總站與第六代纜車實景",
-      "url": "https://commons.wikimedia.org/wiki/Category:Garden_Road_(Peak_Tram)"
+      "label": "中環總站入口與《無限之眼》全景（2026-10）",
+      "url": "https://commons.wikimedia.org/wiki/File:Peak_Tram_Central_Terminus_202610.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "第六代山頂纜車與碧綠滑輪軌道（2025-10）",
+      "url": "https://commons.wikimedia.org/wiki/File:20251024_Peak_Tram_at_Central_Terminus.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "入口廣場長椅與的士站（2023-03）",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Terminus_03-03-2023.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "總站大堂歷史絞盤展區（2023-03）",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Terminus_03-03-2023(2).jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "翻新後總站入口與水池（2022-10）",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Peak_Tram_Entrance_after_renovation_in_2022.png",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "中環總站門廊與紅磚行人路（2022-09）",
+      "url": "https://commons.wikimedia.org/wiki/File:Peak_Tram_Central_Terminus_10-09-2022.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "《無限之眼》正面與聖約翰大廈柱廊（2022-08）",
+      "url": "https://commons.wikimedia.org/wiki/File:Peak_Tram_Central_Terminus_27-08-2022(2).jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "中環總站門廊大堂與招牌特寫（2022-08）",
+      "url": "https://commons.wikimedia.org/wiki/File:Peak_Tram_Central_Terminus_27-08-2022.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "螺旋天幕自動行人道頂部（2022-08）",
+      "url": "https://commons.wikimedia.org/wiki/File:Peak_Tram_Central_Terminus_roof_27-08-2022.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "自動行人道通道內景（2022-08）",
+      "url": "https://commons.wikimedia.org/wiki/File:Peak_Tram_Central_Terminus_people_mover_27-08-2022.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "擴建登車落車月台與天幕（2022-08）",
+      "url": "https://commons.wikimedia.org/wiki/File:Peak_Tram_Central_Terminus_alighting_platform_27-08-2022.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "月台停靠之第六代山頂纜車（2022-08）",
+      "url": "https://commons.wikimedia.org/wiki/File:Peak_Tram_in_Central_Termiuns_27-08-2022.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "第六代纜車進站與登車處標牌（2022-08）",
+      "url": "https://commons.wikimedia.org/wiki/File:Peak_Tram(Green_light)_arrive_Central_Termiuns_27-08-2022.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "第六代纜車車頭號誌燈與木椅內飾（2022-08）",
+      "url": "https://commons.wikimedia.org/wiki/File:Peak_Tram(Green_light)_27-08-2022(2).jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "聖約翰大廈全貌與屋頂（2009-06）",
+      "url": "https://commons.wikimedia.org/wiki/File:St._John%27s_Building_2009.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "聖約翰大廈旁百年細葉榕與花園道柱廊（2008-05）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_ChineseBanyan_StJohnBldg.JPG",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "聖約翰大廈圓角矩形窗仰拍（2007-09）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_StJohnsBuilding.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "聖約翰大廈鋁板幕牆分縫與窗格仰拍（2007-01）",
+      "url": "https://commons.wikimedia.org/wiki/File:St_johns_building_hong_kong.JPG",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "花園道 33 號石級與鏡面圓柱（2006-05）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_Garden_Road_No33_USA.jpg",
+      "kind": "photo_or_gallery"
     }
   ]
 }

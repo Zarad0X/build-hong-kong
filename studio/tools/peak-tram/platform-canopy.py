@@ -1,8 +1,9 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/peak-tram/platform-canopy.py -- src/landmarks/peak-tram/close/platform-canopy.js
-Sculpt 2022 AGC Design cantilevered curved white aluminum platform canopy wing bay (5.0 m module).
-Reference: Peak_Tram_in_Central_Termiuns_27-08-2022.jpg & Peak_Tram_Central_Terminus_alighting_platform_27-08-2022.jpg.
-Local metres: X along platform [-2.50, +2.50], Y=0 at outer SE column root -> Y=+4.85 m cantilevering inward over platform
-(note Blender +Y -> Three.js -Z = NW inward toward tram!), Z=0 at column top -> Z=+1.55 m wing crest.
+Sculpt 2022 AGC Design sleek horizontal-winged S-curved cantilevered white aluminum platform canopy (5.0 m bay).
+Reference: Peak_Tram_Central_Terminus_alighting_platform_27-08-2022.jpg (05.jpg) & Peak_Tram_in_Central_Termiuns_27-08-2022.jpg (12.jpg).
+Local metres: X along platform [-2.50, +2.50], Y=0 at SE column line -> Y=+3.55 m razor-tapered horizontal cantilever wing!
+Profile: crisp concave root curve from column head -> clear S-inflection -> sleek flat-tapered horizontal wing underside
+hovering neatly below the ribbed Cotton Tree Drive concrete flyover soffit (NOT a tall barrel vault!).
 """
 import sys
 sys.dont_write_bytecode = True
@@ -28,30 +29,38 @@ def cubic_bezier(p0, p1, p2, p3, t):
 def build_canopy_bay():
     bm = bmesh.new()
 
-    # Cross-section in (Y_blender, Z_blender):
-    # Y=0 is the outer SE column line (rear fascia); Y=+4.85 is the razor-tapered NW leading edge hovering over the tram!
-    # Smooth S-curve soffit sweeping gracefully up & outward from column head into flared aerodynamic wing nose!
-    n_bot = 16
+    # Signature 2022 AGC Design S-curved horizontal cantilevered aluminum wing (05.jpg left overhead!):
+    # Distinct vertical fascia drop at column -> tight concave S-curve bend -> crisp horizontal-to-slight-upward flared wing
+    # tapering cleanly to a razor-sharp sculpted aerodynamic nose at Y=+3.55 m!
+    n_s1 = 10
+    n_s2 = 12
     n_top = 12
-    # Bottom soffit curve: (y, z) from root (0.0, 0.0) -> graceful concave sweep -> razor nose (4.85, 1.32)
-    bot_pts = [
-        cubic_bezier((0.0, 0.00), (0.35, 0.72), (1.75, 1.08), (4.85, 1.30), k / n_bot)
-        for k in range(n_bot + 1)
+    # 1. Tight concave root sweep from column head (0.0, 0.0) up & inward into convex S-shoulder (0.88, 0.72)
+    s1_pts = [
+        cubic_bezier((0.00, 0.00), (0.02, 0.36), (0.28, 0.66), (0.88, 0.72), k / n_s1)
+        for k in range(n_s1 + 1)
     ]
-    # Nose bevel (4.85, 1.30) -> (4.92, 1.38) -> (4.76, 1.48)
-    nose_pts = [(4.92, 1.38), (4.76, 1.48)]
-    # Top pitched weather deck sloping back toward SE gutter (0.0, 1.12)
+    # 2. Classic S-inflection flattening into sleek horizontal wing soffit -> razor nose (3.55, 0.80)
+    s2_pts = [
+        cubic_bezier((0.88, 0.72), (1.58, 0.78), (2.55, 0.72), (3.55, 0.80), k / n_s2)
+        for k in range(1, n_s2 + 1)
+    ]
+    bot_pts = s1_pts + s2_pts
+    n_bot = len(bot_pts) - 1
+
+    # Sharp razor-tapered aerodynamic wing lip (matching 05.jpg left wing tip!)
+    nose_pts = [(3.62, 0.84), (3.42, 0.90)]
+    # Sleek low-profile weather roof sloping gently back to SE gutter (0.0, 0.84)
     top_pts = [
-        cubic_bezier((4.76, 1.48), (3.10, 1.42), (1.40, 1.28), (0.0, 1.12), k / n_top)
+        cubic_bezier((3.42, 0.90), (2.25, 0.94), (1.05, 0.96), (0.00, 0.86), k / n_top)
         for k in range(1, n_top + 1)
     ]
-    # Back fascia drop (0.0, 1.12) -> (-0.12, 1.06) -> (-0.12, 0.06) -> (0.0, 0.0)
-    back_pts = [(-0.12, 1.06), (-0.12, 0.06)]
+    back_pts = [(-0.14, 0.80), (-0.14, 0.06)]
 
     profile = bot_pts + nose_pts + top_pts + back_pts
     n_p = len(profile)
 
-    # Loft along X in [-2.50, +2.50] with crisp recessed aluminum cassette joint reveals every 1.25 m
+    # Crisp recessed aluminum cassette panel reveals every 1.25 m along X in [-2.50, +2.50]
     x_stations = [
         (-2.50, 0.0),
         (-2.47, 1.0),
@@ -70,10 +79,9 @@ def build_canopy_bay():
 
     rings = []
     for x, flush in x_stations:
-        inset = 0.0 if flush > 0.5 else 0.018
+        inset = 0.0 if flush > 0.5 else 0.015
         ring = []
         for idx, (py, pz) in enumerate(profile):
-            # Pull soffit slightly upward at cassette seam lines for crisp architectural panel grooves
             if inset > 0 and idx <= n_bot:
                 ring.append(bm.verts.new((x, py, pz + inset)))
             else:
@@ -86,7 +94,6 @@ def build_canopy_bay():
             kn = (k + 1) % n_p
             bm.faces.new([r0[k], r1[k], r1[kn], r0[kn]])
 
-    # Cap both ends of bay cleanly
     bm.faces.new(list(reversed(rings[0])))
     bm.faces.new(rings[-1])
 
@@ -122,5 +129,5 @@ write_mesh(
     obj.data,
     "peakTramCanopyBay",
     out_path,
-    "2022 Peak Tram Central Terminus sculpted cantilevered aluminum canopy wing bay, Blender 5.2.6 LTS, 0.1 mm units.",
+    "2022 Peak Tram Central Terminus sculpted horizontal S-curved cantilevered aluminum canopy wing, Blender 5.2.6 LTS, 0.1 mm units.",
 )

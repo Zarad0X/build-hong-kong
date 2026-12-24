@@ -1,9 +1,10 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/peak-tram/sjb-corner.py -- src/landmarks/peak-tram/close/sjb-corner.js
-Sculpt 1-floor curved-corner metallic cladding module with recessed rounded-rectangle (squircle) window opening
+Sculpt 1-floor curved-corner metallic cladding module with recessed horizontal capsule window opening
 for St. John's Building (33 Garden Road, 1983, Kwan Ng Wong & Associates).
-Reference: HK_StJohnsBuilding.jpg & St._John_s_Building_2009.jpg.
+Reference: HK_StJohnsBuilding.jpg (03.jpg), St._John_s_Building_2009.jpg (04.jpg), St_johns_building_hong_kong.JPG (17.jpg).
 Local metres: center of corner fillet arc at (0, 0, 0), radius R=1.90 m spanning angle 0..90 deg in Blender X-Y plane,
-height Z in [0.00, 3.25] m. Outer aluminum skin R_out=1.90 m, deep recessed window reveal to R_in=1.64 m.
+height Z in [0.00, 3.25] m. Horizontal capsule window Z in [0.88, 2.38] (1.50 m tall x 2.54 m arc wide, rc=0.36 m).
+100% watertight outer rectangular perimeter passing through all 4 exact corners (0,0), (arc_len,0), (arc_len,H), (0,H).
 """
 import sys
 sys.dont_write_bytecode = True
@@ -25,78 +26,110 @@ def build_sjb_corner():
     R_IN = 1.64
     H = 3.25
 
-    # Build a clean 2D wall plate in unwrapped arc-length space (s in [0, arc_len], z in [0, H])
-    # with a true rounded-rectangle (squircle) window aperture punched through it,
-    # then wrap smoothly onto the 90-degree cylinder!
     arc_len = 0.5 * math.pi * R_OUT  # 2.9845 m
+    # Wide continuous wraparound horizontal capsule window matching 03.jpg, 06.jpg, 17.jpg!
+    s0, s1 = 0.22, arc_len - 0.22
+    z0, z1 = 0.88, 2.38
+    rc = 0.36  # iconic generous rounded-capsule corner radius
 
-    # Window opening in unwrapped (s, z) coordinates:
-    # Margin at left/right jambs ~0.34 m; spandrel sill = 0.62 m, lintel = 2.63 m (window H = 2.01 m)
-    s0, s1 = 0.34, arc_len - 0.34
-    z0, z1 = 0.62, 2.63
-    rc = 0.36  # iconic generous rounded-rectangle corner radius seen in HK_StJohnsBuilding.jpg!
-
-    # Sample perimeter of the rounded-rectangle hole (CCW in s-z, 24 points)
     hole_pts = []
-    corners = [
-        (s1 - rc, z0 + rc, -0.5 * math.pi, 0.0),          # bottom-right
-        (s1 - rc, z1 - rc, 0.0, 0.5 * math.pi),           # top-right
-        (s0 + rc, z1 - rc, 0.5 * math.pi, math.pi),       # top-left
-        (s0 + rc, z0 + rc, math.pi, 1.5 * math.pi),       # bottom-left
-    ]
-    c_segs = 5
-    for cs, cz, a0, a1 in corners:
-        for k in range(c_segs + 1):
-            a = a0 + (a1 - a0) * (k / c_segs)
-            hole_pts.append((cs + rc * math.cos(a), cz + rc * math.sin(a)))
+    outer_pts = []
 
-    # Project each hole point radially outward from window center onto the outer bounding rectangle
-    # [0, arc_len] x [0, H] to create a guaranteed clean quad-ring topology with zero sliver triangles!
+    def add_pair(hs, hz, os_, oz):
+        hole_pts.append((hs, hz))
+        outer_pts.append((os_, oz))
+
+    # 1. Bottom straight edge (3 intermediate samples for smooth 90-deg cylindrical curve)
+    for m in range(1, 4):
+        f = m / 4.0
+        s = (s0 + rc) + ((s1 - rc) - (s0 + rc)) * f
+        add_pair(s, z0, s, 0.0)
+
+    # 2. Bottom-right corner arc (k=2 lands on exact corner (arc_len, 0.0))
+    br_outer = [
+        (s1 - rc, 0.0),
+        (0.5 * (s1 - rc + arc_len), 0.0),
+        (arc_len, 0.0),
+        (arc_len, 0.5 * (z0 + rc)),
+        (arc_len, z0 + rc),
+    ]
+    for k in range(5):
+        a = -0.5 * math.pi + (0.5 * math.pi) * (k / 4.0)
+        add_pair((s1 - rc) + rc * math.cos(a), (z0 + rc) + rc * math.sin(a), *br_outer[k])
+
+    # 3. Right straight vertical edge
+    add_pair(s1, 0.5 * (z0 + z1), arc_len, 0.5 * H)
+
+    # 4. Top-right corner arc (k=2 lands on exact corner (arc_len, H))
+    tr_outer = [
+        (arc_len, z1 - rc),
+        (arc_len, 0.5 * (z1 - rc + H)),
+        (arc_len, H),
+        (0.5 * (s1 - rc + arc_len), H),
+        (s1 - rc, H),
+    ]
+    for k in range(5):
+        a = 0.0 + (0.5 * math.pi) * (k / 4.0)
+        add_pair((s1 - rc) + rc * math.cos(a), (z1 - rc) + rc * math.sin(a), *tr_outer[k])
+
+    # 5. Top straight edge (3 intermediate samples for smooth cylindrical curvature)
+    for m in range(1, 4):
+        f = m / 4.0
+        s = (s1 - rc) + ((s0 + rc) - (s1 - rc)) * f
+        add_pair(s, z1, s, H)
+
+    # 6. Top-left corner arc (k=2 lands on exact corner (0.0, H))
+    tl_outer = [
+        (s0 + rc, H),
+        (0.5 * (s0 + rc), H),
+        (0.0, H),
+        (0.0, 0.5 * (z1 - rc + H)),
+        (0.0, z1 - rc),
+    ]
+    for k in range(5):
+        a = 0.5 * math.pi + (0.5 * math.pi) * (k / 4.0)
+        add_pair((s0 + rc) + rc * math.cos(a), (z1 - rc) + rc * math.sin(a), *tl_outer[k])
+
+    # 7. Left straight vertical edge
+    add_pair(s0, 0.5 * (z0 + z1), 0.0, 0.5 * H)
+
+    # 8. Bottom-left corner arc (k=2 lands on exact corner (0.0, 0.0))
+    bl_outer = [
+        (0.0, z0 + rc),
+        (0.0, 0.5 * (z0 + rc)),
+        (0.0, 0.0),
+        (0.5 * (s0 + rc), 0.0),
+        (s0 + rc, 0.0),
+    ]
+    for k in range(5):
+        a = math.pi + (0.5 * math.pi) * (k / 4.0)
+        add_pair((s0 + rc) + rc * math.cos(a), (z0 + rc) + rc * math.sin(a), *bl_outer[k])
+
     sc = 0.5 * arc_len
     zc = 0.5 * H
-    outer_pts = []
-    for hs, hz in hole_pts:
-        ds, dz = hs - sc, hz - zc
-        # Ray from (sc, zc) through (hs, hz) hitting box [0, arc_len] x [0, H]
-        ts = ((arc_len - sc) / ds) if ds > 1e-6 else ((-sc / ds) if ds < -1e-6 else 1e9)
-        tz = ((H - zc) / dz) if dz > 1e-6 else ((-zc / dz) if dz < -1e-6 else 1e9)
-        t = min(ts, tz)
-        outer_pts.append((max(0.0, min(arc_len, sc + ds * t)), max(0.0, min(H, zc + dz * t))))
 
     def wrap(s, z, r):
         ang = s / R_OUT  # 0 .. pi/2
         return (r * math.cos(ang), r * math.sin(ang), z)
 
     n = len(hole_pts)
-    # Four concentric rings of vertices:
-    # 0: outer boundary at R_OUT (with subtle 1.5 cm inset panel joint edge!)
-    # 1: outer window rim at R_OUT
-    # 2: inner chamfered reveal rim at R_OUT - 0.05 (tight beveled aluminum bezel)
-    # 3: deep window reveal back at R_IN
     v_out_edge = [bm.verts.new(wrap(s, z, R_OUT)) for s, z in outer_pts]
     v_win_front = [bm.verts.new(wrap(s, z, R_OUT)) for s, z in hole_pts]
     v_win_bevel = [
-        bm.verts.new(wrap(s + (sc - s) * 0.025, z + (zc - z) * 0.025, R_OUT - 0.05))
+        bm.verts.new(wrap(s + (sc - s) * 0.025, z + (zc - z) * 0.025, R_OUT - 0.045))
         for s, z in hole_pts
     ]
     v_win_back = [
         bm.verts.new(wrap(s + (sc - s) * 0.03, z + (zc - z) * 0.03, R_IN))
         for s, z in hole_pts
     ]
-
-    for i in range(n):
-        inext = (i + 1) % n
-        # Outer brushed metallic cladding face
-        bm.faces.new([v_out_edge[i], v_out_edge[inext], v_win_front[inext], v_win_front[i]])
-        # Chamfered aluminum window bezel lip
-        bm.faces.new([v_win_front[i], v_win_front[inext], v_win_bevel[inext], v_win_bevel[i]])
-        # Deep aluminum window reveal jamb/sill/head back to curved glass
-        bm.faces.new([v_win_bevel[i], v_win_bevel[inext], v_win_back[inext], v_win_back[i]])
-
-    # Clean horizontal floor joint soffit lip & jamb return caps so stacked floors read crisply
     v_out_back = [bm.verts.new(wrap(s, z, R_IN)) for s, z in outer_pts]
+
     for i in range(n):
         inext = (i + 1) % n
+        bm.faces.new([v_out_edge[i], v_out_edge[inext], v_win_front[inext], v_win_front[i]])
+        bm.faces.new([v_win_front[i], v_win_front[inext], v_win_bevel[inext], v_win_bevel[i]])
+        bm.faces.new([v_win_bevel[i], v_win_bevel[inext], v_win_back[inext], v_win_back[i]])
         bm.faces.new([v_out_back[i], v_out_back[inext], v_out_edge[inext], v_out_edge[i]])
 
     mesh = bpy.data.meshes.new("PeakTramSjbCorner")
@@ -131,5 +164,5 @@ write_mesh(
     obj.data,
     "peakTramSjbCorner",
     out_path,
-    "St. John's Building 1983 curved-corner metallic cladding module with recessed squircle window, Blender 5.2.6 LTS, 0.1 mm units.",
+    "St. John's Building 1983 watertight curved-corner metallic cladding module with horizontal capsule window, Blender 5.2.6 LTS, 0.1 mm units.",
 )

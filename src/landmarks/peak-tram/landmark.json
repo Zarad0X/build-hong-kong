@@ -6,6 +6,7 @@
   "district": "中環",
   "year": 1888,
   "builder": "buildPeakTram",
+  "props": ["tree", "garden", "street", "roadside"],
   "order": 670,
   "builtBy": "bclz19",
   "coordinates": [114.15889, 22.27740],
@@ -18,7 +19,7 @@
   "sources": [
     ["山頂纜車官方介紹與第六代升級", "https://www.thepeak.com.hk/en/experience/the-peak-tram"],
     ["李林迪《無限之眼》官方製作檔案（UAP）", "https://www.uapcompany.com/projects/eye-of-infinity"],
-    ["奧雅納中環總站翻新與軌道工程", "https://www.arup.com/projects/the-peak-tram-upgrade-project/"],
+    ["維基百科：山頂纜車與第六代升級", "https://zh.wikipedia.org/wiki/%E5%B1%B1%E9%A0%82%E7%BA%9C%E8%BB%8A"],
     ["聖約翰大廈與中環總站 OSM 輪廓", "https://www.openstreetmap.org/way/179091496"],
     ["擴建月台與纜車路軌 OSM 輪廓", "https://www.openstreetmap.org/way/1046739314"],
     ["地政總署正射航拍與數碼地圖", "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"],
@@ -33,9 +34,11 @@
     ["orbit", "中環總站全景"],
     ["plaza", "花園道入口廣場"],
     ["eye", "無限之眼雕塑"],
-    ["tram", "第六代山頂纜車"],
-    ["platform", "登車月台與天幕"],
+    ["gallery", "大堂曳引機展廳"],
     ["travelator", "螺旋天幕通道"],
+    ["platform", "登車月台與天幕"],
+    ["tram", "第六代山頂纜車"],
+    ["garden", "花園道柱廊與老榕"],
     ["tower", "聖約翰大廈立面"],
     ["night", "中環總站夜景"]
   ],
@@ -59,8 +62,10 @@
       "tram": 44,
       "eye": 30,
       "plaza": 38,
+      "gallery": 24,
       "platform": 48,
-      "travelator": 54
+      "travelator": 44,
+      "garden": 52
     }
   }
 }

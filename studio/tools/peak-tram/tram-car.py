@@ -1,7 +1,7 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/peak-tram/tram-car.py -- src/landmarks/peak-tram/close/tram-car.js
 Sculpt 6th-generation Peak Tram car monocoque shell (CWA Constructions / Garaventa, 2022).
-Single 16.10 m car (+X curved panoramic front nose, -X articulated gangway end), 2.56 m wide, Z in [0.42, 3.10] m.
-Features true open 3-pane curved windshield, open panoramic side windows & boarding doorways, chamfered reveals.
+Single 16.10 m car (+X smoothly rounded convex panoramic front nose, -X articulated gangway end), 2.56 m wide, Z in [0.42, 3.10] m.
+Features true rounded corner wraparound 3-pane panoramic windshield (08.jpg, 09.jpg), open side panoramic windows & doorways.
 """
 import sys
 sys.dont_write_bytecode = True
@@ -36,28 +36,26 @@ def add_curved_band(bm, pts_outer, pts_inner, z0, z1):
     v_bi = [bm.verts.new((x, y, z0)) for x, y in pts_inner]
     v_ti = [bm.verts.new((x, y, z1)) for x, y in pts_inner]
     for i in range(n - 1):
-        # Outer face, inner face, top face, bottom face
         bm.faces.new([v_bo[i], v_bo[i + 1], v_to[i + 1], v_to[i]])
         bm.faces.new([v_bi[i + 1], v_bi[i], v_ti[i], v_ti[i + 1]])
         bm.faces.new([v_to[i], v_to[i + 1], v_ti[i + 1], v_ti[i]])
         bm.faces.new([v_bi[i], v_bi[i + 1], v_bo[i + 1], v_bo[i]])
-    # End caps
     bm.faces.new([v_bi[0], v_bo[0], v_to[0], v_ti[0]])
     bm.faces.new([v_bo[-1], v_bi[-1], v_ti[-1], v_to[-1]])
 
 
 def nose_curve_pts(y_start, y_end, steps, inset=0.0):
-    """Authentic sweeping convex front nose of the 6th-gen Peak Tram (CWA 2022)."""
+    """Gracefully rounded sweeping front nose & wraparound corners of the 6th-gen Peak Tram (08.jpg, 09.jpg)."""
     half_w = 1.28 - inset
-    x_shoulder = 7.62
-    nose_bulge = 0.44 - inset * 0.25
+    x_shoulder = 7.42
+    nose_bulge = 0.64 - inset * 0.25
     pts = []
     for k in range(steps + 1):
         t = k / steps
         y = y_start + (y_end - y_start) * t
         yn = max(-1.0, min(1.0, y / half_w))
-        # Smooth superelliptic curved front face with rounded corners
-        bulge = nose_bulge * (max(0.0, 1.0 - abs(yn) ** 2.8) ** 0.55)
+        # Smooth generous elliptical-rounded nose & wraparound corners (eliminates boxy front corners!)
+        bulge = nose_bulge * (max(0.0, 1.0 - abs(yn) ** 2.15) ** 0.58)
         x = x_shoulder + bulge - inset
         pts.append((x, y))
     return pts
@@ -67,27 +65,22 @@ def build_tram_car():
     bm = bmesh.new()
 
     W = 1.28        # half-width (2.56 m full width)
-    T = 0.11        # wall thickness
+    T = 0.10        # wall thickness
     X_REAR = -8.05  # articulated gangway end
-    X_SHLD = 7.62   # front corner shoulder before nose sweep
-    Z_BOT = 0.44    # lower body skirt edge (above bogie/underframe)
-    Z_SILL = 1.46   # panoramic window sill height
+    X_SHLD = 7.42   # front corner shoulder before smooth nose wrap
+    Z_BOT = 0.44    # lower body skirt edge
+    Z_SILL = 1.44   # panoramic window sill height
     Z_HEAD = 2.86   # panoramic window lintel height
     Z_TOP = 3.10    # roof eaves line
 
-    # 1. Floor deck & lower body side aprons (with cutaway at double passenger boarding doors!)
-    # Double boarding doors at x = [-0.30, +1.18] (Z down to 0.56 m)
-    # Cab/staff narrow door at x = [+5.88, +6.54] (Z down to 0.56 m)
-    add_box(bm, X_REAR, X_SHLD, -W + T, W - T, Z_BOT, Z_BOT + 0.14)  # chassis floor plate
+    add_box(bm, X_REAR, X_SHLD, -W + T, W - T, Z_BOT, Z_BOT + 0.14)
 
     for side in (-1, 1):
         y0 = side * (W - T) if side > 0 else -W
         y1 = side * W if side > 0 else -(W - T)
 
-        # Continuous upper fascia beam above windows (Z_HEAD .. Z_TOP)
         add_box(bm, X_REAR, X_SHLD, y0, y1, Z_HEAD, Z_TOP)
 
-        # Continuous thin sill molding & lower side panels (broken at doorway thresholds)
         low_segs = [
             (X_REAR, -0.32),
             (1.18, 5.88),
@@ -95,63 +88,58 @@ def build_tram_car():
         ]
         for xa, xb in low_segs:
             add_box(bm, xa, xb, y0, y1, Z_BOT, Z_SILL)
-        # Doorway low threshold step
         add_box(bm, -0.32, 1.18, y0, y1, Z_BOT, Z_BOT + 0.14)
         add_box(bm, 5.88, 6.54, y0, y1, Z_BOT, Z_BOT + 0.14)
 
-        # Side window pillars between panoramic openings (counted from 2022 Wikimedia photos!)
-        # Openings: 7 main panoramic windows + 1 front cab window + 1 double passenger door + 1 cab door
         pillars = [
-            (X_REAR, -7.75),   # articulated rear corner pillar
+            (X_REAR, -7.75),
             (-6.54, -6.38),
             (-5.06, -4.90),
             (-3.58, -3.42),
             (-2.10, -1.94),
-            (-0.44, -0.30),    # aft door jamb
-            (0.39, 0.49),      # center mullion of twin boarding doors
-            (1.16, 1.32),      # fwd door jamb
+            (-0.44, -0.30),
+            (0.39, 0.49),
+            (1.16, 1.32),
             (2.74, 2.90),
             (4.26, 4.42),
-            (5.74, 5.90),      # cab door aft jamb
-            (6.52, 6.66),      # cab door fwd jamb
-            (7.46, X_SHLD),    # front corner shoulder pillar
+            (5.74, 5.90),
+            (6.52, 6.66),
+            (7.30, X_SHLD),
         ]
         for xa, xb in pillars:
             z_lo = Z_BOT + 0.14 if (-0.45 <= xa <= 1.25 or 5.85 <= xa <= 6.60) else Z_SILL
             add_box(bm, xa, xb, y0, y1, z_lo, Z_HEAD)
 
-        # Subtle lower skirt rub-rail protrusion (authentic CWA body trim)
-        ry0 = W if side > 0 else -(W + 0.025)
-        ry1 = (W + 0.025) if side > 0 else -W
+        ry0 = W if side > 0 else -(W + 0.024)
+        ry1 = (W + 0.024) if side > 0 else -W
         add_box(bm, X_REAR, X_SHLD, ry0, ry1, Z_BOT + 0.06, Z_BOT + 0.14)
 
-    # 2. Curved sculpted front nose (lower solid apron + upper brow + 3-pane panoramic windshield pillars!)
-    outer_full = nose_curve_pts(-W, W, 24, inset=0.0)
-    inner_full = nose_curve_pts(-W + T, W - T, 24, inset=T)
+    # 2. Smoothly rounded sculpted front nose & slender wraparound corner A-pillars (08.jpg, 09.jpg!)
+    outer_full = nose_curve_pts(-W, W, 28, inset=0.0)
+    inner_full = nose_curve_pts(-W + T, W - T, 28, inset=T)
     add_curved_band(bm, outer_full, inner_full, Z_BOT, Z_SILL)
     add_curved_band(bm, outer_full, inner_full, Z_HEAD, Z_TOP)
 
-    # Curved front corner pillars + twin thin windshield mullions dividing 3-pane panoramic front glass
-    # (wide center pane Y in [-0.56, +0.56], flanking side panes Y in [+-0.64, +-1.12])
+    # Slimmer outer corner mullions so wraparound side-corner glass panes sweep generously around front corners!
     front_pillars = [
-        (-W, -1.12, 4),
-        (-0.64, -0.56, 2),
-        (0.56, 0.64, 2),
-        (1.12, W, 4),
+        (-W, -1.17, 4),
+        (-0.56, -0.48, 2),
+        (0.48, 0.56, 2),
+        (1.17, W, 4),
     ]
     for ya, yb, segs in front_pillars:
         po = nose_curve_pts(ya, yb, segs, inset=0.0)
         pi = nose_curve_pts(ya * (W - T) / W, yb * (W - T) / W, segs, inset=T)
         add_curved_band(bm, po, pi, Z_SILL, Z_HEAD)
 
-    # 3. Rear articulated end bulkhead with central passenger gangway portal opening (Y in [-0.72, +0.72])
+    # 3. Rear articulated end bulkhead with central passenger gangway opening
     add_box(bm, X_REAR, X_REAR + 0.14, -W, -0.72, Z_BOT, Z_TOP)
     add_box(bm, X_REAR, X_REAR + 0.14, 0.72, W, Z_BOT, Z_TOP)
     add_box(bm, X_REAR, X_REAR + 0.14, -0.72, 0.72, Z_HEAD - 0.10, Z_TOP)
 
-    # 4. Sculpted lower front bumper skirt & recessed circular headlight bezels on curved nose
-    outer_skirt = nose_curve_pts(-W + 0.06, W - 0.06, 18, inset=-0.02)
-    inner_skirt = nose_curve_pts(-W + 0.14, W - 0.14, 18, inset=0.08)
+    # 4. Sculpted lower front bumper skirt wrapping smoothly around curved nose
+    outer_skirt = nose_curve_pts(-W + 0.05, W - 0.05, 22, inset=-0.02)
+    inner_skirt = nose_curve_pts(-W + 0.13, W - 0.13, 22, inset=0.08)
     add_curved_band(bm, outer_skirt, inner_skirt, Z_BOT - 0.12, Z_BOT + 0.02)
 
     mesh = bpy.data.meshes.new("PeakTramCarShell")
@@ -186,5 +174,5 @@ write_mesh(
     obj.data,
     "peakTramCarShell",
     out_path,
-    "6th-generation Peak Tram car shell (CWA/Garaventa 2022), Blender 5.2.6 LTS, 0.1 mm units.",
+    "6th-generation Peak Tram curved-nose car shell (CWA/Garaventa 2022), Blender 5.2.6 LTS, 0.1 mm units.",
 )

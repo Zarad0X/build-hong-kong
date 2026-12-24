@@ -2,7 +2,7 @@
 
 ## 範圍
 
-九龍鑽石山志蓮道五號志蓮淨苑（Chi Lin Nunnery，1998 年仿唐代純木構重建版）。涵蓋鳳德道北側、南蓮園池平橋北端起至藏經樓止的完整中軸寺院建築群：石砌護土台基、前庭廣場、山門與東西南迴廊、四方蓮池院與銅長明燈、白石燈籠、鐘樓、鼓樓、重檐天王殿、中庭銅蓮花寶燈與草坡置石、東配殿藥師殿、西配殿觀音殿、單檐廡殿頂大雄殿、藏經樓及兩翼念佛堂、普同塔與僧舍。模型原點取於中軸主庭座標 [114.2051099, 22.340541]，heading 30°（+Z 朝南偏西面對山門與平橋，-Z 朝北偏東面對大雄殿與藏經樓），地面高程 Y = 0 與鳳德道及南蓮園池基準（16 mPD）對齊，前庭南緣止於 Z = 79.95 m、Y = 5.34 m，與南蓮園池平橋北端（Z = 80.11–80.61 m、Y = 5.34 m）無縫銜接且零重疊。不包含東北山坡的萬佛塔、志蓮中心及佛教志蓮中學。
+九龍鑽石山志蓮道五號志蓮淨苑（Chi Lin Nunnery，1998 年仿唐代純木構重建版）。涵蓋鳳德道北側、南蓮園池平橋北端起至藏經樓止的完整中軸寺院建築群：花崗石砌護土台基、鳳德道與志蓮道沿街磚面行人路及街具、前庭廣場與平橋石碑、山門與東西南迴廊、西門與東門外接石梯及花崗石梯級花壇、四方蓮池院與銅長明燈、白石燈籠、鐘樓、鼓樓、重檐天王殿、中庭銅蓮花寶燈與草坡置石、東配殿藥師殿、西配殿觀音殿、單檐廡殿頂大雄殿、藏經樓及兩翼念佛堂、普同塔與僧舍。模型原點取於中軸主庭座標 [114.2051099, 22.340541]，heading 30°（+Z 朝南偏西面對山門與平橋，-Z 朝北偏東面對大雄殿與藏經樓），地面高程 Y = 0 與鳳德道及南蓮園池基準（16 mPD）對齊，前庭南緣止於 Z = 79.95 m、Y = 5.34 m，與南蓮園池平橋北端（Z = 80.11–80.61 m、Y = 5.34 m）無縫銜接且零重疊。不包含東北山坡的萬佛塔、志蓮中心及佛教志蓮中學。
 
 ## 證據
 
@@ -11,68 +11,153 @@
 | OpenStreetMap 志蓮淨苑園區輪廓 | https://www.openstreetmap.org/way/109743814 | 園區整體邊界、志蓮道及鳳德道位置 | © OpenStreetMap contributors，平面參考 |
 | OpenStreetMap 天王殿與大雄殿平面 | https://www.openstreetmap.org/way/109743732 | 大雄殿 34.3 × 25.0 m、天王殿 19.2 × 17.8 m、四蓮池、鐘鼓樓、觀音殿、藥師殿、藏經樓與步級精確座標及 30° 軸向 | © OpenStreetMap contributors，平面參考 |
 | 維基百科 · 志蓮淨苑建築形制 | https://zh.wikipedia.org/wiki/%E5%BF%97%E8%93%AE%E6%B7%A8%E8%8B%91 | 三進三重門佈局、山門面闊三間單檐歇山頂、天王殿面闊五間重檐歇山頂七鋪作斗拱、鐘鼓樓四角攢尖頂與寶珠 | 公開文獻，對照現場相片核實 |
-| Wikimedia Commons · 山門與平橋正面 | https://commons.wikimedia.org/wiki/File:20260807_Shan_Men,_Chi_Lin_Nunnery.jpg | 平橋北端花槽與銅蓮蕾、七級石階、山門三開間單檐歇山頂、門山牌匾、兩翼迴廊及深褐色檜木色調 | 現場實景相片（2026，附 GPS 座標 114.20462,22.339735） |
-| Wikimedia Commons · 山門匾額與直欞窗 | https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_19,_Mar_06.JPG | 山門心間通透直望長明燈與天王殿、柱頭五鋪作斗拱、黑底金字右起「山門」牌匾與蓮花瓦當 | 現場實景相片（2006） |
-| Wikimedia Commons · 蓮池院與天王殿軸線 | https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_9,_Mar_06.JPG | 四方蓮池、石欄金蓮蕾柱頭、中央銅長明燈、雙白石燈籠、十六級中軸石階、重檐天王殿與抱廈、左右鼓樓與鐘樓及前方廂廊 | 現場實景相片（2006） |
-| Wikimedia Commons · 天王殿正面及十六級石階 | https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_11,_Mar_06.JPG | 天王殿南立面十六級石階、抱廈尺度、重檐七鋪作斗拱、豎匾「天王殿」、鎏金鴟尾與雙白石燈籠 | 現場實景相片（2006） |
-| Wikimedia Commons · 天王殿及鐘鼓樓鎏金寶頂 | https://commons.wikimedia.org/wiki/File:Hong_Kong_-_Chi_Lin_Nunnery_main_building.jpg | 鐘樓及鼓樓四角攢尖頂上的鎏金寶頂、天王殿鎏金鴟尾與石盆景比例 | 現場實景相片（2013） |
-| Wikimedia Commons · 蓮池石龍頭與白石燈籠 | https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_(218927973).jpeg | 蓮池石壁龍頭吐水口、水蓮與荷葉分佈、白石燈籠細部與天王殿斜視層次 | 現場實景相片（2017） |
-| Wikimedia Commons · 大雄殿正面及台階 | https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993843949).jpg | 大雄殿單檐廡殿頂（仿五台山佛光寺東大殿）、五開間深出檐斗拱、右起「大雄殿」黑底金字匾額、三板門門簾、十一級石階與後方白牆迴廊 | 現場實景相片（2012） |
-| Wikimedia Commons · 中庭銅蓮花寶燈與天王殿北面 | https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993841667).jpg | 第二進中庭中央八角石座與銅蓮花寶燈、四塊草坡置石花壇、矮石燈、天王殿北立面與兩根高木幡竿 | 現場實景相片（2012） |
-| Wikimedia Commons · 鎏金鴟尾與屋脊構件 | https://commons.wikimedia.org/wiki/File:Detail_of_the_roof_of_Chi-Lin_nunnery_2.JPG | 鎏金鴟尾彎月羽翼輪廓、聯珠蓮花圓紋、卷雲浮雕、青灰筒瓦與疊瓦正脊細部 | 現場近距實景相片（2012） |
-| Wikimedia Commons · 西門與東門對望 | https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_East_Gate_(Hong_Kong).jpg | 東門與西門黑底金字牌匾、雙排石盆景軸線直穿中央銅長明燈 | 現場實景相片（2012） |
+| Wikimedia Commons · 山門與平橋正面（2026） | https://commons.wikimedia.org/wiki/File:20260807_Shan_Men,_Chi_Lin_Nunnery.jpg | 平橋北端「平橋」石碑、銅蓮蕾柱頭、束腰石花槽與雲片盆景松、七級花崗石階、山門三開間單檐歇山頂、右起「門山」牌匾、深紅褐檜木與青灰筒瓦 | 現場實景相片（2026-08-07，附 GPS 114.20462,22.339735） |
+| Wikimedia Commons · 天王殿與蓮池院軸線（2026） | https://commons.wikimedia.org/wiki/File:20260807_Hall_of_Celestial_Kings,_Chi_Lin_Nunnery.jpg | 蓮池院三帶花崗石鋪地（中央磨光石板道、縱向條石、四池周邊 45° 斜鋪方石）、銅長明燈、束腰石座羅漢松與紫紅勒杜鵑盆景、雙白石燈籠、十六級石階、抱廈門楣「苑淨蓮志」橫匾、重檐「天王殿」豎匾及鼓樓鐘樓 | 現場實景相片（2026-08-07，附 GPS 114.204849,22.340233） |
+| Wikimedia Commons · 鳳德道與寺院石台基（2020） | https://commons.wikimedia.org/wiki/File:HK_WTS_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E9%B3%B3%E5%BE%B7%E9%81%93_Fung_Tak_Road_%E4%B8%8A%E5%85%83%E8%A1%97_Sheung_Yuen_Street_near_Plaza_Hollywood_December_2020_SS2_02.jpg | 鳳德道人字磚行人路、石路緣、瀝青車道、路燈、行道樹、石砌護土台基、西側外接花崗石階梯及後方鼓樓與迴廊層次 | 現場實景相片（2020-12-11，附 GPS 114.204303,22.34025） |
+| Wikimedia Commons · 蓮池龍頭與石欄近照（2020） | https://commons.wikimedia.org/wiki/File:HK_WTS_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E5%8D%97%E8%93%AE%E5%9C%92%E6%B1%A0_Nan_Lian_Garden_n_%E5%BF%97%E8%93%AE_Chi_Lin_Nunnery_December_2020_SS2_02.jpg | 斬假石花崗岩蓮池欄杆、壓頂石縫、石龍頭吐水口及溢水暗格、水線青苔濕痕、碧綠池面睡蓮葉與紫紅勒杜鵑盆景 | 現場實景相片（2020-12-11，附 GPS 114.204866,22.340044） |
+| Wikimedia Commons · 前庭銅蓮蕾花槽近照（2020） | https://commons.wikimedia.org/wiki/File:HK_WTS_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E5%8D%97%E8%93%AE%E5%9C%92%E6%B1%A0_Nan_Lian_Garden_n_%E5%BF%97%E8%93%AE_Chi_Lin_Nunnery_December_2020_SS2_06.jpg | 前庭深青灰板岩壓邊花槽、銅蓮花柱頭、荔枝面花崗石塊分縫與盆景松姿態 | 現場實景相片（2020-12-11，附 GPS 114.204738,22.339893） |
+| Wikimedia Commons · 平橋石柱蓮園木牌（2010） | https://commons.wikimedia.org/wiki/File:Bridge_to_the_Chi_Lin_Nunnery_(Hong_Kong).jpg | 平橋北端花崗石柱掛「蓮園」木牌、柱頂銅燈籠、山門石階左旁暗紫紅置石及前庭花崗石地磚 | 現場實景相片（2010-09-15） |
+| Wikimedia Commons · 天王殿石階與門扉（2016） | https://commons.wikimedia.org/wiki/File:HK_NLG_%E5%8D%97%E8%93%AE%E5%9C%92%E6%B1%A0_Nan_Lian_Garden_%E5%A4%A9%E7%8E%8B%E6%AE%BF_Hall_of_Celestial_King_front_entrance_stairs_visitors_Mar-2016_DSC.JPG | 天王殿十六級淺灰花崗石踏步、木扶手銅帽柱、入口木格柵門與室內透光層次 | 現場實景相片（2016-03-19） |
+| Wikimedia Commons · 大雄殿與觀音殿中庭（2013） | https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_IMG_4914.JPG | 第二進中庭草坡麥冬、置石、曲幹雲片松盆景、西配殿「觀音殿」豎匾（非橫匾）及大雄殿右起「殿雄大」橫匾 | 現場實景相片（2013-08-06） |
+| Wikimedia Commons · 大雄殿正面及台階（2012） | https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993843949).jpg | 大雄殿單檐廡殿頂（仿五台山佛光寺東大殿）、五開間深出檐七鋪作斗拱、右起「殿雄大」黑底金字匾額、卡其蓮花紋門簾、銅泡釘板門與十一級石階 | 現場實景相片（2012-03-12） |
+| Wikimedia Commons · 中庭銅蓮花寶燈與天王殿北面（2012） | https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993841667).jpg | 第二進中庭中央深青灰八角石座與銅蓮花寶燈、四塊草坡置石花壇、矮唐式花崗石柱燈、天王殿北立面與雙木幡竿 | 現場實景相片（2012-03-12） |
+| Wikimedia Commons · 鎏金鴟尾與屋脊構件（2012） | https://commons.wikimedia.org/wiki/File:Detail_of_the_roof_of_Chi-Lin_nunnery_2.JPG | 鎏金鴟尾彎月羽翼輪廓、外緣梳齒、聯珠蓮花圓紋、青灰啞光筒瓦與疊瓦正脊細部 | 現場近距實景相片（2012-09-16） |
+| Wikimedia Commons · 西門與東門對望（2012） | https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_East_Gate_(Hong_Kong).jpg | 東門與西門黑底金字右起牌匾（「門東」「門西」）、雙排石盆景軸線直穿中央銅長明燈 | 現場實景相片（2012-06-08） |
 
-還缺甚麼：北面山坡後方及藏經樓、僧舍背立面缺乏近距地面實景相片，僅由高空遠景與 OSM 輪廓推算層高、開間及白牆木構比例；各殿宇室內佛像僅作從門洞可見的明暗與金像剪影，未作全室內雕刻。
+還缺甚麼：北面山坡後方及藏經樓、僧舍背立面缺乏近距地面實景相片，僅由高空遠景與 OSM 輪廓推算層高、開間及白牆木構比例；藥師殿與藏經樓牌匾未見清晰實景近照，依「無照不編字」原則未於模型貼字；各殿宇室內佛像僅作從門洞可見的明暗與金像剪影，未作全室內雕刻。
 
 ## 事實清單
 
 | 事實 | 出處 | 模型是否符合 |
 |---|---|---|
-| 位置於鑽石山志蓮道五號（114.20511, 22.34054），中軸朝向 N30°E（heading 30°），南緣止於 Z = 79.95 m 銜接南蓮園池平橋（Y = 5.34 m） | OpenStreetMap 志蓮淨苑園區輪廓、OpenStreetMap 天王殿與大雄殿平面 | 符合，前庭高程與南蓮平橋平齊且零重疊（地圖上既有南蓮街景佔位待 Phase 2 加 if(!map) 門控） |
-| 地勢自南向北逐級抬升：鳳德道街面 0 m → 平橋前庭 5.34 m → 蓮池院 6.40 m → 天王殿及中庭 8.80 m → 大雄殿須彌座台基 10.60 m → 藏經樓 11.20 m | Wikimedia Commons · 山門與平橋正面、Wikimedia Commons · 蓮池院與天王殿軸線、Wikimedia Commons · 大雄殿正面及台階 | 符合，各級台階數目（7 級、16 級、11 級）與實景疊圖高度相合 |
-| 山門面闊三間進深兩間、單檐歇山頂，心間全通直望長明燈與天王殿，門楣掛右起「山門」黑底金字匾，左右接迴廊並設西門、東門 | 維基百科 · 志蓮淨苑建築形制、Wikimedia Commons · 山門與平橋正面、Wikimedia Commons · 山門匾額與直欞窗、Wikimedia Commons · 西門與東門對望 | 符合，心間貫通並配置山門、西門、東門牌匾及前庭志蓮淨苑銘牌與蓮園木牌 |
-| 第一進蓮池院設四個對稱方形下沉蓮池（各約 14.2 × 9.0 m），周圍配淺灰石欄與金色蓮蕾柱頭、石龍頭吐水口、碧綠水面荷葉與粉白紫蓮花、十六座須彌座石盆景羅漢松及中央高約 3.1 m 銅蓮花長明燈 | OpenStreetMap 天王殿與大雄殿平面、Wikimedia Commons · 蓮池院與天王殿軸線、Wikimedia Commons · 蓮池石龍頭與白石燈籠 | 符合，四池依 OSM 座標作真實下沉碧綠水盆並於近景補齊蓮花、龍頭吐水與 Blender 銅長明燈 |
-| 天王殿為面闊五間重檐歇山頂（上檐三間）加南面單檐抱廈，正脊兩端設大型鎏金鴟尾，上檐懸豎匾「天王殿」，前方左右立雙白石燈籠 | 維基百科 · 志蓮淨苑建築形制、Wikimedia Commons · 天王殿正面及十六級石階、Wikimedia Commons · 天王殿及鐘鼓樓鎏金寶頂 | 符合，抱廈脊頂低於天王殿豎匾底沿 0.46 m，重檐斗拱、雙鎏金鴟尾及雙 Blender 白石燈籠位置與疊圖吻合 |
-| 鼓樓（西）與鐘樓（東）對稱夾峙天王殿，設木構平座欄杆、四角攢尖頂與鎏金寶頂，懸「鼓樓」「鐘樓」豎匾，前方各有伸出廂廊 | OpenStreetMap 天王殿與大雄殿平面、Wikimedia Commons · 蓮池院與天王殿軸線、Wikimedia Commons · 天王殿及鐘鼓樓鎏金寶頂 | 符合，雙樓高度、平座、攢尖頂及 Blender 鎏金寶頂與疊圖高度對齊 |
-| 第二進中庭中央設八角石台及銅蓮花寶燈（大香爐），四側為草坡置石花壇與矮石燈，北側立雙木幡竿，東西由五開間觀音殿與藥師殿合圍 | Wikimedia Commons · 中庭銅蓮花寶燈與天王殿北面、OpenStreetMap 天王殿與大雄殿平面 | 符合，中庭寶燈以 Blender 製作，雙幡竿與配殿依實景配置 |
-| 大雄殿仿唐代五台山佛光寺東大殿，面闊五間進深四間（34.3 × 25.0 m），單檐廡殿頂配七鋪作斗拱及大型鎏金鴟尾，前掛右起「大雄殿」橫匾，中三間設板門門簾 | OpenStreetMap 天王殿與大雄殿平面、Wikimedia Commons · 大雄殿正面及台階 | 符合，依實景採單檐廡殿頂與檐下 7 層斗拱，總高 26.4 m 由 5.5 m 柱高及相片比例推算 |
-| 第三進藏經樓及兩翼念佛堂、普同塔、僧舍採用白粉牆嵌深褐木構與青灰瓦頂 | OpenStreetMap 天王殿與大雄殿平面、Wikimedia Commons · 大雄殿正面及台階 | 近似，輪廓依 OSM 定位，背立面及僧舍細節未有近照而作對稱推定 |
-| 材質配色：暖紅褐檜木柱梁、青灰陶筒瓦與淺灰蓮花瓦當、鎏金鴟尾與寶頂、淺灰花崗石台基與白石燈籠 | Wikimedia Commons · 鎏金鴟尾與屋脊構件、Wikimedia Commons · 山門與平橋正面、Wikimedia Commons · 大雄殿正面及台階 | 符合，木紋與瓦紋採用高明度中性貼圖避免 PBR 乘算發黑，呈真實唐式檜木與青灰陶瓦色澤 |
+| 【遠看 far】全院 97.8 × 165.1 × 26.7 m 依 N30°E（heading 30°）佈局，南緣止於 Z = 79.95 m 銜接南蓮園池平橋（Y = 5.34 m），遠景保持低面數且呈三進青灰瓦頂、暖褐檜木與淺灰花崗石台基輪廓 | OpenStreetMap 志蓮淨苑園區輪廓、OpenStreetMap 天王殿與大雄殿平面 | 符合，遠景僅 65,648 三角面 / 47 繪製次數 / 43 KB，地圖頂視與南蓮平橋零重疊 |
+| 【街邊 street】鳳德道沿街為紅褐人字磚行人路、花崗石路緣、瀝青路面、黃線、鍍鋅護欄、路燈、渠道格柵與成熟行道樹；志蓮道沿線配人字磚路、瀝青車道、圍牆與路燈；西門與東門設外接花崗石梯與實心石砌花壇台基 | Wikimedia Commons · 鳳德道與寺院石台基（2020）、OpenStreetMap 志蓮淨苑園區輪廓 | 符合，近景以共享 `HK_PROPS.roadside` 建構鳳德道與志蓮道，並為東西門梯級草坡補實心斬假石護土花壇底座 |
+| 【近看 near】三米內可見花崗石塊真實米制分縫、荔枝面顆粒、雨漬垂痕、牆腳濕氣暗化、木柱梁紋理、青灰筒瓦啞光起伏、蓮池溢水暗格與吐水水花 | Wikimedia Commons · 蓮池龍頭與石欄近照（2020）、Wikimedia Commons · 前庭銅蓮蕾花槽近照（2020） | 符合，近景材質於 `close/materials.js` 結合 `HK_PROPS.street` 與世界座標 `hkPos` 著色器，近距無拉伸貼圖，裸色大面僅 0.7% |
+| 【體量 massing】地勢自南向北逐級抬升：街面 0 m → 前庭 5.34 m → 蓮池院 6.40 m → 天王殿及中庭 8.80 m → 大雄殿須彌座 10.60 m → 藏經樓 11.20 m；山門單檐歇山、天王殿重檐歇山加抱廈、鐘鼓樓四角攢尖、大雄殿單檐廡殿頂（仿佛光寺東大殿） | OpenStreetMap 天王殿與大雄殿平面、維基百科 · 志蓮淨苑建築形制、Wikimedia Commons · 大雄殿正面及台階（2012） | 符合，各殿比例、屋頂形制與台階數目（7 級、16 級、11 級）皆與實景相合 |
+| 【金屬 metal】鎏金鴟尾（天王殿 2、大雄殿 2）與鐘鼓樓鎏金寶頂具視角反射金箔光澤；蓮池院銅長明燈、中庭銅蓮花寶燈、前庭銅蓮蕾柱頭與大雄殿銅泡釘呈深古銅啞光包漿 | Wikimedia Commons · 鎏金鴟尾與屋脊構件（2012）、Wikimedia Commons · 天王殿與蓮池院軸線（2026）、Wikimedia Commons · 中庭銅蓮花寶燈與天王殿北面（2012） | 符合，鎏金與古銅分別採高金屬度金箔與深暗古銅線性著色，與 2026 實景明暗一致 |
+| 【玻璃與開口 glass】天王殿下層格扇門具反光暗透玻璃格心、山門與各配殿設深褐木直欞窗與開啟門洞、鐘鼓樓平座窗洞夜景透出暖黃燈光 | Wikimedia Commons · 天王殿石階與門扉（2016）、Wikimedia Commons · 山門與平橋正面（2026） | 符合，開口皆有真實門洞進深、門扇轉角與反光玻璃材質 |
+| 【石材、磚、灰泥與瓦 masonry】全院庭院石地按實景分三帶鋪砌（中央磨光石板道、中軸縱向條石、四方蓮池 45° 斜鋪方石與池邊直條壓頂），石階每級踏面與踢面具切縫與磨耗，護土牆與台基採錯縫花崗石砌並帶水線青苔；屋頂採啞光青灰陶筒瓦與淺灰蓮花瓦當 | Wikimedia Commons · 天王殿與蓮池院軸線（2026）、Wikimedia Commons · 蓮池龍頭與石欄近照（2020）、Wikimedia Commons · 鎏金鴟尾與屋脊構件（2012） | 符合，全面取代舊版平白石塊，改由 `HK_PROPS.street` 搭配世界座標花崗石著色器呈現真實香港花崗岩肌理與鋪裝分區 |
+| 【標誌構件 signature】六款 Blender 5.2.6 LTS 雕刻專屬構件（鎏金鴟尾 × 4、唐式多層斗拱 × 200、銅蓮花長明燈 × 1、白石唐式燈籠 × 2、鎏金寶頂 × 2、中庭銅蓮花寶燈 × 1），加上 11 塊實景核對牌匾（蓮園、平橋、門山、門西、門東、苑淨蓮志、天王殿、鼓樓、鐘樓、觀音殿豎匾、殿雄大） | Wikimedia Commons · 鎏金鴟尾與屋脊構件（2012）、Wikimedia Commons · 天王殿與蓮池院軸線（2026）、Wikimedia Commons · 大雄殿與觀音殿中庭（2013）、Wikimedia Commons · 平橋石柱蓮園木牌（2010） | 符合，全數 6 款 Blender 構件重建位元組一致且雙近景實例數完全相同；所有貼字牌匾均有對應實景相片佐證 |
+| 【入口 entrance】平橋前庭設「平橋」石碑、「蓮園」木牌、銅蓮蕾花槽、七級石階、山門石階左旁暗紫紅置石、紅地墊、開啟銅釘雙扇門及直望長明燈與天王殿的貫通軸線 | Wikimedia Commons · 山門與平橋正面（2026）、Wikimedia Commons · 平橋石柱蓮園木牌（2010） | 符合，平橋石碑落座於石台基、山門心間經射線抽查貫通無阻 |
+| 【內部 interior】山門內鋪深灰板岩地與酒紅地墊並配懸掛宮燈與雙置石；天王殿內可見木格子門屏與暖金彌勒佛壇剪影；大雄殿中三間掛卡其蓮花紋門簾、側間配銅泡釘板門、幽暗殿內透出三尊鎏金佛像與背光輪廓 | Wikimedia Commons · 天王殿石階與門扉（2016）、Wikimedia Commons · 大雄殿正面及台階（2012） | 符合，各殿主門洞後方均具深暗室內空間、柱網與暖金佛壇層次，不作空殼貼圖 |
+| 【園景與綠化 planting】全面採用共享 `HK_PROPS.garden` 與 `HK_PROPS.tree`：蓮池院 16 座及前庭 6 座束腰石槽配曲幹多層雲片羅漢松／黑松盆景與紫紅勒杜鵑盆景；四座下沉碧綠蓮池鋪帶葉脈缺刻睡蓮葉與粉白紫荷花；中庭四塊起伏深綠麥冬草坡置層理山石、雲片松與矮唐石燈；東西門梯級花壇與園區四周配成熟榕樹及針闊葉林帶 | Wikimedia Commons · 天王殿與蓮池院軸線（2026）、Wikimedia Commons · 大雄殿與觀音殿中庭（2013）、Wikimedia Commons · 蓮池龍頭與石欄近照（2020） | 符合，全面取代舊版簡易圓球與圓錐松樹，曲幹枝杈、雲片層次、紫紅勒杜鵑與深綠草坡均以 `HK_PROPS.garden` 及 `HK_PROPS.tree` 生成 |
+| 【周邊與街區 context】南緣止於 Z = 79.95 m 精準銜接南蓮園池平橋，以 `replacesScenery` 隱藏地圖上舊南蓮山門佔位；鳳德道與志蓮道邊界收束整潔，背立面及僧舍依 OSM 輪廓與高空遠景對稱銜接 | OpenStreetMap 志蓮淨苑園區輪廓、Wikimedia Commons · 鳳德道與寺院石台基（2020） | 近似，主院落及鳳德道／平橋銜接均實測對齊；北坡背立面及兩翼僧舍缺地面近照而作對稱推定 |
 
 ## 專屬構件與工法
 
 | 構件 | 形態 | 工法 | 公開參考 | 選擇理由 | 重建腳本 | 實作檔（相對 src） | 工廠 | 視角 | 對照及限制 |
 |---|---|---|---|---|---|---|---|---|---|
-| 唐式鎏金鴟尾 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Detail_of_the_roof_of_Chi-Lin_nunnery_2.JPG | 彎月羽翼輪廓、外緣梳齒、聯珠蓮紋與卷雲浮雕無法以規則幾何表現 | studio/tools/chi-lin/chiwen.py | landmarks/chi-lin/close/chiwen.js | chiLinChiwen | mainhall | 雙近景各 4 件（天王殿 2、大雄殿 2），對照近照與疊圖還原彎月輪廓與聯珠節奏，卷雲細雕簡化 |
-| 唐式多層斗拱鋪作 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993843949).jpg | 櫨斗欹殺、卷殺華拱、批竹昂嘴與層疊散斗須實體三維交錯 | studio/tools/chi-lin/dougong.py | landmarks/chi-lin/close/dougong.js | chiLinDougong | mainhall | 雙近景各 200 組以實例合批掛載於山門、天王殿、鐘鼓樓、配殿、藏經樓與大雄殿檐下，已校正落位零穿頂 |
-| 蓮池院銅蓮花長明燈 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_9,_Mar_06.JPG | 凹弧瓜稜銅柱、仰蓮盤、六角燈室與捲角翹檐輪廓細緻 | studio/tools/chi-lin/lantern.py | landmarks/chi-lin/close/lantern.js | chiLinBronzeLantern | lotus | 雙近景各 1 座置於四池中軸交點，疊圖與實物重合，鏤空窗格以暖光燈芯與轉角柱呈現 |
-| 白石唐式燈籠 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_(218927973).jpeg | 仰蓮基座、八角柱身、雙層蓮台、六角翹檐傘蓋與相輪寶珠立體轉折複雜 | studio/tools/chi-lin/stone-lantern.py | landmarks/chi-lin/close/stone-lantern.js | chiLinStoneLantern | tianwang | 雙近景各 2 座分列天王殿中軸石階兩側，與疊圖位置吻合，細微浮雕以分面體塊表達 |
-| 鐘鼓樓鎏金寶頂 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Hong_Kong_-_Chi_Lin_Nunnery_main_building.jpg | 方形露盤過渡至仰蓮座、寶瓶與火焰寶珠的複合迴轉曲面 | studio/tools/chi-lin/finial.py | landmarks/chi-lin/close/finial.js | chiLinBaoDing | tianwang | 雙近景各 2 件立於鐘樓與鼓樓四角攢尖頂尖端，依 2013 後鎏金版上色並與疊圖吻合 |
-| 中庭銅蓮花寶燈（大香爐） | sculpt | blender | https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993841667).jpg | 束腰仰蓮底座、鼓腹爐身、八角波浪蓮蓋與火焰寶珠具獨特剪影 | studio/tools/chi-lin/censer.py | landmarks/chi-lin/close/censer.js | chiLinLotusCenser | courtyard | 雙近景各 1 座置於中庭八角白石台，細部透雕紋樣以凹凸輪廓示意 |
-| 寺院台基、柱網與舉折屋面 | measured | parametric | https://www.openstreetmap.org/way/109743732 | 各殿面闊進深、四池位置、石階級數及舉折起翹可按米精確量測參數化組裝 | - | landmarks/chi-lin/chi-lin.js | - | overview | 全區依 OSM 實測平面建立，背立面及僧舍細節由對稱規則推演 |
-| 常設牌匾書法 | graphic | vector | https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_19,_Mar_06.JPG | 山門、天王殿、大雄殿、鐘樓、鼓樓、西門、東門、觀音殿、藥師殿、藏經樓、志蓮淨苑及蓮園皆為平面描字框匾 | - | landmarks/chi-lin/close/details.js | - | shanmen | 以高解析度 Canvas 繪製右起楷書金字、雙線金框及朱印，非原拓向量字模 |
-| 檜木、青灰瓦、花崗石與水面 | surface | material | https://commons.wikimedia.org/wiki/File:20260807_Shan_Men,_Chi_Lin_Nunnery.jpg | 按米校準的木紋、石材分縫、筒瓦肋光澤與蓮池天光反射 | - | landmarks/chi-lin/chi-lin.js | - | lotus | 程序化紋理與 makeHKFinishes 共同表現斜光與接觸層次，風化屬程序模擬 |
+| 唐式鎏金鴟尾 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Detail_of_the_roof_of_Chi-Lin_nunnery_2.JPG | 彎月羽翼輪廓、外緣梳齒、聯珠蓮紋與卷雲浮雕無法以規則幾何表現 | studio/tools/chi-lin/chiwen.py | landmarks/chi-lin/close/chiwen.js | chiLinChiwen | mainhall | 雙近景各 4 件（天王殿 2、大雄殿 2），對照近照還原彎月輪廓與聯珠節奏，卷雲細雕簡化 |
+| 唐式多層斗拱鋪作 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993843949).jpg | 櫨斗欹殺、卷殺華拱、批竹昂嘴與層疊散斗須實體三維交錯 | studio/tools/chi-lin/dougong.py | landmarks/chi-lin/close/dougong.js | chiLinDougong | mainhall | 雙近景各 202 組以實例合批掛載於山門、天王殿、抱廈、鐘鼓樓、配殿、藏經樓與大雄殿檐下，零穿頂 |
+| 蓮池院銅蓮花長明燈 | sculpt | blender | https://commons.wikimedia.org/wiki/File:20260807_Hall_of_Celestial_Kings,_Chi_Lin_Nunnery.jpg | 凹弧瓜稜銅柱、仰蓮盤、六角燈室與捲角翹檐輪廓細緻 | studio/tools/chi-lin/lantern.py | landmarks/chi-lin/close/lantern.js | chiLinBronzeLantern | lotus | 雙近景各 1 座置於四池中軸交點，與 2026 實景重合，鏤空窗格以暖光燈芯與轉角柱呈現 |
+| 白石唐式燈籠 | sculpt | blender | https://commons.wikimedia.org/wiki/File:20260807_Hall_of_Celestial_Kings,_Chi_Lin_Nunnery.jpg | 仰蓮基座、八角柱身、雙層蓮台、六角翹檐傘蓋與相輪寶珠立體轉折複雜 | studio/tools/chi-lin/stone-lantern.py | landmarks/chi-lin/close/stone-lantern.js | chiLinStoneLantern | tianwang | 雙近景各 2 座分列天王殿中軸石階兩側，與 2026 實景位置吻合 |
+| 鐘鼓樓鎏金寶頂 | sculpt | blender | https://commons.wikimedia.org/wiki/File:20260807_Hall_of_Celestial_Kings,_Chi_Lin_Nunnery.jpg | 方形露盤過渡至仰蓮座、寶瓶與火焰寶珠的複合迴轉曲面 | studio/tools/chi-lin/finial.py | landmarks/chi-lin/close/finial.js | chiLinBaoDing | tianwang | 雙近景各 2 件立於鐘樓與鼓樓四角攢尖頂尖端，與 2026 實景鎏金寶頂比例吻合 |
+| 中庭銅蓮花寶燈（大香爐） | sculpt | blender | https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993841667).jpg | 束腰仰蓮底座、鼓腹爐身、八角波浪蓮蓋與火焰寶珠具獨特剪影 | studio/tools/chi-lin/censer.py | landmarks/chi-lin/close/censer.js | chiLinLotusCenser | courtyard | 雙近景各 1 座置於中庭八角深青灰石台，細部透雕紋樣以凹凸輪廓示意 |
+| 寺院台基、柱網與舉折屋面 | measured | parametric | https://www.openstreetmap.org/way/109743732 | 各殿面闊進深、四池位置、石階級數、東西門外階及舉折起翹可按米精確量測組裝 | - | landmarks/chi-lin/chi-lin.js | - | overview | 全區依 OSM 實測平面建立，背立面及僧舍細節由對稱規則推演 |
+| 常設牌匾書法與殿內門扉 | graphic | vector | https://commons.wikimedia.org/wiki/File:20260807_Shan_Men,_Chi_Lin_Nunnery.jpg | 11 塊實景核對牌匾（含觀音殿豎匾與蓮園木牌）、門簾蓮紋及殿內隔扇均為平面描繪與精細組件 | - | landmarks/chi-lin/close/details.js | - | shanmen | 以高解析度 Canvas 繪製右起楷書金字與雙線金框，移除無近照佐證之未核字匾 |
+| 花崗石鋪裝、牆面、檜木、青灰瓦與水面 | surface | material | https://commons.wikimedia.org/wiki/File:HK_WTS_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E5%8D%97%E8%93%AE%E5%9C%92%E6%B1%A0_Nan_Lian_Garden_n_%E5%BF%97%E8%93%AE_Chi_Lin_Nunnery_December_2020_SS2_02.jpg | 以 `HK_PROPS.street` 與世界座標米制著色器表現三帶花崗石鋪裝、錯縫石台基、石階磨耗、青苔水線與啞光陶瓦 | - | landmarks/chi-lin/close/materials.js | - | lotus | 線性 RGB 校準花崗石、古銅、鎏金、麥冬草坡、層理山石與碧綠鏡面池水，近看零拉伸 |
+| 庭園盆景松、勒杜鵑、草坡與荷池植栽 | measured | parametric | https://commons.wikimedia.org/wiki/File:20260807_Hall_of_Celestial_Kings,_Chi_Lin_Nunnery.jpg | 以共享 `HK_PROPS.garden` 建構曲幹雲片羅漢松／黑松、紫紅勒杜鵑盆景、起伏草坡置石、針闊葉林與荷花睡蓮 | - | landmarks/chi-lin/close/planting.js | - | courtyard | 全院盆景、草坡與周邊植栽於近景生成並合批，遠景另保留輕量樹冠維持低面數 |
+| 鳳德道與志蓮道沿街街具 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_WTS_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E9%B3%B3%E5%BE%B7%E9%81%93_Fung_Tak_Road_%E4%B8%8A%E5%85%83%E8%A1%97_Sheung_Yuen_Street_near_Plaza_Hollywood_December_2020_SS2_02.jpg | 以共享 `HK_PROPS.roadside` 鋪設人字磚行人路、石路緣、瀝青路面、護欄、路燈、沙井蓋、渠格與垃圾桶 | - | landmarks/chi-lin/close/street.js | - | shanmen | 嚴格收束於 Z = 79.90 m 以北，零入侵南蓮平橋範圍 |
 
 ## 對照記錄
 
 | 與甚麼比、哪個方向 | 怎麼比的（命令或方法） | 發現的差異 | 處理結果 |
 |---|---|---|---|
-| 山門與平橋正面（南偏西 210°） | `npm run compare -- chi-lin shots/chi-lin/refs/extra/extra_25.jpg --from 114.20462,22.339735 --eye 7.6 --aim 11.2 --fov 52 --name shanmen` | 首輪木色及瓦色過深且斗拱穿出屋頂、階梯被底塊遮住、腳本名含底線 | 改高明度中性貼圖校正檜木紅褐與青灰瓦色，降斗拱落位至檐下，重建逐級明階，重命名 `stone-lantern.js`，疊圖山門屋脊、牌匾、中門洞及長明燈完全重合 |
-| 蓮池院與天王殿軸線（南偏西 210°） | `npm run compare -- chi-lin shots/chi-lin/refs/09.jpg --bearing 210 --distance 53 --eye 8.3 --aim 13.2 --fov 60 --name lotus` | 首輪第一進實心台基遮蓋了四個下沉蓮池水面，盆景樹冠過圓 | 下沉第一進底板 0.65 m 露出四座碧綠蓮池與荷葉蓮花，盆景改多簇刻面雲片樹冠，疊圖銅長明燈、雙白石燈籠、天王殿與鐘鼓樓輪廓高度一致 |
-| 天王殿正面及十六級石階（南偏西 210°） | `npm run compare -- chi-lin shots/chi-lin/refs/extra/extra_16.jpg --bearing 210 --distance 37 --eye 8.2 --aim 13.2 --fov 58 --name tianwang` | 第二輪天王殿抱廈正脊略遮擋「天王殿」豎匾底沿，「中庭與大雄殿」機位落入天王殿屋頂內 | 調低抱廈屋脊並微升豎匾清出 0.46 m 淨空，調整 courtyard 機位至 Z = -3.3 m 中庭內，疊圖十六級石階、抱廈、豎匾、七鋪作斗拱與雙鎏金鴟尾全數吻合 |
+| 山門與平橋正面（2026-08-07 `64.jpg`、2010 `66.jpg`） | `npm run match -- chi-lin --all`（`64-r1.jpg`、`66-r1.jpg`、`view-shanmen.png`） | 舊版石地、石階與花槽呈大片平白無肌理，盆景為簡化多面體；平橋石碑略離地；前庭原掛無實景佐證的「志蓮淨苑」橫匾 | 改以 `HK_PROPS.street` + 世界座標花崗石著色器鋪砌磨光石板與切縫石階；以 `HK_PROPS.garden` 重建曲幹雲片盆景松；增設平橋石碑基座；移除未核前庭匾額並把「苑淨蓮志」橫匾歸位至天王殿抱廈門楣 |
+| 蓮池院與天王殿軸線（2026-08-07 `65.jpg`、2020 `49.jpg`、2016 `44.jpg`、`45.jpg`） | `npm run match -- chi-lin --all`（`65-r1.jpg`、`49-r1.jpg`、`44-r1.jpg`、`45-r1.jpg`、`view-lotus.png`） | 舊版庭院缺乏中央磨光道與 45° 斜鋪花崗石分區、石欄過白、缺紫紅勒杜鵑盆景與睡蓮葉脈、盆景松單薄；初期線性著色令草坡偏淡薄荷色、古銅偏亮 | 重寫 `close/materials.js` v3 校準線性 RGB（斬假石欄、水線青苔、深碧綠池面、古銅與鎏金）；依 2026 實景於 `close/planting.js` 補齊 16 座雲片羅漢松與紫紅勒杜鵑盆景、葉脈缺刻睡蓮葉與荷花、龍頭吐水與溢水暗格 |
+| 第二進中庭與大雄殿（2013 `42.jpg`、2012 `19.jpg`、`20.jpg`） | `npm run match -- chi-lin --all`（`42-r1.jpg`、`19-r1.jpg`、`20-r1.jpg`、`view-courtyard.png`、`view-mainhall.png`） | 舊版「觀音殿」牌匾誤作橫匾；大雄殿台基單位盒 UV 拉伸令石紋條狀失真；中庭花壇缺矮石燈與層理山石；殿內缺卡其蓮花門簾與金像景深 | 將「觀音殿」改為實景豎匾並移除無近照之藥師殿／藏經樓貼字；全石牆改世界座標米制著色器徹底消除 UV 拉伸；中庭補齊深綠麥冬草坡、層理置石、曲幹雲片松與矮唐式石燈；大雄殿補卡其蓮花門簾、銅泡釘板門與幽暗金佛內殿 |
+| 鳳德道與八向人眼高度街景（2020 `61.jpg`、`62.jpg`、八向 8m / 3m 眼高圖） | `npm run match -- chi-lin --all`（`61-r1.jpg`、`62-r1.jpg`、`eye-street-r1.jpg`、`eye-near-r1.jpg`） | 首輪自檢發現西門與東門外梯旁 Y = 2.2 m 草坡花壇下方懸空無擋土座 | 以 `HK_PROPS.roadside` 建構鳳德道／志蓮道磚路與路燈街具，並於 `chi-lin.js` 為東西門梯級花壇補實心錯縫花崗石護土座（Y = 0–2.22 m），複檢 `eye-street-r1.jpg` 與 `61-r1.jpg` 確認完全貼地穩固 |
+| 第 2 輪針對盲審 20 項差異全院精修（`64/65/66/44/20/42/19/49/02/52/61/57.jpg` + 八向眼高） | `npm run match -- chi-lin --all`（Round 2 40 張相關實景 + 16 張八向人眼高度圖） | 首輪盲審指出木構偏磚紅、瓦面偏淺灰藍、外牆水漬壁紙重複、天王殿抱廈壓扁遮擋「苑淨蓮志」、大雄殿「殿雄大」過低且缺直櫺窗與深橄欖門簾、鴟尾偏瘦帶鋸齒且缺銀灰鬼瓦、配亭簡化、幢竿呈粗短 T 字、山門左側奇石穿扶手、鳳德道對稱盲梯、亮綠塑膠草丘與志蓮道東牆遮蓋行人路 | 全面壓深檜木至焦茶／深胡桃褐、屋瓦改深炭黑密集筒瓦加銀灰蓮花瓦當與弧頂鬼瓦；移除外牆重複水漬；抬高天王殿抱廈清出三層疊簷與「苑淨蓮志」淨空；大雄殿「殿雄大」上移至斗拱下並補直櫺窗、深橄欖門簾、銅鋪首釘門與幽暗金佛內殿；Blender 重雕渾厚鴟尾、鏤空銅格柵長明燈與金珠頂香爐；重建配亭外露樑架懸魚與高細幢竿；取消南牆盲梯改建平橋西側帶石欄斜梯、西門斜垂帶及貫通志蓮道磚面行人路；全院草坡改高細節深橄欖麥冬紋理並補齊束腰灰石座陶盆與白牆水平玻璃窗帶 |
+
+| 第 3 輪修補剩餘 2 項中度差異（#15 附屬白牆樓水平玻璃窗帶、#20 蓮池院迴廊內景） | `node tools/match.mjs chi-lin --only 40,41,43,44,50,65`（`43-r3.jpg`、`41-r3.jpg`、`50-r3.jpg`、`view-mainhall.png`、`sheet.png`、`eye-street-r3.jpg`） | 第 2 輪盲審 10/12 項通過、19/20 差異確認解決，僅餘北及兩翼白牆樓因 `sz=-1` 偏移埋沒玻璃窗帶、以及 `50-r2.jpg` 迴廊山牆尖端透天縫隙與封閉暗頂 | 修正 `plasterAll` 四面窗帶貼面偏移並換用不透明天空反射暗玻璃 `m.annexGlass`（東廂兩層連窗、北西翼上層連窗）；為蓮池院迴廊加 `cloisterInner` 開敞庭院柱廊、低木欄與內側木護牆線腳、收齊南北迴廊轉角交接、封實山牆與外牆接縫、增設暖反射木椽天棚 `m.cloisterSoffit` 與月梁脊檁，並將唐式木方燈居中垂掛於月梁之下 |
 
 ## 交付複核
 
-模型版本 2f7138094cf77aaacebe
+模型版本 eb84aca70993ebc075eb
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
-| 體量與比例 | overview | OpenStreetMap 天王殿與大雄殿平面 | 全院三進四合院軸線、各殿長寬比、逐級抬升台基及南緣銜接平橋位置 | 符合 | 全院 94 × 163 × 26.4 m 依 OSM 實測定位，南緣 Z = 79.95 m 精準接平橋且零入侵 |
-| 入口與動線 | shanmen | Wikimedia Commons · 山門與平橋正面 | 平橋前庭花槽、七級石階、山門心間全通直望長明燈與天王殿及右起「山門」牌匾 | 符合 | 修正逐級石階並經射線抽查驗證心間貫通無阻，山門前石盆景數量精簡示意 |
-| 專屬構件 | mainhall | Wikimedia Commons · 鎏金鴟尾與屋脊構件 | 大雄殿單檐廡殿頂、200 組 Blender 斗拱檐下落位、4 件鎏金鴟尾、銅長明燈、雙白石燈籠、雙鎏金寶頂與中庭寶燈 | 符合 | 修正首輪斗拱穿頂與抱廈遮匾問題，全部 6 款 Blender 構件通過 --rebuild 位元組一致驗證 |
-| 側背與屋頂 | roof | Wikimedia Commons · 大雄殿正面及台階 | 大雄殿單檐廡殿頂、天王殿重檐歇山頂、鐘鼓樓四角攢尖頂及後方藏經樓與僧舍白牆木構 | 近似 | 主殿與四合院屋頂形制均與實景一致，北面背立面及僧舍細節因缺近照採對稱推定 |
-| 材質與街區 | lotus | Wikimedia Commons · 蓮池院與天王殿軸線 | 暖紅褐檜木紋理、青灰筒瓦與蓮花瓦當、四座下沉碧綠蓮池與荷花、石欄金蓮蕾及刻面羅漢松盆景 | 符合 | 修正貼圖乘算發黑與下沉水盆遮蓋問題，風化及水波紋為程序模擬 |
-| 地圖近景 | map-close | Wikimedia Commons · 蓮池院與天王殿軸線 | 對照單體與 map-close 的斗拱、蓮池、銅燈、鎏金鴟尾及與南蓮平橋接駁 | 符合 | mapExterior 與 viewer 同為 584,464 面且 6 款 Blender 件實例數全同，地圖點擊拾取通過；已以 `replacesScenery` 於地圖隱藏南蓮舊街景佔位，與南蓮平橋無縫銜接零重疊 |
+| 體量與比例 | overview | OpenStreetMap 天王殿與大雄殿平面 | 全院三進四合院軸線、天王殿三層疊簷抱廈、配亭外露山牆樑架、高細雙幢竿、平橋西側斜梯及南緣銜接平橋位置 | 符合 | 全院 97.8 × 166.0 × 26.2 m 依 OSM 實測定位，抱廈高出側廊無碰撞，南緣 Z = 79.95 m 精準接平橋且零重疊 |
+| 入口與動線 | shanmen | Wikimedia Commons · 山門與平橋正面（2026） | 平橋「平橋」石碑、「蓮園」木牌、銅蓮花柱頭與柱燈、七級石階、退後靠牆黑潤太湖石、山門門檻紅墊與敞開銅釘門扇 | 符合 | 修正奇石位置零穿扶手、縮短門內紅墊至門檻、改進平橋銅柱燈與蓮花寶珠，山門貫通射線抽查通過 |
+| 專屬構件 | mainhall | Wikimedia Commons · 鎏金鴟尾與屋脊構件（2012） | 大雄殿單檐廡殿頂、202 組 Blender 斗拱、4 件重雕渾厚鎏金鴟尾、鏤空格柵銅長明燈、白石燈籠、鎏金寶頂、金珠頂香爐、銀灰鬼瓦、銅風鐸與 11 塊實景牌匾 | 符合 | 全部 6 款 Blender 5.2.6 LTS 構件通過 `--rebuild` 位元組一致驗證；「苑淨蓮志」與「殿雄大」完全無遮擋零穿插 |
+| 側背與屋頂 | roof | Wikimedia Commons · 大雄殿正面及台階（2012） | 大雄殿單檐廡殿頂、天王殿重檐歇山頂、鐘鼓樓四角攢尖頂、深炭黑密集筒瓦與蓮花瓦當、以及藏經樓／附屬樓深褐框水平玻璃窗帶 | 近似 | 主殿屋頂、水平玻璃窗帶及北／東側高台基腰線植栽收邊皆已核對調整，北坡背立面細節因缺近照採對稱推定 |
+| 材質與街區 | lotus | Wikimedia Commons · 天王殿與蓮池院軸線（2026） | 深焦茶檜木、炭黑筒瓦、潔淨銀灰無重複水漬花崗石台基、束腰灰石座陶盆羅漢松與自然紫紅勒杜鵑、唐式出頭蓮池石欄與石龍頭噴水、深橄欖麥冬草坡、以及貫通的鳳德道／志蓮道磚面街具 | 符合 | 全面以 `HK_PROPS.street` / `garden` / `roadside` / `tree` 與線性世界座標著色器重造，近看 3 m 零拉伸且裸色大面僅 1.2% |
+| 地圖近景 | map-close | Wikimedia Commons · 鳳德道與寺院石台基（2020） | 對照單體與 `map-close.png` 的深炭黑瓦與深褐木構反差、盆景松、勒杜鵑、斗拱、6 款 Blender 件及與南蓮平橋接駁 | 符合 | `mapExterior` 與 `viewer` 同為 589,601 面且 6 款 Blender 件實例數全同，`terrain` 0 / 0，地圖點擊拾取通過 |
+
+## 差異清單
+
+由沒有參與建模的複核者，把模型和這裡有日期的實景照片並排比對後填寫（`npm run match`，標準見 studio/QUALITY.md）。
+
+實景狀態 2026-08
+
+建模者 Antigravity Builder
+
+### 複核輪次
+
+| 輪次 | 複核者 | 模型版本 | 行人視角 |
+|---|---|---|---|
+| 1 | Independent Photo-Match Reviewer (research subagent) | 407df04680d181873cc7 | 街上 8、近牆 8 |
+| 2 | Independent Photo-Match Reviewer (research subagent) | 44033f017c924f680a00 | 街上 8、近牆 8 |
+| 3 | Independent Photo-Match Reviewer (research subagent) | eb84aca70993ebc075eb | 街上 8、近牆 8 |
+
+### 逐項結論
+
+| 標準 | 結論 | 依據 |
+|---|---|---|
+| 地圖遠看 | 合格 | [2026-08-07](https://commons.wikimedia.org/wiki/File:20260807_Hall_of_Celestial_Kings,_Chi_Lin_Nunnery.jpg) map.png、map-top.png、map-close.png與viewer.png延續第2輪水準且無退步：深炭黑屋頂、深咖木構與淺灰花崗石庭院反差鮮明，三進中軸及南接平橋輪廓清晰，北側及兩翼白牆院舍新增深色窗帶亦令遠景更顯層次（沿用第 2 輪） |
+| 街上看 | 合格 | [2007-04](https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_02.JPG) eye-street-r3.jpg全八向與41-r3.jpg確認無退步並更臻完善：四周台基石牆潔淨無重複水漬；東側志蓮道（75°、41-r3.jpg）磚砌行人路、護欄、路燈與上方白牆深褐框水平玻璃窗帶銜接自然；南側鳳德道及西門斜垂帶階梯維持第2輪品質；11句已核實匾額文字均完整無遮擋且無新增未核實文字（北側-Z與東側+X寺院本體外牆仍缺近年街景實拍） |
+| 走近看 | 合格 | [2026-08-07](https://commons.wikimedia.org/wiki/File:20260807_Shan_Men,_Chi_Lin_Nunnery.jpg) eye-near-r3.jpg全八向、41-r3.jpg、50-r3.jpg與view-mainhall.png近看均具豐富材質與收口細節：自然花崗石砌縫、深炭黑筒瓦與圓形瓦當、深橄欖苔蘚坡地、多格深框反光玻璃窗、迴廊密排木椽與懸掛方燈、銅門釘鋪首與磚砌行人路，無透縫、懸空或平塗退步 |
+| 體量與比例 | 合格 | [2026-08-07](https://commons.wikimedia.org/wiki/File:20260807_Hall_of_Celestial_Kings,_Chi_Lin_Nunnery.jpg) 天王殿抱廈與重檐主殿三層疊簷、山門歇山頂、蓮池東西配亭外露山牆桁架、中庭修長雙幢竿、五開間大雄殿、鐘鼓樓及南側台基樓梯均與第2輪一致，sheet.png與view-*.png無形體退步（沿用第 2 輪） |
+| 金屬 | 合格 | [2020-12-11](https://commons.wikimedia.org/wiki/File:HK_WTS_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E5%8D%97%E8%93%AE%E5%9C%92%E6%B1%A0_Nan_Lian_Garden_n_%E5%BF%97%E8%93%AE_Chi_Lin_Nunnery_December_2020_SS2_06.jpg) 銅長明燈、中庭銅香爐與暖金珠頂、平橋銅蓮花寶珠與柱燈、門上銅鋪首圓釘、簷角風鐸及鎏金鴟尾與鐘鼓樓金頂在65-r3.jpg、44-r3.jpg與view-*.png中保持古銅與鎏金質感且無退步（沿用第 2 輪） |
+| 玻璃 | 合格 | [2015-02-17](https://commons.wikimedia.org/wiki/File:Hong_Kong_-_Chi_Lin_Nunnery_main_building.jpg) 差異#15已徹底修復：北側及東西兩翼所有白牆附屬院舍（41-r3.jpg、43-r3.jpg天王殿與鐘樓間、40-r3.jpg、view-mainhall.png左右後側、sheet.png各面及eye-street-r3.jpg 75°）均已補出清晰的深褐木框多格水平玻璃窗帶，具自然微弱天光反光與深暗室內層次；同時65-r3.jpg銅長明燈格柵玻璃與44-r3.jpg天王殿內側玻璃門保持清晰一致 |
+| 石材磚瓦 | 合格 | [2026-08-07](https://commons.wikimedia.org/wiki/File:20260807_Shan_Men,_Chi_Lin_Nunnery.jpg) 深焦茶檜木、深炭黑密集筒瓦與蓮花瓦當／弧頂鬼瓦、潔淨花崗石台基砌面及蓮池尋杖欄杆與石龍頭在43-r3.jpg、44-r3.jpg、65-r3.jpg與eye-street-r3.jpg均保持第2輪水準，無退步（沿用第 2 輪） |
+| 標誌構件 | 合格 | [2012-03-12](https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993843949).jpg) 飽滿唐風鎏金鴟尾、弧頂銀灰鬼瓦、大雄殿高懸「殿雄大」配直櫺上窗與暗紋垂簾、清晰無遮「苑淨蓮志」、銅長明燈、中庭香爐與石龍頭噴水弧線在view-mainhall.png、65-r3.jpg與44-r3.jpg中均完好無退步（沿用第 2 輪） |
+| 入口與地面層 | 合格 | [2010-09-15](https://commons.wikimedia.org/wiki/File:Bridge_to_the_Chi_Lin_Nunnery_(Hong_Kong).jpg) 山門外黑色奇石穩坐石座、門內狹長紅墊與敞開釘板門、平橋柱燈、天王殿白格屏門、大雄殿與觀音殿實深入口在view-shanmen.png、44-r3.jpg與view-courtyard.png中均完好無退步（沿用第 2 輪） |
+| 室內 | 合格 | [2020-12-11](https://commons.wikimedia.org/wiki/File:HK_WTS_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E5%8D%97%E8%93%AE%E5%9C%92%E6%B1%A0_Nan_Lian_Garden_n_%E5%BF%97%E8%93%AE_Chi_Lin_Nunnery_December_2020_SS2_05.jpg) 差異#20已徹底修復：50-r3.jpg蓮池院迴廊屋脊山牆尖端與左側牆縫已完全封實、零透天縫隙；頂棚清晰呈現暖光映照的密排深褐木椽、脊檁與橫樑，中軸懸掛兩盞暖光唐式木方燈；面向庭院一側改為通透開敞木柱廊配低木欄，清晰望見院內盆景與石欄；大雄殿、天王殿、觀音殿與山門內景亦維持第2輪水準 |
+| 綠植 | 合格 | [2026-08-07](https://commons.wikimedia.org/wiki/File:20260807_Hall_of_Celestial_Kings,_Chi_Lin_Nunnery.jpg) 中庭與東西側深橄欖苔蘚坡地配天然景石與深銅帽低石欄、蓮池束腰花崗石座盆景與沉穩色調九重葛、以及深暗反光池面成叢荷葉在65-r3.jpg、eye-near-r3.jpg與view-courtyard.png中均保持第2輪品質且無退步（沿用第 2 輪） |
+| 周邊 | 合格 | [2020-12-11](https://commons.wikimedia.org/wiki/File:HK_WTS_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E9%B3%B3%E5%BE%B7%E9%81%93_Fung_Tak_Road_%E4%B8%8A%E5%85%83%E8%A1%97_Sheung_Yuen_Street_near_Plaza_Hollywood_December_2020_SS2_02.jpg) 南側鳳德道單側帶石欄樓梯與行人路護欄、平橋與南蓮園池對接（map.png、map-top.png、map-close.png）、東側志蓮道行人路護欄與北東高台基雙腰線及喬木在eye-street-r3.jpg與sheet.png中保持完好無退步（沿用第 2 輪） |
+
+### 差異
+
+| 部位 | 項目 | 照片 | 實景 | 模型 | 嚴重度 | 處理 | 輪次 | 狀態 |
+|---|---|---|---|---|---|---|---|---|
+| 全院檜木柱網、斗拱、額枋與木欄杆顏色 | 石材磚瓦 | [2026-08-07](https://commons.wikimedia.org/wiki/File:20260807_Shan_Men,_Chi_Lin_Nunnery.jpg) | 64.jpg、65.jpg、44.jpg、20.jpg全院仿唐檜木結構呈極深濃的焦茶／深咖褐色（暗處近黑褐、受光處為沉穩深胡桃褐） | 全院柱子、斗拱、直櫺窗與欄杆均呈高飽和磚紅／橘褐色，觀感偏向清代或嶺南紅漆廟宇 | 嚴重 | 將所有木構基礎色大幅降明度與降紅橘飽和度，改為深焦茶／濃胡桃褐色並加細木紋、節點壓暗與輕微舊化色差，不需增面 | 1→2 | 複核者確認已修正 |
+| 全院屋頂瓦面顏色與筒瓦密度 | 石材磚瓦 | [2026-08-07](https://commons.wikimedia.org/wiki/File:20260807_Hall_of_Celestial_Kings,_Chi_Lin_Nunnery.jpg) | 65.jpg、64.jpg、12.jpg–16.jpg屋頂為深炭黑／青黑色密集唐式圓筒瓦，瓦壟緊密且受光有清晰高光條紋，簷口齊排銀灰圓形蓮花瓦當 | 屋頂為淺灰藍啞光表面，瓦壟間距過寬且平板生硬（近似淺色壓型鐵皮），簷口不見圓形瓦當 | 嚴重 | 屋瓦貼圖大幅加深至深炭黑灰，將筒瓦法線／凹凸與高光頻率加密約兩至三倍，並於簷口貼圖或簡易邊帶補出圓形蓮花瓦當與瓦面輕微灰塵舊化 | 1→2 | 複核者確認已修正 |
+| 四周高台基擋土石牆重複水漬紋理 | 街上看 | [2020-12-11](https://commons.wikimedia.org/wiki/File:HK_WTS_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E9%B3%B3%E5%BE%B7%E9%81%93_Fung_Tak_Road_%E4%B8%8A%E5%85%83%E8%A1%97_Sheung_Yuen_Street_near_Plaza_Hollywood_December_2020_SS2_02.jpg) | 61.jpg、02.jpg、57.jpg台基為潔淨淺銀灰整齊花崗石砌面，僅有細微自然石材色差與水平壓頂線腳 | eye-street-r1.jpg與eye-near-r1.jpg全八向台基石牆一路重複貼滿同一條深灰波形垂直水漬，宛如壁紙平鋪 | 嚴重 | 移除高對比重複水漬，換用大尺度無縫花崗石塊紋理搭配低頻隨機色差與微弱頂部接縫陰影，並在牆頂補水平壓頂石線腳 | 1→2 | 複核者確認已修正 |
+| 天王殿入口抱廈屋頂層級與屋脊碰撞 | 體量與比例 | [2016-03-19](https://commons.wikimedia.org/wiki/File:HK_NLG_%E5%8D%97%E8%93%AE%E5%9C%92%E6%B1%A0_Nan_Lian_Garden_%E5%A4%A9%E7%8E%8B%E6%AE%BF_Hall_of_Celestial_King_front_entrance_stairs_visitors_Mar-2016_DSC.JPG) | 44.jpg、65.jpg天王殿正面有明顯三層疊簷：中央前伸的歇山抱廈高於左右連接迴廊，上方承接重檐天王殿下檐與上檐，層次分明 | 中央抱廈屋頂被壓得極矮且扁平，幾乎與左右迴廊齊平，屋脊與側廊生硬碰撞，並把下方「苑淨蓮志」匾額切半壓住 | 嚴重 | 抬高並重塑天王殿中央抱廈歇山頂使其清楚高於兩側迴廊，清出抱廈與廊頂交接脊線，為下方「苑淨蓮志」匾額留足淨空 | 1→2 | 複核者確認已修正 |
+| 天王殿「苑淨蓮志」橫匾被屋簷遮擋穿插 | 街上看 | [2026-08-07](https://commons.wikimedia.org/wiki/File:20260807_Hall_of_Celestial_Kings,_Chi_Lin_Nunnery.jpg) | 65.jpg天王殿抱廈簷下門楣處可完整望見右至左金色「苑淨蓮志」橫匾，字面無遮擋 | 65-r1.jpg、44-r1.jpg、04-r1.jpg與06-r1.jpg中，「苑淨蓮志」牌匾上半截被過低的抱廈屋簷與樑枋切斷埋沒，難以辨讀 | 嚴重 | 隨抱廈抬高後將「苑淨蓮志」橫匾微調至門楣淨空位置並內收少許，確保平視與仰視皆完整清晰不被屋簷裁切 | 1→2 | 複核者確認已修正 |
+| 大雄殿「殿雄大」匾額位置、直櫺橫窗與門簾 | 標誌構件 | [2012-03-12](https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993843949).jpg) | 20.jpg、42.jpg「殿雄大」高懸於正中開間斗拱正下方、直櫺上窗之上；中央三開間門上均有木直櫺窗，門楣垂掛深橄欖暗紋布簾，下方為帶暗銅釘的深褐木板門 | 20-r1.jpg、42-r1.jpg中「殿雄大」垂掛過低擋住中央門洞上半部；三開間缺失門上直櫺窗；垂簾做成亮卡其淺棕實心木塊各點一顆黃圓點，板門門釘做成小黑方塊 | 嚴重 | 將「殿雄大」上移至中央斗拱正下方；於三開間門上方補出深褐木直櫺窗貼圖與格柵；將淺卡其方塊改為深暗灰褐垂簾紋理配細緻暗金紋飾，門釘改為細小暗古銅圓釘貼圖 | 1→2 | 複核者確認已修正 |
+| 鎏金鴟尾與正脊／垂脊鬼瓦形制 | 標誌構件 | [2012-09-16](https://commons.wikimedia.org/wiki/File:Detail_of_the_roof_of_Chi-Lin_nunnery.JPG) | 12.jpg、18.jpg、65.jpg鎏金鴟尾渾厚飽滿緊扣屋脊、側脊飾團花浮雕且帶斑駁殘金銅底；13.jpg–17.jpg各正脊與垂脊端為銀灰色浮雕獸面或蓮花鬼瓦 | 鎏金鴟尾過分瘦高如彎月角並帶尖刺鋸齒背鰭，色澤如平塗亮黃漆；山門（64-r1.jpg）與天王殿抱廈（44-r1.jpg）正脊兩端則豎起粗鈍深灰直立方塊 | 嚴重 | 重塑鴟尾輪廓使其加厚縮高、呈現唐代飽滿魚尾曲線並以貼圖表現團花與微舊化鎏金質感；將山門、抱廈與配殿脊端直立方塊改為收斂弧頂銀灰鬼瓦造型 | 1→2 | 複核者確認已修正 |
+| 蓮池院東北與西北角敞亭山牆構造 | 體量與比例 | [2012-03-12](https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993834543).jpg) | 06.jpg、22.jpg、43.jpg、46.jpg東西配亭山牆具精美外露深褐木構樑架、叉手、懸魚與雕花博風板，後方連通有花崗石基牆的深幽廊廳 | view-lotus.png與view-tianwang.png兩座敞亭變成四根細柱撐起兩片完全平光的實心橘紅三角平板，既無木構桁架懸魚也缺乏後壁圍合 | 嚴重 | 為兩座配亭山牆加入外露樑柱桁架、懸魚與深褐博風板幾何／法線細節，加粗立柱並補回後方迴廊與石牆基座的視覺圍合 | 1→2 | 複核者確認已修正 |
+| 中庭雙幢竿（旗桿）比例與形態 | 體量與比例 | [2012-03-12](https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993841667).jpg) | 19.jpg、23.jpg、42.jpg中庭左右各立一根極修長漸細的深褐圓木幢竿，底部有石夾杆座，竿身筆直高出天王殿屋脊甚多且頂端僅有精細小飾件 | 06-r1.jpg、65-r1.jpg與view-tianwang.png中兩根竿體過粗過短，頂端頂著顯眼的寬平板橫槓呈突兀的粗大「T」字形卡在天王殿上簷左右 | 嚴重 | 將雙幢竿改為細長微收分圓桿、適當拉高使其氣勢高出屋脊、移除粗大平頂T字橫槓並補上底部花崗石夾杆底座 | 1→2 | 複核者確認已修正 |
+| 山門外奇石穿插扶手、屋頂過扁與入口細節 | 入口與地面層 | [2010-09-15](https://commons.wikimedia.org/wiki/File:Bridge_to_the_Chi_Lin_Nunnery_(Hong_Kong).jpg) | 64.jpg、66.jpg山門歇山頂挺拔高出兩側圍牆；左側黑潤太湖奇石穩立於退後靠牆的低花崗石座上；52.jpg門內僅門檻鋪一小塊狹長紅地墊，門扇大開並於內側左右各設一塊黑色奇石與懸掛方燈 | 64-r1.jpg、66-r1.jpg山門屋頂偏低扁；左側奇石成懸浮低面紫褐多面體並直接穿插左階扶手；門內紅毯拉得過長貫穿門廳；平橋兩端柱燈被壓成矮黑方塊 | 嚴重 | 略增山門屋頂舉折高度；將左側奇石移離扶手、改為圓潤深黑光澤石塊穩坐於石座上；縮短門內紅地墊至門檻位置並補出門內左右奇石及敞開木門扇；改進平橋燈柱上的唐式鏤空銅燈造型 | 1→2 | 複核者確認已修正 |
+| 南側鳳德道台基盲梯與跨路平橋銜接 | 周邊 | [2020-12-11](https://commons.wikimedia.org/wiki/File:HK_WTS_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E9%B3%B3%E5%BE%B7%E9%81%93_Fung_Tak_Road_%E4%B8%8A%E5%85%83%E8%A1%97_Sheung_Yuen_Street_near_Plaza_Hollywood_December_2020_SS2_02.jpg) | 61.jpg、62.jpg、57.jpg南側鳳德道緊貼花崗石台基與人行道巴士站，中央平橋架空跨越鳳德道，橋旁設帶花崗石透空欄杆的斜上樓梯通往台基 | map-close.png、eye-street-r1.jpg 210°與48-r1.jpg將南側做成整面五六米高平直封閉石崖，左右對稱挖出兩道無扶手欄杆且頂端頂死空白石台的凹槽盲梯，與實景不符 | 嚴重 | 取消兩道無根據的無欄對稱凹槽盲梯，依61.jpg與57.jpg於平橋接駁處重做帶花崗石欄杆的斜向樓梯與橋台接口，並整理南沿人行道邊界 | 1→2 | 複核者確認已修正 |
+| 大雄殿、天王殿與觀音殿開放門洞室內氣氛與深度 | 室內 | [2013-08-06](https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_IMG_4914.JPG) | 20.jpg、42.jpg大雄殿內幽暗莊重、隱見金佛光影；44.jpg天王殿門內為深幽木廳配白底方格木屏與玻璃門；42.jpg觀音殿門內具廊柱景深；50.jpg迴廊懸掛木方燈 | view-mainhall.png大雄殿內滿眼平塗亮灰方格空地與遠端微小黃條；44-r1.jpg天王殿直穿見亮灰底面；view-courtyard.png觀音殿匾額下為一張純黑平面方塊；迴廊無懸燈 | 嚴重 | 壓暗大雄殿與天王殿室內地面與牆面並加入深木柱影、暖金佛壇剪影及天王殿白格木屏；為觀音殿門洞做實深退縮內壁取代純黑貼片；於迴廊與山門頂部補共用唐式懸掛木方燈 | 1→2 | 複核者確認已修正 |
+| 中庭與東西側坡地平塗亮綠草丘 | 綠植 | [2012-03-12](https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993841667).jpg) | 19.jpg、23.jpg、42.jpg中庭四塊園地為高聳起伏的深橄欖綠沿階草／苔蘚微坡，密植雲片羅漢松與天然粗糙景石，外圍以帶深銅帽低石燈柱的灰石欄收邊 | 19-r1.jpg、42-r1.jpg、view-courtyard.png與eye-near-r1.jpg 165°/255°的草丘均為光滑平塗亮綠單色塑膠橢圓，白石圍欄無深銅燈帽，松樹稀薄且景石生硬 | 嚴重 | 將亮綠草丘改為深橄欖綠高細節地被／苔蘚紋理配法線凹凸與微弱地形起伏，增密層次修剪松樹與深色風化景石，中庭低欄柱頭改為深青銅方燈帽 | 1→2 | 複核者確認已修正 |
+| 深色地圖遠看屋瓦與庭院明暗反差及台基邊界 | 地圖遠看 | [2026-08-07](https://commons.wikimedia.org/wiki/File:20260807_Hall_of_Celestial_Kings,_Chi_Lin_Nunnery.jpg) | 64.jpg、65.jpg深炭黑屋頂與深咖木構和淺灰花崗石庭院形成鮮明沉穩的明暗對比 | map.png、map-top.png與map-phone.png中屋頂呈淺灰藍、與淺米灰地面反差過弱，遠看成一塊灰白發淺的方盤，加上北東西南四面高台基像厚重灰盒孤立於深色底圖上 | 一般 | 隨屋瓦改深炭黑、木構改深焦茶色自然拉開屋頂與石地反差；適當柔化北／東西側邊緣台基底部與底圖過渡色調 | 1→2 | 複核者確認已修正 |
+| 銅長明燈、中庭銅香爐、平橋銅蓮花柱頭與銅門飾 | 金屬 | [2020-12-11](https://commons.wikimedia.org/wiki/File:HK_WTS_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E5%8D%97%E8%93%AE%E5%9C%92%E6%B1%A0_Nan_Lian_Garden_n_%E5%BF%97%E8%93%AE_Chi_Lin_Nunnery_December_2020_SS2_06.jpg) | 65.jpg銅長明燈柱身收分挺拔具深古銅光澤與細密格柵燈罩；19.jpg中庭銅香爐為多層雕花寶鼎頂帶暖金琉璃珠；51.jpg平橋銅蓮花寶珠精雕鏤空；31.jpg木門具銅獸面鋪首與圓門釘；14.jpg簷角懸銅風鐸 | 銅長明燈顯粗矮且日間燈罩呈純米黃發光平面；中庭香爐為粗糙黑棕傘塊無金珠頂；平橋蓮花柱頭成堆疊深棕圓柱；門釘簡化且漏做銅鋪首與風鐸 | 一般 | 提升金屬材質環境反射與深古銅微光澤（metalness/roughness分區）；精修長明燈收分輪廓與格柵透光貼圖、為香爐補多層輪廓與暖金珠頂、改善平橋蓮花球輪廓，並以貼圖補出木門銅鋪首及在主殿簷角補輕量銅風鐸 | 1→2 | 複核者確認已修正 |
+| 北側與兩翼白牆附屬建築缺窗及長明燈日間發光玻璃 | 玻璃 | [2015-02-17](https://commons.wikimedia.org/wiki/File:Hong_Kong_-_Chi_Lin_Nunnery_main_building.jpg) | 43.jpg天王殿後方白牆木構附屬院舍具連續深色水平玻璃窗帶（40.jpg、41.jpg同風格）；65.jpg銅長明燈日間為暗銅格柵隱現微暖透光玻璃 | sheet.png與viewer.png北側及東西側所有白牆建築全是完全無窗的實心光板白牆；65-r1.jpg銅長明燈在強日照下亮成不透明平塗米黃色塊 | 一般 | 以窗帶貼圖與細木框為北側及兩翼白牆附屬院舍補出唐風深褐框水平玻璃窗（具微弱天空反光與深室內層次）；調降銅長明燈日間自發光並加格柵網紋與玻璃微反光 | 1→3 | 複核者確認已修正 |
+| 平橋與蓮池院盆景石座、樹形及九重葛造型 | 綠植 | [2026-08-07](https://commons.wikimedia.org/wiki/File:20260807_Hall_of_Celestial_Kings,_Chi_Lin_Nunnery.jpg) | 05.jpg、64.jpg、65.jpg、49.jpg盆景置於束腰花崗石雕花台座上的淺陶盆中，黑松／羅漢松枝葉飽滿呈層疊雲片，九重葛枝幹蒼勁、深綠葉間簇開紫紅花朵 | 盆景插在簡陋白色方盒內，松枝稀薄生硬；九重葛成刺眼純品紅塊狀花球直接蓋滿葉面或插在亮綠土丘上 | 一般 | 將白色方盒改為束腰灰花崗石盆景座與淺棕陶盆；以較濃密多層雲片枝簇表現羅漢松／黑松；調低九重葛紫紅飽和度並增加深綠枝葉佔比 | 1→2 | 複核者確認已修正 |
+| 蓮池花崗石尋杖欄杆、石龍頭噴水口與池面荷葉 | 石材磚瓦 | [2020-12-11](https://commons.wikimedia.org/wiki/File:HK_WTS_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E5%8D%97%E8%93%AE%E5%9C%92%E6%B1%A0_Nan_Lian_Garden_n_%E5%BF%97%E8%93%AE_Chi_Lin_Nunnery_December_2020_SS2_02.jpg) | 49.jpg、45.jpg、46.jpg蓮池為厚重花崗石尋杖欄杆（橫枋轉角交錯出頭），柱頂設白石蓮花寶珠，池壁伸出雕刻石龍頭噴出弧形白水柱，池水深暗反光映出成叢荷葉 | 49-r1.jpg石欄偏細且缺轉角出頭橫枋，池壁僅見微弱灰點、看不出石龍頭與噴水弧線，池面為平淡暗綠配零散亮綠圓點 | 一般 | 加厚池欄並補出轉角出頭橫枋與清晰白石蓮花柱頭；強化池壁石龍頭造型並加半透明噴水弧線與水花波紋貼圖；加深蓮池水面反射並將荷葉改為大小錯落成叢分佈 | 1→2 | 複核者確認已修正 |
+| 西門外台階形式與東側志蓮道路面／行人路 | 街上看 | [2006-03](https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Mar_06.JPG) | 02.jpg、03.jpg西門外為帶寬闊斜坡花崗石垂帶的階梯，兩旁圍繞翠綠坡地石景、松樹與木柱燈；41.jpg志蓮道旁有行人路、圍欄與綠化帶 | 61-r1.jpg右圖西側階梯呈鋸齒階梯狀石塊垛牆且無斜垂帶；eye-street-r1.jpg 75°與eye-near-r1.jpg 75°東側約十米高石牆直貼一條平塗純灰無顆粒路面，完全無行人路 | 一般 | 為西側門外階梯加上花崗石斜垂帶並以紋理化坡地景石替代亮綠圓丘；為東側道路加瀝青顆粒、輪跡與路緣石紋理，並於牆腳退讓或標示出窄行人路與護欄 | 1→2 | 複核者確認已修正 |
+| 北側與東側附屬建築背牆十米高封閉石崖收邊 | 走近看 | [2007-04](https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_01.JPG) | 40.jpg、41.jpg、64.jpg寺院背倚鬱蔥斧山綠坡，外圍牆體結合石塊圍牆、紅褐鐵／木閘門與樹冠層次收邊 | sheet.png -Z面與+X面北段呈現整面約十米高、毫無開口與台階過渡的光板灰石崖牆，近看（eye-street-r1.jpg 30°/345°/75°）壓迫感極強 | 輕微 | 在北側與東側高台基立面加入水平腰線分層、退台花槽或沿牆茂密喬木樹冠遮擋，削弱整塊光板高崖感 | 1→2 | 複核者確認已修正 |
+| 蓮池院迴廊內景屋脊透天縫隙與全暗封閉頂棚 | 室內 | [2020-12-11](https://commons.wikimedia.org/wiki/File:HK_WTS_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E5%8D%97%E8%93%AE%E5%9C%92%E6%B1%A0_Nan_Lian_Garden_n_%E5%BF%97%E8%93%AE_Chi_Lin_Nunnery_December_2020_SS2_05.jpg) | 50.jpg蓮池院迴廊內側為通透開敞的庭院木柱列與低木欄，日光灑入淺灰石地，頂部清晰可見深褐木構椽子、樑架與懸掛唐式木方燈 | 50-r2.jpg屋頂山牆尖端正中出現明顯淺藍透天縫隙，左側牆縫亦透出一道細長亮縫；整個頂棚漆黑不見椽子樑架，且兩側均呈封閉深棕板牆而非面向庭院的開敞柱廊 | 一般 | 封實迴廊山牆頂部與牆身接縫消除透天縫隙；為迴廊內頂補深木椽條紋理並提高間接環境光，讓面向庭院一側開敞透光並清晰呈現懸掛木方燈 | 2→3 | 複核者確認已修正 |
+
+### 招牌和文字
+
+| 模型上的文字 | 結論 | 依據 |
+|---|---|---|
+| 蓮園 | 照片讀得到 | [2010-09-15](https://commons.wikimedia.org/wiki/File:Bridge_to_the_Chi_Lin_Nunnery_(Hong_Kong).jpg) |
+| 平橋 | 照片讀得到 | [2026-08-07](https://commons.wikimedia.org/wiki/File:20260807_Shan_Men,_Chi_Lin_Nunnery.jpg) |
+| 門山 | 照片讀得到 | [2026-08-07](https://commons.wikimedia.org/wiki/File:20260807_Shan_Men,_Chi_Lin_Nunnery.jpg) |
+| 門西 | 照片讀得到 | [2006-03](https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_4,_Mar_06.JPG) |
+| 門東 | 照片讀得到 | [2012-06-08](https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_East_Gate_(Hong_Kong).jpg) |
+| 苑淨蓮志 | 照片讀得到 | [2026-08-07](https://commons.wikimedia.org/wiki/File:20260807_Hall_of_Celestial_Kings,_Chi_Lin_Nunnery.jpg) |
+| 天王殿 | 照片讀得到 | [2026-08-07](https://commons.wikimedia.org/wiki/File:20260807_Hall_of_Celestial_Kings,_Chi_Lin_Nunnery.jpg) |
+| 鼓樓 | 照片讀得到 | [2012-09-16](https://commons.wikimedia.org/wiki/File:Detail_of_the_roof_of_Chi-Lin_nunnery_3.JPG) |
+| 鐘樓 | 照片讀得到 | [2020-12-11](https://commons.wikimedia.org/wiki/File:HK_WTS_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E5%8D%97%E8%93%AE%E5%9C%92%E6%B1%A0_Nan_Lian_Garden_n_%E5%BF%97%E8%93%AE_Chi_Lin_Nunnery_December_2020_SS2_02.jpg) |
+| 觀音殿 | 照片讀得到 | [2013-08-06](https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_IMG_4914.JPG) |
+| 殿雄大 | 照片讀得到 | [2013-08-06](https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_IMG_4914.JPG) |
 
 ## 空間抽查
 
@@ -85,18 +170,23 @@
 
 ## 現況
 
-- 已核對山門、平橋前庭、四方蓮池院、銅長明燈、白石燈籠、天王殿、鼓樓、鐘樓、中庭銅蓮花寶燈、觀音殿、藥師殿、大雄殿及各方向六向圖、俯視圖、地圖近景與夜景。
+- 已完成對應 PR #45 維護者意見的全面升級：以 `HK_PROPS.street` 及世界座標米制花崗石著色器重造全院石地、台階、石欄與護土台基；以 `HK_PROPS.garden` 及 `HK_PROPS.tree` 重造所有雲片盆景松、勒杜鵑、草坡置石、睡蓮荷花與周邊林木；以 `HK_PROPS.roadside` 補齊鳳德道與志蓮道沿街街具；修正東西門外梯級花壇懸空底座、平橋石碑落座與觀音殿豎匾，並剔除所有無實景佐證的貼字牌匾。
 - 仍為近似或未核實之處：藏經樓與東西兩翼僧舍背立面未有近距地面實景，依 OSM 輪廓與高空遠景對稱推定；大雄殿與天王殿室內僅呈門口可見明暗與金像剪影；東北山坡萬佛塔及志蓮中心不在本次主院落範圍內。
 - 未測實體手機，僅檢視 390 × 844 桌面模擬截圖 `viewer-phone.png` 與 `map-phone.png`。
+- 已完成 3 輪獨立盲審實景照片對照（`model: eb84aca70993ebc075eb`）：12/12 項標準合格、21/21 項差異全部獲複核者確認已修正、11/11 塊匾額文字全部以實景核實，`npm run ready -- --base origin/main` 全部 5 項檢查通過。
 - 驗證結果：
-  - `npm run budget -- chi-lin`：遠景 `66,044` 三角面 / `41` 繪製次數 / `43 KB` 根目錄腳本（遠低於 200,000 / 150 / 100 KB 上限）。
-  - `npm run hybrid -- chi-lin --rebuild`：Blender 5.2.6 LTS 全部 6 款構件位元組級重建一致（`chiLinChiwen` × 4、`chiLinDougong` × 200、`chiLinBronzeLantern` × 1、`chiLinStoneLantern` × 2、`chiLinBaoDing` × 2、`chiLinLotusCenser` × 1），遠景零洩漏，雙近景實例數完全一致。
+  - `npm run budget -- chi-lin`：遠景 `68,892` 三角面 / `52` 繪製次數 / `56 KB` 根目錄腳本（低於 200,000 / 150 / 100 KB 上限）；近景 `589,601` 三角面（低於 600,000 上限，狀態 `ok`）。
+  - `npm run detail -- chi-lin`：小件過密 `0.0%`，裸色大面 `1.1%`（總面積 85,746 m²）。
+  - `npm run terrain -- chi-lin`：`map: 0`、`mapExterior: 0`（狀態 `ok`）。
+  - `npm run scope -- origin/main`：`Landmarks: chi-lin. Shared: 0.`。
+  - `npm run links -- chi-lin`：26 條連結，0 條失效。
+  - `npm run hybrid -- chi-lin --rebuild`：Blender 5.2.6 LTS 全部 6 款構件位元組級重建一致（`chiLinChiwen` × 4、`chiLinDougong` × 202、`chiLinBronzeLantern` × 1、`chiLinStoneLantern` × 2、`chiLinBaoDing` × 2、`chiLinLotusCenser` × 1），遠景零洩漏，雙近景實例數完全一致。
   - `npm run inspect -- chi-lin`：全部通過（All checks passed），地圖點擊拾取正常。
-  - `npm run thumb -- chi-lin`：`src/thumbs/chi-lin.png`（23 KB，遠低於 300 KB 上限）。
-  - `npm run studio -- notes chi-lin` 及 `checkQuality`（4 條空間抽查於 mapExterior 與 viewer 全數命中通過）。
+  - `npm run thumb -- chi-lin`：`src/thumbs/chi-lin.png` 已更新。
+  - `npm run studio -- notes chi-lin` 及 4 條空間抽查（30.12 m / 21.67 m / 13.60 m / 10.74 m）於 `mapExterior` 與 `viewer` 均通過。
 
 ## 學到甚麼
 
-- 實景相片確認志蓮淨苑大雄殿仿五台山佛光寺東大殿，屬單檐廡殿頂（五開間深出檐斗拱與鎏金鴟尾），而重檐歇山頂連抱廈的是第一進北側的天王殿。先查對多角度實景再建模可避免屋頂形制錯置。
-- Three.js `MeshStandardMaterial` 會把 `material.color` 與 `map` 貼圖相乘，程序化木紋及瓦紋貼圖應保持高明度中性均值（約 0.85），再由 `material.color` 控制真實反照率，否則深木與深瓦在 ACESFilmic 色調映射下會發黑失真。
-- 製作下沉水池院落時，底層台基頂面必須低於池底，再以周邊走道板圍出真實下沉池體；階梯亦須逐級下延至底面，切忌放實心矩形底塊吞沒下段步級。
+- 實景相片確認志蓮淨苑大雄殿仿五台山佛光寺東大殿，屬單檐廡殿頂（五開間深出檐斗拱與鎏金鴟尾），而重檐歇山頂連抱廈的是第一進北側的天王殿；西配殿「觀音殿」為豎匾而非橫匾。先查對多角度實景再建模可避免屋頂形制與牌匾方向錯置。
+- Three.js r160+ 的 `MeshStandardMaterial` `onBeforeCompile` 中 `diffuseColor.rgb` 屬線性 RGB 空間，草坡、古銅、層理山石與水面著色常數必須以線性空間校準（而非 sRGB 數值直寫），否則在 ACESFilmic 下會泛白偏粉；同時寬幅花崗石台基不可直接套單位盒 UV 貼圖，應採世界座標 `hkPos` 米制程序分縫，才能於三米近看與俯視均保持清晰無拉伸。
+- 製作下沉水池院落與抬升護土花壇時，底層台基頂面必須低於池底再以周邊走道圍出下沉池體；凡抬高草坡與盆景花壇下方皆須補實心護土底座並於八向人眼高度圖（`eye-street` / `eye-near`）逐格抽查，避免側面出現懸空。

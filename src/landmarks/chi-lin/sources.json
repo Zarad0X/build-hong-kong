@@ -1,35 +1,70 @@
 {
-  "id": "chi-lin",
-  "name": "志蓮淨苑",
-  "english": "Chi Lin Nunnery",
+  "status": "draft",
   "sources": [
     {
       "label": "OpenStreetMap 志蓮淨苑園區輪廓",
-      "url": "https://www.openstreetmap.org/way/109743814"
+      "url": "https://www.openstreetmap.org/way/109743814",
+      "kind": "map"
     },
     {
       "label": "OpenStreetMap 天王殿與大雄殿平面",
-      "url": "https://www.openstreetmap.org/way/109743732"
+      "url": "https://www.openstreetmap.org/way/109743732",
+      "kind": "map"
     },
     {
       "label": "維基百科 · 志蓮淨苑建築形制",
-      "url": "https://zh.wikipedia.org/wiki/%E5%BF%97%E8%93%AE%E6%B7%A8%E8%8B%91"
+      "url": "https://zh.wikipedia.org/wiki/%E5%BF%97%E8%93%AE%E6%B7%A8%E8%8B%91",
+      "kind": "page"
     },
     {
-      "label": "Wikimedia Commons · 山門與平橋正面",
-      "url": "https://commons.wikimedia.org/wiki/File:20260807_Shan_Men,_Chi_Lin_Nunnery.jpg"
+      "label": "Wikimedia Commons · 山門與平橋正面（2026）",
+      "url": "https://commons.wikimedia.org/wiki/File:20260807_Shan_Men,_Chi_Lin_Nunnery.jpg",
+      "kind": "photo_or_gallery"
     },
     {
-      "label": "Wikimedia Commons · 蓮池院與天王殿軸線",
-      "url": "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_9,_Mar_06.JPG"
+      "label": "Wikimedia Commons · 天王殿與蓮池院軸線（2026）",
+      "url": "https://commons.wikimedia.org/wiki/File:20260807_Hall_of_Celestial_Kings,_Chi_Lin_Nunnery.jpg",
+      "kind": "photo_or_gallery"
     },
     {
-      "label": "Wikimedia Commons · 大雄殿正面及台階",
-      "url": "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993843949).jpg"
+      "label": "Wikimedia Commons · 鳳德道與寺院石台基（2020）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_WTS_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E9%B3%B3%E5%BE%B7%E9%81%93_Fung_Tak_Road_%E4%B8%8A%E5%85%83%E8%A1%97_Sheung_Yuen_Street_near_Plaza_Hollywood_December_2020_SS2_02.jpg",
+      "kind": "photo_or_gallery"
     },
     {
-      "label": "Wikimedia Commons · 鎏金鴟尾與屋脊構件",
-      "url": "https://commons.wikimedia.org/wiki/File:Detail_of_the_roof_of_Chi-Lin_nunnery_2.JPG"
+      "label": "Wikimedia Commons · 蓮池龍頭與石欄近照（2020）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_WTS_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E5%8D%97%E8%93%AE%E5%9C%92%E6%B1%A0_Nan_Lian_Garden_n_%E5%BF%97%E8%93%AE_Chi_Lin_Nunnery_December_2020_SS2_02.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "Wikimedia Commons · 大雄殿與觀音殿中庭（2013）",
+      "url": "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_IMG_4914.JPG",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "Wikimedia Commons · 鎏金鴟尾與屋脊構件（2012）",
+      "url": "https://commons.wikimedia.org/wiki/File:Detail_of_the_roof_of_Chi-Lin_nunnery_2.JPG",
+      "kind": "photo_or_gallery"
     }
+  ],
+  "tile_recipes": [],
+  "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_9,_Mar_06.JPG",
+    "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_11,_Mar_06.JPG",
+    "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_19,_Mar_06.JPG",
+    "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993843949).jpg",
+    "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993841667).jpg",
+    "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993832029).jpg",
+    "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_East_Gate_(Hong_Kong).jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_-_Chi_Lin_Nunnery_main_building.jpg",
+    "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_(218927973).jpeg",
+    "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong,_%E5%BF%97%E8%93%AE%E6%B7%A8%E8%8B%91,_%E9%A6%99%E6%B8%AF.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_WTS_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E5%8D%97%E8%93%AE%E5%9C%92%E6%B1%A0_Nan_Lian_Garden_n_%E5%BF%97%E8%93%AE_Chi_Lin_Nunnery_December_2020_SS2_06.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_WTS_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E5%8D%97%E8%93%AE%E5%9C%92%E6%B1%A0_Nan_Lian_Garden_n_%E5%BF%97%E8%93%AE_Chi_Lin_Nunnery_December_2020_SS2_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_CLN_%E5%BF%97%E8%93%AE%E6%B7%A8%E8%8B%91_Chi_Lin_Nunnery_square_Lotus_Pond_Garden_water_pool_n_visitors_March_2016_DSC.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_NLG_%E5%8D%97%E8%93%AE%E5%9C%92%E6%B1%A0_Nan_Lian_Garden_%E5%A4%A9%E7%8E%8B%E6%AE%BF_Hall_of_Celestial_King_front_entrance_stairs_visitors_Mar-2016_DSC.JPG",
+    "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_01.JPG",
+    "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_02.JPG",
+    "https://commons.wikimedia.org/wiki/File:Bridge_to_the_Chi_Lin_Nunnery_(Hong_Kong).jpg"
   ]
 }

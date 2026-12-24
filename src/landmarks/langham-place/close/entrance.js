@@ -36,7 +36,9 @@ window.langhamPlaceEntrance=(kit,S)=>{
   const night=[],bronze=mat(0x8f6a45,.42,.45);hk.satin(bronze,.2);
   const emblem=(parent,gold,mid,x,y,z,ry,k,dz)=>{if(!window.lpMonogram)return;const g=window.lpMonogram(T),uvs=g.attributes.uv,ix=g.index.array,a=[],b=[];
     for(let i=0;i<ix.length;i+=3)(uvs.getX(ix[i])>1.001?b:a).push(ix[i],ix[i+1],ix[i+2]);
-    for(const [list,m] of [[a,gold],[b,mid]]){const q=g.clone();q.setIndex(list);const o=new T.Mesh(q,m);o.position.set(x,y,z);o.rotation.y=ry;o.scale.set(k,k,k*dz);parent.add(o);}};
+    // One mesh, two materials: the wedge in the middle is darker.
+    g.setIndex([...a,...b]);g.clearGroups();g.addGroup(0,a.length,0);g.addGroup(a.length,b.length,1);
+    const o=new T.Mesh(g,[gold,mid]);o.position.set(x,y,z);o.rotation.y=ry;o.scale.set(k,k,k*dz);parent.add(o);};
   const make=window.langhamPlaceSigns(T);
   const words=(parent,face,side,right,y,ry,h,depth,stroke=.17)=>{for(const [t,yy] of [["LANGHAM",0],["PLACE",-1.12]]){const g=make(t,{depth:depth/h,wide:1.0,stroke});
       const c=Math.cos(ry),s=Math.sin(ry),o=new T.Mesh(g,[face,side]);g.clearGroups();
@@ -52,7 +54,7 @@ window.langhamPlaceEntrance=(kit,S)=>{
   // Shanghai Street: the same emblem in off-white stone, dark letters under it over the dark stones (2025-11-07).
   {const x=-6.0,z=36.8,pale=mat(0xcfc9c2,.62,.05),grey=mat(0xb7aeaa,.62,.05);
     box(kit.body,S.graniteDark,-6.12,8.7,z,.14,2.0,7.6);emblem(kit.body,pale,grey,x,11.6,z,Math.PI/2,.80,1.15);
-    words(kit.body,mat(0x54585b,.5,.3),mat(0x3f4346,.5,.3),[x,0,z-2.05],8.95,Math.PI/2,.72,.55);}
+    words(kit.body,mat(0x9a9791,.5,.2),mat(0x3f4346,.5,.3),[x,0,z-2.05],8.95,Math.PI/2,.72,.55);}
   // ---- The two banners of the restaurant upstairs hang from the curve (refs 24, 25, 47).
   for(const u of [-6.3,6.3]){const map=hk.canvas(192,448,(c,W,H)=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#8a744f");g.addColorStop(.5,"#ab9264");g.addColorStop(1,"#7a6543");c.fillStyle=g;c.fillRect(0,0,W,H);
       c.fillStyle="#1e1710";c.textAlign="center";c.textBaseline="middle";c.font="600 78px 'Noto Serif CJK TC','Songti TC',serif";["八","月","花"].forEach((t,i)=>c.fillText(t,W/2,H*(.22+i*.25)));});

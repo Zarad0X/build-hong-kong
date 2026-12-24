@@ -395,7 +395,7 @@ window.buildLanghamPlace=detail=>{
       c.fillStyle="#3a3936"; c.fillRect(i*pw,j*ph,pw,4.0); c.fillRect(i*pw,j*ph,3.6,ph);
     }
   });
-  const cordisPanelMat=new T.MeshStandardMaterial({color:0xffffff,map:aluPanelMap,roughness:0.34,metalness:0.26});
+  const cordisPanelMat=new T.MeshStandardMaterial({color:0xc9c5bd,map:aluPanelMap,roughness:0.34,metalness:0.26});
   hk.satin(cordisPanelMat,0.30);
 
   // Deep shadow recessed gallery glass for Cordis curved East podium
@@ -467,6 +467,10 @@ window.buildLanghamPlace=detail=>{
   });
   const cordisGlass=new T.MeshStandardMaterial({color:0xffffff,map:cordisMap,roughness:.22,metalness:.3});
   hk.glass("cordis_glass",cordisGlass,0.20,2400,2.0);
+  // After dark about a third of the rooms have a light behind the curtain.
+  cordisGlass.defines={...cordisGlass.defines,USE_UV:""};
+  hk.shader(cordisGlass,"lp-rooms",`vec2 rm=vUv*vec2(2.,4.)+vec2(0.,.108),ri=floor(rm);float dark=1.-smoothstep(.13,1.,hkStrength);
+    outgoingLight+=mix(vec3(.50,.36,.20),vec3(.40,.38,.33),lpH(ri+4.))*(.5+.6*lpH(ri+9.))*step(.68,lpH(ri+17.))*step(fract(rm.y),.71)*dark;`,eyes,LP);
   // Clear green glass round the foot of the hotel's south end, with a line at every floor (refs 02, 20).
   const lowGlass=mirror(new T.MeshStandardMaterial({color:0x24403a,roughness:.2,metalness:.1}),"low",{pane:[1.55,3.84],bars:[.5],line:.06,pale:.42,amount:.30,tint:[.84,1.0,.92],body:[.060,.105,.088]});
 
@@ -677,15 +681,15 @@ window.buildLanghamPlace=detail=>{
 
   // Emissive architectural / night materials (DAYTIME crown/domes cool metallic/glass, golden ONLY at night!)
   const towerDomeGlow=new T.MeshStandardMaterial({
-    color:0x607382, roughness:0.24, metalness:0.34, emissive:0xffa738, emissiveIntensity:0.0
+    color:0x607382, roughness:0.24, metalness:0.34, emissive:0xff8418, emissiveIntensity:0.0
   });
   hk.glass("tower_dome_glass",towerDomeGlow,0.32,3600,1.5);
   const cordisDomeGlow=new T.MeshStandardMaterial({
-    color:0x8e98a0, roughness:0.34, metalness:0.52, emissive:0xffa738, emissiveIntensity:0.0
+    color:0x8e98a0, roughness:0.34, metalness:0.52, emissive:0xff8418, emissiveIntensity:0.0
   });
   hk.satin(cordisDomeGlow,0.34);
 
-  const crownRimGlow=mat(0x9098a0,.34,.28,{emissive:0xffb240,emissiveIntensity:0.0});
+  const crownRimGlow=mat(0x9098a0,.34,.28,{emissive:0xff8a22,emissiveIntensity:0.0});
   const cordisNightBand=mat(0xd4dade,.38,.26,{emissive:0xffb648,emissiveIntensity:0.0});
   const officeNightWin=mat(0x3a4a56,.35,.15,{emissive:0xffe0a6,emissiveIntensity:0.0});
   const atriumGlow=mat(0xffe8c6,.40,0,{emissive:0xffcf88,emissiveIntensity:0.42});
@@ -1467,7 +1471,15 @@ window.buildLanghamPlace=detail=>{
   cDome.scale.set(CD.rSW-0.18,4.90,CD.rSW-0.18);
   roof.add(cDome);
   if(far){
-    box(roof,cordisSilver,29.6,CD.yTop+6.6,6.0,19.8,1.35,57.0);
+    // The arched oval wing in outline, its struts, and the six letters before them (ref 46).
+    const row=(i,d)=>{const t=i/14,z=39.5-62*t,w=9.9*Math.sqrt(Math.max(.02,1-Math.max(0,(z-29.4)/10.2,(-z-19)/3.6)**2)),y=CD.yTop+4+1.55*t+3.1*Math.sin(pi*t**1.15)+d;return [[29.63-w,y,z],[29.63+w,y,z]];};
+    const R=[...Array(15).keys()],N=[29.6,999,8],D=[29.6,-999,8];
+    uvCordisPanel.skin(R.map(i=>row(i,.35)),N);uvCordisPanel.skin(R.map(i=>row(i,-.35)),D);
+    for(const e of [0,1])for(let i=0;i<14;i++)beam(roof,cordisSilver,row(i,0)[e],row(i+1,0)[e],.7,.7);
+    for(const s of [-1,1])for(let k=0;k<6;k++){const z=30-k*8.6;for(const q of [-2.2,2.2])beam(roof,cordisSilver,[29.6+s*7.6,CD.yTop,z],[29.6+s*8.6,CD.yTop+5.2,z+q],.45,.45);}
+    const g=new T.Mesh(new T.PlaneGeometry(34.5,5.2),new T.MeshStandardMaterial({roughness:.5,alphaTest:.4,emissive:0xffffff,emissiveIntensity:.15,map:hk.canvas(1024,160,(c,W,H)=>{
+      c.clearRect(0,0,W,H);c.fillStyle="#f3f3f1";c.font="500 196px Georgia,'Times New Roman',serif";c.textBaseline="alphabetic";[..."CORDIS"].forEach((l,i)=>c.fillText(l,[6,178,366,538,718,836][i],H*.94));})}));
+    g.position.set(38.4,CD.yTop-.9,7.75);g.rotation.y=pi/2;roof.add(g);
     tube(roof,cordisSilver,CD.swDrum[0],CD.yDomeBase,CD.swDrum[1],CD.rSW+0.24,0.72,CD.rSW+0.24,14);
   }
 
@@ -1486,7 +1498,7 @@ window.buildLanghamPlace=detail=>{
   const P=window.HK_PROPS;
   // The far tier keeps simple crowns; close up the garden kit plants everything (close/planting.js).
   if(far&&P&&P.tree) for(const [tx,ty,tz,h,sp,seed] of [[21.6,4.7,-46.2,7,7.6,4601],[19.8,.08,-62.2,9,8,4602],[20.2,.08,-77.6,9.4,8.6,4603],[25.6,.08,-86.2,9,8.4,4604],
-    [39.2,4.68,-67.8,8.6,8.8,4605],[41.4,4.68,-54.8,7.6,7.4,4606],[30.2,22.15,50.5,7,7.6,4621],[38,22.15,54.2,7.8,8.4,4622],[32.5,22.15,61.8,7.2,7.8,4623]]){
+    [39.2,4.68,-67.8,8.6,8.8,4605],[41.4,4.68,-54.8,7.6,7.4,4606]]){
     const tr=P.tree({species:"banyan",height:h,spread:sp,aerialRoots:0.08,density:0.88,seed},detail);tr.position.set(tx,ty,tz);(ty>9?body:base).add(tr);
   }
   // Southbound KMB red Enviro500 MMC bus on Shanghai St (clear of x=7.8 centerline probe & North bridge 6.2 m soffit!)
@@ -1519,9 +1531,9 @@ window.buildLanghamPlace=detail=>{
   root.userData.setPreviewView=viewId=>{
     const isNight=(viewId==="night");
     hk.strength.value=isNight?0.13:1.0;
-    towerDomeGlow.emissiveIntensity=isNight?2.85:0.0;
-    cordisDomeGlow.emissiveIntensity=isNight?2.55:0.0;
-    crownRimGlow.emissiveIntensity=isNight?2.60:0.0;
+    towerDomeGlow.emissiveIntensity=isNight?1.2:0.0;
+    cordisDomeGlow.emissiveIntensity=isNight?1.2:0.0;
+    crownRimGlow.emissiveIntensity=isNight?1.7:0.0;
     cordisNightBand.emissiveIntensity=isNight?2.15:0.0;
     officeNightWin.emissiveIntensity=isNight?1.85:0.0;
     warmShopGlow.emissiveIntensity=isNight?1.45:0.62;

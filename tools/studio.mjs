@@ -88,7 +88,9 @@ async function main([cmd = "find", ...args]) {
   const records = await load();
   if (cmd === "check") {
     let notes = 0;
-    const places=await loadRegistry();
+    // With ids, only those landmarks: for one pull request over a main that has passed. CI gives none.
+    const all=await loadRegistry(),places=args.length?all.filter(place=>args.includes(place.id)):all;
+    for (const id of args) assert(places.some(place=>place.id===id), "Unknown landmark " + id);
     const reviewed=await checkAll(places);
     console.log((await checkReviews(places))+" versioned reviews and spatial checks passed in both close views.");
     console.log(reviewed+" method plans checked. "+(places.length-reviewed)+" unchanged legacy models excluded.");

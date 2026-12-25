@@ -32,6 +32,7 @@
     "index": "node tools/research-index.mjs",
     "fonts": "node tools/fonts.mjs",
     "scope": "node tools/scope.mjs",
+    "pulls": "node tools/pulls.mjs",
     "links": "node tools/links.mjs",
     "terrain": "node tools/terrain.mjs",
     "detail": "node tools/detail.mjs",

@@ -206,6 +206,7 @@ MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供，授權文件見 `src
 | `npm run outline -- "<名稱或地址>"` | 在 OpenStreetMap 搜尋，列出候選的 way 編號 |
 | `npm run outline -- <way> --in <id>` | 把鄰樓、庭院或街道的輪廓換算到某個地標的座標系 |
 | `npm run inspect -- --all` | 量度全部地標並列出警告，不截圖 |
+| `npm run pulls`（維護者） | 看輪到誰、一次檢查幾個 PR、合併後收尾，見[發佈](publishing.md#審閱-pr) |
 | `npm run studio -- find｜show｜init｜check｜review` | 查詢和檢查[經驗庫](../studio/EVOLUTION.md) |
 | `npm run studio -- notes [id]` | 檢查工作筆記：證據有連結、每項事實有出處和是否符合 |
 | `npm test` | 檢查登記資料、每個地標按層能否建出模型、遠景層有沒有多餘腳本、倉庫裏有沒有截圖或過大的檔案，以及工具本身 |

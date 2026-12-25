@@ -376,8 +376,9 @@ const tables={
   verdicts:["標準","結論","依據"],
   findings:["部位","項目","照片","實景","模型","嚴重度","處理","輪次","狀態"],
   signs:["模型上的文字","結論","依據"],
+  colours:["材料","照片","照片顏色","模型顏色","差別","說明"],
 };
-const heads={rounds:"### 複核輪次",verdicts:"### 逐項結論",findings:"### 差異",signs:"### 招牌和文字"};
+const heads={rounds:"### 複核輪次",verdicts:"### 逐項結論",findings:"### 差異",signs:"### 招牌和文字",colours:"### 量色"};
 const signSeen="照片讀得到",signElse="另有來源",signNone="沒有依據";
 const cell=text=>String(text??"").replace(/\|/g,"\\|").replace(/\s+/g," ").trim();
 const eyeLabels={street:"街上",near:"近牆",views:"登記視角"};
@@ -402,6 +403,7 @@ export function noteSection(match,index){
     ...(Object.keys(match.signs??{}).length?table("signs",Object.entries(match.signs).map(([text,a])=>[cell(text),
       a.seen===true?signSeen:a.seen===false?a.source?signElse:signNone:"待填",
       a.seen===true?link(a.photo):a.seen===false?cell(a.source||a.why):"待填"])):[]),
+    ...(match.colours?.length?table("colours",match.colours.map(c=>[cell(c.what),link(c.photo),c.from,c.to,(c.large?"大：":"")+(cell(c.gap)||"接近"),cell(c.why)||"—"])):[]),
   ].join("\n").trimEnd()+"\n";
 }
 
@@ -436,7 +438,7 @@ export function diffTables(text){
     for(const l of body.slice(first)){if(!l.startsWith("|"))break;out.push(l.replace(/^\||\|$/g,"").split(/(?<!\\)\|/).map(c=>c.trim()));}
     return out.slice(1).filter(c=>!c.every(x=>/^:?-+:?$/.test(x)));
   };
-  return {line,rounds:table("rounds"),verdicts:table("verdicts"),findings:table("findings"),signs:table("signs")};
+  return {line,rounds:table("rounds"),verdicts:table("verdicts"),findings:table("findings"),signs:table("signs"),colours:table("colours")};
 }
 
 // Structural check of the public 差異清單. CI cannot see the photographs or know who a reviewer
@@ -447,7 +449,7 @@ export function readDiffs(text,key){
   const fail=message=>{throw new Error("差異清單: "+message);};
   const found=diffTables(text);
   if(!found)throw new Error("Missing ## 差異清單. Run npm run match -- <id>, have an independent reviewer fill shots/<id>/match.json, then npm run match -- <id> --note.");
-  const {line,rounds,verdicts:judged,findings,signs}=found;
+  const {line,rounds,verdicts:judged,findings,signs,colours}=found;
   if(!rounds||!judged||!findings)fail("this is the older form, without the model version, a reviewer for each round and a verdict on each item of the standard. "+
     "Run npm run match -- <id>: it converts shots/<id>/match.json (已修正 becomes 建模者稱已處理) and opens a new round. Have a reviewer who did not build the model judge that round, then npm run match -- <id> --note.");
   const blank=c=>!c||/待填/.test(c),dated=c=>/https?:\/\//.test(c)&&/\[\d{4}/.test(c);
@@ -507,6 +509,9 @@ export function readDiffs(text,key){
     if(verdict===signSeen?!dated(basis??""):verdict!==signElse||!/https?:\/\//.test(basis??""))
       fail(`招牌和文字 "${words}": no photograph or other source shows this wording. Correct it from a photograph or take it off the model.`);
   }
+  // The same goes for colours: a large gap is corrected or explained (tools/swatch.mjs).
+  for(const [what,,,,gap,why] of colours??[])if(/^大：/.test(gap??"")&&(blank(why)||why==="—"))
+    fail(`量色 "${what}": the model is far from the photograph (${gap.slice(2)}). Correct the material, or say in the swatch's "why" what makes the photograph differ.`);
   return {rounds:count,rows:findings.length,fixed,unknown:[...verdictOf].filter(([,v])=>v==="照片不足").map(([a])=>a)};
 }
 

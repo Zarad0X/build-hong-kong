@@ -19,8 +19,6 @@
   const waterfront=window.tstSite,central=window.centralSite,districts=[waterfront,central];
   // Viewer views that show lighting rather than daylight: the stage darkens for these.
   const previewViews=["media","night","show"];
-  // Views that never cast shadows, whatever the landmark's viewerLight says.
-  const unshadowedViews=["media","arthouse","tickets","marquee","night","show","ride","portal","departure","arrival"];
     const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
     const node=document.createElement(tag);
@@ -51,16 +49,6 @@
 
   // Viewer buttons come from `views` in landmark.json (a district carries its own). Camera settings for each id come from the model's detailViews.
   const viewsOf=place=>place.views??[];
-
-  function lighting(scene) {
-    scene.add(new T.HemisphereLight(0xd8edff,0x717f86,2.45));
-    const key=new T.DirectionalLight(0xffead0,2.3);
-    key.position.set(-100,230,170);
-    const rim=new T.DirectionalLight(0xb5e1ff,1.5);
-    rim.position.set(135,190,-100);
-    scene.add(key,rim);
-    return key;
-  }
 
   function makeCatalog() {
     document.getElementById("landmark-count").textContent=`${landmarks.length} 座`;
@@ -226,7 +214,7 @@
     const candidates=[];
     // Forecourts and street scenery are visible but are not building targets.
     const landscape=new Set();
-    lighting(scene);
+    window.HK_STUDIO_LIGHT.lamps(scene);
     // A landmark can also list its own non-clickable groups as `scenery` in landmark.json.
     for(const place of landmarks) for(const name of place.scenery??[]) landscape.add(name);
     const isScenery=name=>landscape.has(name);
@@ -828,19 +816,7 @@
     const canvas=renderer.domElement;
     canvas.setAttribute("role","img");
     camera.up.set(0,1,0);
-    const key=lighting(scene);
-    const defaultKeyPosition=key.position.clone();
-    scene.add(key.target);
-    const studioLights=scene.children.filter(node=>node.isLight);
-    const daylightIntensities=studioLights.map(node=>node.intensity);
-    Object.assign(key.shadow.camera,{left:-112,right:112,top:108,bottom:-108,near:100,far:420});
-    key.shadow.camera.updateProjectionMatrix();
-    const shadowSize=smallScreen()?1536:3072;
-    key.shadow.mapSize.set(shadowSize,shadowSize);
-    key.shadow.bias=-.00014;
-    key.shadow.normalBias=.046;
-    renderer.shadowMap.type=T.PCFSoftShadowMap;
-    renderer.shadowMap.autoUpdate=false;
+    const lights=window.HK_STUDIO_LIGHT.rig(renderer,scene,smallScreen()?1536:3072),key=lights.key;
     let model, place, phi, theta, zoom, span, target, frameWidth, distance, activeCamera, currentView;
     // How far the view may be slid: the model's bounds with a margin.
     const roam=new T.Box3();
@@ -918,7 +894,6 @@
       }
       clearTimeout(clockTimer);
       model=models.get(spec.id);place=spec;
-      key.castShadow=renderer.shadowMap.enabled=Boolean(spec.shadows);
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
       scene.add(model);
@@ -961,12 +936,8 @@
         if(angle.fieldOfView)eyeLevel.fov=angle.fieldOfView;
       }
       model.userData.setPreviewView?.(view);
-      // Lighting and shadows come from `viewerLight` (landmark.json, or the district's own spec).
-      const light=place.viewerLight??{};
-      studioLights.forEach((lamp,i)=>{lamp.intensity=daylightIntensities[i]*(documentedView?.lightScale?.[i]??light.lightScale?.[i]??1);});
       stage.classList.toggle("media-preview",previewViews.includes(view));
       modelUsage.textContent=documentedView?.note??place.viewerNote??usage;
-      renderer.toneMappingExposure=documentedView?.exposure??light.exposure??1.15;
       if(documentedView){
         const mobile=smallScreen();
         const shot=mobile&&documentedView.mobile?{...documentedView,...documentedView.mobile}:documentedView;
@@ -984,29 +955,11 @@
           if(shot.distanceScale){distance=shot.distanceScale;camera.far=distance+4000;}
         }
       }
-      // "study": shadows on, framed on the view, except night and screen previews.
-      // Otherwise shadowViews / noShadowViews switch shadows per view, and the remaining
-      // settings apply while the entry casts them. See docs/architecture.md「單體檢視的光影」.
-      const pick=(value,fallback)=>value===undefined?fallback:typeof value==="number"?value:value[view]??value["*"]??fallback;
-      const study=Boolean(light.study)&&!unshadowedViews.includes(view);
-      const cast=light.study?study:light.shadowViews?light.shadowViews.includes(view):light.noShadowViews?!light.noShadowViews.includes(view):null;
-      if(cast!==null)key.castShadow=renderer.shadowMap.enabled=cast;
-      const own=!study&&cast!==false;
-      key.shadow.normalBias=study?.022:own?light.bias??.046:.046;
-      const reach=study?(documentedView?.distance?Math.min(67,documentedView.distance*1.3):pick(light.reach,Math.min(140,Math.max(span,frameWidth)*.68))):own?pick(light.reach,112):112;
-      const follow=own?light.follow:undefined;
-      key.target.position.set(follow?target.x:0,follow==="xyz"?target.y:0,follow?target.z:0);
-      if(study)key.target.position.copy(target);
-      key.position.copy(defaultKeyPosition);
-      if(study&&light.keyPosition)key.position.set(...light.keyPosition);
-      key.position.add(key.target.position);
-      const lit=study||own;
-      Object.assign(key.shadow.camera,{left:-reach,right:reach,top:study?reach:reach-4,bottom:study?-reach:4-reach,near:lit?pick(light.near,100):100,far:lit?pick(light.far,420):420});
-      key.shadow.camera.updateProjectionMatrix();
+      // Lighting and shadows come from `viewerLight` (landmark.json, or the district's own spec).
+      lights.aim(place,view,{shot:documentedView,target,span,frameWidth});
       for(const button of viewStrip.querySelectorAll("button"))
         button.setAttribute("aria-pressed",String(button.dataset.modelView===view));
       roam.copy(box).expandByScalar(Math.max(extent.x,extent.y,extent.z)*.12).expandByPoint(target);
-      renderer.shadowMap.needsUpdate=key.castShadow;
       draw();
       animatePreview(documentedView?.animate&&model.userData.advancePreview,documentedView?.controls);
     }

@@ -297,3 +297,12 @@ test("a cited photograph is compared even when it neither names the place nor wa
   const photos=[{file:"01.jpg",found:"near",distance:900,placed:true,taken:"2025-01-01"},{file:"02.jpg",found:"cited",distance:900,placed:true,taken:"2006-05"}];
   assert.deepEqual(likely(photos,60).map(p=>p.file),["02.jpg"]);
 });
+
+test("a large colour gap is corrected or explained",()=>{
+  const row={what:"木柱",photo:"01.jpg",from:"#6e5645",to:"#793a26",gap:"太鮮豔：飽和度 38，照片 15",large:true,why:""};
+  const with_=colours=>read(record([finding({severity:"minor"})],1,{colours}));
+  assert.throws(()=>with_([row]),/量色 "木柱"/);
+  assert.equal(with_([{...row,why:"照片在黃昏拍攝"}]).rounds,1);
+  assert.equal(with_([{...row,large:false}]).rounds,1);
+  assert.equal(with_(undefined).rounds,1);
+});

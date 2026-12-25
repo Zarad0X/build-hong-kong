@@ -37,13 +37,10 @@ const stage=`
     const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha,preserveDrawingBuffer:true});
     renderer.outputColorSpace=T.SRGBColorSpace;
     renderer.toneMapping=T.ACESFilmicToneMapping;
-    renderer.toneMappingExposure=1.15;
-    const scene=new T.Scene();
-    scene.add(new T.HemisphereLight(0xd8edff,0x717f86,2.45));
-    const key=new T.DirectionalLight(0xffead0,2.3);key.position.set(-100,230,170);
-    const rim=new T.DirectionalLight(0xb5e1ff,1.5);rim.position.set(135,190,-100);
-    scene.add(key,rim);
-    return {renderer,scene};
+    const scene=new T.Scene(),rig=window.HK_STUDIO_LIGHT.rig(renderer,scene);
+    // Shadows as the viewer casts them, for what stands within the span around the target.
+    const light=(id,target,span)=>rig.aim(window.HK_LANDMARKS.find(place=>place.id===id),undefined,{target,span,frameWidth:span});
+    return {renderer,scene,light};
   }
   function boundsOf(model){
     const box=new T.Box3();
@@ -97,9 +94,10 @@ const sheet=(id,azimuth,heading)=>`(()=>{${stage}
   const box=boundsOf(model),size=box.getSize(new T.Vector3());
   const width=1800,height=1200,columns=3,rows=2,cell={w:width/columns,h:height/rows};
   const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
-  const {renderer,scene}=stageFor(canvas,false);
+  const {renderer,scene,light}=stageFor(canvas,false);
   scene.background=new T.Color("#223844");
   scene.add(model);
+  light(${JSON.stringify(id)},box.getCenter(new T.Vector3()),Math.max(size.x,size.y,size.z)*1.2);
   renderer.setScissorTest(true);
   const camera=new T.OrthographicCamera();
   const names=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
@@ -127,6 +125,35 @@ const sheet=(id,azimuth,heading)=>`(()=>{${stage}
   const data=out.toDataURL("image/png");
   renderer.dispose();renderer.forceContextLoss();
   return data;
+})()`;
+
+// The outer edge of the ground, from straight above with everything over 1.5 m cut away. A site
+// that fades out has half-transparent pixels along its edge; one that was cut off goes from
+// nothing to solid within a metre. Returns the share of the edge that is cut off, side by side.
+const groundEdge=id=>`(()=>{${stage}
+  const model=window.buildHongKongLandmark(${JSON.stringify(id)}),box=boundsOf(model),size=box.getSize(new T.Vector3());
+  const px=Math.min(6,1500/Math.max(size.x,size.z)),pad=6,w=Math.ceil(size.x*px)+pad*2,h=Math.ceil(size.z*px)+pad*2;
+  const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+  const {renderer,scene}=stageFor(canvas,true);renderer.setClearColor(0,0);renderer.shadowMap.enabled=false;scene.add(model);
+  const camera=new T.OrthographicCamera(-w/px/2,w/px/2,h/px/2,-h/px/2,0,size.y+50);
+  camera.up.set(0,0,-1);camera.position.set((box.min.x+box.max.x)/2,1.5,(box.min.z+box.max.z)/2);camera.lookAt(camera.position.x,-100,camera.position.z);
+  renderer.render(scene,camera);
+  const flat=document.createElement("canvas");flat.width=w;flat.height=h;const pen=flat.getContext("2d");pen.drawImage(canvas,0,0);
+  const a=pen.getImageData(0,0,w,h).data,seen=new Uint8Array(w*h),stack=[0],step=Math.max(2,Math.round(px)),sides={north:[0,0],east:[0,0],south:[0,0],west:[0,0]};
+  const alpha=i=>a[i*4+3];seen[0]=1;
+  while(stack.length){
+    const i=stack.pop(),x=i%w,y=(i-x)/w;
+    for(const [dx,dy,side] of [[1,0,"west"],[-1,0,"east"],[0,1,"north"],[0,-1,"south"]]){
+      const u=x+dx,v=y+dy;if(u<0||v<0||u>=w||v>=h)continue;
+      const j=v*w+u;
+      if(alpha(j)<8){if(!seen[j]){seen[j]=1;stack.push(j);}continue;}
+      const m=x+dx*step,n=y+dy*step;if(m<0||n<0||m>=w||n>=h)continue;
+      sides[side][0]++;if(alpha(n*w+m)>235)sides[side][1]++;
+    }
+  }
+  renderer.dispose();renderer.forceContextLoss();
+  const all=Object.values(sides),total=all.reduce((t,[n])=>t+n,0),hard=all.reduce((t,[,n])=>t+n,0);
+  return {metres:total/px,share:total?hard/total:0,sides:Object.fromEntries(Object.entries(sides).map(([k,[n,c]])=>[k,Math.round(c/px)]))};
 })()`;
 
 const thumbnail=(id,azimuth,tall)=>`(()=>{${stage}
@@ -210,6 +237,9 @@ async function inspect(id){
     await openAtlas(page,url+"?map=overview",[id]);
     try{stats=await page.evaluate(measure(id));}
     catch(error){errors.push(`${id}: the generator threw. ${error.message.split("\n")[0]}`);return;}
+    const edge=await page.evaluate(groundEdge(id));
+    notes.push(`edge    ${Math.round(edge.share*100)}% of the ground's outer edge (${Math.round(edge.metres)} m) is cut off rather than faded (−Z ${edge.sides.north} m, +X ${edge.sides.east} m, +Z ${edge.sides.south} m, −X ${edge.sides.west} m)`);
+    if(edge.share>.5&&edge.metres>40) warnings.push(`${id}: ${Math.round(edge.share*100)}% of the site ends in a hard edge. Past the far pavement let the ground fade out (PLAYBOOK「地盤邊緣」), or end it at a real edge such as a quay or a wall and say so in the note.`);
     await writeFile(path.join(root,folder,"sheet.png"),png(await page.evaluate(sheet(id,place.azimuth,place.heading))));
 
     const views=(place.views??[]).map(view=>view[0]);
@@ -292,6 +322,12 @@ async function inspect(id){
   const detail=await detailReport(place);
   const spent=detailProblems(id,detail,await readDetailBaseline());
   warnings.push(...spent.warnings);errors.push(...spent.problems);
+  // Holes in the ground, parts that touch nothing, walls without ground (tools/site.mjs).
+  const {readSiteBaseline,siteProblems,siteReport,summary}=await import("./site.mjs");
+  const ctx=await atlasContext();await ctx.HK_LOADER.load(id,"close");
+  const site=siteReport(ctx,ctx.buildHongKongLandmark(id)),found=summary(site);
+  notes.push(`site    ${found.holes} holes in the ground, ${found.floating} parts that touch nothing, ${Math.round(found.barefoot*100)}% of the walls without ground beside them`);
+  errors.push(...siteProblems(id,site,await readSiteBaseline()));
   await writeFile(path.join(root,folder,"report.json"),JSON.stringify({id,version:reviewed,captured,stats,errors,warnings},null,2)+"\n");
 
   console.log(`\n${place.name} · ${place.english} (${id})\n`);
@@ -511,9 +547,10 @@ const sideBySide=(id,photo,shot)=>`(async()=>{${stage}
   const model=window.buildHongKongLandmark(${JSON.stringify(id)});
   const box=boundsOf(model),centre=box.getCenter(new T.Vector3());
   const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
-  const {renderer,scene}=stageFor(canvas,false);
+  const {renderer,scene,light}=stageFor(canvas,false);
   scene.background=new T.Color("#9fb6c4");
   scene.add(model);
+  light(${JSON.stringify(id)},centre,box.getSize(new T.Vector3()).length());
   const camera=new T.PerspectiveCamera(2*Math.atan(Math.tan(${shot.fov}*Math.PI/360)/(width/height))*180/Math.PI,width/height,.3,6000);
   camera.position.set(${shot.x},${shot.eye},${shot.z});
   camera.lookAt(centre.x,${shot.aim??"centre.y"},centre.z);

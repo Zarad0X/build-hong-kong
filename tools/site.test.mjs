@@ -1,0 +1,58 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readdir,readFile} from "node:fs/promises";
+import path from "node:path";
+import {root} from "./registry.mjs";
+import {atlasContext} from "./sandbox.mjs";
+import {readSiteBaseline,siteProblems,siteReport} from "./site.mjs";
+
+const ctx=await atlasContext(),T=ctx.THREE;
+const slab=(w,h,d,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial());m.position.set(x,y,z);return m;};
+const report=(...parts)=>{const g=new T.Group();g.add(...parts);return siteReport(ctx,g);};
+const house=()=>slab(8,6,8,0,3,0);
+
+test("a house on its forecourt has nothing to report",()=>{
+  const r=report(slab(30,.2,30,0,-.1,0),house());
+  assert.deepEqual([r.holes.length,r.floating.length,r.barefoot.share],[0,0,0]);
+  assert.deepEqual(siteProblems("x",r),[]);
+});
+
+test("a gap between two pavings is found, with its place; one open to the outside is not a hole",()=>{
+  const ring=[slab(30,.2,5,0,0,-12.5),slab(30,.2,5,0,0,12.5),slab(5,.2,20,-12.5,0,0)];
+  const closed=report(...ring,slab(5,.2,20,12.5,0,0)),open=report(...ring);
+  assert.equal(closed.holes.length,1);
+  assert(Math.abs(closed.holes[0].area-400)<30&&Math.hypot(...closed.holes[0].at)<1);
+  assert.equal(open.holes.length,0);
+});
+
+test("a balcony short of its wall floats; one that touches it does not, nor does paint on the road",()=>{
+  const ground=slab(30,.2,30,0,-.1,0);
+  assert.equal(report(ground,house(),slab(3,.2,1.5,0,3,5.8)).floating.length,1);
+  assert.equal(report(ground,house(),slab(3,.2,1.5,0,3,4.7)).floating.length,0);
+  assert.equal(report(slab(30,.2,30,0,2,0),slab(3,.01,.2,0,2.75,8)).floating.length,0);
+});
+
+test("leaves may hang in the air",()=>{
+  const spray=slab(3,1,3,10,5,10);spray.material.alphaTest=.5;
+  assert.equal(report(slab(30,.2,30,0,-.1,0),house(),spray).floating.length,0);
+});
+
+test("walls without ground beside them are reported, and an older landmark may not get worse",()=>{
+  const r=report(house());
+  assert.equal(r.barefoot.share,1);
+  assert.equal(siteProblems("x",r).length,1);
+  assert.equal(siteProblems("x",r,{x:{holes:0,floating:0,barefoot:1}}).length,0);
+});
+
+test("the baseline names only landmarks that exist",async()=>{
+  const ids=new Set(await readdir(path.join(root,"src","landmarks")));
+  assert.deepEqual(Object.keys(await readSiteBaseline()).filter(id=>!ids.has(id)),[]);
+});
+
+test("the viewer and the tools light a model with the same file",async()=>{
+  for(const file of ["src/app.js","tools/match.mjs","tools/landmark.mjs"]){
+    const text=await readFile(path.join(root,file),"utf8");
+    assert(text.includes("HK_STUDIO_LIGHT"),`${file} must take its lamps from src/studio-light.js`);
+    assert(!text.includes("HemisphereLight("),`${file} sets up lamps of its own; change src/studio-light.js instead`);
+  }
+});

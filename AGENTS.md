@@ -71,6 +71,7 @@
 | 記錄 | `npm run studio -- notes <id>` | 檢查工作筆記：證據有連結、每項事實有出處和結論、沒有留「待填」 |
 | 既有經驗 | `npm run studio -- find <關鍵詞>`、`show <記錄名>` | 查前人記下的做法和踩過的坑 |
 | 對照 | `npm run detail -- <id>` | 單體的三角面花在哪裏：每類部件的件數、尺寸、每件面數和佔比，以及平塗大面的比例（[真實感](docs/realism.md)） |
+| 對照 | `npm run site -- <id>` | 站位的錯：地面破洞、懸空的部件、牆外沒有地，附模型座標（[程式先查的錯](studio/QUALITY.md#程式先查的錯)） |
 | 對照 | `npm run budget -- <id>` | 量遠景模型的三角面、繪製次數和腳本大小，與地圖預算比較 |
 | 對照 | `npm run terrain -- <id>` | 量遠景和地圖近景裏高出地圖 20 米以上的地面面積（[地圖是平的](docs/architecture.md#地圖是平的)） |
 | 交付 | `npm run thumb -- <id>`、`npm test`、`npm run studio -- check`、`npm run build` | 縮圖與檢查 |

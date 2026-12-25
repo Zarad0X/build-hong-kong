@@ -35,6 +35,7 @@
     "links": "node tools/links.mjs",
     "terrain": "node tools/terrain.mjs",
     "detail": "node tools/detail.mjs",
+    "site": "node tools/site.mjs",
     "ready": "node tools/ready.mjs",
     "build": "node tools/build-site.mjs",
     "pages:sync": "node tools/research-index.mjs --check && node tools/fonts.mjs --check && npm run build && node tools/pages.mjs sync",

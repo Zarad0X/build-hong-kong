@@ -107,11 +107,13 @@
 
 ### 單體檢視的光影
 
+燈光和陰影都在 `src/studio-light.js`，單體檢視、`match`、`compare`、`inspect` 和縮圖共用，所以對照圖就是訪客看到的樣子。
+
 `viewerLight` 是一個物件，不給就用預設：陰影跟隨 `shadows`，光源對準原點。
 
 | 設定 | 說明 |
 |---|---|
-| `study` | `true` 時用建築研究光：陰影開啟，陰影範圍和光源跟着當前視角取景。夜景、燈光示意和屏幕類視角（`night`、`media`、`show`、`portal` 等，見 `app.js` 的 `unshadowedViews`）自動關掉陰影。大多數建築用這個 |
+| `study` | `true` 時用建築研究光：陰影開啟，陰影範圍和光源跟着當前視角取景。夜景、燈光示意和屏幕類視角（`night`、`media`、`show`、`portal` 等，見 `studio-light.js` 的 `unshadowed`）自動關掉陰影。大多數建築用這個 |
 | `shadowViews` 或 `noShadowViews` | 只在列出的視角開陰影，或在列出的視角關陰影 |
 | `bias` | 陰影偏移，預設 0.046；出現條紋或陰影脫離時調整 |
 | `reach`、`near`、`far` | 陰影範圍（米）。可以是一個數，或按視角給：`{"*": 47, "garden": 144}`，`*` 是其餘視角 |

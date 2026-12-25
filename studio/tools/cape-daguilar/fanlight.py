@@ -1,8 +1,10 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/cape-daguilar/fanlight.py -- src/landmarks/cape-daguilar/close/fanlight.js
-1875 Cape D'Aguilar Lighthouse Victorian wrought-iron geometric scrollwork fanlight grille
-above the arched entrance iron double door (AMO monument citation centerpiece).
-Local coords: origin at bottom center of semicircular lunette (u=0, y=0, d=0);
-radius 0.61 m, bar thickness 15 mm x 26 mm deep.
+1875 Cape D'Aguilar Lighthouse Victorian wrought-iron symmetrical scrollwork fanlight grille
+directly above the double iron entrance doors (01.jpg, 02.jpg, 11.jpg, 14.jpg).
+Authentic dense symmetrical Victorian heart-and-C-scroll filigree (NOT a lotus petal motif!),
+shaped as a snug arch lunette (half-width 0.615 m, crown rise 0.56 m) that hugs the doorway
+inner arch soffit flush with ZERO dark void above, painted warm off-white matching the door.
+Origin at bottom center of lunette transom (u=0, y=0, d=0).
 """
 import sys
 
@@ -17,9 +19,11 @@ from geo_util import MeshKit
 
 kit = MeshKit()
 
-R = 0.605       # lunette outer radius (matches 1.24 m clear doorway frame)
-HW = 0.0085     # half-width of wrought-iron scroll strap (17 mm bar)
-D0, D1 = -0.014, 0.014  # 28 mm deep iron bar
+# Snug arch profile matching doorway barrel-vault soffit flush (ZERO dark crescent gap above!)
+RX = 0.620      # half clear doorway width (1.24 m)
+RY = 0.608      # full semicircular rise hugging R_INTRADOS=0.62 soffit cleanly with zero void!
+HW = 0.0072     # delicate 14.4 mm wrought-iron scroll bar width (matches fine ironwork in 11.jpg)
+D0, D1 = -0.012, 0.012  # 24 mm deep forged bar
 
 
 def bezier(p0, p1, p2, p3, n=14):
@@ -49,56 +53,68 @@ def mirror_strap(pts, hw=HW):
     kit.sweep_2d_strap(mir, hw, D0, D1, closed=False)
 
 
-# 1. Outer semicircular arch frame bar & bottom transom rail (slightly heavier 22 mm strap)
-arc_pts = [(R * cos(pi * i / 36), R * sin(pi * i / 36)) for i in range(37)]
-kit.sweep_2d_strap(arc_pts, 0.011, D0 - 0.003, D1 + 0.003, closed=False)
-kit.sweep_2d_strap([(-R, 0.008), (R, 0.008)], 0.012, D0 - 0.003, D1 + 0.003, closed=False)
+# 1. Outer snug arch frame rail & bottom transom bar
+arc_pts = [(RX * cos(pi * i / 40), RY * sin(pi * i / 40)) for i in range(41)]
+kit.sweep_2d_strap(arc_pts, 0.0095, D0 - 0.003, D1 + 0.003, closed=False)
+kit.sweep_2d_strap([(-RX, 0.007), (RX, 0.007)], 0.010, D0 - 0.003, D1 + 0.003, closed=False)
 
-# 2. Central pointed inverted-heart / ogee lyre arch meeting at crown fleur-de-lis finial
-#    Verified directly from crop_fanlight_08.jpg & crop_door_03.jpg
-lyre = bezier((0.125, 0.025), (0.215, 0.140), (0.140, 0.340), (0.000, 0.565), n=18)
-mirror_strap(lyre, HW * 1.05)
+# 2. Central Victorian symmetrical open double-scroll heart motif (verified directly from 11.jpg & 02.jpg!)
+#    Two mirroring graceful S-scrolls meeting at bottom center, flaring out into a broad heart,
+#    then curling cleanly INWARD at the crown into opposing volutes (NOT a pointed lotus apex!)
+heart_main = bezier((0.008, 0.022), (0.148, 0.115), (0.192, 0.375), (0.050, 0.495), n=18)
+mirror_strap(heart_main, HW * 1.05)
 
-# Crown fleur-de-lis side curls flanking top apex (0, 0.565)
-crown_curl = bezier((0.000, 0.555), (0.060, 0.505), (0.135, 0.485), (0.110, 0.420), n=12)
-mirror_strap(crown_curl, HW * 0.90)
+# Opposing inward-curled crown volutes at top of central heart (just kissing the arch crown!)
+crown_vol = spiral_arc(0.058, 0.506, 0.055, 0.023, 0.72 * pi, -1.05 * pi, n=12)
+mirror_strap(crown_vol, HW * 0.92)
 
-# Bottom inward curl of the central heart-lyre feet
-lyre_foot = spiral_arc(0.115, 0.068, 0.055, 0.028, -0.75 * pi, 0.85 * pi, n=12)
-mirror_strap(lyre_foot, HW * 0.90)
+# Small crown centerpiece loop tucked directly between the twin crown volutes & arch apex
+apex_curl = bezier((0.000, 0.588), (0.044, 0.572), (0.092, 0.554), (0.122, 0.504), n=10)
+mirror_strap(apex_curl, HW * 0.85)
 
-# 3. Central trefoil / triple-scroll clover cluster nested inside the lower heart arch
-#    Top central heart-loop + two lower symmetric volute curls
-trefoil_top = spiral_arc(0.0, 0.215, 0.058, 0.058, -0.35 * pi, 1.35 * pi, n=14)
-kit.sweep_2d_strap(trefoil_top, HW * 0.88, D0, D1, closed=False)
-trefoil_side = spiral_arc(0.055, 0.125, 0.056, 0.030, -0.85 * pi, 1.15 * pi, n=12)
-mirror_strap(trefoil_side, HW * 0.88)
+# 3. Tight inner double-heart / trefoil volute pair nested inside the lower central heart (11.jpg!)
+inner_heart_a = spiral_arc(0.058, 0.122, 0.056, 0.023, -0.65 * pi, 1.30 * pi, n=14)
+mirror_strap(inner_heart_a, HW * 0.92)
 
-# 4. Left & right mirrored primary sweeping S-scrolls filling the lunette wings
-#    Sweeping from the upper lyre flank out to the outer arch & down toward transom
-wing_s = bezier((0.135, 0.335), (0.295, 0.445), (0.435, 0.350), (0.375, 0.205), n=16)
-mirror_strap(wing_s, HW)
+inner_heart_b = bezier((0.000, 0.275), (0.070, 0.315), (0.112, 0.242), (0.074, 0.165), n=12)
+mirror_strap(inner_heart_b, HW * 0.88)
 
-# Inner spiral termination of primary wing C-scroll
-wing_spiral = spiral_arc(0.320, 0.245, 0.072, 0.032, -0.25 * pi, 1.45 * pi, n=12)
-mirror_strap(wing_spiral, HW * 0.90)
+# 4. Primary flanking S-scroll pair sweeping continuously from central heart outward across mid-wings (11.jpg)
+wing_s_upper = bezier((0.128, 0.405), (0.220, 0.522), (0.342, 0.468), (0.290, 0.325), n=16)
+mirror_strap(wing_s_upper, HW)
 
-# Upper secondary arch-hugging volute between crown and wing scroll
-upper_vol = bezier((0.105, 0.470), (0.240, 0.525), (0.355, 0.460), (0.310, 0.370), n=12)
-mirror_strap(upper_vol, HW * 0.85)
+wing_s_upper_curl = spiral_arc(0.248, 0.352, 0.050, 0.021, -0.25 * pi, 1.35 * pi, n=11)
+mirror_strap(wing_s_upper_curl, HW * 0.88)
 
-# 5. Lower interlocking double S-volute & outer corner scroll filling the spandrel corners
-lower_s = bezier((0.185, 0.040), (0.255, 0.175), (0.390, 0.220), (0.475, 0.115), n=14)
-mirror_strap(lower_s, HW * 0.95)
+# Counter-curving inner wing C-scroll linking heart flank to transom rail
+wing_c_mid = bezier((0.158, 0.245), (0.258, 0.305), (0.358, 0.218), (0.298, 0.078), n=15)
+mirror_strap(wing_c_mid, HW)
 
-corner_curl_a = spiral_arc(0.450, 0.075, 0.055, 0.025, 0.15 * pi, -1.35 * pi, n=12)
-mirror_strap(corner_curl_a, HW * 0.88)
+wing_c_mid_curl = spiral_arc(0.245, 0.112, 0.058, 0.024, -0.30 * pi, 1.30 * pi, n=12)
+mirror_strap(wing_c_mid_curl, HW * 0.88)
 
-corner_curl_b = spiral_arc(0.515, 0.165, 0.058, 0.026, -0.40 * pi, 1.35 * pi, n=12)
-mirror_strap(corner_curl_b, HW * 0.85)
+# Bottom transom bridge C-scroll between central heart and mid-wing (continuous dense filigree!)
+transom_c1 = spiral_arc(0.165, 0.072, 0.050, 0.021, -0.80 * pi, 1.05 * pi, n=11)
+mirror_strap(transom_c1, HW * 0.88)
 
-# Tiny lower transom anchor curl near the outer tip (u = ±0.54)
-tip_curl = spiral_arc(0.545, 0.048, 0.036, 0.018, -0.7 * pi, 1.1 * pi, n=10)
+# 5. Outer wing continuous C-scroll cascade filling the lateral spandrel right to the arch curve (11.jpg)
+outer_upper_c = bezier((0.300, 0.465), (0.412, 0.442), (0.482, 0.335), (0.415, 0.232), n=14)
+mirror_strap(outer_upper_c, HW * 0.94)
+
+outer_upper_vol = spiral_arc(0.386, 0.278, 0.050, 0.021, -0.35 * pi, 1.30 * pi, n=11)
+mirror_strap(outer_upper_vol, HW * 0.86)
+
+outer_lower_s = bezier((0.305, 0.032), (0.375, 0.155), (0.475, 0.195), (0.525, 0.105), n=14)
+mirror_strap(outer_lower_s, HW * 0.92)
+
+outer_lower_vol = spiral_arc(0.475, 0.088, 0.048, 0.020, 0.15 * pi, -1.40 * pi, n=11)
+mirror_strap(outer_lower_vol, HW * 0.86)
+
+# Outer corner arch-hugging C-scroll & tip curl (u = 0.48..0.585)
+corner_vol = spiral_arc(0.515, 0.195, 0.046, 0.020, -0.40 * pi, 1.25 * pi, n=11)
+mirror_strap(corner_vol, HW * 0.84)
+
+tip_curl = spiral_arc(0.558, 0.056, 0.036, 0.016, -0.75 * pi, 1.10 * pi, n=10)
 mirror_strap(tip_curl, HW * 0.80)
 
-kit.export("CapeDaguilarFanlight", "cdFanlight", bevel=0.0, split_angle=0.70)
+kit.export("CapeDaguilarFanlight", "cdFanlight", bevel=0.0, split_angle=0.72)

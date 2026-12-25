@@ -114,27 +114,40 @@ window.buildOpusHk = function(detail) {
     [-29.5, 16.5],
   ];
 
+  // Extended 1:1 OSM driveway centerline (way/260314533) seamlessly connecting the 53 Stubbs Rd gate flush to the Stubbs Road kerb gutter (64.2, -20.7)!
   const DRIVEWAY_PTS = [
-    [51.4, -24.4, 0.30], [49.0, -22.6, 0.30], [45.6, -19.4, 0.30], [43.3, -15.6, 0.30],
-    [41.3, -10.4, 0.30], [40.2,  -3.2, 0.30], [40.3,  12.0, 0.30], [39.1,  16.8, 0.30],
-    [35.1,  21.6, 0.30], [30.0,  22.7, 0.30], [15.0,  22.4, 0.30], [ 0.45, 22.2, 0.30],
-    [-12.7, 22.6, 0.30], [-17.8, 21.8, 0.40], [-22.2, 18.0, 0.65], [-24.3, 12.4, 1.15],
-    [-26.8,  2.5, 1.75], [-29.3, -6.6, 2.30], [-28.4,-11.2, 2.75], [-25.5,-14.7, 3.05],
-    [-20.0,-16.4, 3.22], [ -8.5,-18.2, 3.30], [  0.0,-18.5, 3.34], [ 4.44,-17.5, 3.34],
+    [64.2, -20.7, 0.048], [61.8, -22.3, 0.088], [56.5, -24.6, 0.145], [52.7, -24.2, 0.22],
+    [49.3, -22.8, 0.28], [45.6, -19.4, 0.30], [43.3, -15.6, 0.30], [41.3, -10.4, 0.30],
+    [40.2,  -3.2, 0.30], [40.3,  12.0, 0.30], [39.1,  16.8, 0.30], [35.1,  21.6, 0.30],
+    [30.0,  22.7, 0.30], [15.0,  22.4, 0.30], [ 0.45, 22.2, 0.30], [-12.7, 22.6, 0.30],
+    [-17.8, 21.8, 0.40], [-22.2, 18.0, 0.65], [-24.3, 12.4, 1.15], [-26.8,  2.5, 1.75],
+    [-29.3, -6.6, 2.30], [-28.4,-11.2, 2.75], [-25.5,-14.7, 3.05], [-20.0,-16.4, 3.22],
+    [ -8.5,-18.2, 3.30], [  0.0,-18.5, 3.34], [ 4.44,-17.5, 3.34],
+  ];
+
+  // Exact OSM Stubbs Road (司徒拔道 way/94271495) carriageway segment passing the 53 Stubbs Road junction (67.1, -18.7)
+  const STUBBS_ROAD_PTS = [
+    [57.8,   6.0], [61.6,  -6.5], [63.9, -12.9], [67.1, -18.7],
+    [71.3, -24.0], [77.3, -30.1], [84.2, -35.2],
   ];
 
   const EAST_POOL_POLY = [[-18.4, 11.8], [-14.2, 17.5], [-9.2, 16.0], [-11.0, 11.2], [-15.5, 9.8]];
   const WEST_POOL_POLY = [[17.8, 10.6], [22.6, 15.6], [27.6, 11.2], [23.2, 6.8], [18.4, 7.8]];
 
-  // Mature Mid-Levels hillside banyan canopy trees shared cleanly across map & close tiers via HK_PROPS.tree.
-  // Seated strictly deep inside SITE_POLY (>= 3.1m from boundary) and >= 6.5m clear of the driveway curb,
-  // with trunks sunk into the sloped hillside berm so ZERO buttress roots ever float or overhang!
+  // 11 mature Mid-Levels hillside banyan canopy trees enveloping all 360° around the base (shared across map & close via HK_PROPS.tree).
+  // Verified >= 7.15m clear of DRIVEWAY_PTS and >= 9.99m clear of Stubbs Road!
   const HILLSIDE_BANYANS = [
-    { x:  26.5, y: 1.72, z: -28.0, height: 11.2, spread: 12.2, form: "dome",      aerialRoots: 0.20, seed: 5301 },
-    { x:   6.5, y: 1.75, z: -28.6, height: 12.2, spread: 13.4, form: "spreading", aerialRoots: 0.22, seed: 5302 },
-    { x: -14.5, y: 1.75, z: -27.2, height: 11.5, spread: 12.8, form: "tiered",    aerialRoots: 0.18, seed: 5303 },
-    { x:  35.2, y: 0.85, z: -25.8, height:  9.6, spread: 10.6, form: "dome",      aerialRoots: 0.16, seed: 5304 },
-    { x: -26.8, y: 1.55, z: -21.2, height: 10.4, spread: 11.4, form: "lopsided",  aerialRoots: 0.18, seed: 5305 },
+    { x:  26.5, y: 1.72, z: -28.0, height: 11.4, spread: 12.6, form: "dome",      aerialRoots: 0.20, seed: 5301 },
+    { x:   6.5, y: 1.75, z: -28.6, height: 12.6, spread: 13.8, form: "spreading", aerialRoots: 0.22, seed: 5302 },
+    { x: -14.5, y: 1.75, z: -27.2, height: 11.8, spread: 13.0, form: "tiered",    aerialRoots: 0.18, seed: 5303 },
+    { x:  35.2, y: 0.85, z: -26.2, height: 10.2, spread: 11.2, form: "dome",      aerialRoots: 0.16, seed: 5304 },
+    { x: -27.2, y: 1.50, z: -21.8, height: 11.0, spread: 11.8, form: "lopsided",  aerialRoots: 0.18, seed: 5305 },
+    { x: -21.5, y: -0.05, z:  29.5, height: 10.8, spread: 11.6, form: "dome",      aerialRoots: 0.16, seed: 5306 },
+    { x:  -7.5, y: -0.05, z:  30.4, height: 11.4, spread: 12.4, form: "spreading", aerialRoots: 0.18, seed: 5307 },
+    { x:  10.5, y: -0.05, z:  30.5, height: 11.2, spread: 12.0, form: "tiered",    aerialRoots: 0.16, seed: 5308 },
+    { x:  27.5, y: -0.05, z:  29.8, height: 10.8, spread: 11.8, form: "dome",      aerialRoots: 0.16, seed: 5309 },
+    { x: -35.6, y: -0.05, z:  -1.5, height: 11.6, spread: 12.4, form: "lopsided",  aerialRoots: 0.18, seed: 5310 },
+    { x:  47.6, y: -0.05, z:   6.8, height: 10.6, spread: 11.4, form: "tiered",    aerialRoots: 0.16, seed: 5311 },
   ];
 
   function petalArcPt(p, u, kFloat, offset = 0) {
@@ -197,21 +210,23 @@ window.buildOpusHk = function(detail) {
   // =========================================================================
   // 2. BASE ARCHITECTURAL MATERIALS (close/materials.js upgrades all in !far!)
   // =========================================================================
-  const facadeGlassMat = new T.MeshStandardMaterial({ color: 0x244652, roughness: 0.08, metalness: 0.20 });
+  const facadeGlassMat = new T.MeshStandardMaterial({ color: 0x24424d, roughness: 0.08, metalness: 0.20 });
+  // Creamy off-white pale low-iron glass jacket unified with off-white balconies from afar (Opus_Hong_Kong_(full_view).JPG!)
   const reedGlassMat = new T.MeshStandardMaterial({
-    color: 0x7bcbb4, roughness: 0.04, metalness: 0.16,
-    transparent: !far, opacity: far ? 1.0 : 0.44, depthWrite: far, side: far ? T.FrontSide : T.DoubleSide,
+    color: 0xdce1d8, roughness: 0.04, metalness: 0.14,
+    transparent: !far, opacity: far ? 1.0 : 0.34, depthWrite: far, side: far ? T.FrontSide : T.DoubleSide,
   });
   const railGlassMat = new T.MeshStandardMaterial({
-    color: 0x6cb5a4, roughness: 0.06, metalness: 0.14,
-    transparent: true, opacity: 0.38, depthWrite: false, side: T.DoubleSide,
+    color: 0x8ea8a0, roughness: 0.06, metalness: 0.12,
+    transparent: true, opacity: 0.36, depthWrite: false, side: T.DoubleSide,
   });
-  const steelReedMat = new T.MeshStandardMaterial({ color: 0xebe8e0, roughness: 0.32, metalness: 0.24 });
+  const steelReedMat = new T.MeshStandardMaterial({ color: 0xeee8dc, roughness: 0.36, metalness: 0.18 });
   const alumMat = new T.MeshStandardMaterial({ color: 0xdce0e2, roughness: 0.24, metalness: 0.74 });
   const ivoryConcreteMat = new T.MeshStandardMaterial({ color: 0xeee8dc, roughness: 0.68, metalness: 0.02 });
   const teakRailMat = new T.MeshStandardMaterial({ color: 0x4c2818, roughness: 0.32, metalness: 0.06 });
-  const amberStoneMat = new T.MeshStandardMaterial({ color: 0xcda97b, roughness: 0.78, metalness: 0.02 });
-  const quarryStoneMat = new T.MeshStandardMaterial({ color: 0xd1b386, roughness: 0.78, metalness: 0.02 });
+  // Muted grey-beige / pale limestone-taupe stone matching 2015-04 Opus_Hong_Kong_(full_view).JPG & 2011-09 model!
+  const amberStoneMat = new T.MeshStandardMaterial({ color: 0xb2a89a, roughness: 0.80, metalness: 0.02 });
+  const quarryStoneMat = new T.MeshStandardMaterial({ color: 0xbab0a1, roughness: 0.80, metalness: 0.02 });
   const slateRoofMat = new T.MeshStandardMaterial({ color: 0x2b4b48, roughness: 0.74, metalness: 0.06 });
   const poolWaterMat = new T.MeshStandardMaterial({ color: 0x1c657c, roughness: 0.04, metalness: 0.16 });
   const hillMat = new T.MeshStandardMaterial({ color: 0x2a4020, roughness: 0.96, metalness: 0.0 });
@@ -260,11 +275,11 @@ window.buildOpusHk = function(detail) {
       for (const pt of p.innerRoot) shapePts.push(pt);
       addPolyDeck(tower, shapePts, y0, ROOF_Y, facadeGlassMat);
       addPolyDeck(roof, shapePts, ROOF_Y, ROOF_Y + 0.35, slateRoofMat);
-      for (let k = p.startK; k <= N_STOREYS; k += 2) {
+      for (let k = p.startK; k <= N_STOREYS; k += 1) {
         const slabPts = [];
-        for (let i = 0; i <= nU; i++) slabPts.push(petalArcPt(p, i / nU, k, 0.12));
+        for (let i = 0; i <= nU; i++) slabPts.push(petalArcPt(p, i / nU, k, 0.14));
         for (const pt of p.innerRoot) slabPts.push(pt);
-        addPolyDeck(tower, slabPts, levelY(k) - 0.55, levelY(k) + 0.05, ivoryConcreteMat);
+        addPolyDeck(tower, slabPts, levelY(k) - 0.82, levelY(k) + 0.04, ivoryConcreteMat);
       }
       for (const r of p.reeds) {
         const a = reedColumnPt(p, r, 0);
@@ -298,8 +313,25 @@ window.buildOpusHk = function(detail) {
     podium.add(pier);
     addPolyDeck(podium, EAST_POOL_POLY, GARDEN_Y, GARDEN_Y + 0.35, poolWaterMat);
     addPolyDeck(podium, WEST_POOL_POLY, GARDEN_Y, GARDEN_Y + 0.35, poolWaterMat);
-    // Exact OSM site-polygon hillside base strictly inside Stubbs Road (no round disc!)
-    addPolyDeck(terrain, SITE_POLY, -0.35, 0.08, hillMat);
+    // Smoothly feathered ground hillside plane (y=0.02, ZERO vertical slab wall or straight cut edge on map.png!)
+    hillMat.transparent = true;
+    hillMat.depthWrite = false;
+    hk.shader(hillMat, "opus-far-hill-fade-v1", `
+      vec2 p=hkPos.xz;
+      vec2 d=(p-vec2(6.,-2.))/vec2(48.,39.);
+      float r=length(d);
+      float a=atan(d.y,d.x);
+      float wobble=.06*sin(a*3.+.5)+.04*cos(a*5.-1.2);
+      float fade=1.-smoothstep(.66+wobble,.98+wobble,r);
+      vec3 base=mix(vec3(.024,.048,.018),vec3(.042,.064,.024),.5+.5*sin(p.x*.12)*cos(p.y*.12));
+      outgoingLight=mix(vec3(.009,.019,.028),base,smoothstep(.04,.95,fade));
+      diffuseColor.a*=fade;
+    `);
+    const farGround = new T.Mesh(new T.CircleGeometry(54, 32).rotateX(-Math.PI / 2), hillMat);
+    farGround.scale.set(1.05, 1, 0.85);
+    farGround.position.set(6, 0.02, -2);
+    farGround.renderOrder = -2;
+    terrain.add(farGround);
     const P = window.HK_PROPS;
     for (const tr of HILLSIDE_BANYANS) {
       const b = P.tree({ species: "banyan", height: tr.height, spread: tr.spread, form: tr.form, aerialRoots: tr.aerialRoots, seed: tr.seed }, detail);
@@ -347,7 +379,7 @@ window.buildOpusHk = function(detail) {
     window.buildOpusHkDetails(T, {
       detail, root, hk, tower, reeds, podium, roof, terrain, landscaping, nightGroup,
       GARDEN_Y, FLOOR_H, N_STOREYS, ROOF_Y, levelY, deg, clamp,
-      PETALS, STONE_SHAFTS, CORE_BULKHEADS, SITE_POLY, DRIVEWAY_PTS, EAST_POOL_POLY, WEST_POOL_POLY,
+      PETALS, STONE_SHAFTS, CORE_BULKHEADS, SITE_POLY, DRIVEWAY_PTS, STUBBS_ROAD_PTS, EAST_POOL_POLY, WEST_POOL_POLY,
       HILLSIDE_BANYANS,
       petalArcPt, petalProwQuad, reedColumnPt, stoneShaftBox, makePolyShape, addPolyDeck, addBox,
       mats: allMats,
@@ -375,8 +407,8 @@ window.buildOpusHk = function(detail) {
       mobile: { target: [0.5, 22.0, -7.0], distance: 80, fieldOfView: 45 },
     },
     entrance: {
-      target: [43.5, 3.8, -21.5], theta: 2.34, phi: 1.36, distance: 26, fieldOfView: 44,
-      mobile: { target: [43.5, 3.8, -21.5], distance: 32, fieldOfView: 46 },
+      target: [51.0, 2.8, -20.8], theta: 2.08, phi: 1.24, distance: 34, fieldOfView: 46,
+      mobile: { target: [51.0, 2.8, -20.8], distance: 40, fieldOfView: 48 },
     },
     roof: {
       target: [1.5, 22.0, 0.0], theta: 2.48, phi: 0.72, distance: 88, fieldOfView: 42,

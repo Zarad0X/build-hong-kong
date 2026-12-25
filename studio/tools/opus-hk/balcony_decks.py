@@ -33,19 +33,22 @@ def to_bl(tx, ty, tz):
 
 
 def add_stepped_curved_slab(petal, k, thick_mult=1.0):
-    """Sweep a silky-smooth 14-segment watertight 2-tier stepped Gehry curved slab around a petal.
-    Distinct projecting upper drip fascia (0.20m) + shadowed undercut step (-0.15m) + recessed lower band (0.44m).
+    """Sweep a silky-smooth watertight thick 2-tier stepped Gehry curved slab around a petal.
+    Substantial continuous creamy off-white ribbon (0.84m deep = 0.28m upper drip fascia + 0.56m recessed band)
+    wrapping continuously into the stone core (matches Opus_Hong_Kong_(full_view).JPG & OPUS-9581.jpg!).
     """
     y_top = M.level_y(k)
-    lip_h = 0.20 * thick_mult
-    low_h = 0.44 * thick_mult
+    lip_h = 0.28 * thick_mult
+    low_h = 0.56 * thick_mult
     y_lip = y_top - lip_h
     y_bot = y_lip - low_h
 
     n_u = 9 if petal["id"] == "south" else 12
-    outer_top = [M.petal_arc_pt(petal, i / n_u, k, 0.11) for i in range(n_u + 1)]
-    outer_low = [M.petal_arc_pt(petal, i / n_u, k, -0.05) for i in range(n_u + 1)]
-    inner_pts = [M.petal_arc_pt(petal, i / n_u, k, -(petal["balc_pad"] + 1.25)) for i in range(n_u + 1)]
+    # Slightly extended wrap (-0.035..1.035) makes each curved balcony ribbon read continuous into the stone core!
+    us = [-0.035 + 1.07 * (i / n_u) for i in range(n_u + 1)]
+    outer_top = [M.petal_arc_pt(petal, u, k, 0.13) for u in us]
+    outer_low = [M.petal_arc_pt(petal, u, k, -0.04) for u in us]
+    inner_pts = [M.petal_arc_pt(petal, u, k, -(petal["balc_pad"] + 1.35)) for u in us]
 
     # 6-point stepped architectural fascia profile; skip unseen back-wall face (j=5->0) to keep n_u=14 well under 400KB!
     rings = []
@@ -70,12 +73,12 @@ def add_stepped_curved_slab(petal, k, thick_mult=1.0):
 
 
 def add_boat_deck_prow(quad, y_top, thick_mult=1.0):
-    """Build a crisp 2-stepped cantilevered angular 'boat-deck' balcony slab with deep recessed soffit coffer."""
-    lip_h = 0.20 * thick_mult
-    low_h = 0.44 * thick_mult
+    """Build a crisp thick 2-stepped cantilevered angular 'boat-deck' balcony slab with deep recessed soffit coffer."""
+    lip_h = 0.28 * thick_mult
+    low_h = 0.56 * thick_mult
     y_mid = y_top - lip_h
     y_bot = y_top - (lip_h + low_h)
-    y_cof = y_bot + 0.12 * thick_mult
+    y_cof = y_bot + 0.14 * thick_mult
 
     cx = sum(p[0] for p in quad) / 4.0
     cz = sum(p[1] for p in quad) / 4.0
@@ -109,12 +112,12 @@ def add_boat_deck_prow(quad, y_top, thick_mult=1.0):
 
 for petal in M.PETALS:
     for k in range(petal["start_k"], M.N_STOREYS + 1):
-        t_mult = 1.75 if (petal["id"] == "nw_harbour" and k == 2) else (1.15 if k == M.N_STOREYS else 1.0)
+        t_mult = 1.45 if (petal["id"] == "nw_harbour" and k == 2) else (1.05 if k == M.N_STOREYS else 1.0)
         add_stepped_curved_slab(petal, k, thick_mult=t_mult)
         if 1 <= k <= M.N_STOREYS - 1:
             q = M.petal_prow_quad(petal, k)
             if q:
-                add_boat_deck_prow(q, M.level_y(k), thick_mult=1.25 if (petal["id"] == "nw_harbour" and k == 2) else 1.0)
+                add_boat_deck_prow(q, M.level_y(k), thick_mult=1.18 if (petal["id"] == "nw_harbour" and k == 2) else 1.0)
 
 # Sculpted curved soffit haunch under Petal 3's transfer slab over the cylindrical stone pier!
 pcx, pcz = M.TRANSFER_PIER["cx"], M.TRANSFER_PIER["cz"]

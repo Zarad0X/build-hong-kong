@@ -1,20 +1,20 @@
 // Close-tier procedural materials and metric GLSL shaders for Opus Hong Kong (傲璇, 53 Stubbs Road).
 // All shader base tones are calibrated in linear RGB for Three.js ACESFilmic tone mapping against dated photos:
-//   - Harmonious warm honey-amber Spanish sandstone ashlar (0.45m courses, subtle veining, rainwater weathering: 02.jpg, opus04, opus08, opus10)
+//   - Muted grey-beige Spanish sandstone ashlar (0.45m courses, subtle veining, rainwater weathering: 07.jpg, 02.jpg, 05.jpg)
 //   - Semi-transparent helical curved curtain walls reflecting pure HK sky, clouds & Mid-Levels green hillside (ZERO skyscrapers!) over real recessed interior depth & curved ceiling coves (04.jpg)
-//   - Glossy translucent seafoam-green cylindrical reed glass sleeves with specular sheen & 1.6m joints (03.jpg, 04.jpg, opus07)
-//   - Crisp frameless tempered balustrade glass with sea-green tinted edge bands & zero moire
+//   - Glossy off-white glass-clad helical reed columns (pale celadon-cream grazing sheen & 1.6m joints, unified with balconies from afar: 07.jpg, 03.jpg, 04.jpg)
+//   - Crisp frameless tempered balustrade glass with pale green edge bands & zero moire
 //   - Warm cream-white stepped GRC balcony fascias with deep soffit shadow & muted weathered teak decking
 //   - Bright brushed-silver Gehry aluminum window hoods, gleaming brushed stainless clamps/channels, architectural bronze
-//   - Luminous reflective blue-teal tiled infinity pools, natural olive-emerald lawns & rocky mossy hillside soil
+//   - Luminous reflective blue-teal tiled infinity pools, natural olive-emerald lawns & feathered rocky mossy hillside soil
 window.opusHkMaterials = function(T, hk, detail, mats) {
   const street = window.HK_PROPS.street({
     hk,
     detail: detail === "mapExterior" ? "mapExterior" : "viewer",
+    // Soft grey-beige Spanish sandstone terrace surrounded by deep Mid-Levels green forest
     ground: `
-      // Warm honey-amber Spanish sandstone terrace surrounded by deep Mid-Levels green forest
       float pod = smoothstep(32., 22., length(g * vec2(.82, 1.15)));
-      c = mix(vec3(.028, .052, .020), vec3(.24, .18, .11), pod);
+      c = mix(vec3(.026, .048, .020), vec3(.22, .20, .17), pod);
       c = mix(c, vec3(.14, .14, .13), smoothstep(28., 38., length(g)));
     `,
   });
@@ -75,10 +75,9 @@ window.opusHkMaterials = function(T, hk, detail, mats) {
   const baseUniforms = () => ({ ...street.uniforms(), opNight: night });
 
   // =========================================================================
-  // 1. WARM LOW-CONTRAST HONEY-AMBER SPANISH SANDSTONE ASHLAR (0.45m courses!)
-  // Calibrated closely to 02.jpg, db_07_opus04.jpg, db_08_opus10.jpg & db_09_opus08.jpg:
-  // harmonious honey-amber tones, delicate horizontal sedimentary veins, subtle 9mm joints,
-  // realistic 0.45m x 0.94m stone cladding courses across towers & podium retaining walls!
+  // 1. MUTED GREY-BEIGE SPANISH LIMESTONE/SANDSTONE ASHLAR (0.45m courses!)
+  // Calibrated directly to 2015-04 Opus_Hong_Kong_(full_view).JPG (灰米色) and
+  // 2011-09 Opus_Hong_Kong.jpg model (淡褐色) — ZERO saturated yellow/orange!
   // =========================================================================
   const stoneShader = (cellW, cellH, isPodium) => `
     vec3 n=opN;
@@ -93,27 +92,29 @@ window.opusHkMaterials = function(T, hk, detail, mats) {
     else g.x+=mod(row,2.)*.5;
     vec2 cell=vec2(floor(g.x),row),f=fract(g);
     vec2 d=min(f,1.-f)*sz;
-    // Fine 9mm honed architectural stone joints (never chunky cartoon mortar!)
+    // Fine 9mm honed architectural stone joints
     float jw=.009;
     vec2 jLine=(1.-smoothstep(vec2(jw*.32),vec2(jw)+fw*1.05,d))*min(vec2(1.),vec2(jw*1.4)/(fw*.8+vec2(jw*.38)));
     float joint=max(jLine.x,jLine.y);
-    // Harmonious warm honey-amber Spanish sandstone (low block-to-block contrast, ZERO checkerboard!)
+    // Muted warm grey-beige (灰米色) on towers & light tan-beige (淡褐色) on quarry base (ZERO yellow/orange!)
     float h1=hsHash(cell+1.3),h2=hsHash(cell+17.9),h3=hsHash(cell+41.2);
-    vec3 pale=vec3(.55,.40,.22),warm=vec3(.48,.33,.17),deep=vec3(.40,.26,.13);
-    vec3 blockCol=mix(mix(pale,warm,h1),deep,smoothstep(.58,.96,h2)*.36);
-    // Gentle regional stone warmth drift across multi-block quarries
+    vec3 pale=${isPodium ? "vec3(.48,.44,.37)" : "vec3(.45,.41,.35)"};
+    vec3 warm=${isPodium ? "vec3(.42,.38,.31)" : "vec3(.39,.35,.30)"};
+    vec3 deep=${isPodium ? "vec3(.35,.31,.25)" : "vec3(.33,.29,.24)"};
+    vec3 blockCol=mix(mix(pale,warm,h1),deep,smoothstep(.58,.96,h2)*.34);
+    // Gentle regional stone tone drift across multi-block courses
     blockCol*=.94+.12*hsValue(q*.18+2.1);
-    // Natural sedimentary sandstone horizontal veining & creamy calcite clouds per slab
+    // Natural sedimentary limestone horizontal veining & mineral clouding per slab
     vec2 vp=q*vec2(1.1,5.4)+vec2(h1*9.,h2*6.);
     float vein=hsValue(vp+hsValue(vp*1.9)*.85)*.62+hsValue(vp*3.6+5.)*.38;
-    blockCol*=.89+.22*vein;
-    // Fine natural porous sandstone micro-grain close up (3m inspection!)
+    blockCol*=.90+.20*vein;
+    // Fine natural porous limestone micro-grain close up (3m inspection!)
     float grain=hsValue(q*48.+h3*19.)*.55+hsValue(q*135.+h1*7.)*.25+hsHash(floor(q*240.))*.20;
     blockCol*=1.+near*(grain-.5)*.14;
     // Delicate upper-edge catchlight & recessed stone joint shadow
     float topEdge=smoothstep(.032,0.,(1.-f.y)*sz.y)*near*(1.-topFace);
-    blockCol*=(1.+.055*topEdge)*(1.-.46*joint);
-    // Subtle rainwater streaking beneath stepped floor ledges (every 3.20m) & wall copings
+    blockCol*=(1.+.05*topEdge)*(1.-.45*joint);
+    // Subtle rainwater streaking beneath stepped floor ledges & wall copings
     float flrFrac=fract((hkPos.y-4.20)/3.20);
     float underStep=(1.-smoothstep(0.,.52,1.-flrFrac))*step(4.2,hkPos.y)*(1.-topFace);
     float streak=hsValue(vec2(q.x*3.4,hkPos.y*.24))*.65+hsValue(vec2(q.x*10.,hkPos.y*.58))*.35;
@@ -121,24 +122,24 @@ window.opusHkMaterials = function(T, hk, detail, mats) {
     // Subtle organic damp patina near hillside ground & base of retaining walls
     float baseDamp=(1.-smoothstep(0.,1.15,hkPos.y))*${isPodium ? "1." : ".45"};
     blockCol*=1.-.18*baseDamp*(.55+.45*hsValue(q*2.6));
-    // Honed limestone coping tops & podium travertine terrace paving
+    // Honed limestone coping tops & podium travertine terrace paving (muted warm grey-beige!)
     if(topFace>.5){
-      vec3 deckCol=mix(vec3(.50,.40,.27),vec3(.57,.47,.33),hsHash(cell+5.1));
+      vec3 deckCol=mix(vec3(.47,.44,.38),vec3(.53,.50,.44),hsHash(cell+5.1));
       deckCol*=.93+.14*hsValue(q*.52);
       blockCol=mix(blockCol,deckCol,${isPodium ? ".74" : ".48"});
       blockCol*=1.-.34*joint;
     }
     float lum=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
-    vec3 lit=blockCol*lum*mix(vec3(1.),vec3(.74,.71,.68),smoothstep(.35,.95,-n.y));
+    vec3 lit=blockCol*lum*mix(vec3(1.),vec3(.74,.72,.70),smoothstep(.35,.95,-n.y));
     if(opNight>.5){
       float wash=exp(-max(hkPos.y-3.5,0.)*.085)*.16+.03;
-      lit+=blockCol*vec3(1.,.74,.44)*wash;
+      lit+=blockCol*vec3(1.,.78,.52)*wash;
     }
     outgoingLight=lit;
   `;
 
-  hk.shader(mats.amberStoneMat, "opus-amber-stone-v3", stoneShader(0.94, 0.45, false), baseUniforms(), ENV);
-  hk.shader(mats.quarryStoneMat, "opus-quarry-stone-v3", stoneShader(0.92, 0.45, true), baseUniforms(), ENV);
+  hk.shader(mats.amberStoneMat, "opus-amber-stone-v4", stoneShader(0.94, 0.45, false), baseUniforms(), ENV);
+  hk.shader(mats.quarryStoneMat, "opus-quarry-stone-v4", stoneShader(0.92, 0.45, true), baseUniforms(), ENV);
 
   // =========================================================================
   // 2. SEMI-TRANSPARENT CURVED CURTAIN-WALL GLASS (04.jpg, db_05_opus05.jpg!)
@@ -185,50 +186,51 @@ window.opusHkMaterials = function(T, hk, detail, mats) {
   `, baseUniforms(), ENV);
 
   // =========================================================================
-  // 3. GLOSSY SEAFOAM-GREEN CYLINDRICAL REED GLASS SLEEVES (02.jpg, 03.jpg, 04.jpg, db_04!)
-  // High-gloss translucent seafoam/jade tempered glass with bright sky specular streaks
-  // & crisp dark horizontal silicone joints every 1.60m (2 segments per storey)!
+  // 3. PALE OFF-WHITE / CRYSTAL-CLEAR LOW-IRON CYLINDRICAL REED GLASS SLEEVES
+  // Calibrated to Opus_Hong_Kong_(full_view).JPG (07.jpg): from afar the thick creamy
+  // off-white inner structural column dominates so columns read off-white (米白色) unified
+  // with the balconies; up close (03.jpg/04.jpg) the curved glass sleeve shows glossy sky
+  // reflections, subtle whisper of pale celadon-green edge thickness, and 1.60m joints!
   // =========================================================================
   mats.reedGlassMat.transparent = true;
   mats.reedGlassMat.depthWrite = false;
   mats.reedGlassMat.side = T.DoubleSide;
-  hk.shader(mats.reedGlassMat, "opus-reed-glass-v3", `
+  hk.shader(mats.reedGlassMat, "opus-reed-glass-v4", `
     vec3 n=opN,ray=hsRay();
     if(dot(n,ray)>0.)n=-n;
     float cosv=abs(dot(n,ray));
-    float fres=pow(1.-cosv,1.85);
+    float fres=pow(1.-cosv,2.15);
     vec3 refl=reflect(ray,n);
     vec3 mir=opEnv(hkPos,refl,.012);
-    // Authentic glossy seafoam / jade-green curved tempered glass (NOT matte dusty blue!)
-    vec3 seafoam=mix(vec3(.42,.80,.66),vec3(.12,.46,.35),fres);
-    // Segmented glass joints every 1.60m (matching collar bands at slab & mid-storey!)
+    // Ultra-subtle pale creamy-celadon glass edge tint (creamy off-white afar, glossy laminated sheen up close!)
+    vec3 glassTint=mix(vec3(.82,.85,.80),vec3(.50,.66,.58),fres);
     float segH=1.60;
     float fy=fract((hkPos.y-3.92)/segH);
     float dy=min(fy,1.-fy)*segH;
     float fwy=max(fwidth(hkPos.y),1e-4);
     float hSeam=(1.-smoothstep(.008,.020+fwy,dy))*min(1.,.028/(fwy+.006));
-    // Crisp high-gloss cylindrical specular highlights catching HK sky & sun (db_04_opus07!)
     float spec1=pow(max(dot(refl,normalize(vec3(-.38,.76,.52))),0.),44.)*(1.-opNight*.85);
     float spec2=pow(max(dot(refl,normalize(vec3(.42,.68,.60))),0.),16.)*(1.-opNight*.85);
-    vec3 base=mix(vec3(.14,.38,.30),mir*seafoam,.68+.30*fres);
-    vec3 col=mix(base,vec3(.03,.09,.07),hSeam*.90)+vec3(.92,1.,.96)*(spec1*.95+spec2*.35);
-    // Subtle glowing seafoam architectural uplight along lower reed tubes at night
-    col+=vec3(.22,.72,.58)*opNight*(.12+.26*fres)*exp(-max(hkPos.y-4.2,0.)*.065);
-    float alpha=clamp(.19+.68*fres+hSeam*.68+spec1*.42,0.,.95);
-    alpha=mix(alpha,clamp(.18+.44*fres+hSeam*.42,0.,.70),opNight);
+    // Pale glossy glass reflection preserving creamy off-white inner reed column readability
+    vec3 base=mix(vec3(.66,.72,.65),mir*glassTint,.64+.34*fres);
+    vec3 col=mix(base,vec3(.14,.18,.16),hSeam*.80)+vec3(.96,.99,.97)*(spec1*.95+spec2*.34);
+    col+=vec3(.55,.68,.62)*opNight*(.08+.18*fres)*exp(-max(hkPos.y-4.2,0.)*.065);
+    // Low center alpha (0.10) lets the thick creamy off-white inner steel column read clearly as 米白色!
+    float alpha=clamp(.10+.56*fres+hSeam*.55+spec1*.40,0.,.84);
+    alpha=mix(alpha,clamp(.10+.34*fres+hSeam*.36,0.,.62),opNight);
     outgoingLight=col;
     diffuseColor.a=alpha;
   `, baseUniforms(), ENV);
 
   // =========================================================================
-  // 4. CRISP FRAMELESS TEMPERED GLASS BALUSTRADES (03.jpg, 04.jpg, db_04!)
-  // Clean anti-aliased sea-green tinted glass edges & soft sky reflection — ZERO moire!
+  // 4. CRISP FRAMELESS TEMPERED GLASS BALUSTRADES (03.jpg, 04.jpg, 07.jpg!)
+  // Clean anti-aliased pale smoked-celadon glass edges & soft sky reflection — ZERO moire!
   // =========================================================================
   mats.railGlassMat.transparent = true;
   mats.railGlassMat.depthWrite = false;
   mats.railGlassMat.side = T.DoubleSide;
   mats.railGlassMat.defines = { ...mats.railGlassMat.defines, USE_UV: "" };
-  hk.shader(mats.railGlassMat, "opus-rail-glass-v3", `
+  hk.shader(mats.railGlassMat, "opus-rail-glass-v4", `
     vec3 n=opN,ray=hsRay();
     if(dot(n,ray)>0.)n=-n;
     float cosv=abs(dot(n,ray));
@@ -238,14 +240,13 @@ window.opusHkMaterials = function(T, hk, detail, mats) {
     float uPane=vUv.x*4.0/1.55;
     float fu=fract(uPane),du=min(fu,1.-fu)*1.55;
     float fwu=max(fwidth(vUv.x*4.0),1e-4);
-    // Softly anti-aliased glass panel butt-joint (fades cleanly at distance to eliminate moire!)
     float nearFade=1.-smoothstep(.018,.075,fwu);
-    float vJoint=(1.-smoothstep(.005,.014+fwu,du))*nearFade*.65;
-    // Distinct green-tinted tempered glass top/bottom laminated edge band (03.jpg & 04.jpg!)
-    float edgeBand=1.-smoothstep(.015,.085,min(vUv.y,1.-vUv.y));
-    vec3 tint=mix(vec3(.52,.78,.72),vec3(.22,.56,.48),fres*.65+edgeBand*.55);
-    vec3 col=mix(mir*tint,vec3(.12,.38,.32),edgeBand*.55+vJoint*.55);
-    float alpha=clamp(.24+.52*fres+edgeBand*.38+vJoint*.30,0.,.88);
+    float vJoint=(1.-smoothstep(.005,.014+fwu,du))*nearFade*.60;
+    float edgeBand=1.-smoothstep(.015,.080,min(vUv.y,1.-vUv.y));
+    // Subtle smoky pale-celadon tempered glass (harmonizes with creamy white balconies & grey-beige stone!)
+    vec3 tint=mix(vec3(.58,.68,.66),vec3(.32,.46,.44),fres*.65+edgeBand*.55);
+    vec3 col=mix(mir*tint,vec3(.20,.34,.32),edgeBand*.50+vJoint*.52);
+    float alpha=clamp(.22+.48*fres+edgeBand*.34+vJoint*.28,0.,.84);
     outgoingLight=col;
     diffuseColor.a=alpha;
   `, baseUniforms(), ENV);
@@ -284,16 +285,18 @@ window.opusHkMaterials = function(T, hk, detail, mats) {
   // =========================================================================
   // 6. METALS: BRIGHT BRUSHED STAINLESS, SATIN SILVER ALUMINUM, IVORY STEEL REEDS, BRONZE
   // =========================================================================
-  mats.steelReedMat.color.setHex(0xebe8e0);
-  mats.steelReedMat.roughness = 0.34;
-  mats.steelReedMat.metalness = 0.22;
-  hk.shader(mats.steelReedMat, "opus-ivory-steel-v3", `
+  // Inner structural steel reed columns matched directly to the warm creamy off-white balcony tone (米白色!)
+  mats.steelReedMat.color.setHex(0xeee8dc);
+  mats.steelReedMat.roughness = 0.42;
+  mats.steelReedMat.metalness = 0.14;
+  hk.shader(mats.steelReedMat, "opus-ivory-steel-v4", `
     vec3 n=opN,ray=hsRay();
-    vec3 mir=hsSoft(hkPos,reflect(ray,n),.16);
+    vec3 mir=hsSoft(hkPos,reflect(ray,n),.18);
     float fres=pow(1.-abs(dot(n,ray)),3.2);
-    float fine=.97+.06*hsValue(vec2(hkPos.x*14.+hkPos.z*14.,hkPos.y*6.));
-    ${HOLD}
-    outgoingLight=outgoingLight*fine+mir*vec3(.30,.32,.32)*(.10+.30*fres)*hkStrength;
+    float fine=.97+.05*hsValue(vec2(hkPos.x*14.+hkPos.z*14.,hkPos.y*6.));
+    vec3 creamBase=vec3(.74,.71,.63);
+    float lum=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
+    outgoingLight=creamBase*lum*fine+mir*vec3(.22,.23,.22)*(.06+.22*fres)*hkStrength;
   `, baseUniforms(), ENV);
 
   // Gleaming bright brushed stainless steel for reed collar bands, spider bolts & balcony clamps!
@@ -510,33 +513,114 @@ window.opusHkMaterials = function(T, hk, detail, mats) {
   const drivewayMat = street.paving(0x94877c, [0.46, 0.74], 1);
   const curbMat = street.granite();
 
-  // Textured rocky/mossy Mid-Levels subtropical forest floor & weathered hillside earth (ZERO smooth plastic green!)
-  mats.hillMat.color.setHex(0x2c3c22);
-  mats.hillMat.roughness = 0.97;
-  hk.shader(mats.hillMat, "opus-hillside-v3", `
+  // Textured rocky/mossy Mid-Levels subtropical forest floor — 2-layer architecture:
+  //   1) mats.hillMat: 100% OPAQUE solid earth (depthWrite=true) under ALL trees, berms, verge pits & driveways!
+  //      (ZERO sky-blue gaps under trees in eye-street/eye-near, ZERO see-through roots or sorting bugs!)
+  //   2) hillFadeMat: IDENTICAL soil shader ONLY on the outer annular skirt (uv.x = 0 inner seam -> 1 outer edge)
+  //      with organic noise-modulated outward alpha fade into the dark basemap (ZERO hard edges or vertical side walls!)
+  const onMap = Boolean(hk.atlas);
+  const HILL_SURFACE_BODY = `
     vec3 n=opN;
     vec2 p=hkPos.xz;
     float fw=max(length(fwidth(p)),1e-4);
     float near=1.-smoothstep(.005,.04,fw);
     float macro=hsValue(p*.16+2.3),mid=hsValue(p*.85+7.1),clump=hsValue(p*3.2+4.5),fine=hsValue(p*12.5+1.2);
     float grit=hsHash(floor(p*45.));
-    // True linear RGB: rich dark forest soil, fallen leaf humus, deep olive-emerald moss & weathered HK granite boulders
-    vec3 humus=vec3(.048,.038,.022),moss=vec3(.028,.056,.016),olive=vec3(.046,.068,.024),rock=vec3(.135,.120,.096);
+    vec3 humus=vec3(.044,.036,.022),moss=vec3(.026,.052,.016),olive=vec3(.042,.064,.024),rock=vec3(.125,.115,.096);
     vec3 c=mix(humus,moss,smoothstep(.26,.76,macro));
     c=mix(c,olive,smoothstep(.42,.82,clump)*.55);
     c=mix(c,humus*.85,smoothstep(.50,.85,mid)*.48);
-    // Natural granite outcrop boulders poking through hillside slope
     float rockPatch=smoothstep(.64,.82,hsValue(p*.48+11.3));
     c=mix(c,rock*(.78+.36*fine),rockPatch*.72);
-    // Steep faces & site boundary skirts read as weathered granite rock/moss embankment
     float steep=1.-smoothstep(.52,.86,n.y);
     float rStreak=hsValue(vec2((p.x+p.y)*1.9,hkPos.y*.42));
     vec3 slopeRock=mix(rock,humus,.32)*(.76+.38*fine)*(1.-.26*smoothstep(.44,.82,rStreak));
-    c=mix(c,slopeRock,steep*.86);
+    c=mix(c,slopeRock,steep*.82);
     c*=.76+.36*clump+near*(grit-.5)*.22;
     float lum=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
-    outgoingLight=c*lum;
+    vec3 lit=c*lum;
+  `;
+
+  mats.hillMat.color.setHex(0x2c3c22);
+  mats.hillMat.roughness = 0.97;
+  mats.hillMat.transparent = false;
+  mats.hillMat.depthWrite = true;
+  hk.shader(mats.hillMat, "opus-hillside-solid-v5", `
+    ${HILL_SURFACE_BODY}
+    outgoingLight=lit;
   `, baseUniforms(), ENV);
+
+  const hillFadeMat = new T.MeshStandardMaterial({
+    color: 0x2c3c22, roughness: 0.97, metalness: 0.0,
+    transparent: true, depthWrite: false, side: T.DoubleSide,
+  });
+  hk.shader(hillFadeMat, "opus-hillside-fade-v5-" + (onMap ? "map" : "view"), `
+    ${HILL_SURFACE_BODY}
+    float org=(hsValue(p*.12+3.7)-.5)*.22+(hsValue(p*.32+8.1)-.5)*.10;
+    float alpha=1.-smoothstep(.02+org,.92+org,opSkirtUv.x);
+    alpha=clamp(alpha,0.,1.);
+    ${onMap ? "lit=mix(vec3(.009,.019,.028),lit,smoothstep(.04,.96,alpha));" : ""}
+    outgoingLight=lit;
+    diffuseColor.a*=alpha;
+  `, baseUniforms(), ENV);
+  const prevHillFade = hillFadeMat.onBeforeCompile;
+  hillFadeMat.onBeforeCompile = (s) => {
+    if (prevHillFade) prevHillFade(s);
+    s.vertexShader = s.vertexShader
+      .replace("#include <common>", "varying vec2 opSkirtUv;\n#include <common>")
+      .replace("#include <begin_vertex>", "opSkirtUv = uv;\n#include <begin_vertex>");
+    s.fragmentShader = s.fragmentShader
+      .replace("#include <common>", "varying vec2 opSkirtUv;\n#include <common>");
+  };
+
+  // Three.js-version-proof helper wrapping HK_PROPS.roadside/street ribbon materials with smooth fade-out!
+  // Injects its own varying opRoadUv (ZERO dependency on vUv / USE_UV -> ZERO WebGL shader errors!).
+  // Expects UV.x = metres along Stubbs Road (0..roadLen) and UV.y = 0 (outer/low edge) .. 1 (inner/high edge).
+  function makeFadedRoadMat(baseMat, keySuffix, roadLen, opts = {}) {
+    const {
+      fadeStart = 11.5,
+      fadeEnd = 11.5,
+      fadeSide = "none", // "none" | "low" (vUv.y near 0) | "high" (vUv.y near 1)
+      dashPeriod = 0,
+      gapStart = -1,
+      gapEnd = -1,
+    } = opts;
+    const m = baseMat.clone();
+    m.transparent = true;
+    m.depthWrite = false;
+    m.side = T.DoubleSide;
+    const prev = baseMat.onBeforeCompile;
+    const prevKey = baseMat.customProgramCacheKey ? baseMat.customProgramCacheKey() : "";
+    m.userData = { ...baseMat.userData };
+    m.customProgramCacheKey = () => `${prevKey}-oprf5-${keySuffix}-${onMap ? "m" : "v"}`;
+    const startExpr = fadeStart > 0 ? `smoothstep(0.0,${fadeStart.toFixed(1)},opRoadUv.x)` : "1.0";
+    const endExpr = fadeEnd > 0 ? `(1.0-smoothstep(${Math.max(0, roadLen - fadeEnd).toFixed(1)},${roadLen.toFixed(1)},opRoadUv.x))` : "1.0";
+    const sideExpr = fadeSide === "low"
+      ? "smoothstep(0.0,0.28,opRoadUv.y)"
+      : (fadeSide === "high" ? "(1.0-smoothstep(0.72,1.0,opRoadUv.y))" : "1.0");
+    const dashExpr = dashPeriod > 0 ? `step(0.45,fract(opRoadUv.x/${dashPeriod.toFixed(2)}))` : "1.0";
+    const gapExpr = (gapStart >= 0 && gapEnd > gapStart)
+      ? `(1.0-smoothstep(${(gapStart - 0.8).toFixed(1)},${gapStart.toFixed(1)},opRoadUv.x)*(1.0-smoothstep(${gapEnd.toFixed(1)},${(gapEnd + 0.8).toFixed(1)},opRoadUv.x)))`
+      : "1.0";
+    m.onBeforeCompile = (s) => {
+      if (prev) prev(s);
+      s.vertexShader = s.vertexShader
+        .replace("#include <common>", "varying vec2 opRoadUv;\n#include <common>")
+        .replace("#include <begin_vertex>", "opRoadUv = uv;\n#include <begin_vertex>");
+      s.fragmentShader = s.fragmentShader
+        .replace("#include <common>", "varying vec2 opRoadUv;\n#include <common>")
+        .replace(
+          "#include <opaque_fragment>",
+          `
+            float opRA=clamp(${startExpr}*${endExpr}*${sideExpr}*${dashExpr}*${gapExpr},0.0,1.0);
+            ${onMap ? "outgoingLight=mix(vec3(.011,.022,.031),outgoingLight,smoothstep(.05,.96,opRA));" : ""}
+            diffuseColor.a*=opRA;
+            #include <opaque_fragment>
+          `
+        );
+    };
+    return m;
+  }
 
   // Natural desaturated olive-emerald garden lawns beside duplex pools (ZERO neon artificial turf!)
   const lawnMat = new T.MeshStandardMaterial({ color: 0x3c5228, roughness: 0.94, metalness: 0.0 });
@@ -604,5 +688,7 @@ window.opusHkMaterials = function(T, hk, detail, mats) {
     louverMat,
     soffitLampMat,
     interiorMat,
+    hillFadeMat,
+    makeFadedRoadMat,
   };
 };

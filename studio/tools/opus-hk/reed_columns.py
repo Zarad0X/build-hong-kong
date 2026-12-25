@@ -112,16 +112,17 @@ def add_strut(p0, p1, half_w=0.075, half_h=0.10):
 for petal in M.PETALS:
     cx, cz = petal["cx"], petal["cz"]
     for reed in petal["reeds"]:
-        # 1. Main continuous swaying inner ivory-painted structural steel column (clear gap inside glass jacket!)
+        # 1. Substantial creamy off-white inner structural steel column (r=0.250m so afar it reads off-white
+        #    unified with the curved balconies per Opus_Hong_Kong_(full_view).JPG, while still keeping clear glass jacket gap!)
         n_seg = 18
         pts = [M.reed_column_pt(petal, reed, i / n_seg) for i in range(n_seg + 1)]
-        add_swept_tube(pts, radius=0.195, n_sides=12, cap=True)
+        add_swept_tube(pts, radius=0.250, n_sides=12, cap=True)
 
-        # 2. Structural slab tie-back steel struts connecting every reed column cleanly back to balcony fascia (opus16b!)
+        # 2. Substantial off-white slab tie-back steel struts visually uniting each reed column into the thick curved balcony fascia!
         y0 = pts[0][1]
         y1 = pts[-1][1]
         for k in range(petal["start_k"], M.N_STOREYS + 1):
-            yk = M.level_y(k) - 0.30
+            yk = M.level_y(k) - 0.42
             if yk < y0 + 0.1 or yk > y1 - 0.22:
                 continue
             t = (yk - y0) / (y1 - y0)
@@ -129,8 +130,8 @@ for petal in M.PETALS:
             rx, _, rz = p_m
             vx, vz = cx - rx, cz - rz
             vl = math.hypot(vx, vz) or 1.0
-            ix, iz = rx + (vx / vl) * 0.92, rz + (vz / vl) * 0.92
-            add_strut((rx, yk, rz), (ix, yk, iz), half_w=0.088, half_h=0.105)
+            ix, iz = rx + (vx / vl) * 0.96, rz + (vz / vl) * 0.96
+            add_strut((rx, yk, rz), (ix, yk, iz), half_w=0.105, half_h=0.165)
 
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 mesh = bpy.data.meshes.new("OpusReedColumns")

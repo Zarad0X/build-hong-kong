@@ -847,6 +847,29 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [夜間塔尖金環與冠頂燈效](<https://commons.wikimedia.org/wiki/File:The_Center_lights.JPG>)
 - [CTBUH 結構與樓層資料](<https://www.skyscrapercenter.com/building/the-center/357>)
 
+## 文武廟 · `man-mo-temple`
+
+- [古蹟辦第 96 項法定古蹟（文武廟）](<https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_96/index.html>)
+- [東華三院文武廟建築設計](<https://www.tungwah.org.hk/heritage/historic-architecture/man-mo-temple/architectural-design/>)
+- [文武廟組群全景（2014）](<https://commons.wikimedia.org/wiki/File:Man_Mo_Temple_Compound.jpg>)
+- [荷李活道三殿立面（2022）](<https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93_Hollywood_Road_Man_Mo_Temple_February_2022_Px3_01.jpg>)
+- [樓梯街善德宮與瓦頂（2011）](<https://commons.wikimedia.org/wiki/File:%E6%96%87%E6%AD%A6%E5%BB%9F%E7%9A%84%E7%93%A6%E9%A0%82.JPG>)
+- [廟內巨型盤香（2015）](<https://commons.wikimedia.org/wiki/File:Spiral_incense_in_Man_Mo_Temple,_Hollywood_Road._Aug._2015.JPG>)
+- [地政總署地形圖與正射影像](<https://portal.csdi.gov.hk/>)
+- [文武廟地圖輪廓](<https://www.openstreetmap.org/way/1300658311>)
+- [文武廟正門與門柱對聯（2025）](<https://commons.wikimedia.org/wiki/File:20250906_Man_Mo_Temple.jpg>)
+- [荷李活道街景與樓梯街鄰樓（2026）](<https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_01.jpg>)
+- [文武廟石匾近照（2010）](<https://commons.wikimedia.org/wiki/File:HK_Man_Mo_Temple_IMG_5276.JPG>)
+- [列聖宮與步月巷近照（2015）](<https://commons.wikimedia.org/wiki/File:Man_Mo_Temple,_Hollywood_Road,_Hong_Kong_-_20151206-01.jpg>)
+- [荷李活道樓梯街轉角與公所（2020）](<https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93_Hollywood_Road_near_%E6%96%87%E6%AD%A6%E5%BB%9F_Man_Mo_Temple_%E6%A8%93%E6%A2%AF%E8%A1%97_Ladder_Street_March_2020_SS2_04.jpg>)
+- [四方街望善德宮側門（2017）](<https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_%E4%B8%8A%E7%92%B0_%E5%9B%9B%E6%96%B9%E8%A1%97_Square_Street_view_Man_Mo_Temple_%E5%96%84%E5%BE%B7%E5%AE%AE_Virtue_Court_May_2017_IX1.jpg>)
+- [樓梯街石階與欄杆（2008）](<https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_TWGH_Man_Mo_Temple_Ladder_Street_%E4%B8%8A%E7%92%B0%E6%A8%93%E6%A2%AF%E8%A1%97a.jpg>)
+- [荷李活道門前石獅（2017）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93_Hollywood_Road_%E6%96%87%E6%AD%A6%E5%BB%9F_Man_Mo_Temple_stone_lion_November_2017_IX1_01.jpg>)
+- [天井銅香爐與長明燈（2016）](<https://commons.wikimedia.org/wiki/File:Man_Mo_Temple_inner_view.jpg>)
+- [擋中屏風與神威普佑匾（2026）](<https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_05.jpg>)
+- [1847 銅鐘與大鼓（2026）](<https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_08.jpg>)
+- [法定古蹟銅牌（2012）](<https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_%E4%B8%8A%E7%92%B0_Hollywood_Road_%E6%96%87%E6%AD%A6%E5%BB%9F_Man_Mo_Temple_declared_Monument_sign_March-2012.jpg>)
+
 ## 恒基兆業大廈 · `the-henderson`
 
 - [Zaha Hadid Architects 項目資料](<https://www.zaha-hadid.com/architecture/2-murray-road/>)
@@ -925,6 +948,27 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [民光街夜景（2023）](<https://commons.wikimedia.org/wiki/File:8_Big_Bus_Night_Vibes_Hong_Kong(Hong_Kong_Island_Tour)_02-11-2023.jpg>)
 - [地面層圍板（2015）](<https://commons.wikimedia.org/wiki/File:Cantonese_Phases_Decoration_in_Central_Star_Ferry_Pier_(1).JPG>)
 - [民耀街行人天橋告示（2026）](<https://commons.wikimedia.org/wiki/File:HK_中環_Central_民耀街_Man_Yiu_Street_恒基地產_Henderson_Land_Development_Central_Yards_建築地盤_construction_site_行人天橋_footbridge_March_2026_N13P_02.jpg>)
+
+## 香港仔避風塘 · `aberdeen-shelter`
+
+- [香港仔海濱公園大帆船觀景台與漁船涼亭（2026）](<https://commons.wikimedia.org/wiki/File:Aberdeen_Promenade_22-05-2026(2).jpg>)
+- [香港仔海濱公園兒童遊樂場與漁民雕塑（2026）](<https://commons.wikimedia.org/wiki/File:Aberdeen_Promenade_22-05-2026(1).jpg>)
+- [香港仔海濱公園象棋亭實景（2021）](<https://commons.wikimedia.org/wiki/File:A_Chinese_chess_house_in_Aberdeen,_Hong_Kong.jpg>)
+- [香港仔海濱公園象棋亭正面及室內（2015）](<https://commons.wikimedia.org/wiki/File:Aberdeen_Promenade_Chess_Pavilion_201508.jpg>)
+- [香港仔海濱公園青銅漁民雕塑與指示牌（2015）](<https://commons.wikimedia.org/wiki/File:Aberdeen_Promenade_Scuplture_201508.jpg>)
+- [香港仔海濱公園長廊、浮雕牆與燈柱（2015）](<https://commons.wikimedia.org/wiki/File:Aberdeen_Promenade_201508.jpg>)
+- [鴨脷洲街渡浮躉與往鴨脷洲大街招牌（2009）](<https://commons.wikimedia.org/wiki/File:HK_Aberdeen_Promenade_Ferry_Pier_2_Ap_Lei_Chau_Main_Street_1.JPG>)
+- [香港仔舢舨公司浮躉碼頭（2009）](<https://commons.wikimedia.org/wiki/File:HK_Aberdeen_Promenade_Sampan_Services_Pier.JPG>)
+- [香港仔翠華船務南丫島及蒲台島碼頭（2019）](<https://commons.wikimedia.org/wiki/File:Aberdeen_Promenade_Tsui_Wah_Ferry_board_01-11-2019.jpg>)
+- [翠華船務海濱拱門招牌與船期表（2009）](<https://commons.wikimedia.org/wiki/File:HK_Aberdeen_Promenade_Tsui_Wah_Ferry_Piers_2_Lamma_Island_a.jpg>)
+- [香港仔觀光舢舨與登岸梯級實景](<https://commons.wikimedia.org/wiki/File:Sightseeing_Sampan.jpg>)
+- [香港仔往鴨脷洲木製街渡與避風塘漁船（2017）](<https://commons.wikimedia.org/wiki/File:A142027_Aberdeen_to_Ap_Lei_Chau_Kaito_08-06-2017.jpg>)
+- [香港仔避風塘拖網漁船與住家艇（2014）](<https://commons.wikimedia.org/wiki/File:Aberdeen_Harbour_Fishing_Boats.jpg>)
+- [香港仔魚類批發市場實景（2011）](<https://commons.wikimedia.org/wiki/File:Aberdeen_Wholesale_Fish_Market.jpg>)
+- [香港仔海濱公園夜景與風帆遮陽棚（2015）](<https://commons.wikimedia.org/wiki/File:Aberdeen_HONG_KONG_-_panoramio.jpg>)
+- [香港仔避風塘碼頭夜景（2014）](<https://commons.wikimedia.org/wiki/File:HK_aberdeen_harbour_at_night.jpg>)
+- [地政總署航空正射影像（香港仔避風塘）](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+- [香港仔海濱公園與各碼頭 OSM 輪廓](<https://www.openstreetmap.org/way/51801673>)
 
 ## 朗豪坊 · `langham-place`
 

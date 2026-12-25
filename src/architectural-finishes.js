@@ -199,5 +199,5 @@ window.makeHKFinishes=function(root,detail){
       o.castShadow=o.receiveShadow=![].concat(o.material).some(m=>m.transparent||m.isMeshBasicMaterial);
     });
   }
-  return {far,atlas,toLocal,strength,shader,glass,satin,lettering,masonry,tiles,weathered,contact,spray,canvas,rng,finish};
+  return {far,atlas,toLocal,strength,view:{eye,onMap},shader,glass,satin,lettering,masonry,tiles,weathered,contact,spray,canvas,rng,finish};
 };

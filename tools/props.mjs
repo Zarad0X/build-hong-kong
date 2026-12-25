@@ -197,6 +197,22 @@ const pages={
     const b=new T.Mesh(new T.BoxGeometry(16,7,12),new T.MeshStandardMaterial({color:0xb7a48e,roughness:.9}));b.position.set(-4,3.5,-4);scene.add(b);shadows(b);
     fitShadow(key,new T.Box3(new T.Vector3(-20,0,-20),new T.Vector3(20,9,20)));
     const camera=new T.PerspectiveCamera(46,1.9,.1,400);camera.position.set(26,17,34);camera.lookAt(0,0,2);renderer.render(scene,camera);return canvas.toDataURL();})()`,
+  // Walls of windows with rooms behind them. rows: [kind, across, up, width, height, wall colour, frame colour].
+  rooms:(kind,eye,look,fov=40,night=0,over={})=>`(()=>{${renderer}
+    const NIGHT=${night},{canvas,renderer,scene,key}=stage(1900,1000,{night:NIGHT>0});scene.background=new T.Color(NIGHT?"#0b1220":"#c3d2d8");scene.add(ground(120));
+    const hk=window.makeHKFinishes(scene,undefined),rooms=P.rooms({hk}),g=new T.Group();scene.add(g);if(NIGHT)hk.strength.value=.2;rooms.night.value=NIGHT;
+    const glass=new T.MeshStandardMaterial({color:0x6f8088,roughness:.12}),spec={home:[7,5,1.5,1.35,.95,.85,1.75,"#c9bfae","#dfe0dc"],hotel:[6,5,2.6,2,.55,.5,.7,"#d6d2c8","#54504a"],office:[8,5,2.9,2.5,.5,.16,1.1,"#8d979c","#4c5357"],shop:[4,1,4.6,3.1,.15,.35,.9,"#7b6b5c","#3a3633"],hall:[5,1,1.8,3,.2,1.5,1.5,"#8c5b47","#3b2418"]}[${JSON.stringify(kind)}];
+    const [nx,ny,w,h,sill,gx,gy,wallColor,frameColor]=spec,wall=new T.MeshStandardMaterial({color:wallColor,roughness:.9}),trim=new T.MeshStandardMaterial({color:frameColor,roughness:.5}),panes=[],bars=[],walls=[];
+    const W=nx*(w+gx)+gx,H=ny*(h+gy)+sill,box=(a,x0,x1,y0,y1,z0,z1)=>a.push(new T.BoxGeometry(x1-x0,y1-y0,z1-z0).translate((x0+x1)/2,(y0+y1)/2,(z0+z1)/2));
+    for(let j=0;j<ny;j++){const y=sill+j*(h+gy);box(walls,-W/2,W/2,j?y-gy:0,y,-.6,0);for(let i=0;i<nx;i++){const x=-W/2+gx+i*(w+gx);
+      const leaves=w>2.4?2:kind0()?2:1;for(let k=0;k<leaves;k++)panes.push(new T.PlaneGeometry(w/leaves-.05,h).translate(x+w*(k+.5)/leaves,y+h/2,-.16));
+      for(let k=0;k<=leaves;k++)box(bars,x+w*k/leaves-.03,x+w*k/leaves+.03,y,y+h,-.2,-.12);box(bars,x,x+w,y,y+.06,-.2,-.1);box(bars,x,x+w,y+h-.06,y+h,-.2,-.12);}}
+    box(walls,-W/2,W/2,H-gy,H+.5,-.6,0);for(let i=0;i<=nx;i++){const x=-W/2+i*(w+gx);box(walls,x,x+gx,0,H,-.6,0);}
+    function join(list){const all=list.map(x=>x.toNonIndexed()),out=new T.BufferGeometry();for(const [name,n] of [["position",3],["normal",3],["uv",2]]){const data=[];for(const x of all)for(const v of x.attributes[name].array)data.push(v);out.setAttribute(name,new T.Float32BufferAttribute(data,n));}return out;}
+    function kind0(){return ${JSON.stringify(kind)}==="home";}
+    for(const [list,m] of [[walls,wall],[bars,trim],[panes,glass]]){const o=new T.Mesh(join(list),m);g.add(o);}
+    rooms(glass,${JSON.stringify(kind)},${JSON.stringify(over)});rooms.finish(scene);shadows(g);fitShadow(key,new T.Box3().setFromObject(g));
+    const camera=new T.PerspectiveCamera(${fov},1.9,.1,400);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
   // Taxis on asphalt. cars: [options, x, z, turn].
   taxi:(cars,position,target,fov=34)=>`(()=>{${renderer}
     const {canvas,renderer,scene,key}=stage(1600,1000);scene.background=new T.Color("#bccbd2");
@@ -382,6 +398,8 @@ async function gallery(){
       ["taxi-front",pages.taxi([[{seed:3,livery:"red",plate:"VV 9455"},0,0]],"5.0,1.45,3.5","0,.72,0")],["taxi-side",pages.taxi([[{seed:5,livery:"green",plate:"DA 6086"},0,0]],"1.5,1.5,-6.2","0,.72,0",42)],
       ["taxi-rear",pages.taxi([[{seed:4,livery:"red",plate:"KX 3816",seats:5},0,0]],"-4.4,1.7,-3.3","-.1,.72,0")],["taxi-rank",pages.taxi([[{seed:1,livery:"red"},0,0],[{seed:2,livery:"green"},0,3.2],[{seed:6,livery:"blue"},0,6.4]],"9,3.4,14","0,.6,3",32)],
       ["taxi-far",pages.taxi([[{seed:1,detail:"map"},0,0],[{seed:3,detail:"map"},0,3.2,3.14]],"6,2.6,9","0,.6,1.6",36)],["taxi-wheel",pages.taxi([[{seed:3,livery:"red"},0,0]],"3.4,.9,2.6","1.2,.6,.6",38)],["taxi-grid-map",pages.taxiGrid("map")],["taxi-grid",pages.taxiGrid()],
+      ["rooms-home",pages.rooms("home","5,6,15","0,7.5,0",48)],["rooms-home-near",pages.rooms("home","-1.2,1.7,3.4",".2,2.2,0",50)],["rooms-home-night",pages.rooms("home","5,6,15","0,7.5,0",48,1)],["rooms-hotel",pages.rooms("hotel","-6,5,15","0,6,0",46)],
+      ["rooms-office",pages.rooms("office","9,5,17","0,8,0",50)],["rooms-shop",pages.rooms("shop","-3,1.7,7","1,1.7,0",56)],["rooms-hall",pages.rooms("hall","-2.4,1.7,6","0,1.7,0",56)],["rooms-far",pages.rooms("home","60,20,110","0,8,0",16)],
       ["ground-fade",pages.fade],["roadside-all",pages.roadside("2,3.2,13","0,1.2,-3",64)],["roadside-near",pages.roadside("3.2,1.65,7.2","7.4,1.3,1",62)],["roadside-seed",pages.roadside("2,3.2,13","0,1.2,-3",64,"other")],
       ["scene-street-day",pages.street(false)],["scene-street-night",pages.street(true)]];
     const only=process.argv.slice(4);

@@ -1,9 +1,9 @@
 """blender -b --factory-startup --python-exit-code 1 -P studio/tools/temple-street/lantern.py -- src/landmarks/temple-street/close/lantern.js
-Sculpted 16-rib pleated oblate traditional Chinese street lantern (廟街夜市花燈籠) strung in overhead rows
-along Temple Street (verified in 04_2025_food_stalls.jpg, 05_2025_looking_from_jordan.jpg, 07_2024_apr_02.jpg).
-Features fluted pumpkin-like pleated silk body, upper & lower flared collars, suspension bail, and hanging tassel.
-Local coords: origin (0,0,0) at top suspension hook (cable attachment point); hangs down to y = -0.62 m.
-Body radius = 0.24 m (diameter 0.48 m), oblate height = 0.34 m.
+Sculpted oblate finely-ribbed silk street lantern (廟街夜市扁圓細骨絲綢花燈籠) strung densely across
+Temple Street (verified in 01.jpg, 47.jpg, 51.jpg, 62.jpg, 63.jpg).
+Wider-than-tall oblate silhouette (diameter 0.52 m, body height 0.30 m, aspect ~1.73:1) with 20 fine ribs,
+compact flat top & bottom gold collar rings, short suspension wire, and NO long hanging cone tassel.
+Local coords: origin (0,0,0) at cable hook; lantern equator at y = -0.21 m, bottom cap at y = -0.38 m.
 """
 import sys
 
@@ -18,52 +18,39 @@ from mesh_util import MeshBuilder
 
 b = MeshBuilder()
 
-# 1. Top suspension rod & bail ring (y = 0.00 down to -0.08 m)
-b.tube((0.0, 0.00, 0.0), (0.0, -0.08, 0.0), 0.012, 0.012, segs=6, cap=True)
+# 1. Short top suspension wire stub (y = 0.00 .. -0.055 m)
+b.tube((0.0, 0.00, 0.0), (0.0, -0.055, 0.0), 0.008, 0.008, segs=5, cap=True)
 
-# 2. Upper flared decorative cap collar (y = -0.07 .. -0.12 m)
+# 2. Compact flat top gold cap collar (y = -0.050 .. -0.072 m)
 b.lathe([
-    (0.085, -0.070),
-    (0.105, -0.085),
-    (0.115, -0.105),
-    (0.102, -0.120),
+    (0.088, -0.050),
+    (0.104, -0.058),
+    (0.100, -0.072),
 ], segs=16, cap_bottom=False, cap_top=True)
 
-# 3. Sculpted 16-rib pleated oblate silk lantern body (y = -0.115 .. -0.455 m, equator at y = -0.285 m)
-n_lat = 9
-n_lon = 32  # 16 ribs x 2 (crest + valley per rib!)
+# 3. Sculpted 20-rib oblate silk lantern body (diameter 0.52 m x height 0.296 m, equator y = -0.215 m)
+n_lat = 8
+n_lon = 40  # 20 fine bamboo silk ribs x 2 (crest + slight valley)
 rows = []
 for j in range(n_lat + 1):
-    # Angle from top pole (+pi/2) to bottom pole (-pi/2), truncated at collar radii
-    theta = (0.42 * pi) * (1.0 - 2.0 * j / n_lat)
-    y = -0.285 + 0.175 * sin(theta)
-    r_base = 0.238 * cos(theta)
-    # Rib pleating strongest at equator, fading smoothly at collars
-    pleat_amp = 0.018 * (cos(theta) ** 1.3)
+    theta = (0.43 * pi) * (1.0 - 2.0 * j / n_lat)
+    y = -0.215 + 0.148 * sin(theta)
+    r_base = 0.258 * (cos(theta) ** 0.90)
+    pleat_amp = 0.0095 * (cos(theta) ** 1.2)
     ring = []
     for i in range(n_lon):
         a = 2.0 * pi * i / n_lon
-        r = r_base + pleat_amp * (1.0 if i % 2 == 0 else -0.65)
+        r = r_base + pleat_amp * (1.0 if i % 2 == 0 else -0.55)
         ring.append((r * cos(a), y, r * sin(a)))
     rows.append(b.row(ring))
 b.loft(rows, closed=False, cap_ends=False)
 
-# 4. Lower decorative cap collar (y = -0.450 .. -0.495 m)
+# 4. Compact flat bottom gold cap collar (y = -0.358 .. -0.382 m, NO dangling cone tassel!)
 b.lathe([
-    (0.102, -0.450),
-    (0.114, -0.468),
-    (0.100, -0.486),
-    (0.075, -0.495),
+    (0.100, -0.358),
+    (0.104, -0.370),
+    (0.084, -0.380),
+    (0.036, -0.384),
 ], segs=16, cap_bottom=True, cap_top=False)
 
-# 5. Hanging silk knot bead & flared tassel (y = -0.495 .. -0.65 m)
-b.lathe([
-    (0.016, -0.495),
-    (0.028, -0.515),
-    (0.015, -0.535),
-    (0.030, -0.560),
-    (0.044, -0.645),
-    (0.026, -0.652),
-], segs=10, cap_bottom=True, cap_top=False)
-
-b.export("TempleStreetLantern", "tsLantern", bevel=0.0, split_angle=0.88)
+b.export("TempleStreetLantern", "tsLantern", bevel=0.0, split_angle=0.92)

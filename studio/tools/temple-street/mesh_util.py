@@ -190,7 +190,7 @@ class MeshBuilder:
             rows.append(self.row(ring))
         self.loft(rows, closed=False, cap_ends=cap)
 
-    def export(self, name, factory, bevel=0.0, split_angle=0.58):
+    def export(self, name, factory, bevel=0.0, split_angle=0.58, uv_fn=None):
         bpy.ops.wm.read_factory_settings(use_empty=True)
         mesh = bpy.data.meshes.new(name)
         mesh.from_pydata(self.verts, [], self.faces)
@@ -198,6 +198,13 @@ class MeshBuilder:
         bm.from_mesh(mesh)
         bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-5)
         bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+        if uv_fn is not None:
+            uv_layer = bm.loops.layers.uv.new("UVMap")
+            for face in bm.faces:
+                for loop in face.loops:
+                    co = loop.vert.co
+                    # Convert Blender (u, -d, y) back to architectural (u, y, d)
+                    loop[uv_layer].uv = uv_fn(co.x, co.z, -co.y)
         bm.to_mesh(mesh)
         bm.free()
 
@@ -222,4 +229,6 @@ class MeshBuilder:
             factory,
             out_path,
             f"Temple Street Archway. Generated from studio/tools/temple-street/{script_name}",
+            uv=uv_fn is not None,
+            stable=True,
         )

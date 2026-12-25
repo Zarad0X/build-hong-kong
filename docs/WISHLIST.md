@@ -33,13 +33,13 @@ Do not edit this list in a landmark pull request; the maintainer prunes it after
 
 So that two people do not build the same place. Check the [open pull requests](https://github.com/Zarad0X/build-hong-kong/pulls) for the current state.
 
-**Central, Admiralty and the Peak side** · 蘭桂坊 · 中環至半山自動扶梯 · 文武廟 · 元創方 · 政府總部及立法會 · 茶具文物館 · 山頂纜車中環總站 · 傲璇 · 景賢里
+**Central, Admiralty and the Peak side** · 蘭桂坊 · 中環至半山自動扶梯 · 元創方 · 政府總部及立法會 · 茶具文物館 · 山頂纜車中環總站 · 傲璇 · 景賢里
 
 **Wan Chai, Causeway Bay and the east** · 舊灣仔郵政局 · 藍屋建築群 · 利東街 · 跑馬地馬場 · 香港中央圖書館 · 香港大球場 · 銅鑼灣崇光百貨 · 勵德邨 · 益昌大廈 · 時代廣場 · 春秧街電車街市
 
-**Kowloon** · 金魚街 · 廟街牌樓 · 油麻地戲院及紅磚屋 · 香港西九龍站 · 香港科學館 · 九龍清真寺 · 理大賽馬會創新樓 · 九龍寨城公園 · 志蓮淨苑 · 啟德郵輪碼頭 · 獅子山 · 南山邨 · 饒宗頤文化館
+**Kowloon** · 金魚街 · 廟街牌樓 · 油麻地戲院及紅磚屋 · 香港西九龍站 · 香港科學館 · 理大賽馬會創新樓 · 九龍寨城公園 · 志蓮淨苑 · 啟德郵輪碼頭 · 獅子山 · 南山邨 · 饒宗頤文化館
 
-**New Territories, the islands and the south side** · 香港科技大學 · 香港中文大學 · 香港國際機場一號客運大樓 · 沙田車公廟 · 慈山寺 · 香港科學園 · 昂坪 360 · 寶蓮禪寺 · 昂船洲大橋 · 汀九橋 · 長洲海傍 · 沙田馬場 · 萬佛寺 · 淺水灣影灣園 · 美利樓 · 香港仔避風塘 · 海洋公園 · 鶴咀燈塔 · 伯大尼修院
+**New Territories, the islands and the south side** · 香港科技大學 · 香港中文大學 · 香港國際機場一號客運大樓 · 沙田車公廟 · 慈山寺 · 香港科學園 · 昂坪 360 · 寶蓮禪寺 · 昂船洲大橋 · 汀九橋 · 長洲海傍 · 沙田馬場 · 萬佛寺 · 淺水灣影灣園 · 美利樓 · 海洋公園 · 鶴咀燈塔 · 伯大尼修院
 
 ## 已完成 · Central
 

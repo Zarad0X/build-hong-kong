@@ -1,0 +1,61 @@
+{
+  "id": "polyu-jcit",
+  "name": "理大賽馬會創新樓",
+  "short": "理大賽馬會創新樓",
+  "english": "PolyU Jockey Club Innovation Tower",
+  "district": "紅磡",
+  "year": 2013,
+  "builder": "buildPolyuJcit",
+  "order": 910,
+  "builtBy": "bclz19",
+  "coordinates": [114.1793851, 22.305266],
+  "heading": -19.57,
+  "height": 76.6,
+  "breadth": 106,
+  "color": "#e6eaee",
+  "shape": "札哈·哈蒂在港首座永久建築：雙瓣流線白色鋁板百葉高塔與南翼冰川坡道融為一體，北面東端船首式懸挑逾 18 米直指紅磡。",
+  "credit": "Zaha Hadid Architects · 香港理工大學 V 座 · 育才道 11 號",
+  "sources": [
+    ["漆咸道北遠景（2022 年 12 月，Wikimedia）", "https://commons.wikimedia.org/wiki/File:HK_KMBus_93K_tour_view_820_KCD_Hung_Hom_%E6%BC%86%E5%92%B8%E9%81%93%E5%8C%97_Chatham_Road_North_iDecember_2022_Px3_19_HKPU.jpg"],
+    ["東南石階與雙瓣立面（2019 年 6 月，Wikimedia）", "https://commons.wikimedia.org/wiki/File:Innovation_Tower,_HK_PolyU_in_2019_(1).jpg"],
+    ["東南廣場石階與小葉欖仁（2019 年 6 月，Wikimedia）", "https://commons.wikimedia.org/wiki/File:Innovation_Tower,_HK_PolyU_in_2019_(3).jpg"],
+    ["南入口花崗岩石階與清水混凝土斜牆（2019 年 5 月，Wikimedia）", "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_Jockey_Club_Innovation_Tower_May_2019_SSG_01.jpg"],
+    ["南翼菱格鋁板與凹入咖啡廳（2019 年 5 月，Wikimedia）", "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_Jockey_Club_Innovation_Tower_facade_May_2019_SSG_03.jpg"],
+    ["北立面黃昏與頂冠字樣（2018 年 9 月，Wikimedia）", "https://commons.wikimedia.org/wiki/File:PolyU_Jockey_Club_Innovation_Tower_(20180911175650).jpg"],
+    ["西端中庭玻璃縫仰視（2016 年 11 月，Wikimedia）", "https://commons.wikimedia.org/wiki/File:HK_PolyU_Jockey_Club_Innovation_Tower_(30912525212).jpg"],
+    ["東端懸挑船首與清水混凝土基座（2013 年 8 月，Wikimedia）", "https://commons.wikimedia.org/wiki/File:Innovation_Tower.jpg"],
+    ["Zaha Hadid Architects 官方項目頁", "https://www.zaha-hadid.com/architecture/jockey-club-innovation-tower/"],
+    ["地圖輪廓", "https://www.openstreetmap.org/way/232267287"]
+  ],
+  "props": ["tree", "garden", "street", "roadside"],
+  "views": [
+    ["prow", "東端懸挑船首"],
+    ["north", "漆咸道北立面"],
+    ["south", "南面雙瓣與翼樓"],
+    ["entrance", "平台入口與階梯"],
+    ["cleft", "西端中庭玻璃縫"],
+    ["terrace", "空中草坪與天台"],
+    ["seplaza", "東南廣場與綠化"],
+    ["night", "夜間燈光"]
+  ],
+  "scenery": ["polyu_jcit_plaza", "polyu_jcit_landscaping", "polyu_jcit_night_lights"],
+  "shadows": true,
+  "closeUp": [60, 30, 78],
+  "azimuth": 0.82,
+  "focusZoom": 16.38,
+  "pinBearing": 28,
+  "pinCoordinates": [114.17898, 22.30462],
+  "mapShot": [10, 12, 32, 56, 17.45, 16.5],
+  "viewerLight": {
+    "study": true,
+    "reach": {
+      "*": 86,
+      "entrance": 42,
+      "cleft": 62,
+      "terrace": 66
+    },
+    "near": 4,
+    "far": 400,
+    "follow": "xz"
+  }
+}

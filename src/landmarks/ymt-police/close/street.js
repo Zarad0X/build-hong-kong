@@ -3,7 +3,7 @@
 // junction, hence the two no-entry signs. Lines from OpenStreetMap's centre lines and crossings (npm run
 // context); surfaces and furniture from 48.jpg (April 2022), 01.jpg (December 2023), 06.jpg and 51.jpg (January 2026).
 window.ymtPoliceStreet=(kit,{E_S,E_NE,N_NE,N_NW,eWing,nWing,paving,CX,CZ})=>{
-  const {T,hk,pi,mat,tube,box,edge,face,ground}=kit,Y=-.12,LE=eWing.w,LN=nWing.w;
+  const {T,hk,pi,mat,tube,box,beam,edge,face,ground}=kit,Y=-.12,LE=eWing.w,LN=nWing.w;
   const rs=window.HK_PROPS.roadside({hk,group:ground,seed:"ymt-police"});
   // Kerbs, in metres out from the arcade fronts.
   const KE=8.2,KN=12.5,near=.45;
@@ -135,14 +135,27 @@ window.ymtPoliceStreet=(kit,{E_S,E_NE,N_NE,N_NW,eWing,nWing,paving,CX,CZ})=>{
   for(const s of [.6,1.7]){const p=n2(s,near+.22);rs.grate(p[0],p[1],{y:Y,turn:Math.atan2(-dN[1],dN[0])});}
   for(const [p,size,y] of [[e2(LE+13,6),.7,Y],[e2(LE+17,3.4),.9,Y],[e2(LE+16.2,8.8),.6,Y],[n2(-13.5,6),.8,Y],[n2(4.5,4.4),.7,Y],[e2(30,5.6),.7,Y],[e2(LE+4,-3.4),.6,.004]]) rs.cover(p[0],p[1],{y,size,turn:.5});
   rs.finish("ymt-police_street");
-  // The tree on the far pavement of Canton Road by the junction (06.jpg, 48.jpg): a broad flat crown on a thin dark
-  // trunk, its leaves half turned red-brown in January 2026. The shared street tree is another kind with a similar habit.
+  // The tree on the far pavement of Canton Road by the junction (06.jpg, 08.jpg): a broad, loose, layered crown on a thin
+  // dark trunk, half its leaves red-brown in January 2026. Sprays of leaves on cards, thick towards the branch ends.
   {
-    // Two crowns of different height grown into one another give the broad, uneven outline.
-    for(const [u,v,height,spread,crownBase,seed] of [[46.5,1.3,9.6,9.4,4.4,6],[43.4,1.6,8.3,7.4,3.9,11]]){
-      const p=e2(u,KE+v),o=window.HK_PROPS.topiary({form:"tree",height,spread,crownBase,stems:1,lean:.06,fresh:.1,seed},"mapExterior");
-      o.traverse(m=>{if(!m.isMesh)return;m.castShadow=false;m.material=m.material.clone();m.material.color.multiply(m.material.alphaTest>0?new T.Color(2.15,.84,.62):new T.Color(.72,.66,.60));});
-      o.position.set(p[0],0,p[1]);ground.add(o);
+    const [tx,tz]=e2(45.8,KE+1.5),q=hk.rng(77),bark=mat(0x4a3f37,.95,0),tips=[];
+    const limb=(a,b,r)=>beam(ground,bark,a,b,r);
+    limb([tx,0,tz],[tx+.15,3.7,tz+.1],.17);limb([tx+.15,3.6,tz+.1],[tx+.1,8.6,tz],.12);
+    for(let i=0;i<19;i++){
+      const y=3.5+i*.31,a=i*2.4+q()*.5,l=(i<13?6.3-i*.12:4.6-(i-13)*.55)*(.78+q()*.34),end=[tx+Math.cos(a)*l,y+.9+q()*.7,tz+Math.sin(a)*l],mid=[tx+Math.cos(a)*l*.5,y+.55,tz+Math.sin(a)*l*.5];
+      limb([tx+.1,y,tz],mid,.055);limb(mid,end,.035);
+      for(const k of [.42,.62,.8,.94,1.06]) tips.push([tx+Math.cos(a)*l*k+(q()-.5)*1.1,y+.35+k*.8+(q()-.5)*.5,tz+Math.sin(a)*l*k+(q()-.5)*1.1,.75+.55*k]);
     }
+    const spray=hk.canvas(256,256,(c,W,H)=>{
+      const p=hk.rng(5);c.clearRect(0,0,W,H);
+      for(let i=0;i<46;i++){const x=W*(.1+.8*p()),y=H*(.1+.8*p()),v=150+p()*105|0;c.save();c.translate(x,y);c.rotate(p()*6.3);c.fillStyle=`rgb(${v},${v},${v})`;c.beginPath();c.ellipse(0,0,17,7.5,0,0,7);c.fill();c.restore();}
+    });
+    const per=19,leaves=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshStandardMaterial({map:spray,alphaTest:.45,side:T.DoubleSide,roughness:.9,metalness:0}),tips.length*per);
+    const at=new T.Object3D(),tone=new T.Color();let n=0;
+    for(const [x,y,z,w] of tips){const red=q()<.52;for(let i=0;i<per;i++){
+      at.position.set(x+(q()+q()-1)*w*1.25,y+(q()+q()-1)*.62,z+(q()+q()-1)*w*1.25);at.rotation.set(-pi/2+(q()-.5)*1.5,(q()-.5)*1.5,q()*6.3);at.scale.setScalar(.95+q()*.7);at.updateMatrix();leaves.setMatrixAt(n,at.matrix);
+      const k=.65+q()*.5;leaves.setColorAt(n++,red&&q()<.85?tone.setRGB(.36*k,.17*k,.085*k):tone.setRGB(.20*k,.25*k,.085*k));
+    }}
+    leaves.name="far-pavement-tree";ground.add(leaves);
   }
 };

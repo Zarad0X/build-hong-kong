@@ -34,7 +34,7 @@ window.ymtPoliceDetails=(kit,ctx)=>{
   // Metres along the wall and up it, whichever way the wall faces: the two wings stand at an angle.
   vec2 ymtWall(vec3 p){
     // Rounded, because the derivative jitters from pixel to pixel and p is tens of metres long.
-    vec3 n=floor(normalize(cross(dFdx(p),dFdy(p)))*256.+.5)/256.;float l=length(n.xz);
+    vec3 n=floor(normalize(cross(dFdx(p),dFdy(p)))*250.+.5)/250.;float l=length(n.xz);
     return l<.3?p.xz:vec2(dot(p.xz,vec2(n.z,-n.x)/l),p.y);
   }`;
   const render=`
@@ -52,15 +52,32 @@ window.ymtPoliceDetails=(kit,ctx)=>{
   // 12.jpg). So what is inside dims with the distance of the viewer.
   const view=kit.root.userData.facade?.view,seen={hkEye:{value:view?.eye??new T.Vector3()},hkAtlas:view?.onMap??{value:false}};
   const EYE="uniform bool hkAtlas;uniform vec3 hkEye;\n"+noise,dusk=(near,far)=>`outgoingLight=min(outgoingLight,vec3(.80));outgoingLight*=hkAtlas?.55:mix(1.14,${far.toFixed(2)},smoothstep(${near.toFixed(1)},${(near+9).toFixed(1)},length(hkWorld-cameraPosition)));`;
-  for(const m of [innerWall,innerDado]) hk.shader(m,"ymt-inside",render+dusk(4.5,.30),seen,EYE);
-  hk.shader(ceiling,"ymt-ceiling",render+dusk(4.5,.36),seen,EYE);
+  // No sun reaches in, and the scene's sunlight would leak along the edges, so these take their own even light, less
+  // of it towards the ceiling, and each side of a moulding its own tone.
+  const facet="vec3 hkN=normalize(cross(dFdx(hkPos),dFdy(hkPos)));",even=k=>facet+`outgoingLight=totalEmissiveRadiance*${k.toFixed(2)};`;
+  // Uneven repainting, large and soft (12.jpg). The shared weathering is left off here: it would darken them a second time.
+  const worn="{vec2 w=ymtWall(hkPos);outgoingLight*=1.+ymtGrain(w*.7)*.09+ymtGrain(w*2.3+7.)*.06;}";
+  hk.shader(innerWall,"ymt-inside",even(.52)+"outgoingLight*=1.-.16*smoothstep(2.4,3.6,hkPos.y);"+worn+render+dusk(4.5,.22),seen,EYE);
+  hk.shader(innerDado,"ymt-inside-low",even(.62)+"outgoingLight*=.80+.20*smoothstep(0.,.7,hkPos.y);"+worn+render+dusk(4.5,.22),seen,EYE);
+  hk.shader(ceiling,"ymt-ceiling",even(2.3)+"outgoingLight*=abs(hkN.y)>.5?1.:.80+.14*abs(hkN.x);"+render+dusk(4.,.13),seen,EYE);
+  // Mouldings and pipes on an arcade wall: full tone facing out, darker on the flanks, darkest underneath.
+  const onWall=new Map(),relief=(e,colour,round)=>{
+    const o=e.pt(0,0,1).map((v,i)=>v-e.pt(0,0,0)[i]),key=[colour,round?1:0,...o.map(v=>v.toFixed(3))].join();
+    if(!onWall.has(key)){
+      const m=mat(colour,.8,.02,{emissive:colour,emissiveIntensity:.53});onWall.set(key,m);
+      hk.shader(m,"ymt-relief"+key,facet+`float f=dot(hkN.xz,vec2(${o[0].toFixed(4)},${o[2].toFixed(4)}));
+        outgoingLight=totalEmissiveRadiance*${round?"mix(.40,1.05,smoothstep(.15,.95,f))":"(f>.8?1.02:hkN.y<-.25?.40:hkN.y>.25?.90:.58)"};`+dusk(4.5,.22),seen,EYE);
+    }
+    return onWall.get(key);
+  };
   // Steel windows: nearly black glass that mirrors bits of sky and the blocks across the street, each pane at its own angle.
   hk.shader(winGlass,"ymt-glass",`
       vec2 q=ymtWall(hkPos),id=floor(q/vec2(.51,.465));float a=hkNoise(id),b=hkNoise(id+31.);
       vec3 n=normalize(inverseTransformDirection(normal,viewMatrix)+vec3(a-.5,b-.5,a-b)*.07),v=normalize(hkWorld-(hkAtlas?hkEye:cameraPosition)),r=reflect(v,n);
       float az=atan(r.z,r.x)*11.,roofs=.16+.42*hkNoise(vec2(floor(az),3.)),line=.75+.5*step(.45,fract(r.y*34.));
       vec3 seenIn=mix(vec3(.13,.128,.124)*line*(.6+.8*hkNoise(vec2(floor(az),7.))),vec3(.66,.69,.72),smoothstep(roofs-.012,roofs+.012,r.y));
-      float f=.055+.60*pow(1.-abs(dot(n,v)),4.);
+      seenIn*=(.35+1.1*a)*(.72+.5*fract(q.y/.465));
+      float f=.13+.55*pow(1.-abs(dot(n,v)),4.);
       outgoingLight=vec3(.0105,.0108,.0112)*(.7+.7*b)+seenIn*f;
     `,seen,EYE);
   // Joints every 335 mm counted from the top of the painted pier base: a dark V with a lit lower lip. They stop on
@@ -82,7 +99,7 @@ window.ymtPoliceDetails=(kit,ctx)=>{
   hk.shader(frameBlue,"ymt-frame",`
     vec2 q=ymtWall(hkPos);float chip=smoothstep(.40,.48,ymtGrain(q*24.)+ymtGrain(q*61.)*.5);
     outgoingLight=mix(outgoingLight*(1.+ymtGrain(q*9.)*.25),vec3(dot(outgoingLight,vec3(.33)))*1.5,chip*.75);
-  `,{},noise);
+  `+dusk(5.,.34),seen,EYE);
   hk.shader(blind,"ymt-blind",`float s=fract(hkPos.y/.055);outgoingLight*=mix(.62+.55*smoothstep(.0,.8,s)*(1.-smoothstep(.85,1.,s)),.86,smoothstep(.2,.8,fwidth(hkPos.y)/.055));`,{},noise);
   hk.shader(curtain,"ymt-curtain",`vec2 q=ymtWall(hkPos);outgoingLight*=.86+.16*sin(q.x*62.+sin(q.x*17.)*2.)+.05*ymtGrain(q*6.);`,{},noise);
   hk.shader(dado,"ymt-dado",`
@@ -244,7 +261,11 @@ window.ymtPoliceDetails=(kit,ctx)=>{
   }
   const dome=new T.SphereGeometry(1,14,8,0,pi*2,0,pi/2).rotateX(pi);
   const cctv=(e,u)=>{e.panel(body,camWhite,u,3.40,wt+.06,.16,.18,.12);e.panel(body,camWhite,u,3.34,wt+.22,.05,.05,.26);tube(body,camWhite,...e.pt(u,3.30,wt+.34),.10,.10,.10,16);emit(body,innerDark,dome,...e.pt(u,3.26,wt+.34),.085,.085,.085,0);};
-  const conduit=(e,u,low=.05)=>{tube(body,innerWall,...e.pt(u,(3.46+Y.dado)/2,wt+.05),.028,3.46-Y.dado,.028,8);tube(body,innerDado,...e.pt(u,(Y.dado+low)/2,wt+.05),.028,Y.dado-low,.028,8);for(const y of [.9,2.1,3.2]) e.panel(body,y<Y.dado?innerDado:innerWall,u,y,wt+.04,.11,.04,.06);e.panel(body,ceiling,u,3.44,wt+.05,.16,.14,.08);};
+  const conduit=(e,u,low=.05)=>{
+    const up=relief(e,0xf0efea,true),down=relief(e,0xb4b4b2,true),clip=relief(e,0xe6e4de);
+    tube(body,up,...e.pt(u,(3.46+Y.dado)/2,wt+.06),.030,3.46-Y.dado,.030,12);tube(body,down,...e.pt(u,(Y.dado+low)/2,wt+.06),.030,Y.dado-low,.030,12);
+    for(const y of [.9,2.1,3.2]) e.panel(body,clip,u,y,wt+.045,.085,.035,.06);e.panel(body,clip,u,3.40,wt+.05,.11,.13,.08);
+  };
   // Direction signs, white on navy: 09.jpg at the south end, 12.jpg beside the first gate.
   const wayTo=(e,u,y,lines,arrow)=>signPlate(base,e,u,y,wt+.05,.72,.52,(c,W,H)=>{
     c.fillStyle="#1d2740";c.fillRect(0,0,W,H);c.fillStyle="#e9eaea";c.textAlign="center";
@@ -283,23 +304,26 @@ window.ymtPoliceDetails=(kit,ctx)=>{
     const hasDoor=(!isNorth&&(idx===2||idx===5))||(isNorth&&(idx===1||idx===3));
     if(!hasDoor){
       for(const s of [-1,1]) arcadeScreen(e,uc+s*1.22);
-      conduit(e,uc+(idx%2?-.47:.47));
+      conduit(e,uc+(idx%2?-.49:.49));
       if(!isNorth) posterCase(e,uc,idx*37%5);
       if(idx===0||idx===4) cctv(e,uc+2.05);
       return;
     }
-    emit(body,innerWall,doorBand,...e.pt(uc,0,wt-.045),1,1,1,e.r);for(const g of [doorBead,lip]) emit(body,innerWall,g,...e.pt(uc,0,wt-.045),1,1,1,e.r);emit(body,innerWall,keystone,...e.pt(uc,3.03,wt-.045),1,1,1,e.r);
+    const band=relief(e,0xe3e0d9);
+    for(const g of [doorBand,doorBead,lip]) emit(body,band,g,...e.pt(uc,0,wt-.045),1,1,1,e.r);emit(body,band,keystone,...e.pt(uc,3.03,wt-.045),1,1,1,e.r);
     for(const s of [-1,1]){e.panel(body,innerDado,uc+s*.685,Y.dado/2,wt+.005,.27,Y.dado,.10);e.panel(body,innerDado,uc+s*.78,Y.dado/2,wt+.03,.08,Y.dado,.15);}
     emit(body,meshBlue,fan,...e.pt(uc,2.53,wt-.01),1,1,1,e.r);emit(body,gateBlue,hoop,...e.pt(uc,2.53,wt+.02),1,1,1,e.r);
     for(let b=-4;b<=4;b++){const x=b*.105,h=Math.sqrt(.53*.53-x*x);e.panel(base,gateBlue,uc+x,2.53+h/2,wt+.012,.022,h,.022);}
     e.panel(base,gateBlue,uc,2.55,wt+.012,DW,.05,.03);
     e.panel(body,innerWall,uc,2.385,wt+.0,DW,.29,.07);
     if(isNorth&&idx===3){
-      e.panel(base,innerDark,uc,DH/2,wt-.03,DW,DH,.03);e.panel(base,doorGlass,uc,DH/2,wt-.01,DW-.04,DH,.02);
-      for(const [u,w] of [[-.52,.06],[0,.05],[.52,.06]]) e.panel(base,stainless,uc+u,DH/2,wt+.02,w,DH,.06);
-      for(const y of [.06,DH-.03]) e.panel(base,stainless,uc,y,wt+.02,DW,.08,.05);
+      // One leaf in a steel frame under a transom light, a narrow fixed light beside it, a straight pull bar (43.jpg).
+      e.panel(base,reportGlass,uc,DH/2,wt-.01,DW,DH,.03);
+      for(const [u,y,w,h,t] of [[-.51,DH/2,.08,DH,.03],[.51,DH/2,.08,DH,.03],[0,DH-.03,DW,.07,.03],[0,1.80,DW,.06,.03],[.31,.88,.05,1.76,.03],
+        [-.09,1.71,.72,.09,.045],[-.44,.88,.045,1.70,.045],[.255,.88,.045,1.70,.045],[-.09,.06,.72,.10,.045]]) e.panel(base,stainless,uc+u,y,wt+t,w,h,.05);
+      e.panel(base,stainless,uc+.17,.98,wt+.11,.032,.82,.032);for(const y of [.66,1.30]) e.panel(base,stainless,uc+.17,y,wt+.08,.025,.025,.07);
       signPlate(base,e,uc,2.50,wt+.12,1.46,.60,brushed,.32,.2,.12,0xb3aba0);
-      badge(e,uc,2.50,wt+.185,.62);
+      badge(e,uc,2.50,wt+.185,.42);
       // 43.jpg (2016)
       letters(e,uc-1.62,2.02,1.36,0.98,(c,W,H)=>{
         c.fillStyle="#2b3c55";c.textAlign="center";
@@ -318,6 +342,7 @@ window.ymtPoliceDetails=(kit,ctx)=>{
     }
     conduit(e,uc+1.08);
   }
+  const reportGlass=mat(0x15171a,.12,.1);
   const lamp=mat(0xf1f1ec,.4,0,{emissive:0xffffff,emissiveIntensity:.12});
 
   // The force's badge in dark blue relief: flower, wreath, harbour and ribbon, drawn from 46.jpg and cut out in layers
@@ -369,7 +394,7 @@ window.ymtPoliceDetails=(kit,ctx)=>{
       c.fillStyle="#62b4dc";c.fillRect(0,0,W,H);c.strokeStyle="#4c97c2";c.lineWidth=5;c.strokeRect(9,9,W-18,H-18);
       c.font="bold 128px sans-serif";c.textBaseline="middle";c.textAlign="center";
       [..."POLICE"].forEach((ch,i)=>{const x=W*(.13+[0,.155,.315,.425,.565,.735][i]);c.fillStyle="#17212a";c.fillText(ch,x,H*.54-2);c.fillStyle="#3b454c";c.fillText(ch,x+3,H*.54+4);
-        c.fillStyle="#62b4dc";if("POC".includes(ch)) c.fillRect(x-4,H*.08,9,H*.86);else c.fillRect(x-40,H*.42,80,8);});
+        c.fillStyle="#62b4dc";if("POC".includes(ch)) c.fillRect(x-4,H*.08,9,H*.86);else c.fillRect(x-40,H*(ch==="I"?.51:.42),80,ch==="I"?6:8);});
     },.38,.10,0.24,0x5fb0d8);
 
     // Doors: brushed steel head and jambs, two leaves with full-height pull bars, a fixed light on each side, set in a
@@ -463,7 +488,7 @@ window.ymtPoliceDetails=(kit,ctx)=>{
     // Beside the pavilions, on Canton Road and on Public Square Street.
     const uE=eWing.w/2-7.36,uN=-nWing.w/2+7.36,arch=eWing.w/2-3.65-.82;
     pipe(eWing,.055,[uE,11.2,.12],[uE,8.1,.12]);pipe(eWing,.065,[uE,7.3,.12],[uE,4.45,.12],[uE-1.1,4.45,.12]);
-    hopper(eWing,arch,4.72,.16);pipe(eWing,.035,[arch,4.6,.12],[arch,.15,.12]);
+    hopper(eWing,arch,3.84,.13);pipe(eWing,.035,[arch,3.76,.12],[arch,.15,.12]);
     pipe(nWing,.055,[uN,11.2,.12],[uN,8.1,.12]);pipe(nWing,.065,[uN,7.3,.12],[uN,4.75,.12],[uN+.55,4.45,.12],[uN+.55,3.80,.12]);
     // South end wall.
     const uS=southEnd.w/2-3.92;pipe(southEnd,.06,[uS,11.2],[uS,8.1]);pipe(southEnd,.06,[uS,7.4],[uS,.2]);
@@ -530,9 +555,9 @@ window.ymtPoliceDetails=(kit,ctx)=>{
     const n=Math.round(w/.135);
     for(let k=1;k<n;k++){const x=k*w/n;e.panel(ground,blueIron,at(x),1.42,0,.028,2.62,.028);emit(ground,blueIron,ball,...e.pt(at(x),2.75,0),.030,.030,.030,0);
       if(x>door) for(const s of [-1,1]) beam(ground,blueIron,e.pt(at(x-s*w/n),2.10,.02*s),e.pt(at(x+s*w/n),2.39,.02*s),.018);}
-    if(door){for(const x of [.12,door-.12]) e.panel(ground,blueIron,at(x),1.05,.03,.07,2.10,.09);rail(2.10,.09,0,door);rail(1.10,.09,0,door);e.panel(ground,blueIron,at(door/2),.58,.03,door-.24,.86,.04);
-      e.panel(ground,darkMetal,at(door-.20),1.22,.09,.13,.20,.08);
-      for(let k=0;k<9;k++){const a=k/9,b=(k+1)/9,sag=v=>1.62-.34*4*v*(1-v);beam(ground,camWhite,e.pt(at(door-.05+a*.34),sag(a),.10),e.pt(at(door-.05+b*.34),sag(b),.10),.034);}}
+    if(door){for(const x of [.13,door-.13]) e.panel(ground,blueIron,at(x),1.05,.04,.10,2.10,.12);rail(2.10,.12,0,door);rail(1.12,.12,0,door);e.panel(ground,blueIron,at(door/2),.58,.03,door-.24,.86,.04);
+      e.panel(ground,stainless,at(door-.22),1.22,.10,.14,.20,.08);
+      for(let k=0;k<9;k++){const a=k/9,b=(k+1)/9,sag=v=>1.62-.34*4*v*(1-v);beam(ground,camWhite,e.pt(at(door-.05+a*.34),sag(a),.10),e.pt(at(door-.05+b*.34),sag(b),.10),.045);}}
   }
 
   // Weathering over the finishes, once the whole building stands (HK_PROPS.weather).
@@ -540,7 +565,7 @@ window.ymtPoliceDetails=(kit,ctx)=>{
   function weather(root){
     const aged=window.HK_PROPS.weather({hk});
     for(const m of [stucco,banded,trim,...archWall]) aged(m,"plaster",{runs:.13,foot:.2,broad:.06,patch:.03,top:.4});
-    for(const m of [innerWall,innerDado,recess]) aged(m,"plaster",{runs:.08,foot:.4,broad:.12,patch:.12});
+    for(const m of [recess]) aged(m,"plaster",{runs:.08,foot:.4,broad:.12,patch:.12});
     for(const m of [newWall,newTrim]) aged(m,"concrete",{runs:.7});
     for(const m of [dado,dadoLow]) aged(m,"paint",{runs:.12});aged(eavesDark,"paint",{runs:.1});
     for(const m of [paving,innerDark,ctx.lobbyFloor,stepStone,doorGlass,meshBlue,winFrame,curtain,blind]) aged(m,"shade");

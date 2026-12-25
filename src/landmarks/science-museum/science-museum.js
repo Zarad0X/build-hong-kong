@@ -173,15 +173,17 @@ window.buildScienceMuseum=function buildScienceMuseum(detail){
       lobbyGlass:mat(0x3a5c68,.20,.20),
       skylightGlass:mat(0x52788c,.22,.20),
       upperPave:mat(0x7d7670,.90,.02),
-      forecourtPave:mat(0x7c5a50,.90,.02),
-      piazzaBrick:mat(0x9a6d5e,.84,.02),
+      forecourtPave:mat(0x8e4e3d,.90,.02),
+      piazzaBrick:mat(0xb86d52,.82,.02),
       graniteStep:mat(0xa8a7a1,.86,.02),
-      whiteTile:mat(0xd0cac0,.80,.02),
-      podiumShadow:mat(0x323a40,.92,.01),
-      mapApron:mat(0x283036,.96,.01),
+      whiteTile:mat(0xdcd6cc,.78,.02),
+      podiumShadow:mat(0x283238,.94,.01),
+      mapApron:mat(0x222c32,.96,.01),
       grass:mat(0x586638,.94,.01),
       foliage:mat(0x486d34,.92,.01),
+      limeFoliage:mat(0x7e9e32,.92,.01),
       bark:mat(0x52463a,.94,.01),
+      paleBark:mat(0xc8c2b2,.92,.01),
     };
     hk.glass("portal",M.portalGlass,.55,22,1.5);
     hk.glass("lobby",M.lobbyGlass,.50,24,1.6);
@@ -271,29 +273,54 @@ window.buildScienceMuseum=function buildScienceMuseum(detail){
     archFar.rotateZ(pi/2);archFar.rotateY(pi/2);
     addMesh(entrance,archFar,M.chrome,5.0,3.22,-21.85);
 
-    // Flat shared Upper Piazza (NO fabricated NW 3-tier retaining wall!) + muted dark map apron
-    box(piazza,M.upperPave,-0.75,Y1-.22,36.45,51.5,.44,32.7);
-    box(piazza,M.podiumShadow,-0.75,Y1/2-.22,36.45,50.8,Y1-.44,31.8);
-    cyl(piazza,M.piazzaBrick,-11.5,Y1+.56,45.5,8.25,1.12,7.15,18);
-    cyl(piazza,M.grass,-11.5,Y1+1.16,45.5,7.0,.20,6.5,16);
-    for(const zc of [28.0,48.6])box(piazza,M.graniteStep,34.6,2.75,zc,19.2,5.5,6.8,[0,0,-0.27]);
-    box(piazza,M.grass,34.5,2.5,38.1,20.5,4.8,12.8,[0,0,-0.26]);
-    cyl(piazza,M.whiteTile,60.5,.22,5.5,4.4,.44,4.0,16);
-    // Low-reflectance terracotta forecourt & dark map-blended ground pad (no blinding white slab!)
-    box(ground,M.forecourtPave,56.0,-.04,14.0,26.0,.08,68.0);
-    box(ground,M.mapApron,8.0,-.08,14.0,114.0,.14,76.0);
+    // Upper Piazza dropping smoothly down to street grade (y=0) on NW edge — ZERO floating thick slab or black cliff!
+    {
+      const flatD=new T.Mesh(new T.PlaneGeometry(51.5,32.2,1,1).rotateX(-pi/2),M.upperPave);
+      flatD.position.set(-0.75,Y1,36.2);piazza.add(flatD);
+      const xs=[-26.5,25.0,45.6],z0=52.3,z1=60.8,nz=6,pos=[],idx=[];
+      const stairH=x=>x<=25.0?Y1:Y1*Math.max(0,1-(x-25.0)/20.6);
+      for(let iz=0;iz<=nz;iz++){
+        const tz=iz/nz,z=z0+(z1-z0)*tz,drop=0.5+0.5*Math.cos(pi*tz);
+        for(const x of xs)pos.push(x,stairH(x)*drop,z);
+      }
+      for(let iz=0;iz<nz;iz++)for(let ix=0;ix<xs.length-1;ix++){
+        const a=iz*xs.length+ix,b=a+1,c=a+xs.length,d=c+1;
+        idx.push(a,c,b,b,c,d);
+      }
+      const g=new T.BufferGeometry();
+      g.setAttribute("position",new T.Float32BufferAttribute(pos,3));
+      g.setIndex(idx);g.computeVertexNormals();
+      piazza.add(new T.Mesh(g,M.podiumShadow));
+    }
+    cyl(piazza,M.piazzaBrick,-11.5,Y1+.56,42.6,7.75,1.12,6.75,18);
+    cyl(piazza,M.grass,-11.5,Y1+1.16,42.6,6.6,.20,6.1,16);
+    for(const zc of [28.0,48.6])box(piazza,M.graniteStep,34.8,2.75,zc,20.8,5.5,6.8,[0,0,-0.26]);
+    box(piazza,M.grass,34.8,2.5,38.1,21.4,4.8,12.8,[0,0,-0.25]);
+    for(const wz of [31.75,44.45])box(piazza,M.piazzaBrick,34.8,2.95,wz,22.0,5.2,1.25,[0,0,-0.26]);
+    cyl(piazza,M.whiteTile,60.5,.23,5.5,4.62,.46,4.62,18);
+    cyl(piazza,M.chrome,60.5,.79,5.5,3.30,.70,3.30,18);
+    // Warm red-brick forecourt & dark map-blended street-level pad
+    box(ground,M.forecourtPave,56.5,-.04,14.0,25.0,.08,68.0);
+    box(ground,M.mapApron,8.0,-.08,18.0,114.0,.14,88.0);
 
-    // Distant perimeter Banyans (HK_PROPS.tree) + slender urban trees & Paperbarks
+    // Distant perimeter Banyans (HK_PROPS.tree) + wide thin Phoenix Tree + tall pale Paperbarks + avenue trees
     const P=window.HK_PROPS;
     for(const [tx,ty,tz,h,sp,sd] of [[68.2,0,49.5,13.2,14.0,63],[69.5,0,22.5,12.6,13.2,79]]){
       const tr=P.tree({species:"banyan",height:h,spread:sp,seed:sd},"map");
       tr.position.set(tx,ty,tz);trees.add(tr);
     }
     const crownGeo=new T.IcosahedronGeometry(1,0);
+    // Wide thin umbrella Phoenix Tree in SW Forecourt
+    cyl(trees,M.bark,60.2,2.2,5.5,.26,3.8,.16,6,[0,0,.22]);
+    emit(trees,M.limeFoliage,crownGeo,60.1,5.8,5.5,7.4,1.3,7.4,60);
+    // Tall pale-bark Paperbarks surrounding the open Lower Piazza
+    for(const [tx,tz,h,r] of [[48.0,22.8,18.6,4.6],[52.4,22.4,19.0,4.8],[61.6,33.8,20.0,5.0],[61.6,40.6,19.6,4.8],[55.2,49.4,19.0,4.8]]){
+      cyl(trees,M.paleBark,tx,h*.36,tz,.28,h*.72,.14,6);
+      emit(trees,M.foliage,crownGeo,tx,h*.72,tz,r,r*.82,r,tx);
+    }
     for(const [tx,ty,tz,h,r] of [
-      [60.5,.45,5.5,8.8,5.4],[-11.5,Y1+1.2,45.5,8.8,3.8],
+      [-11.5,Y1+1.2,42.6,8.8,3.8],
       [-43.5,.5,-22.8,12.4,3.6],[-36.2,.5,-22.8,13.0,3.8],[-28.8,.5,-22.8,12.6,3.6],
-      [48.2,0,24.5,13.4,3.2],[52.8,0,45.2,13.8,3.4],[59.2,0,35.0,13.2,3.2]
     ]){
       cyl(trees,M.bark,tx,ty+h*.34,tz,.20,h*.68,.12,6);
       emit(trees,M.foliage,crownGeo,tx,ty+h*.72,tz,r,r*.64,r,tx);
@@ -314,8 +341,8 @@ window.buildScienceMuseum=function buildScienceMuseum(detail){
       mobile:{theta:-0.48,phi:0.94,target:[-6,25.0,2],span:50,frameWidth:68}
     },
     stairs:{
-      theta:1.02,phi:1.30,target:[31,8.0,28],distance:43,fieldOfView:52,
-      mobile:{theta:1.00,phi:1.28,target:[31,8.0,28],distance:51,fieldOfView:56}
+      theta:0.68,phi:1.18,target:[34,5.0,36],distance:30,fieldOfView:54,
+      mobile:{theta:0.66,phi:1.16,target:[34,5.0,36],distance:38,fieldOfView:58}
     },
     granville:{
       theta:3.22,phi:1.45,target:[0,11.5,-20],distance:44,fieldOfView:52,

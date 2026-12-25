@@ -584,8 +584,36 @@ window.scienceMuseumMaterials=L=>{
   m.upperPave=std(0xbcb6ae,.88,.02);
   shade(m.upperPave,"upper-pave",UPPER_PAVE_BODY);
 
-  m.upperPaveFade=std(0xbcb6ae,.88,.02,{transparent:true,depthWrite:false});
-  shade(m.upperPaveFade,"upper-pave-fade",UPPER_PAVE_BODY+DUSK+"diffuseColor.a=smEdge(hkPos);");
+  // Seamless opaque NW sloped descent bringing Upper Piazza (Y=5.5 m) smoothly down to street level (Y=0.0 m)
+  // Transitions smoothly into exact dark street-stone & dusk colour at z = 60.8 so ZERO seam meets the flat fade skirt!
+  m.upperPaveSlope=std(0xbcb6ae,.90,.02);
+  shade(m.upperPaveSlope,"upper-pave-slope-v2",UPPER_PAVE_BODY+`
+    float downT=smoothstep(52.4,60.6,hkPos.z);
+    float sideT=max(smoothstep(-26.5,-34.5,hkPos.x),smoothstep(25.2,44.8,hkPos.x));
+    float blend=clamp(max(downT,sideT*.72),0.,1.);
+    vec3 streetC=mix(vec3(.085,.090,.095),vec3(.125,.128,.130),hsValue(hkPos.xz*.38))*light*1.02;
+    outgoingLight=mix(outgoingLight,streetC,blend);
+    ${atlas?`outgoingLight=mix(outgoingLight,vec3(.014,.032,.041),smoothstep(56.5,60.8,hkPos.z)*.62);`:""}`);
+
+  // Flat street-level outward fade skirt (y = 0.005 m, z = 60.6..66.8) matching slope foot colour EXACTLY -> ZERO seam!
+  m.upperPaveFade=std(0x52565a,.92,.01,{transparent:true,depthWrite:false});
+  shade(m.upperPaveFade,"upper-pave-fade-v2",`
+    vec2 q=hkPos.xz;float fw=smFine(q),near=1.-smoothstep(.003,.020,fw);
+    vec2 tg=q/.155,tr=min(fract(tg),1.-fract(tg))*.155;
+    float grout=(1.-smoothstep(.0025,.0065+fw*.7,min(tr.x,tr.y)))*min(1.,.014/fw+.10);
+    vec3 c=mix(vec3(.085,.090,.095),vec3(.125,.128,.130),hsValue(q*.38));
+    c*=(1.-.22*grout)*(1.+near*.10*(hsHash(floor(q*150.))-.5));
+    float light=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
+    outgoingLight=c*light*1.02;
+    if(smNight>.5)outgoingLight+=c*vec3(.65,.58,.46)*.35;
+    float zOut=${atlas?"65.8":"68.2"},zIn=60.75;
+    float xLOut=${atlas?"-35.5":"-38.0"},xLIn=-27.2;
+    float xROut=${atlas?"47.5":"50.5"},xRIn=42.0;
+    float aZ=1.-smoothstep(zIn,zOut,q.y);
+    float aX=smoothstep(xLOut,xLIn,q.x)*(1.-smoothstep(xRIn,xROut,q.x));
+    float a=aZ*aX;
+    ${atlas?`outgoingLight=mix(outgoingLight,vec3(.014,.032,.041),clamp(.62+.38*(1.-a),0.,.98));`:""}
+    diffuseColor.a=a;`);
 
   // (B) Lower Piazza Paving (25.jpg: pale-grey fine square grid + dark grey bands + dusty pink diagonal bands!)
   const LOWER_PAVE_BODY=`
@@ -616,59 +644,74 @@ window.scienceMuseumMaterials=L=>{
   m.lowerPave=std(0xb8b6b0,.88,.02,{transparent:true,depthWrite:false});
   shade(m.lowerPave,"lower-pave",LOWER_PAVE_BODY+DUSK+"diffuseColor.a=smEdge(hkPos);");
 
-  // (C) SW Forecourt Paving (06.jpg & 12.jpg: warm terracotta-red diamond paving framed by deep charcoal bands!)
+  // (C) SW Forecourt Paving (06.jpg & 12.jpg: rich warm terracotta RED-BRICK diamond grid + bold dark-grey criss-cross bands!)
   const FORECOURT_PAVE_BODY=`
     vec2 q=hkPos.xz;float fw=smFine(q),near=1.-smoothstep(.003,.020,fw);
     vec2 rel=q-vec2(60.5,5.5);
-    // 45-degree rotated diamond grid centered on the Phoenix Tree circular planter!
+    // 45-degree rotated diamond grid centered on the Phoenix Tree circular bench planter!
     vec2 rq=vec2(rel.x*.7071-rel.y*.7071,rel.x*.7071+rel.y*.7071);
-    float cell=3.85,bw=.36;
+    float cell=3.85,bw=.44;
     vec2 cf=fract(rq/cell);
     vec2 db=min(cf,1.-cf)*cell;
     float inBand=1.-smoothstep(bw*.5-fw*.5,bw*.5+fw*.5,min(db.x,db.y));
-    // Cool grey apron along left SW colonnade (x < 48.2) & driveway rim (z < -12.8) per 06.jpg & 12.jpg
-    float greyZone=max(1.-smoothstep(47.4,48.0,q.x),1.-smoothstep(-13.4,-12.6,q.y));
-    // Fine 15 cm square tiles aligned with the diamond grid!
+    // Cool-grey colonnade rim ONLY immediately beneath SW colonnade (x < 46.2) & driveway apron (z < -13.6)
+    float greyZone=max(1.-smoothstep(45.6,46.2,q.x),1.-smoothstep(-14.2,-13.4,q.y));
+    // Fine 15 cm red-brick square tiles aligned with the diamond grid!
     vec2 tg=rq/.155,tid=floor(tg),tr=min(fract(tg),1.-fract(tg))*.155;
     float th=hsHash(tid+29.);
     float grout=(1.-smoothstep(.0025,.0065+fw*.7,min(tr.x,tr.y)))*min(1.,.014/fw+.10);
-    vec3 terraCol=mix(vec3(.38,.24,.20),vec3(.46,.30,.25),th)*(.90+.16*hsValue(q*.48));
-    vec3 greyCol=mix(vec3(.40,.41,.41),vec3(.47,.48,.47),th)*(.90+.16*hsValue(q*.48));
-    vec3 bandCol=vec3(.14,.15,.16)*(.85+.25*hsValue(q*1.6));
+    // Linear-calibrated rich warm terracotta red-brick (sRGB ~#9e5b48..#b46d57, NOT pale grey-white!)
+    vec3 terraCol=mix(vec3(.30,.104,.068),vec3(.40,.146,.096),th)*(.90+.18*hsValue(q*.48));
+    vec3 greyCol=mix(vec3(.34,.35,.36),vec3(.41,.42,.42),th)*(.90+.16*hsValue(q*.48));
+    // Bold deep charcoal-slate diagonal criss-cross stone bands (06.jpg, 12.jpg!)
+    vec3 bandCol=vec3(.065,.072,.078)*(.86+.26*hsValue(q*1.6));
     vec3 c=mix(terraCol,greyCol,greyZone);
     c=mix(c,bandCol,inBand);
-    c*=1.-.40*grout*(1.-inBand*.5);
+    c*=1.-.42*grout*(1.-inBand*.45);
     c*=1.+near*.14*(hsHash(floor(q*160.))-.5);
     c*=1.-.18*smoothstep(.54,.84,hsValue(q*.9+9.));
     float light=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
     outgoingLight=c*light*.96*smDay(hkPos,vec3(0.,1.,0.));
     if(smNight>.5)outgoingLight+=c*smNightGlow(hkPos,vec3(0.,1.,0.))*.95;`;
 
-  m.forecourtPave=std(0xa89288,.88,.02,{transparent:true,depthWrite:false});
+  m.forecourtPave=std(0x9e5e4b,.88,.02,{transparent:true,depthWrite:false});
   shade(m.forecourtPave,"forecourt-pave",FORECOURT_PAVE_BODY+DUSK+"diffuseColor.a=smEdge(hkPos);");
 
-  // Terracotta brown square wall tiles (zigzag stair walls & circular Upper Piazza planter: 11.jpg, 25.jpg, 26.jpg)
-  m.piazzaBrick=std(0x9e7162,.82,.03);
+  // Crisp cool-grey fine-tile colonnade paving strictly beneath SW curved Lecture Hall wall (06.jpg far left!)
+  m.colonnadePave=std(0x9ea0a2,.88,.02);
+  shade(m.colonnadePave,"colonnade-pave",`
+    vec2 q=hkPos.xz;float fw=smFine(q),near=1.-smoothstep(.003,.020,fw);
+    vec2 tg=q/.155,tid=floor(tg),tr=min(fract(tg),1.-fract(tg))*.155;
+    float grout=(1.-smoothstep(.0025,.0065+fw*.7,min(tr.x,tr.y)))*min(1.,.014/fw+.10);
+    vec3 c=mix(vec3(.33,.34,.35),vec3(.41,.42,.42),hsHash(tid+19.))*(.90+.16*hsValue(q*.45));
+    c*=(1.-.38*grout)*(1.+near*.14*(hsHash(floor(q*160.))-.5));
+    float light=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
+    outgoingLight=c*light*.96*smDay(hkPos,vec3(0.,1.,0.));
+    if(smNight>.5)outgoingLight+=c*smNightGlow(hkPos,vec3(0.,1.,0.))*.95;`);
+
+  // Warm orange-red terracotta square wall tiles (stepped stair retaining walls & Upper Piazza planter: 11.jpg, 01.jpg!)
+  m.piazzaBrick=std(0xc07052,.80,.03);
   shade(m.piazzaBrick,"piazza-brick",`
     vec3 n=smN;vec2 q=smFace(hkPos,n);float fw=smFine(q),near=1.-smoothstep(.003,.020,fw);
     vec2 tg=q/.16,tid=floor(tg),tr=min(fract(tg),1.-fract(tg))*.16;
     float th=hsHash(tid+23.);
     float j=(1.-smoothstep(.0025,.0065+fw*.7,min(tr.x,tr.y)))*min(1.,.014/fw+.10);
-    vec3 tone=mix(vec3(.88,.84,.82),vec3(1.10,1.03,.98),th)*(.92+.14*hsValue(q*.9));
-    tone*=1.-.44*j+near*.08*(hsHash(floor(q*150.))-.5);
-    if(n.y>.5)tone*=vec3(1.06,1.04,1.02);
+    vec3 tone=mix(vec3(.88,.82,.78),vec3(1.12,1.02,.94),th)*(.92+.14*hsValue(q*.9));
+    tone*=1.-.46*j+near*.08*(hsHash(floor(q*150.))-.5);
+    if(n.y>.5)tone*=vec3(1.08,1.04,1.00);
     ${HOLD}outgoingLight*=tone*smDay(hkPos,n);${NIGHT}`);
 
-  // White square exterior tiles for SW Forecourt Phoenix-tree planter rim (06.jpg, 12.jpg!)
-  m.whiteTile=std(0xd4cec4,.78,.03);
+  // Crisp small 10 cm ivory-white ceramic tiles for SW Forecourt circular bench planter (06.jpg, 12.jpg!)
+  m.whiteTile=std(0xe2ddd4,.74,.04);
   shade(m.whiteTile,"white-tile",`
     vec3 n=smN;vec2 d=hkPos.xz-vec2(60.5,5.5);
-    float ang=atan(d.y,d.x);
-    vec2 q=vec2(ang*4.35,n.y>.5?length(d):hkPos.y);
+    float ang=atan(d.y,d.x),rad=length(d);
+    vec2 q=vec2(ang*max(rad,3.8),n.y>.5?rad:hkPos.y);
     float fw=smFine(hkPos.xz)+smFine(hkPos.xy)*.5;
-    vec2 tg=q/.14,tid=floor(tg),tr=min(fract(tg),1.-fract(tg))*.14;
-    float j=(1.-smoothstep(.003,.008+fw*.7,min(tr.x,tr.y)))*min(1.,.016/fw+.15);
-    vec3 tone=vec3(.92+.14*hsHash(tid+5.))*(1.-.48*j);
+    vec2 tg=q/.105,tid=floor(tg),tr=min(fract(tg),1.-fract(tg))*.105;
+    float j=(1.-smoothstep(.0025,.0065+fw*.7,min(tr.x,tr.y)))*min(1.,.018/fw+.18);
+    vec3 tone=vec3(.92+.14*hsHash(tid+5.))*(1.-.52*j);
+    if(n.y>.5)tone*=vec3(1.03,1.02,1.00);
     ${HOLD}outgoingLight*=tone;${NIGHT}`);
 
   // Flamed pale-grey granite for stairs, landings & curbs (muted luminance, crisp treads!)
@@ -719,12 +762,12 @@ window.scienceMuseumMaterials=L=>{
     if(smNight>.5)outgoingLight+=c*smNightGlow(hkPos,vec3(0.,1.,0.))*.9;
     ${DUSK}diffuseColor.a=smEdge(hkPos);`);
 
-  // Feathered dark-charcoal NE carpark tarmac apron (replaces bright beige slab on map.png!)
-  m.neCarpark=std(0x464a4d,.94,.01,{transparent:true,depthWrite:false});
+  // Feathered dark-charcoal NE carpark tarmac apron (blends seamlessly into dark basemap on map-close.png!)
+  m.neCarpark=std(0x3a3e42,.94,.01,{transparent:true,depthWrite:false});
   shade(m.neCarpark,"ne-carpark",`
     vec2 q=hkPos.xz;float fw=smFine(q),near=1.-smoothstep(.003,.018,fw);
     float n1=hsValue(q*.26),n2=hsValue(q*1.6+5.);
-    vec3 c=mix(vec3(.095,.098,.102),vec3(.145,.146,.144),n1*.6+n2*.4);
+    vec3 c=mix(vec3(.068,.072,.078),vec3(.105,.108,.110),n1*.6+n2*.4);
     c*=1.+near*.22*(hsHash(floor(q*140.))-.5);
     float light=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
     outgoingLight=c*light*1.04;
@@ -767,6 +810,9 @@ window.scienceMuseumMaterials=L=>{
   m.leafCore=std(0x283e1f,.95,.01);
   shade(m.leafCore,"leaf-core",`
     vec2 q=hkPos.xz;outgoingLight*=.62+.55*hsValue(q*3.5)+.35*(hsHash(floor(q*24.))-.5);`);
+  m.leafCoreLime=std(0x7c9830,.95,.01);
+  shade(m.leafCoreLime,"leaf-core-lime",`
+    vec2 q=hkPos.xz;outgoingLight*=.72+.48*hsValue(q*3.5)+.28*(hsHash(floor(q*24.))-.5);`);
 
   m.soil=std(0x46392b,.96,.01);
   shade(m.soil,"soil",`

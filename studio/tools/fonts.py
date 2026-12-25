@@ -3,7 +3,8 @@
 Font files are never committed: each one is downloaded once from its publisher's
 release into shots/fonts/ (ignored by git) and checked against a SHA-256, so a
 rebuild uses the same outlines on every machine. Only the extruded mesh, which
-the licences allow, ends up in the repository.
+the licences allow, ends up in the repository. The one exception is src/fonts/kai.woff, a
+small subset for lettering drawn on canvas, which tools/fonts.mjs makes from the same file.
 
 Add a font here instead of loading one from a system path.
 """

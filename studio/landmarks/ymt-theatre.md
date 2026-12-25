@@ -4,9 +4,9 @@
 
 三座建築和它們之間的四條街：窩打老道 6 號油麻地戲院（1930 年，二級歷史建築）、上海街 344 號紅磚屋（1895 年，一級歷史建築），以及戲院與上海街之間的二期新翼。年份取 2026 年：二期外牆在 2026 年 6 月的照片中已經完成，戲院預計 2027 年初重開。模型表現完工後的樣子，不放工地圍板、水馬和臨時木板。
 
-街道做到對面路邊便淡出。不做街上的車輛、行人、果欄貨箱，也不做鄰近的窩打老道 8 號大廈（它的柱和平台在紅磚屋北面的照片中佔去大半）。海報經常更換，只做畫框和素色。室內只做隔着門窗看得見的部分。
+街道做到對面路邊便淡出。不做街上的車輛、行人、果欄貨箱，也不做鄰近的窩打老道 8 號大廈（它的巨柱和平台在紅磚屋的照片中佔去大半，屬另一座建築，由地圖的樓宇交代；這裏只做它腳下的花槽和綠籬）。海報經常更換，畫面只用戲服、面譜、翎子、水袖和摺扇等圖案，不畫真人，不寫演員姓名；只有照片讀得到的標題才寫上去。室內只做隔着門窗看得見的部分。
 
-原模型由 bclz19 建立，其後由維護者一方的 Claude 子代理按實測圖和近年照片重做三座建築的外牆、屋頂、地下和街道。
+原模型由 bclz19 建立，其後由維護者一方的 Claude 按實測圖和近年照片重做三座建築的外牆、屋頂、地下和街道，2026 年 12 月再按二期完工後的照片重做新翼、面具柱、海報和街角。
 
 ## 證據
 
@@ -17,6 +17,7 @@
 | 康文署油麻地戲院 | https://www.lcsd.gov.hk/tc/ymtt/ | 戲院自 2022 年 9 月起關閉進行二期工程，預計 2027 年初重開；卸貨門 2.10 × 3.50 米 | 官方網頁，2026 年查閱 |
 | 立法會文件 PWSC(2022-23)14（二期） | https://www.legco.gov.hk/yr2022/chinese/fc/pwsc/papers/p22-14c.pdf | 二期新翼的地下至天台平面、剖面 A-A 的標高、各層用途與外觀構想圖 | 官方文件，2022 年；構想圖不是照片 |
 | 文物影響評估報告（2019 年 12 月） | https://web.archive.org/web/20210514164955/http://www.aab.gov.hk/form/HIA_Report_YMTT.pdf | 戲院實測平面、立面與剖面、八座屋脊氣樓、東牆照片 | 官方報告，2019 年 |
+| 二期完工外觀（星島頭條，2026 年 9 月） | https://www.stheadline.com/society/3610602/%E6%B2%B9%E9%BA%BB%E5%9C%B0%E6%88%B2%E9%99%A2%E6%98%8E%E5%B9%B4%E9%A6%96%E5%AD%A3%E9%87%8D%E9%96%8B-%E7%82%BA%E5%82%B3%E7%B5%B1%E6%88%B2%E6%9B%B2%E6%8F%90%E4%BE%9B%E8%A1%A8%E6%BC%94%E5%A0%B4%E5%9C%B0 | 二期完工後的高座和低座四面、低座七個開間和天台露台、街角黑紅鋪地、巴士站牌、窩打老道路牌、新填地街的行車線箭嘴和正門現貌；報道同時確認高座六層和 2027 年首季重開 | 新聞實景照片，2026 年 9 月 1 日；圖片只在本機比對。同一篇報道的面具柱近照是舊圖：海報印着「6.2021—2.2022」，新翼未建，只用來看柱、雨篷和灰泥 |
 | 石龍街（2026） | https://commons.wikimedia.org/wiki/File:Shek_Lung_Street_2026.jpg | 二期新翼已完成外牆：南面深銀灰大板與一扇高窗，西面銀白穿孔板與橫百葉 | 實景照片，2026 年 6 月 25 日 |
 | 正門山牆與招牌（2024） | https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Theatre_25-02-2024.jpg | 山牆曲線、十六格橫帶、拱石、招牌「油麻地戲院 YAU MA TEI THEATRE」的字款與位置 | 實景照片，2024 年 2 月 25 日 |
 | 新填地街（2024） | https://commons.wikimedia.org/wiki/File:HK_YTM_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E6%96%B0%E5%A1%AB%E5%9C%B0%E8%A1%97_Reclamation_Street_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E6%88%B2%E9%99%A2_Yaumati_Theatre_night_June_2024_R12S_03.jpg | 壁柱、壁燈、門洞、三幅大海報框、屋脊氣樓、人行道欄杆 | 實景照片，2024 年 6 月 12 日 |
@@ -41,7 +42,8 @@
 
 還缺甚麼：
 
-- 二期新翼朝上海街和窩打老道兩面沒有找到照片，只有 2022 年的官方構想圖。穿孔板的圖案、天台花園的植物和地下大堂的陳設因此屬推定。
+- 二期完工後的照片都在圍板外拍，低座地下的門口、庭院和大堂陳設看不到，仍按立法會文件的平面推定。
+- 高座朝石龍街以外的背面只在高處俯視照片中露出一部分。
 - 戲院東牆現在被新翼遮住，只有 2019 年報告中的窄巷照片；門的位置按報告平面。
 - 戲院的標高取自 2019 年報告的剖面，紅磚屋的標高由照片量得，沒有施工圖。
 
@@ -56,10 +58,16 @@
 | 雨篷前緣招牌為「油麻地戲院 YAU MA TEI THEATRE」，字前沒有菱形 | 正門（2017）、正門山牆與招牌（2024） | 符合，字款用相近字型 |
 | 新填地街一面有九根壁柱和九盞壁燈，三個大海報框，三道凹入的門和一道較高的卸貨門 | 新填地街（2024）、南端玻璃山牆與路牌（2023） | 符合 |
 | 南端是奶白矮座，上有鋼框玻璃山牆，兩旁內凹短牆 | 南端玻璃山牆與路牌（2023） | 符合 |
-| 二期由高座和低座組成，中間有庭院；高座首層樓面約 3.55 米，頂約 38.55 米；低座頂約 7.37 米，上為花園 | 立法會文件 PWSC(2022-23)14（二期） | 符合，尺寸由平面和剖面量出 |
+| 二期由高座和低座組成，中間有庭院；高座首層樓面約 3.55 米，頂約 38.55 米；低座頂約 7.37 米 | 立法會文件 PWSC(2022-23)14（二期） | 符合，尺寸由平面和剖面量出 |
+| 低座外牆是黑色小方格印花玻璃，由直身黑框分成七個開間；天台是深色鋪地露台，放黑色花槽，四周玻璃欄板 | 二期完工外觀（星島頭條，2026 年 9 月） | 符合；較早的構想圖畫成兩塊草地，以完工照片為準 |
+| 街角行人路是近黑色鋪磚夾紅色條紋 | 二期完工外觀（星島頭條，2026 年 9 月） | 符合 |
 | 二期南面為深銀灰大板，有一扇高而窄的窗；西面為銀白板，靠石龍街一段是橫百葉 | 石龍街（2026） | 符合 |
 | 紅磚屋朝上海街一面樓上有五個拱，兩端各有一個轉角拱 | 紅磚屋上海街一面（2012）、紅磚屋南面（2020） | 符合，共七個拱 |
-| 紅磚屋後面樓上三窗，地下三道門和一道鐵閘 | 紅磚屋後面與辦事處（2013） | 符合 |
+| 紅磚屋後面樓上三窗，地下三道門；左門的鐵枝閘打開，貼着兩門之間的磚牆 | 紅磚屋後面與辦事處（2013） | 符合 |
+| 紅磚屋游廊的拱又闊又扁，相鄰兩拱共用一塊尖頂麻石 | 紅磚屋上海街一面（2012）、紅磚屋南面（2020） | 符合，拱闊 1.83 米、起拱 0.40 米，由照片量出 |
+| 低座街角入口前有六級灰石階，一邊是實心梯牆連玻璃欄板，另一邊是扶手 | 二期完工外觀（星島頭條，2026 年 9 月） | 符合，級高由室內地台高度推定 |
+| 南端玻璃山牆是凸出牆面的盒，闊六格 | 南端玻璃山牆與路牌（2023） | 符合，凸出約 0.5 米，由照片估計 |
+| 新填地街三條行車線有白色箭嘴；戲院正門前是單黃線 | 二期完工外觀（星島頭條，2026 年 9 月） | 符合 |
 | 紅磚屋北面的窗在 2024 年已沒有木百葉 | 紅磚屋北面（2024） | 符合 |
 | 上海街以東沒有石龍街車路，是紅磚行人路 | 立法會文件 PWSC(2022-23)14（二期）、地政總署正射影像 | 符合 |
 | 窩打老道兩個路口有黃格和黃色斑馬線，中間有安全島 | 地政總署正射影像、正門（2017） | 符合 |
@@ -69,25 +77,34 @@
 | 字句 | 位置 | 照片 |
 |---|---|---|
 | 油麻地戲院 YAU MA TEI THEATRE | 雨篷前緣 | 正門（2017），2017 年 6 月 10 日；正門山牆與招牌（2024），2024 年 2 月 25 日 |
+| 油麻地戲院 YAU MA TEI THEATRE（銅牌標題和中英文簡介全文） | 正門東側牆上銅牌 | 窩打老道（2017 年 12 月），2017 年 12 月 12 日 |
+| 油麻地、戲院 | 正門東側海報 | 正門山牆與招牌（2024），2024 年 2 月 25 日 |
+| 香港八和會館粵劇新秀演出系列、油麻地戲院場地伙伴計劃（中英文） | 正門西側告示 | 二期完工外觀（星島頭條，2026 年 9 月），2026 年 9 月 1 日 |
+| 粵劇新秀、演出系列、暫別油麻地戲院，移師高山新翼 | 新填地街海報 | 新填地街（2024），2024 年 6 月 12 日 |
+| Yau Ma Tei Theatre 油麻地戲院 | 上海街藍色行人指示牌 | 上海街工地（2022），2022 年 7 月 13 日 |
+| 巴士站 BUS STOP | 窩打老道路面 | 二期完工外觀（星島頭條，2026 年 9 月），2026 年 9 月 1 日 |
+| Waterloo Road 窩打老道 6 | 正門台階前和新翼轉角的路名牌 | 二期完工外觀（星島頭條，2026 年 9 月），2026 年 9 月 1 日 |
+| 10、A20、20 | 正門前兩支巴士站牌 | 二期完工外觀（星島頭條，2026 年 9 月），2026 年 9 月 1 日 |
 | 油麻地戲院辦事處 Administration Office of Yau Ma Tei Theatre | 紅磚屋後面銅牌 | 紅磚屋後面與辦事處（2013），2013 年 8 月 5 日 |
 | Shanghai Street 268-342 上海街 346-378A | 紅磚屋矮牆前街名牌 | 上海街工地（2022），2022 年 7 月 13 日 |
 | Hong Kong (W) 香港(西) | 新填地街南段藍色方向牌 | 南端玻璃山牆與路牌（2023），2023 年 4 月 19 日 |
 | am 上午 7、midnight 午夜 12 | 新填地街南端不准停車牌 | 南端玻璃山牆與路牌（2023），2023 年 4 月 19 日 |
 
-戲院正門旁的銅牌讀不清楚，只做底板，沒有寫字。二期新翼沒有招牌照片，也沒有寫字。
+二期新翼的照片上沒有招牌，因此沒有寫字。紅磚屋北山牆的小銅牌讀不清楚，只做底板。
 
 ## 專屬構件與工法
 
 | 構件 | 形態 | 工法 | 公開參考 | 選擇理由 | 重建腳本 | 實作檔（相對 src） | 工廠 | 視角 | 對照及限制 |
 |---|---|---|---|---|---|---|---|---|---|
 | 戲院弧肩山牆 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Theatre_25-02-2024.jpg | 內凹短肩、階梯拱石、橫帶和貫通的半圓拱需要同一件曲面 | studio/tools/ymt-theatre/front_pediment.py | landmarks/ymt-theatre/close/front-pediment.js | ymtFrontPediment | front | 外形由 2012 年和 2024 年正面照片量出，線腳的小倒角屬估計 |
-| 正門面具柱 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Theatre.JPG | 柱身環繞眼睛和捲線的淺浮雕 | studio/tools/ymt-theatre/mask_column.py | landmarks/ymt-theatre/close/mask-column.js | ymtMaskColumn | portal | 兩根；紋樣的疏密和深淺相近，線條走法不是逐條對應 |
-| 屋脊氣樓 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_YTM_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E6%96%B0%E5%A1%AB%E5%9C%B0%E8%A1%97_Reclamation_Street_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E6%88%B2%E9%99%A2_Yaumati_Theatre_night_June_2024_R12S_03.jpg | 鞍座騎在屋脊上，有百葉圓筒和錐帽 | studio/tools/ymt-theatre/ridge_vent.py | landmarks/ymt-theatre/close/ridge-vent.js | ymtRidgeVent | roofs | 八座，位置按 2019 年報告 |
+| 正門面具柱 | surface | material | https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Theatre.JPG | 柱身是很淺的淺浮雕，把照片展開後描出四個面譜，畫成高低圖再轉成法線和積塵，比雕網格省面數而且更貼近照片 | - | landmarks/ymt-theatre/close/mask-column.js | - | portal | 兩根；四個面譜按照片可見的一面描出，背後一面重複同一組 |
+| 屋脊氣樓 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_YTM_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E6%96%B0%E5%A1%AB%E5%9C%B0%E8%A1%97_Reclamation_Street_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E6%88%B2%E9%99%A2_Yaumati_Theatre_night_June_2024_R12S_03.jpg | 短圓鼓、泛水板和尖錐帽都是旋轉體，用圓柱和圓錐便準確 | - | landmarks/ymt-theatre/close/hall.js | - | roofs | 八座，位置按 2019 年報告；高度由照片估計 |
 | 鵝頸壁燈 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E6%96%B0%E5%A1%AB%E5%9C%B0%E8%A1%97_Reclamation_Street_Yau_Ma_Tei_Theatre_night_April_2023_Px3.jpg | 彎管燈臂和喇叭形燈罩是連續曲面 | studio/tools/ymt-theatre/sconce_lamp.py | landmarks/ymt-theatre/close/sconce-lamp.js | ymtSconceLamp | reclamation | 兩邊各九盞；東牆的數目按西牆推定 |
-| 紅磚屋磚拱 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Engineer%27s_Office_of_the_Former_Pumping_Station_(Hong_Kong).jpg | 兩層磚券和拱腹要連成一件 | studio/tools/ymt-theatre/brick_arch.py | landmarks/ymt-theatre/close/brick-arch.js | ymtBrickArch | redbrick | 正面五個，兩端各一個 |
+| 紅磚屋磚拱 | measured | parametric | https://commons.wikimedia.org/wiki/File:Engineer%27s_Office_of_the_Former_Pumping_Station_(Hong_Kong).jpg | 扁弧拱由半徑和跨度決定，拱磚沿弧線逐塊排，尖頂麻石是平面輪廓拉伸 | - | landmarks/ymt-theatre/close/brick-arch.js | - | redbrick | 正面五個，兩端各一個，再用於北面拱門；拱磚數目屬估計 |
 | 鑄鐵排水斗 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Hong_Kong_2013_various_photos_17.JPG | 有線腳、面板和收窄漏斗的鑄件 | studio/tools/ymt-theatre/rain_hopper.py | landmarks/ymt-theatre/close/rain-hopper.js | ymtRainHopper | courtyard | 七個，細紋從簡 |
 | 三座建築的體量與開口 | measured | parametric | https://web.archive.org/web/20210514164955/http://www.aab.gov.hk/form/HIA_Report_YMTT.pdf | 牆厚、門窗洞、屋頂和樓層按實測圖與立法會文件的尺寸組裝 | - | landmarks/ymt-theatre/ymt-theatre.js | - | orbit | 遠近共用同一套尺寸 |
-| 二期新翼的外牆與地下 | measured | parametric | https://www.legco.gov.hk/yr2022/chinese/fc/pwsc/papers/p22-14c.pdf | 規則的板、百葉、玻璃和梯級用尺寸組裝 | - | landmarks/ymt-theatre/close/phase2.js | - | newwing | 東、北兩面按構想圖 |
+| 二期新翼的外牆與地下 | measured | parametric | https://www.legco.gov.hk/yr2022/chinese/fc/pwsc/papers/p22-14c.pdf | 規則的板、百葉、玻璃和梯級用尺寸組裝 | - | landmarks/ymt-theatre/close/phase2.js | - | newwing | 朝上海街和窩打老道兩面按 2026 年 9 月照片，庭院按平面 |
+| 海報 | graphic | vector | https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Theatre_25-02-2024.jpg | 戲服、面譜、翎子、水袖和摺扇用向量畫布，保留照片的配色和版式 | - | landmarks/ymt-theatre/close/posters.js | - | reclamation | 不畫真人和演員姓名 |
 | 招牌、銅牌和路牌 | graphic | vector | https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Theatre_2017.jpg | 字和標誌用向量畫布，近看仍清楚 | - | landmarks/ymt-theatre/close/front.js | - | portal | 只寫照片讀得到的字；路牌在 close/street.js |
 | 灰泥、紅磚、瓦、穿孔板 | surface | material | https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E4%B8%8A%E6%B5%B7%E8%A1%97_Shanghai_Street_red_brick_building_near_Waterloo_Road_March_2020_SS2_02.jpg | 以米為單位計算的分縫、磚縫、雨漬、舊白灰和穿孔圖案 | - | landmarks/ymt-theatre/close/materials.js | - | redbrick | 污漬和色差是概括的，不是逐處對應 |
 | 路面、路線和行人路磚 | surface | material | https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Theatre_2017.jpg | 混凝土分格、瀝青、修補、斑馬線、黃格和雙黃線在同一個路面材質內計算 | - | landmarks/ymt-theatre/close/street.js | - | front | 路線按航拍圖，修補位置屬概括 |
@@ -103,6 +120,8 @@
 | 官方構想圖，由上海街路口望西南 | 左右並排 | 穿孔板遠看成灰色格子 | 減少各板深淺差別，遠看接近純白 |
 | 紅磚屋五張照片（2012 至 2024 年） | 同機位左右並排，抽樣比較平均色 | 磚色過橙，白灰成大片迷彩；北面多了木百葉 | 降低飽和度，白灰改為逐塊磚變化；刪去北面百葉 |
 | 1.7 米眼高繞行二十多個機位 | 固定機位渲染，看拼圖 | 門口地台有閃面；新翼的樓梯口是平面 | 門洞改由地面起；樓梯口改為有進深的房間 |
+| 二期完工外觀（星島頭條，2026 年 9 月），街角、正門、高處俯視和面具柱四個機位 | 同機位左右並排，分四次放大 | 低座開間、印花和天台都與構想圖不同；街角鋪地被路面遮住；面具柱的面譜粗糙 | 低座改為七開間、印花玻璃和露台花槽；修正路面繪製次序；面具柱由照片重新描繪 |
+| 獨立複核第一輪，全部照片 | `npm run match` 的對照圖，另一個子代理逐格看 | 四項嚴重：南端玻璃山牆與牆齊平、紅磚屋的拱過圓、低座印花像二維碼、街角入口沒有石階；另有三十多項中等或輕微 | 逐項重做，只保留窩打老道 8 號巨柱不做，見差異清單 |
 | 正射影像 | `npm run inspect` 的 map-top | 路口邊緣留空，路面盡頭有直邊 | 補足對面行人路，四邊淡出 |
 
 ## 空間抽查
@@ -119,9 +138,9 @@
 ## 現況
 
 - 已核對：戲院正面、新填地街一面、南端、屋頂；紅磚屋四面；二期南、西兩面；四條街的路線和行人路；夜間視角。
-- 屬推定：二期東、北兩面和天台花園；戲院東牆的壁燈數目；戲院大堂和二期大堂的陳設；路面修補位置；樹種。
+- 屬推定：二期庭院、地下門口和大堂；戲院東牆的壁燈數目；戲院大堂的陳設；路面修補位置；樹種。
 - 沒有做：窩打老道 8 號大廈、石龍街南面的樓宇、流動攤檔和車輛。
-- 二期開幕後應以新照片核對上海街和窩打老道兩面，並補上招牌。
+- 二期預計 2027 年首季開幕，圍板拆走後應核對低座地下和庭院，並補上招牌。
 - 沒有在實體手機上測試。
 
 ## 學到甚麼
@@ -130,3 +149,7 @@
 2. 政府報告常附實測平面和剖面。先讀報告，再用照片核對，比只靠照片反推快。
 3. 穿孔板在遠處要變成平均色，各板之間的深淺也要同時收細，否則整面牆會變成棋盤。
 4. 磚牆上的舊白灰要跟着每塊磚變，不要用一片連續的雜訊，否則像迷彩。
+5. 構想圖和完工後的樣子可以差很多。這裏的天台由兩塊草地變成鋪地露台，低座開間也不同；有新聞照片就應以照片為準。
+6. 同一平面上的透明路面和鋪地要明確排好繪製次序，否則後畫的會把先畫的蓋掉。
+7. 複核者要拿到所有照片，並逐張核實日期：同一篇新聞裏也會混入幾年前的舊圖，海報上的年份和背後的樓宇比圖片說明可靠。
+8. 淺浮雕用高低圖轉法線就夠，不必雕成網格；這裏由 400 KB 的網格減到幾 KB 的線稿，反而更像。

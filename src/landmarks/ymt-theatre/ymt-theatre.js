@@ -9,16 +9,16 @@ window.buildYmtTheatre=detail=>{
   for(const g of[body,base,roof,ground])g.position.y=LIFT;
 
   const m={
-    cream:mat(0xddd0ba,.9,0),trim:mat(0xe1d5c0,.88,0),plinth:mat(0x6a6a68,.9,0),louvre:mat(0x1c1f22,.7,.1),
-    black:mat(0x232425,.62,.15),roofing:mat(0x46474a,.95,0),flat:mat(0x8a877e,.95,0),white:mat(0xe3e3df,.55,.05),
-    steel:metal(0xa3a39f,.4),grey:mat(0x84867f,.6,.25),door:mat(0xd3c9b4,.75,.02),greyDoor:mat(0x8b9092,.6,.25),
+    cream:mat(0xdcd8cd,.9,0),trim:mat(0xe0dcd2,.88,0),plinth:mat(0x6a6a68,.9,0),louvre:mat(0x1c1f22,.7,.1),
+    black:mat(0x232425,.62,.15),roofing:mat(0x292a2c,.95,0),flat:mat(0x8a877e,.95,0),white:mat(0xe3e3df,.55,.05),
+    steel:metal(0xa3a39f,.4),grey:mat(0x84867f,.6,.25),door:mat(0xd2ccbf,.75,.02),greyDoor:mat(0x8b9092,.6,.25),
     lobby:mat(0xb79c74,.9,0),lamp:mat(0xffe3b0,.4,0,{emissive:0xffcf88,emissiveIntensity:.35}),
-    pane:mat(0x1d2529,.25,.1),cage:mat(0x8f989c,.35,.12),bronze:metal(0x6d4a2c,.35),
-    brick:mat(0xaa674e,.92,0),brickDark:mat(0x8b5240,.92,0),granite:mat(0xb5aea1,.92,0),tile:mat(0x90564a,.8,.02),tileRoll:mat(0x9a5b4d,.75,.02),
+    pane:mat(0x1d2529,.25,.1),cage:mat(0x848d91,.35,.12),glaze:mat(0x98a3a8,.5,.2),bronze:metal(0x6d4a2c,.35),
+    brick:mat(0x9d6146,.92,0),brickDark:mat(0x814f3a,.92,0),granite:mat(0xa39c8e,.92,0),tile:mat(0x834d44,.8,.02),tileRoll:mat(0x8d5349,.75,.02),
     pipe:metal(0x85867f,.2),wood:mat(0x25292a,.8,0),sash:mat(0xddd9cd,.75,0),dark:mat(0x15181a,.95,0),deck:mat(0x7c4a3b,.9,0),
-    screen:mat(0xe6e8e6,.55,.1),panel:mat(0x7f858a,.5,.3),veil:mat(0x25282b,.6,.15),stone:mat(0x444443,.7,.1),
-    green:mat(0x64763f,.95,0),pv:mat(0x1c2a3d,.3,.2),balustrade:mat(0xa9c0c0,.15,.05,{transparent:true,opacity:.28,depthWrite:false}),
-    grey1:mat(0x8a8985,.95,0),red1:mat(0x8d5546,.95,0),kerb:mat(0x9a968e,.95,0),
+    screen:mat(0xdbe0e5,.5,.15),panel:mat(0x9aa1a7,.5,.3),veil:mat(0x1b1d1f,.6,.15),stone:mat(0x444443,.7,.1),step:mat(0x85847f,.92,0),brass:metal(0x85703c,.5),frame:mat(0x3b3d43,.6,.1),
+    green:mat(0x64763f,.95,0),pv:mat(0x1c2a3d,.3,.2),balustrade:mat(0xa9c0c0,.15,.05,{transparent:true,opacity:.28,depthWrite:false}),canopy:mat(0x8fa69d,.35,.05,{transparent:true,opacity:.5,depthWrite:false}),
+    grey1:mat(0x9fa1a0,.9,0),red1:mat(0x8d5546,.95,0),kerb:mat(0x9a968e,.95,0),
   };
 
   // ---- Boxes given by their limits, and walls with openings.
@@ -72,8 +72,8 @@ window.buildYmtTheatre=detail=>{
   // Steps, landing, ramp walls on both sides.
   const Z1=ZN+1.45;
   B(base,m.plinth,C-9.0,C+9.0,0,FL-.02,ZF,ZN-.02);
-  B(base,m.stone,C-3.35,C+3.35,0,FL,ZN-.6,ZN+.36);
-  for(let i=1;i<5;i++)B(base,m.stone,C-3.35,C+3.35,0,FL-.14*i,ZN+.36+.33*(i-1),ZN+.36+.33*i);
+  B(base,m.step,C-3.35,C+3.35,0,FL,ZN-.6,ZN+.36);
+  for(let i=1;i<5;i++)B(base,m.step,C-3.35,C+3.35,0,FL-.14*i,ZN+.36+.33*(i-1),ZN+.36+.33*i);
   for(const s of[-1,1]){
     B(base,m.plinth,C+s*3.35,C+s*3.55,0,FL+.08,ZN,ZN+1.68);
     B(base,m.plinth,C+s*3.55,C+s*9.02,0,FL+.08,Z1,Z1+.18);
@@ -83,7 +83,7 @@ window.buildYmtTheatre=detail=>{
   // Canopy of white steel and glass.
   const CY=4.62,CZ=ZN+2.05;
   B(base,m.white,C-7,C+7,CY-.10,CY+.10,CZ-.06,CZ+.06);B(base,m.white,C-7,C+7,CY-.02,CY+.16,ZN+.02,ZN+.12);
-  B(base,m.balustrade,C-7.1,C+7.1,CY+.17,CY+.19,ZN+.1,CZ+.16);
+  B(base,m.canopy,C-7.1,C+7.1,CY+.17,CY+.19,ZN+.1,CZ+.16);
 
   // Hall: walls between nine pilasters; doors where the photographs show them on the west.
   // [middle z, width, foot, head, kind]
@@ -114,6 +114,11 @@ window.buildYmtTheatre=detail=>{
     for(let i=2;i+1<y.length;i++)face(body,m.trim,[...y[i],z0],[...y[i+1],z0],[...y[i+1],z1],[...y[i],z1]);
     for(const i of[[1,2],[8,0]])face(body,m.trim,[...y[i[0]],z0],[...y[i[1]],z0],[...y[i[1]],z1],[...y[i[0]],z1]);
   }
+  for(const s of[-1,1])for(const[zf,d]of[[ZF,1],[ZB,-1]]){
+    const at=(u,drop,out)=>[C+s*u,RIDGE-.32-slope*u-drop,zf+d*out];
+    beam(body,m.trim,at(0,-.22,-.16),at(8.82,-.22,-.16),.20,.62);
+    beam(body,m.trim,at(0,.52,.03),at(8.35,.52,.03),.16,.10);
+  }
   for(const s of[-1,1]){
     const xe=C+s*9.0,q=[[C,ry(C),ZF-.42],[C,ry(C),ZB+.42],[xe,ry(xe),ZB+.42],[xe,ry(xe),ZF-.42]];
     face(roof,m.roofing,...(s>0?[q[3],q[2],q[1],q[0]]:q));
@@ -133,19 +138,24 @@ window.buildYmtTheatre=detail=>{
   B(roof,m.flat,XE+.3,XW-.3,5.02,5.06,ZS+.3,ZB);
   P(tS,body,m.trim,-9.06,9.06,4.92,5.10,0,.13);P(tS,body,m.trim,-9.1,9.1,5.10,5.24,0,.20);
   P(tS,body,m.plinth,-9.06,9.06,0,.60,-.05,.05);B(body,m.plinth,XW-.05,XW+.05,0,.60,ZS,-20.75);B(body,m.plinth,XW+.02,XW+.16,0,.60,-19.6,ZB);
-  const GW=5.75,GY=5.30,GE=8.75,GP=11.45,GZ=ZS+.16;D.gable={GW,GY,GE,GP,GZ};
+  const GW=5.75,GY=4.96,GE=8.75,GP=11.45,GZ=ZS-.50;D.gable={GW,GY,GE,GP,GZ};
   B(roof,m.cage,C-GW,C+GW,GY,GE,GZ-.02,GZ+.02);
   face(roof,m.cage,[C-GW,GE,GZ],[C+GW,GE,GZ],[C,GP,GZ]);
+  // Its sides, floor and the sheets over it, back to the gable of the hall.
+  B(roof,m.glaze,C-GW,C+GW,GY-.08,GY,GZ,ZS+.02);
   for(const s of[-1,1]){
-    beam(roof,m.grey,[C,GP,GZ],[C+s*GW,GE,GZ],.16,.2);B(roof,m.grey,C+s*GW-.08,C+s*GW+.08,GY,GE,GZ-.1,GZ+.1);
-    beam(roof,m.grey,[C+s*GW,GE,GZ],[C+s*GW,GE,ZB],.12,.14);
+    B(roof,m.cage,C+s*GW-.02,C+s*GW+.02,GY,GE,GZ,ZB);face(roof,m.cage,[C,GP,GZ],[C+s*GW,GE,GZ],[C+s*GW,GE,ZB],[C,GP,ZB]);face(roof,m.cage,[C,GP,ZB],[C+s*GW,GE,ZB],[C+s*GW,GE,GZ],[C,GP,GZ]);
+    beam(roof,m.glaze,[C,GP,GZ],[C+s*GW,GE,GZ],.14,.2);B(roof,m.glaze,C+s*GW-.07,C+s*GW+.07,GY-.08,GE,GZ-.08,GZ+.08);
+    beam(roof,m.glaze,[C+s*GW,GE,GZ],[C+s*GW,GE,ZB],.12,.14);
     const c=[];for(let i=0;i<=(far?4:12);i++){const a=pi/2*i/(far?4:12);c.push([C+s*(GW+.12+1.35*(1-Math.cos(a))),8.25-1.35*Math.sin(a)]);}
     c.push([C+s*(GW+1.95),6.90]);
-    for(let i=0;i+1<c.length;i++){const[p,q]=[c[i],c[i+1]];for(const z of[ZS,ZS+.36])face(body,m.cream,[p[0],BT-.3,z],[q[0],BT-.3,z],[...q,z],[...p,z]);face(body,m.trim,[...p,ZS],[...q,ZS],[...q,ZS+.36],[...p,ZS+.36]);}
-    const x=C+s*(GW+1.95);face(body,m.trim,[x,BT-.3,ZS],[x,BT-.3,ZS+.36],[x,6.9,ZS+.36],[x,6.9,ZS]);
-    const xi=C+s*(GW+.12);face(body,m.trim,[xi,BT-.3,ZS],[xi,BT-.3,ZS+.36],[xi,8.25,ZS+.36],[xi,8.25,ZS]);
+    for(let i=0;i+1<c.length;i++){const[p,q]=[c[i],c[i+1]];for(const z of[ZS,ZS+.95])face(body,m.cream,[p[0],BT-.3,z],[q[0],BT-.3,z],[...q,z],[...p,z]);face(body,m.trim,[...p,ZS],[...q,ZS],[...q,ZS+.95],[...p,ZS+.95]);}
+    const x=C+s*(GW+1.95);face(body,m.trim,[x,BT-.3,ZS],[x,BT-.3,ZS+.95],[x,6.9,ZS+.95],[x,6.9,ZS]);
+    // The square block at the street corner stands higher than the wall beside it.
+    if(s>0)B(body,m.cream,XW-1.75,XW+.02,BT-.4,6.62,-19.55,-18.0);
+    const xi=C+s*(GW+.12);face(body,m.trim,[xi,BT-.3,ZS],[xi,BT-.3,ZS+.95],[xi,8.25,ZS+.95],[xi,8.25,ZS]);
   }
-  beam(roof,m.grey,[C,GP,GZ],[C,GP-.05,ZB],.12,.14);
+  beam(roof,m.glaze,[C,GP,GZ],[C,GP-.05,ZB],.12,.14);
 
   // ======== 2. Phase 2, between the theatre and Shanghai Street ========
   // Plan from the ground and first-floor plans, levels from section A-A of PWSC(2022-23)14.
@@ -161,9 +171,10 @@ window.buildYmtTheatre=detail=>{
   A.stairs=[[-4.3,0],[1.4,3.1]];
   B(body,m.stone,A.x0+(far?.5:2.4),A.x1-.1,0,A.g,A.z0+1.0,A.z1-.05);
   // Low block: glass behind a dark lace of metal, garden on the roof.
-  B(body,m.veil,A.x0,A.lx1,3.55,A.lt,A.c1,A.lz1);
-  B(roof,m.green,A.x0+.5,A.lx1-.5,A.lt-.16,A.lt-.06,A.c1+3.2,A.lz1-.4);
-  B(roof,m.stone,A.x0+2.4,A.lx1-2.2,A.lt-.2,A.lt+2.5,A.c1+.6,A.c1+3.2);
+  B(body,m.veil,A.x0,A.lx1,3.42,A.lt,A.c1,A.lz1);
+  B(roof,m.stone,A.x0+.2,A.lx1-.2,A.lt-.1,A.lt+.02,A.c1+.2,A.lz1-.2);
+  B(roof,m.cream,A.x0+2.4,A.lx1-2.2,A.lt-.1,A.lt+1.25,A.c1+.6,A.c1+3.2);
+  B(body,m.white,A.lx1-.02,A.lx1+.05,3.75,A.lt+.08,A.c1,17.2);
   // Bridges over the courtyard, links to the theatre.
   B(body,m.veil,A.lx1-1.55,A.lx1,3.55,A.lt,A.z1,A.c1);B(body,m.veil,A.x0,A.x0+1.5,3.55,A.lt,A.z1,A.c1);
   B(body,m.stone,A.x1-.2,XE+.3,0,3.75,-8.55,-4.05);
@@ -177,10 +188,10 @@ window.buildYmtTheatre=detail=>{
   Object.assign(D.frames,{rW,rE,rN,rS});
   // Openings [middle, sill, width, height, kind]; u runs left to right as seen from outside.
   R.open={
-    W:[[2.30,1.55,.72,1.25,"barred"]],
-    N:[[-2.70,4.42,.98,1.60,"sash"],[.20,4.42,.98,1.60,"sash"],[-.85,1.02,1.0,1.50,"shut"],[1.55,.02,1.02,2.32,"door"],[-3.20,.02,1.25,2.25,"door"]],
+    W:[[.22,1.55,.72,1.25,"barred"]],
+    N:[[-2.70,4.42,.98,1.60,"sash"],[.20,4.42,.98,1.60,"sash"],[-.85,1.02,1.0,1.50,"shut"],[1.75,.02,1.02,2.32,"door"],[-3.20,.02,1.46,2.34,"arch"],[3.72,.02,.86,2.32,"gate"]],
     S:[[1.30,4.42,.98,1.60,"sash"],[-3.05,1.15,1.05,1.62,"barred"],[.20,1.15,.90,1.50,"barred"],[3.35,1.15,.85,1.45,"barred"]],
-    E:[[-4.70,4.42,.98,1.60,"sash"],[-.16,4.42,.98,1.60,"sash"],[3.35,4.42,.98,1.60,"sash"],[-2.12,.02,.92,2.45,"door"],[-1.12,.02,1.0,2.40,"gate"],[-.10,.02,.96,2.45,"door"],[2.02,.02,1.0,2.45,"door"]],
+    E:[[-4.70,4.42,.98,1.60,"sash"],[-.16,4.42,.98,1.60,"sash"],[3.35,4.42,.98,1.60,"sash"],[-2.12,.02,.92,2.45,"door"],[-.10,.02,.96,2.45,"door"],[2.02,.02,1.0,2.45,"door"]],
   };
   const cutOf=(list,shift=0)=>list.map(([u,y,w,h])=>[u-w/2+shift,u+w/2+shift,y,y+h]),WALL=.42;
   pierced(body,m.brick,rW,-rL/2,rL/2,0,R.g,WALL,cutOf(R.open.W));
@@ -208,28 +219,29 @@ window.buildYmtTheatre=detail=>{
   // Verandah: six piers, granite springers, string course and rail.
   B(body,m.granite,RW-.05,RW+.11,R.g-.09,R.g+.08,R.S-.05,R.N+.05);
   for(const[z,s]of[[R.N,1],[R.S,-1]])B(body,m.granite,RW-R.v-.35,RW+.11,R.g-.09,R.g+.08,z-(s>0?.05:.11),z+(s>0?.11:.05));
-  R.PIER.forEach((z,i)=>{const w=i%5?.57:.66;box(body,m.brick,RW-.23,(R.g+5.82)/2,z,.46,5.82-R.g,w);box(body,m.granite,RW-.22,5.86,z,.52,.18,w+.05);});
-  for(const z of[R.N-.23,R.S+.23]){box(body,m.brick,RW-R.v-.08,(R.g+5.82)/2,z,.52,5.82-R.g,.46);box(body,m.granite,RW-R.v-.08,5.86,z,.56,.18,.52);}
+  // Narrow piers under wide flat arches; the end ones run out to the corner.
+  R.PIER.forEach((z,i)=>{const w=i%5?.50:.572,c=i%5?z:z+(i?-.064:.034);box(body,m.brick,RW-.23,(R.g+5.90)/2,c,.46,5.90-R.g,w);if(far)box(body,m.granite,RW-.225,5.90,z,.48,.30,.50);});
+  for(const z of[R.N-.23,R.S+.23]){box(body,m.brick,RW-R.v-.08,(R.g+5.90)/2,z,.52,5.90-R.g,.46);if(far)box(body,m.granite,RW-R.v-.08,5.90,z,.54,.22,.50);}
   B(body,m.brick,RW-.46,RW,6.59,6.87,R.S,R.N);for(const z of[R.N-.23,R.S+.23])box(body,m.brick,RW-R.v/2,6.73,z,R.v,.28,.46);
   if(far){B(body,m.brick,RW-.46,RW-.01,6.2,6.6,R.S,R.N);for(const z of[R.N-.23,R.S+.23])box(body,m.brick,RW-R.v/2,6.4,z,R.v,.4,.46);}
   for(const z of[R.N-.23,R.S+.23])box(body,m.brick,RW-R.v/2-.3,6.99,z,R.v+.6,.34,.44);
   // Brick corbels under the eaves on both long sides.
   for(const s of[-1,1])for(const[y,h,out]of[[6.84,.15,.05],[6.99,.15,.11],[7.12,.12,.17]])B(body,y===6.99?m.brickDark:m.brick,R.C+s*(R.H-.4),R.C+s*(R.H+out),y-h/2,y+h/2,R.S+.02,R.N-.02);
-  for(let i=0;i<5;i++)box(body,m.granite,RW-.22,4.66,(R.PIER[i]+R.PIER[i+1])/2,.34,.11,1.80);
+  for(let i=0;i<5;i++)box(body,m.granite,RW-.22,4.66,(R.PIER[i]+R.PIER[i+1])/2,.34,.11,1.85);
   for(const z of[R.N-.22,R.S+.22])box(body,m.granite,RW-1.17,4.66,z,1.44,.11,.34);
   // Tiled roof and the chimney north of the middle.
   const rs=(R.r-R.e+.04)/(R.H+.30),rq=x=>R.r+.02-rs*Math.abs(x-R.C);R.y=rq;
   for(const s of[-1,1]){const x=R.C+s*(R.H+.34);const q=[[R.C,rq(R.C)+.08,R.N-.42],[R.C,rq(R.C)+.08,R.S+.42],[x,rq(x)+.08,R.S+.42],[x,rq(x)+.08,R.N-.42]];
     face(roof,m.tile,...(s>0?[q[3],q[2],q[1],q[0]]:q));face(roof,m.wood,...q.map(p=>[p[0],p[1]-.1,p[2]]));}
-  box(roof,m.tileRoll,R.C,R.r+.20,rZ,.30,.20,rL-.84);
+  box(roof,m.tileRoll,R.C,R.r+.10,rZ,.26,.12,rL-.84);
   const cz=-16.0;
   box(roof,m.brick,R.C,10.02,cz,.62,1.15,1.18);box(roof,m.brickDark,R.C,10.56,cz,.72,.14,1.28);
-  for(const d of[-.48,0,.48])box(roof,m.brick,R.C,10.80,cz+d,.58,.34,.22);box(roof,m.dark,R.C,10.80,cz,.30,.34,1.0);box(roof,m.granite,R.C,11.04,cz,.78,.15,1.36);
+  for(const d of[-.50,0,.50])box(roof,m.granite,R.C,10.80,cz+d,.54,.34,.15);box(roof,m.dark,R.C,10.80,cz,.30,.34,1.0);box(roof,m.granite,R.C,11.04,cz,.78,.15,1.36);
   // Yard wall north of the house with two granite-capped piers.
   const yx=-18.18;
   B(body,m.brick,yx-.17,yx+.17,0,1.86,-10.6,-9.35);B(body,m.granite,yx-.25,yx+.25,1.98,2.12,-10.6,-9.35);B(body,m.brick,yx-.22,yx+.22,1.86,1.98,-10.6,-9.35);
-  for(const z of[-9.12,-7.32]){box(body,m.brick,yx,1.18,z,.54,2.36,.54);box(body,m.granite,yx,.2,z,.58,.4,.58);box(body,m.granite,yx,2.44,z,.70,.17,.70);box(body,m.granite,yx,2.57,z,.54,.1,.54);}
-  B(body,m.brick,yx-.17,yx+.17,0,1.86,-7.06,-3.3);B(body,m.brick,yx-.22,yx+.22,1.86,1.98,-7.06,-3.25);B(body,m.granite,yx-.25,yx+.25,1.98,2.12,-7.06,-3.2);
+  for(const z of[-9.12,-5.85]){box(body,m.brick,yx,1.18,z,.54,2.36,.54);box(body,m.granite,yx,.2,z,.58,.4,.58);box(body,m.granite,yx,2.44,z,.70,.17,.70);box(body,m.granite,yx,2.57,z,.54,.1,.54);}
+  B(body,m.brick,yx-.17,yx+.17,0,1.86,-5.59,-1.75);B(body,m.brick,yx-.22,yx+.22,1.86,1.98,-5.59,-1.70);B(body,m.granite,yx-.25,yx+.25,1.98,2.12,-5.59,-1.65);
 
   // ======== 4. Ground ========
   // Kerb lines from the orthophoto and the survey plan of the Heritage Impact Assessment.
@@ -247,7 +259,7 @@ window.buildYmtTheatre=detail=>{
   const root=done({
     orbit:{target:[3,13.5,2],theta:.62,phi:1.16,span:84,frameWidth:78,mobile:{theta:.62,phi:1.12,span:100,frameWidth:76}},
     front:{target:[C-.5,5.0,ZN],theta:.40,phi:1.50,distance:22,fieldOfView:52,mobile:{theta:.4,phi:1.49,distance:28,fieldOfView:56}},
-    portal:{target:[C,2.9,ZN],theta:.16,phi:1.53,distance:9.5,fieldOfView:50,mobile:{distance:13,fieldOfView:54}},
+    portal:{target:[C,2.75,ZN],theta:.18,phi:1.60,distance:4.3,fieldOfView:66,mobile:{distance:4.3,fieldOfView:76}},
     reclamation:{target:[XW,4.2,-1],theta:1.02,phi:1.50,distance:30,fieldOfView:50,mobile:{distance:36,fieldOfView:54}},
     rear:{target:[C+1,5.4,ZS],theta:2.55,phi:1.50,distance:21,fieldOfView:52,mobile:{distance:27,fieldOfView:56}},
     newwing:{target:[4.5,18,2],theta:-.62,phi:1.50,distance:60,fieldOfView:50,mobile:{distance:62,fieldOfView:54}},

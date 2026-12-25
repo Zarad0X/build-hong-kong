@@ -167,4 +167,5 @@ class Builder:
             factory,
             out_path,
             f"Blue House Cluster. Generated from studio/tools/blue-house/{script_name}",
+            stable=True,
         )

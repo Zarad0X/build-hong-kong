@@ -232,7 +232,10 @@
     const isScenery=name=>landscape.has(name);
     // Eye positions of the distant models, whose glass reflects the sky like the close ones.
     const glazed=[];
-    const lods=[],cache=window.createExteriorCache(release);
+    // How many landmarks may show their close exterior at once. Several towers fill the screen in a
+    // dense district; a phone has neither the memory nor the pixels for more than two.
+    const handheld=smallScreen()||matchMedia("(pointer: coarse)").matches;
+    const lods=[],cache=window.createExteriorCache(release,handheld?2:4);
     // Parts of the distant models that would cover well under a pixel are not drawn.
     // They are switched by layer, leaving each generator's own visibility flags alone.
     // A part returns before it reaches the size at which it was dropped.
@@ -720,7 +723,8 @@
         minZoom:10.6,maxZoom:20.5,maxPitch:67,antialias:true,
         // Phones report a ratio of 3; drawing nine pixels per point costs more than it shows.
         pixelRatio:Math.min(window.devicePixelRatio||1,2),
-        maxBounds:[[113.79,22.16],[114.33,22.43]],
+        // Covers Hong Kong including northern New Territories and Sai Kung (matches tools/registry.mjs bounds).
+        maxBounds:[[113.79,22.14],[114.45,22.58]],
         attributionControl:false,
         locale:{
           "NavigationControl.ZoomIn":"放大","NavigationControl.ZoomOut":"縮小",

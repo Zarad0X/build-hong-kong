@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {aspects,blankMatch,checkMatch,dateKey,edgeMap,edgeScore,modelEdges,noteSection,openRound,outdated,photosFor,readDiffs,recurring,search,stale,upgradeMatch,verdicts,withSection} from "./match-core.mjs";
+import {aspects,blankMatch,checkMatch,citedFiles,dateKey,edgeMap,edgeScore,likely,modelEdges,noteSection,openRound,openSigns,outdated,photosFor,readDiffs,recurring,search,stale,takenOn,unjudged,upgradeMatch,verdicts,withSection,wording} from "./match-core.mjs";
 
 // A synthetic photograph: a light box with a darker inner panel on a dark ground, plus a
 // distracting post and some grain, as any photograph has. The "model" is the same box rendered as depth: the panel stands a metre
@@ -63,6 +63,8 @@ test("dates from Commons become sortable keys, and old photographs are flagged",
   assert.equal(dateKey("2025-11-15 10:02"),"2025-11-15");
   assert.equal(dateKey("Taken on 3 July 2007"),"2007");
   assert.equal(dateKey("unknown"),"");
+  assert.equal(dateKey(takenOn("Taken on 1 March 2015")),"2015");
+  assert.equal(takenOn("2022-12-17 17:14:02"),"2022-12-17");
   assert(stale("2007-10-06","2025-11")&&!stale("2024-01-01","2025-11")&&!stale("","2025"));
   const m=blankMatch("place",index);
   assert.equal(m.state,"2025-11");assert.equal(m.round,1);assert.equal(m.photos["02.jpg"].relevant,null);
@@ -91,6 +93,8 @@ test("match.json validation names each problem",()=>{
   bad(m=>{m.photos["01.jpg"].relevant="yes";},/relevant: true, false or null/);
   bad(m=>{m.photos["01.jpg"].hint={bearing:40};},/bearing and distance go together/);
   bad(m=>{m.photos["01.jpg"].hint={angle:40};},/hint/);
+  bad(m=>{m.photos["01.jpg"].hint={at:[1,2,3]};},/at and to go together/);
+  bad(m=>{m.photos["01.jpg"].hint={at:[1,2,3],to:[1,2]};},/at and to go together/);
   bad(m=>{m.findings[0].aspect="colour";},/aspect/);
   bad(m=>{m.findings[0].photo="02.jpg";m.photos["02.jpg"].relevant=false;},/marked not relevant/);
   bad(m=>{m.findings[0].real="綠";},/real/);
@@ -105,6 +109,8 @@ test("match.json validation names each problem",()=>{
   bad(m=>{delete m.reviews[1].verdicts.metal.photo;},/verdicts\.metal\.photo/);
   bad(m=>{m.reviews[1].verdicts.near={verdict:"na",why:"看不到"};},/every place is seen this way/);
   const hinted=structuredClone(ok);hinted.photos["03.jpg"].hint={view:"courtyard"};hinted.photos["01.jpg"].hint={bearing:40,distance:20,eye:1.6};
+  assert.deepEqual(checkMatch(hinted,files),[]);
+  hinted.photos["01.jpg"].hint={at:[10,1.6,-20],to:[0,8,0],fov:60,roll:1};
   assert.deepEqual(checkMatch(hinted,files),[]);
 });
 
@@ -248,4 +254,46 @@ test("the photo-match exemption list only shrinks and holds no revised model",as
     assert.equal(matchBaseline[id],await version(place),`${id} has changed since; remove it from tools/match-baseline.json and add a 差異清單 to its note.`);
   }
   assert(needsMatch("new-place","any")&&needsMatch(ids[0],"revised")&&!needsMatch(ids[0],matchBaseline[ids[0]]));
+});
+
+test("street photographs that name only the street are compared too, newest first",()=>{
+  const street=(n,taken,distance=60)=>({file:`s${n}.jpg`,taken,found:"near",named:false,placed:true,distance});
+  const photos=[{file:"a.jpg",named:true,taken:"2015"},{file:"b.jpg",found:"category",taken:"2018"},
+    street(1,"2024-11-17"),street(2,"2024-11-17",400),{...street(3,"2024"),placed:false},
+    ...Array.from({length:25},(_,i)=>street(10+i,"2010-01-01"))];
+  const files=likely(photos,120).map(p=>p.file);
+  assert.deepEqual(files.slice(0,3),["a.jpg","b.jpg","s1.jpg"]);
+  assert(!files.includes("s2.jpg")&&!files.includes("s3.jpg"));
+  assert.equal(files.length,22,"two about the place and at most twenty beside it");
+  assert.deepEqual(unjudged({photos:{"a.jpg":{relevant:true},"b.jpg":{relevant:false},"c.jpg":{relevant:null},"d.jpg":{}}}),["c.jpg","d.jpg"]);
+});
+
+test("the wording on a model is put together from what is drawn on its textures",()=>{
+  assert.deepEqual(wording([[0,"四 季 冰 室"],[1,"東"],[1,"匯"],[1,"坊"],[2,"油"],[3,"14"],[3,"EXIT"],[4,"四季冰室"],[4,"%"],[5,"凱運裝修 · 14"]]),
+    ["四季冰室","東匯坊","EXIT","凱運裝修 · 14"]);
+  const m={signs:{"四季冰室":{seen:true,photo:"01.jpg"},"舊招牌":{seen:false,why:"照片是另一間"}}};
+  openSigns(m,["四季冰室","新招牌"]);
+  assert.deepEqual(m.signs,{"四季冰室":{seen:true,photo:"01.jpg"},"新招牌":{seen:null}});
+});
+
+test("wording that no photograph or source shows stops delivery",()=>{
+  const m=signs=>record([finding({severity:"minor"})],1,{signs});
+  assert.equal(read(m({"雷生春":{seen:true,photo:"01.jpg"},"1931":{seen:false,source:"https://example.org/history"}})).rounds,1);
+  assert.throws(()=>read(m({"百年粥店":{seen:false,why:"2024 年照片是另一間店"}})),/百年粥店.*no photograph/);
+  assert.throws(()=>read(m({"百年粥店":{seen:null}})),/百年粥店/);
+  assert(checkMatch(m({"百年粥店":{seen:true}}),files).some(p=>/signs.*photo/.test(p)));
+  assert(checkMatch(m({"百年粥店":{seen:false}}),files).some(p=>/signs.*why/.test(p)));
+  assert.deepEqual(checkMatch(m({"百年粥店":{seen:null}}),files),[]);
+});
+
+test("photographs cited in the notes are found by their Commons name", () => {
+  const text=`| 正門 | https://commons.wikimedia.org/wiki/File:Langham_Place_Enterance_201907.jpg | 2019 |
+[塔](https://commons.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_01.jpg)、[again](https://commons.m.wikimedia.org/wiki/File:HK_-_Man_Mo_Temple_(2026)_-_IMG_01.jpg?uselang=zh)
+"https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E8%A1%97_555.jpg", https://commons.wikimedia.org/wiki/Category:Langham_Place`;
+  assert.deepEqual(citedFiles(text),["Langham Place Enterance 201907.jpg","HK - Man Mo Temple (2026) - IMG 01.jpg","上海街 555.jpg"]);
+});
+
+test("a cited photograph is compared even when it neither names the place nor was taken beside it", () => {
+  const photos=[{file:"01.jpg",found:"near",distance:900,placed:true,taken:"2025-01-01"},{file:"02.jpg",found:"cited",distance:900,placed:true,taken:"2006-05"}];
+  assert.deepEqual(likely(photos,60).map(p=>p.file),["02.jpg"]);
 });

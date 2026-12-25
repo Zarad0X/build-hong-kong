@@ -30,13 +30,14 @@
     "test": "node --test \"tools/*.test.mjs\"",
     "budget": "node tools/budget.mjs",
     "index": "node tools/research-index.mjs",
+    "fonts": "node tools/fonts.mjs",
     "scope": "node tools/scope.mjs",
     "links": "node tools/links.mjs",
     "terrain": "node tools/terrain.mjs",
     "detail": "node tools/detail.mjs",
     "ready": "node tools/ready.mjs",
     "build": "node tools/build-site.mjs",
-    "pages:sync": "node tools/research-index.mjs --check && npm run build && node tools/pages.mjs sync",
+    "pages:sync": "node tools/research-index.mjs --check && node tools/fonts.mjs --check && npm run build && node tools/pages.mjs sync",
     "pages:check": "npm run build && node tools/pages.mjs check"
   },
   "devDependencies": {

@@ -166,18 +166,18 @@ window.buildChiLinCloseDetails = function buildChiLinCloseDetails(k) {
     box(arch, m.timberDark, x, y - 0.30 * scale, z, 0.44 * scale, 0.06 * scale, 0.44 * scale);
   }
 
-  // Painted high-res Tang studded door panel with circular dark-bronze studs (門釘) & beast-mask knocker (獸面鋪首, 31.jpg, 52.jpg, 20.jpg!)
+  // Painted high-res Tang studded door panel in rich reddish dark chestnut with circular dark-bronze studs (門釘) & beast-mask knocker (獸面鋪首, 44.jpg, 42.jpg, 31.jpg, 52.jpg!)
   const doorTex = hk.canvas(256, 512, (c, w, h) => {
-    c.fillStyle = "#2b1f19"; c.fillRect(0, 0, w, h);
+    c.fillStyle = "#583325"; c.fillRect(0, 0, w, h);
     const rn = hk.rng(3198);
     for (let i = 0; i < 600; i++) {
-      c.fillStyle = i % 2 ? "rgba(20,14,11,0.22)" : "rgba(74,55,44,0.16)";
+      c.fillStyle = i % 2 ? "rgba(42,22,15,0.24)" : "rgba(118,68,48,0.18)";
       c.fillRect(rn() * w, rn() * h, 2, 24 + rn() * 80);
     }
     // Vertical plank seams & stiles
-    c.fillStyle = "#1a120e";
+    c.fillStyle = "#331c14";
     for (const px of [12, 84, 172, 244]) c.fillRect(px, 0, 3, h);
-    c.strokeStyle = "#3c2c23"; c.lineWidth = 8; c.strokeRect(8, 8, w - 16, h - 16);
+    c.strokeStyle = "#6c3f2d"; c.lineWidth = 8; c.strokeRect(8, 8, w - 16, h - 16);
     // Dark bronze horizontal reinforcement straps at top & bottom (52.jpg)
     c.fillStyle = "#26211d";
     c.fillRect(10, 14, w - 20, 22);

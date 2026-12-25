@@ -74,24 +74,24 @@ window.buildChiLin=function buildChiLin(detail){
     p.add(o);return o;
   }
 
-  // Round 2 photo-calibrated materials (64.jpg, 65.jpg, 12.jpg, 20.jpg, 49.jpg, 61.jpg):
-  // Deep espresso / dark walnut cypress timber, charcoal-black Tang roof tiles, silver-grey Hong Kong granite!
+  // Zarad0X-calibrated materials (44.jpg 2016-03, 42.jpg 2013-08, 64.jpg & 65.jpg 2026-08):
+  // Rich reddish dark brown Tang cypress timber, charcoal-black barrel roof tiles, weathered grey-beige granite!
   const mat=(color,roughness=.84,extra={})=>new T.MeshStandardMaterial({color,roughness,...extra});
   const m={
-    timber:mat("#33251e",.80),
-    timberDark:mat("#211814",.86),
-    timberWarm:mat("#433127",.76),
-    plaster:mat("#ded9cc",.92),
-    granite:mat("#aeafab",.88),
-    graniteLight:mat("#bdbeb9",.86),
-    graniteDark:mat("#848682",.90),
-    paving:mat("#9d9e99",.88),
-    axisStrip:mat("#bcBDB7",.82),
-    steps:mat("#a6a7a2",.86),
-    balustrade:mat("#969792",.88),
+    timber:mat("#563426",.75),
+    timberDark:mat("#3b231a",.82),
+    timberWarm:mat("#663e2d",.72),
+    plaster:mat("#dbd5c7",.92),
+    granite:mat("#958d7f",.90),
+    graniteLight:mat("#a39b8c",.88),
+    graniteDark:mat("#716a5e",.92),
+    paving:mat("#90887a",.90),
+    axisStrip:mat("#a8a193",.84),
+    steps:mat("#989082",.88),
+    balustrade:mat("#8b8375",.90),
     darkSlate:mat("#232527",.58,{metalness:.06}),
     sanctuaryFloor:mat("#151414",.74,{metalness:.04}),
-    whiteStone:mat("#d9d9d2",.78),
+    whiteStone:mat("#cac3b5",.80),
     terracotta:mat("#7f523a",.88),
     tile:mat("#25292f",.68),
     tileRidge:mat("#1c1f24",.66),
@@ -106,11 +106,13 @@ window.buildChiLin=function buildChiLin(detail){
     glass:mat("#1e2b31",.14,{metalness:.18,transparent:true,opacity:.56,depthWrite:false}),
     // Opaque sky-reflecting dark architectural glass for white-walled annex window bands (43.jpg, 40.jpg, 41.jpg!)
     annexGlass:mat("#1b2a34",.12,{metalness:.26}),
-    // Warm indirect-lit dark cypress soffit for cloister vaulted rafter ceilings (50.jpg — never pitch black!)
-    cloisterSoffit:mat("#4c3528",.84,{emissive:"#2c1d14",emissiveIntensity:.36}),
+    // Warm indirect-lit reddish-brown cypress soffit for cloister vaulted rafter ceilings (50.jpg, 44.jpg!)
+    cloisterSoffit:mat("#583526",.80,{emissive:"#321c13",emissiveIntensity:.36}),
     water:mat("#15251c",.14,{metalness:.22}),
     waterBed:mat("#121f18",.96),
     moss:mat("#25361c",.96),
+    hillSlope:mat("#24351c",.96),
+    pineCore:mat("#1e3d19",.94),
     soil:mat("#42392d",.96),
     rock:mat("#5c554c",.92),
     rockPurple:mat("#201c1d",.42),
@@ -649,10 +651,10 @@ window.buildChiLin=function buildChiLin(detail){
   function farPine(x,y,z,h=3.6,spread=2.2,withPink=false){
     if(!far)return;
     beam(planting,m.bark,v(x,y,z),v(x+.18,y+h*.72,z-.12),.22,.22,cyl);
-    for(let i=0;i<2;i++){
-      const ang=i*2.1+(x+z)*.3,rad=i===0?0:spread*.44;
-      const py=y+h*(.56+i*.22),rx=spread*(.48-i*.06),ry=.32+i*.06;
-      const gm=withPink&&i===1?m.bougainvillea:greens[(Math.abs(Math.round(x*3+z))+i)%greens.length];
+    for(let i=0;i<3;i++){
+      const ang=i*2.1+(x+z)*.3,rad=i===0?0:spread*(.36+.12*i);
+      const py=y+h*(.50+i*.19),rx=spread*(.58-.06*i),ry=.34+.06*i;
+      const gm=withPink&&i>=1?m.bougainvillea:greens[(Math.abs(Math.round(x*3+z))+i)%greens.length];
       inst(planting,gm,tuftGeo,x+Math.cos(ang)*rad,py,z+Math.sin(ang)*rad,rx,ry,rx*.88,ang);
     }
   }
@@ -675,8 +677,38 @@ window.buildChiLin=function buildChiLin(detail){
   // =========================================================================
   const Y_FORE=5.34, Y_L1=6.40, Y_L2=8.80, Y_L3=10.60, Y_L4=11.20;
 
-  // Ground apron base under podium (in close tier, close/street.js dresses this with HK_PROPS.roadside bricks & asphalt!)
-  box(ground,m.graniteDark,0,-.15,-1.2,94,.30,162.2);
+  // Smoothly feathered ground apron (NO hard-cut slab board or exposed side walls on the map!):
+  // Far tier: zero-thickness RGBA vertex-alpha-faded perimeter skirt dissolving into the dark basemap.
+  // Close tier: close/street.js dresses all perimeter roads, footpaths & north/west hillside slopes with edge-feathered shaders.
+  if(far){
+    const gw=96,gd=168,nx=24,nz=36;
+    const fg=new T.PlaneGeometry(gw,gd,nx,nz).rotateX(-PI*.5);
+    const pos=fg.attributes.position,cols=new Float32Array(pos.count*4);
+    const clamp01=x=>Math.max(0,Math.min(1,x));
+    const sm=(a,b,x)=>{const t=clamp01((x-a)/(b-a));return t*t*(3-2*t);};
+    for(let i=0;i<pos.count;i++){
+      const px=pos.getX(i),pz=pos.getZ(i)-4.2;
+      pos.setZ(i,pz);
+      // Organic wobble on west/north wooded hillside edges + rounded outer corner fade so ZERO rectangular slab shows on map.png!
+      const wob=1.8*Math.sin(pz*.11+px*.08)+1.1*Math.cos(pz*.25-px*.15);
+      const dx=Math.max(0,Math.max(-37.8-px,px-38.4));
+      const dz=Math.max(0,Math.max(-79.2-pz,pz-74.8));
+      const dOut=Math.hypot(dx,dz);
+      const maxFade=(pz<-78.5||px<-37.8)?7.5+wob:4.6;
+      const alpha=1-sm(0.4,maxFade,dOut);
+      // Drop gently downward across outer edge so skirt sits flush into dark basemap with zero vertical lip
+      pos.setY(i,alpha>.08?.03*alpha:-.03);
+      // Wooded dark-olive Axe Hill slope on north/west harmonizing with Nan Lian Garden, dark asphalt slate on east/south
+      const isHill=pz<-78.5||px<-37.6;
+      const r=isHill?.036:.028,gCol=isHill?.068:.034,bCol=isHill?.024:.040;
+      cols[i*4]=r;cols[i*4+1]=gCol;cols[i*4+2]=bCol;cols[i*4+3]=alpha*.86;
+    }
+    fg.setAttribute("color",new T.BufferAttribute(cols,4));
+    fg.computeVertexNormals();
+    const farGroundMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.96,metalness:0,transparent:true,depthWrite:false});
+    const fm=mesh(ground,farGroundMat,fg,false);
+    fm.renderOrder=-2;
+  }
 
   // Front forecourt deck meeting Ping Qiao at Z = 79.95, Y = 5.34 m
   box(arch,m.granite,0,Y_FORE*.5,73.7,26.0,Y_FORE,12.5);
@@ -711,7 +743,7 @@ window.buildChiLin=function buildChiLin(detail){
   closeQueue.plaques.push({x:-12.7,y:Y_FORE+1.18,z:79.96,yaw:0,w:.88,h:1.48,text:"蓮園",vertical:false,reverse:false,bg:"#9c8365",ink:"#221b14",kind:"woodBoard"});
   // Photo-verified "平橋" carved granite stele grounded on right forecourt granite planter (64.jpg)
   box(arch,m.graniteDark,3.82,Y_FORE+.78,78.65,.54,.16,.38);
-  closeQueue.plaques.push({x:3.82,y:Y_FORE+1.26,z:78.65,yaw:0,w:.42,h:.88,text:"平橋",vertical:true,reverse:false,bg:"#a2a098",ink:"#262522",kind:"stoneStele"});
+  closeQueue.plaques.push({x:3.82,y:Y_FORE+1.26,z:78.65,yaw:0,w:.42,h:.88,text:"平橋",vertical:true,reverse:false,bg:"#948c7e",ink:"#26231e",kind:"stoneStele"});
 
   // Central 7-step granite stair climbing from Forecourt (Y=5.34) to Shan Men threshold (Y=6.40)
   stairs(arch,0,64.8,67.7,Y_L1,Y_FORE,5.8,7,m.timberWarm);
@@ -1104,7 +1136,7 @@ window.buildChiLin=function buildChiLin(detail){
   // Close-only details, HK_PROPS.street / garden / roadside & all 6 Blender sculpted assets (identical in mapExterior & viewer!)
   if(!far&&typeof window.buildChiLinCloseDetails==="function"){
     window.buildChiLinCloseDetails({
-      T,root,arch,ground,planting,lights,hk,m,greens,v,UP,PI,TAU,mix,rand,
+      T,detail,root,arch,ground,planting,lights,hk,m,greens,v,UP,PI,TAU,mix,rand,
       box,col,beam,quad,mesh,inst,cube,cyl,smallCyl,tileCyl,tuftGeo,localFrame,closeQueue,
       Y_FORE,Y_L1,Y_L2,Y_L3,Y_L4,
     });

@@ -79,56 +79,69 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
   }
 
   function roofTileTex(palette, baseHex, highlight) {
-    return makeTex(256, 256, (c, w, h) => {
+    return makeTex(512, 256, (c, w, h) => {
       c.fillStyle = baseHex;
       c.fillRect(0, 0, w, h);
-      for (let x = 0; x < w; x += 16) {
-        c.fillStyle = palette[Math.floor(rand() * palette.length)];
-        c.fillRect(x + 1, 0, 13.5, h);
-        c.fillStyle = highlight;
-        c.fillRect(x + 3.2, 0, 2.4, h);
-        c.fillStyle = "rgba(10,24,18,0.42)";
-        c.fillRect(x + 13.0, 0, 2.8, h);
-        for (let y = 0; y < h; y += 22) {
-          c.fillStyle = "rgba(8,22,16,0.34)";
-          c.fillRect(x + 1, y + ((x >> 4) % 2) * 3, 14, 1.8);
+      const colW = 24;
+      for (let x = 0; x < w; x += colW) {
+        const colTone = palette[Math.floor(rand() * palette.length)];
+        c.fillStyle = colTone;
+        c.fillRect(x + 2, 0, colW - 4, h);
+        for (let y = 0; y < h; y += 26) {
+          const yOff = y + ((x / colW) % 2) * 4;
+          const vShift = Math.floor((rand() - 0.5) * 44);
+          c.fillStyle = vShift > 0 ? `rgba(218,228,220,${(vShift / 170).toFixed(3)})` : `rgba(22,34,28,${(-vShift / 145).toFixed(3)})`;
+          c.fillRect(x + 2, yOff, colW - 4, 24);
+          c.fillStyle = "rgba(18,28,24,0.46)";
+          c.fillRect(x + 1, yOff, colW - 2, 2.2);
         }
+        c.fillStyle = highlight;
+        c.fillRect(x + 5.5, 0, 5.0, h);
+        c.fillStyle = "rgba(24,36,30,0.48)";
+        c.fillRect(x + colW - 4.2, 0, 4.2, h);
+      }
+      for (let p = 0; p < 28; p++) {
+        const gx = rand() * w, gy = rand() * h, gr = 24 + rand() * 58;
+        const g = c.createRadialGradient(gx, gy, 2, gx, gy, gr);
+        g.addColorStop(0, p % 2 ? "rgba(38,48,42,0.18)" : "rgba(198,208,200,0.14)");
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        c.fillStyle = g;
+        c.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
       }
     });
   }
 
-  // Mid-grey mottled granite courtyard flagstones (31/32/18.jpg — NOT stark white!)
+  // Aged worn light-grey granite courtyard flagstones with soft weathered joints & foot-traffic patina (31/32.jpg!)
   const courtPaveTex = makeTex(512, 512, (c, w, h) => {
-    c.fillStyle = "#5d605d";
+    c.fillStyle = "#8a8e89";
     c.fillRect(0, 0, w, h);
     const rows = 8, cols = 8, cw = w / cols, ch = h / rows;
     for (let j = 0; j < rows; j++) {
       for (let i = 0; i < cols; i++) {
-        const d = Math.round((rand() - 0.5) * 28);
-        const warm = Math.round((rand() - 0.5) * 8);
-        c.fillStyle = `rgb(${clamp(146 + d + warm, 0, 255)},${clamp(148 + d, 0, 255)},${clamp(145 + d - warm, 0, 255)})`;
-        c.fillRect(i * cw + 2, j * ch + 2, cw - 3.6, ch - 3.6);
+        const d = Math.round((rand() - 0.5) * 26);
+        const warm = Math.round((rand() - 0.5) * 7);
+        c.fillStyle = `rgb(${clamp(186 + d + warm, 0, 255)},${clamp(188 + d, 0, 255)},${clamp(183 + d - warm, 0, 255)})`;
+        c.fillRect(i * cw + 1.4, j * ch + 1.4, cw - 2.6, ch - 2.6);
       }
     }
-    for (let p = 0; p < 26; p++) {
-      const gx = rand() * w, gy = rand() * h, gr = 26 + rand() * 64;
-      const g = c.createRadialGradient(gx, gy, 2, gx, gy, gr);
-      g.addColorStop(0, p % 2 ? "rgba(44,47,45,0.18)" : "rgba(210,208,200,0.11)");
+    for (let p = 0; p < 34; p++) {
+      const gx = rand() * w, gy = rand() * h, gr = 28 + rand() * 76;
+      const g = c.createRadialGradient(gx, gy, 3, gx, gy, gr);
+      g.addColorStop(0, p % 2 ? "rgba(68,72,68,0.16)" : "rgba(232,232,226,0.13)");
       g.addColorStop(1, "rgba(0,0,0,0)");
       c.fillStyle = g;
       c.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
     }
-    for (let k = 0; k < 3600; k++) {
-      c.fillStyle = k % 3 ? "rgba(32,34,33,0.14)" : "rgba(235,232,226,0.10)";
+    for (let k = 0; k < 3200; k++) {
+      c.fillStyle = k % 3 ? "rgba(52,55,52,0.12)" : "rgba(242,240,234,0.10)";
       c.fillRect(rand() * w, rand() * h, 0.9 + rand() * 1.8, 0.9 + rand() * 1.8);
     }
   });
   courtPaveTex.repeat.set(13, 13);
 
-  const terracePaveTex = ashlarTex([154, 156, 152], "#696c68", 6, 6, 22);
-  terracePaveTex.repeat.set(9, 9);
+  const terracePaveTex = ashlarTex([188, 190, 185], "#8d918c", 8, 8, 22);
+  terracePaveTex.repeat.set(6, 6);
 
-  // Aged dusty pinkish-grey herringbone brick forecourt (03.jpg — NOT bright orange!)
   const foreBrickTex = makeTex(256, 256, (c, w, h) => {
     c.fillStyle = "#6c6662";
     c.fillRect(0, 0, w, h);
@@ -142,182 +155,191 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
         else c.fillRect(x + 1, y + 1, step - 2, step * 2 - 2);
       }
     }
-    for (let k = 0; k < 1800; k++) {
+    for (let k = 0; k < 1400; k++) {
       c.fillStyle = k % 2 ? "rgba(42,38,36,0.14)" : "rgba(225,218,212,0.10)";
       c.fillRect(rand() * w, rand() * h, 1.2, 1.2);
     }
   });
-  foreBrickTex.repeat.set(16, 4);
+  foreBrickTex.repeat.set(16, 3);
 
-  // Weathered grey interlocking concrete brick footpath outside perimeter walls (04.jpg)
   const footpathTex = ashlarTex([124, 127, 124], "#5d605e", 16, 10, 20);
   footpathTex.repeat.set(6, 36);
 
-  // Natural weathered Hong Kong grey Qing brick for Old Che Kung Temple (old-temple-1.jpg — ZERO blue tint!)
-  const greyBrickTex = ashlarTex([144, 142, 136], "#cfccc2", 14, 6, 18);
-  greyBrickTex.repeat.set(3, 2);
+  const graniteBaseTex = ashlarTex([138, 136, 129], "#68665f", 5, 4, 22);
 
-  // Buff-yellow anti-slip ceramic step tiles for Bell/Drum Towers & cloister steps (08.jpg)
-  const buffStepTex = ashlarTex([196, 182, 148], "#7e725c", 12, 12, 14);
-  buffStepTex.repeat.set(3, 2);
-
-  // Dark polished sanctuary stone floor (30.jpg)
-  const sanctuaryFloorTex = ashlarTex([96, 100, 103], "#464a4d", 6, 6, 14);
-  sanctuaryFloorTex.repeat.set(7, 5);
-
-  const graniteBaseTex = ashlarTex([144, 142, 134], "#6e6c65", 5, 4, 18);
-
-  // Mottled weathered mid-grey carved Hong Kong granite for stone drum plinths, lions & warriors
-  const stoneDrumTex = makeTex(256, 256, (c, w, h) => {
-    c.fillStyle = "#9a9d97";
+  // Sun-aged rose-crimson stucco with soft organic rain-wash patina (NO polka-dots or dark streaks!)
+  const crimsonStuccoTex = makeTex(512, 512, (c, w, h) => {
+    c.fillStyle = "#e6d8d8";
     c.fillRect(0, 0, w, h);
-    for (let k = 0; k < 3800; k++) {
-      const g = k % 5 === 0 ? 196 : k % 2 ? 138 : 102;
-      c.fillStyle = `rgba(${g},${g + 1},${g - 1},0.34)`;
-      c.fillRect(rand() * w, rand() * h, 0.9 + rand() * 1.9, 0.9 + rand() * 1.9);
+    // Broad soft atmospheric plaster tonal clouds visible both close and from aerial/map views
+    for (let p = 0; p < 24; p++) {
+      const gx = rand() * w, gy = rand() * h, rx = 65 + rand() * 115, ry = 48 + rand() * 90;
+      const g = c.createRadialGradient(gx, gy, 6, gx, gy, rx);
+      g.addColorStop(0, p % 2 ? "rgba(136,86,90,0.12)" : "rgba(255,248,246,0.12)");
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      c.save(); c.translate(gx, gy); c.scale(1, ry / rx); c.translate(-gx, -gy);
+      c.fillStyle = g; c.fillRect(gx - rx, gy - rx, rx * 2, rx * 2);
+      c.restore();
+    }
+    // Gentle top-eave rain-wash darkening & subtle base dampness band (水漬)
+    const topWash = c.createLinearGradient(0, 0, 0, h * 0.42);
+    topWash.addColorStop(0, "rgba(84,48,52,0.22)");
+    topWash.addColorStop(0.55, "rgba(96,58,62,0.08)");
+    topWash.addColorStop(1, "rgba(0,0,0,0)");
+    c.fillStyle = topWash;
+    c.fillRect(0, 0, w, h * 0.42);
+    const botSplash = c.createLinearGradient(0, h * 0.84, 0, h);
+    botSplash.addColorStop(0, "rgba(0,0,0,0)");
+    botSplash.addColorStop(1, "rgba(74,48,46,0.18)");
+    c.fillStyle = botSplash;
+    c.fillRect(0, h * 0.84, w, h * 0.16);
+    for (let s = 0; s < 18; s++) {
+      const sx = rand() * w, sw = 6 + rand() * 18, sh = 90 + rand() * 200;
+      const dg = c.createLinearGradient(sx, 0, sx, sh);
+      dg.addColorStop(0, "rgba(86,50,54,0.10)");
+      dg.addColorStop(1, "rgba(0,0,0,0)");
+      c.fillStyle = dg;
+      c.fillRect(sx, 0, sw, sh);
+    }
+    c.fillStyle = "rgba(124,74,80,0.20)";
+    c.fillRect(256, 0, 1.4, h);
+    for (let k = 0; k < 5200; k++) {
+      c.fillStyle = k % 3 ? "rgba(136,94,98,0.08)" : "rgba(255,248,246,0.08)";
+      c.fillRect(rand() * w, rand() * h, 1.0 + rand() * 1.3, 1.0 + rand() * 1.3);
     }
   });
-  stoneDrumTex.repeat.set(2, 2);
+  crimsonStuccoTex.repeat.set(1, 1);
 
-  // Luminous sunlit matte rose-coral crimson stucco with fine uniform plaster grain & delicate thin vertical joints (29/04/08/31/32.jpg!)
-  const crimsonStuccoTex = makeTex(256, 256, (c, w, h) => {
-    c.fillStyle = "#ecdede";
+  // Weathered cream plaster texture with subtle rain streaks & tonal patina
+  const creamStuccoTex = makeTex(256, 256, (c, w, h) => {
+    c.fillStyle = "#dfd9cc";
     c.fillRect(0, 0, w, h);
-    for (let p = 0; p < 18; p++) {
-      const gx = rand() * w, gy = rand() * h, gr = 24 + rand() * 56;
+    for (let p = 0; p < 22; p++) {
+      const gx = rand() * w, gy = rand() * h, gr = 24 + rand() * 64;
       const g = c.createRadialGradient(gx, gy, 2, gx, gy, gr);
-      g.addColorStop(0, p % 2 ? "rgba(182,138,140,0.12)" : "rgba(255,244,244,0.11)");
+      g.addColorStop(0, p % 2 ? "rgba(118,112,100,0.18)" : "rgba(255,252,244,0.14)");
       g.addColorStop(1, "rgba(0,0,0,0)");
       c.fillStyle = g;
       c.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
     }
-    // Delicate thin plaster expansion joint (NO thick wood-grain streaks!)
-    c.fillStyle = "rgba(132,76,82,0.24)";
-    c.fillRect(128, 0, 1.2, h);
-    for (let k = 0; k < 4200; k++) {
-      c.fillStyle = k % 3 ? "rgba(155,112,116,0.08)" : "rgba(255,248,248,0.09)";
-      c.fillRect(rand() * w, rand() * h, 0.9 + rand() * 1.1, 0.9 + rand() * 1.1);
+    const tw = c.createLinearGradient(0, 0, 0, h * 0.30);
+    tw.addColorStop(0, "rgba(96,92,82,0.24)");
+    tw.addColorStop(1, "rgba(0,0,0,0)");
+    c.fillStyle = tw;
+    c.fillRect(0, 0, w, h * 0.30);
+    for (let s = 0; s < 14; s++) {
+      c.fillStyle = "rgba(98,92,82,0.12)";
+      c.fillRect(rand() * w, 0, 2 + rand() * 6, 36 + rand() * 110);
     }
   });
-  crimsonStuccoTex.repeat.set(2, 2);
 
-  // Weathered timber wood-grain texture for lattice doors & columns
-  const woodGrainTex = makeTex(256, 256, (c, w, h) => {
-    c.fillStyle = "#52322b";
+  // Sun-faded burgundy-rose festival marquee canvas with wide spacing & subtle single gold tape seam (32.jpg!)
+  const tentCanvasTex = makeTex(256, 256, (c, w, h) => {
+    c.fillStyle = "#9b4347";
     c.fillRect(0, 0, w, h);
-    for (let y = 0; y < h; y += 3) {
-      c.fillStyle = rand() > 0.5 ? "rgba(32,16,12,0.22)" : "rgba(116,76,64,0.15)";
-      c.fillRect(0, y, w, 1.6);
+    for (let p = 0; p < 20; p++) {
+      const gx = rand() * w, gy = rand() * h, gr = 28 + rand() * 68;
+      const g = c.createRadialGradient(gx, gy, 2, gx, gy, gr);
+      g.addColorStop(0, p % 2 ? "rgba(62,22,26,0.18)" : "rgba(218,144,144,0.16)");
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      c.fillStyle = g;
+      c.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
+    }
+    // Single thin warm gold-ochre canvas seam stripe matching 32.jpg marquee folds
+    c.fillStyle = "rgba(56,18,20,0.22)";
+    c.fillRect(124, 0, 8, h);
+    c.fillStyle = "#d4ad4c";
+    c.fillRect(126, 0, 4.5, h);
+    for (let x = 10; x < w; x += 22) {
+      c.fillStyle = "rgba(255,228,220,0.05)";
+      c.fillRect(x, 0, 4, h);
     }
   });
-  woodGrainTex.repeat.set(2, 2);
-
-  const pebbleTex = makeTex(256, 256, (c, w, h) => {
-    c.fillStyle = "#767974";
-    c.fillRect(0, 0, w, h);
-    for (let k = 0; k < 440; k++) {
-      const px = rand() * w, py = rand() * h;
-      const rx = 3 + rand() * 5, ry = 2.5 + rand() * 4;
-      const g = 92 + Math.floor(rand() * 56);
-      c.fillStyle = `rgb(${g},${g + 1},${g - 2})`;
-      c.beginPath();
-      c.ellipse(px, py, rx, ry, rand() * PI, 0, TAU);
-      c.fill();
-    }
-  });
-  pebbleTex.repeat.set(8, 6);
 
   const gardenTex = makeTex(256, 256, (c, w, h) => {
-    c.fillStyle = "#48593f";
+    c.fillStyle = "#43543b";
     c.fillRect(0, 0, w, h);
-    for (let k = 0; k < 3000; k++) {
-      c.fillStyle = k % 3 === 0 ? "rgba(86,108,68,0.22)" : k % 3 === 1 ? "rgba(38,52,32,0.24)" : "rgba(112,106,84,0.14)";
+    for (let k = 0; k < 2800; k++) {
+      c.fillStyle = k % 3 === 0 ? "rgba(82,102,64,0.24)" : k % 3 === 1 ? "rgba(32,46,28,0.26)" : "rgba(104,98,78,0.16)";
       const s = 1 + rand() * 4.2;
       c.fillRect(rand() * w, rand() * h, s, s);
     }
   });
   gardenTex.repeat.set(14, 16);
 
-  // Dark calm weathered jade-green ceramic roof tiles matching 2025-11 (29.jpg, 31.jpg)
+  // Aged muted grey-green glazed barrel tiles matching 2025-11 (31.jpg — dusty sage grey-green with tile variation!)
   const emeraldTileTex = roofTileTex(
-    ["#315242", "#385b4a", "#2b493a", "#3e6250", "#335444", "#294638"],
-    "#1c3328",
-    "rgba(164,188,176,0.20)"
+    ["#5d7569", "#6b8277", "#50685c", "#788d82", "#627a6e", "#4b6257", "#81958b", "#566e62"],
+    "#2d3e36",
+    "rgba(222,233,225,0.38)"
   );
   const oldGreenTileTex = roofTileTex(
-    ["#3b6458", "#345b50", "#436e61", "#386054", "#2f544a"],
-    "#203e36",
-    "rgba(176,204,196,0.22)"
+    ["#5f7a72", "#526d65", "#6d867e", "#768e86", "#4b655e"],
+    "#2c403a",
+    "rgba(220,234,228,0.36)"
   );
 
-  // Close-only detailed canvas textures (goldScroll, dragonDisc, oldMural, coffer, carvedAltar, cheKungGold)
-  // are attached in close/details.js so the distant map script stays lean (< 100 KB)!
-
-  // Slotted metallic drainage gutter grating along perimeter wall foot (04.jpg)
-  const gutterTex = makeTex(128, 128, (c, w, h) => {
-    c.fillStyle = "#2b2e30";
-    c.fillRect(0, 0, w, h);
-    c.fillStyle = "#6e7478";
-    for (let y = 0; y < h; y += 10) c.fillRect(0, y, w, 4);
-    c.fillRect(0, 0, 10, h);
-    c.fillRect(w - 10, 0, 10, h);
-  });
-  gutterTex.repeat.set(1, 56);
-
-  // Asphalt street strip texture for Chui Tin Street edge transition (03.jpg)
+  // Asphalt street texture for feathered Chui Tin Street apron (03.jpg)
   const asphaltTex = makeTex(256, 256, (c, w, h) => {
-    c.fillStyle = "#484b4e";
+    c.fillStyle = "#43474a";
     c.fillRect(0, 0, w, h);
-    for (let k = 0; k < 2800; k++) {
-      const g = 55 + Math.floor(rand() * 44);
+    for (let k = 0; k < 2200; k++) {
+      const g = 52 + Math.floor(rand() * 42);
       c.fillStyle = `rgb(${g},${g + 1},${g + 2})`;
       c.fillRect(rand() * w, rand() * h, 1.5, 1.5);
     }
   });
-  asphaltTex.repeat.set(16, 2);
+  asphaltTex.repeat.set(16, 3);
 
   const M = {
-    courtPave: mat("#b6b8b3", 0.90, { map: courtPaveTex }),
-    terracePave: mat("#bebfb9", 0.89, { map: terracePaveTex }),
-    sanctuaryFloor: mat("#a2a6aa", 0.38, { map: sanctuaryFloorTex, metalness: 0.06 }),
+    courtPave: mat("#c4c7c2", 0.91, { map: courtPaveTex }),
+    terracePave: mat("#c7cac4", 0.90, { map: terracePaveTex }),
+    sanctuaryFloor: mat("#6d7276", 0.38, { metalness: 0.06 }),
     foreBrick: mat("#c4b6ae", 0.92, { map: foreBrickTex }),
-    footpath: mat("#a6a8a5", 0.93, { map: footpathTex }),
-    asphalt: mat("#888c90", 0.94, { map: asphaltTex }),
-    gutter: mat("#8a9096", 0.54, { map: gutterTex, metalness: 0.58 }),
-    pebble: mat("#8c8f8a", 0.93, { map: pebbleTex }),
-    garden: mat("#4c5d43", 0.96, { map: gardenTex }),
-    hedge: mat("#384c32", 0.95, { map: gardenTex }),
+    footpath: mat("#a4a7a4", 0.93, { map: footpathTex }),
+    asphalt: mat("#82868a", 0.94, { map: asphaltTex }),
+    gutter: mat("#565c60", 0.54, { metalness: 0.58 }),
+    pebble: mat("#8c8f8a", 0.93),
+    garden: mat("#48583e", 0.96, { map: gardenTex }),
     granite: mat("#a6a59d", 0.89, { map: graniteBaseTex, bumpMap: graniteBaseTex, bumpScale: 0.024 }),
-    graniteLight: mat("#b6b6ae", 0.88),
+    graniteLight: mat("#babab2", 0.88),
     graniteDark: mat("#3a3d40", 0.78),
-    stoneDrum: mat("#c8ccc6", 0.64, { map: stoneDrumTex, bumpMap: stoneDrumTex, bumpScale: 0.018 }),
+    stoneDrum: mat("#9c9f99", 0.64),
+    stoneDrumDark: mat("#4b4f4e", 0.60),
     lionGranite: mat("#5c605a", 0.92),
     warriorGranite: mat("#7d817b", 0.90),
-    buffStep: mat("#d6cbb4", 0.84, { map: buffStepTex }),
-    rampTile: mat("#ddd9ce", 0.86, { map: buffStepTex }),
+    buffStep: mat("#c4b698", 0.84),
+    rampTile: mat("#ccc6b8", 0.86),
     carvedAltar: mat("#bab4a8", 0.86),
-    crimson: mat("#e2626c", 0.90, { map: crimsonStuccoTex, bumpMap: crimsonStuccoTex, bumpScale: 0.009 }),
-    crimsonWall: mat("#d85b65", 0.91, { map: crimsonStuccoTex, bumpMap: crimsonStuccoTex, bumpScale: 0.009 }),
-    crimsonBright: mat("#dc5d66", 0.86),
+    crimson: mat("#d35c65", 0.90, { map: crimsonStuccoTex, bumpMap: crimsonStuccoTex, bumpScale: 0.009 }),
+    crimsonWall: mat("#c7545d", 0.91, { map: crimsonStuccoTex, bumpMap: crimsonStuccoTex, bumpScale: 0.009 }),
+    crimsonBright: mat("#d15a63", 0.86),
     crimsonMaroon: mat("#501f22", 0.82),
-    crimsonGable: mat("#d25761", 0.90, { side: T.DoubleSide }),
-    darkWood: mat("#9a7e76", 0.80, { map: woodGrainTex }),
+    crimsonGable: mat("#bf5059", 0.90, { map: crimsonStuccoTex, side: T.DoubleSide }),
+    tentRed: mat("#ddd0d0", 0.86, { map: tentCanvasTex, side: T.DoubleSide }),
+    tentCoral: mat("#c86159", 0.88, { side: T.DoubleSide }),
+    darkWood: mat("#5b3b34", 0.80),
+    pavilionWood: mat("#6d443a", 0.68, { emissive: "#24130f", emissiveIntensity: 0.25 }),
+    pavilionSoffit: mat("#6b493f", 0.86, { map: creamStuccoTex, emissive: "#3e271e", emissiveIntensity: 0.44 }),
     doorWood: mat("#4b2723", 0.78),
     timberDark: mat("#38201a", 0.82),
     charcoalBeam: mat("#2c2a28", 0.78),
-    cream: mat("#ddd7ca", 0.91),
-    warmInnerCream: mat("#e3d5be", 0.91),
+    cream: mat("#dcd6c8", 0.91, { map: creamStuccoTex }),
+    warmInnerCream: mat("#e0d3bc", 0.91, { map: creamStuccoTex }),
     sanctuaryWall: mat("#969086", 0.92),
-    flatRoof: mat("#7f827c", 0.93, { map: graniteBaseTex }),
-    plasterWhite: mat("#e6e1d5", 0.90),
+    flatRoof: mat("#6d716b", 0.94, { map: graniteBaseTex }),
+    plasterWhite: mat("#e2ddd0", 0.90, { map: creamStuccoTex }),
     limeRidge: mat("#d2cfc4", 0.88),
-    greyBrick: mat("#d2d2cc", 0.89, { map: greyBrickTex }),
+    greyBrick: mat("#96958e", 0.89),
     cofferWood: mat("#cc9862", 0.72, { emissive: "#784c24", emissiveIntensity: 0.64, side: T.DoubleSide }),
-    emeraldRoof: mat("#c4d0c8", 0.78, { map: emeraldTileTex, bumpMap: emeraldTileTex, bumpScale: 0.026, metalness: 0.03, side: T.DoubleSide }),
-    emeraldTile: mat("#355646", 0.74, { metalness: 0.04 }),
-    emeraldRidge: mat("#2c493b", 0.78, { metalness: 0.03 }),
-    oldGreenRoof: mat("#c4d2cd", 0.75, { map: oldGreenTileTex, bumpMap: oldGreenTileTex, bumpScale: 0.024, metalness: 0.03, side: T.DoubleSide }),
-    oldGreenTile: mat("#3c6558", 0.72, { metalness: 0.04 }),
+    emeraldRoof: mat("#d4ddd6", 0.72, { map: emeraldTileTex, bumpMap: emeraldTileTex, bumpScale: 0.036, metalness: 0.04, side: T.DoubleSide }),
+    emeraldTile: mat("#60786c", 0.66, { metalness: 0.05 }),
+    emeraldTileLight: mat("#758c81", 0.64, { metalness: 0.05 }),
+    emeraldTileDark: mat("#4c6358", 0.70, { metalness: 0.04 }),
+    wadang: mat("#83988c", 0.62, { metalness: 0.05 }),
+    emeraldRidge: mat("#4d6459", 0.74, { metalness: 0.04 }),
+    oldGreenRoof: mat("#d2dcd8", 0.72, { map: oldGreenTileTex, bumpMap: oldGreenTileTex, bumpScale: 0.034, metalness: 0.04, side: T.DoubleSide }),
+    oldGreenTile: mat("#5e7870", 0.66, { metalness: 0.05 }),
     ridgeDragon: mat("#ffffff", 0.42, { metalness: 0.14 }),
     ridgeFinial: mat("#bdb498", 0.70),
     gold: mat("#dbb146", 0.34, { metalness: 0.64 }),
@@ -353,23 +375,25 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
   hk.satin(M.medallionGold, 0.42);
   hk.glass("ck_glass", M.glassDoor, 0.58, 18, 0.9);
   hk.glass("ck_daylight", M.daylightGlass, 0.52, 18, 0.9);
-  hk.tiles(M.emeraldRoof, 0.24, 0.28);
-  hk.tiles(M.oldGreenRoof, 0.22, 0.26);
-  hk.weathered(M.emeraldTile, 0.4, 2.0);
-  hk.weathered(M.emeraldRidge, 0.4, 2.2);
-  hk.weathered(M.oldGreenTile, 0.4, 1.8);
-  hk.weathered(M.crimson, 0.9, 2.2);
-  hk.weathered(M.crimsonWall, 1.0, 2.4);
+  hk.tiles(M.emeraldRoof, 0.28, 0.34);
+  hk.tiles(M.oldGreenRoof, 0.26, 0.32);
+  hk.weathered(M.emeraldTile, 0.5, 2.0);
+  hk.weathered(M.emeraldTileLight, 0.5, 2.0);
+  hk.weathered(M.emeraldTileDark, 0.5, 2.0);
+  hk.weathered(M.emeraldRidge, 0.5, 2.2);
+  hk.weathered(M.oldGreenTile, 0.5, 1.8);
+  hk.weathered(M.crimson, 1.0, 2.4);
+  hk.weathered(M.crimsonWall, 1.1, 2.5);
   hk.weathered(M.crimsonBright, 0.9, 2.0);
   hk.weathered(M.crimsonMaroon, 0.8, 2.0);
-  hk.weathered(M.crimsonGable, 1.0, 2.2);
-  hk.weathered(M.cream, 1.1, 2.2);
+  hk.weathered(M.crimsonGable, 1.1, 2.4);
+  hk.weathered(M.cream, 1.1, 2.4);
   hk.weathered(M.warmInnerCream, 1.0, 2.2);
   hk.weathered(M.sanctuaryWall, 1.0, 2.2);
-  hk.weathered(M.plasterWhite, 1.0, 2.0);
-  hk.weathered(M.hedge, 0.9, 2.0);
+  hk.weathered(M.plasterWhite, 1.0, 2.2);
   hk.weathered(M.limeRidge, 0.4, 1.8);
   hk.weathered(M.darkWood, 0.9, 1.8);
+  hk.weathered(M.pavilionWood, 0.8, 1.8);
   hk.weathered(M.doorWood, 0.8, 1.5);
   hk.weathered(M.timberDark, 0.6, 1.4);
   hk.weathered(M.charcoalBeam, 0.8, 2.2);
@@ -377,16 +401,20 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
   hk.weathered(M.warriorGranite, 0.7, 1.4);
   hk.weathered(M.windowYellow, 0.5, 1.8);
   hk.weathered(M.bannerRed, 0.5, 1.5);
+  hk.weathered(M.tentRed, 0.7, 1.8);
+  hk.weathered(M.tentCoral, 0.7, 1.8);
   hk.masonry(M.granite, 0.88, 0.44, 1);
   hk.masonry(M.graniteLight, 0.75, 0.38, 1);
   hk.masonry(M.graniteDark, 0.65, 0.35, 1);
   hk.masonry(M.flatRoof, 1.6, 1.6, 0);
 
-  // Shared primitive geometries (every <0.3m part strictly <= 48 tris!)
+  // Shared primitive geometries (every <0.3m part strictly <= 24 tris!)
   const boxGeo = new T.BoxGeometry(1, 1, 1);
   const cylGeo = new T.CylinderGeometry(1, 1, 1, far ? 8 : 16);
   const smallCylGeo = new T.CylinderGeometry(1, 1, 1, far ? 6 : 8);
   const tileGeo = new T.CylinderGeometry(1, 1, 1, far ? 4 : 6);
+  const barrelTileGeo = new T.CylinderGeometry(1, 1, 1, far ? 4 : 6, 1, true);
+  const dripGeo = new T.ConeGeometry(1, 1, 4);
   const sphereGeo = new T.SphereGeometry(1, far ? 6 : 10, far ? 4 : 6);
   const smallSphereGeo = new T.SphereGeometry(1, 6, 4);
   const up = v(0, 1, 0);
@@ -460,12 +488,108 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
   }
 
   // Carved grey stone drum plinth helper (灰石鼓礎, 12/31/08.jpg)
-  function addStoneDrumBase(p, x, y, z, rShaft, h = 0.48) {
-    cyl(p, M.stoneDrum, x, y + h * 0.14, z, rShaft * 1.45, h * 0.28);
-    cyl(p, M.stoneDrum, x, y + h * 0.46, z, rShaft * 1.56, h * 0.38);
-    cyl(p, M.stoneDrum, x, y + h * 0.78, z, rShaft * 1.32, h * 0.24);
+  function addStoneDrumBase(p, x, y, z, rShaft, h = 0.48, stoneMat = M.stoneDrum) {
+    cyl(p, stoneMat, x, y + h * 0.14, z, rShaft * 1.45, h * 0.28);
+    cyl(p, stoneMat, x, y + h * 0.46, z, rShaft * 1.58, h * 0.38);
+    cyl(p, stoneMat, x, y + h * 0.78, z, rShaft * 1.32, h * 0.24);
     cyl(p, M.graniteDark, x, y + h * 0.94, z, rShaft * 1.15, h * 0.12);
     hk.contact(p, x, y + 0.01, z, rShaft * 3.8, rShaft * 3.8, 0.42);
+  }
+
+  // Zero-thickness RGBA vertex-alpha feathered ground skirt (smoothly dissolves roads, slopes & grass into basemap!)
+  function addFeatheredGround(p, baseMat, {
+    ox0, ox1, oz0, oz1, ix0, ix1, iz0, iz1, y = 0.01, nx = 24, nz = 24,
+    uvScale = 0.12, order = 1, wobble = 0, elev = null,
+  }) {
+    const matFade = baseMat.clone();
+    matFade.vertexColors = true;
+    matFade.transparent = true;
+    matFade.depthWrite = false;
+    matFade.polygonOffset = true;
+    matFade.polygonOffsetFactor = -1;
+    matFade.polygonOffsetUnits = -1;
+    const smooth = t => { const u = clamp(t, 0, 1); return u * u * (3 - 2 * u); };
+    const pos = [], uv = [], col = [], idx = [];
+    for (let j = 0; j <= nz; j++) {
+      const tz = j / nz;
+      for (let i = 0; i <= nx; i++) {
+        const tx = i / nx;
+        const x = lerp(ox0, ox1, tx), z = lerp(oz0, oz1, tz);
+        const wb = wobble ? wobble * (Math.sin(x * 0.14 + z * 0.11) * 0.55 + Math.cos(x * 0.23 - z * 0.19) * 0.45) : 0;
+        const fxL = ox0 < ix0 ? smooth((x - (ox0 + wb)) / Math.max(0.5, ix0 - ox0)) : 1;
+        const fxR = ox1 > ix1 ? smooth(((ox1 + wb) - x) / Math.max(0.5, ox1 - ix1)) : 1;
+        const fzN = oz0 < iz0 ? smooth((z - (oz0 + wb)) / Math.max(0.5, iz0 - oz0)) : 1;
+        const fzS = oz1 > iz1 ? smooth(((oz1 + wb) - z) / Math.max(0.5, oz1 - iz1)) : 1;
+        const a = Math.pow(clamp(Math.min(fxL, fxR, fzN, fzS), 0, 1), 1.35);
+        const py = elev ? elev(x, z, a) : y * (0.35 + 0.65 * a);
+        const shade = lerp(0.58, 1.0, smooth(a * 1.4));
+        pos.push(x, py, z);
+        uv.push(x * uvScale, z * uvScale);
+        col.push(shade, shade, shade, a);
+      }
+    }
+    const stride = nx + 1;
+    for (let j = 0; j < nz; j++) {
+      for (let i = 0; i < nx; i++) {
+        const k = j * stride + i;
+        idx.push(k, k + stride, k + stride + 1, k, k + stride + 1, k + 1);
+      }
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+    g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+    g.setAttribute("color", new T.Float32BufferAttribute(col, 4));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    const mesh = new T.Mesh(g, matFade);
+    mesh.renderOrder = order;
+    mesh.receiveShadow = !far;
+    p.add(mesh);
+  }
+
+  // Pitched crimson festival marquee tent / stall canopy helper (紅色帳篷, 32.jpg & 31.jpg!)
+  function addCourtyardTent(p, { cx, cz, w, d, baseY = 0, eaveY = 2.65, ridgeY = 4.05, rotY = 0, roofMat = M.tentRed, ridgeAlongZ = true }) {
+    const ft = frame(p, cx, cz, rotY);
+    const hw = w / 2, hd = d / 2, legH = eaveY - baseY;
+    const yLeg = baseY + legH / 2;
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 0, 1]) {
+        if (sz === 0 && d < 5.0) continue;
+        ft.cyl(M.graniteLight, sx * (hw - 0.14), yLeg, sz * (hd - 0.14), 0.042, legH);
+      }
+    }
+    ft.box(M.charcoalBeam, 0, eaveY - 0.06, hd - 0.12, w - 0.1, 0.07, 0.07);
+    ft.box(M.charcoalBeam, 0, eaveY - 0.06, -hd + 0.12, w - 0.1, 0.07, 0.07);
+    ft.box(M.charcoalBeam, -hw + 0.12, eaveY - 0.06, 0, 0.07, 0.07, d - 0.1);
+    ft.box(M.charcoalBeam, hw - 0.12, eaveY - 0.06, 0, 0.07, 0.07, d - 0.1);
+    if (ridgeAlongZ) {
+      for (const sx of [-1, 1]) {
+        const a = ft.pt(sx * (hw + 0.25), eaveY - 0.08, -hd - 0.15);
+        const b = ft.pt(sx * (hw + 0.25), eaveY - 0.08, hd + 0.15);
+        const c = ft.pt(0, ridgeY, hd + 0.15);
+        const dd = ft.pt(0, ridgeY, -hd - 0.15);
+        if (sx > 0) addFace(p, roofMat, [a, b, c, dd], [0, 0, d / 4.2, 0, d / 4.2, 1, 0, 1]);
+        else addFace(p, roofMat, [b, a, dd, c], [0, 0, d / 4.2, 0, d / 4.2, 1, 0, 1]);
+        ft.box(roofMat, sx * (hw + 0.18), eaveY - 0.28, 0, 0.06, 0.42, d + 0.26);
+      }
+      for (const sz of [-1, 1]) {
+        const g0 = ft.pt(-hw, eaveY, sz * (hd + 0.12));
+        const g1 = ft.pt(hw, eaveY, sz * (hd + 0.12));
+        const g2 = ft.pt(0, ridgeY, sz * (hd + 0.12));
+        addFace(p, roofMat, sz > 0 ? [g0, g1, g2] : [g1, g0, g2], [0, 0, 1, 0, 0.5, 1]);
+        ft.box(roofMat, 0, eaveY - 0.22, sz * (hd + 0.12), w + 0.24, 0.34, 0.06);
+      }
+    } else {
+      for (const sz of [-1, 1]) {
+        const a = ft.pt(-hw - 0.15, eaveY - 0.08, sz * (hd + 0.22));
+        const b = ft.pt(hw + 0.15, eaveY - 0.08, sz * (hd + 0.22));
+        const c = ft.pt(hw + 0.15, ridgeY, 0);
+        const dd = ft.pt(-hw - 0.15, ridgeY, 0);
+        if (sz > 0) addFace(p, roofMat, [a, b, c, dd], [0, 0, w / 4.2, 0, w / 4.2, 1, 0, 1]);
+        else addFace(p, roofMat, [b, a, dd, c], [0, 0, w / 4.2, 0, w / 4.2, 1, 0, 1]);
+        ft.box(roofMat, 0, eaveY - 0.26, sz * (hd + 0.16), w + 0.26, 0.38, 0.06);
+      }
+    }
   }
 
   // Anchors consumed by close/details.js (never read in distant "map")
@@ -482,6 +606,8 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
     windmillRacks: [],
     bellDoors: [],
     banners: [],
+    incenseTable: null,
+    stalls: [],
   };
 
   // Helper: Sweeping concave Chinese pitched gable roof with off-white lime ridge seams & antique chiwen
@@ -511,22 +637,32 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
 
       if (!far && ribPitch > 0) {
         const nRibs = Math.max(4, Math.round(w / ribPitch));
-        const ribR = ribPitch < 0.45 ? 0.068 : 0.052;
+        const ribR = ribPitch < 0.35 ? 0.094 : ribPitch < 0.50 ? 0.082 : 0.068;
+        const ribMats = tileMat === M.oldGreenTile
+          ? [M.oldGreenTile, M.emeraldTileLight, M.emeraldTileDark]
+          : [M.emeraldTile, M.emeraldTileLight, M.emeraldTileDark];
         const dripQ = new T.Quaternion().setFromEuler(new T.Euler(PI / 2, f.angle, 0, "YXZ"));
+        const tabQ = new T.Quaternion().setFromEuler(new T.Euler(PI, f.angle + PI / 4, 0, "YXZ"));
         for (let k = 0; k <= nRibs; k++) {
-          const rx = lerp(-hw + 0.22, hw - 0.22, k / nRibs);
+          const rx = lerp(-hw + 0.20, hw - 0.20, k / nRibs);
           for (let seg = 0; seg < 2; seg++) {
             const s0 = seg * 0.5, s1 = (seg + 1) * 0.5;
+            const rm = ribMats[(k * 7 + seg * 3 + (side > 0 ? 1 : 0)) % 3];
             beam(
-              f.p, tileMat,
-              f.pt(rx, profY(s0) + 0.045, profZ(s0, side)),
-              f.pt(rx, profY(s1) + 0.045, profZ(s1, side)),
-              ribR, ribR, tileGeo
+              f.p, rm,
+              f.pt(rx, profY(s0) + ribR * 0.58, profZ(s0, side)),
+              f.pt(rx, profY(s1) + ribR * 0.58, profZ(s1, side)),
+              ribR, ribR, barrelTileGeo
             );
           }
           if (eaveDrips) {
-            const dp = f.pt(rx, y + 0.04, side * (hd + 0.04));
-            inst(f.p, tileGeo, tileMat, dp.x, dp.y, dp.z, 0.084, 0.072, 0.084, dripQ);
+            const dp = f.pt(rx, y + ribR * 0.45, side * (hd + 0.065));
+            inst(f.p, tileGeo, M.wadang, dp.x, dp.y, dp.z, ribR * 1.14, 0.095, ribR * 1.14, dripQ);
+            if (k < nRibs) {
+              const rxMid = lerp(-hw + 0.20, hw - 0.20, (k + 0.5) / nRibs);
+              const tp = f.pt(rxMid, y - 0.04, side * (hd + 0.055));
+              inst(f.p, dripGeo, k % 2 ? M.emeraldTileDark : M.emeraldTile, tp.x, tp.y, tp.z, ribR * 1.05, 0.145, 0.042, tabQ);
+            }
           }
         }
       }
@@ -648,15 +784,15 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
       else quad(p, M.emeraldRoof, p1, p0, p3, p2, L / 1.4, 0.8);
     }
     if (!far) {
-      const n = Math.max(2, Math.round(L / 0.42));
+      const n = Math.max(2, Math.round(L / 0.36));
       const capQ = new T.Quaternion().setFromEuler(new T.Euler(0, yaw, PI / 2, "YXZ"));
       for (let i = 0; i <= n; i++) {
         const q = a.clone().lerp(b, i / n);
         for (const s of [-1, 1]) {
           inst(
-            p, tileGeo, M.emeraldTile,
-            q.x + nx * s * (width - 0.04), y - pitchDrop + 0.02, q.z + nz * s * (width - 0.04),
-            0.078, 0.070, 0.078, capQ
+            p, tileGeo, M.wadang,
+            q.x + nx * s * (width - 0.02), y - pitchDrop + 0.02, q.z + nz * s * (width - 0.02),
+            0.088, 0.080, 0.088, capQ
           );
         }
       }
@@ -717,38 +853,75 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
   }
 
   // =========================================================================
-  // 1. SITE GROUND, FORECOURT ROAD TRANSITION, SIDEWALKS & 3-STEP CENTRAL TERRACE
+  // 1. SITE GROUND: INTERIOR COMPOUND FLOORS + SMOOTHLY FEATHERED PERIMETER SKIRTS
+  //    Zero straight cut-slab edges or vertical slab sides on the map! All outer roads,
+  //    sidewalks, hillsides & grass verges feather smoothly via RGBA vertex alpha into the basemap.
   // =========================================================================
   {
-    // Grounded hillside verge at NE rear (-Z) & outer NW/SE roadside verges (04.jpg, 98°!)
-    box(gGround, M.garden, 1.0, -0.14, -22.5, 84.0, 0.24, 48.0);
-    // Main temple compound mid-grey granite courtyard ground slab (y = 0.00)
-    box(gGround, M.courtPave, 0.4, -0.06, 3.0, 64.0, 0.12, 66.0);
-    // Rear river-pebble garden courtyard around Old Che Kung Temple bordered by crisp granite kerbs
-    box(gGround, M.pebble, 0.0, -0.05, -29.8, 30.0, 0.12, 16.5);
+    // Interior compound weathered light-grey granite courtyard floor — strictly INSIDE perimeter walls!
+    box(gGround, M.courtPave, 0.2, -0.03, 0.4, 63.4, 0.06, 48.8);
+    box(gGround, M.courtPave, 0.2, -0.03, 29.0, 47.2, 0.06, 8.8);
+    box(gGround, M.courtPave, -24.6, -0.03, 27.6, 2.6, 0.06, 6.0);
+    box(gGround, M.courtPave, -27.2, -0.03, 26.4, 2.7, 0.06, 3.5);
+    box(gGround, M.courtPave, 25.1, -0.03, 27.9, 2.8, 0.06, 6.6);
+    box(gGround, M.courtPave, 27.9, -0.03, 26.2, 3.0, 0.06, 3.4);
+    box(gGround, M.pebble, 0.0, -0.03, -29.4, 30.4, 0.06, 11.4);
+    box(gGround, M.courtPave, 0.5, -0.03, -29.0, 46.0, 0.06, 11.4);
     for (const sx of [-1, 1]) {
-      box(gGround, M.granite, sx * 15.1, 0.02, -29.8, 0.30, 0.08, 16.8);
+      box(gGround, M.granite, sx * 15.1, 0.02, -29.4, 0.28, 0.06, 11.6);
     }
-    // NW (-X) weathered grey interlocking concrete brick sidewalk + granite street kerb + planted roadside green verge (04.jpg!)
-    box(gGround, M.footpath, -34.8, -0.05, 4.5, 6.2, 0.12, 72.0);
-    box(gGround, M.granite, -38.05, 0.04, 4.5, 0.36, 0.24, 72.5);
-    box(gGround, M.garden, -39.3, 0.06, 4.5, 2.2, 0.26, 73.0);
-    box(gGround, M.hedge, -39.5, 0.42, 4.5, 0.85, 0.62, 71.0);
-    // SE (+X) sidewalk neatly trimmed to wall length (z = -24.8..37.2) + granite kerb + outer soil verge (98° unobstructed!)
-    box(gGround, M.footpath, 35.0, -0.05, 6.2, 5.8, 0.12, 62.0);
-    box(gGround, M.granite, 38.05, 0.04, 6.2, 0.36, 0.24, 62.5);
-    box(gGround, M.garden, 39.4, 0.06, 6.2, 2.4, 0.26, 63.0);
-    // Aged dusty pink-grey herringbone brick forecourt plaza outside Main Gate (z = 35.8 .. 41.4, 03.jpg)
-    box(gGround, M.foreBrick, 0.0, -0.05, 38.6, 76.0, 0.12, 5.8);
-    // Granite street kerb & dark asphalt Chui Tin Street road transition apron (z = 41.5 .. 45.8, 03.jpg)
-    box(gGround, M.granite, 0.0, -0.04, 41.55, 78.0, 0.16, 0.34);
-    box(gGround, M.asphalt, 0.0, -0.11, 43.7, 82.0, 0.14, 4.4);
+
+    // Feathered Yuen Shan wooded hillside & soft outer green grass verges (organic wavy fade into basemap!)
+    addFeatheredGround(gGround, M.garden, {
+      ox0: -48.5, ox1: 50.5, oz0: -51.5, oz1: -17.0,
+      ix0: -33.5, ix1: 35.0, iz0: -39.5, iz1: -22.5,
+      y: 0.012, nx: 26, nz: 18, uvScale: 0.075, order: 1, wobble: 2.8,
+      elev: (x, z, a) => {
+        const hill = z < -34.0 ? Math.min(0.65, (-34.0 - z) * 0.075) * a : 0;
+        return 0.008 + hill;
+      },
+    });
+    addFeatheredGround(gGround, M.garden, {
+      ox0: -45.5, ox1: -35.8, oz0: -29.5, oz1: 39.5,
+      ix0: -39.2, ix1: -36.8, iz0: -23.0, iz1: 35.5,
+      y: 0.010, nx: 8, nz: 22, uvScale: 0.08, order: 1, wobble: 1.5,
+    });
+    addFeatheredGround(gGround, M.garden, {
+      ox0: 36.0, ox1: 46.5, oz0: -29.0, oz1: 39.5,
+      ix0: 37.0, ix1: 39.6, iz0: -23.0, iz1: 35.5,
+      y: 0.010, nx: 8, nz: 22, uvScale: 0.08, order: 1, wobble: 1.5,
+    });
+    // Feathered NW (-X) & SE (+X) grey interlocking concrete brick walkways (04.jpg — ZERO hanging slab sides!)
+    addFeatheredGround(gGround, M.footpath, {
+      ox0: -40.2, ox1: -23.4, oz0: -29.5, oz1: 37.5,
+      ix0: -36.8, ix1: -31.5, iz0: -24.2, iz1: 35.2,
+      y: 0.015, nx: 10, nz: 24, uvScale: 0.16, order: 2,
+    });
+    addFeatheredGround(gGround, M.footpath, {
+      ox0: 23.8, ox1: 40.4, oz0: -29.0, oz1: 37.5,
+      ix0: 31.8, ix1: 37.0, iz0: -23.6, iz1: 35.2,
+      y: 0.015, nx: 10, nz: 24, uvScale: 0.16, order: 2,
+    });
+    // Low flush granite kerb along NW wall walkway visible in 04.jpg (subtle 9 cm kerb, NO hard box wall!)
+    box(gGround, M.granite, -37.2, 0.045, 5.5, 0.24, 0.09, 57.0);
+    // Feathered dusty pink-grey herringbone brick forecourt outside Main Gate (03.jpg)
+    addFeatheredGround(gGround, M.foreBrick, {
+      ox0: -43.5, ox1: 43.5, oz0: 32.8, oz1: 42.4,
+      ix0: -26.5, ix1: 27.0, iz0: 33.4, iz1: 40.6,
+      y: 0.019, nx: 24, nz: 8, uvScale: 0.16, order: 3,
+    });
+    // Subtle flush granite kerb + smoothly feathered Chui Tin Street asphalt apron
+    box(gGround, M.granite, 0.0, 0.035, 41.32, 54.0, 0.07, 0.22);
+    addFeatheredGround(gGround, M.asphalt, {
+      ox0: -49.5, ox1: 49.5, oz0: 40.8, oz1: 51.5,
+      ix0: -25.0, ix1: 25.5, iz0: 41.1, iz1: 43.0,
+      y: 0.010, nx: 24, nz: 10, uvScale: 0.12, order: 2,
+    });
 
     // RAISED 3-STEP CENTRAL INCENSE TERRACE (點香區, 18.jpg, 31.jpg): y = 0.00 -> 0.18 -> 0.36 -> 0.54 m!
     box(gCourt, M.graniteLight, 0, 0.09, 10.1, 27.2, 0.18, 25.8);
     box(gCourt, M.graniteLight, 0, 0.27, 9.9, 26.2, 0.18, 24.8);
     box(gCourt, M.terracePave, 0, 0.45, 9.7, 25.2, 0.18, 23.8);
-    // Dark granite drainage channel kerb framing the lower step perimeter
     box(gCourt, M.gutter, 0, 0.02, 23.25, 27.8, 0.04, 0.26);
     for (const sx of [-1, 1]) {
       box(gCourt, M.gutter, sx * 13.85, 0.02, 10.1, 0.26, 0.04, 26.2);
@@ -856,17 +1029,6 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
       fg.box(M.emeraldTile, sx * (gx - 0.05), gateH + 0.36, sz * (gz - 0.05), 0.30, 0.34, 0.30);
     }
 
-    // Main Gate centered `車公廟` plaque + borderless outer black granite couplets (29.jpg) & inner couplets (18.jpg)
-    anchors.plaques.push(
-      { p: gGate, f: fg, u: 0, y: 5.98, d: 5.31, w: 2.95, h: 0.90, text: "車公廟", reverse: true, bg: "#1c1a18", fg: "#edd06a", border: "#b89642" }
-    );
-    anchors.couplets.push(
-      { p: gGate, f: fg, u: 5.22, y: 2.55, d: 5.22, w: 0.64, h: 4.02, text: "萬載英靈赫濯消磨", noBorder: true },
-      { p: gGate, f: fg, u: -5.22, y: 2.55, d: 5.22, w: 0.64, h: 4.02, text: "千秋德澤昭彰蔭佑", noBorder: true },
-      { p: gGate, f: fg, u: -4.55, y: 2.75, d: -5.21, w: 0.56, h: 3.70, text: "車轉普天下般般醜心變好", back: true, noBorder: true },
-      { p: gGate, f: fg, u: 4.55, y: 2.75, d: -5.21, w: 0.56, h: 3.70, text: "公扶九約內事事改禍為祥", back: true, noBorder: true }
-    );
-
     // Pair of deep weathered dark-grey HK granite Guardian Stone Lions flanking Main Gate outside (13/29.jpg, 3.90m tall)
     for (const sx of [-1, 1]) {
       const lp = v(sx * 8.30, 0.0, 34.85);
@@ -879,7 +1041,6 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
       }
     }
 
-    // Two slender angled exterior temple flagpoles with naturally draped folded gold-trimmed dark-crimson banners (29.jpg!)
     for (const sx of [-1, 1]) {
       const fx = sx * 7.2, fz = 35.8;
       beam(gGate, M.timberDark, v(fx, 4.1, fz), v(fx + sx * 0.95, 7.7, fz + 0.32), 0.045, 0.045, smallCylGeo);
@@ -890,29 +1051,6 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
         });
       }
     }
-
-    // Forecourt dark bollards & clustered 3-4 globe staggered traditional streetlamps (03.jpg!)
-    for (let i = -8; i <= 8; i++) {
-      const bx = i * 2.15;
-      cyl(gGate, M.charcoalBeam, bx, 0.42, 37.9, 0.055, 0.84);
-      inst(gGate, smallCylGeo, M.gold, bx, 0.72, 37.9, 0.060, 0.08, 0.060);
-    }
-    for (const lx of [-10.4, 10.4]) {
-      cyl(gGate, M.charcoalBeam, lx, 2.25, 37.7, 0.08, 4.5);
-      // 4 staggered frosted glass lamp globes on curved bracket arms (03.jpg)
-      for (const [dx, dy, dz] of [[-0.52, 4.28, 0.0], [0.52, 4.28, 0.0], [0.0, 4.58, 0.46], [0.0, 3.88, -0.42]]) {
-        beam(gGate, M.charcoalBeam, v(lx, dy - 0.35, 37.7), v(lx + dx, dy - 0.14, 37.7 + dz), 0.045, 0.045);
-        ball(gGate, M.plasterWhite, lx + dx, dy, 37.7 + dz, 0.20, 0.20, 0.20);
-      }
-    }
-    // Right-side forecourt open grey shelter pavilion (右側棚亭, 03.jpg!)
-    const fsh = frame(gGate, 15.2, 37.6, 0);
-    for (const sx of [-1.8, 1.8]) for (const sz of [-1.2, 1.2]) {
-      fsh.cyl(M.charcoalBeam, sx, 1.35, sz, 0.08, 2.70);
-      fsh.cyl(M.plasterWhite, sx, 2.30, sz, 0.10, 0.55);
-    }
-    fsh.box(M.graniteLight, 0, 2.72, 0, 4.2, 0.14, 3.0);
-    fsh.box(M.flatRoof, 0, 3.12, 0, 3.0, 0.66, 2.1);
   }
 
   // =========================================================================
@@ -1052,11 +1190,7 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
         fs.box(M.emeraldTile, sx * (hx - 0.05), sgH + 0.36, sz * (hz - 0.05), 0.28, 0.34, 0.28);
       }
 
-      // High dark-framed calligraphic gold plaque reading right-to-left `保境安民` (32.jpg!)
-      anchors.plaques.push({
-        p: gGate, f: fs, u: 0, y: 6.95, d: -sgD / 2 - 0.08, w: 2.85, h: 1.16,
-        text: "保境安民", reverse: true, back: true, bg: "#1c1a18", fg: "#edd06a", border: "#b89642",
-      });
+      // Plaques for `保境安民`, Main Gate, Towers, Main Hall & Old Temple are mounted in close/details.js!
 
       // Raised interior floor deck (y = 0.72) + 6 wide grey granite courtyard steps leading UP into `保境安民` (32.jpg!)
       fs.box(M.graniteLight, 0, 0.36, 0.0, sgW - 0.2, 0.72, sgD - 0.2);
@@ -1129,7 +1263,7 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
       }
       // Festive red-gold windmill clusters arrayed along the sloped ramp railing (32.jpg!)
       anchors.windmillRacks.push(
-        { a: v(rXLo + 0.5, 1.08, rzRail - 0.14), b: v(rXHi - 0.4, 1.68, rzRail - 0.14), faceZ: -1 }
+        { a: v(rXLo + 0.4, 1.05, rzRail - 0.12), b: v(rXHi - 0.3, 1.66, rzRail - 0.12), faceZ: -1, doubleRow: true }
       );
     }
 
@@ -1264,10 +1398,6 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
         ft.box(M.doorWood, sx * 1.18, 1.92, -D / 2 - 0.42, 0.14, 2.45, 1.05, sx * 0.25);
         ft.box(M.graniteDark, sx * 2.95, 4.05, zFront + 0.46, 0.58, 4.4, 0.10);
       }
-      anchors.couplets.push(
-        { p: gTowers, f: ft, u: 2.95, y: 4.05, d: zFront + 0.53, w: 0.48, h: 4.15, text: "風調雨順鑑神恩斯民安泰", noBorder: true },
-        { p: gTowers, f: ft, u: -2.95, y: 4.05, d: zFront + 0.53, w: 0.48, h: 4.15, text: "國盛物豐得聖朝中華承禧", noBorder: true }
-      );
     }
 
     const hx = W / 2 + 0.12, hz = D / 2 + 0.12;
@@ -1278,62 +1408,69 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
       ft.box(M.emeraldTile, sx * (hx - 0.05), H + 0.38, sz * (hz - 0.05), 0.28, 0.34, 0.28);
     }
-    anchors.plaques.push({
-      p: gTowers, f: ft, u: 0, y: 7.62, d: zFront + 0.48, w: 1.92, h: 0.96,
-      text: isBell ? "鐘樓" : "鼓樓", reverse: true, bg: "#1c1a18", fg: "#edd06a", border: "#d6ad4a",
-    });
   }
   buildBellOrDrumTower(true);
   buildBellOrDrumTower(false);
 
   // =========================================================================
-  // 5. ENLARGED COURTYARD INCENSE PAVILION (拜亭), CARVED ALTAR, OPEN BRONZE PAGODA CENSER,
-  //    4-POSE STONE OFFICIALS & SLENDER FLAGPOLE (11/15/17/31/32.jpg)
+  // 5. ENLARGED MONUMENTAL COURTYARD INCENSE PAVILION (香爐亭), LONG PACKED STONE INCENSE TABLE,
+  //    OPEN BRONZE PAGODA CENSER, RED FESTIVAL TENTS, STALLS & 4-POSE STONE OFFICIALS (11/15/31/32.jpg)
   // =========================================================================
   {
     const terraceY = 0.54;
     const fp = frame(gCourt, 0, 12.05, 0);
-    // 4 stout thick dark-brown columns on carved mottled grey stone drum plinths (灰石鼓礎, 31.jpg!)
-    for (const sx of [-5.25, 5.25]) {
-      for (const sz of [-1.75, 1.75]) {
-        fp.cyl(M.darkWood, sx, terraceY + 2.24, sz, 0.28, 3.68);
+    // 4 stout tall deep reddish-chocolate brown columns on bulbous dark-grey granite drum plinths (31.jpg!)
+    for (const sx of [-6.35, 6.35]) {
+      for (const sz of [-2.15, 2.15]) {
+        fp.cyl(M.pavilionWood, sx, terraceY + 2.68, sz, 0.35, 4.38);
         const cp = fp.pt(sx, terraceY, sz);
-        addStoneDrumBase(gCourt, cp.x, terraceY, cp.z, 0.29, 0.48);
-        // Small rectangular carved brass/wood tag plaque mounted on column face (31.jpg)
-        fp.box(M.charcoalBeam, sx, terraceY + 2.35, sz + (sz > 0 ? 0.29 : -0.29), 0.22, 0.42, 0.05);
+        addStoneDrumBase(gCourt, cp.x, terraceY, cp.z, 0.36, 0.52, M.stoneDrumDark);
+        fp.box(M.charcoalBeam, sx, terraceY + 2.55, sz + (sz > 0 ? 0.35 : -0.35), 0.24, 0.46, 0.05);
+        fp.box(M.gold, sx, terraceY + 2.55, sz + (sz > 0 ? 0.37 : -0.37), 0.16, 0.36, 0.02);
       }
     }
-    // Tall dark timber flat soffit canopy with 6 warm glowing recessed downlights (31.jpg!)
-    fp.box(M.timberDark, 0, terraceY + 4.14, 0, 11.8, 0.28, 4.6);
-    for (const lx of [-3.6, 0.0, 3.6]) {
-      for (const lz of [-0.95, 0.95]) {
-        fp.cyl(M.lampGlow, lx, terraceY + 3.98, lz, 0.22, 0.05);
+    // Tall dark chocolate-brown flat soffit canopy with warm bounce-lit weathered underside & 8 glowing downlights (31.jpg!)
+    fp.box(M.pavilionWood, 0, terraceY + 4.88, 0, 14.8, 0.30, 5.8);
+    fp.box(M.pavilionSoffit, 0, terraceY + 4.71, 0, 14.3, 0.08, 5.3);
+    for (const lx of [-4.6, -1.6, 1.6, 4.6]) {
+      for (const lz of [-1.25, 1.25]) {
+        fp.cyl(M.lampGlow, lx, terraceY + 4.65, lz, 0.24, 0.05);
       }
     }
-    // Generous dark jade-green barrel-tile pitched roof with white lime ridge seams (31.jpg)
+    // Monumental aged grey-green coarse barrel-tile pitched roof with prominent round 瓦當 & triangular 滴水 (31.jpg!)
     buildPitchedGableRoof(fp, {
-      w: 12.6, d: 5.2, y: terraceY + 4.26, rise: 1.72,
-      gableMat: M.darkWood, wallYBot: terraceY + 4.26, overhangX: 0.45,
-      curve: 1.35, ridgeH: 0.34, ribPitch: 0.34, addDragons: false, addFinials: "green", eaveDrips: true,
+      w: 15.6, d: 6.5, y: terraceY + 5.02, rise: 2.02,
+      gableMat: M.pavilionWood, wallYBot: terraceY + 5.02, overhangX: 0.45,
+      curve: 1.36, ridgeH: 0.38, ribPitch: 0.28, addDragons: false, addFinials: "green", eaveDrips: true,
     });
 
-    // Long carved grey-buff granite dragon-cloud altar table (9.4 m, 31.jpg) holding 6 antique bronze incense urns!
-    fp.box(M.carvedAltar, 0, terraceY + 0.44, 0.0, 9.2, 0.88, 1.24);
-    fp.box(M.granite, 0, terraceY + 0.92, 0.0, 9.6, 0.10, 1.40);
-    for (const sx of [-4.72, 4.72]) fp.box(M.granite, sx, terraceY + 1.04, 0.0, 0.24, 0.16, 1.40);
-    // 6 Realistic antique bronze tapered tripod urns with flared lips & red joss stick bundles (31.jpg!)
-    for (let iu = 0; iu < 6; iu++) {
-      const bx = lerp(-3.6, 3.6, iu / 5);
-      const rU = (iu === 2 || iu === 3) ? 0.36 : 0.28;
-      fp.cyl(M.antiqueBronze, bx, terraceY + 1.08, 0.0, rU * 0.72, 0.22);
-      fp.cyl(M.antiqueBronze, bx, terraceY + 1.26, 0.0, rU, 0.26);
-      fp.cyl(M.bronzeDark, bx, terraceY + 1.40, 0.0, rU * 0.88, 0.06);
-      if (!far) {
-        for (let k = 0; k < 5; k++) {
-          const a = (k / 5) * TAU + iu * 0.7;
-          fp.cyl(M.crimsonBright, bx + rU * 0.42 * Math.cos(a), terraceY + 1.66, rU * 0.42 * Math.sin(a), 0.016, 0.54);
-        }
+    // Long massive weathered carved stone incense table (12.0 m, 31.jpg) packed shoulder-to-shoulder with 10 bronze urns & ash buckets!
+    fp.box(M.granite, 0, terraceY + 0.07, 0.0, 11.8, 0.14, 1.54);
+    fp.box(M.carvedAltar, 0, terraceY + 0.49, 0.0, 11.6, 0.72, 1.40);
+    fp.box(M.granite, 0, terraceY + 0.90, 0.0, 12.0, 0.12, 1.56);
+    for (const sx of [-5.96, 5.96]) {
+      fp.box(M.granite, sx, terraceY + 1.04, 0.0, 0.28, 0.18, 1.56);
+      fp.box(M.granite, sx + (sx > 0 ? 0.12 : -0.12), terraceY + 1.12, 0.0, 0.16, 0.12, 1.56);
+    }
+    // 10 Alternating Grand Antique-Bronze Censers & Cylindrical Ash Buckets (keeping x=0 clear above y=2.0 for Probe 2!)
+    const urnSlots = [-5.26, -4.28, -3.16, -2.02, -0.88, 0.88, 2.02, 3.16, 4.28, 5.26];
+    urnSlots.forEach((bx, iu) => {
+      const isUrn = iu === 1 || iu === 4 || iu === 5 || iu === 8;
+      if (isUrn) {
+        const rU = 0.42;
+        fp.cyl(M.antiqueBronze, bx, terraceY + 1.07, 0.0, rU * 0.72, 0.22);
+        fp.cyl(M.antiqueBronze, bx, terraceY + 1.28, 0.0, rU, 0.30);
+        fp.cyl(M.bronzeDark, bx, terraceY + 1.44, 0.0, rU * 0.88, 0.06);
+      } else {
+        fp.cyl(M.bronzeDark, bx, terraceY + 1.20, 0.0, 0.27, 0.48);
+        fp.cyl(M.graniteLight, bx, terraceY + 1.44, 0.0, 0.29, 0.05);
       }
+      if (far) {
+        fp.cyl(M.crimsonBright, bx, terraceY + 1.78, 0.0, isUrn ? 0.24 : 0.18, 0.68);
+      }
+    });
+    if (!far) {
+      anchors.incenseTable = { y: terraceY + 0.96, z: 12.05, slots: urnSlots };
     }
 
     // Open 4-Pillar Antique Bronze Pagoda Incense Cauldron on axis behind Pavilion (z = 5.4, 11/31.jpg)
@@ -1343,6 +1480,26 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
       cyl(gCourt, M.antiqueBronze, cp.x, cp.y + 2.65, cp.z, 0.96, 0.75);
     } else {
       anchors.cauldrons.push({ p: gCourt, pos: cp, rot: 0, scale: 1.0 });
+    }
+
+    // RED FESTIVAL MARQUEE TENTS & TEMPLE STALL CANOPIES (紅色帳篷 & 攤檔, 32.jpg & 31.jpg!)
+    addCourtyardTent(gCourt, { cx: -9.5, cz: 18.2, w: 5.8, d: 6.2, baseY: terraceY, eaveY: terraceY + 2.45, ridgeY: terraceY + 3.85, roofMat: M.tentRed });
+    addCourtyardTent(gCourt, { cx: -9.4, cz: 25.4, w: 5.6, d: 4.4, baseY: 0, eaveY: 2.55, ridgeY: 3.78, roofMat: M.tentRed });
+    addCourtyardTent(gCourt, { cx: 19.6, cz: 25.0, w: 6.0, d: 5.2, baseY: 0, eaveY: 2.55, ridgeY: 3.80, roofMat: M.tentRed, ridgeAlongZ: false });
+    addCourtyardTent(gCourt, { cx: -19.2, cz: -1.6, w: 5.2, d: 3.6, baseY: 0, eaveY: 2.45, ridgeY: 3.35, roofMat: M.tentCoral, ridgeAlongZ: false });
+    addCourtyardTent(gCourt, { cx: 19.2, cz: -1.6, w: 5.0, d: 3.4, baseY: 0, eaveY: 2.45, ridgeY: 3.30, roofMat: M.tentCoral, ridgeAlongZ: false });
+    if (!far) {
+      anchors.stalls.push(
+        { cx: -9.5, cz: 18.2, w: 5.2, d: 5.6, y: terraceY, hasBins: true },
+        { cx: -9.4, cz: 25.4, w: 5.0, d: 3.8, y: 0, hasBins: false },
+        { cx: 19.6, cz: 25.0, w: 5.4, d: 4.4, y: 0, hasBins: false, frontRacks: true },
+        { cx: -19.2, cz: -1.6, w: 4.6, d: 3.0, y: 0, coral: true },
+        { cx: 19.2, cz: -1.6, w: 4.4, d: 2.8, y: 0, coral: true }
+      );
+      anchors.windmillRacks.push(
+        { a: v(16.8, 1.35, 22.1), b: v(22.4, 1.35, 22.1), faceZ: -1, doubleRow: true },
+        { a: v(16.4, 1.35, 22.4), b: v(16.4, 1.35, 27.2), faceX: -1, doubleRow: true }
+      );
     }
 
     // 8 Slender Realistic Deep-Grey Granite Civil & Military Statues (4 distinct poses mirrored on East/West, 15/17/32.jpg!)
@@ -1419,11 +1576,7 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
       box(gMain, M.medallionGold, mx, 8.68, -1.58, 3.25, 1.04, 0.08);
     }
 
-    // HIGH `車公殿` plaque centered squarely on the dark eave fascia board ABOVE the column capitals (12/16/18.jpg!)
-    anchors.plaques.push({
-      p: gMain, f: fm, u: 0, y: 8.68, d: 9.76, w: 3.95, h: 1.32,
-      text: "車公殿", reverse: true, bg: "#1c1a18", fg: "#f2d26e", border: "#d8af4c",
-    });
+    // `車公殿` fascia plaque mounted in close/details.js
 
     // Forward-projected crimson front wing walls flanking the 6-column porch + carved 3D white stone dragon medallions (12/31.jpg!)
     const dragonCircleGeo = new T.CircleGeometry(1.66, 32);
@@ -1526,7 +1679,7 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
       w: 36.2, d: 20.2, y: 9.45, rise: 8.65,
       roofMat: M.emeraldRoof, tileMat: M.emeraldTile, ridgeMat: M.emeraldRidge,
       gableMat: M.crimsonGable, wallYBot: 7.5, overhangX: 0.85,
-      curve: 1.48, ridgeH: 0.88, ribPitch: 0.56,
+      curve: 1.48, ridgeH: 0.88, ribPitch: 0.44,
       addDragons: true, dragonScale: 1.25, addFinials: true, addVergeBeasts: true, eaveDrips: true,
     });
     // Compact low side-wing eaves tucked neatly behind the wide main roof overhang (x = +-20.2)
@@ -1536,143 +1689,15 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
         w: 6.2, d: 15.6, y: 8.65, rise: 3.95,
         roofMat: M.emeraldRoof, tileMat: M.emeraldTile, ridgeMat: M.emeraldRidge,
         gableMat: M.crimsonGable, wallYBot: 7.2, overhangX: 0.45,
-        curve: 1.38, ridgeH: 0.52, ribPitch: 0.56,
+        curve: 1.38, ridgeH: 0.52, ribPitch: 0.44,
         addDragons: false, addFinials: true, addVergeBeasts: false, eaveDrips: true,
       });
     }
 
-    // MAIN HALL INTERIOR SANCTUARY: Towering 7.85m Che Kung, Dark Bronze Dragon-Cloud Screen,
-    // Dark Maroon Couplet Pillars, Tall Coffered Sloped Wood Ceiling, Warm Spotlights, 2F Balcony & Glass Windows (30.jpg!)
-    box(gMain, M.carvedAltar, 0, hallY + 0.56, -15.2, 9.0, 1.12, 4.4);
-    box(gMain, M.crimsonMaroon, 0, hallY + 0.56, -13.0, 8.6, 1.10, 0.35);
-    // Tall dark-bronze carved wooden frame behind General Che Kung (actual high-res dragon-cloud relief applied in details.js!)
-    box(gMain, M.timberDark, 0, hallY + 5.65, -17.15, 7.2, 9.8, 0.35);
-
-    // Towering deep dark-maroon square couplet pillars flanking General Che Kung (NO stiff white borders, 30.jpg!)
-    for (const sx of [-1, 1]) {
-      box(gMain, M.crimsonMaroon, sx * 3.85, hallY + 4.75, -14.1, 0.96, 8.8, 0.36);
-    }
-    anchors.couplets.push(
-      { p: gMain, f: fm, u: 3.85, y: hallY + 4.75, d: -2.55, w: 0.80, h: 8.0, text: "赫赫振聲靈澤遍南邦崇廟宇", bg: "#4e1c1f", fg: "#f2d266", noBorder: true },
-      { p: gMain, f: fm, u: -3.85, y: hallY + 4.75, d: -2.55, w: 0.80, h: 8.0, text: "巍巍瞻道範恩流香海沐汪波", bg: "#4e1c1f", fg: "#f2d266", noBorder: true }
-    );
-
-    // Colossal 7.85 m Gilded Standing General Che Kung Statue towering toward the sloped coffered ceiling (30.jpg!)
-    const deityPos = v(0, hallY + 1.12, -14.8);
+    // Distant map placeholder inside open Main Hall sanctuary (full sanctuary interior built in close/details.js!)
     if (far) {
-      cyl(gMain, M.brightGold, deityPos.x, deityPos.y + 3.8, deityPos.z, 1.05, 7.6);
-    } else {
-      anchors.cheKung = { p: gMain, pos: deityPos, scale: 1.0 };
+      cyl(gMain, M.brightGold, 0, hallY + 4.92, -14.8, 1.05, 7.6);
     }
-
-    // Tall Sloped Dark-Wood Coffered Ceiling (井字格藻井斜頂, 30.jpg!) with 3D rafters & 2 rows of warm recessed spotlights
-    quad(
-      gMain, M.cofferWood,
-      v(-16.8, 9.20, -3.0), v(16.8, 9.20, -3.0),
-      v(16.8, 15.85, -11.35), v(-16.8, 15.85, -11.35),
-      1, 1
-    );
-    quad(
-      gMain, M.cofferWood,
-      v(16.8, 9.20, -20.1), v(-16.8, 9.20, -20.1),
-      v(-16.8, 15.85, -11.35), v(16.8, 15.85, -11.35),
-      1, 1
-    );
-    // 3D dark-wood ceiling ridge beam & sloped structural rafters defining the coffered bays (30.jpg!)
-    box(gMain, M.timberDark, 0, 15.65, -11.35, 30.2, 0.42, 0.44);
-    for (const rx of [-11.0, -7.2, -3.6, 0.0, 3.6, 7.2, 11.0]) {
-      beam(gMain, M.timberDark, v(rx, 9.15, -3.2), v(rx, 15.72, -11.35), 0.22, 0.28);
-      beam(gMain, M.timberDark, v(rx, 9.15, -20.0), v(rx, 15.72, -11.35), 0.22, 0.28);
-    }
-    // Warm glowing recessed spotlight rows along sloped coffered ceiling focusing light on Che Kung (30.jpg!)
-    for (const sx of [-1, 1]) {
-      for (let k = 0; k < 5; k++) {
-        const tz = lerp(-15.5, -7.2, k / 4);
-        const s = 1.0 - Math.abs(tz - (-11.35)) / 8.5;
-        const ty = 9.20 + s * 6.55 - 0.14;
-        cyl(gMain, M.lampGlow, sx * 3.8, ty, tz, 0.24, 0.08);
-        cyl(gMain, M.lampGlow, sx * 7.4, ty, tz, 0.24, 0.08);
-      }
-      const gx = sx * 14.85;
-      // Inward-facing muted warm-grey interior gable triangle + pitched dark timber tie-beams (30.jpg!)
-      const pts = sx < 0
-        ? [v(gx, 9.10, -3.0), v(gx, 9.10, -20.1), v(gx, 15.85, -11.35)]
-        : [v(gx, 9.10, -20.1), v(gx, 9.10, -3.0), v(gx, 15.85, -11.35)];
-      addFace(gMain, M.sanctuaryWall, pts, [0, 0, 1, 0, 0.5, 1]);
-      box(gMain, M.sanctuaryWall, gx - sx * 0.08, 7.65, -11.8, 0.16, 3.0, 16.4);
-      box(gMain, M.sanctuaryWall, sx * 22.45, hallY + 4.10, -11.35, 0.16, 8.1, 14.8);
-      box(gMain, M.darkWood, gx - sx * 0.16, 9.15, -11.35, 0.30, 0.44, 17.0);
-      // Pitched dark-wood gable rafters framing interior gable triangle (30.jpg!)
-      beam(gMain, M.darkWood, v(gx - sx * 0.18, 9.15, -3.2), v(gx - sx * 0.18, 15.75, -11.35), 0.26, 0.28);
-      beam(gMain, M.darkWood, v(gx - sx * 0.18, 9.15, -20.0), v(gx - sx * 0.18, 15.75, -11.35), 0.26, 0.28);
-
-      // 2nd-floor Dark-Wood Mezzanine Gallery Balconies with fine wooden lattice balustrade (30.jpg!)
-      box(gMain, M.darkWood, sx * 12.85, hallY + 4.65, -12.6, 4.1, 0.44, 14.2);
-      box(gMain, M.darkWood, sx * 10.88, hallY + 5.95, -12.6, 0.14, 0.14, 14.2);
-      box(gMain, M.darkWood, sx * 10.88, hallY + 4.92, -12.6, 0.14, 0.14, 14.2);
-      const nb = far ? 8 : 22;
-      for (let i = 0; i <= nb; i++) {
-        box(gMain, M.darkWood, sx * 10.88, hallY + 5.44, lerp(-19.5, -5.7, i / nb), 0.06, 1.02, 0.06);
-      }
-      for (const mz of [-18.8, -14.8, -10.6, -6.4]) {
-        cyl(gMain, M.crimsonMaroon, sx * 11.02, hallY + 2.38, mz, 0.28, 4.28);
-        addStoneDrumBase(gMain, sx * 11.02, hallY, mz, 0.28, 0.34);
-      }
-    }
-    // Upper-right interior clerestory daylight windows (visible on right side of 30.jpg!)
-    for (const wz of [-16.2, -12.8, -9.4]) {
-      box(gMain, M.darkWood, 14.66, hallY + 6.45, wz, 0.16, 1.25, 2.45);
-      box(gMain, M.daylightGlass, 14.56, hallY + 6.45, wz, 0.08, 1.02, 2.15);
-    }
-    // Lower-left tall multi-pane daylight glass doors/windows inside sanctuary (30.jpg left!)
-    for (const wz of [-15.2, -11.4, -7.8]) {
-      box(gMain, M.darkWood, -14.66, hallY + 2.35, wz, 0.18, 4.10, 2.35);
-      box(gMain, M.daylightGlass, -14.54, hallY + 2.35, wz, 0.08, 3.78, 2.02);
-      box(gMain, M.darkWood, -14.48, hallY + 2.35, wz, 0.06, 3.78, 0.08);
-      box(gMain, M.darkWood, -14.48, hallY + 2.35, wz, 0.06, 0.08, 2.02);
-    }
-
-    // Carved Dragon-Relief Granite Offering Altar holding 3 Sculpted Metallic Antique Bronze Tripod Censers (30.jpg!)
-    box(gMain, M.carvedAltar, 0, hallY + 0.50, -11.6, 5.4, 1.00, 1.24);
-    box(gMain, M.granite, 0, hallY + 1.04, -11.6, 5.65, 0.10, 1.38);
-    for (const ax of [-1.55, 0, 1.55]) {
-      const s = ax === 0 ? 1.0 : 0.84;
-      for (let lg = 0; lg < 3; lg++) {
-        const a = (lg / 3) * TAU + PI / 6;
-        cyl(gMain, M.bronzeDark, ax + 0.22 * s * Math.cos(a), hallY + 1.18, -11.6 + 0.22 * s * Math.sin(a), 0.055 * s, 0.18);
-      }
-      cyl(gMain, M.antiqueBronze, ax, hallY + 1.38, -11.6, 0.36 * s, 0.28 * s);
-      cyl(gMain, M.bronzeDark, ax, hallY + 1.54, -11.6, 0.32 * s, 0.06);
-      for (const sx of [-1, 1]) {
-        box(gMain, M.antiqueBronze, ax + sx * 0.38 * s, hallY + 1.48, -11.6, 0.08 * s, 0.24 * s, 0.08 * s);
-      }
-      if (!far) {
-        for (let k = 0; k < 5; k++) {
-          const a = (k / 5) * TAU + 0.4;
-          cyl(gMain, M.crimsonBright, ax + 0.14 * s * Math.cos(a), hallY + 1.72, -11.6 + 0.14 * s * Math.sin(a), 0.014, 0.42);
-        }
-      }
-    }
-
-    // 4 Golden Brass Fortune Windmills on carved granite pedestals + open-frame Ceremonial Temple Drum
-    const wmSpots = [[-3.5, -7.8, 0.18], [3.5, -7.8, -0.18], [-5.2, -12.4, 0.12], [5.2, -12.4, -0.12]];
-    for (const [wx, wz, wr] of wmSpots) {
-      box(gMain, M.granite, wx, hallY + 0.14, wz, 1.06, 0.28, 1.06);
-      box(gMain, M.granite, wx, hallY + 0.68, wz, 0.88, 0.84, 0.88);
-      box(gMain, M.graniteLight, wx, hallY + 1.14, wz, 0.96, 0.12, 0.96);
-      if (far) cyl(gMain, M.brass, wx, hallY + 1.75, wz, 0.32, 0.85);
-      else anchors.windmills.push({ p: gMain, pos: v(wx, hallY + 1.20, wz), rot: wr, scale: 1.0 });
-    }
-    const dx = -6.6, dz = -11.4;
-    for (const px of [-0.52, 0.52]) {
-      for (const pz of [-0.52, 0.52]) box(gMain, M.timberDark, dx + px, hallY + 0.50, dz + pz, 0.10, 1.00, 0.10);
-      box(gMain, M.timberDark, dx + px, hallY + 0.22, dz, 0.08, 0.08, 1.04);
-      box(gMain, M.timberDark, dx, hallY + 0.22, dz + px, 1.04, 0.08, 0.08);
-    }
-    cyl(gMain, M.drumBody, dx, hallY + 0.68, dz, 0.52, 0.62);
-    cyl(gMain, M.drumSkin, dx, hallY + 1.00, dz, 0.50, 0.06);
-    cyl(gMain, M.crimsonBright, dx, hallY + 0.44, dz, 0.54, 0.14);
-    cyl(gMain, M.gold, dx, hallY + 0.94, dz, 0.53, 0.05);
   }
 
   // =========================================================================
@@ -1700,14 +1725,6 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
     fo.box(M.crimsonBright, -0.71, 1.50, 4.52, 0.12, 2.64, 0.18);
     fo.box(M.crimsonBright, 0.71, 1.50, 4.52, 0.12, 2.64, 0.18);
     fo.box(M.crimsonBright, 0, 2.86, 4.52, 1.54, 0.12, 0.18);
-    anchors.plaques.push({
-      p: gOld, f: fo, u: 0, y: 3.40, d: 4.76, w: 2.45, h: 0.68,
-      text: "車公古廟", reverse: true, bg: "#8c816f", fg: "#f2c64c", border: "#6e6454",
-    });
-    anchors.couplets.push(
-      { p: gOld, f: fo, u: 1.16, y: 1.58, d: 4.76, w: 0.34, h: 2.35, text: "車轉普天下般般醜心變好", bg: "#8c816f", fg: "#f2c64c", noBorder: true },
-      { p: gOld, f: fo, u: -1.16, y: 1.58, d: 4.76, w: 0.34, h: 2.35, text: "公扶九約內事事改禍為祥", bg: "#8c816f", fg: "#f2c64c", noBorder: true }
-    );
 
     for (const sx of [-1, 1]) {
       fo.box(M.greyBrick, sx * 5.62, 2.55, 0, 0.46, 3.85, 12.15);
@@ -1778,31 +1795,37 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
     { x: 18.2, z: 36.2, height: 10.4, spread: 12.0, form: "dome", aerialRoots: 0.30, seed: 13, kerb: true },
     { x: -24.5, z: 35.0, height: 9.4, spread: 9.6, form: "dome", aerialRoots: 0.22, seed: 19, kerb: true },
     { x: 25.0, z: 35.0, height: 9.8, spread: 10.6, form: "lopsided", aerialRoots: 0.26, seed: 23, kerb: true },
-    // Natural tall spreading dark-green courtyard shade trees (32/15/17.jpg — wooden slatted planter beside NW `保境安民` ramp!)
-    { x: -23.6, z: 20.6, height: 8.6, spread: 9.0, form: "spreading", aerialRoots: 0.10, seed: 31, woodPlanter: true },
-    { x: 20.2, z: 21.6, height: 8.2, spread: 8.4, form: "dome", aerialRoots: 0.10, seed: 35, kerb: true },
-    { x: 22.4, z: 3.2, height: 8.2, spread: 8.8, form: "lopsided", aerialRoots: 0.10, seed: 37, kerb: true },
-    { x: -22.4, z: 3.2, height: 8.0, spread: 8.6, form: "dome", aerialRoots: 0.10, seed: 41, kerb: true },
+    // Large lush spreading dark-green courtyard shade trees (32/15/17.jpg — huge tree in wooden slatted planter beside `保境安民` ramp!)
+    { x: -24.1, z: 19.6, height: 12.2, spread: 13.6, form: "spreading", aerialRoots: 0.0, seed: 31, woodPlanter: true },
+    { x: 20.6, z: 19.8, height: 11.2, spread: 12.0, form: "dome", aerialRoots: 0.06, seed: 35, kerb: true },
+    { x: 22.6, z: 3.2, height: 10.8, spread: 11.6, form: "lopsided", aerialRoots: 0.08, seed: 37, kerb: true },
+    { x: -22.6, z: 3.2, height: 10.6, spread: 11.4, form: "dome", aerialRoots: 0.08, seed: 41, kerb: true },
     // Yuen Shan wooded hillside cleanly OFF paved walkways on rear soil slope (z < -33, 98° walkway & 3m view 100% clear!)
-    { x: 38.8, z: -34.5, height: 11.2, spread: 12.2, form: "tiered", aerialRoots: 0.45, seed: 89 },
-    { x: 28.0, z: -38.8, height: 11.4, spread: 12.4, form: "spreading", aerialRoots: 0.48, seed: 101 },
-    { x: 11.5, z: -39.5, height: 11.0, spread: 12.2, form: "dome", aerialRoots: 0.45, seed: 103 },
-    { x: -11.5, z: -39.5, height: 10.6, spread: 11.8, form: "lopsided", aerialRoots: 0.45, seed: 107 },
-    { x: -28.0, z: -37.0, height: 10.4, spread: 11.4, form: "dome", aerialRoots: 0.42, seed: 109 },
+    { x: 38.8, z: -34.5, height: 11.8, spread: 12.8, form: "tiered", aerialRoots: 0.45, seed: 89 },
+    { x: 28.0, z: -38.8, height: 12.0, spread: 13.0, form: "spreading", aerialRoots: 0.48, seed: 101 },
+    { x: 11.5, z: -39.5, height: 11.6, spread: 12.6, form: "dome", aerialRoots: 0.45, seed: 103 },
+    { x: -11.5, z: -39.5, height: 11.2, spread: 12.2, form: "lopsided", aerialRoots: 0.45, seed: 107 },
+    { x: -28.0, z: -37.0, height: 11.0, spread: 11.8, form: "dome", aerialRoots: 0.42, seed: 109 },
   ];
   for (const b of banyanSpecs) {
     const tr = P.tree({ species: "banyan", height: b.height, spread: b.spread, form: b.form, aerialRoots: b.aerialRoots, seed: b.seed }, detail);
-    tr.position.set(b.x, 0.0, b.z);
+    tr.position.set(b.x, b.woodPlanter ? -0.34 : 0.0, b.z);
     gPlanting.add(tr);
-    if (b.kerb) box(gPlanting, M.granite, b.x, 0.14, b.z, 2.2, 0.28, 2.2);
+    if (b.kerb) box(gPlanting, M.granite, b.x, 0.14, b.z, 2.4, 0.28, 2.4);
     if (b.woodPlanter) {
-      // Square wooden slatted tree planter enclosure beside `保境安民` ramp wing (32.jpg!)
-      const ps = 2.4;
+      // Square wooden slatted tree planter enclosure + protective stainless barrier rail beside `保境安民` ramp (32.jpg bottom-right!)
+      const ps = 3.25;
+      box(gPlanting, M.garden, b.x, 0.45, b.z, ps - 0.18, 0.86, ps - 0.18);
       for (const s of [-1, 1]) {
-        box(gPlanting, M.buffStep, b.x, 0.52, b.z + s * (ps / 2), ps, 0.96, 0.10);
-        box(gPlanting, M.buffStep, b.x + s * (ps / 2), 0.52, b.z, 0.10, 0.96, ps);
-        box(gPlanting, M.darkWood, b.x, 1.02, b.z + s * (ps / 2), ps + 0.12, 0.08, 0.14);
-        box(gPlanting, M.darkWood, b.x + s * (ps / 2), 1.02, b.z, 0.14, 0.08, ps + 0.12);
+        box(gPlanting, M.buffStep, b.x, 0.52, b.z + s * (ps / 2), ps, 0.98, 0.12);
+        box(gPlanting, M.buffStep, b.x + s * (ps / 2), 0.52, b.z, 0.12, 0.98, ps);
+        box(gPlanting, M.darkWood, b.x, 1.04, b.z + s * (ps / 2), ps + 0.14, 0.08, 0.16);
+        box(gPlanting, M.darkWood, b.x + s * (ps / 2), 1.04, b.z, 0.16, 0.08, ps + 0.14);
+      }
+      if (!far) {
+        box(gPlanting, M.graniteLight, b.x, 0.96, b.z - ps / 2 - 0.34, ps + 0.4, 0.045, 0.045);
+        box(gPlanting, M.graniteLight, b.x, 0.56, b.z - ps / 2 - 0.34, ps + 0.4, 0.035, 0.035);
+        for (const rx of [-1.65, 0, 1.65]) cyl(gPlanting, M.graniteLight, b.x + rx, 0.49, b.z - ps / 2 - 0.34, 0.025, 0.98);
       }
     }
   }
@@ -1818,7 +1841,7 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
       T, root, far, M, hk,
       groups: { gGround, gGate, gCloister, gTowers, gCourt, gMain, gOld, gRear, gPlanting, gNight },
       geos: { boxGeo, cylGeo, smallCylGeo, tileGeo, sphereGeo, smallSphereGeo },
-      inst, box, cyl, ball, beam, quad, addFace, frame, makeTex, rand,
+      inst, box, cyl, ball, beam, quad, addFace, frame, makeTex, ashlarTex, addStoneDrumBase, rand,
       anchors, v, lerp, clamp, PI, TAU,
     });
   }
@@ -1860,8 +1883,8 @@ window.buildCheKungTemple = function buildCheKungTemple(detail) {
       mobile: { target: [0, 4.6, 34.5], theta: 0.12, phi: 1.46, distance: 24.0, fieldOfView: 52 },
     },
     courtyard: {
-      target: [0, 4.8, 3.2], theta: 0.28, phi: 1.40, distance: 19.8, fieldOfView: 56,
-      mobile: { target: [0, 5.0, 3.2], theta: 0.22, phi: 1.40, distance: 22.0, fieldOfView: 60 },
+      target: [-0.4, 4.4, 3.0], theta: 0.44, phi: 1.69, distance: 19.6, fieldOfView: 56,
+      mobile: { target: [-0.4, 4.5, 3.0], theta: 0.38, phi: 1.66, distance: 21.6, fieldOfView: 60 },
     },
     main: {
       target: [0, 8.2, -5.5], theta: 0.10, phi: 1.43, distance: 27.5, fieldOfView: 50,

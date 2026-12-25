@@ -5,11 +5,228 @@
  * Bell Tower brass-studded arched doors, forecourt white diamond-lattice fence & calligraphic plaques. */
 window.cheKungCloseDetails = function cheKungCloseDetails(api) {
   const {
-    T, M, hk, groups, geos, inst, box, cyl, ball, addFace, makeTex, rand,
-    anchors, v, lerp, PI, TAU,
+    T, M, hk, groups, geos, inst, box, cyl, ball, beam, quad, addFace, frame, makeTex, ashlarTex, addStoneDrumBase, rand,
+    anchors, v, lerp, clamp, PI, TAU,
   } = api;
-  const { gGate, gCloister, gTowers, gMain, gOld, gNight } = groups;
-  const { smallSphereGeo } = geos;
+  const { gGate, gCloister, gTowers, gCourt, gMain, gOld, gPlanting, gNight } = groups;
+  const { smallSphereGeo, smallCylGeo, tileGeo } = geos;
+
+  // Forecourt street furniture (bollards, 4-globe staggered lamps & right-side open shelter) + temple plaques/couplets (close-only!)
+  {
+    for (let i = -8; i <= 8; i++) {
+      const bx = i * 2.15;
+      cyl(gGate, M.charcoalBeam, bx, 0.42, 37.9, 0.055, 0.84);
+      inst(gGate, smallCylGeo, M.gold, bx, 0.72, 37.9, 0.060, 0.08, 0.060);
+    }
+    for (const lx of [-10.4, 10.4]) {
+      cyl(gGate, M.charcoalBeam, lx, 2.25, 37.7, 0.08, 4.5);
+      for (const [dx, dy, dz] of [[-0.52, 4.28, 0.0], [0.52, 4.28, 0.0], [0.0, 4.58, 0.46], [0.0, 3.88, -0.42]]) {
+        beam(gGate, M.charcoalBeam, v(lx, dy - 0.35, 37.7), v(lx + dx, dy - 0.14, 37.7 + dz), 0.045, 0.045);
+        ball(gGate, M.plasterWhite, lx + dx, dy, 37.7 + dz, 0.20, 0.20, 0.20);
+      }
+    }
+    const fsh = frame(gGate, 15.2, 37.6, 0);
+    for (const sx of [-1.8, 1.8]) for (const sz of [-1.2, 1.2]) {
+      fsh.cyl(M.charcoalBeam, sx, 1.35, sz, 0.08, 2.70);
+      fsh.cyl(M.plasterWhite, sx, 2.30, sz, 0.10, 0.55);
+    }
+    fsh.box(M.graniteLight, 0, 2.72, 0, 4.2, 0.14, 3.0);
+    fsh.box(M.flatRoof, 0, 3.12, 0, 3.0, 0.66, 2.1);
+
+    const fg = frame(gGate, 0, 31.15, 0);
+    const fs = frame(gGate, -14.8, 28.0, 0);
+    const fm = frame(gMain, 0, -11.35, 0);
+    const fo = frame(gOld, 0, -30.68, 0);
+    const fBell = frame(gTowers, 28.0, 12.1, -PI / 2);
+    const fDrum = frame(gTowers, -28.3, 11.1, PI / 2);
+    anchors.plaques.push(
+      { p: gGate, f: fg, u: 0, y: 5.98, d: 5.31, w: 2.95, h: 0.90, text: "車公廟", reverse: true, bg: "#1c1a18", fg: "#edd06a", border: "#b89642" },
+      { p: gGate, f: fs, u: 0, y: 6.95, d: -3.18, w: 2.85, h: 1.16, text: "保境安民", reverse: true, back: true, bg: "#1c1a18", fg: "#edd06a", border: "#b89642" },
+      { p: gTowers, f: fBell, u: 0, y: 7.62, d: 3.83, w: 1.92, h: 0.96, text: "鐘樓", reverse: true, bg: "#1c1a18", fg: "#edd06a", border: "#d6ad4a" },
+      { p: gTowers, f: fDrum, u: 0, y: 7.62, d: 3.83, w: 1.92, h: 0.96, text: "鼓樓", reverse: true, bg: "#1c1a18", fg: "#edd06a", border: "#d6ad4a" },
+      { p: gMain, f: fm, u: 0, y: 8.68, d: 9.76, w: 3.95, h: 1.32, text: "車公殿", reverse: true, bg: "#1c1a18", fg: "#f2d26e", border: "#d8af4c" },
+      { p: gOld, f: fo, u: 0, y: 3.40, d: 4.76, w: 2.45, h: 0.68, text: "車公古廟", reverse: true, bg: "#8c816f", fg: "#f2c64c", border: "#6e6454" }
+    );
+    anchors.couplets.push(
+      { p: gGate, f: fg, u: 5.22, y: 2.55, d: 5.22, w: 0.64, h: 4.02, text: "萬載英靈赫濯消磨", noBorder: true },
+      { p: gGate, f: fg, u: -5.22, y: 2.55, d: 5.22, w: 0.64, h: 4.02, text: "千秋德澤昭彰蔭", noBorder: true },
+      { p: gGate, f: fg, u: -4.55, y: 2.75, d: -5.21, w: 0.56, h: 3.70, text: "車轉普天下般般醜心變好", back: true, noBorder: true },
+      { p: gGate, f: fg, u: 4.55, y: 2.75, d: -5.21, w: 0.56, h: 3.70, text: "公扶九約內事事改禍為祥", back: true, noBorder: true },
+      { p: gOld, f: fo, u: 1.16, y: 1.58, d: 4.76, w: 0.34, h: 2.35, text: "車轉普天下般般醜心變好", bg: "#8c816f", fg: "#f2c64c", noBorder: true },
+      { p: gOld, f: fo, u: -1.16, y: 1.58, d: 4.76, w: 0.34, h: 2.35, text: "公扶九約內事事改禍為祥", bg: "#8c816f", fg: "#f2c64c", noBorder: true }
+    );
+  }
+
+  // Attach offloaded close-only architectural & ground textures (keeps che-kung-temple.js < 100 KB!)
+  {
+    const sfTex = ashlarTex([96, 100, 103], "#464a4d", 6, 6, 14); sfTex.repeat.set(7, 5);
+    M.sanctuaryFloor.color.set("#a2a6aa"); M.sanctuaryFloor.map = sfTex; M.sanctuaryFloor.needsUpdate = true;
+
+    const pebTex = makeTex(256, 256, (c, W, H) => {
+      c.fillStyle = "#767974"; c.fillRect(0, 0, W, H);
+      for (let k = 0; k < 420; k++) {
+        const g = 92 + Math.floor(rand() * 56);
+        c.fillStyle = `rgb(${g},${g + 1},${g - 2})`;
+        c.beginPath(); c.ellipse(rand() * W, rand() * H, 3 + rand() * 5, 2.5 + rand() * 4, rand() * PI, 0, TAU); c.fill();
+      }
+    });
+    pebTex.repeat.set(8, 6);
+    M.pebble.map = pebTex; M.pebble.needsUpdate = true;
+
+    const gutTex = makeTex(128, 128, (c, W, H) => {
+      c.fillStyle = "#2b2e30"; c.fillRect(0, 0, W, H);
+      c.fillStyle = "#6e7478";
+      for (let y = 0; y < H; y += 10) c.fillRect(0, y, W, 4);
+      c.fillRect(0, 0, 10, H); c.fillRect(W - 10, 0, 10, H);
+    });
+    gutTex.repeat.set(1, 56);
+    M.gutter.color.set("#8a9096"); M.gutter.map = gutTex; M.gutter.needsUpdate = true;
+
+    const gbTex = ashlarTex([144, 142, 136], "#cfccc2", 14, 6, 18); gbTex.repeat.set(3, 2);
+    M.greyBrick.color.set("#d2d2cc"); M.greyBrick.map = gbTex; M.greyBrick.needsUpdate = true;
+
+    const bsTex = ashlarTex([196, 182, 148], "#7e725c", 12, 12, 14); bsTex.repeat.set(3, 2);
+    M.buffStep.color.set("#d6cbb4"); M.buffStep.map = bsTex; M.buffStep.needsUpdate = true;
+    M.rampTile.color.set("#ddd9ce"); M.rampTile.map = bsTex; M.rampTile.needsUpdate = true;
+
+    const sdTex = makeTex(256, 256, (c, W, H) => {
+      c.fillStyle = "#949892"; c.fillRect(0, 0, W, H);
+      for (let k = 0; k < 3200; k++) {
+        const g = k % 5 === 0 ? 194 : k % 2 ? 132 : 96;
+        c.fillStyle = `rgba(${g},${g + 1},${g - 1},0.34)`;
+        c.fillRect(rand() * W, rand() * H, 0.9 + rand() * 1.9, 0.9 + rand() * 1.9);
+      }
+    });
+    sdTex.repeat.set(2, 2);
+    M.stoneDrum.color.set("#c8ccc6"); M.stoneDrum.map = sdTex; M.stoneDrum.bumpMap = sdTex; M.stoneDrum.bumpScale = 0.018; M.stoneDrum.needsUpdate = true;
+    M.stoneDrumDark.color.set("#6a6e6d"); M.stoneDrumDark.map = sdTex; M.stoneDrumDark.bumpMap = sdTex; M.stoneDrumDark.bumpScale = 0.022; M.stoneDrumDark.needsUpdate = true;
+
+    const wgTex = makeTex(256, 256, (c, W, H) => {
+      c.fillStyle = "#52322b"; c.fillRect(0, 0, W, H);
+      for (let y = 0; y < H; y += 3) {
+        c.fillStyle = rand() > 0.5 ? "rgba(32,16,12,0.22)" : "rgba(116,76,64,0.15)";
+        c.fillRect(0, y, W, 1.6);
+      }
+    });
+    wgTex.repeat.set(2, 2);
+    M.darkWood.color.set("#9a7e76"); M.darkWood.map = wgTex; M.darkWood.needsUpdate = true;
+    M.pavilionWood.color.set("#a87b70"); M.pavilionWood.map = wgTex; M.pavilionWood.needsUpdate = true;
+
+    // Circular stamped eave drip-tile medallion texture (瓦當, 31.jpg!)
+    const wadangTex = makeTex(128, 128, (c, W, H) => {
+      const cx = W / 2, cy = H / 2;
+      c.fillStyle = "#53695d"; c.fillRect(0, 0, W, H);
+      c.fillStyle = "#8a9d92"; c.beginPath(); c.arc(cx, cy, 60, 0, TAU); c.fill();
+      c.fillStyle = "#314239"; c.beginPath(); c.arc(cx, cy, 48, 0, TAU); c.fill();
+      c.strokeStyle = "#8ea196"; c.lineWidth = 6; c.beginPath(); c.arc(cx, cy, 34, 0, TAU); c.stroke();
+      c.fillStyle = "#7a9084"; c.beginPath(); c.arc(cx, cy, 18, 0, TAU); c.fill();
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * TAU;
+        c.fillStyle = "#95a89d"; c.beginPath(); c.arc(cx + Math.cos(a) * 26, cy + Math.sin(a) * 26, 5.5, 0, TAU); c.fill();
+      }
+    }, false);
+    M.wadang.map = wadangTex; M.wadang.bumpMap = wadangTex; M.wadang.bumpScale = 0.024; M.wadang.needsUpdate = true;
+  }
+
+  // Build Main Hall Interior Sanctuary (close-only — zero map script bloat, identical in mapExterior & viewer!)
+  {
+    const hallY = 0.84;
+    const fm = frame(gMain, 0, -11.35, 0);
+    box(gMain, M.carvedAltar, 0, hallY + 0.56, -15.2, 9.0, 1.12, 4.4);
+    box(gMain, M.crimsonMaroon, 0, hallY + 0.56, -13.0, 8.6, 1.10, 0.35);
+    box(gMain, M.timberDark, 0, hallY + 5.65, -17.15, 7.2, 9.8, 0.35);
+    for (const sx of [-1, 1]) {
+      box(gMain, M.crimsonMaroon, sx * 3.85, hallY + 4.75, -14.1, 0.96, 8.8, 0.36);
+    }
+    anchors.couplets.push(
+      { p: gMain, f: fm, u: 3.85, y: hallY + 4.75, d: -2.55, w: 0.80, h: 8.0, text: "赫赫振聲靈澤遍南邦崇廟宇", bg: "#4e1c1f", fg: "#f2d266", noBorder: true },
+      { p: gMain, f: fm, u: -3.85, y: hallY + 4.75, d: -2.55, w: 0.80, h: 8.0, text: "巍巍瞻道範恩流香海沐汪波", bg: "#4e1c1f", fg: "#f2d266", noBorder: true }
+    );
+    anchors.cheKung = { p: gMain, pos: v(0, hallY + 1.12, -14.8), scale: 1.0 };
+
+    quad(gMain, M.cofferWood, v(-16.8, 9.20, -3.0), v(16.8, 9.20, -3.0), v(16.8, 15.85, -11.35), v(-16.8, 15.85, -11.35), 1, 1);
+    quad(gMain, M.cofferWood, v(16.8, 9.20, -20.1), v(-16.8, 9.20, -20.1), v(-16.8, 15.85, -11.35), v(16.8, 15.85, -11.35), 1, 1);
+    box(gMain, M.timberDark, 0, 15.65, -11.35, 30.2, 0.42, 0.44);
+    for (const rx of [-11.0, -7.2, -3.6, 0.0, 3.6, 7.2, 11.0]) {
+      beam(gMain, M.timberDark, v(rx, 9.15, -3.2), v(rx, 15.72, -11.35), 0.22, 0.28);
+      beam(gMain, M.timberDark, v(rx, 9.15, -20.0), v(rx, 15.72, -11.35), 0.22, 0.28);
+    }
+    for (const sx of [-1, 1]) {
+      for (let k = 0; k < 5; k++) {
+        const tz = lerp(-15.5, -7.2, k / 4);
+        const s = 1.0 - Math.abs(tz - (-11.35)) / 8.5;
+        const ty = 9.20 + s * 6.55 - 0.14;
+        cyl(gMain, M.lampGlow, sx * 3.8, ty, tz, 0.24, 0.08);
+        cyl(gMain, M.lampGlow, sx * 7.4, ty, tz, 0.24, 0.08);
+      }
+      const gx = sx * 14.85;
+      const pts = sx < 0
+        ? [v(gx, 9.10, -3.0), v(gx, 9.10, -20.1), v(gx, 15.85, -11.35)]
+        : [v(gx, 9.10, -20.1), v(gx, 9.10, -3.0), v(gx, 15.85, -11.35)];
+      addFace(gMain, M.sanctuaryWall, pts, [0, 0, 1, 0, 0.5, 1]);
+      box(gMain, M.sanctuaryWall, gx - sx * 0.08, 7.65, -11.8, 0.16, 3.0, 16.4);
+      box(gMain, M.sanctuaryWall, sx * 22.45, hallY + 4.10, -11.35, 0.16, 8.1, 14.8);
+      box(gMain, M.darkWood, gx - sx * 0.16, 9.15, -11.35, 0.30, 0.44, 17.0);
+      beam(gMain, M.darkWood, v(gx - sx * 0.18, 9.15, -3.2), v(gx - sx * 0.18, 15.75, -11.35), 0.26, 0.28);
+      beam(gMain, M.darkWood, v(gx - sx * 0.18, 9.15, -20.0), v(gx - sx * 0.18, 15.75, -11.35), 0.26, 0.28);
+
+      box(gMain, M.darkWood, sx * 12.85, hallY + 4.65, -12.6, 4.1, 0.44, 14.2);
+      box(gMain, M.darkWood, sx * 10.88, hallY + 5.95, -12.6, 0.14, 0.14, 14.2);
+      box(gMain, M.darkWood, sx * 10.88, hallY + 4.92, -12.6, 0.14, 0.14, 14.2);
+      for (let i = 0; i <= 22; i++) {
+        box(gMain, M.darkWood, sx * 10.88, hallY + 5.44, lerp(-19.5, -5.7, i / 22), 0.06, 1.02, 0.06);
+      }
+      for (const mz of [-18.8, -14.8, -10.6, -6.4]) {
+        cyl(gMain, M.crimsonMaroon, sx * 11.02, hallY + 2.38, mz, 0.28, 4.28);
+        addStoneDrumBase(gMain, sx * 11.02, hallY, mz, 0.28, 0.34);
+      }
+    }
+    for (const wz of [-16.2, -12.8, -9.4]) {
+      box(gMain, M.darkWood, 14.66, hallY + 6.45, wz, 0.16, 1.25, 2.45);
+      box(gMain, M.daylightGlass, 14.56, hallY + 6.45, wz, 0.08, 1.02, 2.15);
+    }
+    for (const wz of [-15.2, -11.4, -7.8]) {
+      box(gMain, M.darkWood, -14.66, hallY + 2.35, wz, 0.18, 4.10, 2.35);
+      box(gMain, M.daylightGlass, -14.54, hallY + 2.35, wz, 0.08, 3.78, 2.02);
+      box(gMain, M.darkWood, -14.48, hallY + 2.35, wz, 0.06, 3.78, 0.08);
+      box(gMain, M.darkWood, -14.48, hallY + 2.35, wz, 0.06, 0.08, 2.02);
+    }
+
+    box(gMain, M.carvedAltar, 0, hallY + 0.50, -11.6, 5.4, 1.00, 1.24);
+    box(gMain, M.granite, 0, hallY + 1.04, -11.6, 5.65, 0.10, 1.38);
+    for (const ax of [-1.55, 0, 1.55]) {
+      const s = ax === 0 ? 1.0 : 0.84;
+      for (let lg = 0; lg < 3; lg++) {
+        const a = (lg / 3) * TAU + PI / 6;
+        cyl(gMain, M.bronzeDark, ax + 0.22 * s * Math.cos(a), hallY + 1.18, -11.6 + 0.22 * s * Math.sin(a), 0.055 * s, 0.18);
+      }
+      cyl(gMain, M.antiqueBronze, ax, hallY + 1.38, -11.6, 0.36 * s, 0.28 * s);
+      cyl(gMain, M.bronzeDark, ax, hallY + 1.54, -11.6, 0.32 * s, 0.06);
+      for (const sx of [-1, 1]) {
+        box(gMain, M.antiqueBronze, ax + sx * 0.38 * s, hallY + 1.48, -11.6, 0.08 * s, 0.24 * s, 0.08 * s);
+      }
+      for (let k = 0; k < 5; k++) {
+        const a = (k / 5) * TAU + 0.4;
+        cyl(gMain, M.crimsonBright, ax + 0.14 * s * Math.cos(a), hallY + 1.72, -11.6 + 0.14 * s * Math.sin(a), 0.014, 0.42);
+      }
+    }
+    for (const [wx, wz, wr] of [[-3.5, -7.8, 0.18], [3.5, -7.8, -0.18], [-5.2, -12.4, 0.12], [5.2, -12.4, -0.12]]) {
+      box(gMain, M.granite, wx, hallY + 0.14, wz, 1.06, 0.28, 1.06);
+      box(gMain, M.granite, wx, hallY + 0.68, wz, 0.88, 0.84, 0.88);
+      box(gMain, M.graniteLight, wx, hallY + 1.14, wz, 0.96, 0.12, 0.96);
+      anchors.windmills.push({ p: gMain, pos: v(wx, hallY + 1.20, wz), rot: wr, scale: 1.0 });
+    }
+    const dx = -6.6, dz = -11.4;
+    for (const px of [-0.52, 0.52]) {
+      for (const pz of [-0.52, 0.52]) box(gMain, M.timberDark, dx + px, hallY + 0.50, dz + pz, 0.10, 1.00, 0.10);
+      box(gMain, M.timberDark, dx + px, hallY + 0.22, dz, 0.08, 0.08, 1.04);
+      box(gMain, M.timberDark, dx, hallY + 0.22, dz + px, 1.04, 0.08, 0.08);
+    }
+    cyl(gMain, M.drumBody, dx, hallY + 0.68, dz, 0.52, 0.62);
+    cyl(gMain, M.drumSkin, dx, hallY + 1.00, dz, 0.50, 0.06);
+    cyl(gMain, M.crimsonBright, dx, hallY + 0.44, dz, 0.54, 0.14);
+    cyl(gMain, M.gold, dx, hallY + 0.94, dz, 0.53, 0.05);
+  }
 
   // =========================================================================
   // 0. HIGH-RESOLUTION CLOSE-ONLY PROCEDURAL RELIEF & WEATHERED STONE TEXTURES
@@ -932,7 +1149,7 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
     gMain.add(mm);
   }
 
-  // Permanent golden prayer tablet board `車大元帥` standing left of Che Kung altar
+  // Permanent golden prayer tablet board standing left of Che Kung altar (crisp geometric cells, no illegible miniature text)
   {
     const tabTex = makeTex(384, 512, (c, W, H) => {
       c.fillStyle = "#e2be52";
@@ -941,20 +1158,26 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
       c.lineWidth = 8;
       c.strokeRect(6, 6, W - 12, H - 12);
       const cols = 4, rows = 4, cw = (W - 24) / cols, ch = (H - 24) / rows;
-      c.font = `700 22px ${fontStack}`;
-      c.textAlign = "center";
-      c.textBaseline = "middle";
       for (let r = 0; r < rows; r++) {
         for (let col = 0; col < cols; col++) {
           const x = 12 + col * cw, y = 12 + r * ch;
+          c.fillStyle = (r + col) % 2 ? "#ebd070" : "#e2be52";
+          c.fillRect(x + 3, y + 3, cw - 6, ch - 6);
           c.strokeStyle = "#9c6d24";
-          c.lineWidth = 2;
-          c.strokeRect(x + 3, y + 3, cw - 6, ch - 6);
-          c.fillStyle = "#5a2414";
-          c.fillText("車", x + cw / 2, y + ch * 0.22);
-          c.fillText("大", x + cw / 2, y + ch * 0.44);
-          c.fillText("元", x + cw / 2, y + ch * 0.66);
-          c.fillText("帥", x + cw / 2, y + ch * 0.86);
+          c.lineWidth = 2.5;
+          c.strokeRect(x + 4, y + 4, cw - 8, ch - 8);
+          c.strokeStyle = "#7c481c";
+          c.lineWidth = 1.5;
+          c.strokeRect(x + 9, y + 9, cw - 18, ch - 18);
+          // Miniature crimson top crown bar & stylized golden-brown geometric plaque motifs
+          c.fillStyle = "#9c2d1e";
+          c.fillRect(x + 14, y + 14, cw - 28, 8);
+          c.fillStyle = "#6c3618";
+          for (let k = 0; k < 4; k++) {
+            const my = y + 32 + k * ((ch - 48) / 4);
+            c.fillRect(x + cw * 0.34, my, cw * 0.32, 6);
+            c.fillRect(x + cw * 0.45, my - 3, cw * 0.10, 12);
+          }
         }
       }
     }, false);
@@ -1032,19 +1255,200 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
     cyl(gOld, M.crimsonBright, sx * 1.15, 2.04, -25.85, 0.22, 0.08);
   }
 
-  // Festive rows of shimmering red-gold windmills along SE courtyard ramp railing (32.jpg)
-  for (const rk of anchors.windmillRacks) {
-    const L = rk.a.distanceTo(rk.b);
-    const n = Math.max(4, Math.round(L / 1.15));
-    for (let i = 0; i <= n; i++) {
-      const p = rk.a.clone().lerp(rk.b, i / n);
-      cyl(gCloister, M.darkWood, p.x, p.y - 0.38, p.z, 0.025, 0.95);
-      const ox = (rk.faceX || 0) * 0.12, oz = (rk.faceZ || 0) * 0.12;
-      const rotY = rk.faceX ? PI / 2 : 0;
-      box(gCloister, i % 2 ? M.crimsonBright : M.brightGold, p.x + ox, p.y + 0.18, p.z + oz, 0.36, 0.10, 0.04, rotY);
-      box(gCloister, i % 2 ? M.brightGold : M.crimsonBright, p.x + ox, p.y + 0.18, p.z + oz, 0.10, 0.36, 0.04, rotY);
-      inst(gCloister, smallSphereGeo, M.brightGold, p.x + ox, p.y + 0.48, p.z + oz, 0.14, 0.14, 0.05);
+  // =========================================================================
+  // 4B. DENSELY PACKED BURNING INCENSE FOREST, SMOKE WISPS & COURTYARD STALLS (31/32.jpg!)
+  // =========================================================================
+  if (anchors.incenseTable) {
+    const { y: tableTopY, z: tz, slots } = anchors.incenseTable;
+    const emberMat = new T.MeshStandardMaterial({ color: "#ff722a", emissive: "#ff4808", emissiveIntensity: 0.95, roughness: 0.5 });
+    const stickOchre = new T.MeshStandardMaterial({ color: "#a4804c", roughness: 0.88 });
+    const stickRed = new T.MeshStandardMaterial({ color: "#8e2724", roughness: 0.86 });
+    const stickAsh = new T.MeshStandardMaterial({ color: "#86847e", roughness: 0.92 });
+    const stickQ = new T.Quaternion();
+    const stickE = new T.Euler();
+
+    // Pack dense wall-to-wall forests of 44–56 burning joss sticks & thick 大龍香 per vessel (31.jpg — keeping x=0 clear for Probe 2!)
+    slots.forEach((sx, iu) => {
+      const isUrn = iu === 1 || iu === 4 || iu === 5 || iu === 8;
+      const count = isUrn ? 54 : 42;
+      const rad = isUrn ? 0.34 : 0.23;
+      for (let k = 0; k < count; k++) {
+        const ang = (k / count) * TAU * 3.0 + iu * 0.85 + rand() * 0.35;
+        const rr = Math.sqrt((k + 0.5) / count) * rad;
+        const px = sx + Math.cos(ang) * rr;
+        const pz = tz + Math.sin(ang) * rr * 0.82;
+        if (Math.abs(px) < 0.42) continue;
+        const isBig = k % 6 === 0;
+        const h = isBig ? (0.68 + rand() * 0.34) : (0.38 + rand() * 0.36);
+        const r = isBig ? 0.019 : 0.011;
+        const leanX = (Math.cos(ang) * 0.09 + (rand() - 0.5) * 0.06);
+        const leanZ = (Math.sin(ang) * 0.09 + (rand() - 0.5) * 0.06);
+        stickE.set(leanZ, 0, -leanX);
+        stickQ.setFromEuler(stickE);
+        const cy = tableTopY + 0.46 + h * 0.44;
+        const sm = k % 7 === 0 ? stickAsh : (k + iu) % 3 === 0 ? stickOchre : stickRed;
+        inst(gCourt, tileGeo, sm, px, cy, pz, r, h, r, stickQ);
+        if (isBig) {
+          inst(gCourt, smallSphereGeo, emberMat, px + leanX * h * 0.48, cy + h * 0.50, pz + leanZ * h * 0.48, 0.020, 0.022, 0.020);
+        }
+      }
+    });
+
+    // Subtle rising pale-grey translucent incense smoke wisps strictly away from x=0 (Probe 2 safe!)
+    const smokeTex = makeTex(128, 256, (c, W, H) => {
+      c.clearRect(0, 0, W, H);
+      for (let i = 0; i < 16; i++) {
+        const t = i / 15;
+        const cx = W * 0.5 + Math.sin(t * PI * 2.4 + i) * 18;
+        const cy = H * (0.90 - t * 0.78);
+        const rr = 14 + t * 34;
+        const g = c.createRadialGradient(cx, cy, 2, cx, cy, rr);
+        g.addColorStop(0, `rgba(218,224,228,${(0.26 * (1 - t * 0.75)).toFixed(3)})`);
+        g.addColorStop(1, "rgba(218,224,228,0)");
+        c.fillStyle = g;
+        c.fillRect(cx - rr, cy - rr, rr * 2, rr * 2);
+      }
+    }, false);
+    const smokeMat = new T.MeshBasicMaterial({ map: smokeTex, transparent: true, depthWrite: false, side: T.DoubleSide, opacity: 0.78 });
+    for (const [smx, smH, smR] of [[-4.2, 2.4, 0.18], [-2.1, 2.6, -0.22], [-0.95, 2.3, 0.12], [1.05, 2.5, -0.15], [3.4, 2.3, 0.25]]) {
+      const sm = new T.Mesh(planeGeo, smokeMat);
+      sm.position.set(smx, tableTopY + 1.95, tz + 0.05);
+      sm.scale.set(1.25, smH, 1);
+      sm.rotation.y = smR;
+      gCourt.add(sm);
     }
+
+    // Red offering notice stand & coral-red incense bins behind right side of Incense Pavilion (31.jpg right-center!)
+    box(gCourt, M.crimsonBright, 3.65, 1.38, 8.65, 0.72, 1.15, 0.08, 0.14);
+    box(gCourt, M.gold, 3.65, 1.42, 8.70, 0.58, 0.92, 0.03, 0.14);
+    for (const sx of [-0.30, 0.30]) box(gCourt, M.charcoalBeam, 3.65 + sx, 0.96, 8.65, 0.04, 0.86, 0.04);
+    cyl(gCourt, M.crimsonBright, 5.15, 0.92, 8.25, 0.32, 0.76);
+    cyl(gCourt, M.granite, 4.42, 0.88, 9.15, 0.24, 0.68);
+  }
+
+  // Temple offering stalls (攤檔), red-draped counters, stacked incense boxes & realistic FEHD wheelie bins (32.jpg & 31.jpg!)
+  {
+    const boxYellow = new T.MeshStandardMaterial({ color: "#d4b068", roughness: 0.86 });
+    const boxRed = new T.MeshStandardMaterial({ color: "#b6342e", roughness: 0.84 });
+    const binDark = new T.MeshStandardMaterial({ color: "#2d3034", roughness: 0.72 });
+    const binLid = new T.MeshStandardMaterial({ color: "#202326", roughness: 0.68 });
+    for (const st of anchors.stalls) {
+      const rows = st.coral ? 1 : 2;
+      for (let r = 0; r < rows; r++) {
+        const tz = st.cz + (rows === 1 ? 0 : (r === 0 ? -st.d * 0.24 : st.d * 0.22));
+        box(gCourt, M.tentRed, st.cx, st.y + 0.42, tz, st.w * 0.78, 0.84, 0.92);
+        box(gCourt, M.crimsonMaroon, st.cx, st.y + 0.86, tz, st.w * 0.82, 0.06, 0.98);
+        for (let b = -2; b <= 2; b++) {
+          const bx = st.cx + b * (st.w * 0.14);
+          const bh = 0.26 + ((Math.abs(b) + r) % 3) * 0.12;
+          box(gCourt, (b + r) % 2 === 0 ? boxYellow : boxRed, bx, st.y + 0.89 + bh / 2, tz + (b % 2) * 0.12, 0.44, bh, 0.38);
+        }
+      }
+      if (st.hasBins) {
+        for (let i = 0; i < 6; i++) {
+          const bz = 14.9 + i * 0.92;
+          box(gCourt, binDark, -13.95, 0.56, bz, 0.64, 0.96, 0.72);
+          box(gCourt, binLid, -13.95, 1.07, bz, 0.72, 0.09, 0.78);
+          box(gCourt, M.graniteDark, -14.28, 0.58, bz, 0.03, 0.78, 0.10);
+          cyl(gCourt, M.darkVoid, -14.12, 0.09, bz - 0.24, 0.09, 0.08);
+          cyl(gCourt, M.darkVoid, -14.12, 0.09, bz + 0.24, 0.09, 0.08);
+        }
+      }
+    }
+    box(gCourt, M.charcoalBeam, -21.8, 0.24, 21.8, 1.15, 0.44, 0.46);
+  }
+
+  // Lush dazzling 2-tier shimmering Cantonese fortune pinwheel bouquets (風車架, 32.jpg!)
+  {
+    const pinTex = makeTex(256, 256, (c, W, H) => {
+      c.clearRect(0, 0, W, H);
+      const cx = W * 0.5, cy = H * 0.53;
+      // Red-gold sparkling pagoda crown crest & side flags
+      c.fillStyle = "#c4242b";
+      c.beginPath(); c.moveTo(cx, 8); c.lineTo(cx + 28, 48); c.lineTo(cx, 40); c.lineTo(cx - 28, 48); c.closePath(); c.fill();
+      c.strokeStyle = "#f2cf62"; c.lineWidth = 3; c.stroke();
+      // Fine delicate red-gold fringe tassels below pinwheel
+      for (let tx = -36; tx <= 36; tx += 12) {
+        c.fillStyle = Math.abs(tx) % 24 === 0 ? "#e8bd4c" : "#c82830";
+        c.fillRect(cx + tx - 2, cy + 68, 4, 42 + (tx % 24 ? 10 : 0));
+      }
+      // Intricate scalloped multi-petal shimmering Cantonese foil pinwheel (NOT plain pie-chart wedges!)
+      const cols = ["#f4d572", "#d02c38", "#f6eff2", "#df5872", "#e4b242", "#b8222e", "#f7e6b2", "#dc4864"];
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * TAU;
+        c.save(); c.translate(cx, cy); c.rotate(a);
+        c.fillStyle = cols[i % cols.length];
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.quadraticCurveTo(38, -24, 86, -6);
+        c.quadraticCurveTo(72, 18, 0, 0);
+        c.fill();
+        c.strokeStyle = i % 2 ? "rgba(255,244,196,0.72)" : "rgba(140,22,28,0.45)";
+        c.lineWidth = 1.6;
+        c.stroke();
+        c.restore();
+      }
+      // Sparkling inner filigree ring & smaller multi-petal core rosette
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * TAU + 0.12;
+        c.fillStyle = i % 2 ? "#f8e28c" : "#d83044";
+        c.beginPath(); c.arc(cx + Math.cos(a) * 34, cy + Math.sin(a) * 34, 8.5, 0, TAU); c.fill();
+      }
+      c.fillStyle = "#b81e28"; c.beginPath(); c.arc(cx, cy, 20, 0, TAU); c.fill();
+      c.strokeStyle = "#f8dc6e"; c.lineWidth = 3.5; c.stroke();
+      c.fillStyle = "#f8e69a"; c.beginPath(); c.arc(cx, cy, 8, 0, TAU); c.fill();
+    }, false);
+    const pinMat = new T.MeshStandardMaterial({
+      map: pinTex, alphaTest: 0.30, transparent: false, side: T.DoubleSide,
+      roughness: 0.36, metalness: 0.42, emissive: "#482012", emissiveMap: pinTex, emissiveIntensity: 0.18,
+    });
+    for (const rk of anchors.windmillRacks) {
+      const L = rk.a.distanceTo(rk.b);
+      const n = Math.max(5, Math.round(L / 0.58));
+      const ox = (rk.faceX || 0) * 0.14, oz = (rk.faceZ || 0) * 0.14;
+      const rotY = rk.faceX ? PI / 2 : 0;
+      const tiers = rk.doubleRow ? [0.16, 0.88] : [0.22];
+      if (rk.doubleRow && rk.a.y > 1.25 && rk.a.y === rk.b.y) {
+        const mid = rk.a.clone().lerp(rk.b, 0.5);
+        box(gCloister, M.charcoalBeam, mid.x, mid.y + 0.1, mid.z, rk.faceX ? 0.06 : L, 0.06, rk.faceX ? L : 0.06);
+        box(gCloister, M.charcoalBeam, mid.x, mid.y + 0.78, mid.z, rk.faceX ? 0.06 : L, 0.06, rk.faceX ? L : 0.06);
+      }
+      for (let ti = 0; ti < tiers.length; ti++) {
+        for (let i = 0; i <= n; i++) {
+          const t = clamp((i + (ti % 2) * 0.35) / n, 0.02, 0.98);
+          const p = rk.a.clone().lerp(rk.b, t);
+          if (ti === 0) cyl(gCloister, M.darkWood, p.x, p.y - 0.12, p.z, 0.022, 1.35);
+          const sz = ti === 1 ? 0.86 : 0.72;
+          const m = new T.Mesh(planeGeo, pinMat);
+          m.position.set(p.x + ox * (1 + ti * 0.5), p.y + tiers[ti], p.z + oz * (1 + ti * 0.5));
+          m.scale.set(sz, sz * 1.06, 1);
+          m.rotation.set(0, rotY + ((i % 3) - 1) * 0.16, ((i + ti) % 2 ? 0.08 : -0.08));
+          gCloister.add(m);
+        }
+      }
+    }
+  }
+
+  // Natural organic hillside & NW roadside verge shrubs via shared HK_PROPS.garden (clustered organically — NO soldier-line!)
+  if (window.HK_PROPS?.garden) {
+    const gdn = window.HK_PROPS.garden({ group: gPlanting, seed: "che-kung-temple" });
+    // Organic irregular shrub & fern clusters along NW roadside verge (04.jpg left verge, clear of brick walkway!)
+    const nwClusters = [-20.5, -17.8, -11.2, -8.4, -2.5, 1.4, 8.8, 12.2, 18.6, 22.8, 29.4];
+    nwClusters.forEach((z, ci) => {
+      const sd = 41 + ci * 17;
+      const ox = -38.8 - ((sd * 13) % 10) * 0.24;
+      const h = 1.05 + ((sd * 7) % 10) * 0.14;
+      gdn.broadleaf(ox, 0.02, z, h, { kind: "shrub", spread: 1.55 + (ci % 3) * 0.55, seed: sd });
+      if (ci % 2 === 0) gdn.clump(ox + 0.85, 0.02, z + 1.4, "grass", 0.68, { count: 4, seed: sd + 2 });
+      if (ci % 3 === 1) gdn.fern(ox - 0.45, 0.02, z - 1.1, 0.95, { seed: sd + 5 });
+    });
+    // Natural Yuen Shan rear hillside undergrowth tucked strictly behind rear wall (z <= -36, 98° unobstructed!)
+    for (let x = -34; x <= 38; x += 5.4) {
+      const sd = Math.round((x + 50) * 11);
+      gdn.broadleaf(x + ((sd % 5) - 2) * 0.5, 0.18, -37.6 - (sd % 5) * 1.1, 2.0 + (sd % 4) * 0.55, { kind: "shrub", spread: 2.6 + (sd % 3) * 0.6, seed: sd });
+      gdn.fern(x + 2.2, 0.12, -36.4 - (sd % 3) * 0.8, 1.25, { seed: sd + 3 });
+    }
+    gdn.plant("verges");
   }
 
   // Low white diamond-lattice forecourt fence along sides of front plaza (白色菱格矮圍欄, 03.jpg!)
@@ -1085,7 +1489,7 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
     for (const [lx, ly, lz] of [[-6.8, 8.6, -11.4], [-5.4, 9.2, -10.2], [5.8, 8.8, -11.0]]) {
       cyl(gNight, redGlow, lx, ly, lz, 0.48, 1.40);
     }
-    for (const px of [-3.6, 0, 3.6]) ball(gNight, glowMat, px, 4.52, 12.05, 0.28, 0.12, 0.28);
+    for (const px of [-4.6, -1.6, 1.6, 4.6]) ball(gNight, glowMat, px, 5.18, 12.05, 0.28, 0.12, 0.28);
     box(gNight, warmWash, 26.8, 5.6, 12.1, 0.4, 2.5, 4.0);
     box(gNight, warmWash, -27.1, 5.6, 11.1, 0.4, 2.5, 4.0);
     box(gNight, warmWash, 0, 5.98, 36.42, 3.2, 1.0, 0.08);

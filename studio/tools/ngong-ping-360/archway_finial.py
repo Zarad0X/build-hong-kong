@@ -1,7 +1,7 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/ngong-ping-360/archway_finial.py -- src/landmarks/ngong-ping-360/close/archway-finial.js
 Sculpt the iconic Lingnan/Cantonese curled ceramic scroll ridge finial (捲尾吻獸)
-crowning the Ngong Ping Village SE Entrance Archway (village_gate_2023.jpg) and
-traditional Chinese pavilions (hk2017_334.jpg, bodhi_2023_02.jpg).
+crowning the Ngong Ping Village SE Entrance Archway (13.jpg, April 2023) and
+traditional Chinese pavilions (06.jpg, 22.jpg, 23.jpg).
 Metres, origin at ridge-end seat base (Blender z=0); scroll sweeps toward +X and curls upward +Z.
 """
 import sys
@@ -24,13 +24,10 @@ def add_cap_fan(bm, ring, flip=False):
     n = len(ring)
     for i in range(n):
         a, b = ring[i], ring[(i + 1) % n]
-        if flip:
-            bm.faces.new((cv, b, a))
-        else:
-            bm.faces.new((cv, a, b))
+        bm.faces.new((cv, b, a) if flip else (cv, a, b))
 
 
-def add_loft(bm, spine_pts, radii_x, radii_y, segs=8):
+def add_loft(bm, spine_pts, radii_x, radii_y, segs=10):
     n = len(spine_pts)
     rings = []
     for i in range(n):
@@ -41,7 +38,6 @@ def add_loft(bm, spine_pts, radii_x, radii_y, segs=8):
             tang = (p - Vector(spine_pts[-2])).normalized()
         else:
             tang = (Vector(spine_pts[i + 1]) - Vector(spine_pts[i - 1])).normalized()
-        # Spine lies in XZ plane; side is +Y, in-plane normal is tang x (+Y)
         side = Vector((0.0, 1.0, 0.0))
         nrm = side.cross(tang).normalized()
         rx, ry = radii_x[i], radii_y[i]
@@ -71,44 +67,61 @@ def add_box(bm, cx, cy, cz, sx, sy, sz):
         bm.faces.new(tuple(vs[i] for i in f))
 
 
+def add_pearl(bm, cx, cy, cz, rx, ry, rz, segs=6):
+    """Low-poly sculpted ceramic pearl bead along dorsal curve (keeps <48 tris!)."""
+    top = bm.verts.new((cx, cy, cz + rz))
+    bot = bm.verts.new((cx, cy, cz - rz))
+    mid = [
+        bm.verts.new((cx + rx * math.cos(2.0 * math.pi * s / segs), cy + ry * math.sin(2.0 * math.pi * s / segs), cz))
+        for s in range(segs)
+    ]
+    for s in range(segs):
+        sn = (s + 1) % segs
+        bm.faces.new((mid[s], mid[sn], top))
+        bm.faces.new((mid[sn], mid[s], bot))
+
+
 def main():
     out_path = sys.argv[sys.argv.index("--") + 1]
     bm = bmesh.new()
 
     # 1. Stepped ceramic ridge base saddle
-    add_box(bm, -0.04, 0.0, 0.06, 0.44, 0.24, 0.12)
-    add_box(bm, 0.02, 0.0, 0.15, 0.34, 0.20, 0.08)
+    add_box(bm, -0.04, 0.0, 0.055, 0.46, 0.24, 0.11)
+    add_box(bm, 0.02, 0.0, 0.145, 0.36, 0.20, 0.08)
 
-    # 2. Primary sweeping S-curved Lingnan ceramic scroll tail (sweeps out +X, rises +Z, curls inward)
+    # 2. Primary sweeping S-curved Lingnan ceramic scroll tail (12 smooth cross-sections)
     main_spine = [
-        (-0.18, 0.0, 0.12),
-        (0.02, 0.0, 0.16),
-        (0.22, 0.0, 0.24),
-        (0.38, 0.0, 0.38),
-        (0.46, 0.0, 0.56),
-        (0.44, 0.0, 0.74),
-        (0.32, 0.0, 0.86),
-        (0.18, 0.0, 0.84),
-        (0.14, 0.0, 0.72),
-        (0.24, 0.0, 0.65),
+        (-0.20, 0.0, 0.12),
+        (-0.02, 0.0, 0.15),
+        (0.16, 0.0, 0.21),
+        (0.32, 0.0, 0.31),
+        (0.44, 0.0, 0.45),
+        (0.48, 0.0, 0.62),
+        (0.45, 0.0, 0.78),
+        (0.35, 0.0, 0.89),
+        (0.22, 0.0, 0.88),
+        (0.14, 0.0, 0.78),
+        (0.17, 0.0, 0.67),
+        (0.26, 0.0, 0.63),
     ]
-    rx_main = [0.11, 0.12, 0.12, 0.11, 0.095, 0.082, 0.068, 0.056, 0.048, 0.036]
-    ry_main = [0.095, 0.095, 0.092, 0.084, 0.074, 0.064, 0.056, 0.048, 0.042, 0.032]
-    add_loft(bm, main_spine, rx_main, ry_main, segs=8)
+    rx_main = [0.115, 0.122, 0.120, 0.112, 0.100, 0.088, 0.076, 0.064, 0.054, 0.046, 0.038, 0.030]
+    ry_main = [0.095, 0.096, 0.093, 0.086, 0.076, 0.067, 0.058, 0.050, 0.044, 0.038, 0.032, 0.026]
+    add_loft(bm, main_spine, rx_main, ry_main, segs=10)
 
-    # 3. Secondary inner counter-scroll flourish & dorsal ceramic crest knobs (village_gate_2023.jpg)
+    # 3. Secondary inner counter-scroll flourish (13.jpg)
     sub_spine = [
-        (0.08, 0.0, 0.22),
-        (0.18, 0.0, 0.36),
-        (0.12, 0.0, 0.50),
-        (-0.02, 0.0, 0.52),
-        (-0.06, 0.0, 0.40),
+        (0.06, 0.0, 0.21),
+        (0.18, 0.0, 0.34),
+        (0.16, 0.0, 0.47),
+        (0.04, 0.0, 0.54),
+        (-0.07, 0.0, 0.48),
+        (-0.06, 0.0, 0.38),
     ]
-    add_loft(bm, sub_spine, [0.065, 0.060, 0.050, 0.042, 0.032], [0.058, 0.054, 0.046, 0.038, 0.030], segs=7)
+    add_loft(bm, sub_spine, [0.066, 0.062, 0.054, 0.045, 0.036, 0.028], [0.058, 0.054, 0.047, 0.040, 0.032, 0.025], segs=8)
 
-    # Three sculpted crest pearls along outer curve
-    for cx, cz, sr in [(0.45, 0.42, 0.045), (0.50, 0.62, 0.042), (0.40, 0.82, 0.038)]:
-        add_box(bm, cx, 0.0, cz, sr * 2.0, sr * 1.5, sr * 2.0)
+    # 4. Rounded sculpted ceramic dorsal crest pearls along outer sweep
+    for cx, cz, sr in [(0.47, 0.42, 0.046), (0.52, 0.60, 0.044), (0.48, 0.77, 0.040), (0.36, 0.92, 0.036)]:
+        add_pearl(bm, cx, 0.0, cz, sr, sr * 0.78, sr, segs=6)
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new("NP360ArchwayFinial")
@@ -120,6 +133,7 @@ def main():
         "np360ArchwayFinial",
         out_path,
         "Ngong Ping Village Lingnan curled ceramic scroll ridge finial, Blender 5.2.6 LTS.",
+        stable=True,
     )
 
 

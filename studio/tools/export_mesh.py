@@ -8,6 +8,10 @@ uv=True also writes the active UV layer (1/4096 steps) and normals=True writes
 Blender's corner normals (sharp edges and smoothing kept, 1/127 steps). With
 either, a vertex is split wherever its corners differ, so seams cost vertices.
 write_meshes() puts several factories in one file.
+
+stable=True writes vertices and triangles in the order of their coordinates. Use it
+when a Boolean, a remesh or a decimate precedes the export: Blender may then number
+the same mesh differently from run to run, and the rebuild check fails.
 """
 import json
 from pathlib import Path
@@ -20,7 +24,22 @@ def _pack(values):
     return json.dumps(values, separators=(",", ":"))
 
 
-def mesh_js(mesh, factory, comment="Original Blender geometry, 0.1 mm units.", uv=False, normals=False):
+def _ordered(pos, nor, tex, idx):
+    """The same mesh with vertices, then triangles, sorted; winding is kept."""
+    part = lambda a, n, i: tuple(a[i * n:i * n + n]) if a else ()
+    rows = [(part(pos, 3, i), part(nor, 3, i), part(tex, 2, i)) for i in range(len(pos) // 3)]
+    order = sorted(range(len(rows)), key=rows.__getitem__)
+    place = {old: new for new, old in enumerate(order)}
+    tris = []
+    for k in range(0, len(idx), 3):
+        t = [place[i] for i in idx[k:k + 3]]
+        s = t.index(min(t))
+        tris.append(tuple(t[s:] + t[:s]))
+    flat = lambda n: [v for i in order for v in rows[i][n]]
+    return flat(0), flat(1) if nor else nor, flat(2) if tex else tex, [i for t in sorted(tris) for i in t]
+
+
+def mesh_js(mesh, factory, comment="Original Blender geometry, 0.1 mm units.", uv=False, normals=False, stable=False):
     """The text of one factory, window.<factory>=T=>BufferGeometry."""
     if not re.fullmatch(r"[a-zA-Z_$][a-zA-Z0-9_$]*", factory) or len(comment.splitlines()) != 1:
         raise ValueError("Use a JavaScript identifier and a one-line comment")
@@ -52,6 +71,8 @@ def mesh_js(mesh, factory, comment="Original Blender geometry, 0.1 mm units.", u
                 idx.append(keys[key])
     if not idx or min(idx) < 0 or max(idx) >= len(pos) // 3:
         raise ValueError("Empty or invalid triangulation")
+    if stable:
+        pos, nor, tex, idx = _ordered(pos, nor, tex, idx)
     lines = [f"// {comment}", f"window.{factory}=T=>{{", "  const g=new T.BufferGeometry();",
              f"  g.setAttribute(\"position\",new T.Float32BufferAttribute({_pack(pos)},3));"]
     if tex:
@@ -72,13 +93,13 @@ def _write(text, output):
     Path(output).write_text(text, encoding="utf8", newline="\n")
 
 
-def write_mesh(mesh, factory, output, comment="Original Blender geometry, 0.1 mm units.", uv=False, normals=False):
-    _write(mesh_js(mesh, factory, comment, uv, normals), output)
+def write_mesh(mesh, factory, output, comment="Original Blender geometry, 0.1 mm units.", uv=False, normals=False, stable=False):
+    _write(mesh_js(mesh, factory, comment, uv, normals, stable), output)
 
 
-def write_meshes(parts, output, comment):
+def write_meshes(parts, output, comment, stable=False):
     """parts: [(mesh, factory, uv, normals)], written as one file under a shared comment."""
     if len(comment.splitlines()) != 1:
         raise ValueError("Use a one-line comment")
-    body = "".join(mesh_js(mesh, factory, "Factory " + factory + ".", uv, normals) for mesh, factory, uv, normals in parts)
+    body = "".join(mesh_js(mesh, factory, "Factory " + factory + ".", uv, normals, stable) for mesh, factory, uv, normals in parts)
     _write(f"// {comment}\n" + body, output)

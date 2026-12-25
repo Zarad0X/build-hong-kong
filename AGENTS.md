@@ -58,7 +58,7 @@
 
 | 步驟 | 命令 | 作用 |
 |---|---|---|
-| 蒐集 | `npm run references -- <id>` | 從維基共享資源、維基數據和維基百科取回照片、已登記的事實和條目全文，存到 `shots/<id>/refs/` |
+| 蒐集 | `npm run references -- <id>` | 從維基共享資源、維基數據和維基百科取回照片、已登記的事實和條目全文，存到 `shots/<id>/refs/`。筆記引用過的照片也一併取回，所以找到好照片就把連結寫進筆記，再跑一次 |
 | 蒐集 | `npm run outline -- "<名稱>"`、`npm run outline -- <way>` | 從 OpenStreetMap 取輪廓，算出中心、朝向和以米計的平面 |
 | 蒐集 | `npm run context -- <id>` | 列出地圖上記錄在周圍的入口、街道、車站、樓梯、樹、街燈和鄰樓及其位置 |
 | 起步 | `npm run new -- <id> <中文名> "<English>" way/<編號>` | 建立 `src/landmarks/<id>/` 資料夾：登記資料和可以立即顯示的骨架 |

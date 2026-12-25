@@ -51,7 +51,11 @@ const stone=new THREE.MeshStandardMaterial({color:0xcfc6b4,roughness:.8});
 hk.masonry(stone,1.2,.6,1);     // 石材或磚：按米排縫，錯縫砌
 ```
 
-一個材質只能用其中一種。窗格、招牌、門框紋樣、彩繪斗拱用 `hk.canvas(w,h,paint)` 自己畫：
+一個材質只能用其中一種。
+
+牌匾、對聯用楷體時照常寫字體名稱，例如 `ctx.font='700 90px "Kaiti TC","Noto Serif TC",serif'`。很多電腦和手機沒有楷體，網站會自動補上一份只含模型用字的開源楷體（`src/fonts/kai.woff`），字體名稱要包括 `Kaiti TC`、`Kaiti SC` 或 `STKaiti` 其中一個。新用到的字由維護者合併後執行 `npm run fonts` 補上，地標 PR 不用提交字體檔；想在本機預覽可以自己執行一次，再用 `git restore src/fonts` 還原。原字是名家手筆、和楷體差很遠時，按照片描出輪廓。
+
+窗格、招牌、門框紋樣、彩繪斗拱用 `hk.canvas(w,h,paint)` 自己畫：
 
 ```js
 const grid=hk.canvas(256,256,(c,w,h)=>{
@@ -76,13 +80,15 @@ for(let i=0;i<colours.count;i++){const k=.9+.2*r();colours.setXYZ(i,k,k,k*.98);}
 
 ### 5. 啞光與反光
 
-不要讓所有材質都是同一個 `roughness`。灰泥和瓦約 0.8–0.95，打磨石材 0.4–0.6，漆金屬 0.3–0.5，拉絲金屬可以用 `hk.satin`，玻璃用 `hk.glass`。同一棟樓裏有反光和不反光的分別，看起來才立體。
+不要讓所有材質都是同一個 `roughness`。灰泥和瓦約 0.8–0.95，打磨石材 0.4–0.6，漆金屬 0.3–0.5，拉絲金屬可以用 `hk.satin`；近看的不鏽鋼外殼、花崗石鋪地和石塊路面用共用的 [`HK_PROPS.street`](props.md#streethk-detail-ground)，舊柏油、磚鋪行人路和路邊設施用 [`HK_PROPS.roadside`](props.md#roadsidehk-group-seed)，玻璃用 `hk.glass`。同一棟樓裏有反光和不反光的分別，看起來才立體。
 
 ### 6. 陰影與接觸
 
 柱腳、牆根、花槽底用 `hk.contact` 加一片接觸陰影。凹進去的門洞和窗洞，可以在貼圖裏把內側畫暗，代替環境光遮蔽。`hk.finish()` 會統一設定投影。
 
 ### 7. 樹
+
+花槽和花園的喬木、灌木、花和蕨用共用的 [`HK_PROPS.garden`](props.md#gardengroup-seed)，修剪街樹和盆栽用 `topiary`，老榕樹用 `tree`，不要另畫一套葉片。
 
 常見街樹（例如細葉榕）先用共用道具 `HK_PROPS.tree`，在 `landmark.json` 的 `"props"` 聲明，傳入品種、高度、樹冠寬度和種子（見[共用街道道具](props.md)）。它的遠景只有幾百面，近景的樹幹由 Blender 製作，樹皮和葉片靠貼圖，近看也站得住。
 

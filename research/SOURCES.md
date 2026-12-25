@@ -82,7 +82,7 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 ## 國際金融中心二期 · `ifc`
 
 - [建築師圖與實景](<https://pcparch.com/work/ifc-hong-kong>)
-- [幕牆與塔冠詳圖](<https://architecture-history.org/books/Curtain%20Walls%20-%20Recent%20Developments%20by%20Cesar%20Pelli%20and%20Associates.pdf#page=54>)
+- [幕牆專著書目（2005）](<https://openlibrary.org/works/OL79163W>)
 - [結構平面及剖面](<https://www.irbnet.de/daten/iconda/CIB10120.pdf#page=2>)
 - [高度資料](<https://www.skyscrapercenter.com/building/two-international-finance-centre/205>)
 - [地圖輪廓](<https://www.openstreetmap.org/way/25589595>)
@@ -93,7 +93,7 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [主場座位圖](<https://www.hktennisopen.hk/wp-content/uploads/2025/10/HKTS-VIP-Hospitality-Flyer-2025-2026_updated.pdf#page=14>)
 - [場館航拍](<https://commons.wikimedia.org/wiki/File:Victoria_Park_Tennis_and_Swimming.jpg>)
 - [網球區輪廓](<https://www.openstreetmap.org/way/962060333>)
-- [球場尺寸](<https://www.itftennis.com/media/7221/2024-rules-of-tennis-english.pdf#page=5>)
+- [球場尺寸](<https://web.archive.org/web/20241114035504/https://www.itftennis.com/media/7221/2024-rules-of-tennis-english.pdf#page=5>)
 
 ## 將軍澳海濱南橋與長廊 · `tko`
 
@@ -118,7 +118,7 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [Art House 大堂設計](<https://www.oft.studio/projects/cozy-cottage-design-new-retail>)
 - [海濱金立方](<https://www.oma.com/projects/kube>)
 - [地圖輪廓](<https://www.openstreetmap.org/way/1044263638>)
-- [景觀設計方提交的平面、航拍與完工照片](<https://iflaapr.org/sites/default/files/content-files/2021%20LA%20%26%20Luminary%20Awards/IFLA%20LA%20Awards%202021%20e-publication_compressed.pdf#page=188>)
+- [景觀設計方提交的平面、航拍與完工照片](<https://web.archive.org/web/20250621040756/https://iflaapr.org/sites/default/files/content-files/2021%20LA%20%26%20Luminary%20Awards/IFLA%20LA%20Awards%202021%20e-publication_compressed.pdf#page=188>)
 - [香港旅發局波希米亞花園照片](<https://www.discoverhongkong.com/tc/place-to-go/travel.guide-k11-musea.html>)
 
 ## 香港文華東方酒店 · `mandarin`
@@ -483,7 +483,7 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [62樓餐廳實景](<https://www.discoverhongkong.com/eng/place-to-go/travel.guide-the-grand-buffet.html>)
 - [7 樓高程](<https://www.tpb.gov.hk/en/papers/MPC/HK/A-H5-412/A-H5-412B%20Appendix-b.pdf#page=36>)
 - [CTBUH 高度](<https://www.skyscrapercenter.com/building/id/1325>)
-- [維基共享資源合和中心外觀、入口與夜景實景](<https://commons.wikimedia.org/wiki/Category:Hopewell_Centre>)
+- [維基共享資源合和中心外觀、入口與夜景實景](<https://commons.wikimedia.org/wiki/Category:Hopewell_Centre,_Hong_Kong>)
 - [2026 年皇后大道東入口照片](<https://commons.wikimedia.org/wiki/File:HK_WC_灣仔_Wan_Chai_合和中心_Hopewell_Centre_mall_ground_floor_entrance_January_2026_N13P_01.jpg>)
 
 來源索引另有 197 筆檔名與網址對照。
@@ -720,7 +720,7 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [辦公門廳](<https://commons.wikimedia.org/wiki/File:World_Wide_House_Office_Entrance_201506.jpg>)
 - [轉角雙屏](<https://commons.wikimedia.org/wiki/File:HK_Central_Des_Voeux_Road_Central_Pedder_Street_Worldwide_House_ads_BEA_Bank_November_2020_SS2.jpg>)
 - [港鐵入口](<https://commons.wikimedia.org/wiki/File:Central_Exit_A_18-11-2021.jpg>)
-- [商場](<https://commons.wikimedia.org/wiki/File:Interior_of_World-wide_House_shopping_arcade.jpg>)
+- [商場](<https://commons.wikimedia.org/wiki/File:HK_World_Wide_House_Shopping_Arcade.jpg>)
 - [建築師說明](<https://www.wongouyang.com/projects/worldwide-house/>)
 - [樓層資料](<https://www.hkexnews.hk/listedco/listconews/sehk/2009/0730/ltn20090730833_c.pdf#page=163>)
 - [地塊](<https://www.openstreetmap.org/way/42293733>)

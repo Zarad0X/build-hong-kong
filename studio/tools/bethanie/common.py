@@ -170,4 +170,5 @@ class MeshBuilder:
             factory,
             out_path,
             f"Béthanie (Pok Fu Lam, 1875). Generated from studio/tools/bethanie/{script_name}",
+            stable=True,
         )

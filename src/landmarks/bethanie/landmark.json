@@ -8,20 +8,23 @@
   "builder": "buildBethanie",
   "order": 730,
   "builtBy": "bclz19",
+  "props": ["tree", "garden", "street", "roadside"],
   "coordinates": [114.1353646, 22.2621319],
   "pinCoordinates": [114.13578, 22.26035],
   "heading": -13.17,
   "height": 23.7,
   "breadth": 115,
-  "color": "#e9e0c8",
-  "shape": "1875 年法國外方傳教會建於薄扶林山崗的新哥德式純白修院，四面環繞雙層尖拱迴廊與三葉草鏤空欄杆，南設雙層尖拱大門廊與玻璃斜頂，北連飛扶壁半圓後殿小教堂，下層平台毗鄰兩座 1887 年舊牛奶公司八角形牛棚（惠康劇院）。",
+  "color": "#e5dcc7",
+  "shape": "1875 年法國外方傳教會建於薄扶林山崗的新哥德式修院，四面環繞雙層尖拱迴廊與三葉草鏤空欄杆，南設雙層尖拱大門廊與玻璃斜頂，北連飛扶壁彩繪玻璃半圓後殿小教堂，下層平台毗鄰兩座 1887 年舊牛奶公司八角形牛棚（惠康劇院）。",
   "credit": "薄扶林道 139 號（1875 · 法定古蹟）· 香港演藝學院伯大尼古蹟校園 · 舊牛奶公司八角形牛棚（1887）",
   "sources": [
     ["古物古蹟辦事處法定古蹟檔案（伯大尼修院）", "https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_103/index.html"],
     ["古蹟辦伯大尼修院法定古蹟圖則（HKM9387a）", "https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_103.pdf"],
+    ["薄扶林道北門石牆、鐵閘與老榕實景（2026 年 4 月）", "https://commons.wikimedia.org/wiki/File:The_Hong_Kong_Academy_and_Performing_Arts_B%C3%A9thanie_Landmark_Heritage_Campus_25-04-2026(1).jpg"],
+    ["正門大門廊、拉丁文門額與法定古蹟銅牌實景（2025 年 1 月）", "https://commons.wikimedia.org/wiki/File:Bethanie_frontdoor.jpeg"],
     ["南面與東面尖拱柱廊實景（2010）", "https://commons.wikimedia.org/wiki/File:HK_B%C3%A9thanie_Front.JPG"],
-    ["正門大門廊、拉丁文門額與法定古蹟銅牌實景（2025）", "https://commons.wikimedia.org/wiki/File:Bethanie_frontdoor.jpeg"],
     ["車家騏紀念堂小教堂飛扶壁與彩繪玻璃窗實景（2014）", "https://commons.wikimedia.org/wiki/File:M0103_B%C3%A9thanie16.JPG"],
+    ["小教堂彩繪玻璃窗近照（2017 年 3 月）", "https://commons.wikimedia.org/wiki/File:HK_%E8%96%84%E6%89%B6%E6%9E%97_PFL_%E4%BC%AF%E5%A4%A7%E5%B0%BC%E4%BF%AE%E9%81%93%E9%99%A2_B%C3%A9thanie_Neo-gothic_Chapel_%E6%96%B0%E5%93%A5%E5%BE%B7%E5%BC%8F%E6%95%99%E5%A0%82_church_window_interior_colorful_March_2017_IX1_(2).jpg"],
     ["舊牛奶公司兩座八角形牛棚實景（2006）", "https://commons.wikimedia.org/wiki/File:The_Two_Old_Chowsheds_of_Dairy_Farm,_Hong_Kong.JPG"],
     ["伯大尼修院輪廓及舊牛棚輪廓（OSM）", "https://www.openstreetmap.org/way/342540425"]
   ],
@@ -32,6 +35,7 @@
     ["chapel", "小教堂與飛扶壁"],
     ["veranda", "西面迴廊與車道"],
     ["cowsheds", "舊牛奶公司八角牛棚"],
+    ["gate", "薄扶林道北門"],
     ["roof", "屋頂玻璃廳與全園"],
     ["night", "夜間伯大尼修院"]
   ],
@@ -52,7 +56,8 @@
       "roof": 86,
       "entrance": 24,
       "chapel": 34,
-      "cowsheds": 42
+      "cowsheds": 42,
+      "gate": 28
     }
   }
 }

@@ -138,10 +138,5 @@
   "holes": 3,
   "floating": 1,
   "barefoot": 0
- },
- "ymt-police": {
-  "holes": 0,
-  "floating": 0,
-  "barefoot": 0.3
  }
 }

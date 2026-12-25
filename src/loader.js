@@ -52,9 +52,30 @@
   }
   const tierFor=detail=>detail==="map"?"map":"close";
 
+  // Temple boards and shop signs are written with a Kai typeface that many computers and phones do
+  // not have. When this one has none, a small font with the characters in use (tools/fonts.mjs)
+  // takes the names the landmarks ask for, before a close model that writes with them is built.
+  // Without the network or in time, the model is built all the same, in ordinary type.
+  const kai=window.HK_KAI,kaiNames=["Kaiti TC","Kaiti SC","STKaiti"];
+  let kaiFont;
+  function kaiReady(ids){
+    if(!kai||!window.FontFace||!document.fonts||!ids.some(id=>kai.ids.includes(id))) return undefined;
+    kaiFont??=(async()=>{
+      const installed=await Promise.all(kaiNames.map(name=>new FontFace("hk-kai-probe",`local("${name}"),local("${name} Regular")`).load().then(()=>true,()=>false)));
+      const absent=kaiNames.filter((name,i)=>!installed[i]);
+      if(!absent.length) return;
+      const reply=await fetch(kai.url);
+      if(!reply.ok) throw new Error(`${kai.url}: ${reply.status}`);
+      const bytes=await reply.arrayBuffer();
+      for(const name of absent) document.fonts.add(await new FontFace(name,bytes).load());
+    })().catch(error=>{kaiFont=undefined;console.warn("楷體字未能載入",error);});
+    return Promise.race([kaiFont,new Promise(resolve=>setTimeout(resolve,5000))]);
+  }
+  const members=id=>districts.get(id)?.site?.members??[id,...(places.get(id)?.uses??[])];
+
   const loader={
     // Resolves once the scripts for `tier` ("map" or "close") have run.
-    load(id,tier="close"){return Promise.all(urls(id,tier).map(script)).then(()=>undefined);},
+    load(id,tier="close"){return Promise.all([...urls(id,tier).map(script),tier==="close"?kaiReady(members(id)):undefined]).then(()=>undefined);},
     ready(id,tier="close"){return urls(id,tier).every(url=>done.has(url));},
     // Shared props without a landmark, for tools such as npm run props: loadProps(["tree"],"close").
     loadProps(kinds,tier="close"){return Promise.all(propUrls(kinds,tier).map(script)).then(()=>undefined);},

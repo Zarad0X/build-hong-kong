@@ -7,7 +7,7 @@ import {tmpdir} from "node:os";
 import path from "node:path";
 
 const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".mjs":"text/javascript; charset=utf-8",
-  ".css":"text/css; charset=utf-8",".json":"application/json",".png":"image/png",".jpg":"image/jpeg",".svg":"image/svg+xml",".txt":"text/plain; charset=utf-8"};
+  ".css":"text/css; charset=utf-8",".json":"application/json",".png":"image/png",".jpg":"image/jpeg",".svg":"image/svg+xml",".txt":"text/plain; charset=utf-8",".woff":"font/woff"};
 const sleep=ms=>new Promise(done=>setTimeout(done,ms));
 
 // Serves a folder on 127.0.0.1. Port 0 picks a free one. `routes` maps a path to an async

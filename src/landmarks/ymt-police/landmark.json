@@ -10,7 +10,7 @@
   "coordinates": [114.1685597,22.3095226],
   "pinCoordinates": [114.16862,22.30958],
   "heading": 221,
-  "height": 17,
+  "height": 16.3,
   "breadth": 76,
   "color": "#bfc6cc",
   "shape": "廣東道與眾坊街交界的 V 字形三層愛德華式警署，凹入轉角設半圓柱廊正門與三角山牆，兩翼貫通騎樓拱廊並配後方 1950 年代新翼及內院。",
@@ -45,6 +45,7 @@
     ["roofs","屋頂與煙囪"]
   ],
   "scenery": ["ymt-police_ground"],
+  "props": ["roadside", "topiary", "weather"],
   "shadows": true,
   "closeUp": [54,30,78],
   "azimuth": 0.08,

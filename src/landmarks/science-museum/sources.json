@@ -1,0 +1,67 @@
+{
+  "status": "draft",
+  "sources": [
+    {
+      "label": "香港科學館官方網站",
+      "url": "https://hk.science.museum/tc/web/scm/index.html",
+      "kind": "page"
+    },
+    {
+      "label": "建築輪廓（OpenStreetMap）",
+      "url": "https://www.openstreetmap.org/way/56752303",
+      "kind": "map"
+    },
+    {
+      "label": "香港科學館西北立面與圓錐塔（2007，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:HKScienceMuseumview.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "正門玻璃幕門與不銹鋼圓環（2017，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_1,301.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "正門圓環與桁架近照（2017，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_1,342.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "加連威老道入口與立面（2011，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%A6%E9%A6%86_HONG_KONG_SCIENCE_MUSEUM_-_panoramio.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "廣場梯級與雕塑（2022，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8_Hong_Kong_Science_Museum_%E5%BB%A3%E5%A0%B4%E6%A8%93%E6%A2%AF_Piazza_Stairs,_2022.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "地面露天廣場與白千層（2022，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8_Hong_Kong_Science_Museum_%E5%9C%B0%E9%9D%A2%E9%9C%B2%E5%A4%A9%E5%BB%A3%E5%A0%B4_Lower_Piazza,_2022.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "西南前庭鳳凰木與圓環花槽（2022，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8_Hong_Kong_Science_Museum_Granville_Road_tree_May_2022_Px3.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "東北端立面與停車場（2022，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8_Hong_Kong_Science_Museum_%E5%81%9C%E8%BB%8A%E5%A0%B4_Car_Park,_2022.jpg",
+      "kind": "photo_or_gallery"
+    }
+  ],
+  "tile_recipes": [],
+  "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Museum_of_History_and_Hong_Kong_Science_Museum.JPG",
+    "https://commons.wikimedia.org/wiki/File:HKSM_GF_Entrance_2011.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_TST_East_Hong_Kong_Museum_of_History_stairs_Aug-2012.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_TST_East_%E5%8A%A0%E9%80%A3%E5%A8%81%E8%80%81%E9%81%93_Granville_Road_%E6%9D%B1%E6%B5%B7%E4%B8%AD%E5%BF%83_East_Ocean_Centre_sidewalk_carpark_n_trees_Nov-2012.JPG",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_1,299.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_TST_East_%E5%B0%96%E6%B2%99%E5%92%80%E6%9D%B1_Tsim_Sha_Tsui_East_%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8_Hong_Kong_Science_Museum_floorplan_June_2020_SS2_09.jpg",
+    "https://commons.wikimedia.org/wiki/File:Granville_Road_Tsim_Sha_Tsui_East_Section.jpg",
+    "https://commons.wikimedia.org/wiki/File:Science_Museum_Road_at_night.JPG",
+    "https://www.discoverhongkong.com/content/dam/dhk/data/poi/media/h/hong-kong-science-museum/hong-kong-science-museum-01.jpg"
+  ]
+}

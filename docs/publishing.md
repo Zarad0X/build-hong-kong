@@ -11,7 +11,7 @@
 
 ## 合併地標 PR 之後
 
-來源索引和製作說明分散在各地標資料夾（`sources.json`、`sources.md`、`about.md`），PR 不改共用的 `research/sources.json`、`research/SOURCES.md` 和 `docs/landmark-notes.md`，所以多個地標 PR 互不衝突。合併一批後在 `main` 執行 `npm run index`，提交這三份檔案的變化。`pages:sync` 開頭會用 `npm run index -- --check` 確認它們已更新。
+來源索引和製作說明分散在各地標資料夾（`sources.json`、`sources.md`、`about.md`），PR 不改共用的 `research/sources.json`、`research/SOURCES.md` 和 `docs/landmark-notes.md`，所以多個地標 PR 互不衝突。合併一批後在 `main` 執行 `npm run index`，提交這三份檔案的變化。有用楷體寫字的地標（牌匾、對聯）時再執行 `npm run fonts`，把新用到的字補進 `src/fonts/kai.woff`；`pages:sync` 也會查有沒有漏字。`pages:sync` 開頭會用 `npm run index -- --check` 確認它們已更新。
 
 仍按舊方式把段落直接加進共用索引的分支：合併時兩邊的段落都保留，然後執行 `npm run index -- --split`，它把沒有對應檔案的段落和條目拆到該地標資料夾（不覆蓋已存在的檔案；認不出歸屬的標題會列出來，標題末尾加 `` `<id>` `` 即可），再執行 `npm run index`。
 

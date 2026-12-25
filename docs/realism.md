@@ -51,7 +51,11 @@ const stone=new THREE.MeshStandardMaterial({color:0xcfc6b4,roughness:.8});
 hk.masonry(stone,1.2,.6,1);     // 石材或磚：按米排縫，錯縫砌
 ```
 
-一個材質只能用其中一種。窗格、招牌、門框紋樣、彩繪斗拱用 `hk.canvas(w,h,paint)` 自己畫：
+一個材質只能用其中一種。
+
+牌匾、對聯用楷體時照常寫字體名稱，例如 `ctx.font='700 90px "Kaiti TC","Noto Serif TC",serif'`。很多電腦和手機沒有楷體，網站會自動補上一份只含模型用字的開源楷體（`src/fonts/kai.woff`），字體名稱要包括 `Kaiti TC`、`Kaiti SC` 或 `STKaiti` 其中一個。新用到的字由維護者合併後執行 `npm run fonts` 補上，地標 PR 不用提交字體檔；想在本機預覽可以自己執行一次，再用 `git restore src/fonts` 還原。原字是名家手筆、和楷體差很遠時，按照片描出輪廓。
+
+窗格、招牌、門框紋樣、彩繪斗拱用 `hk.canvas(w,h,paint)` 自己畫：
 
 ```js
 const grid=hk.canvas(256,256,(c,w,h)=>{

@@ -106,8 +106,10 @@ async function prepare(number){
 }
 
 const run=promisify(execFile),shards=Array.from({length:6},(_,i)=>`tools/landmarks-${i+1}.test.mjs`);
+// Node's fetch passes a proxy by unless told not to.
+const env={...process.env,...(["https_proxy","HTTPS_PROXY","http_proxy","HTTP_PROXY"].some(name=>process.env[name])?{NODE_USE_ENV_PROXY:"1"}:{})};
 async function tool(tree,...args){
-  try{const {stdout,stderr}=await run(process.execPath,args,{cwd:tree,maxBuffer:64e6});return {ok:true,output:stdout+stderr};}
+  try{const {stdout,stderr}=await run(process.execPath,args,{cwd:tree,env,maxBuffer:64e6});return {ok:true,output:stdout+stderr};}
   catch(error){return {ok:false,output:(error.stdout??"")+(error.stderr??"")||String(error)};}
 }
 
@@ -179,9 +181,10 @@ async function merged(ids){
   const file=path.join(root,"docs/WISHLIST.md"),{text,missing}=strike(await readFile(file,"utf8"),names);
   await writeFile(file,text);
   for(const name of missing) console.log(`warn  ${name} is not on the wishlist by that name. Look for it in docs/WISHLIST.md.`);
-  for(const name of ["research-index.mjs","fonts.mjs"]){
-    const r=await tool(root,`tools/${name}`);console.log(r.output.trim());if(!r.ok) throw new Error(`tools/${name} failed.`);
-  }
+  const step=async(...args)=>{const r=await tool(root,...args);console.log(r.output.trim());return r.ok;};
+  if(!await step("tools/research-index.mjs")) throw new Error("tools/research-index.mjs failed.");
+  // Only a new character needs the full font, which is a large download the first time.
+  if(!await step("tools/fonts.mjs","--check")&&!await step("tools/fonts.mjs")) throw new Error("tools/fonts.mjs failed.");
   console.log(`\nOn branch ${branch}:\n${git("status","--short")||"nothing changed"}\n\nRead the difference, commit it and open a pull request. Then publish (docs/publishing.md).`);
 }
 

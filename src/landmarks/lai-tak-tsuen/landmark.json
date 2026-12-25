@@ -16,15 +16,16 @@
   "credit": "香港房屋協會 · 黃祖棠建築工程設計所 · 1975–76 年落成",
   "builtBy": "bclz19",
   "sources": [
+    ["勵德邨邨榮樓立面實景（2026 年 5 月，Wikimedia）","https://commons.wikimedia.org/wiki/File:Lai_Tak_Tsuen_22-05-2026.jpg"],
+    ["勵德邨全邨立面實景（2022 年 1 月，Wikimedia）","https://commons.wikimedia.org/wiki/File:%E5%8B%B5%E5%BE%B7%E9%82%A8_Lai_Tak_Tsuen.jpg"],
+    ["邨榮樓四翼立面實景（2021 年 9 月，Wikimedia）","https://commons.wikimedia.org/wiki/File:Tsuen_Wing_Lau,_Lai_Tak_Tsuen_in_September_2021.jpg"],
+    ["勵潔樓與巴士總站架空平台實景（2021 年 1 月，Wikimedia）","https://commons.wikimedia.org/wiki/File:HK_Tai_Hang_Lai_Tak_Tsuen_Road_Bus_Terminus_view_January_2021_SSG.jpg"],
+    ["圓形中空天井俯瞰實景（2014 年 12 月，Wikimedia）","https://commons.wikimedia.org/wiki/File:Lai_Tak_Tsuen.jpg"],
+    ["勵德坊波浪頂蓋與行人路實景（2014 年 8 月，Wikimedia）","https://commons.wikimedia.org/wiki/File:Lai_Tak_Tsuen_(Hong_Kong).jpg"],
     ["地政總署建築物輪廓及高程（CSDI）","https://portal.csdi.gov.hk/csdi-webpage/metadata/landsd_rcd_1637211194312_35158/html"],
-    ["地政總署數碼正射影像","https://portal.csdi.gov.hk/"],
-    ["勵潔樓及德全樓雙圓筒輪廓（OSM rel 2014281 等）","https://www.openstreetmap.org/relation/2014281"],
-    ["勵德邨全邨立面實景（2021–24）","https://commons.wikimedia.org/wiki/File:%E5%8B%B5%E5%BE%B7%E9%82%A8_Lai_Tak_Tsuen.jpg"],
-    ["圓形中空天井俯瞰實景","https://commons.wikimedia.org/wiki/File:Lai_Tak_Tsuen.jpg"],
-    ["勵潔樓與巴士總站架空平台實景（2021）","https://commons.wikimedia.org/wiki/File:HK_Tai_Hang_Lai_Tak_Tsuen_Road_Bus_Terminus_view_January_2021_SSG.jpg"],
-    ["邨榮樓四翼立面實景（2021）","https://commons.wikimedia.org/wiki/File:Tsuen_Wing_Lau,_Lai_Tak_Tsuen_in_September_2021.jpg"],
-    ["勵德坊波浪頂蓋與行人路實景","https://commons.wikimedia.org/wiki/File:Lai_Tak_Tsuen_(Hong_Kong).jpg"]
+    ["勵潔樓及德全樓雙圓筒輪廓（OSM rel 2014281 等）","https://www.openstreetmap.org/relation/2014281"]
   ],
+  "props": ["tree","garden","street","roadside","bus"],
   "views": [
     ["orbit","全邨鳥瞰"],
     ["cylinders","雙圓筒大廈"],

@@ -9,7 +9,22 @@
 3. 檢查個人網站的差異，僅提交和推送上述兩處的相關變更。同步指令只寫本機檔案。
 4. 個人站的 Astro 部署成功後，從本倉庫執行 `npm run pages:check`，重新打包並逐檔比對正式網址，核對專案介紹的地圖連結與可選地標數量。再從正式地圖打開本次改動的地標，測試相關操作。
 
+## 審閱 PR
+
+`npm run pulls` 列出所有開着的 PR，按輪到誰分組：我們上次留言之後有新提交的，輪到我們；其餘等投稿人。
+
+```sh
+npm run pulls -- 23 27 41       # 一次幾個，最多三個同時跑
+npm run pulls -- --clean 23 27  # 看完後刪去工作副本
+```
+
+每個 PR 的地標檔案會鋪在最新的 `main` 上，跑 `inspect`、工法和複核記錄，以及 `npm test` 裏這個地標的部分。分支不用先更新，也會碰到今天的檢查。分支裏的工具和共用程式不會在本機執行，只列出來給人讀；地標自己的腳本仍會執行，所以陌生人的 PR 要先看過差異。
+
+結果在 `shots/pulls/<編號>/`：一張截圖總覽、`reply.md` 回覆草稿、工作副本 `tree/`。程式查不出像不像，所以草稿的「看圖」一段要自己對着照片寫：位置、數字、怎樣改。在 `tree/` 裏可以用 `npm run match -- <id> --look`。指令不會留言、批准或推送。
+
 ## 合併地標 PR 之後
+
+`npm run pulls -- --merged <id> ...` 從最新的 `main` 開一個分支，把這些地方從願望清單劃去，並執行下面的 `index` 和 `fonts`。看過差異後提交、開 PR。
 
 來源索引和製作說明分散在各地標資料夾（`sources.json`、`sources.md`、`about.md`），PR 不改共用的 `research/sources.json`、`research/SOURCES.md` 和 `docs/landmark-notes.md`，所以多個地標 PR 互不衝突。合併一批後在 `main` 執行 `npm run index`，提交這三份檔案的變化。有用楷體寫字的地標（牌匾、對聯）時再執行 `npm run fonts`，把新用到的字補進 `src/fonts/kai.woff`；`pages:sync` 也會查有沒有漏字。`pages:sync` 開頭會用 `npm run index -- --check` 確認它們已更新。
 

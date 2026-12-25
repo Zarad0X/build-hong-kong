@@ -75,6 +75,7 @@
 | 對照 | `npm run budget -- <id>` | 量遠景模型的三角面、繪製次數和腳本大小，與地圖預算比較 |
 | 對照 | `npm run terrain -- <id>` | 量遠景和地圖近景裏高出地圖 20 米以上的地面面積（[地圖是平的](docs/architecture.md#地圖是平的)） |
 | 交付 | `npm run thumb -- <id>`、`npm test`、`npm run studio -- check`、`npm run build` | 縮圖與檢查 |
+| 維護 | `npm run pulls` | 給維護者：列出輪到誰的 PR；`npm run pulls -- 23 27` 把 PR 的地標鋪在最新 `main` 上檢查，附截圖和回覆草稿；`-- --merged <id>` 在合併後更新願望清單、索引和字體。見[發佈](docs/publishing.md#審閱-pr) |
 | 交付 | `npm run ready` | 開 PR 前一次跑完 CI 的全部檢查，加上改動過的地標的 `inspect`，並在 `shots/pull-request.md` 寫好 PR 說明草稿：程式能判斷的勾好，要人判斷的留給你 |
 | 共用構件 | `src/landmark-parts.js`、`src/shared/` | 米制板件、沿輪廓分格、植栽、天橋及單體實例合批，參考 plaza、cfa、exchange；幾個地標共用的輔助函數放 `src/shared/` |
 | 共用道具 | `src/shared/props/`、`landmark.json` 的 `"props"`、`npm run props -- gallery` | 細葉榕、雙層巴士等帶種子的參數化生成器：傳入有證據的品種、尺寸、塗裝、路線和一個種子，質量統一、個體不同。按需載入：在 `landmark.json` 列出用到的種類，例如 `"props": ["tree"]`。見[共用街道道具](docs/props.md) |

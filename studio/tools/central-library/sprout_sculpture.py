@@ -1,8 +1,8 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/central-library/sprout_sculpture.py -- src/landmarks/central-library/close/sprout-sculpture.js
 Permanent public outdoor sculpture "Sprout" (《萌芽》, sculptor Lai Chi-man 黎志文) standing on the
 southwest circular rotunda terrace of the 1/F entrance plaza at Hong Kong Central Library.
-Verified against File:Hong_Kong_Central_Library.jpg and File:Hong_Kong_Central_Library.jpg (2012, SW circular balcony).
-Local coords (Three.js metres): origin (0,0,0) at base center on 1/F balcony deck (world x=27.0, y=5.2, z=40.5).
+Refined graceful tall S-curved slender split organic fork silhouette matching 13.jpg (Apr 2021) & 15.jpg (Nov 2017).
+Local coords (Three.js metres): origin (0,0,0) at base center on 1/F balcony deck (world x=27.0, y=5.02, z=39.8).
 """
 import sys
 
@@ -22,7 +22,7 @@ bm = bmesh.new()
 
 
 def add_tube(spine_pts, segs=18):
-    """Loft a smooth organic sculptural form along [(x, y_bl, z_bl, rx, ry, twist_rad), ...]."""
+    """Loft a sleek smooth organic form along [(x, y_bl, z_bl, rx, ry, twist_rad), ...]."""
     rings = []
     n = len(spine_pts)
     for k, (px, py, pz, rx, ry, twist) in enumerate(spine_pts):
@@ -37,15 +37,12 @@ def add_tube(spine_pts, segs=18):
         tl = max(1e-6, sqrt(tx * tx + ty * ty + tz * tz))
         tx, ty, tz = tx / tl, ty / tl, tz / tl
 
-        # Choose reference normal not parallel to tangent
         ref = (0.0, 1.0, 0.0) if abs(ty) < 0.85 else (1.0, 0.0, 0.0)
-        # u = normalize(cross(ref, t))
         ux = ref[1] * tz - ref[2] * ty
         uy = ref[2] * tx - ref[0] * tz
         uz = ref[0] * ty - ref[1] * tx
         ul = max(1e-6, sqrt(ux * ux + uy * uy + uz * uz))
         ux, uy, uz = ux / ul, uy / ul, uz / ul
-        # v = cross(t, u)
         vx = ty * uz - tz * uy
         vy = tz * ux - tx * uz
         vz = tx * uy - ty * ux
@@ -55,7 +52,6 @@ def add_tube(spine_pts, segs=18):
         for i in range(segs):
             a = 2.0 * pi * i / segs
             ca, sa = cos(a) * rx, sin(a) * ry
-            # Rotate ellipse by twist angle
             eu = ca * ct - sa * st
             ev = ca * st + sa * ct
             ring.append(bm.verts.new((px + eu * ux + ev * vx, py + eu * uy + ev * vy, pz + eu * uz + ev * vz)))
@@ -70,42 +66,53 @@ def add_tube(spine_pts, segs=18):
     bm.faces.new(rings[-1])
 
 
-# 1. Stepped cylindrical stone pedestal plinth (y = 0.0 .. 0.45 m)
+# 1. Low circular granite pedestal plinth (y = 0.0 .. 0.36 m)
 plinth = [
-    (0.0, 0.0, 0.00, 0.72, 0.72, 0.0),
-    (0.0, 0.0, 0.16, 0.72, 0.72, 0.0),
-    (0.0, 0.0, 0.20, 0.62, 0.62, 0.0),
-    (0.0, 0.0, 0.44, 0.60, 0.60, 0.0),
+    (0.0, 0.0, 0.00, 0.68, 0.68, 0.0),
+    (0.0, 0.0, 0.14, 0.68, 0.68, 0.0),
+    (0.0, 0.0, 0.18, 0.56, 0.56, 0.0),
+    (0.0, 0.0, 0.36, 0.52, 0.52, 0.0),
 ]
 add_tube(plinth, segs=24)
 
-# 2. Central organic twisting trunk rising from plinth (y = 0.42 .. 1.95 m)
+# 2. Slender sinuous S-curved central stem rising from plinth (y = 0.34 .. 1.95 m, elegant sculptural waist)
 trunk = []
-for i in range(12):
-    t = i / 11.0
-    z_bl = 0.42 + 1.50 * t
-    sx = 0.14 * sin(pi * t)
-    sy = 0.10 * sin(2.0 * pi * t)
-    rx = 0.36 - 0.10 * t + 0.05 * sin(pi * t)
-    ry = 0.28 - 0.06 * t
-    trunk.append((sx, sy, z_bl, rx, ry, 0.75 * t))
-add_tube(trunk, segs=20)
+for i in range(14):
+    t = i / 13.0
+    z_bl = 0.34 + 1.62 * t
+    sx = 0.18 * sin(1.25 * pi * t) - 0.08 * t
+    sy = 0.12 * sin(1.8 * pi * t)
+    rx = 0.28 * (1.0 - 0.36 * t) + 0.04 * sin(pi * t)
+    ry = 0.20 * (1.0 - 0.32 * t)
+    trunk.append((sx, sy, z_bl, rx, ry, 0.90 * t))
+add_tube(trunk, segs=18)
 
-# 3. Twin curving organic sprouting shoots ("萌芽") unfurling gracefully outward and upward (y = 1.65 .. 2.75 m)
-for side in (-1.0, 1.0):
-    shoot = []
-    for i in range(11):
-        t = i / 10.0
-        # Sweep smoothly outward along ±X and slightly forward, arching upward like twin unfurling buds
-        x = side * (0.08 + 0.78 * (t ** 0.85))
-        y = side * 0.12 * sin(pi * t)
-        z_bl = 1.68 + 0.92 * sin(0.62 * pi * t) + 0.20 * t
-        # Swell gracefully in the middle, then round cleanly at the bud tip
-        profile = sin(pi * (0.12 + 0.84 * t))
-        rx = max(0.04, 0.24 * profile)
-        ry = max(0.035, 0.17 * profile)
-        shoot.append((x, y, z_bl, rx, ry, side * 0.6 * t))
-    add_tube(shoot, segs=16)
+# 3. Asymmetric sleek S-curved forked blades unfurling tall and graceful (13.jpg: left taller S-hook, right sweeping arc!)
+# Left primary tall sinuous sprout blade (y = 1.72 .. 3.45 m)
+left_blade = []
+for i in range(14):
+    t = i / 13.0
+    x = -0.08 - 0.52 * sin(0.85 * pi * t) - 0.12 * t
+    y = 0.14 * sin(1.3 * pi * t)
+    z_bl = 1.72 + 1.72 * (t ** 0.92)
+    prof = sin(pi * (0.08 + 0.88 * t))
+    rx = max(0.028, 0.18 * (1.0 - 0.55 * t) * (0.45 + 0.55 * prof))
+    ry = max(0.022, 0.11 * (1.0 - 0.55 * t) * (0.45 + 0.55 * prof))
+    left_blade.append((x, y, z_bl, rx, ry, -0.55 * t))
+add_tube(left_blade, segs=16)
+
+# Right counter-sweeping slender organic sprout blade (y = 1.68 .. 3.10 m)
+right_blade = []
+for i in range(14):
+    t = i / 13.0
+    x = 0.06 + 0.68 * (t ** 0.78) - 0.16 * (t ** 2.2)
+    y = -0.16 * sin(1.1 * pi * t)
+    z_bl = 1.68 + 1.40 * sin(0.58 * pi * t) + 0.12 * t
+    prof = sin(pi * (0.08 + 0.88 * t))
+    rx = max(0.025, 0.16 * (1.0 - 0.58 * t) * (0.45 + 0.55 * prof))
+    ry = max(0.020, 0.10 * (1.0 - 0.58 * t) * (0.45 + 0.55 * prof))
+    right_blade.append((x, y, z_bl, rx, ry, 0.70 * t))
+add_tube(right_blade, segs=16)
 
 bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-4)
 bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
@@ -118,7 +125,7 @@ obj = bpy.data.objects.new("CLSproutSculpture", mesh)
 bpy.context.collection.objects.link(obj)
 es = obj.modifiers.new("EdgeSplit", "EDGE_SPLIT")
 es.use_edge_angle = True
-es.split_angle = 0.95  # keep organic sculpture curves silky smooth while keeping pedestal top crisp
+es.split_angle = 1.05
 
 deps = bpy.context.evaluated_depsgraph_get()
 eval_obj = obj.evaluated_get(deps)

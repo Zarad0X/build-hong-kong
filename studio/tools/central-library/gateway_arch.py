@@ -66,13 +66,15 @@ for r0, r1, zb, zf in bands:
         add_prism_y(quad, z_th_back=zb, z_th_front=zf)
 
 # 2. Iconic Giant Scroll-Corbelled Stepped Keystone rising cleanly to meet Temple Portico balcony at y=5.60 m (37.60+5.60=43.20 m!)
-ks_lower = [(-0.84, 3.42), (0.84, 3.42), (1.08, 4.78), (-1.08, 4.78)]
-add_prism_y(ks_lower, z_th_back=-0.45, z_th_front=1.90)
-add_box(-1.16, 1.16, -0.45, 2.06, 4.60, 4.96)
-add_box(-1.28, 1.28, -0.45, 2.24, 4.96, 5.32)
-add_box(-1.38, 1.38, -0.45, 2.40, 5.32, 5.66)
-for sx in (-0.98, 0.98):
-    add_box(sx - 0.15, sx + 0.15, 1.62, 2.15, 4.05, 5.26)
+ks_lower = [(-0.94, 3.32), (0.94, 3.32), (1.22, 4.76), (-1.22, 4.76)]
+add_prism_y(ks_lower, z_th_back=-0.45, z_th_front=2.18)
+add_box(-1.32, 1.32, -0.45, 2.38, 4.58, 4.96)
+add_box(-1.46, 1.46, -0.45, 2.58, 4.96, 5.32)
+add_box(-1.58, 1.58, -0.45, 2.74, 5.32, 5.66)
+# Bold central fluted vertical keystone spine & paired scroll console ribs (01.jpg, 11.jpg!)
+add_box(-0.34, 0.34, 1.85, 2.52, 3.50, 5.26)
+for sx in (-1.08, 1.08):
+    add_box(sx - 0.18, sx + 0.18, 1.72, 2.46, 3.85, 5.26)
 
 # 3. Flanking Stepped Classical Arch Cornice Wings framing the 25.4 m atrium opening
 for side in (-1.0, 1.0):

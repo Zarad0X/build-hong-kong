@@ -156,19 +156,19 @@ for i in range(-16, 17):
     add_box(dx - 0.13, dx + 0.13, 1.88, 2.20, 8.18, 8.38)
 add_box(-8.95, 8.95, -0.80, 2.50, 8.38, 8.80)
 
-# 4. Triangular Classical Pediment & Central Tympanum Lunette (y = 8.80 .. 13.60 m -> world apex 56.80 m!)
+# 4. Triangular Classical Pediment & Prominent Central Tympanum Lunette Relief (y = 8.80 .. 13.60 m -> world apex 56.80 m!)
 tymp_pts = [(-8.10, 8.80), (8.10, 8.80), (0.0, 12.95)]
-add_prism_y(tymp_pts, z_th_back=-2.20, z_th_front=1.48)
+add_prism_y(tymp_pts, z_th_back=-2.20, z_th_front=1.18)
 
-add_prism_y([(-9.15, 8.80), (-7.65, 8.80), (0.0, 12.82), (0.0, 13.60)], z_th_back=-2.20, z_th_front=2.54)
-add_prism_y([(7.65, 8.80), (9.15, 8.80), (0.0, 13.60), (0.0, 12.82)], z_th_back=-2.20, z_th_front=2.54)
+add_prism_y([(-9.15, 8.80), (-7.65, 8.80), (0.0, 12.82), (0.0, 13.60)], z_th_back=-2.20, z_th_front=2.56)
+add_prism_y([(7.65, 8.80), (9.15, 8.80), (0.0, 13.60), (0.0, 12.82)], z_th_back=-2.20, z_th_front=2.56)
 
-add_prism_y([(-7.65, 8.80), (-7.05, 8.80), (0.0, 12.50), (0.0, 12.82)], z_th_back=1.40, z_th_front=2.04)
-add_prism_y([(7.05, 8.80), (7.65, 8.80), (0.0, 12.82), (0.0, 12.50)], z_th_back=1.40, z_th_front=2.04)
+add_prism_y([(-7.65, 8.80), (-7.05, 8.80), (0.0, 12.50), (0.0, 12.82)], z_th_back=1.16, z_th_front=2.08)
+add_prism_y([(7.05, 8.80), (7.65, 8.80), (0.0, 12.82), (0.0, 12.50)], z_th_back=1.16, z_th_front=2.08)
 
-lun_segs = 14
-r_in, r_out = 0.82, 1.20
-yc_lun = 9.00
+lun_segs = 16
+r_in, r_out = 0.88, 1.42
+yc_lun = 9.02
 for i in range(lun_segs):
     a0 = pi * i / lun_segs
     a1 = pi * (i + 1) / lun_segs
@@ -178,9 +178,17 @@ for i in range(lun_segs):
         (r_out * cos(a1), yc_lun + r_out * sin(a1)),
         (r_in * cos(a1), yc_lun + r_in * sin(a1)),
     ]
-    add_prism_y(quad, z_th_back=1.44, z_th_front=1.90)
-add_box(-1.32, 1.32, 1.44, 1.96, 8.80, 9.06)
-add_box(-0.22, 0.22, 1.46, 2.06, 9.95, 10.40)
+    add_prism_y(quad, z_th_back=1.16, z_th_front=2.12)
+# Inner stepped semicircular arch ring + radial relief ribs + crowning lunette keystone (01.jpg, 17.jpg!)
+add_box(-1.58, 1.58, 1.16, 2.18, 8.80, 9.10)
+add_box(-0.26, 0.26, 1.20, 2.26, 10.05, 10.62)
+for ang_deg in (30, 60, 90, 120, 150):
+    ar = ang_deg * pi / 180.0
+    ca, sa = cos(ar), sin(ar)
+    px0, py0 = 0.22 * ca, yc_lun + 0.22 * sa
+    px1, py1 = 0.90 * ca, yc_lun + 0.90 * sa
+    nx, ny = -sa * 0.06, ca * 0.06
+    add_prism_y([(px0 - nx, py0 - ny), (px0 + nx, py0 + ny), (px1 + nx, py1 + ny), (px1 - nx, py1 - ny)], z_th_back=1.16, z_th_front=1.74)
 
 bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-4)
 bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))

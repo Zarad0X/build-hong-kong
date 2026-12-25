@@ -1,9 +1,11 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/central-library/globe_fountain.py -- src/landmarks/central-library/close/globe-fountain.js
-Iconic tiered circular polished brown-granite Kugel Globe Fountain basin, bullnose coping ring,
-inner stepped pedestal, hydro-bearing cup, and perimeter fountain nozzle manifolds on the 1/F front
+Iconic wide circular polished brown-granite Kugel Globe Fountain basin, broad bullnose coping ring,
+recessed overflow channel, lower granite drum, and perimeter fountain nozzle manifolds on the 1/F front
 forecourt plaza of Hong Kong Central Library.
-Verified against File:Hong_Kong_Central_Library_13-04-2023.jpg, File:Hong_Kong_Central_Library2.jpg, and File:HK_CWB_Causeway_Road_HKCL_front_terrace_fountain_ball_n_flagpoles_September_2025_N13P_01.jpg.
-Local coords (Three.js metres): origin (0,0,0) at center of fountain base on 1/F plaza deck (world x=-1.8, y=5.2, z=28.2).
+Verified against File:Hong_Kong_Central_Library_13-04-2023.jpg, File:Hong_Kong_Central_Library2.jpg,
+and File:HK_CWB_銅鑼灣_Causeway_Bay_高士威道_Road_香港中央圖書館_HKCL_front_terrace_fountain_ball_n_flagpoles_September_2025_N13P_01.jpg.
+Local coords (Three.js metres): origin (0,0,0) at center of fountain base on 1/F plaza deck (world x=-1.8, y=4.94, z=28.2).
+Note: NO thick brown cap above the white marble drum — the glossy black globe rests directly in a shallow concealed socket at the top of the warm-beige marble drum!
 """
 import sys
 
@@ -42,60 +44,49 @@ def add_lathe(profile_ry, segs=48, cap_bot=False, cap_top=False):
         bm.faces.new(rings[-1])
 
 
-# 1. Outer stepped granite plinth & rounded bullnose fountain rim (profile from outer base -> bullnose -> inner pool floor)
-# Matches 04.jpg & 02.jpg: lower stepped outer curb R=3.55 m (h=0.45 m), recessed dark water overflow channel,
-# then rising glossy brown-granite bullnose rim (R=3.26 m, h=1.02 m) sloping smoothly into inner basin (R=2.66 m, floor y=0.68 m)
-bullnose = []
-# Start at outer ground base
-bullnose.append((3.56, 0.00))
-bullnose.append((3.56, 0.44))
-bullnose.append((3.52, 0.48))
-bullnose.append((3.34, 0.48))
-# Recessed overflow gutter slot
-bullnose.append((3.32, 0.34))
-bullnose.append((3.24, 0.34))
-# Rising outer curve of glossy bullnose coping wall (center of bullnose curve at r=2.96, y=0.76, rad=0.28)
-bullnose.append((3.25, 0.56))
+# 1. Wide low stepped granite outer plinth & broad glossy brown-granite bullnose rim (06.jpg, 07.jpg, f1.jpg!)
+# Outer low step R=4.22 m (h=0.44 m), recessed water overflow gutter R=3.90..4.00 m,
+# broad rounded glossy bullnose coping wall R_out=3.90 m -> R_in=3.26 m (top y=0.96 m),
+# deep dark basin floor y=0.58 m rising to lower speckled brown-granite pedestal drum (R=1.34 m, y=0.58..1.28 m)
+bullnose = [
+    (4.22, 0.00),
+    (4.22, 0.42),
+    (4.18, 0.46),
+    (3.98, 0.46),
+    (3.96, 0.30),
+    (3.88, 0.30),
+    (3.90, 0.52),
+]
 for s in range(9):
-    ang = -0.35 * pi + (1.35 * pi) * (s / 8.0)  # wraps smoothly from outer wall over rounded top to inner lip
-    rr = 2.96 + 0.29 * cos(ang)
-    yy = 0.78 + 0.27 * sin(ang)
+    ang = -0.35 * pi + (1.35 * pi) * (s / 8.0)
+    rr = 3.58 + 0.32 * cos(ang)
+    yy = 0.72 + 0.24 * sin(ang)
     bullnose.append((rr, yy))
-# Inner vertical pool wall down to pool bed & inward to central pedestal base
-bullnose.append((2.64, 0.66))
-bullnose.append((1.42, 0.66))
-# Lower dark granite octagonal/cylindrical pedestal base (below the white inscribed drum y=1.35..2.02 m)
-bullnose.append((1.42, 1.28))
-bullnose.append((1.35, 1.36))
-bullnose.append((0.92, 1.36))
+bullnose.extend([
+    (3.26, 0.56),
+    (1.36, 0.56),
+    # Lower speckled brown-granite drum beneath the low warm-beige marble inscribed cylinder (y=1.28..1.98 m)
+    (1.36, 1.24),
+    (1.32, 1.28),
+    (0.80, 1.28),
+])
 add_lathe(bullnose, segs=48, cap_bot=False, cap_top=True)
 
-# Solid bottom base cap at y=0 so nothing leaks from below
-add_lathe([(3.56, 0.00), (0.01, 0.00)], segs=48)
+# Solid bottom base cap at y=0
+add_lathe([(4.22, 0.00), (0.01, 0.00)], segs=48)
 
-# 2. Upper concave hydro-bearing granite cradle cup (sits on top of the white inscribed drum at y=2.02..2.28 m)
-cup_profile = [
-    (1.18, 2.00),
-    (1.22, 2.08),
-    (1.14, 2.20),
-    (1.02, 2.26),
-    (0.88, 2.18),
-    (0.65, 2.06),
-]
-add_lathe(cup_profile, segs=36, cap_bot=True, cap_top=True)
-
-# 3. Concentric perimeter fountain nozzle jets manifold ring (20 vertical pipe nozzles around r=1.82 m & 12 inner at r=1.50 m)
-for ring_r, count in ((1.88, 18), (1.54, 10)):
+# 2. Concentric perimeter brass/dark-metal nozzle pipes rising from pool bed (R=2.25 m x 20, R=1.68 m x 12)
+for ring_r, count in ((2.25, 20), (1.68, 12)):
     for i in range(count):
-        a = 2.0 * pi * i / count + (0.15 if ring_r < 1.7 else 0.0)
+        a = 2.0 * pi * i / count + (0.14 if ring_r < 2.0 else 0.0)
         nx, ny_bl = ring_r * cos(a), -ring_r * sin(a)
-        r_pipe = 0.032
+        r_pipe = 0.028
         nsegs = 6
         r_bot, r_top = [], []
         for s in range(nsegs):
             sa = 2.0 * pi * s / nsegs
-            r_bot.append(bm.verts.new((nx + r_pipe * cos(sa), ny_bl + r_pipe * sin(sa), 0.64)))
-            r_top.append(bm.verts.new((nx + r_pipe * 0.72 * cos(sa), ny_bl + r_pipe * 0.72 * sin(sa), 1.06)))
+            r_bot.append(bm.verts.new((nx + r_pipe * cos(sa), ny_bl + r_pipe * sin(sa), 0.54)))
+            r_top.append(bm.verts.new((nx + r_pipe * 0.75 * cos(sa), ny_bl + r_pipe * 0.75 * sin(sa), 1.00)))
         for s in range(nsegs):
             s2 = (s + 1) % nsegs
             bm.faces.new([r_bot[s], r_bot[s2], r_top[s2], r_top[s]])

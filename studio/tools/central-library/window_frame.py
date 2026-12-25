@@ -32,28 +32,28 @@ def add_box(x0, x1, z_th_back, z_th_front, y0, y1):
         bm.faces.new([vs[i] for i in f])
 
 
-# Clear window glass aperture: 1.98 m wide x 1.98 m tall (x = -0.99..+0.99, y = -0.99..+0.99)
+# Clear window glass aperture: 1.96 m wide x 1.96 m tall with proud classical moulded jambs, corbels & cornice cap (11.jpg, 16.jpg, 17.jpg!)
 for side in (-1.0, 1.0):
-    xa, xb = (0.99, 1.28) if side > 0 else (-1.28, -0.99)
-    xc, xd = (0.99, 1.15) if side > 0 else (-1.15, -0.99)
-    add_box(xa, xb, -0.10, 0.17, -1.06, 1.14)
-    add_box(xc, xd, -0.25, 0.06, -1.00, 1.04)
+    xa, xb = (0.98, 1.30) if side > 0 else (-1.30, -0.98)
+    xc, xd = (0.98, 1.16) if side > 0 else (-1.16, -0.98)
+    add_box(xa, xb, -0.10, 0.23, -1.06, 1.14)
+    add_box(xc, xd, -0.25, 0.08, -1.00, 1.04)
 
 # Moulded projecting window sill & underside apron ledge
-add_box(-1.36, 1.36, -0.18, 0.28, -1.24, -0.99)
-add_box(-1.28, 1.28, -0.06, 0.19, -1.35, -1.24)
+add_box(-1.40, 1.40, -0.18, 0.34, -1.24, -0.98)
+add_box(-1.30, 1.30, -0.06, 0.23, -1.36, -1.24)
 
 # Upper lintel architrave & bold projecting stepped classical cornice cap
-add_box(-1.32, 1.32, -0.18, 0.22, 0.99, 1.20)
-add_box(-1.48, 1.48, -0.08, 0.34, 1.20, 1.36)
-add_box(-1.58, 1.58, -0.06, 0.44, 1.36, 1.52)
+add_box(-1.36, 1.36, -0.18, 0.26, 0.98, 1.20)
+add_box(-1.52, 1.52, -0.08, 0.38, 1.20, 1.36)
+add_box(-1.62, 1.62, -0.06, 0.50, 1.36, 1.54)
 
 # Paired sculpted scroll corbel brackets supporting left & right lintel ends
 for side in (-1.0, 1.0):
-    cx = side * 1.24
-    add_box(cx - 0.13, cx + 0.13, 0.04, 0.35, 1.02, 1.20)
-    add_box(cx - 0.11, cx + 0.11, 0.04, 0.28, 0.86, 1.02)
-    add_box(cx - 0.09, cx + 0.09, 0.04, 0.22, 0.72, 0.86)
+    cx = side * 1.26
+    add_box(cx - 0.14, cx + 0.14, 0.04, 0.40, 1.02, 1.20)
+    add_box(cx - 0.12, cx + 0.12, 0.04, 0.32, 0.86, 1.02)
+    add_box(cx - 0.10, cx + 0.10, 0.04, 0.24, 0.72, 0.86)
 
 bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-4)
 bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))

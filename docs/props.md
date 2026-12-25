@@ -163,7 +163,7 @@ r.finish("street");
 
 | 方法 | 是甚麼 |
 |---|---|
-| `rail([[x,z],…],{y,height,panel})` | 圓角鋼管護欄，每格約 2 米。照片裏有缺口的地方分兩次放 |
+| `rail([[x,z],…],{y,height,panel,bars})` | 圓角鋼管護欄，每格約 2 米。`bars:true` 換成連續的直條欄杆。照片裏有缺口的地方分兩次放 |
 | `signal(x,z,heading,{show,pedestrian,pushButton})` | 交通燈；`show` 是亮着的燈（`red`、`amber`、`green`），行人燈相應轉換 |
 | `lamp(x,z,heading,{height,reach})` | 街燈柱，燈臂伸向 `heading` |
 | `floodlight(x,y,z,heading)` | 牆上的小投光燈，`heading` 是離牆的方向 |

@@ -217,6 +217,15 @@
     window.HK_STUDIO_LIGHT.lamps(scene);
     // A landmark can also list its own non-clickable groups as `scenery` in landmark.json.
     for(const place of landmarks) for(const name of place.scenery??[]) landscape.add(name);
+    // A landmark can list placeholder scenery group names from neighbours to strip on the map.
+    const superseded=new Set();
+    for(const place of landmarks) for(const name of place.replacesScenery??[]) superseded.add(name);
+    const stripSuperseded=model=>{
+      for(const name of superseded){
+        const stub=model.getObjectByName(name);
+        if(stub?.parent) stub.parent.remove(stub);
+      }
+    };
     const isScenery=name=>landscape.has(name);
     // Eye positions of the distant models, whose glass reflects the sky like the close ones.
     const glazed=[];
@@ -244,6 +253,7 @@
     }
         function addLandmark(place){
       const model=window.buildHongKongLandmark(place.id,"map");
+      stripSuperseded(model);
       const here=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates,0);
       const ratio=here.meterInMercatorCoordinateUnits()/metre;
       // A model whose origin is not at street level says how far to lift it (metres, before scaling).
@@ -269,7 +279,7 @@
       const whole=new T.Box3().setFromObject(model).getBoundingSphere(new T.Sphere());
       details.push({parts:model.userData.sizedParts,centre:whole.center,radius:whole.radius,hidden:0});
       // Close exteriors are built once the view settles, so a zoom or flight is not interrupted.
-      const options={scene,base:model,target,isScenery,repaint:()=>map.triggerRepaint(),cache,busy:()=>map.isMoving()&&!touring};
+      const options={scene,base:model,target,isScenery,stripSuperseded,repaint:()=>map.triggerRepaint(),cache,busy:()=>map.isMoving()&&!touring};
       // `closeUp` in landmark.json: [reference span in metres, mid pixels, close pixels].
       // A generator that has not adopted makeHKFinishes has no finished exterior to swap in.
       if(place.closeUp&&model.userData.facade)lods.push(window.createLandmarkLod(options,place.closeUp));

@@ -96,6 +96,7 @@
 | `mapDatum` | 否 | 模型原點不在街面時，放上地圖要抬高的米數。生成器也可以在 `userData.mapDatum` 給，例如碼頭按自己的水位算 |
 | `separationControl` | 否 | `true` 時單體檢視顯示「分離」滑桿，生成器要提供 `userData.setSeparation` |
 | `scenery` | 否 | 地圖上照常繪製但不可點選的群組名稱，例如地面、街道、樹 |
+| `replacesScenery` | 否 | 當本地標載入地圖時，從鄰近地標的遠景與近景模型中移除的佔位群組名稱（例如鄰近地標早年留下的示意體塊） |
 | `closeUp` | 是 | `[米, 像素, 像素]`。地圖拉近時換上完整外觀的門檻，見「三種細節」。建築類地標必填 |
 | `shadows` | 否 | `true` 時單體檢視開啟陰影。生成器要為網格設 `castShadow` 和 `receiveShadow` |
 | `uses` | 否 | 生成器會呼叫的其他地標，例如 `["clock"]`。它們的腳本會一起載入 |

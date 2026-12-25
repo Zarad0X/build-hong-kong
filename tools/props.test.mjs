@@ -15,9 +15,9 @@ async function propsContext(){
 
 // The banyan's close model is mostly leaf cards and the Blender trunk; its detail is in the
 // leaf atlas, the bark and the trunk's shape (docs/props.md).
-const budgets={tree:{map:800,close:42000},bus:{map:800,close:40000},
+const budgets={tree:{map:800,close:42000},bus:{map:800,close:40000},taxi:{map:450,close:20000},
   topiary:{map:600,close:18000},pot:{map:200,close:3000}};
-const makers=P=>({tree:(seed,d)=>P.tree({seed},d),bus:(seed,d)=>P.bus({seed},d),
+const makers=P=>({tree:(seed,d)=>P.tree({seed},d),bus:(seed,d)=>P.bus({seed},d),taxi:(seed,d)=>P.taxi({seed},d),
   topiary:(seed,d)=>P.topiary({form:"tree",seed,bed:["none","square","round"][seed%3]},d),pot:(seed,d)=>P.topiary({form:"pot",seed},d)});
 const details=[["map","map"],["close","mapExterior"],["close",undefined]];
 

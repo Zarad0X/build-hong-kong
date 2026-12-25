@@ -1,0 +1,57 @@
+{
+  "id": "opus-hk",
+  "name": "傲璇",
+  "short": "傲璇",
+  "english": "Opus Hong Kong",
+  "district": "半山",
+  "year": 2012,
+  "builder": "buildOpusHk",
+  "order": 700,
+  "builtBy": "bclz19",
+  "coordinates": [114.1742319, 22.2693189],
+  "heading": 149.85,
+  "height": 47.0,
+  "breadth": 86,
+  "color": "#c8d7d3",
+  "shape": "法蘭克·蓋瑞亞洲首座住宅作品：十二層螺旋花瓣玻璃塔樓以玻璃包覆扭曲鋼柱環繞如隨風搖曳蘆葦，下承階梯狀西班牙石礦基座與半山綠林。",
+  "credit": "Frank Gehry · 呂元祥建築師事務所 · 太古地產 · 司徒拔道 53 號",
+  "sources": [
+    ["OPUS HONG KONG 官方網站", "https://www.opushongkong.com/"],
+    ["Designboom 建築圖說與樓層平面", "https://www.designboom.com/architecture/frank-gehry-opus-hong-kong/"],
+    ["地政總署航空照片", "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/20/856844/457726.png"],
+    ["東北遠景全貌實景", "https://commons.wikimedia.org/wiki/File:Opus_Hong_Kong_(full_view_and_better_contrast).jpg"],
+    ["玻璃包覆螺旋鋼柱與露台近景", "https://commons.wikimedia.org/wiki/File:OPUS-9581.jpg"],
+    ["琥珀石材角樓與柱體仰視實景", "https://commons.wikimedia.org/wiki/File:OPUS-9894.jpg"],
+    ["地圖輪廓", "https://www.openstreetmap.org/way/406440164"]
+  ],
+  "views": [
+    ["harbour", "維港正面全景"],
+    ["reeds", "玻璃蘆葦柱仰視"],
+    ["northeast", "東北側半山全貌"],
+    ["stone", "琥珀石角樓與落客區"],
+    ["entrance", "司徒拔道入口與石礦基座"],
+    ["roof", "天台花園與螺旋頂冠"],
+    ["night", "夜間燈光"]
+  ],
+  "scenery": ["opus_hk_terrain", "opus_hk_landscaping", "opus_hk_night_lights"],
+  "props": ["tree", "garden", "street", "roadside"],
+  "shadows": true,
+  "closeUp": [46, 30, 78],
+  "azimuth": 0.28,
+  "focusZoom": 16.85,
+  "pinBearing": 150,
+  "pinCoordinates": [114.17401, 22.26966],
+  "mapShot": [0, 6, 150, 52, 16.85, 16.0],
+  "viewerLight": {
+    "study": true,
+    "reach": {
+      "*": 62,
+      "reeds": 36,
+      "entrance": 42,
+      "stone": 46
+    },
+    "near": 3,
+    "far": 280,
+    "follow": "xz"
+  }
+}

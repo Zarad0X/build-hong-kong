@@ -1,0 +1,90 @@
+{
+  "status": "draft",
+  "sources": [
+    {
+      "label": "路政署汀九橋技術單張",
+      "url": "https://www.hyd.gov.hk/en/information_corner/hyd_factsheets/doc/e_Ting_Kau_Bridge.pdf",
+      "kind": "document"
+    },
+    {
+      "label": "Schlaich Bergermann Partner 設計項目頁",
+      "url": "https://www.sbp.de/en/project/ting-kau-bridge/",
+      "kind": "page"
+    },
+    {
+      "label": "維基百科汀九橋條目",
+      "url": "https://en.wikipedia.org/wiki/Ting_Kau_Bridge",
+      "kind": "page"
+    },
+    {
+      "label": "地圖橋線定位（OSM way 157812462）",
+      "url": "https://www.openstreetmap.org/way/157812462",
+      "kind": "map"
+    },
+    {
+      "label": "中央防撞人工島岸線（OSM way 157175881）",
+      "url": "https://www.openstreetmap.org/way/157175881",
+      "kind": "map"
+    },
+    {
+      "label": "藍巴勒海峽航道燈標（OSM node 1293079295）",
+      "url": "https://www.openstreetmap.org/node/1293079295",
+      "kind": "map"
+    },
+    {
+      "label": "全橋西南正立面實景（2020）",
+      "url": "https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2020.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "橋面行車、標線、護欄與路燈近景（2026）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_TWD_%E8%8D%83%E7%81%A3%E5%8D%80_Tsuen_Wan_%E9%9D%92%E8%8D%83%E8%B7%AF_Tsing_Tsuen_Road_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_%E4%B9%9D%E5%B7%B4_KMB_tour_B10_view_November_2026_N13P_10.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "三號幹線方向牌龍門架實景（2026）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_TWD_%E8%8D%83%E7%81%A3%E5%8D%80_Tsuen_Wan_%E9%9D%92%E8%8D%83%E8%B7%AF_Tsing_Tsuen_Road_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_%E4%B9%9D%E5%B7%B4_KMB_tour_B10_view_November_2026_N13P_12.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "青衣側望三塔與中央人工島實景（2026）",
+      "url": "https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_25-04-2026(2).jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "青衣觀景台三塔與防撞島實景（2026）",
+      "url": "https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2026_01_part2.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "橋塔橫撐與斜拉穩定索近景（2007）",
+      "url": "https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "雙幅橋面、縱向穩定索與中央氣隙實景（2018）",
+      "url": "https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_201811.jpg",
+      "kind": "photo_or_gallery"
+    }
+  ],
+  "tile_recipes": [],
+  "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:HK_TWD_%E8%8D%83%E7%81%A3%E5%8D%80_Tsuen_Wan_%E9%9D%92%E8%8D%83%E8%B7%AF_Tsing_Tsuen_Road_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_%E4%B9%9D%E5%B7%B4_KMB_tour_B10_view_November_2026_N13P_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_TWD_%E8%8D%83%E7%81%A3%E5%8D%80_Tsuen_Wan_%E9%9D%92%E8%8D%83%E8%B7%AF_Tsing_Tsuen_Road_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_%E4%B9%9D%E5%B7%B4_KMB_tour_B10_view_November_2026_N13P_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_TWD_%E8%8D%83%E7%81%A3%E5%8D%80_Tsuen_Wan_%E9%9D%92%E8%8D%83%E8%B7%AF_Tsing_Tsuen_Road_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_%E4%B9%9D%E5%B7%B4_KMB_tour_B10_view_November_2026_N13P_07.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_TWD_%E8%8D%83%E7%81%A3%E5%8D%80_Tsuen_Wan_%E9%9D%92%E8%8D%83%E8%B7%AF_Tsing_Tsuen_Road_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_%E4%B9%9D%E5%B7%B4_KMB_tour_B10_view_November_2026_N13P_10.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_TWD_%E8%8D%83%E7%81%A3%E5%8D%80_Tsuen_Wan_%E9%9D%92%E8%8D%83%E8%B7%AF_Tsing_Tsuen_Road_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_%E4%B9%9D%E5%B7%B4_KMB_tour_B10_view_November_2026_N13P_12.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_02-06-2026.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_25-04-2026(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2026_01_part2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sunset_with_Ting_Kau_Bridge_and_Tsing_Ma_Bridge_02-10-2024(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_11-01-2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2020.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E5%9F%8E%E5%B7%B4_CityBus_962B_view_%E9%9D%92%E8%A1%A3_Tsing_Yi_Island_%E9%95%B7%E9%9D%92%E5%85%AC%E8%B7%AF_Cheung_Tsing_Highway_toward_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_November_2019_SS2_08.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_201811.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_(Hong_Kong).JPG",
+    "https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Ting_Kau_Bridge_n_beach.JPG"
+  ]
+}

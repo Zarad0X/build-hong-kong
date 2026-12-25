@@ -1,6 +1,7 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/ting-kau/tower_flank.py -- src/landmarks/ting-kau/close/tower-flank.js
 Sculpted Flank Concrete Monoleg Tower of Ting Kau Bridge (reference height 173.30 mPD for Ting Kau Tower;
 mounted at Ting Kau Tower at 1.0 scale and Tsing Yi Tower at 163.30/173.30 vertical scale).
+Muscular rounded-corner lower shaft matching 14.jpg, 15.jpg & 16.jpg, with exposed concrete core to crown.
 Metres, Blender X along bridge, Y transverse (-Z in Three.js), Z up (+Y in Three.js).
 """
 import sys
@@ -16,8 +17,8 @@ from export_mesh import write_mesh
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
-def chamfer_rect_ring(hx, hy, ch, n_arc=4):
-    ch = min(ch, hx * 0.45, hy * 0.45)
+def chamfer_rect_ring(hx, hy, ch, n_arc=6):
+    ch = min(ch, hx * 0.46, hy * 0.46)
     ix = hx - ch
     iy = hy - ch
     pts = []
@@ -37,7 +38,7 @@ def chamfer_rect_ring(hx, hy, ch, n_arc=4):
 def add_loft(bm, sections, cap_bottom=True, cap_top=True):
     rings = []
     for z, hx, hy, ch in sections:
-        ring = [bm.verts.new((x, y, z)) for (x, y) in chamfer_rect_ring(hx, hy, ch, 4)]
+        ring = [bm.verts.new((x, y, z)) for (x, y) in chamfer_rect_ring(hx, hy, ch, 6)]
         rings.append(ring)
     n = len(rings[0])
     for k in range(len(rings) - 1):
@@ -69,25 +70,24 @@ def add_box(bm, cx, cy, cz, sx, sy, sz):
 
 bm = bmesh.new()
 
-# 1. Spread-footing coastal plinth base (Z = 0.0 to 5.5 m)
+# 1. Spread-footing coastal plinth base (Z = 0.0 to 5.6 m)
 plinth = [
-    (0.0, 6.8, 3.6, 1.05),
-    (4.5, 6.7, 3.55, 1.02),
-    (5.0, 6.1, 3.12, 0.88),
-    (5.5, 5.75, 2.86, 0.80),
+    (0.0, 7.8, 4.05, 1.40),
+    (4.4, 7.7, 3.98, 1.36),
+    (5.0, 7.05, 3.55, 1.24),
+    (5.6, 6.65, 3.25, 1.18),
 ]
 add_loft(bm, plinth, cap_bottom=True, cap_top=False)
 
-# 2. Lower shaft below +42 mPD transverse anchor setback (Z = 5.5 to 42.5 m)
-# Ref: File:Ting Kau Bridge 3.jpg shows exact lower anchor ledge & setback at +42 mPD!
+# 2. Broad rounded-corner lower shaft below +42 mPD transverse anchor setback (Z = 5.6 to 42.9 m)
 lower = [
-    (5.5, 5.75, 2.86, 0.80),
-    (18.0, 5.52, 2.76, 0.76),
-    (31.0, 5.32, 2.68, 0.74),
-    (40.6, 5.18, 2.62, 0.72),
-    (41.8, 5.28, 2.74, 0.74),
-    (42.5, 5.28, 2.74, 0.74),
-    (42.9, 4.72, 2.36, 0.66),  # Clean step inward above +42 mPD anchor ledge
+    (5.6, 6.65, 3.25, 1.18),
+    (18.0, 6.42, 3.14, 1.14),
+    (31.0, 6.20, 3.04, 1.10),
+    (40.6, 6.02, 2.96, 1.06),
+    (41.8, 6.16, 3.10, 1.10),
+    (42.5, 6.16, 3.10, 1.10),
+    (42.9, 5.62, 2.62, 0.98),
 ]
 add_loft(bm, lower, cap_bottom=False, cap_top=False)
 
@@ -95,19 +95,19 @@ add_loft(bm, lower, cap_bottom=False, cap_top=False)
 def upper_dims(z):
     if z <= 79.5:
         t = (z - 42.9) / (79.5 - 42.9)
-        hx = 4.72 + (4.50 - 4.72) * t
-        hy = 2.36 + (2.22 - 2.36) * t
-        ch = 0.66 + (0.62 - 0.66) * t
+        hx = 5.62 + (5.25 - 5.62) * t
+        hy = 2.62 + (2.36 - 2.62) * t
+        ch = 0.98 + (0.86 - 0.98) * t
     elif z <= 145.0:
         t = (z - 79.5) / (145.0 - 79.5)
-        hx = 4.50 + (3.40 - 4.50) * t
-        hy = 2.22 + (1.84 - 2.22) * t
-        ch = 0.62 + (0.48 - 0.62) * t
+        hx = 5.25 + (3.85 - 5.25) * t
+        hy = 2.36 + (2.26 - 2.36) * t
+        ch = 0.86 + (0.66 - 0.86) * t
     else:
         t = (z - 145.0) / (172.3 - 145.0)
-        hx = 3.40 + (2.98 - 3.40) * t
-        hy = 1.84 + (1.68 - 1.84) * t
-        ch = 0.46 + (0.36 - 0.46) * t
+        hx = 3.85 + (3.32 - 3.85) * t
+        hy = 2.26 + (2.16 - 2.26) * t
+        ch = 0.66 + (0.52 - 0.66) * t
     return hx, hy, ch
 
 
@@ -129,23 +129,24 @@ add_loft(bm, mid_upper, cap_bottom=False, cap_top=True)
 
 # 4. Crown cap (Z = 172.3 to 173.30 m)
 crown = [
-    (172.3, 3.05, 1.76, 0.38),
-    (172.88, 3.05, 1.76, 0.38),
-    (173.30, 2.75, 1.58, 0.34),
+    (172.3, 3.42, 2.24, 0.50),
+    (172.88, 3.42, 2.24, 0.50),
+    (173.30, 3.08, 2.02, 0.44),
 ]
 add_loft(bm, crown, cap_bottom=True, cap_top=True)
 
 # 5. Transverse lower tie-down anchor buttresses at +42 mPD
 for sy in (-1.0, 1.0):
-    add_box(bm, 0.0, sy * 2.70, 42.3, 2.8, 0.68, 1.45)
+    add_box(bm, 0.0, sy * 3.06, 42.3, 3.3, 0.74, 1.55)
     for sx in (-1.0, 1.0):
-        add_box(bm, sx * 0.92, sy * 2.88, 42.5, 0.60, 0.42, 0.90)
+        add_box(bm, sx * 1.04, sy * 3.26, 42.5, 0.66, 0.46, 0.98)
 
-# 6. Under-deck cross-strut concrete bearing seat & twin rainwater pipe housings (ref: Ting Kau Bridge 3.jpg)
+# 6. Under-deck cross-strut concrete bearing seat & access-door frame lintels
 for sy in (-1.0, 1.0):
-    add_box(bm, 0.0, sy * 2.34, 75.5, 4.0, 0.44, 2.4)
-    for sx in (-1.0, 1.0):
-        add_box(bm, sx * 4.1, sy * 2.15, 67.5, 0.38, 0.38, 11.5)
+    add_box(bm, 0.0, sy * 2.46, 75.5, 4.7, 0.48, 2.4)
+for sx in (-1.0, 1.0):
+    add_box(bm, sx * 6.62, 0.0, 7.6, 0.34, 1.65, 0.30)
+    add_box(bm, sx * 5.62, 0.0, 45.2, 0.32, 1.45, 0.26)
 
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 
@@ -159,7 +160,7 @@ bpy.context.view_layer.objects.active = obj
 obj.select_set(True)
 
 edge_split = obj.modifiers.new("CrispEdges", "EDGE_SPLIT")
-edge_split.split_angle = math.radians(36.0)
+edge_split.split_angle = math.radians(38.0)
 edge_split.use_edge_angle = True
 bpy.ops.object.modifier_apply(modifier=edge_split.name)
 

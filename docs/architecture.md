@@ -201,6 +201,7 @@ MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供，授權文件見 `src
 | `npm run compare -- <id> <照片> --bearing <度> --distance <米>` | 從攝影者的位置渲染模型，與照片並排和疊合。不帶參數會列出全部選項 |
 | `npm run references -- <id>` | 從維基共享資源、維基數據和維基百科取回照片、已登記的事實和條目全文，存到 `shots/<id>/refs/`。筆記、`sources.json` 和 `landmark.json` 引用過的維基共享資源照片一定會取回，不受數量上限限制；並給每張有拍攝位置的照片備好 `compare` 命令 |
 | `npm run context -- <id>` | 列出 OpenStreetMap 在地標周圍記錄的入口、街道、車站、樓梯、樹、街燈和鄰樓，位置換算成模型座標，完整資料存到 `shots/<id>/context.json` |
+| `npm run aerial -- <id> [--at x,z --span 米]` | 把地政總署正射影像轉到模型座標，加米格，疊上地標引用的 OpenStreetMap 輪廓（紅線）和模型（青點），存到 `shots/<id>/aerial.png`。只供核對，不提交 |
 | `npm run thumb -- <id>` | 生成目錄縮圖（160 × 160，透明底） |
 | `npm run outline -- <OSM way 編號或網址>` | 從 OpenStreetMap 輪廓算出中心座標、朝向、各面朝向、寬度和以米計的輪廓點 |
 | `npm run outline -- "<名稱或地址>"` | 在 OpenStreetMap 搜尋，列出候選的 way 編號 |

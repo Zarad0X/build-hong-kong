@@ -28,11 +28,12 @@ const readMaybe=file=>readFile(file,"utf8").catch(()=>"");
 
 // Every http(s) address in a piece of text: Markdown link targets first (which may hold
 // parentheses, as Wikipedia titles do), then bare addresses, which end at a space, a quote, a
-// bracket, a template brace or Chinese punctuation. Addresses may hold Chinese characters.
+// bracket, a template brace or Chinese punctuation. Addresses may hold Chinese characters, and an
+// apostrophe inside a word (St._John's_Cathedral).
 export function urlsIn(text){
   const found=new Set();
   const rest=text.replace(/\]\(<?(https?:\/\/(?:[^()\s<>]|\([^()\s<>]*\))+)>?\)/g,(_,url)=>{found.add(url);return " ";});
-  for(const match of rest.matchAll(/https?:\/\/[^\s"'`<>\[\]{}|\\^，。、；：！？（）「」『』【】]+/g)){
+  for(const match of rest.matchAll(/https?:\/\/(?:[^\s"'`<>\[\]{}|\\^，。、；：！？（）「」『』【】]|(?<=\w)'(?=\w))+/g)){
     let url=match[0];
     while(/[).,;:!?]$/.test(url)&&!(url.endsWith(")")&&(url.match(/\(/g)?.length??0)>=(url.match(/\)/g)?.length??0))) url=url.slice(0,-1);
     // A tile template such as …/{z}/{x}/{y}.png is a pattern, not a page.
@@ -106,12 +107,24 @@ async function probe(url){
   }
 }
 
-export async function check(urls,{concurrency=8}={}){
+// Many sites at once, but never more than four requests to the same one. A site that lets three requests
+// in a row time out is not asked again; its other links are listed to open by hand.
+export async function check(urls,{concurrency=24,each=4,ask=probe}={}){
   const onCommons=urls.filter(commonsTitle),results=await commons(onCommons);
   const queue=urls.filter(url=>!commonsTitle(url));
-  await Promise.all(Array.from({length:concurrency},async()=>{
-    while(queue.length){const url=queue.shift();results.set(url,await probe(url));}
-  }));
+  const busy=new Map(),silent=new Map(),host=url=>URL.canParse(url)?new URL(url).hostname:"",free=()=>queue.findIndex(url=>(busy.get(host(url))??0)<each);
+  await new Promise(done=>{
+    let running=0;
+    const next=()=>{
+      if(!queue.length&&!running) return done();
+      for(let i;running<concurrency&&(i=free())>=0;){
+        const [url]=queue.splice(i,1),at=host(url);running++;busy.set(at,(busy.get(at)??0)+1);
+        const answer=(silent.get(at)??0)>=3?Promise.resolve({status:"warn",detail:"site not answering"}):ask(url).then(result=>{silent.set(at,/Timeout|TIMEDOUT/.test(result.detail)?(silent.get(at)??0)+1:0);return result;});
+        answer.then(result=>results.set(url,result),error=>results.set(url,{status:"warn",detail:error.message})).finally(()=>{running--;busy.set(at,busy.get(at)-1);next();});
+      }
+    };
+    next();
+  });
   return results;
 }
 

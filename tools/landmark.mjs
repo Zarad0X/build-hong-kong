@@ -13,6 +13,7 @@
 //   npm start                      serves src/ at http://127.0.0.1:8765/
 //
 // inspect and thumb drive the Chrome already installed on the machine. See tools/browser.mjs.
+import {politeFetch} from "./polite.mjs";
 import assert from "node:assert/strict";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
 import path from "node:path";
@@ -642,8 +643,9 @@ async function references(args){
   assert(id,"Usage: npm run references -- <id> [--radius <metres, default 300>] [--limit <photographs, default 42>]");
   const place=await placeFor(id),radius=Math.min(1500,Number(opts.radius)||300),limit=Math.min(80,Number(opts.limit)||42);
   const [lng,lat]=place.coordinates,east=111320*Math.cos(lat*Math.PI/180);
+  const get=politeFetch();
   const api=async(host,query)=>{
-    const reply=await fetch(`https://${host}/w/api.php?format=json&${new URLSearchParams(query)}`,osm);
+    const reply=await get(`https://${host}/w/api.php?format=json&${new URLSearchParams(query)}`,osm);
     assert(reply.ok,`${host} replied ${reply.status}`);
     return reply.json();
   };
@@ -739,13 +741,13 @@ async function references(args){
   for(const [index,photo] of chosen.entries()){
     photo.file=`${String(index+1).padStart(2,"0")}.jpg`;
     try{
-      const reply=await fetch(photo.image,osm);
+      const reply=await get(photo.image,osm);
       assert(reply.ok);
       await writeFile(path.join(root,folder,photo.file),Buffer.from(await reply.arrayBuffer()));
       saved++;
     }catch{photo.file=null;}
-    await new Promise(done=>setTimeout(done,120));
   }
+  if(saved<chosen.length) console.log(`${chosen.length-saved} of ${chosen.length} photographs could not be downloaded.${get.closed().map(([host,left])=>` ${host} asks to wait ${Math.ceil(left/60)} min; run this again after that.`).join("")}`);
   const kept=chosen.filter(photo=>photo.file);
   for(const photo of kept){
     // A camera recorded on top of the building is the uploader's shorthand, not where they stood.

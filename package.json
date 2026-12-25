@@ -28,6 +28,7 @@
     "hybrid": "node tools/hybrid.mjs",
     "props": "node tools/props.mjs",
     "test": "node --test \"tools/*.test.mjs\"",
+    "aerial": "node tools/aerial.mjs",
     "budget": "node tools/budget.mjs",
     "index": "node tools/research-index.mjs",
     "fonts": "node tools/fonts.mjs",

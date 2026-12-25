@@ -1,656 +1,258 @@
-window.buildHeritage1881Terraces=({
-  T,map,hk,connected,group,site,landscape,streets,fittings,lights,v,levels,position,lerp,tau,m,random,tex,mat,frame,box,cyl,sphere,beam,
-  face,flatPoly,wall,solid,rect,ellipse,outline,ring,trace,panel,rail,point,inst,columnGeo,cluster
-})=>{
-  const lower=group("heritage_1881_grand_piazza",site);
-  const podium=group("heritage_1881_curved_podium",site);
-  const hotel=group("heritage_1881_hotel_gardens",site);
-  const stairs=group("heritage_1881_stairs_and_escalators",site);
-  const towerDeck=group("heritage_1881_tower_terrace",site);
-  const roundPlanter=group("heritage_1881_retained_tree_planter",site);
-  const detail=group("heritage_1881_grand_piazza_details",fittings);
-  const {first,second,piazza,tower,hotel:Y}=levels;
-  const lot=[[-43.9,-44.8],[24.2,-46.4],[45.1,36.5],[45.6,63.4],[42,77.6],[37.7,83.0],[27.5,85.5],
-    [-31.5,86.2],[-41.4,84.2],[-45.0,75.9],[-45.0,14.5]];
-  const walkways=[];
-  const coast=mat("#8da09b",.88),mapStone=mat("#dccbb2",.88,{map:m.granite.map});
-  const balconyGreen=mat("#728a50",.9),goldenStone=mat("#b19877",.83,{map:m.blocks.map,bumpMap:m.blocks.bumpMap,bumpScale:.054});
-  const bands=mat("#e6cfb7",.84),slatMetal=mat("#485153",.51,{metalness:.37});
-  const glassBlue=mat("#a5c5bc",.22,{metalness:.20,transparent:true,opacity:.51,side:T.DoubleSide,depthWrite:false});
-  const runnels=mat("#c4ae91",.73);
-  const rng=random(681658);
-  const mapCenter=[8.87,51.13];
+// The two curved shop terraces, the steps and water wall between them, the lawns and the Canton Road front.
+// Lines are read off the landscape plan at about 0.2 m; `Z` stretches its scale to the orthophoto.
+window.heritageTerraces=k=>{
+  const {T,map,group,v,L,lerp,tau,m,box,cyl,sphere,beam,face,frame,between,flat,wall,solid,offset,sweep,turned,rect,arc,archBay,pane,random,inst,cone,globe,grove}=k;
+  const Z=z=>z>12?12+(z-12)*1.02:z,Q=q=>q.map(([x,z])=>[x,Z(z)]);
+  const site=group("heritage_1881_levels"),shops=group("heritage_1881_terraces"),steps=group("heritage_1881_steps"),garden=group("heritage_1881_landscape");
+  const G=L.first,S=L.second,H=L.hotel,rng=random(1881);
 
-  solid(lower,m.pavers,m.granite,lot,-.37,.04);
-  const pavingUV=.82;
-  const groundSlate=mat("#9b9d97",.88,{map:m.pavers.map});
-  const inlays=group("heritage_1881_nautical_chart",site);
-  const chartCenters=[[...mapCenter,5.83],[.82,62.85,5.69],[17.18,62.89,5.68],[8.92,74.11,5.94]];
-  for(const [x,z,r] of chartCenters){
-    flatPoly(inlays,mapStone,outline(x,z,r,r),.066,[],pavingUV);
-    ring(inlays,m.darkStone,x,z,r,r,.31,.066,.076);
-    ring(inlays,m.greenStone,x,z,r+.62,r+.62,.60,.064,.071);
-    ring(inlays,m.red,x,z,r+1.19,r+1.19,.56,.057,.067);
-  }
-  const seaMap=tex(512,512,(g,w,h)=>{
-    g.clearRect(0,0,w,h);
-    const shapes=[
-      [[-3.1,-5.7],[-3.0,-4.6],[-4.2,-3.9],[-3.4,-3.1],[-4.6,-2.1],[-3.5,-1.2],[-4.8,-.12],[-3.1,.25],[-2.6,-.53],
-       [-1.91,-.13],[-1.34,-.52],[-.75,-.22],[-.55,-.91],[.71,-.61],[1.75,-1.13],[2.14,-.39],[2.35,-1.73],[3.55,-1.89],
-       [4.31,-2.64],[3.8,-3.53],[5.1,-4.1],[3.83,-5.16],[2.75,-4.63],[1.66,-5.35],[.2,-4.83],[-.28,-5.89]],
-      [[-2.75,1.38],[-1.85,.62],[-.5,.24],[.49,.52],[.68,.20],[1.64,.52],[1.88,1.27],[3.2,1.17],[3.79,2.47],[2.53,2.91],
-       [2.31,4.01],[1.31,3.43],[.51,4.12],[.27,3.0],[-.91,3.27],[-1.23,2.52],[-2.28,2.93],[-3.31,2.47]],
-      [[-5.21,1.05],[-4.19,.78],[-3.51,1.32],[-3.86,2.07],[-4.71,1.96]],
-      [[-4.39,3.51],[-3.68,2.86],[-3.2,3.63],[-3.80,4.07],[-4.23,4.1]],
-      [[4.2,1.33],[4.77,.87],[5.17,1.31],[4.58,2.07]]
-    ];
-    g.save();g.beginPath();g.arc(w*.5,h*.5,w*.458,0,tau);g.clip();
-    g.strokeStyle="#88918c45";g.lineWidth=.7;
-    for(let x=33;x<w;x+=32){
-      g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();
-      g.beginPath();g.moveTo(0,x);g.lineTo(w,x);g.stroke();
-    }
-    const at=(x,z)=>[(x/13+.5)*w,(z/13+.5)*h];
-    for(const land of shapes){
-      g.beginPath();land.forEach(([x,z],i)=>i?g.lineTo(...at(x,z)):g.moveTo(...at(x,z)));g.closePath();
-      g.fillStyle="#65928da1";g.fill();g.strokeStyle="#416962";g.lineWidth=1.8;g.stroke();
-    }
-    g.fillStyle="#364744";g.font="17px Georgia";g.textAlign="center";
-    for(const [label,x,z] of [["KOWLOON",.1,-1.9],["HONG KONG ISLAND",.12,2.30],["Victoria Harbour",.3,.1],["尖沙咀",-1.05,-.87]]){
-      g.fillText(label,...at(x,z));
-    }
-    g.translate(387,341);g.fillStyle="#4c6d63";
-    for(let i=0;i<8;i++){
-      g.rotate(tau/8);g.beginPath();g.moveTo(-5,0);g.lineTo(0,i%2?31:18);g.lineTo(4,0);g.fill();
-    }
-    g.restore();
-  });
-  for(const [i,[x,z,r]] of chartCenters.entries()){
-    const pic=new T.Mesh(new T.PlaneGeometry(2*r,2*r),new T.MeshBasicMaterial({map:seaMap,transparent:true,depthWrite:false,
-      polygonOffset:true,polygonOffsetFactor:-2,color:"#eee1c7"}));
-    pic.rotation.x=-Math.PI/2;pic.position.set(x,.091,z);pic.rotation.z=[0,-1.05,1.03,Math.PI][i];inlays.add(pic);
-    if(!map){
-      for(let j=0;j<96;j++){
-        const a=tau*j/96;
-        box(inlays,m.brass,x+(r-.16)*Math.sin(a),.084,z+(r-.16)*Math.cos(a),.026,.014,j%4?.09:.21,a);
-      }
-      ring(inlays,m.brass,x,z,r+.65,r+.65,.034,.072,.087);
-      if(i===0)hk.masonry(mapStone,.64,.41,2);
-    }
-  }
-  for(const [a,b] of [[0,1],[0,2],[1,3],[2,3]]){
-    const [x,z,r]=chartCenters[a],[u,w,rad]=chartCenters[b];
-    const d=Math.hypot(u-x,w-z),dx=(u-x)/d,dz=(w-z)/d;
-    const s=v(x+dx*(r+1.04),.057,z+dz*(r+1.04));
-    const t=v(u-dx*(rad+1.04),.057,w-dz*(rad+1.04));
-    beam(inlays,groundSlate,s,t,.018,1.42);
-  }
-  for(const [x,z,r] of [[-7.55,67.43,2.02],[20.21,50.66,1.48],[22.08,72.14,3.2],[-20.62,62.25,2.78]]){
-    ring(inlays,m.red,x,z,r,r,.223,.05,.061,18);
-    ring(inlays,m.greenStone,x,z,r*.88,r*.88,.134,.05,.058,18);
-  }
-  for(const [x,z,w,d] of [[7.97,81.34,10.10,5.13],[-12.2,73.58,5.72,4.24],[23.1,50.7,6.37,4.65]]){
-    box(inlays,m.darkStone,x,.054,z,w,.018,d);box(inlays,m.greenStone,x,.062,z,w-.36,.013,d-.35);
-    box(inlays,m.pavers,x,.069,z,w-.75,.012,d-.69);
-  }
-  const [wx,wz]=[19.43,79.05];
-  ring(detail,m.stone,wx,wz,2.57,1.67,.33,.04,.53,36);
-  solid(detail,m.water,m.stone,outline(wx,wz,2.32,1.41,36),.06,.355);
-  if(!map)for(let i=0;i<7;i++){
-    const a=tau*i/7,c=wx+1.58*Math.cos(a),d=wz+.90*Math.sin(a);
-    cyl(detail,m.brass,c,.374,d,.036,.051);
-  }
-
-  // The two concave shopfronts follow separate paths at +6.9 and +10.3 mPD.
-  const extent=[-39.9,41.70],center=.1;
-  function arcPoint(x,outer){
-    const u=(x-center)/40.8;
-    return [x,(outer?35.1:23.96)+(outer?17.25:18.22)*u*u+(u<0?.9*u:0)];
-  }
-  function arcLine(start,end,outer){
-    const n=Math.max(4,Math.ceil((end-start)/(map?5.6:2.0)));
-    return Array.from({length:n+1},(_,i)=>arcPoint(lerp(start,end,i/n),outer));
-  }
-  const front1=arcLine(...extent,true);
-  const front2=arcLine(...extent,false);
-  const toLotBack=line=>[...line,[42.2,21.5],[26,-43.37],[-42.8,-43.18],[-43.12,40.89]];
-  function floorBand(line,y){
-    const shell=toLotBack(line);
-    solid(podium,m.pavers,m.stone,shell,y-.32,y);
-    for(const [d,h,w] of [[.03,.06,.282],[-.22,.146,.385],[-.371,.092,.204]]){
-      trace(podium,bands,line,y+d,w,h);
-    }
-  }
-  floorBand(front1,first);
-  floorBand(front2,second);
-  const shopSignsG={3:"1881",12:"HERITAGE"};
-  const shopSigns1={2:"1881 HERITAGE",5:"HERITAGE HALL"};
-  const foliage=random(18814);
-  // The shared planting (docs/props.md): everything green on this site goes into three meshes.
-  const grove=window.HK_PROPS.grove({group:landscape,seed:"heritage-1881"},map?"map":undefined);
-  function ball(x,y,z,r,seed){
-    if(map)return inst(landscape,cluster,m.leaves[0],v(x,y,z),v(r,r,r));
-    const turn=random(seed),n=Math.round(26+90*r);
-    inst(landscape,cluster,m.leaves[3],v(x,y,z),v(r*.86,r*.86,r*.86));
+  // ---------- Pots of clipped fig on the pedestals ----------
+  function ball(p,x,y,z,r=.46){
+    if(map){inst(p,globe,m.leaf,v(x,y,z),v(r,r,r));return;}
+    inst(p,globe,m.leafCore,v(x,y,z),v(r*.86,r*.86,r*.86));
+    const n=54,a0=rng()*tau;
     for(let i=0;i<n;i++){
-      const h=1-2*(i+.5)/n,q=Math.sqrt(1-h*h),a=i*2.39996+turn(),out=v(Math.cos(a)*q,h,Math.sin(a)*q);
-      const k=(.5+.5*(h*.5+.5))*(.85+.3*turn());
-      grove.clip(v(x,y,z).addScaledVector(out,r*.95),out,Math.min(.5,r*.95),[1.35*k,1.3*k,.6*k],turn);
+      const h=1-2*(i+.5)/n,a=a0+i*2.39996,q=Math.sqrt(1-h*h),out=v(q*Math.cos(a),h,q*Math.sin(a)),light=.75+.35*(h+1)/2+.2*rng();
+      grove.clip(v(x,y,z).addScaledVector(out,r*.93),out,Math.min(.4,r*.8),[1.25*light,1.2*light,.6*light],rng);
     }
   }
-  function shopFront(x1,x2,outer,bottom,top,index){
-    const [x,z]=arcPoint(x1,outer),[a,b]=arcPoint(x2,outer);
-    const angle=Math.atan2(z-b,a-x),len=Math.hypot(a-x,b-z),height=top-bottom;
-    const group=frame(podium,(x+a)/2,(z+b)/2,angle),u=len/2;
-    const arched=outer,openingWidth=len-.59;
-    const archSpring=bottom+height-1.15;
-    const darkGap=bottom+.24,archRadius=.73;
-    const backdrop=bottom+(height-.21)*.50;
-    group.box(m.darkGlass,0,backdrop,-.038,openingWidth,height-.28,.055);
-    if(arched){
-      const steps=map?6:18;
-      for(let i=0;i<steps;i++){
-        const t=Math.PI*i/steps,n=Math.PI*(i+1)/steps;
-        const r=openingWidth/2;
-        const p0=group.at(r*Math.cos(t),archSpring+archRadius*Math.sin(t),.015);
-        const p1=group.at(r*Math.cos(n),archSpring+archRadius*Math.sin(n),.015);
-        const q0=group.at((r+.165)*Math.cos(t),archSpring+(archRadius+.15)*Math.sin(t),.041);
-        const q1=group.at((r+.165)*Math.cos(n),archSpring+(archRadius+.15)*Math.sin(n),.041);
-        face(podium,m.stone,[p0,p1,q1,q0].reverse());
-        face(podium,m.blocks,[q1,q0,group.at((r+.165)*Math.cos(t),top-.22,.04),group.at((r+.165)*Math.cos(n),top-.22,.04)]);
-      }
-    }else{
-      group.box(m.blocks,0,top-.31,.014,openingWidth,.42,.319);
-      group.box(m.stone,0,top-.561,.039,openingWidth+.09,.11,.132);
-    }
-    group.box(m.granite,0,bottom+.077,.087,len,.151,.149);
-    for(const x of [-u+.138,u-.138]){
-      group.box(m.blocks,x,backdrop,.033,.275,height-.171,.349);
-      group.box(m.stone,x,top-.58,.087,.34,.269,.348);
-      group.box(m.white,x,top-.392,.068,.386,.125,.385);
-      group.box(m.stone,x,bottom+.178,.08,.361,.183,.386);
-      if(!map){
-        const pos=group.at(x+(x>0?-.044:.044),bottom+1.86,.22);
-        cyl(podium,m.stone,pos.x,pos.y,pos.z,.079,height*.79);
-      }
-    }
-    for(const x of [-.306,0,.307]){
-      group.box(index%3===1?m.brass:m.iron,openingWidth*x,bottom+(height-.88)/2,.031,
-        x===0?.092:.055,height-(arched?1.03:.62),.086);
-    }
-    group.box(m.iron,0,archSpring-.04,.067,openingWidth,.062,.042);
-    if(!map){
-      for(const edge of [-1,1]){
-        group.box(m.woodDark,edge*openingWidth*.362,darkGap+.60,.030,openingWidth*.17,1.20,.069);
-        group.box(m.opal,edge*openingWidth*.361,darkGap+1.216,.075,openingWidth*.11,.026,.045);
-      }
-      for(const s of [-1,1]){
-        const t=s*(u-.34);
-        group.box(m.white,t,backdrop,.17,.37,height-.32,.31);
-        group.box(m.stone,t,bottom+.23,.24,.53,.46,.49);
-        for(const [a,h,w] of [[.08,.09,.59],[.17,.067,.55],[.35,.148,.48],[.49,.055,.58]])group.box(m.bright,t,archSpring+a,.22,w,h,.48);
-        for(let j=0;j<4;j++)group.box(m.stone,t,archSpring-.27-j*.45,.334,.399,.046,.074);
-        group.box(m.brass,s*.128,bottom+1.26,.15,.041,.65,.082);
-        group.box(m.iron,s*openingWidth*.2,bottom+1.23,.06,.047,2.46,.15);
-        group.box(m.brass,s*openingWidth*.372,bottom+2.01,.087,openingWidth*.22,.063,.137);
-        group.box(m.opal,s*openingWidth*.37,bottom+1.92,.081,openingWidth*.18,.046,.1);
-        if(index%2===0){
-          const q=group.at(t,bottom+.37,.72);
-          cyl(podium,m.iron,q.x,q.y,q.z,.228,.61);cyl(podium,m.brass,q.x,q.y+.28,q.z,.244,.062);
-          ball(q.x,q.y+.56,q.z,.29,index*7+s);
-        }
-      }
-      if(arched)for(let j=1;j<14;j++){
-        const a=j*Math.PI/14;
-        beam(podium,j===7?m.bright:m.stone,group.at(Math.cos(a)*openingWidth*.5,archSpring+.722*Math.sin(a),.156),
-          group.at(Math.cos(a)*(openingWidth*.5+.22),archSpring+.94*Math.sin(a),.156),j===7?.21:.07,.194);
-      }
-      group.box(m.brass,0,bottom+.133,.14,openingWidth,.074,.08);
-      const name=(outer?shopSignsG:shopSigns1)[index];
-      if(name)panel(group,0,top-.69,.091,openingWidth*.72,.25,[name],{serif:true,ink:"#d9c6a4",background:"#35413b"});
-      const p=group.at(0,bottom+2.44,.46);
-      point(lights,p.x,p.y,p.z,14.1,6.0);
-    }
-  }
-  const bays=[
-    {outer:true,start:-39.7,stop:40,bottom:0,top:first,skip:7,count:15},
-    {outer:false,start:-39.7,stop:-4.64,bottom:first,top:second,skip:-1,count:7},
-    {outer:false,start:4.68,stop:40.8,bottom:first,top:second,skip:-1,count:7}
-  ];
-  for(const {outer,start,stop,bottom,top,count,skip} of bays){
-    for(let i=0;i<count;i++){
-      const x1=lerp(start,stop,i/count),x2=lerp(start,stop,(i+1)/count);
-      if(i===skip){
-        const [x,z]=arcPoint((x1+x2)*.5,outer);
-        box(podium,m.blocks,x,top-.48,z+.21,x2-x1,.51,.48);
-        box(podium,m.stone,x,top-.74,z+.24,x2-x1+.15,.093,.39);
-        box(podium,m.pavers,x,bottom+.045,z-2.1,x2-x1-.32,.110,4.76);
-        box(podium,m.woodDark,x,bottom+1.29,z-4.4,x2-x1-.36,2.60,.126);
-        if(!map){
-          panel(frame(podium,x,z),0,top-.469,.503,4.33,.256,["1881   HERITAGE HALL"],{ink:"#63523e"});
-          point(lights,x,bottom+2.34,z-1,26,7.3);
-        }
-      }else shopFront(x1,x2,outer,bottom,top,i);
-    }
-  }
-  function planterBand(line,y){
+  function pot(p,x,y,z,r=.46){inst(p,cone,m.pot,v(x,y+.27,z),v(.27,.54,.27));cyl(p,m.pot,x,y+.54,z,.31,.08);cyl(p,m.pot,x,y+.03,z,.24,.06);ball(p,x,y+.62+r*.8,z,r);}
+  k.pot=pot;k.Z=Z;
+  // A pedestal with its pot, as they stand along every parapet.
+  function post(x,y,z,a,{h=1.15,potted=true}={}){k.pedestal(shops,m.stoneTrim,x,y,z,a,h);if(potted)pot(shops,x,y+h+.05,z);}
+
+  // ---------- Plan lines, west to east ----------
+  const low={west:Q([[-26.3,45.1],[-22.6,42.3],[-18.9,40.3],[-15,38.5],[-11,37.1],[-5.5,35.9]]),east:Q([[5.6,35.9],[11.3,37.1],[15.3,38.5],[19.2,40.2],[22.8,42.3],[26.5,44.8]])};
+  const mid={west:Q([[-26.3,37.8],[-21.4,35.3],[-17,33.6],[-12.3,32.1],[-7.5,31.1]]),east:Q([[8,31.1],[12.6,32.1],[17.1,33.5],[21.4,35.4],[25.4,37.8],[29.2,40.6],[33.9,42.9],[36.9,45.9]])};
+  const midIn={west:Q([[-7.5,31.1],[-5.3,26],[-5.2,22.8]]),east:Q([[5.4,22.8],[5.4,26],[8,31.1]])};
+  const DR=[31,Z(28.7),8.7];
+  const top={west:Q([[-25.6,33.2],[-23.2,29.6],[-19.7,27.6],[-14,26],[-10.2,20.3]]),east:Q([[9.8,20.3],[14.1,26],[19.7,27.7],[23,29.1]])};
+  const drumArc=arc(DR[0],DR[1],DR[2],Math.PI*.985,Math.PI*.32,map?8:20);
+  const W0=-7.4,W1=7.4,bow=Z(16.9),waterLine=Array.from({length:map?7:17},(_,i)=>{const t=lerp(-1,1,i/(map?6:16));return [t*W1,bow-1.35*(1-t*t)];});
+
+  // ---------- Ground: the terraces as solid steps of land ----------
+  const back=(line,z)=>[...line,[line.at(-1)[0],z],[line[0][0],z]];
+  const lowLine=[...low.west,...low.east],midLine=[...mid.west,...midIn.west.slice(1)],midEast=[...midIn.east.slice(0,-1),...mid.east];
+  flat(site,m.pave1,[...lowLine,[38.2,46.4],[38.2,Z(38)],[26,Z(20)],[-26.3,Z(20)]],G);
+  flat(site,m.pave1,[...midLine,[-5.2,Z(17)],[-26.3,Z(17)]],S);flat(site,m.pave1,[...midEast,[37,Z(36)],[24,Z(20)],[5.4,Z(17)]],S);
+  flat(site,m.pave1,[[-5.2,Z(23.2)],[5.4,Z(23.2)],[5.4,Z(16.9)],[7.4,Z(16.9)],...waterLine.slice(1,-1).toReversed(),[-7.4,Z(16.9)],[-5.2,Z(16.9)]],S+.005);
+  // Everything at hotel level: main block garden, the raised walk to the signal tower and the west lawn.
+  const hotel=[[-53.6,-46],[29.6,-46],[29.6,Z(20.2)],...arc(DR[0],DR[1],DR[2],-Math.PI*.55,Math.PI*.32,map?8:20).slice(1),...drumArc.toReversed().slice(1),
+    ...top.east.toReversed(),[9.8,Z(16.9)],...waterLine.toReversed(),[-10.2,Z(16.9)],...top.west.toReversed(),[-25.6,Z(63)],[-36,Z(61)],[-37,Z(52)],[-36.4,Z(43.4)],[-46.6,Z(42)]];
+  flat(site,m.lawn,hotel,H);
+  const walks=[rect(-24.5,9,24.5,Z(16.6)),rect(-29.2,Z(9),-26.1,Z(63.6)),rect(-32.4,-31.5,-29.4,14),rect(-29.4,-35,-25.2,-31.5),rect(23.8,-40,28.6,18),rect(-25,-46,22,-40.2),rect(-41.5,-36.6,-25,-31.4),
+    [[-25,Z(16.6)],[-19,Z(16.6)],[-19,Z(20.5)],[-21,Z(21.6)],[-24,Z(21.3)],[-25,Z(20)]],[[19.4,Z(16.6)],[25,Z(16.6)],[25,Z(20.3)],[21,Z(22)],[19.4,Z(20)]]];
+  for(const w of walks)flat(site,m.pave2,w,H+.03);
+
+  // ---------- Entablatures ----------
+  const pick=q=>map?q.filter((_,i)=>i%2===0||i===q.length-1):q;
+  const edge=(line,y,o)=>sweep(shops,m.curveTrim,line,pick([[0,-.55],[.07,-.5],[.07,-.36],[.16,-.3],[.16,-.2],[.34,-.1],[.36,.04],[.3,.08],[-.3,.08]]).map(([d,h])=>[d,y+h]),o);
+  const frieze=(line,y,h)=>sweep(shops,m.curve,line,[[-.5,y],[0,y],[0,y+h]]);
+
+  // ---------- Ground floor: segmental arches of pinkish granite, globe lamps on the piers (21.jpg, 56.jpg) ----------
+  let lampAt=[];
+  function arcade(line){
     for(let i=1;i<line.length;i++){
-      const [x,z]=line[i-1],[a,b]=line[i];
-      beam(landscape,balconyGreen,v(x,y+.135,z-.54),v(a,y+.135,b-.54),.211,.48);
-      grove.shrubs([[x,y+.2,z-.54],[a,y+.2,b-.54]],{height:.34,width:.62,kind:"light",seed:i});
+      const f=between(shops,line[i-1],line[i]);
+      archBay(f,m.stone,m.stoneTrim,0,f.w,0,G-.5,{open:f.w-1.15,spring:1.95,rise:.78,thick:.55,ring:.2,key:.34});
+      pane(shops,i%2?m.doors:m.boards,line[i-1],line[i],0,2.85,-.55);
+      if(!map)flat(shops,m.ceiling,offset([line[i-1],line[i]],-.02).concat(offset([line[i-1],line[i]],-.56).toReversed()),2.86,{down:true});
+      const w=Math.max(1.4,f.w-2.2);
+      k.balustrade(shops,...[-1,1].map(s=>{const q=f.at(s*(f.w/2-.32),0,-.02);return [q.x,q.z];}),G+.08);
+      // Plain panel in the middle of each length of balustrade.
+      f.box(m.stoneTrim,0,G+.56,-.02,w*.42,.7,.24);
+    }
+    for(const [i,[x,z]] of line.entries()){
+      const n=offset(line,1)[i],a=Math.atan2(n[0]-x,n[1]-z),f=frame(shops,x,z,a);
+      f.box(m.stoneTrim,0,(G-.5)/2,.02,.62,G-.5,.3);f.box(m.stoneTrim,0,.2,.06,.76,.4,.36);if(!map)f.box(m.stoneTrim,0,1.96,.07,.74,.12,.34);
+      post(x,G+.05,z,a);
+      const q=f.at(0,2.35,.56);lampAt.push(q);sphere(shops,m.opal,q.x,q.y,q.z,.19);
+      if(!map){beam(shops,m.black,f.at(0,2.7,.16),f.at(0,2.7,.56),.035);beam(shops,m.black,f.at(0,2.25,.16),f.at(0,2.68,.5),.025);cyl(shops,m.black,q.x,q.y+.23,q.z,.07,.12);
+        // Slender grey tubs with a bush beside each pier (54.jpg).
+        const t=f.at(0,0,.85);inst(shops,cone,m.pot,v(t.x,.5,t.z),v(.24,1,.24));ball(shops,t.x,1.32,t.z,.36);}
     }
   }
-  function edgePaving(line,y){
-    const pointAt=(p,d)=>v(p[0],y+.013,p[1]-d);
-    const rules=[[.45,.12,m.greenStone],[.77,.15,m.red],[1.24,.091,m.darkStone],[3.55,.125,m.red]];
+  arcade(low.west);arcade(low.east);edge(low.west,G);edge(low.east,G);
+
+  // ---------- First terrace: clustered columns before boarded shop windows, a planted edge and iron rail above ----------
+  function terrace(line,y0,y1,{columns=true,rail=true}={}){
+    const inner=offset(line,-.85),hang=offset(line,.1);
     for(let i=1;i<line.length;i++){
-      const a=line[i-1],b=line[i];
-      for(const [d,w,material] of rules){
-        const p=[pointAt(a,d),pointAt(a,d+w),pointAt(b,d+w),pointAt(b,d)];
-        if(p[1].clone().sub(p[0]).cross(p[2].clone().sub(p[0])).y<0)p.reverse();
-        face(podium,material,p);
-      }
-      if(i%3===1){
-        const f=frame(podium,a[0],a[1]);
-        f.box(m.granite,0,y+.014,-2.38,.09,.022,2.25);
-      }
+      const w=Math.hypot(inner[i][0]-inner[i-1][0],inner[i][1]-inner[i-1][1]);if(w<.3)continue;
+      const f=pane(shops,w>3?m.boards:m.pane,inner[i-1],inner[i],y0,y1-y0-.86);f.box(m.dark,0,y0+.06,.03,w,.12,.08);f.box(m.stone,0,y1-.98,-.02,w,.3,.1);
+      if(rail){const r=offset([line[i-1],line[i]],-.5);k.ironRail(shops,...r,y1+.05);}
+    }
+    if(!map)flat(shops,m.ceiling,[...line,...inner.toReversed()],y1-.87,{down:true});
+    frieze(line,y1-.86,.4);edge(line,y1);
+    // The trough and the green hanging over the cornice.
+    sweep(shops,m.stoneTrim,offset(line,.06),[[.18,y1+.04],[.2,y1+.34],[.06,y1+.34],[.04,y1+.1]]);
+    grove.shrubs(hang.map(([x,z])=>[x,y1+.12,z]),{height:.42,width:.55,kind:"light",seed:Math.round(line[0][0]*9)});
+    if(columns)for(let i=0;i<line.length;i++){
+      const [x,z]=offset(line,-.3)[i],n=offset(line,1)[i],a=Math.atan2(n[0]-line[i][0],n[1]-line[i][1]),f=frame(shops,x,z,a),h=y1-y0-.86;
+      f.box(m.stoneTrim,0,y0+.14,0,1.02,.28,.56);f.box(m.stoneTrim,0,y0+h-.08,0,1.02,.16,.56);
+      for(const s of [-1,1]){f.cyl(m.stoneTrim,s*.27,y0+h/2,0,.155,h);if(!map){f.cyl(m.stoneTrim,s*.27,y0+.34,0,.2,.12);f.cyl(m.stoneTrim,s*.27,y0+h-.24,0,.2,.14);}}
+      f.box(m.stone,0,y1-.5,.1,.95,.66,.5);
+      if(rail)post(x,y1,z,a,{h:1.05});
     }
   }
-  for(const line of [arcLine(-38.1,-5.25,true),arcLine(5.14,39.55,true)])edgePaving(line,first);
-  for(const line of [arcLine(-38.15,-5.30,false),arcLine(5.53,39.55,false)])edgePaving(line,second);
-  const trimmedFirst=[arcLine(-39.9,-7.05,true),arcLine(-4.43,4.53,true),arcLine(7.05,41.7,true)];
-  for(const line of trimmedFirst){rail(podium,line,first,"stone");planterBand(line,first);}
-  for(const line of [arcLine(-39.9,-5.41,false),arcLine(5.17,41.7,false)]){rail(podium,line,second,"iron");planterBand(line,second);}
-  for(const [x,z] of Array.from({length:11},(_,i)=>arcPoint(-36.2+7.38*i,true))){
-    cyl(podium,m.stone,x,first+.38,z,.22,.78);
-    sphere(podium,m.stone,x,first+.82,z,.137,.166);
+  terrace(mid.west,G,S);terrace(mid.east,G,S);
+  for(const q of [midIn.west,midIn.east]){terrace(q,G,S,{columns:false});}
+  for(const [x,z] of [midIn.west[1],midIn.west[2],midIn.east[0],midIn.east[1]])post(x,S,z,0,{h:1.05});
+  terrace(top.west,S,H);terrace(top.east,S,H);
+  // The round terrace of the preserved tree: a plain curved wall with coupled columns (56.jpg, 70.jpg).
+  wall(shops,m.curve,arc(DR[0],DR[1],DR[2]-.25,Math.PI*.985,Math.PI*.32,map?8:20),S,H);edge(drumArc,H);frieze(drumArc,H-.9,.4);
+  sweep(shops,m.curveTrim,drumArc,[[0,S],[.12,S],[.12,S+.35],[0,S+.42]]);
+  grove.shrubs(drumArc.filter((_,i)=>i%2===0).map(([x,z])=>[x,H+.1,z]),{height:.5,width:.6,kind:"light",seed:71});
+  for(let i=0;i<5;i++){
+    const t=lerp(Math.PI*.9,Math.PI*.36,i/4),x=DR[0]+Math.cos(t)*DR[2],z=DR[1]+Math.sin(t)*DR[2],f=frame(shops,x,z,Math.PI/2-t),h=H-S-.86;
+    for(const s of [-1,1])f.cyl(m.stoneTrim,s*.3,S+h/2,-.05,.16,h);f.box(m.stoneTrim,0,S+.16,-.05,1.1,.32,.5);f.box(m.stoneTrim,0,S+h-.08,-.05,1.1,.16,.5);post(x,H,z,Math.PI/2-t,{h:.7});
   }
-
-  const highFront=[[-41.5,37.1],[-37.15,27.68],[-31.45,18.80],[-27.18,13.30],[-20.9,12.72],[-12.17,13.91],
-    [-7.1,15.42],[-.25,15.68],[7.21,15.10],[12.67,13.62],[22.25,12.25],[27.09,15.58],[32.15,22.12],[33.71,29.7],[32.27,38.14]];
-  const highLot=[...highFront,[37.82,39.51],[40.16,27.08],[25.64,-43.85],[-41.90,-43.20],[-44,25.50]];
-  solid(hotel,m.pavers,m.blocks,highLot,second-.19,Y);
-  rail(hotel,highFront,Y,"iron");
-  planterBand(highFront,Y);
-  const stoneFace=[
-    [-10.51,14.51],[-8.34,15.19],[-5.68,15.64],[-2.85,15.87],[0,16.0],[2.92,15.88],[5.73,15.60],[8.47,15.11],[10.7,14.39]
-  ];
-  for(let i=1;i<stoneFace.length;i++){
-    const [x,z]=stoneFace[i-1],[a,b]=stoneFace[i],f=frame(hotel,(x+a)*.5,(z+b)*.5,Math.atan2(z-b,a-x));
-    const w=Math.hypot(a-x,b-z);
-    for(let j=0;j<7;j++)for(let k=0;k<3;k++){
-      const h=(Y-second-.54)/7,l=lerp(-w*.5,w*.5,(k+.50)/3);
-      f.box(goldenStone,l,second+.28+(j+.5)*h,(rng()-.42)*.093,w/3-.034,h-.027,.261);
-    }
-    if(!map)for(let j=0;j<7;j++){
-      const y=second+.28+(j+.47)*(Y-second-.54)/7;
-      for(let k=0;k<13;k++)f.box(j<3?m.rubble:goldenStone,(k/13-.46)*w,y+.067*foliage(),.105,w/13,.327+foliage()*.169,.12+foliage()*.15);
-    }
-    f.box(m.stone,0,Y-.076,0,w+.08,.14,.32);
-  }
-  if(!map){
-    const wet=mat("#6d7d73",.17,{side:T.DoubleSide,transparent:true,opacity:.13,depthWrite:false});
-    for(let i=1;i<stoneFace.length;i++){
-      const [x,z]=stoneFace[i-1],[a,b]=stoneFace[i];
-      for(let j=0;j<34;j++){
-        const t=j/34,d=lerp(x,a,t),r=lerp(z,b,t)+.162;
-        const h=second+.132+foliage()*.08;
-        beam(hotel,wet,v(d,h,r+.17),v(d,Y-.24,r),.068+foliage()*.031,.014);
-        inst(hotel,cluster,m.white,v(d,h,r+.25),v(.086,.042,.112));
-      }
-    }
-    const f=frame(hotel,0,18.32);
-    f.box(m.granite,0,second+.49,0,1.72,.98,.84);
-    f.box(m.brass,0,second+.99,0,1.73,.052,.86);
-    panel(f,0,second+.57,.428,1.46,.43,["1881","H E R I T A G E"],{serif:true,ink:"#584434"});
-  }
-  const pondAway=stoneFace.map(([x,z])=>[x,z+.20]);
-  const pond=stoneFace.map(([x,z])=>[x*.95,z+1.57]);
-  solid(hotel,m.water,m.greenStone,[...pondAway,...pond.toReversed()],second+.024,second+.132);
-  trace(hotel,m.stone,pond,second+.139,.24,.124);
-  if(!map){
-
-    for(const s of [-1,1]){
-      const px=s*10.8;
-      box(hotel,m.stone,px,second+1.98,15.08,1.36,4.03,.88,Math.PI*.035*s);
-      cyl(hotel,m.granite,px,Y+.232,14.93,.237,.464);
-      sphere(hotel,m.stone,px,Y+.55,14.93,.178);
-      point(lights,s*7.61,second+.22,15.75,28,7.4);
-    }
-  }
-  // The dark granite perimeter follows Kowloon Park Drive behind the upper gardens.
-  const graniteWall=[[25.86,-43.21],[30.52,-22.86],[34.57,-5.75],[39.47,16.62],[40.77,24.29]];
-  wall(hotel,m.rubble,graniteWall,second-.09,Y-.33);
-  trace(hotel,m.stone,graniteWall,Y-.33,.32,.24);
-  if(!map){
-    for(let i=1;i<graniteWall.length;i++){
-      const [x,z]=graniteWall[i-1],[a,b]=graniteWall[i],w=Math.hypot(a-x,b-z);
-      const f=frame(hotel,(x+a)*.5+.133,(z+b)*.5,Math.atan2(z-b,a-x));
-      for(let j=0;j<8;j++){
-        const count=Math.ceil(w/(j%2===0?.89:1.11)),h=(Y-second-.40)/8;
-        for(let k=0;k<count;k++){
-          const width=w/count-.032;
-          f.box(m.rubble,-w/2+(k+.5)*w/count,second+(j+.44)*h+.04,-.121,width,h-.025,.109+.042*rng());
-        }
-      }
-    }
-  }
-  function localRail(f,from,to,width,type){
-    for(const s of [-1,1]){
-      const a=f.at(from[0],from[1],s*width/2),b=f.at(to[0],to[1],s*width/2);
-      beam(f.parent,type==="stone"?m.stone:m.iron,a.clone().add(v(0,.94,0)),b.clone().add(v(0,.94,0)),.068,.085);
-      for(let i=0;i<=10;i++){
-        const p=a.clone().lerp(b,i/10);
-        beam(f.parent,type==="stone"?m.stone:m.steel,p,p.clone().add(v(0,.95,0)),.046,.053,columnGeo);
-      }
-      if(type==="glass")face(f.parent,glassBlue,[a.clone().add(v(0,.135,0)),b.clone().add(v(0,.135,0)),
-        b.clone().add(v(0,.843,0)),a.clone().add(v(0,.843,0))]);
-    }
-  }
-  function flight(label,a,b,width,steps,{type="stone",escalator=false}={}){
-    const p=group("heritage_1881_"+label,stairs);
-    const dx=b[0]-a[0],dz=b[2]-a[2],run=Math.hypot(dx,dz),y0=a[1],y1=b[1];
-    const f=frame(p,(a[0]+b[0])/2,(a[2]+b[2])/2,Math.atan2(-dz,dx)),dy=y1-y0;
-    const n=steps,h=dy/n;
-    for(let i=0;i<n;i++){
-      const along=(-.5+(i+.50)/n)*run,top=y0+h*(i+1);
-      f.box(escalator?slatMetal:m.granite,along,top-.5*h,0,run/n+.024,h+.002,width);
-      f.box(escalator?m.steel:m.stone,along-run/(2*n)+.022,top+.007,0,.044,.019,width+.051);
-      if(escalator&&!map)for(let k=1;k<9;k++)f.box(slatMetal,along,top+.003,width*(k/9-.5),run/n-.004,.007,.012);
-    }
-    const under=(end,below,side)=>f.at(end*run/2,(end===1?y1:y0)-below,side*width*.492);
-    const bottom=[under(-1,.28,-1),under(1,.28,-1),under(1,.28,1),under(-1,.28,1)];
-    const top=[under(-1,.032,-1),under(1,.032,-1),under(1,.032,1),under(-1,.032,1)];
-    const fascia=escalator?m.steel:m.blocks;
-    face(p,fascia,bottom);
-    for(let i=0;i<4;i++){
-      const j=(i+1)%4;
-      face(p,fascia,[bottom[i],bottom[j],top[j],top[i]]);
-    }
-    localRail(f,[-run/2,y0],[run/2,y1],width+.152,type);
-    for(const x of [-run/2,run/2])for(const s of [-1,1]){
-      const A=f.at(x,x<0?y0:y1,s*(width*.50+.133));
-      if(!escalator)box(p,m.stone,A.x,A.y+.413,A.z,.234,.826,.234);
-    }
-    walkways.push({label,a,b,width,steps});
-  }
-  flight("central_steps",[-.06,first,35.40],[-.06,second,23.53],3.67,23);
-  flight("central_escalator_w",[-3.28,first,35.42],[-3.28,second,23.52],1.19,35,{type:"glass",escalator:true});
-  flight("central_escalator_e",[3.19,first,35.42],[3.19,second,23.52],1.19,35,{type:"glass",escalator:true});
-  flight("hotel_steps_w",[-10.04,second,15.75],[-18.22,Y,14.11],2.94,25);
-  flight("hotel_steps_e",[10.58,second,15.35],[18.38,Y,13.44],2.96,25);
-  flight("east_piazza_steps",[29.8,piazza,57.67],[29.0,first,45.26],3.96,23);
-  flight("east_piazza_escalator",[33.6,piazza,57.22],[32.7,first,45.54],1.19,36,{type:"glass",escalator:true});
-  flight("west_piazza_steps",[-20.7,piazza,54.9],[-27.1,first,44.87],3.04,22);
-  flight("east_podium_steps",[30.9,first,46.47],[34.87,second,35.51],3.56,22);
-  flight("canton_steps",[-44.63,levels.street,67.08],[-39.12,first,60.37],3.49,17);
-  flight("salisbury_garden_steps",[-35.32,levels.street,83.65],[-33.58,first,77.16],2.72,17);
-  if(!map){
-    const lift=frame(detail,-20.02,56.30,-.263);
-    for(const x of [-1.47,1.47])for(const z of [-1.28,1.28])lift.box(m.steel,x,4.27,z,.115,8.54,.115);
-    for(let y=.67;y<8.44;y+=.72){
-      for(const s of [-1,1]){
-        lift.box(m.steel,0,y,s*1.28,2.91,.056,.069);
-        lift.box(m.steel,s*1.46,y,0,.061,.069,2.56);
-      }
-    }
-    for(const a of [-1,1])lift.box(glassBlue,a*1.463,4.13,0,.027,8.26,2.584);
-    lift.box(m.glass,0,4.07,-1.285,2.89,8.15,.038);
-    lift.box(m.stone,0,8.54,0,3.10,.198,2.84);
+  if(!map)for(let i=1;i<drumArc.length;i+=2){const a=drumArc[i-1],b=drumArc[Math.min(i+1,drumArc.length-1)];k.ironRail(shops,...offset([a,b],-.6),H+.02);}
+  // Café block beyond it: glass front under a planted roof (70.jpg).
+  {
+    const q=Q([[33.6,37],[37.6,35],[42.6,43.4],[39.3,45.4]]),o=k.outward(q);
+    solid(shops,m.soil,m.stone,q,S+2.9,S+3.9,{under:true});wall(shops,m.pane,offset(o,-.3,true),S,S+2.9,true);sweep(shops,m.stoneTrim,o,[[0,S+3.8],[.12,S+3.86],[.12,S+4.05],[0,S+4.05]],{closed:true});
+    grove.cover(q,{y:S+3.95,height:.6,kind:"green",seed:9});flat(site,m.pave1,Q([[29,40.6],[33.6,36.6],[39.3,45.4],[37.2,46.2]]),S+.01);
+    wall(shops,m.stone,Q([[36.9,45.9],[42.8,44.2],[42.6,30],[39.5,27]]),0,S);
+    // The landing behind the last arch closes against the hill (56.jpg).
+    wall(shops,m.stone,Q([[25.6,43.4],[38.2,43.4]]),0,G);wall(shops,m.stone,Q([[25.6,40],[38.2,46.3]]),G,S);flat(shops,m.soffit,[...mid.east.slice(3),...Q([[38,40],[29,36]])],S-.86,{down:true});
   }
 
-  const tree=(kind,x,y,z,height,radius,seed)=>grove.tree(x,y,z,height,{kind,spread:radius*2,seed});
-  function groundCover(p,x,y,z,w,d,seed){
-    box(p,m.lawn,x,y+.052,z,w,.108,d);
-    grove.cover([[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]],{y:y+.1,height:.3,seed});
+  // ---------- Centre: granite steps between sloping parapets, an escalator on each side (07.jpg, 69.jpg) ----------
+  const z0=Z(23.6),z1=Z(31),n=20,rise=(S-G)/n;
+  for(let i=0;i<n;i++){const z=lerp(z1,z0,(i+.5)/n);box(steps,m.steps,.2,G+rise*(i+.5)-.6,z,3.7,rise+1.2,(z1-z0)/n+.01);if(!map)box(steps,m.stoneTrim,.2,G+rise*(i+1)-.012,z+(z1-z0)/n/2-.03,3.7,.026,.05);}
+  k.bow?.(steps,z1,G,rise);
+  for(const [x,s] of [[-1.85,-1],[2.25,1]]){
+    face(steps,m.stoneTrim,[v(x-.2,G+.95,z1),v(x+.2,G+.95,z1),v(x+.2,S+.95,z0),v(x-.2,S+.95,z0)]);
+    for(const q of [-.2,.2]){const a=[v(x+q,G,z1),v(x+q,G,z0),v(x+q,S+.95,z0),v(x+q,G+.95,z1)];face(steps,m.stoneTrim,q>0?a:a.toReversed());}
+    for(const [y,z] of [[G,z1+.15],[S,z0-.15]])k.pedestal(steps,m.stoneTrim,x,y,z,0,1.45,.78);
+    if(s<0)grove.shrubs([[x+s*.55,G+.3,z1-.4],[x+s*.55,S+.1,z0]],{height:.6,width:.5,kind:"green",seed:x*9});
+    k.escalator(steps,[x+s*1.75,G,Z(31)],[x+s*1.75,S,Z(22.2)]);
   }
-  const palm=(x,y,z,h,seed,reach=h*.5)=>grove.palm(x,y,z,h,{kind:"fan",reach,seed});
-
-  const [tx,tz]=position.tower;
-  const towerFloor=outline(tx,tz,11.40,11.68);
-  solid(towerDeck,m.pavers,m.blocks,towerFloor,.04,tower);
-  const cantilever=ellipse(tx,tz,11.48,11.77,.30,2.98,map?14:38);
-  wall(towerDeck,m.darkGlass,cantilever,first+.27,tower-.43);
-  trace(towerDeck,m.stone,cantilever,first+.25,.212,.13);
-  trace(towerDeck,m.bright,cantilever,tower-.45,.205,.18);
-  for(const [i,[x,z]] of cantilever.entries()){
-    if(i%2===0)box(towerDeck,m.stone,x,(first+tower)/2,z,.188,tower-first-.42,.182);
-  }
-  const glassApron=ovalApron(towerDeck,tx,tz,tower+.029);
-  function ovalApron(p,x,z,y){
-    ring(p,glassBlue,x,z,6.72,6.93,3.59,y,y+.062,map?20:60);
-    for(let i=0;i<(map?10:26);i++){
-      const a=tau*i/(map?10:26);
-      beam(p,m.steel,v(x+3.14*Math.cos(a),y+.072,z+3.14*Math.sin(a)),v(x+6.68*Math.cos(a),y+.072,z+6.89*Math.sin(a)),.042,.034);
-    }
-    return [x,z,y];
-  }
+  // Water runs down a curved wall of rough golden stone between battered white cheeks (07.jpg).
+  wall(steps,m.golden,waterLine,S+1.05,H-.35);wall(steps,m.wet,waterLine,H-.35,H+.02);
+  wall(steps,m.stoneTrim,offset(waterLine,.35),S,S+1.05);flat(steps,m.water,[...offset(waterLine,.32),...waterLine.toReversed()],S+.92);
   for(const s of [-1,1]){
-    const angle=s===1?-.4:2.52;
-    rail(towerDeck,ellipse(tx,tz,10.98,11.0,angle,angle+1.82,map?6:15),tower,"stone");
+    const a=s*W1,b=s*9.8,z=Z(16.95),q=[v(a-s*.05,S,z+.5),v(b,S,z+.5),v(b,H+.05,z),v(a+s*.75,H+.05,z)];face(steps,m.ashlar,s>0?q:q.toReversed());
+    face(steps,m.ashlar,s>0?[v(a-s*.05,S,z+.5),v(a+s*.75,H+.05,z),v(a+s*.75,H+.05,z-1.6),v(a-s*.05,S,z-1.6)]:[v(a-s*.05,S,z-1.6),v(a+s*.75,H+.05,z-1.6),v(a+s*.75,H+.05,z),v(a-s*.05,S,z+.5)]);
+    k.lampPost(steps,s*8.3,S,Z(18.1));
+    // Side stairs climb behind the upper shops to the hotel garden.
+    const x0=s*9.9,x1=s*18.2,zc=Z(18.5);
+    for(let i=0;i<(map?14:28);i++){const N=map?14:28,x=lerp(x0,x1,(i+.5)/N),h=lerp(S,H,(i+1)/N);box(steps,m.steps,x,(S+h)/2-.3,zc,Math.abs(x1-x0)/N+.01,h-S+.6,2.5);}
+    for(const e of [-1.4,1.4]){beam(steps,m.stoneTrim,v(x0,S+.75,zc+e),v(x1,H+.75,zc+e),.28,.24);const f=[v(x0,S,zc+e),v(x1,S,zc+e),v(x1,H+.75,zc+e),v(x0,S+.75,zc+e)];face(steps,m.stoneTrim,(e>0)===(s>0)?f:f.toReversed());}
+    for(const z of [Z(16.4),Z(20.3)])post(s*18.4,H,z,0);
   }
-  for(const a of [-.39,.23,.84,1.50,2.11,2.82,3.45]){
-    const x=tx+11.0*Math.cos(a),z=tz+11.07*Math.sin(a);
-    box(towerDeck,m.stone,x,tower+.457,z,.774,.897,.765);
-    box(towerDeck,m.bright,x,tower+.937,z,.88,.123,.90);
-    sphere(towerDeck,m.stone,x,tower+1.196,z,.25);
-  }
-  const westStrip=[[-39.17,26.5],[-32.16,17.8],[-27.49,25.48],[-24.23,47.49],[-24.24,61.14],
-    [-21.8,67.62],[-33.62,68.1],[-39.20,57.17],[-40.23,45.18]];
-  solid(towerDeck,m.lawn,m.blocks,westStrip,.032,tower);
-  const towerWalk=[[-30.76,29.48],[-29.55,47.5],[-27.88,63.0],[-26.71,68.11]];
-  for(let i=1;i<towerWalk.length;i++){
-    const [x,z]=towerWalk[i-1],[b,c]=towerWalk[i];
-    beam(towerDeck,m.pavers,v(x,tower+.03,z),v(b,tower+.03,c),.081,2.16);
-  }
-  rail(towerDeck,[[-39.43,37.76],[-38.05,48.55],[-35.56,60.90],[-33.95,65.44]],tower,"iron");
-  flight("tower_garden_link",[-30.65,tower,30.38],[-28.33,Y,21.85],2.71,16);
-  flight("tower_front_steps",[-30.13,first,81.24],[-33.45,tower,76.86],2.66,29);
-  const [gx,gz]=position.gardenTree,G=6.48;
-  solid(roundPlanter,m.stone,m.blocks,outline(gx,gz,G,G),.023,tower-.06);
-  solid(roundPlanter,m.lawn,m.stone,outline(gx,gz,G-.52,G-.52),tower-.06,tower+.066);
-  ring(roundPlanter,m.bright,gx,gz,G+.34,G+.34,.43,tower-.16,tower+.05);
-  ring(roundPlanter,m.stone,gx,gz,G+.21,G+.21,.39,tower-.65,tower-.34);
-  rail(roundPlanter,ellipse(gx,gz,G-.12,G-.12,0,tau,map?18:36),tower+.045,"glass");
-  if(!map){
-    for(let i=0;i<56;i++){
-      const a=tau*i/56;
-      const f=frame(roundPlanter,gx+G*Math.sin(a),gz+G*Math.cos(a),a);
-      f.box(m.white,0,tower-.29,.17,.297,.43,.41);
-      for(let j=0;j<4;j++)f.box(m.bright,0,tower-.69-j*.09,.08,.276-.035*j,.089,.32-j*.031);
-      f.box(m.granite,0,3.79,0,.019,7.51,.063);
+  // Walls behind the escalators and the side stairs.
+  wall(steps,m.stone,[[-9,Z(22.1)],[9.2,Z(22.1)]],G,S);for(const x of [-1,1])wall(steps,m.ashlar,x<0?[[-18.4,Z(20.3)],[-18.4,Z(17.1)],[-7.4,Z(17.1)]]:[[7.4,Z(17.1)],[18.4,Z(17.1)],[18.4,Z(20.3)]],S,H);
+  k.ironRail(steps,[-9.6,Z(15.2)],[9.6,Z(15.2)],H+.05);
+  flat(steps,m.water,[...Array.from({length:9},(_,i)=>{const t=-1+i/4;return [t*9.4,11.9+1.6*t*t];}),[7.4,Z(16)],...waterLine.slice(1,-1).toReversed().map(([x,z])=>[x,z-.1]),[-7.4,Z(16)]],H+.07);
+  // ---------- Entrance under the steps: a bowed basin that spills in front of the hall (01.jpg, 69.jpg) ----------
+  {
+    const zf=Z(35.9),B=t=>[t*5.1,zf+.2+2.55*(1-t*t)],N=map?8:22,line=Array.from({length:N+1},(_,i)=>B(-1+2*i/N));
+    sweep(steps,m.stoneTrim,line,[[-1.1,G-1.32],[-.5,G-1.3],[-.05,G-1.12],[.06,G-.98],[.06,G-.84],[.2,G-.74],[.2,G-.56],[-.32,G-.56],[-.32,G-.8]]);
+    flat(steps,m.water,[...offset(line,-.3),[4.9,zf-.4],[-4.9,zf-.4]],G-.72);
+    flat(steps,m.shade,[...offset(line,-1.1),[4.6,zf-3],[-4.6,zf-3]],G-1.3,{down:true});
+    // Bowed parapet above, with the names cut into it.
+    const par=[[-5.5,zf],[-4.2,zf-.1],[-3.2,zf-.75],[-1.6,zf-.5],[0,zf-.4],[1.6,zf-.5],[3.2,zf-.75],[4.2,zf-.1],[5.6,zf]];
+    wall(steps,m.stone,par,G-.9,G+.08);edge(par,G);
+    for(let i=1;i<par.length;i++)if(i!==4&&i!==5)k.balustrade(steps,par[i-1],par[i],G+.08);
+    box(steps,m.stoneTrim,0,G+.62,zf-.42,2.5,1.08,.34);
+    k.letters(steps,"1881",2,.48,v(0,G+.64,zf-.23),"#7a5630");k.letters(steps,"HERITAGE",3.5,.4,v(0,G-.27,zf-.02),"#7a5630");
+    for(const x of [-4.2,4.2])k.pedestal(steps,m.stoneTrim,x,G+.05,zf-.1,0,1.15);
+    // Hall doors, dark between lit stone jambs, and two pools beside the path.
+    box(steps,m.void,.05,1.15,zf-1.9,9.6,2.3,.1);box(steps,m.warm,.05,1.2,zf-1.8,2.6,2.3,.08);box(steps,m.pane,.05,1.1,zf-1.72,1.9,2.2,.06);
+    for(const x of [-4.95,-1.9,2,5.05])box(steps,m.stone,x,1.15,zf-.9,.75,2.3,1.9);
+    for(const s of [-1,1]){
+      const q=[[1.25,zf+.3],[4.7,zf+.3],[4.9,zf+1.7],[3.7,zf+2.5],[3.1,zf+3.6],[1.25,zf+3.6]].map(([x,z])=>[s*x,z]),o=k.outward(q);
+      flat(steps,m.water,q,.36);sweep(steps,m.stoneTrim,o,[[.32,0],[.34,.44],[0,.5],[-.02,.3]],{closed:true});
+      k.falls?.(steps,B,s,G);
+      pot(steps,s*4.5,0,zf+3.3,.42);pot(steps,s*5.6,0,zf+2.2,.42);
     }
-    for(const h of [.21,.42,2.45,5.21,7.27])ring(roundPlanter,m.stone,gx,gz,G+.088,G+.088,.156,h,h+.128);
-  }
-  const helixStart=.26,helixEnd=4.62;
-  const helixN=map?23:49,helixY=.13,helixRise=tower-.21;
-  const railing=[[],[]];
-  for(let i=0;i<helixN;i++){
-    const a=lerp(helixStart,helixEnd,i/helixN),b=lerp(helixStart,helixEnd,(i+1)/helixN);
-    const high=helixY+helixRise*(i+1)/helixN,low=helixY+helixRise*i/helixN;
-    const at=(r,t)=>[gx+r*Math.cos(t),gz+r*Math.sin(t)];
-    const poly=[at(G+.08,a),at(G+2.04,a),at(G+2.04,b),at(G+.08,b)];
-    solid(roundPlanter,m.granite,m.steel,poly,low-.135,high);
-    for(const [idx,r] of [G+.025,G+2.105].entries()){
-      const a0=at(r,a),b0=at(r,b),A=v(a0[0],low,a0[1]),B=v(b0[0],high,b0[1]);
-      railing[idx].push([A,B]);
-    }
-  }
-  for(const path of railing){
-    for(const [i,[a,b]] of path.entries()){
-      beam(roundPlanter,m.steel,a.clone().add(v(0,1.0,0)),b.clone().add(v(0,1.0,0)),.048,.052);
-      if(i%3===0)beam(roundPlanter,m.steel,a,a.clone().add(v(0,1.0,0)),.034,.035,columnGeo);
-      if(!map)face(roundPlanter,glassBlue,[a.clone().add(v(0,.11,0)),b.clone().add(v(0,.11,0)),
-        b.clone().add(v(0,.97,0)),a.clone().add(v(0,.97,0))]);
-    }
-  }
-  beam(towerDeck,m.pavers,v(-27.4,tower+.03,60.67),v(gx-5.12,tower+.03,gz-2.02),.19,2.53);
-  rail(towerDeck,[[-28.0,59.55],[gx-5.12,gz-3.25]],tower,"glass");
-  tree("veteran",gx-.33,tower+.046,gz+.16,14.5,9.6,22519);
-  const [ex,ez]=position.eastTree;
-  const eastOutline=outline(ex,ez,8.68,9.03);
-  solid(hotel,m.lawn,m.blocks,eastOutline,first-.075,Y+.072);
-  const galleryEdge=ellipse(ex,ez,8.91,9.22,-.21,1.68,map?9:37);
-  wall(hotel,m.darkGlass,galleryEdge,first+.36,second-.17);
-  trace(hotel,m.stone,galleryEdge,second-.11,.125,.101);
-  trace(hotel,m.stone,galleryEdge,first+.33,.142,.111);
-  for(let i=0;i<galleryEdge.length;i+=map?2:4){
-    const [x,z]=galleryEdge[i];
-    box(hotel,m.stone,x,(first+second)/2,z,.144,second-first-.15,.144);
-  }
-  ring(hotel,m.stone,ex,ez,8.76,9.11,.25,Y+.03,Y+.233);
-  rail(hotel,ellipse(ex,ez,8.62,8.97,-.42,2.40,map?8:22),Y+.12,"glass");
-  tree("veteran",ex-.42,Y+.02,ez+.52,10.35,6.88,52555);
-  for(const [x,z,h,r,s] of [[-39.0,27.51,10.9,6.37,926],[-40.37,-38.65,9.13,5.03,9342],[-33.4,-44.1,7.8,4.28,6031],
-    [22.90,-28.4,7.76,4.33,913],[-41.12,79.57,11.09,7.76,3321],[26.85,-14.5,8.67,4.5,1552]]){
-    const y=z>70?tower-.1:Y;
-    // Feathery, many-stemmed trees beside the main block (28.jpg); a dense crown by the round tower.
-    tree(z>70?"camphor":"slender",x,y,z,h,r,s);
-  }
-  if(!map){
-    // A low double hedge skirts the two preserved garden trees.
-    for(const [x,z,y,r,count] of [[gx,gz,tower,5.48,89],[ex,ez,Y,7.37,101]]){
-      grove.shrubs(Array.from({length:17},(_,i)=>[x+r*Math.cos(i*tau/16),y,z+r*Math.sin(i*tau/16)]),{height:.5,width:.7,seed:count});
-    }
-    for(const [x,z,y,turn] of [[-37.74,-3.01,Y,Math.PI/2],[-38.07,-13.12,Y,Math.PI/2],
-      [-13.46,34.58,first,.22],[13.10,34.44,first,-.18],[25.34,38.31,first,-.29],
-      [-13.72,24.46,second,.31],[14.01,24.59,second,-.28],[-33.86,53.14,tower,Math.PI/2]]){
-      const f=frame(fittings,x,z,turn);
-      for(const q of [-.56,.56]){
-        f.box(m.iron,q,y+.21,0,.074,.42,.41);
-        f.box(m.iron,q,y+.50,-.22,.067,.62,.066);
-      }
-      for(let i=0;i<4;i++){
-        f.box(m.wood,0,y+.42,(i-1.5)*.131,1.54,.058,.107);
-        f.box(m.woodDark,0,y+.55+.102*i,-.26,1.54,.075,.054);
-      }
-    }
-    for(const [x,y,z,angle] of [[-26.97,tower,70.35,0],[-30.44,tower,70.45,.12],[-5.63,.08,60.21,0],[22.43,3.75,40.97,-.3]]){
-      const stand=frame(fittings,x,z,angle);
-      stand.box(m.steel,0,y+.36,0,.082,.71,.082);
-      stand.box(m.granite,0,y+.033,0,.51,.065,.34);
-      const A=stand.at(-.28,y+.70,.20),B=stand.at(.28,y+.70,.20),C=stand.at(.28,y+.93,-.121),D=stand.at(-.28,y+.93,-.121);
-      face(fittings,m.stone,[A,B,C,D]);
-      for(let i=0;i<6;i++){
-        const j=(i+.5)/6;
-        beam(fittings,m.darkStone,A.clone().lerp(D,j).lerp(B.clone().lerp(C,j),.1),
-          A.clone().lerp(D,j).lerp(B.clone().lerp(C,j),i===0?.83:.64),.006,.011);
-      }
-    }
-  }
-  const beds=[
-    [-32.51,-13.41,5.67,32.17,Y],[-27.80,-16.17,2.17,32.14,Y],[-38.34,-16.22,2.49,24.99,Y],
-    [23.42,-24.78,3.39,19.36,Y],[24.79,-4.44,2.96,13.88,Y],[20.83,8.41,3.07,6.20,Y],
-    [-32.6,50.14,2.18,14.93,tower],[-25.66,51.99,2.31,15.48,tower],[-17.80,67.16,5.72,2.84,tower],
-    [-34.25,-28.88,7.15,3.56,Y],[-38.65,-34.83,3.15,6.04,Y],[-14.92,11.03,8.42,1.55,Y],
-    [-2.09,10.58,13.49,1.45,Y],[12.70,10.73,5.32,1.43,Y],[37.37,53.21,2.45,4.29,.09],[39.91,76.83,2.59,4.53,.09]
-  ];
-  beds.forEach(([x,z,w,d,y],i)=>groundCover(landscape,x,y,z,w,d,1427+i*158));
-  // West lawn (28.jpg): a file of slender trees along the path to the stable and a clipped hedge on its other side.
-  // Their number and spacing are read off that one photograph.
-  for(const [i,z] of [-4.8,-10.9,-17.6,-24.1].entries())tree("slender",-38.3+.3*(i%2),Y+.02,z,10.4+(i*7%3)*.7,3.6+(i%2)*.5,4110+i*37);
-  grove.shrubs([[-35.1,Y+.05,2.2],[-35.1,Y+.05,-28.8]],{height:.75,width:.9,seed:28});
-  for(const [i,x] of [-9.3,-4.1,4.1,9.3].entries())palm(x,Y+.067,10.78,4.3+(i%3)*.3,615+i*351,1.9);
-  if(!map)for(const [i,z] of [-30.51,-26.79,-23.15,-19.91,-16.19].entries()){
-    for(const x of [-14.84,12.27])palm(x,Y+.30,z,1.9+i*.08,801+i*955+Math.round(x*10));
-  }
-  function lamp(p,x,y,z,seed){
-    const h=2.78+(seed%5)*.051;
-    cyl(p,m.iron,x,y+.112,z,.129,.222);
-    cyl(p,m.iron,x,y+.40,z,.088,.58);
-    cyl(p,m.iron,x,y+h*.50,z,.041,h*.88);
-    cyl(p,m.iron,x,y+h-.31,z,.122,.071);
-    cyl(p,m.opal,x,y+h-.161,z,.096,.281);
-    cyl(p,m.iron,x,y+h+.02,z,.142,.097);
-    sphere(p,m.iron,x,y+h+.127,z,.039,.088);
-    if(!map&&seed%2===0)point(lights,x,y+h-.17,z,11.1,8.4);
-  }
-  function pot(p,x,y,z,size=.67){
-    inst(p,columnGeo,m.iron,v(x,y+.34*size,z),v(size*.35,size*.68,size*.35));
-    cyl(p,m.earth,x,y+.65*size,z,size*.367,.042);
-    ball(x,y+size*1.12,z,size*.56,Math.round(x*31+z*17));
-  }
-  for(const [i,[x,y,z]] of [
-    [-33.89,tower,67.31],[-28.81,tower,75.72],[-29.78,tower,81.43],[-15.30,piazza+.06,54.79],
-    [-13.84,.07,45.10],[.99,.07,44.27],[21.04,.07,45.04],[31.61,.07,53.11],[19.2,.07,80.21],
-    [-14.71,first,34.19],[14.17,first,35.38],[-13.62,second,22.1],[15.60,second,23.4],
-    [-11.12,Y,13.89],[11.53,Y,13.38],[-34.74,Y,-30.32],[24.50,Y,-26.04]
-  ].entries())lamp(fittings,x,y,z,i);
-  for(const [i,[x,z,base]] of [[-43,54,0],[-16,40,0],[-5.1,39,0],[5.9,40,0],[16.8,40,0],[26.2,43,0],
-    [-25.2,36.9,first],[-16.1,35.2,first],[-7,34.5,first],[7,34.8,first],[16.2,35.7,first],[25,37.6,first],
-    [-13.7,22.4,second],[-7.33,22.08,second],[7.08,23.24,second],[17.24,24.44,second],
-    [-19.51,11.25,Y],[-7.66,12.57,Y],[7.83,12.85,Y],[19.58,11.93,Y]].entries()){
-    pot(fittings,x,base,z,.64+(i%3)*.081);
-  }
-  grove.plant("heritage_1881");
-  if(!map){
-    const heritagePlaque=frame(detail,.03,39.51);
-    heritagePlaque.box(m.stone,0,3.195,-4.18,4.61,.421,.19);
-    panel(heritagePlaque,0,3.195,-4.072,4.43,.347,["1881  HERITAGE"],{serif:true,ink:"#635142"});
-
-    const lampHead=(x,z,a)=>{
-      const f=frame(detail,x,z,a);
-      f.box(m.brass,0,.92,0,.079,1.82,.071);
-      f.box(m.iron,0,.092,0,.403,.166,.379);
-      f.box(m.iron,0,1.45,.059,.227,.058,.117);
-      f.box(m.opal,0,1.375,.138,.165,.11,.203);
-    };
-    for(const [x,z,a] of [[-17.21,73.80,.37],[-9.13,82.64,-.26],[25.56,53.91,.11],[19.93,82.24,.21]])lampHead(x,z,a);
-    panel(frame(detail,9.22,82.7),0,.72,.042,3.10,.48,["1881 HERITAGE"],{serif:true,ink:"#5d4d3d"});
-    const marker=frame(detail,3.0,44.04);
-    marker.box(m.stone,0,.452,0,.88,.904,.277);
-    panel(marker,0,.68,.144,.78,.31,["古蹟展覽館","HERITAGE HALL"],{ink:"#594d3c"});
-    const bollard=frame(detail,4.47,81.68);
-    for(let i=0;i<10;i++){
-      const p=bollard.at(i*1.13-4.52,.44,0);
-      cyl(detail,m.iron,p.x,p.y,p.z,.059,.81);
-      sphere(detail,m.brass,p.x,.868,p.z,.062);
-    }
-    for(const x of [-20.3,-9.4,0,10.5,20.3])point(lights,x,Y+.37,8.93,28,11.5);
-    for(const x of [-22.1,-12.0,2.0,15.2,22.8])point(lights,x,Y+4.51,8.97,26,9.2);
-    for(const [x,z] of [position.tower,position.gardenTree])point(lights,x-2.12,tower+.47,z-2.95,31,10.6);
-    for(const z of [73.4,82.02])point(lights,29.45,2.44,z,34,11.0);
   }
 
-  if(!connected){
-    function roadway(points,w,y){
-      for(let i=1;i<points.length;i++){
-        const [x,z]=points[i-1],[a,b]=points[i],f=frame(streets,(x+a)*.5,(z+b)*.5,Math.atan2(z-b,a-x));
-        const len=Math.hypot(a-x,b-z);
-        f.box(m.asphalt,0,y-.076,0,len-.04,.171,w);
-        f.box(m.granite,0,y-.086,w*.51,len-.04,.185,.46);
-        f.box(m.pavers,0,y-.073,w*.638,len-.04,.168,2.26);
-        for(const sign of [-1,1]){
-          f.box(m.red,0,y+.018,sign*(w*.50-.28),len,.014,.064);
-        }
-      }
-    }
-    roadway([[-62.0,93.01],[-23.1,92.81],[12.88,91.02],[43.4,89.54],[60.5,86.83]],11.43,.89);
-    roadway([[-52.43,-42.4],[-51.93,-2.05],[-52.13,44.61],[-52.76,82.61],[-52.0,93.0]],11.45,1.02);
-    roadway([[32.84,-50.48],[39.04,-20.84],[49.45,28.13],[53.88,59.22],[50.82,77.92],[44.21,88.03]],11.4,.91);
-    const walkwayWest=[[-48.0,-43.97],[-43.0,-44.14],[-44.5,61.42],[-43.28,75.79],[-38.07,83.46],
-      [-37.0,86.97],[-48.14,85.95]];
-    const walkwayEast=[[24.76,-44.2],[29.3,-44.7],[35.51,-18.87],[45.9,29.09],[50.42,58.55],
-      [48.37,76.66],[42.1,83.70],[37.67,84.54],[41.41,78.71],[44.83,64.12],[44.7,37.40]];
-    solid(streets,m.pavers,m.stone,walkwayWest,.1,.91);
-    solid(streets,m.pavers,m.stone,walkwayEast,.06,.89);
-    trace(streets,m.granite,[[-48.10,-44.2],[-48.4,36.5],[-48.23,84.70]],.92,.238,.10);
-    trace(streets,m.granite,walkwayEast.slice(1,7),.9,.225,.11);
-    const y=.94;
-    for(const [x,z] of [[-51.2,88.63],[-36.4,91.5],[44.43,84.45]]){
-      for(let i=0;i<8;i++)box(streets,m.bright,x+(i-3.5)*.78,y+.019,z,.45,.029,3.24);
-    }
-    for(const x of [-41.5,-29.8,-16.2,1.03,17.11,30.24,40.11]){
-      box(streets,m.pavers,x,.80,85.71,12.70,.36,4.54);
-    }
-    for(const [x,z] of [[-50.5,80.5],[-38.8,89.1],[45.23,82.05],[54.39,69.4]]){
-      const f=frame(streets,x,z,Math.PI*.56);
-      cyl(streets,m.steel,x,2.34,z,.050,2.9);
-      f.box(m.iron,0,3.88,0,.215,.66,.244);
-      for(let i=0;i<3;i++)f.box(i===0?mat("#885648",.55):slatMetal,0,4.1-i*.232,.129,.105,.109,.045);
-    }
-    panel(frame(streets,14.29,86.39),0,2.58,.056,2.57,.262,["梳士巴利道  Salisbury Road"],{background:"#e1d7bf",ink:"#354b43"});
-    panel(frame(streets,-44.63,68.22,Math.PI/2),0,2.57,.062,2.25,.239,["廣東道  Canton Road"],{background:"#e1d7bf",ink:"#354b43"});
+  // ---------- West: the raised walk crosses the way in from Canton Road (25.jpg, 68.jpg) ----------
+  {
+    const walk=Q([[-25.6,45],[-25.6,63]]),far=Q([[-37,52],[-36.2,43.6]]),south=Q([[-36,61],[-37,52]]);
+    const deckOutline=Q([[-25.6,44.6],[-25.6,63],[-36,61],[-37,52],[-36.3,43.6]]),y=L.deck-3;
+    flat(shops,m.soffit,deckOutline,y,{down:true});
+    if(!map){const inside=(x,z)=>x>-35.6&&x<-26.4&&z>Z(45.6)&&z<Z(60.4);for(let x=-34.9;x<-26;x+=1.7)for(let z=Z(46.6);z<Z(60);z+=1.7)if(inside(x,z))for(const [i,q] of [.62,.44].entries()){
+      const c=rect(x-q,z-q,x+q,z+q),h=y-.004-i*.004;flat(shops,i?m.coffer:m.soffit2,c,h,{down:true});}}
+    // The bridge face: plain fascia, deep mouldings, planting and rail.
+    const profile=[[-.9,y],[-.75,y+.3],[-.75,y+.34],[-.5,y+.6],[-.5,y+.64],[-.25,y+.9],[-.25,y+.94],[0,y+1.2],[0,y+2.1],[.08,y+2.2],[.08,y+2.4],[.28,y+2.6],[.3,H-.1],[0,H]];
+    for(const q of [walk.toReversed(),south.concat(far.slice(1))])sweep(shops,m.stone,q,map?profile.filter((_,i)=>i%2===0||i===13):profile);
+    const E=Q([[-25.6,63],[-25.6,33.2]]);
+    k.ironRail(shops,Q([[-26,63]])[0],Q([[-26,46]])[0],H+.02);k.ironRail(shops,Q([[-26,46]])[0],Q([[-26,29]])[0],H+.02);
+    grove.shrubs(E.map(([x,z])=>[x+.05,H+.05,z]),{height:.5,width:.7,kind:"light",seed:33});
+    wall(shops,m.stone,Q([[-25.7,45.3],[-25.7,33]]),S,H);
+    // Hedges on both sides of the lawn beside the walk (13.jpg).
+    grove.shrubs(Q([[-30,24],[-30,62]]).map(([x,z])=>[x,H,z]),{height:.75,width:1,kind:"green",seed:34});
+    grove.shrubs(Q([[-35.5,45],[-35.9,52],[-35,60]]).map(([x,z])=>[x,H,z]),{height:.75,width:1,kind:"green",seed:35});
+    // Steps and an escalator from the forecourt up to the first terrace (23.jpg, 25.jpg).
+    // On plan they run down to the south-west, the escalators on the side of the road.
+    const A=[-29.2,Z(43.2)],B=[-36.4,Z(49.6)],f=between(shops,B,A),N=map?10:21,at=(u,d)=>{const q=f.at(u,0,d);return [q.x,q.z];},e=f.w/2;
+    for(let i=0;i<N;i++)f.box(m.steps,((i+.5)/N-.5)*f.w,G*(i+1)/N/2,1.9,f.w/N+.01,G*(i+1)/N,2.5);
+    for(const d of [.5,3.3]){const q=[[-e,0,d],[e,0,d],[e,G+.85,d],[-e,.85,d]];f.quad(m.stone,q);f.quad(m.stone,[[e,0,d-.3],[-e,0,d-.3],[-e,.85,d-.3],[e,G+.85,d-.3]]);
+      beam(shops,m.stoneTrim,f.at(-e,.9,d-.15),f.at(e,G+.9,d-.15),.14,.44);for(const [u,y] of [[-e-.2,0],[e+.2,G]]){const q=f.at(u,0,d-.15);k.pedestal(shops,m.stoneTrim,q.x,y,q.z,f.a,1.35,.7);}}
+    for(const d of [-.7,-2.3]){const [x0,z0]=at(-e,d),[x1,z1]=at(e,d);k.escalator(shops,[x0,0,z0],[x1,G,z1]);}
+    solid(shops,m.pave1,m.stone,[[-31.8,Z(33)],[-25.6,Z(33)],[-25.6,Z(45)],at(e,3.4),at(e,-3.4)],0,G);
+    solid(shops,m.stone,m.stone,[[-37.2,Z(33)],[-31.7,Z(33)],at(e,-3.3),at(-e+2.4,-3.3),[-37.2,Z(43.6)]],0,H-.05);
   }
-  return {walkways,chartCenters,helixN,glassApron,highFront,lowArc:front1,highArc:front2};
+
+  // ---------- Canton Road front: seven round arches under a balustrade (33.jpg, 67.jpg) ----------
+  const canton=group("heritage_1881_canton_road");
+  {
+    const line=z=>[lerp(-53.4,-46.9,(z+46)/(Z(42)+46)),z],yb=L.canton,top=H-.35,zs=[-44.5,-31.2,-22.4,-13.5,-4.5,4.3,13.2,22.1,31,Z(41.5)];
+    for(let i=1;i<zs.length;i++){
+      const a=line(zs[i-1]),b=line(zs[i]),f=between(canton,a,b);
+      if(i>1&&i<9){
+        archBay(f,m.ashlar,m.stoneTrim,0,f.w,yb,yb+8.1,{open:5.2,spring:yb+4.1,rise:2.6,thick:.9,ring:.55,key:.6});
+        k.archRing?.(f,yb);
+        const q=[-2.7,2.7].map(u=>{const c=f.at(u,0,-.9);return [c.x,c.z];});pane(canton,m.shops?.[i%3]??m.pane,...q,yb,6.9);
+        // Lit windows on both sides of the doors, bronze frames up into the arch.
+        for(const s of [-1,1]){f.box(m.warm,s*1.75,yb+1.75,-.86,1.35,2.1,.05);f.box(m.dark,s*1.75,yb+.35,-.8,1.6,.7,.16);f.box(m.dark,s*.95,yb+2.6,-.8,.12,5.2,.14);if(!map)f.box(m.dark,s*2.52,yb+2,-.8,.1,4,.12);}
+        f.box(m.dark,0,yb+(i%3?3.5:4.2),-.8,5.2,i%3?.5:.2,.14);if(!map&&i%3){f.box(m.dark,0,yb+1.6,-.8,.08,3.2,.1);const n=12;for(let j=0;j<n;j++){const t=Math.PI*j/n,o=Math.PI*(j+1)/n;beam(canton,m.dark,f.at(.95*Math.cos(t),yb+5.1+.95*Math.sin(t),-.8),f.at(.95*Math.cos(o),yb+5.1+.95*Math.sin(o),-.8),.1,.12);}}
+      }else f.quad(m.ashlar,[[-f.w/2,-.3,0],[f.w/2,-.3,0],[f.w/2,yb+8.1,0],[-f.w/2,yb+8.1,0]]);
+      // Doubled pilasters with bases and capitals between the arches.
+      if(i<9)for(const s of [-1,1]){const g=frame(canton,b[0],b[1],f.a);g.box(m.stoneTrim,s*.72,yb+4.05,.12,.9,8.1,.5);g.box(m.stoneTrim,s*.72,yb+.55,.2,1.06,1.1,.66);g.box(m.stoneTrim,s*.72,yb+4.1,.18,1.02,.3,.62);g.box(m.stoneTrim,s*.72,yb+7.7,.2,1.06,.36,.68);}
+      k.balustrade(canton,...[a,b],top,{h:1.1,step:map?1.2:.36});
+    }
+    const all=zs.map(line);
+    sweep(canton,m.stoneTrim,all,pick([[0,yb+8.05],[.12,yb+8.15],[.12,yb+8.5],[.2,yb+8.6],[.2,yb+9.2],[.4,yb+9.45],[.62,yb+9.6],[.62,yb+9.85],[.1,yb+10],[0,top]]));
+    for(const z of zs){const [x,q]=line(z);k.pedestal(canton,m.stoneTrim,x+.05,top,q,0,1.4,.9);sphere(canton,m.stoneTrim,x+.05,top+1.65,q,.36,.3);}
+    k.piers?.(canton,all,yb,top);
+    // Returns of the block at both ends, and the glass-roofed shops behind (landscape plan).
+    wall(canton,m.ashlar,[line(Z(41.5)),[-36.4,Z(43.4)]],0,H);wall(canton,m.ashlar,[[29.6,-46],line(-44.5)],-1.2,H);
+    flat(canton,m.pave2,[...all,...offset(all,-1.2).toReversed()],yb+.01);
+    solid(canton,m.frost,m.stone,[[-48.4,-18],[-43,-18],[-43,13.6],[-46.2,13.6]],H,H+.9);
+  }
+  // A lattice-glass pavilion stands on the forecourt (09.jpg).
+  {
+    const q=Q([[-45,47.6],[-43.8,43.6],[-38.9,45.2],[-40.4,49.3]]),o=k.outward(q),h=6.9;
+    wall(canton,m.glass,o,L.canton,h,true);flat(canton,m.glass,q,h-.1);wall(canton,m.warm,offset(o,-1.1,true),L.canton,3.7,true);
+    for(let i=0;i<4;i++){
+      const f=between(canton,o[i],o[(i+1)%4]),e=f.w/2;
+      for(const y of [L.canton+.1,2.2,3.8,5.4,h])f.box(m.silver,0,y,.02,f.w,.09,.09);for(const s of [-1,1])f.box(m.silver,s*e,(h+L.canton)/2,0,.09,h-L.canton,.09);
+      k.lattice?.(canton,f,e);
+    }
+  }
+  // East wall of the garden above the service drive, and the podium behind.
+  wall(site,m.ashlar,[[42.6,Z(29)],[29.6,Z(20.2)],[29.6,-46]],-.3,H);sweep(site,m.stoneTrim,[[29.6,Z(20.2)],[29.6,-46]],[[0,H-.3],[.15,H-.25],[.15,H+.5],[-.2,H+.5],[-.2,H]]);
+
+  // ---------- Planting ----------
+  const Y=H+.02,g=grove;
+  for(const [i,[x,z,h,w]] of [[-4.6,.4,12.4,12],[4.8,1.6,11.4,11.5],[.6,-4,14.4,12],[-.4,4.2,12.8,11],[.3,0,15.2,10]].entries())g.tree(DR[0]+x,Y-1.6,DR[1]+z,h,{kind:i%2?"acacia":"camphor",spread:w,seed:10+i});               // T10 on the plan; 56.jpg
+  g.tree(-41,Y-3,Z(26.6),17.5,{kind:"camphor",spread:19,seed:96});g.tree(-29.5,Y,Z(26.4),14.5,{kind:"camphor",spread:14,seed:97}); // T96; 28.jpg
+  g.tree(-47.5,Y,-37.5,12.5,{kind:"camphor",spread:14,seed:130});               // T130
+  for(const [i,x] of [-10.5,-4.9,3.6,9.6].entries())g.palm(x,Y,10.8,5.3+(i%2)*.4,{kind:"fan",reach:2.2,seed:i+1});
+  for(const [i,x] of [-4.6,0,4.7].entries())g.palm(x,Y,-5.2,4.4,{kind:"date",reach:2.4,seed:20+i});
+  // Two files of slender trees on the west lawn (28.jpg; places from the landscape plan) and a third by the shops' roof.
+  for(let i=0;i<6;i++){const z=5.4-i*5.1;g.tree(-35.4,Y,z,9+rng()*1.6,{kind:"slender",spread:5.6,seed:60+i});g.tree(-41.6,Y,z+.8,8.4+rng(),{kind:"acacia",thin:.35,spread:5.4,seed:70+i});}
+  g.tree(-35.5,Y,14,8,{kind:"acacia",spread:7,seed:81});
+  for(const [i,[x,z]] of [[-8.5,-28.6],[-2.6,-29],[3.2,-29],[7.6,-28.6],[-8.6,-22.4],[7.9,-22.4]].entries())g.tree(x,Y,z,4.7,{kind:"acacia",thin:.82,spread:2.4,seed:40+i});
+  for(let i=0;i<12;i++){const z=-42+i*5.2;g.tree(lerp(30.6,41,(z+46)/62)+.4,L.street,z,6.6,{kind:"terminalia",spread:4.6,seed:100+i});}
+  g.shrubs([[-33,Y,6],[-33,Y,-28]],{height:.75,width:.9,kind:"green",seed:28});g.shrubs([[25.4,Y,-4],[25.4,Y,-39]],{height:1.6,width:1.3,kind:"green",seed:29});
+  g.cover(rect(-31,-4,-25.9,8.4).map(([x,z])=>[x*.97+-.6,z]),{y:Y,height:.5,kind:"dark",seed:30});
+  g.cover([...top.west.slice(1,4),[-19.4,Z(21)],[-24,Z(22)]].map(([x,z])=>[x,z-.8]),{y:Y,height:.45,kind:"green",seed:31});
+  g.cover([[10.6,Z(20.8)],[17,Z(20.8)],[16.4,Z(25)],[14.4,Z(24.6)]],{y:Y,height:.45,kind:"green",seed:32});
+  g.cover(arc(DR[0],DR[1],7.6,0,tau,16).slice(0,-1),{y:Y,height:.4,kind:"dark",seed:36});
 };

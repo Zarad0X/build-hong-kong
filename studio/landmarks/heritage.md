@@ -1,27 +1,95 @@
-# 1881 Heritage · 2026-12-13
+# heritage · 工作筆記
 
-## 來源與配準
+## 範圍
 
-沿用現有保育及商場平台圖，對照電影服務統籌科 1546 相冊中的廣場、舊消防局、梯級與水牆。
+1881 Heritage（前水警總部），尖沙咀廣東道 2A 號。重現 2024 年 4 月的狀態：前水警總部主樓與後院、馬廄、報時塔、廣場與兩層弧形露台、圓筒花壇與兩條迴梯、南側店舖、舊九龍消防局與宿舍、廣東道石拱店面，以及緊貼的行人路。不寫商戶名稱。
 
-WGS84 原點 [114.16998349, 22.29545424]，建築登記朝向 -5.4°。單位為米，+Y 向上，+Z 朝海側，街區依登記朝向反轉後落位。以海圖廣場為局部零點。首層平台 +3.70 m，上層 +7.10 m，報時塔平台 +8.68 m，酒店平台 +11.30 m。報時塔 (−28.1,74.2)，古樹花槽 (−10.75,54.4)。 數值屬圖面或照片推算，沒有實地測量。街區道路與海旁按同一個地面接合。
+## 證據
 
-- [古蹟圖則及報時塔、馬廄近照](<https://www.amo.gov.hk/en/heritage-trails/maritime-silk-road-trail/theme-2/former-marine-police-headquarters-compound/index.html>)
-- [古物古蹟辦事處測繪平面](<https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_51.pdf>)
-- [已建平台、景觀及立面對照圖](<https://www.tpb.gov.hk/en/papers/MPC/TWK/A_K1_260/A_K1_260_Plans.pdf#page=6>)
-- [營運方各層圖與海圖廣場](<https://www.1881heritage.com/floorplan.php>)
-- [活化建築師項目與實景](<https://www.atdesign.hk/project/1881-heritage-tsim-sha-shui-kowloon-retail-conservation-monument/>)
-- [舊九龍消防局與宿舍歷史建築評估](<https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/360_Appraisal_En.pdf>)
-- [實景照片與各層動線](<https://fpf.ccidahk.gov.hk/en/location/detail.php?id=1546>)
-- [地政總署航空影像](<https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI>)
+| 資料 | 連結 | 它能確立甚麼 | 可靠程度、年代 |
+|---|---|---|---|
+| 申請 A/K1/260 平面及剖面（2020） | https://www.tpb.gov.hk/en/papers/MPC/TWK/A_K1_260/A_K1_260_Plans.pdf#page=6 | 廣場、弧形露台、圓筒花壇、報時塔平台、消防局與宿舍的位置，各層標高 | 高，2020 年現況圖；申請內容是否落實未核實 |
+| 古蹟辦測繪平面 | https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_51.pdf | 前水警總部主樓、馬廄、報時塔的牆位 | 高 |
+| OSM 建築輪廓 | https://www.openstreetmap.org/way/184553177 | 外牆線與方向 | 中，已與正射影像核對 |
+| 噴泉與主樓（2024-04） | https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_1881_Heritage_mall_April_2024_R12S_03.jpg | 採用的現況：金色圍板、噴泉、旋梯仍在 | 高，最新 |
+| 廣場東面（2024-04） | https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_1881_Heritage_mall_April_2024_R12S_02.jpg | 露台、扶手電梯、玻璃入口廳 | 高，最新 |
+| 南側廣場（2021-07） | https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_1881_Heritage_fountain_courtyard_July_2021_SS2_01.jpg | 南側店舖、噴泉、圓筒花壇 | 高 |
+| 主樓正面（2014-04） | https://commons.wikimedia.org/wiki/File:Main_Building_of_1881_Heritage_%E5%89%8D%E6%B0%B4%E8%AD%A6%E7%B8%BD%E9%83%A8%E6%9C%AC%E9%A4%A8_-_panoramio.jpg | 三層拱廊、水牆、石階 | 高 |
+| 圓筒花壇與古樹倒塌（2018-09） | https://commons.wikimedia.org/wiki/File:1881_Old_Tree_collapse_after_Super_Typhoon_Mangkhut_20180920.jpg | 古樹在山竹後倒塌；迴梯走向、桅杆 | 高 |
+| 消防局與宿舍（2009-04） | https://commons.wikimedia.org/wiki/File:Kowloon_Fire_Station.jpg | 瓦頂、玻璃入口廳、紅磚牆 | 高，年代較早 |
+| 宿舍北面（2009） | https://commons.wikimedia.org/wiki/File:HK_TST_1881_mall_Landscape_Garden_view_Brick_buildings_roof.JPG | 五開間窗、瓦壟間距 | 高，年代較早 |
+| 消防局（2010-07） | https://commons.wikimedia.org/wiki/File:Kowloon_Fire_Station_201007.jpg | 山牆、玻璃廳、海圖鋪地 | 高，年代較早 |
+| 報時塔（2009） | https://commons.wikimedia.org/wiki/File:HK_TST_1881_mall_Lanscape_Garden_Signal_Tower_house.JPG | 塔身、門廊、圓窗、報時球 | 高，年代較早 |
+| 角樓近照 | https://commons.wikimedia.org/wiki/File:HK_TST_1881_mall_main_building_hotel_%E5%89%8D%E6%B0%B4%E8%AD%A6%E7%B8%BD%E9%83%A8%E5%A4%A7%E6%A8%93_%E9%85%92%E5%BA%97_British_style_02.JPG | 橫紋灰泥、拱券、通花石欄板 | 高 |
+| 廣東道店面（2021-07） | https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_1881_Heritage_shop_Piaget_July_2021_SS2_01.jpg | 石拱與櫥窗 | 高 |
+| 橋底（2014-01） | https://commons.wikimedia.org/wiki/File:Former_Marine_Police_Headquarters,_Hong_Kong_-_panoramio.jpg | 方格天花與鋪地 | 高 |
 
-## 內容與資產
+還缺甚麼：主樓東面、宿舍南面與消防局北面沒有近照；室內除玻璃入口廳外沒有資料。
 
-生成器 [src/landmarks/heritage/heritage-1881.js](../../src/landmarks/heritage/heritage-1881.js)。沿用塔、馬廄和主樓拱廊，補商舖立柱、花槽、石牆水層、迴梯古樹及消防局窗扇。terraces 和 buildings 子生成器共用主材質。街區及地圖略去單體道路及點光源。 清單照片只供參考，公開包不載入外部照片。材質使用 architectural-finishes.js，半島及藝術館共用 kowloon-parts.js，按地標設固定種子。四個圓章共用一幅經旋轉的簡化維港圖。圖案、文字、花槽、流水、櫥窗與夜間照明為解讀，未逐個核實租戶或石塊。
+資料衝突：2018 年以前的照片都有圓筒花壇上的古樹，2018-09-20 的照片確認古樹倒塌，2024-04 的照片只見草地和矮籬，因此不再種樹。申請 A/K1/260 提出拆去圓筒花壇，2024-04 仍在；其後是否拆去未核實。
 
-## 驗收
+## 事實清單
 
-- piazza、chart、shops、cascade、banyan、fire、tower 等 15 個視角。 相機參數見生成器 detailViews。首版比較基準為 1cf58e3，桌面固定渲染區為 1408 × 789。新加單體以前版街區及地圖作比較。
-- [細部](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/south-details.png) · [同機位對照](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/south-before-after.png) · [地圖](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/south-map.png) · [重跑](../tools/trio/README.md)
-- Chrome 桌面及 390 × 844 觸控模擬完成七處地標地圖點選、單體切換、近遠切換、地圖旋轉、深連結和重新開啟。非實機驗收，未涵蓋低階 GPU 或 Safari。
-- 舊街區未有兩棟獨立單體，新增後檢視巴士站及車庭的遮擋，檢查地圖目錄相機數值。退回單棟外觀可先移除 app.js levels 對應項。
+| 事實 | 出處 | 模型是否符合 |
+|---|---|---|
+| 位置與朝向：原點 [114.16998349, 22.29545424]，朝向 -5.4°，正面向南 | 申請圖、OSM | 符合，正射影像核對各外牆線 |
+| 地圖遠看：白色主樓在台地上，兩彎綠邊露台向南張開，南端紅磚消防局與圓筒花壇 | 主樓正面、廣場東面 | 符合 |
+| 街上看：廣東道一列石拱店面，南面是低矮的店舖與廣場入口 | 廣東道店面、南側廣場 | 符合 |
+| 走近看：石牆有塊縫，白灰泥角柱有約 0.36 m 一道橫紋，鐵欄有花紋 | 角樓近照、主樓正面 | 符合 |
+| 體量與比例：首層露台 3.55 m，上層 7.0 m，酒店平台 11.65 m；主樓三層八開間，兩端角樓；圓筒高 11.3 m | 申請圖剖面、主樓正面 | 符合，標高由圖面換算 |
+| 金屬：深綠鐵欄、迴梯深灰鋼樑、銀色報時球 | 噴泉與主樓、報時塔 | 符合 |
+| 玻璃：迴梯與花壇玻璃欄板；消防局旁磨砂綠邊玻璃入口廳 | 消防局與宿舍、消防局（2010） | 符合 |
+| 石材磚瓦：灰粉花崗石、金黃水牆、紅磚；宿舍與消防局瓦壟約 0.31 m 一道 | 宿舍北面、主樓正面 | 符合，用共用風化素材 |
+| 標誌構件：報時球、桅杆、圓筒迴梯、海圖鋪地；只寫水池欄板上的 1881 HERITAGE | 報時塔、圓筒花壇與古樹倒塌、消防局 | 符合，不寫商戶名 |
+| 入口與地面層：梳士巴利道三級石階入廣場；北面水池兩側拱廊店舖；中軸石階與扶手電梯上露台 | 噴泉與主樓、主樓正面 | 符合 |
+| 室內：玻璃入口廳有樓梯與夾層；櫥窗有燈光與展台 | 消防局與宿舍、廣東道店面 | 近似，陳設為簡化 |
+| 綠植：露台邊矮籬與盆栽球形灌木、主樓前四棵蒲葵、東北角大樟樹、圓筒上只有草地 | 噴泉與主樓、廣場東面、圓筒花壇與古樹倒塌 | 符合，用共用植物 |
+| 周邊：廣東道、梳士巴利道與九龍公園徑的行人路 | 申請圖 | 近似，鋪面為示意 |
+
+## 專屬構件與工法
+
+逐件看過，沒有需要在 Blender 雕塑的異形件：迴梯是等半徑螺旋，塔、球、花瓶欄杆、盆是迴轉體，拱券是半圓放樣，尺寸都能由圖面量得。通花石欄板只作平面圖案。
+
+| 構件 | 形態 | 工法 | 公開參考 | 選擇理由 | 重建腳本 | 實作檔（相對 src） | 工廠 | 視角 | 對照及限制 |
+|---|---|---|---|---|---|---|---|---|---|
+| 圓筒花壇與兩條迴梯 | measured | parametric | https://commons.wikimedia.org/wiki/File:1881_Old_Tree_collapse_after_Super_Typhoon_Mangkhut_20180920.jpg | 圓筒半徑 6.35 收到 5.9 m，兩條迴梯同半徑、相隔半圈，沿角度與高度放樣 | - | landmarks/heritage/heritage-1881-south.js | - | banyan | 走向與起止方位對照 2018、2021 兩個角度；踏步數為估計 |
+| 主樓三層拱廊與角樓 | measured | parametric | https://commons.wikimedia.org/wiki/File:Main_Building_of_1881_Heritage_%E5%89%8D%E6%B0%B4%E8%AD%A6%E7%B8%BD%E9%83%A8%E6%9C%AC%E9%A4%A8_-_panoramio.jpg | 八開間、六寬兩窄，拱與雙柱重複；柱頭與欄杆為迴轉體 | - | landmarks/heritage/heritage-1881-headquarters.js | - | headquarters | 開間與層高對照正面照；柱頭葉飾簡化 |
+| 弧形露台與石階 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_1881_Heritage_mall_April_2024_R12S_02.jpg | 兩層同心弧線由申請圖取點，線腳與欄杆沿線放樣 | - | landmarks/heritage/heritage-1881-terraces.js | - | terraces | 弧線與申請圖重疊；門板細部簡化 |
+| 報時塔與報時球 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_TST_1881_mall_Lanscape_Garden_Signal_Tower_house.JPG | 塔身、簷口、球都是迴轉體，門廊用拱券函數 | - | landmarks/heritage/heritage-1881-south.js | - | tower | 比例對照近照；門扇格數為估計 |
+| 海圖鋪地 | graphic | vector | https://commons.wikimedia.org/wiki/File:Kowloon_Fire_Station_201007.jpg | 三幅海圖的海岸線按申請圖描點，外圈深石與粉紅石環 | - | landmarks/heritage/heritage-1881-south.js | - | chart | 島嶼與海岸線簡化 |
+| 消防局、宿舍與玻璃入口廳 | measured | parametric | https://commons.wikimedia.org/wiki/File:Kowloon_Fire_Station.jpg | 四坡與雙坡瓦頂、磚牆和多邊形玻璃廳都有圖面尺寸；瓦壟逐條做出 | - | landmarks/heritage/heritage-1881-south.js | - | fire | 瓦壟數由照片數得約值；背面窗位為估計 |
+| 廣東道石拱店面 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_1881_Heritage_shop_Piaget_July_2021_SS2_01.jpg | 相同石拱重複，拱邊與柱墩線腳按近照 | - | landmarks/heritage/heritage-1881-terraces.js | - | shops | 不寫商戶名；櫥窗陳設為示意 |
+| 石縫、灰泥橫紋、磚、瓦、水與舊痕 | surface | material | https://commons.wikimedia.org/wiki/File:HK_TST_1881_mall_main_building_hotel_%E5%89%8D%E6%B0%B4%E8%AD%A6%E7%B8%BD%E9%83%A8%E5%A4%A7%E6%A8%93_%E9%85%92%E5%BA%97_British_style_02.JPG | 按米繪製石塊、橫紋與磚縫，加共用風化素材 | - | landmarks/heritage/close/details.js | - | colonnade | 舊痕分佈為程序模擬 |
+
+## 對照記錄
+
+| 與甚麼比、哪個方向 | 怎麼比的（命令或方法） | 發現的差異 | 處理結果 |
+|---|---|---|---|
+| 申請圖與正射影像，正上方 | `npm run aerial -- heritage`，並把申請圖換算到模型座標 | 舊模型的廣場、露台、塔台、消防局與圓筒位置和形狀都有偏差 | 全部按圖重建 |
+| 2009–2024 年實景，約二十個角度 | `npm run match -- heritage --look` | 石材過白、瓦壟太細、玻璃廳缺頂、報時球過黑、走廊後牆被屋頂遮住 | 已改正 |
+
+## 交付複核
+
+模型版本 待填
+
+| 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
+|---|---|---|---|---|---|
+| 體量與比例 | 待填 | 待填 | 待填 | 待填 | 待填 |
+
+## 差異清單
+
+待複核。
+
+## 現況
+
+- 已核對：主樓正面與西面、後院、馬廄、露台、廣場、圓筒、報時塔、消防局與宿舍、廣東道店面、橋底。
+- 未核實：主樓東面、宿舍南面與消防局北面的窗位；圓筒花壇在 2024-04 之後是否仍在；室內陳設。
+- 地盤外緣三面有路面或行人路，北面用共用的淡出地面接上。
+- 實景對照已做滿兩輪，沒有嚴重差異；第二輪列出的一般差異已再改，未有複核者確認，等維護者決定是否加看一次。
+- 沒有做：真機、Safari。
+
+## 學到甚麼
+
+- 規劃申請的現況圖有完整標高和外牆線，先按圖校準再看照片，比逐張照片估算快。
+- 照片要先按日期排好：古樹、圍板、商戶每年不同，先定重現的年份。
+- 共用的 `shade` 風化在大片平地上會畫出鋸齒暗邊，平地不用它。

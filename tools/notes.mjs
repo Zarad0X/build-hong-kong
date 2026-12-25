@@ -23,7 +23,7 @@ export const sections=["範圍","證據","事實清單","對照記錄","現況"]
 // landmark is never added. Rewriting one of these notes in the template's form is welcome work.
 export const legacyNotes=new Set([
   "avenue","bc","boc","cfa","choi","ckcentre","clock","coliseum","cultural","exchange","ferry",
-  "heritage","hkcec","hkmoa","hku","hopewell","hsbc","icc","ifc","k11","kaitak","landmark","lippo",
+  "hkcec","hkmoa","hku","hopewell","hsbc","icc","ifc","k11","kaitak","landmark","lippo",
   "mandarin","mhh","mplus","nanlian","oldbank","palace","peak","peninsula","plaza","regent",
   "rosewood","space","taio","tian","tko","tsingma","wheel","wts","xiqu",
 ]);

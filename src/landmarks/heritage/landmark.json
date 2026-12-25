@@ -7,7 +7,7 @@
   "year": 1884,
   "builder": "buildHeritage1881",
   "order": 340,
-  "props": ["grove"],
+  "props": ["grove", "roadside", "weather"],
   "thumbnailVersion": 2,
   "coordinates": [114.16998349,22.29545424],
   "heading": -5.4,

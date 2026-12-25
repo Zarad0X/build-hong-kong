@@ -81,16 +81,21 @@ export async function loadRegistry(){
 
 // The script the page loads as registry.js. `rewrite` lets the build swap each
 // landmark's script list for its bundled chunks; `props` does the same for the prop kinds.
-export function registryScript(places,rewrite=place=>place.scripts,props=places.props??{}){
+export function registryScript(places,rewrite=place=>place.scripts,props=places.props??{},kai=null){
   const entries=places.map(place=>({...place,scripts:rewrite(place)}));
   return `// Generated from src/landmarks/*/landmark.json. Do not edit; it is not a file in the repository.\n`+
-    `window.HK_LANDMARKS=${JSON.stringify(entries)};\nwindow.HK_PROP_SCRIPTS=${JSON.stringify(props)};\n`;
+    `window.HK_LANDMARKS=${JSON.stringify(entries)};\nwindow.HK_PROP_SCRIPTS=${JSON.stringify(props)};\n`+
+    (kai?`window.HK_KAI=${JSON.stringify(kai)};\n`:"");
 }
 
+async function devRegistry(){
+  const {kaiFile,kaiUse}=await import("./fonts.mjs"),places=await loadRegistry();
+  return registryScript(places,undefined,undefined,{url:kaiFile,ids:(await kaiUse(places)).ids});
+}
 // Extra routes for the local server: registry.js is assembled on each request,
 // so a new or edited landmark folder shows up on reload.
 export const atlasRoutes={
-  "/registry.js":async()=>({type:"text/javascript; charset=utf-8",body:registryScript(await loadRegistry())}),
+  "/registry.js":async()=>({type:"text/javascript; charset=utf-8",body:await devRegistry()}),
 };
 
 const point=value=>Array.isArray(value)&&value.length>=5&&value.length<=6&&value.every(number);

@@ -1,0 +1,58 @@
+{
+  "status": "draft",
+  "sources": [
+    {
+      "label": "香港仔海濱公園大帆船觀景台與漁船涼亭（2026）",
+      "url": "https://commons.wikimedia.org/wiki/File:Aberdeen_Promenade_22-05-2026(2).jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "香港仔海濱公園象棋亭實景（2021）",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Chinese_chess_house_in_Aberdeen,_Hong_Kong.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "香港仔海濱公園青銅漁民雕塑與指示牌（2015）",
+      "url": "https://commons.wikimedia.org/wiki/File:Aberdeen_Promenade_Scuplture_201508.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "鴨脷洲街渡浮躉與往鴨脷洲大街招牌（2009）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_Aberdeen_Promenade_Ferry_Pier_2_Ap_Lei_Chau_Main_Street_1.JPG",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "香港仔往鴨脷洲木製街渡與避風塘漁船（2017）",
+      "url": "https://commons.wikimedia.org/wiki/File:A142027_Aberdeen_to_Ap_Lei_Chau_Kaito_08-06-2017.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "香港仔翠華船務南丫島及蒲台島碼頭（2019）",
+      "url": "https://commons.wikimedia.org/wiki/File:Aberdeen_Promenade_Tsui_Wah_Ferry_board_01-11-2019.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "地政總署航空正射影像（香港仔避風塘）",
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+      "kind": "map"
+    },
+    {
+      "label": "香港仔海濱公園與各碼頭 OSM 輪廓",
+      "url": "https://www.openstreetmap.org/way/51801673",
+      "kind": "map"
+    }
+  ],
+  "tile_recipes": [],
+  "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Aberdeen_Promenade_22-05-2026(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Aberdeen_Promenade_Chess_Pavilion_201508.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aberdeen_Promenade_201508.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Aberdeen_Promenade_Sampan_Services_Pier.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_Aberdeen_Promenade_Tsui_Wah_Ferry_Piers_2_Lamma_Island_a.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sightseeing_Sampan.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aberdeen_Harbour_Fishing_Boats.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aberdeen_Wholesale_Fish_Market.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aberdeen_HONG_KONG_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_aberdeen_harbour_at_night.jpg"
+  ]
+}

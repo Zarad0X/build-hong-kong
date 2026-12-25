@@ -43,7 +43,13 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
 
   // ---- Tubular pedestrian railing: 2 m panels with rounded top corners along a line of [x, z] points.
   // Leave a gap in the points where the photographs show one. The last panel is stretched a little to fit.
-  function rail(points, { y = 0, height = 1.06, panel = 2 } = {}) {
+  // `bars` gives the older pattern: square posts, two flat rails and upright bars between them.
+  function rail(points, { y = 0, height = 1.06, panel = 2, bars = false } = {}) {
+    const upright = () => {
+      const bar = (x, y0, y1, w) => { const g = new T.BoxGeometry(w, y1 - y0, w); g.translate(x, (y0 + y1) / 2, 0); return g; };
+      const flat = y0 => { const g = new T.BoxGeometry(1.94, .045, .016); g.translate(0, y0, 0); return g; };
+      return merge([bar(-.97, 0, 1.06, .06), bar(.97, 0, 1.06, .06), flat(.95), flat(.13), ...Array.from({ length: 14 }, (_, i) => bar(-.97 + 1.94 * (i + 1) / 15, .13, .95, .016))]);
+    };
     const make = () => merge([
       pipe([V(-.465, 0, 0), V(-.465, .47, 0), V(-.465, .89, 0), V(-.45, .97, 0), V(-.405, 1, 0), V(0, 1, 0), V(.405, 1, 0), V(.45, .97, 0), V(.465, .89, 0), V(.465, .47, 0), V(.465, 0, 0)].map(v => V(v.x * 2, v.y * 1.06, 0)), .026, 34),
       pipe([V(-.93, .56, 0), V(.93, .56, 0)], .018, 1), pipe([V(-.93, .16, 0), V(.93, .16, 0)], .018, 1)]);
@@ -51,7 +57,7 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
       const [ax, az] = points[i], [bx, bz] = points[i + 1], length = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(length / panel));
       for (let k = 0; k < n; k++) {
         const t = (k + .5) / n;
-        put("rail", make, galvanised(), at(stand(ax + (bx - ax) * t, y, az + (bz - az) * t, Math.atan2(-(bz - az), bx - ax), .02), 0, 0, 0, 0, 0, 0, length / n / 2, height / 1.06, 1), .9 + .2 * r());
+        put(bars ? "rail-bars" : "rail", bars ? upright : make, galvanised(), at(stand(ax + (bx - ax) * t, y, az + (bz - az) * t, Math.atan2(-(bz - az), bx - ax), .02), 0, 0, 0, 0, 0, 0, length / n / 2, height / 1.06, 1), .9 + .2 * r());
       }
     }
   }

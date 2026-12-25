@@ -16,6 +16,10 @@
 //                       vertex colours.
 //                       A warning only; glass and water are left out.
 //
+//   leaf size           shared leaf cards (HK_PROPS.garden, grove) stretched past the width at which their
+//                       leaves are of a natural size, by area. Above `leafRule.warnShare` a warning,
+//                       above `leafRule.failShare` npm test fails. Hand-painted leaves are not measured.
+//
 // Landmarks over the fail line before this rule are in tools/detail-baseline.json and may not
 // get worse (two percentage points of slack).
 //
@@ -27,6 +31,7 @@ import {fileURLToPath} from "node:url";
 import {loadRegistry, root} from "./registry.mjs";
 import {atlasContext} from "./sandbox.mjs";
 
+export const leafRule={slack:1.15,warnShare:.05,failShare:.3,area:20};
 export const detailRule={small:.3,dense:48,warnShare:.1,failShare:.25,large:2,bareShare:.6};
 const maps=["map","emissiveMap","roughnessMap","metalnessMap","normalMap","bumpMap","aoMap","alphaMap","displacementMap","lightMap","specularMap","clearcoatNormalMap"];
 
@@ -102,7 +107,37 @@ export function analyse(ctx,model){
     return {...rest,size:sorted[Math.floor(sorted.length/2)]??0};
   }).sort((a,b)=>b.triangles-a.triangles);
   const smallTriangles=list.reduce((sum,part)=>sum+part.smallTriangles,0);
-  return {total,parts:list,small:{triangles:smallTriangles,share:total?smallTriangles/total:0},bare:{share:largeArea?bareArea/largeArea:0,area:Math.round(largeArea)},aged:{share:largeArea?agedArea/largeArea:0,area:Math.round(largeArea)}};
+  return {leaves:leafCards(ctx,model),total,parts:list,small:{triangles:smallTriangles,share:total?smallTriangles/total:0},bare:{share:largeArea?bareArea/largeArea:0,area:Math.round(largeArea)},aged:{share:largeArea?agedArea/largeArea:0,area:Math.round(largeArea)}};
+}
+
+// Shared leaf atlases say how wide a card of each cell may be (material.userData.leafCards). A card
+// blown up to fill a crown gives leaves as big as windows. The size comes from the triangles themselves:
+// metres against atlas pixels, so it holds for any way of placing a card.
+export function leafCards(ctx,model){
+  const T=ctx.THREE,p=[0,1,2].map(()=>new T.Vector3()),cells=new Map();
+  model.updateMatrixWorld(true);
+  model.traverseVisible(object=>{
+    const sheet=object.isMesh&&!object.isInstancedMesh&&[].concat(object.material)[0]?.userData?.leafCards;
+    const {position,uv}=object.geometry?.attributes??{};
+    if(!sheet||!position||!uv) return;
+    const index=object.geometry.index,count=index?index.count:position.count;
+    for(let t=0;t+2<count;t+=3){
+      const at=[t,t+1,t+2].map(n=>index?index.getX(n):n);
+      const px=at.map(n=>[uv.getX(n)*sheet.width,(1-uv.getY(n))*sheet.height]);
+      const x=(px[0][0]+px[1][0]+px[2][0])/3,y=(px[0][1]+px[1][1]+px[2][1])/3;
+      const cell=sheet.cells.find(c=>x>=c.x&&x<c.x+c.w&&y>=c.y&&y<c.y+c.h);
+      if(!cell) continue;
+      const flat=Math.abs((px[1][0]-px[0][0])*(px[2][1]-px[0][1])-(px[1][1]-px[0][1])*(px[2][0]-px[0][0]));
+      at.forEach((n,k)=>p[k].fromBufferAttribute(position,n).applyMatrix4(object.matrixWorld));
+      const area=p[1].sub(p[0]).cross(p[2].sub(p[0])).length();
+      if(flat<1||!area) continue;
+      const width=Math.sqrt(area/flat)*cell.w,row=cells.get(cell.name)??{name:cell.name,metres:cell.metres,area:0,over:0,widest:0,sum:0};
+      row.area+=area/2;row.sum+=width*area/2;row.widest=Math.max(row.widest,width);if(width>cell.metres*leafRule.slack) row.over+=area/2;
+      cells.set(cell.name,row);
+    }
+  });
+  const list=[...cells.values()].map(({sum,...row})=>({...row,mean:sum/row.area})),area=list.reduce((n,c)=>n+c.area,0);
+  return {cells:list,area,share:area?list.reduce((n,c)=>n+c.over,0)/area:0};
 }
 
 export async function readDetailBaseline(){
@@ -123,6 +158,11 @@ export function detailProblems(id,report,baseline={}){
   const limit=baseline[id]===undefined?detailRule.failShare:Math.max(detailRule.failShare,baseline[id]+.02);
   if(report.small.share>limit) problems.push(line+(baseline[id]===undefined?"":` It was ${pct(baseline[id])} when the rule began (tools/detail-baseline.json) and may not grow.`));
   else if(report.small.share>detailRule.warnShare) warnings.push(line);
+  const leaves=report.leaves;
+  if(leaves?.area>leafRule.area&&leaves.share>leafRule.warnShare){
+    const worst=leaves.cells.filter(cell=>cell.over>0).sort((a,b)=>b.over-a.over).slice(0,3).map(cell=>`"${cell.name}" cards up to ${cell.widest.toFixed(1)} m wide, natural up to ${cell.metres} m`).join("; ");
+    (leaves.share>leafRule.failShare?problems:warnings).push(`${id}: ${pct(leaves.share)} of the shared leaf cards (${n(leaves.area)} m²) are enlarged until their leaves are bigger than real ones: ${worst}. Use more, smaller cards, or HK_PROPS.grove, whose crowns are filled for you (docs/props.md).`);
+  }
   if(report.bare.share>detailRule.bareShare&&report.bare.area>200) warnings.push(`${id}: ${pct(report.bare.share)} of the large surfaces (${n(report.bare.area)} m²) are one flat colour with no texture or vertex colour. Paint joints, tiles, window grids, grime and roughness into a canvas texture (makeHKFinishes) or vary vertex colours. See docs/realism.md.`);
   return {problems,warnings};
 }

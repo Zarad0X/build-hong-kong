@@ -86,7 +86,8 @@ export function measureProbes(T,model,probes,tier){
     return hit;
   });
 }
-export async function checkQuality(place){
+// `built` holds the two close models when the caller has them already: {THREE, models:[mapExterior, viewer]}.
+export async function checkQuality(place,built){
   const key=await version(place);
   if(!needsReview(place.id,key))return null;
   const text=await read("studio/landmarks/"+place.id+".md");
@@ -94,12 +95,14 @@ export async function checkQuality(place){
   // The probes run even when the photo match has a problem, so one run reports both.
   const problems=[];
   if(needsMatch(place.id,key))try{readDiffs(text,key);}catch(err){problems.push(err.message);}
-  const ctx=await atlasContext();
-  await ctx.HK_LOADER.load(place.id,"map");
-  await ctx.HK_LOADER.load(place.id,"close");
-  for(const tier of ["mapExterior",undefined]){
-    const model=ctx.buildHongKongLandmark(place.id,tier);
-    try{measureProbes(ctx.THREE,model,probes,tier??"viewer");}catch(err){problems.push(err.message);}
+  if(!built){
+    const ctx=await atlasContext();
+    await ctx.HK_LOADER.load(place.id,"map");
+    await ctx.HK_LOADER.load(place.id,"close");
+    built={THREE:ctx.THREE,models:["mapExterior",undefined].map(tier=>ctx.buildHongKongLandmark(place.id,tier))};
+  }
+  for(const [i,tier] of ["mapExterior","viewer"].entries()){
+    try{measureProbes(built.THREE,built.models[i],probes,tier);}catch(err){problems.push(err.message);}
   }
   assert(!problems.length,problems.join("\n  "));
   return probes.length;

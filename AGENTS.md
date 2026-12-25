@@ -27,7 +27,7 @@
 
 `inspect` 和 `compare` 後執行 `npm run review -- <id>`，逐圖查看本機 `shots/<id>/review.html`，在筆記完成「交付複核」及「空間抽查」。
 
-然後做[獨立實景對照與精修](studio/QUALITY.md#獨立實景對照與精修)：`npm run match -- <id>` 把模型和有日期的實景照片並排，大致同角度就夠。自己先逐項看過、改完，再開一個**全新的子代理**，只給它 [提示](studio/prompts/photo-match-reviewer.md)、對照圖和 `shots/<id>/match.json`。按它列的差異一次改齊，標成「建模者稱已處理」，第二輪只看改過的，由複核者確認；你不能自己標「已修正」。最多兩輪，仍有嚴重差異就寫明卡在哪裏，交維護者決定。`npm run match -- <id> --note` 寫入筆記，PR 說明附上結果。用 `npm run ready` 檢查。工具只能核對部分幾何及記錄，審美與相似性由製作者對照實景負責。交付時附同角度對照與仍未核實的部分。
+然後做[獨立實景對照與精修](studio/QUALITY.md#獨立實景對照與精修)：`npm run match -- <id>` 把模型和有日期的實景照片並排，大致同角度就夠。自己先逐項看過、改完，再開一個**全新的子代理**，只給它程式寫好的任務單 `shots/<id>/match/brief-r<輪次>.md`，答案用 `--answer <file.json>` 併入。按它列的差異一次改齊，標成「建模者稱已處理」，第二輪只看改過的，由複核者確認；你不能自己標「已修正」。最多兩輪，仍有嚴重差異就寫明卡在哪裏，交維護者決定。`npm run match -- <id> --note` 寫入筆記，PR 說明附上結果。用 `npm run ready` 檢查。工具只能核對部分幾何及記錄，審美與相似性由製作者對照實景負責。交付時附同角度對照與仍未核實的部分。
 
 ## 必做的混合建模決策
 
@@ -68,14 +68,14 @@
 | 對照 | `npm run inspect -- <id>` | 六向視圖、正上方俯視、貼近地面的地圖截圖、單體截圖，量度三種模型，並實際點一次模型 |
 | 交付複核 | `npm run review -- <id>` | 彙集當版照片疊圖、地圖、單體、手機和全部機位，對照[複核規範](studio/QUALITY.md) |
 | 記錄 | `npm run links -- <id>` | 逐個打開地標引用的來源：維基共享資源經 API 查，其他網址實際請求。404 和不存在的檔案報錯，403 等可能是網站拒絕程式，列出來給人手打開。PR 會另跑一個不阻擋合併的檢查 |
-| 實景對照 | `npm run match -- <id>`、`--only`、`--note` | 按日期排列實景照片，輸出大致同角度的「照片｜模型」、眼高 1.6 米的行人視角和本機 `match.html`；只重拍改過的，精確對位是可選的；獨立複核者按 [提示](studio/prompts/photo-match-reviewer.md) 逐項給結論、列差異，寫入筆記的「差異清單」 |
+| 實景對照 | `npm run match -- <id>`、`--only`、`--answer`、`--note` | 按日期排列實景照片，輸出大致同角度的「照片｜模型」、眼高 1.6 米的行人視角和本機 `match.html`；只重拍改過的，精確對位是可選的；圖拼成幾頁並寫好任務單（[底稿](studio/prompts/photo-match-reviewer.md)），獨立複核者照它逐項給結論、列差異，寫入筆記的「差異清單」 |
 | 記錄 | `npm run studio -- notes <id>` | 檢查工作筆記：證據有連結、每項事實有出處和結論、沒有留「待填」 |
 | 既有經驗 | `npm run studio -- find <關鍵詞>`、`show <記錄名>` | 查前人記下的做法和踩過的坑 |
 | 對照 | `npm run detail -- <id>` | 單體的三角面花在哪裏：每類部件的件數、尺寸、每件面數和佔比，以及平塗大面的比例（[真實感](docs/realism.md)） |
 | 對照 | `npm run site -- <id>` | 站位的錯：地面破洞、懸空的部件、牆外沒有地，附模型座標（[程式先查的錯](studio/QUALITY.md#程式先查的錯)） |
 | 對照 | `npm run budget -- <id>` | 量遠景模型的三角面、繪製次數和腳本大小，與地圖預算比較 |
 | 對照 | `npm run terrain -- <id>` | 量遠景和地圖近景裏高出地圖 20 米以上的地面面積（[地圖是平的](docs/architecture.md#地圖是平的)） |
-| 交付 | `npm run thumb -- <id>`、`npm test`、`npm run studio -- check`、`npm run build` | 縮圖與檢查 |
+| 交付 | `npm run thumb -- <id>`、`npm test`、`npm run studio -- check`、`npm run build` | 縮圖與檢查。只改了自己的地標時用 `HK_BASE=origin/main npm test`，只搭這一座和引用它的，不用等全部；`npm run ready` 和 PR 的 CI 已經這樣做，合併後 `main` 會全部重跑 |
 | 維護 | `npm run pulls` | 給維護者：列出輪到誰的 PR；`npm run pulls -- 23 27` 把 PR 的地標鋪在最新 `main` 上檢查，附截圖和回覆草稿；`-- --merged <id>` 在合併後更新願望清單、索引和字體。見[發佈](docs/publishing.md#審閱-pr) |
 | 交付 | `npm run ready` | 開 PR 前一次跑完 CI 的全部檢查，加上改動過的地標的 `inspect`，並在 `shots/pull-request.md` 寫好 PR 說明草稿：程式能判斷的勾好，要人判斷的留給你 |
 | 共用構件 | `src/landmark-parts.js`、`src/shared/` | 米制板件、沿輪廓分格、植栽、天橋及單體實例合批，參考 plaza、cfa、exchange；幾個地標共用的輔助函數放 `src/shared/` |

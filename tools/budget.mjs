@@ -68,9 +68,9 @@ export async function mapCost(ctx,place,sceneryNames){
 // actually looks at.
 export const closeLimit={warn:600000};
 
-// Builds both close models in `ctx` (close tier must be loaded) and returns the larger count.
-export function closeCost(ctx,place){
-  return Math.max(...["mapExterior",undefined].map(detail=>countTriangles(ctx.buildHongKongLandmark(place.id,detail))));
+// Builds both close models in `ctx` (close tier must be loaded), unless they are given, and returns the larger count.
+export function closeCost(ctx,place,models=["mapExterior",undefined].map(detail=>ctx.buildHongKongLandmark(place.id,detail))){
+  return Math.max(...models.map(countTriangles));
 }
 
 // Warnings, as sentences, for a close model of `triangles`; empty when it is within the advice.

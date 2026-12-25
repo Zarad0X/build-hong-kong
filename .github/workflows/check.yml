@@ -25,6 +25,9 @@ jobs:
             run: npm run studio -- check
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
+    # A pull request checks the landmarks it can have changed (tools/affected.mjs); a push to main checks all.
+    env:
+      HK_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
     steps:
       - uses: actions/checkout@v4
         with:

@@ -1,4 +1,5 @@
 // Local, dependency-free field notes. Only "init" writes, never over an existing file.
+import {affected} from "./affected.mjs";
 import assert from "node:assert/strict";
 import {readFile, readdir, stat, writeFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
@@ -89,7 +90,8 @@ async function main([cmd = "find", ...args]) {
   if (cmd === "check") {
     let notes = 0;
     // With ids, only those landmarks: for one pull request over a main that has passed. CI gives none.
-    const all=await loadRegistry(),places=args.length?all.filter(place=>args.includes(place.id)):all;
+    // HK_BASE narrows it to what the branch can have changed (tools/affected.mjs).
+    const all=await loadRegistry(),places=args.length?all.filter(place=>args.includes(place.id)):await affected(all);
     for (const id of args) assert(places.some(place=>place.id===id), "Unknown landmark " + id);
     const reviewed=await checkAll(places);
     console.log((await checkReviews(places))+" versioned reviews and spatial checks passed in both close views.");

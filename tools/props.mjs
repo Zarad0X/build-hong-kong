@@ -146,6 +146,19 @@ const pages={
     const man=new T.Mesh(new T.CapsuleGeometry(.2,1.3,4,12).translate(0,.85,0),new T.MeshStandardMaterial({color:0x6d7f8c}));man.position.set(-9.6,0,1.8);scene.add(man);shadows(g);shadows(man);
     fitShadow(key,new T.Box3().setFromObject(g));
     const camera=new T.PerspectiveCamera(${fov},1.9,.1,400);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
+  // The site planting: every tree and palm once, shrubs and a bed in front, a person for scale.
+  grove:(eye,look,fov,detail)=>`(()=>{${renderer}
+    const {canvas,renderer,scene,key}=stage(1900,1000);scene.background=new T.Color("#c3d2d8");
+    const floor=new T.Mesh(new T.PlaneGeometry(160,120).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:0x8d8a82,roughness:.95}));floor.receiveShadow=true;scene.add(floor);
+    const g=new T.Group(),k=P.grove({group:g,seed:"gallery"},${JSON.stringify(detail)});scene.add(g);
+    [["camphor",11],["acacia",8.5],["flame",8],["terminalia",11],["paperbark",12],["veteran",11],["slender",12]].forEach(([kind,h],i)=>k.tree(-34+i*11.5,0,-9,h,{kind,seed:i}));
+    [["royal",10],["royal",11.5],["fan",6],["fan",4.5],["date",7]].forEach(([kind,h],i)=>k.palm(-19+i*8.5,0,-1,h,{kind,seed:i}));
+    k.shrubs([[-22,0,5],[-13,0,5.4]],{height:1.1,seed:1});k.shrubs([[-11,0,5],[-5,0,5.2]],{kind:"purple",height:.8,seed:2});k.shrubs([[-3,0,5],[4,0,5]],{kind:"light",height:1.5,width:1.8,seed:3});k.shrubs([[6,0,5],[12,0,5.3]],{kind:"striped",height:.7,seed:4});
+    k.cover([[-4,7],[6,7],[8,9.4],[-3,9.6]],{seed:5});k.cover([[9,7],[15,7],[15,9],[9,9.4]],{kind:"dark",seed:6});
+    k.plant("gallery");
+    const man=new T.Mesh(new T.CapsuleGeometry(.2,1.3,4,12).translate(0,.85,0),new T.MeshStandardMaterial({color:0x6d7f8c}));man.position.set(-1.6,0,3);scene.add(man);shadows(g);shadows(man);
+    fitShadow(key,new T.Box3().setFromObject(g));
+    const camera=new T.PerspectiveCamera(${fov},1.9,.1,600);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
   // The street materials on simple shapes: a steel shell and column, panels, a mirror ball, granite and the pavings.
   materials:(eye,look,fov)=>`(()=>{${renderer}
     const {canvas,renderer,scene,key}=stage(1900,1000);scene.background=new T.Color("#c3d2d8");
@@ -341,6 +354,7 @@ async function gallery(){
       ["topiary-photo-left",pages.topiaryPlaza("-1.6,1.6,10","-4.6,3.3,0",56,{w:700,h:1400})],
       ["topiary-tiers",pages.topiaryTiers],
       ["garden-all",pages.garden("0,5.5,25","0,4.6,-4",52)],["garden-low",pages.garden("1,1.6,6.4","1,.7,0",70)],
+      ["grove-all",pages.grove("0,4,33","0,5,-4",52)],["grove-map",pages.grove("0,4,33","0,5,-4",52,"map")],["grove-tree",pages.grove("29,1.65,5","29,6.2,-9",66)],["grove-low",pages.grove("1,1.6,10.8","1.6,.6,4",66)],["grove-crown",pages.grove("-14.5,6.5,6","-19,10.4,-1",42)],["grove-above",pages.grove("4,46,34","0,0,-2",42)],["grove-above-map",pages.grove("4,46,34","0,0,-2",42,"map")],["grove-palms",pages.grove("-15,1.65,8","-14,7,-1",66)],
       ["street-all",pages.materials("2,2.2,5.5","2,1.4,-5",68)],["street-near",pages.materials("-3.4,1.6,.8","-2.6,1.2,-5",64)],["street-setts",pages.materials("9.4,1.7,3","11,0,-3",60)],
       ["roadside-all",pages.roadside("2,3.2,13","0,1.2,-3",64)],["roadside-near",pages.roadside("3.2,1.65,7.2","7.4,1.3,1",62)],["roadside-seed",pages.roadside("2,3.2,13","0,1.2,-3",64,"other")],
       ["scene-street-day",pages.street(false)],["scene-street-night",pages.street(true)]];

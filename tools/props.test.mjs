@@ -3,6 +3,7 @@
 // within its triangle budget.
 import assert from "node:assert/strict";
 import test from "node:test";
+import {analyse,detailProblems,leafCards} from "./detail.mjs";
 import {atlasContext} from "./sandbox.mjs";
 
 // A context with every prop kind loaded at the close tier, as a landmark listing them would get.
@@ -365,4 +366,30 @@ test("weathering lies over another surface, keeps its program apart and stays of
   assert.throws(()=>aged(new T.MeshStandardMaterial(),"marble"),/plaster, concrete/);
   const map=await atlasContext();await map.HK_LOADER.loadProps(["weather"],"map");
   assert.throws(()=>map.HK_PROPS.weather({}),/close detail only/);
+});
+
+test("grove plants are seeded, stay light, and their leaves are of a natural size",async()=>{
+  const ctx=await propsContext(),{T}=ctx.HK_PROPS.lib,P=ctx.HK_PROPS;
+  const grow=(visit,detail,seed="t")=>{const g=new T.Group(),k=P.grove({group:g,seed},detail);visit(k);k.plant("t");return g;};
+  const plants=[...Object.keys(P.grove.TREES).map(kind=>[(k,s)=>k.tree(0,0,0,11,{kind,seed:s}),P.grove.TREES[kind].open?4600:2400,260]),...Object.keys(P.grove.PALMS).map(kind=>[(k,s)=>k.palm(0,0,0,9,{kind,seed:s}),1500,60]),
+    ...Object.keys(P.grove.SHRUBS).map(kind=>[(k,s)=>k.shrubs([[0,0],[6,1]],{kind,seed:s}),700,100])];
+  for(const [visit,close,far] of plants) for(const [detail,limit] of [[undefined,close],["map",far]]){
+    const a=grow(k=>visit(k,1),detail),b=grow(k=>visit(k,1),detail),c=grow(k=>visit(k,2),detail);
+    assert.equal(fingerprint(a),fingerprint(b));assert.notEqual(fingerprint(a),fingerprint(c));
+    assert(P.triangles(a)<=limit,`${P.triangles(a)} triangles, budget ${limit}`);
+    a.traverse(o=>{if(o.isMesh)for(const v of o.geometry.attributes.position.array)assert(Number.isFinite(v));});
+    if(!detail)assert.equal(leafCards(ctx,a).share,0);
+  }
+  assert.throws(()=>grow(k=>k.palm(0,0,0,9,{kind:"plastic"})),/no palm "plastic"/);
+});
+
+test("leaf cards blown up to fill a crown are found, whatever places or scales them",async()=>{
+  const ctx=await propsContext(),{T}=ctx.HK_PROPS.lib,rule=scale=>{
+    const g=new T.Group(),k=ctx.HK_PROPS.garden({group:g,seed:"big"});
+    k.broadleaf(0,0,0,9,{kind:"olive"});k.plant("t");g.scale.setScalar(scale);
+    return detailProblems("t",analyse(ctx,g));
+  };
+  const said=lines=>lines.some(line=>line.includes("bigger than real ones"));
+  assert(!said(rule(1).problems)&&!said(rule(1).warnings));
+  assert(said(rule(4).problems));
 });

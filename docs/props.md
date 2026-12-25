@@ -27,6 +27,7 @@
 | `tree-trunks.js` | 四款 Blender 榕樹樹幹，由 `studio/tools/banyan-trunks.py` 生成 | 近景層 |
 | `topiary.js` | `HK_PROPS.topiary`：修剪街樹和盆栽圓球灌木，遠景和近景都在這裏，沒有近景專用檔 | 遠景層 |
 | `garden.js`、`garden-plants.js` | `HK_PROPS.garden`：松、喬木、灌木、花、蕨和修剪綠球；只有近景 | 遠景層只有一行提示，植物在近景層 |
+| `grove.js`、`grove-leaves.js` | `HK_PROPS.grove`：棕櫚、街樹、疏冠老樹、灌木叢和地被；遠景和近景都有 | 遠景層是 `grove.js`，葉片圖集在近景層 |
 | `street.js`、`street-surfaces.js` | `HK_PROPS.street`：不鏽鋼、壓型鋼板、花崗石鋪地、石塊路面、花崗石；只有近景 | 同上 |
 | `roadside.js`、`roadside-furniture.js` | `HK_PROPS.roadside`：護欄、交通燈、燈柱、投光燈、消防栓、垃圾桶、標線、渠蓋、觸覺磚、舊柏油、磚鋪行人路；只有近景 | 同上 |
 | `weather.js`、`weather-surfaces.js` | `HK_PROPS.weather`：牆和屋頂的水痕、污漬、修補、色差，以及有蓋地方的昏暗；只有近景 | 同上 |
@@ -130,6 +131,31 @@ k.plant("front");
 | `clip(點,法線,大小,明暗,r,fresh)` | 一片貼着修剪面的葉，用來蓋滿自訂形狀的綠球或綠籬 | 2 |
 
 品種、位置和高度要有照片或航拍依據，其餘由種子決定。廣場上修剪成圓頂的細葉榕用 `topiary`，老榕樹用 `tree`。
+
+### `grove({group, seed}, detail)`
+
+整個地盤的樹、棕櫚、灌木和地被。先種，再用 `plant(名稱)` 收成最多三個網格。遠景傳 `"map"`，用同一套呼叫。
+
+```js
+const g=window.HK_PROPS.grove({group:landscape,seed:"heritage"},detail);
+g.tree(-10.7,8.7,54.4,13.5,{kind:"veteran",spread:16,seed:1});
+g.palm(5.3,11.4,10.8,3.4,{kind:"fan",reach:2,seed:2});
+g.shrubs([[0,0,5],[8,0,5.4]],{height:1.1,kind:"purple",seed:3});   // 沿線一排，點是 [x,y,z]
+g.cover([[0,7],[9,7],[9,9],[0,9]],{y:.1,height:.35,seed:4});       // 花槽輪廓，點是 [x,z]
+g.plant("heritage");
+```
+
+| 方法 | 種甚麼 | 近景面數 | 遠景面數 |
+|---|---|---|---|
+| `tree(x,y,z,高,{kind,spread,lean,thin,seed})` | `camphor` 濃密圓冠、`acacia` 疏葉圓冠、`flame` 鳳凰木傘冠、`terminalia` 小葉欖仁分層、`paperbark` 白千層窄冠 | 約 800–2,200 | 約 170–250 |
+| 同上，疏冠 | `veteran` 主枝外露的老樹、`slender` 多幹高瘦樹；看得到枝條和天空 | 約 2,400–4,100 | 約 250 |
+| `palm(x,y,z,高,{kind,reach,lean,seed})` | `royal` 王棕、`fan` 蒲葵一類扇葉、`date` 海棗一類密羽葉 | 約 600–1,200 | 約 40 |
+| `shrubs(線,{height,width,kind,seed})` | 一排灌木；`kind`：`green`、`light`、`dark`、`purple`、`striped`（花葉條狀） | 每米約 100 | 每米約 15 |
+| `cover(輪廓,{y,height,kind,density,seed})` | 花槽裏的地被，`kind` 同上 | 每平方米約 27 | 只有一塊面 |
+
+先看有日期的照片，再選樹型、高度和冠幅：同一地點的樹，疏密往往差很遠。葉片大小已經固定，樹冠大了會自動加葉，不要放大葉片。有氣根的老榕樹用 `tree`，修剪成圓頂的用 `topiary`，細看的花園用 `garden`。
+
+**葉片大小檢查**：`npm run detail` 會量 `garden` 和 `grove` 每片葉卡的實際闊度。超出自然尺寸的面積過 5% 提醒，過 30% 不能通過。自己畫的葉不在量度範圍，要對照照片看。
 
 ### `street({hk, detail, ground})`
 

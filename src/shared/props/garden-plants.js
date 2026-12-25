@@ -167,6 +167,9 @@ window.HK_PROPS.garden = function({ group, seed = "garden" }) {
   const map = painted("garden-leaves-colour", W, H, draw(false), { repeat: false });
   const normalMap = painted("garden-leaves-normal", W, H, draw(true), { srgb: false, repeat: false });
   const leafMat = foliage(new T.MeshStandardMaterial({ map, normalMap, normalScale: new T.Vector2(.65, .65), alphaTest: .5, side: T.DoubleSide, roughness: .68, metalness: 0, vertexColors: true }), W, H);
+  // For the leaf-size check (tools/detail.mjs): the widest card of each cell whose leaves are still of a natural size.
+  const NATURAL = { box: .9, lance: 1.1, big: 1.1, pinnate: 2, olive: 1.4 };
+  leafMat.userData.leafCards = { width: W, height: H, cells: Object.entries(CELL).filter(([name]) => NATURAL[name]).flatMap(([name, at]) => at.map(([x, y, w = 1]) => ({ name, x: x * S, y: y * S, w: w * S, h: S, metres: NATURAL[name] }))) };
   {
     // Clear pixels are black and would darken the smaller mipmaps; shaded leaves lose their gloss.
     const before = leafMat.onBeforeCompile, key = leafMat.customProgramCacheKey();

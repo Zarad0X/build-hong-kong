@@ -32,6 +32,7 @@
 | `roadside.js`、`roadside-furniture.js` | `HK_PROPS.roadside`：護欄、交通燈、燈柱、投光燈、消防栓、垃圾桶、標線、渠蓋、觸覺磚、舊柏油、磚鋪行人路；只有近景 | 同上 |
 | `weather.js`、`weather-surfaces.js` | `HK_PROPS.weather`：牆和屋頂的水痕、污漬、修補、色差，以及有蓋地方的昏暗；只有近景 | 同上 |
 | `bus.js` | `HK_PROPS.bus`，以及遠景車殼（Blender 寫進 `<blender map shell>` 標記之間） | 遠景層 |
+| `taxi.js`、`taxi-parts.js` | `HK_PROPS.taxi`：市區紅、新界綠、大嶼山藍的士 | 遠景層是 `taxi.js`（車殼和漆面）；燈、玻璃、車輪、座椅在近景層 |
 | `bus-shell.js`、`bus-parts.js`、`bus-gear.js` | Blender 巴士網格：近景車殼、玻璃、燈、輪、座椅、乘客，由 `studio/tools/hk-bus.py` 生成 | 近景層 |
 
 腳本呼叫了 `HK_PROPS.tree(...)` 卻沒有在 `"props"` 列出，`npm test` 會報錯；列出不存在的種類也會報錯。新增一個種類，就在 `src/shared/props/` 加 `<種類>.js`（只放近景要用的大資料就另加 `<種類>-*.js`），以 `window.HK_PROPS.<種類>=...` 註冊，用 `HK_PROPS.lib` 的工具。
@@ -255,6 +256,23 @@ aged.finish(root);
 | `ad` | 車身廣告位：0 沒有，1–5 五款自製佔位海報（只有通用字眼，沒有品牌） | 約一半有 |
 | `seed` | 種子：決定以上沒傳的項目，以及漆面深淺、座位上的乘客、污跡花紋 | 0 |
 
+### `taxi(options, detail)`
+
+```js
+const cab=P.taxi({livery:"red",seed:3},detail);cab.position.set(0,0,-3.1);group.add(cab);   // 車頭朝 +X，司機在 +Z
+```
+
+| 參數 | 意思 | 沒傳時 |
+|---|---|---|
+| `livery` | `red` 市區（銀灰車頂）、`green` 新界（白頂）、`blue` 大嶼山（白頂） | 紅或綠，紅較多；藍要自己指定 |
+| `seats` | 車頭車尾的座位牌，4 或 5 | 由種子決定 |
+| `plate` | 車牌字樣，兩行；白底在前，黃底在後 | 由種子決定 |
+| `dirt` | 門檻、輪拱和車尾的路面污跡，0–1 | 0.1–0.5 |
+| `forHire` | 頂燈和擋風玻璃後的「的士」牌亮着 | 約一半 |
+| `driver` | 有沒有司機 | 有 |
+
+**選哪一種**：市區和新界的士只在各自的營業範圍出現，藍色只在大嶼山和機場一帶。地標在港島、九龍用 `red`，不要為了顏色好看混着放。車身不畫廣告、車會名稱和廠徽。
+
 `HK_PROPS.triangles(object)` 數三角面。`HK_PROPS.species`、`banyanForms`、`busModels`、`liveries` 列出可用的名字。
 
 ## 面數
@@ -265,6 +283,7 @@ aged.finish(root);
 | 修剪街樹 | 380–490 | 約 0.7–1.3 萬，隨樹冠大小、樹幹數和樹池 |
 | 盆栽圓球灌木 | 130 | 約 1,900–2,300 |
 | 雙層巴士 | 716 | 2.7–3.7 萬，隨乘客和廣告 |
+| 的士 | 約 430 | 約 1.9 萬 |
 
 `npm test`（`tools/props.test.mjs`）檢查決定性、不同種子確實不同、明確參數被保留、按需載入（共用包裏沒有道具，載入樹不會載入巴士）、Blender 樹幹能解碼、頂部沒有高出分叉的根條、主枝接口以外的部分都在接口半徑內，管狀體的面朝外（用單面材質時看得到近側的壁），以及這些上限（樹 800 / 42,000，修剪街樹 600 / 18,000，盆栽 200 / 3,000，巴士 800 / 40,000）。近景的細節主要在葉片貼圖、樹皮和樹幹的形狀，不在面數。它也檢查 `bus-*.js`：每個檔案不超過 400 KB，每個工廠能載入，座標有限，法線是單位長度，UV 在 0–1 內；修剪植物的高、寬、冠底符合傳入的值，枝條不穿出樹冠，而且不會載入老榕樹；老榕樹的輸出和記錄的數值一致（有意改榕樹時，看過 gallery 再更新）；以及只載入巴士的遠景層時，遠景巴士照樣能建，近景會報錯說要載入近景層。
 
@@ -303,6 +322,19 @@ BLENDER_BIN=/path/to/blender npm run props -- rebuild   # 在臨時資料夾重�
 **還沒做到的**：沒有真正的兩軸車身（香港的 Enviro500 MMC 都是三軸）；沒有 2020 年後的新款車頭；車身沒有公司標誌和 ENVIRO500 字樣，廣告是自製佔位；車廂只有座位、扶手、樓梯和企柱。
 
 三個 `bus-*.js` 只隨近景層下載，`bus.js`（含遠景車殼）隨遠景層下載；都不在共用包裏。
+
+## 的士
+
+**車型**：豐田 Crown Comfort，1990 年代末起香港最多的的士。長 4.695 米、闊 1.695 米、軸距 2.785 米。新一代的混能的士（車身較高）還沒有做。
+
+**來源**（Wikimedia Commons，只在本地參考，不提交）：
+
+- [HK Toyota Comfort Green Taxi](https://commons.wikimedia.org/wiki/File:HK_Toyota_Comfort_Green_Taxi.jpg)，2008 年，側面：輪廓、窗位、門縫、防撞條
+- [Urban Taxi Toyota Comfort VV9455 2024-05-30](https://commons.wikimedia.org/wiki/File:(HKG-Hong_Kong)_Urban_Taxi_Toyota_Comfort_VV9455_2024-05-30.jpg)，2024 年，車頭：格柵、頭燈、保險槓、座位牌
+- [Toyota Crown Comfort Red Taxi Front Rear](https://commons.wikimedia.org/wiki/File:Toyota_Crown_Comfort_Red_Taxi_Front_Rear.jpg)，2017 年，車尾：尾燈、車牌、後窗
+- [HE9991 (Hong Kong Lantau Taxi) 22-05-2020](https://commons.wikimedia.org/wiki/File:HE9991(Hong_Kong_Lantau_Taxi)_22-05-2020.jpg)，2020 年，大嶼山的藍色
+
+**做法**：沒有用 Blender。車身和車廂各是一圈從上面看的輪廓，沿側面剖線升起，再在頂上合攏，所以遠景和近景是同一個形狀，只是分段不同。車門、窗框、字樣畫在貼圖上，車窗和輪拱從貼圖挖空；燈、格柵、保險槓是貼着車身曲面、微微凸起的面。整個近景只有約 42 KB 程式，沒有網格檔。做其他房車、輕型貨車可以沿用這個辦法。
 
 ## 改生成器之前
 

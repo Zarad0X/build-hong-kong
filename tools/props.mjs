@@ -197,6 +197,18 @@ const pages={
     const b=new T.Mesh(new T.BoxGeometry(16,7,12),new T.MeshStandardMaterial({color:0xb7a48e,roughness:.9}));b.position.set(-4,3.5,-4);scene.add(b);shadows(b);
     fitShadow(key,new T.Box3(new T.Vector3(-20,0,-20),new T.Vector3(20,9,20)));
     const camera=new T.PerspectiveCamera(46,1.9,.1,400);camera.position.set(26,17,34);camera.lookAt(0,0,2);renderer.render(scene,camera);return canvas.toDataURL();})()`,
+  // Taxis on asphalt. cars: [options, x, z, turn].
+  taxi:(cars,position,target,fov=34)=>`(()=>{${renderer}
+    const {canvas,renderer,scene,key}=stage(1600,1000);scene.background=new T.Color("#bccbd2");
+    const land=ground(120,"#ffffff");land.material.map=road();land.material.map.repeat.set(40,40);scene.add(land);const all=new T.Group();
+    for(const [o,x,z,turn] of ${JSON.stringify(cars)}){const c=P.taxi(o,o.detail);c.position.set(x,0,z);c.rotation.y=turn||0;all.add(c);}
+    all.traverse(o=>{if(o.isMesh&&!o.material.transparent&&o.name!=="prop_contact")o.castShadow=o.receiveShadow=true;});scene.add(all);
+    fitShadow(key,new T.Box3().setFromObject(all));
+    const camera=new T.PerspectiveCamera(${fov},1.6,.05,500);camera.position.set(${position});camera.lookAt(${target});return shoot(scene,renderer,canvas,camera);
+  })()`,
+  taxiGrid:detail=>`(()=>{${renderer}
+    return grid((seed,detail)=>P.taxi({seed},detail),${JSON.stringify(detail)},{azimuth:.75,elevation:.2,margin:.8,caption:(p,s)=>"seed "+s+" · "+p.userData.prop.livery+" · "+P.triangles(p).toLocaleString()+" tris"});
+  })()`,
   topiaryClose:`(()=>{${renderer}
     return grid((seed,detail)=>P.topiary({form:"tree",seed,bed:["none","square","round"][seed%3]},detail),undefined,{elevation:.1,margin:.8,caption:(p,s)=>{const d=p.userData.prop;
       return "seed "+s+" · "+d.height.toFixed(1)+" m tall, "+d.spread.toFixed(1)+" m wide · "+d.stems+" stem · "+P.triangles(p).toLocaleString()+" tris";}});
@@ -367,6 +379,9 @@ async function gallery(){
       ["garden-all",pages.garden("0,5.5,25","0,4.6,-4",52)],["garden-low",pages.garden("1,1.6,6.4","1,.7,0",70)],
       ["grove-all",pages.grove("0,4,33","0,5,-4",52)],["grove-map",pages.grove("0,4,33","0,5,-4",52,"map")],["grove-tree",pages.grove("29,1.65,5","29,6.2,-9",66)],["grove-low",pages.grove("1,1.6,10.8","1.6,.6,4",66)],["grove-near",pages.grove("-29,1.65,-5.2","-33.5,7.6,-9",46)],["grove-crown",pages.grove("-14.5,6.5,6","-19,10.4,-1",42)],["grove-above",pages.grove("4,46,34","0,0,-2",42)],["grove-above-map",pages.grove("4,46,34","0,0,-2",42,"map")],["grove-palms",pages.grove("-15,1.65,8","-14,7,-1",66)],
       ["street-all",pages.materials("2,2.2,5.5","2,1.4,-5",68)],["street-near",pages.materials("-3.4,1.6,.8","-2.6,1.2,-5",64)],["street-setts",pages.materials("9.4,1.7,3","11,0,-3",60)],
+      ["taxi-front",pages.taxi([[{seed:3,livery:"red",plate:"VV 9455"},0,0]],"5.0,1.45,3.5","0,.72,0")],["taxi-side",pages.taxi([[{seed:5,livery:"green",plate:"DA 6086"},0,0]],"1.5,1.5,-6.2","0,.72,0",42)],
+      ["taxi-rear",pages.taxi([[{seed:4,livery:"red",plate:"KX 3816",seats:5},0,0]],"-4.4,1.7,-3.3","-.1,.72,0")],["taxi-rank",pages.taxi([[{seed:1,livery:"red"},0,0],[{seed:2,livery:"green"},0,3.2],[{seed:6,livery:"blue"},0,6.4]],"9,3.4,14","0,.6,3",32)],
+      ["taxi-far",pages.taxi([[{seed:1,detail:"map"},0,0],[{seed:3,detail:"map"},0,3.2,3.14]],"6,2.6,9","0,.6,1.6",36)],["taxi-wheel",pages.taxi([[{seed:3,livery:"red"},0,0]],"3.4,.9,2.6","1.2,.6,.6",38)],["taxi-grid-map",pages.taxiGrid("map")],["taxi-grid",pages.taxiGrid()],
       ["ground-fade",pages.fade],["roadside-all",pages.roadside("2,3.2,13","0,1.2,-3",64)],["roadside-near",pages.roadside("3.2,1.65,7.2","7.4,1.3,1",62)],["roadside-seed",pages.roadside("2,3.2,13","0,1.2,-3",64,"other")],
       ["scene-street-day",pages.street(false)],["scene-street-night",pages.street(true)]];
     const only=process.argv.slice(4);

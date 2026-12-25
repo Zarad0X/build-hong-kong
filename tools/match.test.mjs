@@ -240,7 +240,7 @@ test("the written standard and the reviewer's prompt cover the items the check a
   const standard=(await at("QUALITY.md")).split("## 通用標準")[1].split("\n## ")[0],prompt=await at("prompts/photo-match-reviewer.md");
   const listed=[...standard.matchAll(/^\| `(\w+)` ([^|]+?) \|/gm)].map(m=>[m[1],m[2]]);
   assert.deepEqual(listed,Object.entries(aspects));
-  for(const word of [...Object.keys(verdicts),"confirmed","raised"])assert(prompt.includes("`"+word+"`"),word);
+  for(const word of [...Object.keys(verdicts),"confirmed","open"])assert(prompt.includes("`"+word+"`"),word);
 });
 
 test("the photo-match exemption list only shrinks and holds no revised model",async()=>{

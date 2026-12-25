@@ -1,5 +1,6 @@
 // npm run match -- <id> [--only 03,metal] [--all]
 // npm run match -- <id> --solve 03 [--budget <renders>] | --grid 03 [--view <name>] | --pick 03:<n> | --accept 03
+// npm run match -- <id> --answer <file.json>
 // npm run match -- <id> --note
 //
 // Puts the model beside dated photographs of the real place, seen from roughly the same side, so
@@ -16,6 +17,8 @@
 //      under "signs" in match.json, for the reviewer to find each on a photograph.
 //   4. Writes shots/<id>/match/<photo>-r<round>.jpg and shots/<id>/match.html. Earlier rounds stay.
 //      --look takes pictures from any cameras into shots/<id>/look/, with one sheet of them all.
+//      Then lays the pictures out on a few pages (page-r<round>-<n>.jpg) and writes brief-r<round>.md,
+//      which is all the reviewer is given; --answer puts the reply into match.json (tools/match-brief.mjs).
 //   5. --note copies the reviewer's findings into the public 差異清單 of
 //      studio/landmarks/<id>.md: links and dates only, never the photographs or local paths.
 //
@@ -30,6 +33,7 @@ import {spawnSync} from "node:child_process";
 import {access,mkdir,readFile,readdir,writeFile} from "node:fs/promises";
 import path from "node:path";
 import {openPage,serve} from "./browser.mjs";
+import {applyAnswer,briefText,layOut,pageScript,section} from "./match-brief.mjs";
 import {atlasRoutes,loadRegistry,root,source} from "./registry.mjs";
 import {version} from "./quality.mjs";
 import {box,compareSwatch,misplaced,swatch} from "./swatch.mjs";
@@ -52,6 +56,8 @@ Lining a camera up exactly, only when fine proportions or the place of a part ar
                    (add --view <name> to start from one of the viewer's detail views)
   --pick 03:7      move to camera 7 of that sheet (0 keeps the camera and halves the steps)
   --accept 03      keep the current camera for 03 as lined up, and render it
+  --no-plan "why"  start the first round although npm run aerial has not been run
+  --answer f.json  put a reviewer's answer into match.json; says what it left out
   --note           write the findings in shots/<id>/match.json to the 差異清單 of studio/landmarks/<id>.md`;
 
 // An automatic camera counts as a proposal only when its edges agree this well and the model
@@ -480,6 +486,17 @@ async function main(args){
   const problems=checkMatch(match,index.map(p=>p.file));
   if(problems.length){console.error("shots/"+id+"/match.json:\n  "+problems.join("\n  "));process.exitCode=1;return;}
 
+  if(opts.answer){
+    const next=applyAnswer(match,await readJson(path.resolve(opts.answer)),await version(place)),still=checkMatch(next,index.map(p=>p.file));
+    assert(!still.length,"The answer cannot be used as it is:\n  "+still.join("\n  "));
+    await writeFile(matchFile,JSON.stringify(next,null,2)+"\n");
+    const left=next.findings.map((f,i)=>({...f,n:i+1})).filter(f=>f.status==="open");
+    console.log(`Round ${next.round} by ${next.reviews.at(-1).reviewer} is in shots/${id}/match.json. Still open: ${left.length}.`);
+    for(const s of ["severe","moderate","minor"])for(const f of left.filter(f=>f.severity===s))console.log(`  #${f.n} ${s} ${f.aspect} · ${f.part} (${f.photo})\n     now: ${f.model}\n     fix: ${f.fix}`);
+    const bad=Object.entries(next.reviews.at(-1).verdicts).filter(([,v])=>v.verdict==="fail"||v.verdict==="unknown");
+    if(bad.length)console.log("  Not pass: "+bad.map(([a,v])=>`${a} ${v.verdict}`).join(", "));
+    return;
+  }
   if(opts.note){
     assert(match.findings?.length,"match.json has no findings yet. The independent reviewer fills them first.");
     const unseen=unjudged(match);
@@ -580,6 +597,14 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
   const chosen=picked.map(f=>byFile.get(f)).filter(Boolean),guessed=[];
   if(!marked)console.log("No photograph is marked relevant in match.json yet. Using the ones that name this place and the newest taken beside it;\n"+
     "look at shots/"+id+"/match/contact.jpg and mark photos.<file>.relevant true or false, then run again.\n");
+  // A wrong plan is the dearest mistake: everything measured on it has to be done again, and a reviewer who compares
+  // pictures cannot see it. Ymt-police stood 2.3 to 3.4 m off through two reviews.
+  if(match.round===1&&!opts["no-plan"]&&!match.plan){
+    const seen=(await readdir(dir)).some(f=>/^aerial.*\.png$/.test(f));
+    assert(seen,`Check the plan before a reviewer looks at the walls: npm run aerial -- ${id}, and compare each front with the orthophoto. `+
+      `Where there is none to compare with (a bridge deck, an interior), say so: npm run match -- ${id} --no-plan "<reason>".`);
+    match.plan="orthophoto";
+  }else if(opts["no-plan"])match.plan="not compared: "+opts["no-plan"];
   if(match.round>2)console.log(`Round ${match.round}: two rounds is the usual limit. If a severe difference is still there, stop and leave it to the maintainer.\n`);
 
   const key=await version(place),eye={street:0,near:0,views:0},began=Date.now();
@@ -627,10 +652,19 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
   if(!eye.street&&!eye.near&&!eye.views)console.log("No place to stand was found round this model. Register a view near 1.6 m (detailViews and views) and set hint.view on a photograph taken there.");
   await save();
   await writePage(dir,place,match,index,key);
+  const pages=await layOut(out,match),desk=await serve(out,0),table=await openPage();
+  try{
+    await table.goto(desk.url+"contact.jpg");
+    for(const page of pages)await writeFile(path.join(out,page.file),png(await table.evaluate(pageScript(page))));
+  }finally{await table.close();await desk.close();}
+  const guide=file=>readFile(path.join(root,"studio",file),"utf8");
+  const briefFile=`brief-r${match.round}.md`;
+  await writeFile(path.join(out,briefFile),briefText({place,match,prompt:await guide("prompts/photo-match-reviewer.md"),
+    standard:section(await guide("QUALITY.md"),"## 通用標準"),pages:[...(match.round===1?["contact.jpg"]:[]),...pages.map(p=>p.file)]}));
   console.log(`\nshots/${id}/match.html · round ${match.round}, ${chosen.length} photograph(s) and ${eye.street+eye.near} pictures from standing height in ${((Date.now()-began)/1000).toFixed(0)} s. The page keeps the other photographs from their earlier round.
 Roughly the same side is enough.${guessed.length?` Nobody has checked the side of ${guessed.join(", ")}: look at each, set hint.view (or hint.at and hint.to, or hint.bearing and hint.distance) so that both show the same part, then --only those.`:""}
-Look at the page yourself against your 事實清單 first. Then hand it to a reviewer who did not build the model, with studio/prompts/photo-match-reviewer.md;
-the answer goes into shots/${id}/match.json (round ${match.round}), then npm run match -- ${id} --note.`);
+Look at the page yourself against your 事實清單 first. Then give a reviewer who did not build the model shots/${id}/match/${briefFile} and nothing else.
+Its answer: npm run match -- ${id} --answer <file.json>, then npm run match -- ${id} --note.`);
 }
 
 async function writePage(dir,place,match,index,key){

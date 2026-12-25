@@ -53,13 +53,12 @@ const budgetChanged=changed.includes("tools/map-budget.json");
 // Runs a command, streams nothing, keeps the tail of its output.
 function run(label,command,commandArgs){
   return new Promise(resolve=>{
-    process.stdout.write(`  ${label} … `);
-    const child=spawn(command,commandArgs,{cwd:root,env:{...process.env,FORCE_COLOR:"0"}});
+    const child=spawn(command,commandArgs,{cwd:root,env:{...process.env,FORCE_COLOR:"0",HK_BASE:base}});
     let output="";
     child.stdout.on("data",chunk=>output+=chunk);
     child.stderr.on("data",chunk=>output+=chunk);
     child.on("close",code=>{
-      console.log(code===0?"ok":"FAILED");
+      console.log(`  ${label} … ${code===0?"ok":"FAILED"}`);
       resolve({label,ok:code===0,output});
     });
   });
@@ -78,9 +77,9 @@ console.log("");
 
 const node=process.execPath;
 const checks=[];
-checks.push(await run("npm test",node,["--test","tools/*.test.mjs"]));
-checks.push(await run("studio check",node,["tools/studio.mjs","check"]));
-checks.push(await run("build",node,["tools/build-site.mjs",path.join(root,"site")]));
+// Tests and records cover the landmarks this branch can have changed (tools/affected.mjs); main checks them all.
+checks.push(...await Promise.all([run("npm test",node,["--test","tools/*.test.mjs"]),run("studio check",node,["tools/studio.mjs","check"]),
+  run("build",node,["tools/build-site.mjs",path.join(root,"site")])]));
 const inspected=new Map();
 for(const id of ids){
   if(!browser) break;

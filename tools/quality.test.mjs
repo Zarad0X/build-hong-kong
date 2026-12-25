@@ -6,17 +6,17 @@ import {tmpdir} from "node:os";
 import {createHash} from "node:crypto";
 import {loadRegistry} from "./registry.mjs";
 import {atlasContext} from "./sandbox.mjs";
-import {aspects,checkReviews,needsReview,version,readReview,measureProbes} from "./quality.mjs";
+import {aspects,needsReview,version,readReview,measureProbes} from "./quality.mjs";
 import {collect} from "./review.mjs";
 
 const places=await loadRegistry(),cathedral=places.find(p=>p.id==="stjohn");
-test("changed and new models carry a current visual review and pass the spatial checks",async()=>{
+// Whether each model meets it is checked beside its other checks, in tools/landmark-checks.mjs.
+test("the list of models from before the visual review stays frozen",async()=>{
   const file=await readFile(new URL("./quality-baseline.json",import.meta.url),"utf8");
   assert.equal(createHash("sha256").update(file.replaceAll("\r\n","\n")).digest("hex"),
     "ee11c382a9fe1b59e4c1c1b8c8a0002ded70c38dc58d503f67fdd8d85dc3fe87",
     "Keep the b8fc789 legacy list frozen. Review revised models instead.");
   assert(needsReview("new-place","new")&&needsReview("k11","revised"));
-  assert(await checkReviews(places)>0);
 });
 
 test("camera changes invalidate a review, credits alone do not",async()=>{

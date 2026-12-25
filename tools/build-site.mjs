@@ -9,7 +9,8 @@
 //   fonts/kai.<hash>.woff             src/fonts/kai.woff              (computers without a Kai typeface)
 //
 // File names carry a content hash, so a changed landmark is fetched again and an unchanged
-// one stays cached. The generators, textures and thumbnails are not altered.
+// one stays cached. The generators, textures and thumbnails are not altered; long lists of numbers in
+// landmark scripts are written in a shorter form that reads back the same (tools/pack.mjs).
 //
 //   npm run build            -> site/
 //   node tools/build-site.mjs <output folder>
@@ -17,6 +18,7 @@ import {createHash} from "node:crypto";
 import {cp, mkdir, readFile, rm, writeFile} from "node:fs/promises";
 import path from "node:path";
 import {transform} from "esbuild";
+import {pack, unpacker} from "./pack.mjs";
 import {kaiFile, kaiUse} from "./fonts.mjs";
 import {loadRegistry, registryScript, root, source, tiers} from "./registry.mjs";
 
@@ -25,7 +27,7 @@ const stamp=text=>createHash("sha256").update(text).digest("hex").slice(0,10);
 const minify=async(name,code)=>(await transform(code,{minify:true,legalComments:"none",sourcefile:name})).code.trimEnd();
 const join=async names=>{
   const parts=[];
-  for(const name of names) parts.push(await minify(name,await readFile(path.join(source,name),"utf8")));
+  for(const name of names) parts.push(await minify(name,pack(await readFile(path.join(source,name),"utf8"))));
   return parts.join("\n;\n")+"\n";
 };
 
@@ -65,7 +67,8 @@ let page=await readFile(path.join(source,"index.html"),"utf8");
 const tag=/[ \t]*<script defer src="(?!vendor\/)([^"?]+)(?:\?[^"]*)?"><\/script>\n/g;
 const scripts=[...page.matchAll(tag)].map(match=>match[1]);
 if(!scripts.includes("registry.js")||!scripts.includes("loader.js")) throw new Error("src/index.html must load registry.js and loader.js");
-const parts=[];
+// The unpacker comes first: landmark scripts call it as they load.
+const parts=[await minify("pack",unpacker)];
 for(const name of scripts){
   const code=name==="registry.js"?registryScript(places,place=>bundled.get(place.id),propChunks,kai):await readFile(path.join(source,name),"utf8");
   parts.push(await minify(name,code));

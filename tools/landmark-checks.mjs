@@ -8,6 +8,8 @@
 // - The distant model's scenery ground must stay at street level (tools/terrain.mjs).
 // - The viewer model may not spend its triangles on tiny dense parts (tools/detail.mjs).
 // - The viewer model has no holes in its ground and no parts in the air (tools/site.mjs).
+// - A revised model has a current visual review, and its spatial checks hold (tools/quality.mjs).
+// - A revised model has a method plan, and its Blender parts are in both close models (tools/hybrid.mjs).
 // - Every map-tier script must be needed by the distant model. A script only the close models
 //   use (an interior, a statue, a large table of data) belongs in close/, where a visitor who
 //   never comes near does not download it.
@@ -18,6 +20,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {loadRegistry} from "./registry.mjs";
+import {affected} from "./affected.mjs";
+import {checkHybrid} from "./hybrid.mjs";
+import {checkQuality} from "./quality.mjs";
 import {atlasContext, definedBy, measure, run} from "./sandbox.mjs";
 import {closeCost, closeWarnings, mapCost, overBudget, readBudget, sceneryOf} from "./budget.mjs";
 import {analyse, detailProblems, readDetailBaseline} from "./detail.mjs";
@@ -28,7 +33,7 @@ export const shards=6;
 // Every shards-th landmark, starting at `shard`.
 export const shardOf=(places,shard)=>places.filter((_,index)=>index%shards===shard);
 
-const places=await loadRegistry();
+const places=await loadRegistry(),wanted=new Set(await affected(places));
 const budget=await readBudget(),scenery=sceneryOf(places);
 const terrain=await readBaseline();
 const detailBaseline=await readDetailBaseline(),siteBaseline=await readSiteBaseline();
@@ -39,6 +44,7 @@ const same=(a,b)=>a.vertices===b.vertices&&a.meshes===b.meshes;
 
 export function checkLandmarks(shard){
   for(const place of shardOf(places,shard)){
+    if(!wanted.has(place)) continue;
     test(`${place.id}: each tier builds from its own folder`,async t=>{
       const ctx=await atlasContext();
       const loader=ctx.HK_LOADER;
@@ -68,18 +74,21 @@ export function checkLandmarks(shard){
       assert.deepEqual(raised,[],raised.join("\n"));
 
       await loader.load(place.id,"close");
-      for(const detail of ["mapExterior",undefined]){
-        const close=measure(ctx,ctx.buildHongKongLandmark(place.id,detail));
-        assert(finite(close),`the ${detail??"viewer"} model is empty or has non-finite bounds`);
-      }
-      for(const line of closeWarnings(place.id,closeCost(ctx,place))) t.diagnostic(line);
+      // Building them is most of the work, so every check below looks at the same two models.
+      const models=["mapExterior",undefined].map(detail=>ctx.buildHongKongLandmark(place.id,detail)),viewer=models[1];
+      for(const [i,name] of ["mapExterior","viewer"].entries()) assert(finite(measure(ctx,models[i])),`the ${name} model is empty or has non-finite bounds`);
+      for(const line of closeWarnings(place.id,closeCost(ctx,place,models))) t.diagnostic(line);
       // Triangles go to forms people see, not to tiny parts (tools/detail.mjs, docs/realism.md).
-      const {problems:waste,warnings}=detailProblems(place.id,analyse(ctx,ctx.buildHongKongLandmark(place.id)),detailBaseline);
+      const {problems:waste,warnings}=detailProblems(place.id,analyse(ctx,viewer),detailBaseline);
       for(const line of warnings) t.diagnostic(line);
       assert.deepEqual(waste,[],waste.join("\n"));
       // No holes in the ground, nothing in the air, ground beside the walls (tools/site.mjs).
-      const misplaced=siteProblems(place.id,siteReport(ctx,ctx.buildHongKongLandmark(place.id)),siteBaseline);
+      const misplaced=siteProblems(place.id,siteReport(ctx,viewer),siteBaseline);
       assert.deepEqual(misplaced,[],misplaced.join("\n"));
+      // A current visual review whose spatial checks hold (tools/quality.mjs), and a method plan whose Blender
+      // parts are really in both close models (tools/hybrid.mjs).
+      try{await checkQuality(place,{THREE:ctx.THREE,models});}catch(error){throw new Error(error.message+" See studio/QUALITY.md.");}
+      try{await checkHybrid(place);}catch(error){throw new Error(error.message+" See studio/HYBRID.md.");}
     });
   }
 }

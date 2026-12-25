@@ -12,12 +12,12 @@ window.HK_PROPS.grove = window.HK_PROPS.grove || (() => {
     terminalia: { height: [7, 13], wide: .6, crown: .74, flat: 1, lobes: 6, leaf: "tier", tone: [1.02, 1.08, .74], bark: [.42, .39, .34] },
     paperbark: { height: [8, 14], wide: .36, crown: .74, flat: 1.5, lobes: 11, leaf: "loose", tone: [.98, 1.04, .86], bark: [.72, .68, .6] },
     // Open crowns: the limbs show, the leaves sit in clumps at their ends and the sky comes through.
-    veteran: { height: [8, 14], wide: 1.15, crown: .86, flat: .8, open: { limbs: 7, forks: 4, rise: .72, clump: .21 }, leaf: "broad", tone: [.62, .72, .56], bark: [.22, .2, .18] },
-    slender: { height: [8, 14], wide: .62, crown: .7, flat: 1, open: { limbs: 5, forks: 4, rise: 1.7, clump: .3 }, leaf: "loose", tone: [.92, 1, .7], bark: [.3, .27, .23] },
+    veteran: { height: [8, 14], wide: 1.15, crown: .86, flat: .8, open: { limbs: 7, forks: 5, rise: .72, clump: .22 }, leaf: "broad", tone: [.62, .72, .56], bark: [.22, .2, .18] },
+    slender: { height: [8, 14], wide: .62, crown: .7, flat: 1, open: { limbs: 5, forks: 5, rise: 1.5, clump: .3 }, leaf: "feather", tone: [.74, .8, .6], bark: [.3, .27, .23] },
   };
   const PALMS = {
     royal: { height: [8, 14], fronds: 17, reach: 3.9, girth: .026, bark: [.52, .5, .45], tone: [.82, .95, .72] },
-    fan: { height: [4, 9], fronds: 34, reach: 1.7, girth: .02, bark: [.3, .26, .21], tone: [.78, .84, .66] },
+    fan: { height: [4, 9], fronds: 34, reach: 1.7, girth: .02, bark: [.3, .26, .21], tone: [.66, .66, .56] },
     date: { height: [5, 10], fronds: 34, reach: 3.1, girth: .036, bark: [.27, .23, .18], tone: [.72, .82, .66] },
   };
   const SHRUBS = { green: [.8, .9, .66], light: [1.1, 1.14, .62], dark: [.5, .62, .5], purple: [1, 1, 1], striped: [1, 1, 1] };

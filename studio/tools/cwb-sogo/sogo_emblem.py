@@ -1,9 +1,11 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/cwb-sogo/sogo_emblem.py -- src/landmarks/cwb-sogo/close/sogo-emblem.js
 SOGO Causeway Bay iconic 3D Circular Hourglass-Ring Brand Emblem
-(refs/33.jpg, 38.jpg, 18.jpg, curated/01.jpg, curated/03.jpg).
-Outer diameter = 2.40 m, centered at (0,0,0) on wall plane z=0 in Three.js,
-projecting +0.26 m along +Z with crisp beveled ring, sculpted interior hourglass motif,
-and standoff mounting pins for warm backlit halo separation.
+(verified from 01.jpg 2026-08, 04.jpg 2026-04, 09.jpg 2022-06, 16.jpg 2020-11).
+Outer diameter = 2.40 m, centered at (0,0,0) on wall plane z=0 in Three.js:
+  - Outer circular blue ring (r = 0.96..1.20)
+  - Crisp thin concentric white ring gap (r = 0.84..0.96, backed by luminous white disc in storefronts.js)
+  - Sharp-vertex opposing blue hourglass wedges inside r = 0.84 meeting at a crisp pinched center point,
+    leaving symmetrical curved white side voids (NOT a thick stubby dumbbell!).
 """
 import sys
 
@@ -23,17 +25,16 @@ bm = bmesh.new()
 
 STANDOFF = 0.08
 DEPTH = 0.18
-BEVEL = 0.025
+BEVEL = 0.020
 SEGS = 48
 R_OUT = 1.20
-R_IN = 0.94
+R_RING_IN = 0.96   # Crisp outer ring thickness = 0.24 m; inner white ring gap = 0.83..0.96!
+R_CORE = 0.83      # Inner hourglass radius leaving crisp concentric white ring all the way around
 
 def to_bl(x, y_three, z_three):
     return (x, -z_three, y_three)
 
 def add_beveled_ring(r_in, r_out, z0, z1, bev, segs):
-    """Build a crisp chamfered ring around Three.js Z axis (Blender -Y)."""
-    # Profile loops: back_in, back_out, front_out_pre, front_out_bev, front_in_bev, front_in_pre
     prof = [
         (r_in, z0),
         (r_out, z0),
@@ -57,16 +58,8 @@ def add_beveled_ring(r_in, r_out, z0, z1, bev, segs):
             ni = (i + 1) % segs
             bm.faces.new((r0[i], r0[ni], r1[ni], r1[i]))
 
-# 1. Outer circular SOGO emblem ring
-add_beveled_ring(R_IN, R_OUT, STANDOFF, STANDOFF + DEPTH, BEVEL, SEGS)
-
-# 2. Inner sculpted SOGO hourglass / double-trapezoid ribbon motif
-# Verified in curated/01.jpg, 38.jpg, 18.jpg:
-# Upper & lower flared solid triangular-trapezoidal lobes touching inner ring around ±32° from vertical,
-# meeting at a pinched narrow waist in the center, with slim curved crescent voids on left & right.
-def add_extruded_poly(pts_2d, z0, z1, bev=0.018):
+def add_extruded_poly(pts_2d, z0, z1, bev=0.014):
     n = len(pts_2d)
-    # Compute centroid for subtle bevel inset on front face
     cx = sum(p[0] for p in pts_2d) / n
     cy = sum(p[1] for p in pts_2d) / n
     back = [bm.verts.new(to_bl(x, y, z0)) for x, y in pts_2d]
@@ -84,43 +77,34 @@ def add_extruded_poly(pts_2d, z0, z1, bev=0.018):
         bm.faces.new((back[i], back[ni], mid[ni], mid[i]))
         bm.faces.new((mid[i], mid[ni], front[ni], front[i]))
 
-# Classic Sogo ribbon/hourglass outline (CCW in Three.js XY)
-R_ARC = R_IN + 0.04  # slightly embeds into inner ring for watertight union
-top_angles = [radians(a) for a in (122, 110, 98, 82, 70, 58)]
-bot_angles = [radians(a) for a in (-58, -70, -82, -98, -110, -122)]
+# 1. Outer circular SOGO emblem ring
+add_beveled_ring(R_RING_IN, R_OUT, STANDOFF, STANDOFF + DEPTH, BEVEL, SEGS)
 
-hourglass = []
-# Top arc from right (+58°) to left (+122°) -> CCW
-for a in reversed(top_angles):
-    hourglass.append((R_ARC * cos(a), R_ARC * sin(a)))
-# Left concave waist curve
-hourglass.extend([
-    (-0.34,  0.34),
-    (-0.20,  0.00),
-    (-0.34, -0.34),
-])
-# Bottom arc from left (-122°) to right (-58°) -> CCW
-for a in reversed(bot_angles):
-    hourglass.append((R_ARC * cos(a), R_ARC * sin(a)))
-# Right concave waist curve
-hourglass.extend([
-    ( 0.34, -0.34),
-    ( 0.20,  0.00),
-    ( 0.34,  0.34),
-])
-add_extruded_poly(hourglass, STANDOFF, STANDOFF + DEPTH, BEVEL)
+# 2. Inner sharp-vertex opposing hourglass wedges (top & bottom lobes, leaving full concentric white ring
+#    at r = 0.83..0.96 and symmetrical curved white side voids — exact match to 01.jpg, 09.jpg, 16.jpg!)
+# Top wedge: circular arc from 42° to 138° (CCW), straight/slightly pinched flanks meeting sharply at (0, +0.025)
+top_arc = [radians(a) for a in (42, 54, 66, 78, 90, 102, 114, 126, 138)]
+top_wedge = [(R_CORE * cos(a), R_CORE * sin(a)) for a in top_arc]
+top_wedge.extend([(-0.075, 0.03), (0.075, 0.03)])
+add_extruded_poly(top_wedge, STANDOFF, STANDOFF + DEPTH, 0.012)
 
-# Subtle recessed inner horizontal crossbar / knot diamond accent in the center (matches 38.jpg)
-add_extruded_poly([(-0.46, 0.06), (-0.46, -0.06), (0.46, -0.06), (0.46, 0.06)],
-                  STANDOFF + 0.02, STANDOFF + DEPTH * 0.72, 0.01)
+# Bottom wedge: circular arc from 222° to 318° (CCW), meeting sharply at (0, -0.025)
+bot_arc = [radians(a) for a in (222, 234, 246, 258, 270, 282, 294, 306, 318)]
+bot_wedge = [(R_CORE * cos(a), R_CORE * sin(a)) for a in bot_arc]
+bot_wedge.extend([(0.075, -0.03), (-0.075, -0.03)])
+add_extruded_poly(bot_wedge, STANDOFF, STANDOFF + DEPTH, 0.012)
+
+# Crisp narrow center pin linking the opposing hourglass tips cleanly
+add_extruded_poly([(-0.075, 0.045), (-0.075, -0.045), (0.075, -0.045), (0.075, 0.045)],
+                  STANDOFF, STANDOFF + DEPTH, 0.008)
 
 # 4 rear standoff mounting pins to wall plane z=0
 for deg in (45, 135, 225, 315):
     a = radians(deg)
-    px, py = 1.07 * cos(a), 1.07 * sin(a)
+    px, py = 1.08 * cos(a), 1.08 * sin(a)
     ret = bmesh.ops.create_cone(
         bm, cap_ends=True, cap_tris=False, segments=8,
-        radius1=0.036, radius2=0.036, depth=STANDOFF + 0.04,
+        radius1=0.034, radius2=0.034, depth=STANDOFF + 0.04,
     )
     for v in ret["verts"]:
         x0, y0, z0 = v.co.x, v.co.y, v.co.z

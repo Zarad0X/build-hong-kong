@@ -1,11 +1,13 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/polyu-jcit/hull_podium.py -- src/landmarks/polyu-jcit/close/hull-podium.js
-Sculpted white diamond-paneled aluminum lower boat-hull & glacier podium wing of PolyU JCIT:
-1. North Lobe cantilevered white boat-hull skirt (y=12.5..19.5m, flaring dynamically outward along
-   Chatham Road North & the soaring East prow — ref_01, ref_04, ref_24).
-2. South Lobe sculpted white paneled podium skirt (y=6.5..12.2m, curving smoothly around SW & SE
-   above the recessed glazed foyer & d-cafe — ref_10, ref_24).
-3. South Podium "Glacier/Manta" aerodynamic ramp & entrance wing shell extending from z=+20 to z=+54.6
-   with crisp cantilevered main entrance canopy soffit (ref_05, ref_15, ref_16, ref_22, ref_23).
+Sculpted white diamond-paneled satin aluminum lower boat-hull & substantial sculptural South wing of PolyU JCIT:
+1. North Lobe cantilevered white boat-hull skirt (y=11.0..18.5m, flaring dynamically outward along
+   Chatham Road North & the 40-deg soaring East prow — 07.jpg, 09.jpg, 16.jpg).
+2. South Lobe sculpted white paneled podium skirt (y=6.0..12.6m, curving seamlessly into the East prow
+   hull and carving a bold shadowed overhang directly above the recessed d-cafe — 06.jpg, 16.jpg).
+3. Substantial sculptural South Wing architectural volume (NOT a thin floating surfboard!) seamlessly fused
+   into the South lobe base with a thick flat-bottomed cantilevered soffit (y_bot=7.65m, thick 1.75m+)
+   covering the open South granite steps & elevated outdoor deck (05.jpg, 06.jpg, 08.jpg, 10.jpg).
+4. Sweeping SE curved white aluminum promenade fascia band (02.jpg, 03.jpg, 04.jpg).
 Exports window.jcitHullPodium(T) in Three.js local metres.
 """
 import sys
@@ -58,25 +60,21 @@ def add_closed_loft(rings_y, cap_top=True, cap_bot=True):
 
 
 # =============================================================================
-# 1. NORTH LOBE CANTILEVERED WHITE ALUMINUM BOAT-HULL SKIRT (y = 11.5 .. 19.6m)
-# Matches ref_01 (warm ivory-white paneled hull along Chatham Rd) & ref_04/ref_24 (East prow flare)!
+# 1. NORTH LOBE CANTILEVERED WHITE DIAMOND-GRID BOAT-HULL SKIRT (y = 10.6 .. 18.4m)
 # =============================================================================
 def build_north_hull():
-    n_u = 60
-    # Lower seam dips lower on North face (y~9.5m, ref_01) and sweeps higher on East prow (y~13.8m, ref_04/24)
+    n_u = 72
     ys_t = [0.0, 0.25, 0.55, 0.82, 1.0]
     rings = []
     for f in ys_t:
         ring = []
         for i in range(n_u):
             u = i / n_u
-            # Bottom edge undulates: higher (~13.5m) at East prow (u near 0/1), lower (~10.4m) along Chatham North wall (ref_01 & ref_04!)
             east_p = max(1.0 - M.smoothstep(0.0, 0.16, u), M.smoothstep(0.84, 1.0, u))
-            y_lo = 10.4 + 3.1 * east_p
-            y_hi = 18.18
+            y_lo = 10.6 + 3.4 * east_p   # Matches 14.0m concrete ship's keel top at East prow!
+            y_hi = 18.35
             y = y_lo + (y_hi - y_lo) * f
-            # Hull flares slightly proud (+0.48m at top lip) with gentle convex belly curvature
-            out = 0.14 + 0.38 * (f ** 0.75) + 0.10 * math.sin(math.pi * f)
+            out = 0.16 + 0.42 * (f ** 0.78) + 0.12 * math.sin(math.pi * f)
             x, z = M.north_lobe_xy(u, y, out)
             ring.append((x, y, z))
         rings.append(ring)
@@ -84,26 +82,27 @@ def build_north_hull():
 
 
 # =============================================================================
-# 2. SOUTH LOBE SCULPTED WHITE PODIUM SKIRT (y = 6.2 .. 12.2m)
-# Wraps the South & SE podium base above the recessed glazed cafe/entrance void (ref_10, ref_24)!
+# 2. SOUTH LOBE SCULPTED WHITE PODIUM SKIRT (y = 5.8 .. 12.6m)
+# Sweeps continuously into East prow boat-hull & carves a deep recessed overhang above d-cafe (06.jpg, 16.jpg)!
 # =============================================================================
 def build_south_podium_skirt():
-    n_u = 52
-    fs = [0.0, 0.35, 0.72, 1.0]
+    n_u = 72
+    fs = [0.0, 0.30, 0.68, 1.0]
     rings = []
     for f in fs:
         ring = []
         for i in range(n_u):
             u = i / n_u
-            # Sweeps higher (~7.8m) over the glazed SE cafe cutout (u ~ 0.72..0.90, ref_10!), lower (~5.2m) at SW
-            cafe_cut = M.smoothstep(0.70, 0.77, u) * (1.0 - M.smoothstep(0.87, 0.94, u))
-            y_lo = 5.6 + 2.4 * cafe_cut
-            y_hi = 12.25
+            # High sculpted lintel arch (y_lo ~ 8.3m) over the recessed glazed d-cafe (06.jpg: u ~ 0.66..0.88)
+            cafe_cut = M.smoothstep(0.64, 0.72, u) * (1.0 - M.smoothstep(0.84, 0.92, u))
+            # Sweeps smoothly up to y=10.8m where it merges into the North East hull (u ~ 0.93..1.0..0.06)
+            east_join = max(1.0 - M.smoothstep(0.0, 0.08, u), M.smoothstep(0.92, 1.0, u))
+            y_lo = 5.8 + 2.55 * cafe_cut + 4.4 * east_join
+            y_hi = 12.65 + 4.2 * east_join
             y = y_lo + (y_hi - y_lo) * f
-            out = 0.15 + 0.50 * (f ** 0.8)
-            # Recess slightly inside North cleft
-            if u < 0.30:
-                out = 0.05
+            out = 0.18 + 0.56 * (f ** 0.78)
+            if 0.08 < u < 0.30:
+                out = 0.06
             x, z = M.south_lobe_xy(u, y, out)
             ring.append((x, y, z))
         rings.append(ring)
@@ -111,30 +110,41 @@ def build_south_podium_skirt():
 
 
 # =============================================================================
-# 3. SOUTH PODIUM "GLACIER/MANTA" AERODYNAMIC ROOF WING & ENTRANCE CANOPY (z = +20 .. +54.6)
-# Sculpted sweeping diamond-paneled white shell descending from South Lobe to main campus entrance
-# (ref_05, ref_10, ref_15, ref_16, ref_22, ref_23)!
+# 3. SUBSTANTIAL SCULPTURAL WHITE DIAMOND-GRID SOUTH WING VOLUME (z = +17 .. +52.8)
+# Thick monolithic architectural volume seamlessly fused into South lobe base, with a thick flat
+# cantilevered canopy soffit (y_bot=7.65m) over the open South granite steps & deck (05.jpg, 06.jpg, 08.jpg)!
 # =============================================================================
 def build_south_glacier_wing():
-    n_s = 22
-    n_c = 11
+    n_s = 28
+    n_c = 13
     grid_t, grid_b = [], []
     for i in range(n_s + 1):
         t = i / n_s
-        xw, zw, xe, ze, yr, yew, yee = M.south_wing_station(t)
-        # Keep underside crisp & open above the podium foyer (y = 4.5m -> clear 3.0m+ headroom at entrance!)
+        xw, zw, xe, ze, yr, yew, yee, ybot_s = M.south_wing_station(t)
         row_t, row_b = [], []
         for j in range(n_c):
             v = j / (n_c - 1)  # 0 = West edge, 1 = East edge
             x = xw + (xe - xw) * v
             z = zw + (ze - zw) * v
-            # Vaulted asymmetric Zaha wing arch peaking slightly west-of-center (ref_15, ref_16!)
-            arch = math.sin(math.pi * (v ** 0.85))
+            # Broad sculptural vaulted crown (substantial volume, NOT a thin blade!)
+            arch = math.sin(math.pi * (v ** 0.88))
             y_eave = yew + (yee - yew) * v
-            yt = y_eave + (yr - y_eave) * (arch ** 0.82)
-            # Taper thickness to crisp knife-edge eaves (0.42m at entrance canopy tip, 1.35m mid-ridge)
-            thick = (0.48 + 0.95 * arch) * (1.0 - 0.45 * M.smoothstep(0.65, 1.0, t))
-            yb = max(7.05 if t > 0.72 else 4.8, yt - thick)
+            yt = y_eave + (yr - y_eave) * (arch ** 0.72)
+            # Thick cantilevered soffit: flat architectural underside (y=7.65m) over the open South steps/deck (t > 0.62)
+            # and vaulted high hollow interior ceiling cavity (yb up to 12.0m) over the escalator atrium (t in 0.08..0.58)
+            # so all 5 telescoping rounded ceiling coffers in 14.jpg shine 100% unobstructed!
+            deck_flat = M.smoothstep(0.58, 0.76, t)
+            atrium_cavity = (
+                M.smoothstep(0.06, 0.18, t) * (1.0 - M.smoothstep(0.48, 0.62, t))
+                * M.smoothstep(0.16, 0.30, v) * (1.0 - M.smoothstep(0.70, 0.84, v))
+            )
+            west_skirt = (1.0 - M.smoothstep(0.05, 0.24, v)) * (1.0 - M.smoothstep(0.55, 0.82, t))
+            yb_arch = ybot_s - 2.6 * west_skirt + 4.4 * atrium_cavity
+            yb = yb_arch * (1.0 - deck_flat) + 7.65 * deck_flat
+            # Guarantee thick chamfered edge fascia (>= 0.82m at front entrance canopy, >= 0.45m over hollow atrium vault)
+            min_th = 0.45 if atrium_cavity > 0.3 else 0.82
+            if yt - yb < min_th:
+                yt = yb + min_th
             row_t.append((x, yt, z))
             row_b.append((x, yb, z))
         grid_t.append(row_t)
@@ -156,15 +166,13 @@ def build_south_glacier_wing():
 
 
 # =============================================================================
-# 4. SE CURVED WHITE PODIUM PROMENADE FASCIA BAND (ref_07, ref_09!)
-# Sweeping curved white aluminum slab edge running along the SE elevated terrace (y=5.4..6.4m)
+# 4. SE CURVED WHITE PODIUM PROMENADE FASCIA BAND (02.jpg, 03.jpg, 04.jpg!)
 # =============================================================================
 def build_se_podium_fascia():
-    # Sweeps cleanly along the grounded SE podium edge and terminates solidly into the North concrete keel at (32.5, -13.2)!
     pts = [
-        (-7.5, 26.2), (-0.5, 21.2), (8.0, 14.5), (15.5, 7.5), (22.5, 0.2), (28.5, -7.2), (32.5, -13.2)
+        (-6.5, 25.8), (1.0, 20.6), (9.5, 13.8), (17.2, 6.6), (24.0, -0.8), (29.8, -8.0), (34.0, -13.8)
     ]
-    n_s = 24
+    n_s = 28
     rings = []
     for i in range(n_s + 1):
         t = i / n_s
@@ -174,14 +182,14 @@ def build_se_podium_fascia():
         tx, tz = x1 - x0, z1 - z0
         ln = math.hypot(tx, tz) or 1.0
         nx, nz = -tz / ln, tx / ln
-        y_top = 6.15 - 0.45 * t
-        y_bot = y_top - 0.90
+        y_top = 6.25 - 0.45 * t
+        y_bot = y_top - 0.92
         prof = [
-            (x - nx * 2.2, y_top, z - nz * 2.2),
-            (x + nx * 0.42, y_top, z + nz * 0.42),
-            (x + nx * 0.56, y_top - 0.32, z + nz * 0.56),
-            (x + nx * 0.28, y_bot, z + nz * 0.28),
-            (x - nx * 2.2, y_bot, z - nz * 2.2),
+            (x - nx * 2.4, y_top, z - nz * 2.4),
+            (x + nx * 0.46, y_top, z + nz * 0.46),
+            (x + nx * 0.62, y_top - 0.34, z + nz * 0.62),
+            (x + nx * 0.32, y_bot, z + nz * 0.32),
+            (x - nx * 2.4, y_bot, z - nz * 2.4),
         ]
         rings.append([bm.verts.new(to_bl(*p)) for p in prof])
     k = 5
@@ -217,5 +225,5 @@ write_mesh(
     obj.data,
     "jcitHullPodium",
     out_path,
-    "Original Blender 5.2.6 sculpted PolyU JCIT cantilevered white boat-hull skirt and South glacier podium wing.",
+    "Original Blender 5.2.6 sculpted PolyU JCIT cantilevered white boat-hull skirt and substantial sculptural South diamond-grid wing.",
 )

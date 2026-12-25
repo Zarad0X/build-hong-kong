@@ -507,31 +507,47 @@ window.buildKaitakCruiseCloseDetails = function(ctx) {
     swOverhangLightList.push({ x, y: Y_L1 - 0.24, z: Z_SW + 0.32, sx: 0.90, sy: 0.10, sz: 0.26 });
   }
 
-  // Horizontal dark mechanical louver bands on NE core towers & cantilevered boxes (14.jpg!)
+  // Horizontal dark mechanical louver bands, cantilevered side grilles, recessed doorways & upper transom louvers on NE east side (14.jpg!)
   const neLouverTex = hk.canvas(256, 128, (c, w, h) => {
-    c.fillStyle = "#181c20";
+    c.fillStyle = "#161d24";
     c.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 6) {
-      c.fillStyle = "#484e54";
+      c.fillStyle = "#4c5a66";
       c.fillRect(0, y, w, 2.2);
     }
-    c.strokeStyle = "#2d3339";
+    c.strokeStyle = "#263038";
     c.lineWidth = 4;
     for (let x = 0; x <= w; x += 64) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
   });
-  const neLouverMat = new T.MeshStandardMaterial({ map: neLouverTex, roughness: 0.54, metalness: 0.30 });
+  const neLouverMat = new T.MeshStandardMaterial({ map: neLouverTex, roughness: 0.48, metalness: 0.34 });
+  const neDoorRecessMat = new T.MeshStandardMaterial({ color: 0x161c22, roughness: 0.85, metalness: 0.15 });
   const neTowerXs = [-204, -146, -88, -30, 28, 86, 144, 202, 260, 318, 347];
   const nePierLouverList = [];
+  const neTowerDoorList = [];
   for (let idx = 0; idx < neTowerXs.length; idx++) {
     const tx = neTowerXs[idx];
-    // Wide crisp louver ribbon across each dark charcoal NE tower face (14.jpg right!)
-    nePierLouverList.push({ x: tx, y: 5.9, z: Z_NE - 0.14, sx: 11.8, sy: 2.5, sz: 0.12 });
-    // Cantilevered upper louver box grilles facing NE (-Z) and SE (+X) (14.jpg center-left!)
-    if (idx < neTowerXs.length - 1 && (neTowerXs[idx + 1] - tx) > 35) {
-      nePierLouverList.push({ x: tx + 10.7, y: 8.35, z: Z_NE - 0.64, sx: 6.2, sy: 3.6, sz: 0.12 });
+    const tw = idx === neTowerXs.length - 1 ? 14.0 : 15.0;
+    // Wide crisp louver ribbon across each cool dark blue-grey NE tower face (14.jpg right!)
+    nePierLouverList.push({ x: tx, y: 5.9, z: Z_NE - 0.14, sx: 11.8, sy: 2.55, sz: 0.12 });
+    // Deep recessed dark ground-floor service doorway on tower face (14.jpg bottom-right!)
+    neTowerDoorList.push({ x: tx + 1.8, y: 1.45, z: Z_NE - 0.14, sx: 2.1, sy: 2.85, sz: 0.14 });
+    // Cantilevered upper louver box grilles on BOTH front (-Z) AND side (+X) faces + gallery upper transom louver band (14.jpg center!)
+    if (idx < neTowerXs.length - 1) {
+      const nextX = neTowerXs[idx + 1];
+      const gap = nextX - tx - tw;
+      if (gap > 20) {
+        nePierLouverList.push({ x: tx + tw * 0.5 + 3.2, y: 8.35, z: Z_NE - 0.64, sx: 6.2, sy: 3.7, sz: 0.12 });
+        nePierLouverList.push({ x: tx + tw * 0.5 + 6.54, y: 8.35, z: Z_NE + 2.2, sx: 0.12, sy: 3.7, sz: 5.2 });
+      }
+      if (gap > 14) {
+        const midX = (tx + nextX) * 0.5;
+        // Continuous dark architectural transom louver strip directly beneath silver shell above recessed opening (14.jpg!)
+        nePierLouverList.push({ x: midX, y: 10.95, z: Z_NE + 0.08, sx: gap + 0.6, sy: 1.08, sz: 0.16 });
+      }
     }
   }
   addInst(podium, new T.BoxGeometry(1, 1, 1), neLouverMat, nePierLouverList, false);
+  addInst(podium, new T.BoxGeometry(1, 1, 1), neDoorRecessMat, neTowerDoorList, false);
 
   // NE Landside Security Wire Fence & Slim Silver Roadside Streetlights (14.jpg foreground, viewer only!)
   if (!atlas) {
@@ -610,35 +626,118 @@ window.buildKaitakCruiseCloseDetails = function(ctx) {
 
   // =========================================================================
   // 6. DUSK / NIGHT ARCHITECTURAL ILLUMINATION (07.jpg & 35.jpg!)
+  //    - Continuous blazing warm golden interior terminal bays along BOTH G/F-1/F & all 39 2/F triangular arcade openings!
+  //    - Vibrant electric blue-violet architectural LED shell wash along both flanks & soaring SE prow arch!
+  //    - Glowing warm-amber streetlamps + soft warm radial ground light pools along SW apron, NE Shing Fung Rd,
+  //      and the iconic illuminated SE Kai Tak Runway Park waterfront promenade loop (07.jpg foreground!)
   // =========================================================================
-  const blueLedMat = new T.MeshBasicMaterial({ color: 0x5282f4, toneMapped: false });
-  const warmGlowMat = new T.MeshBasicMaterial({ color: 0xffd488, toneMapped: false });
+  const blueLedMat = new T.MeshBasicMaterial({ color: 0x5c8cff, toneMapped: false });
+  const warmGlowMat = new T.MeshBasicMaterial({ color: 0xffd27a, toneMapped: false });
+  const warmAmberWindowMat = new T.MeshBasicMaterial({ color: 0xffbc58, toneMapped: false });
   const redBeaconMat = new T.MeshBasicMaterial({ color: 0xff2b22, toneMapped: false });
 
+  // Soft radial warm amber light-pool disc cast beneath streetlamps & floodlights at night (07.jpg!)
+  const glowPoolTex = hk.canvas(128, 128, (c, w, h) => {
+    c.clearRect(0, 0, w, h);
+    const g = c.createRadialGradient(w * 0.5, h * 0.5, 2, w * 0.5, h * 0.5, w * 0.48);
+    g.addColorStop(0.0, "rgba(255,214,126,0.72)");
+    g.addColorStop(0.35, "rgba(255,178,76,0.34)");
+    g.addColorStop(0.75, "rgba(235,140,42,0.10)");
+    g.addColorStop(1.0, "rgba(220,120,30,0)");
+    c.fillStyle = g;
+    c.fillRect(0, 0, w, h);
+  });
+  const glowPoolMat = new T.MeshBasicMaterial({
+    map: glowPoolTex,
+    transparent: true,
+    blending: T.AdditiveBlending,
+    depthWrite: false,
+    toneMapped: false,
+  });
+
+  // Electric blue-violet LED architectural wash focused strictly along the upper roof spine rim (07.jpg!)
   for (const sgn of [-1, 1]) {
-    const strip = new T.Mesh(new T.BoxGeometry(490.0, 0.34, 0.34), blueLedMat);
-    strip.position.set(42.0, Y_L2 + 0.34, sgn > 0 ? Z_SW - 0.5 : Z_NE + 0.5);
-    nightGroup.add(strip);
+    const topStrip = new T.Mesh(new T.BoxGeometry(492.0, 0.52, 0.44), blueLedMat);
+    topStrip.position.set(44.0, Y_ROOF + 2.38, sgn > 0 ? Z_SW - 10.6 : Z_NE + 10.6);
+    const spineEdge = new T.Mesh(new T.BoxGeometry(486.0, 0.30, 0.28), blueLedMat);
+    spineEdge.position.set(42.0, Y_ROOF + 3.45, sgn > 0 ? Z_SW - 12.2 : Z_NE + 12.2);
+    nightGroup.add(topStrip, spineEdge);
   }
 
+  // Varied warm golden interior arcade light strips recessed INSIDE the 39 2/F triangular openings & NE galleries (07.jpg!)
+  // Leaves SE prow & L1 curtain walls to show textured multi-bay curtainEmissiveTex with realistic lit/dim/dark bays (NO uniform orange blocks!)
+  const interiorGlowList = [];
+  const interiorSoftList = [];
+  const warmSoftMat = new T.MeshBasicMaterial({ color: 0xc88838, toneMapped: false });
+  for (let i = 0; i < BAY_COUNT; i++) {
+    const cx = BAY_START + (i + 0.5) * BAY_W;
+    // Skip ~18% of bays & dim ~30% for authentic occupied/unoccupied terminal bay rhythm (07.jpg!)
+    const h = (i * 37 + 11) % 13;
+    if (h >= 2) {
+      const targetList = h < 6 ? interiorSoftList : interiorGlowList;
+      // Recessed warm ceiling light strip shining softly out through the 2/F triangular arcade openings
+      targetList.push({ x: cx, y: Y_L2 + 5.1, z: Z_SW - 5.2, sx: BAY_W * 0.72, sy: 1.55, sz: 0.22 });
+      targetList.push({ x: cx, y: Y_L2 + 5.1, z: Z_NE + 5.2, sx: BAY_W * 0.72, sy: 1.55, sz: 0.22 });
+    }
+    // Warm golden glow deep inside NE recessed drive-through galleries (07.jpg & 14.jpg!)
+    if (i % 2 === 0 && h >= 3) {
+      interiorSoftList.push({ x: cx, y: 3.1, z: Z_NE + 7.4, sx: BAY_W * 0.82, sy: 2.2, sz: 0.22 });
+      interiorSoftList.push({ x: cx, y: 8.8, z: Z_NE + 7.4, sx: BAY_W * 0.82, sy: 1.8, sz: 0.22 });
+    }
+  }
+  addInst(nightGroup, new T.BoxGeometry(1, 1, 1), warmAmberWindowMat, interiorGlowList, false);
+  addInst(nightGroup, new T.BoxGeometry(1, 1, 1), warmSoftMat, interiorSoftList, false);
+
+  // Glowing warm rooftop park bollards, sunken atrium light shafts, SW apron floodlight heads, NE Shing Fung Rd lamps,
+  // and SE Kai Tak Runway Park promenade lamps (07.jpg!)
   const nightStarList = [];
+  const nightPoolList = [];
+  // Rooftop park path lights & sunken atrium warm glow
   for (const [x0, x1] of [[-147, -40], [-2, 105], [143, 250]]) {
     for (let i = 0; i <= 10; i++) {
       const t = i / 10;
       const x = x0 + (x1 - x0) * t;
       const s = Math.sin(t * Math.PI);
-      nightStarList.push({ x, y: Y_ROOF + 0.88, z: Z_MID + 6.5 + 12.0 * s, sx: 0.34, sy: 0.68, sz: 0.34 });
-      nightStarList.push({ x, y: Y_ROOF + 0.88, z: Z_MID - 6.5 - 11.2 * s, sx: 0.34, sy: 0.68, sz: 0.34 });
+      nightStarList.push({ x, y: Y_ROOF + 0.92, z: Z_MID + 6.5 + 12.0 * s, sx: 0.42, sy: 0.72, sz: 0.42 });
+      nightStarList.push({ x, y: Y_ROOF + 0.92, z: Z_MID - 6.5 - 11.2 * s, sx: 0.42, sy: 0.72, sz: 0.42 });
     }
   }
-  for (let x = -245; x <= 335; x += 24.0) {
-    nightStarList.push({ x, y: 5.2, z: Z_SW + 0.4, sx: 1.4, sy: 0.28, sz: 0.28 });
-    nightStarList.push({ x, y: 5.2, z: Z_NE - 0.4, sx: 1.4, sy: 0.28, sz: 0.28 });
+  for (const ax of [-165.0, -21.0, 124.0, 267.5]) {
+    nightStarList.push({ x: ax, y: Y_ROOF + 0.35, z: Z_MID, sx: 13.0, sy: 0.35, sz: 11.0 });
+  }
+  // SW ground overhang lights & twin-head apron floodlight luminaires + warm apron glow pools (every 26m/52m!)
+  for (let x = -440; x <= 340; x += 26.0) {
+    nightStarList.push({ x, y: 5.3, z: Z_SW + 0.45, sx: 1.8, sy: 0.34, sz: 0.34 });
+    nightPoolList.push({ x, y: 0.08, z: Z_SW + 4.8, sx: 14.0, sy: 1.0, sz: 12.0 });
+  }
+  for (let x = -440; x <= 340; x += 52.0) {
+    nightStarList.push({ x: x - 0.62, y: 11.10, z: 34.82, sx: 0.78, sy: 0.42, sz: 0.78 });
+    nightStarList.push({ x: x + 0.62, y: 11.10, z: 34.82, sx: 0.78, sy: 0.42, sz: 0.78 });
+    nightPoolList.push({ x, y: 0.08, z: 46.5, sx: 26.0, sy: 1.0, sz: 22.0 });
+  }
+  // NE Shing Fung Road streetlamp luminaires & warm road glow pools (viewer & map!)
+  for (let x = -232; x <= 344; x += 32.0) {
+    nightStarList.push({ x, y: 8.58, z: Z_NE - 5.95, sx: 0.68, sy: 0.36, sz: 0.68 });
+    nightPoolList.push({ x, y: 0.08, z: Z_NE - 8.5, sx: 18.0, sy: 1.0, sz: 14.0 });
+  }
+  // SE Kai Tak Runway Park illuminated promenade lamp loop (viewer only — iconic glowing golden loop in 07.jpg foreground!)
+  if (!atlas) {
+    const seParkLampPts = [];
+    for (let z = -88; z <= 52; z += 14.0) seParkLampPts.push([372.0, z]);
+    for (let x = 324; x <= 372; x += 14.0) seParkLampPts.push([x, -88.0]);
+    for (let x = 324; x <= 372; x += 16.0) seParkLampPts.push([x, -52.0]);
+    for (const [lx, lz] of seParkLampPts) {
+      nightStarList.push({ x: lx, y: 4.2, z: lz, sx: 0.56, sy: 0.56, sz: 0.56 });
+      nightPoolList.push({ x: lx, y: 0.08, z: lz, sx: 14.0, sy: 1.0, sz: 14.0 });
+    }
   }
   addInst(nightGroup, new T.BoxGeometry(1, 1, 1), warmGlowMat, nightStarList, false);
+  const poolGeo = new T.PlaneGeometry(1, 1);
+  poolGeo.rotateX(-Math.PI / 2);
+  addInst(nightGroup, poolGeo, glowPoolMat, nightPoolList, false);
 
   // Authentic small crisp red aviation warning beacon atop the VTS radome spire (08.jpg & 07.jpg — NOT oversized globe!)
-  const beacon = new T.Mesh(new T.SphereGeometry(0.22, 10, 8), redBeaconMat);
+  const beacon = new T.Mesh(new T.SphereGeometry(0.28, 10, 8), redBeaconMat);
   beacon.position.set(327.0, Y_ROOF + 25.48, 18.5);
   nightGroup.add(beacon);
 };

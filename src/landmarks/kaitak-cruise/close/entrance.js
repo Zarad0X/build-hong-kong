@@ -634,35 +634,100 @@ window.buildKaitakCruiseEntrance = function(ctx, helpers) {
   addInst(roof, new T.BoxGeometry(1, 1, 1), stoneCurbMat, nwPlanterCurbList, false);
 
   // =========================================================================
-  // 4. SHING FUNG ROAD FORECOURT, CLEAN MARKINGS, CURVED GOOSENECK STREETLAMPS
-  //    & ENLARGED LUSH ROUNDABOUT ISLAND (03.jpg & 05.jpg!)
+  // 4. SHING FUNG ROAD FORECOURT: CRISP METRIC PAVING, CONCRETE JOINTS, PATCHES,
+  //    DRAINAGE TRENCHES, LANE MARKINGS & SEAMLESS OUTER MAP FEATHERING (03.jpg & 05.jpg!)
   // =========================================================================
   const r = window.HK_PROPS.roadside({ hk, group: roundabout, seed: "kaitak-cruise-shing-fung" });
-  const roadAsphaltMat = r.asphalt({ along: "x", tone: 1.04, lane: 3.6 });
   const brickWalkMat = r.bricks({ from: [0.165, 0.162, 0.155], to: [0.130, 0.128, 0.122], size: [0.22, 0.11] });
 
-  // Clean wide forecourt road apron connecting Shing Fung Rd NE smoothly around enlarged roundabout & into open loading bay!
+  // Custom fine-grained dark Hong Kong asphalt shader (05.jpg & 03.jpg — ZERO large square patch/grid blocks!):
+  // Smooth fine mineral aggregate grain, natural subtle weathering mottling, fine tar cracks,
+  // crisp cast-iron linear drainage trench grates across portal threshold & curb, and smooth outer edge fade!
+  const roadAsphaltMat = new T.MeshStandardMaterial({
+    color: 0x484c50,
+    roughness: 0.93,
+    metalness: 0.04,
+    transparent: true,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: 2,
+    polygonOffsetUnits: 2,
+  });
+  hk.shader(roadAsphaltMat, "ktct-forecourt-road-v4", `
+    vec2 p = hkPos.xz;
+    float fw = max(length(fwidth(p)), 0.0002);
+    float nearK = 1.0 - smoothstep(0.008, 0.075, fw);
+    float midK = 1.0 - smoothstep(0.025, 0.24, fw);
+    // Multi-octave fine mineral aggregate asphalt texture (NO large rectangular blocks or grid joints!)
+    float nBroad = ktVal(p * 0.18);
+    float nMed = ktVal(p * 0.85 + vec2(4.2, 7.1));
+    float nFine = ktVal(p * 4.5 + vec2(2.3, 8.7));
+    float nMicro = ktVal(p * 18.0 + vec2(5.1, 1.9));
+    float grit = ktHash(floor(p * 85.0));
+
+    // Linear PBR fine-grained dark HK weathered asphalt (#44484c), gently brightening into concrete apron strictly inside x > -256
+    float isPortal = smoothstep((-258.5), (-255.0), p.x);
+    vec3 asphaltCol = vec3(0.055, 0.059, 0.064) * (0.88 + 0.20 * nBroad + 0.10 * (nMed - 0.5) + 0.12 * (nFine - 0.5) * midK);
+    vec3 portalCol = vec3(0.115, 0.113, 0.106) * (0.90 + 0.16 * nBroad);
+    vec3 baseCol = mix(asphaltCol, portalCol, isPortal);
+
+    // Subtle organic weathered tar-sealant cracks & fine mineral aggregate speckle (zero boxy blocks!)
+    float crack = abs(ktVal(p * vec2(0.72, 1.08) + ktVal(p * 2.4) * 0.34) - 0.5);
+    baseCol *= 1.0 - 0.18 * (1.0 - smoothstep(0.0, 0.007 + fw * 0.32, crack)) * nearK * step(0.58, ktVal(p * 0.32 + vec2(9.1, 3.4)));
+    baseCol *= 1.0 + nearK * ((nMicro - 0.5) * 0.16 + (grit - 0.5) * 0.24);
+
+    // Crisp recessed linear cast-iron drainage trench grates across portal threshold (x=-255.8) & NE curb (z=-37.0)!
+    float dThresh = abs(p.x - (-255.8));
+    float inDrainX = (1.0 - smoothstep(0.18, 0.22 + fw, dThresh)) * step((-34.0), p.y) * step(p.y, 20.0);
+    float dCurb = abs(p.y - (-37.0));
+    float inDrainZ = (1.0 - smoothstep(0.16, 0.20 + fw, dCurb)) * step((-328.0), p.x) * step(p.x, (-254.0));
+    float grateBarsX = step(0.42, fract(p.y * 8.0));
+    float grateBarsZ = step(0.42, fract(p.x * 8.0));
+    baseCol = mix(baseCol, mix(vec3(0.022, 0.025, 0.029), vec3(0.15, 0.16, 0.18), grateBarsX), inDrainX);
+    baseCol = mix(baseCol, mix(vec3(0.022, 0.025, 0.029), vec3(0.15, 0.16, 0.18), grateBarsZ), inDrainZ);
+
+    float lum = dot(outgoingLight, vec3(0.333)) / max(dot(diffuseColor.rgb, vec3(0.333)), 0.01);
+    outgoingLight = baseCol * lum;
+
+    // Seamless outer edge feathering into basemap (ZERO hard-cut slab edges on map-close / map / viewer!)
+    float fWest = smoothstep((-341.0), (-320.0), p.x);
+    float fNorth = smoothstep((-45.0), (-36.5), p.y);
+    float fSouth = 1.0 - smoothstep(10.0, 21.5, p.y);
+    float distCenter = length((p - vec2(-296.0, -14.0)) / vec2(45.0, 35.0));
+    float fRad = 1.0 - smoothstep(0.84, 1.02, distCenter);
+    diffuseColor.a *= fWest * fNorth * fSouth * max(fRad, smoothstep((-276.0), (-260.0), p.x));
+  `, {}, `
+    float ktHash(vec2 p){vec3 a=fract(p.xyx*vec3(0.1031,0.103,0.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+    float ktVal(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
+      return mix(mix(ktHash(i),ktHash(i+vec2(1.0,0.0)),f.x),mix(ktHash(i+vec2(0.0,1.0)),ktHash(i+vec2(1.0,1.0)),f.x),f.y);}
+  `);
+
+  // Flush flat feathered forecourt road sheet with +Y upward normal (renderOrder=-2 so crisp road markings stay cleanly on top!)
+  // Shape coords (x, -z) rotated -PI/2 around X map directly to world (x, 0, +z) with normal (0, +1, 0)!
   const fcShape = new T.Shape();
-  fcShape.moveTo(-252.5, -45.0);
-  fcShape.lineTo(-324.0, -45.0);
-  fcShape.quadraticCurveTo(-342.0, -45.0, -342.0, -20.0);
-  fcShape.quadraticCurveTo(-342.0, 22.0, -312.0, 22.0);
-  fcShape.lineTo(-252.5, 22.0);
+  fcShape.moveTo(-252.5, 45.0);
+  fcShape.lineTo(-324.0, 45.0);
+  fcShape.quadraticCurveTo(-342.0, 45.0, -342.0, 20.0);
+  fcShape.quadraticCurveTo(-342.0, -22.0, -312.0, -22.0);
+  fcShape.lineTo(-252.5, -22.0);
   fcShape.closePath();
-  const fcGeo = new T.ExtrudeGeometry(fcShape, { depth: 0.12, bevelEnabled: false });
-  fcGeo.rotateX(Math.PI / 2);
+  const fcGeo = new T.ShapeGeometry(fcShape, 18);
+  fcGeo.rotateX(-Math.PI / 2);
   const forecourt = new T.Mesh(fcGeo, roadAsphaltMat);
-  forecourt.position.set(0, 0.01, 0);
+  forecourt.position.set(0, 0.012, 0);
+  forecourt.renderOrder = -2;
+  forecourt.receiveShadow = true;
   roundabout.add(forecourt);
 
   // Brick/paver pedestrian sidewalk running cleanly beneath NW sign wall & western NW wing edge (31.jpg bottom-right!)
-  const entranceWalk = new T.Mesh(new T.BoxGeometry(36.0, 0.16, 4.4), brickWalkMat);
-  entranceWalk.position.set(-298.0, 0.08, 1.2);
-  const entranceWalkCurb = new T.Mesh(new T.BoxGeometry(36.0, 0.18, 0.24), stoneCurbMat);
-  entranceWalkCurb.position.set(-298.0, 0.09, -1.05);
+  // Western sidewalk feathers gently toward roundabout edge so no abrupt block juts out
+  const entranceWalk = new T.Mesh(new T.BoxGeometry(34.0, 0.14, 4.4), brickWalkMat);
+  entranceWalk.position.set(-296.0, 0.07, 1.2);
+  const entranceWalkCurb = new T.Mesh(new T.BoxGeometry(34.0, 0.16, 0.24), stoneCurbMat);
+  entranceWalkCurb.position.set(-296.0, 0.08, -1.05);
   // Narrow clean pedestrian sidewalk directly under the "啟德郵輪碼頭" sign wall (z=-10.8..+2.8, x=-255.6..-252.6)
-  const signWalk = new T.Mesh(new T.BoxGeometry(3.2, 0.16, 14.2), brickWalkMat);
-  signWalk.position.set(-254.2, 0.08, -3.6);
+  const signWalk = new T.Mesh(new T.BoxGeometry(3.2, 0.14, 14.2), brickWalkMat);
+  signWalk.position.set(-254.2, 0.07, -3.6);
   roundabout.add(entranceWalk, entranceWalkCurb, signWalk);
 
   // Central curbed & planted traffic island right outside portal entrance (x=-257.2, z=-17.6 — clear of z=-22.0 Probe #1!)
@@ -712,34 +777,43 @@ window.buildKaitakCruiseEntrance = function(ctx, helpers) {
   islandGrass.position.set(-294.0, 0.46, -22.5);
   roundabout.add(islandCurb, islandSoil, islandGrass);
 
-  // Clean crisp metric road markings (ZERO stretched/overlapping clutter!)
+  // Clean crisp metric road markings: lane dividers, stop/give-way lines, zebra stripes & double yellow curbs!
   const roadWhiteMat = new T.MeshStandardMaterial({ color: 0xe6e4dc, roughness: 0.85 });
   const roadYellowMat = new T.MeshStandardMaterial({ color: 0xdca828, roughness: 0.82 });
   const dashList = [];
-  // Clean single dashed approach centerline & lane dividers
-  for (let x = -275; x <= -255; x += 4.2) {
-    dashList.push({ x, y: 0.025, z: -22.2, sx: 2.0, sy: 0.015, sz: 0.14 });
-    dashList.push({ x, y: 0.025, z: -28.6, sx: 2.0, sy: 0.015, sz: 0.14 });
+  // Clean single dashed approach centerline & lane dividers into drop-off lanes + loading bay
+  for (let x = -278; x <= -255; x += 4.2) {
+    dashList.push({ x, y: 0.026, z: -22.2, sx: 2.0, sy: 0.014, sz: 0.15 });
+    dashList.push({ x, y: 0.026, z: -28.6, sx: 2.0, sy: 0.014, sz: 0.15 });
+    dashList.push({ x, y: 0.026, z: 9.8, sx: 2.0, sy: 0.014, sz: 0.15 });
   }
+  // Crisp white stop / give-way lines flanking the pedestrian zebra crossing
+  dashList.push({ x: -264.6, y: 0.026, z: -24.8, sx: 0.32, sy: 0.014, sz: 12.6 });
+  dashList.push({ x: -259.0, y: 0.026, z: -9.5, sx: 0.32, sy: 0.014, sz: 11.4 });
   // Crisp clean zebra crossing stripes at entrance threshold (03.jpg foreground!)
   for (let z = -31.5; z <= -3.0; z += 1.4) {
     if (z > -19.2 && z < -15.8) continue;
-    dashList.push({ x: -261.8, y: 0.025, z, sx: 3.0, sy: 0.015, sz: 0.54 });
+    dashList.push({ x: -261.8, y: 0.026, z, sx: 3.0, sy: 0.014, sz: 0.54 });
   }
   // Crisp circular roundabout yield ring (radius 18.2m around r=14.6m island)
   for (let i = 0; i < 32; i++) {
     const a = (i / 32) * Math.PI * 2;
     dashList.push({
-      x: -294.0 + Math.cos(a) * 18.2, y: 0.025, z: -22.5 + Math.sin(a) * 18.2,
-      ry: -a, sx: 0.14, sy: 0.015, sz: 1.85,
+      x: -294.0 + Math.cos(a) * 18.2, y: 0.026, z: -22.5 + Math.sin(a) * 18.2,
+      ry: -a, sx: 0.15, sy: 0.014, sz: 1.85,
     });
   }
   addInst(roundabout, new T.BoxGeometry(1, 1, 1), roadWhiteMat, dashList, false);
-  // Crisp double yellow curb edge along sidewalk
-  for (const dz of [-1.4, -1.7]) {
-    const yl = new T.Mesh(new T.BoxGeometry(36.0, 0.015, 0.12), roadYellowMat);
-    yl.position.set(-298.0, 0.025, dz);
+  // Crisp double yellow no-stopping curb lines along sidewalk & NE portal flank
+  for (const dz of [-1.4, -1.72]) {
+    const yl = new T.Mesh(new T.BoxGeometry(34.0, 0.014, 0.12), roadYellowMat);
+    yl.position.set(-296.0, 0.026, dz);
     roundabout.add(yl);
+  }
+  for (const dz of [-35.6, -35.92]) {
+    const ylN = new T.Mesh(new T.BoxGeometry(66.0, 0.014, 0.12), roadYellowMat);
+    ylN.position.set(-286.0, 0.026, dz);
+    roundabout.add(ylN);
   }
 
   // Roadside furniture via HK_PROPS.roadside (railing, hydrant, bin, grates, tactile)
@@ -763,6 +837,7 @@ window.buildKaitakCruiseEntrance = function(ctx, helpers) {
   const lampHeadGeo = new T.BoxGeometry(0.32, 0.14, 0.68);
   const lampLensGeo = new T.BoxGeometry(0.24, 0.08, 0.52);
 
+  const nightStreetBulbMat = new T.MeshBasicMaterial({ color: 0xffe094, toneMapped: false });
   const lampSpecs = [
     [-265.0, -35.5, 0.25],
     [-265.0, -1.5, Math.PI - 0.15],
@@ -785,6 +860,12 @@ window.buildKaitakCruiseEntrance = function(ctx, helpers) {
     lens.rotation.x = 0.12;
     grp.add(pole, headMesh, lens);
     roundabout.add(grp);
+    // Warm glowing night lamp halo at the luminaire head (05.jpg & 07.jpg!)
+    const bx = lx + Math.sin(head) * 2.28;
+    const bz = lz + Math.cos(head) * 2.28;
+    const nBulb = new T.Mesh(new T.SphereGeometry(0.42, 8, 6), nightStreetBulbMat);
+    nBulb.position.set(bx, baseY + 9.62, bz);
+    nightGroup.add(nBulb);
   }
 
   // =========================================================================

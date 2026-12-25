@@ -13,8 +13,8 @@
 
 | 資料 | 連結 | 它能確立甚麼 | 可靠程度、年代 |
 |---|---|---|---|
-| 元創方歷史與建築場地資料 | https://www.pmq.org.hk/heritage/heritage-and-history/ | 1889 年中央書院遺蹟、1951 年宿舍結構、前少年警訊會所、The Qube（約 600 m²，淨高逾 5.5 m）與 4/F Plateau 空間規劃 | 官方網站，2014–2026 |
-| 古蹟辦三級歷史建築與保育資料 | https://www.heritage.gov.hk/tc/conserving-central/former-police-married-quarters-on-hollywood-road/index.html | 三級歷史建築評級、四級平台高程（38.5–46.3 mPD）、建築署主導保育活化與原始深藍綠油漆考據 | 香港特別行政區政府官方文件，2010–2014 |
+| 元創方歷史與建築場地資料 | https://www.pmq.org.hk/heritage/history-of-pmq/ | 1889 年中央書院遺蹟、1951 年宿舍結構、前少年警訊會所、The Qube（約 600 m²，淨高逾 5.5 m）與 4/F Plateau 空間規劃 | 官方網站，2014–2026 |
+| 元創方（前荷李活道已婚警察宿舍）三級歷史建築與保育資料 | https://zh.wikipedia.org/wiki/%E5%85%83%E5%89%B5%E6%96%B9 | 三級歷史建築評級、四級平台高程（38.5–46.3 mPD）、建築署主導保育活化與原始深藍綠油漆考據 | 維基百科及古蹟辦資料彙整，2010–2026 |
 | 元創方荷李活道及鴨巴甸街全景（2015） | https://commons.wikimedia.org/wiki/File:PMQ_Overview_201510.jpg | 荷李活道毛石擋土牆、白牆深綠邊框與「鴨巴甸街」路牌、爬藤紅陶入口門廊、少年警訊會所外貌、Hollywood 座 5 層白色陽台與 6/F 深灰玻璃加建層 | 維基共享資源實景照片，2015 年 10 月 |
 | 中庭長廊、Qube 玻璃館與天幕（2022） | https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%A3%AB%E4%B8%B9%E9%A0%93%E8%A1%97_Staunton_Street_PMQ_void_May_2022_Px3_01.jpg | Hollywood 座中庭面 7 層佈局、深綠多格折窗與三橫桿開敞長廊、Qube 白色大樑與點支玻璃幕牆、地下展示廊入口玻璃亭及地坪透視天窗 | 維基共享資源實景照片，2022 年 5 月 |
 | 士丹頓街外立面與中央書院花崗岩石柱（2024） | https://commons.wikimedia.org/wiki/File:PMQ_01-08-2024.jpg | Staunton 座士丹頓街立面 7 組雙開間（14 獨立陽台）與雙條深綠百葉氣窗、6 層陽台加地面變電附翼、東南端翼 4 組大窗格比例 | 維基共享資源實景照片，2024 年 8 月 |
@@ -29,6 +29,13 @@
 | 前中區少年警訊會所外貌（2015） | https://commons.wikimedia.org/wiki/File:Outlook_of_the_building_of_the_former_clubhouse.jpg | 兩層白色會所立面、多片深藍綠水平百葉窗、1/F 懸挑露台與深綠簷口收邊及無框玻璃欄河 | 維基共享資源實景照片，2015 年 |
 | 中庭開放式長廊與夜間照明（2017 / 2026） | https://commons.wikimedia.org/wiki/File:PMQ_Night_view_201703.jpg | 中庭多層開放式長廊夜間暖白光效、Qube 展覽室內透光層次與走廊外推多格深綠廚窗韻律 | 維基共享資源實景照片，2017 年 3 月 |
 | 高空鳥瞰原宿舍屋頂與雙座結構（2009） | https://commons.wikimedia.org/wiki/File:%E5%BE%9E%E9%AB%98%E7%A9%BA%E6%8B%8D%E6%94%9D%E7%9A%84%E5%89%8D%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93%E8%AD%A6%E5%AF%9F%E5%AE%BF%E8%88%8D.JPG | 雙座屋頂 7 開間伸縮縫分格、平頂灰混凝土質感、東西兩端樓梯間機房與南北兩端均有直列圓形舷窗 | 維基共享資源高空實景，2009 年 |
+| 鴨巴甸街紅陶門廊與路牌（2025） | https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93%E5%B7%B2%E5%A9%9A%E8%AD%A6%E5%AF%9F%E5%AE%BF%E8%88%8D_Hollywood_Road_Police_R_%26_F_Married_Quarters_February_2025_R12S_01.jpg | 核實鴨巴甸街轉角紅陶色懸挑混凝土門廊（2025 年仍存）、白底天花、門廊階梯、左側「PMQ 元創方 35 Aberdeen Street」導視牌、滿覆右柱及簷口的爬山虎藤蔓、「ABERDEEN STREET / 鴨巴甸街」路牌、禁止右轉標誌及路面「STOP」標線 | 維基共享資源實景照片，2025 年 2 月 |
+| 中庭開放式長廊與陽台近照（2026） | https://commons.wikimedia.org/wiki/File:Balconies_of_PMQ_January_2026.jpg | 雙座開敞長廊內退工作室櫥窗、深綠實心門、服飾陳列架、天花懸掛冷氣機與管線、外推多格廚窗及三橫桿深綠欄杆 | 維基共享資源實景照片，2026 年 1 月 |
+| 中庭 Qube 底下與夜景（2024） | https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%98%87%E8%B1%AA%E5%8D%80_Soho_%E5%A3%AB%E4%B8%B9%E9%A0%93%E8%A1%97_Staunton_Street_PMQ_night_March_2024_R12S_03.jpg | Qube 底下清水混凝土柱、鍍鋅線槽與軌道射燈、五葉工業吊扇、透視地基天窗與不鏽鋼圍柱及 Staunton 座地面「BKK」餐廳 | 維基共享資源實景照片，2024 年 3 月 |
+| 開放式走廊天花管道與冷氣機（2022） | https://commons.wikimedia.org/wiki/File:PMQ_20-05-2022(4).jpg | 走廊天花鍍鋅線槽、紅色消防喉、懸掛式分體冷氣機、白光燈管及通透無阻的走廊動線 | 維基共享資源實景照片，2022 年 5 月 |
+| 城皇街石牆榕樹（2015） | https://commons.wikimedia.org/wiki/File:Tree_growing_on_a_wall,_Shing_Wong_Street,_Hong_Kong_-_20151206-01.jpg | 城皇街 1889 年花崗岩毛石擋土牆攀附的氣根與盤錯石牆樹根網及貼牆鍍鋅排水立管 | 維基共享資源實景照片，2015 年 12 月 |
+| 4/F 空中花園 PLATEAU 俯視（2018） | https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%85%83%E5%89%B5%E6%96%B9_PMQ_Terrace_Garden_Nov_2018_IX2_06.jpg | 4/F 條木甲板與馬賽克入口平台、白石卵排水邊、銀灰百葉機電房、竹叢觀音竹蕨類植栽、太陽傘與戶外木吧桌椅 | 維基共享資源實景照片，2018 年 11 月 |
+| The Qube 展覽館內部（2017） | https://commons.wikimedia.org/wiki/File:PMQ_QUBE_Interior_201703.jpg | Qube 雙層無柱展廳黑底吸音天花、四組貫通矩形 LED 燈框、燈光桁架射燈、樺木 A 字展桌與白色展板 | 維基共享資源實景照片，2017 年 3 月 |
 | 元創方建築群地圖輪廓 | https://www.openstreetmap.org/way/242554453 | 園區邊界（way/242554453）及內部精確平面：Hollywood（way/295407296）、Staunton（way/295407306）、Qube（way/295407303）、JPC 會所（way/295407285）、升降機塔（way/295407333）、擋土牆（way/295407486）與石階（way/295407412） | OpenStreetMap 測繪幾何（ODbL） |
 
 還缺甚麼：城皇街西北側緊鄰石牆與民居，缺乏無遮擋高角度正面照；各建築確切竣工施工圖標高並未公開，地坪與樓層高度由古蹟辦平台 mPD 數據及三組實景疊圖校準。
@@ -38,13 +45,13 @@
 | 事實 | 出處 | 模型是否符合 |
 |---|---|---|
 | 位置、朝向、平面 | 元創方建築群地圖輪廓（OSM way/242554453、295407296、295407306、295407303、295407285）與 4/F Plateau 官方總平面導視牌 | 符合：原點 [114.1518636, 22.2834103]，heading -46.85° 使雙座完全對齊 Z 軸，+Z 朝 133° SE 鴨巴甸街正門，雙座各長 73.2 m × 寬 15.6 m、中庭淨寬 18.62 m，與 OpenFreeMap 底圖吻合 |
-| 總高、層數、層高 | 古蹟辦四級平台 mPD（38.5–46.3 mPD）、元創方荷李活道及鴨巴甸街全景（2015）、士丹頓街外立面（2024）、中庭長廊（2022） | 近似：以荷李活道 38.5 mPD 為 Y=0 基準，四級平台依序設於 Y=1.6 / 3.2 / 5.6 / 7.8 m；雙座皆為中庭起計 7 層（G/F 3.8 m + 六層標準層各 3.2 m，Hollywood 6/F 為 3.5 m 深灰玻璃加建層），頂高 31.3 m，無公開施工圖故樓層高度依三組疊圖校準 |
-| 每個立面的開間、開口、退台 | 士丹頓街外立面（2024）、中庭長廊（2022）、鴨巴甸街斜坡與雙座端牆（2017）、高空鳥瞰（2009） | 符合：主樓長 58.2 m 分 7 組雙開間（模數 8.31 m），外立面每層設 14 個凹入獨立露台與雙條深綠百葉氣窗，中庭面為成對外推深綠多格廚窗交替開敞三橫桿長廊；雙端翼退縮並設內角圓形舷窗樓梯塔與三組雙聯窄窗配挑檐遮陽板 |
+| 總高、層數、層高 | 古蹟辦四級平台 mPD（39.5–45.35 mPD）、元創方荷李活道及鴨巴甸街全景（2015）、士丹頓街外立面（2024）、中庭長廊（2022） | 近似：以荷李活道 39.5 mPD 為 Y=0 基準，四級平台依序設於 Y=1.40 / 2.90 / 4.70 / 5.85 m（吻合 22 級中央書院石階 3.30 m 與 8 級士丹頓街石階 1.15 m 實測高差）；雙座皆為中庭起計 7 層（G/F 3.8 m + 六層標準層各 3.2 m，Hollywood 6/F 為 3.5 m 深灰玻璃加建層），無公開施工圖故樓層高度依多組實景疊圖校準 |
+| 每個立面的開間、開口、退台 | 士丹頓街外立面（2024）、中庭長廊（2022）、鴨巴甸街斜坡與雙座端牆（2017）、高空鳥瞰（2009） | 符合：主樓長 58.2 m 分 7 組雙開間（模數 8.31 m），外立面每層設 14 個潔白深凹獨立露台與內凹暗色雙百葉氣窗，中庭面為成對外推深綠多格廚窗交替開敞三橫桿長廊；雙端翼退縮並設內角圓形舷窗樓梯塔，A 座東南端與兩座西北端設三組雙聯窄窗配挑檐遮陽板，B 座鴨巴甸街端牆依 2017/2015 實景還原單列小方窗與大面潔白牆身；士丹頓街東南角變電附翼齊平第 4 排寬窗底 |
 | 屋頂形式 | 高空鳥瞰（2009）、跨中庭拱形玻璃天幕（2015）、The Qube 與 4/F Plateau 花園（2015）、荷李活道全景（2015） | 符合：雙座及 JPC 會所均採灰色混凝土平屋頂配白牆薄深綠壓頂女兒牆與 7 格伸縮縫；中庭東半跨拱形三弦鋼管玻璃天幕，西半 Qube 頂為 4/F Plateau 條木竹林花園，Hollywood 座 6/F 覆深灰現代玻璃方盒 |
-| 材質與顏色 | 古蹟辦保育資料、中庭長廊（2022）、毛石擋土牆（2014）、前中區少年警訊會所（2015）、鴨巴甸街全景（2015） | 符合：建築本體為米白粉刷混凝土配標誌性深藍綠（#1f5954）窗框、簷條、百葉與扶手；1889 年擋土牆為深淺暖灰花崗岩毛石；Qube 採清水混凝土巨柱、白色轉換大樑與半透反射點支玻璃；下入口門廊採紅陶粉石色配爬藤 |
-| 入口位置與動線 | 鴨巴甸街正門（2022）、士丹頓街舊校門（2014）、荷李活道全景（2015）、中央書院花崗岩石級（2014） | 符合：鴨巴甸街 35 號敞開雙葉折門直通中庭並貫穿 Qube 下方 5.8 m 淨高空間；士丹頓街花崗岩石柱大門下接階梯通往中庭；荷李活道經紅陶門廊及 22 級花崗岩長石階與獨立玻璃升降機塔天橋串聯上下平台 |
-| 招牌與文字 | 鴨巴甸街正門（2022）、荷李活道全景（2015）、士丹頓街舊校門（2014）、中庭長廊（2022）、毛石牆編號方格（2014） | 符合：還原常設「鴨巴甸街35號 / 35, Aberdeen Street」黑底銘牌、鏤空立體「PMQ」大門字樣、紅陶門廊「PMQ 元創方」導視牌、A/B 座標牌、「地下展示廊」招牌、前少年警訊會所外牆字樣、毛石牆白色 1–12 號方格及四條香港路牌，未虛構商舖名稱 |
-| 周邊：街道、樹、街燈、車站、鄰樓 | 元創方建築群地圖輪廓、鴨巴甸街斜坡（2017）、荷李活道全景（2015）、4/F Plateau 導視牌、城皇街實景 | 符合：建構連續斜坡鴨巴甸街、高台士丹頓街、彎弧荷李活道、28 級城皇街石階及紅黑扶手，還原中庭花崗岩樹池百年老榕、荷李活道與城皇街石牆榕樹及 6 支香港路燈；全數納入 `pmq_ground` 非點選群組 |
+| 材質與顏色 | 元創方（前荷李活道已婚警察宿舍）三級歷史建築與保育資料、士丹頓街外立面與中央書院花崗岩石柱（2024）、中庭開放式長廊與陽台近照（2026）、鴨巴甸街紅陶門廊與路牌（2025）、毛石擋土牆編號方格 1–12（2014） | 符合：外牆以程序著色呈現暖灰白粗批盪顆粒、樓板分縫與檐口／窗台雨水漬（告別刺眼純白），配標誌性深藍綠（#21554f）金屬框與簷條；1889 年擋土牆以世界座標 Voronoi 多邊形花崗岩毛石砌築；Qube 與天幕採物理菲涅耳清透結構玻璃；鴨巴甸街轉角門廊核實為風化紅陶粉混凝土配白底天花與滿牆爬山虎 |
+| 入口位置與動線 | 鴨巴甸街正門、門牌與百年榕樹（2022）、士丹頓街舊校門（2014）、鴨巴甸街紅陶門廊與路牌（2025）、中央書院花崗岩擋土牆與石級（2014） | 符合：鴨巴甸街 35 號敞開雙葉折門直通中庭並貫穿 Qube 下方 5.8 m 淨高空間；士丹頓街花崗岩石柱大門下接階梯通往中庭；荷李活道轉角紅陶門廊與 22 級中央書院花崗岩長石階、玻璃欄杆斜梯及獨立升降機塔天橋串聯上下平台；四條周邊街道自然斜坡與石階漸隱過渡，無整塊高身硬切石座 |
+| 招牌與文字 | 鴨巴甸街正門、門牌與百年榕樹（2022）、鴨巴甸街紅陶門廊與路牌（2025）、中庭長廊、Qube 玻璃館與天幕（2022）、中庭 Qube 底下與夜景（2024）、毛石擋土牆編號方格 1–12（2014） | 符合：全部模型文字均逐字核對自 2014–2025 年無遮擋實景照片（鴨巴甸街 35 號、35, Aberdeen Street、PMQ、元創方、BLOCK A、STAUNTON、B BLOCK HOLLYWOOD、GUSTACI、kapok →、BKK、1–12 方格、ABERDEEN STREET / 右至左「街 甸 巴 鴨」、Shing Wong Street / 城皇街 2-14、STOP），原於照片中遭遮擋未能逐字辨讀之三句文字已撤除留作幾何圖紋 |
+| 周邊：街道、樹、街燈、車站、鄰樓 | 元創方建築群地圖輪廓、鴨巴甸街紅陶門廊與路牌（2025）、城皇街石牆榕樹（2015）、荷李活道及鴨巴甸街全景（2015） | 符合：四面連續斜坡鴨巴甸街、高台士丹頓街、彎弧荷李活道及 34 級多段平台城皇街石階，路面與行人路均向外透明漸隱融入深色底圖；中庭老榕與荷李活道／城皇街石牆樹全面採用共用 `HK_PROPS.tree` 五株 Blender 樹幹榕樹配攀牆石根及 `HK_PROPS.garden` 灌木爬藤，並以 `HK_PROPS.roadside` 佈設路燈、紅黃消防栓、行人護欄、渠蓋、溝柵與垃圾桶；全數納入 `pmq_ground` 非點選群組 |
 
 資料衝突處理：部分文獻與 OSM 將 Staunton 座（高座）標為 8 層（含士丹頓街以下地庫／儲物層），但 2024 年士丹頓街全景、2022 年中庭照與 2009 年高空照清楚顯示兩座在中庭以上皆為 7 層（G/F 加 6 層標準層），故採雙座中庭起計 7 層並保留 Hollywood 座 6/F 當代深灰玻璃加建層與 Staunton 座高台變電附翼之真實差異。
 
@@ -57,9 +64,11 @@
 | 1889 中央書院花崗岩門柱 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Entrance_of_the_former_Central_School_201407.jpg | 維多利亞殖民時期花崗岩入口柱具階梯基座、斜面收腰、微收柱身、多層簷口線腳與方錐柱帽，須以 Blender 放樣倒角 | studio/tools/pmq/granite_pillar.py | landmarks/pmq/close/granite-pillar.js | pmqGranitePillar | staunton | 掛接士丹頓街舊校門雙柱與下入口轉角共 4 座，線腳比例與 2014 近照吻合，自然風化鑿紋採程序材質 |
 | 入口鋼閘立體鏤空 PMQ 字形 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Entrance_of_the_former_Central_School_201407.jpg | 元創方入口大門標誌性的錯落幾何襯線鏤空「P」「M」「Q」立體深藍綠鋼板字樣具獨特弧碗與垂直垂尾，須於 Blender 塑形 | studio/tools/pmq/pmq_gate_logo.py | landmarks/pmq/close/pmq-gate-logo.js | pmqGateLogo | aberdeen | 掛接士丹頓街敞開閘門及鴨巴甸街 35 號雙葉折門共 3 組，筆畫輪廓與錯位構圖符合 2014/2022 實景 |
 | Qube 點支玻璃肋與四點不鏽鋼爪件 | sculpt | blender | https://commons.wikimedia.org/wiki/File:PMQ_building_in_Sheung_Wan.jpg | The Qube 雙層 6.1 m 懸空無框幕牆每跨配垂直玻璃穩定肋與五層四爪不鏽鋼駁接件，屬當代精密結構五金節點 | studio/tools/pmq/qube_spider_fin.py | landmarks/pmq/close/qube-spider-fin.js | pmqQubeSpiderFin | qube | 沿 Qube 東南與西北雙幕牆掛接 22 柱，近景反射與點支節奏貼合 2015/2022 照片 |
-| 雙座宿舍主體、Qube、會所與四級平台 | measured | parametric | https://www.openstreetmap.org/way/242554453 | 依 OSM 六組實測多邊形與 8.31 m 模數參數化組裝雙座 7 開間開敞長廊、14 凹入露台、Qube 轉換大樑、JPC 會所懸挑露台與四條斜坡街道 | - | landmarks/pmq/pmq.js | - | orbit | 遠景維持 49.6k 面與 43 次繪製，近景與單體共享全套開間進深與平台高差 |
-| 常設 PMQ 標牌、1–12 牆格與香港路牌 | graphic | vector | https://commons.wikimedia.org/wiki/File:PMQ_Rubble_retaining_wall_of_the_Central_School_2014.jpg | 鴨巴甸街 35 號銘牌、紅陶門廊導視牌、A/B 座與地下展示廊招牌、毛石牆 1–12 號方格及四條官方路牌以高解析向量畫布繪製 | - | landmarks/pmq/close/details.js | - | hollywood | 全部文字核對自實景常設標示且無虛構商戶廣告，中文字形採系統黑體近似 |
-| 毛石擋土牆、條木平台與反射玻璃質感 | surface | material | https://commons.wikimedia.org/wiki/File:The_rooftop_garden_%27PLATEAU%27.jpg | 程序化 1889 年暖灰多色花崗岩毛石牆、4/F Plateau 條木甲板、米制花崗岩地磚及 `hk.glass` 天空反射幕牆與夜間暖光調校 | - | landmarks/pmq/close/details.js | - | night | 修正無 UV 斜面發黑問題並補齊夜間開放長廊暖光與竹林羽葉，風化細節為程序模擬 |
+| 雙座宿舍主體、開放長廊工作室與屋頂設備 | measured | parametric | https://commons.wikimedia.org/wiki/File:Balconies_of_PMQ_January_2026.jpg | 依 OSM 輪廓與 2022–2026 實景建立雙座 7 開間開敞長廊、每層 14 個內退工作室櫥窗與深綠門、天花線槽冷氣機與吊扇、外牆凹入露台與屋頂機電 | - | landmarks/pmq/close/blocks.js | - | courtyard | 遠景 13.4k 面 / 27 繪製，近景各層工作室內部採多款程序貼圖與差異夜光 |
+| Qube 展覽室、4/F Plateau 花園、會所與紅陶門廊 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%85%83%E5%89%B5%E6%96%B9_PMQ_Terrace_Garden_Nov_2018_IX2_06.jpg | 重建 Qube 內部燈框與展桌、4/F 條木甲板斜道、百葉機房與太陽傘家具、地下展示廊、1–12 牆格、中央書院石階、JPC 會所及紅陶爬藤門廊 | - | landmarks/pmq/close/courtyard.js | - | qube | 全部招牌文字核對自 2014–2025 實景照片，未虛構商戶名稱 |
+| 四面斜坡街道、石階與漸隱收邊 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93%E5%B7%B2%E5%A9%9A%E8%AD%A6%E5%AF%9F%E5%AE%BF%E8%88%8D_Hollywood_Road_Police_R_%26_F_Married_Quarters_February_2025_R12S_01.jpg | 取消整塊高身硬切石座，以斜坡鴨巴甸街、高台士丹頓街、彎弧荷李活道、城皇街多段花崗岩石階及共用路邊設施自然過渡並向外漸隱 | - | landmarks/pmq/close/streets.js | - | aberdeen | 路面與行人路邊界於地圖與單體均採平滑透明漸隱 |
+| 老榕樹、石牆樹與 4/F 竹林棕櫚植栽 | measured | parametric | https://commons.wikimedia.org/wiki/File:Tree_growing_on_a_wall,_Shing_Wong_Street,_Hong_Kong_-_20151206-01.jpg | 全面改用共用 `HK_PROPS.tree` 五株 Blender 樹幹老榕樹配攀牆石根，並以 `HK_PROPS.garden` 建構 4/F 竹林、觀音竹、蕨類、花園灌木與門廊爬藤 | - | landmarks/pmq/close/planting.js | - | hollywood | 徹底消除多面體團塊樹，近景葉片成簇且枝幹紮根牆石 |
+| 風化批盪、毛石擋土牆、條木與分層夜光 | surface | material | https://commons.wikimedia.org/wiki/File:PMQ_01-08-2024.jpg | 世界座標程序著色：粗糙暖灰白批盪、分縫水漬與長廊遮陰、Voronoi 1889 花崗岩毛石牆、雙色中庭鋪地、金屬反射與五層夜景照明 | - | landmarks/pmq/close/materials.js | - | night | 大面平塗率降至 0.1%，外牆告別刺眼純白並呈現分層夜色 |
 
 ## 對照記錄
 
@@ -68,41 +77,129 @@
 | 元創方荷李活道及鴨巴甸街全景（2015），東北東望西南西 | compare pmq shots/pmq/refs/ext_overview_2015.jpg --bearing 72 --distance 84 --eye 2.0 --aim 15.0 --fov 54 --pan -6 --name overview2015 | 初版 JPC 會所及雙座端翼屋頂誤塗整片實心深綠，且 `slab()` 護土裙邊因無 UV 致毛石貼圖反黑；Hollywood 座 5 層白色陽台、6/F 深灰加建層、紅陶門廊與毛石牆位置吻合 | 將端翼與 JPC 屋頂改為灰混凝土平頂加薄深綠女兒牆壓頂，分離 `siteSkirt` 世界座標石砌著色並以 UV 盒面重築荷李活道毛石牆，再疊圖輪廓高度貼合 |
 | 士丹頓街外立面與中央書院花崗岩石柱（2024），南望西北（士丹頓街路面實位） | compare pmq shots/pmq/refs/ext_2024_08.jpg --bearing 180 --distance 64 --eye 9.4 --aim 18.0 --fov 68 --pan -12 --tilt 4 --name staunton2024 | 首版將 Staunton 座建為 8 層（7 層陽台）且東南端翼 `startF=2` 於變電附翼上緣留白帶；初版機位超出路面邊緣露出護土裙邊 | 將 Staunton 座校回中庭起計 7 層（G/F + 6 層凹入陽台）、端翼窗格自 `startF=1` 緊接變電附翼頂部消除留白，並將士丹頓街路燈移至外側路緣避開舊校門雨棚與附翼；重調機位立足士丹頓街路面後疊圖吻合 |
 | 鴨巴甸街斜坡與雙座端牆（2017），正南望北偏東 | compare pmq shots/pmq/refs/ext_aberdeen_2017.jpg --bearing 180 --distance 62 --eye 9.4 --aim 14.5 --fov 48 --pan 24 --name aberdeen2017 | 初版 Hollywood 東南端圓形舷窗深陷白牆內僅見細環、鴨巴甸街正門折閘過實像灰牆 | 將四組圓形舷窗外移至牆外 6 cm 並增設深色圓底增強對比，將鴨巴甸街折閘改為鏤空直條鋁百葉配立體深綠「PMQ」字樣，複拍確認斜坡跌級圍牆、雙端窗挑檐、中庭大樹與舷窗均對齊實景 |
-| 中庭長廊、Qube 與夜間照明（2017 / 2022），中庭軸線視角 | 目視逐張核對 `shots/pmq/view-courtyard.png`、`view-qube.png`、`view-night.png`、`view-aberdeen.png`、`view-hollywood.png`、`viewer.png` 與 `view-roofs.png` | 首版 `qube` 機位誤入室內、`studioGlass` 遮蔽夜光、4/F 竹叢偏方；覆檢亦發現地下展示廊亭與獨立玻璃升降機塔外層實心鋼盒蓋住玻璃、鴨巴甸街門牌重疊 PMQ 鏤空字樣、`orbit`/`roofs` 桌面畫幅略切角 | 重設中庭與全景取景留足邊距、開放式鋼骨架重築地下展示廊亭與升降機塔露顯內構玻璃、加寬左門並將門牌與 PMQ 字樣左右分置零重疊、4/F 竹叢改為有機羽葉並強化夜間暖光 |
+| PR #23 全面大修自檢（2014–2026 共 50 張實景照），涵蓋全部四面街道、中庭長廊、Qube、4/F Plateau、屋頂與夜景 | 逐張檢視 `inspect` 全部 14 張截圖及 `match` 第 1 輪 50 張對照圖與 16 張行人視角 | 自檢發現並即時修復：Qube 玻璃原誤帶摩天樓貼圖反射遮蓋室內、走廊外推廚窗側牆過深阻斷走道、工業吊扇葉片旋轉角反號、端翼大窗底板封死玻璃、1–12 號牆格帶不透明像素灰底、紅陶門廊爬藤陷於柱內且燈柱擋住導視牌、城皇街路牌立柱貫穿文字、以及士丹頓街路面透明邊緣透出下方三層平台 | 改用物理菲涅耳清透玻璃重現 Qube 展廳與長廊、縮短廚窗側牆留出 1.4 m 走廊通廊、修正全部吊扇角度與 Qube 底下天花反光、重構端翼鏤空窗框、將 1–12 號改為直繪於毛石牆的透明漆層、移開燈柱並於門廊外側覆以濃密爬藤及禁右轉路標、修正城皇街路牌後置雙柱及三層平台範圍，複拍全部吻合 |
+| 第 2 輪全面修正（依獨立盲評 22 項差異、3 處遮擋文字及補充 2020/2024 城皇街與荷李活道照），涵蓋 52 張實景照與 16 張行人眼高視角 | 重建 `courtyard_truss.py` / `qube_spider_fin.py` 並以 `match --all`、`--only 51,52` 及 `inspect` 逐張複檢全部 `*-r2.jpg` 與 `eye-street-r2.jpg` / `eye-near-r2.jpg` | 第 1 輪盲評指出：士丹頓街舊校門後實牆封死與字體浮空、底板懸空與城皇街梯面法線反號致 268° 行人視角下陷、紅陶門廊無轉折通道與內部 P/M 牆、中庭天幕缺玻璃、Qube 外掛灰管、遺蹟玻璃觀景溝未鑿槽、擋土牆呈卡通 Voronoi 紋、B 座鴨巴甸街端牆錯複 A 座窗型、中央書院石階無中層平台、城皇街石牆樹缺攀牆根網、變電附翼藤蔓浮空且偏矮、主樓偏髒與外露台多餘紅條冷氣、JPC 缺切角屋簷、路牌字序反轉與缺壁畫、以及 3 句照片遮擋文字 | 全面重構並逐張複拍驗證：鑿通士丹頓街舊校門配活頁鋼閘與深炭灰玻璃雨棚；翻正城皇街梯面法線並封實邊界擋牆使 8/8 行人視角悉數落地，補建 Qube 西北雙層鋼架玻璃外樓梯；打通紅陶門廊配真實豎窗、向外 P/M 灰牆、牡丹壁畫、右至左「街 甸 巴 鴨」路牌與下方毛石擋牆；補齊分格半透明弧形天幕玻璃（弧高 1.18 m）；改以平齊深色反光 Qube 幕牆與內置纖細玻璃肋；實鑿 1.15 m 中庭遺蹟玻璃觀景溝；重寫粗面灰褐花崗岩亂石著色與連續手刷 1–12 方格；還原 B 座端牆單列方窗；重建雙段帶中層平台中央書院石階；重做 3.9 m 城皇街毛石峭壁立體榕樹氣根網與緊貼附翼柱槽的連續藤蔓；加高變電附翼齊平第 4 排窗底；提亮自然白灰泥並清淨外露台；補齊 JPC 切角雙層簷棚與退縮茶座；加鋪長廊磨石地台與不鏽鋼盲人引路徑；撤除 3 句照片遮擋文字並補入 2024 城皇街／2020 荷李活道實景照 |
 
 ## 交付複核
 
-模型版本 d2210f74d3dfbef17d0b
+模型版本 fe4197ce358d01b834d4
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
-| 體量與比例 | orbit | 元創方荷李活道及鴨巴甸街全景（2015） | 雙座平行 7 層長樓高寬比、四級平台跌落、中庭 18.6 m 跨度、Qube 懸空體量及 JPC 會所比例 | 近似 | 依 2024 疊圖將 Staunton 座校回 7 層並修正屋頂壓頂後三向疊圖高度吻合，因欠公開施工圖故層高屬比例推定 |
-| 入口與動線 | aberdeen | 鴨巴甸街正門、門牌與百年榕樹（2022） | 鴨巴甸街 35 號鏤空折閘與黑底門牌、中庭老榕樹池、士丹頓街花崗岩柱大門與荷李活道紅陶門廊及 22 級花崗岩長階 | 符合 | 折閘改為通透百葉框並以空間抽查確認鴨巴甸街入口直達 Qube 大樑、Qube 底下淨高 5.8 m 貫通無阻 |
-| 專屬構件 | qube | The Qube 幕牆與 4/F Plateau 花園（2015） | 6 榀拱形三弦鋼管天幕桁架、22 扇圓形百葉舷窗、4 座 1889 花崗岩門柱、3 組鏤空 PMQ 字形及 22 柱 Qube 點支玻璃肋爪件 | 符合 | 五支 Blender 5.2.6 腳本全數重建位元組一致並於雙近景掛接共 57 實例，修正舷窗埋牆並將 4/F 竹叢改為有機羽葉 |
-| 側背與屋頂 | roofs | 高空鳥瞰原宿舍屋頂與雙座結構（2009） | 雙座與 JPC 會所灰混凝土平屋頂、7 開間伸縮縫與管線、Hollywood 6/F 深灰加建層、西北城皇街 28 級石階及石牆榕樹 | 近似 | 修正端翼與會所實心綠頂後俯視與高空照一致；城皇街西北側受鄰樓遮擋缺乏全角度正面近照，依地圖與局部街景推定 |
-| 材質與街區 | hollywood | 毛石擋土牆編號方格 1–12（2014） | 1889 年毛石擋土牆質感與白色 1–12 號方格、米白粉刷與深藍綠金屬反光、4/F 條木甲板、斜坡街道護土裙邊及夜間長廊暖光 | 符合 | 修正無 UV 斜面反黑、移開遮擋 1–12 牆格的榕樹並強化夜間工作室暖光，所有樹木均紮根石台無懸空 |
-| 地圖近景 | map-close | 元創方建築群地圖輪廓 | 比對 `map-close.png` 與 `viewer.png` 全部細部與 Blender 構件、`map-top.png` 街道對位及 `map-phone.png` 底部卡片避讓 | 符合 | 地圖近景與單體完全同為 157,840 面及 57 件 Blender 實例，`map-top.png` 精準對齊 OpenFreeMap 底圖且零鄰樓重疊，`map-phone.png` 完整露出無遮擋 |
+| 體量與比例 | orbit | 荷李活道及鴨巴甸街全景（2015） | 雙座平行 7 層長樓高寬比、四級平台高程與無高身石座的自然斜坡收邊、中庭 18.62 m 跨度、Qube 懸空體量及 JPC 會所比例 | 近似 | 徹底取消硬切 7.8 m 護土石座並以四面斜坡街道與漸隱邊界銜接，因無公開竣工施工圖故層高依實景比例推定 |
+| 入口與動線 | aberdeen | 鴨巴甸街紅陶門廊與路牌（2025） | 鴨巴甸街 35 號鏤空折閘與黑底門牌、中庭老榕樹池、核實後的紅陶色爬藤轉角門廊與路牌、士丹頓街花崗岩柱大門及 22 級毛石側壁長階 | 符合 | 門廊左側導視牌、白底天花、爬藤覆蓋面及禁右轉標誌均對齊 2025 年 2 月實景；6 條空間抽查全部通過 |
+| 專屬構件 | qube | The Qube 展覽館內部（2017） | 6 榀拱形三弦鋼管天幕桁架、22 扇圓形百葉舷窗、4 座 1889 花崗岩門柱、3 組鏤空 PMQ 字形、22 柱 Qube 點支玻璃肋與清透玻璃內之 LED 燈框及 4/F Plateau 竹林花園 | 符合 | 五支 Blender 5.2.6 腳本加 `stable=True` 全數重建位元組一致並於雙近景掛接 57 實例；Qube 清透玻璃清楚露顯展廳內構 |
+| 側背與屋頂 | roofs | 高空鳥瞰原宿舍屋頂與雙座結構（2009） | 雙座及 JPC 會所風化灰混凝土平屋頂、7 開間伸縮縫、檢修步道、成對冷氣散熱機組、百葉機電罩、圓形排氣帽、管線橋架及西北城皇街多段花崗岩石階 | 近似 | 大幅充實雙座屋頂機電設備與 4/F 空中花園陳設；城皇街西北低層受鄰樓遮擋處依局部實景與地圖推定 |
+| 材質與街區 | night | 中庭開放式長廊與陽台近照（2026） | 暖灰白風化粗批盪與雨水漬、14 戶／層內退工作室櫥窗與天花管線吊扇冷氣、Voronoi 1889 毛石牆直繪 1–12 方格、五株共用老榕樹與石牆樹、以及五層夜景燈光層次 | 符合 | 大面平塗率由 43% 降至 0.1%、小而密構件 0.0%；夜景清楚區分冷暗外牆、走廊燈管、明暗交替工作室、透光 Qube 與中庭暖光 |
+| 地圖近景 | map-close | 元創方建築群地圖輪廓 | 比對 `map-close.png` 與 `viewer.png` 全部建築細節、Blender 構件與共用植栽、`map-top.png` 街道對位及暗色底圖漸隱融接、`map-phone.png` 卡片避讓 | 符合 | 地圖近景 367k 面與單體 370k 面同級細部並掛接 57 件 Blender 實例，四面漸隱路面平滑融入深色地圖無亮邊石座 |
+
+## 差異清單
+
+由沒有參與建模的複核者，把模型和這裡有日期的實景照片並排比對後填寫（`npm run match`，標準見 studio/QUALITY.md）。
+
+實景狀態 2026-01
+
+建模者 bclz19
+
+### 複核輪次
+
+| 輪次 | 複核者 | 模型版本 | 行人視角 |
+|---|---|---|---|
+| 1 | Independent Photo-Match Reviewer (research subagent) | 44a27fcd0a08f7bd853f | 街上 8、近牆 8 |
+| 2 | PMQ Blind Reviewer (82228e45) | 1fd4b51c165a763c6d34 | 街上 8、近牆 8 |
+| 3 | PMQ Blind Reviewer (82228e45) | fe4197ce358d01b834d4 | 街上 8、近牆 8 |
+
+### 逐項結論
+
+| 標準 | 結論 | 依據 |
+|---|---|---|
+| 地圖遠看 | 合格 | [2015-10-21](https://commons.wikimedia.org/wiki/File:PMQ_Overview_201510.jpg) 沿用第 2 輪結論：街區尺度輪廓、雙座潔白主色、天幕與基地收口均與 22.jpg、12.jpg 一致，第 3 輪八向行人視角確認無退步。（沿用第 2 輪） |
+| 街上看 | 合格 | [2022-05-02](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_PMQ_name_sign_n_tree_May_2022_Px3_01.jpg) eye-street-r3.jpg 全部八向穩立街面且與第 2 輪一致無退步；13-r3.jpg 鴨巴甸街正門黑底門牌「鴨巴甸街 35 號／35, Aberdeen Street」更新字形清晰居中、無裁切或字型回退，與錯落鋼閘及入口大樹銜接自然。 |
+| 走近看 | 合格 | [2022-05-02](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_PMQ_name_sign_n_tree_May_2022_Px3_01.jpg) eye-near-r3.jpg 全部八向近牆材質、石牆肌理與收口維持第 2 輪水準且零退步；13-r3.jpg 近看正門黑底門牌楷書／手寫風字形筆畫銳利無裁切，金屬直條閘框與後方 Qube 玻璃細節清晰。 |
+| 體量與比例 | 合格 | [2017-06-17](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%B4%A8%E5%B7%B4%E7%94%B8%E8%A1%97_Aberdeen_Street_PQM_June_2017_IX1.jpg) 沿用第 2 輪結論：雙座七層開間、B 座單列方窗端牆、變電附翼高度、雙段花崗岩石階及前警訊會所雙層屋簷比例準確，第 3 輪行人視角確認無退步。（沿用第 2 輪） |
+| 金屬 | 合格 | [2022-05-20](https://commons.wikimedia.org/wiki/File:PMQ_20-05-2022(3).jpg) 沿用第 2 輪結論：Qube 外管架已移除，錯落金屬鋼閘、深炭灰雨棚鋼構、雙管扶手與金屬條板天花皆準確，13-r3.jpg 與第 3 輪行人視角確認無退步。（沿用第 2 輪） |
+| 玻璃 | 合格 | [2022-05-02](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%A3%AB%E4%B8%B9%E9%A0%93%E8%A1%97_Staunton_Street_PMQ_void_May_2022_Px3_02.jpg) 沿用第 2 輪結論：玻璃天幕頂板、Qube 平齊深色反光幕牆、地底遺蹟玻璃觀景溝及街面／端翼玻璃均清晰，13-r3.jpg 與第 3 輪行人視角確認無退步。（沿用第 2 輪） |
+| 石材磚瓦 | 合格 | [2014-07-22](https://commons.wikimedia.org/wiki/File:PMQ_Rubble_retaining_wall_of_the_Central_School_2014.jpg) 沿用第 2 輪結論：粗面灰褐花崗岩亂石擋土牆、潔白主樓灰泥、粗鑿門柱及磨石／花崗岩鋪地質感自然，eye-near-r3.jpg（313° 等）確認無退步。（沿用第 2 輪） |
+| 標誌構件 | 合格 | [2022-05-02](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_PMQ_name_sign_n_tree_May_2022_Px3_01.jpg) 13-r3.jpg 確認鴨巴甸街正門黑底門牌「鴨巴甸街 35 號／35, Aberdeen Street」楷書與斜體字形清晰端正、邊距得宜且無裁切或遮擋，連同錯落 PMQ 鋼閘、玻璃天幕及第 2 輪已核實之各標誌構件均無退步。 |
+| 入口與地面層 | 合格 | [2014-07-22](https://commons.wikimedia.org/wiki/File:Entrance_of_the_former_Central_School_201407.jpg) 沿用第 2 輪結論：士丹頓街石柱門與鴨巴甸街紅陶門廊入口皆貫通可步入，13-r3.jpg 與 eye-street-r3.jpg（88°、133°）確認正門與側門均無退步。（沿用第 2 輪） |
+| 室內 | 合格 | [2026-01-05](https://commons.wikimedia.org/wiki/File:Balconies_of_PMQ_January_2026.jpg) 沿用第 2 輪結論：開放式長廊磨石地台與引路徑、暖光工作室陳設、GUSTACI／BKK 店面及 Qube 室內桁架展架均維持水準，第 3 輪無退步。（沿用第 2 輪） |
+| 綠植 | 合格 | [2022-05-02](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%A3%AB%E4%B8%B9%E9%A0%93%E8%A1%97_Staunton_Street_PMQ_void_tree_May_2022_Px3_01.jpg) 沿用第 2 輪結論：高挑深皮正門大樹、落地攀牆藤蔓、石牆樹根網、實質灌木與空中花園綠植均符合實景，13-r3.jpg 與第 3 輪行人視角確認無退步。（沿用第 2 輪） |
+| 周邊 | 合格 | [2024-08-01](https://commons.wikimedia.org/wiki/File:Shing_Wong_Street_01-08-2024(2).jpg) 沿用第 2 輪結論：西南與西北擋土牆封實無懸空、城皇街外樓梯銜接順暢、荷李活道紅藍消防栓與黃格線齊備，eye-street-r3.jpg 確認無退步。（沿用第 2 輪） |
+
+### 差異
+
+| 部位 | 項目 | 照片 | 實景 | 模型 | 嚴重度 | 處理 | 輪次 | 狀態 |
+|---|---|---|---|---|---|---|---|---|
+| 士丹頓街舊中央書院花崗岩門柱入口與 PMQ 鐵閘 | 入口與地面層 | [2014-07-22](https://commons.wikimedia.org/wiki/File:Entrance_of_the_former_Central_School_201407.jpg) | 兩座粗鑿花崗岩門柱間為可步入的開放通道，地面鋪設木棧平台並銜接下行金屬欄杆階梯，上方有深灰工字鋼門框與圓管百葉玻璃雨棚，活頁淺灰金屬直條閘門上鑲嵌青綠色「P M Q」鏤空字樣。 | 青綠色「P、M、Q」三字懸浮於半空，完全沒有金屬閘框與直條支撐；門柱後方被一整幅實心灰白牆完全封死（根本無法走入），牆面還斜向穿出兩條綠桿；雨棚做成不透明淺灰平板。 | 嚴重 | 鑿通門柱後方實心牆改建開放入口通道、木質平台與下行階梯，補回活頁金屬直條閘框承托 PMQ 字體，並依 17.jpg 重建深炭灰鋼門框與圓管百葉透明玻璃雨棚。 | 1→2 | 複核者確認已修正 |
+| 士丹頓街及城皇街側底板懸空空洞與 Qube 西北斷崖收口 | 周邊 | [2015-12-06](https://commons.wikimedia.org/wiki/File:Tree_growing_on_a_wall,_Shing_Wong_Street,_Hong_Kong_-_20151206-01.jpg) | 建築群沿半山坡地以連續實心花崗岩擋土牆與階梯街面嚴密接縫；城皇街一側中庭末端設現代鋼架玻璃外樓梯與玻璃護欄，下方由完整花崗岩擋土牆承托至街面。 | sheet.png（-X 面）與 eye-street-r1.jpg／eye-near-r1.jpg（313°、268°、223°、178°）顯示士丹頓街路面與西北角底板下方存在 3–4 米高空洞懸空層，令半數行人眼高視角陷於懸空板底；26-r1.jpg 與 29-r1.jpg 穿過 Qube 望向西北為空天斷崖與浮樹，完全缺失城皇街玻璃外樓梯。 | 嚴重 | 以實心花崗岩與混凝土擋土牆封閉士丹頓街及城皇街側所有底板空洞並貼合街坡，確保八向行人視角均置於正常街面，並在 Qube 西北中庭末端補建鋼架玻璃外樓梯與玻璃護欄。 | 1→2 | 複核者確認已修正 |
+| 鴨巴甸街紅陶色拱門入口通道與內部 PMQ 牆體 | 入口與地面層 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93%E5%B7%B2%E5%A9%9A%E8%AD%A6%E5%AF%9F%E5%AE%BF%E8%88%8D_Hollywood_Road_Police_R_%26_F_Married_Quarters_February_2025_R12S_01.jpg) | 紅陶色門廊左側配豎向玻璃窗與「PMQ 元創方／35／鴨巴甸街／Aberdeen Street」導覽牌，右側寬闊台階步入後設有大型灰色「P M Q」鏤空立面牆通往花園；右側白牆下方為花崗岩擋土牆。 | 台階後方緊貼封閉平直粉紅牆，牆上僅貼假黑色方塊與懸空扶手，看不出可步入花園的通道且缺失內部「P M Q」灰牆；右側白牆下方的花崗岩擋土牆亦漏做。 | 嚴重 | 打通紅陶門廊步入轉折通道並補回右側灰色「P M Q」立體牆與左側真實豎窗，同時在右側白牆下方補建與鴨巴甸街斜坡銜接的花崗岩擋土牆。 | 1→2 | 複核者確認已修正 |
+| 中庭拱形鋼架天幕玻璃頂板 | 玻璃 | [2022-05-02](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%A3%AB%E4%B8%B9%E9%A0%93%E8%A1%97_Staunton_Street_PMQ_void_May_2022_Px3_02.jpg) | 20.jpg、43.jpg、44.jpg 與 50.jpg 均清楚顯示天幕鋪設連續半透明微反光玻璃面板與縱橫鋁框，弧度平緩而桁架俐落。 | view-aberdeen.png、43-r1.jpg、44-r1.jpg 與 50-r1.jpg 的天幕僅剩無玻璃的空心銀灰鋼線架，且弧度偏拱。 | 嚴重 | 為中庭天幕補上分格半透明微反光玻璃面板，並依 20.jpg、43.jpg、50.jpg 修正平緩弧度與圓管桁架比例。 | 1→2 | 複核者確認已修正 |
+| Qube 玻璃展覽館幕牆與支撐結構 | 玻璃 | [2022-05-20](https://commons.wikimedia.org/wiki/File:PMQ_20-05-2022(3).jpg) | 11.jpg、18.jpg 與 26.jpg 顯示 Qube 為平齊流暢的深色鍍膜無框結構玻璃幕牆，玻璃肋位於內側，玻璃表面具清晰建築與天空反光，下接潔白寬橫樑。 | 玻璃外側加裝粗大淺灰色直管、橫桿與爪件（似外牆支架），玻璃過度平透發灰且欠缺環境反光，令室內蒼白平板一覽無遺。 | 嚴重 | 移除幕牆外側銀灰管架，改為平齊深色反光結構玻璃配內置隱約玻璃肋，增強對面樓宇與天空倒影。 | 1→2 | 複核者確認已修正 |
+| 中庭地底中央書院遺蹟玻璃觀景溝 | 標誌構件 | [2024-03-22](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%98%87%E8%B1%AA%E5%8D%80_Soho_%E5%A3%AB%E4%B8%B9%E9%A0%93%E8%A1%97_Staunton_Street_PMQ_night_March_2024_R12S_03.jpg) | 11.jpg、26.jpg 與 29.jpg 顯示 Qube 柱列前的中庭地台橫貫一條帶內藏照明的方形地底玻璃觀景窗溝，外圍繞矮不鏽鋼柱欄杆。 | 11-r1.jpg、26-r1.jpg 與 29-r1.jpg 僅在實心地磚上擺設空欄杆，下凹遺蹟槽與地台玻璃觀景窗完全缺失。 | 嚴重 | 在中庭 Qube 前方開鑿條狀遺蹟觀景溝，鋪設分段反光地台玻璃與下方暖光石基礎，並配不鏽鋼短柱護欄。 | 1→2 | 複核者確認已修正 |
+| 1889 年中央書院花崗岩擋土牆及 1–12 號考古白漆方格 | 石材磚瓦 | [2014-07-22](https://commons.wikimedia.org/wiki/File:PMQ_Rubble_retaining_wall_of_the_Central_School_2014.jpg) | 15.jpg、16.jpg、22.jpg、35.jpg 與 46.jpg 顯示粗獷不規則灰褐花崗岩亂石砌築、自然水漬青苔與花崗岩壓頂；15.jpg 的 1–12 號方格為手刷粗糙白漆線與小號無襯線字，地坪為粉紅花崗岩板。 | 全場擋土牆貼上平塗深棕卡通 Voronoi 多邊形斑紋貼圖（粗黑邊線）；15-r1.jpg 方格線條銳利生硬、數字變超大號襯線體，地面成米白浴室格磚。 | 嚴重 | 以真實粗面灰褐花崗岩亂石法線／粗糙度貼圖重做全場擋土牆並補花崗岩壓頂石；依 15.jpg 重繪斑駁手刷白漆線與比例合宜的無襯線 1–12 數字，並改鋪粉灰花崗岩地磚。 | 1→2 | 複核者確認已修正 |
+| B 座（Hollywood）鴨巴甸街端牆窗洞與遮陽板 | 體量與比例 | [2017-06-17](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%B4%A8%E5%B7%B4%E7%94%B8%E8%A1%97_Aberdeen_Street_PQM_June_2017_IX1.jpg) | 24.jpg 中央與 22.jpg 左側顯示 B 座鴨巴甸街白色端牆僅設單一豎列小型四格綠框方窗，沒有長條凸出遮陽板，旁為白色樓梯塔，頂層靠荷李活道角設深灰玻璃閣樓。 | 24-r1.jpg 與 view-aberdeen.png 錯誤複製 A 座端牆樣式，每層做滿四對（8 條）窄長綠豎窗並加上長條凸出遮陽板。 | 嚴重 | 依 24.jpg 與 22.jpg 重製 B 座鴨巴甸街端牆，移除多餘豎窗與遮陽板，還原單豎列小方窗與大面潔白牆身。 | 1→2 | 複核者確認已修正 |
+| 荷李活道花園中央書院花崗岩石階 | 體量與比例 | [2014-07-22](https://commons.wikimedia.org/wiki/File:Granite_steps_of_the_Central_School_2014.jpg) | 16.jpg 顯示花崗岩石階分上下兩段並設中層休息平台，下方由實心三角形花崗岩亂石牆支撐，配備花崗岩梯幫、外側深綠雙管金屬扶手與靠牆不鏽鋼扶手。 | 16-r1.jpg 與 03-r1.jpg 做成單段直斜預製混凝土細樑，缺中層平台與下方亂石支撐牆，深綠雙管扶手退化成漆條，上方玻璃欄杆銜接生硬。 | 嚴重 | 依 16.jpg 重建帶中層平台的雙段花崗岩石階與下方實心三角形花崗岩亂石擋牆，補齊花崗岩梯幫、深綠雙管扶手及不鏽鋼靠牆扶手。 | 1→2 | 複核者確認已修正 |
+| 城皇街百年石牆樹根系與牆面關係 | 綠植 | [2015-12-06](https://commons.wikimedia.org/wiki/File:Tree_growing_on_a_wall,_Shing_Wong_Street,_Hong_Kong_-_20151206-01.jpg) | 35.jpg 顯示老榕樹濃密粗細交錯的木質氣根呈巨網般緊貼並垂覆整幅高大花崗岩擋土牆，旁設垂直金屬排水管。 | 35-r1.jpg 僅在灰平台上立一株光身灰綠樹幹，擋土牆毫無攀附根系，畫面更被一條懸空黑色橫桿橫切。 | 嚴重 | 移除懸空橫桿，於城皇街擋土牆表面建立緊貼石縫向下延伸的立體交織榕樹氣根網，並依 35.jpg 補上牆面垂直金屬管。 | 1→2 | 複核者確認已修正 |
+| 士丹頓街變電附翼攀牆藤蔓 | 綠植 | [2020-02-27](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Staunton_Street_PMQ_Aderdeen_Street_February_2020_SS2_01.jpg) | 38.jpg 與 12.jpg 顯示綠色藤蔓沿附翼牆角柱槽連續自然向上攀爬，緊貼白牆。 | 38-r1.jpg 與 view-staunton.png 的藤蔓呈數十塊互不相連的碎葉團懸浮於白牆半空，毫無枝幹連貫。 | 嚴重 | 重建具連續枝條且緊貼附翼轉角與柱槽的攀牆藤蔓，消除浮空碎葉塊。 | 1→2 | 複核者確認已修正 |
+| 主樓外牆灰泥色調與士丹頓／荷李活道外立面深凹露台細部 | 石材磚瓦 | [2024-08-01](https://commons.wikimedia.org/wiki/File:PMQ_01-08-2024.jpg) | 12.jpg、22.jpg、25.jpg、34.jpg 與 43.jpg 顯示主樓外牆為清爽明亮的潔白灰泥；士丹頓街與荷李活道外立面為深凹潔白露台配寬大白牆柱與內凹暗色雙百葉孔，無粗紅線或每間外掛大灰冷氣機盒。 | 全棟牆體覆蓋過重污黃綠米灰與重複直條水漬；外立面及中庭每格挑簷下均繪製醒目粗紅條並掛上方盒狀灰白冷氣機，外露台亦被過密綠框與綠漆條取代。 | 一般 | 將主樓灰泥提亮為自然潔白並減弱髒紋重複感；移除外露台多餘粗紅線與大塊冷氣盒，依 12.jpg、22.jpg、25.jpg 還原深凹白牆露台與內凹暗色雙百葉孔。 | 1→2 | 複核者確認已修正 |
+| 士丹頓街變電附翼高度、鐵門花槽及街面玻璃雨棚 | 體量與比例 | [2024-08-01](https://commons.wikimedia.org/wiki/File:PMQ_01-08-2024.jpg) | 12.jpg、25.jpg 與 38.jpg 顯示東南角變電附翼頂部達突端翼由上數第 4 排寬窗底（上方露 4 排寬窗及小高窗），附翼配深灰雙開鋼門、直條百葉與馬賽克階梯花槽；行人路雨棚為深炭灰鋼架配透明玻璃。 | view-staunton.png 與 12-r1.jpg 的附翼偏矮約一層致上方露出 5 排完整寬窗；街道雨棚變成亮白／淺灰不透明平板（01-r1.jpg、25-r1.jpg）；馬賽克花槽變光滑白盒，鐵門缺門框把手與百葉細節（38-r1.jpg）。 | 一般 | 將變電附翼加高至與第 4 排窗底平齊，細化雙開鋼門門框與馬賽克階梯花槽；將士丹頓街雨棚改為深炭灰鋼構架配半透明玻璃頂。 | 1→2 | 複核者確認已修正 |
+| 前中區少年警訊會所（JPC Clubhouse）屋簷雨棚與茶座立面 | 體量與比例 | [2015-03-13](https://commons.wikimedia.org/wiki/File:Outlook_of_the_building_of_the_former_clubhouse.jpg) | 21.jpg 與 16.jpg 顯示會所西側具雙層帶深綠飾邊的切角懸挑白色雨棚（頂層屋簷與一樓陽台）、無框玻璃欄杆與暖爐、底層外露白樑露天茶座及右側大型深綠木百葉窗。 | 21-r1.jpg 漏建頂層懸挑屋簷，底層開放茶座被改為平齊方盒玻璃幕牆，陽台缺切角造型，並排擺失真的棒棒糖路燈與透明十字片圓球灌木。 | 一般 | 依 21.jpg 補建頂層深綠飾邊切角懸挑屋簷，打開底層柱樑茶座進深與深綠百葉窗細節，並更換為寫實暖爐／燈具與立體灌木叢。 | 1→2 | 複核者確認已修正 |
+| 鴨巴甸街路牌字序尺幅、白牆花卉壁畫及未完整核實標示文字 | 街上看 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93%E5%B7%B2%E5%A9%9A%E8%AD%A6%E5%AF%9F%E5%AE%BF%E8%88%8D_Hollywood_Road_Police_R_%26_F_Married_Quarters_February_2025_R12S_01.jpg) | 32.jpg 顯示鴨巴甸街舊式路牌為「ABERDEEN STREET」配右至左讀序「街 甸 巴 鴨」，下方白牆於 2025 年繪有大型粉紅牡丹花卉壁畫；此外「CENTRAL JUNIOR POLICE CALL CLUBHOUSE」（22.jpg/32.jpg）與「地下展示廊／Underground Interpretation Area」（11.jpg）於現有相片中遭遮擋未能逐字完整辨讀。 | 32-r1.jpg 與 eye-street-r1.jpg（88°）將路牌放大成過寬現代黑框白牌並誤寫左至右「鴨巴甸街」，白牆一片空白無壁畫。 | 一般 | 依 32.jpg 縮小路牌比例並改為右至左「街 甸 巴 鴨」舊式排版，補繪 2025 年花卉壁畫；並為三句受遮擋文字補拍無遮擋實景照或附公開來源連結。 | 1→2 | 複核者確認已修正 |
+| 中庭開放式長廊、室內創意工作室及地面層商舖（GUSTACI、BKK） | 室內 | [2026-01-05](https://commons.wikimedia.org/wiki/File:Balconies_of_PMQ_January_2026.jpg) | 34.jpg、28.jpg、47.jpg 與 48.jpg 顯示長廊為灰磨石地台配金屬盲人引路徑、外露金屬條板天花喉管，室內工作室透出暖光、衣架與豐富商品；G/F 的 GUSTACI（27.jpg、44.jpg）與 BKK（29.jpg）門面暖亮且具彩繪與發光立體字，Qube 底部天花為金屬條板配軌道射燈與吊扇。 | 34-r1.jpg、28-r1.jpg、47-r1.jpg 與 48-r1.jpg 長廊地台純白無質感且缺引路徑，天花簡化成平灰條，室內蒼白空洞僅貼簡陋色條與平板綠門；44-r1.jpg 的 GUSTACI 字牌被柱遮擋且簡化成綠底白字；29-r1.jpg 的 BKK 昏暗偏小且 Qube 底板僅貼三條白板。 | 一般 | 為長廊加上磨石地台紋理、不鏽鋼盲人引路徑與外露天花條板喉管；豐富工作室室內暖光陳設與透視景深；修正 GUSTACI 門面彩繪與字牌避柱對位，並強化 BKK 暖光店面與 Qube 底部工業風天花。 | 1→2 | 複核者確認已修正 |
+| A／B 座突端翼多格寬窗玻璃材質 | 玻璃 | [2020-02-27](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Staunton_Street_Shing_Wong_Street_PMQ_February_2020_SS2_05.jpg) | 39.jpg 與 12.jpg 顯示突端翼深綠多格鋼窗為深色通透反光玻璃，隱約透出暗調室內。 | 39-r1.jpg 與 view-staunton.png 的寬窗呈明亮不透明白底配紅橙色方塊，顯得如紙面貼紙。 | 一般 | 將突端翼寬窗改為深色半透明反光玻璃並透出柔和暗調室內深度，移除白底紅方格貼圖。 | 1→2 | 複核者確認已修正 |
+| 鴨巴甸街正門大樹樹種花壇及花園／空中花園綠植質感 | 綠植 | [2022-05-02](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%A3%AB%E4%B8%B9%E9%A0%93%E8%A1%97_Staunton_Street_PMQ_void_tree_May_2022_Px3_01.jpg) | 02.jpg、13.jpg 與 42.jpg 顯示中庭入口大樹為高挑深皮細幹喬木，疏朗亮綠樹冠高逾三四樓，基部為寬闊石邊花壇與圓形修剪矮籬；16.jpg、19.jpg、37.jpg 與 50.jpg 則為茂密灌木、蕨類、扇葉棕櫚與竹林。 | 入口大樹誤用矮胖淺灰樹皮榕樹配窄小白環花槽，近拍樹幹貼圖模糊拉絲（31-r1.jpg）且擋住 20-r1.jpg 視角；荷李活道草坪過於螢光平塗（16-r1.jpg），會所與中庭灌木成透明網格圓球（21-r1.jpg、43-r1.jpg），PLATEAU 木板過橘紅且綠帶偏疏（37-r1.jpg、50-r1.jpg）。 | 一般 | 換用高挑深色樹皮疏冠喬木並擴大石邊花壇矮籬；將十字片圓球與尖刺草叢替換為密實成簇的灌木、蕨類與棕櫚；調低 PLATEAU 木棧道彩度並加厚邊緣綠植。 | 1→2 | 複核者確認已修正 |
+| 地下展示廊玻璃亭、PLATEAU 導覽牌、正門黑底門牌及 A 座水牌 | 標誌構件 | [2022-05-02](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%A3%AB%E4%B8%B9%E9%A0%93%E8%A1%97_Staunton_Street_PMQ_void_May_2022_Px3_01.jpg) | 11.jpg 地下展示廊為細緻不鏽鋼框玻璃亭配青綠圖文貼膜；19.jpg PLATEAU 導覽牌版面具左上 PMQ 元創方標誌、中央全區平面圖與下方八個圓形規條圖示；13.jpg 正門黑底門牌採獨特手寫風字體並鎖於前後錯落直條鋼閘；31.jpg BLOCK A STAUNTON 為獨立木架樓層水牌。 | 地下展示廊過於簡陋如純白頂小盒（11-r1.jpg）；PLATEAU 導覽牌的 PMQ 大字跨線重疊且地圖被空白大藍圓取代（19-r1.jpg）；正門門牌用普通無襯線體且鋼閘直條無錯落（13-r1.jpg）；A 座水牌縮成外牆小白牌藏在樹幹後（31-r1.jpg）。 | 一般 | 依 11.jpg 細化地下展示廊不鏽鋼框與青綠貼膜；依 19.jpg 重繪 PLATEAU 導覽牌地圖與文字排版；依 13.jpg 重做手寫風門牌與前後錯落金屬直條閘門，並修正 A 座標示位置。 | 1→2 | 複核者確認已修正 |
+| Qube 二樓室內天花桁架與展場陳設 | 室內 | [2017-03-03](https://commons.wikimedia.org/wiki/File:PMQ_QUBE_Interior_201703.jpg) | 49.jpg 顯示 Qube 室內為黑色外露鋼桁架天花、燈軌投影機、矩形懸吊白條燈、粗糙混凝土柱與深色舞台布幕。 | 49-r1.jpg 天花為純黑平板，場內立滿無印刷純白厚板展架，缺乏真實空間細節。 | 輕微 | 在 Qube 室內補上深色天花桁架與射燈軌層次，並為展板與地板加入柔和質感及圖文細節。 | 1→2 | 複核者確認已修正 |
+| 荷李活道轉角消防栓顏色、路口黃格線及城皇街轉角欄柱穿插 | 周邊 | [2015-05-04](https://commons.wikimedia.org/wiki/File:Hollywood_Road_201505.jpg) | 46.jpg 顯示荷李活道與鴨巴甸街轉角設一紅一藍雙消防栓與完整黃色路口網格線；39.jpg 城皇街轉角欄杆整潔無穿插。 | 46-r1.jpg 轉角錯置黃色消防栓且缺黃格標線、遠端路面突兀切入藍天；39-r1.jpg 左下紅欄柱穿插擋土牆石塊。 | 輕微 | 依 46.jpg 改為紅藍雙消防栓、補繪轉角黃格線並柔化道路邊界收口；清理 39-r1.jpg 紅欄柱與石牆穿插。 | 1→2 | 複核者確認已修正 |
+| 多組對照機位未對準及荷李活道北段／城皇街缺新近實景照 | 街上看 | [2015-10-21](https://commons.wikimedia.org/wiki/File:PMQ_Overview_201510.jpg) | 20.jpg 仰望天幕、22.jpg 荷李活道街角、24.jpg 鴨巴甸街斜坡、42.jpg 中庭望大樹均具明確對應機位；另荷李活道現有相片均為 2014–2015 舊照且缺北段玻璃升降機塔實景，城皇街亦缺完整立面照。 | 20-r1.jpg 機位被樹冠遮死、22-r1.jpg 誤用高位正視、24-r1.jpg 對錯中庭入口、42-r1.jpg 方向相反、12-r1.jpg 過於平正，影響逐項核對。 | 輕微 | 修正 12.jpg、20.jpg、22.jpg、24.jpg、42.jpg 的對照機位；另補充 2020 年後荷李活道（含玻璃升降機塔）與城皇街完整外立面實景照供次輪核實。 | 1→2 | 複核者確認已修正 |
+| 城皇街石牆樹攀牆根系形態 | 綠植 | [2015-12-06](https://commons.wikimedia.org/wiki/File:Tree_growing_on_a_wall,_Shing_Wong_Street,_Hong_Kong_-_20151206-01.jpg) | 35.jpg 與 51.jpg 顯示石牆榕樹氣根呈自然蜿蜒分岔網狀緊貼花崗岩石縫，粗細錯落且無筆直硬棒探出石牆外。 | 35-r2.jpg 與 51-r2.jpg 雖已補建攀牆根系，但根條排列偏均勻筆直似梳齒，且 51-r2.jpg 頂端有數段短淡色橫枝微探出石壓頂外緣。 | 輕微 | 日後順手微調石牆根系彎曲分岔變化並將頂端探出短枝貼回石壓頂內側，無需單獨重開一輪。；保留原因：屬輕微植物氣根細部形態近似，全數 12 項指標已達合格，依獨立盲審建議保留記錄。 | 2 | 保留 |
+| 鴨巴甸街紅陶門廊右側垂藤排列 | 綠植 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93%E5%B7%B2%E5%A9%9A%E8%AD%A6%E5%AF%9F%E5%AE%BF%E8%88%8D_Hollywood_Road_Police_R_%26_F_Married_Quarters_February_2025_R12S_01.jpg) | 32.jpg 顯示紅陶門廊頂緣與右側柱面披覆連片濃密、帶枯紅褐與深綠交錯的自然爬牆虎藤簾。 | 32-r2.jpg、22-r2.jpg 與 46-r2.jpg 在門廊右側立面以四條等距筆直亮綠豎條呈現垂藤，略顯規整。 | 輕微 | 日後可將四條豎藤融合為疏密不均、略帶枯紅褐層次的自然披覆藤簾，無需為此重開一輪。；保留原因：屬輕微垂藤排布規整度近似，全數 12 項指標已達合格，依獨立盲審建議保留記錄。 | 2 | 保留 |
+
+### 招牌和文字
+
+| 模型上的文字 | 結論 | 依據 |
+|---|---|---|
+| BKK | 照片讀得到 | [2024-03-22](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%98%87%E8%B1%AA%E5%8D%80_Soho_%E5%A3%AB%E4%B8%B9%E9%A0%93%E8%A1%97_Staunton_Street_PMQ_night_March_2024_R12S_03.jpg) |
+| BLOCK A | 照片讀得到 | [2024-03-22](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%98%87%E8%B1%AA%E5%8D%80_Soho_%E5%A3%AB%E4%B8%B9%E9%A0%93%E8%A1%97_Staunton_Street_PMQ_night_March_2024_R12S_01.jpg) |
+| STAUNTON | 照片讀得到 | [2024-03-22](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%98%87%E8%B1%AA%E5%8D%80_Soho_%E5%A3%AB%E4%B8%B9%E9%A0%93%E8%A1%97_Staunton_Street_PMQ_night_March_2024_R12S_01.jpg) |
+| PMQ | 照片讀得到 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93%E5%B7%B2%E5%A9%9A%E8%AD%A6%E5%AF%9F%E5%AE%BF%E8%88%8D_Hollywood_Road_Police_R_%26_F_Married_Quarters_February_2025_R12S_01.jpg) |
+| kapok → | 照片讀得到 | [2022-05-20](https://commons.wikimedia.org/wiki/File:PMQ_20-05-2022(3).jpg) |
+| GUSTACI | 照片讀得到 | [2022-05-20](https://commons.wikimedia.org/wiki/File:PMQ_20-05-2022(2).jpg) |
+| BLOCK | 照片讀得到 | [2022-05-02](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%A3%AB%E4%B8%B9%E9%A0%93%E8%A1%97_Staunton_Street_PMQ_void_May_2022_Px3_02.jpg) |
+| HOLLYWOOD | 照片讀得到 | [2022-05-02](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%A3%AB%E4%B8%B9%E9%A0%93%E8%A1%97_Staunton_Street_PMQ_void_May_2022_Px3_02.jpg) |
+| 元創方 | 照片讀得到 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93%E5%B7%B2%E5%A9%9A%E8%AD%A6%E5%AF%9F%E5%AE%BF%E8%88%8D_Hollywood_Road_Police_R_%26_F_Married_Quarters_February_2025_R12S_01.jpg) |
+| 鴨巴甸街 | 照片讀得到 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93%E5%B7%B2%E5%A9%9A%E8%AD%A6%E5%AF%9F%E5%AE%BF%E8%88%8D_Hollywood_Road_Police_R_%26_F_Married_Quarters_February_2025_R12S_01.jpg) |
+| Aberdeen | 照片讀得到 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93%E5%B7%B2%E5%A9%9A%E8%AD%A6%E5%AF%9F%E5%AE%BF%E8%88%8D_Hollywood_Road_Police_R_%26_F_Married_Quarters_February_2025_R12S_01.jpg) |
+| Street | 照片讀得到 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93%E5%B7%B2%E5%A9%9A%E8%AD%A6%E5%AF%9F%E5%AE%BF%E8%88%8D_Hollywood_Road_Police_R_%26_F_Married_Quarters_February_2025_R12S_01.jpg) |
+| 鴨巴甸街 35 號 | 照片讀得到 | [2022-05-02](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_PMQ_name_sign_n_tree_May_2022_Px3_01.jpg) |
+| 35, Aberdeen Street | 照片讀得到 | [2022-05-02](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_PMQ_name_sign_n_tree_May_2022_Px3_01.jpg) |
+| ABERDEEN STREET | 照片讀得到 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93%E5%B7%B2%E5%A9%9A%E8%AD%A6%E5%AF%9F%E5%AE%BF%E8%88%8D_Hollywood_Road_Police_R_%26_F_Married_Quarters_February_2025_R12S_01.jpg) |
+| 街甸巴鴨 | 照片讀得到 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93%E5%B7%B2%E5%A9%9A%E8%AD%A6%E5%AF%9F%E5%AE%BF%E8%88%8D_Hollywood_Road_Police_R_%26_F_Married_Quarters_February_2025_R12S_01.jpg) |
+| Shing Wong Street | 照片讀得到 | [2020-02-27](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Staunton_Street_Shing_Wong_Street_PMQ_February_2020_SS2_05.jpg) |
+| 城皇街 2-14 | 照片讀得到 | [2020-02-27](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Staunton_Street_Shing_Wong_Street_PMQ_February_2020_SS2_05.jpg) |
+| STOP | 照片讀得到 | [2015-10-21](https://commons.wikimedia.org/wiki/File:PMQ_Overview_201510.jpg) |
 
 ## 空間抽查
 
 | 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
 |---|---|---|---|---|
-| 鴨巴甸街 35 號入口水平貫穿開敞中庭直達懸空 Qube 東南側白色轉換大樑 | -8.70,12.15,39.0 | 0,0,-1 | 42.0 | 43.6 |
-| Qube 下方開放空間橫向貫通 Hollywood 至 Staunton 地下商舖立面 | -1.20,7.50,-17.0 | -1,0,0 | 17.5 | 18.8 |
-| Qube 正下方中庭地坪垂直向上量測 5.8 米淨高底板 | -8.70,6.20,-17.0 | 0,1,0 | 4.9 | 5.5 |
-| 橫跨開敞中庭穿入 Staunton 座 2/F 開放式長廊直抵內退工作室玻璃牆 | 0.20,14.40,16.5 | -1,0,0 | 19.8 | 21.1 |
-| 荷李活道下平台花園水平望向 1889 年中央書院花崗岩毛石擋土牆（1–12 方格處） | 36.0,3.40,-16.8 | -1,0,0 | 14.8 | 16.2 |
-| 士丹頓街 1889 年雙花崗岩門柱入口穿入 Staunton 座外立面凹入露台 | -42.0,11.20,-12.6 | 1,0,0 | 9.2 | 10.6 |
+| 鴨巴甸街 35 號入口水平貫穿開敞中庭直達懸空 Qube 東南側白色轉換大樑 | -8.70,11.25,39.0 | 0,0,-1 | 42.0 | 43.6 |
+| Qube 下方開放空間橫向貫通 Hollywood 至 Staunton 地下商舖立面 | -1.20,6.60,-17.0 | -1,0,0 | 17.5 | 18.8 |
+| Qube 正下方中庭地坪垂直向上量測 5.8 米淨高底板 | -8.70,5.30,-17.0 | 0,1,0 | 4.9 | 5.5 |
+| 橫跨開敞中庭穿入 Staunton 座 2/F 開放式長廊直抵內退工作室玻璃牆 | 0.20,13.50,16.5 | -1,0,0 | 19.8 | 21.1 |
+| 荷李活道下平台花園水平望向 1889 年中央書院花崗岩毛石擋土牆（1–12 方格處） | 36.0,3.00,-16.8 | -1,0,0 | 14.8 | 16.2 |
+| 士丹頓街 1889 年雙花崗岩門柱入口穿入 Staunton 座外立面凹入露台 | -42.0,10.30,-12.6 | 1,0,0 | 9.2 | 10.6 |
 
 ## 現況
 
-- 已核對方向與部位：鴨巴甸街正門與斜坡跌級圍牆、雙座平行 7 層現代主義立面（中庭開敞長廊、多格深綠廚窗、外牆 14 凹入露台與雙條百葉氣窗、四座內角圓形百葉舷窗塔）、懸空玻璃展覽館 Qube 與點支幕牆、4/F Plateau 竹林條木空中花園、跨中庭 6 榀拱形三弦鋼管玻璃天幕、地下展示廊入口亭與透視地基天窗、荷李活道 1889 年花崗岩毛石擋土牆（含 1–12 號方格）、22 級中央書院花崗岩石階、獨立玻璃升降機塔天橋、紅陶轉角門廊、兩層前中區少年警訊會所、士丹頓街花崗岩門柱及 PMQ 鏤空大門、城皇街階梯及中環夜市燈光視角。
-- 仍為估計或未核實之處：各樓層確切建築施工標高（無公開竣工圖則，依古蹟辦四級平台 mPD 與三組實景疊圖校準）；城皇街西北側低層細部（受緊鄰建築遮擋未取得正面全景照）；工作室內部隔間及陳設採簡化暖光空間示意。
-- Blender 混合重建：使用 Blender 5.2.6 LTS 執行 `npm run hybrid -- pmq --rebuild`，五支腳本（`courtyard_truss.py`、`porthole_window.py`、`granite_pillar.py`、`pmq_gate_logo.py`、`qube_spider_fin.py`）全數重建位元組一致且零 `__pycache__`，雙近景同步掛接 `pmqCourtyardTruss × 6`、`pmqPortholeWindow × 22`、`pmqGranitePillar × 4`、`pmqGateLogo × 3`、`pmqQubeSpiderFin × 22`（共 57 實例），遠景模型零載入近景資產。
-- 檢查結果：遠景模型 46,852 三角面 / 45 次繪製 / 45 KB 腳本（遠低於 200k / 150 / 100 KB 預算）；地圖近景與單體面數完全一致（157,840 面），6 條空間抽查於雙近景全數通過，縮圖 `src/thumbs/pmq.png` 為 27 KB（< 300 KB）；已於桌面與模擬手機逐張目視複核全部 `inspect` 截圖、三組實景 `compare` 疊圖與 `review.html`，未於實體手機實測。
+- 已核對方向與部位：已完成第 2 輪全面修正（獨立盲評 12/12 通過、22/22 確認）並按主線字體規範為鴨巴甸街 35 號門牌補入 `'Kaiti TC'`（第 3 輪模型版本 `fe4197ce358d01b834d4`，經獨立盲審第 3 輪複核確認 12/12 合格、門牌楷書字形清晰無裁切且全數八向行人視角零退步），逐項修妥全部 22 項差異、撤除 3 句照片遮擋文字、修正鴨巴甸街路牌右至左「街 甸 巴 鴨」排版，並涵蓋 52 張實景照與 16 張行人眼高視角。
+- 仍為估計或未核實之處：各樓層確切竣工施工標高（無公開圖則，依四級平台 mPD 與實景校準）；城皇街西北側低層局部及 2014 年活化後雙座屋頂俯視細部（缺乏最新高空俯照）；第 2 輪獨立盲評（`1fd4b51c165a763c6d34`，`PMQ Blind Reviewer`）已確認全部 **12／12 項合格**、首輪全部 **22／22 項差異修妥**、新增路牌「街甸巴鴨」及 2 張新照核實無誤，僅餘 2 項輕微植物形態細部近似依複核建議保留記錄。
+- Blender 混合重建：使用 Blender 5.2.6 LTS 執行 `npm run hybrid -- pmq --rebuild`，五支腳本（均設 `stable=True`，其中 `courtyard_truss.py` 與 `qube_spider_fin.py` 已於第 2 輪重鑄修正弧度與內置肋身）全數重建位元組一致且零 `__pycache__`，雙近景同步掛接 57 件實例，遠景模型零載入近景資產。
+- 檢查結果：遠景模型 13,308 三角面 / 27 次繪製 / 19 KB 腳本（遠低於 200k / 150 / 100 KB 預算）；近景單體 374,855 面 / 地圖近景 370,123 面（< 600k）、小而密構件 0.0%、大面平塗 0.1%、`terrain` 為 0 / 0、`scope` 為 `Shared: 0`、`links` 36 條連結 0 條失效；6 條空間抽查全部通過，8/8 `eye-street-r2.jpg` 與 8/8 `eye-near-r2.jpg` 行人視角全數正常落地，縮圖 `src/thumbs/pmq.png` 已更新，第 2 輪獨立盲評全數 12／12 項合格。
 
 ## 學到甚麼
 
-1. `makeLandmarkParts` 的 `slab()` 與 `face()` 輔助函式僅輸出頂點座標而不生成 UV，若將帶 Canvas 貼圖的毛石牆材質套用於斜坡護土裙邊會取樣單像素而反黑；將帶 UV 的垂直 1889 毛石牆（以 `box` / `edge.panel` 構築）與使用世界座標程序化 `hk.masonry` 的斜坡護土裙邊分離材質，能同時保有多色毛石層次與無失真斜坡接縫。
-2. 面對坡地建築群（士丹頓街至荷李活道落差 7.8 m），單靠 OSM `building:levels` 標籤容易將地下儲物／坡底層重複計入地上層數；透過 `npm run compare` 與 2024 士丹頓街正面實景疊圖可直接抓出 1 層偏差並將雙座校回真實的 7 層高度。
-3. 開放式長廊的夜間暖光若僅在透明度不足的反射玻璃後方放置發光板，會被外層玻璃完全遮蔽；同步為工作室玻璃與展覽室內背景設定隨 `setPreviewView("night")` 切換的自發光強度，才能重現元創方夜間多層燈火通明的層次。
+1. 在深色無地形地圖上呈現落差 7.8 m 的中環坡地建築群時，高身外包護土牆會形成突兀的「底座石板」；將擋土牆限定於場地內部真實存在的 1889 年單面外露花崗岩毛石牆（不繪製埋土背面以免正交投影穿幫），並以世界座標透明漸隱且調暗反照率的四面斜坡街道與階梯向外收邊，能讓建築群於地圖與單體皆自然落地。
+2. 面對開放式玻璃展館（The Qube）與內退商舖櫥窗，不可套用帶摩天大樓倒影的幕牆反射材質，否則會像貼上高樓海報般遮蔽內部展廳；改採物理菲涅耳清透玻璃著色，方能於日夜皆通透展現內部 LED 燈框、展桌與店舖進深。
+3. 夜景要有層次，環境主光 `lightScale` 須壓低至 `[0.07, 0.10, 0.17]` 讓外立面自然退入夜藍陰影，同時按樓層與空間分級（中庭地面層暖金反射、1/F–4/F 走廊天花白光燈管與明暗交替工作室、頂層較暗走廊、透光 Qube 展廳），才不會整座發灰扁平。
+4. 歷史牆面上的油漆標記（如 1889 年毛石牆 1–12 號方格）應以透明底 Canvas 貼花直繪於世界座標程序毛石牆上，避免以不透明色塊貼圖打斷真實石砌紋理。

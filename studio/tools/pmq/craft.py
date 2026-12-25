@@ -185,4 +185,5 @@ class Craft:
             factory,
             out_path,
             f"PMQ Central Hong Kong. Generated from studio/tools/pmq/{script_name}",
+            stable=True,
         )

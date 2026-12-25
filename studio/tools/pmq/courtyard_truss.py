@@ -19,10 +19,10 @@ from craft import Craft
 c = Craft()
 
 HALF_SPAN = 9.31
-CAMBER = 1.68
-DEPTH_MID = 0.88
-DEPTH_END = 0.34
-TOP_HALF_D = 0.36
+CAMBER = 1.18
+DEPTH_MID = 0.72
+DEPTH_END = 0.30
+TOP_HALF_D = 0.30
 N_BAYS = 12
 
 
@@ -40,11 +40,11 @@ def truss_depth(u):
 u_samples = [-HALF_SPAN + 2.0 * HALF_SPAN * i / 24 for i in range(25)]
 for sd in (-1, 1):
     top_pts = [(u, arch_y(u), sd * TOP_HALF_D) for u in u_samples]
-    c.tube_path(top_pts, 0.068, segs=8, cap_ends=True)
+    c.tube_path(top_pts, 0.056, segs=8, cap_ends=True)
 
 # 2. Single arched lower tension chord centered at d = 0
 bot_pts = [(u, arch_y(u) - truss_depth(u), 0.0) for u in u_samples]
-c.tube_path(bot_pts, 0.076, segs=8, cap_ends=True)
+c.tube_path(bot_pts, 0.064, segs=8, cap_ends=True)
 
 # 3. Triangular 3D tubular web diagonals & top transverse struts across 12 bays
 bay_us = [-HALF_SPAN + 2.0 * HALF_SPAN * i / N_BAYS for i in range(N_BAYS + 1)]

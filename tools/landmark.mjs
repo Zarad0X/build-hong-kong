@@ -22,6 +22,7 @@ import {atlasRoutes, lintRegistry, loadRegistry, reserved, root, slug, source} f
 import {atlasContext} from "./sandbox.mjs";
 import {mapCost, newLandmark, overBudget, readBudget, sceneryOf} from "./budget.mjs";
 import {version} from "./quality.mjs";
+import {measureAside} from "./measure.mjs";
 import {checkNote, legacyNotes} from "./notes.mjs";
 import {citedFiles, takenOn} from "./match-core.mjs";
 
@@ -211,7 +212,9 @@ async function makeThumb(id){
   console.log(`src/thumbs/${id}.png`);
 }
 
-async function inspect(id){
+// `quick` is for the hours in between: every number and the six-sided sheet, no viewer, no map. The report that
+// `npm run review` reads is only written by the full run.
+async function inspect(id,quick=false){
   const place=await placeFor(id);
   const reviewed=await version(place);
   const errors=[],warnings=[],notes=[],captured=[];
@@ -233,16 +236,23 @@ async function inspect(id){
   if(!place.closeUp) errors.push(`${id}: no "closeUp" in src/landmarks/${id}/landmark.json, so the map never swaps in the finished exterior and the landmark stays flat when approached. Add closeUp:[<widest side in metres>, 30, 78] and build the "mapExterior" detail. See docs/architecture.md.`);
   const folder=path.join("shots",id);
   await mkdir(path.join(root,folder),{recursive:true});
-  let stats;
-  await withAtlas(async(page,url)=>{
+  // The viewer and the map each get a browser and run side by side: together they are most of the time this takes.
+  const aside=["detail","site"].map(job=>measureAside(job,place));
+  // Awaited further down; until then a failure must not count as unhandled.
+  for(const job of aside) job.catch(()=>{});
+  let stats,measured;
+  const front=new Promise(done=>{measured=done;});
+  const single=withAtlas(async(page,url)=>{
     await openAtlas(page,url+"?map=overview",[id]);
     try{stats=await page.evaluate(measure(id));}
     catch(error){errors.push(`${id}: the generator threw. ${error.message.split("\n")[0]}`);return;}
+    measured();
     const edge=await page.evaluate(groundEdge(id));
     notes.push(`edge    ${Math.round(edge.share*100)}% of the ground's outer edge (${Math.round(edge.metres)} m) is cut off rather than faded (−Z ${edge.sides.north} m, +X ${edge.sides.east} m, +Z ${edge.sides.south} m, −X ${edge.sides.west} m)`);
     if(edge.share>.5&&edge.metres>40) warnings.push(`${id}: ${Math.round(edge.share*100)}% of the site ends in a hard edge. Past the far pavement let the ground fade out (PLAYBOOK「地盤邊緣」), or end it at a real edge such as a quay or a wall and say so in the note.`);
     await writeFile(path.join(root,folder,"sheet.png"),png(await page.evaluate(sheet(id,place.azimuth,place.heading))));
 
+    if(quick) return;
     const views=(place.views??[]).map(view=>view[0]);
     async function viewer(name,phone){
       await page.resize(phone?390:1280,phone?844:800,phone?2:1,phone);
@@ -250,7 +260,7 @@ async function inspect(id){
       if(!await page.waitFor(`document.getElementById("inspector").open&&document.querySelector("#model-stage canvas")`,25000)){
         errors.push(`${id}: the single-model viewer did not open at ?building=${id}.`);return;
       }
-      await page.sleep(1200);
+      await page.settled(600);
       await page.screenshot(path.join(root,folder,`${name}.png`));
       if(phone) return;
       for(const view of views){
@@ -267,7 +277,9 @@ async function inspect(id){
     }
     await viewer("viewer",false);
     await viewer("viewer-phone",true);
-
+    for(const message of new Set(page.errors)) errors.push(`${id}: page error. ${String(message).split("\n")[0]}`);
+  }).finally(()=>measured());
+  const onMap=quick?null:withAtlas(async(page,url)=>{
     // `hash` picks the camera. Returns false when the base map never arrived.
     async function map(name,phone,hash=`#${id}`,alone=false){
       await page.resize(phone?390:1280,phone?844:800,phone?2:1,phone);
@@ -279,7 +291,7 @@ async function inspect(id){
       }
       const tiles=await page.waitFor(`document.getElementById("map").dataset.tiles==="true"`,30000);
       if(!tiles) warnings.push(`${id}: the base map did not load (it needs the network), so ${name}.png shows the model without streets.`);
-      await page.sleep(4200);
+      await page.settled();
       await page.screenshot(path.join(root,folder,`${name}.png`));
       return tiles;
     }
@@ -302,13 +314,15 @@ async function inspect(id){
     }
     if(!picked) warnings.push(`${id}: could not find the model under the pointer on the map. If every group is listed in "scenery", nothing is left to click.`);
     await map("map-phone",true);
+    await front;
+    if(!stats) return;
     // Close to the ground in front of the building, where the finished exterior has to hold up.
     // The surrounding city blocks are left out of this one shot: in a narrow street they would be all it shows.
     // A broad site is framed as if it were a single frontage, or the shot would not be close at all.
     const frontage=Math.min(place.breadth,60);
     // Aim at the model's own front edge: breadth is its long side, which may not be its depth.
-    const front=(place.heading+180)*Math.PI/180,off=Math.max(4,stats.map.max[2])*.8;
-    const near=[place.coordinates[0]+Math.sin(front)*off/(111320*Math.cos(place.coordinates[1]*Math.PI/180)),place.coordinates[1]+Math.cos(front)*off/110574];
+    const facing=(place.heading+180)*Math.PI/180,off=Math.max(4,stats.map.max[2])*.8;
+    const near=[place.coordinates[0]+Math.sin(facing)*off/(111320*Math.cos(place.coordinates[1]*Math.PI/180)),place.coordinates[1]+Math.cos(facing)*off/110574];
     await map("map-close",false,`#@${near[0].toFixed(6)},${near[1].toFixed(6)},${Math.min(19.6,Math.log2(72557/(frontage*1.5/800))).toFixed(2)},${Math.round(place.heading)},56`,true);
     // Straight down with north up: does it sit on its plot, and does the front face the right street?
     const [lng,lat]=place.coordinates;
@@ -316,21 +330,22 @@ async function inspect(id){
     await map("map-top",false,`#@${lng},${lat},${zoom.toFixed(2)},0,0`);
     for(const message of new Set(page.errors)) errors.push(`${id}: page error. ${String(message).split("\n")[0]}`);
   });
+  // Both are waited for even when one fails, so that no browser is left running.
+  for(const part of await Promise.allSettled([single,onMap])) if(part.status==="rejected") throw part.reason;
 
   if(stats) judge(place,stats,warnings,notes);
   // Where the viewer model's triangles go, measured without the browser (tools/detail.mjs).
-  const {detailReport,detailProblems,readDetailBaseline,table}=await import("./detail.mjs");
-  const detail=await detailReport(place);
+  const {detailProblems,readDetailBaseline,table}=await import("./detail.mjs");
+  const detail=await aside[0];
   const spent=detailProblems(id,detail,await readDetailBaseline());
   warnings.push(...spent.warnings);errors.push(...spent.problems);
   if(detail.aged.area>200&&detail.aged.share<.3)warnings.push(`${id}: ${Math.round(detail.aged.share*100)}% of the large walls, roofs and floors (${detail.aged.area} m², glass left out) use the shared weathering. If the photographs show runs, stains or dark covered ways, lay HK_PROPS.weather over them (docs/props.md); if the building is new and clean, say so in the note.`);
   // Holes in the ground, parts that touch nothing, walls without ground (tools/site.mjs).
-  const {readSiteBaseline,siteProblems,siteReport,summary}=await import("./site.mjs");
-  const ctx=await atlasContext();await ctx.HK_LOADER.load(id,"close");
-  const site=siteReport(ctx,ctx.buildHongKongLandmark(id)),found=summary(site);
+  const {readSiteBaseline,siteProblems,summary}=await import("./site.mjs");
+  const site=await aside[1],found=summary(site);
   notes.push(`site    ${found.holes} holes in the ground, ${found.floating} parts that touch nothing, ${Math.round(found.barefoot*100)}% of the walls without ground beside them`);
   errors.push(...siteProblems(id,site,await readSiteBaseline()));
-  await writeFile(path.join(root,folder,"report.json"),JSON.stringify({id,version:reviewed,captured,stats,errors,warnings},null,2)+"\n");
+  if(!quick) await writeFile(path.join(root,folder,"report.json"),JSON.stringify({id,version:reviewed,captured,stats,errors,warnings},null,2)+"\n");
 
   console.log(`\n${place.name} · ${place.english} (${id})\n`);
   for(const note of notes) console.log("  "+note);
@@ -981,7 +996,7 @@ const [command,...args]=process.argv.slice(2);
 try{
   if(command==="new") await scaffold(args);
   else if(command==="inspect"&&args[0]==="--all") await audit();
-  else if(command==="inspect") await inspect(args[0]);
+  else if(command==="inspect") await inspect(args.find(arg=>!arg.startsWith("--")),args.includes("--quick"));
   else if(command==="thumb") await makeThumb(args[0]);
   else if(command==="outline") await outline(args);
   else if(command==="compare") await compare(args);

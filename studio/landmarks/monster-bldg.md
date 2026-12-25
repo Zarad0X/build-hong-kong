@@ -152,7 +152,7 @@
 
 | 模型上的文字 | 結論 | 依據 |
 |---|---|---|
-| 中環（港澳碼頭） | 另有來源 | https://zh.wikipedia.org/wiki/%E5%9F%8E%E5%B7%B42%E7%B7%9A — 城巴 2 號線沿鰂魚涌英皇道（怪獸大廈／海景樓門前）往「中環（港澳碼頭）」之官方路線目的地（refs 實照中巴士目的地牌未可辨認）。 |
+| 中環（港澳碼頭） | 另有來源 | https://en.wikipedia.org/wiki/Citybus_Route_2 — 城巴 2 號線沿鰂魚涌英皇道（怪獸大廈／海景樓門前）往「中環（港澳碼頭）」之官方路線目的地（refs 實照中巴士目的地牌未可辨認）。 |
 | CENTRAL | 另有來源 | https://en.wikipedia.org/wiki/Citybus_Route_2 — 城巴 2 號線沿鰂魚涌英皇道往中環（Central）之官方英文路線目的地（refs 實照中巴士目的地牌未可辨認）。 |
 | 鰂魚涌寵物診所 | 照片讀得到 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Yick_Fat_Building_Lobby_2018.jpg) |
 | QUARRY BAY | 照片讀得到 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Yick_Fat_Building_Lobby_2018.jpg) |
@@ -176,11 +176,11 @@
 | YICK FAT BUILDING | 照片讀得到 | [2024-11](https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg) |
 | 大家樂 Café de Coral | 照片讀得到 | [2022-07-10](https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part1.jpg) |
 | 益昌大廈 1046 | 另有來源 | https://zh.wikipedia.org/wiki/%E6%80%AA%E7%8D%B8%E5%A4%A7%E5%BB%88 — 益昌大廈官方中文名稱及鰂魚涌英皇道 1046 號官方門牌。 |
-| YICK CHEONG BUILDING | 另有來源 | https://en.wikipedia.org/wiki/Monster_Building_(Hong_Kong) — 益昌大廈官方英文大廈名稱（Yick Cheong Building）。 |
+| YICK CHEONG BUILDING | 另有來源 | https://zh.wikipedia.org/wiki/%E6%80%AA%E7%8D%B8%E5%A4%A7%E5%BB%88 — 益昌大廈官方英文大廈名稱（Yick Cheong Building）。 |
 | 福昌樓 1032–1044 | 另有來源 | https://www.midland.com.hk/ — 福昌樓官方中文名稱及鰂魚涌英皇道 1032–1044 號門牌（亦見香港維基「怪獸大廈」及美聯物業屋苑資料庫）。 |
-| FOOK CHEONG BUILDING | 另有來源 | https://en.wikipedia.org/wiki/Monster_Building_(Hong_Kong) — 福昌樓官方英文大廈名稱（Fook Cheong Building）。 |
+| FOOK CHEONG BUILDING | 另有來源 | https://zh.wikipedia.org/wiki/%E6%80%AA%E7%8D%B8%E5%A4%A7%E5%BB%88 — 福昌樓官方英文大廈名稱（Fook Cheong Building）。 |
 | 海山樓 · 海景樓 | 照片讀得到 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Montane_Mansion_Lobby_2018.jpg) |
-| MONTANE · OCEANIC | 另有來源 | https://en.wikipedia.org/wiki/Monster_Building_(Hong_Kong) — 海山樓（Montane Mansion）與海景樓（Oceanic Mansion）官方英文大廈名稱簡稱。 |
+| MONTANE · OCEANIC | 另有來源 | https://zh.wikipedia.org/wiki/%E6%80%AA%E7%8D%B8%E5%A4%A7%E5%BB%88 — 海山樓（Montane Mansion）與海景樓（Oceanic Mansion）官方英文大廈名稱簡稱。 |
 | NCB 南洋商業銀行 | 照片讀得到 | [2022-07-10](https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part2.jpg) |
 | NCB南洋商業銀行 | 照片讀得到 | [2018-03-11](https://commons.wikimedia.org/wiki/File:Fook_Cheong_Building_201803.jpg) |
 | 大眾銀行 (香港) | 照片讀得到 | [2022-07-10](https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part2.jpg) |
@@ -234,7 +234,7 @@
 - 已核對方向與部位：五座連體 E 形平面（海景樓、海山樓、福昌樓、益昌大廈、益發大廈）、三區校準舊油漆混凝土灰泥外牆、中庭 4.95 m 緊貼帳篷落位之十八層彩色／暖米灰凸窗、英皇道連續懸挑水平層板與逐戶錯落不規則冷氣／花籠／多色斜簷篷／晾曬衣物、深暗多格鋁窗與夜間萬家燈火、24 厘米細格污舊水泥磚平台與八級入庭階梯不鏽鋼扶手、東庭三座 2020 白框防攀網籠剝落通風井（西庭無井）、無裁切 % Arabica 與全線寫實商舖室內、海山樓與益發貫通穿堂大堂（益發改平直光面啡磚並刪淨獸醫姓名）、東匯坊暖米白細縫鋁板與瘦高 3D 招牌及深凹入口、西端大眾銀行前混凝土行人天橋、雙線電車軌、風化紅褐色香港聯鎖磚行人路（地圖外緣平滑透明漸隱融入深色底圖）、依 2024 年 11 月五幅實景照升級之祐民街全段 3D 內凹景深地舖（金峰靚靚粥麵＋五組密集鍍鋅抽油煙風管陣與斑駁一樓外牆、美聯旺舖、豐達西藥房＋開放絲架印刷紙盒、大業特色粉麵茶餐廳＋3D 堂食室與膠簾紅櫈、路邊綠帆布木檔口、凱運裝修水電工程＋3D 座廁與木框潔具櫃、New Asia Mart＋3D 木框與鏤空紅膠籃架、祐民五金漆油＋鏽漬捲閘與實體角鐵鉸鏈掛鎖小門、Salon＋暖光開放陳列櫃／美髮椅鏡牆／黃磚地台與粉心地墊）連全部立體招牌盒、門檻梯級與地墊、祐民街對面紅磚行人路護欄與共用街樹（`HK_PROPS.tree` + `HK_PROPS.garden`，全面撤除地圖及近景圓球樹）、不對稱熱帶高株盆栽、轉角圓角冠頂連天台機房與三座球頂水箱。
 - 仍為估計或未核實之處：未取得屋宇署竣工施工圖，各層確切淨高、海山樓西側面向鰂魚涌街的低層細節及部分天台次要雜物由多角度照片與正射影像反推推定；個別住宅窗口冷氣機、窗簾與晾衫位置採代表性取樣；凡參考照無法辨讀字樣之地舖一律留空純色門楣或純櫥窗／捲閘，不作任何字面捏造。
 - Blender 混合重建：使用 Blender 5.2.6 LTS 執行 `npm run hybrid -- monster-bldg --rebuild`，六支腳本（`bay_module.py`、`east_pavilion_sign.py`、`courtyard_awning.py`、`podium_vent.py`、`courtyard_stairs.py`、`rooftop_dome.py`）全數重建字節一致，地圖近景與單體各掛接 `mbBayCanopy × 673`（324 面）、`mbEastPavilionSign × 1`（3,252 面）、`mbCourtyardAwning × 46`（460 面）、`mbPodiumVent × 3`（436 面）、`mbCourtyardStairs × 2`（240 面）、`mbRooftopDome × 3`（共 728 實例），遠景模型零洩漏，無 `__pycache__`。
-- 檢查結果：遠景模型 57,502 三角面、67 次繪製、80 KB 腳本（遠低於 200k / 150 / 100 KB 預算）；近景 593,523／單體 593,615 三角面（低於 60 萬預算，無 `close heavy` 提示）、0.0% 小而密部件、0.2% 平塗大面；掛載共用道具 `HK_PROPS.bus`（英皇道西行城巴 2 號線）、`HK_PROPS.tree`（鰂魚涌街西側 × 2 及祐民街對面 × 1，全面取代圓球樹）及 `HK_PROPS.garden`（祐民街對面闊葉行道樹 × 6）；`npm run studio -- notes monster-bldg`、`npm run terrain -- monster-bldg`（0 / 0）、`npm run scope -- origin/main`（Shared: 0）、`npm run links -- --changed origin/main`（20 條 0 dead）及 7/7 空間抽查全數通過；第七輪模型（`1c62ac8897315904da8c`）已刪除全部 8 項未由參考照直接辨讀之文字（停用巴士預設廣告、移除寵物診所營業時間字樣、移除中庭兩處反光／暗影難辨中文店名及美聯招租副標），全模型僅餘 64 條經實景核實文字，已獲獨立盲審第 7 輪全部 12/12 項合格與 27/27 項差異確認修正，`npm run ready -- --base origin/main` 全數 5 項檢查通過。
+- 檢查結果：遠景模型 57,502 三角面、67 次繪製、80 KB 腳本（遠低於 200k / 150 / 100 KB 預算）；近景 593,523／單體 593,615 三角面（低於 60 萬預算，無 `close heavy` 提示）、0.0% 小而密部件、0.2% 平塗大面；掛載共用道具 `HK_PROPS.bus`（英皇道西行城巴 2 號線）、`HK_PROPS.tree`（鰂魚涌街西側 × 2 及祐民街對面 × 1，全面取代圓球樹）及 `HK_PROPS.garden`（祐民街對面闊葉行道樹 × 6）；`npm run studio -- notes monster-bldg`、`npm run terrain -- monster-bldg`（0 / 0）、`npm run scope -- origin/main`（Shared: 0）、`npm run links -- --changed origin/main`（25 條 0 dead，含已替換兩條失效維基連結）及 7/7 空間抽查全數通過；第七輪模型（`1c62ac8897315904da8c`）已刪除全部 8 項未由參考照直接辨讀之文字（停用巴士預設廣告、移除寵物診所營業時間字樣、移除中庭兩處反光／暗影難辨中文店名及美聯招租副標），全模型僅餘 64 條經實景核實文字，已獲獨立盲審第 7 輪全部 12/12 項合格與 27/27 項差異確認修正，`npm run ready -- --base origin/main` 全數 5 項檢查通過。
 
 ## 學到甚麼
 

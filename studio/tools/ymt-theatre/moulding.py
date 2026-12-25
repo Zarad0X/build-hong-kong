@@ -121,7 +121,7 @@ class Builder:
             rows.append(self.row([(u + nu * t, y + ny * t, d) for t, d in section_td]))
         self.loft(rows, closed=closed, cap_ends=not closed)
 
-    def export(self, name, factory, bevel=0.0, split_angle=0.58):
+    def export(self, name, factory, bevel=0.0, split_angle=0.58, uv_fn=None, normals=False, stable=True):
         bpy.ops.wm.read_factory_settings(use_empty=True)
         mesh = bpy.data.meshes.new(name)
         mesh.from_pydata(self.verts, [], self.faces)
@@ -129,6 +129,10 @@ class Builder:
         bm.from_mesh(mesh)
         bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-5)
         bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+        if uv_fn is not None:
+            uv_layer = bm.loops.layers.uv.new("UVMap")
+            for face in bm.faces:
+                uv_fn(face, uv_layer)
         bm.to_mesh(mesh)
         bm.free()
 
@@ -152,4 +156,7 @@ class Builder:
             factory,
             out_path,
             f"Yau Ma Tei Theatre & Red Brick Building. Generated from studio/tools/ymt-theatre/{Path(sys.argv[sys.argv.index('-P')+1]).name}",
+            uv=uv_fn is not None,
+            normals=normals,
+            stable=stable,
         )

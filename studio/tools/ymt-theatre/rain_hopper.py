@@ -1,13 +1,12 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/ymt-theatre/rain_hopper.py -- src/landmarks/ymt-theatre/close/rain-hopper.js
-Sculpted 1895 Red Brick Building Victorian cast-iron rainwater hopper head & pipe socket
-(AAB #185 & photos 22/23/24/26/27).
+Sculpted 1895 Red Brick Building Victorian moulded rectangular/trapezoidal cast-iron rainwater hopper head
+& pipe socket (19.jpg, 42.jpg, 44.jpg — flat-fronted moulded rectangular box, NOT a smooth conical funnel).
 Local coords: (0,0,0) at center of wall backplate; pipe axis at d = +0.12 m, hopper y = -0.26..+0.24 m.
 """
 import sys
 
 sys.dont_write_bytecode = True
 
-from math import cos, sin, pi
 from pathlib import Path
 import bpy
 
@@ -16,25 +15,25 @@ from moulding import Builder
 
 b = Builder()
 
-# 1. Stepped Victorian cast-iron hopper body lofted from bottom pipe socket up to flared moulded cornice rim
-# Cross-section transitions smoothly from octagonal/rectangular tapered funnel to stepped rectangular box.
+# 1. Crisp rectangular/trapezoidal Victorian cast-iron hopper body with flat front face & stepped moulded cornice
 levels = [
     # (y, half_u, d_back, d_front)
-    (-0.26, 0.068, 0.052, 0.188),  # bottom pipe socket lip
-    (-0.21, 0.076, 0.044, 0.196),  # socket collar bead
-    (-0.18, 0.068, 0.052, 0.188),  # socket neck
-    (-0.10, 0.105, 0.020, 0.215),  # tapered funnel lower
-    (-0.02, 0.140, 0.000, 0.235),  # ogee shoulder
-    (0.14,  0.148, 0.000, 0.242),  # main rectangular hopper box
-    (0.165, 0.175, 0.000, 0.272),  # stepped cornice fillet
-    (0.215, 0.185, 0.000, 0.282),  # projecting cornice crown
-    (0.240, 0.172, 0.000, 0.268),  # top bevelled rim
+    (-0.26, 0.064, 0.056, 0.184),  # bottom pipe socket lip
+    (-0.22, 0.074, 0.046, 0.194),  # socket collar bead
+    (-0.18, 0.066, 0.054, 0.186),  # socket neck
+    (-0.12, 0.105, 0.015, 0.215),  # crisp angular lower hopper step
+    (-0.04, 0.148, 0.000, 0.242),  # main lower box shoulder
+    (0.135, 0.156, 0.000, 0.252),  # flat-fronted rectangular/trapezoidal main box
+    (0.155, 0.178, 0.000, 0.274),  # stepped moulded cornice fillet
+    (0.185, 0.184, 0.000, 0.280),  # crisp upper cornice fascia
+    (0.220, 0.200, 0.000, 0.296),  # projecting top rim overhang
+    (0.242, 0.192, 0.000, 0.288),  # top bevelled cap lip
 ]
 
 rows = []
 for y, hu, db, df in levels:
-    # Chamfered rectangular ring (8 verts) for crisp Victorian cast-iron edges
-    ch = min(0.022, hu * 0.25)
+    # Sharp crisp cast-iron corners (small 7 mm bevel) so the box reads unmistakably rectangular!
+    ch = min(0.007, hu * 0.12)
     ring = [
         (-hu + ch, y, db),
         (hu - ch,  y, db),
@@ -48,23 +47,17 @@ for y, hu, db, df in levels:
     rows.append(b.row(ring))
 b.loft(rows, closed=False, cap_ends=True)
 
-# 2. Decorative recessed front panel frame + raised Victorian cast rosette boss on front face
-b.box(0.0, 0.06, 0.244, 0.22, 0.12, 0.018)
-b.box(0.0, 0.06, 0.256, 0.17, 0.08, 0.012)
-# Central cast diamond boss
-b.prism([
-    (0.0, 0.095),
-    (0.042, 0.060),
-    (0.0, 0.025),
-    (-0.042, 0.060),
-], 0.258, 0.274)
+# 2. Crisp recessed rectangular front panel mouldings & horizontal Victorian rib bead
+b.box(0.0, 0.055, 0.254, 0.26, 0.135, 0.014)
+b.box(0.0, 0.055, 0.264, 0.20, 0.090, 0.010)
+b.box(0.0, -0.035, 0.246, 0.31, 0.022, 0.016)  # lower shoulder astragal rib
 
-# 3. Left & right cast-iron wall mounting ears (lug flanges) bolting hopper to brick wall
+# 3. Left & right cast-iron wall mounting lug flanges bolting the rectangular box to the brick wall
 for s in (-1, 1):
-    b.box(s * 0.185, 0.09, 0.014, 0.065, 0.095, 0.028)
-    b.box(s * 0.195, 0.09, 0.032, 0.022, 0.022, 0.016)  # hex bolt head
+    b.box(s * 0.188, 0.085, 0.014, 0.068, 0.11, 0.028)
+    b.box(s * 0.198, 0.085, 0.032, 0.024, 0.024, 0.016)
 
-# 4. Lower decorative flanged pipe collar below hopper
+# 4. Lower pipe collar ring below hopper
 b.lathe([
     (-0.34, 0.062),
     (-0.32, 0.078),
@@ -72,4 +65,4 @@ b.lathe([
     (-0.27, 0.064),
 ], u0=0.0, d0=0.12, segs=16)
 
-b.export("YmtRainHopper", "ymtRainHopper", bevel=0.0, split_angle=0.55)
+b.export("YmtRainHopper", "ymtRainHopper", bevel=0.0, split_angle=0.38, stable=True)

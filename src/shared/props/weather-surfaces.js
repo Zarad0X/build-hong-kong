@@ -26,13 +26,13 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
     tile: { broad: .18, patch: 0, grain: .04, runs: 0, foot: 0, top: .75, salt: 0, bleach: 0, stain: [.42, .44, .38] },
   };
   const blank = new T.DataTexture(new Uint8Array(4), 1, 1); blank.needsUpdate = true;
-  const chart = { runs: { value: blank }, depth: { value: blank }, cover: { value: blank }, plan: { value: new T.Vector4(0, 0, 1, 1) }, rows: { value: 1 }, up: { value: new T.Vector2(0, 1) },
+  const chart = { runs: { value: blank }, depth: { value: blank }, cover: { value: blank }, plan: { value: new T.Vector4(0, 0, 1, 1) }, reach: { value: .3 }, rows: { value: 1 }, up: { value: new T.Vector2(0, 1) },
     // For each way a wall faces: normal x and z, then where the chart begins along the wall and its length; then the same for depth.
     face: { value: Array.from({ length: FACES }, () => new T.Vector4()) }, deep: { value: Array.from({ length: FACES }, () => new T.Vector2(0, 1)) } };
   const materials = new Set();
 
   const DECL = `
-    uniform vec4 wTone,wDirt,wMore;uniform vec3 wStain;uniform vec2 wUp;uniform float wRows;uniform vec4 wFace[${FACES}];uniform vec2 wDeep[${FACES}];uniform vec4 wPlan;uniform sampler2D wRuns,wDepth,wCover;
+    uniform vec4 wTone,wDirt,wMore;uniform vec3 wStain;uniform vec2 wUp;uniform float wRows;uniform vec4 wFace[${FACES}];uniform vec2 wDeep[${FACES}];uniform vec4 wPlan;uniform float wReach;uniform sampler2D wRuns,wDepth,wCover;
     float wHash(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
     float wValue(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
       return mix(mix(wHash(i),wHash(i+vec2(1.,0.)),f.x),mix(wHash(i+vec2(0.,1.)),wHash(i+vec2(1.,1.)),f.x),f.y);}`;
@@ -83,7 +83,9 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
     float lichen=smoothstep(.46,.78,wValue(wp.xz*1.35+bend)*.62+wValue(wp.xz*6.1)*.38);
     outgoingLight=mix(outgoingLight,outgoingLight*wStain*1.15,wDirt.z*wup*(.25+.75*lichen));
     // Under a ceiling: how far in from the open air, against how high the ceiling is.
-    vec2 roofAt=(wp.xz+wn.xz*.3-wPlan.xy)/wPlan.zw;
+    // A wall is read a cell and a half out from itself: any nearer, and a slanting or curved wall catches
+    // the cells of what lies behind it, floors and hillside, as a row of dark spikes.
+    vec2 roofAt=(wp.xz+wn.xz*wReach-wPlan.xy)/wPlan.zw;
     if(roofAt.x>0.&&roofAt.y>0.&&roofAt.x<1.&&roofAt.y<1.){
       vec4 over=texture2D(wCover,roofAt);float head=over.g*${HIGH}.-(wp.y-wMore.y);
       if(head>-.35)outgoingLight*=mix(1.,.22+.78*exp(-1.7*over.r*8./max(head,1.8)),smoothstep(-.35,.05,head)*(1.-smoothstep(.93,.99,over.g)));
@@ -97,7 +99,7 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
     const own = {
       wTone: { value: new T.Vector4(k.broad, k.patch, k.grain, 0) }, wDirt: { value: new T.Vector4(k.runs, k.foot, k.top, k.salt) },
       wMore: { value: new T.Vector4(k.bleach, k.ground ?? ground, k.hold ?? .8, 0) }, wStain: { value: new T.Vector3(...k.stain) },
-      wRuns: chart.runs, wDepth: chart.depth, wUp: chart.up, wCover: chart.cover, wPlan: chart.plan, wRows: chart.rows, wFace: chart.face, wDeep: chart.deep,
+      wRuns: chart.runs, wDepth: chart.depth, wUp: chart.up, wCover: chart.cover, wPlan: chart.plan, wReach: chart.reach, wRows: chart.rows, wFace: chart.face, wDeep: chart.deep,
     };
     // Laid over the material's own surface: hk.masonry, hk.tiles, a painted map or a shader of its own.
     const layered = before && before.length > 0;
@@ -203,7 +205,7 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
       data[a * 4 + 1] = ceiling[a] ? Math.min(255, Math.max(0, (ceiling[a] - ground) / HIGH * 255)) : 255; data[a * 4 + 3] = 255;
     }
     const t = new T.DataTexture(data, nx, nz, T.RGBAFormat); t.magFilter = t.minFilter = T.LinearFilter; t.needsUpdate = true;
-    chart.cover.value = t; chart.plan.value.set(x0, z0, nx * step, nz * step);
+    chart.cover.value = t; chart.plan.value.set(x0, z0, nx * step, nz * step); chart.reach.value = Math.max(.3, step * 1.6);
   }
 
   aged.finish = root => {

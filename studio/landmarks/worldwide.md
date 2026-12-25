@@ -12,7 +12,7 @@
 | 辦公門廳 | https://commons.wikimedia.org/wiki/File:World_Wide_House_Office_Entrance_201506.jpg | 辦公門廳 | 以來源年代和可見範圍為限 |
 | 轉角雙屏 | https://commons.wikimedia.org/wiki/File:HK_Central_Des_Voeux_Road_Central_Pedder_Street_Worldwide_House_ads_BEA_Bank_November_2020_SS2.jpg | 轉角雙屏 | 以來源年代和可見範圍為限 |
 | 港鐵入口 | https://commons.wikimedia.org/wiki/File:Central_Exit_A_18-11-2021.jpg | 港鐵入口 | 以來源年代和可見範圍為限 |
-| 商場 | https://commons.wikimedia.org/wiki/File:HK_World_Wide_House_Shopping_Arcade.jpg | 商場 | 以來源年代和可見範圍為限 |
+| 商場 | https://commons.wikimedia.org/wiki/File:Interior_of_World-wide_House_shopping_arcade.jpg | 商場 | 以來源年代和可見範圍為限 |
 | 建築師說明 | https://www.wongouyang.com/projects/worldwide-house/ | 建築師說明 | 以來源年代和可見範圍為限 |
 | 樓層資料 | https://www.hkexnews.hk/listedco/listconews/sehk/2009/0730/ltn20090730833_c.pdf#page=163 | 樓層資料 | 以來源年代和可見範圍為限 |
 | 地塊 | https://www.openstreetmap.org/way/42293733 | 地塊 | 以來源年代和可見範圍為限 |

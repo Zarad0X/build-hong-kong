@@ -13,5 +13,5 @@
 - [Art House 大堂設計](<https://www.oft.studio/projects/cozy-cottage-design-new-retail>)
 - [海濱金立方](<https://www.oma.com/projects/kube>)
 - [地圖輪廓](<https://www.openstreetmap.org/way/1044263638>)
-- [景觀設計方提交的平面、航拍與完工照片](<https://web.archive.org/web/20250621040756/https://iflaapr.org/sites/default/files/content-files/2021%20LA%20%26%20Luminary%20Awards/IFLA%20LA%20Awards%202021%20e-publication_compressed.pdf#page=188>)
+- [景觀設計方提交的平面、航拍與完工照片](<https://iflaapr.org/sites/default/files/content-files/2021%20LA%20%26%20Luminary%20Awards/IFLA%20LA%20Awards%202021%20e-publication_compressed.pdf#page=188>)
 - [香港旅發局波希米亞花園照片](<https://www.discoverhongkong.com/tc/place-to-go/travel.guide-k11-musea.html>)

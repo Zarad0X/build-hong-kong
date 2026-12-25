@@ -9,7 +9,7 @@
 - [62樓餐廳實景](<https://www.discoverhongkong.com/eng/place-to-go/travel.guide-the-grand-buffet.html>)
 - [7 樓高程](<https://www.tpb.gov.hk/en/papers/MPC/HK/A-H5-412/A-H5-412B%20Appendix-b.pdf#page=36>)
 - [CTBUH 高度](<https://www.skyscrapercenter.com/building/id/1325>)
-- [維基共享資源合和中心外觀、入口與夜景實景](<https://commons.wikimedia.org/wiki/Category:Hopewell_Centre,_Hong_Kong>)
+- [維基共享資源合和中心外觀、入口與夜景實景](<https://commons.wikimedia.org/wiki/Category:Hopewell_Centre>)
 - [2026 年皇后大道東入口照片](<https://commons.wikimedia.org/wiki/File:HK_WC_灣仔_Wan_Chai_合和中心_Hopewell_Centre_mall_ground_floor_entrance_January_2026_N13P_01.jpg>)
 
 來源索引另有 197 筆檔名與網址對照。

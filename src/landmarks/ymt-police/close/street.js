@@ -150,6 +150,8 @@ window.ymtPoliceStreet=(kit,{E_S,E_NE,N_NE,N_NW,eWing,nWing,paving,CX,CZ})=>{
       const p=hk.rng(5);c.clearRect(0,0,W,H);
       for(let i=0;i<46;i++){const x=W*(.1+.8*p()),y=H*(.1+.8*p()),v=150+p()*105|0;c.save();c.translate(x,y);c.rotate(p()*6.3);c.fillStyle=`rgb(${v},${v},${v})`;c.beginPath();c.ellipse(0,0,17,7.5,0,0,7);c.fill();c.restore();}
     });
+    // Averaged down for the distance, the gaps would swallow the leaves and leave a bare trunk.
+    spray.generateMipmaps=false;spray.minFilter=T.LinearFilter;
     const per=19,leaves=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshStandardMaterial({map:spray,alphaTest:.45,side:T.DoubleSide,roughness:.9,metalness:0}),tips.length*per);
     const at=new T.Object3D(),tone=new T.Color();let n=0;
     for(const [x,y,z,w] of tips){const red=q()<.52;for(let i=0;i<per;i++){

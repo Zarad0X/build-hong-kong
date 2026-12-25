@@ -7,6 +7,7 @@
 // - A larger close model over 600,000 triangles prints a warning (tools/budget.mjs); it never fails.
 // - The distant model's scenery ground must stay at street level (tools/terrain.mjs).
 // - The viewer model may not spend its triangles on tiny dense parts (tools/detail.mjs).
+// - The viewer model has no holes in its ground and no parts in the air (tools/site.mjs).
 // - Every map-tier script must be needed by the distant model. A script only the close models
 //   use (an interior, a statue, a large table of data) belongs in close/, where a visitor who
 //   never comes near does not download it.
@@ -20,6 +21,7 @@ import {loadRegistry} from "./registry.mjs";
 import {atlasContext, definedBy, measure, run} from "./sandbox.mjs";
 import {closeCost, closeWarnings, mapCost, overBudget, readBudget, sceneryOf} from "./budget.mjs";
 import {analyse, detailProblems, readDetailBaseline} from "./detail.mjs";
+import {readSiteBaseline, siteProblems, siteReport} from "./site.mjs";
 import {raisedGround, readBaseline, terrainProblems} from "./terrain.mjs";
 
 export const shards=6;
@@ -29,7 +31,7 @@ export const shardOf=(places,shard)=>places.filter((_,index)=>index%shards===sha
 const places=await loadRegistry();
 const budget=await readBudget(),scenery=sceneryOf(places);
 const terrain=await readBaseline();
-const detailBaseline=await readDetailBaseline();
+const detailBaseline=await readDetailBaseline(),siteBaseline=await readSiteBaseline();
 
 const finite=({box})=>!box.isEmpty()&&[...box.min.toArray(),...box.max.toArray()].every(Number.isFinite);
 const same=(a,b)=>a.vertices===b.vertices&&a.meshes===b.meshes;
@@ -75,6 +77,9 @@ export function checkLandmarks(shard){
       const {problems:waste,warnings}=detailProblems(place.id,analyse(ctx,ctx.buildHongKongLandmark(place.id)),detailBaseline);
       for(const line of warnings) t.diagnostic(line);
       assert.deepEqual(waste,[],waste.join("\n"));
+      // No holes in the ground, nothing in the air, ground beside the walls (tools/site.mjs).
+      const misplaced=siteProblems(place.id,siteReport(ctx,ctx.buildHongKongLandmark(place.id)),siteBaseline);
+      assert.deepEqual(misplaced,[],misplaced.join("\n"));
     });
   }
 }

@@ -32,6 +32,7 @@ import path from "node:path";
 import {openPage,serve} from "./browser.mjs";
 import {atlasRoutes,loadRegistry,root,source} from "./registry.mjs";
 import {version} from "./quality.mjs";
+import {box,compareSwatch,misplaced,swatch} from "./swatch.mjs";
 import {aspects,blankMatch,checkMatch,dateKey,distanceMap,edgeMap,edgeScore,likely,modelEdges,noteSection,openRound,openSigns,outdated,photosFor,point,readDiffs,search,severities,stale,statuses,unjudged,upgradeMatch,verdicts,withSection,wording} from "./match-core.mjs";
 
 const usage=`Usage: npm run match -- <id> [options]
@@ -43,6 +44,8 @@ const usage=`Usage: npm run match -- <id> [options]
                    {"gate":{"photo":"03.jpg","at":[x,y,z],"to":[x,y,z],"fov":65,"roll":0}} in the
                    model's own metres. "photo" (in refs/, or a path) may be left out. The same at,
                    to, fov and roll in photos.<file>.hint put that photograph's camera there.
+                   "swatches":{"wall":{"photo":[left,top,width,height],"model":[…]}}, fractions of
+                   each picture, measures the same material on both and says what to change
 Lining a camera up exactly, only when fine proportions or the place of a part are in doubt:
   --solve 03,05    search the camera of these photographs (--budget <n> renders each, default 1600)
   --grid 03        sixteen cameras around the current one for photograph 03, to line it up by eye
@@ -54,6 +57,8 @@ Lining a camera up exactly, only when fine proportions or the place of a part ar
 // An automatic camera counts as a proposal only when its edges agree this well and the model
 // covers a fair part of the frame; a model shrunk to a speck in a corner scores well by luck.
 const matchedScore=.3,matchedFill=.15;
+// Materials measured against a photograph before the 差異清單 is written.
+const measuredLeast=3;
 
 const exists=file=>access(file).then(()=>true,()=>false);
 const png=dataUrl=>Buffer.from(dataUrl.slice(dataUrl.indexOf(",")+1),"base64");
@@ -76,9 +81,9 @@ const fromFrame=(x,z,heading)=>{
   return [x*Math.cos(t)-z*Math.sin(t),x*Math.sin(t)+z*Math.cos(t)];
 };
 
-// In-page code. The same lights as tools/landmark.mjs uses for its sheets; a depth pass for
+// In-page code. The lamps and shadows are the site's own (src/studio-light.js); a depth pass for
 // scoring and outlines; the camera as [x, z, eye, fov, pan, tilt] in the model's own metres.
-const inPage=[edgeMap,modelEdges,distanceMap,edgeScore,search].map(f=>f.toString()).join("\n");
+const inPage=[edgeMap,modelEdges,distanceMap,edgeScore,search,swatch].map(f=>f.toString()).join("\n");
 const setup=(id,photo)=>`
   const T=window.THREE;
   ${inPage}
@@ -102,16 +107,14 @@ const setup=(id,photo)=>`
   const centre=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),reach=Math.hypot(size.x,size.z)/2;
   const scene=kept.scene??new T.Scene();
   if(!kept.scene){
-   kept.scene=scene;scene.add(new T.HemisphereLight(0xd8edff,0x717f86,2.45));
-   const key=new T.DirectionalLight(0xffead0,2.3);key.position.set(-100,230,170);
-   const rim=new T.DirectionalLight(0xb5e1ff,1.5);rim.position.set(135,190,-100);scene.add(key,rim,model);
+   kept.scene=scene;scene.add(model);
   }
   scene.background=null;
   const renderer=(name,w,h,options,tune)=>{
     const r=kept[name]??=(()=>{const made=new T.WebGLRenderer({canvas:canvas(w,h),alpha:true,preserveDrawingBuffer:true,...options});tune?.(made);return made;})();
     r.setSize(w,h,false);r.setClearColor(0,0);return r;
   };
-  const lookRenderer=(w,h)=>renderer("look",w,h,{antialias:true},r=>{r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.15;});
+  const lookRenderer=(w,h)=>renderer("look",w,h,{antialias:true},r=>{r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;kept.rig=window.HK_STUDIO_LIGHT.rig(r,scene);});
   // Depth for scoring and outlines. Only what stands up counts: roads, pavements and lawns are
   // long straight edges that line up with any street in any photograph.
   const flat=new T.ShaderMaterial({side:T.DoubleSide,
@@ -124,12 +127,20 @@ const setup=(id,photo)=>`
     if(b.max.y-box.min.y<.6||(b.max.y-b.min.y<.25&&Math.max(b.max.x-b.min.x,b.max.z-b.min.z)>6))lowly.push(o);
   });
   const scoring=on=>{scene.overrideMaterial=on?flat:null;for(const o of lowly)o.visible=!on;};
+  // The site's own lamps and shadows, aimed at what this camera sees. Always by day.
+  const entry=window.HK_LANDMARKS.find(p=>p.id===${JSON.stringify(id)});
+  function light(view){
+    const shot=view&&view!=="night"?views[view]:undefined,ahead=new T.Vector3();camera.getWorldDirection(ahead);
+    const d=Math.min(reach*3,Math.max(8,centre.clone().sub(camera.position).dot(ahead))),target=shot?new T.Vector3(...shot.target):camera.position.clone().addScaledVector(ahead,d);
+    const span=Math.max(30,2*d*Math.tan(camera.fov*Math.PI/360)*Math.max(1,camera.aspect));
+    kept.rig.aim(entry,shot?view:undefined,{shot,target,span,frameWidth:span});
+  }
   // As the viewer shows it: a generator may bring in water or a street only with a chosen view.
   // By day, whatever the view; afterwards all is as before, so that the measurements stay the same.
   function draw(r,view){
     const shown=[];model.traverse(o=>shown.push([o,o.visible]));
     model.userData.setPreviewView?.(!view||view==="night"?"orbit":view);
-    r.render(scene,camera);
+    light(view);r.render(scene,camera);
     for(const [o,visible] of shown)o.visible=visible;
   }
   const camera=new T.PerspectiveCamera(50,aspect,.3,6000);
@@ -176,7 +187,7 @@ const setup=(id,photo)=>`
   // Photograph, model at the given opacity, and the model's depth outline in yellow.
   function overlay(p,w,h,alpha){
     const r=lookRenderer(w,h),look=r.domElement;
-    place(p);scene.background=null;r.render(scene,camera);
+    place(p);scene.background=null;light();r.render(scene,camera);
     const r2=renderer("depth",w,h),depth=r2.domElement;
     scoring(true);r2.render(scene,camera);scoring(false);
     const line=canvas(w,h),lp=line.getContext("2d");lp.drawImage(depth,0,0);
@@ -276,7 +287,23 @@ const roughScript=(id,photo,job)=>`(async()=>{
   pen.font="600 26px system-ui, sans-serif";pen.textBaseline="middle";pen.fillStyle="#f4f3eb";
   pen.fillText(job.caption,14,28);const sure=Boolean(job.view||job.trusted);
   pen.fillText("模型 · "+note+(sure?" · 大致同角度":" · 角度未核"),W+14,28);
-  return {view,note,eye,sure,data:out.toDataURL("image/jpeg",.88)};
+  // The colours of named boxes, read before the boxes are drawn so that a wrong place shows.
+  const measured={};
+  for(const [name,s] of Object.entries(job.swatches??{})){
+    measured[name]={};
+    for(const [side,b] of [["photo",s.photo],["model",s.model??s.photo]]){
+      const x=(side==="model"?W:0)+Math.round(b[0]*W),y=56+Math.round(b[1]*H),w=Math.max(4,Math.round(b[2]*W)),h=Math.max(4,Math.round(b[3]*H));
+      const pixels=pen.getImageData(x,y,w,h);measured[name][side]=swatch(pixels);
+      if(side==="model"){let k=0;for(let i=0;i<pixels.data.length;i+=4)k+=Math.abs(pixels.data[i]-0x9f)+Math.abs(pixels.data[i+1]-0xb6)+Math.abs(pixels.data[i+2]-0xc4)<4;measured[name].empty=k/(w*h);}
+      measured[name][side+"Box"]=[x,y,w,h];
+    }
+  }
+  pen.lineWidth=5;
+  for(const [name,m] of Object.entries(measured))for(const side of ["photo","model"]){
+    const [x,y,w,h]=m[side+"Box"];pen.strokeStyle="#ff2fd0";pen.strokeRect(x,y,w,h);
+    pen.fillStyle="#0d1a21cc";pen.fillRect(x,y-36,pen.measureText(name).width+16,34);pen.fillStyle="#fff";pen.fillText(name,x+8,y-18);
+  }
+  return {view,note,eye,sure,measured,data:out.toDataURL("image/jpeg",.88)};
 })()`;
 
 // A sheet of sixteen cameras around the current one, for a reviewer to pick the one whose
@@ -397,12 +424,16 @@ async function main(args){
     const names=Object.keys(cams).filter(n=>!only||only.includes(n));
     assert(names.length,"No such camera. There are: "+Object.keys(cams).join(", "));
     for(const n of names)assert(/^[\w.-]+$/.test(n)&&[cams[n]?.at,cams[n]?.to].every(point),`Camera ${n}: a plain name, with at and to as [x, y, z].`);
+    for(const n of names)for(const [what,s] of Object.entries(cams[n].swatches??{}))
+      assert(cams[n].photo&&box(s?.photo)&&(s.model===undefined||box(s.model)),`Camera ${n}, swatch ${what}: needs a photo, and boxes as [left, top, width, height], each a fraction of its picture.`);
+    const colours=[];
     await mkdir(folder,{recursive:true});
     await withViewer(async viewer=>{
       for(const n of names){
-        const {photo,...exact}=cams[n],file=photo&&(path.isAbsolute(photo)?photo:path.join(dir,"refs",photo));
-        const r=await viewer.evaluate(roughScript(id,file?"data:image/jpeg;base64,"+(await readFile(file)).toString("base64"):emptyPhoto,{exact,trusted:true,caption:n+(photo?" · "+path.basename(photo):" · 沒有照片")}));
+        const {photo,swatches,...exact}=cams[n],file=photo&&(path.isAbsolute(photo)?photo:path.join(dir,"refs",photo));
+        const r=await viewer.evaluate(roughScript(id,file?"data:image/jpeg;base64,"+(await readFile(file)).toString("base64"):emptyPhoto,{exact,swatches,trusted:true,caption:n+(photo?" · "+path.basename(photo):" · 沒有照片")}));
         await writeFile(path.join(folder,n+".jpg"),png(r.data));made.push(r.data);
+        for(const [what,m] of Object.entries(r.measured??{}))colours.push({camera:n,what,why:swatches[what].why??"",...m,wrong:misplaced(m.photo,m.model,m.empty),...compareSwatch(m.photo,m.model)});
       }
       // One sheet, small enough to be read in one go.
       const sheet=await viewer.evaluate(`(async()=>{const list=${JSON.stringify(made)},w=900,h=Math.round(w/2/1.5)+40,c=document.createElement("canvas");
@@ -412,6 +443,21 @@ async function main(args){
       await writeFile(path.join(folder,"sheet.jpg"),png(sheet));
     });
     console.log(`shots/${id}/look/: ${names.join(", ")} and sheet.jpg`);
+    if(colours.length){
+      await writeFile(path.join(folder,"colours.json"),JSON.stringify(colours,null,2)+"\n");
+      const hex=c=>"#"+c.rgb.map(v=>v.toString(16).padStart(2,"0")).join("");
+      console.log("\nColours, photograph → model. Check on the pictures that each pink box holds only that material, and that both are in the sun or both in shade.");
+      for(const c of colours)console.log(c.wrong?`  MOVE  ${c.camera} · ${c.what}  ${c.wrong}`:`  ${c.notes.length?c.large&&!c.why?"FIX ":"look":"ok  "}  ${c.camera} · ${c.what}  ${hex(c.photo)} → ${hex(c.model)}  ${c.notes.join("；")||"接近"}${c.why?`（說明：${c.why}）`:""}`);
+      // Kept for the public 差異清單: the latest measurement of each material, with its model.
+      if(await exists(matchFile)){
+        const match=await readJson(matchFile),key=await version(place),usable=colours.filter(c=>!c.wrong);
+        match.colours=[...(match.colours??[]).filter(old=>!colours.some(c=>c.what===old.what)),
+          ...usable.map(c=>({what:c.what,photo:cams[c.camera].photo,from:hex(c.photo),to:hex(c.model),gap:c.notes.join("；"),large:c.large,why:c.why,model:key}))];
+        await writeFile(matchFile,JSON.stringify(match,null,2)+"\n");
+      }
+      const left=colours.filter(c=>c.large&&!c.why&&!c.wrong).length;
+      if(left)console.log(`\n${left} large gap(s): correct the material, or say in that swatch's "why" what makes the photograph differ.`);
+    }
     return;
   }
   if(!await exists(refsIndex)){
@@ -438,6 +484,9 @@ async function main(args){
     assert(match.findings?.length,"match.json has no findings yet. The independent reviewer fills them first.");
     const unseen=unjudged(match);
     assert(!unseen.length||!match.reviews.at(-1)?.reviewer,`Nobody has said whether these photographs show this place: ${unseen.join(", ")}. The reviewer opens shots/${id}/match/contact.jpg and sets photos.<file>.relevant to true or false; the newest street photographs matter most.`);
+    const key=await version(place),measured=(match.colours??[]).filter(c=>c.model===key);
+    assert(measured.length>=measuredLeast,`${measured.length} material(s) measured on this version of the model; the ${measuredLeast} largest are needed. Put "swatches" in the cameras of --look (studio/QUALITY.md「量色」).`);
+    match.colours=measured;
     const old=outdated(match);
     assert(!old.length,`Round ${match.reviews.at(-1)?.round} rests on pictures of an older model: ${old.join(", ")}. Run npm run match -- ${id} --only ${old.map(f=>f.slice(0,-4)).join(",")} and have them looked at.`);
     const notePath=path.join(root,"studio","landmarks",id+".md");

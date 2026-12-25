@@ -1,0 +1,147 @@
+{
+ "aberdeen-shelter": {
+  "holes": 0,
+  "floating": 2,
+  "barefoot": 0
+ },
+ "bc": {
+  "holes": 0,
+  "floating": 2,
+  "barefoot": 0.19
+ },
+ "central-ferry": {
+  "holes": 4,
+  "floating": 71,
+  "barefoot": 0.41
+ },
+ "choi": {
+  "holes": 9,
+  "floating": 1,
+  "barefoot": 0
+ },
+ "chungking": {
+  "holes": 0,
+  "floating": 0,
+  "barefoot": 0.8
+ },
+ "cm": {
+  "holes": 0,
+  "floating": 13,
+  "barefoot": 0
+ },
+ "cultural": {
+  "holes": 1,
+  "floating": 5,
+  "barefoot": 0.05
+ },
+ "exchange": {
+  "holes": 0,
+  "floating": 0,
+  "barefoot": 0.94
+ },
+ "hku": {
+  "holes": 0,
+  "floating": 1,
+  "barefoot": 0.23
+ },
+ "hopewell": {
+  "holes": 8,
+  "floating": 8,
+  "barefoot": 0.35
+ },
+ "icc": {
+  "holes": 0,
+  "floating": 4,
+  "barefoot": 0.5
+ },
+ "ifc": {
+  "holes": 0,
+  "floating": 0,
+  "barefoot": 0.31
+ },
+ "kaitak": {
+  "holes": 2,
+  "floating": 2,
+  "barefoot": 0.01
+ },
+ "kowloon-mosque": {
+  "holes": 3,
+  "floating": 0,
+  "barefoot": 0.08
+ },
+ "landmark": {
+  "holes": 0,
+  "floating": 0,
+  "barefoot": 0.38
+ },
+ "lippo": {
+  "holes": 0,
+  "floating": 2,
+  "barefoot": 0.02
+ },
+ "lui-seng-chun": {
+  "holes": 0,
+  "floating": 0,
+  "barefoot": 0.35
+ },
+ "mhh": {
+  "holes": 0,
+  "floating": 0,
+  "barefoot": 0.25
+ },
+ "nanlian": {
+  "holes": 31,
+  "floating": 0,
+  "barefoot": 0.25
+ },
+ "palace": {
+  "holes": 8,
+  "floating": 0,
+  "barefoot": 0
+ },
+ "peak": {
+  "holes": 1,
+  "floating": 1,
+  "barefoot": 0
+ },
+ "plaza": {
+  "holes": 0,
+  "floating": 1,
+  "barefoot": 0.09
+ },
+ "rosewood": {
+  "holes": 0,
+  "floating": 0,
+  "barefoot": 0.71
+ },
+ "space": {
+  "holes": 2,
+  "floating": 1,
+  "barefoot": 0.16
+ },
+ "taikwun": {
+  "holes": 0,
+  "floating": 10,
+  "barefoot": 0.19
+ },
+ "western": {
+  "holes": 3,
+  "floating": 4,
+  "barefoot": 0.13
+ },
+ "wts": {
+  "holes": 2,
+  "floating": 0,
+  "barefoot": 0.27
+ },
+ "xiqu": {
+  "holes": 3,
+  "floating": 1,
+  "barefoot": 0
+ },
+ "ymt-police": {
+  "holes": 0,
+  "floating": 0,
+  "barefoot": 0.3
+ }
+}

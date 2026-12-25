@@ -1,0 +1,191 @@
+// Mistakes about where things stand, that a picture shows only from the right side and that
+// reviewers have passed over:
+//
+//   holes      an area nothing covers, seen from straight above, with the model all around it: the
+//              ground was left out, or two slabs do not meet
+//   floating   a part over a metre long that touches nothing, with clear air under it: a balcony
+//              short of its wall, a stair without its landing
+//   bare foot  walls that end in the air because no ground was modelled beside them
+//
+//   npm run site -- <id> ...    what was found at these landmarks, with places in model metres
+//   npm run site                every landmark, one line each
+//   npm run site -- --baseline  record today's state (tools/site-baseline.json): the maintainer only
+//
+// The viewer model is put on a grid of `cell` metres (coarser for very large sites), so gaps smaller
+// than a cell are not seen. Landmarks older than this check may keep what they have in the baseline,
+// and may not get worse.
+import {spawn} from "node:child_process";
+import {readFile,writeFile} from "node:fs/promises";
+import path from "node:path";
+import {fileURLToPath} from "node:url";
+import {loadRegistry,root} from "./registry.mjs";
+import {atlasContext} from "./sandbox.mjs";
+
+export const siteRule={cell:.3,maxCells:3e7,hole:1.5,floating:1,clear:.9,barefoot:.2};
+
+// Leaves are cards in the air by design.
+const leafy=m=>m.alphaTest>0||/leaf|leaves|foliage|葉/i.test(m.name??"");
+
+export function siteReport(ctx,model){
+  const T=ctx.THREE;
+  model.updateMatrixWorld(true);
+  const pieces=[],box=new T.Box3(),one=new T.Box3(),turn=new T.Matrix4();
+  model.traverseVisible(o=>{
+    if(!(o.isMesh||o.isLine)||o.name==="studio_only_road_extension"||!o.geometry?.attributes?.position?.count)return;
+    const materials=[].concat(o.material).filter(Boolean);
+    if(!materials.length||materials.every(m=>m.visible===false))return;
+    if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
+    const label=[];for(let p=o;p&&p!==model&&label.length<3;p=p.parent)if(p.name)label.push(p.name);
+    for(let k=0;k<(o.isInstancedMesh?o.count:1);k++){
+      const m=o.matrixWorld.clone();
+      if(o.isInstancedMesh){o.getMatrixAt(k,turn);m.multiply(turn);}
+      one.copy(o.geometry.boundingBox).applyMatrix4(m);
+      if(one.isEmpty()||![...one.min.toArray(),...one.max.toArray()].every(Number.isFinite))continue;
+      box.union(one);
+      pieces.push({geometry:o.geometry,m,line:Boolean(o.isLine),strip:!o.isLineSegments,leaf:materials.every(leafy),label:label.reverse().join("/")||o.geometry.type});
+    }
+  });
+  const size=box.getSize(new T.Vector3());
+  let c=siteRule.cell;
+  while((size.x/c+12)*(size.y/c+4)*(size.z/c+12)>siteRule.maxCells)c*=1.15;
+  // Empty cells all around, so that the outside is one piece and a wall at the edge has a side.
+  const nx=Math.ceil(size.x/c)+12,ny=Math.ceil(size.y/c)+4,nz=Math.ceil(size.z/c)+12,layer=nx*nz;
+  const x0=box.min.x-5*c,y0=box.min.y-c,z0=box.min.z-5*c;
+  // Per cell: the piece that fills it, 1-based. Leaves never overwrite something solid.
+  const grid=new Uint32Array(nx*ny*nz),step=c*.5;
+  let current=0,leaf=false;
+  const put=(x,y,z)=>{const at=Math.floor((y-y0)/c)*layer+Math.floor((z-z0)/c)*nx+Math.floor((x-x0)/c);if(!grid[at]||!leaf&&pieces[grid[at]-1].leaf)grid[at]=current;};
+  const row=(ax,ay,az,bx,by,bz)=>{
+    const n=Math.max(1,Math.ceil(Math.hypot(bx-ax,by-ay,bz-az)/step));
+    for(let i=0;i<=n;i++)put(ax+(bx-ax)*i/n,ay+(by-ay)*i/n,az+(bz-az)*i/n);
+  };
+  const v=new T.Vector3();
+  pieces.forEach((piece,number)=>{
+    current=number+1;leaf=piece.leaf;
+    const p=piece.geometry.attributes.position,index=piece.geometry.index,w=new Float64Array(p.count*3);
+    for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(piece.m);w[i*3]=v.x;w[i*3+1]=v.y;w[i*3+2]=v.z;}
+    const at=n=>(index?index.getX(n):n)*3,count=index?index.count:p.count;
+    if(piece.line){for(let i=0;i+1<count;i+=piece.strip?1:2){const a=at(i),b=at(i+1);row(w[a],w[a+1],w[a+2],w[b],w[b+1],w[b+2]);}return;}
+    for(let t=0;t+2<count;t+=3){
+      // Rows parallel to the longest side, half a cell apart.
+      let a=at(t),b=at(t+1),d=at(t+2);
+      const far=(i,j)=>Math.hypot(w[i]-w[j],w[i+1]-w[j+1],w[i+2]-w[j+2]);
+      const ab=far(a,b),bd=far(b,d),da=far(d,a);
+      if(bd>=ab&&bd>=da)[a,b,d]=[b,d,a];else if(da>=ab&&da>=bd)[a,b,d]=[d,a,b];
+      const n=Math.max(1,Math.ceil(Math.min(far(a,d),far(b,d))/step));
+      for(let k=0;k<=n;k++){
+        const s=k/n,l=i=>w[a+i]+(w[d+i]-w[a+i])*s,r=i=>w[b+i]+(w[d+i]-w[b+i])*s;
+        row(l(0),l(1),l(2),r(0),r(1),r(2));
+      }
+    }
+  });
+  const place=(i,k)=>[x0+(i+.5)*c,z0+(k+.5)*c].map(value=>Math.round(value*10)/10);
+
+  // From straight above: which columns hold anything, and how high it stands.
+  const top=new Int32Array(layer).fill(-1),foot=new Int32Array(layer).fill(-1);
+  for(let y=0;y<ny;y++)for(let a=0;a<layer;a++)if(grid[y*layer+a]){top[a]=y;if(foot[a]<0)foot[a]=y;}
+  const seen=new Uint8Array(layer),stack=new Int32Array(layer),holes=[];
+  const flood=start=>{
+    let n=0,used=0,sx=0,sz=0;stack[n++]=start;seen[start]=1;
+    while(n){
+      const a=stack[--n],i=a%nx,k=(a-i)/nx;used++;sx+=i;sz+=k;
+      for(const [b,ok] of [[a-1,i>0],[a+1,i<nx-1],[a-nx,k>0],[a+nx,k<nz-1]])if(ok&&!seen[b]&&top[b]<0){seen[b]=1;stack[n++]=b;}
+    }
+    return {area:used*c*c,at:place(sx/used,sz/used)};
+  };
+  flood(0);
+  for(let a=0;a<layer;a++)if(top[a]<0&&!seen[a]){const hole=flood(a);if(hole.area>=siteRule.hole)holes.push(hole);}
+  holes.sort((a,b)=>b.area-a.area);
+
+  // Beside every wall that comes down to the ground, about a metre out: is there anything?
+  const tall=Math.ceil(2.5/c),out=Math.max(2,Math.round(1/c)),low=Math.ceil(1.5/c);
+  const wall=a=>top[a]>=0&&top[a]-foot[a]>=tall&&foot[a]<=low;
+  let sides=0,bare=0;
+  for(let k=out;k<nz-out;k++)for(let i=out;i<nx-out;i++){
+    const a=k*nx+i;if(!wall(a))continue;
+    for(const d of [1,-1,nx,-nx])if(!wall(a+d)){let clear=true;for(let s=1;s<=out;s++)if(wall(a+d*s))clear=false;if(clear){sides++;if(top[a+d*out]<0)bare++;}}
+  }
+
+  // Everything that hangs together, touching cells included. What does not reach the ground floats.
+  const known=new Uint8Array(grid.length),floating=[];let queue=new Int32Array(1<<16),largest=0;
+  const bodies=[],reachDown=Math.ceil(siteRule.clear/c)+1;
+  for(let start=0;start<grid.length;start++){
+    if(!grid[start]||known[start])continue;
+    let n=0,count=0,solid=0,gap=Infinity;const lo=[1e9,1e9,1e9],hi=[-1,-1,-1],names=new Map();
+    queue[n++]=start;known[start]=1;
+    while(n){
+      const a=queue[--n],y=Math.floor(a/layer),r=a-y*layer,i=r%nx,k=(r-i)/nx,piece=pieces[grid[a]-1];
+      count++;if(!piece.leaf)solid++;
+      // How far down to the next thing: paint and paving lie just above their slab.
+      if(gap>reachDown&&!grid[a-layer]){let s=2;while(s<=reachDown&&y>=s&&!grid[a-s*layer])s++;if(s<=reachDown&&y>=s)gap=s;}
+      if(names.size<40||names.has(piece.label))names.set(piece.label,(names.get(piece.label)??0)+1);
+      lo[0]=Math.min(lo[0],i);lo[1]=Math.min(lo[1],y);lo[2]=Math.min(lo[2],k);hi[0]=Math.max(hi[0],i);hi[1]=Math.max(hi[1],y);hi[2]=Math.max(hi[2],k);
+      for(let dy=-1;dy<=1;dy++)for(let dk=-1;dk<=1;dk++)for(let di=-1;di<=1;di++){
+        const b=a+dy*layer+dk*nx+di;
+        if(b<0||b>=grid.length||known[b]||!grid[b])continue;
+        known[b]=1;if(n===queue.length){const more=new Int32Array(n*2);more.set(queue);queue=more;}queue[n++]=b;
+      }
+    }
+    largest=Math.max(largest,count);
+    bodies.push({gap,count,solid,lo,hi,names});
+  }
+  for(const b of bodies){
+    const extent=Math.max(...b.hi.map((v,axis)=>v-b.lo[axis]))*c,bottom=y0+b.lo[1]*c;
+    if(b.count===largest||b.solid<b.count*.5||extent<siteRule.floating||b.gap<=reachDown||bottom<Math.max(1,box.min.y+.6))continue;
+    const [x,z]=place((b.lo[0]+b.hi[0])/2,(b.lo[2]+b.hi[2])/2);
+    floating.push({extent,at:[x,Math.round((bottom+c)*10)/10,z],name:[...b.names].sort((p,q)=>q[1]-p[1])[0][0]});
+  }
+  floating.sort((a,b)=>b.extent-a.extent);
+  return {cell:c,holes,floating,barefoot:{share:sides?bare/sides:0,metres:Math.round(sides*c)}};
+}
+
+export async function readSiteBaseline(){
+  try{return JSON.parse(await readFile(path.join(root,"tools","site-baseline.json"),"utf8"));}
+  catch(error){if(error.code==="ENOENT")return {};throw error;}
+}
+export const summary=r=>({holes:r.holes.length,floating:r.floating.length,barefoot:Math.round(r.barefoot.share*100)/100});
+
+// Sentences for what is worse than the rule, or than the recorded state of an older landmark.
+export function siteProblems(id,r,baseline={}){
+  const old=baseline[id]??{},problems=[],before=n=>n?` (${n} when the rule began; tools/site-baseline.json)`:"";
+  if(r.holes.length>(old.holes??0))problems.push(`${id}: ${r.holes.length} hole(s) in the ground${before(old.holes)}: `+
+    r.holes.slice(0,5).map(h=>`${h.area.toFixed(1)} m² around x ${h.at[0]}, z ${h.at[1]}`).join("; ")+". Seen from above nothing is there, though the model is all around. Close the ground, or lay water, soil or a floor in it.");
+  if(r.floating.length>(old.floating??0))problems.push(`${id}: ${r.floating.length} part(s) touch nothing${before(old.floating)}: `+
+    r.floating.slice(0,6).map(f=>`${f.name}, ${f.extent.toFixed(1)} m, at x ${f.at[0]}, y ${f.at[1]}, z ${f.at[2]}`).join("; ")+". Give them their support, or bring them to the wall or ground they stand on.");
+  if(r.barefoot.share>Math.max(siteRule.barefoot,(old.barefoot??0)+.03))problems.push(`${id}: ${Math.round(r.barefoot.share*100)}% of the walls (${r.barefoot.metres} m) end in the air, with no ground beside them. Model the pavement, garden or forecourt around the building.`);
+  return problems;
+}
+
+// Every landmark takes a second or so: four processes share them.
+async function everyone(record){
+  const ids=(await loadRegistry()).map(p=>p.id),found={};
+  await Promise.all([0,1,2,3].map(part=>new Promise((done,fail)=>{
+    const child=spawn(process.execPath,[fileURLToPath(import.meta.url),record?"--part-baseline":"--part",...ids.filter((_,i)=>i%4===part)],{stdio:["ignore","pipe","inherit"]});
+    let text="";child.stdout.on("data",d=>text+=d);child.on("error",fail);
+    child.on("close",code=>{
+      for(const line of text.split("\n").filter(Boolean)){if(line.startsWith("{"))Object.assign(found,JSON.parse(line));else console.log(line);}
+      if(code&&!record)process.exitCode=1;
+      if(code&&record)fail(new Error("A landmark did not build."));else done();
+    });
+  })));
+  if(record)await writeFile(path.join(root,"tools","site-baseline.json"),JSON.stringify(Object.fromEntries(Object.entries(found).sort(([a],[b])=>a<b?-1:1)),null,1)+"\n");
+}
+
+async function main(){
+  const args=process.argv.slice(2),ids=args.filter(a=>!a.startsWith("--")),part=args.some(a=>a.startsWith("--part")),record=args.includes("--part-baseline");
+  if(!ids.length)return everyone(args.includes("--baseline"));
+  if(args.includes("--baseline"))throw new Error("--baseline records every landmark; it takes no ids.");
+  const places=(await loadRegistry()).filter(p=>!ids.length||ids.includes(p.id)),baseline=await readSiteBaseline(),next={};
+  if(!places.length)throw new Error("No such landmark.");
+  for(const place of places){
+    const ctx=await atlasContext();await ctx.HK_LOADER.load(place.id,"close");
+    const report=siteReport(ctx,ctx.buildHongKongLandmark(place.id)),problems=siteProblems(place.id,report,record?{}:baseline),s=summary(report);
+    if(problems.length)next[place.id]=s;
+    console.log(`${place.id.padEnd(22)} holes ${String(s.holes).padStart(3)}  floating ${String(s.floating).padStart(3)}  bare foot ${String(Math.round(s.barefoot*100)).padStart(3)}%${problems.length?record?"  recorded":"  FAIL":""}`);
+    if(!part)for(const line of problems)console.log("FAIL  "+line);
+    if(problems.length&&!record)process.exitCode=1;
+  }
+  if(record)console.log(JSON.stringify(next));
+}
+
+if(process.argv[1]===fileURLToPath(import.meta.url))await main();

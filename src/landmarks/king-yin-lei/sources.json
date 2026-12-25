@@ -1,0 +1,62 @@
+{
+  "status": "draft",
+  "sources": [
+    {
+      "label": "古物古蹟辦事處法定古蹟檔案（景賢里）",
+      "url": "https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_85/index.html",
+      "kind": "page"
+    },
+    {
+      "label": "發展局《復見景賢里》保育小冊子及總平面圖",
+      "url": "https://www.heritage.gov.hk/filemanager/heritage/Publication/tc/upload/14/King_Yin_Lei_Pamphlet.pdf",
+      "kind": "pdf"
+    },
+    {
+      "label": "地政總署法定古蹟圖則（HKM8358）",
+      "url": "https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_85.pdf",
+      "kind": "pdf"
+    },
+    {
+      "label": "廣州大學嶺南建築研究所北立面測繪圖（2008）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_Kln_Park_%E4%B9%9D%E9%BE%8D%E5%85%AC%E5%9C%92_hkhdc_%E9%A6%99%E6%B8%AF%E6%96%87%E7%89%A9%E6%8E%A2%E7%9F%A5%E9%A4%A8_Heritage_Discovery_Centre_exhibition_hall_study_buildings_August_2022_Px3_07.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "北面主樓立面與前院實景（2011）",
+      "url": "https://commons.wikimedia.org/wiki/File:King_Yin_Lei_070.JPG",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "南面三合院照壁與內庭實景（2011）",
+      "url": "https://commons.wikimedia.org/wiki/File:King_Yin_Lei_018.JPG",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "司徒拔道「景賢里」外門樓實景（2011）",
+      "url": "https://commons.wikimedia.org/wiki/File:King_Yin_Lei_032.JPG",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "地圖輪廓與正射影像基準",
+      "url": "https://www.openstreetmap.org/way/948435415",
+      "kind": "map"
+    }
+  ],
+  "tile_recipes": [],
+  "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_Kln_Park_%E4%B9%9D%E9%BE%8D%E5%85%AC%E5%9C%92_hkhdc_%E9%A6%99%E6%B8%AF%E6%96%87%E7%89%A9%E6%8E%A2%E7%9F%A5%E9%A4%A8_Heritage_Discovery_Centre_exhibition_hall_study_buildings_August_2022_Px3_06.jpg",
+    "https://commons.wikimedia.org/wiki/File:King_Yin_Lei_Garden.jpg",
+    "https://commons.wikimedia.org/wiki/File:King_Yin_Lei_076.JPG",
+    "https://commons.wikimedia.org/wiki/File:King_Yin_Lei_160.JPG",
+    "https://commons.wikimedia.org/wiki/File:%E6%99%AF%E8%B3%A2%E9%87%8C.JPG",
+    "https://commons.wikimedia.org/wiki/File:King_Yin_Lei_Main_Building.jpg",
+    "https://commons.wikimedia.org/wiki/File:King_Yin_Lei.JPG",
+    "https://commons.wikimedia.org/wiki/File:King_Yin_Lei_004.JPG",
+    "https://commons.wikimedia.org/wiki/File:King_Yin_Lei_072.JPG",
+    "https://commons.wikimedia.org/wiki/File:King_Yin_Lei_SingChiu.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E6%99%AF%E8%B3%A2%E9%87%8C1.JPG",
+    "https://commons.wikimedia.org/wiki/File:%E6%99%AF%E8%B3%A2%E9%87%8C2.JPG",
+    "https://commons.wikimedia.org/wiki/File:King_Yin_Lei_1971.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_King_Yin_Lane_view_from_Peak_Black_s_Link.JPG"
+  ]
+}

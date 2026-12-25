@@ -12,7 +12,8 @@
 //   npm run site -- --baseline  record today's state (tools/site-baseline.json): the maintainer only
 //
 // The viewer model is put on a grid of `cell` metres (coarser for very large sites), so gaps smaller
-// than a cell are not seen. Landmarks older than this check may keep what they have in the baseline,
+// than a cell are not seen. Water and road that only the viewer shows (a water group switched on by
+// its views, an opaque studio_only_road_extension) count as ground, but not as part of the site. Landmarks older than this check may keep what they have in the baseline,
 // and may not get worse.
 import {spawn} from "node:child_process";
 import {readFile,writeFile} from "node:fs/promises";
@@ -25,6 +26,13 @@ export const siteRule={cell:.3,maxCells:3e7,hole:1.5,floating:1,clear:.9,barefoo
 
 // Leaves are cards in the air by design.
 const leafy=m=>m.alphaTest>0||/leaf|leaves|foliage|葉/i.test(m.name??"");
+
+// Surfaces only the viewer shows: the atlas has its own water and roads there.
+const extension=o=>{for(let p=o;p;p=p.parent)if(p.name==="studio_only_road_extension")return true;return false;};
+// One that fades out may be nearly invisible where it lies, so it is no proof of ground. Water is drawn by a shader.
+const solid=o=>[].concat(o.material).every(m=>m&&(!m.transparent||m.isShaderMaterial));
+const shown=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return true;};
+const watery=o=>{for(let p=o;p;p=p.parent)if(/(^|[_-])(water|sea|harbour)($|[_-])/i.test(p.name))return true;return false;};
 
 export function siteReport(ctx,model){
   const T=ctx.THREE;
@@ -45,6 +53,8 @@ export function siteReport(ctx,model){
       pieces.push({geometry:o.geometry,m,line:Boolean(o.isLine),strip:!o.isLineSegments,leaf:materials.every(leafy),label:label.reverse().join("/")||o.geometry.type});
     }
   });
+  const backdrop=[];
+  model.traverse(o=>{if(o.isMesh&&o.geometry?.attributes?.position?.count&&(extension(o)&&solid(o)||!shown(o)&&watery(o)))backdrop.push(o);});
   const size=box.getSize(new T.Vector3());
   let c=siteRule.cell;
   while((size.x/c+12)*(size.y/c+4)*(size.z/c+12)>siteRule.maxCells)c*=1.15;
@@ -84,11 +94,25 @@ export function siteReport(ctx,model){
   // From straight above: which columns hold anything, and how high it stands.
   const top=new Int32Array(layer).fill(-1),foot=new Int32Array(layer).fill(-1);
   for(let y=0;y<ny;y++)for(let a=0;a<layer;a++)if(grid[y*layer+a]){top[a]=y;if(foot[a]<0)foot[a]=y;}
+  const covered=new Uint8Array(layer);
+  for(const o of backdrop){
+    const p=o.geometry.attributes.position,index=o.geometry.index,at=n=>index?index.getX(n):n,count=index?index.count:p.count,q=[];
+    for(let t=0;t+2<count;t+=3){
+      for(let n=0;n<3;n++){v.fromBufferAttribute(p,at(t+n)).applyMatrix4(o.matrixWorld);q[n*2]=(v.x-x0)/c-.5;q[n*2+1]=(v.z-z0)/c-.5;}
+      const [ax,az,bx,bz,dx,dz]=q,turned=(bx-ax)*(dz-az)-(bz-az)*(dx-ax);
+      if(!turned)continue;
+      const i0=Math.max(0,Math.ceil(Math.min(ax,bx,dx))),i1=Math.min(nx-1,Math.floor(Math.max(ax,bx,dx))),k0=Math.max(0,Math.ceil(Math.min(az,bz,dz))),k1=Math.min(nz-1,Math.floor(Math.max(az,bz,dz)));
+      for(let k=k0;k<=k1;k++)for(let i=i0;i<=i1;i++){
+        const s=((bx-ax)*(k-az)-(bz-az)*(i-ax))/turned,u=((dx-bx)*(k-bz)-(dz-bz)*(i-bx))/turned;
+        if(s>=-1e-6&&u>=-1e-6&&1-s-u>=-1e-6)covered[k*nx+i]=1;
+      }
+    }
+  }
   const seen=new Uint8Array(layer),stack=new Int32Array(layer),holes=[];
   const flood=start=>{
     let n=0,used=0,sx=0,sz=0;stack[n++]=start;seen[start]=1;
     while(n){
-      const a=stack[--n],i=a%nx,k=(a-i)/nx;used++;sx+=i;sz+=k;
+      const a=stack[--n],i=a%nx,k=(a-i)/nx;if(!covered[a]){used++;sx+=i;sz+=k;}
       for(const [b,ok] of [[a-1,i>0],[a+1,i<nx-1],[a-nx,k>0],[a+nx,k<nz-1]])if(ok&&!seen[b]&&top[b]<0){seen[b]=1;stack[n++]=b;}
     }
     return {area:used*c*c,at:place(sx/used,sz/used)};
@@ -103,7 +127,7 @@ export function siteReport(ctx,model){
   let sides=0,bare=0;
   for(let k=out;k<nz-out;k++)for(let i=out;i<nx-out;i++){
     const a=k*nx+i;if(!wall(a))continue;
-    for(const d of [1,-1,nx,-nx])if(!wall(a+d)){let clear=true;for(let s=1;s<=out;s++)if(wall(a+d*s))clear=false;if(clear){sides++;if(top[a+d*out]<0)bare++;}}
+    for(const d of [1,-1,nx,-nx])if(!wall(a+d)){let clear=true;for(let s=1;s<=out;s++)if(wall(a+d*s))clear=false;if(clear){sides++;if(top[a+d*out]<0&&!covered[a+d*out])bare++;}}
   }
 
   // Everything that hangs together, touching cells included. What does not reach the ground floats.
@@ -149,7 +173,7 @@ export const summary=r=>({holes:r.holes.length,floating:r.floating.length,barefo
 export function siteProblems(id,r,baseline={}){
   const old=baseline[id]??{},problems=[],before=n=>n?` (${n} when the rule began; tools/site-baseline.json)`:"";
   if(r.holes.length>(old.holes??0))problems.push(`${id}: ${r.holes.length} hole(s) in the ground${before(old.holes)}: `+
-    r.holes.slice(0,5).map(h=>`${h.area.toFixed(1)} m² around x ${h.at[0]}, z ${h.at[1]}`).join("; ")+". Seen from above nothing is there, though the model is all around. Close the ground, or lay water, soil or a floor in it.");
+    r.holes.slice(0,5).map(h=>`${h.area.toFixed(1)} m² around x ${h.at[0]}, z ${h.at[1]}`).join("; ")+". Seen from above nothing is there, though the model is all around. Close the ground, or lay water, soil or a floor in it. (A studio_only_road_extension counts where it is opaque: let only its outer ends fade.)");
   if(r.floating.length>(old.floating??0))problems.push(`${id}: ${r.floating.length} part(s) touch nothing${before(old.floating)}: `+
     r.floating.slice(0,6).map(f=>`${f.name}, ${f.extent.toFixed(1)} m, at x ${f.at[0]}, y ${f.at[1]}, z ${f.at[2]}`).join("; ")+". Give them their support, or bring them to the wall or ground they stand on.");
   if(r.barefoot.share>Math.max(siteRule.barefoot,(old.barefoot??0)+.03))problems.push(`${id}: ${Math.round(r.barefoot.share*100)}% of the walls (${r.barefoot.metres} m) end in the air, with no ground beside them. Model the pavement, garden or forecourt around the building.`);

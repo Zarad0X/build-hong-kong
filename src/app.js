@@ -723,7 +723,8 @@
         minZoom:10.6,maxZoom:20.5,maxPitch:67,antialias:true,
         // Phones report a ratio of 3; drawing nine pixels per point costs more than it shows.
         pixelRatio:Math.min(window.devicePixelRatio||1,2),
-        maxBounds:[[113.79,22.16],[114.33,22.43]],
+        // Covers Hong Kong including northern New Territories and Sai Kung (matches tools/registry.mjs bounds).
+        maxBounds:[[113.79,22.14],[114.45,22.58]],
         attributionControl:false,
         locale:{
           "NavigationControl.ZoomIn":"放大","NavigationControl.ZoomOut":"縮小",

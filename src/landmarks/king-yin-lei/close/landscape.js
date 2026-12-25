@@ -18,10 +18,10 @@ window.kingYinLeiLandscape = function kingYinLeiLandscape(ctx) {
   //    Two tightly layered coaxial columnar norfolk calls build a dense cylindrical evergreen sentinel.
   // -------------------------------------------------------------------------
   const pineGarden = window.HK_PROPS.garden({ group: gHeritagePine, seed: "king-yin-lei-pine" });
-  pineGarden.norfolk(-7.2, PLAT_Y, -18.6, 26.5, {
+  pineGarden.norfolk(-11.4, PLAT_Y, -19.2, 26.5, {
     age: 0.94, spread: 2.35, bare: 0.08, lean: 0.025, seed: 1937,
   });
-  pineGarden.norfolk(-7.15, PLAT_Y + 0.5, -18.55, 25.2, {
+  pineGarden.norfolk(-11.35, PLAT_Y + 0.5, -19.15, 25.2, {
     age: 0.92, spread: 2.05, bare: 0.22, lean: 0.028, seed: 1938,
   });
   pineGarden.plant("norfolk_pine");
@@ -32,18 +32,18 @@ window.kingYinLeiLandscape = function kingYinLeiLandscape(ctx) {
   // -------------------------------------------------------------------------
   const gdn = window.HK_PROPS.garden({ group: gPlanting, seed: "king-yin-lei-garden" });
 
-  // Lush South Courtyard & Rear Garden broadleaf canopy framing 02.jpg & 42.jpg (100% clear of x=0, x=5.15 & x=-20.2 probes!)
+  // Lush South Courtyard & Rear Garden broadleaf canopy framing 02.jpg & 41.jpg (keeping BOTH octagonal wing hex windows & probes 100% unobstructed!)
   const rearTrees = [
-    // West flank of South Courtyard & screen wall (02.jpg left lush tree screen & 42.jpg!)
-    [  9.8, PLAT_Y, -14.8, 7.8, { kind: "big",     spread: 6.0, base: 0.24, seed: 101 }],
-    [ 14.4, PLAT_Y, -18.8, 8.6, { kind: "olive",   spread: 6.4, base: 0.25, seed: 102 }],
-    [  8.4, PLAT_Y, -22.8, 6.8, { kind: "airy",    spread: 5.4, base: 0.26, stems: 2, seed: 111 }],
-    [ 19.2, PLAT_Y, -24.0, 8.4, { kind: "big",     spread: 6.4, base: 0.28, seed: 103 }],
+    // West flank of South Courtyard & screen wall (framed cleanly outside left octagonal wing hex window!)
+    [ 13.6, PLAT_Y, -16.8, 7.8, { kind: "big",     spread: 5.8, base: 0.24, seed: 101 }],
+    [ 16.4, PLAT_Y, -21.0, 8.6, { kind: "olive",   spread: 6.2, base: 0.25, seed: 102 }],
+    [  9.6, PLAT_Y, -24.2, 6.6, { kind: "airy",    spread: 5.2, base: 0.26, stems: 2, seed: 111 }],
+    [ 19.8, PLAT_Y, -24.8, 8.4, { kind: "big",     spread: 6.4, base: 0.28, seed: 103 }],
     [ 26.4, PLAT_Y, -19.8, 8.0, { kind: "olive",   spread: 5.8, base: 0.30, seed: 112 }],
-    // East of South Screen Wall flanking the monumental Norfolk Island Pine (02.jpg right & 42.jpg!)
-    [-11.2, PLAT_Y, -14.6, 6.4, { kind: "airy",    spread: 5.2, base: 0.26, stems: 2, seed: 104 }],
-    [ -9.4, PLAT_Y, -25.4, 7.6, { kind: "big",     spread: 5.8, base: 0.26, seed: 113 }],
-    [-14.2, PLAT_Y, -22.2, 6.6, { kind: "olive",   spread: 5.4, base: 0.28, seed: 114 }],
+    // East of South Screen Wall flanking the monumental Norfolk Island Pine (framed cleanly outside right octagonal wing hex window!)
+    [-13.4, PLAT_Y, -16.4, 6.2, { kind: "airy",    spread: 4.8, base: 0.26, stems: 2, seed: 104 }],
+    [-10.4, PLAT_Y, -26.0, 7.6, { kind: "big",     spread: 5.8, base: 0.26, seed: 113 }],
+    [-14.8, PLAT_Y, -22.8, 6.6, { kind: "olive",   spread: 5.4, base: 0.28, seed: 114 }],
     [-12.2, PLAT_Y, -30.2, 7.8, { kind: "big",     spread: 6.0, base: 0.26, seed: 105 }],
     [ -3.8, PLAT_Y, -29.8, 6.6, { kind: "feather", spread: 5.2, base: 0.28, seed: 115 }],
     [ 11.4, PLAT_Y, -29.6, 7.4, { kind: "olive",   spread: 5.8, base: 0.26, seed: 116 }],
@@ -71,7 +71,7 @@ window.kingYinLeiLandscape = function kingYinLeiLandscape(ctx) {
     [ 29.5, 0.35,  14.8, 9.8, { kind: "big",     spread: 7.4, base: 0.30, seed: 208 }],
     [ 46.8, 0.35,  -7.2, 9.6, { kind: "olive",   spread: 7.2, base: 0.28, seed: 209 }],
     [ 38.5, 0.35, -24.5, 9.0, { kind: "feather", spread: 6.8, base: 0.28, seed: 210 }],
-    [ 49.5, 0.35, -16.5, 8.6, { kind: "big",     spread: 6.6, base: 0.28, seed: 212 }],
+    [ 50.4, 0.35, -16.8, 8.6, { kind: "big",     spread: 6.6, base: 0.28, seed: 212 }],
     [-61.5, 0.35, -28.0, 8.4, { kind: "olive",   spread: 6.2, base: 0.28, seed: 213 }],
   ];
   for (const [x, y, z, h, opt] of slopeTrees) gdn.broadleaf(x, y, z, h, opt);
@@ -87,6 +87,7 @@ window.kingYinLeiLandscape = function kingYinLeiLandscape(ctx) {
     [ 20.6, 0.35,   28.6, 2.8, 307], [-21.5, 0.35,   27.5, 3.2, 308],
     [-57.5, 0.35,  -24.5, 3.0, 309], [ 33.5, 0.35,   10.5, 3.0, 310],
     [ 11.5, 0.35,   34.5, 2.6, 317], [-11.5, 0.35,   34.5, 2.6, 318],
+    [ 46.2, 0.35,  -18.2, 3.0, 319], [ 41.2, 0.35,  -22.2, 2.8, 320], [ 36.2, 0.35, -25.8, 2.6, 321],
   ];
   for (const [x, y, z, h, s] of shrubSpots) {
     gdn.broadleaf(x, y, z, h, { kind: "shrub", spread: h * 1.18, base: 0.05, seed: s });
@@ -181,23 +182,22 @@ window.kingYinLeiLandscape = function kingYinLeiLandscape(ctx) {
   // -------------------------------------------------------------------------
   const rd = window.HK_PROPS.roadside({ hk, group: gTerrain, seed: "king-yin-lei-stubbs" });
 
-  for (let i = 0; i < stubbsPts.length - 1; i++) {
+  // Keep crisp Stubbs Road lane markings & gully grates inside the solid central segments (i=1..6) so feathered road ends dissolve cleanly!
+  for (let i = 1; i < stubbsPts.length - 2; i++) {
     const ax = stubbsPts[i][0], az = stubbsPts[i][1];
     const bx = stubbsPts[i + 1][0], bz = stubbsPts[i + 1][1];
     const ang = Math.atan2(bx - ax, bz - az) + PI / 2;
     const ox = Math.sin(ang), oz = Math.cos(ang);
-    const rise = i >= 4 ? (i - 3) * 0.55 : 0;
+    const rise = i >= 5 ? (i - 4) * 0.52 : 0;
     const roadY = PLAT_Y + rise * 0.5 + 0.165;
     for (const off of [-0.14, 0.14]) {
       const p1 = [ax + ox * (4.2 + off), az + oz * (4.2 + off)];
       const p2 = [bx + ox * (4.2 + off), bz + oz * (4.2 + off)];
       rd.line([p1, p2], { y: roadY, color: "white", width: 0.11 });
     }
-    if (i <= 5) {
-      const k1 = [ax + ox * 1.75, az + oz * 1.75];
-      const k2 = [bx + ox * 1.75, bz + oz * 1.75];
-      rd.line([k1, k2], { y: roadY, color: "yellow", width: 0.10 });
-    }
+    const k1 = [ax + ox * 1.75, az + oz * 1.75];
+    const k2 = [bx + ox * 1.75, bz + oz * 1.75];
+    rd.line([k1, k2], { y: roadY, color: "yellow", width: 0.10 });
     const mx = (ax + bx) * 0.5 + ox * 1.55, mz = (az + bz) * 0.5 + oz * 1.55;
     rd.grate(mx, mz, { y: roadY, turn: ang });
     if (i % 2 === 1) {

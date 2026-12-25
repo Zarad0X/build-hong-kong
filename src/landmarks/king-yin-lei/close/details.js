@@ -60,19 +60,58 @@ window.kingYinLeiDetails = function kingYinLeiDetails(ctx) {
   if (typeof window.kylScrollBracket === "function") mountInstanced(window.kylScrollBracket(T), anchors.scrollBrackets);
   if (typeof window.kylGardenUrn === "function") mountInstanced(window.kylGardenUrn(T), anchors.gardenUrns);
 
-  // 6. Multi-tier Cantilevered Lingnan Dougong Bracket Clusters (斗拱 · 43.jpg, 45.jpg, 48.jpg!)
+  // 6. Rich 4-Tier Cantilevered Lingnan Dougong Bracket Clusters & Corner Fan Brackets (層層斗拱 · 04.jpg, 43.jpg, 45.jpg!)
   for (const db of anchors.dougongBands) {
     const dir = db.b.clone().sub(db.a);
     const L = dir.length();
     const n = Math.max(2, Math.floor(L / db.step));
     const ang = Math.atan2(dir.x, dir.z) + PI / 2;
+    const mid = db.a.clone().lerp(db.b, 0.5);
+    // Continuous stepped horizontal tie beams (額枋托木 & 撩簷枋) tying the layered bracket tiers together!
+    box(db.p, M.bracketDk,  mid.x, db.y - 0.14, mid.z, L + 0.18, 0.08, db.depth * 0.42, ang);
+    box(db.p, M.eaveTimber, mid.x, db.y + 0.12, mid.z, L + 0.28, 0.10, db.depth * 0.68, ang);
+    box(db.p, M.eaveTimber, mid.x, db.y + 0.34, mid.z, L + 0.38, 0.11, db.depth * 0.92, ang);
     for (let i = 0; i <= n; i++) {
       const p = db.a.clone().lerp(db.b, i / n);
-      // 3-tier stepping Lingnan dougong corbel blocks with recessed dark shadow collar
-      box(db.p, M.bracketDk,  p.x, db.y - 0.18, p.z, 0.16, 0.22, db.depth * 0.62, ang);
-      box(db.p, M.eaveTimber, p.x, db.y + 0.00, p.z, 0.26, 0.15, db.depth * 0.92, ang);
-      box(db.p, M.bracketDk,  p.x, db.y + 0.13, p.z, 0.30, 0.10, db.depth * 1.06, ang);
-      box(db.p, M.eaveTimber, p.x, db.y + 0.24, p.z, 0.38, 0.13, db.depth * 1.24, ang);
+      // 4 stepping corbel bracket arms (斗 + 昂 + 翹) alternating warm timber & deep shadow collars
+      box(db.p, M.bracketDk,  p.x, db.y - 0.20, p.z, 0.15, 0.16, db.depth * 0.56, ang);
+      box(db.p, M.eaveTimber, p.x, db.y - 0.06, p.z, 0.22, 0.14, db.depth * 0.86, ang);
+      box(db.p, M.bracketDk,  p.x, db.y + 0.06, p.z, 0.26, 0.11, db.depth * 1.06, ang);
+      box(db.p, M.eaveTimber, p.x, db.y + 0.19, p.z, 0.32, 0.13, db.depth * 1.28, ang);
+      box(db.p, M.bracketDk,  p.x, db.y + 0.30, p.z, 0.28, 0.09, db.depth * 1.44, ang);
+    }
+  }
+  // Diagonal cantilevered corner dougong fans (轉角斗拱) supporting the soaring upturned eaves of Main Roof & 3F Pavilion!
+  for (const cd of (anchors.cornerDougong || [])) {
+    const p = cd.pos, sc = cd.scale ?? 1.0;
+    for (const dAng of [-0.32, 0, 0.32]) {
+      const a = cd.rot + dAng;
+      const sx = Math.sin(a), cz = Math.cos(a);
+      for (let tier = 0; tier < 4; tier++) {
+        const reach = (0.34 + tier * 0.30) * sc;
+        const ty = p.y + (tier * 0.18 - 0.12) * sc;
+        const m = tier % 2 === 0 ? M.eaveTimber : M.bracketDk;
+        box(cd.p, m, p.x + sx * reach * 0.55, ty, p.z + cz * reach * 0.55, 0.18 * sc, 0.15 * sc, reach * 1.15, a);
+      }
+    }
+  }
+  // Sculpted-silhouette corner ridge beasts (仙人走獸 + 飛角套獸) marching up every upturned Lingnan hip ridge (04/43/41!)
+  const tileGeo = new T.CylinderGeometry(1, 1, 1, 6);
+  const { beam } = ctx;
+  for (const hb of (anchors.hipBeasts || [])) {
+    const { p, a, b, count, scale = 1.0, angle = 0 } = hb;
+    const tip = a.clone().add(new T.Vector3(0, 0.18 * scale, 0));
+    const dir = b.clone().sub(a).normalize();
+    const outTip = tip.clone().addScaledVector(dir, -0.18 * scale).add(new T.Vector3(0, 0.26 * scale, 0));
+    beam(p, M.greenRidge, tip, outTip, 0.16 * scale, 0.16 * scale, tileGeo);
+    knob(p, M.greenRidge, outTip.x, outTip.y + 0.10 * scale, outTip.z, 0.12 * scale, 0.14 * scale, 0.12 * scale);
+    for (let bi = 0; bi < count; bi++) {
+      const frac = 0.05 + (bi / Math.max(1, count - 1)) * 0.40;
+      const pb = a.clone().lerp(b, frac).add(new T.Vector3(0, 0.06 * scale, 0));
+      const bh = (0.30 - bi * 0.016) * scale;
+      box(p, M.greenRidge, pb.x, pb.y + 0.05 * scale, pb.z, 0.16 * scale, 0.09 * scale, 0.20 * scale, angle);
+      box(p, M.greenTile,  pb.x, pb.y + bh * 0.50,    pb.z, 0.13 * scale, bh,            0.16 * scale, angle);
+      knob(p, M.greenRidge, pb.x, pb.y + bh * 0.94,   pb.z, 0.075 * scale, 0.09 * scale, 0.075 * scale);
     }
   }
 

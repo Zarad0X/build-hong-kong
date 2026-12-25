@@ -74,221 +74,143 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
     new T.MeshStandardMaterial({ color, roughness, ...extra });
 
   const redBrickTex = makeTex(256, 256, (c, w, h) => {
-    c.fillStyle = "#b5aca0"; // weathered pale lime mortar
-    c.fillRect(0, 0, w, h);
-    const rows = 16, cols = 8;
-    const ch = h / rows, cw = w / cols;
-    const tones = [
-      [152, 88, 72], [142, 80, 66], [162, 96, 78], [134, 75, 62],
-      [148, 84, 69], [138, 78, 65], [158, 92, 74]
-    ];
-    for (let j = 0; j < rows; j++) {
-      const off = (j % 2) * 0.5;
-      for (let i = -1; i <= cols; i++) {
-        const base = tones[Math.floor(rand() * tones.length)];
-        const d = Math.round((rand() - 0.5) * 16);
-        c.fillStyle = `rgb(${clamp(base[0] + d, 0, 255)},${clamp(base[1] + d, 0, 255)},${clamp(base[2] + d, 0, 255)})`;
-        c.fillRect((i + off) * cw + 1.1, j * ch + 1.1, cw - 2.2, ch - 2.1);
-        c.fillStyle = "rgba(235,218,205,0.08)";
-        c.fillRect((i + off) * cw + 1.1, j * ch + 1.1, cw - 2.2, 1.4);
-      }
+    c.fillStyle = "#b5aca0"; c.fillRect(0, 0, w, h);
+    const ch = h / 16, cw = w / 8, tn = [[152, 88, 72], [142, 80, 66], [162, 96, 78], [134, 75, 62], [148, 84, 69], [138, 78, 65], [158, 92, 74]];
+    for (let j = 0; j < 16; j++) for (let i = -1; i <= 8; i++) {
+      const b = tn[Math.floor(rand() * 7)], d = Math.round((rand() - 0.5) * 16), x = (i + (j % 2) * 0.5) * cw + 1.1;
+      c.fillStyle = `rgb(${clamp(b[0] + d, 0, 255)},${clamp(b[1] + d, 0, 255)},${clamp(b[2] + d, 0, 255)})`;
+      c.fillRect(x, j * ch + 1.1, cw - 2.2, ch - 2.1);
+      c.fillStyle = "rgba(235,218,205,0.08)"; c.fillRect(x, j * ch + 1.1, cw - 2.2, 1.4);
     }
-    for (let k = 0; k < 2200; k++) {
-      c.fillStyle = k % 2 ? "rgba(42,24,18,0.12)" : "rgba(220,206,192,0.09)";
-      c.fillRect(rand() * w, rand() * h, 1.4, 1.4);
-    }
+    for (let k = 0; k < 2200; k++) { c.fillStyle = k % 2 ? "rgba(42,24,18,0.12)" : "rgba(220,206,192,0.09)"; c.fillRect(rand() * w, rand() * h, 1.4, 1.4); }
   });
   redBrickTex.repeat.set(3, 3);
-
   const greenTileTex = makeTex(256, 256, (c, w, h) => {
-    c.fillStyle = "#263829";
-    c.fillRect(0, 0, w, h);
-    const pal = ["#425d46", "#3a543e", "#4c684f", "#344c38", "#46624a", "#3d5741"];
+    c.fillStyle = "#2b332e"; c.fillRect(0, 0, w, h);
+    const pal = ["#4f5c53", "#46534b", "#5c6960", "#3e4a43", "#647068", "#505d55"];
     for (let x = 0; x < w; x += 16) {
-      c.fillStyle = pal[Math.floor(rand() * pal.length)];
-      c.fillRect(x + 1.2, 0, 13.4, h);
-      c.fillStyle = "rgba(182,198,180,0.22)";
-      c.fillRect(x + 4.2, 0, 2.5, h);
-      c.fillStyle = "rgba(18,28,20,0.38)";
-      c.fillRect(x + 13.0, 0, 2.4, h);
-      for (let y = 0; y < h; y += 22) {
-        c.fillStyle = "rgba(16,28,18,0.32)";
-        c.fillRect(x + 1, y + ((x >> 4) % 2) * 3, 14, 1.8);
-      }
+      c.fillStyle = pal[Math.floor(rand() * 6)]; c.fillRect(x + 1.2, 0, 13.4, h);
+      c.fillStyle = "rgba(202,210,204,0.24)"; c.fillRect(x + 4.2, 0, 2.5, h);
+      c.fillStyle = "rgba(22,28,24,0.40)"; c.fillRect(x + 13, 0, 2.4, h);
+      for (let y = 0; y < h; y += 22) { c.fillStyle = "rgba(18,24,20,0.34)"; c.fillRect(x + 1, y + ((x >> 4) % 2) * 3, 14, 1.8); }
     }
+    for (let k = 0; k < 700; k++) { c.fillStyle = k % 2 ? "rgba(198,204,196,0.11)" : "rgba(26,32,28,0.15)"; c.fillRect(rand() * w, rand() * h, 2.4, 5); }
   });
-
   const friezeTex = makeTex(512, 128, (c, w, h) => {
-    c.fillStyle = "#b7a48e"; // weathered warm terrazzo plaster ground
-    c.fillRect(0, 0, w, h);
-    c.fillStyle = "#917d68";
-    c.fillRect(0, 0, w, 10);
-    c.fillRect(0, h - 10, w, 10);
-    const segW = 128;
-    for (let sx = 0; sx < w; sx += segW) {
-      c.fillStyle = "#ad857e";
-      c.fillRect(sx + 4, 18, 34, h - 36);
-      c.strokeStyle = "#dfd7c8";
-      c.lineWidth = 2.5;
-      c.strokeRect(sx + 7, 21, 28, h - 42);
-      c.fillStyle = "#5b7a72";
-      c.beginPath();
-      c.arc(sx + 21, h / 2, 11, 0, TAU);
-      c.fill();
-      c.stroke();
-      c.fillStyle = "#628279";
-      c.beginPath();
-      c.moveTo(sx + 44, h / 2);
-      c.lineTo(sx + 56, 22);
-      c.lineTo(sx + segW - 16, 22);
-      c.lineTo(sx + segW - 4, h / 2);
-      c.lineTo(sx + segW - 16, h - 22);
-      c.lineTo(sx + 56, h - 22);
-      c.closePath();
-      c.fill();
-      c.strokeStyle = "#ded6c6";
-      c.lineWidth = 3;
-      c.stroke();
-      c.strokeStyle = "#cfc6b5";
-      c.lineWidth = 2.5;
-      c.beginPath();
-      c.moveTo(sx + 58, 36);
-      c.lineTo(sx + 70, h / 2);
-      c.lineTo(sx + 58, h - 36);
-      c.moveTo(sx + segW - 18, 36);
-      c.lineTo(sx + segW - 30, h / 2);
-      c.lineTo(sx + segW - 18, h - 36);
-      c.stroke();
+    c.fillStyle = "#b7a48e"; c.fillRect(0, 0, w, h);
+    c.fillStyle = "#917d68"; c.fillRect(0, 0, w, 10); c.fillRect(0, h - 10, w, 10);
+    for (let sx = 0; sx < w; sx += 128) {
+      c.fillStyle = "#ad857e"; c.fillRect(sx + 4, 18, 34, h - 36);
+      c.strokeStyle = "#dfd7c8"; c.lineWidth = 2.5; c.strokeRect(sx + 7, 21, 28, h - 42);
+      c.fillStyle = "#5b7a72"; c.beginPath(); c.arc(sx + 21, h / 2, 11, 0, TAU); c.fill(); c.stroke();
+      c.fillStyle = "#628279"; c.beginPath();
+      c.moveTo(sx + 44, h / 2); c.lineTo(sx + 56, 22); c.lineTo(sx + 112, 22); c.lineTo(sx + 124, h / 2);
+      c.lineTo(sx + 112, h - 22); c.lineTo(sx + 56, h - 22); c.closePath(); c.fill();
+      c.strokeStyle = "#ded6c6"; c.lineWidth = 3; c.stroke();
+      c.strokeStyle = "#cfc6b5"; c.lineWidth = 2.5; c.beginPath();
+      c.moveTo(sx + 58, 36); c.lineTo(sx + 70, h / 2); c.lineTo(sx + 58, h - 36);
+      c.moveTo(sx + 110, 36); c.lineTo(sx + 98, h / 2); c.lineTo(sx + 110, h - 36); c.stroke();
     }
   });
-
   const graniteTex = makeTex(256, 256, (c, w, h) => {
-    c.fillStyle = "#4c4a44";
-    c.fillRect(0, 0, w, h);
-    const rows = 8, cols = 6;
-    const ch = h / rows, cw = w / cols;
-    for (let j = 0; j < rows; j++) {
-      for (let i = -1; i <= cols; i++) {
-        const x = (i + (j % 2) * 0.5) * cw, y = j * ch;
-        const d = Math.round((rand() - 0.5) * 24);
-        c.fillStyle = `rgb(${136 + d},${132 + d},${122 + d})`;
-        c.fillRect(x + 1.8, y + 1.8, cw - 3.6, ch - 3.6);
-        c.fillStyle = "rgba(230,224,210,0.12)";
-        c.fillRect(x + 1.8, y + 1.8, cw - 3.6, 2.0);
-      }
+    c.fillStyle = "#4c4a44"; c.fillRect(0, 0, w, h);
+    const ch = h / 8, cw = w / 6;
+    for (let j = 0; j < 8; j++) for (let i = -1; i <= 6; i++) {
+      const x = (i + (j % 2) * 0.5) * cw, d = Math.round((rand() - 0.5) * 24);
+      c.fillStyle = `rgb(${136 + d},${132 + d},${122 + d})`; c.fillRect(x + 1.8, j * ch + 1.8, cw - 3.6, ch - 3.6);
+      c.fillStyle = "rgba(230,224,210,0.12)"; c.fillRect(x + 1.8, j * ch + 1.8, cw - 3.6, 2);
     }
   });
   graniteTex.repeat.set(4, 2);
-
   const lawnTex = makeTex(256, 256, (c, w, h) => {
-    c.fillStyle = "#5b6f3d";
-    c.fillRect(0, 0, w, h);
+    c.fillStyle = "#485834"; c.fillRect(0, 0, w, h);
     for (let k = 0; k < 3600; k++) {
-      c.fillStyle = k % 3 === 0 ? "rgba(116,128,72,0.26)" : k % 3 === 1 ? "rgba(56,68,36,0.26)" : "rgba(128,112,78,0.22)";
-      const s = 1 + rand() * 4.2;
-      c.fillRect(rand() * w, rand() * h, s, s);
+      c.fillStyle = k % 3 === 0 ? "rgba(96,110,64,0.26)" : k % 3 === 1 ? "rgba(40,52,28,0.28)" : "rgba(104,94,64,0.22)";
+      const s = 1 + rand() * 4.2; c.fillRect(rand() * w, rand() * h, s, s);
     }
   });
   lawnTex.repeat.set(10, 10);
 
-  const poolTileTex = makeTex(256, 256, (c, w, h) => {
-    c.fillStyle = "#cad8dc";
-    c.fillRect(0, 0, w, h);
-    for (let y = 0; y < h; y += 16) {
-      for (let x = 0; x < w; x += 16) {
-        const d = Math.round((rand() - 0.5) * 20);
-        c.fillStyle = `rgb(${78 + d},${148 + d},${182 + d})`;
-        c.fillRect(x + 1, y + 1, 14, 14);
+  const hillMapTex = makeTex(256, 256, (c, w, h) => {
+    c.fillStyle = "#233122"; c.fillRect(0, 0, w, h);
+    for (let k = 0; k < 2400; k++) {
+      c.fillStyle = k % 3 === 0 ? "rgba(54,70,44,0.28)" : k % 3 === 1 ? "rgba(20,34,34,0.32)" : "rgba(66,62,44,0.22)";
+      const s = 2 + rand() * 6.5; c.fillRect(rand() * w, rand() * h, s, s);
+    }
+  });
+  const hillFadeTex = makeTex(256, 256, (c, w, h) => {
+    for (let y = 0; y < h; y++) {
+      const vn = 1 - y / (h - 1);
+      for (let x = 0; x < w; x += 2) {
+        const un = x / w, wb = 0.08 * Math.sin(un * TAU * 3) + 0.05 * Math.sin(un * TAU * 7 + 1.4) + (rand() - 0.5) * 0.04;
+        const t = clamp((vn + wb - 0.22) / 0.72, 0, 1), a = Math.round((1 - t * t * (3 - 2 * t)) * 255);
+        c.fillStyle = `rgb(${a},${a},${a})`; c.fillRect(x, y, 2, 1);
       }
+    }
+  }, false);
+  hillFadeTex.wrapS = T.RepeatWrapping; hillFadeTex.wrapT = T.ClampToEdgeWrapping;
+  const roadEndFadeTex = makeTex(128, 32, (c, w, h) => {
+    const g = c.createLinearGradient(0, 0, w, 0);
+    g.addColorStop(0, "#fff"); g.addColorStop(0.28, "#e8e8e8"); g.addColorStop(0.75, "#404040"); g.addColorStop(1, "#000");
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+  }, false);
+  roadEndFadeTex.wrapS = roadEndFadeTex.wrapT = T.ClampToEdgeWrapping;
+
+  const poolTileTex = makeTex(256, 256, (c, w, h) => {
+    c.fillStyle = "#cad8dc"; c.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 16) for (let x = 0; x < w; x += 16) {
+      const d = Math.round((rand() - 0.5) * 20); c.fillStyle = `rgb(${78 + d},${148 + d},${182 + d})`; c.fillRect(x + 1, y + 1, 14, 14);
     }
   });
   poolTileTex.repeat.set(6, 3);
 
   const latticeWinTex = makeTex(256, 384, (c, w, h) => {
-    c.fillStyle = "#241610";
-    c.fillRect(0, 0, w, h);
-    const grad = c.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, "#447894");
-    grad.addColorStop(0.5, "#366682");
-    grad.addColorStop(1, "#2a546d");
-    c.fillStyle = grad;
-    c.fillRect(14, 14, w - 28, h - 28);
-    c.strokeStyle = "#22140e";
-    c.lineWidth = 12;
-    c.strokeRect(6, 6, w - 12, h - 12);
-    c.lineWidth = 8;
-    c.beginPath();
-    c.moveTo(w / 2, 10); c.lineTo(w / 2, h - 10);
-    c.moveTo(10, h * 0.28); c.lineTo(w - 10, h * 0.28);
-    c.stroke();
-    c.strokeStyle = "#3a251b";
-    c.lineWidth = 4.5;
+    c.fillStyle = "#241610"; c.fillRect(0, 0, w, h);
+    const g = c.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "#447894"); g.addColorStop(0.5, "#366682"); g.addColorStop(1, "#2a546d");
+    c.fillStyle = g; c.fillRect(14, 14, w - 28, h - 28);
+    c.strokeStyle = "#22140e"; c.lineWidth = 12; c.strokeRect(6, 6, w - 12, h - 12);
+    c.lineWidth = 8; c.beginPath(); c.moveTo(w / 2, 10); c.lineTo(w / 2, h - 10); c.moveTo(10, h * 0.28); c.lineTo(w - 10, h * 0.28); c.stroke();
+    c.strokeStyle = "#3a251b"; c.lineWidth = 4.5;
     for (const sx of [16, w / 2 + 6]) {
       const pw = w / 2 - 22;
-      c.strokeRect(sx + 6, 20, pw - 12, h * 0.28 - 28);
-      c.strokeRect(sx + 16, 30, pw - 32, h * 0.28 - 48);
-      for (let yy = h * 0.32; yy < h - 28; yy += 44) {
-        c.strokeRect(sx + 6, yy, pw - 12, 34);
-        c.strokeRect(sx + 16, yy + 8, pw - 32, 18);
-      }
+      c.strokeRect(sx + 6, 20, pw - 12, h * 0.28 - 28); c.strokeRect(sx + 16, 30, pw - 32, h * 0.28 - 48);
+      for (let yy = h * 0.32; yy < h - 28; yy += 44) { c.strokeRect(sx + 6, yy, pw - 12, 34); c.strokeRect(sx + 16, yy + 8, pw - 32, 18); }
     }
   }, false);
-
   const winGlowTex = makeTex(256, 384, (c, w, h) => {
-    c.fillStyle = "#000000";
-    c.fillRect(0, 0, w, h);
+    c.fillStyle = "#000"; c.fillRect(0, 0, w, h);
     const g = c.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, "#ffe09a");
-    g.addColorStop(0.55, "#ffb84d");
-    g.addColorStop(1, "#d97c24");
-    c.fillStyle = g;
-    c.fillRect(16, 16, w - 32, h - 32);
-    c.strokeStyle = "#000000";
-    c.lineWidth = 14;
-    c.strokeRect(7, 7, w - 14, h - 14);
-    c.lineWidth = 9;
-    c.beginPath();
-    c.moveTo(w / 2, 10); c.lineTo(w / 2, h - 10);
-    c.moveTo(10, h * 0.28); c.lineTo(w - 10, h * 0.28);
-    c.stroke();
+    g.addColorStop(0, "#ffe09a"); g.addColorStop(0.55, "#ffb84d"); g.addColorStop(1, "#d97c24");
+    c.fillStyle = g; c.fillRect(16, 16, w - 32, h - 32);
+    c.strokeStyle = "#000"; c.lineWidth = 14; c.strokeRect(7, 7, w - 14, h - 14);
+    c.lineWidth = 9; c.beginPath(); c.moveTo(w / 2, 10); c.lineTo(w / 2, h - 10); c.moveTo(10, h * 0.28); c.lineTo(w - 10, h * 0.28); c.stroke();
     c.lineWidth = 5;
     for (const sx of [16, w / 2 + 6]) {
-      const pw = w / 2 - 22;
-      c.strokeRect(sx + 6, 20, pw - 12, h * 0.28 - 28);
-      for (let yy = h * 0.32; yy < h - 28; yy += 44) {
-        c.strokeRect(sx + 6, yy, pw - 12, 34);
-      }
+      const pw = w / 2 - 22; c.strokeRect(sx + 6, 20, pw - 12, h * 0.28 - 28);
+      for (let yy = h * 0.32; yy < h - 28; yy += 44) c.strokeRect(sx + 6, yy, pw - 12, 34);
     }
   }, false);
 
   const parapetPanelTex = makeTex(256, 128, (c, w, h) => {
-    c.fillStyle = "#c4b09a";
-    c.fillRect(0, 0, w, h);
-    c.strokeStyle = "#96826d";
-    c.lineWidth = 8;
-    c.strokeRect(8, 10, w - 16, h - 20);
-    c.fillStyle = "#483f36";
-    c.fillRect(24, 28, 72, 72);
-    c.fillRect(160, 28, 72, 72);
-    c.strokeStyle = "#c4b09a";
-    c.lineWidth = 6;
-    c.beginPath();
+    c.fillStyle = "#c4b09a"; c.fillRect(0, 0, w, h);
+    c.strokeStyle = "#96826d"; c.lineWidth = 8; c.strokeRect(8, 10, w - 16, h - 20);
+    c.fillStyle = "#483f36"; c.fillRect(24, 28, 72, 72); c.fillRect(160, 28, 72, 72);
+    c.strokeStyle = "#c4b09a"; c.lineWidth = 6; c.beginPath();
     c.moveTo(24, 64); c.lineTo(96, 64); c.moveTo(60, 28); c.lineTo(60, 100);
-    c.moveTo(160, 64); c.lineTo(232, 64); c.moveTo(196, 28); c.lineTo(196, 100);
-    c.stroke();
-    c.fillStyle = "#b8a38c";
-    c.beginPath(); c.arc(w * 0.5, h * 0.5, 24, 0, TAU); c.fill();
+    c.moveTo(160, 64); c.lineTo(232, 64); c.moveTo(196, 28); c.lineTo(196, 100); c.stroke();
+    c.fillStyle = "#b8a38c"; c.beginPath(); c.arc(w * 0.5, h * 0.5, 24, 0, TAU); c.fill();
     c.strokeStyle = "#8a7662"; c.lineWidth = 4; c.stroke();
   }, false);
 
   const M = {
     redBrick:      mat("#cc856d", 0.89, { map: redBrickTex, bumpMap: redBrickTex, bumpScale: 0.020 }),
     redBrickDim:   mat("#985644", 0.90),
-    greenRoof:     mat("#3d5942", 0.44, { map: greenTileTex, bumpMap: greenTileTex, bumpScale: 0.024, metalness: 0.04, side: T.DoubleSide }),
-    greenRidge:    mat("#314935", 0.42, { metalness: 0.06 }),
-    greenTile:     mat("#39543e", 0.42, { metalness: 0.05 }),
-    greenAccent:   mat("#2a422f", 0.44, { metalness: 0.08 }),
-    finialGate:    mat("#314935", 0.34, { metalness: 0.08 }),
+    greenRoof:     mat("#68746c", 0.48, { map: greenTileTex, bumpMap: greenTileTex, bumpScale: 0.024, metalness: 0.04, side: T.DoubleSide }),
+    greenRidge:    mat("#3e4c44", 0.46, { metalness: 0.06 }),
+    greenTile:     mat("#49574e", 0.48, { metalness: 0.05 }),
+    greenAccent:   mat("#404f46", 0.48, { metalness: 0.06 }),
+    finialGate:    mat("#38493f", 0.34, { metalness: 0.08 }),
     eaveLime:      mat("#bdb4a2", 0.84),
     greenGate:     mat("#245846", 0.38, { metalness: 0.54 }),
     terrazzo:      mat("#bca088", 0.80),   // warm dusty beige-pink terrazzo columns, balustrades & dado
@@ -304,7 +226,10 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
     concrete:      mat("#86837a", 0.92),
     forecourtPave: mat("#646564", 0.90),   // upgraded to expansion-jointed weathered forecourt slabs in close
     asphalt:       mat("#525456", 0.94),
-    stubbsAsphalt: mat("#4e5052", 0.94),   // upgraded to HK_PROPS.roadside asphalt in close
+    stubbsAsphalt: mat("#3a3e42", 0.94),   // upgraded to HK_PROPS.roadside + road-end fade in close
+    stubbsEnd:     mat("#3a3e42", 0.94, { alphaMap: roadEndFadeTex, transparent: true, depthWrite: false }),
+    stubbsStepEnd: mat("#7e7d78", 0.86, { alphaMap: roadEndFadeTex, transparent: true, depthWrite: false }),
+    stubbsGranEnd: mat("#6d6b64", 0.92, { alphaMap: roadEndFadeTex, transparent: true, depthWrite: false }),
     paveGrey:      mat("#969289", 0.88),   // upgraded to HK_PROPS.street square flamed granite paving in close
     courtFloor:    mat("#b4ae9f", 0.76),   // upgraded to mosaic courtyard floor in close
     chromeSteel:   mat("#aeb3b6", 0.30, { metalness: 0.86 }), // upgraded to HK_PROPS.street steel in close
@@ -322,8 +247,8 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
     blackIron:     mat("#202324", 0.40, { metalness: 0.62 }),
     lampGlobe:     mat("#f0ece0", 0.26, { emissive: "#ffe2a8", emissiveIntensity: 0.16 }),
     lampWarm:      mat("#ffe09e", 0.30, { emissive: "#ffbe55", emissiveIntensity: 0.95 }),
-    lawn:          mat("#4e6036", 0.96, { map: lawnTex }),
-    hillSlope:     mat("#324226", 0.98),
+    lawn:          mat("#485834", 0.96, { map: lawnTex }),
+    hillSlope:     mat("#ffffff", 0.98, { map: hillMapTex, alphaMap: hillFadeTex, transparent: true, depthWrite: false }),
     poolTile:      mat("#649eb8", 0.36, { map: poolTileTex }),
     poolWater:     mat("#247c9e", 0.06, { metalness: 0.10, transparent: true, opacity: 0.56 }),
     poolWall:      mat("#aba69a", 0.91),
@@ -441,6 +366,8 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
     scrollBrackets: [],
     gardenUrns: [],
     dougongBands: [],
+    cornerDougong: [],
+    hipBeasts: [],
     swastikaRails: [],
     pottedShrubs: [],
     wallLanterns: [],
@@ -470,12 +397,20 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
   function addHexWindow(f, u, yc, d, r, faceSign = 1) {
     const s = faceSign;
     const q = new T.Quaternion().setFromEuler(new T.Euler(PI / 2, f.angle, 0, "YXZ"));
-    const p1 = f.pt(u, yc, d + s * 0.04);
-    inst(f.p, hexGeo, M.stoneTrim, p1.x, p1.y, p1.z, r + 0.18, 0.14, r + 0.18, q);
-    const p2 = f.pt(u, yc, d + s * 0.075);
-    inst(f.p, hexGeo, M.darkWood, p2.x, p2.y, p2.z, r, 0.11, r, q);
-    const p3 = f.pt(u, yc, d + s * 0.105);
-    inst(f.p, hexGeo, M.winLattice, p3.x, p3.y, p3.z, r * 0.86, 0.07, r * 0.86, q);
+    const p1 = f.pt(u, yc, d + s * 0.045);
+    inst(f.p, hexGeo, M.stoneTrim, p1.x, p1.y, p1.z, r + 0.19, 0.16, r + 0.19, q);
+    const p2 = f.pt(u, yc, d + s * 0.085);
+    inst(f.p, hexGeo, M.darkWood, p2.x, p2.y, p2.z, r, 0.13, r, q);
+    const p3 = f.pt(u, yc, d + s * 0.115);
+    inst(f.p, hexGeo, M.winLattice, p3.x, p3.y, p3.z, r * 0.86, 0.08, r * 0.86, q);
+    if (!far) {
+      f.box(M.darkWood, u, yc, d + s * 0.14, r * 1.62, 0.055, 0.04);
+      f.box(M.darkWood, u, yc, d + s * 0.14, 0.055, r * 1.48, 0.04);
+      f.box(M.darkWood, u, yc + r * 0.34, d + s * 0.14, r * 1.05, 0.04, 0.035);
+      f.box(M.darkWood, u, yc - r * 0.34, d + s * 0.14, r * 1.05, 0.04, 0.035);
+      f.box(M.darkWood, u + r * 0.36, yc, d + s * 0.14, 0.04, r * 0.92, 0.035);
+      f.box(M.darkWood, u - r * 0.36, yc, d + s * 0.14, 0.04, r * 0.92, 0.035);
+    }
   }
 
   function addRoundWindow(f, u, yc, d, r, faceSign = 1) {
@@ -560,18 +495,34 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
     }
   }
 
+  function addHipBeasts(p, a, b, count, scale = 1.0, angle = 0) {
+    if (!far) anchors.hipBeasts.push({ p, a, b, count, scale, angle });
+  }
+
   function buildEmeraldHipGable(f, {
-    w, d, y, rise, hip = 0.54, inset = w * 0.16, upturn = 0.58, cornerPow = 4.2,
+    w, d, y, rise, hip = 0.54, inset = w * 0.16, upturn = 0.58, cornerPow = 4.2, cornerFlare = 0.0,
     chiwenScale = 0.95, hasPearl = false, pearlScale = 0.85, pearlMat = M.greenRidge, roofTiles = true,
-    gableOpen = true, hasBeasts = true, hasDougong = true
+    gableOpen = true, hasBeasts = true, beastCount = 7, beastScale = 1.0, hasDougong = true, hasCornerDougong = false
   }) {
     const X = w / 2, Z = d / 2;
     const top = t => y + rise * (0.32 * t + 0.68 * t * t);
     const xAt = t => X - inset * Math.min(1, t / hip);
     const zAt = t => Z * (1 - t);
-    const lift = t => t < hip ? Math.pow(1 - t / hip, 1.85) : 0;
-    const front = (u, t, s) => f.pt(u * xAt(t), top(t) + upturn * Math.pow(Math.abs(u), cornerPow) * lift(t), s * zAt(t));
-    const end   = (u, t, s) => f.pt(s * xAt(t), top(t) + upturn * lift(t), u * zAt(t));
+    const lift = t => t < hip ? Math.pow(1 - t / hip, 1.75) : 0;
+    const cPow = u => Math.pow(Math.abs(u), cornerPow);
+    const front = (u, t, s) => {
+      const k = cPow(u) * lift(t);
+      const flX = Math.sign(u) * cornerFlare * k;
+      const flZ = s * cornerFlare * 0.72 * k;
+      return f.pt(u * xAt(t) + flX, top(t) + upturn * k, s * zAt(t) + flZ);
+    };
+    const end = (u, t, s) => {
+      const k = lift(t);
+      const eU = Math.pow(Math.abs(u), Math.max(2.6, cornerPow * 0.75));
+      const flX = s * cornerFlare * eU * k;
+      const flZ = Math.sign(u) * cornerFlare * 0.72 * eU * k;
+      return f.pt(s * xAt(t) + flX, top(t) + upturn * (0.32 + 0.68 * eU) * k, u * zAt(t) + flZ);
+    };
     const rows = far ? 4 : 7;
     const cols = far ? 8 : 16;
 
@@ -622,20 +573,19 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
         }
       }
       for (const sideX of [-1, 1]) {
-        let prev = front(sideX, 0, s).add(v(0, 0.08, 0));
+        const pStart = front(sideX, 0, s).add(v(0, 0.08, 0));
+        const pHip   = front(sideX, hip, s).add(v(0, 0.08, 0));
+        let prev = pStart;
         for (let k = 1; k <= rows; k++) {
           const cur = front(sideX, k / rows, s).add(v(0, 0.08, 0));
-          beam(f.p, M.greenRidge, prev, cur, 0.15, 0.16, tileGeo);
-          if (!far && hasBeasts && k <= 3) {
-            for (const [bi, frac] of [[0, 0.22], [1, 0.68]]) {
-              const idx = (k - 1) * 2 + bi;
-              const pb = prev.clone().lerp(cur, frac).add(v(0, 0.14, 0));
-              const bh = 0.26 - idx * 0.022;
-              box(f.p, M.greenTile, pb.x, pb.y, pb.z, 0.11, bh, 0.14, f.angle);
-              knob(f.p, M.greenRidge, pb.x, pb.y + bh * 0.52, pb.z, 0.06, 0.07, 0.06);
-            }
-          }
+          beam(f.p, M.greenRidge, prev, cur, 0.16, 0.17, tileGeo);
           prev = cur;
+        }
+        if (!far && hasBeasts) addHipBeasts(f.p, pStart, pHip, beastCount, beastScale, f.angle);
+        if (!far && hasCornerDougong) {
+          const cPos = f.pt(sideX * (X - 1.35), y - 0.36, s * (Z - 1.15));
+          const cRot = f.angle + Math.atan2(sideX, s);
+          anchors.cornerDougong.push({ p: f.p, pos: cPos, rot: cRot, scale: Math.min(1.15, w / 16 + 0.35) });
         }
       }
       for (let i = 0; i < cols; i++) {
@@ -695,9 +645,12 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
     }
   }
 
-  function buildPentEave(f, w, dOut, yBot, yTop, upturn = 0.24, wrapSides = true) {
+  function buildPentEave(f, w, dOut, yBot, yTop, upturn = 0.24, wrapSides = true, cornerFlare = 0.0, cornerPow = 8.0, cornerBeasts = 0) {
     const X = w / 2, cols = far ? 6 : 16;
-    const lip = u => f.pt(u * X, yBot + upturn * Math.pow(Math.abs(u), 9.0), dOut);
+    const lip = u => {
+      const k = Math.pow(Math.abs(u), cornerPow);
+      return f.pt(u * X + Math.sign(u) * cornerFlare * k, yBot + upturn * k, dOut + cornerFlare * 0.65 * k);
+    };
     const back = u => f.pt(u * (X - (wrapSides ? 0.35 : 0.0)), yTop, 0);
     for (let i = 0; i < cols; i++) {
       const u0 = lerp(-1, 1, i / cols), u1 = lerp(-1, 1, (i + 1) / cols);
@@ -714,9 +667,10 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
     }
     if (wrapSides) {
       for (const s of [-1, 1]) {
-        const cLip = lip(s), cBack = back(s), sBack = f.pt(s * (X - 0.35), yTop, -0.35), sLip = f.pt(s * X, yBot + upturn * 0.18, -0.35);
+        const cLip = lip(s), cBack = back(s), sBack = f.pt(s * (X - 0.35), yTop, -0.35), sLip = f.pt(s * (X + cornerFlare * 0.25), yBot + upturn * 0.24, -0.35);
         quad(f.p, M.greenRoof, s > 0 ? cLip : sLip, s > 0 ? sLip : cLip, s > 0 ? sBack : cBack, s > 0 ? cBack : sBack, 0.6, 0.6);
-        beam(f.p, M.greenRidge, cLip.add(v(0, 0.08, 0)), cBack.add(v(0, 0.08, 0)), 0.13, 0.13, tileGeo);
+        beam(f.p, M.greenRidge, cLip.add(v(0, 0.08, 0)), cBack.add(v(0, 0.08, 0)), 0.14, 0.14, tileGeo);
+        if (!far && cornerBeasts > 0) addHipBeasts(f.p, cLip.add(v(0, 0.08, 0)), cBack.add(v(0, 0.08, 0)), cornerBeasts, 0.64, f.angle);
       }
     }
   }
@@ -815,17 +769,92 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
     [-22.0, -34.2],
     [  8.0, -34.2],
     [ 27.5, -24.5],
-    [ 44.5, -14.5],
+    [ 43.4, -18.4],
+    [ 45.6, -15.4],
+    [ 44.6, -12.2],
     [ 34.0,  -2.0],
     [ 25.0,   7.5]
   );
   addPolySlab(gTerrain, M.lawn, M.granite, platPoly, 0.0, PLAT_Y);
+  // Solid granite coping cap, corner piers & stepped SW return wing-wall closing West 278° retaining wall seamlessly into Stubbs Rd
+  const wCap = [[25.0, 7.5], [34.0, -2.0], [44.6, -12.2], [45.6, -15.4], [43.4, -18.4], [27.5, -24.5]];
+  for (let i = 0; i < wCap.length - 1; i++) {
+    const a = wCap[i], b = wCap[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), ang = Math.atan2(b[0] - a[0], b[1] - a[1]) + PI / 2;
+    box(gTerrain, M.graniteStep, (a[0] + b[0]) * 0.5, PLAT_Y + 0.08, (a[1] + b[1]) * 0.5, L + 0.35, 0.22, 0.72, ang);
+  }
+  for (const [px, pz] of [[44.6, -12.2], [45.6, -15.4], [43.4, -18.4]]) {
+    box(gTerrain, M.granite, px, PLAT_Y * 0.5, pz, 1.15, PLAT_Y, 1.15, 0.45);
+    box(gTerrain, M.graniteStep, px, PLAT_Y + 0.10, pz, 1.32, 0.26, 1.32, 0.45);
+  }
+  for (const [ax, az, bx, bz, h] of [
+    [43.4, -18.4, 38.6, -21.8, 4.7], [38.6, -21.8, 34.0, -25.0, 3.4], [34.0, -25.0, 29.8, -27.4, 2.3],
+  ]) {
+    const L = Math.hypot(bx - ax, bz - az), ang = Math.atan2(bx - ax, bz - az) + PI / 2;
+    box(gTerrain, M.granite, (ax + bx) * 0.5, h * 0.5, (az + bz) * 0.5, L + 0.4, h, 1.10, ang);
+    box(gTerrain, M.graniteStep, (ax + bx) * 0.5, h + 0.10, (az + bz) * 0.5, L + 0.5, 0.22, 1.24, ang);
+  }
 
-  const hillSkirt = [
-    [ 24, 34], [  0, 41], [-22, 34], [-42, 16], [-64, -14], [-70, -30],
-    [-68, -46], [-24, -47], [ 14, -46], [ 42, -34], [ 54, -18], [ 42,  6]
-  ];
-  addPolySlab(gTerrain, M.hillSlope, M.hillSlope, hillSkirt, 0.0, 0.35);
+  function buildFeatheredSkirt(ctrlPts, rings) {
+    const N = ctrlPts.length, sm = [], nm = [];
+    for (let i = 0; i < N; i++) {
+      const p0 = ctrlPts[(i - 1 + N) % N], p1 = ctrlPts[i], p2 = ctrlPts[(i + 1) % N], p3 = ctrlPts[(i + 2) % N];
+      for (let s = 0; s < 3; s++) {
+        const t = s / 3, t2 = t * t, t3 = t2 * t;
+        sm.push([
+          0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+          0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3),
+        ]);
+      }
+    }
+    const Mlen = sm.length;
+    for (let i = 0; i < Mlen; i++) {
+      const a = sm[(i - 1 + Mlen) % Mlen], b = sm[(i + 1) % Mlen], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1;
+      nm.push([-dz / l, dx / l]);
+    }
+    let ds = 0; for (let i = 0; i < Mlen; i++) ds += (sm[i][0] + 5) * nm[i][0] + (sm[i][1] + 8) * nm[i][1];
+    const sg = ds >= 0 ? 1 : -1, pos = [], uv = [], idx = [], R = rings.length, st = Mlen + 1;
+    for (let r = 0; r < R; r++) {
+      const [dist, yb, vf] = rings[r];
+      for (let i = 0; i <= Mlen; i++) {
+        const ii = i % Mlen, wb = dist > 0.5 ? (1 + 0.14 * Math.sin(ii * 0.48 + r) + 0.08 * Math.cos(ii * 1.1)) : 1;
+        pos.push(sm[ii][0] + sg * nm[ii][0] * dist * wb, yb, sm[ii][1] + sg * nm[ii][1] * dist * wb);
+        uv.push((i / Mlen) * 8, vf);
+      }
+    }
+    for (let r = 0; r < R - 1; r++) for (let i = 0; i < Mlen; i++) {
+      const a = r * st + i, b = a + 1, c = (r + 1) * st + i, d = c + 1;
+      if (sg > 0) idx.push(a, c, b, b, c, d); else idx.push(a, b, c, b, d, c);
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx); g.computeVertexNormals();
+    const m = new T.Mesh(g, M.hillSlope); m.renderOrder = -1; gTerrain.add(m);
+  }
+  buildFeatheredSkirt([
+    [16.5, 29], [0, 34.5], [-16.5, 29], [-29, 14], [-36, -5], [-55, -24], [-65, -34],
+    [-56, -45], [-26, -44], [10, -43], [34, -30], [47.2, -16], [36, -1], [27, 12],
+  ], [[-7, 0.36, 0], [4, 0.28, 0.06], [9.5, 0.14, 0.40], [16, 0.05, 0.76], [23, 0.02, 1]]);
+  function buildSlopedBank(pts, topYs, outW, flip = 1) {
+    const N = pts.length, rows = 5, pos = [], uv = [], idx = [];
+    for (let i = 0; i < N; i++) {
+      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(N - 1, i + 1)], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1;
+      const nx = flip * (-dz / l), nz = flip * (dx / l), yt = topYs[i], ef = (i === 0 || i === N - 1) ? 0.55 : 1;
+      for (let r = 0; r < rows; r++) {
+        const f = r / (rows - 1), s = 1 - f, d = outW * f * (1 + 0.08 * Math.sin(i * 1.7 + r));
+        pos.push(pts[i][0] + nx * d, Math.max(0.02, yt * s * s * (3 - 2 * s)), pts[i][1] + nz * d);
+        uv.push(i * 0.7, Math.min(1, f * 0.92 + (1 - ef) * 0.45));
+      }
+    }
+    for (let i = 0; i < N - 1; i++) for (let r = 0; r < rows - 1; r++) {
+      const a = i * rows + r, b = a + 1, c = (i + 1) * rows + r, d = c + 1;
+      idx.push(a, c, b, b, c, d);
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx); g.computeVertexNormals();
+    const m = new T.Mesh(g, M.hillSlope); m.renderOrder = -1; gTerrain.add(m);
+  }
+  buildSlopedBank([[34.0, -25.0], [43.4, -18.4], [45.6, -15.4], [44.6, -12.2], [34.0, -2.0], [25.0, 7.5]], [2.2, 2.6, 2.6, 2.3, 1.9, 1.4], 15.5, -1);
 
   for (let i = 0; i <= 16; i++) {
     const a = lerp(PI * 0.12, PI * 0.88, i / 16);
@@ -926,128 +955,127 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
   // 2. MAIN 3-STOREY CHINESE RENAISSANCE MANSION (主樓 · 23.56 m North Facade)
   const fMain = frame(gMain, 0, 0, 0);
 
-  fMain.box(M.plinthGranite, 0, PLAT_Y + 0.25, 5.65, 23.90, 0.50, 9.60);
-  fMain.box(M.plinthGranite, 0, PLAT_Y + 0.25, 10.90, 14.00, 0.50, 3.75);
+  fMain.box(M.plinthGranite, 0, PLAT_Y + 0.25, 5.95, 23.90, 0.50, 10.90);
+  fMain.box(M.plinthGranite, 0, PLAT_Y + 0.25, 11.40, 14.20, 0.50, 3.30);
   for (let s = 0; s < 3; s++) {
-    fMain.box(M.graniteStep, 0, PLAT_Y + 0.08 + s * 0.16, 13.45 - s * 0.30, 3.30, 0.16, 0.34);
+    fMain.box(M.graniteStep, 0, PLAT_Y + 0.08 + s * 0.16, 13.72 - s * 0.30, 3.30, 0.16, 0.34);
   }
   for (const sx of [-1, 1]) {
-    fMain.box(M.terrazzo,   sx * 4.35, GF_Y + 0.10, 12.55, 5.20, 0.20, 0.24);
-    fMain.box(M.parapetPan, sx * 4.35, GF_Y + 0.48, 12.55, 5.10, 0.68, 0.16);
-    fMain.box(M.terrazzo,   sx * 4.35, Y_GF_BAL - 0.04, 12.55, 5.26, 0.10, 0.26);
+    fMain.box(M.terrazzo,   sx * 4.35, GF_Y + 0.10, 12.82, 5.20, 0.20, 0.24);
+    fMain.box(M.parapetPan, sx * 4.35, GF_Y + 0.48, 12.82, 5.10, 0.68, 0.16);
+    fMain.box(M.terrazzo,   sx * 4.35, Y_GF_BAL - 0.04, 12.82, 5.26, 0.10, 0.26);
     for (const px of [1.75, 4.35, 6.85]) {
-      fMain.box(M.terrazzo, sx * px, GF_Y + 0.48, 12.55, 0.28, 0.96, 0.28);
-      fMain.knob(M.stoneTrim, sx * px, Y_GF_BAL + 0.12, 12.55, 0.11, 0.16, 0.11);
+      fMain.box(M.terrazzo, sx * px, GF_Y + 0.48, 12.82, 0.28, 0.96, 0.28);
+      fMain.knob(M.stoneTrim, sx * px, Y_GF_BAL + 0.12, 12.82, 0.11, 0.16, 0.11);
     }
-    fMain.box(M.parapetPan, sx * 6.85, GF_Y + 0.46, 11.40, 0.16, 0.72, 2.20);
-    fMain.box(M.terrazzo,   sx * 6.85, Y_GF_BAL - 0.04, 11.40, 0.26, 0.10, 2.30);
+    fMain.box(M.parapetPan, sx * 6.85, GF_Y + 0.46, 12.10, 0.16, 0.72, 1.45);
+    fMain.box(M.terrazzo,   sx * 6.85, Y_GF_BAL - 0.04, 12.10, 0.26, 0.10, 1.55);
   }
 
+  // Proud East & West flanking red-brick side bays (z=11.40) boxing in the deep 3.85 m North 1F/2F colonnade (04.jpg, 43.jpg!)
   for (const sx of [-1, 1]) {
     const cx = sx * 9.112;
-    fMain.box(M.redBrick, cx, (GF_Y + Y_EAVE) / 2, 5.65, 5.335, Y_EAVE - GF_Y, 9.20);
-    fMain.box(M.plinthGranite, cx, GF_Y + 0.30, 10.28, 5.38, 0.62, 0.10);
-    // Flanking side-bay Suzhou painted frieze & multi-tier dougong aligned dead-level with 2F colonnade (43.jpg, 48.jpg!)
-    fMain.box(M.frieze, cx, 14.71, 10.32, 5.44, 0.54, 0.18);
-    fMain.box(M.terrazzoDk, cx, 15.01, 10.34, 5.48, 0.07, 0.22);
-    fMain.box(M.terrazzoDk, cx, 14.41, 10.34, 5.48, 0.07, 0.22);
+    fMain.box(M.redBrick, cx, (GF_Y + Y_EAVE) / 2, 6.225, 5.335, Y_EAVE - GF_Y, 10.35);
+    fMain.box(M.plinthGranite, cx, GF_Y + 0.30, 11.42, 5.38, 0.62, 0.10);
+    fMain.box(M.frieze, cx, 14.71, 11.46, 5.44, 0.54, 0.18);
+    fMain.box(M.terrazzoDk, cx, 15.01, 11.48, 5.48, 0.07, 0.22);
+    fMain.box(M.terrazzoDk, cx, 14.41, 11.48, 5.48, 0.07, 0.22);
     if (!far) {
       anchors.dougongBands.push({
-        p: gMain, a: v(cx - 2.45, 15.24, 10.85), b: v(cx + 2.45, 15.24, 10.85),
-        y: 15.24, step: 0.58, depth: 0.96,
+        p: gMain, a: v(cx - 2.45, 15.26, 11.98), b: v(cx + 2.45, 15.26, 11.98),
+        y: 15.26, step: 0.54, depth: 0.96,
       });
     }
-    addWindow(fMain, cx, GF_Y + 0.88, 10.26, 1.82, 2.80, 1);
-    addWindow(fMain, cx, Y_F1 + 0.64, 10.26, 1.88, 1.88, 1);
+    addWindow(fMain, cx, GF_Y + 0.88, 11.41, 1.82, 2.80, 1);
+    addWindow(fMain, cx, Y_F1 + 0.64, 11.41, 1.88, 1.88, 1);
   }
 
+  // Deeply recessed 1F colonnade back wall (z=8.35 -> 3.85 m behind free-standing front columns at z=12.20! 04.jpg, 43.jpg!)
   for (const sx of [-1, 1]) {
-    fMain.box(M.redBrick, sx * 3.77, (GF_Y + Y_F1) / 2, 8.70, 5.34, Y_F1 - GF_Y, 0.72);
-    addWindow(fMain, sx * 2.55, GF_Y + 1.18, 9.05, 0.94, 1.82, 1);
-    addWindow(fMain, sx * 4.38, GF_Y + 1.18, 9.05, 0.94, 1.82, 1);
+    fMain.box(M.redBrick, sx * 3.77, (GF_Y + Y_F1) / 2, 7.99, 5.34, Y_F1 - GF_Y, 0.72);
+    addWindow(fMain, sx * 2.55, GF_Y + 1.18, 8.35, 0.94, 1.82, 1);
+    addWindow(fMain, sx * 4.38, GF_Y + 1.18, 8.35, 0.94, 1.82, 1);
   }
-  fMain.box(M.redBrick, 0, GF_Y + 3.45 + (Y_F1 - (GF_Y + 3.45)) / 2, 8.70, 2.28, Y_F1 - (GF_Y + 3.45), 0.72);
-  // North Main Entrance: weathered granite casing + dark wood double doors + bold carved pierced wood-lattice transom (48.jpg, 43.jpg; Probe 1 y=8.2 clear!)
+  fMain.box(M.redBrick, 0, GF_Y + 3.45 + (Y_F1 - (GF_Y + 3.45)) / 2, 7.99, 2.28, Y_F1 - (GF_Y + 3.45), 0.72);
+  // North Main Entrance deeply shaded behind veranda: granite casing + dark wood double doors + carved pierced lattice transom (Probe 1 y=8.2 clear!)
   for (const sx of [-1, 1]) {
-    fMain.box(M.plinthGranite, sx * 1.21, GF_Y + 1.75, 9.08, 0.20, 3.55, 0.22);
-    fMain.box(M.darkWood, sx * 1.07, GF_Y + 1.72, 9.06, 0.10, 3.46, 0.24);
+    fMain.box(M.plinthGranite, sx * 1.21, GF_Y + 1.75, 8.38, 0.20, 3.55, 0.22);
+    fMain.box(M.darkWood, sx * 1.07, GF_Y + 1.72, 8.36, 0.10, 3.46, 0.24);
     const leafA = sx * 1.28;
-    box(gMain, M.darkWood, sx * 0.96, GF_Y + 1.28, 8.58, 0.94, 2.56, 0.08, leafA);
+    box(gMain, M.darkWood, sx * 0.96, GF_Y + 1.28, 7.88, 0.94, 2.56, 0.08, leafA);
   }
-  fMain.box(M.plinthGranite, 0, GF_Y + 3.54, 9.08, 2.62, 0.20, 0.22);
-  fMain.box(M.darkVoid, 0, GF_Y + 2.98, 8.92, 2.16, 0.90, 0.14);
-  fMain.box(M.darkWood, 0, GF_Y + 2.54, 9.08, 2.22, 0.13, 0.18);
-  fMain.box(M.darkWood, 0, GF_Y + 3.42, 9.08, 2.22, 0.12, 0.18);
-  fMain.box(M.darkWood, 0, GF_Y + 2.98, 9.07, 2.16, 0.07, 0.12);
-  fMain.box(M.darkWood, 0, GF_Y + 2.76, 9.06, 2.12, 0.05, 0.10);
-  fMain.box(M.darkWood, 0, GF_Y + 3.20, 9.06, 2.12, 0.05, 0.10);
+  fMain.box(M.plinthGranite, 0, GF_Y + 3.54, 8.38, 2.62, 0.20, 0.22);
+  fMain.box(M.darkVoid, 0, GF_Y + 2.98, 8.22, 2.16, 0.90, 0.14);
+  fMain.box(M.darkWood, 0, GF_Y + 2.54, 8.38, 2.22, 0.13, 0.18);
+  fMain.box(M.darkWood, 0, GF_Y + 3.42, 8.38, 2.22, 0.12, 0.18);
+  fMain.box(M.darkWood, 0, GF_Y + 2.98, 8.37, 2.16, 0.07, 0.12);
+  fMain.box(M.darkWood, 0, GF_Y + 2.76, 8.36, 2.12, 0.05, 0.10);
+  fMain.box(M.darkWood, 0, GF_Y + 3.20, 8.36, 2.12, 0.05, 0.10);
   for (let tu = -0.88; tu <= 0.89; tu += 0.293) {
-    fMain.box(M.darkWood, tu, GF_Y + 2.98, 9.07, 0.065, 0.86, 0.11);
+    fMain.box(M.darkWood, tu, GF_Y + 2.98, 8.37, 0.065, 0.86, 0.11);
   }
   if (!far) {
-    // Carved geometric fretwork centerpiece inside dark transom (48.jpg!)
-    fMain.box(M.terrazzoDk, 0, GF_Y + 2.98, 9.10, 0.66, 0.44, 0.04);
-    fMain.box(M.darkVoid,   0, GF_Y + 2.98, 9.11, 0.50, 0.28, 0.04);
-    fMain.box(M.darkWood,   0, GF_Y + 2.98, 9.12, 0.54, 0.05, 0.04);
-    fMain.box(M.darkWood,   0, GF_Y + 2.98, 9.12, 0.05, 0.34, 0.04);
+    fMain.box(M.terrazzoDk, 0, GF_Y + 2.98, 8.40, 0.66, 0.44, 0.04);
+    fMain.box(M.darkVoid,   0, GF_Y + 2.98, 8.41, 0.50, 0.28, 0.04);
+    fMain.box(M.darkWood,   0, GF_Y + 2.98, 8.42, 0.54, 0.05, 0.04);
+    fMain.box(M.darkWood,   0, GF_Y + 2.98, 8.42, 0.05, 0.34, 0.04);
     for (const sx of [-1, 1]) {
-      fMain.box(M.terrazzoDk, sx * 0.72, GF_Y + 2.98, 9.10, 0.42, 0.44, 0.04);
-      fMain.box(M.darkVoid,   sx * 0.72, GF_Y + 2.98, 9.11, 0.28, 0.28, 0.04);
-      fMain.box(M.darkWood,   sx * 0.72, GF_Y + 2.98, 9.12, 0.30, 0.05, 0.04);
+      fMain.box(M.terrazzoDk, sx * 0.72, GF_Y + 2.98, 8.40, 0.42, 0.44, 0.04);
+      fMain.box(M.darkVoid,   sx * 0.72, GF_Y + 2.98, 8.41, 0.28, 0.28, 0.04);
+      fMain.box(M.darkWood,   sx * 0.72, GF_Y + 2.98, 8.42, 0.30, 0.05, 0.04);
     }
   }
 
   fMain.box(M.terrazzoDk, 0, GF_Y + 0.04, 5.20, 12.60, 0.12, 7.60);
-  fMain.box(M.hallRug, 0, GF_Y + 0.12, 5.80, 5.40, 0.04, 4.40);
+  fMain.box(M.hallRug, 0, GF_Y + 0.12, 5.40, 5.40, 0.04, 4.20);
   fMain.box(M.shanghaiDk, 0, GF_Y + 2.35, 1.50, 12.40, 4.70, 0.40);
   fMain.box(M.darkWood, 0, GF_Y + 2.15, 2.15, 5.40, 3.80, 0.18);
   for (const sx of [-1, 1]) {
-    fMain.box(M.darkWood, sx * 2.75, GF_Y + 2.15, 5.30, 0.18, 3.80, 5.80);
-    fMain.box(M.darkWood, sx * 1.45, GF_Y + 3.75, 5.90, 2.40, 0.48, 0.16);
+    fMain.box(M.darkWood, sx * 2.75, GF_Y + 2.15, 5.10, 0.18, 3.80, 5.40);
+    fMain.box(M.darkWood, sx * 1.45, GF_Y + 3.75, 5.70, 2.40, 0.48, 0.16);
   }
-  fMain.box(M.darkVoid, 0, Y_F1 - 0.10, 5.30, 12.60, 0.24, 7.60);
-  fMain.ball(M.lampWarm, 0, GF_Y + 3.55, 5.80, 0.34, 0.24, 0.34);
+  fMain.box(M.darkVoid, 0, Y_F1 - 0.10, 5.10, 12.60, 0.24, 7.00);
+  fMain.ball(M.lampWarm, 0, GF_Y + 3.55, 5.50, 0.34, 0.24, 0.34);
 
-  fMain.box(M.redBrick, 0, (Y_F1 + Y_EAVE) / 2, 5.05, 12.90, Y_EAVE - Y_F1, 8.00);
-  addWindow(fMain, 0, Y_F1 + 0.12, 9.05, 1.52, 2.66, 1);
+  // Deeply recessed 2F colonnade back wall (z=8.35 -> 3.85 m behind free-standing front columns at z=12.20! 04.jpg, 43.jpg!)
+  fMain.box(M.redBrick, 0, (Y_F1 + Y_EAVE) / 2, 4.70, 12.90, Y_EAVE - Y_F1, 7.30);
+  addWindow(fMain, 0, Y_F1 + 0.12, 8.35, 1.52, 2.66, 1);
   for (const sx of [-1, 1]) {
-    addWindow(fMain, sx * 2.15, Y_F1 + 0.38, 9.05, 0.94, 2.28, 1);
-    addWindow(fMain, sx * 3.70, Y_F1 + 0.38, 9.05, 0.94, 2.28, 1);
-    addWindow(fMain, sx * 5.20, Y_F1 + 0.38, 9.05, 0.94, 2.28, 1);
+    addWindow(fMain, sx * 2.15, Y_F1 + 0.38, 8.35, 0.94, 2.28, 1);
+    addWindow(fMain, sx * 3.70, Y_F1 + 0.38, 8.35, 0.94, 2.28, 1);
+    addWindow(fMain, sx * 5.20, Y_F1 + 0.38, 8.35, 0.94, 2.28, 1);
   }
 
   const frontCols = [-6.445, -4.425, -1.705, 1.705, 4.425, 6.445];
-  // 1F & 2F Suzhou painted friezes aligned to exact 0.54 m shader phase & kept 100% unobstructed below eaves (43.jpg, 45.jpg, 48.jpg!)
-  addColonnade(fMain, frontCols, 11.85, GF_Y, 11.20, { colR: 0.27, hasBal: false, friezeH: 0.54, bracketScale: 1.24 });
-  fMain.box(M.terrazzo, 0, Y_F1 - 0.12, 10.45, 13.65, 0.24, 2.90);
-  fMain.box(M.eaveTimber, 0, Y_EAV_B + 0.28, 10.25, 13.55, 0.24, 2.60);
-  const fPentN = frame(gMain, 0, 11.85, 0);
-  buildPentEave(fPentN, 15.10, 1.26, 11.48, Y_F1 + 0.62, 0.22, true);
-  addColonnade(fMain, frontCols, 11.85, Y_F1, 14.98, { colR: 0.24, hasBal: true, balH: Y_F1_BAL - Y_F1, friezeH: 0.54, bracketScale: 1.20 });
+  // Freestanding round terrazzo columns at z=12.20 standing 3.85 m proud of recessed shaded walls, with dark veranda soffits & full continuous 2F balustrade!
+  addColonnade(fMain, frontCols, 12.20, GF_Y, 11.20, { colR: 0.27, hasBal: false, friezeH: 0.54, bracketScale: 1.26 });
+  fMain.box(M.terrazzo, 0, Y_F1 - 0.12, 10.35, 13.70, 0.24, 4.10);
+  fMain.box(M.darkVoid, 0, Y_F1 - 0.25, 10.15, 12.90, 0.08, 3.60);
+  fMain.box(M.darkVoid, 0, Y_EAV_B + 0.18, 10.15, 12.90, 0.16, 3.60);
+  const fPentN = frame(gMain, 0, 12.20, 0);
+  buildPentEave(fPentN, 15.10, 1.30, 11.44, 11.82, 0.72, true, 0.30, 7.5, 4);
+  addColonnade(fMain, frontCols, 12.20, Y_F1, 14.98, { colR: 0.24, hasBal: false, friezeH: 0.54, bracketScale: 1.22 });
+  fMain.box(M.terrazzo,   0, Y_F1 + 0.28, 12.30, 13.38, 0.22, 0.24);
+  fMain.box(M.parapetPan, 0, Y_F1 + 0.70, 12.30, 13.28, 0.66, 0.16);
+  fMain.box(M.terrazzo,   0, Y_F1 + 1.09, 12.30, 13.48, 0.13, 0.30);
   if (!far) {
-    // 1F & 2F rich multi-tier Lingnan dougong bands directly above Suzhou friezes across full width (43.jpg, 45.jpg, 48.jpg!)
-    anchors.dougongBands.push({
-      p: gMain, a: v(-6.7, 11.30, 12.14), b: v(6.7, 11.30, 12.14),
-      y: 11.30, step: 0.56, depth: 0.54,
-    });
-    anchors.dougongBands.push({
-      p: gMain, a: v(-11.5, 15.26, 12.20), b: v(11.5, 15.26, 12.20),
-      y: 15.26, step: 0.56, depth: 0.78,
-    });
+    anchors.dougongBands.push(
+      { p: gMain, a: v(-6.7, 11.30, 12.48), b: v(6.7, 11.30, 12.48), y: 11.30, step: 0.54, depth: 0.58 },
+      { p: gMain, a: v(-11.6, 15.26, 12.50), b: v(11.6, 15.26, 12.50), y: 15.26, step: 0.54, depth: 0.88 }
+    );
   }
 
-  const fMainRoof = frame(gMain, 0, 6.20, 0);
+  const fMainRoof = frame(gMain, 0, 6.50, 0);
   buildEmeraldHipGable(fMainRoof, {
-    w: 27.00, d: 13.70, y: Y_EAVE, rise: Y_RIDGE - Y_EAVE,
-    hip: 0.52, inset: 4.10, upturn: 0.62, chiwenScale: 1.12, hasPearl: true, pearlScale: 0.48, hasBeasts: true, hasDougong: true,
+    w: 27.20, d: 14.20, y: Y_EAVE, rise: Y_RIDGE - Y_EAVE,
+    hip: 0.52, inset: 4.10, upturn: 1.18, cornerPow: 4.8, cornerFlare: 0.38,
+    chiwenScale: 1.14, hasPearl: true, pearlScale: 0.48, hasBeasts: true, beastCount: 7, beastScale: 1.04, hasDougong: true, hasCornerDougong: true,
   });
 
   const fPav3 = frame(gMain, 0, 5.40, 0);
   fPav3.box(M.redBrick, 0, 18.60, 0, 7.60, 3.00, 5.40);
   for (const s of [-1, 1]) {
-    for (const wx of [-1.36, 0, 1.36]) {
-      addWindow(fPav3, wx, 17.52, s * 2.70, 0.96, 1.44, s);
-    }
+    for (const wx of [-1.36, 0, 1.36]) addWindow(fPav3, wx, 17.52, s * 2.70, 0.96, 1.44, s);
     for (const sx of [-1, 1]) {
       fPav3.box(M.terrazzoDk, sx * 2.86, 18.30, s * 2.72, 0.96, 1.08, 0.05);
       fPav3.box(M.redBrickDim, sx * 2.86, 18.30, s * 2.75, 0.80, 0.92, 0.04);
@@ -1061,22 +1089,44 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
   }
   if (!far) {
     for (const s of [-1, 1]) {
-      anchors.dougongBands.push({
-        p: gMain, a: fPav3.pt(-3.9, 19.98, s * 3.05), b: fPav3.pt(3.9, 19.98, s * 3.05),
-        y: 19.98, step: 0.56, depth: 0.72,
-      });
+      anchors.dougongBands.push({ p: gMain, a: fPav3.pt(-3.9, 19.96, s * 3.08), b: fPav3.pt(3.9, 19.96, s * 3.08), y: 19.96, step: 0.52, depth: 0.84 });
     }
   }
   buildEmeraldHipGable(fPav3, {
     w: 11.45, d: 8.65, y: Y_PAV_EV, rise: Y_PAV_RG - Y_PAV_EV,
-    hip: 0.54, inset: 1.75, upturn: 0.68, chiwenScale: 0.96, hasPearl: true, pearlScale: 0.78, hasBeasts: true, hasDougong: false,
+    hip: 0.54, inset: 1.75, upturn: 1.16, cornerPow: 3.8, cornerFlare: 0.34,
+    chiwenScale: 0.98, hasPearl: true, pearlScale: 0.78, hasBeasts: true, beastCount: 7, beastScale: 0.96, hasDougong: false, hasCornerDougong: true,
   });
 
-  // 3. SPLAYED EAST & WEST SANHEYUAN WINGS, SIDE VERANDAS & COURTYARD (三合院)
+  // 3. SPLAYED EAST & WEST SANHEYUAN WINGS, OCTAGONAL END BAYS (HEX WINDOWS) & CURVED 2F BALCONY (41.jpg, 05.jpg!)
+  function buildOctagonalWingRoof(poly, yBot, yTop, skirtOut, upturn, beasts = 0) {
+    const N = poly.length; let cx = 0, cz = 0;
+    for (const [px, pz] of poly) { cx += px; cz += pz; }
+    cx /= N; cz /= N;
+    const out = poly.map(([px, pz]) => {
+      const dx = px - cx, dz = pz - cz, l = Math.hypot(dx, dz) || 1;
+      return v(px + (dx / l) * skirtOut, yBot + (pz < -9 ? upturn : upturn * 0.28), pz + (dz / l) * skirtOut);
+    });
+    const inn = poly.map(([px, pz]) => v(lerp(px, cx, 0.34), yTop, lerp(pz, cz, 0.34)));
+    const sh = new T.Shape(); inn.forEach((p, i) => i ? sh.lineTo(p.x, -p.z) : sh.moveTo(p.x, -p.z)); sh.closePath();
+    const gCap = new T.ExtrudeGeometry(sh, { depth: 0.08, bevelEnabled: false });
+    gCap.rotateX(-PI / 2); gCap.translate(0, yTop - 0.04, 0); gMain.add(new T.Mesh(gCap, M.terraDeck));
+    for (let k = 0; k < N; k++) {
+      const k2 = (k + 1) % N, a0 = out[k], a1 = out[k2], am = v((a0.x + a1.x) / 2, yBot, (a0.z + a1.z) / 2), bm = inn[k].clone().lerp(inn[k2], 0.5);
+      quad(gMain, M.greenRoof, a0, am, bm, inn[k], 1.1, 0.8); quad(gMain, M.greenRoof, am, a1, inn[k2], bm, 1.1, 0.8);
+      beam(gMain, M.greenRidge, a0.clone().add(v(0, 0.07, 0)), inn[k].clone().add(v(0, 0.07, 0)), 0.14, 0.14, tileGeo);
+      beam(gMain, M.greenRidge, inn[k].clone().add(v(0, 0.07, 0)), inn[k2].clone().add(v(0, 0.07, 0)), 0.14, 0.14);
+      beam(gMain, M.eaveLime, a0.clone().add(v(0, -0.02, 0)), am.clone().add(v(0, -0.02, 0)), 0.1, 0.12);
+      beam(gMain, M.eaveLime, am.clone().add(v(0, -0.02, 0)), a1.clone().add(v(0, -0.02, 0)), 0.1, 0.12);
+      beam(gMain, M.eaveTimber, a0.clone().add(v(0, -0.13, 0)), am.clone().add(v(0, -0.13, 0)), 0.16, 0.16);
+      beam(gMain, M.eaveTimber, am.clone().add(v(0, -0.13, 0)), a1.clone().add(v(0, -0.13, 0)), 0.16, 0.16);
+      if (beasts > 0 && poly[k][1] < -9.5) addHipBeasts(gMain, a0.clone().add(v(0, 0.07, 0)), inn[k].clone().add(v(0, 0.07, 0)), beasts, 0.62, 0);
+    }
+  }
+
   for (const sx of [-1, 1]) {
     const splay = sx * 0.148;
     const fWing = frame(gMain, sx * 9.45, -2.50, splay);
-    // Keep outer wall flush at +3.10 while tucking inner courtyard face at -2.25 so fInGal aligns flush with fEndRm (02.jpg, 41.jpg!)
     fWing.box(M.plinthGranite, sx * 0.42, PLAT_Y + 0.25, 0, 5.60, 0.50, 11.60);
     fWing.box(M.redBrick, sx * 0.42, (GF_Y + Y_EAVE) / 2, 0, 5.36, Y_EAVE - GF_Y, 11.40);
     fWing.box(M.frieze, sx * 0.42, 14.71, 0, 5.48, 0.54, 11.50);
@@ -1084,7 +1134,8 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
     const fWingRoof = frame(gMain, sx * 9.45, -2.10, splay + PI / 2);
     buildEmeraldHipGable(fWingRoof, {
       w: 14.40, d: 9.80, y: Y_EAVE, rise: Y_RIDGE - Y_EAVE - 0.10,
-      hip: 0.54, inset: 2.35, upturn: 0.56, chiwenScale: 0.88, hasPearl: false, hasBeasts: true,
+      hip: 0.54, inset: 2.35, upturn: 1.05, cornerPow: 4.4, cornerFlare: 0.32,
+      chiwenScale: 0.90, hasPearl: false, hasBeasts: true, beastCount: 6, beastScale: 0.92,
     });
 
     const sideAng = splay + sx * (PI / 2);
@@ -1101,27 +1152,37 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
     addColonnade(fSideVer, sideColUs, 2.25, GF_Y, Y_GF_TOP, { colR: 0.22, hasBal: true, balH: 0.88, friezeH: 0.46, bracketScale: 0.90 });
     addColonnade(fSideVer, sideColUs, 2.25, Y_F1, Y_EAV_B + 0.35, { colR: 0.20, hasBal: true, balH: 0.86, friezeH: 0.46, bracketScale: 0.86 });
     const fSidePent = frame(gMain, fSideVer.pt(0, 0, 2.25).x, fSideVer.pt(0, 0, 2.25).z, sideAng);
-    buildPentEave(fSidePent, 10.20, 1.15, Y_GF_TOP - 0.10, Y_F1 + 0.26, 0.22, true);
-    buildPentEave(fSidePent, 10.60, 1.35, Y_EAVE - 0.25, Y_EAVE + 0.72, 0.26, true);
+    buildPentEave(fSidePent, 10.20, 1.15, Y_GF_TOP - 0.10, Y_F1 + 0.26, 0.42, true, 0.18, 7.5);
+    buildPentEave(fSidePent, 10.60, 1.35, Y_EAVE - 0.25, Y_EAVE + 0.72, 0.52, true, 0.22, 7.5);
 
-    const endTip = fWing.pt(-sx * 0.45, 0, -7.25);
-    const fEndRm = frame(gMain, endTip.x, endTip.z, splay);
-    fEndRm.box(M.plinthGranite, 0, PLAT_Y + 0.25, 0, 5.06, 0.50, 4.70);
-    fEndRm.box(M.redBrick, 0, (GF_Y + Y_EAV_B) / 2, 0, 4.86, Y_EAV_B - GF_Y, 4.50);
-    fEndRm.box(M.plinthGranite, 0, GF_Y + 0.30, -2.28, 4.90, 0.62, 0.08);
-    addHexWindow(fEndRm, sx * 0.95, Y_F1 + 1.62, -2.26, 0.62, -1);
-    addWindow(fEndRm, -sx * 0.72, Y_F1 + 1.05, -2.26, 0.58, 1.18, -1);
-    addWindow(fEndRm, -sx * 1.56, Y_F1 + 1.05, -2.26, 0.58, 1.18, -1);
-    addArchWindow(fEndRm, sx * 0.45, GF_Y + 0.62, -2.26, 1.24, 2.55, -1);
-    const fEndIn = frame(gMain, fEndRm.pt(-sx * 2.43, 0, 0).x, fEndRm.pt(-sx * 2.43, 0, 0).z, splay - sx * PI / 2);
-    addWindow(fEndIn, -0.78, Y_F1 + 1.05, 0.0, 0.66, 1.22, 1);
-    addWindow(fEndIn,  0.78, Y_F1 + 1.05, 0.0, 0.66, 1.22, 1);
-    // Straight rectangular wing 1F eave & truncated hip roof matching 02.jpg, 41.jpg, 44.jpg (ZERO curved arch bow!)
-    const fEndPent = frame(gMain, fEndRm.pt(0, 0, -2.25).x, fEndRm.pt(0, 0, -2.25).z, splay + PI);
-    buildPentEave(fEndPent, 5.95, 0.95, Y_GF_TOP - 0.14, Y_F1 + 0.18, 0.03, true);
-    buildTruncatedRoof(fEndRm, 6.55, 6.15, Y_EAV_B - 0.16, Y_EAVE - 0.24, 1.35, 0.04);
+    // Authentic Semi-Octagonal South Flanking Wing (八角形翼樓 · 41.jpg, 05.jpg; inner edge |x|>=5.78 -> Probe 2 100% clear!):
+    // South front face carries ONLY ONE big centered HEXAGONAL window (2F) + arched window (1F); inner canted face carries twin narrow windows!
+    const octBase = [
+      [sx * 5.78, -7.25], [sx * 5.78, -9.10], [sx * 6.72, -11.88],
+      [sx * 10.18, -11.88], [sx * 11.12, -9.10], [sx * 11.12, -7.25],
+    ];
+    const octPoly = sx > 0 ? octBase : octBase.slice().reverse();
+    addPolySlab(gMain, M.plinthGranite, M.plinthGranite, octPoly, PLAT_Y, GF_Y + 0.62);
+    addPolySlab(gMain, M.redBrick, M.redBrick, octPoly, GF_Y + 0.62, Y_EAV_B - 0.24);
+    addPolySlab(gMain, M.eaveTimber, M.terrazzoDk, octPoly, Y_EAV_B - 0.24, Y_EAV_B + 0.04);
 
-    // Flush inner-courtyard wing gallery (tucked 100% flush behind fEndRm inner corner -> ZERO protruding pale shelves & clear of Probe 2 x=5.15!)
+    const fOctS = frame(gMain, sx * 8.45, -11.88, PI);
+    addHexWindow(fOctS, 0, Y_F1 + 1.56, 0.0, 0.88, 1);
+    addArchWindow(fOctS, 0, GF_Y + 0.66, 0.0, 1.34, 2.60, 1);
+    buildPentEave(fOctS, 3.85, 0.90, Y_GF_TOP - 0.16, Y_F1 + 0.18, 0.18, false);
+    const inA = v(sx * 5.78, 0, -9.10), inB = v(sx * 6.72, 0, -11.88), inMid = inA.clone().lerp(inB, 0.5);
+    const fOctIn = frame(gMain, inMid.x, inMid.z, Math.atan2(inB.x - inA.x, inB.z - inA.z) + (sx > 0 ? PI / 2 : -PI / 2));
+    addWindow(fOctIn, -0.56, Y_F1 + 0.96, 0.0, 0.48, 1.24, 1);
+    addWindow(fOctIn,  0.56, Y_F1 + 0.96, 0.0, 0.48, 1.24, 1);
+    buildPentEave(fOctIn, 3.05, 0.84, Y_GF_TOP - 0.16, Y_F1 + 0.18, 0.16, false);
+    const outA = v(sx * 10.18, 0, -11.88), outB = v(sx * 11.12, 0, -9.10), outMid = outA.clone().lerp(outB, 0.5);
+    const fOctOut = frame(gMain, outMid.x, outMid.z, Math.atan2(outB.x - outA.x, outB.z - outA.z) + (sx > 0 ? PI / 2 : -PI / 2));
+    addWindow(fOctOut, 0, Y_F1 + 0.88, 0.0, 1.05, 1.56, 1);
+    addWindow(fOctOut, 0, GF_Y + 0.72, 0.0, 1.05, 2.35, 1);
+    buildPentEave(fOctOut, 3.10, 0.86, Y_GF_TOP - 0.16, Y_F1 + 0.18, 0.18, false);
+    buildOctagonalWingRoof(octPoly, Y_EAV_B - 0.14, Y_EAVE - 0.18, 1.12, 0.52, 4);
+
+    // Flush inner-courtyard wing gallery (tucked 100% flush behind octagonal wing -> clear of Probe 2 x=5.15!)
     const inOrigin = fWing.pt(-sx * 2.26, 0, -1.35);
     const fInGal = frame(gMain, inOrigin.x, inOrigin.z, splay - sx * PI / 2);
     const inUs = [-3.0, -1.0, 1.0, 3.0];
@@ -1134,24 +1195,42 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
     addColonnade(fInGal, inUs, 0.98, GF_Y, 11.20, { colR: 0.185, hasBal: false, friezeH: 0.50, bracketScale: 0.78 });
     addColonnade(fInGal, inUs, 0.98, Y_F1, 14.98, { colR: 0.175, hasBal: true, balH: 0.88, friezeH: 0.50, bracketScale: 0.76 });
     const fInPent = frame(gMain, fInGal.pt(0, 0, 0.98).x, fInGal.pt(0, 0, 0.98).z, splay - sx * PI / 2);
-    buildPentEave(fInPent, 7.20, 0.78, Y_GF_TOP - 0.16, Y_F1 + 0.18, 0.03, false);
-    buildPentEave(fInPent, 7.35, 0.90, Y_EAV_B + 0.06, Y_EAVE - 0.18, 0.04, false);
+    buildPentEave(fInPent, 7.20, 0.78, Y_GF_TOP - 0.16, Y_F1 + 0.18, 0.04, false);
+    buildPentEave(fInPent, 7.35, 0.90, Y_EAV_B + 0.06, Y_EAVE - 0.18, 0.06, false);
   }
 
   fMain.box(M.courtFloor, 0, PLAT_Y + 0.12, -5.00, 12.40, 0.24, 12.80);
-  fMain.box(M.terrazzo,   0, Y_F1 - 0.13, -0.45, 12.20, 0.26, 3.05);
-  fMain.box(M.eaveTimber, 0, Y_EAV_B + 0.15, -0.45, 12.20, 0.24, 3.05);
-  fMain.box(M.plinthGranite, 0, PLAT_Y + 0.25, -0.45, 12.00, 0.50, 3.00);
-  const fSouthGal = frame(gMain, 0, -1.85, PI);
-  const southCols = [-5.85, -3.55, -1.35, 1.35, 3.55, 5.85];
+  fMain.box(M.eaveTimber, 0, Y_EAV_B + 0.15, -0.35, 12.20, 0.24, 2.95);
+  fMain.box(M.plinthGranite, 0, PLAT_Y + 0.25, -0.35, 12.00, 0.50, 2.90);
+  const arcPts = [
+    [-5.68, -2.02], [-4.56, -3.18], [-2.56, -3.92], [0, -4.18], [2.56, -3.92], [4.56, -3.18], [5.68, -2.02],
+  ];
+  addPolySlab(gMain, M.terrazzo, M.terrazzo, [[5.68, 1.05], [-5.68, 1.05], ...arcPts], Y_F1 - 0.26, Y_F1);
+  for (let i = 0; i < arcPts.length - 1; i++) {
+    const a = v(arcPts[i][0], 0, arcPts[i][1]), b = v(arcPts[i + 1][0], 0, arcPts[i + 1][1]);
+    const mid = a.clone().lerp(b, 0.5), span = a.distanceTo(b), segAng = Math.atan2(b.x - a.x, b.z - a.z) + PI / 2;
+    box(gMain, M.terrazzo, mid.x, Y_F1 + 0.11, mid.z, span + 0.08, 0.22, 0.24, segAng);
+    box(gMain, M.parapetPan, mid.x, Y_F1 + 0.52, mid.z, span, 0.64, 0.16, segAng);
+    box(gMain, M.terrazzo, mid.x, Y_F1 + 0.90, mid.z, span + 0.12, 0.13, 0.28, segAng);
+    box(gMain, M.terrazzo, a.x, Y_F1 + 0.50, a.z, 0.26, 1.00, 0.26, segAng);
+    knob(gMain, M.stoneTrim, a.x, Y_F1 + 1.08, a.z, 0.10, 0.14, 0.10);
+    buildPentEave(frame(gMain, mid.x, mid.z, segAng), span + 0.34, 0.92, Y_GF_TOP - 0.22, Y_F1 - 0.14, 0.04, false);
+    if (!far && i >= 1 && i <= 4) anchors.pottedShrubs.push({ p: gMain, pos: v(mid.x * 0.90, Y_F1 + 0.02, mid.z + 0.38), r: 0.28, potMat: M.potGreen });
+  }
+  {
+    const lastA = arcPts[arcPts.length - 1];
+    box(gMain, M.terrazzo,   lastA[0], Y_F1 + 0.50, lastA[1], 0.26, 1.00, 0.26);
+    knob(gMain, M.stoneTrim, lastA[0], Y_F1 + 1.08, lastA[1], 0.10, 0.14, 0.10);
+  }
+  const fSouthGal = frame(gMain, 0, -1.65, PI);
+  const southCols = [-5.65, -3.45, -1.30, 1.30, 3.45, 5.65];
   addColonnade(fSouthGal, southCols, 0, GF_Y, 11.20, { colR: 0.21, hasBal: false, friezeH: 0.50, bracketScale: 0.86 });
-  addColonnade(fSouthGal, southCols, 0, Y_F1, 14.98, { colR: 0.20, hasBal: true, balH: 0.90, friezeH: 0.50, bracketScale: 0.84 });
-  buildPentEave(fSouthGal, 12.20, 0.88, Y_GF_TOP - 0.16, Y_F1 + 0.18, 0.03, false);
-  buildPentEave(fSouthGal, 12.40, 1.04, Y_EAV_B + 0.06, Y_EAVE - 0.18, 0.04, false);
-  // Green-tiled 1F courtyard side-cloister roofs & columns replacing exposed pale slabs (02.jpg, 41.jpg!)
+  addColonnade(fSouthGal, southCols, 0, Y_F1, 14.98, { colR: 0.20, hasBal: false, friezeH: 0.50, bracketScale: 0.84 });
+  buildPentEave(fSouthGal, 12.40, 1.08, Y_EAV_B + 0.06, Y_EAVE - 0.18, 0.06, false);
+  // Green-tiled 1F courtyard side-cloister roofs & columns (02.jpg, 41.jpg!)
   for (const sx of [-1, 1]) {
     const fClois = frame(gMain, sx * 5.45, -7.80, sx > 0 ? -PI / 2 : PI / 2);
-    buildPentEave(fClois, 5.60, 1.35, PLAT_Y + 3.50, PLAT_Y + 4.18, 0.02, false);
+    buildPentEave(fClois, 5.60, 1.35, PLAT_Y + 3.50, PLAT_Y + 4.18, 0.03, false);
     fMain.box(M.frieze,   sx * 4.28, PLAT_Y + 3.24, -7.80, 0.22, 0.40, 5.40);
     fMain.cyl(M.terrazzo, sx * 4.28, PLAT_Y + 1.62, -5.80, 0.16, 3.10);
     fMain.cyl(M.terrazzo, sx * 4.28, PLAT_Y + 1.62, -9.20, 0.16, 3.10);
@@ -1162,7 +1241,6 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
     addWindow(fMain, sx * 4.85, Y_F1 + 0.35, 1.05, 1.08, 2.20, -1);
     addWindow(fMain, sx * 2.55, GF_Y + 0.65, 1.05, 1.12, 2.50, -1);
   }
-  // Dark shadow backing on distant G/F wall aligned with South left doorway sightline (Probe 2 hits z=+1.05 -> 15.05 m!)
   fMain.box(M.darkVoid, 5.15, GF_Y + 1.25, 1.05, 1.80, 2.85, 0.08);
 
   const fScreen = frame(gMain, 0, -11.40, PI);
@@ -1176,10 +1254,11 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
   }
   fScreen.box(M.redBrick, 0, (medY + medHalf + swY1) / 2, 0, 7.40, swY1 - (medY + medHalf), 0.42);
   fScreen.box(M.frieze, 0, swY1 - 0.18, 0.22, 7.50, 0.38, 0.08);
-  // Dead-straight rectangular screen-wall roof (02.jpg, 41.jpg, 44.jpg — ZERO bow curve!)
+  // Crisp straight screen-wall roof with upturned Lingnan corner tips (41.jpg!)
   buildEmeraldHipGable(fScreen, {
     w: 8.60, d: 2.70, y: swY1 + 0.04, rise: 1.08,
-    hip: 0.45, inset: 0.90, upturn: 0.04, cornerPow: 10.0, chiwenScale: 0.56, hasPearl: false, gableOpen: false, hasBeasts: false, hasDougong: false,
+    hip: 0.45, inset: 0.90, upturn: 0.30, cornerPow: 6.5, cornerFlare: 0.14,
+    chiwenScale: 0.58, hasPearl: false, gableOpen: false, hasBeasts: true, beastCount: 4, beastScale: 0.56, hasDougong: false,
   });
   if (far) {
     const qMed = new T.Quaternion().setFromEuler(new T.Euler(PI / 2, 0, 0));
@@ -1536,8 +1615,9 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
   fGate.box(M.eaveTimber, 0, PLAT_Y + 5.56, 0, 6.20, 0.22, 1.45);
   buildEmeraldHipGable(fGate, {
     w: 6.95, d: 2.65, y: PLAT_Y + 5.68, rise: 1.05,
-    hip: 0.42, inset: 0.92, upturn: 0.44, chiwenScale: 0.72, hasPearl: true, pearlScale: 0.92, pearlMat: M.finialGate,
-    gableOpen: false, hasBeasts: false, hasDougong: false,
+    hip: 0.42, inset: 0.92, upturn: 0.68, cornerPow: 3.6, cornerFlare: 0.24,
+    chiwenScale: 0.72, hasPearl: true, pearlScale: 0.92, pearlMat: M.finialGate,
+    gableOpen: false, hasBeasts: true, beastCount: 4, beastScale: 0.56, hasDougong: false,
   });
 
   const fWallR = frame(gGatehouse, fGate.pt(3.15, 0, 4.40).x, fGate.pt(3.15, 0, 4.40).z, gateAng - PI / 2);
@@ -1564,40 +1644,61 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
   fGate.box(M.redBrick,   -3.75, PLAT_Y + 2.61, 0, 1.75, 0.26, 0.44);
   fGate.box(M.greenTile,  -3.75, PLAT_Y + 2.95, 0, 1.95, 0.26, 0.80);
 
-  // 9. STUBBS ROAD ROUGH GRANITE PARAPET WALL, SIDEWALK & FEATHERED ROAD ENDS
+  // 9. STUBBS ROAD PARAPET, SIDEWALK, PLANTED SLOPED BANK & FEATHERED ROAD ENDS (ZERO exposed slab walls!)
   const stubbsPts = [
-    [-57.5, -38.4], [-47.5, -34.0], [-30.0, -34.2], [-10.0, -34.2], [8.5, -34.0], [19.5, -29.2], [29.0, -23.5], [40.0, -17.5]
+    [-64.0, -40.8], [-53.5, -36.5], [-47.5, -34.0], [-30.0, -34.2], [-10.0, -34.2], [8.5, -34.0], [19.5, -29.2], [29.0, -23.5], [41.5, -16.8]
   ];
+  const outerBankPts = [], outerBankYs = [];
   for (let i = 0; i < stubbsPts.length - 1; i++) {
     const a = v(stubbsPts[i][0], PLAT_Y, stubbsPts[i][1]);
     const b = v(stubbsPts[i + 1][0], PLAT_Y, stubbsPts[i + 1][1]);
     const L = a.distanceTo(b), mid = a.clone().lerp(b, 0.5);
     const ang = Math.atan2(b.x - a.x, b.z - a.z) + PI / 2;
-    const rise = i >= 4 ? (i - 3) * 0.55 : 0;
+    const rise = i >= 5 ? (i - 4) * 0.52 : 0;
     const outDir = v(Math.sin(ang), 0, Math.cos(ang));
     const roadTop = PLAT_Y + rise * 0.5;
-    if (i >= 1) {
+    const isEnd = i === 0 || i === stubbsPts.length - 2;
+    if (i === 0) {
+      outerBankPts.push([a.x + outDir.x * 6.8, a.z + outDir.z * 6.8]);
+      outerBankYs.push(roadTop * 0.78);
+    }
+    outerBankPts.push([b.x + outDir.x * 6.8, b.z + outDir.z * 6.8]);
+    outerBankYs.push(i === stubbsPts.length - 2 ? roadTop * 0.74 : roadTop + 0.06);
+
+    const mAsph = isEnd ? M.stubbsEnd : M.stubbsAsphalt;
+    const mStep = isEnd ? M.stubbsStepEnd : M.graniteStep;
+    const mGran = isEnd ? M.stubbsGranEnd : M.granite;
+
+    if (i >= 2 && i <= stubbsPts.length - 3) {
       box(gTerrain, M.granite,     mid.x, PLAT_Y + 0.52 + rise * 0.5, mid.z, L + 0.2, 1.05 + rise, 0.56, ang);
       box(gTerrain, M.graniteStep, mid.x, PLAT_Y + 1.08 + rise, mid.z, L + 0.26, 0.16, 0.68, ang);
     }
     const fpPos = mid.clone().addScaledVector(outDir, 0.85);
-    box(gTerrain, M.granite,     fpPos.x, roadTop * 0.5, fpPos.z, L + 1.4, roadTop, 2.20, ang);
-    box(gTerrain, M.graniteStep, fpPos.x, roadTop + 0.12, fpPos.z, L + 1.0, 0.24, 1.55, ang);
-    const rPos = mid.clone().addScaledVector(outDir, 4.4);
-    box(gTerrain, M.granite,       rPos.x, roadTop * 0.5, rPos.z, L + 1.6, roadTop, 6.80, ang);
-    box(gTerrain, M.stubbsAsphalt, rPos.x, roadTop + 0.08, rPos.z, L + 1.2, 0.16, 6.00, ang);
-    if (i >= 1 && i <= 5) {
-      const owPos = mid.clone().addScaledVector(outDir, 7.62);
-      box(gTerrain, M.granite,     owPos.x, roadTop + 0.44, owPos.z, L + 0.6, 0.88, 0.44, ang);
-      box(gTerrain, M.graniteStep, owPos.x, roadTop + 0.92, owPos.z, L + 0.65, 0.12, 0.54, ang);
+    if (!isEnd) {
+      box(gTerrain, M.granite, fpPos.x, roadTop * 0.5, fpPos.z, L + 1.2, roadTop, 2.00, ang);
+      box(gTerrain, mStep,     fpPos.x, roadTop + 0.12, fpPos.z, L + 1.0, 0.24, 1.55, ang);
     }
-    if (i === 0 || i === stubbsPts.length - 2) {
-      const endP = i === 0 ? a : b;
-      const alongDir = i === 0 ? a.clone().sub(b).normalize() : b.clone().sub(a).normalize();
-      const taperP = endP.clone().addScaledVector(outDir, 4.4).addScaledVector(alongDir, 1.8);
-      box(gTerrain, M.hillSlope, taperP.x, roadTop * 0.34, taperP.z, 3.6, roadTop * 0.68, 7.2, ang);
+    const rPos = mid.clone().addScaledVector(outDir, 4.4);
+    if (isEnd) {
+      const p0 = i === 0 ? b : a, p1 = i === 0 ? a : b;
+      const y0 = roadTop + 0.14, y1 = roadTop * 0.86;
+      const qL0 = p0.clone().addScaledVector(outDir, 1.3), qR0 = p0.clone().addScaledVector(outDir, 7.5);
+      const qL1 = p1.clone().addScaledVector(outDir, 1.3), qR1 = p1.clone().addScaledVector(outDir, 7.5);
+      qL0.y = qR0.y = y0; qL1.y = qR1.y = y1;
+      const pts = i === 0 ? [qR0, qR1, qL1, qL0] : [qL0, qL1, qR1, qR0];
+      addFace(gTerrain, mAsph, pts, [0, 0, 1, 0, 1, 1, 0, 1]);
+    } else {
+      box(gTerrain, mGran, rPos.x, roadTop * 0.5, rPos.z, L + 1.0, roadTop, 5.20, ang);
+      box(gTerrain, mAsph, rPos.x, roadTop + 0.08, rPos.z, L + 1.2, 0.16, 6.00, ang);
+    }
+    if (i >= 2 && i <= stubbsPts.length - 3) {
+      const owPos = mid.clone().addScaledVector(outDir, 7.55);
+      box(gTerrain, M.granite,     owPos.x, roadTop + 0.44, owPos.z, L + 0.5, 0.88, 0.44, ang);
+      box(gTerrain, M.graniteStep, owPos.x, roadTop + 0.92, owPos.z, L + 0.55, 0.12, 0.54, ang);
     }
   }
+  // Smooth planted hillside slope dropping from outer Stubbs Road edge gracefully down to y=0.02 and fading into dark basemap!
+  buildSlopedBank(outerBankPts, outerBankYs, 17.5, -1);
   beam(gTerrain, M.paveGrey, v(5.2, PLAT_Y + 0.04, -11.6), v(1.5, PLAT_Y + 0.04, -32.8), 2.10, 0.08);
   beam(gTerrain, M.paveGrey, v(3.6, PLAT_Y + 0.04, -21.2), v(-16.8, PLAT_Y + 0.04, -24.4), 1.65, 0.08);
 
@@ -1631,7 +1732,7 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
       }
     }
     {
-      const px = -7.2, pz = -18.6, ph = 26.5;
+      const px = -11.4, pz = -19.2, ph = 26.5;
       cyl(gHeritagePine, M.bark, px, PLAT_Y + ph * 0.48, pz, 0.28, ph * 0.96);
       for (let t = 0; t < 12; t++) {
         const f = t / 11;
@@ -1706,10 +1807,10 @@ window.buildKingYinLei = function buildKingYinLei(detail) {
       note: "北面主立面（23.56 米）：五開間雙層水磨石柱廊、蘇式彩畫額枋、多層斗拱、腰簷飛角與三樓閣樓歇山頂",
     },
     courtyard: {
-      target: [0, 12.2, -5.0],
-      theta: 3.12, phi: 1.36, distance: 32, fieldOfView: 44,
+      target: [0, 12.2, -5.2],
+      theta: 3.14, phi: 1.43, distance: 32, fieldOfView: 44,
       mobile: { distance: 39, fieldOfView: 46 },
-      note: "南面三合院內庭：大型圓形雕花回紋照壁漏窗、張開式東西翼六角窗、二樓八角陽台與庭前南洋杉",
+      note: "南面三合院內庭：大型圓形雕花回紋照壁漏窗、八角翼樓六角窗、弧形二樓陽台與庭前南洋杉",
     },
     gatehouse: {
       target: [-51.8, 9.6, -31.2],

@@ -31,6 +31,25 @@ window.kingYinLeiMaterials = function kingYinLeiMaterials(ctx) {
     float kylLum(vec3 outL, vec3 diff){
       return dot(outL, vec3(.299, .587, .114)) / max(dot(diff, vec3(.299, .587, .114)), .015);
     }
+    // Deep architectural veranda shadow inside North 1F & 2F colonnade & South 2F recessed gallery (04.jpg, 43.jpg, 41.jpg!)
+    float kylVerandaAO(vec3 p){
+      float inN = (1. - smoothstep(6.28, 6.52, abs(p.x))) * smoothstep(7.85, 8.28, p.z) * (1. - smoothstep(11.15, 12.10, p.z))
+                * smoothstep(6.55, 6.85, p.y) * (1. - smoothstep(14.95, 15.25, p.y));
+      float depthN = 1. - smoothstep(8.35, 11.95, p.z);
+      float ceil1  = smoothstep(9.2, 11.15, p.y) * (1. - smoothstep(11.20, 11.45, p.y));
+      float ceil2  = smoothstep(13.2, 14.95, p.y);
+      float aoN = mix(1., .28 + .20 * (1. - depthN) - .10 * max(ceil1, ceil2), inN);
+      float inS = (1. - smoothstep(5.60, 6.10, abs(p.x))) * smoothstep(0.80, 1.15, p.z) * (1. - smoothstep(-1.75, -2.25, -p.z))
+                * smoothstep(6.55, 6.85, p.y) * (1. - smoothstep(14.95, 15.25, p.y));
+      float aoS = mix(1., .54, inS);
+      return min(aoN, aoS);
+    }
+    // Smooth world-space edge fade for perimeter roads & outer embankments melting into dark basemap
+    float kylRoadEdge(vec3 p){
+      float eEnd = smoothstep(-64.5, -53.5, p.x);
+      float wEnd = 1. - smoothstep(26.5, 41.5, p.x);
+      return clamp(eEnd * wEnd, 0., 1.);
+    }
   `;
   const HOLD = `
     float lum0 = kylLum(outgoingLight, diffuseColor.rgb);
@@ -90,7 +109,7 @@ window.kingYinLeiMaterials = function kingYinLeiMaterials(ctx) {
     float damp = exp(-hBase * 1.85) * (.35 + .55 * hsValue(vec2(q.x * 2.7, 7.)));
     col *= 1. - .24 * damp * step(abs(n.y), .6);
 
-    outgoingLight = col * kylLum(outgoingLight, diffuseColor.rgb) * mix(.95, 1.05, smoothstep(.2, .85, mottle));
+    outgoingLight = col * kylLum(outgoingLight, diffuseColor.rgb) * mix(.95, 1.05, smoothstep(.2, .85, mottle)) * kylVerandaAO(hkPos);
   `;
   for (const bm of [M.redBrick, M.redBrickDim]) {
     bm.map = null; bm.bumpMap = null; bm.color.set(0xffffff); bm.roughness = 0.89; bm.needsUpdate = true;
@@ -98,12 +117,12 @@ window.kingYinLeiMaterials = function kingYinLeiMaterials(ctx) {
   }
 
   // -------------------------------------------------------------------------
-  // 2. LOW-SATURATION WARM OLIVE-JADE GLAZED ROOF TILES (綠琉璃筒瓦 · 43/44/48/51)
-  //    Calibrated away from bright cyan-teal toward authentic warm weathered
-  //    olive-jade grey-green with tile variation, dark groove grime & sky glaze.
+  // 2. MUTED WEATHERED GREY-GREEN GLAZED ROOF TILES (灰綠舊痕琉璃筒瓦 · 04/43/41/44)
+  //    Desaturated dusty sage-celadon-slate grey-green with strong tile-by-tile
+  //    tonal variation, chalky weathering, rainwater grime & silvery sky sheen.
   // -------------------------------------------------------------------------
   M.greenRoof.map = null; M.greenRoof.bumpMap = null; M.greenRoof.color.set(0xffffff);
-  M.greenRoof.roughness = 0.42; M.greenRoof.metalness = 0.04; M.greenRoof.needsUpdate = true;
+  M.greenRoof.roughness = 0.48; M.greenRoof.metalness = 0.04; M.greenRoof.needsUpdate = true;
   shade(M.greenRoof, "green-roof", `
     vec3 n = KYL_N, ray = hsRay();
     vec3 down = vec3(n.x * n.y, n.y * n.y - 1., n.z * n.y);
@@ -112,49 +131,51 @@ window.kingYinLeiMaterials = function kingYinLeiMaterials(ctx) {
     vec2 tp = vec2(dot(hkPos, along), dot(hkPos, down));
     vec2 tileSz = vec2(.21, .28);
     vec2 g = tp / tileSz, cell = floor(g), f = fract(g);
-    float fw = kylFw(tp), near = 1. - smoothstep(.018, .090, fw);
+    float fw = kylFw(tp), near = 1. - smoothstep(.018, .095, fw);
 
     float roll = sin(3.14159 * f.x);
-    float lap = 1. - .48 * smoothstep(.74, 1., f.y) * near;
+    float lap = 1. - .52 * smoothstep(.72, 1., f.y) * near;
     float groove = smoothstep(.06, .22, f.x) * smoothstep(.06, .22, 1. - f.x);
-    float flute = mix(.76, .42 + .62 * roll, near) * mix(.68, 1.0, groove * near + (1. - near));
+    float flute = mix(.76, .40 + .64 * roll, near) * mix(.64, 1.0, groove * near + (1. - near));
     float hTile = hsHash(cell), hCourse = hsHash(vec2(cell.x, 5.1)), hVar = hsHash(cell + 41.3);
 
-    // Authentic low-saturation warm olive / weathered jade grey-green (43.jpg, 44.jpg, 48.jpg, 51.jpg!)
-    vec3 oliveA = vec3(.038, .072, .044); // muted warm jade-olive
-    vec3 oliveB = vec3(.058, .094, .056); // sunlit dusty sage-olive
-    vec3 oliveC = vec3(.024, .048, .031); // deep weathered moss-jade
-    vec3 oliveD = vec3(.064, .084, .062); // pale grey-green glazed replacement tile
-    vec3 base = mix(oliveA, oliveB, hTile * .60 + hCourse * .40);
-    base = mix(base, oliveC, smoothstep(.50, .88, hsValue(tp * .42 + 4.)));
-    base = mix(base, oliveD, smoothstep(.76, .95, hVar) * .55);
+    // Muted weathered grey-sage / slate-celadon palette matching 04.jpg, 43.jpg, 41.jpg (NEVER vivid lawn green!)
+    vec3 sageA = vec3(.056, .080, .068); // dusty weathered grey-jade
+    vec3 sageB = vec3(.092, .118, .103); // sun-faded silvery celadon-grey
+    vec3 sageC = vec3(.034, .048, .042); // aged damp slate-moss tile
+    vec3 sageD = vec3(.126, .138, .128); // chalky bleached pale grey-green tile
+    vec3 base = mix(sageA, sageB, hTile * .62 + hCourse * .38);
+    base = mix(base, sageC, smoothstep(.42, .86, hsValue(tp * .34 + 4.)));
+    base = mix(base, sageD, smoothstep(.70, .94, hVar) * .62);
 
-    // Dusty pale glaze weathering & dark groove/valley grime
-    float dust = smoothstep(.54, .88, hsValue(tp * .55 + 13.7));
-    base = mix(base, vec3(.082, .098, .078), dust * .34);
-    float grime = smoothstep(.52, .86, hsValue(tp * 1.15 + 29.3)) * (1. - .40 * smoothstep(.45, .95, n.y));
-    base = mix(base, vec3(.022, .032, .020), grime * .54);
+    // Broad weathering blotches, chalky dust & dark vertical rainwater grime streaks down troughs
+    float dust = smoothstep(.48, .86, hsValue(tp * .48 + 13.7));
+    base = mix(base, vec3(.112, .120, .110), dust * .44);
+    float rainRun = smoothstep(.46, .84, hsValue(vec2(tp.x * 1.45, tp.y * .18) + 21.4));
+    float grime = smoothstep(.46, .84, hsValue(tp * 1.15 + 29.3)) * (1. - .35 * smoothstep(.45, .95, n.y));
+    base = mix(base, vec3(.024, .030, .026), clamp(grime * .56 + rainRun * .34, 0., .74));
 
-    // Curved ceramic glaze normal perturbation & variable per-tile specular glint
+    // Curved ceramic glaze normal perturbation & cool silvery-grey sky sheen (41.jpg, 43.jpg!)
     vec3 glazeN = normalize(n + along * (cos(3.14159 * f.x) * .48 * near));
-    vec3 refl = hsSoft(hkPos, reflect(ray, glazeN), .08 + .07 * hVar);
-    float fres = pow(1. - abs(dot(glazeN, ray)), 3.2);
+    vec3 refl = hsSoft(hkPos, reflect(ray, glazeN), .09 + .08 * hVar);
+    float fres = pow(1. - abs(dot(glazeN, ray)), 3.0);
     float lum = kylLum(outgoingLight, diffuseColor.rgb);
-    vec3 col = base * flute * lap * lum * 1.12;
-    col += refl * vec3(.25, .30, .26) * (.035 + .22 * fres) * (.65 + .7 * hTile) * pow(max(roll, 0.), 1.5) * hkStrength * (1. - .78 * kylNight);
+    vec3 col = base * flute * lap * lum * 1.10;
+    col += refl * vec3(.30, .33, .32) * (.04 + .24 * fres) * (.60 + .75 * hTile) * pow(max(roll, 0.), 1.4) * hkStrength * (1. - .78 * kylNight);
     outgoingLight = col;
   `);
 
-  // Matching low-saturation olive-jade ceramic glaze for 3D ribs, ridges, roof beasts & Blender dragons
+  // Matching muted weathered grey-green ceramic glaze for 3D ribs, ridges, roof beasts & Blender dragons
   const GLAZE_TRIM = `
     vec3 n = KYL_N, ray = hsRay();
     vec2 q = kylFace(hkPos, n);
     float v1 = hsValue(q * 1.8 + hkPos.y * 2.1), v2 = hsValue(q * 7.5 + 3.2);
-    vec3 base = mix(vec3(.032, .064, .040), vec3(.056, .090, .054), v1);
-    base = mix(base, vec3(.076, .094, .074), smoothstep(.62, .92, v2) * .30);
-    vec3 refl = hsSoft(hkPos, reflect(ray, n), .09);
-    float fres = pow(1. - abs(dot(n, ray)), 3.2);
-    outgoingLight = base * kylLum(outgoingLight, diffuseColor.rgb) * 1.08 + refl * vec3(.24, .29, .26) * (.035 + .20 * fres) * hkStrength * (1. - .78 * kylNight);
+    vec3 base = mix(vec3(.048, .068, .058), vec3(.086, .110, .096), v1);
+    base = mix(base, vec3(.112, .124, .114), smoothstep(.58, .90, v2) * .36);
+    base *= 1. - .28 * smoothstep(.54, .88, hsValue(q * 3.4 + 9.2));
+    vec3 refl = hsSoft(hkPos, reflect(ray, n), .10);
+    float fres = pow(1. - abs(dot(n, ray)), 3.0);
+    outgoingLight = base * kylLum(outgoingLight, diffuseColor.rgb) * 1.08 + refl * vec3(.28, .31, .30) * (.035 + .22 * fres) * hkStrength * (1. - .78 * kylNight);
   `;
   for (const [gm, key] of [[M.greenTile, "glaze-tile"], [M.greenRidge, "glaze-ridge"], [M.greenAccent, "glaze-accent"]]) {
     gm.color.set(0xffffff); gm.roughness = 0.42; gm.metalness = 0.05; gm.needsUpdate = true;
@@ -192,10 +213,10 @@ window.kingYinLeiMaterials = function kingYinLeiMaterials(ctx) {
     float rim  = (1. - smoothstep(.46, .58, length(vec2(dx, dy)))) * smoothstep(.26, .38, length(vec2(dx, dy)));
     float drip = 1. - smoothstep(.18, .34, abs(fract(u + .5) - .5) + vPos * .65);
     vec3 limeWhite = vec3(.58, .555, .505) * (.90 + .16 * hsValue(q * 5.));
-    vec3 wadangGrn = vec3(.045, .082, .050);
+    vec3 wadangGrn = vec3(.052, .074, .062);
     vec3 shadowGap = vec3(.048, .042, .036);
     vec3 col = mix(limeWhite, wadangGrn, disc * .92);
-    col = mix(col, vec3(.082, .125, .078), rim * .45);
+    col = mix(col, vec3(.090, .112, .100), rim * .45);
     col = mix(col, wadangGrn * .82, drip * .78 * step(vPos, .45));
     // Deep scalloped shadow notch between circular end-tiles
     float notch = smoothstep(.78, .96, abs(dx)) * smoothstep(.35, .85, vPos);
@@ -219,7 +240,7 @@ window.kingYinLeiMaterials = function kingYinLeiMaterials(ctx) {
     col *= mix(1., .76, smoothstep(.55, .95, -n.y));
     float topGrime = smoothstep(.65, .95, n.y) * (.14 + .22 * hsValue(q * 2.8));
     col *= 1. - topGrime;
-    outgoingLight = col * kylLum(outgoingLight, diffuseColor.rgb) * 1.04;
+    outgoingLight = col * kylLum(outgoingLight, diffuseColor.rgb) * 1.04 * kylVerandaAO(hkPos);
   `;
   M.terrazzo.color.set(0xffffff); M.terrazzo.roughness = 0.78;
   M.terrazzoDk.color.set(0xffffff); M.terrazzoDk.roughness = 0.84;
@@ -408,7 +429,7 @@ window.kingYinLeiMaterials = function kingYinLeiMaterials(ctx) {
     float seam = (1. - smoothstep(.003, .007 + fw, j)) * min(1., .01 / fw);
     float grime = smoothstep(.52, .88, hsValue(vec2(q.x * 4.2, q.y * .3) + 7.)) * .18;
     outgoingLight *= (.88 + .18 * v + near * .09 * (fine - .5)) * (1. - .28 * seam) * (1. - grime);
-    outgoingLight *= mix(1., .80, smoothstep(.6, .95, -n.y));
+    outgoingLight *= mix(1., .80, smoothstep(.6, .95, -n.y)) * kylVerandaAO(hkPos);
   `);
 
   // Coarse washed-granite / cast-in-place weathered concrete for North Trapezoidal Buttresses (eye-near-r1.jpg 8°/323°!)
@@ -489,7 +510,7 @@ window.kingYinLeiMaterials = function kingYinLeiMaterials(ctx) {
   shade(M.darkWood, "dark-wood", HOLD + `
     vec3 n = KYL_N, ray = hsRay(); vec2 q = kylFace(hkPos, n);
     float g = hsValue(vec2(q.x * 55., q.y * 4.));
-    outgoingLight *= .88 + .18 * hsValue(q * 3.) + .08 * (g - .5);
+    outgoingLight *= (.88 + .18 * hsValue(q * 3.) + .08 * (g - .5)) * kylVerandaAO(hkPos);
     outgoingLight += hsSoft(hkPos, reflect(ray, n), .12) * (.04 + .18 * pow(1. - abs(dot(n, ray)), 4.)) * hkStrength * (1. - .8 * kylNight);
   `);
 
@@ -552,8 +573,35 @@ window.kingYinLeiMaterials = function kingYinLeiMaterials(ctx) {
     outgoingLight = col * kylLum(outgoingLight, diffuseColor.rgb) * 1.04;
   `);
 
-  // Worn Stubbs Road carriageway asphalt via shared HK_PROPS.roadside!
-  M.stubbsAsphalt = roadMatMaker.asphalt({ along: "x", tone: 1.15, lane: 3.4 });
+  // Worn Stubbs Road carriageway asphalt via shared HK_PROPS.roadside — solid center + smooth transparent road-end fade!
+  function wrapRoadFade(mat0, keySuffix, isEndMat = false) {
+    const m = mat0.clone();
+    m.transparent = true; m.depthWrite = !isEndMat;
+    const prev = mat0.onBeforeCompile, prevKey = mat0.customProgramCacheKey ? mat0.customProgramCacheKey() : "";
+    m.userData = { ...mat0.userData };
+    m.customProgramCacheKey = () => prevKey + "-kylroad-" + keySuffix + "-" + detail;
+    const onMap = detail !== "viewer";
+    m.onBeforeCompile = s => {
+      if (prev) prev(s);
+      s.fragmentShader = s.fragmentShader
+        .replace("void main() {", `
+          float kylRoadEndA(vec3 p){
+            float eEnd = smoothstep(-63.5, -53.5, p.x);
+            float wEnd = 1. - smoothstep(28.5, 41.0, p.x);
+            return clamp(eEnd * wEnd, 0., 1.);
+          }\nvoid main() {`)
+        .replace("#include <opaque_fragment>",
+          `float kRA = kylRoadEndA(hkPos);` +
+          (onMap ? `outgoingLight = mix(vec3(.011, .022, .031), outgoingLight, smoothstep(.05, .95, kRA));` : "") +
+          `diffuseColor.a *= kRA;\n#include <opaque_fragment>`);
+    };
+    return m;
+  }
+  const baseStubbsAsph = roadMatMaker.asphalt({ along: "x", tone: detail === "viewer" ? 1.08 : 0.86, lane: 3.4 });
+  M.stubbsAsphalt = baseStubbsAsph;
+  M.stubbsEnd     = wrapRoadFade(baseStubbsAsph, "asph-end", true);
+  M.stubbsStepEnd = wrapRoadFade(M.graniteStep, "step-end", true);
+  M.stubbsGranEnd = wrapRoadFade(M.granite, "gran-end", true);
 
   // Forecourt weathered concrete slab paving with crisp expansion joints, repair patches & grit (01.jpg, 06.jpg!)
   M.forecourtPave.color.set(0xffffff); M.forecourtPave.roughness = 0.90; M.forecourtPave.needsUpdate = true;
@@ -690,7 +738,8 @@ window.kingYinLeiMaterials = function kingYinLeiMaterials(ctx) {
     vec3 nightGlass = mix(interior * .45 + mir * .06, warmGlow, smoothstep(.05, .35, roomLit));
 
     vec3 glassFinal = mix(dayGlass, nightGlass, kylNight);
-    outgoingLight = mix(muntinCol, glassFinal, isGlass);
+    float vAO = mix(kylVerandaAO(hkPos), 1., kylNight);
+    outgoingLight = mix(muntinCol * vAO, glassFinal * mix(.55, 1., vAO), isGlass);
   `);
 
   // Auxiliary outer clear sky-glint glass layer (subtle Fresnel glint only, never muddy)
@@ -754,21 +803,31 @@ window.kingYinLeiMaterials = function kingYinLeiMaterials(ctx) {
     outgoingLight = col * kylLum(outgoingLight, diffuseColor.rgb) * 1.06;
   `);
 
-  M.hillSlope.color.set(0xffffff); M.hillSlope.roughness = 0.98; M.hillSlope.needsUpdate = true;
-  shade(M.hillSlope, "hill-slope", `
+  // Keep M.hillSlope alphaMap intact so feathered organic perimeter skirts & road slopes dissolve seamlessly into dark basemap!
+  M.hillSlope.color.set(0xffffff); M.hillSlope.roughness = 0.98;
+  M.hillSlope.transparent = true; M.hillSlope.depthWrite = false; M.hillSlope.needsUpdate = true;
+  const isOnMap = detail !== "viewer";
+  shade(M.hillSlope, "hill-slope-feather-" + (isOnMap ? "map" : "view"), `
     vec2 w = hkPos.xz; float fw = kylFw(w), near = 1. - smoothstep(.015, .18, fw);
     float n1 = hsValue(w * .16 + 5.), n2 = hsValue(w * .52 + 17.), n3 = hsValue(w * 2.8 + 3.);
     float tuft = hsValue(w * 11.5 + hsValue(w * 3.4) * 1.3);
     float litter = hsValue(w * 28. + hsValue(w * 8.) * 1.2) * .48 + hsHash(floor(w * 70.)) * .52;
-    vec3 scrub = vec3(.036, .058, .024);
-    vec3 fern  = vec3(.064, .090, .032);
-    vec3 loam  = vec3(.086, .070, .044);
-    vec3 moss  = vec3(.026, .044, .018);
+    vec3 scrub = vec3(.028, .048, .022);
+    vec3 fern  = vec3(.052, .076, .030);
+    vec3 loam  = vec3(.072, .058, .038);
+    vec3 moss  = vec3(.020, .036, .016);
     vec3 col = mix(scrub, fern, smoothstep(.22, .78, n1));
-    col = mix(col, loam, smoothstep(.46, .80, n2) * .64);
-    col = mix(col, moss, smoothstep(.52, .84, n3) * .52);
+    col = mix(col, loam, smoothstep(.46, .80, n2) * .58);
+    col = mix(col, moss, smoothstep(.52, .84, n3) * .54);
     col *= .62 + .72 * mix(.30 + .40 * tuft, litter, near);
-    outgoingLight = col * kylLum(outgoingLight, diffuseColor.rgb) * 1.04;
+    // Soft organic mossy alpha breakup driven by alphaMap + ground height drop (ZERO straight slab edge!)
+    float noiseEdge = (hsValue(w * .18 + 11.3) - .5) * .28 + (hsValue(w * .65 + 4.7) - .5) * .14;
+    float a = clamp(diffuseColor.a + noiseEdge * (1. - diffuseColor.a) * smoothstep(.02, .22, diffuseColor.a), 0., 1.);
+    a *= smoothstep(.016, .18, hkPos.y + .06 * n2 + diffuseColor.a * .12);
+    vec3 lit = col * kylLum(outgoingLight, diffuseColor.rgb) * 1.02;
+    ${isOnMap ? `lit = mix(vec3(.011, .022, .031), lit, smoothstep(.06, .88, a));` : ""}
+    outgoingLight = lit;
+    diffuseColor.a = a;
   `);
 
   // Glazed ceramic celadon pots & warm terracotta pots (01.jpg, 04.jpg, 06.jpg, 07.jpg, 48.jpg)

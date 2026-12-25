@@ -215,7 +215,7 @@ window.ymtStreet=L=>{
       const cards=Math.round(46+110*R*R),lit=tone*(.80+.30*q());
       for(let i=0;i<cards;i++){const v=1-1.55*(i+.5)/cards,b=i*2.39996+q()*.5,s0=Math.sqrt(1-v*v),d=V(Math.cos(b)*s0,v,Math.sin(b)*s0),rag=.62+.55*q()+.16*Math.sin(b*3+seed+k),p=c.clone().add(V(d.x*R*rag,d.y*R*flat*rag,d.z*R*rag));g.clip(p,d.clone().add(V(0,.35,0)).normalize(),.26+.20*q(),lit*(.56+.34*(v*.5+.5)+.22*(yy-.55)+.16*q()),q,fresh*(.4+.9*q()));}}
     hk.contact(ground,x,.02,z,w*.8,w*.8,.35);};
-  leafy(-22.8,.34,14.2,8.4,8.2,4,{n:18,tone:1.05,fresh:.5,base:.34});leafy(-25.8,.34,8.8,6.8,5.6,9,{n:11,tone:1.2,fresh:.8});leafy(-18.1,0,4.4,6.6,4.9,31,{n:11,tone:1.62,fresh:1.6});leafy(-18.2,0,8.8,5.2,3.6,32,{n:8,tone:1.45,fresh:1.3});leafy(-18.0,0,13.0,6.0,4.4,33,{n:10,tone:1.7,fresh:1.8});
+  leafy(-22.8,.34,14.2,8.4,8.2,4,{n:18,tone:1.05,fresh:.5,base:.34});leafy(-25.8,.34,8.8,6.8,5.6,9,{n:11,tone:1.2,fresh:.8});leafy(-18.1,0,4.4,6.6,4.9,31,{n:11,tone:1.95,fresh:1.6});leafy(-18.2,0,8.8,5.2,3.6,32,{n:8,tone:1.7,fresh:1.3});leafy(-18.0,0,13.0,6.0,4.4,33,{n:10,tone:2.0,fresh:1.8});
   // Low beds with a clipped hedge at the foot of the building next door (26 October 2022, 3 July 2024).
   B(ground,m.step,-34.2,-32.6,0,.34,-9.5,1.0);B(ground,m.soil??=mat(0x3a3128,1,0),-34.05,-32.75,.33,.36,-9.35,.85);{const q=hk.rng(78);for(let i=0;i<44;i++)for(const x of[-33.05,-33.7])g.broadleaf(x-.15+.3*q(),.30,-9.0+i*.21,.85+.22*q(),{kind:"shrub",spread:.75,base:.05,seed:100+i%7});}
   B(ground,m.step,-26.6,-20.4,0,.34,6.6,17.2);B(ground,m.soil??=mat(0x3a3128,1,0),-26.45,-20.55,.33,.36,6.75,17.05);

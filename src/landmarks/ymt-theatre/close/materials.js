@@ -181,8 +181,8 @@ window.ymtMaterials=L=>{
     float street0=abs(n.x)>.5?${f(A.lz1)}-P.z:P.x-${f(A.x0)};vec2 s=vec2(street0,P.y);
     float mw=1.45,cx=floor(s.x/mw),r1=s.x-cx*mw,line=4.32,up=(P.y-line)/(${f(A.lt)}-line),ex=min(r1,mw-r1),ey=min(abs(P.y-line),${f(A.lt)}-P.y);
     float t=clamp(up,0.,1.),open=mix(.62,.30,smoothstep(.0,1.,t))+.05*sin(cx*2.1+1.);if(up<0.)open=.56;
-    float away=smoothstep(.014,.052,fw),lump=mix(hsHash(floor(s/.092)+3.),.5,smoothstep(.034,.085,fw))*.5+mix(hsValue(s*7.),.5,smoothstep(.08,.20,fw))*.5;
-    float hole=mix(yPix(s,open,fw),clamp(yMean(s,open)*(.50+1.0*lump)*1.2,0.,1.),away);
+    float away=smoothstep(.014,.052,fw),lump=mix(smoothstep(.25,.85,hsHash(floor(s/.092)+3.)),.5,smoothstep(.055,.13,fw))*.72+mix(hsValue(s*5.),.5,smoothstep(.10,.24,fw))*.28;
+    float hole=mix(yPix(s,open,fw),clamp(yMean(s,open)*(.12+1.76*lump)*1.25,0.,1.),away);
     hole*=step(.055,ex)*step(.05,ey)*step(abs(n.y),.5);
     bool wide=abs(n.x)>.5;float lit=wide?.62:(cx>4.5?1.15:.58);
     vec3 glassy=mix(vec3(.105,.122,.126),hsStreet(hkPos,reflect(hsRay(),n))*vec3(.42,.47,.48),.55)*lit;if(up<0.&&hsHash(vec2(cx,wide?5.:3.))>.66)glassy=mix(glassy,vec3(.13,.085,.045),.30);glassy*=1.+.70*away;

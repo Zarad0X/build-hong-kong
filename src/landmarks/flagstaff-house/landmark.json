@@ -1,0 +1,61 @@
+{
+  "id": "flagstaff-house",
+  "name": "茶具文物館",
+  "short": "茶具文物館",
+  "english": "Flagstaff House Museum of Tea Ware",
+  "district": "金鐘",
+  "year": 1846,
+  "builder": "buildFlagstaffHouse",
+  "order": 660,
+  "builtBy": "bclz19",
+  "coordinates": [114.1625089, 22.2783534],
+  "pinCoordinates": [114.16246, 22.27770],
+  "heading": 12.32,
+  "height": 16.8,
+  "breadth": 88,
+  "color": "#e3ded2",
+  "shape": "1846 年落成的香港現存最古老西式建築，兩層暖米白希臘復興式官邸三面環繞深邃柱廊，南面設十一開間多立克遊廊與深實木半圓花窗正門，北面保留原色花崗岩多立克柱、愛奧尼克渦卷柱廊及簷口旗桿，四周寬闊平頂遊廊屋面圍繞內縮雙脊淡玫瑰陶中式瓦頂與四座煙囪，南接紅瓦長廊附翼與羅桂祥茶藝館。",
+  "credit": "舊三軍司令官邸（1846 · 法定古蹟）· 紅棉路 10 號香港公園 · 1984 年活化為茶具文物館 · 羅桂祥茶藝館（1995）",
+  "sources": [
+    ["古物古蹟辦事處法定古蹟檔案（舊三軍司令官邸）", "https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_36/index.html"],
+    ["香港藝術館茶具文物館及羅桂祥茶藝館官方頁", "https://hk.art.museum/tc/web/ma/tea-ware.html"],
+    ["1844 年皇家工兵署建築平面及北立面圖則", "https://commons.wikimedia.org/wiki/File:Flagstaff_House_Original_Plan_1844.jpg"],
+    ["南面與西面全景實景（2026）", "https://commons.wikimedia.org/wiki/File:Hong_Kong_Museum_of_Tea_Ware_10-05-2026.jpg"],
+    ["南面正門柱廊與主入口實景（2015）", "https://commons.wikimedia.org/wiki/File:Flagstaff_House_2015_2_straighten.jpg"],
+    ["北面花崗岩多立克與愛奧尼克柱廊實景（2009）", "https://commons.wikimedia.org/wiki/File:Flagstaff_House_1.jpg"],
+    ["紅瓦附翼與羅桂祥茶藝館實景（2026）", "https://commons.wikimedia.org/wiki/File:Hong_Kong_Museum_of_Tea_Ware_10-05-2026(5).jpg"],
+    ["羅桂祥茶藝館正門與題字巨石實景（2026）", "https://commons.wikimedia.org/wiki/File:Hong_Kong_Museum_of_Tea_Ware_10-05-2026(3).jpg"],
+    ["恒基兆業大廈俯瞰香港公園與雙脊瓦頂（2025）", "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_The_Henderson_roof_top_lobby_viw_Hong_Kong_Park_May_2025_R12S_01.jpg"],
+    ["地政總署數碼正射影像及茶具文物館輪廓", "https://www.openstreetmap.org/way/42255475"]
+  ],
+  "views": [
+    ["orbit", "全館鳥瞰"],
+    ["south", "南面柱廊正門"],
+    ["entrance", "主入口與古蹟牌"],
+    ["north", "北面花崗岩與愛奧尼克柱廊"],
+    ["west", "西面百葉長廊"],
+    ["pavilion", "紅瓦附翼與羅桂祥茶藝館"],
+    ["roof", "雙脊紅瓦頂與煙囪"],
+    ["night", "夜間茶具文物館"]
+  ],
+  "props": ["tree", "garden", "street", "roadside"],
+  "scenery": ["flagstaff-house_ground"],
+  "shadows": true,
+  "closeUp": [48, 30, 78],
+  "azimuth": -0.52,
+  "focusZoom": 17.55,
+  "pinBearing": 346,
+  "mapShot": [-4, -8, 345, 56, 18.25, 17.5],
+  "viewerLight": {
+    "study": true,
+    "follow": "xz",
+    "bias": 0.018,
+    "reach": {
+      "*": 48,
+      "orbit": 68,
+      "roof": 58,
+      "pavilion": 46,
+      "entrance": 22
+    }
+  }
+}

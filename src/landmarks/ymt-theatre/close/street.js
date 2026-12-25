@@ -173,7 +173,7 @@ window.ymtStreet=L=>{
     for(const z of[15.2,2.5])[35.95,38.4,40.8].forEach((X,i)=>{const o=new T.Mesh(g1,mts[i]);o.position.set(X,Y+.006,z);ground.add(o);});}
   // Waterloo Road on two posts: at the corner of the new wing and before the steps (1 September 2026).
   const road6=(c,W,H)=>{c.clearRect(0,0,W,H);c.fillStyle="#111";c.fillRect(0,0,W,H);c.fillStyle="#e4e2da";c.beginPath();c.moveTo(8,H/2);c.lineTo(66,10);c.lineTo(W-66,10);c.lineTo(W-8,H/2);c.lineTo(W-66,H-10);c.lineTo(66,H-10);c.fill();c.fillStyle="#1a1a1a";c.textAlign="center";c.textBaseline="middle";c.font="500 72px Helvetica,Arial,sans-serif";c.fillText("Waterloo Road",W/2,H*.30);c.font='500 76px "PingFang TC","Noto Sans CJK TC",sans-serif';c.fillText("窩打老道",W/2,H*.70);c.font="500 42px Helvetica,Arial,sans-serif";c.fillText("6",W*.80,H*.71);};
-  for(const[x,z]of[[1.6,26.6],[20.3,26.95]]){pole(x,z,2.72,m.steel,.028);tube(ground,m.steel,x,2.74,z,.04,.05,.04,14);B(ground,m.black,x-.56,x+.56,2.13,2.59,z-.030,z+.030);for(const t of[0,pi])plate(x,2.36,z,t,1.12,.46,road6,{px:768,t:.032,solid:true});}
+  for(const[x,z]of[[1.6,26.6],[20.3,26.95]]){pole(x,z,2.14,m.steel,.034);tube(ground,m.steel,x,2.65,z,.034,.13,.034,14);tube(ground,m.steel,x,2.73,z,.045,.04,.045,14);B(ground,m.black,x-.56,x+.56,2.13,2.59,z-.013,z+.013);for(const t of[0,pi])plate(x,2.36,z,t,1.12,.46,road6,{px:768,t:.015,solid:true});}
   // Two bus stop posts at the end of the dark footway (1 September 2026). Only the route numbers can be read; the rest is ruled.
   {const wine="#7d2134",gold="#e2c21e",rules=(c,x,y,w,n,d,k)=>{c.fillStyle=k;for(let i=0;i<n;i++)c.fillRect(x,y+i*d,w*(.55+.45*((i*7)%5)/4),d*.32);},num=(c,t,x,y,s,k)=>{c.fillStyle=k;c.font=`700 ${s}px Helvetica,Arial,sans-serif`;c.textBaseline="middle";c.textAlign="left";c.fillText(t,x,y);};
     const tall=(c,W,H)=>{c.fillStyle=wine;c.fillRect(0,0,W,H);c.fillStyle=gold;c.fillRect(0,H*.13,W,H*.11);c.fillStyle="#b5603a";c.fillRect(0,H*.42,W,H*.22);num(c,"A20",W*.08,H*.33,H*.085,"#eee6da");rules(c,W*.10,H*.46,W*.7,4,H*.045,"#e8cfa8");rules(c,W*.14,H*.045,W*.6,2,H*.035,"#e8c9b0");c.fillStyle=gold;c.fillRect(0,H*.70,W,H*.30);rules(c,W*.12,H*.735,W*.7,1,H*.07,"#b5201d");num(c,"20",W*.06,H*.88,H*.075,"#2a2413");c.strokeStyle="#6a5a14";c.lineWidth=2;for(const u of[.36,.62,.86]){c.beginPath();c.moveTo(W*u,H*.80);c.lineTo(W*u,H*.97);c.stroke();}};
@@ -206,8 +206,16 @@ window.ymtStreet=L=>{
     const o=new T.BufferGeometry();o.setAttribute("position",new T.Float32BufferAttribute(p,3));o.setAttribute("normal",new T.Float32BufferAttribute(nn,3));o.setAttribute("color",new T.Float32BufferAttribute(c,3));const q=new T.Mesh(o,leaf);q.castShadow=q.receiveShadow=true;ground.add(q);hk.contact(ground,x,.02,z,1.7,1.7,.5);};
   cypress(D.C+4.35,D.ZN+2.45,3.55,11);cypress(D.C-4.45,D.ZN+2.45,3.35,23);
   // Beside the brick house: broad dark trees over a clipped hedge behind a low black railing.
-  // Dense, bright, small-leaved crowns (seen from above, 1 September 2026).
-  for(const[x,z,h,w,k,b]of[[-22.6,14.6,7.2,6.2,4,2.3],[-25.4,9.4,6.4,5.2,9,2.2],[-18.1,4.4,5.4,3.9,31,2.3],[-18.1,8.6,4.7,3.1,32,2.1],[-18.1,12.8,5.1,3.6,33,2.2]]){const t=window.HK_PROPS.topiary({form:"tree",height:h,spread:w,crownBase:b,fresh:.72,seed:k},"viewer");t.position.set(x,z>8&&x<-20?.34:0,z);ground.add(t);}
+  // Young broadleaved trees: several uneven clouds of leaves on spreading limbs, with gaps of sky between them; one big
+  // old crown stands at the corner (seen from above, 1 September 2026).
+  const leafy=(x,y,z,h,w,seed,{n=9,tone=1,fresh=.6,base=.42}={})=>{const q=hk.rng(seed),bark=m.barkGrey??=mat(0x6d665b,1,0),V=(...a)=>new T.Vector3(...a),lean=[(q()-.5)*.4,(q()-.5)*.4],fork=V(x+lean[0],y+h*base,z+lean[1]);
+    beam(ground,bark,[x,y,z],fork.toArray(),.08+w*.018);
+    for(let k=0;k<n;k++){const top=k===0,a=k*2.4+q()*.9,ro=top?.10:.42+.46*q(),yy=top?.90:.56+.30*q()-(ro>.7?.06:0),c=V(x+lean[0]+Math.cos(a)*ro*w*.5,y+h*yy,z+lean[1]+Math.sin(a)*ro*w*.5),R=w*(.155+.105*q()),flat=.52+.18*q(),mid=fork.clone().lerp(c,.5).add(V(0,-.06*h*(1-yy),0));
+      beam(ground,bark,fork.toArray(),mid.toArray(),.05+w*.006);beam(ground,bark,mid.toArray(),c.toArray(),.035);
+      const cards=Math.round(46+110*R*R),lit=tone*(.80+.30*q());
+      for(let i=0;i<cards;i++){const v=1-1.55*(i+.5)/cards,b=i*2.39996+q()*.5,s0=Math.sqrt(1-v*v),d=V(Math.cos(b)*s0,v,Math.sin(b)*s0),rag=.62+.55*q()+.16*Math.sin(b*3+seed+k),p=c.clone().add(V(d.x*R*rag,d.y*R*flat*rag,d.z*R*rag));g.clip(p,d.clone().add(V(0,.35,0)).normalize(),.26+.20*q(),lit*(.56+.34*(v*.5+.5)+.22*(yy-.55)+.16*q()),q,fresh*(.4+.9*q()));}}
+    hk.contact(ground,x,.02,z,w*.8,w*.8,.35);};
+  leafy(-22.8,.34,14.2,8.4,8.2,4,{n:18,tone:1.05,fresh:.5,base:.34});leafy(-25.8,.34,8.8,6.8,5.6,9,{n:11,tone:1.2,fresh:.8});leafy(-18.1,0,4.4,6.6,4.9,31,{n:11,tone:1.62,fresh:1.6});leafy(-18.2,0,8.8,5.2,3.6,32,{n:8,tone:1.45,fresh:1.3});leafy(-18.0,0,13.0,6.0,4.4,33,{n:10,tone:1.7,fresh:1.8});
   // Low beds with a clipped hedge at the foot of the building next door (26 October 2022, 3 July 2024).
   B(ground,m.step,-34.2,-32.6,0,.34,-9.5,1.0);B(ground,m.soil??=mat(0x3a3128,1,0),-34.05,-32.75,.33,.36,-9.35,.85);{const q=hk.rng(78);for(let i=0;i<44;i++)for(const x of[-33.05,-33.7])g.broadleaf(x-.15+.3*q(),.30,-9.0+i*.21,.85+.22*q(),{kind:"shrub",spread:.75,base:.05,seed:100+i%7});}
   B(ground,m.step,-26.6,-20.4,0,.34,6.6,17.2);B(ground,m.soil??=mat(0x3a3128,1,0),-26.45,-20.55,.33,.36,6.75,17.05);

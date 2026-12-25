@@ -153,7 +153,7 @@ window.buildYmtTheatre=detail=>{
     for(let i=0;i+1<c.length;i++){const[p,q]=[c[i],c[i+1]];for(const z of[ZS,ZS+.95])face(body,m.cream,[p[0],BT-.3,z],[q[0],BT-.3,z],[...q,z],[...p,z]);face(body,m.trim,[...p,ZS],[...q,ZS],[...q,ZS+.95],[...p,ZS+.95]);}
     const x=C+s*(GW+1.95);face(body,m.trim,[x,BT-.3,ZS],[x,BT-.3,ZS+.95],[x,6.9,ZS+.95],[x,6.9,ZS]);
     // The square block at the street corner stands higher than the wall beside it.
-    if(s>0){B(body,m.cream,XW-1.55,XW+.02,BT-.4,7.05,-19.55,ZB);B(body,m.trim,XW-1.60,XW+.06,7.05,7.13,-19.60,ZB);}
+    if(s>0){B(body,m.cream,XW-1.55,XW+.02,BT-.4,6.12,-19.55,-18.45);B(body,m.trim,XW-1.60,XW+.06,6.12,6.20,-19.60,-18.42);}
     const xi=C+s*(GW+.12);face(body,m.trim,[xi,BT-.3,ZS],[xi,BT-.3,ZS+.95],[xi,8.25,ZS+.95],[xi,8.25,ZS]);
   }
   beam(roof,m.glaze,[C,GP,GZ],[C,GP-.05,ZB],.12,.14);

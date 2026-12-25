@@ -32,6 +32,18 @@ test("a balcony short of its wall floats; one that touches it does not, nor does
   assert.equal(report(slab(30,.2,30,0,2,0),slab(3,.01,.2,0,2.75,8)).floating.length,0);
 });
 
+test("water and road that only the viewer shows are ground, and nothing else hidden is",()=>{
+  const ring=()=>[slab(30,.2,5,0,0,-12.5),slab(30,.2,5,0,0,12.5),slab(5,.2,20,-12.5,0,0),slab(5,.2,20,12.5,0,0)];
+  const under=(name,hidden,width=4000)=>{const g=new T.Group(),m=new T.Mesh(new T.PlaneGeometry(width,4000),new T.MeshBasicMaterial());m.rotation.x=-Math.PI/2;g.name=name;g.visible=!hidden;g.add(m);return g;};
+  assert.equal(report(...ring(),under("bridge_water",true)).holes.length,0);
+  assert.equal(report(...ring(),under("studio_only_road_extension",false)).holes.length,0);
+  assert.equal(report(...ring(),under("bridge_lights",true)).holes.length,1);
+  const faded=under("x",false);faded.children[0].name="studio_only_road_extension";faded.children[0].material.transparent=true;
+  assert.equal(report(...ring(),faded).holes.length,1);
+  assert(Math.abs(report(...ring(),under("bridge_water",true,10)).holes[0].area-200)<30);
+  assert.equal(report(house(),under("pier_water",true)).barefoot.share,0);
+});
+
 test("leaves may hang in the air",()=>{
   const spray=slab(3,1,3,10,5,10);spray.material.alphaTest=.5;
   assert.equal(report(slab(30,.2,30,0,-.1,0),house(),spray).floating.length,0);

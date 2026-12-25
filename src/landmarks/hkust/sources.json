@@ -1,0 +1,69 @@
+{
+  "status": "draft",
+  "sources": [
+    {
+      "label": "入口廣場與紅鳥日晷（2022 年 11 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:HKUST_%E5%BB%A3%E5%A0%B4_2022-11-05.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "海景門樓蘑菇與圖書館（2018 年 8 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:HKUST_Campus_view.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "香港賽馬會大堂（2017 年 4 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:HKUST_Jockey_Club_Atrium_2017.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "紅鳥日晷與入口弧翼（2008 年 9 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_University_of_Science_%26_Technology_(2889127648).jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "科大紅鳥日晷官方資料",
+      "url": "https://cmo.hkust.edu.hk/sundial-sculpture",
+      "kind": "page"
+    },
+    {
+      "label": "清水灣校園高空鳥瞰（2011 年 8 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:HKUST_campus_view_looking_from_above.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "OSM 學術大樓輪廓",
+      "url": "https://www.openstreetmap.org/relation/3174704",
+      "kind": "map"
+    }
+  ],
+  "tile_recipes": [],
+  "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:HKUST_Campus_fountain02.jpg",
+    "https://commons.wikimedia.org/wiki/File:HKUST1_panorama.jpg",
+    "https://commons.wikimedia.org/wiki/File:HKUST_University_Road_bus_stop_KMBus_91_stop_sign_Visitors_Sept-2013.JPG",
+    "https://commons.wikimedia.org/wiki/File:HKUST_%E9%A6%99%E6%B8%AF%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%B8_Library_Garden_%E5%9C%96%E6%9B%B8%E9%A4%A8_%E5%B9%B3%E5%8F%B0%E8%8A%B1%E5%9C%92_Panaramic_view_Sept-2013.JPG",
+    "https://commons.wikimedia.org/wiki/File:HKUST_Campus_fountain.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E9%A6%99%E6%B8%AF%E8%B5%9B%E9%A9%AC%E4%BC%9A%E5%A4%A7%E5%A0%82_THE_HONG_KONG_JOCKEY_CLUB_ATRIUM_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E9%A6%99%E6%B8%AF%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6_HKUST_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E4%BD%95%E5%BB%B7%E9%94%A1%E4%BC%89%E4%BF%AA%E8%AE%BF%E5%AE%A2%E8%B5%84%E8%AE%AF%E4%B8%AD%E5%BF%83_Mr_%5E_Mrs_Ho_Ting_Sik_Visitor_Information_Center_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:HKUST_Campus_view_taken_in_2011.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E7%A7%91%E5%A4%A7%E7%81%AB%E9%B8%A1_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gate_of_HKUST.jpg",
+    "https://commons.wikimedia.org/wiki/File:Academic_Building_Hall_Ceiling_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Campus_Goes_Down_to_Sea_Level_(2882458904).jpg",
+    "https://commons.wikimedia.org/wiki/File:University_Buildings_(2881622863).jpg",
+    "https://commons.wikimedia.org/wiki/File:HKUST_Campus.jpg",
+    "https://commons.wikimedia.org/wiki/File:HKUSTlibraryfront.JPG",
+    "https://commons.wikimedia.org/wiki/File:Sundial.JPG",
+    "https://commons.wikimedia.org/wiki/File:The_Lee_Shau_Kee_Library.jpg",
+    "https://commons.wikimedia.org/wiki/File:HKUST_Sundial.JPG",
+    "https://www.openstreetmap.org/node/2439950828",
+    "https://www.openstreetmap.org/way/235913807",
+    "https://www.openstreetmap.org/relation/21420077",
+    "https://en.wikipedia.org/wiki/Hong_Kong_University_of_Science_and_Technology",
+    "https://zh.wikipedia.org/wiki/%E9%A6%99%E6%B8%AF%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%B8",
+    "https://www.hiphing.com.hk/en/projects/details.php?id=80",
+    "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"
+  ]
+}

@@ -1,7 +1,8 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/hkust/east-portal.py -- src/landmarks/hkust/close/east-portal.js
 Sculpt the iconic HKUST East Atrium Sea-View Portal ('The Mushroom') curved balcony cantilever,
-underside structural ribs, twin sweeping curved eyebrow canopies, and arched lunette surround.
-Metres, origin at East portal centerline on G/F Mushroom level (y=20 m);
+underside deep radial structural corbel ribs, twin sweeping curved eyebrow canopies, and arched crown lunette
+(calibrated against HKUST_Campus_view.jpg 2018-08-14).
+Metres, origin at East portal centerline on G/F Mushroom level (y=Y_PIAZZA);
 Blender X=South(+X Three.js), Y=East(-Z Three.js), Z=Up(+Y Three.js).
 """
 import sys
@@ -10,7 +11,6 @@ import math
 from pathlib import Path
 import bpy
 import bmesh
-from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from export_mesh import write_mesh
@@ -41,60 +41,57 @@ def sweep_arc_profile(radius, y_center, z_base, ang_span, segs, profile_rz):
         for j in range(ring_n):
             jn = (j + 1) % ring_n
             bm.faces.new((r0[j], r0[jn], r1[jn], r1[j]))
-    # Cap both ends
     bm.faces.new(list(reversed(rings[0])))
     bm.faces.new(rings[-1])
 
 
-# 1. CANTILEVERED SEMICIRCULAR 'MUSHROOM' SEA-VIEW BALCONY DECK & PARAPET (File:HKUST Campus view.jpg)
-# Sweeps forward (+Y East) by ~6.8 m past the East portal wall, 22 m wide across N-S!
-R_MUSH = 11.4
-Y_MUSH_CTR = -4.6  # Center recessed inside portal wall so arc juts +6.8 m East (+Y)
+# 1. CANTILEVERED SEMICIRCULAR 'MUSHROOM' SEA-VIEW BALCONY DECK & PARAPET (03.jpg 2018-08-14)
+# Sweeps forward (+Y East) ~7.4 m past East portal wall, 22 m across N-S, directly beneath the curved blue-silver glass wall!
+R_MUSH = 11.6
+Y_MUSH_CTR = -4.2
 ANG_MUSH = math.radians(66.0)
 
-# Sculpted stepped/tapered cantilever fascia + solid curved balcony parapet wall
 balcony_profile = [
-    (-2.2, -1.65),   # inner soffit root
-    (-0.25, -1.15),  # tapered cantilevered belly
-    (0.0, -0.55),    # outer lower drip
-    (0.06, 0.05),    # floor slab nose
-    (0.06, 1.18),    # curved parapet outer face
-    (-0.28, 1.22),   # curved parapet coping top
-    (-0.34, 0.05),   # parapet inner base
-    (-2.2, 0.05),    # deck top back edge
+    (-2.4, -1.75),
+    (-0.28, -1.25),
+    (0.0, -0.58),
+    (0.08, 0.05),
+    (0.08, 1.24),
+    (-0.30, 1.28),
+    (-0.36, 0.05),
+    (-2.4, 0.05),
 ]
 sweep_arc_profile(R_MUSH, Y_MUSH_CTR, 0.0, ANG_MUSH, 28, balcony_profile)
 
-# Fill the flat semicircular walking floor slab inside the balcony arc (so standing on Mushroom is solid!)
+# Solid walking floor slab & deep soffit inside the semicircular Mushroom deck
 n_deck = 24
 top_ring = []
 bot_ring = []
 for i in range(n_deck + 1):
     a = -ANG_MUSH + 2.0 * ANG_MUSH * (i / n_deck)
-    r = R_MUSH - 0.30
+    r = R_MUSH - 0.32
     px = r * math.sin(a)
-    py = max(-0.2, Y_MUSH_CTR + r * math.cos(a))
+    py = max(-0.4, Y_MUSH_CTR + r * math.cos(a))
     top_ring.append(bm.verts.new((px, py, 0.04)))
-    bot_ring.append(bm.verts.new((px, py, -1.55)))
-back_top_l = bm.verts.new((-R_MUSH * math.sin(ANG_MUSH), -0.4, 0.04))
-back_top_r = bm.verts.new((R_MUSH * math.sin(ANG_MUSH), -0.4, 0.04))
-back_bot_l = bm.verts.new((-R_MUSH * math.sin(ANG_MUSH), -0.4, -1.55))
-back_bot_r = bm.verts.new((R_MUSH * math.sin(ANG_MUSH), -0.4, -1.55))
+    bot_ring.append(bm.verts.new((px, py, -1.65)))
+back_top_l = bm.verts.new((-R_MUSH * math.sin(ANG_MUSH), -0.5, 0.04))
+back_top_r = bm.verts.new((R_MUSH * math.sin(ANG_MUSH), -0.5, 0.04))
+back_bot_l = bm.verts.new((-R_MUSH * math.sin(ANG_MUSH), -0.5, -1.65))
+back_bot_r = bm.verts.new((R_MUSH * math.sin(ANG_MUSH), -0.5, -1.65))
 bm.faces.new([back_top_l] + top_ring + [back_top_r])
 bm.faces.new(list(reversed([back_bot_l] + bot_ring + [back_bot_r])))
 
-# Radial sculpted concrete structural corbel ribs underneath the Mushroom balcony cantilever
+# 5 deep sculpted radial structural corbel ribs supporting the Mushroom soffit (03.jpg)
 for rib_i in range(-2, 3):
     a = rib_i * math.radians(22.0)
     sx, cy = math.sin(a), math.cos(a)
-    # Tapered bracket from wall (r=4.6, depth 3.4 m) out to balcony rim (r=11.0, depth 1.2 m)
-    tx, ty = cy * 0.24, -sx * 0.24
-    r_in, r_out = 4.6, R_MUSH - 0.35
+    tx, ty = cy * 0.26, -sx * 0.26
+    r_in, r_out = 4.2, R_MUSH - 0.35
     pts_rib = [
-        (r_in * sx, Y_MUSH_CTR + r_in * cy, -1.50),
-        (r_out * sx, Y_MUSH_CTR + r_out * cy, -1.25),
-        (r_out * sx, Y_MUSH_CTR + r_out * cy, -2.05),
-        (r_in * sx, Y_MUSH_CTR + r_in * cy, -3.55),
+        (r_in * sx, Y_MUSH_CTR + r_in * cy, -1.55),
+        (r_out * sx, Y_MUSH_CTR + r_out * cy, -1.30),
+        (r_out * sx, Y_MUSH_CTR + r_out * cy, -2.20),
+        (r_in * sx, Y_MUSH_CTR + r_in * cy, -4.10),
     ]
     vl = [bm.verts.new((p[0] - tx, p[1] - ty, p[2])) for p in pts_rib]
     vr = [bm.verts.new((p[0] + tx, p[1] + ty, p[2])) for p in pts_rib]
@@ -104,42 +101,42 @@ for rib_i in range(-2, 3):
         kn = (k + 1) % 4
         bm.faces.new((vl[k], vr[k], vr[kn], vl[kn]))
 
-# 2. TWIN CURVED EYEBROW CANOPIES CROWNING THE EAST PORTAL TOWER (z = 23.0 m & 26.8 m above Mushroom!)
-# Visible at top of File:HKUST Campus view.jpg: two sculptural bowed white curved brow ledges!
-eyebrow_profile = [
-    (-2.4, -0.45),
-    (0.0, -0.35),
-    (0.12, 0.0),
-    (0.08, 0.92),
-    (-0.32, 0.96),
-    (-0.36, 0.08),
-    (-2.4, 0.08),
-]
-sweep_arc_profile(16.5, -13.2, 23.4, math.radians(34.0), 22, eyebrow_profile)
-sweep_arc_profile(16.5, -13.0, 27.6, math.radians(34.0), 22, eyebrow_profile)
-
-# 3. GIANT ARCHED WINDOW CROWN MOLDING (frames the curved blue-glass arch at z = 19.5 m)
+# 2. UPPER CURVED ARCHED WINDOW CROWN & TWIN SWEEPING EYEBROW BALCONY CANOPIES (03.jpg)
+# Directly crowning the tall curved blue-silver glass bay (z = 1.2..19.2 above Mushroom deck!)
 arch_molding = [
-    (-1.2, -0.35),
-    (0.2, -0.35),
-    (0.28, 0.35),
-    (-1.2, 0.35),
+    (-1.6, -0.45),
+    (0.25, -0.45),
+    (0.32, 0.45),
+    (-1.6, 0.45),
 ]
-sweep_arc_profile(15.2, -13.6, 19.8, math.radians(36.0), 22, arch_molding)
+sweep_arc_profile(16.2, -13.4, 19.6, math.radians(36.0), 24, arch_molding)
 
-# 4. TOP SEMICIRCULAR LUNETTE ARCH FRAME AT PORTAL CROWN (z = 32.0 m above Mushroom!)
-# Arched brow curving in the vertical X-Z plane at y = 0.05 m!
-R_LUN = 3.2
+# Lower sweeping white eyebrow canopy (below the red-railed recessed sky balcony, z = 23.4)
+eyebrow_profile = [
+    (-2.8, -0.48),
+    (0.0, -0.38),
+    (0.18, 0.0),
+    (0.14, 0.96),
+    (-0.32, 1.00),
+    (-0.36, 0.10),
+    (-2.8, 0.10),
+]
+sweep_arc_profile(17.0, -13.2, 23.2, math.radians(34.0), 24, eyebrow_profile)
+# Upper sweeping white eyebrow canopy (crowning the upper curved band window, z = 28.0)
+sweep_arc_profile(17.0, -13.0, 28.0, math.radians(34.0), 24, eyebrow_profile)
+
+# 3. TOP SEMICIRCULAR LUNETTE ARCH FRAME AT PORTAL CROWN (z = 32.2 above Mushroom!)
+R_LUN = 3.4
 segs_l = 18
 lun_rings = []
-lun_prof = [(-0.4, -0.25), (0.35, -0.25), (0.35, 0.35), (-0.4, 0.35)]
+lun_prof = [(-0.45, -0.26), (0.38, -0.26), (0.38, 0.36), (-0.45, 0.36)]
 for i in range(segs_l + 1):
     a = -0.5 * math.pi + math.pi * (i / segs_l)
     sx, cz = math.sin(a), math.cos(a)
     ring = []
     for dy, dr in lun_prof:
         r = R_LUN + dr
-        ring.append(bm.verts.new((r * sx, 0.0 + dy, 31.8 + r * cz)))
+        ring.append(bm.verts.new((r * sx, 0.0 + dy, 32.0 + r * cz)))
     lun_rings.append(ring)
 for i in range(segs_l):
     r0, r1 = lun_rings[i], lun_rings[i + 1]
@@ -168,4 +165,5 @@ write_mesh(
     "hkustEastPortal",
     out_path,
     "HKUST East Sea-View Portal ('The Mushroom') cantilevered semicircular balcony and curved crown eyebrows, Blender 5.2.6 LTS, 0.1 mm units.",
+    stable=True,
 )

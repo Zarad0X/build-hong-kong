@@ -2,7 +2,7 @@
 // Nothing to install: it uses the Chrome or Chromium already on the machine and Node 22+.
 import {spawn} from "node:child_process";
 import {createServer} from "node:http";
-import {access, mkdtemp, readFile, rm, writeFile} from "node:fs/promises";
+import {access, mkdir, mkdtemp, readFile, rm, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import path from "node:path";
 
@@ -53,6 +53,28 @@ export async function findChrome(){
   throw new Error("No Chrome, Chromium or Edge found. Install one, or set CHROME to the path of its executable.");
 }
 
+// The base map's tiles never change under one address, so they are kept between runs. Two browsers cannot share
+// one cache folder: each takes a free one, and does without when all are taken.
+async function tileCache(){
+  if(process.env.CI) return null;
+  for(let slot=0;slot<4;slot++){
+    const dir=path.join(tmpdir(),`bhk-tiles-${slot}`),lock=path.join(dir,"in-use");
+    await mkdir(dir,{recursive:true});
+    for(let attempt=0;attempt<2;attempt++){
+      try{await writeFile(lock,String(process.pid),{flag:"wx"});return {dir,release:()=>rm(lock,{force:true})};}
+      catch{
+        // Left behind by a run that was killed: take it over.
+        const owner=Number(await readFile(lock,"utf8").catch(()=>""));
+        let alive=true;
+        try{if(owner) process.kill(owner,0);}catch(error){alive=error.code!=="ESRCH";}
+        if(alive) break;
+        await rm(lock,{force:true});
+      }
+    }
+  }
+  return null;
+}
+
 // Opens one page. `errors` collects uncaught exceptions and console errors from it.
 export async function openPage({width=1280,height=800,scale=1}={}){
   if(typeof WebSocket==="undefined") throw new Error("This tool needs Node 22 or newer (for the built-in WebSocket).");
@@ -61,6 +83,8 @@ export async function openPage({width=1280,height=800,scale=1}={}){
   const flags=["--headless=new","--remote-debugging-port=0",`--user-data-dir=${profile}`,`--window-size=${width},${height}`,
     "--no-first-run","--no-default-browser-check","--disable-extensions","--hide-scrollbars","--mute-audio",
     "--ignore-gpu-blocklist","--enable-unsafe-swiftshader","--disable-background-timer-throttling","--disable-renderer-backgrounding"];
+  const cache=await tileCache();
+  if(cache) flags.push(`--disk-cache-dir=${cache.dir}`,"--disk-cache-size=83886080");
   if(process.env.CI||process.env.CHROME_NO_SANDBOX) flags.push("--no-sandbox");
   const chrome=spawn(executable,[...flags,"about:blank"],{stdio:"ignore"});
   let port;
@@ -68,7 +92,7 @@ export async function openPage({width=1280,height=800,scale=1}={}){
     await sleep(125);
     try{port=Number((await readFile(path.join(profile,"DevToolsActivePort"),"utf8")).split("\n")[0]);}catch{}
   }
-  if(!port){chrome.kill();throw new Error("Chrome did not start.");}
+  if(!port){chrome.kill();await cache?.release();throw new Error("Chrome did not start.");}
   const targets=await (await fetch(`http://127.0.0.1:${port}/json`)).json();
   const socket=new WebSocket(targets.find(target=>target.type==="page").webSocketDebuggerUrl);
   await new Promise((ready,fail)=>{socket.onopen=ready;socket.onerror=()=>fail(new Error("Could not reach Chrome."));});
@@ -123,6 +147,19 @@ export async function openPage({width=1280,height=800,scale=1}={}){
       }
       return false;
     },
+    // Waits until the picture has stood still for `quiet` ms, at most `limit`. Use it in place of a fixed sleep:
+    // it is shorter when the page is ready and longer when it is not.
+    async settled(quiet=1000,limit=8000){
+      const started=Date.now();
+      let last="",since=started;
+      while(Date.now()-started<limit){
+        const {data}=await send("Page.captureScreenshot",{format:"png"});
+        if(data!==last){last=data;since=Date.now();}
+        else if(Date.now()-since>=quiet) return true;
+        await sleep(150);
+      }
+      return false;
+    },
     async screenshot(file){
       const shot=await send("Page.captureScreenshot",{format:"png"});
       await writeFile(file,Buffer.from(shot.data,"base64"));
@@ -130,8 +167,10 @@ export async function openPage({width=1280,height=800,scale=1}={}){
     sleep,
     async close(){
       try{socket.close();}catch{}
+      const gone=new Promise(done=>chrome.once("exit",done));
       chrome.kill();
-      await sleep(150);
+      await Promise.race([gone,sleep(2000)]);
+      await cache?.release();
       await rm(profile,{recursive:true,force:true}).catch(()=>{});
     }
   };

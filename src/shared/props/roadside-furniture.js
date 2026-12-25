@@ -2,6 +2,7 @@
 //   rail, signal, lamp, floodlight, hydrant, bin   things that stand up
 //   line, cover, grate, tactile                    things that lie in the road or the pavement
 //   asphalt, bricks                                worn surfaces, worked out in the shader from metres
+//   fade                                           ground beside a line that dissolves into the map
 // Place everything first, then call finish(): each kind of part becomes one instanced mesh, however many
 // there are. The seed decides lean, tone and dirt, so that two streets do not match; positions are yours
 // and need a photograph or a map record. First made for Langham Place from photographs of 2022 and 2025.
@@ -179,9 +180,10 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
   const HOLD = "float lum0=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);vec2 w=hkPos.xz;float fw=max(length(fwidth(w))*.7,1e-4),near=1.-smoothstep(.004,.03,fw);";
   const LINE = NOISE + "float hrLine(float d,float w,float fw){return (1.-smoothstep(w*.5,w*.5+fw,d))*min(1.,w/fw+.06);}";
   // Grey asphalt: tyre tracks, reinstated trenches, cracks, oil. along: "x" or "z", the way the traffic runs.
-  function asphalt({ along = "z", tone = 1, lane = 3.3 } = {}) {
-    const m = metal(0xffffff, .95, 0);
-    hk.shader(m, `hk-asphalt-${along}-${tone}-${lane}-${phase}`, HOLD + `
+  // path: read the wear along the strip that fade() laid, which carries its own metres, round any bend.
+  function asphalt({ along = "z", tone = 1, lane = 3.3, path = false } = {}) {
+    const m = metal(0xffffff, .95, 0); if (path) { along = "x"; m.defines = { ...m.defines, USE_UV: "" }; }
+    hk.shader(m, `hk-asphalt-${along}-${tone}-${lane}-${phase}${path ? "-path" : ""}`, (path ? HOLD.replace("vec2 w=hkPos.xz", "vec2 w=vUv") : HOLD) + `
       vec2 s=w+${phase},a=${along === "x" ? "s" : "s.yx"};
       vec3 c=mix(vec3(.080,.079,.077),vec3(.124,.122,.117),hrV(s*.16)*.65+hrV(s*1.1)*.35)*${tone.toFixed(3)};
       c*=1.+near*(.34*(hrH(floor(s*140.))-.5)+.30*(hrV(s*70.)-.5));
@@ -212,6 +214,40 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
     return m;
   }
 
+  // ---- Ground that ends in nothing: a strip beside `line` that is solid next to it and fades out into the map.
+  // points: [x, z] or [x, z, y]. side 1 lays it to the right of the way the line runs, -1 to the left. closed
+  // runs it all the way round an outline; otherwise the two ends fade as well, over `ends` metres.
+  const fading = [];
+  function fade(points, { surface = "asphalt", width = 7, out = 4, ends = 6, side = 1, y = 0, closed = false, ...look } = {}) {
+    const P = points.map(([x, z, h = y]) => [x, z, h]); if (closed) P.push(P[0]);
+    // Mitred normals, so that the strip keeps its width round a corner and does not tear.
+    const way = P.slice(1).map((b, i) => { const a = P[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l, l]; });
+    const N = P.map((_, i) => {
+      const a = way[i - 1] ?? (closed ? way.at(-1) : way[0]), b = way[i] ?? (closed ? way[0] : way.at(-1)), mx = a[0] + b[0], mz = a[1] + b[1], l = Math.hypot(mx, mz) || 1;
+      const k = side / Math.max(.4, (mx * b[0] + mz * b[1]) / l); return [-mz / l * k, mx / l * k];
+    });
+    const total = way.reduce((t, w) => t + w[2], 0), across = [0, Math.max(0, width - out), width - out * .72, width - out * .45, width - out * .2, width], soft = [1, 1, .82, .4, .1, 0];
+    // Rows every few metres, denser where an end fades.
+    const pos = [], col = [], uv = [], ix = []; let run = 0, rows = 0;
+    way.forEach((w, i) => {
+      const marks = new Set([0, w[2]]); for (let d = 4; d < w[2]; d += 4) marks.add(d);
+      if (!closed) for (const e of [ends / 3, ends * 2 / 3, ends]) for (const d of [e - run, total - e - run]) if (d > 0 && d < w[2]) marks.add(d);
+      for (const d of [...marks].sort((a, b) => a - b)) {
+        if (d === 0 && i) continue;
+        const t = d / w[2], A = P[i], B = P[i + 1], e = closed || !ends ? 1 : Math.min(1, Math.min(run + d, total - run - d) / ends), k = e * e * (3 - 2 * e);
+        const n = [0, 1].map(j => N[i][j] + (N[i + 1][j] - N[i][j]) * t);
+        across.forEach((o, j) => { pos.push(A[0] + (B[0] - A[0]) * t + n[0] * o, A[2] + (B[2] - A[2]) * t, A[1] + (B[1] - A[1]) * t + n[1] * o); col.push(1, 1, 1, soft[j] * k); uv.push(run + d, o); });
+        if (rows++) for (let j = 0, m = across.length, s = (rows - 2) * m; j < m - 1; j++) { const q = [s + j, s + j + 1, s + m + j + 1, s + m + j]; ix.push(...(side < 0 ? [q[0], q[2], q[1], q[0], q[3], q[2]] : [q[0], q[1], q[2], q[0], q[2], q[3]])); }
+      }
+      run += w[2];
+    });
+    const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new T.Float32BufferAttribute(col, 4));
+    g.setAttribute("normal", new T.Float32BufferAttribute(pos.map((_, k) => k % 3 === 1 ? 1 : 0), 3)); g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2)); g.setIndex(ix);
+    const m = surface === "bricks" ? bricks(look) : surface === "asphalt" ? asphalt({ path: true, ...look }) : surface;
+    m.vertexColors = m.transparent = true; m.depthWrite = false; Object.assign(m, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+    const mesh = new T.Mesh(g, m); mesh.receiveShadow = true; mesh.renderOrder = -2; fading.push(mesh); return mesh;
+  }
+
   // Turns everything placed since the last call into meshes under `group`.
   function finish(name = "roadside") {
     const made = [], tint = new T.Color();
@@ -225,9 +261,10 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
       g.setAttribute("position", new T.Float32BufferAttribute(p, 3)); g.setAttribute("normal", new T.Float32BufferAttribute(p.map((_, k) => k % 3 === 1 ? 1 : 0), 3)); g.setIndex(i);
       const m = new T.Mesh(g, paint(color)); m.receiveShadow = true; m.name = name + "_paint"; made.push(m);
     }
+    for (const m of fading.splice(0)) { m.name = name + "_fade"; made.push(m); }
     parts.clear(); strips.clear();
     if (made.length) group.add(...made);
     return made;
   }
-  return { rail, signal, lamp, floodlight, hydrant, bin, line, cover, grate, tactile, asphalt, bricks, finish };
+  return { rail, signal, lamp, floodlight, hydrant, bin, line, cover, grate, tactile, asphalt, bricks, fade, finish };
 };

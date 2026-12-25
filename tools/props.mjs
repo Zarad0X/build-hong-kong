@@ -186,6 +186,17 @@ const pages={
     k.finish();const man=new T.Mesh(new T.CapsuleGeometry(.2,1.3,4,12).translate(0,.99,0),new T.MeshStandardMaterial({color:0x6d7f8c}));man.position.set(4.2,0,5);scene.add(man);shadows(man);
     fitShadow(key,new T.Box3(new T.Vector3(-18,0,-17),new T.Vector3(18,9,9)));
     const camera=new T.PerspectiveCamera(${fov},1.9,.1,400);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
+  // Ground that dissolves into the map: a road round a corner, and a brick apron all round a building.
+  fade:`(()=>{${renderer}
+    const {canvas,renderer,scene,key}=stage(1900,1000);scene.background=new T.Color("#c3d2d8");
+    const hk=window.makeHKFinishes(scene,undefined),g=new T.Group(),k=P.roadside({hk,group:g,seed:"fade"});scene.add(g);
+    const land=new T.Mesh(new T.PlaneGeometry(200,200).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:"#d9ddd6",roughness:1}));land.receiveShadow=true;scene.add(land);
+    const kerb=[[-24,8],[2,8],[6,7.4],[9.2,5.2],[11,2],[11.4,-2],[11.4,-24]];
+    k.fade(kerb,{y:.02,side:1,width:9,out:4,ends:9});k.line([[-14,12.4],[1,12.4]],{y:.02,dash:2,gap:4});
+    k.fade([[-12,-10],[4,-10],[4,2],[-12,2]],{surface:"bricks",y:.03,side:-1,width:4.4,out:2.6,closed:true});k.finish();
+    const b=new T.Mesh(new T.BoxGeometry(16,7,12),new T.MeshStandardMaterial({color:0xb7a48e,roughness:.9}));b.position.set(-4,3.5,-4);scene.add(b);shadows(b);
+    fitShadow(key,new T.Box3(new T.Vector3(-20,0,-20),new T.Vector3(20,9,20)));
+    const camera=new T.PerspectiveCamera(46,1.9,.1,400);camera.position.set(26,17,34);camera.lookAt(0,0,2);renderer.render(scene,camera);return canvas.toDataURL();})()`,
   topiaryClose:`(()=>{${renderer}
     return grid((seed,detail)=>P.topiary({form:"tree",seed,bed:["none","square","round"][seed%3]},detail),undefined,{elevation:.1,margin:.8,caption:(p,s)=>{const d=p.userData.prop;
       return "seed "+s+" · "+d.height.toFixed(1)+" m tall, "+d.spread.toFixed(1)+" m wide · "+d.stems+" stem · "+P.triangles(p).toLocaleString()+" tris";}});
@@ -356,7 +367,7 @@ async function gallery(){
       ["garden-all",pages.garden("0,5.5,25","0,4.6,-4",52)],["garden-low",pages.garden("1,1.6,6.4","1,.7,0",70)],
       ["grove-all",pages.grove("0,4,33","0,5,-4",52)],["grove-map",pages.grove("0,4,33","0,5,-4",52,"map")],["grove-tree",pages.grove("29,1.65,5","29,6.2,-9",66)],["grove-low",pages.grove("1,1.6,10.8","1.6,.6,4",66)],["grove-near",pages.grove("-29,1.65,-5.2","-33.5,7.6,-9",46)],["grove-crown",pages.grove("-14.5,6.5,6","-19,10.4,-1",42)],["grove-above",pages.grove("4,46,34","0,0,-2",42)],["grove-above-map",pages.grove("4,46,34","0,0,-2",42,"map")],["grove-palms",pages.grove("-15,1.65,8","-14,7,-1",66)],
       ["street-all",pages.materials("2,2.2,5.5","2,1.4,-5",68)],["street-near",pages.materials("-3.4,1.6,.8","-2.6,1.2,-5",64)],["street-setts",pages.materials("9.4,1.7,3","11,0,-3",60)],
-      ["roadside-all",pages.roadside("2,3.2,13","0,1.2,-3",64)],["roadside-near",pages.roadside("3.2,1.65,7.2","7.4,1.3,1",62)],["roadside-seed",pages.roadside("2,3.2,13","0,1.2,-3",64,"other")],
+      ["ground-fade",pages.fade],["roadside-all",pages.roadside("2,3.2,13","0,1.2,-3",64)],["roadside-near",pages.roadside("3.2,1.65,7.2","7.4,1.3,1",62)],["roadside-seed",pages.roadside("2,3.2,13","0,1.2,-3",64,"other")],
       ["scene-street-day",pages.street(false)],["scene-street-night",pages.street(true)]];
     const only=process.argv.slice(4);
     for(const [name,code] of jobs.filter(([name])=>!only.length||only.some(part=>name.includes(part)))){

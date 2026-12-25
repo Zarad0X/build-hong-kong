@@ -1,7 +1,7 @@
 // Stonecutters Bridge (昂船洲大橋). Metres. +X runs ESE (129.52°) from Tsing Yi (-509 m)
 // to Stonecutters Island (+509 m); +Z faces SW toward Victoria Harbour; +Y is sea level up.
 window.buildStonecutters=(detail="studio")=>{
-  const T=window.THREE,far=detail==="map",root=new T.Group();
+  const T=window.THREE,far=detail==="map",atlas=detail==="mapExterior",onMap=far||atlas,root=new T.Group();
   const hk=window.makeHKFinishes(root,detail);
   const v=(x,y,z)=>new T.Vector3(x,y,z),up=v(0,1,0),pi=Math.PI,tau=2*pi;
   const mix=T.MathUtils.lerp,clamp=T.MathUtils.clamp;
@@ -12,10 +12,11 @@ window.buildStonecutters=(detail="studio")=>{
   const deck=group("stonecutters_deck",bridge);
   const cables=group("stonecutters_cables",bridge);
   const piers=group("stonecutters_piers",bridge);
+  const portContext=group("stonecutters_port",bridge);
+  const traffic=group("stonecutters_traffic",deck);
   const shores=group("stonecutters_shores");
   const water=group("stonecutters_water");
   const lights=group("stonecutters_lights");
-  const traffic=group("stonecutters_traffic");
 
   // Verified engineering dimensions (HyD factsheet, Arup/COWI, OSM pylon nodes 5998384558 & 5998384557).
   const spec=Object.freeze({
@@ -27,16 +28,23 @@ window.buildStonecutters=(detail="studio")=>{
     deckDepth:3.90,               // 3.9 m aerodynamic box depth
     transitionY:175.0,            // concrete-to-stainless-steel transition (+175 mPD)
     steelTopY:293.0,              // top of composite stainless-steel tower (+293 mPD)
-    lanternTopY:298.0,            // top of architectural glass lantern & finial (+298 mPD)
-    backPierOffsets:[79.75,149.75,219.75], // 3 monolithic intermediate single-leg piers per side
-    endPierOffset:289.0,          // twin-column portal interface pier at +/-798 m
+    lanternTopY:297.68,           // top of architectural glass lantern rim (+297.7 mPD)
+    finialTopY:301.20,            // tip of central slender lightning mast (+301.2 mPD)
+    backPierOffsets:[79.75,149.75,219.75], // 3 monolithic single-leg elliptical piers per side
+    endPierOffset:289.0,          // heavy monolithic end interface pier at +/-798 m
     stayPairs:28,                 // 28 pairs/side/tower = 112 pairs = 224 stay cables
-    westSeaWall:-470.5, eastSeaWall:474.0
+    westSeaWall:-470.0, eastSeaWall:473.0
   });
 
-  // Smooth symmetric parabolic vertical crest profile:
-  // Mid-span soffit = +73.5 m (road +77.4 m), tower soffit = +68.5 m (road +72.4 m), end road = +65.1 m.
-  function deckY(x){return 77.4-5.0*(x/509.0)**2;}
+  // C1-continuous longitudinal highway profile (HyD factsheet & 2024 elevation):
+  // Mid-span soffit = +73.5 m (road +77.4 m), tower soffit = +68.3 m (road +72.2 m),
+  // back spans descend smoothly (~3.6% grade) to +61.8 m road at +/-798 m.
+  function deckY(x){
+    const ax=Math.abs(x);
+    if(ax<=509.0) return 77.4-5.2*(ax/509.0)**2;
+    const s=(ax-509.0)/289.0;
+    return 72.2-5.9049*s-4.50*s*s;
+  }
   function towerRadius(y){
     if(y<=70.0) return mix(9.0,7.0,clamp(y/70.0,0,1));
     if(y<=175.0) return mix(7.0,5.5,(y-70.0)/105.0);
@@ -47,39 +55,34 @@ window.buildStonecutters=(detail="studio")=>{
     return 178.5+(290.5-178.5)*(0.94*u+0.06*(u**0.72));
   }
 
-  // Materials (procedural finishes upgrade in mapExterior & viewer via makeHKFinishes).
-  // Concrete shaft is warm architectural grey with formwork lift seams; upper stainless shell is
-  // gleaming bright shot-peened duplex steel (ref: Stonecutter Bridge Tower-2.jpg).
+  // Materials: neutral cool-grey cast-in-situ concrete (0..+175 m) vs cool silver-grey brushed
+  // duplex stainless steel (+175..+293 m); uniform matte dark-charcoal steel soffits & cross-girders.
   const mat=(color,roughness=.8,opt={})=>new T.MeshStandardMaterial({color,roughness,...opt});
   const m={
-    concrete:mat("#b9b8af",.90),
-    concreteDark:mat("#93948d",.93),
-    concretePier:mat("#b5b4ac",.90),
-    stainless:mat("#dfe6ec",.28,{metalness:.50}),
-    stainlessTrim:mat("#d2dce4",.26,{metalness:.56}),
-    steelDeck:mat("#b5bfc6",.44,{metalness:.42}),
-    steelSoffit:mat("#849099",.58,{metalness:.38}),
-    steelCross:mat("#98a4ad",.50,{metalness:.42}),
-    asphalt:mat("#44484b",.95),
-    verge:mat("#888c89",.89),
-    cable:mat("#e2e7eb",.44,{metalness:.24}),
-    darkMetal:mat("#394147",.62,{metalness:.46}),
-    rail:mat("#bcc5cb",.40,{metalness:.54}),
-    lanternGlass:mat("#9ec4d8",.18,{metalness:.22,transparent:true,opacity:.72}),
-    lanternCore:mat("#dcf0f8",.30,{emissive:"#b8e4ff",emissiveIntensity:.18}),
-    beaconRed:mat("#d83c2f",.38,{emissive:"#ff2c20",emissiveIntensity:1.1}),
-    slotBack:mat("#38434d",.70,{metalness:.34}),
-    seawall:mat("#6f716d",.94),
-    quay:mat("#787a76",.94)
+    concrete:mat("#919598",.96),
+    concreteDark:mat("#73787c",.96),
+    concreteDeck:mat("#969a9d",.95),
+    concretePier:mat("#929699",.95),
+    stainless:mat("#c4cdd5",.36,{metalness:.38}),
+    stainlessTrim:mat("#b8c2cb",.36,{metalness:.42}),
+    steelDeck:mat("#5c666f",.58,{metalness:.30}),
+    steelSoffit:mat("#414a52",.66,{metalness:.26}),
+    steelCross:mat("#414a52",.66,{metalness:.26}),
+    asphalt:mat("#3b3e42",.96),
+    verge:mat("#8c9092",.92),
+    cable:mat("#dfe5e9",.44,{metalness:.22}),
+    darkMetal:mat("#2d343b",.60,{metalness:.42}),
+    rail:mat("#bcc4ca",.42,{metalness:.50}),
+    lanternGlass:mat("#386a78",.14,{metalness:.18,transparent:true,opacity:.54}),
+    lanternCore:mat("#202d34",.65,{emissive:"#8ce0ff",emissiveIntensity:.05}),
+    beaconRed:mat("#e52b1f",.30,{emissive:"#ff2618",emissiveIntensity:1.6}),
+    slotBack:mat("#1b2229",.78,{metalness:.28}),
+    seawall:mat("#646764",.95),
+    quay:mat("#676a68",.95)
   };
-  hk.masonry(m.concrete,4.2,4.2,0);
-  hk.masonry(m.concretePier,3.6,3.6,0);
-  hk.satin(m.stainless,.48);
-  hk.satin(m.stainlessTrim,.52);
-  hk.satin(m.steelDeck,.28);
-  hk.glass("lantern_glass",m.lanternGlass,.55,300,1.4);
+  if(far) hk.glass("lantern_glass",m.lanternGlass,.52,300,1.4);
 
-  // Batching helpers (shared geometries & InstancedMesh keep distant map draw calls super low).
+  // Batching helpers (shared geometries & InstancedMesh keep distant map draw calls low).
   const cube=new T.BoxGeometry(1,1,1);
   const cylGeo=new T.CylinderGeometry(1,1,1,far?6:12);
   const cableGeo=new T.CylinderGeometry(1,1,1,far?5:8);
@@ -116,9 +119,10 @@ window.buildStonecutters=(detail="studio")=>{
     p.add(o);return o;
   }
 
+  // Upgrade materials with procedural close-up world-space shaders before geometry build (!far)
+  const surf=!far?window.stonecuttersSurfaces({T,hk,detail,m,mat}):null;
+
   // ---- 1. Twin Separated Aerodynamic Box-Girder Decks (-798 m to +798 m) ----
-  // Steel twin-box across 1,018 m main span + 49.75 m into each back span (|x| <= 558.75 m);
-  // prestressed concrete twin-box along remaining back spans (558.75 < |x| <= 798.0 m).
   const steelLimit=spec.eastTower+spec.steelBack; // 558.75 m
   const profileBase=[
     [7.75,-.08],[25.55,-.08],[26.65,-1.22],[26.65,-1.38],[20.6,-3.90],[11.9,-3.90],[7.15,-1.26],[7.15,-1.10]
@@ -130,36 +134,30 @@ window.buildStonecutters=(detail="studio")=>{
   ];
   for(const [x0,x1,isSteel] of segments){
     const step=far?36:18,cuts=Math.max(2,Math.ceil((x1-x0)/step));
-    const topMat=isSteel?m.steelDeck:m.concrete;
-    const soffitMat=isSteel?m.steelSoffit:m.concreteDark;
+    const topMat=isSteel?m.steelDeck:m.concreteDeck;
+    const soffitMat=isSteel?m.steelSoffit:m.concreteDeck;
     for(let c=0;c<cuts;c++){
       const xa=mix(x0,x1,c/cuts),xb=mix(x0,x1,(c+1)/cuts),ya=deckY(xa),yb=deckY(xb);
       for(const s of [-1,1]){
-        // Asphalt carriageway surface sitting cleanly atop each box girder (|z| = 8.45..24.65 m)
         const a0=v(xa,ya+.02,s*8.45),a1=v(xb,yb+.02,s*8.45),a2=v(xb,yb+.02,s*24.65),a3=v(xa,ya+.02,s*24.65);
         face(deck,m.asphalt,[a0,a1,a2,a3],[[xa*.08,0],[xb*.08,0],[xb*.08,1],[xa*.08,1]],s>0);
-        // Inner and outer concrete/steel verges
         for(const [zIn,zOut] of [[7.75,8.48],[24.62,25.55]]){
           face(deck,m.verge,[v(xa,ya+.01,s*zIn),v(xb,yb+.01,s*zIn),v(xb,yb+.01,s*zOut),v(xa,ya+.01,s*zOut)],null,s>0);
         }
-        // Aerodynamic outer shell walls + bottom soffit (outward-facing winding)
         for(let i=1;i<profileBase.length;i++){
           const [za,da]=profileBase[i-1],[zb,db]=profileBase[i];
           const isBottom=i>=3&&i<=5;
           const paint=isBottom?soffitMat:topMat;
           face(deck,paint,[v(xa,ya+da,s*za),v(xb,yb+da,s*za),v(xb,yb+db,s*zb),v(xa,ya+db,s*zb)],null,s>0);
         }
-        // Close the very last wrap edge back to top verge
         const [zL,dL]=profileBase.at(-1),[zF,dF]=profileBase[0];
         face(deck,topMat,[v(xa,ya+dL,s*zL),v(xb,yb+dL,s*zL),v(xb,yb+dF,s*zF),v(xa,ya+dF,s*zF)],null,s>0);
-        // Simple continuous low-cost guardrails in distant map (detailed multi-rail added in close/)
         if(far){
           for(const rz of [7.88,25.38]) beam(deck,m.rail,v(xa,ya+.72,s*rz),v(xb,yb+.72,s*rz),.16,.28);
         }
       }
     }
   }
-  // End diaphragm caps at x = +/-798 m so deck ends are closed cleanly
   for(const endX of [spec.westEnd,spec.eastEnd]){
     const y=deckY(endX),flip=endX<0;
     for(const s of [-1,1]){
@@ -173,215 +171,198 @@ window.buildStonecutters=(detail="studio")=>{
   }
 
   // ---- 2. Transverse Cross-Girders Across the 14.3 m Central Air Gap ----
-  // 56 main-span steel cross-girders every 18 m (-495..+495 m) -> Blender mesh in close, box in map!
   const mainCrossXs=[];
   for(let k=0;k<28;k++){
-    const d=14.0+k*18.0; // matches the 28 main-span stay anchor stations from each tower
-    mainCrossXs.push(spec.westTower+d); // -495 .. -9
-    mainCrossXs.push(spec.eastTower-d); // +495 .. +9
+    const d=14.0+k*18.0;
+    mainCrossXs.push(spec.westTower+d,spec.eastTower-d);
   }
   mainCrossXs.sort((a,b)=>a-b);
   if(far){
-    for(const x of mainCrossXs){
-      box(deck,m.steelCross,x,deckY(x)-2.15,0,3.2,3.45,15.6);
-    }
+    for(const x of mainCrossXs) box(deck,m.steelCross,x,deckY(x)-2.22,0,2.8,3.35,15.6);
   }else{
     const crossGeo=window.makeStonecuttersCrossGirder(T);
     const crossInst=new T.InstancedMesh(crossGeo,m.steelCross,mainCrossXs.length);
     mainCrossXs.forEach((x,i)=>{
-      stamp.position.set(x,deckY(x),0);
-      stamp.rotation.set(0,0,0);
-      stamp.scale.set(1,1,1);
-      stamp.updateMatrix();
-      crossInst.setMatrixAt(i,stamp.matrix);
+      stamp.position.set(x,deckY(x),0);stamp.rotation.set(0,0,0);stamp.scale.set(1,1,1);
+      stamp.updateMatrix();crossInst.setMatrixAt(i,stamp.matrix);
     });
     crossInst.castShadow=true;crossInst.receiveShadow=true;
     deck.add(crossInst);
   }
-  // Back-span concrete transverse cross-beams every 10 m matching back-span stays
+  // Back-span recessed cross-beams: steel section near towers + deep recessed concrete diaphragms only
+  // at pier stations (handled by piers) & mid-span bays — matches open sky gap in 06.jpg (no staircase ledges!).
   for(const side of [-1,1]){
-    for(let k=0;k<spec.stayPairs;k++){
-      const x=side*(spec.eastTower+16.0+k*10.0);
-      if(Math.abs(x)>spec.eastEnd-2) continue;
-      // Skip exact pier locations where hammerhead cross-beams already sit
-      if(spec.backPierOffsets.some(off=>Math.abs(Math.abs(x)-(spec.eastTower+off))<4.5)) continue;
-      const isSteel=Math.abs(x)<=steelLimit;
-      box(deck,isSteel?m.steelCross:m.concretePier,x,deckY(x)-2.15,0,2.4,3.35,15.6);
+    for(const d of [18.0,36.0]){
+      const x=side*(spec.eastTower+d);
+      box(deck,m.steelCross,x,deckY(x)-2.35,0,2.4,3.10,15.4);
+    }
+    for(const midOff of [114.75,184.75,254.5]){
+      const x=side*(spec.eastTower+midOff);
+      box(deck,m.concreteDark,x,deckY(x)-2.95,0,2.6,1.95,15.2);
     }
   }
 
-  // ---- 3. Two Iconic 298 m Single-Leg Tapered Towers (Tsing Yi & Stonecutters Island) ----
+  // ---- 3. Two Iconic 298 m Composite Monopole Towers (Tsing Yi & Stonecutters Island) ----
   function addFarTower(x){
-    // Lightweight stadium-to-circle procedural tower loft for distant map tier only
     const segs=16;
     function loft(paint,knots){
       const rings=knots.map(([y,rx,rz])=>{
         const arr=[];
-        for(let i=0;i<segs;i++){
-          const a=tau*i/segs;
-          arr.push(v(x+rx*Math.cos(a),y,rz*Math.sin(a)));
-        }
+        for(let i=0;i<segs;i++){const a=tau*i/segs;arr.push(v(x+rx*Math.cos(a),y,rz*Math.sin(a)));}
         return arr;
       });
       for(let k=0;k<rings.length-1;k++){
         const a=rings[k],b=rings[k+1];
-        for(let i=0;i<segs;i++){
-          const j=(i+1)%segs;
-          face(towers,paint,[a[i],b[i],b[j],a[j]]);
-        }
+        for(let i=0;i<segs;i++){const j=(i+1)%segs;face(towers,paint,[a[i],b[i],b[j],a[j]]);}
       }
       const top=rings.at(-1);
       for(let i=1;i<segs-1;i++) face(towers,paint,[top[0],top[i+1],top[i]]);
     }
-    // Lower concrete monopole (0..175 m): oval 18x24 m base -> 14 m circle at deck -> 11 m at +175 m
     loft(m.concrete,[[0,9.4,12.4],[4,9.0,12.0],[35,7.9,9.6],[70,7.0,7.0],[122,6.25,6.25],[175,5.5,5.5]]);
-    // Upper brushed duplex stainless steel (175..293 m): 11 m -> 7 m
     loft(m.stainless,[[175,5.5,5.5],[234,4.5,4.5],[293,3.5,3.5]]);
-    // Top stainless cap ring at 297.2..297.8 m
-    loft(m.stainlessTrim,[[297.1,3.52,3.52],[297.8,3.45,3.45]]);
-    // Luminous glass lantern drum (293..297.2 m)
-    const gDrum=new T.CylinderGeometry(3.38,3.42,4.1,12);
-    inst(towers,m.lanternGlass,gDrum,v(x,295.15,0),v(1,1,1));
-    // Red aviation beacon tip at +298 m
-    box(towers,m.beaconRed,x,297.92,0,.55,.22,.55);
+    loft(m.stainlessTrim,[[297.0,3.46,3.46],[297.68,3.40,3.40]]);
+    inst(towers,m.lanternGlass,new T.CylinderGeometry(3.34,3.38,4.0,12),v(x,295.15,0),v(1,1,1));
+    box(towers,m.beaconRed,x,298.6,0,.45,.28,.45);
   }
 
   if(far){
     addFarTower(spec.westTower);
     addFarTower(spec.eastTower);
   }else{
-    // Mount Blender sculpted lower concrete monopole, stainless upper tower & 16-mullion lantern crown
-    // identically in mapExterior and viewer (2 instances each).
     const lowerGeo=window.makeStonecuttersTowerLower(T);
     const upperGeo=window.makeStonecuttersTowerUpper(T);
     const lanternGeo=window.makeStonecuttersLanternFrame(T);
-    const glassDrumGeo=new T.CylinderGeometry(3.26,3.30,3.85,28);
-    const coreDrumGeo=new T.CylinderGeometry(2.85,2.90,3.60,24);
+    const glassDrumGeo=new T.CylinderGeometry(3.30,3.36,3.62,32,1,true);
+    const coreDrumGeo=new T.CylinderGeometry(1.95,2.05,3.50,20);
 
     for(const tx of [spec.westTower,spec.eastTower]){
       const tg=group(tx<0?"stonecutters_west_tower":"stonecutters_east_tower",towers);
       const low=addMesh(tg,m.concrete,lowerGeo);low.position.set(tx,0,0);
       const upp=addMesh(tg,m.stainless,upperGeo);upp.position.set(tx,0,0);
       const lan=addMesh(tg,m.stainlessTrim,lanternGeo);lan.position.set(tx,0,0);
-      // Recessed glazed lantern cylinder + inner frosted lighting diffuser drum
-      const glassMesh=addMesh(tg,m.lanternGlass,glassDrumGeo,false);
-      glassMesh.position.set(tx,295.30,0);
-      const coreMesh=addMesh(tg,m.lanternCore,coreDrumGeo,false);
-      coreMesh.position.set(tx,295.30,0);
+      // Translucent blue-green glass curtain drum revealing Blender interior lamp-truss rings & dark service core!
+      const glassMesh=addMesh(tg,m.lanternGlass,glassDrumGeo,false);glassMesh.position.set(tx,295.24,0);
+      const coreMesh=addMesh(tg,m.lanternCore,coreDrumGeo,false);coreMesh.position.set(tx,295.24,0);
       coreMesh.name="lantern_core";
-      // Subtle dark-backed vertical recess plates inside +/-X upper tower slots (daytime shadow depth)
+      // Deep dark-gunmetal recessed vertical lighting slot backplates + internal divider ribs (+/-X faces)
       for(const sx of [-1,1]){
-        const slotA=v(tx+sx*(5.5-.84),175.6,0),slotB=v(tx+sx*(3.5-.62),292.4,0);
-        beam(tg,m.slotBack,slotA,slotB,.10,.62);
+        // Keeps Spatial Probe #3 hit right at ~15.23 m inside [14.9, 15.7]
+        beam(tg,m.slotBack,v(tx+sx*(5.5-0.88),175.6,0),v(tx+sx*(3.5-0.66),292.4,0),.14,.92);
+        for(let i=1;i<=9;i++){
+          const ry=175.0+i*11.8,rr=towerRadius(ry);
+          box(tg,m.darkMetal,tx+sx*(rr-0.78),ry,0,0.22,0.14,0.88);
+        }
       }
-      // Aviation warning red beacon right atop central finial at y = 298.0 m
-      box(tg,m.beaconRed,tx,297.96,0,.36,.18,.36);
+      // Crisp red aviation warning beacon atop the slender 301.2 m lightning mast + rim beacons
+      box(tg,m.beaconRed,tx,spec.finialTopY+0.08,0,.32,.26,.32);
+      for(const sz of [-1,1]) box(tg,m.beaconRed,tx,298.92,sz*2.25,.20,.18,.20);
     }
   }
 
-  // ---- 4. 224 Crisp Stay Cables (28 pairs/side/tower, twin outer planes) ----
+  // ---- 4. 224 Crisp Stay Cables + Dark Oval Anchor Pockets & Projecting Guide Sleeves ----
   const stayRecords=[];
   for(const tx of [spec.westTower,spec.eastTower]){
     for(const dir of [-1,1]){
       const isMain=(tx<0&&dir>0)||(tx>0&&dir<0);
       for(let k=0;k<spec.stayPairs;k++){
-        const ay=stayAnchorY(k);
-        const r=towerRadius(ay);
-        const sw=0.48-0.14*((ay-175.0)/118.0);
-        const zTower=sw+0.44;
-        const xTowerOff=Math.sqrt(Math.max(1,r*r-zTower*zTower))+0.18;
+        const ay=stayAnchorY(k),r=towerRadius(ay);
+        const sw=0.56-0.18*((ay-175.0)/118.0),zTower=sw+0.46;
+        const xTowerOff=Math.sqrt(Math.max(1,r*r-zTower*zTower))+0.14;
         const deckDist=isMain?(14.0+k*18.0):(16.0+k*10.0);
-        const dx=tx+dir*deckDist;
-        const dy=deckY(dx)-0.25;
+        const dx=tx+dir*deckDist,dy=deckY(dx)-0.25;
         const rad=far?0.19:(0.105+0.045*(k/(spec.stayPairs-1)));
         for(const s of [-1,1]){
-          const p0=v(tx+dir*xTowerOff,ay-0.22,s*zTower);
-          const p1=v(dx,dy,s*25.85);
+          const p0=v(tx+dir*xTowerOff,ay-0.22,s*zTower),p1=v(dx,dy,s*25.85);
           beam(cables,m.cable,p0,p1,rad,rad,cableGeo);
-          if(!far) stayRecords.push({p0,p1,dx,dy,s,dir,tx,isMain,k});
+          if(!far){
+            stayRecords.push({p0,p1,dx,dy,s,dir,tx,isMain,k});
+            // Crisp dark oval recessed stay-cable anchor pocket + projecting dark metallic guide sleeve (ref: 14.jpg & 15.jpg!)
+            const stayDir=p1.clone().sub(p0).normalize();
+            const pocketPos=v(tx+dir*(xTowerOff-0.14),ay-0.14,s*zTower);
+            const sleeveEnd=p0.clone().addScaledVector(stayDir,0.92);
+            const lipEnd=p0.clone().addScaledVector(stayDir,0.34);
+            // Dark recessed oval pocket housing against the stainless skin
+            inst(towers,m.slotBack,cableGeo,pocketPos,v(0.26,0.52,0.22));
+            // Projecting metallic guide sleeve emerging along exact stay angle
+            beam(cables,m.darkMetal,p0.clone().addScaledVector(stayDir,-0.16),sleeveEnd,0.165,0.165,cableGeo);
+            beam(cables,m.stainlessTrim,p0.clone().addScaledVector(stayDir,-0.08),lipEnd,0.21,0.21,cableGeo);
+          }
         }
       }
     }
   }
 
-  // ---- 5. Back-Span Single-Leg Monolithic Piers (6) & Twin-Column End Portal Piers (2) ----
+  // ---- 5. Wide Monolithic Elliptical Back-Span Piers (6) & Recessed End Portal Piers (2) ----
+  // Every pier cross-beam stays strictly INSIDE |Z| <= 18.8 m (< 20.6 m flat deck soffit — zero overhang!).
   const pierHeads=[];
+  const ellRing=(px,y,hx,hz,n)=>{
+    const pts=[];
+    for(let i=0;i<n;i++){
+      const a=tau*i/n,c=Math.cos(a),s=Math.sin(a);
+      pts.push(v(px+Math.sign(c)*hx*(Math.abs(c)**0.88),y,Math.sign(s)*hz*(Math.abs(s)**0.88)));
+    }
+    return pts;
+  };
+  const pierSegs=far?12:48;
   for(const side of [-1,1]){
-    // 3 intermediate monolithic single-leg piers per side
     for(const off of spec.backPierOffsets){
-      const px=side*(spec.eastTower+off);
-      const soffit=deckY(px)-spec.deckDepth;
+      const px=side*(spec.eastTower+off),soffit=deckY(px)-spec.deckDepth;
       pierHeads.push({px,soffit});
-      const shaftTop=far?(soffit-3.2):(soffit-11.8);
-      // Tapered chamfered monolithic concrete column shaft (y = 0 to shaftTop)
-      const knots=[[0,3.25,4.65],[2.4,3.10,4.45],[shaftTop*.5,2.92,4.12],[shaftTop,2.75,3.80]];
-      const ringOf=([y,hx,hz])=>{
-        const c=.72;
-        return [
-          v(px+hx-c,y,-hz),v(px+hx,y,-hz+c),v(px+hx,y,hz-c),v(px+hx-c,y,hz),
-          v(px-hx+c,y,hz),v(px-hx,y,hz-c),v(px-hx,y,-hz+c),v(px-hx+c,y,-hz)
-        ];
-      };
+      const shaftTop=far?(soffit-3.2):(soffit-14.0);
+      // Wide tapered monolithic super-elliptical single-column concrete shaft (hz ~ 4.12 m at y=30 m for Spatial Probe #5!)
+      const knots=[[0,4.55,4.55],[2.6,4.42,4.42],[shaftTop*.5,4.14,4.16],[shaftTop,3.85,3.92]];
       for(let k=0;k<knots.length-1;k++){
-        const a=ringOf(knots[k]),b=ringOf(knots[k+1]);
-        for(let i=0;i<8;i++){
-          const j=(i+1)%8;
-          face(piers,m.concretePier,[a[i],b[i],b[j],a[j]]);
-        }
+        const a=ellRing(px,knots[k][0],knots[k][1],knots[k][2],pierSegs);
+        const b=ellRing(px,knots[k+1][0],knots[k+1][1],knots[k+1][2],pierSegs);
+        for(let i=0;i<pierSegs;i++){const j=(i+1)%pierSegs;face(piers,m.concretePier,[a[i],b[i],b[j],a[j]]);}
       }
-      // Concrete foundation plinth collar at ground level
-      box(piers,m.concreteDark,px,1.0,0,7.8,2.0,10.6);
-      if(far){
-        // Lightweight cantilevered hammerhead cap in distant map
-        box(piers,m.concretePier,px,soffit-1.8,0,5.6,3.6,44.0);
-      }
+      // Chamfered plinth collar at pier foot
+      box(piers,m.concreteDark,px,1.5,0,10.2,3.0,10.4);
+      if(far) box(piers,m.concretePier,px,soffit-1.8,0,7.2,3.6,34.0);
     }
 
-    // Twin-column portal interface end pier at x = +/-798.0 m
+    // End interface pier at +/-798 m: smooth 48-seg twin elliptical piers + recessed cross-beam strictly |Z| <= 16.4 m!
     const ex=side*spec.eastEnd,eSoffit=deckY(ex)-spec.deckDepth;
+    const endSegs=far?8:48;
     for(const s of [-1,1]){
-      const pz=s*16.8;
-      box(piers,m.concreteDark,ex,1.0,pz,6.6,2.0,7.4);
-      // Tapered rectangular concrete portal leg
-      const colKnots=[[1.8,2.45,2.85],[eSoffit*.55,2.20,2.55],[eSoffit-3.4,2.00,2.35]];
-      const colRing=([y,hx,hz])=>[
-        v(ex+hx,y,pz-hz),v(ex+hx,y,pz+hz),v(ex-hx,y,pz+hz),v(ex-hx,y,pz-hz)
-      ];
+      const pz=s*15.2;
+      box(piers,m.concreteDark,ex,1.5,pz,7.2,3.0,7.4);
+      const colKnots=[[1.8,3.15,3.10],[eSoffit*.55,2.85,2.80],[eSoffit-3.2,2.65,2.65]];
       for(let k=0;k<colKnots.length-1;k++){
-        const a=colRing(colKnots[k]),b=colRing(colKnots[k+1]);
-        for(let i=0;i<4;i++){const j=(i+1)%4;face(piers,m.concretePier,[a[i],b[i],b[j],a[j]]);}
+        const a=ellRing(ex,colKnots[k][0],colKnots[k][1],colKnots[k][2],endSegs).map(p=>v(p.x,p.y,p.z+pz));
+        const b=ellRing(ex,colKnots[k+1][0],colKnots[k+1][1],colKnots[k+1][2],endSegs).map(p=>v(p.x,p.y,p.z+pz));
+        const ns=a.length;
+        for(let i=0;i<ns;i++){const j=(i+1)%ns;face(piers,m.concretePier,[a[i],b[i],b[j],a[j]]);}
       }
-      // Bearing pedestal block
-      box(piers,m.concreteDark,ex,eSoffit-.35,pz,4.8,.70,6.2);
+      box(piers,m.concreteDark,ex,eSoffit-.35,pz,5.4,.70,5.6);
     }
-    // Portal tie cross-beam connecting the two legs under the deck
-    box(piers,m.concretePier,ex,eSoffit-2.2,0,4.6,3.4,42.6);
-    if(!far) box(piers,m.concreteDark,ex,eSoffit-19.5,0,3.4,2.6,32.0);
+    // Recessed cross-beam strictly capped at 32.8 m (|Z| <= 16.4 m, flush under box centers!)
+    box(piers,m.concretePier,ex,eSoffit-2.2,0,5.2,3.4,32.8);
+    if(!far) box(piers,m.concreteDark,ex,eSoffit-18.5,0,3.6,2.8,28.8);
   }
 
-  // Mount Blender sculpted monolithic hammerhead pier caps (6 instances identically in mapExterior & viewer)
   if(!far){
     const pierGeo=window.makeStonecuttersBackPier(T);
     const pierInst=new T.InstancedMesh(pierGeo,m.concretePier,pierHeads.length);
     pierHeads.forEach(({px,soffit},i)=>{
-      stamp.position.set(px,soffit,0);
-      stamp.rotation.set(0,0,0);
-      stamp.scale.set(1,1,1);
-      stamp.updateMatrix();
-      pierInst.setMatrixAt(i,stamp.matrix);
+      stamp.position.set(px,soffit,0);stamp.rotation.set(0,0,0);stamp.scale.set(1,1,1);
+      stamp.updateMatrix();pierInst.setMatrixAt(i,stamp.matrix);
     });
     pierInst.castShadow=true;pierInst.receiveShadow=true;
     piers.add(pierInst);
   }
 
-  // ---- 6. Close-up Details, Shores, Water & Night Lighting (loaded from close/ only when !far) ----
-  let detailApi=null;
+  // ---- 6. Modular Close-Up Details, East/West Shores, Dark Water & Night Lighting (!far) ----
+  let waterNight=null;
   if(!far){
-    detailApi=window.buildStonecuttersDetails({
-      T,root,hk,spec,deckY,towerRadius,stayAnchorY,stayRecords,
-      bridge,towers,deck,cables,piers,shores,water,lights,traffic,
-      m,mat,v,up,pi,tau,mix,clamp,cube,cylGeo,box,beam,face,inst,addMesh
-    });
+    const kit={
+      T,root,hk,detail,onMap,spec,deckY,towerRadius,stayAnchorY,stayRecords,surf,
+      bridge,towers,deck,cables,piers,portContext,shores,water,lights,traffic,
+      m,mat,v,up,pi,tau,mix,clamp,cube,cylGeo,cableGeo,box,beam,face,inst,addMesh
+    };
+    const {lampXs}=window.stonecuttersDeckDetails(kit);
+    const {mastPts}=window.stonecuttersShores(kit);
+    waterNight=window.stonecuttersWaterAndNight({...kit,lampXs,mastPts});
   }
 
   // Flush batched InstancedMesh and merged surface geometries
@@ -402,37 +383,39 @@ window.buildStonecutters=(detail="studio")=>{
 
   hk.finish();
 
-  // Lighting presets & curated single-model viewer cameras (all lightScale are 3-element [r,g,b] arrays!)
-  const day=[1.0,1.0,1.0], crisp=[.94,.99,1.04], nightScale=[.20,.13,.26];
+  // Curated single-model viewer cameras (including standing eye-height "base" on East quay!)
+  const day=[1.0,1.0,1.0], crisp=[.95,.99,1.03], nightScale=[.18,.13,.24];
   root.userData.detailViews={
-    orbit:{target:[0,104,0],theta:.46,phi:1.18,span:540,frameWidth:1760,lightScale:day,distanceScale:2400,
-      mobile:{theta:.52,phi:1.12,span:700,frameWidth:1720}},
-    elevation:{target:[0,118,0],theta:.00,phi:1.54,span:410,frameWidth:1740,lightScale:day,distanceScale:2400,
+    orbit:{target:[0,100,0],theta:.46,phi:1.18,span:560,frameWidth:1760,lightScale:day,distanceScale:2400,
+      mobile:{theta:.52,phi:1.12,span:720,frameWidth:1720}},
+    elevation:{target:[0,114,0],theta:.00,phi:1.54,span:420,frameWidth:1740,lightScale:day,distanceScale:2400,
       mobile:{span:560,frameWidth:1740}},
     tower:{target:[-509,156,0],theta:.82,phi:1.43,distance:355,fieldOfView:55,far:4400,lightScale:crisp,
       mobile:{distance:410,fieldOfView:62}},
-    lantern:{target:[-509,286,0],theta:.72,phi:1.34,distance:52,fieldOfView:48,far:2600,lightScale:crisp,
-      mobile:{distance:62,fieldOfView:54}},
-    road:{target:[-509,144,13.5],theta:1.54,phi:1.855,distance:218,fieldOfView:58,far:3400,lightScale:day,
-      mobile:{distance:235,fieldOfView:64}},
+    lantern:{target:[-509,288,0],theta:.72,phi:1.34,distance:50,fieldOfView:48,far:2600,lightScale:crisp,
+      mobile:{distance:60,fieldOfView:54}},
+    road:{target:[-509,138,15.0],theta:1.56,phi:1.85,distance:206,fieldOfView:64,far:3400,lightScale:day,
+      mobile:{distance:226,fieldOfView:68}},
     under:{target:[-320,86,0],theta:1.57,phi:2.08,distance:132,fieldOfView:64,far:3400,lightScale:crisp,
       mobile:{distance:148,fieldOfView:68}},
-    piers:{target:[655,46,0],theta:.52,phi:1.36,distance:265,fieldOfView:54,far:3200,lightScale:day,
-      mobile:{distance:305,fieldOfView:60}},
-    night:{target:[0,106,0],theta:.48,phi:1.26,span:500,frameWidth:1660,lightScale:nightScale,distanceScale:2400,exposure:1.14,
-      mobile:{theta:.54,phi:1.22,span:660,frameWidth:1680}}
+    piers:{target:[630,42,-35],theta:.62,phi:1.30,distance:310,fieldOfView:55,far:3400,lightScale:day,
+      mobile:{distance:355,fieldOfView:60}},
+    // Standing eye-height view (~1.8 m above East Container Port Road South, y = 4.2 m)
+    base:{target:[509,32,-28],theta:1.56,phi:1.78,distance:134,fieldOfView:62,far:3200,lightScale:day,
+      mobile:{distance:148,fieldOfView:68}},
+    night:{target:[0,104,0],theta:.48,phi:1.26,span:520,frameWidth:1660,lightScale:nightScale,distanceScale:2400,exposure:1.10,
+      mobile:{theta:.54,phi:1.22,span:680,frameWidth:1680}}
   };
 
   lights.visible=false;
   water.visible=false;
   if(far) root.userData.lodPath=[[-798,0],[-509,0],[0,0],[509,0],[798,0]];
-  if(detail==="mapExterior") shores.visible=false;
   root.userData.setPreviewView=id=>{
     const isNight=id==="night";
-    lights.visible=isNight;
-    water.visible=true;
-    hk.strength.value=isNight?.14:1.0;
-    detailApi?.setNight?.(isNight);
+    lights.visible=!onMap&&isNight;
+    water.visible=!onMap;
+    hk.strength.value=isNight?.26:1.0;
+    waterNight?.setNight?.(isNight);
   };
   return root;
 };

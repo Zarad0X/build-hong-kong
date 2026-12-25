@@ -15,11 +15,11 @@ window.buildMurrayHouse=detail=>{
   waterG.name="murray-house_water";
   kit.root.add(waterG);
 
-  // Palette calibrated strictly to 2013–2026 dated Stanley waterfront photographs (01, 02, 17, 18, 28, 29, 30, 35, 38, 39, 40)
-  const graniteAshlar=mat(0xb2a997,.88,.02);
-  const graniteCol=mat(0xaba290,.86,.02);         // weathered buff-grey Hong Kong granite columns & urns (32.jpg, 29.jpg)
-  const graniteTrim=mat(0xb3aa98,.85,.02);        // weathered granite cornices, steps & chimneys
-  const graniteDark=mat(0x837c6f,.88,.03);
+  // Palette calibrated to 2021–2026 dated photos (01.jpg 2025-02 cool weathered grey-beige granite; 38.jpg & 36.jpg warm beige boulders)
+  const graniteAshlar=mat(0xa09f99,.90,.02);      // cool weathered grey-beige Hong Kong granite ashlar (01.jpg!)
+  const graniteCol=mat(0x9b9a94,.88,.02);         // weathered grey-beige granite columns & urns (01.jpg, 32.jpg!)
+  const graniteTrim=mat(0xa3a29c,.88,.02);        // weathered grey-beige granite cornices, steps & chimneys
+  const graniteDark=mat(0x73736e,.90,.03);
   const plasterWall=mat(0xdad5ca,.88,.01);        // soft warm-cream interior plaster (never glaring white)
   const plasterVault=mat(0xeae6dc,.82,.01);       // bright vaulted colonnade ceiling plaster (30.jpg, 29.jpg)
   const mahogany=mat(0x462218,.58,.05);
@@ -28,7 +28,8 @@ window.buildMurrayHouse=detail=>{
   const tileRoof=mat(0x50453d,.86,.02);           // weathered dark grey-brown Chinese barrel-tile roof (35.jpg 2026-01, 28.jpg!)
   const tileHip=mat(0x3a3d40,.80,.05);
   const ridgeBuff=mat(0xada699,.80,.02);
-  const promPave=mat(0xa69d8c,.92,.02);           // warm buff-grey weathered granite promenade (01.jpg, 02.jpg!)
+  const promPave=mat(0xa19f98,.92,.02);           // cool weathered grey-beige granite promenade (01.jpg, 02.jpg!)
+  const promFade=mat(onMap?0x505c61:0xa19f98,.92,.02,{transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});
   const promDark=mat(0x52575a,.88,.03);
   const checkerFloor=mat(0x8e8d87,.24,.08);       // glossy polished black & grey diamond granite veranda floor (30.jpg, 29.jpg!)
   const bpIron=mat(0x272d2c,.32,.62);             // 1909 satin-painted dark charcoal-bronze cast iron catching sky specular (39.jpg!)
@@ -38,8 +39,8 @@ window.buildMurrayHouse=detail=>{
   const bpCeiling=mat(0xdca85c,.74,.02);          // warm sunlit golden-honey wood plank ceiling (39.jpg, 40.jpg!)
   const bpDeck=mat(0xa49c8c,.92,.02);             // warm buff-grey weathered granite pier deck paving (02.jpg, 40.jpg!)
   const bpFender=mat(0x383e42,.86,.05);           // open vertical marine pier piles with tidal weathering (17.jpg, 33.jpg!)
-  const bpGranite=mat(0xafa798,.90,.02);          // coarse speckled buff granite entrance monolith walls (02.jpg!)
-  const bpCorridorWall=mat(0xa9a293,.90,.02);     // fine horizontal-strip granite parapet walls (38.jpg, 02.jpg!)
+  const bpGranite=mat(0xa8a49c,.90,.02);          // coarse speckled weathered grey-beige granite entrance walls (02.jpg!)
+  const bpCorridorWall=mat(0xa4a097,.90,.02);     // fine horizontal-strip granite parapet walls (38.jpg, 02.jpg!)
   const concreteDark=mat(0x5f6466,.92,.02);
   const steelLight=metal(0xc2c8cc,.40);
   const winGlass=glass("windows",0x1c2b36,.58,16,1.45);
@@ -47,14 +48,15 @@ window.buildMurrayHouse=detail=>{
   const curtainMat=mat(0xd8d3c8,.90,.01);         // soft white sheer pleated curtains behind 1/F & 2/F glazing (01.jpg!)
   const innerRoom=mat(0x1f1b18,.94,.02);          // deep shaded interior depth behind continuous colonnade glazing
   const innerDark=mat(0x181c1f,.94,.02);
-  const hillGreen=mat(onMap?0x1f3426:0x2b3e24,.97,.01); // rocky coastal Ma Hang Park woodland embankment
-  const rockBedMat=mat(0x4b443a,.96,.02);         // solid continuous dark granite rubble embankment backing (ZERO gaps!)
-  // 5 cohesive natural coastal Hong Kong granite rock shades (38.jpg, 35.jpg, 21.jpg!)
-  const rockBuff=mat(0xb2a18a,.90,.02);
-  const rockOchre=mat(0xa88b69,.89,.02);
-  const rockPale=mat(0xb6afa3,.88,.02);
-  const rockGrey=mat(0x888379,.91,.02);
-  const rockDark=mat(0x635d54,.93,.02);
+  const hillGreen=mat(onMap?0x1f3426:0x2b3e24,.97,.01,{transparent:onMap,depthWrite:!onMap}); // opaque solid hill in viewer, seamless alpha-feathered slope on map
+  const hillSkirt=mat(0x2b3e24,.97,.01,{transparent:true,depthWrite:false}); // viewer-only ground-hugging outer grass apron dissolving into backdrop
+  const rockBedMat=mat(0x68543a,.96,.02);         // deep warm yellow-brown granite rubble shadow backing under boulders
+  // Unified warm beige-tan coastal Hong Kong granite shades (38.jpg 2023-12 & 36.jpg 2021-02 — cohesive warm beige stone family!)
+  const rockBuff=mat(0xbca584,.91,.02);
+  const rockOchre=mat(0xb59b77,.90,.02);
+  const rockPale=mat(0xc2ad8d,.90,.02);
+  const rockGrey=mat(0xae9776,.91,.02);
+  const rockDark=mat(0xa58e6d,.92,.02);
   const warmGlow=mat(0xfbe2a2,.32,0,{emissive:0xf4c468,emissiveIntensity:0.55});
   const nightGlowMat=mat(0xfde19d,.34,0,{emissive:0xffc45a,emissiveIntensity:0.0});
   const nightDimGlow=mat(0xd6ae68,.40,0,{emissive:0xdba24c,emissiveIntensity:0.0});
@@ -108,13 +110,29 @@ window.buildMurrayHouse=detail=>{
   const fine=far?null:window.murrayHouseDetails(kit,{
     onMap,atlas:hk.atlas,
     graniteAshlar,graniteCol,graniteTrim,graniteDark,plasterWall,plasterVault,mahogany,timberDark,ironDark,
-    tileRoof,tileHip,ridgeBuff,promPave,promDark,checkerFloor,concreteDark,steelLight,
+    tileRoof,tileHip,ridgeBuff,promPave,promFade,promDark,checkerFloor,concreteDark,steelLight,
     bpIron,bpSteel,bpRoofMat,bpGableLight,bpCeiling,bpDeck,bpFender,bpGranite,bpCorridorWall,
     winGlass,curtainMat,innerRoom,
-    hillGreen,rockBedMat,rockMats:[rockBuff,rockOchre,rockPale,rockGrey,rockDark],
+    hillGreen,hillSkirt,rockBedMat,rockMats:[rockBuff,rockOchre,rockPale,rockGrey,rockDark],
     warmGlow,nightGlowMat,nightDimGlow,nightLampGlass,waterG,Y,
     mhX0,mhX1,mhZ0,mhZ1,eastCols,endCols,bpOrigin,bpAngle,bpPt,uL,uW
   });
+  // Lightweight landward alpha fade on distant map model so map.png & map-top.png have zero hard-cut edges too!
+  if(far){
+    hk.shader(promFade,"mh-far-prom-fade",`
+      float fx=1.-smoothstep(39.5,53.5,hkPos.x);
+      float fz=1.-smoothstep(22.5,27.5,hkPos.z)*step(35.0,hkPos.x);
+      outgoingLight=mix(outgoingLight,vec3(.009,.028,.042),smoothstep(39.0,51.0,hkPos.x)*.96);
+      diffuseColor.a*=fx*fz;
+    `);
+    hk.shader(hillGreen,"mh-far-hill-fade",`
+      float fw=smoothstep(-26.0,-17.5,hkPos.z);
+      float fn=1.-smoothstep(36.0,46.0,hkPos.x);
+      float fs=smoothstep(-56.0,-48.0,hkPos.x);
+      outgoingLight=mix(outgoingLight,vec3(.009,.028,.042),(1.-fw*fn*fs)*.96);
+      diffuseColor.a*=fw*fn*fs;
+    `);
+  }
 
   // Helper wrappers switching cleanly between Blender sculpted assets (close/viewer) & lean proxies (far map)
   function placeDoric(parent,material,x,y,z,scaleR=1,h=3.80,rotY=0){
@@ -326,43 +344,75 @@ window.buildMurrayHouse=detail=>{
     }
   }
 
-  // (d) GROUND FLOOR RUSTICATED GRANITE ASHLAR ARCADE PIERS & FLAT-ARCH LINTELS (ALL 4 FACADES — 17 × 5 BAYS!)
+  // (d) GROUND FLOOR THICK RUSTICATED GRANITE ASHLAR WALLS, NARROW SQUARE DOORWAYS & MASSIVE CORNER BLOCKS (01.jpg!)
+  //     Verified against Exterior_of_Murray_House.jpg (2025-02): doorways (~1.34-1.40 m) are clearly narrower than flanking
+  //     thick granite piers (~2.0-2.6 m), with massive ~2.1 m solid granite wall blocks wrapping every building corner!
   const gfH=Y.f1Deck-0.48-Y.podium;
   const lintelH=Y.f1Deck-0.48-Y.gfLintel;
   const doorH=Y.gfLintel-Y.podium;
-  const wallT=0.78;
+  const wallT=0.96;
 
+  // East (+Z) & West (-Z) thick G/F granite ashlar walls: 17 narrow doorways framed by wide piers + massive corner wall blocks!
   for(const sz of [-1,1]){
-    for(let i=0;i<eastCols.length;i++){
-      const x=eastCols[i];
-      const inCenter=(i>=7&&i<=10);
-      const wz=sz*(mhZ1-wallT/2+(inCenter?projZ:0));
-      const pw=(i===0||i===17)?1.18:((i===7||i===10)?1.28:1.58);
-      box(body,graniteAshlar,x,Y.podium+doorH/2,wz,pw,doorH,wallT);
-      if(i===7||i===10){
-        box(body,graniteAshlar,x+(i===7?-0.38:0.38),Y.podium+gfH/2,sz*(mhZ1-wallT/2+projZ/2),0.55,gfH,projZ+wallT);
-      }
-      if(i<eastCols.length-1){
-        const bayCenter=(eastCols[i]+eastCols[i+1])/2;
-        const baySpan=eastCols[i+1]-eastCols[i];
-        const bayInCenter=(i>=7&&i<=9);
-        const lz=sz*(mhZ1-wallT/2+(bayInCenter?projZ:0));
-        box(body,graniteAshlar,bayCenter,Y.gfLintel+lintelH/2,lz,baySpan+0.12,lintelH,wallT);
+    // Wing openings (7 per wing): center openings neatly under bays, shifting end bays slightly inward for massive ~2.0 m corners
+    const wingOpenings=[];
+    for(const sgn of [-1,1]){
+      for(let k=0;k<7;k++){
+        const i0=sgn<0?k:(10+k);
+        const bc=(eastCols[i0]+eastCols[i0+1])/2;
+        const isEnd=(i0===0||i0===16);
+        const cx=bc+(isEnd?(i0===0?0.34:-0.34):0);
+        wingOpenings.push([cx-0.67, cx+0.67]);
       }
     }
+    wingOpenings.sort((a,b)=>a[0]-b[0]);
+    const leftEdge=mhX0, rightEdge=mhX1;
+    // Build solid masonry piers on both wings (-31.44..-5.88 and +5.88..+31.44)
+    const buildWallSeg=(xA,xB,wz)=>{
+      if(xB-xA<0.05) return;
+      box(body,graniteAshlar,(xA+xB)/2,Y.podium+doorH/2,wz,xB-xA,doorH,wallT);
+    };
+    const wzWing=sz*(mhZ1-wallT/2);
+    // South wing (-31.44 .. -5.88)
+    let cur=leftEdge;
+    for(const [oa,ob] of wingOpenings.slice(0,7)){ buildWallSeg(cur,oa,wzWing); cur=ob; }
+    buildWallSeg(cur,cXm0+0.64,wzWing);
+    // North wing (+5.88 .. +31.44)
+    cur=cXm1-0.64;
+    for(const [oa,ob] of wingOpenings.slice(7)){ buildWallSeg(cur,oa,wzWing); cur=ob; }
+    buildWallSeg(cur,rightEdge,wzWing);
+    // Continuous flat-arch lintel course above wing openings
+    box(body,graniteAshlar,(leftEdge+cXm0)/2,Y.gfLintel+lintelH/2,wzWing,cXm0-leftEdge+0.12,lintelH,wallT);
+    box(body,graniteAshlar,(cXm1+rightEdge)/2,Y.gfLintel+lintelH/2,wzWing,rightEdge-cXm1+0.12,lintelH,wallT);
+
+    // Central projecting 3-bay pavilion (x = -6.52 .. +6.52, projecting +0.62 m proud)
+    const wzCen=sz*(mhZ1-wallT/2+projZ);
+    const cenOpens=[[-3.92-0.78,-3.92+0.78],[-0.78,0.78],[3.92-0.78,3.92+0.78]];
+    cur=cXm0-0.64;
+    for(const [oa,ob] of cenOpens){ buildWallSeg(cur,oa,wzCen); cur=ob; }
+    buildWallSeg(cur,cXm1+0.64,wzCen);
+    box(body,graniteAshlar,0,Y.gfLintel+lintelH/2,wzCen,cXm1-cXm0+1.28,lintelH,wallT);
+    // Solid granite return cheeks tying central pavilion cleanly back to wings
+    for(const sx of [-1,1])
+      box(body,graniteAshlar,sx*(cXm1+0.34),Y.podium+gfH/2,sz*(mhZ1-wallT/2+projZ/2),0.68,gfH,projZ+wallT);
   }
+  // North (+X) & South (-X) thick G/F granite ashlar walls: 5 narrow doorways framed by wide piers + massive ~2.18 m solid corners!
   for(const sx of [-1,1]){
     const wx=sx*(mhX1-wallT/2);
-    for(let j=0;j<endCols.length;j++){
-      const z=endCols[j];
-      const pz=(j===0||j===5)?1.18:1.54;
-      box(body,graniteAshlar,wx,Y.podium+doorH/2,z,wallT,doorH,pz);
-      if(j<endCols.length-1){
-        const bz=(endCols[j]+endCols[j+1])/2;
-        const bspan=endCols[j+1]-endCols[j];
-        box(body,graniteAshlar,wx,Y.gfLintel+lintelH/2,bz,wallT,lintelH,bspan+0.12);
-      }
+    const shortOpens=[];
+    for(let j=0;j<5;j++){
+      const bc=(endCols[j]+endCols[j+1])/2;
+      const isEnd=(j===0||j===4);
+      const cz=bc+(isEnd?(j===0?0.40:-0.40):0);
+      shortOpens.push([cz-0.70, cz+0.70]);
     }
+    let cur=mhZ0;
+    for(const [oa,ob] of shortOpens){
+      box(body,graniteAshlar,wx,Y.podium+doorH/2,(cur+oa)/2,wallT,doorH,oa-cur);
+      cur=ob;
+    }
+    box(body,graniteAshlar,wx,Y.podium+doorH/2,(cur+mhZ1)/2,wallT,doorH,mhZ1-cur);
+    box(body,graniteAshlar,wx,Y.gfLintel+lintelH/2,0,wallT,lintelH,mhD);
   }
 
   // (e) 1/F DORIC & 2/F 4-WAY IONIC COLONNADES + GEOMETRIC X-LATTICE RAILINGS (17 × 5 BAYS!)
@@ -880,57 +930,86 @@ window.buildMurrayHouse=detail=>{
   }
 
   // ============================================================================
-  // 3. STANLEY WATERFRONT PROMENADE, SOLID-BACKED GRANITE RIPRAP & WOODLAND
+  // 3. STANLEY WATERFRONT PROMENADE (FEATHERED LANDWARD EDGES!), ANGULAR GRANITE RIPRAP & WOODLAND
   // ============================================================================
 
-  // (a) Waterfront buff-grey granite stone promenade terrace & NE viewing bastion (01.jpg, 28.jpg, 38.jpg)
-  const promPoly=[
-    [-46.0,-15.5],[41.0,-15.5],[44.5,15.5],[36.2,24.4],[27.0,22.2],
-    [16.0,21.2],[-29.2,21.2],[-33.2,27.0],[-41.2,21.2],[-48.0,14.5]
-  ];
-  slab(ground,promPave,promPoly,Y.prom-0.65,0.65);
-  slab(ground,concreteDark,promPoly,0.0,Y.prom-0.65);
-  // Dressed coursed Hong Kong granite retaining plinth & architectural pilasters along North Stanley Plaza terrace edge (4°!)
-  if(!onMap){
-    const nEdge=edge([41.0,-15.5],[44.5,15.5]);
-    nEdge.panel(ground,graniteAshlar,0,Y.prom/2-0.05,0.06,nEdge.w,Y.prom-0.1,0.24);
-    nEdge.panel(ground,graniteTrim,0,Y.prom-0.18,0.12,nEdge.w+0.2,0.36,0.36);
-    if(!far){
-      for(let u=-nEdge.w/2+2.5;u<=nEdge.w/2-2.0;u+=5.2)
-        nEdge.panel(ground,graniteTrim,u,Y.prom/2-0.05,0.16,0.68,Y.prom-0.1,0.28);
+  // (a) Waterfront granite promenade: flat top terrace + SEA-SIDE-ONLY seawall (ZERO thick cut-slab wall on North/West!)
+  {
+    const promPoly=[
+      [-46.0,-15.5],[39.5,-15.5],[39.5,23.2],[36.2,24.4],[27.0,22.2],
+      [16.0,21.2],[-29.2,21.2],[-33.2,27.0],[-41.2,21.2],[-48.0,14.5]
+    ];
+    // Top paved terrace deck ONLY (no vertical slab walls on North +X or West -Z landward sides!)
+    const pts=promPoly.map(([x,z])=>new T.Vector2(x,z));
+    for(const [a,b,c] of T.ShapeUtils.triangulateShape(pts,[])){
+      face(ground,promPave,[promPoly[c][0],Y.prom,promPoly[c][1]],[promPoly[b][0],Y.prom,promPoly[b][1]],[promPoly[a][0],Y.prom,promPoly[a][1]]);
     }
-    const neEdge=edge([44.5,15.5],[36.2,24.4]);
-    neEdge.panel(ground,graniteAshlar,0,Y.prom/2-0.05,0.06,neEdge.w,Y.prom-0.1,0.24);
+    // Sea-facing-ONLY concrete seawall & upper stone edge fascia (keeps Stanley Bay sea edge untouched!)
+    const seaWallLoop=[[36.2,24.4],[27.0,22.2],[16.0,21.2],[-29.2,21.2],[-33.2,27.0],[-41.2,21.2],[-48.0,14.5]];
+    for(let i=0;i<seaWallLoop.length-1;i++){
+      const [x0,z0]=seaWallLoop[i], [x1,z1]=seaWallLoop[i+1];
+      face(ground,promPave,[x0,Y.prom-0.65,z0],[x1,Y.prom-0.65,z1],[x1,Y.prom,z1],[x0,Y.prom,z0]);
+      face(ground,concreteDark,[x0,0.0,z0],[x1,0.0,z1],[x1,Y.prom-0.65,z1],[x0,Y.prom-0.65,z0]);
+    }
   }
 
-  // Smooth landward slope aprons on the Map; broad solid terraced Ma Hang Park rocky wooded hillside in viewer!
+  // Seamless alpha-faded North (+X) Stanley Plaza continuation apron & West (-Z) wooded slope (BOTH viewer AND map!)
+  // Eliminates EVERY thick hard-cut slab edge in Northeast Entry, Night view, Viewer, and Map!
+  {
+    const apronG=new T.Group();
+    apronG.name="studio_only_road_extension";
+    ground.add(apronG);
+    // North Stanley Plaza paved apron extending smoothly from x = 39.5 out to x = 56.0, fading cleanly to alpha = 0!
+    // On map: slopes gently from Y.prom to 0.02; in viewer: stays flat/gently rolled and dissolves cleanly into dark backdrop!
+    const yOut=onMap?0.02:(Y.prom-0.85);
+    const nRows=5, xA=39.5, xB=56.0;
+    for(let i=0;i<nRows;i++){
+      const t0=i/nRows, t1=(i+1)/nRows;
+      const x0=xA+(xB-xA)*t0, x1=xA+(xB-xA)*t1;
+      const y0=Y.prom+(yOut-Y.prom)*Math.pow(t0,1.25);
+      const y1=Y.prom+(yOut-Y.prom)*Math.pow(t1,1.25);
+      const zS0=23.2+t0*2.4, zS1=23.2+t1*2.4;
+      const zN0=-15.5-t0*3.5, zN1=-15.5-t1*3.5;
+      face(apronG,promFade,[x0,y0,zN0],[x0,y0,zS0],[x1,y1,zS1],[x1,y1,zN1]);
+    }
+    // Small triangular wedge closing [39.5, 23.2] -> [36.2, 24.4] -> [44.5, 25.0] seamlessly into North fade
+    face(apronG,promFade,[39.5,Y.prom,23.2],[36.2,Y.prom,24.4],[46.0,Y.prom+(yOut-Y.prom)*0.30,25.2]);
+  }
+
+  // Feathered Ma Hang Park coastal woodland embankment behind Murray House (-Z West & -X SW):
+  // On map: slopes smoothly to y=0.02 & alpha-feathers into basemap. In viewer: 100% solid opaque wooded slope down to ground +
+  // flat ground-hugging faded outer grass skirt (studio_only_road_extension) so eye-level 274°/319° is solid & orbit/north melts cleanly!
   if(onMap){
-    face(ground,promPave,[41.0,Y.prom,-15.5],[44.5,Y.prom,15.5],[50.5,0.02,15.8],[47.5,0.02,-18.0]);
-    face(ground,hillGreen,[-46.0,Y.prom,-15.5],[41.0,Y.prom,-15.5],[42.5,0.02,-25.5],[-51.0,0.02,-25.5]);
-    face(ground,hillGreen,[-48.0,Y.prom,14.5],[-46.0,Y.prom,-15.5],[-51.0,0.02,-25.5],[-55.5,0.02,11.0]);
+    face(ground,hillGreen,[-46.0,Y.prom,-15.5],[39.5,Y.prom,-15.5],[45.5,0.02,-26.5],[-52.0,0.02,-26.5]);
+    face(ground,hillGreen,[-48.0,Y.prom,14.5],[-46.0,Y.prom,-15.5],[-52.0,0.02,-26.5],[-56.5,0.02,11.0]);
   }else{
-    // Broad solid Ma Hang Park wooded embankment plateau (z = -17.5..-21.8 at y = 5.3 m) sloping organically to y = 0 at z = -27.5!
-    // Guarantees EVERY west banyan & broadleaf tree trunk/root sits deeply embedded inside solid earth (ZERO floating roots at 319°!)
-    const P0=[-46.0,Y.prom,-15.5], P1=[36.0,Y.prom,-15.5], P2=[41.0,Y.prom,-15.5], PSW=[-48.0,Y.prom,14.5];
-    const T0=[-45.5,Y.prom+1.75,-18.2], T1=[31.0,Y.prom+1.75,-18.2];
-    const R0=[-45.5,Y.prom+1.75,-22.2], R1=[30.0,Y.prom+1.75,-22.2];
-    const G0=[-51.5,0.0,-27.4], G1=[36.5,0.0,-27.4], G2=[41.0,0.0,-15.5];
-    const G3=[-55.5,0.0,-13.0], G4=[-54.8,0.0,11.2], G5=[-48.0,0.0,14.5];
-    // Rise from promenade to broad plateau, flat wooded terrace top, and sloped back down to y = 0
+    const P0=[-46.0,Y.prom,-15.5], P1=[34.5,Y.prom,-15.5], P2=[39.5,Y.prom,-15.5], PSW=[-48.0,Y.prom,14.5];
+    const T0=[-45.5,Y.prom+1.75,-18.2], T1=[29.0,Y.prom+1.75,-18.2];
+    const R0=[-45.5,Y.prom+1.75,-22.2], R1=[28.0,Y.prom+1.75,-22.2];
+    const B0=[-51.5,-0.02,-26.8], B1=[35.5,-0.02,-26.8], B2=[39.5,Y.prom,-15.5];
+    const B3=[-53.0,-0.02,-13.0], B4=[-53.0,-0.02,11.5], B5=[-48.0,-0.02,14.5];
+    // 100% OPAQUE solid wooded hillside down to ground (ZERO see-through ghosting in 274°/319° eye-level views!)
     face(ground,hillGreen,P0,P1,T1,T0);
     face(ground,hillGreen,T0,T1,R1,R0);
-    face(ground,hillGreen,R1,G1,G0,R0);
-    // North-west tapered closure into promenade corner
+    face(ground,hillGreen,R1,B1,B0,R0);
     face(ground,hillGreen,P1,P2,T1);
     face(ground,hillGreen,P2,R1,T1);
-    face(ground,hillGreen,P2,G1,R1);
-    face(ground,hillGreen,P2,G2,G1);
-    // West & SW headland slope tapering smoothly into coastal boulders
-    face(ground,hillGreen,R0,G0,G3);
-    face(ground,hillGreen,T0,R0,G3);
-    face(ground,hillGreen,P0,T0,G3);
-    face(ground,hillGreen,P0,G3,G4,PSW);
-    face(ground,hillGreen,PSW,G4,G5);
+    face(ground,hillGreen,P2,B1,R1);
+    face(ground,hillGreen,R0,B0,B3);
+    face(ground,hillGreen,T0,R0,B3);
+    face(ground,hillGreen,P0,T0,B3);
+    face(ground,hillGreen,P0,B3,B4,PSW);
+    face(ground,hillGreen,PSW,B4,B5);
+    // Ground-hugging alpha-faded outer grass skirt dissolving seamlessly outward into dark viewer backdrop
+    const skirtG=new T.Group();
+    skirtG.name="studio_only_road_extension";
+    ground.add(skirtG);
+    const S0=[-59.5,-0.04,-34.5], S1=[43.5,-0.04,-34.5], S2=[46.0,-0.04,-17.5];
+    const S3=[-60.5,-0.04,-13.0], S4=[-60.0,-0.04,11.0];
+    face(skirtG,hillSkirt,B1,S1,S0,B0);
+    face(skirtG,hillSkirt,B2,S2,S1,B1);
+    face(skirtG,hillSkirt,B0,S0,S3,B3);
+    face(skirtG,hillSkirt,B3,S3,S4,B4);
   }
 
   // Promenade seawall low granite parapet & brushed stainless coastal railing STRICTLY on sea-facing edges!
@@ -1008,81 +1087,80 @@ window.buildMurrayHouse=detail=>{
       return dz<5.5 ? (3.25-(dz/5.5)*1.80) : Math.max(0.18, 1.45-((dz-5.5)/6.0)*1.55);
     };
 
-    // Tier A: Upper seawall crest armor blocks tightly hugging the seawall toe (96 dense blocks)
-    const nCrest=far?26:96;
+    // Tier A: Upper inner seawall armor stones — SMALLER densely packed angular warm-beige granite blocks behind the headland (38.jpg, 36.jpg!)
+    const nCrest=far?24:102;
     for(let i=0;i<nCrest;i++){
-      const x=-34.5+70.2*(i/nCrest)+(rng()-0.5)*1.2;
-      const z=coastZ(x)+0.65+rng()*2.4;
-      const sc=rng()<0.35?(0.52+rng()*0.36):rng()<0.82?(0.86+rng()*0.52):(1.34+rng()*0.48);
-      const y=slopeY(x,z)+sc*0.18;
-      const kind=rng()<0.44?1:0;
-      const cr=rng(), mi=cr<0.30?0:cr<0.52?1:cr<0.74?2:cr<0.90?3:4;
-      putRock(kind,x,y,z,sc*(0.85+rng()*0.45),sc*(0.62+rng()*0.38),sc*(0.82+rng()*0.44),(rng()-0.5)*0.65,rng()*pi*2,(rng()-0.5)*0.65,mi);
-    }
-    // Tier B: Densely interlocked mid-to-lower multi-scale riprap slope (240 blocks seated strictly on embankment!)
-    const nMid=far?52:240;
-    for(let i=0;i<nMid;i++){
-      const x=-35.0+70.6*(i/nMid)+(rng()-0.5)*2.0;
-      const frac=0.16+rng()*0.78;
-      const z=coastZ(x)+1.2+frac*9.4+(rng()-0.5)*1.2;
-      const roll=rng();
-      const sc=roll<0.36?(0.46+rng()*0.34):roll<0.82?(0.82+rng()*0.58):(1.38+rng()*0.62);
-      const y=slopeY(x,z)+sc*0.14;
-      const kind=rng()<0.46?1:0;
-      const cr=rng(), mi=cr<0.30?0:cr<0.52?1:cr<0.76?2:cr<0.91?3:4;
-      putRock(kind,x,y,z,sc*(0.84+rng()*0.48),sc*(0.58+rng()*0.38),sc*(0.80+rng()*0.46),(rng()-0.5)*0.72+frac*0.18,rng()*pi*2,(rng()-0.5)*0.70,mi);
-    }
-    // Tier C: Waterline submerged-toe boulders & cobbles breaking sea edge cleanly (68 blocks, tightly grounded!)
-    const nEdge=far?20:68;
-    for(let i=0;i<nEdge;i++){
-      const x=-34.0+69.2*(i/nEdge)+(rng()-0.5)*1.8;
-      const z=coastZ(x)+9.6+rng()*2.6;
-      const sc=0.48+rng()*0.95;
-      const y=0.22+rng()*0.45;
+      const x=-34.5+70.2*(i/nCrest)+(rng()-0.5)*1.0;
+      const z=coastZ(x)+0.45+rng()*2.3;
+      const headBias=Math.max(0,(-20-x)/22); // smaller along inner/north seawall, stepping up toward headland
+      const sc=(0.52+rng()*0.40)*(1+headBias*0.36);
+      const y=slopeY(x,z)+sc*0.05;
       const kind=rng()<0.52?1:0;
-      putRock(kind,x,y,z,sc*(0.88+rng()*0.48),sc*(0.48+rng()*0.34),sc*(0.84+rng()*0.44),(rng()-0.5)*0.50,rng()*pi*2,(rng()-0.5)*0.50,Math.floor(rng()*5));
+      const cr=rng(), mi=cr<0.32?0:cr<0.58?1:cr<0.78?2:cr<0.92?3:4;
+      putRock(kind,x,y,z,sc*(0.90+rng()*0.42),sc*(0.64+rng()*0.34),sc*(0.86+rng()*0.40),(rng()-0.5)*0.68,rng()*pi*2,(rng()-0.5)*0.68,mi);
+    }
+    // Tier B: Mid-to-lower angular granite riprap slope — densely packed smaller stones behind & north, stepping up to larger angular blocks near the headland!
+    const nMid=far?48:240;
+    for(let i=0;i<nMid;i++){
+      const x=-35.0+70.6*(i/nMid)+(rng()-0.5)*1.6;
+      const frac=0.14+rng()*0.80;
+      const z=coastZ(x)+0.95+frac*9.4+(rng()-0.5)*1.0;
+      const headBias=Math.max(0,(-16-x)/26)*0.55 + frac*0.35;
+      const roll=rng();
+      const baseSc=roll<0.40?(0.52+rng()*0.32):roll<0.85?(0.78+rng()*0.42):(1.10+rng()*0.44);
+      const sc=baseSc*(0.80+headBias*0.64);
+      const y=slopeY(x,z)+sc*0.04;
+      const kind=rng()<0.48?1:0;
+      const cr=rng(), mi=cr<0.32?0:cr<0.58?1:cr<0.78?2:cr<0.92?3:4;
+      putRock(kind,x,y,z,sc*(0.88+rng()*0.44),sc*(0.62+rng()*0.34),sc*(0.84+rng()*0.42),(rng()-0.5)*0.75+frac*0.18,rng()*pi*2,(rng()-0.5)*0.72,mi);
+    }
+    // Tier C: Waterline tidal angular rocks turning dark yellow-brown near sea level (38.jpg, 36.jpg!)
+    const nEdge=far?18:68;
+    for(let i=0;i<nEdge;i++){
+      const x=-34.0+69.2*(i/nEdge)+(rng()-0.5)*1.5;
+      const z=coastZ(x)+9.3+rng()*2.6;
+      const headBias=Math.max(0,(-16-x)/26);
+      const sc=(0.56+rng()*0.68)*(0.84+headBias*0.64);
+      const y=0.28+rng()*0.46;
+      const kind=rng()<0.52?1:0;
+      putRock(kind,x,y,z,sc*(0.90+rng()*0.44),sc*(0.54+rng()*0.34),sc*(0.86+rng()*0.42),(rng()-0.5)*0.54,rng()*pi*2,(rng()-0.5)*0.54,Math.floor(rng()*5));
     }
 
-    // Iconic massive sea-worn coastal granite headland outcrops NE of Blake Pier bridge + SW headland toe (38.jpg, 33.jpg!)
+    // MASSIVE ANGULAR GRANITE BOULDERS CONCENTRATED ON THE HEADLAND POINT jutting into Stanley Bay (38.jpg, 36.jpg!)
+    // Dramatic bold angular granite blocks seated deeply in the water at the cape tip, with smaller fractured rubble behind them!
     const capeOutcrops=[
-      [-48.2, 1.95, 38.2, 2.25, 1.65, 2.00,  0.12, 0.62, -0.14, 1],
-      [-52.6, 1.70, 41.6, 2.55, 1.75, 2.25, -0.14, 2.15,  0.10, 0],
-      [-43.5, 1.55, 39.8, 2.05, 1.50, 1.80,  0.16, 4.10, -0.12, 2],
-      [-56.2, 1.25, 44.6, 2.05, 1.35, 1.85, -0.10, 1.25,  0.14, 1],
-      [-50.4, 1.35, 34.8, 1.95, 1.35, 1.75,  0.14, 3.45, -0.14, 3],
-      [-58.0, 1.15, 39.6, 2.10, 1.28, 1.85, -0.12, 5.12,  0.10, 0],
-      [-46.0, 1.00, 43.6, 1.80, 1.12, 1.60,  0.18, 0.95,  0.12, 4],
-      [-53.6, 0.90, 47.0, 1.65, 1.00, 1.48, -0.10, 2.85, -0.16, 1],
-      // SW rocky headland outcrop cluster anchored tightly against the headland shore & pier approach seawall
-      [-51.8, 1.45, 13.8, 2.05, 1.40, 1.85,  0.12, 1.72, -0.10, 1],
-      [-55.2, 1.15, 16.5, 2.15, 1.30, 1.85, -0.12, 4.42,  0.12, 0],
-      [-58.0, 0.95, 20.0, 1.95, 1.18, 1.75,  0.10, 0.35, -0.12, 3],
-      [-53.8, 1.10, 22.4, 1.85, 1.20, 1.65, -0.14, 3.12,  0.10, 2],
+      [-48.0, 1.92, 38.2, 2.55, 1.85, 2.25,  0.14, 0.62, -0.16, 0],
+      [-52.6, 1.66, 41.6, 2.85, 1.95, 2.50, -0.16, 2.15,  0.12, 1],
+      [-43.2, 1.52, 39.8, 2.35, 1.70, 2.05,  0.18, 4.10, -0.14, 2],
+      [-56.4, 1.24, 44.8, 2.30, 1.55, 2.05, -0.12, 1.25,  0.16, 0],
+      [-50.4, 1.30, 34.8, 2.20, 1.50, 1.95,  0.14, 3.45, -0.14, 1],
+      [-58.4, 1.10, 39.8, 2.35, 1.45, 2.05, -0.14, 5.12,  0.12, 3],
+      [-45.8, 0.96, 43.8, 2.05, 1.28, 1.80,  0.18, 0.95,  0.14, 4],
+      [-53.8, 0.88, 47.4, 1.90, 1.18, 1.68, -0.12, 2.85, -0.18, 1],
+      // Extra prominent seaward headland point boulders matching 38.jpg's bold jutting granite cape!
+      [-40.2, 1.25, 37.6, 2.15, 1.45, 1.90,  0.14, 1.95, -0.12, 0],
+      [-49.5, 0.98, 46.2, 2.10, 1.25, 1.85, -0.15, 3.70,  0.14, 2],
+      // SW rocky headland boulders anchored cleanly beside Blake Pier approach
+      [-51.8, 1.35, 13.8, 2.10, 1.45, 1.90,  0.12, 1.72, -0.10, 1],
+      [-55.2, 1.05, 16.5, 2.20, 1.35, 1.90, -0.12, 4.42,  0.12, 0],
+      [-58.0, 0.88, 20.0, 2.00, 1.22, 1.80,  0.10, 0.35, -0.12, 3],
+      [-53.8, 1.00, 22.4, 1.90, 1.25, 1.70, -0.14, 3.12,  0.10, 2],
     ];
     for(const [rx,ry,rz,sx,sy,sz,ax,ay,az,mi] of capeOutcrops){
       putRock(2,rx,ry,rz,sx,sy,sz,ax,ay,az,mi);
     }
-    // Smaller granite chinking blocks tightly bridging the headland outcrops to the seawall + covering cape mound (38.jpg!)
+    // Angular headland chinking blocks + smaller fractured inner granite stones bridging cape to seawall & Blake Pier wall corner (38.jpg!)
     if(!far){
-      for(let k=0;k<74;k++){
-        const onSW=k>=60;
-        const onBridge=k>=42&&k<60;
-        const bx=onSW?(-49.5-rng()*8.8):(onBridge?(-34.0-rng()*12.0):(-41.0-rng()*18.5));
-        const bz=onSW?(11.8+rng()*11.0):(onBridge?(29.5+rng()*10.5):(34.0+rng()*13.0));
-        const by=onSW?(0.45+rng()*0.75):(onBridge?(0.65+rng()*1.45):(0.60+rng()*1.35));
-        const sc=0.55+rng()*0.92;
-        putRock(k%2,bx,by,bz,sc*(0.88+rng()*0.45),sc*(0.56+rng()*0.36),sc*(0.84+rng()*0.42),(rng()-0.5)*0.65,rng()*pi*2,(rng()-0.5)*0.65,k%5);
+      for(let k=0;k<78;k++){
+        const onSW=k>=64;
+        const onCorner=k>=54&&k<64;
+        const onBridge=k>=36&&k<54;
+        const bx=onSW?(-49.5-rng()*8.8):(onCorner?(-31.0-rng()*9.0):(onBridge?(-34.0-rng()*12.0):(-41.0-rng()*18.5)));
+        const bz=onSW?(11.8+rng()*11.0):(onCorner?(25.2+rng()*7.2):(onBridge?(29.5+rng()*10.5):(34.0+rng()*13.0)));
+        const by=onSW?(0.45+rng()*0.72):(onCorner?(slopeY(bx,bz)-0.08):(onBridge?(0.62+rng()*1.25):(0.58+rng()*1.30)));
+        const sc=onCorner?(0.62+rng()*0.52):(onBridge?(0.55+rng()*0.65):(0.72+rng()*0.92));
+        putRock(k%2,bx,by,bz,sc*(0.88+rng()*0.45),sc*(0.58+rng()*0.36),sc*(0.84+rng()*0.42),(rng()-0.5)*0.68,rng()*pi*2,(rng()-0.5)*0.68,k%5);
       }
-      // Natural granite coastal boulders embedded into the West/SW Ma Hang Park hillside slopes (breaks smooth green slope in 274°/319°/229°!)
-      const hillRocks=[
-        [-38,2.0,-23.6,1.8,1.2,1.5],[-28,1.5,-24.8,1.9,1.2,1.6],[-22,1.8,-24.0,2.1,1.3,1.7],
-        [-13,1.4,-25.0,1.8,1.1,1.5],[-6,1.8,-23.8,1.9,1.2,1.6],[4,1.5,-24.9,1.8,1.1,1.5],
-        [14,1.6,-24.0,2.0,1.3,1.6],[22,1.4,-24.8,1.8,1.1,1.5],[28,1.9,-23.4,1.7,1.1,1.4],
-        [-51.0,1.5,-17.5,2.2,1.3,1.8],[-51.8,1.4,-5.5,2.0,1.2,1.6],[-51.5,1.3,5.5,1.9,1.2,1.5]
-      ];
-      hillRocks.forEach(([hx,hy,hz,sx,sy,sz],hi)=>{
-        putRock(hi%2,hx,hy,hz,sx,sy,sz,(hi%3-1)*0.2,hi*1.3,(hi%2-0.5)*0.2,3+(hi%2));
-      });
     }
   }
 

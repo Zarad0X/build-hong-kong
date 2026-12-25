@@ -9,9 +9,9 @@ window.murrayHouseSurfaces=(kit,ctx)=>{
   const {hk}=kit;
   const {
     onMap,atlas,graniteAshlar,graniteCol,graniteTrim,graniteDark,plasterWall,plasterVault,
-    mahogany,ironDark,tileRoof,tileHip,ridgeBuff,promPave,promDark,checkerFloor,concreteDark,
+    mahogany,ironDark,tileRoof,tileHip,ridgeBuff,promPave,promFade,promDark,checkerFloor,concreteDark,
     steelLight,bpIron,bpSteel,bpRoofMat,bpGableLight,bpCeiling,bpDeck,bpFender,bpGranite,
-    bpCorridorWall,winGlass,hillGreen,rockBedMat,rockMats
+    bpCorridorWall,winGlass,hillGreen,hillSkirt,rockBedMat,rockMats
   }=ctx;
 
   const street=window.HK_PROPS.street({hk,detail:atlas?"mapExterior":"viewer"});
@@ -38,12 +38,12 @@ window.murrayHouseSurfaces=(kit,ctx)=>{
       return w.x*mhHash(floor(p.yz*s))+w.y*mhHash(floor(p.xz*s))+w.z*mhHash(floor(p.xy*s));
     }
     float mhJoint(vec2 d,float w,float fw){return (1.-smoothstep(w*.45,w*.55+fw,min(d.x,d.y)))*min(1.,(w*1.2)/(fw+.006));}
-    // Vertical rain & soot streaks running down beneath Murray House ledges & cornices (01.jpg, 29.jpg, 32.jpg)
+    // Vertical dark rain & soot streaks running down beneath Murray House cornices, parapets & capitals (01.jpg 2025-02!)
     float mhStreaks(vec3 p,vec2 q){
-      float e[5];e[0]=19.20;e[1]=18.45;e[2]=13.55;e[3]=8.75;e[4]=6.95;
-      float a=mhVal(vec2(q.x*4.6,p.y*.06+2.)),b=mhVal(vec2(q.x*1.2,7.)),c=mhVal(vec2(q.x*15.,p.y*.38)),r=0.;
-      float reach=.22+2.05*a*a*b,wet=smoothstep(.38,.78,a*.58+c*.26+b*.24);
-      for(int i=0;i<5;i++){float d=e[i]-p.y;if(d>0.&&d<2.6)r=max(r,wet*.82*(1.-smoothstep(0.,reach,d))+.28*exp(-d*7.0));}
+      float e[6];e[0]=19.20;e[1]=18.45;e[2]=17.30;e[3]=13.55;e[4]=12.55;e[5]=8.75;
+      float a=mhVal(vec2(q.x*4.4,p.y*.06+2.)),b=mhVal(vec2(q.x*1.1,7.)),c=mhVal(vec2(q.x*14.,p.y*.36)),r=0.;
+      float reach=.28+2.25*a*a*b,wet=smoothstep(.30,.74,a*.56+c*.28+b*.24);
+      for(int i=0;i<6;i++){float d=e[i]-p.y;if(d>0.&&d<2.8)r=max(r,wet*.90*(1.-smoothstep(0.,reach,d))+.34*exp(-d*6.2));}
       return r;
     }
     // Authentic warm golden column-base & pier-base upward architectural floodlighting at night (18.jpg, 41.jpg!)
@@ -73,9 +73,8 @@ window.murrayHouseSurfaces=(kit,ctx)=>{
   `;
   const shade=(m,key,code,extra={})=>hk.shader(m,"mh-"+key,HOLD+code,{mhNight:nightUniform,...extra},DECL);
 
-  // 1. MURRAY HOUSE RUSTICATED NUMBERED-BLOCK HONG KONG GRANITE ASHLAR (01.jpg, 31.jpg, 32.jpg!)
-  //    Aligned radiating flat-arch voussoirs strictly inside the single lintel course over doorway openings!
-  shade(graniteAshlar,"ashlar-v3",`
+  // 1. MURRAY HOUSE COOL WEATHERED GREY-BEIGE HONG KONG GRANITE ASHLAR WITH DARK JOINT SEEPAGE & RAIN STAINS (01.jpg 2025-02!)
+  shade(graniteAshlar,"ashlar-v4",`
     float cH=0.44,cW=0.94;
     float yRel=hkPos.y-4.10;
     float row=floor(yRel/cH);
@@ -84,58 +83,63 @@ window.murrayHouseSurfaces=(kit,ctx)=>{
     vec2 f=vec2(fract(q.x/cW+shift),fract(yRel/cH));
     vec2 d=min(f,1.-f)*vec2(cW,cH);
     float isWall=step(abs(n.y),.65);
-    // Cleanly bounded single-course radiating flat-arch voussoirs directly above G/F doorway lintels (y = 7.64..8.22 m, 31.jpg, 32.jpg!)
+    // Single-course radiating flat-arch voussoirs aligned tightly to the narrower G/F doorway openings (y = 7.64..8.20 m!)
     float inLintel=step(7.64,hkPos.y)*step(hkPos.y,8.20)*isWall;
-    float bayPitch=abs(n.x)>.65?4.04:3.59;
+    float bayPitch=abs(n.x)>.65?4.04:3.594;
     float bayOff=abs(n.x)>.65?(hkPos.z+10.10):(hkPos.x+31.04);
     float bLocal=fract(bayOff/bayPitch)-.5;
-    float inOpening=step(abs(bLocal),.34)*inLintel;
-    // Only horizontal bed joints at lintel top/bottom + clean radiating wedge joints within opening (zero mismatched vertical seams!)
+    float inOpening=step(abs(bLocal),.22)*inLintel;
     float hBed=mhJoint(vec2(9.,min(abs(hkPos.y-7.65),abs(hkPos.y-8.19))),.018,fw)*inOpening;
     float angU=(bLocal*bayPitch)/max(0.55+(hkPos.y-7.65)*0.48,0.4);
-    float vFrac=fract(angU/0.46+.5);
-    float vJoin=mhJoint(vec2(min(vFrac,1.-vFrac)*0.46,9.),.015,fw)*inOpening;
-    float regJoint=mhJoint(d,.020,fw)*(1.-inOpening);
+    float vFrac=fract(angU/0.44+.5);
+    float vJoin=mhJoint(vec2(min(vFrac,1.-vFrac)*0.44,9.),.015,fw)*inOpening;
+    float regJoint=mhJoint(d,.022,fw)*(1.-inOpening);
     float joint=max(regJoint,max(hBed,vJoin));
-    // Crisp beveled edge highlight & lower mortar shadow
+    // Dark damp water-seepage stain leaching slightly below horizontal stone mortar joints (01.jpg!)
+    float seamDrip=exp(-max((1.-f.y)*cH,0.)*16.0)*(.35+.65*mhVal(vec2(q.x*3.8,row*2.1)))*isWall*(1.-inOpening);
     float bevelHi=smoothstep(.010,.032,f.y*cH)*(1.-smoothstep(.032,.075,f.y*cH))*isWall*near*(1.-inOpening);
     float bevelLo=smoothstep(.010,.030,(1.-f.y)*cH)*(1.-smoothstep(.030,.070,(1.-f.y)*cH))*isWall*near*(1.-inOpening);
-    // Numbered-block stone tonal variation + bold coarse Hong Kong granite salt-and-pepper biotite speckle
+    // Cool weathered grey-beige numbered-block variation (ZERO yellow shift!) + crisp Hong Kong granite crystal speckle
     float h1=mhHash(vec2(col,row)),h2=mhHash(vec2(col*3.7+11.,row*5.3+2.));
-    vec3 blkTone=mix(vec3(.86,.88,.92),vec3(1.12,1.03,.91),h1)*(.82+.30*h2);
-    float speck=(mhHash(floor(q*145.))-.5)*.30+(mhVal(q*44.)-.5)*.20+(mhVal(q*11.)-.5)*.12;
+    vec3 blkTone=mix(vec3(.86,.88,.91),vec3(1.03,1.01,.97),h1)*(.82+.28*h2);
+    float speck=(mhHash(floor(q*145.))-.5)*.30+(mhVal(q*44.)-.5)*.20+(mhVal(q*11.)-.5)*.14;
     float run=mhStreaks(hkPos,q)*isWall;
-    float damp=exp(-max(hkPos.y-4.10,0.)*1.05)*(.38+.55*mhVal(q*vec2(2.6,1.2)));
-    float topGrime=smoothstep(.65,.95,n.y)*(.18+.26*mhVal(q*2.4));
-    outgoingLight*=blkTone*(1.+near*speck+.055*bevelHi-.065*bevelLo);
-    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.22,.21,.19),clamp(joint*.84,0.,1.));
-    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.52,.50,.44),clamp(run*.68+damp*.42+topGrime,0.,.84));
+    float damp=exp(-max(hkPos.y-4.10,0.)*1.00)*(.42+.55*mhVal(q*vec2(2.6,1.2)));
+    float topGrime=smoothstep(.65,.95,n.y)*(.22+.28*mhVal(q*2.4));
+    outgoingLight*=blkTone*(1.+near*speck+.050*bevelHi-.065*bevelLo);
+    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.18,.18,.17),clamp(joint*.88,0.,1.));
+    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.40,.40,.37),clamp(run*.80+seamDrip*.36+damp*.46+topGrime,0.,.88));
     outgoingLight+=diffuseColor.rgb*mhNightWash(hkPos,n);
   `);
 
-  // 2. WEATHERED GRANITE COLUMNS, CORNICES, BALUSTERS, URNS & SOOT-WEATHERED CHIMNEYS (29.jpg, 32.jpg, 28.jpg!)
-  for(const [matRef,key,seamStep] of [[graniteCol,"col-v3",1.32],[graniteTrim,"trim-v3",1.18],[graniteDark,"dark-v3",1.10]]){
+  // 2. COOL WEATHERED GREY-BEIGE GRANITE COLUMNS, CAPITALS, CORNICES, BALUSTERS & CHIMNEYS (01.jpg 2025-02!)
+  for(const [matRef,key,seamStep] of [[graniteCol,"col-v4",1.32],[graniteTrim,"trim-v4",1.18],[graniteDark,"dark-v4",1.10]]){
     shade(matRef,key,`
       float isWall=step(abs(n.y),.65);
       float row=floor(q.y/0.52),col=floor((q.x+mod(row,2.)*0.42)/${seamStep.toFixed(2)});
       vec2 f=vec2(fract((q.x+mod(row,2.)*0.42)/${seamStep.toFixed(2)}),fract(q.y/0.52));
       float isBand=step(17.25,hkPos.y)*step(hkPos.y,19.4)+step(hkPos.y,4.90)+step(8.20,hkPos.y)*step(hkPos.y,8.85)+step(13.00,hkPos.y)*step(hkPos.y,13.65);
-      float vJoint=mhJoint(vec2(min(f.x,1.-f.x)*${seamStep.toFixed(2)},9.),.012,fw)*min(1.,isBand)*isWall;
-      float hJoint=mhJoint(vec2(9.,min(f.y,1.-f.y)*0.52),.010,fw)*step(17.30,hkPos.y)*step(hkPos.y,19.4)*isWall;
+      float vJoint=mhJoint(vec2(min(f.x,1.-f.x)*${seamStep.toFixed(2)},9.),.014,fw)*min(1.,isBand)*isWall;
+      float hJoint=mhJoint(vec2(9.,min(f.y,1.-f.y)*0.52),.012,fw)*step(17.30,hkPos.y)*step(hkPos.y,19.4)*isWall;
       float h1=mhHash(vec2(col,row));
-      vec3 blk=mix(vec3(.92,.93,.94),vec3(1.07,1.02,.94),h1);
-      // Pronounced coarse Hong Kong granite crystal speckle visible up close on columns, urns & balusters (29.jpg, 32.jpg!)
-      float grain=(mhTriHash(hkPos,n,155.)-.5)*.28+(mhTriVal(hkPos,n,46.)-.5)*.20+(mhTriVal(hkPos,n,9.5)-.5)*.12;
+      // Cool weathered grey-beige granite block tone (zero yellow cast!)
+      vec3 blk=mix(vec3(.89,.91,.93),vec3(1.03,1.01,.98),h1);
+      float grain=(mhTriHash(hkPos,n,155.)-.5)*.30+(mhTriVal(hkPos,n,46.)-.5)*.22+(mhTriVal(hkPos,n,9.5)-.5)*.14;
+      // Heavy dark rainwater staining beneath cornices, stringcourses & balustrades (01.jpg!)
       float run=mhStreaks(hkPos,q)*isWall;
-      float grimeTop=smoothstep(.60,.95,n.y)*(.18+.28*mhVal(hkPos.xz*3.2));
-      float colFoot=(1.-smoothstep(0.,.55,min(abs(hkPos.y-8.75),abs(hkPos.y-13.55))))*.22*(.4+.6*mhVal(q*4.));
-      // Authentic chimney weathering & dark soot patina around upper chimney crowns & twin octagonal pots (y > 22.8 m, 28.jpg!)
+      float grimeTop=smoothstep(.58,.95,n.y)*(.24+.32*mhVal(hkPos.xz*3.2));
+      // Pronounced dark water patina on 1/F Doric & 2/F Ionic column capitals (柱頭) & upper column necks (01.jpg!)
+      float cap1=smoothstep(11.75,12.52,hkPos.y)*step(hkPos.y,12.62);
+      float cap2=smoothstep(16.55,17.28,hkPos.y)*step(hkPos.y,17.38);
+      float capStain=max(cap1,cap2)*(.42+.52*mhTriVal(hkPos,n,5.2));
+      float colFoot=(1.-smoothstep(0.,.65,min(abs(hkPos.y-8.75),abs(hkPos.y-13.55))))*.28*(.45+.55*mhVal(q*4.));
+      // Authentic chimney weathering & dark soot patina around upper chimney crowns & twin octagonal pots
       float chimZone=smoothstep(22.6,23.6,hkPos.y);
-      float chimSoot=chimZone*(smoothstep(24.0,25.1,hkPos.y)*.55+.22*mhTriVal(hkPos,n,2.8));
-      outgoingLight*=mix(vec3(1.),blk,min(1.,isBand)*.88)*(1.+near*grain+.08*(mhTriVal(hkPos,n,2.4)-.5));
-      outgoingLight=mix(outgoingLight,outgoingLight*vec3(.32,.31,.28),clamp(max(vJoint,hJoint)*.70,0.,1.));
-      outgoingLight=mix(outgoingLight,outgoingLight*vec3(.50,.48,.42),clamp(run*.72+grimeTop+colFoot,0.,.84));
-      outgoingLight=mix(outgoingLight,outgoingLight*vec3(.34,.32,.29),clamp(chimSoot,0.,.78));
+      float chimSoot=chimZone*(smoothstep(24.0,25.1,hkPos.y)*.58+.24*mhTriVal(hkPos,n,2.8));
+      outgoingLight*=mix(vec3(1.),blk,min(1.,isBand)*.90)*(1.+near*grain+.10*(mhTriVal(hkPos,n,2.4)-.5));
+      outgoingLight=mix(outgoingLight,outgoingLight*vec3(.26,.26,.25),clamp(max(vJoint,hJoint)*.78,0.,1.));
+      outgoingLight=mix(outgoingLight,outgoingLight*vec3(.38,.38,.35),clamp(run*.82+capStain*.62+grimeTop+colFoot,0.,.88));
+      outgoingLight=mix(outgoingLight,outgoingLight*vec3(.32,.31,.29),clamp(chimSoot,0.,.80));
       outgoingLight+=diffuseColor.rgb*mhNightWash(hkPos,n);
     `);
   }
@@ -301,8 +305,8 @@ window.murrayHouseSurfaces=(kit,ctx)=>{
     outgoingLight=mix(outgoingLight,vec3(.032,.050,.028)*lum0,algae*.85);
   `);
 
-  // 13. STANLEY WATERFRONT PROMENADE BUFF-GREY ROUGH GRANITE + 100% FLUSH DARK RUNNER BANDS (01.jpg, 02.jpg, 4°!)
-  shade(promPave,"prom-pave-v3",`
+  // 13. STANLEY WATERFRONT PROMENADE COOL GREY-BEIGE ROUGH GRANITE + 100% FLUSH RUNNER BANDS & ALPHA-FADED NORTH APRON!
+  const PROM_PAVE_CODE=`
     vec2 p=hkPos.xz;
     float fl=max(length(fwidth(p))*.7,1e-4);
     vec2 g=p/0.82,f=fract(g);
@@ -310,14 +314,22 @@ window.murrayHouseSurfaces=(kit,ctx)=>{
     float h1=mhHash(floor(g));
     float speck=(mhHash(floor(p*145.))-.5)*.22+(mhVal(p*2.4)-.5)*.12;
     float damp=1.-.18*smoothstep(.54,.92,mhVal(p*.32+5.));
-    // 100% FLUSH charcoal granite runner bands matching 01.jpg & 41.jpg (ZERO raised tripping strips!)
-    float onProm=step(.55,n.y)*step(-33.5,p.x)*step(p.x,35.5)*step(11.0,p.y)*step(p.y,21.0);
+    float onProm=step(.55,n.y)*step(-33.5,p.x)*step(p.x,44.0)*step(11.0,p.y)*step(p.y,21.0);
     float longBand=min(1.,step(abs(p.y-13.2),0.24)+step(abs(p.y-17.5),0.24)+step(abs(p.y-20.5),0.24))*onProm;
     float crossBand=step(abs(mod(p.x+4.0,8.0)-4.0),0.24)*onProm;
     float isBand=max(longBand,crossBand);
-    vec3 tone=mix(vec3(1.02,.98,.91),vec3(.42,.45,.48),isBand);
-    outgoingLight*=tone*(.90+.18*h1+near*speck)*damp*(1.-.45*j);
-    ${onMap?"outgoingLight=mix(outgoingLight,vec3(.009,.028,.042),mhMapLandFade(hkPos)*.96);":""}
+    vec3 tone=mix(vec3(.98,.98,.96),vec3(.42,.45,.48),isBand);
+    outgoingLight*=tone*(.90+.18*h1+near*speck)*damp*(1.-.46*j);
+  `;
+  shade(promPave,"prom-pave-v4",PROM_PAVE_CODE+(onMap?"outgoingLight=mix(outgoingLight,vec3(.009,.028,.042),mhMapLandFade(hkPos)*.94);":""));
+  // Seamless North (+X) Stanley Plaza apron smoothly dissolving into the dark stage / basemap (ZERO hard cut slab!)
+  shade(promFade,"prom-fade-v4",PROM_PAVE_CODE+`
+    float fx=1.-smoothstep(39.6,${onMap?"53.0":"51.5"},hkPos.x);
+    float fzSea=1.-smoothstep(22.2,25.2,hkPos.z);
+    float fzWest=smoothstep(-18.5,-14.8,hkPos.z);
+    float fadeA=fx*fzSea*fzWest;
+    ${onMap?"outgoingLight=mix(outgoingLight,vec3(.009,.028,.042),(1.-fadeA)*.96);":"outgoingLight=mix(outgoingLight,mix(vec3(.018,.032,.042),vec3(.004,.008,.014),mhNight),(1.-fadeA)*.82);"}
+    diffuseColor.a*=fadeA;
   `);
 
   shade(promDark,"prom-dark-v3",`
@@ -336,49 +348,76 @@ window.murrayHouseSurfaces=(kit,ctx)=>{
     ${onMap?"outgoingLight=mix(outgoingLight,vec3(.009,.028,.042),mhMapLandFade(hkPos)*.96);":""}
   `);
 
-  // 15. TEXTURED ROCKY COASTAL MA HANG PARK WOODLAND TERRAIN (3D TRIPLANAR — ZERO BLURRY SMOOTH OLIVE RAMP!)
-  shade(hillGreen,"hill-v3",`
+  // 15. FEATHERED ROCKY COASTAL MA HANG PARK WOODLAND TERRAIN
+  //     Map: single alpha-feathered slope dissolving seamlessly into dark basemap.
+  //     Viewer: 100% OPAQUE solid wooded hill down to ground + separate flat faded outer grass skirt (ZERO ghosting in 274°/319°!).
+  const HILL_TEX_CODE=`
     float a=mhTriVal(hkPos,n,.32),b=mhTriVal(hkPos,n,1.9),c=mhTriVal(hkPos,n,7.5),d=mhTriHash(hkPos,n,34.);
     vec3 moss=mix(vec3(.028,.052,.020),vec3(.056,.082,.030),a)*(.72+.46*b+.24*(c-.5)+.14*(d-.5));
-    // Exposed rocky Hong Kong coastal granite soil & cliff veins breaking up steeper slopes (274°, 319°, 229°!)
     float rockPatch=smoothstep(.46,.76,mhTriVal(hkPos,n,.55)*0.65+(1.-smoothstep(.40,.84,n.y))*0.65);
     vec3 graniteSoil=mix(vec3(.078,.070,.058),vec3(.125,.114,.096),b)*(.78+.38*c+.20*(d-.5));
     float leafSpeck=smoothstep(.65,.92,c)*.14;
     outgoingLight=mix(moss,graniteSoil,rockPatch*.72)*(1.+leafSpeck)*max(lum0,.35)*1.42;
-    ${onMap?"outgoingLight=mix(outgoingLight,vec3(.009,.028,.042),mhMapLandFade(hkPos)*.97);":""}
-  `);
+  `;
+  shade(hillGreen,"hill-v5",HILL_TEX_CODE+(onMap?`
+    float fWest=smoothstep(-26.2,-17.8,hkPos.z);
+    float fNorth=1.-smoothstep(34.0,44.5,hkPos.x);
+    float fSW=smoothstep(-56.0,-48.5,hkPos.x);
+    float hillA=fWest*fNorth*fSW;
+    outgoingLight=mix(outgoingLight,vec3(.009,.028,.042),(1.-hillA)*.96);
+    diffuseColor.a*=hillA;
+  `:`
+    // Subtle darkening along NW edge behind North conifers & lower foot so opaque hill meets faded outer skirt seamlessly!
+    float fFoot=1.-smoothstep(-0.02,0.75,hkPos.y);
+    float fNW=smoothstep(30.5,39.5,hkPos.x)*smoothstep(-14.5,-22.0,hkPos.z);
+    vec3 stageDark=mix(vec3(.018,.032,.042),vec3(.004,.008,.014),mhNight);
+    outgoingLight=mix(outgoingLight,stageDark,clamp(fFoot*.32+fNW*.68,0.,.80));
+  `));
+  if(!onMap && hillSkirt){
+    shade(hillSkirt,"hill-skirt-v5",HILL_TEX_CODE+`
+      float fWest=smoothstep(-34.0,-26.6,hkPos.z);
+      float fNorth=1.-smoothstep(35.0,45.0,hkPos.x);
+      float fSW=smoothstep(-59.8,-52.5,hkPos.x);
+      float skirtA=fWest*fNorth*fSW;
+      vec3 stageDark=mix(vec3(.018,.032,.042),vec3(.004,.008,.014),mhNight);
+      outgoingLight=mix(outgoingLight,stageDark,clamp(0.32+(1.-skirtA)*.68,0.,1.));
+      diffuseColor.a*=skirtA;
+    `);
+  }
 
-  // 16. COASTAL HONG KONG GRANITE BOULDERS — TRUE 3D TRIPLANAR SPECKLED GRANITE (ZERO STRETCHED WOOD-GRAIN!) + WET ALGAE BAND (38.jpg!)
+  // 16. ANGULAR COASTAL HONG KONG GRANITE BOULDERS — UNIFIED WARM BEIGE + DARK YELLOW-BROWN TIDAL BAND (38.jpg 2023-12, 36.jpg 2021-02!)
   rockMats.forEach((bm,idx)=>{
-    shade(bm,"boulder-v3-"+idx,`
-      // True 3D world-space triplanar biotite/quartz granite crystal grain (ZERO stretching on ANY slope or bevel!)
-      float c1=mhTriHash(hkPos,n,85.)-.5;
-      float c2=mhTriVal(hkPos,n,14.)-.5;
-      float c3=mhTriVal(hkPos+vec3(${(idx*2.3).toFixed(1)},0.,1.7),n,2.1)-.5;
-      // Subtle iron-oxide warm ochre vs cool weathered grey mineral blotches
-      vec3 iron=mix(vec3(.92,.93,.96),vec3(1.12,.99,.86),smoothstep(-.22,.32,c3));
+    shade(bm,"boulder-v5-"+idx,`
+      // True 3D triplanar coarse Hong Kong granite crystal speckle (zero wood-grain stretching!)
+      float c1=mhTriHash(hkPos,n,92.)-.5;
+      float c2=mhTriVal(hkPos,n,16.)-.5;
+      float c3=mhTriVal(hkPos+vec3(${(idx*2.1).toFixed(1)},0.,1.5),n,2.2)-.5;
+      // Tightly harmonized single warm beige-tan granite hue across all boulders (NO contrasting grey/white/orange mix!)
+      vec3 warmVar=mix(vec3(.96,.93,.88),vec3(1.06,1.00,.91),smoothstep(-.25,.35,c3));
       float topLit=smoothstep(.45,.90,n.y);
-      float lichen=topLit*smoothstep(.56,.86,mhVal(hkPos.xz*1.6+float(${idx})*5.))*.18;
-      outgoingLight*=iron*(.94+near*.34*c1+.22*c2+.14*c3)*(1.+.08*topLit);
-      outgoingLight=mix(outgoingLight,outgoingLight*vec3(.78,.82,.72),lichen);
-      // Organic tidal wave line matching 38.jpg foreground boulders:
-      // 0.50..1.10 m pale speckled barnacle/oyster zone; 0.0..0.72 m dark wet algae-coated splash zone!
-      float wl=0.70+0.20*mhVal(hkPos.xz*.38+2.1);
-      float barnBand=smoothstep(wl+.35,wl-.04,hkPos.y)*smoothstep(wl-.42,wl-.08,hkPos.y);
-      float shells=smoothstep(.44,.68,mhTriVal(hkPos,n,38.)*.55+mhTriVal(hkPos,n,15.)*.45);
-      outgoingLight=mix(outgoingLight,vec3(.30,.28,.22)*lum0*(.7+.6*mhTriVal(hkPos,n,52.)),barnBand*shells*.64);
-      float wet=smoothstep(wl+.06,0.04,hkPos.y);
-      outgoingLight=mix(outgoingLight,outgoingLight*vec3(.28,.33,.22),wet*.84);
-      ${onMap?"outgoingLight=mix(outgoingLight,vec3(.004,.016,.028),smoothstep(0.18,-0.25,hkPos.y)*.88);":""}
+      outgoingLight*=warmVar*(.93+near*.34*c1+.20*c2+.10*c3)*(1.+.06*topLit);
+      // Iconic DARK YELLOW-BROWN / OCHRE-UMBER TIDAL WATERLINE RING matching 38.jpg & 36.jpg!
+      // 0.0..1.72 m transitions organically from unified warm beige granite into rich dark yellow-brown near the water!
+      float wl=1.46+0.26*mhVal(hkPos.xz*.35+2.1);
+      float stainBand=smoothstep(wl+.48,wl-.24,hkPos.y);
+      float shells=smoothstep(.44,.70,mhTriVal(hkPos,n,42.)*.55+mhTriVal(hkPos,n,16.)*.45);
+      // Rich dark yellow-brown tidal coat on waterline ring + subtle pale-tan weathered barnacle crust
+      vec3 tidalBrown=vec3(.22,.135,.042)*max(lum0,.55)*(.82+.36*mhTriVal(hkPos,n,12.));
+      outgoingLight=mix(outgoingLight,tidalBrown,stainBand*.84);
+      outgoingLight=mix(outgoingLight,vec3(.42,.32,.17)*max(lum0,.55),stainBand*shells*.24);
+      // Deep wet dark yellow-brown splash rim right at sea level (y < 0.72 m)
+      float wet=smoothstep(0.76,0.02,hkPos.y);
+      outgoingLight=mix(outgoingLight,vec3(.10,.062,.020)*max(lum0,.50),wet*.80);
+      ${onMap?"outgoingLight=mix(outgoingLight,vec3(.004,.016,.028),smoothstep(0.16,-0.25,hkPos.y)*.88);":""}
     `);
   });
 
-  // Solid granite rubble embankment backing under riprap boulders (3D triplanar dark cobble grain — ZERO flat brown!)
-  shade(rockBedMat,"rockbed-v3",`
+  // Solid granite rubble embankment backing under riprap boulders (3D triplanar dark warm cobble shadow — ZERO flat mud!)
+  shade(rockBedMat,"rockbed-v4",`
     float cob=mhTriVal(hkPos,n,2.4),fine=mhTriVal(hkPos,n,11.0),sp=mhTriHash(hkPos,n,68.)-.5;
     float crev=smoothstep(.25,.75,cob);
-    float wet=smoothstep(.95,.05,hkPos.y);
-    outgoingLight*=(.56+.58*crev+.22*(fine-.5)+near*.26*sp)*(1.-.52*wet);
+    float wet=smoothstep(1.40,.15,hkPos.y);
+    outgoingLight*=(.50+.56*crev+.22*(fine-.5)+near*.26*sp)*(1.-.56*wet);
     ${onMap?"outgoingLight=mix(outgoingLight,vec3(.004,.016,.028),smoothstep(0.15,-0.30,hkPos.y)*.90);":""}
   `);
 

@@ -378,12 +378,11 @@ window.murrayHouseDetails=(kit,ctx)=>{
     for(const [tx,tz,th,kind,spread,sd] of woodland){
       G.broadleaf(tx,hillY(tx,tz)-0.45,tz,th,{kind,spread,base:kind==="shrub"?0.15:0.32,seed:sd});
     }
-    // Dense rocky hillside coastal shrubs & ferns breaking up the West/SW slope views (229°, 274°, 319°!)
+    // Dense rocky hillside coastal shrubs & ferns strictly inside opaque solid hill core (ZERO floating shrubs on faded outer skirt!)
     const slopeShrubs=[
-      [-46.2,11.5,41],[-49.0,10.5,42],[-50.8,6.8,43],[-51.2,-1.5,44],[-48.5,-16.0,45],[35.5,-13.5,46],
-      [-40.0,-23.4,47],[-30.0,-23.6,48],[-19.0,-23.8,49],[-7.0,-23.6,50],[6.0,-23.5,51],[18.0,-23.4,52],[27.0,-23.0,53],
-      [-34.0,-25.2,57],[-24.0,-25.4,58],[-14.0,-25.4,59],[-2.0,-25.4,60],[10.0,-25.2,61],[21.0,-25.0,62],
-      [-51.0,-10.0,54],[-51.5,-4.0,55],[-51.2,2.5,56]
+      [-45.8,11.0,41],[-47.8,9.8,42],[-48.5,6.2,43],[-48.6,-1.5,44],[-47.2,-15.5,45],[33.5,-14.0,46],
+      [-39.5,-21.4,47],[-29.5,-21.6,48],[-19.0,-21.8,49],[-7.0,-21.6,50],[6.0,-21.5,51],[18.0,-21.4,52],[27.0,-21.2,53],
+      [-48.4,-10.0,54],[-48.8,-4.5,55],[-48.6,2.2,56]
     ];
     for(const [sx,sz,sd] of slopeShrubs){
       const sy=hillY(sx,sz)-0.20;
@@ -547,13 +546,13 @@ window.murrayHouseDetails=(kit,ctx)=>{
     // ------------------------------------------------------------------
     {
       const r=window.HK_PROPS.roadside({hk,group:ground,seed:"murray-house"});
-      // Classic red HK pillar fire hydrant relocated out into open NE plaza (verified in 41.jpg, NOT jammed against planter!)
-      r.hydrant(mhX1+9.4,mhZ1+4.8,{y:Y.prom,color:"red",heading:0.6});
+      // Classic red HK pillar fire hydrant cleanly inside the opaque NE Stanley Plaza forecourt (41.jpg!)
+      r.hydrant(mhX1+7.0,mhZ1+3.8,{y:Y.prom,color:"red",heading:0.6});
       // Linear dark iron drainage trench grates flush along the foot of the 5 NE corner granite steps (01.jpg!)
       for(let gx=16.0;gx<=33.6;gx+=0.62) r.grate(gx,mhZ1+3.10,{y:Y.prom,turn:0});
       for(let gz=mhZ1-6.2;gz<=mhZ1+2.6;gz+=0.62) r.grate(mhX1+3.10,gz,{y:Y.prom,turn:pi/2});
       for(const [cx,cz] of [[24.5,14.8],[12.8,19.4],[-8.4,19.2],[-28.2,16.8]]) r.cover(cx,cz,{y:Y.prom});
-      r.bin(mhX1+6.2,mhZ1-6.4,pi*0.7,{y:Y.prom,color:0x767a7d});
+      r.bin(mhX1+5.6,mhZ1-6.4,pi*0.7,{y:Y.prom,color:0x767a7d});
       r.finish("mh_roadside");
     }
 
@@ -791,7 +790,11 @@ window.murrayHouseDetails=(kit,ctx)=>{
           }
           vec3 c=sum/5.;
           vec2 dp=(p-vec2(-34.,34.))/vec2(215.,175.);
-          float alpha=smoothstep(1.0,0.40,length(dp));
+          // Mask ocean smoothly on landward North (+X, Stanley Plaza) & West (-Z, Ma Hang Park) with wide silky feather (ZERO hard water seam!)
+          float coast=mix(10.0, 21.5+max(p.x-36.0,0.)*0.16, smoothstep(24.0,42.0,p.x));
+          coast=mix(coast, -22.0, smoothstep(-44.0,-68.0,p.x));
+          float seaSide=smoothstep(coast-6.0, coast+14.0, p.y);
+          float alpha=smoothstep(1.0,0.40,length(dp))*seaSide;
           gl_FragColor=vec4(c,alpha);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
@@ -804,7 +807,10 @@ window.murrayHouseDetails=(kit,ctx)=>{
           vertexShader:"varying vec3 q;void main(){vec4 a=modelMatrix*vec4(position,1.);q=a.xyz;gl_Position=projectionMatrix*viewMatrix*a;}",
           fragmentShader:`uniform float dark;varying vec3 q;void main(){
             vec2 dp=(q.xz-vec2(-34.,34.))/vec2(205.,168.);
-            float a=smoothstep(1.0,0.38,length(dp));
+            float coast=mix(10.0, 21.5+max(q.x-36.0,0.)*0.16, smoothstep(24.0,42.0,q.x));
+            coast=mix(coast, -22.0, smoothstep(-44.0,-68.0,q.x));
+            float seaSide=smoothstep(coast-6.0, coast+14.0, q.z);
+            float a=smoothstep(1.0,0.38,length(dp))*seaSide;
             gl_FragColor=vec4(mix(vec3(.004,.018,.029),vec3(.002,.008,.014),dark),a*.92);
             #include <tonemapping_fragment>
             #include <colorspace_fragment>

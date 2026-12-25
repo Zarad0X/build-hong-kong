@@ -1,0 +1,53 @@
+{
+  "id": "che-kung-temple",
+  "name": "沙田車公廟",
+  "short": "車公廟",
+  "english": "Sha Tin Che Kung Temple",
+  "district": "沙田",
+  "year": 1994,
+  "builder": "buildCheKungTemple",
+  "order": 1040,
+  "coordinates": [114.1829285,22.3734065],
+  "heading": 52.75,
+  "height": 19,
+  "breadth": 80,
+  "color": "#5f776a",
+  "props": ["tree", "topiary", "garden"],
+  "shape": "大圍車公廟路中軸宮殿式廟宇，朱紅折角迴廊環抱香火庭院、石將軍像、鐘鼓樓與點香亭，主殿綠瓦雙龍戲珠內奉車公金像與銅風車，後接青磚車公古廟。",
+  "credit": "車公廟路七號 · 華人廟宇委員會管理 · 1994年新殿 / 二級歷史建築車公古廟",
+  "builtBy": "bclz19",
+  "sources": [
+    ["全廟地界與主殿輪廓","https://www.openstreetmap.org/way/137331553"],
+    ["迴廊鐘鼓樓與古廟輪廓","https://www.openstreetmap.org/way/137331592"],
+    ["車公殿與點香亭實景（2018）","https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_201810.jpg"],
+    ["正門牌樓與車公廟匾實景（2025）","https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_01.jpg"],
+    ["鐘樓實景（2018）","https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_Bell_Tower_201810.jpg"],
+    ["殿內車公金像與大鼓實景（2018）","https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_Interior_201810.jpg"],
+    ["車公古廟青磚山牆實景（2012）","https://commons.wikimedia.org/wiki/File:HK_Shatin_Old_CheKungTemple.JPG"]
+  ],
+  "views": [
+    ["overview","全廟中軸"],
+    ["entrance","正門牌樓"],
+    ["courtyard","香火庭院與將軍像"],
+    ["main","車公殿正立面"],
+    ["sanctuary","殿內金像與銅風車"],
+    ["towers","鐘鼓樓與迴廊"],
+    ["old","車公古廟"],
+    ["rear","側面與屋脊龍飾"],
+    ["night","夜間點燈"]
+  ],
+  "scenery": ["ck_ground","ck_planting","ck_night"],
+  "shadows": true,
+  "viewerLight": {
+    "study": true,
+    "bias": 0.04,
+    "reach": {"*": 66, "overview": 94, "rear": 82},
+    "follow": "xz"
+  },
+  "closeUp": [48,26,64],
+  "azimuth": 0.52,
+  "focusZoom": 16.55,
+  "pinBearing": 34,
+  "pinCoordinates": [114.18222,22.37242],
+  "mapShot": [6,16,54,44,17.5]
+}

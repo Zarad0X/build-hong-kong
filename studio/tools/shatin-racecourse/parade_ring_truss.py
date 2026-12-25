@@ -1,11 +1,11 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/shatin-racecourse/parade_ring_truss.py -- src/landmarks/shatin-racecourse/close/parade-ring-truss.js
 
-Sculpt one heavy 3D triangular tubular steel space-truss arch spine, paired saddling-side V-struts,
+Sculpt one dense 3D triangular tubular steel space-truss arch spine, paired saddling-side V-struts,
 and bold outward-leaning twin-mast cable-stayed pylon for the Sha Tin Racecourse Parade Ring Roof
 (2004, Aedas LPT / MHS), instanced x6 across the 5 bays at 24.4 m spacing.
-Reshaped in Round 2 to match the sleek low airfoil sweep, towering thick pylons, deep 3D space truss,
-and bold paired white V-struts verified in ShaTinRaceCourse_Front.jpg, Parade_Ring_(6834953843).jpg,
-and Sha_Tin_Racecourse_Covered_Parade_Ring_2014.jpg.
+Upgraded in Round 3 with much denser space-frame truss web bays (28 segments + counter-diagonals +
+transverse purlin cantilever outriggers) matching Parade_Ring_(6834953843).jpg (2012-01), while
+preserving the exact praised sleek airfoil profile.
 """
 import sys
 sys.dont_write_bytecode = True
@@ -63,10 +63,10 @@ def add_box(cx, cy, cz, sx, sy, sz):
         v.co.z = v.co.z * sz + cz
 
 
-# 1. Heavy 3D triangular tubular steel space-truss arch spine spanning 97 m NW-SE
-segs = 18
-truss_h = 2.68
-truss_hw = 1.14
+# 1. Dense 3D triangular tubular steel space-truss arch spine spanning 97 m NW-SE (28 crisp bays!)
+segs = 28
+truss_h = 2.85
+truss_hw = 1.24
 
 top_l, top_r, bot_c = [], [], []
 for i in range(segs + 1):
@@ -79,19 +79,28 @@ for i in range(segs + 1):
     bot_c.append((0.0, by, z_top - depth))
 
 for i in range(segs):
-    add_strut(top_l[i], top_l[i + 1], 0.28, 0.28, 6)
-    add_strut(top_r[i], top_r[i + 1], 0.28, 0.28, 6)
-    add_strut(bot_c[i], bot_c[i + 1], 0.32, 0.32, 6)
-    # Transverse triangle ring + dense 3D spatial web diagonals
-    add_strut(top_l[i], top_r[i], 0.16, 0.16, 4)
-    add_strut(top_l[i], bot_c[i], 0.17, 0.17, 4)
-    add_strut(top_r[i], bot_c[i], 0.17, 0.17, 4)
-    add_strut(top_l[i], bot_c[i + 1], 0.15, 0.15, 4)
-    add_strut(top_r[i], bot_c[i + 1], 0.15, 0.15, 4)
+    add_strut(top_l[i], top_l[i + 1], 0.27, 0.27, 6)
+    add_strut(top_r[i], top_r[i + 1], 0.27, 0.27, 6)
+    add_strut(bot_c[i], bot_c[i + 1], 0.31, 0.31, 6)
+    # Dense triangular ring frame + alternating Warren/X spatial web diagonals
+    add_strut(top_l[i], top_r[i], 0.15, 0.15, 4)
+    add_strut(top_l[i], bot_c[i], 0.16, 0.16, 4)
+    add_strut(top_r[i], bot_c[i], 0.16, 0.16, 4)
     if i % 2 == 0:
+        add_strut(top_l[i], bot_c[i + 1], 0.14, 0.14, 4)
+        add_strut(top_r[i], bot_c[i + 1], 0.14, 0.14, 4)
         add_strut(top_l[i], top_r[i + 1], 0.11, 0.11, 4)
     else:
+        add_strut(bot_c[i], top_l[i + 1], 0.14, 0.14, 4)
+        add_strut(bot_c[i], top_r[i + 1], 0.14, 0.14, 4)
         add_strut(top_r[i], top_l[i + 1], 0.11, 0.11, 4)
+    # Lateral outrigger brackets tying into the dense transverse purlin ribs on both sides
+    if i % 2 == 1 and 1 <= i <= segs - 1:
+        tl = top_l[i]
+        tr = top_r[i]
+        bc = bot_c[i]
+        add_strut(bc, (tl[0] - 1.35, tl[1], tl[2] + 0.22), 0.11, 0.10, 4)
+        add_strut(bc, (tr[0] + 1.35, tr[1], tr[2] + 0.22), 0.11, 0.10, 4)
 add_strut(top_l[-1], top_r[-1], 0.18, 0.18, 4)
 add_strut(top_l[-1], bot_c[-1], 0.18, 0.18, 4)
 add_strut(top_r[-1], bot_c[-1], 0.18, 0.18, 4)
@@ -116,21 +125,19 @@ add_strut((0.0, 52.0, 0.85), (0.0, 62.6, 44.5), 0.20, 0.20, 6)
 # Fanned stay cables supporting the airfoil arch spine cleanly across the Parade Ring
 pylon_mid = (0.0, 57.5, 33.5)
 pylon_top = (0.0, 62.1, 43.8)
-for u_idx, src in ((4, pylon_mid), (8, pylon_top), (12, pylon_top), (15, pylon_top)):
+for u_idx, src in ((6, pylon_mid), (12, pylon_top), (19, pylon_top), (24, pylon_top)):
     add_strut(src, top_l[u_idx], 0.12, 0.12, 5)
     add_strut(src, top_r[u_idx], 0.12, 0.12, 5)
 
-# 3. Bold Paired White V-Strut Columns right behind the NW Saddling Stalls (prominent in Covered_Parade_Ring_2014.jpg!)
+# 3. Bold Paired White V-Strut Columns right behind the NW Saddling Stalls (prominent in 2012 & 2014 photos!)
 add_box(0.0, 29.8, 0.55, 2.6, 2.4, 1.1)
 v_foot_l = (-0.65, 29.8, 0.85)
 v_foot_r = (+0.65, 29.8, 0.85)
-# Forward and rear splayed legs rising from the saddling gallery deck to support the 3D space truss
-add_strut(v_foot_l, bot_c[2], 0.46, 0.38, 8)
-add_strut(v_foot_r, bot_c[2], 0.46, 0.38, 8)
-add_strut(v_foot_l, bot_c[5], 0.44, 0.36, 8)
-add_strut(v_foot_r, bot_c[5], 0.44, 0.36, 8)
-# Additional outer prop strut under NW eave overhang
-add_strut((0.0, 38.0, 0.7), bot_c[1], 0.42, 0.34, 8)
+add_strut(v_foot_l, bot_c[3], 0.46, 0.38, 8)
+add_strut(v_foot_r, bot_c[3], 0.46, 0.38, 8)
+add_strut(v_foot_l, bot_c[8], 0.44, 0.36, 8)
+add_strut(v_foot_r, bot_c[8], 0.44, 0.36, 8)
+add_strut((0.0, 38.0, 0.7), bot_c[2], 0.42, 0.34, 8)
 
 # 4. Tall SE tubular steel column anchoring cleanly into Grandstand I upper balcony deck
 add_strut((0.0, -47.8, 10.0), bot_c[-1], 0.48, 0.38, 8)
@@ -155,6 +162,6 @@ write_mesh(
     obj.data,
     "makeShatinParadeSpine",
     out_path,
-    "Sha Tin Racecourse Parade Ring heavy 3D space-truss spine, paired V-struts & towering pylon, Blender 5.2, 0.1 mm units.",
+    "Sha Tin Racecourse Parade Ring dense 3D space-truss spine, paired V-struts & towering pylon, Blender 5.2, 0.1 mm units.",
     stable=True,
 )

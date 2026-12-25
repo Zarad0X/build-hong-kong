@@ -9,6 +9,7 @@
 - [終點柱黃色拱門與大螢幕實景（2014）](<https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Display_2014.jpg>)
 - [香港國際賽事大螢幕近景（2023）](<https://commons.wikimedia.org/wiki/File:HKIR_20231210_Sha_Tin_Racecourse_Hong_Kong_Cup.jpg>)
 - [大埔公路斜拉塔柱與圓窗走廊實景（2006）](<https://commons.wikimedia.org/wiki/File:ShaTinRaceCourse_Front.jpg>)
+- [大埔公路六線行車道、中央分隔帶與馬場入口圍欄實景（2025）](<https://commons.wikimedia.org/wiki/File:Tai_Po_Road_2025_10_part2.jpg>)
 - [城門河望向第二座看台正面（2008）](<https://commons.wikimedia.org/wiki/File:HK_Olympic_Torch_Relay_Shek_Mun_Dragon_Boat_06.JPG>)
 - [草地跑道修剪條紋與白色護欄（2010）](<https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Grass_Track_2010.jpg>)
 - [全天候泥地跑道與看台立面（2006）](<https://commons.wikimedia.org/wiki/File:ShatinRacecourse_MudTrack.jpg>)

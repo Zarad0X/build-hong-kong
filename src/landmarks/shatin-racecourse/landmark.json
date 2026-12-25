@@ -18,7 +18,8 @@
   "props": [
     "garden",
     "roadside",
-    "street"
+    "street",
+    "tree"
   ],
   "sources": [
     ["沙田馬場全景實景", "https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Overview_2009.jpg"],

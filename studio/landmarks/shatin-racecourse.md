@@ -21,6 +21,7 @@
 | 終點柱黃色拱門與大螢幕實景 | https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Display_2014.jpg | 終點線黃色拱門及中英字樣、黑黃終點柱、圓形馬會徽號、70.4 米 Diamond Vision 螢幕與兩端白牆徽號、www.hkjc.com 欄板及雙層不鏽鋼護欄 | 現場照片，2014 年 |
 | 香港國際賽事大螢幕近景 | https://commons.wikimedia.org/wiki/File:HKIR_20231210_Sha_Tin_Racecourse_Hong_Kong_Cup.jpg | Diamond Vision 白色鋁板接縫、側翼藍金浮雕馬會徽號、屋頂國際旗杆、2023 年全屏高清畫面（距離終點 2000M 與獨贏賠率欄）與草地白欄 | 現場照片，2023 年 |
 | 大埔公路斜拉塔柱與圓窗走廊實景 | https://commons.wikimedia.org/wiki/File:ShaTinRaceCourse_Front.jpg | 亮相圈北側六支傾斜雙柱斜拉塔與拉索、第二座看台北翼白色圓窗走廊、下層開放式兩層停車場燈帶、波紋斜棚及上方樓梯核心塔 | 現場照片，2006 年 |
+| 大埔公路六線行車道與馬場入口圍欄實景 | https://commons.wikimedia.org/wiki/File:Tai_Po_Road_2025_10_part2.jpg | 大埔公路雙程三線行車道虛實行車線、中央混凝土分隔帶連雙臂路燈、路側護欄與藍白直條圍板、黃格落客區、白色旗桿及兩側綠籬樹叢 | 現場照片，2025 年 10 月 |
 | 城門河望向第二座看台正面 | https://commons.wikimedia.org/wiki/File:HK_Olympic_Torch_Relay_Shek_Mun_Dragon_Boat_06.JPG | 跑道正立面看台總高、玻璃帶比例、屋頂懸挑厚度及巡邏塔高度對比 | 現場照片，2008 年 |
 | 全天候泥地跑道與看台立面 | https://commons.wikimedia.org/wiki/File:ShatinRacecourse_MudTrack.jpg | 深棕耙沙全天候泥地跑道紋理、白色曲臂跑道護欄、看台 12 級斜坡階梯看台與入口通道口及屋頂泛光燈排 | 現場照片，2006 年 |
 | 跑道起跑閘廂與草地白欄實景 | https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_11-03-2023.jpg | 15 檔深綠馬閘廂、白鋼框架與深藍「香港賽馬會 The Hong Kong Jockey Club」頂額及草地白欄 | 現場照片，2023 年 |
@@ -72,7 +73,7 @@
 
 ## 交付複核
 
-模型版本 d9c0b9ed26658d8b9771
+模型版本 4983207ad11b27d4bb53
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
@@ -97,23 +98,24 @@
 |---|---|---|---|
 | 1 | Independent Photo-Match Reviewer (research subagent) | 152e5d3e83cb21502247 | 街上 8、近牆 8 |
 | 2 | Independent Photo-Match Reviewer (research subagent) | d9c0b9ed26658d8b9771 | 街上 8、近牆 8 |
+| 3 | Sha Tin Racecourse Blind Reviewer (ebe1e7f9) | 4983207ad11b27d4bb53 | 街上 8、近牆 8 |
 
 ### 逐項結論
 
 | 標準 | 結論 | 依據 |
 |---|---|---|
-| 地圖遠看 | 合格 | [2009-05-02](https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Overview_2009.jpg) map.png、map-top.png 與 01-r2 整體輪廓、場地對位、分棟錯落的一二座看台與第二座寬斜屋頂、低矮飛翼亮相圈天幕配六組斜拉塔柱、深翠草地、濃褐全天候泥道、加密後的彭福公園樹冠及 1000 米直路旁紅磚馬房均與 01.jpg、10.jpg 高度吻合，在深色底圖上色彩自然協調 |
-| 街上看 | 合格 | [2014-06-01](https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Public_Platform_2014.jpg) eye-street-r2 八向視角與 03/06/07/08/14/15-r2 全面修復首輪問題：公眾平台與草道間透空地縫完全封閉，大螢幕背面鋼肋悉數落地於連續機房底座，大埔公路側完整呈現全段架空圓窗走廊、下層開放式多層停車場、波紋雨棚、樓梯塔與綠籬，公眾平台改為無縫啞光青綠混凝土配帶腳深藍排椅，全部 10 句標誌文字均核實有據（大埔公路僅有 2006 年舊照 03.jpg，東北端、西南端外街及城門河側仍缺近年街景照） |
-| 走近看 | 合格 | [2023-03-11](https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_11-03-2023.jpg) eye-near-r2 八向 3 米近景與 05/08/14/16/17-r2 材質與細部清晰可辨：混凝土模板分縫與對拉孔、反光分格玻璃窗（268°）、馬房紅磚砌縫（223°）、三塊獨立不重複高清晰度大螢幕、輪式透空鋼架 15 閘位起步閘箱、草地及粗砂泥道雙側鵝頸彎臂白欄桿，以及輕盈羽化三道噴泉水柱均貼合實景 |
-| 體量與比例 | 合格 | [2014-06-01](https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Public_Platform_2014.jpg) 第一與第二座看台已清楚分棟並具高差退台、中段銜接縫與第二座寬斜金屬屋面，跑道面多餘巨型前柱已完全移除，呈現連貫四層水平懸挑帶與淺灰桁架屋簷；亮相圈天幕壓低為流線飛翼弧面並凸顯高聳外傾斜拉塔柱，東北端兩層玻璃觀景樓已補齊；大螢幕低座落地比例正確 |
-| 金屬 | 合格 | [2014-06-01](https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Covered_Parade_Ring_2014.jpg) 亮相圈主拱已改建為立體三角鋼管空間桁架並補齊裝鞍格側白色 V 形斜撐柱、立體人字次肋與開敞三角桁架音響燈柱；起步閘箱具白色透空交叉鋼管端架；公眾平台具多層拉絲金屬護欄；巡邏塔補頂部開敞鋼框攝影架；泛光燈柱具錐形桿身與中段檢修平台 |
-| 玻璃 | 合格 | [2012-01-25](https://commons.wikimedia.org/wiki/File:Parade_Ring_(6834953843).jpg) 看台背立面、跑道面四層玻璃廂房、亮相圈第一座看台上層貴賓玻璃廂及裝鞍格二樓連續約 16 開間灰綠框玻璃觀賞廊均呈現清晰窗框分格、天空明暗反射與半透室內層板深度，徹底消除死黑平面窗問題 |
-| 石材磚瓦 | 合格 | [2014-06-01](https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Covered_Parade_Ring_2014.jpg) 亮相圈裝鞍格重建為約 14 開間紅棕磚石柱配淺色橫向石帶與中央米白石雙門洞；彭福公園雙湖補齊傾斜花崗塊石護坡；看台外牆、樓梯塔與大螢幕底座換用暖灰清水混凝土連模板分縫與微舊痕；公眾平台改為平滑啞光青綠混凝土；沙田馬房具紅磚外牆與灰石底座 |
-| 標誌構件 | 合格 | [2014-06-01](https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Display_2014.jpg) 全場核心標誌構件正側面皆清晰可辨：飛翼弧形亮相圈天幕與六組斜拉塔柱、七十米彩色大螢幕、補齊拱頂正中馬會徽章與豐滿紅黃花槽的終點黃色拱門、輪式鋼架 15 閘位起步閘箱、羽化霧狀三道噴泉、纖細白柱水上奧運五環、全段架空圓窗走廊及帶頂架巡邏塔 |
-| 入口與地面層 | 合格 | [2024-03-24](https://commons.wikimedia.org/wiki/File:Hong_Kong_Derby_20240324_(stand).jpg) 大埔公路北側補齊第二座看台全段圓窗走廊下方開放式多層停車場、黃格落客區及跨路白色封閉式港鐵馬場站天橋；公眾平台西南端重建圓拱波紋金屬有蓋出口天橋，具備已核實的「多謝光臨 / Thank you for coming」深藍招牌、白色小亭、黃拱與駿馬銅像；亮相圈裝鞍格與中央雙門洞具真實凹入進深 |
-| 室內 | 合格 | [2012-01-25](https://commons.wikimedia.org/wiki/File:Parade_Ring_(6834953843).jpg) refs 無室內投注大堂照片，僅就清晰可見的半開敞亮相圈與玻璃廂評核：亮相圈看台側三層挑出陽台補齊明亮暖白筒燈、通透護欄、斜向扶手電梯箱與暖灰牆面低調馬會徽標；馬蹄形圓弧混凝土階梯密排獨立深藍座椅；裝鞍格具真實凹入進深 |
-| 綠植 | 合格 | [2010-11](https://commons.wikimedia.org/wiki/File:Penfold_Park_Lake_View_2010.jpg) 彭福公園內圈林木密度顯著提升，補入湖畔垂柳與修長羽葉棕櫚；大埔公路側補齊連續高綠籬與行道樹；亮相圈草坪呈無格紋均勻深綠，長方形花箱整齊沿橢圓內緣排布且白欄外具連續修剪矮綠籬；草地跑道為深沉自然綠配縱向剪草紋（僅餘 12-r2 一棵湖畔垂柳與零星灌木微入水面的輕微偏差） |
-| 周邊 | 合格 | [2009-05-02](https://commons.wikimedia.org/wiki/File:Penfold_Park_Overview_2009.jpg) 公眾平台與草道間透空地縫徹底封堵；亮相圈北側混凝土地坪與路緣自然包覆全部六組斜拉塔柱底座；1000 米直路旁補建紅磚銀頂沙田馬房與服務通道作為自然收邊；彭福公園三處馬術沙地均圍上白色木欄，維持常態佈置未加臨時展示車 |
+| 地圖遠看 | 合格 | [2009-05-02](https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Overview_2009.jpg) map.png、map-top.png、sheet.png 與 01-r3 呈現高度自然寫實的遠景效果：草地跑道與彭福公園改為低飽和有機深草綠（已去除生硬平行亮條），泥道呈細膩濃褐，內圈見蜿蜒淺砂色小徑網與十二組高低錯落常綠林蔭，大埔公路雙程三線與北翼斜拉天幕定位準確，全場外圍（含 1000 米直路、馬房與大埔公路邊緣）皆以柔化羽化邊界自然融入深色底圖，絕無直切硬邊或高台側牆 |
+| 街上看 | 合格 | [2025-10-04](https://commons.wikimedia.org/wiki/File:Tai_Po_Road_2025_10_part2.jpg) 對照最新 2025-10-04 實景 19.jpg、03.jpg、06.jpg、15.jpg 及 eye-street-r3 八向視角，大埔公路北側的彎曲雙程三線行車道、白虛實線、中央混凝土分隔帶、雙臂路燈、鋼護欄、藍白豎條屏板、旗桿列與兩側喬木高度還原；跑道側公眾平台改為高密度獨立深藍座椅排陣，西南端「多謝光臨 / Thank you for coming」招牌已抬高無裁切；全部 10 句標誌文字均核實無誤 |
+| 走近看 | 合格 | [2010](https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Grass_Track_2010.jpg) eye-near-r3 八向 3 米近景與 07-r3、16-r3、17-r3、06-r3 材質與結構細節均經得起近看：07-r3 草皮具柔化有機草色與彎臂白欄桿，16-r3 全天候泥道改為自然細膩褐砂肌理，eye-near-r3 見馬房紅磚砌縫、大螢幕清水混凝土對拉孔、彭福公園淺砂色聯鎖磚小徑、亮相圈白色 V 形斜撐柱腳與開放停車場燈帶，17-r3 噴泉水柱羽化自然 |
+| 體量與比例 | 合格 | [2014-06-01](https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Public_Platform_2014.jpg) 06-r3、16-r3 與 view-grandstands 顯示第一及第二座看台分棟清晰，向前懸挑屋頂加深且下緣陰影立體，四層退進式觀賽層板與貴賓玻璃廂比例更富深度；亮相圈維持低矮飛翼弧形天幕、六組高聳斜拉塔柱、東北端兩層玻璃樓及四層大膽挑出的第一座看台陽台，整體體量與實景吻合無退步 |
+| 金屬 | 合格 | [2014-06-01](https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Covered_Parade_Ring_2014.jpg) 02-r3、05-r3 與 view-parade 亮相圈飛翼 PTFE 天幕下方的立體三角空間鋼桁架明顯加密，並補入跨間弧形鋼次檁與成排頂燈，配合裝鞍格側白色 V 形斜撐柱與三角桁架音響燈柱，金屬結構層次飽滿；大埔公路鋼護欄、雙臂燈桿、旗桿及看台屋頂鋼桁架均表現紮實 |
+| 玻璃 | 合格 | [2012-01-25](https://commons.wikimedia.org/wiki/File:Parade_Ring_(6834953843).jpg) 02-r3、05-r3、06-r3 與 eye-street-r3 顯示第一座看台亮相圈側雙層貴賓玻璃廂、裝鞍格二樓連續約 16 開間灰綠框玻璃觀賞廊、看台跑道面退進式貴賓玻璃帶及北翼圓窗／長圓窗均具清晰金屬窗框分格、天空反光與半透室內進深 |
+| 石材磚瓦 | 合格 | [2014-06-01](https://commons.wikimedia.org/wiki/File:Sha_Tin_Racecourse_Covered_Parade_Ring_2014.jpg) 05-r3 裝鞍格紅棕磚石柱配淺米石帶與中央米白石雙門洞清晰細膩；17-r3 彭福公園湖岸傾斜花崗塊石護坡直接入水收口俐落；eye-near-r3 見清水混凝土模板縫、馬房紅磚砌體與淺砂色鋪地磚；公眾平台保持平滑啞光青綠混凝土，大埔公路中央混凝土分隔帶質感自然 |
+| 標誌構件 | 合格 | [2006-07-22](https://commons.wikimedia.org/wiki/File:PenfoldPark_LakeFountain.jpg) 各項沙田馬場標誌構件正側面均高度還原且 R3 持續強化：加密立體鋼桁架的五跨飛翼亮相圈天幕與六組斜拉塔柱、大埔公路全段圓窗走廊與藍白豎條屏板、羽化霧狀三道湖面噴泉、纖細白柱水上奧運五環，以及完好無損的終點黃色拱門、七十米大螢幕與巡邏塔 |
+| 入口與地面層 | 合格 | [2024-03-24](https://commons.wikimedia.org/wiki/File:Hong_Kong_Derby_20240324_(stand).jpg) 15-r3 西南端圓拱波紋金屬有蓋出口天橋的「多謝光臨 / Thank you for coming」深藍招牌已向上修正，兩行文字底部均留出清晰藍底邊距無裁切；19-r3、03-r3 與 eye-street-r3 完整呈現大埔公路落客黃格區、開放式多層停車場入口與跨路封閉白色港鐵馬場站天橋 |
+| 室內 | 合格 | [2012-01-25](https://commons.wikimedia.org/wiki/File:Parade_Ring_(6834953843).jpg) 就實景可見的半開敞馬匹亮相圈與看台觀賽層評核：02-r3、05-r3 與 view-parade 呈現四層大膽外挑的第一座看台陽台，暖白筒燈密集明亮、通透欄杆與斜向扶手電梯箱清晰，弧形階梯密排獨立深藍座椅；06-r3 看台退進式觀賽層陰影與貴賓玻璃廂內景深更顯真實 |
+| 綠植 | 合格 | [2010-11](https://commons.wikimedia.org/wiki/File:Penfold_Park_Lake_View_2010.jpg) 10-r3、12-r3、17-r3 與 view-penfold 顯示湖中落水垂柳與雜草灌木全數清除，彭福公園呈現 12 組濃密高低錯落常綠林蔭與起伏草坡交錯的層次；大埔公路兩側喬木與連續高綠籬飽滿，亮相圈與草地跑道色調低飽和有機自然 |
+| 周邊 | 合格 | [2009-05-02](https://commons.wikimedia.org/wiki/File:Penfold_Park_Overview_2009.jpg) 10-r3、view-penfold 與 view-roofs 補齊貫穿彭福公園全園的蜿蜒淺砂色行人小徑；19-r3、03-r3 與 map-close 完整接入大埔公路彎曲雙程三線主幹道、分隔帶、燈桿、藍白屏板與柔化綠坡；map.png、map-top.png、viewer.png 與 01-r3 全場邊界平滑羽化融入底圖，無硬切邊牆 |
 
 ### 差異
 
@@ -144,6 +146,7 @@
 | 彭福公園湖畔垂柳與灌木微入水面及前景石岸縫隙 | 綠植 | [2010-11](https://commons.wikimedia.org/wiki/File:Penfold_Park_Lake_View_2010.jpg) | 12.jpg 顯示垂柳與岸邊灌木均植於石砌護坡上方的草坡與步道旁，傾斜石砌護坡直接沒入湖水，無草皮夾於水岸之間 | 12-r2 右圖左側一棵垂柳樹幹與湖中一叢綠草直接落於湖水面內側，09-r2 湖面左下角亦有一叢白花灌木浮於水上，且 12-r2 右下前景石岸與深色水面之間露出一條細綠草帶 | 輕微 | 將落水垂柳與灌木座標微調移回石岸外側草坡，並微擴湖面網格使其邊緣緊密沒入傾斜石砌護坡底部；保留原因：僅局部湖畔 1 株垂柳與兩處小灌木貼近湖緣，彭福公園雙湖傾斜石岸、水面倒影、涼亭與林木整體已完全達標，依兩輪複核上限留待日後微調。 | 2 | 保留 |
 | 西南端「多謝光臨 / Thank you for coming」招牌底緣微碰拱頂 | 入口與地面層 | [2024-03-24](https://commons.wikimedia.org/wiki/File:Hong_Kong_Derby_20240324_(stand).jpg) | 15.jpg 深藍「多謝光臨 / Thank you for coming」招牌完整高出圓拱金屬天橋頂部，英文字底與頂蓋間留有明顯藍底邊距 | 15-r2 右圖圓拱灰頂最高點輕微緊貼並微切「Thank you for coming」底緣（字樣仍完整可讀） | 輕微 | 將深藍招牌向上微抬約 0.3 至 0.4 米，使英文字底部與圓拱頂蓋之間保留乾淨藍底邊距；保留原因：招牌中英文「多謝光臨 / Thank you for coming」仍完整清晰可辨，僅拱頂最高處輕觸下緣，不影響入口辨識度，依兩輪複核上限記錄留存。 | 2 | 保留 |
 | 彭福公園草坪區連通各湖與馬術沙地的蜿蜒小徑紋理 | 周邊 | [2009-05-02](https://commons.wikimedia.org/wiki/File:Penfold_Park_Overview_2009.jpg) | 10.jpg 彭福公園草坪間佈滿連通東西雙湖、馬術沙地與圓形花圃的淺色蜿蜒行人小徑 | 10-r2 與 view-roofs 僅於雙湖周邊及圓形花圃設有環形鋪道，各區草坪間仍缺連通的蜿蜒小徑紋理 | 輕微 | 在彭福公園草坪地表貼圖上補繪連通雙湖、沙地與花圃的淺色蜿蜒行人小徑，無須增加幾何面數；保留原因：雙湖環道、圓形花圃步道與三處馬術沙地白欄已到位，草坪次級小徑屬微細地表紋理，在遠景及地圖視角不影響場地周邊整體還原。 | 2 | 保留 |
+| 彭福公園西湖前景石砌護坡底緣微露細綠邊 | 石材磚瓦 | [2010-11](https://commons.wikimedia.org/wiki/File:Penfold_Park_Lake_View_2010.jpg) | 12.jpg 顯示傾斜花崗塊石護坡底緣直接沒入湖水，石岸與水面之間無草皮夾縫 | 12-r3 湖面已徹底清除落水垂柳與水上灌木，17-r3 湖岸完全貼水無縫；僅 12-r3 右下前景弧形塊石護坡與深灰水面之間隱約露出一條細窄綠邊 | 輕微 | 保留現行貼地湖岸與草坡銜接，屬局部微細邊緣。；保留原因：盲審複核判定屬不影響交付的極微細近景細節，12/12 項目全數合格。 | 3 | 保留 |
 
 ### 招牌和文字
 
@@ -172,17 +175,17 @@
 
 ## 現況
 
-- 已核對方向與部位：18 張有日期實景對照（含西南高空全景、看台公眾平台與 2024 打吡階梯座位、全天候泥地跑道望看台、馬匹亮相圈內外景、大埔公路圓窗走廊與斜拉塔柱、終點柱黃拱門與 2023 國際賽大螢幕、15 檔起跑閘廂與巡邏塔、彭福公園南北湖、奧運五環、黃瓦雙涼亭與北湖三柱噴泉）、16 張 1.6 米行人高度街景與近牆圖（`eye-street-r1.jpg`、`eye-near-r1.jpg`）、六向正交視圖（`sheet`）、八組單體機位（含夜賽燈景）、地圖全景、地圖近景（`map-close`）與手機介面（`map-phone`、`viewer-phone`）。
+- 已核對方向與部位：已完成第 3 輪維護者 Zarad0X 五項定向精修並通過獨立盲審確認（模型版本 `4983207ad11b27d4bb53`，**12/12 項目全數合格**、25/25 既有差異確認修妥、10/10 標牌核實、僅保留 1 項極輕微近景備註），涵蓋 19 張有日期實景對照（含 2025-10-04 大埔公路雙三線走廊與彭福公園丘陵林帶）、16 張 1.6 米行人視角（`eye-street-r3.jpg`、`eye-near-r3.jpg`）、六向正交視圖、八組單體機位與全周羽化底圖銜接。
 - 仍然近似或未核實之處：看台各樓層投注大堂室內格局、可開合天幕電動輪軌機械細節、裁判箱內部光電攝影機具及彭福公園次要園林小品為依公開照片近似。
-- 未執行檢查：實體手機真機觸控未測（僅於無頭 Edge 瀏覽器模擬桌面與手機視窗）；待獨立複核者執行第一輪實景對照評核。
-- 本機檢查結果（2026-12-24，模型版本 `d9c0b9ed26658d8b9771`）：
-  - `npm run budget -- shatin-racecourse`：遠景 `30,996` 三角面、`65` 次繪製、`90 KB`（遠低於 200,000 / 150 / 100 KB 上限），近景 `559,266` 三角面（低於 600,000 上限，`ok`）。
-  - `npm run detail -- shatin-racecourse`：細小高密件 `0.0%`，大面平塗比例 `2.1%`（零警告）。
+- 未執行檢查：實體手機真機觸控未測（僅於無頭 Edge 瀏覽器模擬桌面與手機視窗）。
+- 本機檢查結果（2026-12-25，模型版本 `4983207ad11b27d4bb53`）：
+  - `npm run budget -- shatin-racecourse`：遠景 `28,414` 三角面、`81` 次繪製、`97 KB`（低於 200,000 / 150 / 100 KB 上限），近景 `573,127` 三角面（低於 600,000 上限，`ok`）。
+  - `npm run detail -- shatin-racecourse`：細小高密件 `0.0%`，大面平塗比例 `1.3%`（零警告）。
   - `npm run terrain -- shatin-racecourse`：`0 / 0`（遠景與地圖近景皆為 0 m²）。
   - `npm run scope -- origin/main`：`Shared: 0`。
-  - `npm run links -- --changed origin/main`：全部 22 條來源連結零失效、零警告。
+  - `npm run links -- shatin-racecourse`：全部 23 條來源連結零失效、零警告。
   - `npm run hybrid -- shatin-racecourse --rebuild`：Blender 5.2.6 LTS 位元一致重建全部 6 份 `stable=True` 腳本，零 `__pycache__`，遠景零洩漏，`mapExterior` 與 `viewer` 實例數完全一致（`makeShatinParadeMembrane × 1`、`makeShatinParadeSpine × 6`、`makeShatinCanopyRib × 28`、`makeShatinWinningArch × 1`、`makeShatinToteFrame × 1`、`makeShatinPatrolTower × 4`）。
-  - 全部 5 項空間抽查在 `mapExterior` 及 `viewer` 雙近景皆通過（`65.40 m`、`23.88 m`、`122.50 m`、`83.26 m`、`6.08 m`）。
+  - 全部 5 項空間抽查在 `mapExterior` 及 `viewer` 雙近景皆通過（`64.91 m`、`23.88 m`、`122.50 m`、`83.26 m`、`5.60 m`）。
 
 ## 學到甚麼
 

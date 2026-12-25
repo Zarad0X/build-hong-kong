@@ -322,6 +322,7 @@ async function inspect(id){
   const detail=await detailReport(place);
   const spent=detailProblems(id,detail,await readDetailBaseline());
   warnings.push(...spent.warnings);errors.push(...spent.problems);
+  if(detail.aged.area>200&&detail.aged.share<.3)warnings.push(`${id}: ${Math.round(detail.aged.share*100)}% of the large walls, roofs and floors (${detail.aged.area} m², glass left out) use the shared weathering. If the photographs show runs, stains or dark covered ways, lay HK_PROPS.weather over them (docs/props.md); if the building is new and clean, say so in the note.`);
   // Holes in the ground, parts that touch nothing, walls without ground (tools/site.mjs).
   const {readSiteBaseline,siteProblems,siteReport,summary}=await import("./site.mjs");
   const ctx=await atlasContext();await ctx.HK_LOADER.load(id,"close");
@@ -939,6 +940,7 @@ The id is short, lowercase, with hyphens if needed. It appears in links and file
     sources:wayId?[["地圖輪廓",`https://www.openstreetmap.org/way/${wayId}`]]:[],
     views:[["orbit","整幢"],["street","街道立面"],["roof","屋頂"]],
     scenery:[`${id}_ground`],
+    props:["weather"],
     shadows:true,
     closeUp:[Math.min(breadth,60),30,78],
     azimuth:.6,focusZoom:18,pinBearing:20,

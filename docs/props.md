@@ -29,6 +29,7 @@
 | `garden.js`、`garden-plants.js` | `HK_PROPS.garden`：松、喬木、灌木、花、蕨和修剪綠球；只有近景 | 遠景層只有一行提示，植物在近景層 |
 | `street.js`、`street-surfaces.js` | `HK_PROPS.street`：不鏽鋼、壓型鋼板、花崗石鋪地、石塊路面、花崗石；只有近景 | 同上 |
 | `roadside.js`、`roadside-furniture.js` | `HK_PROPS.roadside`：護欄、交通燈、燈柱、投光燈、消防栓、垃圾桶、標線、渠蓋、觸覺磚、舊柏油、磚鋪行人路；只有近景 | 同上 |
+| `weather.js`、`weather-surfaces.js` | `HK_PROPS.weather`：牆和屋頂的水痕、污漬、修補、色差，以及有蓋地方的昏暗；只有近景 | 同上 |
 | `bus.js` | `HK_PROPS.bus`，以及遠景車殼（Blender 寫進 `<blender map shell>` 標記之間） | 遠景層 |
 | `bus-shell.js`、`bus-parts.js`、`bus-gear.js` | Blender 巴士網格：近景車殼、玻璃、燈、輪、座椅、乘客，由 `studio/tools/hk-bus.py` 生成 | 近景層 |
 
@@ -174,6 +175,38 @@ r.finish("street");
 | `bricks({from,to,size,turn})` | 磚鋪行人路：色差、香口膠、用新磚補過的一塊；`from`、`to` 是線性顏色的範圍 |
 
 位置、數量和消防栓的顏色要有照片或地圖記錄；歪斜、深淺和污漬由種子決定，所以兩條街不會一樣。路牌、店名和停車牌上的字不在這裏，由地標自己按照片寫。
+
+### `weather({hk, ground, seed})`
+
+給灰泥、混凝土、石、磚、木、油漆和瓦加上舊痕，疊在材質原有的紋理上面。真實的污漬不是到處一樣的噪點：水停在窗台、壓頂和簷口，沿着下面的牆流；雨水濺髒牆腳；灰塵落在朝上的面。`finish(root)` 自己從砌好的模型找出這些橫邊，在它們下面畫水痕，所以改了窗的位置，水痕也跟着走。
+
+```js
+// 只在兩個近景模型，放在所有材質和幾何之後。hk.masonry、hk.tiles 或自己的 hk.shader 要先設好。
+const aged=window.HK_PROPS.weather({hk});
+aged(wall,"plaster");
+aged(columns,"timber",{bleach:.6});     // 照片裏木柱已經發灰
+aged(gable,"plaster",{runs:.35});       // 近年重新粉刷過
+for(const m of [paving,glass,door])aged(m,"shade");
+aged.finish(root);
+```
+
+| 種類 | 預設 |
+|---|---|
+| `plaster`、`concrete`、`stone`、`brick` | 水痕、牆腳濺污、大片色差；混凝土最重，磚另有泛白的鹽漬 |
+| `timber`、`paint` | 木材褪色發灰；油漆只有輕微水痕 |
+| `tile` | 屋面：積塵和青苔，不畫水痕。天台也用這個 |
+| `shade` | 不加污漬，只跟着變暗。騎樓、門廊裏的地面、玻璃和門用它 |
+
+第三個參數改分量，都是 0 至 1：`broad` 大片色差、`patch` 修補過的方塊、`grain` 近看的顆粒、`runs` 水痕、`foot` 牆腳、`top` 朝上的面、`salt` 鹽漬、`bleach` 木材發灰、`hold` 保持本色；`stain` 是污漬的顏色，`ground` 是牆腳的高度。
+
+另外兩件事和光有關：
+
+- **背光面保持本色。** 網站的天光偏藍，灰牆一進陰影就會變藍。`hold`（預設 0.8）把它拉回材質自己的顏色。
+- **有蓋的地方越往裏越暗。** 騎樓、門廊、天橋底按離露天的距離和樓底的高度變暗。照片裏拱廊深處近乎黑，模型裏外一樣亮就像紙板。
+
+**分量是這座樓的事實，要跟照片。** 油麻地戲院近年重新粉刷過，山牆幾乎是乾淨的，照預設畫就比實景髒。加完用[量色](../studio/QUALITY.md#獨立實景對照與精修)核對「太乾淨」或「太花」。
+
+限制：深過 1.5 米的平面當作屋面，不會在牆上流水；水痕只認得平直的牆，朝向最多十二個，圓柱和弧牆只有其他效果；材質自己的著色器要由 `hk.shader` 建立；一個材質只加一次。
 
 ### `bus(options, detail)`
 

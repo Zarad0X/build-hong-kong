@@ -327,3 +327,42 @@ test("bus advertisements read the right way round on both sides",async()=>{
   ctx.HK_PROPS.bus({seed:3,ad:2},"map");
   assert.deepEqual(written.map(w=>w.sign),[-1,-1,1,1],"headline and small print: nearside turned over, offside not");
 });
+
+// A wall 8 m wide with a sill, turned by `turn`, on its pavement; an arcade 4 m deep when asked.
+async function agedWall({turn=0,sill=true,coping=false,arcade=false}={}){
+  const ctx=await propsContext(),T=ctx.THREE,root=new T.Group(),hk=ctx.makeHKFinishes(root,undefined),g=new T.Group();root.add(g);g.rotation.y=turn;
+  const wall=new T.MeshStandardMaterial(),plain=new T.MeshStandardMaterial();
+  const put=(m,w,h,d,x,y,z)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);};
+  put(wall,8,6,4,0,3,0);if(sill)put(plain,2,.1,.25,0,2.5,2.12);if(coping)put(plain,8,.15,.4,0,6.075,1.9);if(arcade)put(plain,8,.3,4,0,4,4);
+  const aged=ctx.HK_PROPS.weather({hk});aged(wall,"plaster");
+  return {ctx,T,wall,runs:aged.finish(root),aged,hk};
+}
+
+test("weathering finds sills and copings on walls at any angle",async()=>{
+  const count=async options=>(await agedWall(options)).runs;
+  assert.equal(await count({sill:false}),0,"a wide flat roof drains elsewhere, not down its walls");
+  assert.equal(await count(),1,"a sill drips on the wall it lies on");
+  assert.equal(await count({coping:true}),2,"and so does a coping");
+  assert.equal(await count({coping:true,turn:.7}),2,"whichever way the wall faces");
+});
+
+test("an arcade is dark inside and the open air is not",async()=>{
+  const {wall}=await agedWall({arcade:true}),t=wall.weatherCover.image,row=k=>Math.max(...Array.from({length:t.width},(_,i)=>t.data[(k*t.width+i)*4]));
+  const depth=Array.from({length:t.height},(_,k)=>row(k));
+  assert.equal(depth[0],0);assert(Math.max(...depth)>30,"the distance to open sky is recorded");
+  assert([...t.data].some((v,i)=>i%4===1&&v>70&&v<95),"and the height of the ceiling, 3.85 m of 12");
+});
+
+test("weathering lies over another surface, keeps its program apart and stays off the map",async()=>{
+  const {ctx,T,aged,hk}=await agedWall(),keys=new Set();
+  const compile=m=>{const s={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <opaque_fragment>"};m.onBeforeCompile(s);keys.add(m.customProgramCacheKey());return s;};
+  for(const lay of [()=>{},m=>hk.masonry(m,1,.5,1),m=>hk.tiles(m),m=>hk.glass("w",m)])for(const kind of ["concrete","shade"]){
+    const m=new T.MeshStandardMaterial();lay(m);aged(m,kind);const s=compile(m);
+    assert.equal(s.fragmentShader.match(/uniform\s+mat4\s+hkLocal/g)?.length,1,"hkLocal is declared once");
+    assert(s.uniforms.wRuns&&s.uniforms.hkLocal);assert(!/undefined|NaN|\[object/.test(s.fragmentShader));
+  }
+  assert.equal(keys.size,4,"one program for each surface underneath, whatever the kind");
+  assert.throws(()=>aged(new T.MeshStandardMaterial(),"marble"),/plaster, concrete/);
+  const map=await atlasContext();await map.HK_LOADER.loadProps(["weather"],"map");
+  assert.throws(()=>map.HK_PROPS.weather({}),/close detail only/);
+});

@@ -125,15 +125,17 @@ window.buildHeritage1881Terraces=({
   floorBand(front2,second);
   const shopSignsG={3:"1881",12:"HERITAGE"};
   const shopSigns1={2:"1881 HERITAGE",5:"HERITAGE HALL"};
-  const bouquet=hk.spray(1881,39),leaf=mat("#91b657",.95,{side:T.DoubleSide,vertexColors:true});
-  const flowers=["#ba4059","#f4d7aa","#d96577"].map(t=>mat(t,.83));
   const foliage=random(18814);
-  function basket(p,q,r){
-    inst(p,cluster,m.leaves[3],q,v(r,.7*r,r));
-    inst(p,bouquet,leaf,q,v(1.61*r,1.33*r,1.66*r),foliage()*tau);
-    for(let j=0;j<9;j++){
-      const a=2.4*j,h=.41+foliage()*.45;
-      inst(p,cluster,flowers[j%3],q.clone().add(v(Math.cos(a)*r*h,r*(1.14-h),Math.sin(a)*r*h)),v(.047,.04,.044));
+  // The shared planting (docs/props.md): everything green on this site goes into three meshes.
+  const grove=window.HK_PROPS.grove({group:landscape,seed:"heritage-1881"},map?"map":undefined);
+  function ball(x,y,z,r,seed){
+    if(map)return inst(landscape,cluster,m.leaves[0],v(x,y,z),v(r,r,r));
+    const turn=random(seed),n=Math.round(26+90*r);
+    inst(landscape,cluster,m.leaves[3],v(x,y,z),v(r*.86,r*.86,r*.86));
+    for(let i=0;i<n;i++){
+      const h=1-2*(i+.5)/n,q=Math.sqrt(1-h*h),a=i*2.39996+turn(),out=v(Math.cos(a)*q,h,Math.sin(a)*q);
+      const k=(.5+.5*(h*.5+.5))*(.85+.3*turn());
+      grove.clip(v(x,y,z).addScaledVector(out,r*.95),out,Math.min(.5,r*.95),[1.35*k,1.3*k,.6*k],turn);
     }
   }
   function shopFront(x1,x2,outer,bottom,top,index){
@@ -195,7 +197,7 @@ window.buildHeritage1881Terraces=({
         if(index%2===0){
           const q=group.at(t,bottom+.37,.72);
           cyl(podium,m.iron,q.x,q.y,q.z,.228,.61);cyl(podium,m.brass,q.x,q.y+.28,q.z,.244,.062);
-          basket(podium,q.clone().add(v(0,.442,0)),.335);
+          ball(q.x,q.y+.56,q.z,.29,index*7+s);
         }
       }
       if(arched)for(let j=1;j<14;j++){
@@ -235,11 +237,7 @@ window.buildHeritage1881Terraces=({
     for(let i=1;i<line.length;i++){
       const [x,z]=line[i-1],[a,b]=line[i];
       beam(landscape,balconyGreen,v(x,y+.135,z-.54),v(a,y+.135,b-.54),.211,.48);
-      if(!map)for(let k=0;k<6;k++){
-        if(k%2===0)basket(landscape,v(lerp(x,a,k/6),y+.89,lerp(z,b,k/6)-.146),.29);
-        const t=(k+.5)/6,r=.044+rng()*.112;
-        inst(landscape,cluster,m.leaves[(i+k)%m.leaves.length],v(lerp(x,a,t),y+.28,lerp(z,b,t)-.54),v(r*1.72,r,r*1.08),t*12.3);
-      }
+      grove.shrubs([[x,y+.2,z-.54],[a,y+.2,b-.54]],{height:.34,width:.62,kind:"light",seed:i});
     }
   }
   function edgePaving(line,y){
@@ -401,65 +399,12 @@ window.buildHeritage1881Terraces=({
     lift.box(m.stone,0,8.54,0,3.10,.198,2.84);
   }
 
-  function tree(p,x,y,z,height,radius,seed){
-    const r=random(seed),n=map?8:17,twist=r()*tau;
-    const trunk=v(x+.25*r(),y+height*.52,z+.18*r());
-    beam(p,m.bark,v(x,y,z),trunk,height*.037,height*.031,columnGeo);
-    for(let i=0;i<n;i++){
-      const t=i*2.39996+twist,reach=(.25+r()*.77)*radius;
-      const limb=v(x+Math.cos(t)*reach,y+height*(.50+r()*.48),z+Math.sin(t)*reach*.88);
-      beam(p,m.bark,trunk,limb,height*(.010+r()*.014),height*.012,columnGeo);
-      if(!map){
-        for(let b=0;b<3;b++){
-          const tips=limb.clone().add(v((r()-.52)*radius*.55,r()*height*.20,(r()-.51)*radius*.58));
-          beam(p,m.bark,limb,tips,height*.005,height*.006,columnGeo);
-          const nLeaf=11;
-          for(let k=0;k<nLeaf;k++){
-            const w=(.075+r()*.129)*radius,s=(k*2.39996)+twist;
-            const a=r()*radius*.42;
-            const q=tips.clone().add(v(a*Math.cos(s),(.09-r()*.20)*height,a*Math.sin(s)));
-            inst(p,cluster,m.leaves[(i+b+k)%m.leaves.length],q,v(w*.77,w*(.26+r()*.32),w*.71),s);
-            inst(p,bouquet,leaf,q,v(w*1.34,w*1.17,w*1.39),s);
-          }
-        }
-      }else{
-        const w=(.26+r()*.23)*radius;
-        inst(p,cluster,m.leaves[i%m.leaves.length],limb,v(w,w*.58,w*.93),t);
-      }
-    }
-  }
+  const tree=(kind,x,y,z,height,radius,seed)=>grove.tree(x,y,z,height,{kind,spread:radius*2,seed});
   function groundCover(p,x,y,z,w,d,seed){
     box(p,m.lawn,x,y+.052,z,w,.108,d);
-    if(map)return;
-    const r=random(seed);
-    for(let i=0;i<Math.ceil(w*d*1.17);i++){
-      const size=.054+r()*.197;
-      inst(p,cluster,m.leaves[i%m.leaves.length],v(x+(r()-.5)*(w-.15),y+.10+r()*.105,z+(r()-.5)*(d-.15)),
-        v(size,size*.62,size*.94),r()*tau);
-    }
+    grove.cover([[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]],{y:y+.1,height:.3,seed});
   }
-  function palm(x,y,z,h,seed){
-    const r=random(seed),trunk=v(x+.27,y+h*.79,z-.21),top=v(x+.55,y+h,z-.256);
-    beam(landscape,m.bark,v(x,y,z),trunk,.16,.138,columnGeo);
-    beam(landscape,m.bark,trunk,top,.116,.100,columnGeo);
-    const n=map?8:15;
-    for(let i=0;i<n;i++){
-      const angle=tau*i/n+r()*.22,c=Math.cos(angle),s=Math.sin(angle),len=h*(.36+r()*.18);
-      const stem=[top,top.clone().add(v(c*len*.42,len*.21,s*len*.42)),top.clone().add(v(c*len*.74,len*.13,s*len*.74)),
-        top.clone().add(v(c*len*.94,-len*.03,s*len*.94)),top.clone().add(v(c*len,-len*.38,s*len))];
-      for(let j=1;j<stem.length;j++)beam(landscape,m.leaves[(i+3)%5],stem[j-1],stem[j],.019,.025);
-      for(let j=1;j<(map?6:14);j++){
-        const t=j/(map?6:14),idx=Math.min(3,Math.floor(t*4)),p=stem[idx].clone().lerp(stem[idx+1],t*4-idx);
-        const w=Math.sin(Math.PI*t)*len*.154;
-        for(const d of [-1,1]){
-          const a=p.clone().add(v(c*len*.127+d*s*w,-.059,s*len*.127-d*c*w));
-          const b=p.clone().add(v(c*len*.049+d*s*w*.53,.028,s*len*.049-d*c*w*.53));
-          const k=[p,a,b],material=m.leaves[(i+j)%m.leaves.length];
-          face(landscape,material,k);face(landscape,material,k.toReversed());
-        }
-      }
-    }
-  }
+  const palm=(x,y,z,h,seed,reach=h*.5)=>grove.palm(x,y,z,h,{kind:"fan",reach,seed});
 
   const [tx,tz]=position.tower;
   const towerFloor=outline(tx,tz,11.40,11.68);
@@ -510,7 +455,6 @@ window.buildHeritage1881Terraces=({
   if(!map){
     for(let i=0;i<56;i++){
       const a=tau*i/56;
-      basket(roundPlanter,v(gx+5.95*Math.cos(a),tower+.51,gz+5.95*Math.sin(a)),.48);
       const f=frame(roundPlanter,gx+G*Math.sin(a),gz+G*Math.cos(a),a);
       f.box(m.white,0,tower-.29,.17,.297,.43,.41);
       for(let j=0;j<4;j++)f.box(m.bright,0,tower-.69-j*.09,.08,.276-.035*j,.089,.32-j*.031);
@@ -542,7 +486,7 @@ window.buildHeritage1881Terraces=({
   }
   beam(towerDeck,m.pavers,v(-27.4,tower+.03,60.67),v(gx-5.12,tower+.03,gz-2.02),.19,2.53);
   rail(towerDeck,[[-28.0,59.55],[gx-5.12,gz-3.25]],tower,"glass");
-  tree(landscape,gx-.33,tower+.046,gz+.16,10.46,6.14,22519);
+  tree("veteran",gx-.33,tower+.046,gz+.16,14.5,9.6,22519);
   const [ex,ez]=position.eastTree;
   const eastOutline=outline(ex,ez,8.68,9.03);
   solid(hotel,m.lawn,m.blocks,eastOutline,first-.075,Y+.072);
@@ -556,20 +500,17 @@ window.buildHeritage1881Terraces=({
   }
   ring(hotel,m.stone,ex,ez,8.76,9.11,.25,Y+.03,Y+.233);
   rail(hotel,ellipse(ex,ez,8.62,8.97,-.42,2.40,map?8:22),Y+.12,"glass");
-  tree(landscape,ex-.42,Y+.02,ez+.52,10.35,6.88,52555);
+  tree("veteran",ex-.42,Y+.02,ez+.52,10.35,6.88,52555);
   for(const [x,z,h,r,s] of [[-39.0,27.51,10.9,6.37,926],[-40.37,-38.65,9.13,5.03,9342],[-33.4,-44.1,7.8,4.28,6031],
     [22.90,-28.4,7.76,4.33,913],[-41.12,79.57,11.09,7.76,3321],[26.85,-14.5,8.67,4.5,1552]]){
     const y=z>70?tower-.1:Y;
-    tree(landscape,x,y,z,h,r,s);
+    // Feathery, many-stemmed trees beside the main block (28.jpg); a dense crown by the round tower.
+    tree(z>70?"camphor":"slender",x,y,z,h,r,s);
   }
   if(!map){
     // A low double hedge skirts the two preserved garden trees.
     for(const [x,z,y,r,count] of [[gx,gz,tower,5.48,89],[ex,ez,Y,7.37,101]]){
-      for(let i=0;i<count;i++){
-        const a=i*tau/count,size=.128+rng()*.202;
-        inst(landscape,cluster,m.leaves[i%m.leaves.length],v(x+r*Math.cos(a),y+.19+rng()*.12,z+r*Math.sin(a)),
-          v(size*1.18,size*.82,size),a);
-      }
+      grove.shrubs(Array.from({length:17},(_,i)=>[x+r*Math.cos(i*tau/16),y,z+r*Math.sin(i*tau/16)]),{height:.5,width:.7,seed:count});
     }
     for(const [x,z,y,turn] of [[-37.74,-3.01,Y,Math.PI/2],[-38.07,-13.12,Y,Math.PI/2],
       [-13.46,34.58,first,.22],[13.10,34.44,first,-.18],[25.34,38.31,first,-.29],
@@ -605,13 +546,13 @@ window.buildHeritage1881Terraces=({
     [-2.09,10.58,13.49,1.45,Y],[12.70,10.73,5.32,1.43,Y],[37.37,53.21,2.45,4.29,.09],[39.91,76.83,2.59,4.53,.09]
   ];
   beds.forEach(([x,z,w,d,y],i)=>groundCover(landscape,x,y,z,w,d,1427+i*158));
-  for(let i=0;i<12;i++){
-    const z=-29.38+2.61*i;
-    palm(-33.1,Y+.087,z,2.89+(i%3)*.22,412+i*192);
-  }
-  for(const [i,x] of [-13.51,-6.07,5.28,12.02].entries())palm(x,Y+.067,10.78,5.46+(i%3)*.43,615+i*351);
+  // West lawn (28.jpg): a file of slender trees along the path to the stable and a clipped hedge on its other side.
+  // Their number and spacing are read off that one photograph.
+  for(const [i,z] of [-4.8,-10.9,-17.6,-24.1].entries())tree("slender",-38.3+.3*(i%2),Y+.02,z,10.4+(i*7%3)*.7,3.6+(i%2)*.5,4110+i*37);
+  grove.shrubs([[-35.1,Y+.05,2.2],[-35.1,Y+.05,-28.8]],{height:.75,width:.9,seed:28});
+  for(const [i,x] of [-9.3,-4.1,4.1,9.3].entries())palm(x,Y+.067,10.78,4.3+(i%3)*.3,615+i*351,1.9);
   if(!map)for(const [i,z] of [-30.51,-26.79,-23.15,-19.91,-16.19].entries()){
-    for(const x of [-14.84,12.27])palm(x,Y+.30,z,2.32+i*.10,801+i*955+Math.round(x*10));
+    for(const x of [-14.84,12.27])palm(x,Y+.30,z,1.9+i*.08,801+i*955+Math.round(x*10));
   }
   function lamp(p,x,y,z,seed){
     const h=2.78+(seed%5)*.051;
@@ -627,10 +568,7 @@ window.buildHeritage1881Terraces=({
   function pot(p,x,y,z,size=.67){
     inst(p,columnGeo,m.iron,v(x,y+.34*size,z),v(size*.35,size*.68,size*.35));
     cyl(p,m.earth,x,y+.65*size,z,size*.367,.042);
-    if(!map)for(let i=0;i<11;i++){
-      const a=i*2.39996,r=size*(.18+rng()*.37);
-      inst(p,cluster,m.leaves[i%m.leaves.length],v(x+Math.cos(a)*size*.27,y+size*.96+(.40*rng())*size,z+Math.sin(a)*size*.27),v(r,r*.68,r),a);
-    }
+    ball(x,y+size*1.12,z,size*.56,Math.round(x*31+z*17));
   }
   for(const [i,[x,y,z]] of [
     [-33.89,tower,67.31],[-28.81,tower,75.72],[-29.78,tower,81.43],[-15.30,piazza+.06,54.79],
@@ -644,6 +582,7 @@ window.buildHeritage1881Terraces=({
     [-19.51,11.25,Y],[-7.66,12.57,Y],[7.83,12.85,Y],[19.58,11.93,Y]].entries()){
     pot(fittings,x,base,z,.64+(i%3)*.081);
   }
+  grove.plant("heritage_1881");
   if(!map){
     const heritagePlaque=frame(detail,.03,39.51);
     heritagePlaque.box(m.stone,0,3.195,-4.18,4.61,.421,.19);

@@ -1,0 +1,77 @@
+{
+  "status": "draft",
+  "sources": [
+    {
+      "label": "地政總署建築物輪廓及高程（CSDI）",
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/metadata/landsd_rcd_1637211194312_35158/html",
+      "kind": "map"
+    },
+    {
+      "label": "地政總署數碼正射影像",
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+      "kind": "map"
+    },
+    {
+      "label": "屋邨建築輪廓與商戶點位（OSM way 122268230）",
+      "url": "https://www.openstreetmap.org/way/122268230",
+      "kind": "map"
+    },
+    {
+      "label": "平台遊樂場與三色攀爬架實景（2024）",
+      "url": "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Playground_21-02-2024(5).jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "南樂樓三面走廊峽谷與夜景實景",
+      "url": "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Podium_Playground_Night_View_2014.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "南山商場八角琉璃瓦亭與天橋實景（2024）",
+      "url": "https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_21-02-2024(2).jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "熟食大排檔與街市實景（2024）",
+      "url": "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Dai_Pai_Dong_21-02-2024(3).jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "全邨八座公屋與石硤尾俯瞰實景（2021）",
+      "url": "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_202101.jpg",
+      "kind": "photo_or_gallery"
+    }
+  ],
+  "tile_recipes": [],
+  "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Playground_21-02-2024(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Playground_21-02-2024(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Playground_21-02-2024(3).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Playground_21-02-2024(4).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Playground_21-02-2024(6).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Playground_21-02-2024(7).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Playground_21-02-2024(8).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_21-02-2024(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_21-02-2024(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_21-02-2024(3).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_21-02-2024(4).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_15-02-2024.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_21-02-2024(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_(blue_sky).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Dai_Pai_Dong_21-02-2024(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Dai_Pai_Dong_21-02-2024(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Dai_Pai_Dong_21-02-2024(4).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Market_21-02-2024(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Market_21-02-2024(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Market_21-02-2024(4).jpg",
+    "https://commons.wikimedia.org/wiki/File:The_address_of_Nam_Shan_Estate_in_March_2021.jpg",
+    "https://commons.wikimedia.org/wiki/File:Housing_Department_Nam_Shan_Estate_office_Kowloon_West_%26_Sai_Kung_District_Tenancy_Management_office_(4)_Tai_Hang_Tung_Estate_Sub_-_office_in_August_2021.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Open_Space_201503.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Elderly_Health_Centre_201503.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_2015.jpg",
+    "https://commons.wikimedia.org/wiki/File:Banheunglau.jpg",
+    "https://commons.wikimedia.org/wiki/File:NamShanEstate_NamMingHouse.jpg",
+    "https://commons.wikimedia.org/wiki/File:Overlook_Nam_Shan_Estate.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nam_Shan_Chuen_Road_2026.jpg"
+  ]
+}

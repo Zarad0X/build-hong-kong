@@ -14,12 +14,17 @@ window.namShanEstateMaterials=(kit,mats,detail)=>{
   const night={value:0};
   const uniforms=()=>({...street.uniforms(),nseNight:night});
 
-  const DECL=street.STREET+`
+  const DECL=street.STREET+(mats.siteEdgeGlsl||"")+`
     uniform float nseNight;
     vec3 nseNormal(vec3 v){return normalize((hkLocal*vec4(v,0.)).xyz);}
     #define nseN nseNormal(inverseTransformDirection(normal,viewMatrix))
     vec2 nseFace(vec3 p,vec3 n){return abs(n.y)>.65?p.xz:vec2(abs(n.x)>abs(n.z)?p.z:p.x,p.y);}
     float nseFine(vec2 p){return max(length(fwidth(p)),1e-4);}
+  `;
+  const EDGE_FADE=(useY=false)=>`
+    float nseE=nseSiteEdge(hkPos.xz)${useY?"*smoothstep(0.06,2.1,hkPos.y)":""};
+    ${atlas?"outgoingLight=mix(vec3(.014,.032,.041),outgoingLight,smoothstep(0.0,0.88,nseE));":""}
+    diffuseColor.a*=nseE;
   `;
   const HOLD=`float lum0=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);outgoingLight=mix(outgoingLight,diffuseColor.rgb*lum0,.72);`;
   const shade=(material,key,body,extra="",more={})=>
@@ -77,42 +82,105 @@ window.namShanEstateMaterials=(kit,mats,detail)=>{
   `);
 
   // =========================================================================
-  // 2. CONTINUOUS WORLD-SPACE LION ROCK MOUNTAIN MURAL (Nam Fung House South)
+  // 2. CONTINUOUS WORLD-SPACE LION ROCK MOUNTAIN MURAL (Nam Fung House S: 12/15/02/05.jpg)
+  //    & BOLD STEPPED GEOMETRIC COLOR-BLOCK WALLS (Nam Lok South & East Wings: 52/46.jpg!)
   // =========================================================================
   shade(mats.namFungMural,"mountain-mural",`
     vec3 n=nseN;vec2 q=nseFace(hkPos,n);float fw=nseFine(q);
     float near=1.-smoothstep(.003,.022,fw);
     float u=clamp((hkPos.x+58.1)/91.4,0.,1.);
     float v=clamp((hkPos.y-5.1)/26.6,0.,1.);
-    float tri1=abs(fract(u*2.65+.18)-.5)*2.;
-    float tri2=abs(fract(u*3.40+.62)-.5)*2.;
-    float tri3=abs(fract(u*1.85+.35)-.5)*2.;
-    float sageTop  = .10 + .19*tri1 + .07*tri2;
-    float limeTop  = .23 + .22*tri2 + .09*tri3;
-    float peachTop = .42 + .21*tri1 + .11*(1.-tri3);
-    vec3 cSky   = vec3(.38,.52,.56);
-    vec3 cSun   = vec3(.66,.60,.45);
-    vec3 cPeach = vec3(.62,.36,.20);
-    vec3 cLime  = vec3(.23,.44,.16);
-    vec3 cSage  = vec3(.13,.22,.14);
-    vec3 skyCol = mix(cSky,cSun,smoothstep(.82,.96,u)*smoothstep(.25,.75,v)*.40);
-    vec3 paint = v<sageTop?cSage:v<limeTop?cLime:v<peachTop?cPeach:skyCol;
-    paint = mix(paint,cSky,smoothstep(24.6,25.2,hkPos.x));
-    float broad=.90+.16*(hsValue(q*.24+5.)-.5)+.09*(hsValue(q*1.1+14.)-.5);
-    float grain=1.+near*(.10*(hsValue(q*28.)-.5)+.07*(hsHash(floor(q*135.))-.5));
+    // Sweeping Lion Rock mountain peaks calibrated directly against 12.jpg, 15.jpg & 02.jpg!
+    float ridgeA=abs(fract(u*2.75+.16)-.5)*2.;
+    float ridgeB=abs(fract(u*3.65+.58)-.5)*2.;
+    float ridgeC=abs(fract(u*1.90+.34)-.5)*2.;
+    float sageTop  = .09 + .21*ridgeA + .07*ridgeB;
+    float limeTop  = .24 + .23*ridgeB + .09*ridgeC;
+    float peachTop = .44 + .21*ridgeA + .11*(1.-ridgeC);
+    vec3 cSky   = vec3(.48,.66,.72); // Bright weathered pastel powder-blue (12/15.jpg!)
+    vec3 cCream = vec3(.72,.69,.58); // Warm sunlit pale cream-ivory on west end (02.jpg!)
+    vec3 cPeach = vec3(.78,.50,.29); // Warm pastel apricot-peach mountain band (12/15.jpg!)
+    vec3 cLime  = vec3(.38,.66,.22); // Fresh weathered pastel lime-green ridge (12/15.jpg!)
+    vec3 cSage  = vec3(.26,.42,.28); // Soft muted dusty sage lower foothills (12/15.jpg!)
+    vec3 skyCol = mix(cCream,cSky,smoothstep(.16,.44,u));
+    vec3 paint  = v<sageTop?cSage:v<limeTop?cLime:v<peachTop?cPeach:skyCol;
+    // Iconic right-end wide solid ice-blue shear wall with small apricot corner foothills at base (12/15.jpg right!)
+    if(hkPos.x>22.0){
+      float cornerPeach=step(v,.14*(1.-smoothstep(22.0,25.6,hkPos.x))+.04);
+      paint=mix(cSky,cPeach,cornerPeach*step(hkPos.x,25.6));
+    }
+    float broad=.92+.14*(hsValue(q*.22+5.)-.5)+.08*(hsValue(q*1.05+14.)-.5);
+    float grain=1.+near*(.09*(hsValue(q*28.)-.5)+.06*(hsHash(floor(q*135.))-.5));
     float fl=fract(max(0.,hkPos.y-5.1)/2.66);
     float s1=hsValue(vec2(q.x*3.9,floor((hkPos.y-5.1)/2.66)*1.7+3.));
     float s2=hsValue(vec2(q.x*14.,q.y*.42));
-    float drip=smoothstep(.38,.78,s1*.6+s2*.4)*exp(-(1.-fl)*3.0)*step(abs(n.y),.65);
-    float longRun=smoothstep(.48,.82,hsValue(vec2(q.x*2.4,q.y*.07+9.)))*step(abs(n.y),.65);
-    vec2 seam=abs(fract(q/vec2(4.6,2.66)+.5)-.5)*vec2(4.6,2.66);
-    float jt=(1.-smoothstep(.004,.014+fw,min(seam.x,seam.y)))*min(1.,.018/fw)*.22*step(abs(n.y),.65);
+    float drip=smoothstep(.42,.80,s1*.6+s2*.4)*exp(-(1.-fl)*3.2)*step(abs(n.y),.65);
+    float longRun=smoothstep(.52,.84,hsValue(vec2(q.x*2.4,q.y*.07+9.)))*step(abs(n.y),.65);
     float lum=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
-    vec3 col=paint*lum*broad*grain*(1.-jt);
-    col=mix(col,col*vec3(.52,.50,.45),clamp(drip*.48+longRun*.26,0.,.58));
+    vec3 col=paint*lum*broad*grain;
+    col=mix(col,col*vec3(.58,.56,.50),clamp(drip*.42+longRun*.22,0.,.50));
     col*=mix(vec3(1.),vec3(1.05,.98,.91),smoothstep(.25,.9,-n.y));
     outgoingLight=col;
   `);
+
+  // Bold stepped vertical/diagonal color blocks across wide solid piers & balustrades of Nam Lok South Wing (52.jpg & 46.jpg!)
+  if(mats.namLokSouthWall){
+    shade(mats.namLokSouthWall,"nam-lok-south",`
+      vec3 n=nseN;vec2 q=nseFace(hkPos,n);float fw=nseFine(q);
+      float near=1.-smoothstep(.003,.022,fw);
+      float u=clamp((hkPos.x+12.45)/44.65,0.,1.);
+      float v=clamp((hkPos.y-5.1)/26.6,0.,1.);
+      vec3 cIce  = vec3(.50,.68,.72); // Crisp pale ice-blue upper-left expanse (52.jpg!)
+      vec3 cLime = vec3(.36,.65,.26); // Bright weathered lime-mint center stepped band (52.jpg!)
+      vec3 cMint = vec3(.16,.52,.38); // Iconic seafoam emerald-mint vertical pier color blocks (52.jpg!)
+      vec3 cJade = vec3(.07,.34,.25); // Deep estate jade-teal lower right blocks (52.jpg!)
+      vec3 cSage = vec3(.24,.39,.29); // Muted dusty sage lower-left band
+      // Stepped block layout calibrated directly against 52.jpg (sweeping diagonal/vertical color blocks rising left -> right!)
+      float flStep=floor(v*10.)/10.;
+      vec3 paint=cIce;
+      if(u<.26){
+        paint=flStep<.20?cSage:flStep<.35?cLime:cIce;
+      }else if(u<.50){
+        paint=flStep<.20?cMint:flStep<.48?cLime:cIce;
+      }else if(u<.76){
+        paint=flStep<.30?cJade:flStep<.58?cMint:flStep<.76?cLime:cIce;
+      }else{
+        paint=flStep<.42?cJade:flStep<.82?cMint:cIce;
+      }
+      float broad=.92+.14*(hsValue(q*.22+3.)-.5)+.08*(hsValue(q*1.0+11.)-.5);
+      float grain=1.+near*(.09*(hsValue(q*28.)-.5)+.06*(hsHash(floor(q*135.))-.5));
+      float fl=fract(max(0.,hkPos.y-5.1)/2.66);
+      float drip=smoothstep(.42,.80,hsValue(vec2(q.x*3.6,floor((hkPos.y-5.1)/2.66)*1.5+2.))*.6+hsValue(vec2(q.x*14.,q.y*.4))*.4)*exp(-(1.-fl)*3.2)*step(abs(n.y),.65);
+      float lum=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
+      vec3 col=paint*lum*broad*grain;
+      col=mix(col,col*vec3(.58,.56,.50),drip*.42);
+      col*=mix(vec3(1.),vec3(1.05,.98,.91),smoothstep(.25,.9,-n.y));
+      outgoingLight=col;
+    `);
+  }
+  if(mats.namLokEastWall){
+    shade(mats.namLokEastWall,"nam-lok-east",`
+      vec3 n=nseN;vec2 q=nseFace(hkPos,n);float fw=nseFine(q);
+      float near=1.-smoothstep(.003,.022,fw);
+      float u=clamp((hkPos.z-93.5)/71.0,0.,1.);
+      float v=clamp((hkPos.y-5.1)/26.6,0.,1.);
+      vec3 cIce  = vec3(.50,.68,.72);
+      vec3 cLime = vec3(.36,.64,.26);
+      vec3 cMint = vec3(.18,.52,.38);
+      vec3 cJade = vec3(.08,.34,.24);
+      float flStep=floor(v*10.)/10.;
+      float wave=.12*sin(u*6.283+0.8);
+      vec3 paint=flStep<(.22+wave)?cJade:flStep<(.48+wave)?cLime:flStep<(.72+wave)?cMint:cIce;
+      float broad=.92+.14*(hsValue(q*.22+7.)-.5);
+      float grain=1.+near*(.09*(hsValue(q*28.)-.5)+.06*(hsHash(floor(q*135.))-.5));
+      float fl=fract(max(0.,hkPos.y-5.1)/2.66);
+      float drip=smoothstep(.42,.80,hsValue(vec2(q.x*3.6,floor((hkPos.y-5.1)/2.66)*1.5+4.)))*exp(-(1.-fl)*3.2)*step(abs(n.y),.65);
+      float lum=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
+      vec3 col=paint*lum*broad*grain;
+      col=mix(col,col*vec3(.58,.56,.50),drip*.42);
+      outgoingLight=col;
+    `);
+  }
 
   // =========================================================================
   // 3. COARSE WASHED-GRANITE PEBBLE-DASH (洗石米) — Nam Lok Corridor Dado & Octagonal Pavilion
@@ -188,42 +256,55 @@ window.namShanEstateMaterials=(kit,mats,detail)=>{
   `);
 
   // =========================================================================
-  // 6. COARSE-GRAINED PLAYGROUND ASPHALT, 4×5 EPDM MAT, CLEAN QUARRY TILES & MOTTLED CENTRAL PLAZA
+  // 6. WARM BROWNISH-GREY AGED CONCRETE PLAYGROUND DECK (25.jpg & 12.jpg!),
+  //    4×5 EPDM MAT, CLEAN QUARRY TILES & EDGE-FEATHERED CENTRAL PLAZA
   // =========================================================================
-  // COARSE MINERAL-AGGREGATE CHARCOAL ASPHALT + BOLD CHALKY CONCRETE WEAR PATCHES (13/14/15/45.jpg!)
-  // Multi-octave stone gravel visible across ALL distances (ELIMINATES smooth airbrushed grey plastic!)
+  // WARM BROWNISH-GREY WEATHERED AGED POURED CONCRETE WITH EXPANSION JOINTS (25.jpg & 12.jpg!)
+  // Completely removes bogus dark tree-shadow blotches! Subtle warm sepia-taupe concrete slabs,
+  // crisp 4.4 m expansion seams, fine sandy aggregate & light pale mineral wear scuffs!
   shade(mats.courtDark,"playground-deck",`
     vec2 w=hkPos.xz;float fw=nseFine(w);
-    float midFade=1.-smoothstep(.008,.095,fw);
-    float nearFade=1.-smoothstep(.002,.035,fw);
-    float n0=hsValue(w*.14+2.1),n1=hsValue(w*.52+9.3),n2=hsValue(w*2.1+4.7);
-    // Multi-scale coarse stone aggregate gravel & mineral flecks (visible from 2 m to 25 m!)
-    float grav1=hsValue(w*7.5+11.2),grav2=hsValue(w*21.0+3.7);
-    float pebble=hsHash(floor(w*38.)),speck=hsHash(floor(w*128.));
-    float roughGrain=.68+.42*(grav1*.45+grav2*.55)+midFade*.34*(pebble-.5)+nearFade*.38*(speck-.5);
-    // Deep worn charcoal-black tarmac base
-    vec3 c=mix(vec3(.026,.026,.025),vec3(.058,.056,.053),n0*.55+n1*.45);
-    // Bold weathered chalky-grey worn concrete patches with crisp organic ragged borders (13/15/45.jpg!)
-    float patchNoise=hsValue(w*vec2(.19,.25)+17.3)*.50+n1*.30+n2*.20;
-    float edgeScuff=smoothstep(14.5,22.5,abs(w.x-6.2))+smoothstep(7.5,12.2,abs(w.y-139.65));
-    float chalkMask=smoothstep(.50,.68,patchNoise+edgeScuff*.24);
-    vec3 chalkCol=mix(vec3(.135,.134,.130),vec3(.245,.242,.234),grav1*.5+grav2*.5);
-    c=mix(c,chalkCol,clamp(chalkMask*.72,0.,.78));
-    // Darker damp bitumen stains + hairline asphalt cracks
-    c*=1.-.32*smoothstep(.58,.86,hsValue(w*.38+31.));
-    float crack=1.-smoothstep(.008,.024,abs(hsValue(w*1.6+5.5)-.5));
-    c*=1.-.36*crack*midFade;
-    // Apply strong coarse mineral gravel grain across BOTH dark asphalt & chalk patches
+    float midFade=1.-smoothstep(.006,.090,fw);
+    float nearFade=1.-smoothstep(.002,.032,fw);
+    float n0=hsValue(w*.12+2.1),n1=hsValue(w*.45+9.3),n2=hsValue(w*2.2+4.7);
+    float grav1=hsValue(w*7.5+11.2),grav2=hsValue(w*22.0+3.7);
+    float pebble=hsHash(floor(w*42.)),speck=hsHash(floor(w*145.));
+    // Warm brownish-grey / sepia-taupe aged concrete slabs (matches 25.jpg & 12.jpg — ZERO cool light grey + black shadow blobs!)
+    vec2 slabUV=(w-vec2(6.2,139.65))/4.4;
+    vec2 slabId=floor(slabUV);
+    vec2 j=abs(fract(slabUV+.5)-.5)*4.4;
+    float jt=(1.-smoothstep(.006,.018+fw,min(j.x,j.y)))*min(1.,.028/fw);
+    // Deeper main poured-concrete expansion joint every 8.8 m
+    vec2 j2=abs(fract((w-vec2(6.2,139.65))/8.8+.5)-.5)*8.8;
+    float mainJt=(1.-smoothstep(.009,.024+fw,min(j2.x,j2.y)))*min(1.,.034/fw);
+    vec3 concLo=vec3(.112,.097,.082);
+    vec3 concHi=vec3(.158,.140,.120);
+    vec3 c=mix(concLo,concHi,n0*.50+n1*.35+n2*.15);
+    // Subtle per-slab cast concrete color shift
+    c*=.92+.16*hsHash(slabId+7.3);
+    // Authentic pale chalky mineral efflorescence / worn concrete patches (seen on left of 25.jpg & 12.jpg — lighter dusty scuffs, NEVER dark blobs!)
+    float scuffNoise=hsValue(w*vec2(.22,.28)+14.5)*.58+hsValue(w*1.1+3.1)*.42;
+    float scuffMask=smoothstep(.60,.82,scuffNoise);
+    vec3 scuffCol=mix(vec3(.225,.208,.186),vec3(.295,.278,.254),grav1*.5+grav2*.5);
+    c=mix(c,scuffCol,scuffMask*.48);
+    // Clean geometric darker weathered tarmac diamond apron ONLY directly surrounding each arch set's EPDM mat (25.jpg center!)
+    float dMatE=length((w-vec2(18.5,139.65))*vec2(0.82,1.15));
+    float dMatW=length((w-vec2(-5.8,139.65))*vec2(0.82,1.15));
+    float apron=smoothstep(6.2,3.4,min(dMatE,dMatW));
+    c=mix(c,vec3(.074,.065,.057),apron*.42);
+    // Uniform fine gritty concrete aggregate & subtle hairline surface cracks
+    float roughGrain=.86+.24*(grav1*.48+grav2*.52)+midFade*.18*(pebble-.5)+nearFade*.26*(speck-.5);
     c*=roughGrain;
-    // Concrete deck expansion seams
-    vec2 j=abs(fract((w-vec2(6.2,139.65))/5.4+.5)-.5)*5.4;
-    c*=1.-.38*(1.-smoothstep(.006,.016+fw,min(j.x,j.y)))*min(1.,.022/fw);
-    // Scuffed, flaking worn off-white semicircular painted arcs (14/17/45.jpg!)
+    float crack=1.-smoothstep(.005,.018,abs(hsValue(w*1.7+5.5)-.5));
+    c*=1.-.18*crack*midFade*smoothstep(.52,.78,n1);
+    // Crisp concrete expansion joint grooves (clearly visible across 25.jpg & 12.jpg!)
+    c*=1.-.46*jt-.24*mainJt;
+    // Worn off-white painted court arcs & diagonals (25.jpg & 12.jpg)
     float dEast=abs(length(w-vec2(27.5,139.65))-10.5);
     float dWest=abs(length(w-vec2(-13.2,139.65))-10.5);
-    float arcLine=max(1.-smoothstep(.032,.072+fw,dEast),1.-smoothstep(.032,.072+fw,dWest));
-    float wearPaint=.28+.62*hsValue(w*3.8+5.)*(.65+.35*pebble);
-    c=mix(c,vec3(.40,.40,.38)*wearPaint,arcLine*.64*step(w.x,27.5)*step(-13.2,w.x));
+    float arcLine=max(1.-smoothstep(.030,.068+fw,dEast),1.-smoothstep(.030,.068+fw,dWest));
+    float wearPaint=.40+.55*hsValue(w*3.8+5.)*(.65+.35*pebble);
+    c=mix(c,vec3(.46,.45,.42)*wearPaint,arcLine*.62*step(w.x,27.5)*step(-13.2,w.x));
     float lum=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
     outgoingLight=c*lum;
   `);
@@ -296,11 +377,10 @@ window.namShanEstateMaterials=(kit,mats,detail)=>{
     // Strong aggregate texture across mid & close distances
     c*=1.+midFade*.14*(n3-.5)+near*.26*(grit-.5);
     c*=1.-.20*smoothstep(.54,.86,hsValue(w*.34+17.));
-    // Darken outer perimeter apron slightly so site edge melts smoothly into the dark map context (far!)
-    float edgeDim=smoothstep(86.,104.,abs(w.x))+smoothstep(182.,210.,abs(w.y));
-    c*=1.-clamp(edgeDim,0.,1.)*.28;
+    // Smooth perimeter fade into dark basemap (ZERO hard straight slab edge in map-close / viewer!)
     float lum=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
     outgoingLight=c*lum;
+    ${EDGE_FADE(false)}
   `);
 
   shade(mats.courtRed,"court-red",`
@@ -346,12 +426,27 @@ window.namShanEstateMaterials=(kit,mats,detail)=>{
     vec3 c=mix(deepShadow,moss,n1*.55+n2*.45);
     c=mix(c,humus,smoothstep(.48,.82,hsValue(w*.34+29.))*.58);
     c=mix(c,fernTip,smoothstep(.62,.88,n2*.65+n3*.35)*.34);
-    // Dappled tree canopy shadow variation across hillside (breaks up any flat lawn feel!)
+    // Dappled tree canopy shadow variation across hillside + smooth perimeter edge fade into dark basemap!
     float dapple=.72+.48*smoothstep(.35,.75,hsValue(w*.26+41.));
     c*=dapple*(1.+midFade*.24*(n3-.5)+near*.38*(blade-.5));
     float lum=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
     outgoingLight=c*lum;
+    ${EDGE_FADE(false)}
   `);
+  // Sloping planted woodland perimeter earth bank (fades gently to alpha=0 as y->0 and toward outer site boundary!)
+  if(mats.slopeBankMat){
+    shade(mats.slopeBankMat,"slope-bank",`
+      vec2 w=hkPos.xz;float fw=nseFine(w);float near=1.-smoothstep(.004,.04,fw);
+      float g=hsValue(w*.35+3.)*.55+hsValue(w*1.6+9.)*.45;
+      vec3 earth=vec3(.048,.042,.028),moss=vec3(.026,.056,.020),fern=vec3(.052,.082,.028);
+      vec3 c=mix(earth,moss,smoothstep(.28,.62,g));
+      c=mix(c,fern,smoothstep(.58,.86,hsValue(w*2.4+17.))*.45);
+      c*=1.+near*.28*(hsHash(floor(w*55.))-.5);
+      float lum=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
+      outgoingLight=c*lum;
+      ${EDGE_FADE(true)}
+    `);
+  }
 
   shade(mats.mosaicWall,"mosaic-wall",`
     vec3 n=nseN;vec2 q=nseFace(hkPos,n);float fw=nseFine(q);
@@ -374,12 +469,20 @@ window.namShanEstateMaterials=(kit,mats,detail)=>{
 
   shade(mats.awningGreen,"canvas-awning",`
     vec3 n=nseN;vec2 q=nseFace(hkPos,n);float fw=nseFine(q);
-    float near=1.-smoothstep(.004,.028,fw);
-    float fold=.82+.24*sin(q.x*2.8+hsValue(q*.9)*2.8);
-    float weave=1.+near*.14*(hsHash(floor(q*140.))-.5);
-    float stain=.80+.26*hsValue(q*.60+5.)-.28*smoothstep(.48,.84,hsValue(q*1.7+12.));
+    float near=1.-smoothstep(.003,.028,fw);
+    // Sun-bleached, patched, sagging, water-stained old HK Dai Pai Dong teal-olive canvas tarp (02.jpg & 44.jpg!)
+    float fold=.78+.28*sin(q.x*3.4+hsValue(q*1.1)*3.6);
+    float weave=1.+near*.18*(hsHash(floor(q*150.))-.5);
+    vec2 patchId=floor(q/vec2(2.4,1.8));
+    float patchTone=.82+.34*hsHash(patchId+5.1);
+    vec2 pEdge=abs(fract(q/vec2(2.4,1.8)+.5)-.5)*vec2(2.4,1.8);
+    float seam=1.-smoothstep(.008,.024+fw,min(pEdge.x,pEdge.y));
+    float sunFade=smoothstep(.45,.82,hsValue(q*.48+8.2));
+    float mildew=smoothstep(.42,.80,hsValue(q*1.5+19.)*.6+hsValue(q*4.2+3.)*.4);
     ${HOLD}
-    outgoingLight*=fold*weave*stain;
+    outgoingLight*=fold*weave*patchTone*(1.-.36*seam);
+    outgoingLight=mix(outgoingLight,outgoingLight*vec3(1.26,1.22,1.14),sunFade*.42);
+    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.38,.44,.34),mildew*.52);
   `);
   shade(mats.canopyDark,"canopy-dark",`
     vec3 n=nseN,ray=hsRay();vec2 q=hkPos.xz;float fw=nseFine(q);
@@ -450,6 +553,7 @@ window.namShanEstateMaterials=(kit,mats,detail)=>{
     c*=.76+.36*(grav1*.48+grav2*.52)+midFade*.28*(chip-.5)+near*.36*(grit-.5);
     float lum=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
     outgoingLight=c*lum;
+    ${EDGE_FADE(false)}
   `);
   shade(mats.concreteRoad,"concrete-road",`
     vec2 w=hkPos.xz;float fw=nseFine(w);
@@ -471,84 +575,92 @@ window.namShanEstateMaterials=(kit,mats,detail)=>{
     c*=.78+.34*(n3*.48+n4*.52)+midFade*.28*(grav-.5)+near*.34*(grit-.5);
     float lum=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
     outgoingLight=c*lum;
+    ${EDGE_FADE(false)}
   `);
 
   // =========================================================================
   // 8. HIGH-RES ARCHITECTURAL TEXTURES (ZERO CARTOON BOOKSHELVES, SHARP 3 m WINDOWS!)
   // =========================================================================
-  // 8A. Dark shadowed lived-in public housing balcony window atlas (1024×512)
+  // 8A. Realistic sunlit lived-in HK public housing recessed balcony window atlas (1024×512 — crisp silver aluminium sashes, blinds, curtains & sunlit soffits — NOT pitch-black slits!)
   const balconyTex=hk.canvas(1024,512,(g,W,H)=>{
     const pr=hk.rng(7751);
-    g.fillStyle="#0e1313";g.fillRect(0,0,W,H);
+    g.fillStyle="#242b2c";g.fillRect(0,0,W,H);
     const cols=4,rows=2,cw=W/cols,ch=H/rows;
-    const curtains=["#565248","#3e4a4e","#605648","#36423c","#584842","#1e2426","#262e30","#666258"];
+    const curtains=["#7e7668","#5e6d72","#867a68","#52645a","#7a645a","#364042","#4c5658","#8c867a"];
     for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
       const x0=c*cw,y0=r*ch;
-      g.fillStyle="#0c1212";g.fillRect(x0+6,y0+6,cw-12,ch-12);
-      g.fillStyle="#171e1f";
-      g.fillRect(x0+14,y0+ch*0.36,cw*0.32,ch*0.42);
-      g.fillRect(x0+cw*0.56,y0+ch*0.44,cw*0.30,ch*0.36);
+      // Sunlit pale concrete balcony ceiling soffit at top of recess (12/05/52.jpg!)
+      g.fillStyle="#6c7470";g.fillRect(x0+4,y0+4,cw-8,26);
+      g.fillStyle="#1c2425";g.fillRect(x0+6,y0+28,cw-12,ch-34);
+      // Warm-grey interior depth shapes
+      g.fillStyle="#2c3536";
+      g.fillRect(x0+14,y0+ch*0.34,cw*0.34,ch*0.44);
+      g.fillRect(x0+cw*0.54,y0+ch*0.40,cw*0.32,ch*0.38);
       const cur=curtains[Math.floor(pr()*curtains.length)];
-      if(pr()<0.72){
+      if(pr()<0.65){
         g.fillStyle=cur;
-        const sideW=(0.16+pr()*0.34)*(cw-24);
-        g.fillRect(x0+12,y0+16,sideW,ch*0.64);
-        if(pr()<0.55) g.fillRect(x0+cw-12-sideW*0.72,y0+16,sideW*0.72,ch*0.64);
+        const sideW=(0.20+pr()*0.34)*(cw-24);
+        g.fillRect(x0+12,y0+30,sideW,ch*0.60);
+        if(pr()<0.62) g.fillRect(x0+cw-12-sideW*0.74,y0+30,sideW*0.74,ch*0.60);
       }else{
-        for(let y=y0+18;y<y0+ch*0.70;y+=7){g.fillStyle="#485050";g.fillRect(x0+14,y,cw-28,3);}
+        for(let y=y0+32;y<y0+ch*0.78;y+=7){g.fillStyle="#767e7c";g.fillRect(x0+14,y,cw-28,3.5);}
       }
-      if(pr()<0.45){
-        const px=x0+14+Math.floor(pr()*3)*((cw-28)/3);
-        const grd=g.createLinearGradient(px,y0+16,px+50,y0+ch*0.58);
-        grd.addColorStop(0,"rgba(110,130,138,0.24)");
-        grd.addColorStop(1,"rgba(24,32,34,0.04)");
-        g.fillStyle=grd;g.fillRect(px,y0+16,(cw-28)/3-4,ch*0.44);
+      // Realistic crisp sky-glint sliding glass panes (12/05/52.jpg!)
+      for(let p=0;p<3;p++){
+        if(pr()<0.68){
+          const px=x0+14+p*((cw-28)/3);
+          const grd=g.createLinearGradient(px,y0+30,px+48,y0+ch*0.76);
+          grd.addColorStop(0,"rgba(182,202,210,0.44)");
+          grd.addColorStop(0.5,"rgba(110,128,134,0.22)");
+          grd.addColorStop(1,"rgba(36,44,46,0.08)");
+          g.fillStyle=grd;g.fillRect(px,y0+30,(cw-28)/3-4,ch*0.52);
+        }
       }
-      const frameCol=pr()<0.55?"#a0aaa8":"#2c3231";
-      g.strokeStyle=frameCol;g.lineWidth=4;
-      g.strokeRect(x0+10,y0+14,cw-20,ch*0.66);
-      g.lineWidth=2.5;
+      // Crisp bright silver-aluminium HK sliding window frames & iron grilles (12/05/52.jpg!)
+      const frameCol=pr()<0.78?"#cfd8d6":"#56605e";
+      g.strokeStyle=frameCol;g.lineWidth=6;
+      g.strokeRect(x0+10,y0+28,cw-20,ch*0.62);
+      g.lineWidth=4;
       for(let k=1;k<=3;k++){
-        g.beginPath();g.moveTo(x0+10+k*(cw-20)/4,y0+14);g.lineTo(x0+10+k*(cw-20)/4,y0+14+ch*0.66);g.stroke();
+        g.beginPath();g.moveTo(x0+10+k*(cw-20)/4,y0+28);g.lineTo(x0+10+k*(cw-20)/4,y0+28+ch*0.62);g.stroke();
       }
-      g.beginPath();g.moveTo(x0+10,y0+14+ch*0.26);g.lineTo(x0+cw-10,y0+14+ch*0.26);g.stroke();
-      g.strokeStyle="rgba(168,178,176,0.54)";g.lineWidth=2;
-      for(let k=1;k<14;k++){
-        const gx=x0+10+k*(cw-20)/14;
-        g.beginPath();g.moveTo(gx,y0+14);g.lineTo(gx,y0+14+ch*0.66);g.stroke();
+      g.beginPath();g.moveTo(x0+10,y0+28+ch*0.24);g.lineTo(x0+cw-10,y0+28+ch*0.24);g.stroke();
+      g.strokeStyle="rgba(196,206,204,0.68)";g.lineWidth=2.5;
+      for(let k=1;k<12;k++){
+        const gx=x0+10+k*(cw-20)/12;
+        g.beginPath();g.moveTo(gx,y0+28);g.lineTo(gx,y0+28+ch*0.62);g.stroke();
       }
-      g.fillStyle="rgba(8,12,11,0.62)";g.fillRect(x0,y0+ch*0.74,cw,ch*0.26);
+      g.fillStyle="rgba(22,28,27,0.46)";g.fillRect(x0,y0+ch*0.84,cw,ch*0.16);
     }
   });
   balconyTex.wrapS=balconyTex.wrapT=T.RepeatWrapping;
   balconyTex.anisotropy=8;
-  mats.livedInWindow=new T.MeshStandardMaterial({map:balconyTex,roughness:0.64,metalness:0.14});
+  mats.livedInWindow=new T.MeshStandardMaterial({map:balconyTex,roughness:0.56,metalness:0.18});
 
-  // 8B. ULTRA-CRISP 1024×256 alpha-cut slotted concrete balustrade (通花欄河 — crisp open slots w/ 3D bevel edges!)
+  // 8B. ULTRA-CRISP 1024×256 alpha-cut slotted concrete balustrade (通花欄河 — chunkier painted fins so bold facade colors hold!)
   const slotTex=hk.canvas(1024,256,(g,W,H)=>{
     g.clearRect(0,0,W,H);
     const bg=g.createLinearGradient(0,0,0,H);
     bg.addColorStop(0,"#ffffff");bg.addColorStop(0.55,"#eeefec");bg.addColorStop(1,"#d2d4ce");
     g.fillStyle=bg;
-    g.fillRect(0,H*0.60,W,H*0.40);
-    g.fillRect(0,0,W,H*0.17);
-    const n=8;
+    g.fillRect(0,H*0.56,W,H*0.44);
+    g.fillRect(0,0,W,H*0.18);
+    const n=6;
     for(let i=0;i<=n;i++){
       const x=Math.round(i*(W/n));
       g.fillStyle=bg;
-      g.fillRect(x-16,H*0.15,32,H*0.47);
-      // Bold architectural side bevel shading so open cutouts clearly read as thick 3D concrete piers!
-      g.fillStyle="rgba(18,24,20,0.34)";
-      g.fillRect(x+11,H*0.15,5,H*0.47);
+      g.fillRect(x-30,H*0.16,60,H*0.44);
+      g.fillStyle="rgba(18,24,20,0.30)";
+      g.fillRect(x+23,H*0.16,7,H*0.44);
       g.fillStyle="rgba(255,255,255,0.32)";
-      g.fillRect(x-16,H*0.15,4,H*0.47);
+      g.fillRect(x-30,H*0.16,6,H*0.44);
     }
-    g.fillStyle="rgba(16,22,18,0.36)";
-    g.fillRect(0,H*0.16,W,6);
+    g.fillStyle="rgba(16,22,18,0.32)";
+    g.fillRect(0,H*0.17,W,6);
     g.fillStyle="rgba(255,255,255,0.28)";
-    g.fillRect(0,H*0.60,W,5);
+    g.fillRect(0,H*0.56,W,5);
     const pr=hk.rng(8821);
-    for(let i=0;i<120;i++){
+    for(let i=0;i<110;i++){
       const sx=pr()*W,sw=2+pr()*4;
       const sg=g.createLinearGradient(0,0,0,H);
       sg.addColorStop(0,`rgba(34,40,34,${(0.06+pr()*0.09).toFixed(3)})`);
@@ -955,39 +1067,120 @@ window.namShanEstateMaterials=(kit,mats,detail)=>{
     outgoingLight*=wear*(.82+.20*hsHash(floor(w*90.)));
   `);
 
-  // SHARP, SEMI-REFLECTIVE RECESSED APARTMENT INTERIOR BEHIND BALCONIES (fixes blurry blobs in eye-near 26°/71°!)
+  // 8J. ICONIC HK BLUE-HEMMED WEATHERED TRANSLUCENT PVC STRIP / ROLL-UP WEATHER CURTAIN (膠簾: 02.jpg & 44.jpg!)
+  const pvcTex=hk.canvas(256,256,(g,W,H)=>{
+    g.clearRect(0,0,W,H);
+    // Hazy yellowed, creased, rain-grimed semi-translucent PVC center window
+    const mid=g.createLinearGradient(0,H*0.24,0,H*0.78);
+    mid.addColorStop(0,"rgba(182,174,148,0.44)");
+    mid.addColorStop(0.55,"rgba(198,186,152,0.52)");
+    mid.addColorStop(0.85,"rgba(154,136,102,0.68)"); // Yellowed grime band along bottom of clear vinyl (02.jpg!)
+    mid.addColorStop(1,"rgba(130,116,88,0.74)");
+    g.fillStyle=mid;g.fillRect(0,H*0.24,W,H*0.54);
+    // Diagonal hazy vinyl sheen & vertical drape folds
+    for(let x=0;x<W;x+=4){
+      const f=0.5+0.5*Math.sin(x*0.16+Math.sin(x*0.05)*1.8);
+      g.fillStyle=`rgba(30,28,22,${(0.18*(1-f)).toFixed(3)})`;
+      g.fillRect(x,H*0.24,4,H*0.54);
+    }
+    g.strokeStyle="rgba(240,238,225,0.34)";g.lineWidth=6;
+    g.beginPath();g.moveTo(20,H*0.26);g.lineTo(135,H*0.74);g.moveTo(120,H*0.26);g.lineTo(235,H*0.74);g.stroke();
+    // Iconic weathered cobalt-blue reinforced tarpaulin top & bottom hems (02.jpg center!)
+    const hemTop=g.createLinearGradient(0,0,0,H*0.26);
+    hemTop.addColorStop(0,"#1c568c");hemTop.addColorStop(0.6,"#276ba4");hemTop.addColorStop(1,"#164470");
+    g.fillStyle=hemTop;g.fillRect(0,0,W,H*0.26);
+    const hemBot=g.createLinearGradient(0,H*0.76,0,H);
+    hemBot.addColorStop(0,"#184a7a");hemBot.addColorStop(0.5,"#246298");hemBot.addColorStop(1,"#153d64");
+    g.fillStyle=hemBot;g.fillRect(0,H*0.76,W,H*0.24);
+    // Vertical tarpaulin fold ripples & metal hanging grommets
+    for(let x=0;x<W;x+=3){
+      const f=0.5+0.5*Math.sin(x*0.18);
+      g.fillStyle=`rgba(0,0,0,${(0.24*(1-f)).toFixed(3)})`;
+      g.fillRect(x,0,3,H*0.26);g.fillRect(x,H*0.76,3,H*0.24);
+    }
+    g.fillStyle="#c8cecc";
+    for(let x=18;x<W;x+=44){
+      g.beginPath();g.arc(x,14,5,0,Math.PI*2);g.fill();
+      g.fillStyle="#1a2224";g.beginPath();g.arc(x,14,2.5,0,Math.PI*2);g.fill();
+      g.fillStyle="#c8cecc";
+    }
+  });
+  pvcTex.anisotropy=8;
+  mats.pvcCurtainMat=new T.MeshStandardMaterial({
+    map:pvcTex,transparent:true,roughness:0.40,metalness:0.08,side:T.DoubleSide,depthWrite:false
+  });
+
+  // 8K. Heavily water-stained sagging faded teal canvas tarp for sunken mall courtyard & draped trolley (05.jpg bottom-left — linear fold creases & rain streaks, ZERO bubbles!)
+  const sunkenTarpTex=hk.canvas(256,256,(g,W,H)=>{
+    const pr=hk.rng(5024);
+    const baseG=g.createLinearGradient(0,0,W,H);
+    baseG.addColorStop(0,"#446860");baseG.addColorStop(0.5,"#52746c");baseG.addColorStop(1,"#3b5952");
+    g.fillStyle=baseG;g.fillRect(0,0,W,H);
+    // Fine irregular water runoff streaks & dusty grime bands along tarp slope (05.jpg!)
+    for(let i=0;i<140;i++){
+      const x=pr()*W, w=2+pr()*9;
+      g.fillStyle=i%3===0?"rgba(94,84,66,0.18)":i%3===1?"rgba(28,40,36,0.18)":"rgba(136,150,142,0.14)";
+      g.fillRect(x,0,w,H*(0.45+pr()*0.55));
+    }
+    // Soft woven crease ripples
+    for(let x=0;x<W;x+=3){
+      const f=0.5+0.5*Math.sin(x*0.16+Math.sin(x*0.045)*2.0);
+      g.fillStyle=`rgba(18,22,20,${(0.20*(1-f)).toFixed(3)})`;
+      g.fillRect(x,0,3,H);
+    }
+    // Sewn seam line & darkened dusty bottom hem
+    g.fillStyle="rgba(20,26,24,0.34)";g.fillRect(0,H*0.52,W,3);
+    const hem=g.createLinearGradient(0,H*0.75,0,H);
+    hem.addColorStop(0,"rgba(44,40,32,0)");hem.addColorStop(1,"rgba(44,40,32,0.44)");
+    g.fillStyle=hem;g.fillRect(0,H*0.75,W,H*0.25);
+  });
+  mats.sunkenTarpMat=new T.MeshStandardMaterial({map:sunkenTarpTex,roughness:0.92,metalness:0.02,side:T.DoubleSide});
+
+  // 8L. Dirty rain-streaked beige upper shop awnings overlooking sunken courtyard (05.jpg top-right!)
+  const dirtyAwnTex=hk.canvas(256,256,(g,W,H)=>{
+    const pr=hk.rng(5025);
+    const grd=g.createLinearGradient(0,0,0,H);
+    grd.addColorStop(0,"#8c8476");grd.addColorStop(0.5,"#b0a89a");grd.addColorStop(1,"#787064");
+    g.fillStyle=grd;g.fillRect(0,0,W,H);
+    for(let i=0;i<60;i++){
+      const sx=pr()*W;
+      g.fillStyle=`rgba(54,46,38,${(0.12+pr()*0.22).toFixed(3)})`;
+      g.fillRect(sx,0,4+pr()*12,H);
+    }
+    g.fillStyle="#524a40";g.fillRect(0,H-14,W,14);
+  });
+  mats.dirtyAwningMat=new T.MeshStandardMaterial({map:dirtyAwnTex,roughness:0.92,metalness:0.02,side:T.DoubleSide});
+
+  // SHARP, SEMI-REFLECTIVE RECESSED APARTMENT INTERIOR BEHIND BALCONIES (brighter lived-in frames, blinds & soffits — NOT pitch black!)
   shade(mats.winDark,"win-dark-interior",`
     vec3 n=nseN,ray=hsRay();vec2 q=nseFace(hkPos,n);float fw=nseFine(q);
-    vec2 bay=floor(vec2(q.x/4.8,q.y/2.66)),f=fract(vec2(q.x/4.8,q.y/2.66));
+    vec2 bay=floor(vec2(q.x/3.6,q.y/2.66)),f=fract(vec2(q.x/3.6,q.y/2.66));
     float h=hsHash(bay+3.1),h2=hsHash(bay+17.4),h3=hsHash(bay+41.7);
-    // Lower balcony floor/wall cavity behind slotted balustrade (0..0.34) shows subtle concrete shadow depth instead of pitch black!
-    float isLower=step(f.y,.34);
-    vec3 cavityCol=mix(vec3(.065,.072,.068),vec3(.115,.122,.116),smoothstep(.04,.32,f.y)*(.7+.3*h));
-    // Upper recessed apartment window room (0.34..0.92)
-    vec3 room=mix(vec3(.018,.024,.026),vec3(.048,.054,.052),h);
-    // Sharp vertical folded curtains or crisp horizontal Venetian blind slats inside recess
-    float inWin=step(.34,f.y)*step(f.y,.90)*step(.05,f.x)*step(f.x,.95);
-    float hasBlind=step(.62,h3);
-    float blindSlat=step(.50,fract(f.y*44.))*hasBlind*step(f.y,.88)*step(.45,f.y);
-    float curt=step(.44,h2)*(1.-hasBlind)*step(f.x,.22+.34*h)*inWin;
-    float fold=.78+.22*sin(f.x*68.);
-    vec3 curtCol=(h<.35?vec3(.20,.18,.15):h<.70?vec3(.14,.18,.20):vec3(.22,.16,.15))*fold;
+    float isLower=step(f.y,.36);
+    vec3 cavityCol=mix(vec3(.095,.104,.100),vec3(.165,.175,.168),smoothstep(.04,.34,f.y)*(.7+.3*h));
+    // Sunlit concrete soffit strip at very top of window recess (f.y > 0.86)
+    float isSoffit=step(.86,f.y);
+    vec3 room=mix(vec3(.042,.050,.052),vec3(.086,.096,.094),h);
+    float inWin=step(.36,f.y)*step(f.y,.88)*step(.04,f.x)*step(f.x,.96);
+    float hasBlind=step(.55,h3);
+    float blindSlat=step(.48,fract(f.y*42.))*hasBlind*step(f.y,.86)*step(.44,f.y);
+    float curt=step(.38,h2)*(1.-hasBlind)*step(f.x,.24+.36*h)*inWin;
+    float fold=.80+.20*sin(f.x*64.);
+    vec3 curtCol=(h<.35?vec3(.28,.25,.21):h<.70?vec3(.20,.26,.28):vec3(.30,.22,.20))*fold;
     room=mix(room,curtCol,curt*.82);
-    room=mix(room,vec3(.22,.24,.23),blindSlat*.68*inWin);
-    // Subtle realistic sky reflection glint on window glass (fresnel-modulated, NOT neon blue!)
+    room=mix(room,vec3(.34,.37,.36),blindSlat*.72*inWin);
     vec3 rSky=hsSoft(hkPos,reflect(ray,n),.08);
-    float fres=pow(1.-abs(dot(n,ray)),3.0);
-    room+=rSky*vec3(.16,.20,.22)*(.06+.24*fres)*inWin*hkStrength*(1.-nseNight*.7);
-    // Razor-sharp fwidth-antialiased sliding aluminum mullions, outer frame & horizontal transom bar!
-    float bwX=max(.004,fw*.35),bwY=max(.005,fw*.45);
+    float fres=pow(1.-abs(dot(n,ray)),2.6);
+    room+=rSky*vec3(.24,.28,.30)*(.10+.28*fres)*inWin*hkStrength*(1.-nseNight*.7);
+    float bwX=max(.005,fw*.38),bwY=max(.006,fw*.48);
     float mX=1.-smoothstep(bwX,bwX*2.2,abs(fract(f.x*4.)-.5));
     float mY=1.-smoothstep(bwY,bwY*2.2,abs(f.y-.68));
-    float outerF=max(1.-smoothstep(bwX*1.4,bwX*2.8,min(abs(f.x-.05),abs(f.x-.95))),
-                     1.-smoothstep(bwY*1.4,bwY*2.8,min(abs(f.y-.34),abs(f.y-.90))));
-    float grille=1.-smoothstep(bwX*.8,bwX*1.8,abs(fract(f.x*16.)-.5));
-    room=mix(room,vec3(.32,.35,.35),clamp(max(max(mX,mY),outerF)*.72,0.,1.)*inWin);
-    room=mix(room,vec3(.20,.23,.23),grille*.42*inWin);
-    vec3 finalCol=mix(room,cavityCol,isLower);
+    float outerF=max(1.-smoothstep(bwX*1.5,bwX*3.0,min(abs(f.x-.04),abs(f.x-.96))),
+                     1.-smoothstep(bwY*1.5,bwY*3.0,min(abs(f.y-.36),abs(f.y-.88))));
+    float grille=1.-smoothstep(bwX*.8,bwX*1.8,abs(fract(f.x*14.)-.5));
+    room=mix(room,vec3(.48,.52,.52),clamp(max(max(mX,mY),outerF)*.82,0.,1.)*inWin);
+    room=mix(room,vec3(.28,.32,.32),grille*.46*inWin);
+    vec3 finalCol=mix(mix(room,vec3(.26,.28,.27),isSoffit*.75),cavityCol,isLower);
     outgoingLight=mix(outgoingLight,finalCol,step(abs(n.y),.65)*.94);
   `);
 

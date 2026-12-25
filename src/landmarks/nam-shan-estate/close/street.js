@@ -49,13 +49,13 @@ window.namShanEstateStreet=(kit,cfg)=>{
   roadside.bin(36.0,176.2,-0.3,{y:0.08,color:0x1b5936});
   roadside.bin(-10.5, 4.0, 0.0,{y:0.04,color:0x1b5936});
 
-  // Worn road markings along Tai Hang Tung Rd, Tai Hang Sai St & Nam Shan Chuen Rd
-  roadside.line([[74,-210],[82,-150],[78,-82],[68,-19],[62,18],[58,58],[59,106],[62,140],[58,155],[47,170],[42.5,177.5]],{y:0.095,color:"white",width:0.14,dash:2.4,gap:3.6});
-  roadside.line([[52.2,142],[53.0,106],[51.8,58],[55.5,18],[61.5,-19],[71.0,-80],[75.0,-148],[68.0,-206]],{y:0.095,color:"yellow",width:0.11});
-  roadside.line([[52.5,142],[53.3,106],[52.1,58],[55.8,18],[61.8,-19],[71.3,-80],[75.3,-148],[68.3,-206]],{y:0.095,color:"yellow",width:0.11});
-  roadside.line([[16.5,191.5],[2,183],[-26,171],[-90,154]],{y:0.095,color:"white",width:0.12,dash:2.0,gap:3.0});
-  roadside.line([[-99.2,74],[-101.2,-19],[-104.2,-112],[-98.2,-148]],{y:5.39,color:"white",width:0.11});
-  roadside.line([[-98.8,74],[-100.8,-19],[-103.8,-112],[-97.8,-148]],{y:5.39,color:"white",width:0.11});
+  // Worn road markings along Tai Hang Tung Rd, Tai Hang Sai St & Nam Shan Chuen Rd (stopped cleanly inside the outer fade band!)
+  roadside.line([[77,-186],[82,-150],[78,-82],[68,-19],[62,18],[58,58],[59,106],[62,140],[58,155],[47,170],[42.5,177.5]],{y:0.095,color:"white",width:0.14,dash:2.4,gap:3.6});
+  roadside.line([[52.2,142],[53.0,106],[51.8,58],[55.5,18],[61.5,-19],[71.0,-80],[75.0,-148],[71.0,-184]],{y:0.095,color:"yellow",width:0.11});
+  roadside.line([[52.5,142],[53.3,106],[52.1,58],[55.8,18],[61.8,-19],[71.3,-80],[75.3,-148],[71.3,-184]],{y:0.095,color:"yellow",width:0.11});
+  roadside.line([[16.5,191.5],[2,183],[-26,171],[-74,158]],{y:0.095,color:"white",width:0.12,dash:2.0,gap:3.0});
+  roadside.line([[-99.2,74],[-101.2,-19],[-104.2,-112],[-98.2,-144]],{y:5.39,color:"white",width:0.11});
+  roadside.line([[-98.8,74],[-100.8,-19],[-103.8,-112],[-97.8,-144]],{y:5.39,color:"white",width:0.11});
 
   for(const [cx,cz,cy] of [
     [32.5,193.0,0.09],[41.5,186.5,0.09],[22.0,196.5,0.09],[56.5,120.0,0.09],

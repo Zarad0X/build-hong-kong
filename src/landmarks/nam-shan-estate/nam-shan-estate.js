@@ -11,14 +11,14 @@ window.buildNamShanEstate=(detail="studio")=>{
   // 1. MATERIALS — Desaturated Weathered 2021–24 Nam Shan Estate Palette
   //    (close metric shaders attached via close/materials.js!)
   // =========================================================================
-  const iceBlue       = mat("#b5cad0",0.88,0.02); // Weathered pale powder-blue stucco
-  const mintWall      = mat("#9cc0a1",0.88,0.02); // Soft faded pastel mint-green band
-  const limeWall      = mat("#8dbb76",0.88,0.02); // Desaturated weathered pastel lime-mint band
-  const sageWall      = mat("#668468",0.88,0.02); // Muted dusty sage-green lower/mountain band
-  const forestWall    = mat("#244635",0.86,0.03); // Deep weathered estate forest-green lower band
-  const peachWall     = mat("#dbb085",0.88,0.02); // Faded pastel apricot mountain & accent band
-  const creamWall     = mat("#d8d5cc",0.90,0.02); // Weathered off-white plaster & corridor interiors
-  const warmWhite     = mat("#c9ceca",0.88,0.02); // Weathered concrete slab edges, frames, piers
+  const iceBlue       = mat("#bed4da",0.88,0.02); // Weathered pale powder-blue stucco (12/15/52.jpg!)
+  const mintWall      = mat("#78be96",0.88,0.02); // Seafoam pastel emerald-mint band (52.jpg!)
+  const limeWall      = mat("#92ca76",0.88,0.02); // Fresh weathered pastel lime-green band (12/52.jpg!)
+  const sageWall      = mat("#6c8e6e",0.88,0.02); // Muted dusty sage-green lower/mountain band (12/22.jpg!)
+  const forestWall    = mat("#24523b",0.86,0.03); // Deep weathered estate forest-green lower band (22/52.jpg!)
+  const peachWall     = mat("#e2b384",0.88,0.02); // Warm weathered pastel apricot mountain band (12/15.jpg!)
+  const creamWall     = mat("#dad6cc",0.90,0.02); // Weathered off-white plaster & corridor interiors
+  const warmWhite     = mat("#cdd2ce",0.88,0.02); // Weathered concrete slab edges, frames, piers
   const pavilionStucco= mat("#c8ccc7",0.94,0.02); // Coarse pebble-dash stucco on Octagonal Pavilion (46.jpg)
   const terraBase     = mat("#824a38",0.90,0.02); // Weathered terracotta masonry ground plinth (Nam On / 22.jpg)
   const bridgeRib     = mat("#ad7950",0.86,0.03); // Footbridge warm terracotta ribbed parapet fascia (46/54.jpg)
@@ -28,15 +28,15 @@ window.buildNamShanEstate=(detail="studio")=>{
   const carparkRed    = mat("#944b3b",0.86,0.04); // Carpark SE stairwell terracotta-red louvers
   const roofDeck      = mat("#5f635e",0.94,0.02); // Weathered concrete tower roofs (43/51.jpg)
   const roofParap     = mat("#c2c9c5",0.88,0.02); // Tower roof parapet & machine room walls
-  const courtDark     = mat("#242624",0.95,0.02); // Deep charcoal-black weathered Market Roof Playground asphalt (13/45.jpg)
-  const courtLine     = mat("#c4c6c0",0.88,0.02); // Weathered off-white painted court geometry lines
+  const courtDark     = mat("#5a5147",0.95,0.02); // Warm brownish-grey aged concrete Market Roof Playground deck (25/12.jpg!)
+  const courtLine     = mat("#c8c6be",0.88,0.02); // Weathered off-white painted court geometry lines
   const limeRib       = mat("#7eb05b",0.82,0.06); // Weathered sage-lime corrugated market parapet & fascia (07/08/17.jpg)
   const archGreen     = mat("#193b2a",0.48,0.28); // Large climbing arch matte dark forest-green steel
   const archOchre     = mat("#c58246",0.48,0.24); // Medium climbing arch muted warm apricot-ochre steel
   const archWhite     = mat("#d8dcd8",0.50,0.20); // Small climbing arch weathered off-white steel
   const tileEmerald   = mat("#1c4738",0.42,0.12); // Dusty moss-dark-green glazed Chinese roof tiles (46/52/44.jpg!)
   const canopyDark    = mat("#343d3b",0.58,0.22); // Dark ribbed metal entrance canopy roof (55.jpg)
-  const awningGreen   = mat("#1f4b3b",0.88,0.04); // Weathered dark-olive-emerald Dai Pai Dong canvas tarps (02/44.jpg)
+  const awningGreen   = mat("#43645b",0.92,0.03); // Sun-faded weathered dusty teal-olive Dai Pai Dong canvas tarps (02/44.jpg!)
   const railSilver    = metal("#adb5b2",0.30);    // Brushed stainless handrails & fences
   const archwaySteel  = metal("#c6cecc",0.16);    // Mirror-brushed stainless columns & fascia on 南山商場 archway (55.jpg!)
   const railMint      = mat("#6b9e56",0.54,0.22); // Corridor railing middle floors (muted estate mint-green)
@@ -45,31 +45,35 @@ window.buildNamShanEstate=(detail="studio")=>{
   const pipeGreen     = mat("#57884b",0.54,0.22); // Vertical slender mint-green drainage pipes
   const darkMetal     = mat("#2c3331",0.56,0.34); // Iron grilles, shutters, lamp poles, door frames
   const lampGreen     = mat("#214233",0.48,0.30); // Dark estate green swan-neck lamp posts & litter bins
-  const winDark       = mat("#1a2221",0.72,0.08); // Deeply recessed shadowed apartment interior behind balconies
-  const gableShadow   = mat("#181d1c",0.96,0.00); // Matte dark interior recess shadow inside open gable slots (NO glass!)
+  const winDark       = mat("#262f30",0.72,0.08); // Recessed lived-in apartment interior behind balconies
+  const gableShadow   = mat("#222827",0.96,0.00); // Matte dark interior recess shadow inside open gable slots (NO glass!)
+  const openBayBack   = mat("#546062",0.94,0.01); // Soft shaded concrete interior inside Nam Fung far-east open corner galleries (15.jpg!)
   const winGlass      = glass("Win","#43565a",0.42,18,1.0); // Used ONLY on CityU carpark academic ribbon windows!
   const shopGlass     = far
     ? glass("Shop","#536a6c",0.36,6,0.6)
     : new T.MeshStandardMaterial({color:"#7c9498",roughness:0.12,metalness:0.32,transparent:true,opacity:0.30,depthWrite:false});
-  const asphalt       = mat("#3d403f",0.95,0.02); // Fallback distant asphalt
-  const concreteRoad  = mat("#65645e",0.94,0.02); // Nam Shan Chuen Rd weathered concrete carriageway (36.jpg)
-  const sidewalk      = mat("#535856",0.94,0.02); // Darkened weathered estate plaza (blends smoothly into dark map tiles — NO bright tray!)
+  const asphalt       = mat("#3d403f",0.95,0.02,{transparent:true,depthWrite:false});
+  const concreteRoad  = mat("#65645e",0.94,0.02,{transparent:true,depthWrite:false});
+  const sidewalk      = mat("#4c5250",0.94,0.02,{transparent:true,depthWrite:false});
   const roadBricks    = mat("#846e62",0.93,0.02); // Reddish-brown brick sidewalks along Tai Hang Tung Rd (46/22/32.jpg)
   const curbGrey      = mat("#797872",0.92,0.02); // Weathered granite curbs & steps
-  const grassMat      = mat("#28401e",0.96,0.01); // Deep subtropical hillside woodland floor (43/36.jpg)
+  const grassMat      = mat("#28401e",0.96,0.01,{transparent:true,depthWrite:false});
+  const slopeBankMat  = mat("#2b3d20",0.97,0.01,{transparent:true,depthWrite:false,side:T.DoubleSide});
   const courtRed      = mat("#843d36",0.92,0.02); // Central basketball court maroon-terracotta playing surface (26.jpg)
   const courtGreen    = mat("#34583d",0.92,0.02); // Central basketball court dark forest-green apron (26.jpg)
-  const yellowLine    = mat("#d6ad3e",0.82,0.02); // Weathered zebra crossing & tactile strips
+  const yellowLine    = mat("#d6ad3e",0.82,0.02,{polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}); // Crisp opaque zebra crossing & tactile strips
   const podiumTileMat = mat("#b48f74",0.92,0.02); // Podium Level 1 small warm terracotta quarry tiles (44/05/07.jpg)
   const rubberMat     = mat("#364938",0.96,0.02); // Market roof 4×5 EPDM rubber safety mat (45/15.jpg)
   const mosaicWall    = mat("#888982",0.88,0.04); // Dai pai dong weathered grey mosaic walls (03/57.jpg)
   const shutterMat    = mat("#828682",0.68,0.28); // Galvanized corrugated roller shutters (03/07.jpg)
-  const namFungMural  = mat("#9cb5a8",0.88,0.02); // Continuous world-space mountain mural shader on Nam Fung S!
+  const namFungMural  = mat("#b2cbc0",0.88,0.02); // Continuous world-space mountain mural shader on Nam Fung S!
+  const namLokSouthWall=mat("#94c4a2",0.88,0.02); // Bold stepped geometric color-block shader on Nam Lok S (52.jpg!)
+  const namLokEastWall =mat("#9ac4a6",0.88,0.02); // Bold stepped geometric color-block shader on Nam Lok E!
   const puddleMat     = mat("#242e2f",0.06,0.72,{transparent:true,opacity:0.20,depthWrite:false});
   const nightCorr     = mat("#e6f2f6",0.35,0.02,{emissive:"#dff4ff",emissiveIntensity:0.18}); // Cool-white corridor fluorescents (01.jpg)
   const nightLamp     = mat("#ffe2a0",0.25,0.02,{emissive:"#ffaa3b",emissiveIntensity:0.42}); // Warm amber swan-neck lamps (01.jpg!)
-  const nightWarm     = mat("#1a2222",0.64,0.08,{emissive:"#ffc46b",emissiveIntensity:0.0});  // Matte dark in day, warm lit at night!
-  const nightCool     = mat("#1c2426",0.64,0.08,{emissive:"#a6dcf8",emissiveIntensity:0.0});
+  const nightWarm     = mat("#283030",0.64,0.08,{emissive:"#ffc46b",emissiveIntensity:0.0});  // Matte dark in day, warm lit at night!
+  const nightCool     = mat("#2a3234",0.64,0.08,{emissive:"#a6dcf8",emissiveIntensity:0.0});
   const shopGlow      = mat("#ebd9b4",0.52,0.02,{emissive:"#ffe3a8",emissiveIntensity:0.45});
   // Lived-in facade props (weathered AC casings, rusted brackets, aluminum poles, muted natural laundry)
   const acWhite       = mat("#c6cac4",0.76,0.10);
@@ -79,23 +83,54 @@ window.buildNamShanEstate=(detail="studio")=>{
   const grilleAlum    = mat("#a6aeac",0.46,0.34);
   const laundryMats   = ["#4a6894","#cfd4d8","#b06264","#c8ae62","#72948c","#c48e98","#545e68"].map(c=>mat(c,0.94,0.01));
 
+  // Shared convex perimeter signed-distance feather function (dissolves ALL outer site edges into dark basemap while keeping both pavilion zebra crossings 100% crisp & opaque!)
+  const SITE_EDGE_GLSL=`
+    float nseSiteEdge(vec2 p){
+      float d=1e5;
+      d=min(d, dot(p-vec2(-118.,-148.), vec2( 0.6196,  0.7849)));
+      d=min(d, dot(p-vec2( -80.,-178.), vec2( 0.3404,  0.9403)));
+      d=min(d, dot(p-vec2(  36.,-220.), vec2( 0.0000,  1.0000)));
+      d=min(d, dot(p-vec2(  88.,-220.), vec2(-0.9965,  0.0830)));
+      d=min(d, dot(p-vec2(  98.,-100.), vec2(-0.9991, -0.0428)));
+      d=min(d, dot(p-vec2(  92.,  40.), vec2(-0.9980, -0.0634)));
+      d=min(d, dot(p-vec2(  84., 166.), vec2(-0.9487, -0.3162)));
+      d=min(d, dot(p-vec2(  68., 214.), vec2(-0.0739, -0.9973)));
+      d=min(d, dot(p-vec2(  14., 218.), vec2( 0.3786, -0.9255)));
+      d=min(d, dot(p-vec2(-118., 164.), vec2( 1.0000,  0.0000)));
+      return smoothstep(0.0, 16.0, d);
+    }
+  `;
+
   // Install ALL close-tier metric shaders & HK_PROPS.street/roadside finishes BEFORE geometry is emitted!
   const mats={
     iceBlue,mintWall,limeWall,sageWall,forestWall,peachWall,creamWall,warmWhite,pavilionStucco,
     terraBase,bridgeRib,bridgeRoofGreen,pebbleDado,carparkBg,carparkRed,roofDeck,roofParap,
     courtDark,courtLine,limeRib,archGreen,archOchre,archWhite,tileEmerald,canopyDark,awningGreen,
     railSilver,archwaySteel,railMint,railSage,railPale,pipeGreen,darkMetal,lampGreen,winDark,gableShadow,winGlass,shopGlass,
-    roadAsphalt:asphalt,concreteRoad,sidewalk,roadBricks,curbGrey,grassMat,courtRed,courtGreen,
-    yellowLine,podiumTileMat,rubberMat,mosaicWall,shutterMat,namFungMural,
+    roadAsphalt:asphalt,concreteRoad,sidewalk,roadBricks,curbGrey,grassMat,slopeBankMat,courtRed,courtGreen,
+    yellowLine,podiumTileMat,rubberMat,mosaicWall,shutterMat,namFungMural,namLokSouthWall,namLokEastWall,
     livedInWindow:winDark,accordionGate:darkMetal,perfBalustrade:railMint,breezeBlock:iceBlue,
     shopInteriorMat:shopGlow,mallLobbyMat:shopGlow,lobbyIntMat:shopGlow,
     shopBayMats:[shopGlow,shopGlow,shopGlow,shopGlow],
     fridgeMat:shopGlow,fridgeMats:[shopGlow,shopGlow,shopGlow],
-    counterMat:railSilver,officeIntMat:shopGlow,healthMosaicMat:mintWall
+    counterMat:railSilver,officeIntMat:shopGlow,healthMosaicMat:mintWall,
+    pvcCurtainMat:awningGreen,sunkenTarpMat:awningGreen,dirtyAwningMat:creamWall,
+    siteEdgeGlsl:SITE_EDGE_GLSL
   };
   let matRefs=null;
   if(!far&&window.namShanEstateMaterials){
     matRefs=window.namShanEstateMaterials(kit,mats,detail);
+  }else if(far){
+    // Lightweight far-tier map edge feathering so map.png & map-top.png dissolve seamlessly into the dark basemap!
+    for(const [k,m,useY] of [
+      ["sw",sidewalk,false],["rd",asphalt,false],["cr",concreteRoad,false],["gr",grassMat,false],["bk",slopeBankMat,true]
+    ]){
+      hk.shader(m,"nse-far-edge-"+k,`
+        float e=nseSiteEdge(hkPos.xz)${useY?"*smoothstep(0.06,2.1,hkPos.y)":""};
+        outgoingLight=mix(vec3(.014,.032,.041),outgoingLight,smoothstep(0.0,0.85,e));
+        diffuseColor.a*=e;
+      `,{},SITE_EDGE_GLSL);
+    }
   }
   const roadAsphalt=mats.roadAsphalt;
   const roadBrickMat=mats.roadBricks;
@@ -149,36 +184,120 @@ window.buildNamShanEstate=(detail="studio")=>{
     return iceBlue;
   }
 
-  // Organic lived-in Old Slab balcony elevation (NO bright blue office glass, recessed real ground doors & 3D louvers!)
+  const unitQuad=new T.PlaneGeometry(1,1);
+
+  // Authentic HK Old Slab street-facing facade rhythm (12/15/52/05/22/47.jpg!):
+  // WIDE SOLID CONTINUOUS TOP-TO-BOTTOM PAINTED WALL PIERS (~2.0 m wide between twin-flat pairs)
+  // carrying bold uninterrupted vertical color blocks / mountain mural, with recessed lived-in
+  // windows, slotted balustrades & laundry alcoves tucked in between — ZERO horizontal white skeleton grid!
   function addBalconyElevation(g,x0,z0,x1,z1,yBase,floors,flH,colorFn,{
-    bayW=4.8,recess=0.85,hasGroundPlinth=false,plinthMat=terraBase,isHero=false,use3DFins=true,useMural=false,
-    keepRayClear=false,endOpenBay=false,skipGroundFloor=false,skipGroundZRange=null
+    recess=0.84,hasGroundPlinth=false,plinthMat=terraBase,isHero=false,use3DFins=true,useMural=false,
+    blockShaderMat=null,keepRayClear=false,endOpenBay=false,skipGroundFloor=false,skipGroundZRange=null
   }={}){
-    const {w,pt,panel}=edge([x0,z0],[x1,z1]);
-    const nBays=Math.max(2,Math.round(w/bayW));
-    const bw=w/nBays;
+    const {w,r,pt,panel}=edge([x0,z0],[x1,z1]);
     const totalH=floors*flH;
-    // Continuous deeply shadowed interior backing cleanly IN FRONT of creamWall core
     const backStart=skipGroundFloor?flH:0;
-    panel(g,winDark,0,yBase+backStart+(totalH-backStart)*0.5,-recess*0.84,w-0.4,totalH-backStart-0.2,0.12);
+    panel(g,winDark,0,yBase+backStart+(totalH-backStart)*0.5,-recess*0.86,w-0.4,totalH-backStart-0.2,0.12);
+
+    // Build authentic twin-flat architectural layout along u in [-w/2, +w/2]:
+    //   [solidPier (~2.0 m), flatBay (~2.8 m), midPier (~0.56 m), flatBay (~2.8 m), ...] + right end pier (or Nam Fung corner shear wall + flat + open bay!)
+    const segs=[]; // {kind:"pier"|"flat"|"open", u0, u1}
+    const pushSeg=(kind,u0,u1)=>{if(u1-u0>0.08) segs.push({kind,u0,u1});};
+    if(endOpenBay&&w>30){
+      // Nam Fung S authentic east-end cadence (12.jpg & 15.jpg):
+      // [9 twin-flat modules across left 77.6 m] + [3.1 m wide solid ice-blue shear wall] + [3.1 m flat] + [0.65 m pier] + [4.5 m recessed open pale-blue corner gallery] + [0.55 m corner pier]
+      const openW=4.5, cornerPierW=0.55, lastFlatW=3.15, bigShearW=3.15, innerW=w-openW-cornerPierW-lastFlatW-bigShearW-0.60;
+      const nMods=Math.max(2,Math.round((innerW-2.0)/8.4));
+      const leftEndW=2.05, mw=(innerW-leftEndW)/nMods;
+      let cur=-w*0.5;
+      pushSeg("pier",cur,cur+leftEndW); cur+=leftEndW;
+      for(let m=0;m<nMods;m++){
+        const pw=(m===nMods-1)?0:mw*0.245;
+        const midW=mw*0.072;
+        const fw=(mw-pw-midW)*0.5;
+        pushSeg("flat",cur,cur+fw); cur+=fw;
+        pushSeg("pier",cur,cur+midW); cur+=midW;
+        pushSeg("flat",cur,cur+fw); cur+=fw;
+        if(pw>0){ pushSeg("pier",cur,cur+pw); cur+=pw; }
+      }
+      pushSeg("pier",cur,cur+bigShearW); cur+=bigShearW;
+      pushSeg("flat",cur,cur+lastFlatW); cur+=lastFlatW;
+      pushSeg("pier",cur,cur+0.60); cur+=0.60;
+      pushSeg("open",cur,cur+openW); cur+=openW;
+      pushSeg("pier",cur,w*0.5);
+    }else{
+      // Standard HK Old Slab paired-flat cadence (52.jpg Nam Lok, 22.jpg Nam On, 47.jpg Nam Ming!)
+      const nMods=Math.max(1,Math.round((w-2.2)/8.4));
+      const endPierW=Math.min(2.15,Math.max(1.55,w*0.045));
+      const mw=(w-endPierW*2)/nMods;
+      let cur=-w*0.5;
+      pushSeg("pier",cur,cur+endPierW); cur+=endPierW;
+      for(let m=0;m<nMods;m++){
+        const pw=(m===nMods-1)?0:mw*0.255;
+        const midW=mw*0.074;
+        const fw=(mw-pw-midW)*0.5;
+        pushSeg("flat",cur,cur+fw); cur+=fw;
+        pushSeg("pier",cur,cur+midW); cur+=midW;
+        pushSeg("flat",cur,cur+fw); cur+=fw;
+        if(pw>0){ pushSeg("pier",cur,cur+pw); cur+=pw; }
+      }
+      pushSeg("pier",cur,w*0.5);
+    }
+
+    const contMat=(!far&&useMural)?namFungMural:(!far&&blockShaderMat)?blockShaderMat:null;
+    const flatSegs=segs.filter(s=>s.kind==="flat");
+    const pierSegs=segs.filter(s=>s.kind==="pier");
+    const quadPanel=(grp,m,u,y,t,l,h)=>{
+      const [px,py,pz]=pt(u,y,t);
+      emit(grp,m,unitQuad,px,py,pz,l,h,1,r);
+    };
+    const isUniformFloor=(f,fFrac)=>{
+      if(contMat) return true;
+      const c0=colorFn(0.10,fFrac,f,0,1), c1=colorFn(0.50,fFrac,f,0,1), c2=colorFn(0.90,fFrac,f,0,1);
+      return c0===c1&&c1===c2;
+    };
+
+    // Emit flush WIDE SOLID CONTINUOUS TOP-TO-BOTTOM PAINTED WALL PIERS (ZERO white floor stripes slicing through!)
+    // Merges contiguous same-color floor runs into single vertical boxes (saves >35k tris across map & close!)
+    for(const s of pierSegs){
+      const u=(s.u0+s.u1)*0.5, pw=s.u1-s.u0;
+      const [, , wz]=pt(u,yBase,0);
+      const skipG=skipGroundFloor||hasGroundPlinth||(skipGroundZRange&&wz>=skipGroundZRange[0]&&wz<=skipGroundZRange[1]);
+      const fStart=skipG?1:0;
+      if(contMat){
+        const ys=yBase+fStart*flH, hUse=yBase+totalH-ys;
+        panel(g,contMat,u,ys+hUse*0.5,-recess*0.5-0.02,pw+0.02,hUse,recess-0.04);
+      }else{
+        const uFrac=(u+w*0.5)/w;
+        let runF=fStart, runM=colorFn(uFrac,(fStart+0.5)/floors,fStart,0,1);
+        for(let f=fStart+1;f<=floors;f++){
+          const nextM=f<floors?colorFn(uFrac,(f+0.5)/floors,f,0,1):null;
+          if(nextM!==runM){
+            const ys=yBase+runF*flH, hUse=(f-runF)*flH;
+            panel(g,runM,u,ys+hUse*0.5,-recess*0.5-0.02,pw+0.02,hUse+0.01,recess-0.04);
+            runF=f; runM=nextM;
+          }
+        }
+      }
+    }
+
+    // Span covering flat bays (stops cleanly before Nam Fung far-east open corner gallery)
+    const flatU0=flatSegs.length?flatSegs[0].u0:-w*0.5;
+    const flatU1=flatSegs.length?flatSegs[flatSegs.length-1].u1:w*0.5;
+    const flatSpanW=flatU1-flatU0, flatSpanMid=(flatU0+flatU1)*0.5;
 
     for(let f=0;f<floors;f++){
-      if(f===0&&skipGroundFloor) continue; // Podium Level 1 shopfront arcade sits cleanly below residential floors (09/49.jpg!)
+      if(f===0&&skipGroundFloor) continue;
       const fy=yBase+f*flH;
       const fFrac=(f+0.5)/floors;
-      panel(g,warmWhite,0,fy+0.09,0.02,w+0.06,0.18,0.22);
-      // Single continuous concrete balcony floor ledge per floor behind slotted balustrades (replaces 2,800 per-bay boxes — saves 32k tris!)
-      if(!far&&!(f===0&&hasGroundPlinth)&&(!isHero||!use3DFins)&&!(f===0&&skipGroundZRange)){
-        panel(g,creamWall,0,fy+0.20,-0.24,w-0.4,0.07,0.34);
-      }
       if(f===0&&hasGroundPlinth){
-        // Real 3D recessed residential lobbies (dark tiled elevator lobby — NO cartoon bookshelves!), utility doors & 3D dark steel louvers (22.jpg, 161°/116°!)
-        panel(g,plinthMat,0,fy+flH*0.5,-0.28,w-0.1,flH-0.16,0.34); // Front face sits at -0.11 m
+        panel(g,warmWhite,0,fy+flH-0.09,0.01,w+0.04,0.18,0.22);
+        panel(g,plinthMat,0,fy+flH*0.5,-0.28,w-0.1,flH-0.16,0.34);
         if(!far){
+          const nBays=Math.max(2,Math.round(w/4.8)), bw=w/nBays;
           for(let b=0;b<nBays;b++){
             const u=(b+0.5)*bw-w*0.5;
             if(b===Math.floor(nBays*0.32)||b===Math.floor(nBays*0.72)){
-              // Recessed dark-tiled public housing lift lobby double glass door + concrete rain hood & threshold step (161°!)
               panel(g,warmWhite,u,fy+flH-0.16,0.16,2.85,0.18,0.62);
               panel(g,warmWhite,u-1.36,fy+1.18,0.02,0.22,2.36,0.36);
               panel(g,warmWhite,u+1.36,fy+1.18,0.02,0.22,2.36,0.36);
@@ -190,7 +309,6 @@ window.buildNamShanEstate=(detail="studio")=>{
               panel(g,railSilver,u+0.18,fy+1.06,0.11,0.04,0.32,0.06);
               panel(g,curbGrey,u,fy+0.07,0.14,2.8,0.14,0.48);
             }else if(b%3===0){
-              // Recessed corrugated steel utility door with dark frame jambs & lintel
               panel(g,warmWhite,u,fy+2.28,0.02,1.64,0.14,0.30);
               panel(g,warmWhite,u-0.77,fy+1.12,0.02,0.14,2.24,0.30);
               panel(g,warmWhite,u+0.77,fy+1.12,0.02,0.14,2.24,0.30);
@@ -198,106 +316,124 @@ window.buildNamShanEstate=(detail="studio")=>{
               panel(g,darkMetal,u,fy+1.12,-0.03,1.34,2.10,0.05);
               panel(g,railSilver,u+0.48,fy+1.04,0.02,0.04,0.18,0.05);
             }else{
-              // REAL 3D RECESSED LOUVERED METAL VENTILATION BOX (4 angled dark steel slats + dark cavity + concrete sill — fixes 116°!)
-              panel(g,warmWhite,u,fy+1.66,0.04,2.62,0.10,0.26); // Projecting concrete drip sill
-              panel(g,darkMetal,u,fy+2.25,0.01,2.52,0.08,0.20); // Top steel head jamb
-              panel(g,darkMetal,u-1.22,fy+1.96,0.01,0.09,0.56,0.20); // Left jamb
-              panel(g,darkMetal,u+1.22,fy+1.96,0.01,0.09,0.56,0.20); // Right jamb
-              panel(g,gableShadow,u,fy+1.96,-0.08,2.36,0.50,0.04); // Deep matte dark air shaft cavity
+              panel(g,warmWhite,u,fy+1.66,0.04,2.62,0.10,0.26);
+              panel(g,darkMetal,u,fy+2.25,0.01,2.52,0.08,0.20);
+              panel(g,darkMetal,u-1.22,fy+1.96,0.01,0.09,0.56,0.20);
+              panel(g,darkMetal,u+1.22,fy+1.96,0.01,0.09,0.56,0.20);
+              panel(g,gableShadow,u,fy+1.96,-0.08,2.36,0.50,0.04);
               for(let sl=0;sl<4;sl++){
-                panel(g,darkMetal,u,fy+1.77+sl*0.125,-0.01,2.36,0.036,0.11); // 4 crisp 3D horizontal steel louver blades!
+                panel(g,darkMetal,u,fy+1.77+sl*0.125,-0.01,2.36,0.036,0.11);
               }
             }
           }
         }
         continue;
       }
-      for(let b=0;b<nBays;b++){
-        const u=(b+0.5)*bw-w*0.5;
+
+      const uniform=isUniformFloor(f,fFrac)&&!(f===0&&skipGroundZRange);
+      const floorMat=contMat||colorFn(0.5,fFrac,f,0,1);
+
+      // Single continuous recessed sunlit soffit ledge, upper painted spandrel & (for hero/far) continuous base/coping rails tucked BEHIND the flush piers!
+      if(!far&&!(f===0&&skipGroundZRange)){
+        panel(g,creamWall,0,fy+0.12,-recess*0.48,w-0.5,0.10,recess*0.66);
+      }
+      if(uniform){
+        // Continuous upper painted spandrel behind flush piers (replaces 20 per-flat boxes with 1 box!)
+        panel(g,floorMat,flatSpanMid,fy+flH-0.17,-0.12,flatSpanW,0.34,0.14);
+        if(far){
+          // Continuous painted balustrade behind flush piers on far tier (replaces 20 boxes with 1 box!)
+          panel(g,floorMat,flatSpanMid,fy+0.52,-0.12,flatSpanW,1.02,0.14);
+        }else if(isHero&&use3DFins){
+          // Continuous lower base & top coping rail behind flush piers (replaces 40 boxes/floor with 2 boxes/floor!)
+          panel(g,floorMat,flatSpanMid,fy+0.22,-0.12,flatSpanW,0.44,0.14);
+          panel(g,floorMat,flatSpanMid,fy+0.96,-0.12,flatSpanW,0.16,0.14);
+        }
+      }
+
+      // Recessed balcony bays & corner open gallery bays tucked BETWEEN the wide solid painted vertical piers!
+      for(let si=0;si<segs.length;si++){
+        const s=segs[si];
+        if(s.kind==="pier") continue;
+        const u=(s.u0+s.u1)*0.5, clearW=s.u1-s.u0;
         if(f===0&&skipGroundZRange){
           const [, , wz]=pt(u,fy,0);
           if(wz>=skipGroundZRange[0]&&wz<=skipGroundZRange[1]) continue;
         }
-        const uFrac=(b+0.5)/nBays;
-        const isCornerOpen=(endOpenBay&&b>=nBays-2); // Far-east corner recessed pale-blue open balconies on Nam Fung (15.jpg!)
-        const cm=isCornerOpen?iceBlue:((!far&&useMural)?namFungMural:colorFn(uFrac,fFrac,f,b,nBays));
-        // Vertical concrete party wall pier between bays
-        panel(g,cm,u-bw*0.5+0.20,fy+flH*0.5,-recess*0.42,0.40,flH,recess*0.92);
-        if(b===nBays-1) panel(g,cm,u+bw*0.5-0.20,fy+flH*0.5,-recess*0.42,0.40,flH,recess*0.92);
+        const uFrac=(u+w*0.5)/w;
+        const cm=s.kind==="open"?iceBlue:(contMat||colorFn(uFrac,fFrac,f,si,segs.length));
 
-        const clearW=bw-0.44;
-        if(isCornerOpen){
-          // Deeply recessed pale-blue open corner balcony bay (15.jpg right edge: open matte dark cavity cleanly IN FRONT of winDark, solid blue parapet!)
-          panel(g,gableShadow,u,fy+flH*0.5,-recess*0.74,clearW,flH-0.16,0.10);
-          panel(g,warmWhite,u,fy+0.09,-recess*0.42,clearW+0.1,0.18,recess*0.92);
-          panel(g,iceBlue,u,fy+0.52,-0.02,clearW,0.92,0.16);
-          if(!far) panel(g,railPale,u,fy+1.06,-0.02,clearW,0.06,0.06);
+        if(s.kind==="open"){
+          panel(g,openBayBack,u,fy+flH*0.5,-recess*0.80,clearW,flH-0.16,0.10);
+          panel(g,creamWall,u,fy+flH-0.08,-recess*0.46,clearW+0.04,0.14,recess*0.76);
+          panel(g,iceBlue,u,fy+0.50,-0.12,clearW+0.04,0.96,0.16);
+          if(!far) panel(g,railPale,u,fy+1.04,-0.12,clearW,0.06,0.06);
           continue;
         }
+
+        if(!uniform) panel(g,cm,u,fy+flH-0.17,-0.12,clearW+0.04,0.34,0.14);
+
         if(far){
-          panel(g,cm,u,fy+0.56,-0.04,clearW,0.92,0.16);
+          if(!uniform) panel(g,cm,u,fy+0.52,-0.12,clearW+0.04,1.02,0.14);
         }else{
           const isLit=rng()<0.22;
-          const paneW=clearW*0.88;
+          const paneW=clearW*0.92;
           if(isHero||isLit){
-            // NEVER use bright blue office glass! Use deeply shadowed livedInWindow atlas or matte night window!
             const pMat=isLit?(rng()<0.64?nightWarm:nightCool):mats.livedInWindow;
-            panel(g,pMat,u,fy+1.64,-recess*0.76,paneW,1.26,0.06);
+            quadPanel(g,pMat,u,fy+1.68,-recess*0.74,paneW,1.28);
           }
           if(isHero&&use3DFins){
-            panel(g,cm,u,fy+0.30,-0.04,clearW,0.42,0.16);
-            panel(g,cm,u,fy+0.98,-0.04,clearW,0.16,0.18);
-            const nFins=useMural?5:4;
-            for(let k=1;k<nFins;k++){
-              panel(g,cm,u+(k/nFins-0.5)*clearW,fy+0.70,-0.04,0.11,0.46,0.14);
+            if(!uniform){
+              panel(g,cm,u,fy+0.22,-0.12,clearW+0.04,0.44,0.14);
+              panel(g,cm,u,fy+0.96,-0.12,clearW+0.04,0.16,0.14);
             }
-            const gMat=rng()<0.48?grilleAlum:darkMetal;
-            panel(g,gMat,u,fy+1.66,-recess*0.58,paneW,0.045,0.04);
+            const nFins=Math.max(4,Math.round(clearW/0.54));
+            for(let k=1;k<nFins;k++){
+              panel(g,cm,u+(k/nFins-0.5)*clearW,fy+0.66,-0.12,0.14,0.48,0.14);
+            }
+            const gMat=rng()<0.58?grilleAlum:darkMetal;
+            panel(g,gMat,u,fy+1.68,-recess*0.58,paneW,0.045,0.04);
             panel(g,gMat,u,fy+2.24,-recess*0.58,paneW,0.05,0.06);
-            // Organic projecting iron security flower-cage on ~38% of hero flats (12/15/45.jpg!)
             if(rng()<0.38){
-              const cageW=clearW*(0.38+rng()*0.44);
-              const cxOff=(rng()-0.5)*(clearW-cageW)*0.65;
-              panel(g,gMat,u+cxOff,fy+1.16,0.11,cageW,0.04,0.30);
-              panel(g,gMat,u+cxOff-cageW*0.5,fy+1.62,0.17,0.035,0.94,0.035);
-              panel(g,gMat,u+cxOff+cageW*0.5,fy+1.62,0.17,0.035,0.94,0.035);
+              const cageW=clearW*(0.42+rng()*0.44);
+              const cxOff=(rng()-0.5)*(clearW-cageW)*0.60;
+              panel(g,gMat,u+cxOff,fy+1.16,0.06,cageW,0.04,0.28);
+              panel(g,gMat,u+cxOff-cageW*0.5,fy+1.62,0.12,0.035,0.92,0.035);
+              panel(g,gMat,u+cxOff+cageW*0.5,fy+1.62,0.12,0.035,0.92,0.035);
             }
           }else{
-            // Razor-sharp 1024px alpha-cut slotted concrete balustrade (paired with per-floor inner ledge above — fixes 26°/71°!)
-            panel(g,slottedBalustradeMat(cm),u,fy+0.62,-0.02,clearW,0.92,0.03);
+            // Ultra-light 2-tri alpha-cut slotted concrete balustrade plane (6× lighter than BoxGeometry!)
+            quadPanel(g,slottedBalustradeMat(cm),u,fy+0.54,-0.10,clearW+0.04,1.02);
           }
 
           const [wx]=pt(u,fy,0);
           const blockedRay=keepRayClear&&Math.abs(wx-6.0)<2.8&&Math.abs(fy+1.3-15.0)<2.2;
           if(!blockedRay){
-            // Irregular organically placed AC condensers (varying height, side, split vs window, yellowed vs white!)
             const acRoll=rng();
-            if(acRoll<(isHero?0.72:0.52)){
-              const nAC=(isHero&&acRoll<0.26)?2:1;
+            if(acRoll<(isHero?0.74:0.50)){
+              const nAC=(isHero&&acRoll<0.28)?2:1;
               for(let a=0;a<nAC;a++){
-                const side=nAC===2?(a===0?-0.30+rng()*0.08:0.24+rng()*0.10):((rng()-0.5)*0.68);
+                const side=nAC===2?(a===0?-0.26+rng()*0.06:0.22+rng()*0.08):((rng()-0.5)*0.56);
                 const ax=u+side*clearW;
-                const isSplit=rng()<0.44;
-                const ay=fy+(isSplit?1.12+rng()*0.42:1.20+rng()*0.68);
-                const aw=isSplit?0.68:0.52, ah=isSplit?0.48:0.36, ad=isSplit?0.34:0.46;
-                const acM=rng()<0.52?acWhite:acBeige;
-                panel(g,acM,ax,ay,0.09,aw,ah,ad);
+                const isSplit=rng()<0.46;
+                const ay=fy+(isSplit?1.12+rng()*0.40:1.20+rng()*0.62);
+                const aw=isSplit?0.66:0.50, ah=isSplit?0.46:0.35, ad=isSplit?0.34:0.44;
+                const acM=rng()<0.54?acWhite:acBeige;
+                panel(g,acM,ax,ay,0.02,aw,ah,ad);
                 if(isHero){
-                  panel(g,darkMetal,ax-aw*0.12,ay,0.09+ad*0.5+0.015,aw*0.48,ah*0.66,0.03);
-                  panel(g,acRust,ax,ay-ah*0.5-0.03,0.06,aw*0.84,0.04,ad*0.8);
+                  panel(g,darkMetal,ax-aw*0.12,ay,0.02+ad*0.5+0.015,aw*0.48,ah*0.66,0.03);
+                  panel(g,acRust,ax,ay-ah*0.5-0.03,0.0,aw*0.84,0.04,ad*0.8);
                 }
               }
             }
-            // Protruding laundry drying poles with natural hanging clothes
-            if(rng()<(isHero?0.46:0.18)){
-              const lx=u+(rng()-0.5)*clearW*0.52;
+            if(rng()<(isHero?0.48:0.18)){
+              const lx=u+(rng()-0.5)*clearW*0.46;
               const ly=fy+1.18+rng()*0.44;
-              const poleL=0.70+rng()*0.52;
-              panel(g,grilleAlum,lx,ly,poleL*0.42,0.028,0.028,poleL);
+              const poleL=0.68+rng()*0.50;
+              panel(g,grilleAlum,lx,ly,poleL*0.36,0.028,0.028,poleL);
               const nCloth=isHero?(2+Math.floor(rng()*3)):1;
               for(let c=0;c<nCloth;c++){
-                const cz=0.16+(c+0.5)/nCloth*(poleL-0.20);
-                const ch=0.40+rng()*0.42, cw=0.20+rng()*0.20;
+                const cz=0.10+(c+0.5)/nCloth*(poleL-0.18);
+                const ch=0.38+rng()*0.40, cw=0.18+rng()*0.18;
                 const cMat=laundryMats[Math.floor(rng()*laundryMats.length)];
                 panel(g,cMat,lx+(rng()-0.5)*0.06,ly-ch*0.5-0.02,cz,cw,ch,0.04);
               }
@@ -307,14 +443,15 @@ window.buildNamShanEstate=(detail="studio")=>{
       }
     }
     if(!far){
-      for(let b=1;b<nBays;b+=2){
-        const pu=b*bw-w*0.5;
-        panel(g,pipeWhite,pu+0.12,yBase+totalH*0.5,0.11,0.09,totalH-0.4,0.09);
-        panel(g,darkMetal,pu-0.10,yBase+totalH*0.5,0.09,0.06,totalH-0.6,0.06);
+      // Slender vertical exterior drainage pipes tucked cleanly beside recessed bays (never splitting wide solid piers!)
+      for(let i=0;i<flatSegs.length;i+=2){
+        const pu=flatSegs[i].u0+0.12;
+        panel(g,pipeWhite,pu,yBase+totalH*0.5,0.04,0.085,totalH-0.4,0.085);
+        panel(g,darkMetal,pu+0.14,yBase+totalH*0.5,0.02,0.055,totalH-0.6,0.055);
       }
     }
     // Crisp overhanging concrete roof eave slab (+0.58 m cantilever past facade!)
-    panel(g,warmWhite,0,yBase+totalH+0.10,0.28,w+1.16,0.22,0.72);
+    panel(g,warmWhite,0,yBase+totalH+0.10,0.26,w+1.16,0.22,0.74);
   }
 
   // Helper: build genuine 3D recessed Old Slab gable ends (2 full-height deep open recesses — NO fake glass! 22/46/47.jpg!)
@@ -451,7 +588,14 @@ window.buildNamShanEstate=(detail="studio")=>{
     box(base,limeRib,scx,4.78,sz1-0.12,sx1-sx0,0.52,0.24);
     box(base,limeRib,sx0+0.12,4.78,scz,0.24,0.52,sz1-sz0);
     box(base,limeRib,sx1-0.12,4.78,scz,0.24,0.52,sz1-sz0);
-    // Varied warmly lit lower-level mall shopfronts recessed around north & east sides of sunken court (05.jpg!)
+    // Varied warmly lit lower-level mall shopfronts recessed around north, east & dark timber west/south walls of sunken court (05.jpg!)
+    const courtTimber=mat("#3c2c22",0.88,0.04);
+    box(base,courtTimber,sx0-0.04,2.45,scz,0.14,4.2,sz1-sz0); // Dark timber west cafe backdrop behind teal tarp (05.jpg center-left!)
+    box(base,courtTimber,scx,2.45,sz1+0.04,sx1-sx0,4.2,0.14); // Dark shadowed south stair backdrop
+    if(!far){
+      box(base,mats.shopBayMats[0],sx0+0.12,1.90,sz0+4.2,0.08,2.6,3.4); // Warm lit lower cafe entrance (05.jpg!)
+      box(base,shopGlass,sx0+0.20,1.90,sz0+4.2,0.05,2.6,3.4);
+    }
     for(let i=0;i<3;i++){
       const bx=sx0+2.1+i*4.2;
       box(base,mats.shopBayMats[i%4],bx,2.05,sz0-0.25,3.8,2.9,0.10);
@@ -753,11 +897,11 @@ window.buildNamShanEstate=(detail="studio")=>{
   addCorridorGallery(body,33.30,103.5,33.30,156.8,NL_Y0,NL_FLOORS,NL_FLH);
   const namLokOuterColor=(u,f)=>{
     if(f<0.24) return (u>0.25&&u<0.75)?sageWall:forestWall;
-    if(f<0.48) return (u>0.18&&u<0.82)?limeWall:sageWall;
-    if(f<0.68) return (u>0.30&&u<0.72)?mintWall:iceBlue;
+    if(f<0.52) return (u>0.18&&u<0.82)?limeWall:mintWall;
+    if(f<0.74) return (u>0.30&&u<0.74)?mintWall:iceBlue;
     return iceBlue;
   };
-  addBalconyElevation(body,44.50,164.5,44.50,93.5,NL_Y0,NL_FLOORS,NL_FLH,namLokOuterColor,{isHero:true});
+  addBalconyElevation(body,44.50,164.5,44.50,93.5,NL_Y0,NL_FLOORS,NL_FLH,namLokOuterColor,{isHero:true,blockShaderMat:namLokEastWall});
   // Recessed North gable of Nam Lok East Wing (with cantilevered eave!)
   addRecessedGableEnd(33.30,44.50,93.50,164.50,NL_Y0,NL_FLOORS,NL_FLH,namLokOuterColor,false,"z",-1,false);
   box(roof,roofDeck,38.9,NL_Y1+0.12,129.0,10.8,0.24,70.4);
@@ -771,11 +915,13 @@ window.buildNamShanEstate=(detail="studio")=>{
   box(body,creamWall,15.2,NL_Y0+13.3,162.4,52.8,26.5,7.2);
   addCorridorGallery(body,33.30,156.80,-6.05,156.80,NL_Y0,NL_FLOORS,NL_FLH);
   const namLokSouthColor=(u,f)=>{
-    if(f<0.32) return (u>0.28&&u<0.74)?sageWall:mintWall;
-    if(f<0.58) return (u>0.22&&u<0.78)?limeWall:iceBlue;
-    return iceBlue;
+    // Bold stepped vertical/diagonal color blocks matching 52.jpg (ice-blue upper-left, lime-mint center, seafoam-emerald & jade-teal right!)
+    if(u>0.74) return f<0.45?forestWall:f<0.82?mintWall:iceBlue;
+    if(u>0.46) return f<0.32?mintWall:f<0.68?limeWall:iceBlue;
+    if(u>0.22) return f<0.34?limeWall:iceBlue;
+    return f<0.24?sageWall:iceBlue;
   };
-  addBalconyElevation(body,-12.45,167.10,32.20,167.10,NL_Y0,NL_FLOORS,NL_FLH,namLokSouthColor,{isHero:true});
+  addBalconyElevation(body,-12.45,167.10,32.20,167.10,NL_Y0,NL_FLOORS,NL_FLH,namLokSouthColor,{isHero:true,blockShaderMat:namLokSouthWall});
   // East end 2-bay open-gallery corner behind Octagonal Pavilion (shadowed open galleries + dense green/white rails — 46/54.jpg!)
   {
     const gx0=32.2,gx1=43.2,gz=167.10,gd=1.65;
@@ -943,17 +1089,22 @@ window.buildNamShanEstate=(detail="studio")=>{
         if(i%2===1) box(body,tealShutter,x-1.60,6.48,pz+2.14,0.52,2.65,0.07,0.35); // Open folded stall shutter
       }
     }
-    // Weathered sloped sagging dark-olive canvas awnings + pole frames projecting out over diners (raised slightly so glowing open kitchens show clearly! 44.jpg!)
+    // Weathered multi-panel sagging, patched teal-olive canvas awnings + rusty steel pole frames overhanging diners (02/44.jpg!)
     for(const sz of [-1,1]){
-      const azInner=pz+sz*2.12, azOuter=pz+sz*4.85;
-      face(body,awningGreen,
-        [-46.5,8.02,azInner],[-24.9,8.02,azInner],[-24.9,7.62,azOuter],[-46.5,7.62,azOuter]);
-      face(body,awningGreen,
-        [-24.9,7.98,azInner],[-46.5,7.98,azInner],[-46.5,7.58,azOuter],[-24.9,7.58,azOuter]);
-      // Slim hanging canvas front valance apron (bottom at y=7.44 m — reveals glowing kitchens & fridges cleanly!)
-      box(body,awningGreen,-35.7,7.44,azOuter,21.6,0.34,0.05);
-      // Slender galvanized steel awning support poles & cross-rails (44.jpg!)
-      box(body,railSilver,-35.7,7.60,azOuter-sz*0.08,21.6,0.05,0.05);
+      const azInner=pz+sz*2.12, azOuter=pz+sz*4.92, azMid=(azInner+azOuter)*0.5;
+      // 6 slightly uneven sagging tarp bays (sagging ~0.16 m in the middle between rafters — NOT one ruler-flat new awning!)
+      for(let bi=0;bi<6;bi++){
+        const bx0=-46.5+bi*3.60, bx1=bx0+3.64, bxm=(bx0+bx1)*0.5;
+        const sag=0.14+(bi%2)*0.05;
+        const yOut=7.56-(bi%3)*0.04;
+        // Upper half + lower half creating genuine draped catenary tarp sag between eaves and outer galvanized rail
+        face(body,awningGreen,[bx0,8.02,azInner],[bx1,8.02,azInner],[bx1,7.80-sag,azMid],[bx0,7.80-sag,azMid]);
+        face(body,awningGreen,[bx0,7.80-sag,azMid],[bx1,7.80-sag,azMid],[bx1,yOut,azOuter],[bx0,yOut,azOuter]);
+        // Uneven weathered drooping valance apron along front edge (02/44.jpg)
+        box(body,awningGreen,bxm,yOut-0.17,azOuter,3.56,0.30+(bi%2)*0.08,0.04);
+      }
+      // Slender galvanized steel awning support poles & cross-rails (02/44.jpg!)
+      box(body,railSilver,-35.7,7.58,azOuter-sz*0.08,21.6,0.055,0.055);
       for(let x=-46.0;x<=-25.2;x+=3.46) tube(body,railSilver,x,6.34,azOuter-sz*0.12,0.036,2.52,0.036,6);
     }
     if(far){
@@ -1093,6 +1244,8 @@ window.buildNamShanEstate=(detail="studio")=>{
     const wings=[
       [cx0,cx1,cz0,105.0],[cx0,cx1,134.0,cz1],[cx0,-79.5,105.0,134.0],[-68.1,cx1,105.0,134.0]
     ];
+    // Solid ground-level concrete floor slab inside the hollow carpark lightwell (keeps Spatial Check #7 hitting y=0.10 -> 31.90 m!)
+    box(body,curbGrey,-73.8,0.05,119.5,11.6,0.10,29.2);
     for(let f=0;f<cFloors;f++){
       const fy=f*cFlH;
       for(const [ax0,ax1,az0,az1] of wings){
@@ -1255,29 +1408,84 @@ window.buildNamShanEstate=(detail="studio")=>{
   box(body,mintWall,-42.7,7.35,-138.5,11.2,3.9,5.8);
 
   // =========================================================================
-  // 8. TIGHTENED SITE TOPOGRAPHY, COURTYARDS, BASKETBALL COURT, ROADS & MATURE TREES
+  // 8. SMOOTHLY FEATHERED SITE TOPOGRAPHY, SLOPING WOODLAND BANKS, COURTYARDS, ROADS & TREES
+  //    (ZERO hard cut slab edges or exposed vertical side walls in map / map-top / map-close!)
   // =========================================================================
-  // Tightly trimmed north/east perimeter + clean west Nam Shan Chuen Rd shoulder (-110) so eye-street 296° stands on road level!
-  const SITE_POLY=[
-    [-110,-148],[-78,-174],[36,-212],[78,-212],[84,-100],[72,40],[68,160],[58,204],[12,206],[-110,160]
-  ];
-  slab(ground,sidewalk,SITE_POLY,-0.35,0.35);
+  // Helper: emit top-only upward-facing flat polygon (+Y normal, ZERO vertical cut side walls!)
+  function flatPoly(g,m,poly,y){
+    const pts=poly.map(([x,z])=>new T.Vector2(x,z));
+    for(const [ia,ib,ic] of T.ShapeUtils.triangulateShape(pts,[])){
+      const a=[poly[ia][0],y,poly[ia][1]], b=[poly[ib][0],y,poly[ib][1]], c=[poly[ic][0],y,poly[ic][1]];
+      // Ensure strictly +Y upward winding so groundAt() & lighting match cleanly
+      const ny=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]);
+      if(ny>=0) face(g,m,a,b,c); else face(g,m,a,c,b);
+    }
+  }
+  // Helper: emit top-only flat road strip ribbon (+Y upward normal, ZERO thick box side faces or cut end-caps!)
+  function flatRoadRibbon(g,m,p0,p1,y0,y1,rw){
+    const dx=p1[0]-p0[0], dz=p1[1]-p0[1], len=Math.hypot(dx,dz)||1;
+    const ux=dx/len, uz=dz/len, nx=-uz*(rw*0.5), nz=ux*(rw*0.5), ex=ux*0.65, ez=uz*0.65;
+    const a=[p0[0]-ex+nx,y0,p0[1]-ez+nz], b=[p0[0]-ex-nx,y0,p0[1]-ez-nz];
+    const c=[p1[0]+ex-nx,y1,p1[1]+ez-nz], d=[p1[0]+ex+nx,y1,p1[1]+ez+nz];
+    face(g,m,a,d,c,b);
+  }
 
+  // Strictly convex perimeter ground plane (top-only at y=0.0, alpha-feathered via nseSiteEdge — ZERO slab sides, east margin pushed out so both zebra crossings stay 100% crisp!)
+  const SITE_POLY=[
+    [-118,-148],[-80,-178],[36,-220],[88,-220],[98,-100],[92,40],[84,166],[68,214],[14,218],[-118,164]
+  ];
+  flatPoly(ground,sidewalk,SITE_POLY,0.0);
+
+  // Interior mid-terrace (100% interior to site, facing central courtyard!)
   const MID_TERRACE=[[-94,-112],[28,-112],[28,-60],[-34,-60],[-34,82],[-94,82]];
   slab(ground,limeWall,MID_TERRACE,0.0,2.35);
-  slab(ground,sidewalk,MID_TERRACE,2.35,0.15);
+  flatPoly(ground,sidewalk,MID_TERRACE,2.50);
 
-  // Upper hillside terrace supporting Nam Yiu House, Nam Yat House & Nam Shan Chuen Rd (y = 2.5 → 5.3 m)
-  // Retaining wall skirt stops at x=-95 (behind Nam Shan Chuen Rd) while road deck extends cleanly to -109 so eye-street/near 296°/341° stand ON road level!
-  const UPPER_CORE=[[-95,-148],[-76,-172],[28,-174],[28,-108],[-37,-108],[-37,84],[-95,84]];
-  const UPPER_DECK=[[-109,-148],[-78,-174],[28,-174],[28,-108],[-37,-108],[-37,84],[-109,84]];
+  // Upper hillside terrace (y = 5.3 m): interior east/south retaining walls stay solid,
+  // while OUTER WEST & NORTH edges slope gently down as a planted woodland earth bank fading smoothly to alpha=0!
+  const UPPER_CORE=[[-95,-148],[-76,-172],[28,-172],[28,-108],[-37,-108],[-37,84],[-95,84]];
+  const UPPER_DECK=[[-104.5,-148],[-76,-172],[28,-172],[28,-108],[-37,-108],[-37,84],[-104.5,84]];
   slab(ground,limeWall,UPPER_CORE,2.50,2.65);
-  slab(ground,sidewalk,UPPER_DECK,5.15,0.15);
-  box(ground,curbGrey,-108.7,4.90,-32.0,0.6,0.72,232.0); // Crisp concrete road edge lip (clean in orbit, stays above eye ray height!)
-  // Deep subtropical green hillside woodland strip east of Nam Shan Chuen Rd (X [-93.2, -62.5], 43/51/36.jpg!)
-  slab(ground,grassMat,[[-93.2,-148],[-76.0,-172],[-62.5,-172],[-62.5,84],[-93.2,84]],5.26,0.16);
-  // North slope green belt behind Nam Yat House (eliminates bare concrete north edge!)
-  slab(ground,grassMat,[[-74.0,-172],[38.0,-206],[42.0,-174],[-62.5,-172]],0.04,0.14);
+  flatPoly(ground,sidewalk,UPPER_DECK,5.30);
+
+  // Smooth sloping planted woodland earth bank wrapping west & north perimeter (y = 5.3 -> 0.0, fades to alpha=0 — NO vertical cliff!)
+  {
+    const BANK=[
+      [-104.5,  84, 5.30, -118.0,  88],
+      [-104.5,  20, 5.30, -118.0,  20],
+      [-104.5, -50, 5.30, -118.0, -50],
+      [-104.5,-118, 5.30, -118.0,-118],
+      [-104.5,-148, 5.30, -118.0,-148],
+      [ -76.0,-172, 5.30,  -80.0,-178],
+      [ -20.0,-172, 5.30,  -20.0,-196],
+      [  28.0,-172, 5.30,   34.0,-212]
+    ];
+    for(let i=0;i<BANK.length-1;i++){
+      const [x0,z0,h0,ox0,oz0]=BANK[i], [x1,z1,h1,ox1,oz1]=BANK[i+1];
+      const steps=4;
+      for(let k=0;k<steps;k++){
+        const t0=k/steps, t1=(k+1)/steps;
+        const s0=1-t0, s1=1-t1;
+        const e0=s0*s0*(3-2*s0), e1=s1*s1*(3-2*s1);
+        const a=[x0+(ox0-x0)*t0, h0*e0, z0+(oz0-z0)*t0];
+        const b=[x0+(ox0-x0)*t1, h0*e1, z0+(oz0-z0)*t1];
+        const c=[x1+(ox1-x1)*t1, h1*e1, z1+(oz1-z1)*t1];
+        const d=[x1+(ox1-x1)*t0, h1*e0, z1+(oz1-z1)*t0];
+        const ny=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]);
+        if(ny>=0) face(ground,slopeBankMat,a,b,c,d); else face(ground,slopeBankMat,a,d,c,b);
+      }
+    }
+    // Gentle sloped west shoulder under the Nam Shan Chuen Rd climbing ramp (z = 156 -> 84, y = 0.04 -> 5.30)
+    for(let k=0;k<6;k++){
+      const f0=k/6, f1=(k+1)/6;
+      const za=156-72*f0, zb=156-72*f1, xa=-99-5.5*f0, xb=-99-5.5*f1;
+      const ha=0.04+5.26*f0, hb=0.04+5.26*f1;
+      face(ground,slopeBankMat,[xa,ha,za],[xb,hb,zb],[-117,0,zb],[-117,0,za]);
+    }
+  }
+  // Deep subtropical green hillside woodland floor east of Nam Shan Chuen Rd & north/NE green belt (drawn strictly ON TOP of sidewalk via renderOrder=3!)
+  flatPoly(ground,grassMat,[[-94.2,-148],[-76.0,-172],[-58.4,-172],[-58.4,84],[-94.2,84]],5.37);
+  flatPoly(ground,grassMat,[[-82.0,-174],[38.0,-218],[45.0,-218],[45.0,-168],[-62.5,-168]],0.08);
 
   // Multi-level planted green pedestrian ramp descending along Nam Yiu House retaining wall + foreground accessible ramp (21.jpg!)
   for(let k=0;k<12;k++){
@@ -1334,32 +1542,33 @@ window.buildNamShanEstate=(detail="studio")=>{
     }
   }
 
-  // TAI HANG TUNG ROAD, TAI HANG SAI ST & NAM SHAN CHUEN RD
+  // TAI HANG TUNG ROAD, TAI HANG SAI ST & NAM SHAN CHUEN RD (flat top-only edge-feathered ribbons — ZERO cut road end-caps!)
   const ROAD_SEGS=[
-    [[74,-210],[82,-150],[78,-82],[68,-19],[62,18],[58,58],[59,106],[62,140],[58,155],[47,170],[34,191],[26,204]],
-    [[26,200],[3,186],[-26,174],[-94,156]],
-    [[-99,74],[-101,-19],[-104,-112],[-98,-148],[-76,-172],[-20,-192],[35,-210]]
+    [[74,-216],[82,-150],[78,-82],[68,-19],[62,18],[58,58],[59,106],[62,140],[58,155],[47,170],[34,191],[26,208]],
+    [[26,204],[3,186],[-26,174],[-102,154]],
+    [[-99,74],[-101,-19],[-104,-112],[-98,-148],[-76,-172],[-20,-192],[35,-214]]
   ];
   for(let ri=0;ri<ROAD_SEGS.length;ri++){
-    const pts=ROAD_SEGS[ri],rw=ri===0?14.5:ri===1?11.5:10.5;
-    const ry=ri===2?5.32:0.04;
+    const pts=ROAD_SEGS[ri],rw=ri===0?14.8:ri===1?11.8:10.6;
+    const ry=ri===2?5.33:0.05;
     const rMat=ri===2?concreteRoad:roadAsphalt;
     for(let i=0;i<pts.length-1;i++){
-      const {w:len,panel}=edge(pts[i],pts[i+1]);
-      panel(ground,rMat,0,ry,0,len+1.5,0.10,rw);
-      if(far) panel(ground,courtLine,0,ry+0.06,0,len*0.86,0.02,0.16);
+      flatRoadRibbon(ground,rMat,pts[i],pts[i+1],ry,ry,rw);
+      if(far&&i>0&&i<pts.length-2){
+        const {w:len,panel}=edge(pts[i],pts[i+1]);
+        panel(ground,courtLine,0,ry+0.02,0,len*0.82,0.015,0.16);
+      }
     }
   }
   for(let k=0;k<12;k++){
-    const f0=k/12,f1=(k+1)/12,fm=(f0+f1)*0.5;
+    const f0=k/12,f1=(k+1)/12;
     const x0=-94-5*f0,z0=156-82*f0,x1=-94-5*f1,z1=156-82*f1;
-    const {w:len,panel}=edge([x0,z0],[x1,z1]);
-    panel(ground,concreteRoad,0,0.04+5.28*fm,0,len+0.6,0.18,10.5);
+    flatRoadRibbon(ground,concreteRoad,[x0,z0],[x1,z1],0.05+5.28*f0,0.05+5.28*f1,10.6);
   }
-  // Yellow zebra pedestrian crossing bars directly in front of Octagonal Pavilion (46/52/54.jpg!)
+  // Yellow zebra pedestrian crossing bars directly in front of Octagonal Pavilion (46/52/54.jpg — opaque & well above roadAsphalt so both crossings stay 100% vivid!)
   for(let i=-3;i<=3;i++){
-    box(ground,yellowLine,38.0+i*1.15,0.11,185.0-i*0.65,0.48,0.02,3.8,0.52);
-    box(ground,yellowLine,24.5+i*1.05,0.11,194.2+i*0.55,0.48,0.02,3.4,-0.48);
+    box(ground,yellowLine,38.0+i*1.15,0.125,185.0-i*0.65,0.48,0.03,3.8,0.52);
+    box(ground,yellowLine,24.5+i*1.05,0.125,194.2+i*0.55,0.48,0.03,3.4,-0.48);
   }
   // Authentic slender HK KMB bus stop sign poles ONLY along Tai Hang Tung Road (47.jpg, 32.jpg — NO fabricated glass shelter!)
   for(const [bx,bz] of [[53.8,2.0],[71.2,-104.0]]){
@@ -1426,8 +1635,9 @@ window.buildNamShanEstate=(detail="studio")=>{
       puddleMat,railSilver,archwaySteel,railMint,darkMetal,warmWhite,creamWall,curbGrey,
       awningGreen,limeRib,terraBase,pebbleDado,shopGlow,grassMat,yellowLine,
       iceBlue,limeWall,sageWall,forestWall,perfBalustrade:mats.perfBalustrade,
-      shutterMat,mosaicWall,acWhite,pipeWhite,shopInteriorMat:mats.shopInteriorMat,shopGlass,
-      counterMat:mats.counterMat,officeIntMat:mats.officeIntMat,healthMosaicMat:mats.healthMosaicMat
+      shutterMat,mosaicWall,acWhite,pipeWhite,acRust,shopInteriorMat:mats.shopInteriorMat,shopGlass,
+      counterMat:mats.counterMat,officeIntMat:mats.officeIntMat,healthMosaicMat:mats.healthMosaicMat,
+      pvcCurtainMat:mats.pvcCurtainMat,sunkenTarpMat:mats.sunkenTarpMat,dirtyAwningMat:mats.dirtyAwningMat
     });
   }
 
@@ -1447,7 +1657,7 @@ window.buildNamShanEstate=(detail="studio")=>{
   // =========================================================================
   // 10. VIEWER CAMERAS (all 8 registered views in landmark.json)
   // =========================================================================
-  return done({
+  const built=done({
     orbit:      {target:[-8,16,-14],       theta:-0.52, phi:1.06, span:246, frameWidth:460},
     courtyard:  {target:[33.2,16.4,139.65],theta:-1.5708,phi:1.75,distance:30.2,fieldOfView:66,
                  note:"街市天台平台遊樂場人眼視角望向南樂樓三面薄荷綠開放走廊峽谷與三色半圓攀爬鐵架"},
@@ -1464,4 +1674,13 @@ window.buildNamShanEstate=(detail="studio")=>{
                  lightScale:[0.18,0.22,0.16], exposure:1.32,
                  note:"平台遊樂場夜色 · 暖橙鵝頸路燈、冷白走廊光管帶、雨後水窪倒影與三色攀爬鐵架"}
   });
+  // Enforce deterministic transparent ground layer draw order (prevents Three.js bounding-sphere sorting from drawing grey sidewalk OVER hillside lawns!)
+  ground.traverse(o=>{
+    if(!o.isMesh) return;
+    if(o.material===slopeBankMat) o.renderOrder=1;
+    else if(o.material===sidewalk) o.renderOrder=2;
+    else if(o.material===grassMat) o.renderOrder=3;
+    else if(o.material===roadAsphalt||o.material===concreteRoad) o.renderOrder=4;
+  });
+  return built;
 };

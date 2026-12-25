@@ -9,7 +9,7 @@ window.namShanEstateDetails=(kit,cfg)=>{
     puddleMat,railSilver,archwaySteel,railMint,darkMetal,warmWhite,creamWall,curbGrey,
     awningGreen,limeRib,terraBase,pebbleDado,shopGlow,grassMat,yellowLine,
     iceBlue,limeWall,sageWall,forestWall,perfBalustrade,shutterMat,mosaicWall,
-    shopInteriorMat,shopGlass,counterMat
+    acRust,shopInteriorMat,shopGlass,counterMat,pvcCurtainMat,sunkenTarpMat,dirtyAwningMat
   }=cfg;
   const rng=hk.rng(197799);
 
@@ -89,7 +89,7 @@ window.namShanEstateDetails=(kit,cfg)=>{
     }
   });
   const puddleGloss=mat("#6a8288",0.05,0.82,{
-    map:puddleTex,transparent:true,opacity:0.18,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1
+    map:puddleTex,transparent:true,opacity:0.0,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1
   });
   const PUDDLES=[
     [11.2,Y_DECK+0.016,139.6,6.8,4.6,0.12],
@@ -184,22 +184,22 @@ window.namShanEstateDetails=(kit,cfg)=>{
     mE.rotation.set(0,-pi*0.5,0);
     mE.rotateX(-1.10);
     base.add(mE);
-    // Upper podium shopfront awnings along Nam Fung House overlooking sunken court (05.jpg top-right!)
-    const redAwning=mat("#8e2a24",0.86,0.04,{side:T.DoubleSide});
-    const creamAwning=mat("#c8c2b4",0.88,0.03,{side:T.DoubleSide});
-    for(const [ax,aw,am] of [[-52.0,5.2,creamAwning],[-46.2,5.6,creamAwning],[-40.8,4.6,redAwning]]){
-      const mu=new T.Mesh(new T.PlaneGeometry(aw,2.0),am);
-      mu.position.set(ax,7.25,121.85);
+    // Weathered rain-streaked upper podium shopfront awnings along Nam Fung House overlooking sunken court (05.jpg top-right!)
+    const redAwning=mat("#7e2822",0.88,0.03,{side:T.DoubleSide});
+    for(const [ax,aw,am] of [[-52.0,5.2,dirtyAwningMat],[-46.2,5.6,dirtyAwningMat],[-40.8,4.6,redAwning]]){
+      const mu=new T.Mesh(new T.PlaneGeometry(aw,2.05),am);
+      mu.position.set(ax,7.22,121.88);
       mu.rotation.set(-1.12,0,0);
       base.add(mu);
     }
-    // Weathered dark-teal lower canvas canopy on west side of sunken court (05.jpg bottom-left!)
-    const tealTarp=mat("#2f5c52",0.88,0.04,{side:T.DoubleSide});
-    const mW=new T.Mesh(new T.PlaneGeometry(6.8,2.6),tealTarp);
-    mW.position.set(-54.6,2.55,131.2);
+    // Heavily water-stained sagging weathered teal canvas tarp on west side of sunken court + taut guy-wires (05.jpg bottom-left!)
+    const mW=new T.Mesh(new T.PlaneGeometry(7.4,2.85),sunkenTarpMat);
+    mW.position.set(-54.4,2.45,131.0);
     mW.rotation.set(0,pi*0.5,0);
-    mW.rotateX(-1.05);
+    mW.rotateX(-1.02);
     base.add(mW);
+    beam(base,railSilver,[-53.2,1.65,132.4],[-44.2,4.45,127.6],0.015,0.015);
+    beam(base,railSilver,[-53.2,1.85,129.6],[-44.2,4.65,125.2],0.015,0.015);
     // Green-framed white perforated balustrades wrapping ALL 4 upper edges of the sunken courtyard void (05.jpg!)
     for(const [rx,rz,rw,rd] of [
       [-49.85,123.06,12.7,0.07],[-49.85,135.94,12.7,0.07],
@@ -209,17 +209,23 @@ window.namShanEstateDetails=(kit,cfg)=>{
       box(base,railMint,rx,6.10,rz,rw+0.06,0.08,rd+0.06);
       box(base,railMint,rx,5.12,rz,rw+0.06,0.08,rd+0.06);
     }
-    // Sunken courtyard outdoor cafe umbrellas & red-orange chairs down at y = 0.4 m (05.jpg!)
-    const umbMat=mat("#3c5e4e",0.86,0.04);
-    const chairOrg=mat("#d4502a",0.64,0.06);
-    for(const [ux,uz] of [[-52.6,130.8],[-48.4,127.6],[-47.8,130.6],[-50.8,127.4]]){
-      tube(base,darkMetal,ux,1.55,uz,0.03,2.3,0.03,6);
-      tube(base,umbMat,ux,2.65,uz,1.25,0.34,0.08,8);
-      tube(base,warmWhite,ux,1.12,uz,0.46,0.05,0.46,10);
-      for(const [dx,dz] of [[-0.58,0],[0.58,0],[0,-0.58],[0,0.58]]){
-        box(base,chairOrg,ux+dx,0.86,uz+dz,0.32,0.06,0.32);
+    // Sunken courtyard outdoor cafe umbrellas, tightly huddled bright orange chairs, menu chalkboard & stacked crates at y = 0.4 m (05.jpg!)
+    const umbMat=mat("#3c5644",0.88,0.03);
+    const chairOrg=mat("#e05224",0.60,0.06);
+    for(const [ux,uz] of [[-52.6,130.8],[-51.8,128.4],[-48.6,127.4],[-47.8,130.2],[-46.6,128.6],[-50.4,127.0]]){
+      if(ux<-51.0){
+        tube(base,darkMetal,ux,1.55,uz,0.03,2.3,0.03,6);
+        tube(base,umbMat,ux,2.62,uz,1.32,0.34,0.08,8);
+      }
+      tube(base,warmWhite,ux,1.12,uz,0.44,0.05,0.44,10);
+      for(const [dx,dz] of [[-0.54,0.10],[0.52,-0.12],[0.08,-0.54],[-0.12,0.52]]){
+        box(base,chairOrg,ux+dx,0.84,uz+dz,0.34,0.06,0.34);
+        box(base,chairOrg,ux+dx*1.25,1.06,uz+dz*1.25,0.06,0.40,0.32,Math.atan2(dz,dx));
       }
     }
+    box(base,darkMetal,-50.8,0.95,128.8,0.58,1.05,0.08,0.35); // Standing menu A-frame board down in atrium (05.jpg!)
+    box(base,mat("#d43828",0.64,0.06),-45.4,0.72,126.4,0.52,0.42,0.38,0.2); // Stacked red soda crate
+    box(base,mat("#d43828",0.64,0.06),-45.4,1.14,126.4,0.52,0.42,0.38,-0.1);
   }
 
   // Linear stainless floor drain channels & yellow tactile paths across Podium Level 1 (07/08/44/55.jpg!)
@@ -261,43 +267,181 @@ window.namShanEstateDetails=(kit,cfg)=>{
     box(base,railMint,sx,5.70,sz,0.08,1.02,0.08);
   }
 
-  // Dai Pai Dong exposed dark-steel triangular awning trusses (44.jpg!)
+  // Dai Pai Dong exposed dark-steel triangular awning trusses + rusty tie-down chains + blue-hemmed PVC curtains (膠簾) + railings + clutter (02.jpg & 44.jpg!)
   for(const pz of [141.0,147.8]){
     for(let x=-44.5;x<=-26.5;x+=4.5){
       beam(base,darkMetal,[x,7.96,pz+2.12],[x,8.45,pz+4.65],0.05,0.05);
       beam(base,darkMetal,[x,7.96,pz-2.12],[x,8.45,pz-4.65],0.05,0.05);
     }
   }
-  // Dai Pai Dong colorful graphical menu & drinks posters + hanging kitchen utensils + supply cartons (44/56/57.jpg — ZERO fabricated text!)
+  // Hanging weathered cobalt-blue-hemmed translucent PVC weather curtains (膠簾) draped along SW & west awning pipes (02.jpg & 44.jpg — keeps 56.jpg & 57.jpg 100% clear!)
+  {
+    const PVC_DRAPES=[
+      // Prominent SW foreground curtains hanging behind green railing & galvanized screen (02.jpg center-left & 44.jpg left!)
+      [-43.0,6.52,154.85,2.85,1.72, 0.02],
+      [-39.8,6.62,154.85,2.65,1.52,-0.03],
+      [-43.8,6.64,152.68,2.80,1.56, 0.02],
+      [-40.4,6.78,152.68,2.60,1.26,-0.02],
+      // West-side windbreak curtains framing the cramped utility corner (02.jpg!)
+      [-46.25,6.55,150.4,2.65,1.78, pi*0.5],
+      [-46.25,6.70,145.6,2.55,1.48, pi*0.5],
+      // North side partially rolled curtain
+      [-42.2,6.74,136.12,2.85,1.42, 0.0]
+    ];
+    for(const [cx,cy,cz,cw,ch,ca] of PVC_DRAPES){
+      const pm=new T.Mesh(new T.PlaneGeometry(cw,ch),pvcCurtainMat);
+      pm.position.set(cx,cy,cz);
+      pm.rotation.y=ca;
+      base.add(pm);
+    }
+    // Lower weathered tarp extension over crowded SW dining terrace + rusty hanging steel tie-down chains (02.jpg & 44.jpg left!)
+    const extTarp=new T.Mesh(new T.PlaneGeometry(11.4,2.8),sunkenTarpMat);
+    extTarp.position.set(-40.4,7.38,153.85);
+    extTarp.rotation.set(-1.38,0,0);
+    base.add(extTarp);
+    for(const hx of [-45.8,-42.2,-38.6,-35.0]){
+      tube(base,railSilver,hx,6.22,155.05,0.032,2.24,0.032,6);
+      beam(base,acRust,[hx+0.12,7.48,152.72],[hx+0.36,5.32,153.95],0.028,0.028);
+    }
+    box(base,railSilver,-40.4,7.34,155.05,11.2,0.048,0.048);
+  }
+  // Weathered dusty sage-green tubular metal perimeter railings (欄杆) & scuffed galvanized privacy sheet-metal screen (02.jpg foreground!)
+  {
+    const dpdRail=mat("#5d7d66",0.56,0.24);
+    const galvSheet=mat("#8c928e",0.46,0.44);
+    for(const [rx0,rx1,rz] of [[-46.8,-36.2,155.25],[-32.6,-26.0,155.25]]){
+      const len=rx1-rx0, rcx=(rx0+rx1)*0.5;
+      box(base,dpdRail,rcx,6.12,rz,len,0.06,0.06);
+      box(base,dpdRail,rcx,5.28,rz,len,0.045,0.045);
+      const nBars=Math.max(4,Math.round(len/0.36));
+      for(let i=0;i<=nBars;i++){
+        const bx=rx0+(i/nBars)*len;
+        const isPost=(i===0||i===nBars||i%6===0);
+        box(base,dpdRail,bx,5.64,rz,isPost?0.055:0.026,isPost?1.08:0.84,isPost?0.055:0.026);
+      }
+    }
+    // Scuffed galvanized metal splash/privacy screen behind the left green railing (02.jpg bottom-center!)
+    box(base,galvSheet,-41.6,5.76,154.35,6.8,1.26,0.05);
+    // West perimeter green railing along Dai Pai Dong edge
+    box(base,dpdRail,-47.0,6.12,145.6,0.06,0.06,18.2);
+    box(base,dpdRail,-47.0,5.28,145.6,0.045,0.045,18.2);
+    for(let rz=136.6;rz<=154.6;rz+=1.8) tube(base,dpdRail,-47.0,5.64,rz,0.032,1.08,0.032,6);
+  }
+  // Wheeled weathered beige-grey commercial evaporative air-cooler units (水冷機: 02.jpg right foreground — tucked neatly beside SW railing gap, clear of 57.jpg!)
+  {
+    const coolerTex=hk.canvas(128,192,(g,W,H)=>{
+      const bg=g.createLinearGradient(0,0,0,H);
+      bg.addColorStop(0,"#848076");bg.addColorStop(0.6,"#726f66");bg.addColorStop(1,"#54524b");
+      g.fillStyle=bg;g.fillRect(0,0,W,H);
+      g.fillStyle="#282a27";g.fillRect(12,18,W-24,H*0.56);
+      g.fillStyle="#646258";
+      for(let y=22;y<H*0.72;y+=8) g.fillRect(14,y,W-28,4);
+      g.fillStyle="#66635a";g.fillRect(10,H*0.76,W-20,H*0.20);
+      g.strokeStyle="#44423c";g.lineWidth=4;g.strokeRect(4,4,W-8,H-8);
+    });
+    const coolerMat=mat("#ffffff",0.76,0.12,{map:coolerTex});
+    const polySheet=mat("#cfcbb8",0.36,0.04,{transparent:true,opacity:0.28,depthWrite:false,side:T.DoubleSide});
+    for(const [kx,kz,ka] of [[-35.8,154.55,0.08],[-34.6,154.62,-0.06],[-45.0,153.2,0.32]]){
+      box(base,coolerMat,kx,5.84,kz,0.80,1.32,0.50,ka);
+      box(base,darkMetal,kx,5.16,kz,0.74,0.12,0.46,ka);
+      box(base,polySheet,kx+0.02,5.88,kz+0.27,0.84,1.20,0.04,ka);
+    }
+  }
+  // Weathered muted-tone street food-photo menu board & taped paper specials clipped onto SW extension pipe (02.jpg right — NEVER blocking 黃記粉麵 or 56/57.jpg!)
+  const photoMenuTex=hk.canvas(512,256,(g,W,H)=>{
+    g.fillStyle="#242320";g.fillRect(0,0,W,H);
+    const cells=[
+      [8,8,152,116,"#7a5436","#d6ceb8","#b4722c"],
+      [168,8,152,116,"#5c4838","#cfc9b4","#8e4228"],
+      [8,132,152,116,"#6c563a","#d4ccb6","#c48c32"],
+      [168,132,152,116,"#4c463c","#cac4b2","#7c4e2e"]
+    ];
+    for(const [x,y,w,h,bg,pl,food] of cells){
+      g.fillStyle=bg;g.fillRect(x,y,w,h);
+      g.fillStyle=pl;g.beginPath();g.ellipse(x+w*0.5,y+h*0.56,42,32,0.1,0,Math.PI*2);g.fill();
+      g.fillStyle=food;g.beginPath();g.ellipse(x+w*0.48,y+h*0.54,28,20,-0.2,0,Math.PI*2);g.fill();
+      g.fillStyle="#3e5e32";g.beginPath();g.arc(x+w*0.64,y+h*0.48,10,0,Math.PI*2);g.fill();
+      g.fillStyle="rgba(22,20,18,0.65)";g.fillRect(x,y,w,20);
+      g.fillStyle="#d4b252";g.fillRect(x+8,y+6,48,8);
+      g.strokeStyle="#9e9a8e";g.lineWidth=2;g.strokeRect(x,y,w,h);
+    }
+    // Right-side weathered pale paper menu flyer & dark charcoal specials strip (02.jpg right!)
+    g.fillStyle="#d8d2c0";g.fillRect(332,14,76,226);
+    g.fillStyle="#48443e";
+    for(let y=28;y<228;y+=16) g.fillRect(340,y,60,5);
+    g.fillStyle="#2c2824";g.fillRect(418,10,86,236);
+    g.fillStyle="#b86c28";g.fillRect(426,20,70,14);
+    g.fillStyle="#c8c0ac";
+    for(let y=46;y<230;y+=18) g.fillRect(426,y,68,6);
+  });
+  const photoMenuMat=mat("#ffffff",0.62,0.06,{map:photoMenuTex});
+  for(const [mx,my,mz,mw,mh,ma] of [
+    [-37.4,6.78,155.02,1.65,0.82, 0.03],
+    [-35.4,6.76,155.02,1.55,0.78,-0.02],
+    [-25.12,6.60,151.9,1.15,0.72, 0.0] // Small side poster cleanly outside 56/57.jpg!
+  ]){
+    box(base,photoMenuMat,mx,my,mz,mw,mh,0.04,ma);
+  }
+  // Dai Pai Dong colorful graphical menu & drinks posters + cramped corner clutter (styrofoam boxes, buckets, crates, lean-to folded tables, tarp-draped trolley, wall fans, stacked stools — 02.jpg & 44.jpg — ZERO fabricated text!)
   const menuTex=hk.canvas(128,128,(g,W,H)=>{
-    g.fillStyle="#efe9d8";g.fillRect(0,0,W,H);
-    g.fillStyle="#b82928";g.fillRect(6,6,W-12,24);
-    g.fillStyle="#2c6b42";g.fillRect(8,38,52,42);
-    g.fillStyle="#d89b38";g.fillRect(68,38,52,42);
+    g.fillStyle="#e4dece";g.fillRect(0,0,W,H);
+    g.fillStyle="#9c2c2a";g.fillRect(6,6,W-12,24);
+    g.fillStyle="#2e5e3e";g.fillRect(8,38,52,42);
+    g.fillStyle="#c28c38";g.fillRect(68,38,52,42);
     g.fillStyle="#3a3834";
     for(let y=88;y<118;y+=8) g.fillRect(10,y,W-20,3);
   });
-  const menuMat=mat("#ffffff",0.68,0.02,{map:menuTex});
-  const cartonMat=mat("#b89558",0.88,0.02);
-  const bucketBlu=mat("#3e6c9c",0.64,0.06);
-  const bucketYel=mat("#d6c67c",0.64,0.06);
-  // Posters on corner columns & south fascia banners (ZERO fabricated text!)
+  const menuMat=mat("#ffffff",0.72,0.02,{map:menuTex});
+  const cartonMat=mat("#a88852",0.88,0.02);
+  const bucketBlu=mat("#3a6088",0.68,0.06);
+  const bucketYel=mat("#c4b672",0.68,0.06);
+  const bucketOrg=mat("#c45220",0.64,0.06);
+  const foamBoxMat=mat("#d4d6ce",0.92,0.01);
+  const crateRed=mat("#9a2a2c",0.66,0.06);
   for(const pz of [141.0,147.8]){
     box(base,menuMat,-25.12,6.65,pz-2.12,0.08,1.15,0.68);
     box(base,menuMat,-25.12,6.65,pz+2.12,0.08,1.15,0.68);
-    // Cardboard supply boxes stacked neatly DIRECTLY ATOP the 3 glowing beverage fridges (x=-27.55 — 56.jpg!)
+    box(base,menuMat,-28.72,6.55,pz+2.16,0.72,1.35,0.05);
+    box(base,menuMat,-32.18,6.55,pz+2.16,0.72,1.25,0.05);
     for(const cz of [pz-0.98,pz-0.06,pz+0.86]){
       box(base,cartonMat,-27.55,7.36,cz,0.58,0.46,0.68);
     }
-    // Colorful kitchen prep buckets near stainless noodle counter (56.jpg!)
     tube(base,bucketYel,-27.4,5.34,pz+1.78,0.18,0.46,0.16,8);
     tube(base,bucketBlu,-26.9,5.34,pz+1.82,0.17,0.44,0.15,8);
+    for(const fx of [-42.2,-35.4,-28.6]){
+      tube(base,darkMetal,fx,7.42,pz+2.24,0.22,0.09,0.22,10);
+    }
   }
-  // Hanging white-with-red-border graphical Dai Pai Dong price/menu banners (57.jpg — authentic vertical price strips, ZERO unverified text!)
+  // Cramped SW & east utility clutter piles: white styrofoam boxes, orange buckets, stacked soda crates, leaning spare folded tables, weathered tarp-draped trolley & potted plants (02.jpg bottom-left & 44.jpg right!)
+  for(const [fx,fy,fz,fa] of [[-45.6,5.30,154.1,0.18],[-45.1,5.30,154.5,-0.12],[-45.5,5.68,154.2,0.08],[-46.2,5.30,152.2,0.24]]){
+    box(base,foamBoxMat,fx,fy,fz,0.62,0.38,0.44,fa);
+  }
+  for(const [ox,oz] of [[-45.9,153.4],[-44.4,154.6],[-25.4,151.6]]){
+    tube(base,bucketOrg,ox,5.34,oz,0.18,0.46,0.15,8);
+  }
+  for(const [cx,cy,cz,cm,ca] of [
+    [-43.2,5.32,153.6,crateRed,0.22],[-43.2,5.74,153.6,crateRed,-0.10],[-43.2,6.16,153.6,bucketBlu,0.15],
+    [-39.2,5.32,153.9,bucketBlu,0.14],[-39.2,5.74,153.9,crateRed,0.08],
+    [-25.6,5.32,150.6,crateRed,0.30],[-25.6,5.74,150.6,crateRed,0.12],
+    [-25.2,5.32,144.8,bucketBlu,-0.18],[-25.2,5.74,144.8,crateRed,0.05]
+  ]){
+    box(base,cm,cx,cy,cz,0.48,0.40,0.38,ca);
+  }
+  box(base,cartonMat,-45.7,5.42,149.8,0.62,0.58,0.54,0.12);
+  box(base,cartonMat,-45.6,5.96,149.8,0.56,0.48,0.50,-0.08);
+  box(base,cartonMat,-45.7,6.42,149.7,0.48,0.42,0.44,0.15);
+  box(base,mat("#8c7252",0.80,0.08),-45.4,5.78,151.4,0.08,1.15,0.95,0.28);
+  box(base,railSilver,-45.2,5.74,151.5,0.06,1.08,0.88,0.18);
+  // Weathered wrinkled canvas tarp-draped supply trolley parked beside east stall corner (44.jpg right — uses weathered sunkenTarpMat, NOT flat toy green!)
+  box(base,sunkenTarpMat,-25.1,5.64,151.8,0.72,0.88,0.62,0.22);
+  box(base,darkMetal,-25.1,5.16,151.8,0.68,0.10,0.58,0.22);
+  for(const [px,pz] of [[-44.6,152.6],[-44.1,153.1],[-36.4,154.6]]){
+    tube(base,terraBase,px,5.32,pz,0.18,0.42,0.14,8);
+    tube(base,forestWall,px,5.88,pz,0.30,0.84,0.16,7);
+  }
   const bannerTex=hk.canvas(512,128,(g,W,H)=>{
     g.fillStyle="#efeae0";g.fillRect(0,0,W,H);
     g.strokeStyle="#b82422";g.lineWidth=6;g.strokeRect(3,3,W-6,H-6);
-    // Bold left red/maroon promo block + crisp vertical column dividers & price blocks matching 57.jpg!
     g.fillStyle="#5a2024";g.fillRect(8,8,108,H-16);
     g.fillStyle="#d8a836";g.fillRect(16,20,92,16);
     g.fillStyle="#f2ebe0";g.fillRect(20,48,84,12);g.fillRect(20,72,84,12);
@@ -310,17 +454,18 @@ window.namShanEstateDetails=(kit,cfg)=>{
   });
   const bannerMat=mat("#ffffff",0.76,0.02,{map:bannerTex});
   for(const pz of [141.0,147.8]){
-    box(base,bannerMat,-35.7,7.72,pz+2.18,19.4,0.62,0.04); // Prominent inner fascia menu banner (57.jpg!)
+    box(base,bannerMat,-35.7,7.72,pz+2.18,19.4,0.62,0.04);
     box(base,bannerMat,-25.06,7.72,pz,0.04,0.62,4.0);
   }
 
-  // BUSTLING AUTHENTIC DAI PAI DONG OUTDOOR DINING: 24 densely packed folding tables + ~96 ROUNDED 4-color plastic stools (44/57.jpg!)
-  const tableTop=mat("#d4caa2",0.74,0.04);
-  const tableWood=mat("#845c40",0.70,0.04);
-  const stoolRed=mat("#be3844",0.52,0.08);
-  const stoolGrn=mat("#20944c",0.52,0.08);
-  const stoolGry=mat("#a6acae",0.56,0.08);
-  const stoolCyn=mat("#1c88a0",0.52,0.08);
+  // BUSTLING CRAMPED AUTHENTIC DAI PAI DONG OUTDOOR DINING: 32 organically jittered tables + sun-worn mismatched rounded plastic stools (02/44/57.jpg!)
+  const tableTop=mat("#cbc2a0",0.76,0.04);
+  const tableWood=mat("#7c583e",0.74,0.04);
+  const tableGrey=mat("#9ea49e",0.78,0.04);
+  const stoolRed=mat("#a43c44",0.58,0.08);
+  const stoolGrn=mat("#2a7e4a",0.58,0.08);
+  const stoolGry=mat("#989ea0",0.60,0.08);
+  const stoolCyn=mat("#267486",0.58,0.08);
   const stoolCols=[stoolRed,stoolGrn,stoolGry,stoolCyn];
   // 4 rounded stools for 沛華園 sidewalk tables too (09.jpg!)
   for(const [sx,sz,sm] of [[-6.25,122.22,stoolGry],[-5.75,122.22,stoolRed],[-5.25,122.22,stoolGry],[-5.02,122.05,stoolCyn]]){
@@ -328,35 +473,54 @@ window.namShanEstateDetails=(kit,cfg)=>{
     tube(base,sm,sx,5.33,sz,0.115,0.42,0.145,8);
   }
   const TABLE_POS=[
-    // Dense main dining plaza east of Dai Pai Dong
-    [-23.2,138.0],[-23.2,140.5],[-23.2,143.0],[-23.2,145.5],[-23.2,148.0],[-23.2,150.5],
-    [-20.6,138.8],[-20.6,141.4],[-20.6,144.0],[-20.6,146.6],[-20.6,149.2],[-20.6,151.8],
-    [-18.2,140.0],[-18.2,143.2],[-18.2,146.4],[-18.2,149.6],
-    // Under south dark-olive tarp awning (44.jpg!)
-    [-28.0,151.6],[-31.2,151.6],[-34.4,151.6],[-37.6,151.6],[-40.8,151.6],[-43.8,151.6],
+    // Crowded main dining plaza east of Dai Pai Dong (organically jittered!)
+    [-23.4,137.8],[-23.2,140.2],[-23.5,142.6],[-23.1,145.0],[-23.4,147.4],[-23.2,149.8],[-23.0,152.2],
+    [-20.8,138.6],[-21.0,141.0],[-20.6,143.5],[-20.9,146.0],[-20.7,148.5],[-21.1,151.0],[-20.5,153.4],
+    [-18.4,139.8],[-18.6,142.8],[-18.2,145.8],[-18.5,148.8],[-18.3,151.8],
+    // Packed tightly under south dark-teal sagging tarps (02.jpg & 44.jpg!)
+    [-26.8,151.5],[-29.2,151.4],[-31.6,151.6],[-34.0,151.5],[-36.6,151.4],[-39.2,151.6],[-41.8,151.5],
+    // Extra front dining cluster spilling out under the lower SW tarp extension (44.jpg foreground!)
+    [-27.8,153.8],[-34.6,153.7],[-37.8,153.6],[-41.0,153.6],
     // Under north awning
     [-30.0,137.4],[-36.5,137.4]
   ];
   for(let ti=0;ti<TABLE_POS.length;ti++){
-    const [tx,tz]=TABLE_POS[ti];
+    const jx=(rng()-0.5)*0.42, jz=(rng()-0.5)*0.42, yaw=(rng()-0.5)*0.44;
+    const tx=TABLE_POS[ti][0]+jx, tz=TABLE_POS[ti][1]+jz;
     const isRound=(ti%3===0);
-    const tMat=(ti%4===1)?tableWood:tableTop;
-    if(isRound) tube(base,tMat,tx,5.84,tz,0.52,0.05,0.52,10);
-    else box(base,tMat,tx,5.84,tz,0.88,0.05,0.84);
-    box(base,yellowLine,tx+0.06,5.96,tz-0.05,0.10,0.18,0.10); // Condiment/chopstick caddy
-    beam(base,railSilver,[tx-0.30,5.10,tz-0.26],[tx+0.30,5.82,tz+0.26],0.032,0.032);
-    beam(base,railSilver,[tx+0.30,5.10,tz-0.26],[tx-0.30,5.82,tz+0.26],0.032,0.032);
-    const sm=stoolCols[ti%4];
-    for(const [dx,dz] of [[-0.62,0],[0.62,0],[0,-0.62],[0,0.62]]){
-      // Authentic Hong Kong circular tapered hollow plastic stools (replaces sharp blocky T-posts in 44/57.jpg!)
-      tube(base,sm,tx+dx,5.56,tz+dz,0.165,0.045,0.165,10);
-      tube(base,sm,tx+dx,5.33,tz+dz,0.115,0.42,0.145,8);
+    const tMat=(ti%4===1)?tableWood:(ti%5===0)?tableGrey:tableTop;
+    if(isRound) tube(base,tMat,tx,5.84,tz,0.54,0.05,0.54,10);
+    else box(base,tMat,tx,5.84,tz,0.88,0.05,0.84,yaw);
+    // Cluttered tabletop condiments: chopstick cup, dark soy sauce bottle & red napkin box (44.jpg!)
+    box(base,yellowLine,tx+0.07,5.96,tz-0.05,0.09,0.18,0.09,yaw);
+    tube(base,darkMetal,tx-0.09,5.95,tz+0.06,0.032,0.18,0.022,6);
+    if(ti%2===0) box(base,crateRed,tx+0.16,5.91,tz+0.12,0.14,0.09,0.09,yaw+0.3);
+    beam(base,railSilver,[tx-0.28,5.10,tz-0.24],[tx+0.28,5.82,tz+0.24],0.030,0.030);
+    beam(base,railSilver,[tx+0.28,5.10,tz-0.24],[tx-0.28,5.82,tz+0.24],0.030,0.030);
+    // Mismatched casually-angled circular plastic stools (NOT stiff symmetric grid crosses!)
+    const nStools=3+(ti%3===2?2:1);
+    for(let si=0;si<nStools;si++){
+      const ang=yaw+si*(pi*2/nStools)+(rng()-0.5)*0.42;
+      const rad=0.56+rng()*0.16;
+      const sx=tx+Math.cos(ang)*rad, sz=tz+Math.sin(ang)*rad;
+      const sm=stoolCols[(ti+(si===0?0:Math.floor(rng()*2)))%4];
+      tube(base,sm,sx,5.56,sz,0.165,0.045,0.165,8);
+      tube(base,sm,sx,5.33,sz,0.115,0.42,0.145,7);
     }
   }
-  // Warm dai pai dong fairy string-light bulbs under green awnings (02/44.jpg)
-  for(let x=-44.5;x<=-25.5;x+=2.1){
-    box(base,nightLamp,x,7.48,136.8,0.09,0.09,0.09);
-    box(base,nightLamp,x,7.48,152.2,0.09,0.09,0.09);
+  // Stacks of nested spare plastic stools piled up in corners (44.jpg!)
+  for(const [sx,sz,sm,cnt] of [[-25.8,153.2,stoolGry,5],[-43.2,152.2,stoolRed,4],[-34.2,152.4,stoolGrn,4]]){
+    for(let k=0;k<cnt;k++){
+      tube(base,sm,sx+(k%2)*0.015,5.32+k*0.14,sz,0.155,0.18,0.13,8);
+    }
+  }
+  // Draped sagging festoon string-light cables with dangling glowing incandescent bulbs along awning eaves (02.jpg!)
+  for(const sz of [136.4,152.55]){
+    for(let x=-45.5;x<=-26.0;x+=1.65){
+      const sag=Math.sin(((x+45.5)%3.3)/3.3*pi)*0.16;
+      box(base,nightLamp,x,7.46-sag,sz,0.08,0.10,0.08);
+    }
+    beam(base,darkMetal,[-45.8,7.50,sz],[-25.4,7.48,sz],0.016,0.016);
   }
 
   // NATURAL DRAPED RESIDENT BLANKETS & CLOTHES SNUGLY FOLDED OVER NAM LOK CORRIDOR RAILINGS (17/19/20.jpg!)
@@ -578,7 +742,7 @@ window.namShanEstateDetails=(kit,cfg)=>{
     g.fillText("南山白汁冰",W*0.5,H*0.52);
   };
   placeSign(base,2.1,0.52,-46.18,7.72,141.0,-pi*0.5,paintBaiZhiBing);
-  placeSign(base,2.6,0.42,-38.8,7.46,152.72,0,paintBaiZhiBing);
+  placeSign(base,2.6,0.42,-38.8,7.42,152.78,0,paintBaiZhiBing);
 
   const paintWongKee=(g,W,H)=>{
     g.fillStyle="#4c504d";g.fillRect(0,0,W,H);
@@ -597,7 +761,7 @@ window.namShanEstateDetails=(kit,cfg)=>{
     g.fillText("黃 記 粉 麵",W*0.5,H*0.54);
   };
   placeSign(base,4.6,0.68,-29.2,8.14,150.02,0,paintWongKee); // Inner mosaic stall fascia above menu banner (57.jpg!)
-  placeSign(base,3.8,0.44,-30.8,7.46,152.72,0,paintWongKee); // Outer south awning fascia (44.jpg / 57.jpg!)
+  placeSign(base,3.8,0.44,-30.8,7.42,152.78,0,paintWongKee); // Outer south awning fascia (44.jpg / 57.jpg!)
 
   // 房屋署南山邨辦事處 HOUSING DEPARTMENT NAM SHAN ESTATE OFFICE — UNOBSTRUCTED brushed stainless fascia BELOW rain canopy (31.jpg!)
   box(base,warmWhite,45.25,3.88,118.0,1.65,0.20,6.2); // Rain canopy neatly ABOVE the sign!
@@ -669,7 +833,7 @@ window.namShanEstateDetails=(kit,cfg)=>{
     setNight(isNight){
       for(const pl of nightPointLights) pl.intensity=isNight?34.0:0.0;
       pavLight.intensity=isNight?28.0:0.0;
-      puddleGloss.opacity=isNight?0.74:0.18;
+      puddleGloss.opacity=isNight?0.74:0.0;
     }
   };
 };

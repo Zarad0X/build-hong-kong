@@ -1,8 +1,8 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/flagstaff-house/boulder.py -- src/landmarks/flagstaff-house/close/boulder.js
-Organic sculpted Hong Kong Park weathered granite name boulder (verified at Flagstaff House
-South lawn '茶具文物館' boulder and K.S. Lo Gallery front hedge '羅桂祥茶藝館' boulder).
-Local coords: origin at ground base center (0, 0, 0), height ~1.42 m (+Y), width ~1.62 m (X),
-depth ~0.92 m (Z), with a slightly flattened sloped +Z face to host the engraved gold calligraphy.
+Craggy, low, broad Hong Kong Park weathered mossy granite inscription boulder (verified in
+02.jpg, 54.jpg South lawn '茶具文物館' boulder & 12.jpg K.S. Lo '羅桂祥茶藝館' boulder).
+Local coords: origin at ground base center (0, 0, 0), height ~1.08 m (+Y), width ~1.84 m (X),
+depth ~1.16 m (Z), broad craggy angular rock facets with a sloped flatter +Z inscription face.
 """
 import sys
 sys.dont_write_bytecode = True
@@ -16,41 +16,38 @@ from common import MeshBuilder
 
 b = MeshBuilder()
 
-# Parametric deterministic granite boulder built from 9 vertical contour rings x 20 radial azimuths
-# with natural asymmetric crags and a gently planar sloped +Z inscription face (facing angle +pi/2)
+# Low, wide, heavy organic rock silhouette (02.jpg, 54.jpg, 12.jpg — NOT a tall smooth egg!)
 rings = [
-    # (y, rx, rz, shift_u, shift_d)
-    (-0.08, 0.72, 0.44,  0.00,  0.00),
-    ( 0.06, 0.80, 0.48,  0.02,  0.02),
-    ( 0.24, 0.84, 0.50,  0.03,  0.03),
-    ( 0.48, 0.82, 0.48,  0.02,  0.02),
-    ( 0.72, 0.76, 0.45, -0.01,  0.00),
-    ( 0.96, 0.65, 0.39, -0.03, -0.02),
-    ( 1.18, 0.49, 0.31, -0.04, -0.04),
-    ( 1.34, 0.28, 0.20, -0.03, -0.05),
-    ( 1.43, 0.08, 0.06, -0.02, -0.05),
+    (-0.10, 0.92, 0.58,  0.00,  0.00),
+    ( 0.08, 0.96, 0.60,  0.03,  0.02),
+    ( 0.28, 0.94, 0.58,  0.02,  0.02),
+    ( 0.52, 0.86, 0.52, -0.02,  0.00),
+    ( 0.74, 0.72, 0.45, -0.05, -0.03),
+    ( 0.92, 0.50, 0.34, -0.04, -0.05),
+    ( 1.03, 0.26, 0.20, -0.02, -0.06),
+    ( 1.09, 0.08, 0.07, -0.01, -0.06),
 ]
-segs = 20
+segs = 14
 rows = []
 for ri, (y, rx, rz, su, sd) in enumerate(rings):
     pts = []
     for i in range(segs):
         ang = 2.0 * pi * i / segs
         ca, sa = cos(ang), sin(ang)
-        # Subtle deterministic mineral rock facets (suppressed on +d front face for clean lettering)
         front_weight = max(0.0, sa)
-        n1 = 0.06 * sin(3.0 * ang + ri * 0.7) + 0.04 * cos(5.0 * ang - ri * 0.9)
-        n2 = 0.035 * sin(2.0 * ang + ri * 1.1)
-        scale = 1.0 + (n1 + n2) * (1.0 - 0.65 * front_weight)
+        # Stronger angular granite rock facets & craggy ridges on flanks/crown
+        n1 = 0.11 * sin(3.0 * ang + ri * 0.85) + 0.075 * cos(5.0 * ang - ri * 1.1)
+        n2 = 0.065 * sin(2.0 * ang + ri * 1.3) + 0.045 * cos(7.0 * ang + ri * 0.5)
+        scale = 1.0 + (n1 + n2) * (1.0 - 0.72 * front_weight)
         u = su + rx * ca * scale
         d = sd + rz * sa * scale
-        # Gently flatten front face (+d) so engraved calligraphy plane fits flush
-        if sa > 0.35 and 0.15 < y < 1.25:
-            flat_d = 0.43 - 0.12 * ((y - 0.24) / 1.0)
+        # Slightly sloped, natural split-granite front face hosting the gold calligraphy
+        if sa > 0.30 and 0.06 < y < 0.98:
+            flat_d = 0.50 - 0.14 * ((y - 0.12) / 0.86)
             d = min(d, flat_d)
         pts.append((u, y, d))
     rows.append(b.row(pts))
 
 b.loft(rows, closed=False, cap_ends=True)
 
-b.export("FlagstaffBoulder", "fhBoulder", bevel=0.0, split_angle=0.85)
+b.export("FlagstaffBoulder", "fhBoulder", bevel=0.0, split_angle=0.52)

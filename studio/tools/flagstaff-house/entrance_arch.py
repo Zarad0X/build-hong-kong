@@ -1,9 +1,11 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/flagstaff-house/entrance_arch.py -- src/landmarks/flagstaff-house/close/entrance-arch.js
-South main entrance semicircular radial fanlight arch surround, moulded transom beam,
-and four carved S-scroll acanthus-leaf wooden corbel brackets (verified in 2022 close-up
-photos Px3_02 & Px3_04 and 2015 South facade).
+South main entrance recessed slender semicircular radial fanlight, refined moulded dark-timber
+transom cornice, and four sculpted weathered-wood S-scroll fluted acanthus-leaf corbel brackets
+(verified in 2022 close-up photos 04.jpg & 07.jpg and 2026 South facade 11.jpg).
 Local coords: origin at doorway threshold center (0, 0, 0), outward +d (+Z),
-total door width 2.66 m, transom at y = 3.05 m, semicircular arch radius 1.33 m (crown y = 4.38 m).
+opening width 2.60 m (HALF_W = 1.30), transom bottom y = 3.02 m, semicircular arch radius 1.30 m.
+Note: all 4 corbel brackets protrude cleanly past z > 0.155 below y < 3.01, allowing the close
+wood shader to contrast weathered greyish-buff corbel carving against rich dark varnished jambs!
 """
 import sys
 sys.dont_write_bytecode = True
@@ -17,126 +19,143 @@ from common import MeshBuilder
 
 b = MeshBuilder()
 
-HALF_W = 1.33     # doorway opening half-width (2.66 m wide total)
-Y_TRANS = 3.04    # transom beam bottom height above terrace
-ARCH_R = 1.33     # semicircular fanlight radius
+HALF_W = 1.30     # doorway opening half-width (2.60 m clear opening)
+Y_TRANS = 3.02    # horizontal transom bottom height above veranda deck
+ARCH_R = 1.30     # recessed semicircular fanlight radius
 
-# 1. Outer moulded jamb pilasters flanking the opening (y = 0..3.04)
+# 1. Sleek dark varnished outer door jamb pilasters & sidelight mullions (z <= 0.13)
 for sx in (-1.0, 1.0):
-    b.box(sx * (HALF_W + 0.08), Y_TRANS / 2.0, 0.04, 0.16, Y_TRANS, 0.22)
-    b.box(sx * (HALF_W + 0.14), Y_TRANS / 2.0, 0.12, 0.07, Y_TRANS + 0.08, 0.08)
-    # Two intermediate vertical mullions separating sidelights from double doors (u = +/-0.84)
-    b.box(sx * 0.84, Y_TRANS / 2.0, 0.04, 0.11, Y_TRANS, 0.16)
+    b.box(sx * (HALF_W + 0.055), Y_TRANS / 2.0, 0.03, 0.11, Y_TRANS, 0.16)
+    b.box(sx * (HALF_W + 0.095), Y_TRANS / 2.0, 0.09, 0.045, Y_TRANS + 0.04, 0.055)
+    b.box(sx * 0.82, Y_TRANS / 2.0, 0.035, 0.085, Y_TRANS, 0.14)
 
-# 2. Stepped classical horizontal transom entablature (y = 2.98..3.22)
-b.box(0.0, 3.03, 0.05, HALF_W * 2.0 + 0.34, 0.10, 0.24)
-b.box(0.0, 3.11, 0.10, HALF_W * 2.0 + 0.42, 0.07, 0.30)
-b.box(0.0, 3.18, 0.14, HALF_W * 2.0 + 0.48, 0.07, 0.36)
+# 2. Refined multi-stepped moulded horizontal transom cornice (04.jpg, 07.jpg — sleek, z <= 0.15)
+b.box(0.0, 3.00, 0.045, HALF_W * 2.0 + 0.22, 0.065, 0.16)
+b.box(0.0, 3.06, 0.075, HALF_W * 2.0 + 0.26, 0.055, 0.19)
+b.box(0.0, 3.115, 0.095, HALF_W * 2.0 + 0.30, 0.055, 0.21)
+b.box(0.0, 3.165, 0.11, HALF_W * 2.0 + 0.34, 0.045, 0.23)
 
-# 3. Sculpted semicircular archivolt moulding (swept 3-step profile along 180 deg arch)
-arch_segs = 26
+# 3. Recessed slender semicircular fanlight frame tucked flush inside the smooth white wall arch (04.jpg!)
+arch_segs = 22
 arch_path = [
-    (ARCH_R * cos(pi * i / arch_segs), 3.16 + ARCH_R * sin(pi * i / arch_segs))
+    ((ARCH_R - 0.02) * cos(pi * i / arch_segs), 3.17 + (ARCH_R - 0.02) * sin(pi * i / arch_segs))
     for i in range(arch_segs + 1)
 ]
 arch_sec = [
-    (-0.04, -0.06),
-    (0.18, -0.06),
-    (0.18, 0.10),
-    (0.12, 0.14),
-    (0.12, 0.20),
-    (0.04, 0.22),
-    (-0.04, 0.16),
+    (-0.04, -0.025),
+    (0.055, -0.025),
+    (0.055, 0.030),
+    (-0.04, 0.030),
 ]
 b.sweep_uy(arch_path, arch_sec, closed=False)
 
-# 4. Inner concentric fanlight semicircular glazing ring (r = 0.52 m) + 9 radial spokes
-inner_r = 0.52
-inner_path = [
-    (inner_r * cos(pi * i / 18), 3.18 + inner_r * sin(pi * i / 18))
-    for i in range(19)
-]
-spoke_sec = [(-0.022, -0.02), (0.022, -0.02), (0.022, 0.045), (-0.022, 0.045)]
+# 4. Delicate slender concentric fanlight glazing rings + 7 radial spokes (04.jpg, 40.jpg)
+spoke_sec = [(-0.014, -0.015), (0.014, -0.015), (0.014, 0.030), (-0.014, 0.030)]
+inner_path = [(0.56 * cos(pi * i / 16), 3.18 + 0.56 * sin(pi * i / 16)) for i in range(17)]
 b.sweep_uy(inner_path, spoke_sec, closed=False)
 
-# Outer inner-rim ring of fanlight frame (r = 1.24 m)
-outer_path = [
-    (1.24 * cos(pi * i / 22), 3.18 + 1.24 * sin(pi * i / 22))
-    for i in range(23)
-]
-b.sweep_uy(outer_path, spoke_sec, closed=False)
-
-# Radial fanlight spokes (7 interior spokes across 180 deg)
 for k in range(1, 8):
     ang = pi * k / 8.0
     ca, sa = cos(ang), sin(ang)
     p0 = (0.14 * ca, 3.18 + 0.14 * sa)
-    p1 = (1.26 * ca, 3.18 + 1.26 * sa)
-    b.sweep_uy([p0, p1], [(-0.018, -0.015), (0.018, -0.015), (0.018, 0.040), (-0.018, 0.040)], closed=False)
-# Central semicircular hub rosette at base of fanlight
-hub_path = [(0.14 * cos(pi * i / 10), 3.18 + 0.14 * sin(pi * i / 10)) for i in range(11)]
-b.sweep_uy(hub_path, [(-0.03, -0.02), (0.03, -0.02), (0.03, 0.06), (-0.03, 0.06)], closed=False)
+    p1 = ((ARCH_R - 0.03) * ca, 3.18 + (ARCH_R - 0.03) * sa)
+    b.sweep_uy([p0, p1], [(-0.012, -0.012), (0.012, -0.012), (0.012, 0.028), (-0.012, 0.028)], closed=False)
 
-# 5. FOUR carved S-scroll fluted acanthus-leaf wooden corbel brackets (at u = -1.26, -0.84, +0.84, +1.26)
-# Matching exact 2022 close-up photo Px3_04: top volute curl under transom, S-curve fluted shaft,
-# lower outward scroll curl, and layered carved acanthus leaf drop below!
-for u_corbel in (-1.25, -0.84, 0.84, 1.25):
-    # S-scroll main bracket spine profile in (y, d) extruded across width 0.135 m
-    # Build as a lofted ribbon from top (y=3.02) down to lower curl (y=2.32)
+hub_path = [(0.14 * cos(pi * i / 10), 3.18 + 0.14 * sin(pi * i / 10)) for i in range(11)]
+b.sweep_uy(hub_path, [(-0.020, -0.015), (0.020, -0.015), (0.020, 0.038), (-0.020, 0.038)], closed=False)
+
+# 5. FOUR carved weathered-wood S-scroll fluted acanthus-leaf corbel brackets (u = -1.23, -0.82, +0.82, +1.23)
+#    Graceful sweeping S-scroll with 3 bold vertical flutes, rounded side spiral volute coils,
+#    and two-tier fanned pointed acanthus-leaf pendant matching 07.jpg!
+def add_volute_coil(u_side, y_c, z_c, r_coil, thick):
+    segs = 12
+    r_in = []
+    r_out = []
+    for i in range(segs):
+        a = 2.0 * pi * i / segs
+        dy = r_coil * sin(a)
+        dz = r_coil * cos(a)
+        r_in.append((u_side, y_c + dy, z_c + dz))
+        r_out.append((u_side + thick, y_c + dy, z_c + dz))
+    if thick < 0:
+        b.loft([b.row(r_out), b.row(r_in)], closed=True, cap_ends=True)
+    else:
+        b.loft([b.row(r_in), b.row(r_out)], closed=True, cap_ends=True)
+
+for u_corbel in (-1.23, -0.82, 0.82, 1.23):
+    # Graceful S-scroll fluted body (10 smooth stations, smoothly rounded 3-reed cross section!)
     s_curve = [
-        (3.04, 0.24, 0.145),  # top abutment under transom
-        (2.96, 0.28, 0.145),  # upper scroll outward swell
-        (2.88, 0.24, 0.140),
-        (2.76, 0.19, 0.132),  # graceful waist concave S-curve
-        (2.64, 0.17, 0.130),
-        (2.53, 0.22, 0.138),  # lower scroll outward belly
-        (2.44, 0.26, 0.148),  # lower scroll curl peak
-        (2.36, 0.21, 0.140),  # curl underside
-        (2.29, 0.15, 0.120),
+        (3.01, 0.25, 0.148),
+        (2.96, 0.295, 0.152),
+        (2.87, 0.275, 0.146),
+        (2.74, 0.215, 0.136),
+        (2.60, 0.185, 0.132),
+        (2.50, 0.235, 0.142),
+        (2.42, 0.295, 0.156),
+        (2.36, 0.275, 0.152),
+        (2.31, 0.220, 0.138),
+        (2.27, 0.165, 0.120),
     ]
     rows = []
     for y, d_front, w_c in s_curve:
         hw = w_c / 2.0
-        # 5-point fluted front face (twin flutes!) + flat back at d=0.06
+        # Smoothly rounded 3-reed front face (13 pts across front so reeds shade round & organic, 07.jpg!)
         rows.append(b.row([
-            (u_corbel - hw, y, 0.06),
-            (u_corbel + hw, y, 0.06),
+            (u_corbel - hw, y, 0.08),
+            (u_corbel + hw, y, 0.08),
             (u_corbel + hw, y, d_front - 0.012),
-            (u_corbel + hw * 0.45, y, d_front + 0.010),
-            (u_corbel, y, d_front - 0.012),
-            (u_corbel - hw * 0.45, y, d_front + 0.010),
+            (u_corbel + hw * 0.88, y, d_front + 0.004),
+            (u_corbel + hw * 0.68, y, d_front + 0.012),
+            (u_corbel + hw * 0.48, y, d_front + 0.003),
+            (u_corbel + hw * 0.34, y, d_front - 0.009),
+            (u_corbel + hw * 0.18, y, d_front + 0.005),
+            (u_corbel, y, d_front + 0.014),
+            (u_corbel - hw * 0.18, y, d_front + 0.005),
+            (u_corbel - hw * 0.34, y, d_front - 0.009),
+            (u_corbel - hw * 0.48, y, d_front + 0.003),
+            (u_corbel - hw * 0.68, y, d_front + 0.012),
+            (u_corbel - hw * 0.88, y, d_front + 0.004),
             (u_corbel - hw, y, d_front - 0.012),
         ]))
     b.loft(rows, closed=False, cap_ends=True)
 
-    # Upper & lower side volute spiral bosses on left/right cheeks of each corbel
+    # Rounded spiral volute ears on both flanks of upper & lower scrolls (07.jpg — NOT square boxes!)
     for sx in (-1.0, 1.0):
-        # Upper side scroll boss
-        b.box(u_corbel + sx * 0.072, 2.94, 0.20, 0.024, 0.11, 0.11)
-        # Lower side scroll boss
-        b.box(u_corbel + sx * 0.074, 2.45, 0.19, 0.028, 0.13, 0.13)
+        add_volute_coil(u_corbel + sx * 0.072, 2.93, 0.235, 0.058, sx * 0.022)
+        add_volute_coil(u_corbel + sx * 0.074, 2.41, 0.240, 0.068, sx * 0.026)
 
-    # Carved layered acanthus leaf cluster drop below lower curl (y = 2.04..2.36)
-    leaf_tiers = [
-        (2.33, 0.145, 0.235),  # upper acanthus crown
-        (2.27, 0.155, 0.245),  # flaring frond tips
-        (2.21, 0.130, 0.210),  # mid notch
-        (2.15, 0.138, 0.220),  # lower frond swell
-        (2.08, 0.095, 0.175),  # tapered leaf tip
-        (2.02, 0.040, 0.120),  # pointed pendant bud
-    ]
-    l_rows = []
-    for y, w_l, d_l in leaf_tiers:
-        hw = w_l / 2.0
-        l_rows.append(b.row([
-            (u_corbel - hw, y, 0.06),
-            (u_corbel + hw, y, 0.06),
-            (u_corbel + hw * 0.85, y, d_l - 0.03),
-            (u_corbel + hw * 0.35, y, d_l),
-            (u_corbel, y, d_l + 0.014),
-            (u_corbel - hw * 0.35, y, d_l),
-            (u_corbel - hw * 0.85, y, d_l - 0.03),
-        ]))
-    b.loft(l_rows, closed=False, cap_ends=True)
+    # Two-tier sculpted fanned acanthus-leaf pendant below lower scroll (rounded organic leaf lobes, 07.jpg!)
+    for tier_y0, tier_y1, max_w, max_d in (
+        (2.31, 2.13, 0.178, 0.268),
+        (2.19, 1.94, 0.162, 0.242),
+    ):
+        leaf_rows = []
+        for s_idx, (t, wf, df) in enumerate((
+            (0.00, 0.76, 0.82),
+            (0.26, 1.00, 1.00),
+            (0.58, 0.88, 0.92),
+            (0.84, 0.56, 0.74),
+            (1.00, 0.18, 0.52),
+        )):
+            y = tier_y0 + (tier_y1 - tier_y0) * t
+            hw = max_w * wf / 2.0
+            d = 0.08 + (max_d - 0.08) * df
+            lobe = 0.014 * (1.0 - 0.55 * t)
+            leaf_rows.append(b.row([
+                (u_corbel - hw, y, 0.08),
+                (u_corbel + hw, y, 0.08),
+                (u_corbel + hw * 0.96, y, d - 0.028),
+                (u_corbel + hw * 0.78, y, d - 0.006 + lobe * 0.7),
+                (u_corbel + hw * 0.54, y, d - 0.002 + lobe),
+                (u_corbel + hw * 0.30, y, d - 0.010),
+                (u_corbel + hw * 0.14, y, d + lobe * 0.85),
+                (u_corbel, y, d + lobe * 1.15),
+                (u_corbel - hw * 0.14, y, d + lobe * 0.85),
+                (u_corbel - hw * 0.30, y, d - 0.010),
+                (u_corbel - hw * 0.54, y, d - 0.002 + lobe),
+                (u_corbel - hw * 0.78, y, d - 0.006 + lobe * 0.7),
+                (u_corbel - hw * 0.96, y, d - 0.028),
+            ]))
+        b.loft(leaf_rows, closed=False, cap_ends=True)
 
-b.export("FlagstaffEntranceArch", "fhEntranceArch", bevel=0.002, split_angle=0.60)
+b.export("FlagstaffEntranceArch", "fhEntranceArch", bevel=0.0, split_angle=1.22)

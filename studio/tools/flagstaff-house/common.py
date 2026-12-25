@@ -77,7 +77,7 @@ class MeshBuilder:
         r1 = self.row([(u, y, d1) for u, y in poly_uy])
         self.loft([r0, r1], closed=False, cap_ends=True)
 
-    def lathe_y(self, profile_yr, u0=0.0, d0=0.0, segs=24, phase=0.0):
+    def lathe_y(self, profile_yr, u0=0.0, d0=0.0, segs=16, phase=0.0):
         rows = []
         for y, r in profile_yr:
             rows.append(self.row([
@@ -86,7 +86,7 @@ class MeshBuilder:
             ]))
         self.loft(rows, closed=False, cap_ends=True)
 
-    def lathe_d(self, profile_dr, u0=0.0, y0=0.0, segs=18):
+    def lathe_d(self, profile_dr, u0=0.0, y0=0.0, segs=12):
         """Revolve [(d, radius), ...] around the outward +d axis at (u0, y0)."""
         rows = []
         for d, r in profile_dr:
@@ -109,7 +109,7 @@ class MeshBuilder:
             rows.append(self.row([(u + nu * t, y + ny * t, d) for t, d in section_td]))
         self.loft(rows, closed=closed, cap_ends=not closed)
 
-    def export(self, name, factory, bevel=0.0, split_angle=0.58):
+    def export(self, name, factory, bevel=0.0, split_angle=0.62):
         bpy.ops.wm.read_factory_settings(use_empty=True)
         mesh = bpy.data.meshes.new(name)
         mesh.from_pydata(self.verts, [], self.faces)
@@ -125,7 +125,7 @@ class MeshBuilder:
         if bevel > 0.0:
             mod = obj.modifiers.new("Bevel", "BEVEL")
             mod.width = bevel
-            mod.segments = 2
+            mod.segments = 1
             mod.angle_limit = 0.55
             mod.limit_method = "ANGLE"
         if split_angle is not None:
@@ -141,4 +141,5 @@ class MeshBuilder:
             factory,
             out_path,
             f"Flagstaff House Museum of Tea Ware. Generated from studio/tools/flagstaff-house/{script_name}",
+            stable=True,
         )

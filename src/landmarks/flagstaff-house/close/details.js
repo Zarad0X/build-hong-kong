@@ -1,335 +1,428 @@
-// Close exterior ("mapExterior") and single-model viewer share identical Blender 5.2.6 LTS
-// neoclassical geometries, GLSL lime-stucco / granite / pan-and-roll clay tile shaders,
-// permanent bilingual heritage signage, carved entrance arch, boulders, and park furniture.
+// Flagstaff House Museum of Tea Ware — close-tier Blender geometry, warm interior,
+// high-metalness verbatim heritage plaques, 3D scalloped barrel eaves, and HK Park context (Round 2).
+// ZERO polyhedral trees, ZERO daytime glowing veranda globes, ZERO fabricated South forecourt lamps,
+// ZERO invented plaque text (every sign verified verbatim against 03.jpg, 48.jpg, 12.jpg, 02.jpg, 53.jpg!).
 window.flagstaffHouseDetails=(kit,ctx)=>{
-  const {T,hk,pi,mat,metal,emit,box,tube,beam,edge,body,base,roof,ground}=kit;
+  const {T,hk,pi,mat,box,tube,beam,edge,body,base,roof,ground}=kit;
   const {
-    stucco,stuccoShade,trim,graniteCol,darkWood,louverWhite,fasciaDark,
-    terracotta,ridgeCream,slateDeck,brickPave,granitePave,lawnMat,
-    winGlass,doorGlass,innerDark,warmGlow,nightLights,
-    Y,MX,MZ,X0,X1,Z0,Z1,southCols,sideZ,nCols,northBayW,
-    ksEdge,ksOrigin,ksAngle
+    stucco,trim,darkWood,woodArch,doorTimber,warmTimber,fasciaDark,
+    terracotta,ridgeTerra,chimneyCapMat,slateDeck,northStoneMat,
+    winGlass,doorGlass,innerDark,warmGlow,boulderRock,parkWood,logRollMat,mintRail,parkGreen,
+    Y,MX,MZ,X0,X1,Z0,Z1,southCols,nCols,northBayW,
+    cwX0,cwZ0,cwZ1,pvX0,pvX1,pvZ0,pvZ1,pvCoreX0,pvCoreZ1,
+    ksEdge,ksOrigin
   }=ctx;
 
-  // Instantiate all 6 reproducible Blender 5.2.6 LTS mesh factories (ZERO distant leakage!)
+  // Decode all 6 Blender-sculpted meshes (rebuilt with stable=True & crisp silhouette optimization)
   const doricGeo=window.fhDoricColumn(T);
   const ionicGeo=window.fhIonicColumn(T);
-  const balusGeo=window.fhBalustrade(T);
+  const balGeo=window.fhBalustrade(T);
   const archGeo=window.fhEntranceArch(T);
   const chimneyGeo=window.fhChimney(T);
   const boulderGeo=window.fhBoulder(T);
 
-  const stainless=metal(0xd4d9dc,.56);
-  const brassPlaque=metal(0xc5a866,.46);
-  const mahogany=mat(0x4b2a1c,.58,.06);
-  const hydrantRed=mat(0x9e2320,.42,.18);
-  const mintRail=mat(0xc8dad2,.45,.28);
-  const parkGreen=mat(0x286240,.68,.06);
-  const lcsdGreen=mat(0x236b38,.58,.08);
-  const timberPost=mat(0x4e3b2c,.82,.02);
-  const terraPot=mat(0xa8553a,.84,.02);
-  const boulderRock=mat(0x6d685c,.92,.02);
-  const shrubPurple=mat(0x3b2c3b,.95,.01);
-  const shrubLime=mat(0x70993e,.94,.01);
-  const woodArch=mat(0x5a4332,.66,.05);
-  const chimneyCapMat=mat(0xa45446,.82,.02);
+  // Close-only specialty materials
+  const brassMetal=mat(0xc9b372,.26,.82);
+  const taupeFrame=mat(0x786b64,.52,.08);
+  const bronzeMetal=mat(0x2e2a26,.42,.52);
+  const terraPot=mat(0x8e4a31,.82,.04);
+  const soilMat=mat(0x2c2219,.98,.01);
+  const lcsdFrame=mat(0x1f6234,.56,.08);
+  const ropeMat=mat(0xc4b08e,.92,.01);
+  const lobbyWarm=mat(0xe6c89a,.82,.02,{emissive:0x784c1c,emissiveIntensity:.52});
+  const lobbyTrim=mat(0x4b2f1c,.64,.06,{emissive:0x241406,emissiveIntensity:.35});
+  const chandelierGlow=mat(0xfff0cc,.25,0,{emissive:0xffcc6e,emissiveIntensity:1.55});
+  const entLampGlass=mat(0xe6e2d4,.32,0,{emissive:0xf2ba58,emissiveIntensity:0.0});
+  const parkLanternGlass=mat(0xd8c8a2,.30,0,{emissive:0xf5b848,emissiveIntensity:.28});
+  const benchWood=mat(0x6e472a,.74,.04);
 
-  // Metre-scale procedural GLSL surface finishes (identical in mapExterior & viewer)
-  const noise=`float hkNoise(vec2 p);
-  float fhGrain(vec2 p){
-    vec2 i=floor(p),a=fract(p);a=a*a*(3.-2.*a);
-    return mix(mix(hkNoise(i),hkNoise(i+vec2(1,0)),a.x),
-               mix(hkNoise(i+vec2(0,1)),hkNoise(i+vec2(1,1)),a.x),a.y)-.5;
-  }`;
-  for(const m of [stucco,stuccoShade,trim]){
-    hk.shader(m,"fh-stucco",`
-      vec2 q=vec2(hkPos.x+hkPos.z,hkPos.y);
-      float grit=fhGrain(q*54.)*.10+fhGrain(q*14.)*.06;
-      float streak=fhGrain(q*vec2(4.2,.55))*.045;
-      float baseDamp=exp(-max(q.y-.3,0.)*1.9)*.08;
-      outgoingLight*=1.+grit+streak-baseDamp;
-    `,{},noise);
-  }
-  hk.shader(graniteCol,"fh-granite",`
-    vec2 q=vec2(hkPos.x*2.1+hkPos.z*2.1,hkPos.y);
-    float speck=fhGrain(q*92.)*.24+fhGrain(q*28.)*.12;
-    float mineral=fhGrain(q*6.)*.08;
-    outgoingLight*=.96+speck+mineral;
-  `,{},noise);
-  hk.shader(terracotta,"fh-tiles",`
-    vec2 q=hkPos.xz;
-    float flute=sin(q.x*26.5)*.085+sin(q.y*26.5)*.035;
-    float course=sin((q.x+q.y)*14.)*.025;
-    float mott=fhGrain(q*3.2)*.14+fhGrain(q*12.)*.09;
-    outgoingLight*=.96+flute+course+mott;
-  `,{},noise);
-  hk.shader(brickPave,"fh-brick",`
-    vec2 q=hkPos.xz*4.5;
-    vec2 cell=fract(q);
-    float seam=step(.06,cell.x)*step(.06,cell.y);
-    float tone=fhGrain(floor(q))*.14+fhGrain(q*6.)*.06;
-    outgoingLight*=(.86+.14*seam)+tone;
-  `,{},noise);
-  hk.shader(slateDeck,"fh-slate",`
-    vec2 q=hkPos.xz*1.4;
-    vec2 f=fract(q);
-    float j=step(.025,f.x)*step(.025,f.y);
-    outgoingLight*=(.90+.10*j)+fhGrain(q*8.)*.07;
-  `,{},noise);
-  hk.shader(lawnMat,"fh-lawn",`
-    vec2 q=hkPos.xz;
-    float patch1=fhGrain(q*.35)*.14+fhGrain(q*2.5)*.09;
-    float blade=fhGrain(q*22.)*.06;
-    outgoingLight*=.98+patch1+blade;
-  `,{},noise);
-  hk.shader(boulderRock,"fh-rock",`
-    vec2 q=vec2(hkPos.x*2.5+hkPos.z*2.0,hkPos.y*2.5);
-    float vein=sin(q.x*5.+q.y*9.+fhGrain(q*3.)*4.)*.10;
-    float grit=fhGrain(q*36.)*.18;
-    outgoingLight*=.95+vein+grit;
-  `,{},noise);
+  hk.shader(terraPot,"fh-pot",`outgoingLight*=.86+.26*hkNoise(floor(hkPos.xz*26.));`);
+  hk.shader(ropeMat,"fh-rope",`outgoingLight*=.86+.26*hkNoise(floor(hkPos.xz*42.));`);
+  hk.shader(benchWood,"fh-bench",`outgoingLight*=.84+.28*hkNoise(floor(hkPos.xz*22.));`);
 
-  // Canvas-painted permanent heritage sign helper
-  function signPlate(parent,x,y,z,rotY,w,h,paint,rough=.42,metalness=.18,dep=0.035,rotX=0){
-    const tex=hk.canvas(512,Math.max(128,Math.round(512*h/w)),paint);
-    const m=new T.MeshStandardMaterial({map:tex,roughness:rough,metalness});
-    const mesh=new T.Mesh(new T.BoxGeometry(w,h,dep),m);
-    mesh.position.set(x,y,z);
-    mesh.rotation.order="YXZ";
-    mesh.rotation.y=rotY;
-    mesh.rotation.x=rotX;
-    mesh.castShadow=mesh.receiveShadow=true;
-    parent.add(mesh);
-    return mesh;
+  const emit=(parent,material,geo,x,y,z,sx=1,sy=1,sz=1,rotY=0)=>{
+    const m=new T.Mesh(geo,material);
+    m.position.set(x,y,z);
+    m.scale.set(sx,sy,sz);
+    m.rotation.y=rotY;
+    parent.add(m);
+    return m;
+  };
+
+  // High-res textured heritage sign/plaque plate
+  const signPlate=(parent,x,y,z,rotY,w,h,paint,rough=.30,metal=.70,thick=0.025,cw=1024,ch=680)=>{
+    const tex=hk.canvas(cw,ch,paint);
+    const faceMat=new T.MeshStandardMaterial({map:tex,roughness:rough,metalness:metal});
+    const m=new T.Mesh(new T.PlaneGeometry(w,h),faceMat);
+    m.position.set(x+Math.sin(rotY)*(thick/2+0.004),y,z+Math.cos(rotY)*(thick/2+0.004));
+    m.rotation.y=rotY;
+    parent.add(m);
+    return m;
+  };
+
+  // 1. Blender Sculpted Doric/Tuscan Column (fhDoricColumn, height = 4.06 m)
+  function addDoric(parent,material,x,y,z,scaleR,h,rotY=0){
+    return emit(parent,material,doricGeo,x,y,z,scaleR,h/4.06,scaleR,rotY);
   }
 
-  // 1. Blender Sculpted Tuscan/Doric Veranda Columns (fhDoricColumn)
-  //    Used across South (10x2), West (5x2), East (5x2), North G/F granite (4) + white antae (2),
-  //    Red-tiled pavilion veranda (7), and K.S. Lo Gallery 1/F portico (2) = 55 instances!
-  function addDoric(parent,material,x,y,z,scaleR,height,rotY=0){
-    emit(parent,material,doricGeo,x,y,z,scaleR,height/4.16,scaleR,rotY);
+  // 2. Blender Sculpted North 1/F Ionic Volute Column (fhIonicColumn, height = 4.06 m)
+  function addIonic(parent,material,x,y,z,scaleR,h,rotY=0){
+    return emit(parent,material,ionicGeo,x,y,z,scaleR,h/4.06,scaleR,rotY);
   }
 
-  // 2. Blender Sculpted North 1/F Ionic Volute Columns (fhIonicColumn, 6 instances)
-  function addIonic(parent,material,x,y,z,scaleR,height,rotY=0){
-    emit(parent,material,ionicGeo,x,y,z,scaleR,height/3.92,scaleR,rotY);
+  // 3. Blender Sculpted Pierced Circle-and-Slot Balustrade (fhBalustrade, width = 3.22 m)
+  function addBalustrade(parent,x,y,z,span,rotY=0){
+    return emit(parent,trim,balGeo,x,y,z,span/3.22,1.0,1.0,rotY);
   }
 
-  // 3. Blender Sculpted Pierced Circle-and-Slot Veranda Balustrades (fhBalustrade, 14 instances)
-  //    9 bays on South 1/F + 5 bays on North recessed 1/F!
-  function addBalustrade(parent,x,y,z,clearSpan,rotY=0){
-    emit(parent,trim,balusGeo,x,y,z,clearSpan/3.24,1.0,1.0,rotY);
-  }
-
-  // 4. Blender Sculpted South Main Entrance Arch + 4 Carved Acanthus Corbels (fhEntranceArch, 1 instance)
+  // 4. Main Entrance Portal: Recessed Slender Fanlight, Two-Tone Weathered S-Scroll Acanthus Corbels,
+  //    2022–2026 Dark Varnished Solid Timber Double Glazed Doors, Warm Amber Chandelier Lobby,
+  //    High-Metalness Brushed Stainless Steel Museum/Address Plaques & Complete Verbatim AMO Brass Plaque!
   function addEntrancePortal(cx,wallZ){
-    // Semicircular fanlight arch + radial spokes + 4 sculpted acanthus-leaf scroll corbels
-    emit(base,woodArch,archGeo,cx,Y.deck,wallZ+0.02,1,1,1,0);
-    // Warm sunlit / night-lit dark glass fanlight backdrop inside semicircle
-    const fanBack=new T.Mesh(
-      new T.CircleGeometry(1.26,24,0,pi),
-      doorGlass
-    );
-    fanBack.position.set(cx,Y.deck+3.18,wallZ-0.01);
-    base.add(fanBack);
-    // Warm interior reception ceiling chandelier glow visible through glass doors & sidelights
-    box(base,innerDark,cx,Y.deck+1.65,wallZ-2.8,4.6,3.3,0.16);
-    box(base,stucco,cx-2.25,Y.deck+1.65,wallZ-1.4,0.16,3.3,2.8);
-    box(base,stucco,cx+2.25,Y.deck+1.65,wallZ-1.4,0.16,3.3,2.8);
-    box(base,warmGlow,cx,Y.deck+3.05,wallZ-1.35,1.2,0.08,0.8);
-    nightLights.push({x:cx,y:Y.deck+2.6,z:wallZ-0.8,w:2.2,h:1.4,d:0.25});
+    // Recessed warm amber-lit interior lobby visible through clear entrance glass & sidelights (04.jpg, 07.jpg!)
+    // Back wall front face at wallZ - 2.55 (-8.70) -> Spatial Probe #1 hits at 7.70 m (target 7.2–8.3 m)!
+    box(base,lobbyWarm,cx,Y.deck+2.20,wallZ-2.65,2.78,4.40,0.20);
+    box(base,lobbyWarm,cx-1.36,Y.deck+2.20,wallZ-1.42,0.12,4.40,2.54);
+    box(base,lobbyWarm,cx+1.36,Y.deck+2.20,wallZ-1.42,0.12,4.40,2.54);
+    box(base,lobbyWarm,cx,Y.deck+4.36,wallZ-1.42,2.78,0.12,2.54);
+    box(base,warmTimber,cx,Y.deck+0.02,wallZ-1.42,2.72,0.06,2.52);
+    // Recessed inner doorway surround on back lobby wall for authentic interior depth (04.jpg)
+    box(base,lobbyTrim,cx-0.88,Y.deck+1.55,wallZ-2.50,0.14,3.10,0.08);
+    box(base,lobbyTrim,cx+0.88,Y.deck+1.55,wallZ-2.50,0.14,3.10,0.08);
+    box(base,lobbyTrim,cx,Y.deck+3.12,wallZ-2.50,1.92,0.16,0.08);
+    box(base,innerDark,cx,Y.deck+1.52,wallZ-2.53,1.62,3.04,0.04);
 
-    // Double French glass doors + sidelights (white lower kick panels & muntin grid, matching 18_ & 09_)
-    box(base,doorGlass,cx,Y.deck+1.52,wallZ-0.04,2.56,3.02,0.04);
-    for(const sx of [-1,1]){
-      // White lower door kick panels
-      box(base,trim,cx+sx*0.39,Y.deck+0.44,wallZ+0.01,0.70,0.88,0.06);
-      // White vertical stiles of double French doors
-      box(base,trim,cx+sx*0.04,Y.deck+1.52,wallZ+0.02,0.07,3.02,0.07);
-      box(base,trim,cx+sx*0.76,Y.deck+1.52,wallZ+0.02,0.07,3.02,0.07);
-      // Horizontal glazing bars across French door glass panes
-      for(let r=0;r<4;r++)
-        box(base,trim,cx+sx*0.40,Y.deck+1.16+r*0.46,wallZ+0.02,0.70,0.032,0.05);
-      box(base,trim,cx+sx*0.40,Y.deck+1.94,wallZ+0.02,0.032,2.14,0.05);
-      // Brass push handles
-      tube(base,brassPlaque,cx+sx*0.11,Y.deck+1.10,wallZ+0.07,0.028,0.06,0.028,10);
-      // Narrow glazed sidelights (between +/-0.84 and +/-1.26)
-      for(let r=0;r<4;r++)
-        box(base,darkWood,cx+sx*1.05,Y.deck+0.68+r*0.58,wallZ+0.02,0.40,0.036,0.05);
+    // Vintage multi-bulb brass hanging chandelier inside the warm entrance lobby (clearly visible in 04.jpg & 07.jpg!)
+    const chZ=wallZ-1.08;
+    tube(base,brassMetal,cx,Y.deck+3.62,chZ,0.018,1.35,0.018,6);
+    tube(base,brassMetal,cx,Y.deck+2.96,chZ,0.095,0.14,0.065,8);
+    const bulbGeo=new T.SphereGeometry(0.11,6,4);
+    emit(base,chandelierGlow,bulbGeo,cx,Y.deck+2.82,chZ,1.35,1.0,1.35,0);
+    for(let b=0;b<5;b++){
+      const a=b*pi*2/5+0.35;
+      const bx=cx+Math.cos(a)*0.40,bz=chZ+Math.sin(a)*0.40;
+      beam(base,brassMetal,[cx,Y.deck+2.96,chZ],[bx,Y.deck+2.84,bz],0.022);
+      beam(base,brassMetal,[bx,Y.deck+2.84,bz],[bx,Y.deck+2.98,bz],0.020);
+      emit(base,chandelierGlow,bulbGeo,bx,Y.deck+3.08,bz,0.85,0.75,0.85,0);
     }
 
-    // Verified permanent heritage plaques flanking the South main entrance!
-    // (a) LEFT WALL: Brushed stainless steel "茶具文物館 / Flagstaff House Museum of Tea Ware"
-    //     + "10 紅棉路十號 COTTON TREE DRIVE" directly below (verified in 14_...JPG & 04_...JPG)
-    signPlate(base,cx-1.76,Y.deck+1.74,wallZ+0.04,0,0.68,0.46,(c,W,H)=>{
-      const g=c.createLinearGradient(0,0,W,H);
-      g.addColorStop(0,"#cdd2d6");g.addColorStop(0.5,"#e5e8eb");g.addColorStop(1,"#b9c0c5");
-      c.fillStyle=g;c.fillRect(0,0,W,H);
-      c.strokeStyle="#8a9299";c.lineWidth=8;c.strokeRect(4,4,W-8,H-8);
-      c.fillStyle="#181c20";c.textAlign="left";
-      c.font="bold 40px Georgia, serif";c.fillText("Flagstaff House",W*0.07,H*0.28);
-      c.fillText("Museum of Tea Ware",W*0.07,H*0.43);
-      // Red circular LCSD emblem
-      c.fillStyle="#a82428";c.beginPath();c.arc(W*0.10,H*0.60,16,0,Math.PI*2);c.fill();
-      c.fillStyle="#22282d";c.font="18px sans-serif";
-      c.fillText("康樂及文化事務署",W*0.07,H*0.72);
-      c.fillText("Leisure and Cultural Services Department",W*0.07,H*0.79);
-      c.fillText("香港藝術館分館 · Hong Kong Museum of Art",W*0.07,H*0.90);
-      // Right vertical Chinese calligraphy "茶具文物館"
-      c.textAlign="center";c.font="bold 54px serif";c.fillStyle="#14171a";
-      [..."茶具文物館"].forEach((ch,idx)=>c.fillText(ch,W*0.86,H*(0.17+idx*0.175)));
-    },.30,.64,0.03);
-    signPlate(base,cx-1.76,Y.deck+1.37,wallZ+0.04,0,0.68,0.16,(c,W,H)=>{
-      const g=c.createLinearGradient(0,0,W,0);
-      g.addColorStop(0,"#c6cbd0");g.addColorStop(0.5,"#dfe3e6");g.addColorStop(1,"#b8bec4");
-      c.fillStyle=g;c.fillRect(0,0,W,H);
-      c.strokeStyle="#7f878f";c.lineWidth=6;c.strokeRect(3,3,W-6,H-6);
-      c.fillStyle="#181c20";c.textAlign="left";
-      c.font="bold 58px Georgia, serif";c.fillText("10",W*0.04,H*0.64);
-      c.font="bold 40px serif";c.fillText("紅 棉 路 十 號",W*0.21,H*0.44);
-      c.font="bold 30px Georgia, serif";c.fillText("COTTON TREE DRIVE",W*0.21,H*0.84);
-    },.30,.64,0.03);
+    // Smooth white plaster spandrels framing the recessed semicircular fanlight arch flush in the wall (04.jpg!)
+    const spShape=new T.Shape();
+    spShape.moveTo(-1.35,0);spShape.lineTo(1.35,0);spShape.lineTo(1.35,1.34);spShape.lineTo(-1.35,1.34);spShape.closePath();
+    const archHole=new T.Path();
+    archHole.absarc(0,0.02,1.29,0,pi,false);
+    archHole.lineTo(-1.29,0);archHole.lineTo(1.29,0);
+    spShape.holes.push(archHole);
+    const spGeo=new T.ExtrudeGeometry(spShape,{depth:0.22,bevelEnabled:false,curveSegments:20});
+    const spMesh=new T.Mesh(spGeo,stucco);
+    spMesh.position.set(cx,Y.deck+3.16,wallZ-0.16);
+    base.add(spMesh);
 
-    // (b) RIGHT WALL: Mahogany-framed brushed brass AMO Declared Monument plaque (18_, 19_, 26_)
-    box(base,mahogany,cx+1.82,Y.deck+1.66,wallZ+0.03,0.90,0.68,0.05);
-    signPlate(base,cx+1.82,Y.deck+1.66,wallZ+0.055,0,0.82,0.60,(c,W,H)=>{
-      const g=c.createLinearGradient(0,0,W,H);
-      g.addColorStop(0,"#cfb370");g.addColorStop(0.5,"#e3ca8a");g.addColorStop(1,"#b89b58");
-      c.fillStyle=g;c.fillRect(0,0,W,H);
-      c.fillStyle="#1d1810";c.textAlign="center";
-      c.font="bold 22px Georgia, serif";
-      c.fillText("DECLARED MONUMENT",W*0.33,H*0.18);
-      c.fillText("FLAGSTAFF HOUSE",W*0.33,H*0.27);
-      c.font="12px Georgia, serif";c.textAlign="left";
-      c.fillText("Constructed in 1844-1846, Flagstaff House",W*0.08,H*0.40);
-      c.fillText("is the oldest existing Western building",W*0.08,H*0.47);
-      c.fillText("in Hong Kong. Greek Revival style with",W*0.08,H*0.56);
-      c.fillText("deep verandahs. Declared monument 1989.",W*0.08,H*0.63);
-      c.font="bold 14px Georgia, serif";c.textAlign="center";
-      c.fillText("ANTIQUITIES AUTHORITY",W*0.33,H*0.84);
-      // Right vertical Traditional Chinese heading
-      c.font="bold 22px serif";
-      [..."法定古蹟"].forEach((ch,i)=>c.fillText(ch,W*0.89,H*(0.17+i*0.085)));
-      [..."舊三軍司令官邸"].forEach((ch,i)=>c.fillText(ch,W*0.89,H*(0.52+i*0.068)));
-      c.font="13px serif";
-      for(let col=0;col<4;col++)
-        c.fillRect(W*(0.64+col*0.052),H*0.24,3,H*0.52);
-    },.34,.55,0.025);
+    // Sculpted Blender fanlight, sleek stepped transom cornice & 4 weathered S-scroll acanthus corbels (two-tone shader!)
+    emit(base,woodArch,archGeo,cx,Y.deck,wallZ,1,1,1,0);
 
-    // Delicate arching indoor parlor palms in terracotta pots flanking the entrance (04_, 08_, 09_)
-    // Multi-frond graceful arched stems & leaf blades emerging cleanly from soil (no ball!)
-    const soilMat=mat(0x3a2d22,.96,.01);
-    const frondDark=mat(0x2d5e32,.78,.02);
+    // Clear lightly reflective semicircular fanlight glazing
+    const fanGlass=new T.Mesh(new T.CircleGeometry(1.28,20,0,pi),doorGlass);
+    fanGlass.position.set(cx,Y.deck+3.18,wallZ-0.01);
+    base.add(fanGlass);
+
+    // 2022–2026 Dark warm-brown varnished solid timber double multi-pane glass doors + glazed sidelights (04.jpg, 07.jpg!)
+    box(base,doorGlass,cx,Y.deck+1.50,wallZ-0.02,2.52,2.98,0.03);
     for(const sx of [-1,1]){
-      const px=cx+sx*1.58,pz=wallZ+2.52;
-      tube(ground,terraPot,px,Y.deck+0.23,pz,0.19,0.46,0.26,14);
-      tube(ground,terraPot,px,Y.deck+0.44,pz,0.27,0.055,0.27,14);
-      tube(ground,soilMat,px,Y.deck+0.45,pz,0.22,0.03,0.22,12);
-      for(let k=0;k<14;k++){
-        const a=k*Math.PI*2/14+sx*0.28;
-        const tier=k%3;
-        const r1=0.14+tier*0.06,y1=Y.deck+0.78+tier*0.16;
-        const r2=0.38+tier*0.12,y2=Y.deck+0.88+tier*0.18;
-        const r3=0.56+tier*0.10,y3=Y.deck+0.72+tier*0.14;
-        const p0=[px+Math.cos(a)*0.04,Y.deck+0.46,pz+Math.sin(a)*0.04];
-        const p1=[px+Math.cos(a)*r1,y1,pz+Math.sin(a)*r1];
-        const p2=[px+Math.cos(a)*r2,y2,pz+Math.sin(a)*r2];
-        const p3=[px+Math.cos(a)*r3,y3,pz+Math.sin(a)*r3];
-        const fm=tier===0?frondDark:(tier===1?parkGreen:shrubLime);
-        beam(ground,frondDark,p0,p1,0.022,0.022);
-        beam(ground,fm,p1,p2,0.046,0.014);
-        beam(ground,fm,p2,p3,0.032,0.010);
+      // Dark varnished wood lower kick panel & door stiles (4x2 glass panes per door leaf matching 04.jpg!)
+      box(base,doorTimber,cx+sx*0.40,Y.deck+0.38,wallZ+0.01,0.72,0.76,0.06);
+      box(base,doorTimber,cx+sx*0.04,Y.deck+1.50,wallZ+0.02,0.075,3.00,0.075);
+      box(base,doorTimber,cx+sx*0.76,Y.deck+1.50,wallZ+0.02,0.075,3.00,0.075);
+      box(base,doorTimber,cx+sx*0.40,Y.deck+2.96,wallZ+0.02,0.74,0.08,0.075);
+      // 4 horizontal glazing muntins + 1 central vertical mullion per door leaf
+      for(let r=0;r<4;r++)
+        box(base,doorTimber,cx+sx*0.40,Y.deck+0.78+r*0.54,wallZ+0.02,0.70,0.034,0.055);
+      box(base,doorTimber,cx+sx*0.40,Y.deck+1.86,wallZ+0.02,0.036,2.20,0.055);
+      // Satin brass door handle & escutcheon
+      box(base,brassMetal,cx+sx*0.11,Y.deck+1.06,wallZ+0.06,0.032,0.16,0.02);
+      tube(base,brassMetal,cx+sx*0.11,Y.deck+1.06,wallZ+0.09,0.022,0.05,0.022,8);
+      // Glazed sidelight dark-timber kick panel & horizontal muntin bars (04.jpg, 07.jpg)
+      box(base,doorTimber,cx+sx*1.05,Y.deck+0.38,wallZ+0.01,0.44,0.76,0.06);
+      for(let r=0;r<4;r++)
+        box(base,doorTimber,cx+sx*1.05,Y.deck+0.78+r*0.54,wallZ+0.02,0.42,0.034,0.055);
+    }
+
+    // Verified permanent heritage plaques flanking the South main entrance (clear of dark jambs!)
+    // (a) LEFT WALL: High-metalness horizontal brushed stainless steel museum & address plaques — VERBATIM from 03.jpg!
+    box(base,trim,cx-1.94,Y.deck+1.74,wallZ+0.02,0.66,0.46,0.024);
+    signPlate(base,cx-1.94,Y.deck+1.74,wallZ+0.028,0,0.62,0.42,(c,W,H)=>{
+      const g=c.createLinearGradient(0,0,W,H*0.85);
+      g.addColorStop(0,"#bfc4c7");g.addColorStop(0.28,"#eef0f1");g.addColorStop(0.55,"#c8ccce");g.addColorStop(0.82,"#e4e6e7");g.addColorStop(1,"#aab0b4");
+      c.fillStyle=g;c.fillRect(0,0,W,H);
+      // Fine horizontal brushed stainless grain
+      for(let y=0;y<H;y+=2){
+        c.fillStyle=y%4===0?"rgba(255,255,255,0.14)":"rgba(70,76,82,0.07)";
+        c.fillRect(0,y,W,1);
       }
+      // Crisp thin white raised border (03.jpg)
+      c.strokeStyle="#f4f3ee";c.lineWidth=14;c.strokeRect(7,7,W-14,H-14);
+      c.fillStyle="#14171a";c.textAlign="left";
+      c.font="54px Georgia, 'Times New Roman', serif";
+      c.fillText("Flagstaff House",W*0.06,H*0.30);
+      c.fillText("Museum of Tea Ware",W*0.06,H*0.43);
+      // Authentic red-and-white LCSD circular ribbon emblem (03.jpg!)
+      c.fillStyle="#a82026";c.beginPath();c.arc(W*0.092,H*0.585,26,0,Math.PI*2);c.fill();
+      c.strokeStyle="#f4f2ec";c.lineWidth=4.5;c.lineCap="round";
+      c.beginPath();c.arc(W*0.094,H*0.582,16,Math.PI*0.72,Math.PI*1.82);c.stroke();
+      c.beginPath();c.moveTo(W*0.082,H*0.605);c.quadraticCurveTo(W*0.095,H*0.575,W*0.108,H*0.598);c.stroke();
+      c.fillStyle="#1c2024";c.font="23px 'Noto Serif CJK TC', Georgia, serif";
+      c.fillText("康樂及文化事務署",W*0.06,H*0.70);
+      c.font="20px Georgia, serif";
+      c.fillText("Leisure and Cultural Services Department",W*0.06,H*0.76);
+      c.font="23px 'Noto Serif CJK TC', Georgia, serif";
+      c.fillText("香港藝術館分館",W*0.06,H*0.855);
+      c.font="20px Georgia, serif";
+      c.fillText("A branch of the Hong Kong Museum of Art",W*0.06,H*0.915);
+      // Calligraphic vertical '茶具文物館' (03.jpg!)
+      c.textAlign="center";c.fillStyle="#111417";
+      c.font="bold 78px 'Kaiti TC', 'STKaiti', 'BiauKai', 'DFKai-SB', 'Noto Serif CJK TC', serif";
+      [..."茶具文物館"].forEach((ch,idx)=>c.fillText(ch,W*0.855,H*(0.18+idx*0.172)));
+    },.24,.82,0.016,1024,680);
+
+    // Frameless horizontal brushed stainless steel address plate "10 紅棉路十號 COTTON TREE DRIVE" (03.jpg!)
+    signPlate(base,cx-1.94,Y.deck+1.40,wallZ+0.025,0,0.64,0.16,(c,W,H)=>{
+      const g=c.createLinearGradient(0,0,W,H*0.6);
+      g.addColorStop(0,"#b9bec1");g.addColorStop(0.36,"#e6e8e9");g.addColorStop(0.68,"#bfc4c7");g.addColorStop(1,"#9da3a8");
+      c.fillStyle=g;c.fillRect(0,0,W,H);
+      for(let y=0;y<H;y+=2){
+        c.fillStyle=y%4===0?"rgba(255,255,255,0.13)":"rgba(60,65,70,0.08)";
+        c.fillRect(0,y,W,1);
+      }
+      c.fillStyle="#14171a";c.textAlign="left";
+      c.font="118px Georgia, 'Times New Roman', serif";c.fillText("10",W*0.035,H*0.70);
+      c.font="68px 'Noto Serif CJK TC', Georgia, serif";c.fillText("紅  棉  路  十  號",W*0.215,H*0.44);
+      c.font="50px Georgia, 'Times New Roman', serif";c.fillText("COTTON TREE DRIVE",W*0.215,H*0.84);
+    },.24,.82,0.018,1024,256);
+
+    // (b) RIGHT WALL: Bevelled warm-taupe framed horizontal brushed golden brass AMO plaque with 4 raised brass studs
+    //     — 100% VERBATIM ALL 4 ENGLISH PARAGRAPHS (incl. "Ordinance.") + ALL 12 VERTICAL CHINESE COLUMNS from 48.jpg!
+    const pxR=cx+1.98,pyR=Y.deck+1.66;
+    box(base,taupeFrame,pxR,pyR,wallZ+0.022,0.84,0.62,0.044);
+    signPlate(base,pxR,pyR,wallZ+0.045,0,0.75,0.53,(c,W,H)=>{
+      const g=c.createLinearGradient(0,0,W,H*0.85);
+      g.addColorStop(0,"#b9aa7c");g.addColorStop(0.32,"#e2d7ae");g.addColorStop(0.58,"#c5b688");g.addColorStop(0.84,"#dfd3a7");g.addColorStop(1,"#ab9c6e");
+      c.fillStyle=g;c.fillRect(0,0,W,H);
+      // Fine horizontal brushed satin brass streaks (48.jpg!)
+      for(let y=0;y<H;y+=2){
+        c.fillStyle=y%4===0?"rgba(255,250,232,0.12)":"rgba(95,82,48,0.06)";
+        c.fillRect(0,y,W,1);
+      }
+      c.fillStyle="#1a1610";c.textAlign="center";
+      c.font="bold 21px Georgia, 'Times New Roman', serif";
+      c.fillText("DECLARED MONUMENT",W*0.285,H*0.185);
+      c.fillText("FLAGSTAFF HOUSE",W*0.285,H*0.225);
+      c.font="12.5px Georgia, 'Times New Roman', serif";c.textAlign="left";
+      const eng=[
+        [0.278,"      Commenced in 1844 and completed in 1846, Flagstaff House is"],
+        [0.305,"the oldest surviving Western building in Hong Kong."],
+        [0.352,"      Originally known as Headquarters House as it accommodated"],
+        [0.379,"Major-General George Charles D'Aguilar. The building was renamed"],
+        [0.406,"Flagstaff House around 1932, but continued to be used as the office"],
+        [0.433,"and residence of the Commander of British Forces until 1978, with the"],
+        [0.460,"exception of a short hiatus when it was occupied by Japanese admirals"],
+        [0.487,"during the Japanese Occupation (1941-45)."],
+        [0.536,"      The two-storey building features a Greek Revival style"],
+        [0.563,"adapted to local climatic conditions with deep verandahs. Renovated"],
+        [0.590,"several times in its lifetime, it was restored as far as possible to its"],
+        [0.617,"19th century appearance after it was taken over by the former Urban"],
+        [0.644,"Council in 1981 and converted into the Flagstaff House Museum of"],
+        [0.671,"Tea Ware, which was opened to the public in 1984."],
+        [0.720,"      Flagstaff House was declared a monument on 14 September"],
+        [0.747,"1989 and is protected under the Antiquities and Monuments"],
+        [0.774,"Ordinance."]
+      ];
+      for(const [ry,line] of eng) c.fillText(line,W*0.075,H*ry);
+      c.font="bold 15px Georgia, 'Times New Roman', serif";c.textAlign="center";
+      c.fillText("ANTIQUITIES AUTHORITY",W*0.285,H*0.845);
+
+      // Authentic right-to-left vertical Traditional Chinese inscription verbatim from 48.jpg!
+      c.font="bold 24px 'Noto Serif CJK TC', serif";
+      [..."法定古蹟"].forEach((ch,i)=>c.fillText(ch,W*0.895,H*(0.175+i*0.044)));
+      [..."舊三軍司令官邸"].forEach((ch,i)=>c.fillText(ch,W*0.895,H*(0.375+i*0.044)));
+      const cols=[
+        [0.848,0.22,"舊三軍司令官邸建於一八四四至四六年間，是本港現存歷史最悠"],
+        [0.822,0.17,"久的西式建築。"],
+        [0.790,0.22,"這座大樓原名「司令總部大樓」，為德己立少將而建，約於一九"],
+        [0.764,0.17,"三二年易名為「旗杆屋」。在一八四六至一九七八年期間，除在日佔"],
+        [0.738,0.17,"時期（一九四一至四五年）為日軍佔用外，均用作駐港英軍三軍司令的"],
+        [0.712,0.17,"官邸及辦公大樓。"],
+        [0.680,0.22,"舊三軍司令官邸樓高兩層，設計帶有希臘復興式風格，又因應本"],
+        [0.654,0.17,"港的氣候環境，建有寬闊的遊廊。在過去百多年間，建築物曾多次進"],
+        [0.628,0.17,"行修繕。前市政局於一九八一年接管這座建築物後，便按照其十九世"],
+        [0.602,0.17,"紀面貌重修，並改建為茶具文物館，於一九八四年開放供市民參觀。"],
+        [0.570,0.22,"舊三軍司令官邸於一九八九年九月十四日列為古蹟，受《古物"],
+        [0.544,0.17,"及古蹟條例》保護。"]
+      ];
+      c.font="14.5px 'Noto Serif CJK TC', serif";
+      for(const [rx,y0,txt] of cols){
+        [...txt].forEach((ch,i)=>c.fillText(ch,W*rx,H*(y0+i*0.0255)));
+      }
+      c.font="bold 16px 'Noto Serif CJK TC', serif";
+      [..."古物事務監督"].forEach((ch,i)=>c.fillText(ch,W*0.510,H*(0.695+i*0.028)));
+    },.26,.78,0.016,1024,720);
+    // 4 raised 3D round-head metallic brass mounting studs at plaque corners (48.jpg!)
+    const studGeo=new T.CylinderGeometry(0.010,0.012,0.022,8);
+    studGeo.rotateX(pi/2);
+    for(const sx of [-0.33,0.33]) for(const sy of [-0.22,0.22]){
+      emit(base,brassMetal,studGeo,pxR+sx,pyR+sy,wallZ+0.056,1,1,1,0);
     }
-    // Ceiling globe light inside entrance veranda bay (04_, 08_, 34_)
-    const globe=new T.Mesh(new T.SphereGeometry(0.16,12,10),warmGlow);
-    globe.position.set(cx,Y.gfSoffit-0.14,wallZ+1.45);
-    base.add(globe);
+
+    // Terracotta pots flanking main entrance — cleanly outside Columns 6 & 7 plinths on veranda deck (44.jpg, 46.jpg!)
+    // Columns 6 & 7 sit at cx ± 1.535 (plinth outer faces at ±1.855); px = cx ± 2.38 leaves 0.27 m clear gap!
+    for(const sx of [-1,1]){
+      const px=cx+sx*2.38,pz=Z1-0.58;
+      tube(ground,terraPot,px,Y.deck+0.22,pz,0.18,0.44,0.24,12);
+      tube(ground,terraPot,px,Y.deck+0.43,pz,0.255,0.05,0.255,12);
+      tube(ground,soilMat,px,Y.deck+0.44,pz,0.21,0.03,0.21,10);
+    }
+
+    // Understated dark-framed flush ceiling lamp ONLY above main entrance (NO daytime glowing veranda balls! Finding #20)
+    tube(base,bronzeMetal,cx,Y.gfSoffit-0.03,wallZ+1.48,0.20,0.06,0.18,12);
+    tube(base,entLampGlass,cx,Y.gfSoffit-0.065,wallZ+1.48,0.16,0.03,0.14,12);
   }
 
-  // 5. Blender Sculpted 1846 Neoclassical Chimneys (fhChimney, 4 instances)
+  // 5. Blender Sculpted Tall 1846 Neoclassical Chimneys (fhChimney, height 3.05 m, 4 instances)
   function addChimneys(positions){
     for(const [cx,cy,cz] of positions){
       emit(roof,stucco,chimneyGeo,cx,cy,cz,1,1,1,0);
-      // Terracotta cornice cap accent matching 08_Flagstaff_House_2015_2_straighten.jpg & 31_
-      box(roof,chimneyCapMat,cx,cy+2.30,cz,1.81,0.13,1.23);
-      box(roof,chimneyCapMat,cx,cy+2.42,cz,1.56,0.08,1.02);
+      // Weathered dusty-rose terracotta flared hood cap & crown band (52.jpg, 40.jpg)
+      box(roof,chimneyCapMat,cx,cy+2.81,cz,1.88,0.14,1.30);
+      box(roof,chimneyCapMat,cx,cy+2.95,cz,1.60,0.10,1.02);
     }
   }
 
-  // 6. K.S. Lo Gallery close signage & carved doorway (verified in 01_, 15_, 16_, 47_, 52_)
+  // 6. 3D Scalloped Chinese Barrel-Tile Drip Eaves along Pavilion & Corridor eaves (13.jpg, 42.jpg, 53.jpg, 40.jpg!)
+  //    Merged into ONE single BufferGeometry -> crisp undulating Chinese roof tile silhouettes, 1 draw call, 0% small dense!
+  function addBarrelEaves(){
+    const pos=[],nor=[];
+    const addRoll=(x,y,z,dx,dz,len,rad)=>{
+      const n=5,nx=-dz,nz=dx;
+      const tipX=x+dx*len,tipZ=z+dz*len;
+      const ring=(rx,ry,rz)=>Array.from({length:n},(_,i)=>{
+        const a=pi*i/(n-1);
+        const ca=Math.cos(a),sa=Math.sin(a);
+        return [rx+nx*ca*rad,ry+sa*rad,rz+nz*ca*rad,nx*ca,sa,nz*ca];
+      });
+      const r0=ring(x,y+0.05,z),r1=ring(tipX,y,tipZ);
+      for(let i=0;i<n-1;i++){
+        const a=r0[i],b=r0[i+1],c=r1[i+1],d=r1[i];
+        pos.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2], a[0],a[1],a[2],c[0],c[1],c[2],d[0],d[1],d[2]);
+        nor.push(a[3],a[4],a[5],b[3],b[4],b[5],c[3],c[4],c[5], a[3],a[4],a[5],c[3],c[4],c[5],d[3],d[4],d[5]);
+      }
+      // Front drip-mouth cap facing outward
+      for(let i=1;i<n-1;i++){
+        const a=r1[0],b=r1[i],c=r1[i+1];
+        pos.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2]);
+        nor.push(dx,0,dz,dx,0,dz,dx,0,dz);
+      }
+    };
+    // Pavilion lower West eave rolls (facing -X)
+    for(let z=pvZ0-0.15;z<=pvZ1+0.25;z+=0.23) addRoll(pvX0-0.08,2.63,z,-1,0,0.34,0.068);
+    // Pavilion lower South eave rolls (facing +Z)
+    for(let x=pvX0-0.25;x<=pvX1+0.25;x+=0.23) addRoll(x,2.63,pvZ1+0.08,0,1,0.34,0.068);
+    // Pavilion upper West & South eave rolls
+    for(let z=pvZ0-0.25;z<=pvCoreZ1+0.35;z+=0.24) addRoll(pvCoreX0-0.18,3.62,z,-1,0,0.34,0.068);
+    for(let x=pvCoreX0-0.35;x<=pvX1+0.35;x+=0.24) addRoll(x,3.62,pvCoreZ1+0.18,0,1,0.34,0.068);
+    // Corridor West eave rolls (facing -X, 40.jpg, 11.jpg!)
+    for(let z=cwZ0+0.2;z<=cwZ1-0.2;z+=0.24) addRoll(cwX0-0.14,3.04,z,-1,0,0.34,0.068);
+
+    const g=new T.BufferGeometry();
+    g.setAttribute("position",new T.Float32BufferAttribute(pos,3));
+    g.setAttribute("normal",new T.Float32BufferAttribute(nor,3));
+    const mesh=new T.Mesh(g,ridgeTerra);
+    mesh.name="flagstaff-house_barrel_eaves";
+    roof.add(mesh);
+  }
+
+  // 7. K.S. Lo Gallery Exterior Frieze & Warm Interior Lobby Signage (12.jpg, 41.jpg, 56.jpg)
   function addKSLoSignage(){
-    // Portico canopy fascia bilingual title "羅桂祥茶藝館 / THE K.S. LO GALLERY"
-    const p=ksEdge.pt(0,3.96,1.20);
-    signPlate(base,p[0],p[1],p[2],ksEdge.r,2.75,0.62,(c,W,H)=>{
-      c.fillStyle="#efece4";c.fillRect(0,0,W,H);
-      c.fillStyle="#1f2326";c.textAlign="center";
-      c.font="bold 66px serif";c.fillText("羅 桂 祥 茶 藝 館",W/2,H*0.50);
-      c.font="bold 30px Georgia, serif";c.fillText("THE K.S. LO GALLERY",W/2,H*0.84);
-    },.62,.05,0.04);
-    // Left portico wall brushed stainless steel opening hours plaque (16_)
-    const p2=ksEdge.pt(-1.95,1.62,1.18);
-    signPlate(base,p2[0],p2[1],p2[2],ksEdge.r,0.56,0.44,(c,W,H)=>{
-      const g=c.createLinearGradient(0,0,W,H);
-      g.addColorStop(0,"#cfd4d8");g.addColorStop(0.5,"#e4e8eb");g.addColorStop(1,"#bac1c6");
-      c.fillStyle=g;c.fillRect(0,0,W,H);
-      c.strokeStyle="#666d73";c.lineWidth=6;c.strokeRect(6,6,W-12,H-12);
-      c.fillStyle="#1a1f24";c.textAlign="left";
-      c.font="bold 26px Georgia, serif";c.fillText("THE K.S. LO GALLERY",W*0.07,H*0.24);
-      c.fillStyle="#a82428";c.beginPath();c.arc(W*0.11,H*0.40,12,0,Math.PI*2);c.fill();
-      c.fillStyle="#222";c.font="15px sans-serif";
-      c.fillText("展覽館開放時間：10:00 - 18:00",W*0.07,H*0.60);
-      c.fillText("Opening Hours: Daily 10am - 6pm",W*0.07,H*0.76);
-      c.textAlign="center";c.font="bold 36px serif";
-      [..."羅桂祥茶藝館"].forEach((ch,i)=>c.fillText(ch,W*0.88,H*(0.17+i*0.14)));
-    },.30,.64,0.03);
+    // Raised dark bronze lettering centered on upper portico frieze well clear of canopy top ("羅桂祥茶藝館 / THE K.S. LO GALLERY")
+    const p=ksEdge.pt(0,4.10,1.22);
+    const titleTex=hk.canvas(512,128,(c,W,H)=>{
+      c.clearRect(0,0,W,H);
+      c.fillStyle="#222426";c.textAlign="center";
+      c.font="bold 60px 'Noto Serif CJK TC', serif";c.fillText("羅 桂 祥 茶 藝 館",W/2,H*0.50);
+      c.font="bold 26px Georgia, serif";c.fillText("THE K.S. LO GALLERY",W/2,H*0.84);
+    });
+    const titleMesh=new T.Mesh(
+      new T.PlaneGeometry(2.68,0.50),
+      new T.MeshStandardMaterial({map:titleTex,transparent:true,alphaTest:0.15,roughness:.52,metalness:.22})
+    );
+    titleMesh.position.set(p[0],p[1],p[2]);
+    titleMesh.rotation.y=ksEdge.r;
+    base.add(titleMesh);
+
+    // Warm golden interior doorway lintel plaque visible through K.S. Lo clear upper transom (12.jpg, 56.jpg!)
+    const pi0=ksEdge.pt(0,2.74,-0.30);
+    const inTex=hk.canvas(256,64,(c,W,H)=>{
+      c.fillStyle="#5a3818";c.fillRect(0,0,W,H);
+      c.fillStyle="#f0cc72";c.textAlign="center";
+      c.font="bold 30px 'Noto Serif CJK TC', serif";c.fillText("羅桂祥茶藝館",W/2,H*0.66);
+    });
+    const inSign=new T.Mesh(
+      new T.PlaneGeometry(1.55,0.30),
+      new T.MeshStandardMaterial({map:inTex,emissive:0xa67428,emissiveIntensity:.72,roughness:.5})
+    );
+    inSign.position.set(pi0[0],pi0[1],pi0[2]);
+    inSign.rotation.y=ksEdge.r;
+    base.add(inSign);
   }
 
-  // 7. Verified Hong Kong Park Boulders (Blender fhBoulder x2), Wheelchair Ramp, Hydrant,
-  //    Green LCSD Info Board, North Flagstaff, North White Picket Fence & Veranda Downpipes
+  // 8. Verified Hong Kong Park Boulders, Wheelchair Ramp, Wine-Red Fire Hydrant & Grates,
+  //    Enlarged Pavilion-Corner LCSD Board, North Cornice Flagstaff, Picket Fence,
+  //    2026 Vertical Timber Log-Roll & Rope Border, SW Walkway Lantern Lamps & Wooden Park Benches!
   function addSiteDetails(){
-    // (a) South lawn engraved granite boulder "茶具文物館" in concentric purple & lime shrub bed (33_)
-    const b1x=-11.6,b1z=10.8,b1r=-0.26;
-    emit(ground,boulderRock,boulderGeo,b1x,0.06,b1z,1.08,1.08,1.08,b1r);
-    // Concentric lime-green & deep-purple ornamental shrub planting bed around boulder (33_)
-    for(let i=0;i<16;i++){
-      const a=i*pi*2/16;
-      const sx=b1x+Math.cos(a)*1.45,sz=b1z+Math.sin(a)*1.20;
-      const s2x=b1x+Math.cos(a)*2.15,s2z=b1z+Math.sin(a)*1.75;
-      kit.oval(ground,shrubLime,sx,0.22,sz,0.52,0.26,0.46,a);
-      kit.oval(ground,shrubPurple,s2x,0.17,s2z,0.50,0.20,0.44,a);
-    }
-    // Gold engraved calligraphy panel fitted gently onto sloped front face of boulder 1
-    signPlate(ground,b1x+Math.sin(b1r)*0.44,0.82,b1z+Math.cos(b1r)*0.44,b1r,0.86,0.74,(c,W,H)=>{
-      c.fillStyle="#6b6659";c.fillRect(0,0,W,H);
-      // Stone veining texture
-      c.strokeStyle="rgba(45,42,35,0.35)";c.lineWidth=4;
-      for(let i=0;i<18;i++){c.beginPath();c.moveTo(0,i*26);c.lineTo(W,i*26+24);c.stroke();}
-      c.fillStyle="#d8b04c";c.textAlign="center";c.font="bold 124px serif";
-      c.fillText("茶",W*0.68,H*0.36);c.fillText("具",W*0.68,H*0.76);
+    addBarrelEaves();
+
+    // (a) South lawn wide craggy mossy granite boulder "茶具文物館" (02.jpg, 54.jpg — bold gold calligraphy!)
+    const b1x=-11.4,b1z=10.8,b1r=-0.26;
+    emit(ground,boulderRock,boulderGeo,b1x,0.09,b1z,1.10,1.10,1.10,b1r);
+    const b1Tex=hk.canvas(512,420,(c,W,H)=>{
+      c.clearRect(0,0,W,H);
+      c.fillStyle="#e2b948";c.shadowColor="#6b4e10";c.shadowBlur=5;c.textAlign="center";
+      c.font="bold 138px 'Kaiti TC', 'STKaiti', 'BiauKai', 'Noto Serif CJK TC', serif";
+      c.fillText("茶",W*0.68,H*0.38);c.fillText("具",W*0.68,H*0.80);
       c.fillText("文",W*0.30,H*0.30);c.fillText("物",W*0.30,H*0.60);c.fillText("館",W*0.30,H*0.90);
-    },.85,.12,0.04,-0.16);
+    });
+    const b1Plate=new T.Mesh(
+      new T.PlaneGeometry(1.00,0.76),
+      new T.MeshStandardMaterial({map:b1Tex,transparent:true,alphaTest:0.2,roughness:.48,metalness:.40})
+    );
+    b1Plate.position.set(b1x+Math.sin(b1r)*0.505,0.65,b1z+Math.cos(b1r)*0.505);
+    b1Plate.rotation.order="YXZ";b1Plate.rotation.y=b1r;b1Plate.rotation.x=-0.19;
+    ground.add(b1Plate);
 
-    // (b) K.S. Lo Gallery front-right hedge boulder "羅桂祥茶藝館" (47_, 52_, 55_)
-    const kp=ksEdge.pt(4.6,0.04,4.2);
+    // (b) K.S. Lo Gallery front-right hedge boulder "羅桂祥茶藝館" (12.jpg, 53.jpg, 41.jpg)
+    const kp=ksEdge.pt(4.6,0.02,4.2);
     const b2r=ksEdge.r-0.14;
-    emit(ground,boulderRock,boulderGeo,kp[0],0.06,kp[2],1.02,1.02,1.02,b2r);
-    signPlate(ground,kp[0]+Math.sin(b2r)*0.42,0.78,kp[2]+Math.cos(b2r)*0.42,b2r,0.82,0.76,(c,W,H)=>{
-      c.fillStyle="#676256";c.fillRect(0,0,W,H);
-      c.strokeStyle="rgba(42,39,33,0.38)";c.lineWidth=4;
-      for(let i=0;i<16;i++){c.beginPath();c.moveTo(0,i*28);c.lineTo(W,i*28-20);c.stroke();}
-      c.fillStyle="#dcb346";c.textAlign="center";c.font="bold 96px serif";
-      [..."羅桂祥"].forEach((ch,i)=>c.fillText(ch,W*0.66,H*(0.26+i*0.26)));
-      [..."茶藝館"].forEach((ch,i)=>c.fillText(ch,W*0.32,H*(0.30+i*0.26)));
-    },.85,.12,0.04,-0.16);
+    emit(ground,boulderRock,boulderGeo,kp[0],0.04,kp[2],1.02,1.02,1.02,b2r);
+    const b2Tex=hk.canvas(512,440,(c,W,H)=>{
+      c.clearRect(0,0,W,H);
+      c.fillStyle="#e0b646";c.shadowColor="#6b4e10";c.shadowBlur=5;c.textAlign="center";
+      c.font="bold 108px 'Kaiti TC', 'STKaiti', 'BiauKai', 'Noto Serif CJK TC', serif";
+      [..."羅桂祥"].forEach((ch,i)=>c.fillText(ch,W*0.67,H*(0.28+i*0.28)));
+      [..."茶藝館"].forEach((ch,i)=>c.fillText(ch,W*0.31,H*(0.31+i*0.28)));
+    });
+    const b2Plate=new T.Mesh(
+      new T.PlaneGeometry(0.94,0.74),
+      new T.MeshStandardMaterial({map:b2Tex,transparent:true,alphaTest:0.2,roughness:.48,metalness:.40})
+    );
+    b2Plate.position.set(kp[0]+Math.sin(b2r)*0.475,0.55,kp[2]+Math.cos(b2r)*0.475);
+    b2Plate.rotation.order="YXZ";b2Plate.rotation.y=b2r;b2Plate.rotation.x=-0.19;
+    ground.add(b2Plate);
 
-    // (c) Wheelchair access ramp with pale-mint tubular handrails at South Bay 7 (08_, 54_)
-    const rx=southCols[6]+1.88;
-    const ramp=new T.Mesh(new T.BoxGeometry(1.56,0.28,3.20),slateDeck);
+    // (c) Wheelchair access ramp with pale-mint tubular handrails hugging the corridor West wall (40.jpg, 11.jpg!)
+    const rx=cwX0-0.92;
+    const ramp=new T.Mesh(new T.BoxGeometry(1.52,0.28,3.20),slateDeck);
     ramp.position.set(rx,0.14,Z1+1.55);
     ramp.rotation.x=Math.atan2(0.28,3.20);
     ground.add(ramp);
-    for(const sx of [-0.74,0.74]){
+    for(const sx of [-0.72,0.72]){
       beam(ground,mintRail,[rx+sx,1.02,Z1+0.12],[rx+sx,0.78,Z1+3.08],0.042);
       beam(ground,mintRail,[rx+sx,0.68,Z1+0.12],[rx+sx,0.44,Z1+3.08],0.030);
       for(let k=0;k<4;k++){
@@ -338,96 +431,135 @@ window.flagstaffHouseDetails=(kit,ctx)=>{
       }
     }
 
-    // (d) Classic Hong Kong red cast-iron pillar fire hydrant outside SW corner (38_, 50_, 54_, 57_)
-    const hx=X0-0.95,hz=Z1+0.75;
-    tube(ground,hydrantRed,hx,0.42,hz,0.11,0.84,0.095,12);
-    tube(ground,hydrantRed,hx,0.07,hz,0.15,0.14,0.13,12);
-    tube(ground,hydrantRed,hx,0.88,hz,0.12,0.10,0.07,12);
-    box(ground,hydrantRed,hx,0.64,hz,0.34,0.11,0.11);
-
-    // (e) Green LCSD Twin-Panel Museum Info Board beside K.S. Lo path (53_5_.jpg)
-    const ibX=15.8,ibZ=44.6,ibR=-0.52;
-    for(const s of [-0.85,0.85]){
-      const px=ibX+Math.cos(ibR)*s,pz=ibZ-Math.sin(ibR)*s;
-      box(ground,timberPost,px,0.85,pz,0.10,1.70,0.10,ibR);
-    }
-    signPlate(ground,ibX,1.38,ibZ,ibR,2.25,1.15,(c,W,H)=>{
-      c.fillStyle="#246e3a";c.fillRect(0,0,W,H);
-      c.fillStyle="#f4f2e8";c.font="bold 26px sans-serif";c.textAlign="left";
-      c.fillText("茶具文物館 MUSEUM OF TEA WARE",W*0.04,H*0.14);
-      c.fillStyle="#e8e6dc";
-      c.fillRect(W*0.04,H*0.22,W*0.43,H*0.70);
-      c.fillRect(W*0.53,H*0.22,W*0.43,H*0.70);
-      c.fillStyle="#2e3530";c.font="16px serif";
-      for(let i=0;i<5;i++){
-        c.fillRect(W*0.08,H*(0.32+i*0.11),W*0.35,8);
-        c.fillRect(W*0.57,H*(0.32+i*0.11),W*0.35,8);
+    // (d) Shared HK_PROPS.roadside: Classic weathered DEEP WINE-RED cast-iron Hong Kong fire hydrant & SW drain grates (11.jpg!)
+    const rs=window.HK_PROPS.roadside({hk,group:ground,seed:"flagstaff-house"});
+    rs.hydrant(X0-0.95,Z1+0.75,{y:0.02,heading:0.4,color:"red"});
+    for(let gx=0;gx<4;gx++) rs.grate(X0-0.38-gx*0.56,Z1+1.52,{y:0.012,turn:0});
+    const madeRoadside=rs.finish("park_roadside");
+    // Tone hydrant from bright scarlet to authentic deep weathered wine-red cast iron (11.jpg bottom-left!)
+    for(const o of madeRoadside){
+      if(o.material?.color&&o.material.color.r>o.material.color.g*2.0){
+        o.material=o.material.clone();
+        o.material.color.setHex(0x63161a);
+        o.material.roughness=0.46;
+        o.material.metalness=0.36;
       }
-    },.50,.08,0.08);
+    }
 
-    // (f) Iconic white Flagstaff (flagpole) mounted at center of North 1/F entablature (06_, 56_)
-    const fx=MX,fz=Z0-0.18;
-    tube(roof,trim,fx,13.25,fz,0.055,6.8,0.032,10);
-    // Mounting wall brackets on upper North frieze
-    for(const by of [10.05,10.85]) box(roof,trim,fx,by,fz+0.14,0.22,0.08,0.34);
-    // Gold finial ball at pole tip
-    const finial=new T.Mesh(new T.SphereGeometry(0.10,12,10),brassPlaque);
-    finial.position.set(fx,16.68,fz);
+    // (e) Enlarged human-height Green LCSD 4-Frame Exhibition Board right at Pavilion SE corner brick path edge (53.jpg, 13.jpg!)
+    const ibX=12.8,ibZ=42.4,ibR=-0.26;
+    for(const s of [-1.05,0.0,1.05]){
+      const px=ibX+Math.cos(ibR)*s,pz=ibZ-Math.sin(ibR)*s;
+      box(ground,parkWood,px,0.98,pz,0.11,1.96,0.11,ibR);
+    }
+    box(ground,lcsdFrame,ibX,1.50,ibZ,2.72,1.34,0.08,ibR);
+    signPlate(ground,ibX,1.50,ibZ,ibR,2.64,1.26,(c,W,H)=>{
+      c.fillStyle="#1f6835";c.fillRect(0,0,W,H);
+      c.fillStyle="#f2efe5";c.font="bold 30px sans-serif";c.textAlign="left";
+      c.fillText("茶具文物館 MUSEUM OF TEA WARE",W*0.035,H*0.125);
+      // Four crisp muted abstract gallery poster frames (temporary exhibition text unreadable -> NO invented words!)
+      const panes=[[0.035,0.19,0.215,0.74,"#d7d2c4"],[0.27,0.19,0.215,0.74,"#e4dfd2"],[0.515,0.19,0.215,0.74,"#282320"],[0.75,0.19,0.215,0.74,"#dfd9ca"]];
+      for(const [x,y,w,h,bg] of panes){
+        c.fillStyle=bg;c.fillRect(W*x,H*y,W*w,H*h);
+        c.fillStyle=bg==="#282320"?"#8e6f48":"#726c60";
+        c.fillRect(W*(x+.02),H*(y+.08),W*(w-.04),H*.26);
+        c.fillStyle=bg==="#282320"?"#6b5d4e":"#9a9488";
+        for(let i=0;i<5;i++) c.fillRect(W*(x+.02),H*(y+.40+i*.10),W*(w-.05),7);
+      }
+    },.46,.08,0.09,1024,512);
+
+    // (f) Iconic white Flagstaff mounted directly on OUTER FACE of North central cornice (Bay 3, 38.jpg, 58.jpg!)
+    const fx=MX,fz=Z0-0.26;
+    tube(roof,trim,fx,13.40,fz,0.058,7.2,0.032,8);
+    // Twin horizontal metal wall mounting brackets & collar clamps bolted onto North 1/F entablature & parapet (38.jpg!)
+    for(const by of [10.02,10.82,11.46]){
+      box(roof,trim,fx,by,fz+0.15,0.18,0.075,0.34);
+      tube(roof,trim,fx,by,fz,0.082,0.10,0.082,8);
+      box(roof,trim,fx,by,Z0-0.02,0.28,0.22,0.04);
+    }
+    const finial=new T.Mesh(new T.SphereGeometry(0.11,6,4),brassMetal);
+    finial.position.set(fx,17.02,fz);
     roof.add(finial);
 
-    // (g) Low white wooden picket fence bordering North lawn (06_, 56_)
-    const nFenceZ=Z0-2.15;
-    box(ground,trim,MX,0.46,nFenceZ,35.6,0.055,0.045);
-    box(ground,trim,MX,0.18,nFenceZ,35.6,0.055,0.045);
-    for(let x=X0-0.6;x<=X1+0.6;x+=0.26){
+    // (g) Low white wooden picket fence bordering North lawn (38.jpg, 58.jpg — tight to facade width!)
+    const nFenceZ=Z0-1.65;
+    box(ground,trim,MX,0.46,nFenceZ,34.1,0.055,0.045);
+    box(ground,trim,MX,0.18,nFenceZ,34.1,0.055,0.045);
+    for(let x=X0+0.15;x<=X1-0.15;x+=0.30){
       box(ground,trim,x,0.34,nFenceZ,0.075,0.68,0.032);
     }
 
-    // (h) South park lawn curved green picket border rail starting clear of South forecourt (33_)
-    const railPts=[[-17.8,8.8],[-16.2,16.5],[-13.5,24.2],[-10.5,29.5]];
-    for(let i=0;i<railPts.length-1;i++){
-      const re=edge(railPts[i],railPts[i+1]);
-      re.panel(ground,parkGreen,0,0.46,0,re.w,0.05,0.045);
-      re.panel(ground,parkGreen,0,0.18,0,re.w,0.05,0.045);
-      const np=Math.max(4,Math.round(re.w/0.45));
-      for(let j=0;j<=np;j++) re.panel(ground,parkGreen,-re.w/2+re.w*j/np,0.35,0,0.06,0.70,0.035);
+    // (h) May 2026 South park lawn curved rustic round timber posts, softly drooping tan hemp rope & vertical log-roll stakes (11.jpg, 54.jpg!)
+    const ropePts=[[-15.2,4.8],[-16.8,6.5],[-16.6,10.2],[-15.6,14.2],[-14.2,18.4],[-12.4,22.4],[-10.0,26.2],[-6.8,29.4]];
+    for(let i=0;i<ropePts.length;i++){
+      const [px,pz]=ropePts[i];
+      tube(ground,parkWood,px,0.44,pz,0.058,0.88,0.054,8);
+      if(i+1<ropePts.length){
+        const [qx,qz]=ropePts[i+1];
+        // Smooth 5-segment natural sagging tan hemp rope catenary (54.jpg!)
+        const segs=5;
+        for(let s=0;s<segs;s++){
+          const t0=s/segs,t1=(s+1)/segs;
+          const sag=t=>0.74-0.18*Math.sin(pi*t);
+          beam(ground,ropeMat,
+            [px+(qx-px)*t0,sag(t0),pz+(qz-pz)*t0],
+            [px+(qx-px)*t1,sag(t1),pz+(qz-pz)*t1],
+            0.020
+          );
+        }
+        // Short vertical timber log-roll lawn edging stakes hugging grass edge (logRollMat vertical stake ribs, 11.jpg, 54.jpg!)
+        const le=edge(ropePts[i],ropePts[i+1]);
+        le.panel(ground,logRollMat,0,0.12,0.08,le.w,0.24,0.11);
+      }
     }
+    // Dark recessed surface drainage gutter along foot of red-tiled corridor West wall (40.jpg, 11.jpg)
+    box(ground,slateDeck,cwX0-0.18,0.025,(cwZ0+cwZ1)/2,0.36,0.05,cwZ1-cwZ0);
+    box(ground,innerDark,cwX0-0.18,0.052,(cwZ0+cwZ1)/2,0.14,0.012,cwZ1-cwZ0);
 
-    // (i) White rainwater downpipes along inner veranda walls (38_, 50_, 54_)
-    for(const [dx,dz] of [[X0+3.25,Z1-3.15],[X0+12.2,Z1-3.15],[X1-3.25,Z1-3.15],[-12.6,Z0+0.15],[+4.1,Z0+0.15]]){
+    // (i) White rainwater downpipes along inner veranda walls & Corridor East rear wall (11.jpg, 38.jpg, 40.jpg)
+    for(const [dx,dz] of [[X0+3.35,Z1-3.20],[X0+12.2,Z1-3.20],[X1-3.35,Z1-3.20],[-12.6,Z0+0.15],[4.1,Z0+0.15]]){
       tube(body,trim,dx,5.4,dz,0.055,10.4,0.055,8);
     }
+    for(const dz of [2.5,16.5,26.5]) tube(body,trim,cwX0+3.38,1.55,dz,0.045,3.05,0.045,8);
 
-    // (j) Warm veranda ceiling lights & K.S. Lo Gallery warm evening glow (for night view!)
-    for(let i=0;i<9;i++){
-      const cx=(southCols[i]+southCols[i+1])/2;
-      if(i!==4){
-        const g0=new T.Mesh(new T.SphereGeometry(0.11,8,8),warmGlow);
-        g0.position.set(cx,Y.gfSoffit-0.10,Z1-1.55);
-        body.add(g0);
+    // (j) Authentic Hong Kong Park Lantern Lamp Posts along SW CURVED WALKWAY & Pavilion/K.S. Lo (ZERO in front of South facade! Finding #16)
+    const parkLamps=[[-20.8,12.0],[-19.5,21.5],[-16.2,31.8],[16.6,43.0],[18.6,56.2]];
+    for(const [lx,lz] of parkLamps){
+      tube(ground,bronzeMetal,lx,1.98,lz,0.068,3.96,0.050,10);
+      tube(ground,bronzeMetal,lx,0.28,lz,0.12,0.56,0.08,10);
+      tube(ground,parkLanternGlass,lx,3.88,lz,0.16,0.34,0.13,8);
+      tube(ground,bronzeMetal,lx,4.12,lz,0.28,0.14,0.08,10);
+      tube(ground,bronzeMetal,lx,3.68,lz,0.18,0.06,0.10,10);
+    }
+
+    // (k) Wooden Slatted Hong Kong Park Benches along outer curb of SW curved walkway (54.jpg bottom-left!)
+    for(const [bx,bz,br] of [[-20.4,17.2,1.42],[-18.2,26.6,1.18]]){
+      const bg=new T.Group();
+      bg.position.set(bx,0,bz);
+      bg.rotation.y=br;
+      // 3 dark cast-iron bench leg frames + armrests
+      for(const sx of [-0.72,0,0.72]){
+        box(bg,bronzeMetal,sx,0.22,0,0.055,0.44,0.48);
+        box(bg,bronzeMetal,sx,0.62,-0.22,0.05,0.42,0.05);
       }
-      const g1=new T.Mesh(new T.SphereGeometry(0.11,8,8),warmGlow);
-      g1.position.set(cx,Y.f1Soffit-0.10,Z1-1.55);
-      body.add(g1);
-    }
-    for(let i=0;i<5;i++){
-      const cx=nCols[i]+northBayW/2;
-      const gn=new T.Mesh(new T.SphereGeometry(0.11,8,8),warmGlow);
-      gn.position.set(cx,Y.gfSoffit-0.10,Z0+1.55);
-      body.add(gn);
-    }
-    // Classic Hong Kong Park cylindrical matte-black path bollard & standard lamps (52_, 53_)
-    for(const [lx,lz] of [[-17.5,2.5],[-5.5,6.8],[1.5,14.5],[14.2,43.0],[17.8,56.5]]){
-      tube(ground,fasciaDark,lx,1.95,lz,0.065,3.90,0.055,10);
-      tube(ground,fasciaDark,lx,4.02,lz,0.28,0.26,0.34,12);
-      tube(ground,warmGlow,lx,3.82,lz,0.16,0.22,0.12,10);
+      for(const sx of [-0.72,0.72]) box(bg,bronzeMetal,sx,0.58,0.02,0.05,0.045,0.46);
+      // Warm slatted timber seat & backrest
+      for(const sz of [-0.14,0.02,0.18]) box(bg,benchWood,0,0.45,sz,1.64,0.045,0.12);
+      for(const sy of [0.60,0.76]) box(bg,benchWood,0,sy,-0.20,1.64,0.11,0.045);
+      ground.add(bg);
     }
 
-    // Contact shadows grounding Flagstaff House, pavilion & K.S. Lo Gallery
-    hk.contact(ground,MX,0.03,MZ,36.5,25.0,.36);
-    hk.contact(ground,7.4,0.03,35.3,20.2,16.0,.32);
-    hk.contact(ground,ksOrigin[0],0.03,ksOrigin[1],18.0,15.0,.34);
+    // Contact shadows grounding Flagstaff House, compact Pavilion & K.S. Lo Gallery
+    hk.contact(ground,MX,0.03,MZ,36.5,25.0,.34);
+    hk.contact(ground,(pvX0+pvX1)/2,0.03,(pvZ0+pvZ1)/2,16.0,13.6,.26);
+    hk.contact(ground,ksOrigin[0],0.03,ksOrigin[1],18.0,15.0,.32);
   }
 
-  return {addDoric,addIonic,addBalustrade,addEntrancePortal,addChimneys,addKSLoSignage,addSiteDetails};
+  function setNight(on){
+    entLampGlass.emissiveIntensity=on?1.35:0.0;
+    parkLanternGlass.emissiveIntensity=on?1.45:0.28;
+    lobbyWarm.emissiveIntensity=on?0.95:0.52;
+  }
+
+  return {addDoric,addIonic,addBalustrade,addEntrancePortal,addChimneys,addKSLoSignage,addSiteDetails,setNight};
 };

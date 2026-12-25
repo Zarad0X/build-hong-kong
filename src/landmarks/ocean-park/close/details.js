@@ -10,7 +10,7 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
   const { gEntrance, gArcades, gAquarium, gPavCarousel, gCableStation, gPodium, gLagoon, gHillCable, gNight } = groups;
   const { addBox, addCyl, pushInst, extrudePoly, sx, hillHeight } = helpers;
   const {
-    Y_PLAZA, Y_WATER, Y_WF, CANOPY_X, CANOPY_Z, PLAZA_X, PLAZA_Z,
+    Y_LAGOON_FLOOR, Y_PLAZA, Y_WATER, Y_WF, CANOPY_X, CANOPY_Z, PLAZA_X, PLAZA_Z,
     DOME_X, DOME_Z, LAGOON_X, LAGOON_Z, CAROUSEL_X, CAROUSEL_Z,
     CC_X, CC_Z, CC_AZ, PYLON1_CENTERS, gondolaPlacements,
   } = geom;
@@ -25,8 +25,7 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
   //   z > 106m  -> Crisp radial rosy-buff sandstone/granite pavers + flush dark charcoal granite rings, 12 spokes & flowing dark-slate wave inlays (01.jpg, 14.jpg, 16.jpg, F20!)
   //   z <= 106m -> Sharp multi-tone Ocean Park wave-pattern interlocking brick paving: buff, terracotta-rose, dove-grey, crisp burgundy border ribbons & bright sandstone teardrops (03.jpg, 05.jpg, F20!)
   {
-    const paveMat = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0.0 });
-    hk.shader(paveMat, "op-plaza-pave-v3", `
+    const paveShaderBody = `
       float lum0=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
       vec3 wn=abs(normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz));
       vec2 p=hkPos.xz;
@@ -106,12 +105,30 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
       vec3 cSide=vec3(.22,.21,.19)*(.92+.14*hkNoise(floor(vec2(p.x+p.y,hkPos.y)*4.)));
       vec3 c=mix(cSide,cTop,smoothstep(.4,.7,wn.y));
       outgoingLight=c*lum0;
-    `, {}, "uniform mat4 hkLocal;");
+    `;
+    const paveMat = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0.0 });
+    hk.shader(paveMat, "op-plaza-pave-v4", paveShaderBody, {}, "uniform mat4 hkLocal;");
     meshes.upperDeckMesh.material = paveMat;
+    // Pixel-exact world-space feathered perimeter skirt fading seamlessly to alpha = 0 into the basemap!
+    const paveFadeMat = new T.MeshStandardMaterial({
+      color: 0xffffff, roughness: 0.88, metalness: 0.0,
+      vertexColors: true, transparent: true, depthWrite: false, side: T.DoubleSide,
+    });
+    hk.shader(paveFadeMat, "op-plaza-pave-fade-v4", paveShaderBody, {}, "uniform mat4 hkLocal;");
+    meshes.upperSkirtMesh.material = paveFadeMat;
   }
 
-  // Lower East Waterfront Plaza: calm warm mid-tone flamed granite courses (never glare-white on dark map! F19)
-  meshes.lowerDeckMesh.material = street.paving(0x7e7870, [0.58, 0.72], 1);
+  // Lower East Waterfront Plaza: calm warm mid-tone flamed granite courses + matching RGBA vertex-alpha feathered outer skirt!
+  {
+    const lowerMat = street.paving(0x7e7870, [0.58, 0.72], 1);
+    meshes.lowerDeckMesh.material = lowerMat;
+    const lowerFadeMat = lowerMat.clone();
+    lowerFadeMat.vertexColors = true;
+    lowerFadeMat.transparent = true;
+    lowerFadeMat.depthWrite = false;
+    lowerFadeMat.side = T.DoubleSide;
+    meshes.lowerSkirtMesh.material = lowerFadeMat;
+  }
 
   // Curved 3-step rose-granite Forecourt stairs with visible stone risers stepping smoothly up to the West curved planter terrace (16.jpg! F18)
   {
@@ -145,22 +162,22 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
   }
 
   // =========================================================================
-  // 1. REFLECTIVE TRANSLUCENT TURQUOISE LAGOON & FOUNTAIN WATER SHADER
+  // 1. TRANSLUCENT EMERALD-GREEN LAGOON & FOUNTAIN WATER SHADER (09.jpg 2025-06 & 28.jpg 2013-08)
   // =========================================================================
   {
-    // Painted sunlit mottled sandy-turquoise submerged Lagoon floor texture (09.jpg, 23.jpg)
+    // High-contrast rich submerged jade-emerald & dark pebble basin bed clearly visible through translucent water! (09.jpg, 28.jpg)
     const floorTex = hk.canvas(512, 512, (c, w, h) => {
-      c.fillStyle = "#5cbcb5";
+      c.fillStyle = "#185d4d";
       c.fillRect(0, 0, w, h);
       const r = hk.rng(202506);
-      for (let i = 0; i < 4200; i++) {
+      for (let i = 0; i < 4600; i++) {
         const k = r();
-        c.fillStyle = k < 0.35 ? "rgba(44,126,132,0.28)" : k < 0.72 ? "rgba(148,224,212,0.24)" : "rgba(72,96,88,0.22)";
-        const sz = 2 + r() * 14;
-        c.fillRect(r() * w, r() * h, sz, sz * (0.5 + r()));
+        c.fillStyle = k < 0.34 ? "rgba(12,56,46,0.42)" : k < 0.68 ? "rgba(44,142,112,0.34)" : k < 0.88 ? "rgba(86,164,132,0.24)" : "rgba(38,48,42,0.34)";
+        const sz = 3 + r() * 16;
+        c.beginPath(); c.ellipse(r() * w, r() * h, sz * 0.6, sz * (0.35 + r() * 0.4), r() * PI, 0, PI * 2); c.fill();
       }
-      // Subtle underwater concrete slab joints
-      c.strokeStyle = "rgba(38,98,108,0.16)";
+      // Subtle underwater masonry joints & darker mossy stone pockets
+      c.strokeStyle = "rgba(10,44,36,0.26)";
       c.lineWidth = 2;
       for (let g = 0; g < w; g += 64) {
         c.beginPath(); c.moveTo(g, 0); c.lineTo(g, h); c.stroke();
@@ -168,53 +185,53 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
       }
     });
     floorTex.wrapS = floorTex.wrapT = T.RepeatWrapping;
-    // Note: ExtrudeGeometry top UVs are in local metres, so repeat = 1/10 => 1 tile per 10m!
-    floorTex.repeat.set(0.10, 0.10);
+    floorTex.repeat.set(0.11, 0.11);
     meshes.lagoonFloorMesh.material = new T.MeshStandardMaterial({ map: floorTex, roughness: 0.90, metalness: 0.0 });
 
-    // Custom reflective translucent Fresnel water shader for Aqua City Lagoon & Entrance Fountain!
+    // Custom luminous translucent emerald-green Fresnel water shader (NOT a flat pale-blue plane! 09.jpg, 28.jpg)
     const lxStr = `(${LAGOON_X.toFixed(2)})`;
     const lzStr = `(${LAGOON_Z.toFixed(2)})`;
     const pxStr = `(${PLAZA_X.toFixed(2)})`;
     const pzStr = `(${(PLAZA_Z - 2.0).toFixed(2)})`;
     const waterMat = new T.MeshStandardMaterial({
-      color: 0x3ebcc0, roughness: 0.12, metalness: 0.08,
-      transparent: true, opacity: 0.76, depthWrite: false,
+      color: 0x1c967a, roughness: 0.10, metalness: 0.08,
+      transparent: true, opacity: 0.60, depthWrite: false,
     });
-    hk.shader(waterMat, "op-water-v2", `
+    hk.shader(waterMat, "op-water-v3", `
       vec2 p=hkPos.xz;
-      // Multi-octave water ripples
-      float wA=sin(p.x*1.45+p.y*2.1+sin(p.y*.38)*1.2);
-      float wB=sin(-p.x*1.9+p.y*3.4+cos(p.x*.42)*1.1);
-      float wC=sin(p.x*5.2-p.y*4.8+wA*.7);
-      vec3 wn=normalize(vec3(.032*(wA-.5*wB+.35*wC),1.,.038*(wB+.45*wC)));
+      // Layered wind-driven water ripples & micro-wave glints
+      float wA=sin(p.x*1.55+p.y*2.25+sin(p.y*.42)*1.25);
+      float wB=sin(-p.x*2.05+p.y*3.55+cos(p.x*.46)*1.15);
+      float wC=sin(p.x*5.6-p.y*5.1+wA*.75);
+      vec3 wn=normalize(vec3(.036*(wA-.5*wB+.38*wC),1.,.042*(wB+.48*wC)));
       vec3 ray=hsRay();
       vec3 refl=reflect(ray,wn);
-      vec3 skyRefl=hsSoft(hkPos,refl,.045);
+      vec3 skyRefl=hsSoft(hkPos,refl,.048);
       float cosT=max(0.,abs(dot(wn,ray)));
-      float fres=.10+.68*pow(1.-cosT,3.2);
-      // Translucent tropical turquoise depth & sunlit caustics (09.jpg, 23.jpg)
-      float caust=pow(max(0.,.5+.5*sin(p.x*2.4+wB*.9)*cos(p.y*2.6-wA*.9)),3.);
+      // Keep vertical-angle Fresnel low so submerged emerald basin & rock bases shine clearly through!
+      float fres=.06+.52*pow(1.-cosT,3.6);
+      // Translucent emerald-jade green depth gradient & sunlit emerald-gold caustics (09.jpg 2025-06 & 28.jpg 2013-08)
+      float caust=pow(max(0.,.5+.5*sin(p.x*2.6+wB*.95)*cos(p.y*2.8-wA*.95)),2.8);
       float dLag=length(p-vec2(${lxStr},${lzStr}));
       float dFtn=length(p-vec2(${pxStr},${pzStr}));
-      float depth=smoothstep(4.,26.,min(dLag,dFtn*2.4));
-      vec3 body=mix(vec3(.18,.56,.58),vec3(.08,.36,.44),depth);
-      body+=vec3(.12,.22,.20)*caust*.48*hkStrength;
-      // Crisp frothy splash foam around Symbio fountain rings (r~5.2 & r~9.6) and Entrance Fish Fountain (r~3.2 & r~5.4)!
+      float depth=smoothstep(3.5,24.,min(dLag,dFtn*2.4));
+      vec3 body=mix(vec3(.07,.48,.35),vec3(.02,.25,.20),depth);
+      body+=vec3(.14,.32,.22)*caust*.60*hkStrength;
+      // Frothy white splash rings around Symbio fountain rings (r~5.2 & r~9.6) and Entrance Fish Fountain
       float foamLag=(exp(-pow((dLag-5.2)/1.1,2.))+exp(-pow((dLag-9.5)/1.3,2.))+exp(-pow(dLag/2.6,2.)))*(.45+.55*hsValue(p*3.8));
       float foamFtn=(exp(-pow((dFtn-2.4)/1.0,2.))+exp(-pow((dFtn-4.8)/0.8,2.)))*(.45+.55*hsValue(p*4.5));
       float foam=clamp(max(foamLag,foamFtn)*.72,0.,0.85);
-      // Solar specular glint
+      // Crisp sunlit specular sparkle across ripples
       vec3 sunDir=normalize(vec3(-.38,.78,.48));
-      float spec=pow(max(0.,dot(reflect(-sunDir,wn),-ray)),96.);
-      vec3 waterCol=mix(body,skyRefl,clamp(fres*.85,.12,.84))*mix(.34,1.,hkStrength);
-      waterCol+=vec3(.92,.95,.98)*spec*.55*hkStrength;
-      // Subtle night lagoon underwater turquoise glow when hkStrength is low
+      float spec=pow(max(0.,dot(reflect(-sunDir,wn),-ray)),90.);
+      vec3 waterCol=mix(body,skyRefl*vec3(.78,.94,.90),clamp(fres*.78,.08,.76))*mix(.34,1.,hkStrength);
+      waterCol+=vec3(.92,.98,.96)*spec*.62*hkStrength;
+      // Subtle night lagoon underwater emerald-aqua glow
       float night=(1.-hkStrength);
-      waterCol+=vec3(.06,.34,.42)*night*(.35+.85*exp(-pow(dLag/14.,2.)));
-      waterCol=mix(waterCol,vec3(.88,.96,.98)*mix(.45,1.,hkStrength),foam);
+      waterCol+=vec3(.04,.36,.32)*night*(.35+.85*exp(-pow(dLag/14.,2.)));
+      waterCol=mix(waterCol,vec3(.88,.97,.95)*mix(.45,1.,hkStrength),foam);
       outgoingLight=waterCol;
-      diffuseColor.a=clamp(.66+fres*.26+foam*.28,.64,.96);
+      diffuseColor.a=clamp(.52+fres*.30+foam*.34,.50,.92);
     `, street.uniforms(), street.STREET);
     meshes.lagoonWaterMesh.material = waterMat;
     mats.mWaterSurface = waterMat;
@@ -991,57 +1008,69 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
     domeMesh.position.set(DOME_X, Y_PLAZA, DOME_Z);
     gAquarium.add(domeMesh);
 
-    // Compact dark-sapphire interior backing safely INSIDE the tapered egg dome (r_top=2.4m at h=19.8m -> ZERO dark horizontal seam!)
+    // Compact dark-sapphire interior backing safely INSIDE the broad round 22.8m egg dome (ZERO dark seam or poke-through!)
     const innerCore = new T.Mesh(
-      new T.CylinderGeometry(2.4, 7.0, 19.8, 16),
+      new T.CylinderGeometry(3.2, 7.4, 17.6, 16),
       new T.MeshStandardMaterial({ color: "#0c3468", roughness: 0.56, metalness: 0.18 }),
     );
-    innerCore.position.set(DOME_X + 0.3, Y_PLAZA + 9.9, DOME_Z - 0.3);
+    innerCore.position.set(DOME_X + 0.3, Y_PLAZA + 8.8, DOME_Z - 0.3);
     gAquarium.add(innerCore);
   }
 
   if (typeof window.oceanParkAquariumRibs === "function") {
-    // 2023-2025 Ochre-gold sculptural wave fins with vivid turquoise/cobalt fish-wave mosaic ribbon inlays (08.jpg, 09.jpg, 22.jpg! F7)
+    // 2023-2025 Warm sunlit ochre-mustard architectural facade ribbons with sleek cerulean/turquoise mosaic wave bands (08.jpg, 09.jpg, 22.jpg!)
     const ribTex = hk.canvas(1024, 256, (c, w, h) => {
       const r = hk.rng(202508);
       const grad = c.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, "#dfb036");
-      grad.addColorStop(0.5, "#cc9c28");
-      grad.addColorStop(1, "#a67b1c");
+      grad.addColorStop(0, "#d2a534");
+      grad.addColorStop(0.5, "#be9024");
+      grad.addColorStop(1, "#9a741b");
       c.fillStyle = grad;
       c.fillRect(0, 0, w, h);
-      for (let i = 0; i < 2800; i++) {
-        c.fillStyle = r() < 0.5 ? "rgba(255,240,190,0.09)" : "rgba(68,48,14,0.10)";
+      for (let i = 0; i < 2400; i++) {
+        c.fillStyle = r() < 0.5 ? "rgba(255,244,204,0.07)" : "rgba(62,44,12,0.09)";
         c.fillRect(r() * w, r() * h, 4 + r() * 14, 2 + r() * 6);
       }
-      // Flowing cerulean/turquoise/ivory fish-and-wave mosaic sea-ribbon inlays clearly visible from Lagoon (08.jpg, 22.jpg!)
+      // Delicate continuous cerulean/turquoise/ivory mosaic sea-wave linework hugging the long sweeping ribbons (08.jpg, 09.jpg)
       for (const [col, lw, yOff, amp] of [
-        ["#146488", 38, 0.52, 34],
-        ["#4ac4cc", 22, 0.54, 30],
-        ["#eef8f6", 9,  0.52, 26],
+        ["#1a6d8e", 22, 0.56, 18],
+        ["#4ec4cc", 12, 0.57, 15],
+        ["#eef8f6", 5,  0.56, 13],
       ]) {
         c.strokeStyle = col;
         c.lineWidth = lw;
         c.lineCap = "round";
         c.beginPath();
-        for (let x = 40; x <= w - 60; x += 12) {
-          const t = (x - 40) / (w - 100);
-          const y = h * yOff + Math.sin(t * PI * 3.2) * amp;
-          if (x === 40) c.moveTo(x, y); else c.lineTo(x, y);
+        for (let x = 28; x <= w - 32; x += 12) {
+          const t = (x - 28) / (w - 60);
+          const y = h * yOff + Math.sin(t * PI * 3.0) * amp;
+          if (x === 28) c.moveTo(x, y); else c.lineTo(x, y);
         }
         c.stroke();
       }
-      // Stylised coral-orange & turquoise fish/bubble mosaic accents nestled in the wave ribbons (28.jpg!)
-      for (const [cx, cy, cr, col] of [[220, 122, 18, "#e06c40"], [480, 138, 20, "#ea8e4e"], [720, 118, 17, "#269eb2"], [860, 132, 15, "#e06c40"]]) {
-        c.beginPath(); c.ellipse(cx, cy, cr * 1.4, cr * 0.85, 0.15, 0, PI * 2); c.fillStyle = col; c.fill();
+      for (const [cx, cy, cr, col] of [[240, 138, 12, "#d86438"], [520, 146, 13, "#e48648"], [760, 136, 11, "#269eb2"]]) {
+        c.beginPath(); c.ellipse(cx, cy, cr * 1.4, cr * 0.78, 0.15, 0, PI * 2); c.fillStyle = col; c.fill();
       }
     });
     ribTex.wrapS = T.ClampToEdgeWrapping;
     ribTex.wrapT = T.RepeatWrapping;
-    const mGoldenWave = new T.MeshStandardMaterial({ map: ribTex, roughness: 0.56, metalness: 0.08 });
+    const mGoldenWave = new T.MeshStandardMaterial({ map: ribTex, roughness: 0.58, metalness: 0.08 });
     const ribsMesh = new T.Mesh(window.oceanParkAquariumRibs(T), mGoldenWave);
     ribsMesh.position.set(DOME_X, Y_PLAZA, DOME_Z);
     gAquarium.add(ribsMesh);
+  }
+
+  // Rooftop mechanical HVAC housings & raised perimeter parapet curbs on Grand Aquarium & Waterfront Arcades (zero flat single-color roofs!)
+  for (const [hx, hy, hz, hw, hh, hd, ry] of [
+    [sx(82.0), Y_PLAZA + 17.5, -96.0, 5.4, 1.3, 4.2, -0.58],
+    [sx(64.0), Y_PLAZA + 17.5, -68.0, 4.6, 1.2, 3.8, -0.58],
+    [sx(114.0), Y_PLAZA + 7.6, 22.0, 3.8, 0.9, 5.2, 0.08],
+    [sx(108.0), Y_PLAZA + 7.6, 56.0, 3.6, 0.9, 4.4, 0.36],
+    [sx(32.0), Y_PLAZA + 7.6, 46.0, 4.2, 0.9, 3.4, -0.52],
+    [sx(14.0), Y_PLAZA + 7.6, 36.0, 4.0, 0.9, 3.2, -0.52],
+  ]) {
+    addBox(gAquarium, mats.mSteelWhite, hx, hy, hz, hw, hh, hd, ry);
+    addBox(gAquarium, mats.mKioskDark, hx, hy + hh * 0.52, hz, hw * 0.82, 0.08, hd * 0.82, ry);
   }
 
   // Grand Aquarium recessed glazed entry portal & structural blue mullions beneath dome
@@ -1486,8 +1515,11 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
       }
       addBox(gPavCarousel, mats.mKioskDark, emx + enx * 0.12, Y_WF + 6.4, emz + enz * 0.12, elen * 0.52, 1.85, 0.18, ery);
     }
-    // Outer West & South service facade articulation (removed NE Aquarium edge that caused stray beige cross on left of view-aquarium.png! F7/F19)
+    // Outer East & West Ticket Pavilion + Arcade service facade articulation so 0° & 315° eye-street/near never show blank cream walls!
     const backFacadeEdges = [
+      [gEntrance, Y_PLAZA, 4.8, [sx(50.1), 108.48], [sx(49.83), 83.12]],
+      [gEntrance, Y_PLAZA, 4.8, [sx(103.64), 80.23], [sx(103.98), 107.62]],
+      [gEntrance, Y_PLAZA, 4.8, [sx(103.98), 107.62], [sx(93.5), 107.74]],
       [gArcades, Y_PLAZA, 6.4, [sx(122.83), 34.11], [sx(103.61), 73.18]],
       [gArcades, Y_PLAZA, 6.4, [sx(121.84), 10.05], [sx(122.87), 27.13]],
       [gAquarium, Y_PLAZA, 16.0, [sx(121.53), -64.1], [sx(87.67), -110.94]],
@@ -1540,7 +1572,7 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
     topArch.position.set(0, 1.95, 0);
     archGrp.add(topArch);
     const topGlass = new T.Mesh(new T.CylinderGeometry(4.7, 4.7, 1.4, 16, 1, true, -PI * 0.25, PI * 0.50), mats.mGlassCanopy);
-    topGlass.rotation.set(PI / 2, 0, 0);
+    topGlass.rotation.set(-PI / 2, 0, 0);
     topGlass.position.set(0, 1.98, 0);
     archGrp.add(topGlass);
     // White banner with verbatim text + ALL 3 BLACK ICONS (carousel pavilion, fork/knife, Ocean Express train — 10.jpg! F13)
@@ -1615,45 +1647,102 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
   }
 
   // =========================================================================
-  // 7. AQUA CITY LAGOON: ORGANIC COASTAL ROCK BOULDERS (NO PLYWOOD STEPS!), MIST SYMBIO FOUNTAINS,
-  //    PROPERLY SCALED MINI LIGHTHOUSE (1.7m!), SLEEK RC BOATS, REMOTE BOAT SIGN & DUAL-WHEEL CONSOLES (08.jpg, 09.jpg, 22.jpg, 23.jpg! F9)
+  // 7. AQUA CITY LAGOON: STACKED LAYERED COASTAL SHORELINE ROCK LEDGES (09.jpg, 28.jpg!), MIST SYMBIO FOUNTAINS,
+  //    PROPERLY SCALED MINI LIGHTHOUSE (1.7m!), SLEEK RC BOATS, REMOTE BOAT SIGN & DUAL-WHEEL CONSOLES
   // =========================================================================
-  // A. Organic rugged weathered coastal grey-brown rock boulders (zero plywood wood-grain steps! F9)
+  // A. Stacked multi-tiered natural coastal boulder ledges rising solidly from the emerald lagoon floor (y = 0.06..2.0 m)
+  //    lining the entire rocky shoreline & forming the layered tilted rock dike beside the RC boat bay! (09.jpg 2025-06, 28.jpg 2013-08)
   {
     const boulderTex = hk.canvas(256, 256, (c, w, h) => {
       const r = hk.rng(9044);
-      c.fillStyle = "#7a7268"; c.fillRect(0, 0, w, h);
-      for (let i = 0; i < 2400; i++) {
-        const g = 70 + Math.floor(r() * 82);
-        c.fillStyle = `rgba(${g},${Math.round(g * 0.94)},${Math.round(g * 0.86)},0.42)`;
-        c.beginPath(); c.ellipse(r() * w, r() * h, 4 + r() * 14, 3 + r() * 10, r() * PI, 0, PI * 2); c.fill();
+      const grad = c.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, "#94897a");
+      grad.addColorStop(0.45, "#786e62");
+      grad.addColorStop(0.74, "#544f46");
+      grad.addColorStop(1, "#2a3c32"); // wet dark mossy submerged waterline base!
+      c.fillStyle = grad; c.fillRect(0, 0, w, h);
+      // Horizontal natural sedimentary strata fractures & mineral speckling
+      for (let y = 14; y < h * 0.8; y += 22) {
+        c.strokeStyle = "rgba(38,34,28,0.44)";
+        c.lineWidth = 2 + r() * 3;
+        c.beginPath();
+        for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * 0.05 + y) * 4);
+        c.stroke();
       }
-      // Subtle mossy dark wet waterline base patina
-      c.fillStyle = "rgba(32,48,38,0.44)";
-      c.fillRect(0, h * 0.76, w, h * 0.24);
+      for (let i = 0; i < 2400; i++) {
+        const g = 64 + Math.floor(r() * 94);
+        c.fillStyle = `rgba(${g + 6},${Math.round(g * 0.94)},${Math.round(g * 0.82)},0.38)`;
+        c.beginPath(); c.ellipse(r() * w, r() * h, 4 + r() * 14, 2.5 + r() * 7, r() * 0.4, 0, PI * 2); c.fill();
+      }
     });
+    // Smoothly shaded weathered sedimentary coastal rock material (no crisp low-poly paper facets up close!)
     const mCoastalRock = new T.MeshStandardMaterial({ map: boulderTex, roughness: 0.94, metalness: 0.0 });
-    const rockGeo = new T.DodecahedronGeometry(1.0, 1);
-    const rPos = rockGeo.attributes.position;
-    for (let i = 0; i < rPos.count; i++) {
-      const vx = rPos.getX(i), vy = rPos.getY(i), vz = rPos.getZ(i);
-      const n = 0.82 + 0.26 * Math.sin(vx * 3.1 + vz * 2.4) + 0.16 * Math.cos(vy * 4.2 - vx * 2.1);
-      rPos.setXYZ(i, vx * n * 1.25, vy * n * 0.58, vz * n * 1.05);
-    }
-    rockGeo.computeVertexNormals();
 
-    const rockCoords = [
-      [68, -22, 2.2], [62, -26, 2.5], [55, -31, 2.1], [44, -36, 2.4], [34, -40, 2.5],
-      [25, -44, 2.1], [75, -17, 2.0], [83, -10, 2.2], [86, 4, 2.1], [78, 18, 2.0],
-      [62, 14, 2.2], [46, 6, 2.1], [32, -8, 2.3], [16, -15, 2.2], [11, -24, 2.0],
-      [35, -18, 1.9], [31, -22, 2.1], [28, -26, 1.8], [58, -14, 1.8],
+    // 3 sculpted angular stratified boulder templates: broad flat-topped slab, chunky coastal ledge block, angular cap boulder
+    const makeRockGeo = (sx0, sy0, sz0, seedOff, flatTop = false) => {
+      const g = new T.DodecahedronGeometry(1.0, 1);
+      const pos = g.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const vx = pos.getX(i), vy = pos.getY(i), vz = pos.getZ(i);
+        const n = 0.80 + 0.24 * Math.sin(vx * 3.3 + vz * 2.7 + seedOff) + 0.16 * Math.cos(vy * 4.5 - vx * 2.2 + seedOff);
+        let yOut = vy * n * sy0;
+        if (flatTop && yOut > sy0 * 0.56) yOut = sy0 * 0.56 + (yOut - sy0 * 0.56) * 0.25;
+        pos.setXYZ(i, vx * n * sx0, yOut, vz * n * sz0);
+      }
+      g.computeVertexNormals();
+      return g;
+    };
+    const rockSlabGeo = makeRockGeo(1.42, 0.52, 1.12, 0.4, true);
+    const rockBlockGeo = makeRockGeo(1.18, 0.68, 0.96, 2.1, true);
+    const rockCapGeo = makeRockGeo(0.95, 0.64, 0.84, 4.7, false);
+
+    // Continuous multi-tier rock bank polylines tracing EVERY shoreline bank + the iconic tilted layered rock dike separating RC bay & main lagoon! (09.jpg, 28.jpg)
+    const rockBanks = [
+      // South-West Grand Aquarium shoreline (massive 3-tier stacked boulders! 08.jpg, 09.jpg, 28.jpg)
+      { pts: [[86, -18], [76, -22], [66, -26], [56, -32], [44, -38], [34, -44], [24, -52], [18, -62]], step: 3.1, tiers: 3, scale: 1.95 },
+      // Layered rocky promontory / dike separating RC Boat Bay from Main Lagoon (very prominent in 09.jpg & 28.jpg!)
+      { pts: [[37, -14], [34, -19], [31, -24], [28, -29], [24, -35]], step: 2.3, tiers: 3, scale: 1.75 },
+      // East shore flanking RC Boat Bay & Promenade (kept clean of the 23.jpg viewing railing! 09.jpg, 23.jpg)
+      { pts: [[26, -14.0], [16, -15.8], [8, -20.5], [11, -27], [17, -36], [19, -46]], step: 3.2, tiers: 2, scale: 1.50 },
+      // North & West shores facing Lakeside Chill & Arcades (08.jpg, 28.jpg)
+      { pts: [[34, -2], [44, 7], [58, 13], [70, 22], [84, 24], [89, 13], [91, -2], [87, -14]], step: 3.6, tiers: 2, scale: 1.65 },
     ];
-    for (const [rx, rz, rs] of rockCoords) {
-      const wx = sx(rx);
-      const a0 = rand() * PI;
-      pushInst(gLagoon, rockGeo, mCoastalRock, wx, Y_WATER + 0.12, rz, rs * 1.15, rs * 0.72, rs * 0.92, (rand() - 0.5) * 0.2, a0, (rand() - 0.5) * 0.2);
-      pushInst(gLagoon, rockGeo, mCoastalRock, wx + (rand() - 0.5) * rs * 0.9, Y_WATER + 0.24, rz + (rand() - 0.5) * rs * 0.8,
-        rs * 0.74, rs * 0.56, rs * 0.68, (rand() - 0.5) * 0.3, a0 + 1.1, (rand() - 0.5) * 0.25);
+    for (const bank of rockBanks) {
+      for (let seg = 0; seg < bank.pts.length - 1; seg++) {
+        const [x0, z0] = bank.pts[seg], [x1, z1] = bank.pts[seg + 1];
+        const len = Math.hypot(x1 - x0, z1 - z0);
+        const dirA = Math.atan2(x1 - x0, z1 - z0);
+        const nSteps = Math.max(1, Math.round(len / bank.step));
+        for (let k = 0; k < nSteps; k++) {
+          const f = (k + 0.5) / nSteps;
+          const bx = sx(x0 + (x1 - x0) * f);
+          const bz = z0 + (z1 - z0) * f;
+          const sc = bank.scale * (0.86 + rand() * 0.34);
+          // Tier 1: Wide submerged foundation boulder grounded directly on Y_LAGOON_FLOOR (visible right through translucent emerald water!)
+          pushInst(
+            gLagoon, rockSlabGeo, mCoastalRock,
+            bx + (rand() - 0.5) * 0.9, Y_LAGOON_FLOOR + 0.28, bz + (rand() - 0.5) * 0.9,
+            sc * 1.32, sc * 0.62, sc * 1.15,
+            (rand() - 0.5) * 0.14, dirA + (rand() - 0.5) * 0.5, (rand() - 0.5) * 0.14,
+          );
+          // Tier 2: Interlocking tilted stratified coastal ledge rising cleanly out of waterline (y = 0.68..1.25 m)
+          pushInst(
+            gLagoon, rockBlockGeo, mCoastalRock,
+            bx + (rand() - 0.5) * 0.55, Y_WATER + 0.22 + rand() * 0.18, bz + (rand() - 0.5) * 0.55,
+            sc * 1.02, sc * 0.78, sc * 0.94,
+            0.14 + (rand() - 0.5) * 0.22, dirA + (rand() - 0.5) * 0.7, (rand() - 0.5) * 0.24,
+          );
+          // Tier 3: Stacked upper cap boulders cresting smoothly along the Grand Aquarium bank & RC rock dike!
+          if (bank.tiers >= 3 && (k % 2 === 0 || rand() < 0.58)) {
+            pushInst(
+              gLagoon, rockCapGeo, mCoastalRock,
+              bx + (rand() - 0.5) * 0.45, Y_WATER + 0.72 + rand() * 0.28, bz + (rand() - 0.5) * 0.45,
+              sc * 0.76, sc * 0.68, sc * 0.74,
+              (rand() - 0.5) * 0.26, dirA + 0.8 + rand() * 1.2, (rand() - 0.5) * 0.24,
+            );
+          }
+        }
+      }
     }
   }
 
@@ -1957,66 +2046,81 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
   }
 
   // =========================================================================
-  // 8. CABLE CAR WATERFRONT STATION (4-BAY LAUNCH HALL, LIT BLUE MACHINERY, RIGHT-TO-LEFT "酒打跌俊財張牌日",
-  //    CORRUGATED DAI PAI DONG STALLS, FRONT-FACING CLOCK TOWER + 2-STOREY OLD HK SHOPHOUSES & 20 GONDOLAS! F10-F12, F15-F16)
+  // 8. CABLE CAR WATERFRONT STATION (TALL WIDE DEEP BLUE MACHINERY HALL + ENTERING/EXITING RED & GREEN CABINS,
+  //    PACKED GREEN CORRUGATED DAI PAI DONG STALLS, STRIPED CANOPIES & TENTS, "酒打跌俊財張牌日", CLOCK TOWER + OLD HK SHOPHOUSES! 24.jpg)
   // =========================================================================
   const ccClose = new T.Group();
   ccClose.position.set(CC_X, Y_WF, CC_Z);
   ccClose.rotation.y = -CC_AZ;
   gCableStation.add(ccClose);
 
-  // Exterior 4-bay powder-blue diagonal steel truss portal matching the 3 white columns (24.jpg! F11)
-  for (const bx of [-9.8, -3.25, 3.25, 9.8]) {
-    addBox(ccClose, mats.mSteelTrussBlue, bx - 1.35, 14.0, -11.2, 0.22, 4.4, 0.22, 0, 0, 0.65);
-    addBox(ccClose, mats.mSteelTrussBlue, bx + 1.35, 14.0, -11.2, 0.22, 4.4, 0.22, 0, 0, -0.65);
+  // Raised upper 4-bay powder-blue diagonal steel V-truss portal spanning y = 15.2..17.65 (leaves wide 6.6m clear vertical opening! 24.jpg)
+  for (const bx of [-10.8, -3.6, 3.6, 10.8]) {
+    addBox(ccClose, mats.mSteelTrussBlue, bx - 1.55, 16.42, -11.4, 0.20, 3.4, 0.20, 0, 0, 0.78);
+    addBox(ccClose, mats.mSteelTrussBlue, bx + 1.55, 16.42, -11.4, 0.20, 3.4, 0.20, 0, 0, -0.78);
   }
-  // Illuminated open launch-hall interior: ceiling strip lights, powder-blue conveyor gantry & 4 overhead drive bullwheels (24.jpg! F11, F15)
-  const mHallLight = new T.MeshStandardMaterial({ color: "#eef6f4", emissive: "#d8ece4", emissiveIntensity: 0.48, roughness: 0.4 });
-  for (const lz of [-6.0, 0.0, 6.0]) {
-    addBox(ccClose, mHallLight, 0, 16.65, lz, 22.0, 0.16, 0.72);
-    addBox(ccClose, mats.mSteelTrussBlue, 0, 15.6, lz, 25.0, 0.42, 0.40);
-    for (const gx of [-9.5, -3.2, 3.2, 9.5]) {
-      addBox(ccClose, mats.mSteelTrussBlue, gx, 14.1, lz, 0.28, 2.8, 0.28);
+  // Deeply recessed machinery hall interior (y = 8.6..17.8, z = -10.5..+11.4): prominent royal-blue steel haulage gantries,
+  // guide-rail overhead cages, giant blue drive bullwheels, catwalks & warm interior work-light fixtures! (24.jpg!)
+  const mHallLight = new T.MeshStandardMaterial({ color: "#f6f2df", emissive: "#ffe6b4", emissiveIntensity: 0.65, roughness: 0.4 });
+  const mMachBlue = new T.MeshStandardMaterial({ color: "#1d5fa8", roughness: 0.36, metalness: 0.48 });
+  const mMachCyan = new T.MeshStandardMaterial({ color: "#3d82be", roughness: 0.38, metalness: 0.44 });
+  const mMachSafety = new T.MeshStandardMaterial({ color: "#d89c22", roughness: 0.46, metalness: 0.22 });
+  for (const lz of [-7.5, -1.5, 4.5, 9.5]) {
+    addBox(ccClose, mHallLight, 0, 17.55, lz, 25.0, 0.14, 0.56);
+    addBox(ccClose, mMachBlue, 0, 16.45, lz, 28.4, 0.48, 0.44);
+    addBox(ccClose, mMachCyan, 0, 14.35, lz, 28.0, 0.30, 0.30);
+    for (const gx of [-10.8, -3.6, 3.6, 10.8]) {
+      addBox(ccClose, mMachBlue, gx, 13.0, lz, 0.42, 8.2, 0.42);
+      addBox(ccClose, mMachCyan, gx + 1.4, 15.2, lz, 0.20, 3.2, 0.20, 0, 0, 0.62);
+      addBox(ccClose, mMachCyan, gx - 1.4, 15.2, lz, 0.20, 3.2, 0.20, 0, 0, -0.62);
     }
   }
-  // 4 cable-wheel drive machinery drums visible inside the 4 open launch bays!
-  const mMachinery = new T.MeshStandardMaterial({ color: "#3d6e96", roughness: 0.42, metalness: 0.46 });
-  for (const bx of [-9.5, -3.2, 3.2, 9.5]) {
-    addCyl(ccClose, mMachinery, bx, 14.0, -2.5, 1.15, 0.52, 0, 0, false);
-    addBox(ccClose, mats.mSteelTrussBlue, bx, 12.6, 2.2, 0.45, 5.2, 0.45);
+  // Giant twin cobalt-blue horizontal overhead haulage drive bullwheels, cable-guide tracks & safety catwalks visible right inside the mouth!
+  for (const bx of [-10.4, -3.5, 3.5, 10.4]) {
+    addCyl(ccClose, mMachBlue, bx, 15.2, -3.2, 1.95, 0.62, 0, 0, false);
+    addCyl(ccClose, mMachCyan, bx, 15.2, -3.2, 1.35, 0.85, 0, 0, false);
+    addCyl(ccClose, mMachBlue, bx, 15.2,  4.8, 2.25, 0.70, 0, 0, false);
+    // Overhead cabin guide-rail box girder running continuously out to the portal opening (z = -11.4..+9.5)
+    addBox(ccClose, mMachBlue, bx, 15.7, -1.0, 0.52, 0.56, 21.0);
+    // Steel catwalk + yellow safety rail along the machinery deck (24.jpg!)
+    addBox(ccClose, mats.mSteelDark, bx, 11.4, 1.5, 1.85, 0.16, 14.5);
+    addBox(ccClose, mMachSafety, bx, 12.25, -5.6, 1.85, 0.10, 0.10);
   }
-  // Launch platform safety rail
-  addBox(ccClose, mats.mGoldTrim, 0, 9.75, -11.6, 26.2, 0.14, 0.14);
-  for (let rx = -12.5; rx <= 12.6; rx += 2.5) {
-    addBox(ccClose, mats.mGoldTrim, rx, 9.35, -11.6, 0.10, 0.85, 0.10);
+  // Launch platform yellow safety balustrade across the entire 28.8 m opening
+  addBox(ccClose, mMachSafety, 0, 9.65, -11.6, 28.6, 0.14, 0.14);
+  for (let rx = -13.6; rx <= 13.7; rx += 2.2) {
+    addBox(ccClose, mMachSafety, rx, 9.15, -11.6, 0.09, 0.96, 0.09);
   }
-  // Pastel blush-pink Art Deco flanking wings with horizontal groove reveals & fine multi-pane green windows (24.jpg! F11)
+
+  // Pastel blush-pink Art Deco corner wings with horizontal groove reveals & fine multi-pane green windows (24.jpg!)
   const mPinkReveal = new T.MeshStandardMaterial({ color: "#bfa09a", roughness: 0.84 });
-  for (const stx of [-17.2, 17.2]) {
-    for (const gy of [9.0, 12.6, 16.0]) {
-      addBox(ccClose, mPinkReveal, stx, gy, -12.30, 8.2, 0.18, 0.14);
+  for (const stx of [-18.1, 18.1]) {
+    for (const gy of [8.8, 12.4, 16.0]) {
+      addBox(ccClose, mPinkReveal, stx, gy, -12.45, 7.0, 0.18, 0.14);
     }
-    for (const wy of [6.4, 10.6, 14.8]) {
-      addBox(ccClose, shopShowcaseMats[1], stx, wy, -12.22, 6.4, 1.72, 0.12);
-      addBox(ccClose, mClearShopGlass, stx, wy, -12.35, 6.6, 1.82, 0.08);
-      addBox(ccClose, mats.mVintageGreen, stx, wy + 0.94, -12.40, 7.0, 0.18, 0.26);
-      addBox(ccClose, mats.mVintageGreen, stx, wy - 0.94, -12.40, 7.0, 0.18, 0.26);
-      for (const mx of [-2.2, 0.0, 2.2]) {
-        addBox(ccClose, mats.mVintageGreen, stx + mx, wy, -12.40, 0.12, 1.85, 0.14);
+    for (const wy of [6.0, 10.6, 14.8]) {
+      addBox(ccClose, shopShowcaseMats[1], stx, wy, -12.38, 5.2, 1.75, 0.12);
+      addBox(ccClose, mClearShopGlass, stx, wy, -12.48, 5.4, 1.84, 0.08);
+      addBox(ccClose, mats.mVintageGreen, stx, wy + 0.94, -12.54, 5.8, 0.18, 0.26);
+      addBox(ccClose, mats.mVintageGreen, stx, wy - 0.94, -12.54, 5.8, 0.18, 0.26);
+      for (const mx of [-1.8, 0.0, 1.8]) {
+        addBox(ccClose, mats.mVintageGreen, stx + mx, wy, -12.54, 0.12, 1.86, 0.14);
       }
     }
   }
-  // Lower olive-green arcade clerestory multi-pane windows, green wave awning & VERBATIM RIGHT-TO-LEFT "酒打跌俊財張牌日" plaque (24.jpg! F10, F11)
-  addBox(ccClose, mats.mVintageGreen, 0, 8.34, -11.55, 26.8, 0.36, 1.65);
+  // Lower olive-green arcade clerestory multi-pane windows, projecting green corrugated awning, recessed dark-green lower arcade & VERBATIM RIGHT-TO-LEFT "酒打跌俊財張牌日" plaque (24.jpg!)
+  addBox(ccClose, mats.mVintageGreen, 0, 8.15, -11.65, 29.2, 0.36, 1.75);
   const clerestoryTex = hk.canvas(512, 128, (c, w, h) => {
     c.fillStyle = "#3a4e46"; c.fillRect(0, 0, w, h);
     c.fillStyle = "#88a49c";
     for (let x = 8; x < w; x += 28) for (let y = 10; y < h; y += 36) c.fillRect(x, y, 22, 28);
     c.strokeStyle = "#1a563c"; c.lineWidth = 4; c.strokeRect(2, 2, w - 4, h - 4);
   });
-  addBox(ccClose, new T.MeshStandardMaterial({ map: clerestoryTex, roughness: 0.42 }), 0, 7.12, -11.16, 24.4, 1.68, 0.16);
-  // CRITICAL FIX (F10): Traditional HK right-to-left plaque reads left-to-right as "酒打跌俊財張牌日" (verified 24.jpg!)
-  signPlane(ccClose, 4.9, 0.74, 0.4, 5.55, -11.16, PI, (c, w, h) => {
+  addBox(ccClose, new T.MeshStandardMaterial({ map: clerestoryTex, roughness: 0.42 }), 0, 6.95, -11.24, 27.6, 1.68, 0.16);
+  // Recessed dark-green vintage lower arcade fascia & shop shutters directly under the clerestory (24.jpg!)
+  addBox(ccClose, mats.mVintageGreen, 0, 5.88, -11.24, 28.4, 0.24, 0.34);
+  addBox(ccClose, mats.mKioskDark, 0, 4.45, -11.16, 26.8, 2.3, 0.14);
+  signPlane(ccClose, 5.2, 0.78, 0.4, 5.35, -11.30, PI, (c, w, h) => {
     c.fillStyle = "#ebe5d8"; c.fillRect(0, 0, w, h);
     c.strokeStyle = "#4c221c"; c.lineWidth = 8; c.strokeRect(5, 5, w - 10, h - 10);
     c.fillStyle = "#241814"; c.textAlign = "center"; c.textBaseline = "middle";
@@ -2024,25 +2128,57 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
     c.fillText("酒打跌俊財張牌日", w * 0.5, h * 0.54);
   }, { cw: 384, ch: 72 });
 
-  // Corrugated green-iron dai pai dong stalls with green-white striped awnings, OPEN lit counters, vintage posters, detailed AC fans & red phone booth (24.jpg! F11)
+  // PACKED GREEN CORRUGATED DAI PAI DONG STALLS, STRIPED CANOPIES, MARKET TENTS, UMBRELLAS & FOREGROUND RAILING!
+  // Eliminates the empty concrete apron in 24.jpg: 2 tight rows of 8 green tin stalls + 3 peaked market canopies + red umbrellas & Old HK side gateway!
   const corrugGreenTex = hk.canvas(256, 256, (c, w, h) => {
-    c.fillStyle = "#1d6b4c"; c.fillRect(0, 0, w, h);
-    for (let x = 0; x < w; x += 12) {
-      c.fillStyle = x % 24 === 0 ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.22)";
-      c.fillRect(x, 0, 6, h);
+    c.fillStyle = "#1b6244"; c.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 10) {
+      c.fillStyle = x % 20 === 0 ? "rgba(255,255,255,0.13)" : "rgba(0,0,0,0.24)";
+      c.fillRect(x, 0, 5, h);
     }
-    c.fillStyle = "rgba(30,22,16,0.18)"; c.fillRect(0, h * 0.85, w, h * 0.15);
+    // Weathered vintage colorful street poster collage strip along lower green iron wall (24.jpg!)
+    const posterCols = ["#d8c68a", "#c84638", "#e8e4d4", "#2e6ca8", "#e4a234", "#d86452"];
+    for (let i = 0; i < 6; i++) {
+      c.fillStyle = posterCols[i];
+      c.fillRect(14 + i * 38, h * 0.62, 28, 42);
+      c.fillStyle = "rgba(30,24,18,0.45)";
+      c.fillRect(18 + i * 38, h * 0.66, 20, 6);
+      c.fillRect(18 + i * 38, h * 0.72, 16, 4);
+    }
+    c.fillStyle = "rgba(26,20,14,0.22)"; c.fillRect(0, h * 0.88, w, h * 0.12);
   });
   corrugGreenTex.wrapS = corrugGreenTex.wrapT = T.RepeatWrapping;
   const mCorrugGreen = new T.MeshStandardMaterial({ map: corrugGreenTex, roughness: 0.62, metalness: 0.24 });
+
+  const corrugRoofTex = hk.canvas(256, 256, (c, w, h) => {
+    c.fillStyle = "#226c4c"; c.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 10) {
+      c.fillStyle = x % 20 === 0 ? "rgba(220,245,232,0.18)" : "rgba(12,36,24,0.28)";
+      c.fillRect(x, 0, 5, h);
+    }
+    for (let y = 0; y < h; y += 64) {
+      c.fillStyle = "rgba(18,30,22,0.24)"; c.fillRect(0, y, w, 3);
+    }
+  });
+  corrugRoofTex.wrapS = corrugRoofTex.wrapT = T.RepeatWrapping;
+  const mCorrugRoof = new T.MeshStandardMaterial({ map: corrugRoofTex, roughness: 0.56, metalness: 0.28 });
+
   const awningTex = hk.canvas(256, 128, (c, w, h) => {
     c.fillStyle = "#eef0ea"; c.fillRect(0, 0, w, h);
-    c.fillStyle = "#226e50";
+    c.fillStyle = "#1f6c4e";
     for (let x = 0; x < w; x += 20) c.fillRect(x, 0, 10, h);
   });
   awningTex.wrapS = awningTex.wrapT = T.RepeatWrapping;
-  const mStripedAwning = new T.MeshStandardMaterial({ map: awningTex, roughness: 0.56, metalness: 0.16 });
-  // Detailed open dai pai dong cooked-food counter showcase texture (replaces pure black box! 24.jpg! F11)
+  const mStripedAwning = new T.MeshStandardMaterial({ map: awningTex, roughness: 0.56, metalness: 0.16, side: T.DoubleSide });
+
+  const redTentTex = hk.canvas(256, 128, (c, w, h) => {
+    c.fillStyle = "#b82428"; c.fillRect(0, 0, w, h);
+    c.fillStyle = "#f2ece0";
+    for (let x = 0; x < w; x += 32) c.fillRect(x, 0, 8, h);
+  });
+  redTentTex.wrapS = redTentTex.wrapT = T.RepeatWrapping;
+  const mRedTent = new T.MeshStandardMaterial({ map: redTentTex, roughness: 0.62, side: T.DoubleSide });
+
   const stallOpenTex = hk.canvas(256, 128, (c, w, h) => {
     const g = c.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, "#382c22"); g.addColorStop(0.55, "#886c48"); g.addColorStop(1, "#c8beb0");
@@ -2055,7 +2191,7 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
     }
   });
   const mStallOpen = new T.MeshStandardMaterial({ map: stallOpenTex, emissive: "#ffdca0", emissiveMap: stallOpenTex, emissiveIntensity: 0.36, roughness: 0.68 });
-  // Detailed AC condenser grille texture (round wire fan mesh, NOT cartoonish black square eye! 24.jpg! F11)
+
   const acGrilleTex = hk.canvas(128, 96, (c, w, h) => {
     c.fillStyle = "#d8d6ce"; c.fillRect(0, 0, w, h);
     c.strokeStyle = "#8a8880"; c.lineWidth = 4; c.strokeRect(3, 3, w - 6, h - 6);
@@ -2066,14 +2202,19 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
   });
   const mAcUnit = new T.MeshStandardMaterial({ map: acGrilleTex, roughness: 0.64, metalness: 0.25 });
 
+  // Back Row (against lower station wall, z = -14.8): 4 wide packed corrugated green stalls + pitched roofs + exhaust ducts + "王茶金"
   for (const [kx, kz, plaque] of [
-    [11.0, -15.5, "王茶金"], [3.8, -15.5, null], [-3.8, -15.5, null], [-11.0, -15.5, null],
+    [11.4, -14.8, "王茶金"], [3.8, -14.8, null], [-3.8, -14.8, null], [-11.4, -14.8, null],
   ]) {
-    addBox(ccClose, mCorrugGreen, kx, 1.85, kz, 5.26, 3.74, 3.86);
-    addBox(ccClose, mStallOpen, kx, 1.55, kz - 1.96, 4.2, 2.0, 0.12);
-    addBox(ccClose, mStripedAwning, kx, 3.82, kz - 1.52, 5.4, 0.12, 2.1, 0, 0.28, 0);
+    addBox(ccClose, mCorrugGreen, kx, 1.92, kz, 6.5, 3.84, 4.4);
+    addBox(ccClose, mStallOpen, kx, 1.55, kz - 2.22, 5.1, 2.05, 0.12);
+    // Sloped corrugated green tin roof + projecting striped canvas awning (24.jpg!)
+    addBox(ccClose, mCorrugRoof, kx, 4.02, kz - 0.1, 6.9, 0.16, 4.9, 0, 0.14, 0);
+    addBox(ccClose, mStripedAwning, kx, 3.74, kz - 2.75, 6.7, 0.10, 2.2, 0, 0.28, 0);
+    // Cylindrical exhaust hood duct on stall roof
+    addCyl(ccClose, mats.mSteelWhite, kx + 1.8, 4.55, kz + 0.6, 0.34, 0.95, 0, 0, false);
     if (plaque) {
-      signPlane(ccClose, 3.6, 0.88, kx, 3.18, kz - 2.00, PI, (c, w, h) => {
+      signPlane(ccClose, 3.8, 0.90, kx, 3.22, kz - 2.28, PI, (c, w, h) => {
         c.fillStyle = "#f2efe4"; c.fillRect(0, 0, w, h);
         c.strokeStyle = "#1d6d4e"; c.lineWidth = 8; c.strokeRect(6, 6, w - 12, h - 12);
         c.fillStyle = "#184634"; c.textAlign = "center"; c.textBaseline = "middle";
@@ -2081,37 +2222,79 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
         c.fillText(plaque, w * 0.5, h * 0.54);
       }, { cw: 256, ch: 80 });
     } else {
-      addBox(ccClose, mats.mClockWhite, kx, 3.15, kz - 1.98, 3.8, 0.62, 0.08);
-      addBox(ccClose, mats.mVintageGreen, kx, 3.48, kz - 2.00, 3.9, 0.10, 0.10);
+      addBox(ccClose, mats.mClockWhite, kx, 3.18, kz - 2.25, 4.6, 0.64, 0.08);
+      addBox(ccClose, mats.mVintageGreen, kx, 3.52, kz - 2.27, 4.7, 0.10, 0.10);
     }
   }
-  for (const [kx, kz] of [[-6.5, -22.0], [5.5, -22.0]]) {
-    addBox(ccClose, mCorrugGreen, kx, 1.85, kz, 5.26, 3.74, 3.86);
-    addBox(ccClose, mStallOpen, kx, 1.55, kz - 1.96, 4.0, 1.8, 0.12);
-    addBox(ccClose, mStripedAwning, kx, 3.82, kz - 1.48, 5.4, 0.12, 2.0, 0, 0.28, 0);
+  // Front Row (packing mid-forecourt wall-to-wall, z = -21.2): 4 dense corrugated green stalls + pitched roofs + striped canopies + rooftop AC fans!
+  for (const [kx, kz] of [[10.2, -21.2], [3.2, -21.2], [-3.6, -21.2], [-10.8, -21.2]]) {
+    addBox(ccClose, mCorrugGreen, kx, 1.88, kz, 6.0, 3.76, 4.4);
+    addBox(ccClose, mStallOpen, kx, 1.52, kz - 2.22, 4.6, 1.95, 0.12);
+    addBox(ccClose, mCorrugRoof, kx, 3.98, kz - 0.1, 6.4, 0.16, 4.9, 0, 0.14, 0);
+    addBox(ccClose, mStripedAwning, kx, 3.68, kz - 2.75, 6.2, 0.10, 2.2, 0, 0.28, 0);
+    addBox(ccClose, mAcUnit, kx - 1.4, 4.42, kz - 0.5, 1.15, 0.85, 0.64);
+    addBox(ccClose, mAcUnit, kx + 1.3, 4.42, kz - 0.5, 1.15, 0.85, 0.64);
   }
-  for (const [ax, az] of [[-7.6, -21.6], [-5.2, -21.6], [4.4, -21.8], [6.6, -21.8]]) {
-    addBox(ccClose, mAcUnit, ax, 4.15, az, 1.15, 0.85, 0.62);
+  // Foreground Peaked Market Canopies / Tents & Cafe Umbrellas packing the lower terrace (z = -26.2..-28.4, 24.jpg!)
+  const tentRoofGeo = new T.ConeGeometry(2.85, 1.35, 4);
+  tentRoofGeo.rotateY(PI / 4);
+  for (const [tx, tz, matTent] of [
+    [7.4, -26.4, mStripedAwning],
+    [0.2, -26.8, mCorrugRoof],
+    [-7.2, -26.4, mRedTent],
+    [-14.2, -24.2, mStripedAwning],
+  ]) {
+    const tCone = new T.Mesh(tentRoofGeo, matTent);
+    tCone.position.set(tx, 3.45, tz);
+    ccClose.add(tCone);
+    for (const dx of [-1.75, 1.75]) for (const dz of [-1.75, 1.75]) {
+      addCyl(ccClose, mats.mSteelWhite, tx + dx, 1.45, tz + dz, 0.055, 2.9, 0, 0, false);
+    }
+    // Market counter / wooden stall table tucked under each tent
+    addBox(ccClose, mats.mSandstoneWarm, tx, 0.56, tz, 2.4, 0.92, 1.15);
   }
-  // Classic red Hong Kong K6 telephone kiosk beside the right stairs (24.jpg!)
-  addBox(ccClose, new T.MeshStandardMaterial({ color: "#b61c1c", roughness: 0.42 }), -14.8, 1.25, -17.6, 0.95, 2.45, 0.95);
-  addBox(ccClose, mClearShopGlass, -14.8, 1.35, -18.08, 0.68, 1.65, 0.06);
+  // Red cafe umbrellas + outdoor dining tables flanking the forecourt & classic red HK K6 telephone kiosk (24.jpg!)
+  const mRedCanopy = new T.MeshStandardMaterial({ color: "#c42228", roughness: 0.58, side: T.DoubleSide });
+  for (const [ux, uz] of [[-14.6, -15.4], [-13.4, -28.0], [13.2, -26.5], [3.8, -28.0]]) {
+    addCyl(ccClose, mats.mSteelDark, ux, 1.45, uz, 0.045, 2.9, 0, 0, false);
+    const umb = new T.Mesh(new T.ConeGeometry(1.85, 0.55, 8), mRedCanopy);
+    umb.position.set(ux, 2.92, uz);
+    ccClose.add(umb);
+    addCyl(ccClose, mats.mClockWhite, ux, 0.72, uz, 0.58, 0.08, 0, 0, false);
+  }
+  addBox(ccClose, new T.MeshStandardMaterial({ color: "#b61c1c", roughness: 0.42 }), -15.0, 1.25, -17.8, 0.95, 2.45, 0.95);
+  addBox(ccClose, mClearShopGlass, -15.0, 1.35, -18.28, 0.68, 1.65, 0.06);
+  // Foreground turquoise wrought-iron terrace railing bounding the dai pai dong market (24.jpg!)
+  addBox(ccClose, mats.mTealTrim, 0, 0.96, -29.6, 33.0, 0.10, 0.12);
+  addBox(ccClose, mats.mTealTrim, 0, 0.46, -29.6, 33.0, 0.08, 0.09);
+  for (let rx = -16.0; rx <= 16.1; rx += 2.0) {
+    addCyl(ccClose, mats.mTealTrim, rx, 0.50, -29.6, 0.045, 1.0, 0, 0, false);
+  }
+  // Ornate crimson-and-gold Old Hong Kong side archway edge flanking viewer-right (-X, 24.jpg!)
+  addBox(ccClose, mRedCanopy, -20.2, 3.2, -21.5, 0.75, 6.4, 0.75);
+  addBox(ccClose, mRedCanopy, -20.2, 3.2, -27.5, 0.75, 6.4, 0.75);
+  addBox(ccClose, mRedCanopy, -20.2, 6.1, -24.5, 1.15, 0.95, 7.6);
+  addBox(ccClose, mats.mGoldTrim, -20.2, 6.72, -24.5, 1.45, 0.34, 8.2);
 
-  // Rear (+Z) & side (+/-X) architectural articulation on Cable Car Station with multi-pane green windows (90° eye-street! F19)
+  // Rear (+Z) & side (+/-X) architectural articulation on Cable Car Station with plinth dado & multi-pane green windows (90° eye-street/near!)
   const mCcSideWin = new T.MeshStandardMaterial({ map: clerestoryTex, roughness: 0.40 });
-  for (const gy of [4.2, 8.8, 13.0]) {
-    addBox(ccClose, mPinkReveal, 0, gy, 14.12, 41.6, 0.22, 0.16);
-    addBox(ccClose, mPinkReveal, -21.12, gy, 1.5, 0.16, 0.22, 24.6);
-    addBox(ccClose, mPinkReveal,  21.12, gy, 1.5, 0.16, 0.22, 24.6);
+  addBox(ccClose, mats.mPodiumWall, -21.64, 0.62, 1.5, 0.22, 1.24, 25.0);
+  addBox(ccClose, mats.mPodiumWall,  21.64, 0.62, 1.5, 0.22, 1.24, 25.0);
+  for (const gy of [1.3, 4.2, 8.8, 13.0]) {
+    addBox(ccClose, mPinkReveal, 0, gy, 14.16, 42.8, 0.22, 0.16);
+    addBox(ccClose, mPinkReveal, -21.64, gy, 1.5, 0.16, 0.22, 24.8);
+    addBox(ccClose, mPinkReveal,  21.64, gy, 1.5, 0.16, 0.22, 24.8);
   }
   for (let rx = -16; rx <= 16; rx += 8) {
-    addBox(ccClose, mCcSideWin, rx, 6.2, 14.14, 4.4, 2.2, 0.18);
-    addBox(ccClose, mCcSideWin, rx, 11.2, 14.14, 4.4, 2.2, 0.18);
+    addBox(ccClose, mCcSideWin, rx, 6.2, 14.18, 4.4, 2.2, 0.18);
+    addBox(ccClose, mCcSideWin, rx, 11.2, 14.18, 4.4, 2.2, 0.18);
   }
   for (const sz of [-6.0, 2.0, 9.0]) {
-    addBox(ccClose, mCcSideWin, -21.14, 6.2, sz, 0.18, 2.2, 4.2);
-    addBox(ccClose, mCcSideWin, -21.14, 11.2, sz, 0.18, 2.2, 4.2);
-    addBox(ccClose, mCcSideWin,  21.14, 11.2, sz, 0.18, 2.2, 4.2);
+    addBox(ccClose, mCcSideWin, -21.66, 2.7, sz, 0.18, 1.9, 4.2);
+    addBox(ccClose, mCcSideWin, -21.66, 6.2, sz, 0.18, 2.2, 4.2);
+    addBox(ccClose, mCcSideWin, -21.66, 11.2, sz, 0.18, 2.2, 4.2);
+    addBox(ccClose, mCcSideWin,  21.66, 2.7, sz, 0.18, 1.9, 4.2);
+    addBox(ccClose, mCcSideWin,  21.66, 11.2, sz, 0.18, 2.2, 4.2);
   }
 
   // OLD HONG KONG CLOCK TOWER (FRONT-FACING LOUVERED CLOCK + 5×7 GREEN-MULLION WINDOW!)
@@ -2268,6 +2451,18 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
       pushInst(gCableStation, cabinGeo, mats.mSteelWhite, gp.pos.x, gp.pos.y, gp.pos.z, 1, 1, 1, 0, -CC_AZ, 0);
       pushInst(gCableStation, roofCapGeo, mats.mGondolaRoofs[gp.colorIdx], gp.pos.x, gp.pos.y - 1.72, gp.pos.z, 1, 1, 1, 0, -CC_AZ, 0);
       pushInst(gCableStation, glassBarrelGeo, mGondolaGlass, gp.pos.x, gp.pos.y - 2.52, gp.pos.z, 1, 1, 1, 0, -CC_AZ, 0);
+    }
+    // 4 sculpted Blender red & green cable-car cabins actively entering & exiting the tall Cable Car Terminus machinery hall along the 4 haulage tracks! (verified 24.jpg!)
+    // Local +X = viewer LEFT (green cabin inside left bay), Local -X = viewer RIGHT (vivid crimson-red cabin prominently exiting mouth like #242!)
+    for (const [lx, ly, lz, colorIdx] of [
+      [ 10.2, 15.3, -6.5, 3], // emerald-green roof cabin inside left bay
+      [  3.6, 15.3,  1.2, 3], // emerald-green roof cabin turning inside left-center machinery hall
+      [ -3.6, 15.6, -15.6, 0], // bright crimson-red roof cabin prominently exiting right-center bay into sunlight!
+      [-10.2, 15.3, -4.5, 0], // crimson-red roof cabin emerging from far-right bay
+    ]) {
+      pushInst(ccClose, cabinGeo, mats.mSteelWhite, lx, ly, lz, 1, 1, 1, 0, 0, 0);
+      pushInst(ccClose, roofCapGeo, mats.mGondolaRoofs[colorIdx], lx, ly - 1.72, lz, 1, 1, 1, 0, 0, 0);
+      pushInst(ccClose, glassBarrelGeo, mGondolaGlass, lx, ly - 2.52, lz, 1, 1, 1, 0, 0, 0);
     }
   }
 

@@ -114,50 +114,81 @@ window.buildOceanParkLandscaping = function buildOceanParkLandscaping(ctx) {
     g.broadleaf(sx(60.5) + Math.cos(a) * 3.8, Y_PLAZA + 7.65, 56.2 + Math.sin(a) * 3.8, 1.45, { kind: "shrub", spread: 3.2, seed: 290 + k });
   }
 
-  // C. Varied Subtropical Broadleaf & Feathery Trees across Plaza, Arcades, Lagoon & East Waterfront
-  // Verified positions from 01.jpg, 04.jpg, 08.jpg, 09.jpg, 10.jpg, 15.jpg, 24.jpg!
+  // C. Lush Subtropical Broadleaf & Feathery Trees Enveloping the Entire Visitor Zone & Merging into Rear Hillside!
+  // Verified positions from 01.jpg, 04.jpg, 08.jpg, 09.jpg, 10.jpg, 15.jpg, 24.jpg, 28.jpg!
   const gardenTrees = [
-    // Entrance Forecourt west & east shade flanks (01.jpg, 15.jpg)
-    [sx(110.5), Y_PLAZA, 134.0, 7.8, "airy",    5.8, 101],
-    [sx(112.0), Y_PLAZA, 118.0, 7.2, "olive",   5.2, 102],
-    [sx(40.5),  Y_PLAZA, 132.0, 8.2, "big",     6.2, 103],
-    [sx(42.5),  Y_PLAZA, 118.0, 7.0, "airy",    5.2, 104],
-    [sx(41.5),  Y_PLAZA,  95.0, 7.4, "feather", 5.8, 105],
-    [sx(108.5), Y_PLAZA,  94.0, 7.0, "olive",   5.0, 106],
-    // Waterfront Promenade & Arcade flanks (04.jpg)
-    [sx(84.0),  Y_PLAZA,  62.0, 6.8, "airy",    5.0, 107],
-    [sx(70.0),  Y_PLAZA,  46.0, 6.4, "feather", 4.8, 108],
-    [sx(14.0),  Y_PLAZA,  -4.0, 7.6, "big",     5.8, 109],
-    // Grand Aquarium iconic broad-canopy dark green tree on east shoulder (clearly visible in 08.jpg & 09.jpg!)
-    [sx(44.0),  Y_PLAZA, -50.5, 9.6, "olive",   8.6, 110],
-    [sx(28.0),  Y_PLAZA, -80.0, 8.4, "big",     6.8, 111],
-    [sx(10.0),  Y_PLAZA, -76.0, 8.2, "feather", 6.4, 112],
-    [sx(108.0), Y_PLAZA, -38.0, 7.4, "airy",    5.4, 113],
-    // East Waterfront, Sea Life Carousel, Old Hong Kong Archway & Lush East Plaza Canopy (10.jpg, 26.jpg! F17, F19)
-    [sx(-14.0), Y_WF,    -14.0, 8.6, "big",     6.8, 114],
-    [sx(-44.0), Y_WF,    -22.0, 9.2, "feather", 7.2, 115],
-    [sx(-54.0), Y_WF,    -34.0, 9.8, "big",     7.8, 116],
-    [sx(-62.0), Y_WF,    -46.0, 9.4, "olive",   7.2, 117],
-    [sx(-86.0), Y_WF,    -52.0, 8.8, "airy",    6.6, 118],
-    [sx(-48.0), Y_WF,    -78.0, 9.6, "big",     7.6, 119],
-    [sx(-52.0), Y_WF,     16.0, 9.2, "feather", 7.4, 120],
-    [sx(-72.0), Y_WF,     22.0, 9.4, "big",     7.8, 124],
-    [sx(-96.0), Y_WF,     24.0, 9.0, "olive",   7.4, 125],
-    [sx(-120.0), Y_WF,    24.0, 9.2, "big",     7.6, 126],
-    [sx(-34.0), Y_WF,     12.0, 8.6, "airy",    6.8, 127],
-    // Cable Car Waterfront Station lush foreground umbrella tree (24.jpg) — STRICTLY OUTSIDE CC building wall (fixes F17 collision!)
-    [sx(-124.0), Y_WF,   -32.0, 8.8, "big",     7.4, 121],
-    [sx(-138.0), Y_WF,   -26.0, 8.2, "olive",   6.2, 122],
-    [sx(-138.0), Y_WF,    14.0, 8.4, "airy",    6.2, 123],
+    // Entrance Forecourt west & east shade groves (01.jpg, 15.jpg, 21.jpg)
+    [sx(113.5), Y_PLAZA, 152.0, 8.6, "big",     6.8, 100],
+    [sx(110.5), Y_PLAZA, 134.0, 8.4, "airy",    6.4, 101],
+    [sx(112.0), Y_PLAZA, 118.0, 7.8, "olive",   6.0, 102],
+    [sx(108.5), Y_PLAZA,  94.0, 8.0, "olive",   6.2, 106],
+    [sx(42.5),  Y_PLAZA, 148.0, 8.4, "feather", 6.6, 130],
+    [sx(40.5),  Y_PLAZA, 132.0, 8.8, "big",     6.8, 103],
+    [sx(42.5),  Y_PLAZA, 118.0, 7.8, "airy",    6.0, 104],
+    [sx(41.5),  Y_PLAZA,  95.0, 8.2, "feather", 6.4, 105],
+    // West & East Waterfront Arcade outer garden belts (04.jpg, 08.jpg)
+    [sx(118.0), Y_PLAZA,  64.0, 9.2, "big",     7.4, 131],
+    [sx(123.5), Y_PLAZA,  40.0, 9.4, "olive",   7.8, 132],
+    [sx(124.5), Y_PLAZA,  14.0, 9.6, "big",     8.0, 133],
+    [sx(124.5), Y_PLAZA, -14.0, 9.4, "feather", 7.8, 134],
+    [sx(118.0), Y_PLAZA, -36.0, 9.2, "airy",    7.4, 135],
+    [sx(84.0),  Y_PLAZA,  62.0, 7.4, "airy",    5.6, 107],
+    [sx(70.0),  Y_PLAZA,  46.0, 7.0, "feather", 5.4, 108],
+    [sx(32.0),  Y_PLAZA,  60.0, 8.8, "big",     7.2, 136],
+    [sx(14.0),  Y_PLAZA,  44.0, 9.0, "olive",   7.4, 137],
+    [sx(-4.0),  Y_PLAZA,  34.0, 8.6, "feather", 6.8, 138],
+    [sx(14.0),  Y_PLAZA,  -4.0, 8.4, "big",     6.8, 109],
+    // Grand Aquarium iconic broad-canopy woodland flanking left/east shoulder, west flank & rear hillside edge (08.jpg, 09.jpg, 28.jpg!)
+    [sx(44.0),  Y_PLAZA, -50.5, 10.4, "olive",  9.2, 110],
+    [sx(34.0),  Y_PLAZA, -60.0, 10.0, "big",    8.6, 139],
+    [sx(28.0),  Y_PLAZA, -80.0, 9.8,  "big",    8.4, 111],
+    [sx(10.0),  Y_PLAZA, -76.0, 9.4,  "feather", 7.8, 112],
+    [sx(108.0), Y_PLAZA, -38.0, 8.8,  "airy",   7.0, 113],
+    [sx(104.0), Y_PLAZA, -18.0, 8.4,  "olive",  6.8, 140],
+    [sx(114.0), Y_PLAZA, -78.0, 10.6, "big",    9.2, 141],
+    [sx(96.0),  Y_PLAZA, -112.0, 11.2, "olive", 9.6, 142],
+    [sx(66.0),  Y_PLAZA, -114.0, 11.0, "big",   9.4, 143],
+    [sx(36.0),  Y_PLAZA, -108.0, 10.6, "feather", 9.0, 144],
+    // East Waterfront, Applause Pavilion, Sea Life Carousel, Old Hong Kong & Rear Hillside Belt (10.jpg, 26.jpg, 28.jpg)
+    [sx(-14.0), Y_WF,    -14.0, 9.2,  "big",     7.6, 114],
+    [sx(-28.0), Y_WF,    -26.0, 9.4,  "olive",   7.8, 145],
+    [sx(-44.0), Y_WF,    -22.0, 9.6,  "feather", 7.8, 115],
+    [sx(-54.0), Y_WF,    -34.0, 10.2, "big",     8.4, 116],
+    [sx(-62.0), Y_WF,    -46.0, 9.8,  "olive",   8.0, 117],
+    [sx(-86.0), Y_WF,    -52.0, 9.4,  "airy",    7.6, 118],
+    [sx(-48.0), Y_WF,    -78.0, 10.6, "big",     8.8, 119],
+    [sx(-20.0), Y_WF,    -88.0, 10.8, "olive",   9.2, 146],
+    [sx(8.0),   Y_WF,    -94.0, 10.4, "big",     8.8, 147],
+    [sx(-78.0), Y_WF,    -72.0, 10.6, "feather", 8.8, 148],
+    [sx(-106.0), Y_WF,   -64.0, 10.4, "big",     8.6, 149],
+    [sx(-52.0), Y_WF,     16.0, 9.6,  "feather", 7.8, 120],
+    [sx(-72.0), Y_WF,     22.0, 9.8,  "big",     8.2, 124],
+    [sx(-96.0), Y_WF,     24.0, 9.4,  "olive",   7.8, 125],
+    [sx(-120.0), Y_WF,    24.0, 9.6,  "big",     8.0, 126],
+    [sx(-34.0), Y_WF,     12.0, 9.0,  "airy",    7.4, 127],
+    [sx(-24.0), Y_WF,     26.0, 9.2,  "olive",   7.6, 150],
+    [sx(-56.0), Y_WF,     32.0, 9.4,  "big",     7.8, 151],
+    [sx(-86.0), Y_WF,     33.0, 9.2,  "feather", 7.6, 152],
+    [sx(-114.0), Y_WF,    33.0, 9.6,  "olive",   8.0, 153],
+    // Cable Car Waterfront Station lush foreground umbrella trees & green grove framing BOTH flanks of the dai pai dong market! (24.jpg!)
+    // Strictly outside the widened 43.2m station walls & clear of left exterior pink staircase!
+    [sx(-90.0),  Y_WF,   -33.5, 9.2,  "big",     7.8, 154], // Prominent lush umbrella tree framing bottom-LEFT of 24.jpg!
+    [sx(-97.5),  Y_WF,   -38.5, 8.8,  "olive",   7.2, 155], // Secondary lush tree behind viewer-left railing
+    [sx(-124.0), Y_WF,   -34.0, 9.0,  "big",     7.6, 121], // Lush foreground tree on viewer-RIGHT of 24.jpg!
+    [sx(-136.0), Y_WF,   -26.0, 9.2,  "olive",   7.4, 122],
+    [sx(-138.0), Y_WF,    -6.0, 9.4,  "big",     7.6, 156],
+    [sx(-138.0), Y_WF,    14.0, 9.0,  "airy",    7.2, 123],
   ];
   for (const [tx, ty, tz, h, kind, spread, sd] of gardenTrees) {
     g.broadleaf(tx, ty, tz, h, { kind, spread, seed: sd });
   }
 
-  // Tall feathery coastal pine / casuarina-like conifer accents behind Old HK archway & Carousel (10.jpg, 26.jpg, 27.jpg!)
-  g.norfolk(sx(-64.0), Y_WF, -18.0, 11.2, { age: 0.45, spread: 3.4, seed: 201 });
-  g.norfolk(sx(-70.0), Y_WF, -14.0, 10.4, { age: 0.55, spread: 3.1, seed: 202 });
-  g.norfolk(sx(-88.0), Y_WF, -14.0, 11.6, { age: 0.50, spread: 3.6, seed: 203 });
+  // Tall feathery coastal pine / casuarina-like conifer accents behind Old HK archway, Carousel & Lagoon hillside (10.jpg, 26.jpg, 27.jpg!)
+  g.norfolk(sx(-64.0), Y_WF, -18.0, 11.4, { age: 0.45, spread: 3.5, seed: 201 });
+  g.norfolk(sx(-70.0), Y_WF, -14.0, 10.6, { age: 0.55, spread: 3.2, seed: 202 });
+  g.norfolk(sx(-88.0), Y_WF, -14.0, 11.8, { age: 0.50, spread: 3.6, seed: 203 });
+  g.norfolk(sx(118.0), Y_PLAZA, -56.0, 12.2, { age: 0.48, spread: 3.8, seed: 204 });
+  g.norfolk(sx(22.0),  Y_PLAZA, -68.0, 11.6, { age: 0.52, spread: 3.6, seed: 205 });
 
   // Giant Traveller's Palm / Fan Palm tropical foliage wall immediately LEFT of Clock Tower Colonnade (verified 26.jpg & 27.jpg! F17)
   // Clock Tower is at (sx(-81.5), -1.0); Colonnade extends to local x = -10.4 (world x = -169.4, z = -3.9).
@@ -191,51 +222,57 @@ window.buildOceanParkLandscaping = function buildOceanParkLandscaping(ctx) {
     g.broadleaf(sx(tx), Y_PLAZA + 4.65, tz, 1.85 + (i % 3) * 0.25, { kind: "shrub", spread: 3.0, seed: 300 + i });
   }
   const lagoonShrubs = [
-    [66, -28], [58, -34], [48, -40], [36, -46], [24, -48], [16, -34],
+    [76, -24], [66, -28], [58, -34], [48, -40], [36, -46], [24, -48], [16, -34],
     [14, -18], [26, -6], [42, 8], [62, 18], [82, 22], [90, 4], [88, -14],
+    [20, -56], [52, -37],
   ];
   for (let i = 0; i < lagoonShrubs.length; i++) {
     const [lx, lz] = lagoonShrubs[i];
-    g.fern(sx(lx), Y_PLAZA + 0.05, lz, 1.25, { fronds: 8, seed: 400 + i });
-    g.clump(sx(lx) + 0.8, Y_PLAZA + 0.05, lz - 0.6, i % 3 === 0 ? "orange" : "grass", 0.72, { count: 2, seed: 420 + i });
+    g.broadleaf(sx(lx), Y_PLAZA, lz, 2.0 + (i % 3) * 0.35, { kind: "shrub", spread: 2.8, seed: 360 + i });
+    g.fern(sx(lx) - 0.5, Y_PLAZA + 0.05, lz + 0.4, 1.35, { fronds: 9, seed: 400 + i });
+    g.clump(sx(lx) + 0.8, Y_PLAZA + 0.05, lz - 0.6, i % 3 === 0 ? "orange" : "grass", 0.78, { count: 2, seed: 420 + i });
   }
-  // Lush fern & shrub borders flanking the Old Hong Kong Archway & Dai Pai Dong railing (10.jpg, 24.jpg)
+  // Lush fern, shrub & flowering borders enveloping the Dai Pai Dong market foreground railing (24.jpg!)
+  for (let i = 0; i < 8; i++) {
+    const fx2 = sx(-96.0 - i * 4.2), fz2 = -31.5 - i * 1.15;
+    g.broadleaf(fx2, Y_WF, fz2, 2.1 + (i % 2) * 0.4, { kind: "shrub", spread: 2.8, seed: 440 + i });
+    g.fern(fx2 + 0.6, Y_WF + 0.05, fz2 - 0.5, 1.45, { fronds: 9, seed: 450 + i });
+    g.clump(fx2 - 0.5, Y_WF + 0.05, fz2 + 0.5, i % 2 ? "foxglove" : "grass", 0.88, { count: 3, seed: 470 + i });
+  }
+  // Soft perimeter shrub beds blending the feathered park rim naturally into surrounding greenery
+  for (let i = 0; i < 9; i++) {
+    g.broadleaf(sx(125.0), Y_PLAZA, -44.0 + i * 11.0, 2.5, { kind: "shrub", spread: 3.4, seed: 710 + i });
+  }
+  for (let i = 0; i < 8; i++) {
+    g.broadleaf(sx(-24.0 - i * 15.5), Y_WF, 35.5, 2.4, { kind: "shrub", spread: 3.6, seed: 730 + i });
+  }
   for (let i = 0; i < 6; i++) {
-    g.fern(sx(-98.0 - i * 4.5), Y_WF + 0.05, -28.5 - i * 1.1, 1.35, { fronds: 9, seed: 450 + i });
-    g.clump(sx(-96.0 - i * 4.5), Y_WF + 0.05, -27.5 - i * 1.1, i % 2 ? "foxglove" : "grass", 0.85, { count: 3, seed: 470 + i });
-  }
-  // Low streetside perimeter shrubs along the West (270°) & North East-Plaza edges grounding the podium curb softly (F18!)
-  for (let i = 0; i < 7; i++) {
-    g.broadleaf(sx(126.2), 0.35, -36.0 + i * 10.5, 2.3, { kind: "shrub", spread: 3.0, seed: 710 + i });
-  }
-  for (let i = 0; i < 6; i++) {
-    g.broadleaf(sx(-32.0 - i * 18.0), Y_WF, 35.5, 2.2, { kind: "shrub", spread: 3.4, seed: 730 + i });
+    g.broadleaf(sx(38.0), Y_PLAZA, 78.0 + i * 13.0, 2.4, { kind: "shrub", spread: 3.4, seed: 750 + i });
   }
 
   g.plant("waterfront_plaza");
 
-  // E. Viewer-Only Dense Continuous Nam Long Shan (Brick Hill) Subtropical Forest (terrain stays 0/0 on map! F17, F18)
+  // E. Viewer-Only Dense Continuous Nam Long Shan (Brick Hill) Subtropical Forest (terrain stays 0/0 on map!)
   if (isViewer) {
     const hillKinds = ["big", "olive", "feather", "airy"];
     const hillTreePts = [];
-    // Balanced continuous canopy blanket across the foreground & mid-ridge slope behind Grand Aquarium, Applause Pavilion & Cable Car
-    for (let hz = -98; hz >= -196; hz -= 22) {
-      for (let hx = 104; hx >= -134; hx -= 28) {
+    // Balanced continuous canopy blanket rising right behind Grand Aquarium, Applause Pavilion & Cable Car (comfortably inside 600k close budget!)
+    for (let hz = -108; hz >= -196; hz -= 28) {
+      for (let hx = 100; hx >= -130; hx -= 34) {
         const jx = ((Math.abs(hx * 17 + hz * 31) % 13) - 6) * 1.1;
         const jz = ((Math.abs(hx * 23 + hz * 11) % 11) - 5) * 1.1;
         const wx = sx(hx + jx), wz = hz + jz;
-        // Skip directly on top of Cable Car Pylon Pair 2 pads
         if (Math.hypot(wx - sx(-64.2), wz + 168.6) < 12.0) continue;
         const hy = hillHeight(wx, wz);
-        if (hy > 3.2) {
+        if (hy > 4.2) {
           const idx = hillTreePts.length;
-          hillTreePts.push([wx, hy - 0.8, wz, hillKinds[idx % hillKinds.length], 11.2 + (idx % 4) * 1.5]);
+          hillTreePts.push([wx, hy - 0.8, wz, hillKinds[idx % hillKinds.length], 12.0 + (idx % 4) * 1.5]);
         }
       }
     }
     for (let i = 0; i < hillTreePts.length; i++) {
       const [hx, hy, hz, kind, h] = hillTreePts[i];
-      g.broadleaf(hx, hy, hz, h, { kind, spread: h * 0.92, seed: 500 + i });
+      g.broadleaf(hx, hy, hz, h, { kind, spread: h * 1.04, seed: 500 + i });
     }
     g.plant("brick_hill_forest");
   }

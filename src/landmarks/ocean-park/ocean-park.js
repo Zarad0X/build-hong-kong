@@ -5,9 +5,10 @@
  * Coordinates: [114.174595, 22.24645], heading = 180° (+Z North/Main Entrance, -Z South/Grand Aquarium & Brick Hill,
  * +X West, -X East/Aqua City Lagoon & Cable Car Waterfront Station).
  * X = 0 aligns strictly with the Main Entrance Plaza & Wave Canopy ceremonial North-South axis.
- * Elevation datum: y = 0.0 m at Wong Chuk Hang / Ocean Park Rd coach level (~15.5 mPD);
- *                  y = 3.6 m at Aqua City Podium & Main Entrance Plaza (OSM way/96936302 height ~4 m);
- *                  y = 2.0 m at East Waterfront Plaza / Old Hong Kong / Sea Life Carousel ground level.
+ * Elevation datum: y = 0.00 m at surrounding Wong Chuk Hang / Ocean Park Rd street level (MapLibre basemap);
+ *                  y = 0.92 m at Aqua City Plaza deck (with 0.56 m recessed Lagoon basin y = 0.06..0.62 m);
+ *                  y = 0.16 m at East Waterfront Plaza / Old Hong Kong / Sea Life Carousel ground level.
+ * Outer perimeter slopes and vertex-alpha feathers seamlessly to y = 0.015 m over 16 m into the basemap.
  */
 window.buildOceanPark = function buildOceanPark(detail) {
   const T = window.THREE;
@@ -19,9 +20,10 @@ window.buildOceanPark = function buildOceanPark(detail) {
   const P = window.HK_PROPS;
   const PI = Math.PI;
 
-  const Y_PLAZA = 3.6;
-  const Y_WATER = 3.24;
-  const Y_WF = 2.0;
+  const Y_LAGOON_FLOOR = 0.06;
+  const Y_WATER = 0.62;
+  const Y_PLAZA = 0.92;
+  const Y_WF = 0.16;
 
   // Origin X shift: places Main Entrance Wave Canopy centerline (114.174595°E) strictly on X = 0.
   const OX = -77.9;
@@ -128,16 +130,231 @@ window.buildOceanPark = function buildOceanPark(detail) {
     return m;
   }
 
+  // Flat top-only polygon surface (zero thick extruded perimeter side slab!)
+  function addPolyTop(parent, mat, pts, yTop, holes = []) {
+    const sh = new T.Shape();
+    sh.moveTo(pts[0][0], -pts[0][1]);
+    for (let i = 1; i < pts.length; i++) sh.lineTo(pts[i][0], -pts[i][1]);
+    sh.closePath();
+    for (const hPts of holes) {
+      const hp = new T.Path();
+      hp.moveTo(hPts[0][0], -hPts[0][1]);
+      for (let i = 1; i < hPts.length; i++) hp.lineTo(hPts[i][0], -hPts[i][1]);
+      hp.closePath();
+      sh.holes.push(hp);
+    }
+    const g = new T.ShapeGeometry(sh);
+    g.rotateX(-PI / 2);
+    g.translate(0, yTop, 0);
+    const m = new T.Mesh(g, mat);
+    parent.add(m);
+    return m;
+  }
+
+  // Vertical wall strip along an open or closed polyline (used ONLY for the interior recessed Lagoon basin wall and internal Aqua City -> East Waterfront step!)
+  function addWallStrip(parent, mat, pts, yBot, yTop, closed = false, flip = false) {
+    const segs = closed ? pts.length : pts.length - 1;
+    const pos = [], uvs = [], idx = [];
+    let uAcc = 0;
+    for (let i = 0; i < segs; i++) {
+      const [x0, z0] = pts[i];
+      const [x1, z1] = pts[(i + 1) % pts.length];
+      const len = Math.hypot(x1 - x0, z1 - z0);
+      const base = i * 4;
+      pos.push(x0, yBot, z0, x1, yBot, z1, x1, yTop, z1, x0, yTop, z0);
+      uvs.push(uAcc, 0, uAcc + len, 0, uAcc + len, yTop - yBot, uAcc, yTop - yBot);
+      if (flip) idx.push(base, base + 2, base + 1, base, base + 3, base + 2);
+      else idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+      uAcc += len;
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+    g.setAttribute("uv", new T.Float32BufferAttribute(uvs, 2));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    const m = new T.Mesh(g, mat);
+    parent.add(m);
+    return m;
+  }
+
+  // Seamless 2-band RGBA vertex-alpha feathered ground apron around the outer boundary of the park.
+  // Eliminates ANY hard cut-slab edge on map.png / map-top.png / map-close.png by sloping gently to y = 0.015 m
+  // and fading vertex alpha smoothly from 1.0 -> 0.42 -> 0.0 over 16 m into the basemap!
+  function buildFeatheredSkirt(pts, yInnerFn, yMid, yOut, dMid, dOut, baseMat, outwardSign) {
+    const n = pts.length;
+    const pos = [], norm = [], uvs = [], col = [], idx = [];
+    const normals = [];
+    for (let i = 0; i < n; i++) {
+      const hasPrev = i > 0;
+      const hasNext = i < n - 1;
+      let nx = 0, nz = 0;
+      if (hasPrev) {
+        const dx = pts[i][0] - pts[i - 1][0], dz = pts[i][1] - pts[i - 1][1];
+        const l = Math.hypot(dx, dz) || 1;
+        nx += outwardSign * (dz / l); nz += outwardSign * (-dx / l);
+      }
+      if (hasNext) {
+        const dx = pts[i + 1][0] - pts[i][0], dz = pts[i + 1][1] - pts[i][1];
+        const l = Math.hypot(dx, dz) || 1;
+        nx += outwardSign * (dz / l); nz += outwardSign * (-dx / l);
+      }
+      const nl = Math.hypot(nx, nz) || 1;
+      const miter = (hasPrev && hasNext) ? Math.min(1.38, 1.0 / Math.max(0.55, nl * 0.5)) : 1.0;
+      normals.push([(nx / nl) * miter, (nz / nl) * miter]);
+    }
+    for (let i = 0; i < n; i++) {
+      const [x, z] = pts[i];
+      const [nx, nz] = normals[i];
+      const y0 = typeof yInnerFn === "function" ? yInnerFn(i) : yInnerFn;
+      const xm = x + nx * dMid, zm = z + nz * dMid;
+      const xo = x + nx * dOut, zo = z + nz * dOut;
+      pos.push(x, y0, z, xm, yMid, zm, xo, yOut, zo);
+      // Force strictly upward (0,1,0) vertex normals so daylight shading matches the flat deck 100% seamlessly with ZERO seam line!
+      norm.push(0, 1, 0, 0, 1, 0, 0, 1, 0);
+      uvs.push(x, -z, xm, -zm, xo, -zo);
+      if (far) {
+        col.push(1, 1, 1, 1.0, 0.78, 0.80, 0.84, 0.34, 0.56, 0.60, 0.66, 0.0);
+      } else {
+        col.push(1, 1, 1, 1.0, 1, 1, 1, 0.38, 1, 1, 1, 0.0);
+      }
+    }
+    for (let i = 0; i < n - 1; i++) {
+      const a0 = i * 3, a1 = a0 + 1, a2 = a0 + 2;
+      const b0 = (i + 1) * 3, b1 = b0 + 1, b2 = b0 + 2;
+      idx.push(a0, a1, b1, a0, b1, b0);
+      idx.push(a1, a2, b2, a1, b2, b1);
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+    g.setAttribute("normal", new T.Float32BufferAttribute(norm, 3));
+    g.setAttribute("uv", new T.Float32BufferAttribute(uvs, 2));
+    g.setAttribute("color", new T.Float32BufferAttribute(col, 4));
+    g.setIndex(idx);
+    const mFade = baseMat.clone();
+    mFade.vertexColors = true;
+    mFade.transparent = true;
+    mFade.depthWrite = false;
+    mFade.side = T.DoubleSide;
+    const mesh = new T.Mesh(g, mFade);
+    mesh.renderOrder = -1;
+    gPodium.add(mesh);
+    return mesh;
+  }
+
   // -------------------------------------------------------------------------
   // TEXTURES & MATERIALS (verified from 2023-2025 Ocean Park photos)
   // -------------------------------------------------------------------------
-  function mkTex(w, h, draw, repX = 1, repY = 1) {
-    if (far) return null;
+  function mkTex(w, h, draw, repX = 1, repY = 1, allowFar = false) {
+    if (far && !allowFar) return null;
     const t = hk.canvas(w, h, draw);
     t.wrapS = t.wrapT = T.RepeatWrapping;
     t.repeat.set(repX, repY);
     return t;
   }
+
+  // Aerial & roof procedural weathering textures (active in BOTH far & close so ZERO roofs or grounds ever read as flat single-color slabs!)
+  const plazaAerialTex = mkTex(256, 256, (c, w, h) => {
+    const r = hk.rng(197701);
+    c.fillStyle = "#988470"; c.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 16) {
+      for (let x = 0; x < w; x += 16) {
+        const k = r();
+        c.fillStyle = k < 0.35 ? "#8b7663" : k < 0.72 ? "#a28d78" : "#806c5b";
+        c.fillRect(x, y, 15, 15);
+      }
+    }
+    // Subtle multi-tone wave-brick & stone patina streaks
+    c.strokeStyle = "rgba(88,62,52,0.22)"; c.lineWidth = 4;
+    for (let y = 24; y < h; y += 64) {
+      c.beginPath();
+      for (let x = 0; x <= w; x += 12) c.lineTo(x, y + Math.sin(x / w * PI * 4) * 14);
+      c.stroke();
+    }
+    for (let i = 0; i < 900; i++) {
+      c.fillStyle = r() < 0.5 ? "rgba(40,32,26,0.10)" : "rgba(235,220,200,0.08)";
+      c.fillRect(r() * w, r() * h, 3 + r() * 6, 3 + r() * 6);
+    }
+  }, 0.055, 0.055, true);
+
+  const plazaEastAerialTex = mkTex(256, 256, (c, w, h) => {
+    const r = hk.rng(197702);
+    c.fillStyle = "#5f5b55"; c.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 16) {
+      for (let x = 0; x < w; x += 24) {
+        const v = 78 + Math.floor(r() * 34);
+        c.fillStyle = `rgb(${v + 4},${v + 1},${v - 4})`;
+        c.fillRect(x + ((y / 16) % 2) * 12, y, 22, 15);
+      }
+    }
+    for (let i = 0; i < 800; i++) {
+      c.fillStyle = r() < 0.5 ? "rgba(25,28,30,0.14)" : "rgba(180,174,164,0.08)";
+      c.fillRect(r() * w, r() * h, 4 + r() * 8, 3 + r() * 5);
+    }
+  }, 0.06, 0.06, true);
+
+  const roofMembraneTex = mkTex(256, 256, (c, w, h) => {
+    const r = hk.rng(197703);
+    c.fillStyle = "#98938b"; c.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 32) {
+      for (let x = 0; x < w; x += 32) {
+        const v = 134 + Math.floor(r() * 28);
+        c.fillStyle = `rgb(${v + 4},${v + 1},${v - 4})`;
+        c.fillRect(x + 1, y + 1, 30, 30);
+      }
+    }
+    // Expansion joints, gravel weathering & subtle water-runoff stains
+    c.strokeStyle = "rgba(58,56,52,0.42)"; c.lineWidth = 2;
+    for (let g = 0; g <= w; g += 32) {
+      c.beginPath(); c.moveTo(g, 0); c.lineTo(g, h); c.stroke();
+      c.beginPath(); c.moveTo(0, g); c.lineTo(w, g); c.stroke();
+    }
+    for (let i = 0; i < 1200; i++) {
+      c.fillStyle = r() < 0.55 ? "rgba(42,40,36,0.12)" : "rgba(225,222,216,0.10)";
+      c.fillRect(r() * w, r() * h, 2 + r() * 7, 2 + r() * 6);
+    }
+  }, 0.08, 0.08, true);
+
+  const applauseRoofTex = mkTex(256, 256, (c, w, h) => {
+    const r = hk.rng(197704);
+    c.fillStyle = "#5a8c7e"; c.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 16) {
+      const v = Math.floor((r() - 0.5) * 18);
+      c.fillStyle = `rgb(${86 + v},${136 + v},${122 + v})`;
+      c.fillRect(x + 1, 0, 14, h);
+      c.fillStyle = "rgba(28,52,46,0.42)";
+      c.fillRect(x, 0, 2, h);
+    }
+    for (let y = 0; y < h; y += 48) {
+      c.fillStyle = "rgba(24,46,40,0.28)";
+      c.fillRect(0, y, w, 2);
+    }
+    for (let i = 0; i < 700; i++) {
+      c.fillStyle = r() < 0.5 ? "rgba(20,40,34,0.10)" : "rgba(190,224,212,0.08)";
+      c.fillRect(r() * w, r() * h, 3 + r() * 6, 3 + r() * 8);
+    }
+  }, 0.09, 0.09, true);
+
+  const terracottaRoofTex = mkTex(256, 256, (c, w, h) => {
+    const r = hk.rng(197705);
+    c.fillStyle = "#b57a5a"; c.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 16) {
+      for (let x = 0; x < w; x += 16) {
+        const d = Math.floor((r() - 0.5) * 26);
+        c.fillStyle = `rgb(${182 + d},${120 + Math.round(d * 0.7)},${88 + Math.round(d * 0.6)})`;
+        c.fillRect(x + 1, y + 1, 14, 14);
+      }
+      c.fillStyle = "rgba(68,36,24,0.34)";
+      c.fillRect(0, y, w, 2);
+    }
+  }, 3, 3, true);
+
+  const yellowDrumTex = mkTex(256, 128, (c, w, h) => {
+    c.fillStyle = "#dad094"; c.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 8) {
+      c.fillStyle = x % 16 === 0 ? "rgba(255,252,235,0.24)" : "rgba(110,96,52,0.22)";
+      c.fillRect(x, 0, 4, h);
+    }
+  }, 4, 1, true);
 
   const wavePierTex = mkTex(256, 256, (c, w, h) => {
     c.fillStyle = "#eef1f4";
@@ -190,18 +407,17 @@ window.buildOceanPark = function buildOceanPark(detail) {
   const mOceanBlue = mat("#15589e", 0.42, { metalness: 0.14 });
   const mTealTrim = mat("#198594", 0.44, { metalness: 0.14 });
   const mPodiumWall = mat("#646a6e", 0.88);
-  const mPlazaPave = mat("#bda892", 0.86);
-  const mPlazaDark = mat("#69655f", 0.90);        // Muted warm mid-stone so East plaza never glares white on dark map (F19)!
-  const mPodiumSkirt = mat("#55624e", 0.94);      // Soft weathered moss-stone landscaped embankment slope (F18)
+  const mPlazaPave = mat("#ffffff", 0.88, plazaAerialTex ? { map: plazaAerialTex } : { color: "#b59f88" });
+  const mPlazaDark = mat("#ffffff", 0.90, plazaEastAerialTex ? { map: plazaEastAerialTex } : { color: "#65615b" });
   const mArcadeWall = mat("#dfd4c4", 0.76);
   const mArcadeLavender = mat("#9680b8", 0.72);   // Soft lilac stucco matching Waterfront Gifts 04.jpg!
   const mPearlDome = mat("#eceff2", 0.34, { metalness: 0.14 });
-  const mYellowDrum = mat("#dcd094", 0.72);       // Pale butter-yellow corrugated drum atop Waterfront Gifts (04.jpg!)
-  const mTerracottaDome = mat("#bd8464", 0.68);
+  const mYellowDrum = mat("#ffffff", 0.72, yellowDrumTex ? { map: yellowDrumTex } : { color: "#dcd094" });
+  const mTerracottaDome = mat("#ffffff", 0.72, terracottaRoofTex ? { map: terracottaRoofTex } : { color: "#bd8464" });
   const mKioskDark = mat("#343c44", 0.76);
   const mUmbrellaBlue = mat("#1550a6", 0.62, { side: T.DoubleSide });
   const mTaupeHall = mat("#5b4c43", 0.80);        // Deep chocolate-brown fine curved stucco (08.jpg, 09.jpg, 22.jpg!)
-  const mTaupeRoof = mat("#9e9991", 0.84);        // Textured light-warm grey architectural roof (zero pure black!)
+  const mTaupeRoof = mat("#ffffff", 0.86, roofMembraneTex ? { map: roofMembraneTex } : { color: "#9e9991" });
   const mSolar = mat("#4e6d90", 0.34, { metalness: 0.38, ...(solarTex ? { map: solarTex } : {}) });
   // Reflective sapphire-cobalt glass egg dome (08.jpg, 22.jpg, 28.jpg)
   const mAquariumGlass = mat("#2b6ca8", 0.10, {
@@ -209,15 +425,16 @@ window.buildOceanPark = function buildOceanPark(detail) {
   });
   const mAquariumGold = mat("#d4a22a", 0.54, { metalness: 0.08 });
   const mEscalatorBlue = mat("#1d7ed6", 0.16, { metalness: 0.22, transparent: true, opacity: 0.74, side: T.DoubleSide });
-  const mLagoonWater = mat("#34b8be", 0.10, {
-    metalness: 0.16, transparent: true, opacity: 0.80,
+  // Translucent emerald-green lagoon water (09.jpg 2025-06 & 28.jpg 2013-08)
+  const mLagoonWater = mat("#1d927a", 0.10, {
+    metalness: 0.14, transparent: true, opacity: 0.72,
   });
-  const mLagoonFloor = mat("#4aa9a8", 0.88);
+  const mLagoonFloor = mat("#165246", 0.90);
   const mRock = mat("#7b7166", 0.92);
-  const mApplauseRoof = mat("#5b8d80", 0.52, { metalness: 0.26 });
+  const mApplauseRoof = mat("#ffffff", 0.56, { metalness: 0.24, ...(applauseRoofTex ? { map: applauseRoofTex } : { color: "#5b8d80" }) });
   const mApplauseWall = mat("#7a9f92", 0.76);
   const mStationPink = mat("#e2c2bc", 0.76);      // Soft pastel dusty-rose pink Art Deco stucco (24.jpg!)
-  const mStationRoof = mat("#b4b0a8", 0.74);      // Light warm weathered architectural roof (zero pure black!)
+  const mStationRoof = mat("#e6e3dc", 0.78, roofMembraneTex ? { map: roofMembraneTex } : { color: "#b4b0a8" });
   const mVintageGreen = mat("#1d6b4c", 0.66);
   const mClockWhite = mat("#eeede6", 0.72);
   const mPylonWhite = mat("#b8c0c4", 0.42, { metalness: 0.54 });
@@ -228,7 +445,7 @@ window.buildOceanPark = function buildOceanPark(detail) {
   const mGlassCanopy = mat("#b2d2e2", 0.16, { metalness: 0.16, transparent: true, opacity: 0.58, side: T.DoubleSide });
   const mGreenRoof = mat("#3c5c2a", 0.94);        // Deep mossy bed beneath roof shrubs (never flat lime plastic!)
   const mTrellisGreen = mat("#1f543e", 0.22, { metalness: 0.22, transparent: true, opacity: 0.82, side: T.DoubleSide });
-  const mHillGreen = mat("#2b4b22", 0.96, { vertexColors: true });
+  const mHillGreen = mat("#2b4b22", 0.96, { vertexColors: true, side: T.DoubleSide });
   const mGoldTrim = mat("#d8ae32", 0.36, { metalness: 0.40 });
 
   // Apply makeHKFinishes procedural shaders on close tier so zero large surfaces read as bare flat color!
@@ -262,7 +479,6 @@ window.buildOceanPark = function buildOceanPark(detail) {
     hk.satin(mPylonWhite, 0.28);
     hk.satin(mPylonOlive, 0.26);
     hk.weathered(mGreenRoof, 0.6, 2.0);
-    hk.weathered(mPodiumSkirt, 1.1, 2.6);
     hk.satin(mGoldTrim, 0.32);
     hk.weathered(mUmbrellaBlue, 0.5, 1.4);
     hk.weathered(mHillGreen, 0.9, 2.4);
@@ -335,11 +551,27 @@ window.buildOceanPark = function buildOceanPark(detail) {
     [-17.6, 1.2], [-17.88, 33.82], [-3.98, 36.19], [38.53, 67.68],
     [38.47, 103.37], [34.49, 153.8], [40.97, 164.86], [55.96, 178.94],
   ]);
-  // Lower East Waterfront Plaza ground pad (Applause Pavilion, Sea Life Carousel, Old HK & Cable Car Station)
+  // Lower East Waterfront Plaza ground pad (trimmed cleanly to meet polyAquaCityDeck along shared internal seam — ZERO overlap!)
   const polyWaterfrontPad = shiftPoly([
-    [125.5, -116.5], [34.0, -116.5], [-48.0, -92.0], [-112.0, -72.0],
-    [-145.0, -35.0], [-142.0, 38.0], [-64.0, 38.0], [-18.0, 34.0],
-    [-18.0, 0.0], [10.0, -74.0],
+    [34.0, -116.0], [-48.0, -92.0], [-112.0, -72.0],
+    [-145.0, -35.0], [-142.0, 38.0], [-64.0, 38.0], [-17.88, 33.82],
+    [-17.6, 1.2], [-2.0, -24.0], [10.0, -75.0],
+  ]);
+  // Shared internal terrace seam separating Upper Aqua City (Y_PLAZA=0.92) from Lower East Waterfront (Y_WF=0.16)
+  const seamInternal = shiftPoly([
+    [34.0, -116.0], [10.0, -75.0], [-2.0, -24.0], [-17.6, 1.2], [-17.88, 33.82],
+  ]);
+  // Exterior boundary polylines ONLY (so 16m vertex-alpha feathering dissolves smoothly into dark basemap with ZERO internal overlap!)
+  const upperOuterEdge = shiftPoly([
+    [-17.88, 33.82], [-3.98, 36.19], [38.53, 67.68], [38.47, 103.37],
+    [34.49, 153.8], [40.97, 164.86], [55.96, 178.94], [75.02, 184.11],
+    [89.12, 183.03], [106.14, 191.36], [117.67, 171.01], [108.55, 158.53],
+    [108.33, 79.86], [125.84, 37.34], [126.8, -32.6], [124.0, -116.5],
+    [34.0, -116.0],
+  ]);
+  const lowerOuterEdge = shiftPoly([
+    [34.0, -116.0], [-48.0, -92.0], [-112.0, -72.0],
+    [-145.0, -35.0], [-142.0, 38.0], [-64.0, 38.0], [-17.88, 33.82],
   ]);
 
   // Key landmark anchors (shifted so Main Entrance Canopy = X 0.0)
@@ -359,26 +591,43 @@ window.buildOceanPark = function buildOceanPark(detail) {
   const PYLON2_TOP_Y = isViewer ? 49.0 : 36.0;
 
   const CABLE_TRACKS = [
-    [[sx(-105.23), 15.8, -1.11], [sx(-93.20), 26.8, -44.67], [sx(-57.43), PYLON2_TOP_Y, -166.68]],
-    [[sx(-108.04), 15.8, -1.74], [sx(-96.03), 26.8, -45.26], [sx(-60.25), PYLON2_TOP_Y, -167.27]],
-    [[sx(-118.37), 15.8, -4.10], [sx(-104.88), 26.8, -47.21], [sx(-68.18), PYLON2_TOP_Y, -169.91]],
-    [[sx(-121.19), 15.8, -4.93], [sx(-107.75), 26.8, -47.88], [sx(-71.05), PYLON2_TOP_Y, -170.58]],
+    [[sx(-105.23), Y_WF + 14.8, -1.11], [sx(-93.20), Y_WF + 24.8, -44.67], [sx(-57.43), PYLON2_TOP_Y, -166.68]],
+    [[sx(-108.04), Y_WF + 14.8, -1.74], [sx(-96.03), Y_WF + 24.8, -45.26], [sx(-60.25), PYLON2_TOP_Y, -167.27]],
+    [[sx(-118.37), Y_WF + 14.8, -4.10], [sx(-104.88), Y_WF + 24.8, -47.21], [sx(-68.18), PYLON2_TOP_Y, -169.91]],
+    [[sx(-121.19), Y_WF + 14.8, -4.93], [sx(-107.75), Y_WF + 24.8, -47.88], [sx(-71.05), PYLON2_TOP_Y, -170.58]],
   ];
   const PYLON1_CENTERS = [[sx(-94.62), Y_WF, -44.97], [sx(-106.32), Y_WF, -47.55]];
   const PYLON2_CENTERS = [[sx(-58.84), PYLON2_BASE_Y, -166.98], [sx(-69.62), PYLON2_BASE_Y, -170.25]];
 
   // =========================================================================
-  // 1. PODIUM DECK (WITH RECESSED LAGOON CUTOUT) & WATERFRONT PLAZAS
+  // 1. FEATHERED GROUND DECKS (ZERO CUT-SLAB SIDE WALLS!) & RECESSED LAGOON BASIN
   // =========================================================================
-  addPoly(gPodium, mPodiumWall, polyAquaCityDeck, 0.0, 2.70);
-  addPoly(gPodium, mPodiumWall, polyAquaCityDeck, 2.70, Y_PLAZA - 2.82, 0, [polyLagoon]);
-  const upperDeckMesh = addPoly(gPodium, mPlazaPave, polyAquaCityDeck, Y_PLAZA - 0.12, 0.12, 0, [polyLagoon]);
+  const upperDeckMesh = addPolyTop(gPodium, mPlazaPave, polyAquaCityDeck, Y_PLAZA, [polyLagoon]);
   upperDeckMesh.name = "ocean_park_upper_plaza_deck";
-
-  // Lower East Waterfront Plaza ground pad (y = -0.35..2.0m grounded solidly so zero thin wafer floating edge! view-plaza.png, F18)
-  addPoly(gPodium, mPodiumWall, polyWaterfrontPad, -0.35, Y_WF + 0.23);
-  const lowerDeckMesh = addPoly(gPodium, mPlazaDark, polyWaterfrontPad, Y_WF - 0.12, 0.12);
+  const lowerDeckMesh = addPolyTop(gPodium, mPlazaDark, polyWaterfrontPad, Y_WF);
   lowerDeckMesh.name = "ocean_park_lower_waterfront_deck";
+
+  // Solid interior stone retaining wall ONLY around the recessed Lagoon cutout (y = 0.02..Y_PLAZA)
+  // and neat 0.76 m granite step riser ONLY along the internal Aqua City -> East Waterfront seam!
+  addWallStrip(gPodium, mPodiumWall, polyLagoon, 0.02, Y_PLAZA, true, false);
+  addWallStrip(gPodium, mSandstoneWarm, seamInternal, Y_WF, Y_PLAZA, false, false);
+
+  // Seamless 16m RGBA vertex-alpha feathered skirts around ALL exterior edges sloping gently down to y = 0.015 m (ZERO cut-slab edge on map!)
+  // Check outward normal sign dynamically for upperOuterEdge (CCW around North->West->South => outward = +1 or -1)
+  // From [-17.88, 33.82] -> [-3.98, 36.19]: dx > 0, dz > 0; outward is roughly North (+Z, -X) => (-dz, +dx) => outwardSign = -1!
+  const upperSkirtMesh = buildFeatheredSkirt(
+    upperOuterEdge,
+    i => (i === 0 || i === upperOuterEdge.length - 1) ? Y_WF : Y_PLAZA,
+    0.10, 0.015, 6.2, 16.0, mPlazaPave, -1,
+  );
+  upperSkirtMesh.name = "ocean_park_upper_plaza_skirt";
+  // From [34.0, -116.0] -> [-48.0, -92.0]: dx < 0, dz > 0; outward is South (-Z) => (-dz, +dx) = (-24, -82) => outwardSign = -1!
+  const lowerSkirtMesh = buildFeatheredSkirt(
+    lowerOuterEdge,
+    Y_WF,
+    0.06, 0.015, 6.5, 16.5, mPlazaDark, -1,
+  );
+  lowerSkirtMesh.name = "ocean_park_lower_waterfront_skirt";
 
   // Distant-tier concentric rings only (in close tier, the custom world-space GLSL paving shader renders crisp flush granite bands!)
   if (far) {
@@ -391,51 +640,9 @@ window.buildOceanPark = function buildOceanPark(detail) {
     }
   }
 
-  // Low stepped landscaped granite-curb perimeter berm (y = -0.30..1.05m via exact per-edge outward normals —
-  // ZERO tall green wall blocking 270° pedestrian sightline, ZERO diagonal seam or sky gap at 0°! F18!)
-  if (!far) {
-    const addLowCurbBerm = (pts, yTop, spread, matSkirt) => {
-      const n = pts.length;
-      // Compute signed area to orient outward edge normals strictly outward
-      let area = 0;
-      for (let i = 0; i < n; i++) {
-        const [x0, z0] = pts[i], [x1, z1] = pts[(i + 1) % n];
-        area += x0 * z1 - x1 * z0;
-      }
-      const sgn = area >= 0 ? 1 : -1;
-      const pos = [], idx = [];
-      for (let i = 0; i < n; i++) {
-        const [xp, zp] = pts[(i - 1 + n) % n];
-        const [x, z] = pts[i];
-        const [xn, zn] = pts[(i + 1) % n];
-        const e1x = x - xp, e1z = z - zp, l1 = Math.hypot(e1x, e1z) || 1;
-        const e2x = xn - x, e2z = zn - z, l2 = Math.hypot(e2x, e2z) || 1;
-        const n1x = sgn * (e1z / l1), n1z = sgn * (-e1x / l1);
-        const n2x = sgn * (e2z / l2), n2z = sgn * (-e2x / l2);
-        let nx = n1x + n2x, nz = n1z + n2z;
-        const nl = Math.hypot(nx, nz) || 1;
-        nx /= nl; nz /= nl;
-        pos.push(x, yTop, z);
-        pos.push(x + nx * spread, -0.30, z + nz * spread);
-      }
-      for (let i = 0; i < n; i++) {
-        const ni = (i + 1) % n;
-        const a = i * 2, b = i * 2 + 1, c = ni * 2, d = ni * 2 + 1;
-        idx.push(a, b, d, a, d, c);
-      }
-      const sg = new T.BufferGeometry();
-      sg.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
-      sg.setIndex(idx);
-      sg.computeVertexNormals();
-      gPodium.add(new T.Mesh(sg, matSkirt));
-    };
-    addLowCurbBerm(polyAquaCityDeck, 1.05, 1.65, mPodiumSkirt);
-    addLowCurbBerm(polyWaterfrontPad, 0.90, 1.45, mPodiumSkirt);
-  }
-
-  // Broad granite plaza steps connecting upper Aqua City promenade (3.6m) down to East Waterfront Plaza (2.0m)
-  for (let s = 0; s < 5; s++) {
-    addBox(gPodium, mSandstone, sx(-2.5) - s * 0.85, Y_WF + (4 - s) * 0.30 + 0.15, -32.0, 0.95, 0.30, 34.0, 0.25);
+  // Broad granite plaza steps connecting upper Aqua City promenade (0.92 m) down to East Waterfront Plaza (0.16 m)
+  for (let s = 0; s < 3; s++) {
+    addBox(gPodium, mSandstone, sx(-2.5) - s * 0.90, Y_WF + (2 - s) * 0.25 + 0.125, -32.0, 1.05, 0.25, 34.0, 0.25);
   }
 
   // Continuous Stepped Curved Translucent Dark-Green Glass MTR Escalator Canopies (verified 15.jpg & 21.jpg! F4)
@@ -616,11 +823,11 @@ window.buildOceanPark = function buildOceanPark(detail) {
   }
 
   // =========================================================================
-  // 4. AQUA CITY LAGOON (way/96936294) — RECESSED BASIN
+  // 4. AQUA CITY LAGOON (way/96936294) — RECESSED EMERALD-GREEN BASIN
   // =========================================================================
-  const lagoonFloorMesh = addPoly(gLagoon, mLagoonFloor, polyLagoon, 2.72, 0.16);
+  const lagoonFloorMesh = addPolyTop(gLagoon, mLagoonFloor, polyLagoon, Y_LAGOON_FLOOR);
   lagoonFloorMesh.name = "ocean_park_lagoon_floor";
-  const lagoonWaterMesh = addPoly(gLagoon, mLagoonWater, polyLagoon, Y_WATER - 0.08, 0.10);
+  const lagoonWaterMesh = addPolyTop(gLagoon, mLagoonWater, polyLagoon, Y_WATER);
   lagoonWaterMesh.name = "ocean_park_lagoon_surface";
 
   // Symbio central fountain ring structure
@@ -635,9 +842,10 @@ window.buildOceanPark = function buildOceanPark(detail) {
   gLagoon.add(symInner);
 
   addCyl(gLagoon, mKioskDark, LAGOON_X, Y_WATER + 0.22, LAGOON_Z, 2.0, 0.55);
-  // Subtle submerged service causeways (just below water surface so translucent water washes over them!)
-  addBox(gLagoon, mPodiumWall, LAGOON_X + 18.0, Y_WATER - 0.12, LAGOON_Z + 5.0, 26.0, 0.20, 2.6, -0.30);
-  addBox(gLagoon, mPodiumWall, LAGOON_X - 14.0, Y_WATER - 0.12, LAGOON_Z - 4.0, 20.0, 0.20, 2.4, -0.25);
+  // Subtle dark submerged service causeways tucked cleanly on lagoon floor so translucent emerald water reads naturally
+  const mSubCauseway = mat("#14463c", 0.92);
+  addBox(gLagoon, mSubCauseway, LAGOON_X + 18.0, Y_LAGOON_FLOOR + 0.04, LAGOON_Z + 5.0, 24.0, 0.08, 2.2, -0.30);
+  addBox(gLagoon, mSubCauseway, LAGOON_X - 14.0, Y_LAGOON_FLOOR + 0.04, LAGOON_Z - 4.0, 18.0, 0.08, 2.0, -0.25);
 
   // =========================================================================
   // 5. GRAND AQUARIUM (海洋奇觀 · way/96936293)
@@ -662,19 +870,19 @@ window.buildOceanPark = function buildOceanPark(detail) {
   addBox(gAquarium, mEscalatorBlue, sx(45.5), Y_PLAZA + 4.9, -48.5, 3.2, 1.5, 16.7, -0.52, 0.42, 0);
 
   if (far) {
-    const eggGeo = new T.SphereGeometry(10.6, 16, 12);
-    eggGeo.scale(0.92, 1.54, 1.02);
+    const eggGeo = new T.SphereGeometry(10.5, 16, 12);
+    eggGeo.scale(0.95, 1.42, 1.02);
     const egg = new T.Mesh(eggGeo, mAquariumGlass);
-    egg.position.set(DOME_X, Y_PLAZA + 12.2, DOME_Z);
+    egg.position.set(DOME_X, Y_PLAZA + 11.4, DOME_Z);
     gAquarium.add(egg);
-    for (const [ry, yOff, r, tube] of [[-0.5, 11.8, 12.4, 1.8], [-0.2, 6.6, 12.8, 1.8]]) {
+    for (const [ry, yOff, r, tube] of [[-0.5, 11.6, 12.2, 1.4], [-0.2, 6.4, 12.6, 1.4]]) {
       const arc = new T.Mesh(new T.TorusGeometry(r, tube, 6, 16, PI * 1.15), mAquariumGold);
-      arc.rotation.set(PI / 2 - 0.38, ry, 0.28);
+      arc.rotation.set(PI / 2 - 0.36, ry, 0.26);
       arc.position.set(DOME_X - 4.0, Y_PLAZA + yOff, DOME_Z + 1.5);
       gAquarium.add(arc);
     }
-    addBox(gAquarium, mAquariumGold, DOME_X - 24.0, Y_PLAZA + 9.6, DOME_Z - 6.0, 30.0, 4.8, 2.8, -0.58);
-    addBox(gAquarium, mAquariumGold, DOME_X - 20.0, Y_PLAZA + 4.8, DOME_Z - 3.5, 26.0, 4.2, 2.6, -0.58);
+    addBox(gAquarium, mAquariumGold, DOME_X - 24.0, Y_PLAZA + 9.8, DOME_Z - 6.0, 30.0, 2.4, 1.6, -0.58);
+    addBox(gAquarium, mAquariumGold, DOME_X - 20.0, Y_PLAZA + 4.8, DOME_Z - 3.5, 26.0, 2.2, 1.6, -0.58);
   }
 
   // =========================================================================
@@ -722,42 +930,50 @@ window.buildOceanPark = function buildOceanPark(detail) {
   ccGroup.rotation.y = -CC_AZ;
   gCableStation.add(ccGroup);
 
-  // Cable Car Waterfront Station (24.jpg! F11, F15, F19):
-  // Pastel pink Art Deco wings, 3 white columns (4 launch bays), recessed lit mechanical hall (NO pure-black box!),
-  // symmetric left & right exterior concrete staircases, and light-grey architectural roof with realistic solar banks
-  addBox(ccGroup, mStationPink, 0, 4.4, 1.5, 42.0, 8.8, 25.0);
-  addBox(ccGroup, mClockWhite, 0, 17.6, -0.5, 46.5, 1.6, 29.5);
-  addBox(ccGroup, mStationRoof, 0, 18.45, 0.2, 44.5, 0.18, 27.5);
-  addBox(ccGroup, mSolar, -9.5, 18.62, 1.5, 14.0, 0.24, 16.0);
-  addBox(ccGroup, mSolar,  9.5, 18.62, 1.5, 14.0, 0.24, 16.0);
+  // Cable Car Waterfront Station (verified 24.jpg 2023-04):
+  // Tall wide deeply-recessed central machinery hall (29.2m wide x 9.6m tall x 22.8m deep!) showing dark shadow cavity + blue machinery & exiting red/green cabins,
+  // slim pastel blush-pink Art Deco corner towers, raised upper powder-blue V-truss fascia (leaving wide clear opening below!),
+  // symmetric left & right exterior concrete staircases, and densely packed green corrugated dai pai dong stalls across the forecourt!
+  const mHallShadow = mat("#1b222a", 0.90);
+  addBox(ccGroup, mStationPink, 0, 4.2, 1.5, 43.2, 8.4, 25.2);
+  addBox(ccGroup, mClockWhite, 0, 18.6, -0.8, 47.6, 1.4, 30.0);
+  addBox(ccGroup, mStationRoof, 0, 19.38, 0.0, 45.6, 0.18, 28.0);
+  addBox(ccGroup, mSolar, -10.5, 19.56, 1.5, 15.0, 0.24, 16.5);
+  addBox(ccGroup, mSolar,  10.5, 19.56, 1.5, 15.0, 0.24, 16.5);
 
-  addBox(ccGroup, mStationPink, -17.2, 12.8, 0.0, 8.2, 8.4, 24.5);
-  addBox(ccGroup, mStationPink,  17.2, 12.8, 0.0, 8.2, 8.4, 24.5);
-  // Deep recessed rear mechanical enclosure wall (z = +10.2) leaving open lit launch hall visible through all 4 bays!
-  addBox(ccGroup, mPodiumWall, 0, 12.8, 10.6, 26.5, 8.4, 3.6);
-  addBox(ccGroup, mPlazaDark, 0, 8.9, -2.5, 28.0, 0.55, 19.0);
-  // 3 crisp white structural columns creating EXACTLY 4 cable-car departure bays (verified 24.jpg!)
-  for (const bx of [-6.5, 0.0, 6.5]) addBox(ccGroup, mClockWhite, bx, 13.0, -10.2, 0.85, 8.2, 1.2);
-  addBox(ccGroup, mSteelTrussBlue, 0, 15.6, -11.2, 26.4, 0.65, 0.65);
-  addBox(ccGroup, mSteelTrussBlue, 0, 12.4, -11.2, 26.4, 0.55, 0.55);
+  // Slimmer pastel-pink flanking Art Deco wings so central open machinery hall spans a dramatic 29.2 m! (24.jpg!)
+  addBox(ccGroup, mStationPink, -18.1, 13.2, 0.2, 7.0, 9.6, 25.0);
+  addBox(ccGroup, mStationPink,  18.1, 13.2, 0.2, 7.0, 9.6, 25.0);
+  // Deep recessed dark-charcoal machinery hall rear & inner side shadow walls (z = +11.6 -> 22.8 m real interior depth!)
+  addBox(ccGroup, mHallShadow, 0, 13.2, 11.8, 29.4, 9.6, 2.4);
+  addBox(ccGroup, mHallShadow, -14.55, 13.2, 0.4, 0.24, 9.6, 22.8);
+  addBox(ccGroup, mHallShadow,  14.55, 13.2, 0.4, 0.24, 9.6, 22.8);
+  addBox(ccGroup, mHallShadow, 0, 17.85, 0.4, 29.2, 0.22, 22.8);
+  addBox(ccGroup, mPlazaDark, 0, 8.55, -1.6, 29.4, 0.40, 21.0);
+  // 3 slender white structural columns creating 4 wide lofty cable-car bays (24.jpg!)
+  for (const bx of [-7.2, 0.0, 7.2]) addBox(ccGroup, mClockWhite, bx, 13.2, -10.6, 0.68, 9.6, 1.10);
+  // Raised upper powder-blue front steel chord beams (y = 15.2 & 17.7 -> leaves 6.6 m clear unobstructed vertical opening!)
+  addBox(ccGroup, mSteelTrussBlue, 0, 17.65, -11.4, 29.0, 0.48, 0.52);
+  addBox(ccGroup, mSteelTrussBlue, 0, 15.20, -11.4, 29.0, 0.44, 0.48);
 
-  // Symmetric Left & Right Exterior Concrete Staircases descending from concourse (y=8.8) to street (y=0) (24.jpg!)
-  for (const stx of [-16.6, 16.6]) {
+  // Symmetric Left & Right Exterior Concrete Staircases descending from concourse (y=8.4) to street (y=0) (24.jpg!)
+  for (const stx of [-17.4, 17.4]) {
     const sgn = Math.sign(stx);
-    // Upper landing projecting out from pink wing
-    addBox(ccGroup, mStationPink, stx, 8.5, -12.6, 3.4, 0.6, 3.2);
-    // Main sloped stair flight descending cleanly to plaza level
-    addBox(ccGroup, mStationPink, stx, 4.4, -17.4, 3.2, 0.75, 11.4, 0, 0.68, 0);
-    // Outer & inner solid pale-pink concrete stair parapets + cream cap rail
-    addBox(ccGroup, mStationPink, stx + sgn * 1.48, 5.2, -17.4, 0.28, 1.45, 11.4, 0, 0.68, 0);
-    addBox(ccGroup, mStationPink, stx - sgn * 1.48, 5.2, -17.4, 0.28, 1.45, 11.4, 0, 0.68, 0);
-    addBox(ccGroup, mClockWhite, stx + sgn * 1.48, 5.95, -17.4, 0.34, 0.14, 11.4, 0, 0.68, 0);
-    // Supporting concrete pier under mid-flight
-    addBox(ccGroup, mStationPink, stx, 2.2, -17.0, 2.6, 4.4, 0.9);
+    addBox(ccGroup, mStationPink, stx, 8.2, -12.6, 3.4, 0.6, 3.2);
+    addBox(ccGroup, mStationPink, stx, 4.2, -17.4, 3.2, 0.72, 11.4, 0, 0.66, 0);
+    addBox(ccGroup, mStationPink, stx + sgn * 1.48, 5.0, -17.4, 0.28, 1.42, 11.4, 0, 0.66, 0);
+    addBox(ccGroup, mStationPink, stx - sgn * 1.48, 5.0, -17.4, 0.28, 1.42, 11.4, 0, 0.66, 0);
+    addBox(ccGroup, mClockWhite, stx + sgn * 1.48, 5.75, -17.4, 0.34, 0.14, 11.4, 0, 0.66, 0);
+    addBox(ccGroup, mStationPink, stx, 2.1, -17.0, 2.6, 4.2, 0.9);
   }
-  for (const [kx, kz] of [[-11.0, -15.5], [-3.8, -15.5], [3.8, -15.5], [11.0, -15.5], [-6.5, -22.0], [5.5, -22.0]]) {
-    addBox(ccGroup, mVintageGreen, kx, 1.85, kz, 5.2, 3.7, 3.8);
-    addBox(ccGroup, mSteelWhite, kx, 3.8, kz - 1.2, 5.6, 0.18, 2.2, 0, 0.25, 0);
+  // Far-tier dense green dai pai dong forecourt massing (close tier clothes them in corrugated iron, striped awnings, tents & canopies!)
+  if (far) {
+    for (const [kx, kz, kw, kd] of [
+      [11.4, -14.8, 6.4, 4.4], [3.8, -14.8, 6.4, 4.4], [-3.8, -14.8, 6.4, 4.4], [-11.4, -14.8, 6.4, 4.4],
+      [10.2, -21.2, 5.8, 4.4], [3.2, -21.2, 5.8, 4.4], [-3.6, -21.2, 5.8, 4.4], [-10.8, -21.2, 5.8, 4.4],
+    ]) {
+      addBox(ccGroup, mVintageGreen, kx, 1.9, kz, kw, 3.8, kd);
+    }
   }
 
   // Old Hong Kong Clock Tower & Entrance Colonnade (way/783608765, verified 26.jpg & 27.jpg! F12)
@@ -906,20 +1122,20 @@ window.buildOceanPark = function buildOceanPark(detail) {
     }
   }
 
-  // Continuous grounded Nam Long Shan (Brick Hill) fore-slope rising right behind the park — VIEWER ONLY (terrain: 0/0 on map!) (F18)
-  const HILL_CX = sx(-12.0), HILL_CZ = -142.0, HILL_RX = 166.0, HILL_RZ = 82.0;
+  // Continuous grounded Nam Long Shan (Brick Hill) fore-slope rising right behind the park — VIEWER ONLY (terrain: 0/0 on map!)
+  const HILL_CX = sx(-12.0), HILL_CZ = -156.0, HILL_RX = 158.0, HILL_RZ = 68.0;
   function hillHeight(wx, wz) {
     const dx = (wx - HILL_CX) / HILL_RX;
     const dz = (wz - HILL_CZ) / HILL_RZ;
     const r2 = dx * dx + dz * dz;
     if (r2 >= 1.0) return 0.0;
-    const falloff = (1.0 - r2) ** 1.25;
+    const falloff = (1.0 - r2) ** 1.45;
     const px = (wx - sx(-64.2)) / 42.0;
     const pz = (wz + 168.6) / 34.0;
-    const pBoost = 11.5 * Math.exp(-(px * px + pz * pz));
-    const ridge = 2.8 * Math.sin(wx * 0.038 + 0.4) * Math.cos(wz * 0.048) * falloff
-                + 1.4 * Math.sin(wx * 0.095 - wz * 0.075) * falloff;
-    return Math.max(0.0, (34.5 * falloff + pBoost * (1.0 - r2) + ridge));
+    const pBoost = 13.5 * Math.exp(-(px * px + pz * pz));
+    const ridge = 2.6 * Math.sin(wx * 0.038 + 0.4) * Math.cos(wz * 0.048) * falloff
+                + 1.3 * Math.sin(wx * 0.095 - wz * 0.075) * falloff;
+    return Math.max(0.0, (36.0 * falloff + pBoost * (1.0 - r2) + ridge));
   }
 
   if (isViewer) {
@@ -965,29 +1181,43 @@ window.buildOceanPark = function buildOceanPark(detail) {
   }
 
   // =========================================================================
-  // 9. DISTANT MAP-TIER SOFT TREE SILHOUETTES (close tier uses HK_PROPS.garden + topiary!)
+  // 9. DISTANT MAP-TIER LUSH SUBTROPICAL CANOPY ENVELOPING THE VISITOR ZONE
   // =========================================================================
   if (far && P && typeof P.topiary === "function") {
+    // 32 wide, rich overlapping canopies blanketing the visitor zone & rear hillside edge while keeping map drawCalls well under 125!
     const mapTreeSpots = [
-      [sx(110), Y_PLAZA, 134, 7.6, 6.2, 11],
-      [sx(41), Y_PLAZA, 132, 7.8, 6.4, 12],
-      [sx(108), Y_PLAZA, 94, 7.0, 5.6, 13],
-      [sx(42), Y_PLAZA, 95, 7.2, 5.8, 14],
-      [sx(46), Y_PLAZA, -50, 9.2, 8.2, 15],
-      [sx(-14), Y_WF, -14, 8.2, 6.8, 16],
-      [sx(-44), Y_WF, -22, 8.6, 7.0, 17],
-      [sx(-58), Y_WF, -44, 9.0, 7.4, 18],
-      [sx(-86), Y_WF, -52, 8.4, 6.8, 19],
-      [sx(-126), Y_WF, -26, 8.4, 7.0, 20],
-      // Rich green canopy breaking up East Waterfront plaza on dark map (F19!)
-      [sx(-68), Y_WF,  14, 9.2, 8.4, 21],
-      [sx(-92), Y_WF,  22, 8.8, 7.6, 22],
-      [sx(-42), Y_WF,  12, 8.4, 7.4, 23],
-      [sx(-116), Y_WF, 24, 9.0, 8.0, 24],
-      [sx(-52), Y_WF,  26, 9.2, 8.6, 25],
-      [sx(-78), Y_WF,  28, 9.0, 8.2, 26],
-      [sx(-104), Y_WF, 12, 8.6, 7.8, 27],
-      [sx(-30), Y_WF,  20, 8.8, 7.8, 28],
+      [sx(112), Y_PLAZA, 142, 9.6, 10.6, 11],
+      [sx(110), Y_PLAZA, 104, 9.2, 10.2, 13],
+      [sx(121), Y_PLAZA,  52, 10.2, 11.8, 32],
+      [sx(124), Y_PLAZA,  10, 10.6, 12.2, 34],
+      [sx(122), Y_PLAZA, -30, 10.4, 12.0, 35],
+      [sx(41),  Y_PLAZA, 140, 9.6, 10.6, 12],
+      [sx(42),  Y_PLAZA, 100, 9.2, 10.2, 14],
+      [sx(24),  Y_PLAZA,  54, 10.0, 11.6, 39],
+      [sx(102), Y_PLAZA, -22, 9.4, 10.4, 41],
+      [sx(44),  Y_PLAZA, -52, 11.2, 12.6, 15],
+      [sx(24),  Y_PLAZA, -78, 11.4, 13.0, 44],
+      [sx(8),   Y_PLAZA, -42, 9.8, 11.0, 46],
+      // Continuous dense rear hillside woodland rim
+      [sx(112), Y_PLAZA, -96, 12.4, 14.2, 48],
+      [sx(78),  Y_PLAZA, -114, 12.6, 14.4, 50],
+      [sx(40),  Y_PLAZA, -110, 12.2, 14.0, 51],
+      [sx(0),   Y_WF,    -94, 12.0, 13.8, 52],
+      [sx(-38), Y_WF,    -86, 12.2, 14.0, 54],
+      [sx(-78), Y_WF,    -74, 12.0, 13.6, 55],
+      [sx(-114), Y_WF,   -60, 11.8, 13.4, 56],
+      // East Waterfront, Applause Pavilion, Carousel, Old HK & Cable Car dense park canopy
+      [sx(-16), Y_WF,    -16, 10.2, 11.4, 16],
+      [sx(-46), Y_WF,    -26, 10.6, 11.8, 17],
+      [sx(-58), Y_WF,    -52, 10.8, 12.0, 18],
+      [sx(-92), Y_WF,    -48, 10.4, 11.6, 19],
+      [sx(-128), Y_WF,   -30, 10.6, 11.8, 20],
+      [sx(-138), Y_WF,     4, 10.8, 12.2, 61],
+      [sx(-132), Y_WF,    28, 10.4, 11.8, 62],
+      [sx(-102), Y_WF,    24, 10.4, 12.0, 22],
+      [sx(-72),  Y_WF,    24, 10.6, 12.4, 21],
+      [sx(-44),  Y_WF,    22, 10.4, 12.0, 25],
+      [sx(-24),  Y_WF,    30, 9.8, 11.2, 28],
     ];
     // Far-tier Old Hong Kong Tong Lau roof massing beside Clock Tower so East Plaza reads warm & authentic on dark map (F19!)
     addBox(gCableStation, mTerracottaDome, TOWER_X + 11.0, Y_WF + 5.0, TOWER_Z + 1.6, 18.2, 9.8, 10.4, -CC_AZ);
@@ -1014,10 +1244,10 @@ window.buildOceanPark = function buildOceanPark(detail) {
     T, root, hk, P, detail, isViewer, rand,
     groups: { gEntrance, gArcades, gAquarium, gPavCarousel, gCableStation, gPodium, gLagoon, gHillCable, gNight },
     mats: sharedMats,
-    meshes: { upperDeckMesh, lowerDeckMesh, lagoonFloorMesh, lagoonWaterMesh },
+    meshes: { upperDeckMesh, lowerDeckMesh, upperSkirtMesh, lowerSkirtMesh, lagoonFloorMesh, lagoonWaterMesh },
     helpers: { addBox, addCyl, pushInst, extrudePoly, addPoly, sx, hillHeight },
     geom: {
-      Y_PLAZA, Y_WATER, Y_WF, CANOPY_X, CANOPY_Z, PLAZA_X, PLAZA_Z,
+      Y_LAGOON_FLOOR, Y_PLAZA, Y_WATER, Y_WF, CANOPY_X, CANOPY_Z, PLAZA_X, PLAZA_Z,
       DOME_X, DOME_Z, LAGOON_X, LAGOON_Z, CAROUSEL_X, CAROUSEL_Z,
       CC_X, CC_Z, CC_AZ, CABLE_TRACKS, PYLON1_CENTERS, PYLON2_CENTERS,
       polyLagoon, gondolaPlacements, evalCable,

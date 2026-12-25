@@ -1,9 +1,10 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/times-square/entry_escalator.py -- src/landmarks/times-square/close/entry-escalator.js
-Times Square (時代廣場) iconic Triple Parallel Grand Express Escalators rising directly from the Open Piazza
-main colonnade (y=0.0, z=0.0) into the 2/F Atrium lobby (y=8.75 m, z=-14.20 m) per curated/17.jpg & 18.jpg!
-Features 3 parallel escalator flights (total width 6.10 m), 34 grooved steps per flight, solid truss side aprons,
-and 4 sweeping stainless-steel balustrades with semicircular rounded newel ends at both landings.
-Local Three.js coords: origin at bottom center on Piazza deck; escalators ascend along -Z (inward into mall) & +Y.
+Times Square (時代廣場) iconic Triple Parallel Grand Express Escalators — SLEEK STAINLESS-STEEL CHASSIS,
+SKIRT BOARDS, COMB LANDINGS & SLIM ROUNDED NEWEL CURBS (refs/13.jpg, 04.jpg)!
+Intentionally excludes the clear tempered-glass balustrades, dark grooved steps, and black moving handrails
+so close/details.js renders those in true crystal-clear glass, grooved dark charcoal treads, and matte black
+rubber handrails (zero opaque solid metal balustrade slabs!).
+Local Three.js coords: origin at bottom center on Piazza deck; escalators ascend along -Z & +Y into 2/F Atrium.
 """
 import sys
 
@@ -60,7 +61,7 @@ def add_extruded_profile_x(profile_yz, x_center, thickness):
 
 # Escalator run dimensions:
 # Bottom horizontal landing: z = 0.0 .. -1.35 m (y = 0.0)
-# Inclined 31.5° flight: z = -1.35 .. -13.65 m (run = 12.30 m, rise = 8.40 m)
+# Inclined flight: z = -1.35 .. -13.65 m (run = 12.30 m, rise = 8.40 m)
 # Top horizontal landing: z = -13.65 .. -15.00 m (y = 8.40 m)
 Z_BOT = 0.0
 Z_RUN0 = -1.35
@@ -68,73 +69,49 @@ Z_RUN1 = -13.65
 Z_TOP = -15.00
 Y_TOP = 8.40
 
-# 1. Four sculpted side & divider balustrades with rounded semicircular newel ends!
-# Flight centers: x = -2.02, 0.0, +2.02 (each flight clear tread width = 1.48 m, balustrade thickness = 0.44 m)
-BAL_XS = (-3.00, -1.01, 1.01, 3.00)
-BAL_H = 1.06  # handrail height above steps
-NEWEL_R = 0.48
+# 1. Four SLIM stainless-steel lower skirt decks & glass-clamp base curbs (height ONLY 0.28 m above steps!)
+#    Leaves y = +0.28 .. +1.05 m completely OPEN for transparent tempered glass balustrades!
+BAL_XS = (-3.02, -1.01, 1.01, 3.02)
+SKIRT_H = 0.28
 
-bal_profile = []
-# Bottom semicircular curved newel nose centered at (y = 0.56, z = 0.0) sweeping forward to z = +0.48
-for i in range(9):
-    ang = -pi / 2.0 + pi * i / 8.0  # bottom (-pi/2) -> front (+Z, 0) -> top (+pi/2)
-    bal_profile.append((0.56 + NEWEL_R * sin(ang), 0.0 + NEWEL_R * cos(ang)))
-# Top handrail edge climbing from bottom landing up the slope to top landing
-bal_profile.append((BAL_H, Z_RUN0 + 0.12))
-bal_profile.append((Y_TOP + BAL_H, Z_RUN1 + 0.12))
-# Top semicircular newel nose centered at (y = Y_TOP + 0.56, z = Z_TOP) sweeping back to z = Z_TOP - 0.48
-for i in range(9):
-    ang = pi / 2.0 + pi * i / 8.0
-    bal_profile.append((Y_TOP + 0.56 + NEWEL_R * sin(ang), Z_TOP + NEWEL_R * cos(ang)))
-# Underside structural truss soffit returning down to bottom landing
-bal_profile.append((Y_TOP - 0.72, Z_RUN1 - 0.15))
-bal_profile.append((0.02, Z_RUN0 - 0.15))
+skirt_profile = [
+    (0.0,           Z_BOT + 0.34),
+    (0.24,          Z_BOT + 0.38),
+    (SKIRT_H,       Z_BOT + 0.10),
+    (SKIRT_H,       Z_RUN0 + 0.08),
+    (Y_TOP + SKIRT_H, Z_RUN1 + 0.08),
+    (Y_TOP + SKIRT_H, Z_TOP - 0.12),
+    (Y_TOP + 0.22,  Z_TOP - 0.36),
+    (Y_TOP - 0.56,  Z_TOP - 0.32),
+    (Y_TOP - 0.62,  Z_RUN1 - 0.16),
+    (-0.08,         Z_RUN0 - 0.16),
+    (-0.08,         Z_BOT + 0.20),
+]
 
 for bx in BAL_XS:
-    w_bal = 0.46 if abs(bx) > 2.0 else 0.50
-    add_extruded_profile_x(bal_profile, bx, w_bal)
-    # Recessed black rubber moving handrail cap strip along top of each balustrade
-    handrail_prof = [
-        (BAL_H + 0.02, Z_BOT + 0.35),
-        (BAL_H + 0.09, Z_BOT + 0.35),
-        (BAL_H + 0.09, Z_RUN0 + 0.15),
-        (Y_TOP + BAL_H + 0.09, Z_RUN1 + 0.15),
-        (Y_TOP + BAL_H + 0.09, Z_TOP - 0.30),
-        (Y_TOP + BAL_H + 0.02, Z_TOP - 0.30),
-        (Y_TOP + BAL_H + 0.02, Z_RUN1 + 0.12),
-        (BAL_H + 0.02, Z_RUN0 + 0.12),
-    ]
-    add_extruded_profile_x(handrail_prof, bx, 0.16)
+    w_deck = 0.34 if abs(bx) > 2.0 else 0.42
+    add_extruded_profile_x(skirt_profile, bx, w_deck)
+    # Slim stainless bottom/top newel base pedestals (supporting the curved glass & black handrail loops)
+    add_box(bx, 0.18, Z_BOT + 0.22, w_deck + 0.04, 0.36, 0.44)
+    add_box(bx, Y_TOP + 0.18, Z_TOP - 0.22, w_deck + 0.04, 0.36, 0.44)
 
-# 2. Three parallel flights of 32 individual escalator steps + bottom & top comb plates + underside truss deck
+# 2. Stainless comb landing plates & slender structural underside truss belly linking the 3 flights
 FLIGHT_XS = (-2.01, 0.0, 2.01)
-N_STEPS = 32
-dz_step = (Z_RUN1 - Z_RUN0) / N_STEPS
-dy_step = Y_TOP / N_STEPS
-
 for fx in FLIGHT_XS:
-    # Bottom comb landing plate
-    add_box(fx, 0.04, -0.68, 1.50, 0.08, 1.42)
-    # Top comb landing plate
-    add_box(fx, Y_TOP - 0.04, -14.32, 1.50, 0.08, 1.42)
-    # Individual stepped treads
-    for s in range(N_STEPS):
-        sy = (s + 0.5) * dy_step
-        sz = Z_RUN0 + (s + 0.5) * dz_step
-        add_box(fx, sy, sz, 1.48, dy_step * 1.15, abs(dz_step) * 1.18)
+    add_box(fx, 0.03, -0.68, 1.54, 0.06, 1.44)
+    add_box(fx, Y_TOP - 0.03, -14.32, 1.54, 0.06, 1.44)
 
-# Solid structural underside truss belly linking all 3 flights (clean bottom profile when viewed from Piazza!)
 truss_prof = [
-    (0.0, Z_RUN0),
-    (Y_TOP, Z_RUN1),
-    (Y_TOP, Z_TOP),
-    (Y_TOP - 0.95, Z_TOP),
-    (Y_TOP - 0.95, Z_RUN1 - 0.20),
-    (-0.15, Z_RUN0 - 0.25),
-    (-0.15, Z_BOT),
-    (0.0, Z_BOT),
+    (-0.02,         Z_RUN0),
+    (Y_TOP - 0.04,  Z_RUN1),
+    (Y_TOP - 0.04,  Z_TOP),
+    (Y_TOP - 0.72,  Z_TOP),
+    (Y_TOP - 0.72,  Z_RUN1 - 0.18),
+    (-0.14,         Z_RUN0 - 0.22),
+    (-0.14,         Z_BOT),
+    (-0.02,         Z_BOT),
 ]
-add_extruded_profile_x(truss_prof, 0.0, 6.20)
+add_extruded_profile_x(truss_prof, 0.0, 6.22)
 
 bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-4)
 bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
@@ -156,5 +133,5 @@ write_mesh(
     eval_obj.data,
     "tsEntryEscalator",
     out_path,
-    "Times Square triple grand entry escalators. Generated from studio/tools/times-square/entry_escalator.py",
+    "Times Square sleek stainless-steel triple escalator chassis & skirts. Generated from studio/tools/times-square/entry_escalator.py",
 )

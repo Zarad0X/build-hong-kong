@@ -1,8 +1,12 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/times-square/medallion_emblem.py -- src/landmarks/times-square/close/medallion-emblem.js
-Times Square (時代廣場) iconic 3D Sculpted Bronze-Gold Square Clock Emblem mounted inside the circular stone medallion
-(extra/01.jpg, curated/02.jpg, 18.jpg): outer square frame (2.96 m × 2.96 m), inner square clock frame (1.26 m × 1.26 m),
-3D sculpted bronze clock hands at 10:10, and bold 3D extruded relief lettering "TIMES" / "SQUARE" wrapping the perimeter!
-Local Three.js coords match medallion.py: seated at z = 0.64 .. 0.88 m projecting outward along +Z.
+Times Square (時代廣場) iconic Giant 3D Sculpted Antique Bronze-Gold Art Deco Square Clock Emblem mounted inside
+the enlarged 7.72 m circular granite medallion (refs/04.jpg, 06.jpg, 07.jpg):
+  - Deep multi-tiered stepped outer square bronze-gold relief frame (3.88 m × 3.88 m) with Art Deco corner bosses
+  - Monumental, bold, deeply extruded 3D beveled Art Deco relief lettering reading "TIMES" (top) and "SQUARE" (bottom),
+    filling the upper and lower quadrants tightly like the real bronze openwork casting (04.jpg, 07.jpg!)
+  - Sculpted stepped Art Deco radial sunray relief fans & vertical fluted bronze pilasters on left/right flanks
+  - Layered octagonal/square bronze clock bezel (1.58 m × 1.58 m) with 3D faceted hour indices & sculptural hands
+Local Three.js coords match medallion.py: seated at z = 0.66 .. 1.04 m projecting outward along +Z.
 """
 import sys
 
@@ -23,7 +27,7 @@ en_font = bpy.data.fonts.load(str(font_path("liberation-serif-bold")))
 mesh_objs = []
 
 
-def add_relief_char(ch, x, y, z_face, size, rot_z_deg=0.0, extrude=0.09):
+def add_relief_char(ch, x, y, z_face, size, rot_z_deg=0.0, extrude=0.17, sx=1.0, sy=1.0):
     curve = bpy.data.curves.new(name=f"em_{ch}", type="FONT")
     curve.body = ch
     curve.font = en_font
@@ -31,14 +35,14 @@ def add_relief_char(ch, x, y, z_face, size, rot_z_deg=0.0, extrude=0.09):
     curve.align_x = "CENTER"
     curve.align_y = "CENTER"
     curve.extrude = extrude
-    curve.bevel_depth = 0.012
-    curve.bevel_resolution = 0
-    curve.resolution_u = 1
+    curve.bevel_depth = 0.024
+    curve.bevel_resolution = 1
+    curve.resolution_u = 2
 
     obj = bpy.data.objects.new(curve.name, curve)
     bpy.context.collection.objects.link(obj)
-    # Stand vertical facing +Z_Three (-Y_Blender), then spin around facing axis
     obj.rotation_euler = (pi / 2.0, rot_z_deg * pi / 180.0, 0.0)
+    obj.scale = (sx, sy, 1.0)
     obj.location = (x, -(z_face + extrude), y)
     bpy.context.view_layer.update()
 
@@ -79,39 +83,93 @@ def add_box(x0, y0, z0, w, h, d, rz=0.0):
         bm.faces.new([vs[i] for i in f])
 
 
-Z0 = 0.65
-Z_MID = 0.77
-D_BAR = 0.22
+def add_frame(half_s, thick, z0, depth):
+    zc = z0 + depth * 0.5
+    add_box(0.0,  half_s - thick * 0.5, zc, half_s * 2.0, thick, depth)
+    add_box(0.0, -half_s + thick * 0.5, zc, half_s * 2.0, thick, depth)
+    add_box(-half_s + thick * 0.5, 0.0, zc, thick, half_s * 2.0 - thick * 2.0, depth)
+    add_box( half_s - thick * 0.5, 0.0, zc, thick, half_s * 2.0 - thick * 2.0, depth)
 
-# Outer square bronze border frame (2.96 m × 2.96 m, bar thickness 0.16 m)
-S_OUT = 1.48
-add_box(0.0, S_OUT - 0.08, Z_MID, S_OUT * 2.0, 0.16, D_BAR)
-add_box(0.0, -S_OUT + 0.08, Z_MID, S_OUT * 2.0, 0.16, D_BAR)
-add_box(-S_OUT + 0.08, 0.0, Z_MID, 0.16, S_OUT * 2.0 - 0.32, D_BAR)
-add_box(S_OUT - 0.08, 0.0, Z_MID, 0.16, S_OUT * 2.0 - 0.32, D_BAR)
 
-# Inner square clock dial frame (1.28 m × 1.28 m, bar thickness 0.12 m)
-S_IN = 0.64
-add_box(0.0, S_IN - 0.06, Z_MID, S_IN * 2.0, 0.12, D_BAR)
-add_box(0.0, -S_IN + 0.06, Z_MID, S_IN * 2.0, 0.12, D_BAR)
-add_box(-S_IN + 0.06, 0.0, Z_MID, 0.12, S_IN * 2.0 - 0.24, D_BAR)
-add_box(S_IN - 0.06, 0.0, Z_MID, 0.12, S_IN * 2.0 - 0.24, D_BAR)
+Z0 = 0.66
 
-# Central bronze clock hub & 3D stylized hands at ~10:10 (matching extra/01.jpg!)
-add_box(0.0, 0.0, Z_MID + 0.02, 0.14, 0.14, 0.16, rz=pi / 4.0)
-# Hour hand pointing up-left (~10 o'clock = +150 deg from +X)
-add_box(-0.18, 0.12, Z_MID + 0.02, 0.44, 0.09, 0.10, rz=-0.56)
-# Minute hand pointing up-right (~2 o'clock = +30 deg from +X)
-add_box(0.22, 0.15, Z_MID + 0.02, 0.54, 0.08, 0.10, rz=0.58)
+# 1. Multi-tiered stepped Art Deco outer square bronze relief frame (3.88 m × 3.88 m)
+add_frame(1.94, 0.16, Z0, 0.24)
+add_frame(1.84, 0.11, Z0 + 0.14, 0.20)
+# Corner Art Deco stepped square bosses anchoring the four corners
+for sx in (-1.0, 1.0):
+    for sy in (-1.0, 1.0):
+        add_box(sx * 1.78, sy * 1.78, Z0 + 0.19, 0.32, 0.32, 0.30)
+        add_box(sx * 1.78, sy * 1.78, Z0 + 0.28, 0.20, 0.20, 0.18, rz=pi / 4.0)
 
-# Sculpted 3D relief letters wrapping the 4 sides around the square clock dial (exact iconic Times Square logo layout!)
-# Top: T I M E  |  Right: S  |  Left: S  |  Bottom: Q U A R E (with playful radial slant like extra/01.jpg!)
-top_letters = [("T", -0.96, 1.02, -12), ("I", -0.42, 1.02, -4), ("M", 0.20, 1.02, 4), ("E", 0.92, 1.02, 12)]
-bot_letters = [("Q", -0.96, -1.00, 10), ("U", -0.42, -1.00, 4), ("A", 0.12, -1.00, -2), ("R", 0.62, -1.00, -8), ("E", 1.08, -1.00, -14)]
-side_letters = [("S", -1.02, 0.02, 8), ("S", 1.02, 0.06, -8)]
+# 2. Stepped concentric square + octagonal Art Deco inner clock bezel (1.58 m × 1.58 m)
+add_frame(0.82, 0.14, Z0, 0.28)
+add_frame(0.73, 0.09, Z0 + 0.14, 0.22)
+# Sculpted inner circular bronze dial ring inside the square bezel
+segs = 28
+r_in, r_out, z_ring0, z_ring1 = 0.58, 0.67, Z0 + 0.06, Z0 + 0.30
+for i in range(segs):
+    a0 = 2.0 * pi * i / segs
+    a1 = 2.0 * pi * (i + 1) / segs
+    c0, s0, c1, s1 = cos(a0), sin(a0), cos(a1), sin(a1)
+    v = [
+        bm.verts.new(pt(r_in * c0, r_in * s0, z_ring0)),
+        bm.verts.new(pt(r_out * c0, r_out * s0, z_ring0)),
+        bm.verts.new(pt(r_out * c1, r_out * s1, z_ring0)),
+        bm.verts.new(pt(r_in * c1, r_in * s1, z_ring0)),
+        bm.verts.new(pt(r_in * c0, r_in * s0, z_ring1)),
+        bm.verts.new(pt(r_out * c0, r_out * s0, z_ring1)),
+        bm.verts.new(pt(r_out * c1, r_out * s1, z_ring1)),
+        bm.verts.new(pt(r_in * c1, r_in * s1, z_ring1)),
+    ]
+    for f in ((0, 3, 2, 1), (4, 5, 6, 7), (1, 2, 6, 5), (3, 0, 4, 7)):
+        bm.faces.new([v[k] for k in f])
 
-for ch, lx, ly, rot in top_letters + bot_letters + side_letters:
-    add_relief_char(ch, lx, ly, Z0 + 0.04, size=0.72, rot_z_deg=rot, extrude=0.09)
+# 3. Sculpted Art Deco sunburst relief fans & stepped vertical bronze pilasters on left/right flanks (04/07.jpg!)
+for s in (-1.0, 1.0):
+    # Stepped vertical bronze pilaster ribs connecting top & bottom letter bands cleanly
+    add_box(s * 1.12, 0.0, Z0 + 0.14, 0.14, 1.56, 0.24)
+    add_box(s * 1.46, 0.0, Z0 + 0.16, 0.16, 1.46, 0.28)
+    # Sculpted radial relief sunburst wedges radiating outward from central clock bezel
+    for ang_deg, w_bar in ((-28, 0.15), (-14, 0.14), (0, 0.18), (14, 0.14), (28, 0.15)):
+        ang = ang_deg * pi / 180.0
+        cx = s * 1.30
+        cy = sin(ang) * 0.65
+        add_box(cx, cy, Z0 + 0.15, 0.96, w_bar, 0.24, rz=s * ang)
+    # Diagonal Art Deco corner chevron rays bridging into upper & lower corners
+    for sy in (-1.0, 1.0):
+        add_box(s * 1.24, sy * 0.78, Z0 + 0.15, 0.88, 0.14, 0.24, rz=s * sy * 0.56)
+
+# 4. Sculpted 3D bronze clock hub, faceted hour wedges & stylized Art Deco hands at 10:10
+add_box(0.0, 0.0, Z0 + 0.24, 0.20, 0.20, 0.20, rz=pi / 4.0)
+for ang_deg in range(0, 360, 30):
+    a = ang_deg * pi / 180.0
+    is_card = (ang_deg % 90 == 0)
+    r0 = 0.46
+    add_box(cos(a) * r0, sin(a) * r0, Z0 + 0.20, 0.15 if is_card else 0.09, 0.065 if is_card else 0.048, 0.14, rz=a)
+add_box(-0.18, 0.13, Z0 + 0.26, 0.46, 0.11, 0.14, rz=-0.56)
+add_box( 0.22, 0.17, Z0 + 0.26, 0.56, 0.095, 0.14, rz=0.58)
+
+# 5. MONUMENTAL, BOLD, DEEPLY EXTRUDED 3D ART DECO "TIMES" (top) & "SQUARE" (bottom) RELIEF LETTERING!
+#    Tightly fills the upper & lower relief quadrants just like 04.jpg, 06.jpg & 07.jpg!
+top_letters = [
+    ("T", -1.32, 1.28, -12, 1.18, 1.12),
+    ("I", -0.70, 1.32,  -5, 1.16, 1.14),
+    ("M", -0.02, 1.32,   0, 1.16, 1.12),
+    ("E",  0.72, 1.30,   6, 1.16, 1.12),
+    ("S",  1.34, 1.26,  12, 1.16, 1.12),
+]
+bot_letters = [
+    ("S", -1.38, -1.26,  12, 1.06, 1.12),
+    ("Q", -0.84, -1.30,   7, 1.06, 1.10),
+    ("U", -0.27, -1.32,   2, 1.06, 1.12),
+    ("A",  0.29, -1.32,  -2, 1.06, 1.12),
+    ("R",  0.84, -1.30,  -7, 1.06, 1.12),
+    ("E",  1.38, -1.26, -12, 1.06, 1.12),
+]
+
+for ch, lx, ly, rot, sz, sy in top_letters + bot_letters:
+    add_relief_char(ch, lx, ly, Z0 + 0.03, size=sz, rot_z_deg=rot, extrude=0.17, sx=0.98, sy=sy)
 
 for mobj in mesh_objs:
     bm.from_mesh(mobj.data)
@@ -137,5 +195,5 @@ write_mesh(
     eval_obj.data,
     "tsMedallionEmblem",
     out_path,
-    "Times Square 3D bronze clock emblem. Generated from studio/tools/times-square/medallion_emblem.py",
+    "Times Square monumental 3D antique bronze-gold Art Deco clock relief emblem. Generated from studio/tools/times-square/medallion_emblem.py",
 )

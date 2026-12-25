@@ -1,10 +1,9 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/times-square/facade_sign.py -- src/landmarks/times-square/close/facade-sign.js
-Times Square (時代廣場) iconic giant 3D Extruded Beveled Metallic Facade Signage mounted on Tower One's
-NE chamfered granite corner facing Russell Street / Matheson Street (curated/01.jpg, 07.jpg, 11.jpg, extra/10.jpg):
-  - Vertical bold Songti/Mingti Chinese "時 / 代 / 廣 / 場" (~18.0 m tall stack)
-  - Horizontal bold Roman serif "TIMES SQUARE" directly below (~13.0 m wide)
-Local Three.js coords: origin at center of horizontal "TIMES SQUARE" baseline (y=0, z=0 at granite facade);
-letters project outward along +Z (depth 0.42 m with bevelled metallic fronts).
+Times Square (時代廣場) restrained 3D Dark-Bronze Metallic Facade Signage mounted tightly inside Tower One's
+NE chamfered granite face overlooking Russell Street / Matheson Street (refs/01.jpg, 03.jpg, 15.jpg):
+  - Vertical Songti/Mingti Chinese "時 / 代 / 廣 / 場" (each 2.80 m tall, slim 0.11 m extrude)
+  - Horizontal Roman serif "TIMES SQUARE" directly below (~11.6 m wide — cleanly inset inside the 16.34 m stone face!)
+Local Three.js coords: origin at center of horizontal "TIMES SQUARE" baseline (y=0, z=0 at granite facade).
 """
 import sys
 
@@ -26,8 +25,7 @@ en_font = bpy.data.fonts.load(str(font_path("liberation-serif-bold")))
 mesh_objs = []
 
 
-def add_3d_text(text, font, target_h, x_center, y_center, z_face, extrude, space_char=1.06, res_u=1, bevel=0.025):
-    """Measure flat glyph height cleanly (zero bevel/extrude), then scale to exact target_h in metres."""
+def add_3d_text(text, font, target_h, x_center, y_center, z_face, extrude, space_char=1.02, res_u=1, bevel=0.012, sx=1.0):
     curve = bpy.data.curves.new(name=f"txt_{text[:4]}", type="FONT")
     curve.body = text
     curve.font = font
@@ -49,12 +47,12 @@ def add_3d_text(text, font, target_h, x_center, y_center, z_face, extrude, space
     raw_h = (max(ys) - min(ys)) if ys else 1.0
     bpy.data.meshes.remove(raw_me)
 
-    # Set exact final size FIRST, then extrude & subtle bevel (prevents bevel collapse on .ttc glyphs!)
     curve.size = target_h / max(raw_h, 0.05)
     curve.extrude = extrude
     curve.bevel_depth = bevel
     curve.bevel_resolution = 0
     obj.rotation_euler = (pi / 2.0, 0.0, 0.0)
+    obj.scale = (sx, 1.0, 1.0)
     obj.location = (x_center, -(z_face + extrude), y_center)
     bpy.context.view_layer.update()
 
@@ -64,23 +62,16 @@ def add_3d_text(text, font, target_h, x_center, y_center, z_face, extrude, space
     bpy.data.objects.remove(obj, do_unlink=True)
     bpy.data.curves.remove(curve, do_unlink=True)
 
-    xs = [v.co.x for v in me.vertices]
-    zs = [v.co.z for v in me.vertices]
-    print(f"  '{text}': x=[{min(xs):.2f}..{max(xs):.2f}] (w={max(xs)-min(xs):.2f}m), y=[{min(zs):.2f}..{max(zs):.2f}] (h={max(zs)-min(zs):.2f}m)")
-
     mobj = bpy.data.objects.new(f"mesh_{text[:4]}", me)
     bpy.context.collection.objects.link(mobj)
     mesh_objs.append(mobj)
 
 
-# Proportions matched to curated/01.jpg, 07.jpg, 11.jpg & extra/10.jpg:
-# Tower One NE chamfered flat granite face width = 16.34 m!
-#   - Horizontal "TIMES SQUARE": width ~14.2 m, height ~1.48 m centered at y = 0.90 m
-#   - Vertical "時 / 代 / 廣 / 場": 4 bold Songti characters, each 3.15 m tall, pitch 4.35 m (y = 5.4..18.5 m)
-add_3d_text("TIMES SQUARE", en_font, target_h=1.48, x_center=0.0, y_center=0.90, z_face=0.02, extrude=0.20, space_char=1.03, res_u=1, bevel=0.022)
+# Tightly proportioned well inside the 16.34 m NE granite face (01.jpg & 03.jpg — ZERO edge overhang!):
+add_3d_text("TIMES SQUARE", en_font, target_h=1.22, x_center=0.0, y_center=0.80, z_face=0.015, extrude=0.10, space_char=1.01, res_u=1, bevel=0.012, sx=0.92)
 
 for idx, ch in enumerate(["場", "廣", "代", "時"]):
-    add_3d_text(ch, zh_font, target_h=3.15, x_center=0.0, y_center=5.40 + idx * 4.35, z_face=0.02, extrude=0.22, space_char=1.0, res_u=1, bevel=0.025)
+    add_3d_text(ch, zh_font, target_h=2.78, x_center=0.0, y_center=4.85 + idx * 3.95, z_face=0.015, extrude=0.11, space_char=1.0, res_u=1, bevel=0.014)
 
 bm = bmesh.new()
 for mobj in mesh_objs:
@@ -107,5 +98,5 @@ write_mesh(
     eval_obj.data,
     "tsFacadeSign",
     out_path,
-    "Times Square 3D facade lettering. Generated from studio/tools/times-square/facade_sign.py",
+    "Times Square restrained 3D bronze facade lettering. Generated from studio/tools/times-square/facade_sign.py",
 )

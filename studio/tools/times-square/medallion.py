@@ -1,7 +1,8 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/times-square/medallion.py -- src/landmarks/times-square/close/medallion.js
-Times Square (時代廣場) giant concentric stepped Circular Rosy-Granite Entrance Medallion (extra/01.jpg, curated/18.jpg).
+Times Square (時代廣場) giant concentric stepped Circular Rosy-Granite Entrance Medallion (refs/04.jpg, 06.jpg).
 Mounted centrally above the monumental 4-column Russell Street / Open Piazza entrance colonnade directly below
-the giant semicircular Palladian arched atrium window. Diameter 6.40 m, total depth 0.88 m.
+the giant semicircular Palladian arched atrium window. Enlarged to true 7.72 m diameter (R = 3.86 m), total depth 0.98 m,
+with multi-tiered classical stepped concentric granite moldings framing the recessed 3D golden bronze clock emblem.
 Local Three.js coords: centered at (0, 0, 0) on the facade wall face; projects outward along +Z.
 """
 import sys
@@ -26,30 +27,24 @@ def pt(x, y, z):
     return (x, -z, y)
 
 
-# Revolve a crisp classical multi-stepped medallion profile around the +Z axis!
-# Profile points (radius_from_Z, z_depth) matching extra/01.jpg & curated/18.jpg:
-#   - Outer heavy bevelled granite drum (R = 3.20 m, z = -0.15 .. +0.58 m)
-#   - Stepped torus/chamfer outer rim molding (R = 3.20 -> 2.86 m, z = 0.58 .. 0.86 m)
-#   - Recessed circular groove ring (R = 2.86 -> 2.66 m, z = 0.86 -> 0.72 m)
-#   - Inner raised beveled ring framing the recessed square bronze emblem (R = 2.66 -> 2.42 m, z = 0.72 -> 0.82 m)
-#   - Flat circular granite recess backing plate (R = 2.42 -> 0.0, z = 0.64 m)
+# Bold classical multi-stepped circular granite medallion profile (R = 3.86 m, matching 04.jpg & 06.jpg!):
 profile_rz = [
-    (0.0, -0.15),
-    (3.22, -0.15),
-    (3.22, 0.50),
-    (3.16, 0.64),
-    (3.04, 0.78),
-    (2.90, 0.86),
-    (2.78, 0.84),
-    (2.70, 0.74),
-    (2.62, 0.74),
-    (2.55, 0.82),
-    (2.44, 0.82),
-    (2.38, 0.64),
-    (0.0, 0.64),
+    (0.0,  -0.18),
+    (3.86, -0.18),
+    (3.86,  0.54),
+    (3.78,  0.70),
+    (3.62,  0.86),
+    (3.46,  0.96),
+    (3.32,  0.94),
+    (3.22,  0.80),
+    (3.12,  0.80),
+    (3.02,  0.92),
+    (2.88,  0.92),
+    (2.80,  0.66),
+    (0.0,   0.66),
 ]
 
-segs = 48
+segs = 56
 rings = []
 for r, z in profile_rz:
     if r < 1e-5:
@@ -94,5 +89,5 @@ write_mesh(
     eval_obj.data,
     "tsMedallion",
     out_path,
-    "Times Square circular granite entrance medallion. Generated from studio/tools/times-square/medallion.py",
+    "Times Square enlarged circular granite entrance medallion. Generated from studio/tools/times-square/medallion.py",
 )

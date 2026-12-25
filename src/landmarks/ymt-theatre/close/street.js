@@ -56,21 +56,23 @@ window.ymtStreet=L=>{
   flat(road,[[-44,-46],[56,-46],[56,59],[-44,59]],Y);
 
   // ---- Pavements. Grey blocks round the theatre, red brick on Shanghai Street.
-  const pave=(key,from,to,size,lift,fade="1.",extra="")=>{
+  const pave=(key,from,to,size,lift,fade="1.",extra="",stain=.40)=>{
     const x=mat(0xa09d96,.95,0,clear);
     shade(x,"pave-"+key,HOLD+`
-      vec2 w=P.xz,S=vec2(${size});vec2 b=${size[0]>size[1]?"w":"w"}/S;float row=floor(b.y);b.x+=mod(row,2.)*.5;vec2 id=vec2(floor(b.x),row),r=fract(b)*S,e=min(r,S-r);float far0=smoothstep(.03,.10,fw);
-      vec3 c=mix(vec3(${from}),vec3(${to}),mix(hsHash(id),.5,far0))*(.76+.42*hsValue(w*.6)+.16*(hsValue(w*2.9)-.5));
+      vec2 w=P.xz,S=vec2(${size});vec2 b=${size[0]>size[1]?"w":"w"}/S;float row=floor(b.y);b.x+=mod(row,2.)*.5;vec2 id=vec2(floor(b.x),row),r=fract(b)*S,e=min(r,S-r);float far0=smoothstep(.05,.16,fw);
+      vec3 c=mix(vec3(${from}),vec3(${to}),mix(hsHash(id),.5,far0))*(${stain<.2?".92+.13*hsValue(w*.6)":".76+.42*hsValue(w*.6)"}+.16*(hsValue(w*2.9)-.5));
       c*=1.+near*(.30*(hsValue(w*88.)-.5));c*=1.-.62*yLine(min(e.x,e.y),.010,fw);
       // Repairs in newer blocks, spilt grease, chewing gum.
-      c*=1.+.20*step(.90,hsHash(floor(w/vec2(2.3,1.7))+11.));c*=1.-.40*smoothstep(.54,.74,hsValue(w*.55+40.)*.6+hsValue(w*2.3)*.28+hsValue(w*7.)*.12);${extra}
+      c*=1.+.20*step(.90,hsHash(floor(w/vec2(2.3,1.7))+11.));c*=1.-${stain.toFixed(2)}*smoothstep(${stain<.2?".66,.80":".54,.74"},hsValue(w*.55+40.)*.6+hsValue(w*2.3)*.28+hsValue(w*7.)*.12);${extra}
       c*=1.-.35*step(.985,hsHash(floor(w*6.)))*(1.-smoothstep(.02,.045,length(fract(w*6.)-.5)/6.))*near;
       outgoingLight=c*lum0*${lift.toFixed(2)};
       if(yNight>.5)outgoingLight+=c*vec3(1.,.74,.44)*(.22+.6*exp(-dot(w-vec2(21.4,25.6),w-vec2(21.4,25.6))*.03)+.6*exp(-dot(w-vec2(4.,25.),w-vec2(4.,25.))*.03));
       diffuseColor.a*=yEnd(w)*(${fade});`,END);return x;};
-  const greyP=pave("grey",[.225,.222,.212],[.135,.133,.128],[.225,.1125],1.0),redP=pave("red",[.190,.082,.060],[.112,.052,.042],[.225,.1125],1.06,"smoothstep(-39.,-34.,w.x)*(1.-smoothstep(25.5,28.,w.y+.32*(w.x+18.)))*smoothstep(-36.,-28.,w.y)",
+  const greyP=pave("grey",[.178,.175,.166],[.086,.085,.081],[.225,.1125],1.0,"1.",
+    // Pale yellow warning blocks where the kerb drops at the crossing (1 September 2026).
+    "{float tac=step(26.0,w.x)*step(w.x,29.4)*step(26.62,w.y)*step(w.y,27.52);vec2 k=fract(w/.075)-.5;c=mix(c,vec3(.36,.285,.13)*(.75+.4*hsHash(floor(w/.3)))*(1.+near*.35*(1.-smoothstep(.16,.24,length(k))))*(1.-.4*yLine(min(yNear(.3,w.x),yNear(.3,w.y)),.008,fw)),tac*.85);}"),redP=pave("red",[.190,.082,.060],[.112,.052,.042],[.225,.1125],1.06,"smoothstep(-39.,-34.,w.x)*(1.-smoothstep(25.5,28.,w.y+.32*(w.x+18.)))*smoothstep(-36.,-28.,w.y)",
     // The straw-coloured band that runs behind the house (5 August 2013).
-    "{float bd=min(abs(w.x+30.0),abs(w.y+25.0)+step(-16.2,w.x)*9.);c=mix(c,vec3(.27,.19,.10)*(.7+.5*hsValue(w*3.)),(1.-smoothstep(.13,.14+fw,bd))*.62);}");
+    "{float bd=min(abs(w.x+30.0),abs(w.y+25.0)+step(-16.2,w.x)*9.);c=mix(c,vec3(.27,.19,.10)*(.7+.5*hsValue(w*3.)),(1.-smoothstep(.13,.14+fw,bd))*.62);}",.12);
   const newP=mat(0x807d78,.95,0,clear);
   shade(newP,"pave-new",HOLD+`
     vec2 w=P.xz,S=vec2(.225,.1125),b=w/S;float row=floor(b.y);b.x+=mod(row,2.)*.5;vec2 id=vec2(floor(b.x),row),r=fract(b)*S,e=min(r,S-r);
@@ -129,7 +131,7 @@ window.ymtStreet=L=>{
 
   // Signs: only what the photographs show.
   const pole=(x,z,h,c=m.steel,r=.038)=>tube(ground,c,x,h/2,z,r,h,r,12);
-  const plate=(x,y,z,turn,w,h,paint,o={})=>{const e=edge([x-Math.cos(turn)*w/2,z+Math.sin(turn)*w/2],[x+Math.cos(turn)*w/2,z-Math.sin(turn)*w/2]);sheet(ground,e,0,y,.055,w,h,paint,{px:256,clear:true,...o});{const b=sheet(ground,e,0,y,.045,w,h,(c,W,H)=>{c.clearRect(0,0,W,H);c.fillStyle="#7d8284";if(o.round){c.beginPath();c.arc(W/2,H/2,W/2-2,0,7);c.fill();}else if(o.point){c.beginPath();c.moveTo(0,0);c.lineTo(W*.83,0);c.lineTo(W,H/2);c.lineTo(W*.83,H);c.lineTo(0,H);c.fill();}else c.fillRect(0,0,W,H);},{px:64,clear:true});b.rotation.y+=pi;}};
+  const plate=(x,y,z,turn,w,h,paint,o={})=>{const T0=o.t??.055;const e=edge([x-Math.cos(turn)*w/2,z+Math.sin(turn)*w/2],[x+Math.cos(turn)*w/2,z-Math.sin(turn)*w/2]);sheet(ground,e,0,y,T0,w,h,paint,{px:256,clear:true,...o});if(!o.solid){const b=sheet(ground,e,0,y,T0-.004,w,h,(c,W,H)=>{c.clearRect(0,0,W,H);c.fillStyle="#7d8284";if(o.round){c.beginPath();c.arc(W/2,H/2,W/2-2,0,7);c.fill();}else if(o.point){c.beginPath();c.moveTo(0,0);c.lineTo(W*.83,0);c.lineTo(W,H/2);c.lineTo(W*.83,H);c.lineTo(0,H);c.fill();}else c.fillRect(0,0,W,H);},{px:64,clear:true});b.rotation.y+=pi;}};
   // Back corner (19 April 2023): one-way and no-lorry signs, dead end, no-stopping plate on a red post, the blue board of Reclamation Street.
   pole(31.2,-22.9,2.7);
   plate(31.2,2.5,-22.9,2.7,.62,.62,(c,W)=>{c.clearRect(0,0,W,W);c.fillStyle="#b5201d";c.beginPath();c.arc(W/2,W/2,W/2-2,0,7);c.fill();c.fillStyle="#ece9e1";c.beginPath();c.arc(W/2,W/2,W/2-28,0,7);c.fill();c.fillStyle="#16181a";c.fillRect(W*.24,W*.40,W*.34,W*.18);c.fillRect(W*.60,W*.45,W*.14,W*.13);for(const x of[.33,.50,.67]){c.beginPath();c.arc(W*x,W*.60,W*.045,0,7);c.fill();}c.strokeStyle="#b5201d";c.lineWidth=20;c.beginPath();c.moveTo(W*.18,W*.18);c.lineTo(W*.82,W*.82);c.stroke();},{round:1});
@@ -171,34 +173,41 @@ window.ymtStreet=L=>{
     for(const z of[15.2,2.5])[35.95,38.4,40.8].forEach((X,i)=>{const o=new T.Mesh(g1,mts[i]);o.position.set(X,Y+.006,z);ground.add(o);});}
   // Waterloo Road on two posts: at the corner of the new wing and before the steps (1 September 2026).
   const road6=(c,W,H)=>{c.clearRect(0,0,W,H);c.fillStyle="#111";c.fillRect(0,0,W,H);c.fillStyle="#e4e2da";c.beginPath();c.moveTo(8,H/2);c.lineTo(66,10);c.lineTo(W-66,10);c.lineTo(W-8,H/2);c.lineTo(W-66,H-10);c.lineTo(66,H-10);c.fill();c.fillStyle="#1a1a1a";c.textAlign="center";c.textBaseline="middle";c.font="500 72px Helvetica,Arial,sans-serif";c.fillText("Waterloo Road",W/2,H*.30);c.font='500 76px "PingFang TC","Noto Sans CJK TC",sans-serif';c.fillText("窩打老道",W/2,H*.70);c.font="500 42px Helvetica,Arial,sans-serif";c.fillText("6",W*.80,H*.71);};
-  for(const[x,z]of[[1.6,26.6],[20.3,26.95]]){pole(x,z,2.72,m.steel,.045);tube(ground,m.steel,x,2.74,z,.06,.07,.06,14);for(const t of[0,pi])plate(x,2.36,z,t,1.12,.46,road6,{px:768});}
+  for(const[x,z]of[[1.6,26.6],[20.3,26.95]]){pole(x,z,2.72,m.steel,.028);tube(ground,m.steel,x,2.74,z,.04,.05,.04,14);B(ground,m.black,x-.56,x+.56,2.13,2.59,z-.030,z+.030);for(const t of[0,pi])plate(x,2.36,z,t,1.12,.46,road6,{px:768,t:.032,solid:true});}
   // Two bus stop posts at the end of the dark footway (1 September 2026). Only the route numbers can be read; the rest is ruled.
   {const wine="#7d2134",gold="#e2c21e",rules=(c,x,y,w,n,d,k)=>{c.fillStyle=k;for(let i=0;i<n;i++)c.fillRect(x,y+i*d,w*(.55+.45*((i*7)%5)/4),d*.32);},num=(c,t,x,y,s,k)=>{c.fillStyle=k;c.font=`700 ${s}px Helvetica,Arial,sans-serif`;c.textBaseline="middle";c.textAlign="left";c.fillText(t,x,y);};
     const tall=(c,W,H)=>{c.fillStyle=wine;c.fillRect(0,0,W,H);c.fillStyle=gold;c.fillRect(0,H*.13,W,H*.11);c.fillStyle="#b5603a";c.fillRect(0,H*.42,W,H*.22);num(c,"A20",W*.08,H*.33,H*.085,"#eee6da");rules(c,W*.10,H*.46,W*.7,4,H*.045,"#e8cfa8");rules(c,W*.14,H*.045,W*.6,2,H*.035,"#e8c9b0");c.fillStyle=gold;c.fillRect(0,H*.70,W,H*.30);rules(c,W*.12,H*.735,W*.7,1,H*.07,"#b5201d");num(c,"20",W*.06,H*.88,H*.075,"#2a2413");c.strokeStyle="#6a5a14";c.lineWidth=2;for(const u of[.36,.62,.86]){c.beginPath();c.moveTo(W*u,H*.80);c.lineTo(W*u,H*.97);c.stroke();}};
     const round=(c,W,H)=>{c.clearRect(0,0,W,H);c.fillStyle=wine;c.beginPath();c.roundRect(2,2,W-4,H-4,W*.28);c.fill();c.fillStyle="#ece9e1";c.fillRect(W*.10,H*.30,W*.80,H*.46);num(c,"10",W*.18,H*.53,H*.26,"#3a2024");rules(c,W*.2,H*.12,W*.6,2,H*.07,"#e8c9b0");};
     const box0=(c,W,H)=>{c.fillStyle="#8f1f24";c.fillRect(0,0,W,H);c.fillStyle="#ddd6c4";c.fillRect(W*.12,H*.10,W*.76,H*.80);rules(c,W*.18,H*.16,W*.6,16,H*.044,"#77706a");};
     const red=m.redPost??=mat(0xa32620,.6,.1);
-    pole(8.7,27.0,2.55,red,.04);for(const t of[0,pi])plate(8.7,2.42,27.0,t,.50,.50,round,{px:256});pole(10.75,26.9,3.1,m.steel,.045);for(const t of[0,pi])plate(10.75,2.62,26.9,t,.44,1.02,tall,{px:256});
+    pole(8.7,27.0,2.55,red,.028);{const w=.25,k=.14,h=new T.Shape();h.moveTo(-w+k,-w);h.lineTo(w-k,-w);h.quadraticCurveTo(w,-w,w,-w+k);h.lineTo(w,w-k);h.quadraticCurveTo(w,w,w-k,w);h.lineTo(-w+k,w);h.quadraticCurveTo(-w,w,-w,w-k);h.lineTo(-w,-w+k);h.quadraticCurveTo(-w,-w,-w+k,-w);const o=new T.Mesh(new T.ExtrudeGeometry(h,{depth:.06,bevelEnabled:false,curveSegments:6}),m.wine??=mat(0x6b1f2e,.6,.05));o.position.set(8.7,2.42,26.97);ground.add(o);}
+    for(const t of[0,pi])plate(8.7,2.42,27.0,t,.50,.50,round,{px:256,t:.032,solid:true});pole(10.75,26.9,3.1,m.steel,.028);B(ground,m.steel,10.53,10.97,2.11,3.13,26.87,26.93);for(const t of[0,pi])plate(10.75,2.62,26.9,t,.44,1.02,tall,{px:256,t:.032,solid:true});
     for(const[x,z]of[[8.7,27.0],[10.75,26.9]]){B(ground,red,x-.17,x+.17,1.02,1.72,z-.05,z+.05);for(const t of[0,pi])plate(x,1.37,z+(t?-.005:.005),t,.32,.68,box0,{px:192});}}
   const arrow=(c,W)=>{c.clearRect(0,0,W,W);c.fillStyle="#e4e2da";c.beginPath();c.arc(W/2,W/2,W/2-2,0,7);c.fill();c.fillStyle="#1c5aa6";c.beginPath();c.arc(W/2,W/2,W/2-9,0,7);c.fill();c.fillStyle="#ece9e1";c.fillRect(W*.45,W*.36,W*.10,W*.46);c.beginPath();c.moveTo(W/2,W*.14);c.lineTo(W*.70,W*.42);c.lineTo(W*.56,W*.38);c.lineTo(W*.44,W*.38);c.lineTo(W*.30,W*.42);c.fill();};
   plate(-19.6,2.05,38.33,0,.56,.56,arrow,{round:1});plate(31.3,2.05,38.33,0,.56,.56,arrow,{round:1});
 
   // ---- Planting: two junipers beside the steps, bright young trees along Shanghai Street, the roof garden.
   const ball={};
-  // Twisted junipers: broad and ragged at the foot, sprays that curl out and up like flames, straight from the ground.
-  const cypress=(x,z,h,seed)=>{const r=hk.rng(seed),bark=m.bark??=mat(0x4c4036,1,0),leaf=mat(0xffffff,1,0,{side:T.DoubleSide});leaf.vertexColors=true;const p=[],nn=[],c=[],wide=t=>h*.31*(t<.28?.72+t:Math.pow(Math.max(0,1-(t-.28)/.74),.80));
-    beam(ground,bark,[x,0,z],[x+.05,.9,z-.03],.13);beam(ground,bark,[x+.05,.8,z-.03],[x-.02,h*.72,z+.04],.08);B(ground,m.soil??=mat(0x3a3128,1,0),x-.45,x+.45,.004,.02,z-.45,z+.45);
-    const V=(...a)=>new T.Vector3(...a);
-    for(let k=0;k<230;k++){const t=.05+.95*Math.pow(k/230,.95),a=k*2.4+r()*.9,lob=.50+.55*r()+.26*Math.sin(a*2+seed+t*5.),R0=wide(t)*lob,y=t*(h-.35)+.10,out=V(Math.cos(a),0,Math.sin(a)),side=V(-Math.sin(a),0,Math.cos(a)),L=(.30+.52*r()*r()+.12*r())*(h/3.2)*(1-.2*t);
-      const dir=out.clone().multiplyScalar(.75*(1-t)+.18).addScaledVector(side,.45).add(V(0,.85,0)).normalize(),u=V().crossVectors(dir,V(0,1,0)).normalize(),v=V().crossVectors(dir,u),foot=V(x,y,z).addScaledVector(out,R0*.62),tone=.75+.5*r();
-      for(let i=0;i<40;i++){const s0=Math.pow(r(),.8),b=r()*2*pi,rho=L*.27*Math.sin(pi*Math.min(1,s0*.80+.16)),n=u.clone().multiplyScalar(Math.cos(b)).addScaledVector(v,Math.sin(b)),q=foot.clone().addScaledVector(dir,L*s0).addScaledVector(n,rho),d=dir.clone().multiplyScalar(.9).addScaledVector(n,.45+.5*r()).normalize(),w=V().crossVectors(d,n).normalize().multiplyScalar(.017+.014*r()),l=.085+.07*r();
-        p.push(q.x-w.x,q.y-w.y,q.z-w.z,q.x+w.x,q.y+w.y,q.z+w.z,q.x+d.x*l,q.y+d.y*l,q.z+d.z*l);const no=n.clone().addScaledVector(out,.7).add(V(0,.35,0)).normalize(),g0=(.30+.75*s0)*tone*(.75+.5*r());for(let f=0;f<3;f++){nn.push(no.x,no.y,no.z);const tip=f===2?1.5:1;c.push(.064*g0*tip,.082*g0*tip,.026*g0*tip);}}}
-    const o=new T.BufferGeometry();o.setAttribute("position",new T.Float32BufferAttribute(p,3));o.setAttribute("normal",new T.Float32BufferAttribute(nn,3));o.setAttribute("color",new T.Float32BufferAttribute(c,3));const q=new T.Mesh(o,leaf);q.castShadow=q.receiveShadow=true;ground.add(q);
-    const core=mat(0x1c2612,1,0);for(let i=0;i<14;i++){const t=.08+i*.062,a=i*2.4;emit(ground,core,ball.g??=new T.IcosahedronGeometry(1,1),x+Math.cos(a)*wide(t)*.12,t*h,z+Math.sin(a)*wide(t)*.12,wide(t)*.50,h*.075,wide(t)*.50);}
-    hk.contact(ground,x,.02,z,1.7,1.7,.5);};
+  // Twisted junipers (1 September 2026): a bare stem at the ground, limbs that swing out and turn up like flames, each
+  // carrying dense tufts of short needles; broad low down, ragged, leaning at the top.
+  const cypress=(x,z,h,seed)=>{const r=hk.rng(seed),bark=m.bark??=mat(0x4c4036,1,0),leaf=mat(0xffffff,1,0,{side:T.DoubleSide}),core=m.core??=mat(0x1c2813,1,0),V=(...a)=>new T.Vector3(...a);leaf.vertexColors=true;const p=[],nn=[],c=[];
+    B(ground,m.soil??=mat(0x3a3128,1,0),x-.45,x+.45,.004,.02,z-.45,z+.45);
+    const lean=r()*6.3,axis=t=>V(x+Math.cos(lean)*.22*t*t*h/3+.05*Math.sin(t*7),t*h*.86,z+Math.sin(lean)*.22*t*t*h/3+.05*Math.cos(t*6));
+    for(let i=0;i<6;i++){const a=axis(i/6),b=axis((i+1)/6);beam(ground,bark,a.toArray(),b.toArray(),.15-.02*i);}
+    // One tuft: needles on a drawn-out ball that points along the limb, a dark ball inside.
+    const tuft=(o,d,R,tone)=>{const u=V().crossVectors(d,V(.31,.12,.94)).normalize(),v=V().crossVectors(d,u),n=Math.round(300*Math.pow(R/.2,1.4));
+      const q=new T.Quaternion().setFromUnitVectors(V(0,1,0),d);emit(ground,core,ball.g??=new T.IcosahedronGeometry(1,1),...o.toArray(),R*.42,R*.72,R*.42,q);
+      for(let i=0;i<n;i++){const k=1-2*(i+.5)/n,a=i*2.39996,s0=Math.sqrt(1-k*k),m0=u.clone().multiplyScalar(Math.cos(a)*s0).addScaledVector(v,Math.sin(a)*s0).addScaledVector(d,k),f0=(.34+.78*Math.sqrt(r()))*R,e=o.clone().addScaledVector(m0,f0).addScaledVector(d,k*R*.55),g=m0.clone().multiplyScalar(.75).addScaledVector(d,.75).add(V((r()-.5)*1.1,(r()-.5)*.9+.15,(r()-.5)*1.1)).normalize(),l=.045+.050*r(),w=V().crossVectors(g,m0.clone().add(V(.01,.02,.03))).normalize().multiplyScalar(.011+.008*r());
+        p.push(e.x-w.x,e.y-w.y,e.z-w.z,e.x+w.x,e.y+w.y,e.z+w.z,e.x+g.x*l,e.y+g.y*l,e.z+g.z*l);const no=m0.clone().add(V(0,.35,0)).normalize(),g0=tone*(.45+.75*r())*(.40+.72*Math.min(1,f0/R))*(.70+.34*(k*.5+.5))*(.75+.35*Math.max(0,m0.y));for(let f=0;f<3;f++){nn.push(no.x,no.y,no.z);const tip=f===2?1.45:1;c.push(.060*g0*tip,.084*g0*tip,.028*g0*tip);}}};
+    const N=17;for(let k=0;k<N;k++){const t=.10+.80*(k/N)+.04*r(),a=k*2.4+r()*.8,o=axis(t),out=V(Math.cos(a),0,Math.sin(a)),side=V(-Math.sin(a),0,Math.cos(a)),L=h*(.36-.24*t)*(.78+.5*r()),at=s0=>o.clone().addScaledVector(out,L*(1.15*s0-.32*s0*s0)).addScaledVector(side,L*.30*s0*s0).add(V(0,L*(.10*s0+.72*s0*s0),0));
+      beam(ground,bark,o.toArray(),at(.5).toArray(),.045);const tone=.80+.45*r();
+      for(let i=0;i<5;i++){const s0=.26+.185*i,e=at(s0),d=at(s0+.05).sub(at(s0-.05)).normalize();const w0=h/3.3*(.25-.030*i)*(.75+.5*r())*(1-.22*t);tuft(e.clone().add(V((r()-.5)*.14,(r()-.5)*.10,(r()-.5)*.14)),d,w0,tone);if(i>1&&i<4)tuft(e.add(side.clone().multiplyScalar((r()-.5)*.42)).add(V(0,(r()-.2)*.16,0)),d.clone().addScaledVector(side,(r()-.5)*1.2).normalize(),w0*.72,tone*1.08);}}
+    for(let i=0;i<5;i++)tuft(axis(.62+.11*i).add(V(.05*Math.sin(i*2),0,.05*Math.cos(i*2))),V(Math.cos(lean)*.2,1,Math.sin(lean)*.2).normalize(),h/3.3*(.27-.04*i),1.05);
+    const o=new T.BufferGeometry();o.setAttribute("position",new T.Float32BufferAttribute(p,3));o.setAttribute("normal",new T.Float32BufferAttribute(nn,3));o.setAttribute("color",new T.Float32BufferAttribute(c,3));const q=new T.Mesh(o,leaf);q.castShadow=q.receiveShadow=true;ground.add(q);hk.contact(ground,x,.02,z,1.7,1.7,.5);};
   cypress(D.C+4.35,D.ZN+2.45,3.55,11);cypress(D.C-4.45,D.ZN+2.45,3.35,23);
   // Beside the brick house: broad dark trees over a clipped hedge behind a low black railing.
-  g.broadleaf(-22.6,0,14.6,7.4,{kind:"olive",spread:6.6,seed:4});g.broadleaf(-25.6,0,9.6,6.6,{kind:"olive",spread:5.8,seed:9});for(const[z,h,w,k]of[[4.4,5.6,4.0,31],[8.6,4.7,3.0,32],[12.6,5.2,3.7,33]])g.broadleaf(-18.1,0,z,h,{kind:"olive",spread:w,base:.36,seed:k});
+  // Dense, bright, small-leaved crowns (seen from above, 1 September 2026).
+  for(const[x,z,h,w,k,b]of[[-22.6,14.6,7.2,6.2,4,2.3],[-25.4,9.4,6.4,5.2,9,2.2],[-18.1,4.4,5.4,3.9,31,2.3],[-18.1,8.6,4.7,3.1,32,2.1],[-18.1,12.8,5.1,3.6,33,2.2]]){const t=window.HK_PROPS.topiary({form:"tree",height:h,spread:w,crownBase:b,fresh:.72,seed:k},"viewer");t.position.set(x,z>8&&x<-20?.34:0,z);ground.add(t);}
   // Low beds with a clipped hedge at the foot of the building next door (26 October 2022, 3 July 2024).
   B(ground,m.step,-34.2,-32.6,0,.34,-9.5,1.0);B(ground,m.soil??=mat(0x3a3128,1,0),-34.05,-32.75,.33,.36,-9.35,.85);{const q=hk.rng(78);for(let i=0;i<44;i++)for(const x of[-33.05,-33.7])g.broadleaf(x-.15+.3*q(),.30,-9.0+i*.21,.85+.22*q(),{kind:"shrub",spread:.75,base:.05,seed:100+i%7});}
   B(ground,m.step,-26.6,-20.4,0,.34,6.6,17.2);B(ground,m.soil??=mat(0x3a3128,1,0),-26.45,-20.55,.33,.36,6.75,17.05);

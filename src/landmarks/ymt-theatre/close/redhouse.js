@@ -43,7 +43,7 @@ window.ymtRedHouse=L=>{
       P(e,base,m.steel,u+.06,u+.09,1.0,1.2,-.24,-.19);return;}
     P(e,body,m.granite,u-w/2-.20,u+w/2+.20,top,top+.24,-.30,.025);
     if(!/door|gate/.test(kind))P(e,body,m.granite,u-w/2-.14,u+w/2+.14,y-.14,y,-.30,.07);
-    if(kind!=="gate"){const N=Math.round((w+.46)/.082),r=(w+.46)/2/Math.sin(.46);for(let k=0;k<N;k++){const a=((k+.5)/N-.5)*.92;turned(body,m.arch,e,u+r*Math.sin(a),top+.36-r*Math.cos(.46)+r*Math.cos(a),-.033,.92*r/N-.008,.215,.075,-a);}}
+    if(kind!=="gate"){const N=Math.round((w+.46)/.082),r=(w+.46)/2/Math.sin(.46);for(let k=0;k<N;k++){const a=((k+.5)/N-.5)*.92;turned(body,m.arch,e,u+r*Math.sin(a),top+.36-r*Math.cos(.46)+r*Math.cos(a),-.033,.92*r/N-.003,.215,.072,-a);}}
     const x=(a,b,c,d,t0,t1,mt=m.sash)=>P(e,body,mt,a,b,c,d,t0,t1);
     if(kind==="sash"||kind==="shut"){
       if(kind==="sash"){
@@ -103,7 +103,9 @@ window.ymtRedHouse=L=>{
   sheet(base,rE,1.01,1.59,.034,.76,.32,(c,W,H)=>{c.fillStyle="#1d1a17";c.fillRect(0,0,W,H);c.fillStyle="#c9b27a";c.textAlign="center";c.textBaseline="middle";c.font='500 62px "Noto Serif TC","Songti TC",serif';c.fillText("油麻地戲院辦事處",W/2,H*.38,W*.9);c.font='500 25px Georgia,serif';c.fillText("Administration Office of Yau Ma Tei Theatre",W/2,H*.72,W*.9);});
   // Panels sunk in the yard wall, with a sloping foot.
   for(const z of[-4.55,-2.80])for(const s of[-1,1]){const x=-18.18+s*.17;for(const[a,b,y0,y1]of[[z-.80,z+.80,1.62,1.70],[z-.80,z-.72,.45,1.70],[z+.72,z+.80,.45,1.70]])B(body,m.brick,x-.03,x+.045*s+.0,y0,y1,a,b);
-    face(body,m.brick,[x+s*.16,.0,z-.8],[x+s*.16,.0,z+.8],[x,.45,z+.8],[x,.45,z-.8]);}
+    }
+  // Its foot stands out in five courses and is closed by one row of large sloping bricks, right along the wall.
+  for(const s of[-1,1]){const x=-18.18+s*.165,o=x+s*.13,a=-5.42,b=-1.93;B(body,m.brick,Math.min(x,o),Math.max(x,o),0,.375,a,b);const q=[[o,.375,a],[o,.375,b],[x,.555,b],[x,.555,a]];face(body,m.brick,...q);face(body,m.brick,...q.slice().reverse());for(const z of[a,b])for(const r of[1,-1]){const t=[[o,.375,z],[x,.375,z],[x,.555,z]];if(r<0)t.reverse();face(body,m.brick,...t);}}
   for(const z of[-10.2,-1.80])B(body,m.brick,-18.18-.21,-18.18+.21,1.72,1.80,z-.02,z+.02);
   function halfPipe(T){const g=new T.CylinderGeometry(1,1,1,8,1,true,-pi/2,pi),p=g.attributes.position;
     // Axis along x, open side down.

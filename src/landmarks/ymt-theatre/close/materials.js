@@ -90,30 +90,33 @@ window.ymtMaterials=L=>{
     float gx=q.x/len+(odd>.5?.25:0.);vec2 id=vec2(floor(gx),row);
     vec2 fr=vec2(fract(gx)*len,fract(P.y/.075)*.075),e=min(fr,vec2(len,.075)-fr);
     float hA=hsHash(id),hB=hsHash(id+37.);
-    vec3 tone=mix(vec3(.80,.66,.62),vec3(1.16,1.05,.95),hA);
-    tone=mix(tone,vec3(.60,.52,.55),step(.90,hB));tone=mix(tone,vec3(1.32,1.30,1.22),step(hB,.07));
-    float patch0=hsValue(q*.55+5.),pale=smoothstep(.55,.78,hsValue(q*vec2(.8,1.1)+31.)),mend=smoothstep(.60,.66,hsValue(floor(q/vec2(.225,.15))*vec2(.19,.23)+61.));
-    tone*=.80+.38*patch0;tone=mix(tone,tone*vec3(1.12,1.22,1.24)+.04,pale*.55);tone=mix(tone,tone*vec3(1.20,1.02,.90),mend*.8);
+    vec3 tone=mix(vec3(.80,.66,.62),vec3(1.13,1.05,.97),hA);
+    bool slope=P.z>-10.62&&n.y>.25&&n.y<.97;if(slope){id=vec2(floor(P.z/.235),7.);e=vec2(min(fract(P.z/.235)*.235,.235-fract(P.z/.235)*.235),.05);hA=hsHash(id);hB=.5;tone=mix(vec3(1.02,.80,.62),vec3(1.38,1.18,.86),hA);}
+    tone=mix(tone,vec3(.60,.52,.55),step(.955,hB)*.75);tone=mix(tone,vec3(1.30,1.30,1.24),step(hB,.09)*.8);
+    float patch0=hsValue(q*.55+5.),pale=smoothstep(.55,.78,hsValue(q*vec2(.8,1.1)+31.)),mend=smoothstep(.56,.62,hsValue(floor(q/vec2(.225,.15))*vec2(.13,.17)+61.));
+    tone*=.74+.50*patch0;tone=mix(tone,tone*vec3(1.12,1.22,1.24)+.04,pale*.80);tone=mix(tone,tone*vec3(1.20,1.02,.90),mend*.8);
     tone*=1.+near*(.26*(hsValue(q*95.)-.5)+.12*(hsValue(q*31.)-.5));
-    float yard=step(-10.62,P.z);float jw=mix(.0046,.0035+.0065*hsValue(q*vec2(11.,17.)),yard),joint=1.-smoothstep(jw,jw+fw,min(e.x,e.y));joint=max(joint*(1.-smoothstep(.012,.06,fw)),.20*smoothstep(.012,.06,fw));
+    float yard=step(-10.62,P.z);float jw=mix(.0024+.0030*hsValue(q*vec2(9.,13.)),.0012+.0150*pow(hsValue(q*vec2(9.,14.))*.6+hsValue(q*vec2(31.,37.))*.4,1.6),yard),joint=1.-smoothstep(jw,jw+fw,min(e.x,e.y));joint=max(joint*(1.-smoothstep(.012,.06,fw)),.20*smoothstep(.012,.06,fw));
     vec3 lime=vec3(1.24,1.72,2.10)*(.82+.28*hsValue(q*7.))*(1.+.18*yard);
-    outgoingLight*=mix(tone,lime,joint*.88);
+    outgoingLight*=mix(tone,lime,joint*mix(.70,.88,yard));
     // Drips: from the eaves, and two old leaks on the back wall.
     float a=hsValue(vec2(q.x*4.3,1.)),b=hsValue(vec2(q.x*15.,P.y*.7)),top=P.y>7.2?9.6-.55*abs(P.x-(${f(R.C)})):6.75,d=top-P.y;
-    outgoingLight*=mix(vec3(1.),vec3(1.22,1.24,1.16),yard);
-    float drip=.80*smoothstep(.70,.95,a*.72+b*.4)*(1.-smoothstep(.2,2.6*a+.3,d))*step(0.,d)*step(4.2,P.y);
+    outgoingLight*=mix(vec3(1.),vec3(1.34,1.27,1.10),yard);
+    // Bloom of old lime over whole patches of the wall, and mortar rubbed across the faces of the yard bricks.
+    float bloom=smoothstep(.56,.80,hsValue(q*vec2(1.1,1.5)+17.)*.6+hsValue(q*vec2(6.,9.))*.4);outgoingLight=mix(outgoingLight,vec3(.50,.40,.35)*lum0*(.8+.4*hA),bloom*mix(.34,.0,yard));
+    float drip=.80*smoothstep(.70,.95,a*.72+b*.4)*(1.-smoothstep(.2,2.6*a+.3,d))*step(0.,d)*step(4.2,P.y)*(n.z>.5?.22:1.);
     if(n.x<-.6)drip=max(drip,(exp(-pow((P.z+18.95)*4.,2.))+.8*exp(-pow((P.z+22.4)*4.,2.))+.55*exp(-pow((P.z+13.6)*6.,2.)))*smoothstep(2.4,5.5,P.y)*(.5+.7*b));
     outgoingLight=mix(outgoingLight,outgoingLight*vec3(.30,.33,.27),clamp(drip,0.,1.)*.78);
     // The yard wall and the foot of the house: limewash worn off the bricks, damp.
     float some=hsHash(id+71.)*.55+hsValue(q*vec2(1.3,1.9)+3.)*.45,wash=yard>.5?.62*smoothstep(.20,.85,some):smoothstep(1.7,.1,P.y)*smoothstep(.56,.78,some)*.6;
     outgoingLight=mix(outgoingLight,vec3(.62,.555,.50)*lum0*(.8+.3*hA),wash*.62*(1.-.5*joint));
-    outgoingLight=mix(outgoingLight,vec3(.60,.555,.49)*lum0*(.85+.25*hsValue(q*9.)),joint*mix(.14,.50,yard));
+    outgoingLight=mix(outgoingLight,vec3(.60,.555,.49)*lum0*(.85+.25*hsValue(q*9.)),max(joint*mix(.10,.62,yard),slope?0.:yard*.55*smoothstep(.55,.80,hsValue(q*vec2(8.,12.)+5.)*.55+hsValue(q*vec2(23.,31.))*.45)));
     outgoingLight*=mix(.78,1.,smoothstep(0.,.35,P.y+.25*hsValue(q*vec2(2.,.1))));
     if(P.x>${f(R.W-R.v)}&&P.x<${f(R.W-.1)}&&P.y>3.7&&P.z<-10.9&&P.z>-22.7&&abs(n.y)<.5)outgoingLight*=.42;
     outgoingLight=mix(outgoingLight,vec3(dot(outgoingLight,vec3(.3,.55,.15))),.10);
     if(yNight>.5)outgoingLight+=diffuseColor.rgb*vec3(1.,.72,.42)*(P.x>${f(R.back)}&&P.x<${f(R.W-.05)}&&P.y>3.7&&P.y<6.9?.35:.05);`;
   shade(m.brick,"brick",BRICK);shade(m.brickDark,"brick",BRICK);
-  m.arch=mat(0x9d6146,.92,0);shade(m.arch,"arch",HOLD+`outgoingLight*=(.72+.42*hsHash(floor(q*12.)))*(.86+.3*hsValue(q*.55+5.))*(1.+near*.25*(hsValue(q*80.)-.5));`);
+  m.arch=mat(0x905843,.92,0);shade(m.arch,"arch",HOLD+`outgoingLight*=(.72+.42*hsHash(floor(q*12.)))*(.86+.3*hsValue(q*.55+5.))*(1.+near*.25*(hsValue(q*80.)-.5));`);
   shade(m.granite,"granite",HOLD+`
     float g1=hsValue(q*210.),g2=hsValue(q*96.+4.);
     outgoingLight*=.90+.14*hsValue(q*1.7)+near*(-.42*smoothstep(.64,.80,g1)+.18*smoothstep(.55,.8,g2));
@@ -145,7 +148,7 @@ window.ymtMaterials=L=>{
     float grain=.40+.34*(hsValue(s*5.1)-.5)+.20*(hsValue(s*2.3+9.)-.5);
     hole=mix(hole,grain,smoothstep(.030,.10,fw));
     // The side to the hall is glass with a finer print: pale bays, some strips closed.
-    float shut=0.;if(hall&&d>0.){hole=mix(step(.36,hsHash(floor(s/.042))),.64,smoothstep(.010,.034,fw))*.95;shut=step(abs(cx-8.),.1);hole*=1.-.85*shut;}
+    float shut=0.;if(hall&&d>0.){float dots=mix(step(.36,hsHash(floor(s/.042))),.64,smoothstep(.010,.034,fw)),clump=mix(hsHash(floor(s/.13)+5.),.5,smoothstep(.07,.16,fw))*.6+hsValue(s*3.1)*.4;hole=mix(max(hole*1.15,dots*.45),.30+.75*clump,smoothstep(.030,.10,fw))*(.72+.45*hsHash(id+4.));shut=step(abs(cx-8.),.1);hole*=1.-.85*shut;}
     if(hall&&d<0.)hole=mix(.5+.5*cos(s.x*62.8),.5,smoothstep(.01,.04,fw))*.55;
     hole*=step(.035,e);
     bool strip=hall&&P.z<${f(A.z0+1.9)}&&P.y<${f(A.g+11.03)};
@@ -153,10 +156,10 @@ window.ymtMaterials=L=>{
     outgoingLight*=.95+.05*hsHash(id)+.05*(hsValue(q*.3)-.5);
     float mid=smoothstep(.0,.30,r1/mw)*(1.-smoothstep(.7,1.,r1/mw)),room=tall*(side?(cx>.5&&cx<17.?.8:.35):(cx>.5&&cx<4.5?1.35:.22));
     vec3 back=d<0.?vec3(.40,.425,.45):mix(vec3(.225,.265,.29),vec3(.085,.115,.135),clamp(room*(side?.55+.45*hsHash(id+7.):.86+.14*hsHash(id+7.))*(.7+.3*mid),0.,1.));
-    if(hall)back=d<0.?vec3(.34,.36,.38):mix(vec3(.19,.255,.265),vec3(.27,.345,.35),hsHash(id+2.))*(.82+.25*tall);
-    vec3 sky=hsStreet(hkPos,reflect(hsRay(),n));if(d>0.)back=mix(back,sky,hall?.46:.16)*mix(1.,.35,yNight);
+    if(hall)back=d<0.?vec3(.34,.36,.38):mix(vec3(.10,.165,.18),vec3(.20,.285,.295),hsHash(id+2.))*(.80+.25*tall);
+    vec3 sky=hsStreet(hkPos,reflect(hsRay(),n));if(d>0.)back=mix(back,sky*(hall?vec3(.86,.97,1.):vec3(1.)),hall?.40:.16)*mix(1.,.35,yNight);
     outgoingLight=mix(outgoingLight,back*lum0*1.1,clamp(hole,0.,1.));
-    if(hall&&d>0.)outgoingLight=mix(outgoingLight,diffuseColor.rgb*lum0,max(yLine(e,.07,fw),.6*yLine(abs(r1-mw*.5),.045,fw))*.8);outgoingLight*=1.-.34*yLine(abs(e-.030),.010,fw);outgoingLight*=1.-.30*yLine(e,.010,fw);
+    if(hall&&d>0.)outgoingLight=mix(outgoingLight,diffuseColor.rgb*lum0,max(yLine(e,.07,fw),.6*yLine(abs(r1-mw*.5),.045,fw))*.8);outgoingLight*=1.-(hall?.62:.34)*yLine(abs(e-.040),hall?.022:.010,fw);outgoingLight*=1.-.30*yLine(e,.010,fw);
     if(yNight>.5)outgoingLight+=vec3(1.,.88,.66)*hole*(.05+.20*tall*step(.45,hsHash(vec2(floor(d/3.675),4.))))*step(0.,d);`);
   shade(m.panel,"panel",HOLD+`
     vec2 mod0=vec2(1.45,3.675),s=vec2(q.x-${f(A.x0)},P.y-${f(A.g)}),id=floor(s/mod0),r=s-id*mod0,e=min(r,mod0-r);
@@ -178,10 +181,11 @@ window.ymtMaterials=L=>{
     float street0=abs(n.x)>.5?${f(A.lz1)}-P.z:P.x-${f(A.x0)};vec2 s=vec2(street0,P.y);
     float mw=1.45,cx=floor(s.x/mw),r1=s.x-cx*mw,line=4.32,up=(P.y-line)/(${f(A.lt)}-line),ex=min(r1,mw-r1),ey=min(abs(P.y-line),${f(A.lt)}-P.y);
     float t=clamp(up,0.,1.),open=mix(.62,.30,smoothstep(.0,1.,t))+.05*sin(cx*2.1+1.);if(up<0.)open=.56;
-    float hole=mix(yPix(s,open,fw),yMean(s,open),smoothstep(.014,.034,fw));
+    float away=smoothstep(.014,.034,fw),lump=mix(hsHash(floor(s/.138)+3.),.5,smoothstep(.055,.13,fw))*.55+mix(hsHash(floor(s/.276)+9.),.5,smoothstep(.12,.28,fw))*.45;
+    float hole=mix(yPix(s,open,fw),clamp(yMean(s,open)*(.10+1.9*lump)*1.35,0.,1.),away);
     hole*=step(.055,ex)*step(.05,ey)*step(abs(n.y),.5);
     bool wide=abs(n.x)>.5;float lit=wide?.62:(cx>4.5?1.15:.58);
-    vec3 glassy=mix(vec3(.105,.122,.126),hsStreet(hkPos,reflect(hsRay(),n))*vec3(.42,.47,.48),.55)*lit;if(up<0.&&hsHash(vec2(cx,wide?5.:3.))>.66)glassy=mix(glassy,vec3(.13,.085,.045),.7);
+    vec3 glassy=mix(vec3(.105,.122,.126),hsStreet(hkPos,reflect(hsRay(),n))*vec3(.42,.47,.48),.55)*lit;if(up<0.&&hsHash(vec2(cx,wide?5.:3.))>.66)glassy=mix(glassy,vec3(.13,.085,.045),.30);glassy*=1.+1.25*away;
     glassy*=.80+.30*smoothstep(.9,.0,t)+.16*(hsHash(vec2(cx,2.))-.5);
     outgoingLight=mix(outgoingLight,glassy*mix(1.,.12,yNight)+vec3(1.,.80,.52)*yNight*.42*(.4+.6*hsHash(vec2(floor(cx*.5),3.))),clamp(hole,0.,1.));
     outgoingLight*=1.-.5*yLine(ex,.014,fw);`,PIX);
@@ -222,7 +226,7 @@ window.ymtMaterials=L=>{
     if(yNight>.5)outgoingLight+=diffuseColor.rgb*vec3(1.,.80,.52)*.42;`);
   shade(m.step,"step",HOLD+`outgoingLight*=.90+.14*hsValue(q*1.3)+near*(.24*(hsValue(q*120.)-.5)+.14*(hsValue(q*47.)-.5));outgoingLight*=1.-.35*yLine(yNear(1.12,P.x-.3),.007,fw);
     outgoingLight*=1.-.16*smoothstep(.5,.85,hsValue(P.xz*vec2(.9,2.6)));if(abs(n.y)<.5)outgoingLight*=.80;`);
-  shade(m.brass,"brass",HOLD+`outgoingLight*=.80+.34*hsValue(q*5.)+.06*(hsValue(vec2(q.x*4.,q.y*90.))-.5);`);
+  shade(m.brass,"brass",HOLD+`outgoingLight*=.62+.34*hsValue(q*5.)+.06*(hsValue(vec2(q.x*4.,q.y*90.))-.5);`);
   shade(m.frame,"frame",HOLD+`outgoingLight*=.94+.10*hsValue(q*1.9);`);
 
   const lamps=[];

@@ -43,17 +43,20 @@ window.ymtHall=L=>{
     emit(body,m.black,cube,px,G.GY+.27,z-.40,.36,.40,.15,tip);emit(body,m.led,cube,px,G.GY+.27+.032,z-.40+.072,.30,.33,.012,tip);
     const w=new T.CatmullRomCurve3([[px+.05,G.GY+.18,z-.32],[px+.16,G.GY-.10,z-.20],[px+.02,G.GY-.46,z-.02],[px-.34,G.GY-.40,ZS-.10],[px-.46,G.GY-.52,ZS-.02]].map(v=>new T.Vector3(...v)));
     const o=new T.Mesh(new T.TubeGeometry(w,24,.012,6),m.black);body.add(o);}
-  // The white duct in the gap behind the corner block: a deep box on legs, a flat cover, a round pipe up the gable.
-  B(roof,m.white,C+6.0,C+8.5,6.55,7.35,-19.0,-18.1);B(roof,m.white,C+5.8,C+8.7,7.35,7.45,-19.1,-18.02);for(const x of[6.2,7.2,8.3])B(roof,m.steel,C+x-.03,C+x+.03,5.06,6.55,-18.9,-18.84);
-  for(const x of[6.6,7.3,8.0])B(roof,m.greyDoor,C+x-.01,C+x+.01,6.55,7.35,-19.01,-19.0);beam(roof,m.white,[C+8.5,6.95,-18.55],[C+8.95,6.95,-18.55],.34,.34);tube(roof,m.steel,C+6.35,8.5,-18.3,.11,2.2,.11,14);beam(roof,m.steel,[C+8.4,6.7,-19.3],[C+6.0,6.7,-19.3],.03);
+  // The white duct that lies over the wall between the corner block and the shoulder: a long flat box in two lengths,
+  // its end bent down towards the street, a black cable looped over it, a rail behind (19 April 2023).
+  const duct=kit.mat(0xb9bdbc,.55,.15);L.shade(duct,"duct",L.HOLD+`outgoingLight*=.84+.22*hsValue(q*vec2(1.1,3.))-.16*smoothstep(.55,.85,hsValue(vec2(q.x*5.,q.y*.9)+3.));`);
+  B(roof,duct,C+5.95,C+7.55,5.68,6.62,-20.75,-19.70);B(roof,duct,C+7.55,C+8.45,5.68,6.34,-20.70,-19.75);B(roof,duct,C+8.45,C+8.85,5.50,6.10,-20.70,-19.75);
+  B(roof,m.greyDoor,C+7.52,C+7.58,5.66,6.65,-20.78,-19.68);B(roof,m.greyDoor,C+5.90,C+7.60,6.62,6.66,-20.80,-19.66);for(const x of[6.45,7.0,8.0])B(roof,m.greyDoor,C+x-.014,C+x+.014,5.68,x<7.5?6.62:6.345,-20.758,-19.69);for(const x of[6.1,7.3,8.4])B(roof,m.dark,C+x-.05,C+x+.05,5.52,5.69,-20.6,-19.8);
+  {const w=new T.CatmullRomCurve3([[8.95,5.56],[8.88,6.16],[8.5,6.40],[7.9,6.40],[7.62,6.70],[6.6,6.70],[6.0,6.74]].map(([x,y])=>new T.Vector3(C+x,y,-20.80)));roof.add(new T.Mesh(new T.TubeGeometry(w,30,.018,6),m.black));}
+  for(const y of[7.55,7.95])beam(roof,m.steel,[C+5.9,y,-18.3],[C+8.9,y-.0,-18.3],.035);for(const x of[5.95,7.4,8.85])beam(roof,m.steel,[C+x,5.06,-18.3],[C+x,7.95,-18.3],.035);
   B(roof,m.greyDoor,C-7.6,C-6.2,5.06,6.3,-20.4,-18.6);
   // Glazing bars of the back frame, and the ducts that show as shadows behind it.
   const top=u=>G.GE+(G.GP-G.GE)*(1-Math.abs(u)/G.GW);
   for(let i=1;i<6;i++){const u=-G.GW+2*G.GW*i/6;B(roof,m.glaze,C+u-.035,C+u+.035,G.GY,top(u),G.GZ-.07,G.GZ+.05);}
   for(const y of[5.0,6.25,7.5,8.75,10.0]){const w=y<=G.GE?G.GW:G.GW*(G.GP-y)/(G.GP-G.GE);B(roof,m.glaze,C-w,C+w,y-.035,y+.035,G.GZ-.07,G.GZ+.05);}
-  for(const s of[-1,1])for(const y of[6.25,7.5])B(roof,m.glaze,C+s*G.GW-.05,C+s*G.GW+.05,y-.035,y+.035,G.GZ,ZB);
-  for(const z of[-20.2,-19.1])for(const s of[-1,1])beam(roof,m.glaze,[C,G.GP-.02,z],[C+s*G.GW,G.GE,z],.08,.10);
-  B(roof,m.steel,C-3.8,C+3.8,5.06,7.2,-20.4,-18.6);tube(roof,m.steel,C-1.5,8.0,-19.4,.42,1.6,.42,18);tube(roof,m.steel,C+2.0,7.9,-19.4,.42,1.4,.42,18);
+  for(const s of[-1,1])for(const y of[6.25,7.5])B(roof,m.glaze,C+s*G.GW-.05,C+s*G.GW+.05,y-.035,y+.035,G.GZ,ZS+.30);
+  B(roof,m.steel,C-3.8,C+3.8,5.06,7.2,-20.4,-18.6);
   // White guard hoop at the ridge end.
   const q=(a,b)=>beam(roof,m.white,a,b,.035);for(const dx of[-.35,.35]){q([C+dx,11.2,ZB+.2],[C+dx,12.7,ZB+.2]);q([C+dx,12.7,ZB+.2],[C+dx,12.7,ZB+1.1]);q([C+dx,12.7,ZB+1.1],[C+dx,11.1,ZB+1.1]);}for(const y of[12.0,12.7])q([C-.35,y,ZB+.2],[C+.35,y,ZB+.2]);
   return{};

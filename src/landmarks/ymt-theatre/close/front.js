@@ -84,7 +84,7 @@ window.ymtFront=L=>{
   const poster=(e,u,y,w,h,paint,t=.035)=>{P(e,base,m.frameThin??=kit.mat(0xbdbdb6,.6,.1),u-w/2-.035,u+w/2+.035,y-h/2-.035,y+h/2+.035,0,t);sheet(base,e,u,y,t+.006,w,h,paint,{px:768,rough:.42});};
   L.poster=poster;
   poster(tF,-5.75,2.62,1.75,2.35,L.posters.brush);poster(tF,5.65,2.62,1.95,2.45,L.posters.notice);
-  P(tF,base,m.brass,-4.40,-3.88,1.62,2.18,0,.022);sheet(base,tF,-4.14,1.90,.026,.52,.56,L.posters.plaque,{px:768,rough:.38});
+  P(tF,base,m.brass,-4.40,-3.88,1.62,2.18,0,.022);sheet(base,tF,-4.14,1.90,.026,.52,.56,L.posters.plaque,{px:768,rough:.72});
   B(base,m.steel,XW-.32,XW-.05,PAR-.1,PAR+.0,ZF,ZF+.05);
   // Corner on Reclamation Street: hooded louvred doors, a vent, a sunk panel in the parapet.
   const e=tW,u=uW(19.8);
@@ -119,8 +119,10 @@ window.ymtFront=L=>{
     B(roof,m.wet??=(()=>{const x=kit.mat(0x4b4b47,.95,0);L.shade(x,"wet",L.HOLD+`outgoingLight*=.62+.75*hsValue(q*1.3)+.3*(hsValue(q*7.)-.5);`);return x;})(),C+s*4.05,C+s*8.75,4.742,4.75,ZF+.05,ZN-.42);
     const u=(a,b,y0,y1,z0,z1,mt=m.white)=>B(roof,mt,C+s*a,C+s*b,y0,y1,z0,z1);
     u(4.4,5.5,4.95,5.75,20.6,21.4);fan(C+s*4.95,5.76,21.0,.36);u(7.75,8.45,4.95,5.7,20.7,21.6);fan(C+s*8.1,5.71,21.15,.30);u(4.5,6.9,6.05,6.50,18.0,18.5);u(6.45,6.9,4.9,6.05,18.05,18.45);u(4.5,4.95,4.9,6.05,18.05,18.45);
-    for(let i=0;i<5;i++)beam(roof,m.white,[C+s*(4.3+i*.13),5.0,22.6-i*.1],[C+s*(8.4-i*.05),5.0,22.2-i*.13],.07);
+    if(s<0)for(let i=0;i<8;i++)beam(roof,m.white,[C+s*(4.3+i*.13),5.0,22.6-i*.1],[C+s*(8.4-i*.05),5.0,22.2-i*.13],.07);
     for(const[a,z]of[[5.9,21.9],[7.2,20.2],[8.5,19.9]]){tube(roof,m.white,C+s*a,5.15,z,.055,.85,.055,10);beam(roof,m.white,[C+s*a,5.55,z],[C+s*(a-.6),5.55,z],.09);}
+    // The Reclamation Street side has flat ducts instead of the bundle of pipes, and a box by the parapet.
+    if(s>0){u(5.1,7.0,5.05,5.45,22.0,22.7);u(6.55,7.0,5.45,6.25,22.05,22.6);u(6.0,6.9,5.0,5.5,19.0,20.4,m.steel);u(7.1,7.5,4.76,5.35,18.2,18.7,m.greyDoor);}else{u(5.9,7.3,4.95,5.3,18.9,20.3,m.steel);u(7.7,8.4,4.95,5.9,18.7,19.4);}
     beam(roof,m.steel,[C+s*5.7,5.1,19.6],[C+s*8.6,5.1,19.6],.05);beam(roof,m.steel,[C+s*5.7,5.22,19.7],[C+s*8.6,5.22,19.7],.05);
     for(let i=0;i<9;i++)B(roof,m.steel,C+s*8.62-.02,C+s*8.62+.02,4.85+i*.28,4.88+i*.28,18.0,18.45);for(const z of[18.0,18.45])B(roof,m.steel,C+s*8.62-.02,C+s*8.62+.02,4.75,7.3,z-.02,z+.02);
   }

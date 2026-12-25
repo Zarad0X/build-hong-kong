@@ -141,10 +141,11 @@ window.buildYmtTheatre=detail=>{
   const GW=5.75,GY=4.96,GE=8.75,GP=11.45,GZ=ZS-.50;D.gable={GW,GY,GE,GP,GZ};
   B(roof,m.cage,C-GW,C+GW,GY,GE,GZ-.02,GZ+.02);
   face(roof,m.cage,[C-GW,GE,GZ],[C+GW,GE,GZ],[C,GP,GZ]);
-  // Its sides, floor and the sheets over it, back to the gable of the hall.
+  // A shallow box: sides, floor and top, closed behind; only the steel runs on to the gable of the hall.
   B(roof,m.glaze,C-GW,C+GW,GY-.08,GY,GZ,ZS+.02);
   for(const s of[-1,1]){
-    B(roof,m.cage,C+s*GW-.02,C+s*GW+.02,GY,GE,GZ,ZB);face(roof,m.cage,[C,GP,GZ],[C+s*GW,GE,GZ],[C+s*GW,GE,ZB],[C,GP,ZB]);face(roof,m.cage,[C,GP,ZB],[C+s*GW,GE,ZB],[C+s*GW,GE,GZ],[C,GP,GZ]);
+    const zb=ZS+.30;B(roof,m.cage,C+s*GW-.02,C+s*GW+.02,GY,GE,GZ,zb);face(roof,m.cage,[C,GP,GZ],[C+s*GW,GE,GZ],[C+s*GW,GE,zb],[C,GP,zb]);face(roof,m.cage,[C,GP,zb],[C+s*GW,GE,zb],[C+s*GW,GE,GZ],[C,GP,GZ]);
+    face(roof,m.cage,[C,BT-.4,zb],[C+s*GW,BT-.4,zb],[C+s*GW,GE,zb],[C,GP,zb]);face(roof,m.cage,[C,GP,zb],[C+s*GW,GE,zb],[C+s*GW,BT-.4,zb],[C,BT-.4,zb]);
     beam(roof,m.glaze,[C,GP,GZ],[C+s*GW,GE,GZ],.14,.2);B(roof,m.glaze,C+s*GW-.07,C+s*GW+.07,GY-.08,GE,GZ-.08,GZ+.08);
     beam(roof,m.glaze,[C+s*GW,GE,GZ],[C+s*GW,GE,ZB],.12,.14);
     const c=[];for(let i=0;i<=(far?4:12);i++){const a=pi/2*i/(far?4:12);c.push([C+s*(GW+.12+1.35*(1-Math.cos(a))),8.25-1.35*Math.sin(a)]);}
@@ -152,7 +153,7 @@ window.buildYmtTheatre=detail=>{
     for(let i=0;i+1<c.length;i++){const[p,q]=[c[i],c[i+1]];for(const z of[ZS,ZS+.95])face(body,m.cream,[p[0],BT-.3,z],[q[0],BT-.3,z],[...q,z],[...p,z]);face(body,m.trim,[...p,ZS],[...q,ZS],[...q,ZS+.95],[...p,ZS+.95]);}
     const x=C+s*(GW+1.95);face(body,m.trim,[x,BT-.3,ZS],[x,BT-.3,ZS+.95],[x,6.9,ZS+.95],[x,6.9,ZS]);
     // The square block at the street corner stands higher than the wall beside it.
-    if(s>0)B(body,m.cream,XW-1.75,XW+.02,BT-.4,6.62,-19.55,-18.0);
+    if(s>0){B(body,m.cream,XW-1.55,XW+.02,BT-.4,7.05,-19.55,ZB);B(body,m.trim,XW-1.60,XW+.06,7.05,7.13,-19.60,ZB);}
     const xi=C+s*(GW+.12);face(body,m.trim,[xi,BT-.3,ZS],[xi,BT-.3,ZS+.95],[xi,8.25,ZS+.95],[xi,8.25,ZS]);
   }
   beam(roof,m.glaze,[C,GP,GZ],[C,GP-.05,ZB],.12,.14);

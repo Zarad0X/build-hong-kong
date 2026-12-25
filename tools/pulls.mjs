@@ -172,7 +172,8 @@ async function merged(ids){
   if(git("status","--porcelain")) throw new Error("Commit or put away the changes here first.");
   git("fetch","-q","origin","main");
   for(const id of ids) try{git("cat-file","-e",`origin/main:src/landmarks/${id}/landmark.json`);}catch{throw new Error(`${id} is not on origin/main. Merge its pull request first.`);}
-  const branch=`index-${ids.join("-")}`.slice(0,60);
+  const taken=new Set(git("for-each-ref","--format=%(refname:short)","refs/heads").split("\n")),stem=`index-${ids.join("-")}`.slice(0,60);
+  let branch=stem;for(let n=2;taken.has(branch);n++) branch=`${stem}-${n}`;
   git("checkout","-q","-b",branch,"origin/main");
   const names=[];for(const id of ids) names.push(JSON.parse(await readFile(path.join(root,"src/landmarks",id,"landmark.json"),"utf8")).name);
   const file=path.join(root,"docs/WISHLIST.md"),{text,missing}=strike(await readFile(file,"utf8"),names);

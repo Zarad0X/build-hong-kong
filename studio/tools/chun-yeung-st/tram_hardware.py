@@ -118,26 +118,27 @@ rope_pts = [
 ]
 b.poly_tube(rope_pts, 0.008, segs=5, cap=True)
 
-# 4. Chrome Round Headlamp Bezels, Twin Tail-Lamp Housings, Door Grab Rails & Wing Mirrors
+# 4. Chrome Round Headlamp Bezels, Twin Red-Amber Tail-Lamp Housings, Door Grab Rails & Wing Mirrors (34.jpg!)
 for sd in (-1.0, 1.0):
-    # Centered classic round headlamp chrome bezel (y = 0.94 m, matching 04_tram_120_2018.jpg!)
+    # Centered classic round headlamp chrome bezel (y = 0.94 m, prominent projecting collar per 34.jpg!)
     hl_ring = []
     for k in range(3):
-        dd = sd * (HL - 0.01 + k * 0.032)
-        rr = 0.145 if k < 2 else 0.132
+        dd = sd * (HL - 0.01 + k * 0.040)
+        rr = 0.165 if k < 2 else 0.150
         ring = []
         for j in range(16):
             a = 2.0 * pi * j / 16
             ring.append((rr * cos(a), 0.94 + rr * sin(a), dd))
         hl_ring.append(b.row(ring))
     b.loft(hl_ring, closed=False, cap_ends=True)
-    # Twin lower signal/tail lamp pods
-    for su in (-0.72, 0.72):
-        b.tube((su, 0.76, sd * (HL - 0.02)), (su, 0.76, sd * (HL + 0.04)), 0.048, 0.042, segs=10)
-    # Side wing mirrors mounted near front/rear driver cabs
+    # TWIN side-by-side lower signal/tail lamp pods on BOTH left & right (red + amber per 34.jpg!)
+    for su in (-0.79, -0.66, 0.66, 0.79):
+        b.tube((su, 0.78, sd * (HL - 0.02)), (su, 0.78, sd * (HL + 0.045)), 0.042, 0.036, segs=10)
+    # Distinct side wing mirrors mounted on angled brackets outside front/rear driver cabs (34.jpg!)
     for su in (-1.0, 1.0):
-        b.tube((su * (HW - 0.02), 2.15, sd * (HL - 0.52)), (su * (HW + 0.18), 2.12, sd * (HL - 0.44)), 0.012, 0.012, segs=6)
-        b.box(su * (HW + 0.19), 2.04, sd * (HL - 0.44), 0.04, 0.24, 0.11)
+        b.tube((su * (HW - 0.02), 2.18, sd * (HL - 0.42)), (su * (HW + 0.22), 2.14, sd * (HL - 0.30)), 0.014, 0.014, segs=6)
+        b.tube((su * (HW - 0.02), 1.92, sd * (HL - 0.42)), (su * (HW + 0.22), 1.94, sd * (HL - 0.30)), 0.012, 0.012, segs=6)
+        b.box(su * (HW + 0.23), 2.04, sd * (HL - 0.30), 0.045, 0.28, 0.13)
     # Vertical chrome boarding doorway grab rails
     for su in (-1.0, 1.0):
         b.tube((su * (HW - 0.05), 0.68, sd * 3.44), (su * (HW - 0.05), 2.16, sd * 3.44), 0.016, 0.016, segs=6)

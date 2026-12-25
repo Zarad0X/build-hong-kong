@@ -20,26 +20,23 @@ from mesh_util import MeshBuilder
 b = MeshBuilder()
 
 # 1. Hanging power cord (y = 0.0 down to y = -0.52 m)
-b.tube((0.0, 0.0, 0.0), (0.0, -0.52, 0.0), 0.006, 0.006, segs=6)
+b.tube((0.0, 0.0, 0.0), (0.0, -0.52, 0.0), 0.006, 0.006, segs=5)
 
 # 2. Stepped top socket & ventilated neck cap (y = -0.52 .. -0.60 m)
 b.revolve_y([
     (0.022, -0.515),
-    (0.028, -0.540),
-    (0.036, -0.560),
+    (0.032, -0.550),
     (0.056, -0.585),
     (0.068, -0.600),
-], segs=16, cap_bot=True, cap_top=True)
+], segs=12, cap_bot=True, cap_top=True)
 
-# 3. Sculpted 18-flute pleated flared wet-market lampshade (solid closed thin wall!)
+# 3. Sculpted 12-flute pleated flared wet-market lampshade (solid closed thin wall!)
 # Verified red plastic fluted cone silhouette from HK wet-market pork & fish stalls
-n_seg = 36   # 18 flutes (peaks + valleys!)
+n_seg = 24   # 12 flutes (peaks + valleys!)
 stations = [
     (-0.598, 0.064, 0.002),
-    (-0.635, 0.098, 0.006),
-    (-0.690, 0.138, 0.010),
+    (-0.670, 0.124, 0.009),
     (-0.755, 0.168, 0.013),
-    (-0.808, 0.184, 0.014),
     (-0.820, 0.186, 0.012),
 ]
 outer_rows = []
@@ -62,7 +59,7 @@ for yy, r_base, amp in stations:
 all_rows = outer_rows + inner_rows[::-1]
 b.loft(all_rows, closed=True, cap_ends=False)
 
-# 4. Inner bulb globe tucked cleanly inside the fluted dome (y = -0.70 m)
-b.ellipsoid(0.0, -0.71, 0.0, 0.038, 0.048, 0.038, nu=10, nv=6)
+# 4. Inner bulb globe tucked cleanly inside the fluted dome (y = -0.71 m)
+b.ellipsoid(0.0, -0.71, 0.0, 0.038, 0.048, 0.038, nu=6, nv=4)
 
 b.export("ChunYeungMarketLamp", "cyMarketLamp", bevel=0.0, split_angle=0.65)

@@ -18,12 +18,11 @@ from mesh_util import MeshBuilder
 b = MeshBuilder()
 
 # 1. Sculpted flared ribbed wet-market plastic/woven basket tray (y = 0.0 .. 0.145 m)
-n_seg = 24
+n_seg = 16
 stations = [
     (0.000, 0.155, 0.002),
-    (0.042, 0.182, 0.005),
-    (0.095, 0.212, 0.006),
-    (0.135, 0.232, 0.004),
+    (0.068, 0.196, 0.006),
+    (0.132, 0.232, 0.004),
     (0.148, 0.242, 0.000),  # rolled top lip
 ]
 outer_rows = []
@@ -49,30 +48,30 @@ b.faces.append(inner_rows[0])
 # Twin arched rim handles on opposite sides (+u, -u)
 for su in (-1.0, 1.0):
     h_pts = []
-    for k in range(7):
-        t = -0.32 + 0.64 * k / 6.0
+    for k in range(5):
+        t = -0.32 + 0.64 * k / 4.0
         u = su * (0.238 + 0.022 * cos(t * pi / 0.64))
         y = 0.142 + 0.036 * cos(t * pi / 0.64)
         d = 0.16 * sin(t)
         h_pts.append((u, y, d))
-    b.poly_tube(h_pts, 0.010, segs=5, cap=True)
+    b.poly_tube(h_pts, 0.010, segs=4, cap=True)
 
-# 2. Organic overflowing pyramid mound of 13 sculpted produce / fruit ovoids nestled inside basket!
-# Outer ring (8 items at y = 0.142 m)
-for i in range(8):
-    a = 2.0 * pi * i / 8.0 + 0.18
-    rr = 0.132 + 0.014 * sin(i * 2.3)
-    ru = 0.054 + 0.008 * cos(i * 1.7)
-    ry = 0.048 + 0.007 * sin(i * 1.9)
-    b.ellipsoid(rr * cos(a), 0.138 + 0.008 * cos(i * 2.1), rr * sin(a), ru, ry, ru * 0.94, nu=8, nv=5)
+# 2. Organic overflowing pyramid mound of 11 sculpted produce / fruit ovoids nestled inside basket
+# Outer ring (6 items at y = 0.142 m)
+for i in range(6):
+    a = 2.0 * pi * i / 6.0 + 0.18
+    rr = 0.130 + 0.012 * sin(i * 2.3)
+    ru = 0.062 + 0.008 * cos(i * 1.7)
+    ry = 0.052 + 0.007 * sin(i * 1.9)
+    b.ellipsoid(rr * cos(a), 0.140 + 0.008 * cos(i * 2.1), rr * sin(a), ru, ry, ru * 0.94, nu=6, nv=3)
 
 # Middle ring (4 items at y = 0.194 m)
 for i in range(4):
     a = 2.0 * pi * i / 4.0 + 0.55
     rr = 0.068
-    b.ellipsoid(rr * cos(a), 0.192 + 0.006 * sin(i * 2.5), rr * sin(a), 0.056, 0.050, 0.052, nu=8, nv=5)
+    b.ellipsoid(rr * cos(a), 0.192 + 0.006 * sin(i * 2.5), rr * sin(a), 0.060, 0.052, 0.056, nu=6, nv=3)
 
 # Crown item at apex (y = 0.232 m)
-b.ellipsoid(0.005, 0.232, -0.004, 0.058, 0.050, 0.055, nu=8, nv=5)
+b.ellipsoid(0.005, 0.232, -0.004, 0.062, 0.052, 0.058, nu=6, nv=3)
 
 b.export("ChunYeungProduceBasket", "cyProduceBasket", bevel=0.0, split_angle=0.75)

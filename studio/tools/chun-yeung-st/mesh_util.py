@@ -183,4 +183,5 @@ class MeshBuilder:
             factory,
             out_path,
             f"Chun Yeung Street Market (North Point). Generated from studio/tools/chun-yeung-st/{script_name}",
+            stable=True,
         )

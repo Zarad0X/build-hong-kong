@@ -22,7 +22,7 @@ b = MeshBuilder()
 
 HW = 0.99       # half-width (total 1.98 m)
 HL = 4.445      # half-length (total 8.89 m)
-CR = 0.22       # rounded bullnose corner radius at front/rear
+CR = 0.28       # gentle rounded bullnose corner radius at front/rear (34.jpg!)
 
 
 def rounded_rect_loop(hw, hl, cr, y, n_corner=5):
@@ -71,14 +71,20 @@ moulding_strip(0.66, 0.73, HW - 0.02, HL - 0.02, CR, out=0.026)
 moulding_strip(1.36, 1.42, HW, HL, CR, out=0.026)
 
 # 3. Lower Deck window pillars (y = 1.40 .. 2.24 m) -> leaves TRUE open windows on sides + front/rear!
-# Rounded bullnose corner posts at all 4 corners
+# Smooth rounded bullnose corner posts following CR = 0.28 curve at all 4 corners
 for su in (-1.0, 1.0):
     for sd in (-1.0, 1.0):
-        # Corner post following curved bullnose shoulder
-        pts_u = [su * (HW - 0.045), su * (HW - 0.14)]
-        pts_d = [sd * (HL - 0.16), sd * (HL - 0.05)]
-        b.box(su * (HW - 0.08), 1.82, sd * (HL - 0.14), 0.14, 0.86, 0.24)
-        b.box(su * (HW - 0.16), 1.82, sd * (HL - 0.08), 0.24, 0.86, 0.14)
+        c_pts = []
+        for k in range(5):
+            a = k * (pi / 2.0) / 4.0
+            u = su * ((HW - CR) + CR * cos(a))
+            d = sd * ((HL - CR) + CR * sin(a))
+            c_pts.append((u, d))
+        for k in range(4):
+            u0, d0 = c_pts[k]
+            u1, d1 = c_pts[k + 1]
+            b.tube(((u0 + u1) * 0.5, 1.38, (d0 + d1) * 0.5),
+                   ((u0 + u1) * 0.5, 2.26, (d0 + d1) * 0.5), 0.055, 0.055, segs=6)
 
 # Side lower deck window mullions (5 passenger windows + end boarding bay portals on each side)
 side_posts_d = [-3.35, -2.55, -1.53, -0.51, 0.51, 1.53, 2.55, 3.35]
@@ -90,10 +96,10 @@ for su in (-1.0, 1.0):
     for sd in (-1.0, 1.0):
         b.box(su * (HW - 0.12), 0.52, sd * 3.82, 0.22, 0.06, 0.86)
 
-# Front & Rear lower windshield mullions (3 classic windows: wide central driver glass + 2 narrow flanks)
+# Front & Rear lower windshield mullions: authentic WIDE center pane + narrower side panes (34.jpg!)
 for sd in (-1.0, 1.0):
-    for pu in (-0.38, 0.38):
-        b.box(pu, 1.82, sd * (HL - 0.045), 0.085, 0.86, 0.09)
+    for pu in (-0.46, 0.46):
+        b.box(pu, 1.82, sd * (HL - 0.045), 0.080, 0.86, 0.085)
 
 # 4. Mid-Deck belt fascia & Upper Deck waist panel (y = 2.24 .. 3.16 m)
 hollow_band(2.24, 2.54, HW, HL, HW + 0.008, HL + 0.008, wall_t=0.085, cr=CR)
@@ -108,18 +114,27 @@ b.box(0.0, 2.46, 0.0, (HW - 0.08) * 2.0, 0.08, (HL - 0.14) * 2.0)
 # 5. Upper Deck panoramic window pillars (y = 3.16 .. 4.08 m) -> TRUE open 7-bay upper deck!
 for su in (-1.0, 1.0):
     for sd in (-1.0, 1.0):
-        b.box(su * (HW - 0.08), 3.62, sd * (HL - 0.14), 0.14, 0.94, 0.22)
-        b.box(su * (HW - 0.16), 3.62, sd * (HL - 0.08), 0.22, 0.94, 0.14)
+        c_pts = []
+        for k in range(5):
+            a = k * (pi / 2.0) / 4.0
+            u = su * ((HW - CR) + CR * cos(a))
+            d = sd * ((HL - CR) + CR * sin(a))
+            c_pts.append((u, d))
+        for k in range(4):
+            u0, d0 = c_pts[k]
+            u1, d1 = c_pts[k + 1]
+            b.tube(((u0 + u1) * 0.5, 3.14, (d0 + d1) * 0.5),
+                   ((u0 + u1) * 0.5, 4.10, (d0 + d1) * 0.5), 0.052, 0.052, segs=6)
 
 upper_posts_d = [-3.30, -2.20, -1.10, 0.0, 1.10, 2.20, 3.30]
 for su in (-1.0, 1.0):
     for pd in upper_posts_d:
         b.box(su * (HW - 0.045), 3.62, pd, 0.085, 0.94, 0.085)
 
-# Front & Rear upper deck mullions (3 windows matching Tram #120 in 04_tram_120_2018.jpg)
+# Front & Rear upper deck mullions: authentic WIDE center window + narrower flanks (34.jpg!)
 for sd in (-1.0, 1.0):
-    for pu in (-0.42, 0.42):
-        b.box(pu, 3.62, sd * (HL - 0.045), 0.085, 0.94, 0.085)
+    for pu in (-0.48, 0.48):
+        b.box(pu, 3.62, sd * (HL - 0.045), 0.080, 0.94, 0.085)
 
 # 6. Upper Deck cant-rail & eaves header (y = 4.08 .. 4.34 m)
 hollow_band(4.08, 4.34, HW, HL, HW - 0.015, HL - 0.02, wall_t=0.08, cr=CR)
@@ -150,31 +165,36 @@ for idp in range(n_d + 1):
     roof_rows.append(b.row(top_pts + bot_pts[::-1]))
 b.loft(roof_rows, closed=False, cap_ends=True)
 
-# 8. Streamlined Illuminated Roof Route Number Boxes ("120" pods at BOTH ends, y = 4.54 .. 4.88 m)
+# 8. Streamlined Illuminated Roof Route Number Boxes ("120" pods + side louvered vent cowlings at BOTH ends, 34.jpg!)
 for sd in (-1.0, 1.0):
     d_fr = sd * (HL - 0.34)
-    d_bk = sd * (HL - 0.84)
+    d_bk = sd * (HL - 1.32)
     r_fr = b.row([
-        (-0.37, 4.54, d_fr),
-        (0.37, 4.54, d_fr),
-        (0.32, 4.87, d_fr - sd * 0.05),
-        (-0.32, 4.87, d_fr - sd * 0.05),
+        (-0.38, 4.54, d_fr),
+        (0.38, 4.54, d_fr),
+        (0.33, 4.88, d_fr - sd * 0.06),
+        (-0.33, 4.88, d_fr - sd * 0.06),
     ])
     r_bk = b.row([
-        (-0.40, 4.53, d_bk),
-        (0.40, 4.53, d_bk),
-        (0.34, 4.83, d_bk + sd * 0.04),
-        (-0.34, 4.83, d_bk + sd * 0.04),
+        (-0.42, 4.52, d_bk),
+        (0.42, 4.52, d_bk),
+        (0.36, 4.84, d_bk + sd * 0.05),
+        (-0.36, 4.84, d_bk + sd * 0.05),
     ])
     if sd > 0:
         b.loft([r_bk, r_fr], closed=False, cap_ends=True)
     else:
         b.loft([r_fr, r_bk], closed=False, cap_ends=True)
+    # 9 prominent angled ventilation louver ribs along BOTH sides of the 120 roof cowl (verified 34.jpg!)
+    for su in (-1.0, 1.0):
+        for k in range(9):
+            dl = d_fr - sd * (0.14 + k * 0.095)
+            b.box(su * 0.39, 4.70, dl, 0.045, 0.25, 0.028)
 
 # Rooftop ventilated electrical resistance box & louvre fins (y = 4.56 .. 4.74 m)
-b.box(0.0, 4.64, 0.35, 0.62, 0.16, 2.25)
-for k in range(-5, 6):
-    b.box(0.0, 4.65, 0.35 + k * 0.19, 0.68, 0.11, 0.03)
+b.box(0.0, 4.64, 0.35, 0.62, 0.16, 2.05)
+for k in range(-4, 5):
+    b.box(0.0, 4.65, 0.35 + k * 0.20, 0.68, 0.11, 0.03)
 
 # 9. Interior Bench Seats & Driver Consoles (visible through true open glazed windows!)
 for su in (-1.0, 1.0):

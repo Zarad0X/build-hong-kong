@@ -69,10 +69,11 @@
 | 2026 年 1 月近照、2022 年和 2018 年照片，獨立複核第一輪 | npm run match（51 張照片、16 個行人視角），複核者沒有參與建模 | 30 項：分縫是凸出的板條、拱面貼在墩前、門廊少了兩端的柱、正門太窄、拱廊牆腳近黑、南端瓦頂沒有落到簷口、玻璃千篇一律等 | 全部改過：分縫、拱面、門廊、正門、窗、拱廊、屋頂和南端重做，五件 Blender 構件由照片量出的平面構件取代；見差異清單 |
 | 同一批照片，沒有看過前幾輪的獨立複核者（第四輪） | npm run match 的任務單，核對第三輪之後的模型 | 第三輪之後當作已改好的 17 項，只有 7 項真正改好；10 項仍有出入，另加 2 項：報案中心門是兩扇藍玻璃、拱門門框破碎、立管看不見、拱廊天花太亮、對面的樹像綠球等 | 改好 10 項；其中 8 項由維護者看過照片、改前、改後的並排圖後確認（第五輪），檐底和 POLICE 的 I 字由建模者核對；南端小門和鐵鏈不明顯、轉角右墩分縫深淺不一，兩項保留 |
 | 轉角與兩翼立面（2022），東北望西南，最終模型 | compare ymt-police 48.jpg --bearing 44.66 --distance 71.42 --fov 68.6 --aim 6.35 --pan -23.6 --name corner2022 | 高墩、山花、門廊和兩翼的輪廓重合，窗位一致；牆色比 2022 年白，因為其後重新粉刷過 | 不用改；相機位置由照片反算 |
+| 全院鳥瞰，線上版本 | 打開網站看預設機位 | 對面那棵樹遠看只剩樹幹：葉片貼圖縮小後，空隙把葉子吃掉 | 貼圖不再用縮小版，遠看樹冠完整；維護者看過改前、改後圖後確認（第六輪） |
 
 ## 交付複核
 
-模型版本 b92cf82208772472e063
+模型版本 375a266bdc5644b64761
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
@@ -100,23 +101,24 @@
 | 3 | 維護者（看圖確認） | af22fa2b6abf0d035601 | 街上 8、近牆 8 |
 | 4 | 獨立複核子代理（Claude Opus 5.6） | af22fa2b6abf0d035601 | 街上 8、近牆 8 |
 | 5 | 維護者（看圖確認） | b92cf82208772472e063 | 街上 8、近牆 8 |
+| 6 | 維護者（看圖確認） | 375a266bdc5644b64761 | 街上 8、近牆 8 |
 
 ### 逐項結論
 
 | 標準 | 結論 | 依據 |
 |---|---|---|
 | 地圖遠看 | 合格 | [2022-04-11](https://commons.wikimedia.org/wiki/File:Old_Yau_Ma_Tei_Police_Station_in_April_2022.jpg) 維護者看過 8 組並排圖後同意；深色檐線恢復，拱洞由街上看已變暗，輪廓不變（沿用第 3 輪） |
-| 街上看 | 合格 | [2026-01-20](https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_02.jpg) 維護者看過照片、改前、改後並排圖後同意；輪廓不變，南端拱洞由街上看已變暗 |
-| 走近看 | 合格 | [2026-01-20](https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_15.jpg) 維護者看過 6 組照片、改前、改後並排圖後同意；窗旁立管上白下灰，看得清楚；三扇窗共用一道窗台，落水斗接上喉管 |
-| 體量與比例 | 合格 | [2026-01-20](https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_02.jpg) 沿用第 4 輪獨立複核的結論，體量這次沒有改 |
-| 金屬 | 合格 | [2026-01-20](https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_25.jpg) 門楣、門框和門牌是中性拉絲不鏽鋼，有橫向明暗和釘；鐵閘有花紋和球頂（沿用第 2 輪） |
-| 玻璃 | 合格 | [2018-12-08](https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_facade_December_2018_SSG_02.jpg) 維護者看過 6 組照片、改前、改後並排圖後同意；逐扇玻璃的反光略有不同 |
-| 石材磚瓦 | 合格 | [2016-05-22](https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Reporting_Centre.jpg) 維護者看過 6 組照片、改前、改後並排圖後同意；拱廊天花由外面看已壓暗，報案中心門上的漏光白斑已消失；轉角右墩分縫的深淺仍有出入 |
+| 街上看 | 合格 | [2026-01-20](https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_02.jpg) 沿用第 5 輪的結論，其後只改了對面那棵樹的貼圖 |
+| 走近看 | 合格 | [2026-01-20](https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_15.jpg) 沿用第 5 輪的結論，其後只改了對面那棵樹的貼圖 |
+| 體量與比例 | 合格 | [2026-01-20](https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_02.jpg) 沿用第 5 輪的結論，其後只改了對面那棵樹的貼圖 |
+| 金屬 | 合格 | [2026-01-20](https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_25.jpg) 沿用第 5 輪的結論，其後只改了對面那棵樹的貼圖（沿用第 2 輪） |
+| 玻璃 | 合格 | [2018-12-08](https://commons.wikimedia.org/wiki/File:HK_%E6%B2%B9%E9%BA%BB%E5%9C%B0%E8%AD%A6%E7%BD%B2_Yau_Ma_Tei_Police_Station_facade_December_2018_SSG_02.jpg) 沿用第 5 輪的結論，其後只改了對面那棵樹的貼圖 |
+| 石材磚瓦 | 合格 | [2016-05-22](https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Reporting_Centre.jpg) 沿用第 5 輪的結論，其後只改了對面那棵樹的貼圖 |
 | 標誌構件 | 合格 | [2026-01-20](https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_29.jpg) 沿用第 4 輪獨立複核的結論；燈箱 I 字的斷位已移到中間，由建模者核對，維護者看的並排圖沒有這一處 |
-| 入口與地面層 | 合格 | [2016-05-22](https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Reporting_Centre.jpg) 維護者看過 6 組照片、改前、改後並排圖後同意；報案中心改為近黑單扇玻璃門連橫窗和直拉手，舊拱門的門框和拱心石完整 |
+| 入口與地面層 | 合格 | [2016-05-22](https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Reporting_Centre.jpg) 沿用第 5 輪的結論，其後只改了對面那棵樹的貼圖 |
 | 室內 | 照片不足 | 沒有樓內照片，只能由正門玻璃看到暖色燈串和「TICKET BOX」黃牌（32、49.jpg）；缺 2025 年開放後的大堂和展區照片。拱廊的明暗已在石材和走近看兩項處理（沿用第 1 輪） |
-| 綠植 | 合格 | [2026-01-20](https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_01.jpg) 維護者看過 6 組照片、改前、改後並排圖後同意；對面的樹改成枝葉散開、綠和紅褐相間的闊冠樹，樹種沒有核實 |
-| 周邊 | 合格 | [2026-01-20](https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_02.jpg) 沿用第 4 輪獨立複核的結論；南端小門和鐵鏈由街上看仍不明顯 |
+| 綠植 | 合格 | [2026-01-20](https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_01.jpg) 維護者看過全院鳥瞰的改前、改後圖後同意：遠看樹冠完整，不再只剩樹幹；樹種沒有核實 |
+| 周邊 | 合格 | [2026-01-20](https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E8%AD%A6%E5%B1%80_Police_Station_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_%E7%9C%BE%E5%9D%8A%E8%A1%97_Public_Square_Street_%E6%97%85%E9%81%8A%E6%99%AF%E9%BB%9E_tourism_January_2026_N13P_02.jpg) 沿用第 5 輪的結論，其後只改了對面那棵樹的貼圖 |
 
 ### 差異
 
@@ -208,9 +210,6 @@
 
 | 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
 |---|---|---|---|---|---|
-| 簷0 | 待填 | #78757b | #84898c | 太花：大片深淺起伏 12.0，照片 5.0 | — |
-| 簷1 | 待填 | #78757b | #888e91 | 接近 | — |
-| 簷2 | 待填 | #78757b | #8b9093 | 太花：大片深淺起伏 11.9，照片 5.0 | — |
 | 灰泥牆 | 待填 | #6c757a | #b6b9bb | 大：太亮：亮度 75，照片 49（先確認兩邊同是受光面或同是陰影） | 2022 年重新粉刷前拍，牆面較灰；模型以 2026 年 1 月重新粉刷後為準 |
 | 凹位牆腳 | 待填 | #040c13 | #353a41 | 大：太亮：亮度 24，照片 3（先確認兩邊同是受光面或同是陰影） | 48.jpg 陰天下凹位全在雨篷陰影裏，近乎全黑；2026 年 1 月的近照 28.jpg、33.jpg 同一牆腳是中深灰，模型以近照為準 |
 | 路口混凝土 | 待填 | #8e8f8b | #939592 | 接近 | — |
@@ -242,3 +241,5 @@ V 字形或折角騎樓建築將兩翼內核與外圈騎樓分離建模、在內
 逐張看圖的複核會漏掉「整體偏了」的錯，正射影像會漏掉「近看不像」的錯，兩樣都要做。看近照時先問「這條線是凸還是凹、會不會轉到側面」：分縫、拱縫這類凹縫交給材質按高度畫，四面自動對齊，比逐條貼板條像，面數也少了四分之一。
 
 拱廊這類照不到太陽的地方，牆、門框、水管和天花要用自己的均勻光，再按朝向分深淺；否則陽光會由邊緣漏進來，凸線只剩幾段白邊，與牆同色的水管也會消失。這些面不要再疊共用的風化層，它會按離露天多遠再壓暗一次。
+
+用透空貼圖做的葉子要在最遠的登記機位看一次：貼圖自動縮小會把空隙和葉子混在一起，透空的門檻一切，整棵樹就只剩樹幹。

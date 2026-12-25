@@ -6,7 +6,7 @@
  * & low-mounted "墨緣" rubbing (12.jpg/15.jpg), flush river-pebble xiangqi boards (45.jpg),
  * sculpted round ribbed red silk lanterns & architectural night lighting. */
 window.buildKwcParkCloseDetails=function buildKwcParkCloseDetails(k){
-  const {T,arch,ground,planting,lights,hk,m,v,PI,TAU,rand,
+  const {T,arch,ground,planting,lights,hk,m,v,PI,TAU,mix,rand,
     box,col,mesh,inst,localFrame,closeQueue,
     Y_POND_S,Y_POND_U,Y_PLAZA,Y_RUINS,Y_YAMEN_FORE,Y_YAMEN_1,Y_YAMEN_2,Y_YAMEN_3}=k;
   const dummy=new T.Object3D();
@@ -259,65 +259,107 @@ window.buildKwcParkCloseDetails=function buildKwcParkCloseDetails(k){
   }
 
   // =========================================================================
-  // 3. SOUTH GATE REMNANTS SUNKEN PIT: SLOTTED GRATES, PHYSICALLY FRACTURED LOW-LYING GRANITE PLAQUES & WALL TILES (44.jpg)
+  // 3. SOUTH GATE REMNANTS DEEP SLOPED PIT: SLOTTED GRATES, THICK AGED CARVED GRANITE PLAQUES & WALL TILES (44.jpg)
   // =========================================================================
   {
     const fRuins=localFrame(arch,44.75,Y_RUINS,53.50,.08);
-    const rw=11.4,rd=11.7;
-    // Authentic cast-iron slotted perimeter drainage grates (44.jpg!)
-    for(const sz of [-1,1])fRuins.box(m.grate,0,.025,sz*(rd*.5-.26),rw-.3,.04,.38);
-    for(const sx of [-1,1])fRuins.box(m.grate,sx*(rw*.5-.26),.025,0,.38,.04,rd-.3);
+    // Floor inset inside sloped battered pit walls (10.5 x 10.7 m inner lawn floor, 44.jpg!)
+    const fwIn=10.4,fdIn=10.6;
+    // Continuous rusty cast-iron slotted perimeter drainage grates & weathered stone gutter curb hugging foot of sloped walls (44.jpg!)
+    for(const sz of [-1,1]){
+      fRuins.box(m.grate,0,.025,sz*(fdIn*.5-.26),fwIn-.1,.05,.40);
+      fRuins.box(m.graniteDark,0,.04,sz*(fdIn*.5-.54),fwIn-.8,.07,.14);
+    }
+    for(const sx of [-1,1]){
+      fRuins.box(m.grate,sx*(fwIn*.5-.26),.025,0,.40,.05,fdIn-.1);
+      fRuins.box(m.graniteDark,sx*(fwIn*.5-.54),.04,0,.14,.07,fdIn-.8);
+    }
+    // Weathered stone corner drainage apron at south/SE corner (44.jpg foreground corner!)
+    fRuins.box(m.graniteDark,fwIn*.5-.42,.04,fdIn*.5-.42,.82,.07,.82);
 
-    function lowCarvedStonePlaque(cx,cz,pw,pd,yaw,text,jaggedEdge="none"){
-      const tex=hk.canvas(256,512,(c,w,h)=>{
-        const r=hk.rng(text.length*917+jaggedEdge.length*31);
-        // Warm weathered buff-tan ancient Hong Kong granite matching 44.jpg (NOT stark white!)
-        c.fillStyle="#b4aa93";c.fillRect(0,0,w,h);
-        for(let i=0;i<2600;i++){
-          c.fillStyle=i%2?"rgba(72,68,56,.20)":"rgba(222,214,195,.16)";
-          c.fillRect(r()*w,r()*h,2.5,2.5);
+    // Ancient weathered mossy granite stepping blocks embedded in grass beside the fallen plaques (44.jpg!)
+    for(const [sx,sz,sw,sd,syaw] of [
+      [-1.95,.65,1.25,.42,-.38],[-2.25,1.18,1.18,.40,-.35],[-2.55,1.72,1.15,.38,-.39],
+      [-1.45,1.25,.82,.44,-.36],[-1.82,1.88,.88,.42,-.33],
+    ]){
+      fRuins.box(m.pitCoping,sx,.035,sz,sw,.07,sd,syaw);
+    }
+
+    function lowCarvedStonePlaque(cx,cz,pw,pd,yaw,text,jaggedEdge="none",tiltX=.02,tiltZ=.03){
+      const tex=hk.canvas(320,640,(c,w,h)=>{
+        const r=hk.rng(text.length*917+jaggedEdge.length*31+7);
+        // Heavily weathered warm ochre-tan / mossy antique Hong Kong granite (44.jpg — ZERO bright white paper!)
+        c.fillStyle="#988d74";c.fillRect(0,0,w,h);
+        // Broad organic granite mineral mottling & damp weathered stains
+        for(let i=0;i<55;i++){
+          const x=r()*w,y=r()*h,rad=16+r()*44;
+          c.fillStyle=i%3===0?"rgba(56,51,38,.20)":(i%3===1?"rgba(168,158,132,.18)":"rgba(68,78,40,.16)");
+          c.beginPath();c.arc(x,y,rad,0,TAU);c.fill();
         }
-        // Mossy damp stains near stone edges
-        for(let i=0;i<18;i++){
-          c.fillStyle="rgba(78,92,48,.16)";
-          c.beginPath();c.arc(r()*w,r()*h,12+r()*24,0,TAU);c.fill();
+        // Coarse granite crystal grit & pitted weathering speckles
+        for(let i=0;i<4200;i++){
+          c.fillStyle=i%2?"rgba(46,42,32,.26)":"rgba(186,176,152,.18)";
+          c.fillRect(r()*w,r()*h,2.2+r()*1.5,2.2+r()*1.5);
         }
-        c.strokeStyle="#766e5c";c.lineWidth=14;c.strokeRect(18,18,w-36,h-36);
-        c.strokeStyle="#cec6b2";c.lineWidth=4;c.strokeRect(28,28,w-56,h-56);
-        c.fillStyle="#484438";c.textAlign="center";c.textBaseline="middle";
+        // Dark mossy soil & lichen creeping over the outer stone rim
+        const grad=c.createRadialGradient(w*.5,h*.5,w*.26,w*.5,h*.5,h*.56);
+        grad.addColorStop(0,"rgba(0,0,0,0)");
+        grad.addColorStop(1,"rgba(52,54,34,.38)");
+        c.fillStyle=grad;c.fillRect(0,0,w,h);
+        // Deeply chiseled weathered stone border relief (shadow edge + pale catchlight bevel, NOT printed black box!)
+        c.strokeStyle="#4e4636";c.lineWidth=16;c.strokeRect(20,20,w-40,h-40);
+        c.strokeStyle="#b8ae92";c.lineWidth=5;c.strokeRect(29,29,w-58,h-58);
+        c.strokeStyle="#625845";c.lineWidth=4;c.strokeRect(36,36,w-72,h-72);
+        // Realistic stone-incised relief calligraphy via canvas shadow catchlight + single fillText pass (exact sign text!)
+        c.textAlign="center";c.textBaseline="middle";
         const chars=Array.from(text);
-        const step=(h-86)/chars.length;
-        c.font=`700 ${Math.min(112,Math.round(step*.82))}px 'STKaiti','KaiTi','Noto Serif CJK TC',serif`;
-        chars.forEach((ch,i)=>c.fillText(ch,w*.5,44+step*(i+.5)));
+        const step=(h-112)/chars.length;
+        c.font=`700 ${Math.min(132,Math.round(step*.82))}px 'STKaiti','KaiTi','Noto Serif CJK TC',serif`;
+        c.shadowColor="rgba(202,194,168,.85)";
+        c.shadowOffsetX=3.5;c.shadowOffsetY=3.5;c.shadowBlur=1.5;
+        c.fillStyle="#453e30";
+        chars.forEach((ch,i)=>c.fillText(ch,w*.5,56+step*(i+.5)));
+        c.shadowColor="transparent";c.shadowOffsetX=0;c.shadowOffsetY=0;c.shadowBlur=0;
+        // Jagged rough-broken stone fracture edge
         if(jaggedEdge==="bottom"){
-          c.fillStyle="#524d40";
-          c.beginPath();c.moveTo(0,h-18);c.lineTo(w*.45,h-30);c.lineTo(w,h-14);c.lineTo(w,h);c.lineTo(0,h);c.closePath();c.fill();
+          c.fillStyle="#484234";
+          c.beginPath();c.moveTo(0,h-26);c.lineTo(w*.32,h-44);c.lineTo(w*.62,h-20);c.lineTo(w,h-36);c.lineTo(w,h);c.lineTo(0,h);c.closePath();c.fill();
         }else if(jaggedEdge==="top"){
-          c.fillStyle="#524d40";
-          c.beginPath();c.moveTo(0,0);c.lineTo(w,0);c.lineTo(w,22);c.lineTo(w*.48,12);c.lineTo(0,26);c.closePath();c.fill();
+          c.fillStyle="#484234";
+          c.beginPath();c.moveTo(0,0);c.lineTo(w,0);c.lineTo(w,34);c.lineTo(w*.60,18);c.lineTo(w*.28,42);c.lineTo(0,22);c.closePath();c.fill();
         }
       });
       tex.wrapS=T.ClampToEdgeWrapping;tex.wrapT=T.ClampToEdgeWrapping;
-      // Low & flush resting directly into the grass turf (0.11 m thick — NO elevated white table!)
-      const wp0=fRuins.toW(cx,.055,cz);
-      const pf=localFrame(arch,wp0.x,Y_RUINS+.055,wp0.z,.08+yaw);
-      pf.box(m.granite,0,0,0,pw,.11,pd);
-      const top=mesh(arch,new T.MeshStandardMaterial({map:tex,roughness:.90}),new T.PlaneGeometry(pw*.95,pd*.95),false);
-      const wp=pf.toW(0,.058,0);
-      top.position.copy(wp);top.rotation.set(-PI*.5,0,.08+yaw,"YXZ");
+      // Thick rough-hewn antique granite slab (0.24 m thick, beveled stepped rim, subtly tilted into the mossy turf — 44.jpg!)
+      const wp0=fRuins.toW(cx,.11,cz);
+      const grp=new T.Group();
+      grp.position.set(wp0.x,Y_RUINS+.10,wp0.z);
+      grp.rotation.set(tiltX,.08+yaw,tiltZ,"YXZ");
+      const base=new T.Mesh(new T.BoxGeometry(pw*1.04,.22,pd*1.03),m.pitCoping);
+      base.castShadow=true;base.receiveShadow=true;
+      grp.add(base);
+      const cap=new T.Mesh(new T.BoxGeometry(pw*.96,.05,pd*.96),m.graniteDark);
+      cap.position.y=.105;cap.receiveShadow=true;
+      grp.add(cap);
+      const top=new T.Mesh(new T.PlaneGeometry(pw*.94,pd*.94),new T.MeshStandardMaterial({map:tex,roughness:.94,metalness:0}));
+      top.position.y=.133;top.rotation.x=-PI*.5;top.receiveShadow=true;
+      grp.add(top);
+      arch.add(grp);
     }
-    // Physically separated low-lying unearthed granite plaques matching 44.jpg!
-    lowCarvedStonePlaque(-3.35,2.55,1.06,1.68,-.40,"南門","none");
-    // Physically fractured into TWO separate granite pieces with real grass gap between "九龍寨" and "城"!
-    lowCarvedStonePlaque(-.75,1.72,1.22,2.35,-.38,"九龍寨","bottom");
-    lowCarvedStonePlaque(-1.72,3.46,1.18,1.05,-.24,"城","top");
+    // Unearthed antique granite plaques closely matching 44.jpg (fractured 九龍寨 / 城 resting close together at the break!)
+    lowCarvedStonePlaque(-3.05,2.30,1.02,1.62,-.44,"南門","none",.03,-.04);
+    lowCarvedStonePlaque(-.85,1.52,1.18,2.28,-.36,"九龍寨","bottom",-.025,.035);
+    lowCarvedStonePlaque(-1.55,3.26,1.14,1.04,-.20,"城","top",.035,-.025);
 
+    // 4 weathered off-white stone tiles "南門懷古" mounted flush on the sloped inner NE pit wall (44.jpg upper right!)
     const tileChars=["南","門","懷","古"];
+    const pitHWall=Y_PLAZA-Y_RUINS,wallPitch=-Math.atan2(.90,pitHWall);
     tileChars.forEach((ch,idx)=>{
-      const wp=fRuins.toW(4.0-idx*.92,1.12,-5.76);
+      const ty=1.34,tzWall=mix(-5.30,-6.20,ty/pitHWall)+.04;
+      const wp=fRuins.toW(3.6-idx*.88,ty,tzWall);
       closeQueue.plaques.push({
-        x:wp.x,y:wp.y,z:wp.z,yaw:.08,w:.52,h:.52,
-        text:ch,vertical:false,reverse:false,bg:"#dcdad0",ink:"#2d3336",stone:true
+        x:wp.x,y:wp.y,z:wp.z,yaw:.08,pitch:wallPitch,w:.48,h:.48,
+        text:ch,vertical:false,reverse:false,bg:"#c4c1b5",ink:"#343938",stone:true
       });
     });
   }
@@ -461,7 +503,8 @@ window.buildKwcParkCloseDetails=function buildKwcParkCloseDetails(k){
     const face=mesh(arch,buildPlaqueMat(p),new T.PlaneGeometry(p.w,p.h),false);
     const off=p.latin||p.stone?.02:.058;
     face.position.set(p.x+Math.sin(p.yaw)*off,p.y,p.z+Math.cos(p.yaw)*off);
-    face.rotation.y=p.yaw;
+    if(p.pitch)face.rotation.set(p.pitch,p.yaw,0,"YXZ");
+    else face.rotation.y=p.yaw;
   }
 
   // =========================================================================

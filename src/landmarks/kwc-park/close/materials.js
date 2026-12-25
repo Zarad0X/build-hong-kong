@@ -42,10 +42,10 @@ window.buildKwcParkMaterials=function buildKwcParkMaterials({T,hk,detail,m}){
     return mat;
   };
 
-  for(const k of ["qingBrick","qingBrickDark","qingBrickCourtyard","plaster","plasterWarm",
+  for(const k of ["qingBrick","qingBrickDark","qingBrickCourtyard","qingBrickRear","plaster","plasterWarm","plasterCourtyard",
     "granite","graniteLight","graniteDark","whiteStone","paving","pavingDark","pebblePath",
-    "courtyardFloor","timber","timberRed","timberDark","timberWarm","tile","tileYamen",
-    "tileRidge","ground","moss","soil","taihuRock","ruinRock","cannonIron","bronze","darkMetal"]){
+    "courtyardFloor","rearCourtFloor","timber","timberRed","timberDark","timberWarm","tile","tileYamen",
+    "tileRidge","ground","moss","soil","taihuRock","ruinRock","pitWall","pitCoping","cannonIron","bronze","darkMetal"]){
     if(m[k]){m[k].map=null;m[k].bumpMap=null;m[k].needsUpdate=true;}
   }
 
@@ -102,29 +102,60 @@ window.buildKwcParkMaterials=function buildKwcParkMaterials({T,hk,detail,m}){
       vec2 S=vec2(.235,.066),g=q/S;float row=floor(g.y);g.x+=mod(row,2.)*.5;
       vec2 id=vec2(floor(g.x),row),f=fract(g),d=min(f,1.-f)*S;
       float jw=.0045,joint=(1.-smoothstep(jw*.4,jw+fw*.8,min(d.x,d.y)))*min(1.,(jw*1.4)/(fw+.004));
-      float h1=hsHash(id);
-      vec3 brick=mix(vec3(.125,.150,.180),vec3(.210,.235,.265),h1)*(.88+.22*hsValue(q*.75));
-      brick*=1.+near*(.18*(hsValue(q*85.)-.5));
-      vec3 c=mix(brick,vec3(.46,.47,.46),joint*.74);
+      float h1=hsHash(id),h2=hsHash(id+37.1);
+      vec3 brick=mix(vec3(.095,.120,.150),vec3(.225,.248,.275),h1*.7+h2*.3)*(.84+.28*hsValue(q*.75));
+      brick*=1.+near*(.20*(hsValue(q*85.)-.5));
+      vec3 c=mix(brick,vec3(.48,.49,.47),joint*.74);
+      float damp=1.-smoothstep(2.6,3.6,hkPos.y);
+      c*=1.-.26*damp*(.45+.55*hsValue(q*1.8));
       c*=1.-.22*smoothstep(.54,.88,hsValue(vec2(q.x*1.9,q.y*.22)));
       outgoingLight=c*lum0;`);
   }
 
-  // 4. WHITEWASHED JIANGNAN LIME PLASTER (白粉牆, 05.jpg/29.jpg/34.jpg/41.jpg/47.jpg)
+  // 3b. YAMEN REAR COURTYARD AGED MULTI-TONE CANTONESE BLUE BRICK (19.jpg/20.jpg!)
+  //     Dramatic brick-to-brick tone variation (charcoal, blue-grey, silver-grey, warm ochre-tan) + heavy damp/soot lower courses
+  if(m.qingBrickRear){
+    m.qingBrickRear.color.set("#4c4e49");m.qingBrickRear.roughness=.94;
+    shade(m.qingBrickRear,"brick-rear-yamen",HOLD+`
+      vec3 n=kwcN;vec2 q=kwcFace(hkPos,n);float fw=kwcFine(q),near=1.-smoothstep(.002,.024,fw);
+      vec2 S=vec2(.23,.064),g=q/S;float row=floor(g.y);g.x+=mod(row,2.)*.5;
+      vec2 id=vec2(floor(g.x),row),f=fract(g),d=min(f,1.-f)*S;
+      float jw=.0060,joint=(1.-smoothstep(jw*.35,jw+fw*.85,min(d.x,d.y)))*min(1.,(jw*1.5)/(fw+.004));
+      float h1=hsHash(id),h2=hsHash(id+41.3),h3=hsHash(id+89.7);
+      // Four distinct Cantonese fired-brick shades seen in 19.jpg: soot-dark, blue-grey, pale weathered silver, warm buff-ochre
+      vec3 bDark=vec3(.042,.046,.044),bBlue=vec3(.125,.142,.152),bPale=vec3(.255,.258,.242),bWarm=vec3(.230,.182,.132);
+      vec3 brick=mix(bDark,bBlue,smoothstep(.08,.55,h1));
+      brick=mix(brick,bPale,smoothstep(.58,.94,h1)*.85);
+      brick=mix(brick,bWarm,smoothstep(.68,.95,h2)*.72);
+      brick*=.78+.38*hsValue(q*vec2(.55,.85)+3.1);
+      brick*=1.+near*(.28*(hsValue(q*90.)-.5)+.14*(hsHash(floor(q*240.))-.5));
+      vec3 mortar=vec3(.38,.37,.33)*(.80+.34*hsValue(q*6.5));
+      vec3 c=mix(brick,mortar,joint*.78);
+      // Heavy damp black-moss rising from courtyard floor (19.jpg/20.jpg bottom 1.2 m) + vertical rain weathering
+      float riseDamp=1.-smoothstep(3.45,4.85,hkPos.y+(.45*hsValue(vec2(q.x*1.1,1.7))-.18));
+      float sootStreak=smoothstep(.46,.84,hsValue(vec2(q.x*1.2,q.y*.20+5.))*.65+hsValue(vec2(q.x*4.2,q.y*.38))*.35);
+      c=mix(c,c*vec3(.24,.28,.20),clamp(riseDamp*.82+sootStreak*.36,0.,.84));
+      outgoingLight=c*lum0;`);
+  }
+
+  // 4. WHITEWASHED JIANGNAN LIME PLASTER & WEATHERED YAMEN COURTYARD LIMEWASH (05.jpg/29.jpg/34.jpg/41.jpg/47.jpg)
   for(const [matRef,key,baseHex,wear] of [
-    [m.plaster,"plaster","#e2ded4",1.0],
-    [m.plasterWarm,"plaster-warm","#d6d0c2",1.25],
+    [m.plaster,"plaster","#dcd7cc",1.10],
+    [m.plasterWarm,"plaster-warm","#d2cbbe",1.30],
+    ...(m.plasterCourtyard?[[m.plasterCourtyard,"plaster-court","#ccc5b6",1.85]]:[]),
   ]){
-    matRef.color.set(baseHex);matRef.roughness=.92;
+    matRef.color.set(baseHex);matRef.roughness=.93;
     shade(matRef,key,HOLD+`
       vec3 n=kwcN;vec2 q=kwcFace(hkPos,n);float fw=kwcFine(q),near=1.-smoothstep(.003,.022,fw);
-      float broad=.94+.10*(hsValue(q*.35+2.3)-.5)+.05*(hsValue(q*1.6+9.)-.5);
-      float grit=near*((hsValue(q*44.)-.5)*.06+(hsHash(floor(q*190.))-.5)*.05);
-      float streak=smoothstep(.50,.88,hsValue(vec2(q.x*1.1+hkPos.z*.13,q.y*.16+5.))*.65+hsValue(vec2(q.x*5.2,q.y*.38))*.35);
-      float lowWater=(1.-smoothstep(.65,1.85,hkPos.y))*step(abs(n.y),.5);
-      vec3 c=diffuseColor.rgb*(broad+grit);
-      c=mix(c,c*vec3(.76,.74,.68),clamp(streak*.24*${wear.toFixed(2)},0.,.34));
-      c=mix(c,c*vec3(.68,.70,.58),clamp(lowWater*.38*${wear.toFixed(2)},0.,.44));
+      float broad=.91+.14*(hsValue(q*.35+2.3)-.5)+.08*(hsValue(q*1.6+9.)-.5);
+      float patchM=hsValue(q*.95+14.2)-.5;
+      float grit=near*((hsValue(q*44.)-.5)*.08+(hsHash(floor(q*190.))-.5)*.06);
+      float streak=smoothstep(.46,.86,hsValue(vec2(q.x*1.1+hkPos.z*.13,q.y*.16+5.))*.65+hsValue(vec2(q.x*5.2,q.y*.38))*.35);
+      float lowWater=(1.-smoothstep(.65,1.95,hkPos.y))*step(abs(n.y),.5);
+      float courtBase=(1.-smoothstep(2.60,3.65,hkPos.y))*step(abs(n.y),.5)*step(1.5,${wear.toFixed(2)});
+      vec3 c=diffuseColor.rgb*(broad+patchM*.09*${wear.toFixed(2)}+grit);
+      c=mix(c,c*vec3(.74,.71,.65),clamp(streak*.28*${wear.toFixed(2)},0.,.44));
+      c=mix(c,c*vec3(.62,.63,.54),clamp((lowWater*.38+courtBase*.46)*${wear.toFixed(2)},0.,.54));
       c*=mix(1.,.80,smoothstep(.65,.95,n.y));
       outgoingLight=c*lum0;`);
   }
@@ -187,36 +218,68 @@ window.buildKwcParkMaterials=function buildKwcParkMaterials({T,hk,detail,m}){
   makeTimberShader(m.timberDark,"timber-teak","#32201a",.035);
   makeTimberShader(m.timberWarm,"timber-warm","#724a32",.045);
 
-  // 8. DEEP SUBTROPICAL PARK TURF, SHADED UNDERSTORY & PIT LAWN (09.jpg/31.jpg/42.jpg/44.jpg)
-  m.ground.color.set("#8f9c7e");m.ground.roughness=.97;
+  // 8. LAYERED SUBTROPICAL PARK TURF, SHADED UNDERSTORY, WARM HUMUS EARTH & FEATHERED OUTER BANK (09.jpg/08.jpg/44.jpg)
+  m.ground.color.set("#a6b492");m.ground.roughness=.96;
   shade(m.ground,"turf",HOLD+`
     vec3 n=kwcN;vec2 p=hkPos.xz;float fw=kwcFine(p),near=1.-smoothstep(.004,.095,fw);
     float broad=hsValue(p*.065+1.7)*.55+hsValue(p*.22+8.4)*.45;
     float mid=hsValue(p*1.15+3.1)*.52+hsValue(p*3.8+12.2)*.48;
-    float clump=hsValue(p*8.8+2.1);
-    float blades=near*(.44*(hsValue(p*26.)-.5)+.32*(hsHash(floor(p*78.))-.5));
-    // Deep mature HK subtropical park greens (never lime-green or overly bright against 09.jpg!)
-    vec3 lush=diffuseColor.rgb*mix(vec3(.46,.58,.42),vec3(.88,.86,.60),broad);
-    lush*=.72+.44*mid+.22*(clump-.5)+blades;
-    float slopeSoil=1.-smoothstep(.82,.96,n.y);
-    float dryPocket=smoothstep(.50,.84,hsValue(p*.15+23.)*.55+hsValue(p*.74+5.)*.45);
-    vec3 earth=vec3(.16,.125,.085)*(.76+.44*hsValue(p*4.4)+near*.32*(hsHash(floor(p*60.))-.5));
-    float isGreen=smoothstep(.015,.085,diffuseColor.g-max(diffuseColor.r,diffuseColor.b)*.84);
-    vec3 c=mix(lush,earth,clamp((slopeSoil*.76+dryPocket*.48)*isGreen,0.,.84));
-    c*=.80+.26*hsValue(p*.12-vec2(4.2,2.7));
+    float clump=hsValue(p*9.2+2.1);
+    float blades=near*(.38*(hsValue(p*28.)-.5)+.28*(hsHash(floor(p*84.))-.5));
+    // Natural sunlit HK park turf -> shaded canopy moss -> warm humus soil (varied & never neon or pitch-black!)
+    vec3 shadeTint=vec3(.56,.70,.46),sunTint=vec3(1.02,1.02,.66);
+    vec3 lush=diffuseColor.rgb*mix(shadeTint,sunTint,broad);
+    lush*=.78+.38*mid+.22*(clump-.5)+blades;
+    // Exposed warm humus earth & leaf litter on steeper slopes, rockery bases and under dense canopies
+    float slopeSoil=1.-smoothstep(.78,.94,n.y);
+    float soilPocket=smoothstep(.44,.80,hsValue(p*.16+23.)*.55+hsValue(p*.78+5.)*.45);
+    float litter=smoothstep(.56,.86,hsValue(p*4.8+11.));
+    vec3 earth=mix(vec3(.20,.152,.098),vec3(.30,.230,.145),litter)*(.80+.38*hsValue(p*4.4)+near*.28*(hsHash(floor(p*64.))-.5));
+    float isGreen=smoothstep(.015,.080,diffuseColor.g-max(diffuseColor.r,diffuseColor.b)*.84);
+    vec3 c=mix(lush,earth,clamp((slopeSoil*.76+soilPocket*.48)*isGreen,0.,.84));
+    c*=.84+.24*hsValue(p*.12-vec2(4.2,2.7));
     outgoingLight=c*lum0;`);
 
-  // South Gate Remnants sunken pit natural grass with dry golden edges & visible blade grain (44.jpg!)
-  m.moss.color.set("#3a5220");m.moss.roughness=.96;
+  // Opaque inner planted embankment & feathered noise-faded outer embankment skirt melting cleanly into dark basemap!
+  if(m.bank){
+    m.bank.color.set("#ffffff");m.bank.roughness=.97;
+    shade(m.bank,"bank-inner",HOLD+`
+      vec2 p=hkPos.xz;float fw=kwcFine(p),near=1.-smoothstep(.004,.095,fw);
+      float g1=hsValue(p*.16+3.1)*.55+hsValue(p*1.3+8.7)*.45;
+      float g2=hsValue(p*4.8+2.2);
+      vec3 soil=vec3(.16,.125,.082)*(.78+.38*g2);
+      vec3 turf=vec3(.13,.21,.075)*(.72+.48*g1);
+      vec3 c=mix(soil,turf,smoothstep(.24,.66,g1));
+      c*=diffuseColor.rgb*(1.+near*.28*(hsHash(floor(p*64.))-.5));
+      outgoingLight=c*lum0;`);
+  }
+  if(m.bankFade){
+    m.bankFade.color.set("#ffffff");m.bankFade.roughness=.97;
+    shade(m.bankFade,"bank-fade",HOLD+`
+      vec2 p=hkPos.xz;
+      float g1=hsValue(p*.20+4.3)*.58+hsValue(p*1.5+9.1)*.42;
+      float edgeNoise=(hsValue(p*.15+1.2)*.6+hsValue(p*.50+7.4)*.4-.5)*.30;
+      vec3 soil=vec3(.11,.095,.072),turf=vec3(.085,.152,.060);
+      vec3 c=mix(soil,turf,smoothstep(.26,.70,g1))*diffuseColor.rgb;
+      outgoingLight=c*lum0;
+      diffuseColor.a=clamp(smoothstep(.04,.94,diffuseColor.a+edgeNoise)*smoothstep(.005,.32,hkPos.y),0.,1.);`);
+  }
+
+  // South Gate Remnants sunken pit natural rich sunlit grass with golden dry corner edges & fine blades (44.jpg!)
+  m.moss.color.set("#3f6a16");m.moss.roughness=.96;
   shade(m.moss,"pit-lawn",HOLD+`
     vec2 p=hkPos.xz;float fw=kwcFine(p),near=1.-smoothstep(.003,.085,fw);
-    float p1=hsValue(p*.42+2.1),p2=hsValue(p*1.9+7.4),p3=hsValue(p*6.8+1.3);
-    vec3 turf=mix(vec3(.065,.122,.026),vec3(.145,.215,.046),p1*.52+p2*.32+p3*.16);
-    float dry=smoothstep(.56,.88,hsValue(p*.52+19.)*.65+hsValue(p*2.6)*.35);
-    turf=mix(turf,vec3(.21,.155,.058),dry*.56);
+    float p1=hsValue(p*.36+2.1),p2=hsValue(p*1.9+7.4),p3=hsValue(p*7.2+1.3);
+    vec3 turf=mix(vec3(.078,.168,.018),vec3(.188,.310,.032),p1*.50+p2*.32+p3*.18);
+    // Authentic golden-brown dry grass & fallen pine-needle corner patch seen in 44.jpg foreground corner!
+    float cornerDry=exp(-length(p-vec2(45.0,58.2))*.34);
+    float edgeDark=smoothstep(4.2,5.3,max(abs(p.x-44.75),abs(p.y-53.50)));
+    float dry=smoothstep(.52,.84,hsValue(p*.48+19.)*.60+hsValue(p*2.6)*.40)+cornerDry*.95;
+    turf=mix(turf,vec3(.24,.155,.042),clamp(dry*.72,0.,.86));
+    turf*=1.-.26*edgeDark;
     // Crisp high-frequency grass blade grain visible from pit rim (44.jpg!)
-    float tuft=(hsValue(p*18.)-.5)*.26+(hsValue(p*42.)-.5)*.20+(hsHash(floor(p*96.))-.5)*.18;
-    turf*=1.+mix(.35,1.,near)*tuft;
+    float tuft=(hsValue(p*18.)-.5)*.32+(hsValue(p*46.)-.5)*.24+(hsHash(floor(p*108.))-.5)*.20;
+    turf*=1.+mix(.42,1.,near)*tuft;
     outgoingLight=turf*lum0;`);
 
   m.soil.color.set("#4c3c2d");m.soil.roughness=.98;
@@ -296,6 +359,19 @@ window.buildKwcParkMaterials=function buildKwcParkMaterials({T,hk,detail,m}){
       vec3 c=mix(tileA,tileB,h)*(.86+.26*hsValue(p*.38+1.2)+near*.18*(hsValue(p*32.)-.5));
       c=mix(c,vec3(.070,.074,.068),joint*.68);
       c*=.88+.18*hsValue(p*.20-3.);
+      outgoingLight=c*lum0;`);
+  }
+  // 12b. YAMEN REAR COURTYARD WEATHERED DARK AGGREGATE PAVING (19.jpg/20.jpg — warm dark brownish-grey!)
+  if(m.rearCourtFloor){
+    m.rearCourtFloor.color.set("#3c372f");m.rearCourtFloor.roughness=.95;
+    shade(m.rearCourtFloor,"yamen-rear-floor",HOLD+`
+      vec2 p=hkPos.xz;float fw=kwcFine(p),near=1.-smoothstep(.003,.035,fw);
+      float m1=hsValue(p*.42+2.1)*.52+hsValue(p*1.9+7.3)*.48;
+      float grit=near*(.32*(hsValue(p*38.)-.5)+.22*(hsHash(floor(p*150.))-.5));
+      vec3 c=mix(vec3(.062,.056,.046),vec3(.118,.108,.090),m1)*(1.+grit);
+      // Damp moss-darkened margin beside courtyard walls
+      float damp=smoothstep(.42,.82,hsValue(p*1.3+4.1));
+      c=mix(c,c*vec3(.62,.68,.52),damp*.32);
       outgoingLight=c*lum0;`);
   }
 
@@ -387,21 +463,21 @@ window.buildKwcParkMaterials=function buildKwcParkMaterials({T,hk,detail,m}){
     float sheen=pow(1.-abs(dot(n,ray)),3.);
     outgoingLight=rock*lum0+hsSoft(hkPos,reflect(ray,n),.14)*(.08+.24*sheen)*hkStrength*(1.-kwcNight*.7);`);
 
-  // 16. POROUS 3D-MOTTLED TAIHU LIMESTONE, WARM YELLOW ROCKERY (司令石, 40.jpg) & MOSSY RUINS (44.jpg)
+  // 16. POROUS 3D-MOTTLED TAIHU LIMESTONE, WARM YELLOW ROCKERY (司令石, 40.jpg), SLOPED PIT WALLS & MOSSY RUINS (44.jpg)
   //     Pure 3D world-space mottling (ZERO striped contours!)
-  m.taihuRock.color.set("#62655e");m.taihuRock.roughness=.94;
+  m.taihuRock.color.set("#72766f");m.taihuRock.roughness=.93;
   shade(m.taihuRock,"taihu-karst",HOLD+`
     vec3 n=kwcN;vec3 wp=hkPos;float fw=kwcFine(wp.xz),near=1.-smoothstep(.003,.032,fw);
     float k1=hsValue(wp.xz*1.9+wp.y*1.6+1.1);
     float k2=hsValue(wp.xy*5.0-wp.z*4.5+5.3);
     float k3=hsValue(wp.yz*12.5+wp.x*10.4+2.4);
-    float pit=smoothstep(.34,.76,k1*.46+k2*.36+k3*.18);
-    // Authentic natural Taihu grey limestone: deep eroded charcoal crevices + weathered grey-buff ridges (08.jpg/32.jpg!)
-    vec3 dark=vec3(.062,.068,.064),pale=vec3(.255,.262,.242);
-    vec3 c=mix(dark,pale,pit*.74+.26*smoothstep(-.2,.78,n.y));
-    float moss=smoothstep(.32,.84,n.y)*smoothstep(.42,.78,hsValue(wp.xz*3.3+7.2));
-    c=mix(c,vec3(.085,.130,.052),moss*.52);
-    c*=1.+near*(.32*(k3-.5)+.16*(hsHash(floor((wp.x+wp.y+wp.z)*88.+wp.xz*68.))-.5));
+    float pit=smoothstep(.30,.74,k1*.46+k2*.36+k3*.18);
+    // Crisp weathered pale-grey Taihu limestone ridges vs deep eroded charcoal crevices (08.jpg/32.jpg!)
+    vec3 dark=vec3(.048,.053,.050),pale=vec3(.345,.352,.332);
+    vec3 c=mix(dark,pale,pit*.76+.24*smoothstep(-.2,.78,n.y));
+    float moss=smoothstep(.35,.86,n.y)*smoothstep(.46,.82,hsValue(wp.xz*3.3+7.2));
+    c=mix(c,vec3(.085,.132,.050),moss*.44);
+    c*=1.+near*(.34*(k3-.5)+.16*(hsHash(floor((wp.x+wp.y+wp.z)*88.+wp.xz*68.))-.5));
     outgoingLight=c*lum0;`);
 
   // Warm reddish-brown / ochre layered Huangshi rockery for Commander Rock (司令石, 40.jpg!)
@@ -419,16 +495,60 @@ window.buildKwcParkMaterials=function buildKwcParkMaterials({T,hk,detail,m}){
     c*=1.+near*(.26*(hsValue(wp.xz*26.+wp.y*22.)-.5));
     outgoingLight=c*lum0;`);
 
-  m.ruinRock.color.set("#676856");m.ruinRock.roughness=.97;
+  // South Gate Remnants heavily weathered, soot-and-moss-stained sloped stone/brick pit walls (44.jpg!)
+  if(m.pitWall){
+    m.pitWall.color.set("#22241e");m.pitWall.roughness=.97;
+    shade(m.pitWall,"pit-wall",HOLD+`
+      vec3 n=kwcN;vec2 q=kwcFace(hkPos,n);float fw=kwcFine(q),near=1.-smoothstep(.003,.026,fw);
+      vec2 S=vec2(.25,.068),g=q/S;float row=floor(g.y);g.x+=mod(row,2.)*.5;
+      vec2 id=vec2(floor(g.x),row),f=fract(g),d=min(f,1.-f)*S;
+      float jw=.006,joint=(1.-smoothstep(jw*.35,jw+fw*.85,min(d.x,d.y)))*min(1.,(jw*1.45)/(fw+.004));
+      float h1=hsHash(id),h2=hsHash(id+47.3);
+      vec3 darkB=vec3(.024,.026,.022),midB=vec3(.076,.078,.066),warmB=vec3(.105,.088,.062);
+      vec3 brick=mix(darkB,midB,h1);
+      brick=mix(brick,warmB,smoothstep(.65,.94,h2)*.65);
+      brick*=.72+.48*hsValue(q*vec2(.55,.95)+4.2);
+      brick*=1.+near*(.28*(hsValue(q*76.)-.5)+.14*(hsHash(floor(q*220.))-.5));
+      vec3 mortar=vec3(.17,.17,.14)*(.76+.38*hsValue(q*5.));
+      vec3 c=mix(brick,mortar,joint*.65);
+      // Heavy damp soot & moss darkening near pit floor + vertical water streaks down sloped wall (44.jpg!)
+      float damp=1.-smoothstep(.15,1.45,hkPos.y);
+      float streak=smoothstep(.40,.82,hsValue(vec2(q.x*1.1+hkPos.z*.2,q.y*.22+3.))*.6+hsValue(vec2(q.x*3.8,q.y*.42))*.4);
+      float moss=smoothstep(.42,.80,hsValue(hkPos.xz*.7+q.y*1.2+9.))*(.58+.42*damp);
+      c=mix(c,vec3(.032,.054,.016),moss*.64);
+      c*=1.-clamp(damp*.48+streak*.38,0.,.66);
+      outgoingLight=c*lum0;`);
+  }
+
+  // Thick rough-hewn transverse-jointed dark weathered granite pit coping blocks (44.jpg rim!)
+  if(m.pitCoping){
+    m.pitCoping.color.set("#4e4d45");m.pitCoping.roughness=.94;
+    shade(m.pitCoping,"pit-coping",HOLD+`
+      vec3 n=kwcN;vec2 q=kwcFace(hkPos,n);float fw=kwcFine(q),near=1.-smoothstep(.002,.028,fw);
+      // Transverse cut coping stones ~0.34 m wide along wall perimeter (44.jpg!)
+      vec2 S=vec2(.34,.82),g=q/S;vec2 id=floor(g),f=fract(g),d=min(f,1.-f)*S;
+      float jw=.014,joint=(1.-smoothstep(jw*.35,jw+fw*1.2,min(d.x,d.y)))*min(1.,(jw*1.4)/(fw+.006));
+      float h=hsHash(id),h2=hsHash(id+29.1);
+      vec3 stone=mix(vec3(.095,.098,.090),vec3(.205,.198,.175),h)*(.82+.32*hsValue(q*1.6+h2*9.));
+      stone*=1.+near*(.32*(hsValue(q*44.)-.5)+.18*(hsHash(floor(q*160.))-.5));
+      float lichen=smoothstep(.46,.82,hsValue(hkPos.xz*1.9+3.2));
+      stone=mix(stone,vec3(.068,.082,.044),lichen*.44);
+      vec3 c=mix(stone,vec3(.034,.036,.028),joint*.88);
+      outgoingLight=c*lum0;`);
+  }
+
+  // Heavily moss-encrusted dark ancient stone foundations inside South Gate Remnants pit (44.jpg!)
+  m.ruinRock.color.set("#363a24");m.ruinRock.roughness=.98;
   shade(m.ruinRock,"ruin-moss",HOLD+`
     vec3 n=kwcN;vec2 q=kwcFace(hkPos,n);float fw=kwcFine(q),near=1.-smoothstep(.003,.030,fw);
-    float rubble=hsValue(q*2.8+4.)*.52+hsValue(q*10.5+1.)*.48;
-    vec3 stone=mix(vec3(.13,.13,.105),vec3(.29,.28,.235),rubble);
-    float topMoss=smoothstep(.20,.72,n.y)*(.62+.38*hsValue(hkPos.xz*2.4));
-    float sideMoss=smoothstep(.42,.80,hsValue(q*2.2+9.))*.58;
-    vec3 mossCol=mix(vec3(.085,.155,.038),vec3(.185,.275,.062),hsValue(hkPos.xz*6.2));
-    vec3 c=mix(stone,mossCol,clamp(topMoss*.90+sideMoss,0.,.92));
-    c*=1.+near*(.28*(hsValue(q*38.)-.5));
+    float rubble=hsValue(q*3.4+4.)*.48+hsValue(q*12.0+1.)*.52;
+    // Deep antique dark charcoal-brown rubble stone heavily encrusted with velvety dark olive moss (44.jpg!)
+    vec3 stone=mix(vec3(.030,.028,.022),vec3(.102,.094,.072),rubble);
+    float topMoss=smoothstep(.16,.74,n.y)*(.55+.45*hsValue(hkPos.xz*2.8));
+    float sideMoss=smoothstep(.44,.82,hsValue(q*2.6+9.))*.52;
+    vec3 mossCol=mix(vec3(.032,.062,.012),vec3(.082,.128,.022),hsValue(hkPos.xz*6.8));
+    vec3 c=mix(stone,mossCol,clamp(topMoss*.86+sideMoss,0.,.88));
+    c*=1.+near*(.36*(hsValue(q*42.)-.5)+.20*(hsHash(floor(q*135.))-.5));
     outgoingLight=c*lum0;`);
 
   // 17. MATTE PITTED CAST-IRON CANNONS (04.jpg), BURNISHED METALLIC BRONZE MODEL (43.jpg), WROUGHT IRON & STAINLESS STEEL

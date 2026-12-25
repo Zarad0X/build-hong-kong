@@ -28,26 +28,27 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
     const line = (pts, w, col, k) => { c.strokeStyle = css(col, k); c.lineWidth = w; c.beginPath(); c.moveTo(...pts[0]); for (let i = 1; i < pts.length; i++) c.lineTo(...pts[i]); c.stroke(); };
     const cell = (name, paint) => { const [x, y, w, h] = CELL[name].at; c.save(); c.beginPath(); c.rect(x * U + 3, y * U + 3, w * U - 6, h * U - 6); c.clip(); c.translate(x * U, y * U); paint(w * U, h * U); c.restore(); };
     // Twigs spread from the middle to an uneven edge; the inner, lower leaves are painted first and darker.
-    const spray = (S, twigs, reach, dress, shoots = 0) => {
+    const spray = (S, twigs, reach, dress, shoots = 0, even = .64) => {
       const grow = (x, y, a, len, k) => { const bend = (r() - .5) * .8, p = u => [x + Math.cos(a + bend * u) * len * u, y + Math.sin(a + bend * u) * len * u]; line([p(0), p(.5), p(.97)], 2, [88, 74, 52], k * .8); dress(p, a, bend, len, k); };
       for (let i = 0; i < twigs; i++) {
-        const t = i / twigs, a = i * 2.399963 + (r() - .5) * .5, inner = S * .1 * r(), len = S * reach * (.55 + .45 * r()) * (.86 + .14 * Math.sin(a * 3 + 1)), bend = (r() - .5) * .7;
+        const t = i / twigs, a = i * 2.399963 + (r() - .5) * .5, inner = S * .1 * r(), len = S * reach * (even + (1 - even) * Math.sqrt(r())), bend = (r() - .5) * .7;
         const p = u => [S / 2 + Math.cos(a + bend * u) * (inner + len * u), S / 2 + Math.sin(a + bend * u) * (inner + len * u)];
         line([p(0), p(.35), p(.7), p(.97)], 3, [88, 74, 52], .5 + .3 * t); const k = .44 + .6 * t;
         for (let j = 0; j < shoots; j++) { const u = .3 + .62 * (j + r()) / shoots, q = p(u); grow(q[0], q[1], a + bend * u + (j % 2 ? 1 : -1) * (.6 + .6 * r()), S * reach * (.16 + .2 * r()), k * (.86 + .24 * r())); }
         dress(p, a, bend, len, k);
       }
     };
-    cell("broad", S => spray(S, 17, .39, (p, a, bend, len, k) => { const n = Math.round(len / 8.5); for (let j = 0; j < n; j++) { const u = .15 + .85 * (j + r() * .5) / n, q = p(u), s = j % 2 ? 1 : -1; leaf(q[0], q[1], a + bend * u + s * (.5 + .7 * r()), 25 + 11 * r(), 14 + 5 * r(), vary(r() < .16 ? [134, 150, 76] : [84, 110, 58], 12), k * (.8 + .3 * r()) * (.8 + .3 * u)); } }, 5));
-    cell("loose", S => spray(S, 13, .41, (p, a, bend, len, k) => { const n = Math.round(len / 10); for (let j = 0; j < n; j++) { const u = .12 + .88 * (j + r() * .5) / n, q = p(u), s = j % 2 ? 1 : -1; leaf(q[0], q[1], a + bend * u + s * (.3 + .6 * r()), 36 + 14 * r(), 9 + 3 * r(), vary([96, 116, 62], 14), k * (.85 + .3 * r()) * (.8 + .3 * u)); } }, 4));
+    cell("broad", S => spray(S, 46, .38, (p, a, bend, len, k) => { const n = Math.round(len / 11); for (let j = 0; j < n; j++) { const u = .15 + .85 * (j + r() * .5) / n, q = p(u), s = j % 2 ? 1 : -1; leaf(q[0], q[1], a + bend * u + s * (.5 + .7 * r()), 21 + 9 * r(), 11.5 + 4 * r(), vary(r() < .16 ? [134, 150, 76] : [84, 110, 58], 12), k * (.8 + .3 * r()) * (.8 + .3 * u)); } }, 2));
+    cell("loose", S => spray(S, 38, .39, (p, a, bend, len, k) => { const n = Math.round(len / 12); for (let j = 0; j < n; j++) { const u = .12 + .88 * (j + r() * .5) / n, q = p(u), s = j % 2 ? 1 : -1; leaf(q[0], q[1], a + bend * u + s * (.3 + .6 * r()), 36 + 14 * r(), 9 + 3 * r(), vary([96, 116, 62], 14), k * (.85 + .3 * r()) * (.8 + .3 * u)); } }, 2));
     // Twice-divided leaves of a flame tree: rows of leaflets a few pixels long.
-    cell("feather", S => spray(S, 26, .42, (p, a, bend, len, k) => {
-      const n = Math.round(len / 22);
+    cell("feather", S => spray(S, 24, .43, (p, a, bend, len, k) => {
+      const n = Math.round(len / 19);
       for (let j = 1; j <= n; j++) for (const s of [-1, 1]) {
-        const u = j / n, q = p(u), b = a + bend * u + s * (.95 + .2 * r()), l = 54 * Math.sin(Math.PI * (.16 + .74 * u)), col = vary([92, 124, 60], 12), kk = k * (.8 + .35 * r());
-        for (let i = 1; i < 9; i++) { const x = q[0] + Math.cos(b) * l * i / 8, y = q[1] + Math.sin(b) * l * i / 8; for (const s2 of [-1, 1]) leaf(x, y, b + s2 * 1.05, 12, 5.5, col, kk * (s2 < 0 ? 1.1 : .9)); }
+        if (r() < .42) continue;
+        const u = j / n, q = p(u), b = a + bend * u + s * (.75 + .5 * r()), l = 36 * Math.sin(Math.PI * (.16 + .74 * u)), col = vary([92, 124, 60], 12), kk = k * (.8 + .35 * r());
+        for (let i = 1; i < 7; i++) { const x = q[0] + Math.cos(b) * l * i / 6, y = q[1] + Math.sin(b) * l * i / 6; for (const s2 of [-1, 1]) leaf(x, y, b + s2 * 1.05, 11, 5, col, kk * (s2 < 0 ? 1.1 : .9)); }
       }
-    }));
+    }, 0, .3));
     // Umbrella pine-like layers of a terminalia, seen from above: rosettes of small leaves along flat twigs.
     cell("tier", S => spray(S, 17, .42, (p, a, bend, len, k) => { const n = Math.round(len / 27); for (let j = 0; j < n; j++) { const u = .14 + .86 * (j + .5) / n, q = p(u), m = 7; for (let i = 0; i < m; i++) leaf(q[0] + (r() - .5) * 10, q[1] + (r() - .5) * 10, i / m * TAU + r(), 20 + 7 * r(), 10, vary([106, 134, 64], 13), k * (.8 + .35 * r())); } }, 3));
     const bush = (S, col, tip, len, wid) => { for (let i = 0; i < 420; i++) { const t = i / 420, a = r() * TAU, d = Math.pow(r(), .62) * S * .42 * (.84 + .16 * Math.sin(a * 5)); leaf(S / 2 + Math.cos(a) * d, S / 2 + Math.sin(a) * d, a + (r() - .5) * 2, len * (.8 + .5 * r()), wid, vary(r() < .2 * t ? tip : col, 11), .4 + .72 * t); } };
@@ -122,16 +123,16 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
       if (!slim) limb(wood, [at(0).add(V(0, -.2, 0)), at((1 - K.crown) * .5), base], g * 2.5, g * 1.7, 9, bark);
       for (let i = 0; i < O.limbs; i++) {
         // Limbs leave low, spread, then turn up; each forks into a few shoots that carry the clumps.
-        const a = la + (i + .5 * r()) / O.limbs * TAU, out = V(Math.cos(a), 0, Math.sin(a)), inner = i === 0, reach = R * (inner ? .2 : .5 + .2 * r()), top = depth * (inner ? .7 : .46 + .28 * r());
+        const a = la + (i + .5 * r()) / O.limbs * TAU, out = V(Math.cos(a), 0, Math.sin(a)), inner = i === 0, reach = R * (inner ? .2 : i % 3 === 1 ? .66 + .1 * r() : .5 + .2 * r()), top = depth * (inner ? .68 : i % 3 === 1 ? .24 + .12 * r() : .46 + .28 * r());
         const from = slim ? V(x + out.x * .16, y - .2, z + out.z * .16) : base, end = V(base.x + out.x * reach, y + low + top, base.z + out.z * reach), bow = slim ? V(from.x + out.x * reach * .25, y + low * 1.1, from.z + out.z * reach * .25) : V(from.x + out.x * reach * .75, from.y + top * .3, from.z + out.z * reach * .75);
-        const arm = bezier(from, bow, end, 6).map((p, k) => k && k < 6 ? p.addScaledVector(jit(r), R * .05) : p); limb(wood, arm, g * (slim ? .62 : 1.05), g * .3, 6, bark);
+        const arm = bezier(from, bow, end, 6).map((p, k) => k && k < 6 ? p.addScaledVector(jit(r), R * .05) : p); limb(wood, arm, g * (slim ? .62 : 1.05), g * .3, 5, bark);
         for (let f = 0; f <= O.forks; f++) {
-          const q = arm[f === O.forks ? 6 : 3 + f % 4], b = a + (f % 2 ? 1 : -1) * (.35 + 1.1 * r()), l = R * (.3 + .26 * r()), tip = q.clone().add(V(Math.cos(b) * l, l * O.rise * (.35 + .6 * r()), Math.sin(b) * l)); tip.y = Math.min(tip.y, y + height * (.9 + .06 * r()));
-          const twig = bezier(q, q.clone().lerp(tip, .5).add(V(Math.cos(b) * l * .14, -l * .08, Math.sin(b) * l * .14)), tip, 3); limb(wood, twig, g * .27, .014, 4, bark);
-          for (const [c, size] of [[tip, 1], [twig[2].clone().addScaledVector(jit(r), R * .22), .7]]) {
-            const cr = R * O.clump * size * (.8 + .4 * r()), n = Math.max(3, Math.round((5 + cr * cr * 7) * (1 - thin))), o = V((c.x - mid.x) / R, (c.y - mid.y) / (depth * .5), (c.z - mid.z) / R);
-            limb(wood, [q.clone().lerp(c, .6), c.clone().add(V(0, cr * .3, 0))], .022, .008, 3, bark);
-            for (let k = 0; k < n; k++) { const d = jit(r).multiplyScalar(2); d.y *= .7; leafAt(c.clone().addScaledVector(d, cr), d.normalize().multiplyScalar(.5).addScaledVector(o, .6).normalize(), .62 + .4 * clamp(o.length()), K.leaf, 0, .62); }
+          const q = arm[f === O.forks ? 6 : 3 + f % 4], last = f === O.forks, b = a + (last ? r() - .5 : (f % 2 ? 1 : -1) * (.35 + 1.1 * r())), l = R * (last ? .2 : .3 + .26 * r()), tip = q.clone().add(V(Math.cos(b) * l, l * O.rise * (last ? 1.3 : .35 + .6 * r()), Math.sin(b) * l)); tip.y = Math.min(tip.y, y + height * (.9 + .06 * r()));
+          const twig = bezier(q, q.clone().lerp(tip, .5).add(V(Math.cos(b) * l * .14, -l * .08, Math.sin(b) * l * .14)), tip, 3); limb(wood, twig, g * .27, .014, 3, bark);
+          for (const [c, size] of [[tip, 1], [twig[2].clone().addScaledVector(jit(r), R * .16), .8]]) {
+            const cr = R * O.clump * size * (.8 + .4 * r()), n = Math.max(3, Math.round((5 + cr * cr * 6.4) * (1 - thin))), o = V((c.x - mid.x) / R, (c.y - mid.y) / (depth * .5), (c.z - mid.z) / R);
+            if (size < 1) limb(wood, [q.clone().lerp(c, .6), c.clone().add(V(0, cr * .3, 0))], .022, .008, 3, bark);
+            for (let k = 0; k < n; k++) { const d = jit(r).multiplyScalar(1.35); d.y *= .7; leafAt(c.clone().addScaledVector(d, cr), d.normalize().multiplyScalar(.5).addScaledVector(o, .6).normalize(), .62 + .4 * clamp(o.length()), K.leaf, 0, slim ? .72 : .54); }
           }
         }
       }
@@ -225,6 +226,11 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
       card(V(x, y + size * Math.cos(tilt) * .42 + h * .12, z), face, up, cell, size, V(up.x * .4, 1, up.z * .4).normalize(), base.map(v => v * lit), r);
     }
   }
+  // One spray of small leaves on the surface of a clipped ball or hedge.
+  function clip(p, normal, size, tint, r) {
+    const face = normal.clone().addScaledVector(jit(r), .7).normalize(), up = jit(r).cross(face).normalize();
+    card(p, face, up, "bush", Math.min(size, CELL.bush.metres), normal, tint, r);
+  }
   function plant(name = "grove") {
     const out = [];
     for (const [b, m, part] of [[leaves, leafMat, "leaves"], [wood, woodMat, "wood"], [stem, palmMat, "stems"]]) {
@@ -233,5 +239,5 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
     }
     return out;
   }
-  return { tree, palm, shrubs, cover, plant };
+  return { tree, palm, shrubs, cover, clip, plant };
 };

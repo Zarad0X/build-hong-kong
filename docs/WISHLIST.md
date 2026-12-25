@@ -35,7 +35,7 @@ So that two people do not build the same place. Check the [open pull requests](h
 
 **Central, Admiralty and the Peak side** · 蘭桂坊 · 中環至半山自動扶梯 · 元創方 · 政府總部及立法會 · 茶具文物館 · 山頂纜車中環總站 · 傲璇 · 景賢里
 
-**Wan Chai, Causeway Bay and the east** · 舊灣仔郵政局 · 藍屋建築群 · 利東街 · 跑馬地馬場 · 香港中央圖書館 · 香港大球場 · 銅鑼灣崇光百貨 · 勵德邨 · 益昌大廈 · 時代廣場 · 春秧街電車街市
+**Wan Chai, Causeway Bay and the east** · 舊灣仔郵政局 · 藍屋建築群 · 利東街 · 跑馬地馬場 · 香港中央圖書館 · 香港大球場 · 銅鑼灣崇光百貨 · 勵德邨 · 時代廣場 · 春秧街電車街市
 
 **Kowloon** · 金魚街 · 廟街牌樓 · 油麻地戲院及紅磚屋 · 香港西九龍站 · 香港科學館 · 理大賽馬會創新樓 · 九龍寨城公園 · 志蓮淨苑 · 啟德郵輪碼頭 · 獅子山 · 南山邨 · 饒宗頤文化館
 

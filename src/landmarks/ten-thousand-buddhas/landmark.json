@@ -12,7 +12,7 @@
   "height": 40.5,
   "breadth": 112,
   "color": "#a82428",
-  "shape": "沙田排頭村萬佛山依山而建的佛教寺院群，拾級攀登五百金羅漢山徑，中庭依次矗立九層深紅六角萬佛塔、四柱方形韋馱觀音亭、綠瓦頂大香爐與雙龍萬佛殿。",
+  "shape": "沙田排頭村萬佛山依山而建的佛教寺院群，拾級攀登五百金羅漢山徑，中庭依次矗立九層橙紅收分六角萬佛塔、六角韋馱觀音亭、綠瓦頂大香爐與全金雙龍萬佛殿。",
   "credit": "月溪法師創辦 · 1949動工 · 1957落成 · 香港三級歷史建築",
   "builtBy": "bclz19",
   "sources": [
@@ -35,7 +35,7 @@
     ["roofs", "鳥瞰佈局"],
     ["night", "夜間點燈"]
   ],
-  "props": ["tree", "topiary"],
+  "props": ["tree", "topiary", "garden"],
   "scenery": ["ttb_terrain", "ttb_planting", "ttb_night"],
   "shadows": true,
   "viewerLight": {

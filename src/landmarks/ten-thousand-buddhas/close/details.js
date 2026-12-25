@@ -3,8 +3,8 @@
  * Mounts all seven Blender 5.2.6 LTS sculpted meshes identically in both close tiers. */
 window.tenThousandBuddhasCloseDetails = function tenThousandBuddhasCloseDetails(api) {
   const {
-    T, M, hk, PLAZA_Y, groups, geos, inst, box, cyl, hex, ball, beam, quad, quad2, frame,
-    makeTex, rand, anchors, hallF, eastF, pavHalf, pagX, pagZ, v, lerp, clamp, PI, TAU,
+    T, M, hk, PLAZA_Y, groups, geos, inst, box, cyl, hex, ball, beam, quad, quad2, surface, addSlopeSkirt, addFeatheredSlope, frame,
+    makeTex, rand, anchors, hallF, eastF, pavR, pagX, pagZ, v, lerp, clamp, PI, TAU,
   } = api;
   const { gTerrain, gPagoda, gMain, gPavilion, gWings, gSouthPavs, gPlanting, gNight } = groups;
   const { boxGeo, cylGeo, thinCylGeo, coneGeo, sphereGeo, smallBallGeo } = geos;
@@ -42,20 +42,109 @@ window.tenThousandBuddhasCloseDetails = function tenThousandBuddhasCloseDetails(
     float ttbV(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
       return mix(mix(ttbH(i),ttbH(i+vec2(1.,0.)),f.x),mix(ttbH(i+vec2(0.,1.)),ttbH(i+vec2(1.,1.)),f.x),f.y);}
   `;
-  hk.shader(M.hillSlope, "ttb-hillside-v5", `
+  const hillSlopeBody = `
     vec3 wn=abs(inverseTransformDirection(normal,viewMatrix));
     vec2 p=wn.y>.55?hkPos.xz:vec2(wn.x>wn.z?hkPos.z:hkPos.x,hkPos.y);
     float macro=ttbV(p*.26),med=ttbV(p*1.9),fine=ttbV(p*11.5),micro=ttbV(p*38.0),grit=ttbH(floor(p*96.));
     float strata=abs(sin(p.y*2.6+macro*5.2+med*1.8));
     float crack=smoothstep(.04,.16,strata)*smoothstep(.06,.18,abs(ttbV(p*3.4+vec2(2.3,1.7))-.5));
-    vec3 rockCol=vec3(.078,.073,.062)*(.70+.42*fine+.24*micro)*(.62+.38*crack);
-    vec3 soilCol=vec3(.048,.031,.017)*(.74+.36*med+.22*micro);
-    vec3 mossCol=mix(vec3(.018,.062,.011),vec3(.042,.108,.019),med*.6+.4*fine)*(.78+.32*micro);
-    float rockMask=smoothstep(.46,.72,macro+(1.-wn.y)*.38);
-    float soilMask=smoothstep(.44,.68,ttbV(p*.58+vec2(4.1,2.7)))*(1.-rockMask);
-    vec3 col=mix(mix(mossCol,soilCol,soilMask*.65),rockCol,rockMask*.82);
-    outgoingLight*=col*(.80+.28*fine+.18*(grit-.5));
-  `, {}, hkNoiseDecl);
+    vec3 rockCol=vec3(.135,.128,.108)*(.72+.40*fine+.22*micro)*(.66+.34*crack);
+    vec3 soilCol=vec3(.098,.068,.038)*(.76+.34*med+.20*micro);
+    vec3 mossCol=mix(vec3(.052,.138,.028),vec3(.112,.218,.044),med*.6+.4*fine)*(.80+.30*micro);
+    float rockMask=smoothstep(.52,.78,macro+(1.-wn.y)*.34);
+    float soilMask=smoothstep(.46,.70,ttbV(p*.58+vec2(4.1,2.7)))*(1.-rockMask);
+    vec3 col=mix(mix(mossCol,soilCol,soilMask*.55),rockCol,rockMask*.72);
+    outgoingLight*=col*(.84+.26*fine+.16*(grit-.5));
+  `;
+  hk.shader(M.hillSlope, "ttb-hillside-v6", hillSlopeBody, {}, hkNoiseDecl);
+  hk.shader(M.hillSlopeFade, "ttb-hillside-v6", hillSlopeBody, {}, hkNoiseDecl);
+  hk.shader(M.hillFeather, "ttb-hillside-v6", hillSlopeBody, {}, hkNoiseDecl);
+
+  // Close-only organic undulating Pai Tau hillsides wrapping smoothly around West (-X) -> NW -> North (-Z) -> NE:
+  // Opaque inner slopes sit tightly beneath the canopy (completely covering benchLow so ZERO ghost walls in eye-near 293°/248°/338°!),
+  // while wide curved multi-ring feathered aprons dissolve softly (alpha 1 -> 0) into the dark basemap with ZERO straight cut edges!
+  {
+    // Helper: continuous undulating hillside ribbon with varying vertex heights & optional outward RGBA alpha fade!
+    const addOrganicBand = (ringA, ringB, matUsed, isFade = false) => {
+      const n = ringA.length;
+      const pos = [], uv = [], col = [];
+      const pushV = (q) => {
+        pos.push(q[0], q[1], q[2]);
+        uv.push(q[0] * 0.14, q[2] * 0.14);
+        if (isFade) col.push(q[3], q[4], q[5], q[6]);
+      };
+      for (let i = 0; i < n - 1; i++) {
+        const a0 = ringA[i], a1 = ringA[i + 1], b0 = ringB[i], b1 = ringB[i + 1];
+        pushV(b1); pushV(b0); pushV(a0);
+        pushV(b1); pushV(a0); pushV(a1);
+      }
+      const g = new T.BufferGeometry();
+      g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+      g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+      if (isFade) g.setAttribute("color", new T.Float32BufferAttribute(col, 4));
+      g.computeVertexNormals();
+      const o = new T.Mesh(g, matUsed);
+      o.castShadow = !isFade;
+      o.receiveShadow = true;
+      if (isFade) o.renderOrder = -0.18;
+      gTerrain.add(o);
+    };
+
+    // 17-point organic curved spine wrapping continuously from WSW -> West -> rounded NW -> North -> NE (ZERO straight ruler lines!)
+    const spine = [
+      // [innerX, innerZ, crestX, crestZ, crestY, midX, midZ, midY, footX, footZ, fadeMidX, fadeMidZ, fadeOutX, fadeOutZ]
+      [-27.4,  21.5, -30.4,  20.8, 17.6, -34.2,  21.5, 11.0, -37.2,  22.2, -41.5,  23.4, -48.5,  25.0],
+      [-27.4,  13.5, -31.0,  13.5, 20.4, -35.4,  13.5, 12.6, -39.2,  13.5, -44.2,  13.5, -51.8,  13.5],
+      [-27.4,   4.5, -31.8,   4.5, 22.0, -36.4,   4.5, 13.4, -40.4,   4.5, -45.6,   4.5, -53.5,   4.5],
+      [-27.4,  -5.5, -31.2,  -5.5, 21.0, -35.6,  -5.5, 12.8, -39.4,  -5.5, -44.4,  -5.5, -52.2,  -5.5],
+      [-27.4, -15.5, -31.6, -15.5, 22.8, -36.2, -15.5, 13.8, -40.2, -15.5, -45.4, -15.5, -53.2, -15.5],
+      [-27.4, -26.5, -31.2, -26.5, 21.6, -35.8, -26.5, 13.0, -39.8, -26.5, -44.8, -26.5, -52.5, -26.5],
+      [-27.4, -36.5, -31.6, -36.5, 20.6, -36.0, -36.8, 12.4, -39.6, -37.2, -44.5, -37.8, -51.8, -38.8],
+      [-27.4, -45.0, -31.4, -45.8, 19.6, -35.5, -47.2, 11.8, -38.8, -48.5, -43.4, -50.6, -50.2, -53.8],
+      [-26.0, -47.2, -29.0, -50.2, 20.4, -32.2, -52.8, 12.2, -34.8, -55.0, -38.5, -58.5, -44.0, -64.0],
+      [-19.0, -47.6, -20.5, -52.0, 22.8, -21.8, -55.4, 13.6, -22.6, -58.2, -23.8, -62.4, -25.6, -68.8],
+      [-10.0, -48.0, -10.4, -52.8, 24.4, -10.8, -56.4, 14.2, -11.0, -59.2, -11.4, -63.5, -12.0, -70.0],
+      [  0.0, -48.0,   0.0, -52.4, 23.6,   0.0, -55.8, 13.8,   0.0, -58.6,   0.0, -62.8,   0.0, -69.2],
+      [ 10.0, -48.0,  10.4, -52.8, 24.2,  10.8, -56.2, 14.0,  11.0, -59.0,  11.4, -63.2,  12.0, -69.6],
+      [ 19.0, -47.6,  19.8, -51.8, 22.0,  21.4, -55.0, 13.0,  22.6, -57.6,  24.4, -61.6,  27.2, -67.6],
+      [ 25.0, -47.0,  26.5, -49.6, 18.2,  29.5, -51.8, 10.8,  32.2, -53.8,  35.8, -56.6,  41.2, -61.0],
+      [ 26.8, -46.2,  28.2, -47.2, 13.5,  31.6, -48.4,  7.5,  34.6, -49.5,  38.5, -51.2,  44.0, -54.0],
+    ];
+    const rInner = spine.map(s => [s[0], 11.95, s[1]]);
+    const rCrest = spine.map(s => [s[2], s[4],  s[3]]);
+    const rMid   = spine.map(s => [s[5], s[7],  s[6]]);
+    const rFoot  = spine.map(s => [s[8], 0.03,  s[9]]);
+    // Smooth inner-to-crest cap + undulating opaque mountain face down to y = 0.03 (100% opaque -> ZERO ghost walls!)
+    addOrganicBand(rCrest, rInner, M.hillSlope, false);
+    addOrganicBand(rCrest, rMid,   M.hillSlope, false);
+    addOrganicBand(rMid,   rFoot,  M.hillSlope, false);
+    // Close end caps softly into terrace/east slopes
+    const capS = [[-27.4, 11.95, 21.5], [-30.4, 17.6, 20.8], [-34.2, 11.0, 21.5], [-37.2, 0.03, 22.2], [-27.4, 0.03, 22.0]];
+    const capN = [[ 26.8, 11.95,-46.2], [ 28.2, 13.5,-47.2], [ 31.6,  7.5,-48.4], [ 34.6, 0.03,-49.5], [ 26.8, 0.03,-46.4]];
+    for (const [arr, flip] of [[capS, false], [capN, true]]) {
+      const p0 = v(...arr[0]), p1 = v(...arr[1]), p2 = v(...arr[2]), p3 = v(...arr[3]), p4 = v(...arr[4]);
+      if (!flip) { quad2(gTerrain, M.hillSlope, p4, p3, p2, p0, 2, 2); quad2(gTerrain, M.hillSlope, p2, p1, p0, p0, 2, 2); }
+      else       { quad2(gTerrain, M.hillSlope, p0, p2, p3, p4, 2, 2); quad2(gTerrain, M.hillSlope, p0, p0, p1, p2, 2, 2); }
+    }
+    // Wide organic 2-band outward feathered apron dissolving smoothly (alpha 1 -> 0.42 -> 0) into the dark basemap!
+    const fTop = spine.map(s => [lerp(s[5], s[8], 0.72), lerp(s[7], 0.03, 0.72) + 0.08, lerp(s[6], s[9], 0.72), 1.0, 1.0, 1.0, 1.0]);
+    const fMid = spine.map(s => [s[10], 0.42, s[11], 0.80, 0.86, 0.82, 0.42]);
+    const fOut = spine.map(s => [s[12], 0.008, s[13], 0.42, 0.54, 0.54, 0.0]);
+    addOrganicBand(fTop, fMid, M.hillSlopeFade, true);
+    addOrganicBand(fMid, fOut, M.hillSlopeFade, true);
+
+    // Gentle wooded SW shoulder (organic rounded foot & smooth outward feathering!)
+    const swFoot = [[-43.5, 34.0], [-34.5, 32.8], [-27.2, 33.5], [-21.5, 46.8], [-32.0, 47.2], [-41.0, 44.5]];
+    const swTop  = [[-34.2, 36.2], [-31.0, 35.4], [-28.4, 35.8], [-25.5, 40.5], [-30.0, 41.2], [-33.5, 39.8]];
+    addFeatheredSlope(swTop, 10.6, swFoot, 0.01, 1.0, 0.0, 0.30);
+    surface(gTerrain, M.hillSlope, swTop, 10.6, 8);
+
+    // Gentle ESE shoulder behind East Arhat Gallery (feathered cleanly to y = 0, pulled south of z=19 so 25.jpg stays spotless!)
+    const eFoot = [[23.6, 19.5], [39.0, 20.5], [36.5, 41.5], [22.0, 46.0], [23.6, 34.0]];
+    const eTop = [[25.5, 22.0], [31.5, 22.5], [30.5, 33.5], [25.0, 37.0], [25.2, 31.5]];
+    addFeatheredSlope(eTop, 9.2, eFoot, 0.01, 1.0, 0.0, 0.30);
+    surface(gTerrain, M.hillSlope, eTop, 9.2, 8);
+  }
 
   hk.shader(M.retainWall, "ttb-retain-v3", `
     vec3 wn=abs(inverseTransformDirection(normal,viewMatrix));
@@ -72,16 +161,17 @@ window.tenThousandBuddhasCloseDetails = function tenThousandBuddhasCloseDetails(
     outgoingLight*=mix(tint,tint*vec3(.56,.68,.44),clamp(moss*.58,0.,.62));
   `, {}, hkNoiseDecl);
 
-  hk.shader(M.redBrick, "ttb-redtile-v2", `
+  hk.shader(M.redBrick, "ttb-redtile-v3", `
     vec3 wn=abs(inverseTransformDirection(normal,viewMatrix));
     vec2 p=wn.y>.7?hkPos.xz:vec2(wn.x>wn.z?hkPos.z:hkPos.x,hkPos.y);
     vec2 tileSz=vec2(.22,.075),q=p/tileSz;
     q.x+=mod(floor(q.y),2.)*.5;
     vec2 d=min(fract(q),1.-fract(q))*tileSz,fw=max(fwidth(p),vec2(.0002));
-    float joint=max((1.-smoothstep(0.,fw.x+.006,d.x))*.008/(fw.x+.008),(1.-smoothstep(0.,fw.y+.005,d.y))*.007/(fw.y+.007));
-    float var=ttbH(floor(q)),rain=1.-.08*smoothstep(.58,1.,ttbV(vec2(p.x*1.8,p.y*.18)));
-    vec3 base=outgoingLight*vec3(.92+.16*var,.82+.18*var,.82+.18*var)*rain;
-    outgoingLight=mix(base,vec3(.82,.78,.74)*dot(outgoingLight,vec3(.55,.3,.15))*1.35,joint*.72);
+    float joint=max((1.-smoothstep(0.,fw.x+.007,d.x))*.009/(fw.x+.009),(1.-smoothstep(0.,fw.y+.006,d.y))*.008/(fw.y+.008));
+    float var=ttbH(floor(q)),rain=1.-.06*smoothstep(.60,1.,ttbV(vec2(p.x*1.8,p.y*.18)));
+    vec3 base=outgoingLight*vec3(.96+.12*var,.92+.14*var,.86+.14*var)*rain;
+    float lum=max(dot(outgoingLight,vec3(.50,.35,.15)),.08);
+    outgoingLight=mix(base,vec3(.92,.88,.80)*lum*1.65,joint*.80);
   `, {}, hkNoiseDecl);
 
   const redPlasterBody = `
@@ -655,17 +745,19 @@ window.tenThousandBuddhasCloseDetails = function tenThousandBuddhasCloseDetails(
   const sqRailMat = new T.MeshStandardMaterial({
     map: sqRailTex, alphaTest: 0.40, roughness: 0.34, metalness: 0.62, side: T.DoubleSide,
   });
-  const rH = pavHalf + 0.34;
-  for (const [rx, rz, rot] of [[0, rH, 0], [0, -rH, PI], [rH, 0, PI / 2], [-rH, 0, -PI / 2]]) {
+  const hexRailR = pavR + 0.38;
+  const hexRailApothem = hexRailR * Math.cos(PI / 6);
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * TAU;
+    const vx = hexRailR * Math.cos(a), vz = hexRailR * Math.sin(a);
+    box(gPavilion, M.blackIron, vx, PLAZA_Y + 0.66, vz, 0.08, 1.08, 0.08);
+    inst(gPavilion, smallBallGeo, M.brightGold, vx, PLAZA_Y + 1.24, vz, 0.055, 0.085, 0.055);
+    const edgeAng = i * (TAU / 6); // 0=+Z, 60°=SSE, ...
     const rm = new T.Mesh(planeGeo, sqRailMat);
-    rm.position.set(rx, PLAZA_Y + 0.68, rz);
-    rm.scale.set(rH * 2, 1.04, 1);
-    rm.rotation.y = rot;
+    rm.position.set(Math.sin(edgeAng) * hexRailApothem, PLAZA_Y + 0.68, Math.cos(edgeAng) * hexRailApothem);
+    rm.scale.set(hexRailR, 1.04, 1);
+    rm.rotation.y = edgeAng;
     gPavilion.add(rm);
-  }
-  for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
-    box(gPavilion, M.blackIron, sx * rH, PLAZA_Y + 0.66, sz * rH, 0.08, 1.08, 0.08);
-    inst(gPavilion, smallBallGeo, M.brightGold, sx * rH, PLAZA_Y + 1.24, sz * rH, 0.055, 0.085, 0.055);
   }
 
   // Finely illustrated scalloped royal-blue & golden dragon/phoenix arched frieze beams on all 4 sides (21, 27.jpg!)
@@ -738,14 +830,13 @@ window.tenThousandBuddhasCloseDetails = function tenThousandBuddhasCloseDetails(
     c.stroke();
   }, false);
   const sqFriezeMat = new T.MeshStandardMaterial({ map: sqFriezeTex, alphaTest: 0.25, roughness: 0.52, side: T.DoubleSide });
-  const sqSides = [
-    [0, pavHalf, 0], [0, -pavHalf, PI], [pavHalf, 0, PI / 2], [-pavHalf, 0, -PI / 2],
-  ];
-  for (const [fx, fz, rot] of sqSides) {
+  const pavApothem = pavR * Math.cos(PI / 6);
+  for (let i = 0; i < 6; i++) {
+    const edgeAng = i * (TAU / 6);
     const fm = new T.Mesh(planeGeo, sqFriezeMat);
-    fm.position.set(fx, PLAZA_Y + 3.96, fz);
-    fm.scale.set(pavHalf * 2 - 0.18, 1.18, 1);
-    fm.rotation.y = rot;
+    fm.position.set(Math.sin(edgeAng) * pavApothem, PLAZA_Y + 3.96, Math.cos(edgeAng) * pavApothem);
+    fm.scale.set(pavR - 0.14, 1.18, 1);
+    fm.rotation.y = edgeAng;
     gPavilion.add(fm);
   }
 
@@ -792,18 +883,17 @@ window.tenThousandBuddhasCloseDetails = function tenThousandBuddhasCloseDetails(
     c.fillStyle = "#f6dc7e";
     c.beginPath(); c.arc(w / 2, h / 2, 18, 0, TAU); c.fill();
   }, false);
-  const cofferMesh = new T.Mesh(planeGeo, new T.MeshStandardMaterial({ map: cofferTex, roughness: 0.60 }));
+  const hexCeilGeo = new T.CircleGeometry(pavR - 0.04, 6);
+  const cofferMesh = new T.Mesh(hexCeilGeo, new T.MeshStandardMaterial({ map: cofferTex, roughness: 0.60 }));
   cofferMesh.position.set(0, PLAZA_Y + 4.48, 0);
-  cofferMesh.scale.set(pavHalf * 2 - 0.1, pavHalf * 2 - 0.1, 1);
-  cofferMesh.rotation.x = PI / 2;
+  cofferMesh.rotation.set(PI / 2, 0, 0);
   gPavilion.add(cofferMesh);
 
-  // Gold Calligraphy Couplets painted vertically down the 4 square pavilion red columns (21, 27.jpg!)
+  // Verified Gold Calligraphy Couplets on Weituo Pavilion front columns (-Z, 27.jpg) using single fillText + ctx.shadowColor;
+  // South Guanyin Pavilion columns (+Z, occluded in 21.jpg) carry pure ornamental gilded scroll trim (ZERO unverified text!)
   const colCouplets = [
-    [-pavHalf, -pavHalf - 0.255, PI, "天南淨土佛光照"],
-    [ pavHalf, -pavHalf - 0.255, PI, "塵世千重法雨施"],
-    [-pavHalf,  pavHalf + 0.255, 0,  "彩雲擁護萬佛山"],
-    [ pavHalf,  pavHalf + 0.255, 0,  "法雨遍灑大千界"],
+    [-pavR * 0.5, -pavApothem - 0.245, PI, "天南淨土佛光照"],
+    [ pavR * 0.5, -pavApothem - 0.245, PI, "塵世千重法雨施"],
   ];
   for (const [cx, cz, rot, txt] of colCouplets) {
     const cTex = makeTex(96, 512, (c, W, H) => {
@@ -812,11 +902,11 @@ window.tenThousandBuddhasCloseDetails = function tenThousandBuddhasCloseDetails(
       c.textBaseline = "middle";
       const chars = [...txt];
       const step = (H - 36) / chars.length;
-      c.font = "700 58px 'Noto Serif CJK TC','Songti TC','Kaiti TC',serif";
+      c.font = "700 58px 'Kaiti TC','Noto Serif CJK TC','Songti TC',serif";
+      c.shadowColor = "rgba(48,14,10,0.72)";
+      c.shadowOffsetX = 3; c.shadowOffsetY = 3; c.shadowBlur = 1;
+      c.fillStyle = "#f4d264";
       chars.forEach((ch, idx) => {
-        c.fillStyle = "rgba(48,14,10,0.65)";
-        c.fillText(ch, W / 2 + 3, 18 + (idx + 0.5) * step + 3);
-        c.fillStyle = "#f4d264";
         c.fillText(ch, W / 2, 18 + (idx + 0.5) * step);
       });
     }, false);
@@ -826,15 +916,38 @@ window.tenThousandBuddhasCloseDetails = function tenThousandBuddhasCloseDetails(
     cm.rotation.y = rot;
     gPavilion.add(cm);
   }
+  const ornColTex = makeTex(96, 512, (c, W, H) => {
+    c.clearRect(0, 0, W, H);
+    c.strokeStyle = "#f0cb5c"; c.lineWidth = 4;
+    c.strokeRect(16, 18, W - 32, H - 36);
+    for (let i = 0; i < 7; i++) {
+      const cy = 54 + i * 66;
+      c.strokeStyle = "#f4d264"; c.lineWidth = 5; c.lineCap = "round";
+      c.beginPath();
+      c.moveTo(W * 0.32, cy - 12); c.quadraticCurveTo(W * 0.55, cy - 22, W * 0.68, cy - 4);
+      c.quadraticCurveTo(W * 0.45, cy + 8, W * 0.34, cy + 16);
+      c.moveTo(W * 0.48, cy - 16); c.lineTo(W * 0.52, cy + 18);
+      c.stroke();
+    }
+  }, false);
+  const ornColMat = new T.MeshStandardMaterial({ map: ornColTex, alphaTest: 0.20, roughness: 0.30, metalness: 0.60 });
+  for (const sx of [-1, 1]) {
+    const cm = new T.Mesh(planeGeo, ornColMat);
+    cm.position.set(sx * pavR * 0.5, PLAZA_Y + 2.28, pavApothem + 0.245);
+    cm.scale.set(0.38, 3.10, 1);
+    gPavilion.add(cm);
+  }
 
-  // 4 Small Standing Golden Guardian Figurines perched atop the 4 outer square column capitals (21, 27, 28.jpg!)
-  for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
-    const outAng = Math.atan2(sx, sz);
+  // 6 Small Standing Golden Guardian Figurines perched atop ALL 6 hexagonal column capitals (monastery-05.jpg & skanda.jpg!)
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * TAU;
+    const dx = Math.cos(a), dz = Math.sin(a);
+    const outAng = Math.atan2(dx, dz);
     const qFig = new T.Quaternion().setFromAxisAngle(v(0, 1, 0), outAng)
-      .multiply(new T.Quaternion().setFromAxisAngle(v(1, 0, 0), 0.25));
+      .multiply(new T.Quaternion().setFromAxisAngle(v(1, 0, 0), 0.26));
     inst(
       gPavilion, standGeo, goldStandingMat,
-      sx * (pavHalf + 0.28), PLAZA_Y + 4.02, sz * (pavHalf + 0.28),
+      dx * (pavR + 0.32), PLAZA_Y + 4.02, dz * (pavR + 0.32),
       0.38, 0.38, 0.38, qFig
     );
   }
@@ -1344,21 +1457,23 @@ window.tenThousandBuddhasCloseDetails = function tenThousandBuddhasCloseDetails(
       const fontStack = "'Noto Serif CJK TC','Songti TC','Kaiti TC','AR PL UKai TW','PMingLiU',serif";
       if (isSingleChar) {
         c.font = `700 ${Math.round(H * 0.68)}px ${fontStack}`;
-        c.fillStyle = "rgba(42,16,8,0.68)";
-        c.fillText(text, W * 0.5 + 6, H * 0.53 + 6, W - 44);
+        c.shadowColor = "rgba(42,16,8,0.72)";
+        c.shadowOffsetX = 6; c.shadowOffsetY = 6; c.shadowBlur = 2;
         c.fillStyle = fg;
         c.fillText(text, W * 0.5, H * 0.53, W - 44);
+        c.shadowColor = "transparent";
       } else if (vertical) {
         const chars = [...text];
         const pad = frameless ? 36 : 56;
         const step = (H - pad * 2) / chars.length;
         c.font = `700 ${Math.round(Math.min(step * 0.84, W * 0.72))}px ${fontStack}`;
+        c.shadowColor = "rgba(38,14,8,0.64)";
+        c.shadowOffsetX = 4; c.shadowOffsetY = 4; c.shadowBlur = 2;
+        c.fillStyle = fg;
         chars.forEach((chStr, idx) => {
-          c.fillStyle = "rgba(38,14,8,0.58)";
-          c.fillText(chStr, W * 0.54 + 4, pad + (idx + 0.5) * step + 4, W - 36);
-          c.fillStyle = fg;
           c.fillText(chStr, W * 0.54, pad + (idx + 0.5) * step, W - 36);
         });
+        c.shadowColor = "transparent";
         if (text === "萬佛") {
           c.font = `600 28px ${fontStack}`;
           c.fillStyle = fg;
@@ -1400,79 +1515,92 @@ window.tenThousandBuddhasCloseDetails = function tenThousandBuddhasCloseDetails(
     }
   }
 
-  // Man Fat Din Front Pediment: Full-Width Layered Blue-and-White Ruyi Auspicious Clouds (藍白祥雲, 21.jpg!)
+  // Man Fat Din Front Pediment — STRICT 2014-08 ERA ONLY (hall-2014-zaradox.jpg & hall-main-full.jpg!):
+  // Solid vermilion red background with ALL-GOLD sculpted auspicious clouds, golden rolling cloud-wave base border & 黃維琯題 (ZERO 2008 blue-white clouds!)
   const floorY = PLAZA_Y + 0.86;
   const hallCloudTex = makeTex(1024, 384, (c, w, h) => {
     c.clearRect(0, 0, w, h);
-    const cloudClusters = [
-      [78, 92, 46], [174, 145, 52], [278, 96, 44], [362, 186, 46], [126, 248, 44], [248, 262, 42], [404, 102, 34],
-      [946, 92, 46], [850, 145, 52], [746, 96, 44], [662, 186, 46], [898, 248, 44], [776, 262, 42], [620, 102, 34],
-    ];
-    for (const [cx, cy, r] of cloudClusters) {
-      c.fillStyle = "#eaf3fb";
+    const drawGoldCloud = (cx, cy, r, flip = 1) => {
+      c.save();
+      c.translate(cx, cy);
+      c.scale(flip, 1);
+      // Deep gilded relief drop shadow
+      c.fillStyle = "rgba(86,44,6,0.72)";
       c.beginPath();
-      c.arc(cx, cy, r, 0, TAU);
-      c.arc(cx + r * 0.84, cy + 8, r * 0.78, 0, TAU);
-      c.arc(cx - r * 0.78, cy + 12, r * 0.70, 0, TAU);
+      c.arc(4, 6, r * 0.78, 0, TAU);
+      c.arc(r * 0.72 + 4, 12, r * 0.58, 0, TAU);
+      c.arc(-r * 0.68 + 4, 14, r * 0.52, 0, TAU);
       c.fill();
-      c.fillStyle = "#2258a8";
+      // Rich burnished gold sculpted cloud puffs
+      const g = c.createRadialGradient(-r * 0.2, -r * 0.25, r * 0.12, 0, 0, r * 1.25);
+      g.addColorStop(0, "#fce68a"); g.addColorStop(0.5, "#e6b63e"); g.addColorStop(1, "#a67216");
+      c.fillStyle = g;
       c.beginPath();
-      c.arc(cx + 4, cy + 10, r * 0.74, 0, TAU);
-      c.arc(cx + r * 0.76, cy + 14, r * 0.56, 0, TAU);
-      c.arc(cx - r * 0.64, cy + 16, r * 0.48, 0, TAU);
+      c.arc(0, 0, r * 0.74, 0, TAU);
+      c.arc(r * 0.72, 8, r * 0.56, 0, TAU);
+      c.arc(-r * 0.68, 10, r * 0.50, 0, TAU);
       c.fill();
-      c.strokeStyle = "#f4f9fe";
-      c.lineWidth = 4.5;
+      // Trailing golden ruyi cloud ribbon & carved inner scroll spiral
+      c.strokeStyle = "#f4d468";
+      c.lineWidth = Math.max(4, r * 0.16);
+      c.lineCap = "round";
       c.beginPath();
-      c.arc(cx, cy, r * 0.48, PI * 0.8, TAU);
+      c.moveTo(-r * 1.15, r * 0.32);
+      c.bezierCurveTo(-r * 0.55, r * 0.52, r * 0.55, r * 0.45, r * 1.48, r * 0.18);
       c.stroke();
-    }
+      c.strokeStyle = "#8a560e";
+      c.lineWidth = 3;
+      c.beginPath(); c.arc(0, 2, r * 0.34, 0.3, PI * 1.65); c.stroke();
+      c.restore();
+    };
+    const cloudClusters = [
+      [74, 86, 42, 1], [178, 148, 48, 1], [278, 92, 40, 1], [362, 184, 42, 1], [116, 256, 44, 1], [248, 266, 42, 1],
+      [950, 86, 42, -1], [846, 148, 48, -1], [746, 92, 40, -1], [662, 184, 42, -1], [908, 256, 44, -1], [776, 266, 42, -1],
+    ];
+    for (const [cx, cy, r, fl] of cloudClusters) drawGoldCloud(cx, cy, r, fl);
   }, false);
-  const hallCloudMesh = new T.Mesh(planeGeo, new T.MeshStandardMaterial({ map: hallCloudTex, alphaTest: 0.18, roughness: 0.52 }));
+  const hallCloudMesh = new T.Mesh(planeGeo, new T.MeshStandardMaterial({
+    map: hallCloudTex, bumpMap: hallCloudTex, bumpScale: 0.14, alphaTest: 0.18, roughness: 0.30, metalness: 0.68,
+  }));
   hallCloudMesh.position.copy(hallF.pt(0, floorY + 7.90, 8.12));
   hallCloudMesh.scale.set(18.5, 5.4, 1);
   gMain.add(hallCloudMesh);
 
-  // Rich Colourful Cloud-and-Buddha Relief Frieze Band above Man Fat Din's porch eaves (雲端諸佛浮雕帶, 21.jpg!)
-  const waveBuddhaTex = makeTex(1024, 256, (c, w, h) => {
+  // 2014-08 ALL-GOLD Sculpted Rolling Cloud-Wave Base Relief Frieze above Man Fat Din's blue-gold porch cornice (hall-2014-zaradox.jpg!)
+  const waveGoldTex = makeTex(1024, 224, (c, w, h) => {
     c.clearRect(0, 0, w, h);
-    // Surging layered cobalt/turquoise/white sculpted ocean waves along full width
+    // Crisp golden Greek-key / meander bottom border strip
+    c.fillStyle = "#986414";
+    c.fillRect(0, h - 22, w, 22);
+    c.fillStyle = "#efc852";
+    c.fillRect(0, h - 18, w, 12);
+    // Three layered sculpted ALL-GOLD swirling cloud-wave banks rising to central auspicious cloud peak
+    const layerCols = [
+      ["#9e6814", "#dcab34"],
+      ["#b47c1c", "#ecc44e"],
+      ["#c89226", "#fae07c"],
+    ];
     for (let layer = 0; layer < 3; layer++) {
-      const yBase = h - 12 - layer * 28;
-      const rWave = 40 + layer * 9;
-      c.fillStyle = layer === 0 ? "#184692" : layer === 1 ? "#3672c0" : "#ecf4fb";
-      c.strokeStyle = "#122f62";
-      c.lineWidth = 3.5;
-      for (let x = 20 + layer * 24; x < w; x += 56) {
-        const boost = 36 * Math.exp(-Math.pow((x - w / 2) / 260, 2));
-        c.beginPath();
-        c.arc(x, yBase - boost, rWave, PI, TAU);
-        c.fill();
-        c.stroke();
+      const yBase = h - 20 - layer * 24;
+      const rWave = 38 + layer * 8;
+      for (let x = 22 + layer * 22; x < w - 12; x += 52) {
+        const boost = 46 * Math.exp(-Math.pow((x - w / 2) / 210, 2));
+        const cy = yBase - boost;
+        c.fillStyle = layerCols[layer][0];
+        c.beginPath(); c.arc(x + 3, cy + 4, rWave, PI, TAU); c.fill();
+        c.fillStyle = layerCols[layer][1];
+        c.beginPath(); c.arc(x, cy, rWave * 0.90, PI, TAU); c.fill();
+        c.strokeStyle = "#7c4c0a";
+        c.lineWidth = 3;
+        c.beginPath(); c.arc(x, cy - 2, rWave * 0.54, PI * 1.12, TAU - 0.12); c.stroke();
       }
     }
-    // 13 vivid colourful sculpted celestial Buddhas/Bodhisattvas riding clouds across the frieze (21.jpg!)
-    const robeCols = ["#c82c28", "#207a4c", "#e0a830", "#2458a6", "#f0eae0"];
-    for (let i = 0; i < 13; i++) {
-      if (i === 6) continue;
-      const bx = 46 + i * 77;
-      const by = h - 110 - (i === 5 || i === 7 ? 24 : 0);
-      // Swirling lotus cloud seat
-      c.fillStyle = "#e8f2fa";
-      c.beginPath(); c.ellipse(bx, by + 34, 28, 12, 0, 0, TAU); c.fill();
-      c.fillStyle = "#e8bc44";
-      c.beginPath(); c.arc(bx, by - 40, 20, 0, TAU); c.fill();
-      c.strokeStyle = "#a66e14"; c.lineWidth = 3; c.stroke();
-      c.fillStyle = robeCols[i % robeCols.length];
-      c.beginPath(); c.ellipse(bx, by + 4, 21, 32, 0, 0, TAU); c.fill();
-      c.strokeStyle = "#ecc452"; c.lineWidth = 3.5; c.stroke();
-      c.fillStyle = "#f2d6b8";
-      c.beginPath(); c.arc(bx, by - 38, 12, 0, TAU); c.fill();
-    }
   }, false);
-  const waveMesh = new T.Mesh(planeGeo, new T.MeshStandardMaterial({ map: waveBuddhaTex, alphaTest: 0.18, roughness: 0.42, metalness: 0.26 }));
-  waveMesh.position.copy(hallF.pt(0, floorY + 5.76, 8.16));
-  waveMesh.scale.set(18.6, 2.32, 1);
+  const waveMesh = new T.Mesh(planeGeo, new T.MeshStandardMaterial({
+    map: waveGoldTex, bumpMap: waveGoldTex, bumpScale: 0.16, alphaTest: 0.18, roughness: 0.28, metalness: 0.70,
+  }));
+  waveMesh.position.copy(hallF.pt(0, floorY + 5.56, 8.15));
+  waveMesh.scale.set(18.6, 1.92, 1);
   gMain.add(waveMesh);
 
   // WIDE HORIZONTALLY SPRAWLING SCULPTED GILDED BAS-RELIEF MAITREYA BUDDHA ON MAN FAT DIN EAST GABLE (16.jpg!)
@@ -1580,26 +1708,33 @@ window.tenThousandBuddhasCloseDetails = function tenThousandBuddhasCloseDetails(
   // 7. OPEN ARHAT GALLERY FURNISHINGS (20.jpg), DONATION BOXES, TOWER RED ARCH PLAQUE (28.jpg),
   //    PAGODA BELLS, LANTERNS & MURALS
   // =========================================================================
-  const arhatNames = [
-    "坐鹿羅漢", "歡喜羅漢", "舉鉢羅漢", "伏虎羅漢", "靜坐羅漢", "過江羅漢",
-    "騎象羅漢", "降龍羅漢", "笑獅羅漢", "開心羅漢", "長眉羅漢", "布袋羅漢",
-  ];
-  const arhatPlaqueMats = arhatNames.map((nm) => {
+  // Decorative red-and-gold wall biography plaques with non-text calligraphic brushstroke motifs (ZERO fabricated text!)
+  const arhatPlaqueMats = [0, 1, 2, 3].map((pi) => {
     const t = makeTex(192, 144, (c, w, h) => {
       c.fillStyle = "#8e1c20";
       c.fillRect(0, 0, w, h);
       c.strokeStyle = "#e2b846";
       c.lineWidth = 6;
       c.strokeRect(5, 5, w - 10, h - 10);
+      c.strokeStyle = "rgba(242,210,104,0.65)";
+      c.lineWidth = 2;
+      c.strokeRect(14, 14, w - 28, h - 28);
+      // Abstract non-text gilded header brushstroke strokes & descriptive rule lines
       c.fillStyle = "#f2d268";
-      c.textAlign = "center";
-      c.textBaseline = "middle";
-      c.font = "700 34px 'Noto Serif CJK TC','Songti TC',serif";
-      c.fillText(nm, w / 2, 42, w - 24);
-      c.font = "600 18px 'Noto Serif CJK TC','Songti TC',serif";
-      c.fillStyle = "#ebd28a";
-      c.fillText("尊者護法慈悲濟世", w / 2, 86, w - 26);
-      c.fillText("善信虔誠禮敬安康", w / 2, 114, w - 26);
+      for (let k = 0; k < 4; k++) {
+        const bx = 42 + k * 30;
+        c.fillRect(bx, 30, 18, 4);
+        c.fillRect(bx + 6, 26, 5, 22);
+        c.fillRect(bx + 2, 40 + ((k + pi) % 2) * 3, 14, 4);
+      }
+      c.fillStyle = "rgba(235,210,138,0.82)";
+      for (let row = 0; row < 3; row++) {
+        const ry = 70 + row * 19;
+        for (let col = 0; col < 7; col++) {
+          const rw = 10 + ((col * 3 + row + pi) % 4) * 2;
+          c.fillRect(26 + col * 20, ry, rw, 5);
+        }
+      }
     }, false);
     return new T.MeshStandardMaterial({ map: t, roughness: 0.62 });
   });
@@ -1657,30 +1792,25 @@ window.tenThousandBuddhasCloseDetails = function tenThousandBuddhasCloseDetails(
     }
   }
 
-  // Real Traditional Chinese Gold Calligraphy Couplets & Sculpted Golden Coiling Dragon Capitals on East Arhat Gallery columns (20.jpg!)
-  const galCouplets = [
-    "佛法無邊普渡眾生", "羅漢顯聖護佑萬方", "寶剎莊嚴香煙繚繞",
-    "慈悲喜捨功德圓滿", "青山翠谷法界清淨", "梵音長誦慧日高懸",
-  ];
+  // Ornamental Golden Scroll Trim & Sculpted Coiling Dragon Capitals on East Arhat Gallery columns (20.jpg; ZERO fabricated text!)
   if (anchors.galleryFurnish.length) {
     const eColF = anchors.galleryFurnish[0].f;
+    const galTrimTex = makeTex(96, 512, (c, W, H) => {
+      c.clearRect(0, 0, W, H);
+      c.strokeStyle = "#f4d264"; c.lineWidth = 4; c.lineCap = "round";
+      for (let ci = 0; ci < 8; ci++) {
+        const cy = 44 + ci * 60;
+        c.beginPath();
+        c.moveTo(W * 0.30, cy - 10); c.quadraticCurveTo(W * 0.56, cy - 18, W * 0.68, cy - 2);
+        c.quadraticCurveTo(W * 0.44, cy + 8, W * 0.32, cy + 16);
+        c.moveTo(W * 0.50, cy - 14); c.lineTo(W * 0.48, cy + 16);
+        c.stroke();
+      }
+    }, false);
+    const galTrimMat = new T.MeshStandardMaterial({ map: galTrimTex, alphaTest: 0.20, roughness: 0.30, metalness: 0.62 });
     for (let i = 0; i < 6; i++) {
       const cz = lerp(-10.8, 10.8, i / 5);
-      // Real Traditional Chinese gold calligraphy painted cleanly on red column front (NO blank yellow strip!)
-      const gcTex = makeTex(96, 512, (c, W, H) => {
-        c.clearRect(0, 0, W, H);
-        c.textAlign = "center"; c.textBaseline = "middle";
-        const chars = [...galCouplets[i]];
-        const step = (H - 36) / chars.length;
-        c.font = "700 50px 'Noto Serif CJK TC','Songti TC',serif";
-        chars.forEach((ch, ci) => {
-          c.fillStyle = "rgba(42,10,8,0.65)";
-          c.fillText(ch, W / 2 + 2.5, 18 + (ci + 0.5) * step + 2.5);
-          c.fillStyle = "#f4d264";
-          c.fillText(ch, W / 2, 18 + (ci + 0.5) * step);
-        });
-      }, false);
-      const cm = new T.Mesh(planeGeo, new T.MeshStandardMaterial({ map: gcTex, alphaTest: 0.20, roughness: 0.30, metalness: 0.62 }));
+      const cm = new T.Mesh(planeGeo, galTrimMat);
       cm.position.copy(eColF.pt(-2.455, PLAZA_Y + 2.02, cz));
       cm.scale.set(0.32, 2.48, 1);
       cm.rotation.y = eColF.angle - PI / 2;
@@ -1748,15 +1878,22 @@ window.tenThousandBuddhasCloseDetails = function tenThousandBuddhasCloseDetails(
         c.fillStyle = i % 2 ? "#e8bc48" : "#dcecf8";
         c.beginPath(); c.arc(w / 2 + Math.cos(a) * w * 0.385, h + Math.sin(a) * w * 0.385, 8, 0, TAU); c.fill();
       }
-      // Central crimson & gold calligraphic horizontal cartouche
+      // Central crimson & gold ornamental cloud-and-lotus scroll cartouche (28.jpg; ZERO unverified text!)
       c.fillStyle = "#8a1e22";
       c.fillRect(w * 0.24, h * 0.52, w * 0.52, h * 0.36);
       c.strokeStyle = "#ecc24c"; c.lineWidth = 5;
       c.strokeRect(w * 0.24, h * 0.52, w * 0.52, h * 0.36);
-      c.fillStyle = "#f4d468";
-      c.textAlign = "center"; c.textBaseline = "middle";
-      c.font = "700 44px 'Noto Serif CJK TC','Songti TC',serif";
-      c.fillText("慈航普渡", w / 2, h * 0.71);
+      c.strokeStyle = "#f4d468"; c.lineWidth = 4; c.lineCap = "round";
+      for (const sx of [-1, 1]) {
+        c.beginPath();
+        c.moveTo(w * 0.5, h * 0.70);
+        c.bezierCurveTo(w * (0.5 + sx * 0.08), h * 0.58, w * (0.5 + sx * 0.14), h * 0.80, w * (0.5 + sx * 0.21), h * 0.68);
+        c.stroke();
+        c.fillStyle = "#e8bc48";
+        c.beginPath(); c.arc(w * (0.5 + sx * 0.13), h * 0.68, 9, 0, TAU); c.fill();
+      }
+      c.fillStyle = "#f6dc7a";
+      c.beginPath(); c.arc(w * 0.5, h * 0.70, 14, 0, TAU); c.fill();
       c.restore();
       c.strokeStyle = "#e6ba44"; c.lineWidth = 14;
       c.beginPath(); c.arc(w / 2, h, w * 0.47, PI, TAU); c.stroke();
@@ -1961,15 +2098,17 @@ window.tenThousandBuddhasCloseDetails = function tenThousandBuddhasCloseDetails(
     return geo;
   }
 
-  const bonsaiSpr = makeLeafSpritePair(1949, 460, 26, [36, 68, 24], [38, 48, 18], false);
-  const shrubSpr = makeLeafSpritePair(2009, 420, 28, [38, 72, 24], [42, 52, 20], true);
-  const forestSpr = makeLeafSpritePair(1962, 520, 32, [28, 56, 22], [36, 46, 18], false);
+  const bonsaiSpr = makeLeafSpritePair(1949, 460, 26, [48, 88, 30], [46, 56, 22], false);
+  const shrubSpr = makeLeafSpritePair(2009, 420, 28, [56, 102, 32], [54, 62, 24], true);
+  const forestSpr = makeLeafSpritePair(1962, 520, 32, [52, 92, 32], [52, 64, 24], false);
+  const forestSunSpr = makeLeafSpritePair(2014, 480, 30, [74, 122, 38], [56, 66, 24], false);
   const pineSpr = makePineFrondPair(2014);
 
   const bonsaiLeafMat = new T.MeshStandardMaterial({ map: bonsaiSpr.map, normalMap: bonsaiSpr.norm, alphaTest: 0.40, roughness: 0.78, side: T.DoubleSide });
   const shrubLeafMat = new T.MeshStandardMaterial({ map: shrubSpr.map, normalMap: shrubSpr.norm, alphaTest: 0.38, roughness: 0.78, side: T.DoubleSide });
   const forestLeafMatA = new T.MeshStandardMaterial({ map: forestSpr.map, normalMap: forestSpr.norm, alphaTest: 0.38, roughness: 0.82, side: T.DoubleSide });
   const forestLeafMatB = new T.MeshStandardMaterial({ map: bonsaiSpr.map, normalMap: bonsaiSpr.norm, alphaTest: 0.38, roughness: 0.80, side: T.DoubleSide });
+  const forestLeafMatC = new T.MeshStandardMaterial({ map: forestSunSpr.map, normalMap: forestSunSpr.norm, alphaTest: 0.38, roughness: 0.78, side: T.DoubleSide });
   const pineFrondMat = new T.MeshStandardMaterial({ map: pineSpr.map, normalMap: pineSpr.norm, alphaTest: 0.35, roughness: 0.80, side: T.DoubleSide });
 
   // 5-card rounded pillowy bonsai cloud pad (10 tris total — soft & lush from top AND eye-level side!)
@@ -2076,58 +2215,155 @@ window.tenThousandBuddhasCloseDetails = function tenThousandBuddhasCloseDetails(
     inst(gPlanting, shrubCardGeo, shrubLeafMat, sh.pos.x, sh.pos.y, sh.pos.z, sh.scale * 0.84, sh.scale * 0.72, sh.scale * 0.84, i * 1.3);
   }
 
-  // D) Rolling Subtropical Mountain Forest Canopy Domes Hugging the Rising Pai Tau Hillside Directly (ZERO cylinder-stick poles, strictly y > 0!)
+  // D) Sunlit Multi-Tone Organic Subtropical Hillside Forest Domes (varied heights & 3 bright greens -> ZERO black wall!)
+  const fMats = [forestLeafMatA, forestLeafMatB, forestLeafMatC];
   for (let i = 0; i < anchors.hillCrowns.length; i++) {
     const hc = anchors.hillCrowns[i];
     const r = hc.r;
     const cy = Math.max(hc.pos.y, r * 1.15);
-    inst(gPlanting, forestDomeGeo, i % 2 ? forestLeafMatA : forestLeafMatB, hc.pos.x, cy + r * 0.36, hc.pos.z, r * 1.24, r * 1.05, r * 1.24, i * 0.85);
-    inst(gPlanting, forestDomeGeo, i % 2 ? forestLeafMatB : forestLeafMatA, hc.pos.x + r * 0.46, cy + r * 0.62, hc.pos.z - r * 0.30, r * 0.98, r * 0.88, r * 0.98, i * 1.55);
-    inst(gPlanting, forestDomeGeo, forestLeafMatA, hc.pos.x - r * 0.44, cy + r * 0.54, hc.pos.z + r * 0.32, r * 0.96, r * 0.84, r * 0.96, i * 2.15);
+    const vLift = ((i * 37) % 11 - 5) * 0.24;
+    inst(gPlanting, forestDomeGeo, fMats[i % 3], hc.pos.x, cy + r * 0.34 + vLift, hc.pos.z, r * 1.18, r * 0.98, r * 1.18, i * 0.85);
+    inst(gPlanting, forestDomeGeo, fMats[(i + 1) % 3], hc.pos.x + r * 0.44, cy + r * 0.62 + vLift * 0.8, hc.pos.z - r * 0.28, r * 0.92, r * 0.84, r * 0.92, i * 1.55);
+    inst(gPlanting, forestDomeGeo, fMats[(i + 2) % 3], hc.pos.x - r * 0.42, cy + r * 0.48 - vLift * 0.6, hc.pos.z + r * 0.30, r * 0.88, r * 0.78, r * 0.88, i * 2.15);
+  }
+
+  // E) SHARED HK_PROPS.garden — DENSE LUSH TREES, SHRUBS & FERNS FLANKING WEST & EAST MOUNTAIN STAIRCASES (stairs-west.jpg!)
+  //    plus sunlit organic broadleaf crowns breaking up the rear Pai Tau hillside canopy (ZERO bare concrete steps, ZERO black wall!)
+  if (window.HK_PROPS?.garden) {
+    const gd = window.HK_PROPS.garden({ group: gPlanting, seed: "ten-thousand-buddhas" });
+    // 1) West Entrance Mountain Staircase (W0=(-35.6,4.4,31.4) -> W1=(-27.0,12.0,29.8), stairs-west.jpg!):
+    //    Dense overhanging sunlit broadleaf trees & lush shrub banks flanking BOTH north & south sides (keeping treads & Probe #5 clear!)
+    const westStairTrees = [
+      [-37.8, 3.0, 27.0, 8.8, "airy",    5.6, 101],
+      [-33.2, 5.4, 25.6, 8.2, "feather", 5.2, 102],
+      [-28.8, 8.2, 24.4, 7.6, "olive",   4.6, 103],
+      [-37.4, 4.4, 33.8, 8.6, "big",     5.8, 104],
+      [-33.2, 8.2, 34.8, 8.2, "airy",    5.4, 105],
+      [-28.6, 9.6, 33.8, 7.4, "feather", 4.8, 106],
+    ];
+    for (const [x, y, z, h, kind, spread, seed] of westStairTrees) {
+      gd.broadleaf(x, y, z, h, { kind, spread, base: 0.38, seed });
+    }
+    const westStairShrubs = [
+      [-36.2, 4.0, 28.4, 2.4, 201], [-32.4, 6.2, 27.6, 2.5, 202], [-29.0, 8.8, 26.8, 2.3, 203],
+      [-36.4, 4.2, 33.8, 2.6, 205], [-32.4, 6.6, 33.0, 2.6, 206], [-29.0, 9.2, 32.4, 2.4, 207],
+    ];
+    for (const [x, y, z, h, seed] of westStairShrubs) {
+      gd.broadleaf(x, y, z, h, { kind: "shrub", spread: h * 1.15, seed });
+      gd.fern(x + 0.5, y + 0.1, z - 0.3, 0.9, { seed: seed + 50 });
+    }
+
+    // 2) East Winding Arhat Staircase (L0..L5) — lush sunlit shrubs, ferns, trimmed L1 Guanyin hedge & overhanging trees
+    //    (Strictly outside stair treads & Probe #6 (39.75,-0.65) / Probe #7 (38.0,-10.5) columns!)
+    const eastStairTrees = [
+      [51.4, 0.4,  11.8, 8.6, "airy",    5.6, 301],
+      [48.2, 1.8,   1.8, 9.0, "feather", 5.8, 302],
+      [43.8, 2.0,  11.8, 8.2, "olive",   5.0, 303],
+      [39.8, 4.2,   4.8, 7.6, "airy",    4.8, 304],
+      [47.0, 5.2, -13.5, 8.8, "big",     5.6, 305],
+      [44.8, 7.0, -21.8, 8.4, "feather", 5.4, 306],
+      [36.5, 9.2, -29.8, 7.8, "airy",    5.0, 307],
+      [25.5, 9.8, -36.5, 8.2, "olive",   5.2, 308],
+    ];
+    for (const [x, y, z, h, kind, spread, seed] of eastStairTrees) {
+      gd.broadleaf(x, y, z, h, { kind, spread, base: 0.40, seed });
+    }
+    const eastStairShrubs = [
+      [49.6, 0.6,  10.8, 2.5, 401], [44.2, 1.4,   9.6, 2.4, 402], [46.8, 2.2,   5.2, 2.6, 403],
+      [41.4, 3.4,   1.2, 2.5, 404], [38.2, 4.5,  -1.8, 2.4, 405], [32.4, 5.0,  -3.2, 2.5, 406],
+      [42.2, 6.2,  -9.8, 2.6, 407], [45.0, 6.8, -14.8, 2.6, 408], [39.2, 8.0, -20.2, 2.5, 409],
+      [34.2, 8.8, -23.8, 2.4, 410], [29.5, 10.2, -33.2, 2.3, 411], [24.2, 11.0, -36.0, 2.2, 412],
+      [32.6, 7.2, -14.2, 2.5, 413], [32.0, 5.6,  -8.0, 2.4, 414],
+      [48.5, 1.0,  -3.5, 2.8, 415], [46.5, 2.1,  -8.5, 2.6, 416], [42.0, 2.1,   2.5, 2.6, 417],
+      [35.5, 4.5,   3.5, 2.8, 418], [33.5, 2.2,   9.8, 2.8, 419], [36.5, 2.1,  14.0, 2.8, 420],
+    ];
+    for (const [x, y, z, h, seed] of eastStairShrubs) {
+      gd.broadleaf(x, y, z, h, { kind: "shrub", spread: h * 1.2, seed });
+      gd.clump(x - 0.4, y + 0.1, z + 0.4, seed % 2 ? "orange" : "white", 0.75, { seed });
+    }
+    // Iconic lush sunlit trimmed green hedge right in front of the golden Guanyin landing L1 (stairs-west.jpg!)
+    for (let hi = -2; hi <= 2; hi++) {
+      inst(gPlanting, shrubCardGeo, shrubLeafMat, 45.2 + hi * 0.42, 3.25, 2.95 + hi * 0.18, 0.66, 0.78, 0.62, hi * 0.7);
+    }
+
+    // 3) Sunlit varied-species broadleaf crowns breaking up the North, West & SW hillside silhouette (NO black wall!)
+    const hillBroadleafs = [
+      [-25.5, 19.5, -51.5, 10.5, "airy",    7.5, 501],
+      [ -8.5, 23.2, -52.2, 11.0, "feather", 8.0, 502],
+      [  8.5, 23.0, -52.0, 10.6, "airy",    7.8, 503],
+      [ 22.0, 18.5, -50.8, 10.2, "olive",   7.2, 504],
+      [-33.5, 20.5, -36.5, 10.8, "feather", 7.6, 505],
+      [-33.5, 21.0, -14.5, 11.2, "airy",    8.0, 506],
+      [-33.0, 20.5,  12.5, 10.5, "big",     7.4, 507],
+      [-30.5, 10.8,  37.2, 10.8, "airy",    7.8, 508],
+      [-26.5,  6.5,  42.2,  8.8, "feather", 6.4, 511],
+      [-16.0,  1.8,  44.5,  5.6, "shrub",   4.8, 509],
+      [ -5.0,  1.6,  44.8,  5.4, "shrub",   4.8, 512],
+      [  6.0,  1.6,  44.8,  5.4, "shrub",   4.8, 513],
+      [ 16.5,  1.8,  44.2,  5.8, "shrub",   5.0, 510],
+    ];
+    for (const [x, y, z, h, kind, spread, seed] of hillBroadleafs) {
+      gd.broadleaf(x, y, z, h, { kind, spread, base: 0.32, seed });
+    }
+    gd.plant("hillside");
   }
 
   // =========================================================================
-  // 9. MAN FAT DIN INTERIOR: TEN THOUSAND MINIATURE BUDDHA WALLS, CHANDELIERS & LAMP TOWERS
+  // 9. MAN FAT DIN INTERIOR: DEEP SHADOWED SANCTUARY, WARM-LIT ALTAR WITH 3 SEATED BUDDHAS (31.jpg!)
   // =========================================================================
   const shelfTex = makeTex(256, 256, (c, w, h) => {
-    c.fillStyle = "#3e1f18";
+    c.fillStyle = "#120908";
     c.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 16) {
-      c.fillStyle = "#5d2e22";
+      c.fillStyle = "#24110e";
       c.fillRect(0, y, w, 3);
       for (let x = 4; x < w; x += 12) {
-        c.fillStyle = "#c49c44";
+        c.fillStyle = "#4d3816";
         c.fillRect(x + 1, y + 5, 7, 9);
-        c.fillStyle = "#d8b862";
+        c.fillStyle = "#624a20";
         c.fillRect(x + 3, y + 3, 3, 3);
       }
     }
   });
   shelfTex.repeat.set(6, 4);
-  const shelfMat = new T.MeshStandardMaterial({ map: shelfTex, roughness: 0.45, metalness: 0.25 });
+  const shelfMat = new T.MeshStandardMaterial({ map: shelfTex, roughness: 0.88, metalness: 0.12 });
   const sBack = new T.Mesh(planeGeo, shelfMat);
-  sBack.position.copy(hallF.pt(0, floorY + 3.4, -7.48));
-  sBack.scale.set(17.6, 6.4, 1);
+  sBack.position.copy(hallF.pt(0, floorY + 2.4, -7.48));
+  sBack.scale.set(17.6, 4.8, 1);
   gMain.add(sBack);
   for (const s of [-1, 1]) {
     const sSide = new T.Mesh(planeGeo, shelfMat);
-    sSide.position.copy(hallF.pt(s * 8.85, floorY + 3.4, -0.9));
-    sSide.scale.set(13.0, 6.4, 1);
+    sSide.position.copy(hallF.pt(s * 8.85, floorY + 2.4, -0.9));
+    sSide.scale.set(13.0, 4.8, 1);
     sSide.rotation.y = -s * PI / 2;
     gMain.add(sSide);
   }
-  for (const tx of [-5.2, -3.9, 3.9, 5.2]) {
-    const tp = hallF.pt(tx, floorY + 1.85, -1.6);
-    inst(gMain, coneGeo, M.brightGold, tp.x, tp.y, tp.z, 0.52, 2.85, 0.52);
+  // Sculpted rear main Shakyamuni Buddha in deep sanctuary shadow (preserves Spatial Probe #1 cleanly at ~13.7 m!)
+  const mainBudPos = hallF.pt(0, floorY + 1.46, -2.95);
+  inst(gMain, seatGeo, goldSeatedMat, mainBudPos.x, mainBudPos.y, mainBudPos.z, 1.42, 1.42, 1.42, 0);
+  // Warm-lit low red-and-gold Buddhist altar right inside the central doorway carrying 3 small seated golden Buddhas (31.jpg!)
+  const sanctuaryGlowMat = new T.MeshStandardMaterial({
+    color: "#e6b848", roughness: 0.34, metalness: 0.68, emissive: "#5e3c0a", emissiveIntensity: 0.42,
+  });
+  hallF.box(M.mahogany, 0, floorY + 0.46, 2.25, 3.7, 0.92, 0.96);
+  hallF.box(M.vermilion, 0, floorY + 0.48, 2.74, 3.5, 0.74, 0.06);
+  hallF.box(M.gold, 0, floorY + 0.95, 2.25, 3.85, 0.08, 1.06);
+  hallF.box(M.gold, 0, floorY + 0.12, 2.76, 3.56, 0.06, 0.06);
+  for (const bu of [-0.92, 0.0, 0.92]) {
+    const bp = hallF.pt(bu, floorY + 0.99, 2.25);
+    inst(gMain, seatGeo, sanctuaryGlowMat, bp.x, bp.y, bp.z, 0.62, 0.62, 0.62, 0);
   }
-  for (const lx of [-2.4, 0, 2.4]) {
-    const lp = hallF.pt(lx, floorY + 4.35, 1.4);
-    cyl(gMain, M.bronzeDark, lp.x, lp.y + 0.65, lp.z, 0.03, 1.3);
-    ball(gMain, M.lampGlow, lp.x, lp.y, lp.z, 0.42, 0.48, 0.42);
+  // Low crimson-and-gold offering stand in front of the 3-Buddha altar (well below Probe #1 ray y = 15.1!)
+  hallF.box(M.vermilionDark, 0, floorY + 0.38, 3.85, 1.45, 0.76, 0.62);
+  hallF.box(M.gold, 0, floorY + 0.78, 3.85, 1.52, 0.05, 0.68);
+  const offCenser = hallF.pt(0, floorY + 0.92, 3.85);
+  inst(gMain, thinCylGeo, M.brightGold, offCenser.x, offCenser.y, offCenser.z, 0.16, 0.22, 0.16);
+  // Subtle warm hanging sanctuary lamps high above the doorway line
+  for (const lx of [-2.2, 2.2]) {
+    const lp = hallF.pt(lx, floorY + 3.65, 1.8);
+    cyl(gMain, M.bronzeDark, lp.x, lp.y + 0.35, lp.z, 0.025, 0.7);
+    ball(gMain, M.lampGlow, lp.x, lp.y, lp.z, 0.22, 0.26, 0.22);
   }
-  hallF.box(M.mahogany, 0, floorY + 0.52, 3.2, 4.2, 0.96, 0.92);
-  hallF.box(M.redCurb, 0, floorY + 0.56, 4.15, 0.95, 1.10, 0.68);
-  ball(gMain, M.brightGold, hallF.cx, floorY + 1.42, hallF.cz + 3.2, 0.34, 0.44, 0.30);
 
   // =========================================================================
   // 10. NIGHT ILLUMINATION (Visible ONLY when view === "night")

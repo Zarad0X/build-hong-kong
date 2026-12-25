@@ -1,10 +1,11 @@
 /* Close-tier & viewer architectural assembly for Peak Tram Central Terminus (33 Garden Road).
- * Mounts all 5 Blender 5.2.6 LTS sculpted assets identically in mapExterior & viewer:
+ * Mounts all 6 Blender 5.2.6 LTS sculpted assets identically in mapExterior & viewer:
  *   1. peakTramEyeOfInfinity (x1)  - Lindy Lee's 10 m smooth cast-bronze sculpture 'Eye of Infinity' (2022)
- *   2. peakTramCarShell      (x2)  - 6th-generation Peak Tram curved-nose monocoque car shells (2022)
- *   3. peakTramRoofVault     (x2)  - 6th-generation Peak Tram vaulted panoramic skylight roofs (2022)
- *   4. peakTramCanopyBay     (x7)  - 2022 AGC Design sleek S-curved cantilevered aluminum platform canopy wings
- *   5. peakTramSjbCorner     (x84) - St. John's Building (1983) curved-corner horizontal capsule cladding modules
+ *   2. peakTramPortalStone   (x1)  - 2022 curved 3-tier rough-chiselled granite portal & irregular megalithic right cheek
+ *   3. peakTramCarShell      (x2)  - 6th-generation Peak Tram curved-nose monocoque car shells (2022)
+ *   4. peakTramRoofVault     (x2)  - 6th-generation Peak Tram vaulted panoramic skylight roofs (2022)
+ *   5. peakTramCanopyBay     (x7)  - 2022 AGC Design sleek S-curved cantilevered aluminum platform canopy wings
+ *   6. peakTramSjbCorner     (x84) - St. John's Building (1983) curved-corner horizontal capsule cladding modules
  * Integrates shared official HK_PROPS.street, HK_PROPS.roadside, and HK_PROPS.garden (close-tier only).
  */
 window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
@@ -12,12 +13,12 @@ window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
     T, hk, rand, detail,
     gTower, gPortal, gEye, gTravelator, gPlatform, gTram, gTrack, gPlaza, gRoads, gHill, gNight,
     sjbRoot, portalRoot, travGroup, platGroup, flySpan, flySegData,
-    islMesh, brMesh, nwWalkMesh, tramwayApron, tramwayRoad, gardenRoad,
+    islMesh, brMesh, nwWalkMesh, tramwayApron, gardenRoad,
     addBox, addCyl, pushInst, sampleTrack, placeOnTrack, sampleHill,
     SJB_CX, SJB_CZ, SJB_RY, SJB_L, SJB_W, SJB_R, SJB_Y_PODIUM, SJB_Y_LOBBY, SJB_Y_SHAFT0, SJB_FLOORS, SJB_FH, SJB_Y_CROWN0, SJB_Y_TOP,
     EYE_X, EYE_Z, EYE_Y0, PLAT_LEN, S_MAX,
-    mAlum, mAlumDark, mChrome, mSplitGranite, mDarkStone, mGraniteSteps, mPlazaGrey,
-    mConcrete, mWhiteClad, mWhiteSoffit, mOakWood, mSeatWood, mTilePlat, mYellowEdge,
+    mAlum, mAlumDark, mChrome, mSplitGranite, mDarkStone, mGraniteSteps, mPlazaGrey, mWalkFade,
+    mConcrete, mFlyConcrete, mFlyAsphalt, mRoadFade, mWhiteClad, mWhiteSoffit, mOakWood, mSeatWood, mTilePlat, mYellowEdge,
     mRedBooth, mDarkInterior, mBronzeEye, mTramGreen, mTramRoof, mGoldTrim, mCharcoal, mBronzeGrate, mSteelRail, mRailWeb,
     mPulleyTeal, mPoolWater, mHillSoil, mRetainWall,
     mSjbGlass, mLobbyGlass, mSkyGlass, mTramGlass, mBarrierGlass,
@@ -56,14 +57,14 @@ window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
   const st = window.HK_PROPS.street({hk, detail, ground: streetGroundGLSL});
   const rd = window.HK_PROPS.roadside({hk, group: gRoads, seed: "peak-tram-garden-rd"});
 
-  // 1A. St. John's Building CRISP BRIGHT SILVER-WHITE ANODIZED ALUMINUM (03.jpg, 04.jpg, 06.jpg, 10.jpg, 17.jpg!)
-  // Uses exact 10-bay long / 4-bay short horizontal capsule grid with crisp dark rectangular panel joints!
+  // 1A. St. John's Building REFLECTIVE SILVER-GREY ANODIZED ALUMINUM CLADDING (06.jpg 2022-08 & 10.jpg 2026-10!)
+  // Authentic brushed silver-grey metallic panels (NOT chalky pure white!) with per-panel metallic sheen & crisp dark rectangular joints!
   const sjbCos = Math.cos(SJB_RY).toFixed(6), sjbSin = Math.sin(SJB_RY).toFixed(6);
   const LONG_BAYS = 10;
   const SHORT_BAYS = 4;
   const longBayW = (SJB_L - 2 * SJB_R) / LONG_BAYS;   // 2.730 m
   const shortBayW = (SJB_W - 2 * SJB_R) / SHORT_BAYS; // 2.375 m
-  hk.shader(mAlum, "pt-sjb-alum-v4", `
+  hk.shader(mAlum, "pt-sjb-alum-v5", `
     vec2 sp = hkPos.xz - vec2(${SJB_CX.toFixed(3)}, ${SJB_CZ.toFixed(3)});
     float lx = sp.x * ${sjbCos} - sp.y * ${sjbSin};
     float lz = sp.x * ${sjbSin} + sp.y * ${sjbCos};
@@ -71,11 +72,6 @@ window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
     float fw = max(length(fwidth(hkPos)), 1e-4);
     vec3 sn = normalize(inverseTransformDirection(normal, viewMatrix));
     vec3 ray = isOrthographic ? -vec3(viewMatrix[0][2], viewMatrix[1][2], viewMatrix[2][2]) : normalize(hkWorld - cameraPosition);
-    vec3 refl = reflect(ray, sn);
-    float fres = pow(1. - clamp(abs(dot(sn, ray)), 0., 1.), 2.6);
-    // Crisp luminous silver-white anodized aluminum reflection (bright in far & close views, matching 03/04/17.jpg!)
-    vec3 skyEnv = mix(vec3(.68, .73, .79), vec3(1.06, 1.10, 1.14), smoothstep(-.25, .60, refl.y));
-    skyEnv = mix(skyEnv, ptSampleSky(refl, clamp(ly / 90., 0., 1.)) * 1.15, .36);
 
     float dHoriz = 1.0, panelRow = 0.0;
     if (ly >= 13.95 && ly <= 82.30) {
@@ -112,17 +108,32 @@ window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
       dVert = min(abs(abs(lx) - 13.65), abs(abs(lz) - 4.75));
       panelCol = 80.0 + step(0.0, lx) + 2.0 * step(0.0, lz);
     }
-    // Crisp recessed dark rectangular aluminum cassette seams (clearly readable in 03.jpg, 06.jpg, 17.jpg!)
-    float seamW = .018;
-    float seam = max(
-      (1. - smoothstep(seamW * .5, seamW + fw * 1.15, dHoriz)) * min(1., .032 / (fw * .75 + .004)),
-      (1. - smoothstep(seamW * .5, seamW + fw * 1.15, dVert))  * min(1., .032 / (fw * .75 + .004))
-    );
     float pHash = hkNoise(vec2(panelCol, panelRow));
-    float brush = 1. + (1. - smoothstep(.003, .018, fw)) * .06 * (ptVal(vec2((lx + lz) * 3.0, ly * 160.0)) - .5);
-    vec3 silverBase = mix(outgoingLight * 1.32, skyEnv * (.90 + .16 * fres), clamp((.46 + .32 * fres) * hkStrength, 0., .78));
-    silverBase *= (.95 + .10 * pHash) * brush;
-    outgoingLight = mix(silverBase, vec3(.06, .07, .085), seam * .88);
+    float pHash2 = hkNoise(vec2(panelCol + 13.7, panelRow + 5.1));
+    // Subtle per-panel pressed aluminum oil-canning normal tilt so adjacent panels catch distinct cool silver reflections (06.jpg, 10.jpg!)
+    vec3 pn = normalize(sn + vec3(pHash - 0.5, (pHash2 - 0.5) * 0.6, pHash2 - 0.5) * 0.042);
+    vec3 refl = reflect(ray, pn);
+    float fres = pow(1. - clamp(abs(dot(pn, ray)), 0., 1.), 2.4);
+
+    // True reflective silver-grey metallic anodized aluminum (cool pewter-silver in shade, luminous satin silver in sky reflection — NOT pure white!)
+    vec3 skyTex = ptSampleSky(refl, clamp(ly / 90., 0., 1.));
+    vec3 coolGrad = mix(vec3(.28, .33, .39), vec3(.72, .79, .88), smoothstep(-.28, .62, refl.y));
+    vec3 envMetal = mix(coolGrad, skyTex * vec3(.84, .90, .98), .52);
+    float specSheen = pow(max(0., dot(refl, normalize(vec3(.38, .66, .64)))), 14.0) * .28;
+    float darkHorizon = smoothstep(-.18, .06, refl.y) * (1.0 - smoothstep(.06, .32, refl.y)) * .14;
+
+    // Crisp recessed dark rectangular aluminum cassette joints clearly visible at street & tower distance (06.jpg, 10.jpg, 17.jpg!)
+    float seamW = .022;
+    float seam = max(
+      (1. - smoothstep(seamW * .45, seamW + fw * 1.15, dHoriz)) * min(1., .042 / (fw * .70 + .004)),
+      (1. - smoothstep(seamW * .45, seamW + fw * 1.15, dVert))  * min(1., .042 / (fw * .70 + .004))
+    );
+    float brush = 1. + (1. - smoothstep(.003, .022, fw)) * .08 * (ptVal(vec2((lx + lz) * 3.5, ly * 180.0)) - .5);
+    vec3 metalDiffuse = outgoingLight * vec3(.72, .76, .81);
+    vec3 silverBase = mix(metalDiffuse, envMetal * (.82 + .22 * fres) - darkHorizon, clamp((.52 + .34 * fres) * hkStrength, 0., .82));
+    silverBase += vec3(.78, .84, .92) * specSheen * hkStrength;
+    silverBase *= (.91 + .16 * pHash) * brush;
+    outgoingLight = mix(silverBase, vec3(.045, .052, .062), seam * .92);
   `, {hkStrength: hk.strength, ptSky: skyUniform}, GLSL_SMOOTH + GLSL_SKY_FN + "uniform float hkStrength;");
 
   // 1B. TRUE MIRROR-POLISHED CHROME STAINLESS STEEL MEGACOLUMNS (06.jpg, 18.jpg, 19.jpg!)
@@ -202,77 +213,130 @@ window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
     key: "pt-steel-rail-v2",
   });
 
-  // 1F. RESOLUTION-INDEPENDENT NEUTRAL-GREY NATURAL SPLIT-FACE GRANITE SHADER (07.jpg, 11.jpg, 16.jpg, eye-near 47 deg!)
-  // ZERO low-res pixelation! Pure analytic metric world-space ashlar courses + smooth multi-octave fractured cleft rock normal shading!
-  function applySplitGraniteShader(material, key, courseH, courseW, toneScale) {
+  // 1F. RUGGED ROUGH-CHISELLED SPLIT-FACE ROCK & IRREGULAR MEGALITHIC GRANITE SHADER (02.jpg, 07.jpg, 11.jpg, eye-near 47 deg!)
+  // Replaces flat uniform brick grids with jagged rough-hewn rock cleavage facets, bold diagonal Voronoi megalith joints on the right cheek,
+  // and deep shadowed chiseled stone courses across the 3 curved Blender-sculpted bands!
+  const GLSL_VORONOI_ROCK = GLSL_SMOOTH + `
+    vec3 ptRockVoronoi(vec2 p, float shearX, float shearY) {
+      vec2 sp = vec2(p.x + p.y * shearX, p.y - p.x * shearY);
+      vec2 i0 = floor(sp);
+      float d1 = 8.0, d2 = 8.0, id = 0.0;
+      for (int dx = -1; dx <= 1; dx++) {
+        for (int dy = -1; dy <= 1; dy++) {
+          vec2 c = i0 + vec2(float(dx), float(dy));
+          vec2 o = vec2(ptHash(c + vec2(3.1, 7.7)), ptHash(c + vec2(17.3, 2.9)));
+          vec2 r = c + 0.16 + 0.68 * o - sp;
+          float d = length(r);
+          if (d < d1) { d2 = d1; d1 = d; id = ptHash(c + vec2(29.1, 11.3)); }
+          else if (d < d2) { d2 = d; }
+        }
+      }
+      return vec3(d2 - d1, id, d1);
+    }
+    float ptCleftH(vec2 p, float id) {
+      vec2 q = p + vec2(id * 7.3, id * 4.1);
+      // Sharp faceted cleaved rock strata ridges (abs(v - 0.5) forms crisp chiseled stone ridges!)
+      float r1 = 1.0 - abs(ptVal(vec2(q.x * 2.4 + q.y * 0.9, q.y * 4.6 - q.x * 0.6)) * 2.0 - 1.0);
+      float r2 = 1.0 - abs(ptVal(q * vec2(6.5, 9.2) + vec2(3.1, 5.7)) * 2.0 - 1.0);
+      float r3 = ptVal(q * 20.0);
+      return r1 * 0.56 + r2 * 0.30 + r3 * 0.14;
+    }
+  `;
+  function applySplitGraniteShader(material, key, toneScale, irregularMix) {
     hk.shader(material, key, `
       vec3 mn = normalize((hkLocal * vec4(inverseTransformDirection(normal, viewMatrix), 0.)).xyz);
       vec3 an = abs(mn);
-      // Triplanar metric coordinates in metres (works identically on curved ExtrudeGeometry & straight BoxGeometry!)
+      // Fixed SJB-aligned orthogonal triplanar UV (NEVER multiply hkPos by mn -> 0% swirl on chiseled cheek, 0% bevel UV stretch in 18-r5!)
+      vec2 axFront = vec2(-0.3198, 0.9475);
+      vec2 axFlank = vec2( 0.9475, 0.3198);
       vec2 p;
       if (an.y > 0.72) {
-        p = hkPos.xz;
+        p = vec2(dot(hkPos.xz, axFront), dot(hkPos.xz, axFlank));
       } else {
-        // Horizontal arc-length coordinate around curved portal & straight walls
-        float uHoriz = (an.x > an.z) ? hkPos.z : hkPos.x;
-        // Smooth blend across curved surfaces so curved tiers never smear
-        uHoriz = (an.x > 0.25 && an.z > 0.25) ? (hkPos.x * mn.z - hkPos.z * mn.x) : uHoriz;
+        float frontAlign = abs(dot(mn.xz, axFlank));
+        float flankAlign = abs(dot(mn.xz, axFront));
+        float uHoriz = (frontAlign >= flankAlign) ? dot(hkPos.xz, axFront) : dot(hkPos.xz, axFlank);
         p = vec2(uHoriz, hkPos.y);
       }
       float fw = max(length(fwidth(p)), 1e-4);
-      float near = 1. - smoothstep(.003, .045, fw);
+      float near = 1. - smoothstep(.003, .055, fw);
 
-      // Large natural split-face ashlar stone slabs with staggered running bond & hairline 5 mm natural joints
-      float row = floor(p.y / ${courseH.toFixed(3)});
-      float rowV = fract(p.y / ${courseH.toFixed(3)});
-      float stag = mod(row, 2.0) * 0.48 + hkNoise(vec2(row, 4.1)) * 0.22;
-      float colU = p.x / ${courseW.toFixed(3)} + stag;
+      // Keep the 3 curved horizontal entrance bands clearly horizontal rough-chiselled courses (07.jpg!),
+      // and apply large architectural split-face granite slabs + bold diagonal rock cleavage seams on the right battered cheek & planter wall (07/11/16.jpg!)
+      float isRightRock = clamp(${irregularMix.toFixed(2)} + smoothstep(66.4, 68.5, hkPos.x), 0.0, 1.0);
+      isRightRock = max(isRightRock, smoothstep(2.4, -0.4, hkPos.z) * smoothstep(63.2, 65.8, hkPos.x));
+      // Keep signage band (z > 2.2, y > 3.0) strictly horizontal rough-chiselled stone courses so curved tiers read cleanly!
+      isRightRock *= (1.0 - smoothstep(2.0, 3.6, hkPos.z) * smoothstep(2.9, 3.3, hkPos.y));
+
+      // Mode A: Rough-chiselled horizontal stone courses (07.jpg top 3 curved bands & NW stairs retaining wall!)
+      float cH = 0.44;
+      float row = floor(p.y / cH);
+      float rowV = fract(p.y / cH);
+      float stag = mod(row, 2.0) * 0.46 + ptHash(vec2(row, 4.1)) * 0.32;
+      float colW = 0.86 + 0.36 * ptHash(vec2(row, 11.7));
+      float colU = p.x / colW + stag;
       float col = floor(colU);
       float colF = fract(colU);
-      vec2 slabId = vec2(col, row);
-      float slabTone = .89 + .22 * hkNoise(slabId + vec2(2.7, 9.3));
+      float idCourse = ptHash(vec2(col, row) + vec2(2.7, 9.3));
+      float dCourse = min(min(colF, 1. - colF) * colW, min(rowV, 1. - rowV) * cH);
+      float jointCourse = (1. - smoothstep(.003, .010 + fw * 1.15, dCourse)) * min(1., .018 / (fw + .004));
 
-      // Crisp thin natural stone slab seams (hairline shadow, NEVER fat black Minecraft mortar!)
-      float dEdge = min(min(colF, 1. - colF) * ${courseW.toFixed(3)}, min(rowV, 1. - rowV) * ${courseH.toFixed(3)});
-      float joint = (1. - smoothstep(.002, .007 + fw * 1.1, dEdge)) * min(1., .014 / (fw + .004));
+      // Mode B: Large architectural rough-chiselled granite ashlar slabs + crisp diagonal rock-cleavage joints (11.jpg right cheek & planter wall!)
+      float cH2 = 0.68;
+      float row2 = floor(p.y / cH2);
+      float rowV2 = fract(p.y / cH2);
+      float stag2 = mod(row2, 2.0) * 0.48 + ptHash(vec2(row2, 7.3)) * 0.28;
+      float colW2 = 1.18 + 0.46 * ptHash(vec2(row2, 15.1));
+      float colU2 = p.x / colW2 + stag2;
+      float col2 = floor(colU2);
+      float colF2 = fract(colU2);
+      float idSlab = ptHash(vec2(col2, row2) + vec2(5.1, 13.7));
+      float dSlab = min(min(colF2, 1. - colF2) * colW2, min(rowV2, 1. - rowV2) * cH2);
+      float jointSlab = (1. - smoothstep(.004, .013 + fw * 1.15, dSlab)) * min(1., .022 / (fw + .004));
+      // Natural sweeping diagonal architectural split-granite joints across the battered right cheek (11.jpg right side!)
+      float wobble = 0.045 * (ptVal(p * 1.6) - 0.5);
+      float dDiag1 = abs(fract((p.x * 0.19 - p.y * 0.34 + 0.22 + wobble)) - 0.5) * 2.55;
+      float dDiag2 = abs(fract((p.x * 0.13 + p.y * 0.27 + 0.64 - wobble)) - 0.5) * 3.10;
+      float jointDiag = (1. - smoothstep(.005, .016 + fw * 1.1, min(dDiag1, dDiag2))) * min(1., .022 / (fw + .005));
+      float jointMega = max(jointSlab, jointDiag * 0.85);
 
-      // Sculpted fractured split-face rock cleavage heightfield with broad natural chiseled stone planes (07.jpg, 11.jpg!)
-      vec2 sp = p + slabId * 3.7;
-      vec2 rotSp = vec2(sp.x * 0.92 + sp.y * 0.39, -sp.x * 0.39 + sp.y * 0.92);
-      float eps = max(0.018, fw * 1.6);
-      float h0 = ptVal(rotSp * vec2(1.9, 3.8)) * .64 + ptVal(sp * 6.2) * .24 + ptVal(sp * 17.0) * .12;
-      float hx = ptVal((rotSp + vec2(eps, 0.)) * vec2(1.9, 3.8)) * .64 + ptVal((sp + vec2(eps, 0.)) * 6.2) * .24 + ptVal((sp + vec2(eps, 0.)) * 17.0) * .12;
-      float hy = ptVal((rotSp + vec2(0., eps)) * vec2(1.9, 3.8)) * .64 + ptVal((sp + vec2(0., eps)) * 6.2) * .24 + ptVal((sp + vec2(0., eps)) * 17.0) * .12;
+      float slabId = mix(idCourse, idSlab, isRightRock);
+      float joint = mix(jointCourse, jointMega, isRightRock);
+
+      // Balanced natural split-face rough-chiselled granite relief (crisp chiseled texture without harsh chalky white cracks!)
+      float eps = max(0.015, fw * 1.5);
+      float h0 = ptCleftH(p, slabId);
+      float hx = ptCleftH(p + vec2(eps, 0.0), slabId);
+      float hy = ptCleftH(p + vec2(0.0, eps), slabId);
       vec2 grad = vec2(hx - h0, hy - h0) / eps;
-      // Broad clean directional chiseled granite planes (NO harsh salt-and-pepper noise!) + deep soffit shadow under 3 cantilevered tiers
-      float relief = clamp(1.0 + (grad.x * 0.12 + grad.y * 0.18) * (0.45 + 0.55 * near), 0.78, 1.24);
-      float crystal = 1.0 + near * 0.10 * (ptVal(p * 42.0) - 0.5);
-      float soffitShade = mix(1.0, 0.44, smoothstep(-0.3, -0.75, mn.y));
+      float reliefGain = mix(0.68, 0.72, isRightRock);
+      float facetLight = clamp(1.0 + (grad.x * 0.16 + grad.y * 0.24) * reliefGain * (0.52 + 0.48 * near), 0.76, 1.22);
+      float creviceAO = 0.86 + 0.20 * h0;
+      float crystal = 1.0 + near * 0.11 * (ptVal(p * 48.0) - 0.5);
+      float slabTone = 0.88 + 0.22 * slabId;
+      float soffitShade = mix(1.0, 0.36, smoothstep(-0.22, -0.72, mn.y));
       float lum = dot(outgoingLight, vec3(.299, .587, .114));
-      vec3 neutralStone = vec3(lum) * vec3(1.00, 0.995, 0.985) * ${toneScale.toFixed(3)};
-      vec3 colOut = neutralStone * slabTone * relief * crystal * soffitShade * (0.90 + 0.18 * h0);
-      colOut = mix(colOut, colOut * 0.36, joint * 0.88);
+      vec3 neutralStone = vec3(lum) * vec3(.97, .99, 1.02) * ${toneScale.toFixed(3)};
+      vec3 colOut = neutralStone * slabTone * facetLight * creviceAO * crystal * soffitShade;
+      colOut = mix(colOut, colOut * 0.34, joint * 0.88);
       outgoingLight = colOut;
-    `, {}, GLSL_SMOOTH + "uniform mat4 hkLocal;");
+    `, {}, GLSL_VORONOI_ROCK + "uniform mat4 hkLocal;");
   }
-  applySplitGraniteShader(mSplitGranite, "pt-split-granite-v3", 0.42, 1.08, 0.92);
-  applySplitGraniteShader(mRetainWall,   "pt-retain-granite-v3", 0.52, 1.25, 0.84);
+  applySplitGraniteShader(mSplitGranite, "pt-rough-granite-v6", 0.90, 0.0);
+  applySplitGraniteShader(mRetainWall,   "pt-retain-granite-v6", 0.86, 0.85);
 
-  // 1G. Plaza Fine Medium-Grey Granite Square-Sett Paving, Crisp Herringbone Red-Brick Sidewalk & Worn Asphalt (02/10/11/16.jpg!)
+  // 1G. Plaza Fine Medium-Grey Granite Square-Sett Paving, Crisp Herringbone Red-Brick Sidewalk & Feathered Worn Asphalt (02/10/11/16.jpg!)
   const plazaPavingMat = st.paving(0x8e9398, [0.32, 0.32], 0.60);
   islMesh.material = plazaPavingMat;
 
   // Crisp HK Herringbone Terracotta-Red Brick Sidewalk Shader (02.jpg, 10.jpg, 16.jpg!)
-  const hkBrickMat = new T.MeshStandardMaterial({color: 0xb67264, roughness: 0.88, metalness: 0.0});
-  hk.shader(hkBrickMat, "pt-hk-herringbone-v1", `
+  const hkBrickGLSL = `
     vec2 p = hkPos.xz;
     float fw = max(length(fwidth(p)), 1e-4);
     float near = 1. - smoothstep(.008, .08, fw);
-    // Authentic 20 cm x 10 cm HK interlocking herringbone paving pattern
     vec2 g = p / 0.102;
     vec2 cell = floor(g);
     float diag = mod(cell.x + cell.y, 4.0);
-    // Pairs of cells form alternating horizontal & vertical 2:1 herringbone bricks
     bool horiz = (diag < 2.0);
     vec2 bId = horiz ? vec2(floor((cell.x - mod(diag, 2.0)) * .5), cell.y) : vec2(cell.x, floor((cell.y - mod(diag - 2.0, 2.0)) * .5));
     vec2 lf = fract(g);
@@ -286,19 +350,27 @@ window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
     float grit = 1. + near * .16 * (ptVal(p * 55.0) - .5);
     float wear = .94 + .08 * ptVal(p * 0.55);
     outgoingLight = outgoingLight * brickTint * grit * wear * (1. - .52 * grout);
-  `, {}, GLSL_SMOOTH);
+  `;
+  const hkBrickMat = new T.MeshStandardMaterial({color: 0xb67264, roughness: 0.88, metalness: 0.0});
+  hk.shader(hkBrickMat, "pt-hk-herringbone-v1", hkBrickGLSL, {}, GLSL_SMOOTH);
   brMesh.material = hkBrickMat;
-  nwWalkMesh.material = hkBrickMat;
+  // Feathered NW footpath uses RGBA vertexColors so ends dissolve seamlessly into basemap!
+  mWalkFade.color.setHex(0xb67264);
+  hk.shader(mWalkFade, "pt-hk-herringbone-fade-v1", hkBrickGLSL + "if (diffuseColor.a < 0.015) discard;", {}, GLSL_SMOOTH);
 
+  // Worn HK asphalt with RGBA vertex-alpha feathering on perimeter ground roads (tramwayApron & gardenRoad)
   const wornAsphaltMat = rd.asphalt({along: "x", tone: 1.04, lane: 3.4});
+  wornAsphaltMat.vertexColors = true;
+  wornAsphaltMat.transparent = true;
+  wornAsphaltMat.alphaTest = 0.015;
+  wornAsphaltMat.depthWrite = true;
   tramwayApron.material = wornAsphaltMat;
-  tramwayRoad.material = wornAsphaltMat;
   gardenRoad.material = wornAsphaltMat;
 
   const granMat = st.granite();
 
   // 1H. Smooth High-Res Architectural Formwork Concrete (Tie-Rod Holes, Form Seams, Rain Streaks — ZERO pixelation at 3 m!)
-  hk.shader(mConcrete, "pt-concrete-v2", `
+  const concreteBodyGLSL = `
     vec3 n = abs(normalize((hkLocal * vec4(inverseTransformDirection(normal, viewMatrix), 0.)).xyz));
     vec2 p = n.y > .65 ? hkPos.xz : vec2(n.x > n.z ? hkPos.z : hkPos.x, hkPos.y);
     float fw = max(length(fwidth(p)), 1e-4);
@@ -306,7 +378,6 @@ window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
     vec2 g = p / vec2(2.4, 1.2);
     vec2 d = min(fract(g), 1. - fract(g)) * vec2(2.4, 1.2);
     float seam = (1. - smoothstep(.004, .013 + fw, min(d.x, d.y))) * min(1., .016 / (fw + .004));
-    // Subtle recessed circular formwork tie-rod cones on vertical walls
     vec2 td = abs(fract((p + vec2(0.6, 0.3)) / vec2(1.2, 0.6)) - 0.5) * vec2(1.2, 0.6);
     float tieHole = (1. - smoothstep(.014, .024 + fw, length(td))) * (1. - n.y) * near;
     float n1 = hkNoise(floor(g));
@@ -316,39 +387,52 @@ window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
     float grime = mix(.78, 1.0, smoothstep(0., 2.4, hkPos.y));
     float k = clamp(patchTone * grit * grime * (1. - .22 * seam) * (1. - .26 * tieHole) * (1. - .16 * rain * (1. - n.y)), .54, 1.15);
     outgoingLight *= k * vec3(1.0, .996, .985);
+  `;
+  hk.shader(mConcrete, "pt-concrete-v2", concreteBodyGLSL, {}, GLSL_SMOOTH + "uniform mat4 hkLocal;");
+  hk.shader(mFlyConcrete, "pt-fly-concrete-v2", concreteBodyGLSL + `
+    float flyFadeSW = smoothstep(-76.5, -62.0, hkPos.x);
+    float flyFadeNE = 1.0 - smoothstep(58.0, 72.0, hkPos.x);
+    diffuseColor.a *= clamp(flyFadeSW * flyFadeNE, 0.0, 1.0);
+    if (diffuseColor.a < 0.015) discard;
   `, {}, GLSL_SMOOTH + "uniform mat4 hkLocal;");
+  hk.shader(mFlyAsphalt, "pt-fly-asphalt-v2", `
+    vec2 p = hkPos.xz;
+    float fw = max(length(fwidth(p)), 1e-4);
+    float near = 1. - smoothstep(.005, .05, fw);
+    float grit = .92 + .16 * ptVal(p * 1.6) + near * .14 * (ptVal(p * 42.0) - .5);
+    outgoingLight *= grit;
+    float flyFadeSW = smoothstep(-76.5, -62.0, hkPos.x);
+    float flyFadeNE = 1.0 - smoothstep(58.0, 72.0, hkPos.x);
+    diffuseColor.a *= clamp(flyFadeSW * flyFadeNE, 0.0, 1.0);
+    if (diffuseColor.a < 0.015) discard;
+  `, {}, GLSL_SMOOTH);
 
-  // 1I. SMOOTH HIGH-RES DARK VICTORIA PEAK TROPICAL HILLSIDE EARTH, MOSS & ROCK SHADER (ZERO floor() pixel blocks!)
-  hk.shader(mHillSoil, "pt-hillside-v3", `
+  // 1I. SMOOTH HIGH-RES FEATHERED DARK VICTORIA PEAK TROPICAL HILLSIDE EARTH & MOSS SHADER
+  // Respects RGBA vertex alpha so outer organic slope fringe dissolves seamlessly into dark basemap!
+  hk.shader(mHillSoil, "pt-hillside-v4", `
+    if (diffuseColor.a < 0.015) discard;
     vec3 n = normalize((hkLocal * vec4(inverseTransformDirection(normal, viewMatrix), 0.)).xyz);
     vec2 p = hkPos.xz;
     float fw = max(length(fwidth(p)), 1e-4);
     float near = 1. - smoothstep(.005, .07, fw);
     float upness = clamp(n.y, 0., 1.);
-    // Smooth multi-octave forest floor fBm (ZERO square pixelation!)
     float f1 = ptFbm(p * 0.28);
     float f2 = ptFbm(p * 1.15 + vec2(4.2, 9.1));
     float f3 = ptVal(p * 6.5);
     float f4 = ptVal(p * 24.0);
-    // Rich dark shaded subtropical humus, damp moss & deep leaf litter (matching Victoria Peak slopes in 04.jpg & 09.jpg!)
-    vec3 humus = vec3(.055, .085, .038);
-    vec3 deepMoss = vec3(.095, .165, .058);
-    vec3 sunlitFern = vec3(.145, .215, .078);
+    vec3 humus = vec3(.052, .082, .036);
+    vec3 deepMoss = vec3(.092, .160, .055);
+    vec3 sunlitFern = vec3(.140, .208, .074);
     vec3 slopeCol = mix(humus, deepMoss, smoothstep(.22, .72, f1));
     slopeCol = mix(slopeCol, sunlitFern, smoothstep(.42, .84, f2) * .55);
     slopeCol *= (.86 + .28 * f3) * (1. + near * .22 * (f4 - .5));
-    // Weathered dark Hong Kong granite & mossy rock strata on steep perimeter edges (smooth, ZERO vertical pixel bars!)
     vec2 wallP = vec2(abs(n.x) > abs(n.z) ? hkPos.z : hkPos.x, hkPos.y);
     float rockH = ptFbm(wallP * vec2(0.85, 1.65));
-    float rockFine = ptVal(wallP * 8.5);
-    float rainStreak = smoothstep(.48, .86, ptVal(vec2(wallP.x * 1.1, wallP.y * 0.12)));
-    vec3 rockCol = vec3(.21, .215, .195) * (.72 + .46 * rockH) * (.88 + .24 * rockFine) * (1. - .22 * rainStreak);
-    // Soft green moss creeping down the upper lip of cut rock edges
-    rockCol = mix(rockCol, deepMoss * 1.1, smoothstep(.55, .85, ptFbm(wallP * 0.7)) * .38);
-    float rockMask = 1. - smoothstep(.35, .66, upness);
+    vec3 rockCol = vec3(.19, .20, .18) * (.76 + .40 * rockH);
+    float rockMask = (1. - smoothstep(.38, .72, upness)) * smoothstep(.25, .65, diffuseColor.a);
     vec3 blended = mix(slopeCol, rockCol, rockMask);
     float lum = clamp(dot(outgoingLight, vec3(.3, .55, .15)) / max(dot(diffuseColor.rgb, vec3(.3, .55, .15)), .04), .32, 1.32);
-    outgoingLight = mix(outgoingLight * .45, blended * lum * 1.05, .90);
+    outgoingLight = mix(outgoingLight * .40, blended * lum * 1.02, .92);
   `, {}, GLSL_SMOOTH + "uniform mat4 hkLocal;");
 
   // 1J. DEEP OBSIDIAN-BLACK MIRROR REFLECTING POOL SHADER (10.jpg, 16.jpg!)
@@ -430,40 +514,40 @@ window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
     vec3 n2 = normalize(mn + tx * tilt.x + vec3(0., tilt.y, 0.));
     vec3 r = reflect(ray, n2);
 
-    // Deep high-contrast dark blue-steel coated mirror reflection (03/04/06/17.jpg!)
+    // Rich sky-blue reflective tinted architectural glazing matching 06.jpg (2022-08) & 10.jpg (2026-10)!
     vec3 skyTex = ptSampleSky(r, clamp((ly - 14.0) / 72.0, 0., 1.));
-    vec3 deepSky = mix(vec3(.08, .17, .28), vec3(.22, .42, .66), smoothstep(-.05, .62, r.y));
-    vec3 envRefl = mix(deepSky, skyTex * vec3(.42, .62, .84), .58) * (.86 + .24 * s1);
+    vec3 deepBlue = mix(vec3(.13, .31, .58), vec3(.30, .62, .96), smoothstep(-.12, .56, r.y));
+    vec3 envRefl = mix(deepBlue, skyTex * vec3(.44, .76, 1.14), .48) * (.88 + .22 * s1);
+    float blueSpec = pow(max(0., dot(r, normalize(vec3(.32, .68, .66)))), 18.0) * .22;
+    envRefl += vec3(.48, .76, 1.05) * blueSpec;
 
-    // Subtle dark office interior behind tinted glass (NO loud pale noisy blocks!)
-    vec3 room = mix(vec3(.014, .022, .032), vec3(.036, .048, .058), fy);
-    // Faint horizontal office ceiling light bar hint visible in close-ups (17.jpg!)
+    // Subtle dark office interior behind blue-tinted glass
+    vec3 room = mix(vec3(.018, .042, .078), vec3(.045, .085, .135), fy);
     float ceilBar = step(.65, fy) * step(fy, .69) * (step(.22, pu) * step(pu, .44) + step(.56, pu) * step(pu, .78));
-    room += ceilBar * vec3(.14, .16, .18);
-    // Subtle dark-grey blinds on ~32% of bays
+    room += ceilBar * vec3(.14, .19, .24);
     float hasBlind = step(.68, hkNoise(vec2(floor(bayIdx * .5), fl * 1.7 + 3.0)));
     float blindDrop = .24 + .24 * s2;
     float inBlind = hasBlind * step(.73 - blindDrop, fy) * step(fy, .74) * step(.10, pu) * step(pu, .90);
-    room = mix(room, vec3(.14, .16, .17) * (.88 + .12 * sin(fy * 180.0)), inBlind);
+    room = mix(room, vec3(.16, .22, .29) * (.88 + .12 * sin(fy * 180.0)), inBlind);
 
     float cosv = clamp(abs(dot(mn, ray)), 0., 1.);
-    float fres = pow(1. - cosv, 2.8);
-    float reflAmt = clamp((.46 + .48 * fres) * hkStrength, 0., .90);
+    float fres = pow(1. - cosv, 2.4);
+    float reflAmt = clamp((.58 + .36 * fres) * hkStrength, 0., .92);
     vec3 col = mix(room, envRefl, reflAmt);
 
     // Warm multi-tenancy office illumination at night
     float suiteOn = step(.56, hkNoise(vec2(floor(bayIdx / 2.0), fl * 3.0 + 11.0))) * step(.15, s1);
     vec3 officeGlow = mix(vec3(.98, .76, .42), vec3(.80, .88, .95), step(.72, s2));
     officeGlow *= (.35 + .65 * smoothstep(.24, .74, fy)) * (1.0 - .45 * inBlind);
-    col = mix(col, vec3(.010, .016, .025) + envRefl * .08 + officeGlow * suiteOn * 1.15, ptNight);
+    col = mix(col, vec3(.010, .022, .040) + envRefl * .10 + officeGlow * suiteOn * 1.15, ptNight);
 
-    // Crisp 6.5 cm jet-black neoprene rubber glazing gasket hugging every horizontal capsule corner (03/06/17.jpg!)
+    // Crisp 7.5 cm dark-charcoal/black neoprene rounded-corner glazing gasket hugging every horizontal capsule window (06/10/17.jpg!)
     vec2 qp = vec2((pu - .5) * bayW, (fy - .5015) * 3.25);
     vec2 halfWin = vec2(bayW * .5 - padX, 0.75);
     vec2 qAbs = abs(qp) - (halfWin - vec2(.36));
     float sdWin = length(max(qAbs, 0.0)) + min(max(qAbs.x, qAbs.y), 0.0) - .36;
-    float gasket = smoothstep(-.078, -.032, sdWin);
-    col = mix(col, vec3(.016, .018, .022), gasket * .96);
+    float gasket = smoothstep(-.086, -.030, sdWin);
+    col = mix(col, vec3(.014, .018, .024), gasket * .97);
 
     outgoingLight = col;
   `, {hkStrength: hk.strength, ptNight, ptSky: skyUniform}, GLSL_SKY_FN + "uniform mat4 hkLocal; uniform float hkStrength, ptNight;");
@@ -754,11 +838,16 @@ window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
   }
 
   // =========================================================================
-  // 6. 2022 CURVED ENTRANCE PORTAL: SHARP METALLIC SERIF SIGNAGE, CURVED CEILING
-  //    RIBBONS, RECESSED TICKET BOOTH & 1926 'BEATING HEART' EXHIBITION GALLERY!
+  // 6. BLENDER ASSET #6: 2022 CURVED 3-TIER ROUGH-CHISELLED GRANITE ENTRANCE
+  //    PORTAL & MEGALITHIC IRREGULAR RIGHT CHEEK + SHARP SERIF SIGNAGE +
+  //    COMPLETE 1926 'THE BEATING HEART' HAULAGE ENGINE ROOM EXHIBIT (15.jpg!)
   // =========================================================================
+  if (window.peakTramPortalStone) {
+    const portalStoneMesh = new T.Mesh(window.peakTramPortalStone(T), mSplitGranite);
+    portalRoot.add(portalStoneMesh);
+  }
   // High-DPI crisp raised metallic champagne-silver small-caps serif 'THE PEAK TRAM' + Songti '山頂纜車'
-  // with tight warm golden wall-wash halo hugging Tier 3 curved granite fascia (02/07/11.jpg!)
+  // Floating cleanly 9 cm proud of the rugged 3D chiseled Tier 3 granite fascia with warm backlit halo (02/07/11.jpg!)
   const signArcTex = hk.canvas(2048, 256, (c, w, h) => {
     c.clearRect(0, 0, w, h);
     c.textBaseline = "middle";
@@ -776,21 +865,18 @@ window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
       if (fill) { c.fillStyle = fill; c.fillText("山頂纜車", w * 0.785, h * 0.52); }
       if (stroke) { c.strokeStyle = stroke; c.lineWidth = 3; c.strokeText("山頂纜車", w * 0.785, h * 0.52); }
     };
-    // 1. Tight warm backlit wall-wash halo behind raised letters
     drawText("rgba(255, 224, 152, 0.92)", null, 18, "rgba(255, 212, 128, 0.95)", 0, 0);
-    // 2. Crisp dark 3D standoff drop shadow so letters read as raised brushed champagne metal on grey stone!
-    drawText("rgba(22, 20, 18, 0.72)", null, 4, "rgba(0,0,0,0)", 5, 6);
-    // 3. Sharp brushed champagne-silver metallic letter face
+    drawText("rgba(22, 20, 18, 0.76)", null, 4, "rgba(0,0,0,0)", 5, 6);
     const grad = c.createLinearGradient(0, h * 0.2, 0, h * 0.85);
     grad.addColorStop(0, "#fffdf5");
     grad.addColorStop(0.55, "#ede4d0");
     grad.addColorStop(1, "#c8bea8");
     drawText(grad, "rgba(42, 38, 32, 0.55)", 0, "rgba(0,0,0,0)", 0, 0);
   });
-  const signArcGeo = new T.CylinderGeometry(7.91, 7.91, 1.04, 48, 1, true, -0.57, 1.10);
+  const signArcGeo = new T.CylinderGeometry(8.16, 8.16, 1.04, 48, 1, true, -0.58, 1.06);
   const signArcMat = new T.MeshBasicMaterial({map: signArcTex, transparent: true, depthWrite: false, toneMapped: false});
   const signArcMesh = new T.Mesh(signArcGeo, signArcMat);
-  signArcMesh.position.set(0, 4.74, -5.35);
+  signArcMesh.position.set(0, 4.74, -5.20);
   portalRoot.add(signArcMesh);
 
   // Curved white-aluminum entrance ceiling ribbon baffles & continuous warm linear LED coves (07.jpg, 11.jpg, 15.jpg!)
@@ -805,7 +891,7 @@ window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
     coveMesh.position.set(-0.3, 2.98, -11.4);
     portalRoot.add(coveMesh);
   }
-  // Fine dark-grey gridded lobby concourse floor inlay lines (07.jpg, 15.jpg!)
+  // Fine dark-grey gridded lobby concourse floor inlay lines + tactile guide paving strip in front of haulage exhibit (07.jpg, 15.jpg!)
   for (const fx of [-3.2, -1.6, 0.0, 1.6, 3.2]) {
     addBox(portalRoot, granMat, fx, 0.105, -5.4, 0.06, 0.012, 10.6, 0.04);
   }
@@ -825,86 +911,254 @@ window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
     addCyl(portalRoot, mSteelRail, qx + 0.65, 0.46, -1.65, 0.022, 0.92, 0, 0, true);
   }
 
-  // Detailed 1926 'The Beating Heart' Historical Haulage Gear Exhibit & Illuminated Archival Mural (07.jpg, 15.jpg!)
-  // Replaces cartoon red tube + bright green ring with authentic gunmetal toothed gear wheel, heritage-green
-  // Metropolitan-Vickers switchgear cabinet, cast-iron motor bathed in theatrical crimson uplighting & mural projection!
+  // COMPLETE AUTHENTIC 1926 'THE BEATING HEART' HISTORICAL HAULAGE ENGINE ROOM EXHIBIT (15.jpg = Central_Terminus_03-03-2023(2).jpg!)
+  // Full left-to-right machinery train at true scale:
+  //   1. Left dark structural column + amber-trimmed silver Metropolitan-Vickers plaque
+  //   2. Tall dark heritage-green switchgear pedestal with bolted breaker boxes, brass handles & twin red-lit circular gauges
+  //   3. Meshing helical pinion gear + pillow bearings + massive spoked cast-iron main spur gear wheel behind
+  //   4. Hero 1.52 m open-frame circular DC electric traction motor with bolted ribs, crimson-lit copper commutator & green A-frame bearing pedestal
+  //   5. Mid-right ventilated cast-iron resistor/control cabinet + far-right twin steel brake drums, red signal box & rear maintenance rail
+  //   6. Bright luminous archival projection mural wall, overhead stage lighting truss, double-tier barrier railings, rope stanchions & tactile floor!
   const exhibitG = new T.Group();
-  exhibitG.position.set(0.3, 0.10, -8.3);
+  exhibitG.position.set(0.25, 0.10, -8.35);
   portalRoot.add(exhibitG);
 
-  // Dark metallic cast-iron gear plinth & red theatrical wash glow strips beneath the motor (15.jpg!)
-  addBox(exhibitG, mDarkStone,  0.0, 0.14,  0.2, 5.8, 0.28, 2.1);
-  addBox(exhibitG, mRedGlow,   -0.2, 0.30,  0.35, 2.2, 0.06, 0.85);
-  addBox(exhibitG, mRedGlow,    0.8, 0.30,  0.35, 1.4, 0.06, 0.65);
+  const mMachGreen = new T.MeshStandardMaterial({color: "#2c5a46", roughness: 0.42, metalness: 0.44}); // 1926 heritage British-green cast iron
+  const mMachIron  = new T.MeshStandardMaterial({color: "#383f47", roughness: 0.38, metalness: 0.68}); // Heavy dark cast-iron gear/frame metal
+  const mMachCopper = new T.MeshStandardMaterial({color: "#bd5c2e", roughness: 0.30, metalness: 0.78}); // Exposed copper commutator & brass trim
+  const mRedWashIron = new T.MeshStandardMaterial({color: "#522522", roughness: 0.36, metalness: 0.62, emissive: "#580c08", emissiveIntensity: 0.30}); // Red-spotlight-washed cast iron
+  const mCrimsonLight = new T.MeshStandardMaterial({color: "#ff3a28", roughness: 0.25, emissive: "#e81810", emissiveIntensity: 1.45});
+  const mCrimsonFloor = new T.MeshStandardMaterial({color: "#7a1414", roughness: 0.62, emissive: "#b81410", emissiveIntensity: 0.55});
 
-  // Heavy dark gunmetal-iron 1926 main spoked haulage gear wheel (radius 1.28 m) with cog teeth around rim (15.jpg!)
-  const gearG = new T.Group();
-  gearG.position.set(-0.25, 1.50, -0.35);
-  exhibitG.add(gearG);
-  const gearRim = new T.Mesh(new T.TorusGeometry(1.22, 0.13, 10, 32), mCharcoal);
-  gearG.add(gearRim);
-  addCyl(gearG, mCharcoal, 0, 0, 0, 0.28, 0.42, PI * 0.5, 0);
-  for (let sp = 0; sp < 6; sp++) {
-    addBox(gearG, mCharcoal, 0, 0, 0, 2.32, 0.10, 0.10, 0, 0, (sp * PI) / 6);
-  }
-  for (let tg = 0; tg < 24; tg++) {
-    const a = (tg / 24) * PI * 2;
-    addBox(gearG, mAlumDark, Math.cos(a) * 1.35, Math.sin(a) * 1.35, 0, 0.09, 0.07, 0.22, 0, 0, a);
-  }
-  // Heavy cylindrical cast-iron electric traction motor casing illuminated with warm crimson-red theatrical wash (15.jpg!)
-  addCyl(exhibitG, mCharcoal,  0.35, 1.05,  0.32, 0.58, 1.45, 0, PI * 0.5);
-  addCyl(exhibitG, mRedBooth,  0.35, 1.05,  0.32, 0.59, 0.85, 0, PI * 0.5); // Red theatrical wash on motor casing ribs
-  addCyl(exhibitG, mCharcoal,  0.12, 1.05,  0.32, 0.61, 0.14, 0, PI * 0.5);
-  addCyl(exhibitG, mCharcoal,  0.58, 1.05,  0.32, 0.61, 0.14, 0, PI * 0.5);
-  addBox(exhibitG, mCharcoal, -0.55, 0.85,  0.32, 0.52, 0.92, 0.86); // Bearing pedestal
-  addBox(exhibitG, mCharcoal,  1.65, 0.92,  0.32, 1.10, 1.15, 0.96); // Secondary gearbox drum
-  // Upright heritage-green 1926 Metropolitan-Vickers switchgear control cabinet with twin red-dial voltmeters (15.jpg left!)
-  addBox(exhibitG, mTramGreen, -2.15, 1.24,  0.55, 0.68, 2.15, 0.66);
-  addBox(exhibitG, mCharcoal,  -2.15, 1.65,  0.90, 0.52, 0.82, 0.08);
-  addCyl(exhibitG, mRedGlow,   -2.15, 2.02,  0.94, 0.11, 0.06, PI * 0.5, 0, true);
-  addCyl(exhibitG, mRedGlow,   -2.15, 1.48,  0.94, 0.10, 0.06, PI * 0.5, 0, true);
-  // Brushed stainless museum barrier railing & angled interpretive glass lectern (15.jpg!)
-  addBox(exhibitG, mSteelRail, 0.0, 0.95, 1.48, 5.8, 0.04, 0.04);
-  addBox(exhibitG, mSteelRail, 0.0, 0.52, 1.48, 5.8, 0.03, 0.03);
-  for (let gx = -2.8; gx <= 2.8; gx += 1.4) addCyl(exhibitG, mSteelRail, gx, 0.48, 1.48, 0.024, 0.96, 0, 0, true);
-  addBox(exhibitG, mAlum, 0.15, 0.92, 1.32, 0.95, 0.42, 0.06, 0, -0.68, 0);
+  // Stepped dark-grey concrete exhibition plinths + theatrical crimson uplight reflection pools (15.jpg!)
+  addBox(exhibitG, mDarkStone,    -2.55, 0.06,  0.55, 1.05, 0.12, 0.95); // Switchgear pedestal slab
+  addBox(exhibitG, mDarkStone,    -0.15, 0.10,  0.10, 2.65, 0.20, 1.85); // Main electric motor plinth
+  addBox(exhibitG, mDarkStone,     1.65, 0.10,  0.08, 1.15, 0.20, 1.45); // Ventilated resistor cabinet plinth
+  addBox(exhibitG, mDarkStone,     3.05, 0.10, -0.05, 1.95, 0.20, 1.65); // Far-right brake drum & haulage frame plinth
+  addBox(exhibitG, mCrimsonFloor, -1.15, 0.02,  0.65, 2.40, 0.02, 1.35); // Crimson floor spill pool around motor & switchgear
+  addBox(exhibitG, mCrimsonLight, -0.35, 0.22,  0.15, 1.35, 0.04, 0.78); // Theatrical red floor uplight bar under open motor
+  addBox(exhibitG, mCrimsonLight,  1.58, 0.22,  0.10, 0.72, 0.04, 0.56); // Red uplight under resistor cabinet
 
-  // Artistic illuminated archival Peak Tram projection mural wall behind the 1926 haulage gear (15.jpg! ZERO fake text!)
+  // 1. Far-left & far-right framing dark-charcoal cylindrical gallery structural columns + framed historic maker's plaque (15.jpg!)
+  addCyl(exhibitG, mCharcoal, -3.55, 1.56, 1.45, 0.44, 3.12);
+  addBox(exhibitG, mGoldTrim, -3.12, 1.24, 1.62, 0.05, 0.68, 0.58, 0.35); // Amber-gold trimmed Metropolitan-Vickers plaque frame
+  addBox(exhibitG, mSteelRail,-3.10, 1.24, 1.63, 0.04, 0.60, 0.50, 0.35); // Brushed silver etched maker's plaque plate
+  addCyl(exhibitG, mCharcoal,  4.45, 1.56, 0.85, 0.42, 3.12);             // Right framing column
+
+  // 2. Tall Upright 1926 Heritage-Green Metropolitan-Vickers Switchgear & Signal Control Column (15.jpg left foreground!)
+  {
+    const swG = new T.Group();
+    swG.position.set(-2.52, 0.12, 0.58);
+    swG.rotation.y = 0.22;
+    exhibitG.add(swG);
+    addBox(swG, mMachGreen,  0.00, 0.06,  0.00, 0.72, 0.12, 0.66); // Cast-iron flanged base foot
+    addBox(swG, mMachGreen,  0.00, 1.04, -0.02, 0.54, 1.92, 0.46); // Main vertical cast-iron pedestal body
+    addBox(swG, mMachGreen,  0.00, 0.72,  0.16, 0.58, 0.58, 0.34); // Lower protruding cast-iron breaker housing
+    addBox(swG, mMachGreen,  0.00, 1.68,  0.16, 0.60, 0.64, 0.36); // Upper protruding cast-iron breaker cabinet
+    // Red signal indicator button / knob & side mechanical lever on upper cabinet + rotary handle on lower cabinet
+    addCyl(swG, mCrimsonLight, 0.08, 1.78, 0.36, 0.055, 0.07, PI * 0.5, 0, true);
+    addBox(swG, mMachIron,    0.34, 1.58, 0.14, 0.08, 0.38, 0.06);
+    addBox(swG, mMachIron,    0.00, 0.72, 0.36, 0.18, 0.06, 0.08);
+    // 4 cast-iron bottom conduit glands under each breaker cabinet (signature silhouette in 15.jpg!)
+    for (const gx of [-0.18, -0.06, 0.06, 0.18]) {
+      addCyl(swG, mMachIron, gx, 1.32, 0.24, 0.024, 0.12, 0, 0, true);
+      addCyl(swG, mMachIron, gx, 0.38, 0.24, 0.024, 0.12, 0, 0, true);
+    }
+    // Lower circular brass-rimmed red-lit voltmeter gauge (middle of column, y=1.08)
+    addCyl(swG, mMachIron,     0.00, 1.08, 0.26, 0.145, 0.09, PI * 0.5, 0, true);
+    addCyl(swG, mCrimsonLight, 0.00, 1.08, 0.31, 0.115, 0.02, PI * 0.5, 0, true);
+    // Top circular pedestal-mounted red-lit ammeter dial perched on stem at y=2.16 (15.jpg!)
+    addCyl(swG, mMachIron,     0.00, 2.04, 0.12, 0.045, 0.12, 0, 0, true);
+    addCyl(swG, mMachIron,     0.00, 2.18, 0.12, 0.145, 0.09, PI * 0.5, 0, true);
+    addCyl(swG, mCrimsonLight, 0.00, 2.18, 0.17, 0.115, 0.02, PI * 0.5, 0, true);
+  }
+
+  // 3. Massive Back Toothed Spur Gear Wheel + Left Meshing Helical Pinion & Heavy Drive Shaft (15.jpg center-left!)
+  {
+    const gearG = new T.Group();
+    gearG.position.set(-1.05, 1.24, -0.78);
+    exhibitG.add(gearG);
+    const gearRim = new T.Mesh(new T.TorusGeometry(1.12, 0.12, 10, 36), mMachIron);
+    gearG.add(gearRim);
+    addCyl(gearG, mMachIron, 0, 0, 0, 0.26, 0.42, PI * 0.5, 0);
+    for (let sp = 0; sp < 6; sp++) {
+      addBox(gearG, mMachIron, 0, 0, 0, 2.12, 0.12, 0.12, 0, 0, (sp * PI) / 6);
+    }
+    for (let tg = 0; tg < 36; tg++) {
+      const a = (tg / 36) * PI * 2;
+      addBox(gearG, mAlumDark, Math.cos(a) * 1.25, Math.sin(a) * 1.25, 0, 0.07, 0.06, 0.26, 0, 0, a);
+    }
+    // Left meshing helical pinion drum + flanged coupling + bearing block (15.jpg left of main motor!)
+    addCyl(exhibitG, mMachIron, -1.78, 0.86, -0.35, 0.24, 0.42, 0, PI * 0.5);
+    for (let pt = 0; pt < 14; pt++) {
+      const a = (pt / 14) * PI * 2;
+      addBox(exhibitG, mAlumDark, -1.78, 0.86 + Math.sin(a) * 0.25, -0.35 + Math.cos(a) * 0.25, 0.38, 0.04, 0.04, 0, a, 0);
+    }
+    addCyl(exhibitG, mMachIron, -1.28, 0.86, -0.15, 0.20, 0.72, 0, PI * 0.5);
+    addBox(exhibitG, mMachGreen,-1.48, 0.54, -0.22, 0.34, 0.66, 0.48);
+  }
+
+  // 4. HERO CENTERPIECE: Huge Open-Frame Circular 1926 Electric Traction Motor & Commutator (diameter 1.52 m! 15.jpg!)
+  {
+    const motG = new T.Group();
+    motG.position.set(-0.22, 1.06, 0.08);
+    exhibitG.add(motG);
+    // Heavy bolted outer circular cast-iron stator frame (oriented along X shaft so open circular front/side shows dramatic depth!)
+    const statorOuter = new T.Mesh(new T.TorusGeometry(0.68, 0.125, 12, 28), mMachIron);
+    statorOuter.rotation.y = PI * 0.36; // 3/4 oblique angle showing both circular open face & ribbed outer barrel like 15.jpg!
+    motG.add(statorOuter);
+    const statorBack = new T.Mesh(new T.TorusGeometry(0.68, 0.115, 10, 28), mMachGreen);
+    statorBack.position.set(-0.26, 0, -0.10);
+    statorBack.rotation.y = PI * 0.36;
+    motG.add(statorBack);
+    // Exposed glowing crimson-lit inner armature drum, copper commutator ring & brush-rigging spider!
+    addCyl(motG, mMachCopper,  0.00, 0.00, 0.00, 0.42, 0.62, 0, PI * 0.5);
+    addCyl(motG, mCrimsonLight, 0.04, 0.00, 0.04, 0.44, 0.22, 0, PI * 0.5); // Theatrical red glow across commutator
+    addCyl(motG, mSteelRail,   0.36, 0.00, 0.14, 0.14, 0.92, 0, PI * 0.5); // Heavy steel drive axle
+    // 10 radial bolted field-pole ribs & brush arms around open circular frame (signature silhouette in 15.jpg!)
+    for (let k = 0; k < 10; k++) {
+      const a = (k / 10) * PI * 2;
+      const ry = Math.sin(a) * 0.54, rz = Math.cos(a) * 0.54;
+      addBox(motG, mMachIron, -0.06, ry, rz * 0.85, 0.54, 0.08, 0.09, 0.36, a, 0);
+      addBox(motG, mCrimsonLight, 0.10, ry * 0.85, rz * 0.72, 0.10, 0.05, 0.05, 0.36, a, 0);
+    }
+    // Lower heavy cast-iron mounting feet & heritage-green outboard pillow-block bearing pedestal on right (15.jpg!)
+    addBox(motG, mMachIron,  -0.22, -0.68, -0.08, 0.96, 0.32, 0.96);
+    addBox(motG, mMachGreen,  0.82, -0.44,  0.22, 0.42, 0.86, 0.64); // Sculpted heritage-green A-frame bearing pedestal
+    addCyl(motG, mMachGreen,  0.82,  0.00,  0.22, 0.21, 0.48, 0, PI * 0.5); // Bearing cap housing
+    addCyl(motG, mCrimsonLight, 0.82, 0.00, 0.22, 0.12, 0.52, 0, PI * 0.5); // Red-lit shaft end boss
+  }
+
+  // 5. Mid-Right Ventilated Cast-Iron Resistor / Switchgear Cabinet + Far-Right Brake Drums & Red Signal Box (15.jpg right half!)
+  {
+    // Ventilated perforated cast-iron resistor/control cabinet right beside the motor bearing pedestal
+    addBox(exhibitG, mMachGreen,    1.58, 0.78, 0.08, 0.86, 1.16, 0.78);
+    addBox(exhibitG, mCharcoal,     1.58, 0.74, 0.48, 0.72, 0.92, 0.04); // Recessed perforated mesh panel front
+    for (let lv = 0; lv < 7; lv++) {
+      addBox(exhibitG, mMachIron,   1.58, 0.36 + lv * 0.13, 0.50, 0.70, 0.035, 0.04);
+    }
+    addBox(exhibitG, mMachIron,     1.58, 1.40, 0.08, 0.76, 0.14, 0.68); // Bolted top terminal hood
+    addBox(exhibitG, mCrimsonLight, 1.42, 1.38, 0.42, 0.22, 0.08, 0.08); // Red top indicator light wash
+
+    // Far-right twin horizontal steel haulage/brake drums, cast-iron A-frames, bright RED SIGNAL BOX & rear service walkway (15.jpg right!)
+    addCyl(exhibitG, mMachIron,     2.88, 1.14, -0.26, 0.16, 1.65, 0, PI * 0.5); // Upper rear brake drum
+    addCyl(exhibitG, mRedWashIron,  2.88, 1.04,  0.02, 0.14, 1.55, 0, PI * 0.5); // Red-spotlight-washed front brake shaft (metallic, NOT neon!)
+    addCyl(exhibitG, mMachIron,     2.88, 0.86,  0.08, 0.08, 1.55, 0, PI * 0.5); // Lower tension rod
+    addBox(exhibitG, mMachGreen,    2.18, 0.72, -0.10, 0.24, 1.08, 0.96);        // Left brake A-frame
+    addBox(exhibitG, mMachGreen,    3.58, 0.72, -0.10, 0.24, 1.08, 0.96);        // Right brake A-frame
+    addBox(exhibitG, mRedBooth,     2.72, 1.46, -0.18, 0.56, 0.32, 0.34);        // Iconic RED signal/brake control box atop frame!
+    addBox(exhibitG, mRedWashIron,  2.72, 1.52,  0.00, 0.34, 0.14, 0.05);        // Lit red signal face
+    addBox(exhibitG, mSteelRail,    3.15, 0.92, -0.82, 1.95, 0.04, 0.04);        // Rear elevated maintenance walkway rail
+    addBox(exhibitG, mSteelRail,    3.15, 1.34, -0.82, 1.95, 0.04, 0.04);
+    for (const rx of [2.25, 3.15, 4.02]) addCyl(exhibitG, mSteelRail, rx, 0.78, -0.82, 0.022, 1.18, 0, 0, true);
+  }
+
+  // 6. Industrial Twin-Rail Barrier Balustrade, Foreground Queue Stanchions, Tactile Floor & Detailed Interpretive Lectern (15.jpg!)
+  addBox(exhibitG, mSteelRail, 0.25, 1.02, 1.42, 7.6, 0.042, 0.042);
+  addBox(exhibitG, mSteelRail, 0.25, 0.54, 1.42, 7.6, 0.032, 0.032);
+  for (let gx = -3.35; gx <= 3.95; gx += 1.20) {
+    addCyl(exhibitG, mSteelRail, gx, 0.52, 1.42, 0.026, 1.04, 0, 0, true);
+    addBox(exhibitG, mSteelRail, gx, 1.02, 1.42, 0.075, 0.075, 0.075); // Industrial spherical ball-joint rail fitting
+    addBox(exhibitG, mSteelRail, gx, 0.54, 1.42, 0.068, 0.068, 0.068);
+  }
+  // Foreground brushed-steel queue stanchions + dark braided guide rope (15.jpg bottom!)
+  for (const sx of [-1.25, 0.75, 2.75]) {
+    addCyl(exhibitG, mSteelRail, sx, 0.46, 2.02, 0.028, 0.92, 0, 0, true);
+    addCyl(exhibitG, mSteelRail, sx, 0.03, 2.02, 0.16, 0.06, 0, 0, true);
+  }
+  addCyl(exhibitG, mCharcoal, -0.25, 0.74, 2.02, 0.016, 2.00, 0, PI * 0.5, true);
+  addCyl(exhibitG, mCharcoal,  1.75, 0.74, 2.02, 0.016, 2.00, 0, PI * 0.5, true);
+  // Subtle light-grey tactile paving strips along gallery foreground floor (15.jpg bottom-right!)
+  for (let tx = -2.8; tx <= 3.6; tx += 0.36) {
+    addBox(exhibitG, granMat, tx, 0.012, 1.76, 0.26, 0.012, 0.28);
+  }
+  // Detailed angled interpretive museum lectern with visual diagram panel (ZERO fillText!)
+  const lecternTex = hk.canvas(512, 256, (c, w, h) => {
+    c.fillStyle = "#c8ccd0"; c.fillRect(0, 0, w, h);
+    c.fillStyle = "#2b3238"; c.fillRect(16, 16, w - 32, h - 32);
+    c.fillStyle = "#dde2e6"; c.fillRect(24, 24, w - 48, h - 48);
+    // Archival technical diagram thumbnails & clean graphic text bars (pure vector shapes, zero fillText!)
+    c.fillStyle = "#3a454e";
+    c.fillRect(40, 44, 160, 14);
+    for (let i = 0; i < 6; i++) c.fillRect(40, 74 + i * 20, 150 - (i % 3) * 22, 7);
+    c.fillStyle = "#4c5964"; c.fillRect(225, 44, 118, 92); c.fillRect(356, 44, 116, 92);
+    c.strokeStyle = "#e6eaec"; c.lineWidth = 3;
+    c.beginPath(); c.arc(284, 90, 28, 0, PI * 2); c.stroke();
+    c.strokeRect(374, 62, 80, 56);
+    c.fillStyle = "#5a6670";
+    for (let i = 0; i < 3; i++) c.fillRect(225, 152 + i * 18, 225 - i * 28, 7);
+  });
+  const lecternMat = new T.MeshStandardMaterial({map: lecternTex, roughness: 0.42});
+  const lecternMesh = new T.Mesh(
+    new T.BoxGeometry(0.96, 0.44, 0.05),
+    [mCharcoal, mCharcoal, mCharcoal, mCharcoal, lecternMat, mCharcoal]
+  );
+  lecternMesh.position.set(-0.32, 0.90, 1.02);
+  lecternMesh.rotation.set(-0.66, 0.14, 0);
+  exhibitG.add(lecternMesh);
+  addBox(exhibitG, mMachIron, -0.62, 0.46, 0.92, 0.06, 0.84, 0.06);
+  addBox(exhibitG, mMachIron, -0.02, 0.46, 0.98, 0.06, 0.84, 0.06);
+
+  // 7. BRIGHT LUMINOUS ARCHIVAL PROJECTION MURAL WALL (15.jpg background! Pure visual graphic — ZERO fillText!)
   const muralTex = hk.canvas(1024, 512, (c, w, h) => {
     const bg = c.createLinearGradient(0, 0, w, h);
-    bg.addColorStop(0, "#243b48");
-    bg.addColorStop(0.45, "#42626d");
-    bg.addColorStop(0.8, "#5c4d42");
-    bg.addColorStop(1, "#1e2730");
+    bg.addColorStop(0.0, "#8ebed0");
+    bg.addColorStop(0.32, "#cfe4ec");
+    bg.addColorStop(0.62, "#f0dfc4");
+    bg.addColorStop(0.86, "#8fa8b4");
+    bg.addColorStop(1.0, "#384b58");
     c.fillStyle = bg;
     c.fillRect(0, 0, w, h);
-    // Warm sunlit archival projection vignette
-    const radG = c.createRadialGradient(w * 0.42, h * 0.45, 30, w * 0.42, h * 0.45, 420);
-    radG.addColorStop(0, "rgba(255, 224, 168, 0.42)");
-    radG.addColorStop(0.55, "rgba(182, 210, 220, 0.18)");
-    radG.addColorStop(1, "rgba(16, 22, 28, 0.65)");
+    // Warm golden & teal archival projection glow beams
+    const radG = c.createRadialGradient(w * 0.36, h * 0.48, 30, w * 0.36, h * 0.48, 460);
+    radG.addColorStop(0, "rgba(255, 246, 222, 0.72)");
+    radG.addColorStop(0.50, "rgba(182, 226, 238, 0.36)");
+    radG.addColorStop(1, "rgba(28, 42, 54, 0.45)");
     c.fillStyle = radG;
     c.fillRect(0, 0, w, h);
-    // Stylised historic Victoria Peak hillside & vintage gear silhouettes (pure visual graphic, zero illegible text)
-    c.fillStyle = "rgba(22, 34, 42, 0.35)";
-    c.beginPath(); c.moveTo(0, h); c.lineTo(0, h * 0.58); c.quadraticCurveTo(w * 0.35, h * 0.22, w * 0.72, h * 0.48); c.lineTo(w, h * 0.35); c.lineTo(w, h); c.closePath(); c.fill();
-    c.strokeStyle = "rgba(232, 118, 92, 0.45)";
-    c.lineWidth = 14;
-    c.beginPath(); c.arc(w * 0.38, h * 0.64, 130, 0, PI * 2); c.stroke();
-    c.strokeStyle = "rgba(255, 232, 192, 0.30)";
-    c.lineWidth = 3;
-    c.strokeRect(w * 0.14, h * 0.18, w * 0.24, h * 0.20);
-    c.strokeRect(w * 0.56, h * 0.20, w * 0.22, h * 0.22);
+    // Giant projected crimson & cream spoked haulage wheel behind machinery (signature graphic in 15.jpg!)
+    c.strokeStyle = "rgba(222, 74, 58, 0.58)";
+    c.lineWidth = 22;
+    c.beginPath(); c.arc(w * 0.32, h * 0.72, 165, 0, PI * 2); c.stroke();
+    c.strokeStyle = "rgba(255, 228, 178, 0.55)";
+    c.lineWidth = 8;
+    for (let k = 0; k < 8; k++) {
+      const a = (k / 8) * PI * 2;
+      c.beginPath(); c.moveTo(w * 0.32, h * 0.72); c.lineTo(w * 0.32 + Math.cos(a) * 165, h * 0.72 + Math.sin(a) * 165); c.stroke();
+    }
+    // Period Art-Deco teal/gold infographic frame panels & vintage tram icon silhouette (zero fillText!)
+    const drawBadge = (bx, by, bw, bh) => {
+      c.fillStyle = "rgba(44, 72, 88, 0.72)";
+      c.fillRect(bx, by, bw, bh);
+      c.strokeStyle = "rgba(240, 232, 210, 0.86)";
+      c.lineWidth = 3;
+      c.strokeRect(bx + 5, by + 5, bw - 10, bh - 10);
+      c.fillStyle = "rgba(245, 240, 226, 0.85)";
+      c.fillRect(bx + 22, by + bh * 0.34, bw * 0.62, 10);
+      c.fillRect(bx + 22, by + bh * 0.56, bw * 0.48, 8);
+    };
+    drawBadge(w * 0.04, h * 0.10, 175, 118); // Left 'Electric Era' badge silhouette
+    drawBadge(w * 0.28, h * 0.26, 225, 76);  // Center tram seating schematic badge
+    drawBadge(w * 0.55, h * 0.24, 195, 136); // Right 'From wooden tramcars to steel' framed panel
+    // Vintage tram car line-art icon inside center badge
+    c.strokeStyle = "#f2efe6"; c.lineWidth = 3;
+    c.strokeRect(w * 0.295, h * 0.29, 54, 34);
+    c.fillStyle = "rgba(44, 72, 88, 0.28)";
+    c.beginPath(); c.moveTo(w * 0.72, h); c.lineTo(w * 0.72, h * 0.32); c.lineTo(w * 0.96, h * 0.22); c.lineTo(w * 0.96, h); c.closePath(); c.fill();
   });
   const muralMat = new T.MeshStandardMaterial({
-    map: muralTex, emissiveMap: muralTex, emissive: new T.Color("#b8d0d8"), emissiveIntensity: 0.55, roughness: 0.65,
+    map: muralTex, emissiveMap: muralTex, emissive: new T.Color("#d8edf2"), emissiveIntensity: 0.92, roughness: 0.55,
   });
-  const muralMesh = new T.Mesh(new T.PlaneGeometry(8.8, 3.0), muralMat);
-  muralMesh.position.set(-0.2, 1.68, -1.65);
+  const muralMesh = new T.Mesh(new T.PlaneGeometry(8.6, 3.0), muralMat);
+  muralMesh.position.set(0.35, 1.66, -1.62);
   exhibitG.add(muralMesh);
-  // Small black ceiling gallery track spotlight cans (15.jpg!)
-  for (let sx = -3.0; sx <= 3.0; sx += 1.2) {
-    addCyl(exhibitG, mCharcoal, sx, 2.86, 0.85, 0.06, 0.22, 0.55, 0, true);
+
+  // 8. Industrial Exposed Overhead Ceiling Lighting Truss, Projectors & Red Accent Cans (15.jpg top!)
+  addBox(exhibitG, mCharcoal, 0.35, 2.84, 0.55, 7.8, 0.10, 0.14);
+  addBox(exhibitG, mOakWood,  0.35, 2.94, 1.15, 7.8, 0.16, 0.28); // Sweeping warm-oak gallery ceiling fascia trim (15.jpg top-right!)
+  for (let sx = -2.8; sx <= 3.6; sx += 0.80) {
+    addCyl(exhibitG, mCharcoal,     sx, 2.68, 0.55, 0.065, 0.24, 0.58, 0, true);
+    addBox(exhibitG, mCrimsonLight, sx + 0.18, 2.66, 0.82, 0.04, 0.07, 0.04); // Tiny crimson theatrical wash fixture lenses
   }
 
   // Stepped speckled granite retaining planter cheek walls NE of Eye of Infinity (10.jpg, 16.jpg!)
@@ -960,8 +1214,16 @@ window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
     const ang = -Math.atan2(z1 - z0, x1 - x0);
     addBox(gPlaza, granMat, 0.5 * (x0 + x1), 0.045, 0.5 * (z0 + z1), len + 0.12, 0.06, 0.22, ang);
   }
-  // Granite kerb edging along NW Garden Road herringbone red-brick sidewalk (06.jpg, 18.jpg!)
-  addBox(nwWalkMesh, granMat, 0, 0.04, -1.78, 72.0, 0.20, 0.26);
+  // Granite kerb edging along NW Garden Road opaque frontage section (stops cleanly before feathered ends, ZERO slab protrusion!)
+  {
+    const ang = -0.24, ca = Math.cos(ang), sa = Math.sin(ang);
+    for (let u = -20.0; u <= 22.0; u += 4.2) {
+      const kY = Math.max(0.08, 0.72 - u * 0.036);
+      const wx = 52.6 + u * ca - 1.82 * sa;
+      const wz = -9.25 - u * sa - 1.82 * ca;
+      addBox(gPlaza, granMat, wx, kY - 0.03, wz, 4.25, 0.14, 0.24, ang, 0, -0.036);
+    }
+  }
 
   // Continuous galvanised HK tubular pedestrian guardrails (02/06/10/16/18.jpg!)
   rd.rail([[81.8, -2.6], [84.4, 1.4]], {y: 0.05});    // Crossing rail right beside Eye of Infinity (06/16.jpg!)
@@ -992,76 +1254,140 @@ window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
   rd.hydrant(54.2, 9.6, {y: 0.06, color: "red"});
   rd.bin(60.4, 9.6, -0.35, {y: 0.06});
 
-  const tramLinePt = (tx, tz) => [56.0 + tx * 0.9759 - tz * 0.2182, 15.2 + tx * 0.2182 + tz * 0.9759];
-  rd.line([tramLinePt(-31.0, 0.0), tramLinePt(31.0, 0.0)], {y: -0.09, color: "white", width: 0.12, dash: 2.2, gap: 3.4});
-  rd.line([tramLinePt(-30.0, -2.55), tramLinePt(30.0, -2.55)], {y: -0.09, color: "yellow", width: 0.10});
-  rd.line([tramLinePt(-30.0, -2.85), tramLinePt(30.0, -2.85)], {y: -0.09, color: "yellow", width: 0.10});
-  for (let gx = -30.0; gx <= 30.0; gx += 5.4) {
-    addBox(gardenRoad, mWhiteClad, gx, 0.145, 0.0, 2.2, 0.015, 0.12);
-    addBox(gardenRoad, mYellowEdge, gx, 0.145, 2.85, 5.4, 0.015, 0.09);
-    addBox(gardenRoad, mYellowEdge, gx, 0.145, 3.12, 5.4, 0.015, 0.09);
+  // Road markings strictly inside opaque road core so painted lines never float past feathered road ends!
+  const tramLinePt = (tx, tz) => [55.5 + tx * 0.9759 - tz * 0.2182, 14.5 + tx * 0.2182 + tz * 0.9759];
+  rd.line([tramLinePt(-20.0, 0.2), tramLinePt(22.0, 0.2)], {y: -0.05, color: "white", width: 0.12, dash: 2.2, gap: 3.4});
+  rd.line([tramLinePt(-19.0, -2.35), tramLinePt(21.0, -2.35)], {y: -0.05, color: "yellow", width: 0.10});
+  rd.line([tramLinePt(-19.0, -2.65), tramLinePt(21.0, -2.65)], {y: -0.05, color: "yellow", width: 0.10});
+  {
+    const ang = -0.24, ca = Math.cos(ang), sa = Math.sin(ang);
+    for (let gx = -18.0; gx <= 20.0; gx += 5.4) {
+      const roadY = Math.max(0.04, 0.56 - gx * 0.036) + 0.025;
+      const wx = 52.0 + gx * ca, wz = -14.2 - gx * sa;
+      addBox(gRoads, mWhiteClad, wx, roadY, wz, 2.2, 0.015, 0.12, ang, 0, -0.036);
+      const yx = 52.0 + gx * ca + 2.85 * sa, yz = -14.2 - gx * sa + 2.85 * ca;
+      addBox(gRoads, mYellowEdge, yx, roadY + 0.01, yz, 5.4, 0.015, 0.09, ang, 0, -0.036);
+    }
   }
   rd.finish("peak_tram_roadside");
 
   // =========================================================================
-  // 8. SPIRAL-PORTAL TRAVELATOR HALL INTERIOR: FOLDED WHITE ORIGAMI ALUMINUM WALLS,
-  //    TRIANGULAR WARM LIGHT COVES, OAK DADO, GLASS BALUSTRADE & SLATTED SKYLIGHT (01/14.jpg!)
+  // 8. SPIRAL-PORTAL TRAVELATOR HALL INTERIOR: WARM-LIT REFLECTIVE METALLIC
+  //    ANGLED WALLS WITH DIAGONAL PANEL SEAMS, SAWTOOTH COVES & OAK DADO (01/14.jpg!)
   // =========================================================================
-  // Dedicated diagonal-seam white origami aluminum panel material for travelator interior (01/14.jpg!)
-  const mOrigamiWall = new T.MeshStandardMaterial({color: "#eef0ec", roughness: 0.34, metalness: 0.16, side: T.DoubleSide});
-  hk.shader(mOrigamiWall, "pt-origami-wall-v1", `
+  // Dedicated reflective champagne-silver metallic wall shader with authentic diagonal asymmetric seams
+  // and periodic warm golden cove washes (14.jpg = Peak_Tram_Central_Terminus_people_mover_27-08-2022.jpg & 01.jpg!)
+  const mTravMetal = new T.MeshStandardMaterial({color: "#d4d0c8", roughness: 0.22, metalness: 0.68, side: T.DoubleSide});
+  hk.shader(mTravMetal, "pt-trav-metal-v2", `
+    vec3 sn = normalize(inverseTransformDirection(normal, viewMatrix));
+    vec3 ray = isOrthographic ? -vec3(viewMatrix[0][2], viewMatrix[1][2], viewMatrix[2][2]) : normalize(hkWorld - cameraPosition);
     float fw = max(length(fwidth(hkPos)), 1e-4);
-    // Bold crisp diagonal & zig-zag architectural aluminum panel seam lines matching 01.jpg & 14.jpg!
-    vec2 p = vec2(hkPos.x, hkPos.y);
-    float d1 = abs(fract((p.x * 0.42 + p.y * 0.65)) - 0.5) / 0.77;
-    float d2 = abs(fract((p.y * 0.72 - p.x * 0.12)) - 0.5) / 0.73;
+    // Corridor-local coordinates along the inclined travelator axis
+    vec2 p = vec2(hkPos.x * 0.994 - hkPos.z * 0.105, hkPos.y + hkPos.x * 0.136);
+
+    // Authentic asymmetric DIAGONAL parallelogram seams matching 14.jpg right wall & 01.jpg ceiling:
+    // Steep uphill-leaning primary seams (~63 deg) + staggered shallow cross seams (NO flat X-diamond wallpaper!)
+    float uDiag = (p.x * 0.44 + p.y * 0.22);
+    float colIdx = floor(uDiag);
+    float uFrac = fract(uDiag);
+    float dDiag = min(uFrac, 1.0 - uFrac) / 0.49;
+
+    float vCross = (p.y * 0.56 - p.x * 0.09) + mod(colIdx, 2.0) * 0.36 + hkNoise(vec2(colIdx, 3.7)) * 0.24;
+    float rowIdx = floor(vCross);
+    float vFrac = fract(vCross);
+    float dCross = min(vFrac, 1.0 - vFrac) / 0.57;
+
     float seam = max(
-      (1. - smoothstep(.007, .016 + fw * 1.2, d1)) * min(1., .025 / (fw + .004)),
-      (1. - smoothstep(.007, .016 + fw * 1.2, d2)) * min(1., .025 / (fw + .004))
+      (1. - smoothstep(.006, .016 + fw * 1.15, dDiag))  * min(1., .032 / (fw + .004)),
+      (1. - smoothstep(.006, .015 + fw * 1.15, dCross)) * min(1., .028 / (fw + .004))
     );
-    float cellTone = .95 + .08 * hkNoise(vec2(floor(p.x * 0.42 + p.y * 0.65), floor(p.y * 0.72)));
-    // Soft warm reflected cove glow washing down from upper wall crease
-    float warmWash = smoothstep(2.2, 4.4, hkPos.y - 3.0) * 0.10;
-    outgoingLight = (outgoingLight * cellTone + vec3(.22, .16, .08) * warmWash) * (1. - .82 * seam);
+    float cellH = hkNoise(vec2(colIdx, rowIdx));
+    float cellH2 = hkNoise(vec2(colIdx + 9.3, rowIdx + 4.1));
+
+    // Per-panel subtle metallic normal tilt so adjacent brushed aluminum facets catch distinct warm & cool reflections!
+    vec3 pn = normalize(sn + vec3(cellH - 0.5, (cellH2 - 0.5) * 0.6, cellH2 - 0.5) * 0.055);
+    vec3 r = reflect(ray, pn);
+    float fres = pow(1. - clamp(abs(dot(pn, ray)), 0., 1.), 2.2);
+
+    // Rich reflective anodized metallic environment: warm amber gallery bounce below/sides + cool blue skylight reflection above!
+    vec3 coolSky = mix(vec3(.56, .66, .76), vec3(.78, .88, .98), smoothstep(.15, .85, r.y));
+    vec3 warmBounce = mix(vec3(.58, .48, .38), vec3(.84, .70, .54), smoothstep(-.45, .25, r.y));
+    vec3 metalEnv = mix(warmBounce, coolSky, smoothstep(.05, .55, r.y));
+    float spec = pow(max(0., dot(r, normalize(vec3(.22, .74, .64)))), 14.0) * .28;
+    float brush = 1. + (1. - smoothstep(.003, .022, fw)) * .06 * (ptVal(vec2(p.x * 6.0, p.y * 120.0)) - .5);
+
+    // Periodic glowing WARM GOLDEN triangular sawtooth ceiling cove wash every 2.8 m along corridor + left oak dado cove glow (01/14.jpg!)
+    float bayWave = pow(max(0.0, 1.0 - abs(fract(p.x / 2.8) - 0.26) * 2.1), 1.4);
+    float ceilBoost = smoothstep(-0.2, -0.85, sn.y); // Strong warm golden wash across underside of tilted sawtooth ceiling cassettes!
+    float topWash = (smoothstep(4.8, 8.6, p.y) + ceilBoost * 0.95) * (0.45 + 0.55 * bayWave);
+    float dadoWash = exp(-pow((p.y - 5.1) / 0.95, 2.0)) * 0.38;
+    vec3 warmGlow = vec3(1.00, .74, .38) * (topWash * 0.58 + dadoWash * 0.44);
+
+    vec3 baseMetal = mix(outgoingLight * vec3(.78, .77, .75), metalEnv * (.86 + .24 * fres), clamp((.52 + .36 * fres) * hkStrength, 0., .84));
+    baseMetal = (baseMetal + warmGlow + vec3(.88, .90, .94) * spec * hkStrength) * (.90 + .18 * cellH) * brush;
+    outgoingLight = mix(baseMetal, vec3(.035, .038, .042), seam * .92);
+  `, {hkStrength: hk.strength}, GLSL_SMOOTH + "uniform float hkStrength;");
+
+  // Platform angled transition wall uses crisp satin aluminum with diagonal seams
+  const mOrigamiWall = new T.MeshStandardMaterial({color: "#e6e8e4", roughness: 0.30, metalness: 0.32, side: T.DoubleSide});
+  hk.shader(mOrigamiWall, "pt-origami-wall-v2", `
+    float fw = max(length(fwidth(hkPos)), 1e-4);
+    vec2 p = vec2(hkPos.x, hkPos.y);
+    float d1 = abs(fract((p.x * 0.42 + p.y * 0.24)) - 0.5) / 0.48;
+    float d2 = abs(fract((p.y * 0.62 - p.x * 0.08)) - 0.5) / 0.62;
+    float seam = max(
+      (1. - smoothstep(.007, .016 + fw * 1.2, d1)) * min(1., .026 / (fw + .004)),
+      (1. - smoothstep(.007, .016 + fw * 1.2, d2)) * min(1., .026 / (fw + .004))
+    );
+    float cellTone = .94 + .10 * hkNoise(vec2(floor(p.x * 0.42 + p.y * 0.24), floor(p.y * 0.62)));
+    outgoingLight = outgoingLight * cellTone * (1. - .82 * seam);
   `);
 
-  // Continuous overhead slatted steel & blue-sky skylight louvers (01.jpg, 14.jpg!)
-  for (let lx = -21.5; lx <= 21.5; lx += 0.68) {
-    addBox(travGroup, mAlumDark, lx, 4.86, 0, 0.08, 0.16, 2.48);
+  // Continuous overhead slatted blue-sky skylight louvers (01.jpg, 14.jpg!)
+  for (let lx = -21.5; lx <= 21.5; lx += 0.62) {
+    addBox(travGroup, mAlumDark, lx, 4.86, 0, 0.075, 0.16, 2.52);
   }
-  // Dramatic sloped/folded interior origami aluminum upper walls & recessed triangular warm light coves (01/14.jpg!)
-  addBox(travGroup, mOrigamiWall, 0, 2.65, -3.22, 44.0, 3.65, 0.12, 0, -0.14, 0); // Right folded origami wall (looking uphill!)
-  addBox(travGroup, mOrigamiWall, 0, 3.55,  3.12, 44.0, 2.35, 0.12, 0,  0.18, 0); // Left upper origami overhang
-  addBox(travGroup, mOrigamiWall, 0, 4.35, -2.18, 44.0, 0.14, 2.75, 0,  0.34, 0); // Sloped ceiling origami facet
-  addBox(travGroup, mOrigamiWall, 0, 4.35,  2.18, 44.0, 0.14, 2.75, 0, -0.34, 0);
+  // Dramatic INWARD-TILTED reflective metallic right wall (-Z looking uphill) & BOLDLY OVERHANGING folded metallic left upper wall (+Z!) (01/14.jpg!)
+  addBox(travGroup, mTravMetal, 0, 2.28, -2.92, 44.0, 4.15, 0.14, 0,  0.22, 0); // Right dramatic inward-leaning reflective metallic wall!
+  addBox(travGroup, mTravMetal, 0, 3.22,  2.72, 44.0, 2.65, 0.14, 0, -0.28, 0); // Left bold cantilevered reflective metallic upper overhang!
+  // Stepped 3D SAWTOOTH ORIGAMI ceiling cassettes with real recessed glowing warm-amber triangular cove pockets every 2.8 m (01.jpg & 14.jpg!)
+  const mWarmCoveBright = new T.MeshStandardMaterial({color: "#ffe4ae", roughness: 0.18, emissive: "#ffaa3c", emissiveIntensity: 1.35});
   for (let fx = -20.0; fx <= 20.0; fx += 2.8) {
     // Stepped exterior roof rib fins
     addBox(travGroup, mAlumDark, fx, 4.48, -2.35, 0.09, 0.48, 3.02, 0,  0.34, 0);
     addBox(travGroup, mAlumDark, fx, 4.48,  2.35, 0.09, 0.48, 3.02, 0, -0.34, 0);
-    // Signature recessed triangular warm golden cove light wedges along upper interior wall crease (01/14.jpg!)
-    addBox(travGroup, mWarmGlow, fx + 0.15, 3.88, -2.65, 1.55, 0.09, 0.24, 0.12,  0.22, 0);
-    addBox(travGroup, mWarmGlow, fx + 0.15, 3.88,  2.65, 1.55, 0.09, 0.24, -0.12, -0.22, 0);
+    // 3D tilted stepped metallic ceiling origami cassettes creating visible sawtooth triangular golden cove pockets on right & left (01/14.jpg!)
+    addBox(travGroup, mTravMetal,      fx,        4.30, -1.92, 2.74, 0.12, 2.25, 0.0,  0.28, 0.075);
+    addBox(travGroup, mWarmCoveBright, fx - 1.12, 4.10, -2.02, 0.36, 0.13, 2.15, 0.22, 0.24, 0.0);
+    addBox(travGroup, mTravMetal,      fx,        4.30,  1.92, 2.74, 0.12, 2.25, 0.0, -0.28, 0.075);
+    addBox(travGroup, mWarmCoveBright, fx - 1.12, 4.10,  2.02, 0.36, 0.13, 2.15,-0.22,-0.24, 0.0);
+    // Subtle pale-silver flush architectural ceiling speaker disc on left overhang (01.jpg left — NOT dark black dot!)
+    addCyl(travGroup, mAlum, fx + 0.4, 3.74, 2.34, 0.06, 0.02, 1.25, 0, true);
   }
-  // Architectural boarding portal end bulkhead closing the uphill end of the travelator corridor cleanly (fixes blue void in 14-r2.jpg!)
-  addBox(travGroup, mOrigamiWall, -23.4, 3.65,  0.00, 0.25, 2.35, 6.8);
-  addBox(travGroup, mOrigamiWall, -23.4, 1.35, -2.55, 0.25, 2.55, 1.85);
-  addBox(travGroup, mOrigamiWall, -23.4, 1.35,  2.55, 0.25, 2.55, 1.85);
-  addBox(travGroup, mDarkInterior,-23.6, 1.35,  0.00, 0.12, 2.55, 3.45);
-  addBox(travGroup, mWarmGlow,    -23.2, 2.58,  0.00, 0.08, 0.08, 3.55);
-  // Pale natural oak wooden lower dado wall on left side + warm bottom floor cove + grey tiled walkway floor (14.jpg!)
-  addBox(travGroup, mOakWood,   0, 1.25,  3.22, 44.0, 2.15, 0.12);
-  addBox(travGroup, mWarmGlow,  0, 2.34,  3.14, 43.0, 0.06, 0.10);
-  addBox(travGroup, mTilePlat,  0, 0.02,  0.00, 44.0, 0.05, 6.45);
-  // Twin inclined brushed-stainless moving walkways + clear glass balustrades + black handrails (14.jpg!)
+  // Architectural boarding portal end bulkhead closing the uphill end of the travelator corridor cleanly
+  addBox(travGroup, mTravMetal,    -23.4, 3.65,  0.00, 0.25, 2.35, 6.8);
+  addBox(travGroup, mTravMetal,    -23.4, 1.35, -2.55, 0.25, 2.55, 1.85);
+  addBox(travGroup, mTravMetal,    -23.4, 1.35,  2.55, 0.25, 2.55, 1.85);
+  addBox(travGroup, mDarkInterior, -23.6, 1.35,  0.00, 0.12, 2.55, 3.45);
+  addBox(travGroup, mWarmCoveBright,-23.2, 2.58, 0.00, 0.08, 0.08, 3.55);
+  // Warm vertical-grain pale light-oak lower dado wall on left side + recessed bright warm golden dado cove + tiled walkway (14.jpg!)
+  addBox(travGroup, mOakWood,        0, 0.98,  3.18, 44.0, 1.96, 0.12);
+  addBox(travGroup, mWarmCoveBright, 0, 1.98,  3.08, 43.0, 0.08, 0.16);
+  addBox(travGroup, mTilePlat,       0, 0.02,  0.00, 44.0, 0.05, 6.45);
+  // Twin inclined brushed-stainless moving walkways + clear glass balustrades + warm golden under-skirt LED strips (14.jpg!)
   for (const tz of [-1.05, 1.05]) {
-    addBox(travGroup, mSteelRail,    0, 0.18, tz, 42.0, 0.34, 1.15);
-    addBox(travGroup, mYellowEdge,   0, 0.36, tz - 0.54, 41.5, 0.02, 0.035);
-    addBox(travGroup, mYellowEdge,   0, 0.36, tz + 0.54, 41.5, 0.02, 0.035);
-    addBox(travGroup, mBarrierGlass, 0, 0.82, tz - 0.58, 41.5, 0.90, 0.04);
-    addBox(travGroup, mBarrierGlass, 0, 0.82, tz + 0.58, 41.5, 0.90, 0.04);
-    addBox(travGroup, mCharcoal,     0, 1.29, tz - 0.58, 41.5, 0.075, 0.095);
-    addBox(travGroup, mCharcoal,     0, 1.29, tz + 0.58, 41.5, 0.075, 0.095);
+    addBox(travGroup, mSteelRail,      0, 0.18, tz, 42.0, 0.34, 1.15);
+    addBox(travGroup, mWarmCoveBright, 0, 0.36, tz - 0.54, 41.5, 0.025, 0.045); // Warm under-skirt LED strip (14.jpg!)
+    addBox(travGroup, mWarmCoveBright, 0, 0.36, tz + 0.54, 41.5, 0.025, 0.045);
+    addBox(travGroup, mBarrierGlass,   0, 0.82, tz - 0.58, 41.5, 0.90, 0.04);
+    addBox(travGroup, mBarrierGlass,   0, 0.82, tz + 0.58, 41.5, 0.90, 0.04);
+    addBox(travGroup, mCharcoal,       0, 1.29, tz - 0.58, 41.5, 0.075, 0.095);
+    addBox(travGroup, mCharcoal,       0, 1.29, tz + 0.58, 41.5, 0.075, 0.095);
   }
+  // Foreground frameless glass staff gate across left service walkway matching 14.jpg bottom-left!
+  addBox(travGroup, mBarrierGlass, 2.2, 0.58, 2.38, 0.04, 1.06, 1.48);
+  addBox(travGroup, mSteelRail,    2.2, 0.58, 1.92, 0.06, 0.14, 0.08);
+  addBox(travGroup, mSteelRail,    2.2, 0.58, 2.82, 0.06, 0.14, 0.08);
   for (let px = -19.0; px <= 19.0; px += 2.2) {
     addBox(travGroup, mSteelRail, px, 0.80,  1.64, 0.05, 0.94, 0.05);
     addBox(travGroup, mSteelRail, px, 0.80, -1.64, 0.05, 0.94, 0.05);
@@ -1170,20 +1496,18 @@ window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
   addBox(platGroup, mBronzeGrate, 0, 1.98, 5.46, PLAT_LEN + 0.4, 0.05, 0.08);
 
   // Continuous Cotton Tree Drive Flyover close-up underside details:
-  // Longitudinal precast concrete T-girders tucked STRICTLY flush beneath the solid deck slab (ZERO ribs protruding into sky!)
+  // Longitudinal precast concrete T-girders tucked STRICTLY flush beneath the solid deck slab (and trimmed inside opaque core!)
   for (const seg of flySegData) {
     const {sg, len, deckW, tm} = seg;
-    // Precast concrete longitudinal T-girders tucked strictly within [-4.8, +4.8] flush against deck bottom (y=-0.76, h=0.26!)
+    if (tm < 0.07 || tm > 0.91) continue; // Keep metal rails & girders inside opaque flyover span (feathered ends stay clean!)
     for (let rz = -4.8; rz <= 4.85; rz += 1.20) {
-      addBox(sg, mConcrete, 0, -0.76, rz, len + 0.18, 0.26, 0.20);
+      addBox(sg, mFlyConcrete, 0, -0.76, rz, len + 0.18, 0.26, 0.20);
     }
-    // Exposed galvanized utility conduits tucked strictly underneath the deck center over platform & travelator
-    if (tm > 0.05 && tm < 0.62) {
+    if (tm > 0.07 && tm < 0.62) {
       for (const cz of [-2.8, -1.2, 0.4, 2.0]) {
         addCyl(sg, mSteelRail, 0, -0.94, cz, 0.045, len + 0.14, 0, PI * 0.5, true);
       }
     }
-    // Galvanised top highway guardrails + white dashed carriageway dividers
     for (const pz of [-deckW * 0.5 + 0.22, deckW * 0.5 - 0.22]) {
       addBox(sg, mSteelRail, 0, 1.12, pz, len + 0.30, 0.055, 0.07);
       addBox(sg, mSteelRail, 0, 0.96, pz, 0.06, 0.36, 0.06);
@@ -1378,7 +1702,7 @@ window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
     const rg = new T.Group();
     placeOnTrack(rg, s, 0, 0, false);
     gTrack.add(rg);
-    if (Math.round((s - 38.2) / 2.1) % 2 === 0) {
+    if (s <= 66.5 && Math.round((s - 38.2) / 2.1) % 2 === 0) {
       addBox(rg, mConcrete, 0, -0.78, 0, 0.34, 0.58, 2.30);
     }
     for (const side of [-1, 1]) {
@@ -1420,18 +1744,18 @@ window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
   gd.broadleaf(62.2, 5.25,  5.6, 4.4, {kind: "airy",  spread: 3.3, stems: 2, seed: 11});
   gd.broadleaf(64.4, 5.25,  2.6, 4.8, {kind: "airy",  spread: 3.5, stems: 2, seed: 12});
   gd.broadleaf(66.4, 5.20, -0.4, 4.4, {kind: "olive", spread: 3.2, stems: 2, seed: 13});
-  // Lush low rounded evergreen shrub cushion backing the cascading grasses along the BOLDLY CURVED portal fascia (02/10.jpg!)
+  // Lush low rounded evergreen shrub cushion backing the cascading grasses along the BOLDLY CURVED rough stone portal crest (02/10.jpg!)
   for (let i = 0; i < 6; i++) {
-    const a = -1.10 + i * 0.32;
-    const lx = 6.95 * Math.sin(a), lz = 6.95 * Math.cos(a) - 5.35;
-    const pW = new T.Vector3(lx, 5.32, lz).applyAxisAngle(new T.Vector3(0, 1, 0), PI * 0.5 + SJB_RY).add(new T.Vector3(64.18, 0, 4.81));
+    const a = -1.16 + i * 0.34;
+    const lx = 7.12 * Math.sin(a), lz = 7.12 * Math.cos(a) - 5.20;
+    const pW = new T.Vector3(lx, 5.36, lz).applyAxisAngle(new T.Vector3(0, 1, 0), PI * 0.5 + SJB_RY).add(new T.Vector3(64.18, 0, 4.81));
     gd.broadleaf(pW.x, pW.y - 0.15, pW.z, 1.55 + (i % 2) * 0.35, {kind: "shrub", spread: 1.95, stems: 2, seed: 70 + i});
   }
-  // Feathery ornamental grasses nestled naturally atop the boldly curved stone portal crest (02/10.jpg!)
+  // Feathery ornamental grasses nestled naturally atop the boldly curved rough-chiselled stone portal crest (02/10.jpg!)
   for (let i = 0; i < 14; i++) {
-    const a = -1.16 + (i / 13) * 1.72;
-    const lx = 7.35 * Math.sin(a), lz = 7.35 * Math.cos(a) - 5.35;
-    const pW = new T.Vector3(lx, 5.34, lz).applyAxisAngle(new T.Vector3(0, 1, 0), PI * 0.5 + SJB_RY).add(new T.Vector3(64.18, 0, 4.81));
+    const a = -1.24 + (i / 13) * 1.80;
+    const lx = 7.52 * Math.sin(a), lz = 7.52 * Math.cos(a) - 5.20;
+    const pW = new T.Vector3(lx, 5.38, lz).applyAxisAngle(new T.Vector3(0, 1, 0), PI * 0.5 + SJB_RY).add(new T.Vector3(64.18, 0, 4.81));
     gd.clump(pW.x, pW.y, pW.z, "grass", 0.72 + (i % 3) * 0.16, {count: 4, wide: 1.05, seed: 100 + i});
   }
   // Dense manicured dark-green rounded shrubs filling the curved stepped granite terrace behind Eye of Infinity (06/10/16.jpg!)
@@ -1455,59 +1779,60 @@ window.peakTramCloseDetails = function peakTramCloseDetails(ctx) {
     [51.0, -7.8, 5.2, "olive",   4.6, 2],
     [56.5, -7.6, 5.0, "big",     4.6, 2],
     [62.0, -7.4, 4.8, "feather", 4.4, 1],
-    [67.5, -7.0, 4.5, "big",     4.4, 2],
-    [70.8, -5.5, 4.4, "shrub",   4.2, 3],
+    [66.8, -6.6, 4.5, "big",     4.4, 2],
+    [68.8, -4.8, 4.2, "shrub",   4.2, 3],
     [38.5, -4.4, 4.6, "airy",    3.8, 2],
     [44.5, -4.4, 4.4, "shrub",   3.6, 2],
     [50.5, -4.6, 4.2, "feather", 3.8, 1],
     [56.5, -4.6, 4.0, "shrub",   3.6, 2],
     [62.5, -4.6, 3.8, "olive",   3.6, 2],
-    [68.0, -4.2, 3.6, "shrub",   3.4, 2],
+    [67.2, -3.8, 3.6, "shrub",   3.4, 2],
     // SE lush hillside canopy blanketing slope below & beside viaduct (09.jpg left & right!)
     [37.0,  7.6, 5.8, "big",     4.8, 2],
     [42.5,  7.8, 5.6, "feather", 4.6, 2],
     [48.5,  7.8, 5.4, "big",     4.8, 2],
     [54.5,  7.6, 5.2, "olive",   4.6, 2],
     [60.5,  7.4, 5.0, "big",     4.6, 2],
-    [66.5,  7.4, 4.8, "feather", 4.6, 2],
-    [70.5,  6.2, 4.5, "shrub",   4.4, 3],
+    [66.0,  6.8, 4.8, "feather", 4.6, 2],
+    [68.4,  5.2, 4.4, "shrub",   4.2, 3],
     [39.5,  4.4, 4.0, "shrub",   3.6, 2],
     [46.0,  4.5, 4.0, "big",     3.8, 2],
     [52.5,  4.6, 3.8, "shrub",   3.6, 2],
     [59.0,  4.6, 3.8, "olive",   3.6, 2],
     [65.5,  4.5, 3.6, "shrub",   3.6, 2],
-    // Under-viaduct lush shade shrubs blanketing the ground beneath piers (NO bare slope!)
-    [44.0,  0.4, 2.8, "shrub",   3.4, 3],
-    [52.0, -0.6, 2.6, "shrub",   3.4, 3],
-    [60.0,  0.6, 2.6, "shrub",   3.4, 3],
-    [68.5,  0.2, 3.2, "shrub",   3.8, 3],
+    // Under-viaduct lush shade shrubs tucked outside track slab so zero leaves poke through rails!
+    [44.0,  2.4, 2.5, "shrub",   3.2, 3],
+    [52.0, -2.4, 2.4, "shrub",   3.2, 3],
+    [60.0,  2.4, 2.4, "shrub",   3.2, 3],
+    [67.2, -2.2, 2.8, "shrub",   3.4, 3],
+    [68.6,  2.2, 2.8, "shrub",   3.4, 3],
   ];
   hillsidePlants.forEach(([s, dz, hWant, kind, sp, stems], idx) => {
     const hp = sampleHill(s, dz);
-    const h = Math.max(2.4, Math.min(hWant, 19.0 - hp.y));
-    gd.broadleaf(hp.x, hp.y - 0.25, hp.z, h, {kind, spread: sp, stems, seed: 200 + idx});
+    const h = Math.max(2.2, Math.min(hWant, 18.0 - hp.y));
+    gd.broadleaf(hp.x, hp.y - 0.12, hp.z, h, {kind, spread: sp, stems, seed: 200 + idx});
   });
 
   // Subtropical tree-ferns & lush broad ground ferns carpeting the shaded slope & viaduct pier bases (09.jpg!)
   const fernSpots = [
     [36.5, -4.8, 1.45, 1.2], [41.5, -5.0, 1.50, 1.5], [47.0, -4.8, 1.45, 1.4],
-    [53.0, -5.2, 1.40, 1.2], [59.0, -5.2, 1.35, 1.0], [65.5, -5.0, 1.30, 0.9],
+    [53.0, -5.2, 1.40, 1.2], [59.0, -5.2, 1.35, 1.0], [65.0, -4.8, 1.30, 0.9],
     [37.5,  5.0, 1.40, 0.8], [43.0,  4.8, 1.45, 1.1], [48.5,  5.2, 1.50, 1.3],
-    [54.5,  5.4, 1.40, 1.0], [60.5,  5.4, 1.35, 0.8], [66.5,  5.2, 1.30, 0.6],
+    [54.5,  5.4, 1.40, 1.0], [60.5,  5.4, 1.35, 0.8], [65.5,  5.0, 1.30, 0.6],
     [46.5,  1.2, 1.35, 0.0], [55.0, -1.2, 1.35, 0.0], [63.0,  1.0, 1.30, 0.0],
-    [70.0, -2.5, 1.35, 0.6], [70.0,  2.5, 1.35, 0.6],
+    [67.8, -2.5, 1.35, 0.6], [67.8,  2.5, 1.35, 0.6],
   ];
   fernSpots.forEach(([s, dz, sz, trk], idx) => {
     const hp = sampleHill(s, dz);
-    gd.fern(hp.x, hp.y - 0.12, hp.z, sz, {fronds: 12, trunk: trk, seed: 300 + idx});
+    gd.fern(hp.x, hp.y - 0.04, hp.z, sz, {fronds: 12, trunk: trk, seed: 300 + idx});
   });
 
-  // Dense lush hillside understorey grass & broad-leaf fern drifts clothing the entire ground surface
+  // Dense lush hillside understorey grass & broad-leaf fern drifts clothing the upper slope cleanly inward of the SW fade!
   for (let i = 0; i < 36; i++) {
-    const s = 33.0 + (i * 1.08) % 37.5;
-    const dz = (i % 2 === 0 ? 1 : -1) * (2.6 + (i * 1.9) % 7.8);
+    const s = 33.0 + (i * 1.08) % 34.5;
+    const dz = (i % 2 === 0 ? 1 : -1) * (2.6 + (i * 1.9) % 7.4);
     const hp = sampleHill(s, dz);
-    gd.clump(hp.x, hp.y - 0.08, hp.z, i % 3 === 0 ? "big" : "grass", 1.10 + (i % 3) * 0.28, {count: 5, wide: 1.5, seed: 400 + i});
+    gd.clump(hp.x, hp.y + 0.02, hp.z, i % 3 === 0 ? "big" : "grass", 1.10 + (i % 3) * 0.28, {count: 5, wide: 1.5, seed: 400 + i});
   }
 
   // ABUNDANT CASCADING PINK-MAGENTA BOUGAINVILLEA HEDGES flanking BOTH sides of the trackside wire-mesh fence (09.jpg!)

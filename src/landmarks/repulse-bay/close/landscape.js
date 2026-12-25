@@ -19,60 +19,74 @@ window.repulseBayLandscape=(kit,ctx)=>{
   gp.norfolk(35.2,Y.arcade+0.12,49.4,15.5,{age:0.72,spread:4.8,bare:0.18,seed:11});
   gp.norfolk(44.2,Y.arcade+0.12,50.4,12.2,{age:0.58,spread:3.8,bare:0.20,seed:12});
 
-  // Finding #20, #23 & #24 (03.jpg!): DENSE SUBTROPICAL WOODLAND blanketing the West Garden Terrace & Bank!
+  // Zarad0X Fix #3 (02.jpg, 03.jpg & 07.jpg!): DENSE SUBTROPICAL CANOPY SCREENING FRONT GARDEN, ARCADE & TOWER BASE!
   // Podium-top trees go in gp (base); ground-slope trees stay cleanly < 19.5 m elevation on mapExterior -> terrain 0/0!
   const westPodiumWoods=[
-    [-25.5,Y.arcade+0.1,42.5,11.8,"big",8.4,1],
-    [-31.5,Y.arcade+0.1,36.5,13.2,"olive",9.0,2],
-    [-38.5,Y.arcade+0.1,34.0,12.6,"big",8.6,3],
-    [-46.5,Y.arcade+0.1,36.5,13.5,"feather",9.2,4],
-    [-28.0,Y.arcade+0.1,28.5,11.5,"big",8.2,5],
-    [-34.5,Y.arcade+0.1,21.0,10.8,"olive",7.4,6],
-    [-22.0,Y.arcade+0.1,32.0,10.2,"airy",6.8,7],
-    [-44.0,Y.arcade+0.1,45.0,12.4,"big",8.8,8],
-    [-35.0,Y.arcade+0.1,46.0,12.0,"olive",8.4,9],
-    [-51.5,Y.arcade+0.1,28.5,11.8,"big",8.2,10],
-    [-29.5,Y.arcade+0.1,51.0,11.2,"olive",8.0,11],
-    [-53.5,Y.arcade+0.1,15.5,10.5,"feather",7.6,12],
-    [-19.5,Y.arcade+0.1,41.0,8.6,"shrub",5.8,13],
-    [-24.5,Y.arcade+0.1,48.5,9.4,"olive",6.8,14]
+    [-25.5,Y.arcade+0.1,42.5,13.8,"big",11.0,1],
+    [-32.5,Y.arcade+0.1,36.5,15.0,"olive",11.6,2],
+    [-40.5,Y.arcade+0.1,34.0,14.4,"big",11.2,3],
+    [-48.0,Y.arcade+0.1,37.0,15.0,"feather",11.6,4],
+    [-28.0,Y.arcade+0.1,28.5,13.4,"big",10.6,5],
+    [-35.0,Y.arcade+0.1,20.5,12.8,"olive",10.2,6],
+    [-44.5,Y.arcade+0.1,45.5,14.2,"big",11.4,8],
+    [-34.5,Y.arcade+0.1,47.0,14.0,"olive",11.2,9],
+    [-52.0,Y.arcade+0.1,27.0,13.6,"big",10.8,10],
+    [-26.5,Y.arcade+0.1,51.5,13.2,"olive",10.6,11],
+    [-53.5,Y.arcade+0.1,15.5,12.6,"feather",10.0,12],
+    [-19.0,Y.arcade+0.1,40.0,12.2,"big",9.6,13],
+    // Dense front garden, Front Lawn flanks, Verandah & East Arcade/Car Park screening canopies (03.jpg!)
+    [-12.5,Y.arcade+0.1,45.0,12.2,"big",9.8,15],
+    [-15.5,Y.arcade+0.1,55.5,11.0,"olive",8.8,21],
+    [-4.5,Y.arcade+0.1,46.5,10.8,"olive",8.4,16],
+    [3.5,Y.arcade+0.1,52.8,11.2,"big",8.8,17],
+    [40.5,Y.arcade+0.1,50.5,13.0,"big",10.0,18],
+    [40.0,Y.arcade+0.1,41.0,12.6,"olive",9.8,22],
+    [48.5,Y.arcade+0.1,49.0,12.5,"olive",9.6,19],
+    [72.5,Y.arcade+0.1,44.0,12.8,"big",10.0,20],
+    [76.0,Y.arcade+0.1,30.5,12.8,"olive",9.8,24]
   ];
   for(const [tx,ty,tz,th,kind,spread,s] of westPodiumWoods){
     gp.broadleaf(tx,ty,tz,th,{kind,spread,seed:100+s});
   }
   const westSlopeWoods=[
-    [-49.5,4.6,47.0,12.2,"big",8.8,21],
-    [-56.5,3.2,40.0,12.8,"olive",9.2,22],
-    [-59.0,2.2,28.0,12.4,"big",8.8,23],
-    [-61.0,1.4,16.0,11.8,"feather",8.4,24],
-    [-55.0,3.8,53.5,11.5,"big",8.4,25],
-    [-43.5,4.2,56.5,10.8,"olive",7.8,26],
-    [-33.5,4.6,59.0,9.8,"airy",7.0,27],
-    [-62.5,0.6,46.0,11.2,"big",8.2,28],
-    [-63.0,0.4,34.0,10.8,"olive",7.8,29],
-    [-58.5,1.8,58.5,10.2,"feather",7.4,30],
-    [-46.0,1.2,62.0,9.2,"big",7.2,31],
-    [-36.0,1.2,63.5,8.8,"olive",6.8,32],
-    [-27.0,1.4,64.0,8.2,"big",6.4,33]
+    [-49.5,4.6,47.0,13.8,"big",11.6,21],
+    [-57.5,3.0,39.0,14.2,"olive",11.8,22],
+    [-60.0,2.0,24.0,13.8,"big",11.6,23],
+    [-55.0,3.8,55.0,13.2,"big",11.2,25],
+    [-43.5,4.0,58.5,12.6,"olive",10.8,26],
+    [-32.5,4.0,60.5,11.6,"big",10.0,27],
+    [-63.5,0.6,45.0,13.0,"big",11.2,28],
+    [-45.0,1.2,63.0,10.8,"big",9.8,31],
+    // Dense East flank & Car Park Repulse Bay Road woodland screening (03.jpg right foreground!)
+    [82.5,3.6,36.0,13.6,"big",11.0,34],
+    [84.0,3.4,20.0,13.8,"olive",11.0,35],
+    [82.0,3.8,6.0,13.2,"big",10.4,36],
+    [78.0,2.2,47.0,12.2,"olive",10.0,37]
   ];
   for(const [tx,ty,tz,th,kind,spread,s] of westSlopeWoods){
     g.broadleaf(tx,ty,tz,th,{kind,spread,seed:140+s});
   }
 
-  // Dense Poolside, East Flank & Chinese Rockery Garden lush evergreens ON architectural podium decks (base!)
-  gp.broadleaf(-53.5,Y.poolDeck+0.12,-14.0,9.2,{kind:"big",spread:6.6,seed:201});
-  gp.broadleaf(-49.2,Y.poolDeck+0.12,-21.8,10.2,{kind:"olive",spread:7.2,seed:202});
-  gp.broadleaf(-38.5,Y.poolDeck+0.12,-22.5,9.5,{kind:"feather",spread:6.6,seed:206});
-  gp.broadleaf(-10.5,Y.poolDeck+0.12,-18.5,8.8,{kind:"olive",spread:6.2,seed:207});
-  gp.broadleaf(-56.5,Y.poolDeck+0.12,-4.5,8.2,{kind:"big",spread:5.8,seed:208});
-  gp.broadleaf(8.4,15.72,-3.8,8.6,{kind:"olive",spread:5.8,seed:203});
-  gp.broadleaf(20.4,15.72,-5.2,8.4,{kind:"big",spread:5.8,seed:204});
-  gp.broadleaf(9.2,15.72,-12.6,9.4,{kind:"feather",spread:6.2,seed:205});
-  gp.broadleaf(20.2,15.72,-12.4,9.0,{kind:"big",spread:6.0,seed:209});
-  // East flank dense greenery hugging east Marquee & east retaining wall (02/03.jpg right!)
-  gp.broadleaf(80.0,Y.arcade+0.12,15.0,10.5,{kind:"big",spread:7.2,seed:220});
-  gp.broadleaf(81.5,Y.arcade+0.12,36.5,10.0,{kind:"olive",spread:6.8,seed:221});
-  gp.broadleaf(76.5,Y.eastDeck+0.12,-4.0,7.5,{kind:"big",spread:5.6,seed:222});
+  // Dense Poolside, Middle Arcade, East Deck & Tower Piloti-Base screening trees (02.jpg & 03.jpg!)
+  gp.broadleaf(-53.5,Y.poolDeck+0.12,-14.0,11.4,{kind:"big",spread:8.8,seed:201});
+  gp.broadleaf(-48.5,Y.poolDeck+0.12,-21.8,12.2,{kind:"olive",spread:9.2,seed:202});
+  gp.broadleaf(-44.0,Y.poolDeck+0.12,-4.5,10.8,{kind:"big",spread:8.4,seed:214});
+  gp.broadleaf(-36.5,Y.poolDeck+0.12,-22.2,11.4,{kind:"feather",spread:8.6,seed:206});
+  gp.broadleaf(-18.5,Y.poolDeck+0.12,-8.0,10.4,{kind:"olive",spread:8.0,seed:215});
+  gp.broadleaf(-10.5,Y.poolDeck+0.12,-18.5,10.8,{kind:"olive",spread:8.2,seed:207});
+  gp.broadleaf(-56.5,Y.poolDeck+0.12,-4.0,10.8,{kind:"big",spread:8.2,seed:208});
+  gp.broadleaf(2.0,15.72,-4.2,10.6,{kind:"big",spread:8.2,seed:216});
+  gp.broadleaf(9.2,15.72,-3.8,10.4,{kind:"olive",spread:8.0,seed:203});
+  gp.broadleaf(20.4,15.72,-5.2,10.4,{kind:"big",spread:8.0,seed:204});
+  gp.broadleaf(10.5,15.72,-12.6,11.0,{kind:"feather",spread:8.4,seed:205});
+  gp.broadleaf(20.2,15.72,-12.4,10.8,{kind:"big",spread:8.2,seed:209});
+  // East retaining-wall deck & east Marquee flank dense foliage screening lower Nicholson base (02/03.jpg right!)
+  gp.broadleaf(30.5,Y.eastDeck+0.12,-2.2,9.8,{kind:"olive",spread:7.8,seed:217});
+  gp.broadleaf(52.5,Y.eastDeck+0.12,-2.2,9.8,{kind:"big",spread:7.8,seed:218});
+  gp.broadleaf(66.5,Y.eastDeck+0.12,-4.0,9.6,{kind:"olive",spread:7.6,seed:223});
+  gp.broadleaf(75.5,Y.eastDeck+0.12,-3.0,10.6,{kind:"big",spread:8.4,seed:222});
+  gp.broadleaf(79.5,Y.arcade+0.12,15.0,12.8,{kind:"big",spread:9.4,seed:220});
+  gp.broadleaf(80.5,Y.arcade+0.12,35.5,12.4,{kind:"olive",spread:9.2,seed:221});
   // Sparse rooftop shrubs beside Nicholson mechanical box (Finding #2, 02.jpg!)
   gp.broadleaf(48.5,Y.nichRoof+0.25,-14.2,2.6,{kind:"shrub",spread:2.8,seed:225});
   gp.broadleaf(51.2,Y.nichRoof+0.25,-14.8,2.2,{kind:"shrub",spread:2.4,seed:226});
@@ -179,11 +193,16 @@ window.repulseBayLandscape=(kit,ctx)=>{
     if(Math.round(x)%2===0) gp.fern(x+1.2,Y.eastDeck+0.12,-4.6,1.15,{fronds:8,seed:450+Math.round(x)});
   }
 
-  // Lush Tropical Planter Bed directly under Verandah Central Low-Slung Arch (07.jpg — clear of stairs!)
+  // Lush Tropical Planter Bed & Bushy Palm-Base Shrubs directly under Verandah Central Arch (07.jpg — clear of stairs & Probe 5 at x=18.12!)
   for(let i=0;i<13;i++){
     const px=15.1+i*0.50;
-    gp.clump(px,Y.arcade+0.50,45.92,i%3===0?"orange":"grass",0.72,{wide:1.3,seed:500+i});
-    if(i%2===0) gp.fern(px,Y.arcade+0.50,46.22,0.82,{fronds:8,seed:530+i});
+    gp.clump(px,Y.arcade+0.50,45.92,i%3===0?"orange":"grass",0.82,{wide:1.4,seed:500+i});
+    if(i%2===0) gp.fern(px,Y.arcade+0.50,46.22,0.95,{fronds:8,seed:530+i});
+  }
+  // Dense leafy understorey framing the lower trunks of the flanking Areca palm clusters (07.jpg!)
+  for(const [sx,sz,sh,s] of [[15.35,46.05,2.6,551],[15.95,46.15,2.1,552],[20.30,46.15,2.2,553],[20.88,46.05,2.7,554]]){
+    gp.fern(sx,Y.arcade+0.55,sz,sh*0.72,{fronds:10,seed:s});
+    gp.clump(sx,Y.arcade+0.55,sz+0.15,"grass",sh*0.55,{wide:1.3,seed:s+20});
   }
 
   // Finding #14 (05.jpg!): THICK CONTINUOUS CLIPPED MID-HEDGE running along Repulse Bay Rd Retaining Wall (y = 2.95..4.60 m!)
@@ -200,13 +219,13 @@ window.repulseBayLandscape=(kit,ctx)=>{
   );
   hMidBank.rotation.y=wallAng;
   ground.add(hMidBank);
-  for(let i=0;i<120;i++){
-    const t=(i+0.5)/120;
+  for(let i=0;i<90;i++){
+    const t=(i+0.5)/90;
     const hx=wallEdgeA[0]+(wallEdgeB[0]-wallEdgeA[0])*t+Math.sin(wallAng)*0.64;
     const hz=wallEdgeA[1]+(wallEdgeB[1]-wallEdgeA[1])*t+Math.cos(wallAng)*0.64;
-    for(let k=0;k<8;k++){
-      const ox=(hedgeRng()-0.5)*0.52, oy=2.95+hedgeRng()*1.58, oz=(hedgeRng()-0.25)*0.78;
-      g.clip(V(hx+ox,oy,hz+oz),V(0,0.45,0.88).normalize(),0.68,0.64+0.36*((oy-2.95)/1.58),hedgeRng,0.36);
+    for(let k=0;k<6;k++){
+      const ox=(hedgeRng()-0.5)*0.60, oy=2.95+hedgeRng()*1.58, oz=(hedgeRng()-0.25)*0.78;
+      g.clip(V(hx+ox,oy,hz+oz),V(0,0.45,0.88).normalize(),0.78,0.64+0.36*((oy-2.95)/1.58),hedgeRng,0.36);
     }
     if(i%6===0) g.clump(hx+Math.sin(wallAng)*0.45,0.28,hz+Math.cos(wallAng)*0.45,"grass",0.55,{seed:800+i});
   }
@@ -277,41 +296,30 @@ window.repulseBayLandscape=(kit,ctx)=>{
     }
   }
 
-  // Finding #20 & #23: DENSE REAR VIOLET HILL WOODLAND (0/0 on mapExterior, rich dense forest on viewer!)
+  // Finding #20 & #23: DENSE REAR VIOLET HILL WOODLAND (strictly < 19.5 m top on mapExterior -> terrain 0/0!)
+  // Wide lush crowns cover the rear ridge cleanly while staying comfortably within the 600k close triangle budget!
   const hillBaseTrees=[
-    [74.0,-24.0,9.5,"big",7.8,601],
-    [64.0,-32.0,9.5,"olive",8.2,602],
-    [52.0,-34.0,9.6,"big",8.4,603],
-    [38.0,-36.0,9.6,"feather",8.2,604],
-    [28.0,-44.0,9.8,"big",8.6,605],
-    [16.0,-52.0,9.6,"olive",8.4,606],
-    [4.0,-50.0,9.5,"big",8.2,607],
-    [70.0,-16.0,9.4,"olive",7.5,608],
-    [46.0,-44.0,9.6,"olive",8.2,609],
-    [22.0,-36.0,9.5,"big",7.8,610],
-    [0.0,-64.0,9.5,"feather",8.0,611],
-    [-4.0,-78.0,9.4,"big",7.8,612]
+    [72.0,-24.0,9.0,"big",10.4,601],
+    [58.0,-34.0,8.5,"olive",10.8,602],
+    [42.0,-38.0,8.2,"big",10.8,603],
+    [24.0,-44.0,8.0,"feather",10.8,604],
+    [8.0,-50.0,8.2,"big",10.4,605],
+    [66.0,-16.0,9.0,"olive",9.8,608],
+    [46.0,-48.0,8.0,"olive",10.6,609],
+    [16.0,-34.0,8.4,"big",10.0,610]
   ];
   for(const [tx,tz,th,kind,spread,s] of hillBaseTrees){
     const ty=Math.max(0.14,hillHeight(tx,tz)-0.35);
-    g.broadleaf(tx,ty,tz,th,{kind,spread,seed:s});
+    const clampedH=isViewer?th*1.45:Math.min(th,Math.max(3.5,19.2-ty));
+    g.broadleaf(tx,ty,tz,clampedH,{kind,spread,seed:s});
   }
   if(isViewer){
     const viewerHillTrees=[
-      [58.0,-44.0,14.5,"big",9.6,701],
-      [42.0,-54.0,15.5,"olive",10.0,702],
-      [24.0,-62.0,16.0,"big",10.2,703],
-      [8.0,-74.0,14.5,"feather",9.6,704],
-      [30.0,-70.0,15.0,"olive",9.4,705],
-      [48.0,-56.0,14.2,"big",9.4,706],
-      [68.0,-36.0,13.5,"olive",8.8,707],
-      [14.0,-42.0,13.8,"big",9.0,708],
-      [34.0,-30.0,13.2,"olive",8.6,709],
-      [18.0,-80.0,14.0,"big",9.2,710],
-      [40.0,-66.0,14.5,"feather",9.2,711],
-      [56.0,-52.0,13.8,"olive",8.8,712],
-      [76.0,-30.0,13.2,"big",8.6,713],
-      [-2.0,-40.0,13.5,"olive",8.6,714]
+      [54.0,-46.0,15.5,"big",11.8,701],
+      [34.0,-56.0,16.2,"olive",12.0,702],
+      [16.0,-64.0,16.0,"big",11.8,703],
+      [32.0,-72.0,15.2,"feather",11.4,704],
+      [68.0,-36.0,14.5,"olive",11.0,707]
     ];
     for(const [tx,tz,th,kind,spread,s] of viewerHillTrees){
       const ty=Math.max(0.14,hillHeight(tx,tz)-0.45);
@@ -438,25 +446,39 @@ window.repulseBayLandscape=(kit,ctx)=>{
     }
   }
 
-  // Finding #7 (07.jpg!): VERANDAH TWIN STAIRS 100% CLEAR!
-  // Multi-cane Areca/golden palm clusters planted STRICTLY in the ground planter boxes FLANKING the central arch
-  // (x in [15.1..16.0] and [20.2..21.1], clear of BOTH stairs [10.8..15.0]/[21.3..25.5] AND Probe 5 at x=18.12!)
+  // Zarad0X Fix #3 & Finding #7 (07.jpg!): VERANDAH TWIN STAIRS 100% CLEAR + BUSHY LUSH ARECA PALM THICKETS!
+  // Multi-cane golden/Areca palm thickets planted strictly in flanking ground planter beds (x in [14.8..16.2] & [20.0..21.4])
+  // with staggered LOW (2.0..3.6 m) + MID + TALL (6.8..8.8 m) canes so foliage fills from the planter up just like 07.jpg!
   const archClusterPalms=[
-    [15.20,Y.arcade+0.2,46.05,6.8,0.78,-0.02,0.03],
-    [15.55,Y.arcade+0.2,45.82,8.4,0.86, 0.01,0.04],
-    [15.92,Y.arcade+0.2,46.15,5.6,0.70, 0.02,0.05],
-    [20.30,Y.arcade+0.2,46.15,5.8,0.72,-0.02,0.05],
-    [20.68,Y.arcade+0.2,45.82,8.6,0.88,-0.01,0.04],
-    [21.02,Y.arcade+0.2,46.05,7.0,0.80, 0.02,0.03]
+    [14.92,Y.arcade+0.2,46.08,2.1,0.58,-0.03,0.06],
+    [14.95,Y.arcade+0.2,45.95,4.2,0.74,-0.02,0.05],
+    [15.18,Y.arcade+0.2,46.08,6.8,0.86,-0.02,0.03],
+    [15.48,Y.arcade+0.2,45.80,8.6,0.94, 0.01,0.04],
+    [15.65,Y.arcade+0.2,46.16,2.8,0.62, 0.01,0.06],
+    [15.72,Y.arcade+0.2,46.12,3.7,0.70, 0.02,0.06],
+    [15.96,Y.arcade+0.2,46.02,5.8,0.80, 0.02,0.05],
+    [16.18,Y.arcade+0.2,45.75,7.4,0.84, 0.01,0.04],
+    [20.05,Y.arcade+0.2,45.75,7.6,0.86,-0.01,0.04],
+    [20.28,Y.arcade+0.2,46.05,5.9,0.80,-0.02,0.05],
+    [20.42,Y.arcade+0.2,46.16,2.7,0.62,-0.01,0.06],
+    [20.50,Y.arcade+0.2,46.14,3.8,0.70,-0.02,0.06],
+    [20.72,Y.arcade+0.2,45.80,8.8,0.96,-0.01,0.04],
+    [21.02,Y.arcade+0.2,46.06,7.0,0.86, 0.02,0.03],
+    [21.24,Y.arcade+0.2,45.92,4.4,0.74, 0.02,0.05],
+    [21.28,Y.arcade+0.2,46.08,2.2,0.58, 0.03,0.06]
   ];
   for(const [px,py,pz,ph,sr,lx,lz] of archClusterPalms) addSculptedPalm(px,py,pz,ph,sr,lx,lz,false,true);
 
   // Tall Royal palms along Verandah flanking terraces, Courtyard north wall, Poolside & Car Park top terrace (03/06/09.jpg!)
   const porticoPalms=[
-    [4.4,Y.arcade,46.8,9.4,1.02,-0.04,0.03],
-    [7.6,Y.arcade,47.8,10.2,1.08,0.03,0.04],
-    [28.2,Y.arcade,47.8,9.8,1.06,0.03,0.03],
-    [32.0,Y.arcade,46.6,8.8,0.98,0.04,-0.02],
+    [1.2,Y.arcade,47.2,10.0,1.06,-0.03,0.04],
+    [4.4,Y.arcade,46.8,9.6,1.04,-0.04,0.03],
+    [7.6,Y.arcade,47.8,10.6,1.10,0.03,0.04],
+    [9.4,Y.arcade,46.2,8.8,0.96,0.02,0.04],
+    [26.8,Y.arcade,46.4,9.0,0.98,-0.02,0.04],
+    [28.6,Y.arcade,47.8,10.2,1.08,0.03,0.03],
+    [32.0,Y.arcade,46.6,9.2,1.02,0.04,-0.02],
+    [37.8,Y.arcade,47.0,9.4,1.00,0.03,0.03],
     // Dense clustering palms rising directly behind Car Park oval plaque parapet (Finding #20, 06.jpg!)
     [49.5,Y.arcade+0.2,49.8,7.6,0.92,-0.03,0.04],
     [52.8,Y.arcade+0.2,48.8,8.4,0.96, 0.02,0.03],
@@ -508,8 +530,9 @@ window.repulseBayLandscape=(kit,ctx)=>{
   // =========================================================================
   const R=window.HK_PROPS.roadside({hk,group:ground,seed:"repulse-bay"});
 
-  const centerLine=roadPts.map(([x,z])=>[x,z]);
-  R.line(centerLine,{y:0.24,color:"white",width:0.12,dash:2.4,gap:3.6});
+  // Trim road markings inward from the feathered West/East ends and omit outer south line so ZERO sharp lines float past faded asphalt!
+  const innerRoadPts=[[-46,73.2],[-30,73.2],[-8,71.0],[16,67.6],[44,61.0],[64,55.8]];
+  R.line(innerRoadPts,{y:0.24,color:"white",width:0.12,dash:2.4,gap:3.6});
   function offsetPath(pts,d){
     return pts.map(([x,z],i)=>{
       const a=pts[Math.max(0,i-1)], b=pts[Math.min(pts.length-1,i+1)];
@@ -517,9 +540,8 @@ window.repulseBayLandscape=(kit,ctx)=>{
       return [x+dz/l*d,z-dx/l*d];
     });
   }
-  R.line(offsetPath(roadPts,4.5),{y:0.24,color:"yellow",width:0.10});
-  R.line(offsetPath(roadPts,4.78),{y:0.24,color:"yellow",width:0.10});
-  R.line(offsetPath(roadPts,-4.6),{y:0.24,color:"white",width:0.12});
+  R.line(offsetPath(innerRoadPts,4.45),{y:0.24,color:"yellow",width:0.10});
+  R.line(offsetPath(innerRoadPts,4.73),{y:0.24,color:"yellow",width:0.10});
 
   // Pedestrian crossing stripes & yellow tactile plates at the Repulse Bay Road front grand staircase
   for(let k=0;k<6;k++){
@@ -529,9 +551,9 @@ window.repulseBayLandscape=(kit,ctx)=>{
   R.tactile(15.6,62.5,{y:0.32,count:10,turn:0.15});
 
   // Galvanized HK tubular pedestrian guardrails along north sidewalk curb
-  R.rail([[-52,67.8],[-24,67.6],[12.5,62.3]],{y:0.32});
+  R.rail([[-46,67.8],[-24,67.6],[12.5,62.3]],{y:0.32});
   R.rail([[23.5,60.7],[43.5,55.8]],{y:0.32});
-  R.rail([[64.0,50.3],[72.0,48.2]],{y:0.32});
+  R.rail([[64.0,50.3],[69.5,48.9]],{y:0.32});
 
   // HK street lighting columns strictly on north sidewalk
   const lampPts=[[-44,67.8,0.02],[-22,67.2,0.12],[2,63.8,0.15],[32,58.6,0.24],[64,50.0,0.26]];

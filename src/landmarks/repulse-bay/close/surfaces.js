@@ -25,18 +25,27 @@ window.repulseBaySurfaces=(kit,ctx)=>{
   const LOC="vec3 n=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz);vec3 p=hkPos;";
   const WALL="vec2 w=abs(n.y)>.65?p.xz:vec2(abs(n.x)>abs(n.z)?p.z:p.x,p.y);float fw=max(length(fwidth(w))*.7,1e-4),near=1.-smoothstep(.008,.055,fw);";
 
-  // 1. WAVY RESIDENTIAL TOWER CERAMIC MOSAIC TILE CLADDING + SIGNATURE 3x4 VENT-BLOCK PIERS (02/04/15.jpg!)
+  // 1. WAVY RESIDENTIAL TOWER CERAMIC MOSAIC TILE CLADDING + DEEP OVERHANG RIBBON SHADOWS (02/04/15.jpg!)
   function applyCeramicTile(mat,key,withVentBlocks){
-    hk.shader(mat,"rb-tile2-"+key,LOC+WALL+`
+    hk.shader(mat,"rb-tile3-"+key,LOC+WALL+`
       vec2 tSize=vec2(.22,.11), q=w/tSize, tf=fract(q);
       vec2 td=min(tf,1.-tf)*tSize;
       float joint=max(rbLine(td.x,.009,fw),rbLine(td.y,.008,fw))*near*.48;
       float tileVar=(rbH(floor(q))-.5)*.06*near;
-      float broad=.96+.07*rbV(w*vec2(.14,.18))+.025*(rbV(w*1.4)-.5);
-      float streak=smoothstep(.56,.94,rbV(vec2(w.x*1.5,w.y*.08)))*.065;
+      float broad=.92+.08*rbV(w*vec2(.14,.18))+.03*(rbV(w*1.4)-.5);
+      float streak=smoothstep(.54,.92,rbV(vec2(w.x*1.5,w.y*.08)))*.075;
       float k=broad*(1.+tileVar)*(1.-joint)*(1.-streak);
-      if(n.y<-.45) k*=.68;
-      else if(n.y>.55) k*=.90;
+      // Strong deep overhang ceiling shadow & cast drip shadow directly below every 2-storey curved ribbon!
+      if(n.y<-.45) k*=.48;
+      else if(n.y>.55) k*=.88;
+      else if(p.y>18.0 && abs(n.y)<.4){
+        float dupMod=mod(p.y-33.9,6.70);
+        // Darken recessed pier walls directly under each proud 2-storey horizontal wave spandrel
+        float underShadow=smoothstep(5.45,6.68,dupMod);
+        k*=1.-.30*underShadow;
+        // Slightly deepen vertical side cheek reveals facing into balcony pockets
+        if(abs(n.x)>.45) k*=.78;
+      }
       ${withVentBlocks?`
       // High-contrast 3x5 perforated square vent-block shadow grids on wide solid Harston/Nicholson piers (04.jpg!)
       if(abs(n.y)<.35 && n.z>.35 && p.y>34.0 && p.x>(-6.2)){
@@ -46,7 +55,7 @@ window.repulseBaySurfaces=(kit,ctx)=>{
           vec2 vg=vec2((bayMod-0.12)/.25, (flMod-0.68)/.30);
           vec2 vf=abs(fract(vg)-.5);
           float dotHole=(1.-smoothstep(.20,.32,max(vf.x,vf.y)))*(1.-smoothstep(.03,.24,fw));
-          k*=1.-.62*dotHole;
+          k*=1.-.58*dotHole;
         }
       }`:""}
       outgoingLight*=k;
@@ -55,20 +64,20 @@ window.repulseBaySurfaces=(kit,ctx)=>{
   applyCeramicTile(waveWhite,"white",false);
   applyCeramicTile(waveIce,"ice",true);
 
-  // Shaded recessed balcony ceilings & deep soffit reveals
-  hk.shader(waveSoffit,"rb-soffit-2",LOC+WALL+`
-    float k=.74+.09*rbV(w*.45)+.03*(rbV(w*2.6)-.5);
-    if(n.y<-.45) k*=.78;
+  // Deeply shadowed recessed balcony ceilings & overhangs (02/04.jpg!)
+  hk.shader(waveSoffit,"rb-soffit-3",LOC+WALL+`
+    float k=.54+.08*rbV(w*.45)+.03*(rbV(w*2.6)-.5);
+    if(n.y<-.45) k*=.72;
     outgoingLight*=k;
   `,{},NOISE);
 
-  // Signature steel-blue projecting wide balcony fronts
-  hk.shader(waveBlueBox,"rb-bluebox-2",LOC+WALL+`
+  // Muted dusty grey-blue projecting wide balcony fronts blending smoothly from afar (02/04.jpg!)
+  hk.shader(waveBlueBox,"rb-bluebox-3",LOC+WALL+`
     vec2 tSize=vec2(.20,.12), q=w/tSize, tf=fract(q);
     vec2 td=min(tf,1.-tf)*tSize;
-    float j=max(rbLine(td.x,.008,fw),rbLine(td.y,.008,fw))*near*.42;
-    float k=(.93+.11*rbV(w*.55))*(1.+(rbH(floor(q))-.5)*.07*near)*(1.-j);
-    if(n.y<-.4) k*=.64;
+    float j=max(rbLine(td.x,.008,fw),rbLine(td.y,.008,fw))*near*.36;
+    float k=(.90+.10*rbV(w*.55))*(1.+(rbH(floor(q))-.5)*.06*near)*(1.-j);
+    if(n.y<-.4) k*=.55;
     outgoingLight*=k;
   `,{},NOISE);
 
@@ -150,28 +159,27 @@ window.repulseBaySurfaces=(kit,ctx)=>{
       float rRoom=rgH(bay), rCurt=rgH(bay+31.7);
       float ux=fract((hkPos.x+64.)/1.625);
       float uy=fract((hkPos.y-16.5)/3.35);
-      // Deep shadowed recessed balcony opening: dark charcoal interior with subtle varied curtains & ceiling bounce
-      vec3 roomCol=mix(vec3(.018,.026,.035),vec3(.095,.090,.082),smoothstep(.35,.96,rRoom));
-      float ceilBand=smoothstep(.68,.92,uy);
-      roomCol=mix(roomCol,vec3(.14,.13,.12)*(.6+.5*rRoom),ceilBand*.45);
-      float hasCurt=step(.48,rCurt);
+      // Deep shadowed recessed balcony opening: strong dark overhang AO near top + subtle cool glass depth & curtains below
+      float overhangAO=mix(.16,1.0,smoothstep(.95,.32,uy));
+      vec3 roomCol=mix(vec3(.020,.034,.046),vec3(.082,.084,.080),smoothstep(.35,.96,rRoom))*overhangAO;
+      float hasCurt=step(.50,rCurt);
       float curtMask=hasCurt*(1.-smoothstep(.14,.32+.20*rCurt,abs(ux-.5)*2.));
       float pleat=.86+.14*sin(ux*34.);
-      roomCol=mix(roomCol,vec3(.22,.21,.19)*pleat,curtMask*.55);
+      roomCol=mix(roomCol,vec3(.18,.17,.16)*pleat*overhangAO,curtMask*.46);
       // Dark bronze/charcoal sliding door mullions
       float fwG=max(length(fwidth(hkPos.xy))*.7,1e-4);
       float stile=1.-smoothstep(.022,.038+fwG,min(ux,1.-ux)*1.625);
       float rail=1.-smoothstep(.025,.042+fwG,abs(uy-.78)*3.35);
       float mull=clamp(max(stile,rail),0.,1.);
-      roomCol=mix(roomCol,vec3(.025,.030,.035),mull*.90);
-      // Subtle dark-tinted coastal sky Fresnel reflection (NOT washed-out bright white/grey!)
+      roomCol=mix(roomCol,vec3(.022,.028,.034),mull*.90);
+      // Subtle dark-tinted coastal sky Fresnel reflection attenuated deep inside the balcony overhang
       vec2 skyUV=vec2(.5+atan(refl.z,refl.x)*.159155+dot(hkPos.xz,vec2(-refl.z,refl.x))*.0012,
         .45+.20*clamp(hkPos.y/135.,0.,1.)+refl.y*.16);
       skyUV+=vec2(rRoom-.5,.5-rCurt)*.004;
-      vec3 sky=texture2D(hkSky,skyUV).rgb*vec3(.36,.52,.68);
-      float fres=pow(1.-abs(dot(gn,inc)),3.2);
-      float fRefl=clamp((.14+.32*fres)*hkStrength*(1.-mull*.75),0.,.62);
-      outgoingLight=mix(roomCol*(.68+.38*hkStrength),sky,fRefl);
+      vec3 sky=texture2D(hkSky,skyUV).rgb*vec3(.34,.48,.62);
+      float fres=pow(1.-abs(dot(gn,inc)),3.4);
+      float fRefl=clamp((.10+.28*fres)*hkStrength*overhangAO*(1.-mull*.78),0.,.50);
+      outgoingLight=mix(roomCol*(.68+.34*hkStrength),sky,fRefl);
       #include <opaque_fragment>
     `);
   };
@@ -350,24 +358,47 @@ window.repulseBaySurfaces=(kit,ctx)=>{
     outgoingLight=c*lum;
   `,{},NOISE);
 
-  // Smooth multi-octave forest floor shader: moss, ferns, leaf-litter & weathered HK granite (ZERO square pixels up close!)
-  hk.shader(hillGreen,"rb-hillside-2",LOC+`
-    vec2 hp=p.xz;
-    float fwH=max(length(fwidth(hp))*.7,1e-4), nearH=1.-smoothstep(.01,.14,fwH);
-    float broad=rbV(hp*.08), mid=rbV(hp*.38+4.7), fine=rbV(hp*2.2+9.1), micro=rbV(hp*8.5), detailV=rbV(hp*26.0+3.7);
-    vec3 deepWood=vec3(.024,.064,.020);
-    vec3 fernMoss=vec3(.056,.115,.032);
-    vec3 leafLitter=vec3(.082,.072,.042);
-    vec3 rockOutcrop=vec3(.145,.138,.125)*(.76+.38*rbV(p.xz*1.4+p.y*.9)+.16*(detailV-.5)*nearH);
-    vec3 veg=mix(deepWood,fernMoss,clamp(broad*.45+mid*.35+fine*.20,0.,1.));
-    veg=mix(veg,leafLitter,smoothstep(.58,.86,rbV(hp*1.4+2.3))*.38);
-    float steep=1.-smoothstep(.42,.74,abs(n.y));
-    float rockMask=clamp(steep*.58+smoothstep(.62,.90,rbV(hp*.22+p.y*.16))*steep*.38,0.,0.78);
-    vec3 c=mix(veg,rockOutcrop,rockMask);
-    c*=.86+.22*micro+.16*(detailV-.5)*nearH;
-    float lum=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
-    outgoingLight=c*lum;
-  `,{},NOISE);
+  // Smooth multi-octave forest floor shader + soft organic map-edge feathering!
+  // Everywhere elevated (y > 0.02 m) sits inside vRbFade >= 0.72 -> alpha = 1.0 (100% SOLID OPAQUE, zero ghost walls!),
+  // while the flat ground-level outer organic apron fades smoothly into dark basemap dusk & alpha=0!
+  const isMapExt=(detail==="mapExterior");
+  hillGreen.transparent=true;
+  hillGreen.depthWrite=true;
+  {
+    const prevKey="rb-hillside-4-"+(isMapExt?"atlas":"viewer");
+    hk.shader(hillGreen,prevKey,LOC+`
+      vec2 hp=p.xz;
+      float fwH=max(length(fwidth(hp))*.7,1e-4), nearH=1.-smoothstep(.01,.14,fwH);
+      float broad=rbV(hp*.08), mid=rbV(hp*.38+4.7), fine=rbV(hp*2.2+9.1), micro=rbV(hp*8.5), detailV=rbV(hp*26.0+3.7);
+      vec3 deepWood=vec3(.020,.054,.016);
+      vec3 fernMoss=vec3(.048,.102,.028);
+      vec3 leafLitter=vec3(.074,.064,.038);
+      vec3 rockOutcrop=vec3(.136,.130,.118)*(.76+.38*rbV(p.xz*1.4+p.y*.9)+.16*(detailV-.5)*nearH);
+      vec3 veg=mix(deepWood,fernMoss,clamp(broad*.45+mid*.35+fine*.20,0.,1.));
+      veg=mix(veg,leafLitter,smoothstep(.58,.86,rbV(hp*1.4+2.3))*.38);
+      float steep=1.-smoothstep(.42,.74,abs(n.y));
+      float rockMask=clamp(steep*.58+smoothstep(.62,.90,rbV(hp*.22+p.y*.16))*steep*.38,0.,0.78);
+      vec3 c=mix(veg,rockOutcrop,rockMask);
+      c*=.86+.22*micro+.16*(detailV-.5)*nearH;
+      float lum=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
+      vec3 lit=c*lum;
+      ${isMapExt?`
+        float ef=pow(smoothstep(0.0,0.96,vRbFade),1.35);
+        outgoingLight=mix(vec3(.014,.032,.041),lit,ef);
+        diffuseColor.a*=smoothstep(0.0,0.82,vRbFade);
+      `:`
+        outgoingLight=lit;
+        diffuseColor.a*=smoothstep(0.0,0.52,vRbFade);
+      `}
+      if(diffuseColor.a<0.01) discard;
+    `,{},NOISE+"\nvarying float vRbFade;");
+    const oldHillCompile=hillGreen.onBeforeCompile;
+    hillGreen.onBeforeCompile=(s,r)=>{
+      oldHillCompile(s,r);
+      s.vertexShader="attribute float aFade;varying float vRbFade;\n"+s.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nvRbFade=aFade;");
+    };
+    hillGreen.customProgramCacheKey=()=>prevKey+"-afade";
+  }
 
   hk.shader(soilDark,"rb-soil-2",`
     vec2 sp=hkPos.xz;
@@ -412,19 +443,25 @@ window.repulseBaySurfaces=(kit,ctx)=>{
   });
   tennisBlue.map=tennisTex; tennisBlue.color.set(0xffffff); tennisBlue.needsUpdate=true;
 
-  // 6. OFFICIAL HK_PROPS.roadside & street MATERIALS FOR REPULSE BAY ROAD + FEATHERED ENDS!
+  // 6. OFFICIAL HK_PROPS.roadside & street MATERIALS FOR REPULSE BAY ROAD + FULL 3-SIDE DUSK-BLEND FEATHERING!
   const roadHelper=window.HK_PROPS.roadside({hk,group:kit.ground,seed:"repulse-bay-surf"});
-  const wornAsphalt=roadHelper.asphalt({along:"x",tone:1.02,lane:3.4});
+  const wornAsphalt=roadHelper.asphalt({along:"x",tone:1.00,lane:3.4});
   function featherRoadMat(baseMat,key){
     const m=baseMat.clone();
     const prev=baseMat.onBeforeCompile;
     m.transparent=true;
-    m.customProgramCacheKey=()=>(baseMat.customProgramCacheKey?baseMat.customProgramCacheKey():"std")+"-rbfade-"+key;
+    m.depthWrite=false;
+    m.customProgramCacheKey=()=>(baseMat.customProgramCacheKey?baseMat.customProgramCacheKey():"std")+"-rbfade3-"+key+(isMapExt?"-a":"-v");
     m.onBeforeCompile=s=>{
       if(prev) prev(s);
-      s.fragmentShader=s.fragmentShader.replace("#include <opaque_fragment>",`
-        float edgeFade=smoothstep((-61.0),(-50.0),hkPos.x)*(1.-smoothstep(65.0,77.0,hkPos.x));
-        diffuseColor.a*=edgeFade;
+      s.vertexShader="attribute float aFade;varying float vRbFade;\n"+s.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nvRbFade=aFade;");
+      s.fragmentShader="varying float vRbFade;\n"+s.fragmentShader.replace("#include <opaque_fragment>",`
+        ${isMapExt?`
+          outgoingLight=mix(vec3(.014,.032,.041),outgoingLight,smoothstep(0.0,0.72,vRbFade));
+          diffuseColor.a*=smoothstep(0.0,0.52,vRbFade);
+        `:`
+          diffuseColor.a*=smoothstep(0.0,0.42,vRbFade);
+        `}
         #include <opaque_fragment>
       `);
     };

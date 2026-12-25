@@ -21,19 +21,19 @@ window.buildRepulseBay=detail=>{
   // =========================================================================
   // 1. CALIBRATED ARCHITECTURAL & COLONIAL PALETTE (2012–2024 PHOTOS)
   // =========================================================================
-  const waveWhite=mat(0xe6eef2,.76,.02);       // Cool pearl-ice ceramic mosaic (De Ricou & Taggart)
-  const waveIce=mat(0xc3dceb,.76,.02);         // Signature pale ice-blue mosaic masonry (Harston & Nicholson)
-  const waveSoffit=mat(0x9cb0be,.88,.02);      // Deeply shaded recessed balcony ceilings & reveals
-  const waveBlueBox=mat(0x527a99,.68,.06);     // Signature steel-blue wide balcony fronts
-  const waveShade=mat(0xb8c8d4,.84,.02);       // Rear corridors, lift cores & ventilated annex walls
-  const dragonPeach=mat(0xe6beac,.78,.02);     // Signature blush-peach Dragon Gate barrel-vault frame
-  const holeYellow=mat(0xedd072,.74,.02);      // Rich warm butter-yellow semicircular balconies inside hole
-  const holeYellowWall=mat(0xe6cd7e,.78,.02);  // Warm butter-yellow recessed east window wall inside hole
-  const holeCream=mat(0xebd8cb,.78,.02);       // West Harston cheek wall cream-peach Juliet balconies
-  const pilotisWhite=mat(0xe4ebee,.82,.02);    // Tall circular structural pilotis & curved transfer beam
-  const retainStone=mat(0xb2b7b8,.88,.02);     // Curved-top 45-deg diagonal diamond-block retaining wall
+  const waveWhite=mat(0xcdd6dc,.80,.02);       // Subdued cool off-white ceramic mosaic (De Ricou & Taggart — 02/04.jpg)
+  const waveIce=mat(0xb9ccd8,.80,.02);         // Muted misty ice-blue mosaic masonry (Harston & Nicholson — 02/04.jpg)
+  const waveSoffit=mat(0x526472,.92,.02);      // Deeply shadowed recessed balcony ceilings & overhangs (02/04.jpg)
+  const waveBlueBox=mat(0x8598a6,.74,.04);     // Desaturated muted grey-blue balcony boxes blending from afar (02/04.jpg)
+  const waveShade=mat(0x9dafb9,.86,.02);       // Rear corridors, lift cores & ventilated annex walls
+  const dragonPeach=mat(0xdfb8a6,.80,.02);     // Signature blush-peach Dragon Gate barrel-vault frame
+  const holeYellow=mat(0xe6c96c,.76,.02);      // Warm butter-yellow semicircular balconies inside hole
+  const holeYellowWall=mat(0xdfc67a,.80,.02);  // Warm butter-yellow recessed east window wall inside hole
+  const holeCream=mat(0xe2cfc2,.80,.02);       // West Harston cheek wall cream-peach Juliet balconies
+  const pilotisWhite=mat(0xc9d1d6,.84,.02);    // Tall circular structural pilotis & curved transfer beam
+  const retainStone=mat(0xa6abad,.88,.02);     // Curved-top 45-deg diagonal diamond-block retaining wall
   const streetAshlar=mat(0x736b61,.92,.02);    // Weathered brown-grey granite ashlar lower street wall (05.jpg)
-  const ivyWallMat=mat(0xdce0d8,.88,.02);      // Ivy-blanketed tall white wall behind Chinese Garden (12.jpg)
+  const ivyWallMat=mat(0xd4d8d0,.88,.02);      // Ivy-blanketed tall white wall behind Chinese Garden (12.jpg)
 
   // Reconstructed 1920s Colonial Repulse Bay Hotel / The Verandah palette
   const colCream=mat(0xdfd5b8,.88,.01);        // Warm rough-cast colonial cream-ochre stucco
@@ -151,8 +151,8 @@ window.buildRepulseBay=detail=>{
     return 0.56*atten*Math.sin(pi*(x-22.8)/22.0);
   }
 
-  // Deep recessed balcony offset: 1.65 m deep shadowed loggia pocket in close tier (0.85 m in map tier)
-  const recZ=far?-0.85:-1.65;
+  // Deep recessed balcony offset: 2.25 m deep shadowed loggia pocket in close tier (1.30 m in map tier)!
+  const recZ=far?-1.30:-2.25;
 
   function addWaveVolume(grp,mFront,mBack,mSide,xa,xb,y0,y1,steps,zFrontOff=recZ,zBackOff=0){
     const xs=[];
@@ -402,14 +402,14 @@ window.buildRepulseBay=detail=>{
   box(body,waveShade,6.5,25.2,zBack(6.5)+2.8,20.0,13.6,3.2);
   box(body,resGlass,6.5,25.6,zBack(6.5)+4.5,14.0,5.2,0.3);
 
-  // --- 3C. 65% SOLID ICE-BLUE MOSAIC MASONRY: HEAVY 2-STOREY DUPLEX BANDS + EXACT 6 STOREYS ABOVE ARCH! ---
-  // De Ricou & Taggart (-61.4..-6.16): strong 2-storey wave spandrel rhythm (Finding #5!)
+  // --- 3C. DEEP BALCONY SHADOWS & CONTINUOUS PROUD CURVED HORIZONTAL WAVE SPANDRELS (02/04.jpg!) ---
+  // De Ricou & Taggart (-61.4..-6.16): bold continuous 2-storey horizontal ribbons projecting ahead of recessed piers!
   const floorStep=far?2:1;
   let fIdx=0;
   for(let y=17.4;y<132.2;y+=Y.fl*floorStep,fIdx++){
     const isMajor=far||(fIdx%2===0);
-    const hBand=far?1.45:(isMajor?1.18:0.52);
-    const zOut=isMajor?0.40:0.16;
+    const hBand=far?1.52:(isMajor?1.36:0.62);
+    const zOut=isMajor?0.64:0.24;
     if(y<119.5){
       addFrontSlab(body,waveWhite,waveSoffit,-61.4,-6.16,y,y+hBand,far?10:20,recZ-0.04,zOut);
     } else {
@@ -419,23 +419,23 @@ window.buildRepulseBay=detail=>{
   }
 
   // Harston, Dragon Gate Bridges & Nicholson (-6.16..76.4):
-  //   - Lower 4 storeys (k = 0..3): y = 33.9..47.3 (2 bold duplex bands)
+  //   - Lower 4 storeys (k = 0..3): y = 33.9..47.3 (2 bold proud curved duplex ribbons)
   //   - Mid 8 storeys + arch-springline band flanking hole (k = 4..12): y = 47.3..74.1 (ZERO vertical dark glass slits!)
-  //   - Upper EXACTLY 6 STOREYS above peach arch (k = 0..5, 3 BOLD TWO-STOREY DUPLEX BANDS!) + roof parapet!
+  //   - Upper EXACTLY 6 STOREYS above peach arch (k = 0..5, 3 bold continuous curved duplex ribbons!) + roof parapet!
   for(let k=0;k<4;k++){
     if(far&&k%2===1) continue;
     const y=Y.bridgeBot+k*Y.fl;
     const isMajor=far||(k%2===0);
-    const hBand=far?1.48:(isMajor?1.22:0.72);
-    const zOut=isMajor?0.42:0.30;
+    const hBand=far?1.54:(isMajor?1.38:0.68);
+    const zOut=isMajor?0.64:0.26;
     addFrontSlab(body,waveIce,waveSoffit,-6.16,76.4,y,y+hBand,far?12:24,recZ-0.04,zOut);
   }
   for(let k=4;k<=12;k++){
     if(far&&k%2===1) continue;
     const y=Y.bridgeBot+k*Y.fl;
     const isMajor=far||(k%2===0);
-    const hBand=far?1.48:(k===12?1.02:(isMajor?1.22:0.74));
-    const zOut=k===12?0.38:(isMajor?0.42:0.30);
+    const hBand=far?1.54:(k===12?1.08:(isMajor?1.38:0.70));
+    const zOut=k===12?0.48:(isMajor?0.64:0.26);
     addFrontSlab(body,waveIce,waveSoffit,-6.16,23.8,y,y+hBand,far?5:10,recZ-0.04,zOut);
     addFrontSlab(body,waveIce,waveSoffit,43.8,76.4,y,y+hBand,far?5:10,recZ-0.04,zOut);
   }
@@ -445,18 +445,18 @@ window.buildRepulseBay=detail=>{
     if(far&&k%2===1) continue;
     const y=Y.upperBot+k*flUp;
     const isMajor=far||(k%2===0);
-    const hBand=far?1.48:(isMajor?1.22:0.70);
-    const zOut=isMajor?0.42:0.28;
+    const hBand=far?1.54:(isMajor?1.38:0.66);
+    const zOut=isMajor?0.64:0.26;
     const atten=1.0-0.11*k;
     addFrontSlab(body,waveIce,waveSoffit,-6.16,76.4,y,y+hBand,far?12:28,recZ-0.04,zOut,x=>archWaveDy(x,atten));
   }
   // Crisp flat roof coping parapet at top of Nicholson & East Bridge (NO orange tile roof!)
-  addFrontSlab(roof,waveIce,waveSoffit,23.0,76.4,Y.upperBot+6*flUp,Y.nichRoof+0.62,far?10:22,-1.65,0.42,x=>archWaveDy(x,0.34));
+  addFrontSlab(roof,waveIce,waveSoffit,23.0,76.4,Y.upperBot+6*flUp,Y.nichRoof+0.62,far?10:22,-1.95,0.62,x=>archWaveDy(x,0.34));
   // Harston penthouse 4 storeys above Nicholson crest (x in [4.8, 23.2])
   for(let k=0;k<4;k++){
     const y=Y.nichRoof+k*3.10;
     const isMajor=(k%2===0);
-    addFrontSlab(body,waveIce,waveSoffit,4.8,23.2,y,y+(isMajor?1.12:0.50),6,recZ-0.04,isMajor?0.40:0.16);
+    addFrontSlab(body,waveIce,waveSoffit,4.8,23.2,y,y+(isMajor?1.26:0.56),6,recZ-0.04,isMajor?0.60:0.24);
   }
 
   // Articulated rear corridor floor ribbons & recessed service glazing on -Z facade (Finding #21!)
@@ -478,12 +478,12 @@ window.buildRepulseBay=detail=>{
     }
   }
 
-  // Wide solid tiled masonry structural piers (~65% solid masonry ratio!) + recessed secondary mullions!
-  const finDepth=far?1.15:1.92;
-  const finZOff=far?-0.30:-0.66;
-  const pierGeo=new T.BoxGeometry(1.24,1.0,finDepth);    // Wide solid mosaic masonry party-wall pier (with vent-blocks!)
-  const subPierGeo=new T.BoxGeometry(0.62,1.0,0.72);     // Crisp secondary masonry mullion pier
-  const boxBalGeo=new T.BoxGeometry(4.35,1.08,1.18);
+  // Deep vertical structural party-wall piers recessed cleanly BEHIND the proud +0.64 m curved horizontal wave ribbons!
+  const finDepth=far?1.42:2.32;
+  const finZOff=far?-0.52:-1.02;
+  const pierGeo=new T.BoxGeometry(1.16,1.0,finDepth);    // Deep recessed mosaic party-wall fin (front at zFront + 0.14)
+  const subPierGeo=new T.BoxGeometry(0.54,1.0,0.58);     // Recessed secondary masonry mullion (front at zFront + 0.07)
+  const boxBalGeo=new T.BoxGeometry(4.35,1.04,1.08);
   const nightWinGeo=new T.BoxGeometry(2.35,1.85,0.12);
   const dummy=new T.Object3D();
   const whitePiers=[], icePiers=[], whiteSub=[], iceSub=[], blueBoxesFar=[], warmWins=[], coolWins=[];
@@ -494,7 +494,7 @@ window.buildRepulseBay=detail=>{
   for(let x=-60.2;x<=75.6;x+=bayPitch,pIdx++){
     const ang=-Math.atan(waveSlope(x));
     const isMajorFin=far||(pIdx%2===0);
-    const z=zFront(x)+(isMajorFin?finZOff:-0.02);
+    const z=zFront(x)+(isMajorFin?finZOff:-0.22);
     if(x<-6.16){
       const yMin=16.5;
       const inSkyPortal=(x>-35.2&&x<-24.8);
@@ -520,8 +520,8 @@ window.buildRepulseBay=detail=>{
     for(const bx of blueCols){
       if(bx>23.2&&bx<44.4&&yb>=Y.holeBot-0.5&&yb<Y.upperBot-0.5) continue;
       const ang=-Math.atan(waveSlope(bx));
-      blueBoxCoords.push([bx,yb,zFront(bx)+0.66,ang]);
-      if(far) blueBoxesFar.push([bx,yb,zFront(bx)+0.62,ang]);
+      blueBoxCoords.push([bx,yb,zFront(bx)+0.56,ang]);
+      if(far) blueBoxesFar.push([bx,yb,zFront(bx)+0.54,ang]);
     }
   }
   // Upper 6 storeys above Dragon Gate arch (3 duplex bands: k = 0, 2, 4, aligned vertically!)
@@ -531,8 +531,8 @@ window.buildRepulseBay=detail=>{
     for(const bx of blueCols){
       const ang=-Math.atan(waveSlope(bx));
       const yb=ybBase+archWaveDy(bx,atten);
-      blueBoxCoords.push([bx,yb,zFront(bx)+0.66,ang]);
-      if(far) blueBoxesFar.push([bx,yb,zFront(bx)+0.62,ang]);
+      blueBoxCoords.push([bx,yb,zFront(bx)+0.56,ang]);
+      if(far) blueBoxesFar.push([bx,yb,zFront(bx)+0.54,ang]);
     }
   }
 
@@ -1255,91 +1255,87 @@ window.buildRepulseBay=detail=>{
     body.add(ov);
   }
 
-  // --- Contoured Natural Terrain & Tight Trimmed Road Skirt (TERRAIN RULE: 0 m² > 20 m on map & mapExterior!) ---
-  function addContouredSlope(grp,m,xMin,xMax,zMin,zMax,nx,nz,heightFn){
-    const pos=[], col=[], uv=[], idx=[];
-    const vColor=new T.Color();
-    for(let iz=0;iz<=nz;iz++){
-      const vz=iz/nz, z=zMin+(zMax-zMin)*vz;
-      for(let ix=0;ix<=nx;ix++){
-        const vx=ix/nx, x=xMin+(xMax-xMin)*vx;
-        const y=heightFn(x,z,vx,vz);
-        pos.push(x,y,z);
-        uv.push(x*0.08,z*0.08);
-        const n=0.5+0.5*Math.sin(x*0.14+Math.cos(z*0.11)*1.4)*Math.cos(z*0.13-x*0.07);
-        const shade=0.78+0.26*n+0.08*Math.min(1,y/18);
-        vColor.setRGB(shade*0.92,shade,shade*0.86);
-        col.push(vColor.r,vColor.g,vColor.b);
-      }
+  // --- UNIFIED ZERO-SIDEWALL HILLSIDE + ORGANIC FEATHERED MAP-BLENDING PERIMETER (TERRAIN = 0/0, ZERO CUT SLABS!) ---
+  // Repulse Bay Road polyline & helper for north curb edge (extends cleanly for silky fade on both ends)
+  const roadPts=[[-72,73.2],[-60,73.2],[-24,73.0],[24,66.0],[48,60.0],[76,52.6],[86,50.0]];
+  function roadZAt(x){
+    if(x<=roadPts[0][0]) return roadPts[0][1];
+    if(x>=roadPts[roadPts.length-1][0]) return roadPts[roadPts.length-1][1];
+    for(let i=0;i<roadPts.length-1;i++){
+      const [x0,z0]=roadPts[i],[x1,z1]=roadPts[i+1];
+      if(x>=x0&&x<=x1) return z0+(z1-z0)*(x-x0)/(x1-x0);
     }
-    const stride=nx+1;
-    for(let iz=0;iz<nz;iz++){
-      for(let ix=0;ix<nx;ix++){
-        const a=iz*stride+ix, b=a+1, c=a+stride, d=c+1;
-        idx.push(a,c,b, b,c,d);
-      }
-    }
-    const g=new T.BufferGeometry();
-    g.setAttribute("position",new T.Float32BufferAttribute(pos,3));
-    g.setAttribute("color",new T.Float32BufferAttribute(col,3));
-    g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
-    g.setIndex(idx);
-    g.computeVertexNormals();
-    m.vertexColors=true;
-    const mesh=new T.Mesh(g,m);
-    grp.add(mesh);
-    return mesh;
+    return roadPts[roadPts.length-1][1];
+  }
+  const sStep=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t);};
+  const sMin=(a,b,k=16.0)=>{const h=Math.max(0,Math.min(1,0.5+0.5*(b-a)/k));return b*(1-h)+a*h-k*h*(1-h);};
+
+  // Smooth organic rounded perimeter distance (guaranteed <= 0 well INSIDE the mesh box so ZERO straight cut borders exist!)
+  function outerDist(x,z){
+    const wob=3.2*Math.sin(x*0.055+z*0.048)+1.8*Math.cos(x*0.11-z*0.095);
+    const dWest=(x-(-89.0))+wob;
+    const dEast=(98.0-x)+wob;
+    const dNorth=(z-(-98.0))+wob;
+    // NE diagonal along hillside ridge behind Nicholson & Clubhouse
+    const dNE=((z+96.0)*76.0-(x-14.0)*58.0)/95.6+wob;
+    return sMin(sMin(dWest,dEast,18.0),sMin(dNorth,dNE,18.0),18.0);
+  }
+  function terrainFade(x,z){
+    const dOut=outerDist(x,z);
+    // South edge tucks cleanly beneath north sidewalk of Repulse Bay Road (ZERO green poking south of road!)
+    const dSouth=(roadZAt(x)-5.2)-z;
+    return sStep(0.0,22.0,dOut)*sStep(-2.2,4.5,dSouth);
   }
 
-  // Finding #23: Trim siteBasePoly cleanly behind Repulse Bay Road so NO stray green corners poke out south of road!
-  const siteBasePoly=[
-    [-64,-90],[6,-90],[82,-30],[84,32],[76,47],[46,56],[16,62],[-24,69],[-58,68],[-66,22]
-  ];
-  slabY(ground,hillGreen,siteBasePoly,-0.25,0.14);
-
-  // Softened Contoured West Woodland Bank sloping smoothly up to the ashlar west podium edge (Finding #23, 256°!)
-  addContouredSlope(ground,hillGreen,-66,-36,6,60,far?6:16,far?6:16,(x,z)=>{
-    const ex=Math.min(1,Math.max(0,(x+66)/12))*Math.min(1,Math.max(0,(-36-x)/6));
-    const ez=Math.min(1,Math.max(0,(z-6)/10))*Math.min(1,Math.max(0,(60-z)/10));
-    const bump=0.45*Math.sin(x*0.21)*Math.cos(z*0.19)+0.25*Math.sin((x+z)*0.31);
-    return 0.14+(5.85+bump)*Math.pow(ex*ez,0.52);
-  });
-
-  // Shared rear Violet Hill heightfield function (0/0 on map/mapExterior, full 30.5 m lush hill on viewer!)
-  const hillPeak=isViewer?30.5:9.2;
+  // Unified heightfield connecting Violet Hill DIRECTLY behind Harston/Nicholson/Taggart + smooth West/East wooded banks!
+  // CRITICAL: Elevations drop smoothly to y = 0.0 INSIDE the opaque inner zone (dOut >= 15 m), so 100% of elevated hills
+  // are SOLID OPAQUE (zero translucent ghost-tent views!), while the outer flat 0..22 m organic apron fades silkily into the dark map!
+  // Also cleanly excludes the West Car Park / Tennis Clubhouse box (x in [-82,-4], z in [-84,-39]) so ZERO hill clips through open parking bays!
+  const hillPeak=isViewer?38.0:13.8;
   function hillHeight(x,z){
-    const neEdge=((z+90)*76-(x-6)*60)/96.8;
-    if(neEdge<=0) return 0.14;
-    const neMask=Math.min(1,neEdge/14);
-    const ux=(x-6)/72, uz=(z+54)/38;
-    const r2=ux*ux+uz*uz;
-    if(r2>=1.0) return 0.14;
-    const southMask=Math.min(1,Math.max(0,(-18-z)/18));
-    const dome=Math.pow(1-r2,0.75)*southMask*neMask;
-    const ridge=0.14*Math.sin(x*0.09+z*0.07)+0.08*Math.cos(x*0.18-z*0.14);
-    const h=0.14+hillPeak*dome*(0.88+ridge);
-    return isViewer?h:Math.min(9.5,h);
+    const dOut=outerDist(x,z);
+    const dSouth=(roadZAt(x)-5.2)-z;
+    const elevEnv=sStep(14.0,32.0,dOut)*sStep(0.0,10.0,dSouth);
+    if(elevEnv<=0.001) return 0.0;
+    // Exclude West Car Park / Tennis Clubhouse footprint so hill never erupts through open white parking decks (03.jpg / 346°!)
+    const inAnnex=sStep(-85.0,-78.0,x)*sStep(0.0,-8.0,x)*sStep(-86.5,-80.0,z)*sStep(-31.0,-40.0,z);
+    const annexClear=1.0-inAnnex;
+    // 1. Rear Violet Hill rising smoothly right behind Harston, Dragon Gate & Nicholson (x >= -10, z < zBack(x) + 4)
+    //    and wrapping organically behind the north flank of the Tennis Clubhouse (z < -76)
+    const zb=zBack(Math.max(-61.4,Math.min(76.4,x)));
+    const eastRearSlope=sStep(-14.0,-2.0,x)*sStep(zb+4.0,zb-16.0,z);
+    const farNorthSlope=sStep(-76.0,-86.0,z)*sStep(-78.0,-58.0,x);
+    const rearSlope=Math.max(eastRearSlope,farNorthSlope*0.65)*annexClear;
+    const ridge=0.86+0.15*Math.sin(x*0.065+z*0.055)+0.08*Math.cos(x*0.14-z*0.12);
+    const rearH=hillPeak*rearSlope*elevEnv*ridge;
+    // 2. Gentle West wooded embankment hugging west podium wall (x = -56, y = 5.5 m) — strictly south of West Annex (z > -28)!
+    const wMask=sStep(-76.0,-56.5,x)*sStep(-36.0,-48.0,x)*sStep(-6.0,12.0,z)*sStep(64.0,48.0,z)*annexClear;
+    const westH=(5.55+0.38*Math.sin(x*0.21)*Math.cos(z*0.19))*wMask*elevEnv;
+    // 3. Gentle East wooded embankment hugging east podium flank (x = 78..84, y = 5.4 m)
+    const eMask=sStep(93.0,80.0,x)*sStep(68.0,77.0,x)*sStep(-14.0,4.0,z)*sStep(48.0,34.0,z);
+    const eastH=(5.35+0.32*Math.sin(x*0.22+z*0.18))*eMask*elevEnv;
+    const h=Math.max(0.05*elevEnv,rearH,westH,eastH);
+    return isViewer?h:Math.min(15.0,h);
   }
-  (function buildWatertightRearHill(){
-    const xMin=-64,xMax=82,zMin=-90,zMax=-16,nx=far?8:28,nz=far?8:20;
-    const pos=[], col=[], uv=[], idx=[];
+
+  // Build ONE seamless zero-sidewall contoured terrain sheet (replaces hard-cut siteBasePoly slab completely!)
+  (function buildFeatheredTerrain(){
+    const xMin=-96, xMax=104, zMin=-108, zMax=76;
+    const nx=far?22:48, nz=far?22:44;
+    const pos=[], col=[], uv=[], fadeAttr=[], idx=[];
     const vColor=new T.Color();
     for(let iz=0;iz<=nz;iz++){
-      const z0=zMin+(zMax-zMin)*iz/nz;
+      const z=zMin+(zMax-zMin)*iz/nz;
       for(let ix=0;ix<=nx;ix++){
-        let x=xMin+(xMax-xMin)*ix/nx, z=z0;
-        const signed=((x-6)*60-(z+90)*76)/96.8;
-        if(signed>0){
-          x-=signed*(60/96.8);
-          z+=signed*(76/96.8);
-        }
-        const isEdge=(ix===0||ix===nx||iz===0||iz===nz||signed>=0);
-        const y=isEdge?0.14:hillHeight(x,z);
+        const x=xMin+(xMax-xMin)*ix/nx;
+        const f=terrainFade(x,z);
+        const y=hillHeight(x,z);
         pos.push(x,y,z);
         uv.push(x*0.08,z*0.08);
-        const n=0.5+0.5*Math.sin(x*0.14+Math.cos(z*0.11)*1.4)*Math.cos(z*0.13-x*0.07);
-        const shade=0.76+0.26*n+0.08*Math.min(1,y/18);
-        vColor.setRGB(shade*0.90,shade,shade*0.84);
+        fadeAttr.push(f);
+        const n=0.5+0.5*Math.sin(x*0.13+Math.cos(z*0.11)*1.4)*Math.cos(z*0.12-x*0.07);
+        const shade=(0.74+0.28*n+0.08*Math.min(1,y/20))*(0.52+0.48*f);
+        vColor.setRGB(shade*0.86,shade,shade*0.80);
         col.push(vColor.r,vColor.g,vColor.b);
       }
     }
@@ -1347,6 +1343,8 @@ window.buildRepulseBay=detail=>{
     for(let iz=0;iz<nz;iz++){
       for(let ix=0;ix<nx;ix++){
         const a=iz*stride+ix, b=a+1, c=a+stride, d=c+1;
+        // Skip completely invisible exterior triangles beyond the fade margin
+        if(fadeAttr[a]<=0.001&&fadeAttr[b]<=0.001&&fadeAttr[c]<=0.001&&fadeAttr[d]<=0.001) continue;
         idx.push(a,c,b, b,c,d);
       }
     }
@@ -1354,45 +1352,127 @@ window.buildRepulseBay=detail=>{
     g.setAttribute("position",new T.Float32BufferAttribute(pos,3));
     g.setAttribute("color",new T.Float32BufferAttribute(col,3));
     g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
+    g.setAttribute("aFade",new T.Float32BufferAttribute(fadeAttr,1));
     g.setIndex(idx);
     g.computeVertexNormals();
     hillGreen.vertexColors=true;
+    // In distant map mode, smoothly blend the wide flat organic perimeter into dark basemap & alpha=0 so ZERO cut edges show!
+    if(far){
+      hillGreen.color.set(0x1b3317);
+      hillGreen.transparent=true;
+      hillGreen.depthWrite=true;
+      hillGreen.customProgramCacheKey=()=>"rb-hill-far-fade2";
+      hillGreen.onBeforeCompile=s=>{
+        s.vertexShader="attribute float aFade;varying float vRbFade;\n"+s.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nvRbFade=aFade;");
+        s.fragmentShader="varying float vRbFade;\n"+s.fragmentShader.replace("#include <opaque_fragment>",`
+          float ef=pow(smoothstep(0.0,0.96,vRbFade),1.35);
+          outgoingLight=mix(vec3(.014,.032,.041),outgoingLight,ef);
+          diffuseColor.a*=smoothstep(0.0,0.82,vRbFade);
+          if(diffuseColor.a<0.01) discard;
+          #include <opaque_fragment>
+        `);
+      };
+    }
     ground.add(new T.Mesh(g,hillGreen));
   })();
 
-  // Repulse Bay Road carriageway + continuous 3.2 m north concrete sidewalk strictly SOUTH of podiumPoly!
-  const roadPts=[[-60,73.2],[-24,73.0],[24,66.0],[48,60.0],[76,52.6]];
-  const roadMeshes=[], walkMeshes=[];
-  for(let i=0;i<roadPts.length-1;i++){
-    const [x0,z0]=roadPts[i],[x1,z1]=roadPts[i+1];
-    const len=Math.hypot(x1-x0,z1-z0);
-    const ang=-Math.atan2(z1-z0,x1-x0);
-    const rd=new T.Mesh(new T.BoxGeometry(len+2.2,0.22,10.6),roadMat);
-    rd.position.set((x0+x1)/2,0.13,(z0+z1)/2);
-    rd.rotation.y=ang;
-    ground.add(rd);
-    roadMeshes.push(rd);
-    const nx=-Math.sin(ang), nz=-Math.cos(ang);
-    const sw=new T.Mesh(new T.BoxGeometry(len+1.8,0.30,3.3),sidewalkMat);
-    sw.position.set((x0+x1)/2+nx*6.8,0.17,(z0+z1)/2+nz*6.8);
-    sw.rotation.y=ang;
-    ground.add(sw);
-    walkMeshes.push(sw);
+  // Continuous flush zero-sidewall Repulse Bay Road carriageway & north sidewalk ribbons!
+  // Smoothly drops & fades out along West end, East end, AND South outer edge into the dark basemap!
+  function buildFeatheredRibbon(yTop,dNorth,dSouth,fadeSouth,matRef){
+    const nU=far?18:36, nV=5;
+    // Sample polyline densely by arc-length parameter t in [0, 1]
+    const segLens=[]; let totalLen=0;
+    for(let i=0;i<roadPts.length-1;i++){
+      const l=Math.hypot(roadPts[i+1][0]-roadPts[i][0],roadPts[i+1][1]-roadPts[i][1]);
+      segLens.push(l); totalLen+=l;
+    }
+    function sampleRoad(dist){
+      let acc=0;
+      for(let i=0;i<segLens.length;i++){
+        if(dist<=acc+segLens[i]||i===segLens.length-1){
+          const u=Math.max(0,Math.min(1,(dist-acc)/segLens[i]));
+          const [x0,z0]=roadPts[i],[x1,z1]=roadPts[i+1];
+          const tx=(x1-x0)/segLens[i], tz=(z1-z0)/segLens[i];
+          // Outward north normal (-tz, tx) points toward building (-Z); south normal (tz, -tx) points toward +Z!
+          return {x:x0+(x1-x0)*u, z:z0+(z1-z0)*u, nx:tz, nz:-tx};
+        }
+        acc+=segLens[i];
+      }
+    }
+    const pos=[], uv=[], fadeAttr=[], idx=[];
+    for(let iu=0;iu<=nU;iu++){
+      const s=iu/nU, dist=s*totalLen;
+      const p=sampleRoad(dist);
+      const endFade=sStep(0.0,22.0,dist)*sStep(0.0,22.0,totalLen-dist);
+      for(let iv=0;iv<=nV;iv++){
+        const tv=iv/nV; // 0 = north edge (inner), 1 = south edge (outer)
+        const d=dNorth+(dSouth-dNorth)*tv;
+        // Normal points north (-Z) when d > 0, south (+Z) when d < 0
+        const px=p.x+p.nx*d, pz=p.z+p.nz*d;
+        const southMask=fadeSouth?(isViewer?sStep(1.0,0.82,tv):sStep(1.0,0.42,tv)):1.0;
+        const f=endFade*southMask;
+        const py=0.01+(yTop-0.01)*Math.pow(f,0.35);
+        pos.push(px,py,pz);
+        uv.push(dist*0.12,tv);
+        fadeAttr.push(f);
+      }
+    }
+    const st=nV+1;
+    for(let iu=0;iu<nU;iu++){
+      for(let iv=0;iv<nV;iv++){
+        const a=iu*st+iv, b=a+1, c=a+st, d=c+1;
+        idx.push(a,b,c, b,d,c);
+      }
+    }
+    const g=new T.BufferGeometry();
+    g.setAttribute("position",new T.Float32BufferAttribute(pos,3));
+    g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
+    g.setAttribute("aFade",new T.Float32BufferAttribute(fadeAttr,1));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    const mesh=new T.Mesh(g,matRef);
+    ground.add(mesh);
+    return mesh;
   }
+  if(far){
+    for(const [m,k] of [[roadMat,"road"],[sidewalkMat,"walk"]]){
+      m.transparent=true; m.depthWrite=false;
+      m.customProgramCacheKey=()=>"rb-far-ribbon-"+k;
+      m.onBeforeCompile=s=>{
+        s.vertexShader="attribute float aFade;varying float vRbFade;\n"+s.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nvRbFade=aFade;");
+        s.fragmentShader="varying float vRbFade;\n"+s.fragmentShader.replace("#include <opaque_fragment>",`
+          outgoingLight=mix(vec3(.014,.032,.041),outgoingLight,smoothstep(0.0,0.75,vRbFade));
+          diffuseColor.a*=smoothstep(0.0,0.55,vRbFade);
+          #include <opaque_fragment>
+        `);
+      };
+    }
+  }
+  const roadMeshes=[buildFeatheredRibbon(0.22, 5.2, -5.8, true, roadMat)];
+  const walkMeshes=[buildFeatheredRibbon(0.30, 8.6,  5.2, false, sidewalkMat)];
 
-  // Distant map tier lightweight trees ONLY (enriched West woodland coverage, ground trees strictly < 20 m -> terrain 0/0!)
+  // Distant map tier lush subtropical canopy screening the lower podium & rear hill (ground trees < 19.5 m -> terrain 0/0!)
   if(far){
     const farGroundTrees=[
-      [-28,Y.arcade,50,10.5],[-36,Y.arcade,42,11.0],[-44,Y.arcade,34,11.0],
-      [-50,Y.arcade,44,11.5],[-52,Y.arcade,26,10.0],[-30,Y.arcade,34,10.2],
-      [-38,Y.arcade,26,10.8],[-48,Y.arcade,18,10.2],[-24,Y.arcade,44,9.5],
-      [-42,Y.arcade,52,10.5],[-56,3.5,38,11.5],[-58,3.2,24,10.5]
+      [-28,Y.arcade,50,11.5],[-36,Y.arcade,42,12.0],[-44,Y.arcade,34,12.0],
+      [-50,Y.arcade,44,12.5],[-52,Y.arcade,26,11.5],[-30,Y.arcade,34,11.5],
+      [-38,Y.arcade,26,12.0],[-48,Y.arcade,18,11.5],[-24,Y.arcade,44,11.0],
+      [-42,Y.arcade,52,11.5],[-56,3.5,38,12.5],[-58,3.2,24,11.8],
+      [-62,2.2,48,11.5],[-48,2.5,58,11.2],[-34,2.8,60,10.8],[-16,Y.arcade,56,11.2],
+      [-6,Y.arcade,52,11.5],[4,Y.arcade,52,11.2],[82,3.5,36,11.5],[84,3.5,20,11.8],
+      [78,4.0,46,11.2],[70,Y.arcade,48,11.5],[58,Y.arcade,50,11.2],
+      // Rear Violet Hill wooded crowns on map (< 19.5 m elevation total!)
+      [68,6.5,-28,11.0],[54,7.5,-36,11.0],[38,8.0,-42,10.8],[20,8.2,-52,10.5],[4,7.5,-54,10.5]
     ];
     for(const [tx,ty,tz,th] of farGroundTrees) tree(ground,tx,ty,tz,th);
     const farPodiumTrees=[
-      [11.5,15.6,-4.2,9.0],[19.5,15.6,-5.8,8.5],[15.2,15.6,-11.5,9.5],
-      [-53.0,Y.poolDeck,-14.0,8.0],[-48.0,Y.poolDeck,-22.5,9.0],
-      [35.2,Y.arcade,49.4,15.0],[44.2,Y.arcade,50.4,12.0]
+      [11.5,15.6,-4.2,11.5],[19.5,15.6,-5.8,11.0],[15.2,15.6,-11.5,11.5],[2.0,15.6,-4.5,11.0],
+      [-53.0,Y.poolDeck,-14.0,10.5],[-48.0,Y.poolDeck,-22.5,11.5],[-28.0,Y.poolDeck,-20.0,10.5],
+      [-42.0,Y.poolDeck,-4.0,10.5],[-18.0,Y.poolDeck,-7.5,10.0],
+      [35.2,Y.arcade,49.4,15.5],[44.2,Y.arcade,50.4,13.5],[30.0,Y.arcade,48.0,12.0],
+      [40.0,Y.arcade,40.0,12.5],[56.0,Y.arcade,44.0,12.5],[74.0,Y.arcade,32.0,12.5],
+      [5.5,Y.arcade,47.5,11.5],[-12.0,Y.arcade,46.0,12.0],[30.0,Y.eastDeck,-2.0,10.5],
+      [48.0,Y.eastDeck,-3.0,10.5],[64.0,Y.eastDeck,-3.5,10.5],[74.0,Y.eastDeck,2.0,10.5]
     ];
     for(const [tx,ty,tz,th] of farPodiumTrees) tree(base,tx,ty,tz,th);
   }

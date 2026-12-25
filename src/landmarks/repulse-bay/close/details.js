@@ -297,10 +297,10 @@ window.repulseBayDetails=(kit,ctx)=>{
       g.translate(x,y,z);
       parts.push(g);
     };
-    addB(4.40,1.06,0.22, 0, 0.0, 0.48);     // wide steel-blue front parapet (4.4 m matching 02/04.jpg!)
-    addB(0.24,1.06,0.96,-2.08, 0.0, 0.0);   // west cheek return
-    addB(0.24,1.06,0.96, 2.08, 0.0, 0.0);   // east cheek return
-    addB(4.40,0.24,1.16, 0,-0.46,-0.02);    // recessed floor slab / shaded soffit
+    addB(4.40,1.02,0.22, 0, 0.0, 0.42);     // wide muted grey-blue front parapet tucked smoothly with wave ribbon
+    addB(0.22,1.02,0.88,-2.09, 0.0, 0.0);   // west cheek return
+    addB(0.22,1.02,0.88, 2.09, 0.0, 0.0);   // east cheek return
+    addB(4.40,0.22,1.06, 0,-0.44,-0.02);    // recessed floor slab / shaded soffit
     const pos=[], nor=[];
     for(const g of parts){
       pos.push(...g.attributes.position.array);

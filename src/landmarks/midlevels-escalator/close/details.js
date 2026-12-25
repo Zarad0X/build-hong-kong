@@ -1,28 +1,27 @@
 // Close-detail, HK_PROPS.roadside/street/garden & 7-piece Blender sculpted assembly for Central–Mid-Levels Escalator
-// Hero detailed streetscape segments:
-//   A. Cochrane St & Lyndhurst Terrace (QRC to Hollywood Rd, 2024-09 to 2025-02)
-//   B. SoHo Shelley St to Caine Rd (Hollywood Rd, Staunton St, Elgin St, Caine Rd, 2017-01 to 2025-01)
-// Upper Mid-Levels (south of Caine Rd to Conduit Rd 23E): complete 800m escalator + simple sloped streets, retaining walls & greenery.
+// Focused hero detailed streetscape: Central (100QRC / QRC) -> Cochrane St -> Lyndhurst Terrace -> Hollywood Rd (2024-09 to 2025-02).
+// Above Hollywood Rd (Shelley St -> Caine Rd -> Mosque St -> Robinson Rd -> Conduit Rd 23E): full 800m escalator + clean pale simplified context massing.
 // ZERO invented shop names: every text string is verified from dated Wikimedia Commons photographs in refs/; unread signs stay blank.
 window.mleMakeCloseMats=(T,hk,mat,repeatTex,detail)=>{
   const P=window.HK_PROPS||{};
   const st=P.street?P.street({hk,detail}):null;
   const rsSurf=P.roadside?P.roadside({hk,group:new T.Group(),seed:"midlevels-escalator-surf"}):null;
 
+  // Pale pinkish-grey weathered viaduct concrete matching 33_cochrane_2025_02.jpg & 42_lyndhurst_2025_02.jpg!
   const weatheredGirderTex=repeatTex(hk.canvas(256,256,(c,w,h)=>{
     const rng=hk.rng(40911);
-    c.fillStyle="#c6c2ba";c.fillRect(0,0,w,h);
-    for(let i=0;i<160;i++){
-      c.fillStyle=rng()<0.5?"rgba(76,72,64,0.09)":"rgba(232,229,220,0.08)";
+    c.fillStyle="#dcd0cc";c.fillRect(0,0,w,h);
+    for(let i=0;i<180;i++){
+      c.fillStyle=rng()<0.5?"rgba(116,92,88,0.10)":"rgba(244,234,230,0.10)";
       c.fillRect(rng()*w,rng()*h,8+rng()*28,12+rng()*36);
     }
-    for(let k=0;k<40;k++){
-      const x=rng()*w, len=h*(0.34+rng()*0.58), gw=2+rng()*6;
+    for(let k=0;k<44;k++){
+      const x=rng()*w, len=h*(0.36+rng()*0.58), gw=2+rng()*6;
       const sg=c.createLinearGradient(0,0,0,len);
-      sg.addColorStop(0,"rgba(52,50,44,0.28)");sg.addColorStop(1,"rgba(52,50,44,0)");
+      sg.addColorStop(0,"rgba(72,58,56,0.30)");sg.addColorStop(1,"rgba(72,58,56,0)");
       c.fillStyle=sg;c.fillRect(x,0,gw,len);
     }
-    c.fillStyle="rgba(60,58,52,0.28)";
+    c.fillStyle="rgba(88,74,72,0.28)";
     for(let x=0;x<w;x+=64) c.fillRect(x,0,2,h);
   }),1,1);
 
@@ -49,14 +48,14 @@ window.mleMakeCloseMats=(T,hk,mat,repeatTex,detail)=>{
   }),1,1);
 
   const soffitPanelTex=repeatTex(hk.canvas(256,256,(c,w,h)=>{
-    c.fillStyle="#98968f";c.fillRect(0,0,w,h);
+    c.fillStyle="#cbc2be";c.fillRect(0,0,w,h);
     const rng=hk.rng(707);
     for(let i=0;i<180;i++){
-      c.fillStyle=rng()<0.5?"rgba(64,62,56,0.10)":"rgba(205,202,194,0.08)";
+      c.fillStyle=rng()<0.5?"rgba(94,82,78,0.10)":"rgba(232,224,220,0.09)";
       c.fillRect(rng()*w,rng()*h,16+rng()*42,10+rng()*30);
     }
-    c.fillStyle="#4c4c48";c.fillRect(w*0.5-2,0,4,h);
-    for(let y=0;y<h;y+=64){c.fillStyle="#50504a";c.fillRect(0,y,w,3);c.fillStyle="#b2b0a8";c.fillRect(0,y+3,w,2);}
+    c.fillStyle="#786e6a";c.fillRect(w*0.5-2,0,4,h);
+    for(let y=0;y<h;y+=64){c.fillStyle="#7c726e";c.fillRect(0,y,w,3);c.fillStyle="#ded6d2";c.fillRect(0,y+3,w,2);}
   }),1,4);
 
   // Dark weathered broom-swept Shelley St concrete slope (38_shelley_2025_08.jpg — NO clean pale slab!)
@@ -196,54 +195,95 @@ window.mleMakeCloseMats=(T,hk,mat,repeatTex,detail)=>{
 
   function makeShopMat(kind){
     const tex=hk.canvas(256,256,(c,w,h)=>{
+      const rng=hk.rng(4100+kind*97);
       const bg=c.createLinearGradient(0,0,0,h);
       if(kind===0){
-        bg.addColorStop(0,"#241b14");bg.addColorStop(0.35,"#6d5236");bg.addColorStop(0.72,"#b8986c");bg.addColorStop(1,"#4c3e32");
+        // Warm shaded cha chaan teng / cafe interior
+        bg.addColorStop(0,"#1c1510");bg.addColorStop(0.32,"#4e3b28");bg.addColorStop(0.72,"#7c6244");bg.addColorStop(1,"#322820");
         c.fillStyle=bg;c.fillRect(0,0,w,h);
-        for(const lx of [0.24,0.52,0.80]){c.fillStyle="#fff2cc";c.beginPath();c.arc(w*lx,h*0.20,10,0,Math.PI*2);c.fill();}
-        c.fillStyle="#ede6d6";c.fillRect(22,h*0.30,w-44,34);
-        c.fillStyle="#3a281c";for(let i=0;i<5;i++) c.fillRect(30+i*42,h*0.35,28,4);
-        c.fillStyle="#7c4c2c";c.fillRect(16,h*0.64,w-32,20);c.fillStyle="#5a341c";c.fillRect(24,h*0.72,w-48,h*0.24);
-      }else if(kind===1){
-        bg.addColorStop(0,"#1e140e");bg.addColorStop(0.45,"#52321e");bg.addColorStop(1,"#2e1c10");
-        c.fillStyle=bg;c.fillRect(0,0,w,h);
-        c.fillStyle="#7a4e2c";for(let r=0;r<4;r++) for(let k=0;k<6;k++) c.fillRect(18+k*37,h*0.26+r*22,31,17);
-        c.fillStyle="#e2be68";for(let r=0;r<4;r++) for(let k=0;k<6;k++) c.fillRect(30+k*37,h*0.29+r*22,7,3);
-        c.fillStyle="#fff0c0";for(const lx of [0.30,0.70]){c.beginPath();c.arc(w*lx,h*0.16,12,0,Math.PI*2);c.fill();}
-        c.fillStyle="#8a603a";c.fillRect(12,h*0.68,w-24,h*0.28);
-      }else if(kind===2){
-        bg.addColorStop(0,"#161210");bg.addColorStop(0.40,"#44261c");bg.addColorStop(0.75,"#7e4a2c");bg.addColorStop(1,"#241a16");
-        c.fillStyle=bg;c.fillRect(0,0,w,h);
-        for(const lx of [0.22,0.42,0.62,0.82]){
-          const rd=c.createRadialGradient(w*lx,h*0.24,2,w*lx,h*0.24,36);
-          rd.addColorStop(0,"rgba(255,220,140,0.92)");rd.addColorStop(1,"rgba(255,180,80,0)");
-          c.fillStyle=rd;c.fillRect(w*lx-38,0,76,h*0.48);
+        for(const lx of [0.24,0.52,0.80]){
+          const rd=c.createRadialGradient(w*lx,h*0.18,2,w*lx,h*0.24,42);
+          rd.addColorStop(0,"rgba(255,236,184,0.85)");rd.addColorStop(1,"rgba(255,196,112,0)");
+          c.fillStyle=rd;c.fillRect(w*lx-44,0,88,h*0.48);
         }
-        c.fillStyle="#2a1c16";c.fillRect(18,h*0.46,w-36,8);c.fillRect(18,h*0.66,w-36,16);
-        c.fillStyle="#c89248";for(let i=0;i<8;i++) c.fillRect(28+i*25,h*0.36,8,24);
+        c.fillStyle="#2a1e16";c.fillRect(20,h*0.28,w-40,32);
+        c.fillStyle="#c8b89a";for(let i=0;i<5;i++) c.fillRect(28+i*42,h*0.33,26,4);
+        c.fillStyle="#5e3c24";c.fillRect(14,h*0.64,w-28,18);c.fillStyle="#3a2416";c.fillRect(20,h*0.72,w-40,h*0.24);
+      }else if(kind===1){
+        // Traditional Chinese herbalist / tea apothecary
+        bg.addColorStop(0,"#160f0a");bg.addColorStop(0.42,"#3e2618");bg.addColorStop(1,"#20140c");
+        c.fillStyle=bg;c.fillRect(0,0,w,h);
+        for(let r=0;r<5;r++) for(let k=0;k<7;k++){
+          c.fillStyle=(r+k)%2?"#5c3a20":"#4e301a";c.fillRect(16+k*32,h*0.24+r*19,28,15);
+          c.fillStyle="#c8a254";c.fillRect(26+k*32,h*0.27+r*19,7,3);
+        }
+        for(const lx of [0.30,0.70]){
+          const rd=c.createRadialGradient(w*lx,h*0.14,2,w*lx,h*0.18,44);
+          rd.addColorStop(0,"rgba(255,228,162,0.82)");rd.addColorStop(1,"rgba(255,180,88,0)");
+          c.fillStyle=rd;c.fillRect(w*lx-46,0,92,h*0.42);
+        }
+        c.fillStyle="#664428";c.fillRect(10,h*0.70,w-20,h*0.26);
+      }else if(kind===2){
+        // Moody dark wine bistro / boutique lounge
+        bg.addColorStop(0,"#12100e");bg.addColorStop(0.42,"#2e1e18");bg.addColorStop(0.78,"#4c3022");bg.addColorStop(1,"#181210");
+        c.fillStyle=bg;c.fillRect(0,0,w,h);
+        for(const lx of [0.22,0.50,0.78]){
+          const rd=c.createRadialGradient(w*lx,h*0.22,2,w*lx,h*0.26,38);
+          rd.addColorStop(0,"rgba(255,212,136,0.72)");rd.addColorStop(1,"rgba(255,168,72,0)");
+          c.fillStyle=rd;c.fillRect(w*lx-40,0,80,h*0.50);
+        }
+        c.fillStyle="#1e1612";c.fillRect(16,h*0.48,w-32,7);c.fillRect(16,h*0.68,w-32,14);
+        for(let i=0;i<14;i++){
+          c.fillStyle=i%3?"#6a4a2a":"#8e6438";
+          const bh=14+Math.floor(rng()*12);
+          c.fillRect(22+i*15,h*0.48-bh,6,bh);
+        }
       }else if(kind===3){
-        bg.addColorStop(0,"#2a2826");bg.addColorStop(0.35,"#c2bab0");bg.addColorStop(0.85,"#9a9288");bg.addColorStop(1,"#524d46");
+        // Shaded Central fashion / tailor boutique (muted taupe-grey, warm spot lighting)
+        bg.addColorStop(0,"#1e1e1c");bg.addColorStop(0.32,"#5a5650");bg.addColorStop(0.78,"#4a4640");bg.addColorStop(1,"#2a2824");
         c.fillStyle=bg;c.fillRect(0,0,w,h);
-        for(const lx of [0.26,0.50,0.74]){c.fillStyle="#fffaf0";c.fillRect(w*lx-14,h*0.14,28,6);}
-        c.fillStyle="#3a3e46";for(let i=0;i<6;i++) c.fillRect(26+i*34,h*0.38,20,66);
-        c.fillStyle="#d8d2c8";c.fillRect(36,h*0.76,w-72,18);
+        for(const lx of [0.24,0.50,0.76]){
+          const rd=c.createRadialGradient(w*lx,h*0.14,2,w*lx,h*0.26,46);
+          rd.addColorStop(0,"rgba(255,244,218,0.65)");rd.addColorStop(1,"rgba(255,232,190,0)");
+          c.fillStyle=rd;c.fillRect(w*lx-48,0,96,h*0.58);
+        }
+        c.fillStyle="#24272c";for(let i=0;i<7;i++) c.fillRect(22+i*31,h*0.36,16,68);
+        c.fillStyle="#6c665c";c.fillRect(28,h*0.76,w-56,16);
       }else if(kind===4){
-        bg.addColorStop(0,"#241c16");bg.addColorStop(0.30,"#8c6c4a");bg.addColorStop(0.75,"#d4b68c");bg.addColorStop(1,"#46382c");
+        // Warm bakery / patisserie
+        bg.addColorStop(0,"#1e1712");bg.addColorStop(0.32,"#624a34");bg.addColorStop(0.74,"#8e7252");bg.addColorStop(1,"#34281e");
         c.fillStyle=bg;c.fillRect(0,0,w,h);
-        c.fillStyle="#6c4e32";for(let x=0;x<w;x+=18) c.fillRect(x,h*0.18,5,h*0.44);
-        c.fillStyle="#f4ead4";c.fillRect(20,h*0.56,w-40,44);
-        c.fillStyle="#b87838";for(let i=0;i<6;i++) c.fillRect(28+i*33,h*0.66,22,12);
+        c.fillStyle="#4c3622";for(let x=0;x<w;x+=16) c.fillRect(x,h*0.18,4,h*0.40);
+        c.fillStyle="#b8a68c";c.fillRect(18,h*0.56,w-36,42);
+        c.fillStyle="rgba(32,22,14,0.34)";c.fillRect(18,h*0.56,w-36,8);
+        for(let i=0;i<10;i++){c.fillStyle=i%2?"#9a622e":"#7c4c22";c.fillRect(24+i*21,h*0.66,14,10);}
       }else{
-        bg.addColorStop(0,"#d8e2e8");bg.addColorStop(0.5,"#eef4f6");bg.addColorStop(1,"#bcc6cc");
+        // Shaded modern retail / pharmacy (NO stark white wall, dense fine shelving + shelf shadows!)
+        bg.addColorStop(0,"#262c32");bg.addColorStop(0.28,"#5a646c");bg.addColorStop(0.75,"#4a5258");bg.addColorStop(1,"#2a3036");
         c.fillStyle=bg;c.fillRect(0,0,w,h);
-        c.fillStyle="#ffffff";c.fillRect(18,12,w-36,16);
-        c.fillStyle="#c4d0d8";for(let r=0;r<3;r++) c.fillRect(18,h*0.30+r*42,w-36,6);
-        c.fillStyle="#8a9aa6";for(let k=0;k<4;k++) c.strokeRect(20+k*56,h*0.26,48,h*0.56);
+        c.fillStyle="rgba(255,248,230,0.72)";c.fillRect(20,14,w-40,10);
+        const pal=["#8a6c58","#687a86","#9a8668","#5c7264","#865c58","#a49c8e","#4c5660"];
+        for(let r=0;r<5;r++){
+          const sy=h*0.24+r*30;
+          c.fillStyle="rgba(16,20,24,0.45)";c.fillRect(16,sy+20,w-32,5);
+          c.fillStyle="#8a9298";c.fillRect(16,sy+18,w-32,3);
+          for(let x=20;x<w-24;){
+            const iw=5+Math.floor(rng()*8), ih=9+Math.floor(rng()*9);
+            c.fillStyle=pal[Math.floor(rng()*pal.length)];
+            c.fillRect(x,sy+18-ih,iw,ih);
+            x+=iw+2;
+          }
+        }
+        c.fillStyle="#343c44";c.fillRect(14,h*0.84,w-28,h*0.16);
       }
-      c.fillStyle="rgba(26,28,32,0.55)";for(let x=0;x<w;x+=85) c.fillRect(x,0,4,h);
+      // Subtle diagonal glass reflection sheen & interior depth framing
+      const refl=c.createLinearGradient(0,0,w,h);
+      refl.addColorStop(0,"rgba(180,205,222,0.12)");refl.addColorStop(0.45,"rgba(180,205,222,0.02)");refl.addColorStop(1,"rgba(18,22,28,0.28)");
+      c.fillStyle=refl;c.fillRect(0,0,w,h);
+      c.fillStyle="rgba(20,22,26,0.58)";for(let x=0;x<w;x+=85) c.fillRect(x,0,4,h);
     });
     const isCool=(kind===5||kind===3);
-    return mat(isCool?0xe4ecf0:0xe8d8c2,.42,.04,{map:tex,emissive:isCool?0xd8ecff:0xffd896,emissiveMap:tex,emissiveIntensity:isCool?0.48:0.54});
+    return mat(isCool?0xc8d2da:0xdecbb2,.40,.04,{map:tex,emissive:isCool?0xc6d8e8:0xffd896,emissiveMap:tex,emissiveIntensity:isCool?0.44:0.48});
   }
 
   // Official HK_PROPS.roadside & HK_PROPS.street world-space worn street surfaces (ZERO flat pale plates!)
@@ -549,7 +589,7 @@ window.mleDetails=(kit,M)=>{
       [  4.45,  48.10, -0.35, "Cochrane Street",     "閣 麟 街",      "43-37",  "17-13"  ],
       [ -8.25,  46.60,  3.02, "Wellington Street",   "威 靈 頓 街",   "98-114", "75-89"  ],
       [  6.60, -29.80,  1.57, "Gage Street",         "結 志 街",      "2-24",   "1-19"   ],
-      [  1.55, -39.20,  2.88, "Lyndhurst Terrace",   "擺 花 街",      "60-44",  "38-2"   ],
+      [  1.80, -46.80, -2.80, "Lyndhurst Terrace",   "擺 花 街",      "60-44",  "38-2"   ],
       [-14.50, -96.50, -0.30, "Hollywood Road",      "荷 李 活 道",   "32-58",  "15-39"  ],
       [ -9.40,-130.00,  1.57, "Shelley Street",      "些 利 街",      "14-20",  "15-29"  ],
       [ -9.40,-165.50,  3.10, "Staunton Street",     "士 丹 頓 街",   "18-36",  "15-33"  ],
@@ -990,14 +1030,17 @@ window.mleDetails=(kit,M)=>{
         c.font="700 72px 'Noto Serif TC','Songti TC',serif";c.fillText("行 藥 堂 回 春",w/2,h*0.40);
         c.font="italic 600 24px Georgia,serif";c.fillText("Good Spring Company Limited",w/2,h*0.80);
       },512,130,0.26);
-      // High sloped dark-plum canopy positioned strictly ABOVE the signboard (matching 33_cochrane_2025_02.jpg!)
-      spanBox(body,awningRed,-6.18,yG+4.98,66.6,-4.92,yG+4.78,66.6,5.9,0.08);
+      // High sloped dark-plum weathered cloth canopy with side valances & steel struts strictly ABOVE signboard (33_cochrane_2025_02.jpg!)
+      const plumAwning=kit.mat(0x4b2a34,.84,.04);hk.weathered(plumAwning,0.5,1.6);
+      spanBox(body,plumAwning,-6.18,yG+5.02,66.6,-4.82,yG+4.74,66.6,6.1,0.07);
+      bBox(body,plumAwning,-4.84,yG+4.64,66.6,0.05,0.22,6.1); // Hanging cloth front valance
+      for(const sz of [63.8,66.6,69.4]) spanBox(body,darkMetal,-6.18,yG+4.52,sz,-4.94,yG+4.74,sz,0.045,0.045);
       // Adjacent small shop #54-62: half-pulled silver corrugated roller shutter + blank dark fascia
       bBox(body,fac.shutterSilver,-5.96,yG+2.20,58.6,0.10,1.50,4.80);
       addBlankFascia(5.4,0.82,-5.82,yG+4.05,58.6,Math.PI/2,"#2a323c","#b8a068");
     }
 
-    // Cochrane Bldg 閣麟大廈 — 7-Eleven orange corner + King's Tailor + small shop (33_cochrane_2025_02.jpg!)
+    // Cochrane Bldg 閣麟大廈 — brightly stocked 7-Eleven orange corner + King's Tailor dark shutter + 1F display bays + ramped tile planter (33_cochrane_2025_02.jpg!)
     const paint711=(c,w,h)=>{
       c.fillStyle="#ffffff";c.fillRect(0,0,w,h);
       c.fillStyle="#f07820";c.fillRect(0,0,w,h*0.26);
@@ -1007,29 +1050,109 @@ window.mleDetails=(kit,M)=>{
       c.fillStyle="#d82028";c.textAlign="center";c.textBaseline="middle";c.font="900 72px system-ui,sans-serif";c.fillText("7",w/2,h*0.36);
       c.fillStyle="#008250";c.font="800 22px system-ui,sans-serif";c.fillText("ELEVEN",w/2,h*0.78);
     };
+    // Densely packed, warm-shaded HK 7-Eleven convenience store interior (fine multi-tier shelving + chiller + shelf shadows, ZERO pure-white backdrop or giant flat squares!)
     const paint711Int=(c,w,h)=>{
-      c.fillStyle="#e8f2f8";c.fillRect(0,0,w,h);c.fillStyle="#ffffff";c.fillRect(16,12,w-32,26);
-      for(let row=0;row<4;row++){
-        const sy=h*0.28+row*48;c.fillStyle="#c8d4dc";c.fillRect(24,sy+32,w-48,10);
-        const cols=["#d83838","#3888d8","#38a858","#e8a828","#8848b8"];
-        for(let k=0;k<14;k++){c.fillStyle=cols[(k+row)%5];c.fillRect(30+k*32,sy,22,30);}
+      const rng=hk.rng(7112025);
+      const bg=c.createLinearGradient(0,0,0,h);
+      bg.addColorStop(0,"#2a241e");bg.addColorStop(0.24,"#5c544a");bg.addColorStop(0.74,"#463e36");bg.addColorStop(1,"#241f1b");
+      c.fillStyle=bg;c.fillRect(0,0,w,h);
+      // Warm recessed fluorescent ceiling strips & soft downward wash
+      for(const lx of [0.18,0.50,0.82]){
+        const glow=c.createRadialGradient(w*lx,24,4,w*lx,52,96);
+        glow.addColorStop(0,"rgba(255,240,204,0.55)");glow.addColorStop(1,"rgba(255,220,160,0)");
+        c.fillStyle=glow;c.fillRect(w*lx-96,0,192,h*0.52);
+        c.fillStyle="#f6ebd2";c.fillRect(w*lx-44,12,88,9);
       }
-      c.fillStyle="#505860";c.fillRect(w*0.33,0,10,h);c.fillRect(w*0.66,0,10,h);
+      // Left & center convenience gondola aisles (5 fine densely packed tiers with cast underside shadows)
+      const packPal=["#8c3832","#466882","#567858","#b88a42","#7a5648","#c8beaa","#384654","#a85834","#6c645a","#4e6668"];
+      for(let r=0;r<5;r++){
+        const sy=h*0.22+r*34;
+        c.fillStyle="rgba(16,14,12,0.55)";c.fillRect(14,sy+24,w*0.64,7);
+        c.fillStyle="#8a8278";c.fillRect(14,sy+21,w*0.64,4);
+        for(let x=18;x<w*0.64+8;){
+          const iw=6+Math.floor(rng()*9), ih=11+Math.floor(rng()*11);
+          c.fillStyle=packPal[Math.floor(rng()*packPal.length)];
+          c.fillRect(x,sy+21-ih,iw,ih);
+          c.fillStyle="rgba(255,248,232,0.22)";c.fillRect(x+1,sy+21-ih+2,Math.max(2,iw-3),3);
+          x+=iw+1+(rng()<0.25?2:0);
+        }
+      }
+      // Right chilled drinks fridge cabinet (shaded interior + 5 tight bottle rows + dark fridge door mullions)
+      c.fillStyle="#242c34";c.fillRect(w*0.68,h*0.18,w*0.30,h*0.70);
+      for(let r=0;r<5;r++){
+        const sy=h*0.22+r*34;
+        c.fillStyle="#6c7a86";c.fillRect(w*0.69,sy+21,w*0.28,3);
+        for(let x=w*0.695;x<w*0.96;x+=9){
+          const bh=12+Math.floor(rng()*8);
+          c.fillStyle=packPal[Math.floor(rng()*packPal.length)];
+          c.fillRect(x,sy+21-bh,6,bh);
+        }
+      }
+      c.fillStyle="#181c20";c.fillRect(w*0.68,h*0.18,5,h*0.72);c.fillRect(w*0.83,h*0.18,5,h*0.72);
+      // Lower counter / magazine rack shadow + subtle exterior sky reflection + dark storefront mullions
+      c.fillStyle="#28221e";c.fillRect(0,h*0.84,w,h*0.16);
+      const refl=c.createLinearGradient(0,0,w*0.8,h);
+      refl.addColorStop(0,"rgba(186,210,228,0.16)");refl.addColorStop(0.5,"rgba(186,210,228,0.03)");refl.addColorStop(1,"rgba(14,16,20,0.24)");
+      c.fillStyle=refl;c.fillRect(0,0,w,h);
+      c.fillStyle="#20242a";c.fillRect(w*0.33,0,7,h);c.fillRect(w*0.66,0,7,h);
+    };
+    // Distinct warm dark-wood retail/bistro interior for Cochrane Bldg Stanley St Z+ frontage opposite 100QRC (ZERO repetition with 7-Eleven!)
+    const paintCochraneRetailInt=(c,w,h)=>{
+      const rng=hk.rng(33042025);
+      const bg=c.createLinearGradient(0,0,0,h);
+      bg.addColorStop(0,"#181512");bg.addColorStop(0.34,"#3c3024");bg.addColorStop(0.74,"#544434");bg.addColorStop(1,"#201a16");
+      c.fillStyle=bg;c.fillRect(0,0,w,h);
+      // Warm amber pendant pools along interior bays
+      for(const lx of [0.14,0.38,0.62,0.86]){
+        const rd=c.createRadialGradient(w*lx,h*0.24,3,w*lx,h*0.32,74);
+        rd.addColorStop(0,"rgba(255,214,142,0.68)");rd.addColorStop(1,"rgba(255,176,84,0)");
+        c.fillStyle=rd;c.fillRect(w*lx-76,0,152,h*0.66);
+        c.fillStyle="#322820";c.fillRect(w*lx-2,0,4,h*0.20);
+        c.fillStyle="#e8c884";c.beginPath();c.arc(w*lx,h*0.22,7,0,Math.PI*2);c.fill();
+      }
+      // Subtle timber vertical battens, recessed display shelving & counter silhouettes
+      c.fillStyle="rgba(26,20,16,0.45)";
+      for(let x=14;x<w-14;x+=18) c.fillRect(x,h*0.18,5,h*0.52);
+      for(let r=0;r<3;r++){
+        const sy=h*0.34+r*36;
+        c.fillStyle="#2c221a";c.fillRect(24,sy+18,w-48,5);
+        for(let x=32;x<w-36;x+=14){
+          const ih=9+Math.floor(rng()*10);
+          c.fillStyle=(x%28===0)?"#8a6a44":"#5c4836";
+          c.fillRect(x,sy+18-ih,7,ih);
+        }
+      }
+      c.fillStyle="#2a2018";c.fillRect(0,h*0.74,w,h*0.26);
+      c.fillStyle="#6c5238";c.fillRect(16,h*0.72,w-32,7);
+      const refl=c.createLinearGradient(0,0,w,h);
+      refl.addColorStop(0,"rgba(176,202,220,0.18)");refl.addColorStop(0.55,"rgba(176,202,220,0.03)");refl.addColorStop(1,"rgba(12,14,18,0.28)");
+      c.fillStyle=refl;c.fillRect(0,0,w,h);
+      c.fillStyle="#1c2026";for(const fx of [0.25,0.50,0.75]) c.fillRect(w*fx,0,7,h);
     };
     {
       const yC=gY(64.0);
       bBox(body,fac.orangeShop,5.68,yC+2.10,70.9,0.22,4.0,0.85); // 7-Eleven signature orange side wall (33!)
-      signPanel(body,5.6,0.88,5.64,yC+3.95,68.0,-Math.PI/2,paint711,420,96,0.48);
+      signPanel(body,5.4,3.1,5.72,yC+1.82,68.0,-Math.PI/2,paint711Int,512,280,0.42); // Shaded stocked 7-Eleven interior (33!)
+      bBox(body,fac.shutterDark,5.68,yC+1.70,62.3,0.12,3.10,4.60); // King's Tailor dark corrugated roller shutter (33!)
+      // Low stepped brown-tile planter wall running along Cochrane Bldg kerb (33_cochrane_2025_02.jpg!)
+      bBox(ground,tileTerra,5.15,yC+0.48,62.5,0.58,0.96,15.5);
+      bBox(ground,kerbGranite,5.15,yC+0.98,62.5,0.64,0.08,15.6);
+      // Distinct warm dark-wood retail/bistro interior on Cochrane Bldg Stanley St Z+ face (04-r8.jpg right foreground!)
+      signPanel(body,12.2,3.1,13.0,yC+1.82,71.28,0,paintCochraneRetailInt,512,260,0.38);
+      signPanel(body,5.6,0.88,5.64,yC+3.95,68.0,-Math.PI/2,paint711,420,96,0.56);
       signPanel(body,4.8,0.86,5.64,yC+3.95,62.3,-Math.PI/2,(c,w,h)=>{
         c.fillStyle="#1c2228";c.fillRect(0,0,w,h);c.strokeStyle="#c9a24c";c.lineWidth=6;c.strokeRect(6,6,w-12,h-12);
         c.fillStyle="#f0d484";c.textAlign="center";c.textBaseline="middle";
         c.font="italic 700 52px Georgia,serif";c.fillText("King's Tailor",w/2,h*0.52);
-      },420,96,0.26);
+      },420,96,0.32);
       addBlankFascia(4.8,0.82,5.64,yC+3.95,56.8,-Math.PI/2,"#224a38","#e2d4a8");
+      // 1F framed tailor/shop display panels above 7-Eleven & King's Tailor (blank artistic silhouettes, ZERO invented text!)
+      addBlankFascia(4.4,1.65,5.66,yC+5.95,62.3,-Math.PI/2,"#1e232a","#485260");
+      addBlankFascia(4.8,1.65,5.66,yC+5.95,68.0,-Math.PI/2,"#262c34","#586472");
       signPanel(body,2.8,0.72,5.66,yC+6.20,67.5,-Math.PI/2,(c,w,h)=>{
         c.fillStyle="#ece8de";c.fillRect(0,0,w,h);c.fillStyle="#24282e";c.textAlign="center";c.textBaseline="middle";
         c.font="700 54px 'Noto Serif TC','PingFang HK',serif";c.fillText("閣 麟 大 廈",w/2,h*0.52);
-      },320,96,0.16);
+      },320,96,0.18);
       // Wings Bldg blank individual shop fascias (ZERO invented names)
       const yW=gY(98.0);
       addBlankFascia(5.8,0.82,9.02,yW+4.10,88.2,-Math.PI/2,"#283a34","#d4c496");
@@ -1122,6 +1245,35 @@ window.mleDetails=(kit,M)=>{
     // LUSH / LUSH SPA, Cheung Hing 7-Eleven, LINLEE (42_lyndhurst_2025_02.jpg!)
     {
       const y0=gY(-21.0);
+      // LUSH moody dark wooden/charcoal interior behind dark tinted reflective glass (42_lyndhurst_2025_02.jpg!)
+      const paintLushInt=(c,w,h)=>{
+        const rng=hk.rng(422025);
+        const bg=c.createLinearGradient(0,0,0,h);
+        bg.addColorStop(0,"#101010");bg.addColorStop(0.38,"#1e1a16");bg.addColorStop(0.78,"#28211a");bg.addColorStop(1,"#12100e");
+        c.fillStyle=bg;c.fillRect(0,0,w,h);
+        // Subtle warm ceiling track spotlights casting narrow dim warm cones on dark timber displays
+        for(const lx of [0.18,0.42,0.66,0.86]){
+          const rd=c.createRadialGradient(w*lx,h*0.16,2,w*lx,h*0.36,64);
+          rd.addColorStop(0,"rgba(255,222,158,0.34)");rd.addColorStop(1,"rgba(255,180,90,0)");
+          c.fillStyle=rd;c.fillRect(w*lx-66,0,132,h*0.72);
+        }
+        const mutePal=["#584638","#6c5844","#465248","#7a5e44","#5a4a52","#726a5c","#3e3630"];
+        for(let row=0;row<4;row++){
+          const sy=h*0.24+row*40;
+          c.fillStyle="rgba(8,8,8,0.65)";c.fillRect(16,sy+24,w-32,6);
+          c.fillStyle="#3a2c20";c.fillRect(16,sy+20,w-32,5);
+          for(let x=22;x<w-28;){
+            const iw=7+Math.floor(rng()*10), ih=10+Math.floor(rng()*11);
+            c.fillStyle=mutePal[Math.floor(rng()*mutePal.length)];
+            c.fillRect(x,sy+20-ih,iw,ih);
+            x+=iw+3;
+          }
+        }
+        c.fillStyle="#161412";c.fillRect(0,h*0.80,w,h*0.20);
+        c.fillStyle="#101216";c.fillRect(w*0.33,0,10,h);c.fillRect(w*0.66,0,10,h);
+      };
+      signPanel(body,6.2,3.4,-6.88,y0+1.95,-21.0,Math.PI/2,paintLushInt,480,260,0.12);
+      signPanel(body,10.2,3.4,-13.2,y0+1.95,-25.00,Math.PI,paintLushInt,512,260,0.12);
       const paintLush=(c,w,h)=>{c.fillStyle="#1d2024";c.fillRect(0,0,w,h);c.fillStyle="#fff";c.textAlign="center";c.textBaseline="middle";c.font="800 84px system-ui,sans-serif";c.fillText("L U S H",w/2,h*0.52);};
       signPanel(body,4.6,1.05,-6.82,y0+4.55,-21.0,Math.PI/2,paintLush,420,110,0.40);
       signPanel(body,4.8,1.05,-13.2,y0+4.55,-25.08,Math.PI,paintLush,420,110,0.40);
@@ -1131,135 +1283,51 @@ window.mleDetails=(kit,M)=>{
       signPanel(body,1.30,1.20,-6.25,y0+7.8,-24.73,Math.PI,paintSpa,256,240,0.36);
 
       const y7=gY(-21.5);
-      signPanel(body,7.6,0.92,4.72,y7+4.04,-25.6,-Math.PI/2,paint711,512,96,0.52);
-      signPanel(body,5.2,0.92,8.35,y7+4.04,-30.56,Math.PI,paint711,420,96,0.52);
-      signPanel(body,7.8,3.2,4.80,y7+1.82,-25.6,-Math.PI/2,paint711Int,512,280,0.56);
+      signPanel(body,7.6,0.92,4.72,y7+4.04,-25.6,-Math.PI/2,paint711,512,96,0.56);
+      signPanel(body,5.2,0.92,8.35,y7+4.04,-30.56,Math.PI,paint711,420,96,0.56);
+      signPanel(body,7.8,3.2,4.80,y7+1.82,-25.6,-Math.PI/2,paint711Int,512,280,0.42);
+      signPanel(body,5.2,3.1,8.35,y7+1.80,-30.50,Math.PI,paint711Int,420,280,0.42);
+      // Red commercial lower-floor banner on blue Cheung Hing Bldg + green street newspaper kiosk (42_lyndhurst_2025_02.jpg!)
+      addBlankFascia(5.8,0.96,8.35,y7+15.6,-30.48,Math.PI,"#b82a24","#f2e6cc");
+      bBox(ground,awningGreen,3.5,y7+1.15,-31.4,1.9,2.2,1.5);
+      bBox(ground,darkMetal,3.5,y7+2.28,-31.4,2.15,0.12,1.75);
 
+      // LYNDHURST CORNER (42_lyndhurst_2025_02.jpg): 2-storey green LINLEE corner + adjacent sage-green shuttered bay + pale-lavender Lyndhurst Bldg above!
       const yL=gY(-41.0);
-      bBox(body,fac.shutterSilver,2.46,yL+1.55,-42.5,0.08,2.68,2.48); // Silver roller shutter (42!)
+      // LINLEE recessed silver shutters cleanly PROUD of innerDark reveal on BOTH street faces (Z- & X-) + festive red door trims (42!)
+      bBox(body,fac.shutterSilver,5.3,yL+1.65,-45.16,2.85,2.78,0.08);
+      bBox(body,fac.shutterSilver,2.64,yL+1.65,-42.4,0.08,2.78,2.65);
+      bBox(body,awningRed,3.72,yL+1.85,-45.21,0.18,1.55,0.04);
+      bBox(body,awningRed,6.88,yL+1.85,-45.21,0.18,1.55,0.04);
+      bBox(body,awningRed,2.59,yL+1.85,-43.8,0.04,1.55,0.18);
+      bBox(body,awningRed,2.59,yL+1.85,-41.0,0.04,1.55,0.18);
+      // Iconic yellow duck peeking from recessed window niche on LINLEE corner (X- face toward Cochrane!)
       const duckYel=kit.mat(0xf5c828,.42,.04), duckOrng=kit.mat(0xe86c20,.45,.04);
-      const duckS=new T.Mesh(new T.SphereGeometry(0.54,10,8),duckYel);duckS.position.set(Lx(5.4),yL+1.95,Lz(-39.68));body.add(duckS);
-      const duckH=new T.Mesh(new T.SphereGeometry(0.36,10,8),duckYel);duckH.position.set(Lx(5.4),yL+2.58,Lz(-39.65));body.add(duckH);
-      bBox(body,duckOrng,5.4,yL+2.48,-39.28,0.28,0.12,0.22);
+      const duckS=new T.Mesh(new T.SphereGeometry(0.48,10,8),duckYel);duckS.position.set(Lx(2.60),yL+1.90,Lz(-40.8));body.add(duckS);
+      const duckH=new T.Mesh(new T.SphereGeometry(0.32,10,8),duckYel);duckH.position.set(Lx(2.60),yL+2.46,Lz(-40.8));body.add(duckH);
+      bBox(body,duckOrng,2.26,yL+2.38,-40.8,0.22,0.12,0.24);
       const paintLinlee=(c,w,h)=>{
         c.fillStyle="#5eb348";c.fillRect(0,0,w,h);c.fillStyle="#e9ffdc";c.textAlign="center";c.textBaseline="middle";
         c.font="900 62px system-ui,sans-serif";c.fillText("LINLEE®",w/2,h*0.35);
         c.fillStyle="#ffffff";c.font="700 44px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("〈手打〉檸檬茶",w/2,h*0.74);
       };
-      signPanel(body,5.2,1.25,5.4,yL+3.85,-39.68,0,paintLinlee,420,128,0.44);
-      signPanel(body,5.2,1.25,2.48,yL+3.85,-42.5,-Math.PI/2,paintLinlee,420,128,0.44);
+      signPanel(body,4.8,1.25,5.3,yL+4.18,-45.12,Math.PI,paintLinlee,420,128,0.44); // Front Z- facing lyndhurst camera (42!)
+      signPanel(body,4.8,1.25,2.68,yL+4.18,-42.4,-Math.PI/2,paintLinlee,420,128,0.44); // Side X- facing Cochrane (42!)
+      signPanel(body,4.8,1.25,5.3,yL+4.18,-39.74,0,paintLinlee,420,128,0.44);
+      // Adjacent 2-storey sage-green shop rusty dark shutter directly behind Lyndhurst Terrace street sign (42_lyndhurst_2025_02.jpg!)
+      bBox(body,fac.shutterDark,10.6,yL+1.70,-45.58,4.20,3.10,0.10);
+      // Large clean pale billboard frame mounted on upper pale-lavender side wall above LINLEE (blank subtle graphic, ZERO fake text, 42!)
+      bBox(body,frameMetal,5.64,yL+13.8,-42.4,0.14,6.4,4.8);
+      addBlankFascia(4.5,6.0,5.54,yL+13.8,-42.4,-Math.PI/2,"#e8e6e0","#cdd1d6");
+      // Vertical stack of 4 detailed fan-grille ACs on brackets at the corner of pale-lavender Lyndhurst Bldg (42_lyndhurst_2025_02.jpg!)
+      for(let k=0;k<4;k++) bBox(body,acWhite,6.65,yL+6.2+k*1.12,-45.82,0.92,0.58,0.56);
       // Blank modern fascias on Lyndhurst Bldg & 34-36 Lyndhurst (ZERO invented text)
-      addBlankFascia(7.4,0.92,13.0,yL+4.05,-40.02,0,"#d6d0c2","#524c44");
+      addBlankFascia(7.4,0.92,13.0,yL+4.05,-39.68,0,"#d6d0c2","#524c44");
       const g2=new T.Group();g2.position.set(Lx(-30.4),0,Lz(-37.8));g2.rotation.y=-0.58;body.add(g2);
       signPanel(g2,5.4,0.72,0,gY(-37.0)+3.85,5.12,0,(c,w,h)=>{c.fillStyle="#ebe8e0";c.fillRect(0,0,w,h);c.fillStyle="#2e6844";c.fillRect(0,h-16,w,16);},256,64,0.20,false,true);
     }
 
-    // HERO SEGMENT B: SOHO SHELLEY ST, ELGIN ST & CAINE RD VERIFIED SHOPS + BREEZE-BLOCK TONG LAU (30/31/32/38/39/40/41/43!)
-    {
-      const y7e=gY(-218.0);
-      // 7-Eleven + urban: + EL CERDO corner (31/39/40/43!)
-      signPanel(body,7.2,0.92,2.7,y7e+3.95,-225.72,Math.PI,paint711,512,96,0.52);
-      signPanel(body,6.8,3.1,2.7,y7e+1.80,-225.65,Math.PI,paint711Int,512,280,0.52);
-      // Projecting 7-Eleven box sign at Elgin/Shelley corner (39_shelley_elgin_2025_01.jpg!)
-      bBox(body,frameMetal,-2.15,y7e+4.40,-225.3,1.05,0.95,0.16);
-      signPanel(body,0.98,0.88,-2.15,y7e+4.40,-225.20,0,paint711,256,220,0.48);
-      signPanel(body,0.98,0.88,-2.15,y7e+4.40,-225.40,Math.PI,paint711,256,220,0.48);
-      signPanel(body,2.8,0.68,5.6,y7e+5.25,-226.06,Math.PI,(c,w,h)=>{
-        c.fillStyle="#e8e4dc";c.fillRect(0,0,w,h);c.fillStyle="#181c22";c.textAlign="center";c.textBaseline="middle";
-        c.font="700 68px system-ui,sans-serif";c.fillText("urban:",w/2,h*0.52);
-      },256,84,0.16);
-      signPanel(body,4.6,0.88,9.2,y7e+3.95,-225.72,Math.PI,(c,w,h)=>{
-        c.fillStyle="#2a1c14";c.fillRect(0,0,w,h);c.strokeStyle="#c89e56";c.lineWidth=6;c.strokeRect(6,6,w-12,h-12);
-        c.fillStyle="#f4e8d0";c.textAlign="center";c.textBaseline="middle";
-        c.font="700 58px Georgia,serif";c.fillText("EL CERDO",w/2,h*0.52);
-      },384,96,0.26);
-
-      // Swatow Christian Church 基督教香港潮人生命堂 (39/41/43: vertical bronze facade chars + vertical red-on-white sign!)
-      signPanel(body,1.15,6.8,-9.64,y7e+10.5,-224.2,Math.PI/2,(c,w,h)=>{
-        c.fillStyle="#c98e82";c.fillRect(0,0,w,h);c.fillStyle="#482c18";c.textAlign="center";c.textBaseline="middle";
-        const chars=[..."基督教香港潮人生命堂"];
-        c.font="700 50px 'Noto Serif TC','PingFang HK',serif";
-        chars.forEach((ch,i)=>c.fillText(ch,w/2,38+i*((h-64)/chars.length)));
-      },128,640,0.14);
-      addVerifiedVerticalSign(-9.8,y7e+8.4,-225.4,1,0.78,3.60,"#f2efe8","#a42024","#b21c22","基督教香港潮人生命堂");
-
-      // Verified SoHo Shelley St projecting signs right next to Swatow Church (31/38/43_shelley_elgin_2023_02.jpg!):
-      // CAPO CENTRALE (black) & Sole Mio (warm yellow) projecting from the west/right Elgin-south building!
-      bBox(body,steelSatin,-10.9,gY(-236.5)+8.8,-236.8,1.2,0.04,0.04);
-      bBox(body,darkMetal,-10.1,gY(-236.5)+8.0,-236.8,1.55,1.70,0.14);
-      const paintCapo=(c,w,h)=>{
-        c.fillStyle="#18181a";c.fillRect(0,0,w,h);c.strokeStyle="#36383e";c.lineWidth=8;c.strokeRect(6,6,w-12,h-12);
-        c.fillStyle="#f4f2ea";c.textAlign="center";c.textBaseline="middle";
-        c.font="800 72px system-ui,sans-serif";c.fillText("CAPO",w/2,h*0.42);
-        c.fillStyle="#c83034";c.font="700 30px system-ui,sans-serif";c.fillText("CENTRALE",w/2,h*0.74);
-      };
-      signPanel(body,1.50,1.64,-10.1,gY(-236.5)+8.0,-236.71,0,paintCapo,256,280,0.28);
-      signPanel(body,1.50,1.64,-10.1,gY(-236.5)+8.0,-236.89,Math.PI,paintCapo,256,280,0.28);
-
-      bBox(body,steelSatin,-10.9,gY(-236.5)+5.8,-236.5,1.1,0.04,0.04);
-      bBox(body,woodSign,-10.15,gY(-236.5)+5.1,-236.5,1.25,1.45,0.12);
-      const paintSole=(c,w,h)=>{
-        c.fillStyle="#e2b82a";c.fillRect(0,0,w,h);c.strokeStyle="#8a2024";c.lineWidth=10;c.strokeRect(8,8,w-16,h-16);
-        c.fillStyle="#241c14";c.textAlign="center";c.textBaseline="middle";
-        c.font="italic 700 56px Georgia,serif";c.fillText("Sole Mio",w/2,h*0.50);
-      };
-      signPanel(body,1.20,1.40,-10.15,gY(-236.5)+5.1,-236.42,0,paintSole,220,256,0.26);
-      signPanel(body,1.20,1.40,-10.15,gY(-236.5)+5.1,-236.58,Math.PI,paintSole,220,256,0.26);
-
-      // Gritty 5F Breeze-Block (通花磚) Tong Lau at Elgin South (43_shelley_elgin_2023_02.jpg!):
-      // Twin full-height vertical concrete breeze-block stair screens + bright yellow & dark-green painted 1F shopfronts + timber bench!
-      const yElS=gY(-241.5);
-      bBox(body,fac.breezeBlock,-0.50,yElS+9.6,-238.2,0.24,10.8,2.4);
-      bBox(body,fac.breezeBlock,-0.50,yElS+9.6,-244.2,0.24,10.8,2.4);
-      bBox(body,fac.yellowShop,-0.52,yElS+2.05,-238.4,0.18,3.8,5.2);
-      bBox(body,fac.greenShop,-0.52,yElS+2.05,-244.6,0.18,3.8,5.8);
-      addBlankFascia(4.8,0.74,-0.56,yElS+3.95,-238.4,-Math.PI/2,"#c89c28","#262420");
-      addBlankFascia(5.2,0.74,-0.56,yElS+3.95,-244.6,-Math.PI/2,"#1e4a34","#dcd4b0");
-      // Timber street bench on Elgin/Shelley paved corner (43_shelley_elgin_2023_02.jpg!)
-      const yBn=gY(-235.6)+0.14;
-      bBox(ground,woodWarm,-1.7,yBn+0.44,-235.6,0.52,0.08,1.80);
-      bBox(ground,darkMetal,-1.7,yBn+0.22,-236.2,0.46,0.44,0.08);
-      bBox(ground,darkMetal,-1.7,yBn+0.22,-235.0,0.46,0.44,0.08);
-
-      // Caine Rd NORTH-SIDE (LEFT looking east in 32_caine_shelley.jpg!) BANK OF CHINA cleanly proud & above red top lintel (ZERO clipping!)
-      const yCaN=gY(-259.6);
-      signPanel(body,6.6,0.96,7.8,yCaN+4.48,-260.40,Math.PI,(c,w,h)=>{
-        c.fillStyle="#8a1826";c.fillRect(0,0,w,h);c.fillStyle="#ffffff";c.textAlign="center";c.textBaseline="middle";
-        c.font="700 44px 'Noto Sans TC','PingFang HK',sans-serif";c.fillText("中國銀行(香港)",w/2,h*0.36);
-        c.font="700 28px system-ui,sans-serif";c.fillText("BANK OF CHINA",w/2,h*0.76);
-      },512,112,0.30);
-      addBlankFascia(4.6,0.82,14.2,yCaN+4.44,-260.38,Math.PI,"#8c2224","#f0e4cc");
-      addBlankFascia(5.4,0.82,0.1,yCaN+4.26,-260.38,Math.PI,"#1c382a","#d4c8a2");
-      addBlankFascia(5.8,0.82,-15.0,yCaN+4.26,-260.38,Math.PI,"#32241c","#e2c48c");
-      addBlankFascia(5.8,0.82,-21.7,yCaN+4.26,-260.38,Math.PI,"#28303c","#c8ccd0");
-
-      // Caine Rd SOUTH-SIDE lush living vertical plant wall (32_caine_shelley.jpg — textured multi-species foliage + 3D protruding leaf clusters!)
-      const yCaS=gY(-276.8);
-      const gwTex=hk.canvas(512,256,(c,w,h)=>{
-        const rG=hk.rng(32017);
-        c.fillStyle="#182616";c.fillRect(0,0,w,h);
-        const greens=["#1d421e","#295826","#38702e","#4c8636","#649c42","#224a24","#78ad48","#183519"];
-        for(let i=0;i<680;i++){
-          const cx=rG()*w, cy=rG()*h, rx=8+rG()*18, ry=5+rG()*12;
-          c.save();c.translate(cx,cy);c.rotate((rG()-0.5)*1.4);
-          c.fillStyle=greens[Math.floor(rG()*greens.length)];
-          c.beginPath();c.ellipse(0,0,rx,ry,0,0,Math.PI*2);c.fill();
-          c.restore();
-        }
-        // Dark vertical planter pocket shading for living depth
-        for(let x=0;x<w;x+=42){c.fillStyle="rgba(12,18,10,0.22)";c.fillRect(x,0,4,h);}
-      });
-      gwTex.colorSpace=T.SRGBColorSpace;
-      const gwMat=new T.MeshStandardMaterial({map:gwTex,roughness:0.86,metalness:0.01});
-      bBox(body,darkMetal,9.8,yCaS+7.2,-276.66,12.8,3.85,0.22);
-      bBox(body,gwMat,9.8,yCaS+7.2,-276.50,12.4,3.55,0.18);
-      for(let row=0;row<4;row++) for(let col=0;col<10;col++){
-        const gx=4.0+col*1.28+(row%2)*0.30, gy=yCaS+5.55+row*0.86;
-        pushM(shrubMats,gx,gy,-276.24,col*0.7+row,1.22,1.10,0.62,0.28);
-      }
-    }
-
-    // Blank unlettered projecting HK vertical & horizontal lightboxes along Cochrane St & SoHo Shelley St (real sign density, ZERO fake names!)
+    // Blank unlettered projecting HK vertical & horizontal lightboxes along Hero Segment A (Central -> Hollywood Rd ONLY — ZERO upper clutter, ZERO fake names!)
     const blankSigns=[
       [-6.2, gY(60.5)+6.8,  60.5, 1, 0.85, 2.20, "#1c382a","#c9a854","#2e5a44"],
       [ 5.8, gY(61.0)+6.6,  61.0,-1, 1.55, 0.82, "#a82428","#f0e2c0","#c83834"],
@@ -1270,15 +1338,6 @@ window.mleDetails=(kit,M)=>{
       [-7.7, gY(-14.2)+7.2,-14.2, 1, 0.80, 2.05, "#60242e","#e2c47e","#863442"],
       [ 4.9, gY(-17.0)+6.8,-17.0,-1, 0.82, 2.10, "#243448","#d8c494","#3c526e"],
       [-8.2, gY(-51.5)+6.4,-51.5,-1, 1.50, 0.82, "#b42828","#f2e2c2","#d04238"],
-      [-10.0,gY(-132.0)+6.4,-132.0,1,1.48, 0.80, "#243c50","#dcc488","#3a5c76"],
-      [ 0.6, gY(-154.0)+6.0,-154.0,-1,0.80,1.98, "#822428","#eccf86","#a83438"],
-      [-10.2,gY(-175.0)+6.2,-175.0,1,1.45, 0.78, "#5e2832","#e8cf94","#803846"],
-      [-10.2,gY(-186.5)+7.4,-186.5,1,0.80, 2.05, "#245240","#dfd096","#34745c"],
-      [ 0.2, gY(-187.5)+6.4,-187.5,-1,0.82,2.05, "#283044","#d4a652","#3e4864"],
-      [-10.2,gY(-197.5)+6.2,-197.5,1,1.45, 0.78, "#4c3824","#e6cc8a","#6c5236"],
-      [-11.5,gY(-242.0)+6.8,-242.0,1,1.48, 0.80, "#542842","#ead08a","#74385c"],
-      [ -0.4,gY(-243.5)+6.6,-243.5,-1,0.82,2.10, "#224a38","#e2d49c","#346c52"],
-      [ -4.0,gY(-276.8)+6.4,-276.8,1,1.50, 0.82, "#243852","#e2d6b4","#385678"],
     ];
     for(const bs of blankSigns) addBlankProjectingSign(...bs);
 
@@ -1300,21 +1359,38 @@ window.mleDetails=(kit,M)=>{
     });
 
     // =======================================================================
-    // 11. ARCHITECTURAL CLUTTER (AC UNITS + BRACKETS, EXPOSED DRAINPIPES, CORRUGATED TIN CANOPIES!)
+    // 11. ARCHITECTURAL CLUTTER FOR HERO CENTRAL -> HOLLYWOOD RD (DETAILED AC FAN UNITS + BRACKETS, DRAINPIPES, CORRUGATED TIN CANOPIES!)
     // =======================================================================
     const acList=[], acDarkList=[], brkList=[], pipeWList=[], pipeDList=[], canopyTinList=[];
     const rngC=hk.rng(202502);
     const rustTinMat=kit.mat(0x6d6860,.74,.44);hk.weathered(rustTinMat,0.6,1.8);
     const pipePvcMat=kit.mat(0xd6d4cc,.62,.04);hk.weathered(pipePvcMat,0.4,1.2);
-    const acWeathMat=kit.mat(0xa8a69e,.68,.20);hk.weathered(acWeathMat,0.5,1.4);
+    // Textured realistic HK AC condenser casing with circular dark fan grille & side vent slats (NO blank white cubes!)
+    const makeACMat=(baseHex,seed)=>{
+      const tex=hk.canvas(128,128,(c,w,h)=>{
+        c.fillStyle=baseHex;c.fillRect(0,0,w,h);
+        c.strokeStyle="rgba(60,64,68,0.45)";c.lineWidth=4;c.strokeRect(3,3,w-6,h-6);
+        // Dark circular condenser fan grille
+        c.fillStyle="#24282c";c.beginPath();c.arc(w*0.40,h*0.52,h*0.33,0,Math.PI*2);c.fill();
+        c.strokeStyle="#5c6268";c.lineWidth=3;
+        for(let r=10;r<=38;r+=9){c.beginPath();c.arc(w*0.40,h*0.52,r,0,Math.PI*2);c.stroke();}
+        // Right-side louvered vent slats & grime top edge
+        c.fillStyle="#484e54";
+        for(let y=22;y<h-20;y+=10) c.fillRect(w*0.78,y,w*0.16,5);
+        c.fillStyle="rgba(42,38,34,0.22)";c.fillRect(0,0,w,12);
+      });
+      return kit.mat(0xffffff,.62,.24,{map:tex});
+    };
+    const acUnitMat=makeACMat("#cfd2cc",101);
+    const acUnitDarkMat=makeACMat("#a6a49c",202);
 
     function addAC(x,y,z,dirX,dirZ,ry=0){
       const arr=(rngC()<0.55)?acList:acDarkList;
-      const sx=0.46+rngC()*0.18, sy=0.34+rngC()*0.12, sz=0.44+rngC()*0.18;
+      const sx=dirX?(0.46+rngC()*0.16):(0.68+rngC()*0.18), sy=0.40+rngC()*0.14, sz=dirZ?(0.46+rngC()*0.16):(0.68+rngC()*0.18);
       pushM(arr,x+dirX*(sx*0.48),y,z+dirZ*(sz*0.48),ry,sx,sy,sz);
       // Twin dark steel L-brackets supporting AC condenser
-      pushM(brkList,x+dirX*(sx*0.44),y-sy*0.54,z+dirZ*(sz*0.44)-(dirX?0.18:0),ry,dirX?sx:0.05,0.04,dirZ?sz:0.05);
-      pushM(brkList,x+dirX*(sx*0.44),y-sy*0.54,z+dirZ*(sz*0.44)+(dirX?0.18:0),ry,dirX?sx:0.05,0.04,dirZ?sz:0.05);
+      pushM(brkList,x+dirX*(sx*0.44),y-sy*0.54,z+dirZ*(sz*0.44)-(dirX?0.22:0),ry,dirX?sx:0.05,0.045,dirZ?sz:0.05);
+      pushM(brkList,x+dirX*(sx*0.44),y-sy*0.54,z+dirZ*(sz*0.44)+(dirX?0.22:0),ry,dirX?sx:0.05,0.045,dirZ?sz:0.05);
     }
     function addDrainPipe(x,y0,y1,z,isWhite=true){
       const h=y1-y0;
@@ -1328,84 +1404,42 @@ window.mleDetails=(kit,M)=>{
       else pushM(canopyTinList,x,y,z+dirZ*depth*0.5,0,span,0.05,depth,dirZ*0.26,0);
     }
 
-    // Hero Segment A: Cochrane St & Lyndhurst Terrace clutter (33/35/36/42!)
-    // Exact 3 AC units on brackets strictly ABOVE Good Spring canopy (33_cochrane_2025_02.jpg!)
-    for(const az of [64.4, 66.6, 68.8]) addAC(-6.18,gY(66.5)+5.36,az,1,0);
-    for(let fl=1;fl<=4;fl++) for(const az of [55.4,58.8,61.6,65.2,68.4]) if(rngC()<0.78) addAC(-6.18,gY(62.0)+fl*3.4+1.35,az,1,0);
-    for(let fl=1;fl<=3;fl++) for(const az of [55.2,58.6,62.4,66.2,69.6]) if(rngC()<0.75) addAC(5.78,gY(64.0)+fl*3.4+1.35,az,-1,0);
+    // Hero Segment (Central -> Hollywood Rd ONLY, z >= -105) dense realistic HK ACs, pipes & canopies (33/35/36/42!)
+    // Exact 3 AC units on heavy brackets strictly ABOVE Good Spring canopy (33_cochrane_2025_02.jpg!)
+    for(const az of [64.4, 66.6, 68.8]) addAC(-6.18,gY(66.5)+5.48,az,1,0);
+    for(let fl=1;fl<=4;fl++) for(const az of [55.4,58.8,61.6,65.2,68.4]) if(rngC()<0.82) addAC(-6.18,gY(62.0)+fl*3.4+1.35,az,1,0);
+    for(let fl=1;fl<=3;fl++) for(const az of [55.2,58.6,62.4,66.2,69.6]) if(rngC()<0.80) addAC(5.78,gY(64.0)+fl*3.4+1.35,az,-1,0);
+    // 3 ACs tucked under viaduct beam above Cochrane Bldg 7-Eleven/King's Tailor (33_cochrane_2025_02.jpg!)
+    for(const az of [63.4, 65.8, 68.2]) addAC(5.78,gY(64.0)+7.65,az,-1,0);
     for(let fl=1;fl<=4;fl++) for(const az of [-15.2,-12.6,-9.8,-7.2,-3.8,0.2,3.8,6.2,9.4,11.0,14.2,15.6]) addAC((az<-6?-7.85:(az<7.4?-9.18:-9.45)),gY(az)+fl*3.15+1.45,az,1,0);
     for(let fl=1;fl<=3;fl++) for(const az of [-28.5,-24.6,-20.2,-15.8,-13.6]) addAC(4.88,gY(-21.5)+fl*3.3+1.40,az,-1,0);
-    for(let fl=1;fl<=6;fl++) for(const ax of [7.8,9.8,12.4,15.6]) if(rngC()<0.72) addAC(ax,gY(-41.0)+fl*3.3+1.35,-40.18,0,1); // Lyndhurst Bldg ACs (42!)
+    for(let fl=1;fl<=5;fl++) for(const ax of [7.8,10.4,13.4,16.2]) if(rngC()<0.82) addAC(ax,gY(-41.0)+6.6+fl*3.4,-45.42,0,-1); // Pale-lavender Lyndhurst Bldg Z- ACs (42!)
+    for(let fl=1;fl<=5;fl++) for(const ax of [7.8,10.6,13.6,16.2]) if(rngC()<0.72) addAC(ax,gY(-41.0)+6.6+fl*3.4,-39.78,0,1);
     for(let fl=1;fl<=4;fl++) for(const ax of [-18.4,-14.8,-11.2]) addAC(ax,gY(49.5)+fl*3.1+1.35,47.38,0,-1);
     for(let fl=1;fl<=3;fl++) for(const ax of [10.4,13.6,16.0]) addAC(ax,gY(34.0)+fl*3.1+1.35,41.52,0,1);
 
-    // Hero Segment B: SoHo Shelley St, Swatow Church, Elgin St & Caine Rd dense HK AC clutter (30/31/32/38/39/41/43!)
-    // Swatow Church ACs mounted along pink tile wall bays (39/41!)
-    for(const az of [-223.0,-218.2,-213.2,-208.4]) for(const fl of [0,1]) addAC(-9.78,gY(-218.0)+fl*3.6+2.2,az,1,0);
-    // urban:/7-Eleven corner tong lau ACs (39/40/43!)
-    for(let fl=1;fl<=3;fl++){
-      for(const ax of [0.8,4.6,8.8]) addAC(ax,gY(-218.0)+fl*3.1+1.3,-226.02,0,-1);
-      for(const az of [-223.2,-218.6,-214.0,-209.2]) addAC(-1.62,gY(-218.0)+fl*3.1+1.3,az,-1,0);
-    }
-    // Shelley St west & east old tong lau staggered ACs (30/31/38/43!)
-    for(let fl=1;fl<=4;fl++){
-      for(const az of [-112.0,-118.5,-128.5,-133.8,-140.2,-145.5,-153.5,-158.2,-172.0,-176.8,-183.2,-188.6,-195.0,-200.2,-238.5,-243.8,-251.0,-255.8]){
-        const wx=(az<-234)?-11.48:(az<-168?-10.18:-9.98);
-        if(rngC()<0.84) addAC(wx,gY(az)+fl*3.15+1.35,az,1,0);
-      }
-      for(const az of [-130.0,-137.5,-152.5,-157.8,-173.5,-178.8,-185.0,-189.8,-195.8,-200.8,-237.8,-241.5,-245.6,-251.2,-256.4]){
-        const ex=(az<-234)?-0.42:(az<-168?0.18:(az<-146?0.58:2.78));
-        if(rngC()<0.84) addAC(ex,gY(az)+fl*3.12+1.32,az,-1,0);
-      }
-    }
-    // Caine Rd north-side colourful tong lau row dense ACs (32_caine_shelley.jpg!)
-    for(let fl=1;fl<=4;fl++){
-      for(const ax of [5.2,8.4,11.6,15.0,-1.8,1.4,-23.6,-20.0,-16.4,-13.0]){
-        if(rngC()<0.84) addAC(ax,gY(-259.6)+fl*3.1+1.30,-259.62,0,-1);
-      }
-      for(const ax of [-23.8,-19.8,-15.8,-11.8]){
-        if(rngC()<0.75) addAC(ax,gY(-276.8)+fl*3.1+1.30,-276.78,0,1);
-      }
-    }
-
-    // Exposed vertical exterior drainpipes (white PVC & dark cast-iron) on Cochrane, Swatow Church, Shelley & Caine facades (30/31/33/38/41/43!)
+    // Exposed vertical exterior drainpipes (white PVC & dark cast-iron) on Central -> Hollywood Rd facades (33/36/42!)
     for(const [px,pz,h,wh] of [
       [-6.12, 69.8, 17.6, true ], [-6.12, 54.8, 17.6, false], [ 5.72, 70.6, 11.2, false], [ 5.72, 54.4, 11.2, true ],
       [-9.42, 16.2, 14.2, true ], [-9.32,  7.6, 15.8, false], [-9.12,  7.1, 17.6, false], [-9.12, -5.1, 17.6, true ],
       [-7.82,-11.4, 14.8, true ], [-7.62,-16.4, 13.0, false], [ 4.82,-13.0, 14.0, true ], [ 4.82,-29.8, 14.0, false],
-      [ 6.12,-40.3, 27.5, false], [17.45,-40.3, 27.5, true ],
-      // Shelley St west walls (right side looking up in 38_shelley_2025_08.jpg!) + iconic white PVC pipe on Swatow Church south corner (41/43!)
-      [-9.92,-121.4,13.4, false], [-9.92,-135.4,12.6, true ], [-9.92,-147.8,14.8, false], [-9.92,-160.2,13.6, true ],
-      [-10.12,-170.2,12.8,true ], [-10.12,-179.4,12.8,false], [-10.12,-181.2,15.2,true ], [-10.12,-190.8,15.2,false],
-      [-10.12,-192.6,12.2,true ], [-10.12,-202.2,12.2,false], [-9.70,-225.8,22.8,true ],  // Swatow Church white PVC pipe (41/43!)
-      [-11.42,-236.2,14.8,true ], [-11.42,-246.4,14.8,false], [-11.42,-257.8,13.8,true ],
-      // Shelley St east walls & Elgin breeze-block tong lau (30/31/43!)
-      [ 2.72,-126.8,12.8, true ], [ 0.52,-150.2,11.0, false], [ 0.12,-171.6,11.4, true ], [ 0.12,-181.0,11.4, false],
-      [ 0.12,-192.0,14.4, true ], [ 0.12,-202.8,12.6, false], [-1.52,-207.2,13.4, true ], [11.95,-225.7,13.4, false],
-      [-0.48,-236.0,15.2, true ], [-0.48,-247.4,15.2, false], [-0.48,-258.8,13.0, true ],
-      // Caine Rd south row pipes (32!)
-      [-25.1,-276.7,18.2, false], [-12.3,-276.7,18.2, true ], [-11.3,-276.7,15.8, false], [ 1.5,-276.7,15.8, true ], [17.1,-276.7,16.8, false],
+      [ 5.90,-45.4, 27.5, false], [17.45,-45.4, 27.5, true ], [ 6.12,-39.8, 27.5, false], [17.45,-39.8, 27.5, true ],
     ]){
       const yb=gY(pz);
       addDrainPipe(px,yb+0.2,yb+h,pz,wh);
     }
 
-    // Sloped weathered corrugated tin rain canopies above old tong lau windows & 1F shopfronts (30/31/33/38/43!)
+    // Sloped weathered corrugated tin rain canopies above old tong lau windows & 1F shopfronts (Central -> Hollywood Rd!)
     for(const [cx,fl,cz,dx,dz,sp] of [
-      [-6.2, 1, 66.6, 1, 0, 5.8], [-6.2, 1, 58.6, 1, 0, 5.2], [ 5.8, 1, 62.3,-1, 0, 4.6],
+      [-6.2, 1, 58.6, 1, 0, 5.2], [ 5.8, 1, 62.3,-1, 0, 4.6],
       [-9.5, 2, 14.2, 1, 0, 3.8], [-9.4, 1,  9.6, 1, 0, 3.8], [-9.2, 2, -2.5, 1, 0, 4.2],
       [-7.9, 1, -9.0, 1, 0, 4.2], [-7.7, 2,-14.2, 1, 0, 4.0], [ 4.9, 1,-17.0,-1, 0, 5.6],
-      [-10.0,1,-130.5,1, 0, 4.4], [-10.0,2,-142.5,1, 0, 5.2], [-10.0,1,-155.5,1, 0, 4.8],
-      [-10.2,1,-174.5,1, 0, 4.8], [-10.2,2,-186.0,1, 0, 5.4], [-10.2,1,-197.5,1, 0, 4.6],
-      [ 0.6, 1,-155.0,-1,0, 4.4], [ 0.2, 1,-176.2,-1,0, 4.8], [ 0.2, 2,-187.2,-1,0, 4.6],
-      [ 0.2, 1,-198.2,-1,0, 4.8], [-11.5,1,-241.2,1, 0, 5.4], [-11.5,2,-253.0,1, 0, 5.2],
-      [-0.4, 1,-238.4,-1,0, 4.8], [-0.4, 2,-244.6,-1,0, 5.4],
-      [ 7.8, 1,-259.6, 0,-1,6.0], [ 0.1, 1,-259.6, 0,-1,5.2], [-18.0,1,-259.6,0,-1,6.2], [-17.6,1,-276.8,0,1,6.4],
+      [11.6, 2,-45.4, 0,-1, 5.8],
     ]){
       addTinCanopy(cx,gY(cz)+fl*3.2+0.68,cz,dx,dz,sp);
     }
-    commitIM(body,new T.BoxGeometry(1,1,1),acWhite,acList);
-    commitIM(body,new T.BoxGeometry(1,1,1),acWeathMat,acDarkList);
+    commitIM(body,new T.BoxGeometry(1,1,1),acUnitMat,acList);
+    commitIM(body,new T.BoxGeometry(1,1,1),acUnitDarkMat,acDarkList);
     commitIM(body,new T.BoxGeometry(1,1,1),darkMetal,brkList);
     commitIM(body,new T.CylinderGeometry(1,1,1,8),pipePvcMat,pipeWList);
     commitIM(body,new T.CylinderGeometry(1,1,1,8),darkMetal,pipeDList);
@@ -1543,7 +1577,7 @@ window.mleDetails=(kit,M)=>{
 
       // Wall floodlights illuminating hero verified signs (Good Spring raised cleanly above high canopy!)
       for(const [fx,fy,fz,hdg] of [
-        [-6.15, gY(66.5)+5.06, 66.6, Math.PI/2], [-8.95, gY(4.8)+4.35, 4.8, Math.PI/2],
+        [-6.15, gY(66.5)+5.22, 66.6, Math.PI/2], [-8.95, gY(4.8)+4.35, 4.8, Math.PI/2],
         [-11.1, gY(27.5)+5.30, 27.8, Math.PI/2],
       ]) rs.floodlight(Lx(fx),fy,Lz(fz),hdg,0.72);
 

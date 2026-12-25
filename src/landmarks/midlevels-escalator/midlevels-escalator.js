@@ -102,15 +102,15 @@ window.buildMidlevelsEscalator=detail=>{
   const cm=(!far&&window.mleMakeCloseMats)?window.mleMakeCloseMats(T,hk,mat,repeatTex,detail):null;
   const fac=cm?cm.fac:null;
 
-  // C. Warm milky-white frosted translucent polycarbonate vault wit
+  // C. Warm glowing butter-yellow translucent polycarbonate barrel-va
   const polyVaultTex=repeatTex(hk.canvas(256,256,(c,w,h)=>{
     const g=c.createLinearGradient(0,0,w,0);
-    g.addColorStop(0,"#ddd9cd");g.addColorStop(0.16,"#f4f0e4");g.addColorStop(0.5,"#fcf8ee");
-    g.addColorStop(0.84,"#f4f0e4");g.addColorStop(1,"#ddd9cd");
+    g.addColorStop(0,"#dfd092");g.addColorStop(0.18,"#f7eab0");g.addColorStop(0.5,"#fdf5c8");
+    g.addColorStop(0.82,"#f7eab0");g.addColorStop(1,"#dfd092");
     c.fillStyle=g;c.fillRect(0,0,w,h);
     for(let y=0;y<h;y+=24){
-      c.fillStyle="rgba(98,94,86,0.34)";c.fillRect(0,y,w,3);
-      c.fillStyle="rgba(255,252,242,0.55)";c.fillRect(0,y+3,w,2);
+      c.fillStyle="rgba(78,70,52,0.44)";c.fillRect(0,y,w,3);
+      c.fillStyle="rgba(255,250,220,0.58)";c.fillRect(0,y+3,w,2);
     }
   }),1,8);
 
@@ -122,33 +122,56 @@ window.buildMidlevelsEscalator=detail=>{
     c.fillStyle="#dad4c8";c.fillRect(0,0,w,7);
   }),2,1);
 
-  // E. Varied multi-pane HK casement windows, curtain walls & 6 DIV
-  const makeWinTex=(seed,warm)=>{
+  // E. Varied deeply-recessed HK architectural window styles (casem
+  const makeWinTex=(seed,mode)=>{
     return hk.canvas(256,256,(c,w,h)=>{
-      const rng=hk.rng(seed);
+      const rng=hk.rng(seed), isStrip=(mode==="strip"), warm=(mode==="lit");
       const bg=c.createLinearGradient(0,0,0,h);
-      bg.addColorStop(0,warm?"#18232d":"#101c26");bg.addColorStop(0.5,warm?"#2c3e48":"#1e3140");bg.addColorStop(1,"#16222a");
+      bg.addColorStop(0,warm?"#1c2329":"#0d161e");bg.addColorStop(0.45,warm?"#344248":"#1c2c38");bg.addColorStop(1,"#111b22");
       c.fillStyle=bg;c.fillRect(0,0,w,h);
-      // Individual per-pane blinds / ceiling slab / warm interior g
-      for(let p=0;p<3;p++){
-        const px=p*(w/3)+10, pw=w/3-20;
-        const r=rng();
-        if(r<0.38){
-          c.fillStyle=warm?"rgba(240,218,176,0.28)":"rgba(195,212,226,0.20)";
-          c.fillRect(px,22,pw,h*(0.24+rng()*0.32)); // interior venetian blinds / curtain
-        }else if(r<0.72){
-          c.fillStyle="rgba(248,220,168,0.22)";
-          c.fillRect(px+6,h*0.38,pw-12,16); // interior ceiling light bar
+      const panes=isStrip?5:3;
+      for(let p=0;p<panes;p++){
+        const px=12+p*((w-24)/panes), pw=(w-24)/panes-6, r=rng();
+        if(r<0.42){
+          // Drawn venetian blinds / curtains at varied heights
+          const bh=h*(0.20+rng()*0.52);
+          c.fillStyle=warm?"rgba(242,216,166,0.38)":"rgba(198,210,218,0.28)";
+          c.fillRect(px+2,20,pw-4,bh);
+          c.fillStyle="rgba(40,46,52,0.22)";
+          for(let by=24;by<20+bh;by+=8) c.fillRect(px+2,by,pw-4,2);
+        }else if(r<0.74){
+          // Warm interior fluorescent ceiling tube & room glow
+          c.fillStyle=warm?"rgba(255,222,150,0.44)":"rgba(246,232,196,0.28)";
+          c.fillRect(px+4,26,pw-8,14);
+          c.fillStyle=warm?"rgba(220,176,112,0.20)":"rgba(140,165,180,0.14)";
+          c.fillRect(px+2,44,pw-4,h*0.42);
+        }else{
+          // Dark tilted-open casement vent shadow
+          c.fillStyle="rgba(4,8,12,0.68)";
+          c.fillRect(px+2,h*0.36,pw-4,h*0.50);
         }
       }
-      c.fillStyle="rgba(8,14,20,0.48)";c.fillRect(0,0,w,24);
-      c.strokeStyle="#8b959e";c.lineWidth=14;c.strokeRect(7,7,w-14,h-14);
-      c.fillStyle="#7e8992";
-      c.fillRect(w*0.33-4,0,8,h);c.fillRect(w*0.67-4,0,8,h);c.fillRect(0,h*0.30-4,w,8);
+      // Deep recessed reveal AO shadow (top + sides) so windows loo
+      const topAO=c.createLinearGradient(0,0,0,46);
+      topAO.addColorStop(0,"rgba(4,6,10,0.82)");topAO.addColorStop(1,"rgba(4,6,10,0)");
+      c.fillStyle=topAO;c.fillRect(0,0,w,46);
+      const leftAO=c.createLinearGradient(0,0,28,0);
+      leftAO.addColorStop(0,"rgba(4,6,10,0.62)");leftAO.addColorStop(1,"rgba(4,6,10,0)");
+      c.fillStyle=leftAO;c.fillRect(0,0,28,h);
+      // Outer dark bronze/aluminum frame & uneven HK mullions + bur
+      c.strokeStyle=isStrip?"#626c74":"#444b52";c.lineWidth=14;c.strokeRect(7,7,w-14,h-14);
+      c.fillStyle=isStrip?"#78828a":"#545c64";
+      for(let p=1;p<panes;p++){const mx=12+p*((w-24)/panes);c.fillRect(mx-4,0,8,h);}
+      c.fillRect(0,isStrip?h*0.26:h*0.32,w,8);
+      if(!isStrip){
+        c.fillStyle="rgba(34,38,42,0.45)";
+        for(let y=h*0.48;y<h-16;y+=22) c.fillRect(14,y,w-28,3); // subtle iron grille bars
+      }
     });
   };
-  const winPaneTex=makeWinTex(101,false);
-  const winPaneTexAlt=makeWinTex(209,true);
+  const winPaneTex=makeWinTex(101,"win");
+  const winStripTex=makeWinTex(317,"strip");
+  const winPaneTexAlt=makeWinTex(209,"lit");
   const towerPaneTex=hk.canvas(256,256,(c,w,h)=>{
     const bg=c.createLinearGradient(0,0,0,h);
     bg.addColorStop(0,"#1c3040");bg.addColorStop(0.55,"#2e495e");bg.addColorStop(1,"#1c2e3c");
@@ -169,15 +192,15 @@ window.buildMidlevelsEscalator=detail=>{
     c.fillStyle="#dfb42a";c.fillRect(0,0,7,h);c.fillRect(w-7,0,7,h);
   }),1,8);
 
-  // Escalator structural materials (lower charcoal/maroon/brushed-s
-  const girderGrey=mat(cm?0xffffff:0xcbc7bf,.84,.04,cm?{map:cm.weatheredGirderTex}:{});
+  // Escalator structural materials (2025 pale pinkish-grey concrete
+  const girderGrey=mat(cm?0xffffff:0xdad0cc,.84,.04,cm?{map:cm.weatheredGirderTex}:{});
   const girderWarm=mat(0xe4d7c2,.82,.04,cm?{map:cm.weatheredGirderTex}:{});
-  const burgundy=satinMetal(0x761e2a,.34,.36,.36);
+  const burgundy=satinMetal(0x9b2c3a,.40,.24,.24);
   const taupeStripe=satinMetal(0x6e5d4b,.38,.32,.32);
-  const soffitGrey=mat(0xa8a6a0,.88,.02,cm?{map:cm.soffitPanelTex}:{});
+  const soffitGrey=mat(0xd2c9c5,.86,.02,cm?{map:cm.soffitPanelTex}:{});
   const whiteTile=mat(0xebe9e3,.50,.06);
   const pierTile=mat(0xffffff,.54,.08,{map:ribTileTex});
-  const pierConcrete=mat(0xd8d5ce,.84,.04,cm?{map:cm.weatheredGirderTex}:{});
+  const pierConcrete=mat(0xd8cbc7,.84,.04,cm?{map:cm.weatheredGirderTex}:{});
   const pierWarm=mat(0xd4c7b0,.74,.05);
   const pierBase=mat(0x908e88,.86,.04);
   const tealTile=mat(0xffffff,.54,.08,{map:ribTileTex});
@@ -198,8 +221,8 @@ window.buildMidlevelsEscalator=detail=>{
   const tileWalk=mat(0x9a8878,.82,.02,{map:stairTileTex});
   const tileTerra=mat(0x8c5f50,.82,.02);
   const yellowSafety=mat(0xe8bc26,.70,.04);
-  const polyRoof=mat(0xfaf6ec,.56,.04,{map:polyVaultTex,transparent:true,opacity:far?0.92:0.84,emissive:0xfff3d6,emissiveIntensity:0.34,side:T.DoubleSide});
-  hk.glass("mlePolyRoof",polyRoof,0.14,24,1.1);
+  const polyRoof=mat(0xfaf0bc,.48,.03,{map:polyVaultTex,transparent:true,opacity:far?0.94:0.88,emissive:0xffe074,emissiveIntensity:0.56,side:T.DoubleSide});
+  hk.glass("mlePolyRoof",polyRoof,0.08,16,1.0);
 
   // Streets, contour base & retaining walls (close tier uses offici
   const asphalt=cm?cm.asphaltX:mat(0x494d52,.92,.02);
@@ -261,12 +284,20 @@ window.buildMidlevelsEscalator=detail=>{
   hk.glass("mleBalGlass",balGlass,.56,18,1.5);
   const towerGlass=mat(0x2c4356,.22,.20,{map:towerPaneTex});
   hk.glass("mleTowerGlass",towerGlass,.54,68,2.0);
+  const mapBaseMat=mat(0x28323c,.95,.01);
+  const ctxPaleA=mat(0xdfdacf,.90,.02);
+  const ctxPaleB=mat(0xd5d0c5,.90,.02);
+  const ctxPaleC=mat(0xe5e1d8,.90,.02);
+  const winStripGlass=mat(0x2a3c48,.22,.18,{map:winStripTex});
+  hk.glass("mleWinStripGlass",winStripGlass,.34,40,1.8);
   const winGlass=mat(0x2e404e,.24,.18,{map:winPaneTex});
   hk.glass("mleWinGlass",winGlass,.36,36,1.8);
   const towerWinGlow=mat(0x364958,.24,.18,{map:winPaneTexAlt,emissive:0xffc468,emissiveIntensity:0.0});
   hk.glass("mleWinLitGlass",towerWinGlow,.38,48,1.8);
-  const shopGlass=glass("mleShopGlass",0x24343c,.28,10,1.5);
+  const shopGlass=glass("mleShopGlass",0x5c7280,.28,12,1.5);
   if(!far){shopGlass.transparent=true;shopGlass.opacity=0.26;}
+  const lushGlass=mat(0x0a0d11,.28,.15,{transparent:!far,opacity:0.85,envMapIntensity:0.16});
+  hk.glass("mleLushGlass",lushGlass,.045,14,1.8);
   const liftGlass=glass("mleLiftGlass",0x588ba6,.52,14,1.8);
   if(!far){liftGlass.transparent=true;liftGlass.opacity=0.52;}
 
@@ -319,6 +350,10 @@ window.buildMidlevelsEscalator=detail=>{
   hk.weathered(awningRed,0.5,1.4);
   hk.weathered(awningGreen,0.5,1.4);
   hk.weathered(purpleFin,1.2,2.0);
+  hk.weathered(mapBaseMat,1.0,2.4);
+  hk.weathered(ctxPaleA,1.8,2.6);
+  hk.weathered(ctxPaleB,1.8,2.6);
+  hk.weathered(ctxPaleC,1.8,2.6);
 
   const fine=far?null:window.mleDetails(kit,{
     flatMap,OX,OZ,Lx,Lz,gY,gYHill,deckYMain,conduitBaseY,girderGrey,girderWarm,burgundy,taupeStripe,
@@ -338,7 +373,7 @@ window.buildMidlevelsEscalator=detail=>{
   const unitCyl=new T.CylinderGeometry(1,1,1,far?6:10);
   const batchCols={central:[],soho:[],mid:[]};
   const batchFarRibs=[], batchFarPiers=[], batchFarCaps=[];
-  const batchWin=[], batchWinLit=[], batchWinTower=[], batchVaults=[], batchDomes=[];
+  const batchWin=[], batchWinStrip=[], batchWinLit=[], batchWinTower=[], batchVaults=[], batchDomes=[];
   const batchFrame=[], batchHood=[], batchBalRail=[], batchAwningG=[], batchAwningR=[], batchWalkSteps=[];
   const pushMat=(arr,x,y,z,rx,ry,rz,sx,sy,sz)=>{
     dummy.position.set(Lx(x),y,Lz(z));
@@ -463,7 +498,17 @@ window.buildMidlevelsEscalator=detail=>{
   };
 
   // 4. CORRIDOR PAVING & GROUNDED CENTRAL PODIUM + 5.8 m CLOSED HIL
-  const TERRAIN_ZONES=[
+  const TERRAIN_ZONES=flatMap?[
+    [-25.0, 21.8,  53.5, 113.0],  // 100QRC & Stanley St (tight map footprint clear of cm!)
+    [-24.8, 21.0, -27.0,  53.5],  // Wellington St & Cochrane St core
+    [-36.0, 26.2, -55.0, -27.0],  // Lyndhurst Terrace bend
+    [-36.2, 18.2, -86.0, -55.0],  // Upper Cochrane & Hollywood Rd (+10m clear of Tai Kwun!)
+    [-25.5, 20.0,-106.0, -86.0],  // Hollywood Rd / Shelley St transition
+    [-24.0, 17.5,-276.0,-106.0],  // SoHo Shelley St (tight corridor hug)
+    [-24.0, 17.5,-412.0,-276.0],  // Upper Shelley St
+    [-24.0, 32.0,-494.0,-412.0],  // Mosque Junction & Peel St
+    [-37.5, 26.0,-564.0,-494.0],  // Robinson Rd & Conduit Rd Terminus
+  ]:[
     [-25.5, 22.0,  53.5, 113.2],  // 100QRC, Stanley St & full QRC carriageway (scenery ground strictly < 113.88 clear of cm!)
     [-25.5, 26.5, -27.0,  53.5],  // Wellington St & Cochrane St core
     [-37.0, 26.5, -55.0, -27.0],  // Lyndhurst Terrace bend + east street closure (closes 11-r3 sky gap!)
@@ -476,8 +521,8 @@ window.buildMidlevelsEscalator=detail=>{
   ];
   for(let i=0;i<TERRAIN_ZONES.length;i++){
     const [x0,x1,z0,z1]=TERRAIN_ZONES[i];
-    // Upper simplified hillside (z < -276) uses darker weathered mo
-    const zMat=(z1<=-275.0)?retainStone:granite;
+    // On flatMap, blend outer base cleanly into dark basemap (ZERO bright cut-slab halo!)
+    const zMat=flatMap?mapBaseMat:((z1<=-275.0)?retainStone:granite);
     slopedQuad(ground,zMat,x0,x1,z0,z1,0.0,false);
     if(!flatMap){
       slopedQuad(ground,zMat,x0,x1,z0,z1,0.0,true);
@@ -989,25 +1034,29 @@ window.buildMidlevelsEscalator=detail=>{
     return {cx,cz,w,d,yBase,yTop};
   }
 
-  function winRow(faceDir,a0,a1,fixedCoord,yBot,wH,cols,hasHood=true,gType="win",framed=hasHood){
+  function winRow(faceDir,a0,a1,fixedCoord,yBot,wH,cols,hasHood=true,gType="win",framed=hasHood,wFill=0.72){
     const span=a1-a0,yc=yBot+wH/2,step=span/cols;
     const isZ=(faceDir==="Z+"||faceDir==="Z-"), sgn=(faceDir==="Z+"||faceDir==="X+")?1:-1;
-    const bucket=gType==="lit"?batchWinLit:(gType==="tower"?batchWinTower:batchWin);
+    const bucket=gType==="lit"?batchWinLit:(gType==="tower"?batchWinTower:(gType==="strip"?batchWinStrip:batchWin));
     for(let i=0;i<cols;i++){
-      const c=a0+(i+0.5)*step,ww=step*0.72;
+      const c=a0+(i+0.5)*step,ww=step*wFill;
       if(isZ){
         pushMat(bucket,c,yc,fixedCoord+sgn*0.035,0,0,0,ww,wH,0.05);
         if(!far&&framed){
-          pushMat(batchFrame,c,yBot+wH+0.03,fixedCoord+sgn*0.095,0,0,0,ww+0.12,0.08,0.14);
-          pushMat(batchFrame,c,yBot-0.04,fixedCoord+sgn*0.105,0,0,0,ww+0.16,0.09,0.18);
-          if(hasHood) pushMat(batchHood,c,yBot+wH+0.13,fixedCoord+sgn*0.20,0,0,0,ww+0.26,0.11,0.38);
+          pushMat(batchFrame,c,yBot+wH+0.04,fixedCoord+sgn*0.12,0,0,0,ww+0.16,0.10,0.22);
+          pushMat(batchFrame,c,yBot-0.05,fixedCoord+sgn*0.14,0,0,0,ww+0.20,0.11,0.26);
+          pushMat(batchFrame,c-ww*0.5-0.05,yc,fixedCoord+sgn*0.10,0,0,0,0.10,wH+0.14,0.18);
+          pushMat(batchFrame,c+ww*0.5+0.05,yc,fixedCoord+sgn*0.10,0,0,0,0.10,wH+0.14,0.18);
+          if(hasHood) pushMat(batchHood,c,yBot+wH+0.15,fixedCoord+sgn*0.24,0,0,0,ww+0.30,0.12,0.44);
         }
       }else{
         pushMat(bucket,fixedCoord+sgn*0.035,yc,c,0,0,0,0.05,wH,ww);
         if(!far&&framed){
-          pushMat(batchFrame,fixedCoord+sgn*0.095,yBot+wH+0.03,c,0,0,0,0.14,0.08,ww+0.12);
-          pushMat(batchFrame,fixedCoord+sgn*0.105,yBot-0.04,c,0,0,0,0.18,0.09,ww+0.16);
-          if(hasHood) pushMat(batchHood,fixedCoord+sgn*0.20,yBot+wH+0.13,c,0,0,0,0.38,0.11,ww+0.26);
+          pushMat(batchFrame,fixedCoord+sgn*0.12,yBot+wH+0.04,c,0,0,0,0.22,0.10,ww+0.16);
+          pushMat(batchFrame,fixedCoord+sgn*0.14,yBot-0.05,c,0,0,0,0.26,0.11,ww+0.20);
+          pushMat(batchFrame,fixedCoord+sgn*0.10,yc,c-ww*0.5-0.05,0,0,0,0.18,wH+0.14,0.10);
+          pushMat(batchFrame,fixedCoord+sgn*0.10,yc,c+ww*0.5+0.05,0,0,0,0.18,wH+0.14,0.10);
+          if(hasHood) pushMat(batchHood,fixedCoord+sgn*0.24,yBot+wH+0.15,c,0,0,0,0.44,0.12,ww+0.30);
         }
       }
     }
@@ -1046,11 +1095,12 @@ window.buildMidlevelsEscalator=detail=>{
     const isZ=(faceDir==="Z+"||faceDir==="Z-"), sgn=(faceDir==="Z+"||faceDir==="X+")?1:-1;
     const cols=Math.max(2,Math.round(span/1.85));
     const rec=far?0.14:0.62;
-    const matInt=(glowMat===coolShopGlow)?shopMats[5]:shopMats[(shopSeq++)%5];
+    const matInt=(glowMat&&shopMats.includes(glowMat))?glowMat:((glowMat===coolShopGlow)?shopMats[5]:shopMats[(shopSeq++)%5]);
+    const counterMat=(gMat===lushGlass)?darkMetal:woodWarm;
     const doorC=a0+Math.min(1.22,span*0.26), doorW=1.18, winA=doorC+doorW*0.5+0.12;
     if(isZ){
       bBox(body,matInt,mid,yc,fixedCoord+sgn*0.04,span-0.24,h-0.22,0.05);
-      if(far||winA>=a1-0.4) bBox(body,gMat,mid,yc,fixedCoord+sgn*0.24,span-0.20,h-0.16,0.03);
+      if(far||gMat===lushGlass||winA>=a1-0.4) bBox(body,gMat,mid,yc,fixedCoord+sgn*0.28,span-0.20,h-0.16,0.03);
       else bBox(body,gMat,(winA+a1)*0.5,yc,fixedCoord+sgn*0.28,a1-winA-0.08,h-0.16,0.03);
       bBox(body,frameMat,mid,yBot+h-0.08,fixedCoord+sgn*(rec*0.54),span+0.16,0.26,rec+0.12);
       bBox(body,granite,mid,yBot+0.06,fixedCoord+sgn*(rec*0.68),span+0.20,0.12,rec+0.34);
@@ -1067,6 +1117,10 @@ window.buildMidlevelsEscalator=detail=>{
         bBox(body,steelSatin,doorC+0.34,yBot+1.16,fixedCoord+sgn*0.22,0.045,0.58,0.06);
         bBox(body,whiteTile,doorC,yBot+2.64,fixedCoord+sgn*(rec+0.04),0.44,0.20,0.05);
         bBox(body,frameMat,mid,yBot+h*0.74,fixedCoord+sgn*0.28,span-0.10,0.08,0.14);
+        // Roller-shutter pelmet box + lit interior counter shelf inside recess (no empty boxes!)
+        bBox(body,frameMat,mid,yBot+h-0.28,fixedCoord+sgn*0.36,span-0.22,0.28,0.34);
+        if(gMat!==lushGlass) bBox(body,soffitGlow,mid,yBot+h-0.44,fixedCoord+sgn*0.20,span-0.44,0.03,0.10);
+        if(winA<a1-0.6) bBox(body,counterMat,(winA+a1)*0.5,yBot+0.68,fixedCoord+sgn*0.16,a1-winA-0.20,0.82,0.24);
         for(let i=1;i<cols;i++){
           const mx=a0+span*(i/cols);
           if(Math.abs(mx-doorC)>doorW*0.55) bBox(body,frameMat,mx,yc,fixedCoord+sgn*0.26,0.08,h-0.10,0.16);
@@ -1074,11 +1128,13 @@ window.buildMidlevelsEscalator=detail=>{
         if(awning!=="none"){
           const arr=awning==="red"?batchAwningR:batchAwningG;
           pushMat(arr,mid,yBot+h-0.16,fixedCoord+sgn*(rec+0.54),sgn*0.28,0,0,span-0.10,0.08,1.20);
+          pushMat(batchBalRail,a0+0.25,yBot+h-0.36,fixedCoord+sgn*(rec+0.42),sgn*0.55,0,0,0.04,0.04,0.92);
+          pushMat(batchBalRail,a1-0.25,yBot+h-0.36,fixedCoord+sgn*(rec+0.42),sgn*0.55,0,0,0.04,0.04,0.92);
         }
       }
     }else{
       bBox(body,matInt,fixedCoord+sgn*0.04,yc,mid,0.05,h-0.22,span-0.24);
-      if(far||winA>=a1-0.4) bBox(body,gMat,fixedCoord+sgn*0.24,yc,mid,0.03,h-0.16,span-0.20);
+      if(far||gMat===lushGlass||winA>=a1-0.4) bBox(body,gMat,fixedCoord+sgn*0.28,yc,mid,0.03,h-0.16,span-0.20);
       else bBox(body,gMat,fixedCoord+sgn*0.28,yc,(winA+a1)*0.5,0.03,h-0.16,a1-winA-0.08);
       bBox(body,frameMat,fixedCoord+sgn*(rec*0.54),yBot+h-0.08,mid,rec+0.12,0.26,span+0.16);
       bBox(body,granite,fixedCoord+sgn*(rec*0.68),yBot+0.06,mid,rec+0.34,0.12,span+0.20);
@@ -1098,6 +1154,9 @@ window.buildMidlevelsEscalator=detail=>{
         bBox(body,steelSatin,fixedCoord+sgn*0.22,yBot+1.16,doorC+0.34,0.06,0.58,0.045);
         bBox(body,whiteTile,fixedCoord+sgn*(rec+0.04),yBot+2.64,doorC,0.05,0.20,0.44);
         bBox(body,frameMat,fixedCoord+sgn*0.28,yBot+h*0.74,mid,0.14,0.08,span-0.10);
+        bBox(body,frameMat,fixedCoord+sgn*0.36,yBot+h-0.28,mid,0.34,0.28,span-0.22);
+        if(gMat!==lushGlass) bBox(body,soffitGlow,fixedCoord+sgn*0.20,yBot+h-0.44,mid,0.10,0.03,span-0.44);
+        if(winA<a1-0.6) bBox(body,counterMat,fixedCoord+sgn*0.16,yBot+0.68,(winA+a1)*0.5,0.24,0.82,a1-winA-0.20);
         for(let i=1;i<cols;i++){
           const mz=a0+span*(i/cols);
           if(Math.abs(mz-doorC)>doorW*0.55) bBox(body,frameMat,fixedCoord+sgn*0.26,yc,mz,0.16,h-0.10,0.08);
@@ -1105,6 +1164,8 @@ window.buildMidlevelsEscalator=detail=>{
         if(awning!=="none"){
           const arr=awning==="red"?batchAwningR:batchAwningG;
           pushMat(arr,fixedCoord+sgn*(rec+0.54),yBot+h-0.16,mid,0,0,-sgn*0.28,1.20,0.08,span-0.10);
+          pushMat(batchBalRail,fixedCoord+sgn*(rec+0.42),yBot+h-0.36,a0+0.25,0,0,-sgn*0.55,0.92,0.04,0.04);
+          pushMat(batchBalRail,fixedCoord+sgn*(rec+0.42),yBot+h-0.36,a1-0.25,0,0,-sgn*0.55,0.92,0.04,0.04);
         }
       }
     }
@@ -1151,7 +1212,7 @@ window.buildMidlevelsEscalator=detail=>{
       winRow("Z+",11.4,20.4,104.5,fy,1.8,3,true,"win");
       winRow("X+",86.2,103.5,21.2,fy,1.8,4,false,"win");
     }
-    // Winning House / Good Spring Company 春回堂藥行 (SE Stanley St — wh
+    // Winning House / Good Spring Company 春回堂藥行 (SE Stanley St — varied casement/bay heights + floor drip bands!)
     const yWin=gY(62.0);
     buildBlock(-18.5,-6.2,54.0,70.5,yWin,18.2,mosaicWhite,roofLight,0.8,true);
     shopFront("X+",63.4,69.8,-6.2,yWin+0.15,3.7,woodSign,shopMats[1],shopGlass,"none");
@@ -1159,24 +1220,30 @@ window.buildMidlevelsEscalator=detail=>{
     shopFront("Z+",-17.5,-7.0,70.5,yWin+0.15,3.7,woodSign,shopMats[1]);
     for(let fl=1;fl<=4;fl++){
       const fy=yWin+fl*3.4+1.1;
-      winRow("X+",55.2,69.5,-6.2,fy,1.65,4,true,fl%2===0?"lit":"win");
-      winRow("Z+",-17.5,-7.0,70.5,fy,1.65,3,true,"win");
+      bBox(body,concreteHood,-6.10,fy-0.22,62.2,0.28,0.18,16.5);
+      winRow("X+",55.0,63.2,-6.2,fy,1.50,3,true,fl===2?"lit":"win",true,0.68);
+      winRow("X+",63.8,69.8,-6.2,fy,1.82,2,true,fl===1?"strip":"win",true,0.82); // Wider 1F+ windows above Good Spring (33_cochrane_2025_02.jpg!)
+      winRow("Z+",-17.5,-7.0,70.5,fy,1.65,3,true,"win",true,0.70);
       winRow("X-",55.2,69.5,-18.5,fy,1.65,4,false,"win");
     }
-    // Cochrane Bldg 閣麟大廈 (NW Stanley St — 7-Eleven orange corner + 
+    // Cochrane Bldg 閣麟大廈 (NW Stanley St — 7-Eleven orange corner + wide commercial strip windows + vertical yellow accent fin!)
     const yCC=gY(64.0);
     buildBlock(5.8,20.5,53.8,71.2,yCC,11.5,plasterGrey,roofLight,0.8);
     shopFront("X-",65.2,70.8,5.8,yCC+0.15,3.6,darkMetal,coolShopGlow,shopGlass,"none");
-    shopFront("X-",59.8,64.8,5.8,yCC+0.15,3.6,woodSign,shopMats[2],shopGlass,"red");
+    shopFront("X-",59.8,64.8,5.8,yCC+0.15,3.6,woodSign,shopMats[2],shopGlass,"none");
     shopFront("X-",54.2,59.4,5.8,yCC+0.15,3.6,frameMetal,shopMats[4],shopGlass,"green");
-    shopFront("Z+",6.6,19.5,71.2,yCC+0.15,3.6,darkMetal,coolShopGlow);
+    shopFront("Z+",6.6,19.5,71.2,yCC+0.15,3.6,darkMetal,shopMats[0]);
     buildBlock(8.2,20.2,55.0,70.0,yCC+11.5,32.0,plasterGrimy,roofLight,0.9,true);
     bBox(body,yellowSafety,8.14,yCC+27.5,69.6,0.34,30.0,0.85); // Iconic yellow vertical commercial accent fin (33_cochrane_2025_02.jpg!)
-    for(let fl=1;fl<=2;fl++) winRow("X-",55.5,69.5,5.8,yCC+fl*3.4+1.2,1.7,4,true,"win");
+    bBox(body,concreteHood,5.72,yCC+4.65,62.5,0.34,0.22,17.4);
+    bBox(body,concreteHood,5.72,yCC+8.15,62.5,0.34,0.22,17.4);
+    winRow("X-",54.6,70.4,5.8,yCC+4.95,2.10,3,true,"strip",true,0.88); // Wide commercial 1F display windows (33!)
+    winRow("X-",54.6,70.4,5.8,yCC+8.45,1.65,5,true,"strip",true,0.84); // 2F multi-pane ribbon window (33!)
     for(let fl=0;fl<9;fl++){
       const fy=yCC+12.8+fl*3.3;
-      winRow("X-",56.2,68.8,8.2,fy,1.7,4,true,fl%3===1?"lit":"win");
-      winRow("Z+",9.0,19.4,70.0,fy,1.7,3,true,"win");
+      if(!far&&fl%2===0) bBox(body,concreteHood,8.12,fy-0.18,62.5,0.24,0.16,15.0);
+      winRow("X-",55.8,69.0,8.2,fy,1.58,fl%2===0?3:5,true,fl%3===1?"lit":"strip",true,0.86);
+      winRow("Z+",9.0,19.4,70.0,fy,1.65,3,true,"strip",true,0.82);
     }
   }
 
@@ -1278,8 +1345,8 @@ window.buildMidlevelsEscalator=detail=>{
   {
     const y0=gY(-21.0);
     buildBlock(-19.6,-7.0,-24.9,-17.0,y0,14.8,sohoStoneMat,roofDark,0.8);
-    shopFront("X+",-24.3,-17.6,-7.0,y0+0.12,4.1,darkMetal,shopMats[2]);
-    shopFront("Z-",-18.8,-7.6,-24.9,y0+0.12,4.1,darkMetal,shopMats[3]);
+    shopFront("X+",-24.3,-17.6,-7.0,y0+0.12,4.1,darkMetal,shopMats[2],lushGlass);
+    shopFront("Z-",-18.8,-7.6,-24.9,y0+0.12,4.1,darkMetal,shopMats[2],lushGlass);
     winRow("X+",-24.2,-17.8,-7.0,y0+5.0,2.8,3,false,"tower");
     winRow("Z-",-18.8,-7.6,-24.9,y0+5.0,2.8,4,false,"tower");
     winRow("X+",-24.2,-17.8,-7.0,y0+8.8,2.6,3,false,"tower");
@@ -1331,40 +1398,62 @@ window.buildMidlevelsEscalator=detail=>{
   }
   // Cheung Hing Commercial Bldg (7-Eleven) & Lyndhurst Bldg (LINLEE
   {
+    // Cheung Hing Commercial Bldg (narrow blue 8F walk-up with horizontal strip windows above 7-Eleven, 42_lyndhurst_2025_02.jpg!)
     const y0=gY(-21.5);
     buildBlock(4.9,11.8,-30.4,-12.6,y0,14.6,plasterBlue,roofLight,0.75);
     shopFront("X-",-29.8,-21.4,4.9,y0+0.12,3.5,darkMetal,coolShopGlow);
     shopFront("Z-",5.4,11.3,-30.4,y0+0.12,3.5,darkMetal,coolShopGlow);
     shopFront("X-",-20.6,-13.2,4.9,y0+0.12,3.5,darkMetal,shopGlow,shopGlass,"green");
     for(let fl=1;fl<=3;fl++){
-      const fy=y0+fl*3.3+1.2, gt=fl===2?"lit":"win";
-      winRow("X-",-29.8,-13.2,4.9,fy,1.75,4,true,gt);
-      winRow("Z-",5.5,11.2,-30.4,fy,1.75,2,true,gt);
-      winRow("Z+",5.6,11.0,-12.6,fy,1.65,2,true,gt);
-      winRow("X+",-29.8,-13.2,11.8,fy,1.75,4,false,"win");
+      const fy=y0+fl*3.3+1.2, gt=fl===2?"lit":"strip";
+      bBox(body,concreteHood,8.35,fy-0.18,-30.46,7.0,0.18,0.28);
+      winRow("X-",-29.8,-13.2,4.9,fy,1.65,4,true,gt,true,0.84);
+      winRow("Z-",5.3,11.4,-30.4,fy,1.65,2,true,gt,true,0.88);
+      winRow("Z+",5.6,11.0,-12.6,fy,1.65,2,true,gt,true,0.84);
+      winRow("X+",-29.8,-13.2,11.8,fy,1.75,4,false,"strip");
     }
     buildBlock(11.4,17.6,-29.8,-14.0,y0,36.5,plasterBlue,roofLight,0.9,true);
     for(let fl=4;fl<=10;fl++){
-      const fy=y0+fl*3.2+1.0, gt=(fl===6||fl===8)?"lit":"win";
-      winRow("X-",-29.0,-14.8,11.4,fy,1.65,4,true,gt);
-      winRow("Z-",12.0,17.0,-29.8,fy,1.65,2,true,gt);
-      winRow("Z+",12.0,17.0,-14.0,fy,1.65,2,true,gt);
-      winRow("X+",-29.0,-14.8,17.6,fy,1.65,4,false,"win");
+      const fy=y0+fl*3.2+1.0, gt=(fl===6||fl===8)?"lit":"strip";
+      winRow("X-",-29.0,-14.8,11.4,fy,1.52,3,true,gt,true,0.86);
+      winRow("Z-",11.8,17.2,-29.8,fy,1.52,2,true,gt,true,0.88);
+      winRow("Z+",12.0,17.0,-14.0,fy,1.52,2,true,gt,true,0.84);
+      winRow("X+",-29.0,-14.8,17.6,fy,1.65,4,false,"strip");
     }
+    // LYNDHURST CORNER (42_lyndhurst_2025_02.jpg!): ONLY bottom 2 storeys (G/F + 1/F, 5.4 m) are green (LINLEE corner + muted sage-green adjacent shop),
+    // topped DIRECTLY by the older weathered pale-lavender 6-storey Lyndhurst Bldg with purple vertical pilaster ribs & recessed varied windows!
     const yL=gY(-41.0);
-    buildBlock(2.6,8.2,-45.2,-39.8,yL,4.8,limeGreen,roofDark,0.55);
-    bBox(body,purpleFin,5.4,yL+5.05,-42.5,5.78,0.48,5.58);
-    bBox(body,darkMetal,2.56,yL+1.55,-42.5,0.10,2.85,2.70);
-    bBox(body,steelSatin,2.52,yL+1.55,-42.5,0.06,2.65,2.46);
-    bBox(body,innerDark,5.4,yL+2.1,-39.74,1.35,1.85,0.16);
-    buildBlock(6.2,17.6,-53.8,-40.2,yL,28.8,plasterLav,roofLight,0.85,true);
-    for(const fx of [7.2,11.0,14.8,17.2]) bBox(body,purpleFin,fx,yL+16.2,-40.12,0.34,24.0,0.24);
-    shopFront("Z+",9.0,17.0,-40.2,yL+0.12,3.7,plasterCream,shopGlow);
-    for(let fl=1;fl<=7;fl++){
-      const fy=yL+fl*3.3+1.2;
-      winRow("Z+",6.8,17.0,-40.2,fy,1.65,4,true,fl%3===0?"lit":"win");
-      winRow("X-",-53.0,-41.0,6.2,fy,1.65,4,true,"win");
-      winRow("X+",-53.0,-41.0,17.6,fy,1.65,4,false,"win");
+    // (a) LINLEE corner 2-storey bright green shopfront bay (x=2.8..7.8, z=-45.0..-39.8, h=5.4 m ONLY!)
+    buildBlock(2.8,7.8,-45.0,-39.8,yL,5.4,limeGreen,roofDark,0.36);
+    bBox(body,purpleFin,5.3,yL+5.58,-42.4,5.28,0.48,5.44); // Bold dark-purple cornice crown above 2F green bay (42!)
+    // Deep recessed shutter openings on BOTH street-facing sides of LINLEE (Z- facing camera & X- facing Cochrane)
+    bBox(body,innerDark,5.3,yL+1.65,-45.02,3.10,2.95,0.22);
+    bBox(body,darkMetal,5.3,yL+3.18,-45.06,3.30,0.18,0.26);
+    bBox(body,innerDark,2.78,yL+1.65,-42.4,0.22,2.95,2.90);
+    bBox(body,darkMetal,2.74,yL+3.18,-42.4,0.26,0.18,3.10);
+    // (b) Adjacent 2-storey muted sage-green shopfront bay under the pale-lavender building (x=7.8..17.6, z=-45.4..-39.8, h=5.4 m ONLY!)
+    buildBlock(7.8,17.6,-45.4,-39.8,yL,5.4,plasterSage,roofDark,0.25);
+    shopFront("Z-",8.2,13.0,-45.4,yL+0.12,3.6,darkMetal,shopMats[2],shopGlass,"none"); // Rusty dark shuttered bay behind Lyndhurst sign (42!)
+    shopFront("Z-",13.4,17.2,-45.4,yL+0.12,3.6,woodSign,shopMats[4],shopGlass,"none");
+    shopFront("Z+",8.6,17.0,-39.8,yL+0.12,3.6,darkMetal,shopGlow);
+    // (c) Older weathered pale-lavender upper building (2/F..7/F: yL+5.4 .. yL+28.2!) rising DIRECTLY ABOVE the 2-storey green podium!
+    buildBlock(5.8,17.6,-45.4,-39.8,yL+5.4,22.8,plasterLav,roofLight,0.85,true);
+    buildBlock(7.8,17.6,-52.2,-45.4,yL,28.2,plasterLav,roofLight,0.85,false); // Grounded rear wing behind lower shops
+    // Iconic narrow purple vertical pilaster ribs & concrete horizontal floor ledges on Z- (camera face!), X-, and Z+ (42!)
+    for(const fx of [6.1,9.0,12.2,15.4,17.4]){
+      bBox(body,purpleFin,fx,yL+16.8,-45.48,0.30,22.6,0.24);
+      bBox(body,purpleFin,fx,yL+16.8,-39.72,0.30,22.6,0.24);
+    }
+    for(const fz of [-45.1,-42.4,-40.0]) bBox(body,purpleFin,5.74,yL+16.8,fz,0.24,22.6,0.28);
+    // Rooftop rusty red iron terrace rail on corner setback (42_lyndhurst_2025_02.jpg top-left!)
+    if(!far) addBalcony("Z-",6.0,11.6,-45.4,yL+25.4);
+    for(let fl=0;fl<6;fl++){
+      const fy=yL+6.6+fl*3.4;
+      bBox(body,concreteHood,11.7,fy-0.22,-45.52,12.0,0.18,0.30);
+      winRow("Z-",6.4,17.1,-45.4,fy,1.62,fl%2===0?3:4,true,fl===1?"lit":(fl%2===0?"strip":"win"),true,0.80);
+      winRow("Z+",6.4,17.1,-39.8,fy,1.62,4,true,fl%3===0?"lit":"win",true,0.78);
+      if(fl===0||fl>=4) winRow("X-",-44.8,-40.4,5.8,fy,1.58,2,true,"win",true,0.74); // Keep fl 1..3 clear for side billboard (42!)
+      winRow("X+",-51.4,-40.4,17.6,fy,1.62,4,false,"win");
     }
     const yCF=gY(-51.5);
     buildBlock(-8.2,0.2,-54.5,-48.5,yCF,15.5,plasterTerra,roofLight,0.8,true); // Red-brick podium (11.jpg!)
@@ -1398,124 +1487,16 @@ window.buildMidlevelsEscalator=detail=>{
     slopedQuad(ground,uraGround,8.2,17.8,-12.0,26.5,0.03);
   }
 
-  // --- SECTION III: HERO SOHO & MID-LEVELS LANDMARKS + STAGGERED H
-  // 1. HONG KONG SWATOW CHRISTIAN CHURCH (rose-pink brick + white a
-  {
-    const y0=gY(-218.0);
-    buildBlock(-23.0,-9.8,-226.0,-204.5,y0,23.8,plasterPink,roofLight,0.95);
-    for(let k=0;k<8;k++){
-      const fz=-224.2+k*2.45;
-      bBox(body,voronoiWhite,-9.62,y0+15.6,fz,0.44,7.6,0.28);
-      pushMat(batchWin,-9.76,y0+15.6,fz+1.15,0,0,0,0.08,6.8,1.55);
-      // Tall recessed narrow church vertical windows on lower sanct
-      bBox(body,frameMetal,-9.70,y0+7.2,fz+1.15,0.24,3.4,1.15);
-      pushMat(batchWin,-9.77,y0+7.2,fz+1.15,0,0,0,0.08,3.1,0.92);
-    }
-    bBox(body,voronoiWhite,-9.62,y0+19.5,-215.2,0.44,0.42,20.2);
-    bBox(body,voronoiWhite,-9.62,y0+11.7,-215.2,0.44,0.42,20.2);
-    // Prominent dark bronze cross shifted cleanly into 13-r3 frame 
-    bBox(body,bronzeCross,-11.4,y0+13.8,-226.22,0.52,7.6,0.26);
-    bBox(body,bronzeCross,-11.4,y0+15.8,-226.22,4.2,0.52,0.26);
-    for(let fl=0;fl<2;fl++) winRow("X+",-224.5,-206.0,-9.8,y0+fl*3.6+2.2,1.9,5,true,"lit");
-  }
-  // 2. SOHO ELGIN ST 7-ELEVEN + URBAN: + EL CERDO CORNER 4F OLD TON
-  {
-    const y0=gY(-218.0);
-    buildBlock(-1.6,12.2,-225.5,-206.5,y0,13.8,tongWhite,roofLight,0.80,true);
-    // Cantilevered upper residential overhang & horizontal concrete
-    bBox(body,tongWhite,5.3,y0+9.2,-225.76,13.6,8.2,0.48);
-    for(const fy of [y0+4.65,y0+7.85,y0+11.05]) bBox(body,concreteHood,5.3,fy,-226.10,13.8,0.22,0.42);
-    shopFront("Z-",-1.0,6.4,-225.5,y0+0.15,3.5,darkMetal,coolShopGlow);              // 7-Eleven corner shop (39/40!)
-    shopFront("Z-",6.8,11.6,-225.5,y0+0.15,3.5,woodSign,shopMats[2],shopGlass,"red");// EL CERDO dark-wood restaurant portal (40!)
-    shopFront("X-",-224.8,-216.2,-1.6,y0+0.15,3.5,darkMetal,coolShopGlow);
-    shopFront("X-",-215.6,-207.2,-1.6,y0+0.15,3.5,woodWarm,shopMats[0],shopGlass,"green");
-    for(let fl=1;fl<=3;fl++){
-      const fy=y0+fl*3.1+1.2;
-      winRow("Z-",-0.8,11.2,-226.00,fy,1.7,3,true,fl===1?"lit":"win");
-      winRow("X-",-224.5,-207.5,-1.6,fy,1.7,4,true,fl===2?"lit":"win");
-      if(fl>=2) addBalcony("X-",-221.0,-212.0,-1.6,fy-0.16);
-      winRow("X+",-224.5,-207.5,12.2,fy,1.7,4,false,"win");
-    }
-  }
-  // 3. CAINE ROAD HERO JUNCTION (matching 32_caine_shelley.jpg: loo
-  {
-    const yC=gY(-276.0), yN=gY(-258.5);
-    // NORTH SIDE (LEFT looking east, facing -Z across Caine Rd): la
-    // (a) Lavender-purple 6F tong lau with crisp white spandrel ban
-    buildBlock(3.8,17.2,-259.6,-249.5,yN,19.0,plasterLav,roofLight,0.85,true);
-    shopFront("Z-",4.4,11.2,-259.6,yN+0.15,3.8,awningRed,coolShopGlow);
-    shopFront("Z-",11.8,16.6,-259.6,yN+0.15,3.8,darkMetal,shopMats[3]);
-    for(let fl=1;fl<=4;fl++){
-      const fy=yN+fl*3.2+1.2;
-      bBox(body,voronoiWhite,10.5,fy-0.25,-259.68,13.6,0.34,0.22);
-      winRow("Z-",4.4,16.6,-259.6,fy,1.65,4,true,fl%2===0?"lit":"win");
-    }
-    // (b) Moss-streaked dark-green 5F tong lau (middle left of 32!)
-    buildBlock(-3.2,3.4,-259.6,-249.5,yN,16.6,plasterMoss,roofLight,0.80,true);
-    shopFront("Z-",-2.6,2.8,-259.6,yN+0.15,3.6,darkMetal,shopMats[0],shopGlass,"green");
-    for(let fl=1;fl<=4;fl++){
-      const fy=yN+fl*3.05+1.1;
-      winRow("Z-",-2.6,2.8,-259.6,fy,1.55,2,true,fl===2?"lit":"win");
-      if(fl>=2) addBalcony("Z-",-2.2,2.4,-259.6,fy-0.16);
-    }
-    // (c) Faded coral-pink 5F tong lau (east of Shelley St on north
-    buildBlock(-25.5,-11.5,-259.6,-249.5,yN,17.4,plasterPeach,roofLight,0.85,true);
-    shopFront("Z-",-24.8,-18.6,-259.6,yN+0.15,3.6,darkMetal,shopMats[1],shopGlass,"red");
-    shopFront("Z-",-18.0,-12.0,-259.6,yN+0.15,3.6,frameMetal,shopMats[3]);
-    for(let fl=1;fl<=4;fl++) winRow("Z-",-24.8,-12.2,-259.6,yN+fl*3.15+1.15,1.6,4,true,fl%3===1?"lit":"win");
-    // SOUTH SIDE (RIGHT looking east, facing +Z): modern charcoal-g
-    buildBlock(2.2,17.5,-285.5,-276.8,yC,15.5,sohoStoneMat,roofDark,0.85,true);
-    shopFront("Z+",2.8,16.8,-276.8,yC+0.15,4.2,darkMetal,coolShopGlow);
-    if(far) bBox(body,leafDark,9.8,yC+7.2,-276.62,12.5,3.6,0.28); // Far-only fallback (close uses textured 3D living green wall!)
-    for(let fl=3;fl<=4;fl++) winRow("Z+",3.0,16.8,-276.8,yC+fl*3.1+1.2,1.8,4,false,"tower");
-    buildBlock(-25.5,-10.0,-285.5,-276.8,yC,18.2,plasterCream,roofLight,0.85,true);
-    shopFront("Z+",-24.8,-17.6,-276.8,yC+0.15,3.7,darkMetal,shopMats[4],shopGlass,"green");
-    shopFront("Z+",-17.0,-10.6,-276.8,yC+0.15,3.7,woodSign,shopMats[2],shopGlass,"red");
-    for(let fl=1;fl<=4;fl++) winRow("Z+",-24.8,-10.6,-276.8,yC+fl*3.2+1.2,1.65,4,true,fl%2===0?"lit":"win");
-  }
-  // 4. JAMIA MOSQUE (1915 Grade I Heritage — kept as solitary landm
-  {
-    const y0=gY(-370.0);
-    buildBlock(-24.5,-8.6,-381.0,-360.0,y0,14.2,mosqueGreen,roofLight,1.0);
-    const domeM=new T.Mesh(new T.SphereGeometry(3.2,far?8:16,far?5:10,0,Math.PI*2,0,Math.PI/2),mosqueGreen);
-    domeM.scale.set(1,1.15,1);
-    domeM.position.set(Lx(-16.5),y0+15.0,Lz(-370.5));
-    roof.add(domeM);
-    bCyl(roof,bronzeCross,-16.5,y0+18.5,-370.5,-16.5,y0+20.2,-370.5,0.09,8);
-    bBox(body,mosqueGreen,-7.6,y0+1.8,-370.5,0.45,3.6,19.5);
-    bBox(body,darkMetal,-7.5,y0+2.1,-370.5,0.52,4.1,3.6);
-    for(let fl=0;fl<2;fl++){
-      winRow("X+",-379.0,-362.0,-8.6,y0+fl*4.8+2.4,2.6,4,true,"lit");
-      winRow("Z+",-23.0,-10.0,-360.0,y0+fl*4.8+2.4,2.4,3,true,"win");
-    }
-  }
-  // 5. HERO SEGMENT B (SOHO SHELLEY ST TO CAINE RD, z=-68..-260): N
-  // Upper Mid-Levels beyond Caine Rd (z < -285) intentionally keeps
-  // [x0, x1, z0, z1, hBase, mat, shopSide, floors, gStyle, hasBal, 
+  // --- SECTION III: FOCUSED SCOPE — HOLLYWOOD RD CORNER (HERO END) + CLEAN PALE SIMPLIFIED CONTEXT MASSING ABOVE HOLLYWOOD RD (z < -106) ---
+  // Hero Detailed End Blocks along Upper Cochrane / Hollywood Rd (z = -96.5 .. -68.0)
   const CORRIDOR_BLOCKS=[
     [-23.5,-11.5, -84.0, -68.0, 14.5, plasterTerra, "Z-", 4, "win",   true,  0, 2], // Hollywood Rd red-brick podium (11/44!)
-    [ -4.0, 15.0, -96.5, -80.0, 13.5, plasterGrimy, "Z-", 4, "win",   true,  0, 3], // Low Hollywood weathered tong lau
-    [-25.5,-10.0,-122.0,-106.5, 13.8, plasterTerra, "X+", 4, "win",   true,  0, 3], // 10 Shelley St terracotta bistro (08.jpg!)
-    [  2.8, 19.5,-125.0,-108.0, 14.0, plasterGrey,  "X-", 4, "tower", false, 36,2], // Kinwick Centre pale grey tower
-    [  2.8, 19.5,-142.0,-126.0, 13.2, plasterOchre, "X-", 4, "win",   true,  0, 3], // Lower Shelley ochre 4F tong lau
-    [-25.5,-10.0,-136.0,-125.0, 13.0, plasterPeach, "X+", 4, "win",   true,  0, 2], // 12 Shelley St faded coral walk-up (08/38!)
-    [-25.5,-10.0,-148.5,-136.5, 15.2, plasterCream, "X+", 5, "win",   true,  32,2], // 14-16 Shelley St stained cream 5F + slender tower
-    [-24.5,-10.0,-161.0,-150.0, 14.2, plasterMint,  "X+", 4, "win",   true,  0, 2], // Staunton corner faded-mint tong lau (38!)
-    [  0.6, 15.5,-160.5,-149.5, 11.4, plasterCream, "X-", 3, "win",   true,  0, 2], // 3F SoHo corner walk-up (02.jpg!)
-    [-25.5,-10.2,-180.0,-169.5, 13.2, plasterCream, "X+", 4, "win",   true,  0, 2], // Stained cream concrete walk-up (38 foreground right!)
-    [-25.5,-10.2,-191.5,-180.5, 15.8, plasterGrimy, "X+", 5, "win",   true,  0, 2], // Taller grimy dark-grey 5F walk-up (38!)
-    [-25.5,-10.2,-203.0,-192.0, 12.6, plasterOchre, "X+", 4, "win",   true,  0, 2], // Faded ochre 4F walk-up below church (38!)
-    [  0.2, 15.5,-181.5,-171.0, 11.8, plasterPeach, "X-", 3, "win",   true,  0, 2], // 3F coral SoHo walk-up (CAPO CENTRALE 38/43!)
-    [  0.2, 15.5,-192.5,-182.0, 14.8, plasterMint,  "X-", 4, "win",   true,  0, 2], // 4F mint walk-up with balconies (30/31!)
-    [  0.2, 15.5,-203.5,-193.0, 13.0, plasterCream, "X-", 4, "win",   true,  0, 2], // 4F cream walk-up (Sole Mio 31/43!)
-    [-24.5,-11.5,-248.5,-235.5, 15.2, plasterCream, "X+", 5, "win",   true,  36,2], // Stained cream 5F south of Elgin + slender tower behind (30/38/41!)
-    [ -0.4, 16.5,-248.5,-235.5, 15.8, plasterGrimy, "X-", 5, "win",   true,  0, 2], // Gritty 5F breeze-block 通花磚 tong lau (30/43!)
+    [ -4.0, 15.0, -96.5, -80.0, 13.5, plasterGrimy, "Z-", 4, "strip", true,  0, 3], // Low Hollywood weathered tong lau
   ];
   for(let bi=0;bi<CORRIDOR_BLOCKS.length;bi++){
     const [x0,x1,z0,z1,h,m,shopSide,floors,gStyle,hasBal,towerH,nShops=2]=CORRIDOR_BLOCKS[bi];
     const y0=gY((z0+z1)/2);
     buildBlock(x0,x1,z0,z1,y0,h,m,gStyle==="tower"?roofDark:roofLight,0.85,towerH===0);
-    // Split every hero building ground floor into individual distin
     const fMats=[darkMetal,woodSign,woodWarm,frameMetal];
     const aws=["green","red","none"];
     const aStart=(shopSide==="Z-")?x0+0.6:z0+0.6, aEnd=(shopSide==="Z-")?x1-0.6:z1-0.6;
@@ -1529,43 +1510,52 @@ window.buildMidlevelsEscalator=detail=>{
     const fStep=far?Math.max(2,Math.ceil(floors/5)):1;
     const colsX=Math.max(2,Math.min(5,Math.round((x1-x0)/3.8)));
     const colsZ=Math.max(2,Math.min(6,Math.round((z1-z0)/3.6)));
-    const useHood=(gStyle!=="tower");
     for(let fl=1;fl<floors;fl+=fStep){
       const fy=y0+fl*(h/floors)+0.75;
       if(fy>y0+h-1.9) break;
       const gt=(fl%3===1)?"lit":gStyle;
-      winRow("X+",z0+0.8,z1-0.8,x1,fy,1.60,colsZ,useHood&&shopSide==="X+",gt,shopSide==="X+");
-      winRow("X-",z0+0.8,z1-0.8,x0,fy,1.60,colsZ,useHood&&shopSide==="X-",gt,shopSide==="X-");
-      winRow("Z+",x0+0.8,x1-0.8,z1,fy,1.60,colsX,useHood&&shopSide==="Z+",gStyle,shopSide==="Z+");
-      winRow("Z-",x0+0.8,x1-0.8,z0,fy,1.60,colsX,useHood&&shopSide==="Z-",gStyle,shopSide==="Z-");
-      if(hasBal&&fl%2===1&&fl<floors){
-        const bSpan=Math.min(4.6,(z1-z0)*0.42), bm=(z0+z1)/2;
-        if(shopSide==="X+") addBalcony("X+",bm-bSpan/2,bm+bSpan/2,x1,fy-0.16);
-        else if(shopSide==="X-") addBalcony("X-",bm-bSpan/2,bm+bSpan/2,x0,fy-0.16);
-        else if(shopSide==="Z-") addBalcony("Z-",(x0+x1)/2-2.6,(x0+x1)/2+2.6,z0,fy-0.16);
-      }
+      winRow("X+",z0+0.8,z1-0.8,x1,fy,1.60,colsZ,shopSide==="X+",gt,shopSide==="X+");
+      winRow("X-",z0+0.8,z1-0.8,x0,fy,1.60,colsZ,shopSide==="X-",gt,shopSide==="X-");
+      winRow("Z+",x0+0.8,x1-0.8,z1,fy,1.60,colsX,shopSide==="Z+",gStyle,shopSide==="Z+");
+      winRow("Z-",x0+0.8,x1-0.8,z0,fy,1.60,colsX,shopSide==="Z-",gStyle,shopSide==="Z-");
+      if(hasBal&&fl%2===1&&fl<floors) addBalcony("Z-",(x0+x1)/2-2.6,(x0+x1)/2+2.6,z0,fy-0.16);
     }
-    // Slender high-rise Mid-Levels residential tower set back behin
-    if(towerH>0){
-      const setback=3.6;
-      const tx0=(shopSide==="X-")?Math.min(x1-5.8,x0+setback):x0+1.0;
-      const tx1=(shopSide==="X+")?Math.max(x0+5.8,x1-setback):x1-1.0;
-      const tz0=z0+2.2, tz1=z1-2.2;
-      if(tx1-tx0>=4.8&&tz1-tz0>=6.0){
-        buildBlock(tx0,tx1,tz0,tz1,y0+h,towerH,m,roofDark,1.0,true);
-        const tFloors=Math.round(towerH/3.2), tStep=far?3:2;
-        const tColsX=Math.max(2,Math.min(4,Math.round((tx1-tx0)/3.4)));
-        const tColsZ=Math.max(2,Math.min(5,Math.round((tz1-tz0)/3.8)));
-        for(let fl=0;fl<tFloors;fl+=tStep){
-          const fy=y0+h+1.2+fl*3.2;
-          if(fy>y0+h+towerH-2.0) break;
-          const gt=(fl%3===0)?"lit":gStyle;
-          winRow("X+",tz0+0.8,tz1-0.8,tx1,fy,1.75,tColsZ,false,gt,false);
-          winRow("X-",tz0+0.8,tz1-0.8,tx0,fy,1.75,tColsZ,false,gt,false);
-          winRow("Z+",tx0+0.8,tx1-0.8,tz1,fy,1.75,tColsX,false,gStyle,false);
-          winRow("Z-",tx0+0.8,tx1-0.8,tz0,fy,1.75,tColsX,false,gStyle,false);
-        }
-      }
+  }
+  // Clean Pale Simplified Context Massing Blocks ABOVE Hollywood Rd (z = -106 .. -556):
+  // Follows maintainer guidance — cohesive pale Mid-Levels massing silhouette with ZERO half-finished windows/clutter & ZERO empty upper corridor!
+  const ctxMats=[ctxPaleA,ctxPaleB,ctxPaleC];
+  const UPPER_CONTEXT_MASSING=[
+    // Shelley St (Hollywood Rd -> Staunton St, z=-106..-161) — strictly clear of escalator & Tai Kwun!
+    [-23.5,-10.2,-124.0,-107.0, 15.0, 0,  0], [  2.4, 17.5,-126.0,-108.0, 16.5, 1, 24],
+    [-23.5,-10.2,-142.0,-125.0, 17.5, 2, 22], [  2.4, 17.5,-144.0,-127.0, 14.5, 0,  0],
+    [-23.5,-10.2,-160.5,-143.0, 15.5, 1,  0], [  1.2, 16.5,-160.5,-149.2, 12.8, 2,  0],
+    // Shelley St (Staunton St -> Elgin St, z=-169..-225)
+    [-23.5,-10.4,-186.0,-169.0, 16.0, 0,  0], [  0.4, 16.5,-186.0,-169.5, 14.2, 1,  0],
+    [-23.5,-10.4,-204.0,-187.0, 19.5, 2, 26], [  0.4, 16.5,-204.0,-187.0, 16.8, 0,  0],
+    [-23.0,-10.0,-225.5,-205.0, 23.0, 1,  0], [ -1.4, 15.0,-225.5,-205.5, 14.8, 2,  0],
+    // Shelley St (Elgin St -> Caine Rd, z=-235..-259)
+    [-23.5,-11.5,-259.0,-235.5, 17.5, 0, 28], [ -0.2, 17.0,-259.0,-235.5, 18.2, 1,  0],
+    // Caine Rd South -> Rednaxela Terrace -> Mosque St (z=-277..-406)
+    [-23.5,-10.2,-298.0,-277.2, 19.0, 2, 26], [  2.4, 17.5,-298.0,-277.2, 17.5, 0, 22],
+    [-23.5,-10.2,-324.0,-299.5, 21.5, 1,  0], [  2.4, 17.5,-324.0,-299.5, 16.0, 2, 28],
+    [-23.5,-10.2,-341.5,-325.5, 18.0, 0,  0], [  2.4, 17.5,-341.5,-325.5, 20.5, 1,  0],
+    [-23.5, -9.2,-378.0,-349.0, 15.5, 2,  0], [  2.4, 17.5,-374.0,-349.0, 22.0, 0, 26],
+    [-23.5, -9.2,-405.5,-379.5, 19.5, 1, 24], [  2.4, 17.5,-405.5,-376.0, 17.5, 2,  0],
+    // Mosque St -> Peel St -> Mosque Junction -> North of Robinson Rd (z=-414..-492)
+    [-23.5, -6.5,-439.5,-414.5, 20.0, 0, 24], [ 14.5, 29.0,-436.0,-415.0, 22.5, 1,  0],
+    [-23.5, -5.0,-470.0,-451.5, 21.0, 2, 26], [ -4.0, 11.5,-474.0,-451.5, 18.5, 0,  0],
+    [-23.5, -8.0,-491.5,-472.0, 19.0, 1,  0], [ -6.5, 11.5,-491.5,-476.0, 24.0, 2,  0],
+    // South of Robinson Rd -> Conduit Rd Terminus (z=-510..-558 — flanks 22E/23E & closes 18/19 views cleanly!)
+    [-12.5,  6.0,-534.0,-510.5, 24.0, 0, 24], [  7.5, 25.0,-534.0,-510.5, 28.0, 1,  0],
+    [-25.5,-13.5,-556.5,-536.0, 26.0, 2,  0], [-12.0,  8.0,-556.5,-536.0, 22.0, 1, 22],
+    [  9.5, 25.0,-556.5,-536.0, 25.0, 0,  0],
+  ];
+  for(const [x0,x1,z0,z1,h,mi,tH] of UPPER_CONTEXT_MASSING){
+    const y0=gY((z0+z1)*0.5), m=ctxMats[mi];
+    buildBlock(x0,x1,z0,z1,y0,h,m,roofLight,0.75,false);
+    if(tH>0){
+      const tx0=x0+2.2, tx1=x1-2.2, tz0=z0+2.4, tz1=z1-2.4;
+      if(tx1-tx0>=4.8&&tz1-tz0>=5.2) buildBlock(tx0,tx1,tz0,tz1,y0+h,tH,ctxMats[(mi+1)%3],roofLight,0.85,false);
     }
   }
 
@@ -1620,6 +1610,7 @@ window.buildMidlevelsEscalator=detail=>{
   flushIM(base,unitCyl,pierTile,batchFarPiers);
   flushIM(base,unitBox,pierConcrete,batchFarCaps);
   flushIM(body,unitBox,winGlass,batchWin);
+  flushIM(body,unitBox,winStripGlass,batchWinStrip);
   flushIM(body,unitBox,towerWinGlow,batchWinLit);
   flushIM(body,unitBox,towerGlass,batchWinTower);
   flushIM(body,unitBox,frameMetal,batchFrame);
@@ -1645,11 +1636,11 @@ window.buildMidlevelsEscalator=detail=>{
     cochrane:camV([Lx(-0.5),7.8,Lz(60.0)],-0.158,1.669,32.5,56,"閣麟街高架段（2024–2025）：100QRC 柱廊、雙酒紅箱樑與沿街差異化舊唐樓",34.5,60),
     viaductUnder:camV([Lx(-4.2),9.0,Lz(17.5)],-0.11,1.65,23.0,62,"閣麟街橋底街景（2024-09）：翡翠中心拱門與玻璃幕牆、Silk.／Tommy Yummy／蛇王芬、棕櫚花槽、喉管與冷氣機",25.0,66),
     deck:camV([Lx(-0.2),13.8,Lz(-12.0)],0.01,1.62,22.0,56,"扶梯長廊內部：磨砂乳白弧頂、中樑光管、LED 屏與並行步行梯",24.0,60),
-    lyndhurst:camV([Lx(-2.5),13.8,Lz(-34.5)],2.86,1.68,14.2,64,"擺花街折角高架橋（2025-02）：擺花街路牌、LINLEE、祥興 7-Eleven、LUSH 與倒角混凝土橋墩",15.6,68),
+    lyndhurst:camV([Lx(2.2),16.5,Lz(-32.0)],-2.76,1.79,21.2,66,"擺花街折角高架橋（2025-02）：擺花街路牌、兩層綠舖 LINLEE＋淺紫舊樓擺花大廈、藍色祥興 7-Eleven、粉灰紅線天橋透黃頂篷與 LUSH",22.8,70),
     sohoEntry:camV([Lx(-5.2),38.4,Lz(-146.5)],0.470,1.948,7.6,62,"2021 蘇豪些利街 11E 入口正面與守則牌",8.4,66),
-    sohoStreet:camV([Lx(-5.0),39.2,Lz(-156.0)],0.14,1.74,13.6,62,"蘇豪些利街斜道（2025-01）：深灰舊混凝土斜路、錯級護欄、水漬舊牆與外露喉管／坑鐵簷篷",15.0,66),
-    soho:camV([Lx(-5.6),64.4,Lz(-218.0)],3.08,1.28,31.2,62,"蘇豪伊利近街與些利街（2023–2025）：前景通花磚舊唐樓與黃綠地舖、潮人生命堂、CAPO／Sole Mio、urban: 7-Eleven 與五道水渠",33.4,66),
-    caine:camV([Lx(-8.0),73.2,Lz(-267.8)],1.57,1.53,27.5,62,"堅道與些利街口東望（2017-01）：左側紫白中銀唐樓與墨綠／粉紅排屋、右側玻璃綠牆商廈、堅道跨街天橋與雙白線柏油路",29.5,66),
+    sohoStreet:camV([Lx(-5.0),39.2,Lz(-156.0)],0.14,1.74,13.6,62,"蘇豪些利街斜道（扶梯本體＋淡色簡化周邊體量）",15.0,66),
+    soho:camV([Lx(-5.6),64.4,Lz(-218.0)],3.08,1.28,31.2,62,"蘇豪伊利近街與些利街（荷李活道以上採淡色簡化體量帶過）",33.4,66),
+    caine:camV([Lx(-8.0),73.2,Lz(-267.8)],1.57,1.53,27.5,62,"堅道跨街扶梯天橋與淡色簡化周邊體量",29.5,66),
     robinson:camV([Lx(-5.0),118.2,Lz(-506.0)],1.24,1.33,21.0,60,"羅便臣道高架天橋、花崗岩擋土牆與老榕休憩平台",22.8,64),
     upper:camV([Lx(-35.2),136.6,Lz(-556.8)],2.82,1.56,9.8,60,"干德道終點站（23E）：米色弧頂拱門與半山綠化",11.0,64),
     roofs:{target:[0,64,0],theta:0.86,phi:0.48,span:540,frameWidth:710,mobile:{target:[0,64,0],theta:0.86,phi:0.50,span:600,frameWidth:580},note:"全線 800 米俯瞰"},
@@ -1662,14 +1653,14 @@ window.buildMidlevelsEscalator=detail=>{
     hk.strength.value=isNight?0.12:1.0;
     tubeGlow.emissiveIntensity=isNight?3.6:0.85;
     soffitGlow.emissiveIntensity=isNight?3.2:1.45;
-    for(const sm of shopMats) sm.emissiveIntensity=isNight?2.2:0.52;
+    for(const sm of shopMats) sm.emissiveIntensity=isNight?2.2:0.74;
     lanternGlow.emissiveIntensity=isNight?3.6:0.85;
     arrowGreen.emissiveIntensity=isNight?3.2:1.10;
     stopRed.emissiveIntensity=isNight?3.0:1.05;
     lampAmber.emissiveIntensity=isNight?3.8:0.65;
     towerWinGlow.emissiveIntensity=isNight?1.85:0.0;
-    polyRoof.emissive.setHex(isNight?0x7eb8ee:0xfff3d6);
-    polyRoof.emissiveIntensity=isNight?1.45:0.34;
+    polyRoof.emissive.setHex(isNight?0xffe490:0xffe074);
+    polyRoof.emissiveIntensity=isNight?1.55:0.56;
     if(nightGroup) nightGroup.visible=isNight;
   };
   return root;

@@ -63,7 +63,7 @@ export function analyse(ctx,model){
   const T=ctx.THREE,cache=new Map(),parts=new Map();
   const world=new T.Matrix4(),instance=new T.Matrix4(),scale=new T.Vector3(),position=new T.Vector3(),turn=new T.Quaternion();
   model.updateMatrixWorld(true);
-  let total=0,largeArea=0,bareArea=0;
+  let total=0,largeArea=0,bareArea=0,agedArea=0;
   model.traverseVisible(object=>{
     if(!object.isMesh) return;
     const materials=[].concat(object.material).filter(Boolean);
@@ -91,6 +91,8 @@ export function analyse(ctx,model){
       if(extent>=detailRule.large&&!clear){
         const surface=area*Math.cbrt(s[0]*s[1]*s[2])**2;
         largeArea+=surface;if(bare) bareArea+=surface;
+        // Laid over by HK_PROPS.weather.
+        if(materials.some(m=>Object.hasOwn(m,"customProgramCacheKey")&&m.customProgramCacheKey().startsWith("hk-weather|"))) agedArea+=surface;
       }
     }
   });
@@ -100,7 +102,7 @@ export function analyse(ctx,model){
     return {...rest,size:sorted[Math.floor(sorted.length/2)]??0};
   }).sort((a,b)=>b.triangles-a.triangles);
   const smallTriangles=list.reduce((sum,part)=>sum+part.smallTriangles,0);
-  return {total,parts:list,small:{triangles:smallTriangles,share:total?smallTriangles/total:0},bare:{share:largeArea?bareArea/largeArea:0,area:Math.round(largeArea)}};
+  return {total,parts:list,small:{triangles:smallTriangles,share:total?smallTriangles/total:0},bare:{share:largeArea?bareArea/largeArea:0,area:Math.round(largeArea)},aged:{share:largeArea?agedArea/largeArea:0,area:Math.round(largeArea)}};
 }
 
 export async function readDetailBaseline(){
@@ -131,7 +133,7 @@ export function table(report,rows=12){
     "  share  triangles  count  each   size m  colour    part"];
   for(const part of report.parts.slice(0,rows)) lines.push(
     `  ${pct(part.triangles/report.total).padStart(5)}  ${n(part.triangles).padStart(9)}  ${n(part.instances).padStart(5)}  ${n(part.trianglesEach).padStart(5)}  ${part.size.toFixed(2).padStart(6)}  ${part.colour.padEnd(8)}  ${part.label} (${part.geometry})${part.smallTriangles?"  ← small and dense":""}`);
-  lines.push(`  Small dense parts (under ${detailRule.small} m, over ${detailRule.dense} triangles): ${pct(report.small.share)}. Large surfaces in bare flat colour: ${pct(report.bare.share)} of ${n(report.bare.area)} m².`);
+  lines.push(`  Small dense parts (under ${detailRule.small} m, over ${detailRule.dense} triangles): ${pct(report.small.share)}. Large surfaces in bare flat colour: ${pct(report.bare.share)} of ${n(report.bare.area)} m². With the shared weathering: ${pct(report.aged.share)}.`);
   return lines.join("\n");
 }
 

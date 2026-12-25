@@ -51,7 +51,7 @@ const stone=new THREE.MeshStandardMaterial({color:0xcfc6b4,roughness:.8});
 hk.masonry(stone,1.2,.6,1);     // 石材或磚：按米排縫，錯縫砌
 ```
 
-一個材質只能用其中一種。
+一個材質只能用其中一種，之後可以再疊一層 `HK_PROPS.weather`（見第 4 節）。
 
 牌匾、對聯用楷體時照常寫字體名稱，例如 `ctx.font='700 90px "Kaiti TC","Noto Serif TC",serif'`。很多電腦和手機沒有楷體，網站會自動補上一份只含模型用字的開源楷體（`src/fonts/kai.woff`），字體名稱要包括 `Kaiti TC`、`Kaiti SC` 或 `STKaiti` 其中一個。新用到的字由維護者合併後執行 `npm run fonts` 補上，地標 PR 不用提交字體檔；想在本機預覽可以自己執行一次，再用 `git restore src/fonts` 還原。原字是名家手筆、和楷體差很遠時，按照片描出輪廓。
 
@@ -68,7 +68,9 @@ grid.repeat.set(facadeWidth/1.5,facadeHeight/4.2);                   // 1.5 米�
 
 ### 4. 色差與舊痕
 
-真實的牆面不會只有一個顏色。可以用 `hk.weathered`，在貼圖裏畫深淺不同的塊面，或者用頂點顏色（`geometry.setAttribute("color",…)` 配 `vertexColors:true`）讓同一材質的每件稍有不同：
+真實的牆面不會只有一個顏色。先用共用的 [`HK_PROPS.weather`](props.md#weatherhk-ground-seed)：它在窗台、壓頂和簷口下面畫水痕，牆腳加濺污，屋面加積塵和青苔，騎樓裏面調暗，並且可以疊在 `hk.masonry`、`hk.tiles` 或自己的著色器上面。`npm run new` 的範本已經接好。每座樓的分量跟照片調，新建和剛翻新的樓可以很輕，但要在筆記寫明。較早的 `hk.weathered` 只有均勻的噪點，新地標不要再用。
+
+需要再細，可以在貼圖裏畫深淺不同的塊面，或者用頂點顏色（`geometry.setAttribute("color",…)` 配 `vertexColors:true`）讓同一材質的每件稍有不同：
 
 ```js
 const r=hk.rng(17);
@@ -84,7 +86,7 @@ for(let i=0;i<colours.count;i++){const k=.9+.2*r();colours.setXYZ(i,k,k,k*.98);}
 
 ### 6. 陰影與接觸
 
-柱腳、牆根、花槽底用 `hk.contact` 加一片接觸陰影。凹進去的門洞和窗洞，可以在貼圖裏把內側畫暗，代替環境光遮蔽。`hk.finish()` 會統一設定投影。
+柱腳、牆根、花槽底用 `hk.contact` 加一片接觸陰影。騎樓、門廊和天橋底用 `HK_PROPS.weather` 自動變暗。凹進去的門洞和窗洞，可以在貼圖裏把內側畫暗，代替環境光遮蔽。`hk.finish()` 會統一設定投影。
 
 ### 7. 樹
 

@@ -24,7 +24,7 @@ assert.equal(files.length, 5, "Expected one JS and one CSS bundle");
 const chunk = /^[a-z0-9-]+\.(?:map|close)\.[a-f0-9]{10}\.js$/;
 // props/ holds the shared trees and buses, which landmarks load the same way.
 const prop = /^[a-z0-9-]+(?:\.(?:map|close))?\.[a-f0-9]{10}\.js$/;
-for (const folder of ["thumbs", "vendor", "landmarks", "props"]) {
+for (const folder of ["thumbs", "vendor", "landmarks", "props", "fonts"]) {
   for (const entry of await readdir(join(site, folder), {withFileTypes:true})) {
     assert(entry.isFile() && !entry.name.startsWith("."), "Unexpected asset in " + folder);
     files.push(folder + "/" + entry.name);
@@ -32,9 +32,10 @@ for (const folder of ["thumbs", "vendor", "landmarks", "props"]) {
 }
 assert.deepEqual(files.filter(f => f.startsWith("thumbs/")).sort(), ids.map(id => "thumbs/" + id + ".png").sort());
 assert(files.filter(f => f.startsWith("landmarks/")).every(f => chunk.test(f.slice(10))), "Unexpected file in landmarks/");
+assert.match(files.filter(f => f.startsWith("fonts/")).sort().join(" "), /^fonts\/OFL\.txt fonts\/kai\.[a-f0-9]{10}\.woff$/, "Unexpected file in fonts/");
 assert(files.filter(f => f.startsWith("props/")).every(f => prop.test(f.slice(6))), "Unexpected file in props/");
 // Everything the bundle loads on demand has to be published with it.
-const named = /(?:landmarks|props)\/[a-z0-9-]+(?:\.(?:map|close))?\.[a-f0-9]{10}\.js/g;
+const named = /(?:landmarks|props|fonts)\/[a-z0-9-]+(?:\.(?:map|close))?\.[a-f0-9]{10}\.(?:js|woff)/g;
 const loaded = (await readFile(join(site, files.find(f => /^landmarks\.[a-f0-9]{10}\.js$/.test(f))), "utf8")).match(named) ?? [];
 assert.deepEqual([...new Set(loaded)].filter(f => !files.includes(f)), [], "The bundle loads files that would not be published");
 assert.deepEqual([...new Set(files.filter(f => f.startsWith("landmarks/") && f.includes(".map.")).map(f => f.slice(10).split(".")[0]))].sort(), [...ids].sort(), "Every landmark needs a map chunk");
@@ -54,7 +55,7 @@ async function sync() {
   for (const path of [dest, join(dest,"thumbs"), join(dest,"vendor"), page]) {
     assert.equal(await realpath(path), path, "Unexpected symlink in website checkout");
   }
-  for (const folder of ["landmarks", "props"]) {
+  for (const folder of ["landmarks", "props", "fonts"]) {
     await mkdir(join(dest,folder), {recursive:true});
     assert.equal(await realpath(join(dest,folder)), join(dest,folder), "Unexpected symlink in website checkout");
   }
@@ -86,7 +87,7 @@ async function sync() {
     if (bundle.test(name) && !files.includes(name)) await unlink(join(dest,name));
   }
   // Older chunks are removed: the folders hold what this build and the one before it load.
-  for (const [folder, pattern] of [["landmarks", chunk], ["props", prop]]) for (const name of await readdir(join(dest,folder))) {
+  for (const [folder, pattern] of [["landmarks", chunk], ["props", prop], ["fonts", /^kai\.[a-f0-9]{10}\.woff$/]]) for (const name of await readdir(join(dest,folder))) {
     const file = folder + "/" + name;
     if (pattern.test(name) && !files.includes(file) && !previous.has(file)) await unlink(join(dest,folder,name));
   }

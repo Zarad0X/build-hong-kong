@@ -45,7 +45,7 @@
     ["roofs","屋頂與煙囪"]
   ],
   "scenery": ["ymt-police_ground"],
-  "props": ["roadside", "topiary", "weather"],
+  "props": ["roadside", "weather"],
   "shadows": true,
   "closeUp": [54,30,78],
   "azimuth": 0.08,

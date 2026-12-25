@@ -11,7 +11,7 @@ window.buildYmtPolice=detail=>{
   // slate-blue dado, charcoal steel casements/eaves, weathered clay tiles, warm 1950s concrete).
   const stucco=mat(0xb9bec2,.85,.02);
   const stuccoShade=mat(0x94969b,.88,.02);
-  const trim=mat(0xc1c5c8,.78,.02);
+  const trim=mat(0xc1c5c8,.78,.02),soffit=far?null:mat(0xc1c5c8,.8,.02,{emissive:0xc1c5c8,emissiveIntensity:.34});
   const dado=mat(0x62676e,.74,.02,{emissive:0x62676e,emissiveIntensity:.28});          // entrance recess and portico piers (33.jpg)
   const dadoLow=mat(0xa3a4a5,.76,.02);       // arcade piers and all other wall feet since the 2020s repaint (07.jpg, 09.jpg)
   // The same render with a joint sunk into it every 335 mm; close up the joints are drawn by the material, so they
@@ -81,7 +81,7 @@ window.buildYmtPolice=detail=>{
   // Cornice: a projecting slab with a dark front edge and a flat, wall-coloured soffit (26.jpg, 51.jpg).
   function eave(e,u,y,t,l,d){
     e.panel(body,eavesDark,u,y,t,l,0.15,d);
-    e.panel(body,trim,u,y-0.082,t-0.02,l-0.05,0.016,d-0.05);
+    e.panel(body,far?trim:soffit,u,y-0.082,t-0.03,l-0.06,0.016,d-0.06);
   }
   // Wall built out round a row of windows, so that they sit back in it.
   function wallAround(e,a,b,y0,y1,yb,h,wins,t0,t1){
@@ -270,6 +270,8 @@ window.buildYmtPolice=detail=>{
         edWin(e,archU+wx,Y.gfTop+0.88,1.06,1.86,-0.22,2,3);
         edWin(e,archU+wx,Y.f1Top+1.17,1.06,1.86,-0.22,2,3,splitFlatWest||wx===0);
       }
+      // One sill runs under all three windows (36.jpg).
+      if(!far) for(const y of [Y.gfTop+0.88,Y.f1Top+1.17]) e.panel(body,trim,archU,y-0.05,-0.10,4.44,0.094,0.25);
       if(!far) for(const [y0,y1,yb] of [[Y.gfTop,Y.f1Top-0.15,Y.gfTop+0.88],[Y.f1Top+0.08,Y.f2Top-0.14,Y.f1Top+1.17]])
         wallAround(e,archU-2.7,archU+2.7,y0,y1,yb,1.86,[-1.62,0,1.62].map(k=>[archU+k,1.06]),-0.24,-0.10);
       if(fine){

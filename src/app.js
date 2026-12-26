@@ -285,10 +285,10 @@
       const whole=new T.Box3().setFromObject(model).getBoundingSphere(new T.Sphere());
       details.push({parts:model.userData.sizedParts,centre:whole.center,radius:whole.radius,hidden:0});
       // Close exteriors are built on the way in: half of them take under 50 ms, and waiting for the view to
-      // settle left the distant model filling the screen. A phone builds during a gesture only when the
-      // distant model is already too coarse for the size it is seen at.
+      // settle left the distant model filling the screen. During a gesture only those about to be needed near
+      // the middle of the view are built; the rest wait, since the slowest take a quarter of a second.
       const options={scene,base:model,target,isScenery,repaint:()=>map.triggerRepaint(),cache,
-        busy:late=>map.isMoving()&&!touring&&handheld&&!late,
+        busy:due=>map.isMoving()&&!touring&&!due,
         warm:compiled,early:handheld?1:.6,
         blend:()=>samples>1};
       // `closeUp` in landmark.json: [reference span in metres, mid pixels, close pixels].

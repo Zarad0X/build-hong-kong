@@ -148,7 +148,7 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
     // Scripts come down well before they are needed, also while the map is moving.
     if(!enhanced&&!loading&&!failed&&pixels>=mid*.35&&performance.now()>=retryAt&&!window.HK_LOADER.ready(target.place.id,"close"))fetchClose();
     if(!enhanced){
-      if(pixels>=mid*.70&&!failed&&!loading&&performance.now()>=retryAt&&pending===null&&cache.available()&&!busy?.(pixels>=close))pending=idle(prepare,{timeout:220});
+      if(pixels>=mid*.70&&!failed&&!loading&&performance.now()>=retryAt&&pending===null&&cache.available()&&!busy?.(pixels*focus>=close*.75))pending=idle(prepare,{timeout:220});
       if(pixels<mid*.60)stop();
       return;
     }

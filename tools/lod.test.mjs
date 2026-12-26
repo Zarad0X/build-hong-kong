@@ -59,14 +59,14 @@ test("the close model is built during a zoom, waits for its shaders and fades in
     const base=new T.Group(),wall=mat();base.add(box(wall));base.userData.facade={wall};base.updateMatrixWorld(true);
     const close=new T.Group(),near=mat();close.add(box(near));close.userData.facade={wall:near,view:{toLocal:new T.Matrix4(),eye:new T.Vector3()}};
     const kept={build:window.buildHongKongLandmark,batch:window.batchLandmarkForMap,loader:window.HK_LOADER,now:performance.now};
-    let clock=1000,fetched=0,ready=false,run,compiled,moving=[];performance.now=()=>clock;
+    let clock=1000,fetched=0,ready=false,run,compiled;performance.now=()=>clock;
     window.buildHongKongLandmark=()=>close;window.batchLandmarkForMap=m=>[...m.children];
     window.HK_LOADER={ready:()=>ready,load:async()=>{fetched++;ready=true;}};
     window.requestIdleCallback=f=>{run=f;return 1;};window.cancelIdleCallback=()=>{};
     const bounds=new T.Box3().setFromObject(base),camera=new T.PerspectiveCamera(50,1,.1,1000);
     const cache=window.createExteriorCache(()=>{});
     const lod=window.createLandmarkLod({scene:new T.Scene(),base,target:{place:{id:"x",name:"x"},meshes:[...base.children],bounds,center:new T.Vector3()},
-      isScenery:()=>false,repaint(){},cache,busy:late=>{moving.push(late);return !late;},blend:()=>true,early:.5,
+      isScenery:()=>false,repaint(){},cache,busy:due=>!due,blend:()=>true,early:.5,
       warm:()=>new Promise(done=>{compiled=done;})},[10,40,160]);
     let inverse;const look=z=>{camera.position.set(0,0,z);camera.updateMatrixWorld();camera.updateProjectionMatrix();
       const projection=camera.projectionMatrix.clone().multiply(camera.matrixWorldInverse);inverse=projection.clone().invert();

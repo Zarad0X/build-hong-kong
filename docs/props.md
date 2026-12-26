@@ -34,6 +34,7 @@
 | `rooms.js`、`rooms-glass.js` | `HK_PROPS.rooms`：窗後的房間、窗簾、百葉、燈和貨架；只有近景 | 同上 |
 | `bus.js` | `HK_PROPS.bus`，以及遠景車殼（Blender 寫進 `<blender map shell>` 標記之間） | 遠景層 |
 | `taxi.js`、`taxi-parts.js` | `HK_PROPS.taxi`：市區紅、新界綠、大嶼山藍的士 | 遠景層是 `taxi.js`（車殼和漆面）；燈、玻璃、車輪、座椅在近景層 |
+| `minibus.js`、`minibus-parts.js` | `HK_PROPS.minibus`：紅頂、綠頂公共小型巴士 | 遠景層是 `minibus.js`（車殼和漆面）；燈、玻璃、車輪、座椅在近景層 |
 | `bus-shell.js`、`bus-parts.js`、`bus-gear.js` | Blender 巴士網格：近景車殼、玻璃、燈、輪、座椅、乘客，由 `studio/tools/hk-bus.py` 生成 | 近景層 |
 
 腳本呼叫了 `HK_PROPS.tree(...)` 卻沒有在 `"props"` 列出，`npm test` 會報錯；列出不存在的種類也會報錯。新增一個種類，就在 `src/shared/props/` 加 `<種類>.js`（只放近景要用的大資料就另加 `<種類>-*.js`），以 `window.HK_PROPS.<種類>=...` 註冊，用 `HK_PROPS.lib` 的工具。
@@ -305,6 +306,21 @@ const cab=P.taxi({livery:"red",seed:3},detail);cab.position.set(0,0,-3.1);group.
 
 **選哪一種**：市區和新界的士只在各自的營業範圍出現，藍色只在大嶼山和機場一帶。地標在港島、九龍用 `red`，不要為了顏色好看混着放。車身不畫廣告、車會名稱和廠徽。
 
+### `minibus(options, detail)`
+
+```js
+const plb=P.minibus({roof:"red",to:["旺角","MONG KOK"],seed:2},detail);plb.position.set(6,0,-3.1);group.add(plb);   // 車頭朝 +X，車門在 -Z
+```
+
+| 參數 | 意思 | 沒傳時 |
+|---|---|---|
+| `roof` | `red` 紅色小巴（沒有固定路線）、`green` 綠色專線小巴 | 紅較多 |
+| `route`、`to` | 站牌箱的路線號和目的地 `[中文, 英文]` | 照片裏見過的幾個 |
+| `wrap` | 車身廣告的底色；車門、窗框和車頂不變。不畫商戶名稱 | 沒有，米黃色 |
+| `plate`、`seats`、`dirt`、`driver` | 車牌、座位數、污跡 0–1、司機 | 種子；19；0.15–0.75；有 |
+
+綠色專線小巴的路線號、目的地要查地標門前真有的路線，不要用預設值；查不到就用紅頂。
+
 `HK_PROPS.triangles(object)` 數三角面。`HK_PROPS.species`、`banyanForms`、`busModels`、`liveries` 列出可用的名字。
 
 ## 面數
@@ -316,6 +332,7 @@ const cab=P.taxi({livery:"red",seed:3},detail);cab.position.set(0,0,-3.1);group.
 | 盆栽圓球灌木 | 130 | 約 1,900–2,300 |
 | 雙層巴士 | 716 | 2.7–3.7 萬，隨乘客和廣告 |
 | 的士 | 約 430 | 約 1.9 萬 |
+| 小巴 | 約 240 | 約 1.5 萬 |
 
 `npm test`（`tools/props.test.mjs`）檢查決定性、不同種子確實不同、明確參數被保留、按需載入（共用包裏沒有道具，載入樹不會載入巴士）、Blender 樹幹能解碼、頂部沒有高出分叉的根條、主枝接口以外的部分都在接口半徑內，管狀體的面朝外（用單面材質時看得到近側的壁），以及這些上限（樹 800 / 42,000，修剪街樹 600 / 18,000，盆栽 200 / 3,000，巴士 800 / 40,000）。近景的細節主要在葉片貼圖、樹皮和樹幹的形狀，不在面數。它也檢查 `bus-*.js`：每個檔案不超過 400 KB，每個工廠能載入，座標有限，法線是單位長度，UV 在 0–1 內；修剪植物的高、寬、冠底符合傳入的值，枝條不穿出樹冠，而且不會載入老榕樹；老榕樹的輸出和記錄的數值一致（有意改榕樹時，看過 gallery 再更新）；以及只載入巴士的遠景層時，遠景巴士照樣能建，近景會報錯說要載入近景層。
 
@@ -367,6 +384,18 @@ BLENDER_BIN=/path/to/blender npm run props -- rebuild   # 在臨時資料夾重�
 - [HE9991 (Hong Kong Lantau Taxi) 22-05-2020](https://commons.wikimedia.org/wiki/File:HE9991(Hong_Kong_Lantau_Taxi)_22-05-2020.jpg)，2020 年，大嶼山的藍色
 
 **做法**：沒有用 Blender。車身和車廂各是一圈從上面看的輪廓，沿側面剖線升起，再在頂上合攏，所以遠景和近景是同一個形狀，只是分段不同。車門、窗框、字樣畫在貼圖上，車窗和輪拱從貼圖挖空；燈、格柵、保險槓是貼着車身曲面、微微凸起的面。整個近景只有約 42 KB 程式，沒有網格檔。做其他房車、輕型貨車可以沿用這個辦法。
+
+## 小巴
+
+**車型**：豐田 Coaster 2017 年起的長身款，19 座。長 6.99 米、闊 2.08 米、軸距 3.935 米。較舊的 16 座短身款還沒有做。
+
+**來源**（Wikimedia Commons，只在本地參考，不提交）：
+
+- [New Red Public Light Bus 26-01-2018](https://commons.wikimedia.org/wiki/File:New_Red_Public_Light_Bus_26-01-2018.jpg)，車頭和右側：窗位、站牌箱、格柵、頭燈
+- [WT2489 Hong Kong Island 22 10-09-2020](https://commons.wikimedia.org/wiki/File:WT2489_Hong_Kong_Island_22_10-09-2020.jpg)，日間的米黃色和綠色、站牌箱上的字
+- [YZ7069 New Territories GMB 59S(Rear) 20-07-2024](https://commons.wikimedia.org/wiki/File:YZ7069_New_Territories_GMB_59S(Rear)_20-07-2024.jpg)，車尾、左側車門
+
+**做法**和的士一樣，但整部車只有一層車殼：從下到上十二圈輪廓，窗和輪拱從貼圖挖空。
 
 ## 改生成器之前
 

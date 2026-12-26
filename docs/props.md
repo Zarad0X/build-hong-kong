@@ -35,6 +35,7 @@
 | `bus.js` | `HK_PROPS.bus`，以及遠景車殼（Blender 寫進 `<blender map shell>` 標記之間） | 遠景層 |
 | `taxi.js`、`taxi-parts.js` | `HK_PROPS.taxi`：市區紅、新界綠、大嶼山藍的士 | 遠景層是 `taxi.js`（車殼和漆面）；燈、玻璃、車輪、座椅在近景層 |
 | `minibus.js`、`minibus-parts.js` | `HK_PROPS.minibus`：紅頂、綠頂公共小型巴士 | 遠景層是 `minibus.js`（車殼和漆面）；燈、玻璃、車輪、座椅在近景層 |
+| `tram.js`、`tram-parts.js` | `HK_PROPS.tram`：港島雙層電車 | 遠景層是 `tram.js`（車殼、漆面、號碼箱、集電桿）；燈、玻璃、轉向架、兩層車廂在近景層 |
 | `bus-shell.js`、`bus-parts.js`、`bus-gear.js` | Blender 巴士網格：近景車殼、玻璃、燈、輪、座椅、乘客，由 `studio/tools/hk-bus.py` 生成 | 近景層 |
 
 腳本呼叫了 `HK_PROPS.tree(...)` 卻沒有在 `"props"` 列出，`npm test` 會報錯；列出不存在的種類也會報錯。新增一個種類，就在 `src/shared/props/` 加 `<種類>.js`（只放近景要用的大資料就另加 `<種類>-*.js`），以 `window.HK_PROPS.<種類>=...` 註冊，用 `HK_PROPS.lib` 的工具。
@@ -338,6 +339,22 @@ const plb=P.minibus({roof:"red",to:["旺角","MONG KOK"],seed:2},detail);plb.pos
 
 綠色專線小巴的路線號、目的地要查地標門前真有的路線，不要用預設值；查不到就用紅頂。
 
+### `tram(options, detail)`
+
+```js
+const car=P.tram({number:25,to:["跑馬地","Happy Valley"],wrap:null,seed:3},detail);car.position.set(0,0,-1.4);group.add(car);   // 車頭朝 +X，上落車在 -Z，路軌面在 y = 0
+```
+
+| 參數 | 意思 | 沒傳時 |
+|---|---|---|
+| `number` | 車號：車頂號碼箱、車頭尾四角 | 照片裏見過的幾個 |
+| `to` | 目的地 `[中文, 英文]`，車頭顯示英文，車尾和車門旁顯示中文 | 照片裏見過的幾個 |
+| `wrap` | `null` 是標準綠色；一個顏色是全車廣告的底色；兩個顏色是上下兩色。不畫商戶名稱 | 一半是綠色 |
+| `wire` | 架空電線的高度（米，5–6.5），集電桿會碰到這個高度 | 5.65 |
+| `riders`、`driver`、`duty`、`dirt` | 乘客比例 0–1、司機、車頭的小更牌、污跡 0–1 | 0.15–0.65；有；種子；0.15–0.75 |
+
+**在哪裏用**：電車只在港島北岸的路軌上走（堅尼地城至筲箕灣，另有跑馬地環線）。九龍和新界不要放。目的地要是那條路上的電車真會去的。路軌（軌距 1.067 米）和電線由地標自己畫。
+
 `HK_PROPS.triangles(object)` 數三角面。`HK_PROPS.species`、`banyanForms`、`busModels`、`liveries` 列出可用的名字。
 
 ## 面數
@@ -350,6 +367,7 @@ const plb=P.minibus({roof:"red",to:["旺角","MONG KOK"],seed:2},detail);plb.pos
 | 雙層巴士 | 716 | 2.7–3.7 萬，隨乘客和廣告 |
 | 的士 | 約 430 | 約 1.9 萬 |
 | 小巴 | 約 240 | 約 1.5 萬 |
+| 電車 | 120 | 約 1.0–1.6 萬，隨乘客 |
 
 `npm test`（`tools/props.test.mjs`）檢查決定性、不同種子確實不同、明確參數被保留、按需載入（共用包裏沒有道具，載入樹不會載入巴士）、Blender 樹幹能解碼、頂部沒有高出分叉的根條、主枝接口以外的部分都在接口半徑內，管狀體的面朝外（用單面材質時看得到近側的壁），以及這些上限（樹 800 / 42,000，修剪街樹 600 / 18,000，盆栽 200 / 3,000，巴士 800 / 40,000）。近景的細節主要在葉片貼圖、樹皮和樹幹的形狀，不在面數。它也檢查 `bus-*.js`：每個檔案不超過 400 KB，每個工廠能載入，座標有限，法線是單位長度，UV 在 0–1 內；修剪植物的高、寬、冠底符合傳入的值，枝條不穿出樹冠，而且不會載入老榕樹；老榕樹的輸出和記錄的數值一致（有意改榕樹時，看過 gallery 再更新）；以及只載入巴士的遠景層時，遠景巴士照樣能建，近景會報錯說要載入近景層。
 
@@ -413,6 +431,24 @@ BLENDER_BIN=/path/to/blender npm run props -- rebuild   # 在臨時資料夾重�
 - [YZ7069 New Territories GMB 59S(Rear) 20-07-2024](https://commons.wikimedia.org/wiki/File:YZ7069_New_Territories_GMB_59S(Rear)_20-07-2024.jpg)，車尾、左側車門
 
 **做法**和的士一樣，但整部車只有一層車殼：從下到上十二圈輪廓，窗和輪拱從貼圖挖空。
+
+## 電車
+
+**車型**：2011 年起的鋁合金車身，是現在街上最多的一種。長 9 米、闊 2 米、軸距 2.6 米、軌距 1.067 米（[維基百科「香港電車」](https://zh.wikipedia.org/wiki/香港電車)）。條目寫收起集電桿時高 4.502 米；從照片量，車頂約 4.46 米，號碼箱再高約 0.3 米。舊式木框車、開篷觀光車和復古派對車沒有做。
+
+**來源**（Wikimedia Commons，只在本地參考，不提交）：
+
+- [25 號，2026-12-08](https://commons.wikimedia.org/wiki/File:(HKG-Hong_Kong)_RATP_Dev_Asia_No.25_Hong_Kong_Tramways_2026-12-08.jpg)，標準綠色塗裝、車頭和右側：窗位、燈、號碼箱、集電桿、車底
+- [60 號和 24 號，2026-12-08](https://commons.wikimedia.org/wiki/File:(HKG-Hong_Kong)_RATP_Dev_Asia_No.60_Hong_Kong_Tramways_2026-12-08.jpg)，兩部廣告車並排，車頭比例、車輪
+- [157 號，2021-08-21](https://commons.wikimedia.org/wiki/File:Hong_Kong_Tramways_157(130)_to_Shau_Kei_Wan_21-08-2021.jpg)，左側：兩道門、下層五個窗、路線牌、EXIT 貼紙
+- [莊士敦道，2019-09-21](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94_Wan_Chai_%E8%8E%8A%E5%A3%AB%E6%95%A6%E9%81%93_Johnston_Road_tram_body_ads_September_2019_SSG_02.jpg)，左側正面，量窗位和號碼箱
+- [春秧街，2021-01-16](https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6%E6%9D%B1%E5%8D%80_Eastern_District_%E5%8C%97%E8%A7%92_North_Point_%E6%98%A5%E7%A7%A7%E8%A1%97_Chun_Yeung_Street_tram_January_2021_SS2_01.jpg)，正對車頭，量闊和高的比例
+- [41 號車尾，2026-05-30](https://commons.wikimedia.org/wiki/File:Hong_Kong_Tramways_41_to_Whitty_Street_Depot(Rear)_30-05-2026.jpg)，車尾和右側：三個下層窗、車尾燈、壓桿的鈎
+- [車廂，2023-01-08](https://commons.wikimedia.org/wiki/File:Hong_Kong_Tramways_compartment_08-01-2023.jpg)，天花、燈管、扶手、樓梯位置
+
+**估計的部分**：車輪直徑（0.76 米）、轉向架的小件、集電桿長度從照片估計。座位數和座位排法沒有核實，只做成玻璃後的輪廓。
+
+**做法**和小巴一樣：一圈平面輪廓升到車頂，窗、門和車底開口從貼圖挖空。車頭和車尾用同一張圖，只有車頭的保險槓有白色弧線。薄鋁板的起伏是貼圖上淡淡的明暗，不是幾何。
 
 ## 改生成器之前
 

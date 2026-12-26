@@ -15,9 +15,9 @@ async function propsContext(){
 
 // The banyan's close model is mostly leaf cards and the Blender trunk; its detail is in the
 // leaf atlas, the bark and the trunk's shape (docs/props.md).
-const budgets={tree:{map:800,close:42000},bus:{map:800,close:40000},taxi:{map:450,close:20000},minibus:{map:300,close:26000},
+const budgets={tree:{map:800,close:42000},bus:{map:800,close:40000},taxi:{map:450,close:20000},minibus:{map:300,close:26000},tram:{map:200,close:26000},
   topiary:{map:600,close:18000},pot:{map:200,close:3000}};
-const makers=P=>({tree:(seed,d)=>P.tree({seed},d),bus:(seed,d)=>P.bus({seed},d),taxi:(seed,d)=>P.taxi({seed},d),minibus:(seed,d)=>P.minibus({seed},d),
+const makers=P=>({tree:(seed,d)=>P.tree({seed},d),bus:(seed,d)=>P.bus({seed},d),taxi:(seed,d)=>P.taxi({seed},d),minibus:(seed,d)=>P.minibus({seed},d),tram:(seed,d)=>P.tram({seed},d),
   topiary:(seed,d)=>P.topiary({form:"tree",seed,bed:["none","square","round"][seed%3]},d),pot:(seed,d)=>P.topiary({form:"pot",seed},d)});
 const details=[["map","map"],["close","mapExterior"],["close",undefined]];
 
@@ -94,6 +94,18 @@ test("unknown names fail with the list of known ones",async()=>{
   assert.throws(()=>P.topiary({bed:"oval"}),/Known: none, square, round/);
   assert.throws(()=>P.bus({model:"4-axle"}),/Known: e500mmc-12.8, e500mmc-12/);
   assert.throws(()=>P.bus({livery:"some-operator"}),/Known: kmb, kmb-red/);
+  assert.throws(()=>P.tram({wire:9}),/5 to 6.5 m/);
+});
+
+test("the tram keeps its measured size, its facts and its wire",async()=>{
+  const ctx=await propsContext(),P=ctx.HK_PROPS,T=ctx.THREE;
+  for(const detail of ["map",undefined]){
+    const tram=P.tram({seed:3,number:25,to:["跑馬地","Happy Valley"],wrap:null,wire:5.8},detail),body=new T.Box3().setFromObject(tram.getObjectByName("prop_tram_body")),size=body.getSize(new T.Vector3()),name=detail??"close";
+    assert(Math.abs(size.x-9)<.05&&Math.abs(size.z-2)<.02&&Math.abs(body.max.y-4.46)<.03,`${name}: ${size.toArray().map(v=>v.toFixed(2))}, roof at ${body.max.y.toFixed(2)} m`);
+    assert(Math.abs(new T.Box3().setFromObject(tram.getObjectByName("prop_tram_pole")).max.y-5.8)<.06,`${name}: the pole ends at the wire`);
+    assert.deepEqual([tram.userData.prop.number,tram.userData.prop.wrap,tram.userData.prop.to[1]],["25",null,"Happy Valley"]);
+  }
+  assert.equal(P.tram({seed:2}).userData.prop.dirt,P.tram({seed:2,number:60,wrap:"#45214a"}).userData.prop.dirt);
 });
 
 test("clipped plants keep their stated size, stand on the ground and match between tiers",async()=>{

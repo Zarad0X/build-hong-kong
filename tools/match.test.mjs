@@ -263,7 +263,7 @@ test("a maintainer's waiver covers one version of one model and says when and wh
   }
   const list={prince:{model:"a"}};
   assert(waived("prince","a",list)&&!waived("prince","b",list)&&!waived("pedder","a",list));
-  assert.deepEqual(classify(["tools/match-waived.json"]).shared,["tools/match-waived.json"]);
+  assert.deepEqual(classify(["tools/match-waived.json"]).records,["tools/match-waived.json"]);
 });
 
 test("street photographs that name only the street are compared too, newest first",()=>{

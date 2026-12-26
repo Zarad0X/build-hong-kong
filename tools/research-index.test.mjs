@@ -1,6 +1,6 @@
 // The shared indexes are generated from per-landmark files (tools/research-index.mjs). These
 // tests check the fragments a pull request adds; whether the committed indexes are regenerated
-// is the maintainer's step after merging (npm run index -- --check, run by pages:sync).
+// is the maintainer's step (npm run index); pages:sync only reminds, as the site does not carry them.
 import assert from "node:assert/strict";
 import test from "node:test";
 import {build, ownerOf, sections} from "./research-index.mjs";

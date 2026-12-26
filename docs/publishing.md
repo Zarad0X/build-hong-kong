@@ -22,11 +22,21 @@ npm run pulls -- --clean 23 27  # 看完後刪去工作副本
 
 結果在 `shots/pulls/<編號>/`：一張截圖總覽、`reply.md` 回覆草稿、工作副本 `tree/`。程式查不出像不像，所以草稿的「看圖」一段要自己對着照片寫：位置、數字、怎樣改。在 `tree/` 裏可以用 `npm run match -- <id> --look`。指令不會留言、批准或推送。
 
+## 一個 PR 放多少
+
+一個 PR 說清楚一件完整的事，看得懂，也能單獨撤回。維護者自己的改動這樣分：
+
+- 會影響整張地圖的共用程式單獨開，先合併。
+- 連在一起、分開合併會重疊或留下缺口的地標，放在同一個 PR。小修小補按區域攢成一批，例如中環碼頭一帶。
+- 手續跟着正事走：維護者決定不做獨立實景對照時，`tools/match-waived.json` 的記錄放在地標的 PR 裏，說明誰決定、甚麼沒有複核。索引、願望清單和字體順帶更新。
+
+投稿人仍是一座地標一個 PR，方便逐座審閱。由 fork 開的 PR 帶有豁免記錄時，`npm run scope` 會報錯；其他 PR 會在頁面上列出來。
+
 ## 合併地標 PR 之後
 
-`npm run pulls -- --merged <id> ...` 從最新的 `main` 開一個分支，把這些地方從願望清單劃去，並執行下面的 `index` 和 `fonts`。看過差異後提交、開 PR。
+`npm run pulls -- --merged <id> ...` 從最新的 `main` 開一個分支，把這些地方從願望清單劃去，並執行下面的 `index` 和 `fonts`。看過差異後提交。這些只是例行更新，不單獨開 PR：在同一個分支接着做下一項改動，或攢幾座一起提交。發佈不用等它。
 
-來源索引和製作說明分散在各地標資料夾（`sources.json`、`sources.md`、`about.md`），PR 不改共用的 `research/sources.json`、`research/SOURCES.md` 和 `docs/landmark-notes.md`，所以多個地標 PR 互不衝突。合併一批後在 `main` 執行 `npm run index`，提交這三份檔案的變化。有用楷體寫字的地標（牌匾、對聯）時再執行 `npm run fonts`，把新用到的字補進 `src/fonts/kai.woff`；`pages:sync` 也會查有沒有漏字。`pages:sync` 開頭會用 `npm run index -- --check` 確認它們已更新。
+來源索引和製作說明分散在各地標資料夾（`sources.json`、`sources.md`、`about.md`），PR 不改共用的 `research/sources.json`、`research/SOURCES.md` 和 `docs/landmark-notes.md`，所以多個地標 PR 互不衝突。維護者在自己的下一個 PR 裏順帶執行 `npm run index`，提交這三份檔案的變化。有用楷體寫字的地標（牌匾、對聯）時再執行 `npm run fonts`，把新用到的字補進 `src/fonts/kai.woff`；`pages:sync` 也會查有沒有漏字。正式網站不含這三份索引，所以未更新時 `pages:sync` 只提醒，不會停下。
 
 仍按舊方式把段落直接加進共用索引的分支：合併時兩邊的段落都保留，然後執行 `npm run index -- --split`，它把沒有對應檔案的段落和條目拆到該地標資料夾（不覆蓋已存在的檔案；認不出歸屬的標題會列出來，標題末尾加 `` `<id>` `` 即可），再執行 `npm run index`。
 

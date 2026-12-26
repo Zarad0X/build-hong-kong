@@ -12,6 +12,7 @@
 //
 //   npm run index              write the three indexes from the fragments
 //   npm run index -- --check   exit 1 if a committed index differs from what the fragments give
+//   npm run index -- --remind  the same comparison, but it only says so (publishing: the site does not carry the indexes)
 //   npm run index -- --split   the other way: copy sections and entries that have no fragment yet
 //                              out of the committed indexes into new fragments (for a branch
 //                              that still added its section to a shared index); never overwrites
@@ -182,10 +183,11 @@ async function main(){
   if(args.includes("--split")) return split();
   const {problems,files}=await build();
   if(problems.length){for(const line of problems) console.error(line);process.exitCode=1;return;}
-  if(args.includes("--check")){
+  if(args.includes("--check")||args.includes("--remind")){
     const stale=[];
     for(const [file,text] of Object.entries(files)) if(lf(await readMaybe(path.join(root,file))??"")!==text) stale.push(file);
-    if(stale.length){console.error(`Out of date: ${stale.join(", ")}. Run npm run index and commit the result.`);process.exitCode=1;}
+    if(stale.length&&args.includes("--remind")) console.log(`note  ${stale.join(", ")} can be brought up to date with npm run index in the next pull request. The site does not use them.`);
+    else if(stale.length){console.error(`Out of date: ${stale.join(", ")}. Run npm run index and commit the result.`);process.exitCode=1;}
     else console.log("research/sources.json, research/SOURCES.md and docs/landmark-notes.md match the per-landmark fragments.");
     return;
   }

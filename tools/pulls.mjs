@@ -16,7 +16,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {promisify} from "node:util";
 import {root} from "./registry.mjs";
-import {classify,verdict} from "./scope.mjs";
+import {classify,verdict,waivers} from "./scope.mjs";
 
 const repo="Zarad0X/build-hong-kong",folder=path.join(root,"shots","pulls");
 const git=(...args)=>execFileSync("git",["-c","core.quotePath=false",...args],{cwd:root,encoding:"utf8",maxBuffer:64e6}).trim();
@@ -98,7 +98,8 @@ async function prepare(number){
   const add=lay.filter(f=>present.has(f)),gone=lay.filter(f=>!present.has(f)&&existsSync(path.join(tree,f)));
   if(add.length) at("checkout",sha,"--",...add);
   for(const file of gone) await rm(path.join(tree,file));
-  for(const file of groups.records) if(present.has(file)){
+  // A waiver in someone's branch does not count here: only the maintainer gives one.
+  for(const file of groups.records) if(file!==waivers&&present.has(file)){
     const now=JSON.parse(await readFile(path.join(tree,file),"utf8"));
     await writeFile(path.join(tree,file),JSON.stringify(mergeRecord(now,JSON.parse(git("show",`${sha}:${file}`)),ids),null,1)+"\n");
   }
@@ -185,7 +186,7 @@ async function merged(ids){
   if(!await step("tools/research-index.mjs")) throw new Error("tools/research-index.mjs failed.");
   // Only a new character needs the full font, which is a large download the first time.
   if(!await step("tools/fonts.mjs","--check")&&!await step("tools/fonts.mjs")) throw new Error("tools/fonts.mjs failed.");
-  console.log(`\nOn branch ${branch}:\n${git("status","--short")||"nothing changed"}\n\nRead the difference, commit it and open a pull request. Then publish (docs/publishing.md).`);
+  console.log(`\nOn branch ${branch}:\n${git("status","--short")||"nothing changed"}\n\nRead the difference and commit it. It does not need a pull request of its own: go on with the next change on this branch, or gather several landmarks first. Publishing does not wait for it (docs/publishing.md).`);
 }
 
 if(process.argv[1]===fileURLToPath(import.meta.url)){

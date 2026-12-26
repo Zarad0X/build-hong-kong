@@ -42,7 +42,7 @@
     "ground": "node tools/ground.mjs",
     "ready": "node tools/ready.mjs",
     "build": "node tools/build-site.mjs",
-    "pages:sync": "node tools/research-index.mjs --check && node tools/fonts.mjs --check && npm run build && node tools/pages.mjs sync",
+    "pages:sync": "node tools/research-index.mjs --remind && node tools/fonts.mjs --check && npm run build && node tools/pages.mjs sync",
     "pages:check": "npm run build && node tools/pages.mjs check"
   },
   "devDependencies": {

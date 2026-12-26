@@ -1,0 +1,72 @@
+{
+ "status": "in_development",
+ "sources": [
+  {
+   "label": "地圖輪廓",
+   "url": "https://www.openstreetmap.org/way/664250329",
+   "kind": "map"
+  },
+  {
+   "label": "建築師：項目頁",
+   "url": "https://pcparch.com/work/ifc-hong-kong",
+   "kind": "page"
+  },
+  {
+   "label": "落成年份",
+   "url": "https://en.wikipedia.org/wiki/International_Finance_Centre_%28Hong_Kong%29",
+   "kind": "page"
+  },
+  {
+   "label": "民耀街玻璃天橋（2018-06）",
+   "url": "https://commons.wikimedia.org/wiki/File:AppleStoreIFCMall.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "玻璃天橋與車站石座（2013-08）",
+   "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Apple_store_at_IFC_mall,_Hong_Kong.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "民祥街的士站（2020-02）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_IFC_mall_%E6%B0%91%E7%A5%A5%E8%A1%97_Man_Cheung_Street_February_2020_SS2_08.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "民祥街全長（2009-09）",
+   "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Station_Outside_View_2009.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "港景街正門（2011-08）",
+   "url": "https://commons.wikimedia.org/wiki/File:IFC_Mall_from_Harbour_View_St.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "車站石座與綠玻璃梯間（2008-04）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_LaneCrawford_IFC.JPG",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "由碼頭看石角（2012-12）",
+   "url": "https://commons.wikimedia.org/wiki/File:IFC_Mall_viewed_from_Central_Piers.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "石牆分縫與水痕（2010-04）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_Airport_Express_MTR_%E9%A6%99%E6%B8%AF%E7%AB%99_Hong_Kong_Station_%E6%B8%AF%E6%99%AF%E8%A1%97_Harbour_View_Street.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "港景街石牆（2014-11）",
+   "url": "https://commons.wikimedia.org/wiki/File:Harbour_View_Street.JPG",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "天台花園",
+   "url": "https://www.hongkonghustle.com/?p=242",
+   "kind": "page"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": []
+}

@@ -14,7 +14,7 @@ window.heritageTerraces=k=>{
     const n=54,a0=rng()*tau;
     for(let i=0;i<n;i++){
       const h=1-2*(i+.5)/n,a=a0+i*2.39996,q=Math.sqrt(1-h*h),out=v(q*Math.cos(a),h,q*Math.sin(a)),light=.7+.35*(h+1)/2+.2*rng();if(loose&&(h<-.55||rng()<.45))continue;
-      grove.clip(v(x,y,z).addScaledVector(out,r*(loose?.62+.6*rng():.9+.05*rng())),out,Math.min(.4,r*.8),loose?[.74*light,.72*light,.6*light]:[.98*light,.9*light,.52*light],rng);
+      grove.clip(v(x,y,z).addScaledVector(out,r*(loose?.62+.6*rng():.9+.05*rng())),out,Math.min(.4,r*.8),loose?[.74*light,.72*light,.6*light]:[.98*light,.84*light,.5*light],rng);
     }
   }
   function pot(p,x,y,z,r=.46){inst(p,cone,m.pot,v(x,y+.27,z),v(.27,.54,.27));cyl(p,m.pot,x,y+.54,z,.31,.08);cyl(p,m.pot,x,y+.03,z,.24,.06);ball(p,x,y+.62+r*.8,z,r);}

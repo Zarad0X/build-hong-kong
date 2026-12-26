@@ -18,8 +18,12 @@ window.heritagePaints=k=>{
   k.shopfront=(f,h,d,doors)=>{
     const w=f.w-1.1,bar=(u,y,a,b,c=.07)=>f.box(m.black,u,y,d+.05,a,b,c);
     bar(0,.06,w,.12);bar(0,2.16,w,.07);for(const u of [-w/2,-.92,.92,w/2])bar(u,h/2,.06,h);
-    if(doors){bar(0,1.1,.07,2.1);for(const s of [-1,1]){bar(s*.47,1.98,.86,.09);bar(s*.47,.2,.86,.18);f.box(m.steel,s*.13,1.1,d+.12,.025,.7,.03);}}
+    // Lit windows on both sides of bronze double doors, in turn with bays of plain glass (24.jpg, 28.jpg).
+    const side=w/2-1.06,n=Math.abs(Math.round(f.at(0,0,0).x*3))%4;
+    for(const s of [-1,1])f.box(m.warms[(n+(s>0?1:0))%4],s*(w/2+.92)/2,1.14,d+.03,side,1.86,.03);
+    if(doors)for(const s of [-1,1]){const b=(x,y,q,r)=>f.box(m.doorBronze,s*x,y,d+.08,q,r,.08);b(.05,1.1,.09,2.1);b(.87,1.1,.1,2.1);b(.46,2.05,.86,.12);b(.46,.16,.86,.3);b(.46,1.1,.76,.05);b(.33,1.1,.03,1.9);b(.6,1.1,.03,1.9);f.box(m.gold,s*.14,1.1,d+.15,.025,.7,.03);}
   };
+  m.doorBronze=mat("#5a4427",.45,{metalness:.3});
   k.mullions=(f,y,h)=>{const n=Math.max(2,Math.round(f.w/1.9));for(let i=0;i<=n;i++)f.box(m.black,(i/n-.5)*(f.w-.1),y+h/2,.03,.05,h,.06);};
   // Lit shop windows in four arrangements: panelled back wall, lamps, shelves, plinths, a curtain. No goods or names are copied.
   m.warms=[0,1,2,3].map(n=>{
@@ -200,7 +204,7 @@ window.heritageClose=k=>{
       outgoingLight*=.95+.1*cell(p*2.)+.1*(hkNoise(floor(p/vec2(.6,.4)))-.5);}`,{},noise);
   // White render: rusticated in courses of 0.36 m on the corner piers (62.jpg), smooth elsewhere.
   hk.shader(m.band,"h1881-rustic",`{vec2 p=onWall(hkPos,vNormal);float y=fract((hkPos.y-11.65)/.36)*.36,px=max(fwidth(hkPos.y),1e-4);
-      float g=(1.-smoothstep(.018,.018+px,abs(y-.18)))*min(1.,.05/px+.1);outgoingLight*=(1.-.34*g)*(1.+.07*(1.-smoothstep(.0,.02+px,abs(y-.145)))*min(1.,.03/px));
+      float g=(1.-smoothstep(.022,.022+px,abs(y-.18)))*min(1.,.06/px+.1);outgoingLight*=(1.-mix(.3,.62,smoothstep(.16,.2,y))*g)*(1.+.1*(1.-smoothstep(.0,.02+px,abs(y-.145)))*min(1.,.03/px));
       outgoingLight*=1.+(cell(p*70.)-.5)*.05;}`,{},noise);
   for(const q of [m.white,m.trim])hk.shader(q,"h1881-render",`{vec2 p=onWall(hkPos,vNormal);float n=1.-smoothstep(.004,.03,length(fwidth(p)));outgoingLight*=1.+(cell(p*2.6)-.5)*.03+n*(cell(p*80.)-.5)*.07;}`,{},noise);
   hk.masonry(m.brick,.235,.078,1);hk.masonry(m.brickIn,.235,.078,1);
@@ -212,7 +216,7 @@ window.heritageClose=k=>{
   // Rippled water: greener and darker where one looks straight down.
   hk.shader(m.water,"h1881-water",`{vec2 p=hkPos.xz*2.2;vec2 g=vec2(cell(p+.3)-cell(p-.3),cell(p.yx+4.3)-cell(p.yx+3.7))+.5*vec2(cell(p*3.+1.3)-cell(p*3.+.7),cell(p.yx*3.+2.3)-cell(p.yx*3.+1.7));
       vec3 e=isOrthographic?vec3(0.,1.,0.):normalize(cameraPosition-hkWorld),r=reflect(-e,normalize(vec3(g.x*.22,1.,g.y*.22)));
-      float fr=.12+.75*pow(1.-max(e.y,0.),3.);vec3 sky=mix(vec3(.16,.20,.19),vec3(.55,.66,.78),smoothstep(0.,.8,r.y));outgoingLight=mix(vec3(.018,.055,.042)*(.9+.25*cell(p*.6)),sky,clamp(fr+g.x*.10,0.,.9));}`,{},noise);
+      float fr=.08+.55*pow(1.-max(e.y,0.),3.);vec3 sky=mix(vec3(.09,.13,.115),vec3(.36,.45,.5),smoothstep(0.,.8,r.y));outgoingLight=mix(vec3(.018,.055,.042)*(.9+.25*cell(p*.6)),sky,clamp(fr+g.x*.10,0.,.9));}`,{},noise);
   for(const q of [m.wood,m.woodEdge])hk.shader(q,"h1881-wood",`{vec2 p=vec2(hkPos.x+hkPos.z,hkPos.y);float px=length(fwidth(p));outgoingLight*=.8+.4*cell(vec2(p.x*46.,p.y*2.2))*(1.-smoothstep(.006,.03,px))+.2*cell(p*vec2(2.,1.1))*smoothstep(.0,.03,px);}`,{},noise);
   hk.satin(m.silver,.2);hk.satin(m.steel,.2);hk.satin(m.rail,.12);hk.satin(m.timeBall,.15);
 
@@ -254,7 +258,7 @@ window.heritageClose=k=>{
 
   // ---------- Weathering ----------
   k.age=()=>{
-    k.rooms=window.HK_PROPS.rooms({hk,seed:18});k.rooms(m.shopfront,"shop",{lit:.8,cell:[4.6,3],shelves:.45,fill:1,power:.7,mirror:.16,wall:[.45,.36,.27],floor:[.32,.25,.2],lamp:[1,.88,.68]});k.rooms(m.salon,"shop",{lit:.9,cell:[3.05,3],shelves:0,fill:1,power:.7,mirror:.14,wall:[.36,.19,.12],floor:[.34,.18,.1],lamp:[1,.84,.6]});k.rooms(m.pane,"hotel",{lit:.25});k.rooms.finish(k.root);
+    k.rooms=window.HK_PROPS.rooms({hk,seed:18});k.rooms(m.shopfront,"shop",{lit:.8,cell:[4.6,3],shelves:0,fill:1,power:.38,mirror:.2,wall:[.17,.115,.075],floor:[.16,.12,.09],lamp:[1,.88,.68]});k.rooms(m.salon,"shop",{lit:.9,cell:[3.05,3],shelves:0,fill:1,power:.38,mirror:.14,wall:[.2,.085,.05],floor:[.2,.09,.05],lamp:[1,.84,.6]});k.rooms(m.pane,"hotel",{lit:.25});k.rooms.finish(k.root);
     const aged=window.HK_PROPS.weather({hk});
     // Repainted white in good order: only faint runs under the cornices (07.jpg, 54.jpg).
     for(const q of [m.white,m.band,m.trim])aged(q,"plaster",{runs:.62,foot:.3,broad:.05,patch:.02});

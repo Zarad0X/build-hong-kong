@@ -154,13 +154,13 @@ window.buildHeritage1881=(detail="studio")=>{
     pink:mat("#7d675d",.32),steps:mat("#9a867e"),gold:mat("#b08d5c"),pave:mat("#c9bfb4",.85),deckPave:mat("#8f8378",.85),
     brick:mat("#8f6d5c"),brickIn:mat("#533328",.92),tile:mat("#a9705c",.85),flatRoof:mat("#b3977e",.95),
     wood:mat("#5f3c2b",.6),woodEdge:mat("#4b3022",.65),dark:mat("#2b2725",.5),void:mat("#4a4038",.95),ceiling:mat("#4d4138",.9,{emissive:"#4d4138",emissiveIntensity:.3}),
-    green:mat("#25443a",.5,{metalness:.3}),black:mat("#1d1e1f",.45,{metalness:.3}),steel:mat("#85857f",.45,{metalness:.15}),silver:mat("#cfcfcb",.42,{metalness:.1}),timeBall:mat("#b9b2a6",.5),dim:mat("#2a2d2e",.2,{metalness:.1}),
+    green:mat("#25443a",.5,{metalness:.3}),black:mat("#1d1e1f",.45,{metalness:.3}),steel:mat("#8d8472",.45,{metalness:.15}),silver:mat("#cfcfcb",.42,{metalness:.1}),timeBall:mat("#b9b2a6",.5),dim:mat("#2a2d2e",.2,{metalness:.1}),
     glass:mat("#9fb9b4",.15,{transparent:true,opacity:map?.6:.34,depthWrite:false,side:T.DoubleSide,metalness:.2}),
     pane:mat("#302b27",.3,{metalness:.2}),
     opal:mat("#f7f3e8",.35,{emissive:"#fff3d6",emissiveIntensity:.35}),
     lawn:mat("#6f8a45",.95),soil:mat("#4d4238",.95),kerb:mat("#8e8a84"),walk:mat("#8c7768"),
     water:mat("#15332c",.1),foam:mat("#f6fafa",.6,{transparent:true,opacity:.72,depthWrite:false,side:T.DoubleSide}),
-    frost:mat("#aab5b5",.4),leafCore:mat("#33421f",.98),golden:mat("#a1988a",.9),wet:mat("#7d766b",.5),coffer:mat("#b9ac9e",.9,{emissive:"#b9ac9e",emissiveIntensity:.16}),soffit2:mat("#c5b9ab",.9,{emissive:"#c5b9ab",emissiveIntensity:.2}),soffit:mat("#cfc3b6",.9,{emissive:"#cfc3b6",emissiveIntensity:.24}),linkGlass:mat("#93a59b",.12,{transparent:true,opacity:.2,depthWrite:false,side:T.DoubleSide,metalness:.2}),rail:mat("#5e5d59",.55,{metalness:.1}),tread:mat("#77786f",.8),fore:mat("#8d8174",.8),sign:mat("#c9bda9",.6),bronze:mat("#7d6446",.45,{metalness:.3}),awning:mat("#6c1f2c",.85),tileWhite:mat("#8f6558",.88),tilePale:mat("#8f6356",.88),
+    frost:mat("#aab5b5",.4),leafCore:mat("#33421f",.98),golden:mat("#a1988a",.9),wet:mat("#7d766b",.5),coffer:mat("#b9ac9e",.9,{emissive:"#b9ac9e",emissiveIntensity:.16}),soffit2:mat("#c5b9ab",.9,{emissive:"#c5b9ab",emissiveIntensity:.2}),soffit:mat("#cfc3b6",.9,{emissive:"#cfc3b6",emissiveIntensity:.24}),linkGlass:mat("#93a59b",.12,{transparent:true,opacity:.2,depthWrite:false,side:T.DoubleSide,metalness:.2}),rail:mat("#625a4c",.55,{metalness:.1}),tread:mat("#77786f",.8),fore:mat("#8d8174",.8),sign:mat("#c9bda9",.6),bronze:mat("#7d6446",.45,{metalness:.3}),awning:mat("#6c1f2c",.85),tileWhite:mat("#8f6558",.88),tilePale:mat("#8f6356",.88),
     frostGlass:mat("#93aaa3",.3,{side:T.DoubleSide}),pave1:mat("#8d8078",.85),pave2:mat("#94877c",.85),
     pot:mat("#1b1b1c",.35,{metalness:.15}),leaf:mat("#7d9a3c",.95),
   };
@@ -239,6 +239,8 @@ window.buildHeritage1881=(detail="studio")=>{
     inst,box,cyl,sphere,beam,face,frame,between,flat,wall,solid,offset,sweep,turned,rect,arc,circle,archBay,outward,
     balustrade,pedestal,pane,ironRail,glassRail,escalator,lampPost,letters,boxGeo,drum,globe,cone,baluster};
   kit.grove=window.HK_PROPS.grove({group:compound||named("heritage_1881_planting"),seed:"heritage-1881"},map?"map":undefined);
+  // Hedges in the photographs lean to olive (24.jpg, 28.jpg).
+  for(const q of ["shrubs","cover"]){const grow=kit.grove[q];kit.grove[q]=(p,o)=>grow(p,{tint:[1.12,.92,.78],...o});}
   if(!map)window.heritagePaints(kit);
   window.heritageHeadquarters(kit);
   window.heritageTerraces(kit);

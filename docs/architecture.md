@@ -165,6 +165,7 @@
 |---|---|
 | `hk.far`、`hk.atlas` | 目前是否為地圖遠景、地圖近景。用來決定省略甚麼 |
 | `hk.glass(name,material,amount,height,pitch)` | 讓一個材質成為會反射天際線的玻璃。`name` 在遠近兩版要一致 |
+| `hk.sky(material,{low,high,share,vary,pitch,floor,offset,rise})` | 只映出雲和天空的鍍膜玻璃幕牆，逐塊深淺不同，三種模型都生效。照片裏玻璃沒有映出樓宇時用它，不用 `hk.glass`。`low`、`high` 是照片裏玻璃最深和最淺的顏色，`pitch`、`floor` 是一塊玻璃的闊和高（米），`offset` 把分格對齊牆的起點，`rise` 讓高處較亮 |
 | `hk.satin(material,weight)` | 拉絲金屬的柔和反光 |
 | `hk.masonry(material,width,height,type)` | 按米制排板的石材或磚面 |
 | `hk.tiles(material,width,course)` | 瓦面：按坡向分行，每塊有筒瓦的圓、搭接陰影和深淺差 |

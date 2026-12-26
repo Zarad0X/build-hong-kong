@@ -51,3 +51,48 @@ test("a tower seen by its roof ranks above a low building far behind it",async()
   assert.ok(result.roof[0]>result.roof[1],"looking at the roof: "+result.roof);
   assert.ok(result.street[1]>result.street[0],"looking at the low building: "+result.street);
 });
+
+test("the close model is built during a zoom, waits for its shaders and fades in",async()=>{
+  const ctx=await atlasContext();
+  const result=await vm.runInContext(`(async()=>{
+    const T=THREE,mat=()=>new T.MeshBasicMaterial(),box=m=>new T.Mesh(new T.BoxGeometry(10,20,10),m);
+    const base=new T.Group(),wall=mat();base.add(box(wall));base.userData.facade={wall};base.updateMatrixWorld(true);
+    const close=new T.Group(),near=mat();close.add(box(near));close.userData.facade={wall:near,view:{toLocal:new T.Matrix4(),eye:new T.Vector3()}};
+    const kept={build:window.buildHongKongLandmark,batch:window.batchLandmarkForMap,loader:window.HK_LOADER,now:performance.now};
+    let clock=1000,fetched=0,ready=false,run,compiled,moving=[];performance.now=()=>clock;
+    window.buildHongKongLandmark=()=>close;window.batchLandmarkForMap=m=>[...m.children];
+    window.HK_LOADER={ready:()=>ready,load:async()=>{fetched++;ready=true;}};
+    window.requestIdleCallback=f=>{run=f;return 1;};window.cancelIdleCallback=()=>{};
+    const bounds=new T.Box3().setFromObject(base),camera=new T.PerspectiveCamera(50,1,.1,1000);
+    const cache=window.createExteriorCache(()=>{});
+    const lod=window.createLandmarkLod({scene:new T.Scene(),base,target:{place:{id:"x",name:"x"},meshes:[...base.children],bounds,center:new T.Vector3()},
+      isScenery:()=>false,repaint(){},cache,busy:late=>{moving.push(late);return !late;},blend:()=>true,early:.5,
+      warm:()=>new Promise(done=>{compiled=done;})},[10,40,160]);
+    let inverse;const look=z=>{camera.position.set(0,0,z);camera.updateMatrixWorld();camera.updateProjectionMatrix();
+      const projection=camera.projectionMatrix.clone().multiply(camera.matrixWorldInverse);inverse=projection.clone().invert();
+      lod.measure(projection,1000,true);lod.update(inverse,true);};
+    const tick=ms=>{clock+=ms;lod.update(inverse,true);return [base.visible,close.visible];};
+    const out={};
+    look(900);out.early=fetched;                       // about 12 px: only the scripts are asked for
+    await null;await null;await null;look(600);out.held=!run;    // a phone in mid gesture, still small enough
+    look(60);run();out.waiting=tick(16);               // due and built, but its shaders are not ready
+    compiled();await null;await null;out.start=tick(16);out.half=tick(190);out.end=tick(400);
+    // The two models take complementary samples while both are drawn.
+    look(900);const calls=[],gl={SAMPLE_COVERAGE:1,enable(){},disable(){},sampleCoverage:(v,rest)=>calls.push([+v.toFixed(2),rest])},renderer={getContext:()=>gl};
+    tick(190);for(const m of [base.children[0],close.children[0]])m.onBeforeRender(renderer);
+    out.calls=calls;out.back=tick(400);out.idle=lod.inactive();
+    Object.assign(window,{buildHongKongLandmark:kept.build,batchLandmarkForMap:kept.batch,HK_LOADER:kept.loader});performance.now=kept.now;
+    return JSON.stringify(out);
+  })()`,ctx);
+  const out=JSON.parse(result);
+  assert.equal(out.early,1);assert.equal(out.held,true);
+  assert.deepEqual(out.waiting,[true,false]);assert.deepEqual(out.half,[true,true]);assert.deepEqual(out.end,[false,true]);
+  assert.equal(out.calls.length,2);assert.equal(out.calls[0][0],out.calls[1][0]);
+  assert.deepEqual(out.calls.map(c=>c[1]),[true,false]);
+  assert.deepEqual(out.back,[true,false]);assert.equal(out.idle,true);
+});
+
+test("close models are built one at a time",async()=>{
+  const ctx=await atlasContext();
+  assert.deepEqual([...vm.runInContext("(()=>{const c=window.createExteriorCache(()=>{},8);return [c.turn(),c.turn()];})()",ctx)],[true,false]);
+});

@@ -19,14 +19,10 @@ import {root} from "./registry.mjs";
 export const sections=["範圍","證據","事實清單","對照記錄","現況"];
 
 // Landmarks whose notes predate the template (or are missing). This list may only shrink:
+// (tools/notes-baseline.json, a record, so the landmark's own pull request may shorten it)
 // a landmark here whose note now passes must be removed (npm test says so), and a new
 // landmark is never added. Rewriting one of these notes in the template's form is welcome work.
-export const legacyNotes=new Set([
-  "avenue","bc","boc","cfa","choi","ckcentre","clock","coliseum","cultural","exchange","ferry",
-  "heritage","hkcec","hkmoa","hku","hopewell","hsbc","icc","ifc","k11","kaitak","landmark","lippo",
-  "mandarin","mhh","mplus","nanlian","oldbank","palace","peak","peninsula","plaza","regent",
-  "rosewood","space","taio","tian","tko","tsingma","wheel","wts","xiqu",
-]);
+export const legacyNotes=new Set(JSON.parse(await readFile(new URL("./notes-baseline.json",import.meta.url),"utf8")));
 
 const placeholder=/待填/;
 const link=/https?:\/\/\S+/;

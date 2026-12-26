@@ -30,6 +30,9 @@ test("raised budgets and shares, and refreshed exemptions, are listed",()=>{
   const excused=(a,b)=>loosened("tools/match-baseline.json",j(a),j(b));
   assert.deepEqual(excused({prince:"a",pedder:"b"},{prince:"a"}),[]);
   assert.match(excused({prince:"a"},{prince:"b"})[0],/prince excused from the photo match: a → b/);
+  const waive=(a,b)=>loosened("tools/match-waived.json",j(a),j(b)),one={model:"a",date:"2026-12-26",why:"seen"};
+  assert.deepEqual(waive({prince:one},{prince:one}),[]);
+  assert.match(waive({},{prince:one})[0],/prince excused .* not excused → a \(seen\)/);
 });
 
 test("limits written in the tools are found, and a change to one is listed",async()=>{

@@ -23,7 +23,14 @@ export function needsReview(id,key){
 // Models reviewed before the photo match existed keep their review until they change again.
 // The list only shrinks: a revised model loses its place on it and needs a 差異清單.
 export const matchBaseline=JSON.parse(await read("tools/match-baseline.json"));
+// One version of one model that the maintainer chose to publish with the photo match unfinished:
+// {"<id>": {"model": "<version>", "date": "2026-12-26", "why": "..."}}. Any change to the model ends it,
+// the delivery review still applies, and the note keeps listing what did not pass. The file counts as
+// shared (tools/scope.mjs), so a landmark's own pull request cannot carry one.
+export const matchWaived=JSON.parse(await read("tools/match-waived.json"));
+export const waived=(id,key,list=matchWaived)=>Object.hasOwn(list,id)&&list[id].model===key;
 export function needsMatch(id,key){
+  if(waived(id,key))return false;
   return !Object.hasOwn(matchBaseline,id)||matchBaseline[id]!==key;
 }
 

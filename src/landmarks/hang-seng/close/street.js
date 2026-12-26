@@ -5,16 +5,17 @@
 window.hangSengRoadKit=({hk,ground})=>{
   const r=window.HK_PROPS.roadside({hk,group:ground,seed:"hang-seng"});
   return {r,asphalt:r.asphalt({along:"x"}),side:r.asphalt({along:"z"}),
-    pave:r.bricks({from:[.33,.17,.13],to:[.45,.29,.23],size:[.2,.1]})};
+    pave:r.bricks({from:[.25,.125,.095],to:[.36,.21,.165],size:[.2,.1]})};
 };
 window.buildHangSengStreet=C=>{
   const {P,S,kit,ground,base,along,skin,turn,mid,stone,steel,black,white,joint,soffit,greyWall,plate,words,badge,kai,grotesk,din,arc,sweep,clad,detail}=C;
   const {T,hk,root,pi,mat,box,beam,tube,face,slab}=P,{r}=kit,K=S.kerb,F=S.front,floor=S.floor;
   const glow=mat("#fff3d8",.5,0,{emissive:"#ffe9c2",emissiveIntensity:1.1}),red=mat("#b92b2c",.5,.1),
-    bronze=mat("#a3917a",.36,.4),lobby=mat("#3b352e",.75,.05),shade=mat("#4a3f33",.8,0),beige=mat("#cdbfa9",.8,0),tread=mat("#3a3a3b",.6,.3),
-    clear=mat("#a9c4c2",.12,.1,{transparent:true,opacity:.2,depthWrite:false,side:T.DoubleSide}),
+    bronze=mat("#b8b3aa",.3,.55),lobby=mat("#3d362e",.5,.1),shade=mat("#6b5237",.8,0,{emissive:"#5a3d20",emissiveIntensity:.35}),beige=mat("#cdbfa9",.8,0),tread=mat("#3a3a3b",.6,.3),
+    clear=mat("#a9c4c2",.12,.1,{transparent:true,opacity:.24,depthWrite:false,side:T.DoubleSide}),
     grey=mat("#8f9394",.5,.35);
-  hk.glass("hang-seng_lobby",clear,.12,8,1.6);
+  hk.glass("hang-seng_lobby",clear,.18,8,1.6);hk.masonry(lobby,1.2,1.2,0);
+  const warm=mat("#ffd9a0",.5,0,{emissive:"#ffb860",emissiveIntensity:1.3});
   const sign=(g,w,h,x,y,z,turn,paint,px=256,lit=0)=>{
     const map=hk.canvas(px,Math.round(px*h/w),paint);map.anisotropy=8;
     const o=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map,roughness:.6,...(lit?{emissive:"#ffffff",emissiveMap:map,emissiveIntensity:lit}:{})}));
@@ -45,19 +46,19 @@ window.buildHangSengStreet=C=>{
     c.fillStyle="#b9bcbf";c.fillRect(w*.1,q*.79,w*.8,q*.07);c.fillStyle="#2b2c2e";c.fillRect(w*.16,q*.815,w*.68,q*.018);
   });
   front.anisotropy=8;
-  const face0=new T.MeshStandardMaterial({map:front,roughness:.45,emissive:"#ffffff",emissiveMap:front,emissiveIntensity:.12}),pane0=new T.PlaneGeometry(.8,1.08);
+  const face0=new T.MeshStandardMaterial({map:front,roughness:.45,emissive:"#ffffff",emissiveMap:front,emissiveIntensity:.12}),pane0=new T.PlaneGeometry(.6,.8);
   for(let i=0;i<8;i++){
     const x=-7.2+i*1.72,z=F-4.3,y=S.deck;
-    box(base,cream,x,y+.43,z,.84,.86,.7);box(base,panel,x,y+.05,z+.355,.8,.06,.02);
+    box(base,cream,x,y+.36,z,.64,.72,.56);box(base,panel,x,y+.04,z+.285,.6,.06,.02);
     // The head leans back: grey casing with screen, keypad and slots.
-    beam(base,shell,[x,y+.84,z+.16],[x,y+1.86,z-.2],.88,.34);
-    const o=new T.Mesh(pane0,face0);o.position.set(x,y+1.4,z+.155);o.rotation.x=-.34;base.add(o);
+    beam(base,shell,[x,y+.7,z+.13],[x,y+1.46,z-.14],.67,.27);
+    const o=new T.Mesh(pane0,face0);o.position.set(x,y+1.125,z+.135);o.rotation.x=-.34;base.add(o);
   }
   // Over the machines the green wall carries a row of arcs with what each one does.
   sign(base,17.4,1.9,0,S.deck+1.52,F-4.66,0,(c,w,q)=>{
     c.fillStyle="#2a5547";c.fillRect(0,0,w,q);
     for(let i=0;i<8;i++){
-      const x=w*(1.5+i*1.72)/17.4,y=q*.42,r=q*.27,g=c.createLinearGradient(x-r,y+r,x+r,y-r);
+      const x=w*(1.5+i*1.72)/17.4,y=q*.32,r=q*.26,g=c.createLinearGradient(x-r,y+r,x+r,y-r);
       g.addColorStop(0,"rgba(160,205,120,.05)");g.addColorStop(1,"#c3dd62");c.strokeStyle=g;c.lineWidth=q*.035;
       c.beginPath();c.arc(x,y,r,-Math.PI*1.02,Math.PI*.42);c.stroke();
       c.fillStyle="#eef3ec";c.font=`600 ${q*.12}px ${din}`;c.fillText(i<2?"ATM":"FX",x-r*.45,y-q*.02);
@@ -66,6 +67,7 @@ window.buildHangSengStreet=C=>{
   },2048,.16);
   box(base,lime,0,S.deck+2.52,F-4.62,17.4,.06,.16);
   for(const z of [F-.95,F-2.45,F-3.95])box(base,glow,0,13.66,z,30,.04,.14);
+  box(base,steel,0,S.deck+1.01,F-.95,16.8,.03,.03);
   for(let x=-14.4;x<15;x+=2.4)box(base,joint,x,13.672,F-2.6,.02,.012,4.5);
   face(base,clear,[-8.4,S.deck+.36,F-.95],[8.4,S.deck+.36,F-.95],[8.4,S.deck+1,F-.95],[-8.4,S.deck+1,F-.95]);
   box(base,panel,0,13.67,F-2,30,.03,.09);
@@ -87,7 +89,7 @@ window.buildHangSengStreet=C=>{
       for(const e of [.2,1.28])box(base,bronze,at[0],at[1],dz+e,.07,t,.09);
       for(const y of [floor+.09,floor+t-.06])box(base,bronze,q,y,dz+.74,.07,.18,1.1);
       face(base,clear,[q,floor+.15,dz+.24],[q,floor+.15,dz+1.24],[q,floor+t,dz+1.24],[q,floor+t,dz+.24]);
-      for(const e of [-1,1])tube(base,steel,q+e*.1,floor+2.1,dz+1.05,.024,3.4);
+      for(const e of [-1,1])for(const w of [.72,1.08])tube(base,steel,q+e*.11,floor+2.1,dz+w,.034,3.5);
     }
   }
   box(base,bronze,0,top-.28,dz,8.3,.5,.4);
@@ -99,11 +101,13 @@ window.buildHangSengStreet=C=>{
   sheet([-11,dz],[-7,dz]);
   // Inside: darker floor and ceiling, a lit slot across the back, closed walls.
   box(base,lobby,0,floor+.012,4.7,14,.024,30);box(base,shade,0,top-.02,4.7,13.8,.04,29.8);
-  box(base,shade,0,floor+h/2,-10,14,h,.3);box(base,shade,-7.3,floor+h/2,1,.2,h,22);
-  for(const z of [16.5,12,7.5])box(base,glow,0,top-.06,z,9,.05,.14);box(base,glow,0,top-.5,-9.8,11,.1,.08);
+  box(base,shade,0,floor+h/2,-10,14,h,.3);for(const x of [-7.3,7.3])box(base,shade,x,floor+h/2,x<0?1:-1.5,.2,h,x<0?22:17);
+  for(const z of [16.5,12,7.5])box(base,warm,0,top-.06,z,11,.05,.32);box(base,warm,0,top-.7,-9.8,12,.22,.08);
   sheet([-7,dz],[-4.05,dz]);sheet([4.05,dz],[5.6,dz]);sheet([-7,dz],[-7,-10]);
   const bend=Array.from({length:9},(_,i)=>{const a=pi/2*(1-i/8);return [5.6+Math.cos(a)*1.4,dz-1.4+Math.sin(a)*1.4]});
   for(let i=1;i<bend.length;i++)sheet(bend[i-1],bend[i]);sheet([7,dz-1.4],[7,-10]);
+  for(const y of [floor+.03,top-.05])for(let i=1;i<bend.length;i++)beam(base,steel,[bend[i-1][0],y,bend[i-1][1]],[bend[i][0],y,bend[i][1]],.1,.09);
+  for(const [x,z] of [bend[0],bend[8]])box(base,steel,x,floor+h/2,z,.05,h,.05);
   for(let z=-7;z<dz-1.5;z+=2.6)for(const x of [-7,7])box(base,steel,x,floor+h/2,z,.05,h,.1);
   
   // Over the doors a beam and a glass panel with the bank's name; behind it hangs the light:
@@ -113,10 +117,10 @@ window.buildHangSengStreet=C=>{
   plate(2.35,.62,-1.45,6.25,dz+.16,false,.08,words("恒生銀行",kai,"#f2f0ec"),512,"#cfcac2");
   plate(3.5,.46,1.7,6.25,dz+.16,false,.08,words("HANG SENG BANK",'"DIN Alternate","Helvetica Neue",Arial,sans-serif',"#f2f0ec","700"),512,"#cfcac2");
   {
-    const rod=mat("#4a3f35",.5,.5),tip=mat("#fff6c4",.4,0,{emissive:"#f4f08a",emissiveIntensity:1.2});
-    for(const s of [-1,1])for(const [rx,rz,n] of [[1.85,1.75,44],[1.3,1.2,30]])for(let i=0;i<n;i++){
+    const rod=mat("#4a3f35",.5,.5),tip=mat("#ffdf8a",.4,0,{emissive:"#ffc94a",emissiveIntensity:1.4});
+    for(const s of [-1,1])for(const [rx,rz,n] of [[1.85,1.75,60],[1.3,1.2,42]])for(let i=0;i<n;i++){
       const t=i/n*pi*2,x=s*1.95+Math.cos(t)*rx,z=14.6+Math.sin(t)*rz,l=.55+1.05*(.5+.5*Math.sin(i*2.4+s))*(.6+.4*Math.sin(t+s));
-      box(base,rod,x,top-l/2,z,.022,l,.022);box(base,tip,x,top-l-.13,z,.045,.28,.045);
+      box(base,rod,x,top-l/2,z,.022,l,.022);box(base,tip,x,top-l-.13,z,.06,.34,.06);
     }
   }
   // Soffit panels, their thin lines of light, and the dark ring where each column meets them.
@@ -160,12 +164,16 @@ window.buildHangSengStreet=C=>{
   }
   for(const x of [-3.3,-1.5,1.5,3.3])escalator(x,8.5,-3,6.3);
   escalator(-16.6,25,14.8,6.4);
+  face(base,clear,[-18.9,K,29.1],[-15.6,K,30.2],[-15.6,floor+1,30.2],[-18.9,floor+1,29.1]);beam(base,steel,[-18.9,floor+1.02,29.1],[-15.6,floor+1.02,30.2],.06);
   // Granite stair at the Jubilee Street end.
   for(let i=0;i<30;i++)box(base,stone,-20.95,floor+(i+1)*.15-.15,25-i*.33,1.3,.3,.36);
   for(const x of [-21.5,-20.35])beam(base,black,[x,floor+.95,25.2],[x,floor+5.4,15.3],.05);
   sign(base,1.5,.55,-19.2,3.4,23.52,0,(c,w,q)=>{c.fillStyle="#cdbfa9";c.fillRect(0,0,w,q);c.fillStyle="#5d5348";for(const [i,l] of [.6,.42,.5].entries())c.fillRect(w*.1,q*(.2+i*.24),w*l,q*.08)});
   // Connaught Road side: the dark open passage has a glass wall and a lit fascia.
-  box(base,mat("#233a35",.5,.1),0,top-.45,-12.1,12,.9,.12);
+  box(base,mat("#233a35",.5,.1),0,top-.45,-12.9,12,.9,.12);
+  face(base,clear,[-11.3,floor,-12.9],[19.6,floor,-12.9],[19.6,top,-12.9],[-11.3,top,-12.9]);
+  for(let x=-11.2;x<20;x+=3.08)box(base,steel,x,floor+h/2,-12.9,.09,h,.12);box(base,steel,4.2,floor+1.05,-12.8,30.8,.07,.07);
+  for(const x of [-6,3,12,17])box(base,warm,x,top-.5,-11.6,.9,.05,.1);
   for(let x=-10;x<=10;x+=5)box(base,glow,x,top-.04,-14,1.2,.04,.12);
 
   // --- Forecourt ------------------------------------------------------------------------------
@@ -200,14 +208,14 @@ window.buildHangSengStreet=C=>{
       }
     }
   }
-  plants.tree(-12.3,floor+.85,25.6,3.5,{kind:"acacia",spread:2.3,thin:.45,tint:[.7,.72,.7],seed:4});
-  clipped([[-10.2,.78,32],[-3,.78,32]],.5,.75,1);
+  plants.tree(-12.3,floor+.85,25.6,3.5,{kind:"slender",spread:2.3,thin:.5,tint:[.6,.62,.6],seed:4});
+  clipped([[-10.2,.78,32],[-3,.78,32]],.5,.75,.85);
   plants.shrubs([[16,S.deck,F-3.9],[16,S.deck,F-2]],{height:1.1,width:.8,kind:"green",seed:9});
   plants.shrubs([[15.5,floor+.7,13.6],[15.7,floor+.7,15.3],[17.7,floor+.7,15.5],[18.1,floor+.7,13.6]],{height:.5,kind:"dark",seed:6});
   // The terrace hedge: young leaf, taller toward both ends where bamboo and small trees rise over it.
   const hedgeLine=[[-20.3,S.terrace,17],[-20.3,S.terrace,24.5],...Array.from({length:7},(_,i)=>{const a=pi-pi/2*i/6;return [-14.75+Math.cos(a)*5.5,S.terrace,24.5+Math.sin(a)*5.5]}),
     [0,S.terrace,30],[15.2,S.terrace,30],...Array.from({length:7},(_,i)=>{const a=pi/2*(1-i/6);return [15.25+Math.cos(a)*5,S.terrace,25+Math.sin(a)*5]}),[20.2,S.terrace,17]];
-  clipped(hedgeLine,.95,.85,.9);
+  clipped(hedgeLine,.95,.85,.68);
   for(const [x,z,tall] of [[-8,28.6,2.3],[8.5,28.7,2],[13.5,28.4,2.9],[17.4,26.4,2.7]])plants.tree(x,S.terrace,z,tall,{kind:"slender",spread:.8,thin:.6,tint:[1.1,1.05,.75],seed:Math.round(x*7+90)});
   plants.tree(17.9,.14,-20.4,10,{kind:"camphor",spread:6.6,tint:[.55,.6,.55],seed:15});
   plants.shrubs([[15.2,.14,-22.6],[20.8,.14,-22.9]],{height:.6,width:1.1,kind:"dark",seed:16});
@@ -319,12 +327,12 @@ window.buildHangSengStreet=C=>{
   r.fade([[-43,-62],[45,-62]],{surface:tar(),width:9,ends:0,side:-1});
   r.fade([[45,-62],[45,-24.4]],{surface:tar(),width:9,ends:0,side:-1});
   r.fade([[-43,-24.4],[-43,-62]],{surface:tar(),width:9,ends:0,side:-1});
-  const thin={surface:"bricks",width:3,ends:0,y:K-.01,from:[.33,.17,.13],to:[.45,.29,.23],size:[.2,.1]};
+  const thin={surface:"bricks",width:3,ends:0,y:K-.01,from:[.25,.125,.095],to:[.36,.21,.165],size:[.2,.1]};
   r.fade([[S.victoria[1]+3,-14],[S.victoria[1]+3,33.3]],{...thin,side:-1});r.fade([[S.jubilee[0]-3,-24.5],[S.jubilee[0]-3,32]],{...thin,side:1});
   r.fade([[44,-14],[S.victoria[1]+3,-14]],{...thin,side:-1});
   // The neighbours are not modelled yet: the pavement in front of them fades out.
-  r.fade([[-62,32],[-31.6,32]],{surface:"bricks",width:6,ends:3,side:-1,y:K-.01,from:[.33,.17,.13],to:[.45,.29,.23],size:[.2,.1]});
-  r.fade([[32.2,33.3],[62,33.3]],{surface:"bricks",width:6,ends:3,side:-1,y:K-.01,from:[.33,.17,.13],to:[.45,.29,.23],size:[.2,.1]});
+  r.fade([[-62,32],[-31.6,32]],{surface:"bricks",width:6,ends:3,side:-1,y:K-.01,from:[.25,.125,.095],to:[.36,.21,.165],size:[.2,.1]});
+  r.fade([[32.2,33.3],[62,33.3]],{surface:"bricks",width:6,ends:3,side:-1,y:K-.01,from:[.25,.125,.095],to:[.36,.21,.165],size:[.2,.1]});
   r.lamp(23.6,34.2,pi/2,{y:K});
   r.hydrant(18.6,-23.8,{color:"yellow"});r.rail([[25.2,-19.6],[22.6,-22.4],[19.6,-23.9],[13.6,-24]],{y:K,bars:true});
   tube(ground,mat("#1f6b4a",.5,.1),14.6,K+.7,-19.7,.24,1.4);
@@ -339,10 +347,10 @@ window.buildHangSengStreet=C=>{
     line("Sheung Wan, Wan Chai(N) & North Point",w*.012,.24,.15,w*.33);line("上環，灣仔(北)及北角",w*.08,.51,.2,w*.25);
     line("Western District & Kowloon(W)",cut+w*.02,.26,.19,w*.42);line("西區及九龍(西)",cut+w*.09,.55,.24,w*.28);
     const tunnel=(x,y,k)=>{c.lineWidth=q*.03;c.beginPath();c.moveTo(x-k,y+k);c.lineTo(x-k,y);c.arc(x,y,k,Math.PI,0);c.lineTo(x+k,y+k);c.stroke();c.lineWidth=q*.022};
-    tunnel(w*.375,q*.3,q*.13);tunnel(w*.79,q*.5,q*.1);line("W",w*.808,.62,.13,w*.03);
+    tunnel(w*.375,q*.3,q*.13);c.strokeRect(w*.765,q*.36,w*.062,q*.3);tunnel(w*.792,q*.5,q*.07);line("西",w*.768,.62,.1,w*.02);line("W",w*.811,.62,.1,w*.02);
     const arrow=x=>{c.beginPath();for(const [a,b] of [[-.05,.7],[.05,.7],[.05,.8],[.11,.8],[0,.94],[-.11,.8],[-.05,.8]])c.lineTo(x+a*q,b*q);c.fill()};
     for(const x of [.12,.31,.53,.8])arrow(w*x);
-    for(const x of [.58,.85]){c.fillStyle="#f0a429";c.fillRect(w*x-q*.07,q*.7,q*.14,q*.23);c.fillStyle="#1d1d1f";line("4",w*x-q*.045,.89,.19,q*.1);c.fillStyle="#eef1f4"}
+    for(const x of [.58,.85]){c.fillStyle="#f0a429";c.beginPath();for(const [a,b] of [[-.07,.7],[.07,.7],[.075,.84],[0,.95],[-.075,.84]])c.lineTo(w*x+a*q,b*q);c.fill();c.fillStyle="#1d1d1f";line("4",w*x-q*.045,.89,.19,q*.1);c.fillStyle="#eef1f4"}
   },1400);
   box(base,steel,13.05,8.9,-30,.1,2.66,16.06);
 
@@ -395,14 +403,28 @@ window.buildHangSengStreet=C=>{
   // Central Market, in outline. On the map that landmark stands there itself.
   if(!detail){
     const g=new T.Group();g.name="hang-seng_context";root.add(g);
-    const frame=mat("#6a7278",.45,.3),band=mat("#8b9196",.5,.25),glaze=mat("#5f7078",.25,.2),brick=clad("#a78468",[.6,.3],{joint:.3,sheen:.05}),z=57.35,l=-20,q=18.6;
-    box(g,kit.pave,-.5,K/2,b+6.8,65,K,13.6);
-    const end=[...arc(q-3,z+3,3,0,-pi/2),...arc(l+3,z+3,3,-pi/2,-pi)],line=[[q,z+9],...end,[l,z+9]].reverse();
-    sweep(g,glaze,line,[[-.1,4.6],[-.1,14.4]]);sweep(g,band,line,[[0,14.4],[0,17.4],[-.4,17.6]]);sweep(g,frame,line,[[-.6,4.7],[0,4.7],[0,5.2],[-.1,5.2]]);
-    along(line,1.5,(x,zz,t,nx,nz)=>box(g,frame,x-nx*.02,9.5,zz-nz*.02,.07,9.8,.14,t));
-    for(const y of [7.2,8.9,10.6,12.6])sweep(g,frame,line,[[0,y],[.06,y],[.06,y+.12],[0,y+.12]]);
-    sweep(g,frame,line,[[-1.6,0],[-1.6,4.7]]);slab(g,band,line,17.2,.2);slab(g,frame,line,4.6,.1);
-    for(const x of [-16,-6.5,6.5,15])box(g,brick,x,2.35,z+1.1,1.5,4.7,1.2);
-    sign(g,6,1,0,3.9,z+.5,pi,(c,w,q)=>{c.fillStyle="#1c1d1f";c.fillRect(0,0,w,q);c.fillStyle="#e8e6df";c.textAlign="center";c.font="600 54px 'Helvetica Neue',Arial";c.fillText("CENTRAL MARKET",w/2,q*.42);c.font="600 50px 'PingFang TC',sans-serif";c.fillText("中環街市",w/2,q*.88)},768);
+    const frame=mat("#43494c",.45,.3),band=mat("#62686d",.5,.25),glaze=mat("#39423f",.25,.2),pale=mat("#8fa19e",.3,.1),brick=clad("#a78468",[.6,.3],{joint:.3,sheen:.05}),
+      cream=clad("#d9cfba",[6,40],{joint:.15,sheen:.05}),dim=mat("#23272a",.4,.2),z=57.35,l=-20,q=18.6,back=z+99,turn=z+11;
+    box(g,kit.pave,-.5,K/2,b+53,65,K,106);
+    const end=[...arc(q-3,z+3,3,0,-pi/2),...arc(l+3,z+3,3,-pi/2,-pi)],line=[[q,turn],...end,[l,turn]];
+    // The glass end: dark panes, a pale band at each floor, a grey parapet.
+    sweep(g,glaze,line,[[-.1,0],[-.1,14.6]]);for(const y of [4.6,8.3,12])sweep(g,pale,line,[[-.04,y],[-.04,y+1]]);
+    sweep(g,band,line,[[0,14.6],[0,17.4],[-.4,17.6]]);
+    along(line,1.9,(x,zz,t)=>box(g,frame,x,7.3,zz,.07,14.6,.14,t));
+    for(const y of [3.1,6.9,10.4,13.2])sweep(g,frame,line,[[0,y],[.05,y],[.05,y+.1],[0,y+.1]]);
+    // Behind it the long market of 1939: cream bands, strips of black steel windows, thin eaves.
+    const map=hk.canvas(512,128,(c,w,h)=>{c.fillStyle="#5d6a69";c.fillRect(0,0,w,h);c.fillStyle="#191b1c";for(let i=0;i<=16;i++)c.fillRect(i*w/16-2,0,i%4?3:7,h);for(let j=0;j<=4;j++)c.fillRect(0,j*h/4-2,w,j%2?3:5)});
+    map.wrapS=T.RepeatWrapping;map.repeat.set(1/9,1/2.2);map.wrapT=T.RepeatWrapping;
+    const strip=mat("#ffffff",.35,.15,{map}),body=[[l,turn],[l,back-2],[l+2,back],[q-2,back],[q,back-2],[q,turn]];
+    sweep(g,dim,body,[[-.5,0],[-.5,4.4]]);
+    for(const [y0,y1] of [[4.3,6.9],[9.1,11.3],[13.5,15.2]])sweep(g,cream,body,[[-.4,y0],[0,y0],[0,y1],[-.4,y1]]);
+    for(const y of [6.9,11.3])sweep(g,strip,body,[[-.22,y],[-.22,y+2.2]]);
+    sweep(g,cream,body,[[0,15.3],[1.5,15.45],[1.5,15.62],[-.4,15.8]]);
+    for(const x of [l,q])for(let k=turn+3;k<back;k+=12.4)box(g,cream,x+(x<0?.3:-.3),2.2,k,.7,4.4,3.6);
+    slab(g,band,[...line,...body.slice(1,-1)].map(([x,k])=>[x*.99,k]),15.5,.3);slab(g,band,line,17.2,.2);
+    // Under the footbridges: brick piers, and between them the dark entrance with the market's name.
+    for(const x of S.bridges)box(g,brick,x,3.7,z-.1,3.1,7.4,1.4);
+    box(g,dim,0,3.6,z-.12,19.2,7.2,.3);
+    sign(g,6,1,0,5,z-.3,pi,(c,w,q)=>{c.fillStyle="#1c1d1f";c.fillRect(0,0,w,q);c.fillStyle="#e8e6df";c.textAlign="center";c.font="600 54px 'Helvetica Neue',Arial";c.fillText("CENTRAL MARKET",w/2,q*.42);c.font="600 50px 'PingFang TC',sans-serif";c.fillText("中環街市",w/2,q*.88)},768);
   }
 };

@@ -45,13 +45,13 @@ window.buildHangSeng=detail=>{
     `,{hsPanel:{value:new T.Vector2(w,h)},hsLook:{value:new T.Vector3(joint,tone,sheen)}},"uniform vec2 hsPanel;uniform vec3 hsLook;");
     return m;
   }
-  const silver=clad("#d9d9d7",[2.2,4.74],{sheen:.5,tone:.1,metal:.3}),crownSkin=clad("#dfdeda",[2.157,2.35],{sheen:.4,tone:.07}),
+  const silver=clad("#d8dadb",[2.2,4.74],{sheen:.5,tone:.1,metal:.3}),crownSkin=clad("#dfdeda",[2.157,2.35],{sheen:.4,tone:.07}),
     white=clad("#e5e2dc",[2.3,40],{sheen:.34,tone:.07}),roll=clad("#e4dacd",[3,40],{sheen:.3}),
-    louvre=clad("#dde1e1",[1.5,.42],{joint:.5}),greyWall=clad("#9da2a3",[1.5,40],{joint:.5,sheen:.2}),
-    column=clad("#d8c8b4",[3.3,1.72],{joint:.75,sheen:.34,tone:.05});
-  const fin=mat("#e8e9ea",.4,.25),spandrel=mat("#777973",.42,.25),slot=mat("#3d4244",.7,.1),
+    louvre=clad("#dde1e1",[1.5,.42],{joint:.5}),greyWall=clad("#a5a39d",[1.5,40],{joint:.5,sheen:.2}),
+    column=clad("#d8c8b4",[3.3,1.72],{joint:.42,sheen:.34,tone:.05});
+  const fin=mat("#e8e9ea",.4,.25),spandrel=mat("#6b6f6b",.42,.25),slot=mat("#3d4244",.7,.1),
     joint=mat("#5b6a72",.5,.3),soffit=mat("#ece5da",.62,.05,{emissive:"#8d8274",emissiveIntensity:.3}),deckTop=mat("#8f9291",.92,0),
-    stone=mat("#b9aea0",.86,0),dark=clad("#4c4944",[1.5,3.27],{joint:.6,sheen:.15}),inner=mat("#77736b",.85,.05),
+    stone=mat("#b9aea0",.86,0),dark=clad("#4c4944",[1.5,3.27],{joint:.6,sheen:.15}),inner=mat("#8f8b84",.85,.05),
     steel=mat("#b9bdbf",.34,.6),black=mat("#2a2b2c",.6,.2),hedge=mat("#4c6b35",.95,0);
   hk.masonry(stone,1.2,.6,1);
   const pane=(name,color,amount,height,pitch,extra={})=>{
@@ -67,7 +67,7 @@ window.buildHangSeng=detail=>{
       vec3 r=reflect(ray,mn);
       vec2 cell=vec2(hkPos.x/2.157,hkPos.y/2.37),span=fwidth(cell);
       float seed=mix(hkNoise(floor(cell)+7.),.5,smoothstep(.3,.9,max(span.x,span.y)));
-      float rise=smoothstep(.2,.52,hkPos.y/137.+.22*r.y+.05*(seed-.5));
+      float rise=smoothstep(.24,.5,hkPos.y/137.+.08*r.y+.05*(seed-.5));
       float block=.5+.3*sin(hkPos.x*.31+r.x*5.+1.3)+.2*sin(hkPos.x*.83+r.x*9.);
       block*=1.-smoothstep(.12,.4,hkPos.y/137.+.05*sin(hkPos.x*.31));
       vec3 open=mix(hsLow,hsHigh,rise)*(.88+.24*seed)*(1.-.3*block);
@@ -76,7 +76,7 @@ window.buildHangSeng=detail=>{
     `,{hsLow:{value:new T.Color(low)},hsHigh:{value:new T.Color(high)},hsShare:{value:share}},"uniform vec3 hsLow,hsHigh;uniform float hsShare;");
     return m;
   };
-  const glass=coated("#2a4a52","#46605f","#5d9fd6",.88),light=coated("#a3bfbf","#93aeb0","#9fcbd8",.7);
+  const glass=coated("#2a4a52","#3f524c","#5f9fd2",.9),light=coated("#a3bfbf","#93aeb0","#9fcbd8",.7);
   const screen=pane("screen","#bcd6d8",.24,17,1.5,{transparent:true,opacity:far?.5:.3,depthWrite:false});
   // Ceramic dots, fading out upward, on the lowest panes of the podium screen.
   const frit=mat("#d3e5e4",.45,.05,{side:T.DoubleSide,transparent:true,opacity:.82,depthWrite:false});
@@ -163,7 +163,7 @@ window.buildHangSeng=detail=>{
     // Slim white fins at every bay. They stand clear of the wall and run past the parapet.
     for(let i=1;i<S.bays;i++){
       const x=-gx+i*2*gx/S.bays,h=S.top+.5-low+(s<0?.5:0);
-      box(body,fin,x,S.top+.5-h/2,s*(hz+.16),.3,h,1.02);
+      box(body,fin,x,S.top+.5-h/2,s*(hz+.3),.25,h,1.3);
       
     }
   }
@@ -227,10 +227,14 @@ window.buildHangSeng=detail=>{
   if(far)sweep(base,hedge,[[-20.4,17],[-20.4,F-7],...arc(-14.75,F-7,5.6,pi,pi/2),...arc(15.25,F-6.5,5.1,pi/2,0),[20.4,17]],
     [[0,S.terrace],[0,S.terrace+1],[-.9,S.terrace+1.05],[-.9,S.terrace]]);
   // First floor: the glazed gallery that links the two footbridges.
-  const granite=mat("#877f73",.78,.02);hk.masonry(granite,.9,.6,1);
+  const granite=mat("#85817a",.78,.02);hk.masonry(granite,.9,.6,1);
+  if(!far)hk.shader(granite,"hang-seng-granite",`
+    vec2 gg=hkWorld.xz*70.;float still=smoothstep(.4,1.3,max(fwidth(gg.x),fwidth(gg.y)));
+    outgoingLight*=mix(.62+.76*hkNoise(floor(gg)),1.,still)*(.9+.2*hkNoise(floor(hkWorld.xz*vec2(1.11,1.66))));
+  `);
   slab(base,granite,[[-19,F-5],[-14,F-.4],[15,F-.4],[20.6,F-6.5],[20.6,F-8],[-19,F-8]],S.deck-.2,.2);
   // The cash-machine gallery: white ceiling, a green wall to head height and white above it.
-  box(base,mat("#e2e1dc",.7,0,{emissive:"#87857e",emissiveIntensity:.35}),0,13.8,F-2.6,34,.24,4.6);
+  box(base,mat("#ebe7de",.7,0,{emissive:"#b0a693",emissiveIntensity:.45}),0,13.8,F-2.6,34,.24,4.6);
   box(base,mat("#2a5547",.6,0),0,S.deck+1.25,F-4.75,17.4,2.5,.16);
   box(base,mat("#c2c0ba",.7,0),0,S.deck+3.45,F-4.85,17.4,1.9,.16);
   for(const x of [-15,15])box(base,mat("#c2c0ba",.7,0),x,11.5,F-4.75,12.6,4.7,.2);
@@ -250,7 +254,7 @@ window.buildHangSeng=detail=>{
   for(const x of [-9,0,9])pier(base,x,-14.2,1.05,S.floor,S.soffit);
   sweep(base,greyWall,[[-21.4,22],...arc(-14.75,F-7,5.95,pi,pi*.74)],[[0,0],[0,6.3]]);sweep(base,greyWall,[...arc(-14.75,F-7,5.65,pi,pi*.74).reverse(),[-20.4,22]],[[0,0],[0,6.3]]);
   // Seen from Connaught Road the ground floor is dark, behind thin posts.
-  box(base,mat("#2b3231",.35,.2),4.2,yc,-12.7,31,h0,.1);
+  box(base,mat("#2a2d2c",.8,.05),4.2,yc,-11.1,31,h0,.1);
   box(base,greyWall,-20.2,5.6,12.6,2.8,11.2,3);
   box(base,mat("#d3c6b2",.8,0),-19.2,3.3,19.5,2.2,5.2,8);
 
@@ -325,9 +329,9 @@ window.buildHangSeng=detail=>{
     const shape=pts=>{c.beginPath();for(const [x,y] of pts)c.lineTo(x,y);c.closePath()};
     c.fillStyle="#f4f1ee";
     shape([[83,31],[118,31],[114,58],[130,58],[131,108],[143,152],[122,152],[100,107],[78,152],[55,152],[69,108],[69,58],[87,58]]);c.fill();
-    c.strokeStyle="#c62f3c";c.lineWidth=3.4;
+    c.strokeStyle="#c62f3c";c.lineWidth=4.6;
     c.beginPath();c.moveTo(100.5,31);c.lineTo(100.5,107);c.moveTo(91,52);c.lineTo(110,52);c.moveTo(90,89);c.lineTo(111,89);c.stroke();
-    c.lineWidth=3;c.beginPath();c.moveTo(75,118);c.lineTo(75,80);c.arc(79,80,4,Math.PI,0);c.lineTo(83,118);c.moveTo(75,96);c.lineTo(83,96);c.moveTo(75,109);c.lineTo(83,109);c.stroke();
+    c.lineWidth=4;c.beginPath();c.moveTo(75,118);c.lineTo(75,80);c.arc(79,80,4,Math.PI,0);c.lineTo(83,118);c.moveTo(75,96);c.lineTo(83,96);c.moveTo(75,109);c.lineTo(83,109);c.stroke();
     shape([[117,79],[122,90],[117,101],[112,90]]);c.moveTo(117,101);c.lineTo(117,119);c.stroke();
   }
   const ink="#33343a";
@@ -337,14 +341,14 @@ window.buildHangSeng=detail=>{
   plate(17.9,3.55,4.65,131.9,crownZ,false,.5,words("恒生銀行",kai,metal),1024,"#3a3d49");
   plate(17.9,1.75,4.65,128.5,crownZ,false,.4,words("HANG SENG BANK",grotesk,metal,"900"),1024,"#3a3d49");
   const low=F+.16;
-  plate(1.5,1.5,-5.75,13.2,low,false,.2,badge,256);
-  plate(4.55,1.32,-2.5,13.2,low,false,.2,words("恒生銀行",kai,ink,"","#f7f6f3"),512);
-  plate(6.7,.98,3.35,13.2,low,false,.2,words("HANG SENG BANK",din,ink,"700","#f7f6f3"),1024);
+  plate(1.4,1.4,-6.1,13.2,low,false,.2,badge,512);
+  plate(4.4,1.2,-3.15,13.2,low,false,.2,words("恒生銀行",kai,ink,"","#f7f6f3"),512);
+  plate(7,.74,2.65,13.2,low,false,.2,words("HANG SENG BANK",din,ink,"700","#f7f6f3"),1024);
   // Connaught Road: a blank panel over the footbridge carries the same line.
   sweep(roof,crownSkin,[[gx,-hz-.02],[-gx,-hz-.02]],[[0,15],[0,S.base-1.7],[-.4,S.base-1.6]]);
-  plate(2.2,2.2,9.6,19.4,-hz-.05,true,.16,badge,256);
-  plate(7.4,1.75,4.3,19.35,-hz-.05,true,.16,words("恒生銀行",kai,ink),512);
-  plate(9.2,1.15,-4.9,19.3,-hz-.05,true,.16,words("HANG SENG BANK",din,ink,"700"),1024);
+  plate(2.6,2.6,11,19.3,-hz-.05,true,.16,badge,512);
+  plate(8.2,2.1,5.1,19.3,-hz-.05,true,.16,words("恒生銀行",kai,ink),512);
+  plate(11.9,1.2,-5.6,19.2,-hz-.05,true,.16,words("HANG SENG BANK",din,ink,"700"),1024);
 
   // --- Street ---------------------------------------------------------------------------------
   const kit=far?null:window.hangSengRoadKit({hk,ground});
@@ -391,11 +395,13 @@ window.buildHangSeng=detail=>{
 // close/street.js; from afar the tracks and the kerbs are enough.
 window.buildHangSengRoad=({P,S,ground,stone,steel,far,kit})=>{
   const {T,mat,box,slab}=P,[a,b]=S.road,[jw,je]=S.jubilee,[vw,ve]=S.victoria,end=62;
-  const asphalt=kit?.asphalt??mat("#5b5a58",.95,0),side=kit?.side??asphalt,bed=mat("#927e69",.95,0),pave=kit?.pave??mat("#84645a",.93,0);
+  const asphalt=kit?.asphalt??mat("#5b5a58",.95,0),side=kit?.side??asphalt,bed=mat("#8a7c6c",.95,0),pave=kit?.pave??mat("#6e4c42",.93,0);
   const plate=(m,x0,z0,x1,z1,y,h=.02)=>box(ground,m,(x0+x1)/2,y-h/2,(z0+z1)/2,x1-x0,h,z1-z0);
   plate(asphalt,-end,a,end,b,.03);
   plate(side,jw,-24.5,je,a,.03);plate(side,vw,-14,ve,a,.03);
   if(kit)kit.bed=bed;
+  // Road under the rounded kerbs of the corners.
+  plate(asphalt,jw-3,31.5,je+4,a,.028);plate(asphalt,vw-5,31.5,ve+3,a,.028);
   plate(bed,-end,S.tracks[0]-1.35,end,S.tracks[1]+1.35,.04);
   for(const z of S.tracks)for(const s of [-1,1])plate(steel,-end,z+s*S.gauge/2-.035,end,z+s*S.gauge/2+.035,.052);
   // Queen Victoria Street opens out where it meets Connaught Road; its kerbs swing wide.

@@ -7,6 +7,7 @@
 - [擴建部分西端（2017-05）](<https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Extension_view_2018.jpg>)
 - [梯級座位（2017-10）](<https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Extension_Stand_201710.jpg>)
 - [天台停車場（2024-04）](<https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E5%A4%A9%E5%8F%B0_roof_n_carpark_April_2024_R12S_04.jpg>)
+- [北面草坪平台（2024-04）](<https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E5%A4%A9%E5%8F%B0_roof_n_carpark_April_2024_R12S_08.jpg>)
 - [正門廣場（2020-11）](<https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Entrance_202011.jpg>)
 - [由天台望海濱大道（2017-11）](<https://commons.wikimedia.org/wiki/File:Gateway_Boulevard_viewed_from_Ocean_Terminal.jpg>)
 - [海港城鳥瞰（2011-05）](<https://commons.wikimedia.org/wiki/File:Harbour_City_Overview_2011.jpg>)

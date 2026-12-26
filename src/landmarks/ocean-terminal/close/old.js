@@ -3,7 +3,7 @@
 window.oceanTerminalOld=K=>{
   const {T,hk,S,m,X,B,L,Z,box,beam,tube,face,body,base,roof,flags,mat,pi}=K;
   const [,f1,f2,f3,f4]=S.floors,x0=X(S.from),x1=X(S.to+1);
-  const pipe=mat("#d9d8d2",.6,.1),door=mat("#8f938f",.7,.1),grille=mat("#77796f",.8,.1),shop=mat("#2f4144",.25,.15),blind=mat("#b7c6bd",.8,0);
+  const pipe=mat("#d9d8d2",.6,.1),door=mat("#8f938f",.7,.1),grille=mat("#77796f",.8,.1),shop=mat("#2f4144",.25,.15);
   K.shop=shop;
   const rail=(s,a,b,y,h,d,gap=.3)=>{
     L(body,m.steel,s,a,b,y+h-.07,y+h,d-.05,d+.05);L(body,m.steel,s,a,b,y+.06,y+.12,d-.03,d+.03);
@@ -42,25 +42,41 @@ window.oceanTerminalOld=K=>{
     for(let i=S.from;i<(s>0?27:29);i++){const x=X(i)+.2;L(base,m.shade,s,x-.12,x+.12,4.05,4.75,2.4,4.52);}
     const e=s>0?104:125.8;L(base,m.shade,s,-141.2,e,4.7,4.78,2.75,2.85);L(base,m.shade,s,-141.2,e,4.7,4.78,4.15,4.25);
   }
-  // Ground floor of the south quay, from the photographs of 2017 and 2021: [kind, from, to].
-  const G=[["bay",-137,-128],["door",-124,-122.8],["bay",-119,-111],["door",-108,-106.5],["door",-101,-99.6],["vent",-97,-94],["door",-87,-85.6],["store",-79,-68],["vent",-64,-60.5],["door",-57,-55.6],
-    ["door",-52,-49.6],["blind",-46,-40.8],["door",-37,-35.6],["blind",-33,-25.5],["door",-22,-19.8],["store",-17,-12.6],["blind",-9.8,-5.4],["door",-3,-1.6],["shop",.8,3.6],["shop",5,11.8],["door",13.6,14.8],["door",16.2,17.4],["vent",20,23],["door",26,27.6],["vent",24,25.6],["door",30.6,33.6],
-    ["shop",34.9,41.6],["shop",42.6,49.4],["door",50.6,52.2],["blind",54,57],["door",73,76.6],["shop",77.4,82],["vent",83,85],["door",87,88.4],["blind",91,95.5],["door",98,100.8]];
-  const kinds={bay:[0,3.7,m.dim],store:[0,3.5,m.void],shop:[.35,3.35,shop],blind:[.9,3.3,blind],door:[0,2.4,door],vent:[2.5,3.6,grille]};
+  // Ground floor of the south quay. West of the shops: doors and store rooms as photographed in 2017 and
+  // 2021. From x = -45 eastwards the dark shop fronts of 2024, one unit to a bay.
+  const G=[["bay",-137,-128],["door",-124,-122.8],["bay",-119,-111],["door",-108,-106.5],["door",-101,-99.6],["vent",-97,-94],["door",-87,-85.6],["store",-79,-68],["vent",-64,-60.5],["door",-57,-55.6],["door",-52,-49.6]];
+  const brick=mat("#7a4236",.9,0),plain=mat("#8a8b88",.9,0),panel=mat("#d6d5cf",.7,.05);
+  for(let i=8;i<27;i++){
+    const a=X(i)+.4,k=i%5;
+    if(i===19){G.push(["panel",a,a+6.8]);continue;}
+    if(k===1)G.push(["door",a+.4,a+1.6],["vent",a+2.6,a+6.2]);else if(k===3)G.push(["shop",a,a+3.4],["door",a+4.2,a+5.7]);else G.push(["shop",a,a+6.9]);
+  }
+  const kinds={bay:[0,3.7,m.dim],panel:[.3,3.5,panel],shop:[.3,3.1,shop],store:[0,3.5,m.void],door:[0,2.4,door],vent:[2.5,3.6,grille]};
   for(const[kind,a,b]of G){
-    const[y0,y1,k]=kinds[kind];
-    L(base,m.mullion,1,a-.09,b+.09,y0,y1+.09,2.4,2.46);L(base,k,1,a,b,y0,y1,2.4,2.49);
-    if(kind==="shop"||kind==="blind"){const n=Math.max(2,Math.round((b-a)/1.5));for(let i=1;i<n;i++)L(base,m.mullion,1,a+(b-a)*i/n-.03,a+(b-a)*i/n+.03,y0,y1,2.46,2.53);}
-    if(kind==="door")L(base,m.black,1,b-.24,b-.16,1,1.2,2.49,2.56);
+    const[y0,y1,k]=kinds[kind],dark=a>-45,line=dark?m.charcoal:m.mullion;
+    L(base,line,1,a-.09,b+.09,y0,y1+.09,2.4,2.47);L(base,dark&&kind==="door"?m.charcoal:k,1,a,b,y0,y1,2.4,2.5);
+    if(kind==="shop"){const n=Math.max(2,Math.round((b-a)/1.7));for(let i=1;i<n;i++)L(base,line,1,a+(b-a)*i/n-.03,a+(b-a)*i/n+.03,y0,y1,2.47,2.54);L(base,line,1,a,b,2.45,2.52,2.47,2.54);}
+    if(kind==="door")L(base,m.black,1,b-.24,b-.16,1,1.2,2.5,2.57);
   }
   // Restaurants near the shore: dark fascias, folding windows, parasols. Tenants change, so no names.
-  L(base,m.black,1,104.6,150,3,4.9,2.4,3);
-  for(let x=105;x<147;x+=4.6){L(base,shop,1,x,x+3.6,.5,2.95,2.4,2.5);L(base,m.shade,1,x+3.6,x+4.6,0,3.05,2.4,2.58);for(let j=1;j<4;j++)L(base,m.black,1,x+j*.9-.03,x+j*.9+.03,.5,2.95,2.48,2.56);}
+  L(base,m.black,1,104.6,127.6,3,4.7,2.4,3);L(base,m.charcoal,1,127.6,150,3,5.05,2.4,3.1);
+  for(let y=3.15;y<4.65;y+=.19)L(base,m.charcoal,1,104.6,127.6,y,y+.08,3,3.05);
+  L(base,plain,1,121,127.6,0,3,2.4,2.56);L(base,door,1,122,123.1,0,2.4,2.5,2.6);L(base,brick,1,133.6,137.4,0,3,2.4,2.62);L(base,brick,1,146.6,150,0,3,2.4,2.62);
+  // White pipes in a bundle over the restaurants, with bends down to the kitchens (2017 and 2024).
+  K.pipeX??=new T.CylinderGeometry(1,1,1,10).rotateZ(pi/2);
+  [[5.05,1.35,.2],[5.5,1.5,.26],[5.05,1.95,.24],[5.45,2.25,.17],[5.15,2.6,.2],[4.98,3.05,.13]].forEach(([y,d,r],i)=>{
+    const a=88+i*2.3,b=149-i*1.1;K.emit(base,pipe,K.pipeX,(a+b)/2,y,Z(1,d),b-a,r,r);
+    for(let x=a+2;x<b;x+=5.2)L(base,m.shade,1,x-.06,x+.06,4.6,y,d-r,d+r);
+    tube(base,pipe,a,y-.25,Z(1,d),r,.5+r,r,10);
+  });
+  for(let i=0;i<5;i++)B(base,m.wall,84+i*1.5,85.2+i*1.5,4.75,5.9,Z(1,1.2),Z(1,2.1)),B(base,m.louvre,84.15+i*1.5,85.05+i*1.5,4.95,5.75,Z(1,2.1),Z(1,2.13));
+  for(let x=105;x<147;x+=4.6){if(x>118&&x<127.6||x>132&&x<137)continue;L(base,shop,1,x,x+3.6,.5,2.95,2.4,2.5);L(base,m.shade,1,x+3.6,x+4.6,0,3.05,2.4,2.58);for(let j=1;j<4;j++)L(base,m.black,1,x+j*.9-.03,x+j*.9+.03,.5,2.95,2.48,2.56);}
   const cloth=mat("#e9e5da",.9,0,{side:T.DoubleSide}),cone=new T.ConeGeometry(1,1,8,1,true);
   K.parasol=(g,x,y,z,r=1.55,k=cloth)=>{tube(g,m.steel,x,y+1.35,z,.035,2.7,.035,6);K.emit(g,k,cone,x,y+2.5,z,r,.55,r,pi/8);tube(g,m.black,x,y+.05,z,.3,.1,.3,10);};
+  const leaves=window.HK_PROPS.grove({group:base,seed:"ocean-terminal-quay"},undefined);
   const table=mat("#4a3d33",.8,0);
   K.table=(g,x,y,z)=>{box(g,table,x,y+.73,z,.8,.05,.8);box(g,m.black,x,y+.36,z,.07,.72,.07);for(const s of[-1,1]){box(g,m.black,x+s*.75,y+.44,z,.42,.05,.42);box(g,m.black,x+s*.95,y+.66,z,.04,.44,.42);for(const q of[-.17,.17])box(g,m.black,x+s*.75,y+.22,z+q,.36,.44,.03);}};
-  for(let i=0;i<8;i++){const x=106+i*5.6;K.parasol(base,x,0,34.6);K.table(base,x-1,0,34.4);K.table(base,x+1.4,0,35);box(base,m.shade,x+2.4,.3,36.4,2.2,.6,.45);box(base,m.leaf,x+2.4,.75,36.4,2.1,.4,.4);}
+  for(let i=0;i<8;i++){const x=106+i*5.6;K.parasol(base,x,0,34.6);K.table(base,x-1,0,34.4);K.table(base,x+1.4,0,35);box(base,m.shade,x+2.4,.3,36.4,2.2,.6,.45);leaves.shrubs([[x+1.5,.6,36.4],[x+3.3,.6,36.4]],{height:.5,width:.5,kind:i%3?"green":"light",seed:i+3});}
 
   // ---- Three gangways on the south side, where they stood in November 2017. They roll along the beam.
   const digits=(txt)=>{const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d");g.fillStyle="#dedcd4";g.fillRect(0,0,64,64);g.fillStyle="#1f2224";g.font="bold 56px Helvetica,Arial";g.textAlign="center";g.textBaseline="middle";g.fillText(txt,32,35);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return new T.MeshStandardMaterial({map:t,roughness:.8});};
@@ -78,15 +94,15 @@ window.oceanTerminalOld=K=>{
   }
 
   // ---- Flags of Harbour City: black saltire on red.
-  const c=document.createElement("canvas");c.width=96;c.height=64;const q=c.getContext("2d");q.fillStyle="#c8322f";q.fillRect(0,0,96,64);
-  q.fillStyle="#26272c";q.beginPath();q.moveTo(0,0);q.lineTo(48,32);q.lineTo(0,64);q.closePath();q.fill();q.beginPath();q.moveTo(96,0);q.lineTo(48,32);q.lineTo(96,64);q.closePath();q.fill();
+  const c=document.createElement("canvas");c.width=96;c.height=64;const q=c.getContext("2d");q.fillStyle="#a5302f";q.fillRect(0,0,96,64);
+  q.fillStyle="#22283f";q.beginPath();q.moveTo(0,0);q.lineTo(48,32);q.lineTo(0,64);q.closePath();q.fill();q.beginPath();q.moveTo(96,0);q.lineTo(48,32);q.lineTo(96,64);q.closePath();q.fill();
   const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const cloth2=new T.MeshStandardMaterial({map:tex,roughness:.85,side:T.DoubleSide});
   const rnd=hk.rng("ocean-terminal-flags");
-  for(let v=0;v<4;v++){
-    const geo=new T.PlaneGeometry(1.65,1.05,8,3),p=geo.attributes.position;
-    for(let i=0;i<p.count;i++){const u=p.getX(i)+.825;p.setXYZ(i,u*(.97-.1*v),p.getY(i)-u*(.12+.13*v),Math.sin(u*3.6+v*1.7)*.13*u);}
+  for(let v=0;v<7;v++){
+    const geo=new T.PlaneGeometry(1.65,1.05,10,5),p=geo.attributes.position;
+    for(let i=0;i<p.count;i++){const u=p.getX(i)+.825;const h=p.getY(i),lift=[.1,.35,.75,.2,.55,.95,.3][v];p.setXYZ(i,u*(1-.42*lift)-.08*h*u,h-u*lift+.06*Math.sin(u*5+v),Math.sin(u*(3+.5*v)+v*1.7+h*1.3)*(.1+.05*(v%3))*u);}
     geo.computeVertexNormals();
-    for(let i=v;i<38;i+=4){const g=new T.Object3D();K.emit(flags,cloth2,geo,46.7+i*3.1+.04,24.35,Z(1,.55),1,1,1,-.25+.5*rnd());}
+    for(let i=0;i<38;i++){if((i*5+(i>>2))%7!==v)continue;K.emit(flags,cloth2,geo,46.7+i*3.1+.04,24.35,Z(1,.55),1,1,1,-.4+.8*rnd());}
   }
 
   // ---- Entrance from the square.
@@ -106,7 +122,7 @@ window.oceanTerminalOld=K=>{
     const mesh=new T.Mesh(new T.PlaneGeometry(h*w/96,h*130/96),new T.MeshStandardMaterial({color,alphaMap:t,transparent:true,roughness:.6,emissive:color,emissiveIntensity:glow,depthWrite:false}));
     mesh.position.set(x,y,z);g.add(mesh);return mesh;
   };
-  K.words(base,"HARBOUR CITY 海港城",.62,171.8,9.75,53.1,"#f3f3ee","italic 700",.35);
+  K.words(base,"HARBOUR CITY 海港城",.66,171.8,9.75,53.1,"#f3f3ee","italic 900",.35).scale.x=.7;
   // Screens show advertisements that change; these are plain drawings of the harbour.
   const art=(w,h,seed)=>{
     const c=document.createElement("canvas");c.width=512;c.height=Math.round(512*h/w);const g=c.getContext("2d"),H=c.height,r=hk.rng("ot-screen"+seed);
@@ -116,7 +132,8 @@ window.oceanTerminalOld=K=>{
     const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return new T.MeshStandardMaterial({map:t,emissive:"#fff",emissiveMap:t,emissiveIntensity:.35,roughness:.5});
   };
   const show=(w,h,x,y,z,seed)=>{const p=new T.Mesh(new T.PlaneGeometry(w,h),art(w,h,seed));p.position.set(x,y,z);base.add(p);};
-  show(13.2,4.8,171.85,12.78,53.1,1);show(12.6,9.4,158.08,13.35,Z(1,2.33),2);
+  show(13.2,4.1,171.85,12.45,53.1,1);show(12.6,9.4,158.08,13.35,Z(1,2.33),2);
   for(let j=1;j<6;j++)L(body,m.mullion,1,151.75+12.65*j/6-.04,151.75+12.65*j/6+.04,6.1,8.25,2.24,2.34);
   for(let j=0;j<=5;j++){const x=X(32)+.72+(151.4-X(32)-.72)*j/5;L(body,m.mullion,1,x-.05,x+.05,5.95,13.9,.72,.84);}
+  leaves.plant("ocean_terminal_quay");
 };

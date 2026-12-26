@@ -28,10 +28,10 @@ window.buildOceanTerminal=detail=>{
   const m={
     white:mat("#e3e1da",.72,.02),fin:mat("#dcdad2",.75,.02),wall:mat("#dedcd4",.8,.02),shade:mat("#8d8d89",.9,0),
     dim:mat("#4b4d4c",.95,0),slab:mat("#bfbdb5",.85,0),sheet:mat("#eceeee",.36,.12,two),soffit:mat("#a4a8a8",.55,.12,two),
-    teal:pane("teal","#2b7e7d",.2,20,1.9),dark:pane("dark","#10181d",.11,20,1.9),clear:pane("clear","#a9c6c4",.16,20,1.5,{transparent:true,opacity:far?.45:.24,depthWrite:false}),
+    teal:pane("teal","#2b7e7d",.11,20,1.9),dark:pane("dark","#10181d",.11,20,1.9),clear:pane("clear","#a9c6c4",.16,20,1.5,{transparent:true,opacity:far?.45:.24,depthWrite:false}),
     mullion:mat("#d8dbd8",.5,.2),black:mat("#33363a",.6,.15),charcoal:mat("#2d3033",.62,.15),louvre:mat("#2f2c2b",.75,.1),
-    asphalt:mat("#686764",.95,0),paver:mat("#5f6265",.88,0),concrete:mat("#8a867b",.95,0),wet:mat("#393a35",.95,0),
-    void:mat("#15191a",1,0),grass:mat("#6d7a3b",1,0),steel:mat("#e4e4de",.5,.15),red:mat("#c5312f",.8,0,two),
+    asphalt:mat("#686764",.95,0),paver:mat("#505357",.88,0),concrete:mat("#8a867b",.95,0),wet:mat("#4a4943",.95,0),
+    void:mat("#15191a",1,0),grass:mat("#6d7a3b",1,0),steel:mat("#e4e4de",.5,.15),truss:mat("#deded8",.55,.15),seat:mat("#b7ab93",.85,0),road:mat("#6a6966",.95,0),red:mat("#a2322f",.8,0,two),
     screen:mat("#33464f",.4,.1,{emissive:"#5c7f8d",emissiveIntensity:.35}),stone:mat("#b1a693",.85,0),leaf:mat("#456230",1,0),
     water:mat("#2c4a4a",.3,.05),plaza:mat("#73716c",.9,0),post:mat("#8d9194",.45,.5),pink:mat("#a98278",.92,0)
   };
@@ -113,6 +113,8 @@ window.buildOceanTerminal=detail=>{
     // Ground floor, one storey, standing forward, with the beam that carries the rails of the gangways.
     L(base,m.wall,s,-141.2,s>0?150.2:125.8,0,4.05,-4.2,2.4);
     L(base,m.slab,s,-141.2,s>0?150.2:125.8,4.05,4.5,-4.2,2.6);
+    // By 2024 dark shop fronts ran along most of the south quay.
+    if(s>0){L(base,m.black,1,-45,150,0,3.92,2.4,2.44);if(far)L(base,m.dark,1,-45,150,.5,2.9,2.44,2.46);}
     L(base,m.white,s,-141.2,s>0?104:125.8,3.94,4.7,2.6,4.4);
     // Columns, brackets, sills and the fins in front of the car park.
     for(let i=S.from;i<=S.to+(s>0?0:1);i++){
@@ -130,7 +132,7 @@ window.buildOceanTerminal=detail=>{
     }
     L(body,m.white,s,x0,x1,4.5,5.65,-.2,.95);
     const n=Math.round((x1-x0)/S.bay*10);
-    for(let i=0;i<=n-(s>0?10:0);i++){const x=x0+(i+.5)*.778;L(body,m.fin,s,x-.09,x+.09,S.finFoot,S.finTop,1,1.8);}
+    for(let i=0;i<n;i++){const x=x0+(i+.5)*.778;L(body,m.fin,s,x-.09,x+.09,S.finFoot,S.finTop,1,1.8);}
     if(far)L(body,m.slab,s,x0,x1,14.7,15.7,.7,.8),L(body,m.steel,s,x0,x1,19.2,19.35,.7,.8);
   }
   // East end of the south front: a flush glazed bay, then a glass box two storeys high whose upper part is a screen.
@@ -140,9 +142,9 @@ window.buildOceanTerminal=detail=>{
   L(body,m.teal,1,151.75,164.4,6.1,8.25,2.2,2.26);
   L(body,m.screen,1,151.75,164.4,8.6,18.1,2.2,2.3);
   // Entrance from the square: a deep porch on white columns, a wide stair, a screen above.
-  B(body,m.sheet,164.8,178.9,9.2,15.4,Z(1,-1),53);
+  B(body,m.sheet,164.8,178.9,9.2,14.75,Z(1,-1),53);
   B(body,m.black,164.8,178.9,9.25,10.25,52.9,53.06);
-  B(body,m.screen,165.2,178.5,10.35,15.2,52.9,53.08);
+  B(body,m.screen,165.2,178.5,10.35,14.55,52.9,53.08);
   for(const x of[168,175.6])for(const z of[52,43.5,35])B(base,m.white,x-.45,x+.45,0,9.2,z-.45,z+.45);
   B(base,m.dim,178.3,178.9,0,9.2,29,52.9);
   if(far)face(base,m.stone,[168.5,0,48.6],[175.1,0,48.6],[175.1,5.4,31],[168.5,5.4,31]);
@@ -164,14 +166,14 @@ window.buildOceanTerminal=detail=>{
   });
   // The top: two raised roofs with the stepped seats between them, and the open deck behind.
   const south=rounded([[-187.3,7.6,2.6],[-187.3,31.6,3.2],[-153.6,31.6,5],[-149.6,26.6,4],[-141,24.6],[-141,19.6],[-163.6,19.6],[-163.6,10.2],[-168,10.2],[-168,7.6,1.8]]),
-    north=rounded([[-187.3,-25.5,3.2],[-187.3,-4.6,2.6],[-168.4,-4.6,1],[-168.4,-13,1],[-141,-13],[-141,-18.5],[-149.6,-20.5,4],[-153.6,-25.5,5]]);
+    north=rounded([[-187.3,-25.5,3.2],[-187.3,-4.6,2.6],[-168,-4.6,1.8],[-168,-7.2],[-163.6,-7.2],[-163.6,-13],[-141,-13],[-141,-18.5],[-149.6,-20.5,4],[-153.6,-25.5,5]]);
   K.tops=[south,north];
   for(const poly of K.tops){
     nose(deck,poly,S.levels[3][0],1.35,2.2);
     plate(deck,poly===north?m.grass:m.paver,inset(poly,.34),S.levels[3][0]+.06);
   }
   // Floor of the deck.
-  const floor=[[-172.3,-4.6],[-172.3,7.6],[-168,7.6],[-168,10.2],[-163.6,10.2],[-163.6,19.6],[S.join,19.6],[S.join,-13],[-168.4,-13],[-168.4,-4.6]];
+  const floor=[[-172.3,-4.6],[-172.3,7.6],[-168,7.6],[-168,10.2],[-163.6,10.2],[-163.6,19.6],[S.join,19.6],[S.join,-13],[-163.6,-13],[-163.6,-7.2],[-168,-7.2],[-168,-4.6]];
   plate(deck,m.paver,floor,S.deck);skin(deck,m.black,floor,[[0,S.deck],[0,S.deck-1.2]]);
   B(deck,m.paver,S.join-1,S.join+3,S.floors[4]-.1,S.deck-.42,Z(-1,2),Z(1,-3));
   // Glass of the three upper floors.
@@ -184,7 +186,7 @@ window.buildOceanTerminal=detail=>{
   for(const poly of K.rooms)skin(deck,m.dark,poly,[[0,19.4],[0,14.9]]);
   // Stepped seats down to the third-floor terrace.
   const steps=10,rise=(S.deck-14.96)/steps;
-  for(let i=0;i<steps;i++)B(deck,m.stone,-181.3+i*.9,-172.2,14.96+i*rise,14.96+(i+1)*rise,-5.6,8.6);
+  for(let i=0;i<steps;i++)B(deck,m.seat,-181.3+i*.9,-172.2,14.96+i*rise,14.96+(i+1)*rise,far?-5.6:-3.9,far?8.6:6.9);
   // Ground floor: a glass room at the tip, the lane that passes under the building, dark panels behind it.
   K.tip=rounded([[-200.4,-19.5,2],[-200.4,23.5,2],[-187.9,23.5],[-187.9,-19.5]]);
   skin(deck,m.dark,K.tip,[[0,4],[0,0]]);
@@ -207,11 +209,11 @@ window.buildOceanTerminal=detail=>{
   for(let i=-2;i<=16;i++){
     const x=X(i);
     if(i<8||i>12){B(frame,m.white,x-.4,x+.4,f4,24.1,22,22.8);beam(frame,m.white,[x,23.7,22.2],[x,23.2,11.6],.55,.8);B(frame,m.white,x-.35,x+.35,f4,23.4,11,11.7);}
-    beam(frame,m.steel,[x,24,22.4],[x,33.4,22.4],.16);beam(frame,m.steel,[x,33.4,22.4],[x,24.4,13],.14);
+    beam(frame,m.truss,[x,24,22.4],[x,33.4,22.4],.16);beam(frame,m.truss,[x,33.4,22.4],[x,24.4,13],.14);
   }
-  for(const y of[33.4,31.8,30.3,28.8,27.2,25.6])beam(frame,m.steel,[X(-2),y,22.4],[X(16),y,22.4],y>33?.16:.11);
-  for(const [y,z] of[[30.6,19.5],[27.6,16.3],[24.5,13.1]])beam(frame,m.steel,[X(-2),y,z],[X(16),y,z],.12);
-  B(frame,m.steel,X(-2),X(8),23.9,24.05,12,22);
+  for(const y of[33.4,31.8,30.3,28.8,27.2,25.6])beam(frame,m.truss,[X(-2),y,22.4],[X(16),y,22.4],y>33?.16:.11);
+  for(const [y,z] of[[30.6,19.5],[27.6,16.3],[24.5,13.1]])beam(frame,m.truss,[X(-2),y,z],[X(16),y,z],.12);
+  B(frame,m.truss,X(-2),X(8),23.9,24.05,12,22);
   // Cooling towers on the plant house.
   for(const x of[-38.6,-30.4]){B(roof,m.shade,x-2.4,x+2.4,24.2,28.2,14.6,19.4);tube(roof,m.shade,x,28.7,17,1.5,1,1.5,far?8:20);}
   for(let i=0;i<38;i++){
@@ -240,14 +242,14 @@ window.buildOceanTerminal=detail=>{
     const geo=new T.BufferGeometry();geo.setAttribute("position",new T.Float32BufferAttribute(pos,3));geo.setAttribute("uv",new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();
     k.side=T.DoubleSide;ramp.add(new T.Mesh(geo,k));
   };
-  strip(m.asphalt,[r0,.02],[r1,.02]);strip(m.soffit,[r0,-.55],[r1,-.55]);
+  strip(m.road,[r0,.02],[r1,.02]);strip(m.soffit,[r0,-.55],[r1,-.55]);
   for(const[r,t]of[[r1,.28],[r0,-.28]]){strip(m.white,[r+t,-.6],[r+t,1.05]);strip(m.white,[r,1.05],[r,-.02]);strip(m.white,[r+t,1.05],[r,1.05]);}
   for(let i=0;i<12;i++){const a=i*pi/6;tube(ramp,m.white,C[0]+13.9*Math.cos(a),(f4-7+S.sea)/2,C[1]+13.9*Math.sin(a),.42,f4-7-S.sea,.42,far?6:14);}
   tube(ramp,m.white,C[0],(f4+.9+S.sea)/2,C[1],r0-.28,f4+.9-S.sea,r0-.28,far?24:64);
   tube(ramp,m.grass,C[0],f4+.92,C[1],r0-1,.1,r0-1,far?20:56);
   // From the top of the ramp straight on to the roof.
   const road=[[C[0]+r0,C[1]],[C[0]+r1,C[1]],[162.4,-22],[C[0]+r0,-22]];
-  slab(ramp,m.slab,road,f4-.6,.58);plate(ramp,m.asphalt,road,f4+.02);
+  slab(ramp,m.slab,road,f4-.6,.58);plate(ramp,m.road,road,f4+.02);
   B(ramp,m.white,C[0]+r1,C[0]+r1+.28,f4-.6,f4+1.05,C[1],-22.6);B(ramp,m.white,C[0]+r0-.28,C[0]+r0,f4-.6,f4+1.05,C[1]+3,-22.6);
   for(const z of[-29,-41])for(const x of[155.4,161.4])B(ramp,m.white,x-.4,x+.4,S.sea,f4-.6,z-.4,z+.4);
 
@@ -257,11 +259,11 @@ window.buildOceanTerminal=detail=>{
   if(!far){
     const aged=window.HK_PROPS.weather({hk,seed:"ocean-terminal"}),rooms=window.HK_PROPS.rooms({hk,seed:"ocean-terminal"}),finish=hk.finish;
     // Salt air: the ledges of the old terminal are streaked, the extension is clean.
-    aged(m.white,"paint",{runs:.3,broad:.07,foot:.2,top:.35});aged(m.wall,"paint",{runs:.28,broad:.08,foot:.3});
-    aged(m.fin,"paint",{runs:.25,broad:.08,top:.4});aged(m.slab,"concrete",{runs:.35,broad:.1});aged(m.wet,"concrete",{runs:.5,broad:.2});
-    aged(m.concrete,"concrete",{runs:0,broad:.16,patch:.25});aged(m.sheet,"paint",{runs:.03,broad:.02});
+    aged(m.white,"paint",{runs:.55,broad:.08,foot:.3,top:.45});aged(m.wall,"paint",{runs:.6,broad:.1,foot:.4});
+    aged(m.fin,"paint",{runs:.25,broad:.08,top:.4});aged(m.slab,"concrete",{runs:.35,broad:.1});aged(m.wet,"concrete",{runs:.95,broad:.25,foot:.5});aged(K.timber,"timber",{runs:.6,broad:.25});aged(m.truss,"paint",{runs:.2,broad:.12,top:.4});
+    aged(m.concrete,"concrete",{runs:0,broad:.07,patch:0,top:.15});aged(m.sheet,"paint",{runs:.03,broad:.02});
     for(const k of[m.dim,m.shade])aged(k,"shade");
-    rooms(K.shop,"shop",{lit:.8});
+    rooms(K.shop,"hall",{lit:.5,cell:[3.9,3.4]});rooms(m.dark,"hall",{lit:.3,depth:6,cell:[5.7,3.4],wall:[.24,.26,.27],floor:[.16,.17,.18],lamp:[1,.86,.62],mirror:.07,glass:[.3,.52,.74]});
     hk.finish=()=>{rooms.finish(root);aged.finish(root);finish();};
   }
   // A view is written as where the camera stands, what it looks at and its field of view.

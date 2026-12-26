@@ -1,40 +1,49 @@
 // Ocean Terminal close to: piles, quay, harbour, roof car park, sign frame and the spiral ramp.
 window.oceanTerminalPier=(K,detail)=>{
   const {T,hk,S,m,X,B,L,Z,box,beam,tube,pier,ground,roof,frame,ramp,sea,plate,rounded,mat,pi}=K;
-  const f4=S.floors[4],[px0,px1,pz0,pz1]=S.pier,timber=mat("#7c7061",.95,0),tarred=mat("#3d3933",.95,0),yellow=mat("#d3b02a",.6,0),stripe=mat("#e8e6df",.7,0);
+  const f4=S.floors[4],[px0,px1,pz0,pz1]=S.pier,timber=K.timber=mat("#64533f",.95,0),tarred=mat("#2f2c28",.95,0),yellow=mat("#d3b02a",.6,0),stripe=mat("#e8e6df",.7,0);
   // Smooth noise for the shaders; it stands before hkNoise, so it brings its own hash.
   const wave=`float otHash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
     float otWave(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
       return mix(mix(otHash(i),otHash(i+vec2(1.,0.)),f.x),mix(otHash(i+vec2(0.,1.)),otHash(i+vec2(1.,1.)),f.x),f.y);}`;
+  // The south edge runs slightly askew: 41.7 m from the axis of the map outline at the tip, 39.4 m at the square.
+  const south=x=>41.7-(x+212)*.00613,north=()=>pz0+.4;
   // Piles in rows 3.9 m apart, a cap over each row, and the dark timber fender.
-  const rows=[pz0+.9,pz0+6,pz1-6,pz1-.9];
-  for(let x=px0+3;x<px1;x+=3.89){for(const z of rows){tube(pier,m.wet,x,S.sea/2-.75,z,.42,-S.sea+.4,.42,10);box(pier,m.wet,x,-1.25,z,1.3,.7,1.3);}}
+  for(let x=px0+3;x<px1;x+=3.89)for(const z of[pz0+1.3,pz0+6,south(x)-6,south(x)-.9]){tube(pier,m.wet,x,S.sea/2-.75,z,.42,-S.sea+.4,.42,10);box(pier,m.wet,x,-1.25,z,1.3,.7,1.3);}
   for(let z=pz0+6;z<pz1;z+=4.6)for(const x of[px0+.9,px0+5])tube(pier,m.wet,x,S.sea/2-.75,z,.42,-S.sea+.4,.42,10);
   for(const z of[pz0+7.5,pz1-7.5])B(pier,m.void,px0+6,px1+14,S.sea,-1,z-.1,z+.1);
   B(pier,m.void,px0+6,px0+6.2,S.sea,-1,pz0+7.5,pz1-7.5);
-  // Fender frame: a heavy beam at the height of a launch, posts to the water, dark gaps behind.
-  for(const[z,s]of[[pz1+.1,1],[pz0-.05,-1]]){
-    B(pier,tarred,px0+3,40,-1.5,-1.12,z-.1,z+.32*s);B(pier,timber,40,px1,-1.5,-1.12,z-.1,z+.32*s);
-    for(let x=px0+4;x<px1;x+=3.89){B(pier,x<40?tarred:timber,x-.24,x+.24,S.sea-.3,-.35,z-.05,z+s*.4);if(Math.round((x-px0)/3.89)%2)beam(pier,m.void,[x+.5,-.55,z+s*.35],[x+1.5,-1.7,z+s*.42],.24);}
-    for(let x=px0+10;x<px1-6;x+=15.56){tube(ground,m.shade,x,.25,z-s*1.1,.32,.5,.26,14);tube(ground,yellow,x,.52,z-s*1.1,.42,.12,.4,14);}
-    B(ground,m.concrete,px0+3,px1,0,.18,z-.5*s-.14,z-.5*s+.14);
+  // Fender frame: a heavy beam at the height of a launch, posts to the water, dark gaps behind. Bare timber
+  // stands in front of the eastern hundred metres only.
+  for(const[edge,s]of[[south,1],[north,-1]]){
+    const long=(g,k,a,b,y0,y1,d0,d1)=>K.slab(g,k,[[a,edge(a)+s*d0],[b,edge(b)+s*d0],[b,edge(b)+s*d1],[a,edge(a)+s*d1]],y0,y1-y0);
+    long(pier,tarred,px0+3,62,-1.45,-1.15,-.1,.2);long(pier,timber,62,px1-1,-1.5,-1.05,.3,.62);long(ground,m.concrete,px0+3,px1-1,0,.18,-.5,-.2);
+    for(let x=px0+4;x<px1;x+=3.89){
+      const z=edge(x);
+      if(x<62)B(pier,tarred,x-.3,x+.3,S.sea-.3,-.4,z-.05,z+s*.25);
+      else{B(pier,timber,x-.2,x+.2,S.sea-.3,-.8,z+s*.25,z+s*.67);B(pier,tarred,x-.21,x+.21,S.sea-.3,-2.35,z+s*.24,z+s*.68);B(pier,m.wet,x-.45,x+.45,-1.9,-.9,z-s*.8,z+s*.05);}
+      if(Math.round((x-px0)/3.89)%2)beam(pier,m.void,[x+.5,-.55,z+s*.2],[x+1.5,-1.7,z+s*.28],.24);
+    }
+    for(let x=px0+10;x<px1-6;x+=15.56){const z=edge(x)-s*1.1;tube(ground,m.shade,x,.25,z,.32,.5,.26,14);tube(ground,x<62?yellow:m.shade,x,.52,z,.42,.12,.4,14);}
   }
   // The tip: striped fenders, planters and hedges, steps down to the water.
   for(let z=pz0+4;z<pz1-4;z+=7)for(let j=0;j<6;j++)B(pier,j%2?m.black:stripe,px0-.12,px0+.1,-.5,-.12,z+j*.5,z+.5+j*.5);
   for(const z of[-24,-12,0,12,24,34])tube(ground,yellow,px0+1.4,.45,z,.4,.14,.38,14),tube(ground,m.shade,px0+1.4,.2,z,.3,.4,.26,14);
-  B(ground,m.shade,px0+3.2,px0+3.8,0,.75,pz0+6,pz1-6);B(ground,m.leaf,px0+3.8,px0+4.7,.0,.95,pz0+6,pz1-6);
+  B(ground,m.shade,px0+3.2,px0+3.8,0,.75,pz0+6,pz1-6);
   const spray=hk.rng("ocean-terminal-hedge"),green=window.HK_PROPS.grove({group:ground,seed:"ocean-terminal-hedge"},undefined);
   const hedge=(x0,x1,z0,z1,y0,y1,size=.3)=>{
-    B(ground,m.leaf,x0+.08,x1-.08,y0,y1-.08,z0+.08,z1-.08);const n=Math.round(((x1-x0)*(z1-z0)+2*(y1-y0)*(x1-x0+z1-z0))*13);
+    B(ground,m.leaf,x0+.08,x1-.08,y0,y1-.08,z0+.08,z1-.08);const n=Math.round(((x1-x0)*(z1-z0)+2*(y1-y0)*(x1-x0+z1-z0))*16);
     for(let i=0;i<n;i++){const w=[(x1-x0)*(z1-z0),(y1-y0)*(x1-x0),(y1-y0)*(x1-x0),(y1-y0)*(z1-z0),(y1-y0)*(z1-z0)];let r=spray()*w.reduce((a,b)=>a+b),k=0;while(r>w[k]&&k<4)r-=w[k++];
       const u=spray(),t=spray(),p=[[x0+(x1-x0)*u,y1,z0+(z1-z0)*t],[x0+(x1-x0)*u,y0+(y1-y0)*t,z0],[x0+(x1-x0)*u,y0+(y1-y0)*t,z1],[x0,y0+(y1-y0)*t,z0+(z1-z0)*u],[x1,y0+(y1-y0)*t,z0+(z1-z0)*u]][k],n2=[[0,1,0],[0,.2,-1],[0,.2,1],[-1,.2,0],[1,.2,0]][k],lit=.8+.35*spray();
       green.clip(new T.Vector3(...p),new T.Vector3(...n2).normalize(),size,[.5*lit,.7*lit,.3*lit],spray);}
   };
-  hedge(-208,-206.2,25,37.5,0,2);hedge(-208,-206.2,-31.5,-21,0,2);
+  hedge(-208,-206.2,25,37.5,0,2,.42);hedge(-208,-206.2,-31.5,-21,0,2,.42);
+  green.cover([[px0+3.8,pz0+6],[px0+4.8,pz0+6],[px0+4.8,pz1-6],[px0+3.8,pz1-6]],{y:.6,height:.45,seed:5});
+  B(ground,m.shade,px0+3.8,px0+4.8,0,.6,pz0+6,pz1-6);green.plant("ocean_terminal_tip");
   // Fence along the last hundred metres of the south quay.
   const post=mat("#8b8a80",.5,.4);
-  for(let x=62;x<163;x+=1.9){tube(ground,post,x,.6,41,.035,1.2,.035,8);for(let j=1;j<9;j++)B(ground,post,x+j*.21-.012,x+j*.21+.012,.18,.98,40.99,41.01);}
-  for(const y of[1.18,1,.18])beam(ground,post,[62,y,41],[163,y,41],.05);
+  for(let x=62;x<162;x+=1.9){const z=south(x)-.45;tube(ground,post,x,.6,z,.035,1.2,.035,8);for(let j=1;j<9;j++)B(ground,post,x+j*.21-.012,x+j*.21+.012,.18,.98,z-.01,z+.01);}
+  for(const y of[1.18,1,.18])beam(ground,post,[62,y,south(62)-.45],[163,y,south(163)-.45],.05);
 
   // ---- Roof: bay lines, arrows, kerbed walk along the north edge, light masts.
   const paint=mat("#d9d8cf",.9,0);
@@ -44,22 +53,28 @@ window.oceanTerminalPier=(K,detail)=>{
   B(roof,m.paver,-137,150,f4,f4+.12,Z(-1,.6),Z(-1,-2.6));
   for(let x=-112;x<158;x+=27){tube(roof,m.steel,x,f4+4,-8.2,.09,8,.06,8);for(const s of[-1,1])box(roof,m.steel,x,f4+8,-8.2+s*.8,.35,.14,1.2);}
   // White plant room with the pixel anchor, about where the 2024 photographs show it.
-  B(roof,m.wall,-101,-96,f4,f4+5,-13.5,-7.5);
-  const gold=mat("#e0a52c",.7,0),px=.24,A=["...###...","..##.##..","..##.##..","...###...","....#....","..#####..","....#....","....#....","#...#...#","##..#..##","###.#.###",".#######.","..#####..","....#...."];
-  A.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==="#")box(roof,gold,-101.03,f4+4.3-j*px,-10.5+(i-4)*px,.06,px,px);}));
+  B(roof,m.wall,-101,-96.4,f4,f4+5.8,-13.2,-7.8);
+const gold=mat("#dba63a",.7,0),px=.2,A=["......KKKKK......",".....KYYYYYK.....","....KYYYKYYYK....","....KYYYKYYYK....","....KYYYYYYYK....",".....KYYYYYK.....","......KYYYK......","......KYYYK......",".....KYYYYYK.....","....KYYYYYYYK....","....KYKYKYKYK....","...KYYYYYYYYYK...","...KKYKYKYKYKK...","..KYK.KYKYK.KYK..","KKKKK.KYKYK.KKKKK","KYYYK.KYKYK.KYYYK","KYYYYKKYKYKKYYYYK","KYKYYYKYKYKYYYKYK","KK.KYYYYKYYYYK.KK","....KYYYKYYYK....","....KKYYYYYKK....",".....KYYYYYK.....","......KYYYK......",".......KYK.......","........K........"];
+  // Neighbouring cells of one colour are drawn as one strip.
+  A.forEach((row,j)=>{for(const run of row.matchAll(/K+|Y+/g)){const a=run.index-8.5,b=a+run[0].length;B(roof,run[0][0]==="K"?m.black:gold,-101.05,-100.98,f4+5.35-(j+1)*px,f4+5.35-j*px,-10.5+a*px,-10.5+b*px);}});
   // Plant on the deck of the sign frame: chillers, ducts, pipes and their railing.
   for(let i=-2;i<8;i++){const x=X(i)+3.9;if(i%2===0)B(frame,m.shade,x-2.4,x+2.4,24.05,26,14,17.6),B(frame,m.louvre,x-2.2,x+2.2,24.4,25.7,17.55,17.7),B(frame,m.louvre,x-2.2,x+2.2,24.4,25.7,13.9,14.05);}
   K.pipeX??=new T.CylinderGeometry(1,1,1,10).rotateZ(pi/2);
   const pipe=mat("#d5d3cb",.55,.15);for(const[y,z,r]of[[22.6,19.8,.36],[21.7,20.6,.3],[22.9,17.6,.42]])K.emit(frame,pipe,K.pipeX,(X(1)-43.5)/2,y,z,X(8)-X(1),r,r);
-  for(const y of[24.6,25.1])beam(frame,m.steel,[X(-2),y,12.1],[X(8),y,12.1],.05);
+  for(const y of[24.6,25.1])beam(frame,m.truss,[X(-2),y,12.1],[X(8),y,12.1],.05);
   // Bracing of the sign frame between the uprights.
   for(let i=-2;i<16;i++){
     const a=X(i),b=X(i+1),c=(a+b)/2;
-    beam(frame,m.steel,[a,24.5,13],[c,27.6,16.3],.08);beam(frame,m.steel,[b,24.5,13],[c,27.6,16.3],.08);beam(frame,m.steel,[a,30.6,19.5],[c,27.6,16.3],.07);beam(frame,m.steel,[b,30.6,19.5],[c,27.6,16.3],.07);
-    beam(frame,m.steel,[a,27.2,22.4],[a,27.6,16.3],.08);beam(frame,m.steel,[a,30.3,22.4],[a,30.6,19.5],.07);beam(frame,m.steel,[a,24.4,13],[a,24.4,22.4],.1);
+    beam(frame,m.truss,[a,24.5,13],[c,27.6,16.3],.08);beam(frame,m.truss,[b,24.5,13],[c,27.6,16.3],.08);beam(frame,m.truss,[a,30.6,19.5],[c,27.6,16.3],.07);beam(frame,m.truss,[b,30.6,19.5],[c,27.6,16.3],.07);
+    beam(frame,m.truss,[a,27.2,22.4],[a,27.6,16.3],.08);beam(frame,m.truss,[a,30.3,22.4],[a,30.6,19.5],.07);beam(frame,m.truss,[a,24.4,13],[a,24.4,22.4],.1);
   }
   for(const x of[-38.6,-30.4])for(const y of[25,26.6,28.3])for(const s of[-1,1])beam(roof,m.steel,[x-2.7,y,17+s*2.7],[x+2.7,y,17+s*2.7],.05);
   for(let i=0;i<=10;i++){const x=-43.5+i*3.92;beam(roof,m.steel,[x,24.2,22.2],[x,25.3,22.2],.05);}
+  // Aerials and floodlights along the frame, cabinets below it (2024).
+  for(let i=0;i<9;i++){const x=X(-1+i*2);tube(frame,m.shade,x,34.2,22.4,.05,1.8,.05,6);for(const e of[-.3,.3])B(frame,m.wall,x+e-.13,x+e+.13,33.6,35.2,22.15,22.35);if(i%2)B(frame,m.black,x-.4,x+.4,30.5,31,19.1,19.35);}
+  for(const x of[-124,-120.6,-92,-88.6,-60]){B(roof,m.wall,x-1.4,x+1.4,f4,f4+2.6,8.6,10.2);B(roof,m.shade,x-1.2,x+1.2,f4+.3,f4+2.3,8.56,8.62);}
+  // The big pipes turn down to the roof at both ends.
+  for(const x of[X(1),-43.5])for(const[y,z,r]of[[22.6,19.8,.36],[21.7,20.6,.3],[22.9,17.6,.42]]){tube(frame,pipe,x,(y+f4)/2,z,r,y-f4+r,r,12);tube(frame,m.shade,x,f4+.2,z,r+.1,.12,r+.1,12);}
   beam(roof,m.steel,[-43.5,25.3,22.2],[-4.3,25.3,22.2],.05);
   for(let i=0;i<5;i++){const x=-40+i*7.8;B(roof,m.shade,x-.25,x+.25,f4+1,24.1,22.4,22.55);}
 
@@ -78,6 +93,13 @@ window.oceanTerminalPier=(K,detail)=>{
     vec2 c=hkPos.xz/.3,f=abs(fract(c)-.5);outgoingLight*=(.9+.2*hkNoise(floor(c)+.5))*(1.-.35*max(smoothstep(.45,.5,f.x),smoothstep(.45,.5,f.y)));
   `);
 
+ // Grooves across the lanes, and arrows on the straight and the top turn (2017).
+  hk.shader(m.road,"ocean-terminal-ramp",`vec2 q=hkPos.xz-vec2(144.5,-57.);float s=q.y>0.?hkPos.z:atan(q.y,q.x)*13.9;
+    float groove=smoothstep(.3,.5,abs(fract(s/.24)-.5));outgoingLight*=(1.-.2*groove)*(.9+.22*otWave(hkPos.xz*.8));`,{},wave);
+  const arrow=(x,z,dx,dz,y)=>{const n=Math.hypot(dx,dz),u=dx/n,w=dz/n;beam(ramp,paint,[x-u*1.6,y,z-w*1.6],[x+u*.4,y,z+w*.4],.02,.16);K.face(ramp,paint,[x+u*1.7,y+.012,z+w*1.7],[x+u*.3-w*.5,y+.012,z+w*.3+u*.5],[x+u*.3-w*.5,y+.012,z+w*.3+u*.5],[x+u*.3+w*.5,y+.012,z+w*.3-u*.5]);};
+  for(const z of[-30,-46]){arrow(156.4,z,0,-1,f4+.05);arrow(160.2,z,0,1,f4+.05);}
+  for(let z=-52;z<-24;z+=4)B(ramp,paint,158.3,158.42,f4+.03,f4+.045,z,z+2);
+
   // ---- The square: grey granite in mixed slabs with a tan band every ten metres, railing along the water.
   hk.shader(m.plaza,"ocean-terminal-plaza",`
     vec2 q=hkPos.xz;float row=floor(q.x/.62);vec2 c=vec2(q.y/1.25+.5*mod(row,2.),q.x/.62);vec2 f=abs(fract(c)-.5);
@@ -87,7 +109,8 @@ window.oceanTerminalPier=(K,detail)=>{
     outgoingLight*=tone*(.86+.3*grain)*(.86+.26*stain)*(1.-.3*max(smoothstep(.485,.5,f.x),smoothstep(.47,.5,f.y)));
   `,{},wave);
   hk.shader(m.paver,"ocean-terminal-slate",`
-    vec2 c=vec2(hkPos.x/.9,hkPos.z/.6+.0);c.x+=.5*mod(floor(c.y),2.);vec2 f=abs(fract(c)-.5);
+    vec2 c=vec2(hkPos.x/1.2,hkPos.z/.8);
+    float vein=otWave(hkPos.xz*vec2(1.1,2.3)+hkNoise(floor(c))*40.);outgoingLight+=vec3(.045)*(1.-smoothstep(.0,.012,abs(vein-.5)))*step(.55,hkNoise(floor(c)+3.));c.x+=.5*mod(floor(c.y),2.);vec2 f=abs(fract(c)-.5);
     outgoingLight*=(.92+.14*hkNoise(floor(c)*2.3+.5))*(.88+.2*otWave(hkPos.xz*.5+hkPos.y)+.08*otWave(hkPos.xz*21.))*(1.-.28*max(smoothstep(.485,.5,f.x),smoothstep(.48,.5,f.y)));
   `,{},wave);
   for(let z=43;z<116;z+=1.55){box(ground,m.post,163.75,.6,z,.07,1.2,.07);}
@@ -98,6 +121,12 @@ window.oceanTerminalPier=(K,detail)=>{
 
   // ---- Harbour, only in the viewer: the map has its own.
   if(detail===undefined){
+    // Star House closes the square on the east. Only its lower front stands here, to show where the square
+    // ends; on the map the neighbouring block is already there. Hoardings are left blank.
+    const pale=mat("#b9b5a9",.85,0),hoard=mat("#aaa7a1",.8,0);
+    B(sea,pale,179.2,183,6.2,18,57.6,104);B(sea,m.black,179,183,3.5,6.2,57.6,104);B(sea,hoard,178.7,179,.1,3.3,57.8,103.8);B(sea,pale,179,183,0,3.5,57.6,104);
+    for(let f=0;f<3;f++)for(let i=0;i<10;i++){const z=58.6+i*4.55,y=7.3+f*3.7;B(sea,m.dark,179.1,179.25,y,y+2.1,z,z+3.7);for(let k=0;k<=3;k++)B(sea,m.mullion,179.02,179.12,y,y+2.1,z+k*1.233-.04,z+k*1.233+.04);}
+    for(let z=59;z<104;z+=4.2)B(sea,m.shade,178.55,178.75,0,3.5,z-.12,z+.12);
     hk.shader(m.water,"ocean-terminal-water",`
       vec2 q=hkPos.xz;q.x+=.6*q.y;float t=otWave(q*vec2(.07,.13))*.5+otWave(q*vec2(.3,.55)+7.)*.32+otWave(q*vec2(1.1,1.9))*.18;
       outgoingLight*=.84+.32*t;outgoingLight+=vec3(.02,.03,.03)*smoothstep(.6,.85,t);

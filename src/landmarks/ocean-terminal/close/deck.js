@@ -24,10 +24,10 @@ window.oceanTerminalDeck=K=>{
     for(let z=-22.5;z<29.6;z+=2.6)bar([tip+.3,y-.45,z],[tip-.8,y-1.25,z],.04,.05);
   });
   const top=S.levels[3][0]+.06,[south,north]=K.tops;
-  // The south roof is reached by eight steps beside its rounded corner (photograph 2018-07).
-  const stair=(a,b)=>[a,b].every(p=>p[0]>-168.6&&p[0]<-163&&p[1]>10&&p[1]<11);
+  // Each roof is reached by eight steps beside its rounded corner (photographs 2018-07 and 2024-04).
+  const stair=(a,b)=>[a,b].every(p=>p[0]>-168.6&&p[0]<-163&&(p[1]>10&&p[1]<11||p[1]<-7&&p[1]>-8));
   guard(south,top,{lean:west(-187.3),keep:(a,b)=>!stair(a,b)});
-  for(const poly of K.tops)skin(deck,m.black,inset(poly,.4),[[0,20],[0,S.deck]],{skip:(a,b)=>[a,b].every(p=>p[0]<-172||p[1]>24||p[1]<-18||p[0]>-141.6)});guard(north,top,{lean:west(-187.3),keep:(a,b)=>Math.max(a[0],b[0])<-141.2});
+  for(const line of[[[-172.3,8.1],[-168.5,8.1,1.5],[-168.5,10.3]],[[-172.3,-5.1],[-168.5,-5.1,1.5],[-168.5,-7.3]],[[-163.2,10.3],[-163.2,20],[-141,20]],[[-163.2,-7.3],[-163.2,-13.4],[-141,-13.4]]])skin(deck,m.black,rounded(line),[[0,20.05],[0,S.deck]],{open:true});guard(north,top,{lean:west(-187.3),keep:(a,b)=>Math.max(a[0],b[0])<-141.2&&!stair(a,b)});
   for(const[z0,z1]of[[-23.2,-6.8],[9.8,29.2]]){for(let k=0;k<3;k++){const x=-187.42-k*.26,yy=20-k*.3;B(deck,m.sheet,x-.16,x+.02,yy-.025,yy+.025,z0,z1);}for(let z=z0+.6;z<z1;z+=2.6)bar([-187,20.05,z],[-188.1,19.25,z],.04,.05);}
   // Mullions on the glass, every 1.9 m, with a rail at the head.
   const frames=(poly,y0,y1,keep=()=>true)=>{
@@ -44,15 +44,21 @@ window.oceanTerminalDeck=K=>{
   for(const {y,top:t,poly} of K.glazing)frames(poly,y,t+.4,seaward);
   for(const poly of K.rooms)frames(poly,14.96,19.3,(a,b)=>(a[1]>9.6&&b[1]>9.6&&Math.max(a[1],b[1])>14.1)||(a[1]<-6.5&&b[1]<-6.5&&Math.min(a[1],b[1])<-11.1)||Math.max(a[0],b[0])<-181);
   frames(K.tip,0,4);
+  const seat=mat("#c9bca3",.8,0);
   // Dark louvres over the last bays before the old building, and dark cladding beside the steps.
   for(const y of[7.6,12.1,16.8])for(const[z,s]of[[24.62,1],[-18.62,-1]])for(let j=0;j<8;j++)B(deck,m.louvre,-147.2,-141.2,y+j*.17,y+.1+j*.17,z+s*.05,z+s*.2);
   B(deck,m.louvre,-181.2,-172.2,14.96,19.3,8.62,9.1);B(deck,m.louvre,-181.2,-172.2,14.96,19.3,-6.15,-5.65);
-  for(let i=0;i<20;i++){const y=14.96+(i+1)*.2095,x=-181.3+i*.45;for(const[a,b]of[[6.9,8.55],[-5.55,-3.9]])B(deck,m.stone,x-.03,x+.45,y-.06,y,a,b);}
+  for(let i=0;i<20;i++){const y=14.96+(i+1)*.2095,x=-181.3+i*.45;for(const[a,b]of[[6.9,8.6],[-5.6,-3.9]])B(deck,m.seat,x,-172.2,y-.2095,y,a,b),B(deck,seat,x-.09,x+.36,y-.035,y+.015,a,b);}
   bar([-181.6,16,8.45],[-172.4,20.2,8.45],.06);bar([-181.6,16,-5.5],[-172.4,20.2,-5.5],.06);
   // Timber-coloured nosings on the seats.
-  const seat=mat("#c9bca3",.8,0);for(let i=0;i<10;i++){const y=14.96+(i+1)*.419;B(deck,seat,-181.42+i*.9,-180.85+i*.9,y-.05,y+.03,-5.6,8.6);}
-  for(let i=0;i<8;i++)B(deck,m.stone,-168,-163.6,S.deck,S.deck+(i+1)*.176,7.8+i*.3,10.3);
-  for(const x of[-167.9,-163.7])bar([x,S.deck+1,7.7],[x,top+1,10.3],.06);
+  for(let i=0;i<10;i++){const y=14.96+(i+1)*.419;B(deck,seat,-181.46+i*.9,-180.42+i*.9,y-.05,y+.03,-3.9,6.9);}
+  hk.shader(m.seat,"ocean-terminal-seat",`float s=abs(fract((hkPos.z+hkPos.x*.35)/2.4)-.5);outgoingLight*=1.-.45*smoothstep(.492,.498,s);outgoingLight*=.94+.1*hkNoise(floor(vec2((hkPos.z+hkPos.x*.35)/2.4+.5,hkPos.y/.42)));`);
+  hk.shader(m.louvre,"ocean-terminal-panels",`vec2 c=vec2((hkPos.x+hkPos.z)/1.5,(hkPos.y-14.9)/2.1),f=abs(fract(c)-.5);if(hkPos.x<-172.&&hkPos.y<19.5)outgoingLight*=1.+.9*max(smoothstep(.488,.497,f.x),smoothstep(.49,.498,f.y));`);
+  const grey=mat("#7d7a74",.9,0);
+  for(let i=0;i<8;i++){const y=S.deck+(i+1)*.176;B(deck,grey,-168,-163.6,S.deck,y,7.8+i*.3,10.3);B(deck,grey,-168,-163.6,S.deck,y,-7.3,-4.8-i*.3);}
+  for(const x of[-167.9,-165.8,-163.7]){bar([x,S.deck+1,7.7],[x,top+1,10.3],.06);bar([x,S.deck+1,-4.7],[x,top+1,-7.3],.06);for(const[y,z]of[[S.deck,7.7],[top,10.3],[S.deck,-4.7],[top,-7.3]])bar([x,y,z],[x,y+1,z],.06);}
+  // Paved edge along the lawn (2024).
+  plate(deck,m.paver,[[-167.6,-7.4],[-141.6,-14.2],[-141.6,-12.9],[-163.4,-12.9],[-163.4,-7.4]],top+.03);
   // Railing at the edge of the deck above the seats, planters and tables on the terraces.
   guard([[-172.2,-4.4],[-172.2,7.4]],S.deck,{back:0,closed:false});
   const green=window.HK_PROPS.grove({group:deck,seed:"ocean-terminal"},undefined);
@@ -66,11 +72,13 @@ window.oceanTerminalDeck=K=>{
     for(let xx=tip+9;xx<-157;xx+=3.4)K.table(deck,xx,y+.06,30.2);
   });
   // The deck: long benches and light masts seen in 2017 and 2024.
-  for(const[x,z]of[[-143,-11.5],[-145,17]]){tube(deck,m.steel,x,S.deck+2.6,z,.07,5.2,.05,8);box(deck,m.black,x,S.deck+5.1,z,.9,.18,.3);}
+  for(const[x,z]of[[-143,-11.5],[-145,17],[-176,27]]){tube(deck,m.steel,x,S.deck+2.6,z,.07,5.2,.05,8);box(deck,m.black,x,S.deck+5.1,z,.9,.18,.3);}
   // Escalator well under the winged roof, with a glass balustrade.
   const well=[[-147,-1.2],[-147,7.2],[-134,7.2],[-134,-1.2]];
   K.plate(deck,m.void,well,S.deck+.03);guard(well.slice(0,3).concat([[-134,-1.2]]),S.deck,{back:0});
   // Seams on the underside of the winged roof.
   for(let x=-158;x<-131;x+=3.6)B(deck,m.shade,x-.02,x+.02,22.83,22.86,-1.6,8.6);
   for(let z=0;z<9;z+=2.4)B(deck,m.shade,-159.5,-131.4,22.83,22.86,z-.02,z+.02);
+  for(const[x,y,z,h]of[[-181,10.36,20,1.3],[-180,10.36,-14,1.1],[-186,5.86,17,1.2],[-186,5.86,-3,1],[-177,14.96,16,1.2]]){tube(deck,m.charcoal,x,y+.25,z,.28,.5,.22,12);green.shrubs([[x-.15,y+.45,z],[x+.15,y+.45,z]],{height:h-.4,width:.7,kind:"light",seed:Math.round(z+40)});}
+  green.plant("ocean_terminal_terraces");
 };

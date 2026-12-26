@@ -18,8 +18,10 @@
 | 擴建部分東南面（2021-05） | https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E6%93%B4%E5%BB%BA%E5%A4%A7%E6%A8%93_Extension,_2021.jpg | 四層退台、深色玻璃、底層深色牆、升降機房和翼形頂蓋 | 照片，2021-05-15 |
 | 擴建部分西端（2017-05） | https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Extension_view_2018.jpg | 退台圓角、懸挂遮陽片、遮陽傘、碼頭端的綠籬與護舷 | 照片，2017-05-29 |
 | 梯級座位（2017-10） | https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Extension_Stand_201710.jpg | 梯級座位、黑色側牆、兩座圓角玻璃亭、石板地面 | 照片，2017-10-24 |
-| 天台觀景台（2018-07） | https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Extension_Deck_201807.jpg | 天台上抬高的平台、八級台階、欄杆 | 照片，2018-07-30 |
+| 天台觀景台（2018-07） | https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Extension_Deck_201807.jpg | 天台南面抬高的平台、圓角、八級台階、欄杆 | 照片，2018-07-30 |
 | 天台停車場（2024-04） | https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E5%A4%A9%E5%8F%B0_roof_n_carpark_April_2024_R12S_04.jpg | 燈架、支柱、機房平台、管道、停車格 | 照片，2024-04-11 |
+| 北面草坪平台（2024-04） | https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E5%A4%A9%E5%8F%B0_roof_n_carpark_April_2024_R12S_08.jpg | 北平台鋪草，由八級灰石台階上去，三條白色扶手 | 照片，2024-04-11 |
+| 天台北緣與船錨（2024-04） | https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E5%A4%A9%E5%8F%B0_roof_n_carpark_April_2024_R12S_06.jpg | 北緣石板步道、白色欄杆、機房上的黃色像素船錨 | 照片，2024-04-11 |
 | 正門廣場（2020-11） | https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Entrance_202011.jpg | 大屏幕、「HARBOUR CITY 海港城」、柱、樓梯、雨棚和石板地 | 照片，2020-11 |
 | 由星光行俯瞰（2024-04） | https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%98%9F%E5%85%89%E8%A1%8C_Star_House_shop_%E8%AA%A0%E5%93%81%E6%9B%B8%E5%BA%97_Eslite_Bookstore_window_view_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_April_2024_R12S.jpg | 雨棚頂面、東端玻璃盒改成屏幕、旗列 | 照片，2024-04-11 |
 | 由天台望海濱大道（2017-11） | https://commons.wikimedia.org/wiki/File:Gateway_Boulevard_viewed_from_Ocean_Terminal.jpg | 螺旋車道的轉向、草頂圓筒、紅白路緣、藍色牆帶、海濱大道 | 照片，2017-11-25 |
@@ -43,13 +45,13 @@
 | 金屬：白色欄杆、深灰窗框、白色鋼燈架 | [天台停車場](https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E5%A4%A9%E5%8F%B0_roof_n_carpark_April_2024_R12S_04.jpg)、[梯級座位](https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Extension_Stand_201710.jpg) | 符合 |
 | 玻璃：舊樓青綠色，擴建部分深灰近黑 | [南面東段](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,248.jpg)、[擴建部分東南面](https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E6%93%B4%E5%BB%BA%E5%A4%A7%E6%A8%93_Extension,_2021.jpg) | 符合 |
 | 石材磚瓦：廣場灰色花崗石夾米色帶，退台深色石板，海濱大道粉紅方磚 | [正門廣場](https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Entrance_202011.jpg)、[梯級座位](https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Extension_Stand_201710.jpg)、[海濱大道](https://commons.wikimedia.org/wiki/File:Gateway_Boulevard_2024.jpg) | 符合；石塊尺寸為估計 |
-| 標誌構件：天台燈架、紅黑旗、像素船錨、「HARBOUR CITY 海港城」、登船橋編號 6、2、4 | [南面全景](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,379.jpg)、[天台停車場](https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E5%A4%A9%E5%8F%B0_roof_n_carpark_April_2024_R12S_04.jpg)、[正門廣場](https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Entrance_202011.jpg) | 近似。登船橋會移動，位置取 2017 年 11 月 |
+| 標誌構件：天台燈架、紅黑旗、像素船錨、「HARBOUR CITY 海港城」、登船橋編號 6、2、4 | [南面全景](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,379.jpg)、[天台停車場](https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E5%A4%A9%E5%8F%B0_roof_n_carpark_April_2024_R12S_04.jpg)、[天台北緣與船錨](https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E5%A4%A9%E5%8F%B0_roof_n_carpark_April_2024_R12S_06.jpg)、[正門廣場](https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Entrance_202011.jpg) | 近似。登船橋會移動，位置取 2017 年 11 月 |
 | 入口與地面層：廣場經兩柱之間的大樓梯上一樓，右側扶手電梯；西端底層有車道穿過 | [正門廣場](https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Entrance_202011.jpg)、[街道圖輪廓](https://www.openstreetmap.org/way/112453139) | 符合 |
 | 室內：不做。南面餐廳和商店只到玻璃，租戶會更換 | [南面東段](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,248.jpg) | 不適用 |
-| 綠植：碼頭端兩段綠籬、退台花槽、北平台草坪、圓筒草頂 | [擴建部分西端](https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Extension_view_2018.jpg)、[由天台望海濱大道](https://commons.wikimedia.org/wiki/File:Gateway_Boulevard_viewed_from_Ocean_Terminal.jpg) | 近似。品種未核實 |
+| 綠植：碼頭端兩段綠籬、退台花槽、北平台草坪、圓筒草頂 | [擴建部分西端](https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Extension_view_2018.jpg)、[北面草坪平台](https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E5%A4%A9%E5%8F%B0_roof_n_carpark_April_2024_R12S_08.jpg)、[由天台望海濱大道](https://commons.wikimedia.org/wiki/File:Gateway_Boulevard_viewed_from_Ocean_Terminal.jpg) | 近似。品種未核實 |
 | 周邊：雨棚步道接天星碼頭，海濱大道起段 | [正門廣場](https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Entrance_202011.jpg)、[街道圖輪廓](https://www.openstreetmap.org/way/112453139) | 符合。星光行和酒店不包括在內 |
 
-資料衝突：南面東端的玻璃盒在 2017 和 2020 年是玻璃，2024 年上半部改成屏幕，採用 2024 年。海運大廈南面登船橋每張照片的位置都不同，採用用來反算鏡頭的 2017 年 11 月。
+資料衝突：南面底層在 2017 年大多是白牆，2024 年由登船橋以東都是深色店面，採用 2024 年；每個單位的門窗分格是示意。南面東端的玻璃盒在 2017 和 2020 年是玻璃，2024 年上半部改成屏幕，採用 2024 年。海運大廈南面登船橋每張照片的位置都不同，採用用來反算鏡頭的 2017 年 11 月。
 
 ## 專屬構件與工法
 
@@ -71,6 +73,7 @@
 | 正射影像，正上方 | `npm run aerial -- ocean-terminal` | 影像服務連線失敗 | 沒有比過；平面以街道圖為準 |
 | 南面全景（2017-11） | 24 條柱線一起解出機位、朝向和視角 | 原先估計開間 7.5 米 | 改為 7.78 米，全樓共用一個格網 |
 | 八張照片，南、西、東南、正門、梯級、天台 | `node tools/match.mjs ocean-terminal --look` | 退台白邊太厚、玻璃太淺、廣場和雨棚缺失、餐廳門楣太長、護舷太弱 | 全部改過並重拍 |
+| 梯級、天台兩個平台（2017 至 2024） | 同上 | 天台台階原先放錯位置；碼頭南緣向東收窄約 2 米，圍欄和繫纜樁懸在邊外 | 按照片移到兩個圓角旁；邊緣構件全部沿斜線重排 |
 | 由天台望海濱大道（2017-11） | 同上 | 螺旋車道轉向相反，圓筒頂漏了草坪，欄杆擋住車道出口 | 全部改過 |
 
 ## 交付複核

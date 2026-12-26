@@ -83,9 +83,10 @@ window.oceanTerminalOld=K=>{
   for(const[a,b,no,turn]of[[-68.7,-53.8,"6",1],[-48,-34.3,"2",1],[-32.9,-19.5,"4",-1]]){
     const g=body,z0=32.6,z1=35.4,L0=turn>0?a:b,D=turn*(b-a),x=u=>L0+D*u;
     const P=(u,y,z)=>[x(u),y,z],side=[[.13,7.35],[.13,8.1],[.045,8.2],[.1,9.85],[.8,9.85],[.95,8.35],[.95,7.9],[.8,7.35]];
-    for(const z of[z0,z1]){face(g,m.white,P(.13,7.35,z),P(.8,7.35,z),P(.86,8.5,z),P(.07,8.5,z));face(g,m.white,P(.07,8.5,z),P(.25,8.5,z),P(.25,9.85,z),P(.1,9.85,z));face(g,m.white,P(.25,9.3,z),P(.88,9.3,z),P(.8,9.85,z),P(.25,9.85,z));face(g,m.dim,P(.25,8.5,z+(z>34?-.06:.06)),P(.86,8.5,z+(z>34?-.06:.06)),P(.88,9.3,z+(z>34?-.06:.06)),P(.25,9.3,z+(z>34?-.06:.06)));}
+    for(const z of[z0,z1]){face(g,m.white,P(.13,7.35,z),P(.8,7.35,z),P(.86,8.5,z),P(.07,8.5,z));const w=z+(z>34?-.1:.1);face(g,m.white,P(.07,8.5,z),P(.27,8.5,z),P(.27,9.85,z),P(.1,9.85,z));face(g,m.white,P(.27,8.5,z),P(.86,8.5,z),P(.88,8.88,z),P(.27,8.88,z));face(g,m.white,P(.27,9.22,z),P(.9,9.22,z),P(.8,9.85,z),P(.27,9.85,z));face(g,m.void,P(.27,8.85,w),P(.88,8.85,w),P(.9,9.25,w),P(.27,9.25,w));beam(g,m.shade,P(.13,8.44,z),P(.88,8.44,z),.05);beam(g,m.white,P(.12,7.4,z),P(.82,7.4,z),.12);beam(g,m.white,P(.09,9.86,z),P(.82,9.86,z),.1);}
+    K.emit(g,m.shade,K.pipeZ??=new T.CylinderGeometry(1,1,1,16).rotateX(pi/2),x(.5),7.95,z1+.02,.2,.2,.05);beam(g,m.black,P(.115,7.2,z1+.05),P(.115,9.6,z1+.05),.06);B(g,m.shade,x(.01),x(.06),6.5,7.7,34.9,34.94);
     side.forEach(([u,y],i)=>{const[p,q]=side[(i+1)%side.length];face(g,m.white,P(u,y,z0),P(p,q,z0),P(p,q,z1),P(u,y,z1));});
-    for(let j=1;j<7;j++)box(g,m.white,x(.25+j*.09),8.9,z1,.08,.85,.08);
+    for(const u of[.33,.8])box(g,m.white,x(u),9.05,z1,.1,.4,.06);
     B(g,m.white,x(0),x(.07),6.1,8.1,33.1,34.9);B(g,m.white,x(.2),x(.34),5.5,7.3,33,35);B(g,m.shade,x(.02),x(.4),5,5.5,32.4,35.6);
     for(const z of[33,35]){beam(g,m.white,P(.66,7.4,z),P(.62,5,z),.22);beam(g,m.white,P(.7,7.4,z),P(.74,5,z),.22);}
     for(const u of[.06,.36])for(const z of[32.8,35.2])tube(g,m.black,x(u),4.98,z,.24,.2,.24,10);

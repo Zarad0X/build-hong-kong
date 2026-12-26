@@ -11,7 +11,7 @@ window.OCEAN_TERMINAL={
   sea:-3,axis:3.2,half:25.8,bay:7.78,x0:-105.4,from:-4,to:32,
   floors:[0,5.4,10.1,14.7,18.3],finTop:19.76,finFoot:14.2,
   pier:[-215.3,164.2,-36.6,41.5],
-  full:[-1,5,11,17,22,27],louvred:[3,4,30],
+  full:[-1,5,11,17,22,27],louvred:[3,4,30],decks:[[-2,-1],[5,8]],
   // Extension: height, seaward tip of each terrace and of the glass behind it.
   levels:[[5.8,-202.6,-195.5],[10.3,-198.5,-189.6],[14.9,-193.8,-181.8],[20.5,-187.3,0]],
   deck:19.15,join:-137.2
@@ -27,28 +27,28 @@ window.buildOceanTerminal=detail=>{
   };
   // Coated glass mirrors cloud and open sky, a little different from pane to pane. No photograph shows
   // buildings in it, which is what the shared glass paints.
-  const coated=(color,low,high,share,extra={})=>{
+  const coated=(color,low,high,share,vary=.16,extra={})=>{
     const k=mat(color,.22,.15,{...two,...extra});
     hk.shader(k,"ocean-terminal-sky",`
       vec3 mn=inverseTransformDirection(normal,viewMatrix),ray=isOrthographic?-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(hkWorld-cameraPosition),r=reflect(ray,mn);
       vec2 cell=vec2((hkPos.x+hkPos.z)/1.57,hkPos.y/1.6),span=fwidth(cell);
       float seed=mix(hkNoise(floor(cell)+7.),.5,smoothstep(.3,.9,max(span.x,span.y)));
       float cloud=.5+.3*sin(r.x*4.+hkPos.x*.05+sin(r.y*7.+hkPos.x*.09)*1.4)+.2*sin(r.z*6.-hkPos.x*.13+r.y*9.);
-      vec3 open=mix(otLow,otHigh,clamp(cloud*.7+r.y*.5+.1*(seed-.5),0.,1.))*(.92+.16*seed);
-      float edge=pow(1.-min(1.,abs(dot(mn,ray))),3.);
-      outgoingLight=mix(outgoingLight,open,min(1.,otShare+.3*edge));diffuseColor.a=min(1.,diffuseColor.a+.3*edge);
-    `,{otLow:{value:new T.Color(low)},otHigh:{value:new T.Color(high)},otShare:{value:share}},"uniform vec3 otLow,otHigh;uniform float otShare;");
+      vec3 open=mix(otLow,otHigh,clamp((cloud-.5)*(1.+otVary)+.42+r.y*.5+.1*(seed-.5),0.,1.))*(1.+otVary*(2.*seed-1.));
+      float slant=1.-min(1.,abs(dot(mn,ray))),edge=pow(slant,3.);
+      outgoingLight=mix(outgoingLight,open,min(1.,otShare*(.55+.75*smoothstep(.1,.7,slant))+.3*edge));diffuseColor.a=min(1.,diffuseColor.a+.3*edge);
+    `,{otLow:{value:new T.Color(low)},otHigh:{value:new T.Color(high)},otShare:{value:share},otVary:{value:vary}},"uniform vec3 otLow,otHigh;uniform float otShare,otVary;");
     return k;
   };
   const m={
     white:mat("#e3e1da",.72,.02),fin:mat("#dcdad2",.75,.02),wall:mat("#dedcd4",.8,.02),shade:mat("#8d8d89",.9,0),
     dim:mat("#4b4d4c",.95,0),slab:mat("#bfbdb5",.85,0),sheet:mat("#eceeee",.36,.12,two),soffit:mat("#a4a8a8",.55,.12,two),
-    teal:coated("#3b716d","#33706d","#8dbab5",.72),dark:far?coated("#16222b","#16232d","#4c677b",.75):coated("#16222b","#1a2a36","#5b7a90",.5,{transparent:true,opacity:.5,depthWrite:false}),night:coated("#16222b","#14202a","#3f5668",.7),clear:pane("clear","#a9c6c4",.16,20,1.5,{transparent:true,opacity:far?.45:.24,depthWrite:false}),
+    teal:coated("#1f5054","#2c6869","#94c2bc",.78,.2),dark:far?coated("#16222b","#16232d","#4c677b",.75):coated("#16222b","#172531","#7d9db3",.62,.42,{transparent:true,opacity:.5,depthWrite:false}),night:coated("#16222b","#14202a","#3f5668",.7),clear:pane("clear","#a9c6c4",.16,20,1.5,{transparent:true,opacity:far?.45:.24,depthWrite:false}),
     mullion:mat("#d8dbd8",.5,.2),black:mat("#33363a",.6,.15),charcoal:mat("#2d3033",.62,.15),louvre:mat("#2f2c2b",.75,.1),
-    asphalt:mat("#686764",.95,0),paver:mat("#4d4d4b",.88,0),concrete:mat("#8a867b",.95,0),wet:mat("#4a4943",.95,0),
+    asphalt:mat("#726d65",.95,0),paver:mat("#4d4d4b",.88,0),concrete:mat("#8a867b",.95,0),wet:mat("#4a4943",.95,0),
     void:mat("#15191a",1,0),grass:mat("#6d7a3b",1,0),steel:mat("#e4e4de",.5,.15),truss:mat("#deded8",.55,.15),seat:mat("#b7ab93",.85,0),road:mat("#6a6966",.95,0),red:mat("#8f2a2b",.8,0,two),
     screen:mat("#33464f",.4,.1,{emissive:"#5c7f8d",emissiveIntensity:.35}),stone:mat("#b1a693",.85,0),leaf:mat("#456230",1,0),
-    water:mat("#35504d",.3,.05),plaza:mat("#73716c",.9,0),post:mat("#8d9194",.45,.5),pink:mat("#a98278",.92,0)
+    water:mat("#35504d",.3,.05),plaza:mat("#86837d",.9,0),post:mat("#8d9194",.45,.5),pink:mat("#a98278",.92,0)
   };
   const K={...P,S,m,part,deck,frame,pier,ramp,flags,sea,two};
   const X=i=>S.x0+S.bay*i,B=(g,k,x0,x1,y0,y1,z0,z1)=>box(g,k,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,Math.abs(x1-x0),Math.abs(y1-y0),Math.abs(z1-z0));
@@ -237,7 +237,9 @@ window.buildOceanTerminal=detail=>{
   }
   for(const y of[33.4,31.8,30.3,28.8,27.2,25.6])beam(frame,m.truss,[X(-2),y,22.4],[X(16),y,22.4],y>33?.16:.11);
   for(const [y,z] of[[30.6,19.5],[27.6,16.3],[24.5,13.1]])beam(frame,m.truss,[X(-2),y,z],[X(16),y,z],.12);
-  B(frame,m.truss,X(-2),X(8),23.9,24.05,12,22);
+  // Decks for plant fill one bay at the west end and the three bays beside the plant house; the six between
+  // are open portals (harbour photograph of November 2017, roof photographs of April 2024).
+  for(const[a,b]of S.decks)B(frame,m.truss,X(a)-.4,X(b)+(b<0?.4:0),23.9,24.05,11.7,22);
   // Cooling towers on the plant house.
   for(const x of[-38.6,-30.4]){B(roof,m.shade,x-2.4,x+2.4,24.2,28.2,14.6,19.4);tube(roof,m.shade,x,28.7,17,1.5,1,1.5,far?8:20);}
   for(let i=0;i<38;i++){
@@ -284,7 +286,7 @@ window.buildOceanTerminal=detail=>{
     const aged=window.HK_PROPS.weather({hk,seed:"ocean-terminal"}),rooms=window.HK_PROPS.rooms({hk,seed:"ocean-terminal"}),finish=hk.finish;
     // Salt air: the ledges of the old terminal are streaked, the extension is clean.
     aged(m.white,"plaster",{runs:.95,broad:.14,patch:.03,foot:.4,top:.5,stain:[.36,.35,.31]});aged(m.wall,"plaster",{runs:1,broad:.15,patch:.05,foot:.6,stain:[.34,.33,.29]});
-    aged(m.fin,"concrete",{runs:.5,broad:.14,patch:0,top:.5});aged(m.slab,"concrete",{runs:.35,broad:.1});aged(m.wet,"concrete",{runs:.95,broad:.25,foot:.5,stain:[.12,.12,.1]});aged(K.timber,"timber",{runs:.6,broad:.25});aged(m.truss,"paint",{runs:.2,broad:.12,top:.4});
+    aged(m.fin,"concrete",{runs:.5,broad:.14,patch:0,top:.5});aged(m.slab,"concrete",{runs:.75,broad:.17});aged(m.wet,"concrete",{runs:.95,broad:.25,foot:.5,stain:[.12,.12,.1]});aged(K.timber,"timber",{runs:.6,broad:.25});aged(m.truss,"paint",{runs:.2,broad:.12,top:.4});
     aged(m.concrete,"concrete",{runs:0,broad:.07,patch:0,top:.15});aged(m.sheet,"paint",{runs:.03,broad:.02});
     for(const k of[m.dim,m.shade])aged(k,"shade");
     rooms(K.shop,"hall",{lit:.35,fill:.8,cell:[3.9,3.4],mirror:.1});

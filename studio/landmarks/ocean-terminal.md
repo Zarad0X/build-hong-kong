@@ -42,6 +42,7 @@
 | 走近看：窗框分四格、欄杆、支架、管道、護舷木框 | [南面東段](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,248.jpg) | 符合；管道走線是簡化 |
 | 體量：舊樓四層連天台停車場，天台高 18.3 米，直鰭頂 19.8 米；擴建部分樓面 5.8、10.3、14.9、19.15 米，燈架頂 33.4 米 | [南面全景](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,379.jpg)、[擴建部分剖面與說明](https://www.metalocus.es/en/news/ocean-terminal-extension-foster-partners) | 符合。舊樓由照片反算，誤差約 0.3 米 |
 | 開間 7.78 米，共 37 個；其中六個是落地玻璃 | [南面全景](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,379.jpg) | 符合。最西一個落地開間被遮，按間距推定 |
+| 天台機組平台：只在西端一格和機房旁三格，中間六格是空的混凝土框架和鋼架；喉管在平台下走，彎落天台 | [南面全景](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,379.jpg)、[天台停車場](https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E5%A4%A9%E5%8F%B0_roof_n_carpark_April_2024_R12S_04.jpg) | 近似。機組、鑲板箱和百葉圍欄的位置按 2024 年照片估計 |
 | 金屬：白色欄杆、深灰窗框、白色鋼燈架 | [天台停車場](https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E5%A4%A9%E5%8F%B0_roof_n_carpark_April_2024_R12S_04.jpg)、[梯級座位](https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Extension_Stand_201710.jpg) | 符合 |
 | 玻璃：舊樓青綠色，擴建部分深灰近黑 | [南面東段](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,248.jpg)、[擴建部分東南面](https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E6%93%B4%E5%BB%BA%E5%A4%A7%E6%A8%93_Extension,_2021.jpg) | 符合 |
 | 石材磚瓦：廣場灰色花崗石夾米色帶，退台深色石板，海濱大道粉紅方磚 | [正門廣場](https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Entrance_202011.jpg)、[梯級座位](https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Extension_Stand_201710.jpg)、[海濱大道](https://commons.wikimedia.org/wiki/File:Gateway_Boulevard_2024.jpg) | 符合；石塊尺寸為估計 |
@@ -78,7 +79,7 @@
 
 ## 交付複核
 
-模型版本 baad4bf26f5ff74f0fc6
+模型版本 c681c9f72de27bda5554
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
@@ -159,8 +160,8 @@
 |---|---|---|---|---|---|
 | 直鰭 | [2017-11-25](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,379.jpg) | #93928e | #9e9f9c | 接近 | — |
 | 底層牆 | [2021-05-15](https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E6%93%B4%E5%BB%BA%E5%A4%A7%E6%A8%93_Extension,_2021.jpg) | #0c0f13 | #202020 | 接近 | — |
-| 擴建玻璃 | [2021-05-15](https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E6%93%B4%E5%BB%BA%E5%A4%A7%E6%A8%93_Extension,_2021.jpg) | #3f5363 | #2a4152 | 大：太乾淨：大片深淺起伏 2.1，照片 12.1，缺污漬、水痕或修補的色差；太平滑：細紋理 3.3，照片 9.6 | 照片當日天空深藍有雲，玻璃反映天色和雲影；模型在中性天光下 |
-| 廣場石板 | [2020-11](https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Entrance_202011.jpg) | #b5b1ac | #989c9a | 太乾淨：大片深淺起伏 2.4，照片 4.8，缺污漬、水痕或修補的色差 | 照片在強烈陽光下，石板之間的色差較大 |
+| 擴建玻璃 | [2021-05-15](https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E6%93%B4%E5%BB%BA%E5%A4%A7%E6%A8%93_Extension,_2021.jpg) | #3f5363 | #506777 | 接近 | 照片當日天空深藍有雲，玻璃反映天色和雲影；模型在中性天光下 |
+| 廣場石板 | [2020-11](https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Entrance_202011.jpg) | #b5b1ac | #a4a7a5 | 接近 | 照片在強烈陽光下，石板之間的色差較大 |
 
 ## 空間抽查
 
@@ -173,6 +174,7 @@
 
 ## 現況
 
+- 複核之後再做了一輪真實感修正：天台平台原先連成 78 米，按海面照改為兩段；登船橋改成厚身窄窗；停車場地面、岸邊、兩種玻璃和廣場石板加了深淺變化。這一輪由建模者自己對照片，沒有再請人複核。
 - 兩輪獨立複核後沒有嚴重差異。第二輪仍未過的項目已全部再改，改完之後沒有再請人複核，最後一版只由建模者自己對過照片。
 - 天台停車場沒有放車；星光行和海洋中心裙樓在單體檢視裏只有簡化體量，用來交代廣場和馬路的邊界。
 - 擴建部分的室內只有燈、桌椅和核心牆，屬示意。

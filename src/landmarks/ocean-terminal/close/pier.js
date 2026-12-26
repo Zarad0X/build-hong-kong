@@ -7,6 +7,7 @@ window.oceanTerminalPier=(K,detail)=>{
     float otWave(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
       return mix(mix(otHash(i),otHash(i+vec2(1.,0.)),f.x),mix(otHash(i+vec2(0.,1.)),otHash(i+vec2(1.,1.)),f.x),f.y);}`;
   // The south edge runs slightly askew: 41.7 m from the axis of the map outline at the tip, 39.4 m at the square.
+  m.collar=mat("#6b6454",.95,0);
   const south=x=>41.7-(x+212)*.00613,north=()=>pz0+.4;
   // Piles in rows 3.9 m apart, a cap over each row, and the dark timber fender.
   for(let x=px0+3;x<px1;x+=3.89)for(const z of[pz0+1.3,pz0+6,south(x)-6,south(x)-.9]){tube(pier,m.wet,x,S.sea/2-.75,z,.42,-S.sea+.4,.42,10);box(pier,m.wet,x,-1.25,z,1.3,.7,1.3);}
@@ -17,12 +18,12 @@ window.oceanTerminalPier=(K,detail)=>{
   // stands in front of the eastern hundred metres only.
   for(const[edge,s]of[[south,1],[north,-1]]){
     const long=(g,k,a,b,y0,y1,d0,d1)=>K.slab(g,k,[[a,edge(a)+s*d0],[b,edge(b)+s*d0],[b,edge(b)+s*d1],[a,edge(a)+s*d1]],y0,y1-y0);
-    long(pier,tarred,px0+3,62,-1.45,-1.15,-.1,.2);long(pier,timber,62,px1-1,-1.5,-1.05,.3,.62);long(ground,m.concrete,px0+3,px1-1,0,.18,-.5,-.2);
+    long(pier,m.wet,px0+3,px1-1,-.95,-.02,-.3,.04);long(pier,tarred,px0+3,62,-1.5,-1.16,-.1,.24);long(pier,m.collar,px0+3,62,-1.16,-1.12,-.1,.24);long(pier,timber,62,px1-1,-1.5,-1.05,.3,.62);long(ground,m.concrete,px0+3,px1-1,0,.18,-.5,-.2);
     for(let x=px0+4;x<px1;x+=3.89){
       const z=edge(x);
-      if(x<62)B(pier,tarred,x-.3,x+.3,S.sea-.3,-.4,z-.05,z+s*.25);
+      if(x<62){tube(pier,m.collar,x,-2,z-s*.55,.58,.55,.58,12);}
       else{B(pier,timber,x-.2,x+.2,S.sea-.3,-.8,z+s*.25,z+s*.67);B(pier,tarred,x-.21,x+.21,S.sea-.3,-2.35,z+s*.24,z+s*.68);B(pier,m.wet,x-.45,x+.45,-1.9,-.9,z-s*.8,z+s*.05);}
-      if(Math.round((x-px0)/3.89)%2)beam(pier,m.void,[x+.5,-.55,z+s*.2],[x+1.5,-1.7,z+s*.28],.24);
+      if(Math.round((x-px0)/3.89)%2)beam(pier,m.void,[x+1.6,-.1,z+s*.12],[x+.5,x<62?-2.5:-1.7,z+s*.3],.26);
     }
     for(let x=px0+10;x<px1-6;x+=15.56){const z=edge(x)-s*1.1;tube(ground,m.shade,x,.25,z,.32,.5,.26,14);tube(ground,x<62?yellow:m.shade,x,.52,z,.42,.12,.4,14);}
   }
@@ -57,12 +58,29 @@ window.oceanTerminalPier=(K,detail)=>{
 const gold=mat("#dba63a",.7,0),px=.2,A=["......KKKKK......",".....KYYYYYK.....","....KYYYKYYYK....","....KYYYKYYYK....","....KYYYYYYYK....",".....KYYYYYK.....","......KYYYK......","......KYYYK......",".....KYYYYYK.....","....KYYYYYYYK....","....KYKYKYKYK....","...KYYYYYYYYYK...","...KKYKYKYKYKK...","..KYK.KYKYK.KYK..","KKKKK.KYKYK.KKKKK","KYYYK.KYKYK.KYYYK","KYYYYKKYKYKKYYYYK","KYKYYYKYKYKYYYKYK","KK.KYYYYKYYYYK.KK","....KYYYKYYYK....","....KKYYYYYKK....",".....KYYYYYK.....","......KYYYK......",".......KYK.......","........K........"];
   // Neighbouring cells of one colour are drawn as one strip.
   A.forEach((row,j)=>{for(const run of row.matchAll(/K+|Y+/g)){const a=run.index-8.5,b=a+run[0].length;B(roof,run[0][0]==="K"?m.black:gold,-101.05,-100.98,f4+5.35-(j+1)*px,f4+5.35-j*px,-10.5+a*px*1.25,-10.5+b*px*1.25);}});
+  const mat2=mat("#b9ab8c",.8,.05);
   // Plant on the deck of the sign frame: chillers, ducts, pipes and their railing.
-  for(let i=-2;i<8;i++){const x=X(i)+3.9;if(i%2===0)B(frame,m.shade,x-2.4,x+2.4,24.05,26,14,17.6),B(frame,m.louvre,x-2.2,x+2.2,24.4,25.7,17.55,17.7),B(frame,m.louvre,x-2.2,x+2.2,24.4,25.7,13.9,14.05);}
-  K.pipeX??=new T.CylinderGeometry(1,1,1,10).rotateZ(pi/2);
-  const pipe=mat("#cbc6b8",.7,.1),rust=mat("#8d6447",.95,0),lines=[[21.7,19.8,.36],[21.1,20.7,.3],[21.9,17.6,.42]];
-  // Old white pipes below the beams, a rusty flange and a hanger at each bay.
-  for(const[y,z,r]of lines){K.emit(frame,pipe,K.pipeX,(X(1)-43.5)/2,y,z,-43.5-X(1),r,r);for(let i=2;i<8;i++){K.emit(frame,rust,K.pipeX,X(i)+1.2,y,z,.14,r+.07,r+.07);B(frame,m.shade,X(i)+1.75,X(i)+1.83,y+r,23.2,z-.04,z+.04);}}
+  const chiller=(x,z0,z1)=>{B(frame,m.louvre,x-2.4,x+2.4,24.25,25.9,z0,z1);B(frame,m.shade,x-2.5,x+2.5,24.05,24.25,z0-.1,z1+.1);B(frame,m.truss,x-2.5,x+2.5,25.9,26,z0-.1,z1+.1);
+    for(let j=0;j<=3;j++)for(const z of[z0-.05,z1+.05])B(frame,m.truss,x-2.45+j*1.6,x-2.35+j*1.6,24.2,25.95,z-.05,z+.05);for(let j=0;j<3;j++)tube(frame,m.shade,x-1.6+j*1.6,26.08,(z0+z1)/2,.6,.16,.6,16);};
+  chiller(X(-2)+2.9,13.4,16.4);chiller(X(-2)+2.9,18.2,21.2);B(frame,mat2,X(-1)-1.9,X(-1)-.3,24.05,26.2,12.6,14.4);
+  for(let i=5;i<8;i++){chiller(X(i)+3.9,18.4,21.6);if(i<7)chiller(X(i)+3.9,13.6,16.6);}
+  // Railing with upright bars round both decks.
+  const rail=(a,b,u,v)=>{const n=Math.round(Math.hypot(b-a,v-u)/.28);for(let k=0;k<=n;k++){const x=a+(b-a)*k/n,z=u+(v-u)*k/n;B(frame,m.truss,x-.02,x+.02,24.05,25.1,z-.02,z+.02);}for(const y of[24.2,25.1])beam(frame,m.truss,[a,y,u],[b,y,v],.06);};
+  for(const[a,b]of S.decks){rail(X(a)-.3,X(b),11.8,11.8);rail(X(a)-.3,X(a)-.3,11.8,21.9);if(b<0)rail(X(b)+.3,X(b)+.3,11.8,21.9);rail(X(a)-.3,X(b),21.9,21.9);}
+  K.pipeX??=new T.CylinderGeometry(1,1,1,16).rotateZ(pi/2);K.pipeZ??=new T.CylinderGeometry(1,1,1,16).rotateX(pi/2);
+  const pipe=mat("#d6d1c4",.7,.1),rust=mat("#8d6447",.95,0),bend=1;
+  // Old white pipes under the decks. They run into the plant house at one end and drop to the roof at the other,
+  // through a round bend with a rusty flange on either side. e is the way they run from the drop.
+  const run=(x,e,to,y,z,r)=>{
+    const q=new T.Mesh(new T.TorusGeometry(bend,r,14,12,pi/2).rotateZ(e>0?pi/2:0),pipe);q.position.set(x+e*bend,y-bend,z);frame.add(q);
+    tube(frame,pipe,x,(y-bend+f4)/2,z,r,y-bend-f4,r,18);tube(frame,rust,x,y-bend,z,r+.03,.07,r+.03,18);tube(frame,m.shade,x,f4+.1,z,r+.12,.2,r+.12,14);
+    const a=x+e*bend;K.emit(frame,pipe,K.pipeX,(a+to)/2,y,z,Math.abs(to-a),r,r);K.emit(frame,rust,K.pipeX,a,y,z,.07,r+.03,r+.03);
+    for(let k=a+e*2.6;(to-k)*e>0;k+=e*3.89){K.emit(frame,rust,K.pipeX,k,y,z,.1,r+.05,r+.05);B(frame,m.shade,k+.4,k+.48,y+r,23.9,z-.04,z+.04);}
+  };
+  for(const[y,z,r]of[[21.9,19.8,.4],[21.1,20.9,.36],[22.2,17.6,.46]])run(X(5)-.9,1,-43.5,y,z,r);
+  run(X(-1)+1.5,-1,X(-2)+1.2,22.5,13.6,.46);run(X(-1)+2.7,-1,X(-2)+1.2,21.6,14.8,.4);
+  // Low dark condensers on the roof behind the open portals.
+  for(let i=1;i<5;i++)for(let k=0;k<3;k++){const x=X(i)+1.1+k*2.1;B(roof,m.louvre,x,x+1.8,f4+.2,f4+1.5,17.4,18.6);B(roof,m.shade,x-.05,x+1.85,f4+1.5,f4+1.58,17.35,18.65);}
   for(let i=-2;i<=16;i++)for(const[y,z]of[[24.5,13.1],[27.6,16.3],[30.6,19.5],[30.3,22.4]])box(frame,rust,X(i),y-.09,z,.22,.1,.22);
   for(const y of[24.6,25.1])beam(frame,m.truss,[X(-2),y,12.1],[X(8),y,12.1],.05);
   // Bracing of the sign frame between the uprights.
@@ -75,9 +93,14 @@ const gold=mat("#dba63a",.7,0),px=.2,A=["......KKKKK......",".....KYYYYYK.....",
   for(let i=0;i<=10;i++){const x=-43.5+i*3.92;beam(roof,m.steel,[x,24.2,22.2],[x,25.3,22.2],.05);}
   // Aerials and floodlights along the frame, cabinets below it (2024).
   for(let i=0;i<9;i++){const x=X(-1+i*2);tube(frame,m.shade,x,34.2,22.4,.05,1.8,.05,6);for(const e of[-.3,.3])B(frame,m.wall,x+e-.13,x+e+.13,33.6,35.2,22.15,22.35);if(i%2)B(frame,m.black,x-.4,x+.4,30.5,31,19.1,19.35);}
-  for(const x of[-124,-120.6,-92,-88.6,-60]){B(roof,m.wall,x-1.4,x+1.4,f4,f4+2.6,8.6,10.2);B(roof,m.shade,x-1.2,x+1.2,f4+.3,f4+2.3,8.56,8.62);}
-  // The big pipes turn down to the roof at both ends.
-  for(const x of[X(1),-43.5])for(const[y,z,r]of lines){tube(frame,pipe,x,(y+f4)/2,z,r,y-f4+r,r,12);tube(frame,m.shade,x,f4+.2,z,r+.1,.12,r+.1,12);}
+  // Panelled air handlers with ribs, a taller cabinet with fan units, then fences of white slats (2024).
+  const cabinet=(x0,x1,z0,z1,h,n)=>{B(roof,m.wall,x0,x1,f4+.15,f4+h,z0,z1);B(roof,m.shade,x0-.05,x1+.05,f4,f4+.15,z0-.05,z1+.05);B(roof,m.white,x0-.08,x1+.08,f4+h,f4+h+.08,z0-.08,z1+.08);
+    for(let j=0;j<=n;j++){const x=x0+(x1-x0)*j/n;for(const z of[z0,z1])B(roof,m.white,x-.05,x+.05,f4+.15,f4+h,z-.05,z+.05);}for(let j=0;j<=2;j++){const z=z0+(z1-z0)*j/2;for(const x of[x0,x1])B(roof,m.white,x-.05,x+.05,f4+.15,f4+h,z-.05,z+.05);}};
+  const fan=(x,y,z)=>{B(roof,m.wall,x-.38,x,y,y+1.05,z-.45,z+.45);K.emit(roof,m.dim,K.pipeX,x-.39,y+.55,z,.03,.38,.38);for(let a=0;a<3;a++)beam(roof,m.shade,[x-.42,y+.55-.34*Math.cos(a*1.05),z-.34*Math.sin(a*1.05)],[x-.42,y+.55+.34*Math.cos(a*1.05),z+.34*Math.sin(a*1.05)],.025);};
+  const slats=(x0,x1,z0,z1,h)=>{for(let y=.25;y<h;y+=.17){for(const z of[z0,z1])B(roof,m.truss,x0,x1,f4+y,f4+y+.08,z-.02,z+.02);for(const x of[x0,x1])B(roof,m.truss,x-.02,x+.02,f4+y,f4+y+.08,z0,z1);}
+    for(let x=x0;x<=x1+.01;x+=(x1-x0)/Math.round((x1-x0)/2.4))for(const z of[z0,z1])B(roof,m.truss,x-.05,x+.05,f4,f4+h+.05,z-.06,z+.06);B(roof,m.shade,x0+.6,x1-.6,f4,f4+h-.7,z0+.7,z1-.7);};
+  for(const[x,n]of[[-108.6,3]]){cabinet(x,x+4.6,8,11.4,2.75,n);cabinet(x+5.4,x+7.2,8.3,11,3.15,1);for(const y of[.35,1.5])fan(x+5.4,f4+y,9);fan(x-.02,f4+.1,8.7);for(const z of[9.9,10.3])beam(roof,m.black,[x-.06,f4+.1,z],[x-.06,f4+2.1,z],.06);}
+  slats(-100.4,-86,8.2,11.4,2.6);slats(-84.6,-70.2,8.2,11.4,2.6);
   beam(roof,m.steel,[-43.5,25.3,22.2],[-4.3,25.3,22.2],.05);
   for(let i=0;i<5;i++){const x=-40+i*7.8;B(roof,m.shade,x-.25,x+.25,f4+1,24.1,22.4,22.55);}
 
@@ -103,18 +126,32 @@ const gold=mat("#dba63a",.7,0),px=.2,A=["......KKKKK......",".....KYYYYYK.....",
   for(const z of[-30,-46]){arrow(156.4,z,0,-1,f4+.05);arrow(160.2,z,0,1,f4+.05);}
   for(let z=-52;z<-24;z+=4)B(ramp,paint,158.3,158.42,f4+.03,f4+.045,z,z+2);
 
+  // Car park and road: asphalt laid in strips, warm grey, with patches, sealed joints and oil in the bays.
+  hk.shader(m.asphalt,"ocean-terminal-asphalt",`
+    vec2 q=hkPos.xz;float wob=otWave(q*.9)*.35,big=otWave(q*.16)*.6+otWave(q*.55+9.)*.4;
+    vec2 lay=vec2(q.x/15.56,q.y/6.2),lf=abs(fract(lay+wob*vec2(.01,.022))-.5);
+    vec2 p=q/vec2(5.3,3.7),pid=floor(p),pf=abs(fract(p)-.5);float pick=step(.86,otHash(pid+3.)),size=.24+.2*otHash(pid+8.);
+    float inside=pick*step(pf.x,size)*step(pf.y,size),rim=pick*step(pf.x,size+.012)*step(pf.y,size+.016)-inside;
+    float seam=max(smoothstep(.4955,.498,lf.x),smoothstep(.49,.494,lf.y));
+    float oil=smoothstep(.66,.86,otWave(q*vec2(.8,.7)+31.)*.7+otWave(q*3.1)*.3);
+    float track=.5+.5*sin(q.y*1.9+otWave(q*.2)*3.),grit=otWave(q*17.)*.5+hkNoise(floor(q*45.))*.5,close=1.-smoothstep(.02,.12,fwidth(q.x)+fwidth(q.y));
+    outgoingLight*=(.8+.34*big)*(.96+.07*track)*(.93+.05*otHash(floor(lay))+.05)*mix(1.,.8+.4*grit,.35+.65*close);
+    outgoingLight*=mix(vec3(1.),vec3(.74,.75,.77),inside)*(1.-.3*max(seam,max(rim,0.)))*(1.-.24*oil);
+  `,{},wave);
+  hk.shader(paint,"ocean-terminal-worn",`float worn=smoothstep(.5,.75,otWave(hkPos.xz*2.3)*.55+otWave(hkPos.xz*11.)*.45);outgoingLight*=mix(vec3(1.),vec3(.62,.6,.57),worn*.8);`,{},wave);
+
   // ---- The square: grey granite in mixed slabs with a tan band every ten metres, railing along the water.
   hk.shader(m.plaza,"ocean-terminal-plaza",`
     vec2 q=hkPos.xz;float row=floor(q.x/.62);vec2 c=vec2(q.y/1.25+.5*mod(row,2.),q.x/.62);vec2 f=abs(fract(c)-.5);
     float n=hkNoise(floor(c)*3.7+.5),band=step(abs(mod(q.y-57.,9.8)-4.9),.3);
     vec3 tone=mix(vec3(.9+.2*n),vec3(1.55,1.22,.98),band);
-    float grain=otWave(q*26.)*.5+hkNoise(floor(q*60.))*.25,stain=otWave(q*.45)*.6+otWave(q*1.7+3.)*.4;
-    outgoingLight*=tone*(.86+.3*grain)*(.86+.26*stain)*(1.-.3*max(smoothstep(.485,.5,f.x),smoothstep(.47,.5,f.y)));
+    float grain=otWave(q*26.)*.5+hkNoise(floor(q*60.))*.25,stain=otWave(q*.32)*.6+otWave(q*1.3+3.)*.4,wet=smoothstep(.62,.8,otWave(q*.7+17.));
+    outgoingLight*=tone*(.86+.3*grain)*(.72+.52*stain)*(1.-.16*wet)*(1.-.3*max(smoothstep(.485,.5,f.x),smoothstep(.47,.5,f.y)));
   `,{},wave);
   hk.shader(m.paver,"ocean-terminal-slate",`
     vec2 c=vec2(hkPos.x/1.2,hkPos.z/.8);
     vec2 w=hkPos.xz+hkNoise(floor(c)+3.)*30.;float streak=otWave(vec2(dot(w,vec2(.8,.6))*.6,dot(w,vec2(-.6,.8))*9.));outgoingLight+=vec3(.035)*smoothstep(.86,.95,streak)*step(.5,hkNoise(floor(c)+5.));c.x+=.5*mod(floor(c.y),2.);vec2 f=abs(fract(c)-.5);
-    outgoingLight*=(.92+.14*hkNoise(floor(c)*2.3+.5))*(.88+.2*otWave(hkPos.xz*.5+hkPos.y)+.08*otWave(hkPos.xz*21.))*(1.-.28*max(smoothstep(.485,.5,f.x),smoothstep(.48,.5,f.y)));
+    outgoingLight*=(.86+.26*hkNoise(floor(c)*2.3+.5))*(.8+.36*otWave(hkPos.xz*.4+hkPos.y)+.08*otWave(hkPos.xz*21.))*(1.-.28*max(smoothstep(.485,.5,f.x),smoothstep(.48,.5,f.y)));
   `,{},wave);
   for(let z=43;z<116;z+=1.55){box(ground,m.post,163.75,.6,z,.07,1.2,.07);}
   for(let z=54;z<117;z+=2.45)if(Math.abs((z-57)%9.8)>.3)for(const e of[-3,2.3])beam(ground,m.post,[167.2+Math.sign(e)*.9,4.5,z],[167.2+e,4.35+Math.abs(e)*.16,z],.06,.14);

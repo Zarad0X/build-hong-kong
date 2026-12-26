@@ -1,0 +1,176 @@
+// The street surface between the landmarks: roads with their lanes, kerbs, crossings, planted
+// islands, paving and the harbour, in one mesh and one draw call.
+//
+// The data (<id>.js, made by tools/ground.mjs) gives outlines, lane counts and directions as recorded
+// on OpenStreetMap. Everything lies flat and is painted in order, later over earlier, by a shader that
+// works in metres: asphalt with wheel tracks and patches, slabs, brick, grass, water. Road decks above
+// the street are separate solid parts. Nothing here can be clicked.
+window.buildStreetGround=function(id,{box,fade=70,deck=6.2}={}){
+  const T=window.THREE,D=window.HK_GROUND_DATA[id],root=new T.Group();
+  const KIND={water:0,paving:1,brick:2,grass:3,earth:4,asphalt:5,kerb:6,road:7,island:8,zebra:9};
+  const sheet=()=>({pos:[],road:[],kind:[],index:[]});
+  const flat=sheet(),raised=sheet();
+  const vertex=(s,x,y,z,kind,across=0,along=0,half=0,lanes=0,mark=0)=>{s.pos.push(x,y,z);s.road.push(across,along,half,lanes);s.kind.push(KIND[kind],mark);return s.pos.length/3-1;};
+  const metres=list=>{const out=[];for(let i=0;i<list.length;i+=2)out.push(new T.Vector2(list[i]/10,list[i+1]/10));return out;};
+  function area(points,kind,y=0){
+    const ring=points.slice();if(T.ShapeUtils.area(ring)<0)ring.reverse();
+    const first=flat.pos.length/3;for(const p of ring)vertex(flat,p.x,y,p.y,kind);
+    for(const [a,b,c] of T.ShapeUtils.triangulateShape(ring,[]))flat.index.push(first+a,first+c,first+b);
+  }
+
+  // ---- Roads as lines: shared points tell where a junction is and where a deck comes down. ----
+  const key=p=>p.x+","+p.y,uses=new Map(),low=new Set();
+  const roads=D.roads.map(([rank,width,lanes,oneway,layer,list])=>({rank,half:width/20,lanes,oneway,layer,points:metres(list)}));
+  for(const r of roads)r.points.forEach((p,i)=>{const k=key(p);if(r.rank)uses.set(k,(uses.get(k)??0)+(i===0||i===r.points.length-1?1:2));if(!r.layer)low.add(k);});
+  // Height of a deck: up from its lowest ends at one in sixteen, as far as `deck` metres.
+  const height=new Map(),next=new Map(),queue=[];
+  for(const r of roads)if(r.layer)r.points.forEach((p,i)=>{const k=key(p);if(!next.has(k))next.set(k,[]);if(i){const q=r.points[i-1],d=p.distanceTo(q);next.get(k).push([key(q),d]);next.get(key(q)).push([k,d]);}});
+  for(const k of next.keys())if(low.has(k)){height.set(k,0);queue.push(k);}
+  while(queue.length){queue.sort((a,b)=>height.get(a)-height.get(b));const k=queue.shift();for(const [n,d] of next.get(k)){const h=Math.min(deck,height.get(k)+d/16);if(h<(height.get(n)??Infinity)){height.set(n,h);if(h<deck)queue.push(n);}}}
+  const rise=p=>height.get(key(p))??deck;
+
+  // A road cut into short pieces, with the direction across it at every point.
+  function trace(r){
+    const out=[];let along=0;
+    r.points.forEach((p,i)=>{
+      if(i){const q=r.points[i-1],d=p.distanceTo(q),n=Math.ceil(d/6);for(let k=1;k<=n;k++)out.push({x:q.x+(p.x-q.x)*k/n,z:q.y+(p.y-q.y)*k/n,s:along+d*k/n,y:r.layer?rise(q)+(rise(p)-rise(q))*k/n:0,node:k===n&&(uses.get(key(p))??0)>2});along+=d;}
+      else out.push({x:p.x,z:p.y,s:0,y:r.layer?rise(p):0,node:(uses.get(key(p))??0)>2});
+    });
+    const stops=out.filter(o=>o.node).map(o=>o.s);
+    out.forEach((o,i)=>{
+      const a=out[Math.max(0,i-1)],b=out[Math.min(out.length-1,i+1)],c=out[i],d1=[c.x-a.x,c.z-a.z],d2=[b.x-c.x,b.z-c.z];
+      const l1=Math.hypot(...d1)||1,l2=Math.hypot(...d2)||1;let tx=d1[0]/l1+d2[0]/l2,tz=d1[1]/l1+d2[1]/l2;const l=Math.hypot(tx,tz)||1;tx/=l;tz/=l;
+      const bend=Math.max(.6,l1>.01&&l2>.01&&i&&i<out.length-1?(tx*d1[0]+tz*d1[1])/l1:1);
+      o.nx=-tz/bend;o.nz=tx/bend;o.free=Math.min(60,...stops.map(s=>Math.abs(s-o.s)));
+    });
+    return out;
+  }
+  const lines=roads.map(r=>({...r,trace:trace(r)})).filter(r=>r.trace.length>1);
+  function ribbon(s,r,half,kind,lift=0){
+    const signed=r.oneway?r.lanes:-r.lanes;let last=null;
+    if(kind==="kerb"||kind==="road")for(const end of [r.trace[0],r.trace.at(-1)]){
+      if(s===raised)break;
+      const c=vertex(s,end.x,end.y+lift,end.z,kind,0,0,half,1,0),first=s.pos.length/3;
+      for(let i=0;i<=16;i++)vertex(s,end.x+Math.cos(i*Math.PI/8)*half,end.y+lift,end.z+Math.sin(i*Math.PI/8)*half,kind,half*.7,0,half,1,0);
+      for(let i=0;i<16;i++)s.index.push(c,first+i+1,first+i);
+    }
+    for(const o of r.trace){
+      const a=vertex(s,o.x-o.nx*half,o.y+lift,o.z-o.nz*half,kind,-half,o.s,half,signed,r.rank?o.free:0),b=vertex(s,o.x+o.nx*half,o.y+lift,o.z+o.nz*half,kind,half,o.s,half,signed,r.rank?o.free:0);
+      if(last!==null)s.index.push(last,last+1,b,last,b,a);last=a;
+    }
+  }
+
+  // ---- Painted in order. The harbour lies under the edge of the land. ----
+  const [x0,z0,x1,z1]=box;
+  area([[x0,z0],[x1,z0],[x1,z1],[x0,z1]].map(p=>new T.Vector2(...p)),"water",-.25);
+  const shore=[],rest=D.coast.map(c=>c.slice());
+  // The recorded pieces of the shore, joined end to end.
+  const starts=new Set(rest.map(c=>c[0].join())),ends=new Set(rest.map(c=>c.at(-1).join()));
+  let piece=rest.find(c=>!ends.has(c[0].join()));while(piece){shore.push(...piece);const e=piece.at(-1).join();piece=starts.has(e)?rest.find(c=>c[0].join()===e):null;}
+  const land=metres(shore.flat());land.push(new T.Vector2(land.at(-1).x,z1),new T.Vector2(land[0].x,z1));
+  area(land,"paving");
+  for(const want of ["earth","brick","asphalt","grass"])for(const [kind,list] of D.areas)if(kind===want&&want!=="grass")area(metres(list),kind);
+  const streets=lines.filter(r=>!r.layer).sort((a,b)=>a.rank-b.rank);
+  for(const r of streets)ribbon(flat,r,r.half+.32,"kerb");
+  for(const [kind,list] of D.areas)if(kind==="grass")area(metres(list),kind);
+  for(const r of streets)ribbon(flat,r,r.half,"road");
+  for(const [kind,list] of D.areas)if(kind==="island")area(metres(list),kind);
+  for(const [cx,cz,signals] of D.crossings){
+    // A crossing lies square to the road nearest to its recorded point.
+    let best=null;for(const r of streets)if(r.rank)for(const o of r.trace){const d=Math.hypot(o.x-cx/10,o.z-cz/10);if(!best||d<best.d)best={d,o,r};}
+    if(!best||best.d>4)continue;const {o,r}=best,w=r.half,l=signals?1.5:2,tx=o.nz,tz=-o.nx,c=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>vertex(flat,o.x+o.nx*w*u+tx*l*v,0,o.z+o.nz*w*u+tz*l*v,"zebra",u*w,v*l,w,signals,l));
+    flat.index.push(c[0],c[1],c[2],c[0],c[2],c[3]);
+  }
+
+  // ---- One material: colour, roughness and marks by kind, all in metres. ----
+  const eye=new T.Vector3(),uniforms={hkEye:{value:eye},hkBox:{value:new T.Vector4(...box)},hkFade:{value:fade}};
+  function material(solid){
+    const m=new T.MeshStandardMaterial({color:"#ffffff",roughness:.95,metalness:0,transparent:!solid,depthWrite:solid,side:T.DoubleSide});
+    m.customProgramCacheKey=()=>"hk-ground-"+solid;
+    m.onBeforeCompile=s=>{
+      Object.assign(s.uniforms,uniforms);
+      s.vertexShader="attribute vec4 road;attribute vec2 kind;varying vec4 vRoad;varying vec2 vKind;varying vec3 vAt;varying vec3 vWorld;\n"+s.vertexShader.replace("#include <project_vertex>","vRoad=road;vKind=kind;vAt=position;vWorld=(modelMatrix*vec4(position,1.)).xyz;\n#include <project_vertex>");
+      s.fragmentShader=`varying vec4 vRoad;varying vec2 vKind;varying vec3 vAt;varying vec3 vWorld;uniform vec3 hkEye;uniform vec4 hkBox;uniform float hkFade;
+        float h1(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+        float n1(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y);}
+        float n3(vec2 p){return .5*n1(p)+.3*n1(p*2.7+9.)+.2*n1(p*6.1+31.);}
+        // A line of half width w at distance d, as wide as a pixel at least and paler to match.
+        float bar(float d,float w){float a=max(fwidth(d),.0001);return (1.-smoothstep(w-a*.5,w+a*.5,abs(d)))*min(1.,2.*w/a+.15);}
+        // Joints of slabs p in courses of size q, fading out before they shimmer.
+        float slab(vec2 p,vec2 q,float w){p.x+=.5*q.x*mod(floor(p.y/q.y),2.);vec2 f=abs(fract(p/q)-.5)*q,a=fwidth(p);vec2 d=q*.5-f;
+          return max((1.-smoothstep(w,w+a.x,d.x))*smoothstep(.6,.1,a.x/q.x),(1.-smoothstep(w,w+a.y,d.y))*smoothstep(.6,.1,a.y/q.y));}
+        vec3 ground(out float rough,out vec3 bump){
+          vec2 p=vAt.xz;float px=max(fwidth(p.x),fwidth(p.y)),near=smoothstep(.12,.01,px),k=vKind.x;bump=vec3(0.);rough=.95;
+          float broad=n3(p*.06),mid=n3(p*.35+4.),fine=mix(.5,h1(floor(p*90.)),near);
+          if(k<.5){ // harbour
+            vec2 w=p*vec2(.16,.23)+n1(p*.03)*3.;float e=.35;float a=n3(w),b=n3(w+vec2(e,0.)),c=n3(w+vec2(0.,e));
+            bump=vec3(a-b,0.,a-c)*smoothstep(3.,.3,px)*.9;rough=.16;return mix(vec3(.018,.040,.044),vec3(.030,.060,.062),broad);}
+          if(k<1.5){ // concrete slabs
+            float t=h1(floor(p/vec2(.6,.6)));vec3 c=mix(vec3(.150,.143,.130),vec3(.225,.214,.195),.35*t*near+.65*mid);
+            c*=1.-.3*slab(p,vec2(.6),.006);c*=.8+.32*broad;return c*(.95+.1*fine);}
+          if(k<2.5){ // brick paving
+            float t=h1(floor(vec2(p.x+.1*mod(floor(p.y/.1),2.),p.y)/vec2(.2,.1)));vec3 c=mix(vec3(.135,.078,.06),vec3(.215,.125,.095),mix(.5,t,near)*.6+.4*mid);
+            c*=1.-.35*slab(p,vec2(.2,.1),.004);return c*(.78+.4*broad);}
+          if(k<3.5||k>7.5&&k<8.5){ // grass
+            float t=n3(p*1.7),b=mix(.5,h1(floor(p*vec2(38.,24.))),near);vec3 c=mix(vec3(.035,.066,.018),vec3(.092,.125,.036),t*.6+.4*broad);
+            return c*(.72+.55*b)*mix(vec3(1.),vec3(1.25,1.02,.7),smoothstep(.62,.8,mid)*.7);}
+          if(k<4.5){return mix(vec3(.17,.135,.095),vec3(.26,.21,.15),mid)*(.75+.4*broad)*(.9+.2*fine);}
+          if(k>5.5&&k<6.5){return mix(vec3(.24,.232,.215),vec3(.33,.32,.295),mid)*(.85+.2*fine);}
+          // asphalt
+          float x=vRoad.x,s=vRoad.y,half_=vRoad.z,lanes=abs(vRoad.w),open=vKind.y;
+          float patch_=h1(floor(p/vec2(23.,17.))+3.);
+          vec3 c=mix(vec3(.034,.034,.034),vec3(.066,.064,.061),mid*.55+broad*.45);
+          c*=.9+.2*fine;c*=1.+.10*(patch_-.5);
+          if(k>8.5){ // a crossing drawn over the road: bars, or two dotted lines at signals
+            float bars=vRoad.w<.5?step(.5,fract((x+half_)/1.2)):bar(abs(s)-1.35,.05)*step(.5,fract(x/.6));
+            return mix(c,vec3(.72,.71,.67)*(.82+.3*n3(p*3.)),bars*(.9-.35*n3(p*2.3)));}
+          if(k<5.5)return c;
+          float lane=2.*half_/max(1.,lanes),u=(x+half_)/lane,m=abs(fract(u)-.5)*lane;
+          // Tyres polish two tracks in every lane, oil darkens the middle, dust gathers at the kerb.
+          c*=1.+.13*exp(-pow((m-.82)/.3,2.))*(.5+mid)-.16*exp(-pow(m/.28,2.))*n1(vec2(u*3.,s*.13));
+          c=mix(c,vec3(.115,.103,.088),.42*smoothstep(.75,.0,half_-abs(x))*(.4+.8*n1(vec2(s*.4,x))));
+          // Trenches filled with newer, darker asphalt, along the lane.
+          float cell=floor(s/19.),dig=h1(vec2(cell,floor(u)+half_));if(dig>.8&&open>3.){vec2 q=vec2(m,abs(fract(s/19.)-.5)*19.);float e=step(q.x,.9)*step(q.y,3.+6.*fract(dig*17.));c*=1.-.24*e;}
+          float white=0.,edge=abs(fract(u+.5)-.5)*lane,inside=step(.6,u)*step(u,lanes-.6),show=smoothstep(7.,9.,open);
+          float centre=vRoad.w<0.?bar(x,.06)*step(1.5,lanes):0.;
+          white=max(bar(edge,.05)*inside*step(fract(s/6.),.34),centre*step(fract(s/6.),.67))*show*step(1.,abs(vRoad.w)-.5);
+          return mix(c,vec3(.70,.69,.65),white*(.88-.4*n3(p*2.1)));
+        }
+        float hkFar(){vec2 d=min(vAt.xz-hkBox.xy,hkBox.zw-vAt.xz);return smoothstep(0.,hkFade,min(d.x,d.y));}
+        `+s.fragmentShader
+        .replace("#include <color_fragment>","#include <color_fragment>\nfloat hkRough;vec3 hkBump;diffuseColor.rgb=ground(hkRough,hkBump);"+(solid?"":"diffuseColor.a=hkFar();"))
+        .replace("#include <roughnessmap_fragment>","float roughnessFactor=hkRough;")
+        .replace("#include <normal_fragment_maps>","normal=normalize((viewMatrix*vec4(normalize(vec3(0.,1.,0.)+hkBump),0.)).xyz);")
+        .replace("#include <opaque_fragment>",`if(vKind.x<.5){ // the sky in the water
+            vec3 ray=normalize(vWorld-hkEye),up=normalize(vec3(0.,1.,0.)+hkBump);float f=.03+.97*pow(1.-max(0.,dot(-ray,up)),5.);
+            vec3 r=reflect(ray,up);outgoingLight=mix(outgoingLight,mix(vec3(.42,.52,.58),vec3(.16,.30,.46),smoothstep(0.,.6,r.y)),clamp(f,0.,.75));}
+          #include <opaque_fragment>`);
+    };
+    return m;
+  }
+  function mesh(s,solid){
+    const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(s.pos,3));g.setAttribute("road",new T.Float32BufferAttribute(s.road,4));g.setAttribute("kind",new T.Float32BufferAttribute(s.kind,2));
+    g.setAttribute("normal",new T.Float32BufferAttribute(s.pos.map((_,i)=>i%3===1?1:0),3));g.setIndex(s.index);
+    const o=new T.Mesh(g,material(solid));o.receiveShadow=true;return o;
+  }
+  const floor=mesh(flat,false);floor.renderOrder=-10;floor.name="street-surface";root.add(floor);
+
+  // ---- Decks: a slab, parapets and columns under the recorded line; how the columns stand is estimated. ----
+  const up=lines.filter(r=>r.layer);
+  if(up.length){
+    for(const r of up)ribbon(raised,r,r.half,"road",.02);
+    const pos=[],index=[],quad=(a,b,c,d)=>{const i=pos.length/3;pos.push(...a,...b,...c,...d);index.push(i,i+1,i+2,i,i+2,i+3);};
+    for(const r of up){let clear=0;
+      for(let i=1;i<r.trace.length;i++){const a=r.trace[i-1],b=r.trace[i],w=r.half+.3,P=(o,side,y)=>[o.x+o.nx*side,o.y+y,o.z+o.nz*side];
+        if(a.y+b.y<.4)continue;
+        for(const k of [-1,1]){quad(P(a,k*w,-1.1),P(b,k*w,-1.1),P(b,k*w,.9),P(a,k*w,.9));quad(P(a,k*(w-.28),0),P(b,k*(w-.28),0),P(b,k*(w-.28),.9),P(a,k*(w-.28),.9));quad(P(a,k*w,.9),P(b,k*w,.9),P(b,k*(w-.28),.9),P(a,k*(w-.28),.9));}
+        quad(P(a,-w,-1.1),P(b,-w,-1.1),P(b,w,-1.1),P(a,w,-1.1));
+        clear+=b.s-a.s;if(clear>24&&b.y>3.4){clear=0;for(let j=0;j<10;j++){const p=j*Math.PI/5,q=(j+1)*Math.PI/5;quad([b.x+Math.cos(p)*.8,0,b.z+Math.sin(p)*.8],[b.x+Math.cos(q)*.8,0,b.z+Math.sin(q)*.8],[b.x+Math.cos(q)*.8,b.y-1,b.z+Math.sin(q)*.8],[b.x+Math.cos(p)*.8,b.y-1,b.z+Math.sin(p)*.8]);}}
+      }}
+    const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(pos,3));g.setIndex(index);const gg=g.toNonIndexed();gg.computeVertexNormals();
+    const concrete=new T.MeshStandardMaterial({color:"#a9a79f",roughness:.92,side:T.DoubleSide}),o=new T.Mesh(gg,concrete);o.castShadow=o.receiveShadow=true;o.name="street-decks";
+    root.add(o,mesh(raised,true));
+  }
+  root.userData.eye=eye;root.userData.trees=D.trees.map(([x,z])=>[x/10,z/10]);
+  return root;
+};

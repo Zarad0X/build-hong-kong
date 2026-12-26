@@ -6,6 +6,7 @@
 //   landmarks/<id>.close.<hash>.js    src/landmarks/<id>/close/*.js  (close exterior and viewer)
 //   props/core.<hash>.js              src/shared/props/core.js        (any landmark with "props")
 //   props/<kind>.map|close.<hash>.js  src/shared/props/<kind>.js, <kind>-*.js
+//   ground/<name>.<hash>.js           src/districts/ground/*.js       (street surfaces named in districts/streets.js)
 //   fonts/kai.<hash>.woff             src/fonts/kai.woff              (computers without a Kai typeface)
 //
 // File names carry a content hash, so a changed landmark is fetched again and an unchanged
@@ -60,6 +61,17 @@ for(const [kind,files] of Object.entries(places.props)){
 }
 if(propsUsed) chunks.set(coreName,coreCode);
 
+// Street surfaces: each file named in districts/streets.js becomes a chunk, fetched when the view comes near.
+const streetNames=new Map();
+async function packStreets(code){
+  for(const [,name] of code.matchAll(/"(districts\/ground\/[^"]+\.js)"/g)){
+    if(streetNames.has(name)) continue;
+    const own=await join([name]),chunk=`ground/${path.basename(name,".js")}.${stamp(own)}.js`;
+    chunks.set(chunk,own);streetNames.set(name,chunk);
+  }
+  return code.replace(/"(districts\/ground\/[^"]+\.js)"/g,(_,name)=>JSON.stringify(streetNames.get(name)));
+}
+
 const kaiBytes=await readFile(path.join(source,kaiFile)),kaiName=`fonts/kai.${stamp(kaiBytes)}.woff`;
 const kai={url:kaiName,ids:(await kaiUse(places)).ids};
 
@@ -71,7 +83,7 @@ if(!scripts.includes("registry.js")||!scripts.includes("loader.js")) throw new E
 const parts=[await minify("pack",unpacker)];
 for(const name of scripts){
   const code=name==="registry.js"?registryScript(places,place=>bundled.get(place.id),propChunks,kai):await readFile(path.join(source,name),"utf8");
-  parts.push(await minify(name,code));
+  parts.push(await minify(name,name==="districts/streets.js"?await packStreets(code):code));
 }
 const bundle=parts.join("\n;\n")+"\n";
 const bundleName=`landmarks.${stamp(bundle)}.js`;
@@ -93,6 +105,7 @@ await rm(output,{recursive:true,force:true});
 await mkdir(path.join(output,"landmarks"),{recursive:true});
 await mkdir(path.join(output,"props"),{recursive:true});
 await mkdir(path.join(output,"fonts"),{recursive:true});
+await mkdir(path.join(output,"ground"),{recursive:true});
 await Promise.all([
   writeFile(path.join(output,"index.html"),page),
   writeFile(path.join(output,bundleName),bundle),

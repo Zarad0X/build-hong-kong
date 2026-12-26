@@ -87,6 +87,26 @@ window.makeHKFinishes=function(root,detail){
     `,{hkSky:{value:skyline},hkEye:{value:eye},hkStrength:strength,hkAtlas:onMap,hkAmount:{value:amount},hkHeight:{value:height},hkPitch:{value:pitch}},
     "uniform bool hkAtlas;uniform float hkAmount,hkHeight,hkPitch,hkStrength;uniform sampler2D hkSky;uniform vec3 hkEye;");
   }
+  // Coated curtain wall that mirrors cloud and open sky, no buildings: for towers that stand clear
+  // of their neighbours, and wherever the photographs show only sky in the glass. `low` and `high`
+  // are the darkest and palest colours seen in the panes; `share` is how much of the surface is
+  // reflection, `vary` the difference from pane to pane, `pitch` and `floor` the pane in metres.
+  function sky(material,{low="#33566e",high="#a9c6d8",share=.75,vary=.16,pitch=1.5,floor=4.2,offset=0,rise=0}={}){
+    shader(material,"hk-sky-v1",`
+      vec3 mn=inverseTransformDirection(normal,viewMatrix);
+      vec3 ray=isOrthographic?-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(hkWorld-(hkAtlas?hkEye:cameraPosition));
+      vec3 r=reflect(ray,mn),ln=abs(normalize((hkLocal*vec4(mn,0.)).xyz));
+      float along=ln.x>ln.z?hkPos.z:hkPos.x;
+      vec2 cell=vec2((along+hkPane.z)/hkPane.x,hkPos.y/hkPane.y),span=fwidth(cell);
+      float seed=mix(hkNoise(floor(cell)+7.),.5,smoothstep(.3,.9,max(span.x,span.y)));
+      float cloud=.5+.3*sin(r.x*4.+along*.05+sin(r.y*7.+along*.09+hkPos.y*.021)*1.4)+.2*sin(r.z*6.-along*.13+r.y*9.+hkPos.y*.043);
+      vec3 open=mix(hkLow,hkHigh,clamp((cloud-.5)*(1.+hkSkyVary)+.42+r.y*.5+.1*(seed-.5)+hkPane.w*hkPos.y,0.,1.))*(1.+hkSkyVary*(2.*seed-1.));
+      float slant=1.-min(1.,abs(dot(mn,ray))),edge=pow(slant,3.);
+      outgoingLight=mix(outgoingLight,open*mix(.45,1.,hkStrength),min(1.,hkSkyShare*(.55+.75*smoothstep(.1,.7,slant))+.3*edge));
+      diffuseColor.a=min(1.,diffuseColor.a+.3*edge);
+    `,{hkLow:{value:new T.Color(low)},hkHigh:{value:new T.Color(high)},hkSkyShare:{value:share},hkSkyVary:{value:vary},hkPane:{value:new T.Vector4(pitch,floor,offset,rise)},hkEye:{value:eye},hkAtlas:onMap,hkStrength:strength},
+    "uniform vec3 hkLow,hkHigh,hkEye;uniform vec4 hkPane;uniform float hkSkyShare,hkSkyVary,hkStrength;uniform bool hkAtlas;uniform mat4 hkLocal;");
+  }
   // Broad reflected bands on satin aluminium. Keep the underlying daylight
   // shading on both sides of curved roofs and shaded steelwork.
   function satin(material,weight=.28){
@@ -199,5 +219,5 @@ window.makeHKFinishes=function(root,detail){
       o.castShadow=o.receiveShadow=![].concat(o.material).some(m=>m.transparent||m.isMeshBasicMaterial);
     });
   }
-  return {far,atlas,toLocal,strength,view:{eye,onMap},shader,glass,satin,lettering,masonry,tiles,weathered,contact,spray,canvas,rng,finish};
+  return {far,atlas,toLocal,strength,view:{eye,onMap},shader,glass,sky,satin,lettering,masonry,tiles,weathered,contact,spray,canvas,rng,finish};
 };

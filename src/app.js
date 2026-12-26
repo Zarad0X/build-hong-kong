@@ -551,6 +551,26 @@
         map.triggerRepaint();
       },0);
     }
+    // Street surfaces between the landmarks: fetched and built when the view first comes near.
+    const streets=window.HK_STREETS.map(({id,coordinates,box,scripts})=>{
+      const at=maplibregl.MercatorCoordinate.fromLngLat(coordinates),scale=at.meterInMercatorCoordinateUnits()/metre;
+      const point=vector((at.x-origin.x)/metre,.32,(at.y-origin.y)/metre);
+      return {id,box,scripts,scale,point,bounds:new T.Box3(vector(box[0],-1,box[1]).multiplyScalar(scale).add(point),vector(box[2],30,box[3]).multiplyScalar(scale).add(point)),model:null,retryAt:0};
+    });
+    function syncStreets(){
+      siteFrustum.setFromProjectionMatrix(camera.projectionMatrix);
+      for(const street of streets){
+        const wanted=is3D&&!alone&&map.getZoom()>=14.6&&siteFrustum.intersectsBox(street.bounds);
+        if(street.model){street.model.visible=wanted;street.model.userData.eye.copy(siteEye);continue;}
+        if(!wanted||street.busy||performance.now()<street.retryAt)continue;
+        street.busy=true;
+        window.HK_LOADER.files(street.scripts).then(()=>{
+          const model=street.model=window.buildStreetGround(street.id,{box:street.box});
+          model.position.copy(street.point);model.scale.setScalar(street.scale);
+          scene.add(model);model.updateMatrixWorld(true);map.triggerRepaint();
+        }).catch(error=>{console.warn("街面未能載入",error);street.retryAt=performance.now()+30000;}).finally(()=>{street.busy=false;});
+      }
+    }
     let renderer;
     let rendered=false,minuteTimer;
     function pick(point,padding=0){
@@ -605,6 +625,7 @@
         syncGround();
         siteEye.set(0,0,1,0).applyMatrix4(inverseProjection).divideScalar(siteEye.w);
         for(const view of glazed) view.eye.copy(siteEye);
+        syncStreets();
         if(ground?.visible){
           ground.userData.facade.view.eye.copy(siteEye);
           ground.userData.streetEye.copy(ground.userData.facade.view.eye);

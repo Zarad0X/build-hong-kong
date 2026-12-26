@@ -167,6 +167,14 @@
 
 [雷生春](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun)是旺角荔枝角道 119 號的四層騎樓唐樓，W. H. Bourne 設計，1931 年落成，2012 年活化為香港浸會大學中醫藥學院－雷生春堂，2022 年列為法定古蹟。模型按 2020 至 2023 年的照片重現。[弧形轉角](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun&view=prow)有八根花崗石柱托起的迴廊、弧形門楣和「春生雷」山牆；[荔枝角道地下](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun&view=shopfront)依次是白色櫥窗、玻璃門涼茶舖和 1931 年的木板趟門；[塘尾道一面](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun&view=tongmi)看到後方露台、鋼樓梯和小院；[天台](https://zarad0x.github.io/build-hong-kong/?building=lui-seng-chun&view=rooftop)是藥圃。欄杆柱、門楣、兩面山牆、字、兩種柱頭、托臂、銅茶鼎、門內木雕和院內銅像由 Blender 製作，近看地圖和單體均可見到。各層高度由照片量得；樓梯走法、舖內家具尺寸和背景樓的窗屬推定。見[製作筆記](../studio/landmarks/lui-seng-chun.md)。
 
+## 恒生銀行總行大廈
+
+在[地圖上查看](https://zarad0x.github.io/build-hong-kong/?building=hang-seng)。重現 2025 年基座翻新完成後的樣子，連同門前一段德輔道中：電車路軌與架空線、巴士站、斑馬線、黃格，以及四條行人天橋。
+
+塔身的平面、高度和層數取自街道圖，每面開間、層高和招牌由 2010 至 2026 年的照片數出。基座的高度沒有公開圖則，是用 2021 年和 2025 年兩張正面照片一起反算，再以設計方的完工照核對，誤差約半米；前後深度的誤差可達兩米。
+
+東面轉角的弧形屏幕播放的內容會更換，這裏放原創圖案。恒生指數板的數字取自 2025 年 6 月 30 日的照片。平台上 ∞ 形雕塑的作者和名稱未能查到。塔樓東西兩面的上段、天台設備和平台後半部沒有近照。兩旁的樓宇尚未建模。
+
 ## 中環核心區
 
 [街區聯覽](https://zarad0x.github.io/build-hong-kong/?building=central) 把交易廣場、怡和大廈、國金二期、文華東方、終審法院、滙豐總行、中銀大廈、中國銀行大廈、長江集團中心、置地廣場、渣打銀行大廈、香港大會堂、聖約翰座堂、太子大廈、歷山大廈、遮打大廈、環球大廈、畢打行、會德豐大廈、中建大廈及華人行置於同一街道平面，可由機位列往返各單體。

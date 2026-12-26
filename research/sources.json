@@ -5821,6 +5821,215 @@
    "reference_urls": []
   },
   {
+   "id": "ifc-one",
+   "name_zh": "國際金融中心一期",
+   "name_en": "One International Finance Centre",
+   "status": "in_development",
+   "longitude": 114.1569527,
+   "latitude": 22.2851111,
+   "model_heading_degrees": -37.38,
+   "sources": [
+    {
+     "label": "地圖輪廓與退台高度",
+     "url": "https://www.openstreetmap.org/way/148554945",
+     "kind": "map"
+    },
+    {
+     "label": "高度與層數",
+     "url": "https://www.skyscrapercenter.com/building/wd/1470",
+     "kind": "page"
+    },
+    {
+     "label": "建築師：1999 年建築期刊",
+     "url": "https://hkapi.lib.cuhk.edu.hk/handle/msO8s77aBT/3537",
+     "kind": "page"
+    },
+    {
+     "label": "石座與大堂（2018-09）",
+     "url": "https://commons.wikimedia.org/wiki/File:IFC_One_after_Typhoon_Mangkhut.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "由商場天台看塔樓（2017-12）",
+     "url": "https://commons.wikimedia.org/wiki/File:One_IFC_viewed_from_IFC_Mall.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "海旁一面與塔頂（2008-06）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_ifc_Phase1.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "民祥街看轉角（2020-02）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_IFC_mall_%E6%B0%91%E7%A5%A5%E8%A1%97_Man_Cheung_Street_February_2020_SS2_03.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "寫字樓大堂（2022-10）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_IFC_%E8%BE%A6%E5%85%AC%E5%AE%A4%E5%A4%A7%E6%A8%93_office_building_main_lobby_entrance_October_2022_Px3.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "寫字樓大堂（2014-01）",
+     "url": "https://commons.wikimedia.org/wiki/File:Ifc1_office_lobby_2014.jpg",
+     "kind": "photo_or_gallery"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": []
+  },
+  {
+   "id": "ifc-mall",
+   "name_zh": "國際金融中心商場",
+   "name_en": "IFC Mall",
+   "status": "in_development",
+   "longitude": 114.1582078,
+   "latitude": 22.2852133,
+   "model_heading_degrees": 31.89,
+   "sources": [
+    {
+     "label": "地圖輪廓",
+     "url": "https://www.openstreetmap.org/way/664250329",
+     "kind": "map"
+    },
+    {
+     "label": "建築師：項目頁",
+     "url": "https://pcparch.com/work/ifc-hong-kong",
+     "kind": "page"
+    },
+    {
+     "label": "落成年份",
+     "url": "https://en.wikipedia.org/wiki/International_Finance_Centre_%28Hong_Kong%29",
+     "kind": "page"
+    },
+    {
+     "label": "民耀街玻璃天橋（2018-06）",
+     "url": "https://commons.wikimedia.org/wiki/File:AppleStoreIFCMall.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "玻璃天橋與車站石座（2013-08）",
+     "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Apple_store_at_IFC_mall,_Hong_Kong.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "民祥街的士站（2020-02）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_IFC_mall_%E6%B0%91%E7%A5%A5%E8%A1%97_Man_Cheung_Street_February_2020_SS2_08.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "民祥街全長（2009-09）",
+     "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Station_Outside_View_2009.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "港景街正門（2011-08）",
+     "url": "https://commons.wikimedia.org/wiki/File:IFC_Mall_from_Harbour_View_St.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "車站石座與綠玻璃梯間（2008-04）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_LaneCrawford_IFC.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "由碼頭看石角（2012-12）",
+     "url": "https://commons.wikimedia.org/wiki/File:IFC_Mall_viewed_from_Central_Piers.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "石牆分縫與水痕（2010-04）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Airport_Express_MTR_%E9%A6%99%E6%B8%AF%E7%AB%99_Hong_Kong_Station_%E6%B8%AF%E6%99%AF%E8%A1%97_Harbour_View_Street.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "港景街石牆（2014-11）",
+     "url": "https://commons.wikimedia.org/wiki/File:Harbour_View_Street.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "天台花園",
+     "url": "https://www.hongkonghustle.com/?p=242",
+     "kind": "page"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": []
+  },
+  {
+   "id": "four-seasons",
+   "name_zh": "香港四季酒店 · 四季匯",
+   "name_en": "Four Seasons Hotel · Four Seasons Place",
+   "status": "in_development",
+   "longitude": 114.1569038,
+   "latitude": 22.2862555,
+   "model_heading_degrees": 31.89,
+   "sources": [
+    {
+     "label": "地圖輪廓：酒店",
+     "url": "https://www.openstreetmap.org/way/148554935",
+     "kind": "map"
+    },
+    {
+     "label": "地圖輪廓：四季匯",
+     "url": "https://www.openstreetmap.org/way/148554936",
+     "kind": "map"
+    },
+    {
+     "label": "地圖輪廓：基座",
+     "url": "https://www.openstreetmap.org/way/1097239635",
+     "kind": "map"
+    },
+    {
+     "label": "酒店資料：建築師、層數",
+     "url": "https://press.fourseasons.com/hongkong/hotel-facts",
+     "kind": "page"
+    },
+    {
+     "label": "高度與層數",
+     "url": "https://www.skyscrapercenter.com/building/wd/3022",
+     "kind": "page"
+    },
+    {
+     "label": "海旁正面與基座（2010-10）",
+     "url": "https://commons.wikimedia.org/wiki/File:Four_Seasons_Hotel_Hong_Kong_4250.JPG",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "西北面（2016-05）",
+     "url": "https://commons.wikimedia.org/wiki/File:2016_-_Four_Seasons_Hotel_Hong_Kong_(_Ank_Kumar_)_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "城市一側（2015-12）",
+     "url": "https://commons.wikimedia.org/wiki/File:Four_Seasons_Hotel_Hong_Kong.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "維港遠看（2008-06）",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Four_Seasons_Hotel_2008.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "天台花園看四季匯（2017-12）",
+     "url": "https://commons.wikimedia.org/wiki/File:Four_Seasons_Hotel_Hong_Kong_viewed_from_IFC_Mall.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "幕牆近拍（2008-04）",
+     "url": "https://commons.wikimedia.org/wiki/File:Alain_Robert_ascend_of_Four_Seasons_Hotel_Hong_Kong_-_01.jpg",
+     "kind": "photo_or_gallery"
+    },
+    {
+     "label": "塔頂近拍（2008-04）",
+     "url": "https://commons.wikimedia.org/wiki/File:Alain_Robert_ascend_of_Four_Seasons_Hotel_Hong_Kong_-_33.jpg",
+     "kind": "photo_or_gallery"
+    }
+   ],
+   "tile_recipes": [],
+   "reference_urls": []
+  },
+  {
    "id": "duddell",
    "name_zh": "都爹利街石階及煤氣路燈",
    "name_en": "Duddell Street Steps and Gas Lamps",

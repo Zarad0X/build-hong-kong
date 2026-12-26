@@ -13,7 +13,7 @@ The famous outlying landmarks are mostly built or being built (see the last sect
 
 ## Some suggestions
 
-**Central and Sheung Wan, between the existing towers** · 國際金融中心一期 One IFC · 四季酒店 Four Seasons Hotel Hong Kong · 友邦金融中心 AIA Central · 花旗銀行廣場 Citibank Plaza · 信德中心 Shun Tak Centre · 上環市政大廈 Sheung Wan Municipal Services Building · 嘉咸街街市 Graham Street Market · 砵典乍街石板街 Pottinger Street · the Des Voeux Road Central tram street between Exchange Square and Western Market
+**Central and Sheung Wan, between the existing towers** · 友邦金融中心 AIA Central · 花旗銀行廣場 Citibank Plaza · 信德中心 Shun Tak Centre · 上環市政大廈 Sheung Wan Municipal Services Building · 嘉咸街街市 Graham Street Market · 砵典乍街石板街 Pottinger Street · the Des Voeux Road Central tram street between Exchange Square and Western Market
 
 **Admiralty** · 太古廣場 Pacific Place · 遠東金融中心 Far East Finance Centre · 美國銀行中心 Bank of America Tower · 金鐘道政府合署 Queensway Government Offices · 海富中心 Admiralty Centre · 香港公園 Hong Kong Park
 

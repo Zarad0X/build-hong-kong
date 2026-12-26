@@ -1143,6 +1143,49 @@ jq -r '.landmarks[] | select(.id=="k11") | .sources[] | [.label,.url] | @tsv' re
 - [擴建部分剖面與說明](<https://www.metalocus.es/en/news/ocean-terminal-extension-foster-partners>)
 - [維基百科條目](<https://en.wikipedia.org/wiki/Ocean_Terminal,_Hong_Kong>)
 
+## 國際金融中心一期 · `ifc-one`
+
+- [地圖輪廓與退台高度](<https://www.openstreetmap.org/way/148554945>)
+- [高度與層數](<https://www.skyscrapercenter.com/building/wd/1470>)
+- [建築師：1999 年建築期刊](<https://hkapi.lib.cuhk.edu.hk/handle/msO8s77aBT/3537>)
+- [石座與大堂（2018-09）](<https://commons.wikimedia.org/wiki/File:IFC_One_after_Typhoon_Mangkhut.jpg>)
+- [由商場天台看塔樓（2017-12）](<https://commons.wikimedia.org/wiki/File:One_IFC_viewed_from_IFC_Mall.jpg>)
+- [海旁一面與塔頂（2008-06）](<https://commons.wikimedia.org/wiki/File:HK_ifc_Phase1.jpg>)
+- [民祥街看轉角（2020-02）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_IFC_mall_%E6%B0%91%E7%A5%A5%E8%A1%97_Man_Cheung_Street_February_2020_SS2_03.jpg>)
+- [寫字樓大堂（2022-10）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_IFC_%E8%BE%A6%E5%85%AC%E5%AE%A4%E5%A4%A7%E6%A8%93_office_building_main_lobby_entrance_October_2022_Px3.jpg>)
+- [寫字樓大堂（2014-01）](<https://commons.wikimedia.org/wiki/File:Ifc1_office_lobby_2014.jpg>)
+
+## 國際金融中心商場 · `ifc-mall`
+
+- [地圖輪廓](<https://www.openstreetmap.org/way/664250329>)
+- [建築師：項目頁](<https://pcparch.com/work/ifc-hong-kong>)
+- [落成年份](<https://en.wikipedia.org/wiki/International_Finance_Centre_%28Hong_Kong%29>)
+- [民耀街玻璃天橋（2018-06）](<https://commons.wikimedia.org/wiki/File:AppleStoreIFCMall.jpg>)
+- [玻璃天橋與車站石座（2013-08）](<https://commons.wikimedia.org/wiki/File:Exterior_of_Apple_store_at_IFC_mall,_Hong_Kong.jpg>)
+- [民祥街的士站（2020-02）](<https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_IFC_mall_%E6%B0%91%E7%A5%A5%E8%A1%97_Man_Cheung_Street_February_2020_SS2_08.jpg>)
+- [民祥街全長（2009-09）](<https://commons.wikimedia.org/wiki/File:Hong_Kong_Station_Outside_View_2009.jpg>)
+- [港景街正門（2011-08）](<https://commons.wikimedia.org/wiki/File:IFC_Mall_from_Harbour_View_St.jpg>)
+- [車站石座與綠玻璃梯間（2008-04）](<https://commons.wikimedia.org/wiki/File:HK_LaneCrawford_IFC.JPG>)
+- [由碼頭看石角（2012-12）](<https://commons.wikimedia.org/wiki/File:IFC_Mall_viewed_from_Central_Piers.jpg>)
+- [石牆分縫與水痕（2010-04）](<https://commons.wikimedia.org/wiki/File:HK_Airport_Express_MTR_%E9%A6%99%E6%B8%AF%E7%AB%99_Hong_Kong_Station_%E6%B8%AF%E6%99%AF%E8%A1%97_Harbour_View_Street.jpg>)
+- [港景街石牆（2014-11）](<https://commons.wikimedia.org/wiki/File:Harbour_View_Street.JPG>)
+- [天台花園](<https://www.hongkonghustle.com/?p=242>)
+
+## 香港四季酒店 · 四季匯 · `four-seasons`
+
+- [地圖輪廓：酒店](<https://www.openstreetmap.org/way/148554935>)
+- [地圖輪廓：四季匯](<https://www.openstreetmap.org/way/148554936>)
+- [地圖輪廓：基座](<https://www.openstreetmap.org/way/1097239635>)
+- [酒店資料：建築師、層數](<https://press.fourseasons.com/hongkong/hotel-facts>)
+- [高度與層數](<https://www.skyscrapercenter.com/building/wd/3022>)
+- [海旁正面與基座（2010-10）](<https://commons.wikimedia.org/wiki/File:Four_Seasons_Hotel_Hong_Kong_4250.JPG>)
+- [西北面（2016-05）](<https://commons.wikimedia.org/wiki/File:2016_-_Four_Seasons_Hotel_Hong_Kong_(_Ank_Kumar_)_01.jpg>)
+- [城市一側（2015-12）](<https://commons.wikimedia.org/wiki/File:Four_Seasons_Hotel_Hong_Kong.jpg>)
+- [維港遠看（2008-06）](<https://commons.wikimedia.org/wiki/File:HK_Four_Seasons_Hotel_2008.jpg>)
+- [天台花園看四季匯（2017-12）](<https://commons.wikimedia.org/wiki/File:Four_Seasons_Hotel_Hong_Kong_viewed_from_IFC_Mall.jpg>)
+- [幕牆近拍（2008-04）](<https://commons.wikimedia.org/wiki/File:Alain_Robert_ascend_of_Four_Seasons_Hotel_Hong_Kong_-_01.jpg>)
+- [塔頂近拍（2008-04）](<https://commons.wikimedia.org/wiki/File:Alain_Robert_ascend_of_Four_Seasons_Hotel_Hong_Kong_-_33.jpg>)
+
 ## 中環核心區 · 街區聯覽
 
 - [街道、廣場、樹木與部分鄰樓平面 · © OpenStreetMap contributors](https://www.openstreetmap.org/#map=17/22.28215/114.1595) · [ODbL](https://www.openstreetmap.org/copyright)

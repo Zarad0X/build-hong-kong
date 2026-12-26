@@ -21,7 +21,7 @@ The famous outlying landmarks are mostly built or being built (see the last sect
 
 **Causeway Bay, around Victoria Park and DONKI** · 希慎廣場 Hysan Place · 利園 Lee Garden · 世貿中心 World Trade Centre · 怡和午炮 Noonday Gun · 銅鑼灣避風塘 Causeway Bay Typhoon Shelter · 銅鑼灣天后廟 Tin Hau Temple · 維多利亞公園 the rest of Victoria Park · 渣甸坊 Jardine's Crescent
 
-**Tsim Sha Tsui, around the harbourfront, the Peninsula and Chungking Mansions** · 香港天文台總部 Hong Kong Observatory headquarters · 聖安德烈堂 St Andrew's Church · 九龍公園 Kowloon Park · 香港歷史博物館 Hong Kong Museum of History · 美麗華廣場 Mira Place · 國際廣場 iSQUARE · 海防道臨時街市 Haiphong Road Temporary Market · a block of Nathan Road with its street wall
+**Tsim Sha Tsui, around the harbourfront, the Peninsula and Chungking Mansions** · 海港城 Harbour City · 香港天文台總部 Hong Kong Observatory headquarters · 聖安德烈堂 St Andrew's Church · 九龍公園 Kowloon Park · 香港歷史博物館 Hong Kong Museum of History · 美麗華廣場 Mira Place · 國際廣場 iSQUARE · 海防道臨時街市 Haiphong Road Temporary Market · a block of Nathan Road with its street wall
 
 **Yau Ma Tei and Mong Kok, around the Broadway Cinematheque and the old police station** · 油麻地果欄 Yau Ma Tei Fruit Market · 油麻地天后廟及榕樹頭 Tin Hau Temple and Public Square Street · 女人街（通菜街南段） Ladies' Market · 花園街 Fa Yuen Street · 西洋菜南街 Sai Yeung Choi Street South · 信和中心 Sino Centre · 花墟道 Flower Market Road · 園圃街雀鳥花園 Yuen Po Street Bird Garden
 

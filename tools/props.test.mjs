@@ -15,9 +15,9 @@ async function propsContext(){
 
 // The banyan's close model is mostly leaf cards and the Blender trunk; its detail is in the
 // leaf atlas, the bark and the trunk's shape (docs/props.md).
-const budgets={tree:{map:800,close:42000},bus:{map:800,close:40000},taxi:{map:450,close:20000},minibus:{map:300,close:26000},tram:{map:200,close:26000},
+const budgets={tree:{map:800,close:42000},bus:{map:800,close:40000},taxi:{map:450,close:20000},minibus:{map:300,close:26000},tram:{map:200,close:26000},ferry:{map:1000,close:12000},
   topiary:{map:600,close:18000},pot:{map:200,close:3000}};
-const makers=P=>({tree:(seed,d)=>P.tree({seed},d),bus:(seed,d)=>P.bus({seed},d),taxi:(seed,d)=>P.taxi({seed},d),minibus:(seed,d)=>P.minibus({seed},d),tram:(seed,d)=>P.tram({seed},d),
+const makers=P=>({tree:(seed,d)=>P.tree({seed},d),bus:(seed,d)=>P.bus({seed},d),taxi:(seed,d)=>P.taxi({seed},d),minibus:(seed,d)=>P.minibus({seed},d),tram:(seed,d)=>P.tram({seed},d),ferry:(seed,d)=>P.ferry({seed},d),
   topiary:(seed,d)=>P.topiary({form:"tree",seed,bed:["none","square","round"][seed%3]},d),pot:(seed,d)=>P.topiary({form:"pot",seed},d)});
 const details=[["map","map"],["close","mapExterior"],["close",undefined]];
 
@@ -106,6 +106,18 @@ test("the tram keeps its measured size, its facts and its wire",async()=>{
     assert.deepEqual([tram.userData.prop.number,tram.userData.prop.wrap,tram.userData.prop.to[1]],["25",null,"Happy Valley"]);
   }
   assert.equal(P.tram({seed:2}).userData.prop.dirt,P.tram({seed:2,number:60,wrap:"#45214a"}).userData.prop.dirt);
+});
+
+test("ferries keep their size, their name and the water line",async()=>{
+  const ctx=await propsContext(),P=ctx.HK_PROPS,T=ctx.THREE;
+  for(const [model,length,beam] of [["lamma",28,8],["bay",35,10],["swift",30,8.6],["triple",65,14]])for(const detail of ["map",undefined]){
+    const boat=P.ferry({model,name:"TEST",seed:1},detail),box=new T.Box3().setFromObject(boat),size=box.getSize(new T.Vector3()),name=`${model} ${detail??"close"}`;
+    assert(Math.abs(size.x-length)<.3&&size.z>=beam-.05&&size.z<beam+.9,`${name}: ${size.toArray().map(v=>v.toFixed(2))}`);
+    assert(box.min.y<-.4&&box.min.y>-1,`${name}: the hull starts ${box.min.y.toFixed(2)} m from the water`);
+    assert.deepEqual([boat.userData.prop.name,boat.userData.prop.length],["TEST",length]);
+  }
+  assert.throws(()=>P.ferry({model:"junk"}),/lamma, bay, swift, triple/);
+  assert.equal(P.ferry({seed:4}).userData.prop.dirt,P.ferry({seed:4,name:"TEST"}).userData.prop.dirt);
 });
 
 test("clipped plants keep their stated size, stand on the ground and match between tiers",async()=>{

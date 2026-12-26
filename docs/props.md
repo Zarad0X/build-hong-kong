@@ -31,7 +31,10 @@
 | `street.js`、`street-surfaces.js` | `HK_PROPS.street`：不鏽鋼、壓型鋼板、花崗石鋪地、石塊路面、花崗石；只有近景 | 同上 |
 | `roadside.js`、`roadside-furniture.js` | `HK_PROPS.roadside`：護欄、交通燈、燈柱、投光燈、消防栓、垃圾桶、標線、渠蓋、觸覺磚、舊柏油、磚鋪行人路；只有近景 | 同上 |
 | `weather.js`、`weather-surfaces.js` | `HK_PROPS.weather`：牆和屋頂的水痕、污漬、修補、色差，以及有蓋地方的昏暗；只有近景 | 同上 |
+| `rooms.js`、`rooms-glass.js` | `HK_PROPS.rooms`：窗後的房間、窗簾、百葉、燈和貨架；只有近景 | 同上 |
 | `bus.js` | `HK_PROPS.bus`，以及遠景車殼（Blender 寫進 `<blender map shell>` 標記之間） | 遠景層 |
+| `taxi.js`、`taxi-parts.js` | `HK_PROPS.taxi`：市區紅、新界綠、大嶼山藍的士 | 遠景層是 `taxi.js`（車殼和漆面）；燈、玻璃、車輪、座椅在近景層 |
+| `minibus.js`、`minibus-parts.js` | `HK_PROPS.minibus`：紅頂、綠頂公共小型巴士 | 遠景層是 `minibus.js`（車殼和漆面）；燈、玻璃、車輪、座椅在近景層 |
 | `bus-shell.js`、`bus-parts.js`、`bus-gear.js` | Blender 巴士網格：近景車殼、玻璃、燈、輪、座椅、乘客，由 `studio/tools/hk-bus.py` 生成 | 近景層 |
 
 腳本呼叫了 `HK_PROPS.tree(...)` 卻沒有在 `"props"` 列出，`npm test` 會報錯；列出不存在的種類也會報錯。新增一個種類，就在 `src/shared/props/` 加 `<種類>.js`（只放近景要用的大資料就另加 `<種類>-*.js`），以 `window.HK_PROPS.<種類>=...` 註冊，用 `HK_PROPS.lib` 的工具。
@@ -198,8 +201,11 @@ r.finish("street");
 | `hydrant(x,z,{color})`、`bin(x,z,heading,{color})` | 消防栓（`red` 淡水、`yellow` 鹹水）和垃圾桶 |
 | `line([[x,z],…],{color,width,dash,gap})` | 磨損的路面標線，`white` 或 `yellow` |
 | `cover(x,z,{size,turn})`、`grate(x,z,{turn})`、`tactile(x,z,{count,turn})` | 渠蓋、集水溝格柵、一排黃色觸覺磚 |
+| `fade([[x,z],…],{surface,width,out,ends,side,y,closed})` | 會淡出的地面：貼着 `線` 的一邊是實的，向外 `out` 米內溶進底圖，兩端也淡出；`side` 1 在行進方向右邊，-1 在左邊；`closed:true` 繞輪廓一圈。`surface` 是 `asphalt`、`bricks` 或自己的材質；柏油的車轍會跟着路轉彎 |
 | `asphalt({along,tone,lane})` | 舊柏油：車轍、補過的坑、裂縫；`along` 是行車方向 |
 | `bricks({from,to,size,turn})` | 磚鋪行人路：色差、香口膠、用新磚補過的一塊；`from`、`to` 是線性顏色的範圍 |
+
+地盤邊緣不要硬切：模型的路面、廣場或牆腳停在半空時，用 `fade` 沿邊補一圈，寬 6–9 米已經夠。只補照片看得見或地圖有記錄的路面，不要為了好看加出一條路。
 
 位置、數量和消防栓的顏色要有照片或地圖記錄；歪斜、深淺和污漬由種子決定，所以兩條街不會一樣。路牌、店名和停車牌上的字不在這裏，由地標自己按照片寫。
 
@@ -235,6 +241,39 @@ aged.finish(root);
 
 限制：深過 1.5 米的平面當作屋面，不會在牆上流水；水痕只認得平直的牆，朝向最多十二個，圓柱和弧牆只有其他效果；材質自己的著色器要由 `hk.shader` 建立；一個材質只加一次。
 
+**牆上出現一排深色尖齒**：多半不是水痕，而是「有蓋處變暗」讀到了牆後面的樓板或山坡。平面圖一格約 0.25–0.3 米，取樣點現在離牆一格半，一般斜牆已經沒有問題；牆身比上面的壓頂縮入很多的弧牆仍可能出現，那種牆不要套 `aged`，改在自己的石縫著色器裏加大片深淺。
+
+### `rooms({hk, seed})`
+
+給窗加上窗後的東西：有深度的房間、家具、窗簾、紗簾、捲簾或百葉、開着的燈，外面再反射天空。人一走動，房間會跟着視線移位。照片裏沒有兩扇窗一樣，而一整面同色的窗是模型最容易露餡的地方。
+
+**不增加三角面，也不用貼圖。** 玻璃仍是原來那一片，全部在著色器裏計算；玻璃同時改成不透明，少畫一層，也不用排序。
+
+```js
+// 只在兩個近景模型。遠景照舊用 hk.glass。玻璃要是 MeshStandardMaterial。
+const rooms=window.HK_PROPS.rooms({hk});
+rooms(flatGlass,"home");
+rooms(shopGlass,"shop",{lit:1});
+rooms.finish(root);              // 所有玻璃都放好之後
+rooms.night.value=1;             // 切到夜景時設 1，回到白天設 0
+```
+
+| 種類 | 預設 |
+|---|---|
+| `home` | 住宅：各家窗簾不同，三成拉到兩旁，其餘有紗簾、捲簾、全拉上，少數亮燈 |
+| `hotel` | 酒店：同一套淺色窗簾和紗簾 |
+| `office` | 辦公室：百葉和捲簾停在不同高度，天花有一排排燈盤 |
+| `shop` | 店舖：明亮，三面貨架 |
+| `hall` | 廟宇、教堂、大堂：深而暗，沒有窗簾 |
+
+第三個參數改預設值：`hang` 是四種遮擋各佔多少（拉到兩旁、紗簾、捲簾、全拉上），`cloth` 四種布色，`slats` 捲簾中百葉的比例，`lit` 亮燈的比例，`depth` 房間深度，`wall`、`floor`、`lamp`、`glass` 顏色，`mirror` 正面看的反射，`fill` 家具多少，`cell` 一大片玻璃按多大分成一間間，`city:true` 反射天際線（只給四周真有高樓的大廈；廟、村屋和院子裏的窗不要用）。**比例和顏色是這座樓的事實，要跟照片。**
+
+- `finish` 自己找出每扇窗：同一平面相連的三角形是一扇；中間隔着不超過 14 厘米窗框的兩扇窗門算同一扇，窗簾會連過去。窗框較粗時傳 `{join:.2}`，不想合併傳 `{join:0}`。
+- 一片玻璃比 `cell` 大很多時，會平均分成幾間房。分隔和窗框對不上，就把 `cell` 設成實際的開間和層高。
+- 朝天的玻璃（天窗）只有反射，沒有房間。
+- 需要看穿到真實室內的玻璃（例如已經砌好的大堂）不要用它。
+- 放在 `hk.finish()` 之前，玻璃才會接到窗框的影子。
+
 ### `bus(options, detail)`
 
 | 參數 | 意思 | 沒傳時 |
@@ -250,6 +289,38 @@ aged.finish(root);
 | `ad` | 車身廣告位：0 沒有，1–5 五款自製佔位海報（只有通用字眼，沒有品牌） | 約一半有 |
 | `seed` | 種子：決定以上沒傳的項目，以及漆面深淺、座位上的乘客、污跡花紋 | 0 |
 
+### `taxi(options, detail)`
+
+```js
+const cab=P.taxi({livery:"red",seed:3},detail);cab.position.set(0,0,-3.1);group.add(cab);   // 車頭朝 +X，司機在 +Z
+```
+
+| 參數 | 意思 | 沒傳時 |
+|---|---|---|
+| `livery` | `red` 市區（銀灰車頂）、`green` 新界（白頂）、`blue` 大嶼山（白頂） | 紅或綠，紅較多；藍要自己指定 |
+| `seats` | 車頭車尾的座位牌，4 或 5 | 由種子決定 |
+| `plate` | 車牌字樣，兩行；白底在前，黃底在後 | 由種子決定 |
+| `dirt` | 門檻、輪拱和車尾的路面污跡，0–1 | 0.1–0.5 |
+| `forHire` | 頂燈和擋風玻璃後的「的士」牌亮着 | 約一半 |
+| `driver` | 有沒有司機 | 有 |
+
+**選哪一種**：市區和新界的士只在各自的營業範圍出現，藍色只在大嶼山和機場一帶。地標在港島、九龍用 `red`，不要為了顏色好看混着放。車身不畫廣告、車會名稱和廠徽。
+
+### `minibus(options, detail)`
+
+```js
+const plb=P.minibus({roof:"red",to:["旺角","MONG KOK"],seed:2},detail);plb.position.set(6,0,-3.1);group.add(plb);   // 車頭朝 +X，車門在 -Z
+```
+
+| 參數 | 意思 | 沒傳時 |
+|---|---|---|
+| `roof` | `red` 紅色小巴（沒有固定路線）、`green` 綠色專線小巴 | 紅較多 |
+| `route`、`to` | 站牌箱的路線號和目的地 `[中文, 英文]` | 照片裏見過的幾個 |
+| `wrap` | 車身廣告的底色；車門、窗框和車頂不變。不畫商戶名稱 | 沒有，米黃色 |
+| `plate`、`seats`、`dirt`、`driver` | 車牌、座位數、污跡 0–1、司機 | 種子；19；0.15–0.75；有 |
+
+綠色專線小巴的路線號、目的地要查地標門前真有的路線，不要用預設值；查不到就用紅頂。
+
 `HK_PROPS.triangles(object)` 數三角面。`HK_PROPS.species`、`banyanForms`、`busModels`、`liveries` 列出可用的名字。
 
 ## 面數
@@ -260,6 +331,8 @@ aged.finish(root);
 | 修剪街樹 | 380–490 | 約 0.7–1.3 萬，隨樹冠大小、樹幹數和樹池 |
 | 盆栽圓球灌木 | 130 | 約 1,900–2,300 |
 | 雙層巴士 | 716 | 2.7–3.7 萬，隨乘客和廣告 |
+| 的士 | 約 430 | 約 1.9 萬 |
+| 小巴 | 約 240 | 約 1.5 萬 |
 
 `npm test`（`tools/props.test.mjs`）檢查決定性、不同種子確實不同、明確參數被保留、按需載入（共用包裏沒有道具，載入樹不會載入巴士）、Blender 樹幹能解碼、頂部沒有高出分叉的根條、主枝接口以外的部分都在接口半徑內，管狀體的面朝外（用單面材質時看得到近側的壁），以及這些上限（樹 800 / 42,000，修剪街樹 600 / 18,000，盆栽 200 / 3,000，巴士 800 / 40,000）。近景的細節主要在葉片貼圖、樹皮和樹幹的形狀，不在面數。它也檢查 `bus-*.js`：每個檔案不超過 400 KB，每個工廠能載入，座標有限，法線是單位長度，UV 在 0–1 內；修剪植物的高、寬、冠底符合傳入的值，枝條不穿出樹冠，而且不會載入老榕樹；老榕樹的輸出和記錄的數值一致（有意改榕樹時，看過 gallery 再更新）；以及只載入巴士的遠景層時，遠景巴士照樣能建，近景會報錯說要載入近景層。
 
@@ -298,6 +371,31 @@ BLENDER_BIN=/path/to/blender npm run props -- rebuild   # 在臨時資料夾重�
 **還沒做到的**：沒有真正的兩軸車身（香港的 Enviro500 MMC 都是三軸）；沒有 2020 年後的新款車頭；車身沒有公司標誌和 ENVIRO500 字樣，廣告是自製佔位；車廂只有座位、扶手、樓梯和企柱。
 
 三個 `bus-*.js` 只隨近景層下載，`bus.js`（含遠景車殼）隨遠景層下載；都不在共用包裏。
+
+## 的士
+
+**車型**：豐田 Crown Comfort，1990 年代末起香港最多的的士。長 4.695 米、闊 1.695 米、軸距 2.785 米。新一代的混能的士（車身較高）還沒有做。
+
+**來源**（Wikimedia Commons，只在本地參考，不提交）：
+
+- [HK Toyota Comfort Green Taxi](https://commons.wikimedia.org/wiki/File:HK_Toyota_Comfort_Green_Taxi.jpg)，2008 年，側面：輪廓、窗位、門縫、防撞條
+- [Urban Taxi Toyota Comfort VV9455 2024-05-30](https://commons.wikimedia.org/wiki/File:(HKG-Hong_Kong)_Urban_Taxi_Toyota_Comfort_VV9455_2024-05-30.jpg)，2024 年，車頭：格柵、頭燈、保險槓、座位牌
+- [Toyota Crown Comfort Red Taxi Front Rear](https://commons.wikimedia.org/wiki/File:Toyota_Crown_Comfort_Red_Taxi_Front_Rear.jpg)，2017 年，車尾：尾燈、車牌、後窗
+- [HE9991 (Hong Kong Lantau Taxi) 22-05-2020](https://commons.wikimedia.org/wiki/File:HE9991(Hong_Kong_Lantau_Taxi)_22-05-2020.jpg)，2020 年，大嶼山的藍色
+
+**做法**：沒有用 Blender。車身和車廂各是一圈從上面看的輪廓，沿側面剖線升起，再在頂上合攏，所以遠景和近景是同一個形狀，只是分段不同。車門、窗框、字樣畫在貼圖上，車窗和輪拱從貼圖挖空；燈、格柵、保險槓是貼着車身曲面、微微凸起的面。整個近景只有約 42 KB 程式，沒有網格檔。做其他房車、輕型貨車可以沿用這個辦法。
+
+## 小巴
+
+**車型**：豐田 Coaster 2017 年起的長身款，19 座。長 6.99 米、闊 2.08 米、軸距 3.935 米。較舊的 16 座短身款還沒有做。
+
+**來源**（Wikimedia Commons，只在本地參考，不提交）：
+
+- [New Red Public Light Bus 26-01-2018](https://commons.wikimedia.org/wiki/File:New_Red_Public_Light_Bus_26-01-2018.jpg)，車頭和右側：窗位、站牌箱、格柵、頭燈
+- [WT2489 Hong Kong Island 22 10-09-2020](https://commons.wikimedia.org/wiki/File:WT2489_Hong_Kong_Island_22_10-09-2020.jpg)，日間的米黃色和綠色、站牌箱上的字
+- [YZ7069 New Territories GMB 59S(Rear) 20-07-2024](https://commons.wikimedia.org/wiki/File:YZ7069_New_Territories_GMB_59S(Rear)_20-07-2024.jpg)，車尾、左側車門
+
+**做法**和的士一樣，但整部車只有一層車殼：從下到上十二圈輪廓，窗和輪拱從貼圖挖空。
 
 ## 改生成器之前
 

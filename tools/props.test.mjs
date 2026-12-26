@@ -15,9 +15,9 @@ async function propsContext(){
 
 // The banyan's close model is mostly leaf cards and the Blender trunk; its detail is in the
 // leaf atlas, the bark and the trunk's shape (docs/props.md).
-const budgets={tree:{map:800,close:42000},bus:{map:800,close:40000},
+const budgets={tree:{map:800,close:42000},bus:{map:800,close:40000},taxi:{map:450,close:20000},minibus:{map:300,close:26000},
   topiary:{map:600,close:18000},pot:{map:200,close:3000}};
-const makers=P=>({tree:(seed,d)=>P.tree({seed},d),bus:(seed,d)=>P.bus({seed},d),
+const makers=P=>({tree:(seed,d)=>P.tree({seed},d),bus:(seed,d)=>P.bus({seed},d),taxi:(seed,d)=>P.taxi({seed},d),minibus:(seed,d)=>P.minibus({seed},d),
   topiary:(seed,d)=>P.topiary({form:"tree",seed,bed:["none","square","round"][seed%3]},d),pot:(seed,d)=>P.topiary({form:"pot",seed},d)});
 const details=[["map","map"],["close","mapExterior"],["close",undefined]];
 
@@ -366,6 +366,29 @@ test("weathering lies over another surface, keeps its program apart and stays of
   assert.throws(()=>aged(new T.MeshStandardMaterial(),"marble"),/plaster, concrete/);
   const map=await atlasContext();await map.HK_LOADER.loadProps(["weather"],"map");
   assert.throws(()=>map.HK_PROPS.weather({}),/close detail only/);
+});
+
+test("rooms find each window, join its leaves and leave the panes light",async()=>{
+  const ctx=await propsContext(),T=ctx.THREE,hk=ctx.makeHKFinishes(new T.Group(),undefined),rooms=ctx.HK_PROPS.rooms({hk});
+  const sheet=(...boxes)=>{const p=[],n=[];for(const [x0,x1,y0,y1] of boxes){p.push(x0,y0,0,x1,y0,0,x1,y1,0,x0,y0,0,x1,y1,0,x0,y1,0);for(let i=0;i<6;i++)n.push(0,0,1);}
+    const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setAttribute("normal",new T.Float32BufferAttribute(n,3));return g;};
+  const glass=rooms(new T.MeshStandardMaterial({transparent:true,opacity:.4,metalness:.9}),"home");
+  assert.equal(glass.transparent,false);assert.equal(glass.metalness,0);
+  // Two leaves with a bar of 6 cm between them are one window; the next window is .5 m away.
+  const root=new T.Group(),mesh=new T.Mesh(sheet([0,.7,0,1.2],[.76,1.46,0,1.2],[1.96,2.66,0,1.2]),glass);mesh.rotation.y=.7;root.add(mesh);
+  assert.equal(rooms.finish(root).windows,2);
+  const at=(name,i)=>Array.from(mesh.geometry.attributes[name].array.slice(i*3,i*3+3)).map(v=>+v.toFixed(3));
+  assert.deepEqual(at("roomMid",0),[.73,.6,0]);assert.deepEqual(at("roomMid",6),[.73,.6,0]);assert.deepEqual(at("roomAlong",0),[.73,0,0]);assert.deepEqual(at("roomUp",0),[0,.6,0]);assert.deepEqual(at("roomMid",12),[2.31,.6,0]);
+  // Copies count one by one, a box has a pane on each side, and level glass holds no room.
+  const many=new T.Group(),copies=new T.InstancedMesh(new T.BoxGeometry(1,1,.04),glass,3);for(let i=0;i<3;i++)copies.setMatrixAt(i,new T.Matrix4().makeTranslation(i*3,0,0));many.add(copies);
+  many.add(new T.Mesh(new T.PlaneGeometry(4,4).rotateX(-Math.PI/2),glass));assert.equal(rooms.finish(many).windows,6);
+  // Neighbours round a bend share corners in an indexed sheet, but not a room.
+  const bend=new T.Group(),round=new T.Mesh(new T.CylinderGeometry(5,5,3,12,1,true),glass);bend.add(round);assert.equal(rooms.finish(bend).windows,12);
+  assert(round.geometry.attributes.roomMid.array.every(Number.isFinite));
+  const s={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <opaque_fragment>"};glass.onBeforeCompile(s);
+  assert.equal(s.fragmentShader.match(/uniform mat4 hkLocal/g).length,1);assert(!/undefined|NaN|\[object/.test(s.vertexShader+s.fragmentShader));
+  assert.throws(()=>rooms(new T.MeshStandardMaterial(),"cave"),/home, hotel/);assert.throws(()=>rooms(new T.MeshBasicMaterial()),/MeshStandardMaterial/);
+  const map=await atlasContext();await map.HK_LOADER.loadProps(["rooms"],"map");assert.throws(()=>map.HK_PROPS.rooms({}),/close detail only/);
 });
 
 test("grove plants are seeded, stay light, and their leaves are of a natural size",async()=>{

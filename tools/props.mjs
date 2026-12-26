@@ -197,6 +197,9 @@ const pages={
     const b=new T.Mesh(new T.BoxGeometry(16,7,12),new T.MeshStandardMaterial({color:0xb7a48e,roughness:.9}));b.position.set(-4,3.5,-4);scene.add(b);shadows(b);
     fitShadow(key,new T.Box3(new T.Vector3(-20,0,-20),new T.Vector3(20,9,20)));
     const camera=new T.PerspectiveCamera(46,1.9,.1,400);camera.position.set(26,17,34);camera.lookAt(0,0,2);renderer.render(scene,camera);return canvas.toDataURL();})()`,
+  // Minibuses on asphalt. buses: [options, x, z, turn].
+  minibus:(buses,position,target,fov=34)=>pages.taxi(buses,position,target,fov).replace("P.taxi(","P.minibus("),
+  minibusGrid:detail=>pages.taxiGrid(detail).replace("P.taxi(","P.minibus(").replace("prop.livery","prop.roof"),
   // Walls of windows with rooms behind them. rows: [kind, across, up, width, height, wall colour, frame colour].
   rooms:(kind,eye,look,fov=40,night=0,over={})=>`(()=>{${renderer}
     const NIGHT=${night},{canvas,renderer,scene,key}=stage(1900,1000,{night:NIGHT>0});scene.background=new T.Color(NIGHT?"#0b1220":"#c3d2d8");scene.add(ground(120));
@@ -398,6 +401,8 @@ async function gallery(){
       ["taxi-front",pages.taxi([[{seed:3,livery:"red",plate:"VV 9455"},0,0]],"5.0,1.45,3.5","0,.72,0")],["taxi-side",pages.taxi([[{seed:5,livery:"green",plate:"DA 6086"},0,0]],"1.5,1.5,-6.2","0,.72,0",42)],
       ["taxi-rear",pages.taxi([[{seed:4,livery:"red",plate:"KX 3816",seats:5},0,0]],"-4.4,1.7,-3.3","-.1,.72,0")],["taxi-rank",pages.taxi([[{seed:1,livery:"red"},0,0],[{seed:2,livery:"green"},0,3.2],[{seed:6,livery:"blue"},0,6.4]],"9,3.4,14","0,.6,3",32)],
       ["taxi-far",pages.taxi([[{seed:1,detail:"map"},0,0],[{seed:3,detail:"map"},0,3.2,3.14]],"6,2.6,9","0,.6,1.6",36)],["taxi-wheel",pages.taxi([[{seed:3,livery:"red"},0,0]],"3.4,.9,2.6","1.2,.6,.6",38)],["taxi-grid-map",pages.taxiGrid("map")],["taxi-grid",pages.taxiGrid()],
+      ["minibus-front",pages.minibus([[{seed:3,roof:"red"},0,0]],"9.2,1.6,5.2","0,1.3,0",36)],["minibus-side",pages.minibus([[{seed:4,roof:"green",route:"22",to:["薄扶林花園","PFL GARDEN"]},0,0]],"6.5,1.8,-7.5","0,1.3,0",42)],["minibus-rear",pages.minibus([[{seed:5,roof:"green"},0,0]],"-7.6,1.9,-5","0,1.3,0",38)],
+      ["minibus-far",pages.minibus([[{seed:1,roof:"red",detail:"map"},0,0],[{seed:2,roof:"green",detail:"map"},0,3.6,3.14]],"11,4,13","0,1.1,1.8",34)],["minibus-grid",pages.minibusGrid()],["minibus-grid-map",pages.minibusGrid("map")],
       ["rooms-home",pages.rooms("home","5,6,15","0,7.5,0",48)],["rooms-home-near",pages.rooms("home","-1.2,1.7,3.4",".2,2.2,0",50)],["rooms-home-night",pages.rooms("home","5,6,15","0,7.5,0",48,1)],["rooms-hotel",pages.rooms("hotel","-6,5,15","0,6,0",46)],
       ["rooms-office",pages.rooms("office","9,5,17","0,8,0",50)],["rooms-shop",pages.rooms("shop","-3,1.7,7","1,1.7,0",56)],["rooms-hall",pages.rooms("hall","-2.4,1.7,6","0,1.7,0",56)],["rooms-far",pages.rooms("home","60,20,110","0,8,0",16)],
       ["ground-fade",pages.fade],["roadside-all",pages.roadside("2,3.2,13","0,1.2,-3",64)],["roadside-near",pages.roadside("3.2,1.65,7.2","7.4,1.3,1",62)],["roadside-seed",pages.roadside("2,3.2,13","0,1.2,-3",64,"other")],

@@ -23,6 +23,9 @@ window.HK_PROPS.grove = window.HK_PROPS.grove || (() => {
   const SHRUBS = { green: [.8, .9, .66], light: [1.1, 1.14, .62], dark: [.5, .62, .5], purple: [1, 1, 1], striped: [1, 1, 1] };
   const pick = (kinds, kind, what) => { if (!kinds[kind]) throw new Error(`HK_PROPS.grove: no ${what} "${kind}". Known: ${Object.keys(kinds).join(", ")}.`); return kinds[kind]; };
 
+  // Colour of one plant after a dated photograph: [red, green, blue] factors on the kind's own tone. [1.2, .95, .95] greys a green.
+  const tinted = (K, tint) => !tint ? K : Array.isArray(K) ? K.map((v, i) => v * tint[i]) : { ...K, tone: K.tone.map((v, i) => v * tint[i]) };
+
   // The far tier: solid lumps in the crown's own colours, 30 to 120 triangles a plant.
   const unit = (x, y, z) => { const n = Math.hypot(x, y, z) || 1; return [x / n, y / n, z / n]; };
   const GREEN = [.078, .125, .043], PLUM = [.1, .035, .05];
@@ -43,15 +46,15 @@ window.HK_PROPS.grove = window.HK_PROPS.grove || (() => {
       for (let i = 0; i < 4; i++) { const a = first + i, d = first + (i + 1) % 4; b.tri(a, a + 4, d); b.tri(d, a + 4, d + 4); }
     };
     return {
-      tree(x, y, z, height, { kind = "camphor", spread, seed: s = 0 } = {}) {
-        const K = pick(TREES, kind, "tree"), r = r0("tree" + s), R = (spread ?? height * K.wide) / 2, depth = height * K.crown, y0 = y + height - depth;
+      tree(x, y, z, height, { kind = "camphor", spread, tint, seed: s = 0 } = {}) {
+        const K = tinted(pick(TREES, kind, "tree"), tint), r = r0("tree" + s), R = (spread ?? height * K.wide) / 2, depth = height * K.crown, y0 = y + height - depth;
         post(x, y, y0 + depth * .4, z, height * .02 + .05, K.bark.map(v => v * .5));
         if (kind === "terminalia") { for (let i = 0; i < 3; i++) lump(x, y0 + depth * (.16 + i * .3), z, R * (1 - i * .24), depth * .13, R * (1 - i * .24), K.tone, s + i); return; }
         const n = R > 3 ? 3 : 2, a0 = r() * TAU;
         for (let i = 0; i < n; i++) { const a = a0 + i / n * TAU, d = R * .32; lump(x + Math.cos(a) * d, y0 + depth * (.52 + .1 * (r() - .5)), z + Math.sin(a) * d, R * .68, depth * .49, R * .68, K.tone, s * 3 + i); }
       },
-      palm(x, y, z, height, { kind = "royal", reach, seed: s = 0 } = {}) {
-        const K = pick(PALMS, kind, "palm"), r = r0("palm" + s), L = reach ?? K.reach, a0 = r() * TAU, n = 9;
+      palm(x, y, z, height, { kind = "royal", reach, tint, seed: s = 0 } = {}) {
+        const K = tinted(pick(PALMS, kind, "palm"), tint), r = r0("palm" + s), L = reach ?? K.reach, a0 = r() * TAU, n = 9;
         post(x, y, y + height, z, height * K.girth * .5 + .05, K.bark.map(v => v * .6));
         for (let i = 0; i < n; i++) {
           const a = a0 + i / n * TAU, c = Math.cos(a), q = Math.sin(a), lift = i % 2 ? .34 : .08, drop = i % 2 ? .1 : -.42, w = kind === "fan" ? .5 : .26, col = paint(K.tone, .8 + .5 * r());
@@ -60,12 +63,12 @@ window.HK_PROPS.grove = window.HK_PROPS.grove || (() => {
           for (const under of [0, 1]) { const v = at.map(t => b.vert(...t, under ? col.map(k => k * .72) : col, 0, 0, [0, 1, 0])), [i1, i2] = under ? [2, 1] : [1, 2]; b.tri(v[0], v[i1], v[i2]); b.tri(v[3], v[i2], v[i1]); }
         }
       },
-      shrubs(points, { height = .9, width = 1.2, kind = "green", seed: s = 0 } = {}) {
-        const tone = pick(SHRUBS, kind, "shrub"), base = kind === "purple" ? PLUM : GREEN;
+      shrubs(points, { height = .9, width = 1.2, kind = "green", tint, seed: s = 0 } = {}) {
+        const tone = tinted(pick(SHRUBS, kind, "shrub"), tint), base = kind === "purple" ? PLUM : GREEN;
         along(points, Math.max(1.6, width * 1.4), (x, y, z, i) => lump(x, y + height * .4, z, width * .8, height * .62, width * .8, tone, s + i * 7, base, 0));
       },
-      cover(points, { y = 0, height = .35, kind = "green", seed: s = 0 } = {}) {
-        const tone = pick(SHRUBS, kind, "shrub"), base = kind === "purple" ? PLUM : GREEN, shape = T.ShapeUtils.triangulateShape(points.map(([px, pz]) => new T.Vector2(px, pz)), []), first = b.size;
+      cover(points, { y = 0, height = .35, kind = "green", tint, seed: s = 0 } = {}) {
+        const tone = tinted(pick(SHRUBS, kind, "shrub"), tint), base = kind === "purple" ? PLUM : GREEN, shape = T.ShapeUtils.triangulateShape(points.map(([px, pz]) => new T.Vector2(px, pz)), []), first = b.size;
         for (const [px, pz] of points) b.vert(px, y + height * .7, pz, paint(tone, .8 + .3 * noise3(px, s, pz, 3), base), 0, 0, [0, 1, 0]);
         for (const [i, j, k] of shape) { const [A, B, C] = [points[i], points[j], points[k]], up = (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0]) < 0; b.tri(first + i, first + (up ? j : k), first + (up ? k : j)); }
       },
@@ -90,5 +93,5 @@ window.HK_PROPS.grove = window.HK_PROPS.grove || (() => {
     if (!make.close) throw new Error("HK_PROPS.grove: the close plants are not loaded. Call it with detail \"map\" in a map script.");
     return make.close(options);
   };
-  return Object.assign(make, { TREES, PALMS, SHRUBS, pick, along });
+  return Object.assign(make, { TREES, PALMS, SHRUBS, pick, tinted, along });
 })();

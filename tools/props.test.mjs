@@ -387,6 +387,9 @@ test("rooms find each window, join its leaves and leave the panes light",async()
   assert(round.geometry.attributes.roomMid.array.every(Number.isFinite));
   const s={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <opaque_fragment>"};glass.onBeforeCompile(s);
   assert.equal(s.fragmentShader.match(/uniform mat4 hkLocal/g).length,1);assert(!/undefined|NaN|\[object/.test(s.vertexShader+s.fragmentShader));
+  // A seed may be a name, as in the other kits; a number that is not one would paint every room black.
+  const seedOf=seed=>{const own=ctx.makeHKFinishes(new T.Group(),undefined),q=ctx.HK_PROPS.rooms({hk:own,seed})(new T.MeshStandardMaterial(),"shop"),s={uniforms:{},vertexShader:"#include <common>\n#include <project_vertex>",fragmentShader:"#include <common>\n#include <opaque_fragment>"};q.onBeforeCompile(s);return s.uniforms.rSeed.value;};
+  assert.equal(seedOf(18),18);assert.ok(Number.isInteger(seedOf("a street"))&&seedOf("a street")!==seedOf("a square"));
   assert.throws(()=>rooms(new T.MeshStandardMaterial(),"cave"),/home, hotel/);assert.throws(()=>rooms(new T.MeshBasicMaterial()),/MeshStandardMaterial/);
   const map=await atlasContext();await map.HK_LOADER.loadProps(["rooms"],"map");assert.throws(()=>map.HK_PROPS.rooms({}),/close detail only/);
 });
@@ -404,6 +407,12 @@ test("grove plants are seeded, stay light, and their leaves are of a natural siz
     if(!detail)assert.equal(leafCards(ctx,a).share,0);
   }
   assert.throws(()=>grow(k=>k.palm(0,0,0,9,{kind:"plastic"})),/no palm "plastic"/);
+  // A tint changes the colour of a plant in both tiers and nothing else.
+  const read=(root,name)=>{const all=[];root.traverse(o=>{if(o.isMesh)all.push(...o.geometry.attributes[name].array);});return all.join();};
+  for(const plant of [(k,tint)=>k.tree(0,0,0,11,{tint}),(k,tint)=>k.palm(0,0,0,6,{kind:"fan",tint}),(k,tint)=>k.shrubs([[0,0],[6,1]],{tint}),(k,tint)=>k.cover([[0,0],[4,0],[4,3],[0,3]],{tint})])for(const detail of [undefined,"map"]){
+    const plain=grow(k=>plant(k),detail),even=grow(k=>plant(k,[1,1,1]),detail),grey=grow(k=>plant(k,[1.2,.9,.9]),detail);
+    assert.equal(read(plain,"color"),read(even,"color"));assert.notEqual(read(plain,"color"),read(grey,"color"));assert.equal(read(plain,"position"),read(grey,"position"));
+  }
 });
 
 test("leaf cards blown up to fill a crown are found, whatever places or scales them",async()=>{

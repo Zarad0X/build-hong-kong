@@ -10,6 +10,8 @@
 // on come from the window's place, so no two are alike and every visit is the same.
 window.HK_PROPS.rooms = function({ hk, seed = 1 }) {
   const T = window.THREE;
+  // A name does as well as a number; the shader needs a small number.
+  if (!Number.isFinite(seed)) seed = Math.floor(window.HK_PROPS.lib.rng(String(seed) + ":rooms")() * 97) + 1;
   // hang: share of windows with [side curtains, a sheer, a blind, curtains drawn]; the others are bare.
   // cell: a wider or taller sheet of glass is divided into rooms of about this size. depth: of the room.
   // lit: share with the light on. mirror: reflection seen square on. fill: furniture. shelves: goods on the walls.

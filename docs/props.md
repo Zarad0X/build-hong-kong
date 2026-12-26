@@ -150,12 +150,14 @@ g.plant("heritage");
 
 | 方法 | 種甚麼 | 近景面數 | 遠景面數 |
 |---|---|---|---|
-| `tree(x,y,z,高,{kind,spread,lean,thin,seed})` | `camphor` 濃密圓冠、`acacia` 疏葉圓冠、`flame` 鳳凰木傘冠、`terminalia` 小葉欖仁分層、`paperbark` 白千層窄冠 | 約 800–2,200 | 約 170–250 |
+| `tree(x,y,z,高,{kind,spread,lean,thin,tint,seed})` | `camphor` 濃密圓冠、`acacia` 疏葉圓冠、`flame` 鳳凰木傘冠、`terminalia` 小葉欖仁分層、`paperbark` 白千層窄冠 | 約 800–2,200 | 約 170–250 |
 | 同上，疏冠 | `veteran` 主枝外露的老樹、`slender` 多幹高瘦樹；看得到枝條和天空 | 約 2,500–4,500 | 約 250 |
-| `palm(x,y,z,高,{kind,reach,lean,seed})` | `royal` 王棕、`fan` 蒲葵一類扇葉、`date` 海棗一類密羽葉 | 約 600–1,200 | 約 40 |
-| `shrubs(線,{height,width,kind,seed})` | 一排灌木；`kind`：`green`、`light`、`dark`、`purple`、`striped`（花葉條狀） | 每米約 100 | 每米約 15 |
-| `cover(輪廓,{y,height,kind,density,seed})` | 花槽裏的地被，`kind` 同上 | 每平方米約 27 | 只有一塊面 |
+| `palm(x,y,z,高,{kind,reach,lean,tint,seed})` | `royal` 王棕、`fan` 蒲葵一類扇葉、`date` 海棗一類密羽葉 | 約 600–1,200 | 約 40 |
+| `shrubs(線,{height,width,kind,tint,seed})` | 一排灌木；`kind`：`green`、`light`、`dark`、`purple`、`striped`（花葉條狀） | 每米約 100 | 每米約 15 |
+| `cover(輪廓,{y,height,kind,density,tint,seed})` | 花槽裏的地被，`kind` 同上 | 每平方米約 27 | 只有一塊面 |
 | `clip(點,法線,大小,顏色,r)` | 一片貼着修剪面的小葉，用來蓋滿圓球盆栽或綠籬；只有近景 | 2 | — |
+
+**顏色跟照片。** 每個品種有一個中性的底色；照片裏偏灰、偏黃或偏深時填 `tint:[紅,綠,藍]`，是底色的倍數，近景遠景一起變。`[1.2,.95,.95]` 變灰、`[1.2,1.05,.7]` 偏黃、`[.75,.75,.8]` 變深。不填就是底色。
 
 先看有日期的照片，再選樹型、高度和冠幅：同一地點的樹，疏密往往差很遠。葉片大小已經固定，樹冠大了會自動加葉，不要放大葉片。有氣根的老榕樹用 `tree`，修剪成圓頂的用 `topiary`，細看的花園用 `garden`。
 

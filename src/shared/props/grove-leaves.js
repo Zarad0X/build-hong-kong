@@ -4,7 +4,7 @@
 // Never enlarge the cards to fill a crown: the leaves grow with them. Ask for a larger spread instead.
 window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
   const { T, rng, noise3, painted, foliage, builder, tube, bezier, clamp, mix, once, TAU } = window.HK_PROPS.lib;
-  const { TREES, PALMS, SHRUBS, pick, along } = window.HK_PROPS.grove;
+  const { TREES, PALMS, SHRUBS, pick, tinted, along } = window.HK_PROPS.grove;
   const V = (x, y, z) => new T.Vector3(x, y, z), SIZE = 2048, U = 256;
   const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
   // [column, row, width, height] in units of 256 pixels; metres: the width a card of it may have.
@@ -94,8 +94,8 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
   const limb = (into, pts, r0, r1, sides, col) => tube(into, pts, t => mix(r0, r1, Math.pow(t, .8)), sides, typeof col === "function" ? col : () => col, { uRepeat: Math.max(1, Math.round(r0 * 9)), vScale: 1.8 });
   const jit = r => V(r() - .5, r() - .5, r() - .5);
 
-  function tree(x, y, z, height, { kind = "camphor", spread, lean = .04, thin = 0, seed: s = 0 } = {}) {
-    const K = pick(TREES, kind, "tree"), r = near("tree" + kind + s), R = (spread ?? height * K.wide * (.88 + .24 * r())) / 2, depth = height * K.crown, y0 = y + height - depth, la = r() * TAU;
+  function tree(x, y, z, height, { kind = "camphor", spread, lean = .04, thin = 0, tint, seed: s = 0 } = {}) {
+    const K = tinted(pick(TREES, kind, "tree"), tint), r = near("tree" + kind + s), R = (spread ?? height * K.wide * (.88 + .24 * r())) / 2, depth = height * K.crown, y0 = y + height - depth, la = r() * TAU;
     const hue = [.92 + .16 * r(), .94 + .12 * r(), .86 + .24 * r()], at = t => V(x + Math.cos(la) * lean * height * t * t, y + height * t, z + Math.sin(la) * lean * height * t * t), g = height * .017 + .03;
     const bark = p => { const k = (.72 + .4 * noise3(p.x * 4, p.y * 3, p.z * 4, 3)) * (.7 + .3 * smooth(y, y + .6, p.y)); return K.bark.map(v => v * k); };
     const mid = at(1 - K.crown * .5), leafAt = (p, out, k, cell = K.leaf, flat = 0, scale = 1) => {
@@ -163,8 +163,8 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
     }
   }
 
-  function palm(x, y, z, height, { kind = "royal", reach, lean = .02, seed: s = 0 } = {}) {
-    const K = pick(PALMS, kind, "palm"), r = near("palm" + kind + s), L = (reach ?? K.reach) * (.92 + .16 * r()), la = r() * TAU, g = height * K.girth * .5 + .07, at = t => V(x + Math.cos(la) * lean * height * t * t, y + height * t, z + Math.sin(la) * lean * height * t * t);
+  function palm(x, y, z, height, { kind = "royal", reach, lean = .02, tint, seed: s = 0 } = {}) {
+    const K = tinted(pick(PALMS, kind, "palm"), tint), r = near("palm" + kind + s), L = (reach ?? K.reach) * (.92 + .16 * r()), la = r() * TAU, g = height * K.girth * .5 + .07, at = t => V(x + Math.cos(la) * lean * height * t * t, y + height * t, z + Math.sin(la) * lean * height * t * t);
     const bark = p => { const k = (.8 + .3 * noise3(p.x * 5, p.y * 3, p.z * 5, 6)) * (.74 + .26 * smooth(y, y + .5, p.y)); return K.bark.map(v => v * k); }, top = at(1);
     // Royal palms swell a little half way up and end in a smooth green crownshaft.
     const girth = t => kind === "royal" ? g * (.82 + .3 * Math.sin(Math.PI * clamp(t * 1.15)) - .22 * t + .3 * Math.pow(1 - clamp(t * 9), 2)) : g * (1 - .22 * t + .35 * Math.pow(1 - clamp(t * 7), 2));
@@ -202,8 +202,8 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
     for (const [k, v] of [[.72, .74], [1, 0]]) for (let i = 0; i < n; i++) { const a = i / n * TAU + v; wood.vert(x + Math.cos(a) * w * k, y + h * v, z + Math.sin(a) * w * k, col); }
     for (let i = 0; i < n; i++) { const j = (i + 1) % n; wood.tri(first, first + 1 + j, first + 1 + i); wood.tri(first + 1 + i, first + 1 + j, first + 1 + n + i); wood.tri(first + 1 + j, first + 1 + n + j, first + 1 + n + i); }
   };
-  function shrubs(points, { height = .9, width = 1.2, kind = "green", seed: s = 0 } = {}) {
-    const base = pick(SHRUBS, kind, "shrub"), r = near("shrubs" + kind + s), cell = cellOf(kind);
+  function shrubs(points, { height = .9, width = 1.2, kind = "green", tint, seed: s = 0 } = {}) {
+    const base = tinted(pick(SHRUBS, kind, "shrub"), tint), r = near("shrubs" + kind + s), cell = cellOf(kind);
     along(points, Math.min(.8, width * .55), (x, y, z) => {
       const h = height * (.72 + .5 * noise3(x * .7, s, z * .7, 31)), w = width / 2 * (.85 + .3 * r()), n = Math.max(5, Math.round((w * 2 + h) * 9.5)), hue = .86 + .28 * noise3(x * .5, z * .5, s, 12);
       body(x, y - .02, z, w * .66, h * .56, kind === "purple" ? [.05, .02, .026] : [.036, .06, .022]);
@@ -215,8 +215,8 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
     });
   }
   // Low planting over a bed given by its outline [[x, z], ...].
-  function cover(points, { y = 0, height = .35, kind = "green", density = 1, seed: s = 0 } = {}) {
-    const base = pick(SHRUBS, kind, "shrub"), r = near("cover" + kind + s), cell = cellOf(kind), xs = points.map(p => p[0]), zs = points.map(p => p[1]), step = .27 / Math.sqrt(density);
+  function cover(points, { y = 0, height = .35, kind = "green", density = 1, tint, seed: s = 0 } = {}) {
+    const base = tinted(pick(SHRUBS, kind, "shrub"), tint), r = near("cover" + kind + s), cell = cellOf(kind), xs = points.map(p => p[0]), zs = points.map(p => p[1]), step = .27 / Math.sqrt(density);
     const inside = (x, z) => { let on = false; for (let i = 0, j = points.length - 1; i < points.length; j = i++) { const [a, b] = points[i], [c, d] = points[j]; if (b > z !== d > z && x < (c - a) * (z - b) / (d - b) + a) on = !on; } return on; };
     const first = wood.size, soil = kind === "purple" ? [.05, .024, .026] : [.042, .066, .026]; for (const [px, pz] of points) wood.vert(px, y + .015, pz, soil);
     for (const [i, j, k] of T.ShapeUtils.triangulateShape(points.map(q => new T.Vector2(...q)), [])) { const [A, B, C] = [points[i], points[j], points[k]], up = (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0]) < 0; wood.tri(first + i, first + (up ? j : k), first + (up ? k : j)); }

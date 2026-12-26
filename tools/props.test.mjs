@@ -407,6 +407,12 @@ test("grove plants are seeded, stay light, and their leaves are of a natural siz
     if(!detail)assert.equal(leafCards(ctx,a).share,0);
   }
   assert.throws(()=>grow(k=>k.palm(0,0,0,9,{kind:"plastic"})),/no palm "plastic"/);
+  // A tint changes the colour of a plant in both tiers and nothing else.
+  const read=(root,name)=>{const all=[];root.traverse(o=>{if(o.isMesh)all.push(...o.geometry.attributes[name].array);});return all.join();};
+  for(const plant of [(k,tint)=>k.tree(0,0,0,11,{tint}),(k,tint)=>k.palm(0,0,0,6,{kind:"fan",tint}),(k,tint)=>k.shrubs([[0,0],[6,1]],{tint}),(k,tint)=>k.cover([[0,0],[4,0],[4,3],[0,3]],{tint})])for(const detail of [undefined,"map"]){
+    const plain=grow(k=>plant(k),detail),even=grow(k=>plant(k,[1,1,1]),detail),grey=grow(k=>plant(k,[1.2,.9,.9]),detail);
+    assert.equal(read(plain,"color"),read(even,"color"));assert.notEqual(read(plain,"color"),read(grey,"color"));assert.equal(read(plain,"position"),read(grey,"position"));
+  }
 });
 
 test("leaf cards blown up to fill a crown are found, whatever places or scales them",async()=>{

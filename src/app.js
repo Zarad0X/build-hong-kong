@@ -223,7 +223,23 @@
     // How many landmarks may show their close exterior at once. Several towers fill the screen in a
     // dense district; a phone has neither the memory nor the pixels for more than two.
     const handheld=smallScreen()||matchMedia("(pointer: coarse)").matches;
-    const lods=[],cache=window.createExteriorCache(release,handheld?2:4);
+    let samples=0;
+    const lods=[],cache=window.createExteriorCache(release,handheld?2:8);
+    // Starts the shaders of a hidden model and resolves once the driver has them, at most 1.5 s later.
+    // Not compileAsync: it throws if the model is given up, and its materials disposed, while it waits.
+    function compiled(model,wanted){
+      const from=performance.now(),waiting=renderer.compile(model,camera,scene);
+      return new Promise(done=>{
+        const check=()=>{
+          if(wanted())for(const material of waiting){
+            const program=renderer.properties.get(material).currentProgram;
+            if(!program||program.isReady())waiting.delete(material);
+          }
+          if(!wanted()||!waiting.size||performance.now()-from>1500)done();else setTimeout(check,20);
+        };
+        setTimeout(check,20);
+      });
+    }
     // Parts of the distant models that would cover well under a pixel are not drawn.
     // They are switched by layer, leaving each generator's own visibility flags alone.
     // A part returns before it reaches the size at which it was dropped.
@@ -268,8 +284,13 @@
       cover(model,meshes);
       const whole=new T.Box3().setFromObject(model).getBoundingSphere(new T.Sphere());
       details.push({parts:model.userData.sizedParts,centre:whole.center,radius:whole.radius,hidden:0});
-      // Close exteriors are built once the view settles, so a zoom or flight is not interrupted.
-      const options={scene,base:model,target,isScenery,repaint:()=>map.triggerRepaint(),cache,busy:()=>map.isMoving()&&!touring};
+      // Close exteriors are built on the way in: half of them take under 50 ms, and waiting for the view to
+      // settle left the distant model filling the screen. During a gesture only those about to be needed near
+      // the middle of the view are built; the rest wait, since the slowest take a quarter of a second.
+      const options={scene,base:model,target,isScenery,repaint:()=>map.triggerRepaint(),cache,
+        busy:due=>map.isMoving()&&!touring&&!due,
+        warm:compiled,early:handheld?1:.6,
+        blend:()=>samples>1};
       // `closeUp` in landmark.json: [reference span in metres, mid pixels, close pixels].
       // A generator that has not adopted makeHKFinishes has no finished exterior to swap in.
       if(place.closeUp&&model.userData.facade)lods.push(window.createLandmarkLod(options,place.closeUp));
@@ -575,6 +596,7 @@
         renderer.outputColorSpace=T.SRGBColorSpace;
         renderer.toneMapping=T.ACESFilmicToneMapping;
         renderer.toneMappingExposure=1.12;
+        samples=gl.getParameter(gl.SAMPLES);
       },
       render(gl,matrix){
         camera.projectionMatrix.fromArray(matrix).multiply(sceneToWorld);

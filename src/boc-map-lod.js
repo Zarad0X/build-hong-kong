@@ -1,7 +1,7 @@
 // One lazy, static exterior per map. The middle level borrows its glazing,
 // keeping the coarse mesh and pick list until thin metalwork is resolvable.
-window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,busy},[span,mid,close]){
-  const T=window.THREE;
+window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,busy,warm,blend,early=1},[span,...sizes]){
+  const T=window.THREE,[mid,close]=sizes.map(size=>size*early);
   const coarse={meshes:target.meshes,bounds:target.bounds,center:target.center};
   const original=base.userData.facade;
   const keys=new Map(Object.entries(original.surfaces??original).map(([name,m])=>[m,name]));
@@ -13,19 +13,24 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
   const idle=window.requestIdleCallback?.bind(window)??(fn=>setTimeout(fn,16));
   const cancel=window.cancelIdleCallback?.bind(window)??clearTimeout;
   let enhanced,level=0,pending=null,failed=false,loading=false,retryAt=0;
+  // How much of the close model is showing, 0 to 1. It moves over FADE ms, so nothing changes in one frame.
+  const FADE=380;
+  let mix=0,stepped=0;
+  function fetchClose(){
+    loading=true;
+    // A failed download (offline, or a chunk replaced by a newer deploy) is retried after a pause;
+    // `failed` stays reserved for a generator that throws.
+    window.HK_LOADER.load(target.place.id,"close").then(repaint,error=>{retryAt=performance.now()+30000;console.warn(target.place.name+"保留遠景模型",error);}).finally(()=>{loading=false;});
+  }
 
   function prepare(){
     pending=null;
     // The close exterior may need scripts the distant model did not (src/landmarks/<id>/close/).
     // Fetch them first; the next update schedules the build again if the view still wants it.
     const loader=window.HK_LOADER,id=target.place.id;
-    if(!loader.ready(id,"close")){
-      loading=true;
-      // A failed download (offline, or a chunk replaced by a newer deploy) is retried after a pause;
-      // `failed` stays reserved for a generator that throws.
-      loader.load(id,"close").then(repaint,error=>{retryAt=performance.now()+30000;console.warn(target.place.name+"保留遠景模型",error);}).finally(()=>{loading=false;});
-      return;
-    }
+    if(!loader.ready(id,"close")){if(!loading)fetchClose();return;}
+    // One at a time: several built in the same moment would add up to a visible halt.
+    if(!cache.turn()){setTimeout(repaint,cache.gap);return;}
     if(!cache.reserve(api))return;
     try{
       const model=window.buildHongKongLandmark(target.place.id,"mapExterior");
@@ -38,27 +43,60 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
       const facade=model.userData.facade;
       facade.view.toLocal.copy(model.matrixWorld).invert();
       model.visible=false;
-      enhanced={model,facade,pick:{meshes,bounds,center:bounds.getCenter(new T.Vector3())}};
+      const built=enhanced={model,facade,ready:!warm,pick:{meshes,bounds,center:bounds.getCenter(new T.Vector3())}};
       scene.add(model);
-      repaint();
+      dissolve(meshes,()=>mix,false);
+      // Its shaders are compiled before it is first drawn, or that frame would stall.
+      if(warm)warm(model,()=>built===enhanced).then(()=>{built.ready=true;repaint();});
+      else repaint();
     }catch(error){
       cache.discard(api);failed=true;
       console.warn(target.place.name+"保留遠景模型",error);
     }
   }
 
+  // Draws a mesh on a share of the samples of each pixel, and the other model on the rest. The materials
+  // stay as they are, and outside a transition nothing is added to a frame.
+  function dissolve(meshes,share,rest){
+    for(const mesh of meshes){
+      const before=mesh.onBeforeRender,after=mesh.onAfterRender;
+      mesh.onBeforeRender=function(renderer,...more){
+        before.call(this,renderer,...more);
+        const part=share();
+        if(part>0&&part<1){const gl=renderer.getContext();gl.enable(gl.SAMPLE_COVERAGE);gl.sampleCoverage(part,rest);}
+      };
+      mesh.onAfterRender=function(renderer,...more){
+        const gl=renderer.getContext();gl.disable(gl.SAMPLE_COVERAGE);
+        after.call(this,renderer,...more);
+      };
+    }
+  }
+  let dissolves=false;
+  function show(){base.visible=mix<1;enhanced.model.visible=mix>0;}
+  function step(){
+    const goal=level===2?1:0;
+    if(mix===goal)return;
+    const now=performance.now();
+    if(!pixels||!blend?.())mix=goal;
+    else mix=goal>mix?Math.min(1,mix+(now-stepped)/FADE):Math.max(0,mix-(now-stepped)/FADE);
+    stepped=now;show();
+    if(mix!==goal)repaint();
+  }
+
   function change(next){
     if(next===level)return;
-    level=next;
-    base.visible=level!==2;
-    enhanced.model.visible=level===2;
+    level=next;stepped=performance.now();
+    if(!dissolves){dissolves=true;base.traverse(mesh=>{if(mesh.isMesh)dissolve([mesh],()=>mix,true);});}
+    Object.assign(target,level===2?enhanced.pick:coarse);
+    if(level)cache.touch(api);
+    step();
+    // The distant model keeps what it wears while the close one covers it.
+    if(level===2)return;
     const source=level===1?enhanced.facade:original;
     // A close model that lacks one of these finishes leaves the distant one in place: a mesh
     // without a material stops the renderer, and every landmark on the map disappears.
     const finish=source.surfaces??source,own=original.surfaces??original;
     for(const {mesh,key} of surfaces)mesh.material=finish[key]??own[key];
-    if(level)cache.touch(api);
-    Object.assign(target,level===2?enhanced.pick:coarse);
   }
 
   let pixels=0,focus=1;
@@ -106,15 +144,19 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
   }
   function update(inverse,selected){
     if(pixels>0)base.userData.tick?.();
-    if(!selected){stop();if(level)change(0);return}
+    if(!selected){stop();if(level)change(0);if(enhanced)step();return}
+    // Scripts come down well before they are needed, also while the map is moving.
+    if(!enhanced&&!loading&&!failed&&pixels>=mid*.35&&performance.now()>=retryAt&&!window.HK_LOADER.ready(target.place.id,"close"))fetchClose();
     if(!enhanced){
-      if(pixels>=mid*.70&&!failed&&!loading&&performance.now()>=retryAt&&pending===null&&cache.available()&&!busy?.())pending=idle(prepare,{timeout:220});
+      if(pixels>=mid*.70&&!failed&&!loading&&performance.now()>=retryAt&&pending===null&&cache.available()&&!busy?.(pixels*focus>=close*.75))pending=idle(prepare,{timeout:220});
       if(pixels<mid*.60)stop();
       return;
     }
+    if(!enhanced.ready)return;
     // Distinct entry/exit thresholds avoid oscillation during wheel or pinch zoom.
     change(pixels>=(level===2?close*.82:close)?2:pixels>=(level?mid*.8:mid)?1:0);
-    if(!level)return;
+    step();
+    if(!level&&!mix)return;
     enhanced.model.userData.tick?.();
     const view=enhanced.facade.view;
     // MapLibre supplies a combined matrix. The camera centre is the inverse
@@ -128,10 +170,10 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
   }
   const api={measure,priority:()=>pixels*focus/close*(level?1.12:1),
     clockVisible:()=>!!base.userData.tick&&pixels>3,
-    update,stop,inactive:()=>level===0,evict(){
+    update,stop,inactive:()=>level===0&&mix===0,evict(){
     stop();
     if(!enhanced)return;
-    change(0);scene.remove(enhanced.model);
+    change(0);mix=0;show();scene.remove(enhanced.model);
     cache.release(enhanced.model);enhanced=null;
   }};
   return api;
@@ -140,7 +182,9 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
 // Only inactive models may be displaced. A hidden model can still own a
 // material borrowed by the middle tier, so visibility alone is insufficient.
 window.createExteriorCache=function(release,limit=2){
-  const models=new Set();
+  const models=new Set(),gap=200;
+  let built=-Infinity;
+  function turn(){const now=performance.now();if(now-built<gap)return false;built=now;return true;}
   const available=()=>models.size<limit||[...models].some(model=>model.inactive());
   function touch(model){models.delete(model);models.add(model)}
   function reserve(model){
@@ -151,6 +195,6 @@ window.createExteriorCache=function(release,limit=2){
     }
     touch(model);return true;
   }
-  return {limit,available,reserve,release,touch,discard:model=>models.delete(model),
+  return {limit,gap,turn,available,reserve,release,touch,discard:model=>models.delete(model),
     clear(){for(const model of models)model.evict();models.clear()}};
 };

@@ -47,6 +47,7 @@ window.heritageHeadquarters=k=>{
       if(i<7){inst(hq,drum,m.trim,q,v(.3,.07,.3),t);inst(hq,drum,m.shade,q.clone().add(v(0,0,.012)),v(.23,.07,.23),t);
         for(const [x,y] of [[.1,0],[-.1,0],[0,.1],[0,-.1]])inst(hq,drum,m.trim,q.clone().add(v(x,y,.03)),v(.085,.06,.085),t);}
     }
+    k.console?.(main,u,F[0]+(end?2.72:2.2)+open/2+.2,.06);
     doors(back,u,F[0],0,end?1.2:1.7,2.75,{fan:true});
     doors(back,u,F[1],0,end?1.2:1.55,2.7);
     if(end)doors(back,u,F[2],0,1.1,2.6);else{doors(back,u-.7,F[2],0,1.35,2.6,{open:false});
@@ -107,6 +108,7 @@ window.heritageHeadquarters=k=>{
           const u=(i-(n-1)/2)*pitch;
           if(l<2){
             archBay(f,m.white,m.trim,u,pitch,y,top,{open,spring:F[l]+2.62-open*.1,rise:open/2,d:-.08,thick:.34,ring:.14,key:.2,sill:F[l]+.78});
+            k.console?.(f,u,F[l]+2.62+open*.4+.14,-.02);
             f.box(m.trim,u,F[l]+.8,-.12,pitch,.12,.44);
             if(!map)f.box(m.void,u,F[l]+.45,-.09,.84,.42,.02);
             pane(hq,m.pierced,...[[-.42],[.42]].map(([q])=>{const c=f.at(u+q,0,-.06);return [c.x,c.z];}),F[l]+.24,.42);
@@ -128,7 +130,8 @@ window.heritageHeadquarters=k=>{
     for(const l of [1,2])course(plan,F[l],BAND,{closed:true});
     course(plan,F[3]+.12,EAVE,{closed:true});
     sweep(hq,m.trim,plan,[[0,Y-.02],[.14,Y],[.14,Y+.3],[.06,Y+.38],[0,Y+.4]],{closed:true});
-    for(const [x,z] of [[15.5,11.6],[22.4,11.6],[18.95,11.6],[25.4,8.8],[25.4,2.1],[25.4,5.4]]){
+    k.crest?.(roof,s*14.9,F[3]+.6,9.5);
+    for(const [x,z] of [[22.4,11.6],[18.95,11.6],[25.4,8.8],[25.4,2.1],[25.4,5.4]]){
       box(roof,m.trim,s*x,F[3]+.95,z,.42,.46,.42);sphere(roof,m.trim,s*x,F[3]+1.32,z,.17,.22);}
   }
   pavilion(-1);pavilion(1);

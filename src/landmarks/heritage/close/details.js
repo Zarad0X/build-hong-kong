@@ -14,19 +14,13 @@ window.heritagePaints=k=>{
     // Sky and the block across the road in the upper glass, a little different in every arch.
     const r=g.createLinearGradient(0,0,.5+.2*n,.5);r.addColorStop(0,`rgba(170,190,205,${.4-.1*n})`);r.addColorStop(.5,`rgba(150,165,175,${.08+.08*n})`);r.addColorStop(1,"rgba(150,165,175,0)");g.fillStyle=r;g.fillRect(0,0,1,.6);
   },false);map.wrapS=map.wrapT=k.T.RepeatWrapping;map.repeat.set(1/5.4,1/6.9);return mat("#ffffff",.22,{map,metalness:.1,emissive:"#ffffff",emissiveMap:map,emissiveIntensity:.18});});
-  // Golden panels of the arcades, and the bay with a pair of black-framed doors.
-  const boards=doors=>mat("#ffffff",.5,{map:tex(512,384,(g,w,h)=>{
-    g.scale(w/4,h/3);g.fillStyle="#c39a60";g.fillRect(0,0,4,3);
-    const rng=random(doors?5:9);
-    for(let i=0;i<4;i++){g.fillStyle=`rgba(${i%2?"255,214,140":"70,40,10"},${.04+.06*rng()})`;g.fillRect(i,0,1,3);}
-    const s=g.createLinearGradient(0,0,0,3);s.addColorStop(0,"rgba(40,22,8,.35)");s.addColorStop(.35,"rgba(40,22,8,.08)");s.addColorStop(1,"rgba(40,22,8,.2)");g.fillStyle=s;g.fillRect(0,0,4,3);
-    g.fillStyle="#5d4527";for(const x of [.98,1.98,2.98])g.fillRect(x,0,.02,3);
-    g.fillStyle="#2a2521";g.fillRect(0,.78,4,.07);g.fillRect(.62,0,.07,3);g.fillRect(3.31,0,.07,3);
-    if(doors){g.fillRect(1.31,.8,1.68,2.2);g.fillStyle="#6f5733";for(const x of [1.39,2.19])g.fillRect(x,.9,.7,2);
-      g.fillStyle="#2a2521";for(const x of [1.39,2.19])for(const y of [1.45,2.05])g.fillRect(x,y,.7,.04);for(const x of [1.73,2.53])g.fillRect(x,.9,.03,2);g.fillStyle="#b9a57d";g.fillRect(2.01,1.75,.03,.4);g.fillRect(2.26,1.75,.03,.4);}
-  },false)});
-  m.boards=boards(false);m.doors=boards(true);
-  for(const q of [m.boards,m.doors]){q.map.wrapS=q.map.wrapT=k.T.RepeatWrapping;q.map.repeat.set(.25,1/3);}
+  // Shopfronts of the arcades: thin black frames, a plain fascia where the shop has its name, and a pair of doors.
+  k.shopfront=(f,h,d,doors)=>{
+    const w=f.w-1.1,bar=(u,y,a,b,c=.07)=>f.box(m.black,u,y,d+.05,a,b,c);
+    bar(0,.06,w,.12);bar(0,2.16,w,.07);for(const u of [-w/2,-.92,.92,w/2])bar(u,h/2,.06,h);
+    if(doors){bar(0,1.1,.07,2.1);for(const s of [-1,1]){bar(s*.47,1.98,.86,.09);bar(s*.47,.2,.86,.18);f.box(m.steel,s*.13,1.1,d+.12,.025,.7,.03);}}
+  };
+  k.mullions=(f,y,h)=>{const n=Math.max(2,Math.round(f.w/1.9));for(let i=0;i<=n;i++)f.box(m.black,(i/n-.5)*(f.w-.1),y+h/2,.03,.05,h,.06);};
   // Lit shop windows in four arrangements: panelled back wall, lamps, shelves, plinths, a curtain. No goods or names are copied.
   m.warms=[0,1,2,3].map(n=>{
     const rng=random(80+n),shown=tex(384,512,(g,w,h)=>{
@@ -56,7 +50,7 @@ window.heritagePaints=k=>{
     for(const s of [-1,1])for(const [y,d,e] of [[y0,-.6,-1],[y1,l+.5,1]])for(let i=0;i<7;i++){const at=i=>{const a=Math.PI*i/7;return f.at(s*.6,y+.54+.4*Math.cos(a),d+e*.4*Math.sin(a));};beam(p,m.black,at(i),at(i+1),.07,.09);}
   };
   // Chinese roofs: half-round rolls 0.31 m apart, bedded in pale mortar, from ridge to eaves (57.jpg, 82.jpg).
-  m.roll=mat("#a06d5e",.9);m.rollWhite=mat("#a8786a",.9);
+  m.roll=mat("#ab877f",.9);m.rollWhite=mat("#b08c83",.9);
   k.rolls=(p,[a,b,c,d],h,r,mid,hip,turn)=>{
     const P=(x,y,z)=>turn?v(z,y,x):v(x,y,z),one=(s,t)=>{if(s.distanceTo(t)>.3)k.beam(p,turn?m.rollWhite:m.roll,s,t,.14,.1);};
     const n=Math.round((b-a)/.31),depth=mid-c;
@@ -69,20 +63,84 @@ window.heritagePaints=k=>{
     k.flat(p,m.pave2,Q([[15.5,66.9],[15.5,63],[18.7,60.1],[24.2,60.1],[24.2,66.9]]),.03);
     for(let i=0;i<18;i++)box(p,m.steps,X-.75,.09+i*.175,lerp(z-.6,Z0+1.2,(i+.5)/18),1.4,.1,.36);
     for(const s of [-1.45,-.05]){beam(p,m.steel,v(X+s,0,z-.6),v(X+s,3.15,Z0+1.2),.05,.26);beam(p,m.steel,v(X+s,1,z-.6),v(X+s,4.15,Z0+1.2),.05,.05);}
-    box(p,m.stoneTrim,21.4,3.2,Z0+.5,5,.22,1.4);k.glassRail(p,[[19,Z0+1.2],[22.4,Z0+1.2]],3.31);
-    // Brown panelling, a grid ceiling and white showcases (56.jpg).
-    m.panel=mat("#5a4030",.6);
-    box(p,m.panel,19.9,3,z+.32,8.6,6,.08);box(p,m.panel,24.15,3,(z+Z0)/2-.3,.08,6,z-Z0+1.3);box(p,m.panel,21.6,4.6,Z0-.75,5,2.9,.08);
-    box(p,m.panel,20.2,5.98,lerp(Z0,z,.5),7.6,.05,z-Z0+1);for(let i=0;i<24;i++)box(p,m.wood,lerp(16.4,24,i/23),5.8,lerp(Z0,z,.5),.06,.2,z-Z0+(i<8?-1.4:.8));
-    for(const u of [16.7,18.4,20.1,21.8])box(p,m.warm,u,1.45,z+.2,1.3,2.3,.14);for(const [u,q] of [[17.2,1.5],[19.4,1.5],[18.3,3]]){box(p,m.woodEdge,u,.45,z-q,1.2,.9,.6);box(p,m.glass,u,1.08,z-q,1.16,.34,.56);}
+    // Golden fretwork panels stand behind the glass above the doors; a grid ceiling and low showcases (24.jpg, 28.jpg).
+    m.fret=k.mat("#ffffff",.5,{map:tex(512,512,(g,w,h)=>{g.fillStyle="#241c15";g.fillRect(0,0,w,h);g.strokeStyle="#6b5534";for(const [o,l] of [[0,4],[8,2]]){g.lineWidth=l;g.beginPath();for(let i=-16;i<32;i++){g.moveTo(i*32+o,0);g.lineTo(i*32+o+h,h);g.moveTo(i*32+o,h);g.lineTo(i*32+o+h,0);}g.stroke();}g.fillStyle="#8b6f42";g.fillRect(0,0,26,h);g.fillRect(w-26,0,26,h);})});
+    {const f=k.between(p,...Q([[18.4,60.5],[15.7,62.95]]));f.box(m.fret,.3,4.65,-.1,2.3,2.7,.08);for(const u of [-1.55,1.75])f.box(m.gold,u,3,-.1,.3,6,.1);}
+    {const f=k.between(p,...Q([[15.75,63.2],[15.75,66.8]]));f.box(m.fret,0,4.5,-.1,2.2,2.9,.08);for(const u of [-1.5,1.5])f.box(m.gold,u,3,-.1,.26,6,.1);}
+    for(let i=0;i<24;i++)box(p,m.wood,lerp(16.4,24,i/23),5.85,lerp(Z0,z,.5)+(i<12?.6:1),.05,.16,z-Z0-(i<12?1.6:2));
+    for(const [u,q] of [[17.2,1.5],[19.4,1.5],[18.3,3]]){box(p,m.woodEdge,u,.45,z-q,1.2,.9,.6);box(p,m.glass,u,1.08,z-q,1.16,.34,.56);}
     for(let i=0;i<6;i++)k.sphere(p,m.opal,17+i*1.2,4.9-.35*(i%2),z-2,.13);
     // The second shop door in the west pane, white panels beside it (56.jpg).
     const w=k.between(p,...Q([[15.4,62.9],[15.4,67]]));box(p,m.dark,...Object.values(w.at(0,2.62,.08)),1.9,.1,.1,w.a);
-    for(const s of [-1,1]){w.box(m.dark,s*.92,1.3,.08,.08,2.6,.1);w.box(m.pane,s*.45,1.3,.06,.84,2.5,.03);w.box(m.steel,s*.1,1.3,.13,.04,1,.05);w.box(m.white,s*1.45,1.3,.07,.7,2.4,.05);}
+    for(const s of [-1,1]){w.box(m.dark,s*.92,1.3,.08,.08,2.6,.1);w.box(m.glass,s*.45,1.3,.06,.84,2.5,.03);w.box(m.steel,s*.1,1.3,.13,.04,1,.05);w.box(m.white,s*1.45,1.3,.07,.7,2.4,.05);}
   };
-  // Water falls from the bowed rim into both pools as a thin sheet (69.jpg).
-  m.sheet=mat("#e8f0f0",.35,{transparent:true,opacity:.34,depthWrite:false,side:k.T.DoubleSide});
-  k.falls=(p,B,s,G)=>{for(let j=0;j<9;j++){const a=B(s*lerp(.3,.92,j/9)),b=B(s*lerp(.3,.92,(j+.86)/9));k.face(p,m.sheet,[v(a[0],.37,a[1]+.3),v(b[0],.37,b[1]+.3),v(b[0],G-.6,b[1]+.22),v(a[0],G-.6,a[1]+.22)]);beam(p,m.sheet,v(a[0],G-.6,a[1]+.24),v(a[0],.37,a[1]+.33),.022);}};
+  k.corbel=(f,rim)=>{
+    for(const s of [-1,1]){const q=[[s*.17,rim-2.15,-.38],[s*.17,rim-1.95,-.1],[s*.17,rim-1.08,.52],[s*.17,rim-1.08,-.2]];f.quad(m.curveTrim,s>0?q:q.toReversed());}
+    f.quad(m.curveTrim,[[-.17,rim-1.95,-.1],[.17,rim-1.95,-.1],[.17,rim-1.08,.52],[-.17,rim-1.08,.52]]);f.quad(m.curveTrim,[[-.17,rim-2.15,-.38],[.17,rim-2.15,-.38],[.17,rim-1.95,-.1],[-.17,rim-1.95,-.1]]);
+  };
+  // Long brackets carry the cornice of the tower, and two scrolls the hood of its door (15.jpg).
+  k.dentils=(tower,tx,tz,r,y)=>{for(let i=0;i<40;i++){const t=(i+.5)*k.tau/40,f=k.frame(tower,tx+r*Math.sin(t),tz+r*Math.cos(t),t);f.box(m.trim,0,y+.12,.16,.17,.26,.36);f.box(m.trim,0,y-.12,.08,.15,.26,.22);f.box(m.trim,0,y-.32,.03,.13,.16,.14);}};
+  k.brackets=(f,y)=>{for(const s of [-1,1])k.scroll(f,m.trim,s*1.08,y+3.84,.3,.3,.85,.46);};
+  k.rose=(g,poly,INK)=>{const tau=k.tau;
+      g.translate(-2.4,1.9);for(let i=0;i<8;i++){const a=i*tau/8,r=i%2?.62:1.05;poly([[0,0],[r*.3*Math.cos(a+.35),r*.3*Math.sin(a+.35)],[r*Math.cos(a),r*Math.sin(a)]],INK);}g.strokeStyle=INK;g.lineWidth=.06;for(const r of [.72,.8]){g.beginPath();g.arc(0,0,r,0,tau);g.stroke();}
+  };
+  k.hearts=(g,zc,GREY)=>{
+    for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]]){g.save();g.translate(a*1.75,zc+b*1.75);g.rotate(Math.atan2(b,a));for(const r of [1,.6]){g.strokeStyle=GREY;g.lineWidth=.11;g.beginPath();g.moveTo(-.85*r,0);g.bezierCurveTo(-.2*r,-1.2*r,1.1*r,-.9*r,.6*r,0);g.bezierCurveTo(1.1*r,.9*r,-.2*r,1.2*r,-.85*r,0);g.stroke();}g.restore();}
+  };
+  // Mouldings of the two basins (25.jpg).
+  k.basin=[[[.3,0],[.3,.16],[.24,.2],[.2,.27],[.08,.33],[.04,.36],[0,.44],[0,.66],[.05,.7],[.13,.76],[.17,.84],[.17,.93],[.12,.98],[-.6,1],[-.62,.98],[-.62,.7]],
+    [[.1,.7],[.1,.86],[.04,.92],[0,1],[0,1.24],[.05,1.29],[.14,1.36],[.18,1.44],[.18,1.53],[.13,1.58],[-.43,1.6],[-.45,1.58],[-.45,1.4]]];
+  k.gablets=(fire,[a,b,c,d],h,r,mid,q)=>{
+    // Small white gables just under the ends of the ridge (43.jpg, 14.jpg).
+    for(const s of [-1,1]){
+      const e=s<0?a+q:b-q,x=e+s*1.15,t=1-1.15/q,y0=lerp(h,r,t),half=(d-c)/2*(1-t),top=v(x,r+.02,mid),n0=v(x,y0+.06,mid-half),s0=v(x,y0+.06,mid+half),tri=[n0,s0,top];
+      k.face(fire,m.trim,s<0?tri:tri.toReversed());for(const [g,z0] of [[n0,-1],[s0,1]]){const w=[v(e,r+.02,mid),top,g];k.face(fire,m.tilePale,(z0<0)===(s<0)?w.toReversed():w);beam(fire,m.shade,top,g,.2,.2);}
+      beam(fire,m.shade,v(e,r,mid),top,.24,.22);
+    }
+  };
+  k.wing=(links,o1,h1,Q,sash)=>{
+    const {sweep,between}=k;
+      sweep(links,m.trim,o1,[[0,h1-.12],[.42,h1-.08],[.46,h1+.12],[0,h1+.16]],{closed:true});sweep(links,m.trim,o1,[[0,2.42],[.06,2.44],[.06,2.66],[0,2.68]],{closed:true});
+      const n=between(links,...Q([[24.4,59.9],[20.2,59.9]])),e=between(links,...Q([[20.2,59.9],[20.2,62.2]]));
+      sash(n,-.9,3.35,.85,1.5);sash(e,0,3.35,.95,1.5);n.box(m.trim,.35,2.86,.03,.2,.46,.08);
+      sash(n,-.75,.35,.95,1.95,{door:true,plain:true});sash(n,1.05,1.0,.7,1.25,{plain:true});for(const q of [-1,1])n.box(m.wood,-.75+q*.24,1.32,.05,.44,1.9,.08);
+  };
+  // Threads of water fall at both ends of the canopy (01.jpg).
+  m.velvet=mat("#2a1914",.95);m.display=mat("#e6dfd2",.6);m.salon=m.shopfront.clone();m.bronze=mat("#a98d63",.42,{metalness:.2});m.post=mat("#6f6a5e",.45,{metalness:.2});
+  m.sheet=mat("#e8f0f0",.35,{transparent:true,opacity:.5,depthWrite:false});
+  k.falls=(p,B,s,G)=>{for(let j=0;j<26;j++){const a=B(s*lerp(.42,.9,j/25));beam(p,m.sheet,v(a[0],G-1,a[1]+.2),v(a[0],.02,a[1]+.24),.009);}};
+  // Two raised mouldings run round every arch, the outer one higher (44.jpg, 47.jpg).
+  k.mould=(f,mm,P,t,o,ring,d)=>{
+    const edge=(r,a,b)=>{const [x0,h0]=P(t,r),[x1,h1]=P(o,r);f.quad(mm,[[x0,h0,b],[x1,h1,b],[x1,h1,a],[x0,h0,a]]);};
+    edge(0,d+.05,d);edge(ring,d,d+.1);edge(ring*.62,d+.1,d+.05);
+    const [x0,h0]=P(t,ring*.62),[x1,h1]=P(o,ring*.62),[a0,b0]=P(t,ring),[a1,b1]=P(o,ring);f.quad(mm,[[x0,h0,d+.1],[x1,h1,d+.1],[a1,b1,d+.1],[a0,b0,d+.1]]);
+  };
+  // A bracket cut as a scroll, wide at the top, with flutes down its face (44.jpg, 15.jpg). y is its top, h its height.
+  k.scroll=(f,mm,u,y,d,w,h,out)=>{
+    const side=[[0,.86],[.1,.92],[.2,.8],[.34,.52],[.52,.36],[.7,.38],[.82,.55],[.93,.5],[1,.28]],W=e=>w/2*(1-.3*e),n=5;
+    f.box(mm,u,y+h*.05,d+out*.5,w*1.3,h*.12,out*1.15);
+    for(let i=1;i<side.length;i++){
+      const [a,p]=side[i-1],[b,q]=side[i];
+      for(let j=0;j<n;j++){const cut=j%2?-.06*w:0,x=e=>lerp(-1,1,(j+e)/n),z=(e,c)=>d+out*c+cut;
+        f.quad(mm,[[u+x(0)*W(b),y-h*b,z(0,q)],[u+x(1)*W(b),y-h*b,z(1,q)],[u+x(1)*W(a),y-h*a,z(1,p)],[u+x(0)*W(a),y-h*a,z(0,p)]]);}
+      f.quad(mm,[[u+W(b),y-h*b,d+out*q],[u+W(b),y-h*b,d-.05],[u+W(a),y-h*a,d-.05],[u+W(a),y-h*a,d+out*p]]);
+      f.quad(mm,[[u-W(b),y-h*b,d-.05],[u-W(b),y-h*b,d+out*q],[u-W(a),y-h*a,d+out*p],[u-W(a),y-h*a,d-.05]]);
+    }
+  };
+  k.console=(f,u,y,d)=>k.scroll(f,m.trim,u,y+.2,d+.04,.3,.52,.2);
+  // Round windows of the time ball tower: four square stones on the frame, a cross of timber behind (15.jpg).
+  k.eye=(f,y)=>{for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])f.box(m.trim,a*.56,y+b*.56,.06,a?.24:.26,a?.26:.24,.2);
+    for(let i=0;i<22;i++){const t=i*k.tau/22,o=(i+1)*k.tau/22,q=(e,z)=>[.36*Math.cos(e),y+.36*Math.sin(e),z];f.quad(m.trim,[q(o,-.12),q(t,-.12),q(t,.12),q(o,.12)]);}
+    f.box(m.wood,0,y,.05,.05,.72,.03);f.box(m.wood,0,y,.05,.72,.05,.03);};
+  // Shell between two volutes, over the pier where each end pavilion meets the verandahs (03.jpg).
+  k.crest=(p,x,y,z)=>{const flat=new k.T.Quaternion().setFromEuler(new k.T.Euler(Math.PI/2,0,0)),put=(dx,dy,r,t,o=0)=>k.inst(p,k.drum,m.trim,v(x+dx,y+dy,z+o),v(r,t,r),flat);
+    box(p,m.trim,x,y+.18,z,2.3,.36,.6);put(0,.92,.62,.3);put(0,.92,.46,.4);for(let i=0;i<11;i++){const a=Math.PI*(i-.5)/10;beam(p,m.trim,v(x+.12*Math.cos(a),y+.92+.12*Math.sin(a),z+.21),v(x+.58*Math.cos(a),y+.92+.58*Math.sin(a),z+.19),.08,.07);}
+    for(const q of [-1,1]){put(q*.86,.56,.3,.34);put(q*.86,.56,.16,.42);put(q*.86,.56,.07,.48);}k.sphere(p,m.trim,x,y+1.6,z,.13);};
+  // Windows by the fountain: a dark room, curtains, a hanging lamp and a small white case, each arranged differently (23.jpg).
+  k.showcase=(f,u,i)=>{const lift=[0,.12,-.08,.2,.05][i%5],y=1.28+lift;f.box(m.velvet,u,1.7,-.2,1.42,2.6,.04);for(const s of [-1,1])f.box(m.wood,u+s*.58,1.9,-.17,.26,2.2,.05);
+    f.box(m.display,u,y,-.1,1.04,.78,.12);f.box(m.warms?.[i%4]??m.warm,u,y-.05,-.03,.86,.5,.02);
+    if(i%3!==1){for(const [r,h] of [[.2,2.62],[.16,2.46],[.1,2.32]])k.cyl(f.p,m.opal,f.at(u,0,-.1).x,h,f.at(u,0,-.1).z,r*.7,.09);f.box(m.gold,u,2.8,-.1,.02,.3,.02);}
+    else f.box(m.opal,u,2.72,-.12,1.1,.05,.06);};
   k.lattice=(p,f,e)=>{for(const y of [2.2,3.8,5.4])for(let u=-e;u<e-.5;u+=1.6){const a=Math.min(1.6,e-u);beam(p,m.silver,f.at(u,y,.03),f.at(u+a,y+1.5,.03),.035);beam(p,m.silver,f.at(u+a,y,.03),f.at(u,y+1.5,.03),.035);}};
   m.joint=mat("#85796d",.95);
   // Taller corner piers with a ball close the row (67.jpg).
@@ -91,12 +149,13 @@ window.heritagePaints=k=>{
   k.bow=(p,z1,G,rise)=>{for(let j=0;j<3;j++){const d=.95-.32*j,q=Array.from({length:15},(_,i)=>{const t=i/7-1;return [.2+t*1.62,z1+d*(1-t*t)];});k.solid(p,m.steps,m.steps,[...q,[1.82,z1-.1],[-1.42,z1-.1]],G+rise*j,G+rise*(j+1)+.004);}};
   // Canton Road: voussoirs radiate from each arch, a console and a black lantern on every pier (33.jpg, 67.jpg).
   k.archRing=(f,yb)=>{
+    k.scroll(f,m.stoneTrim,0,yb+8,.16,.72,1.35,.42);
     k.archBay(f,m.stoneTrim,m.stoneTrim,0,6.2,yb+3.9,yb+7.2,{open:5.75,spring:yb+4.1,rise:2.87,d:.12,thick:.12,ring:.12,key:0,impost:false});
-    for(let i=0;i<=16;i++){const t=Math.PI*i/16,q=r=>f.at(r*Math.cos(t),yb+4.1+r*Math.sin(t),.1);beam(f.p||k.group("heritage_1881_canton_road"),m.joint,q(2.62),q(3.14),.022,.36);}
+    for(let i=0;i<=16;i++){const t=Math.PI*i/16,q=r=>f.at(r*Math.cos(t),yb+4.1+r*Math.sin(t),.1);beam(f.p||k.group("heritage_1881_canton_road"),m.joint,q(2.9),q(3.42),.016,.115);}
     for(const s of [-1,1]){
-      const u=s*(f.w/2-.72);f.box(m.stoneTrim,u,yb+4.55,.42,.5,.75,.34);f.box(m.stoneTrim,u,yb+7.35,.4,.46,.5,.36);
+      const u=s*(f.w/2-.72);k.scroll(f,m.stoneTrim,u,yb+7.5,.42,.56,2.1,.5);for(const [h,w,d] of [[7.62,1.02,.62],[8.3,1.12,.5],[8.95,1.06,.56],[9.7,1.3,1]])f.box(m.stoneTrim,u,yb+h,.2,w,h>9?.3:.2,d+.3);
       f.box(m.black,u,yb+3.15,.52,.05,.05,.4);f.box(m.black,u,yb+2.86,.72,.2,.06,.2);f.box(m.opal,u,yb+2.64,.72,.1,.36,.1);for(const a of [-.08,.08])for(const e of [-.08,.08])f.box(m.black,u+a,yb+2.64,.72+e,.03,.4,.03);
-      for(const e of [-.27,-.09,.09,.27])f.box(m.joint,u+e,yb+5.9,.375,.05,3,.012);f.box(m.black,u,yb+2.42,.72,.2,.06,.2);
+      f.box(m.black,u,yb+2.42,.72,.2,.06,.2);
     }
     for(const u of [-3,-1,1,3])f.cyl(m.steel,u,yb+.5,3.1,.05,1);
     k.pot(k.group("heritage_1881_canton_road"),f.at(f.w/2,0,1.5).x,yb,f.at(f.w/2,0,1.5).z,.5);
@@ -111,8 +170,8 @@ window.heritagePaints=k=>{
   };
   k.slabs=(g,X0,X1,Z0,Z1)=>{const rng=random(25);
       // Slabs of 0.9 by 0.6 m, each a tone apart, with fine open joints and old water marks.
-      let r=0;for(let z=Z0;z<Z1;z+=.6,r++)for(let x=X0-(r%2)*.45;x<X1;x+=.9){const t=rng();g.fillStyle=t<.5?`rgba(60,48,40,${t*.16})`:`rgba(255,248,238,${(t-.5)*.22})`;g.fillRect(x,z,.9,.6);g.fillStyle="rgba(70,62,56,.34)";g.fillRect(x,z,.9,.012);g.fillRect(x,z,.012,.6);}
-      for(let i=0;i<260;i++){const x=lerp(X0,X1,rng()),z=lerp(Z0,Z1,rng()),r=.3+rng()*1.7,s=g.createRadialGradient(x,z,0,x,z,r);s.addColorStop(0,`rgba(62,56,52,${.03+.06*rng()})`);s.addColorStop(1,"rgba(62,56,52,0)");g.fillStyle=s;g.fillRect(x-r,z-r,2*r,2*r);}
+      let r=0;for(let z=Z0;z<Z1;z+=.6,r++)for(let x=X0-(r%2)*.45;x<X1;x+=.9){const t=rng();g.fillStyle=t<.5?`rgba(60,48,40,${t*.27})`:`rgba(255,248,238,${(t-.5)*.3})`;g.fillRect(x,z,.9,.6);g.fillStyle="rgba(70,62,56,.34)";g.fillRect(x,z,.9,.012);g.fillRect(x,z,.012,.6);}
+      for(let i=0;i<460;i++){const x=lerp(X0,X1,rng()),z=lerp(Z0,Z1,rng()),r=.3+rng()*1.7,s=g.createRadialGradient(x,z,0,x,z,r);s.addColorStop(0,`rgba(62,56,52,${.07+.17*rng()})`);s.addColorStop(1,"rgba(62,56,52,0)");g.fillStyle=s;g.fillRect(x-r,z-r,2*r,2*r);}
   };
 };
 window.heritageClose=k=>{
@@ -132,7 +191,7 @@ window.heritageClose=k=>{
       ${speck?`float g=hkNoise(floor(p*330.));outgoingLight*=mix(vec3(1.),g>.74?vec3(1.2,1.17,1.15):g<.2?vec3(.74,.71,.71):vec3(.99),near);`:""}
       ${rock?`float r=cell(p*3.1+c*5.)*.6+cell(p*8.3+c*3.)*.4;outgoingLight*=.74+.5*r-.22*smoothstep(.55,1.,1.-f.y);`:""}}`,{},noise);
   const drumAxis=`vec2(atan(hkPos.z-(${k.position.drum[1].toFixed(2)}),hkPos.x-(${k.position.drum[0].toFixed(2)}))*6.15,hkPos.y)`;
-  ashlar(m.blocks,1.38,.56,{joint:.016,axis:drumAxis,tone:.16,stain:1});ashlar(m.ashlar,1.1,.5);ashlar(m.stone,1.15,.62,{joint:.006,tone:.07});ashlar(m.stoneTrim,1.3,3,{joint:.004,tone:.05});ashlar(m.curve,1.15,.62,{joint:.006,tone:.09,stain:.5});ashlar(m.curveTrim,1.3,3,{joint:.004,tone:.05});
+  ashlar(m.blocks,1.38,.56,{joint:.008,axis:drumAxis,tone:.13,stain:1.5});ashlar(m.ashlar,1.1,.5);ashlar(m.stone,1.15,.62,{joint:.006,tone:.07});ashlar(m.stoneTrim,1.3,3,{joint:.004,tone:.05});ashlar(m.curve,1.15,.62,{joint:.006,tone:.09,stain:.5});ashlar(m.curveTrim,1.3,3,{joint:.004,tone:.05});
   ashlar(m.golden,.92,.36,{joint:.014,tone:.3,rock:1});ashlar(m.pink,.95,4,{joint:.006,tone:.08,speck:1,stain:.7});ashlar(m.steps,1.2,1.2,{joint:.005,tone:.12});
   for(const [q,w,h] of [[m.pave1,.6,.6],[m.pave2,.6,.6],[m.deckPave,.5,.5],[m.walk,.3,.15]])ashlar(q,w,h,{joint:.005,tone:.13,axis:"hkPos.xz"});
   // Grey bands crossing between pale squares (25.jpg, landscape plan).
@@ -155,7 +214,7 @@ window.heritageClose=k=>{
       vec3 e=isOrthographic?vec3(0.,1.,0.):normalize(cameraPosition-hkWorld),r=reflect(-e,normalize(vec3(g.x*.22,1.,g.y*.22)));
       float fr=.12+.75*pow(1.-max(e.y,0.),3.);vec3 sky=mix(vec3(.16,.20,.19),vec3(.55,.66,.78),smoothstep(0.,.8,r.y));outgoingLight=mix(vec3(.018,.055,.042)*(.9+.25*cell(p*.6)),sky,clamp(fr+g.x*.10,0.,.9));}`,{},noise);
   for(const q of [m.wood,m.woodEdge])hk.shader(q,"h1881-wood",`{vec2 p=vec2(hkPos.x+hkPos.z,hkPos.y);float px=length(fwidth(p));outgoingLight*=.8+.4*cell(vec2(p.x*46.,p.y*2.2))*(1.-smoothstep(.006,.03,px))+.2*cell(p*vec2(2.,1.1))*smoothstep(.0,.03,px);}`,{},noise);
-  hk.satin(m.silver,.5);hk.satin(m.steel,.45);hk.satin(m.rail,.35);
+  hk.satin(m.silver,.2);hk.satin(m.steel,.2);hk.satin(m.rail,.12);hk.satin(m.timeBall,.15);
 
   // ---------- Fountain: nine tall jets and a ring of low bells (54.jpg, 76.jpg) ----------
   {
@@ -185,7 +244,7 @@ window.heritageClose=k=>{
     beam(steps,m.black,v(g[0],g[1]+1.42,g[2]-.7),v(g[0]+.25,g[1]+1.62,g[2]+2.5),.2,.2,k.drum);beam(steps,m.black,v(g[0],g[1]+1.42,g[2]-.8),v(g[0]+.06,g[1]+1.48,g[2]+.5),.3,.3,k.drum);}
     box(steps,m.plaque=mat("#4a4038",.5,{metalness:.3}),x,1.0,z+3.2,1.3,.03,.42);
     // Raised letters over lines of small print too fine to read in the photographs.
-    {const map=k.tex(512,176,(g,w,h)=>{g.fillStyle="#4a4038";g.fillRect(0,0,w,h);g.fillStyle="#b89a6a";g.textAlign="center";g.font="600 44px Georgia, serif";g.fillText("1881 HERITAGE",w/2,58);g.fillStyle="rgba(184,154,106,.55)";for(let i=0;i<5;i++)g.fillRect(56+i%2*12,86+i*15,400-i%2*24,3);},false),o=new T.Mesh(new T.PlaneGeometry(1.24,.4).rotateX(-Math.PI/2),mat("#ffffff",.5,{map,metalness:.2}));o.position.set(x,1.02,z+3.2);steps.add(o);}
+    {const map=k.tex(512,176,(g,w,h)=>{g.fillStyle="#4a4038";g.fillRect(0,0,w,h);g.fillStyle="#171310";g.textAlign="center";g.font="400 40px Georgia, serif";g.fillText("1881 HERITAGE",w/2,54);g.fillStyle="rgba(150,140,126,.45)";for(const x of [44,268])for(let i=0;i<7;i++)g.fillRect(x,80+i*12,200-(i===6?80:0),3);},false),o=new T.Mesh(new T.PlaneGeometry(1.24,.4).rotateX(-Math.PI/2),mat("#ffffff",.5,{map,metalness:.2}));o.position.set(x,1.02,z+3.2);steps.add(o);}
   }
 
   // ---------- Pavement furniture ----------
@@ -195,13 +254,14 @@ window.heritageClose=k=>{
 
   // ---------- Weathering ----------
   k.age=()=>{
+    k.rooms=window.HK_PROPS.rooms({hk,seed:18});k.rooms(m.shopfront,"shop",{lit:.8,cell:[4.6,3],shelves:.45,fill:1,power:.7,mirror:.16,wall:[.45,.36,.27],floor:[.32,.25,.2],lamp:[1,.88,.68]});k.rooms(m.salon,"shop",{lit:.9,cell:[3.05,3],shelves:0,fill:1,power:.7,mirror:.14,wall:[.36,.19,.12],floor:[.34,.18,.1],lamp:[1,.84,.6]});k.rooms(m.pane,"hotel",{lit:.25});k.rooms.finish(k.root);
     const aged=window.HK_PROPS.weather({hk});
     // Repainted white in good order: only faint runs under the cornices (07.jpg, 54.jpg).
     for(const q of [m.white,m.band,m.trim])aged(q,"plaster",{runs:.62,foot:.3,broad:.05,patch:.02});
     for(const q of [m.stone,m.stoneTrim,m.ashlar])aged(q,"stone",{runs:.26,foot:.3});
     // m.curve, m.curveTrim and m.blocks stay out: the kit charts shelter by the way a wall faces, which breaks into spikes on a curve.
     
-    aged(m.sign,"paint");aged(m.golden,"stone",{runs:.2,broad:.2});aged(m.granite,"stone",{runs:.2});aged(m.pink,"stone",{runs:.5,broad:.14});
+    aged(m.sign,"paint");aged(m.golden,"stone",{runs:.2,broad:.2});aged(m.granite,"stone",{runs:.2});aged(m.pink,"stone",{runs:.95,foot:.6,broad:.2});
     aged(m.brick,"brick",{salt:.18,runs:.4});aged(m.brickIn,"brick",{runs:0,salt:0});
     aged(m.tile,"tile",{patch:.03,broad:.08});aged(m.roll,"tile",{patch:0,broad:.05,top:0,hold:0});aged(m.tilePale,"tile",{patch:.03,broad:.08,top:.4});aged(m.flatRoof,"tile");aged(m.tileWhite,"tile",{patch:0,broad:.05,top:0,hold:0});aged(m.wood,"timber",{bleach:.1});
     for(const q of [m.deckPave,m.ceiling,m.void,m.fore])aged(q,"shade");

@@ -1,4 +1,4 @@
-// The 1881 Heritage compound as it stood in April 2024, in metres above the Grand Piazza (+3.25 mPD).
+// The 1881 Heritage compound as it stood in December 2026, in metres above the Grand Piazza (+3.25 mPD).
 // +Z faces Salisbury Road. Plan positions are read off the landscape plan of planning application A/K1/260 (2020),
 // laid over the Lands Department orthophoto; levels are the spot levels written on it.
 window.buildHeritage1881=(detail="studio")=>{
@@ -111,7 +111,7 @@ window.buildHeritage1881=(detail="studio")=>{
   const circle=(x,z,r,n=map?20:56)=>arc(x,z,r,0,tau,n).slice(0,-1);
   // A wall bay with a round or segmental opening: reveal, archivolt, imposts and keystone.
   function archBay(f,m,trim,u,w,y0,y1,{open,spring,rise,d=0,thick=.4,ring=.2,key=.24,impost=true,sill=y0}){
-    const n=map?8:16,a=open/2,q=(y,x)=>[u+x,y,d];
+    const n=map?8:24,a=open/2,q=(y,x)=>[u+x,y,d];
     if(w/2>a)for(const s of [-1,1]){
       const [l,r]=s<0?[-w/2,-a]:[a,w/2];
       f.quad(m,[q(y0,l),q(y0,r),q(y1,r),q(y1,l)]);
@@ -126,7 +126,7 @@ window.buildHeritage1881=(detail="studio")=>{
       f.quad(m,[[x0,h0,d-thick],[x1,h1,d-thick],[x1,h1,d],[x0,h0,d]]);
       if(ring){
         f.quad(trim,[[x0,h0,d+.05],[x1,h1,d+.05],[a1,b1,d+.05],[a0,b0,d+.05]]);
-        if(!map){f.quad(trim,[[a0,b0,d+.05],[a1,b1,d+.05],[a1,b1,d],[a0,b0,d]]);f.quad(trim,[[x0,h0,d],[x1,h1,d],[x1,h1,d+.05],[x0,h0,d+.05]]);}
+        kit.mould?.(f,trim,P,t,o,ring,d);
       }
     }
     if(key){const h=ring+.16;f.box(trim,u,spring+rise+h/2-.04,d+.06,key,h,.18);if(!map)f.box(trim,u,spring+rise+h-.02,d+.08,key+.1,.08,.22);}
@@ -150,17 +150,17 @@ window.buildHeritage1881=(detail="studio")=>{
   const ringAt=(g,w,x,y,r,s=r)=>{g.lineWidth=w;g.beginPath();g.ellipse(x,y,r,s,0,0,tau);g.stroke();};
   const m={
     white:mat("#f3f1ec"),band:mat("#f3f1ec"),trim:mat("#f8f6f2",.8),shade:mat("#d9d5cc"),
-    granite:mat("#a59d93",.8),stone:mat("#bfb2aa"),ashlar:mat("#b8aa9c"),blocks:mat("#cdbfb6"),curve:mat("#bfb2aa",.85),curveTrim:mat("#c2b5a8",.85),stoneTrim:mat("#c2b5a8",.8),
-    pink:mat("#7d6a61",.5),steps:mat("#9a867e"),gold:mat("#b08d5c"),pave:mat("#c9bfb4",.85),deckPave:mat("#8f8378",.85),
+    granite:mat("#a59d93",.8),stone:mat("#bfb2aa"),ashlar:mat("#b8aa9c"),blocks:mat("#ccb6a4"),curve:mat("#bfb2aa",.85),curveTrim:mat("#c2b5a8",.85),stoneTrim:mat("#c2b5a8",.8),
+    pink:mat("#7d675d",.32),steps:mat("#9a867e"),gold:mat("#b08d5c"),pave:mat("#c9bfb4",.85),deckPave:mat("#8f8378",.85),
     brick:mat("#8f6d5c"),brickIn:mat("#533328",.92),tile:mat("#a9705c",.85),flatRoof:mat("#b3977e",.95),
     wood:mat("#5f3c2b",.6),woodEdge:mat("#4b3022",.65),dark:mat("#2b2725",.5),void:mat("#4a4038",.95),ceiling:mat("#4d4138",.9,{emissive:"#4d4138",emissiveIntensity:.3}),
-    green:mat("#25443a",.5,{metalness:.3}),black:mat("#1d1e1f",.45,{metalness:.3}),steel:mat("#8b9094",.4,{metalness:.5}),silver:mat("#d3d6d8",.42,{metalness:.15}),
+    green:mat("#25443a",.5,{metalness:.3}),black:mat("#1d1e1f",.45,{metalness:.3}),steel:mat("#85857f",.45,{metalness:.15}),silver:mat("#cfcfcb",.42,{metalness:.1}),timeBall:mat("#b9b2a6",.5),dim:mat("#2a2d2e",.2,{metalness:.1}),
     glass:mat("#9fb9b4",.15,{transparent:true,opacity:map?.6:.34,depthWrite:false,side:T.DoubleSide,metalness:.2}),
     pane:mat("#302b27",.3,{metalness:.2}),
     opal:mat("#f7f3e8",.35,{emissive:"#fff3d6",emissiveIntensity:.35}),
     lawn:mat("#6f8a45",.95),soil:mat("#4d4238",.95),kerb:mat("#8e8a84"),walk:mat("#8c7768"),
-    water:mat("#35574f",.12,{metalness:.1}),foam:mat("#f6fafa",.6,{transparent:true,opacity:.72,depthWrite:false,side:T.DoubleSide}),
-    frost:mat("#aab5b5",.4),leafCore:mat("#33421f",.98),golden:mat("#a88c62",.9),wet:mat("#8a6236",.5),coffer:mat("#b9ac9e",.9,{emissive:"#b9ac9e",emissiveIntensity:.16}),soffit2:mat("#c5b9ab",.9,{emissive:"#c5b9ab",emissiveIntensity:.2}),soffit:mat("#cfc3b6",.9,{emissive:"#cfc3b6",emissiveIntensity:.24}),linkGlass:mat("#86918a",.12,{transparent:true,opacity:.3,depthWrite:false,side:T.DoubleSide,metalness:.2}),rail:mat("#5d6663",.5,{metalness:.35}),tread:mat("#77786f",.8),fore:mat("#8d8174",.8),sign:mat("#c9bda9",.6),bronze:mat("#7d6446",.45,{metalness:.3}),awning:mat("#6c1f2c",.85),tileWhite:mat("#97604f",.88),tilePale:mat("#965b4a",.88),
+    water:mat("#15332c",.1),foam:mat("#f6fafa",.6,{transparent:true,opacity:.72,depthWrite:false,side:T.DoubleSide}),
+    frost:mat("#aab5b5",.4),leafCore:mat("#33421f",.98),golden:mat("#a1988a",.9),wet:mat("#7d766b",.5),coffer:mat("#b9ac9e",.9,{emissive:"#b9ac9e",emissiveIntensity:.16}),soffit2:mat("#c5b9ab",.9,{emissive:"#c5b9ab",emissiveIntensity:.2}),soffit:mat("#cfc3b6",.9,{emissive:"#cfc3b6",emissiveIntensity:.24}),linkGlass:mat("#93a59b",.12,{transparent:true,opacity:.2,depthWrite:false,side:T.DoubleSide,metalness:.2}),rail:mat("#5e5d59",.55,{metalness:.1}),tread:mat("#77786f",.8),fore:mat("#8d8174",.8),sign:mat("#c9bda9",.6),bronze:mat("#7d6446",.45,{metalness:.3}),awning:mat("#6c1f2c",.85),tileWhite:mat("#8f6558",.88),tilePale:mat("#8f6356",.88),
     frostGlass:mat("#93aaa3",.3,{side:T.DoubleSide}),pave1:mat("#8d8078",.85),pave2:mat("#94877c",.85),
     pot:mat("#1b1b1c",.35,{metalness:.15}),leaf:mat("#7d9a3c",.95),
   };
@@ -185,10 +185,10 @@ window.buildHeritage1881=(detail="studio")=>{
     g.lineWidth=.07;g.strokeRect(0,0,.34,.42);line(g,.035,[0,0],[.34,.42]);line(g,.035,[.34,0],[0,.42]);ringAt(g,.04,.17,.21,.09);
   });
   m.bars=iron("#e8e6e1",.24,.95,g=>{line(g,.05,[0,.08],[.24,.08]);line(g,.06,[0,.92],[.24,.92]);line(g,.026,[.06,.08],[.06,.92]);line(g,.026,[.18,.08],[.18,.92]);});
-  // Shopfronts were boarded up in golden panels in April 2024 (54.jpg, 56.jpg): dark bronze frames, some with doors.
+  // Glass shopfronts in dark frames: the golden hoardings of 2023 and 2024 were gone in December 2026 (29.jpg).
   m.warm=mat("#8a6a42",.4,{emissive:"#c98b45",emissiveIntensity:.3});
   m.verge=mat("#57585a",.95,{transparent:true,depthWrite:false,side:T.DoubleSide,alphaMap:tex(4,64,(g,w,h)=>{const s=g.createLinearGradient(0,h,0,0);s.addColorStop(0,"#fff");s.addColorStop(.55,"#f4f4f4");s.addColorStop(1,"#000");g.fillStyle=s;g.fillRect(0,0,w,h);},false)});
-  m.boards=mat("#8d6e43",.5);m.doors=mat("#6a5233",.5);
+  m.shopfront=mat("#4b453d",.25,{metalness:.1});
 
   // ---------- Pieces used all over the compound ----------
   // Stone balustrade with panelled pedestals; `posts` are the metres along the line where pedestals stand.
@@ -231,7 +231,7 @@ window.buildHeritage1881=(detail="studio")=>{
   }
   const k0=(p,x,y,z)=>pedestal(p,m.stoneTrim,x,y,z,0,.9,.66);
   function letters(p,text,w,h,at,color,turn=0,font="Georgia, serif"){
-    const t=tex(1024,Math.round(1024*h/w),(g,W,H)=>{g.fillStyle=color;g.textAlign="center";g.textBaseline="middle";g.font=`600 ${H*.92}px ${font}`;g.fillText(text,W/2,H*.54,W*.97);},false);
+    const t=tex(1024,Math.round(1024*h/w),(g,W,H)=>{g.fillStyle=color;g.textAlign="center";g.textBaseline="middle";g.font=`400 ${H*.92}px ${font}`;g.letterSpacing=H*.07+"px";g.fillText(text,W/2,H*.54,W*.97);},false);
     const o=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));
     o.position.copy(at);o.rotation.y=turn;p.add(o);
   }
@@ -255,7 +255,7 @@ window.buildHeritage1881=(detail="studio")=>{
     const o=new T.InstancedMesh(geo,material,data.length);data.forEach((a,i)=>o.setMatrixAt(i,a));
     o.instanceMatrix.needsUpdate=true;o.computeBoundingBox();o.castShadow=!map&&!material.transparent;o.receiveShadow=!map&&material!==m.rollWhite;p.add(o);
   }
-  hk.glass("heritage",m.pane,.09,26,1.32);hk.glass("shops",m.glass,.3,19,1.1);
+  if(map)hk.glass("heritage",m.pane,.09,26,1.32);hk.glass("shops",m.glass,.3,19,1.1);
   kit.age?.();
 
   root.userData.detailViews={
@@ -280,7 +280,7 @@ window.buildHeritage1881=(detail="studio")=>{
     const dark=lights.visible=key==="night";
     hk.strength.value=dark?.14:1;
     m.opal.emissiveIntensity=dark?2.6:.35;for(const q of m.warms??[m.warm])q.emissiveIntensity=dark?1.1:.3;
-    m.pane.emissive.setHex(dark?0x99542a:0);m.white.emissive.setHex(dark?0x3a2512:0);
+    m.pane.emissive.setHex(dark&&!kit.rooms?0x99542a:0);if(kit.rooms)kit.rooms.night.value=dark?1:0;m.white.emissive.setHex(dark?0x3a2512:0);
   };
   root.userData.setPreviewView("overview");
   root.userData.heritageAudit={levels:L,position};

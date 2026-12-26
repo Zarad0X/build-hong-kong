@@ -7,16 +7,18 @@ window.heritageTerraces=k=>{
   const G=L.first,S=L.second,H=L.hotel,rng=random(1881);
 
   // ---------- Pots of clipped fig on the pedestals ----------
-  function ball(p,x,y,z,r=.46){
+  // `loose`: the thin grey-green shrubs on the ground (25.jpg, 01.jpg); otherwise the clipped balls of the terraces.
+  function ball(p,x,y,z,r=.46,loose=false){
     if(map){inst(p,globe,m.leaf,v(x,y,z),v(r,r,r));return;}
-    inst(p,globe,m.leafCore,v(x,y,z),v(r*.86,r*.86,r*.86));
+    inst(p,globe,m.leafCore,v(x,y,z),loose?v(r*.6,r*.5,r*.6):v(r*.86,r*.86,r*.86));
     const n=54,a0=rng()*tau;
     for(let i=0;i<n;i++){
-      const h=1-2*(i+.5)/n,a=a0+i*2.39996,q=Math.sqrt(1-h*h),out=v(q*Math.cos(a),h,q*Math.sin(a)),light=.75+.35*(h+1)/2+.2*rng();
-      grove.clip(v(x,y,z).addScaledVector(out,r*.93),out,Math.min(.4,r*.8),[1.25*light,1.2*light,.6*light],rng);
+      const h=1-2*(i+.5)/n,a=a0+i*2.39996,q=Math.sqrt(1-h*h),out=v(q*Math.cos(a),h,q*Math.sin(a)),light=.7+.35*(h+1)/2+.2*rng();if(loose&&(h<-.55||rng()<.45))continue;
+      grove.clip(v(x,y,z).addScaledVector(out,r*(loose?.62+.6*rng():.9+.05*rng())),out,Math.min(.4,r*.8),loose?[.74*light,.72*light,.6*light]:[.98*light,.9*light,.52*light],rng);
     }
   }
   function pot(p,x,y,z,r=.46){inst(p,cone,m.pot,v(x,y+.27,z),v(.27,.54,.27));cyl(p,m.pot,x,y+.54,z,.31,.08);cyl(p,m.pot,x,y+.03,z,.24,.06);ball(p,x,y+.62+r*.8,z,r);}
+  function tub(x,z){inst(shops,cone,m.pot,v(x,.5,z),v(.24,1,.24));ball(shops,x,1.3,z,.42,true);}
   k.pot=pot;k.Z=Z;
   // A pedestal with its pot, as they stand along every parapet.
   function post(x,y,z,a,{h=1.15,potted=true}={}){k.pedestal(shops,m.stoneTrim,x,y,z,a,h);if(potted)pot(shops,x,y+h+.05,z);}
@@ -55,7 +57,7 @@ window.heritageTerraces=k=>{
     for(let i=1;i<line.length;i++){
       const f=between(shops,line[i-1],line[i]);
       archBay(f,m.stone,m.stoneTrim,0,f.w,0,G-.5,{open:f.w-1.15,spring:1.95,rise:.78,thick:.55,ring:.2,key:.34});
-      pane(shops,i%2?m.doors:m.boards,line[i-1],line[i],0,2.85,-.55);
+      const front=pane(shops,m.shopfront,line[i-1],line[i],0,2.85,-.55);k.shopfront?.(front,2.85,-.55,i%3!==1);
       if(!map)flat(shops,m.ceiling,offset([line[i-1],line[i]],-.02).concat(offset([line[i-1],line[i]],-.56).toReversed()),2.86,{down:true});
       const w=Math.max(1.4,f.w-2.2);
       k.balustrade(shops,...[-1,1].map(s=>{const q=f.at(s*(f.w/2-.32),0,-.02);return [q.x,q.z];}),G+.08);
@@ -69,17 +71,17 @@ window.heritageTerraces=k=>{
       const q=f.at(0,2.35,.56);lampAt.push(q);sphere(shops,m.opal,q.x,q.y,q.z,.19);
       if(!map){beam(shops,m.black,f.at(0,2.7,.16),f.at(0,2.7,.56),.035);beam(shops,m.black,f.at(0,2.25,.16),f.at(0,2.68,.5),.025);cyl(shops,m.black,q.x,q.y+.23,q.z,.07,.12);
         // Slender grey tubs with a bush beside each pier (54.jpg).
-        const t=f.at(0,0,.85);inst(shops,cone,m.pot,v(t.x,.5,t.z),v(.24,1,.24));ball(shops,t.x,1.32,t.z,.36);}
+        const t=f.at(0,0,.85);tub(t.x,t.z);}
     }
   }
   arcade(low.west);arcade(low.east);edge(low.west,G);edge(low.east,G);
 
-  // ---------- First terrace: clustered columns before boarded shop windows, a planted edge and iron rail above ----------
+  // ---------- First terrace: clustered columns before shop windows, a planted edge and iron rail above ----------
   function terrace(line,y0,y1,{columns=true,rail=true}={}){
     const inner=offset(line,-.85),hang=offset(line,.1);
     for(let i=1;i<line.length;i++){
       const w=Math.hypot(inner[i][0]-inner[i-1][0],inner[i][1]-inner[i-1][1]);if(w<.3)continue;
-      const f=pane(shops,w>3?m.boards:m.pane,inner[i-1],inner[i],y0,y1-y0-.86);f.box(m.dark,0,y0+.06,.03,w,.12,.08);f.box(m.stone,0,y1-.98,-.02,w,.3,.1);
+      const f=pane(shops,w>3?m.shopfront:m.pane,inner[i-1],inner[i],y0,y1-y0-.86);if(w>3)k.mullions?.(f,y0,y1-y0-1.1);f.box(m.dark,0,y0+.06,.03,w,.12,.08);f.box(m.stone,0,y1-.98,-.02,w,.3,.1);
       if(rail){const r=offset([line[i-1],line[i]],-.5);k.ironRail(shops,...r,y1+.05);}
     }
     if(!map)flat(shops,m.ceiling,[...line,...inner.toReversed()],y1-.87,{down:true});
@@ -149,31 +151,32 @@ window.heritageTerraces=k=>{
   // ---------- Entrance under the steps: a bowed basin that spills in front of the hall (01.jpg, 69.jpg) ----------
   {
     const zf=Z(35.9),B=t=>[t*5.1,zf+.2+2.55*(1-t*t)],N=map?8:22,line=Array.from({length:N+1},(_,i)=>B(-1+2*i/N));
-    sweep(steps,m.stoneTrim,line,[[-1.1,G-1.32],[-.5,G-1.3],[-.05,G-1.12],[.06,G-.98],[.06,G-.84],[.2,G-.74],[.2,G-.56],[-.32,G-.56],[-.32,G-.8]]);
-    flat(steps,m.water,[...offset(line,-.3),[4.9,zf-.4],[-4.9,zf-.4]],G-.72);
+    sweep(steps,m.stoneTrim,line,[[-1.1,G-1.3],[-.1,G-1.3],[.02,G-1.2],[.02,G-1.04],[.16,G-.98],[.16,G-.86],[-.5,G-.86]]);
+    flat(steps,m.stoneTrim,[...offset(line,.1),[4.9,zf-.9],[-4.9,zf-.9]],G-.87);
     flat(steps,m.shade,[...offset(line,-1.1),[4.6,zf-3],[-4.6,zf-3]],G-1.3,{down:true});
     // Bowed parapet above, with the names cut into it.
     const par=[[-5.5,zf],[-4.2,zf-.1],[-3.2,zf-.75],[-1.6,zf-.5],[0,zf-.4],[1.6,zf-.5],[3.2,zf-.75],[4.2,zf-.1],[5.6,zf]];
-    wall(steps,m.stone,par,G-.9,G+.08);edge(par,G);
+    wall(steps,m.stone,par,G-1.3,G+.08);edge(par,G);
     for(let i=1;i<par.length;i++)if(i!==4&&i!==5)k.balustrade(steps,par[i-1],par[i],G+.08);
     box(steps,m.stoneTrim,0,G+.62,zf-.42,2.5,1.08,.34);
-    k.letters(steps,"1881",2,.48,v(0,G+.64,zf-.23),"#7a5630");k.letters(steps,"HERITAGE",3.5,.4,v(0,G-.27,zf-.02),"#7a5630");
+    k.letters(steps,"1881",1.5,.36,v(0,G+.64,zf-.23),"#6b6259");k.letters(steps,"HERITAGE",2.1,.23,v(0,G-.71,zf-.385),"#5d554d");
     for(const x of [-4.2,4.2])k.pedestal(steps,m.stoneTrim,x,G+.05,zf-.1,0,1.15);
-    // Hall doors, dark between lit stone jambs, and two pools beside the path.
-    box(steps,m.void,.05,1.15,zf-1.9,9.6,2.3,.1);box(steps,m.warm,.05,1.2,zf-1.8,2.6,2.3,.08);box(steps,m.pane,.05,1.1,zf-1.72,1.9,2.2,.06);
-    for(const x of [-4.95,-1.9,2,5.05])box(steps,m.stone,x,1.15,zf-.9,.75,2.3,1.9);
+    // A dark doorway in a plain stone wall behind a half-round step; no pools since 2021 (01.jpg, 25.jpg, 28.jpg).
+    box(steps,m.void,.05,1.15,zf-1.9,9.6,2.3,.1);for(const s of [-1,1])box(steps,m.stone,.05+s*2.95,1.15,zf-1.8,3.7,2.3,.12);box(steps,m.dark,.05,2.2,zf-1.76,2.2,.1,.1);
+    for(const x of [-4.95,5.05])box(steps,m.stone,x,1.15,zf-.9,.75,2.3,1.9);
+    solid(steps,m.pave1,m.stoneTrim,[...arc(0,zf+.2,2.75,Math.PI,0,map?8:20),[2.75,zf-1.7],[-2.75,zf-1.7]],0,.15);
     for(const s of [-1,1]){
-      const q=[[1.25,zf+.3],[4.7,zf+.3],[4.9,zf+1.7],[3.7,zf+2.5],[3.1,zf+3.6],[1.25,zf+3.6]].map(([x,z])=>[s*x,z]),o=k.outward(q);
-      flat(steps,m.water,q,.36);sweep(steps,m.stoneTrim,o,[[.32,0],[.34,.44],[0,.5],[-.02,.3]],{closed:true});
       k.falls?.(steps,B,s,G);
-      pot(steps,s*4.5,0,zf+3.3,.42);pot(steps,s*5.6,0,zf+2.2,.42);
+      // Upright boards and tall tubs on both sides of the way in.
+      box(steps,m.black,s*2.35,1.02,zf+2.5,.86,2.04,.3);box(steps,m.warm,s*2.35,1.2,zf+2.66,.6,1.2,.02);
+      tub(s*3.35,zf+2.7);tub(s*4.1,zf+2.3);tub(s*5.3,zf+1.6);
     }
   }
 
   // ---------- West: the raised walk crosses the way in from Canton Road (25.jpg, 68.jpg) ----------
   {
-    const walk=Q([[-25.6,45],[-25.6,63]]),far=Q([[-37,52],[-36.2,43.6]]),south=Q([[-36,61],[-37,52]]);
-    const deckOutline=Q([[-25.6,44.6],[-25.6,63],[-36,61],[-37,52],[-36.3,43.6]]),y=L.deck-3;
+    const walk=Q([[-25.6,33.2],[-25.6,63]]),far=Q([[-37,52],[-36.2,43.6]]),south=Q([[-36,61],[-37,52]]);
+    const deckOutline=Q([[-25.6,33.2],[-25.6,63],[-36,61],[-37,52],[-36.3,43.6],[-31.7,43.6],[-31.7,33.2]]),y=L.deck-3;
     flat(shops,m.soffit,deckOutline,y,{down:true});
     if(!map){const inside=(x,z)=>x>-35.6&&x<-26.4&&z>Z(45.6)&&z<Z(60.4);for(let x=-34.9;x<-26;x+=1.7)for(let z=Z(46.6);z<Z(60);z+=1.7)if(inside(x,z))for(const [i,q] of [.62,.44].entries()){
       const c=rect(x-q,z-q,x+q,z+q),h=y-.004-i*.004;flat(shops,i?m.coffer:m.soffit2,c,h,{down:true});}}
@@ -183,7 +186,7 @@ window.heritageTerraces=k=>{
     const E=Q([[-25.6,63],[-25.6,33.2]]);
     k.ironRail(shops,Q([[-26,63]])[0],Q([[-26,46]])[0],H+.02);k.ironRail(shops,Q([[-26,46]])[0],Q([[-26,29]])[0],H+.02);
     grove.shrubs(E.map(([x,z])=>[x+.05,H+.05,z]),{height:.5,width:.7,kind:"light",seed:33});
-    wall(shops,m.stone,Q([[-25.7,45.3],[-25.7,33]]),S,H);
+    wall(shops,m.stone,Q([[-31.7,33.15],[-25.7,33.15]]),G,y+.4);
     // Hedges on both sides of the lawn beside the walk (13.jpg).
     grove.shrubs(Q([[-30,24],[-30,62]]).map(([x,z])=>[x,H,z]),{height:.75,width:1,kind:"green",seed:34});
     grove.shrubs(Q([[-35.5,45],[-35.9,52],[-35,60]]).map(([x,z])=>[x,H,z]),{height:.75,width:1,kind:"green",seed:35});
@@ -213,7 +216,7 @@ window.heritageTerraces=k=>{
         f.box(m.dark,0,yb+(i%3?3.5:4.2),-.8,5.2,i%3?.5:.2,.14);if(!map&&i%3){f.box(m.dark,0,yb+1.6,-.8,.08,3.2,.1);const n=12;for(let j=0;j<n;j++){const t=Math.PI*j/n,o=Math.PI*(j+1)/n;beam(canton,m.dark,f.at(.95*Math.cos(t),yb+5.1+.95*Math.sin(t),-.8),f.at(.95*Math.cos(o),yb+5.1+.95*Math.sin(o),-.8),.1,.12);}}
       }else f.quad(m.ashlar,[[-f.w/2,-.3,0],[f.w/2,-.3,0],[f.w/2,yb+8.1,0],[-f.w/2,yb+8.1,0]]);
       // Doubled pilasters with bases and capitals between the arches.
-      if(i<9)for(const s of [-1,1]){const g=frame(canton,b[0],b[1],f.a);g.box(m.stoneTrim,s*.72,yb+4.05,.12,.9,8.1,.5);g.box(m.stoneTrim,s*.72,yb+.55,.2,1.06,1.1,.66);g.box(m.stoneTrim,s*.72,yb+4.1,.18,1.02,.3,.62);g.box(m.stoneTrim,s*.72,yb+7.7,.2,1.06,.36,.68);}
+      if(i<9)for(const s of [-1,1]){const g=frame(canton,b[0],b[1],f.a);g.box(m.stoneTrim,s*.72,yb+4.05,.16,.9,8.1,.6);if(!map)for(let j=0;j<4;j++)g.box(m.stoneTrim,s*.72,yb+1.55+j*.72,.24,1,.44,.62);g.box(m.stoneTrim,s*.72,yb+.55,.2,1.06,1.1,.66);g.box(m.stoneTrim,s*.72,yb+4.1,.18,1.02,.3,.62);g.box(m.stoneTrim,s*.72,yb+7.7,.2,1.06,.36,.68);}
       k.balustrade(canton,...[a,b],top,{h:1.1,step:map?1.2:.36});
     }
     const all=zs.map(line);
@@ -240,10 +243,10 @@ window.heritageTerraces=k=>{
 
   // ---------- Planting ----------
   const Y=H+.02,g=grove;
-  for(const [i,[x,z,h,w]] of [[-4.6,.4,12.4,12],[4.8,1.6,11.4,11.5],[.6,-4,14.4,12],[-.4,4.2,12.8,11],[.3,0,15.2,10]].entries())g.tree(DR[0]+x,Y-1.6,DR[1]+z,h,{kind:i%2?"acacia":"camphor",spread:w,seed:10+i});               // T10 on the plan; 56.jpg
+  for(const [i,[x,z,h,w]] of [[-4.4,.4,12.6,13],[4.6,1.4,11.8,13],[.6,-4,14.6,13.5],[-.6,4.2,12.4,13],[.3,0,16.4,12.5]].entries())g.tree(DR[0]+x,Y-3.4,DR[1]+z,h,{kind:"camphor",spread:w,seed:10+i});               // T10 on the plan; 56.jpg
   g.tree(-41,Y-3,Z(26.6),17.5,{kind:"camphor",spread:19,seed:96});g.tree(-29.5,Y,Z(26.4),14.5,{kind:"camphor",spread:14,seed:97}); // T96; 28.jpg
   g.tree(-47.5,Y,-37.5,12.5,{kind:"camphor",spread:14,seed:130});               // T130
-  for(const [i,x] of [-10.5,-4.9,3.6,9.6].entries())g.palm(x,Y,10.8,5.3+(i%2)*.4,{kind:"fan",reach:2.2,seed:i+1});
+  for(const [i,x] of [-10.5,-4.9,3.6,9.6].entries())for(const [h,reach,q] of map?[[0,2.2,0]]:[[-.1,2.6,0],[.1,2.2,9],[.3,1.7,17]])g.palm(x,Y,10.8,5.3+(i%2)*.4+h,{kind:"fan",reach,lean:0,seed:i+1+q});
   for(const [i,x] of [-4.6,0,4.7].entries())g.palm(x,Y,-5.2,4.4,{kind:"date",reach:2.4,seed:20+i});
   // Two files of slender trees on the west lawn (28.jpg; places from the landscape plan) and a third by the shops' roof.
   for(let i=0;i<6;i++){const z=5.4-i*5.1;g.tree(-35.4,Y,z,9+rng()*1.6,{kind:"slender",spread:5.6,seed:60+i});g.tree(-41.6,Y,z+.8,8.4+rng(),{kind:"acacia",thin:.35,spread:5.4,seed:70+i});}

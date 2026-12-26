@@ -256,6 +256,16 @@ test("the photo-match exemption list only shrinks and holds no revised model",as
   assert(needsMatch("new-place","any")&&needsMatch(ids[0],"revised")&&!needsMatch(ids[0],matchBaseline[ids[0]]));
 });
 
+test("a maintainer's waiver covers one version of one model and says when and why",async()=>{
+  const {matchWaived,waived}=await import("./quality.mjs"),{classify}=await import("./scope.mjs");
+  for(const [id,w] of Object.entries(matchWaived)){
+    assert.match(w.model??"",/^[0-9a-f]{20}$/,id);assert.match(w.date??"",/^\d{4}-\d\d-\d\d$/,id);assert((w.why??"").length>=20,`${id}: say why.`);
+  }
+  const list={prince:{model:"a"}};
+  assert(waived("prince","a",list)&&!waived("prince","b",list)&&!waived("pedder","a",list));
+  assert.deepEqual(classify(["tools/match-waived.json"]).shared,["tools/match-waived.json"]);
+});
+
 test("street photographs that name only the street are compared too, newest first",()=>{
   const street=(n,taken,distance=60)=>({file:`s${n}.jpg`,taken,found:"near",named:false,placed:true,distance});
   const photos=[{file:"a.jpg",named:true,taken:"2015"},{file:"b.jpg",found:"category",taken:"2018"},

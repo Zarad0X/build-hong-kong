@@ -13,7 +13,7 @@ const note=/^studio\/landmarks\/([^/]+)\.md$/;
 const shares={"tools/detail-baseline.json":"share of small dense parts","tools/terrain-baseline.json":"m² of raised ground"};
 const budget="tools/map-budget.json";
 // Lists of models excused from a check while their recorded version is unchanged.
-const excused={"tools/match-baseline.json":"the photo match","tools/quality-baseline.json":"the delivery review","tools/hybrid-baseline.json":"the method table"};
+const excused={"tools/match-baseline.json":"the photo match","tools/quality-baseline.json":"the delivery review","tools/hybrid-baseline.json":"the method table","tools/match-waived.json":"the photo match, by the maintainer"};
 // Limits written in the tools themselves. Which way is looser differs, so any change is listed.
 const constants={"tools/budget.mjs":["newLandmark","slack","closeLimit"],"tools/detail.mjs":["detailRule"],"tools/terrain.mjs":["rule"],"tools/hybrid.mjs":["tolerance"]};
 export const watched=file=>note.test(file)||file===budget||file in shares||file in excused||file in constants;
@@ -47,7 +47,10 @@ export function loosened(file,before,after){
     for(const [id,value] of Object.entries(json(after)))if(!(value<=old[id]))out.push(`${id} ${shares[file]} allowed: ${old[id]??"the general limit"} → ${value}`);
   }else if(file in excused){
     const old=json(before);
-    for(const [id,value] of Object.entries(json(after)))if(value!==old[id])out.push(`${id} excused from ${excused[file]}: ${old[id]??"not excused"} → ${value}`);
+    for(const [id,value] of Object.entries(json(after))){
+      const show=v=>v?.model?`${v.model} (${v.why})`:v??"not excused";
+      if(show(value)!==show(old[id]))out.push(`${id} excused from ${excused[file]}: ${show(old[id])} → ${show(value)}`);
+    }
   }else for(const name of constants[file]??[]){
     const read=text=>text?.match(new RegExp(`^(?:export )?const ${name}=(.*?);`,"ms"))?.[1].replace(/\s+/g," ");
     const [was,is]=[read(before),read(after)];

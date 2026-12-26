@@ -11,7 +11,7 @@ async function fixture(t) {
   for (const path of ["tools","studio/templates","studio/records","studio/landmarks","src/landmarks"]) {
     await mkdir(join(dir,path), {recursive:true});
   }
-  for (const file of ["studio.mjs","affected.mjs","scope.mjs","limits.mjs","registry.mjs","notes.mjs","quality.mjs","quality-baseline.json","match-core.mjs","match-baseline.json","hybrid.mjs","hybrid-baseline.json","sandbox.mjs"])
+  for (const file of ["studio.mjs","affected.mjs","scope.mjs","limits.mjs","registry.mjs","notes.mjs","quality.mjs","quality-baseline.json","match-core.mjs","match-baseline.json","match-waived.json","notes-baseline.json","hybrid.mjs","hybrid-baseline.json","sandbox.mjs"])
     await copyFile(new URL("./"+file,import.meta.url),join(dir,"tools",file));
   const evidence = "studio/templates/landmark.md";
   await writeFile(join(dir,evidence), "# {{id}}");

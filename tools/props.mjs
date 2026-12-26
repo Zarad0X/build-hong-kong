@@ -202,6 +202,13 @@ const pages={
   minibusGrid:detail=>pages.taxiGrid(detail).replace("P.taxi(","P.minibus(").replace("prop.livery","prop.roof"),
   tram:(cars,position,target,fov=34)=>pages.taxi(cars,position,target,fov).replace("P.taxi(","P.tram("),
   tramGrid:detail=>pages.taxiGrid(detail).replace("P.taxi(","P.tram(").replace("prop.livery","prop.number"),
+  // Ferries on still, dark-green water. boats: [options, x, z, turn].
+  ferry:(boats,eye,look,fov=30)=>`(()=>{${renderer}
+    const {canvas,renderer,scene,key}=stage(1900,1000);scene.background=new T.Color("#b9c9d2");
+    const sea=new T.Mesh(new T.PlaneGeometry(900,900).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:0x2f4a45,roughness:.35}));sea.receiveShadow=true;scene.add(sea);
+    const all=new T.Group();for(const [o,x,z,turn=0] of ${JSON.stringify(boats)}){const b=P.ferry(o,o.detail);b.position.set(x,0,z);b.rotation.y=turn;all.add(b);}scene.add(all);shadows(all);
+    fitShadow(key,new T.Box3().setFromObject(all));
+    const camera=new T.PerspectiveCamera(${fov},1.9,.1,1500);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
   // Walls of windows with rooms behind them. rows: [kind, across, up, width, height, wall colour, frame colour].
   rooms:(kind,eye,look,fov=40,night=0,over={})=>`(()=>{${renderer}
     const NIGHT=${night},{canvas,renderer,scene,key}=stage(1900,1000,{night:NIGHT>0});scene.background=new T.Color(NIGHT?"#0b1220":"#c3d2d8");scene.add(ground(120));
@@ -405,6 +412,8 @@ async function gallery(){
       ["taxi-far",pages.taxi([[{seed:1,detail:"map"},0,0],[{seed:3,detail:"map"},0,3.2,3.14]],"6,2.6,9","0,.6,1.6",36)],["taxi-wheel",pages.taxi([[{seed:3,livery:"red"},0,0]],"3.4,.9,2.6","1.2,.6,.6",38)],["taxi-grid-map",pages.taxiGrid("map")],["taxi-grid",pages.taxiGrid()],
       ["minibus-front",pages.minibus([[{seed:3,roof:"red"},0,0]],"9.2,1.6,5.2","0,1.3,0",36)],["minibus-side",pages.minibus([[{seed:4,roof:"green",route:"22",to:["薄扶林花園","PFL GARDEN"]},0,0]],"6.5,1.8,-7.5","0,1.3,0",42)],["minibus-rear",pages.minibus([[{seed:5,roof:"green"},0,0]],"-7.6,1.9,-5","0,1.3,0",38)],
       ["minibus-far",pages.minibus([[{seed:1,roof:"red",detail:"map"},0,0],[{seed:2,roof:"green",detail:"map"},0,3.6,3.14]],"11,4,13","0,1.1,1.8",34)],["minibus-grid",pages.minibusGrid()],["minibus-grid-map",pages.minibusGrid("map")],
+      ["ferry-lamma",pages.ferry([[{model:"lamma",name:["SEA STAR","海鈴"],dirt:.5},0,0]],"34,5.5,17","5,3.2,0",36)],["ferry-bay",pages.ferry([[{model:"bay",name:"DiscoveryBay 3",dirt:.4},0,0]],"24,5,36","1,4,0",42)],["ferry-swift",pages.ferry([[{model:"swift",dirt:.4},0,0]],"17,5,-38","-1,3.4,0",38)],
+      ["ferry-triple",pages.ferry([[{model:"triple",name:["XIN FEI","新飛"],dirt:.5},0,0]],"34,7,92","0,7,0",36)],["ferry-triple-bow",pages.ferry([[{model:"triple",name:["XIN FEI","新飛"],dirt:.5},0,0]],"58,5,22","18,7,0",42)],["ferry-stern",pages.ferry([[{model:"lamma"},0,0],[{model:"bay"},-2,16],[{model:"swift"},0,-14]],"-42,12,22","0,2,0",36)],["ferry-far",pages.ferry([[{model:"lamma",detail:"map"},0,0],[{model:"bay",detail:"map"},0,16],[{model:"swift",detail:"map"},0,-14],[{model:"triple",detail:"map"},0,-36]],"70,30,70","0,3,-6",36)],
       ["tram-front",pages.tram([[{seed:3,number:25,to:["跑馬地","Happy Valley"],wrap:null},0,0]],"25.4,1.92,12.3","3.95,2.56,1.57",13.9)],["tram-left",pages.tram([[{seed:4,number:157,to:["筲箕灣","Shau Kei Wan"],wrap:"#45214a"},0,0]],"10,2.1,-11.5","0,2.4,0",36)],["tram-rear",pages.tram([[{seed:6,number:41,to:["堅尼地城","Kennedy Town"],wrap:["#93b4ca","#dda513"]},0,0]],"-11.6,3,9","0,2.4,0",36)],
       ["tram-near",pages.tram([[{seed:3,number:25,wrap:null},0,0]],"7.6,1.7,2.4","3.6,1.6,.2",52)],["tram-truck",pages.tram([[{seed:3,number:25,wrap:null},0,0]],"2.4,1.3,5","0,.9,0",44)],["tram-far",pages.tram([[{seed:1,wrap:null,detail:"map"},0,0],[{seed:2,wrap:"#a81526",detail:"map"},0,4.4,3.14]],"16,6,18","0,2.2,2.2",32)],["tram-grid",pages.tramGrid()],["tram-grid-map",pages.tramGrid("map")],
       ["rooms-home",pages.rooms("home","5,6,15","0,7.5,0",48)],["rooms-home-near",pages.rooms("home","-1.2,1.7,3.4",".2,2.2,0",50)],["rooms-home-night",pages.rooms("home","5,6,15","0,7.5,0",48,1)],["rooms-hotel",pages.rooms("hotel","-6,5,15","0,6,0",46)],
@@ -427,7 +436,7 @@ async function count(){
   const ctx=await atlasContext();
   await ctx.HK_LOADER.loadProps(Object.keys(ctx.HK_PROP_SCRIPTS),"close");
   const P=ctx.HK_PROPS;
-  for(const [kind,make] of [["banyan",(seed,d)=>P.tree({species:"banyan",seed},d)],["bus",(seed,d)=>P.bus({seed},d)],["tram",(seed,d)=>P.tram({seed},d)],
+  for(const [kind,make] of [["banyan",(seed,d)=>P.tree({species:"banyan",seed},d)],["bus",(seed,d)=>P.bus({seed},d)],["tram",(seed,d)=>P.tram({seed},d)],["ferry",(seed,d)=>P.ferry({seed},d)],
     ["topiary",(seed,d)=>P.topiary({form:"tree",seed,bed:"square"},d)],["pot",(seed,d)=>P.topiary({form:"pot",seed},d)]]){
     for(const detail of ["map",undefined]){
       const counts=Array.from({length:12},(_,seed)=>P.triangles(make(seed,detail)));

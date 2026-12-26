@@ -36,6 +36,7 @@
 | `taxi.js`、`taxi-parts.js` | `HK_PROPS.taxi`：市區紅、新界綠、大嶼山藍的士 | 遠景層是 `taxi.js`（車殼和漆面）；燈、玻璃、車輪、座椅在近景層 |
 | `minibus.js`、`minibus-parts.js` | `HK_PROPS.minibus`：紅頂、綠頂公共小型巴士 | 遠景層是 `minibus.js`（車殼和漆面）；燈、玻璃、車輪、座椅在近景層 |
 | `tram.js`、`tram-parts.js` | `HK_PROPS.tram`：港島雙層電車 | 遠景層是 `tram.js`（車殼、漆面、號碼箱、集電桿）；燈、玻璃、轉向架、兩層車廂在近景層 |
+| `ferry.js`、`ferry-gear.js` | `HK_PROPS.ferry`：四款港內線和離島渡輪 | 遠景層是 `ferry.js`（船殼、船艙和漆面）；欄杆、輪胎、桅杆、雷達、救生圈在近景層 |
 | `bus-shell.js`、`bus-parts.js`、`bus-gear.js` | Blender 巴士網格：近景車殼、玻璃、燈、輪、座椅、乘客，由 `studio/tools/hk-bus.py` 生成 | 近景層 |
 
 腳本呼叫了 `HK_PROPS.tree(...)` 卻沒有在 `"props"` 列出，`npm test` 會報錯；列出不存在的種類也會報錯。新增一個種類，就在 `src/shared/props/` 加 `<種類>.js`（只放近景要用的大資料就另加 `<種類>-*.js`），以 `window.HK_PROPS.<種類>=...` 註冊，用 `HK_PROPS.lib` 的工具。
@@ -355,6 +356,20 @@ const car=P.tram({number:25,to:["跑馬地","Happy Valley"],wrap:null,seed:3},de
 
 **在哪裏用**：電車只在港島北岸的路軌上走（堅尼地城至筲箕灣，另有跑馬地環線）。九龍和新界不要放。目的地要是那條路上的電車真會去的。路軌（軌距 1.067 米）和電線由地標自己畫。
 
+### `ferry(options, detail)`
+
+```js
+const boat=P.ferry({model:"lamma",name:["SEA STAR","海鈴"],seed:1},detail);boat.position.set(0,-3,0);group.add(boat);   // 船頭朝 +X，水面在 y = 0，中點在 x = 0
+```
+
+| 參數 | 意思 | 沒傳時 |
+|---|---|---|
+| `model` | `lamma`（南丫、坪洲線雙體船，28 米）、`bay`（愉景灣雙體船，35 米）、`swift`（長洲、梅窩高速船，30 米）、`triple`（長洲、梅窩普通渡輪，65 米） | 種子 |
+| `name` | 船名，一個字串或 `[英文, 中文]` | 照片裏見過的幾個。`SEA STAR`、`SEA SILVER`、`SEA SUPERB`、`DiscoveryBay 3`、`FIRST FERRY XI`、`XIN FEI` 會連帶畫上照片裏的牌照號碼和載客人數 |
+| `dirt` | 鏽水、水線污跡 0–1 | 0.2–0.8 |
+
+**在哪裏用**：只放在照片拍到同一款船停泊的泊位，並在筆記寫明日期。船名是船上真有的；營辦商標誌不畫。地標自己畫水面，把船放在水面的高度。
+
 `HK_PROPS.triangles(object)` 數三角面。`HK_PROPS.species`、`banyanForms`、`busModels`、`liveries` 列出可用的名字。
 
 ## 面數
@@ -368,6 +383,7 @@ const car=P.tram({number:25,to:["跑馬地","Happy Valley"],wrap:null,seed:3},de
 | 的士 | 約 430 | 約 1.9 萬 |
 | 小巴 | 約 240 | 約 1.5 萬 |
 | 電車 | 120 | 約 1.0–1.6 萬，隨乘客 |
+| 渡輪 | 234–904 | 約 0.5–1.2 萬，隨船款 |
 
 `npm test`（`tools/props.test.mjs`）檢查決定性、不同種子確實不同、明確參數被保留、按需載入（共用包裏沒有道具，載入樹不會載入巴士）、Blender 樹幹能解碼、頂部沒有高出分叉的根條、主枝接口以外的部分都在接口半徑內，管狀體的面朝外（用單面材質時看得到近側的壁），以及這些上限（樹 800 / 42,000，修剪街樹 600 / 18,000，盆栽 200 / 3,000，巴士 800 / 40,000）。近景的細節主要在葉片貼圖、樹皮和樹幹的形狀，不在面數。它也檢查 `bus-*.js`：每個檔案不超過 400 KB，每個工廠能載入，座標有限，法線是單位長度，UV 在 0–1 內；修剪植物的高、寬、冠底符合傳入的值，枝條不穿出樹冠，而且不會載入老榕樹；老榕樹的輸出和記錄的數值一致（有意改榕樹時，看過 gallery 再更新）；以及只載入巴士的遠景層時，遠景巴士照樣能建，近景會報錯說要載入近景層。
 
@@ -449,6 +465,30 @@ BLENDER_BIN=/path/to/blender npm run props -- rebuild   # 在臨時資料夾重�
 **估計的部分**：車輪直徑（0.76 米）、轉向架的小件、集電桿長度從照片估計。座位數和座位排法沒有核實，只做成玻璃後的輪廓。
 
 **做法**和小巴一樣：一圈平面輪廓升到車頂，窗、門和車底開口從貼圖挖空。車頭和車尾用同一張圖，只有車頭的保險槓有白色弧線。薄鋁板的起伏是貼圖上淡淡的明暗，不是幾何。
+
+## 渡輪
+
+**船款**：四款都停泊在中環二至五號碼頭。`lamma` 長 28 米、闊 8 米（[港九小輪船隊頁](https://hkkf.com.hk/en/?p=9644)）；`triple` 長 65 米（[ShipSpotting 上新光的記錄](https://www.shipspotting.com/photos/3426548)）。
+
+**來源**（Wikimedia Commons，只在本地參考，不提交）：
+
+- [海永，2019-12-16](https://commons.wikimedia.org/wiki/File:HKKF_Sea_Superb_in_Central_Pier_2_16-12-2019.jpg)，南丫線雙體船：中英文船名和船牌
+- [海鈴，2026-08-11](https://commons.wikimedia.org/wiki/File:SeaStar_Central4_20260811.jpg)，南丫線雙體船：左舷、船名、輪胎護舷
+- [HKK 6，2026-03-31](https://commons.wikimedia.org/wiki/File:HKKF_HKK6_20260331.jpg)，同公司另一艘船，船頭和駕駛室
+- [海成，2015](https://commons.wikimedia.org/wiki/File:Sea_Success_HKKF_Central_to_Peng_Chau_24-03-2015.jpg)，同一款船行駛中的側面
+- [愉景灣 3 號，2026-11-10](https://commons.wikimedia.org/wiki/File:DiscoveryBay3_CentralPier3_20261110.jpg)，白底綠斜條、紅色駕駛室頂
+- [愉景灣 3 號，2017-03-07](https://commons.wikimedia.org/wiki/File:Discovery_Bay_Ferry_Discovery_Bay_3.jpg)，側面窗位和船頭
+- [新輝拾壹，2022-08-06](https://commons.wikimedia.org/wiki/File:09_06_August_2022_1347_Sun_Ferry_First_Ferry_XI_I.jpg)，高速船左舷、船名
+- [新輝拾壹船尾，2022-08-06](https://commons.wikimedia.org/wiki/File:11_06_August_2022_1348_Sun_Ferry_First_Ferry_XI_III.jpg)，船尾甲板
+- [新飛，2024-01-01](https://commons.wikimedia.org/wiki/File:01012024_134039_XIN_FEI.jpg)，三層渡輪右舷：窗位、煙囪、前後桅
+- [新飛，2023-01-02](https://commons.wikimedia.org/wiki/File:02_01_2023_15_20_19_Xin_Fei_1986_-_2.jpg)，前甲板：低舷牆、弧形收口、淺綠絞盤、藍橙箱、圓角窗
+- [新飛，2024-12-07](https://commons.wikimedia.org/wiki/File:07122024_1416_XIN_FEI_2.jpg)，船頭和駕駛室
+
+**估計的部分**：`bay` 的 35 米、`swift` 的 30 米和 `triple` 的 14 米闊是從照片比例估計；水線以下的船底、右舷（假設和左舷對稱）、船艙內部沒有核實。
+
+**做法**：船殼按一組由船尾到船頭的橫切面放樣，雙體船有兩個船身和中間的隧道。船側的顏色、窗、門、船名、焊縫和鏽水畫在一張按米計的貼圖上，另一張貼圖控制玻璃亮、油漆啞，近景再加一張凹凸圖：板縫、窗格凹入，門框、舷木凸出，鋼板有輕微起伏。
+
+**先找大圖**：第一版用 500 像素的縮圖做，看不出前甲板、門軌、牌照和艉部的形狀，要整艘重做。船和建築都一樣，主要照片先取 1920 像素以上，再逐個部位切近看。
 
 ## 改生成器之前
 

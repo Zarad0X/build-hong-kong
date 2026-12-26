@@ -79,6 +79,8 @@
     ready(id,tier="close"){return urls(id,tier).every(url=>done.has(url));},
     // Shared props without a landmark, for tools such as npm run props: loadProps(["tree"],"close").
     loadProps(kinds,tier="close"){return Promise.all(propUrls(kinds,tier).map(script)).then(()=>undefined);},
+    // Files of the page itself that are only wanted on approach, such as a street surface.
+    files(list){return Promise.all(list.map(script)).then(()=>undefined);},
     // Starts fetching without waiting, for landmarks that are likely to be needed next.
     prefetch(id,tier="map"){loader.load(id,tier).catch(()=>{});},
   };

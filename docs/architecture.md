@@ -23,6 +23,13 @@
 | `src/architectural-finishes.js`、`src/landmark-parts.js`、`src/map-batching.js`、`src/boc-map-lod.js` | 共用表面、構件、合批和近景切換 |
 | `src/shared/` | 幾個地標共用的輔助函數，例如九龍的街道構件、反光水面；`props/` 是樹和巴士等[共用街道道具](props.md)，按需載入，不在共用包裏 |
 | `src/districts/` | 中環和尖沙咀兩個街區，由成員地標組成 |
+| `src/districts/ground/`、`streets.js` | 地標之間的街面：瀝青、行車線、安全島、鋪地和海水。拉近到 14.6 級以上才下載，見[街面](#街面) |
+
+## 街面
+
+地標之間的馬路和海濱由 `src/districts/streets.js` 登記，每一片有中心點和範圍，邊緣淡入底圖。資料由 `npm run ground -- <id> <overpass.json> <經度> <緯度>` 從 OpenStreetMap 的記錄轉成，車道數、單雙程、安全島、斑馬線和高架路都照記錄；沒有車道數的路按等級估計闊度。`surface.js` 把整片畫成一個網格、一次繪製，紋理由着色器按米計算，不用貼圖。高架路的高度和柱位是估計。
+
+街面比地標自己的地面低約 0.4 米，所以地標畫了自己的前庭時會蓋住它，不用另外挖空。
 
 ## 按需載入
 

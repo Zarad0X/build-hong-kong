@@ -282,6 +282,8 @@ window.buildOceanTerminal=detail=>{
   if(!far){window.oceanTerminalOld(K);window.oceanTerminalDeck(K);window.oceanTerminalPier(K,detail);}
   root.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true;});
   sea.visible=detail===undefined;
+  // 380 m long: the map measures how near the eye is along the whole pier, not at its middle.
+  root.userData.lodPath=[[-205,3],[160,3]];
   if(!far){
     const aged=window.HK_PROPS.weather({hk,seed:"ocean-terminal"}),rooms=window.HK_PROPS.rooms({hk,seed:"ocean-terminal"}),finish=hk.finish;
     // Salt air: the ledges of the old terminal are streaked, the extension is clean.

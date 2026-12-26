@@ -1,7 +1,7 @@
 /* Two International Finance Centre, Central.
  * Dimensions use the 412 m architectural height and the engineer's 57 m plan.
  * The tower profile and curtain-wall details follow Pelli's study and facade
- * plates. Intermediate levels and the small podium section are photo estimates.
+ * plates. Intermediate levels are photo estimates.
  */
 window.buildTwoIFC = function buildTwoIFC(detail) {
   const T=window.THREE;
@@ -293,7 +293,7 @@ window.buildTwoIFC = function buildTwoIFC(detail) {
     depthWrite:false,side:T.DoubleSide
   });
   const amber=mat(0xcdad80,{emissive:0xb47f40,emissiveIntensity:.24});
-  const landscapeWalk=mat(0x788788);
+  const landscapeWalk=mat(0x8b8b86);
   const paleStone=mat(0xa6a69b);
   const terrazzo=mat(0x969b91);
   const asphalt=mat(0x414b51);
@@ -616,7 +616,7 @@ window.buildTwoIFC = function buildTwoIFC(detail) {
   };
   const forecourt=group("entrance_forecourt",terrace);
   box(forecourt,landscapeWalk,80,.40,70,4,.18,-1);
-  const square=mesh(forecourt,new T.PlaneGeometry(82,28),tiled(0xc2c0af,35,19));
+  const square=mesh(forecourt,new T.PlaneGeometry(82,28),tiled(0xb9b8b0,35,19));
   square.rotation.x=-Math.PI/2;
   square.position.set(2,.42,-25.8);
   box(forecourt,terrazzo,58,.46,8.4,5,.71,-32.0);
@@ -627,8 +627,10 @@ window.buildTwoIFC = function buildTwoIFC(detail) {
     box(forecourt,edge,.062,.052,.45,12.66,y+.02,z);
     for(const x of [-8,8]) box(forecourt,luminous,.14,.035,.07,x,y+.018,z-.25);
   }
-  box(forecourt,asphalt,104,.10,11.8,-.7,.077,-45.25);
-  for(let i=-7;i<8;i++) box(forecourt,edgePaint,2.10,.022,.10,i*6.45,.14,-45.44);
+  // On the map Finance Street belongs to the street surface, so only the viewer draws a stretch of it.
+  const street=!String(detail??"").startsWith("map");
+  if(street) box(forecourt,asphalt,104,.10,11.8,-.7,.077,-45.25);
+  if(street) for(let i=-7;i<8;i++) box(forecourt,edgePaint,2.10,.022,.10,i*6.45,.14,-45.44);
   for(let i=-5;i<=5;i++){
     const x=i*3.34;
     round(forecourt,edge,.137,.85,x,.87,-37.07);
@@ -650,7 +652,7 @@ window.buildTwoIFC = function buildTwoIFC(detail) {
       for(let j=0;j<3;j++)round(forecourt,silver,.038,.93,x,1.016+j*.169,-39.26+j*.73);
       beam(forecourt,lip,vec(x,1.48,-39.26),vec(x,1.82,-37.8),.046,.046,true);
     }
-    for(const z of [-40.22,-40.49])box(forecourt,edgePaint,99,.015,.097,0,.138,z);
+    if(street)for(const z of [-40.22,-40.49])box(forecourt,edgePaint,99,.015,.097,0,.138,z);
   }
   if(!far){
     finish.masonry(landscapeWalk,1.22,.61,1);
@@ -732,86 +734,9 @@ window.buildTwoIFC = function buildTwoIFC(detail) {
   }
   const mall=group("ifc_podium_connection",terrace);
   const wall=mat(0x9daaa8);
-  const buttress=mat(0xb3b2a4);
   const shopGlass=mat(0x477073,{roughness:.41,metalness:.18});
   finish.glass("mall",shopGlass,.53,216);
-  finish.masonry(buttress,1.5,.84,2);
-  const dryGreen=mat(0x657d63,{roughness:.92});
-  const slabHeight=22.6;
-  box(mall,wall,55.2,21.91,58.0,-55.1,11.02,2.0);
-  box(mall,terrazzo,56.9,.58,59.9,-55.05,22.26,2.0);
-  box(mall,dryGreen,31.65,.16,10.7,-55.2,22.625,-14.65);
-  box(mall,dryGreen,38.6,.16,11.57,-55.2,22.625,18.9);
-  for(const y of [4.70,11.30,17.55,21.75]){
-    box(mall,buttress,55.3,.63,.82,-55.05,y,-27.25);
-    box(mall,buttress,55.3,.63,.82,-55.05,y,31.12);
-  }
-  const lengths=[-80.42,-76.55,-72.68,-68.81,-64.94,-61.07,-57.2,-53.33,-49.46,-45.59,-41.72,-37.85,-33.98,-30.11];
-  for(const z of [-27.26,31.13]){
-    for(const [i,x] of lengths.entries()){
-      for(const [y,h] of [[3.0,2.9],[7.97,5.5],[14.43,5.15],[19.59,3.2]]){
-        const m=i%5===1?lowGlass[2]:shopGlass;
-        box(mall,m,3.65,h,.18,x,y,z);
-      }
-      if(i%3===1) box(mall,buttress,.63,20.95,.81,x-1.984,11.18,z);
-    }
-    box(mall,edge,55.9,.10,.10,-55.2,23.62,z);
-    for(const x of lengths){
-      box(mall,edge,.085,1.07,.095,x,23.125,z);
-      panel(mall,glassClear,3.78,.91,x-1.94,23.12,z,0);
-    }
-  }
-  if(!far)for(const z of [-27.39,31.26]){
-    for(const x of lengths){
-      box(mall,edge,.086,20.34,.088,x,11.34,z);
-      for(const y of [3.57,9.85,16.24,20.69])box(mall,silver,3.69,.058,.099,x,y,z);
-    }
-  }
-  const glassSkylight=group("podium_roof_skylight",mall);
-  glassSkylight.position.set(-53.6,slabHeight,1.8);
-  const ribs=12;
-  const panels=6;
-  const skylight=mat(0x6d9599,{roughness:.34,metalness:.18,side:T.DoubleSide});
-  const skylightGeometry={positions:[],colors:[],indices:[]};
-  const skylightTint=new T.Color(0x8caaa8);
-  const arch=(i,x)=>vec(x,1.0+2.40*Math.sin(i*Math.PI/panels),-6.6+13.2*i/panels);
-  for(let i=0;i<=ribs;i++){
-    const x=(i-ribs/2)*2.15;
-    for(let j=0;j<panels;j++){
-      const a=arch(j,x),b=arch(j+1,x);
-      beam(glassSkylight,silver,a,b,.11,.124);
-      if(i===ribs) continue;
-      const c=arch(j+1,x+2.15),d=arch(j,x+2.15);
-      quad(skylightGeometry,[a,b,c,d],skylightTint);
-      beam(glassSkylight,pearl,a,d,.12,.13);
-      if(j===panels-1) beam(glassSkylight,pearl,b,c,.12,.13);
-    }
-  }
-  writeMesh(glassSkylight,skylightGeometry,skylight);
-  for(const [x,z] of [[-75,-19],[-65,-18],[-52,-18],[-42,-16],[-69,19],[-53,18],[-42,19],[-74,11]]){
-    box(mall,granite,3.75,.38,3.63,x,22.85,z);
-    box(mall,soil,3.39,.062,3.29,x,23.074,z);
-    tree(mall,x,23.12,z,3.30);
-  }
-  if(!far){
-    finish.masonry(dryGreen,1.33,1.28,1);
-    for(const z of [-14.65,18.9]){
-      for(let j=0;j<71;j++){
-        const x=-70.4+j*.43;
-        for(const side of [-1,1]){
-          put(mall,canopyLeaves,highlights[(j+1)%4],vec(x,22.94,z+side*4.76),[.56,.42,.61]);
-        }
-      }
-    }
-    for(let i=-3;i<=3;i++){
-      const x=-53.3+i*4.13;
-      box(mall,edge,.091,.06,53,x,22.584,1);
-    }
-    for(const x of [-82.97,-27.16]){
-      for(let j=0;j<15;j++)box(mall,buttress,.22,19.57,.37,x,11.39,-25.2+j*3.92);
-    }
-  }
-  // Join the tower to the adjacent terrace above the mall concourse.
+  // Join the tower to the mall, which is a landmark of its own (ifc-mall).
   box(mall,wall,10.4,18.2,28.65,-31.75,9.30,10.0);
   box(mall,terrazzo,10.5,.52,28.75,-31.8,18.63,10.0);
   for(let i=0;i<10;i++) box(mall,shopGlass,.17,11.4,2.38,-26.51,11.91,-3.0+i*2.83);

@@ -1,0 +1,52 @@
+{
+ "status": "in_development",
+ "sources": [
+  {
+   "label": "地圖輪廓與退台高度",
+   "url": "https://www.openstreetmap.org/way/148554945",
+   "kind": "map"
+  },
+  {
+   "label": "高度與層數",
+   "url": "https://www.skyscrapercenter.com/building/wd/1470",
+   "kind": "page"
+  },
+  {
+   "label": "建築師：1999 年建築期刊",
+   "url": "https://hkapi.lib.cuhk.edu.hk/handle/msO8s77aBT/3537",
+   "kind": "page"
+  },
+  {
+   "label": "石座與大堂（2018-09）",
+   "url": "https://commons.wikimedia.org/wiki/File:IFC_One_after_Typhoon_Mangkhut.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "由商場天台看塔樓（2017-12）",
+   "url": "https://commons.wikimedia.org/wiki/File:One_IFC_viewed_from_IFC_Mall.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "海旁一面與塔頂（2008-06）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_ifc_Phase1.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "民祥街看轉角（2020-02）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_IFC_mall_%E6%B0%91%E7%A5%A5%E8%A1%97_Man_Cheung_Street_February_2020_SS2_03.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "寫字樓大堂（2022-10）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_IFC_%E8%BE%A6%E5%85%AC%E5%AE%A4%E5%A4%A7%E6%A8%93_office_building_main_lobby_entrance_October_2022_Px3.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "寫字樓大堂（2014-01）",
+   "url": "https://commons.wikimedia.org/wiki/File:Ifc1_office_lobby_2014.jpg",
+   "kind": "photo_or_gallery"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": []
+}

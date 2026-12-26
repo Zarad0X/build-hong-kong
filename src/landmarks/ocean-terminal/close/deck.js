@@ -27,7 +27,7 @@ window.oceanTerminalDeck=K=>{
   // Each roof is reached by eight steps beside its rounded corner (photographs 2018-07 and 2024-04).
   const stair=(a,b)=>[a,b].every(p=>p[0]>-168.6&&p[0]<-163&&(p[1]>10&&p[1]<11||p[1]<-7&&p[1]>-8));
   guard(south,top,{lean:west(-187.3),keep:(a,b)=>!stair(a,b)});
-  for(const line of[[[-172.3,8.1],[-168.5,8.1,1.5],[-168.5,10.3]],[[-172.3,-5.1],[-168.5,-5.1,1.5],[-168.5,-7.3]],[[-163.2,10.3],[-163.2,20],[-141,20]],[[-163.2,-7.3],[-163.2,-13.4],[-141,-13.4]]])skin(deck,m.black,rounded(line),[[0,20.05],[0,S.deck]],{open:true});guard(north,top,{lean:west(-187.3),keep:(a,b)=>Math.max(a[0],b[0])<-141.2&&!stair(a,b)});
+  for(const line of[[[-172.3,8.1],[-168.5,8.1,1.5],[-168.5,10.3]],[[-172.3,-5.1],[-168.5,-5.1,1.5],[-168.5,-7.3]],[[-163.2,10.3],[-163.2,20],[-141,20]],[[-163.2,-7.3],[-163.2,-13.4],[-141,-13.4]]])skin(deck,m.black,rounded(line),[[0,19.62],[0,S.deck]],{open:true});guard(north,top,{lean:west(-187.3),keep:(a,b)=>Math.max(a[0],b[0])<-141.2&&!stair(a,b)});
   for(const[z0,z1]of[[-23.2,-6.8],[9.8,29.2]]){for(let k=0;k<3;k++){const x=-187.42-k*.26,yy=20-k*.3;B(deck,m.sheet,x-.16,x+.02,yy-.025,yy+.025,z0,z1);}for(let z=z0+.6;z<z1;z+=2.6)bar([-187,20.05,z],[-188.1,19.25,z],.04,.05);}
   // Mullions on the glass, every 1.9 m, with a rail at the head.
   const frames=(poly,y0,y1,keep=()=>true)=>{
@@ -54,7 +54,8 @@ window.oceanTerminalDeck=K=>{
   for(let i=0;i<10;i++){const y=14.96+(i+1)*.419;B(deck,seat,-181.46+i*.9,-180.42+i*.9,y-.05,y+.03,-3.9,6.9);}
   hk.shader(m.seat,"ocean-terminal-seat",`float s=abs(fract((hkPos.z+hkPos.x*.35)/2.4)-.5);outgoingLight*=1.-.45*smoothstep(.492,.498,s);outgoingLight*=.94+.1*hkNoise(floor(vec2((hkPos.z+hkPos.x*.35)/2.4+.5,hkPos.y/.42)));`);
   hk.shader(m.louvre,"ocean-terminal-panels",`vec2 c=vec2((hkPos.x+hkPos.z)/1.5,(hkPos.y-14.9)/2.1),f=abs(fract(c)-.5);if(hkPos.x<-172.&&hkPos.y<19.5)outgoingLight*=1.+.9*max(smoothstep(.488,.497,f.x),smoothstep(.49,.498,f.y));`);
-  const grey=mat("#7d7a74",.9,0);
+  const grey=mat("#5b5d5e",.9,0);
+  hk.shader(grey,"ocean-terminal-granite",`float g=hkNoise(floor(hkPos.xz*70.)+floor(hkPos.y*70.));float j=abs(fract((hkPos.x+168.)/1.1)-.5);outgoingLight*=(.86+.28*g)*(1.-.4*smoothstep(.488,.496,j));`);
   for(let i=0;i<8;i++){const y=S.deck+(i+1)*.176;B(deck,grey,-168,-163.6,S.deck,y,7.8+i*.3,10.3);B(deck,grey,-168,-163.6,S.deck,y,-7.3,-4.8-i*.3);}
   for(const x of[-167.9,-165.8,-163.7]){bar([x,S.deck+1,7.7],[x,top+1,10.3],.06);bar([x,S.deck+1,-4.7],[x,top+1,-7.3],.06);for(const[y,z]of[[S.deck,7.7],[top,10.3],[S.deck,-4.7],[top,-7.3]])bar([x,y,z],[x,y+1,z],.06);}
   // Paved edge along the lawn (2024).
@@ -79,6 +80,17 @@ window.oceanTerminalDeck=K=>{
   // Seams on the underside of the winged roof.
   for(let x=-158;x<-131;x+=3.6)B(deck,m.shade,x-.02,x+.02,22.83,22.86,-1.6,8.6);
   for(let z=0;z<9;z+=2.4)B(deck,m.shade,-159.5,-131.4,22.83,22.86,z-.02,z+.02);
+  // Behind the glass: the lift core, lit ceilings and tables along the windows. The rooms are let to
+  // restaurants that change, so nothing more particular is shown.
+  const core=mat("#6d655b",.9,0),lamp=mat("#fff0d2",.5,0,{emissive:"#ffdfae",emissiveIntensity:.9});
+  for(const {y,top:t,tip} of S.levels.slice(0,2).map(([y,,glass],i)=>({y,tip:glass,top:[8.8,13.4][i]}))){
+    B(deck,core,-174,S.join,y,t,-9,14);
+    for(let x=tip+3;x<-140;x+=5.7)for(const z of[-19.6,-13.5,18.6,25])B(deck,lamp,x-.6,x+.6,t-.06,t-.01,z-.1,z+.1);
+    for(let z=-19;z<27;z+=5.2){B(deck,lamp,tip+3,tip+3.2,t-.06,t-.01,z-.7,z+.7);B(deck,lamp,tip+9,tip+9.2,t-.06,t-.01,z-.7,z+.7);K.table(deck,tip+2.6,y+.06,z);}
+    for(let x=tip+7;x<-157;x+=4.4){K.table(deck,x,y+.06,26.6);K.table(deck,x,y+.06,-20.6);}
+  }
+  for(const[z0,z1]of[[14.2,29],[-23,-11.2]])for(let x=-179;x<-140;x+=5.7)B(deck,lamp,x-.6,x+.6,19.08,19.13,(z0+z1)/2-.1,(z0+z1)/2+.1);
+  B(deck,core,-187.8,-187.6,0,4,-19.4,23.4);for(let z=-17;z<23;z+=5)B(deck,lamp,-194.2,-194,3.84,3.89,z-.8,z+.8);
   for(const[x,y,z,h]of[[-181,10.36,20,1.3],[-180,10.36,-14,1.1],[-186,5.86,17,1.2],[-186,5.86,-3,1],[-177,14.96,16,1.2]]){tube(deck,m.charcoal,x,y+.25,z,.28,.5,.22,12);green.shrubs([[x-.15,y+.45,z],[x+.15,y+.45,z]],{height:h-.4,width:.7,kind:"light",seed:Math.round(z+40)});}
   green.plant("ocean_terminal_terraces");
 };

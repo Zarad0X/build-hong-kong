@@ -25,15 +25,30 @@ window.buildOceanTerminal=detail=>{
   const pane=(name,color,amount,height,pitch,extra={})=>{
     const m=mat(color,.2,.15,{...two,...extra});hk.glass("ocean-terminal_"+name,m,amount,height,pitch);return m;
   };
+  // Coated glass mirrors cloud and open sky, a little different from pane to pane. No photograph shows
+  // buildings in it, which is what the shared glass paints.
+  const coated=(color,low,high,share,extra={})=>{
+    const k=mat(color,.22,.15,{...two,...extra});
+    hk.shader(k,"ocean-terminal-sky",`
+      vec3 mn=inverseTransformDirection(normal,viewMatrix),ray=isOrthographic?-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(hkWorld-cameraPosition),r=reflect(ray,mn);
+      vec2 cell=vec2((hkPos.x+hkPos.z)/1.57,hkPos.y/1.6),span=fwidth(cell);
+      float seed=mix(hkNoise(floor(cell)+7.),.5,smoothstep(.3,.9,max(span.x,span.y)));
+      float cloud=.5+.3*sin(r.x*4.+hkPos.x*.05+sin(r.y*7.+hkPos.x*.09)*1.4)+.2*sin(r.z*6.-hkPos.x*.13+r.y*9.);
+      vec3 open=mix(otLow,otHigh,clamp(cloud*.7+r.y*.5+.1*(seed-.5),0.,1.))*(.92+.16*seed);
+      float edge=pow(1.-min(1.,abs(dot(mn,ray))),3.);
+      outgoingLight=mix(outgoingLight,open,min(1.,otShare+.3*edge));diffuseColor.a=min(1.,diffuseColor.a+.3*edge);
+    `,{otLow:{value:new T.Color(low)},otHigh:{value:new T.Color(high)},otShare:{value:share}},"uniform vec3 otLow,otHigh;uniform float otShare;");
+    return k;
+  };
   const m={
     white:mat("#e3e1da",.72,.02),fin:mat("#dcdad2",.75,.02),wall:mat("#dedcd4",.8,.02),shade:mat("#8d8d89",.9,0),
     dim:mat("#4b4d4c",.95,0),slab:mat("#bfbdb5",.85,0),sheet:mat("#eceeee",.36,.12,two),soffit:mat("#a4a8a8",.55,.12,two),
-    teal:pane("teal","#2b7e7d",.11,20,1.9),dark:pane("dark","#10181d",.11,20,1.9),clear:pane("clear","#a9c6c4",.16,20,1.5,{transparent:true,opacity:far?.45:.24,depthWrite:false}),
+    teal:coated("#3b716d","#33706d","#8dbab5",.72),dark:far?coated("#16222b","#16232d","#4c677b",.75):coated("#16222b","#1a2a36","#5b7a90",.5,{transparent:true,opacity:.5,depthWrite:false}),night:coated("#16222b","#14202a","#3f5668",.7),clear:pane("clear","#a9c6c4",.16,20,1.5,{transparent:true,opacity:far?.45:.24,depthWrite:false}),
     mullion:mat("#d8dbd8",.5,.2),black:mat("#33363a",.6,.15),charcoal:mat("#2d3033",.62,.15),louvre:mat("#2f2c2b",.75,.1),
-    asphalt:mat("#686764",.95,0),paver:mat("#505357",.88,0),concrete:mat("#8a867b",.95,0),wet:mat("#4a4943",.95,0),
-    void:mat("#15191a",1,0),grass:mat("#6d7a3b",1,0),steel:mat("#e4e4de",.5,.15),truss:mat("#deded8",.55,.15),seat:mat("#b7ab93",.85,0),road:mat("#6a6966",.95,0),red:mat("#a2322f",.8,0,two),
+    asphalt:mat("#686764",.95,0),paver:mat("#4d4d4b",.88,0),concrete:mat("#8a867b",.95,0),wet:mat("#4a4943",.95,0),
+    void:mat("#15191a",1,0),grass:mat("#6d7a3b",1,0),steel:mat("#e4e4de",.5,.15),truss:mat("#deded8",.55,.15),seat:mat("#b7ab93",.85,0),road:mat("#6a6966",.95,0),red:mat("#8f2a2b",.8,0,two),
     screen:mat("#33464f",.4,.1,{emissive:"#5c7f8d",emissiveIntensity:.35}),stone:mat("#b1a693",.85,0),leaf:mat("#456230",1,0),
-    water:mat("#2c4a4a",.3,.05),plaza:mat("#73716c",.9,0),post:mat("#8d9194",.45,.5),pink:mat("#a98278",.92,0)
+    water:mat("#35504d",.3,.05),plaza:mat("#73716c",.9,0),post:mat("#8d9194",.45,.5),pink:mat("#a98278",.92,0)
   };
   const K={...P,S,m,part,deck,frame,pier,ramp,flags,sea,two};
   const X=i=>S.x0+S.bay*i,B=(g,k,x0,x1,y0,y1,z0,z1)=>box(g,k,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,Math.abs(x1-x0),Math.abs(y1-y0),Math.abs(z1-z0));
@@ -54,7 +69,7 @@ window.buildOceanTerminal=detail=>{
       let e=Math.atan2(q[1]-c[1],q[0]-c[0])-s;while(e>pi)e-=2*pi;while(e<-pi)e+=2*pi;
       for(let k=0;k<=steps;k++)out.push([c[0]+R*Math.cos(s+e*k/steps),c[1]+R*Math.sin(s+e*k/steps)]);
     });
-    return out;
+    out.pts=pts;out.steps=steps;return out;
   };
   // Outward normal at each point of an outline.
   const outward=poly=>{
@@ -65,16 +80,26 @@ window.buildOceanTerminal=detail=>{
       const u=e(a,p),w=e(p,b),d=Math.max(.35,1+u[0]*w[0]+u[1]*w[1]);return[(u[0]+w[0])/d,(u[1]+w[1])/d];
     });
   };
+  // The same outline drawn d metres further in. Round corners keep their centre until the radius runs out,
+  // so a deep inset never folds over itself.
+  const inset=(poly,d)=>{
+    const src=poly.pts??poly,n=outward(src),area=src.reduce((s,[x,z],i)=>{const[a,b]=src[(i+1)%src.length];return s+x*b-a*z;},0);
+    const moved=src.map((p,i)=>{
+      const a=src[(i+src.length-1)%src.length],b=src[(i+1)%src.length],turn=((p[0]-a[0])*(b[1]-p[1])-(p[1]-a[1])*(b[0]-p[0]))*area;
+      return[p[0]-n[i][0]*d,p[1]-n[i][1]*d,p[2]?Math.max(.05,p[2]+(turn>0?-d:d)):0];
+    });
+    return poly.pts?rounded(moved,poly.steps):moved;
+  };
   // A skin drawn through copies of an outline: profile is [inset, y], smooth around, crisp between bands.
   // `skip` leaves out the pieces between two points for which it answers true.
   function skin(g,k,poly,profile,{open=false,skip}={}){
-    const n=poly.length,nor=outward(poly),pos=[],nrm=[],uv=[],idx=[],run=[0];
+    const n=poly.length,nor=outward(poly),rings=profile.map(([d])=>d&&poly.pts?inset(poly,d):poly.map((p,i)=>[p[0]-nor[i][0]*d,p[1]-nor[i][1]*d])),pos=[],nrm=[],uv=[],idx=[],run=[0];
     for(let i=0;i<n;i++)run.push(run[i]+Math.hypot(poly[(i+1)%n][0]-poly[i][0],poly[(i+1)%n][1]-poly[i][1]));
     for(let j=1;j<profile.length;j++){
       const[a,ya]=profile[j-1],[b,yb]=profile[j],l=Math.hypot(b-a,yb-ya)||1,h=(ya-yb)/l,up=(b-a)/l;
       for(let i=0;i<=n;i++){
-        const p=poly[i%n],o=nor[i%n],lo=Math.hypot(...o);
-        for(const[d,y]of[profile[j-1],profile[j]]){pos.push(p[0]-o[0]*d,y,p[1]-o[1]*d);nrm.push(o[0]/lo*h,up,o[1]/lo*h);uv.push(run[i],y);}
+        const o=nor[i%n],lo=Math.hypot(...o);
+        for(const q of[j-1,j]){const p=rings[q][i%n],y=profile[q][1];pos.push(p[0],y,p[1]);nrm.push(o[0]/lo*h,up,o[1]/lo*h);uv.push(run[i],y);}
       }
       const at=(j-1)*2*(n+1);
       for(let i=0;i<(open?n-1:n);i++){if(skip?.(poly[i],poly[(i+1)%n]))continue;const q=at+i*2;idx.push(q,q+1,q+2,q+2,q+1,q+3);}
@@ -94,7 +119,6 @@ window.buildOceanTerminal=detail=>{
     geo.setAttribute("position",new T.Float32BufferAttribute(pos,3));geo.setAttribute("normal",new T.Float32BufferAttribute(nrm,3));geo.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
     const mesh=new T.Mesh(geo,k);g.add(mesh);return mesh;
   }
-  const inset=(poly,d)=>{const n=outward(poly);return poly.map((p,i)=>[p[0]-n[i][0]*d,p[1]-n[i][1]*d]);};
   Object.assign(K,{rounded,outward,skin,plate,inset});
 
   // ======== 1. The terminal of 1966 ========
@@ -169,7 +193,7 @@ window.buildOceanTerminal=detail=>{
     north=rounded([[-187.3,-25.5,3.2],[-187.3,-4.6,2.6],[-168,-4.6,1.8],[-168,-7.2],[-163.6,-7.2],[-163.6,-13],[-141,-13],[-141,-18.5],[-149.6,-20.5,4],[-153.6,-25.5,5]]);
   K.tops=[south,north];
   for(const poly of K.tops){
-    nose(deck,poly,S.levels[3][0],1.35,2.2);
+    nose(deck,poly,S.levels[3][0],1.35,1.7);
     plate(deck,poly===north?m.grass:m.paver,inset(poly,.34),S.levels[3][0]+.06);
   }
   // Floor of the deck.
@@ -223,10 +247,10 @@ window.buildOceanTerminal=detail=>{
   }
 
   // ======== 4. The pier and the spiral ramp ========
-  const quay=rounded([[S.pier[0],S.pier[2]+1,2],[S.pier[0],S.pier[3]+.2,2.4],[163.2,39.4],[163.2,117],[179.2,117],[179.2,-78],[162.9,-78],[162.9,S.pier[2]]]);
+  const quay=rounded([[S.pier[0],S.pier[2]+1,2],[S.pier[0],S.pier[3]+.2,2.4],[163.2,39.4],[163.2,117],[179.2,117],[179.2,-22.5],[174.6,-22.5],[174.6,-78],[162.9,-78],[162.9,S.pier[2]]]);
   plate(ground,m.concrete,quay,0);
   // The square between the terminal, Star House and the Star Ferry, and Gateway Boulevard on the other side.
-  B(ground,m.plaza,163.5,178.8,-.1,.02,31.2,117);B(ground,m.asphalt,167.4,179.2,-.1,.02,-78,-36);B(ground,m.pink,163.4,167.4,-.1,.14,-78,-36);B(ground,m.wall,163,163.4,0,1.1,-78,-38);
+  B(ground,m.plaza,163.5,178.8,-.1,.02,31.2,117);B(ground,m.asphalt,167.4,174.6,-.1,.02,-78,-36);B(ground,m.pink,163.4,167.4,-.1,.14,-78,-36);B(ground,m.wall,163,163.4,0,1.1,-78,-38);
   // Covered walk to the ferry: grey posts 10.4 m apart, a ribbon of roof with a wing of glass on each side.
   for(let i=0;i<7;i++){const z=57+i*9.8;tube(ground,m.post,167.2,2.15,z,.17,4.3,.17,far?8:18);if(!far)for(const e of[-3,2.3])beam(ground,m.post,[167.2,4.35,z],[167.2+e,4.35+Math.abs(e)*.16,z],.1,.2);}
   B(ground,m.post,166.2,168.2,4.3,4.6,53,117);B(ground,m.sheet,166.1,168.3,4.6,4.66,53,117);
@@ -259,11 +283,11 @@ window.buildOceanTerminal=detail=>{
   if(!far){
     const aged=window.HK_PROPS.weather({hk,seed:"ocean-terminal"}),rooms=window.HK_PROPS.rooms({hk,seed:"ocean-terminal"}),finish=hk.finish;
     // Salt air: the ledges of the old terminal are streaked, the extension is clean.
-    aged(m.white,"paint",{runs:.55,broad:.08,foot:.3,top:.45});aged(m.wall,"paint",{runs:.6,broad:.1,foot:.4});
-    aged(m.fin,"paint",{runs:.25,broad:.08,top:.4});aged(m.slab,"concrete",{runs:.35,broad:.1});aged(m.wet,"concrete",{runs:.95,broad:.25,foot:.5});aged(K.timber,"timber",{runs:.6,broad:.25});aged(m.truss,"paint",{runs:.2,broad:.12,top:.4});
+    aged(m.white,"plaster",{runs:.95,broad:.14,patch:.03,foot:.4,top:.5,stain:[.36,.35,.31]});aged(m.wall,"plaster",{runs:1,broad:.15,patch:.05,foot:.6,stain:[.34,.33,.29]});
+    aged(m.fin,"concrete",{runs:.5,broad:.14,patch:0,top:.5});aged(m.slab,"concrete",{runs:.35,broad:.1});aged(m.wet,"concrete",{runs:.95,broad:.25,foot:.5,stain:[.12,.12,.1]});aged(K.timber,"timber",{runs:.6,broad:.25});aged(m.truss,"paint",{runs:.2,broad:.12,top:.4});
     aged(m.concrete,"concrete",{runs:0,broad:.07,patch:0,top:.15});aged(m.sheet,"paint",{runs:.03,broad:.02});
     for(const k of[m.dim,m.shade])aged(k,"shade");
-    rooms(K.shop,"hall",{lit:.5,cell:[3.9,3.4]});rooms(m.dark,"hall",{lit:.3,depth:6,cell:[5.7,3.4],wall:[.24,.26,.27],floor:[.16,.17,.18],lamp:[1,.86,.62],mirror:.07,glass:[.3,.52,.74]});
+    rooms(K.shop,"hall",{lit:.35,fill:.8,cell:[3.9,3.4],mirror:.1});
     hk.finish=()=>{rooms.finish(root);aged.finish(root);finish();};
   }
   // A view is written as where the camera stands, what it looks at and its field of view.

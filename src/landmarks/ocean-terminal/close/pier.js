@@ -1,7 +1,7 @@
 // Ocean Terminal close to: piles, quay, harbour, roof car park, sign frame and the spiral ramp.
 window.oceanTerminalPier=(K,detail)=>{
   const {T,hk,S,m,X,B,L,Z,box,beam,tube,pier,ground,roof,frame,ramp,sea,plate,rounded,mat,pi}=K;
-  const f4=S.floors[4],[px0,px1,pz0,pz1]=S.pier,timber=K.timber=mat("#64533f",.95,0),tarred=mat("#2f2c28",.95,0),yellow=mat("#d3b02a",.6,0),stripe=mat("#e8e6df",.7,0);
+  const f4=S.floors[4],[px0,px1,pz0,pz1]=S.pier,timber=K.timber=mat("#54483c",.95,0),tarred=mat("#2f2c28",.95,0),yellow=mat("#d3b02a",.6,0),stripe=mat("#e8e6df",.7,0);
   // Smooth noise for the shaders; it stands before hkNoise, so it brings its own hash.
   const wave=`float otHash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
     float otWave(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -56,11 +56,14 @@ window.oceanTerminalPier=(K,detail)=>{
   B(roof,m.wall,-101,-96.4,f4,f4+5.8,-13.2,-7.8);
 const gold=mat("#dba63a",.7,0),px=.2,A=["......KKKKK......",".....KYYYYYK.....","....KYYYKYYYK....","....KYYYKYYYK....","....KYYYYYYYK....",".....KYYYYYK.....","......KYYYK......","......KYYYK......",".....KYYYYYK.....","....KYYYYYYYK....","....KYKYKYKYK....","...KYYYYYYYYYK...","...KKYKYKYKYKK...","..KYK.KYKYK.KYK..","KKKKK.KYKYK.KKKKK","KYYYK.KYKYK.KYYYK","KYYYYKKYKYKKYYYYK","KYKYYYKYKYKYYYKYK","KK.KYYYYKYYYYK.KK","....KYYYKYYYK....","....KKYYYYYKK....",".....KYYYYYK.....","......KYYYK......",".......KYK.......","........K........"];
   // Neighbouring cells of one colour are drawn as one strip.
-  A.forEach((row,j)=>{for(const run of row.matchAll(/K+|Y+/g)){const a=run.index-8.5,b=a+run[0].length;B(roof,run[0][0]==="K"?m.black:gold,-101.05,-100.98,f4+5.35-(j+1)*px,f4+5.35-j*px,-10.5+a*px,-10.5+b*px);}});
+  A.forEach((row,j)=>{for(const run of row.matchAll(/K+|Y+/g)){const a=run.index-8.5,b=a+run[0].length;B(roof,run[0][0]==="K"?m.black:gold,-101.05,-100.98,f4+5.35-(j+1)*px,f4+5.35-j*px,-10.5+a*px*1.25,-10.5+b*px*1.25);}});
   // Plant on the deck of the sign frame: chillers, ducts, pipes and their railing.
   for(let i=-2;i<8;i++){const x=X(i)+3.9;if(i%2===0)B(frame,m.shade,x-2.4,x+2.4,24.05,26,14,17.6),B(frame,m.louvre,x-2.2,x+2.2,24.4,25.7,17.55,17.7),B(frame,m.louvre,x-2.2,x+2.2,24.4,25.7,13.9,14.05);}
   K.pipeX??=new T.CylinderGeometry(1,1,1,10).rotateZ(pi/2);
-  const pipe=mat("#d5d3cb",.55,.15);for(const[y,z,r]of[[22.6,19.8,.36],[21.7,20.6,.3],[22.9,17.6,.42]])K.emit(frame,pipe,K.pipeX,(X(1)-43.5)/2,y,z,X(8)-X(1),r,r);
+  const pipe=mat("#cbc6b8",.7,.1),rust=mat("#8d6447",.95,0),lines=[[21.7,19.8,.36],[21.1,20.7,.3],[21.9,17.6,.42]];
+  // Old white pipes below the beams, a rusty flange and a hanger at each bay.
+  for(const[y,z,r]of lines){K.emit(frame,pipe,K.pipeX,(X(1)-43.5)/2,y,z,-43.5-X(1),r,r);for(let i=2;i<8;i++){K.emit(frame,rust,K.pipeX,X(i)+1.2,y,z,.14,r+.07,r+.07);B(frame,m.shade,X(i)+1.75,X(i)+1.83,y+r,23.2,z-.04,z+.04);}}
+  for(let i=-2;i<=16;i++)for(const[y,z]of[[24.5,13.1],[27.6,16.3],[30.6,19.5],[30.3,22.4]])box(frame,rust,X(i),y-.09,z,.22,.1,.22);
   for(const y of[24.6,25.1])beam(frame,m.truss,[X(-2),y,12.1],[X(8),y,12.1],.05);
   // Bracing of the sign frame between the uprights.
   for(let i=-2;i<16;i++){
@@ -74,7 +77,7 @@ const gold=mat("#dba63a",.7,0),px=.2,A=["......KKKKK......",".....KYYYYYK.....",
   for(let i=0;i<9;i++){const x=X(-1+i*2);tube(frame,m.shade,x,34.2,22.4,.05,1.8,.05,6);for(const e of[-.3,.3])B(frame,m.wall,x+e-.13,x+e+.13,33.6,35.2,22.15,22.35);if(i%2)B(frame,m.black,x-.4,x+.4,30.5,31,19.1,19.35);}
   for(const x of[-124,-120.6,-92,-88.6,-60]){B(roof,m.wall,x-1.4,x+1.4,f4,f4+2.6,8.6,10.2);B(roof,m.shade,x-1.2,x+1.2,f4+.3,f4+2.3,8.56,8.62);}
   // The big pipes turn down to the roof at both ends.
-  for(const x of[X(1),-43.5])for(const[y,z,r]of[[22.6,19.8,.36],[21.7,20.6,.3],[22.9,17.6,.42]]){tube(frame,pipe,x,(y+f4)/2,z,r,y-f4+r,r,12);tube(frame,m.shade,x,f4+.2,z,r+.1,.12,r+.1,12);}
+  for(const x of[X(1),-43.5])for(const[y,z,r]of lines){tube(frame,pipe,x,(y+f4)/2,z,r,y-f4+r,r,12);tube(frame,m.shade,x,f4+.2,z,r+.1,.12,r+.1,12);}
   beam(roof,m.steel,[-43.5,25.3,22.2],[-4.3,25.3,22.2],.05);
   for(let i=0;i<5;i++){const x=-40+i*7.8;B(roof,m.shade,x-.25,x+.25,f4+1,24.1,22.4,22.55);}
 
@@ -110,7 +113,7 @@ const gold=mat("#dba63a",.7,0),px=.2,A=["......KKKKK......",".....KYYYYYK.....",
   `,{},wave);
   hk.shader(m.paver,"ocean-terminal-slate",`
     vec2 c=vec2(hkPos.x/1.2,hkPos.z/.8);
-    float vein=otWave(hkPos.xz*vec2(1.1,2.3)+hkNoise(floor(c))*40.);outgoingLight+=vec3(.045)*(1.-smoothstep(.0,.012,abs(vein-.5)))*step(.55,hkNoise(floor(c)+3.));c.x+=.5*mod(floor(c.y),2.);vec2 f=abs(fract(c)-.5);
+    vec2 w=hkPos.xz+hkNoise(floor(c)+3.)*30.;float streak=otWave(vec2(dot(w,vec2(.8,.6))*.6,dot(w,vec2(-.6,.8))*9.));outgoingLight+=vec3(.035)*smoothstep(.86,.95,streak)*step(.5,hkNoise(floor(c)+5.));c.x+=.5*mod(floor(c.y),2.);vec2 f=abs(fract(c)-.5);
     outgoingLight*=(.92+.14*hkNoise(floor(c)*2.3+.5))*(.88+.2*otWave(hkPos.xz*.5+hkPos.y)+.08*otWave(hkPos.xz*21.))*(1.-.28*max(smoothstep(.485,.5,f.x),smoothstep(.48,.5,f.y)));
   `,{},wave);
   for(let z=43;z<116;z+=1.55){box(ground,m.post,163.75,.6,z,.07,1.2,.07);}
@@ -121,11 +124,14 @@ const gold=mat("#dba63a",.7,0),px=.2,A=["......KKKKK......",".....KYYYYYK.....",
 
   // ---- Harbour, only in the viewer: the map has its own.
   if(detail===undefined){
+    // The shopping podium across Gateway Boulevard, as plain volumes: a walk behind a white parapet.
+    const podium=mat("#d4d2ca",.85,0);B(sea,podium,174.6,183,0,5.2,-78,-22.6);B(sea,m.paver,175,183,5.2,5.24,-78,-22.6);B(sea,podium,174.6,175,5.2,6,-78,-22.6);K.face(sea,m.clear,[174.8,6,-78],[174.8,6,-22.6],[174.8,6.7,-22.6],[174.8,6.7,-78]);
+    for(let z=-76;z<-24;z+=5.2)B(sea,m.night,174.52,174.62,.6,3.6,z,z+4.4);
     // Star House closes the square on the east. Only its lower front stands here, to show where the square
     // ends; on the map the neighbouring block is already there. Hoardings are left blank.
     const pale=mat("#b9b5a9",.85,0),hoard=mat("#aaa7a1",.8,0);
     B(sea,pale,179.2,183,6.2,18,57.6,104);B(sea,m.black,179,183,3.5,6.2,57.6,104);B(sea,hoard,178.7,179,.1,3.3,57.8,103.8);B(sea,pale,179,183,0,3.5,57.6,104);
-    for(let f=0;f<3;f++)for(let i=0;i<10;i++){const z=58.6+i*4.55,y=7.3+f*3.7;B(sea,m.dark,179.1,179.25,y,y+2.1,z,z+3.7);for(let k=0;k<=3;k++)B(sea,m.mullion,179.02,179.12,y,y+2.1,z+k*1.233-.04,z+k*1.233+.04);}
+    for(let f=0;f<3;f++)for(let i=0;i<10;i++){const z=58.6+i*4.55,y=7.3+f*3.7;B(sea,m.night,179.1,179.25,y,y+2.4,z,z+3.9);B(sea,m.mullion,179.05,179.12,y,y+2.4,z+1.92,z+1.98);}
     for(let z=59;z<104;z+=4.2)B(sea,m.shade,178.55,178.75,0,3.5,z-.12,z+.12);
     hk.shader(m.water,"ocean-terminal-water",`
       vec2 q=hkPos.xz;q.x+=.6*q.y;float t=otWave(q*vec2(.07,.13))*.5+otWave(q*vec2(.3,.55)+7.)*.32+otWave(q*vec2(1.1,1.9))*.18;

@@ -64,7 +64,7 @@ window.oceanTerminalOld=K=>{
   L(base,plain,1,121,127.6,0,3,2.4,2.56);L(base,door,1,122,123.1,0,2.4,2.5,2.6);L(base,brick,1,133.6,137.4,0,3,2.4,2.62);L(base,brick,1,146.6,150,0,3,2.4,2.62);
   // White pipes in a bundle over the restaurants, with bends down to the kitchens (2017 and 2024).
   K.pipeX??=new T.CylinderGeometry(1,1,1,10).rotateZ(pi/2);
-  [[5.05,1.35,.2],[5.5,1.5,.26],[5.05,1.95,.24],[5.45,2.25,.17],[5.15,2.6,.2],[4.98,3.05,.13]].forEach(([y,d,r],i)=>{
+  [[5.1,1.35,.2],[5.75,1.4,.3],[5.2,1.95,.26],[5.85,2.1,.2],[5.4,2.6,.28],[5.95,2.75,.14],[5.3,3.1,.16]].forEach(([y,d,r],i)=>{
     const a=88+i*2.3,b=149-i*1.1;K.emit(base,pipe,K.pipeX,(a+b)/2,y,Z(1,d),b-a,r,r);
     for(let x=a+2;x<b;x+=5.2)L(base,m.shade,1,x-.06,x+.06,4.6,y,d-r,d+r);
     tube(base,pipe,a,y-.25,Z(1,d),r,.5+r,r,10);
@@ -94,13 +94,13 @@ window.oceanTerminalOld=K=>{
   }
 
   // ---- Flags of Harbour City: black saltire on red.
-  const c=document.createElement("canvas");c.width=96;c.height=64;const q=c.getContext("2d");q.fillStyle="#a5302f";q.fillRect(0,0,96,64);
+  const c=document.createElement("canvas");c.width=96;c.height=64;const q=c.getContext("2d");q.fillStyle="#8c2a2c";q.fillRect(0,0,96,64);
   q.fillStyle="#22283f";q.beginPath();q.moveTo(0,0);q.lineTo(48,32);q.lineTo(0,64);q.closePath();q.fill();q.beginPath();q.moveTo(96,0);q.lineTo(48,32);q.lineTo(96,64);q.closePath();q.fill();
   const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const cloth2=new T.MeshStandardMaterial({map:tex,roughness:.85,side:T.DoubleSide});
   const rnd=hk.rng("ocean-terminal-flags");
   for(let v=0;v<7;v++){
     const geo=new T.PlaneGeometry(1.65,1.05,10,5),p=geo.attributes.position;
-    for(let i=0;i<p.count;i++){const u=p.getX(i)+.825;const h=p.getY(i),lift=[.1,.35,.75,.2,.55,.95,.3][v];p.setXYZ(i,u*(1-.42*lift)-.08*h*u,h-u*lift+.06*Math.sin(u*5+v),Math.sin(u*(3+.5*v)+v*1.7+h*1.3)*(.1+.05*(v%3))*u);}
+    for(let i=0;i<p.count;i++){const u=p.getX(i)+.825;const h=p.getY(i),lift=[.15,.5,1.05,.3,.75,1.5,.4][v];p.setXYZ(i,u*Math.max(.3,1-.45*lift)-.08*h*u,h-u*lift+.06*Math.sin(u*5+v),Math.sin(u*(3+.5*v)+v*1.7+h*1.3)*(.1+.05*(v%3))*u);}
     geo.computeVertexNormals();
     for(let i=0;i<38;i++){if((i*5+(i>>2))%7!==v)continue;K.emit(flags,cloth2,geo,46.7+i*3.1+.04,24.35,Z(1,.55),1,1,1,-.4+.8*rnd());}
   }

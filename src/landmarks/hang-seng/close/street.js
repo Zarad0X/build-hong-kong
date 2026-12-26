@@ -5,19 +5,19 @@
 window.hangSengRoadKit=({hk,ground})=>{
   const r=window.HK_PROPS.roadside({hk,group:ground,seed:"hang-seng"});
   return {r,asphalt:r.asphalt({along:"x"}),side:r.asphalt({along:"z"}),
-    pave:r.bricks({from:[.42,.25,.21],to:[.50,.40,.33],size:[.2,.1]})};
+    pave:r.bricks({from:[.33,.17,.13],to:[.45,.29,.23],size:[.2,.1]})};
 };
 window.buildHangSengStreet=C=>{
-  const {P,S,kit,ground,base,along,skin,turn,mid,stone,steel,black,white,joint,soffit,greyWall,plate,words,badge,kai,grotesk,detail}=C;
+  const {P,S,kit,ground,base,along,skin,turn,mid,stone,steel,black,white,joint,soffit,greyWall,plate,words,badge,kai,grotesk,din,arc,sweep,clad,detail}=C;
   const {T,hk,root,pi,mat,box,beam,tube,face,slab}=P,{r}=kit,K=S.kerb,F=S.front,floor=S.floor;
   const glow=mat("#fff3d8",.5,0,{emissive:"#ffe9c2",emissiveIntensity:1.1}),red=mat("#b92b2c",.5,.1),
-    bronze=mat("#8f8378",.35,.55),beige=mat("#cdbfa9",.8,0),tread=mat("#3a3a3b",.6,.3),
+    bronze=mat("#a3917a",.36,.4),lobby=mat("#3b352e",.75,.05),shade=mat("#4a3f33",.8,0),beige=mat("#cdbfa9",.8,0),tread=mat("#3a3a3b",.6,.3),
     clear=mat("#a9c4c2",.12,.1,{transparent:true,opacity:.2,depthWrite:false,side:T.DoubleSide}),
     grey=mat("#8f9394",.5,.35);
-  hk.glass("hang-seng_lobby",clear,.16,8,1.6);
-  const sign=(g,w,h,x,y,z,turn,paint,px=256)=>{
+  hk.glass("hang-seng_lobby",clear,.12,8,1.6);
+  const sign=(g,w,h,x,y,z,turn,paint,px=256,lit=0)=>{
     const map=hk.canvas(px,Math.round(px*h/w),paint);map.anisotropy=8;
-    const o=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map,roughness:.6}));
+    const o=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map,roughness:.6,...(lit?{emissive:"#ffffff",emissiveMap:map,emissiveIntensity:lit}:{})}));
     o.position.set(x,y,z);o.rotation.y=turn;g.add(o);return o;
   };
 
@@ -35,15 +35,42 @@ window.buildHangSengStreet=C=>{
 
   // --- First-floor gallery (photographed from inside, December 2025) ---------------------------
   const shell=mat("#c4c2bb",.55,.1),panel=mat("#4a4c4c",.5,.2),lime=mat("#dff0b0",.5,0,{emissive:"#c9e88a",emissiveIntensity:.9});
+  const cream=mat("#dcdbd6",.5,.1),front=hk.canvas(384,512,(c,w,q)=>{
+    c.fillStyle="#8d8b88";c.fillRect(0,0,w,q);
+    c.fillStyle="#efefec";c.fillRect(w*.1,q*.05,w*.8,q*.17);c.fillStyle="#3f9a5a";c.fillRect(w*.5,q*.05,w*.4,q*.07);c.fillStyle="#b9463f";c.fillRect(w*.1,q*.14,w*.34,q*.02);
+    c.fillStyle="#e8e9ea";c.fillRect(w*.08,q*.25,w*.84,q*.035);
+    c.fillStyle="#1d1e20";c.fillRect(w*.07,q*.33,w*.86,q*.42);c.fillStyle="#3b67a8";c.fillRect(w*.13,q*.38,w*.44,q*.3);c.fillStyle="#a8c6e6";c.fillRect(w*.17,q*.42,w*.36,q*.07);c.fillRect(w*.17,q*.53,w*.2,q*.1);
+    c.fillStyle="#c9ccce";for(let i=0;i<4;i++)c.fillRect(w*.09,q*(.4+i*.07),w*.025,q*.03);
+    c.fillStyle="#55585b";for(let i=0;i<12;i++)c.fillRect(w*(.64+i%3*.085),q*(.4+Math.floor(i/3)*.062),w*.06,q*.042);
+    c.fillStyle="#b9bcbf";c.fillRect(w*.1,q*.79,w*.8,q*.07);c.fillStyle="#2b2c2e";c.fillRect(w*.16,q*.815,w*.68,q*.018);
+  });
+  front.anisotropy=8;
+  const face0=new T.MeshStandardMaterial({map:front,roughness:.45,emissive:"#ffffff",emissiveMap:front,emissiveIntensity:.12}),pane0=new T.PlaneGeometry(.8,1.08);
   for(let i=0;i<8;i++){
     const x=-7.2+i*1.72,z=F-4.3,y=S.deck;
-    box(base,shell,x,y+.42,z,.84,.84,.72);box(base,shell,x,y+1.2,z-.16,.84,.72,.42);
-    beam(base,panel,[x,y+.86,z+.3],[x,y+1.02,z],.7,.06);box(base,black,x,y+1.26,z+.06,.5,.36,.03);box(base,panel,x,y+.4,z+.365,.6,.5,.02);
-    box(base,steel,x,y+.06,z+.37,.84,.1,.03);
+    box(base,cream,x,y+.43,z,.84,.86,.7);box(base,panel,x,y+.05,z+.355,.8,.06,.02);
+    // The head leans back: grey casing with screen, keypad and slots.
+    beam(base,shell,[x,y+.84,z+.16],[x,y+1.86,z-.2],.88,.34);
+    const o=new T.Mesh(pane0,face0);o.position.set(x,y+1.4,z+.155);o.rotation.x=-.34;base.add(o);
   }
+  // Over the machines the green wall carries a row of arcs with what each one does.
+  sign(base,17.4,1.9,0,S.deck+1.52,F-4.66,0,(c,w,q)=>{
+    c.fillStyle="#2a5547";c.fillRect(0,0,w,q);
+    for(let i=0;i<8;i++){
+      const x=w*(1.5+i*1.72)/17.4,y=q*.42,r=q*.27,g=c.createLinearGradient(x-r,y+r,x+r,y-r);
+      g.addColorStop(0,"rgba(160,205,120,.05)");g.addColorStop(1,"#c3dd62");c.strokeStyle=g;c.lineWidth=q*.035;
+      c.beginPath();c.arc(x,y,r,-Math.PI*1.02,Math.PI*.42);c.stroke();
+      c.fillStyle="#eef3ec";c.font=`600 ${q*.12}px ${din}`;c.fillText(i<2?"ATM":"FX",x-r*.45,y-q*.02);
+      c.font=`${q*.05}px "PingFang TC",sans-serif`;if(i>1)c.fillText("Withdrawal",x-r*.45,y+q*.07);c.fillText(i<2?"自動櫃員機":"外幣提款",x-r*.45,y+q*(i<2?.07:.14));
+    }
+  },2048,.16);
   box(base,lime,0,S.deck+2.52,F-4.62,17.4,.06,.16);
-  for(const z of [F-.95,F-2.9])box(base,glow,0,13.66,z,30,.04,.14);
+  for(const z of [F-.95,F-2.45,F-3.95])box(base,glow,0,13.66,z,30,.04,.14);
+  for(let x=-14.4;x<15;x+=2.4)box(base,joint,x,13.672,F-2.6,.02,.012,4.5);
+  face(base,clear,[-8.4,S.deck+.36,F-.95],[8.4,S.deck+.36,F-.95],[8.4,S.deck+1,F-.95],[-8.4,S.deck+1,F-.95]);
   box(base,panel,0,13.67,F-2,30,.03,.09);
+  // The far end: a white wall with one wide low opening, and planting outside it.
+  box(base,cream,14.4,12.9,F-2.7,.3,1.9,4);box(base,cream,14.4,10.6,F-4.35,.3,2.7,.8);box(base,cream,14.4,S.deck+.25,F-2.7,.3,.5,3.6);
   // White posts carry the grey handrail along the glass.
   for(let x=-8;x<8.4;x+=1.5)box(base,white,x,11.5,F-.7,.09,4.6,.3);
   box(base,grey,0,S.deck+1.05,F-.95,17,.09,.09);box(base,white,0,S.deck+.18,F-.72,17,.36,.34);
@@ -53,18 +80,32 @@ window.buildHangSengStreet=C=>{
   const top=S.soffit,dz=19.8,h=top-floor,bays=[-4.05,-1.35,1.35,4.05];
   const sheet=(a,b,y0=floor,y1=top)=>face(base,clear,[a[0],y0,a[1]],[b[0],y0,b[1]],[b[0],y1,b[1]],[a[0],y1,a[1]]);
   for(const x of bays){
-    box(base,bronze,x,floor+h/2,dz,.2,h,.34);
+    box(base,bronze,x,floor+h/2,dz,.22,h,.34);
+    // The leaves stand open at right angles, each with long upright pulls on both faces.
     for(const s of [-1,1])if(Math.abs(x+s)<4){
-      box(base,bronze,x+s*.2,floor+3,dz+.6,.05,5.9,1);
-      for(const e of [.2,.45,.7,.95])box(base,steel,x+s*.24,floor+3,dz+e,.03,5.7,.05);
+      const q=x+s*.24,t=5.15-floor,at=[q,floor+t/2];
+      for(const e of [.2,1.28])box(base,bronze,at[0],at[1],dz+e,.07,t,.09);
+      for(const y of [floor+.09,floor+t-.06])box(base,bronze,q,y,dz+.74,.07,.18,1.1);
+      face(base,clear,[q,floor+.15,dz+.24],[q,floor+.15,dz+1.24],[q,floor+t,dz+1.24],[q,floor+t,dz+.24]);
+      for(const e of [-1,1])tube(base,steel,q+e*.1,floor+2.1,dz+1.05,.024,3.4);
     }
   }
   box(base,bronze,0,top-.28,dz,8.3,.5,.4);
+  // The glazing is held in slim channels at floor and ceiling; panes meet edge to edge.
+  for(const [x0,x1] of [[-11,-4.05],[4.05,5.6]]){
+    for(const y of [floor+.03,top-.05])box(base,bronze,(x0+x1)/2,y,dz,x1-x0,.08,.12);
+    for(let x=x0;x<x1-.3;x+=1.74)box(base,steel,x,floor+h/2,dz,.03,h,.03);
+  }
+  sheet([-11,dz],[-7,dz]);
+  // Inside: darker floor and ceiling, a lit slot across the back, closed walls.
+  box(base,lobby,0,floor+.012,4.7,14,.024,30);box(base,shade,0,top-.02,4.7,13.8,.04,29.8);
+  box(base,shade,0,floor+h/2,-10,14,h,.3);box(base,shade,-7.3,floor+h/2,1,.2,h,22);
+  for(const z of [16.5,12,7.5])box(base,glow,0,top-.06,z,9,.05,.14);box(base,glow,0,top-.5,-9.8,11,.1,.08);
   sheet([-7,dz],[-4.05,dz]);sheet([4.05,dz],[5.6,dz]);sheet([-7,dz],[-7,-10]);
   const bend=Array.from({length:9},(_,i)=>{const a=pi/2*(1-i/8);return [5.6+Math.cos(a)*1.4,dz-1.4+Math.sin(a)*1.4]});
   for(let i=1;i<bend.length;i++)sheet(bend[i-1],bend[i]);sheet([7,dz-1.4],[7,-10]);
   for(let z=-7;z<dz-1.5;z+=2.6)for(const x of [-7,7])box(base,steel,x,floor+h/2,z,.05,h,.1);
-  for(const x of [-3.4,0,3.4])box(base,glow,x,top-.05,8,.16,.05,20);
+  
   // Over the doors a beam and a glass panel with the bank's name; behind it hangs the light:
   // two rings side by side, an eight on its side when seen from below.
   box(base,bronze,0,5.35,dz,8.3,.34,.36);
@@ -82,11 +123,11 @@ window.buildHangSengStreet=C=>{
   const seam=mat("#b3aa9e",.8,0);
   for(let z=21.4;z<31;z+=1.6)box(base,z%3.2<1.5?glow:seam,2.4,top-.012,z,34,.02,.035);
   for(let x=-13.2;x<20;x+=2.4)box(base,seam,x,top-.01,25.6,.025,.018,9.6);
-  for(const x of [-8.8,8.8,14.9])tube(base,black,x,top-.03,23.4,1.14,.06);
+  
   // The index board, on a grey wall behind the round planter. Figures as photographed on 30 June 2025.
-  box(base,greyWall,18.1,floor+h/2,12.1,6.8,h,.3);box(base,black,17.7,4.75,12.36,5.5,3.25,.22);
+  box(base,clad("#8f8478",[1.7,2.2],{joint:.4,sheen:.15}),18.1,floor+h/2,12.1,6.8,h,.3);for(const x of [15.2,20.3])box(base,steel,x,top-.6,12.5,.08,1.4,.08);box(base,black,17.7,4.75,12.36,5.5,3.25,.22);
   sign(base,5.3,3.05,17.7,4.75,12.48,0,(c,w,q)=>{
-    c.fillStyle="#0f4d43";c.fillRect(0,0,w,q);c.fillStyle="#fff";c.textBaseline="middle";
+    c.fillStyle="#12705c";c.fillRect(0,0,w,q);c.fillStyle="#fff";c.textBaseline="middle";
     c.save();c.translate(w*.02,q*.03);c.scale(.36,.36);badge(c,q*.26);c.restore();
     c.font=`600 ${q*.075}px "PingFang TC",sans-serif`;c.fillText("恒生銀行 HANG SENG BANK",w*.09,q*.085);
     const cell=(x,y,zh,en,value,k)=>{
@@ -98,7 +139,7 @@ window.buildHangSengStreet=C=>{
     cell(w*.04,q*.24,"恒生指數","Hang Seng Index","24,226",1.15);
     cell(w*.4,q*.17,"恒生中國企業指數","Hang Seng China Enterprises Index","8,734",.9);
     cell(w*.4,q*.58,"恒生科技指數","Hang Seng TECH Index","5,346",.9);
-  },1024);
+  },1024,.3);
   // On the terrace a polished eight on its side, seen through the lounge window.
   {
     const curve=new (class extends T.Curve{getPoint(k,v=new T.Vector3()){const a=k*pi*2;return v.set(2*Math.sin(a),.82*Math.sin(2*a),.32*Math.cos(a))}})();
@@ -106,7 +147,7 @@ window.buildHangSengStreet=C=>{
     box(base,steel,0,S.terrace+.1,25.5,2.6,.2,.9);
   }
   // Escalators inside, and the one beside the stair to the footbridge level.
-  function escalator(x,z0,z1,rise,w=1.05){
+  function escalator(x,z0,z1,rise,w=1.3){
     const n=Math.round(Math.abs(z1-z0)/.42),a=[x,floor,z0],b=[x,floor+rise,z1];
     beam(base,tread,[x,a[1]-.32,z0],[x,b[1]-.32,z1],w,.5);
     for(let i=0;i<n;i++)box(base,black,x,floor+rise*(i+.5)/n+.02,z0+(z1-z0)*(i+.5)/n,w*.8,.16,.4);
@@ -114,10 +155,10 @@ window.buildHangSengStreet=C=>{
       const q=x+s*w/2;
       face(base,clear,[q,a[1],z0],[q,b[1],z1],[q,b[1]+.92,z1],[q,a[1]+.92,z0]);
       beam(base,black,[q,a[1]+.95,z0],[q,b[1]+.95,z1],.08,.07);
-      beam(base,steel,[q,a[1]+.06,z0],[q,b[1]+.06,z1],.12,.14);
+      beam(base,steel,[q,a[1]-.08,z0],[q,b[1]-.08,z1],.2,.46);
     }
   }
-  for(const x of [.2,3.5])escalator(x,9,-2.5,6.3);
+  for(const x of [-3.3,-1.5,1.5,3.3])escalator(x,8.5,-3,6.3);
   escalator(-16.6,25,14.8,6.4);
   // Granite stair at the Jubilee Street end.
   for(let i=0;i<30;i++)box(base,stone,-20.95,floor+(i+1)*.15-.15,25-i*.33,1.3,.3,.36);
@@ -146,16 +187,30 @@ window.buildHangSengStreet=C=>{
   const lathe=(g,m,pts,x,y,z,n=28)=>{const o=new T.Mesh(new T.LatheGeometry(pts.map(([a,b])=>new T.Vector2(a,b)),n),m);o.position.set(x,y,z);g.add(o)};
   lathe(base,mat("#dedad2",.7,0),[[.02,0],[.42,0],[.6,.25],[.66,.6],[.56,.98],[.48,1],[.46,.86],[.02,.86]],-12.3,floor,25.6);
   lathe(base,beige,[[.02,0],[1.75,0],[1.8,.75],[1.5,.78],[1.5,.74],[1.2,.74],[1.2,1.45],[1,1.48],[1,1.4],[.02,1.4]],16.8,floor,14.4,40);
-  const plants=window.HK_PROPS.grove({group:ground,seed:"hang-seng"},detail);
-  plants.tree(-12.3,floor+.85,25.6,3.5,{kind:"camphor",spread:2.1,seed:4});
-  plants.shrubs([[-10,.75,32],[-3.2,.75,32]],{height:.5,width:.75,kind:"green",seed:5});
+  const plants=window.HK_PROPS.grove({group:ground,seed:"hang-seng"},detail),spray=hk.rng("hang-seng-hedge"),leafy=mat("#3d5227",.95,0);
+  // A clipped hedge of small leaves: a flat-topped core dressed with sprays on its faces.
+  function clipped(line,h,w,shade){
+    for(let i=1;i<line.length;i++){
+      const [a,y,b]=line[i-1],[c,,d]=line[i],l=Math.hypot(c-a,d-b),t=Math.atan2(b-d,c-a),nx=-(d-b)/l,nz=(c-a)/l;
+      box(ground,leafy,(a+c)/2,y+h/2,(b+d)/2,l+.1,h-.08,w-.1,t);
+      for(let n=Math.round(l*(h*2+w)*15);n>0;n--){
+        const k=spray(),e=spray()*(h*2+w),side=e<h?1:e<h*2?-1:0,out=side?side*w/2:(spray()-.5)*w,up=side?(e%h):h;
+        const lit=shade*(.72+.4*up/h+.2*spray());
+        plants.clip(new T.Vector3(a+(c-a)*k+nx*out,y+up,b+(d-b)*k+nz*out),new T.Vector3(nx*side,side?.15:1,nz*side).normalize(),.34,[.44*lit,.62*lit,.27*lit],spray);
+      }
+    }
+  }
+  plants.tree(-12.3,floor+.85,25.6,3.5,{kind:"acacia",spread:2.3,thin:.45,tint:[.7,.72,.7],seed:4});
+  clipped([[-10.2,.78,32],[-3,.78,32]],.5,.75,1);
+  plants.shrubs([[16,S.deck,F-3.9],[16,S.deck,F-2]],{height:1.1,width:.8,kind:"green",seed:9});
   plants.shrubs([[15.5,floor+.7,13.6],[15.7,floor+.7,15.3],[17.7,floor+.7,15.5],[18.1,floor+.7,13.6]],{height:.5,kind:"dark",seed:6});
   // The terrace hedge: young leaf, taller toward both ends where bamboo and small trees rise over it.
   const hedgeLine=[[-20.3,S.terrace,17],[-20.3,S.terrace,24.5],...Array.from({length:7},(_,i)=>{const a=pi-pi/2*i/6;return [-14.75+Math.cos(a)*5.5,S.terrace,24.5+Math.sin(a)*5.5]}),
     [0,S.terrace,30],[15.2,S.terrace,30],...Array.from({length:7},(_,i)=>{const a=pi/2*(1-i/6);return [15.25+Math.cos(a)*5,S.terrace,25+Math.sin(a)*5]}),[20.2,S.terrace,17]];
-  plants.shrubs(hedgeLine,{height:.9,width:.9,kind:"dark",tint:[.95,1,.8],seed:7});
-  for(const [x,z,tall] of [[-8,28.6,2.3],[8.5,28.7,2],[13.5,28.4,2.9],[17.4,26.4,2.7]])plants.tree(x,S.terrace,z,tall,{kind:"slender",spread:1.2,thin:.5,tint:[1.1,1.05,.75],seed:Math.round(x*7+90)});
-  plants.tree(17,.14,-22.4,6,{kind:"camphor",spread:4.4,seed:15});
+  clipped(hedgeLine,.95,.85,.9);
+  for(const [x,z,tall] of [[-8,28.6,2.3],[8.5,28.7,2],[13.5,28.4,2.9],[17.4,26.4,2.7]])plants.tree(x,S.terrace,z,tall,{kind:"slender",spread:.8,thin:.6,tint:[1.1,1.05,.75],seed:Math.round(x*7+90)});
+  plants.tree(17.9,.14,-20.4,10,{kind:"camphor",spread:6.6,tint:[.55,.6,.55],seed:15});
+  plants.shrubs([[15.2,.14,-22.6],[20.8,.14,-22.9]],{height:.6,width:1.1,kind:"dark",seed:16});
   plants.plant("hang-seng");
   // News stand at the kerb with its umbrella. The advertisement on it is left blank.
   {
@@ -184,6 +239,10 @@ window.buildHangSengStreet=C=>{
       box(ground,black,x+s,S.wire+.2,z,.05,.05,1.1);
     }
   }
+  // The track bed is poured in lengths, with darker wheel paths beside the rails.
+  const crack=mat("#6d6256",.95,0);
+  for(let x=-60;x<62;x+=3.05)box(ground,crack,x,.043,(t0+t1)/2,.03,.004,5.4);
+  box(ground,crack,0,.043,(t0+t1)/2,124,.004,.03);
   // Kerbside double yellow lines, broken at the side streets.
   for(const [x0,x1] of [[-61,-34],[-20.5,20.5],[34.5,61]])for(const z of [a+.25,a+.5])r.line([[x0,z],[x1,z]],{...yellow,width:.1});
   for(const [x0,x1] of [[-61,-33.5],[-21.5,21.5],[33.5,61]])for(const z of [b-.25,b-.5])r.line([[x0,z],[x1,z]],{...yellow,width:.1});
@@ -233,17 +292,42 @@ window.buildHangSengStreet=C=>{
   // The street goes on beyond the model: its edges dissolve into the map instead of stopping.
   for(const [x,side] of [[62,-1],[-62,1]])r.fade([[x,a],[x,b]],{surface:"asphalt",width:9,ends:0,side});
   // Connaught Road lies under the walkways: its near carriageway follows the street map.
-const tar=()=>mat("#4d4c4a",.96,0);
-  box(ground,kit.far=tar(),1,.01,-43.2,64,.04,37.6);
-  for(const k of [-1,0,1])r.line([[-30,-34.6+k*3.3],[-13.4,-33.9+k*3.3],[3.5,-32.8+k*3.3],[18.7,-32.3+k*3.3],[32,-31.8+k*3.3]],{dash:1,gap:5,width:.1});
-  r.fade([[-31,-62],[33,-62]],{surface:tar(),width:9,ends:0,side:-1});
-  r.fade([[33,-62],[33,-24.4]],{surface:tar(),width:9,ends:0,side:-1});
-  r.fade([[-31,-24.4],[-31,-62]],{surface:tar(),width:9,ends:0,side:-1});
+  const tar=(tone="#3d3c3a")=>{
+    const m=mat(tone,.96,0);
+    hk.shader(m,"hang-seng-grit",`
+      vec2 g=hkWorld.xz*38.;float calm=smoothstep(.4,1.2,max(fwidth(g.x),fwidth(g.y)));
+      outgoingLight*=mix(.84+.32*hkNoise(floor(g)),1.,calm)*(.95+.1*hkNoise(floor(hkWorld.xz*vec2(.09,.3))));
+    `);
+    return m;
+  };
+  box(ground,kit.far=tar("#4b4a48"),1,.01,-43.2,88,.04,37.6);
+  const lane=(k,look)=>r.line([[-42,-27.6-k],[-13.4,-27.7-k],[3.5,-28.1-k],[18.7,-28-k],[44,-27.4-k]],look);
+  for(const k of [0,3.4,6.8])lane(k,{dash:2,gap:4,width:.1});
+  for(const k of [10.3,10.55])lane(k,{width:.12});
+  for(const z of [-24.75,-25])r.line([[-20,z],[12,z]],{...yellow,width:.1});
+  // A white hatched island splits the turn into Queen Victoria Street.
+  r.line([[24.4,-24.7],[29.2,-26.2],[28.6,-20.6],[24.4,-24.7]],{width:.16});
+  for(let i=1;i<5;i++)r.line([[24.4+i*.9,-24.7+i*.86],[24.4+i*.95,-24.7-i*.3]],{width:.22});
+  r.line([[29,-19.6],[29,-14]],{width:.12,dash:2,gap:2});
+  // Lane arrows, read by drivers heading west under the walkways.
+  const arrow=(x,z)=>{
+    const map=hk.canvas(256,128,(c,w,q)=>{c.fillStyle="#d9d8cf";c.fillRect(w*.3,q*.44,w*.66,q*.12);c.beginPath();c.moveTo(w*.04,q*.5);c.lineTo(w*.34,q*.18);c.lineTo(w*.34,q*.82);c.fill()});
+    const o=new T.Mesh(new T.PlaneGeometry(4.4,1.3),new T.MeshStandardMaterial({map,transparent:true,roughness:.9,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));
+    o.rotation.x=-pi/2;o.position.set(x,.045,z);ground.add(o);
+  };
+  for(const [x,z] of [[-1,-26.3],[-1,-29.8],[-26,-29.7]])arrow(x,z);
+  r.fade([[-43,-62],[45,-62]],{surface:tar(),width:9,ends:0,side:-1});
+  r.fade([[45,-62],[45,-24.4]],{surface:tar(),width:9,ends:0,side:-1});
+  r.fade([[-43,-24.4],[-43,-62]],{surface:tar(),width:9,ends:0,side:-1});
+  const thin={surface:"bricks",width:3,ends:0,y:K-.01,from:[.33,.17,.13],to:[.45,.29,.23],size:[.2,.1]};
+  r.fade([[S.victoria[1]+3,-14],[S.victoria[1]+3,33.3]],{...thin,side:-1});r.fade([[S.jubilee[0]-3,-24.5],[S.jubilee[0]-3,32]],{...thin,side:1});
+  r.fade([[44,-14],[S.victoria[1]+3,-14]],{...thin,side:-1});
   // The neighbours are not modelled yet: the pavement in front of them fades out.
-  r.fade([[-62,32],[-31.6,32]],{surface:"bricks",width:6,ends:3,side:-1,y:K-.01,from:[.42,.25,.21],to:[.50,.40,.33],size:[.2,.1]});
-  r.fade([[32.2,33.3],[62,33.3]],{surface:"bricks",width:6,ends:3,side:-1,y:K-.01,from:[.42,.25,.21],to:[.50,.40,.33],size:[.2,.1]});
+  r.fade([[-62,32],[-31.6,32]],{surface:"bricks",width:6,ends:3,side:-1,y:K-.01,from:[.33,.17,.13],to:[.45,.29,.23],size:[.2,.1]});
+  r.fade([[32.2,33.3],[62,33.3]],{surface:"bricks",width:6,ends:3,side:-1,y:K-.01,from:[.33,.17,.13],to:[.45,.29,.23],size:[.2,.1]});
   r.lamp(23.6,34.2,pi/2,{y:K});
-  r.hydrant(20.4,-23.6,{color:"yellow"});
+  r.hydrant(18.6,-23.8,{color:"yellow"});r.rail([[25.2,-19.6],[22.6,-22.4],[19.6,-23.9],[13.6,-24]],{y:K,bars:true});
+  tube(ground,mat("#1f6b4a",.5,.1),14.6,K+.7,-19.7,.24,1.4);
   r.finish("street");
 
   // Direction sign on the walkway over Connaught Road, read off a photograph of April 2021.
@@ -254,6 +338,8 @@ const tar=()=>mat("#4d4c4a",.96,0);
     const line=(t,x,y,size,max)=>{c.font=`600 ${q*size}px "PingFang TC","Helvetica Neue",Arial,sans-serif`;c.fillText(t,x,q*y,max)};
     line("Sheung Wan, Wan Chai(N) & North Point",w*.012,.24,.15,w*.33);line("上環，灣仔(北)及北角",w*.08,.51,.2,w*.25);
     line("Western District & Kowloon(W)",cut+w*.02,.26,.19,w*.42);line("西區及九龍(西)",cut+w*.09,.55,.24,w*.28);
+    const tunnel=(x,y,k)=>{c.lineWidth=q*.03;c.beginPath();c.moveTo(x-k,y+k);c.lineTo(x-k,y);c.arc(x,y,k,Math.PI,0);c.lineTo(x+k,y+k);c.stroke();c.lineWidth=q*.022};
+    tunnel(w*.375,q*.3,q*.13);tunnel(w*.79,q*.5,q*.1);line("W",w*.808,.62,.13,w*.03);
     const arrow=x=>{c.beginPath();for(const [a,b] of [[-.05,.7],[.05,.7],[.05,.8],[.11,.8],[0,.94],[-.11,.8],[-.05,.8]])c.lineTo(x+a*q,b*q);c.fill()};
     for(const x of [.12,.31,.53,.8])arrow(w*x);
     for(const x of [.58,.85]){c.fillStyle="#f0a429";c.fillRect(w*x-q*.07,q*.7,q*.14,q*.23);c.fillStyle="#1d1d1f";line("4",w*x-q*.045,.89,.19,q*.1);c.fillStyle="#eef1f4"}
@@ -288,7 +374,10 @@ const tar=()=>mat("#4d4c4a",.96,0);
   tube(ground,grey,-23.4,K+1.2,31.4,.04,2.4);
   for(const s of [0,pi])sign(ground,1.2,.3,-23.4+(s?-.06:.06),K+2.25,31.4,pi/2+s,(c,w,q)=>{
     c.fillStyle="#efeee8";c.fillRect(0,0,w,q);c.fillStyle="#1c1c1c";c.textAlign="center";
-    c.font="bold 40px Arial";c.fillText("Jubilee Street",w/2,q*.42,w*.8);c.font="bold 44px 'PingFang TC','Noto Sans TC',sans-serif";c.fillText("租庇利街",w/2,q*.88);
+    c.fillRect(0,0,w,q);c.fillStyle="#efeee8";c.beginPath();
+    for(const [a,b] of [[.03,.5],[.1,.05],[.9,.05],[.97,.5],[.9,.95],[.1,.95]])c.lineTo(w*a,q*b);c.fill();c.fillStyle="#1c1c1c";
+    c.font="bold 40px Arial";c.fillText("Jubilee Street",w/2,q*.42,w*.6);c.font="bold 46px 'PingFang TC','Noto Sans TC',sans-serif";c.fillText("租庇利街",w/2,q*.86);
+    c.font="bold 26px Arial";c.fillText("19-17",w*.2,q*.82);c.fillText("13-1",w*.8,q*.82);
   },512);
 
   // --- Traffic --------------------------------------------------------------------------------
@@ -297,7 +386,23 @@ const tar=()=>mat("#4d4c4a",.96,0);
   put(H.tram({number:59,to:["筲箕灣","Shau Kei Wan"],wrap:["#e9eef2","#dcc6cb"],wire:S.wire-.05,seed:11},detail),47,t0,false,.052);
   put(H.tram({number:128,to:["石塘咀","Shek Tong Tsui"],wrap:null,wire:S.wire-.05,seed:23},detail),-46,t1,true,.052);
   put(H.bus({livery:"citybus",routeNumber:"10",destination:["北角碼頭","North Point Ferry Pier"],seed:8},detail),54,37.6);
-  put(H.bus({livery:"kmb",seed:21},detail),49,51.8,true);
+  put(H.bus({livery:"citybus",routeNumber:"948",destination:["青衣","Tsing Yi"],seed:21},detail),49,51.8,true);
+  put(H.bus({livery:"kmb",routeNumber:"101X",destination:["堅尼地城","Kennedy Town"],seed:31},detail),0,-33.2,true);
   put(H.taxi({livery:"red",seed:5},detail),-30.5,40.2);
   put(H.taxi({livery:"red",seed:9},detail),6,49.2,true);
+
+  // Opened on its own the model still shows what the two footbridges reach: the glass end of
+  // Central Market, in outline. On the map that landmark stands there itself.
+  if(!detail){
+    const g=new T.Group();g.name="hang-seng_context";root.add(g);
+    const frame=mat("#6a7278",.45,.3),band=mat("#8b9196",.5,.25),glaze=mat("#5f7078",.25,.2),brick=clad("#a78468",[.6,.3],{joint:.3,sheen:.05}),z=57.35,l=-20,q=18.6;
+    box(g,kit.pave,-.5,K/2,b+6.8,65,K,13.6);
+    const end=[...arc(q-3,z+3,3,0,-pi/2),...arc(l+3,z+3,3,-pi/2,-pi)],line=[[q,z+9],...end,[l,z+9]].reverse();
+    sweep(g,glaze,line,[[-.1,4.6],[-.1,14.4]]);sweep(g,band,line,[[0,14.4],[0,17.4],[-.4,17.6]]);sweep(g,frame,line,[[-.6,4.7],[0,4.7],[0,5.2],[-.1,5.2]]);
+    along(line,1.5,(x,zz,t,nx,nz)=>box(g,frame,x-nx*.02,9.5,zz-nz*.02,.07,9.8,.14,t));
+    for(const y of [7.2,8.9,10.6,12.6])sweep(g,frame,line,[[0,y],[.06,y],[.06,y+.12],[0,y+.12]]);
+    sweep(g,frame,line,[[-1.6,0],[-1.6,4.7]]);slab(g,band,line,17.2,.2);slab(g,frame,line,4.6,.1);
+    for(const x of [-16,-6.5,6.5,15])box(g,brick,x,2.35,z+1.1,1.5,4.7,1.2);
+    sign(g,6,1,0,3.9,z+.5,pi,(c,w,q)=>{c.fillStyle="#1c1d1f";c.fillRect(0,0,w,q);c.fillStyle="#e8e6df";c.textAlign="center";c.font="600 54px 'Helvetica Neue',Arial";c.fillText("CENTRAL MARKET",w/2,q*.42);c.font="600 50px 'PingFang TC',sans-serif";c.fillText("中環街市",w/2,q*.88)},768);
+  }
 };

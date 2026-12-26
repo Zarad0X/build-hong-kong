@@ -387,6 +387,9 @@ test("rooms find each window, join its leaves and leave the panes light",async()
   assert(round.geometry.attributes.roomMid.array.every(Number.isFinite));
   const s={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <opaque_fragment>"};glass.onBeforeCompile(s);
   assert.equal(s.fragmentShader.match(/uniform mat4 hkLocal/g).length,1);assert(!/undefined|NaN|\[object/.test(s.vertexShader+s.fragmentShader));
+  // A seed may be a name, as in the other kits; a number that is not one would paint every room black.
+  const seedOf=seed=>{const own=ctx.makeHKFinishes(new T.Group(),undefined),q=ctx.HK_PROPS.rooms({hk:own,seed})(new T.MeshStandardMaterial(),"shop"),s={uniforms:{},vertexShader:"#include <common>\n#include <project_vertex>",fragmentShader:"#include <common>\n#include <opaque_fragment>"};q.onBeforeCompile(s);return s.uniforms.rSeed.value;};
+  assert.equal(seedOf(18),18);assert.ok(Number.isInteger(seedOf("a street"))&&seedOf("a street")!==seedOf("a square"));
   assert.throws(()=>rooms(new T.MeshStandardMaterial(),"cave"),/home, hotel/);assert.throws(()=>rooms(new T.MeshBasicMaterial()),/MeshStandardMaterial/);
   const map=await atlasContext();await map.HK_LOADER.loadProps(["rooms"],"map");assert.throws(()=>map.HK_PROPS.rooms({}),/close detail only/);
 });

@@ -619,8 +619,12 @@ window.buildCentralMarket=(detail="studio")=>{
       box(lanes,mechMetal,x,deckTop+1.53,z,.87,3.39,wide+.49);
     }
   }
-  bridgeLink([[48.42,-10.87],[74.07,-11.07]],5.62,levels.two,{terminal:true});
-  bridgeLink([[48.42,11.66],[74.06,11.42]],5.66,levels.two,{terminal:true});
+  // On the map the bank's own model (hang-seng) carries the two bridges and Des Voeux Road with
+  // its trams, crossings and wires. The viewer keeps them here, where there is no bank.
+  if(studio){
+    bridgeLink([[48.42,-10.87],[74.07,-11.07]],5.62,levels.two,{terminal:true});
+    bridgeLink([[48.42,11.66],[74.06,11.42]],5.66,levels.two,{terminal:true});
+  }
   bridgeLink([[-48.87,-11.76],[-60.85,-2.00],[-68.00,4.08]],5.53,levels.two,{heritage:true});
   {
     const x=-60.44,z=-2.4,base=3.86;
@@ -708,14 +712,14 @@ window.buildCentralMarket=(detail="studio")=>{
     const a=v(x1,grade(x1,z1)+offset,z1),b=v(x2,grade(x2,z2)+offset,z2);
     beam(traffic,mat,a,b,.011,w);
   }
-  const jubilee=[[-67.0,-24.87],[-39.78,-25.23],[-15.28,-25.43],[20.76,-26.65],[55.81,-27.32],[79.8,-27.01]];
-  const victoria=[[-67.15,27.23],[-48.64,27.33],[-3.48,28.09],[47.06,28.93],[55.83,28.88],[77.13,28.6]];
+  const jubilee=[[-67.0,-24.87],[-39.78,-25.23],[-15.28,-25.43],[20.76,-26.65],...(studio?[[55.81,-27.32],[79.8,-27.01]]:[[52.7,-27.26]])];
+  const victoria=[[-67.15,27.23],[-48.64,27.33],[-3.48,28.09],[47.06,28.93],...(studio?[[55.83,28.88],[77.13,28.6]]:[[52.7,28.9]])];
   const qrc=[[-74.19,-42.72],[-71.06,-24.44],[-67.92,-10.64],[-64.80,2.85],[-59.75,21.47],[-58.90,27.16],[-54,42]];
   const dvs=[[57.51,-50],[57.25,-29.9],[57.16,20.73],[57.05,49.19]];
   roadway(jubilee,map?7.1:10.56,asphalt,.008);
   roadway(victoria,map?7.3:10.57,asphalt,.018);
   roadway(qrc,map?6.5:9.90,asphalt,.013);
-  roadway(dvs,map?12.5:19.2,asphalt,-.012);
+  if(studio)roadway(dvs,19.2,asphalt,-.012);
   roadway([[-49.87,-21.84],[-19.82,-21.92],[47.85,-22.13],[49.58,-22.30]],4.03,pavers,.206);
   roadway([[-49.87,22.28],[-19.82,23.07],[47.85,23.47],[49.58,23.85]],5.34,pavers,.215);
   roadway([[50.85,-22.97],[50.89,23.82]],3.49,pavers,.219);
@@ -768,7 +772,7 @@ window.buildCentralMarket=(detail="studio")=>{
   }
 
   // Two tracks and the yellow cross-hatched junctions under the bridges.
-  if(!map){
+  if(studio){
     for(const x of [61.10,63.12]){
       for(const side of [-1,1])stripe(x+side*.533,-46.53,x+side*.521,46.37,.067,steel,.017);
     }
@@ -787,6 +791,8 @@ window.buildCentralMarket=(detail="studio")=>{
         stripe(x,z+6.25,x,z+8.35,.245);
       }
     }
+  }
+  if(!map){
     for(const side of [-1,1]){
       for(const count of [0,1])stripe(-48.98,side*(25.14+count*.189),43.49,side*(25.75+count*.189),.071,yellowLine,.073);
       for(let i=0;i<6;i++){
@@ -794,7 +800,7 @@ window.buildCentralMarket=(detail="studio")=>{
         stripe(x,side*23.56,x,side*30.26,.20,yellowLine,.089);
       }
     }
-    for(const [x,z] of [[53.77,24.27],[53.71,-23.18],[67.77,-32.83],[67.91,34.5],[-59.52,-24.69],[-57.06,25.2]]){
+    for(const [x,z] of [[53.77,24.27],[53.71,-23.18],...(studio?[[67.77,-32.83],[67.91,34.5]]:[]),[-59.52,-24.69],[-57.06,25.2]]){
       const y=grade(x,z)+.205;
       const f=frame(traffic,x,z,x>50?Math.PI/2:-Math.PI/2);
       cylinder(traffic,greyConcrete,x,y+.059,z,.21,.12);
@@ -878,7 +884,7 @@ window.buildCentralMarket=(detail="studio")=>{
     f.box(frameBlack,0,4.79,-1.02,.43,.184,.975);
     beam(carriage,trim,v(x,4.84,z-.81),v(x+.089,5.56,z-2.58),.027,.032,post);
   }
-  if(!map){
+  if(studio){
     tram();
     for(const a of [-10.62,12.28,37.2]){
       beam(traffic,steel,v(53.31,5.55,a),v(69.75,5.52,a+.30),.017,.019,post);

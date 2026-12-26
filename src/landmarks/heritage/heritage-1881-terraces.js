@@ -246,7 +246,7 @@ window.heritageTerraces=k=>{
   for(const [i,[x,z,h,w]] of [[-4.4,.4,12.6,13],[4.6,1.4,11.8,13],[.6,-4,14.6,13.5],[-.6,4.2,12.4,13],[.3,0,16.4,12.5]].entries())g.tree(DR[0]+x,Y-3.4,DR[1]+z,h,{kind:"camphor",spread:w,seed:10+i});               // T10 on the plan; 56.jpg
   g.tree(-41,Y-3,Z(26.6),17.5,{kind:"camphor",spread:19,seed:96});g.tree(-29.5,Y,Z(26.4),14.5,{kind:"camphor",spread:14,seed:97}); // T96; 28.jpg
   g.tree(-47.5,Y,-37.5,12.5,{kind:"camphor",spread:14,seed:130});               // T130
-  for(const [i,x] of [-10.5,-4.9,3.6,9.6].entries())for(const [h,reach,q] of map?[[0,2.2,0]]:[[-.1,2.6,0],[.1,2.2,9],[.3,1.7,17]])g.palm(x,Y,10.8,5.3+(i%2)*.4+h,{kind:"fan",reach,lean:0,seed:i+1+q});
+  for(const [i,x] of [-10.5,-4.9,3.6,9.6].entries())for(const [h,reach,q] of map?[[0,2.2,0]]:[[-.1,2.6,0],[.1,2.2,9],[.3,1.7,17]])g.palm(x,Y,10.8,5.3+(i%2)*.4+h,{kind:"fan",reach,lean:0,tint:[1.22,.98,1.05],seed:i+1+q});
   for(const [i,x] of [-4.6,0,4.7].entries())g.palm(x,Y,-5.2,4.4,{kind:"date",reach:2.4,seed:20+i});
   // Two files of slender trees on the west lawn (28.jpg; places from the landscape plan) and a third by the shops' roof.
   for(let i=0;i<6;i++){const z=5.4-i*5.1;g.tree(-35.4,Y,z,9+rng()*1.6,{kind:"slender",spread:5.6,seed:60+i});g.tree(-41.6,Y,z+.8,8.4+rng(),{kind:"acacia",thin:.35,spread:5.4,seed:70+i});}

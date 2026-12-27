@@ -4,10 +4,17 @@
 //   npm run street -- <views.json> --only a,b      only these views
 //   npm run street -- <views.json> --look "x,y,z;x,y,z;fov" ...   any other camera
 //   npm run street -- <views.json> --open [port]   walk about in it, with the photographs beside it
+//   npm run street -- <views.json> --where <view> col,row …   where in the street the foot of something in a photograph is,
+//                                                  from the view's "size" [w, h] and "marks" [[s, d, height, col, row], …]
 //   npm run street -- <views.json> --answer f.json the reviewer's answer: checked, averaged, ready for the ledger
 //
 // The views file (studio/districts/<name>.views.json) is kept, so the same cameras measure every later version:
 //   {"district":"central-west","views":{"<name>":{"eye":[x,y,z],"to":[x,y,z],"fov":60,"file":"a.jpg","date":"2023-02","page":"https://…"}}}
+// A street with fronts of its own also has "measured": {origin, along, ways:[OpenStreetMap ids], across:[[s, wall, kerb, kerb, wall, "source"], …]}: the
+// two walls (null where there is none; both null in a junction) and two kerbs read off a survey, a satellite picture or a photograph every 20 m or less, before anything is
+// drawn: tools/ground.mjs makes the road from them. No picture is made while the model is half a metre off them, or anything stands on the carriageway or in a
+// wall, or a kind of street furniture has no dated photograph in the feature sheet. (Jervois Street was first drawn
+// from the map's straight line: its middle was 2.5 m out, and a litter bin stood in the road.)
 // Metres from the district's origin, x east and z south. The photographs themselves stay on this machine in
 // shots/street/<name>/photos/ and are never committed.
 import assert from "node:assert/strict";
@@ -15,9 +22,11 @@ import {access,mkdir,readFile,writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {openPage,serve} from "./browser.mjs";
+import {beside,inside} from "./blocks.mjs";
 import {causes} from "./ledger.mjs";
+import {readSheet} from "./plan.mjs";
 import {atlasRoutes,root,source} from "./registry.mjs";
-import {coreScripts} from "./sandbox.mjs";
+import {atlasContext,coreScripts} from "./sandbox.mjs";
 
 const xyz=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
 const levels=["severe","moderate","minor"];
@@ -33,6 +42,57 @@ export function viewProblems(spec){
   const photos=new Set(views.map(([,v])=>v.file).filter(Boolean)).size;
   if(photos<3)out.push(`${photos} dated photograph(s), at least 3 needed.`);
   return out;
+}
+
+// Where a photograph was taken, from corners whose place and height are known: marks [[s, d, height, column, row], …] in a
+// picture `size` [width, height] pixels. Five or more, so that each can be left out in turn and predicted by the rest:
+// `off` is the worst such miss in pixels. Four points fit almost any camera and prove nothing.
+export function solveCamera(marks,[W,H],eye=1.6){
+  const project=([s,d,yaw,pitch,roll,f],[a,b,h])=>{const x=a-s,z=b-d,y=h-eye,c=Math.cos(yaw),n=Math.sin(yaw),fwd=x*c+z*n,left=-x*n+z*c,cp=Math.cos(pitch),sp=Math.sin(pitch),deep=fwd*cp+y*sp,up=-fwd*sp+y*cp;
+    if(deep<.3)return [1e5,1e5];const u=-left/deep*f,v=-up/deep*f,cr=Math.cos(roll),sr=Math.sin(roll);return [W/2+u*cr-v*sr,H/2+u*sr+v*cr];};
+  const misses=(q,list)=>list.flatMap(m=>{const [u,v]=project(q,m);return [u-m[3],v-m[4]];}),sum=e=>e.reduce((t,v)=>t+v*v,0);
+  const settle=(q,list)=>{let e=misses(q,list),k=1e-2;for(let n=0;n<120;n++){
+    const step=[1e-3,1e-3,1e-5,1e-5,1e-5,1e-2],J=q.map((v,i)=>{const p=q.slice();p[i]+=step[i];return misses(p,list).map((x,j)=>(x-e[j])/step[i]);});
+    const A=J.map((r,i)=>[...J.map((c,j)=>r.reduce((t,v,m)=>t+v*c[m],0)*(i===j?1+k:1)),-r.reduce((t,v,m)=>t+v*e[m],0)]);
+    for(let i=0;i<6;i++){let p=i;for(let r=i;r<6;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];if(!A[i][i])return [q,1e12];for(let r=0;r<6;r++)if(r!==i){const t=A[r][i]/A[i][i];for(let c=i;c<7;c++)A[r][c]-=t*A[i][c];}}
+    const next=q.map((v,i)=>v+A[i][6]/A[i][i]),now=misses(next,list);if(sum(now)<sum(e)){const gain=sum(e)-sum(now);q=next;e=now;k/=4;if(gain<1e-6)break;}else if((k*=4)>1e8)break;}
+    return [q,sum(e)];};
+  const from=list=>{const cs=list.reduce((t,m)=>t+m[0],0)/list.length,cd=list.reduce((t,m)=>t+m[1],0)/list.length;let best=[null,Infinity];
+    for(let a=0;a<16;a++)for(const r of [10,20,35]){const t=a*Math.PI/8,got=settle([cs+r*Math.cos(t),cd+r*Math.sin(t),t+Math.PI,.2,0,W*.75],list);if(got[1]<best[1]&&got[0][5]>W*.3&&got[0][5]<W*4)best=got;}return best[0];};
+  const q=from(marks);if(!q)return null;
+  const off=marks.length<5?Infinity:Math.max(...marks.map((m,i)=>{const p=settle(q,marks.filter((_,j)=>j!==i))[0],[u,v]=project(p,m);return Math.hypot(u-m[3],v-m[4]);}));
+  const [s,d,yaw,pitch,roll,f]=q;
+  // The street point under a pixel, for the foot of anything that stands on the ground.
+  const ground=(col,row)=>{const u0=col-W/2,v0=row-H/2,u=u0*Math.cos(roll)+v0*Math.sin(roll),v=-u0*Math.sin(roll)+v0*Math.cos(roll),fwd=f*Math.cos(pitch)+v*Math.sin(pitch),up=f*Math.sin(pitch)-v*Math.cos(pitch),t=-eye/up,left=-u;return up<0?[s+t*(fwd*Math.cos(yaw)-left*Math.sin(yaw)),d+t*(fwd*Math.sin(yaw)+left*Math.cos(yaw))]:null;};
+  return {s,d,yaw,pitch,roll,fov:2*Math.atan(H/2/f)*180/Math.PI,rms:Math.sqrt(sum(misses(q,marks))/marks.length),off,ground,project:p=>project(q,p)};
+}
+// What street furniture is called in a feature sheet.
+const named={lamp:"燈柱",post:"路牌",plate:"路牌",parking:"路牌",oneway:"路牌",name:"街名牌",bin:"垃圾桶",bollard:"護柱",cone:"雪糕筒",rail:"欄杆",crate:"貨箱",trolley:"手推車",board:"餐牌架"};
+// `at` turns street metres into [x, z]; `buildings` are outlines at street level, `streets` lines with half their width.
+export function groundProblems({across=[]}={},{at,streets,buildings,stands},note){
+  const out=[],m=v=>v.toFixed(1),road=(s,d)=>{const [x,z]=at(s,d);return Math.min(...streets.map(r=>beside({line:r.trace},x,z)-r.half));},wall=(s,d)=>{const [x,z]=at(s,d);return buildings.some(b=>inside(b,x,z));};
+  if(across.length<3)out.push("measured.across: measure the street first, walls and kerbs, at three places or more.");
+  across.forEach(([s,...row],i)=>{
+    const source=row.pop(),[w0,k0,k1,w1]=row,here=`${s} m along`;
+    if(row.length!==4||!row.every((v,i)=>Number.isFinite(v)||v===null&&i%3===0)||!/[\p{L}]{2}/u.test(source??""))return out.push(`${here}: wall, kerb, kerb, wall and where they were read.`);
+    if(i&&!(s>across[i-1][0]&&s-across[i-1][0]<=26))out.push(`${here}: more than 26 m from the section before.`);
+    const narrow=Math.min(...[[w0,w0-k0],[w1,k1-w1]].filter(([w])=>w!==null).map(p=>p[1]));if(narrow<.8)out.push(`${here}: a pavement of ${m(narrow)} m; read it again.`);
+    if(w0!==null||w1!==null)for(const [name,k,side] of [["odd",k0,1],["even",k1,-1]]){let d=k-side*2.5;while(road(s,d)<0&&Math.abs(d-k)<8)d+=side*.05;if(Math.abs(d-k)>.5)out.push(`${here}: the ${name} kerb is at ${m(d)}, measured ${m(k)}.`);}
+    for(const [name,w,side] of [["odd",w0,1],["even",w1,-1]])if(w!==null)if(wall(s,w-side*.9)||!wall(s,w+side*.9))out.push(`${here}: the ${name} wall is not at ${m(w)}, as measured.`);
+  });
+  for(const [kind,s,d] of stands){const off=road(s,d),place=`${named[kind]??kind} at ${m(s)}, ${m(d)}`;if(off<.25)out.push(off<0?`${place}: ${m(-off)} m into the carriageway.`:`${place}: on the kerb.`);if(wall(s,d))out.push(`${place}: inside a building.`);}
+  const seen=readSheet(note).filter(r=>r.photos.length).map(r=>r.feature+r.must).join();
+  for(const name of new Set(stands.map(([kind])=>named[kind]??kind)))if(!seen.includes(name))out.push(`${name}: no row of the feature sheet has a dated photograph of it.`);
+  return [...new Set(out)];
+}
+// The same for an area of the atlas: nothing to check without fronts of its own.
+export async function areaProblems(spec,note){
+  const ctx=await atlasContext(),{id,box,scripts,blocks}=ctx.HK_STREETS.find(s=>s.id===spec.district);
+  if(!scripts.some(f=>f.endsWith("-fronts.js")))return [];
+  await ctx.HK_LOADER.files(scripts);const own=ctx.HK_STREET_FRONTS[id],[tx,tz]=own.along,at=(s,d)=>[own.origin[0]+s*tx+d*tz,own.origin[1]+s*tz-d*tx];
+  const buildings=ctx.HK_BLOCK_DATA[id].filter(r=>r[1]===0).map(r=>r[8][0].flatMap((v,i,all)=>i%2?[]:[[v/10,all[i+1]/10]]));let stands;
+  ctx.buildStreetBlocks(id).traverse(o=>{stands??=o.userData.stands;});
+  return groundProblems(spec.measured,{at,streets:ctx.buildStreetGround(id,{box}).userData.streets,buildings,stands},note);
 }
 
 export function answerProblems(spec,answer){
@@ -64,12 +124,19 @@ const sheet=pairs=>`(async()=>{
   return c.toDataURL("image/jpeg",.88);})()`;
 
 async function main([file,...args]){
-  assert(file,"Usage: npm run street -- <views.json> [--only a,b | --look \"x,y,z;x,y,z;fov\" … | --open [port] | --answer f.json]");
+  assert(file,"Usage: npm run street -- <views.json> [--only a,b | --look \"x,y,z;x,y,z;fov\" … | --open [port] | --where view col,row … | --answer f.json]");
   const spec=JSON.parse(await readFile(path.resolve(file),"utf8")),name=path.basename(file).replace(/(\.views)?\.json$/,""),out=path.join(root,"shots","street",name),photos=path.join(out,"photos");
   const problems=viewProblems(spec),known=[...(await readFile(path.join(source,"districts/streets.js"),"utf8")).matchAll(/\bid:"([^"]+)"/g)].map(m=>m[1]);
   if(!known.includes(spec.district))problems.push(`No area "${spec.district}" in src/districts/streets.js (there: ${known.join(", ")}). Add its place, box and scripts there first (docs/blocks.md).`);
   assert(!problems.length,problems.join("\n"));
   const mode=args[0];
+  if(mode==="--where"){
+    const v=spec.views[args[1]],cam=v?.marks&&solveCamera(v.marks,v.size);assert(cam,`${args[1]}: give the view "size" and "marks" first.`);
+    const share=cam.off/v.size[0];console.log(`Taken at ${cam.s.toFixed(1)} m along, ${cam.d.toFixed(1)} m across, fov ${cam.fov.toFixed(0)}. A mark left out is missed by up to ${cam.off.toFixed(0)} pixels (${(share*100).toFixed(1)}% of the width).`);
+    assert(share<.06,"That is too much: a mark is on the wrong corner, or its height is wrong. Correct the marks before using this camera.");
+    for(const t of args.slice(2)){const at=cam.ground(...t.split(",").map(Number));console.log(at?`${t}: ${at[0].toFixed(1)} m along, ${at[1].toFixed(1)} m across`:`${t}: above the horizon`);}return;
+  }
+  if(mode!=="--answer"){const wrong=await areaProblems(spec,await readFile(path.join(root,`studio/districts/${spec.district}.md`),"utf8").catch(()=>""));assert(!wrong.length,"The ground does not agree with what was measured (docs/blocks.md):\n  "+wrong.join("\n  "));}
   if(mode==="--answer"){
     const answer=JSON.parse(await readFile(path.resolve(args[1]),"utf8")),wrong=answerProblems(spec,answer);
     assert(!wrong.length,"The answer cannot be used as it is:\n  "+wrong.join("\n  "));

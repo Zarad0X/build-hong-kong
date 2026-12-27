@@ -5,7 +5,7 @@
 // on OpenStreetMap. Everything lies flat and is painted in order, later over earlier, by a shader that
 // works in metres: asphalt with wheel tracks and patches, slabs, brick, grass, water. Road decks above
 // the street are separate solid parts. Nothing here can be clicked.
-window.buildStreetGround=function(id,{box,fade=70,deck=6.2}={}){
+window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),deck=6.2}={}){
   const T=window.THREE,D=window.HK_GROUND_DATA[id],root=new T.Group();
   const KIND={water:0,paving:1,brick:2,grass:3,earth:4,asphalt:5,kerb:6,road:7,island:8,zebra:9};
   const sheet=()=>({pos:[],road:[],kind:[],index:[]});
@@ -86,9 +86,11 @@ window.buildStreetGround=function(id,{box,fade=70,deck=6.2}={}){
   }
   const span=c=>Math.max(...c.map(p=>p[0]))-Math.min(...c.map(p=>p[0]));
   chains.sort((a,b)=>span(b)-span(a));
-  const land=metres(chains[0].flat());land.push(new T.Vector2(land.at(-1).x,z1),new T.Vector2(land[0].x,z1));
+  // An area away from the harbour has no shore: all of it is land.
+  const land=chains.length?metres(chains[0].flat()):[new T.Vector2(x0,z0),new T.Vector2(x1,z0)];land.push(new T.Vector2(land.at(-1).x,z1),new T.Vector2(land[0].x,z1));
+  const {paving="paving",kerb=.32}=window.HK_STREETS?.find(s=>s.id===id)??{};
   for(const c of chains.slice(1))if(c.length>3)area(metres((c[0].join()===c.at(-1).join()?c.slice(1):c).flat()),"paving");
-  area(land,"paving");
+  area(land,paving);
   for(const want of ["earth","brick","asphalt","grass"])for(const [kind,list] of D.areas)if(kind===want&&want!=="grass")area(metres(list),kind);
   // Trees that stand close together on paving share a planted bed.
   const crowns=(window.HK_STREET_TREES?.[id]??[]).map(([x,z,r])=>[x/10,z/10,r/10]);
@@ -99,7 +101,7 @@ window.buildStreetGround=function(id,{box,fade=70,deck=6.2}={}){
     for(let i=0;i<n;i++)flat.index.push(c,first+i+1,first+i);
   }
   const streets=lines.filter(r=>!r.layer).sort((a,b)=>a.rank-b.rank);
-  for(const r of streets)ribbon(flat,r,r.half+.32,"kerb");
+  for(const r of streets)ribbon(flat,r,r.half+kerb,"kerb");
   for(const [kind,list] of D.areas)if(kind==="grass")area(metres(list),kind);
   for(const r of streets)ribbon(flat,r,r.half,"road");
   for(const [kind,list] of D.areas)if(kind==="island")area(metres(list),kind);
@@ -141,18 +143,22 @@ window.buildStreetGround=function(id,{box,fade=70,deck=6.2}={}){
             float t=h1(floor(p/vec2(.6,.6)));vec3 c=mix(vec3(.150,.143,.130),vec3(.225,.214,.195),.35*t*near+.65*mid);
             c*=1.-.3*slab(p,vec2(.6),.006);c*=.8+.32*broad;return c*(.95+.1*fine);}
           if(k<2.5){ // brick paving
-            float t=h1(floor(vec2(p.x+.1*mod(floor(p.y/.1),2.),p.y)/vec2(.2,.1)));vec3 c=mix(vec3(.135,.078,.06),vec3(.215,.125,.095),mix(.5,t,near)*.6+.4*mid);
+            float t=h1(floor(vec2(p.x+.1*mod(floor(p.y/.1),2.),p.y)/vec2(.2,.1)));vec3 c=mix(vec3(.118,.060,.047),vec3(.205,.106,.082),mix(.5,t,near)*.6+.4*mid);
+            // Trodden pale, with gum, oil and relaid pieces of another firing.
+            float again=h1(floor(p/vec2(2.6,1.7))+11.);c*=again>.86?vec3(1.18,.98,.92):again<.10?vec3(.80,.86,.9):vec3(1.);c=mix(c,vec3(.17,.145,.125),.38*smoothstep(.5,.85,n3(p*.8+20.)));c*=1.-.35*smoothstep(.64,.78,n3(p*1.9+7.));
             c*=1.-.35*slab(p,vec2(.2,.1),.004);return c*(.78+.4*broad);}
           if(k<3.5||k>7.5&&k<8.5){ // grass
             float t=n3(p*1.7),b=mix(.5,h1(floor(p*vec2(38.,24.))),near);vec3 c=mix(vec3(.035,.066,.018),vec3(.092,.125,.036),t*.6+.4*broad);
             return c*(.72+.55*b)*mix(vec3(1.),vec3(1.25,1.02,.7),smoothstep(.62,.8,mid)*.7);}
           if(k<4.5){return mix(vec3(.17,.135,.095),vec3(.26,.21,.15),mid)*(.75+.4*broad)*(.9+.2*fine);}
-          if(k>5.5&&k<6.5){return mix(vec3(.24,.232,.215),vec3(.33,.32,.295),mid)*(.85+.2*fine);}
+          if(k>5.5&&k<6.5){ // granite kerb stones, a metre long, worn and stained
+            float one=h1(vec2(floor(vRoad.y),3.));vec3 c=mix(vec3(.155,.150,.140),vec3(.225,.218,.204),.45*one+.55*mid)*(.84+.28*fine);c*=1.-.45*bar(fract(vRoad.y)-.5,.008);return c*(1.-.35*smoothstep(.5,.8,n1(p*2.7+3.)));}
           // asphalt
           float x=vRoad.x,s=vRoad.y,half_=vRoad.z,lanes=abs(vRoad.w),open=vKind.y;
           float patch_=h1(floor(p/vec2(23.,17.))+3.);
           vec3 c=mix(vec3(.034,.034,.034),vec3(.066,.064,.061),mid*.55+broad*.45);
-          c*=.9+.2*fine;c*=1.+.10*(patch_-.5);
+          c*=(.80+.44*fine)*1.12;c*=1.+.10*(patch_-.5);
+          float crack=abs(n1(p*.55+n1(p*1.9)*.7)-.5);c*=1.-.16*near*(1.-smoothstep(.002,.007,crack))*smoothstep(.45,.6,n1(p*.13+7.));
           if(k>8.5){ // a crossing drawn over the road: bars, or two dotted lines at signals
             float bars=vRoad.w<.5?step(.5,fract((x+half_)/1.2)):bar(abs(s)-1.35,.05)*step(.5,fract(x/.6));
             return mix(c,vec3(.72,.71,.67)*(.82+.3*n3(p*3.)),bars*(.9-.35*n3(p*2.3)));}

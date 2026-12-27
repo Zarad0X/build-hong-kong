@@ -582,7 +582,11 @@ async function main(args){
       assert(await viewer.waitFor("window.HK_LOADER&&window.THREE",20000),"The atlas page did not load its scripts.");
       await viewer.evaluate(`window.HK_LOADER.load(${JSON.stringify(id)},"close")`);
       return await work(viewer);
-    }finally{await viewer.close();await atlas.close();}
+    }finally{
+      // A shader that does not compile draws nothing or black, which looks like a fault of the model.
+      for(const message of new Set(viewer.errors))console.log("Page error: "+String(message).slice(0,600));
+      await viewer.close();await atlas.close();
+    }
   }
   const out=path.join(dir,"match");await mkdir(out,{recursive:true});
   const save=()=>writeFile(matchFile,JSON.stringify(match,null,2)+"\n");

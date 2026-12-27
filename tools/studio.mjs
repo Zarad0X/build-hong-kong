@@ -1,7 +1,7 @@
-// Local, dependency-free field notes. Only "init" writes, never over an existing file.
+// Local, dependency-free field notes. Nothing here writes.
 import {affected} from "./affected.mjs";
 import assert from "node:assert/strict";
-import {readFile, readdir, stat, writeFile} from "node:fs/promises";
+import {readFile, readdir, stat} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import {join} from "node:path";
 import {loadRegistry} from "./registry.mjs";
@@ -15,7 +15,7 @@ const read = path => readFile(join(root, path), "utf8");
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const nonempty = value => typeof value === "string" && value.trim().length > 0;
 const states = ["trial", "verified", "shared", "retired"];
-const evidenceLink = /^https:\/\/(github\.com\/(user-attachments\/|Zarad0X\/build-hong-kong\/(assets\/|raw\/[0-9a-f]{40}\/studio\/evidence\/))|user-images\.githubusercontent\.com\/|private-user-images\.githubusercontent\.com\/)/;
+const evidenceLink = /^https:\/\/(github\.com\/(user-attachments\/|Zarad0X\/build-hong-kong\/(assets\/|(raw|blob)\/[0-9a-f]{40}\/))|user-images\.githubusercontent\.com\/|private-user-images\.githubusercontent\.com\/)/;
 // A later failure supersedes an earlier pass on the same landmark.
 function latestOutcomes(r) {
   return [...new Map(r.cases.map(c => [c.id, c.outcome])).values()];
@@ -64,14 +64,6 @@ async function load() {
 }
 
 async function main([cmd = "find", ...args]) {
-  if (cmd === "init") {
-    assert(args.length === 1 && slug.test(args[0]), "Usage: init <landmark-id>");
-    const file = "studio/landmarks/" + args[0] + ".md";
-    const template = await read("studio/templates/landmark.md");
-    await writeFile(join(root,file), template.replaceAll("{{id}}",args[0]), {flag:"wx"});
-    console.log(file);
-    return;
-  }
   if (cmd === "notes") {
     // npm run studio -- notes [id ...]: check working notes against the template (tools/notes.mjs).
     const ids = args.length ? args : (await loadRegistry()).map(place => place.id).filter(id => !legacyNotes.has(id));
@@ -136,6 +128,6 @@ ${record.title}
     // Differences reviewers keep finding, from the 差異清單 of every working note.
     const notes = await Promise.all((await readdir(join(root,"studio/landmarks"))).filter(n => n.endsWith(".md")).map(async n => [n.slice(0,-3), await read("studio/landmarks/"+n)]));
     for (const [item, ids] of recurring(notes)) console.log("差異清單 " + item, "[" + ids.length + " landmarks]", ids.join(", ") + ". Is it one cause? Then make it a rule, a shared material or a check (studio/EVOLUTION.md).");
-  } else throw new Error("Use find [terms], show <key>, init <id>, notes [id], check or review.");
+  } else throw new Error("Use find [terms], show <key>, notes [id], check or review.");
 }
 main(process.argv.slice(2)).catch(err => { console.error(err.message); process.exitCode = 1; });

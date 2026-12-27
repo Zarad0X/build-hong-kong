@@ -11,7 +11,7 @@
 import {spawn, spawnSync} from "node:child_process";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
 import path from "node:path";
-import {needsMatch,needsReview,version} from "./quality.mjs";
+import {needsMatch,version} from "./quality.mjs";
 import {loadRegistry, root} from "./registry.mjs";
 import {mapCost, readBudget, sceneryOf} from "./budget.mjs";
 import {atlasContext} from "./sandbox.mjs";
@@ -19,6 +19,7 @@ import {checkNote, legacyNotes} from "./notes.mjs";
 import {classify, verdict} from "./scope.mjs";
 import {askReason, loosenedSince} from "./limits.mjs";
 import {readDiffs} from "./match-core.mjs";
+import {hasSheet} from "./plan.mjs";
 
 const args=process.argv.slice(2);
 const browser=!args.includes("--no-browser");
@@ -86,12 +87,6 @@ for(const id of ids){
   const result=await run(`inspect ${id}`,node,["tools/landmark.mjs","inspect",id]);
   checks.push(result);
   inspected.set(id,result);
-  const place=byId.get(id);
-  if(result.ok&&changed.some(file=>file.startsWith("src/landmarks/"+id+"/"))&&needsReview(id,await version(place))){
-    const review=await run("review "+id,node,["tools/review.mjs",id]);
-    checks.push(review);
-    if(review.ok)console.log(`  Open shots/${id}/review.html and check each difference before delivery.`);
-  }
 }
 const notes=new Map();
 for(const id of ids) notes.set(id,await checkNote(id));
@@ -136,8 +131,8 @@ for(const id of ids){
   if(!needsMatch(id,key)){say(`- \`${id}\`: unchanged since its last review, no photo match needed`);continue;}
   const text=await readFile(path.join(root,"studio/landmarks",`${id}.md`),"utf8").catch(()=>"");
   try{
-    const {rounds,rows,fixed,unknown}=readDiffs(text,key);
-    say(`- \`${id}\`: ${rounds} round(s) on model ${key}, ${rows} differences, ${fixed} confirmed fixed by a reviewer. ${unknown.length?`**Not judged for want of photographs: ${unknown.join("、")}**`:"Every item judged"}. Table: 差異清單 in \`studio/landmarks/${id}.md\``);
+    const {rounds,rows,fixed,claimed,unknown}=readDiffs(text,key,{sheet:hasSheet(text)});
+    say(`- \`${id}\`: ${rounds} round(s) on model ${key}, ${rows} differences, ${fixed} confirmed fixed by a reviewer${claimed?`, ${claimed} fixed on the builder's word`:""}. ${unknown.length?`**Not judged for want of photographs: ${unknown.join("、")}**`:"Every item judged"}. Table: 差異清單 in \`studio/landmarks/${id}.md\``);
   }catch(error){say(`- \`${id}\`: **not complete**. ${error.message}`);}
 }
 if(ids.size) say("","<!-- Who reviewed each round, and how they were kept apart from the builder. -->","");
@@ -168,11 +163,10 @@ if(ids.size){
 
 say("","## Checklist","",
   `- [ ] Everything in the model traces to evidence listed in \`studio/landmarks/<id>.md\`; nothing was invented to fill a gap <!-- for you to confirm; ${checkedNotes.length?`the note's format ${checkedNotes.every(note=>!note.errors.length)?"passes":"does not pass"} the check`:"no working note here is in the checked form"} -->`,
-  "- [ ] Review shots/<id>/review.html, including the street, reverse side, openings, close map and phone. Fix defects and recapture after changes.",
   "- [ ] The model was compared with real material from the same viewpoints, and the differences found are listed in the notes <!-- for you to confirm -->",
   "- [ ] An independent reviewer, not the builder, judged every item of the standard on this version of the model and confirmed the fixes (Photo match above) <!-- for you to confirm -->",
   ...(loose.length?["- [ ] Every loosened limit listed above has its reason <!-- for you to confirm -->"]:[]),
-  "- [ ] Signature parts, method choices and visual comparisons reviewed. For Blender, record the version and local --rebuild result.",
+  "- [ ] For Blender parts: the version, and the result of npm run hybrid -- <id> --rebuild on this machine",
   "- [ ] Triangles go to the silhouette and main forms; the large walls and roofs have texture, colour variation and weathering (docs/realism.md, the triangle table in `npm run inspect`) <!-- for you to confirm -->",
   `- ${tick(ids.size?inspectOk:true)} \`npm run inspect -- <id>\` reports no failures${!browser&&ids.size?" <!-- not run -->":""}`,
   `- ${tick(testOk&&studioOk&&buildOk)} \`npm test\`, \`npm run studio -- check\` and \`npm run build\` pass`,

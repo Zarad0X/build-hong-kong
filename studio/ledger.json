@@ -1,0 +1,47 @@
+[
+ {
+  "piece": "中環行人天橋",
+  "kind": "district",
+  "date": "2026-12-27",
+  "minutes": null,
+  "tokens": null,
+  "likeness": null,
+  "reviews": [
+   {
+    "severe": 7,
+    "moderate": 9,
+    "minor": 3,
+    "tokens": 271000,
+    "minutes": 9.7
+   },
+   {
+    "severe": 2,
+    "moderate": 2,
+    "minor": 3,
+    "tokens": 204000,
+    "minutes": 12.7
+   }
+  ],
+  "causes": {
+   "unread": 9,
+   "misread": 6,
+   "colour": 2,
+   "missing": 1,
+   "claim": 1
+  },
+  "lessons": [
+   {
+    "fault": "樓梯上下倒轉，梯頂懸空",
+    "now": "tools/walkways.mjs 量梯頂到橋邊的距離"
+   },
+   {
+    "fault": "兩條橋互相封死接口",
+    "now": "tools/walkways.mjs 由樓梯走到橋上，走不通就報錯"
+   },
+   {
+    "fault": "借用另一條橋的設計",
+    "now": "特徵表：獨有的特徵（★）要有這條橋自己的有日期照片"
+   }
+  ]
+ }
+]

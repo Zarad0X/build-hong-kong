@@ -10,7 +10,7 @@ test("a landmark's own files select it and whatever borrows from it",()=>{
   assert.deepEqual(ids(["src/landmarks/a/close/x.js"]),["a","b","c"]);
   assert.deepEqual(ids(["studio/tools/d/lion.py"]),["d"]);
   assert.deepEqual(ids(["tools/map-budget.json"],()=>["d"]),["d"]);
-  assert.deepEqual(ids(["research/SOURCES.md"]),[]);
+  assert.deepEqual(ids(["docs/WISHLIST.md"]),[]);
 });
 
 test("anything that could reach every landmark selects all of them",()=>{

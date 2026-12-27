@@ -10,7 +10,7 @@
 //   recipes    studio/tools/ (except the shared exporter and fonts), studio/records/, studio/evidence/
 //   records    tools/map-budget.json and the other per-landmark records under tools/. A photo-match waiver
 //              (tools/match-waived.json) is the maintainer's to give: a pull request from a fork that has one fails
-//   indexes    shared lists every landmark pull request edits (sources, notes, wishlist);
+//   indexes    shared lists every landmark pull request edits (wishlist, places to search);
 //              allowed, but each edit there can conflict with every other open pull request, so contributors leave
 //              them and the maintainer brings them up to date inside a pull request of their own
 //   shared     everything else: src/*.js, src/shared/, src/districts/, tools/*.mjs, docs, ...
@@ -25,7 +25,7 @@ import {root} from "./registry.mjs";
 
 export const waivers="tools/match-waived.json";
 const records=new Set([waivers,"tools/map-budget.json","tools/terrain-baseline.json","tools/detail-baseline.json","tools/match-baseline.json","tools/site-baseline.json","tools/notes-baseline.json"]);
-const indexes=new Set(["research/sources.json","research/SOURCES.md","research/MODEL-NOTES.md","docs/landmark-notes.md","docs/WISHLIST.md","studio/SOURCES.md"]);
+const indexes=new Set(["docs/WISHLIST.md","studio/SOURCES.md"]);
 const sharedRecipes=new Set(["studio/tools/export_mesh.py","studio/tools/fonts.py"]);
 
 export function classify(files){
@@ -59,7 +59,7 @@ export function verdict(groups,{fork=null}={}){
     `${waivers} changes. Only the maintainer decides that a landmark goes in without the independent photo match${fork?"; take the entry out and describe in the pull request what is left":". Say in the pull request who decided and what was not reviewed"}.`);
   if(ids.length>1) warnings.push(`This branch changes ${ids.length} landmarks (${ids.join(", ")}). One landmark per pull request is easier to review, unless they were built together.`);
   if(ids.length&&groups.indexes.length&&fork!==false) warnings.push(`Shared lists changed: ${groups.indexes.join(", ")}. Every landmark pull request edits these, so they conflict. `+
-    `Sources and notes belong in your landmark folder (sources.json, sources.md, about.md); the maintainer regenerates the shared indexes with npm run index.`);
+    `The maintainer brings them up to date after merging.`);
   return {problems,warnings};
 }
 

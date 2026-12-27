@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><base href="/"><title>街區：本機預覽</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#a9bfcc;font:15px/1.5 system-ui;color:#fff}canvas{display:block;cursor:grab}
+#bar{position:fixed;left:12px;top:12px;bottom:60px;overflow:auto;display:flex;flex-direction:column;gap:6px;width:220px}button{font:inherit;text-align:left;border:0;border-radius:8px;padding:7px 12px;background:#14242ddd;color:#fff;cursor:pointer}button.on{background:#a8632a}
+#photo{position:fixed;right:12px;top:12px;width:36vw;max-width:620px;background:#14242ddd;border-radius:10px;padding:8px}#photo[hidden]{display:none}#photo img{width:100%;border-radius:6px;display:block}#photo p{margin:6px 2px 0;font-size:13px}#photo a{color:#ffd479}
+#help{position:fixed;left:12px;bottom:12px;background:#14242ddd;border-radius:8px;padding:7px 12px;font-size:13px}.bare #bar,.bare #photo,.bare #help{display:none}</style>
+<div id="bar"></div><div id="photo" hidden><img alt="實景照片"><p></p></div><div id="help">載入中…</div>
+<!--scripts-->
+<script>
+// The street as it stands on the map, seen from the ground: npm run street (tools/street.mjs) fills in SPEC.
+const SPEC=/*spec*/null,T=THREE,names=Object.keys(SPEC.views),street=HK_STREETS.find(s=>s.id===SPEC.district);
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}),scene=new T.Scene(),cam=new T.PerspectiveCamera(60,1,.1,3000);
+renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;document.body.prepend(renderer.domElement);
+scene.background=new T.Color("#a9bfcc");scene.fog=new T.Fog("#a9bfcc",500,1800);HK_STUDIO_LIGHT.lamps(scene);
+const eyes=[],bar=document.querySelector("#bar"),card=document.querySelector("#photo"),help=document.querySelector("#help");let trees,yaw=0,pitch=0,dirty=30,wide=0;
+function size(w=innerWidth,h=innerHeight){renderer.setPixelRatio(wide?1:Math.min(2,devicePixelRatio));renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=2;}
+addEventListener("resize",()=>size());size();
+function draw(){for(const e of eyes)e.copy(cam.position);trees?.userData.update?.(cam.position,true);renderer.render(scene,cam);}
+function go(name){
+  const v=SPEC.views[name];cam.position.set(...v.eye);cam.fov=v.fov??60;cam.updateProjectionMatrix();
+  const d=new T.Vector3(...v.to).sub(cam.position).normalize();yaw=Math.atan2(-d.x,-d.z);pitch=Math.asin(d.y);cam.rotation.set(pitch,yaw,0,"YXZ");
+  card.hidden=!v.file;if(v.file){card.querySelector("img").src="/photo/"+encodeURIComponent(name);const p=card.querySelector("p");p.textContent="實景 "+v.date+"　";if(v.page){const a=document.createElement("a");a.href=v.page;a.textContent="來源";a.target="_blank";p.append(a);}}
+  [...bar.children].forEach(b=>b.classList.toggle("on",b.textContent===name));dirty=30;
+}
+// One view as a picture, in the proportions of its photograph.
+window.shot=(name,w,h)=>{document.body.className="bare";wide=1;size(w,h);go(name);draw();draw();return renderer.domElement.toDataURL("image/jpeg",.9);};
+for(const n of names){const b=document.createElement("button");b.textContent=n;b.onclick=()=>go(n);bar.append(b);}
+let drag=null;const keys={},screen=renderer.domElement;
+screen.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];screen.setPointerCapture(e.pointerId);});
+screen.addEventListener("pointermove",e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.0035;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-drag[1])*.0035));drag=[e.clientX,e.clientY];cam.rotation.set(pitch,yaw,0,"YXZ");dirty=2;});
+screen.addEventListener("pointerup",()=>drag=null);
+screen.addEventListener("wheel",e=>{e.preventDefault();cam.position.addScaledVector(cam.getWorldDirection(new T.Vector3()),-e.deltaY*.03);dirty=2;},{passive:false});
+addEventListener("keydown",e=>keys[e.code]=1);addEventListener("keyup",e=>keys[e.code]=0);
+let last=performance.now();requestAnimationFrame(function frame(now){
+  const dt=Math.min(.1,(now-last)/1000),k=(...c)=>c.some(x=>keys[x])?1:0;last=now;
+  const f=k("KeyW","ArrowUp")-k("KeyS","ArrowDown"),s=k("KeyD","ArrowRight")-k("KeyA","ArrowLeft"),u=k("KeyE")-k("KeyQ");
+  if(f||s||u){const v=(keys.ShiftLeft?30:6)*dt,c=Math.cos(yaw),n=Math.sin(yaw);cam.position.x+=(c*s-n*f)*v;cam.position.z-=(c*f+n*s)*v;cam.position.y+=u*v;dirty=2;}
+  if(dirty>0){dirty--;draw();}requestAnimationFrame(frame);
+});
+window.done=(async()=>{
+  const failed=[],K=111195*Math.cos(street.coordinates[1]*Math.PI/180);
+  await HK_LOADER.loadProps(street.props,"close");await HK_LOADER.files([...street.scripts,...street.planting]);
+  const parts=[buildStreetGround(street.id,{box:street.box}),buildStreetBlocks(street.id),...(window.buildWalkways?[buildWalkways(street.id,{box:street.box})]:[])];
+  for(const o of parts){o.userData.show?.(1);if(o.userData.eye)eyes.push(o.userData.eye);scene.add(o);}
+  trees=buildStreetTrees(street.id);scene.add(trees);dirty=9;
+  // Landmarks a camera stands near come in their close form, the rest of the area in the distant one.
+  const spots=names.map(n=>SPEC.views[n]).flatMap(v=>[v.eye,v.to]),[west,north,east,south]=street.box;
+  for(const l of HK_LANDMARKS){
+    const x=(l.coordinates[0]-street.coordinates[0])*K,z=(street.coordinates[1]-l.coordinates[1])*111195;
+    if(x<west-60||x>east+60||z<north-60||z>south+60)continue;
+    const near=spots.some(p=>Math.hypot(p[0]-x,p[2]-z)<(l.breadth??40)/2+70);
+    try{
+      await HK_LOADER.load(l.id,near?"close":"map");const m=buildHongKongLandmark(l.id,near?"mapExterior":"map");
+      m.position.set(x,0,z);m.rotation.y=-(l.heading??0)*Math.PI/180;scene.add(m);m.traverse(o=>{if(o.userData?.eye?.isVector3)eyes.push(o.userData.eye);});
+    }catch(error){failed.push(l.id+": "+error.message);}
+    dirty=2;
+  }
+  await document.fonts?.ready;go(names[0]);help.textContent="拖動轉向，W A S D 行走，E／Q 升降，Shift 加快，滾輪前後。左邊揀角度，右邊是同一處的實景照片。";
+  return failed;
+})();
+</script></html>

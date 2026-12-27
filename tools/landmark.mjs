@@ -212,8 +212,7 @@ async function makeThumb(id){
   console.log(`src/thumbs/${id}.png`);
 }
 
-// `quick` is for the hours in between: every number and the six-sided sheet, no viewer, no map. The report that
-// `npm run review` reads is only written by the full run.
+// `quick` is for the hours in between: every number and the six-sided sheet, no viewer, no map.
 async function inspect(id,quick=false){
   const place=await placeFor(id);
   const reviewed=await version(place);
@@ -965,11 +964,6 @@ The id is short, lowercase, with hyphens if needed. It appears in links and file
   const json=JSON.stringify(entry,null,2).replace(/\[\n\s+([^\[\]{}]*?)\n\s+\]/g,(whole,inner)=>"["+inner.split(/,\n\s+/).join(",")+"]");
   await write(`${folder}/landmark.json`,json+"\n",{flag:"wx"});
   await write(`studio/landmarks/${id}.md`,fill(await read("studio/templates/landmark.md")),{flag:"wx"}).catch(()=>{});
-  // Research and reader notes, gathered into the shared indexes by `npm run index` after merging.
-  const outline=wayId?[{label:"地圖輪廓",url:`https://www.openstreetmap.org/way/${wayId}`,kind:"map"}]:[];
-  await write(`${folder}/sources.json`,JSON.stringify({status:"in_development",sources:outline,tile_recipes:[],reference_urls:[]},null,1)+"\n",{flag:"wx"});
-  await write(`${folder}/sources.md`,`## ${name} · \`${id}\`\n\n${outline.map(s=>`- [${s.label}](<${s.url}>)`).join("\n")||"- 待填：主要來源，每行一個連結"}\n`,{flag:"wx"});
-  await write(`${folder}/about.md`,`## ${name}\n\n待填：重現的年代和範圍、依據甚麼資料、哪些已核對、哪些仍是估計。連結用 https://zarad0x.github.io/build-hong-kong/?building=${id}。\n`,{flag:"wx"});
   // A one-pixel placeholder keeps the list intact until `npm run thumb` replaces it.
   await write(`src/thumbs/${id}.png`,Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==","base64"),{flag:"wx"});
   console.log(`Created ${folder}/ with landmark.json and ${id}.js (${builder}), and studio/landmarks/${id}.md.
@@ -979,17 +973,14 @@ Nothing else needs editing: the atlas finds the folder by itself.
   ${folder}/*.js            what the distant map model needs; keep it light.
   ${folder}/close/*.js      anything only the close exterior and viewer use (large tables,
                               interiors, statues). It is fetched only when someone comes close.
-  ${folder}/sources.json, sources.md, about.md
-                            your sources and the reader's note; they become your entries in
-                            research/ and docs/landmark-notes.md. Do not edit those shared files.
 
 Next:
+  studio/landmarks/${id}.md    fill in the feature sheet first, then npm run plan -- ${id}
   npm start                    then open http://127.0.0.1:8765/#${id}
   npm run aerial -- ${id}      the plan on the government orthophoto, in metres: before the first wall
-  npm run hybrid -- ${id}      verify the signature details in the note and both close models
+  npm run match -- ${id} --rough cams.json   the rough model beside three photographs, before any detail
   npm run inspect -- ${id}     measurements, checks and screenshots in shots/${id}/
   npm run thumb -- ${id}       once it looks right, for the list thumbnail
-  studio/landmarks/${id}.md    the working note: evidence, facts with sources, comparisons. npm test checks it.
   npm run ready                before opening a pull request: every check, and a drafted description`);
 }
 

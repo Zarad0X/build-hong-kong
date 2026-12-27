@@ -6,16 +6,33 @@ import {join} from "node:path";
 import {root} from "./registry.mjs";
 import {rows,section} from "./notes.mjs";
 import {fingerprint} from "./hybrid.mjs";
+import {hasSheet} from "./plan.mjs";
 import {atlasContext} from "./sandbox.mjs";
 import {readDiffs} from "./match-core.mjs";
 
 const read=file=>readFile(join(root,file),"utf8");
 const legacy=JSON.parse(await read("tools/quality-baseline.json"));
-export const aspects=["體量與比例","入口與動線","專屬構件","側背與屋頂","材質與街區","地圖近景"];
+// The builder's own table (交付複核) is no longer asked for: 192 rows were written for 32 landmarks and not one
+// said that something was wrong. The independent review found 503 differences on 16.
 export async function version(place){
   // Exclude credits, copy and thumbnail edits. Include view, placement and LOD changes.
   const {sources,credit,shape,name,short,english,district,year,order,thumbnailVersion,scripts,...model}=place;
   return createHash("sha256").update(await fingerprint(place)).update(JSON.stringify(model)).digest("hex").slice(0,20);
+}
+// The model as the viewer shows it: every shape, place and colour, and the text of the close scripts. Two versions
+// with the same print differ only on the map. Textures drawn by a map script are not seen here.
+export async function viewerPrint(place){
+  const ctx=await atlasContext(),hash=createHash("sha256"),bytes=a=>hash.update(Buffer.from(a.buffer,a.byteOffset,a.byteLength));
+  await ctx.HK_LOADER.load(place.id,"map");await ctx.HK_LOADER.load(place.id,"close");
+  for(const file of [...place.scripts.close].sort())hash.update(await readFile(join(root,"src",file),"utf8"));
+  const model=ctx.buildHongKongLandmark(place.id);model.updateMatrixWorld(true);
+  model.traverse(o=>{
+    if(!o.isMesh)return;
+    hash.update([o.name,...[o.material].flat().map(m=>[m.color?.getHexString?.(),m.roughness,m.metalness,m.opacity,m.visible]),...o.matrixWorld.elements].join());
+    bytes(o.geometry.attributes.position.array);if(o.geometry.index)bytes(o.geometry.index.array);
+    if(o.instanceMatrix)bytes(o.instanceMatrix.array);if(o.instanceColor)bytes(o.instanceColor.array);
+  });
+  return hash.digest("hex").slice(0,20);
 }
 export function needsReview(id,key){
   return !Object.hasOwn(legacy,id)||legacy[id]!==key;
@@ -41,34 +58,7 @@ function vector(text){
   return v.map(Number);
 }
 
-export function readReview(place,text,key){
-  const block=section(text,"交付複核")??"";
-  assert(block.split("\n").some(line=>line.trim()==="模型版本 "+key),
-    "Missing or stale 交付複核. Run inspect, compare and npm run review -- "+place.id+" on the final model, then review the images.");
-  const list=rows(block);
-  const views=new Set(place.views?.map(([v])=>v));
-  const seen=new Set(),angles=new Set(),refs=new Set(),observations=new Set();
-  const sources=new Map(rows(section(text,"證據")??"").map(([label,url])=>[label,url]));
-  for(const [label,url] of place.sources??[])sources.set(label,url);
-  for(const cells of list){
-    const [aspect,view,label,observation,verdict,result]=cells;
-    assert(cells.length===6&&![aspect,view,label,observation,result].some(blank),aspect+": incomplete 交付複核 row.");
-    assert(aspects.includes(aspect)&&!seen.has(aspect),"Duplicate or unknown review aspect: "+aspect);
-    seen.add(aspect);
-    if(aspect==="地圖近景")assert.equal(view,"map-close","Review map-close against the viewer.");
-    else{
-      assert(views.has(view),"No such viewer angle: "+view);
-      angles.add(view);
-    }
-    const url=sources.get(label);
-    assert(url&&/https?:\/\//.test(url),"Use a source label from 證據 or landmark.json: "+label);
-    refs.add(url);
-    assert(["符合","近似"].includes(verdict),"Resolve blockers before delivery. Use 符合 or 近似 with a specific limitation.");
-    assert(!observations.has(observation)&&result!==observation,aspect+": describe the distinct observation and outcome.");
-    observations.add(observation);
-  }
-  assert(aspects.every(a=>seen.has(a)),"Missing review aspects: "+aspects.filter(a=>!seen.has(a)).join(", "));
-  assert(angles.size>=3&&refs.size>=3,"Check at least three viewer angles and three distinct sources.");
+export function readProbes(text){
   const probes=rows(section(text,"空間抽查")??"");
   assert(probes.length,"Record at least one 空間抽查 through an identifying feature.");
   return probes.map(cells=>{
@@ -98,10 +88,10 @@ export async function checkQuality(place,built){
   const key=await version(place);
   if(!needsReview(place.id,key))return null;
   const text=await read("studio/landmarks/"+place.id+".md");
-  const probes=readReview(place,text,key);
+  const probes=readProbes(text);
   // The probes run even when the photo match has a problem, so one run reports both.
   const problems=[];
-  if(needsMatch(place.id,key))try{readDiffs(text,key);}catch(err){problems.push(err.message);}
+  if(needsMatch(place.id,key))try{readDiffs(text,key,{sheet:hasSheet(text)});}catch(err){problems.push(err.message);}
   if(!built){
     const ctx=await atlasContext();
     await ctx.HK_LOADER.load(place.id,"map");

@@ -219,14 +219,14 @@ export function upgradeMatch(match){
 }
 
 // Differences that need another look. A minor one left as it is does not.
-const waiting=f=>f.status==="addressed"||f.status==="open"&&f.severity!=="minor";
+const waiting=(f,sheet=false)=>(f.status==="addressed"||f.status==="open"&&f.severity!=="minor")&&(!sheet||f.severity==="severe");
 // From the second round a reviewer looks again only at what changed. The other items keep the
 // verdict of the round that gave it ("from"). What a passer-by sees is judged every round, on
 // fresh pictures from standing height: that is where a repair that spoiled something else shows.
 const everyRound=["street","near"];
 function carried(match){
-  const last=match.reviews.findLast(r=>r.round<match.round),again=new Set([...everyRound,...(match.findings??[]).filter(waiting).map(f=>f.aspect)]);
-  return Object.fromEntries(Object.entries(last?.verdicts??{}).filter(([key,v])=>!again.has(key)&&v.verdict!=="fail").map(([key,v])=>[key,{...v,from:v.from??last.round}]));
+  const last=match.reviews.findLast(r=>r.round<match.round),again=new Set([...everyRound,...(match.findings??[]).filter(f=>waiting(f,match.sheet)).map(f=>f.aspect)]);
+  return Object.fromEntries(Object.entries(last?.verdicts??{}).filter(([key,v])=>!again.has(key)&&(v.verdict!=="fail"||match.sheet)).map(([key,v])=>[key,{...v,from:v.from??last.round}]));
 }
 
 // Photographs to start from while nobody has judged them: those that name the place, and the newest
@@ -266,7 +266,7 @@ export function photosFor(match,names=[]){
   const files=Object.entries(match.photos??{}).filter(([,p])=>p?.relevant===true).map(([f])=>f),findings=match.findings??[];
   if(!names.length){
     if(!(match.round>1))return files;
-    const open=new Set(findings.filter(waiting).map(f=>f.photo));
+    const open=new Set(findings.filter(f=>waiting(f,match.sheet)).map(f=>f.photo));
     return files.filter(f=>open.has(f));
   }
   const wanted=new Set(),reviews=match.reviews??[];
@@ -392,6 +392,8 @@ export function noteSection(match,index){
   return ["## 差異清單","",
     "由沒有參與建模的複核者，把模型和這裡有日期的實景照片並排比對後填寫（`npm run match`，標準見 studio/QUALITY.md）。","",
     `實景狀態 ${match.state}`,"",`建模者 ${cell(match.builder)||"待填"}`,"",
+    ...(match.rough?[`草模對照 ${match.rough.date}，${match.rough.photos.length} 張照片：${cell(match.rough.changed)||"待填"}`,""]:[]),
+    ...(match.delivered?[`交付版本 ${match.delivered.model}：${cell(match.delivered.why)}`,""]:[]),
     ...table("rounds",reviews.map(r=>[r.round,cell(r.reviewer)||"待填",r.model||"待填",r.model===unrecorded?unrecorded:eyeText(r.eye)])),
     ...table("verdicts",Object.entries(aspects).map(([key,label])=>{
       const v=last?.verdicts?.[key];
@@ -407,7 +409,7 @@ export function noteSection(match,index){
   ].join("\n").trimEnd()+"\n";
 }
 
-// Replace or insert the section: after 交付複核's own block, before the next "## ".
+// Replace or insert the section, before the next "## ".
 export function withSection(text,section){
   const start=text.search(/^## 差異清單\s*$/m);
   if(start>=0){
@@ -445,7 +447,10 @@ export function diffTables(text){
 // was, so this only holds the record to its shape: reviewed on this model version by someone not
 // named as the builder, a verdict on every item of the standard, dated and linked photographs,
 // and no severe or moderate difference resting on the builder's word.
-export function readDiffs(text,key){
+// `sheet`: the note starts from a feature sheet (tools/plan.mjs). Then one full review is enough. What it found
+// is fixed afterwards without voiding it, as long as the note says what changed; only severe differences go
+// back to a reviewer. Everything the reviewer did not see again stays marked as the builder's word.
+export function readDiffs(text,key,{sheet=false}={}){
   const fail=message=>{throw new Error("差異清單: "+message);};
   const found=diffTables(text);
   if(!found)throw new Error("Missing ## 差異清單. Run npm run match -- <id>, have an independent reviewer fill shots/<id>/match.json, then npm run match -- <id> --note.");
@@ -464,7 +469,12 @@ export function readDiffs(text,key){
     if(!/^[0-9a-f]{20}$/.test(model)&&!(model===unrecorded&&i<rounds.length-1))fail(`round ${round} has no 模型版本.`);
   });
   const last=rounds.at(-1),count=rounds.length;
-  if(last[2]!==key)fail(`round ${count} reviewed model ${last[2]}, but the model is now ${key}. Its scripts or placement changed after the review: set "round" to ${count+1} in match.json, run npm run match -- <id>, and have the new pictures reviewed.`);
+  const [since,...changes]=(line("交付版本")??"").split("："),after=changes.join("：").trim();
+  if(sheet&&!/^\d{4}-\d\d-\d\d，([3-9]|\d\d) 張照片：\S{6,}/.test(line("草模對照")??""))fail("no 草模對照. Compare the rough model with at least three photographs before adding detail (npm run match -- <id> --rough cams.json) and write what it changed.");
+  if(sheet&&last[2]!==key){
+    if(since!==key)fail(`round ${count} reviewed model ${last[2]}, but the model is now ${key}. Say what changed since: npm run match -- <id> --note --since "#3 #7 …" (the numbers fixed), or --since "只改地圖：…".`);
+    if(!/#\d/.test(after)&&!/^只改地圖/.test(after))fail("交付版本: name the differences this fixes (#3 #7), or 只改地圖：…. Anything else needs another round.");
+  }else if(last[2]!==key)fail(`round ${count} reviewed model ${last[2]}, but the model is now ${key}. Its scripts or placement changed after the review: set "round" to ${count+1} in match.json, run npm run match -- <id>, and have the new pictures reviewed.`);
   if(!/\d/.test(last[3]??""))fail("the last round has no picture from standing height (行人視角). Run npm run match -- <id>; where it finds no place to stand, compare a photograph with a registered view near 1.6 m (hint.view).");
   const verdictOf=new Map();
   for(const [label,verdict,why] of judged){
@@ -479,7 +489,8 @@ export function readDiffs(text,key){
       if(everyRound.some(k=>aspects[k]===label))fail(`${label}: judged again in every round, from the pictures at standing height.`);
       if(findings.some(c=>c[1]===label&&c[7]?.split("→").some(n=>Number(n)===count)))fail(`${label}: a difference under it was settled or found in round ${count}, so the earlier verdict cannot stand.`);
     }
-    if(verdict==="不合格")fail(`${label}: 不合格. An item that applies and fails has to be fixed before delivery.`);
+    const under=findings.filter(c=>c[1]===label);
+    if(verdict==="不合格"&&!(sheet&&under.length&&under.every(c=>c[8]!==statuses.open||c[5]==="輕微")))fail(`${label}: 不合格. An item that applies and fails has to be fixed before delivery.`);
     verdictOf.set(label,verdict);
   }
   const missing=Object.values(aspects).filter(a=>!verdictOf.has(a));
@@ -499,7 +510,7 @@ export function readDiffs(text,key){
       const [raised,confirmed]=when.split("→").map(Number);
       if(!(raised>=1&&confirmed>raised&&confirmed<=count))bad("a fix is confirmed by the reviewer of a later round (輪次 1→2).");
       fixed++;
-    }else if(severity!=="輕微"&&status===statuses.addressed)bad("only the builder says this is fixed. A reviewer has to confirm it in a later round.");
+    }else if((sheet?severity==="嚴重":severity!=="輕微")&&status===statuses.addressed)bad("only the builder says this is fixed. A reviewer has to confirm it in a later round.");
     else if(severity==="嚴重")bad("a 嚴重 difference must be fixed, and the fix confirmed by a reviewer, before delivery.");
     else if(severity==="一般"&&status==="未處理")bad("fix a 一般 difference or keep it with a reason.");
     if(status==="保留"&&!/保留原因：\S/.test(handled??""))bad("say why it is kept (保留原因：…).");
@@ -512,11 +523,11 @@ export function readDiffs(text,key){
   // The same goes for colours: a large gap is corrected or explained (tools/swatch.mjs).
   for(const [what,,,,gap,why] of colours??[])if(/^大：/.test(gap??"")&&(blank(why)||why==="—"))
     fail(`量色 "${what}": the model is far from the photograph (${gap.slice(2)}). Correct the material, or say in the swatch's "why" what makes the photograph differ.`);
-  return {rounds:count,rows:findings.length,fixed,unknown:[...verdictOf].filter(([,v])=>v==="照片不足").map(([a])=>a)};
+  return {rounds:count,rows:findings.length,fixed,claimed:findings.filter(c=>c[8]===statuses.addressed).length,unknown:[...verdictOf].filter(([,v])=>v==="照片不足").map(([a])=>a)};
 }
 
 // The same item failing in several places is a rule, a shared material or a check waiting to be
-// written (studio/EVOLUTION.md). notes: [id, text]. Returns [item, ids] for two places or more.
+// written (AGENTS.md). notes: [id, text]. Returns [item, ids] for two places or more.
 export function recurring(notes){
   const by=new Map();
   for(const [id,text] of notes)for(const cells of diffTables(text)?.findings??[]){

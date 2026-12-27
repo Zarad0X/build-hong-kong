@@ -20,8 +20,8 @@
 
 - [ ] Everything in the model traces to evidence listed in `studio/landmarks/<id>.md`; nothing was invented to fill a gap
 - [ ] The model was compared with real material from the same viewpoints, and the differences found are listed in the notes
-- [ ] An independent reviewer compared it with dated photographs (`npm run match`); every item of the [standard](../studio/QUALITY.md#通用標準) that applies passes on this version of the model, and fixes were confirmed by a reviewer, not the builder
-- [ ] Review signature parts, method choices and comparisons in the [hybrid workflow](../studio/HYBRID.md). For Blender assets include the version and local `npm run hybrid -- <id> --rebuild` result.
+- [ ] An independent reviewer, not the builder, compared it with dated photographs (`npm run match`); severe differences are fixed and confirmed, and what changed after the review is listed. See [how](../studio/QUALITY.md#獨立複核)
+- [ ] For Blender parts: the version, and the result of `npm run hybrid -- <id> --rebuild` on your machine
 - [ ] `npm run inspect -- <id>` reports no failures; `npm test`, `npm run studio -- check` and `npm run build` pass
 - [ ] No third-party photographs, drawings or meshes are committed or uploaded
 - [ ] Screenshots are attached to this pull request, not committed

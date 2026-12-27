@@ -3,7 +3,7 @@
   "status": "verified",
   "title": "Blender 專屬構件重建與 Three.js 雙近景接入",
   "tags": ["Blender", "Three.js", "hybrid", "mesh", "混合建模", "专属构件", "專屬構件", "精雕", "雕塑", "stjohn", "k11", "hsbc", "銅獅", "銅肋", "GLB", "窗框", "翼柱", "圓角幕牆", "prince", "alexandra", "chater", "worldwide", "pedder", "wheelock", "centralbuilding", "chinabuilding", "掌葉", "卷托", "鐵花", "拱篷"],
-  "method": "先讀 studio/HYBRID.md。按專屬構件選工法。用 Blender Python 和 export_mesh.py 輸出本棟 close/ 的同步幾何工廠，遠景保留簡形。地圖近景與單體直接掛接回傳幾何。",
+  "method": "先讀 studio/PLAYBOOK.md「Blender 構件」。按專屬構件選工法。用 Blender Python 和 export_mesh.py 輸出本棟 close/ 的同步幾何工廠，遠景保留簡形。地圖近景與單體直接掛接回傳幾何。",
   "limit": "已驗證有索引的靜態三角網格。高度差、GLB、UV 烘焙、額外合併與轉存的幾何要另建驗證。看到網格不代表造型正確。",
   "retest": "審閱腳本後在 Blender 5.2.3 LTS 環境執行 npm run hybrid -- k11 --rebuild，兩個近景應各有九榀。再從 arches 視角檢查落腳、青銅及截面。失敗時保留已核准輸出，檢查版本與變換。",
   "cases": [

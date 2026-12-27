@@ -2,7 +2,7 @@
 
 [街區聯覽](https://zarad0x.github.io/build-hong-kong/?building=central) 把交易廣場、怡和大廈、國金二期、文華東方、終審法院、滙豐總行、中銀大廈、中國銀行大廈、長江集團中心、置地廣場、渣打銀行大廈、香港大會堂、聖約翰座堂、太子大廈、歷山大廈、遮打大廈、環球大廈、畢打行、會德豐大廈、中建大廈及華人行置於同一街道平面，可由機位列往返各單體。
 
-[皇后像廣場](https://zarad0x.github.io/build-hong-kong/?building=central&view=square) 有水池、涼亭、Mario Raggi 的《昃臣爵士銅像》簡化造型和北段和平紀念碑。地圖拉近法院亦可見廣場。[畢打街](https://zarad0x.github.io/build-hong-kong/?building=central&view=bridges) 可見兩道接往歷山大廈的廊橋。只重建部分街面、電車軌道、車站和行人連接，並非實時施工或通行資料。見[街區筆記](../studio/landmarks/central.md)。
+[皇后像廣場](https://zarad0x.github.io/build-hong-kong/?building=central&view=square) 有水池、涼亭、Mario Raggi 的《昃臣爵士銅像》簡化造型和北段和平紀念碑。地圖拉近法院亦可見廣場。[畢打街](https://zarad0x.github.io/build-hong-kong/?building=central&view=bridges) 可見兩道接往歷山大廈的廊橋。只重建部分街面、電車軌道、車站和行人連接，並非實時施工或通行資料。見[街區筆記](../landmarks/central.md)。
 
 [渣打與滙豐](https://zarad0x.github.io/build-hong-kong/?building=central&view=chartered)由電車路望向兩個入口。[愛丁堡廣場](https://zarad0x.github.io/build-hong-kong/?building=central&view=edinburgh)連同天星碼頭停車場，保留拆卸前的街景。[炮台里](https://zarad0x.github.io/build-hong-kong/?building=central&view=battery)一帶補上花園道和律政中心主座、東座的街牆，地勢仍為平面。
 

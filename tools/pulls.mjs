@@ -3,7 +3,7 @@
 //   npm run pulls                        every open pull request, sorted by whose turn it is
 //   npm run pulls -- 23 27 41            check these: one table, one picture sheet and a draft reply for each
 //   npm run pulls -- --clean 23 27       remove the working copies of these again
-//   npm run pulls -- --merged <id> ...   after merging: a branch with the wishlist, indexes and fonts brought up to date
+//   npm run pulls -- --merged <id> ...   after merging: a branch with the wishlist and fonts brought up to date
 //
 // A check lays the landmark files of the pull request over the newest main. So an older branch meets
 // today's checks without being updated first, and no tool or shared script from the branch runs here;
@@ -183,7 +183,6 @@ async function merged(ids){
   await writeFile(file,text);
   for(const name of missing) console.log(`warn  ${name} is not on the wishlist by that name. Look for it in docs/WISHLIST.md.`);
   const step=async(...args)=>{const r=await tool(root,...args);console.log(r.output.trim());return r.ok;};
-  if(!await step("tools/research-index.mjs")) throw new Error("tools/research-index.mjs failed.");
   // Only a new character needs the full font, which is a large download the first time.
   if(!await step("tools/fonts.mjs","--check")&&!await step("tools/fonts.mjs")) throw new Error("tools/fonts.mjs failed.");
   console.log(`\nOn branch ${branch}:\n${git("status","--short")||"nothing changed"}\n\nRead the difference and commit it. It does not need a pull request of its own: go on with the next change on this branch, or gather several landmarks first. Publishing does not wait for it (docs/publishing.md).`);

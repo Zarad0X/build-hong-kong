@@ -30,5 +30,5 @@ test("the maintainer may waive the photo match beside the landmark; a fork may n
   assert.equal(fromFork(null),null);
 });
 test("the maintainer's own pull request may bring the indexes along",()=>{
-  assert.deepEqual(verdict(classify(["src/landmarks/x/x.js","docs/WISHLIST.md","research/sources.json"]),{fork:false}),{problems:[],warnings:[]});
+  assert.deepEqual(verdict(classify(["src/landmarks/x/x.js","docs/WISHLIST.md","studio/ledger.json"]),{fork:false}),{problems:[],warnings:[]});
 });

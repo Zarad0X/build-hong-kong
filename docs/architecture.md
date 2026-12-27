@@ -4,14 +4,14 @@
 
 ## 一個地標由甚麼組成
 
-**一個地標就是一個資料夾 `src/landmarks/<id>/`。** 網站只讀這個資料夾中的模型腳本。原創離線重建腳本與工法表在 `studio/`。見[混合建模](../studio/HYBRID.md)。
+**一個地標就是一個資料夾 `src/landmarks/<id>/`。** 網站只讀這個資料夾中的模型腳本。離線重建腳本和工作筆記在 `studio/`，見 [Blender 構件](../studio/PLAYBOOK.md#blender-構件)。
 
 | 東西 | 位置 | 作用 |
 |---|---|---|
 | 登記資料 | `src/landmarks/<id>/landmark.json` | 名稱、位置、尺度、來源、視角按鈕、生成器名稱，見下面「登記欄位」 |
 | 遠景腳本 | `src/landmarks/<id>/*.js` | 地圖遠景模型要用的生成器。地標進入畫面前才下載。其中一個定義 `window.<builder>` |
 | 近景腳本 | `src/landmarks/<id>/close/*.js` | 只有地圖近景和單體檢視才用的部分：大量數據、室內、雕塑等。訪客走近或點開時才下載 |
-| 來源與說明 | `src/landmarks/<id>/sources.json`、`sources.md`、`about.md` | 頁面不載入。`npm run index` 把它們匯成 `research/sources.json`、`research/SOURCES.md` 和 `docs/landmark-notes.md`，見 `tools/research-index.mjs` |
+| 舊的來源說明 | `src/landmarks/<id>/sources.json`、`sources.md`、`about.md` | 頁面不載入。較早的地標才有；新地標的來源寫在 `landmark.json` 和工作筆記 |
 | 縮圖 | `src/thumbs/<id>.png` | 目錄裏的小圖 |
 | 工作筆記 | `studio/landmarks/<id>.md` | 來源、尺寸依據、驗收記錄。截圖只放連結，見 AGENTS.md「底線」 |
 
@@ -216,11 +216,15 @@ MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供，授權文件見 `src
 | `npm run outline -- <OSM way 編號或網址>` | 從 OpenStreetMap 輪廓算出中心座標、朝向、各面朝向、寬度和以米計的輪廓點 |
 | `npm run outline -- "<名稱或地址>"` | 在 OpenStreetMap 搜尋，列出候選的 way 編號 |
 | `npm run outline -- <way> --in <id>` | 把鄰樓、庭院或街道的輪廓換算到某個地標的座標系 |
-| `npm run inspect -- <id> --quick` | 只量度和拍六向圖，約 5 秒，改模型途中用；不寫 `npm run review` 要讀的報告 |
+| `npm run inspect -- <id> --quick` | 只量度和拍六向圖，約 5 秒，改模型途中用 |
 | `npm run inspect -- --all` | 量度全部地標並列出警告，不截圖 |
 | `npm run pulls`（維護者） | 看輪到誰、一次檢查幾個 PR、合併後收尾，見[發佈](publishing.md#審閱-pr) |
-| `npm run studio -- find｜show｜init｜check｜review` | 查詢和檢查[經驗庫](../studio/EVOLUTION.md) |
-| `npm run studio -- notes [id]` | 檢查工作筆記：證據有連結、每項事實有出處和是否符合 |
+| `npm run studio -- find｜show｜check｜review` | 查詢和檢查[經驗記錄](../studio/PLAYBOOK.md#記下經驗) |
+| `npm run plan -- <id> [--done]` | 檢查特徵表：尺寸、出處、有日期的照片、這裏獨有的特徵；`--done` 連結果一起查 |
+| `npm run match -- <id>` | 地標和實景照片並排，見[獨立複核](../studio/QUALITY.md#獨立複核) |
+| `npm run street -- <views.json>` | 街區和實景照片並排；`--open` 在本機走進去看，`--look` 換角度 |
+| `npm run ledger` | 每件工作用了多少時間和 token、錯在哪裏 |
+| `npm run studio -- notes [id]` | 檢查工作筆記 |
 | `npm test` | 檢查登記資料、每個地標按層能否建出模型、遠景層有沒有多餘腳本、倉庫裏有沒有截圖或過大的檔案，以及工具本身 |
 | `npm run build` | 打包成 `site/` |
 

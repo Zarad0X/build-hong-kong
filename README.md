@@ -19,10 +19,11 @@ Hong Kong is large and this is a long project. If there is a building, estate, b
 The models are written by coding agents working from a shared playbook, so the usual way to contribute is to **bring your own agent and build whatever you like**: one building, a street, or a whole district.
 
 1. Choose a place. Anywhere in Hong Kong is fair game; the [ideas list](docs/WISHLIST.md) is there if you want a starting point. Nothing needs approval first. If you would like to avoid overlapping with someone else, post an optional "I'm building this" issue.
-2. Point your agent (Claude Code, Codex or similar) at this repository. It will read [AGENTS.md](AGENTS.md) and follow the [playbook](studio/PLAYBOOK.md). One command gives it a starting model standing on the map, and another shows it what it has built from every side:
+2. Point your agent (Claude Code, Codex or similar) at this repository. It will read [AGENTS.md](AGENTS.md) and follow the [playbook](studio/PLAYBOOK.md). It starts a model standing on the map, writes down what that place has to get right before building it, and looks at the result from every side:
 
    ```sh
    npm run new -- blue-house 藍屋 "Blue House" 114.1741,22.2741
+   npm run plan -- blue-house
    npm run inspect -- blue-house
    ```
 3. Open a pull request and attach the screenshots to it (they are not committed). A careful draft is welcome; the [Bank of China Tower](studio/landmarks/boc.md) shows what a finished landmark looks like.
@@ -50,10 +51,9 @@ npm run build    # minified bundle in site/, used for deployment
 | Path | What it holds |
 |---|---|
 | [`src/`](src/) | The atlas. Each landmark is one folder in [`src/landmarks/`](src/landmarks/): `landmark.json` is its register entry (coordinates, heading, size, sources) and its scripts build a `THREE.Group`; scripts in `close/` load only for the close-up and the viewer. `loader.js` fetches each folder when it is needed; `app.js` places the models on the map and runs the single-model viewer. |
-| [`studio/`](studio/) | How landmarks are made: the [playbook](studio/PLAYBOOK.md), the [lessons library](studio/EVOLUTION.md), per-landmark working notes, acceptance evidence, and Blender and test scripts. |
-| [`research/`](research/) | [Sources by landmark](research/SOURCES.md) and [measurement notes](research/MODEL-NOTES.md). Links only; no third-party drawings or photographs are stored here. |
+| [`studio/`](studio/) | How landmarks are made: the [playbook](studio/PLAYBOOK.md), [how likeness is judged](studio/QUALITY.md), a working note for each landmark with its sources, and the Blender scripts. Links only; no third-party drawings or photographs are stored here. |
 | [`tools/`](tools/) | `new`, `inspect` and `thumb` for working on a landmark, the `studio` lessons command, bundling and publishing. |
-| [`docs/`](docs/) | [Code structure](docs/architecture.md), [per-landmark notes](docs/landmark-notes.md), [realism](docs/realism.md), [wishlist](docs/WISHLIST.md), [publishing](docs/publishing.md). |
+| [`docs/`](docs/) | [Code structure](docs/architecture.md), [realism](docs/realism.md), [wishlist](docs/WISHLIST.md), [publishing](docs/publishing.md). |
 
 Models are procedural: no imported meshes, textures drawn on canvas. The map is [MapLibre GL JS](https://maplibre.org/) with a [Three.js](https://threejs.org/) custom layer.
 

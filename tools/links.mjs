@@ -5,8 +5,7 @@
 //   npm run links                        every landmark (slow, a few thousand requests)
 //
 // Links are collected from src/landmarks/<id>/ (landmark.json and any .json or .md there, which
-// includes the landmark's sources.json, sources.md and about.md), the landmark's entry in the
-// generated research/sources.json and its working note studio/landmarks/<id>.md.
+// includes older sources.json, sources.md and about.md) and its working note studio/landmarks/<id>.md.
 // Wikimedia Commons pages are asked of the Commons API in batches; other links get one GET.
 //
 //   404, 410, a missing Commons file, a bad address   fail
@@ -47,11 +46,6 @@ export async function linksOf(place){
   const texts=[JSON.stringify(place.sources??[])];
   for(const name of await readdir(folder).catch(()=>[])) if(/\.(md|json)$/.test(name)) texts.push(await readMaybe(path.join(folder,name)));
   texts.push(await readMaybe(path.join(root,"studio","landmarks",place.id+".md")));
-  try{
-    const index=JSON.parse(await readMaybe(path.join(root,"research","sources.json"))||"{}");
-    const entry=index.landmarks?.find(item=>item.id===place.id);
-    if(entry) texts.push(JSON.stringify(entry));
-  }catch{}
   return urlsIn(texts.join("\n")).filter(url=>!skip.test(url));
 }
 

@@ -88,7 +88,7 @@ export function checkLandmarks(shard){
       // A current visual review whose spatial checks hold (tools/quality.mjs), and a method plan whose Blender
       // parts are really in both close models (tools/hybrid.mjs).
       try{await checkQuality(place,{THREE:ctx.THREE,models});}catch(error){throw new Error(error.message+" See studio/QUALITY.md.");}
-      try{await checkHybrid(place);}catch(error){throw new Error(error.message+" See studio/HYBRID.md.");}
+      try{await checkHybrid(place);}catch(error){throw new Error(error.message+" See studio/PLAYBOOK.md「Blender 構件」.");}
     });
   }
 }

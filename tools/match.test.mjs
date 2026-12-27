@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {aspects,blankMatch,checkMatch,citedFiles,dateKey,edgeMap,edgeScore,likely,modelEdges,noteSection,openRound,openSigns,outdated,photosFor,readDiffs,recurring,search,stale,takenOn,unjudged,upgradeMatch,verdicts,withSection,wording} from "./match-core.mjs";
+import {aspects,blankMatch,checkMatch,citedFiles,dateKey,edgeMap,edgeScore,likely,modelEdges,noteSection,openRound,openSigns,outdated,photosFor,readDiffs,recurring,resized,search,stale,takenOn,unjudged,upgradeMatch,verdicts,withSection,wording} from "./match-core.mjs";
 
 // A synthetic photograph: a light box with a darker inner panel on a dark ground, plus a
 // distracting post and some grain, as any photograph has. The "model" is the same box rendered as depth: the panel stands a metre
@@ -76,7 +76,7 @@ const judged=(over={})=>({...Object.fromEntries(Object.keys(aspects).map(a=>[a,{
 const review=(round,over={})=>({round,reviewer:`複核者 ${round}`,model:key,eye:{street:8,near:7,views:0},verdicts:judged(),...over});
 const record=(findings,rounds=1,over={})=>({...blankMatch("place",index),builder:"建模者",round:rounds,
   reviews:Array.from({length:rounds},(_,i)=>review(i+1)),findings,...over});
-const text="# 地方\n\n## 交付複核\n\n內容\n\n## 空間抽查\n\n表\n";
+const text="# 地方\n\n## 對照記錄\n\n內容\n\n## 空間抽查\n\n表\n";
 const read=(m,now=key)=>readDiffs(withSection(text,noteSection(m,index)),now);
 
 test("match.json validation names each problem",()=>{
@@ -194,7 +194,7 @@ test("the 差異清單 written to the note reads back, and replaces itself in pl
   const once=withSection(text,noteSection(m,index));
   assert(once.indexOf("## 差異清單")<once.indexOf("## 空間抽查"),"before the spatial checks");
   assert(!/shots\/|\/Users\/|\.jpg\)/.test(noteSection(m,index).replace(/File:[A-Z]\.jpg/g,"")),"no local paths or files");
-  assert.deepEqual(readDiffs(once,key),{rounds:2,rows:2,fixed:1,unknown:["綠植"]});
+  assert.deepEqual(readDiffs(once,key),{rounds:2,rows:2,fixed:1,claimed:0,unknown:["綠植"]});
   const twice=withSection(once,noteSection({...m,round:3,reviews:[...m.reviews,review(3)]},index));
   assert.equal(twice.match(/## 差異清單/g).length,1);
   assert.equal(readDiffs(twice,key).rounds,3);
@@ -284,6 +284,24 @@ test("the wording on a model is put together from what is drawn on its textures"
   const m={signs:{"四季冰室":{seen:true,photo:"01.jpg"},"舊招牌":{seen:false,why:"照片是另一間"}}};
   openSigns(m,["四季冰室","新招牌"]);
   assert.deepEqual(m.signs,{"四季冰室":{seen:true,photo:"01.jpg"},"新招牌":{seen:null}});
+});
+
+test("with a feature sheet one full review is enough, and what changed after it is said",()=>{
+  const later="abcdefabcdefabcdefab",rough={date:"2026-12-27",photos:[1,2,3],changed:"塔樓收窄兩米"};
+  const m=(over={},f={})=>({...record([finding({status:"addressed",...f})],1),sheet:true,rough,delivered:{model:later,why:"#1 屋瓦調暗"},...over});
+  const note=m=>withSection(text,noteSection(m,index)),judge=(m,k=later)=>readDiffs(note(m),k,{sheet:true});
+  assert.equal(judge(m()).claimed,1);
+  assert.throws(()=>judge(m({rough:undefined})),/草模對照/);
+  assert.throws(()=>judge(m({delivered:undefined})),/Say what changed/);
+  assert.throws(()=>judge(m({delivered:{model:later,why:"小修"}})),/name the differences/);
+  assert.throws(()=>judge(m({},{severity:"severe"})),/嚴重 difference must be fixed|only the builder says/);
+  assert.throws(()=>judge(m({},{status:"open"})),/fix a 一般/);
+  assert.throws(()=>readDiffs(note(m()),later),/is now/,"an older note still needs the next round");
+});
+
+test("a model that changed size since the review was not reviewed",()=>{
+  assert(!resized([60,100,40],[60.4,100,40])&&!resized(undefined,[1,2,3]));
+  assert(resized([60,100,40],[24,100,40]));
 });
 
 test("wording that no photograph or source shows stops delivery",()=>{

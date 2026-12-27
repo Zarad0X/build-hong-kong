@@ -4,7 +4,7 @@
 
 [正式地圖](https://zarad0x.github.io/build-hong-kong/) 和 [專案介紹](https://zarad0x.github.io/projects/build-hong-kong/) 由 [個人網站倉庫](https://github.com/Zarad0X/Zarad0X.github.io) 的 `main` 分支透過 Astro 和 GitHub Pages 發佈。每次更新地圖、模型或互動都要同步這兩處。研究草稿、備份和原始圖像不放入任何公開倉庫。
 
-1. 新建或精修地標先完成[交付複核](../studio/QUALITY.md)。`pages:sync` 寫入個人站之前會重查工法、交付記錄和空間判據。在本倉庫更新並測試 `src/`，將源碼推送到 `main`。首次使用先執行 `npm install`。
+1. 新建或精修地標先完成[獨立複核](../studio/QUALITY.md#獨立複核)。`pages:sync` 寫入個人站之前會重查記錄和空間抽查。在本倉庫更新並測試 `src/`，將源碼推送到 `main`。首次使用先執行 `npm install`。
 2. 取得個人網站最新的 `main`。假設該倉庫在相鄰的 `build-hong-kong-pages/`，從本倉庫執行 `npm run pages:sync -- ../build-hong-kong-pages`。指令會重新打包到 `site/`，同步到個人站的 `public/build-hong-kong/`，若 `src/content/projects/build-hong-kong/index.md` 仍列地標數量則一併更新，保留未列數量的新版介紹。若這兩處有待處理的變更，指令會停下。
 3. 檢查個人網站的差異，僅提交和推送上述兩處的相關變更。同步指令只寫本機檔案。
 4. 個人站的 Astro 部署成功後，從本倉庫執行 `npm run pages:check`，重新打包並逐檔比對正式網址，核對專案介紹的地圖連結與可選地標數量。再從正式地圖打開本次改動的地標，測試相關操作。
@@ -28,17 +28,15 @@ npm run pulls -- --clean 23 27  # 看完後刪去工作副本
 
 - 會影響整張地圖的共用程式單獨開，先合併。
 - 連在一起、分開合併會重疊或留下缺口的地標，放在同一個 PR。小修小補按區域攢成一批，例如中環碼頭一帶。
-- 手續跟着正事走：維護者決定不做獨立實景對照時，`tools/match-waived.json` 的記錄放在地標的 PR 裏，說明誰決定、甚麼沒有複核。索引、願望清單和字體順帶更新。
+- 手續跟着正事走：維護者決定不做獨立複核時，`tools/match-waived.json` 的記錄放在地標的 PR 裏，說明誰決定、甚麼沒有複核。願望清單和字體順帶更新。
 
 投稿人仍是一座地標一個 PR，方便逐座審閱。由 fork 開的 PR 帶有豁免記錄時，`npm run scope` 會報錯；其他 PR 會在頁面上列出來。
 
 ## 合併地標 PR 之後
 
-`npm run pulls -- --merged <id> ...` 從最新的 `main` 開一個分支，把這些地方從願望清單劃去，並執行下面的 `index` 和 `fonts`。看過差異後提交。這些只是例行更新，不單獨開 PR：在同一個分支接着做下一項改動，或攢幾座一起提交。發佈不用等它。
+`npm run pulls -- --merged <id> ...` 從最新的 `main` 開一個分支，把這些地方從願望清單劃去，並補齊字體。看過差異後提交。這些只是例行更新，不單獨開 PR：在同一個分支接着做下一項改動，或攢幾座一起提交。發佈不用等它。
 
-來源索引和製作說明分散在各地標資料夾（`sources.json`、`sources.md`、`about.md`），PR 不改共用的 `research/sources.json`、`research/SOURCES.md` 和 `docs/landmark-notes.md`，所以多個地標 PR 互不衝突。維護者在自己的下一個 PR 裏順帶執行 `npm run index`，提交這三份檔案的變化。有用楷體寫字的地標（牌匾、對聯）時再執行 `npm run fonts`，把新用到的字補進 `src/fonts/kai.woff`；`pages:sync` 也會查有沒有漏字。正式網站不含這三份索引，所以未更新時 `pages:sync` 只提醒，不會停下。
-
-仍按舊方式把段落直接加進共用索引的分支：合併時兩邊的段落都保留，然後執行 `npm run index -- --split`，它把沒有對應檔案的段落和條目拆到該地標資料夾（不覆蓋已存在的檔案；認不出歸屬的標題會列出來，標題末尾加 `` `<id>` `` 即可），再執行 `npm run index`。
+有用楷體寫字的地標（牌匾、對聯）會用到新字，`npm run fonts` 把它們補進 `src/fonts/kai.woff`；`pages:sync` 也會查有沒有漏字。
 
 ## 其他靜態部署
 

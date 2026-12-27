@@ -3,8 +3,8 @@
 //
 // Each landmark is one folder, src/landmarks/<id>/:
 //   landmark.json   the register entry (name, position, views, sources, builder, ...)
-//   sources.json, sources.md, about.md   research and notes, gathered into the shared indexes by
-//                   tools/research-index.mjs; never loaded by the page
+//   sources.json, sources.md, about.md   older notes on sources, never loaded by the page; new landmarks keep
+//                   these in landmark.json and studio/landmarks/<id>.md
 //   *.js            scripts the distant map model needs; loaded when the landmark comes into view
 //   close/*.js      scripts only the close exterior and the viewer need; loaded on demand
 // Nothing outside that folder needs editing to add a landmark. The page receives the

@@ -9,7 +9,7 @@
 //   npm run fonts -- --check   name the characters it lacks (also run before the site is published)
 //
 // src/fonts/ is shared, so a landmark pull request leaves it alone; the maintainer rebuilds it after
-// merging, together with npm run index. The font is LXGW WenKai under the SIL Open Font License
+// merging. The font is LXGW WenKai under the SIL Open Font License
 // (src/fonts/OFL.txt), whose notice allows subsets made for web delivery.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";

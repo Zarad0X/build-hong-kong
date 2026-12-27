@@ -6,7 +6,7 @@ import {execFileSync} from "node:child_process";
 import {readFile} from "node:fs/promises";
 import path from "node:path";
 import {root} from "./registry.mjs";
-import {rows,section} from "./notes.mjs";
+import {rows,section} from "./plan.mjs";
 
 const note=/^studio\/landmarks\/([^/]+)\.md$/;
 // Records where a higher number, or a new entry for an existing landmark, allows more.
@@ -26,6 +26,9 @@ export function loosened(file,before,after){
   if(before===null||before===undefined)return [];
   const out=[],id=file.match(note)?.[1];
   if(id){
+    const sent=text=>text?.match(/^交付版本 ([0-9a-f]+)：(.*)$/m),rounds=text=>text?.match(/^### 複核輪次[\s\S]*?(?=^### )/m)?.[0];
+    const [was,is]=[sent(before),sent(after)];
+    if(was&&is&&was[1]!==is[1]&&rounds(before)===rounds(after))out.push(`${id} changed again after its last review: ${was[2]} → ${is[2]}`);
     const now=probes(after),taken=new Set();
     // A row keeps its identity by its wording, or by its ray when the wording was edited.
     for(const old of probes(before)){

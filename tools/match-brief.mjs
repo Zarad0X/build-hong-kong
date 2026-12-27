@@ -22,7 +22,8 @@ export function section(text,heading){
 }
 
 // Findings the builder says are fixed, or that were left open, with their numbers in match.json.
-export const pending=match=>(match.findings??[]).map((f,i)=>({...f,n:i+1})).filter(f=>f.status==="addressed"||f.status==="open");
+// With a feature sheet a later round is only about the severe ones: the rest is fixed or kept, and said so.
+export const pending=match=>(match.findings??[]).map((f,i)=>({...f,n:i+1})).filter(f=>(f.status==="addressed"||f.status==="open")&&(!match.sheet||match.round===1||f.severity==="severe"));
 
 export function briefText({place,match,prompt,standard,pages}){
   const first=match.round===1,review=match.reviews.find(r=>r.round===match.round),wait=pending(match);
@@ -69,6 +70,8 @@ export function applyAnswer(match,answer,key){
   assert(!review.reviewer,`Round ${round} already has an answer by ${review.reviewer}.`);
   assert(review.model===key,"The model has changed since these pictures were taken, so the answer describes an older one. Run npm run match again and have the changed parts looked at.");
   if(!answer.reviewer?.trim())wrong.push("reviewer: who looked.");
+  if(answer.likeness===undefined?next.sheet:!(answer.likeness>=1&&answer.likeness<=5))wrong.push("likeness: 1 (a different place) to 5 (hard to tell from the photograph).");
+  else if(answer.likeness)review.likeness=answer.likeness;
   for(const [file,v] of flat(answer.photos,"relevant","irrelevant")){
     if(!next.photos[file]){wrong.push(`photos: there is no ${file}.`);continue;}
     Object.assign(next.photos[file],typeof v==="boolean"?{relevant:v}:{relevant:v.relevant,...(v.why?{why:v.why}:{})});

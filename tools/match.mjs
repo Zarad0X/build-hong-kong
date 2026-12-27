@@ -5,7 +5,7 @@
 //
 // Puts the model beside dated photographs of the real place, seen from roughly the same side, so
 // that a reviewer who did not build the model can list every difference. studio/QUALITY.md
-// (「獨立實景對照與精修」) describes the loop; studio/prompts/photo-match-reviewer.md is the brief.
+// (「獨立複核」) describes the loop; studio/prompts/photo-match-reviewer.md is the brief.
 //
 //   1. Reuses shots/<id>/refs/ from `npm run references` (runs it when missing).
 //   2. Writes shots/<id>/match/contact.jpg: every photograph, newest first, date in large type,
@@ -30,14 +30,16 @@
 // Everything under shots/ stays on this machine. Photographs belong to their authors.
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
+import {createHash} from "node:crypto";
 import {access,mkdir,readFile,readdir,writeFile} from "node:fs/promises";
 import path from "node:path";
 import {openPage,serve} from "./browser.mjs";
 import {applyAnswer,briefText,layOut,pageScript,section} from "./match-brief.mjs";
 import {atlasRoutes,loadRegistry,root,source} from "./registry.mjs";
-import {version} from "./quality.mjs";
+import {version,viewerPrint,viewerState} from "./quality.mjs";
+import {hasSheet,readSheet,sheetProblems} from "./plan.mjs";
 import {box,compareSwatch,misplaced,swatch} from "./swatch.mjs";
-import {aspects,blankMatch,checkMatch,dateKey,distanceMap,edgeMap,edgeScore,likely,modelEdges,noteSection,openRound,openSigns,outdated,photosFor,point,readDiffs,search,severities,stale,statuses,unjudged,upgradeMatch,verdicts,withSection,wording} from "./match-core.mjs";
+import {aspects,blankMatch,checkMatch,dateKey,distanceMap,edgeMap,edgeScore,likely,modelEdges,noteSection,openRound,openSigns,outdated,photosFor,point,readDiffs,resized,search,severities,stale,statuses,unjudged,upgradeMatch,verdicts,withSection,wording} from "./match-core.mjs";
 
 const usage=`Usage: npm run match -- <id> [options]
                    the first round renders every relevant photograph, later rounds those of
@@ -58,6 +60,9 @@ Lining a camera up exactly, only when fine proportions or the place of a part ar
   --accept 03      keep the current camera for 03 as lined up, and render it
   --no-plan "why"  start the first round although npm run aerial has not been run
   --answer f.json  put a reviewer's answer into match.json; says what it left out
+  --rough cams.json  the same for the rough model, before any detail: at least three cameras with a photograph.
+                   Then write in match.json, rough.changed, what the comparison made you change
+  --since "#3 #7"  with --note, after the last review: the differences fixed since, or "只改地圖：…"
   --note           write the findings in shots/<id>/match.json to the 差異清單 of studio/landmarks/<id>.md`;
 
 // An automatic camera counts as a proposal only when its edges agree this well and the model
@@ -429,6 +434,23 @@ async function main(args){
   const place=(await loadRegistry()).find(p=>p.id===id);
   assert(place,`No landmark ${id}.`);
   const dir=path.join(root,"shots",id),refsIndex=path.join(dir,"refs","index.json"),matchFile=path.join(dir,"match.json");
+  const note=await readFile(path.join(root,"studio","landmarks",id+".md"),"utf8").catch(()=>""),sheet=hasSheet(note);
+  let rough;
+  if(opts.rough){
+    const problems=sheetProblems(note),cams=await readJson(path.resolve(opts.rough)),photos=[...new Set(Object.values(cams).map(c=>c.photo).filter(Boolean))];
+    assert(!problems.length,"The feature sheet comes before the rough model:\n  "+problems.join("\n  "));
+    assert(photos.length>=3,`${photos.length} photograph(s) in ${opts.rough}; the rough model is compared with at least three.`);
+    assert(await exists(refsIndex),`No shots/${id}/refs/index.json yet: npm run references -- ${id}.`);
+    const found=(await readJson(refsIndex)).photographs.filter(p=>p.file),own=readSheet(note).filter(r=>r.own),plain=u=>{try{return decodeURI(u);}catch{return u;}};
+    const pages=new Map(found.map(p=>[plain(p.page??""),p.file])),shown=new Set(own.flatMap(r=>r.photos.map(u=>pages.get(plain(u)))));
+    const loose=own.filter(r=>!r.photos.some(u=>pages.has(plain(u))));
+    assert(!loose.length,`No photograph on this machine for ${loose.map(r=>"★ "+r.feature).join(", ")}. Put it in shots/${id}/refs/ with its page in index.json, and look at it.`);
+    assert(photos.some(p=>shown.has(p)),"None of these cameras uses a photograph of what only this place has (★).");
+    const seen=new Set(await Promise.all(photos.map(async p=>createHash("sha256").update(await readFile(path.isAbsolute(p)?p:path.join(dir,"refs",p))).digest("hex"))));
+    assert(seen.size>=3,`${seen.size} different photograph(s); the rough model is compared with at least three.`);
+    rough={date:new Date().toISOString().slice(0,10),model:await version(place),photos};
+    opts.look=opts.rough;
+  }
   if(opts.look){
     const cams=await readJson(path.resolve(opts.look)),only=opts.only?.split(",").map(n=>n.trim()),folder=path.join(dir,"look"),made=[];
     const names=Object.keys(cams).filter(n=>!only||only.includes(n));
@@ -453,6 +475,11 @@ async function main(args){
       await writeFile(path.join(folder,"sheet.jpg"),png(sheet));
     });
     console.log(`shots/${id}/look/: ${names.join(", ")} and sheet.jpg`);
+    if(rough){
+      const match=await exists(matchFile)?await readJson(matchFile):blankMatch(id,(await readJson(refsIndex)).photographs.filter(p=>p.file));
+      match.sheet=true;match.rough={...rough,changed:match.rough?.changed??""};await writeFile(matchFile,JSON.stringify(match,null,2)+"\n");
+      console.log(`Compare them, correct the model, and write what you changed in shots/${id}/match.json, rough.changed.`);
+    }
     if(colours.length){
       await writeFile(path.join(folder,"colours.json"),JSON.stringify(colours,null,2)+"\n");
       const hex=c=>"#"+c.rgb.map(v=>v.toString(16).padStart(2,"0")).join("");
@@ -490,6 +517,14 @@ async function main(args){
   const problems=checkMatch(match,index.map(p=>p.file));
   if(problems.length){console.error("shots/"+id+"/match.json:\n  "+problems.join("\n  "));process.exitCode=1;return;}
 
+  if(sheet){
+    match.sheet=true;
+    const problems=sheetProblems(note,{done:true});
+    assert(match.rough,`No rough comparison yet. Before the detail goes on: npm run match -- ${id} --rough cams.json (three photographs or more).`);
+    assert(match.rough.changed?.length>=6,`Write in shots/${id}/match.json, rough.changed, what comparing the rough model with the photographs made you change.`);
+    assert(match.rough.model!==await version(place),"The model is still the one from the rough comparison. Correct it and build the detail first.");
+    assert(!problems.length,"Go through your own feature sheet before a reviewer looks:\n  "+problems.join("\n  "));
+  }
   if(opts.answer){
     const next=applyAnswer(match,await readJson(path.resolve(opts.answer)),await version(place)),still=checkMatch(next,index.map(p=>p.file));
     assert(!still.length,"The answer cannot be used as it is:\n  "+still.join("\n  "));
@@ -497,6 +532,7 @@ async function main(args){
     const left=next.findings.map((f,i)=>({...f,n:i+1})).filter(f=>f.status==="open");
     console.log(`Round ${next.round} by ${next.reviews.at(-1).reviewer} is in shots/${id}/match.json. Still open: ${left.length}.`);
     for(const s of ["severe","moderate","minor"])for(const f of left.filter(f=>f.severity===s))console.log(`  #${f.n} ${s} ${f.aspect} · ${f.part} (${f.photo})\n     now: ${f.model}\n     fix: ${f.fix}`);
+    console.log("For studio/ledger.json: "+JSON.stringify({likeness:next.reviews.at(-1).likeness??null,review:Object.fromEntries(["severe","moderate","minor"].map(s=>[s,next.findings.filter(f=>f.severity===s&&f.raised===next.round).length]))}));
     const bad=Object.entries(next.reviews.at(-1).verdicts).filter(([,v])=>v.verdict==="fail"||v.verdict==="unknown");
     if(bad.length)console.log("  Not pass: "+bad.map(([a,v])=>`${a} ${v.verdict}`).join(", "));
     return;
@@ -508,17 +544,29 @@ async function main(args){
     const key=await version(place),measured=(match.colours??[]).filter(c=>c.model===key);
     assert(measured.length>=measuredLeast,`${measured.length} material(s) measured on this version of the model; the ${measuredLeast} largest are needed. Put "swatches" in the cameras of --look (studio/QUALITY.md「量色」).`);
     match.colours=measured;
+    if(opts.since){
+      const last=match.reviews.at(-1);assert(last?.reviewer,"No review yet, so there is nothing to be since.");
+      if(/^只改地圖/.test(opts.since))assert(last.viewer&&last.viewer===await viewerPrint(place),"The model in the viewer is not the one that was reviewed, so this is more than a change on the map. Name the differences fixed (#3 #7), or have it reviewed again.");
+      else{
+        const named=[...opts.since.matchAll(/#(\d+)/g)].map(m=>Number(m[1])),wrong=named.filter(n=>match.findings[n-1]?.status!=="addressed"),now=(await viewerState(place)).size;
+        assert(named.length,'Name the differences fixed since the review: --since "#3 #7".');
+        assert(!wrong.length,`Not marked addressed in match.json: ${wrong.map(n=>"#"+n).join(", ")}. A difference that was kept or already confirmed does not explain a changed model.`);
+        assert(!resized(last.size,now)||named.some(n=>match.findings[n-1].aspect==="massing"),`The model was ${last.size?.join(" × ")} m when it was reviewed and is ${now.join(" × ")} m now, and none of these differences is about its size. Have it reviewed again.`);
+      }
+      match.delivered={model:key,why:opts.since};await writeFile(matchFile,JSON.stringify(match,null,2)+"\n");
+    }
     const old=outdated(match);
     assert(!old.length,`Round ${match.reviews.at(-1)?.round} rests on pictures of an older model: ${old.join(", ")}. Run npm run match -- ${id} --only ${old.map(f=>f.slice(0,-4)).join(",")} and have them looked at.`);
     const notePath=path.join(root,"studio","landmarks",id+".md");
     const text=await readFile(notePath,"utf8");
     const written=withSection(text,noteSection(match,index));
     await writeFile(notePath,written);
-    try{readDiffs(written,await version(place));}catch(error){console.log("Not ready to deliver yet. "+error.message);}
+    try{readDiffs(written,await version(place),{sheet});}catch(error){console.log("Not ready to deliver yet. "+error.message);}
     const left=match.findings.filter(f=>["open","addressed"].includes(f.status)),severe=left.filter(f=>f.severity==="severe").length,moderate=left.filter(f=>f.severity==="moderate").length;
     console.log(`studio/landmarks/${id}.md: 差異清單 written, ${match.findings.length} rows, round ${match.round}. Not settled: ${severe} severe, ${moderate} moderate, ${left.length-severe-moderate} minor.`);
     if(!match.reviews.find(r=>r.round===match.round)?.reviewer)console.log(`Round ${match.round} has not been reviewed yet.`);
     else if(severe&&match.round>=2)console.log("Severe differences remain after two rounds. Stop here, write in 現況 what stands in the way, and leave it to the maintainer.");
+    else if(sheet&&!severe)console.log(`Fix or keep the moderate ones, compare each with its photograph again, mark them, then --note --since "#…". No second round is needed.`);
     else if(severe+moderate)console.log(`Fix them together, look at the result yourself, mark them addressed, set round to ${match.round+1} and run npm run match -- ${id}.`);
     else if(left.length)console.log("Minor differences do not need another round.");
     return;
@@ -612,7 +660,7 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
   if(match.round>2)console.log(`Round ${match.round}: two rounds is the usual limit. If a severe difference is still there, stop and leave it to the maintainer.\n`);
 
   const key=await version(place),eye={street:0,near:0,views:0},began=Date.now();
-  openRound(match,key,eye);
+  openRound(match,key,eye);{const {print,size}=await viewerState(place);Object.assign(match.reviews.at(-1),{viewer:print,size});}
   await withViewer(async viewer=>{
     for(const [kind,sheet] of Object.entries(await viewer.evaluate(streetScript(id,place.heading)))){
       eye[kind]=sheet.count;
@@ -667,7 +715,7 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
     standard:section(await guide("QUALITY.md"),"## 通用標準"),pages:[...(match.round===1?["contact.jpg"]:[]),...pages.map(p=>p.file)]}));
   console.log(`\nshots/${id}/match.html · round ${match.round}, ${chosen.length} photograph(s) and ${eye.street+eye.near} pictures from standing height in ${((Date.now()-began)/1000).toFixed(0)} s. The page keeps the other photographs from their earlier round.
 Roughly the same side is enough.${guessed.length?` Nobody has checked the side of ${guessed.join(", ")}: look at each, set hint.view (or hint.at and hint.to, or hint.bearing and hint.distance) so that both show the same part, then --only those.`:""}
-Look at the page yourself against your 事實清單 first. Then give a reviewer who did not build the model shots/${id}/match/${briefFile} and nothing else.
+Look at the page yourself against your own note first. Then give a reviewer who did not build the model shots/${id}/match/${briefFile} and nothing else.
 Its answer: npm run match -- ${id} --answer <file.json>, then npm run match -- ${id} --note.`);
 }
 

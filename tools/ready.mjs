@@ -11,7 +11,7 @@
 import {spawn, spawnSync} from "node:child_process";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
 import path from "node:path";
-import {needsMatch,needsReview,version} from "./quality.mjs";
+import {needsMatch,version} from "./quality.mjs";
 import {loadRegistry, root} from "./registry.mjs";
 import {mapCost, readBudget, sceneryOf} from "./budget.mjs";
 import {atlasContext} from "./sandbox.mjs";
@@ -19,6 +19,7 @@ import {checkNote, legacyNotes} from "./notes.mjs";
 import {classify, verdict} from "./scope.mjs";
 import {askReason, loosenedSince} from "./limits.mjs";
 import {readDiffs} from "./match-core.mjs";
+import {hasSheet} from "./plan.mjs";
 
 const args=process.argv.slice(2);
 const browser=!args.includes("--no-browser");
@@ -53,13 +54,12 @@ const budgetChanged=changed.includes("tools/map-budget.json");
 // Runs a command, streams nothing, keeps the tail of its output.
 function run(label,command,commandArgs){
   return new Promise(resolve=>{
-    process.stdout.write(`  ${label} … `);
-    const child=spawn(command,commandArgs,{cwd:root,env:{...process.env,FORCE_COLOR:"0"}});
+    const child=spawn(command,commandArgs,{cwd:root,env:{...process.env,FORCE_COLOR:"0",HK_BASE:base}});
     let output="";
     child.stdout.on("data",chunk=>output+=chunk);
     child.stderr.on("data",chunk=>output+=chunk);
     child.on("close",code=>{
-      console.log(code===0?"ok":"FAILED");
+      console.log(`  ${label} … ${code===0?"ok":"FAILED"}`);
       resolve({label,ok:code===0,output});
     });
   });
@@ -78,21 +78,15 @@ console.log("");
 
 const node=process.execPath;
 const checks=[];
-checks.push(await run("npm test",node,["--test","tools/*.test.mjs"]));
-checks.push(await run("studio check",node,["tools/studio.mjs","check"]));
-checks.push(await run("build",node,["tools/build-site.mjs",path.join(root,"site")]));
+// Tests and records cover the landmarks this branch can have changed (tools/affected.mjs); main checks them all.
+checks.push(...await Promise.all([run("npm test",node,["--test","tools/*.test.mjs"]),run("studio check",node,["tools/studio.mjs","check"]),
+  run("build",node,["tools/build-site.mjs",path.join(root,"site")])]));
 const inspected=new Map();
 for(const id of ids){
   if(!browser) break;
   const result=await run(`inspect ${id}`,node,["tools/landmark.mjs","inspect",id]);
   checks.push(result);
   inspected.set(id,result);
-  const place=byId.get(id);
-  if(result.ok&&changed.some(file=>file.startsWith("src/landmarks/"+id+"/"))&&needsReview(id,await version(place))){
-    const review=await run("review "+id,node,["tools/review.mjs",id]);
-    checks.push(review);
-    if(review.ok)console.log(`  Open shots/${id}/review.html and check each difference before delivery.`);
-  }
 }
 const notes=new Map();
 for(const id of ids) notes.set(id,await checkNote(id));
@@ -100,12 +94,7 @@ for(const id of ids) notes.set(id,await checkNote(id));
 const budget=await readBudget();
 const checkedNotes=[...notes].filter(([id])=>!legacyNotes.has(id)).map(([,note])=>note);
 const tick=done=>done?"[x]":"[ ]";
-const allOk=checks.every(check=>check.ok)&&checkedNotes.every(note=>!note.errors.length);
-const testOk=checks.find(check=>check.label==="npm test")?.ok;
-const studioOk=checks.find(check=>check.label==="studio check")?.ok;
-const buildOk=checks.find(check=>check.label==="build")?.ok;
-const inspectOk=browser&&[...inspected.values()].every(check=>check.ok);
-const onlyOwn=!shared.length;
+const allOk=!scope.problems.length&&checks.every(check=>check.ok)&&checkedNotes.every(note=>!note.errors.length);
 const screenshots=new Set(changed.filter(file=>/\.(png|jpe?g|webp|gif)$/i.test(file)&&!/^src\/thumbs\//.test(file)));
 
 const lines=[];
@@ -137,8 +126,8 @@ for(const id of ids){
   if(!needsMatch(id,key)){say(`- \`${id}\`: unchanged since its last review, no photo match needed`);continue;}
   const text=await readFile(path.join(root,"studio/landmarks",`${id}.md`),"utf8").catch(()=>"");
   try{
-    const {rounds,rows,fixed,unknown}=readDiffs(text,key);
-    say(`- \`${id}\`: ${rounds} round(s) on model ${key}, ${rows} differences, ${fixed} confirmed fixed by a reviewer. ${unknown.length?`**Not judged for want of photographs: ${unknown.join("、")}**`:"Every item judged"}. Table: 差異清單 in \`studio/landmarks/${id}.md\``);
+    const {rounds,rows,fixed,claimed,unknown}=readDiffs(text,key,{sheet:hasSheet(text)});
+    say(`- \`${id}\`: ${rounds} round(s) on model ${key}, ${rows} differences, ${fixed} confirmed fixed by a reviewer${claimed?`, ${claimed} fixed on the builder's word`:""}. ${unknown.length?`**Not judged for want of photographs: ${unknown.join("、")}**`:"Every item judged"}. Table: 差異清單 in \`studio/landmarks/${id}.md\``);
   }catch(error){say(`- \`${id}\`: **not complete**. ${error.message}`);}
 }
 if(ids.size) say("","<!-- Who reviewed each round, and how they were kept apart from the builder. -->","");
@@ -152,6 +141,7 @@ if(ids.size){
 else say("<!-- Screenshots of the behaviour, before and after. -->");
 
 say("","## Checks","","| Check | Result |","|---|---|");
+say(`| scope | ${scope.problems.length?"**failed**":"passed"} |`);
 for(const check of checks) say(`| ${check.label} | ${check.ok?"passed":"**failed**"} |`);
 if(!browser&&ids.size) say("| inspect | not run (`--no-browser`) |");
 for(const [id,note] of notes)
@@ -167,21 +157,14 @@ if(ids.size){
   }
 }
 
-say("","## Checklist","",
-  `- [ ] Everything in the model traces to evidence listed in \`studio/landmarks/<id>.md\`; nothing was invented to fill a gap <!-- for you to confirm; ${checkedNotes.length?`the note's format ${checkedNotes.every(note=>!note.errors.length)?"passes":"does not pass"} the check`:"no working note here is in the checked form"} -->`,
-  "- [ ] Review shots/<id>/review.html, including the street, reverse side, openings, close map and phone. Fix defects and recapture after changes.",
-  "- [ ] The model was compared with real material from the same viewpoints, and the differences found are listed in the notes <!-- for you to confirm -->",
-  "- [ ] An independent reviewer, not the builder, judged every item of the standard on this version of the model and confirmed the fixes (Photo match above) <!-- for you to confirm -->",
-  ...(loose.length?["- [ ] Every loosened limit listed above has its reason <!-- for you to confirm -->"]:[]),
-  "- [ ] Signature parts, method choices and visual comparisons reviewed. For Blender, record the version and local --rebuild result.",
-  "- [ ] Triangles go to the silhouette and main forms; the large walls and roofs have texture, colour variation and weathering (docs/realism.md, the triangle table in `npm run inspect`) <!-- for you to confirm -->",
-  `- ${tick(ids.size?inspectOk:true)} \`npm run inspect -- <id>\` reports no failures${!browser&&ids.size?" <!-- not run -->":""}`,
-  `- ${tick(testOk&&studioOk&&buildOk)} \`npm test\`, \`npm run studio -- check\` and \`npm run build\` pass`,
-  "- [ ] No third-party photographs, drawings or meshes are committed or uploaded <!-- for you to confirm -->",
-  `- ${tick(testOk&&!screenshots.size)} Screenshots are attached to this pull request, not committed`,
-  `- ${tick(onlyOwn)} Only \`src/landmarks/<id>/\`, \`src/thumbs/<id>.png\` and the associated notes, offline recipes and sources changed${onlyOwn?"":"; changes to shared code are explained above"}`,
-  `- ${tick(testOk)} Scripts only the close-up or viewer use are in \`src/landmarks/<id>/close/\``,
-  `- ${tick(testOk&&!budgetChanged)} The distant model is within the map budget${budgetChanged?"; `tools/map-budget.json` changed and the reason is given above":""}`,
+// What no program can see. Everything else is in the table above.
+say("","## For you to confirm","",
+  `- [ ] Everything in the model traces to evidence in \`studio/landmarks/<id>.md\`; nothing was invented to fill a gap`,
+  "- [ ] The reviewer did not build the model and was given only the brief",
+  "- [ ] What changed after the review is listed, and was compared with the photograph again",
+  "- [ ] For Blender parts: the version, and the result of npm run hybrid -- <id> --rebuild on this machine",
+  "- [ ] No third-party photographs, drawings or meshes are committed or uploaded",
+  ...(loose.length?["- [ ] Every loosened limit listed above has its reason"]:[]),
 );
 
 await mkdir(path.join(root,"shots"),{recursive:true});

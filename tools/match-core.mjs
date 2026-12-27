@@ -227,8 +227,8 @@ const waiting=(f,sheet=false)=>(f.status==="addressed"||f.status==="open"&&f.sev
 const everyRound=["street","near"];
 const before=match=>match.reviews.findLast(r=>r.round<match.round);
 // What a reviewer is asked about in this round. With a feature sheet that is the severe differences, and under an item that
-// failed also the moderate ones said to be repaired: nobody else can lift the "fail", and it blocks delivery.
-export const asked=(match,f)=>waiting(f,match.sheet)||f.status==="addressed"&&f.severity!=="minor"&&before(match)?.verdicts?.[f.aspect]?.verdict==="fail";
+// failed also the others said to be repaired: nobody else can lift the "fail", and it blocks delivery.
+export const asked=(match,f)=>waiting(f,match.sheet)||f.status==="addressed"&&before(match)?.verdicts?.[f.aspect]?.verdict==="fail";
 function carried(match){
   const last=before(match),again=new Set([...everyRound,...(match.findings??[]).filter(f=>asked(match,f)).map(f=>f.aspect)]);
   return Object.fromEntries(Object.entries(last?.verdicts??{}).filter(([key,v])=>!again.has(key)&&(v.verdict!=="fail"||match.sheet)).map(([key,v])=>[key,{...v,from:v.from??last.round}]));

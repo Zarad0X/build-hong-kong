@@ -1,40 +1,38 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFile,mkdtemp,writeFile,rm} from "node:fs/promises";
-import {join} from "node:path";
-import {tmpdir} from "node:os";
+import {readFile} from "node:fs/promises";
 import {createHash} from "node:crypto";
 import {loadRegistry} from "./registry.mjs";
 import {atlasContext} from "./sandbox.mjs";
-import {aspects,checkReviews,needsReview,version,readReview,measureProbes} from "./quality.mjs";
-import {collect} from "./review.mjs";
+import {needsReview,version,readProbes,measureProbes,viewerPrint} from "./quality.mjs";
 
 const places=await loadRegistry(),cathedral=places.find(p=>p.id==="stjohn");
-test("changed and new models carry a current visual review and pass the spatial checks",async()=>{
+// Whether each model meets it is checked beside its other checks, in tools/landmark-checks.mjs.
+test("the list of models from before the visual review stays frozen",async()=>{
   const file=await readFile(new URL("./quality-baseline.json",import.meta.url),"utf8");
   assert.equal(createHash("sha256").update(file.replaceAll("\r\n","\n")).digest("hex"),
     "ee11c382a9fe1b59e4c1c1b8c8a0002ded70c38dc58d503f67fdd8d85dc3fe87",
     "Keep the b8fc789 legacy list frozen. Review revised models instead.");
   assert(needsReview("new-place","new")&&needsReview("k11","revised"));
-  assert(await checkReviews(places)>0);
 });
 
 test("camera changes invalidate a review, credits alone do not",async()=>{
   const key=await version(cathedral);
   assert.notEqual(key,await version({...cathedral,heading:cathedral.heading+1}));
   assert.equal(key,await version({...cathedral,credit:"new credit"}));
+  assert.equal(key,await version({...cathedral,focusFrom:{eye:[20,18,20],look:[0,8]}}),"where the map's camera goes is not the model");
 });
 
-test("missing, stale, copied and unresolved findings fail",()=>{
-  const p={views:[["a"],["b"],["c"]],sources:[0,1,2].map(i=>["ref"+i,"https://example.org/"+i])};
-  const note=["## 交付複核","模型版本 live","|header|",...aspects.map((a,i)=>
-    "|"+[a,i===5?"map-close":p.views[i%3][0],"ref"+i%3,"feature "+i,"符合","result "+i].join("|")+"|"),
-    "## 空間抽查","|header|","|open passage|0,2,0|1,0,0|4|6|"].join("\n");
-  assert.equal(readReview(p,note,"live").length,1);
-  for(const [from,to] of [["live","old"],["map-close","a"],["ref0","missing"],["feature 0","feature 1"],
-    ["符合","待核"],["result 1","OK"],["1,0,0","0,0,0"],["4|6","6|4"],["## 空間抽查",""]]){
-    assert.throws(()=>readReview(p,note.replace(from,to),"live"));
-  }
+test("a spatial check without a direction, a range or any row at all fails",()=>{
+  const note="## 空間抽查\n|header|\n|open passage|0,2,0|1,0,0|4|6|";
+  assert.deepEqual(readProbes(note),[{why:"open passage",origin:[0,2,0],direction:[1,0,0],min:4,max:6}]);
+  for(const [from,to] of [["1,0,0","0,0,0"],["4|6","6|4"],["open passage","待填"],["## 空間抽查",""]])assert.throws(()=>readProbes(note.replace(from,to)));
+});
+
+test("the viewer's print ignores what only the map shows",async()=>{
+  const print=await viewerPrint(cathedral);
+  assert.equal(print,await viewerPrint({...cathedral,heading:cathedral.heading+1}));
+  assert.notEqual(print,await viewerPrint(places.find(p=>p.id==="clock")));
 });
 
 test("a facade closing the cathedral porch fails in either tier, even when all arches remain",async()=>{
@@ -50,22 +48,4 @@ test("a facade closing the cathedral porch fails in either tier, even when all a
     model.add(panel);
     assert.throws(()=>measureProbes(T,model,probes,tier),/porch: first hit/);
   }
-});
-
-test("local review excludes old comparisons and fails without fresh evidence",async t=>{
-  const dir=await mkdtemp(join(tmpdir(),"atlas-review-"));
-  t.after(()=>rm(dir,{recursive:true,force:true}));
-  const put=(file,version)=>writeFile(join(dir,file),JSON.stringify({id:"place",version,errors:[],captured:["angle"]}));
-  const read=()=>collect(dir,"place","live",[["angle"]]);
-  for(const name of ["map-close","viewer","map","map-top","map-phone","viewer-phone","sheet","view-angle"])await put(name+".png");
-  await put("compare-photo.jpg");
-  await put("compare-photo.jpg.json","old");
-  await put("report.json","old");
-  await assert.rejects(read,/inspect/);
-  await put("report.json","live");
-  await assert.rejects(read,/photo comparison/);
-  await put("compare-photo.jpg.json","live");
-  assert.deepEqual((await read()).pairs,["compare-photo.jpg"]);
-  await rm(join(dir,"view-angle.png"));
-  await assert.rejects(read,/Missing image/);
 });

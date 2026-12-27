@@ -179,7 +179,9 @@ window.buildExchange=detail=>{
     panel(base,slabEdge,0,z0-1.32,.15,w,.55,.19);
     if(!far)for(let j=0;j<5;j++)panel(base,metalEdge,0,z0-1.11-j*.133,.3,w,.046,.093);
   });
-  // Only the mapped viaduct section around Connaught Place is shown.
+  // Only the mapped viaduct section around Connaught Place is shown. On the map the district draws the whole
+  // walkway (src/districts/ground/walkways.js).
+  if(!detail?.startsWith?.("map")){
   walk(ground,[[64.79,62.28],[88.31,77.17]],z0,5.4,pink,rail,metalEdge);
   walk(ground,[[79.52,91.45],[88.31,77.17],[94.23,67.63],[114.82,32.98],[133.67,1.53]],z0,5,pink,rail,metalEdge);
   for(const [x,z] of [[88.31,77.17],[114.82,32.98],[133.67,1.53]]){
@@ -197,6 +199,7 @@ window.buildExchange=detail=>{
     for(let j=0;j<8;j++){
       const t=j/7;box(ground,rail,a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])-.53,a[2]+t*(b[2]-a[2]),.062,1.04,.062);
     }
+  }
   }
   return done({
     orbit:{target:[0,74,4],theta:-1.24,phi:1.05,span:274,frameWidth:333},

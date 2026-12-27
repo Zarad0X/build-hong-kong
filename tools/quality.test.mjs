@@ -20,6 +20,7 @@ test("camera changes invalidate a review, credits alone do not",async()=>{
   const key=await version(cathedral);
   assert.notEqual(key,await version({...cathedral,heading:cathedral.heading+1}));
   assert.equal(key,await version({...cathedral,credit:"new credit"}));
+  assert.equal(key,await version({...cathedral,focusFrom:{eye:[20,18,20],look:[0,8]}}),"where the map's camera goes is not the model");
 });
 
 test("a spatial check without a direction, a range or any row at all fails",()=>{

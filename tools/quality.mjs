@@ -15,8 +15,8 @@ const legacy=JSON.parse(await read("tools/quality-baseline.json"));
 // The builder's own table (交付複核) is no longer asked for: 192 rows were written for 32 landmarks and not one
 // said that something was wrong. The independent review found 503 differences on 16.
 export async function version(place){
-  // Exclude credits, copy and thumbnail edits. Include view, placement and LOD changes.
-  const {sources,credit,shape,name,short,english,district,year,order,thumbnailVersion,scripts,...model}=place;
+  // Exclude credits, copy and thumbnail edits, and where the map's camera goes when the place is chosen. Include view, placement and LOD changes.
+  const {sources,credit,shape,name,short,english,district,year,order,thumbnailVersion,focusFrom,scripts,...model}=place;
   return createHash("sha256").update(await fingerprint(place)).update(JSON.stringify(model)).digest("hex").slice(0,20);
 }
 // The model as the viewer shows it: every shape, place and colour, and the text of the close scripts. Two versions

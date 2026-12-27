@@ -16,7 +16,7 @@
 | 高層建築資料庫 | https://www.skyscrapercenter.com/building/99-bonham/27878 | 2012 年落成；地面以上 32 層；建築高度 115.5 米，連天線 118.6 米 | 和建築師的 4 + 28 層一致；高度的起點未寫明 |
 | 米芝蓮指南 | https://guide.michelin.com/en/hotels-stays/hong-kong-island/99-bonham-6759 | 84 間房。每層三間（酒店自述），84 ÷ 3 = 28 層，和上面一致 | 第三方 |
 | 地政總署建築物記錄 | https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71 | 平台闊 12.75 米；塔樓正面闊 10.9 米、深 13.4 米，西側在正面後 5.4 米向外突出約 1 米；門洞闊 4.44 米；塔樓頂 107.8 米（海拔），即街面以上 104.6 米 | 量度；層數寫 30，和上面兩項不同，未採用 |
-| 地圖輪廓 | https://www.openstreetmap.org/way/540115815 | 位置；`building:levels` 寫 24，和其他來源不同，未採用。整體比測量記錄偏東北約 1.7 米 | 街區的鄰樓用這套座標，所以模型放在兩座鄰樓之間 |
+| 地圖輪廓 | https://www.openstreetmap.org/way/540115815 | 位置；`building:levels` 寫 24，和其他來源不同，未採用。整體比測量記錄偏東北約 1.7 米 | 街區的鄰樓用這套座標；測量記錄裏本樓和利文商業大廈的牆相接，所以模型沿街貼着利文，不照這個輪廓 |
 | 酒店官網正立面照片 | https://national-hotels-resources.digisalad.cool/page-homes/Exterior.jpg | 塔樓西南角：六格玻璃、上五層側面三格、以下一格、馬賽克牆的分縫、天台高低兩級 | 2012-08（檔案內的拍攝日期），黃昏 |
 | 維基共享資源 | [2025-02](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_99_Bonham_Strand_February_2025_R12S_09.jpg)、[2020-03](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_Bonham_Strand_shops_n_buildings_March_2020_SS2_25.jpg)、[2020-03 由西望](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_Bonham_Strand_shops_n_buildings_March_2020_SS2_03.jpg)、[2024-06](https://commons.wikimedia.org/wiki/File:Bonham_Strand_14-06-2024(3).jpg) | 平台分板、直紋、百葉、入口、門牌字 | 日間，最新 2025 |
 | 維基共享資源，背面 | [2020-11 北面](https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Wing_Lok_Street_November_2020_SS2_08.jpg)、[2020-11 東北角](https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Wing_Lok_Street_November_2020_SS2_13.jpg) | 北面和東面：馬賽克牆、北面一條直凹槽、東牆一列小窗 | 日間，由永樂街仰望 |
@@ -36,7 +36,7 @@
 | ★ 鏡面馬賽克牆 | 西、東、北三面高層是一整幅小塊炻瓷馬賽克，約 9.5 × 4.5 厘米一塊，像鏡面但逐塊略為不平，映出天空和對面樓的碎影；每兩層一道水平縫 | [2012-08](https://national-hotels-resources.digisalad.cool/page-homes/Exterior.jpg)、[2020-11](https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Wing_Lok_Street_November_2020_SS2_08.jpg)、[2020-11](https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Wing_Lok_Street_November_2020_SS2_13.jpg) | 照片 | 自己的著色器：連續起伏的反射 | 近似：映出的樓是程式生成的，不是對面真實的樓；磚的尺寸由照片估計 |
 | ★ 玻璃角 | 正面六格，兩端闊 1.98 米、中間闊約 1.75 米；玻璃轉過街角，最上五層側面三格，以下只剩一格，其餘改為馬賽克 | [2012-08](https://national-hotels-resources.digisalad.cool/page-homes/Exterior.jpg) | 照片 | 幕牆逐格，深色細框 | 近似：西面和南面對得上；東面上五層闊三格是照西面推斷 |
 | ★ 高低兩級的天台 | 北半的馬賽克盒子高出玻璃頂約 8.9 米，前面退後 8.1 米；兩側牆先高出玻璃頂約 0.5 米，再一級升到盒頂 | [2012-08](https://national-hotels-resources.digisalad.cool/page-homes/Exterior.jpg)、[2020-11](https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Wing_Lok_Street_November_2020_SS2_08.jpg) | 照片 | 體塊 | 符合 |
-| 位置與朝向 | 正面朝東南偏南，方位 193.8 度；夾在利文商業大廈和永達商業大廈之間，兩樓相距約 12.5 米 | https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71 | 量度 | 登記座標和朝向，按街區鄰樓的牆擺放 | 近似：照街區鄰樓的牆擺放，比測量記錄偏東北約 1.7 米 |
+| 位置與朝向 | 正面朝東南偏南，方位 193.8 度；夾在利文商業大廈和永達商業大廈之間，兩樓相距約 12.5 米 | https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71 | 量度 | 登記座標和朝向；沿街向西南移 0.78 米，貼近利文商業大廈，永達商業大廈同移 | 近似：和利文之間留約 0.13 米暗縫，照片也只見一道窄縫；比測量記錄仍偏東北約 1.0 米，因為整段街都照地圖擺放 |
 | 總高、層數、層高 | 平台 4 層高 13.1 米，塔樓 28 層、層高 3.22 米，玻璃頂 104.6 米，盒頂約 113.5 米 | https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71、https://www.skyscrapercenter.com/building/99-bonham/27878、照片反算 | 量度 | 參數 | 近似：盒頂的113.5米由照片反算，資料庫寫 115.5 米，相差 2 米未能解釋 |
 | 每面的開間和闊度 | 平台闊 12.5 米；塔樓正面闊 10.9 米、深 13.4 米；西側在正面後 5.4 米向外突出約 0.8 至 1 米 | https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71 | 量度 | 參數 | 符合 |
 | 玻璃與金屬 | 每層一幅 2.25 米高的清玻璃，加 0.97 米高的深色玻璃層間板；日間映出天空，偏青綠；室內有窗簾，天花邊有燈槽 | [2025-02](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_99_Bonham_Strand_February_2025_R12S_09.jpg)、[2012-08](https://national-hotels-resources.digisalad.cool/page-homes/Exterior.jpg) | 照片 | `HK_PROPS.rooms` 加自己的對街反射著色器 | 近似：映出的樓是程式生成的；天花邊的燈槽用整間房的燈代替；夜裏只有約一半房間亮燈 |
@@ -56,7 +56,7 @@
 
 草模對照 2026-12-27，5 張照片：金屬面改為偏冷的灰色；門洞內側由反光金屬改為偏暖的啞面；北面突出的牆由 1.15 米縮為 0.95 米；玻璃改為青綠；馬賽克降低亮度；西面最低一層改為金屬板和百葉。門洞、樓層、開間和天台高低對得上，沒有改。
 
-交付版本 ae27e6190ede8ab47d51：#1 #3 #4 #5 #8 #16 #17
+交付版本 61a8ed8ee5ef1ff55111：#1 #3 #4 #5 #8 #16 #17（和上次相同）；其後只改了地圖上的位置：沿街移 0.78 米，貼近利文商業大廈
 
 ### 複核輪次
 
@@ -108,17 +108,15 @@
 
 | 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
 |---|---|---|---|---|---|
-| panel-top | [2025-02-23](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_99_Bonham_Strand_February_2025_R12S_09.jpg) | #cfd1d5 | #bdbebf | 接近 | — |
-| panel-mid | [2025-02-23](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_99_Bonham_Strand_February_2025_R12S_09.jpg) | #b4b1b4 | #a7a7a8 | 接近 | — |
-| panel-mid-left | [2025-02-23](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_99_Bonham_Strand_February_2025_R12S_09.jpg) | #9b9d9e | #9f9f9f | 接近 | — |
-| ribs | [2025-02-23](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_99_Bonham_Strand_February_2025_R12S_09.jpg) | #79706a | #847e7b | 接近 | — |
-| ribs-upper | [2025-02-23](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_99_Bonham_Strand_February_2025_R12S_09.jpg) | #73726e | #88827f | 接近 | — |
-| screen-top | [2025-02-23](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_99_Bonham_Strand_February_2025_R12S_09.jpg) | #494441 | #57554f | 太花：大片深淺起伏 4.4，照片 1.7 | — |
-| screen | [2025-02-23](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_99_Bonham_Strand_February_2025_R12S_09.jpg) | #b5b6b7 | #b0b1b2 | 接近 | — |
-| screen-foot | [2025-02-23](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_99_Bonham_Strand_February_2025_R12S_09.jpg) | #8f8c89 | #7e7b79 | 接近 | — |
-| glass | [2025-02-23](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_99_Bonham_Strand_February_2025_R12S_09.jpg) | #96bec8 | #8eaaae | 接近 | 照片映着真實的對面大廈和白天空，深淺變化大；模型映的是程式生成的樓 |
-| mosaic | [2020-11-17](https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Wing_Lok_Street_November_2020_SS2_08.jpg) | #6d7b96 | #798aa1 | 接近 | — |
-| mosaic-west | [2020-03-24](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_Bonham_Strand_shops_n_buildings_March_2020_SS2_03.jpg) | #555658 | #818b9c | 大：太鮮豔：飽和度 10，照片 1；太亮：亮度 58，照片 36（先確認兩邊同是受光面或同是陰影）；太乾淨：大片深淺起伏 2.3，照片 5.0，缺污漬、水痕或修補的色差 | 照片是陰天，牆又夾在街上，映出的是灰色天空和鄰樓；模型是晴天，只有模型自己 |
+| panel-top | [2025-02-23](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_99_Bonham_Strand_February_2025_R12S_09.jpg) | #d6d9dc | #c3c5c6 | 接近 | — |
+| panel-mid | [2025-02-23](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_99_Bonham_Strand_February_2025_R12S_09.jpg) | #b6b4b6 | #aaabab | 接近 | — |
+| ribs | [2025-02-23](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_99_Bonham_Strand_February_2025_R12S_09.jpg) | #77706b | #847e7a | 接近 | — |
+| screen | [2025-02-23](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_99_Bonham_Strand_February_2025_R12S_09.jpg) | #a3a5a6 | #8f9193 | 接近 | — |
+| glass | [2025-02-23](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_99_Bonham_Strand_February_2025_R12S_09.jpg) | #aec8d0 | #7b989a | 太暗：亮度 60，照片 79（先確認兩邊同是受光面或同是陰影） | 照片映着真實的對面大廈和白天空，深淺變化大；模型映的是程式生成的樓 |
+| screen-top | [2025-02-23](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_99_Bonham_Strand_February_2025_R12S_09.jpg) | #49433f | #544e43 | 接近 | — |
+| screen-foot | [2025-02-23](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_99_Bonham_Strand_February_2025_R12S_09.jpg) | #868481 | #7b7978 | 接近 | — |
+| mosaic | [2020-11-17](https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Wing_Lok_Street_November_2020_SS2_08.jpg) | #697893 | #7889a0 | 太乾淨：大片深淺起伏 0.4，照片 2.9，缺污漬、水痕或修補的色差 | — |
+| mosaic-west | [2020-03-24](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_Bonham_Strand_shops_n_buildings_March_2020_SS2_03.jpg) | #565658 | #818c9d | 大：太鮮豔：飽和度 10，照片 1；太亮：亮度 58，照片 37（先確認兩邊同是受光面或同是陰影）；太乾淨：大片深淺起伏 0.6，照片 7.0，缺污漬、水痕或修補的色差 | 照片是陰天，牆又夾在街上，映出的是灰色天空和鄰樓；模型是晴天，只有模型自己 |
 
 ## 空間抽查
 

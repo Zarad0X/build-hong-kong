@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import {access} from "node:fs/promises";
 import path from "node:path";
-import {aspects,severities} from "./match-core.mjs";
+import {asked,aspects,severities} from "./match-core.mjs";
 
 const extraLimit=8;
 const numbers=list=>list.map(n=>`#${n}`).join("、");
@@ -23,7 +23,7 @@ export function section(text,heading){
 
 // Findings the builder says are fixed, or that were left open, with their numbers in match.json.
 // With a feature sheet a later round is only about the severe ones: the rest is fixed or kept, and said so.
-export const pending=match=>(match.findings??[]).map((f,i)=>({...f,n:i+1})).filter(f=>(f.status==="addressed"||f.status==="open")&&(!match.sheet||match.round===1||f.severity==="severe"));
+export const pending=match=>(match.findings??[]).map((f,i)=>({...f,n:i+1})).filter(f=>(f.status==="addressed"||f.status==="open")&&(!match.sheet||match.round===1||asked(match,f)));
 
 export function briefText({place,match,prompt,standard,pages}){
   const first=match.round===1,review=match.reviews.find(r=>r.round===match.round),wait=pending(match);

@@ -33,6 +33,10 @@ test("the ordinary buildings and street trees of each surface build, and leave t
       for(const colour of [wall,glass,roof]) assert(/^[0-9a-f]{6}$/.test(colour),`${key}: colour`);
       for(const ring of rings) assert(ring.length>=6&&ring.length%2===0&&ring.every(Number.isInteger),`${key}: outline`);
     }
+    // Real streets are not one colour: many buildings sharing a wall colour means it was a default, not read from evidence.
+    const tints=new Map();for(const [key,,,,,wall] of data)tints.set(wall,(tints.get(wall)??new Set()).add(key));
+    const [tint,same]=[...tints].sort((a,b)=>b[1].size-a[1].size)[0],all=new Set(data.map(r=>r[0])).size;
+    assert(same.size<=all*.05,`${id}: ${same.size} of ${all} buildings have the wall colour ${tint}`);
     const cover=await landmarkCover(coordinates,blocks);
     for(const [key,,,,,,,,rings] of data){
       const hit=covered(rings.map(ring=>ring.flatMap((v,i)=>i%2?[]:[[v/10,ring[i+1]/10]])),cover);

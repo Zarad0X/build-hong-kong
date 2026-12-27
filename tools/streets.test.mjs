@@ -1,0 +1,168 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {mkdtemp,readFile,readdir,rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import path from "node:path";
+import vm from "node:vm";
+import {atlasContext} from "./sandbox.mjs";
+import {root,source} from "./registry.mjs";
+import {flickerReport} from "./flicker.mjs";
+import {allowed,beside,covered,doubts,inside,landmarkCover,offRoad} from "./blocks.mjs";
+import {clashes,loose} from "./walkways.mjs";
+import {landmarkViews} from "./street.mjs";
+
+const read=async name=>{const ctx=vm.createContext({});ctx.window=ctx;vm.runInContext(await readFile(path.join(source,name),"utf8"),ctx);return ctx;};
+
+test("every street surface names the scripts that build it",async()=>{
+  const {HK_STREETS}=await read("districts/streets.js"),files=await readdir(path.join(source,"districts/ground"));
+  assert(HK_STREETS.length);
+  const named=new Set(HK_STREETS.flatMap(street=>[...street.scripts,...street.planting??[]]));
+  assert.deepEqual([...named].sort(),files.map(name=>"districts/ground/"+name).sort());
+  for(const {box,coordinates} of HK_STREETS) assert(box[0]<box[2]&&box[1]<box[3]&&coordinates.length===2);
+});
+
+test("the ordinary buildings and street trees of each surface build, and leave the landmarks alone",async()=>{
+  const {HK_STREETS}=await read("districts/streets.js");
+  for(const {id,coordinates,box,blocks,scripts,planting=[],props=[]} of HK_STREETS.filter(street=>street.blocks)){
+    const ctx=await atlasContext(),T=ctx.THREE;
+    await ctx.HK_LOADER.loadProps(props,"close");await ctx.HK_LOADER.files([...scripts,...planting]);
+    const data=ctx.HK_BLOCK_DATA[id],within=([x0,z0,x1,z1],x,z)=>x>=x0-1&&x<=x1+1&&z>=z0-1&&z<=z1+1;
+    assert(data.length>50);
+    for(const [key,foot,top,floors,kind,wall,glass,roof,rings] of data){
+      assert(top>foot&&top<260&&floors>=1&&[0,1,2,3,4,5].includes(kind),`${key}: foot, top, floors and kind`);
+      for(const colour of [wall,glass,roof]) assert(/^[0-9a-f]{6}$/.test(colour),`${key}: colour`);
+      for(const ring of rings) assert(ring.length>=6&&ring.length%2===0&&ring.every(Number.isInteger),`${key}: outline`);
+    }
+    // Real streets are not one colour: many buildings sharing a wall colour means it was a default, not read from evidence.
+    const tints=new Map();for(const [key,,,,,wall] of data)tints.set(wall,(tints.get(wall)??new Set()).add(key));
+    const [tint,same]=[...tints].sort((a,b)=>b[1].size-a[1].size)[0],all=new Set(data.map(r=>r[0])).size;
+    assert(same.size<=all*.05,`${id}: ${same.size} of ${all} buildings have the wall colour ${tint}`);
+    const cover=await landmarkCover(coordinates,blocks);
+    for(const [key,,,,,,,,rings] of data){
+      const hit=covered(rings.map(ring=>ring.flatMap((v,i)=>i%2?[]:[[v/10,ring[i+1]/10]])),cover);
+      assert(hit.share<=allowed+.03,`${key} stands ${Math.round(hit.share*100)}% on ${hit.by}`);
+    }
+    const whole=ctx.buildStreetBlocks(id),fronts=whole.children[1];if(fronts)whole.remove(fronts);const city=whole;city.updateMatrixWorld(true);
+    let calls=0,triangles=0;city.traverse(o=>{if(o.isMesh){calls++;triangles+=o.geometry.index.count/3;assert(o.geometry.attributes.position.array.every(Number.isFinite));}});
+    assert(calls===1&&triangles<60000,`${calls} draw calls, ${triangles} triangles`);
+    // Fronts drawn window by window: every wall they replace exists, nothing is broken, and they stay light.
+    const own=ctx.HK_STREET_FRONTS?.[id];assert.equal(Boolean(fronts),Boolean(own));
+    if(own){
+      let n=0,meshes=0;fronts.traverse(o=>{if(!o.isMesh)return;meshes++;n+=o.geometry.index.count/3;for(const a of Object.values(o.geometry.attributes))assert(a.array.every(Number.isFinite),o.name);});
+      assert(meshes<=4&&n<90000,`${meshes} draw calls, ${n} triangles`);
+      const spot=(s,d)=>[own.origin[0]+s*own.along[0]+d*own.along[1],own.origin[1]+s*own.along[1]-d*own.along[0]];
+      for(const [a,b,c,d] of own.cuts){const ends=[spot(a,b),spot(c,d)];assert(data.some(([,foot,,,,,,,rings])=>foot===0&&rings.some(r=>ends.every(e=>r.some((v,i)=>i%2===0&&Math.hypot(v/10-e[0],r[i+1]/10-e[1])<.2)))),`${id}: no wall from ${a}, ${b} to ${c}, ${d}`);}
+      assert(new T.Box3().setFromObject(fronts).min.y>=-.01);
+      // Every sign lies on the painted sheet, and the sheet makes room for more of them at the same sharpness.
+      const signs=o=>o.children.find(m=>m.name==="street-signs").geometry.attributes.uv.array,scale=uv=>uv[2]-uv[0];
+      assert(signs(fronts).every(v=>v>=0&&v<=1));
+      const make=own.make;let first;own.make=({front})=>{const f=front(0,0,20,0);for(let i=0;i<700;i++)f.sign(0,2.4,i,i+.9,{ground:"112233"});};
+      const many=ctx.buildStreetFronts(id,new T.Vector3(),{value:1});own.make=({front})=>front(0,0,20,0).sign(0,2.4,0,.9,{ground:"112233"});first=signs(ctx.buildStreetFronts(id,new T.Vector3(),{value:1}));own.make=make;
+      assert(many.userData.sheet.height>2048&&signs(many).every(v=>v>=0&&v<=1));assert.equal(scale(signs(many)),scale(first));
+    }
+    const size=new T.Box3().setFromObject(city);assert(size.min.y>=-.01&&size.min.x>box[0]-40&&size.max.x<box[2]+40);
+    // Every wall faces away from its building: a step along the normal leaves the outline.
+    {
+      const at=city.children[0].geometry.attributes;let walls=0;
+      for(const [key,foot,,,,,,,rings] of data){
+        const outlines=rings.map(ring=>ring.flatMap((v,i)=>i%2?[]:[[v/10,ring[i+1]/10]])),solid=(x,z)=>inside(outlines[0],x,z)&&!outlines.slice(1).some(r=>inside(r,x,z));
+        const key4=(x,y,z)=>[x,y,z].map(v=>Math.round(v*10)).join(),edges=new Map();
+        for(const r of outlines)r.forEach((p,i)=>{const q=r[(i+1)%r.length];edges.set([key4(p[0],foot,p[1]),key4(q[0],foot,q[1])].sort().join("|"),1);});
+        for(let i=0;i+3<at.position.count;i+=1){
+          if(at.look.getX(i)>5||Math.abs(at.position.getY(i)-foot)>.01||at.wall.getX(i)!==0||at.wall.getY(i)!==foot)continue;
+          const a=[0,1].map(k=>[at.position.getX(i+k),at.position.getY(i+k),at.position.getZ(i+k)]);
+          if(!edges.has(a.map(p=>key4(...p)).sort().join("|"))||Math.hypot(a[1][0]-a[0][0],a[1][2]-a[0][2])<.5)continue;
+          const edge=a.map(p=>key4(...p)).sort().join("|");walls++;if(!solid((a[0][0]+a[1][0])/2+at.normal.getX(i)*.03,(a[0][2]+a[1][2])/2+at.normal.getZ(i)*.03))edges.set(edge,2);else if(edges.get(edge)===1)edges.set(edge,0);
+        }
+        assert(![...edges.values()].includes(0),`${key}: a wall faces inwards`);   // a neighbour may share the edge
+      }
+      assert(walls>data.length*3,`${walls} walls checked`);
+    }
+    // The facts agree with each other and with the road decks, and no tree stands on a carriageway.
+    const {decks,streets}=ctx.buildStreetGround(id,{box}).userData,known={540014897:"substation: tall equipment floors"};
+    assert.deepEqual(doubts(data,decks,known),[]);
+    if(!planting.length)continue;
+    for(const [x,z] of ctx.HK_STREET_TREES[id]){const at=offRoad([x/10,z/10],streets);assert(at&&Math.hypot(at[0]-x/10,at[1]-z/10)<.3,`tree on a road at ${x/10}, ${z/10}`);}
+    const trees=ctx.HK_STREET_TREES[id];
+    for(const [x,z,r] of trees) assert(within(box,x/10,z/10)&&r>10&&r<60,`tree at ${x/10}, ${z/10}`);
+    const grown=ctx.buildStreetTrees(id),eye=new T.Vector3(0,60,0);
+    const count=()=>{let copies=0,triangles=0,calls=0;grown.traverseVisible(o=>{if(!o.isMesh)return;calls++;copies+=o.count;triangles+=o.count*(o.geometry.index?.count??o.geometry.attributes.position.count)/3;});return {copies,triangles,calls};};
+    const far=count();assert.equal(far.copies,trees.length);assert(far.triangles<200000&&far.calls<20);
+    grown.userData.update(eye,true);const close=count();assert(close.triangles>far.triangles&&close.triangles<900000&&close.calls<70,JSON.stringify(close));
+    grown.userData.update(eye,false);assert.deepEqual(count(),far);
+  }
+});
+
+test("raised footways build, keep clear of roads and buildings, and say what each design rests on",async()=>{
+  const {HK_STREETS}=await read("districts/streets.js");
+  for(const {id,box,scripts,planting} of HK_STREETS.filter(street=>street.scripts.some(name=>name.endsWith("-walkways.js")))){
+    const ctx=await atlasContext(),T=ctx.THREE;await ctx.HK_LOADER.files([...scripts,...planting]);
+    const {bridges,stairs,lifts,landings}=ctx.HK_WALKWAYS[id],{decks,streets,columns}=ctx.buildStreetGround(id,{box}).userData,walks=ctx.buildWalkways(id,{box});
+    assert.deepEqual(clashes(bridges,decks,ctx.HK_BLOCK_DATA[id]),[]);
+    let calls=0,triangles=0;walks.traverse(o=>{if(o.isMesh){calls++;triangles+=o.geometry.index.count/3;for(const key of ["position","normal"])assert(o.geometry.attributes[key].array.every(Number.isFinite),key);}});
+    assert(calls<=2&&triangles<260000,`${calls} draw calls, ${triangles} triangles`);
+    assert(new T.Box3().setFromObject(walks).min.y>=-.01,"nothing below the street");
+    for(const b of walks.userData.bridges)for(const [x,z] of b.columns){const at=offRoad([x,z],streets);assert(at&&Math.hypot(at[0]-x,at[1]-z)<.3,`${b.name}: column on a road at ${x.toFixed(1)}, ${z.toFixed(1)}`);}
+    assert.deepEqual(loose({bridges,stairs,lifts,landings},decks,columns,ctx.HK_BLOCK_DATA[id]),[]);
+    for(const [x,z] of ctx.HK_STREET_TREES[id])assert(bridges.every(b=>beside(b,x/10,z/10)>=b.half),`tree under a bridge at ${x/10}, ${z/10}`);
+    const spec=JSON.parse(await readFile(path.join(root,`studio/districts/${id}-walkways.json`),"utf8")).bridges;
+    assert.equal(spec.map(b=>b.name).join(),bridges.map(b=>b.name).join(),"run npm run walkways again");
+    for(const kind of new Set(spec.map(b=>b.kind)))if(kind!=="plain")assert(spec.some(b=>b.kind===kind&&b.photos?.length),`${kind} has no photograph`);
+  }
+  const flat=(y,to=y)=>[{name:"a",half:3,line:[[0,y,0],[60,to,0]]}];
+  assert.equal(clashes(flat(6)).length,0);assert.equal(clashes(flat(6,14)).length,1,"too steep");
+  assert.equal(clashes(flat(6),[{half:4,trace:[[30,8,-10],[30,8,0],[30,8,10]]}]).length,1,"a road deck in the way");
+  assert.equal(clashes(flat(6),[{half:4,trace:[[30,12,-10],[30,12,0],[30,12,10]]}]).length,0,"under a road deck");
+  const stair=(top,foot)=>({name:"s",half:1,style:"plain",top,foot}),alone=(s,{lifts=[],columns=[],bridges=flat(6),landings=[]}={})=>loose({bridges,stairs:s?[s]:[],lifts,landings},[],columns).length;
+  assert.equal(alone(stair([20,6,3],[20,0,14])),0);
+  assert(alone(stair([20,6,20],[20,0,9])),"upside down, its top in the air");
+  assert(alone(stair([20,6,3],[20,0,6])),"too steep");
+  assert(alone(stair([20,6,3],[20,0,14]),{columns:[[20,9,.8]]}),"a road column in the stair");
+  assert(alone(stair([62,6,0],[73,0,0])),"two metres past the square end of the bridge");
+  assert.equal(alone(stair([62,6,0],[73,0,0]),{landings:[{y:6,ring:[[59,-1.2],[62,-1.2],[62,1.2],[59,1.2]]}]}),0,"a landing between them");
+  assert(alone(null,{lifts:[{at:[20,6,8],from:[20,6]}]}),"a lift nobody can reach");assert.equal(alone(null,{lifts:[{at:[20,6,8],from:[20,3]}]}),0);
+  const crossing=gaps=>[...flat(6),{name:"b",half:2,line:[[20,6,2],[20,6,30]],gaps}];
+  assert(alone(null,{bridges:crossing([])}),"its railing stands on the other bridge");assert.equal(alone(null,{bridges:crossing([[0,1.2,1],[0,1.2,-1]]).map(b=>b.name==="a"?{...b,gaps:[[18,22,1],[18,22,-1]]}:b)}),0);
+});
+
+test("the built site carries the street surfaces its bundle asks for",async()=>{
+  const out=await mkdtemp(path.join(tmpdir(),"hk-site-"));
+  try{
+    execFileSync(process.execPath,["tools/build-site.mjs",out],{cwd:root});
+    const bundle=(await readdir(out)).find(name=>/^landmarks\.[a-f0-9]{10}\.js$/.test(name)),code=await readFile(path.join(out,bundle),"utf8");
+    const asked=[...new Set(code.match(/ground\/[a-z0-9-]+\.[a-f0-9]{10}\.js/g)??[])].map(name=>name.slice(7)).sort();
+    assert(asked.length>=2&&!code.includes("districts/ground/"));
+    assert.deepEqual((await readdir(path.join(out,"ground"))).sort(),asked);
+  }finally{await rm(out,{recursive:true,force:true});}
+});
+
+test("two surfaces in one plane are found, and hidden contacts are not",async()=>{
+  const ctx=await atlasContext(),T=ctx.THREE;
+  const scene=y=>{const g=new T.Group();
+    const put=(color,w,h,d,py)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color}));m.position.y=py;g.add(m);};
+    put("#888888",10,1,10,.5);put("#cc2222",4,1,4,y);g.updateMatrixWorld(true);return g;};
+  assert(flickerReport(ctx,scene(.5)).length,"tops at the same height flicker");
+  assert.equal(flickerReport(ctx,scene(1.5)).length,0,"a block standing on another does not");
+});
+
+test("facts that cannot both be right are found before anything is built",()=>{
+  const ring=[0,0,200,0,200,200,0,200],row=(foot,top,floors,kind=2)=>[1,foot,top,floors,kind,"cccccc","333333","888888",[ring]],deck={half:4,trace:[[-20,12,10],[10,12,10],[40,12,10]]};
+  assert.equal(doubts([row(0,30,9)]).length,0);
+  assert.equal(doubts([row(0,14,7)]).length,1,"storeys too low");
+  assert.equal(doubts([row(20,20,1)]).length>0,true,"no height");
+  assert.equal(doubts([row(0,30,9)],[deck]).length,1,"a road deck through a building");
+  assert.equal(doubts([row(0,9.5,2)],[deck]).length,0,"a building under a deck");
+  assert.equal(offRoad([10,10],[deck]),null);assert.deepEqual(offRoad([10,30],[deck]),[10,30]);
+  assert(offRoad([10,14],[deck])[1]>=14.4,"moved to the kerb");
+});
+
+test("a landmark's photographs are seen from the same places in its street",()=>{
+  const place={id:"x",coordinates:[114.1505,22.2865],heading:90},areas=[{id:"far",coordinates:[114,22],box:[-9,-9,9,9]},{id:"here",coordinates:[114.1505,22.2855],box:[-300,-300,300,300]}];
+  const match={photos:{"03.jpg":{relevant:true,hint:{at:[0,1.6,10],to:[0,5,0],fov:50}},"04.jpg":{relevant:false,hint:{at:[0,0,0],to:[1,1,1]}},"05.jpg":{relevant:true}}};
+  const {district,views}=landmarkViews(place,areas,match,[{file:"03.jpg",taken:"2022-11-05",page:"https://example.org/a"}]);
+  assert.equal(district,"here");assert.deepEqual(Object.keys(views),["03"]);
+  // Heading 90: the model's front (+Z, south when unturned) looks west. The camera stands 10 m west of it.
+  assert.deepEqual(views["03"].eye,[-10,1.6,-111.2]);assert.equal(views["03"].across,50);assert.equal(views["03"].date,"2022-11-05");
+  assert.equal(landmarkViews({...place,coordinates:[113,22]},areas,match,[]),null);
+});

@@ -186,6 +186,17 @@ const pages={
     k.finish();const man=new T.Mesh(new T.CapsuleGeometry(.2,1.3,4,12).translate(0,.99,0),new T.MeshStandardMaterial({color:0x6d7f8c}));man.position.set(4.2,0,5);scene.add(man);shadows(man);
     fitShadow(key,new T.Box3(new T.Vector3(-18,0,-17),new T.Vector3(18,9,9)));
     const camera=new T.PerspectiveCamera(${fov},1.9,.1,400);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
+  // Escalators between two floors, with the upper floor cut open as their plan says. A figure of 1.7 m stands below.
+  escalator:(options,eye,look,fov=50)=>`(()=>{${renderer}
+    const {canvas,renderer,scene,key}=stage(1900,1000);scene.background=new T.Color("#c3d2d8");
+    const hk=window.makeHKFinishes(scene,undefined),s=P.street({hk}),o=${JSON.stringify(options)},p=P.escalator.plan(o),e=P.escalator({hk,...o});scene.add(e);
+    const slab=(x0,x1,z0,z1,y,m)=>{const b=new T.Mesh(new T.BoxGeometry(x1-x0,.3,z1-z0),m);b.position.set((x0+x1)/2,y-.15,(z0+z1)/2);b.castShadow=b.receiveShadow=true;scene.add(b);};
+    const stone=s.paving(0x9b9790,[.6,.6],0),[from]=p.opening(.3),w=p.width/2,far=p.end+7;
+    // The lower floor stops at the plates and is open over the pit; the upper one begins behind its plates.
+    for(const [y,x0,x1,a,b] of [[0,-8,far,p.start,p.breaks[0]+1],[p.rise,from-1,far,from-1,p.end]]){slab(x0,a,-w-5,w+5,y,stone);slab(b,x1,-w-5,w+5,y,stone);slab(a,b,-w-5,-w-.02,y,stone);slab(a,b,w+.02,w+5,y,stone);}
+    const man=new T.Mesh(new T.CapsuleGeometry(.2,1.3,4,12).translate(0,.85,0),new T.MeshStandardMaterial({color:0x6d7f8c}));man.position.set(-.4,0,w+1.3);man.castShadow=true;scene.add(man);
+    fitShadow(key,new T.Box3().setFromObject(e));
+    const camera=new T.PerspectiveCamera(${fov},1.9,.05,300);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
   // Ground that dissolves into the map: a road round a corner, and a brick apron all round a building.
   fade:`(()=>{${renderer}
     const {canvas,renderer,scene,key}=stage(1900,1000);scene.background=new T.Color("#c3d2d8");
@@ -420,6 +431,9 @@ async function gallery(){
       ["rooms-home",pages.rooms("home","5,6,15","0,7.5,0",48)],["rooms-home-near",pages.rooms("home","-1.2,1.7,3.4",".2,2.2,0",50)],["rooms-home-night",pages.rooms("home","5,6,15","0,7.5,0",48,1)],["rooms-hotel",pages.rooms("hotel","-6,5,15","0,6,0",46)],
       ["rooms-office",pages.rooms("office","9,5,17","0,8,0",50)],["rooms-shop",pages.rooms("shop","-3,1.7,7","1,1.7,0",56)],["rooms-hall",pages.rooms("hall","-2.4,1.7,6","0,1.7,0",56)],["rooms-far",pages.rooms("home","60,20,110","0,8,0",16)],
       ["ground-fade",pages.fade],["roadside-all",pages.roadside("2,3.2,13","0,1.2,-3",64)],["roadside-near",pages.roadside("3.2,1.65,7.2","7.4,1.3,1",62)],["roadside-seed",pages.roadside("2,3.2,13","0,1.2,-3",64,"other")],
+      ["escalator-side",pages.escalator({rise:5,directions:"up"},"4.5,3.2,13","5.6,2.6,0",50)],["escalator-below",pages.escalator({rise:5,directions:"up"},"9.6,1.4,5.4","6.4,2.6,0",70)],
+      ["escalator-foot",pages.escalator({rise:5,flights:2,directions:["up","down"],light:"skirt",border:false,steps:"#3a3b3d",panel:"#77706a"},"-3.6,1.65,2.2","2.5,1.5,0",56)],["escalator-top",pages.escalator({rise:5,flights:2,directions:["down","up"]},"13.6,6.65,.9","9.4,4.6,.9",60)],
+      ["escalator-steps",pages.escalator({rise:12,light:"handrail"},"1.9,1.75,.1","5.4,2.6,0",62)],["escalator-panel",pages.escalator({rise:5,flights:2,balustrade:"panel"},"-4.2,2.3,3.4","2.5,1.4,0",50)],["escalator-panel-top",pages.escalator({rise:5,flights:2,balustrade:"panel"},"15,6.7,3","11.2,5.4,.4",50)],
       ["scene-street-day",pages.street(false)],["scene-street-night",pages.street(true)]];
     const only=process.argv.slice(4);
     for(const [name,code] of jobs.filter(([name])=>!only.length||only.some(part=>name.includes(part)))){

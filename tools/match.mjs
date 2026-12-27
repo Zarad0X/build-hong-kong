@@ -1,10 +1,11 @@
 // npm run match -- <id> [--only 03,metal] [--all]
 // npm run match -- <id> --solve 03 [--budget <renders>] | --grid 03 [--view <name>] | --pick 03:<n> | --accept 03
+// npm run match -- <id> --answer <file.json>
 // npm run match -- <id> --note
 //
 // Puts the model beside dated photographs of the real place, seen from roughly the same side, so
 // that a reviewer who did not build the model can list every difference. studio/QUALITY.md
-// (「獨立實景對照與精修」) describes the loop; studio/prompts/photo-match-reviewer.md is the brief.
+// (「獨立複核」) describes the loop; studio/prompts/photo-match-reviewer.md is the brief.
 //
 //   1. Reuses shots/<id>/refs/ from `npm run references` (runs it when missing).
 //   2. Writes shots/<id>/match/contact.jpg: every photograph, newest first, date in large type,
@@ -16,6 +17,8 @@
 //      under "signs" in match.json, for the reviewer to find each on a photograph.
 //   4. Writes shots/<id>/match/<photo>-r<round>.jpg and shots/<id>/match.html. Earlier rounds stay.
 //      --look takes pictures from any cameras into shots/<id>/look/, with one sheet of them all.
+//      Then lays the pictures out on a few pages (page-r<round>-<n>.jpg) and writes brief-r<round>.md,
+//      which is all the reviewer is given; --answer puts the reply into match.json (tools/match-brief.mjs).
 //   5. --note copies the reviewer's findings into the public 差異清單 of
 //      studio/landmarks/<id>.md: links and dates only, never the photographs or local paths.
 //
@@ -27,12 +30,16 @@
 // Everything under shots/ stays on this machine. Photographs belong to their authors.
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
+import {createHash} from "node:crypto";
 import {access,mkdir,readFile,readdir,writeFile} from "node:fs/promises";
 import path from "node:path";
 import {openPage,serve} from "./browser.mjs";
+import {applyAnswer,briefText,layOut,pageScript,section} from "./match-brief.mjs";
 import {atlasRoutes,loadRegistry,root,source} from "./registry.mjs";
-import {version} from "./quality.mjs";
-import {aspects,blankMatch,checkMatch,dateKey,distanceMap,edgeMap,edgeScore,likely,modelEdges,noteSection,openRound,openSigns,outdated,photosFor,point,readDiffs,search,severities,stale,statuses,unjudged,upgradeMatch,verdicts,withSection,wording} from "./match-core.mjs";
+import {version,viewerPrint,viewerState} from "./quality.mjs";
+import {hasSheet,readSheet,sheetProblems} from "./plan.mjs";
+import {box,compareSwatch,misplaced,swatch} from "./swatch.mjs";
+import {aspects,blankMatch,checkMatch,dateKey,distanceMap,edgeMap,edgeScore,likely,modelEdges,noteSection,openRound,openSigns,outdated,photosFor,point,readDiffs,resized,search,severities,stale,statuses,unjudged,upgradeMatch,verdicts,withSection,wording} from "./match-core.mjs";
 
 const usage=`Usage: npm run match -- <id> [options]
                    the first round renders every relevant photograph, later rounds those of
@@ -41,19 +48,28 @@ const usage=`Usage: npm run match -- <id> [options]
   --all            every relevant photograph again
   --look cams.json [--only a,b]  pictures from cameras of your own, at any time and without a round:
                    {"gate":{"photo":"03.jpg","at":[x,y,z],"to":[x,y,z],"fov":65,"roll":0}} in the
-                   model's own metres. "photo" (in refs/, or a path) may be left out. The same at,
+                   model's own metres, fov across the picture. "photo" (in refs/, or a path) may be left out. The same at,
                    to, fov and roll in photos.<file>.hint put that photograph's camera there.
+                   "swatches":{"wall":{"photo":[left,top,width,height],"model":[…]}}, fractions of
+                   each picture, measures the same material on both and says what to change
 Lining a camera up exactly, only when fine proportions or the place of a part are in doubt:
   --solve 03,05    search the camera of these photographs (--budget <n> renders each, default 1600)
   --grid 03        sixteen cameras around the current one for photograph 03, to line it up by eye
                    (add --view <name> to start from one of the viewer's detail views)
   --pick 03:7      move to camera 7 of that sheet (0 keeps the camera and halves the steps)
   --accept 03      keep the current camera for 03 as lined up, and render it
+  --no-plan "why"  start the first round although npm run aerial has not been run (no reply from the server: say so, use satellite pictures)
+  --answer f.json  put a reviewer's answer into match.json; says what it left out
+  --rough cams.json  the same for the rough model, before any detail: at least three cameras with a photograph.
+                   Then write in match.json, rough.changed, what the comparison made you change
+  --since "#3 #7"  with --note, after the last review: the differences fixed since, or "只改地圖：…"
   --note           write the findings in shots/<id>/match.json to the 差異清單 of studio/landmarks/<id>.md`;
 
 // An automatic camera counts as a proposal only when its edges agree this well and the model
 // covers a fair part of the frame; a model shrunk to a speck in a corner scores well by luck.
 const matchedScore=.3,matchedFill=.15;
+// Materials measured against a photograph before the 差異清單 is written.
+const measuredLeast=3;
 
 const exists=file=>access(file).then(()=>true,()=>false);
 const png=dataUrl=>Buffer.from(dataUrl.slice(dataUrl.indexOf(",")+1),"base64");
@@ -76,9 +92,9 @@ const fromFrame=(x,z,heading)=>{
   return [x*Math.cos(t)-z*Math.sin(t),x*Math.sin(t)+z*Math.cos(t)];
 };
 
-// In-page code. The same lights as tools/landmark.mjs uses for its sheets; a depth pass for
+// In-page code. The lamps and shadows are the site's own (src/studio-light.js); a depth pass for
 // scoring and outlines; the camera as [x, z, eye, fov, pan, tilt] in the model's own metres.
-const inPage=[edgeMap,modelEdges,distanceMap,edgeScore,search].map(f=>f.toString()).join("\n");
+const inPage=[edgeMap,modelEdges,distanceMap,edgeScore,search,swatch].map(f=>f.toString()).join("\n");
 const setup=(id,photo)=>`
   const T=window.THREE;
   ${inPage}
@@ -92,7 +108,7 @@ const setup=(id,photo)=>`
       own[name]=pen[name];
       pen[name]=function(text,...rest){
         if(!sheets.has(this.canvas))sheets.set(this.canvas,sheets.size);
-        kept.words.push([sheets.get(this.canvas),String(text)]);return own[name].call(this,text,...rest);
+        const at=[text,...rest.slice(0,2),...["a","b","c","d","e","f"].map(k=>this.getTransform()[k])].join();if(kept.word!==at)kept.words.push([sheets.get(this.canvas),String(text)]);kept.word=at;return own[name].call(this,text,...rest);
       };
     }
     try{return window.buildHongKongLandmark(${JSON.stringify(id)});}finally{Object.assign(pen,own);}
@@ -102,16 +118,14 @@ const setup=(id,photo)=>`
   const centre=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),reach=Math.hypot(size.x,size.z)/2;
   const scene=kept.scene??new T.Scene();
   if(!kept.scene){
-   kept.scene=scene;scene.add(new T.HemisphereLight(0xd8edff,0x717f86,2.45));
-   const key=new T.DirectionalLight(0xffead0,2.3);key.position.set(-100,230,170);
-   const rim=new T.DirectionalLight(0xb5e1ff,1.5);rim.position.set(135,190,-100);scene.add(key,rim,model);
+   kept.scene=scene;scene.add(model);
   }
   scene.background=null;
   const renderer=(name,w,h,options,tune)=>{
     const r=kept[name]??=(()=>{const made=new T.WebGLRenderer({canvas:canvas(w,h),alpha:true,preserveDrawingBuffer:true,...options});tune?.(made);return made;})();
     r.setSize(w,h,false);r.setClearColor(0,0);return r;
   };
-  const lookRenderer=(w,h)=>renderer("look",w,h,{antialias:true},r=>{r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.15;});
+  const lookRenderer=(w,h)=>renderer("look",w,h,{antialias:true},r=>{r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;kept.rig=window.HK_STUDIO_LIGHT.rig(r,scene);});
   // Depth for scoring and outlines. Only what stands up counts: roads, pavements and lawns are
   // long straight edges that line up with any street in any photograph.
   const flat=new T.ShaderMaterial({side:T.DoubleSide,
@@ -124,12 +138,20 @@ const setup=(id,photo)=>`
     if(b.max.y-box.min.y<.6||(b.max.y-b.min.y<.25&&Math.max(b.max.x-b.min.x,b.max.z-b.min.z)>6))lowly.push(o);
   });
   const scoring=on=>{scene.overrideMaterial=on?flat:null;for(const o of lowly)o.visible=!on;};
+  // The site's own lamps and shadows, aimed at what this camera sees. Always by day.
+  const entry=window.HK_LANDMARKS.find(p=>p.id===${JSON.stringify(id)});
+  function light(view){
+    const shot=view&&view!=="night"?views[view]:undefined,ahead=new T.Vector3();camera.getWorldDirection(ahead);
+    const d=Math.min(reach*3,Math.max(8,centre.clone().sub(camera.position).dot(ahead))),target=shot?new T.Vector3(...shot.target):camera.position.clone().addScaledVector(ahead,d);
+    const span=Math.max(30,2*d*Math.tan(camera.fov*Math.PI/360)*Math.max(1,camera.aspect));
+    kept.rig.aim(entry,shot?view:undefined,{shot,target,span,frameWidth:span});
+  }
   // As the viewer shows it: a generator may bring in water or a street only with a chosen view.
   // By day, whatever the view; afterwards all is as before, so that the measurements stay the same.
   function draw(r,view){
     const shown=[];model.traverse(o=>shown.push([o,o.visible]));
     model.userData.setPreviewView?.(!view||view==="night"?"orbit":view);
-    r.render(scene,camera);
+    light(view);r.render(scene,camera);
     for(const [o,visible] of shown)o.visible=visible;
   }
   const camera=new T.PerspectiveCamera(50,aspect,.3,6000);
@@ -176,7 +198,7 @@ const setup=(id,photo)=>`
   // Photograph, model at the given opacity, and the model's depth outline in yellow.
   function overlay(p,w,h,alpha){
     const r=lookRenderer(w,h),look=r.domElement;
-    place(p);scene.background=null;r.render(scene,camera);
+    place(p);scene.background=null;light();r.render(scene,camera);
     const r2=renderer("depth",w,h),depth=r2.domElement;
     scoring(true);r2.render(scene,camera);scoring(false);
     const line=canvas(w,h),lp=line.getContext("2d");lp.drawImage(depth,0,0);
@@ -276,7 +298,23 @@ const roughScript=(id,photo,job)=>`(async()=>{
   pen.font="600 26px system-ui, sans-serif";pen.textBaseline="middle";pen.fillStyle="#f4f3eb";
   pen.fillText(job.caption,14,28);const sure=Boolean(job.view||job.trusted);
   pen.fillText("模型 · "+note+(sure?" · 大致同角度":" · 角度未核"),W+14,28);
-  return {view,note,eye,sure,data:out.toDataURL("image/jpeg",.88)};
+  // The colours of named boxes, read before the boxes are drawn so that a wrong place shows.
+  const measured={};
+  for(const [name,s] of Object.entries(job.swatches??{})){
+    measured[name]={};
+    for(const [side,b] of [["photo",s.photo],["model",s.model??s.photo]]){
+      const x=(side==="model"?W:0)+Math.round(b[0]*W),y=56+Math.round(b[1]*H),w=Math.max(4,Math.round(b[2]*W)),h=Math.max(4,Math.round(b[3]*H));
+      const pixels=pen.getImageData(x,y,w,h);measured[name][side]=swatch(pixels);
+      if(side==="model"){let k=0;for(let i=0;i<pixels.data.length;i+=4)k+=Math.abs(pixels.data[i]-0x9f)+Math.abs(pixels.data[i+1]-0xb6)+Math.abs(pixels.data[i+2]-0xc4)<4;measured[name].empty=k/(w*h);}
+      measured[name][side+"Box"]=[x,y,w,h];
+    }
+  }
+  pen.lineWidth=5;
+  for(const [name,m] of Object.entries(measured))for(const side of ["photo","model"]){
+    const [x,y,w,h]=m[side+"Box"];pen.strokeStyle="#ff2fd0";pen.strokeRect(x,y,w,h);
+    pen.fillStyle="#0d1a21cc";pen.fillRect(x,y-36,pen.measureText(name).width+16,34);pen.fillStyle="#fff";pen.fillText(name,x+8,y-18);
+  }
+  return {view,note,eye,sure,measured,data:out.toDataURL("image/jpeg",.88)};
 })()`;
 
 // A sheet of sixteen cameras around the current one, for a reviewer to pick the one whose
@@ -330,6 +368,9 @@ const streetScript=(id,heading)=>`(async()=>{
     return ray.intersectObjects(solid,false)[0]?.distance??Infinity;
   };
   const shots={street:[],near:[]};
+  // First the spots with ground under the feet: past the edge of the model the eye would sink to its
+  // lowest point and look at the pavement from below. A model without any ground takes the bare ones.
+  const spots=[[0,1],[3,1],[-3,1],[6,1],[-6,1],[0,.7],[0,1.5]],stands=[...spots,[3,.7],[-3,.7],[0,.5],...spots.map(q=>[...q,true])];
   for(let k=0;k<8;k++){
     const a=k*Math.PI/4,ox=Math.sin(a),oz=Math.cos(a),sx=oz,sz=-ox,out=reach+30;
     const east=ox*Math.cos(turn)-oz*Math.sin(turn),south=ox*Math.sin(turn)+oz*Math.cos(turn);
@@ -340,8 +381,9 @@ const streetScript=(id,heading)=>`(async()=>{
     }
     if(found.length<4)continue;
     const wall=found.sort((p,q)=>p-q)[found.length>>1];
-    for(const [kind,far] of Object.entries(${JSON.stringify(streetDistances)}))for(const [side,step] of [[0,1],[3,1],[-3,1],[6,1],[-6,1],[0,.7],[0,1.5]]){
+    for(const [kind,far] of Object.entries(${JSON.stringify(streetDistances)}))for(const [side,step,bare] of stands){
       const d=far*step,x=centre.x+ox*(wall+d)+sx*side,z=centre.z+oz*(wall+d)+sz*side,y=groundAt(x,z)+${standing};
+      if(!bare&&!levels(x,z).some(h=>Math.abs(h-groundAt(x,z))<.3))continue;
       let clear=Infinity;
       for(let i=0;i<8;i++)clear=Math.min(clear,first(x,y,z,Math.sin(i*Math.PI/4),0,Math.cos(i*Math.PI/4),3));
       if(clear<.7||first(x,y,z,-ox,.05,-oz,200)<d*.45)continue;
@@ -392,17 +434,38 @@ async function main(args){
   const place=(await loadRegistry()).find(p=>p.id===id);
   assert(place,`No landmark ${id}.`);
   const dir=path.join(root,"shots",id),refsIndex=path.join(dir,"refs","index.json"),matchFile=path.join(dir,"match.json");
+  const note=await readFile(path.join(root,"studio","landmarks",id+".md"),"utf8").catch(()=>""),sheet=hasSheet(note);
+  let rough;
+  if(opts.rough){
+    const problems=sheetProblems(note),cams=await readJson(path.resolve(opts.rough)),photos=[...new Set(Object.values(cams).map(c=>c.photo).filter(Boolean))];
+    assert(!problems.length,"The feature sheet comes before the rough model:\n  "+problems.join("\n  "));
+    assert(photos.length>=3,`${photos.length} photograph(s) in ${opts.rough}; the rough model is compared with at least three.`);
+    assert(await exists(refsIndex),`No shots/${id}/refs/index.json yet: npm run references -- ${id}.`);
+    const found=(await readJson(refsIndex)).photographs.filter(p=>p.file),own=readSheet(note).filter(r=>r.own),plain=u=>{try{return decodeURI(u);}catch{return u;}};
+    const pages=new Map(found.map(p=>[plain(p.page??""),p.file])),shown=new Set(own.flatMap(r=>r.photos.map(u=>pages.get(plain(u)))));
+    const loose=own.filter(r=>!r.photos.some(u=>pages.has(plain(u))));
+    assert(!loose.length,`No photograph on this machine for ${loose.map(r=>"★ "+r.feature).join(", ")}. Put it in shots/${id}/refs/ with its page in index.json, and look at it.`);
+    assert(photos.some(p=>shown.has(p)),"None of these cameras uses a photograph of what only this place has (★).");
+    const seen=new Set(await Promise.all(photos.map(async p=>createHash("sha256").update(await readFile(path.isAbsolute(p)?p:path.join(dir,"refs",p))).digest("hex"))));
+    assert(seen.size>=3,`${seen.size} different photograph(s); the rough model is compared with at least three.`);
+    rough={date:new Date().toISOString().slice(0,10),model:await version(place),photos};
+    opts.look=opts.rough;
+  }
   if(opts.look){
     const cams=await readJson(path.resolve(opts.look)),only=opts.only?.split(",").map(n=>n.trim()),folder=path.join(dir,"look"),made=[];
     const names=Object.keys(cams).filter(n=>!only||only.includes(n));
     assert(names.length,"No such camera. There are: "+Object.keys(cams).join(", "));
     for(const n of names)assert(/^[\w.-]+$/.test(n)&&[cams[n]?.at,cams[n]?.to].every(point),`Camera ${n}: a plain name, with at and to as [x, y, z].`);
+    for(const n of names)for(const [what,s] of Object.entries(cams[n].swatches??{}))
+      assert(cams[n].photo&&box(s?.photo)&&(s.model===undefined||box(s.model)),`Camera ${n}, swatch ${what}: needs a photo, and boxes as [left, top, width, height], each a fraction of its picture.`);
+    const colours=[];
     await mkdir(folder,{recursive:true});
     await withViewer(async viewer=>{
       for(const n of names){
-        const {photo,...exact}=cams[n],file=photo&&(path.isAbsolute(photo)?photo:path.join(dir,"refs",photo));
-        const r=await viewer.evaluate(roughScript(id,file?"data:image/jpeg;base64,"+(await readFile(file)).toString("base64"):emptyPhoto,{exact,trusted:true,caption:n+(photo?" · "+path.basename(photo):" · 沒有照片")}));
+        const {photo,swatches,...exact}=cams[n],file=photo&&(path.isAbsolute(photo)?photo:path.join(dir,"refs",photo));
+        const r=await viewer.evaluate(roughScript(id,file?"data:image/jpeg;base64,"+(await readFile(file)).toString("base64"):emptyPhoto,{exact,swatches,trusted:true,caption:n+(photo?" · "+path.basename(photo):" · 沒有照片")}));
         await writeFile(path.join(folder,n+".jpg"),png(r.data));made.push(r.data);
+        for(const [what,m] of Object.entries(r.measured??{}))colours.push({camera:n,what,why:swatches[what].why??"",...m,wrong:misplaced(m.photo,m.model,m.empty),...compareSwatch(m.photo,m.model)});
       }
       // One sheet, small enough to be read in one go.
       const sheet=await viewer.evaluate(`(async()=>{const list=${JSON.stringify(made)},w=900,h=Math.round(w/2/1.5)+40,c=document.createElement("canvas");
@@ -412,6 +475,26 @@ async function main(args){
       await writeFile(path.join(folder,"sheet.jpg"),png(sheet));
     });
     console.log(`shots/${id}/look/: ${names.join(", ")} and sheet.jpg`);
+    if(rough){
+      const match=await exists(matchFile)?await readJson(matchFile):blankMatch(id,(await readJson(refsIndex)).photographs.filter(p=>p.file));
+      match.sheet=true;match.rough={...rough,changed:match.rough?.changed??""};await writeFile(matchFile,JSON.stringify(match,null,2)+"\n");
+      console.log(`Compare them, correct the model, and write what you changed in shots/${id}/match.json, rough.changed.`);
+    }
+    if(colours.length){
+      await writeFile(path.join(folder,"colours.json"),JSON.stringify(colours,null,2)+"\n");
+      const hex=c=>"#"+c.rgb.map(v=>v.toString(16).padStart(2,"0")).join("");
+      console.log("\nColours, photograph → model. Check on the pictures that each pink box holds only that material, and that both are in the sun or both in shade.");
+      for(const c of colours)console.log(c.wrong?`  MOVE  ${c.camera} · ${c.what}  ${c.wrong}`:`  ${c.notes.length?c.large&&!c.why?"FIX ":"look":"ok  "}  ${c.camera} · ${c.what}  ${hex(c.photo)} → ${hex(c.model)}  ${c.notes.join("；")||"接近"}${c.why?`（說明：${c.why}）`:""}`);
+      // Kept for the public 差異清單: the latest measurement of each material, with its model.
+      if(await exists(matchFile)){
+        const match=await readJson(matchFile),key=await version(place),usable=colours.filter(c=>!c.wrong);
+        match.colours=[...(match.colours??[]).filter(old=>!colours.some(c=>c.what===old.what)),
+          ...usable.map(c=>({what:c.what,photo:cams[c.camera].photo,from:hex(c.photo),to:hex(c.model),gap:c.notes.join("；"),large:c.large,why:c.why,model:key}))];
+        await writeFile(matchFile,JSON.stringify(match,null,2)+"\n");
+      }
+      const left=colours.filter(c=>c.large&&!c.why&&!c.wrong).length;
+      if(left)console.log(`\n${left} large gap(s): correct the material, or say in that swatch's "why" what makes the photograph differ.`);
+    }
     return;
   }
   if(!await exists(refsIndex)){
@@ -434,21 +517,56 @@ async function main(args){
   const problems=checkMatch(match,index.map(p=>p.file));
   if(problems.length){console.error("shots/"+id+"/match.json:\n  "+problems.join("\n  "));process.exitCode=1;return;}
 
+  if(sheet){
+    match.sheet=true;
+    const problems=sheetProblems(note,{done:true});
+    assert(match.rough,`No rough comparison yet. Before the detail goes on: npm run match -- ${id} --rough cams.json (three photographs or more).`);
+    assert(match.rough.changed?.length>=6,`Write in shots/${id}/match.json, rough.changed, what comparing the rough model with the photographs made you change.`);
+    assert(match.rough.model!==await version(place),"The model is still the one from the rough comparison. Correct it and build the detail first.");
+    assert(!problems.length,"Go through your own feature sheet before a reviewer looks:\n  "+problems.join("\n  "));
+  }
+  if(opts.answer){
+    const next=applyAnswer(match,await readJson(path.resolve(opts.answer)),await version(place)),still=checkMatch(next,index.map(p=>p.file));
+    assert(!still.length,"The answer cannot be used as it is:\n  "+still.join("\n  "));
+    await writeFile(matchFile,JSON.stringify(next,null,2)+"\n");
+    const left=next.findings.map((f,i)=>({...f,n:i+1})).filter(f=>f.status==="open");
+    console.log(`Round ${next.round} by ${next.reviews.at(-1).reviewer} is in shots/${id}/match.json. Still open: ${left.length}.`);
+    for(const s of ["severe","moderate","minor"])for(const f of left.filter(f=>f.severity===s))console.log(`  #${f.n} ${s} ${f.aspect} · ${f.part} (${f.photo})\n     now: ${f.model}\n     fix: ${f.fix}`);
+    console.log("For studio/ledger.json: "+JSON.stringify({likeness:next.reviews.at(-1).likeness??null,review:Object.fromEntries(["severe","moderate","minor"].map(s=>[s,next.findings.filter(f=>f.severity===s&&f.raised===next.round).length]))}));
+    const bad=Object.entries(next.reviews.at(-1).verdicts).filter(([,v])=>v.verdict==="fail"||v.verdict==="unknown");
+    if(bad.length)console.log("  Not pass: "+bad.map(([a,v])=>`${a} ${v.verdict}`).join(", "));
+    return;
+  }
   if(opts.note){
     assert(match.findings?.length,"match.json has no findings yet. The independent reviewer fills them first.");
     const unseen=unjudged(match);
     assert(!unseen.length||!match.reviews.at(-1)?.reviewer,`Nobody has said whether these photographs show this place: ${unseen.join(", ")}. The reviewer opens shots/${id}/match/contact.jpg and sets photos.<file>.relevant to true or false; the newest street photographs matter most.`);
+    const key=await version(place),measured=(match.colours??[]).filter(c=>c.model===key);
+    assert(measured.length>=measuredLeast,`${measured.length} material(s) measured on this version of the model; the ${measuredLeast} largest are needed. Put "swatches" in the cameras of --look (studio/QUALITY.md「量色」).`);
+    match.colours=measured;
+    if(opts.since){
+      const last=match.reviews.at(-1);assert(last?.reviewer,"No review yet, so there is nothing to be since.");
+      if(/^只改地圖/.test(opts.since))assert(last.viewer&&last.viewer===await viewerPrint(place),"The model in the viewer is not the one that was reviewed, so this is more than a change on the map. Name the differences fixed (#3 #7), or have it reviewed again.");
+      else{
+        const named=[...opts.since.matchAll(/#(\d+)/g)].map(m=>Number(m[1])),wrong=named.filter(n=>match.findings[n-1]?.status!=="addressed"),now=(await viewerState(place)).size;
+        assert(named.length,'Name the differences fixed since the review: --since "#3 #7".');
+        assert(!wrong.length,`Not marked addressed in match.json: ${wrong.map(n=>"#"+n).join(", ")}. A difference that was kept or already confirmed does not explain a changed model.`);
+        assert(!resized(last.size,now)||named.some(n=>match.findings[n-1].aspect==="massing"),`The model was ${last.size?.join(" × ")} m when it was reviewed and is ${now.join(" × ")} m now, and none of these differences is about its size. Have it reviewed again.`);
+      }
+      match.delivered={model:key,why:opts.since};await writeFile(matchFile,JSON.stringify(match,null,2)+"\n");
+    }
     const old=outdated(match);
     assert(!old.length,`Round ${match.reviews.at(-1)?.round} rests on pictures of an older model: ${old.join(", ")}. Run npm run match -- ${id} --only ${old.map(f=>f.slice(0,-4)).join(",")} and have them looked at.`);
     const notePath=path.join(root,"studio","landmarks",id+".md");
     const text=await readFile(notePath,"utf8");
     const written=withSection(text,noteSection(match,index));
     await writeFile(notePath,written);
-    try{readDiffs(written,await version(place));}catch(error){console.log("Not ready to deliver yet. "+error.message);}
+    try{readDiffs(written,await version(place),{sheet});}catch(error){console.log("Not ready to deliver yet. "+error.message);}
     const left=match.findings.filter(f=>["open","addressed"].includes(f.status)),severe=left.filter(f=>f.severity==="severe").length,moderate=left.filter(f=>f.severity==="moderate").length;
     console.log(`studio/landmarks/${id}.md: 差異清單 written, ${match.findings.length} rows, round ${match.round}. Not settled: ${severe} severe, ${moderate} moderate, ${left.length-severe-moderate} minor.`);
     if(!match.reviews.find(r=>r.round===match.round)?.reviewer)console.log(`Round ${match.round} has not been reviewed yet.`);
     else if(severe&&match.round>=2)console.log("Severe differences remain after two rounds. Stop here, write in 現況 what stands in the way, and leave it to the maintainer.");
+    else if(sheet&&!severe)console.log(`Fix or keep the moderate ones, compare each with its photograph again, mark them, then --note --since "#…". No second round is needed.`);
     else if(severe+moderate)console.log(`Fix them together, look at the result yourself, mark them addressed, set round to ${match.round+1} and run npm run match -- ${id}.`);
     else if(left.length)console.log("Minor differences do not need another round.");
     return;
@@ -531,10 +649,18 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
   const chosen=picked.map(f=>byFile.get(f)).filter(Boolean),guessed=[];
   if(!marked)console.log("No photograph is marked relevant in match.json yet. Using the ones that name this place and the newest taken beside it;\n"+
     "look at shots/"+id+"/match/contact.jpg and mark photos.<file>.relevant true or false, then run again.\n");
+  // A wrong plan is the dearest mistake: everything measured on it has to be done again, and a reviewer who compares
+  // pictures cannot see it. Ymt-police stood 2.3 to 3.4 m off through two reviews.
+  if(match.round===1&&!opts["no-plan"]&&!match.plan){
+    const seen=(await readdir(dir)).some(f=>/^aerial.*\.png$/.test(f));
+    assert(seen,`Check the plan before a reviewer looks at the walls: npm run aerial -- ${id}, and compare each front with the orthophoto. `+
+      `Where there is none to compare with (a bridge deck, an interior), say so: npm run match -- ${id} --no-plan "<reason>".`);
+    match.plan="orthophoto";
+  }else if(opts["no-plan"])match.plan="not compared: "+opts["no-plan"];
   if(match.round>2)console.log(`Round ${match.round}: two rounds is the usual limit. If a severe difference is still there, stop and leave it to the maintainer.\n`);
 
   const key=await version(place),eye={street:0,near:0,views:0},began=Date.now();
-  openRound(match,key,eye);
+  openRound(match,key,eye);{const {print,size}=await viewerState(place);Object.assign(match.reviews.at(-1),{viewer:print,size});}
   await withViewer(async viewer=>{
     for(const [kind,sheet] of Object.entries(await viewer.evaluate(streetScript(id,place.heading)))){
       eye[kind]=sheet.count;
@@ -578,10 +704,19 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
   if(!eye.street&&!eye.near&&!eye.views)console.log("No place to stand was found round this model. Register a view near 1.6 m (detailViews and views) and set hint.view on a photograph taken there.");
   await save();
   await writePage(dir,place,match,index,key);
+  const pages=await layOut(out,match),desk=await serve(out,0),table=await openPage();
+  try{
+    await table.goto(desk.url+"contact.jpg");
+    for(const page of pages)await writeFile(path.join(out,page.file),png(await table.evaluate(pageScript(page))));
+  }finally{await table.close();await desk.close();}
+  const guide=file=>readFile(path.join(root,"studio",file),"utf8");
+  const briefFile=`brief-r${match.round}.md`;
+  await writeFile(path.join(out,briefFile),briefText({place,match,prompt:await guide("prompts/photo-match-reviewer.md"),
+    standard:section(await guide("QUALITY.md"),"## 通用標準"),pages:[...(match.round===1?["contact.jpg"]:[]),...pages.map(p=>p.file)]}));
   console.log(`\nshots/${id}/match.html · round ${match.round}, ${chosen.length} photograph(s) and ${eye.street+eye.near} pictures from standing height in ${((Date.now()-began)/1000).toFixed(0)} s. The page keeps the other photographs from their earlier round.
 Roughly the same side is enough.${guessed.length?` Nobody has checked the side of ${guessed.join(", ")}: look at each, set hint.view (or hint.at and hint.to, or hint.bearing and hint.distance) so that both show the same part, then --only those.`:""}
-Look at the page yourself against your 事實清單 first. Then hand it to a reviewer who did not build the model, with studio/prompts/photo-match-reviewer.md;
-the answer goes into shots/${id}/match.json (round ${match.round}), then npm run match -- ${id} --note.`);
+Look at the page yourself against your own note first. Then give a reviewer who did not build the model shots/${id}/match/${briefFile} and nothing else.
+Its answer: npm run match -- ${id} --answer <file.json>, then npm run match -- ${id} --note.`);
 }
 
 async function writePage(dir,place,match,index,key){

@@ -4,14 +4,14 @@
 
 ## 一個地標由甚麼組成
 
-**一個地標就是一個資料夾 `src/landmarks/<id>/`。** 網站只讀這個資料夾中的模型腳本。原創離線重建腳本與工法表在 `studio/`。見[混合建模](../studio/HYBRID.md)。
+**一個地標就是一個資料夾 `src/landmarks/<id>/`。** 網站只讀這個資料夾中的模型腳本。離線重建腳本和工作筆記在 `studio/`，見 [Blender 構件](../studio/PLAYBOOK.md#blender-構件)。
 
 | 東西 | 位置 | 作用 |
 |---|---|---|
 | 登記資料 | `src/landmarks/<id>/landmark.json` | 名稱、位置、尺度、來源、視角按鈕、生成器名稱，見下面「登記欄位」 |
 | 遠景腳本 | `src/landmarks/<id>/*.js` | 地圖遠景模型要用的生成器。地標進入畫面前才下載。其中一個定義 `window.<builder>` |
 | 近景腳本 | `src/landmarks/<id>/close/*.js` | 只有地圖近景和單體檢視才用的部分：大量數據、室內、雕塑等。訪客走近或點開時才下載 |
-| 來源與說明 | `src/landmarks/<id>/sources.json`、`sources.md`、`about.md` | 頁面不載入。`npm run index` 把它們匯成 `research/sources.json`、`research/SOURCES.md` 和 `docs/landmark-notes.md`，見 `tools/research-index.mjs` |
+| 舊的來源說明 | `src/landmarks/<id>/sources.json`、`sources.md`、`about.md` | 頁面不載入。較早的地標才有；新地標的來源寫在 `landmark.json` 和工作筆記 |
 | 縮圖 | `src/thumbs/<id>.png` | 目錄裏的小圖 |
 | 工作筆記 | `studio/landmarks/<id>.md` | 來源、尺寸依據、驗收記錄。截圖只放連結，見 AGENTS.md「底線」 |
 
@@ -23,6 +23,15 @@
 | `src/architectural-finishes.js`、`src/landmark-parts.js`、`src/map-batching.js`、`src/boc-map-lod.js` | 共用表面、構件、合批和近景切換 |
 | `src/shared/` | 幾個地標共用的輔助函數，例如九龍的街道構件、反光水面；`props/` 是樹和巴士等[共用街道道具](props.md)，按需載入，不在共用包裏 |
 | `src/districts/` | 中環和尖沙咀兩個街區，由成員地標組成 |
+| `src/districts/ground/`、`streets.js` | 地標之間的街面：瀝青、行車線、安全島、鋪地和海水。拉近到 14.6 級以上才下載，見[街面](#街面) |
+
+## 街面
+
+地標之間的馬路和海濱由 `src/districts/streets.js` 登記，每一片有中心點和範圍，邊緣淡入底圖。資料由 `npm run ground -- <id> <overpass.json> <經度> <緯度>` 從 OpenStreetMap 的記錄轉成，車道數、單雙程、安全島、斑馬線和高架路都照記錄；沒有車道數的路按等級估計闊度。`surface.js` 把整片畫成一個網格、一次繪製，紋理由着色器按米計算，不用貼圖。高架路的高度和柱位是估計。
+
+同一片還可以有簡化街區樓和街樹，見 [blocks.md](blocks.md)。`blocks` 範圍內的底圖樓會收起，換上這些樓。行人天橋見 [walkways.md](walkways.md)。
+
+街面比地標自己的地面低約 0.4 米，所以地標畫了自己的前庭時會蓋住它，不用另外挖空。
 
 ## 按需載入
 
@@ -51,9 +60,9 @@
 | `drawCalls` | 按 `app.js` 的方式合批之後剩下的網格數，大致等於每幀的繪製次數 | 150 |
 | `scriptKB` | 資料夾根的腳本大小，也就是地圖要下載的部分 | 100 |
 
-已登記的地標可以比記錄多 10%（至少 2,000 面、5 次繪製、4 KB），小修改不用動預算。超出時，先把細節移到近景模型（`"mapExterior"`，腳本放 `close/`），它只在拉近時建，同一時間電腦最多四個、手機最多兩個。遠景確實需要時，用 `npm run budget -- --write <id>` 記下新數字，並在 PR 裏說明理由；預算檔的改動在 PR 的差異裏一眼可見。地標變輕了也可以這樣把預算降下來。
+已登記的地標可以比記錄多 10%（至少 2,000 面、5 次繪製、4 KB），小修改不用動預算。超出時，先把細節移到近景模型（`"mapExterior"`，腳本放 `close/`），它只在拉近時建，同一時間電腦最多八個、手機最多兩個。遠景確實需要時，用 `npm run budget -- --write <id>` 記下新數字，並在 PR 裏說明理由；預算檔的改動在 PR 的差異裏一眼可見。地標變輕了也可以這樣把預算降下來。
 
-近景模型（地圖近景 `"mapExterior"` 和單體）同一時間最多建四個（手機兩個），可以比遠景細得多，但拉近時手機要即時建好和畫出它。`npm test` 量兩者中較大的一個的三角面（實例逐個計），超過 60 萬只會提示、不會報錯：面數和還原度關係不大。看到提示時，先找可以改成實例、或近看也看不到的重複細節，把細節放到材質與紋理（見[真實感](realism.md)）。`npm run budget` 的 close 欄列出這個數字。
+近景模型（地圖近景 `"mapExterior"` 和單體）同一時間最多建八個（手機兩個），可以比遠景細得多，但拉近時手機要即時建好和畫出它。`npm test` 量兩者中較大的一個的三角面（實例逐個計），超過 60 萬只會提示、不會報錯：面數和還原度關係不大。看到提示時，先找可以改成實例、或近看也看不到的重複細節，把細節放到材質與紋理（見[真實感](realism.md)）。`npm run budget` 的 close 欄列出這個數字。
 
 `scriptKB` 只計地標自己的資料夾；放進 `src/shared/` 的程式每位訪客都要下載，屬於共用程式，要在 PR 裏單獨說明（`npm run ready` 會把它列出來）。`npm run budget` 列出全部地標和總量。數字在 Node 裏量，不經瀏覽器；實際幀率還受畫面上可見的部分、細小構件的距離剔除和設備影響。
 
@@ -89,6 +98,7 @@
 | `builtBy` | 建議 | 建模者署名，顯示在單體檢視。填貢獻者希望顯示的名字或帳號；由 agent 代做時向貢獻者問清楚，不要自己編 |
 | `azimuth` | 是 | 單體檢視開啟時的水平角，弧度 |
 | `focusZoom`、`pinBearing` | 是 | 在地圖上選中時的縮放級別和方位角。`pinCoordinates` 可另指定鏡頭中心 |
+| `focusFrom` | 否 | 窄街上的樓用：選中時鏡頭放在街道上空的 `eye`（[x, z, 離地高度]），望向 `look`（[x, z]），單位是地標自己的米，免得被對面的樓擋住。沿街斜看 25 至 30 米、高約 20 米，可以看到地面至約 18 米；平面圖模式仍用上一行 |
 | `views` | 否 | 單體檢視的按鈕，`[["id", "標籤"], …]`。鏡頭參數在生成器的 `detailViews` |
 | `viewAngles` | 否 | 不想在生成器寫完整鏡頭時，只調整某個視角的預設取景：`{"north": {"theta": 3.14, "phi": 1.55}}`。可用 `theta`、`phi`、`target`（三個數）、`distance`（給了就用人眼高度的鏡頭）、`fieldOfView`、`spanByHeight`（取景高度為模型高度的倍數）。生成器的 `detailViews` 有同一視角時以它為準 |
 | `viewerLight` | 否 | 單體檢視的光影，見下面「單體檢視的光影」 |
@@ -107,11 +117,13 @@
 
 ### 單體檢視的光影
 
+燈光和陰影都在 `src/studio-light.js`，單體檢視、`match`、`compare`、`inspect` 和縮圖共用，所以對照圖就是訪客看到的樣子。
+
 `viewerLight` 是一個物件，不給就用預設：陰影跟隨 `shadows`，光源對準原點。
 
 | 設定 | 說明 |
 |---|---|
-| `study` | `true` 時用建築研究光：陰影開啟，陰影範圍和光源跟着當前視角取景。夜景、燈光示意和屏幕類視角（`night`、`media`、`show`、`portal` 等，見 `app.js` 的 `unshadowedViews`）自動關掉陰影。大多數建築用這個 |
+| `study` | `true` 時用建築研究光：陰影開啟，陰影範圍和光源跟着當前視角取景。夜景、燈光示意和屏幕類視角（`night`、`media`、`show`、`portal` 等，見 `studio-light.js` 的 `unshadowed`）自動關掉陰影。大多數建築用這個 |
 | `shadowViews` 或 `noShadowViews` | 只在列出的視角開陰影，或在列出的視角關陰影 |
 | `bias` | 陰影偏移，預設 0.046；出現條紋或陰影脫離時調整 |
 | `reach`、`near`、`far` | 陰影範圍（米）。可以是一個數，或按視角給：`{"*": 47, "garden": 144}`，`*` 是其餘視角 |
@@ -135,8 +147,8 @@
 做法：
 
 1. 用 `const hk=window.makeHKFinishes(root,detail)` 取得表面效果。石材分縫 `hk.masonry`、反射玻璃 `hk.glass`、金屬光澤 `hk.satin`、接觸陰影 `hk.contact` 中，只有玻璃在三種模型都生效，其餘只在後兩種模型生效；遠景模型用同一個材質的純色頂替，所以材質本身的顏色要選對。
-2. 玻璃用 `hk.glass("名稱", 材質, …)` 登記，三種模型用同一個名稱。遠景模型的玻璃同樣有反射：深色玻璃沒有天空可照時會變成一片黑，而地圖同時只能換上四棟完整外觀（手機兩棟），其餘的都靠遠景模型。玻璃反射的是一幅白天的天空，所以單體檢視若有夜景視角，要在切到夜景時把 `hk.strength.value` 調低（例如 0.15），否則玻璃會在夜裏發亮。
-3. 在 `landmark.json` 寫 `"closeUp": [米數, 30, 78]`。這個米數在畫面上超過後兩個像素值時，地圖依次備好並換上完整外觀。單棟建築用它最寬一側的寬度；院落、屋邨這類大範圍的地標用其中一個立面的寬度（一般不超過 60 米），否則整片範圍還很小的時候就會換上完整模型，白費工夫。沒有這一項，地標永遠停留在遠景模型。
+2. 玻璃用 `hk.glass("名稱", 材質, …)` 登記，三種模型用同一個名稱。遠景模型的玻璃同樣有反射：深色玻璃沒有天空可照時會變成一片黑，而地圖同時只能換上八棟完整外觀（手機兩棟），其餘的都靠遠景模型。玻璃反射的是一幅白天的天空，所以單體檢視若有夜景視角，要在切到夜景時把 `hk.strength.value` 調低（例如 0.15），否則玻璃會在夜裏發亮。
+3. 在 `landmark.json` 寫 `"closeUp": [米數, 30, 78]`。這個米數在畫面上超過後兩個像素值時，地圖依次備好並換上完整外觀；電腦按這兩個值的六成提早換。腳本更早就開始下載，放大途中就會建好、先編譯，再用約 0.4 秒淡入，所以兩份模型的輪廓和大面顏色要一致，否則淡入時會看到重影。狹長的地標（碼頭、長廊）另用 `root.userData.lodPath=[[x,z],…]` 沿全長量距離，不要只量正中。單棟建築用它最寬一側的寬度；院落、屋邨這類大範圍的地標用其中一個立面的寬度（一般不超過 60 米），否則整片範圍還很小的時候就會換上完整模型，白費工夫。沒有這一項，地標永遠停留在遠景模型。
 4. 只用 `detail==="map"` 來省略東西。不要用它來省略入口、門洞、招牌這類在街上一眼看得見的部分的形體，只省略它們的細部。
 
 `npm run inspect` 會分別建這三個模型並比較面數，檢查 `closeUp` 是否存在，並拍一張貼近地面的地圖截圖 `map-close.png`（用 `?alone=<id>` 只載入該地標，以免窄街裏的鄰樓遮擋。普通地圖和手機截圖仍須保留鄰樓），用來和 `viewer.png` 對照。這只是正面一個角度：其他幾面用 `#@經度,緯度,縮放,方位,俯仰` 的連結自己去看。
@@ -163,6 +175,7 @@
 |---|---|
 | `hk.far`、`hk.atlas` | 目前是否為地圖遠景、地圖近景。用來決定省略甚麼 |
 | `hk.glass(name,material,amount,height,pitch)` | 讓一個材質成為會反射天際線的玻璃。`name` 在遠近兩版要一致 |
+| `hk.sky(material,{low,high,share,vary,pitch,floor,offset,rise})` | 只映出雲和天空的鍍膜玻璃幕牆，逐塊深淺不同，三種模型都生效。照片裏玻璃沒有映出樓宇時用它，不用 `hk.glass`。`low`、`high` 是照片裏玻璃最深和最淺的顏色，`pitch`、`floor` 是一塊玻璃的闊和高（米），`offset` 把分格對齊牆的起點，`rise` 讓高處較亮 |
 | `hk.satin(material,weight)` | 拉絲金屬的柔和反光 |
 | `hk.masonry(material,width,height,type)` | 按米制排板的石材或磚面 |
 | `hk.tiles(material,width,course)` | 瓦面：按坡向分行，每塊有筒瓦的圓、搭接陰影和深淺差 |
@@ -199,13 +212,20 @@ MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供，授權文件見 `src
 | `npm run compare -- <id> <照片> --bearing <度> --distance <米>` | 從攝影者的位置渲染模型，與照片並排和疊合。不帶參數會列出全部選項 |
 | `npm run references -- <id>` | 從維基共享資源、維基數據和維基百科取回照片、已登記的事實和條目全文，存到 `shots/<id>/refs/`。筆記、`sources.json` 和 `landmark.json` 引用過的維基共享資源照片一定會取回，不受數量上限限制；並給每張有拍攝位置的照片備好 `compare` 命令 |
 | `npm run context -- <id>` | 列出 OpenStreetMap 在地標周圍記錄的入口、街道、車站、樓梯、樹、街燈和鄰樓，位置換算成模型座標，完整資料存到 `shots/<id>/context.json` |
+| `npm run aerial -- <id> [--at x,z --span 米]` | 把地政總署正射影像轉到模型座標，加米格，疊上地標引用的 OpenStreetMap 輪廓（紅線）和模型（青點），存到 `shots/<id>/aerial.png`。只供核對，不提交 |
 | `npm run thumb -- <id>` | 生成目錄縮圖（160 × 160，透明底） |
 | `npm run outline -- <OSM way 編號或網址>` | 從 OpenStreetMap 輪廓算出中心座標、朝向、各面朝向、寬度和以米計的輪廓點 |
 | `npm run outline -- "<名稱或地址>"` | 在 OpenStreetMap 搜尋，列出候選的 way 編號 |
 | `npm run outline -- <way> --in <id>` | 把鄰樓、庭院或街道的輪廓換算到某個地標的座標系 |
+| `npm run inspect -- <id> --quick` | 只量度和拍六向圖，約 5 秒，改模型途中用 |
 | `npm run inspect -- --all` | 量度全部地標並列出警告，不截圖 |
-| `npm run studio -- find｜show｜init｜check｜review` | 查詢和檢查[經驗庫](../studio/EVOLUTION.md) |
-| `npm run studio -- notes [id]` | 檢查工作筆記：證據有連結、每項事實有出處和是否符合 |
+| `npm run pulls`（維護者） | 看輪到誰、一次檢查幾個 PR、合併後收尾，見[發佈](publishing.md#審閱-pr) |
+| `npm run studio -- find｜show｜check｜review` | 查詢和檢查[經驗記錄](../studio/PLAYBOOK.md#記下經驗) |
+| `npm run plan -- <id> [--done]` | 檢查特徵表：尺寸、出處、有日期的照片、這裏獨有的特徵；`--done` 連結果一起查 |
+| `npm run match -- <id>` | 地標和實景照片並排，見[獨立複核](../studio/QUALITY.md#獨立複核) |
+| `npm run street -- <views.json>` | 街區和實景照片並排；`--open` 在本機走進去看，`--look` 換角度 |
+| `npm run ledger` | 每件工作用了多少時間和 token、錯在哪裏 |
+| `npm run studio -- notes [id]` | 檢查工作筆記 |
 | `npm test` | 檢查登記資料、每個地標按層能否建出模型、遠景層有沒有多餘腳本、倉庫裏有沒有截圖或過大的檔案，以及工具本身 |
 | `npm run build` | 打包成 `site/` |
 

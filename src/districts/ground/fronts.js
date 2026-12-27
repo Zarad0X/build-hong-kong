@@ -12,20 +12,27 @@ window.buildStreetFronts=function(id,eye,shown){
   const pick=a=>a[Math.floor(rand()*a.length)];
   const street=(s,d)=>[origin[0]+s*tx+d*tz,origin[1]+s*tz-d*tx];
   // What a surface is: the shader reads this number.
-  const KIND={plaster:0,metal:1,tile:2,cloth:3,shutter:4,glass:5,fan:6,grille:7,goods:8,stone:9,lamp:10,curtain:11,slats:12,patch:13,room:14,pebble:15,paint:16,rubber:16,shade:17,asphalt:18,panel:19};
+  const KIND={plaster:0,metal:1,tile:2,cloth:3,shutter:4,glass:5,fan:6,grille:7,goods:8,stone:9,lamp:10,curtain:11,slats:12,patch:13,room:14,pebble:15,paint:16,rubber:16,shade:17,asphalt:18,panel:19,mark:20};
   const sheet=()=>({pos:[],nor:[],col:[],info:[],uv:[],index:[]}),big=sheet(),small=sheet(),veil=sheet(),signs={pos:[],nor:[],uv:[],glow:[],index:[]};
   let seed=1;const rand=()=>{seed=Math.imul(seed^seed>>>15,2246822519)+0x9e3779b9|0;const v=Math.imul(seed^seed>>>13,3266489917);return ((v^v>>>16)>>>0)/4294967296;};
 
-  // ---- A painted sheet for every sign and plate, packed in rows. ----
-  const W=2048,H=2048,PX=78,canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;const ctx=canvas.getContext("2d");
-  let rowX=4,rowY=4,rowH=0;
+  // ---- A painted sheet for every sign and plate, packed on shelves. It starts as a square and grows downwards when it is
+  // full, so that more signs never mean blurred ones; heights are kept in dots until the last sign is painted. ----
+  const W=2048,PX=78,TALL=8192,canvas=document.createElement("canvas");canvas.width=canvas.height=W;const ctx=canvas.getContext("2d");
+  const shelves=[];let below=4;
   const SANS='"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif',KAI='"Kaiti TC","STKaiti","KaiTi","Noto Serif TC",serif',LATIN='"Helvetica Neue",Arial,sans-serif',SERIF='"Times New Roman",Georgia,serif';
   function paint(w,h,draw,px=PX){
     const pw=Math.min(W-8,Math.max(8,Math.round(w*px))),ph=Math.min(700,Math.max(8,Math.round(h*px)));
-    if(rowX+pw+4>W){rowX=4;rowY+=rowH+6;rowH=0;}if(rowY+ph>H)throw new Error("The sign sheet of "+id+" is full");
-    const x=rowX,y=rowY;rowX+=pw+6;rowH=Math.max(rowH,ph);
+    // The lowest shelf it fits on; otherwise a new one.
+    let shelf=null;for(const r of shelves)if(r.high>=ph&&r.x+pw+4<=W&&!(shelf?.high<=r.high))shelf=r;
+    if(!shelf){shelves.push(shelf={x:4,y:below,high:ph});below+=ph+6;}
+    if(shelf.y+shelf.high+4>canvas.height){
+      if(below>TALL)throw new Error("The sign sheet of "+id+" is full");
+      const old=document.createElement("canvas");old.width=W;old.height=canvas.height;old.getContext("2d").drawImage(canvas,0,0);canvas.height=Math.min(TALL,Math.ceil(below/512)*512);ctx.drawImage(old,0,0);
+    }
+    const x=shelf.x,y=shelf.y;shelf.x+=pw+6;
     ctx.save();ctx.beginPath();ctx.rect(x-2,y-2,pw+4,ph+4);ctx.clip();ctx.translate(x,y);ctx.textAlign="center";ctx.textBaseline="middle";draw(ctx,pw,ph);ctx.restore();
-    return [x/W,1-(y+ph)/H,(x+pw)/W,1-y/H];
+    return [x/W,-y-ph,(x+pw)/W,-y];
   }
   // One line of lettering, squeezed to fit: [text, x, y, size, colour, {kai, latin, serif, weight, fit, up, left}], in shares of the board.
   function letter(c,w,h,[text,x,y,size,ink,o={}]){
@@ -246,7 +253,7 @@ window.buildStreetFronts=function(id,eye,shown){
   S.trolley=(s,d,turn,h=1.15)=>{const f=at(s,d,turn),o={colour:"4c4a48",sides:5};for(const x of [.25,.75])f.pipe([[x,.05,.32],[x,h,.10]],.018,o);for(const k of [.1,.3,.5,.7,.9,1])f.pipe([[.25,.05+(h-.05)*k,.32-.22*k],[.75,.05+(h-.05)*k,.32-.22*k]],.013,o);for(const x of [.3,.7])f.box(x-.03,x+.03,.10,.26,.26,.42,{colour:"2c4e86",small:true,skip:"",kind:"paint"});};
   S.board=(s,d,turn,draw,{w=.6,h=1.1}={})=>{const f=at(s,d,turn),r=paint(w,h,draw,70);stick([f.P(.5-w/2,.06,.18),f.P(.5+w/2,.06,.18),f.P(.5+w/2,h,.02),f.P(.5-w/2,h,.02)],f.N(0,0,1),r,0);face(small,[f.P(.5-w/2,.06,.17),f.P(.5+w/2,.06,.17),f.P(.5+w/2,h,.01),f.P(.5-w/2,h,.01)],f.N(0,0,-1),{colour:"8b7a5c"});blot(s,d,.4);};
   // Marks on the ground, all in street metres: a line, a filled shape, an iron cover.
-  const ground=(p,c,o={})=>face(VEIL.has(o.kind)?veil:big,p.map(([s,d])=>{const [x,z]=street(s,d);return [x,o.y??.014,z];}),[0,1,0],{kind:"paint",colour:c,dirt:1,...o,uv:p});
+  const ground=(p,c,o={})=>face(VEIL.has(o.kind)?veil:big,p.map(([s,d])=>{const [x,z]=street(s,d);return [x,o.y??.014,z];}),[0,1,0],{kind:"mark",colour:c,dirt:1,...o,uv:p});
   S.line=(s0,d0,s1,d1,c="d9d7cf",wide=.1)=>{const l=Math.hypot(s1-s0,d1-d0),n=[-(d1-d0)/l*wide/2,(s1-s0)/l*wide/2];ground([[s0+n[0],d0+n[1]],[s1+n[0],d1+n[1]],[s1-n[0],d1-n[1]],[s0-n[0],d0-n[1]]],c,{y:.032});};
   S.area=ground;
   S.cover=(s,d,w=.6,l=.6)=>ground([[s-l/2,d-w/2],[s+l/2,d-w/2],[s+l/2,d+w/2],[s-l/2,d+w/2]],"4a4744",{kind:"grille",y:.018});
@@ -309,7 +316,7 @@ window.buildStreetFronts=function(id,eye,shown){
         else if(k<13.5){float e=n3(g*vec2(1.0,.34))*.75+n1(g*4.3)*.17+n1(g*17.)*.08;hkAlpha=smoothstep(.34,.60,e)*.72;vec2 b=p/vec2(.23,.075);b.x+=.5*mod(floor(b.y),2.);float j=max(line(b.x,.03,fwidth(b.x)),line(b.y,.07,fwidth(b.y)));c*=.62+.5*fine+.2*h1(floor(b));c=mix(c,vec3(.30,.27,.23),j*.35*step(c.b*1.35,c.r));}
         else if(k<14.5){c*=.62+.28*n3(p*1.3)+.1*fine;hkGlow=c*.36*lit;}
         else if(k<15.5){float a=n1(p*52.)*.6+n1(p*95.)*.4;c*=mix(1.,.55+.9*a,smoothstep(.03,.006,px));c*=.86+.2*broad;c*=1.-dirt*.3*smoothstep(.15,.5,run);}
-        else if(k<16.5){c*=.84+.2*broad;c*=1.-dirt*.35*smoothstep(.45,.8,n3(g*3.3));if(vOut.y>.9&&n3(g*5.)+.25*n1(g*23.)>.80)discard;rough=.7;}
+        else if(k<16.5||k>19.5){c*=.84+.2*broad;c*=1.-dirt*.35*smoothstep(.45,.8,n3(g*3.3));if(k>19.5&&n3(g*5.)+.25*n1(g*23.)>.80)discard;rough=.7;}   // only marks on the road wear through
         else if(k<17.5){float a=vInfo.z>.8?1.-smoothstep(.15,1.,length(p)):p.y*p.y;hkAlpha=a*.55;return vec3(.012);}
         else if(k>18.5){vec2 q=p/vec2(.56,1.93);float j=max(line(q.x,.022,fwidth(q.x)),line(q.y,.007,fwidth(q.y)));c*=.93+.08*broad+.04*fine;c*=.965+.06*h1(floor(q+.5));c=mix(c,c*vec3(.62,.58,.52),j*.75);c*=1.-dirt*(.34*smoothstep(.2,.55,run)+.15*low*fine);rough=.5;hkGloss=.03;}   // tall tiles, .56 by 1.93 m
         else{c*=.85+.3*n3(p*1.6)+near*.35*(h1(floor(p*130.))-.5);hkAlpha=.62;rough=.95;}
@@ -331,11 +338,11 @@ window.buildStreetFronts=function(id,eye,shown){
   board.customProgramCacheKey=()=>"hk-front-signs";
   board.onBeforeCompile=s=>{s.uniforms.hkIn=shown;s.vertexShader="attribute vec2 glow;varying vec2 vGlow;\n"+s.vertexShader.replace("#include <project_vertex>","vGlow=glow;\n#include <project_vertex>");
     s.fragmentShader="varying vec2 vGlow;uniform float hkIn;\n"+s.fragmentShader.replace("#include <map_fragment>","#include <map_fragment>\nvec3 hkInk=diffuseColor.rgb;diffuseColor.rgb*=vGlow.x;").replace("#include <opaque_fragment>","outgoingLight+=hkInk*vGlow.y;\n#include <opaque_fragment>");};
-  const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(signs.pos,3));g.setAttribute("normal",new T.Float32BufferAttribute(signs.nor,3));g.setAttribute("uv",new T.Float32BufferAttribute(signs.uv,2));g.setAttribute("glow",new T.Float32BufferAttribute(signs.glow,2));g.setIndex(signs.index);
+  const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(signs.pos,3));g.setAttribute("normal",new T.Float32BufferAttribute(signs.nor,3));g.setAttribute("uv",new T.Float32BufferAttribute(signs.uv.map((v,i)=>i%2?1+v/canvas.height:v),2));g.setAttribute("glow",new T.Float32BufferAttribute(signs.glow,2));g.setIndex(signs.index);
   const lettering=new T.Mesh(g,board);lettering.name="street-signs";lettering.receiveShadow=true;root.add(lettering);
   // Small parts are under two pixels wide beyond this distance.
   const centre=new T.Vector3(),scale=new T.Vector3();solid.geometry.computeBoundingSphere();
   solid.onBeforeRender=()=>{centre.copy(solid.geometry.boundingSphere.center).applyMatrix4(solid.matrixWorld);scale.setFromMatrixScale(solid.matrixWorld);fine.visible=eye.distanceTo(centre)<(solid.geometry.boundingSphere.radius+420)*scale.x;};
-  root.userData.sheet=canvas;root.userData.used=(rowY+rowH)/H;
+  root.userData.sheet=canvas;root.userData.used=below/canvas.height;
   return root;
 };

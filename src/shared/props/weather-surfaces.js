@@ -15,6 +15,7 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
   const T = window.THREE, FACES = 12, COLS = 4, HIGH = 12;
   // broad: large uneven tone. patch: repainted or repaired squares. grain: seen from near by.
   // runs: below ledges. foot: splashes. top: dust and lichen. salt: pale bloom. bleach: grey of old timber.
+  // mould: black growth in clouds, most under copings and high up. peel: share of the paint that has flaked off, down to `under`.
   const KINDS = {
     plaster: { broad: .12, patch: .07, grain: .06, runs: .85, foot: .55, top: .5, salt: 0, bleach: 0, stain: [.47, .47, .41] },
     concrete: { broad: .15, patch: .06, grain: .08, runs: .95, foot: .45, top: .5, salt: .08, bleach: 0, stain: [.42, .43, .40] },
@@ -32,7 +33,7 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
   const materials = new Set();
 
   const DECL = `
-    uniform vec4 wTone,wDirt,wMore;uniform vec3 wStain;uniform vec2 wUp;uniform float wRows;uniform vec4 wFace[${FACES}];uniform vec2 wDeep[${FACES}];uniform vec4 wPlan;uniform float wReach;uniform sampler2D wRuns,wDepth,wCover;
+    uniform vec4 wTone,wDirt,wMore,wPeel;uniform vec3 wStain;uniform vec2 wUp;uniform float wRows;uniform vec4 wFace[${FACES}];uniform vec2 wDeep[${FACES}];uniform vec4 wPlan;uniform float wReach;uniform sampler2D wRuns,wDepth,wCover;
     float wHash(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
     float wValue(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
       return mix(mix(wHash(i),wHash(i+vec2(1.,0.)),f.x),mix(wHash(i+vec2(0.,1.)),wHash(i+vec2(1.,1.)),f.x),f.y);}`;
@@ -45,6 +46,14 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
     // The material's own hue, at the brightness the lamps give it.
     float lit=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
     outgoingLight=mix(outgoingLight,diffuseColor.rgb*lit,wMore.z);
+    float grime=0.;
+    if(wPeel.a>0.){ // flakes a hand to a metre wide with ragged edges, a thin shadow where the paint still stands proud
+      vec2 b=q+.35*vec2(wValue(q*1.3+31.),wValue(q*1.3+47.)),z=vec2(1.,.62);float cut=mix(.80,.40,wPeel.a);
+      float n=wValue(b*z*.8+5.)*.48+wValue(b*z*2.9+11.)*.30+mix(.5,wValue(b*z*11.),1.-smoothstep(.03,.12,fw))*.15+mix(.5,wValue(b*37.),1.-smoothstep(.01,.04,fw))*.07;
+      float off=smoothstep(cut-.004-fw*.6,cut+.004+fw*.6,n)*wall;
+      vec3 bare=wPeel.rgb*lit*(.84+.32*wValue(q*vec2(2.1,1.6)+60.))*(1.+.2*(wValue(q*41.)-.5)*(1.-smoothstep(.008,.04,fw)));
+      outgoingLight=mix(outgoingLight*(1.-.38*(1.-smoothstep(.0,.022+fw*.3,cut-n))*step(n,cut)*(1.-smoothstep(.01,.05,fw))*wall),bare,off);
+    }
     // Uneven tone at three sizes, bent so that no grid shows; a little warmer where it is paler.
     vec2 bend=vec2(wValue(q*.6),wValue(q*.6+9.))*1.6;
     float broad=(wValue(q*.33+bend)+.7*wValue(q*1.05+bend*2.)+.4*wValue(q*3.4+bend))/2.1-.5;
@@ -70,10 +79,20 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
       vec2 at=vec2((dot(wp.xz,vec2(f.y,-f.x))-f.z)/f.w,high),cell=vec2(mod(float(side),${COLS}.),floor(float(side)/${COLS}.));
       vec2 uv=(cell+clamp(at,.002,.998))/vec2(${COLS}.,wRows);
       float far=abs(dot(texture2D(wDepth,uv).rg,vec2(65280.,255.)/65535.)-(dot(wp.xz,f.xy)-d.x)/d.y)*d.y;
-      vec2 run=texture2D(wRuns,uv).rg*(1.-smoothstep(.16,.24,far))*wall*step(0.,at.x)*step(at.x,1.);
-      float thread=.6+.65*wValue(vec2(q.x*31.,q.y*1.7));
+      // Water does not run plumb: each run sways, thins into threads of its own width and gives out raggedly.
+      vec2 sway=vec2((wValue(q*vec2(1.7,1.1))-.5)*.20+(wValue(q*vec2(6.,3.1)+13.)-.5)*.07,0.)/vec2(f.w,1.)/vec2(${COLS}.,wRows),swayed=clamp(uv+sway,(cell+.002)/vec2(${COLS}.,wRows),(cell+.998)/vec2(${COLS}.,wRows));
+      vec2 run=vec2(texture2D(wRuns,swayed).r,texture2D(wRuns,uv).g)*(1.-smoothstep(.16,.24,far))*wall*step(0.,at.x)*step(at.x,1.);
+      float fray=wValue(vec2(q.x*19.+3.*wValue(q*2.3),q.y*1.3))*.65+wValue(vec2(q.x*7.3,q.y*.9)+21.)*.35;
+      run.r*=smoothstep(-.02,.26,run.r+.42*(fray-.5));grime=run.r+run.g;
+      float thread=.4+1.35*fray;
       outgoingLight=mix(outgoingLight,outgoingLight*wStain,clamp(wDirt.x*1.25*run.r*thread,0.,.95));
       outgoingLight*=1.-.42*wDirt.x*run.g*(.45+.8*wValue(vec2(q.x*4.5,q.y*2.)));
+    }
+    if(wMore.w>0.){ // black growth: clouds that break up into specks, drawn down the wall, thickest where water lingers
+      float high=smoothstep(.45,1.,(wp.y-wUp.x)/wUp.y),n=wValue(q*vec2(.55,.30)+bend*.5+70.)*.46+wValue(q*vec2(2.3,.95)+80.)*.29+mix(.5,wValue(q*vec2(9.,5.5)+90.),1.-smoothstep(.04,.15,fw))*.16+mix(.5,wValue(q*vec2(41.,33.)),1.-smoothstep(.01,.04,fw))*.09;
+      float black=smoothstep(.0,.30,n+.12*high+.14*min(1.,grime)-mix(.80,.44,wMore.w))*wall;
+      black*=.45+.75*mix(.5,wValue(q*vec2(17.,7.)+33.),1.-smoothstep(.03,.1,fw))*(.6+.8*wValue(q*vec2(3.7,1.2)+55.));
+      outgoingLight=mix(outgoingLight,outgoingLight*vec3(.17,.172,.16)+.01*lit,min(.94,black*(.85+.5*wMore.w)));
     }
     // Splashes and damp at the foot, with a ragged upper edge.
     float y=wp.y-wMore.y,rise=.18+.95*wValue(vec2(q.x*.8,3.))*wValue(vec2(q.x*3.7,7.))+.25*wValue(q*vec2(9.,6.));
@@ -94,11 +113,12 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
 
   function aged(material, kind = "plaster", over = {}) {
     if (!KINDS[kind]) throw new Error(`HK_PROPS.weather: no kind "${kind}". There are: ${Object.keys(KINDS).join(", ")}.`);
-    const k = { ...KINDS[kind], ...over }, before = Object.hasOwn(material, "onBeforeCompile") ? material.onBeforeCompile : null;
+    if (over.peel > 0 && !over.under) throw new Error("HK_PROPS.weather: `peel` needs `under`, the colour below the paint, read off a dated photograph.");
+    const k = { ...KINDS[kind], ...over }, under = new T.Color(k.under ?? "#000000"), before = Object.hasOwn(material, "onBeforeCompile") ? material.onBeforeCompile : null;
     const key = Object.hasOwn(material, "customProgramCacheKey") ? material.customProgramCacheKey() : before ? before.toString() : "";
     const own = {
       wTone: { value: new T.Vector4(k.broad, k.patch, k.grain, 0) }, wDirt: { value: new T.Vector4(k.runs, k.foot, k.top, k.salt) },
-      wMore: { value: new T.Vector4(k.bleach, k.ground ?? ground, k.hold ?? .8, 0) }, wStain: { value: new T.Vector3(...k.stain) },
+      wMore: { value: new T.Vector4(k.bleach, k.ground ?? ground, k.hold ?? .8, k.mould ?? 0) }, wPeel: { value: new T.Vector4(under.r, under.g, under.b, k.peel ?? 0) }, wStain: { value: new T.Vector3(...k.stain) },
       wRuns: chart.runs, wDepth: chart.depth, wUp: chart.up, wCover: chart.cover, wPlan: chart.plan, wReach: chart.reach, wRows: chart.rows, wFace: chart.face, wDeep: chart.deep,
     };
     // Laid over the material's own surface: hk.masonry, hk.tiles, a painted map or a shader of its own.
@@ -270,13 +290,15 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
       // Canvas rows run down, the chart's rows up.
       l.ox = l.side % COLS * W; l.oy = (rowsUsed - 1 - Math.floor(l.side / COLS)) * H;
     }
-    // Four soft runs that waver and thin out, and the shade right under an edge.
+    // Eight soft runs that waver and thin out, and the shade right under an edge.
     const sprite = (w, h, paint) => { const c = document.createElement("canvas"); c.width = w; c.height = h; paint(c.getContext("2d")); return c; };
-    const runs = [0, 1, 2, 3].map(() => sprite(24, 160, c => {
-      let x = 12; const thin = .5 + r() * .4;
+    const own = hk.rng(4721); for (let i = 0; i < 1924; i++) r();   // the runs of finished landmarks stay where they were
+    const runs = Array.from({ length: 8 }, (_, n) => sprite(24, 160, c => {
+      // Some start wide and thin out, some swell half way, where the water spreads over a rough patch.
+      let x = 12; const thin = .35 + own() * .6, swell = n % 3 === 2 ? .8 : 0, middle = .25 + .4 * own(), faint = .8 + .9 * own();
       for (let y = 0; y < 160; y++) {
-        x += (r() - .5) * .9; x += (12 - x) * .04;
-        const t = y / 160, half = 1.2 + 8 * (1 - thin * t) * (.75 + .25 * r()), a = Math.pow(1 - t, 1.3) * (.8 + .2 * r()), g = c.createLinearGradient(x - half, 0, x + half, 0);
+        x += (own() - .5) * 1.5; x += (12 - x) * .03;
+        const t = y / 160, half = 1 + 7.4 * (1 - thin * t) * (.75 + .25 * own()) * (1 - .35 * swell + swell * Math.exp(-40 * (t - middle) ** 2)), a = Math.pow(1 - t, faint) * (.8 + .2 * own()), g = c.createLinearGradient(x - half, 0, x + half, 0);
         g.addColorStop(0, "rgba(255,0,0,0)"); g.addColorStop(.35, `rgba(255,0,0,${a.toFixed(3)})`); g.addColorStop(.65, `rgba(255,0,0,${a.toFixed(3)})`); g.addColorStop(1, "rgba(255,0,0,0)");
         c.fillStyle = g; c.fillRect(0, y, 24, 1);
       }
@@ -302,7 +324,7 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
         const drop = (at, strength, broad = 1) => {
           const w = (.09 + .34 * r() * r()) * broad * l.sx, h = (.4 + 3.4 * r() * r() * r()) * Math.min(1.2, .6 + l.short) * l.sy;
           c.globalAlpha = Math.min(1, strength * (.3 + .7 * r()));
-          c.drawImage(runs[Math.floor(r() * 4)], x + at * l.w - w / 2, y, Math.max(1.5, w), h);
+          c.drawImage(runs[Math.floor(r() * 8)], x + at * l.w - w / 2, y, Math.max(1.5, w), h);
         };
         // Water gathers at low spots: some stretches run heavily, others stay almost clean.
         for (let at = 0; at < l.long;) {

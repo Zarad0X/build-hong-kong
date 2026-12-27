@@ -1,0 +1,41 @@
+{
+  "id": "bonham-99",
+  "name": "寶恒酒店",
+  "english": "99 Bonham",
+  "district": "上環",
+  "year": 2012,
+  "builder": "buildBonham99",
+  "order": 1028,
+  "coordinates": [114.1509995, 22.2861113],
+  "heading": 13.8,
+  "height": 115,
+  "breadth": 16,
+  "shape": "四層高的銀灰色金屬平台中間開一個通高的門洞，上面是 28 層的窄身玻璃塔樓，兩側和背面包着鏡面馬賽克。",
+  "credit": "Antonio Citterio Patricia Viel · 2012",
+  "sources": [
+    ["建築師項目頁", "https://acpvarchitects.com/project/99-bonham/"],
+    ["高層建築資料庫", "https://www.skyscrapercenter.com/building/99-bonham/27878"],
+    ["酒店官網", "https://99bonham.com/"],
+    ["正面照片（2025）", "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_99_Bonham_Strand_February_2025_R12S_09.jpg"],
+    ["背面照片（2020）", "https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Wing_Lok_Street_November_2020_SS2_08.jpg"],
+    ["地圖輪廓", "https://www.openstreetmap.org/way/540115815"]
+  ],
+  "views": [
+    ["orbit", "整幢"],
+    ["street", "門洞"],
+    ["entrance", "入口"],
+    ["corner", "玻璃角"],
+    ["roof", "天台"],
+    ["rear", "背面"],
+    ["night", "夜景"]
+  ],
+  "scenery": ["bonham-99_ground"],
+  "props": ["rooms", "roadside"],
+  "shadows": true,
+  "viewerLight": {"study": true},
+  "closeUp": [16, 30, 78],
+  "azimuth": -0.62,
+  "focusZoom": 18,
+  "pinBearing": 20,
+  "focusFrom": {"eye": [21.3, 18.0, 19], "look": [-0.5, 6.8]}
+}

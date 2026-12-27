@@ -7,16 +7,24 @@
 // A street measured in studio/districts/<id>.views.json ("measured", see tools/street.mjs) is not drawn from the map: the
 // ways it names run midway between the measured kerbs, as wide as they are apart, and roads and crossings that met
 // the map's line move with it. The kerbs go into the data, and street furniture is placed from them.
+// Any other road measured to lie elsewhere than on the map goes into "lines" of the same file:
+//   [{"way": OpenStreetMap id, "by": "the photograph or record", "pieces": [{"line": [[x, z], ...], "width": metres or left out}, ...]}, ...]
+// The pieces take the place of the way; x and z are metres east and south of the given point.
 import {readFile,writeFile} from "node:fs/promises";
 const [id,file,lng,lat,measured]=process.argv.slice(2);
 if(!lat){console.log("npm run ground -- <id> <overpass.json> <lng> <lat> [levels.json]");process.exit(1);}
-const {elements}=JSON.parse(await readFile(file)),K=Math.cos(lat*Math.PI/180)*111195;   // metres in a degree, as the map measures them
+let {elements}=JSON.parse(await readFile(file));const K=Math.cos(lat*Math.PI/180)*111195;   // metres in a degree, as the map measures them
 const dm=p=>[Math.round((p.lon-lng)*K*10),Math.round(-(p.lat-lat)*1111950)];
 const DRIVE={motorway:2,trunk:2,trunk_link:1,primary:2,primary_link:1,secondary:2,secondary_link:1,tertiary:2,tertiary_link:1,unclassified:1,residential:1,service:0};
 const GROUND=t=>t.leisure==="park"||t["area:highway"]==="footway"?"brick"
   :/grass|wood|scrub/.test([t.natural,t.surface,t.landuse].join())||t.leisure==="garden"||t["area:highway"]==="verge"?"grass"
   :t["area:highway"]==="traffic_island"?"island":t.landuse==="highway"||t.amenity==="bus_station"?"asphalt":t.landuse==="construction"?"earth":null;
-const survey=JSON.parse(await readFile(`studio/districts/${id}.views.json`,"utf8").catch(()=>"{}")).measured,kerbs=survey?.across.map(([s,,a,b])=>[s,a,b])??[];
+const {measured:survey,lines=[]}=JSON.parse(await readFile(`studio/districts/${id}.views.json`,"utf8").catch(()=>"{}")),kerbs=survey?.across.map(([s,,a,b])=>[s,a,b])??[];
+for(const {way,by,pieces} of lines){
+  if(!/[\p{L}]{2}/u.test(by??""))throw new Error(`lines: say where way ${way} was read ("by").`);
+  if(!elements.some(e=>e.type==="way"&&e.id===way))throw new Error(`lines: way ${way} is not in ${file}.`);
+  elements=elements.flatMap(e=>e.type!=="way"||e.id!==way?[e]:pieces.map(({line,width})=>({...e,tags:{...e.tags,...(width?{width:String(width)}:{})},geometry:line.map(([x,z])=>({lon:+lng+x/K,lat:+lat-z/111195}))})));
+}
 if(survey){
   const {origin:[ox,oz],along:[tx,tz],ways}=survey,flat=p=>{const [x,z]=dm(p).map(v=>v/10);return [(x-ox)*tx+(z-oz)*tz,(x-ox)*tz-(z-oz)*tx];},place=(s,d)=>({lon:+lng+(ox+s*tx+d*tz)/K,lat:+lat-(oz+s*tz-d*tx)/111195});
   const from=kerbs[0][0],to=kerbs.at(-1)[0],mid=s=>{const i=Math.max(1,kerbs.findIndex(k=>k[0]>=s)),[a,p,q]=kerbs[i-1],[b,u,v]=kerbs[i],t=(s-a)/(b-a);return (p+q)/2*(1-t)+(u+v)/2*t;},moved=new Map(),name=p=>p.lon+","+p.lat;

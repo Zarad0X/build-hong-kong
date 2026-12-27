@@ -308,14 +308,15 @@ window.buildHangSengStreet=C=>{
     `);
     return m;
   };
-  box(ground,kit.far=tar("#4b4a48"),1,.01,-43.2,88,.04,37.6);
+  // On the map the street surface of the district (src/districts) already draws this road.
+  const own=detail!=="mapExterior";
+  kit.far=tar("#4b4a48");if(own)box(ground,kit.far,1,.01,-43.2,88,.04,37.6);
   const lane=(k,look)=>r.line([[-42,-27.6-k],[-13.4,-27.7-k],[3.5,-28.1-k],[18.7,-28-k],[44,-27.4-k]],look);
-  for(const k of [0,3.4,6.8])lane(k,{dash:2,gap:4,width:.1});
-  for(const k of [10.3,10.55])lane(k,{width:.12});
-  for(const z of [-24.75,-25])r.line([[-20,z],[12,z]],{...yellow,width:.1});
+  if(own){for(const k of [0,3.4,6.8])lane(k,{dash:2,gap:4,width:.1});for(const k of [10.3,10.55])lane(k,{width:.12});}
+  if(own)for(const z of [-24.75,-25])r.line([[-20,z],[12,z]],{...yellow,width:.1});
   // A white hatched island splits the turn into Queen Victoria Street.
-  r.line([[24.4,-24.7],[29.2,-26.2],[28.6,-20.6],[24.4,-24.7]],{width:.16});
-  for(let i=1;i<5;i++)r.line([[24.4+i*.9,-24.7+i*.86],[24.4+i*.95,-24.7-i*.3]],{width:.22});
+  if(own)r.line([[24.4,-24.7],[29.2,-26.2],[28.6,-20.6],[24.4,-24.7]],{width:.16});
+  if(own)for(let i=1;i<5;i++)r.line([[24.4+i*.9,-24.7+i*.86],[24.4+i*.95,-24.7-i*.3]],{width:.22});
   r.line([[29,-19.6],[29,-14]],{width:.12,dash:2,gap:2});
   // Lane arrows, read by drivers heading west under the walkways.
   const arrow=(x,z)=>{
@@ -323,10 +324,10 @@ window.buildHangSengStreet=C=>{
     const o=new T.Mesh(new T.PlaneGeometry(4.4,1.3),new T.MeshStandardMaterial({map,transparent:true,roughness:.9,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));
     o.rotation.x=-pi/2;o.position.set(x,.045,z);ground.add(o);
   };
-  for(const [x,z] of [[-1,-26.3],[-1,-29.8],[-26,-29.7]])arrow(x,z);
-  r.fade([[-43,-62],[45,-62]],{surface:tar(),width:9,ends:0,side:-1});
-  r.fade([[45,-62],[45,-24.4]],{surface:tar(),width:9,ends:0,side:-1});
-  r.fade([[-43,-24.4],[-43,-62]],{surface:tar(),width:9,ends:0,side:-1});
+  if(own)for(const [x,z] of [[-1,-26.3],[-1,-29.8],[-26,-29.7]])arrow(x,z);
+  if(own)r.fade([[-43,-62],[45,-62]],{surface:tar(),width:9,ends:0,side:-1});
+  if(own)r.fade([[45,-62],[45,-24.4]],{surface:tar(),width:9,ends:0,side:-1});
+  if(own)r.fade([[-43,-24.4],[-43,-62]],{surface:tar(),width:9,ends:0,side:-1});
   const thin={surface:"bricks",width:3,ends:0,y:K-.01,from:[.25,.125,.095],to:[.36,.21,.165],size:[.2,.1]};
   r.fade([[S.victoria[1]+3,-14],[S.victoria[1]+3,33.3]],{...thin,side:-1});r.fade([[S.jubilee[0]-3,-24.5],[S.jubilee[0]-3,32]],{...thin,side:1});
   r.fade([[44,-14],[S.victoria[1]+3,-14]],{...thin,side:-1});

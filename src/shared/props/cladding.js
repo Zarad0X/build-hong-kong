@@ -84,7 +84,7 @@ window.HK_PROPS.cladding = function({ hk, across = 18, roofs = 40, seed = 1, exp
     float sharp=1.-smoothstep(.25,.8,max(px.x/cSize.x,px.y/cSize.y)),one=cHash(n+cSide.z),two=cHash(n+57.3);
     // The firing: tile by tile close by, and slow drifts that remain from afar.
     float tone=1.+cMix.x*((one-.5)*2.*sharp+1.1*(cWave(mid*.45+cSide.z)-.5)+.8*(cWave(mid*1.9+7.)-.5));
-    vec3 hue=1.+cMix.x*.5*(two-.5)*sharp*vec3(1.,.1,-1.);
+    vec3 hue=(1.+cMix.x*.5*(two-.5)*sharp*vec3(1.,.1,-1.))*mix(vec3(1.),cRib.xyz,mix(cMix.w,step(1.-cMix.w,cHash(n+113.)),sharp));
     // Patches made good later, cut along the joints, each a tone of its own.
     vec2 bay=vec2(2.9,2.3),b=floor(mid/bay),c0=(vec2(cHash(b+3.1),cHash(b+8.7))*.5+.25)*bay,half_=vec2(.20,.17)+vec2(.52,.40)*vec2(cHash(b+13.3),cHash(b+21.9));
     vec2 e=step(abs(mid-b*bay-c0),half_);float patch_=e.x*e.y*step(1.-cMix.y,cHash(b+31.7+cSide.z));patch_=mix(patch_,cMix.y*.11,smoothstep(.15,.5,max(px.x,px.y)));
@@ -145,10 +145,10 @@ window.HK_PROPS.cladding = function({ hk, across = 18, roofs = 40, seed = 1, exp
   }
   // The sheen of a glaze is clear: it gives back the sky and the street in their own colours.
   function tile(material, options = {}) {
-    const o = read("tile", options, ["color", "grout"], { size: [45, 45], joint: 4, at: [0, 0], vary: .06, patches: 0, patch: null, gloss: .12, bond: 0, uv: false, across, roofs }), c = new T.Color(o.color), p = o.patch ? new T.Color(o.patch) : c.clone().multiplyScalar(.86), g = new T.Color(o.grout);
+    const o = read("tile", options, ["color", "grout"], { size: [45, 45], joint: 4, at: [0, 0], vary: .06, patches: 0, patch: null, second: null, share: .4, gloss: .12, bond: 0, uv: false, across, roofs }), c = new T.Color(o.color), p = o.patch ? new T.Color(o.patch) : c.clone().multiplyScalar(.86), g = new T.Color(o.grout), q = o.second ? new T.Color(o.second) : c;
     material.color.copy(c);
     lay(material, `tile${o.uv ? "-uv" : ""}`, VIEW(o.uv) + TILE, { ...common({ ...o, sky: "#c9d3d8", town: "#6b6c69" }, [1.5, 1.5], new T.Vector3(g.r, g.g, g.b)), cUp: { value: new T.Vector3(p.r / Math.max(c.r, .01), p.g / Math.max(c.g, .01), p.b / Math.max(c.b, .01)) },
-      cLean: v4(0, 0, 0, 0), cMix: v4(o.vary, o.patches, o.gloss, 0), cSize: { value: new T.Vector3(o.size[0] * mm, o.size[1] * mm, o.joint * mm) }, cRib: v4(1, 0, 1, o.bond) });
+      cLean: v4(0, 0, 0, 0), cMix: v4(o.vary, o.patches, o.gloss, o.second ? o.share : 0), cSize: { value: new T.Vector3(o.size[0] * mm, o.size[1] * mm, o.joint * mm) }, cRib: v4(q.r / Math.max(c.r, .01), q.g / Math.max(c.g, .01), q.b / Math.max(c.b, .01), o.bond) });
     mapped(material, o.uv); return material;
   }
   return { glass, metal, tile, light };

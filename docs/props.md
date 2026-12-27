@@ -223,7 +223,8 @@ const clad=window.HK_PROPS.cladding({hk,across:24,roofs:60,seed:"cosco-tower"});
 clad.glass(curtain,{sky:"#b9ccd6",town:"#4a5a62",pane:[1.5,3.6],at:[.75,4.2]});
 clad.metal(panels,{sky:"#c9ccce",town:"#7d7b78",panel:[1.2,3.6],joint:15,line:"#2a2b2c"});
 clad.metal(ribbed,{sky:"#c9ccce",town:"#7d7b78",ribs:{pitch:57,width:34,depth:34}});
-clad.tile(wall,{color:"#b9b2a4",grout:"#8a867c",size:[45,45],joint:4,patches:.15});
+clad.tile(wall,{color:"#a99a91",grout:"#6f665e",size:[45,220],joint:6});        // 直身牆磚，毫米
+clad.tile(lobby,{color:"#d9dedf",second:"#b5b4aa",grout:"#a3a5a2",size:[20,20],joint:2.5}); // 雙色紙皮石
 ```
 
 | 選項 | 意思 |
@@ -236,7 +237,8 @@ clad.tile(wall,{color:"#b9b2a4",grout:"#8a867c",size:[45,45],joint:4,patches:.15
 | `finish`、`matte`、`vary` | （金屬）`satin`、`brushed` 橫向拉絲、`brushed-up` 直向、`polished`；`matte` 受日照和陰影影響多少；`vary` 每塊深淺 |
 | `ribs` | （金屬）`{pitch,width,depth,run,behind}` 毫米：肋的間距、肋闊、槽深；`run:"across"` 是橫肋；`behind` 是槽底多亮，0–1 |
 | `size`、`grout`、`bond`、`gloss` | （磚）一塊的闊高（毫米）、灰縫顏色、錯縫 0–1、釉面反光 |
-| `vary`、`patches`、`patch` | （磚）每塊深淺；補過磚的地方佔多少和補磚的顏色 |
+| `vary`、`second`、`share` | （磚）每塊深淺；紙皮石常由兩隻顏色混貼，`second` 是第二隻，`share` 是它佔多少（預設 0.4） |
+| `patches`、`patch` | （磚）補過磚的地方佔多少和補磚的顏色 |
 | `uv:true` | 用以米計的 UV 定位，給弧形的牆 |
 
 - 近景的玻璃可以先套 `rooms` 再套 `clad.glass`，`mirror` 用 0.3–0.5；遠景只套 `clad.glass`。透明材質會連透明度一起算。金屬和磚之後可以再疊 `weather`。

@@ -406,6 +406,8 @@ test("cladding asks for its colours, keeps its programs apart and works on the m
     // Sizes and colours are uniforms: two buildings share one program.
     assert.equal(clad.glass(std(),{sky:"#e3c98e",town:"#352a18",pane:[1.2,1.8]}).customProgramCacheKey(),all[0].customProgramCacheKey());
     assert.ok(all[0].userData.mergeable,"the map may merge panes");
+    const mixed=compile(clad.tile(std(),{color:"#808080",second:"#404040",share:.3,grout:"#a3a5a2",size:[20,20]})).uniforms;
+    assert.equal(mixed.cMix.value.w,.3);assert(mixed.cRib.value.x<.3,"the second colour of a mosaic is kept as a share of the first");
     assert.throws(()=>clad.glass(std(),{sky:"#b9ccd6"}),/give `town`/);assert.throws(()=>clad.metal(std(),{...c,pitch:3}),/no option "pitch"/);assert.throws(()=>clad.metal(std(),{...c,ribs:{pitch:30,width:34,depth:9}}),/less than the pitch/);
     assert.throws(()=>clad.tile(std(),{color:"#b9b2a4"}),/give `grout`/);assert.throws(()=>clad.glass(all[0],c),/clad already/);
     // The colour asked for is the colour on the screen, after the viewer's film curve.

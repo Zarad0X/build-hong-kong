@@ -9,6 +9,9 @@ window.buildStreetBlocks=function(id){
   const pos=[],nor=[],wall=[],look=[],tint=[],glass=[],index=[],colour=new T.Color();
   const linear=hex=>{colour.set("#"+hex);return [colour.r,colour.g,colour.b];};
   // kind: 0 curtain wall, 1 ribbon windows, 2 windows in a wall, 3 piers, 4 blank, 5 open car park, 8 roof plant, 9 roof
+  // Walls that <id>-fronts.js draws window by window are left out here, whole or up to a height.
+  const fronts=window.HK_STREET_FRONTS?.[id],cuts=(fronts?.cuts??[]).map(([a,b,c,d,top=1e3])=>[...[[a,b],[c,d]].map(([s,t])=>[fronts.origin[0]+s*fronts.along[0]+t*fronts.along[1],fronts.origin[1]+s*fronts.along[1]-t*fronts.along[0]]),top]);
+  const cut=(a,b)=>cuts.find(([p,q])=>[[a,b],[b,a]].some(([m,n])=>Math.hypot(m.x-p[0],m.y-p[1])<.2&&Math.hypot(n.x-q[0],n.y-q[1])<.2))?.[2]??0;
   let now;
   const vertex=(x,y,z,nx,ny,nz,u,v,length,kind=now.kind)=>{
     pos.push(x,y,z);nor.push(nx,ny,nz);wall.push(u,v,length,now.h);look.push(kind,now.floor,now.bay,now.seed);tint.push(...(kind===9?now.roof:kind===8?now.plant:now.wall));glass.push(...now.glass,now.foot);return pos.length/3-1;};
@@ -33,7 +36,7 @@ window.buildStreetBlocks=function(id){
     const rim=h>9?1.1:.5;
     for(const ring of [outer,...holes]){
       const n=ring.length;
-      for(let i=0;i<n;i++){const a=ring[i],b=ring[(i+1)%n];face(a.x,a.y,b.x,b.y,base,h+rim,kind);}
+      for(let i=0;i<n;i++){const a=ring[i],b=ring[(i+1)%n];const from=base>0?base:cut(a,b);if(from<h)face(a.x,a.y,b.x,b.y,from,h+rim,kind);}
       // The inner side and the top of the parapet.
       const inset=ring.map((p,i)=>{const a=ring[(i+n-1)%n],b=ring[(i+1)%n],d1=new T.Vector2().subVectors(p,a).normalize(),d2=new T.Vector2().subVectors(b,p).normalize(),k=new T.Vector2(-d1.y-d2.y,d1.x+d2.x),q=Math.max(.5,k.lengthSq()/2);return new T.Vector2(p.x+k.x*.25/q,p.y+k.y*.25/q);});
       for(let i=0;i<n;i++){const j=(i+1)%n,a=ring[i],b=ring[j],c=inset[j],d=inset[i];face(d.x,d.y,c.x,c.y,h,h+rim,8,-1);
@@ -168,5 +171,6 @@ window.buildStreetBlocks=function(id){
   const g=new T.BufferGeometry(),put=(name,list,size)=>g.setAttribute(name,new T.Float32BufferAttribute(list,size));
   put("position",pos,3);put("normal",nor,3);put("wall",wall,4);put("look",look,4);put("tint",tint,3);put("pane",glass,4);g.setIndex(index);
   const o=new T.Mesh(g,m);o.name="street-blocks";o.castShadow=o.receiveShadow=true;root.add(o);root.userData.eye=eye;root.userData.show=t=>{shown.value=t;};
+  if(fronts)root.add(window.buildStreetFronts(id,eye,shown));
   return root;
 };

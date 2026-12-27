@@ -88,7 +88,7 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
   chains.sort((a,b)=>span(b)-span(a));
   // An area away from the harbour has no shore: all of it is land.
   const land=chains.length?metres(chains[0].flat()):[new T.Vector2(x0,z0),new T.Vector2(x1,z0)];land.push(new T.Vector2(land.at(-1).x,z1),new T.Vector2(land[0].x,z1));
-  const {paving="paving"}=window.HK_STREETS?.find(s=>s.id===id)??{};
+  const {paving="paving",kerb=.32}=window.HK_STREETS?.find(s=>s.id===id)??{};
   for(const c of chains.slice(1))if(c.length>3)area(metres((c[0].join()===c.at(-1).join()?c.slice(1):c).flat()),"paving");
   area(land,paving);
   for(const want of ["earth","brick","asphalt","grass"])for(const [kind,list] of D.areas)if(kind===want&&want!=="grass")area(metres(list),kind);
@@ -101,7 +101,7 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
     for(let i=0;i<n;i++)flat.index.push(c,first+i+1,first+i);
   }
   const streets=lines.filter(r=>!r.layer).sort((a,b)=>a.rank-b.rank);
-  for(const r of streets)ribbon(flat,r,r.half+.32,"kerb");
+  for(const r of streets)ribbon(flat,r,r.half+kerb,"kerb");
   for(const [kind,list] of D.areas)if(kind==="grass")area(metres(list),kind);
   for(const r of streets)ribbon(flat,r,r.half,"road");
   for(const [kind,list] of D.areas)if(kind==="island")area(metres(list),kind);

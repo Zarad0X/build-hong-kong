@@ -23,7 +23,7 @@ test("every street surface names the scripts that build it",async()=>{
 
 test("the ordinary buildings and street trees of each surface build, and leave the landmarks alone",async()=>{
   const {HK_STREETS}=await read("districts/streets.js");
-  for(const {id,coordinates,box,blocks,scripts,planting,props} of HK_STREETS.filter(street=>street.blocks)){
+  for(const {id,coordinates,box,blocks,scripts,planting=[],props=[]} of HK_STREETS.filter(street=>street.blocks)){
     const ctx=await atlasContext(),T=ctx.THREE;
     await ctx.HK_LOADER.loadProps(props,"close");await ctx.HK_LOADER.files([...scripts,...planting]);
     const data=ctx.HK_BLOCK_DATA[id],within=([x0,z0,x1,z1],x,z)=>x>=x0-1&&x<=x1+1&&z>=z0-1&&z<=z1+1;
@@ -38,9 +38,18 @@ test("the ordinary buildings and street trees of each surface build, and leave t
       const hit=covered(rings.map(ring=>ring.flatMap((v,i)=>i%2?[]:[[v/10,ring[i+1]/10]])),cover);
       assert(hit.share<=allowed+.03,`${key} stands ${Math.round(hit.share*100)}% on ${hit.by}`);
     }
-    const city=ctx.buildStreetBlocks(id);city.updateMatrixWorld(true);
+    const whole=ctx.buildStreetBlocks(id),fronts=whole.children[1];if(fronts)whole.remove(fronts);const city=whole;city.updateMatrixWorld(true);
     let calls=0,triangles=0;city.traverse(o=>{if(o.isMesh){calls++;triangles+=o.geometry.index.count/3;assert(o.geometry.attributes.position.array.every(Number.isFinite));}});
     assert(calls===1&&triangles<60000,`${calls} draw calls, ${triangles} triangles`);
+    // Fronts drawn window by window: every wall they replace exists, nothing is broken, and they stay light.
+    const own=ctx.HK_STREET_FRONTS?.[id];assert.equal(Boolean(fronts),Boolean(own));
+    if(own){
+      let n=0,meshes=0;fronts.traverse(o=>{if(!o.isMesh)return;meshes++;n+=o.geometry.index.count/3;for(const a of Object.values(o.geometry.attributes))assert(a.array.every(Number.isFinite),o.name);});
+      assert(meshes<=4&&n<90000,`${meshes} draw calls, ${n} triangles`);
+      const spot=(s,d)=>[own.origin[0]+s*own.along[0]+d*own.along[1],own.origin[1]+s*own.along[1]-d*own.along[0]];
+      for(const [a,b,c,d] of own.cuts){const ends=[spot(a,b),spot(c,d)];assert(data.some(([,foot,,,,,,,rings])=>foot===0&&rings.some(r=>ends.every(e=>r.some((v,i)=>i%2===0&&Math.hypot(v/10-e[0],r[i+1]/10-e[1])<.2)))),`${id}: no wall from ${a}, ${b} to ${c}, ${d}`);}
+      assert(new T.Box3().setFromObject(fronts).min.y>=-.01);
+    }
     const size=new T.Box3().setFromObject(city);assert(size.min.y>=-.01&&size.min.x>box[0]-40&&size.max.x<box[2]+40);
     // Every wall faces away from its building: a step along the normal leaves the outline.
     {
@@ -62,6 +71,7 @@ test("the ordinary buildings and street trees of each surface build, and leave t
     // The facts agree with each other and with the road decks, and no tree stands on a carriageway.
     const {decks,streets}=ctx.buildStreetGround(id,{box}).userData,known={540014897:"substation: tall equipment floors"};
     assert.deepEqual(doubts(data,decks,known),[]);
+    if(!planting.length)continue;
     for(const [x,z] of ctx.HK_STREET_TREES[id]){const at=offRoad([x/10,z/10],streets);assert(at&&Math.hypot(at[0]-x/10,at[1]-z/10)<.3,`tree on a road at ${x/10}, ${z/10}`);}
     const trees=ctx.HK_STREET_TREES[id];
     for(const [x,z,r] of trees) assert(within(box,x/10,z/10)&&r>10&&r<60,`tree at ${x/10}, ${z/10}`);

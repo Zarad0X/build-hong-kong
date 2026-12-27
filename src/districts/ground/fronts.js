@@ -1,0 +1,310 @@
+// Street fronts seen from the pavement: windows with depth, shopfronts, signs, air conditioners, awnings,
+// pipes, and what stands in the street. <id>-fronts.js says what is where, from dated photographs, and
+// calls the parts below. Buildings without a front keep the plain facade of blocks.js.
+//
+// Places are given as people measure a street: s metres along it, d metres across. Each front has its own
+// frame: u from its left end as seen from the street, v up, w out towards the street. Everything becomes
+// two meshes, one of solid parts whose surface is worked out in a shader and one of painted signs; the small
+// parts have a mesh of their own that is left out from far away.
+window.buildStreetFronts=function(id,eye,shown){
+  const T=window.THREE,{origin,along,make}=window.HK_STREET_FRONTS[id],root=new T.Group(),[tx,tz]=along;
+  const colour=new T.Color(),linear=c=>{if(Array.isArray(c))return c;colour.set("#"+c);return [colour.r,colour.g,colour.b];};
+  const pick=a=>a[Math.floor(rand()*a.length)];
+  const street=(s,d)=>[origin[0]+s*tx+d*tz,origin[1]+s*tz-d*tx];
+  // What a surface is: the shader reads this number.
+  const KIND={plaster:0,metal:1,tile:2,cloth:3,shutter:4,glass:5,fan:6,grille:7,goods:8,stone:9,lamp:10,curtain:11,slats:12,patch:13,room:14,pebble:15,paint:16,shade:17,asphalt:18};
+  const sheet=()=>({pos:[],nor:[],col:[],info:[],uv:[],index:[]}),big=sheet(),small=sheet(),veil=sheet(),signs={pos:[],nor:[],uv:[],glow:[],index:[]};
+  let seed=1;const rand=()=>{seed=Math.imul(seed^seed>>>15,2246822519)+0x9e3779b9|0;const v=Math.imul(seed^seed>>>13,3266489917);return ((v^v>>>16)>>>0)/4294967296;};
+
+  // ---- A painted sheet for every sign and plate, packed in rows. ----
+  const W=2048,H=2048,PX=78,canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;const ctx=canvas.getContext("2d");
+  let rowX=4,rowY=4,rowH=0;
+  const SANS='"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif',KAI='"Kaiti TC","STKaiti","KaiTi","Noto Serif TC",serif',LATIN='"Helvetica Neue",Arial,sans-serif';
+  function paint(w,h,draw,px=PX){
+    const pw=Math.min(W-8,Math.max(8,Math.round(w*px))),ph=Math.min(700,Math.max(8,Math.round(h*px)));
+    if(rowX+pw+4>W){rowX=4;rowY+=rowH+6;rowH=0;}if(rowY+ph>H)throw new Error("The sign sheet of "+id+" is full");
+    const x=rowX,y=rowY;rowX+=pw+6;rowH=Math.max(rowH,ph);
+    ctx.save();ctx.beginPath();ctx.rect(x-2,y-2,pw+4,ph+4);ctx.clip();ctx.translate(x,y);ctx.textAlign="center";ctx.textBaseline="middle";draw(ctx,pw,ph);ctx.restore();
+    return [x/W,1-(y+ph)/H,(x+pw)/W,1-y/H];
+  }
+  // One line of lettering, squeezed to fit: [text, x, y, size, colour, {kai, latin, weight, fit, up, left}], in shares of the board.
+  function letter(c,w,h,[text,x,y,size,ink,o={}]){
+    c.fillStyle=ink;c.textAlign=o.left?"left":"center";const px=h*size,face=o.kai?KAI:o.latin?LATIN:SANS;c.font=`${o.italic?"italic ":""}${o.weight??(o.kai?700:800)} ${px}px ${face}`;
+    if(o.up){[...text].forEach((t,i)=>{c.fillText(t,w*x,h*y+i*px*1.12);});return;}
+    if(o.gap){const n=[...text],step=w*o.gap;n.forEach((t,i)=>{if(o.shade){c.fillStyle=o.shade;c.fillText(t,w*x+(i-(n.length-1)/2)*step+px*.05,h*y+px*.05);c.fillStyle=ink;}c.fillText(t,w*x+(i-(n.length-1)/2)*step,h*y);});return;}
+    c.save();c.translate(w*x,h*y);const wide=c.measureText(text).width,k=Math.min(1,w*(o.fit??.94)/wide);c.scale(k,1);if(o.shade){c.fillStyle=o.shade;c.fillText(text,px*.05,px*.05);c.fillStyle=ink;}c.fillText(text,0,0);c.restore();
+  }
+
+  // ---- Faces. ----
+  const cross=(a,b,c)=>{const p=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],q=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],n=[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],l=Math.hypot(...n)||1;return n.map(v=>v/l);};
+  const VEIL=new Set(["patch","shade","asphalt"]);   // drawn over what is behind them, with soft edges
+  // Light that reaches down between the houses: little at the pavement, all of it at the roofs.
+  const canyon=y=>.60+.40*Math.min(1,Math.max(0,y/24))**.8;
+  function face(to,corners,want,{colour:c="888888",kind="plaster",uv,light=1,dirt=.5,mark=rand()}={}){
+    let n=cross(corners[0],corners[1],corners[2]),q=corners,t=uv??[[0,0],[1,0],[1,1],[0,1]];
+    if(want&&n[0]*want[0]+n[1]*want[1]+n[2]*want[2]<0){q=[...corners].reverse();t=[...t].reverse();n=n.map(v=>-v);}
+    const first=to.pos.length/3,tone=linear(c),k=typeof light==="function"?light:()=>light;
+    q.forEach((p,i)=>{to.pos.push(...p);to.nor.push(...n);to.col.push(...tone);to.info.push(KIND[kind],canyon(p[1])*k(p),dirt,mark);to.uv.push(...t[i]);});
+    to.index.push(first,first+1,first+2);if(q.length>3)to.index.push(first,first+2,first+3);
+  }
+
+  // ---- The frame of one front: left and right end as seen from the street, in street metres. ----
+  function front(s0,d0,s1,d1,{out=0,dirt=.5}={}){
+    const a=street(s0,d0),b=street(s1,d1),L=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uz=(b[1]-a[1])/L,wx=-uz,wz=ux;
+    const P=(u,v,w=0)=>[a[0]+ux*u+wx*(w+out),v,a[1]+uz*u+wz*(w+out)],N=(u,v,w)=>[ux*u+wx*w,v,uz*u+wz*w];
+    const F={L,P,N,dirt};
+    const target=o=>VEIL.has(o?.kind)||o?.kind==="glass"&&o.dirt<0?veil:o?.small?small:big;
+    const plane=(u0,u1,v0,v1,w,o={})=>face(target(o),[P(u0,v0,w),P(u1,v0,w),P(u1,v1,w),P(u0,v1,w)],N(0,0,1),{dirt,uv:[[u0,v0],[u1,v0],[u1,v1],[u0,v1]],...o});
+    F.plane=plane;
+    // A box; `skip` leaves faces out: b back, f front, t top, u underside, l left, r right.
+    F.box=(u0,u1,v0,v1,w0,w1,o={})=>{
+      const s=o.skip??"b",q=(p,n,uv)=>face(target(o),p,n,{dirt,...o,uv});
+      if(!s.includes("f"))q([P(u0,v0,w1),P(u1,v0,w1),P(u1,v1,w1),P(u0,v1,w1)],N(0,0,1),[[u0,v0],[u1,v0],[u1,v1],[u0,v1]]);
+      if(!s.includes("b"))q([P(u0,v0,w0),P(u1,v0,w0),P(u1,v1,w0),P(u0,v1,w0)],N(0,0,-1),[[u0,v0],[u1,v0],[u1,v1],[u0,v1]]);
+      if(!s.includes("l"))q([P(u0,v0,w0),P(u0,v0,w1),P(u0,v1,w1),P(u0,v1,w0)],N(-1,0,0),[[w0,v0],[w1,v0],[w1,v1],[w0,v1]]);
+      if(!s.includes("r"))q([P(u1,v0,w0),P(u1,v0,w1),P(u1,v1,w1),P(u1,v1,w0)],N(1,0,0),[[w0,v0],[w1,v0],[w1,v1],[w0,v1]]);
+      if(!s.includes("t"))q([P(u0,v1,w0),P(u1,v1,w0),P(u1,v1,w1),P(u0,v1,w1)],N(0,1,0),[[u0,w0],[u1,w0],[u1,w1],[u0,w1]]);
+      if(!s.includes("u"))q([P(u0,v0,w0),P(u1,v0,w0),P(u1,v0,w1),P(u0,v0,w1)],N(0,-1,0),[[u0,w0],[u1,w0],[u1,w1],[u0,w1]]);
+    };
+    // A wall with openings {u0,u1,v0,v1,deep}: the wall is cut into strips round them, and each gets its reveals.
+    F.wall=(u0,u1,v0,v1,holes,o={})=>{
+      const w=o.w??0,vs=[...new Set([v0,v1,...holes.flatMap(h=>[h.v0,h.v1])])].filter(v=>v>=v0&&v<=v1).sort((x,y)=>x-y);
+      for(let i=0;i+1<vs.length;i++){
+        const a0=vs[i],a1=vs[i+1];if(a1-a0<1e-4)continue;let at=u0;
+        for(const h of holes.filter(h=>h.v0<a1-1e-4&&h.v1>a0+1e-4).sort((x,y)=>x.u0-y.u0)){if(h.u0-at>1e-4)plane(at,h.u0,a0,a1,w,{mark:.3,...o});at=Math.max(at,h.u1);}
+        if(u1-at>1e-4)plane(at,u1,a0,a1,w,{mark:.3,...o});
+      }
+      for(const h of holes){const d=w-(h.deep??.18),r={...o,light:.72};
+        face(big,[P(h.u0,h.v0,w),P(h.u0,h.v0,d),P(h.u0,h.v1,d),P(h.u0,h.v1,w)],N(1,0,0),r);face(big,[P(h.u1,h.v0,w),P(h.u1,h.v0,d),P(h.u1,h.v1,d),P(h.u1,h.v1,w)],N(-1,0,0),r);
+        face(big,[P(h.u0,h.v1,w),P(h.u1,h.v1,w),P(h.u1,h.v1,d),P(h.u0,h.v1,d)],N(0,-1,0),{...o,light:.5});face(big,[P(h.u0,h.v0,w),P(h.u1,h.v0,w),P(h.u1,h.v0,d),P(h.u0,h.v0,d)],N(0,1,0),{...o,light:.95,dirt:.9});}
+    };
+    // A window: frame, `panes` across, a `top` light, glass, and perhaps a curtain. Returns its opening.
+    F.window=(u0,u1,v0,v1,{w=0,deep=.18,panes=2,rows=1,top=0,frame="c9cbc8",glass="2b3438",curtain=rand()<.45?["b9b5a8","8f958f","c7c2b2","7f8a92"][Math.floor(rand()*4)]:null,bar=.045,sill=false}={})=>{
+      const z=w-deep;plane(u0,u1,v0,v1,z,{kind:"glass",colour:glass,uv:[[0,0],[u1-u0,0],[u1-u0,v1-v0],[0,v1-v0]],dirt:curtain?.9:0});
+      if(curtain){const part=rand()<.5;plane(u0+.04,part?u0+(u1-u0)*(.25+.3*rand()):u1-.04,v0+.03,v1-.03,z+.004,{kind:"curtain",colour:curtain,small:true});}
+      const f=(p0,p1,q0,q1)=>F.box(p0,p1,q0,q1,z,z+.05,{kind:"metal",colour:frame,skip:"b",dirt:.3,small:bar<.06});
+      f(u0,u1,v0,v0+bar);f(u0,u1,v1-bar,v1);f(u0,u0+bar,v0,v1);f(u1-bar,u1,v0,v1);
+      for(let i=1;i<panes;i++){const x=u0+(u1-u0)*i/panes;f(x-bar/2,x+bar/2,v0,v1);}
+      for(let i=1;i<rows;i++){const y=v0+(v1-v0)*i/rows;f(u0,u1,y-bar/2,y+bar/2);}
+      if(top){const y=v1-(v1-v0)*top;f(u0,u1,y-bar/2,y+bar/2);}
+      if(sill)F.box(u0-.08,u1+.08,v0-.09,v0,w,w+.1,{colour:sill===true?"b9b2a2":sill});
+      return {u0,u1,v0,v1,deep};
+    };
+    // A leaning slab between w0 and w1, its face given by four [u, v] corners from the lower left.
+    F.slab=(q,w0,w1,o={})=>{const c=q.map(([u,v])=>[Math.max(0,Math.min(L,u)),v]);face(big,c.map(([u,v])=>P(u,v,w1)),N(0,0,1),{dirt,...o,uv:c});for(const [i,j,n] of [[0,3,-1],[1,2,1]])face(big,[P(...c[i],w0),P(...c[i],w1),P(...c[j],w1),P(...c[j],w0)],N(n,0,0),{dirt,...o,light:.75});};
+    // A sloping underside or roof from (v0, w0) to (v1, w1), closed at both ends.
+    F.slope=(u0,u1,v0,w0,v1,w1,o={})=>{face(big,[P(u0,v0,w0),P(u1,v0,w0),P(u1,v1,w1),P(u0,v1,w1)],N(0,(w0-w1)/(Math.abs(v1-v0)||1),1),{dirt,...o,uv:[[u0,v0],[u1,v0],[u1,v1],[u0,v1]]});for(const [u,n] of [[u0,-1],[u1,1]])face(big,[P(u,v0,w0),P(u,v1,w1),P(u,v1,w0)],N(n,0,0),{dirt,...o,uv:[[w0,v0],[w1,v1],[w0,v1]]});};
+    F.pipe=(points,r=.05,o={})=>pipe(points.map(p=>P(...p)),r,o);
+    // Air conditioners: "split" is the outdoor half on brackets, "window" sits in the window with its grille out.
+    F.ac=(u,v,{type="split",w=0,wide=.82,colour:c=["d9d8d0","cfcdc2","e2e1da","bdb9ac"][Math.floor(rand()*4)],bracket=true,drip=true}={})=>{
+      const o={colour:c,kind:"metal",small:true,dirt:.75};
+      if(type==="split"){const h=wide*.70,z0=w+.10,z1=z0+.32;
+        F.box(u-wide/2,u+wide/2,v,v+h,z0,z1,{...o,skip:"f"});plane(u-wide/2,u+wide/2,v,v+h,z1,o);
+        const r=h*.44,cx=u-wide*.12;plane(cx-r,cx+r,v+h/2-r,v+h/2+r,z1+.006,{...o,kind:"fan",uv:[[-1,-1],[1,-1],[1,1],[-1,1]]});
+        if(bracket)for(const x of [u-wide*.32,u+wide*.32]){F.box(x-.02,x+.02,v-.05,v,w,z1+.02,{colour:"55524c",kind:"metal",small:true});pipe([P(x,v-.32,w+.01),P(x,v-.03,z1-.04)],.014,{colour:"55524c",sides:4});}
+        if(drip)F.pipe([[u+wide*.42,v+.12,z0+.05],[u+wide*.55,v-.05,w+.05],[u+wide*.55,v-.9-rand()*1.2,w+.03]],.016,{colour:"d8d4c4",sides:4});
+      }else{const h=wide*.62,z1=w+.34;F.box(u-wide/2,u+wide/2,v,v+h,w-.12,z1,{...o,skip:"bf"});plane(u-wide/2,u+wide/2,v,v+h,z1,{...o,kind:"grille",uv:[[0,0],[wide,0],[wide,h],[0,h]]});
+        if(bracket)F.box(u-wide/2-.03,u+wide/2+.03,v-.05,v,w,z1,{colour:"6f6a60",kind:"metal",small:true});}
+    };
+    // A cloth awning on a frame, with a hanging edge. `stripe` paints alternate widths.
+    F.awning=(u0,u1,v,{reach=1.3,drop=.5,edge=.24,colour:c="9b2b26",stripe=null,scallop=true,w=.05,arms=true}={})=>{
+      const n=Math.max(2,Math.round((u1-u0)/(stripe?.32:.5)));
+      for(let i=0;i<n;i++){
+        const x0=u0+(u1-u0)*i/n,x1=u0+(u1-u0)*(i+1)/n,o={kind:"cloth",colour:stripe&&i%2?stripe:c,dirt:.7},sag=.03+.03*rand(),low=v-drop;
+        const p=[P(x0,v,w),P(x1,v,w),P(x1,low,w+reach),P(x0,low,w+reach)];
+        face(big,p,N(0,1,.3),{...o,uv:[[x0,0],[x1,0],[x1,reach],[x0,reach]]});face(big,p,N(0,-1,-.3),{...o,light:.42,uv:[[x0,0],[x1,0],[x1,reach],[x0,reach]]});
+        const e=edge-(scallop&&i%2?.06:0),q=[P(x0,low-e,w+reach+.02),P(x1,low-e+sag*(scallop?1:0),w+reach+.02),P(x1,low,w+reach),P(x0,low,w+reach)];
+        face(big,q,N(0,0,1),o);face(big,q,N(0,0,-1),{...o,light:.5});
+      }
+      for(const x of [u0,u1]){const t=[P(x,v,w),P(x,v-drop,w+reach),P(x,v-drop,w)];if(!arms)face(big,t,null,{kind:"cloth",colour:c});}
+      if(arms)for(const x of [u0+.12,(u0+u1)/2,u1-.12])F.pipe([[x,v-drop-.35,w],[x,v-drop-.03,w+reach-.04]],.02,{colour:"8b8a84",sides:4});
+    };
+    // A board on the wall: a box with lettering on its face; ground:null leaves the letters alone on the wall. lines as letter() takes them.
+    F.sign=(u0,u1,v0,v1,{w=.02,deep=.16,ground="1b1b1a",edge=null,side=null,lines=[],draw=null,glow=0,px=ground?PX:170}={})=>{
+      if(ground)F.box(u0,u1,v0,v1,w,w+deep,{colour:side??edge??ground,kind:"metal",skip:"bf",dirt:.4});
+      const r=paint(u1-u0,v1-v0,(c,pw,ph)=>{if(ground){c.fillStyle="#"+ground;c.fillRect(-2,-2,pw+4,ph+4);}if(edge){c.strokeStyle="#"+edge;c.lineWidth=Math.max(3,ph*.05);c.strokeRect(c.lineWidth/2,c.lineWidth/2,pw-c.lineWidth,ph-c.lineWidth);}
+        draw?.(c,pw,ph);for(const l of lines)letter(c,pw,ph,l);
+        // Dust along the bottom, drips from the top edge.
+        for(let i=0;ground&&i<26;i++){c.fillStyle=`rgba(40,34,26,${(.02+.05*rand()).toFixed(3)})`;c.fillRect(rand()*pw,rand()<.5?0:ph*.6,2+rand()*pw*.05,ph*(.2+rand()*.5));}},px);
+      stick([P(u0,v0,w+deep),P(u1,v0,w+deep),P(u1,v1,w+deep),P(u0,v1,w+deep)],N(0,0,1),r,glow);
+    };
+    // A sign that stands out from the wall, painted on both sides.
+    F.blade=(u,v0,v1,{reach=1.2,from=.25,deep=.14,ground="e9e6de",edge=null,lines=[],draw=null,glow=0}={})=>{
+      const z0=from,z1=from+reach;F.box(u-deep/2,u+deep/2,v0,v1,z0,z1,{colour:edge??ground,kind:"metal",skip:"lr",dirt:.4});
+      const r=paint(reach,v1-v0,(c,pw,ph)=>{c.fillStyle="#"+ground;c.fillRect(-2,-2,pw+4,ph+4);if(edge){c.strokeStyle="#"+edge;c.lineWidth=Math.max(3,ph*.03);c.strokeRect(2,2,pw-4,ph-4);}draw?.(c,pw,ph);for(const l of lines)letter(c,pw,ph,l);});
+      stick([P(u-deep/2,v0,z0),P(u-deep/2,v0,z1),P(u-deep/2,v1,z1),P(u-deep/2,v1,z0)],N(-1,0,0),r,glow);stick([P(u+deep/2,v0,z1),P(u+deep/2,v0,z0),P(u+deep/2,v1,z0),P(u+deep/2,v1,z1)],N(1,0,0),r,glow);
+      for(const v of [v0+.12,v1-.12])F.box(u-.02,u+.02,v-.02,v+.02,0,z0,{colour:"4a4843",kind:"metal",small:true});
+    };
+    // Ground floor opening u0..u1 up to `top`. type: shutter, glass (door and show window) or open.
+    F.shop=(u0,u1,{top=2.9,type="glass",frame="3a3835",colour:c="9a9a96",room="cfc4ac",goods=.6,deep=type==="shutter"?.12:.22,inside=2.6,panes=3,sill=.12,lit=.9,floor="6f6a62",half=0}={})=>{
+      const hole={u0,u1,v0:.02,v1:top,deep},z=-deep;
+      if(type==="shutter"){plane(u0,u1,.02,top,z,{kind:"shutter",colour:c,dirt:.8});F.box(u0,u1,.02,.12,z,z+.05,{kind:"metal",colour:"5a5852"});F.box(u0,u0+.07,.02,top,z,z+.07,{kind:"metal",colour:"6d6a63"});F.box(u1-.07,u1,.02,top,z,z+.07,{kind:"metal",colour:"6d6a63"});return hole;}
+      // The room behind: floor, ceiling with tubes, side walls and a back wall with shelves.
+      const back=z-inside,o={dirt:.1},dim=p=>lit;
+      face(big,[P(u0,.02,back),P(u1,.02,back),P(u1,.02,0),P(u0,.02,0)],N(0,1,0),{...o,colour:floor,kind:"room",light:lit*.8});
+      face(big,[P(u0,top,back),P(u1,top,back),P(u1,top,0),P(u0,top,0)],N(0,-1,0),{...o,colour:room,kind:"room",light:lit});
+      for(const [x,n] of [[u0,1],[u1,-1]])face(big,[P(x,.02,back),P(x,.02,0),P(x,top,0),P(x,top,back)],N(n,0,0),{...o,colour:room,kind:goods?"goods":"room",light:lit*.9,dirt:goods,uv:[[0,0],[inside,0],[inside,top],[0,top]]});
+      plane(u0,u1,.02,top,back,{...o,colour:room,kind:goods?"goods":"room",light:lit,dirt:goods});
+      const tubes=Math.max(1,Math.round((u1-u0)/2));for(let i=0;i<tubes;i++){const x=u0+(u1-u0)*(i+.5)/tubes;F.box(x-.05,x+.05,top-.09,top-.04,back+.5,z-.35,{kind:"lamp",colour:"fff4dc",skip:"",small:true});}
+      if(!goods&&inside>1.5){ // a place to eat: a counter at the back, menus over it, tables with stools
+        const wood=pick(["8a5f3a","6b4a31","a58560"]),f=(a,b,c,d,e,g,o)=>F.box(a,b,c,d,e,g,{kind:"paint",small:true,skip:"",light:lit*.8,...o});
+        f(u0+.1,u1-.5,.02,1.05,back+.25,back+.75,{colour:wood});for(let i=0,n=Math.floor((u1-u0-.3)/.62);i<n;i++)f(u0+.2+i*.62,u0+.72+i*.62,top-1.05,top-.45,back+.02,back+.05,{colour:pick(["f0e6cf","d8b46a","2e2a26","e4e0d6"]),kind:"lamp",light:.35});
+        for(let u=u0+.35;u<u1-.6;u+=1.25){f(u,u+.65,.70,.75,z-1.15,z-.45,{colour:wood});f(u+.29,u+.36,.02,.7,z-.85,z-.78,{colour:"3a3836"});for(const w of [z-1.45,z-.38])f(u+.15,u+.5,.42,.47,w,w+.3,{colour:pick(["b3402c","3b3a38","c9a56a"])});}}
+      if(half)F.box(u0,u1,top-half,top,z,z+.08,{kind:"shutter",colour:c,dirt:.8});
+      if(type==="open")return hole;
+      plane(u0,u1,sill,top,z,{kind:"glass",colour:"20262a",dirt:-1,uv:[[0,0],[u1-u0,0],[u1-u0,top],[0,top]]});
+      F.box(u0,u1,.02,sill,z-.02,z+.06,{colour:frame,kind:"metal"});F.box(u0,u1,top-.07,top,z,z+.06,{colour:frame,kind:"metal"});
+      for(let i=0;i<=panes;i++){const x=u0+(u1-u0-.06)*i/panes;F.box(x,x+.06,sill,top,z,z+.06,{colour:frame,kind:"metal"});}
+      const x=u0+(u1-u0)*(panes>1?1/panes:.5);F.pipe([[x-.12,.85,z+.1],[x-.12,1.35,z+.1]],.018,{colour:"c9c9c4",sides:5});
+      return hole;
+    };
+    // The narrow stair door between two shops, with a barred gate.
+    F.gate=(u0,u1,{top=2.5,colour:c="4b4a48",bars=6,behind="2c2a27",deep=.35}={})=>{
+      const z=-deep;plane(u0,u1,.02,top,z,{kind:"room",colour:behind,dirt:.2,light:.6});
+      for(let i=0;bars&&i<=bars;i++){const x=u0+.03+(u1-u0-.06)*i/bars;F.box(x-.011,x+.011,.05,top-.05,z+.12,z+.15,{kind:"metal",colour:c,small:true});}
+      if(bars)for(const v of [.05,.95,1.12,top-.09])F.box(u0,u1,v,v+.05,z+.115,z+.155,{kind:"metal",colour:c});if(bars)F.box(u0,u1,.95,1.17,z+.12,z+.15,{kind:"metal",colour:c});
+      else{F.box(u0+.04,u1-.04,.05,top-.05,z+.02,z+.06,{kind:"metal",colour:behind});for(const x of [u0,(u0+u1)/2-.03,u1-.06])F.box(x,x+.06,.02,top,z+.05,z+.1,{kind:"metal",colour:c});F.box(u0,u1,top-.07,top,z+.05,z+.1,{kind:"metal",colour:c});}
+      return {u0,u1,v0:.02,v1:top,deep};
+    };
+    // Loose sheets, menus and red paper on a wall: little coloured rectangles without readable text.
+    F.papers=(list,w=.012)=>{for(const [u0,u1,v0,v1,c,lines=6] of list){const r=paint(u1-u0,v1-v0,(x,pw,ph)=>{x.fillStyle="#"+c;x.fillRect(-2,-2,pw+4,ph+4);const dark=parseInt(c.slice(0,2),16)<110;x.fillStyle=dark?"rgba(230,220,190,.55)":"rgba(40,30,25,.5)";for(let i=0;i<lines;i++)x.fillRect(pw*.12,ph*(.1+.8*i/lines),pw*(.35+.4*rand()),Math.max(1,ph*.28/lines));},56);stick([P(u0,v0,w),P(u1,v0,w),P(u1,v1,w),P(u0,v1,w)],N(0,0,1),r,0);}};
+    // Small sheets stuck up at random inside an area: menus, notices, a photograph of a dish.
+    F.notices=(u0,u1,v0,v1,n,w=.012)=>{const made=[];for(let i=0;i<n*6&&made.length<n;i++){const a=.2+.16*rand(),b=a*(rand()<.7?1.4:.72),x=u0+rand()*Math.max(0,u1-u0-a),y=v0+rand()*Math.max(0,v1-v0-b);if(made.some(m=>x<m[1]+.03&&x+a>m[0]-.03&&y<m[3]+.03&&y+b>m[2]-.03))continue;made.push([x,x+a,y,y+b]);
+      const c=pick(["f3f0e8","efe9da","f0d9a0","cfe3df","d9482e","f3f0e8","2f8f86"]),r=paint(a,b,(t,pw,ph)=>{t.fillStyle="#"+c;t.fillRect(-2,-2,pw+4,ph+4);const dish=rand()<.4,ink=/^(d9|2f)/.test(c)?"rgba(255,245,225,.8)":"rgba(45,38,34,.62)";t.fillStyle=pick(["#b5322a","#33302c","#2f5f8a"]);t.fillRect(pw*.15,ph*.08,pw*.7,ph*.08);
+        if(dish){t.fillStyle="#7a3f24";t.beginPath();t.ellipse(pw*.5,ph*.42,pw*.36,ph*.19,0,0,7);t.fill();t.fillStyle="#d99a45";t.beginPath();t.ellipse(pw*.45,ph*.40,pw*.2,ph*.10,0,0,7);t.fill();}
+        t.fillStyle=ink;for(let k=dish?6:2;k<9;k++)t.fillRect(pw*.12,ph*(.05+.1*k),pw*(.4+.36*rand()),Math.max(1,ph*.025));},130);stick([P(x,y,w),P(x+a,y,w),P(x+a,y+b,w),P(x,y+b,w)],N(0,0,1),r,0);}};
+    // Leaves in a trough or on a rack: small blades at every angle round a line.
+    F.leaves=(u0,u1,v,w,{high=.5,wide=.35,n=Math.round((u1-u0)*42)}={})=>{for(let i=0;i<n;i++){const u=u0+rand()*(u1-u0),y=v+rand()*rand()*high,z=w+(rand()-.5)*wide,a=rand()*6.3,l=.07+.1*rand(),t=(rand()-.3)*1.2,p=(x,k)=>P(u+Math.cos(a)*x*l-Math.sin(a)*k*l*.4,y+t*x*l+.03,z+Math.sin(a)*x*l*.9+Math.cos(a)*k*l*.4);
+      for(const s of [1,-1])face(small,[p(-1,0),p(0,-1),p(1,0),p(0,1)],N(0,s,.2*s),{colour:pick(["41602c","577a35","6e8a40","35502a","7d8a45"]),kind:"plaster",dirt:0,light:s>0?1:.55});}};
+    F.patch=(u0,u1,v0,v1,c,{w=.012,mark=rand()}={})=>plane(u0,u1,v0,v1,w,{kind:"patch",colour:c,mark,uv:[[0,0],[u1-u0,0],[u1-u0,v1-v0],[0,v1-v0]],dirt:0});
+    // The dark foot of a wall on the pavement, and anything that stands close to it.
+    F.foot=(reach=1.1)=>face(veil,[P(0,.022,0),P(L,.022,0),P(L,.022,reach),P(0,.022,reach)],[0,1,0],{kind:"shade",colour:"000000",uv:[[0,1],[1,1],[1,0],[0,0]]});
+    return F;
+  }
+  function stick(p,n,[u0,v0,u1,v1],glow){
+    const c=cross(p[0],p[1],p[2]),turned=c[0]*n[0]+c[1]*n[1]+c[2]*n[2]<0,first=signs.pos.length/3;
+    p.forEach((q,i)=>{signs.pos.push(...q);signs.nor.push(...n);signs.uv.push(...[[u0,v0],[u1,v0],[u1,v1],[u0,v1]][i]);signs.glow.push(canyon(q[1]),glow);});
+    signs.index.push(...(turned?[0,2,1,0,3,2]:[0,1,2,0,2,3]).map(i=>first+i));
+  }
+  function pipe(points,r,{colour:c="7c7a74",sides=6,kind="metal",dirt=.6,to,cap=false}={}){to??=small;
+    for(let i=0;i+1<points.length;i++){
+      const a=points[i],b=points[i+1],d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],l=Math.hypot(...d)||1,k=d.map(v=>v/l),up=Math.abs(k[1])>.9?[1,0,0]:[0,1,0];
+      const p=[k[1]*up[2]-k[2]*up[1],k[2]*up[0]-k[0]*up[2],k[0]*up[1]-k[1]*up[0]],m=Math.hypot(...p),e=p.map(v=>v/m),f=[k[1]*e[2]-k[2]*e[1],k[2]*e[0]-k[0]*e[2],k[0]*e[1]-k[1]*e[0]];
+      const first=to.pos.length/3,tone=linear(c),mark=.5,[r0,r1]=Array.isArray(r)?r:[r,r];
+      for(const [q,rr,v] of [[a,r0,0],[b,r1,l]])for(let j=0;j<=sides;j++){const t=j/sides*Math.PI*2,n=e.map((v,x)=>v*Math.cos(t)+f[x]*Math.sin(t));to.pos.push(...q.map((v,x)=>v+n[x]*rr));to.nor.push(...n);to.col.push(...tone);to.info.push(KIND[kind],canyon(q[1]),dirt,mark);to.uv.push(j/sides,v);}
+      for(let j=0;j<sides;j++){const g=first+j,h=g+sides+1;to.index.push(g,h,h+1,g,h+1,g+1);}
+      if(cap){const n=k,g=to.pos.length/3;to.pos.push(...b);to.nor.push(...n);to.col.push(...tone);to.info.push(KIND[kind],canyon(b[1]),dirt,mark);to.uv.push(0,0);for(let j=0;j<=sides;j++){const t=j/sides*Math.PI*2;to.pos.push(...b.map((v,x)=>v+(e[x]*Math.cos(t)+f[x]*Math.sin(t))*r1));to.nor.push(...n);to.col.push(...tone);to.info.push(KIND[kind],canyon(b[1]),dirt,mark);to.uv.push(0,0);}for(let j=0;j<sides;j++)to.index.push(g,g+j+1,g+j+2);}
+    }
+  }
+
+  // ---- What stands in the street. Places in street metres; `turn` faces a thing along the street (0 = +s). ----
+  const S={};
+  const at=(s,d,turn=0)=>{const c=Math.cos(turn),n=Math.sin(turn),f=front(s+.5*n,d-.5*c,s-.5*n,d+.5*c);return f;};   // a one-metre frame whose w looks along `turn`
+  const upright=(s,d,h,r,c,o={})=>{const [x,z]=street(s,d);pipe([[x,0,z],[x,h,z]],r,{colour:c,sides:10,...o});};
+  const blot=(s,d,r)=>{const [x,z]=street(s,d);face(veil,[[x-r,.024,z-r],[x+r,.024,z-r],[x+r,.024,z+r],[x-r,.024,z+r]],[0,1,0],{kind:"shade",colour:"000000",uv:[[-1,-1],[1,-1],[1,1],[-1,1]],dirt:1});};
+  S.lamp=(s,d,turn,{h=8.5,reach=1.8,tag=null}={})=>{const [x,z]=street(s,d),f=at(s,d,turn);upright(s,d,1.5,.125,"8d9192",{to:big});pipe([[x,1.5,z],[x,h,z]],[.09,.06],{colour:"8d9192",sides:10,to:big});
+    pipe([f.P(.5,h,0),f.P(.5,h+.28,reach)],.035,{colour:"8d9192"});f.box(.37,.63,h+.2,h+.32,reach-.1,reach+.65,{colour:"b9bcba",kind:"metal",skip:"",small:true});if(tag)f.papers([[.44,.56,1.7,2.2,"e9e9e4",5]],.12);blot(s,d,.4);};
+  S.post=(s,d,h=2.6,c="7f8486")=>{upright(s,d,h,.038,c,{cap:true});blot(s,d,.18);};
+  // A plate on its own post: draw paints it, w by h metres, its foot at v.
+  S.plate=(s,d,turn,{v=2.1,w=.45,h=.45,draw,post=true,round=false,back="8b8f90"}={})=>{if(post)S.post(s,d,v+h+.05);const f=at(s,d,turn),r=paint(w,h,draw,150);stick([f.P(.5-w/2,v,.06),f.P(.5+w/2,v,.06),f.P(.5+w/2,v+h,.06),f.P(.5-w/2,v+h,.06)],f.N(0,0,1),r,0);
+    f.plane(.5-w/2,.5+w/2,v,v+h,.05,{colour:back,kind:"metal",small:true});face(small,[f.P(.5-w/2,v,.05),f.P(.5+w/2,v,.05),f.P(.5+w/2,v+h,.05),f.P(.5-w/2,v+h,.05)],f.N(0,0,-1),{colour:back,kind:"metal"});};
+  S.parking=(s,d,turn)=>S.plate(s,d,turn,{v:2.1,w:.42,h:.95,draw:(c,w,h)=>{c.fillStyle="#1d5fae";c.fillRect(0,0,w,h*.5);c.strokeStyle="#fff";c.lineWidth=2;c.strokeRect(3,3,w-6,h*.5-6);letter(c,w,h,["P",.5,.265,.38,"#fff",{latin:true}]);c.fillStyle="#e2ae1f";c.fillRect(0,h*.52,w,h*.48);c.fillStyle="#2b261b";for(let i=0;i<6;i++)c.fillRect(w*.1,h*(.57+.065*i),w*(.5+.3*((i*37)%10)/10),h*.022);}});
+  S.oneway=(s,d,turn)=>S.plate(s,d,turn,{v:2.1,w:.34,h:.75,draw:(c,w,h)=>{c.fillStyle="#1d5fae";c.fillRect(0,0,w,h);c.fillStyle="#fff";c.fillRect(w*.42,h*.35,w*.16,h*.5);c.beginPath();c.moveTo(w*.5,h*.1);c.lineTo(w*.82,h*.42);c.lineTo(w*.18,h*.42);c.fill();}});
+  // The street name plate: white, black letters, a pointed end; the numbers of the houses on either side.
+  S.name=(s,d,turn,[english,chinese,left,right])=>{for(const k of [0,1]){const l=k?right:left,r=k?left:right;S.plate(s,d,turn+k*Math.PI,{v:2.3,w:1.25,h:.42,post:!k,draw:(c,w,h)=>{c.fillStyle="#f1f1ec";c.fillRect(0,0,w,h);c.strokeStyle="#15171a";c.lineWidth=h*.05;c.strokeRect(h*.05,h*.05,w-h*.1,h*.9);letter(c,w,h,[english,.5,.29,.32,"#15171a",{latin:true,weight:600}]);letter(c,w,h,[chinese,.5,.70,.38,"#15171a",{weight:600,gap:.13}]);letter(c,w,h,[l,.16,.72,.22,"#15171a",{latin:true,weight:600}]);letter(c,w,h,[r,.84,.72,.22,"#15171a",{latin:true,weight:600}]);}});}};
+  S.meter=(s,d,turn)=>{upright(s,d,1.05,.035,"5c6468");const f=at(s,d,turn);f.box(.38,.62,1.05,1.42,-.07,.07,{colour:"3d5a4c",kind:"metal",skip:"",small:true});f.plane(.42,.58,1.24,1.37,.074,{colour:"9fb0a2",kind:"glass",small:true});blot(s,d,.2);};
+  // The orange litter bin of the Food and Environmental Hygiene Department: a round-shouldered box with a mouth on two sides.
+  S.bin=(s,d,turn,c="d9501e")=>{const f=at(s,d,turn),o={colour:c,kind:"paint",small:true,skip:""};f.box(.22,.78,.06,.98,-.24,.24,o);f.box(.25,.75,.98,1.06,-.21,.21,{...o,skip:"u"});f.box(.31,.69,1.06,1.10,-.15,.15,{...o,skip:"u"});f.box(.26,.74,0,.06,-.2,.2,{...o,colour:"2a2826"});
+    f.box(.20,.80,.66,.70,-.26,.26,{...o,colour:"b8411a"});f.plane(.31,.69,.74,.90,.243,{colour:"17120f",kind:"room",small:true,light:.3});f.box(.28,.72,.90,.93,.24,.29,o);f.papers([[.36,.64,.24,.56,"f0e27a",4]],.246);blot(s,d,.55);};
+  S.bollard=(s,d,h=.95,c="a9adac")=>{upright(s,d,h,.065,c,{cap:true});blot(s,d,.22);};
+  S.cone=(s,d)=>{const [x,z]=street(s,d);for(const [a,b,r0,r1,c] of [[.04,.28,.15,.11,"d2401f"],[.28,.46,.11,.075,"e9e6de"],[.46,.74,.075,.03,"d2401f"]])pipe([[x,a,z],[x,b,z]],[r0,r1],{colour:c,sides:12,kind:"paint"});at(s,d).box(.31,.69,0,.045,-.19,.19,{colour:"2b2a28",small:true,skip:"u"});blot(s,d,.3);};
+  S.rail=(points,h=1.05)=>{const p=points.map(q=>street(...q));for(const y of [h,.55,.18])pipe(p.map(([x,z])=>[x,y,z]),y===h?.028:.018,{colour:"a7aaa8"});for(const [x,z] of p)pipe([[x,0,z],[x,h,z]],.028,{colour:"a7aaa8"});};
+  S.crate=(s,d,turn,w,h,deep,c,kind="paint")=>{at(s,d,turn).box(.5-w/2,.5+w/2,.02,h,-deep/2,deep/2,{colour:c,kind,small:true,skip:"u",dirt:.6});blot(s,d,Math.max(w,deep)*.8);};
+  // A folded hand trolley, leaning up against a post.
+  S.trolley=(s,d,turn,h=1.15)=>{const f=at(s,d,turn),o={colour:"4c4a48",sides:5};for(const x of [.25,.75])f.pipe([[x,.05,.32],[x,h,.10]],.018,o);for(const k of [.1,.3,.5,.7,.9,1])f.pipe([[.25,.05+(h-.05)*k,.32-.22*k],[.75,.05+(h-.05)*k,.32-.22*k]],.013,o);for(const x of [.3,.7])f.box(x-.03,x+.03,.10,.26,.26,.42,{colour:"2c4e86",small:true,skip:"",kind:"paint"});};
+  S.board=(s,d,turn,draw,{w=.6,h=1.1}={})=>{const f=at(s,d,turn),r=paint(w,h,draw,70);stick([f.P(.5-w/2,.06,.18),f.P(.5+w/2,.06,.18),f.P(.5+w/2,h,.02),f.P(.5-w/2,h,.02)],f.N(0,0,1),r,0);face(small,[f.P(.5-w/2,.06,.17),f.P(.5+w/2,.06,.17),f.P(.5+w/2,h,.01),f.P(.5-w/2,h,.01)],f.N(0,0,-1),{colour:"8b7a5c"});blot(s,d,.4);};
+  // Marks on the ground, all in street metres: a line, a filled shape, an iron cover.
+  const ground=(p,c,o={})=>face(VEIL.has(o.kind)?veil:big,p.map(([s,d])=>{const [x,z]=street(s,d);return [x,o.y??.014,z];}),[0,1,0],{kind:"paint",colour:c,dirt:1,...o,uv:p});
+  S.line=(s0,d0,s1,d1,c="d9d7cf",wide=.1)=>{const l=Math.hypot(s1-s0,d1-d0),n=[-(d1-d0)/l*wide/2,(s1-s0)/l*wide/2];ground([[s0+n[0],d0+n[1]],[s1+n[0],d1+n[1]],[s1-n[0],d1-n[1]],[s0-n[0],d0-n[1]]],c,{y:.019});};
+  S.area=ground;
+  S.cover=(s,d,w=.6,l=.6)=>ground([[s-l/2,d-w/2],[s+l/2,d-w/2],[s+l/2,d+w/2],[s-l/2,d+w/2]],"4a4744",{kind:"grille",y:.018});
+  S.mark=(s,d,turn,w,l,draw,c)=>{const f=at(s,d,turn),r=paint(w,l,draw,60),p=(u,k)=>{const q=f.P(.5+u,0,k);return [q[0],.021,q[2]];};stick([p(-w/2,l/2),p(w/2,l/2),p(w/2,-l/2),p(-w/2,-l/2)],[0,1,0],r,0);};
+  make({front,street:S,letter,rand,pipe});
+
+  // ---- One surface shader for every solid part: what it does depends on the kind, always in metres. ----
+  const surface=soft=>{const m=new T.MeshStandardMaterial({color:"#ffffff",roughness:.85,metalness:0,polygonOffset:true,polygonOffsetFactor:soft?-2:-1,polygonOffsetUnits:soft?-2:-1,transparent:soft,depthWrite:!soft});
+  m.customProgramCacheKey=()=>"hk-fronts-"+soft;
+  m.onBeforeCompile=s=>{
+    s.uniforms.hkEye={value:eye};s.uniforms.hkIn=shown;
+    s.vertexShader="attribute vec3 tint;attribute vec4 info;attribute vec2 place;varying vec3 vTint;varying vec4 vInfo;varying vec2 vPlace;varying vec3 vWorld;varying vec3 vOut;varying float vHigh;\n"+s.vertexShader.replace("#include <project_vertex>","vTint=tint;vInfo=info;vPlace=place;vOut=normal;vHigh=position.y;vWorld=(modelMatrix*vec4(position,1.)).xyz;\n#include <project_vertex>");
+    s.fragmentShader=`varying vec3 vTint;varying vec4 vInfo;varying vec2 vPlace;varying vec3 vWorld;varying vec3 vOut;varying float vHigh;uniform vec3 hkEye;uniform float hkIn;
+      float h1(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+      float n1(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y);}
+      float n3(vec2 p){return .5*n1(p)+.3*n1(p*2.7+9.)+.2*n1(p*6.1+31.);}
+      float line(float x,float w,float a){float d=abs(fract(x+.5)-.5);return (1.-smoothstep(w,w+a,d))*smoothstep(.7,.2,a);}
+      vec3 hkGlow;float hkGloss,hkAlpha;
+      vec3 around(vec3 r){float t=atan(r.z,r.x)*7.,l=.25+.45*h1(vec2(floor(t),3.)),k=smoothstep(l+.04,l-.04,r.y);vec3 sky=mix(vec3(.55,.61,.64),vec3(.26,.38,.50),smoothstep(0.,.8,r.y));
+        vec3 wall=mix(vec3(.17,.165,.155),vec3(.30,.285,.25),h1(vec2(floor(t),5.)))*(.7+.3*step(.42,fract(r.y*17.)));return mix(sky,wall*(.55+.6*max(0.,r.y)),k);}
+      vec3 surface(out float rough){
+        float k=vInfo.x,lit=vInfo.y,dirt=vInfo.z,seed=vInfo.w;vec2 p=vPlace;vec3 c=vTint;rough=.88;hkGlow=vec3(0.);hkGloss=0.;hkAlpha=1.;
+        vec2 px2=fwidth(p);float px=max(px2.x,px2.y),near=smoothstep(.03,.004,px);vec2 g=p+seed*17.;
+        float broad=n3(g*vec2(.35,.22)),fine=n3(g*3.1),run=n1(vec2(g.x*4.6,g.y*.17))*n1(vec2(g.x*1.3,g.y*.09+3.)),low=smoothstep(1.6,0.,vHigh);
+        vec3 ray=normalize(vWorld-hkEye),refl=reflect(ray,vOut);float fres=pow(1.-max(.05,abs(dot(ray,vOut))),4.);
+        if(k<.5){ // plaster: broad fading, runs under every ledge, hairlines, lost flakes, a dirty foot
+          c*=.80+.26*broad+.12*fine;c*=1.+near*.10*(h1(floor(p*140.))-.5);c*=1.-dirt*(.40*smoothstep(.16,.6,run)+.34*low*fine);
+          float crack=abs(n1(g*vec2(.9,.6)+n1(g*2.3)*.5)-.5);c*=1.-.35*near*(1.-smoothstep(.002,.008,crack))*smoothstep(.45,.7,n1(g*.3+7.));
+          float gone=smoothstep(.80,.815,n3(g*vec2(.9,1.1)+40.)+.10*dirt*low);c=mix(c,vec3(.36,.34,.31)*(.7+.5*fine),gone*dirt);}
+        else if(k<1.5){rough=.5;c*=.88+.16*broad;c*=1.-dirt*(.35*smoothstep(.2,.55,run)+.18*fine*low);c=mix(c,vec3(.23,.12,.065),dirt*.5*smoothstep(.70,.80,n3(g*2.3+11.)));}
+        else if(k<2.5){vec2 q=p/vec2(.098,.048);q.x+=.5*mod(floor(q.y),2.);float j=max(line(q.x,.03,fwidth(q.x)),line(q.y,.05,fwidth(q.y)));c*=mix(1.,.82+.36*h1(floor(q)),near+.25)*(.82+.28*broad);c=mix(c,vec3(.25,.24,.22),j*.6);c*=1.-dirt*.45*smoothstep(.12,.5,run);rough=.42;hkGloss=.05+.3*fres;}
+        else if(k<3.5){rough=.95;c*=.80+.24*n3(g*vec2(1.2,.7))+.10*fine;c*=1.-dirt*.38*smoothstep(.45,.8,n3(g*vec2(.9,1.6)+5.));c*=1.+.05*sin(p.x*9.+3.*n1(p*1.5));}
+        else if(k<4.5){float y=p.y/.078,f=fract(y),a=fwidth(y);c*=mix(1.,.62+.62*smoothstep(0.,.35,f)*(1.-smoothstep(.72,1.,f)),smoothstep(.8,.2,a));c*=.82+.22*broad;c*=1.-dirt*(.42*smoothstep(.2,.55,run)+.30*low*fine);c=mix(c,vec3(.24,.14,.09),.45*dirt*smoothstep(.66,.8,n3(g*vec2(1.6,2.2))));rough=.55;}
+        else if(k<5.5){ // glass: a dim room, and what stands across the street
+          float clear=step(vInfo.z,-.5);vec3 r=normalize(refl+vec3(h1(vec2(floor(seed*99.),1.))-.5,0.,h1(vec2(floor(seed*99.),2.))-.5)*.06);
+          float who=h1(vec2(floor(seed*991.),4.));vec3 room=c*(.5+1.1*who)*mix(1.,.45,smoothstep(.2,1.4,p.y));room+=vec3(.42,.34,.20)*step(.94,who)*.7;
+          rough=.1;hkGloss=1.;if(clear>.5){ // a shop window: seen through, so only the reflection is drawn
+            hkAlpha=clamp(.13+.75*fres+.08*n1(p*2.),0.,.9);return around(r);}
+          return mix(room,around(r),clamp(.20+.8*fres,0.,.85))*(.55+.45*lit)*(1.-.2*n3(p*3.));}
+        else if(k<6.5){float d=length(p),t=atan(p.y,p.x);if(d>1.)discard;float a=fwidth(d);float ring=line(d*8.,.16,a*8.),blade=.35+.3*smoothstep(-.2,.6,sin(t*3.+d*2.4));c=mix(vec3(.035)*blade*2.,c*.75,max(ring,step(d,.17)));c=mix(c,vTint*.8,smoothstep(.92,.95,d));c*=.8;}
+        else if(k<7.5){vec2 q=p/vec2(.055,.03);float a=max(fwidth(q.x),fwidth(q.y));c*=mix(.62,mix(.28,1.,max(step(.62,fract(q.y)),step(.86,fract(q.x)))),smoothstep(.9,.25,a));c*=.8+.3*fine;rough=.6;}
+        else if(k<8.5){ // shelves of small things; dirt is how full they are
+          // Bays of .9 m, each shelf of a bay with one sort of thing: cartons, jars, packets, bundles, or left half empty.
+          float bay=floor(p.x/.9+seed*5.),sh=p.y/(.36+.10*h1(vec2(bay,seed*7.))),row=floor(sh),in_=fract(sh),sort_=h1(vec2(bay*3.1+seed*13.,row)),same=h1(vec2(bay+5.,row*2.3+seed*3.));
+          float each=sort_<.34?.30:sort_<.58?.095:sort_<.80?.15:.45;vec2 q=vec2(p.x/each,row);float one=h1(vec2(floor(q.x),row+seed*31.)),id=mix(same,one,sort_<.34||sort_>.8?.75:.18),tall=sort_<.34?.88:sort_<.58?.62:sort_<.80?.50+.3*step(.5,one):.40+.35*one;
+          float t=fract(id*7.3+seed*3.);vec3 thing=t<.30?vec3(.30,.20,.12):t<.52?vec3(.52,.50,.45):t<.66?vec3(.10,.09,.08):t<.76?vec3(.30,.07,.05):t<.86?vec3(.33,.21,.06):t<.93?vec3(.08,.15,.11):vec3(.09,.13,.22);thing*=.75+.4*h1(vec2(floor(q.x)+9.,row));thing*=.7+.5*smoothstep(.1,.5,fract(q.x))*smoothstep(1.,.6,fract(q.x));float is=step(in_,tall)*step(h1(vec2(floor(q.x)*1.7,row)),dirt*(sort_>.8?.75:1.))*step(.05,fract(q.x));thing*=1.-.35*smoothstep(.04,.0,abs(in_-tall*.62))*step(sort_,.34);
+          vec3 wall=c*(.55+.3*smoothstep(0.,2.8,p.y));wall*=1.-.55*step(.93,in_);float far=smoothstep(.02,.10,px);c=mix(mix(wall,thing,is),mix(wall,vec3(.36,.32,.27),dirt*.55),far);hkGlow=c*.42*lit;}
+        else if(k<9.5){vec2 q=p/vec2(1.6,.92);float j=max(line(q.x,.004,fwidth(q.x)),line(q.y,.007,fwidth(q.y)));c*=.90+.12*broad+.05*fine;c*=.95+.09*h1(floor(q+.5));c=mix(c,c*.45,j*.7);c*=1.-dirt*(.28*smoothstep(.2,.55,run)+.2*low*fine);rough=.55;hkGloss=.04;}
+        else if(k<10.5){hkGlow=c*1.6;}
+        else if(k<11.5){c*=.50+.22*n1(vec2(p.x*13.,p.y*.7+seed*9.))+.10*n1(vec2(p.x*31.,p.y*.4));}
+        else if(k<12.5){float q=p.x/.12,f=fract(q),a=fwidth(q);c*=mix(.62,mix(.16,1.,smoothstep(.0,.08,f)*(1.-smoothstep(.58,.66,f))),smoothstep(.9,.2,a));c*=.7+.6*h1(vec2(floor(q),seed));rough=.7;}
+        else if(k<13.5){float e=n3(g*vec2(.75,.55))*.75+n1(g*4.3)*.17+n1(g*17.)*.08;hkAlpha=smoothstep(.40,.50,e)*.9;vec2 b=p/vec2(.23,.075);b.x+=.5*mod(floor(b.y),2.);float j=max(line(b.x,.03,fwidth(b.x)),line(b.y,.07,fwidth(b.y)));c*=.62+.5*fine+.2*h1(floor(b));c=mix(c,vec3(.30,.27,.23),j*.35*step(c.b*1.35,c.r));}
+        else if(k<14.5){c*=.62+.28*n3(p*1.3)+.1*fine;hkGlow=c*.36*lit;}
+        else if(k<15.5){float a=n1(p*52.)*.6+n1(p*95.)*.4;c*=mix(1.,.55+.9*a,smoothstep(.03,.006,px));c*=.86+.2*broad;c*=1.-dirt*.3*smoothstep(.15,.5,run);}
+        else if(k<16.5){c*=.84+.2*broad;c*=1.-dirt*.35*smoothstep(.45,.8,n3(g*3.3));if(vOut.y>.9&&n3(g*5.)+.25*n1(g*23.)>.80)discard;rough=.7;}
+        else if(k<17.5){float a=vInfo.z>.8?1.-smoothstep(.15,1.,length(p)):p.y*p.y;hkAlpha=a*.55;return vec3(.012);}
+        else{c*=.85+.3*n3(p*1.6)+near*.35*(h1(floor(p*130.))-.5);float e=n1(p*2.3)*.6+n1(p*9.)*.4;hkAlpha=.8*smoothstep(.18,.34,e);rough=.95;}
+        return c*vec3(1.07,1.,.89)*lit;
+      }
+      `+s.fragmentShader
+      .replace("#include <color_fragment>","#include <color_fragment>\nfloat hkRough;diffuseColor.rgb=surface(hkRough);diffuseColor.a=hkAlpha;")
+      .replace("#include <roughnessmap_fragment>","float roughnessFactor=hkRough;")
+      .replace("#include <opaque_fragment>","outgoingLight=mix(outgoingLight,diffuseColor.rgb*1.2,step(.5,hkGloss))+hkGlow;\n#include <opaque_fragment>")
+      .replace("#include <dithering_fragment>","#include <dithering_fragment>\nif(hkIn<1.)gl_FragColor.rgb=mix(linearToOutputTexel(vec4(.036,.071,.10,1.)).rgb,gl_FragColor.rgb,hkIn);"+(soft?"\ngl_FragColor.a*=hkIn;":""));
+  };return m;},hard=surface(false);
+  const mesh=(s,name,m=hard)=>{
+    const g=new T.BufferGeometry(),put=(n,list,size)=>g.setAttribute(n,new T.Float32BufferAttribute(list,size));put("position",s.pos,3);put("normal",s.nor,3);put("tint",s.col,3);put("info",s.info,4);put("place",s.uv,2);g.setIndex(s.index);
+    const o=new T.Mesh(g,m);o.name=name;o.castShadow=m===hard;o.receiveShadow=true;root.add(o);return o;
+  };
+  const solid=mesh(big,"street-fronts"),fine=mesh(small,"street-fronts-small"),over=mesh(veil,"street-fronts-veil",surface(true));over.renderOrder=1;
+  const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8;
+  const board=new T.MeshStandardMaterial({map,alphaTest:.45,roughness:.6,metalness:0,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});
+  board.customProgramCacheKey=()=>"hk-front-signs";
+  board.onBeforeCompile=s=>{s.uniforms.hkIn=shown;s.vertexShader="attribute vec2 glow;varying vec2 vGlow;\n"+s.vertexShader.replace("#include <project_vertex>","vGlow=glow;\n#include <project_vertex>");
+    s.fragmentShader="varying vec2 vGlow;uniform float hkIn;\n"+s.fragmentShader.replace("#include <map_fragment>","#include <map_fragment>\nvec3 hkInk=diffuseColor.rgb;diffuseColor.rgb*=vGlow.x;").replace("#include <opaque_fragment>","outgoingLight+=hkInk*vGlow.y;\n#include <opaque_fragment>");};
+  const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(signs.pos,3));g.setAttribute("normal",new T.Float32BufferAttribute(signs.nor,3));g.setAttribute("uv",new T.Float32BufferAttribute(signs.uv,2));g.setAttribute("glow",new T.Float32BufferAttribute(signs.glow,2));g.setIndex(signs.index);
+  const lettering=new T.Mesh(g,board);lettering.name="street-signs";lettering.receiveShadow=true;root.add(lettering);
+  // Small parts are under two pixels wide beyond this distance.
+  const centre=new T.Vector3(),scale=new T.Vector3();solid.geometry.computeBoundingSphere();
+  solid.onBeforeRender=()=>{centre.copy(solid.geometry.boundingSphere.center).applyMatrix4(solid.matrixWorld);scale.setFromMatrixScale(solid.matrixWorld);fine.visible=eye.distanceTo(centre)<(solid.geometry.boundingSphere.radius+420)*scale.x;};
+  root.userData.sheet=canvas;root.userData.used=(rowY+rowH)/H;
+  return root;
+};

@@ -28,7 +28,7 @@ for(const e of elements){
   if(t.natural==="tree_row"){trees.push(...line.map((p,i)=>i?[p]:[p]).flat());for(let i=1;i<line.length;i++){const [a,b]=[line[i-1],line[i]],n=Math.floor(Math.hypot(b[0]-a[0],b[1]-a[1])/80);for(let k=1;k<n;k++)trees.push([Math.round(a[0]+(b[0]-a[0])*k/n),Math.round(a[1]+(b[1]-a[1])*k/n)]);}continue;}
   if(t.highway in DRIVE&&t.area!=="yes"){
     const lanes=+t.lanes||0;if(!lanes)guessed++;
-    const width=lanes?lanes*3.3+.6:t.highway==="service"?(t.oneway==="yes"?3.6:5.2):7;
+    const width=Number(t.width)||(lanes?lanes*3.3+.6:t.highway==="service"?(t.oneway==="yes"?3.6:5.2):7);
     roads.push([DRIVE[t.highway],Math.round(width*10),lanes||1,t.oneway==="yes"?1:0,t.bridge?Math.max(1,layer):0,line.flat()]);
     continue;
   }

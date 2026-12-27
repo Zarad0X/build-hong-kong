@@ -2,7 +2,7 @@
 
 地標之間的普通樓和街樹，讓一片區看起來完整。它們不是地標：不列入目錄，不能點開，也不算入地標數目。標準見 [AGENTS.md「做到哪一級」](../AGENTS.md#做到哪一級)。
 
-現在有一片：`central-west`，中環碼頭和國金以西至上環林士街，308 座樓、約 630 棵樹。
+現在有兩片：`central-west`，中環碼頭和國金以西至上環林士街，308 座樓、約 630 棵樹；`jervois`，上環蘇杭街一帶，136 座樓，沿街約 20 個立面逐個按照片做（`fronts.js` 是共用部件，`jervois-fronts.js` 寫這條街自己的東西）。
 
 ## 哪些是真的，哪些是推斷
 
@@ -18,7 +18,7 @@
 | 街樹的位置和樹冠闊度 | 航拍圖上的樹冠，加上 OpenStreetMap 記錄的樹。林士街分隔島的大王椰子按 [2021-01 的照片](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%9E%97%E5%A3%AB%E8%A1%97_Rumsey_Street_footbridge_view_January_2021_SS2_01.jpg) |
 | 街樹的品種、高度，樹叢下的花槽 | 推斷；四棵以上靠在一起的樹共用一個花槽 |
 
-樓上沒有招牌、店名和樓名，因為沒有逐一核對。建造中的新海濱三號用地留空。行人天橋見 [walkways.md](walkways.md)。
+`central-west` 的樓上沒有招牌、店名和樓名，因為沒有逐一核對；`jervois` 只寫照片拍到的。建造中的新海濱三號用地留空。行人天橋見 [walkways.md](walkways.md)。
 
 政府資料只取高度和層數這類事實，並註明出處；它的圖形沒有放進倉庫。
 

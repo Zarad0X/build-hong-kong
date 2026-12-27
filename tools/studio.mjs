@@ -127,7 +127,7 @@ ${record.title}
     }
     // Differences reviewers keep finding, from the 差異清單 of every working note.
     const notes = await Promise.all((await readdir(join(root,"studio/landmarks"))).filter(n => n.endsWith(".md")).map(async n => [n.slice(0,-3), await read("studio/landmarks/"+n)]));
-    for (const [item, ids] of recurring(notes)) console.log("差異清單 " + item, "[" + ids.length + " landmarks]", ids.join(", ") + ". Is it one cause? Then make it a rule, a shared material or a check (studio/EVOLUTION.md).");
+    for (const [item, ids] of recurring(notes)) console.log("差異清單 " + item, "[" + ids.length + " landmarks]", ids.join(", ") + ". Is it one cause? Then make it a rule, a shared material or a check (AGENTS.md「讓做法變強，也變薄」).");
   } else throw new Error("Use find [terms], show <key>, notes [id], check or review.");
 }
 main(process.argv.slice(2)).catch(err => { console.error(err.message); process.exitCode = 1; });

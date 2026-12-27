@@ -46,30 +46,14 @@ npm run ready                                             # every check CI runs,
 
 Run any of them without arguments to see its options. Output goes to `shots/<id>/`, which is not committed. The registry fields, generator conventions and every command are described in [docs/architecture.md](docs/architecture.md).
 
-The tools are aids, not limits. `references`, `outline` and `context` each fetch from one or two public sources; running them is not the same as having researched the place. If you can find better sources or a better way to check a model, use it, and add it to the repository so the next person has it too.
+## Before you open a pull request
 
-## Rules
+- **No third-party files, no screenshots.** Photographs, drawings and meshes are for looking at: record them as links. Attach your own screenshots to the pull request.
+- **One landmark or one topic.** Your landmark is one folder, `src/landmarks/<id>/`, with its thumbnail and working note. A change to shared code goes in its own pull request first; `npm run scope` checks this.
+- **Fine on the map, and light.** Most visitors zoom in on the map and never open the viewer. The distant model has a budget; put scripts only the close model needs in `close/`. See [docs/architecture.md](docs/architecture.md) and [docs/realism.md](docs/realism.md).
+- Interface text is in Traditional Chinese. Put the name you want credited in `builtBy`.
 
-- **No third-party files.** Photographs, drawings and meshes are for looking at. Record them as links; do not commit them, and do not upload a comparison image that contains someone else's photograph. Geometry and textures are generated in code.
-- **Signage and public art as they stand.** Permanent names and signs on a building may be depicted. Artworks permanently installed in public and part of a place's identity, such as a sculpture in a plaza, should be modelled too, as accurately as the evidence allows, with the artist and title credited in the notes. Use original placeholder artwork for posters and advertisements, which change.
-- **Stay in your own landmark.** A landmark is one folder, `src/landmarks/<id>/`: `landmark.json` (the register entry) and its scripts. Keep runtime scripts there. Original Blender rebuild scripts go in `studio/tools/` alongside the working note and thumbnail. Do not add special cases for one landmark to `src/app.js`; describe it in `landmark.json` instead. Changes to shared code need their own explanation, and `npm test` rebuilds every landmark to show nothing else changed.
-- **Keep the map light.** Scripts only the close-up and the viewer need (large data tables, interiors, statues, terrain) go in `src/landmarks/<id>/close/`; they download only when someone comes near. `npm test` checks every file in the folder root is used by the distant model and tells you what to move. The distant model also has a budget (triangles, draw calls, script size) in `tools/map-budget.json`; `npm run budget -- <id>` shows where yours stands. A new landmark gets 200,000 triangles, 150 draw calls and 100 KB; raising a recorded budget is allowed, but say why in the pull request. Close models get advice, not a limit: when the larger of the close exterior and the viewer passes 600,000 triangles, `npm test` prints a warning. Face count says little about fidelity; put detail into materials and textures first ([docs/realism.md](docs/realism.md)).
-- **The map is flat.** The basemap has no terrain, so a hillside site is drawn on the map as if it were levelled: keep the ground of the distant model at street level and put slopes, long stairs and hills only in the viewer. `npm test` fails when more than 2,000 m² of scenery ground sits over 20 m above the map. See [docs/architecture.md](docs/architecture.md#地圖是平的).
-- **Triangles for shape, realism from surfaces.** Spend geometry on the silhouette and the main forms, and make the large surfaces people see look real with textures, colour variation, weathering, matte against gloss and contact shadow. Parts under 0.3 m (tile caps, rivets, baluster balls) go into a texture, a primitive with a few segments, or nowhere. `npm test` fails when such small dense parts carry more than 25% of the viewer model's triangles; `npm run inspect` and `npm run detail -- <id>` show where the triangles go. Read [docs/realism.md](docs/realism.md) before you start.
-- **No screenshots in the repository.** Attach them to the pull request instead, and link them from notes. Committed images are limited to catalogue thumbnails, the page icon, the share card and `docs/images/`; `npm test` enforces it.
-- **Interface text in Traditional Chinese.**
-- **Fine on the map, not only in the viewer.** Most visitors look at a landmark by zooming in on the map. A generator builds three models: a light one for the distant map, and two full ones, for the map up close and for the viewer, which must look alike. `closeUp` in the registry entry turns this on, and `npm run inspect` checks it. See [docs/architecture.md](docs/architecture.md).
-
-## Pull requests
-
-```sh
-npm run inspect -- <id>
-npm test
-npm run studio -- check
-npm run build
-```
-
-Attach `sheet.png`, `map-top.png`, a map screenshot and a viewer screenshot from `shots/<id>/` to the pull request description (drag them in; do not commit them). If fetching photographs fails behind a proxy, try `NODE_USE_ENV_PROXY=1`. Put the name you want credited in `builtBy`. One landmark or one topic per pull request: a pull request that changes a landmark and shared code (`src/app.js`, `src/shared/`, `tools/`, the docs) fails `npm run scope`, which CI runs. Put the shared change in its own pull request first.
+Run `npm run ready` and paste the description it drafts. The other bottom lines are in [AGENTS.md](AGENTS.md#底線). If fetching photographs fails behind a proxy, try `NODE_USE_ENV_PROXY=1`.
 
 Reviews are done by the maintainer in spare time and can take a while. Deployment to the public site is handled by the maintainer after merge.
 

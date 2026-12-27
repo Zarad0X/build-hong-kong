@@ -6,7 +6,7 @@ import {execFileSync} from "node:child_process";
 import {readFile} from "node:fs/promises";
 import path from "node:path";
 import {root} from "./registry.mjs";
-import {rows,section} from "./notes.mjs";
+import {rows,section} from "./plan.mjs";
 
 const note=/^studio\/landmarks\/([^/]+)\.md$/;
 // Records where a higher number, or a new entry for an existing landmark, allows more.

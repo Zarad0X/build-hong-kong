@@ -66,12 +66,14 @@ const sheet=pairs=>`(async()=>{
 async function main([file,...args]){
   assert(file,"Usage: npm run street -- <views.json> [--only a,b | --look \"x,y,z;x,y,z;fov\" … | --open [port] | --answer f.json]");
   const spec=JSON.parse(await readFile(path.resolve(file),"utf8")),name=path.basename(file).replace(/(\.views)?\.json$/,""),out=path.join(root,"shots","street",name),photos=path.join(out,"photos");
-  const problems=viewProblems(spec);assert(!problems.length,problems.join("\n"));
+  const problems=viewProblems(spec),known=[...(await readFile(path.join(source,"districts/streets.js"),"utf8")).matchAll(/\bid:"([^"]+)"/g)].map(m=>m[1]);
+  if(!known.includes(spec.district))problems.push(`No area "${spec.district}" in src/districts/streets.js (there: ${known.join(", ")}). Add its place, box and scripts there first (docs/blocks.md).`);
+  assert(!problems.length,problems.join("\n"));
   const mode=args[0];
   if(mode==="--answer"){
     const answer=JSON.parse(await readFile(path.resolve(args[1]),"utf8")),wrong=answerProblems(spec,answer);
     assert(!wrong.length,"The answer cannot be used as it is:\n  "+wrong.join("\n  "));
-    for(const l of levels)for(const f of answer.findings.filter(f=>f.severity===l))console.log(`${l}  ${f.view??""} ${JSON.stringify(f.at??"")}\n   實景：${f.real}\n   模型：${f.model}\n   改法：${f.fix}（${causes[f.cause]}）`);
+    for(const l of levels)for(const f of (answer.findings??[]).filter(f=>f.severity===l))console.log(`${l}  ${f.view??""} ${JSON.stringify(f.at??"")}\n   實景：${f.real}\n   模型：${f.model}\n   改法：${f.fix}（${causes[f.cause]}）`);
     console.log("\nFor studio/ledger.json: "+JSON.stringify(summary(spec,answer)));return;
   }
   for(const [n,v] of Object.entries(spec.views))if(v.file)await access(path.join(photos,v.file)).catch(()=>{throw new Error(`${n}: put ${v.file} (${v.page}) in shots/street/${name}/photos/.`);});

@@ -32,13 +32,18 @@ export function section(text,name){
 }
 export const hasSheet=text=>section(text,title)!==null;
 
-export function readSheet(text){
-  const lines=(section(text,title)??"").split("\n").map(l=>l.trim()),first=lines.findIndex(l=>l.startsWith("|")),table=[];
+// Data rows of the first table in a piece of text, as arrays of trimmed cells.
+export function rows(body){
+  const lines=body.split("\n").map(l=>l.trim()),first=lines.findIndex(l=>l.startsWith("|")),table=[];
   if(first>=0)for(const l of lines.slice(first)){
     if(!l.startsWith("|"))break;
     table.push(l.replace(/^\||\|$/g,"").split(/(?<!\\)\|/).map(c=>c.trim()));
   }
-  return table.slice(1).filter(c=>!c.every(x=>/^:?-+:?$/.test(x))).map(cells=>{
+  return table.slice(1).filter(c=>!c.every(x=>/^:?-+:?$/.test(x)));
+}
+
+export function readSheet(text){
+  return rows(section(text,title)??"").map(cells=>{
     const [feature="",must="",source="",ground="",how="",result=""]=cells;
     return {cells,feature:feature.replace(/^★\s*/,""),own:feature.startsWith("★"),must,source,ground,how,result,photos:[...source.matchAll(dated)].map(m=>m[2])};
   });

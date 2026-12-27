@@ -53,6 +53,25 @@ test("street views need three dated photographs, and the answer a score for each
   assert.deepEqual(summary(spec,answer),{likeness:3.3,review:{severe:1,moderate:0,minor:0},causes:{misread:1}});
   assert.equal(answerProblems(spec,{...answer,views:{a:{likeness:9}}}).length,3);
 });
+// CI cannot see the photographs, so it holds a finished street to its record: the sheet with its results, a view
+// for the photograph of everything only this street has, and a review with a score.
+const streetProblems=(text,views,entry)=>{
+  const pages=new Set(Object.values(views?.views??{}).map(v=>v.page)),out=sheetProblems(text,{kind:"district",done:true});
+  for(const r of readSheet(text))if(r.own&&!r.photos.some(p=>pages.has(p)))out.push(`★ ${r.feature}: no view compares its photograph`);
+  if(!entry?.reviews?.length||!(entry.likeness>=1))out.push("no review with a likeness in studio/ledger.json");
+  return out;
+};
+test("a street with a feature sheet has been compared, reviewed and scored",async()=>{
+  const text=sheet(),views={views:Object.fromEntries([1,2,3].map(n=>[n,view(n,{page:`https://example.org/${n}`})]))},entry={likeness:3,reviews:[{}]};
+  assert.deepEqual(streetProblems(text,views,entry),[]);
+  assert.match(streetProblems(text,{views:{}},entry).join(),/no view compares/);
+  assert.match(streetProblems(text,views,undefined).join(),/no review/);
+  const list=JSON.parse(await at("studio/ledger.json"));
+  for(const f of (await readdir(new URL("../studio/districts/",import.meta.url))).filter(f=>f.endsWith(".md"))){
+    const id=f.slice(0,-3),note=await at("studio/districts/"+f);
+    if(hasSheet(note))assert.deepEqual(streetProblems(note,JSON.parse(await at(`studio/districts/${id}.views.json`).catch(()=>"{}")),list.find(e=>e.id===id)),[],id);
+  }
+});
 test("kept street views and the ledger are usable",async()=>{
   for(const f of (await readdir(new URL("../studio/districts/",import.meta.url))).filter(f=>f.endsWith(".views.json")))assert.deepEqual(viewProblems(JSON.parse(await at("studio/districts/"+f))),[],f);
   const list=JSON.parse(await at("studio/ledger.json"));

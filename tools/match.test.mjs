@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {aspects,blankMatch,checkMatch,citedFiles,dateKey,edgeMap,edgeScore,likely,modelEdges,noteSection,openRound,openSigns,outdated,photosFor,readDiffs,recurring,search,stale,takenOn,unjudged,upgradeMatch,verdicts,withSection,wording} from "./match-core.mjs";
+import {aspects,blankMatch,checkMatch,citedFiles,dateKey,edgeMap,edgeScore,likely,modelEdges,noteSection,openRound,openSigns,outdated,photosFor,readDiffs,recurring,resized,search,stale,takenOn,unjudged,upgradeMatch,verdicts,withSection,wording} from "./match-core.mjs";
 
 // A synthetic photograph: a light box with a darker inner panel on a dark ground, plus a
 // distracting post and some grain, as any photograph has. The "model" is the same box rendered as depth: the panel stands a metre
@@ -297,6 +297,11 @@ test("with a feature sheet one full review is enough, and what changed after it 
   assert.throws(()=>judge(m({},{severity:"severe"})),/嚴重 difference must be fixed|only the builder says/);
   assert.throws(()=>judge(m({},{status:"open"})),/fix a 一般/);
   assert.throws(()=>readDiffs(note(m()),later),/is now/,"an older note still needs the next round");
+});
+
+test("a model that changed size since the review was not reviewed",()=>{
+  assert(!resized([60,100,40],[60.4,100,40])&&!resized(undefined,[1,2,3]));
+  assert(resized([60,100,40],[24,100,40]));
 });
 
 test("wording that no photograph or source shows stops delivery",()=>{

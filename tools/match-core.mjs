@@ -1,3 +1,4 @@
+import {rows,section} from "./plan.mjs";
 // Pure parts of `npm run match`: edge maps, the camera score, the camera search, the local
 // findings record (shots/<id>/match.json) and the public 差異清單 in the working note.
 //
@@ -426,22 +427,21 @@ export function withSection(text,section){
 
 // The tables of a note's 差異清單: arrays of cells under each heading.
 export function diffTables(text){
-  const start=text.search(/^## 差異清單\s*$/m);
-  if(start<0)return null;
-  const rest=text.slice(start).split("\n").slice(1).join("\n"),end=rest.search(/^## /m),block=end<0?rest:rest.slice(0,end);
+  const block=section(text,"差異清單");
+  if(block===null)return null;
   const lines=block.split("\n").map(l=>l.trim());
   const line=name=>lines.find(l=>l.startsWith(name+" "))?.slice(name.length+1).trim();
   const table=name=>{
     const at=lines.indexOf(heads[name]);
     if(at<0)return null;
-    const body=lines.slice(at+1),first=body.findIndex(l=>l.startsWith("|")),stop=body.findIndex(l=>l.startsWith("#"));
-    if(first<0||stop>=0&&stop<first)return [];
-    const out=[];
-    for(const l of body.slice(first)){if(!l.startsWith("|"))break;out.push(l.replace(/^\||\|$/g,"").split(/(?<!\\)\|/).map(c=>c.trim()));}
-    return out.slice(1).filter(c=>!c.every(x=>/^:?-+:?$/.test(x)));
+    const body=lines.slice(at+1),stop=body.findIndex(l=>l.startsWith("#"));
+    return rows((stop<0?body:body.slice(0,stop)).join("\n"));
   };
   return {line,rounds:table("rounds"),verdicts:table("verdicts"),findings:table("findings"),signs:table("signs"),colours:table("colours")};
 }
+
+// A model that grew or shrank by more than 2% since it was reviewed is not the model that was reviewed.
+export const resized=(was,now)=>Boolean(was)&&was.some((v,i)=>Math.abs(now[i]-v)>Math.max(.5,v*.02));
 
 // Structural check of the public 差異清單. CI cannot see the photographs or know who a reviewer
 // was, so this only holds the record to its shape: reviewed on this model version by someone not

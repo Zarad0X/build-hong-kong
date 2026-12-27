@@ -7,7 +7,7 @@ import path from "node:path";
 import {pathToFileURL} from "node:url";
 import {spawnSync} from "node:child_process";
 import {loadRegistry,root,source} from "./registry.mjs";
-import {section,rows} from "./notes.mjs";
+import {section,rows} from "./plan.mjs";
 import {hasSheet,needsBlender} from "./plan.mjs";
 import {atlasContext,definedBy} from "./sandbox.mjs";
 

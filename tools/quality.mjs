@@ -4,7 +4,7 @@ import {createHash} from "node:crypto";
 import {readFile} from "node:fs/promises";
 import {join} from "node:path";
 import {root} from "./registry.mjs";
-import {rows,section} from "./notes.mjs";
+import {rows,section} from "./plan.mjs";
 import {fingerprint} from "./hybrid.mjs";
 import {hasSheet} from "./plan.mjs";
 import {atlasContext} from "./sandbox.mjs";
@@ -21,7 +21,8 @@ export async function version(place){
 }
 // The model as the viewer shows it: every shape, place and colour, and the text of the close scripts. Two versions
 // with the same print differ only on the map. Textures drawn by a map script are not seen here.
-export async function viewerPrint(place){
+export const viewerPrint=async place=>(await viewerState(place)).print;
+export async function viewerState(place){
   const ctx=await atlasContext(),hash=createHash("sha256"),bytes=a=>hash.update(Buffer.from(a.buffer,a.byteOffset,a.byteLength));
   await ctx.HK_LOADER.load(place.id,"map");await ctx.HK_LOADER.load(place.id,"close");
   for(const file of [...place.scripts.close].sort())hash.update(await readFile(join(root,"src",file),"utf8"));
@@ -32,7 +33,8 @@ export async function viewerPrint(place){
     bytes(o.geometry.attributes.position.array);if(o.geometry.index)bytes(o.geometry.index.array);
     if(o.instanceMatrix)bytes(o.instanceMatrix.array);if(o.instanceColor)bytes(o.instanceColor.array);
   });
-  return hash.digest("hex").slice(0,20);
+  const size=new ctx.THREE.Box3().setFromObject(model).getSize(new ctx.THREE.Vector3()).toArray().map(v=>Math.round(v*100)/100);
+  return {print:hash.digest("hex").slice(0,20),size};
 }
 export function needsReview(id,key){
   return !Object.hasOwn(legacy,id)||legacy[id]!==key;

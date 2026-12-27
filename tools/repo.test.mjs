@@ -45,7 +45,7 @@ test("no screenshots or oversized files are committed",t=>{
 // Every rule added on top of the others makes all of them less likely to be read. These guides were 77 KB before they
 // were merged; a new rule replaces an old one or waits.
 test("the guides every builder reads stay short",async()=>{
-  const limits={"AGENTS.md":9,"studio/QUALITY.md":10,"studio/PLAYBOOK.md":16,"docs/realism.md":9,"studio/SOURCES.md":5,"docs/blocks.md":7};
+  const limits={"AGENTS.md":9,"CONTRIBUTING.md":7,"studio/QUALITY.md":10,"studio/PLAYBOOK.md":16,"docs/realism.md":9,"studio/SOURCES.md":5,"docs/blocks.md":7};
   for(const [file,kb] of Object.entries(limits)){
     const size=(await readFile(path.join(root,file))).length/1024;
     assert(size<=kb,`${file} is ${size.toFixed(1)} KB, over ${kb}. Take something out, or let a check say it instead.`);

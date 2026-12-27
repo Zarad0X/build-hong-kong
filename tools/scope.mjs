@@ -10,7 +10,7 @@
 //   recipes    studio/tools/ (except the shared exporter and fonts), studio/records/, studio/evidence/
 //   records    tools/map-budget.json and the other per-landmark records under tools/. A photo-match waiver
 //              (tools/match-waived.json) is the maintainer's to give: a pull request from a fork that has one fails
-//   indexes    shared lists every landmark pull request edits (wishlist, places to search);
+//   indexes    shared lists every landmark pull request edits (wishlist, places to search, ledger);
 //              allowed, but each edit there can conflict with every other open pull request, so contributors leave
 //              them and the maintainer brings them up to date inside a pull request of their own
 //   shared     everything else: src/*.js, src/shared/, src/districts/, tools/*.mjs, docs, ...
@@ -25,7 +25,7 @@ import {root} from "./registry.mjs";
 
 export const waivers="tools/match-waived.json";
 const records=new Set([waivers,"tools/map-budget.json","tools/terrain-baseline.json","tools/detail-baseline.json","tools/match-baseline.json","tools/site-baseline.json","tools/notes-baseline.json"]);
-const indexes=new Set(["docs/WISHLIST.md","studio/SOURCES.md"]);
+const indexes=new Set(["docs/WISHLIST.md","studio/SOURCES.md","studio/ledger.json"]);
 const sharedRecipes=new Set(["studio/tools/export_mesh.py","studio/tools/fonts.py"]);
 
 export function classify(files){

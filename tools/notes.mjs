@@ -15,7 +15,7 @@
 import {readFile} from "node:fs/promises";
 import path from "node:path";
 import {root} from "./registry.mjs";
-import {hasSheet,sheetProblems} from "./plan.mjs";
+import {hasSheet,rows,section,sheetProblems} from "./plan.mjs";
 
 export const sections=["範圍","證據","事實清單","對照記錄","現況"];
 // Notes that start from a feature sheet (tools/plan.mjs). It holds the facts, the methods and the outcome in
@@ -33,34 +33,13 @@ export const legacyNotes=new Set(JSON.parse(await readFile(new URL("./notes-base
 const placeholder=/待填/;
 const link=/https?:\/\/\S+/;
 
-export function section(text,name){
-  const start=text.search(new RegExp(`^## ${name}\\s*$`,"m"));
-  if(start<0) return null;
-  const rest=text.slice(start).split("\n").slice(1).join("\n");
-  const end=rest.search(/^## /m);
-  return end<0?rest:rest.slice(0,end);
-}
-
-// Data rows of the first table in a section, as arrays of trimmed cells.
-export function rows(body){
-  const lines=body.split("\n").map(line=>line.trim());
-  const first=lines.findIndex(line=>line.startsWith("|"));
-  if(first<0) return [];
-  const table=[];
-  for(const line of lines.slice(first)){
-    if(!line.startsWith("|")) break;
-    table.push(line.replace(/^\||\|$/g,"").split(/(?<!\\)\|/).map(cell=>cell.trim()));
-  }
-  return table.slice(1).filter(cells=>!cells.every(cell=>/^:?-+:?$/.test(cell)));
-}
-
 export async function checkNote(id){
   const file=`studio/landmarks/${id}.md`;
   const errors=[],warnings=[];
   let text;
   try{text=await readFile(path.join(root,file),"utf8");}
   catch{
-    errors.push(`${file} is missing. Copy studio/templates/landmark.md and fill it in as you work (AGENTS.md「工作方式」).`);
+    errors.push(`${file} is missing. Copy studio/templates/landmark.md and fill it in as you work (AGENTS.md「流程」).`);
     return {errors,warnings};
   }
   const body={事實清單:null,對照記錄:null},sheet=hasSheet(text);

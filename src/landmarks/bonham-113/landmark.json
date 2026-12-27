@@ -35,5 +35,6 @@
   "closeUp": [16,30,78],
   "azimuth": 0.45,
   "focusZoom": 19,
-  "pinBearing": 20
+  "pinBearing": 20,
+  "focusFrom": {"eye": [25.3, 17.9, 24], "look": [-0.6, 6.8]}
 }

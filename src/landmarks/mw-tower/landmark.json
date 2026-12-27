@@ -86,6 +86,7 @@
   "azimuth": 0.55,
   "focusZoom": 18,
   "pinBearing": 20,
+  "focusFrom": {"eye": [20.8, 18.1, 20], "look": [-0.0, 8.3]},
   "color": "#a9adae",
   "short": "MW Tower",
   "viewerLight": {

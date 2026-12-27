@@ -2,7 +2,7 @@
   "id": "bonham-99",
   "name": "寶恒酒店",
   "english": "99 Bonham",
-  "district": "香港島 · 上環",
+  "district": "上環",
   "year": 2012,
   "builder": "buildBonham99",
   "order": 1028,
@@ -36,5 +36,6 @@
   "closeUp": [16, 30, 78],
   "azimuth": -0.62,
   "focusZoom": 18,
-  "pinBearing": 20
+  "pinBearing": 20,
+  "focusFrom": {"eye": [21.3, 18.0, 19], "look": [-0.5, 6.8]}
 }

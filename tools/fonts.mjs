@@ -9,11 +9,11 @@
 //   npm run fonts -- --check   name the characters it lacks (also run before the site is published)
 //
 // src/fonts/ is shared, so a landmark pull request leaves it alone; the maintainer rebuilds it after
-// merging, together with npm run index. The font is LXGW WenKai under the SIL Open Font License
+// merging. The font is LXGW WenKai under the SIL Open Font License
 // (src/fonts/OFL.txt), whose notice allows subsets made for web delivery.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {mkdir,readFile,writeFile} from "node:fs/promises";
+import {mkdir,readFile,readdir,writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {deflateSync,inflateSync} from "node:zlib";
@@ -24,17 +24,22 @@ export const kaiFile="fonts/kai.woff";
 const asks=/Kaiti|KaiTi|BiauKai|DFKai|UKai/;
 const ascii=Array.from({length:95},(_,i)=>String.fromCharCode(32+i));
 
-// {ids, characters}: the landmarks that ask for a Kai typeface, and every character of Chinese
+// {ids, characters}: the landmarks and streets (<id>-fronts.js) that ask for a Kai typeface, and every character of Chinese
 // text or punctuation in their scripts. Comments count too; the few extra glyphs are cheaper than
 // guessing which strings end up on a board.
 export async function kaiUse(places){
-  const ids=[],characters=new Set(ascii);
+  const ids=[],characters=new Set(ascii),add=text=>{for(const c of text) if(/[\p{Script=Han}\u00b7\u3000-\u303f\uff01-\uff5e]/u.test(c)) characters.add(c);};
   for(const place of places){
     const code=(await Promise.all([...place.scripts.map,...place.scripts.close].map(file=>readFile(path.join(source,file),"utf8")))).join("\n");
     if(!asks.test(code)) continue;
     ids.push(place.id);
     const own=JSON.stringify({...place,scripts:undefined})+code.replace(/\\u([0-9a-fA-F]{4})/g,(_,hex)=>String.fromCharCode(parseInt(hex,16)));
-    for(const c of own) if(/[\p{Script=Han}\u00b7\u3000-\u303f\uff01-\uff5e]/u.test(c)) characters.add(c);
+    add(own);
+  }
+  for(const file of await readdir(path.join(source,"districts/ground"))){
+    if(!file.endsWith("-fronts.js")) continue;
+    const code=await readFile(path.join(source,"districts/ground",file),"utf8");
+    if(/kai:true|KAI/.test(code)){ids.push(file.replace("-fronts.js",""));add(code);}
   }
   return {ids,characters:[...characters].sort()};
 }

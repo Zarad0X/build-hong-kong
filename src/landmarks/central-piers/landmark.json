@@ -1,0 +1,202 @@
+{
+  "id": "central-piers",
+  "name": "中環一至六號碼頭",
+  "short": "中環渡輪碼頭",
+  "english": "Central Piers 1–6",
+  "district": "中環海濱",
+  "year": 1995,
+  "builder": "buildCentralPiers",
+  "order": 1018,
+  "coordinates": [
+    114.157917,
+    22.287958
+  ],
+  "heading": 0,
+  "height": 27,
+  "breadth": 520,
+  "shape": "六座碼頭由西至東伸進維港：四至六號是同一款白色兩層大樓，海側一端是綠玻璃；三號屋頂有白色帆架和桅杆，二號頂着一個圓形餐廳，後面是有蓋行人道和一排樹。",
+  "credit": "民光街 · 1995 年 5 月起分批啟用",
+  "builtBy": "Zarad0X",
+  "sources": [
+    [
+      "地圖輪廓：政府碼頭",
+      "https://www.openstreetmap.org/way/1240365459"
+    ],
+    [
+      "地圖輪廓：二號碼頭",
+      "https://www.openstreetmap.org/way/44573967"
+    ],
+    [
+      "地圖輪廓：三號碼頭",
+      "https://www.openstreetmap.org/way/44574053"
+    ],
+    [
+      "地圖輪廓：四號碼頭",
+      "https://www.openstreetmap.org/way/44574055"
+    ],
+    [
+      "地圖輪廓：五號碼頭",
+      "https://www.openstreetmap.org/way/44574066"
+    ],
+    [
+      "地圖輪廓：六號碼頭",
+      "https://www.openstreetmap.org/way/44574108"
+    ],
+    [
+      "地圖輪廓：橋頭平台",
+      "https://www.openstreetmap.org/way/907227667"
+    ],
+    [
+      "地圖輪廓：有蓋行人道",
+      "https://www.openstreetmap.org/way/174870805"
+    ],
+    [
+      "俯瞰 1 至 6 號碼頭（2010-07）",
+      "https://commons.wikimedia.org/wiki/File:Central_Piers_Overview_2010.jpg"
+    ],
+    [
+      "四號碼頭由維港（2010-10）",
+      "https://commons.wikimedia.org/wiki/File:Central_Piers_no4_201111.JPG"
+    ],
+    [
+      "四號碼頭側面（2026-08）",
+      "https://commons.wikimedia.org/wiki/File:SeaStar_Central4_20260811.jpg"
+    ],
+    [
+      "五、六號碼頭側面（2022-08）",
+      "https://commons.wikimedia.org/wiki/File:09_06_August_2022_1347_Sun_Ferry_First_Ferry_XI_I.jpg"
+    ],
+    [
+      "四號碼頭入口（2007-05）",
+      "https://commons.wikimedia.org/wiki/File:HK_Central_Pier4.jpg"
+    ],
+    [
+      "四號碼頭入口（2023-01）",
+      "https://commons.wikimedia.org/wiki/File:Central_Pier_4_31-01-2023%282%29.jpg"
+    ],
+    [
+      "五號碼頭入口（2026-02）",
+      "https://commons.wikimedia.org/wiki/File:Central_Ferry_Pier_No.5_24-02-2026.jpg"
+    ],
+    [
+      "六號碼頭入口（2025-03）",
+      "https://commons.wikimedia.org/wiki/File:Central_Ferry_Pier_6_02-03-2025.jpg"
+    ],
+    [
+      "三號碼頭東面（2026-11）",
+      "https://commons.wikimedia.org/wiki/File:DiscoveryBay3_CentralPier3_20261110.jpg"
+    ],
+    [
+      "三號碼頭海側（2010-10）",
+      "https://commons.wikimedia.org/wiki/File:Central_Piers_no3_201111.JPG"
+    ],
+    [
+      "二號碼頭西北面（2012-07）",
+      "https://commons.wikimedia.org/wiki/File:Central_Ferry_Pier_2_%28Hong_Kong%29.jpg"
+    ],
+    [
+      "二號碼頭東北面（2010-10）",
+      "https://commons.wikimedia.org/wiki/File:Central_Piers_no2_201111.JPG"
+    ],
+    [
+      "二號碼頭東面近看（2017-11）",
+      "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,187.jpg"
+    ],
+    [
+      "五號碼頭西面與新飛（2024-01）",
+      "https://commons.wikimedia.org/wiki/File:01012024_134039_XIN_FEI.jpg"
+    ],
+    [
+      "三號碼頭東面與愉景灣 3 號（2021-05）",
+      "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E6%B0%91%E5%85%89%E8%A1%97_Man_Kwong_Street_%E4%B8%AD%E7%92%B0%E6%B8%A1%E8%BC%AA%E7%A2%BC%E9%A0%AD_Central_Ferry_Piers_May_2021_SS2_12.jpg"
+    ],
+    [
+      "二號碼頭岸端（約 2008）",
+      "https://commons.wikimedia.org/wiki/File:HK_Central_Pier_n_Ferry_2_Park_Island.JPG"
+    ],
+    [
+      "二號碼頭岸端正面（約 2008）",
+      "https://commons.wikimedia.org/wiki/File:HK_Central_Ferry_Pier_2_Park_Island.JPG"
+    ],
+    [
+      "二號碼頭東面與海濱（2019-12）",
+      "https://commons.wikimedia.org/wiki/File:HKKF_Sea_Superb_in_Central_Pier_2_16-12-2019.jpg"
+    ],
+    [
+      "四號碼頭東面（2023-01）",
+      "https://commons.wikimedia.org/wiki/File:Sea_Silver_HKKF_Central_to_Lamma_Island%28Yung_Shue_Wan%29_31-01-2023.jpg"
+    ],
+    [
+      "五號碼頭西面與新飛船頭（2024-12）",
+      "https://commons.wikimedia.org/wiki/File:07122024_1416_XIN_FEI_2.jpg"
+    ],
+    [
+      "五號碼頭與新飛前甲板（2023-01）",
+      "https://commons.wikimedia.org/wiki/File:02_01_2023_15_20_19_Xin_Fei_1986_-_2.jpg"
+    ],
+    [
+      "維基百科：Central Piers",
+      "https://en.wikipedia.org/wiki/Central_Piers"
+    ],
+    [
+      "維基百科：中環碼頭",
+      "https://zh.wikipedia.org/wiki/%E4%B8%AD%E7%92%B0%E7%A2%BC%E9%A0%AD"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "六座碼頭"
+    ],
+    [
+      "pier6",
+      "六號碼頭"
+    ],
+    [
+      "pier4",
+      "四號碼頭"
+    ],
+    [
+      "entrance",
+      "四號碼頭入口"
+    ],
+    [
+      "pier3",
+      "三號碼頭與天台"
+    ],
+    [
+      "pier2",
+      "二號碼頭"
+    ],
+    [
+      "pier1",
+      "一號政府碼頭"
+    ],
+    [
+      "bridge",
+      "橋頭平台"
+    ]
+  ],
+  "scenery": [
+    "central-piers_green",
+    "central-piers_sea",
+    "central-piers_deck",
+    "central-piers_ferries"
+  ],
+  "props": [
+    "ferry",
+    "grove",
+    "rooms",
+    "weather"
+  ],
+  "shadows": true,
+  "closeUp": [
+    60,
+    30,
+    78
+  ],
+  "azimuth": 0.75,
+  "focusZoom": 16.6,
+  "pinBearing": 20,
+  "mapDatum": 0
+}

@@ -63,11 +63,27 @@ window.buildStreetGround=function(id,{box,fade=70,deck=6.2}={}){
   // ---- Painted in order. The harbour lies under the edge of the land. ----
   const [x0,z0,x1,z1]=box;
   area([[x0,z0],[x1,z0],[x1,z1],[x0,z1]].map(p=>new T.Vector2(...p)),"water",-.25);
-  const shore=[],rest=D.coast.map(c=>c.slice());
-  // The recorded pieces of the shore, joined end to end.
-  const starts=new Set(rest.map(c=>c[0].join())),ends=new Set(rest.map(c=>c.at(-1).join()));
-  let piece=rest.find(c=>!ends.has(c[0].join()));while(piece){shore.push(...piece);const e=piece.at(-1).join();piece=starts.has(e)?rest.find(c=>c[0].join()===e):null;}
-  const land=metres(shore.flat());land.push(new T.Vector2(land.at(-1).x,z1),new T.Vector2(land[0].x,z1));
+  const rest=D.coast.map(c=>c.slice());
+  // The recorded pieces of the shore, joined end to end. The longest line is the shore itself, with
+  // land behind it to the edge of the box; the others are piers and islands.
+  const chains=[];
+  while(rest.length){
+    let chain=rest.shift();
+    for(let grown=true;grown;){
+      grown=false;
+      for(let i=0;i<rest.length;i++){
+        if(rest[i][0].join()===chain.at(-1).join())chain=chain.concat(rest[i].slice(1));
+        else if(rest[i].at(-1).join()===chain[0].join())chain=rest[i].concat(chain.slice(1));
+        else continue;
+        rest.splice(i,1);grown=true;break;
+      }
+    }
+    chains.push(chain);
+  }
+  const span=c=>Math.max(...c.map(p=>p[0]))-Math.min(...c.map(p=>p[0]));
+  chains.sort((a,b)=>span(b)-span(a));
+  const land=metres(chains[0].flat());land.push(new T.Vector2(land.at(-1).x,z1),new T.Vector2(land[0].x,z1));
+  for(const c of chains.slice(1))if(c.length>3)area(metres((c[0].join()===c.at(-1).join()?c.slice(1):c).flat()),"paving");
   area(land,"paving");
   for(const want of ["earth","brick","asphalt","grass"])for(const [kind,list] of D.areas)if(kind===want&&want!=="grass")area(metres(list),kind);
   const streets=lines.filter(r=>!r.layer).sort((a,b)=>a.rank-b.rank);

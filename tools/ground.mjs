@@ -6,8 +6,8 @@
 import {readFile,writeFile} from "node:fs/promises";
 const [id,file,lng,lat]=process.argv.slice(2);
 if(!lat){console.log("npm run ground -- <id> <overpass.json> <lng> <lat>");process.exit(1);}
-const {elements}=JSON.parse(await readFile(file)),K=Math.cos(lat*Math.PI/180)*111320;
-const dm=p=>[Math.round((p.lon-lng)*K*10),Math.round(-(p.lat-lat)*1107000)];
+const {elements}=JSON.parse(await readFile(file)),K=Math.cos(lat*Math.PI/180)*111195;   // metres in a degree, as the map measures them
+const dm=p=>[Math.round((p.lon-lng)*K*10),Math.round(-(p.lat-lat)*1111950)];
 const DRIVE={motorway:2,trunk:2,trunk_link:1,primary:2,primary_link:1,secondary:2,secondary_link:1,tertiary:2,tertiary_link:1,unclassified:1,residential:1,service:0};
 const GROUND=t=>t.leisure==="park"||t["area:highway"]==="footway"?"brick"
   :/grass|wood|scrub/.test([t.natural,t.surface,t.landuse].join())||t.leisure==="garden"||t["area:highway"]==="verge"?"grass"

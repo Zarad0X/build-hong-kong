@@ -40,6 +40,7 @@
     "site": "node tools/site.mjs",
     "flicker": "node tools/flicker.mjs",
     "ground": "node tools/ground.mjs",
+    "blocks": "node tools/blocks.mjs",
     "ready": "node tools/ready.mjs",
     "build": "node tools/build-site.mjs",
     "pages:sync": "node tools/research-index.mjs --remind && node tools/fonts.mjs --check && npm run build && node tools/pages.mjs sync",

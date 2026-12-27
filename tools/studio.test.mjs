@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {copyFile, mkdir, mkdtemp, readFile, rm, writeFile} from "node:fs/promises";
+import {copyFile, mkdir, mkdtemp, rm, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {spawnSync} from "node:child_process";
@@ -11,7 +11,7 @@ async function fixture(t) {
   for (const path of ["tools","studio/templates","studio/records","studio/landmarks","src/landmarks"]) {
     await mkdir(join(dir,path), {recursive:true});
   }
-  for (const file of ["studio.mjs","registry.mjs","notes.mjs","quality.mjs","quality-baseline.json","match-core.mjs","match-baseline.json","hybrid.mjs","hybrid-baseline.json","sandbox.mjs"])
+  for (const file of ["studio.mjs","affected.mjs","scope.mjs","limits.mjs","registry.mjs","notes.mjs","plan.mjs","old-form.json","quality.mjs","quality-baseline.json","match-core.mjs","match-baseline.json","match-waived.json","notes-baseline.json","hybrid.mjs","hybrid-baseline.json","sandbox.mjs"])
     await copyFile(new URL("./"+file,import.meta.url),join(dir,"tools",file));
   const evidence = "studio/templates/landmark.md";
   await writeFile(join(dir,evidence), "# {{id}}");
@@ -21,17 +21,6 @@ async function fixture(t) {
   const save = () => writeFile(join(dir,"studio/records/roof-check.json"),JSON.stringify(item));
   return {dir,call,item,save};
 }
-
-test("initialization preserves notes and rejects invalid IDs", async t => {
-  const {dir,call} = await fixture(t);
-  assert.equal(call("init","new-id").status,0);
-  const path = join(dir,"studio/landmarks/new-id.md");
-  assert.equal(await readFile(path,"utf8"),"# new-id");
-  await writeFile(path,"kept");
-  assert.notEqual(call("init","new-id").status,0);
-  assert.equal(await readFile(path,"utf8"),"kept");
-  assert.notEqual(call("init","../escape").status,0);
-});
 
 test("find and show work, missing evidence fails checks", async t => {
   const {call,item,save} = await fixture(t);

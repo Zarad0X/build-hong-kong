@@ -9,8 +9,9 @@ const places=await loadRegistry();
 const gallery=places.find(p=>p.id==="k11");
 const table=await readFile(new URL("../studio/landmarks/k11.md",import.meta.url),"utf8");
 
-test("all new and revised scripts have a method plan, including older working notes",async()=>{
-  for(const place of places){
+// Every other landmark has this check beside its own, in tools/landmark-checks.mjs.
+test("sculpted parts are counted in both close models",async()=>{
+  for(const place of places.filter(p=>["hsbc","k11"].includes(p.id))){
     const result=await checkHybrid(place);
     if(place.id==="hsbc"){
       const lions=result.meshes.filter(m=>m.factory==="makeHsbcLion");

@@ -1,0 +1,263 @@
+[
+ {
+  "piece": "中環行人天橋",
+  "id": "central-walkways",
+  "kind": "district",
+  "date": "2026-12-27",
+  "minutes": null,
+  "tokens": null,
+  "likeness": null,
+  "reviews": [
+   {
+    "severe": 7,
+    "moderate": 9,
+    "minor": 3,
+    "tokens": 271000,
+    "minutes": 9.7
+   },
+   {
+    "severe": 2,
+    "moderate": 2,
+    "minor": 3,
+    "tokens": 204000,
+    "minutes": 12.7
+   }
+  ],
+  "causes": {
+   "unread": 9,
+   "misread": 6,
+   "colour": 2,
+   "missing": 1,
+   "claim": 1
+  },
+  "lessons": [
+   {
+    "fault": "樓梯上下倒轉，梯頂懸空",
+    "now": "tools/walkways.mjs 量梯頂到橋邊的距離"
+   },
+   {
+    "fault": "兩條橋互相封死接口",
+    "now": "tools/walkways.mjs 由樓梯走到橋上，走不通就報錯"
+   },
+   {
+    "fault": "借用另一條橋的設計",
+    "now": "特徵表：獨有的特徵（★）要有這條橋自己的有日期照片"
+   }
+  ]
+ },
+ {
+  "piece": "蘇杭街（摩利臣街至急庇利街）",
+  "id": "jervois",
+  "kind": "district",
+  "date": "2026-12-27",
+  "minutes": 130,
+  "tokens": null,
+  "likeness": 3.0,
+  "reviews": [
+   {
+    "severe": 6,
+    "moderate": 13,
+    "minor": 1,
+    "tokens": 139000,
+    "minutes": 3.9
+   },
+   {
+    "severe": 2,
+    "moderate": 0,
+    "minor": 0,
+    "tokens": 178000,
+    "minutes": 1.8
+   }
+  ],
+  "causes": {
+   "misread": 11,
+   "craft": 8,
+   "colour": 2,
+   "unread": 1
+  },
+  "lessons": [
+   {
+    "fault": "垃圾桶擺在行車道上：馬路照地圖的直線畫，和真實路邊差 2.5 米",
+    "now": "馬路由量過的橫斷面生成；街上的東西只收哪一側、離路邊幾米"
+   },
+   {
+    "fault": "憑印象擺了照片裏沒有的東西（咪錶、貨箱、路牌）",
+    "now": "tools/street.mjs 不收特徵表沒有寫照片的種類"
+   },
+   {
+    "fault": "官方記錄把臨街矮樓和後面的高樓畫成一個輪廓，高樓因此貼到街邊",
+    "now": "特徵表和 docs/blocks.md 要先寫明哪些高樓貼街、哪些退後；程式攔不住，要看照片"
+   },
+   {
+    "fault": "地圖只寫可以過路，卻畫成斑馬線",
+    "now": "tools/ground.mjs 只畫記錄寫明有油漆的"
+   },
+   {
+    "fault": "挑出的樓身沒有底面；突出的正面兩端沒有封口",
+    "now": "blocks.js 和 fronts.js 自動補上"
+   },
+   {
+    "fault": "改錯之後沒有自己再走一圈，新加的窗扇和簷篷又錯了兩處",
+    "now": "打開的窗扇只會出現在普通窗；改完要先自己換角度看，才交給複核者"
+   },
+   {
+    "fault": "周圍 120 座樓用了同一個預設的米色，拉遠看才發現",
+    "now": "tools/blocks.mjs 不收沒有出處的顏色；測試限制同一個牆色最多佔一片的 5%"
+   }
+  ]
+ },
+ {
+  "piece": "MW Tower",
+  "id": "mw-tower",
+  "kind": "landmark",
+  "date": "2026-12-27",
+  "minutes": 44,
+  "tokens": 480000,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 1,
+    "moderate": 6,
+    "minor": 3
+   },
+   {
+    "severe": 0,
+    "moderate": 0,
+    "minor": 3
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "塔樓幕牆做成不透明的硬邊白條和灰條，遠看成橫紋",
+    "now": "程式攔不住；反光玻璃要用同一種玻璃加天空和對街的倒影，由草模起就和照片並排看"
+   }
+  ]
+ },
+ {
+  "piece": "99 Bonham",
+  "id": "bonham-99",
+  "kind": "landmark",
+  "date": "2026-12-27",
+  "minutes": 48,
+  "tokens": null,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 0,
+    "moderate": 11,
+    "minor": 4
+   },
+   {
+    "severe": 0,
+    "moderate": 1,
+    "minor": 1
+   }
+  ]
+ },
+ {
+  "piece": "文咸東街 113 號",
+  "id": "bonham-113",
+  "kind": "landmark",
+  "date": "2026-12-27",
+  "minutes": 62,
+  "tokens": 629000,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 0,
+    "moderate": 10,
+    "minor": 5
+   },
+   {
+    "severe": 0,
+    "moderate": 1,
+    "minor": 2
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "單獨看沒有錯，放回街上才發現正面比隔鄰退後了 0.58 米，墻柱被遮住",
+    "now": "npm run street -- --landmark <id>：由它自己照片的機位，連同鄰樓一起看"
+   }
+  ]
+ },
+ {
+  "piece": "上環市政大廈",
+  "id": "sheung-wan-complex",
+  "kind": "landmark",
+  "date": "2026-12-27",
+  "minutes": 67,
+  "tokens": 503000,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 2,
+    "moderate": 15,
+    "minor": 5
+   },
+   {
+    "severe": 0,
+    "moderate": 1,
+    "minor": 0
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "任務說明把旁邊的變電站當成鄰樓，整座附屬建築沒有做",
+    "now": "程式攔不住：範圍要由看過照片的人定，任務說明只給地圖編號，不替製作者下判斷"
+   },
+   {
+    "fault": "街市地面層做成全黑平面，照片裏有檔位和燈光",
+    "now": "複核的「室內」一項；開口一律用共用的室內部件，不用黑板"
+   }
+  ]
+ },
+ {
+  "piece": "文咸東街兩個立面（利文商業大廈、115–117 號）",
+  "kind": "district",
+  "date": "2026-12-27",
+  "minutes": 71,
+  "tokens": 714000,
+  "likeness": 3.0,
+  "reviews": [
+   {
+    "severe": 2,
+    "moderate": 13,
+    "minor": 5,
+    "tokens": 158000,
+    "minutes": 3.5
+   },
+   {
+    "severe": 1,
+    "moderate": 3,
+    "minor": 1,
+    "tokens": 213000,
+    "minutes": 3.3
+   }
+  ],
+  "causes": {
+   "misread": 12,
+   "craft": 7,
+   "colour": 5,
+   "unread": 1
+  },
+  "lessons": [
+   {
+    "fault": "逐層挑出的窗台做成一整支連續的八角柱；入口的走廊做成一面實牆",
+    "now": "程式攔不住：特徵表先寫明每層怎樣凹凸、門後有多深，草模就要從下往上看一次"
+   },
+   {
+    "fault": "2022 年的招牌配了 2020 年的店面，拼成一間從未存在的店",
+    "now": "程式攔不住：特徵表每個店面只寫一個年份，看不到的收暗"
+   },
+   {
+    "fault": "酒店照地圖輪廓擺，比官方記錄偏東 0.78 米；鄰樓先被拉闊，改窄後又露出黑槽",
+    "now": "緊貼的樓先對官方記錄裏兩邊共用的牆線，再動手；程式還未檢查相鄰地標之間的縫"
+   },
+   {
+    "fault": "改過的馬路線只存在製作者電腦的地圖副本裏",
+    "now": "量過的線寫進機位檔的 lines，tools/ground.mjs 由原地圖重新生成"
+   }
+  ]
+ }
+]

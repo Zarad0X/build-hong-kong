@@ -6,7 +6,7 @@
 cuts:[[7.4,5.7,14.5,5.1],[14.5,5.1,23.1,7],[23.7,4.3,35.7,3],[36.3,3,40.4,3.4],[40.4,3.4,44.2,4.6],[44.5,3.7,53,2.8],[61.7,2.5,78.3,2.4],
   [18.3,-7.1,1.3,-5],[26.2,-8,18.3,-7.1],[37.4,-9.1,26.2,-8],[72.1,-10.5,68.2,-10.5],[77.4,-10.6,72.1,-10.5],[88.2,-10.7,77.4,-10.6],[-14.5,-12.4,-20.1,12],
   [-1.5,6.5,7.2,5.8,4.7],[53,4.2,60.8,5.8,4.6],[60.4,-10.5,39.5,-9.1,6.2],[68.2,-10.5,60.5,-10.5,6.6],[102.9,-6.8,97.9,-8,4.75],[97.9,-8,97.9,-23.2,4.75]],
-make({front,street,letter,rand}){
+make({front,street,odd,even,mid,letter,rand}){
   const range=(n,f)=>Array.from({length:n},(_,i)=>f(i)),pick=a=>a[Math.floor(rand()*a.length)];
   const KAI={kai:true},LATIN={latin:true};
   const parapet=(F,h,c,o)=>F.box(0,F.L,h,h+1.1,-.2,.06,{colour:c,dirt:.8,...o});
@@ -243,24 +243,28 @@ make({front,street,letter,rand}){
   }
 
   // ==== The street itself. ====
-  const S=street,mid=s=>{const p=[[0,0],[12,-.7],[24,-1.7],[36,-2.8],[48,-3.4],[60,-3.7],[72,-3.7],[82,-3],[88,-1.7],[92,-.2]];for(let i=1;i<p.length;i++)if(s<=p[i][0]){const [a,x]=p[i-1],[b,y]=p[i];return x+(y-x)*Math.max(0,(s-a)/(b-a));}return -.2;};
+  const S=street;
   const follow=(from,to,off,c,w,dash=0,gap=0)=>{for(let s=from;s<to-.01;){const e=Math.min(to,s+(dash||2));S.line(s,mid(s)+off,e,mid(e)+off,c,w);s=e+gap;}};
-  // Double yellow lines on the odd side, the parking bays on the other, the disabled bay near the corner (2024-06, 2026-12).
-  follow(2,86,3.05,"c99a2c",.09);follow(2,86,2.85,"c99a2c",.09);follow(8,84,-1.05,"d3d1c8",.09);for(let s=8;s<=84;s+=5.4)S.line(s,mid(s)-1.05,s,mid(s)-3.2,"d3d1c8",.09);
-  {const a=8.1,b=13.3,q=(s,k)=>[s,mid(s)+k];S.area([q(a+1.1,-3.15),q(b-1.1,-3.15),q(b-1.1,-1.12),q(a+1.1,-1.12)],"2a4d80",{y:.016});for(const s of [a+1.1,b-1.1])S.line(s,mid(s)-1.05,s,mid(s)-3.2);for(const s of [a,b-1.1])for(let i=0;i<4;i++)S.line(s+.05,mid(s)-1.2-i*.5,s+1.05,mid(s)-1.6-i*.5,"c99a2c",.12);
-    S.mark(10.7,mid(10.7)-2.15,Math.PI,1.3,1.5,(c,w,h)=>{c.fillStyle="#2a4d80";c.fillRect(0,0,w,h);c.strokeStyle="#dfe4ea";c.lineWidth=w*.07;c.lineCap="round";c.beginPath();c.arc(w*.45,h*.62,w*.26,.2,4.4);c.stroke();c.beginPath();c.moveTo(w*.42,h*.2);c.lineTo(w*.45,h*.55);c.lineTo(w*.68,h*.55);c.lineTo(w*.8,h*.82);c.stroke();c.fillStyle="#dfe4ea";c.beginPath();c.arc(w*.41,h*.13,w*.07,0,7);c.fill();});}
+  // Double yellow lines on the odd side by Cleverly Street only, the parking bays on the other, the disabled bay near the corner (2024-06, 2026-12).
+  follow(80,87,2.62,"c99a2c",.09);follow(80,87,2.42,"c99a2c",.09);follow(8,84,-1.05,"d3d1c8",.09);for(let s=8;s<=84;s+=5.4)S.line(s,mid(s)-1.05,s,mid(s)-2.85,"d3d1c8",.09);
+  {const a=8.1,b=13.3,q=(s,k)=>[s,mid(s)+k];S.area([q(a+1.1,-2.85),q(b-1.1,-2.85),q(b-1.1,-1.12),q(a+1.1,-1.12)],"2a4d80",{y:.016});for(const s of [a+1.1,b-1.1])S.line(s,mid(s)-1.05,s,mid(s)-2.85);for(const s of [a,b-1.1])for(let i=0;i<4;i++)S.line(s+.05,mid(s)-1.2-i*.5,s+1.05,mid(s)-1.6-i*.5,"c99a2c",.12);
+    S.mark(10.7,mid(10.7)-1.95,Math.PI,1.3,1.5,(c,w,h)=>{c.fillStyle="#2a4d80";c.fillRect(0,0,w,h);c.strokeStyle="#dfe4ea";c.lineWidth=w*.07;c.lineCap="round";c.beginPath();c.arc(w*.45,h*.62,w*.26,.2,4.4);c.stroke();c.beginPath();c.moveTo(w*.42,h*.2);c.lineTo(w*.45,h*.55);c.lineTo(w*.68,h*.55);c.lineTo(w*.8,h*.82);c.stroke();c.fillStyle="#dfe4ea";c.beginPath();c.arc(w*.41,h*.13,w*.07,0,7);c.fill();});}
   // The yellow box where the street leaves Morrison Street.
   for(let i=0;i<6;i++){S.line(-9.5+i*1.45,-3.2,-9.5+i*1.45+3.4<-.8?-9.5+i*1.45+3.4:-.8,3.2,"c99a2c",.1);S.line(-9.5+i*1.45,3.2,-9.5+i*1.45+3.4<-.8?-9.5+i*1.45+3.4:-.8,-3.2,"c99a2c",.1);}S.line(-9.5,-3.2,-.8,-3.2,"c99a2c",.12);S.line(-9.5,3.2,-.8,3.2,"c99a2c",.12);
-  for(const [s,d,w,l] of [[6,4.1,.6,1.1],[17,3.2,.6,.6],[7,-1.2,.55,.55],[27,-1.2,.65,.65],[31,2.2,.5,1.0],[46,-2.9,.65,.65],[56,1.4,.55,.55],[66,.9,.5,1.1],[80,.8,.6,.6],[81.3,.9,.45,.45],[20.5,-6.2,.5,.9],[41,-8.5,.6,.6]])S.cover(s,d,w,l);
+  for(const [s,d,w,l] of [[6,4.1,.6,1.1],[17,3.2,.6,.6],[7,-1.2,.55,.55],[27,-3.0,.65,.65],[31,2.2,.5,1.0],[46,-4.7,.65,.65],[56,.4,.55,.55],[66,-.6,.5,1.1],[80,-.8,.6,.6],[81.3,-.7,.45,.45],[20.5,-6.2,.5,.9],[41,-8.5,.6,.6]])S.cover(s,d,w,l);
   // The carriageway is a patchwork: trenches filled at different times, and paler worn stretches.
-  for(const [a,b,d0,d1,c] of [[-1,5.5,-2.6,.6,"5d5c59"],[3,9,.6,2.6,"4a4947"],[14,22,-2.6,-.4,"5b5a57"],[19,31,-1.2,1.0,"474644"],[33,41,-4.6,-2.6,"605e5a"],[44,58,-3.2,-1.4,"464543"],[52,63,-5.4,-3.8,"5e5c58"],[66,76,-3.0,-1.0,"5f5d59"],[74,84,-5.4,-3.4,"484745"]])S.area([[a,d0],[b,d0-.4],[b,d1-.4],[a,d1]],c,{kind:"asphalt",y:.012});
+  for(const [a,b,d0,d1,c] of [[-1,5.5,-2.6,.6,"5d5c59"],[3,9,.8,2.7,"4a4947"],[14,18,-1.7,.5,"5b5a57"],[18,24,-1.7,.5,"5b5a57"],[24,30,.1,2.3,"474644"],[36,48,-2.1,-.1,"605e5a"],[48,60,0,1.8,"464543"],[60,69,-1.9,-.3,"5e5c58"],[66,76,.7,2.7,"5f5d59"],[74,82,-1.8,.2,"484745"]])S.area([[a,mid(a)+d0],[b,mid(b)+d0],[b,mid(b)+d1],[a,mid(a)+d1]],c,{kind:"asphalt",y:.012});
+  // Pale stone with tactile ribs along the foot of The Jervois (2024-06).
+  S.area([[62,1.25],[78.3,1.15],[78.3,2.4],[62,2.5]],"cfc7b4",{kind:"stone",y:.016,dirt:.5});for(let i=0;i<5;i++)S.line(62.2,1.45+i*.11,78.1,1.35+i*.11,"a59d8b",.045);
   // Relaid bricks: brighter where the pavement was dug up.
-  for(const [a,b,d0,d1,c] of [[2.4,4.4,-4.4,-3.6,"a4553f"],[12,13.6,3.3,4.2,"96604e"],[78,80,.9,1.7,"a4553f"],[60,63,.7,1.4,"8d5b4a"]])S.area([[a,d0],[b,d0],[b,d1],[a,d1]],c,{kind:"tile",y:.017,dirt:.5});
-  S.lamp(6.3,-3.75,1.6,{h:9,tag:true});S.lamp(33,-6.7,1.6,{h:8.5});S.lamp(63,-7.6,1.6,{h:8.5});S.lamp(85.5,-6.8,1.5,{h:8.5});S.trolley(5.9,-3.8,Math.PI);
-  S.parking(13.8,mid(13.8)-3.65,Math.PI);S.parking(38,mid(38)-3.65,Math.PI);S.parking(73,mid(73)-3.65,Math.PI);S.parking(97.2,-5.2,1.4);for(const s of [18.4,29.3,45.5,56.3,67])S.meter(s,mid(s)-3.6,Math.PI/2);S.post(12.4,mid(12.4)-3.7,2.4);S.post(12,mid(12)-3.75,3.1);
-  S.name(79.6,.55,0,["Jervois Street","蘇杭街","61-85","87-123"]);S.plate(76.4,.6,0,{v:2.0,w:.6,h:.6,draw:(c,w,h)=>{c.fillStyle="#8f9596";c.fillRect(0,0,w,h);}});S.oneway(96.6,-4.9,.7);S.oneway(1.2,3.9,0);
-  for(const s of [66.5,71.2,75.9])S.bollard(s,mid(s)+3.75);S.rail([[62.2,.3],[63.8,.3],[64.4,.5]]);S.cone(26.6,mid(26.6)+3.7);
-  S.bin(97.4,1.4,-2.2);S.bin(2.9,3.95,-1.6);S.crate(2.3,-3.95,.2,.62,.42,.42,"e9e7e1");S.crate(2.4,-3.95,.4,.6,.38,.4,"dcd9d1");S.crate(1.6,-4.35,.1,.5,.75,.4,"b3261f");S.crate(35.2,2.35,.2,.42,1.0,.4,"d6a21f");
-  S.board(8.35,4.75,-1.4,(c,w,h)=>{c.fillStyle="#ece7da";c.fillRect(0,0,w,h);for(let i=0;i<12;i++){c.fillStyle=["#a8683c","#8a4a2a","#c99a55","#6f7a3a"][i%4];c.beginPath();c.ellipse(w*(.2+.3*(i%3)),h*(.13+.24*Math.floor(i/3)),w*.12,h*.08,0,0,7);c.fill();}},{w:.7,h:1.2});
-  S.board(9.5,4.6,-1.5,(c,w,h)=>{c.fillStyle="#3a2416";c.fillRect(0,0,w,h);c.fillStyle="#c98a4a";c.beginPath();c.ellipse(w*.5,h*.24,w*.34,h*.14,0,0,7);c.fill();c.beginPath();c.ellipse(w*.5,h*.8,w*.36,h*.13,0,0,7);c.fill();letter(c,w,h,["腸粉皇",.5,.48,.12,"#f3e2bd",KAI]);letter(c,w,h,["茶餐廳",.5,.60,.10,"#f3e2bd",KAI]);},{w:.6,h:1.25});
+  for(const [a,b,d0,d1,c] of [[2.4,4.4,-4.4,-3.6,"a4553f"],[12,13.6,3.3,4.2,"96604e"],[78,80,-1.6,-.6,"a4553f"],[60,63,-.8,.1,"8d5b4a"]])S.area([[a,d0],[b,d0],[b,d1],[a,d1]],c,{kind:"tile",y:.017,dirt:.5});
+  S.lamp("even",6.3,.9,1.6,{h:9,tag:true});S.lamp("even",33,.5,1.6,{h:8.5});S.lamp("even",63,.5,1.6,{h:8.5});S.lamp("even",85.5,.5,1.5,{h:8.5});S.trolley("even",5.7,.8,Math.PI);
+  S.parking("even",13.8,.5,Math.PI);S.parking("even",38,.5,Math.PI);S.parking("even",73,.5,Math.PI);S.parking("even",101.2,.4,1.4);S.post("even",12.4,.6,2.4);S.post("even",12,.6,3.1);
+  S.name("odd",79.6,1,0,["Jervois Street","蘇杭街","61-85","87-123"]);S.plate("odd",76.4,.6,0,{v:2.0,w:.6,h:.6,draw:(c,w,h)=>{c.fillStyle="#8f9596";c.fillRect(0,0,w,h);}});S.oneway("even",97.7,.5,.7);S.oneway("odd",96,4,-2.2);
+  for(const s of [66.5,71.2,75.9])S.bollard("odd",s,.5);S.rail("odd",[[62.2,.7],[63.8,.7],[64.4,.9]]);S.cone("odd",26.6,.5);
+  // The bin on the corner of Cleverly Street, by the one-way post (2023-03): its direction from a camera solved from eight
+  // corners of buildings, its distance from its width in the picture; good to a metre or two.
+  S.bin("odd",95.3,4.7,1.25,{side:2.2});S.crate("even",2.3,.85,.2,.62,.42,.42,"e9e7e1");S.crate("even",2.4,.85,.4,.6,.38,.4,"dcd9d1");S.crate("even",1.6,1.25,.1,.5,.75,.4,"b3261f");
+  S.board("odd",8.35,2.2,-1.4,(c,w,h)=>{c.fillStyle="#ece7da";c.fillRect(0,0,w,h);for(let i=0;i<12;i++){c.fillStyle=["#a8683c","#8a4a2a","#c99a55","#6f7a3a"][i%4];c.beginPath();c.ellipse(w*(.2+.3*(i%3)),h*(.13+.24*Math.floor(i/3)),w*.12,h*.08,0,0,7);c.fill();}},{w:.7,h:1.2});
+  S.board("odd",9.5,2.1,-1.5,(c,w,h)=>{c.fillStyle="#3a2416";c.fillRect(0,0,w,h);c.fillStyle="#c98a4a";c.beginPath();c.ellipse(w*.5,h*.24,w*.34,h*.14,0,0,7);c.fill();c.beginPath();c.ellipse(w*.5,h*.8,w*.36,h*.13,0,0,7);c.fill();letter(c,w,h,["腸粉皇",.5,.48,.12,"#f3e2bd",KAI]);letter(c,w,h,["茶餐廳",.5,.60,.10,"#f3e2bd",KAI]);},{w:.6,h:1.25});
 }};

@@ -4,6 +4,9 @@
 // The JSON is an Overpass answer with geometry (`out geom`). Positions become decimetres east and south
 // of the given point. Lanes, directions, layers and outlines are kept as recorded; a road without a lane
 // count gets a width by its class, and is listed in the summary as estimated.
+// A street measured in studio/districts/<id>.views.json ("measured", see tools/street.mjs) is not drawn from the map: the
+// ways it names run midway between the measured kerbs, as wide as they are apart, and roads and crossings that met
+// the map's line move with it. The kerbs go into the data, and street furniture is placed from them.
 import {readFile,writeFile} from "node:fs/promises";
 const [id,file,lng,lat,measured]=process.argv.slice(2);
 if(!lat){console.log("npm run ground -- <id> <overpass.json> <lng> <lat> [levels.json]");process.exit(1);}
@@ -13,6 +16,20 @@ const DRIVE={motorway:2,trunk:2,trunk_link:1,primary:2,primary_link:1,secondary:
 const GROUND=t=>t.leisure==="park"||t["area:highway"]==="footway"?"brick"
   :/grass|wood|scrub/.test([t.natural,t.surface,t.landuse].join())||t.leisure==="garden"||t["area:highway"]==="verge"?"grass"
   :t["area:highway"]==="traffic_island"?"island":t.landuse==="highway"||t.amenity==="bus_station"?"asphalt":t.landuse==="construction"?"earth":null;
+const survey=JSON.parse(await readFile(`studio/districts/${id}.views.json`,"utf8").catch(()=>"{}")).measured,kerbs=survey?.across.map(([s,,a,b])=>[s,a,b])??[];
+if(survey){
+  const {origin:[ox,oz],along:[tx,tz],ways}=survey,flat=p=>{const [x,z]=dm(p).map(v=>v/10);return [(x-ox)*tx+(z-oz)*tz,(x-ox)*tz-(z-oz)*tx];},place=(s,d)=>({lon:+lng+(ox+s*tx+d*tz)/K,lat:+lat-(oz+s*tz-d*tx)/111195});
+  const from=kerbs[0][0],to=kerbs.at(-1)[0],mid=s=>{const i=Math.max(1,kerbs.findIndex(k=>k[0]>=s)),[a,p,q]=kerbs[i-1],[b,u,v]=kerbs[i],t=(s-a)/(b-a);return (p+q)/2*(1-t)+(u+v)/2*t;},moved=new Map(),name=p=>p.lon+","+p.lat;
+  const own=elements.filter(e=>e.type==="way"&&ways.includes(e.id));if(own.length!==ways.length)throw new Error("measured.ways: "+ways.join()+" are not all in "+file);
+  for(const e of own){
+    const line=e.geometry.map(p=>[p,...flat(p)]),low=Math.min(...line.map(p=>p[1])),high=Math.max(...line.map(p=>p[1])),kept=[];
+    for(const [p,s] of line){if(s<from||s>to){kept.push([s,p]);continue;}moved.set(name(p),place(s,mid(s)));}
+    for(const s of new Set([low,high].filter(s=>s>=from&&s<=to).concat(kerbs.map(k=>k[0]).filter(s=>s>low&&s<high))))kept.push([s,place(s,mid(s))]);
+    const early=kept.filter(([s])=>s<=to).sort((a,b)=>a[0]-b[0]),late=kept.filter(([s])=>s>to);e.geometry=[...early,...late].map(k=>k[1]);
+    e.tags.width=String(Math.round(kerbs.reduce((t,[,a,b])=>t+a-b,0)/kerbs.length*10)/10);
+  }
+  for(const e of elements){if(e.type==="node"&&moved.has(name(e)))Object.assign(e,moved.get(name(e)));if(e.geometry&&!own.includes(e))e.geometry=e.geometry.map(p=>moved.get(name(p))??p);}
+}
 const roads=[],areas=[],coast=[],crossings=[],trees=[];let guessed=0;
 for(const e of elements){
   const t=e.tags??{};
@@ -37,5 +54,5 @@ for(const e of elements){
 }
 const levels=measured?JSON.parse(await readFile(measured)).map(([x,z,h,layer])=>[Math.round(x*10),Math.round(z*10),Math.round(h*10),layer]):[];
 const decks=roads.filter(r=>r[4]).length;if(decks&&!levels.length)console.log(`WARNING: ${decks} road decks and no measured level: their height will be an estimate. Look for spot levels first (docs/blocks.md).`);
-await writeFile(`src/districts/ground/${id}.js`,`// Streets of ${id}, from OpenStreetMap (© OpenStreetMap contributors, ODbL). Made by tools/ground.mjs; do not edit.\n(window.HK_GROUND_DATA??={})[${JSON.stringify(id)}]=${JSON.stringify({roads,areas,coast,crossings,trees,levels})};\n`);
+await writeFile(`src/districts/ground/${id}.js`,`// Streets of ${id}, from OpenStreetMap (© OpenStreetMap contributors, ODbL). Made by tools/ground.mjs; do not edit.\n(window.HK_GROUND_DATA??={})[${JSON.stringify(id)}]=${JSON.stringify({roads,areas,coast,crossings,trees,levels,...(survey?{kerbs}:{})})};\n`);
 console.log(roads.length,"roads,",guessed,"without a lane count;",areas.length,"areas;",crossings.length,"crossings;",trees.length,"trees;",coast.map(c=>c[0]+"→"+c.at(-1)).join(" | "));

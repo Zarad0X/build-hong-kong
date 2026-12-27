@@ -12,7 +12,7 @@ window.buildStreetFronts=function(id,eye,shown){
   const pick=a=>a[Math.floor(rand()*a.length)];
   const street=(s,d)=>[origin[0]+s*tx+d*tz,origin[1]+s*tz-d*tx];
   // What a surface is: the shader reads this number.
-  const KIND={plaster:0,metal:1,tile:2,cloth:3,shutter:4,glass:5,fan:6,grille:7,goods:8,stone:9,lamp:10,curtain:11,slats:12,patch:13,room:14,pebble:15,paint:16,shade:17,asphalt:18};
+  const KIND={plaster:0,metal:1,tile:2,cloth:3,shutter:4,glass:5,fan:6,grille:7,goods:8,stone:9,lamp:10,curtain:11,slats:12,patch:13,room:14,pebble:15,paint:16,rubber:16,shade:17,asphalt:18};
   const sheet=()=>({pos:[],nor:[],col:[],info:[],uv:[],index:[]}),big=sheet(),small=sheet(),veil=sheet(),signs={pos:[],nor:[],uv:[],glow:[],index:[]};
   let seed=1;const rand=()=>{seed=Math.imul(seed^seed>>>15,2246822519)+0x9e3779b9|0;const v=Math.imul(seed^seed>>>13,3266489917);return ((v^v>>>16)>>>0)/4294967296;};
 
@@ -212,10 +212,24 @@ window.buildStreetFronts=function(id,eye,shown){
   S.oneway=(s,d,turn)=>S.plate(s,d,turn,{v:2.1,w:.34,h:.75,draw:(c,w,h)=>{c.fillStyle="#1d5fae";c.fillRect(0,0,w,h);c.fillStyle="#fff";c.fillRect(w*.42,h*.35,w*.16,h*.5);c.beginPath();c.moveTo(w*.5,h*.1);c.lineTo(w*.82,h*.42);c.lineTo(w*.18,h*.42);c.fill();}});
   // The street name plate: white, black letters, a pointed end; the numbers of the houses on either side.
   S.name=(s,d,turn,[english,chinese,left,right])=>{for(const k of [0,1]){const l=k?right:left,r=k?left:right;S.plate(s,d,turn+k*Math.PI,{v:2.3,w:1.25,h:.42,post:!k,draw:(c,w,h)=>{c.fillStyle="#f1f1ec";c.fillRect(0,0,w,h);c.strokeStyle="#15171a";c.lineWidth=h*.05;c.strokeRect(h*.05,h*.05,w-h*.1,h*.9);letter(c,w,h,[english,.5,.29,.32,"#15171a",{latin:true,weight:600}]);letter(c,w,h,[chinese,.5,.70,.38,"#15171a",{weight:600,gap:.13}]);letter(c,w,h,[l,.16,.72,.22,"#15171a",{latin:true,weight:600}]);letter(c,w,h,[r,.84,.72,.22,"#15171a",{latin:true,weight:600}]);}});}};
-  S.meter=(s,d,turn)=>{upright(s,d,1.05,.035,"5c6468");const f=at(s,d,turn);f.box(.38,.62,1.05,1.42,-.07,.07,{colour:"3d5a4c",kind:"metal",skip:"",small:true});f.plane(.42,.58,1.24,1.37,.074,{colour:"9fb0a2",kind:"glass",small:true});blot(s,d,.2);};
-  // The orange litter bin of the Food and Environmental Hygiene Department: a round-shouldered box with a mouth on two sides.
-  S.bin=(s,d,turn,c="d9501e")=>{const f=at(s,d,turn),o={colour:c,kind:"paint",small:true,skip:""};f.box(.22,.78,.06,.98,-.24,.24,o);f.box(.25,.75,.98,1.06,-.21,.21,{...o,skip:"u"});f.box(.31,.69,1.06,1.10,-.15,.15,{...o,skip:"u"});f.box(.26,.74,0,.06,-.2,.2,{...o,colour:"2a2826"});
-    f.box(.20,.80,.66,.70,-.26,.26,{...o,colour:"b8411a"});f.plane(.31,.69,.74,.90,.243,{colour:"17120f",kind:"room",small:true,light:.3});f.box(.28,.72,.90,.93,.24,.29,o);f.papers([[.36,.64,.24,.56,"f0e27a",4]],.246);blot(s,d,.55);};
+  // The orange litter bin of the Food and Environmental Hygiene Department (2018-08, 2019-03): a round drum with a
+  // domed top, a steel ashtray let into it, one mouth with a black rubber edge, a raised ring at the foot. `turn` is
+  // where the mouth looks; notices go under it and, at `side` radians round, on the flank.
+  S.bin=(s,d,turn,{colour:c="dc5520",side=null}={})=>{
+    const f=at(s,d,turn),on=(a,v,r)=>f.P(.5+r*Math.sin(a),v,r*Math.cos(a)),R=.236,profile=[[.01,.19],[.03,.212],[.15,.216],[.165,.246],[.215,.246],[.235,R],[.70,R],[.80,.231],[.87,.215],[.925,.184],[.958,.142]];
+    const turned=(list,tone,kind)=>{const n=20,first=small.pos.length/3,rgb=linear(tone),mark=rand();for(const [i,[y,r]] of list.entries()){const p=list[Math.max(0,i-1)],q=list[Math.min(list.length-1,i+1)],up=p[1]-q[1],out=q[0]-p[0],l=Math.hypot(up,out)||1;for(let k=0;k<=n;k++){const a=k/n*Math.PI*2;small.pos.push(...on(a,y,r));small.nor.push(...f.N(Math.sin(a)*out/l,up/l,Math.cos(a)*out/l));small.col.push(...rgb);small.info.push(KIND[kind],canyon(y),.55,mark);small.uv.push(a*r,y);}}
+      for(let i=0;i+1<list.length;i++)for(let k=0;k<n;k++){const a=first+i*(n+1)+k,b=a+n+1;small.index.push(a,a+1,b+1,a,b+1,b);}};
+    turned(profile,c,"paint");turned([[.956,.144],[.968,.136],[.968,.118]],"a3a6a5","metal");turned([[.968,.118],[.930,.108],[.926,.001]],"4d4b47","metal");
+    // The mouth: a dark opening bent round the drum, and its edge.
+    const wide=.66,low=.50,high=.70,steps=6,cut=.045,edge=[];
+    for(let k=0;k<steps;k++){const a=-wide+2*wide*k/steps,b=a+2*wide/steps;face(small,[on(a,low+(k?0:cut*.4),R+.004),on(b,low+(k<steps-1?0:cut*.4),R+.004),on(b,high-(k<steps-1?0:cut*.4),R+.004),on(a,high-(k?0:cut*.4),R+.004)],f.N(Math.sin((a+b)/2),0,Math.cos((a+b)/2)),{colour:"0c0b0a",kind:"rubber",light:.35,dirt:0});}
+    for(const [a0,v0,t0] of [[wide-cut/R,high-cut,0],[-wide+cut/R,high-cut,1],[-wide+cut/R,low+cut,2],[wide-cut/R,low+cut,3]])for(let k=0;k<=3;k++){const t=(t0+k/3)*Math.PI/2;edge.push([a0+Math.cos(t)*cut/R,v0+Math.sin(t)*cut]);}
+    const ring=[];edge.concat([edge[0]]).forEach(([a,v],i,all)=>{if(i){const [p,q]=all[i-1],n=Math.ceil(Math.abs(a-p)/.25)||1;for(let k=1;k<n;k++)ring.push([p+(a-p)*k/n,q+(v-q)*k/n]);}ring.push([a,v]);});
+    pipe(ring.map(([a,v])=>on(a,v,R+.006)),.011,{colour:"161514",sides:5,kind:"rubber",dirt:.2});
+    // The department's green notice against dumping beside the bin; its small print is left as lines.
+    const notice=(a,v0,v1,half)=>{const r=paint(half*2*R,v1-v0,(x,w,h)=>{x.fillStyle="#a9b92f";x.fillRect(0,0,w,h);x.fillStyle="#f4f3ec";x.beginPath();x.ellipse(w*.52,h*.40,w*.40,h*.30,0,0,7);x.fill();x.fillStyle="#4a4650";for(let i=0;i<5;i++)x.fillRect(w*(.25+.04*(i%2)),h*(.22+.085*i),w*(.52-.07*(i%3)),h*.035);x.fillStyle="#e06a2a";x.fillRect(w*.12,h*.76,w*.18,h*.17);x.fillRect(w*.55,h*.8,w*.3,h*.12);},190),n=4;
+      for(let k=0;k<n;k++){const p=a-half+2*half*k/n,q=p+2*half/n;stick([on(p,v0,R+.004),on(q,v0,R+.004),on(q,v1,R+.004),on(p,v1,R+.004)],f.N(Math.sin((p+q)/2),0,Math.cos((p+q)/2)),[r[0]+(r[2]-r[0])*k/n,r[1],r[0]+(r[2]-r[0])*(k+1)/n,r[3]],0);}};
+    notice(0,.27,.45,.42);if(side!==null)notice(side,.30,.56,.5);blot(s,d,.5);};
   S.bollard=(s,d,h=.95,c="a9adac")=>{upright(s,d,h,.065,c,{cap:true});blot(s,d,.22);};
   S.cone=(s,d)=>{const [x,z]=street(s,d);for(const [a,b,r0,r1,c] of [[.04,.28,.15,.11,"d2401f"],[.28,.46,.11,.075,"e9e6de"],[.46,.74,.075,.03,"d2401f"]])pipe([[x,a,z],[x,b,z]],[r0,r1],{colour:c,sides:12,kind:"paint"});at(s,d).box(.31,.69,0,.045,-.19,.19,{colour:"2b2a28",small:true,skip:"u"});blot(s,d,.3);};
   S.rail=(points,h=1.05)=>{const p=points.map(q=>street(...q));for(const y of [h,.55,.18])pipe(p.map(([x,z])=>[x,y,z]),y===h?.028:.018,{colour:"a7aaa8"});for(const [x,z] of p)pipe([[x,0,z],[x,h,z]],.028,{colour:"a7aaa8"});};
@@ -229,7 +243,15 @@ window.buildStreetFronts=function(id,eye,shown){
   S.area=ground;
   S.cover=(s,d,w=.6,l=.6)=>ground([[s-l/2,d-w/2],[s+l/2,d-w/2],[s+l/2,d+w/2],[s-l/2,d+w/2]],"4a4744",{kind:"grille",y:.018});
   S.mark=(s,d,turn,w,l,draw,c)=>{const f=at(s,d,turn),r=paint(w,l,draw,60),p=(u,k)=>{const q=f.P(.5+u,0,k);return [q[0],.021,q[2]];};stick([p(-w/2,l/2),p(w/2,l/2),p(w/2,-l/2),p(-w/2,-l/2)],[0,1,0],r,0);};
-  make({front,street:S,letter,rand,pipe});
+  // The kerbs as measured (tools/ground.mjs): `odd` and `even` are k metres in from either kerb, `mid` the middle of the road.
+  const kerbs=window.HK_GROUND_DATA[id].kerbs,kerb=(s,side)=>{const i=Math.min(kerbs.length-1,Math.max(1,kerbs.findIndex(k=>k[0]>=s))),a=kerbs[i-1],b=kerbs[i],t=Math.min(1,Math.max(0,(s-a[0])/(b[0]-a[0])));return a[side]*(1-t)+b[side]*t;};
+  const odd=(s,k=0)=>kerb(s,1)+k,even=(s,k=0)=>kerb(s,2)-k,mid=s=>(odd(s)+even(s))/2,stands=root.userData.stands=[];
+  // What stands in the street is placed by its side, how far along, and how far in from the kerb: it cannot be put on
+  // the carriageway. Where each thing went is kept for tools/street.mjs.
+  const spot=(kind,side,s,k)=>{if(side!=="odd"&&side!=="even"||!(k>=.3))throw new Error(`${id}: ${kind} at ${s}: a side, and .3 m or more in from the kerb`);const d=(side==="odd"?odd:even)(s,k);stands.push([kind,s,d]);return [s,d];},open={...S};
+  for(const kind of ["lamp","post","plate","parking","oneway","name","bin","bollard","cone","crate","trolley","board"])open[kind]=(side,s,k,...o)=>S[kind](...spot(kind,side,s,k),...o);
+  open.rail=(side,points,...o)=>S.rail(points.map(([s,k])=>spot("rail",side,s,k)),...o);
+  make({front,street:open,odd,even,mid,letter,rand,pipe});
 
   // ---- One surface shader for every solid part: what it does depends on the kind, always in metres. ----
   const surface=soft=>{const m=new T.MeshStandardMaterial({color:"#ffffff",roughness:.85,metalness:0,polygonOffset:true,polygonOffsetFactor:soft?-2:-1,polygonOffsetUnits:soft?-2:-1,transparent:soft,depthWrite:!soft});

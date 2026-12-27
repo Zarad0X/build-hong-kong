@@ -5,9 +5,9 @@ import {readFile,readdir} from "node:fs/promises";
 import {ledgerProblems} from "./ledger.mjs";
 import {oldForm} from "./notes.mjs";
 import {hasSheet,needsBlender,readSheet,sheetProblems} from "./plan.mjs";
-import {answerProblems,summary,viewProblems} from "./street.mjs";
+import {answerProblems,areaProblems,groundProblems,solveCamera,summary,viewProblems} from "./street.mjs";
 
-const at=file=>readFile(new URL("../"+file,import.meta.url),"utf8"),photo=n=>`[202${n}-05](https://example.org/${n})`;
+const at=file=>readFile(new URL("../"+file,import.meta.url),"utf8"),read=at,photo=n=>`[202${n}-05](https://example.org/${n})`;
 const row=(...c)=>`| ${c.join(" | ")} |`;
 const good=[["★ 圓窗","直徑 1.8 米，每層 24 個",photo(1),"照片","CanvasTexture","符合"],["★ 塔冠","三級退台，頂層收窄 4 米",photo(2),"照片","參數幾何","近似：退台少半級"],
   ["★ 大門","黑色石框，兩扇銅門",photo(3),"照片","Blender：門","符合"],["高度","總高 178.5 米，52 層","https://example.org/h","量度","參數","符合"],
@@ -52,6 +52,26 @@ test("street views need three dated photographs, and the answer a score for each
   assert.deepEqual(answerProblems(spec,answer),[]);
   assert.deepEqual(summary(spec,answer),{likeness:3.3,review:{severe:1,moderate:0,minor:0},causes:{misread:1}});
   assert.equal(answerProblems(spec,{...answer,views:{a:{likeness:9}}}).length,3);
+});
+test("a street agrees with what was measured, and nothing stands in the road",async()=>{
+  const at=(s,d)=>[s,-d],streets=[{half:3,trace:[[-10,0,0],[60,0,0]]}],wall=d=>[[-10,-d],[60,-d],[60,-d*3],[-10,-d*3]],buildings=[wall(6),wall(-5)];
+  const across=[0,20,40].map(s=>[s,6,3,-3,-5,"衛星圖"]),note=change(0,1,"垃圾桶直徑 0.5 米"),site=stands=>({at,streets,buildings,stands});
+  assert.deepEqual(groundProblems({across},site([["bin",10,4]]),note),[]);
+  assert.match(groundProblems({across},site([["bin",10,1]]),note).join(),/2\.0 m into the carriageway/);
+  assert.match(groundProblems({across},site([["bin",10,7]]),note).join(),/inside a building/);
+  assert.match(groundProblems({across},site([["lamp",10,4]]),note).join(),/燈柱: no row/);
+  assert.match(groundProblems({across:across.map(r=>r.with(2,2.2))},site([]),note).join(),/odd kerb is at 3\.0, measured 2\.2/);
+  assert.match(groundProblems({across:across.map(r=>r.with(1,9))},site([]),note).join(),/odd wall is not at 9\.0/);
+  assert.match(groundProblems(undefined,site([]),note).join(),/measure the street first/);
+  for(const f of (await readdir(new URL("../studio/districts/",import.meta.url))).filter(f=>f.endsWith(".views.json"))){const spec=JSON.parse(await read("studio/districts/"+f));assert.deepEqual(await areaProblems(spec,await read(`studio/districts/${spec.district}.md`).catch(()=>"")),[],f);}
+});
+test("a camera is solved from marks and tells when one of them is wrong",()=>{
+  const cam=[2,1,.4,.2,.02,1100],[W,H]=[1500,1125],see=([a,b,h])=>{const [s,d,y,p,r,f]=cam,x=a-s,z=b-d,v=h-1.6,fwd=x*Math.cos(y)+z*Math.sin(y),left=z*Math.cos(y)-x*Math.sin(y),deep=fwd*Math.cos(p)+v*Math.sin(p),up=v*Math.cos(p)-fwd*Math.sin(p),q=-left/deep*f,w=-up/deep*f;return [a,b,h,W/2+q*Math.cos(r)-w*Math.sin(r),H/2+q*Math.sin(r)+w*Math.cos(r)];};
+  const marks=[[14,2,0],[14,2,9],[18,12,5],[25,5,14],[16,8,0],[22,14,11]].map(see),got=solveCamera(marks,[W,H]);
+  assert(Math.hypot(got.s-2,got.d-1)<.05&&got.off<1,JSON.stringify([got.s,got.d,got.off]));
+  const foot=got.ground(...see([12,5,0]).slice(3));assert(Math.hypot(foot[0]-12,foot[1]-5)<.1);
+  assert(solveCamera(marks.with(2,[...marks[2].slice(0,3),marks[2][3]+150,marks[2][4]]),[W,H]).off>90,"a wrong mark shows");
+  assert.equal(solveCamera(marks.slice(0,4),[W,H])?.off??Infinity,Infinity,"four marks prove nothing");
 });
 // CI cannot see the photographs, so it holds a finished street to its record: the sheet with its results, a view
 // for the photograph of everything only this street has, and a review with a score.

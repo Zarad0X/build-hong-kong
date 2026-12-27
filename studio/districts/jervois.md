@@ -2,7 +2,7 @@
 
 ## 範圍
 
-上環蘇杭街，由摩利臣街到急庇利街約 100 米，連同兩旁的樓和街口的上環市政大廈一角；急庇利街以東先做到簡化街區樓。重現 2023 至 2026 年的樣子，兩張照片不同時以較新的為準。全部是簡化街區樓；招牌只寫照片拍到的字，看不清的留空。車輛和行人是另一個部分，不在這條街的範圍。
+上環蘇杭街，由摩利臣街到急庇利街約 100 米，連同兩旁的樓；街口的上環市政大廈已是獨立地標（`sheung-wan-complex`）；急庇利街以東先做到簡化街區樓。重現 2023 至 2026 年的樣子，兩張照片不同時以較新的為準。全部是簡化街區樓；招牌只寫照片拍到的字，看不清的留空。車輛和行人是另一個部分，不在這條街的範圍。
 
 ## 特徵表
 
@@ -13,7 +13,7 @@
 | ★ 黃色唐樓（121 至 123 號） | 米黃灰泥，左右兩開間，中間一列樓梯窗和不銹鋼閘；三樓起兩邊窗台挑出成斜底的盒；每層一部窗口冷氣機；牆邊灰泥剝落 | [2023-05](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%98%87%E6%9D%AD%E8%A1%97_Jervois_Street_morning_May_2023_Px3_03.jpg)、[2026-12](https://commons.wikimedia.org/wiki/File:Jervois_Street_2026.jpg) | 照片 | 專用立面，共用窗、冷氣機、喉管 | 近似：並排看過，樓梯窗、石門框和喉管走線已按照片；水漬和剝落比照片少 |
 | ★ 藍色舊樓（134 至 138 號） | 灰褐色牆、淺藍柱，每層一道深色窗簷；左邊四個窗、右邊一列闊窗；地面三間店：深藍招牌五金舖、紅色帆布篷的麵館、灰色捲閘（2023 年外牆是藍色）| [2023-05](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%98%87%E6%9D%AD%E8%A1%97_Jervois_Street_red_shop_n_blue_building_facade_morning_May_2023_Px3.jpg)、[2026-12](https://commons.wikimedia.org/wiki/File:Jervois_Street_2026.jpg) | 照片 | 專用立面，共用窗、冷氣機、帆布篷 | 近似：顏色照重新油漆後（2026-12）的灰褐色配淺藍柱，和 2023 年的藍色不同；冷氣機位置是示意 |
 | ★ 119 號 | 近黑色外框，每層一排窄長窗，窗之間是紅褐色直百葉；二樓底一道深色斜面簷篷 | [2026-12](https://commons.wikimedia.org/wiki/File:Jervois_Street_2026.jpg) | 照片 | 專用立面 | 符合 |
-| ★ 街尾的上環市政大廈 | 上層白色三角斜格框着深色玻璃；下層三道米色瓷板橫帶，轉角是圓的，帶之間是深色凹槽；地面是停車場口和棕色圓柱 | [2023-05](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%98%87%E6%9D%AD%E8%A1%97_Jervois_Street_Morrison_Street_Sheung_Wan_Municipal_Services_Building_morning_May_2023_Px3.jpg)、[2026-07](https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Queen%27s_Road_Central_08am_July_2026_N13P_07_Sheung_Wan_Manicipal_Services_Building_Morrison_Street.jpg) | 照片 | 專用立面；標明是官方大樓，日後可做成地標 | 近似：臨街一面、右端圓角、入口的樓層指示牌和梯級已做；弧形磚牆簡化成圓柱面，左端和背面未做 |
+| ★ 街尾的上環市政大廈 | 上層白色三角斜格框着深色玻璃；下層三道米色瓷板橫帶，轉角是圓的，帶之間是深色凹槽；地面是停車場口和棕色圓柱 | [2023-05](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%98%87%E6%9D%AD%E8%A1%97_Jervois_Street_Morrison_Street_Sheung_Wan_Municipal_Services_Building_morning_May_2023_Px3.jpg)、[2026-07](https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Queen%27s_Road_Central_08am_July_2026_N13P_07_Sheung_Wan_Manicipal_Services_Building_Morrison_Street.jpg) | 照片 | 獨立地標 `sheung-wan-complex`，街區不再畫 | 符合：全座四面見該地標的筆記 |
 | ★ 秀平商業大廈轉角（104 號） | 青綠色玻璃幕牆轉角，旁邊是剝落的白色舊樓，一樓一道暗紅簷篷 | [2023-03](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%80%A5%E5%BA%87%E5%88%A9%E8%A1%97_Cleverly_Street_%E8%98%87%E6%9D%AD%E8%A1%97_104_Jervois_Street_%E7%A7%80%E5%B9%B3%E5%95%86%E6%A5%AD%E5%A4%A7%E5%BB%88_Xiu_Ping_Commercial_Schragels_Restaurant_March_2023_Px3_01.jpg) | 照片 | 專用立面 | 近似：門窗左右、梯級、百葉、旁邊兩座樓的窗已按照片；玻璃的倒影是共用的，不是對面真實的樓 |
 | 單數門牌一側的闊度和高度 | 121 至 123 號闊 7.2 米、高 26 米、8 層；119 號闊 8.8 米、高 25.5 米、6 層；107 至 109 號兩座各 4 米；萬邦大廈平台高約 6 米，塔樓退後 | 官方記錄 https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71 | 量度 | 按量得的闊和深擺放；地圖的輪廓把 121 至 123 號畫成 5.4 米 | 符合 |
 | 雙數門牌一側的闊度和高度 | 134 至 138 號是三座連成一面，共闊 17.2 米、高 18.4 米、6 層；130 至 132 號闊 7.9 米、6 層 | 官方記錄 https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71 ；輪廓 https://www.openstreetmap.org/way/1312975822 | 量度 | 地圖輪廓 | 近似：嘉寶大廈、利豐大廈的塔樓退在矮樓後面，位置由官方記錄的折角和 2024-06 照片互相核對，誤差約兩米；永業中心臨街矮樓的高度由照片估計 |
@@ -43,4 +43,6 @@
 
 其餘的牆面和全部屋頂由 7 期 [Esri Wayback](https://livingatlas.arcgis.com/wayback/) 衛星圖上看得見的部分取色，用上面和特徵表裏已有照片的樓校準。矮樓多半在陰影裏，深淺只作參考。
 
-值得日後按照片精做的：MW Tower（文咸東街 111 號，整面摺成三角形的鋁板）、文咸東街 113 號（1950 年代舊樓，每層挑出多角露台）、99 Bonham、上環市政大廈全座。
+已按照片做成獨立地標、街區讓位的：上環市政大廈連變電站（`sheung-wan-complex`）、MW Tower（`mw-tower`）、文咸東街 113 號（`bonham-113`）、99 Bonham（`bonham-99`）。
+
+文咸東街這一段仍有的差別：路邊線只來自地圖，未像蘇杭街那樣量過。[2022-11 的照片](https://commons.wikimedia.org/wiki/File:%E9%A6%99%E6%B8%AF_Hong_Kong_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E6%9D%B1%E8%A1%97_113_%E8%99%9F_113_Bonham_Strand,_2022.jpg)裏 115–117 號的正面比 113 號靠前約 0.8 米，地圖輪廓卻在後面約 2 米；照照片往前移會站到車道上，所以位置未改，只把朝東的外牆改成照片裏的黑漬灰牆。115–117 號和利文商業大廈（105–107 號）的店面仍是簡化街區樓，值得日後精做。

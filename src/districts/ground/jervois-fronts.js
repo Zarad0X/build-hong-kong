@@ -4,7 +4,7 @@
 (window.HK_STREET_FRONTS??={})["jervois"]={origin:[-43,-49],along:[.6901,.7237],
 // Walls that are drawn here instead of by blocks.js: left and right end as [s, d, s, d], and how far up if not all the way.
 cuts:[[7.4,5.7,14.5,5.1],[14.5,5.1,23.1,7],[23.7,4.3,35.7,3],[36.3,3,40.4,3.4],[40.4,3.4,44.2,4.6],[44.5,3.7,53,2.8],[61.7,2.5,78.3,2.4],
-  [18.3,-7.1,1.3,-5],[26.2,-8,18.3,-7.1],[37.4,-9.1,26.2,-8],[72.1,-10.5,68.2,-10.5],[77.4,-10.6,72.1,-10.5],[88.2,-10.7,77.4,-10.6],[-14.5,-12.4,-20.1,12],
+  [18.3,-7.1,1.3,-5],[26.2,-8,18.3,-7.1],[37.4,-9.1,26.2,-8],[72.1,-10.5,68.2,-10.5],[77.4,-10.6,72.1,-10.5],[88.2,-10.7,77.4,-10.6],
   [-1.5,6.5,7.2,5.8,4.7],[53,4.2,60.8,5.8,4.6],[60.4,-10.5,39.5,-9.1,6.2],[68.2,-10.5,60.5,-10.5],[102.9,-6.8,97.9,-8,4.75],[97.9,-8,97.9,-23.2,4.75]],
 make({front,street,odd,even,mid,letter,rand}){
   const range=(n,f)=>Array.from({length:n},(_,i)=>f(i)),pick=a=>a[Math.floor(rand()*a.length)];
@@ -257,26 +257,8 @@ make({front,street,odd,even,mid,letter,rand}){
     for(const [a,b,c,d,canopy] of [[91.9,28.8,96.8,4.3,0],[96.8,4.3,119.7,8.9,1]]){const F=front(a,b,c,d,{out:.12}),L=F.L;F.plane(0,L,4.6,14.05,0,{colour:"e2ded6",kind:"stone",dirt:.3});F.box(-.1,L+.1,6.1,7.3,-.1,.35,{colour:"a08a7c",kind:"stone",dirt:.4,skip:"b"});F.box(-.1,L+.1,4.55,4.75,-.1,.2,{colour:"a08a7c",kind:"metal",skip:"b"});F.box(0,L,9.6,9.7,0,.05,{colour:"a39c90"});
       if(canopy){F.box(1,13,3.95,4.3,-2.4,2.6,{colour:"a38b74",kind:"paint",dirt:.4,skip:""});}}
   }
-  { // Sheung Wan Municipal Services Building closes the west end: three tiled bands under a white lattice (2023-05, 2024-01, 2026-07).
-    const F=front(-14.5,-12.4,-20.1,12,{out:.02}),L=F.L,tile={colour:"f0dcc2",kind:"panel",dirt:.28},top=76.7;
-    const shut=F.shop(1.2,5.4,{top:4.6,type:"shutter",colour:"9a5a44"}),park=F.shop(8.8,15.4,{top:5.4,type:"open",goods:0,room:"5a554c",inside:7,lit:.45,floor:"4a4843"}),kiosk=F.shop(16.6,18.6,{top:3.4,type:"glass",panes:2,room:"d9d3c4",goods:.4,sill:1}),market=F.shop(20,24.2,{top:4.6,type:"open",goods:.7,room:"b59a78",inside:5});
-    F.wall(0,L,0,8.4,[shut,park,kiosk,market],{colour:"8a6f5d",kind:"stone",dirt:.7});F.awning(.9,5.7,5.5,{reach:1.6,drop:.4,colour:"2f6b4f",scallop:false});F.pipe([[7.6,0,0],[7.6,8.4,0]],1.25,{colour:"8a6f5d",sides:20,kind:"stone"});for(const u of [15.9,19.3])F.box(u-.35,u+.35,0,8.4,0,.7,{colour:"86695a",kind:"stone",dirt:.7});
-    // Beside the vehicle entrance: the coloured floor directory over a booth, then the steps up to the market (2023-05).
-    F.sign(16.6,18.8,3.65,5.75,{w:.05,ground:"d9d2c0",edge:"5a4a3c",draw:(x,w,h)=>{const c=["#c8402f","#e0a92a","#3f7f5a","#2f5f8f","#d9762a","#7a4a8c"];for(let r=0;r<3;r++)for(let q=0;q<4;q++){x.fillStyle=c[(r*4+q*5+r)%6];x.fillRect(w*(.28+.17*q),h*(.07+.31*r),w*.15,h*.26);}},lines:[["2/F",.14,.2,.12,"#2b2a28",LATIN],["1/F",.14,.51,.12,"#2b2a28",LATIN],["G/F",.14,.82,.12,"#2b2a28",LATIN]]});F.box(16.4,18.9,3.4,3.6,0,.8,{colour:"b9b1a0",kind:"metal"});
-    for(let k=0;k<7;k++)F.box(20.2,24,.02,.17+.17*k,-.4-.32*(k+1),-.4-.32*k,{colour:"9d978a",kind:"stone"});for(const u of [20.3,22.1,23.9])F.pipe([[u,1.0,-.3],[u,2.2,-2.6]],.025,{colour:"b9bcba"});
-    // Three bands of tile, the slots between them dark, with the building's own letters on each.
-    const band=(v0,v1,w,name,english)=>{F.box(0,L,v0,v1,-1.4,w,{...tile,skip:"b"});F.box(0,L,v1,v1+.18,-1.4,w+.1,{...tile,skip:"b"});F.pipe([[L,v0,0],[L,v1,0]],w,{...tile,sides:28,cap:true});F.pipe([[L,v1,0],[L,v1+.18,0]],w+.1,{...tile,sides:28,cap:true});const m=(v0+v1)/2;F.sign(5.5,19.5,m-1.95,m+.75,{w,deep:.03,ground:null,px:42,lines:[[name,.5,.3,.42,"#857b66",{weight:700,gap:.1}],[english,.5,.76,.27,"#857b66",{latin:true,weight:600}]]});};
-    const slot=(v0,v1)=>{F.plane(0,L,v0,v1,-1.4,{colour:"1d1c1b"});for(let i=0;i<9;i++){F.box(1+i*2.75,1.35+i*2.75,v0,v1,-1.4,-.2,{colour:"5f584b"});if(i%2)F.ac(2.2+i*2.75,v0+.2,{w:-.9,wide:1.1,drip:false,bracket:false});}};
-    F.box(0,L,8.4,8.6,-.2,1.9,{colour:"7d6d58"});band(8.6,14.4,1.9,"上環街市","SHEUNG WAN MARKET");slot(14.58,16.4);band(16.4,22.2,1.6,"上環熟食中心","SHEUNG WAN COOKED FOOD CENTRE");
-    F.plane(7.2,11.8,20.5,21.8,1.63,{colour:"4a463e",kind:"grille"});F.plane(13.4,17.6,20.5,21.8,1.63,{colour:"4a463e",kind:"grille"});band(22.38,26.2,2.0,"上環市政大廈","SHEUNG WAN MUNICIPAL SERVICES BUILDING");slot(26.38,28.4);
-    for(let i=0;i<8;i++){F.pipe([[2+i*3,26.4,2.0],[2+i*3,27.6,2.4],[2+i*3,27.7,3.1]],.05,{colour:"e6e4dc"});F.box(1.75+i*3,2.25+i*3,27.55,27.7,2.8,3.3,{colour:"e6e4dc",kind:"metal",small:true,skip:""});}
-    // Ten storeys of windows behind slanting white members that cross at every floor.
-    const v0=28.4,v1=72.6,n=10,each=(v1-v0)/n,cells=4,wide=L/cells,white={colour:"efe6da",dirt:.35};
-    F.plane(0,L,v0,v1,-.75,{colour:"191e21",kind:"room",light:1.6,dirt:.5});
-    for(let k=0;k<n;k++){const v=v0+k*each;F.box(0,L,v,v+1.15,-.75,0,{...white,skip:"b"});for(let i=1;i<20;i++)F.box(i*L/20-.05,i*L/20+.05,v+.95,v+each,-.75,-.66,{colour:"43494c",kind:"metal"});F.box(0,L,v+2.5,v+2.6,-.75,-.66,{colour:"43494c",kind:"metal"});
-      for(let i=0;i<cells;i++)for(const s of [0,1]){ // each member is a leaning slab
-        const a=(i+(k+s)%2*1)*wide,b=(i+(k+s+1)%2)*wide,mid=(i+.5)*wide,x0=(k%2?mid:s?(i+1)*wide:i*wide),x1=(k%2?(s?(i+1)*wide:i*wide):mid),t=.72;F.slab([[x0-t,v+.9],[x0+t,v+.9],[x1+t,v+each+.05],[x1-t,v+each+.05]],-.75,0,white);}}
-    F.box(0,L,v1,top+.8,-.75,.1,{...tile,skip:"b"});F.foot(1.6);
+  { // 115-117 Bonham Strand: its bare side rises above no. 113, soot-grey with paler patches (2022-11).
+    const F=front(29.64,62.24,21.86,74.22,{out:.02}),L=F.L;F.plane(0,L,0,14.5,.03,{colour:"918b7c",dirt:1});F.plane(0,L,14.5,26.3,.03,{colour:"5e5c57",dirt:1});
   }
 
   // ==== The street itself. ====

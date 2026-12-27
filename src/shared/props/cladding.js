@@ -56,7 +56,7 @@ window.HK_PROPS.cladding = function({ hk, across = 18, roofs = 40, seed = 1, exp
     float dist=isOrthographic?1e4:max(.2,distance(hkWorld,ce)),facing=min(1.,abs(dot(sn,sv)));
     vec3 tt=abs(sn.y)>.8?vec3(1.,0.,0.):normalize(vec3(sn.z,0.,-sn.x));if(tt.x+.37*tt.z<0.)tt=-tt;vec3 tu=abs(sn.y)>.8?vec3(0.,0.,1.):vec3(0.,1.,0.);
     vec2 bp=${uv ? "vUv" : "vec2(dot(hkPos,tt),dot(hkPos,tu))"}-cPane.zw,px=max(fwidth(bp),vec2(2e-4)),id=floor(bp/cPane.xy),at=fract(bp/cPane.xy)-.5;
-    float still=1.-smoothstep(.2,.7,max(px.x/cPane.x,px.y/cPane.y));vec4 h=vec4(cHash(id+cSide.z),cHash(id+9.7),cHash(id+23.1),cHash(id+41.9));
+    float still=1.-smoothstep(.05,.28,max(px.x/cPane.x,px.y/cPane.y));vec4 h=vec4(cHash(id+cSide.z),cHash(id+9.7),cHash(id+23.1),cHash(id+41.9));
     vec2 lean=((h.xy-.5)*2.*cLean.x+at*2.*(h.zw*1.5-.4)*cLean.y+(vec2(cWave(bp*vec2(.9,1.7)+h.x*40.),cWave(bp*vec2(1.6,.8)+h.y*40.))-.5)*cLean.y*.7)*still;
     vec3 ray=reflect(sv,normalize(sn+tt*lean.x+tu*lean.y));vec2 loose=cLean.zw+(cLean.x+cLean.y*.7)*(1.-still);`;
   const JOINTS = "max(cRule(bp.x,cPane.x,cMix.z,px.x),cRule(bp.y,cPane.y,cMix.z,px.y))";
@@ -86,8 +86,8 @@ window.HK_PROPS.cladding = function({ hk, across = 18, roofs = 40, seed = 1, exp
     float tone=1.+cMix.x*((one-.5)*2.*sharp+1.1*(cWave(mid*.45+cSide.z)-.5)+.8*(cWave(mid*1.9+7.)-.5));
     vec3 hue=1.+cMix.x*.5*(two-.5)*sharp*vec3(1.,.1,-1.);
     // Patches made good later, cut along the joints, each a tone of its own.
-    vec2 bay=vec2(2.9,2.3),b=floor(mid/bay),c0=(vec2(cHash(b+3.1),cHash(b+8.7))*.5+.25)*bay,half_=vec2(.16,.14)+vec2(.95,.75)*vec2(cHash(b+13.3),cHash(b+21.9))*cHash(b+5.);
-    vec2 e=step(abs(mid-b*bay-c0),half_);float patch_=e.x*e.y*step(1.-cMix.y,cHash(b+31.7+cSide.z));
+    vec2 bay=vec2(2.9,2.3),b=floor(mid/bay),c0=(vec2(cHash(b+3.1),cHash(b+8.7))*.5+.25)*bay,half_=vec2(.20,.17)+vec2(.52,.40)*vec2(cHash(b+13.3),cHash(b+21.9));
+    vec2 e=step(abs(mid-b*bay-c0),half_);float patch_=e.x*e.y*step(1.-cMix.y,cHash(b+31.7+cSide.z));patch_=mix(patch_,cMix.y*.11,smoothstep(.15,.5,max(px.x,px.y)));
     hue*=mix(vec3(1.),cUp*(.94+.12*cHash(b+37.)),patch_);
     float joint=1.-(1.-cRule(q.x*cSize.x,cSize.x,cSize.z,px.x))*(1.-cRule(bp.y,cSize.y,cSize.z,px.y));
     float lit=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
@@ -121,7 +121,7 @@ window.HK_PROPS.cladding = function({ hk, across = 18, roofs = 40, seed = 1, exp
     return { ...defaults, across, roofs, ...options };
   }
   const v4 = (...n) => ({ value: new T.Vector4(...n) }), rad = Math.PI / 180, mm = .001;
-  const common = (o, [w, h], line) => ({ cSky: { value: light(o.sky) }, cTown: { value: light(o.town) }, cUp: { value: o.up ? light(o.up) : light(o.sky).multiply(new T.Vector3(.52, .60, .72)) },
+  const common = (o, [w, h], line) => ({ cSky: { value: light(o.sky) }, cTown: { value: light(o.town) }, cUp: { value: o.up ? light(o.up) : light(o.sky).multiply(o.finish ? new T.Vector3(.63, .67, .72) : new T.Vector3(.55, .61, .69)) },
     cSide: v4(o.across, o.roofs, seed, 0), cPane: v4(w, h, ...(o.at ?? [0, 0])), cLine: { value: line } });
   const mapped = (m, uv) => { if (uv) m.defines = { ...m.defines, USE_UV: "" }; };
 

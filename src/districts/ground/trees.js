@@ -23,7 +23,7 @@ window.buildStreetTrees=function(id,{reach=420,most=340}={}){
       p.fromBufferAttribute(at,i);const q=[p.x,p.y,p.z].map(v=>Math.round(v*20)/20),a=hash(...q),b=hash(q[2],q[0],q[1]),c=hash(q[1],q[2],q[0]);
       p.sub(mid).multiplyScalar(.84+.34*a).add(mid);at.setXYZ(i,p.x,p.y,p.z);
       const l=new T.Vector3(to.getX(i)+(a-.5)*1.1,to.getY(i)+(b-.5)*1.1,to.getZ(i)+(c-.5)*1.1).normalize();to.setXYZ(i,l.x,l.y,l.z);
-      const k=.62+.62*b;for(let j=0;j<3;j++)tone[i*3+j]=(old?old.getComponent(i,j):1)*k;
+      const k=.5+.68*b;for(let j=0;j<3;j++)tone[i*3+j]=(old?old.getComponent(i,j):1)*k;
     }
     if(old)g.setAttribute("color",new T.BufferAttribute(tone,3));
   }
@@ -31,7 +31,7 @@ window.buildStreetTrees=function(id,{reach=420,most=340}={}){
   function tier(detail){
     const parts=models.map((m,n)=>{
       if(!counts[n])return [];
-      const group=new T.Group(),grow=window.HK_PROPS.grove({group,seed:"street"+n},detail),bright=detail==="map"?1.3:1;
+      const group=new T.Group(),grow=window.HK_PROPS.grove({group,seed:"street"+n},detail),bright=detail==="map"?1.12:1;
       if(m.kind==="palm")grow.palm(0,0,0,m.h,{kind:"royal",seed:m.seed});
       else grow.tree(0,0,0,m.h,{kind:m.kind,spread:m.r*2.15,seed:m.seed,tint:[[1.02,1,.95],[.93,.97,.86],[1.1,1.03,.9]][n%3].map(k=>k*bright)});
       grow.plant("street");group.updateMatrixWorld(true);

@@ -556,10 +556,10 @@
     }
     // Street surfaces between the landmarks: fetched and built when the view first comes near.
     // `blocks` is the area whose ordinary buildings are modelled too; the plain city leaves it out.
-    const streets=window.HK_STREETS.map(({id,coordinates,box,blocks,scripts,props=[]})=>{
+    const streets=window.HK_STREETS.map(({id,coordinates,box,blocks,scripts,planting=[],props=[]})=>{
       const at=maplibregl.MercatorCoordinate.fromLngLat(coordinates),scale=at.meterInMercatorCoordinateUnits()/metre;
       const point=vector((at.x-origin.x)/metre,.32,(at.y-origin.y)/metre);
-      return {id,box,blocks,scripts,props,scale,point,bounds:new T.Box3(vector(box[0],-1,box[1]).multiplyScalar(scale).add(point),vector(box[2],blocks?250:30,box[3]).multiplyScalar(scale).add(point)),model:null,since:0,retryAt:0,replantAt:0};
+      return {id,box,blocks,scripts,planting,props,scale,point,bounds:new T.Box3(vector(box[0],-1,box[1]).multiplyScalar(scale).add(point),vector(box[2],blocks?250:30,box[3]).multiplyScalar(scale).add(point)),model:null,since:0,retryAt:0,replantAt:0};
     });
     const streetEye=vector(0,0,0);
     function syncStreets(rise){
@@ -589,7 +589,8 @@
         const again=()=>{setTimeout(()=>map.triggerRepaint(),30100);return performance.now()+30000;};
         if(!street.model&&!street.busy&&performance.now()>=street.retryAt){
           street.busy=true;
-          window.HK_LOADER.files(street.scripts).then(()=>{
+          // The planted beds of the surface come from the list of trees, if that arrives.
+          Promise.all([window.HK_LOADER.files(street.scripts),window.HK_LOADER.files(street.planting).catch(()=>{})]).then(()=>{
             const model=street.model=window.buildStreetGround(street.id,{box:street.box});
             model.position.copy(street.point);model.scale.setScalar(street.scale);
             scene.add(model);model.updateMatrixWorld(true);street.since=performance.now();
@@ -602,12 +603,12 @@
           }).catch(error=>{console.warn("街面未能載入",error);street.retryAt=again();}).finally(()=>{street.busy=false;});
         }
         // The trees are extra: streets and buildings stand without them.
-        if(street.props.length&&street.model&&!street.trees&&!street.planting&&performance.now()>=street.replantAt){
-          street.planting=true;
-          window.HK_LOADER.loadProps(street.props,"map").then(()=>{
+        if(street.props.length&&street.model&&!street.trees&&!street.growing&&performance.now()>=street.replantAt){
+          street.growing=true;
+          Promise.all([window.HK_LOADER.loadProps(street.props,"map"),window.HK_LOADER.files(street.planting)]).then(()=>{
             const trees=street.trees=window.buildStreetTrees(street.id);
             trees.position.copy(street.point);trees.scale.setScalar(street.scale);scene.add(trees);trees.updateMatrixWorld(true);map.triggerRepaint();
-          }).catch(error=>{console.warn("街樹未能載入",error);street.replantAt=again();}).finally(()=>{street.planting=false;});
+          }).catch(error=>{console.warn("街樹未能載入",error);street.replantAt=again();}).finally(()=>{street.growing=false;});
         }
       }
     }

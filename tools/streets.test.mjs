@@ -15,16 +15,16 @@ const read=async name=>{const ctx=vm.createContext({});ctx.window=ctx;vm.runInCo
 test("every street surface names the scripts that build it",async()=>{
   const {HK_STREETS}=await read("districts/streets.js"),files=await readdir(path.join(source,"districts/ground"));
   assert(HK_STREETS.length);
-  const named=new Set(HK_STREETS.flatMap(street=>[...street.scripts]));
+  const named=new Set(HK_STREETS.flatMap(street=>[...street.scripts,...street.planting??[]]));
   assert.deepEqual([...named].sort(),files.map(name=>"districts/ground/"+name).sort());
   for(const {box,coordinates} of HK_STREETS) assert(box[0]<box[2]&&box[1]<box[3]&&coordinates.length===2);
 });
 
 test("the ordinary buildings and street trees of each surface build, and leave the landmarks alone",async()=>{
   const {HK_STREETS}=await read("districts/streets.js");
-  for(const {id,coordinates,box,blocks,scripts,props} of HK_STREETS.filter(street=>street.blocks)){
+  for(const {id,coordinates,box,blocks,scripts,planting,props} of HK_STREETS.filter(street=>street.blocks)){
     const ctx=await atlasContext(),T=ctx.THREE;
-    await ctx.HK_LOADER.loadProps(props,"close");await ctx.HK_LOADER.files(scripts);
+    await ctx.HK_LOADER.loadProps(props,"close");await ctx.HK_LOADER.files([...scripts,...planting]);
     const data=ctx.HK_BLOCK_DATA[id],within=([x0,z0,x1,z1],x,z)=>x>=x0-1&&x<=x1+1&&z>=z0-1&&z<=z1+1;
     assert(data.length>50);
     for(const [key,foot,top,floors,kind,wall,glass,roof,rings] of data){

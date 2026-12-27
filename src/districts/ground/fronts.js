@@ -23,8 +23,8 @@ window.buildStreetFronts=function(id,eye,shown){
   const SANS='"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif',KAI='"Kaiti TC","STKaiti","KaiTi","Noto Serif TC",serif',LATIN='"Helvetica Neue",Arial,sans-serif',SERIF='"Times New Roman",Georgia,serif';
   function paint(w,h,draw,px=PX){
     const pw=Math.min(W-8,Math.max(8,Math.round(w*px))),ph=Math.min(700,Math.max(8,Math.round(h*px)));
-    // The lowest shelf it fits on, if that wastes little; otherwise a new one.
-    let shelf=null;for(const r of shelves)if(r.high>=ph&&r.x+pw+4<=W&&r.high-ph<=Math.max(12,ph*.35)&&!(shelf?.high<=r.high))shelf=r;
+    // The lowest shelf it fits on; otherwise a new one.
+    let shelf=null;for(const r of shelves)if(r.high>=ph&&r.x+pw+4<=W&&!(shelf?.high<=r.high))shelf=r;
     if(!shelf){shelves.push(shelf={x:4,y:below,high:ph});below+=ph+6;}
     if(shelf.y+shelf.high+4>canvas.height){
       if(below>TALL)throw new Error("The sign sheet of "+id+" is full");

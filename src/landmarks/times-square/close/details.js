@@ -369,44 +369,58 @@ window.timesSquareDetails=(kit,R)=>{
     }
   }
 
-  // Prominent Sculpted Semicircular Sunburst Stone Relief Arch ONLY on the LEFT & RIGHT flanking bays (ZERO obstruction of center escalators! 04/06/13.jpg!)
+  // Prominent Sculpted Semicircular Sunburst Stone Relief Portal ONLY on LEFT & RIGHT flanking bays (04/06/13.jpg!)
+  // Grounded solidly on floor-to-mezzanine granite portal piers (y = 0.75..5.24 m) & anchored into flanking atrium walls (ZERO floating parts!)
   {
     const sbZ=4.60;
-    for(const px of [-41.2, -24.8]){
-      box(base,graniteLight,px,4.55,sbZ,6.4,1.10,0.44);
-      box(base,graniteMid,  px,3.92,sbZ+0.14,6.0,0.18,0.22);
-      const rIn=0.80, rOut=2.45, cy=2.75, cz=sbZ+0.24;
+    for(const [px,pOut,pIn] of [[-42.2,-46.50,-37.90],[-23.8,-19.50,-28.10]]){
+      // Floor-to-mezzanine granite portal piers standing solidly on piazza deck (y = 0.75..5.24 m) & tying into side walls (-47.1 / -18.9)
+      box(base,graniteLight,pOut,2.99,sbZ,1.25,4.49,0.54);
+      box(base,graniteLight,pIn, 2.99,sbZ,0.82,4.49,0.54);
+      // Continuous granite arch lintel & springing sill bridging solidly between BOTH piers & into the side atrium walls!
+      box(base,graniteLight,px,4.68,sbZ,9.50,1.12,0.48);
+      box(base,graniteMid,  px,3.98,sbZ+0.14,8.60,0.18,0.24);
+      box(base,graniteLight,px,2.75,sbZ+0.12,8.60,0.22,0.34);
+      const rIn=0.80, rOut=2.40, cy=2.75, cz=sbZ+0.24;
       for(const rad of [rIn, rOut]){
         for(let i=0;i<14;i++){
           const a0=pi*i/14, a1=pi*(i+1)/14;
           beam(base,graniteLight,
             [px+Math.cos(a0)*rad, cy+Math.sin(a0)*rad, cz],
-            [px+Math.cos(a1)*rad, cy+Math.sin(a1)*rad, cz], 0.14, 0.16);
+            [px+Math.cos(a1)*rad, cy+Math.sin(a1)*rad, cz], 0.14, 0.18);
         }
       }
       for(let i=0;i<=8;i++){
         const a=pi*i/8;
         beam(base,graniteMid,
           [px+Math.cos(a)*rIn, cy+Math.sin(a)*rIn, cz],
-          [px+Math.cos(a)*rOut, cy+Math.sin(a)*rOut, cz], 0.11, 0.14);
+          [px+Math.cos(a)*rOut, cy+Math.sin(a)*rOut, cz], 0.11, 0.16);
       }
     }
-    // Carved granite geometric relief moldings along the left escalator corridor wall (13.jpg left side!)
+    // Carved granite geometric relief moldings anchored flush into the left escalator corridor wall (13.jpg left side!)
     for(let k=0;k<3;k++){
-      box(base,graniteLight,-46.82,2.4+k*2.1,1.0-k*3.2,0.14,0.22,6.4);
+      box(base,graniteLight,-46.86,2.4+k*2.1,1.0-k*3.2,0.20,0.22,6.4);
     }
-    // Deep recessed high-contrast dark-bronze luxury shopfronts flanking the escalator hall (ZERO pale blank cream walls! 13.jpg!)
+    // Deep recessed high-contrast dark-bronze luxury shopfronts flanking the escalator hall (100% grounded & wall-supported — ZERO floating beams! 13.jpg!)
     const escShopDark=mat(0x221b17,.64,.14);
     for(const sx of [-42.2,-23.8]){
-      box(base,escShopDark,sx,2.80,-5.40,7.6,4.40,0.24);
-      box(base,bronzeDark, sx,4.85,-2.60,7.6,0.26,0.30);
-      box(base,bronzeGold, sx,4.70,-2.52,7.4,0.06,0.12);
+      // Grounded back wall (y = 0.75..5.05 m) anchored into flanking atrium walls (-47.1 / -18.9)
+      box(base,escShopDark,sx,2.90,-5.40,9.50,4.30,0.24);
+      // Full-depth recessed shopfront soffit canopy bridging fascia (z = -2.60) cleanly back into back wall (z = -5.40) & side atrium wall!
+      box(base,bronzeDark, sx,4.96,-4.00,9.50,0.18,3.05);
+      // Front bronze fascia & gold trim bar supported down to deck (y = 0.75 m) by grounded dark-bronze storefront pilasters!
+      box(base,bronzeDark, sx,4.85,-2.60,9.50,0.26,0.30);
+      box(base,bronzeGold, sx,4.70,-2.52,9.10,0.06,0.12);
+      for(const px of [sx-4.55, sx-1.50, sx+1.50, sx+4.55]){
+        box(base,bronzeDark,px,2.82,-2.60,0.18,4.14,0.22);
+      }
       for(let k=-1;k<=1;k++){
         const bx=sx+k*2.35;
-        box(base,bronzeDark,bx,2.65,-5.22,1.95,3.30,0.14);
-        box(base,lobbyGlow, bx,4.16,-5.14,1.65,0.14,0.08);
-        box(base,bronzeDark,bx,1.18,-4.10,1.25,0.68,0.65);
-        box(base,bronzeGold,bx,1.54,-4.10,1.30,0.05,0.68);
+        box(base,bronzeDark,bx,2.65,-5.24,1.95,3.30,0.12);
+        box(base,lobbyGlow, bx,4.16,-5.16,1.65,0.14,0.08);
+        // Grounded display counters resting solidly on y = 0.75 m piazza deck!
+        box(base,bronzeDark,bx,1.09,-4.10,1.25,0.68,0.65);
+        box(base,bronzeGold,bx,1.45,-4.10,1.30,0.05,0.68);
       }
     }
   }
@@ -421,7 +435,7 @@ window.timesSquareDetails=(kit,R)=>{
 
     // Tall portrait editorial backlit lightbox & projecting dark-bronze "GUCCI" fascia (03/12.jpg!)
     const showFace=edge([-66.71,14.36],[-50.37,14.07]);
-    const sp=showFace.pt(0,19.50,0.44);
+    const sp=showFace.pt(0,19.50,0.49);
     // High-contrast luxury fashion editorial poster composition (warm studio gold & emerald atelier drapery — ZERO invented text!)
     signPlate(base,6.52,10.72,sp[0],sp[1],sp[2],showFace.r,(c,W,H)=>{
       const g=c.createLinearGradient(0,0,W,H);
@@ -597,7 +611,7 @@ window.timesSquareDetails=(kit,R)=>{
       const px=-68.17+du*Math.cos(-pi/4), pz=12.07-du*Math.sin(-pi/4);
       box(base,antiqueBronze,px,2.08,pz,1.08,0.70,0.032,-pi/4);
       const pm=new T.Mesh(new T.PlaneGeometry(1.04,0.66),plaqueMat);
-      pm.position.set(px-0.015,2.08,pz+0.015); pm.rotation.y=-pi/4;
+      pm.position.set(px-0.034,2.08,pz+0.034); pm.rotation.y=-pi/4;
       base.add(pm);
     }
 
@@ -682,7 +696,7 @@ window.timesSquareDetails=(kit,R)=>{
   //    RECESSED RIGHT-PIER RED "食通天" SIGN + DIRECTORY GRID, & WARM LUXURY BOUTIQUE INTERIORS!
   // =========================================================================
   {
-    const ledPos=lc.pt(0,16.15,2.33);
+    const ledPos=lc.pt(0,16.15,2.35);
     // High-contrast modern luxury editorial aurora-prism architectural display (ZERO cartoon hill/sun, ZERO text! 04/07.jpg!)
     signPlate(base,13.02,7.86,ledPos[0],ledPos[1],ledPos[2],lc.r,(c,W,H)=>{
       c.fillStyle="#0d1118"; c.fillRect(0,0,W,H);
@@ -990,20 +1004,20 @@ window.timesSquareDetails=(kit,R)=>{
     // (3) Matheson St SE Corner Luxury Fashion Vitrine & Boutique Entrance (16.jpg!)
     {
       const matEdge=edge([-49.21,-31.95],[-69.71,-5.35]);
-      placeInterior(matEdge,matLightbox,-4.0,2.45,0.34,4.10,2.72);
-      placeInterior(matEdge,matCouture,-13.4,1.98,0.34,3.80,3.76);
+      placeInterior(matEdge,matLightbox,-4.0,2.45,0.36,4.10,2.72);
+      placeInterior(matEdge,matCouture,-13.4,1.98,0.36,3.80,3.76);
     }
 
     // (4) Sharp St East Ground Luxury Storefronts & Doors (11.jpg & eye-near 113°/158°!)
     {
       const shE=edge([-17.43,-32.41],[-49.21,-31.95]);
-      placeInterior(shE,matSalonA,  -11.5,1.98,0.34,4.35,3.80);
-      placeInterior(shE,matLightbox, -4.5,2.45,0.34,4.35,2.80);
-      placeInterior(shE,matCouture,   2.5,1.98,0.34,4.35,3.80);
-      placeInterior(shE,matSalonB,    9.5,2.45,0.34,4.35,2.80);
+      placeInterior(shE,matSalonA,  -11.5,1.98,0.36,4.35,3.80);
+      placeInterior(shE,matLightbox, -4.5,2.45,0.36,4.35,2.80);
+      placeInterior(shE,matCouture,   2.5,1.98,0.36,4.35,3.80);
+      placeInterior(shE,matSalonB,    9.5,2.45,0.36,4.35,2.80);
       const shW=edge([30.35,-33.08],[-17.43,-32.41]);
-      placeInterior(shW,matCouture,  11.5,2.35,0.23,5.15,4.15);
-      placeInterior(shW,matSalonA,   19.0,2.35,0.23,5.15,4.15);
+      placeInterior(shW,matCouture,  11.5,2.35,0.255,5.15,4.15);
+      placeInterior(shW,matSalonA,   19.0,2.35,0.255,5.15,4.15);
     }
 
     // (5) Russell St West Wing Ground Luxury Storefronts & Doors (eye-street 293°!)
@@ -1011,7 +1025,7 @@ window.timesSquareDetails=(kit,R)=>{
       const rw=edge([13.74,32.91],[48.56,32.26]);
       const rwMats=[matSalonA,matCouture,matLightbox,matSalonB,matCouture,matSalonA];
       for(let i=0;i<6;i++){
-        placeInterior(rw,rwMats[i],-14.2+i*3.6,2.75,0.21,3.10,4.65);
+        placeInterior(rw,rwMats[i],-14.2+i*3.6,2.75,0.23,3.10,4.65);
       }
     }
 
@@ -1025,7 +1039,7 @@ window.timesSquareDetails=(kit,R)=>{
     }
     for(const [sx,m] of [[-42.2,matSalonA],[-23.8,matCouture]]){
       const gm=new T.Mesh(new T.PlaneGeometry(7.2,4.10),m);
-      gm.position.set(sx,2.80,-5.26);
+      gm.position.set(sx,2.80,-5.22);
       base.add(gm);
     }
   }
@@ -1070,7 +1084,7 @@ window.timesSquareDetails=(kit,R)=>{
     const gx=-11.3, gz=30.2, gRy=-0.42;
     box(base,mat(0x2e6e44,.40,.08),gx,Y.deck+2.05,gz,0.72,3.30,0.16,gRy);
     tube(base,steelMat,gx,Y.deck+0.42,gz,0.055,0.84,0.055,8);
-    signPlate(base,0.68,3.05,gx-0.05,Y.deck+2.05,gz+0.085,gRy,(c,W,H)=>{
+    signPlate(base,0.68,3.05,gx+Math.sin(gRy)*0.115,Y.deck+2.05,gz+Math.cos(gRy)*0.115,gRy,(c,W,H)=>{
       c.fillStyle="#2e6e44"; c.fillRect(0,0,W,H);
       c.save(); c.translate(W/2,H*0.44); c.rotate(-pi/2);
       c.fillStyle="#ffffff"; c.textAlign="center"; c.textBaseline="middle";
@@ -1183,8 +1197,8 @@ window.timesSquareDetails=(kit,R)=>{
     ];
     for(const [tx,tz,th,ts,kind,seed] of streetTrees){
       box(ground,stepGranite,tx,0.03,tz,1.45,0.06,1.45);
-      box(ground,soilMat,tx,0.06,tz,1.20,0.03,1.20);
-      G.broadleaf(tx,0.06,tz,th,{kind,spread:ts,base:0.44,seed,stems:1});
+      box(ground,soilMat,tx,0.075,tz,1.20,0.04,1.20);
+      G.broadleaf(tx,0.095,tz,th,{kind,spread:ts,base:0.44,seed,stems:1});
     }
     G.plant("street_trees");
 

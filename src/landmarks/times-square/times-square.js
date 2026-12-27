@@ -195,7 +195,7 @@ window.buildTimesSquare=detail=>{
     }
   }
 
-  // Raised Open Piazza Granite Deck (y = 0.0 .. 0.75 m) — NE arc neatly curved to r = 11.15 m so all 5 concentric steps step down cleanly!
+  // Raised Open Piazza Granite Deck (y = -0.04 .. 0.75 m -> bottom offset clear of podium/step bases!)
   const piazzaPoly=[
     [-81.20,16.50],[-81.10,20.95],[-79.63,23.90],[-77.36,26.29],[-74.31,27.98],[-70.89,28.64],
     [-68.00,29.80],[11.0,29.8],
@@ -203,7 +203,7 @@ window.buildTimesSquare=detail=>{
     [51.5,2.4],[59.4,2.4],[59.3,-6.2],[30.3,-33.0],
     [-49.2,-31.9],[-69.7,-5.3]
   ];
-  slab(ground,piazzaStone,piazzaPoly,0.0,Y.deck);
+  slab(ground,piazzaStone,piazzaPoly,-0.04,Y.deck+0.04);
 
   // Sweeping Curved Concentric Granite Entrance Steps around Russell St / Matheson St corner (12.jpg!)
   // Steps cleanly outward from piazzaPoly arc (r=11.15 m) to rOuter=14.10 m, keeping all corner traffic signals on flat sidewalk!
@@ -225,10 +225,10 @@ window.buildTimesSquare=detail=>{
     }
     slab(ground,s%2===0?stepGranite:piazzaStone,arcPts,0.0,hStep);
   }
-  // Straight continuous 4-step granite riser strip along Russell St edge of Open Piazza (x = -71..-10, z <= 31.65 m -> flat curb outside!)
+  // Straight continuous 4-step granite riser strip along Russell St edge of Open Piazza (starts at z = 29.83 clear of piazzaPoly!)
   for(let s=0;s<4;s++){
     const hStep=(4-s)*0.15;
-    box(ground,s%2===0?stepGranite:piazzaStone,-39.5,hStep/2,29.85+s*0.50,63.0,hStep,0.54);
+    box(ground,s%2===0?stepGranite:piazzaStone,-39.5,hStep/2,30.08+s*0.50,63.0,hStep,0.50);
   }
 
   // =========================================================================
@@ -726,18 +726,18 @@ window.buildTimesSquare=detail=>{
     rw.panel(base,canopyGlass,-4.8,5.58,1.54,22.8,0.06,2.60);
     // 3/F continuous metallic bronze-grey louvers & high-gloss reflective glass fascia band (05.jpg!)
     rw.panel(body,louverDark,-2.0,11.80,0.12,26.0,2.20,0.18);
-    rw.panel(body,atriumGlass,10.5,14.80,0.14,13.0,2.40,0.14);
+    rw.panel(body,atriumGlass,10.5,14.80,0.165,13.0,2.40,0.09);
     rw.panel(body,louverDark,-5.5,14.80,0.14,18.5,2.40,0.16);
 
     // DEEPLY RECESSED NW SEMICIRCULAR-ARCHED GLASS ATRIUM WINDOW (05.jpg left side!)
     {
       const au=6.8, ay0=18.2, ayS=35.8, aR=4.25;
-      // Deep stepped granite reveal cheeks & architrave hood projecting 0.72 m ahead of dark reflective glazing
-      rw.panel(body,innerDark,au,(ay0+ayS)/2,-0.16,aR*2.0,ayS-ay0,0.28);
-      rw.panel(body,atriumGlass,au,(ay0+ayS)/2,0.02,aR*2.0-0.16,ayS-ay0,0.08);
+      // Deep stepped granite reveal cheeks & architrave hood projecting 0.72 m ahead of dark reflective glazing (non-coplanar with POD_POLY & graniteMid!)
+      rw.panel(body,innerDark,au,(ay0+ayS)/2,-0.14,aR*2.0,ayS-ay0,0.14);
+      rw.panel(body,atriumGlass,au,(ay0+ayS)/2,0.14,aR*2.0-0.16,ayS-ay0,0.04);
       const aSh=new T.Shape(); aSh.absarc(0,0,aR,0,pi,false); aSh.closePath();
       const aM=new T.Mesh(new T.ShapeGeometry(aSh,far?10:24),atriumGlass);
-      aM.position.set(...rw.pt(au,ayS,0.06)); aM.rotation.y=rw.r; body.add(aM);
+      aM.position.set(...rw.pt(au,ayS,0.16)); aM.rotation.y=rw.r; body.add(aM);
       // Deep granite side jambs & stepped semicircular stone architrave rim (05.jpg!)
       rw.panel(body,graniteLight,au-aR-0.52,(ay0+ayS)/2,0.40,1.02,ayS-ay0+0.8,0.84);
       rw.panel(body,graniteLight,au+aR+0.52,(ay0+ayS)/2,0.40,1.02,ayS-ay0+0.8,0.84);
@@ -756,16 +756,16 @@ window.buildTimesSquare=detail=>{
         body.add(mBox);
       }
       if(!far){
-        for(let i=-2;i<=2;i++) rw.panel(body,bronzeDark,au+i*1.55,(ay0+ayS)/2,0.12,0.10,ayS-ay0,0.12);
-        for(let y=ay0+2.5;y<ayS;y+=3.2) rw.panel(body,bronzeDark,au,y,0.12,aR*2,0.10,0.12);
+        for(let i=-2;i<=2;i++) rw.panel(body,bronzeDark,au+i*1.55,(ay0+ayS)/2,0.10,0.10,ayS-ay0,0.22);
+        for(let y=ay0+2.5;y<ayS;y+=3.2) rw.panel(body,bronzeDark,au,y,0.10,aR*2,0.10,0.22);
       }
     }
     // Vertical columns of recessed reflective dark windows & metallic bronze louvers (05/07.jpg!)
     for(const wy of [19.5,24.2,28.9,33.6,38.3,43.0,47.7]){
-      rw.panel(body,atriumGlass,-14.6,wy,0.14,2.4,2.6,0.12);
+      rw.panel(body,atriumGlass,-14.6,wy,0.16,2.4,2.6,0.08);
       rw.panel(body,graniteLight,-14.6,wy-1.4,0.22,2.7,0.22,0.26);
       rw.panel(body,louverDark,-6.2,wy,0.12,9.2,2.1,0.14);
-      rw.panel(body,atriumGlass,14.8,wy,0.14,1.9,2.3,0.12);
+      rw.panel(body,atriumGlass,14.8,wy,0.16,1.9,2.3,0.08);
     }
   }
 
@@ -780,7 +780,7 @@ window.buildTimesSquare=detail=>{
     nw.panel(base,steelMat,0,0.87,0.30,18.7,0.10,0.28);
     for(const s of [-1,1]) nw.panel(base,steelMat,s*9.25,5.08,0.30,0.10,8.52,0.22);
     // 3/F continuous reflective silver-glass horizontal ribbon band + compact metallic louver above (05.jpg!)
-    nw.panel(body,atriumGlass,0,14.80,0.16,18.0,2.35,0.12);
+    nw.panel(body,atriumGlass,0,14.80,0.18,18.0,2.35,0.08);
     nw.panel(body,louverDark,-2.2,17.60,0.14,4.2,1.65,0.14);
     // Upper podium horizontal ribbon windows below Tower Two NW spine (05.jpg!)
     for(const wy of [41.2,45.0,48.8]){
@@ -832,10 +832,10 @@ window.buildTimesSquare=detail=>{
     // Large metallic dark bronze-grey slatted ventilation louver wall directly above CARPARK EXIT (14.jpg!)
     can.panel(body,louverDark,1.8,9.30,0.14,7.6,5.90,0.20);
     // Upper Canal Road East podium: 3F glass ribbon + stacked metallic louvers + SW vertical window column (05/18.jpg!)
-    can.panel(body,atriumGlass,0,14.80,0.14,16.8,2.30,0.12);
+    can.panel(body,atriumGlass,0,14.80,0.16,16.8,2.30,0.08);
     for(const wy of [20.2,25.0,29.8,34.6,39.4,44.2,49.0]){
       can.panel(body,louverDark,-2.8,wy,0.14,6.4,2.45,0.18);
-      can.panel(body,atriumGlass,5.6,wy,0.14,2.6,2.50,0.12);
+      can.panel(body,atriumGlass,5.6,wy,0.16,2.6,2.50,0.08);
       can.panel(body,graniteLight,5.6,wy-1.35,0.20,2.9,0.22,0.24);
     }
   }
@@ -918,12 +918,12 @@ window.buildTimesSquare=detail=>{
       }
     }
     shE.panel(body,louverDark,10.0,8.60,0.16,8.2,3.40,0.20);
-    shE.panel(body,atriumGlass,-1.5,8.60,0.14,12.0,3.20,0.12);
-    shE.panel(body,atriumGlass,-8.5,24.5,0.14,6.4,28.0,0.12);
+    shE.panel(body,atriumGlass,-1.5,8.60,0.16,12.0,3.20,0.08);
+    shE.panel(body,atriumGlass,-8.5,24.5,0.16,6.4,28.0,0.08);
     for(let y=12.5;y<=38.5;y+=4.2){
       if(!far) shE.panel(body,bronzeDark,-8.5,y,0.22,6.4,0.10,0.10);
       for(const wu of [1.0,6.5,12.0]){
-        shE.panel(body,atriumGlass,wu,y,0.12,2.4,2.20,0.10);
+        shE.panel(body,atriumGlass,wu,y,0.145,2.4,2.20,0.05);
         shE.panel(body,graniteLight,wu,y-1.20,0.18,2.7,0.20,0.22);
       }
     }
@@ -944,9 +944,9 @@ window.buildTimesSquare=detail=>{
       matEdge.panel(base,graniteMain, cu,8.02,0.64,3.2,0.58,1.10);
     }
     // Deeply recessed pale-stone service doorway with shadowed reveal, pale painted steel door & top bronze louver (16.jpg center!)
-    matEdge.panel(base,graniteMid,-9.2,2.35,0.02,2.60,4.65,0.52);
+    matEdge.panel(base,graniteMid,-9.2,2.35,0.06,2.60,4.65,0.52);
     matEdge.panel(base,creamPlinth,-9.2,1.65,-0.16,2.15,3.20,0.16);
-    matEdge.panel(base,bronzeDark,-9.2,1.65,-0.06,2.18,0.05,0.05);
+    matEdge.panel(base,bronzeDark,-9.2,1.65,-0.04,2.18,0.05,0.05);
     matEdge.panel(base,louverDark,-9.2,3.88,0.14,2.15,1.15,0.14);
 
     // Warmly illuminated luxury fashion display vitrine right of service door — slim 0.075 m bronze trim (photoreal showcase in details.js! 16.jpg!)
@@ -974,11 +974,11 @@ window.buildTimesSquare=detail=>{
     matEdge.panel(base,chromeTrim,-13.26,1.38,0.46,0.03,0.72,0.04);
 
     // Upper Matheson St 2F–9F facade articulation: clean continuous reflective 2F window (NO thick black bar!) & bronze louvers (16.jpg!)
-    matEdge.panel(body,atriumGlass,-12.5,9.50,0.14,5.2,3.60,0.12);
+    matEdge.panel(body,atriumGlass,-12.5,9.50,0.16,5.2,3.60,0.08);
     matEdge.panel(body,louverDark,-4.8,9.50,0.14,5.8,3.10,0.16);
     for(let y=15.5;y<=37.5;y+=4.2){
       for(const wu of [-11.5,-4.5,2.5]){
-        matEdge.panel(body,atriumGlass,wu,y,0.12,3.4,2.20,0.10);
+        matEdge.panel(body,atriumGlass,wu,y,0.145,3.4,2.20,0.05);
         matEdge.panel(body,graniteLight,wu,y-1.20,0.18,3.6,0.20,0.22);
       }
     }
@@ -1070,7 +1070,7 @@ window.buildTimesSquare=detail=>{
         const spineU=isT2SWSpine?-3.0:0.0;
         const spineY0=isT2SWSpine?28.6:(isT2NWSpine?54.0:122.0);
         const spineArchY=yRoof-7.6;
-        e.panel(body,atriumGlass,spineU,(spineY0+spineArchY)/2,0.16,spineW,spineArchY-spineY0,0.12);
+        e.panel(body,atriumGlass,spineU,(spineY0+spineArchY)/2,0.18,spineW,spineArchY-spineY0,0.08);
         const aShape=new T.Shape();
         aShape.absarc(0,0,spineW/2,0,pi,false);
         aShape.closePath();
@@ -1104,12 +1104,12 @@ window.buildTimesSquare=detail=>{
               retM.position.set(pRet[0],pRet[1],pRet[2]); retM.rotation.y=e.r; body.add(retM);
               if(!far){
                 for(let gy=y0+3.35;gy<y1-1.0;gy+=3.35){
-                  const pm=e.pt(retX-0.05,gy,depth/2);
+                  const pm=e.pt(retX-0.085,gy,depth/2);
                   const hm=new T.Mesh(new T.BoxGeometry(0.08,0.11,depth-0.20),bronzeDark);
                   hm.position.set(pm[0],pm[1],pm[2]); hm.rotation.y=e.r; body.add(hm);
                 }
                 for(let gz=1.4;gz<depth-0.6;gz+=1.7){
-                  const pm=e.pt(retX-0.05,(y0+y1)/2,gz);
+                  const pm=e.pt(retX-0.085,(y0+y1)/2,gz);
                   const vm=new T.Mesh(new T.BoxGeometry(0.08,y1-y0,0.09),bronzeDark);
                   vm.position.set(pm[0],pm[1],pm[2]); vm.rotation.y=e.r; body.add(vm);
                 }
@@ -1153,7 +1153,7 @@ window.buildTimesSquare=detail=>{
       // Tall gleaming reflective curtain glass wrap on Tower One +Z piazza corner above showcase (01/03/15.jpg!)
       if(isT1FrontGlass){
         const gY0=25.5, gY1=64.0;
-        e.panel(body,atriumGlass,0,(gY0+gY1)/2,0.14,e.w-2.2,gY1-gY0,0.12);
+        e.panel(body,atriumGlass,0,(gY0+gY1)/2,0.16,e.w-2.2,gY1-gY0,0.08);
         for(let y=gY0;y<=gY1;y+=3.35) e.panel(body,bronzeDark,0,y,0.22,e.w-2.2,0.10,0.10);
         const nM=Math.max(2,Math.floor((e.w-2.2)/2.2));
         for(let k=0;k<=nM;k++){
@@ -1187,12 +1187,12 @@ window.buildTimesSquare=detail=>{
           if(sideL>1.1){
             const suL=-e.w/2+1.0+sideL/2;
             e.panel(body,towerGlass,suL,y+flH*0.50,0.10,sideL,winH,0.10);
-            if(!far && rngW()<0.26) e.panel(body,nightWinMat,suL+(rngW()-.5)*sideL*0.3,y+flH*0.50,0.15,sideL*0.42,winH-0.22,0.04);
+            if(!far && rngW()<0.26) e.panel(body,nightWinMat,suL+(rngW()-.5)*sideL*0.3,y+flH*0.50,0.18,sideL*0.42,winH-0.22,0.03);
           }
           if(sideR>1.1 && !(isT2SWSpine && y<92.5)){
             const suR=e.w/2-1.0-sideR/2;
             e.panel(body,towerGlass,suR,y+flH*0.50,0.10,sideR,winH,0.10);
-            if(!far && rngW()<0.26) e.panel(body,nightWinMat,suR+(rngW()-.5)*sideR*0.3,y+flH*0.50,0.15,sideR*0.42,winH-0.22,0.04);
+            if(!far && rngW()<0.26) e.panel(body,nightWinMat,suR+(rngW()-.5)*sideR*0.3,y+flH*0.50,0.18,sideR*0.42,winH-0.22,0.03);
           }
         }else{
           const rw=isT1NEPier?(e.w-3.6):stripW;
@@ -1203,16 +1203,15 @@ window.buildTimesSquare=detail=>{
             for(let b=0;b<nLit;b++){
               if(rngW()<0.32){
                 const bu=(rngW()-0.5)*(rw-3.6);
-                e.panel(body,nightWinMat,bu,y+flH*0.50,0.15,3.0+rngW()*3.0,winH-0.24,0.04);
+                e.panel(body,nightWinMat,bu,y+flH*0.50,0.18,3.0+rngW()*3.0,winH-0.24,0.03);
               }
             }
           }
         }
       }
 
-      // Mid-tower recessed metallic bronze-grey refuge/mechanical louvers ONLY inside window bay width!
-      // (NEVER slices across vertical granite corner piers! Verified in 15.jpg & 18.jpg!)
-      if(!isCornerShort){
+      // Mid-tower recessed metallic bronze-grey refuge/mechanical louvers ONLY inside window bay width (skip continuous glass inner wall!)
+      if(!isCornerShort && !isT1InnerGlass){
         const refW=isT1NEPier?(e.w-3.8):(e.w-2.6);
         e.panel(body,louverDark,0,(yRefBot+yRefTop)/2,0.10,refW,yRefTop-yRefBot-0.25,0.16);
       }
@@ -1249,20 +1248,20 @@ window.buildTimesSquare=detail=>{
         e.panel(base,shopGlass,0,7.25,0.28,12.8,1.38,0.04);
         // Projecting stepped dark-bronze & gold bezel frame for tall portrait editorial lightbox (w=6.8 m × h=11.0 m, 03/12.jpg!)
         e.panel(base,bronzeDark,0,19.50,0.22,7.10,11.30,0.38);
-        e.panel(base,bronzeGold,0,19.50,0.38,6.72,10.92,0.10);
+        e.panel(base,bronzeGold,0,19.50,0.42,6.72,10.92,0.08);
       }
 
       // CLEAN FLUSH GRANITE CROWN PARAPET — NO continuous chunky solid black roof belt! (15.jpg & 18.jpg!)
       const cH=yTop-yRoof;
-      e.panel(roof,graniteMain,0,yRoof+cH/2,0.04,e.w+0.12,cH,0.88);
-      // Narrow recessed metallic bronze-grey mechanical louver bay ONLY on major wide faces (inset well inside piers!)
+      e.panel(roof,graniteMain,0,yRoof+(cH-0.08)/2,0.02,e.w+0.12,cH-0.08,0.84);
+      // Narrow recessed metallic bronze-grey mechanical louver bay ONLY on major wide faces (proud clear of parapet face!)
       if(!isCornerShort && e.w>14.0 && !isT1NEPier){
-        e.panel(roof,louverDark,0,yRoof+cH*0.56,0.42,e.w-5.2,cH*0.36,0.12);
+        e.panel(roof,louverDark,0,yRoof+cH*0.56,0.49,e.w-5.2,cH*0.36,0.10);
       }
-      // Crisp light-granite horizontal parapet cornice ledges & night crown trim
+      // Crisp light-granite horizontal parapet cornice ledges & night crown trim (non-coplanar with graniteMain!)
       e.panel(roof,graniteLight,0,yRoof+0.30,0.22,e.w+0.32,0.50,0.94);
       e.panel(roof,graniteLight,0,yTop-0.38,0.24,e.w+0.40,0.76,1.00);
-      e.panel(roof,crownGlowMat,0,yTop-1.05,0.50,e.w+0.36,0.40,0.24);
+      e.panel(roof,crownGlowMat,0,yTop-1.05,0.52,e.w+0.36,0.40,0.20);
     });
 
     const wellY=yRoof+2.40;

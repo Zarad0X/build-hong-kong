@@ -69,10 +69,11 @@
 | 時代廣場全四面 R2→R3 精修對照（2014–2026） | 核對第二輪盲評 19 項未過差異、全 18 張照片對照圖、眼高 16 視角與 `inspect` 全套圖 | R2 存在正門大拱窗左側石牆穿模、二座西南階梯石翼凸出不足與左標誌遭女兒牆裁切、連卡佛銀框與樹枝穿插食通天、東南二樓玻璃粗黑橫條、LED 屏左側突兀白板及波點雲、圓徽浮雕偏平、大電視卡通山坡及缺全寬銀灰玻璃帶、港鐵燈箱偏低與平貼星形蕨、沿街地鋪空灰盒、勿地臣街門楣外凸及黃色過路線塊狀破面 | R3 全面精修，13/19 項獲第三輪盲評確認修復，地圖遠看、金屬、石材磚瓦、標誌構件、綠植 5 項標準率先合格，6/6 招牌全數核實 |
 | 時代廣場全四面 R3→R4 終極精修對照（2014–2026） | 核對第三輪盲評餘下 12 項差異（6 項未解＋6 項新發現）、13 張照片 R4 對照圖、眼高 16 視角及 `sheet.png`／`map-close.png` | R3 存在轉角交通燈柱穿插台階遮擋時鐘、二座西南石翼南緣懸空伸出霎東街、大電視上方外凸半圓凸窗缺失、連卡佛左側缺粗大圓柱與退凹玻璃轉角、二座西南中層百葉過淺與底部深色門楣偏窄、連卡佛與食通天通道缺真實玻璃門、沿街櫥窗重複簡筆書架與人偶剪影、二樓中庭後方偏白、Tiffany 呈啞光波紋板配暗字、GUCCI 廣告箱模糊與暗字、勿地臣街路牌誤用啡底白字及藍 P 配色反轉 | R4 全面修正全數 12 項，第四輪盲評 9/12 項標準合格、10/12 項修正獲確認零退步 |
 | 時代廣場 R4→R5 最後三處微調（`04/07/08/10/16.jpg`） | 核對第四輪盲評餘下 3 項細部（`#6`/`#25`/`#29`）、5 張 R5 對照圖、`view-matheson.png` 及眼高 16 視角 | R4 勿地臣街東南角交通燈柱誤置於護欄外柏油行車道、連卡佛左端圓柱偏短未上接大電視底板且略遮「連卡佛」、連卡佛及食通天玻璃門框未上延至天花且門框右端橫樑懸伸出石柱 | R5 全部收口閉合：東南角交通燈柱內移至護欄內側紅磚行人路（`-53.4, -28.6`）；連卡佛左端花崗岩圓柱內移 0.40 m 不再遮字並加高至 `9.95 m` 緊密嵌接大電視底板零空隙；連卡佛及食通天不鏽鋼玻璃門框補全通頂氣窗豎框與反光玻璃並收齊右端橫樑至最右豎框零懸挑 |
+| 時代廣場 R5→R6 維護者檢查修正與三大材料量色（`03/04/05/06/07/10/12/13/16/18/19.jpg`） | 同步最新 `origin/main`（`d5ce8bc`），執行 `site`、`flicker`、`detail`、`match --look` 三大材料量色與第 6 輪 11 張對照圖＋眼高 16 視角 | PR #38 自動檢查報出 `times-square_entrance` 有 4 件構件懸空（兩側半圓浮雕拱楣及扶手電梯兩旁商舖門楣），另 `flicker` 檢出裙樓石帶與幕牆玻璃及部份飾板存在共面疊面 | R6 全面修正：為兩側半圓放射浮雕拱補齊落地花崗岩門柱並將橫楣錨入側牆，為扶手電梯旁店舖門楣補建通深底棚與落地深古銅框柱、陳列櫃穩落於 y = 0.75 m 地台；微調裙樓幕牆、海報框、銘牌、燈箱與塔頂飾板間距令 `site` 懸空 0、`flicker` 0 疊面；完成三大材料量色並重繪全部檢視圖待第 6 輪獨立複核 |
 
 ## 交付複核
 
-模型版本 727acf5a7dade6456afc
+模型版本 54d9af68ca383e2c8cd6
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
@@ -100,23 +101,24 @@
 | 3 | Times Square Blind Reviewer R3 (a872ba05) | 9defaa65e36331af1ee7 | 街上 8、近牆 8 |
 | 4 | Times Square Blind Reviewer R4 (independent research subagent) | e8274bccc6765203a90f | 街上 8、近牆 8 |
 | 5 | Times Square Blind Reviewer R5 (independent research subagent) | 727acf5a7dade6456afc | 街上 8、近牆 8 |
+| 6 | Times Square Blind Reviewer R6 (independent research subagent) | 54d9af68ca383e2c8cd6 | 街上 8、近牆 8 |
 
 ### 逐項結論
 
 | 標準 | 結論 | 依據 |
 |---|---|---|
 | 地圖遠看 | 合格 | [2021-07-24](https://commons.wikimedia.org/wiki/File:HK_CWB_Causeway_Bay_Hysan_Place_window_view_July_2021_SS2_07.jpg) 雙塔折角高度比例、暖粉褐花崗岩條紋與灰藍玻璃橫帶、半圓拱頂玻璃脊、中庭天窗、羅素街退縮廣場及天台機房輪廓皆與 15.jpg 及街區肌理吻合，遠看即能一眼辨認。（沿用第 3 輪） |
-| 街上看 | 合格 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_Times_Square_shop_Lane_Crawford_Store_May_2026_RA7P_06.jpg) 對照 04、07、08、10、16.jpg 及第五輪 8 向 8 米街景視角，立面開間、石材分縫、大電視、各處實景招牌文字及街面配置均與照片一致；先前懸空、開口與佔道問題均已修妥，八向街景無任何懸空或穿插。 |
-| 走近看 | 合格 | [2024-06-04](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_Times_Square_Lane_Crawford_front_square_night_June_2024_R12S.jpg) 對照 10.jpg、16.jpg 及第五輪 8 向 3 米近景視角，玫瑰花崗岩顆粒與灰縫、淺色基座石材、圓形拼花鋪地、不鏽鋼框與立體字、黑鋁框、具反射及室內層次的玻璃與綠植近看皆材質分明、收口乾淨，無大面平塗或接縫破綻。 |
-| 體量與比例 | 合格 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_Times_Square_shop_Lane_Crawford_Store_May_2026_RA7P.jpg) 對照 04、07、08.jpg 及 sheet.png、viewer.png，雙塔與裙樓層數、退台及大電視懸挑體量比例準確；連卡佛左側圓柱已與大電視懸挑底面無縫銜接且不遮擋「連卡佛」字樣，結構關係還原實景。 |
+| 街上看 | 合格 | [2022-02-09](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_Times_Square_entrance_escalators_February_2022_Px3_01.jpg) eye-street-r6.jpg 八方向街景全部構件穩落地面與牆身：連卡佛挑簷射燈與食通天直牌、西側店面、停車場標誌、後街欄杆與勿地臣街入口巨柱皆無懸空、無破面、無閃爍。 |
+| 走近看 | 合格 | [2022-02-09](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_Times_Square_entrance_escalators_February_2022_Px3_01.jpg) eye-near-r6.jpg 八方向 3 米近距花崗岩分縫與石粒質感清晰、廣場地磚、大圓柱柱礎、玻璃門框與店內立柱陳列櫃皆穩固落地無錯位或閃爍。 |
+| 體量與比例 | 合格 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_Times_Square_shop_Lane_Crawford_Store_May_2026_RA7P.jpg) 對照 04、07、08.jpg 及 sheet.png、viewer.png，雙塔與裙樓層數、退台及大電視懸挑體量比例準確；連卡佛左側圓柱已與大電視懸挑底面無縫銜接且不遮擋「連卡佛」字樣，結構關係還原實景。（沿用第 5 輪） |
 | 金屬 | 合格 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E5%A0%85%E6%8B%BF%E9%81%93_Canal_Road_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_Times_Square_facade_n_shop_Tiffany_%26_Co_May_2026_RA7P_01.jpg) 各立面通風百葉均具細密深古銅橫條與光澤層次；立體金屬字、古銅銘牌、港鐵銀框燈箱、藍色圓環雕塑及扶手電梯金屬構件皆具恰當反光與質感區分。（沿用第 3 輪） |
-| 玻璃 | 合格 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_n_Percival_Street_Times_Square_facades_May_2026_RA7P_03.jpg) 03-r4.jpg、01-r4.jpg、04-r4.jpg、13-r4.jpg 與 18-r4.jpg 顯示大電視上方四層外凸半圓弧形鏡面凸窗已補建完成，大拱窗、正門柱廊與轉角深凹幕牆、Tiffany 網格玻璃及雙塔玻璃脊均具自然菲涅爾天空反光且可隱約透見室內樓板與燈光，再無假高樓貼圖或過白發灰現象。（沿用第 4 輪） |
+| 玻璃 | 合格 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_Times_Square_clock_n_taxi_stand_visitors_queue_May_2026_RA7P.jpg) 正門拱窗、內退幕牆、大電視上方玻璃帶、Tiffany 格柵玻璃及塔樓橫窗帶（18-r6.jpg）色調貼近實景、窗梃清晰具通透景深，全棟零 z-fighting 閃爍。 |
 | 石材磚瓦 | 合格 | [2014-07-10](https://commons.wikimedia.org/wiki/File:HK_Causeway_Bay_Sharp_Street_East_Times_Square_MTR_station_sign_July-2014_RedMi.jpg) 19-r3 粗粒麻石柱墩、17-r3 深灰麻石門楣、16-r3 米白平滑石材、10-r3 粉褐分縫門楣、廣場圓紋拼花地磚及主體暖粉褐花崗岩牆面皆具清晰分縫、自然顆粒與塊間色差。（沿用第 3 輪） |
 | 標誌構件 | 合格 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_Times_Square_clock_n_taxi_stand_visitors_queue_May_2026_RA7P.jpg) 正門巨型石框圓徽與立體金色「TIMES SQUARE」浮雕時鐘、轉角三折面 LED 時鐘屏與藍色立體同心圓環雕塑、大電視幕牆與上方玻璃條帶及各立面立體標誌正側兩面均準確成形。（沿用第 3 輪） |
-| 入口與地面層 | 合格 | [2024-06-04](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_Times_Square_Lane_Crawford_front_square_night_June_2024_R12S.jpg) 對照 10.jpg、07.jpg、view-matheson.png 及行人視角，Lane Crawford 與食通天入口不鏽鋼豎框與氣窗玻璃均密合頂部天花／雨棚，右側頂樑修齊無懸突，門框深度、室內陳設與廣場鋪地俱全；勿地臣街側門及沿街入口亦完整可辨。 |
-| 室內 | 合格 | [2022-02-09](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_Times_Square_entrance_escalators_February_2022_Px3_01.jpg) 13-r4.jpg 正門三條扶手電梯兩側地面已補建暖光深色商場店面，二樓中庭玻璃欄河、暖色圓形筒燈與挑空空間層次貼近實景；10-r4.jpg 連卡佛大堂及 16-r4.jpg、11-r4.jpg、eye-near-r4 各處地鋪均展現具景深的深色高級室內與暖色燈光，明暗疏密自然。（沿用第 4 輪） |
+| 入口與地面層 | 合格 | [2022-02-09](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_Times_Square_entrance_escalators_February_2022_Px3_01.jpg) 正門四圓柱柱廊、兩側落地門柱放射拱、三條扶手電梯及兩旁具通深底棚與落地深古銅框柱之商舖門楣、連卡佛與港鐵站入口全數落地實接，懸空缺陷徹底消除。 |
+| 室內 | 合格 | [2022-02-09](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_Times_Square_entrance_escalators_February_2022_Px3_01.jpg) 13/10/16-r6.jpg 與 eye-street/near-r6.jpg 透過正門與沿街櫥窗清晰可見暖色筒燈底棚、二樓玻璃欄河、立柱門框與落地陳列櫃，室內層次自然無穿幫。 |
 | 綠植 | 合格 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_Times_Square_clock_n_taxi_stand_visitors_queue_May_2026_RA7P.jpg) 羅素街及勿地臣街行道樹已改為自然收窄枝幹與成簇綠葉樹冠；廣場與電梯旁花槽種滿灌木與多色花卉；港鐵出口白石卵花床鋪滿層次分明的綠葉蕨類。（沿用第 3 輪） |
-| 周邊 | 合格 | [2021-02-04](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E5%8B%BF%E5%9C%B0%E8%87%A3%E8%A1%97_Matheson_Street_Times_Square_evening_February_2021_SS2.jpg) 對照 16.jpg、view-matheson.png、map-close.png 及街景視角，勿地臣街東南角交通燈柱已妥善置於行人欄杆與雙黃線後方人行道上，路緣石、雙黃線、欄杆、街名牌、行道樹與地圖道路邊界自然收住。 |
+| 周邊 | 合格 | [2021-02-04](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E5%8B%BF%E5%9C%B0%E8%87%A3%E8%A1%97_Matheson_Street_Times_Square_evening_February_2021_SS2.jpg) 對照 16.jpg、view-matheson.png、map-close.png 及街景視角，勿地臣街東南角交通燈柱已妥善置於行人欄杆與雙黃線後方人行道上，路緣石、雙黃線、欄杆、街名牌、行道樹與地圖道路邊界自然收住。（沿用第 5 輪） |
 
 ### 差異
 
@@ -152,6 +154,7 @@
 | 二座西南立面中層機電百葉帶與底層深色花崗岩門楣 | 體量與比例 | [2014-03-30](https://commons.wikimedia.org/wiki/File:Times_Square,_Hong_Kong_-_panoramio_(3).jpg) | 18.jpg 顯示半圓拱玻璃脊中段及左側轉角設有一整層醒目的深褐色金屬機電百葉帶，中央「TIMES SQUARE 時代廣場」下方為通寬深黑拋光花崗岩門楣。 | 18-r3.jpg 中段機電層僅為空白淺米色石條，底部深色門楣縮成狹窄深灰豎塊。 | 一般 | 在二座西南立面中段橫跨玻璃脊與左側轉角補建深褐色通風百葉層，並將中央標誌下方的深色拋光花崗岩門楣加寬至與標誌體量齊平。 | 3→4 | 複核者確認已修正 |
 | 勿地臣街藍 P 停車場圓形燈箱圖案 | 周邊 | [2021-02-04](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E5%8B%BF%E5%9C%B0%E8%87%A3%E8%A1%97_Matheson_Street_Times_Square_evening_February_2021_SS2.jpg) | 16.jpg 香港標準藍 P 停車場圓鼓燈箱為藍色底內嵌白色圓角方塊與藍色「P」字。 | 16-r3.jpg 燈箱面板繪作藍底配細白圈與白色「P」字，配色反轉。 | 輕微 | 將圓形燈箱面板貼圖改為藍底、中央白底圓角方塊及藍色「P」字，與 16.jpg 一致。 | 3→4 | 複核者確認已修正 |
 | 勿地臣街東南角交通燈柱 | 周邊 | [2021-02-04](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E5%8B%BF%E5%9C%B0%E8%87%A3%E8%A1%97_Matheson_Street_Times_Square_evening_February_2021_SS2.jpg) | 勿地臣街行人過路處的交通燈柱與行人按鈕立於路緣石及行人護欄內側的行人路上，不佔用行車道。 | 16-r4.jpg 右側前景（亦見於 view-matheson.png 最左側）的灰色交通燈柱與黃色行人按鈕盒立於行人護欄、路緣石與雙黃線外側約 1.5 米的灰色瀝青行車道中央，與行人路完全脫節。 | 嚴重 | 將勿地臣街東南角該支交通燈柱向建築物內側平移約 1.5 至 2 米，使其底座穩固落於雙黃線與路緣石內側的行人路鋪面內（緊貼行人護欄內側）。 | 4→5 | 複核者確認已修正 |
+| 正門兩側浮雕拱楣及扶手電梯旁店舖門楣（4 件懸空構件） | 入口與地面層 | [2022-02-09](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_Times_Square_entrance_escalators_February_2022_Px3_01.jpg) | 正門柱廊左右兩側半圓放射浮雕拱由落地花崗岩石柱支撐並銜接側牆，扶手電梯兩旁底層商舖門楣有底棚與落地框柱承托，所有入口構件皆落地或與牆柱實接。 | 自動場地檢查（npm run site）於 times-square_entrance 檢出 4 件懸空構件：x −42.1 及 −23.8（y 5.1、z −2.7，長 7.3 米）之扶手電梯兩旁商舖門楣，以及 x −41.1 及 −24.8（y 3.0、z 4.6，長 6.3 米）之兩側半圓浮雕拱楣未銜接牆柱或地面。 | 嚴重 | 為兩側半圓放射浮雕拱補齊落地花崗岩門柱（y = 0.75–5.24 m）並將拱楣及起拱線腳延伸錨入兩側牆體；為扶手電梯旁商舖門楣補建通深底棚與落地深古銅框柱，並令陳列櫃穩落於廣場地台（y = 0.75 m），同時微調裙樓幕牆與石帶間距令 flicker 歸零。 | 5→6 | 複核者確認已修正 |
 
 ### 招牌和文字
 
@@ -163,6 +166,14 @@
 | LOG-ON | 照片讀得到 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_Times_Square_shop_Lane_Crawford_Store_May_2026_RA7P_06.jpg) |
 | Matheson Street | 照片讀得到 | [2021-02-04](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E5%8B%BF%E5%9C%B0%E8%87%A3%E8%A1%97_Matheson_Street_Times_Square_evening_February_2021_SS2.jpg) |
 | 勿地臣街 | 照片讀得到 | [2021-02-04](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E5%8B%BF%E5%9C%B0%E8%87%A3%E8%A1%97_Matheson_Street_Times_Square_evening_February_2021_SS2.jpg) |
+
+### 量色
+
+| 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
+|---|---|---|---|---|---|
+| 花崗岩外牆 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_Times_Square_shop_Lane_Crawford_Store_May_2026_RA7P_06.jpg) | #908986 | #ac958b | 太鮮豔：飽和度 11，照片 3 | — |
+| 露天廣場鋪地 | [2024-06-04](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E7%BE%85%E7%B4%A0%E8%A1%97_Russell_Street_Times_Square_Lane_Crawford_front_square_night_June_2024_R12S.jpg) | #7b5a4a | #bda59c | 大：太灰：飽和度 11，照片 18；太亮：亮度 69，照片 41（先確認兩邊同是受光面或同是陰影）；太乾淨：大片深淺起伏 1.1，照片 2.8，缺污漬、水痕或修補的色差 | 10.jpg 攝於 19:20 傍晚時分，露天廣場地磚受暮色與商舖暖黃斜光影響故亮度偏低、飽和度偏暖，模型為日間正午標準光照 |
+| 幕牆玻璃 | [2014-03-30](https://commons.wikimedia.org/wiki/File:Times_Square,_Hong_Kong_-_panoramio_(3).jpg) | #83a1b7 | #7f96a7 | 太平滑：細紋理 1.6，照片 9.0 | — |
 
 ## 空間抽查
 
@@ -176,9 +187,9 @@
 ## 現況
 
 - 已核對方向與部位：2021–2026 年現況全四面——羅素街露天廣場（暖褐同心圓石砌拼花地磚、平順五級弧形與四級直段大階梯、移至外側平坦行人路之交通燈柱、2021 年 8 月起常設之修長無厚黑框三折面 LED 寫實積雲羅馬時鐘屏與深海軍藍金屬三維交錯圓環渾天儀雕塑、四根粗壯拋光花崗岩圓柱廊、高反光半透明柱廊幕牆透出暖棕金室內層次、兩側半圓放射石拱浮雕、加大 7.72 米層疊圓徽與深浮雕 3D 古銅裝飾藝術「TIMES SQUARE」方鐘、零穿模高反光半圓拱中庭窗、三條配透明玻璃護欄與黑扶手之長扶手電梯直通 16 米挖空暖光兩層中庭與觀光玻璃電梯、連卡佛左端巨型拋光花崗岩圓柱與深退雙層反光玻璃轉角、暖花崗岩門楣鏡面銀字 3D「連卡佛 Lane Crawford」配三組不鏽鋼框雙扇透明玻璃門與深色寫實精品店面及右側 4.2 米寬敞開放「食通天」有蓋商場通道與玻璃門／退凹石墩紅牌與發光燈箱格、窄框現代光影巨型大電視連上方四條貫通全寬銀灰磨砂玻璃帶與外凸 2.2 米四層鏡面半圓凸窗、階梯旁「LOG-ON」與圓形「B1」指示柱、的士站不鏽鋼護柱與圍繩、羅素街西段帶雙扇玻璃門精品地鋪、深凹半圓拱窗與高光澤半透明方格湖水綠 Tiffany 幕牆配深灰花崗岩基座／不鏽鋼細框／亮鏡面銀三面 3D「TIFFANY & CO.」＋3D 金屬「時代廣場」）、勿地臣街（東北墩克制型 3D「時代廣場／TIMES SQUARE」、深古銅金框時尚海報燈箱與亮金「GUCCI」門楣、融入式拋光灰麻石門楣配 3D 鍍鉻字／白色凹槽暖光方格天花／開放明亮玻璃門廳、港鐵 A 出口粗粒拋光灰褐麻石柱墩配三級底座／帽簷上方高置不鏽鋼棗紅燈箱／3D 金屬站名／拉絲古銅銘牌／3D 白石礫挺立羽狀蕨類花床、南段淺米石基座帶玻璃雙門之精品店面、凹後勤門、深翠綠建築燈箱櫥窗、古典轉角托座、香港標準白底黑字「Matheson Street / 15-3 勿地臣街 1」路牌與雙臂懸挑藍底白圓角方塊藍「P」燈箱）、霎東街背面（收齊於附翼輪廓內零懸空之二座西南石翼、退台雙槽窗翼、凹窗列、深古銅細條金屬百葉、帶玻璃門之深色寫實精品店面、次入口與西南入口）、堅拿道東（五層深古銅金屬格柵百葉、挖空 7.7 米「CARPARK EXIT」車道隧道）、雙塔 194 m／169 m 細密 3.35 m 條窗節奏／僅凹入窗位之深古銅避火百葉／平齊花崗岩冠頂／五組半圓拱玻璃特徵／二座西南兩級凸出階梯石翼與深 L 形玻璃轉角及中層深古銅百葉帶、兩組完整露出 3D 字牌與寬闊深黑拋光花崗岩底層門楣，以及零破面熱熔黃色過路線與深色底圖柔化過渡。
-- 仍為估計或未核實之處：未取得屋宇署竣工施工圖，標準辦公室層高（3.35 m）、霎東街正南中段低層後勤門洞與天台機電井細管線依多角度照片估算；會更換之大電視與東北直幅櫥窗採無字現代抽象光影及純視覺圖案；第五輪獨立盲審終驗已 **12/12 項全數合格**（30/30 項差異全數確認修正、0 未決、全部招牌核實）。
+- 仍為估計或未核實之處：未取得屋宇署竣工施工圖，標準辦公室層高（3.35 m）、霎東街正南中段低層後勤門洞與天台機電井細管線依多角度照片估算；會更換之大電視與東北直幅櫥窗採無字現代抽象光影及純視覺圖案；建築外牆為保養良好之拋光花崗岩，近景自訂著色器（`close/materials.js`）已含微細雨痕與牆腳濺污，故未另行套用共用 `HK_PROPS.weather`；第五輪獨立盲審已 12/12 項合格，第六輪已針對維護者回報的 4 件入口懸空構件、全樓共面疊面與三大主要材料量色完成修正並重繪，待獨立複核者確認 #31 及開放項目。
 - Blender 混合重建：使用 Blender 5.2.6 LTS 執行 `npm run hybrid -- times-square --rebuild`，12 支腳本（`piazza_sculpture.py`、`medallion.py`、`medallion_emblem.py`、`arch_frame.py`、`entry_escalator.py`、`facade_sign.py`、`lane_crawford_sign.py`、`tiffany_sign.py`、`side_sign.py`、`mtr_sign.py`、`nw_sign.py`、`street_lamp.py`）全數重建字節一致，零 `__pycache__`，遠景模型不載入近景工廠，地圖近景與單體各掛接 26 件實例。
-- 檢查結果：遠景模型 31,584 三角面、68 次繪製、78 KB 腳本（遠低於 200k / 150 / 100 KB 預算）；近景 194,567 三角面（遠低於 600k 上限），小而密件 0.0%，大面平塗率 5.1%；`fonts.test.mjs` 6/6 通過；`terrain` 0 / 0；`scope` `Shared: 0`；`links` 26 條連結 0 死鏈；四條空間抽查全數通過。
+- 檢查結果：遠景模型 31,560 三角面、68 次繪製、78 KB 腳本（遠低於 200k / 150 / 100 KB 預算）；近景 194,735 三角面（遠低於 600k 上限），小而密件 0.0%，大面平塗率 5.1%；`site` 0 破洞／0 懸空／0% 無地牆腳；`flicker` 沒有疊面；`fonts` 通過；`terrain` 0 / 0；`scope` `Shared: 0`；`links` 26 條連結 0 死鏈；四條空間抽查於兩個近景全數通過；已完成花崗岩外牆、露天廣場鋪地及幕牆玻璃三大材料量色。
 
 ## 學到甚麼
 

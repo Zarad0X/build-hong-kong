@@ -7,7 +7,8 @@ import path from "node:path";
 import {pathToFileURL} from "node:url";
 import {spawnSync} from "node:child_process";
 import {loadRegistry,root,source} from "./registry.mjs";
-import {section,rows} from "./notes.mjs";
+import {section,rows} from "./plan.mjs";
+import {hasSheet,needsBlender} from "./plan.mjs";
 import {atlasContext,definedBy} from "./sandbox.mjs";
 
 const read=file=>readFile(path.join(root,file),"utf8");
@@ -36,7 +37,13 @@ export function plan(place,text,unchanged){
   const block=section(text,title);
   if(block===null&&unchanged)return null;
   const list=rows(block??"");
-  assert(list.length,`Missing ## ${title}. Copy the table in studio/templates/landmark.md. See studio/HYBRID.md.`);
+  // With a feature sheet the method is a column of it; only parts made in Blender are listed here as well.
+  if(hasSheet(text)&&!list.length){
+    const sculpted=needsBlender(text);
+    assert(!sculpted.length,`Made in Blender according to 特徵表 but not in ## ${title}: ${sculpted.join("、")}. See studio/PLAYBOOK.md「Blender 構件」.`);
+    return [];
+  }
+  assert(list.length,`Missing ## ${title}. Copy the table in studio/templates/landmark.md. See studio/PLAYBOOK.md「Blender 構件」.`);
   const parts=list.map((cells,index)=>{
     const [part,form,method,url,reason,recipe,asset,factory,view,result]=cells;
     const at=`${title} row ${index+1}`;
@@ -54,7 +61,7 @@ export function plan(place,text,unchanged){
     }
     return {part,method,recipe,asset,factory};
   });
-  assert(parts.some(p=>p.method!=="material"),"A finish alone cannot stand in for the signature detail.");
+  assert(hasSheet(text)||parts.some(p=>p.method!=="material"),"A finish alone cannot stand in for the signature detail.");
   return parts;
 }
 
@@ -263,7 +270,7 @@ export async function checkAll(places){
   let reviewed=0;
   for(const place of places){
     try{if(await checkHybrid(place))reviewed++;}
-    catch(err){throw new Error(place.id+": "+err.message+" See studio/HYBRID.md.");}
+    catch(err){throw new Error(place.id+": "+err.message+" See studio/PLAYBOOK.md「Blender 構件」.");}
   }
   return reviewed;
 }
@@ -274,7 +281,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     const place=(await loadRegistry()).find(p=>p.id===id);
     assert(place&&(!args.length||args.length===1&&args[0]==="--rebuild"),"Usage: npm run hybrid -- <id> [--rebuild]");
     const result=await checkHybrid(place,{rebuild:args.includes("--rebuild")});
-    if(!result)console.log(id+": unchanged legacy scripts, no reviewed method table. See studio/HYBRID.md before refining.");
+    if(!result)console.log(id+": unchanged legacy scripts, no reviewed method table. See studio/PLAYBOOK.md「Blender 構件」 before refining.");
     else{
       console.log(id+": "+result.methods.join(", "));
       for(const m of result.meshes)console.log("  "+m.tier+": "+m.factory+" × "+m.instances);

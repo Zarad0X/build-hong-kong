@@ -1,0 +1,123 @@
+{
+  "id": "ocean-terminal",
+  "name": "海運大廈",
+  "english": "Ocean Terminal",
+  "district": "尖沙咀",
+  "year": 1966,
+  "builder": "buildOceanTerminal",
+  "order": 985,
+  "coordinates": [
+    114.166721,
+    22.2949758
+  ],
+  "heading": -11.67,
+  "height": 33.5,
+  "breadth": 382,
+  "shape": "一條 380 米長的白色碼頭大樓伸進維港：頂上密排白色直鰭和一列紅黑旗，西端是一層層退後的圓角玻璃平台，天台對着海港。",
+  "credit": "1966 · 西端擴建 Foster + Partners 2017 · 海港城",
+  "builtBy": "Zarad0X",
+  "sources": [
+    [
+      "街道圖輪廓",
+      "https://www.openstreetmap.org/way/112453139"
+    ],
+    [
+      "南面全景（2017-11）",
+      "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,379.jpg"
+    ],
+    [
+      "南面東段（2017-11）",
+      "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,248.jpg"
+    ],
+    [
+      "擴建部分東南面（2021-05）",
+      "https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E6%93%B4%E5%BB%BA%E5%A4%A7%E6%A8%93_Extension,_2021.jpg"
+    ],
+    [
+      "擴建部分西端（2017-05）",
+      "https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Extension_view_2018.jpg"
+    ],
+    [
+      "梯級座位（2017-10）",
+      "https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Extension_Stand_201710.jpg"
+    ],
+    [
+      "天台停車場（2024-04）",
+      "https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E5%A4%A9%E5%8F%B0_roof_n_carpark_April_2024_R12S_04.jpg"
+    ],
+    [
+      "北面草坪平台（2024-04）",
+      "https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E5%A4%A9%E5%8F%B0_roof_n_carpark_April_2024_R12S_08.jpg"
+    ],
+    [
+      "正門廣場（2020-11）",
+      "https://commons.wikimedia.org/wiki/File:Ocean_Terminal_Entrance_202011.jpg"
+    ],
+    [
+      "由天台望海濱大道（2017-11）",
+      "https://commons.wikimedia.org/wiki/File:Gateway_Boulevard_viewed_from_Ocean_Terminal.jpg"
+    ],
+    [
+      "海港城鳥瞰（2011-05）",
+      "https://commons.wikimedia.org/wiki/File:Harbour_City_Overview_2011.jpg"
+    ],
+    [
+      "擴建部分剖面與說明",
+      "https://www.metalocus.es/en/news/ocean-terminal-extension-foster-partners"
+    ],
+    [
+      "維基百科條目",
+      "https://en.wikipedia.org/wiki/Ocean_Terminal,_Hong_Kong"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "整座碼頭"
+    ],
+    [
+      "terraces",
+      "西端退台"
+    ],
+    [
+      "front",
+      "南面長立面"
+    ],
+    [
+      "deck",
+      "天台觀景台"
+    ],
+    [
+      "entrance",
+      "海港城正門"
+    ],
+    [
+      "carpark",
+      "天台與燈架"
+    ],
+    [
+      "ramp",
+      "螺旋車道"
+    ]
+  ],
+  "scenery": [
+    "ocean-terminal_ground",
+    "ocean-terminal_pier",
+    "ocean-terminal_sea"
+  ],
+  "props": [
+    "weather",
+    "rooms",
+    "grove"
+  ],
+  "shadows": true,
+  "closeUp": [
+    70,
+    30,
+    78
+  ],
+  "azimuth": 0.6,
+  "focusZoom": 18,
+  "pinBearing": 20,
+  "mapDatum": 0
+}

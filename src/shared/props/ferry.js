@@ -1,8 +1,9 @@
-// Harbour ferries of Hong Kong: HK_PROPS.ferry({model, name, dirt, seed}, detail).
+// Harbour ferries of Hong Kong: HK_PROPS.ferry({model, name, hull, dirt, seed}, detail).
 //   "lamma"  28 m catamaran, navy, white and yellow (Lamma and Peng Chau routes)
 //   "bay"    35 m catamaran, white with green slashes (Discovery Bay)
 //   "swift"  30 m catamaran, two blues and white (Cheung Chau and Mui Wo, fast)
 //   "triple" 65 m three-deck ferry, white over blue and black (Cheung Chau and Mui Wo, ordinary)
+//   "jet"    47.5 m high-speed catamaran of the Macau routes; hull: "red", "blue", "white" or {hull, house, roof, boot}
 // Metres, y = 0 is the water, the bow points to +X. Shapes are given by s, the distance from the stern.
 //
 // Hulls are lofted through measured sections. Everything flat on a side (colours, windows, doors, name, seams, rust)
@@ -17,8 +18,8 @@ window.HK_PROPS.ferry = window.HK_PROPS.ferry || (() => {
     for (let i = 1; i < table.length; i++) if (x <= table[i][0]) return mix(table[i - 1][1], table[i][1], (x - table[i - 1][0]) / (table[i][0] - table[i - 1][0]));
     return table[table.length - 1][1];
   };
-  const SWATCH = { white: "#dde0dc", dull: "#cfd2ce", deck: "#4d5a55", glass: "#10181b", low: "#1d2529", mid: "#333f45", high: "#55656d", black: "#17191a", navy: "#19213a", red: "#8e3127", orange: "#d9502a", yellow: "#e8d81f", green: "#1f6a4c", crimson: "#b33a40", sky: "#85b7c8", blue: "#3a6078", tunnel: "#0c1119", grey: "#8a908f", roof: "#b9beba" };
-  const NAMES = Object.keys(SWATCH);
+  const TONES = { white: "#dde0dc", dull: "#cfd2ce", deck: "#4d5a55", glass: "#10181b", low: "#1d2529", mid: "#333f45", high: "#55656d", black: "#17191a", navy: "#19213a", red: "#8e3127", orange: "#d9502a", yellow: "#e8d81f", green: "#1f6a4c", crimson: "#b33a40", sky: "#85b7c8", blue: "#3a6078", tunnel: "#0c1119", grey: "#8a908f", roof: "#b9beba" };
+  const NAMES = Object.keys(TONES), SWATCH = TONES;
 
   // ======== The four designs. box: length, half beam, height painted. ========
   const MODELS = {
@@ -26,6 +27,14 @@ window.HK_PROPS.ferry = window.HK_PROPS.ferry || (() => {
     bay: { L: 35, W: 5, top: 7.8, k: 60, names: [["DiscoveryBay 3"], ["DiscoveryBay 1"], ["DiscoveryBay 7"]] },
     swift: { L: 30, W: 4.3, top: 7.2, k: 68, names: [["FIRST FERRY XI", "新輝拾壹"]] },
     triple: { L: 65, W: 7, top: 10.4, k: 38, names: [["XIN FEI", "新飛"], ["XIN GUANG", "新光"]] },
+    jet: { L: 47.5, W: 5.9, top: 8.9, k: 46, names: [[""]] },
+  };
+  // The colours of the high-speed craft. `bar`: a roll bar over the after roof and one long band of windows (red boats
+  // of 2008); without it a fin on each side and windows in separate rows (blue boats of 2007).
+  const HULLS = {
+    red: { hull: "#b22a28", house: "#dcdcd6", roof: "#b6322e", boot: "#20262f", mast: "#e4e6e2", bar: true },
+    blue: { hull: "#1d4390", house: "#1d4390", roof: "#28509c", boot: "#1b2129", mast: "#25488f", bar: false },
+    white: { hull: "#232650", house: "#dadcd9", roof: "#d3d6d3", boot: "#4a2521", mast: "#e4e6e2", bar: false },
   };
   // Licence number and passenger limit as painted on the boats that were photographed close enough to read.
   const REG = { "SEA STAR": ["A 143337", "401 P."], "SEA SILVER": ["A 143738"], "SEA SUPERB": ["A139155"], "DiscoveryBay 3": ["A9163", "507P"], "FIRST FERRY XI": ["A10343", "235P"], "XIN FEI": ["A4623", "1324 P."] };
@@ -104,9 +113,33 @@ window.HK_PROPS.ferry = window.HK_PROPS.ferry || (() => {
     },
   };
 
-  function sheets(model, name, dirt, far) {
+  // Measured on the photographs of 2008-11-16 (red), 2014-01-25 and 2025-11-05 (blue), all nearly square to the boat.
+  PAINT.jet = (q, name, c) => {
+    const { rect, poly, glass, text, seams } = q, line = s => 2.12 + 1.15 * smooth(26, 47.5, s), two = c.house !== c.hull;
+    rect(0, 47.5, -1, 9, c.house); poly([[0, -1], [47.5, -1], [47.5, 4.6], [43, 3.75], [40, 3.1], [0, 3.05]], c.hull);
+    if (two && !c.bar) { rect(0, 47.5, 2.45, 9, c.house); poly([[30, 2.45], [47.5, 2.45], [47.5, 3.3], [40, 2.75]], c.hull); }
+    if (c.bar) { poly([[42.4, 3.4], [47.5, 3.2], [47.5, 9], [36, 9], [36.9, 5.6]], c.hull); rect(0, 26, 7.02, 9, c.roof); poly([[26, 7.02], [33, 6.55], [33, 9], [26, 9]], c.roof); }
+    poly([[0, -1], [47.5, -1], [47.5, 2.9], [44, 2.35], [39, 1.2], [31, .62], [0, .36]], c.bar ? c.boot : c.hull); if (!c.bar) rect(0, 47.5, -1, .24, c.boot);
+    q.touch([1, 46], .5, 2, 34, ["255,255,255", "30,30,34", "120,110,100"].slice(two ? 0 : 1)); q.touch([10, 40], 4.5, 7, 40, ["255,255,255", "0,0,0"]);
+    seams([4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 43], .5, 2.1, .16); seams([12, 16, 21, 25.5, 30, 34.5, 38], 4.45, 5.6, .13); rect(0, 47, 2.08, 2.12, "rgba(0,0,0,.3)");
+    // Three ribs slant over the after quarter.
+    for (const s of [2.3, 4.2, 6.1]) { poly([[s, .5], [s + .12, .5], [s + 1.5, 2.05], [s + 1.38, 2.05]], "rgba(0,0,0,.3)"); q.level([[s, .5], [s + .12, .5], [s + 1.5, 2.05], [s + 1.38, 2.05]], 205); }
+    const bars = (a, b, d) => { const l = []; for (let s = a + d; s < b - .5; s += d) l.push(s); return l; }, frame = (a, b, y0, y1) => { q.block(a, b, y0, y1, 168); for (const s of [a, b - .06]) rect(s, s + .06, y0, y1, "rgba(0,0,0,.4)"); rect(a, b, y1 - .06, y1, "rgba(0,0,0,.4)"); for (const s of [a + .28, b - .36]) { rect(s, s + .08, y0 + .2, y1 - .15, "#9da3a3"); q.block(s, s + .08, y0 + .2, y1 - .15, 200); } };
+    if (c.bar) {
+      glass([[12.6, 3.08], [40.6, 3.08], [38.6, 3.95], [36, 4.38], [13.6, 4.38]], bars(13.2, 40, 1.66), .05); glass([[9.9, 5.72], [25.6, 5.72], [23.9, 6.95], [10.7, 6.95]], bars(10.6, 25, 1.5), .05);
+      rect(18, 19.8, 2.3, 4.45, c.house); frame(18, 19.8, 2.3, 4.45); rect(18.75, 19.15, 3.55, 4.05, "#1c2226", 4); frame(18.1, 19.75, 4.8, 7.1); rect(18.4, 19.5, 5.75, 6.9, "#262c30");
+    } else {
+      glass([[20.9, 3.05], [40.8, 3.05], [40.8, 4.28], [20.9, 4.28]], bars(20.9, 40.8, 1.66), .05); glass([[20.8, 5.68], [28.9, 5.68], [28.9, 6.82], [20.8, 6.82]], bars(20.8, 28.9, 1.5), .05); glass([[13.2, 5.62], [15.7, 5.62], [15.7, 6.8], [13.2, 6.8]], [14.45], .05); glass([[16.8, 5.62], [18, 5.62], [18, 6.8], [16.8, 6.8]], [], .05);
+      for (const [a, b] of [[2.3, 4.4], [4.75, 7]]) { rect(18.4, 20.5, a, b, c.house); frame(18.4, 20.5, a, b); }
+    }
+    for (const s of [22.4, 29.5, 34.6]) { rect(s, s + .7, 2.55, 2.72, "rgba(0,0,0,.35)", 4); q.block(s, s + .7, 2.55, 2.72, 96); } q.louvre(30.6, 31.3, 5.75, 6.3, c.house, "rgba(0,0,0,.45)");
+    if (name[0]) text(name[0], 43, 2.75, .3, "#e6e8e6", SANS, 3); for (let i = 0; i < 4; i++) text(String(1 + i) + "M", 45, .1 + i * .42, .16, "#d8dbd8", SANS, .5);
+    q.grime([1, 46], 2.1, 1.1, 60, "60,46,34"); q.grime([13, 40], 3.05, .6, 40, "90,70,50"); q.grime([10, 30], 5.65, .8, 34, "80,72,60"); q.water(.3);
+  };
+
+  function sheets(model, name, dirt, far, paint) {
     const M = MODELS[model], K = M.k * (far ? .3 : 1), M0 = .5, SIDE = Math.ceil((M.L + 1) * K), ROW = Math.ceil((M.top + 1) * K), W = SIDE + Math.ceil(24 * (far ? .5 : 1)), H = ROW * 2;
-    const key = `ferry/${model}/${name}/${dirt}/${far}`, shine = document.createElement("canvas"); shine.width = W; shine.height = H; const g = shine.getContext("2d");
+    const key = `ferry/${model}${paint ? "/" + paint.key : ""}/${name}/${dirt}/${far}`, SWATCH = paint ? { ...TONES, navy: paint.hull, white: paint.house, crimson: paint.roof } : TONES, shine = document.createElement("canvas"); shine.width = W; shine.height = H; const g = shine.getContext("2d");
     // Relief: plates that wave a little between their frames, seams, sunk windows, raised doors and belts. Mid grey is flush.
     const lift = far ? null : document.createElement("canvas"), h = lift?.getContext("2d"); if (lift) { lift.width = W; lift.height = H; }
     const map = painted(key, W, H, c => {
@@ -150,7 +183,7 @@ window.HK_PROPS.ferry = window.HK_PROPS.ferry || (() => {
           // Weed and a wet dark band at the water, scrapes where the boat has rubbed the fenders.
           water(line) { const f = c.createLinearGradient(0, Y(line + .5), 0, Y(-.2)); f.addColorStop(0, "rgba(30,36,28,0)"); f.addColorStop(1, `rgba(30,38,26,${.45 + .3 * dirt})`); c.fillStyle = f; c.fillRect(Math.min(X(0), X(M.L)), Y(line + .5), M.L * K, 1.6 * K); for (let i = 0; i < 60 * (.4 + dirt); i++) { const s = mix(.5, M.L - 1, noise()), y = mix(line + .2, 2.1, noise()); rect(s, s + .3 + 1.6 * noise(), y, y + .015 + .02 * noise(), `rgba(${noise() < .6 ? "210,212,208" : "20,20,20"},${.08 + .2 * noise()})`); } },
         };
-        c.save(); c.beginPath(); c.rect(0, row * ROW, SIDE, ROW); c.clip(); PAINT[model](q, name.split("|"));
+        c.save(); c.beginPath(); c.rect(0, row * ROW, SIDE, ROW); c.clip(); PAINT[model](q, name.split("|"), paint);
         for (let i = 0; i < 40; i++) { const s = mix(0, M.L, noise()), y = mix(.4, M.top, noise()), r = mix(.5, 2.4, noise()) * K, f = c.createRadialGradient(X(s), Y(y), 0, X(s), Y(y), r); f.addColorStop(0, `rgba(${noise() < .5 ? "255,255,255" : "60,56,48"},${.03 + .06 * noise()})`); f.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = f; c.fillRect(X(s) - r, Y(y) - r, 2 * r, 2 * r); }
         if (h) { h.save(); h.beginPath(); h.rect(0, row * ROW, SIDE, ROW); h.clip(); for (let i = 0; i < M.L * 9; i++) { const s = mix(0, M.L, noise()), y = mix(0, M.top, noise()), r = mix(.35, 1.1, noise()) * K, v = noise() < .5 ? 0 : 255, f = h.createRadialGradient(X(s), Y(y), 0, X(s), Y(y), r); f.addColorStop(0, `rgba(${v},${v},${v},.09)`); f.addColorStop(1, `rgba(${v},${v},${v},0)`); h.fillStyle = f; h.fillRect(X(s) - r, Y(y) - r, 2 * r, 2 * r); } h.restore(); }
         c.restore();
@@ -194,15 +227,15 @@ window.HK_PROPS.ferry = window.HK_PROPS.ferry || (() => {
   }
 
   // Twin hulls under a flat deck. deck: height by s; rake: how far the stem leans; stem: where it stands across.
-  function twin(k, { L, W, beam, stem, rake, deck, roof, from, flare = .12, tail = "dull", far, steps = [] }) {
+  function twin(k, { L, W, beam, stem, rake, deck, roof, from, flare = .12, tail = "dull", far, steps = [], aft = 0 }) {
     const S = far ? [...new Set([0, ...steps, .55, .8, .93, 1])].sort((a, b) => a - b) : [...new Set([0, ...steps, .1, .3, .5, .62, .7, .77, .83, .88, .92, .95, .975, .99, 1])].sort((a, b) => a - b), outer = [], water = [], keel = [], inner = [], top = [];
     for (const t of S) {
-      const s = t * L, b = smooth(from, 1, t), y = deck(s), out = mix(W, stem, b ** 1.6), wl = mix(W - flare, stem, b ** 1.15), lean = h => s - rake * (1 - (h + .7) / (y + .7)) * smooth(from - .1, 1, t), inn = mix(W - beam, stem, b ** 1.6);
+      const s = t * L, b = smooth(from, 1, t), y = deck(s), out = mix(W, stem, b ** 1.6), wl = mix(W - flare, stem, b ** 1.15), lean = h => s - rake * (1 - (h + .7) / (y + .7)) * smooth(from - .1, 1, t) + (aft && aft * clamp((h - .3) / (y - .3)) * smooth(.12, 0, t)), inn = mix(W - beam, stem, b ** 1.6);
       outer.push([lean(y), y, out]); water.push([lean(.2), .2, wl]); keel.push([lean(-.7), -.7, mix(W - beam / 2, stem, b)]); inner.push([lean(.2), .2, mix(inn + .25, stem, b)]); { const h = Math.min(roof, y - .12); top.push([lean(h), h, inn]); }
     }
     k.loft([water, outer]); k.loft([keel, water]); k.loft([inner, keel], "tunnel"); k.loft([top, inner], "tunnel");
     k.loft([top.map(([s, y]) => [Math.min(s, L * .93), y + .02, 0]), top.map(([s, y, z]) => [Math.min(s, L * .93), y + .02, z])], "tunnel");
-    const low = Math.min(roof, deck(0) - .12); k.both([0, -.7, W - beam], [0, -.7, W], [0, low, W], [0, low, W - beam], "tunnel"); k.quad([0, low, -W], [0, low, W], [0, deck(0), W], [0, deck(0), -W], tail);
+    const low = Math.min(roof, deck(0) - .12); const lo = aft * clamp((low - .3) / (deck(0) - .3)); k.both([0, -.7, W - beam], [0, -.7, W], [lo, low, W], [lo, low, W - beam], aft ? tail : "tunnel"); k.quad([lo, low, -W], [lo, low, W], [aft, deck(0), W], [aft, deck(0), -W], tail);
     return outer;
   }
   // The deck over the hulls: from edge to edge, with the lip of the bow.
@@ -292,18 +325,52 @@ window.HK_PROPS.ferry = window.HK_PROPS.ferry || (() => {
     },
   };
 
+  BUILD.jet = (k, far, paint) => {
+    const L = 47.5, deck = s => 2.12 + 1.15 * smooth(26, L, s), bar = paint.bar, lid = "crimson";
+    const edge = twin(k, { L, W: 5.9, beam: 3.5, stem: 4.35, rake: 2.6, deck, roof: 1.75, from: .72, flare: .3, tail: "navy", far, aft: 1.3, steps: [.05] }); plate(k, edge, .02, "deck");
+    // The forefoot runs on ahead of the stem as a low blade, just out of the water.
+    { const c = bar ? "low" : "navy"; for (const m of [1, -1]) { const A = [42, .85, m * 4.62], B = [42, .85, m * 4.12], C = [46.9, .42, m * 4.42], D = [47.3, -.35, m * 4.36], E = [41.5, -.7, m * 4.72], F = [41.5, -.7, m * 4.02]; k.tri(A, C, B, c); k.quad(A, C, D, E, c); k.quad(B, C, D, F, c); } }
+    // The cross deck ends in a plate between the two stems.
+    const n = edge.length - 1; k.across([[44.6, 1.75, 4.5], [46.4, deck(46.4), 4.5]], "navy");
+    const beam = lerp.bind(null, [[34, 5.86], [38, 5.74], [41.3, 5.33], [44.4, 4.66], [47.5, 4.33]]), wide = (s, y) => beam(s) - .04 - .075 * Math.max(0, y - 2.6);
+    // Side of the house in one plate: recess of the after deck, slanting back, roof edge, and the long fall to the bow.
+    const foot = [44.4, 41.3, 38, 34, 26].map(s => [s, deck(s) - .02]), top = bar ? [[24.6, 7.5], [29, 7.05], [33.5, 6.4], [37, 5.35], [40, 4.4], [42.6, 3.5]] : [[25, 7.4], [30, 7.05], [34, 6.55], [38, 5.8], [41.3, 5.05], [44.4, 4.3], [46.6, 3.6]], back = bar ? [[10.3, 7.5], [9.3, 5.78]] : [[12.1, 7.5], [11.7, 6.9], [9.4, 5.78]], e = bar ? 13.2 : 17.9;
+    k.sides([[e - .9, 2.12], [e, 3.2], [e + .1, 4.36], [3.4, 4.36], [3.3, 5], [5, 5.55], ...[...back].reverse(), ...top, ...foot], wide);
+    // The bulwark round the foredeck: high at the red boat's bow, a kerb with rails at the others.
+    { const bow = edge.filter(p => p[0] > (bar ? 38 : 43)), up = bow.map(([s, y, z]) => [s - .1, y + (bar ? 1.05 : .5), z - .12]); k.loft([bow, up], "navy"); k.loft([up, up.map(([s, y, z]) => [s - .1, y - .02, z - .16])], "navy"); const a = bow.at(-1), b = up.at(-1), c = bar ? 1.05 : .42; k.quad([a[0] - .5, a[1], -a[2]], [a[0] - .5, a[1], a[2]], [b[0] - .55, a[1] + c, b[2]], [b[0] - .55, a[1] + c, -b[2]], "navy"); k.quad([a[0] - .5, a[1], a[2]], [a[0], a[1], a[2]], b, [b[0] - .55, a[1] + c, b[2]], "navy"); k.quad([a[0], a[1], -a[2]], [a[0] - .5, a[1], -a[2]], [b[0] - .55, a[1] + c, -b[2]], [b[0], b[1], -b[2]], "navy"); }
+    // After end: the upper deck runs out over the stern; under it stand the set-back cabin and its doors.
+    k.across([[3.3, 5, 5.6], [5, 5.55, 5.6], [9.35, 5.78, 5.6]], "white"); k.across([[3.4, 4.36, 5.68], [3.3, 5, 5.62]], "white"); k.across([[3.4, 4.36, 5.68], [e, 4.36, 5.68]], "dull"); k.across([...back].reverse().map(([s, y]) => [s, y, wide(s, y)]), "white");
+    k.both([5.6, 2.12, 4.5], [e + .6, 2.12, 4.5], [e + .6, 4.36, 4.5], [5.6, 4.36, 4.5], "white"); k.across([[5.6, 2.12, 4.5], [5.6, 4.36, 4.5]], "white"); k.across([[e, 2.12, 5.7], [e, 4.36, 5.7]], "white");
+    if (!far) { for (const [a, b] of [[7.2, 8.9], [e - 3.6, e - .6]]) k.both([a, 3.05, 4.53], [b, 3.05, 4.53], [b, 4.2, 4.53], [a, 4.2, 4.53], "glass"); for (const z of [-2.4, 2.4]) k.quad([5.57, 2.2, z - .5], [5.57, 2.2, z + .5], [5.57, 4.1, z + .5], [5.57, 4.1, z - .5], "dull"); k.quad([5.57, 3, -1.5], [5.57, 3, 1.5], [5.57, 4.1, 1.5], [5.57, 4.1, -1.5], "glass"); const [a, b] = back.slice(-2), g = t => [mix(b[0], a[0], t) - .04, mix(b[1], a[1], t)]; for (const z of [-3.6, -1.2, 1.2, 3.6]) k.quad([...g(.2), z - 1], [...g(.2), z + 1], [...g(.75), z + 1], [...g(.75), z - 1], "glass"); }
+    // Roof: flat aft, then a broad shell falling to a bowed brow over the foredeck.
+    const r0 = back[0][0]; k.across([[r0, 7.5, wide(r0, 7.5)], [24.8, 7.5, wide(24.8, 7.5)]], bar ? "crimson" : "dull");
+    const along = far ? [0, .35, .7, 1] : [0, .15, .3, .45, .6, .75, .9, 1], high = s => { for (let i = 1; i < top.length; i++) if (s <= top[i][0]) return mix(top[i - 1][1], top[i][1], (s - top[i - 1][0]) / (top[i][0] - top[i - 1][0])); return top.at(-1)[1]; };
+    const row = u => along.map(t => { const s = mix(24.8, bar ? 41.6 + 1.7 * (1 - u * u) : 40.4 + 2.6 * (1 - u * u), t), y0 = lerp([[24.8, 7.5], [30, 7.4], [36, 6.75], [43.5, 5.45]], s), y1 = Math.max(high(Math.min(s, 46)), bar ? lerp([[36, 5.6], [42, 5.05]], s) : 0); return [s, mix(y0, y1, u ** 2.4), u * (wide(s, y1) - .02)]; }), rows = [1, .85, .6, .3, 0].map(row); k.loft(rows, "crimson");
+    const brow = rows.map(p => p.at(-1)); k.loft([brow, brow.map(([s, y, z]) => [s, y - .16, z])], "dull"); k.loft([brow.map(([s, y, z]) => [s, y - .16, z]), brow.map(([, y, z]) => [39.4, y - .2, z])], "dull");
+    // Front of the main cabin under the brow, its windows in one dark band.
+    k.across([[39.5, deck(39.5), 5.2], [39.3, 5.3, 5]], "white"); k.across([[39.6, 3.35, 4.3], [39.48, 4.5, 4.3]], "glass"); if (!far) for (const z of [-2.9, -1.45, 0, 1.45, 2.9]) k.quad([39.64, 3.3, z - .05], [39.64, 3.3, z + .05], [39.52, 4.55, z + .05], [39.52, 4.55, z - .05], "white");
+    // Roll bar of the red boats, fins of the others.
+    const arch = (pts, z = 5.35) => { k.sides(pts, () => z, lid); k.sides(pts, () => z - .3, lid); for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; k.both([a[0], a[1], z], [b[0], b[1], z], [b[0], b[1], z - .3], [a[0], a[1], z - .3], lid); } };
+    if (bar) { arch([[9.8, 8.42], [9.6, 8.78], [16.4, 8.78], [17.1, 8.46]]); arch([[10.4, 7.5], [9.8, 8.42], [10.9, 8.42], [12.4, 7.5]]); if (!far) arch([[14.7, 7.5], [13.4, 8.42], [14.2, 8.42], [15.8, 7.5]]); arch([[17.4, 7.5], [15.9, 8.46], [17.1, 8.46], [19.4, 7.5]]); k.across([[9.6, 8.5, 5.3], [9.6, 8.78, 5.3], [10.4, 8.78, 5.3], [10.5, 8.5, 5.3], [9.6, 8.5, 5.3]], lid); }
+    else { k.sides([[12.1, 7.45], [12.1, 8], [16.2, 8.75], [20, 7.95], [25, 7.4]], () => 5.45, "navy"); k.sides([[12.1, 7.45], [12.1, 8], [16.2, 8.75], [20, 7.95], [25, 7.4]], () => 5.33, "navy"); }
+    // Bridge: a low round-cornered house, its windscreen leaning far back.
+    k.cabin([[33, 0], [32.6, 1.7], [31.2, 3.1], [25.6, 3.7], [25, 0]], [[30.6, 0], [30.3, 1.6], [29.2, 2.8], [25.5, 3.3], [25, 0]], 7.05, 8.7, bar ? "crimson" : "navy", [.22, .88], [2, 2, 3, 0], .16, lid, lid, .08);
+  };
+
   const env = () => once("ferry-env", () => { const t = painted("ferry-env", 256, 128, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h), r = rng("ferry-env"); g.addColorStop(0, "#7f9cb5"); g.addColorStop(.4, "#dfe7ea"); g.addColorStop(.5, "#c9d2d3"); g.addColorStop(.53, "#4d605f"); g.addColorStop(1, "#22332f"); c.fillStyle = g; c.fillRect(0, 0, w, h); for (let x = 0; x < w;) { const q = 4 + 14 * r(), y = h * (.3 + .17 * r()), l = 120 + 80 * r(); c.fillStyle = `rgb(${l},${l + 4},${l + 8})`; c.fillRect(x, y, q, h * .51 - y); x += q + 7 * r(); } }); t.mapping = T.EquirectangularReflectionMapping; return t; });
 
   return function ferry(options = {}, detail) {
-    const far = detail === "map", seed = options.seed ?? 0, r = n => rng(`ferry/${seed}/${n}`), models = Object.keys(MODELS), model = options.model ?? models[Math.floor(r("model")() * models.length)], M = MODELS[model];
+    const far = detail === "map", seed = options.seed ?? 0, r = n => rng(`ferry/${seed}/${n}`), models = Object.keys(MODELS), any = models.slice(0, 4), model = options.model ?? any[Math.floor(r("model")() * any.length)], M = MODELS[model]; // The jet is only placed by name.
     if (!M) throw new Error(`HK_PROPS.ferry: model is one of ${models.join(", ")}.`);
+    const pick = options.hull ?? "blue", tint = model !== "jet" ? null : typeof pick === "string" ? HULLS[pick] : { ...HULLS.blue, ...pick }; if (model === "jet" && !tint) throw new Error(`HK_PROPS.ferry: hull is ${Object.keys(HULLS).join(", ")} or a set of colours.`);
+    const paint = tint && { ...tint, key: typeof pick === "string" ? pick : Object.values(tint).join("_") }, hue = paint ? "/" + paint.key : "", cut = paint ? "/" + paint.bar : "";
     const name = [].concat(options.name ?? M.names[Math.floor(r("name")() * M.names.length)]), dirt = Math.round(clamp(options.dirt ?? .2 + .6 * r("dirt")()) * 5) / 5;
-    const boat = new T.Group(); boat.name = "prop_ferry"; boat.userData.prop = { kind: "ferry", seed, model, name: name.join(" "), dirt, length: M.L, beam: M.W * 2 };
-    const sheet = once(`ferry-sheet/${model}/${name}/${dirt}/${far}`, () => sheets(model, name.join("|"), dirt, far));
-    const geometry = once(`ferry-shape/${model}/${far}/${far}`, () => { const k = skin(M.L, sheet); BUILD[model](k, far); return k.geometry(); });
-    const body = new T.Mesh(geometry, once(`ferry-mat/${model}/${name}/${dirt}/${far}`, () => new T.MeshStandardMaterial({ map: sheet.map, roughnessMap: far ? null : sheet.gloss, metalnessMap: far ? null : sheet.gloss, bumpMap: sheet.relief, bumpScale: 2.2, roughness: far ? .5 : 1, metalness: far ? .05 : 1, envMap: env(), envMapIntensity: .7, side: T.DoubleSide })));
+    const boat = new T.Group(); boat.name = "prop_ferry"; boat.userData.prop = { kind: "ferry", seed, model, name: name.join(" "), dirt, length: M.L, beam: M.W * 2 }; if (paint) boat.userData.prop.hull = pick;
+    const sheet = once(`ferry-sheet/${model}${hue}/${name}/${dirt}/${far}`, () => sheets(model, name.join("|"), dirt, far, paint));
+    const geometry = once(`ferry-shape/${model}${cut}/${far}/${far}`, () => { const k = skin(M.L, sheet); BUILD[model](k, far, paint); return k.geometry(); });
+    const body = new T.Mesh(geometry, once(`ferry-mat/${model}${hue}/${name}/${dirt}/${far}`, () => new T.MeshStandardMaterial({ map: sheet.map, roughnessMap: far ? null : sheet.gloss, metalnessMap: far ? null : sheet.gloss, bumpMap: sheet.relief, bumpScale: 2.2, roughness: far ? .5 : 1, metalness: far ? .05 : 1, envMap: env(), envMapIntensity: .7, side: T.DoubleSide })));
     body.name = "prop_ferry_body"; body.castShadow = body.receiveShadow = !far; boat.add(body);
-    if (!far) { if (!P.ferryGear) throw new Error("HK_PROPS.ferry: the close tier (ferry-gear.js) is not loaded."); P.ferryGear({ T, PI, boat, model, L: M.L, W: M.W, once, rng: r, env, sheer, smooth, mix }); }
+    if (!far) { if (!P.ferryGear) throw new Error("HK_PROPS.ferry: the close tier (ferry-gear.js) is not loaded."); P.ferryGear({ T, PI, boat, model, L: M.L, W: M.W, once, rng: r, env, sheer, smooth, mix, paint }); }
     return boat;
   };
 })();

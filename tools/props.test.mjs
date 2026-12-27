@@ -110,13 +110,18 @@ test("the tram keeps its measured size, its facts and its wire",async()=>{
 
 test("ferries keep their size, their name and the water line",async()=>{
   const ctx=await propsContext(),P=ctx.HK_PROPS,T=ctx.THREE;
-  for(const [model,length,beam] of [["lamma",28,8],["bay",35,10],["swift",30,8.6],["triple",65,14]])for(const detail of ["map",undefined]){
+  for(const [model,length,beam] of [["lamma",28,8],["bay",35,10],["swift",30,8.6],["triple",65,14],["jet",47.5,11.8]])for(const detail of ["map",undefined]){
     const boat=P.ferry({model,name:"TEST",seed:1},detail),box=new T.Box3().setFromObject(boat),size=box.getSize(new T.Vector3()),name=`${model} ${detail??"close"}`;
     assert(Math.abs(size.x-length)<.3&&size.z>=beam-.05&&size.z<beam+.9,`${name}: ${size.toArray().map(v=>v.toFixed(2))}`);
     assert(box.min.y<-.4&&box.min.y>-1,`${name}: the hull starts ${box.min.y.toFixed(2)} m from the water`);
     assert.deepEqual([boat.userData.prop.name,boat.userData.prop.length],["TEST",length]);
   }
   assert.throws(()=>P.ferry({model:"junk"}),/lamma, bay, swift, triple/);
+  // The jet takes its colours from the caller, shares its shape, and never comes up unasked.
+  const jets=["red","blue","white"].map(hull=>P.ferry({model:"jet",hull,seed:1}).getObjectByName("prop_ferry_body"));
+  assert(new Set(jets.map(j=>j.material)).size===3&&jets[1].geometry===jets[2].geometry);
+  assert.throws(()=>P.ferry({model:"jet",hull:"pink"}),/red, blue, white/);
+  for(let seed=0;seed<40;seed++)assert.notEqual(P.ferry({seed},"map").userData.prop.model,"jet");
   assert.equal(P.ferry({seed:4}).userData.prop.dirt,P.ferry({seed:4,name:"TEST"}).userData.prop.dirt);
 });
 

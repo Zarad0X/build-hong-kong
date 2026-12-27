@@ -27,9 +27,17 @@
 | `tree-trunks.js` | 四款 Blender 榕樹樹幹，由 `studio/tools/banyan-trunks.py` 生成 | 近景層 |
 | `topiary.js` | `HK_PROPS.topiary`：修剪街樹和盆栽圓球灌木，遠景和近景都在這裏，沒有近景專用檔 | 遠景層 |
 | `garden.js`、`garden-plants.js` | `HK_PROPS.garden`：松、喬木、灌木、花、蕨和修剪綠球；只有近景 | 遠景層只有一行提示，植物在近景層 |
+| `grove.js`、`grove-leaves.js` | `HK_PROPS.grove`：棕櫚、街樹、疏冠老樹、灌木叢和地被；遠景和近景都有 | 遠景層是 `grove.js`，葉片圖集在近景層 |
 | `street.js`、`street-surfaces.js` | `HK_PROPS.street`：不鏽鋼、壓型鋼板、花崗石鋪地、石塊路面、花崗石；只有近景 | 同上 |
 | `roadside.js`、`roadside-furniture.js` | `HK_PROPS.roadside`：護欄、交通燈、燈柱、投光燈、消防栓、垃圾桶、標線、渠蓋、觸覺磚、舊柏油、磚鋪行人路；只有近景 | 同上 |
+| `cladding.js` | `HK_PROPS.cladding`：反光玻璃幕牆、啞面和拉絲金屬板、肋紋金屬、紙皮石和牆磚；遠景、近景都用 | 遠景層，只有一個檔案 |
+| `weather.js`、`weather-surfaces.js` | `HK_PROPS.weather`：牆和屋頂的水痕、污漬、修補、色差，以及有蓋地方的昏暗；只有近景 | 同上 |
+| `rooms.js`、`rooms-glass.js` | `HK_PROPS.rooms`：窗後的房間、窗簾、百葉、燈和貨架；只有近景 | 同上 |
 | `bus.js` | `HK_PROPS.bus`，以及遠景車殼（Blender 寫進 `<blender map shell>` 標記之間） | 遠景層 |
+| `taxi.js`、`taxi-parts.js` | `HK_PROPS.taxi`：市區紅、新界綠、大嶼山藍的士 | 遠景層是 `taxi.js`（車殼和漆面）；燈、玻璃、車輪、座椅在近景層 |
+| `minibus.js`、`minibus-parts.js` | `HK_PROPS.minibus`：紅頂、綠頂公共小型巴士 | 遠景層是 `minibus.js`（車殼和漆面）；燈、玻璃、車輪、座椅在近景層 |
+| `tram.js`、`tram-parts.js` | `HK_PROPS.tram`：港島雙層電車 | 遠景層是 `tram.js`（車殼、漆面、號碼箱、集電桿）；燈、玻璃、轉向架、兩層車廂在近景層 |
+| `ferry.js`、`ferry-gear.js` | `HK_PROPS.ferry`：四款港內線和離島渡輪 | 遠景層是 `ferry.js`（船殼、船艙和漆面）；欄杆、輪胎、桅杆、雷達、救生圈在近景層 |
 | `bus-shell.js`、`bus-parts.js`、`bus-gear.js` | Blender 巴士網格：近景車殼、玻璃、燈、輪、座椅、乘客，由 `studio/tools/hk-bus.py` 生成 | 近景層 |
 
 腳本呼叫了 `HK_PROPS.tree(...)` 卻沒有在 `"props"` 列出，`npm test` 會報錯；列出不存在的種類也會報錯。新增一個種類，就在 `src/shared/props/` 加 `<種類>.js`（只放近景要用的大資料就另加 `<種類>-*.js`），以 `window.HK_PROPS.<種類>=...` 註冊，用 `HK_PROPS.lib` 的工具。
@@ -130,6 +138,34 @@ k.plant("front");
 
 品種、位置和高度要有照片或航拍依據，其餘由種子決定。廣場上修剪成圓頂的細葉榕用 `topiary`，老榕樹用 `tree`。
 
+### `grove({group, seed}, detail)`
+
+整個地盤的樹、棕櫚、灌木和地被。先種，再用 `plant(名稱)` 收成最多三個網格。遠景傳 `"map"`，用同一套呼叫。
+
+```js
+const g=window.HK_PROPS.grove({group:landscape,seed:"heritage"},detail);
+g.tree(-10.7,8.7,54.4,13.5,{kind:"veteran",spread:16,seed:1});
+g.palm(5.3,11.4,10.8,3.4,{kind:"fan",reach:2,seed:2});
+g.shrubs([[0,0,5],[8,0,5.4]],{height:1.1,kind:"purple",seed:3});   // 沿線一排，點是 [x,y,z]
+g.cover([[0,7],[9,7],[9,9],[0,9]],{y:.1,height:.35,seed:4});       // 花槽輪廓，點是 [x,z]
+g.plant("heritage");
+```
+
+| 方法 | 種甚麼 | 近景面數 | 遠景面數 |
+|---|---|---|---|
+| `tree(x,y,z,高,{kind,spread,lean,thin,tint,seed})` | `camphor` 濃密圓冠、`acacia` 疏葉圓冠、`flame` 鳳凰木傘冠、`terminalia` 小葉欖仁分層、`paperbark` 白千層窄冠 | 約 800–2,200 | 約 170–250 |
+| 同上，疏冠 | `veteran` 主枝外露的老樹、`slender` 多幹高瘦樹；看得到枝條和天空 | 約 2,500–4,500 | 約 250 |
+| `palm(x,y,z,高,{kind,reach,lean,tint,seed})` | `royal` 王棕、`fan` 蒲葵一類扇葉、`date` 海棗一類密羽葉 | 約 600–1,200 | 約 40 |
+| `shrubs(線,{height,width,kind,tint,seed})` | 一排灌木；`kind`：`green`、`light`、`dark`、`purple`、`striped`（花葉條狀） | 每米約 100 | 每米約 15 |
+| `cover(輪廓,{y,height,kind,density,tint,seed})` | 花槽裏的地被，`kind` 同上 | 每平方米約 27 | 只有一塊面 |
+| `clip(點,法線,大小,顏色,r)` | 一片貼着修剪面的小葉，用來蓋滿圓球盆栽或綠籬；只有近景 | 2 | — |
+
+**顏色跟照片。** 每個品種有一個中性的底色；照片裏偏灰、偏黃或偏深時填 `tint:[紅,綠,藍]`，是底色的倍數，近景遠景一起變。`[1.2,.95,.95]` 變灰、`[1.2,1.05,.7]` 偏黃、`[.75,.75,.8]` 變深。不填就是底色。
+
+先看有日期的照片，再選樹型、高度和冠幅：同一地點的樹，疏密往往差很遠。葉片大小已經固定，樹冠大了會自動加葉，不要放大葉片。有氣根的老榕樹用 `tree`，修剪成圓頂的用 `topiary`，細看的花園用 `garden`。
+
+**葉片大小檢查**：`npm run detail` 會量 `garden` 和 `grove` 每片葉卡的實際闊度。超出自然尺寸的面積過 5% 提醒，過 30% 不能通過。自己畫的葉不在量度範圍，要對照照片看。
+
 ### `street({hk, detail, ground})`
 
 街道常見的材質，只在近景用，全部按米在 shader 計算：貼近看仍然清晰，不加三角面。`hk` 是地標自己的 `makeHKFinishes(...)`，`detail` 是生成器收到的參數。
@@ -170,10 +206,126 @@ r.finish("street");
 | `hydrant(x,z,{color})`、`bin(x,z,heading,{color})` | 消防栓（`red` 淡水、`yellow` 鹹水）和垃圾桶 |
 | `line([[x,z],…],{color,width,dash,gap})` | 磨損的路面標線，`white` 或 `yellow` |
 | `cover(x,z,{size,turn})`、`grate(x,z,{turn})`、`tactile(x,z,{count,turn})` | 渠蓋、集水溝格柵、一排黃色觸覺磚 |
+| `fade([[x,z],…],{surface,width,out,ends,side,y,closed})` | 會淡出的地面：貼着 `線` 的一邊是實的，向外 `out` 米內溶進底圖，兩端也淡出；`side` 1 在行進方向右邊，-1 在左邊；`closed:true` 繞輪廓一圈。`surface` 是 `asphalt`、`bricks` 或自己的材質；柏油的車轍會跟着路轉彎 |
 | `asphalt({along,tone,lane})` | 舊柏油：車轍、補過的坑、裂縫；`along` 是行車方向 |
 | `bricks({from,to,size,turn})` | 磚鋪行人路：色差、香口膠、用新磚補過的一塊；`from`、`to` 是線性顏色的範圍 |
 
+地盤邊緣不要硬切：模型的路面、廣場或牆腳停在半空時，用 `fade` 沿邊補一圈，寬 6–9 米已經夠。只補照片看得見或地圖有記錄的路面，不要為了好看加出一條路。
+
 位置、數量和消防栓的顏色要有照片或地圖記錄；歪斜、深淺和污漬由種子決定，所以兩條街不會一樣。路牌、店名和停車牌上的字不在這裏，由地標自己按照片寫。
+
+### `cladding({hk, across, roofs, seed})`
+
+玻璃幕牆、金屬板和牆磚，遠景近景同一套，不加三角面，不用貼圖。玻璃和金屬幾乎沒有自己的顏色，看到的是**對面的東西**：所以要在同一張有日期的照片上讀兩個顏色，`sky` 是映着天空的那一塊，`town` 是映着對面樓的那一塊；反射線射到哪裏，就見到哪一個。顏色沒有預設，不給會報錯。`across` 是到對面樓的距離，`roofs` 是對面樓大約多高（米，看地圖）：對面是海就填 `roofs:0`，窄街高樓就全是 `town`。
+
+```js
+const clad=window.HK_PROPS.cladding({hk,across:24,roofs:60,seed:"cosco-tower"});   // "props":["cladding"]
+clad.glass(curtain,{sky:"#b9ccd6",town:"#4a5a62",pane:[1.5,3.6],at:[.75,4.2]});
+clad.metal(panels,{sky:"#c9ccce",town:"#7d7b78",panel:[1.2,3.6],joint:15,line:"#2a2b2c"});
+clad.metal(ribbed,{sky:"#c9ccce",town:"#7d7b78",ribs:{pitch:57,width:34,depth:34}});
+clad.tile(wall,{color:"#a99a91",grout:"#6f665e",size:[45,220],joint:6});        // 直身牆磚，毫米
+clad.tile(lobby,{color:"#d9dedf",second:"#b5b4aa",grout:"#a3a5a2",size:[20,20],joint:2.5}); // 雙色紙皮石
+```
+
+| 選項 | 意思 |
+|---|---|
+| `sky`、`town`、`up` | 照片讀到的顏色；`up` 是抬頭看天頂時的顏色，不填由 `sky` 變深 |
+| `pane`、`panel`、`at` | 一塊的闊和高（米）；`at` 是其中一條縫的位置。向 ±z 的牆沿 x 量，向 ±x 的沿 z 量 |
+| `tilt`、`bow` | 每塊玻璃歪多少、鼓多少（度）：令倒影在縫上錯開、邊緣起鋸齒。舊幕牆大些 |
+| `joint`、`line` | 縫闊（毫米）和縫的顏色 |
+| `mirror` | （玻璃）正面看時有多少是反射，0–1；鏡面玻璃 0.9，看得見室內的 0.3–0.5 |
+| `finish`、`matte`、`vary` | （金屬）`satin`、`brushed` 橫向拉絲、`brushed-up` 直向、`polished`；`matte` 受日照和陰影影響多少；`vary` 每塊深淺 |
+| `ribs` | （金屬）`{pitch,width,depth,run,behind}` 毫米：肋的間距、肋闊、槽深；`run:"across"` 是橫肋；`behind` 是槽底多亮，0–1 |
+| `size`、`grout`、`bond`、`gloss` | （磚）一塊的闊高（毫米）、灰縫顏色、錯縫 0–1、釉面反光 |
+| `vary`、`second`、`share` | （磚）每塊深淺；紙皮石常由兩隻顏色混貼，`second` 是第二隻，`share` 是它佔多少（預設 0.4） |
+| `patches`、`patch` | （磚）補過磚的地方佔多少和補磚的顏色 |
+| `uv:true` | 用以米計的 UV 定位，給弧形的牆 |
+
+- 近景的玻璃可以先套 `rooms` 再套 `clad.glass`，`mirror` 用 0.3–0.5；遠景只套 `clad.glass`。透明材質會連透明度一起算。金屬和磚之後可以再疊 `weather`。
+- 夜景照舊改 `hk.strength.value`，反射跟着變暗，對面的窗亮燈。
+- 新地標用它代替 `hk.glass`、`hk.sky` 和 `hk.satin`；那三個留給已完成的地標。不鏽鋼柱和壓型鋼板仍用 `street`。
+
+### `weather({hk, ground, seed})`
+
+給灰泥、混凝土、石、磚、木、油漆和瓦加上舊痕，疊在材質原有的紋理上面。真實的污漬不是到處一樣的噪點：水停在窗台、壓頂和簷口，沿着下面的牆流；雨水濺髒牆腳；灰塵落在朝上的面。`finish(root)` 自己從砌好的模型找出這些橫邊，在它們下面畫水痕，所以改了窗的位置，水痕也跟着走。
+
+```js
+// 只在兩個近景模型，放在所有材質和幾何之後。hk.masonry、hk.tiles 或自己的 hk.shader 要先設好。
+const aged=window.HK_PROPS.weather({hk});
+aged(wall,"plaster");
+aged(columns,"timber",{bleach:.6});     // 照片裏木柱已經發灰
+aged(gable,"plaster",{runs:.35});       // 近年重新粉刷過
+for(const m of [paving,glass,door])aged(m,"shade");
+aged.finish(root);
+```
+
+| 種類 | 預設 |
+|---|---|
+| `plaster`、`concrete`、`stone`、`brick` | 水痕、牆腳濺污、大片色差；混凝土最重，磚另有泛白的鹽漬 |
+| `timber`、`paint` | 木材褪色發灰；油漆只有輕微水痕 |
+| `tile` | 屋面：積塵和青苔，不畫水痕。天台也用這個 |
+| `shade` | 不加污漬，只跟着變暗。騎樓、門廊裏的地面、玻璃和門用它 |
+
+第三個參數改分量，都是 0 至 1：`broad` 大片色差、`patch` 修補過的方塊、`grain` 近看的顆粒、`runs` 水痕、`foot` 牆腳、`top` 朝上的面、`salt` 鹽漬、`bleach` 木材發灰、`hold` 保持本色；`stain` 是污漬的顏色，`ground` 是牆腳的高度。
+
+另外兩樣預設是 0，照片見到才加：`mould` 是黑霉，成片散開，壓頂下面和高處最多；`peel` 是剝落的油漆，要同時給 `under`，即油漆底下的顏色，例如 `aged(gable,"plaster",{mould:.6,peel:.35,under:"#b6b1a4"})`。
+
+另外兩件事和光有關：
+
+- **背光面保持本色。** 網站的天光偏藍，灰牆一進陰影就會變藍。`hold`（預設 0.8）把它拉回材質自己的顏色。
+- **有蓋的地方越往裏越暗。** 騎樓、門廊、天橋底按離露天的距離和樓底的高度變暗。照片裏拱廊深處近乎黑，模型裏外一樣亮就像紙板。
+
+**先抄一個接近的，再按照片調。** 下面幾組已在成品上與照片比過：
+
+| 照片裏的樣子 | 種類和分量 | 用在 |
+|---|---|---|
+| 灰泥牆，近年重新粉刷 | `plaster`，`{runs:.13,foot:.2,broad:.06,patch:.03,top:.4}` | 舊油麻地警署外牆 |
+| 灰泥牆，在騎樓或凹位裏，有修補 | `plaster`，`{runs:.08,foot:.4,broad:.12,patch:.12}` | 舊油麻地警署拱廊內牆 |
+| 白灰泥牆，窗台和線腳下有明顯水痕 | `plaster`，`{runs:.62,foot:.3,broad:.05,patch:.02}` | 1881 主樓 |
+| 1950 年代混凝土，水痕很重 | `concrete`，`{runs:.7}` | 舊油麻地警署新翼 |
+| 花崗石外牆，保養得好 | `stone`，`{runs:.26,foot:.3}` | 1881 露台和廣東道石牆 |
+| 長期沾水的石（噴水池） | `stone`，`{runs:.5,broad:.14}` | 1881 噴水池 |
+| 修復過的紅磚，鹽漬很少 | `brick`，`{salt:.18,runs:.4}` | 1881 消防局與宿舍 |
+| 室內的磚，或玻璃盒裏的外牆 | `brick`，`{runs:0,salt:0}` | 1881 玻璃入口廳 |
+| 油漆牆裙、簷底 | `paint`，`{runs:.12}` | 舊油麻地警署 |
+
+**分量是這座樓的事實，要跟照片。** 油麻地戲院近年重新粉刷過，山牆幾乎是乾淨的，照預設畫就比實景髒。加完用[量色](../studio/QUALITY.md#獨立複核)核對「太乾淨」或「太花」。
+
+限制：深過 1.5 米的平面當作屋面，不會在牆上流水；水痕只認得平直的牆，朝向最多十二個，圓柱和弧牆只有其他效果；材質自己的著色器要由 `hk.shader` 建立；一個材質只加一次。
+
+**牆上出現一排深色尖齒**：多半不是水痕，而是「有蓋處變暗」讀到了牆後面的樓板或山坡。平面圖一格約 0.25–0.3 米，取樣點現在離牆一格半，一般斜牆已經沒有問題；牆身比上面的壓頂縮入很多的弧牆仍可能出現，那種牆不要套 `aged`，改在自己的石縫著色器裏加大片深淺。
+
+### `rooms({hk, seed})`
+
+給窗加上窗後的東西：有深度的房間、家具、窗簾、紗簾、捲簾或百葉、開着的燈，外面再反射天空。人一走動，房間會跟着視線移位。照片裏沒有兩扇窗一樣，而一整面同色的窗是模型最容易露餡的地方。
+
+**不增加三角面，也不用貼圖。** 玻璃仍是原來那一片，全部在著色器裏計算；玻璃同時改成不透明，少畫一層，也不用排序。
+
+```js
+// 只在兩個近景模型。遠景照舊用 hk.glass。玻璃要是 MeshStandardMaterial。
+const rooms=window.HK_PROPS.rooms({hk});
+rooms(flatGlass,"home");
+rooms(shopGlass,"shop",{lit:1});
+rooms.finish(root);              // 所有玻璃都放好之後
+rooms.night.value=1;             // 切到夜景時設 1，回到白天設 0
+```
+
+| 種類 | 預設 |
+|---|---|
+| `home` | 住宅：各家窗簾不同，三成拉到兩旁，其餘有紗簾、捲簾、全拉上，少數亮燈 |
+| `hotel` | 酒店：同一套淺色窗簾和紗簾 |
+| `office` | 辦公室：百葉和捲簾停在不同高度，天花有一排排燈盤 |
+| `shop` | 店舖：明亮，三面貨架 |
+| `hall` | 廟宇、教堂、大堂：深而暗，沒有窗簾 |
+
+第三個參數改預設值：`hang` 是四種遮擋各佔多少（拉到兩旁、紗簾、捲簾、全拉上），`cloth` 四種布色，`slats` 捲簾中百葉的比例，`lit` 亮燈的比例，`depth` 房間深度，`wall`、`floor`、`lamp`、`glass` 顏色，`mirror` 正面看的反射，`fill` 家具多少，`cell` 一大片玻璃按多大分成一間間，`city:true` 反射天際線（只給四周真有高樓的大廈；廟、村屋和院子裏的窗不要用）。**比例和顏色是這座樓的事實，要跟照片。**
+
+- `seed` 可以是數字或文字，例如地標的 ID；同一個種子每次都一樣。
+- `finish` 自己找出每扇窗：同一平面相連的三角形是一扇；中間隔着不超過 14 厘米窗框的兩扇窗門算同一扇，窗簾會連過去。窗框較粗時傳 `{join:.2}`，不想合併傳 `{join:0}`。
+- 一片玻璃比 `cell` 大很多時，會平均分成幾間房。分隔和窗框對不上，就把 `cell` 設成實際的開間和層高。
+- 朝天的玻璃（天窗）只有反射，沒有房間。
+- 需要看穿到真實室內的玻璃（例如已經砌好的大堂）不要用它。
+- 放在 `hk.finish()` 之前，玻璃才會接到窗框的影子。
 
 ### `bus(options, detail)`
 
@@ -190,6 +342,68 @@ r.finish("street");
 | `ad` | 車身廣告位：0 沒有，1–5 五款自製佔位海報（只有通用字眼，沒有品牌） | 約一半有 |
 | `seed` | 種子：決定以上沒傳的項目，以及漆面深淺、座位上的乘客、污跡花紋 | 0 |
 
+### `taxi(options, detail)`
+
+```js
+const cab=P.taxi({livery:"red",seed:3},detail);cab.position.set(0,0,-3.1);group.add(cab);   // 車頭朝 +X，司機在 +Z
+```
+
+| 參數 | 意思 | 沒傳時 |
+|---|---|---|
+| `livery` | `red` 市區（銀灰車頂）、`green` 新界（白頂）、`blue` 大嶼山（白頂） | 紅或綠，紅較多；藍要自己指定 |
+| `seats` | 車頭車尾的座位牌，4 或 5 | 由種子決定 |
+| `plate` | 車牌字樣，兩行；白底在前，黃底在後 | 由種子決定 |
+| `dirt` | 門檻、輪拱和車尾的路面污跡，0–1 | 0.1–0.5 |
+| `forHire` | 頂燈和擋風玻璃後的「的士」牌亮着 | 約一半 |
+| `driver` | 有沒有司機 | 有 |
+
+**選哪一種**：市區和新界的士只在各自的營業範圍出現，藍色只在大嶼山和機場一帶。地標在港島、九龍用 `red`，不要為了顏色好看混着放。車身不畫廣告、車會名稱和廠徽。
+
+### `minibus(options, detail)`
+
+```js
+const plb=P.minibus({roof:"red",to:["旺角","MONG KOK"],seed:2},detail);plb.position.set(6,0,-3.1);group.add(plb);   // 車頭朝 +X，車門在 -Z
+```
+
+| 參數 | 意思 | 沒傳時 |
+|---|---|---|
+| `roof` | `red` 紅色小巴（沒有固定路線）、`green` 綠色專線小巴 | 紅較多 |
+| `route`、`to` | 站牌箱的路線號和目的地 `[中文, 英文]` | 照片裏見過的幾個 |
+| `wrap` | 車身廣告的底色；車門、窗框和車頂不變。不畫商戶名稱 | 沒有，米黃色 |
+| `plate`、`seats`、`dirt`、`driver` | 車牌、座位數、污跡 0–1、司機 | 種子；19；0.15–0.75；有 |
+
+綠色專線小巴的路線號、目的地要查地標門前真有的路線，不要用預設值；查不到就用紅頂。
+
+### `tram(options, detail)`
+
+```js
+const car=P.tram({number:25,to:["跑馬地","Happy Valley"],wrap:null,seed:3},detail);car.position.set(0,0,-1.4);group.add(car);   // 車頭朝 +X，上落車在 -Z，路軌面在 y = 0
+```
+
+| 參數 | 意思 | 沒傳時 |
+|---|---|---|
+| `number` | 車號：車頂號碼箱、車頭尾四角 | 照片裏見過的幾個 |
+| `to` | 目的地 `[中文, 英文]`，車頭顯示英文，車尾和車門旁顯示中文 | 照片裏見過的幾個 |
+| `wrap` | `null` 是標準綠色；一個顏色是全車廣告的底色；兩個顏色是上下兩色。不畫商戶名稱 | 一半是綠色 |
+| `wire` | 架空電線的高度（米，5–6.5），集電桿會碰到這個高度 | 5.65 |
+| `riders`、`driver`、`duty`、`dirt` | 乘客比例 0–1、司機、車頭的小更牌、污跡 0–1 | 0.15–0.65；有；種子；0.15–0.75 |
+
+**在哪裏用**：電車只在港島北岸的路軌上走（堅尼地城至筲箕灣，另有跑馬地環線）。九龍和新界不要放。目的地要是那條路上的電車真會去的。路軌（軌距 1.067 米）和電線由地標自己畫。
+
+### `ferry(options, detail)`
+
+```js
+const boat=P.ferry({model:"lamma",name:["SEA STAR","海鈴"],seed:1},detail);boat.position.set(0,-3,0);group.add(boat);   // 船頭朝 +X，水面在 y = 0，中點在 x = 0
+```
+
+| 參數 | 意思 | 沒傳時 |
+|---|---|---|
+| `model` | `lamma`（南丫、坪洲線雙體船，28 米）、`bay`（愉景灣雙體船，35 米）、`swift`（長洲、梅窩高速船，30 米）、`triple`（長洲、梅窩普通渡輪，65 米） | 種子 |
+| `name` | 船名，一個字串或 `[英文, 中文]` | 照片裏見過的幾個。`SEA STAR`、`SEA SILVER`、`SEA SUPERB`、`DiscoveryBay 3`、`FIRST FERRY XI`、`XIN FEI` 會連帶畫上照片裏的牌照號碼和載客人數 |
+| `dirt` | 鏽水、水線污跡 0–1 | 0.2–0.8 |
+
+**在哪裏用**：只放在照片拍到同一款船停泊的泊位，並在筆記寫明日期。船名是船上真有的；營辦商標誌不畫。地標自己畫水面，把船放在水面的高度。
+
 `HK_PROPS.triangles(object)` 數三角面。`HK_PROPS.species`、`banyanForms`、`busModels`、`liveries` 列出可用的名字。
 
 ## 面數
@@ -200,6 +414,10 @@ r.finish("street");
 | 修剪街樹 | 380–490 | 約 0.7–1.3 萬，隨樹冠大小、樹幹數和樹池 |
 | 盆栽圓球灌木 | 130 | 約 1,900–2,300 |
 | 雙層巴士 | 716 | 2.7–3.7 萬，隨乘客和廣告 |
+| 的士 | 約 430 | 約 1.9 萬 |
+| 小巴 | 約 240 | 約 1.5 萬 |
+| 電車 | 120 | 約 1.0–1.6 萬，隨乘客 |
+| 渡輪 | 234–904 | 約 0.5–1.2 萬，隨船款 |
 
 `npm test`（`tools/props.test.mjs`）檢查決定性、不同種子確實不同、明確參數被保留、按需載入（共用包裏沒有道具，載入樹不會載入巴士）、Blender 樹幹能解碼、頂部沒有高出分叉的根條、主枝接口以外的部分都在接口半徑內，管狀體的面朝外（用單面材質時看得到近側的壁），以及這些上限（樹 800 / 42,000，修剪街樹 600 / 18,000，盆栽 200 / 3,000，巴士 800 / 40,000）。近景的細節主要在葉片貼圖、樹皮和樹幹的形狀，不在面數。它也檢查 `bus-*.js`：每個檔案不超過 400 KB，每個工廠能載入，座標有限，法線是單位長度，UV 在 0–1 內；修剪植物的高、寬、冠底符合傳入的值，枝條不穿出樹冠，而且不會載入老榕樹；老榕樹的輸出和記錄的數值一致（有意改榕樹時，看過 gallery 再更新）；以及只載入巴士的遠景層時，遠景巴士照樣能建，近景會報錯說要載入近景層。
 
@@ -238,6 +456,73 @@ BLENDER_BIN=/path/to/blender npm run props -- rebuild   # 在臨時資料夾重�
 **還沒做到的**：沒有真正的兩軸車身（香港的 Enviro500 MMC 都是三軸）；沒有 2020 年後的新款車頭；車身沒有公司標誌和 ENVIRO500 字樣，廣告是自製佔位；車廂只有座位、扶手、樓梯和企柱。
 
 三個 `bus-*.js` 只隨近景層下載，`bus.js`（含遠景車殼）隨遠景層下載；都不在共用包裏。
+
+## 的士
+
+**車型**：豐田 Crown Comfort，1990 年代末起香港最多的的士。長 4.695 米、闊 1.695 米、軸距 2.785 米。新一代的混能的士（車身較高）還沒有做。
+
+**來源**（Wikimedia Commons，只在本地參考，不提交）：
+
+- [HK Toyota Comfort Green Taxi](https://commons.wikimedia.org/wiki/File:HK_Toyota_Comfort_Green_Taxi.jpg)，2008 年，側面：輪廓、窗位、門縫、防撞條
+- [Urban Taxi Toyota Comfort VV9455 2024-05-30](https://commons.wikimedia.org/wiki/File:(HKG-Hong_Kong)_Urban_Taxi_Toyota_Comfort_VV9455_2024-05-30.jpg)，2024 年，車頭：格柵、頭燈、保險槓、座位牌
+- [Toyota Crown Comfort Red Taxi Front Rear](https://commons.wikimedia.org/wiki/File:Toyota_Crown_Comfort_Red_Taxi_Front_Rear.jpg)，2017 年，車尾：尾燈、車牌、後窗
+- [HE9991 (Hong Kong Lantau Taxi) 22-05-2020](https://commons.wikimedia.org/wiki/File:HE9991(Hong_Kong_Lantau_Taxi)_22-05-2020.jpg)，2020 年，大嶼山的藍色
+
+**做法**：沒有用 Blender。車身和車廂各是一圈從上面看的輪廓，沿側面剖線升起，再在頂上合攏，所以遠景和近景是同一個形狀，只是分段不同。車門、窗框、字樣畫在貼圖上，車窗和輪拱從貼圖挖空；燈、格柵、保險槓是貼着車身曲面、微微凸起的面。整個近景只有約 42 KB 程式，沒有網格檔。做其他房車、輕型貨車可以沿用這個辦法。
+
+## 小巴
+
+**車型**：豐田 Coaster 2017 年起的長身款，19 座。長 6.99 米、闊 2.08 米、軸距 3.935 米。較舊的 16 座短身款還沒有做。
+
+**來源**（Wikimedia Commons，只在本地參考，不提交）：
+
+- [New Red Public Light Bus 26-01-2018](https://commons.wikimedia.org/wiki/File:New_Red_Public_Light_Bus_26-01-2018.jpg)，車頭和右側：窗位、站牌箱、格柵、頭燈
+- [WT2489 Hong Kong Island 22 10-09-2020](https://commons.wikimedia.org/wiki/File:WT2489_Hong_Kong_Island_22_10-09-2020.jpg)，日間的米黃色和綠色、站牌箱上的字
+- [YZ7069 New Territories GMB 59S(Rear) 20-07-2024](https://commons.wikimedia.org/wiki/File:YZ7069_New_Territories_GMB_59S(Rear)_20-07-2024.jpg)，車尾、左側車門
+
+**做法**和的士一樣，但整部車只有一層車殼：從下到上十二圈輪廓，窗和輪拱從貼圖挖空。
+
+## 電車
+
+**車型**：2011 年起的鋁合金車身，是現在街上最多的一種。長 9 米、闊 2 米、軸距 2.6 米、軌距 1.067 米（[維基百科「香港電車」](https://zh.wikipedia.org/wiki/香港電車)）。條目寫收起集電桿時高 4.502 米；從照片量，車頂約 4.46 米，號碼箱再高約 0.3 米。舊式木框車、開篷觀光車和復古派對車沒有做。
+
+**來源**（Wikimedia Commons，只在本地參考，不提交）：
+
+- [25 號，2026-12-08](https://commons.wikimedia.org/wiki/File:(HKG-Hong_Kong)_RATP_Dev_Asia_No.25_Hong_Kong_Tramways_2026-12-08.jpg)，標準綠色塗裝、車頭和右側：窗位、燈、號碼箱、集電桿、車底
+- [60 號和 24 號，2026-12-08](https://commons.wikimedia.org/wiki/File:(HKG-Hong_Kong)_RATP_Dev_Asia_No.60_Hong_Kong_Tramways_2026-12-08.jpg)，兩部廣告車並排，車頭比例、車輪
+- [157 號，2021-08-21](https://commons.wikimedia.org/wiki/File:Hong_Kong_Tramways_157(130)_to_Shau_Kei_Wan_21-08-2021.jpg)，左側：兩道門、下層五個窗、路線牌、EXIT 貼紙
+- [莊士敦道，2019-09-21](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94_Wan_Chai_%E8%8E%8A%E5%A3%AB%E6%95%A6%E9%81%93_Johnston_Road_tram_body_ads_September_2019_SSG_02.jpg)，左側正面，量窗位和號碼箱
+- [春秧街，2021-01-16](https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6%E6%9D%B1%E5%8D%80_Eastern_District_%E5%8C%97%E8%A7%92_North_Point_%E6%98%A5%E7%A7%A7%E8%A1%97_Chun_Yeung_Street_tram_January_2021_SS2_01.jpg)，正對車頭，量闊和高的比例
+- [41 號車尾，2026-05-30](https://commons.wikimedia.org/wiki/File:Hong_Kong_Tramways_41_to_Whitty_Street_Depot(Rear)_30-05-2026.jpg)，車尾和右側：三個下層窗、車尾燈、壓桿的鈎
+- [車廂，2023-01-08](https://commons.wikimedia.org/wiki/File:Hong_Kong_Tramways_compartment_08-01-2023.jpg)，天花、燈管、扶手、樓梯位置
+
+**估計的部分**：車輪直徑（0.76 米）、轉向架的小件、集電桿長度從照片估計。座位數和座位排法沒有核實，只做成玻璃後的輪廓。
+
+**做法**和小巴一樣：一圈平面輪廓升到車頂，窗、門和車底開口從貼圖挖空。車頭和車尾用同一張圖，只有車頭的保險槓有白色弧線。薄鋁板的起伏是貼圖上淡淡的明暗，不是幾何。
+
+## 渡輪
+
+**船款**：四款都停泊在中環二至五號碼頭。`lamma` 長 28 米、闊 8 米（[港九小輪船隊頁](https://hkkf.com.hk/en/?p=9644)）；`triple` 長 65 米（[ShipSpotting 上新光的記錄](https://www.shipspotting.com/photos/3426548)）。
+
+**來源**（Wikimedia Commons，只在本地參考，不提交）：
+
+- [海永，2019-12-16](https://commons.wikimedia.org/wiki/File:HKKF_Sea_Superb_in_Central_Pier_2_16-12-2019.jpg)，南丫線雙體船：中英文船名和船牌
+- [海鈴，2026-08-11](https://commons.wikimedia.org/wiki/File:SeaStar_Central4_20260811.jpg)，南丫線雙體船：左舷、船名、輪胎護舷
+- [HKK 6，2026-03-31](https://commons.wikimedia.org/wiki/File:HKKF_HKK6_20260331.jpg)，同公司另一艘船，船頭和駕駛室
+- [海成，2015](https://commons.wikimedia.org/wiki/File:Sea_Success_HKKF_Central_to_Peng_Chau_24-03-2015.jpg)，同一款船行駛中的側面
+- [愉景灣 3 號，2026-11-10](https://commons.wikimedia.org/wiki/File:DiscoveryBay3_CentralPier3_20261110.jpg)，白底綠斜條、紅色駕駛室頂
+- [愉景灣 3 號，2017-03-07](https://commons.wikimedia.org/wiki/File:Discovery_Bay_Ferry_Discovery_Bay_3.jpg)，側面窗位和船頭
+- [新輝拾壹，2022-08-06](https://commons.wikimedia.org/wiki/File:09_06_August_2022_1347_Sun_Ferry_First_Ferry_XI_I.jpg)，高速船左舷、船名
+- [新輝拾壹船尾，2022-08-06](https://commons.wikimedia.org/wiki/File:11_06_August_2022_1348_Sun_Ferry_First_Ferry_XI_III.jpg)，船尾甲板
+- [新飛，2024-01-01](https://commons.wikimedia.org/wiki/File:01012024_134039_XIN_FEI.jpg)，三層渡輪右舷：窗位、煙囪、前後桅
+- [新飛，2023-01-02](https://commons.wikimedia.org/wiki/File:02_01_2023_15_20_19_Xin_Fei_1986_-_2.jpg)，前甲板：低舷牆、弧形收口、淺綠絞盤、藍橙箱、圓角窗
+- [新飛，2024-12-07](https://commons.wikimedia.org/wiki/File:07122024_1416_XIN_FEI_2.jpg)，船頭和駕駛室
+
+**估計的部分**：`bay` 的 35 米、`swift` 的 30 米和 `triple` 的 14 米闊是從照片比例估計；水線以下的船底、右舷（假設和左舷對稱）、船艙內部沒有核實。
+
+**做法**：船殼按一組由船尾到船頭的橫切面放樣，雙體船有兩個船身和中間的隧道。船側的顏色、窗、門、船名、焊縫和鏽水畫在一張按米計的貼圖上，另一張貼圖控制玻璃亮、油漆啞，近景再加一張凹凸圖：板縫、窗格凹入，門框、舷木凸出，鋼板有輕微起伏。
+
+**先找大圖**：第一版用 500 像素的縮圖做，看不出前甲板、門軌、牌照和艉部的形狀，要整艘重做。船和建築都一樣，主要照片先取 1920 像素以上，再逐個部位切近看。
 
 ## 改生成器之前
 

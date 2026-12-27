@@ -4,18 +4,37 @@ import {createHash} from "node:crypto";
 import {readFile} from "node:fs/promises";
 import {join} from "node:path";
 import {root} from "./registry.mjs";
-import {rows,section} from "./notes.mjs";
+import {rows,section} from "./plan.mjs";
 import {fingerprint} from "./hybrid.mjs";
+import {hasSheet} from "./plan.mjs";
 import {atlasContext} from "./sandbox.mjs";
 import {readDiffs} from "./match-core.mjs";
 
 const read=file=>readFile(join(root,file),"utf8");
 const legacy=JSON.parse(await read("tools/quality-baseline.json"));
-export const aspects=["體量與比例","入口與動線","專屬構件","側背與屋頂","材質與街區","地圖近景"];
+// The builder's own table (交付複核) is no longer asked for: 192 rows were written for 32 landmarks and not one
+// said that something was wrong. The independent review found 503 differences on 16.
 export async function version(place){
-  // Exclude credits, copy and thumbnail edits. Include view, placement and LOD changes.
-  const {sources,credit,shape,name,short,english,district,year,order,thumbnailVersion,scripts,...model}=place;
+  // Exclude credits, copy and thumbnail edits, and where the map's camera goes when the place is chosen. Include view, placement and LOD changes.
+  const {sources,credit,shape,name,short,english,district,year,order,thumbnailVersion,focusFrom,scripts,...model}=place;
   return createHash("sha256").update(await fingerprint(place)).update(JSON.stringify(model)).digest("hex").slice(0,20);
+}
+// The model as the viewer shows it: every shape, place and colour, and the text of the close scripts. Two versions
+// with the same print differ only on the map. Textures drawn by a map script are not seen here.
+export const viewerPrint=async place=>(await viewerState(place)).print;
+export async function viewerState(place){
+  const ctx=await atlasContext(),hash=createHash("sha256"),bytes=a=>hash.update(Buffer.from(a.buffer,a.byteOffset,a.byteLength));
+  await ctx.HK_LOADER.load(place.id,"map");await ctx.HK_LOADER.load(place.id,"close");
+  for(const file of [...place.scripts.close].sort())hash.update(await readFile(join(root,"src",file),"utf8"));
+  const model=ctx.buildHongKongLandmark(place.id);model.updateMatrixWorld(true);
+  model.traverse(o=>{
+    if(!o.isMesh)return;
+    hash.update([o.name,...[o.material].flat().map(m=>[m.color?.getHexString?.(),m.roughness,m.metalness,m.opacity,m.visible]),...o.matrixWorld.elements].join());
+    bytes(o.geometry.attributes.position.array);if(o.geometry.index)bytes(o.geometry.index.array);
+    if(o.instanceMatrix)bytes(o.instanceMatrix.array);if(o.instanceColor)bytes(o.instanceColor.array);
+  });
+  const size=new ctx.THREE.Box3().setFromObject(model).getSize(new ctx.THREE.Vector3()).toArray().map(v=>Math.round(v*100)/100);
+  return {print:hash.digest("hex").slice(0,20),size};
 }
 export function needsReview(id,key){
   return !Object.hasOwn(legacy,id)||legacy[id]!==key;
@@ -23,7 +42,14 @@ export function needsReview(id,key){
 // Models reviewed before the photo match existed keep their review until they change again.
 // The list only shrinks: a revised model loses its place on it and needs a 差異清單.
 export const matchBaseline=JSON.parse(await read("tools/match-baseline.json"));
+// One version of one model that the maintainer chose to publish with the photo match unfinished:
+// {"<id>": {"model": "<version>", "date": "2026-12-26", "why": "..."}}. Any change to the model ends it,
+// the delivery review still applies, and the note keeps listing what did not pass. The file counts as
+// shared (tools/scope.mjs), so a landmark's own pull request cannot carry one.
+export const matchWaived=JSON.parse(await read("tools/match-waived.json"));
+export const waived=(id,key,list=matchWaived)=>Object.hasOwn(list,id)&&list[id].model===key;
 export function needsMatch(id,key){
+  if(waived(id,key))return false;
   return !Object.hasOwn(matchBaseline,id)||matchBaseline[id]!==key;
 }
 
@@ -34,34 +60,7 @@ function vector(text){
   return v.map(Number);
 }
 
-export function readReview(place,text,key){
-  const block=section(text,"交付複核")??"";
-  assert(block.split("\n").some(line=>line.trim()==="模型版本 "+key),
-    "Missing or stale 交付複核. Run inspect, compare and npm run review -- "+place.id+" on the final model, then review the images.");
-  const list=rows(block);
-  const views=new Set(place.views?.map(([v])=>v));
-  const seen=new Set(),angles=new Set(),refs=new Set(),observations=new Set();
-  const sources=new Map(rows(section(text,"證據")??"").map(([label,url])=>[label,url]));
-  for(const [label,url] of place.sources??[])sources.set(label,url);
-  for(const cells of list){
-    const [aspect,view,label,observation,verdict,result]=cells;
-    assert(cells.length===6&&![aspect,view,label,observation,result].some(blank),aspect+": incomplete 交付複核 row.");
-    assert(aspects.includes(aspect)&&!seen.has(aspect),"Duplicate or unknown review aspect: "+aspect);
-    seen.add(aspect);
-    if(aspect==="地圖近景")assert.equal(view,"map-close","Review map-close against the viewer.");
-    else{
-      assert(views.has(view),"No such viewer angle: "+view);
-      angles.add(view);
-    }
-    const url=sources.get(label);
-    assert(url&&/https?:\/\//.test(url),"Use a source label from 證據 or landmark.json: "+label);
-    refs.add(url);
-    assert(["符合","近似"].includes(verdict),"Resolve blockers before delivery. Use 符合 or 近似 with a specific limitation.");
-    assert(!observations.has(observation)&&result!==observation,aspect+": describe the distinct observation and outcome.");
-    observations.add(observation);
-  }
-  assert(aspects.every(a=>seen.has(a)),"Missing review aspects: "+aspects.filter(a=>!seen.has(a)).join(", "));
-  assert(angles.size>=3&&refs.size>=3,"Check at least three viewer angles and three distinct sources.");
+export function readProbes(text){
   const probes=rows(section(text,"空間抽查")??"");
   assert(probes.length,"Record at least one 空間抽查 through an identifying feature.");
   return probes.map(cells=>{
@@ -86,20 +85,23 @@ export function measureProbes(T,model,probes,tier){
     return hit;
   });
 }
-export async function checkQuality(place){
+// `built` holds the two close models when the caller has them already: {THREE, models:[mapExterior, viewer]}.
+export async function checkQuality(place,built){
   const key=await version(place);
   if(!needsReview(place.id,key))return null;
   const text=await read("studio/landmarks/"+place.id+".md");
-  const probes=readReview(place,text,key);
+  const probes=readProbes(text);
   // The probes run even when the photo match has a problem, so one run reports both.
   const problems=[];
-  if(needsMatch(place.id,key))try{readDiffs(text,key);}catch(err){problems.push(err.message);}
-  const ctx=await atlasContext();
-  await ctx.HK_LOADER.load(place.id,"map");
-  await ctx.HK_LOADER.load(place.id,"close");
-  for(const tier of ["mapExterior",undefined]){
-    const model=ctx.buildHongKongLandmark(place.id,tier);
-    try{measureProbes(ctx.THREE,model,probes,tier??"viewer");}catch(err){problems.push(err.message);}
+  if(needsMatch(place.id,key))try{readDiffs(text,key,{sheet:hasSheet(text)});}catch(err){problems.push(err.message);}
+  if(!built){
+    const ctx=await atlasContext();
+    await ctx.HK_LOADER.load(place.id,"map");
+    await ctx.HK_LOADER.load(place.id,"close");
+    built={THREE:ctx.THREE,models:["mapExterior",undefined].map(tier=>ctx.buildHongKongLandmark(place.id,tier))};
+  }
+  for(const [i,tier] of ["mapExterior","viewer"].entries()){
+    try{measureProbes(built.THREE,built.models[i],probes,tier);}catch(err){problems.push(err.message);}
   }
   assert(!problems.length,problems.join("\n  "));
   return probes.length;

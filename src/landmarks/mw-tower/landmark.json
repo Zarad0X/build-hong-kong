@@ -1,0 +1,95 @@
+{
+  "id": "mw-tower",
+  "name": "MW Tower 文咸東街 111 號",
+  "english": "MW Tower, 111 Bonham Strand",
+  "district": "上環",
+  "year": 2009,
+  "builder": "buildMwTower",
+  "order": 1028,
+  "coordinates": [
+    114.1508298,
+    22.2861662
+  ],
+  "heading": 13.38,
+  "height": 90.9,
+  "breadth": 15.8,
+  "shape": "平台臨街一面是十列摺成三角形的銀色鋁板，兩條三角形玻璃窗橫過其中，透出暖光；後面一幢只有 7.7 米闊的銅金色玻璃高樓，兩側夾着深灰色金屬直柱。",
+  "credit": "2009 年落成 · 原名 BLINK · 建築師未核實",
+  "sources": [
+    [
+      "地圖輪廓",
+      "https://www.openstreetmap.org/way/1215805535"
+    ],
+    [
+      "地政總署建築物記錄（經 Esri 中國（香港）轉載）",
+      "https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71"
+    ],
+    [
+      "維基共享：113 號與 MW Tower（2022-11）",
+      "https://commons.wikimedia.org/wiki/File:%E9%A6%99%E6%B8%AF_Hong_Kong_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E6%9D%B1%E8%A1%97_113_%E8%99%9F_113_Bonham_Strand,_2022.jpg"
+    ],
+    [
+      "維基共享：正面（2020-03）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_Bonham_Strand_shops_n_buildings_March_2020_SS2_07.jpg"
+    ],
+    [
+      "維基共享：BLINK 時期（2015-01）",
+      "https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_%E4%B8%8A%E7%92%B0%E6%96%87%E5%92%B8%E6%9D%B1%E8%A1%97_111%E8%99%9F_Bonham_Strand_Blink_office_building_Jan-2015_LG2.jpg"
+    ],
+    [
+      "尚簽物業：塔樓正面照片、標準層平面、落成年份",
+      "https://valueproperties.com.hk/en-US/buildings/m-w-tower"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "整幢"
+    ],
+    [
+      "street",
+      "街上看"
+    ],
+    [
+      "skin",
+      "摺疊鋁板"
+    ],
+    [
+      "entrance",
+      "入口"
+    ],
+    [
+      "tower",
+      "塔樓"
+    ],
+    [
+      "roof",
+      "屋頂"
+    ],
+    [
+      "back",
+      "背面"
+    ]
+  ],
+  "scenery": [
+    "mw-tower_ground"
+  ],
+  "props": [
+    "weather"
+  ],
+  "shadows": true,
+  "closeUp": [
+    16,
+    30,
+    78
+  ],
+  "azimuth": 0.55,
+  "focusZoom": 18,
+  "pinBearing": 20,
+  "focusFrom": {"eye": [20.8, 18.1, 20], "look": [-0.0, 8.3]},
+  "color": "#a9adae",
+  "short": "MW Tower",
+  "viewerLight": {
+    "study": true
+  }
+}

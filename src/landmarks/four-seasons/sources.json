@@ -1,0 +1,67 @@
+{
+ "status": "in_development",
+ "sources": [
+  {
+   "label": "地圖輪廓：酒店",
+   "url": "https://www.openstreetmap.org/way/148554935",
+   "kind": "map"
+  },
+  {
+   "label": "地圖輪廓：四季匯",
+   "url": "https://www.openstreetmap.org/way/148554936",
+   "kind": "map"
+  },
+  {
+   "label": "地圖輪廓：基座",
+   "url": "https://www.openstreetmap.org/way/1097239635",
+   "kind": "map"
+  },
+  {
+   "label": "酒店資料：建築師、層數",
+   "url": "https://press.fourseasons.com/hongkong/hotel-facts",
+   "kind": "page"
+  },
+  {
+   "label": "高度與層數",
+   "url": "https://www.skyscrapercenter.com/building/wd/3022",
+   "kind": "page"
+  },
+  {
+   "label": "海旁正面與基座（2010-10）",
+   "url": "https://commons.wikimedia.org/wiki/File:Four_Seasons_Hotel_Hong_Kong_4250.JPG",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "西北面（2016-05）",
+   "url": "https://commons.wikimedia.org/wiki/File:2016_-_Four_Seasons_Hotel_Hong_Kong_(_Ank_Kumar_)_01.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "城市一側（2015-12）",
+   "url": "https://commons.wikimedia.org/wiki/File:Four_Seasons_Hotel_Hong_Kong.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "維港遠看（2008-06）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_Four_Seasons_Hotel_2008.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "天台花園看四季匯（2017-12）",
+   "url": "https://commons.wikimedia.org/wiki/File:Four_Seasons_Hotel_Hong_Kong_viewed_from_IFC_Mall.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "幕牆近拍（2008-04）",
+   "url": "https://commons.wikimedia.org/wiki/File:Alain_Robert_ascend_of_Four_Seasons_Hotel_Hong_Kong_-_01.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "塔頂近拍（2008-04）",
+   "url": "https://commons.wikimedia.org/wiki/File:Alain_Robert_ascend_of_Four_Seasons_Hotel_Hong_Kong_-_33.jpg",
+   "kind": "photo_or_gallery"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": []
+}

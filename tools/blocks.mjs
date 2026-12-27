@@ -2,12 +2,13 @@
 // surface (src/districts/ground/<id>-blocks.js), leaving out whatever a landmark already covers.
 //   npm run blocks -- <id> <overpass.json> <facts.json> [trees.json]
 //   overpass.json  an Overpass answer with geometry (`out geom`) for ways and relations with `building`
-//   facts.json     {"<w|r><osm id>": {kind, wall, glass, roof, parts: [{h, base, floors, ring?}]}}, in metres
+//   facts.json     {"<w|r><osm id>": {kind, wall, glass, roof, by, parts: [{h, base, floors, ring?}]}}, in metres
 //                  above the street; a part without its own ring has the outline of the building, and may
 //                  have its own kind, wall and glass. A building without an entry is left out and listed
 //   trees.json     [[x, z, crown radius, 1 for a palm], ...] in metres; those within reach of a landmark's
 //                  own planting or walls are left out, and those on a carriageway are moved to its edge or
 //                  left out -> <id>-trees.js
+//                  `by` says where its colours come from: the date of a photograph, or "satellite"
 // Before anything is written the facts are checked against each other (see `doubts`); the tool stops on a
 // doubt until the fact is corrected or the building is named in facts.json as {"checked": "<why it is right>"}.
 // Only buildings whose centre is inside the street's `blocks` area are written: there the plain city
@@ -117,6 +118,7 @@ async function main(){
   rows.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
   const ctx=await atlasContext();await ctx.HK_LOADER.files(["districts/ground/surface.js",`districts/ground/${id}.js`]);
   const {decks,streets}=ctx.buildStreetGround(id,{box:place.box}).userData,checked=Object.fromEntries(Object.entries(facts).filter(([,f])=>f.checked).map(([k,f])=>[k.slice(1),f.checked])),wrong=doubts(rows,decks,checked);
+  for(const key of new Set(rows.map(r=>r[0]))){const [k,f]=Object.entries(facts).find(([k])=>k.slice(1)===String(key));if(!f.checked&&(!f.by||f.by==="guess"))wrong.push(`${k} ${f.name??""}: its colours have no source (by)`);}
   if(wrong.length){console.log("Not written. These facts disagree:\n  "+wrong.join("\n  "));process.exit(1);}
   await writeFile(path.join(source,`districts/ground/${id}-blocks.js`),`// Ordinary buildings of ${id}: outlines from OpenStreetMap (© OpenStreetMap contributors, ODbL), heights and colours as\n// explained in docs/blocks.md. [osm id, foot, top, floors, kind, wall, glass, roof, outlines in decimetres]\n// Made by tools/blocks.mjs; do not edit.\n(window.HK_BLOCK_DATA??={})[${JSON.stringify(id)}]=[\n${rows.map(r=>JSON.stringify(r)).join(",\n")}\n];\n`);
   console.log(`${new Set(rows.map(r=>r[0])).size} buildings in ${rows.length} parts written; ${left.length} belong to landmarks; ${none.length} without facts or too small`);

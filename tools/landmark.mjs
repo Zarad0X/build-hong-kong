@@ -13,6 +13,7 @@
 //   npm start                      serves src/ at http://127.0.0.1:8765/
 //
 // inspect and thumb drive the Chrome already installed on the machine. See tools/browser.mjs.
+import {politeFetch} from "./polite.mjs";
 import assert from "node:assert/strict";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
 import path from "node:path";
@@ -21,6 +22,7 @@ import {atlasRoutes, lintRegistry, loadRegistry, reserved, root, slug, source} f
 import {atlasContext} from "./sandbox.mjs";
 import {mapCost, newLandmark, overBudget, readBudget, sceneryOf} from "./budget.mjs";
 import {version} from "./quality.mjs";
+import {measureAside} from "./measure.mjs";
 import {checkNote, legacyNotes} from "./notes.mjs";
 import {citedFiles, takenOn} from "./match-core.mjs";
 
@@ -37,13 +39,10 @@ const stage=`
     const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha,preserveDrawingBuffer:true});
     renderer.outputColorSpace=T.SRGBColorSpace;
     renderer.toneMapping=T.ACESFilmicToneMapping;
-    renderer.toneMappingExposure=1.15;
-    const scene=new T.Scene();
-    scene.add(new T.HemisphereLight(0xd8edff,0x717f86,2.45));
-    const key=new T.DirectionalLight(0xffead0,2.3);key.position.set(-100,230,170);
-    const rim=new T.DirectionalLight(0xb5e1ff,1.5);rim.position.set(135,190,-100);
-    scene.add(key,rim);
-    return {renderer,scene};
+    const scene=new T.Scene(),rig=window.HK_STUDIO_LIGHT.rig(renderer,scene);
+    // Shadows as the viewer casts them, for what stands within the span around the target.
+    const light=(id,target,span)=>rig.aim(window.HK_LANDMARKS.find(place=>place.id===id),undefined,{target,span,frameWidth:span});
+    return {renderer,scene,light};
   }
   function boundsOf(model){
     const box=new T.Box3();
@@ -97,9 +96,10 @@ const sheet=(id,azimuth,heading)=>`(()=>{${stage}
   const box=boundsOf(model),size=box.getSize(new T.Vector3());
   const width=1800,height=1200,columns=3,rows=2,cell={w:width/columns,h:height/rows};
   const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
-  const {renderer,scene}=stageFor(canvas,false);
+  const {renderer,scene,light}=stageFor(canvas,false);
   scene.background=new T.Color("#223844");
   scene.add(model);
+  light(${JSON.stringify(id)},box.getCenter(new T.Vector3()),Math.max(size.x,size.y,size.z)*1.2);
   renderer.setScissorTest(true);
   const camera=new T.OrthographicCamera();
   const names=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
@@ -127,6 +127,35 @@ const sheet=(id,azimuth,heading)=>`(()=>{${stage}
   const data=out.toDataURL("image/png");
   renderer.dispose();renderer.forceContextLoss();
   return data;
+})()`;
+
+// The outer edge of the ground, from straight above with everything over 1.5 m cut away. A site
+// that fades out has half-transparent pixels along its edge; one that was cut off goes from
+// nothing to solid within a metre. Returns the share of the edge that is cut off, side by side.
+const groundEdge=id=>`(()=>{${stage}
+  const model=window.buildHongKongLandmark(${JSON.stringify(id)}),box=boundsOf(model),size=box.getSize(new T.Vector3());
+  const px=Math.min(6,1500/Math.max(size.x,size.z)),pad=6,w=Math.ceil(size.x*px)+pad*2,h=Math.ceil(size.z*px)+pad*2;
+  const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+  const {renderer,scene}=stageFor(canvas,true);renderer.setClearColor(0,0);renderer.shadowMap.enabled=false;scene.add(model);
+  const camera=new T.OrthographicCamera(-w/px/2,w/px/2,h/px/2,-h/px/2,0,size.y+50);
+  camera.up.set(0,0,-1);camera.position.set((box.min.x+box.max.x)/2,1.5,(box.min.z+box.max.z)/2);camera.lookAt(camera.position.x,-100,camera.position.z);
+  renderer.render(scene,camera);
+  const flat=document.createElement("canvas");flat.width=w;flat.height=h;const pen=flat.getContext("2d");pen.drawImage(canvas,0,0);
+  const a=pen.getImageData(0,0,w,h).data,seen=new Uint8Array(w*h),stack=[0],step=Math.max(2,Math.round(px)),sides={north:[0,0],east:[0,0],south:[0,0],west:[0,0]};
+  const alpha=i=>a[i*4+3];seen[0]=1;
+  while(stack.length){
+    const i=stack.pop(),x=i%w,y=(i-x)/w;
+    for(const [dx,dy,side] of [[1,0,"west"],[-1,0,"east"],[0,1,"north"],[0,-1,"south"]]){
+      const u=x+dx,v=y+dy;if(u<0||v<0||u>=w||v>=h)continue;
+      const j=v*w+u;
+      if(alpha(j)<8){if(!seen[j]){seen[j]=1;stack.push(j);}continue;}
+      const m=x+dx*step,n=y+dy*step;if(m<0||n<0||m>=w||n>=h)continue;
+      sides[side][0]++;if(alpha(n*w+m)>235)sides[side][1]++;
+    }
+  }
+  renderer.dispose();renderer.forceContextLoss();
+  const all=Object.values(sides),total=all.reduce((t,[n])=>t+n,0),hard=all.reduce((t,[,n])=>t+n,0);
+  return {metres:total/px,share:total?hard/total:0,sides:Object.fromEntries(Object.entries(sides).map(([k,[n,c]])=>[k,Math.round(c/px)]))};
 })()`;
 
 const thumbnail=(id,azimuth,tall)=>`(()=>{${stage}
@@ -183,7 +212,8 @@ async function makeThumb(id){
   console.log(`src/thumbs/${id}.png`);
 }
 
-async function inspect(id){
+// `quick` is for the hours in between: every number and the six-sided sheet, no viewer, no map.
+async function inspect(id,quick=false){
   const place=await placeFor(id);
   const reviewed=await version(place);
   const errors=[],warnings=[],notes=[],captured=[];
@@ -205,13 +235,23 @@ async function inspect(id){
   if(!place.closeUp) errors.push(`${id}: no "closeUp" in src/landmarks/${id}/landmark.json, so the map never swaps in the finished exterior and the landmark stays flat when approached. Add closeUp:[<widest side in metres>, 30, 78] and build the "mapExterior" detail. See docs/architecture.md.`);
   const folder=path.join("shots",id);
   await mkdir(path.join(root,folder),{recursive:true});
-  let stats;
-  await withAtlas(async(page,url)=>{
+  // The viewer and the map each get a browser and run side by side: together they are most of the time this takes.
+  const aside=["detail","site"].map(job=>measureAside(job,place));
+  // Awaited further down; until then a failure must not count as unhandled.
+  for(const job of aside) job.catch(()=>{});
+  let stats,measured;
+  const front=new Promise(done=>{measured=done;});
+  const single=withAtlas(async(page,url)=>{
     await openAtlas(page,url+"?map=overview",[id]);
     try{stats=await page.evaluate(measure(id));}
     catch(error){errors.push(`${id}: the generator threw. ${error.message.split("\n")[0]}`);return;}
+    measured();
+    const edge=await page.evaluate(groundEdge(id));
+    notes.push(`edge    ${Math.round(edge.share*100)}% of the ground's outer edge (${Math.round(edge.metres)} m) is cut off rather than faded (−Z ${edge.sides.north} m, +X ${edge.sides.east} m, +Z ${edge.sides.south} m, −X ${edge.sides.west} m)`);
+    if(edge.share>.5&&edge.metres>40) warnings.push(`${id}: ${Math.round(edge.share*100)}% of the site ends in a hard edge. Past the far pavement let the ground fade out (PLAYBOOK「地盤邊緣」), or end it at a real edge such as a quay or a wall and say so in the note.`);
     await writeFile(path.join(root,folder,"sheet.png"),png(await page.evaluate(sheet(id,place.azimuth,place.heading))));
 
+    if(quick) return;
     const views=(place.views??[]).map(view=>view[0]);
     async function viewer(name,phone){
       await page.resize(phone?390:1280,phone?844:800,phone?2:1,phone);
@@ -219,7 +259,7 @@ async function inspect(id){
       if(!await page.waitFor(`document.getElementById("inspector").open&&document.querySelector("#model-stage canvas")`,25000)){
         errors.push(`${id}: the single-model viewer did not open at ?building=${id}.`);return;
       }
-      await page.sleep(1200);
+      await page.settled(600);
       await page.screenshot(path.join(root,folder,`${name}.png`));
       if(phone) return;
       for(const view of views){
@@ -236,7 +276,9 @@ async function inspect(id){
     }
     await viewer("viewer",false);
     await viewer("viewer-phone",true);
-
+    for(const message of new Set(page.errors)) errors.push(`${id}: page error. ${String(message).split("\n")[0]}`);
+  }).finally(()=>measured());
+  const onMap=quick?null:withAtlas(async(page,url)=>{
     // `hash` picks the camera. Returns false when the base map never arrived.
     async function map(name,phone,hash=`#${id}`,alone=false){
       await page.resize(phone?390:1280,phone?844:800,phone?2:1,phone);
@@ -248,7 +290,7 @@ async function inspect(id){
       }
       const tiles=await page.waitFor(`document.getElementById("map").dataset.tiles==="true"`,30000);
       if(!tiles) warnings.push(`${id}: the base map did not load (it needs the network), so ${name}.png shows the model without streets.`);
-      await page.sleep(4200);
+      await page.settled();
       await page.screenshot(path.join(root,folder,`${name}.png`));
       return tiles;
     }
@@ -271,13 +313,15 @@ async function inspect(id){
     }
     if(!picked) warnings.push(`${id}: could not find the model under the pointer on the map. If every group is listed in "scenery", nothing is left to click.`);
     await map("map-phone",true);
+    await front;
+    if(!stats) return;
     // Close to the ground in front of the building, where the finished exterior has to hold up.
     // The surrounding city blocks are left out of this one shot: in a narrow street they would be all it shows.
     // A broad site is framed as if it were a single frontage, or the shot would not be close at all.
     const frontage=Math.min(place.breadth,60);
     // Aim at the model's own front edge: breadth is its long side, which may not be its depth.
-    const front=(place.heading+180)*Math.PI/180,off=Math.max(4,stats.map.max[2])*.8;
-    const near=[place.coordinates[0]+Math.sin(front)*off/(111320*Math.cos(place.coordinates[1]*Math.PI/180)),place.coordinates[1]+Math.cos(front)*off/110574];
+    const facing=(place.heading+180)*Math.PI/180,off=Math.max(4,stats.map.max[2])*.8;
+    const near=[place.coordinates[0]+Math.sin(facing)*off/(111320*Math.cos(place.coordinates[1]*Math.PI/180)),place.coordinates[1]+Math.cos(facing)*off/110574];
     await map("map-close",false,`#@${near[0].toFixed(6)},${near[1].toFixed(6)},${Math.min(19.6,Math.log2(72557/(frontage*1.5/800))).toFixed(2)},${Math.round(place.heading)},56`,true);
     // Straight down with north up: does it sit on its plot, and does the front face the right street?
     const [lng,lat]=place.coordinates;
@@ -285,14 +329,22 @@ async function inspect(id){
     await map("map-top",false,`#@${lng},${lat},${zoom.toFixed(2)},0,0`);
     for(const message of new Set(page.errors)) errors.push(`${id}: page error. ${String(message).split("\n")[0]}`);
   });
+  // Both are waited for even when one fails, so that no browser is left running.
+  for(const part of await Promise.allSettled([single,onMap])) if(part.status==="rejected") throw part.reason;
 
   if(stats) judge(place,stats,warnings,notes);
   // Where the viewer model's triangles go, measured without the browser (tools/detail.mjs).
-  const {detailReport,detailProblems,readDetailBaseline,table}=await import("./detail.mjs");
-  const detail=await detailReport(place);
+  const {detailProblems,readDetailBaseline,table}=await import("./detail.mjs");
+  const detail=await aside[0];
   const spent=detailProblems(id,detail,await readDetailBaseline());
   warnings.push(...spent.warnings);errors.push(...spent.problems);
-  await writeFile(path.join(root,folder,"report.json"),JSON.stringify({id,version:reviewed,captured,stats,errors,warnings},null,2)+"\n");
+  if(detail.aged.area>200&&detail.aged.share<.3)warnings.push(`${id}: ${Math.round(detail.aged.share*100)}% of the large walls, roofs and floors (${detail.aged.area} m², glass left out) use the shared weathering. If the photographs show runs, stains or dark covered ways, lay HK_PROPS.weather over them (docs/props.md); if the building is new and clean, say so in the note.`);
+  // Holes in the ground, parts that touch nothing, walls without ground (tools/site.mjs).
+  const {readSiteBaseline,siteProblems,summary}=await import("./site.mjs");
+  const site=await aside[1],found=summary(site);
+  notes.push(`site    ${found.holes} holes in the ground, ${found.floating} parts that touch nothing, ${Math.round(found.barefoot*100)}% of the walls without ground beside them`);
+  errors.push(...siteProblems(id,site,await readSiteBaseline()));
+  if(!quick) await writeFile(path.join(root,folder,"report.json"),JSON.stringify({id,version:reviewed,captured,stats,errors,warnings},null,2)+"\n");
 
   console.log(`\n${place.name} · ${place.english} (${id})\n`);
   for(const note of notes) console.log("  "+note);
@@ -474,6 +526,7 @@ For src/landmarks/<id>/landmark.json:
 With heading ${m.heading} the model's +X runs along the longest wall (${m.longest.toFixed(1)} m), and its sides face:
   +Z (the front, by convention)  ${facing(m.heading+180)}        -Z (the back)  ${facing(m.heading)}
   +X                             ${facing(m.heading+90)}        -X             ${facing(m.heading+270)}
+The longest wall is a guess at the street side. A shophouse is deep and narrow: when the street is on +X or -X, turn the heading by 90°, swap breadth and depth, and give X its short side.
 If the real entrance faces the other way, use heading ${round(m.heading>0?m.heading-180:m.heading+180)} instead, and turn the outline below by 180° (negate every x and z).
 The footprint is ${m.alongX.toFixed(1)} m along X and ${m.alongZ.toFixed(1)} m along Z, ${m.area.toFixed(0)} m² in plan.
 breadth above covers this one outline; widen it if the landmark includes more buildings.
@@ -511,9 +564,10 @@ const sideBySide=(id,photo,shot)=>`(async()=>{${stage}
   const model=window.buildHongKongLandmark(${JSON.stringify(id)});
   const box=boundsOf(model),centre=box.getCenter(new T.Vector3());
   const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
-  const {renderer,scene}=stageFor(canvas,false);
+  const {renderer,scene,light}=stageFor(canvas,false);
   scene.background=new T.Color("#9fb6c4");
   scene.add(model);
+  light(${JSON.stringify(id)},centre,box.getSize(new T.Vector3()).length());
   const camera=new T.PerspectiveCamera(2*Math.atan(Math.tan(${shot.fov}*Math.PI/360)/(width/height))*180/Math.PI,width/height,.3,6000);
   camera.position.set(${shot.x},${shot.eye},${shot.z});
   camera.lookAt(centre.x,${shot.aim??"centre.y"},centre.z);
@@ -599,13 +653,28 @@ The image contains someone else's photograph: keep it out of commits and pull re
 // named photographs from Wikimedia Commons, those the landmark's own notes and sources cite, and
 // facts and text from Wikidata and Wikipedia.
 // Everything is saved under shots/<id>/refs/, which is not committed.
+// A photograph found elsewhere joins refs/ under the next free number, which it keeps when the search is run again.
+const nextNumber=list=>{const used=new Set(list.map(p=>parseInt(p.file,10)));let n=1;return()=>{while(used.has(n))n++;used.add(n);return String(n).padStart(2,"0")+".jpg";};};
+async function addPhotograph(id,{add,page,date}){
+  assert(/^https?:\/\//.test(page??"")&&/^\d{4}(-\d\d){0,2}$/.test(date??""),"Give --page <web address> and --date YYYY, YYYY-MM or YYYY-MM-DD: without a page and a date it proves nothing.");
+  const data=await readFile(path.resolve(add));assert(data[0]===0xff&&data[1]===0xd8,`${add} is not a JPEG picture.`);
+  const dir=path.join(root,"shots",id,"refs"),file=path.join(dir,"index.json"),index=JSON.parse(await readFile(file,"utf8").catch(()=>`{"id":"${id}","photographs":[]}`));
+  const old=index.photographs.find(p=>p.page===page),entry=old??{file:nextNumber(index.photographs)(),title:path.basename(add),page,named:true,found:"added"};
+  entry.taken=date;if(!old)index.photographs.push(entry);
+  await mkdir(dir,{recursive:true});await writeFile(path.join(dir,entry.file),data);await writeFile(file,JSON.stringify(index,null,2)+"\n");
+  console.log(`shots/${id}/refs/${entry.file}  ${date}  ${page}`);
+}
+
 async function references(args){
   const opts=options(args),[id]=opts._;
-  assert(id,"Usage: npm run references -- <id> [--radius <metres, default 300>] [--limit <photographs, default 42>]");
+  assert(id,`Usage: npm run references -- <id> [--radius <metres, default 300>] [--limit <photographs, default 42>]
+       npm run references -- <id> --add <picture on this machine> --page <its web page> --date <YYYY[-MM[-DD]]>   a photograph you found yourself`);
+  if(opts.add)return addPhotograph(id,opts);
   const place=await placeFor(id),radius=Math.min(1500,Number(opts.radius)||300),limit=Math.min(80,Number(opts.limit)||42);
   const [lng,lat]=place.coordinates,east=111320*Math.cos(lat*Math.PI/180);
+  const get=politeFetch();
   const api=async(host,query)=>{
-    const reply=await fetch(`https://${host}/w/api.php?format=json&${new URLSearchParams(query)}`,osm);
+    const reply=await get(`https://${host}/w/api.php?format=json&${new URLSearchParams(query)}`,osm);
     assert(reply.ok,`${host} replied ${reply.status}`);
     return reply.json();
   };
@@ -697,24 +766,27 @@ async function references(args){
 
   const folder=path.join("shots",id,"refs");
   await mkdir(path.join(root,folder),{recursive:true});
+  // A photograph keeps its number from one run to the next: cameras and notes point to it.
+  const before=JSON.parse(await readFile(path.join(root,folder,"index.json"),"utf8").catch(()=>'{"photographs":[]}')).photographs??[];
+  const own=before.filter(p=>!chosen.some(q=>q.page===p.page)),free=nextNumber(before);
   let saved=0;
-  for(const [index,photo] of chosen.entries()){
-    photo.file=`${String(index+1).padStart(2,"0")}.jpg`;
+  for(const photo of chosen){
+    photo.file=before.find(p=>p.page===photo.page)?.file??free();
     try{
-      const reply=await fetch(photo.image,osm);
+      const reply=await get(photo.image,osm);
       assert(reply.ok);
       await writeFile(path.join(root,folder,photo.file),Buffer.from(await reply.arrayBuffer()));
       saved++;
     }catch{photo.file=null;}
-    await new Promise(done=>setTimeout(done,120));
   }
+  if(saved<chosen.length) console.log(`${chosen.length-saved} of ${chosen.length} photographs could not be downloaded.${get.closed().map(([host,left])=>` ${host} asks to wait ${Math.ceil(left/60)} min; run this again after that.`).join("")}`);
   const kept=chosen.filter(photo=>photo.file);
   for(const photo of kept){
     // A camera recorded on top of the building is the uploader's shorthand, not where they stood.
     photo.placed=photo.distance>=12;
     photo.compare=`npm run compare -- ${id} ${folder}/${photo.file} ${photo.placed?`--from ${photo.camera.join(",")}`:"--bearing <deg> --distance <m>"} --name ${photo.file.slice(0,2)}`;
   }
-  await writeFile(path.join(root,folder,"index.json"),JSON.stringify({id,facts,articles:articles.map(({url,title})=>({url,title})),photographs:kept},null,2)+"\n");
+  await writeFile(path.join(root,folder,"index.json"),JSON.stringify({id,facts,articles:articles.map(({url,title})=>({url,title})),photographs:[...kept,...own]},null,2)+"\n");
   for(const article of articles) await writeFile(path.join(root,folder,`${new URL(article.url).host.split(".")[0]}-wikipedia.txt`),`${article.title}\n${article.url}\nText: CC BY-SA, Wikipedia contributors.\n\n${article.text}\n`);
 
   // One sheet of every photograph, so they can be surveyed in a single look.
@@ -902,6 +974,7 @@ The id is short, lowercase, with hyphens if needed. It appears in links and file
     sources:wayId?[["地圖輪廓",`https://www.openstreetmap.org/way/${wayId}`]]:[],
     views:[["orbit","整幢"],["street","街道立面"],["roof","屋頂"]],
     scenery:[`${id}_ground`],
+    props:["weather"],
     shadows:true,
     closeUp:[Math.min(breadth,60),30,78],
     azimuth:.6,focusZoom:18,pinBearing:20,
@@ -909,11 +982,6 @@ The id is short, lowercase, with hyphens if needed. It appears in links and file
   const json=JSON.stringify(entry,null,2).replace(/\[\n\s+([^\[\]{}]*?)\n\s+\]/g,(whole,inner)=>"["+inner.split(/,\n\s+/).join(",")+"]");
   await write(`${folder}/landmark.json`,json+"\n",{flag:"wx"});
   await write(`studio/landmarks/${id}.md`,fill(await read("studio/templates/landmark.md")),{flag:"wx"}).catch(()=>{});
-  // Research and reader notes, gathered into the shared indexes by `npm run index` after merging.
-  const outline=wayId?[{label:"地圖輪廓",url:`https://www.openstreetmap.org/way/${wayId}`,kind:"map"}]:[];
-  await write(`${folder}/sources.json`,JSON.stringify({status:"in_development",sources:outline,tile_recipes:[],reference_urls:[]},null,1)+"\n",{flag:"wx"});
-  await write(`${folder}/sources.md`,`## ${name} · \`${id}\`\n\n${outline.map(s=>`- [${s.label}](<${s.url}>)`).join("\n")||"- 待填：主要來源，每行一個連結"}\n`,{flag:"wx"});
-  await write(`${folder}/about.md`,`## ${name}\n\n待填：重現的年代和範圍、依據甚麼資料、哪些已核對、哪些仍是估計。連結用 https://zarad0x.github.io/build-hong-kong/?building=${id}。\n`,{flag:"wx"});
   // A one-pixel placeholder keeps the list intact until `npm run thumb` replaces it.
   await write(`src/thumbs/${id}.png`,Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==","base64"),{flag:"wx"});
   console.log(`Created ${folder}/ with landmark.json and ${id}.js (${builder}), and studio/landmarks/${id}.md.
@@ -923,16 +991,14 @@ Nothing else needs editing: the atlas finds the folder by itself.
   ${folder}/*.js            what the distant map model needs; keep it light.
   ${folder}/close/*.js      anything only the close exterior and viewer use (large tables,
                               interiors, statues). It is fetched only when someone comes close.
-  ${folder}/sources.json, sources.md, about.md
-                            your sources and the reader's note; they become your entries in
-                            research/ and docs/landmark-notes.md. Do not edit those shared files.
 
 Next:
+  studio/landmarks/${id}.md    fill in the feature sheet first, then npm run plan -- ${id}
   npm start                    then open http://127.0.0.1:8765/#${id}
-  npm run hybrid -- ${id}      verify the signature details in the note and both close models
+  npm run aerial -- ${id}      the plan on the government orthophoto, in metres: before the first wall
+  npm run match -- ${id} --rough cams.json   the rough model beside three photographs, before any detail
   npm run inspect -- ${id}     measurements, checks and screenshots in shots/${id}/
   npm run thumb -- ${id}       once it looks right, for the list thumbnail
-  studio/landmarks/${id}.md    the working note: evidence, facts with sources, comparisons. npm test checks it.
   npm run ready                before opening a pull request: every check, and a drafted description`);
 }
 
@@ -940,7 +1006,7 @@ const [command,...args]=process.argv.slice(2);
 try{
   if(command==="new") await scaffold(args);
   else if(command==="inspect"&&args[0]==="--all") await audit();
-  else if(command==="inspect") await inspect(args[0]);
+  else if(command==="inspect") await inspect(args.find(arg=>!arg.startsWith("--")),args.includes("--quick"));
   else if(command==="thumb") await makeThumb(args[0]);
   else if(command==="outline") await outline(args);
   else if(command==="compare") await compare(args);

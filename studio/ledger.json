@@ -100,7 +100,116 @@
     "fault": "改錯之後沒有自己再走一圈，新加的窗扇和簷篷又錯了兩處",
     "now": "打開的窗扇只會出現在普通窗；改完要先自己換角度看，才交給複核者"
    },
-   {"fault":"周圍 120 座樓用了同一個預設的米色，拉遠看才發現","now":"tools/blocks.mjs 不收沒有出處的顏色；測試限制同一個牆色最多佔一片的 5%"}
+   {
+    "fault": "周圍 120 座樓用了同一個預設的米色，拉遠看才發現",
+    "now": "tools/blocks.mjs 不收沒有出處的顏色；測試限制同一個牆色最多佔一片的 5%"
+   }
+  ]
+ },
+ {
+  "piece": "MW Tower",
+  "id": "mw-tower",
+  "kind": "landmark",
+  "date": "2026-12-27",
+  "minutes": 44,
+  "tokens": 480000,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 1,
+    "moderate": 6,
+    "minor": 3
+   },
+   {
+    "severe": 0,
+    "moderate": 0,
+    "minor": 3
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "塔樓幕牆做成不透明的硬邊白條和灰條，遠看成橫紋",
+    "now": "程式攔不住；反光玻璃要用同一種玻璃加天空和對街的倒影，由草模起就和照片並排看"
+   }
+  ]
+ },
+ {
+  "piece": "99 Bonham",
+  "id": "bonham-99",
+  "kind": "landmark",
+  "date": "2026-12-27",
+  "minutes": 48,
+  "tokens": null,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 0,
+    "moderate": 11,
+    "minor": 4
+   },
+   {
+    "severe": 0,
+    "moderate": 1,
+    "minor": 1
+   }
+  ]
+ },
+ {
+  "piece": "文咸東街 113 號",
+  "id": "bonham-113",
+  "kind": "landmark",
+  "date": "2026-12-27",
+  "minutes": 62,
+  "tokens": 629000,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 0,
+    "moderate": 10,
+    "minor": 5
+   },
+   {
+    "severe": 0,
+    "moderate": 1,
+    "minor": 2
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "單獨看沒有錯，放回街上才發現正面比隔鄰退後了 0.58 米，墻柱被遮住",
+    "now": "npm run street -- --landmark <id>：由它自己照片的機位，連同鄰樓一起看"
+   }
+  ]
+ },
+ {
+  "piece": "上環市政大廈",
+  "id": "sheung-wan-complex",
+  "kind": "landmark",
+  "date": "2026-12-27",
+  "minutes": 67,
+  "tokens": 503000,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 2,
+    "moderate": 15,
+    "minor": 5
+   },
+   {
+    "severe": 0,
+    "moderate": 1,
+    "minor": 0
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "任務說明把旁邊的變電站當成鄰樓，整座附屬建築沒有做",
+    "now": "程式攔不住：範圍要由看過照片的人定，任務說明只給地圖編號，不替製作者下判斷"
+   },
+   {
+    "fault": "街市地面層做成全黑平面，照片裏有檔位和燈光",
+    "now": "複核的「室內」一項；開口一律用共用的室內部件，不用黑板"
+   }
   ]
  }
 ]

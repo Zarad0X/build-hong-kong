@@ -33,6 +33,7 @@ export function briefText({place,match,prompt,standard,pages}){
     `要表現的年月：${match.state}。資料都在 \`shots/${place.id}/match/\`。`,"",
     `**先看這幾頁，多數判斷已經夠用：** ${pages.map(p=>`\`${p}\``).join("、")}。`,
     `有懷疑才開單張原圖（\`<照片>-r${match.round}.jpg\`）或用 \`npm run match -- ${place.id} --look\` 換角度，合共不超過 ${extraLimit} 張。`+
+    (first?"":"沒有列出的照片這一輪也拍了新圖，檔名一樣，引用之前先開來看。")+
     "顏色已經量好列在下面，不用自己寫程式量。不要讀工作筆記、模型原始碼和 git 記錄。","",
     section(prompt,"### 你會拿到"),""];
   out.push(section(prompt,first?"### 第一輪":"### 第二輪起，只看改過的"),"");
@@ -119,7 +120,7 @@ const there=file=>access(file).then(()=>true,()=>false);
 export async function layOut(dir,match){
   const r=match.round,out=[],wait=pending(match),pairs=[];
   for(const [file,entry] of Object.entries(match.photos)){
-    if(entry?.solved?.round!==r)continue;
+    if(entry?.solved?.round!==r||entry.solved.beside)continue;
     const name=file.replace(/\.jpg$/,"");
     if(!await there(path.join(dir,`${name}-r${r}.jpg`)))continue;
     let before;

@@ -650,7 +650,10 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
   const byFile=new Map(index.map(p=>[p.file,p])),names=text=>String(text).split(",").map(t=>t.trim()).filter(Boolean),solve=new Set(names(opts.solve??"").map(fileOf));
   const marked=index.some(p=>relevantOf(p)===true),wanted=[...names(opts.only??""),...names(opts.solve??"")];
   const picked=wanted.length?photosFor(match,wanted):opts.all||match.round===1?index.filter(marked?p=>relevantOf(p)===true:guess).map(p=>p.file):photosFor(match);
-  const chosen=picked.map(f=>byFile.get(f)).filter(Boolean),guessed=[];
+  // A later round shows what changed; the other photographs get a new picture too (a tenth of a second each), so that no
+  // verdict of the reviewer can rest on an older model. A camera that would have to be searched for stays as it was.
+  const beside=wanted.length||opts.all||match.round===1?[]:photosFor({...match,round:1}).filter(f=>!picked.includes(f)&&(match.photos[f].hint?.at||match.photos[f].solved?.by==="reviewer"));
+  const chosen=[...picked,...beside].map(f=>byFile.get(f)).filter(Boolean),guessed=[];
   if(!marked)console.log("No photograph is marked relevant in match.json yet. Using the ones that name this place and the newest taken beside it;\n"+
     "look at shots/"+id+"/match/contact.jpg and mark photos.<file>.relevant true or false, then run again.\n");
   // A wrong plan is the dearest mistake: everything measured on it has to be done again, and a reviewer who compares
@@ -699,6 +702,7 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
         if(!r.sure)guessed.push(name);
       }
       Object.assign(entry.solved,{model:key,round:match.round});
+      if(beside.includes(photo.file))entry.solved.beside=true;else delete entry.solved.beside;
       await writeFile(path.join(out,`${name}-r${match.round}.jpg`),png(picture));
       console.log(`${photo.file}  ${said}  ${((Date.now()-started)/1000).toFixed(1)} s`);
     }

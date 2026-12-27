@@ -158,6 +158,9 @@ export async function lintRegistry(only){
     for(const field of ["heading","azimuth","pinBearing"]) if(!number(place[field])) fail(`"${field}" must be a number.`);
     for(const field of ["height","breadth"]) if(!number(place[field])||place[field]<=0) fail(`"${field}" must be a positive number of metres.`);
     if(!number(place.focusZoom)||place.focusZoom<10.6||place.focusZoom>20.5) fail(`"focusZoom" must be a map zoom between 10.6 and 20.5.`);
+    const metres=(value,count)=>Array.isArray(value)&&value.length===count&&value.every(number);
+    if(place.focusFrom!==undefined&&!(metres(place.focusFrom?.eye,3)&&place.focusFrom.eye[2]>=5&&metres(place.focusFrom?.look,2)))
+      fail(`"focusFrom" must be {"eye": [x, z, height above the street, at least 5], "look": [x, z]} in the landmark's own metres.`);
     if(!Array.isArray(place.sources)||!place.sources.length) warn("no sources listed. Add links to what the model was built from.");
     else for(const entry of place.sources)
       if(!Array.isArray(entry)||!text(entry[0])||!/^https?:\/\//.test(entry[1]??"")) fail(`each source must be ["label", "https://…"].`);

@@ -136,16 +136,33 @@
     showDetails(place);
     if(!ready) return;
     endTour();
+    const street=is3D&&place.focusFrom?fromStreet(place):null;
     map.flyTo({
       center:place.pinCoordinates??place.coordinates,
       zoom:smallScreen()?place.focusZoom-.34:place.focusZoom,
       pitch:is3D?(place.focusPitch??50):0,
       bearing:is3D?place.pinBearing:0,
-      offset:[0,Math.min(100,map.getContainer().clientHeight*.16)],
+      offset:street?[0,0]:[0,Math.min(100,map.getContainer().clientHeight*.16)],
       padding:{top:0,right:0,bottom:0,left:0},
       duration:duration(975),
-      essential:false
+      essential:false,
+      ...street
     });
+  }
+
+  // Metres in the landmark's own frame (x along the front, z towards the street) to a place on the map.
+  function localPoint(place,x,z){
+    const pt=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates),unit=pt.meterInMercatorCoordinateUnits();
+    const offset=vector(x,0,z).applyAxisAngle(vector(0,1,0),-T.MathUtils.degToRad(place.heading));
+    pt.x+=offset.x*unit;pt.y+=offset.z*unit;
+    return pt.toLngLat();
+  }
+  // In a narrow street the usual view from above meets the roof across the road. `focusFrom` puts the eye
+  // at a point over the street instead, and at the same point whatever the size of the screen.
+  function fromStreet(place){
+    const {eye:[x,z,height],look}=place.focusFrom,ahead=height*Math.tan(T.MathUtils.degToRad(66));
+    const reach=ahead/Math.hypot(look[0]-x,look[1]-z);
+    return map.calculateCameraOptionsFromTo(localPoint(place,x,z),height,localPoint(place,x+(look[0]-x)*reach,z+(look[1]-z)*reach),0);
   }
 
   // The overview is always the harbour: Yau Tsim Mong and the north shore of the island.
@@ -803,7 +820,7 @@
         style:window.HK_MAP_STYLE,
         center:[114.1654,22.2895],
         zoom:13.3,pitch:basePitch,bearing:baseBearing,
-        minZoom:10.6,maxZoom:20.5,maxPitch:67,antialias:true,
+        minZoom:10.6,maxZoom:22,maxPitch:67,antialias:true,
         // Phones report a ratio of 3; drawing nine pixels per point costs more than it shows.
         pixelRatio:Math.min(window.devicePixelRatio||1,2),
         // Covers Hong Kong including northern New Territories and Sai Kung (matches tools/registry.mjs bounds).
@@ -862,12 +879,8 @@
         // Local X/Z offset, bearing, pitch and zoom for a 960 CSS pixel map, then the lowest zoom
         // a narrow screen may fall back to. `mapShotViews` holds variants chosen by ?view=.
         const [x,z,bearing,pitch,zoom,lowest=16.72]=place.mapShotViews?.[query.get("view")]??place.mapShot;
-        const pt=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates);
-        const offset=vector(x,0,z).applyAxisAngle(vector(0,1,0),-T.MathUtils.degToRad(place.heading));
-        const unit=pt.meterInMercatorCoordinateUnits();
-        pt.x+=offset.x*unit;pt.y+=offset.z*unit;
         const width=map.getCanvas().clientWidth;
-        map.jumpTo({center:pt.toLngLat(),bearing,pitch,zoom:T.MathUtils.clamp(zoom+Math.log2(width/960),lowest,zoom+.35)});
+        map.jumpTo({center:localPoint(place,x,z),bearing,pitch,zoom:T.MathUtils.clamp(zoom+Math.log2(width/960),lowest,zoom+.35)});
       }else if(query.get("map")==="overview"||reduceMotion) overview(false);
       else{opening=true;map.jumpTo(openingView());}
       buildAll(()=>{

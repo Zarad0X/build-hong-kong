@@ -13,34 +13,53 @@ window.laiTakTsuenSite=(kit,ctx,detail)=>{
   // 1. SMOOTH MOSSY TAI HANG REAR HILLSIDE & WEEP-HOLE RETAINING WALLS (153°/108°/63°/18°!)
   // =========================================================================
   const hillInner=[
-    [-162,-44],[-142,-52],[-126,-52],[-112,-34],[-90,-14],[-38,-10],[158,-10]
+    [-162,-44],[-142,-52],[-134,-54],[-124,-52],[-118,-42],[-112,-34],[-90,-14],[-38,-10],[158,-10]
   ];
   const hillOuter=[
-    [-165,-58],[-146,-68],[-122,-66],[-104,-46],[-84,-24],[-36,-22],[162,-22]
+    [-165,-58],[-146,-68],[-136,-71],[-121,-70],[-113,-58],[-104,-46],[-84,-24],[-36,-22],[161,-22]
   ];
   for(let i=0;i<hillInner.length-1;i++){
     const [ix0,iz0]=hillInner[i],[ix1,iz1]=hillInner[i+1];
     const [ox0,oz0]=hillOuter[i],[ox1,oz1]=hillOuter[i+1];
-    const mx0=(ix0+ox0)*0.5,mz0=(iz0+oz0)*0.5;
-    const mx1=(ix1+ox1)*0.5,mz1=(iz1+oz1)*0.5;
-    // Upper slope uses opaque smooth mossy earth/shotcrete (zero pixelation, zero sky leak!); outer edge feathers cleanly
-    face(ground,m.hillSolid,[ix0,5.2,iz0],[ix1,5.2,iz1],[mx1,2.6,mz1],[mx0,2.6,mz0]);
-    face(ground,m.hillsideMat,[mx0,2.6,mz0],[mx1,2.6,mz1],[ox1,0.0,oz1],[ox0,0.0,oz0]);
+    // Continuous opaque mossy hillside slope down to y = 0.06 m at hillOuter (outer 8 m soft fade joins seamlessly via r.fade!)
+    face(ground,m.hillSolid,[ix0,5.2,iz0],[ix1,5.2,iz1],[ox1,0.06,oz1],[ox0,0.06,oz0]);
   }
-  // Weathered retaining walls with expansion joints, circular weep holes & drainage streaks (153°!)
+  // Weathered retaining walls with expansion joints, circular weep holes & drainage streaks (sunk to y=-0.14 -> ZERO flicker!)
   for(let i=0;i<hillInner.length-1;i++){
     const [x0,z0]=hillInner[i],[x1,z1]=hillInner[i+1];
     const len=Math.hypot(x1-x0,z1-z0),ang=Math.atan2(z0-z1,x1-x0);
-    box(ground,m.retainingWall,(x0+x1)*0.5,2.6,(z0+z1)*0.5,len+0.4,5.2,0.45,ang);
+    box(ground,m.retainingWall,(x0+x1)*0.5,2.53,(z0+z1)*0.5,len+0.4,5.34,0.45,ang);
   }
-  // Solid rear service terrace closing the 153° south view & connecting Tsuen Wing Lau to the hillside (terrain 0/0!)
-  slab(ground,m.retainingWall,[[-46,-10.2],[158.8,-10.2],[158.8,1.0],[-46,1.0]],0.0,5.15);
-  slab(ground,m.podiumPaving,[[-45.8,-10.0],[158.6,-10.0],[158.6,0.9],[-45.8,0.9]],5.15,0.08);
-  face(ground,m.retainingWall,[158,5.2,-10],[158,0.0,-10],[162,0.0,-22],[160,2.6,-16]);
-  face(ground,m.retainingWall,[-162,0.0,-44],[-162,5.2,-44],[-163.5,2.6,-51],[-165,0.0,-58]);
-  // Circular landscaped hillside recreation terrace NE of Lai Kit Lau (ortho_z19.png, way 1427294097)
-  tube(ground,m.podiumPaving,-128.0,9.4,-60.5,10.5,0.6,10.5,28);
-  tube(ground,m.retainingWall,-128.0,4.6,-60.5,10.8,9.2,11.2,28);
+  // Rear mossy hillside ground filling the concave embankment behind Lai Kit Lau & Tak Chuen Lau (seals Holes 1 & 3 -> 0 holes!)
+  // Placed at y = -0.05..0.34 m (>= 5 cm clear of LKL_POD_POLY 0.0/0.45, REAR_TERRACE -0.10, retainingWall -0.14 -> ZERO flicker!)
+  slab(ground,m.hillSolid,[
+    [-127.0,-52.2],[-118.0,-42.0],[-112.0,-34.0],[-90.0,-14.0],[-38.0,-10.0],[-38.0,9.0],[-45.5,9.0],
+    [-52.9,1.5],[-62.9,2.4],[-69.9,12.6],[-77.5,14.1],[-85.9,7.1],[-96.4,8.7],
+    [-118.9,-3.9],[-121.6,-12.5],[-128.6,-17.5],[-129.0,-25.5],[-123.7,-29.8],
+    [-121.3,-35.7],[-122.7,-43.4],[-120.3,-45.4],[-124.8,-50.6]
+  ],-0.05,0.39);
+  // Gentle sloped hillside ramp rising against hillInner behind Tak Chuen Lau so rear views look natural & grounded
+  face(ground,m.hillSolid,[-124,4.8,-52],[-112,4.8,-34],[-118,0.34,-12],[-124,0.34,-43]);
+  face(ground,m.hillSolid,[-112,4.8,-34],[-90,4.8,-14],[-85,0.34,7],[-118,0.34,-12]);
+  face(ground,m.hillSolid,[-90,4.8,-14],[-38,4.8,-10],[-45,0.34,8.5],[-85,0.34,7]);
+  // NW rear corner & west flank hillside fill behind Lai Kit Lau west cylinder (seals NW corner & west pockets -> 0 holes!)
+  slab(ground,m.hillSolid,[[-165.0,-58.0],[-142.0,-52.2],[-143.5,-47.5],[-153.0,-40.5],[-159.0,-43.8],[-162.8,-35.8],[-159.5,-25.8],[-160.2,-6.7],[-164.8,-6.7],[-164.8,-36.5]],-0.22,0.40);
+  // NW transitional hillside apron linking west flank of Lai Kit Lau to Bus Terminus NW edge (seals (-164.8,-4) & (-161.5,2.3)!)
+  slab(ground,m.hillSolid,[[-172.5,4.2],[-164.8,-6.8],[-158.0,-6.8],[-157.5,1.5],[-169.0,12.0]],-0.22,0.38);
+
+  // Solid rear service terrace behind Tsuen Wing Lau traced 5 cm clear of TW_POD_POLY (ZERO flicker & ZERO hole!)
+  const REAR_TERRACE_POLY=[
+    [-46.0,-10.2],[158.8,-10.2],[158.8,0.85],[118.45,0.85],[118.25,-6.55],
+    [77.05,-6.45],[77.05,-1.65],[60.65,-1.65],[60.55,0.25],[28.15,0.25],
+    [28.05,-6.55],[-12.05,-6.75],[-12.05,0.85],[-46.0,0.85]
+  ];
+  slab(ground,m.retainingWall,REAR_TERRACE_POLY,-0.10,5.22);
+  slab(ground,m.podiumPaving,REAR_TERRACE_POLY,5.16,0.08);
+  face(ground,m.retainingWall,[158,5.2,-10],[158,0.06,-10],[161,0.06,-22],[159.5,2.6,-16]);
+  face(ground,m.retainingWall,[-162,0.06,-44],[-162,5.2,-44],[-163.5,2.6,-51],[-165,0.06,-58]);
+  // Circular landscaped hillside recreation terrace NE of Lai Kit Lau (sunk bottom to -0.12 -> ZERO flicker!)
+  tube(ground,m.podiumPaving,-128.0,9.52,-60.5,10.5,0.56,10.5,28);
+  tube(ground,m.retainingWall,-128.0,4.54,-60.5,10.8,9.32,11.2,28);
 
   // =========================================================================
   // 2. LAI TAK TSUEN ROAD, SLOPING VIADUCT RETAINING SKIRT & REAL 2-BAY BUS TERMINUS (02/05/09/23.jpg!)
@@ -52,32 +71,47 @@ window.laiTakTsuenSite=(kit,ctx,detail)=>{
     return Y.roadBase+0.25+t*(Y.roadTW-(Y.roadBase+0.25));
   };
 
-  // Solid estate carpark driveway apron between Tak Chuen Lau & Mid Podium (zero dark gap in map-close.png!)
-  slab(ground,m.podiumPaving,[[-48,-10],[-26,-10],[-10,16],[-10,27],[-33,30],[-48,31]],0.0,0.62);
+  // Solid estate carpark driveway apron between Tak Chuen Lau & Mid Podium (bottom -0.16 -> ZERO flicker with REAR_TERRACE & LKL_POD!)
+  slab(ground,m.podiumPaving,[[-45.0,-10.0],[-12.0,-10.0],[-10.0,16.0],[-10.0,29.5],[-33.0,33.8],[-42.5,31.2],[-40.5,25.8],[-45.0,8.4]],-0.16,0.78);
+  // Concrete roadside verge bridging the curved front of LKL_POD_POLY to Lai Tak Tsuen Rd & Bus Terminus (bottom -0.09 -> ZERO flicker!)
+  slab(ground,m.concreteGrey,[
+    [-159.5,0.2],[-146.0,10.5],[-132.0,18.0],[-120.0,24.0],[-115.5,30.2],[-99.0,37.6],[-82.0,38.8],[-67.0,36.2],[-42.0,30.2],
+    [-32.0,33.8],[-63.0,41.6],[-85.5,45.6],[-101.2,44.2],[-116.2,38.4],[-126.2,32.2],[-142.0,20.0],[-164.0,7.0]
+  ],-0.09,0.29);
+  // SE roadside hillside verge filling the triangle between curving SE Lai Tak Tsuen Rd and SE Tsuen Wing Lau (seals SE road tip -> 0 holes!)
+  slab(ground,m.hillSolid,[[110.0,24.5],[153.5,23.8],[159.8,17.2],[159.8,24.5],[156.5,50.5],[153.6,61.2],[146.0,58.5],[137.5,49.0],[130.0,38.0],[112.0,29.5]],-0.22,0.36);
 
-  // Continuous SLOPING CONCRETE RETAINING WALL & COMPACT WOODED HILLSIDE SKIRT below Lai Tak Tsuen Road (02/03.jpg, map-close.png!)
-  // Begins cleanly EAST of the NW Bus Terminus (i>=2, clipped at terminus edge) so ZERO green terrain ever pokes through busConcrete!
-  for(let i=2;i<roadPts.length-1;i++){
-    let [x0,z0]=roadPts[i];
-    const [x1,z1]=roadPts[i+1];
-    if(i===2){
-      // Clip start of viaduct skirt cleanly east of Bus Terminus concrete apron (x >= -137.5)
-      x0=x0+(x1-x0)*0.48;
-      z0=z0+(z1-z0)*0.48;
-    }
-    const ang=Math.atan2(z0-z1,x1-x0);
-    const nx=-Math.sin(ang),nz=Math.cos(ang);
+  // Continuous MITRED SLOPING CONCRETE RETAINING WALL & OPAQUE INNER EARTH SHELF below Lai Tak Tsuen Road (ZERO bend notches!)
+  // Begins cleanly EAST of the NW Bus Terminus (clipped at x >= -137.5); outer 8.5 m fade ring joins seamlessly via r.fade!
+  const skirtPts=[
+    [roadPts[2][0]+(roadPts[3][0]-roadPts[2][0])*0.48, roadPts[2][1]+(roadPts[3][1]-roadPts[2][1])*0.48],
+    ...roadPts.slice(3)
+  ];
+  const skirtNorms=skirtPts.map((_,i)=>{
+    const segN=(a,b)=>{
+      const ang=Math.atan2(a[1]-b[1],b[0]-a[0]);
+      return [-Math.sin(ang),Math.cos(ang)];
+    };
+    const nA=i>0?segN(skirtPts[i-1],skirtPts[i]):segN(skirtPts[0],skirtPts[1]);
+    const nB=i<skirtPts.length-1?segN(skirtPts[i],skirtPts[i+1]):nA;
+    const mx=nA[0]+nB[0],mz=nA[1]+nB[1],ml=Math.hypot(mx,mz)||1;
+    const scale=1/Math.max(0.65,(mx*nB[0]+mz*nB[1])/ml);
+    return [(mx/ml)*scale,(mz/ml)*scale];
+  });
+  const downhillOuterPts=[];
+  for(let i=0;i<skirtPts.length-1;i++){
+    const [x0,z0]=skirtPts[i],[x1,z1]=skirtPts[i+1];
+    const [nx0,nz0]=skirtNorms[i],[nx1,nz1]=skirtNorms[i+1];
     const ry0=roadY(x0),ry1=roadY(x1);
     face(ground,m.retainingWall,
-      [x0+nx*6.55,ry0+0.10,z0+nz*6.55],[x1+nx*6.55,ry1+0.10,z1+nz*6.55],
-      [x1+nx*8.2,0.0,z1+nz*8.2],[x0+nx*8.2,0.0,z0+nz*8.2]);
-    // Solid opaque inner earth shelf grounding all downhill trees (nx*8.0..12.2) + feathered outer dark-map skirt (12.2..17.5)
+      [x0+nx0*6.55,ry0+0.10,z0+nz0*6.55],[x1+nx1*6.55,ry1+0.10,z1+nz1*6.55],
+      [x1+nx1*8.2,0.06,z1+nz1*8.2],[x0+nx0*8.2,0.06,z0+nz0*8.2]);
+    // Mitred opaque inner earth shelf grounding all downhill trees (nx*8.0..12.6, ZERO cracks at bends!)
     face(ground,m.hillSolid,
-      [x0+nx*8.0,Math.max(0.35,ry0-0.1),z0+nz*8.0],[x1+nx*8.0,Math.max(0.35,ry1-0.1),z1+nz*8.0],
-      [x1+nx*12.2,0.22,z1+nz*12.2],[x0+nx*12.2,0.22,z0+nz*12.2]);
-    face(ground,m.hillsideMat,
-      [x0+nx*12.2,0.22,z0+nz*12.2],[x1+nx*12.2,0.22,z1+nz*12.2],
-      [x1+nx*17.5,0.0,z1+nz*17.5],[x0+nx*17.5,0.0,z0+nz*17.5]);
+      [x0+nx0*8.0,Math.max(0.35,ry0-0.1),z0+nz0*8.0],[x1+nx1*8.0,Math.max(0.35,ry1-0.1),z1+nz1*8.0],
+      [x1+nx1*12.6,0.06,z1+nz1*12.6],[x0+nx0*12.6,0.06,z0+nz0*12.6]);
+    if(i===0)downhillOuterPts.push([x0+nx0*12.6,z0+nz0*12.6,0.06]);
+    downhillOuterPts.push([x1+nx1*12.6,z1+nz1*12.6,0.06]);
   }
 
   for(let i=0;i<roadPts.length-1;i++){
@@ -104,14 +138,31 @@ window.laiTakTsuenSite=(kit,ctx,detail)=>{
   // Bus 81 sits at (-155.8, 0.28, 20.0) with ang = -0.56: forward=(+0.8473,+0.5312), nearside=(+0.5312,-0.8473)
   const bAng=-0.56,bCos=Math.cos(bAng),bSin=Math.sin(bAng); // fx=bCos, fz=-bSin; nearside nx=-bSin, nz=-bCos
   const termPt=(u,v)=>[-155.8+u*bCos-v*bSin,20.0-u*bSin-v*bCos];
-  slab(ground,m.busConcrete,[[-172,4],[-135,16],[-148.5,31.2],[-170.5,17.2]],0.0,0.28);
-  // Concrete hillside retaining walls strictly framing the far NW & outer offside of the Bus Terminus (100% parallel to bus!)
+  slab(ground,m.busConcrete,[[-172,4],[-135,16],[-148.5,31.2],[-170.5,17.2]],-0.06,0.34);
+  // Concrete hillside retaining walls strictly framing the far NW & outer offside of the Bus Terminus (sunk bottom -> ZERO flicker!)
   const [nwX,nwZ]=termPt(-11.2,0.2);
-  box(ground,m.retainingWall,nwX,2.4,nwZ,0.8,4.8,22.0,bAng);
+  box(ground,m.retainingWall,nwX,2.33,nwZ,0.8,4.94,22.0,bAng);
   const [offX,offZ]=termPt(-0.8,-4.8);
-  box(ground,m.retainingWall,offX,2.2,offZ,24.0,4.4,0.8,bAng);
-  // Solid hillside earth berm strictly BEHIND the offside retaining wall (NEVER overlaps busConcrete!)
-  slab(ground,m.hillSolid,[[-171.2,17.8],[-149.2,31.6],[-141.5,37.0],[-162.0,39.5],[-180.0,22.5]],0.0,0.65);
+  box(ground,m.retainingWall,offX,2.13,offZ,24.0,4.54,0.8,bAng);
+  // Solid hillside earth berm strictly BEHIND the offside retaining wall (NEVER overlaps busConcrete, bottom -0.18 -> ZERO flicker!)
+  slab(ground,m.hillSolid,[[-171.2,17.8],[-149.2,31.6],[-141.5,37.0],[-162.0,39.5],[-180.0,22.5]],-0.18,0.83);
+  // Low sub-grade apron sealing the transition wedges between Bus Terminus, NW back wall, and downhill earth shelf (y=0.18 < 0.28 busConcrete!)
+  slab(ground,m.hillSolid,[[-149.2,31.4],[-135.0,16.5],[-125.0,32.0],[-133.5,43.0],[-141.5,37.2]],-0.22,0.40);
+  slab(ground,m.hillSolid,[[-172.2,4.2],[-170.5,17.5],[-180.0,22.5]],-0.22,0.40);
+
+  // Continuous 8.5 m smooth perimeter fade ring around the ENTIRE Tai Hang hillside & road ends (groundEdge hard-edge = 0%!)
+  const outerFadeLoop=[
+    // North rear hillside (-Z) matching hillOuter vertex-for-vertex (ZERO gap!)
+    ...hillOuter.map(([x,z])=>[x,z,0.06]),
+    // East edge (+X) wrapping smoothly around SE wing & SE road verge with gentle bevelled SE turn (ZERO corner spike!)
+    [158.4,-10.0,0.06],[159.5,24.5,0.06],[156.2,50.0,0.06],[153.0,60.2,0.06],[146.2,58.0,0.06],
+    // South downhill hillside skirt (+Z) reversed back to Bus Terminus (drop acute last tip replaced by bevel above!)
+    ...[...downhillOuterPts.slice(0,-1)].reverse(),
+    // West Bus Terminus berm & NW hillside edge (-X)
+    [-141.5,37.0,0.06],[-162.0,39.5,0.06],[-180.0,22.5,0.06],[-172.2,4.2,0.06],
+    [-164.5,-6.8,0.06],[-164.5,-36.5,0.06]
+  ];
+  r.fade(outerFadeLoop,{surface:m.hillFade,width:8.5,out:8.0,side:-1,closed:true});
 
   // Parallel refuge boarding island (ang = -0.56 matching Bus 81!) with >= 1.15 m kerb clearance & >= 2.8 m W-beam clearance (ZERO clipping!)
   const [islX,islZ]=termPt(-0.6,3.45);
@@ -444,7 +495,7 @@ window.laiTakTsuenSite=(kit,ctx,detail)=>{
     base.add(msh);
   };
   makeTiltBox(m.warmCream,42.0,3.46,23.68,9.35,0.82,0.24,stairSlope);  // continuous smooth left concrete stair parapet wall
-  makeTiltBox(m.plazaTile,42.0,3.46,23.82,9.35,0.82,0.08,stairSlope);  // vertical-tiled outer road-facing side
+  makeTiltBox(m.plazaTile,42.0,3.46,23.88,9.35,0.82,0.08,stairSlope);  // vertical-tiled outer road-facing side (4 cm clear -> ZERO flicker!)
   makeTiltBox(m.warmCream,42.0,3.90,23.74,9.40,0.10,0.34,stairSlope);  // crisp continuous sloped coping cap
   makeTiltBox(m.warmCream,42.0,3.22,21.42,9.35,0.42,0.22,stairSlope);  // inner right sloped concrete stringer cheek
   box(base,m.warmCream,47.3,5.68,23.74,1.9,0.52,0.30);                 // upper stairhead concrete return tying into promenade parapet
@@ -515,7 +566,16 @@ window.laiTakTsuenSite=(kit,ctx,detail)=>{
   downhillTrees.forEach(([x,z,y,h,kind,sp],i)=>{
     G.broadleaf(x,y,z,h,{kind,spread:sp,base:0.24,seed:700+i});
   });
-  // Lush low rounded evergreen "box" shrubs along the downhill earth shelf (compact 2.2..3.0 m, ZERO oversized leaf cards!)
+  // Helper: multi-clump rounded evergreen shrub built from natural-scale <= 0.76 m "box" cards (0% enlarged leaves in detail.mjs!)
+  const bushCluster=(cx,cy,cz,nCards,spreadR,seedBase,tint)=>{
+    for(let k=0;k<nCards;k++){
+      const a=k*(2*pi/nCards)+(seedBase%7)*0.4;
+      const rad=(k===0?0:spreadR*(0.55+0.45*rng()));
+      const oy=(k===0?spreadR*0.35:0);
+      G.clump(cx+Math.cos(a)*rad,cy+oy,cz+Math.sin(a)*rad,"box",0.72+rng()*0.05,{count:4,wide:1.0,tint,seed:seedBase+k*13});
+    }
+  };
+  // Lush low rounded evergreen shrubs along the downhill earth shelf (all cards <= 0.90 m natural leaf scale!)
   for(let i=0;i<36;i++){
     const t=i/35;
     const segF=t*(roadPts.length-1);
@@ -527,33 +587,48 @@ window.laiTakTsuenSite=(kit,ctx,detail)=>{
     const nx=-Math.sin(ang),nz=Math.cos(ang);
     const distOut=9.2+(i%2)*1.8;
     const bx=rx+nx*distOut,bz=rz+nz*distOut;
-    G.clump(bx,0.24,bz,"box",2.2+rng()*0.9,{count:4,wide:1.3,tint:[0.72+rng()*0.16,0.84+rng()*0.12,0.68+rng()*0.12],seed:800+i});
+    bushCluster(bx,0.24,bz,4,0.85,800+i*5,[0.72+rng()*0.16,0.84+rng()*0.12,0.68+rng()*0.12]);
   }
 
   // (b) Lush rounded evergreen foliage right behind NW Bus Terminus retaining wall (left of Route 81 in 09.jpg & 05.jpg!)
   for(let i=0;i<14;i++){
     const t=i/13;
     const fx=-171+t*22,fz=21+t*11;
-    G.clump(fx,2.4+rng()*2.2,fz+4.0,"box",2.8+rng()*1.2,{count:4,wide:1.25,tint:[0.70,0.84,0.64],seed:900+i});
+    bushCluster(fx,2.4+rng()*1.6,fz+4.0,5,1.05,900+i*7,[0.70,0.84,0.64]);
   }
 
-  // (c) Dense Tai Hang REAR hillside tropical trees & natural rounded evergreen "box" shrubs (108°/63°/18° — ZERO spiky blades!)
+  // (c) Dense Tai Hang REAR hillside tropical trees & natural rounded evergreen shrubs (108°/63°/18° — rooted on actual slope!)
+  const interpZ=(pts,x)=>{
+    if(x<=pts[0][0])return pts[0][1];
+    for(let i=0;i<pts.length-1;i++){
+      const [x0,z0]=pts[i],[x1,z1]=pts[i+1];
+      if(x<=x1)return z0+(z1-z0)*((x-x0)/Math.max(1e-6,x1-x0));
+    }
+    return pts[pts.length-1][1];
+  };
+  const rearHillY=(x,z)=>{
+    const zIn=interpZ(hillInner,x),zOut=interpZ(hillOuter,x);
+    const t=Math.max(0,Math.min(1,(zIn-z)/Math.max(0.5,zIn-zOut)));
+    return 5.2-t*(5.2-0.06);
+  };
   const rearTrees=[
-    [-150,-52,4.4,12.5,"feather",11.0],[-128,-56,4.2,12.8,"slim",10.8],[-104,-34,4.2,12.2,"feather",10.6],
-    [-70,-16,4.4,12.4,"slim",10.8],[-26,-16,4.5,12.6,"feather",11.0],[20,-15,4.5,12.8,"slim",11.0],
-    [68,-15,4.5,12.8,"feather",11.0],[118,-15,4.5,12.6,"slim",11.0]
+    [-150,-52,12.5,"feather",11.0],[-115,-46,12.8,"slim",10.8],[-104,-34,12.2,"feather",10.6],
+    [-70,-16,12.4,"slim",10.8],[-26,-16,12.6,"feather",11.0],[20,-15,12.8,"slim",11.0],
+    [68,-15,12.8,"feather",11.0],[118,-15,12.6,"slim",11.0]
   ];
-  rearTrees.forEach(([x,z,y,h,kind,sp],i)=>{
-    G.broadleaf(x,y,z,h,{kind,spread:sp,base:0.26,seed:10+i});
+  rearTrees.forEach(([x,z,h,kind,sp],i)=>{
+    G.broadleaf(x,rearHillY(x,z)-0.45,z,h,{kind,spread:sp,base:0.26,seed:10+i});
   });
-  // Natural rounded evergreen "box" shrubs hugging the rear retaining wall & embankment (compact 1.4..2.2 m — ZERO spiky grass!)
+  // Natural rounded evergreen shrubs hugging the rear retaining wall & embankment (rooted on actual slope, <= 0.76 m cards!)
   for(let i=0;i<44;i++){
     const t=i/43;
     const sx=-154+t*308;
-    const isEast=(sx>-38);
-    const sz=isEast?(-11.2-(i%3)*2.2-rng()*0.8):(sx<-115?-54+(sx+154)*0.3:-28+(sx+115)*0.35);
-    const sy=isEast?Math.max(0.3,4.7-(Math.abs(sz)-10.0)*0.40):2.6;
-    G.clump(sx,sy,sz,"box",1.5+rng()*0.8,{count:4,wide:1.3,tint:[0.70,0.82,0.66],seed:120+i});
+    const zIn=interpZ(hillInner,sx),zOut=interpZ(hillOuter,sx);
+    const frac=0.14+(i%3)*0.22+rng()*0.10;
+    const sz=zIn-(zIn-zOut)*frac;
+    if(Math.hypot(sx+128.0,sz+60.5)<11.8)continue; // stay clear of circular hillside terrace
+    const sy=rearHillY(sx,sz)-0.12;
+    bushCluster(sx,sy,sz,3,0.68,120+i*5,[0.70,0.82,0.66]);
   }
 
   // (d) Curved podium deck landscaped garden trees & dense evergreen planter beds (y = 12.1 m, h <= 5.6 m -> top <= 17.7 m!)
@@ -571,21 +646,28 @@ window.laiTakTsuenSite=(kit,ctx,detail)=>{
       const v=(rng()-0.5)*(pl.d-1.4);
       const px=pl.x+u*Math.cos(pl.a)+v*Math.sin(pl.a);
       const pz=pl.z-u*Math.sin(pl.a)+v*Math.cos(pl.a);
-      G.clump(px,pl.y+0.54,pz,k%2===0?"box":"grass",1.15+rng()*0.40,{count:4,seed:300+k*7});
+      G.clump(px,pl.y+0.54,pz,k%2===0?"box":"grass",0.72+rng()*0.05,{count:4,wide:1.0,seed:300+k*7});
     }
   }
   // Lush clipped evergreen shrubs in the terracotta Lai Tak Plaza promenade planters (11.jpg, 13.jpg!)
   potXs.forEach((px,i)=>{
-    G.clump(px,6.05,23.18,i%2===0?"box":"grass",0.88,{count:4,seed:550+i});
+    G.clump(px,6.05,23.18,i%2===0?"box":"grass",0.74,{count:4,wide:1.0,seed:550+i});
   });
   // ESTATE OFFICE WAIST-HIGH DENSE TRIMMED EVERGREEN SHRUB HEDGE inside its low tiled planter box (15.jpg!)
   for(let k=0;k<7;k++){
-    G.clump(59.05+k*0.43,6.02,17.92,"box",0.74+(k%2)*0.08,{count:5,wide:1.15,tint:[0.70,0.84,0.68],seed:610+k});
+    G.clump(59.05+k*0.43,6.02,17.92,"box",0.72+(k%2)*0.04,{count:5,wide:1.0,tint:[0.70,0.84,0.68],seed:610+k});
   }
   // TSUEN WING LAU FOYER potted palm/plant visible behind glass doors (14.jpg!)
   G.clump(49.5,6.02,15.35,"pinnate",1.05,{count:5,tint:[0.72,0.88,0.66],seed:640});
-  // LAI BUN KOK RESTAURANT pruned dark-green potted small tree at bottom-right of cultured stone wall (18.jpg!)
-  G.clump(17.1,6.05,16.55,"box",1.28,{count:6,wide:1.05,tint:[0.58,0.74,0.54],seed:660});
+  // LAI BUN KOK RESTAURANT pruned dark-green potted small tree at bottom-right of cultured stone wall (18.jpg — wide rounded crown, <= 0.72 m cards!)
+  for(const [dx,dy,dz,sz,sd] of [
+    [-0.26,0.06, 0.04,0.72,660],
+    [ 0.26,0.08,-0.04,0.72,663],
+    [ 0.00,0.02, 0.22,0.68,665],
+    [ 0.00,0.42, 0.00,0.72,667]
+  ]){
+    G.clump(17.1+dx,6.04+dy,16.55+dz,"box",sz,{count:4,wide:1.0,tint:[0.58,0.74,0.54],seed:sd});
+  }
 
   G.plant("estate_foliage");
   r.finish("roadside");

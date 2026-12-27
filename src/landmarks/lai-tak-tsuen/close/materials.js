@@ -439,7 +439,7 @@ window.laiTakTsuenMaterials=(kit,detail)=>{
       :`diffuseColor.a=smoothstep(.0,.28,keep);`}`);
 
   // Opaque natural mossy hillside ground behind the estate & under the bus terminus (never fades to blue sky!)
-  m.hillSolid=shade(std(0x3d4c35,.96,.01),"hillSolid",`
+  const HILL_SURFACE=`
     vec2 q=hkPos.xz;float fw=lttFine(q),near=1.-smoothstep(.004,.04,fw);
     float a=hsValue(q*.20+3.),b=hsValue(q*.85+11.),c=hsValue(q*3.6+2.),d=hsValue(q*12.+7.),e=hsValue(q*26.+4.);
     vec3 foliage=mix(vec3(.050,.074,.036),vec3(.114,.148,.072),a*.45+b*.35+c*.20);
@@ -448,7 +448,12 @@ window.laiTakTsuenMaterials=(kit,detail)=>{
     vec3 col=mix(foliage,earth,rockMask*.66);
     col*=1.+near*(.20*(d-.5)+.12*(e-.5));
     ${HOLD}
-    outgoingLight=col*lum0*1.40;`);
+    outgoingLight=col*lum0*1.40;`;
+  m.hillSolid=shade(std(0x3d4c35,.96,.01),"hillSolid",HILL_SURFACE);
+  // Dedicated vertex-alpha outer perimeter fade surface for HK_PROPS.roadside.fade (smooth 8 m melt into dark map!)
+  m.hillFade=shade(std(0x3d4c35,.96,.01,{transparent:true,vertexColors:true,depthWrite:false}),"hillFade",`
+    ${HILL_SURFACE}
+    ${atlas?`outgoingLight=mix(vec3(.014,.032,.041),outgoingLight,diffuseColor.a);`:""}`);
 
   m.planterSoil=shade(std(0x453b31,.96,.01),"planterSoil",`
     vec2 q=hkPos.xz;outgoingLight*=.78+.38*hsValue(q*2.8+4.)+.14*(hsValue(q*24.)-.5);`);

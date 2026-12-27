@@ -236,11 +236,11 @@ window.laiTakTsuenDetails=(kit,ctx,detail)=>{
     emissive:new T.Color(0xfff4e0),emissiveMap:retailShelfTex,emissiveIntensity:0.52
   });
 
-  // Partition piers carefully aligned around ALL 5 verified entrance/shop bays (ZERO piers blocking doorways!)
+  // Partition piers carefully aligned around ALL 5 verified entrance/shop bays (ZERO piers blocking doorways or coplanar flicker!)
   const pierXs=[-8.0,1.0,10.5,18.5,27.5,36.5,45.4,53.6,57.4,66.4,75.5,85.0,94.2,123.5,133.5,143.5,153.5];
   for(let i=0;i<pierXs.length;i++){
     const sx=pierXs[i];
-    box(base,m.plazaTile,sx,7.00,15.65,0.48,3.05,4.10);
+    box(base,m.plazaTile,sx,6.94,15.54,0.48,2.80,3.72);
     if(i<pierXs.length-1){
       const nextX=pierXs[i+1],midX=(sx+nextX)*0.5,bw=nextX-sx-0.48;
       // Double overhead interior fluorescent ceiling light strips inside EVERY recessed bay!
@@ -407,7 +407,7 @@ window.laiTakTsuenDetails=(kit,ctx,detail)=>{
 
   // (D) 1976 Opening Commemorative Plaque — FLUSH BRUSHED STAINLESS STEEL & EXACT 1976 INTERLOCKING 'HS' (17.jpg!)
   // Close bay x = 53.6..57.4 with a SOLID vertical-strip-tiled masonry wall so the plaque sits 100% FLUSH on tile!
-  box(base,m.plazaTile,55.5,6.98,17.50,3.45,3.02,0.28);
+  box(base,m.plazaTile,55.5,6.94,17.50,3.45,2.80,0.28);
   // Bevelled 4-sided brushed stainless steel perimeter bezel frame flush on the tiled wall
   box(base,m.chromeSteel,55.5,6.78,17.66,2.28,1.38,0.05);
   makeSignMesh(base,2.16,1.26,(g,w,h)=>{
@@ -468,7 +468,7 @@ window.laiTakTsuenDetails=(kit,ctx,detail)=>{
     for(const col of cols){
       [...col.txt].forEach((ch,ri)=>g.fillText(ch,col.x,col.y0+ri*col.dy));
     }
-  },55.5,6.78,17.69,0,0,0.0,1024,600,false,{metalness:0.86,roughness:0.22,envMap:skyEnv,envMapIntensity:1.55});
+  },55.5,6.78,17.72,0,0,0.0,1024,600,false,{metalness:0.86,roughness:0.22,envMap:skyEnv,envMapIntensity:1.55});
 
   // (E) "惠康 wellcome" deep glossy red fascia (EXACT 8:1 aspect — ZERO squashing!) & OPEN BRIGHT SUPERMARKET (16.jpg!)
   box(base,m.wellcomeRed,109.0,8.56,17.78,28.8,1.02,0.28);
@@ -484,7 +484,7 @@ window.laiTakTsuenDetails=(kit,ctx,detail)=>{
     g.fillStyle="#ffffff";g.textAlign="left";
     g.font="italic 800 84px system-ui,sans-serif";
     g.fillText("wellcome",w*0.45,h*0.54);
-  },103.5,8.56,17.93,0,0,0.40,1024,128,false,{roughness:0.22,metalness:0.08,envMap:skyEnv,envMapIntensity:0.85});
+  },103.5,8.56,17.96,0,0,0.40,1024,128,false,{roughness:0.22,metalness:0.08,envMap:skyEnv,envMapIntensity:0.85});
   nightSignMats.push(welSign.mat);
   for(const fx of [98.0,108.5,119.0]){
     box(base,m.wellcomeRed,fx,8.20,21.5,0.08,0.72,0.68);

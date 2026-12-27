@@ -311,7 +311,8 @@ window.buildLaiTakTsuen=detail=>{
     hollowCylinder(body,far?m.pinkWall:m.warmCream,cx,cz,R_CORR,R_WIN,Y.cylPodTop,Y.cylRoof,cylSegs);
 
     // (b) Circular lobby floor slab at bottom of atrium (y = 5.48..5.54 m), capped solidly below
-    tube(body,m.lobbyFloorGlow,cx,5.51,cz,R_CORR+0.10,0.06,R_CORR+0.10,far?16:36);
+    // In close mode facades.js renders the textured terracotta lobbyFloorTex disc at y = 5.54 m (ZERO coplanar flicker!)
+    if(far)tube(body,m.lobbyFloorGlow,cx,5.51,cz,R_CORR+0.10,0.06,R_CORR+0.10,16);
     tube(body,m.concreteGrey,cx,5.42,cz,R_CORR+0.25,0.16,R_CORR+0.25,far?16:32);
     // Grounded recessed weathered-concrete carpark structural core & 8 slender transfer piers (ZERO pitch-black core!)
     tube(body,m.carparkConcrete,cx,2.94,cz,R_WIN-1.2,5.08,R_WIN-1.2,far?14:24);
@@ -411,7 +412,7 @@ window.buildLaiTakTsuen=detail=>{
       }
     }
     for(const vOff of [-1.8,-0.6,0.6,1.8]){
-      box(roof,m.darkMetal,mx+nx*vOff,Y.cylRoof+3.15,mz+nz*vOff,0.62,0.52,brSpan*0.64,axisAng);
+      box(roof,m.darkMetal,mx+nx*vOff,Y.cylRoof+3.96,mz+nz*vOff,0.62,0.44,brSpan*0.56,axisAng);
     }
   }
 
@@ -434,7 +435,7 @@ window.buildLaiTakTsuen=detail=>{
   slab(body,m.concreteGrey,TW_SOUTH_DECK,0.0,Y.promenade);
   slab(body,far?m.roofPatch:m.podiumPaving,TW_SOUTH_DECK,Y.promenade,0.36);
   box(body,m.subArcadeBlue,140.5,3.2,26.8,14.0,3.6,0.4,0.18);
-  box(body,m.darkConcrete,140.5,3.1,26.9,10.5,2.4,0.2,0.18);
+  box(body,m.darkConcrete,140.5,3.1,27.06,10.5,2.4,0.2,0.18);
 
   // Elevated Lai Tak Plaza continuous front retail promenade structural slab
   // Split cleanly around the mid-promenade downward staircase opening (x ∈ [37.0, 46.6], z ∈ [21.3, 23.6] -> 13.jpg!)
@@ -443,11 +444,11 @@ window.buildLaiTakTsuen=detail=>{
     box(body,m.subArcadeBlue,116.0,3.10,23.90,62.0,4.20,0.22);
     box(body,m.sidewalkMat,73.5,5.32,20.8,171.2,0.28,7.2);
   } else {
-    // Full-length inner promenade slab (z = 17.3..21.3, leaves z = 19.2 spatial walk 100% solid & clear!)
-    box(body,m.warmCream,73.5,5.20,19.30,171.2,0.36,4.0);
+    // Full-length inner promenade slab (top at y = 5.31 m, 5 cm clear below promenadePaving bottom y = 5.36 m -> ZERO flicker!)
+    box(body,m.warmCream,73.5,5.14,19.30,171.2,0.34,4.0);
     // Outer promenade strip split around mid-promenade stair opening x = [37.0, 46.6]
-    box(body,m.warmCream,12.5,5.20,22.80,49.2,0.36,3.0);    // x = -12.1 .. 37.1
-    box(body,m.warmCream,102.8,5.20,22.80,112.6,0.36,3.0);  // x = 46.5 .. 159.1
+    box(body,m.warmCream,12.5,5.14,22.80,49.2,0.34,3.0);    // x = -12.1 .. 37.1
+    box(body,m.warmCream,102.8,5.14,22.80,112.6,0.34,3.0);  // x = 46.5 .. 159.1
   }
 
   // Continuous colonnade piers (33 vertical strip-tiled square piers spaced every 5.2 m along z = 23.6 m!)

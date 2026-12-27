@@ -15,15 +15,18 @@
   "shape": "掃桿埔翠綠山谷中的四萬座體育殿堂，一對跨度240米的白漆管狀鋼桁架巨拱撐起波浪形PTFE白色張力膜頂，南北兩端敞開面向東院道梯級與雙聯大銀幕。",
   "credit": "HOK Sport (Populous) · Ove Arup · 1955 年啟用 · 1994 年重建",
   "builtBy": "bclz19",
+  "props": ["tree","garden","grove","street","roadside","bus"],
   "sources": [
     ["康文署 · 香港大球場官方資料","https://www.lcsd.gov.hk/en/stadium/hks/"],
     ["地圖輪廓與雙拱頂（OSM）","https://www.openstreetmap.org/way/230843881"],
     ["維基百科 · 香港大球場結構與歷史","https://en.wikipedia.org/wiki/Hong_Kong_Stadium"],
     ["山谷高位全景與雙聯大銀幕（2026）","https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_26-08-2026.jpg"],
-    ["場內草坪與三層看台全景","https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_Panorama.jpg"],
-    ["東院道正門大梯級與鋼拱承台","https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_Entrance_stairs_201801.jpg"],
-    ["西翼外廊鏤空混凝土斜肋實景","https://commons.wikimedia.org/wiki/File:HongKongStadium_WestPlatform.jpg"],
-    ["夜間泛光照明與半透膜頂實景","https://commons.wikimedia.org/wiki/File:Hk_stadium_light.JPG"]
+    ["場內草坪與三層看台全景（2022）","https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_Panorama.jpg"],
+    ["東院道巴士站 5B 實景（2022）","https://commons.wikimedia.org/wiki/File:8910_CTB_5B_19-06-2022.jpg"],
+    ["掃桿埔北面航拍全景（2018）","https://commons.wikimedia.org/wiki/File:So_Kon_Po_2018.jpg"],
+    ["東院道正門大梯級與鋼拱承台（2018）","https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_Entrance_stairs_201801.jpg"],
+    ["西翼外廊鏤空混凝土斜肋實景（2006）","https://commons.wikimedia.org/wiki/File:HongKongStadium_WestPlatform.jpg"],
+    ["夜間泛光照明與半透膜頂實景（2007）","https://commons.wikimedia.org/wiki/File:Hk_stadium_light.JPG"]
   ],
   "views": [
     ["orbit","全景"],

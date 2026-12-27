@@ -1,0 +1,91 @@
+{
+  "status": "draft",
+  "sources": [
+    {
+      "label": "康文署 · 香港大球場官方資料",
+      "url": "https://www.lcsd.gov.hk/en/stadium/hks/",
+      "kind": "page"
+    },
+    {
+      "label": "地圖輪廓與雙拱頂（OSM way 230843881）",
+      "url": "https://www.openstreetmap.org/way/230843881",
+      "kind": "map"
+    },
+    {
+      "label": "西看台屋頂輪廓（OSM way 230843882）",
+      "url": "https://www.openstreetmap.org/way/230843882",
+      "kind": "map"
+    },
+    {
+      "label": "東看台屋頂輪廓（OSM way 230843885）",
+      "url": "https://www.openstreetmap.org/way/230843885",
+      "kind": "map"
+    },
+    {
+      "label": "草坪輪廓（OSM way 230843887）",
+      "url": "https://www.openstreetmap.org/way/230843887",
+      "kind": "map"
+    },
+    {
+      "label": "山谷高位全景與雙聯大銀幕（2026 年 8 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_26-08-2026.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "場內草坪與三層看台全景（2022 年 5 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_Panorama.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "東院道巴士站 5B 實景（2022 年 6 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:8910_CTB_5B_19-06-2022.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "掃桿埔北面航拍全景（2018 年 10 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:So_Kon_Po_2018.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "東院道正門大梯級與鋼拱承台（2018 年 1 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_Entrance_stairs_201801.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "正門紅欄矮橋與東拱實景（2006 年 7 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:HongKongStadium_EastPlatform2.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "西翼外廊鏤空混凝土斜肋實景（2006 年 6 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:HongKongStadium_WestPlatform.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "夜間泛光照明與半透膜頂實景（2007 年 2 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:Hk_stadium_light.JPG",
+      "kind": "photo_or_gallery"
+    }
+  ],
+  "tile_recipes": [],
+  "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_Platform_Access_201801.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_in_2014(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_in_2014(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium_in_2014(3).jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium-1.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_HongKongStadium_MainEntrance_2009.JPG",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Stadium.JPG",
+    "https://commons.wikimedia.org/wiki/File:HongKongStadium_MainGate.jpg",
+    "https://commons.wikimedia.org/wiki/File:HongKongStadium_Platform.jpg",
+    "https://commons.wikimedia.org/wiki/File:HongKongStadium_RoofSupport.jpg",
+    "https://commons.wikimedia.org/wiki/File:HongKongStadium_WestPlatform2.jpg",
+    "https://commons.wikimedia.org/wiki/File:HongKongStadium_ExecutiveLevelEntrance.jpg",
+    "https://commons.wikimedia.org/wiki/File:HongKongStadium_JockeyClub.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Eastern_Hospital_Road_55_HK_Stadium.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Eastern_Hospital_Road_55_Bus_Station.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Eastern_Hospital_Road_55_buses.jpg",
+    "https://en.wikipedia.org/wiki/Hong_Kong_Stadium",
+    "https://zh.wikipedia.org/wiki/%E9%A6%99%E6%B8%AF%E5%A4%A7%E7%90%83%E5%A0%B4"
+  ]
+}

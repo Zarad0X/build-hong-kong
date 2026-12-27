@@ -716,10 +716,13 @@ window.buildCentralMarket=(detail="studio")=>{
   const victoria=[[-67.15,27.23],[-48.64,27.33],[-3.48,28.09],[47.06,28.93],...(studio?[[55.83,28.88],[77.13,28.6]]:[[52.7,28.9]])];
   const qrc=[[-74.19,-42.72],[-71.06,-24.44],[-67.92,-10.64],[-64.80,2.85],[-59.75,21.47],[-58.90,27.16],[-54,42]];
   const dvs=[[57.51,-50],[57.25,-29.9],[57.16,20.73],[57.05,49.19]];
-  roadway(jubilee,map?7.1:10.56,asphalt,.008);
-  roadway(victoria,map?7.3:10.57,asphalt,.018);
-  roadway(qrc,map?6.5:9.90,asphalt,.013);
-  if(studio)roadway(dvs,19.2,asphalt,-.012);
+  // On the map the street surface of the district (src/districts) draws the roads.
+  if(studio){
+    roadway(jubilee,10.56,asphalt,.008);
+    roadway(victoria,10.57,asphalt,.018);
+    roadway(qrc,9.90,asphalt,.013);
+    roadway(dvs,19.2,asphalt,-.012);
+  }
   roadway([[-49.87,-21.84],[-19.82,-21.92],[47.85,-22.13],[49.58,-22.30]],4.03,pavers,.206);
   roadway([[-49.87,22.28],[-19.82,23.07],[47.85,23.47],[49.58,23.85]],5.34,pavers,.215);
   roadway([[50.85,-22.97],[50.89,23.82]],3.49,pavers,.219);
@@ -891,11 +894,11 @@ window.buildCentralMarket=(detail="studio")=>{
       for(const x of [61.06,63.12])beam(traffic,frameBlack,v(x,5.51,a-11.6),v(x-.035,5.51,a+11.8),.011,.016,post);
     }
   }
-  // The covered stair beyond the Queen's Road Central bridge comes down onto the viewer's
-  // sloping ground. The base map is flat there, so on the map it would end in mid-air.
-  if(studio){
-    const t=frame(lowerContext,-71.105,7.065,.76570);
-    const base=4.83,top=levels.two,run=8.614;
+  // The covered stair beyond the Queen's Road Central bridge comes down onto the viewer's sloping
+  // ground. The base map is flat there, so on the map it goes on down to the pavement across the road.
+  {
+    const base=studio?4.83:.1,top=levels.two,run=studio?8.614:14.4,turn=.76570;
+    const t=frame(lowerContext,-71.105-(run-8.614)/2*Math.cos(turn),7.065+(run-8.614)/2*Math.sin(turn),turn);
     beam(lowerContext,greyConcrete,t.at(-run/2,base-.147,0),t.at(run/2,top-.287,0),.43,2.42);
     for(const s of [-1,1]){
       const z=s*1.12;
@@ -906,10 +909,11 @@ window.buildCentralMarket=(detail="studio")=>{
         beam(lowerContext,steel,t.at(x,y,z),t.at(x,y+lerp(2.68,2.42,a),z),.054,.052,post);
       }
     }
-    for(let k=0;k<22;k++){
-      const a=k/22,b=(k+1)/22;
+    const steps=studio?22:map?18:44;
+    for(let k=0;k<steps;k++){
+      const a=k/steps,b=(k+1)/steps;
       const x=(a-.5)*run,y=lerp(base,top,a);
-      t.box(k%4===0?steel:frameBlack,x+run/44,y,0,run/22+.041,.113,1.89);
+      t.box(k%4===0?steel:frameBlack,x+run/steps/2,y,0,run/steps+.041,.113,1.89);
       const nx=(b-.5)*run;
       quad(lowerContext,laminated,t.at(x,y+lerp(2.69,2.44,a),-1.17),t.at(x,y+lerp(2.69,2.44,a),1.17),
         t.at(nx,lerp(base,top,b)+lerp(2.69,2.44,b),1.17),t.at(nx,lerp(base,top,b)+lerp(2.69,2.44,b),-1.17));

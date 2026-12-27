@@ -10,6 +10,7 @@ import {root,source} from "./registry.mjs";
 import {flickerReport} from "./flicker.mjs";
 import {allowed,beside,covered,doubts,inside,landmarkCover,offRoad} from "./blocks.mjs";
 import {clashes,loose} from "./walkways.mjs";
+import {landmarkViews} from "./street.mjs";
 
 const read=async name=>{const ctx=vm.createContext({});ctx.window=ctx;vm.runInContext(await readFile(path.join(source,name),"utf8"),ctx);return ctx;};
 
@@ -148,4 +149,14 @@ test("facts that cannot both be right are found before anything is built",()=>{
   assert.equal(doubts([row(0,9.5,2)],[deck]).length,0,"a building under a deck");
   assert.equal(offRoad([10,10],[deck]),null);assert.deepEqual(offRoad([10,30],[deck]),[10,30]);
   assert(offRoad([10,14],[deck])[1]>=14.4,"moved to the kerb");
+});
+
+test("a landmark's photographs are seen from the same places in its street",()=>{
+  const place={id:"x",coordinates:[114.1505,22.2865],heading:90},areas=[{id:"far",coordinates:[114,22],box:[-9,-9,9,9]},{id:"here",coordinates:[114.1505,22.2855],box:[-300,-300,300,300]}];
+  const match={photos:{"03.jpg":{relevant:true,hint:{at:[0,1.6,10],to:[0,5,0],fov:50}},"04.jpg":{relevant:false,hint:{at:[0,0,0],to:[1,1,1]}},"05.jpg":{relevant:true}}};
+  const {district,views}=landmarkViews(place,areas,match,[{file:"03.jpg",taken:"2022-11-05",page:"https://example.org/a"}]);
+  assert.equal(district,"here");assert.deepEqual(Object.keys(views),["03"]);
+  // Heading 90: the model's front (+Z, south when unturned) looks west. The camera stands 10 m west of it.
+  assert.deepEqual(views["03"].eye,[-10,1.6,-111.2]);assert.equal(views["03"].across,50);assert.equal(views["03"].date,"2022-11-05");
+  assert.equal(landmarkViews({...place,coordinates:[113,22]},areas,match,[]),null);
 });

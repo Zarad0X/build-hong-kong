@@ -16,7 +16,7 @@ function size(w=innerWidth,h=innerHeight){renderer.setPixelRatio(wide?1:Math.min
 addEventListener("resize",()=>size());size();
 function draw(){for(const e of eyes)e.copy(cam.position);trees?.userData.update?.(cam.position,true);renderer.render(scene,cam);}
 function go(name){
-  const v=SPEC.views[name];cam.position.set(...v.eye);cam.fov=v.fov??60;cam.updateProjectionMatrix();
+  const v=SPEC.views[name];cam.position.set(...v.eye);cam.fov=v.across?2*Math.atan(Math.tan(v.across*Math.PI/360)/cam.aspect)*180/Math.PI:v.fov??60;cam.updateProjectionMatrix();
   const d=new T.Vector3(...v.to).sub(cam.position).normalize();yaw=Math.atan2(-d.x,-d.z);pitch=Math.asin(d.y);cam.rotation.set(pitch,yaw,0,"YXZ");
   card.hidden=!v.file;if(v.file){card.querySelector("img").src="/photo/"+encodeURIComponent(name);const p=card.querySelector("p");p.textContent="實景 "+v.date+"　";if(v.page){const a=document.createElement("a");a.href=v.page;a.textContent="來源";a.target="_blank";p.append(a);}}
   [...bar.children].forEach(b=>b.classList.toggle("on",b.textContent===name));dirty=30;

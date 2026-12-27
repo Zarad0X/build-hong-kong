@@ -48,7 +48,7 @@ const usage=`Usage: npm run match -- <id> [options]
   --all            every relevant photograph again
   --look cams.json [--only a,b]  pictures from cameras of your own, at any time and without a round:
                    {"gate":{"photo":"03.jpg","at":[x,y,z],"to":[x,y,z],"fov":65,"roll":0}} in the
-                   model's own metres. "photo" (in refs/, or a path) may be left out. The same at,
+                   model's own metres, fov across the picture. "photo" (in refs/, or a path) may be left out. The same at,
                    to, fov and roll in photos.<file>.hint put that photograph's camera there.
                    "swatches":{"wall":{"photo":[left,top,width,height],"model":[…]}}, fractions of
                    each picture, measures the same material on both and says what to change
@@ -58,7 +58,7 @@ Lining a camera up exactly, only when fine proportions or the place of a part ar
                    (add --view <name> to start from one of the viewer's detail views)
   --pick 03:7      move to camera 7 of that sheet (0 keeps the camera and halves the steps)
   --accept 03      keep the current camera for 03 as lined up, and render it
-  --no-plan "why"  start the first round although npm run aerial has not been run
+  --no-plan "why"  start the first round although npm run aerial has not been run (no reply from the server: say so, use satellite pictures)
   --answer f.json  put a reviewer's answer into match.json; says what it left out
   --rough cams.json  the same for the rough model, before any detail: at least three cameras with a photograph.
                    Then write in match.json, rough.changed, what the comparison made you change
@@ -108,7 +108,7 @@ const setup=(id,photo)=>`
       own[name]=pen[name];
       pen[name]=function(text,...rest){
         if(!sheets.has(this.canvas))sheets.set(this.canvas,sheets.size);
-        kept.words.push([sheets.get(this.canvas),String(text)]);return own[name].call(this,text,...rest);
+        const at=[text,...rest.slice(0,2),...["a","b","c","d","e","f"].map(k=>this.getTransform()[k])].join();if(kept.word!==at)kept.words.push([sheets.get(this.canvas),String(text)]);kept.word=at;return own[name].call(this,text,...rest);
       };
     }
     try{return window.buildHongKongLandmark(${JSON.stringify(id)});}finally{Object.assign(pen,own);}

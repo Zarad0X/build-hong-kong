@@ -77,7 +77,7 @@ async function main(){
     }catch{}
     if(!t.data)missing++;
   }));
-  if(missing===tiles.length)throw new Error("The aerial photograph could not be fetched. Behind a proxy, put NODE_USE_ENV_PROXY=1 before the command.");
+  if(missing===tiles.length)throw new Error("The aerial photograph could not be fetched. Behind a proxy, put NODE_USE_ENV_PROXY=1 before the command. If the server does not answer from where you are, use dated satellite pictures (studio/SOURCES.md) and later npm run match -- <id> --no-plan \"no reply from the aerial server\".");
   const text=(await Promise.all([path.join(root,"src","landmarks",id,"landmark.json"),path.join(root,"src","landmarks",id,"sources.json"),path.join(root,"studio","landmarks",id+".md")].map(f=>readFile(f,"utf8").catch(()=>"")))).join("\n");
   const f=frame(place),k=size/span,to=([x,z])=>`${((x-at[0]+span/2)*k).toFixed(1)},${((z-at[1]+span/2)*k).toFixed(1)}`;
   let lines="",drawn=0;

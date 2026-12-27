@@ -71,7 +71,7 @@ export function sheetProblems(text,{kind="landmark",done=false}={}){
     r.photos.forEach(p=>photos.add(p));
     if(done){
       if(blank(r.result)||/^待核/.test(r.result))bad("結果 is empty. Compare the finished model with the source and write 符合, 近似：… or 未做：….");
-      else if(!/^符合/.test(r.result)&&!/^(?:近似|未做)[：:]\s*\S{4,}/.test(r.result))bad("結果 is 符合, 近似：<how it differs> or 未做：<why>.");
+      else if(!/^符合/.test(r.result)&&!/^(?:近似|未做)[：:](?:\s*\S){4}/.test(r.result))bad("結果 is 符合, 近似：<how it differs> or 未做：<why>, with at least four characters after the colon.");
       else if(r.own&&/^未做/.test(r.result))bad("a feature only this place has (★) is not made. It is what people know the place by.");
     }
   }

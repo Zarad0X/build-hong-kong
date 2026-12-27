@@ -150,7 +150,7 @@ export async function lintRegistry(only){
     seen.add(id);
     if(only&&only!==id) continue;
     for(const field of ["name","english","district","shape","credit"]) if(!text(place[field])) fail(`"${field}" is missing.`);
-    if(!number(place.year)) fail(`"year" must be a number.`);
+    if(place.year!==null&&!number(place.year)) fail(`"year" must be a number, or null when no source gives it.`);
     if(!number(place.order)) fail(`"order" must be a number. It sets the place in the catalogue; npm run new picks the next free one.`);
     const [lng,lat]=Array.isArray(place.coordinates)?place.coordinates:[];
     if(!number(lng)||!number(lat)) fail(`"coordinates" must be [longitude, latitude].`);

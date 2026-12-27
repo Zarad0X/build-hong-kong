@@ -25,10 +25,10 @@ const frozen=new Set(["avenue","bc","boc","cfa","choi","ckcentre","clock","colis
 
 test("the legacy notes list only shrinks",async()=>{
   const added=[...legacyNotes].filter(id=>!frozen.has(id));
-  assert.deepEqual(added,[],"legacyNotes in tools/notes.mjs may only lose entries. Write the note in the template's form instead.");
+  assert.deepEqual(added,[],"tools/notes-baseline.json may only lose entries. Write the note in the template's form instead.");
   const gone=[...legacyNotes].filter(id=>!ids.has(id));
-  assert.deepEqual(gone,[],"these landmarks no longer exist; remove them from legacyNotes in tools/notes.mjs");
+  assert.deepEqual(gone,[],"these landmarks no longer exist; remove them from tools/notes-baseline.json");
   const passing=[];
   for(const id of legacyNotes) if(!(await checkNote(id)).errors.length) passing.push(id);
-  assert.deepEqual(passing,[],"these notes now pass the checks; remove them from legacyNotes in tools/notes.mjs so they stay that way");
+  assert.deepEqual(passing,[],"these notes now pass the checks; remove them from tools/notes-baseline.json so they stay that way");
 });

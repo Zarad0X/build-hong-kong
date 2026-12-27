@@ -12,6 +12,8 @@
 // - `detail` says which of three models to build. "map" is the distant one, one of dozens on
 //   screen: keep it light. "mapExterior" replaces it when the map comes close, and undefined is
 //   the single-model viewer: both carry every part and the surface finishes, and must look alike.
+// - Dirt, water runs, repairs and the dusk of covered ways come from HK_PROPS.weather, close up
+//   only (docs/props.md). How much of it is a fact about this building: follow the photographs.
 // - Finishes (stone coursing, roof tiles, weathered plaster, reflective glass, brushed metal)
 //   come from makeHKFinishes and only take effect in the two close models. Register glass under
 //   the same name in all three.
@@ -96,5 +98,11 @@ window.{{builder}}=detail=>{
     roof:{target:[0,height,0],theta:.7,phi:.6,span:height*2.4,frameWidth:size.width*1.7}
   };
   hk.finish();
+  // Over the finishes, last of all: it reads the ledges off the finished model.
+  if(!map){
+    const aged=window.HK_PROPS.weather({hk});
+    aged(wall,"plaster");aged(paving,"shade");aged(glass,"shade");
+    aged.finish(root);
+  }
   return root;
 };

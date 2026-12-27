@@ -591,7 +591,7 @@
         if(!street.model&&!street.busy&&performance.now()>=street.retryAt){
           street.busy=true;
           // The planted beds of the surface come from the list of trees, if that arrives.
-          Promise.all([window.HK_LOADER.files(street.scripts),window.HK_LOADER.files(street.planting).catch(()=>{})]).then(()=>{
+          Promise.all([window.HK_LOADER.files(street.scripts,street.id),window.HK_LOADER.files(street.planting).catch(()=>{})]).then(()=>{
             const model=street.model=window.buildStreetGround(street.id,{box:street.box});
             model.position.copy(street.point);model.scale.setScalar(street.scale);
             scene.add(model);model.updateMatrixWorld(true);street.since=performance.now();
@@ -603,6 +603,12 @@
               const city=street.city=window.buildStreetBlocks(street.id),[minX,minZ,maxX,maxZ]=street.blocks.map(v=>v*street.scale);
               city.position.copy(street.point);city.scale.setScalar(street.scale);scene.add(city);
               addZone({x:street.point.x,z:street.point.z,cos:1,sin:0,minX,maxX,minZ,maxZ});
+              // The map cuts outlines a little differently: a building centred on the edge, or a tower beyond it on a podium
+              // within, would keep its plain copy. Each of these clears its own place.
+              for(const r of window.HK_BLOCK_DATA[street.id]){
+                const xs=r[8][0].filter((_,i)=>i%2===0),zs=r[8][0].filter((_,i)=>i%2),cx=(Math.min(...xs)+Math.max(...xs))/20,cz=(Math.min(...zs)+Math.max(...zs))/20,[x0,z0,x1,z1]=street.blocks,near=2*street.scale;
+                if(Math.min(cx-x0,x1-cx,cz-z0,z1-cz)<3)addZone({x:street.point.x+cx*street.scale,z:street.point.z+cz*street.scale,cos:1,sin:0,minX:-near,maxX:near,minZ:-near,maxZ:near});
+              }
             }
             map.triggerRepaint();
           }).catch(error=>{console.warn("街面未能載入",error);street.retryAt=again();}).finally(()=>{street.busy=false;});

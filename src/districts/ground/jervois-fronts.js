@@ -5,7 +5,7 @@
 // Walls that are drawn here instead of by blocks.js: left and right end as [s, d, s, d], and how far up if not all the way.
 cuts:[[7.4,5.7,14.5,5.1],[14.5,5.1,23.1,7],[23.7,4.3,35.7,3],[36.3,3,40.4,3.4],[40.4,3.4,44.2,4.6],[44.5,3.7,53,2.8],[61.7,2.5,78.3,2.4],
   [18.3,-7.1,1.3,-5],[26.2,-8,18.3,-7.1],[37.4,-9.1,26.2,-8],[72.1,-10.5,68.2,-10.5],[77.4,-10.6,72.1,-10.5],[88.2,-10.7,77.4,-10.6],[-14.5,-12.4,-20.1,12],
-  [-1.5,6.5,7.2,5.8,4.7],[53,4.2,60.8,5.8,4.6],[60.4,-10.5,39.5,-9.1,6.2],[68.2,-10.5,60.5,-10.5,6.6],[102.9,-6.8,97.9,-8,4.75],[97.9,-8,97.9,-23.2,4.75]],
+  [-1.5,6.5,7.2,5.8,4.7],[53,4.2,60.8,5.8,4.6],[60.4,-10.5,39.5,-9.1,6.2],[68.2,-10.5,60.5,-10.5],[102.9,-6.8,97.9,-8,4.75],[97.9,-8,97.9,-23.2,4.75]],
 make({front,street,odd,even,mid,letter,rand}){
   const range=(n,f)=>Array.from({length:n},(_,i)=>f(i)),pick=a=>a[Math.floor(rand()*a.length)];
   const KAI={kai:true},LATIN={latin:true};
@@ -15,7 +15,7 @@ make({front,street,odd,even,mid,letter,rand}){
   { // The corner tower: only its two shops are drawn here (2023-05).
     const F=front(-1.4,6.5,7.2,5.8,{out:.24}),c="6b6a66";
     const a=F.shop(.3,3.7,{top:2.7,type:"open",goods:.95,room:"b9b49a",inside:.22,floor:"5a564e"}),b=F.shop(4.1,7.9,{top:3.0,type:"shutter",c:"8f8a80",colour:"8b867c"});
-    F.wall(0,F.L,0,4.7,[a,b],{colour:c,kind:"tile"});F.box(0,F.L,4.7,4.8,-.24,0,{colour:"3a3a38",kind:"metal"});
+    F.wall(0,F.L,0,4.7,[a,b],{colour:c,kind:"tile"});F.box(0,F.L,4.55,5.35,-.24,.95,{colour:"26282a",kind:"metal",dirt:.4});
     F.sign(.3,3.8,2.85,3.75,{ground:"6c7a4e",edge:"c9b56a"});F.awning(.1,3.9,3.1,{reach:1.5,drop:.55,colour:"24573f",scallop:false});
     F.sign(4.0,8.0,3.15,4.4,{ground:"242322",draw:(x,w,h)=>{x.fillStyle="#5a211c";x.fillRect(w*.10,h*.2,w*.42,h*.6);x.strokeStyle="#b08a45";x.lineWidth=3;x.strokeRect(w*.12,h*.25,w*.38,h*.5);}});
     F.blade(4.2,3.5,4.6,{reach:1.0,ground:"f0efe9",draw:(x,w,h)=>{x.fillStyle="#333";for(let i=0;i<6;i++)x.fillRect(w*.15,h*(.14+.13*i),w*(.7-.08*(i%3)),h*.05);}});
@@ -26,7 +26,7 @@ make({front,street,odd,even,mid,letter,rand}){
     const left=F.shop(.12,2.72,{top:2.95,type:"glass",panes:2,frame:"9b7443",room:"e2c18c",goods:0,lit:1,floor:"8a7b66"}),door=F.gate(3.05,3.8,{top:2.45,colour:"232323",behind:"3a332b"}),right=F.shop(4.55,6.6,{top:2.55,type:"glass",panes:2,frame:"8a4a2c",room:"c9c6bd",goods:0,sill:.32});
     holes.push(left,door,right);
     for(let k=0;k<7;k++){
-      const v=lv(k);holes.push(F.window(3.08,3.72,v-1.0+(k?0:.35),v+.15+(k?0:.35),{panes:2,frame:"d6d4c8",curtain:null}));
+      const v=lv(k);holes.push(F.window(2.98,3.80,v-.85+(k?0:.35),v+.10+(k?0:.35),{panes:2,frame:"d6d4c8",glass:"4c6462",curtain:null}));
       if(k<2){
         holes.push(F.window(.62,2.25,v+.55,v+2.05,{panes:3,top:.3,frame,curtain:"b9b5a8"}),F.window(4.55,6.1,v+.55,v+2.05,{panes:3,top:.3,frame,curtain:"9b978c"}));
         for(const [a,b] of [[.45,2.4],[4.38,6.3]]){F.box(a,b,v+2.1,v+2.2,0,.32,o);F.box(a+.1,b-.1,v+.45,v+.55,0,.12,o);}
@@ -35,14 +35,16 @@ make({front,street,odd,even,mid,letter,rand}){
         const g=F.window(a+.12,b-.12,v+.85,v+2.35,{w:.85,panes:4,top:.28,frame,curtain:pick([null,"c7c2b2","a7a294","8f958f"]),deep:.1});
         F.wall(a,b,v+.1,v+2.75,[g],{...o,w:.85});for(const [x,n] of [[a,"r"],[b,"l"]])F.box(Math.min(x,x),x+1e-3,v+.1,v+2.75,0,.85,{...o,skip:"bft"+n});
         F.box(a,b,v+2.72,v+2.8,0,.93,o);
-        F.slope(a,b,v-.55,.05,v+.1,.85,{...o,light:.72});
+        F.slope(a,b,v-.55,.05,v+.1,.85,{...o,light:1.5});
       }
       if(k!==1&&k!==4)F.ac(k%2?1.0:1.9,v+(k<2?1.6:1.75),{type:"window",w:k<2?0:.85,wide:.62});
       if(k!==0)F.ac(k%3?5.2:5.9,v+(k<2?1.62:1.78),{type:"window",w:k<2?0:.85,wide:.62});
     }
     F.wall(0,L,0,h,holes,o);parapet(F,h,wall,o);
     F.ac(2.2,5.05);F.ac(6.55,5.0,{wide:.72});F.ac(6.35,8.3,{wide:.74});
-    F.pipe([[2.98,h,.07],[2.98,3.2,.07]],.055,{colour:"cdb987"});F.pipe([[4.0,h-3,.06],[4.0,4.4,.06],[4.4,4.2,.06],[4.4,.1,.06]],.04,{colour:"cdb987"});F.pipe([[L-.12,h,.08],[L-.12,0,.08]],.06,{colour:"b7ae98"});
+    const cream={colour:"e2c9a2",dirt:.35};F.pipe([[2.88,h,.06],[2.88,12.2,.06],[2.62,11.7,.06],[2.62,9.9,.06],[2.86,9.5,.06],[2.86,4.9,.06]],.04,cream);F.pipe([[3.98,h-3,.06],[3.98,9.2,.06],[4.12,8.9,.06],[4.12,5.2,.06]],.032,cream);F.pipe([[L-.10,10.2,.07],[L-.10,7.6,.07],[L-.3,7.3,.07],[L-.3,4.5,.07]],.04,cream);
+    // The old stone round the stair door, and the plaster gone on either side of it.
+    for(const [a,b] of [[2.84,3.05],[3.8,4.02]])F.box(a,b,0,2.68,0,.05,{colour:"7b7a72",kind:"stone",dirt:1});F.box(2.84,4.02,2.45,2.68,0,.05,{colour:"7b7a72",kind:"stone",dirt:1});F.patch(2.72,3.1,.1,3.2,"857a69");F.patch(3.78,4.3,.1,3.2,"857a69");F.patch(L-.5,L,.2,5,"8f8878");F.pipe([[2.78,4.4,.08],[2.78,.1,.08]],.03,{colour:"cfcabb"});
     F.pipe([[2.45,5.6,.1],[2.75,5.1,.09],[2.8,4.6,.09],[6.9,4.45,.1]],.018,{colour:"e4e0d2",sides:4});
     F.patch(L-.75,L,5,h,"a39c8e");F.patch(2.75,4.45,3.0,4.3,"8f8a7f");F.patch(0,.5,8,20,"b3a98e");
     F.sign(.05,2.82,3.1,4.85,{ground:"8a5526",side:"6f421c",deep:.34,glow:.12,lines:[["腸粉皇茶餐廳",.5,.36,.46,"#f7c51e",{weight:900,shade:"#4b2c10"}],["麵飯",.78,.75,.27,"#f7c51e",{weight:900,gap:.18}]]});
@@ -114,21 +116,25 @@ make({front,street,odd,even,mid,letter,rand}){
   }
   { // 91–97: pebble-dash podium, a dark recess full of condensers over two shops (2021-05).
     const F=front(61.7,2.5,78.3,2.4),L=F.L,wall="8f8b80",o={colour:wall,kind:"pebble",dirt:.6},holes=[];
-    holes.push(F.gate(4.1,5.9,{top:2.7,bars:0,colour:"6f7276",behind:"4a4a48",deep:.5}),F.shop(6.4,10.6,{top:2.75,panes:4,type:"glass",frame:"141414",room:"8f6d45",goods:.2,lit:.9}),F.shop(10.9,14.4,{top:2.75,panes:3,type:"glass",frame:"5b4a35",room:"d5b98c",goods:.85,lit:1.05}),F.shop(.4,3.6,{top:2.75,type:"shutter",colour:"7f7d77"}));
+    holes.push(F.gate(4.1,5.9,{top:2.7,bars:0,colour:"6f7276",behind:"4a4a48",deep:.5}),F.shop(6.4,10.6,{top:2.75,panes:4,type:"glass",frame:"141414",room:"8f6d45",goods:.2,lit:.9}),F.shop(10.9,14.4,{top:2.75,panes:3,type:"glass",frame:"5b4a35",room:"d5b98c",goods:.85,lit:1.05}),F.shop(.4,3.6,{top:2.75,type:"shutter",colour:"7f7d77"}),F.shop(15.0,16.45,{top:3.2,type:"open",goods:0,inside:1.4,room:"55524b",lit:.5,floor:"4a4843"}));
     holes.push({u0:2.2,u1:14.9,v0:3.95,v1:5.55,deep:.9});F.plane(2.2,14.9,3.95,5.55,-.9,{colour:"242423"});for(const x of [4,6.4,10.75])F.box(x,x+.3,3.95,5.55,-.9,-.05,{colour:wall,kind:"pebble"});
     F.box(4.35,5.75,2.72,3.8,.0,.06,{colour:"a5a39b",kind:"stone"});F.sign(4.3,5.95,3.05,3.6,{ground:null,deep:.08,lines:[["東利商業大廈",.5,.36,.42,"#33312d",{weight:600}],["TUNG LEE COMMERCIAL BUILDING",.5,.76,.18,"#33312d",LATIN]]});
     F.sign(6.35,10.65,2.85,3.75,{ground:"121319",deep:.2,glow:.05,draw:(x,w,h)=>{x.fillStyle="#d98a3c";x.fillRect(0,0,h*.95,h);x.fillStyle="#fff";x.beginPath();x.moveTo(h*.28,h*.2);x.lineTo(h*.68,h*.2);x.lineTo(h*.28,h*.8);x.lineTo(h*.68,h*.8);x.fill();},lines:[["OnTime",.6,.38,.50,"#eef2f7",{latin:true,weight:900}],["Coffee & Kitchen",.6,.80,.24,"#eef2f7",LATIN]]});
     F.sign(10.9,14.4,2.85,3.6,{ground:"171512",edge:"b9912f",deep:.16,glow:.04,lines:[["Monsieur",.5,.22,.2,"#d8b04a",{latin:true,italic:true}],["CHATTÉ",.5,.52,.4,"#e2bb55",{latin:true,weight:700}],["FRANCE",.5,.82,.18,"#d8b04a",LATIN]]});
     for(const [u,v] of [[7.1,4.05],[8.4,4.05],[9.6,4.1],[9.75,4.85],[11.5,4.8],[11.5,4.02],[12.5,4.02],[13.5,4.02]])F.ac(u,v,{wide:.92,w:-.5,drip:false,colour:"dcdad2"});
     F.box(0,L,5.55,6.5,0,.75,{colour:"98948a",dirt:.8});
+    // Over the car entrance at the east end: a canopy in dark tile, lit from below, a church's cross and the height bar (2024-06).
+    F.box(14.9,L+1.3,5.9,7.3,0,2.3,{colour:"3f4345",kind:"tile",dirt:.4,skip:"bu"});F.box(15,L+1.2,5.86,5.9,.1,2.2,{colour:"ffe2a0",kind:"lamp",skip:"b"});for(const w of [.75,1.55])F.box(14.9,L+1.3,5.74,5.86,w-.05,w+.05,{colour:"2b2f33",kind:"metal",skip:""});
+    F.blade(15.1,4.45,5.05,{reach:1.75,from:.35,ground:"eeeaf0",edge:"9a96a0",glow:.25,lines:[["上環浸信會",.5,.36,.50,"#7a4a9c",{fit:.92}],["Sheung Wan Baptist Church",.5,.80,.24,"#4a4550",{serif:true,weight:600}]]});F.blade(15.08,3.55,5.8,{reach:.62,from:.92,deep:.12,ground:"eeeaf0",edge:"9a96a0",glow:.25,lines:[["3-4/F",.5,.16,.05,"#4a4550",LATIN],["歡迎",.5,.80,.10,"#5a4a78",{}],["赴會",.5,.92,.10,"#5a4a78",{}]]});
+    F.blade(15.9,3.3,3.55,{reach:2.2,from:.1,deep:.06,ground:"e2ae1f",draw:(x,w,h)=>{x.fillStyle="#1a1a18";for(let i=0;i<9;i++){x.beginPath();x.moveTo(w*(.5+i*.06),h);x.lineTo(w*(.53+i*.06),h);x.lineTo(w*(.56+i*.06),0);x.lineTo(w*(.53+i*.06),0);x.fill();}},lines:[["高度限制3.5米",.26,.55,.7,"#1a1a18",{fit:.44}]]});
     for(let k=0;k<2;k++){const v=7.1+k*4.5;for(let i=0;i<5;i++)holes.push(F.window(.6+i*3.2,3.3+i*3.2,v+.9,v+3.2,{panes:4,frame:"4a4d4f",curtain:pick([null,"b9b5a8"])}));}
     F.wall(0,L,0,16.3,holes,o);F.box(0,L,16.3,17.4,-.2,.05,o);F.foot();
   }
   { // 89 The Jervois: white stone slabs, a louvred slot over them, a green marble edge (2024-06).
-    const F=front(79.7,2.5,87.6,4,{out:.16}),L=F.L,stone={colour:"dfddd6",kind:"stone",dirt:.18};const d=F.gate(.5,1.35,{top:2.7,bars:0,behind:"cfcdc5",colour:"bdbbb4",deep:.12});
-    F.wall(0,L-.65,0,3.75,[d],stone);F.box(L-.65,L,0,12,-.1,.04,{colour:"3f6a56",kind:"stone",dirt:.1});for(let i=0;i<9;i++)F.patch(L-.62,L-.04,.4+i*1.25,1.5+i*1.25,"a9c4b4",{w:.045});
-    F.plane(0,L-.65,3.75,4.55,-.12,{colour:"232527",kind:"grille"});F.box(0,L-.65,4.55,5.5,-.1,.55,stone);F.wall(0,L-.65,5.5,12,[],stone);F.box(0,L-.4,0,.2,0,.05,{colour:"9a988f",kind:"stone"});
-    F.sign(4.1,5.9,2.0,2.75,{ground:null,deep:.012,lines:[["THE",.5,.18,.2,"#8a8984",{latin:true,weight:400}],["JERVOIS",.5,.62,.5,"#7f7e79",{latin:true,weight:400}]]});F.sign(3.2,3.85,1.0,1.3,{ground:null,deep:.012,lines:[["F.S. INLET",.5,.5,.4,"#6b6a66",LATIN]]});F.foot(.8);
+    const F=front(79.7,2.5,87.6,4,{out:.16}),L=F.L,stone={colour:"e6eaec",kind:"stone",dirt:.12};const d={u0:.45,u1:1.75,v0:.02,v1:2.9,deep:.03};F.plane(.45,1.75,.02,2.9,-.03,{...stone,colour:"b4b2ac"});
+    F.wall(0,L-.65,0,3.75,[d],stone);F.box(L-.65,L,0,12,-.1,.04,{colour:"49675b",kind:"stone",dirt:.1});for(let i=0;i<9;i++)F.patch(L-.62,L-.04,.4+i*1.25,1.5+i*1.25,"a9c4b4",{w:.045});
+    F.plane(0,L-.65,3.75,4.55,-.12,{colour:"232527",kind:"grille"});F.box(0,L-.65,4.55,5.5,-.1,.55,stone);F.wall(0,L-.65,5.5,12,[],stone);F.box(1.75,L-.4,0,.28,0,.05,{colour:"a59c90",kind:"pebble"});for(const u of [1.95,3.05])F.box(u-.006,u+.006,.3,3.7,0,.008,{colour:"8f8e8a",small:true});
+    F.sign(4.1,5.9,2.0,2.75,{ground:null,deep:.012,draw:(x,w,h)=>{x.fillStyle="#a9a8a4";x.fillRect(w*.3,h*.36,w*.4,Math.max(1,h*.012));},lines:[["THE",.5,.20,.17,"#a3a29e",{serif:true,weight:400,gap:.075}],["JERVOIS",.5,.68,.42,"#9b9a96",{serif:true,weight:400,gap:.135}]]});F.sign(3.2,4.2,1.0,1.4,{ground:null,deep:.012,lines:[["F.S. SPRINKLER INLET",.5,.3,.28,"#5b5a57",{serif:true}],["消防花灑入水掣",.5,.72,.28,"#7b7a76",{weight:500}]]});F.sign(4.5,5.4,1.0,1.4,{ground:null,deep:.012,lines:[["F.S. INLET",.5,.3,.32,"#5b5a57",{serif:true}],["消防入水掣",.5,.72,.30,"#7b7a76",{weight:500}]]});F.foot(.8);
   }
 
   // ==== Even side; the left end of each front is its eastern one. ====
@@ -138,8 +144,8 @@ make({front,street,odd,even,mid,letter,rand}){
     const lower=[{u0:.45,u1:.45,v0:0,v1:0}];
     for(let k=0;k<5;k++){
       const v=4.1+k*each;
-      for(const [a,b] of cols){holes.push(F.window(a,b,v+.95,v+2.55,{panes:3,top:.32,frame:"39424f",curtain:pick([null,"b9b5a8","8f958f"])}));if(rand()<.75)F.ac(a+.45+rand()*.7,v+1.95,{type:"window",wide:.62});}
-      holes.push(F.window(11.0,16.5,v+.95,v+2.55,{panes:6,top:.32,frame:"39424f",curtain:null}));if(k%2===0)F.ac(12+rand()*3,v+1.95,{type:"window",wide:.62});if(k===1)F.ac(10.55,v+.3,{wide:.75});
+      for(const [a,b] of cols){holes.push(F.window(a,b,v+.95,v+2.55,{panes:3,top:.32,frame:"39424f",curtain:pick([null,"c7c2b2","b9b5a8","8f958f","9b7443"])}));if(rand()<.62)F.ac(a+.4+rand()*(b-a-.8),v+(rand()<.75?1.92:1.0)+.1*rand(),{type:"window",wide:.56+.12*rand()});}
+      holes.push(F.window(11.0,16.5,v+.95,v+2.55,{panes:6,top:.32,frame:"39424f",curtain:pick([null,"b9b5a8","c7c2b2"])}));if(k%2===0)F.ac(12+rand()*3,v+1.95,{type:"window",wide:.62});if(k===1)F.ac(10.55,v+.3,{wide:.75});
       // Pale piers between the windows stand on a taupe band and a dark ledge.
       for(const [a,b] of [[0,.55],[2.55,3.3],[5,5.75],[7.6,8.3],[10.1,11],[16.5,L]])F.box(a,b,v+.86,v+2.62,0,.045,pale);
       F.box(0,L,v+.78,v+.88,0,.17,ledge);F.box(0,L,v+2.6,v+2.68,0,.12,{...pale});
@@ -154,8 +160,10 @@ make({front,street,odd,even,mid,letter,rand}){
     F.sign(5.75,11,3.25,4.75,{ground:"efe6df",side:"b9b1a8",deep:.2,lines:[["八刀麵館",.5,.32,.46,"#17161a",{weight:900,gap:.2}],["Eight Cleaver Noodles",.5,.66,.2,"#17161a",{latin:true,weight:700}],["SINCE 1999　紫金八刀湯",.5,.88,.13,"#3a3436",{}]]});F.awning(5.7,11.05,5.15,{reach:1.75,drop:.8,edge:.2,colour:"b01e25",scallop:false});
     F.sign(11.2,16.95,2.85,3.8,{ground:"5a5b5c",deep:.24,lines:[["知飯",.56,.52,.56,"#e9e8e4",{kai:true,gap:.09}]]});
     // Baskets, brooms and buckets outside the ironmonger.
-    for(let i=0;i<9;i++){const u=.7+i*.52;F.box(u,u+.36,.02,.35+.7*rand(),.12,.48,{colour:pick(["c2351f","2f6b8f","d98a2a","4a7a45","8a8a86"]),kind:"paint",small:true});if(i%2)F.pipe([[u,.05,.3],[u+.1,1.6,.05]],.014,{colour:pick(["c9a35a","3f7f5a","b43a2a"]),sides:4});}
-    for(let i=0;i<10;i++){const u=.6+i*.48,v=1.8+.5*rand();F.box(u,u+.28,v,v+.35,.05,.3,{colour:pick(["c2351f","b9c4c9","2f6b8f","d9d4c4","e0b23a"]),kind:"paint",small:true,skip:""});}
+    for(const [u,w,n,c] of [[.75,.32,5,"b9361f"],[1.2,.35,6,"c2451f"],[1.62,.30,4,"d06a22"],[2.05,.34,2,"d9b02a"],[4.2,.34,3,"2f6b8f"],[4.62,.32,5,"b9361f"],[5.0,.30,2,"8a8a86"]])F.tubs(u,w,n,c);
+    F.box(2.4,2.85,.02,.42,.15,.5,{colour:"a5794a",kind:"paint",small:true});for(let i=0;i<7;i++){const u=.7+i*.62;F.pipe([[u,.05,.2],[u+.08,1.5+.2*rand(),.03]],.012,{colour:pick(["c9a35a","3f7f5a","b43a2a"]),sides:4});}
+    // Wares hung from a rail under the lintel.
+    F.pipe([[.55,2.58,.12],[5.2,2.58,.12]],.012,{colour:"6b6862",sides:4});for(let i=0;i<13;i++){const u=.7+i*.35,l=.25+.4*rand(),r=.06+.07*rand();F.pipe([[u,2.58,.12],[u,2.5,.12]],.006,{colour:"4a4843",sides:4});F.pipe([[u,2.5,.12],[u,2.5-l,.12]],[r*.6,r],{colour:pick(["b9361f","c9c4b8","4a5a66","6f6a5e","8a8a86","2f3a44","c9a35a"]),sides:6,cap:true});}
     F.papers([[10.75,11.1,1.0,1.7,"c9c4b8",5],[5.5,5.7,.6,1.4,"d8b13a",3]],.06);F.foot();
   }
   { // 130–132 Wah Hei Building, with the chemist's supplier at 130A (2023-05, 2024-03).
@@ -169,6 +177,7 @@ make({front,street,odd,even,mid,letter,rand}){
     F.blade(1.4,3.4,4.35,{reach:1.5,ground:"f2eee8",edge:"6d6a63",lines:[["兆成行",.5,.32,.44,"#b81f2b",{kai:true,gap:.28}],["Shiu Shing Hong Limited",.5,.66,.18,"#b81f2b",{latin:true,italic:true,weight:600}],["化妝品原料",.5,.86,.16,"#2e7d4f",{}]]});
     F.sign(5.6,7.85,2.75,3.6,{ground:"4a2f24",deep:.1,lines:[["華熙樓",.36,.5,.6,"#b98c3e",{kai:true,gap:.24}],["130-132",.88,.66,.17,"#b98c3e",LATIN]]});F.sign(6.1,6.6,2.5,2.72,{ground:"efe9df",w:.03,deep:.02,lines:[["130-132",.5,.55,.6,"#8f2a22",LATIN]]});
     F.papers([[5.2,5.55,1.5,2.5,"b9c9cc",4],[5.2,5.55,.5,1.4,"d9c9b0",4],[7.1,7.4,.9,2.1,"e3e0d8",3]],.03);
+    F.blade(2.8,7.3,8.35,{reach:2.1,from:.5,deep:.18,ground:"3d3a78",edge:"b9b4c8",glow:.12,lines:[["紫雲澗",.5,.34,.46,"#c8552f",{weight:800,gap:.28}],["MASSAGE SPA",.5,.76,.24,"#e6dcc8",LATIN]]});F.blade(5.3,8.4,9.3,{reach:1.0,from:.3,deep:.16,ground:"1d1520",edge:"6b2a24",glow:.12,lines:[["按摩",.5,.5,.42,"#c8402f",{weight:800}]]});
     F.awning(5.5,L-.05,4.3,{reach:1.5,drop:.55,colour:"3a2f52",scallop:false});for(let i=0;i<6;i++)F.box(2.0+i*.5,2.35+i*.5,.02,.28+.2*rand(),-.5,-.12,{colour:pick(["e6e3da","c78aa0","b98a5a"]),kind:"paint",small:true});F.box(7.35,7.7,.02,1.25,.05,.3,{colour:"b08a5c",kind:"paint",small:true,skip:""});F.foot();
   }
   { // The low front of Carbo Mansion: cream louvres over a lit shop (2023-05, 2026-12).
@@ -186,49 +195,77 @@ make({front,street,odd,even,mid,letter,rand}){
   { // 114–118, the foot of Centre Mark II (2024-06).
     const F=front(68.2,-10.5,60.5,-10.5,{out:.2}),L=F.L,a=F.shop(.35,3.4,{top:2.8,type:"open",goods:.95,room:"dcd9cf",lit:1.05}),b=F.shop(3.8,L-.35,{top:2.8,type:"shutter",colour:"6f6b63"});F.wall(0,L,0,6.6,[a,b],{colour:"7d8284",dirt:.8});
     F.sign(.3,3.5,2.95,3.7,{ground:"f0ede6",deep:.16,lines:[["興膠袋",.42,.4,.5,"#b3282a",{gap:.2}],["HING PLASTIC BAGS CO.",.5,.82,.2,"#b3282a",LATIN]]});F.sign(3.8,L-.35,2.95,3.65,{ground:"8d9094"});F.awning(.1,3.8,4.2,{reach:1.6,drop:.55,colour:"3f8f63",stripe:"d8e6d8"});F.awning(3.85,L-.1,4.1,{reach:1.4,drop:.5,colour:"4f8f7a",stripe:"dfe6df"});
-    F.plane(4,7,4.6,5.6,.02,{colour:"3a3d40",kind:"grille"});F.ac(1,4.5);F.ac(2.2,4.5);F.box(0,L,6.6,6.75,-.2,.4,{colour:"8a8e90"});F.foot();
+    F.plane(4,7,4.6,5.6,.02,{colour:"3a3d40",kind:"grille"});F.plane(5.9,7.1,3.95,4.5,.02,{colour:"3a3d40",kind:"grille"});F.ac(1,4.5);F.ac(2.2,4.5);
+    // A deep slab on beams, and an open frame of concrete over the terrace behind it.
+    const raw={colour:"858b8d",dirt:1};F.box(0,L,6.6,7.75,-.2,1.35,{...raw,skip:""});for(const u of [.15,2.6,5,7.3])F.box(u,u+.25,6.25,6.6,-.1,1.3,{...raw,light:.8});for(const u of [.1,L-.5])F.box(u,u+.4,7.75,10.9,-.2,.2,{...raw,skip:""});F.box(0,L,10.2,10.95,-.25,.25,{...raw,skip:""});
+    F.plane(0,L,7.0,10.2,-3.2,{...raw,colour:"6f7577"});F.plane(.9,2.1,7.9,9.9,-3.15,{colour:"2f3336",kind:"grille"});F.box(3.2,6.6,9.2,9.28,-3.2,-1.4,{colour:"26292b",kind:"metal",skip:""});F.foot();
+    // Lee Fung's tower stands about twelve metres back, over its own low front: pink, a blank cream strip down the middle.
+    const B=front(55.4,-22.6,39.2,-22,{out:.35});B.plane(5.7,14.6,7.2,75,0,{colour:"ddd0ae",dirt:.8});for(const u of [8.6,13.7])B.pipe([[u,75,.08],[u,7.2,.08]],.09,{colour:"d9c08a"});for(let k=0;k<12;k++)B.plane(11.2,11.9,14+k*5.4,14.9+k*5.4,.02,{colour:"3a3f42",kind:"grille"});
+    // Carbo Mansion behind it: the blank white flank.
+    front(30,-32.3,30,-20.8,{out:.35}).plane(0,11.5,7.4,68.6,0,{colour:"dbd9d4",dirt:.8});
   }
-  { // 112 Yuen Kat Lam: gilt boards on a balcony, red doors with couplets, an orange blind (2024-06).
-    const F=front(72.1,-10.5,68.2,-10.5),L=F.L,h=25.3,wall="6f777a",o={colour:wall,dirt:.85},holes=[F.shop(.35,L-.35,{top:2.85,type:"open",goods:.85,room:"5a2a22",inside:1.8,lit:1})],each=(h-4.9)/7;
-    for(let k=0;k<7;k++){const v=4.9+k*each;holes.push(F.window(.5,L-.5,v+(k?.7:.1),v+2.3,{panes:4,top:.3,frame:k?"8d8f8c":"2a2523",glass:k?"2b3438":"1c1a19"}));if(k)F.ac(1+rand()*1.8,v+.05,{wide:.72});F.box(0,L,v-.08,v+.06,0,.12,o);}
-    F.wall(0,L,0,h,holes,o);parapet(F,h,wall);F.box(-.05,L+.05,4.35,4.62,0,1.05,{colour:"d6cfbf",dirt:.9,skip:"b"});
-    for(let i=0;i<=20;i++){const u=.05+i*(L-.1)/20;F.pipe([[u,4.62,1.0],[u,5.6,1.0]],.011,{colour:"1f1d1c",sides:4});}for(const v of [4.72,5.1,5.6])F.box(0,L,v,v+.03,.985,1.015,{colour:"1f1d1c",kind:"metal",small:true,skip:""});
-    F.sign(.25,1.95,3.45,4.3,{w:.95,deep:.08,ground:"17130f",edge:"8f6d2c",lines:[["源吉林",.5,.52,.5,"#d6a83c",{kai:true,gap:.27}]]});F.sign(2.05,L-.2,3.45,4.3,{w:.95,deep:.08,ground:"17130f",edge:"8f6d2c"});
-    F.awning(.05,L-.05,3.4,{reach:1.7,drop:.6,edge:.22,colour:"d98a3a"});for(const u of [.02,L-.36])F.sign(u,u+.32,.4,2.8,{ground:"9b2620",deep:.06,lines:u<1?[["源吉林",.5,.2,.13,"#d6a83c",{kai:true,up:true}]]:[]});F.box(0,L,2.85,3.35,0,.12,{colour:"8a1f1b",kind:"paint",dirt:.5});F.foot();
+  { // 112: a narrow old shophouse of three storeys, two balconies with wrought iron, gilt boards read from right to left (2024-06).
+    // The survey gives 25 m with no storeys, the level of a house since pulled down; the photographs show three floors.
+    const F=front(72.1,-10.5,68.2,-10.5),L=F.L,h=13.4,o={colour:"6b7072",dirt:.9},white={colour:"dcdad2",dirt:1},wood="2a1f1a";
+    const shop=F.shop(.35,L-.35,{top:2.85,type:"open",goods:0,room:"6a231c",inside:1.8,lit:.95,floor:"5a4036"}),w1=F.window(.55,L-.4,4.75,7.6,{panes:6,rows:4,frame:wood,glass:"171514",curtain:null,bar:.07,deep:.3}),w2=F.window(.55,L-.4,8.5,11.2,{panes:4,top:.28,frame:"1d1c1b",glass:"2b3438",curtain:"5a6660",deep:.25});
+    F.wall(0,L,0,h,[shop,w1,w2],o);F.box(0,L,h,h+.5,-.2,.12,white);F.box(-.02,.35,4.6,h,0,.10,white);
+    for(let i=0;i<9;i++)F.box(.4+i*.38,.44+i*.38,.05,2.8,-.16,-.12,{colour:"8a231b",kind:"paint",small:true});for(const v of [.9,1.9])F.box(.35,L-.35,v,v+.05,-.17,-.11,{colour:"8a231b",kind:"paint",small:true});
+    F.sign(.8,3.1,9.2,10.6,{w:-.23,deep:.01,ground:null,px:60,draw:(x,w,q)=>{x.fillStyle="#c9a24a";for(let i=0;i<7;i++)x.fillRect(w*(.08+.13*i),q*(.15+.3*(i%2)),w*.05,q*.35);}});
+    // Each balcony: a white moulded edge in three steps, corner posts, and iron scrolls painted on nothing.
+    const iron=(x,w,q)=>{x.strokeStyle="#141312";x.lineWidth=q*.045;x.strokeRect(2,q*.03,w-4,q*.94);x.lineWidth=q*.028;const n=9,c=w/n;for(let i=0;i<=n;i++){x.beginPath();x.moveTo(i*c,0);x.lineTo(i*c,q);x.stroke();}for(let i=0;i<n;i++)for(const [y,r] of [[.27,.19],[.70,.21],[.27,.09],[.70,.10]]){x.beginPath();x.arc((i+.5)*c,q*y,q*r,i%2,i%2+5.2);x.stroke();}};
+    for(const [v,rail] of [[4.3,0],[7.95,1]]){for(const [a,b,w] of [[0,.14,.95],[.14,.26,1.05],[.26,.36,1.14]])F.box(-.05,L+.05,v+a,v+b,0,w,{...white,skip:"b"});
+      F.sign(0,L,v+.38,v+1.35,{w:1.04,deep:.01,ground:null,px:95,draw:iron});F.sign(0,L,v+.38,v+1.35,{w:1.0,deep:.01,ground:null,px:30,draw:iron});F.pipe([[0,v+1.36,.02],[0,v+1.36,1.05],[L,v+1.36,1.05],[L,v+1.36,.02]],.025,{colour:"161514"});for(const u of [0,L])for(let i=0;i<7;i++)F.pipe([[u,v+.36,.1+i*.15],[u,v+1.36,.1+i*.15]],.01,{colour:"161514",sides:4});
+      if(!rail)for(const u of [.06,L-.06])F.pipe([[u,v+.36,1.0],[u,7.95,1.0]],.05,{colour:u<1?"d9d7cf":"1d1c1b",sides:8});}
+    const gilt={w:1.07,deep:.07,ground:"17130f",edge:"8f6d2c"};F.sign(.15,2.0,4.72,5.6,{...gilt,lines:[["林吉源",.5,.52,.5,"#d6a83c",{kai:true,gap:.27}]]});F.sign(2.03,L-.02,4.72,5.6,{...gilt,lines:[["和廣",.36,.52,.5,"#d6a83c",{kai:true,gap:.27}]]});
+    F.awning(.2,L,12.3,{reach:1.25,drop:.75,edge:.2,colour:"8f1f2b",scallop:false});F.awning(.05,L-.05,3.75,{reach:1.7,drop:.7,edge:.22,colour:"d98a3a"});for(const u of [.02,L-.36])F.sign(u,u+.32,.4,2.8,{ground:"9b2620",deep:.06,lines:u<1?[["源吉林",.5,.2,.13,"#d6a83c",{kai:true,up:true}]]:[]});F.box(0,L,2.85,4.3,0,.12,{colour:"7c1f1a",kind:"paint",dirt:.5});F.foot();
   }
   { // 110: grey-painted concrete with deep beams; hosiery on the pavement (2024-06).
     const F=front(77.4,-10.6,72.1,-10.5),L=F.L,h=27.9,wall="5f6365",o={colour:wall,dirt:.8},holes=[F.shop(.3,L-.3,{top:2.7,type:"open",goods:.95,room:"e6e2d8",lit:1.25,inside:2.8})],each=(h-4.6)/8;
     for(let k=0;k<8;k++){const v=4.6+k*each;holes.push(F.window(.35,L-.35,v+.85,v+2.5,{panes:5,top:.25,frame:"6d6f70",glass:"23282b",deep:.35}));F.box(0,L,v-.25,v+.3,0,.32,o);if(k%2)F.ac(1+rand()*3,v+.36,{wide:.75,w:.02});}
     F.wall(0,L,0,h,holes,o);parapet(F,h,wall);F.box(-.05,L+.05,4.3,4.75,0,1.1,{...o,skip:"b"});
     F.sign(.2,L-.2,2.8,3.65,{ground:"ebe6de",deep:.18,lines:[["陳記",.44,.5,.68,"#b8232c",{kai:true,gap:.2}],["FITLADY",.85,.72,.22,"#b8232c",LATIN],["日本絲襪總經銷",.84,.36,.18,"#b8232c",{fit:.27}],["LADY",.1,.72,.22,"#b8232c",LATIN]]});F.awning(0,L,4.05,{reach:1.55,drop:.5,colour:"5e2a30",scallop:false});
-    for(let i=0;i<11;i++){const u=.4+i*.42;F.box(u,u+.3,1.15,1.95,.02+.2*(i%2),.06+.2*(i%2),{colour:pick(["e9e6e0","d98aa0","b9c9d9","d9c9b0","5a5a62"]),kind:"cloth",small:true,skip:""});}F.box(.4,L-.4,.02,.8,.05,.6,{colour:"b9a88a",kind:"goods",dirt:.9,small:true});F.foot();
+    for(let i=0;i<11;i++){const u=.4+i*.42;F.box(u,u+.3,1.15,1.95,.02+.2*(i%2),.06+.2*(i%2),{colour:pick(["e9e6e0","d98aa0","b9c9d9","d9c9b0","5a5a62"]),kind:"cloth",small:true,skip:""});}for(let i=0;i<14;i++){const u=.45+i*.33,l=.5+.3*rand();F.box(u,u+.13,2.6-l,2.6,.08,.11,{colour:pick(["e9e6e0","d98aa0","2f6f78","3a3a40","b9c9d9"]),kind:"cloth",small:true,skip:""});}F.box(.4,L-.4,.02,.8,.05,.6,{colour:"d9d2c8",kind:"goods",dirt:.9,small:true});F.foot();
   }
   { // 106–108: no photograph of its front; plain, with the storeys and height on record.
     const F=front(88.2,-10.7,77.4,-10.6),L=F.L,h=20.8,wall="c4bfb2",o={colour:wall,dirt:.9},holes=[F.shop(.4,4.9,{top:2.8,panes:4,room:"dfe3df",goods:.8,lit:1.15}),F.gate(5.15,6.0,{top:2.5}),F.shop(6.3,L-.4,{top:2.8,panes:3,room:"d9c6a2",goods:.4,frame:"2e2a26"})];
     for(let k=0;k<5;k++){const v=4.5+k*3.26;for(let i=0;i<4;i++){const u=.6+i*2.6;holes.push(F.window(u,u+1.9,v+.95,v+2.45,{panes:3,top:.3}));if(rand()<.7)F.ac(u+.5+rand(),v+(rand()<.5?.1:1.9),{type:rand()<.5?"split":"window",wide:.7});}}
     F.wall(0,L,0,h,holes,o);parapet(F,h,wall);F.sign(.4,4.9,2.95,3.7,{ground:"8f9492"});F.sign(6.3,L-.4,2.95,3.7,{ground:"3a332c"});F.box(0,L,4.1,4.3,0,.9,{colour:"a9a498",dirt:.9,skip:"b"});F.pipe([[5.55,h,.1],[5.55,4.4,.1]],.06,{colour:"a7a396"});F.foot();
   }
-  { // 104 Xiu Ping: green glass over a cream marble band, and the black corner shop (2023-03).
-    const F=front(102.9,-6.85,97.9,-8,{out:.2}),L=F.L,a=F.shop(.35,1.7,{top:2.75,panes:1,frame:"141414",room:"8a6a45",goods:.2,lit:.8}),b=F.shop(1.9,4.3,{top:2.75,panes:2,frame:"e9e7e0",room:"8a6a45",goods:.2,sill:.9,lit:.8});
-    F.wall(0,L,0,3.75,[a,b],{colour:"181716",kind:"stone",dirt:.2});F.box(-.05,L+.1,3.75,4.75,-.2,.18,{colour:"d6cdb9",kind:"stone",skip:"b",dirt:.4});F.sign(1.2,3.9,3.9,4.55,{w:.18,ground:null,deep:.02,lines:[["秀平商業大廈",.5,.34,.46,"#5a4a33",{kai:true,fit:.7}],["XIU PING COMMERCIAL BUILDING",.5,.74,.2,"#5a4a33",LATIN]]});
-    F.sign(1.2,4.2,2.95,3.6,{ground:null,deep:.03,glow:.5,lines:[["SCHRAGELS",.5,.54,.7,"#e2632b",{latin:true,weight:500}]]});for(let k=0;k<3;k++)F.box(.3,1.8,.02,.16+.15*k,0,.9-.3*k,{colour:"9d978a",kind:"stone"});F.foot();
-    F.window(0,L,4.75,15.4,{w:.12,deep:.06,panes:4,rows:9,frame:"8fa3a0",glass:"47655f",curtain:null,bar:.04});
-    // The side on Cleverly Street: the same glass, beige slabs and louvres at the pavement.
-    const C=front(97.9,-8,97.9,-23.2,{out:.2}),K=C.L,d=C.shop(4.4,7.2,{top:2.7,type:"shutter",colour:"5d564e"}),e=C.gate(8.6,9.8,{top:2.6,bars:0,behind:"4a433b"});C.wall(0,K,0,3.75,[d,e],{colour:"b9ab93",kind:"stone",dirt:.5});C.box(-.2,5.2,3.75,4.75,-.2,.18,{colour:"d6cdb9",kind:"stone",skip:"b",dirt:.4});C.window(0,K,4.75,15.4,{w:.12,deep:.06,panes:11,rows:9,frame:"8fa3a0",glass:"47655f",curtain:null,bar:.04});C.plane(5.2,K,3.75,4.75,.02,{colour:"8f8a7e",kind:"grille"});C.foot();
+  { // 104 Xiu Ping: green glass over a cream marble band, and the black corner shop: window, then door and steps at the corner (2023-03).
+    const F=front(102.9,-6.85,97.9,-8,{out:.2}),L=F.L,pane={w:.12,deep:.06,rows:9,frame:"9fb0ad",glass:"66807c",curtain:null,bar:.04},a=F.shop(.55,2.75,{top:2.75,panes:2,frame:"e9e7e0",room:"4f4038",goods:0,sill:.95,lit:1.1}),b=F.shop(3.05,4.45,{top:2.75,panes:1,frame:"141414",room:"4f4038",goods:0,lit:1.1});
+    F.wall(0,L+.2,0,3.75,[a,b],{colour:"181716",kind:"stone",dirt:.2});F.box(-.05,L+.38,3.75,4.75,-.2,.18,{colour:"d6cdb9",kind:"stone",skip:"b",dirt:.4});F.sign(1.2,3.9,3.9,4.55,{w:.18,ground:null,deep:.02,lines:[["秀平商業大廈",.5,.34,.46,"#5a4a33",{kai:true,fit:.7}],["XIU PING COMMERCIAL BUILDING",.5,.74,.2,"#5a4a33",LATIN]]});
+    F.sign(1.2,4.2,2.95,3.6,{ground:null,deep:.03,glow:.5,lines:[["SCHRAGELS",.5,.54,.7,"#e2632b",{latin:true,weight:500}]]});for(let k=0;k<3;k++)F.box(3.0,4.55,.02,.16+.15*k,0,.9-.3*k,{colour:"9d978a",kind:"stone"});F.foot();
+    F.window(0,L+.12,4.75,15.4,{...pane,panes:4});
+    // The side on Cleverly Street: the same glass; beige slabs, a dark window, a cage of louvres, a shutter.
+    const C=front(97.9,-8,97.9,-23.2,{out:.2}),K=C.L,e=C.window(1.7,3.9,1.0,2.9,{panes:2,frame:"3a342c",glass:"241f1b",curtain:null}),d=C.shop(4.6,7.4,{top:2.9,type:"shutter",colour:"4a423a"}),g=C.gate(8.8,10,{top:2.6,bars:0,behind:"4a433b"});C.wall(-.2,K,0,3.75,[e,d,g],{colour:"c6b698",kind:"stone",dirt:.45});C.box(-.38,1.6,3.75,4.75,-.2,.18,{colour:"d6cdb9",kind:"stone",skip:"b",dirt:.4});for(const [a,b,n] of [[-.12,4,3],[4,9.3,4],[9.3,K,4]])C.window(a,b,4.75,15.4,{...pane,panes:n});
+    C.plane(1.6,8.2,3.05,4.75,.02,{colour:"4a463e"});for(let i=0;i<10;i++)C.box(1.6,8.2,3.05+i*.17,3.15+i*.17,.5,.56,{colour:"b5aa94",kind:"metal",skip:""});for(const u of [1.6,3.8,6,8.15])C.box(u,u+.06,3.0,4.78,.0,.56,{colour:"a39883",kind:"metal",skip:""});C.box(8.2,K,3.75,4.75,-.2,.18,{colour:"c9bda3",kind:"stone",dirt:.6});C.foot();
   }
-  { // 100–102: stained white wall, a dark red canopy, black and yellow boards (2023-03).
-    const F=front(113.6,-4.4,102.9,-6.9,{out:.24}),L=F.L,holes=[["shutter",.3,2.5,"6f6e6a"],["shutter",2.8,5.0,"55534f"],["shutter",5.3,7.3,"5b5955"],["shutter",8.6,10.75,"77756f"]].map(([type,a,b,c])=>F.shop(a,b,{top:2.6,type,colour:c}));holes.push(F.gate(7.45,8.45,{top:3,behind:"3a2320",deep:.7,bars:0}));
-    for(let k=0;k<3;k++){const v=5.2+k*3.05;for(let i=0;i<4;i++){const u=.45+i*2.65;holes.push(F.window(u,u+(i%2?1.1:2.1),v+.55,v+2.15,{panes:i%2?2:4,top:.3,frame:pick(["6b6862","b9bab4","8d8a80"]),deep:.17}));if(rand()<.6)F.ac(u+.6+rand()*.6,v+(rand()<.5?.05:1.45),{type:rand()<.5?"split":"window",wide:.72});}F.box(0,L,v+2.45,v+2.6,0,.12,{colour:"d8d4c8",dirt:1});}
-    F.wall(0,L,0,15.4,holes,{colour:"d8d5cb",dirt:1});F.box(0,L,4.35,4.75,0,1.0,{colour:"5a2623",dirt:.7,skip:"b"});F.box(7.3,8.6,0,4.35,-.02,.1,{colour:"4c211f",kind:"tile",skip:"b"});
-    F.sign(.3,2.5,2.7,3.5,{ground:"161513",edge:"8f7a45"});F.sign(2.8,5.05,2.65,3.6,{ground:"1b1b1b",lines:[["順興行",.5,.36,.42,"#55534f",{kai:true,gap:.2}],["SHUN HING HOO",.5,.78,.22,"#6b6862",LATIN]]});F.sign(5.25,7.25,2.6,3.55,{ground:"dfb51f",lines:[["TUTI CHICKEN",.5,.5,.36,"#b5921c",{latin:true}]]});F.sign(8.6,10.8,2.7,3.45,{ground:"1c1d20",lines:[["勇記海南雞",.5,.5,.6,"#eceae4",{kai:true}]]});
-    for(const [u,v] of [[3.4,3.65],[4.4,3.65],[8.95,3.5],[9.75,3.5],[10.4,3.5]])F.ac(u,v,{wide:.85,drip:false});F.box(L-.7,L,4.75,15.9,0,.25,{colour:"d3cfc3",dirt:1});F.foot();
+  { // 100–102: stained white wall, on each floor a wide dark window, two slits and a wide barred one; a dark red canopy (2023-03).
+    const F=front(113.6,-4.4,102.9,-6.9,{out:.24}),L=F.L,holes=[F.shop(.35,3.5,{top:2.6,type:"shutter",colour:"5b5955"}),F.gate(3.95,5.6,{top:3,behind:"3a2320",deep:.9,bars:0}),F.shop(5.95,10.6,{top:2.55,type:"shutter",colour:"5a5957"})];
+    for(let k=0;k<3;k++){const v=5.2+k*3.05;holes.push(F.window(.5,3.9,v+.55,v+2.15,{panes:5,top:k?.3:0,frame:k?"4a4640":"b9bab4",glass:"241f1c",curtain:k?null:"8c5a52",deep:.2}),F.window(4.45,5.1,v+.35,v+2.2,{panes:1,frame:"3a3835",glass:"1d1b1a",curtain:null}),F.window(5.35,6.0,v+.35,v+2.2,{panes:1,frame:"8d8a80",curtain:null}),F.window(6.45,10.3,v+.5,v+2.15,{panes:6,rows:2,frame:"d3d4cf",curtain:"a9a69b",deep:.14}));F.ac(6.7,v+(k===1?-.25:.1),{wide:.8});if(k)F.ac(1.2+k*.8,v+.02,{type:"window",wide:.66});F.box(0,L,v+2.45,v+2.6,0,.10,{colour:"d8d4c8",dirt:1});}
+    F.wall(0,L,0,15.4,holes,{colour:"d8d5cb",dirt:1});for(const [a,b,c,d] of [[0,4,4.8,8],[6,L,7.4,9.6],[3,L,10.6,12.4],[0,L,13.4,15.3]])F.patch(a,b,c,d,"8f8878");F.box(-.1,L,4.2,4.8,0,1.15,{colour:"5a2a25",kind:"tile",dirt:.5,skip:"b"});F.box(3.65,5.85,0,4.2,-.02,.1,{colour:"4c211f",kind:"tile",skip:"b"});F.gate(3.95,5.6,{top:3,behind:"3a2320",deep:-.12,bars:0,colour:"5a2a25"});
+    F.sign(.3,3.55,2.65,3.75,{deep:.3,ground:"dfb51f",lines:[["TUTI CHICKEN",.5,.48,.34,"#b5921c",{latin:true}],["RESTAURANT",.5,.78,.14,"#b5921c",LATIN]]});F.sign(5.9,10.65,2.6,3.4,{deep:.3,ground:"2b2d30",lines:[["勇記海南雞",.5,.5,.6,"#eceae4",{kai:true,gap:.16}]]});
+    for(const [u,v] of [[6.5,3.45],[7.6,3.45],[8.6,3.45]])F.ac(u,v,{wide:.95,drip:false,colour:"d9d3c4"});F.pipe([[9.3,3.75,.35],[10.5,3.75,.35]],.2,{colour:"6f7274",sides:12,kind:"metal",cap:true});F.box(L-.7,L,4.75,15.9,0,.25,{colour:"d3cfc3",dirt:1});F.foot();
+  }
+  { // 94–98: white fins from the canopy to the roof, straw-coloured panels under the windows, black boards (2023-03).
+    const F=front(124,-2.2,113.6,-4.4,{out:.3}),L=F.L,h=20.6,n=8,b=L/n,holes=[F.shop(.4,4.4,{top:2.6,type:"shutter",colour:"77756f"}),F.shop(4.9,7.4,{top:2.6,type:"shutter",colour:"5b5955"}),F.shop(7.9,L-.3,{top:2.6,panes:2,room:"d6b98c",goods:.6,frame:"2b2a28"})];
+    for(let k=0;k<5;k++){const v=4.7+k*3.15;for(let i=0;i<n;i++){holes.push(F.window(i*b+.2,(i+1)*b-.2,v+1.15,v+2.75,{panes:2,top:.3,frame:"b9bab4",deep:.12,bar:.05}));F.box(i*b+.18,(i+1)*b-.18,v+.12,v+1.05,0,.03,{colour:"d6bd86",dirt:.8});if(rand()<.32)F.ac((i+.5)*b,v+1.5+rand()*.7,{type:"window",wide:.6});}F.box(0,L,v+2.85,v+3.1,0,.10,{colour:"dedbd2",dirt:.8});}
+    F.wall(0,L,0,h,holes,{colour:"d9d6cc",dirt:.8});for(let i=0;i<=n;i++)F.box(i*b-.09,i*b+.09,4.6,h,0,.42,{colour:"e4e1d8",dirt:.8});F.box(L-.45,L,4.6,h+1.2,0,.42,{colour:"dedbd2",dirt:.9});F.box(0,L,h,h+1.1,-.3,.1,{colour:"e8e6df",dirt:.6});
+    F.box(0,L,4.1,4.55,-.3,1.0,{colour:"232323",kind:"metal",skip:"b"});F.sign(.4,4.4,2.7,3.6,{ground:"3a3c3e"});F.sign(4.7,7.5,2.7,3.75,{ground:"141414",lines:[["香港仔魚蛋王",.5,.62,.34,"#c98a3a",{kai:true,fit:.8}]]});F.sign(7.8,L-.1,2.7,3.75,{ground:"1b1b1b",lines:[["順興行",.5,.36,.40,"#66645e",{kai:true,gap:.2}],["SHUN HING HOO",.5,.76,.2,"#7a7770",{serif:true}]]});for(const u of [5.2,6.3,8.4,9.4])F.ac(u,3.78,{wide:.7,bracket:false,drip:false});F.foot();
+  }
+  { // The hotel podium on the far corner: pale panels over a brown band, a wedge of a canopy (2023-03).
+    for(const [a,b,c,d,canopy] of [[91.9,28.8,96.8,4.3,0],[96.8,4.3,119.7,8.9,1]]){const F=front(a,b,c,d,{out:.12}),L=F.L;F.plane(0,L,4.6,14.05,0,{colour:"e2ded6",kind:"stone",dirt:.3});F.box(-.1,L+.1,6.1,7.3,-.1,.35,{colour:"a08a7c",kind:"stone",dirt:.4,skip:"b"});F.box(-.1,L+.1,4.55,4.75,-.1,.2,{colour:"a08a7c",kind:"metal",skip:"b"});F.box(0,L,9.6,9.7,0,.05,{colour:"a39c90"});
+      if(canopy){F.box(1,13,3.95,4.3,-2.4,2.6,{colour:"a38b74",kind:"paint",dirt:.4,skip:""});}}
   }
   { // Sheung Wan Municipal Services Building closes the west end: three tiled bands under a white lattice (2023-05, 2024-01, 2026-07).
     const F=front(-14.5,-12.4,-20.1,12,{out:.02}),L=F.L,tile={colour:"f0dcc2",kind:"panel",dirt:.28},top=76.7;
     const shut=F.shop(1.2,5.4,{top:4.6,type:"shutter",colour:"9a5a44"}),park=F.shop(8.8,15.4,{top:5.4,type:"open",goods:0,room:"5a554c",inside:7,lit:.45,floor:"4a4843"}),kiosk=F.shop(16.6,18.6,{top:3.4,type:"glass",panes:2,room:"d9d3c4",goods:.4,sill:1}),market=F.shop(20,24.2,{top:4.6,type:"open",goods:.7,room:"b59a78",inside:5});
-    F.wall(0,L,0,8.4,[shut,park,kiosk,market],{colour:"8a6f5d",kind:"stone",dirt:.7});F.awning(.9,5.7,5.5,{reach:1.6,drop:.4,colour:"2f6b4f",scallop:false});for(const u of [8.3,15.7,19.3])F.pipe([[u,0,1.6],[u,8.4,1.6]],.42,{colour:"86695a",sides:14,kind:"stone",to:undefined});
+    F.wall(0,L,0,8.4,[shut,park,kiosk,market],{colour:"8a6f5d",kind:"stone",dirt:.7});F.awning(.9,5.7,5.5,{reach:1.6,drop:.4,colour:"2f6b4f",scallop:false});F.pipe([[7.6,0,0],[7.6,8.4,0]],1.25,{colour:"8a6f5d",sides:20,kind:"stone"});for(const u of [15.9,19.3])F.box(u-.35,u+.35,0,8.4,0,.7,{colour:"86695a",kind:"stone",dirt:.7});
+    // Beside the vehicle entrance: the coloured floor directory over a booth, then the steps up to the market (2023-05).
+    F.sign(16.6,18.8,3.65,5.75,{w:.05,ground:"d9d2c0",edge:"5a4a3c",draw:(x,w,h)=>{const c=["#c8402f","#e0a92a","#3f7f5a","#2f5f8f","#d9762a","#7a4a8c"];for(let r=0;r<3;r++)for(let q=0;q<4;q++){x.fillStyle=c[(r*4+q*5+r)%6];x.fillRect(w*(.28+.17*q),h*(.07+.31*r),w*.15,h*.26);}},lines:[["2/F",.14,.2,.12,"#2b2a28",LATIN],["1/F",.14,.51,.12,"#2b2a28",LATIN],["G/F",.14,.82,.12,"#2b2a28",LATIN]]});F.box(16.4,18.9,3.4,3.6,0,.8,{colour:"b9b1a0",kind:"metal"});
+    for(let k=0;k<7;k++)F.box(20.2,24,.02,.17+.17*k,-.4-.32*(k+1),-.4-.32*k,{colour:"9d978a",kind:"stone"});for(const u of [20.3,22.1,23.9])F.pipe([[u,1.0,-.3],[u,2.2,-2.6]],.025,{colour:"b9bcba"});
     // Three bands of tile, the slots between them dark, with the building's own letters on each.
-    const band=(v0,v1,w,name,english)=>{F.box(0,L,v0,v1,-1.4,w,{...tile,skip:"b"});F.box(0,L,v1,v1+.18,-1.4,w+.1,{...tile,skip:"b"});const m=(v0+v1)/2;F.sign(5.5,19.5,m-1.95,m+.75,{w,deep:.03,ground:null,px:42,lines:[[name,.5,.3,.42,"#857b66",{weight:700,gap:.1}],[english,.5,.76,.27,"#857b66",{latin:true,weight:600}]]});};
+    const band=(v0,v1,w,name,english)=>{F.box(0,L,v0,v1,-1.4,w,{...tile,skip:"b"});F.box(0,L,v1,v1+.18,-1.4,w+.1,{...tile,skip:"b"});F.pipe([[L,v0,0],[L,v1,0]],w,{...tile,sides:28,cap:true});F.pipe([[L,v1,0],[L,v1+.18,0]],w+.1,{...tile,sides:28,cap:true});const m=(v0+v1)/2;F.sign(5.5,19.5,m-1.95,m+.75,{w,deep:.03,ground:null,px:42,lines:[[name,.5,.3,.42,"#857b66",{weight:700,gap:.1}],[english,.5,.76,.27,"#857b66",{latin:true,weight:600}]]});};
     const slot=(v0,v1)=>{F.plane(0,L,v0,v1,-1.4,{colour:"1d1c1b"});for(let i=0;i<9;i++){F.box(1+i*2.75,1.35+i*2.75,v0,v1,-1.4,-.2,{colour:"5f584b"});if(i%2)F.ac(2.2+i*2.75,v0+.2,{w:-.9,wide:1.1,drip:false,bracket:false});}};
     F.box(0,L,8.4,8.6,-.2,1.9,{colour:"7d6d58"});band(8.6,14.4,1.9,"上環街市","SHEUNG WAN MARKET");slot(14.58,16.4);band(16.4,22.2,1.6,"上環熟食中心","SHEUNG WAN COOKED FOOD CENTRE");
     F.plane(7.2,11.8,20.5,21.8,1.63,{colour:"4a463e",kind:"grille"});F.plane(13.4,17.6,20.5,21.8,1.63,{colour:"4a463e",kind:"grille"});band(22.38,26.2,2.0,"上環市政大廈","SHEUNG WAN MUNICIPAL SERVICES BUILDING");slot(26.38,28.4);
@@ -255,16 +292,16 @@ make({front,street,odd,even,mid,letter,rand}){
   // The carriageway is a patchwork: trenches filled at different times, and paler worn stretches.
   for(const [a,b,d0,d1,c] of [[-1,5.5,-2.6,.6,"5d5c59"],[3,9,.8,2.7,"4a4947"],[14,18,-1.7,.5,"5b5a57"],[18,24,-1.7,.5,"5b5a57"],[24,30,.1,2.3,"474644"],[36,48,-2.1,-.1,"605e5a"],[48,60,0,1.8,"464543"],[60,69,-1.9,-.3,"5e5c58"],[66,76,.7,2.7,"5f5d59"],[74,82,-1.8,.2,"484745"]])S.area([[a,mid(a)+d0],[b,mid(b)+d0],[b,mid(b)+d1],[a,mid(a)+d1]],c,{kind:"asphalt",y:.012});
   // Pale stone with tactile ribs along the foot of The Jervois (2024-06).
-  S.area([[62,1.25],[78.3,1.15],[78.3,2.4],[62,2.5]],"cfc7b4",{kind:"stone",y:.016,dirt:.5});for(let i=0;i<5;i++)S.line(62.2,1.45+i*.11,78.1,1.35+i*.11,"a59d8b",.045);
+  S.area([[79.7,1.0],[87.7,2.3],[87.7,3.9],[79.7,2.45]],"cdc3b0",{kind:"stone",y:.016,dirt:.6});S.line(79.7,1.0,87.7,2.3,"3f3b35",.03);S.line(79.7,1.38,87.7,2.68,"3f3b35",.03);for(let k=0;k<7;k++)for(let i=0;i<9;i++){const s=83.4+k*.6,d=1.72+(s-79.7)*.1625+i*.13;if(d<2.3+(s-79.7)*.18)S.line(s,d,s+.5,d+.081,"8f8674",.035);}
   // Relaid bricks: brighter where the pavement was dug up.
   for(const [a,b,d0,d1,c] of [[2.4,4.4,-4.4,-3.6,"a4553f"],[12,13.6,3.3,4.2,"96604e"],[78,80,-1.6,-.6,"a4553f"],[60,63,-.8,.1,"8d5b4a"]])S.area([[a,d0],[b,d0],[b,d1],[a,d1]],c,{kind:"tile",y:.017,dirt:.5});
   S.lamp("even",6.3,.9,1.6,{h:9,tag:true});S.lamp("even",33,.5,1.6,{h:8.5});S.lamp("even",63,.5,1.6,{h:8.5});S.lamp("even",85.5,.5,1.5,{h:8.5});S.trolley("even",5.7,.8,Math.PI);
   S.parking("even",13.8,.5,Math.PI);S.parking("even",38,.5,Math.PI);S.parking("even",73,.5,Math.PI);S.parking("even",101.2,.4,1.4);S.post("even",12.4,.6,2.4);S.post("even",12,.6,3.1);
-  S.name("odd",79.6,1,0,["Jervois Street","蘇杭街","61-85","87-123"]);S.plate("odd",76.4,.6,0,{v:2.0,w:.6,h:.6,draw:(c,w,h)=>{c.fillStyle="#8f9596";c.fillRect(0,0,w,h);}});S.oneway("even",97.7,.5,.7);S.oneway("odd",96,4,-2.2);
+  S.name("odd",79.6,1,0,["Jervois Street","蘇杭街","61-85","87-123"]);S.plate("odd",76.9,1.7,0,{v:2.1,w:.6,h:.6,round:true,back:"9aa0a1"});S.oneway("even",97.7,.5,.7);S.oneway("odd",96,4,-2.2);
   for(const s of [66.5,71.2,75.9])S.bollard("odd",s,.5);S.rail("odd",[[62.2,.7],[63.8,.7],[64.4,.9]]);S.cone("odd",26.6,.5);
   // The bin on the corner of Cleverly Street, by the one-way post (2023-03): its direction from a camera solved from eight
   // corners of buildings, its distance from its width in the picture; good to a metre or two.
-  S.bin("odd",95.3,4.7,1.25,{side:2.2});S.crate("even",2.3,.85,.2,.62,.42,.42,"e9e7e1");S.crate("even",2.4,.85,.4,.6,.38,.4,"dcd9d1");S.crate("even",1.6,1.25,.1,.5,.75,.4,"b3261f");
+  S.bin("odd",95.3,4.7,1.25,{side:2.2});S.crate("even",4.6,2.2,.1,.6,.42,.42,"dcd9d1");S.crate("even",5.5,2.25,.05,.45,.75,.4,"b3261f");
   S.board("odd",8.35,2.2,-1.4,(c,w,h)=>{c.fillStyle="#ece7da";c.fillRect(0,0,w,h);for(let i=0;i<12;i++){c.fillStyle=["#a8683c","#8a4a2a","#c99a55","#6f7a3a"][i%4];c.beginPath();c.ellipse(w*(.2+.3*(i%3)),h*(.13+.24*Math.floor(i/3)),w*.12,h*.08,0,0,7);c.fill();}},{w:.7,h:1.2});
   S.board("odd",9.5,2.1,-1.5,(c,w,h)=>{c.fillStyle="#3a2416";c.fillRect(0,0,w,h);c.fillStyle="#c98a4a";c.beginPath();c.ellipse(w*.5,h*.24,w*.34,h*.14,0,0,7);c.fill();c.beginPath();c.ellipse(w*.5,h*.8,w*.36,h*.13,0,0,7);c.fill();letter(c,w,h,["腸粉皇",.5,.48,.12,"#f3e2bd",KAI]);letter(c,w,h,["茶餐廳",.5,.60,.10,"#f3e2bd",KAI]);},{w:.6,h:1.25});
 }};

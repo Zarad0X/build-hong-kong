@@ -3,7 +3,8 @@
 // The data (<id>-blocks.js, made by tools/blocks.mjs) gives each outline, height, floor count, wall
 // and glass colour, and which of the shared kinds of facade it has. What is drawn from that is
 // simplified on purpose: how windows are spaced, the plant on the roof and the shopfronts follow
-// common practice for the kind, not a record of the building. No names or signs. Nothing is clickable.
+// common practice for the kind, not a record of the building. No names or signs here: those
+// a photograph shows are in <id>-fronts.js. Nothing is clickable.
 window.buildStreetBlocks=function(id){
   const T=window.THREE,D=window.HK_BLOCK_DATA[id],root=new T.Group();
   const pos=[],nor=[],wall=[],look=[],tint=[],glass=[],index=[],colour=new T.Color();
@@ -44,6 +45,8 @@ window.buildStreetBlocks=function(id){
     }
     const first=pos.length/3;for(const r of [outer,...holes])for(const p of r)vertex(p.x,h,p.y,0,1,0,p.x*cos+p.y*sin,p.y*cos-p.x*sin,9,9);
     for(const [a,b,c] of T.ShapeUtils.triangulateShape(outer,holes))index.push(first+a,first+c,first+b);
+    // A part that starts above the street has an underside: it may stand out over the storey below.
+    if(base>0&&base<9){const f=pos.length/3;for(const r of [outer,...holes])for(const p of r)vertex(p.x,base,p.y,0,-1,0,p.x,p.y,9,8);for(const [a,b,c] of T.ShapeUtils.triangulateShape(outer,holes))index.push(f+a,f+b,f+c);}
     // Lift and plant rooms with tanks, kept clear of the edge.
     const inside=(x,z)=>{let c=false,d=1e9;for(const r of [outer,...holes])for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a.y>z)!==(b.y>z)&&x<(b.x-a.x)*(z-a.y)/(b.y-a.y)+a.x)c=!c;
       const vx=b.x-a.x,vz=b.y-a.y,t=Math.max(0,Math.min(1,((x-a.x)*vx+(z-a.y)*vz)/(vx*vx+vz*vz||1)));d=Math.min(d,Math.hypot(x-a.x-vx*t,z-a.y-vz*t));}return c?d:-d;};
@@ -112,11 +115,14 @@ window.buildStreetBlocks=function(id){
         vec3 refl=reflect(ray,vOut);float fres=.05+.95*pow(1.-into,5.);
         if(v<street&&vFoot<.1){ // street floor: columns, a plain fascia, glass with light behind
           float bays=max(1.,floor(L/4.6+.5)),w=L/bays,c=fract(u/w),i=floor(u/w),a=fwidth(u)/w;float open=span(c,.07,.93,a)*span(v,.25,3.25,fwidth(v));
-          float shut=step(.80,h1(vec2(i+seed,1.)));vec2 q=vec2(fract((u+slope.x*2.5)/w),v+slope.y*2.5);
-          vec3 room=mix(vec3(.05,.045,.04),vec3(.42,.33,.23)*(.5+h1(vec2(i,seed))),smoothstep(.2,2.9,q.y)*.75)*(.6+.4*n1(vec2(q.x*7.+i*5.,q.y*2.)));
+          float shut=step(kind>1.5?.45:.80,h1(vec2(i+seed,1.)));vec2 q=vec2(fract((u+slope.x*2.5)/w),v+slope.y*2.5);
+          // Behind the glass: a lit wall with shelves of goods up to head height, a door every third pane.
+          vec2 z=vec2(q.x*w,q.y),g=floor(z/vec2(.42,.40)),gf=fract(z/vec2(.42,.40));float soft=smoothstep(.02,.10,px),one=h1(g+seed+i*7.);
+          vec3 back=vec3(.34,.29,.22)*(.55+.6*h1(vec2(i,seed))),ware=mix(vec3(.26,.22,.17),vec3(.07,.075,.085),one)*(.5+.9*h1(g+3.+i));ware=mix(back*.45,ware,step(gf.y,.45+.4*one)*step(.05,gf.x));
+          vec3 room=mix(back,mix(ware,back*.5,soft),step(z.y,2.0)*step(.3,h1(vec2(i,seed+5.))))*(.45+.55*smoothstep(0.,2.6,q.y));
           vec3 inside=mix(room,vec3(.30,.31,.31)*(.8+.2*step(.5,fract(v*9.))),shut);
           inside=mix(inside,sky(refl,0.),(1.-shut)*clamp(fres+.08,0.,.7));hkGlow=room*.35*open*(1.-shut);
-          rough=mix(.8,.25,open*(1.-shut));vec3 fascia=mix(body,vec3(.20,.20,.20)*(.6+.9*h1(vec2(i+3.,seed))),span(v,3.35,4.15,fwidth(v))*span(c,.03,.97,a));
+          float pane=fract(c*3.),fr=1.-span(pane,.03,.97,a*3.)*span(v,.38,3.18,fwidth(v));inside=mix(inside,vec3(.10,.10,.105),fr*(1.-shut)*.9);rough=mix(.8,.25,open*(1.-shut));vec3 fascia=mix(body,vec3(.20,.20,.20)*(.6+.9*h1(vec2(i+3.,seed))),span(v,3.35,4.15,fwidth(v))*span(c,.03,.97,a));
           return mix(fascia,inside,open)*mix(.8,1.,smoothstep(0.,.5,v));}
         float fx=(u-margin)/b,fy=(v-street)/fh,cx=fract(fx),cy=fract(fy),ax=fwidth(fx),ay=fwidth(fy);vec2 cell=vec2(floor(fx),floor(fy));
         float inner=step(0.,fx)*step(fx,n)*step(v,H-.35)*step(street,v);

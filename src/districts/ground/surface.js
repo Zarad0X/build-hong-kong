@@ -143,18 +143,22 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
             float t=h1(floor(p/vec2(.6,.6)));vec3 c=mix(vec3(.150,.143,.130),vec3(.225,.214,.195),.35*t*near+.65*mid);
             c*=1.-.3*slab(p,vec2(.6),.006);c*=.8+.32*broad;return c*(.95+.1*fine);}
           if(k<2.5){ // brick paving
-            float t=h1(floor(vec2(p.x+.1*mod(floor(p.y/.1),2.),p.y)/vec2(.2,.1)));vec3 c=mix(vec3(.135,.078,.06),vec3(.215,.125,.095),mix(.5,t,near)*.6+.4*mid);
+            float t=h1(floor(vec2(p.x+.1*mod(floor(p.y/.1),2.),p.y)/vec2(.2,.1)));vec3 c=mix(vec3(.118,.060,.047),vec3(.205,.106,.082),mix(.5,t,near)*.6+.4*mid);
+            // Trodden pale, with gum, oil and relaid pieces of another firing.
+            float again=h1(floor(p/vec2(2.6,1.7))+11.);c*=again>.86?vec3(1.18,.98,.92):again<.10?vec3(.80,.86,.9):vec3(1.);c=mix(c,vec3(.17,.145,.125),.38*smoothstep(.5,.85,n3(p*.8+20.)));c*=1.-.35*smoothstep(.64,.78,n3(p*1.9+7.));
             c*=1.-.35*slab(p,vec2(.2,.1),.004);return c*(.78+.4*broad);}
           if(k<3.5||k>7.5&&k<8.5){ // grass
             float t=n3(p*1.7),b=mix(.5,h1(floor(p*vec2(38.,24.))),near);vec3 c=mix(vec3(.035,.066,.018),vec3(.092,.125,.036),t*.6+.4*broad);
             return c*(.72+.55*b)*mix(vec3(1.),vec3(1.25,1.02,.7),smoothstep(.62,.8,mid)*.7);}
           if(k<4.5){return mix(vec3(.17,.135,.095),vec3(.26,.21,.15),mid)*(.75+.4*broad)*(.9+.2*fine);}
-          if(k>5.5&&k<6.5){return mix(vec3(.24,.232,.215),vec3(.33,.32,.295),mid)*(.85+.2*fine);}
+          if(k>5.5&&k<6.5){ // granite kerb stones, a metre long, worn and stained
+            float one=h1(vec2(floor(vRoad.y),3.));vec3 c=mix(vec3(.155,.150,.140),vec3(.225,.218,.204),.45*one+.55*mid)*(.84+.28*fine);c*=1.-.45*bar(fract(vRoad.y)-.5,.008);return c*(1.-.35*smoothstep(.5,.8,n1(p*2.7+3.)));}
           // asphalt
           float x=vRoad.x,s=vRoad.y,half_=vRoad.z,lanes=abs(vRoad.w),open=vKind.y;
           float patch_=h1(floor(p/vec2(23.,17.))+3.);
           vec3 c=mix(vec3(.034,.034,.034),vec3(.066,.064,.061),mid*.55+broad*.45);
-          c*=.9+.2*fine;c*=1.+.10*(patch_-.5);
+          c*=(.80+.44*fine)*1.12;c*=1.+.10*(patch_-.5);
+          float crack=abs(n1(p*.55+n1(p*1.9)*.7)-.5);c*=1.-.16*near*(1.-smoothstep(.002,.007,crack))*smoothstep(.45,.6,n1(p*.13+7.));
           if(k>8.5){ // a crossing drawn over the road: bars, or two dotted lines at signals
             float bars=vRoad.w<.5?step(.5,fract((x+half_)/1.2)):bar(abs(s)-1.35,.05)*step(.5,fract(x/.6));
             return mix(c,vec3(.72,.71,.67)*(.82+.3*n3(p*3.)),bars*(.9-.35*n3(p*2.3)));}

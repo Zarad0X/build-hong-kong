@@ -30,11 +30,13 @@ if(survey){
   }
   for(const e of elements){if(e.type==="node"&&moved.has(name(e)))Object.assign(e,moved.get(name(e)));if(e.geometry&&!own.includes(e))e.geometry=e.geometry.map(p=>moved.get(name(p))??p);}
 }
+// Bars or dotted lines are drawn only where the map says there is paint: a bare "crossing" is a place to cross.
+const painted=t=>t.crossing==="traffic_signals"||t["crossing:markings"]!=="no"&&(/^(zebra|marked|uncontrolled)$/.test(t.crossing??"")||!!t["crossing:markings"]);
 const roads=[],areas=[],coast=[],crossings=[],trees=[];let guessed=0;
 for(const e of elements){
   const t=e.tags??{};
   if(e.type==="node"){
-    if(t.highway==="crossing"&&!/unmarked/.test(t.crossing??""))crossings.push([...dm(e),t.crossing==="traffic_signals"?1:0]);
+    if(t.highway==="crossing"&&painted(t))crossings.push([...dm(e),t.crossing==="traffic_signals"?1:0]);
     if(t.natural==="tree")trees.push(dm(e));
     continue;
   }

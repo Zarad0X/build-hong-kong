@@ -19,7 +19,7 @@ window.buildStreetFronts=function(id,eye,shown){
   // ---- A painted sheet for every sign and plate, packed in rows. ----
   const W=2048,H=2048,PX=78,canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;const ctx=canvas.getContext("2d");
   let rowX=4,rowY=4,rowH=0;
-  const SANS='"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif',KAI='"Kaiti TC","STKaiti","KaiTi","Noto Serif TC",serif',LATIN='"Helvetica Neue",Arial,sans-serif';
+  const SANS='"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif',KAI='"Kaiti TC","STKaiti","KaiTi","Noto Serif TC",serif',LATIN='"Helvetica Neue",Arial,sans-serif',SERIF='"Times New Roman",Georgia,serif';
   function paint(w,h,draw,px=PX){
     const pw=Math.min(W-8,Math.max(8,Math.round(w*px))),ph=Math.min(700,Math.max(8,Math.round(h*px)));
     if(rowX+pw+4>W){rowX=4;rowY+=rowH+6;rowH=0;}if(rowY+ph>H)throw new Error("The sign sheet of "+id+" is full");
@@ -27,9 +27,9 @@ window.buildStreetFronts=function(id,eye,shown){
     ctx.save();ctx.beginPath();ctx.rect(x-2,y-2,pw+4,ph+4);ctx.clip();ctx.translate(x,y);ctx.textAlign="center";ctx.textBaseline="middle";draw(ctx,pw,ph);ctx.restore();
     return [x/W,1-(y+ph)/H,(x+pw)/W,1-y/H];
   }
-  // One line of lettering, squeezed to fit: [text, x, y, size, colour, {kai, latin, weight, fit, up, left}], in shares of the board.
+  // One line of lettering, squeezed to fit: [text, x, y, size, colour, {kai, latin, serif, weight, fit, up, left}], in shares of the board.
   function letter(c,w,h,[text,x,y,size,ink,o={}]){
-    c.fillStyle=ink;c.textAlign=o.left?"left":"center";const px=h*size,face=o.kai?KAI:o.latin?LATIN:SANS;c.font=`${o.italic?"italic ":""}${o.weight??(o.kai?700:800)} ${px}px ${face}`;
+    c.fillStyle=ink;c.textAlign=o.left?"left":"center";const px=h*size,face=o.kai?KAI:o.serif?SERIF:o.latin?LATIN:SANS;c.font=`${o.italic?"italic ":""}${o.weight??(o.kai?700:800)} ${px}px ${face}`;
     if(o.up){[...text].forEach((t,i)=>{c.fillText(t,w*x,h*y+i*px*1.12);});return;}
     if(o.gap){const n=[...text],step=w*o.gap;n.forEach((t,i)=>{if(o.shade){c.fillStyle=o.shade;c.fillText(t,w*x+(i-(n.length-1)/2)*step+px*.05,h*y+px*.05);c.fillStyle=ink;}c.fillText(t,w*x+(i-(n.length-1)/2)*step,h*y);});return;}
     c.save();c.translate(w*x,h*y);const wide=c.measureText(text).width,k=Math.min(1,w*(o.fit??.94)/wide);c.scale(k,1);if(o.shade){c.fillStyle=o.shade;c.fillText(text,px*.05,px*.05);c.fillStyle=ink;}c.fillText(text,0,0);c.restore();
@@ -74,6 +74,8 @@ window.buildStreetFronts=function(id,eye,shown){
         for(const h of holes.filter(h=>h.v0<a1-1e-4&&h.v1>a0+1e-4).sort((x,y)=>x.u0-y.u0)){if(h.u0-at>1e-4)plane(at,h.u0,a0,a1,w,{mark:.3,...o});at=Math.max(at,h.u1);}
         if(u1-at>1e-4)plane(at,u1,a0,a1,w,{mark:.3,...o});
       }
+      // A front that stands out from the building line is closed back to it at both ends.
+      if(out>0&&!w)for(const [u,n,end] of [[u0,-1,u0<=0],[u1,1,u1>=L]])if(end)face(big,[P(u,v0,-out),P(u,v0,0),P(u,v1,0),P(u,v1,-out)],N(n,0,0),{dirt,...o,uv:[[0,v0],[out,v0],[out,v1],[0,v1]]});
       for(const h of holes){const d=w-(h.deep??.18),r={...o,light:.72};
         face(big,[P(h.u0,h.v0,w),P(h.u0,h.v0,d),P(h.u0,h.v1,d),P(h.u0,h.v1,w)],N(1,0,0),r);face(big,[P(h.u1,h.v0,w),P(h.u1,h.v0,d),P(h.u1,h.v1,d),P(h.u1,h.v1,w)],N(-1,0,0),r);
         face(big,[P(h.u0,h.v1,w),P(h.u1,h.v1,w),P(h.u1,h.v1,d),P(h.u0,h.v1,d)],N(0,-1,0),{...o,light:.5});face(big,[P(h.u0,h.v0,w),P(h.u1,h.v0,w),P(h.u1,h.v0,d),P(h.u0,h.v0,d)],N(0,1,0),{...o,light:.95,dirt:.9});}
@@ -87,6 +89,8 @@ window.buildStreetFronts=function(id,eye,shown){
       for(let i=1;i<panes;i++){const x=u0+(u1-u0)*i/panes;f(x-bar/2,x+bar/2,v0,v1);}
       for(let i=1;i<rows;i++){const y=v0+(v1-v0)*i/rows;f(u0,u1,y-bar/2,y+bar/2);}
       if(top){const y=v1-(v1-v0)*top;f(u0,u1,y-bar/2,y+bar/2);}
+      // Here and there a sash stands open: never in a curtain wall, whose panes are fixed.
+      if(panes>1&&rows===1&&v0>4&&v1-v0<2.2&&(u1-u0)/panes<.95&&rand()<.16){const x=u0+(u1-u0)*(rand()<.5?0:1),t=v1-(v1-v0)*top,q=[P(x,v0+bar,z+.05),P(x,v0+bar,z+.05+(u1-u0)/panes),P(x,t,z+.05+(u1-u0)/panes),P(x,t,z+.05)];for(const n of [1,-1])face(small,q,N(n,0,0),{kind:"glass",colour:glass,dirt:.9});F.box(x-.02,x+.02,v0+bar,t,z+.02+(u1-u0)/panes,z+.07+(u1-u0)/panes,{kind:"metal",colour:frame,small:true});}
       if(sill)F.box(u0-.08,u1+.08,v0-.09,v0,w,w+.1,{colour:sill===true?"b9b2a2":sill});
       return {u0,u1,v0,v1,deep};
     };
@@ -103,7 +107,8 @@ window.buildStreetFronts=function(id,eye,shown){
         const r=h*.44,cx=u-wide*.12;plane(cx-r,cx+r,v+h/2-r,v+h/2+r,z1+.006,{...o,kind:"fan",uv:[[-1,-1],[1,-1],[1,1],[-1,1]]});
         if(bracket)for(const x of [u-wide*.32,u+wide*.32]){F.box(x-.02,x+.02,v-.05,v,w,z1+.02,{colour:"55524c",kind:"metal",small:true});pipe([P(x,v-.32,w+.01),P(x,v-.03,z1-.04)],.014,{colour:"55524c",sides:4});}
         if(drip)F.pipe([[u+wide*.42,v+.12,z0+.05],[u+wide*.55,v-.05,w+.05],[u+wide*.55,v-.9-rand()*1.2,w+.03]],.016,{colour:"d8d4c4",sides:4});
-      }else{const h=wide*.62,z1=w+.34;F.box(u-wide/2,u+wide/2,v,v+h,w-.12,z1,{...o,skip:"bf"});plane(u-wide/2,u+wide/2,v,v+h,z1,{...o,kind:"grille",uv:[[0,0],[wide,0],[wide,h],[0,h]]});
+      }else{const h=wide*.62,z1=w+.34;F.box(u-wide/2,u+wide/2,v,v+h,w-.12,z1,o);plane(u-wide*.42,u+wide*.42,v+h*.12,v+h*.88,z1+.006,{...o,colour:"8d8b83",kind:"grille",uv:[[0,0],[wide,0],[wide,h],[0,h]]});
+        if(drip&&rand()<.6){const x=u+wide*(.2+.2*rand());F.pipe([[x,v,z1-.06],[x+.05,v-.12,w+.05],[x+.05,v-.5-rand()*1.1,w+.03]],.013,{colour:"cfcabb",sides:4});}
         if(bracket)F.box(u-wide/2-.03,u+wide/2+.03,v-.05,v,w,z1,{colour:"6f6a60",kind:"metal",small:true});}
     };
     // A cloth awning on a frame, with a hanging edge. `stripe` paints alternate widths.
@@ -112,12 +117,13 @@ window.buildStreetFronts=function(id,eye,shown){
       for(let i=0;i<n;i++){
         const x0=u0+(u1-u0)*i/n,x1=u0+(u1-u0)*(i+1)/n,o={kind:"cloth",colour:stripe&&i%2?stripe:c,dirt:.7},sag=.03+.03*rand(),low=v-drop;
         const p=[P(x0,v,w),P(x1,v,w),P(x1,low,w+reach),P(x0,low,w+reach)];
-        face(big,p,N(0,1,.3),{...o,uv:[[x0,0],[x1,0],[x1,reach],[x0,reach]]});face(big,p,N(0,-1,-.3),{...o,light:.42,uv:[[x0,0],[x1,0],[x1,reach],[x0,reach]]});
+        face(big,p,N(0,1,.3),{...o,uv:[[x0,0],[x1,0],[x1,reach],[x0,reach]]});face(big,p,N(0,-1,-.3),{...o,light:1.5,uv:[[x0,0],[x1,0],[x1,reach],[x0,reach]]});
         const e=edge-(scallop&&i%2?.06:0),q=[P(x0,low-e,w+reach+.02),P(x1,low-e+sag*(scallop?1:0),w+reach+.02),P(x1,low,w+reach),P(x0,low,w+reach)];
         face(big,q,N(0,0,1),o);face(big,q,N(0,0,-1),{...o,light:.5});
       }
       for(const x of [u0,u1]){const t=[P(x,v,w),P(x,v-drop,w+reach),P(x,v-drop,w)];if(!arms)face(big,t,null,{kind:"cloth",colour:c});}
-      if(arms)for(const x of [u0+.12,(u0+u1)/2,u1-.12])F.pipe([[x,v-drop-.35,w],[x,v-drop-.03,w+reach-.04]],.02,{colour:"8b8a84",sides:4});
+      // Folding arms under the cloth, elbow outwards, fixed to the wall above the sign; a bar along the front.
+      if(arms){for(const [x,k] of [[u0+.12,1],[u1-.12,-1]])F.pipe([[x,v-.16,w],[x+k*.32,v-drop*.5-.10,w+reach*.52],[x,v-drop-.03,w+reach-.04]],.022,{colour:"8b8a84",sides:4});F.pipe([[u0,v-drop-.01,w+reach-.02],[u1,v-drop-.01,w+reach-.02]],.028,{colour:"a5a39b",sides:5});}
     };
     // A board on the wall: a box with lettering on its face; ground:null leaves the letters alone on the wall. lines as letter() takes them.
     F.sign=(u0,u1,v0,v1,{w=.02,deep=.16,ground="1b1b1a",edge=null,side=null,lines=[],draw=null,glow=0,px=ground?PX:170}={})=>{
@@ -176,6 +182,8 @@ window.buildStreetFronts=function(id,eye,shown){
     // Leaves in a trough or on a rack: small blades at every angle round a line.
     F.leaves=(u0,u1,v,w,{high=.5,wide=.35,n=Math.round((u1-u0)*42)}={})=>{for(let i=0;i<n;i++){const u=u0+rand()*(u1-u0),y=v+rand()*rand()*high,z=w+(rand()-.5)*wide,a=rand()*6.3,l=.07+.1*rand(),t=(rand()-.3)*1.2,p=(x,k)=>P(u+Math.cos(a)*x*l-Math.sin(a)*k*l*.4,y+t*x*l+.03,z+Math.sin(a)*x*l*.9+Math.cos(a)*k*l*.4);
       for(const s of [1,-1])face(small,[p(-1,0),p(0,-1),p(1,0),p(0,1)],N(0,s,.2*s),{colour:pick(["41602c","577a35","6e8a40","35502a","7d8a45"]),kind:"plaster",dirt:0,light:s>0?1:.55});}};
+    // Plastic tubs in a stack, rim over rim.
+    F.tubs=(u,w,n,c,r=.17)=>{for(let i=0;i<n;i++){const y=.02+i*.17;pipe([P(u,y,w),P(u,y+.16,w)],[r*.86,r],{colour:c,sides:10,kind:"paint",dirt:.4});pipe([P(u,y+.15,w),P(u,y+.18,w)],r*1.07,{colour:c,sides:10,kind:"paint",dirt:.4,cap:i===n-1});}};
     F.patch=(u0,u1,v0,v1,c,{w=.012,mark=rand()}={})=>plane(u0,u1,v0,v1,w,{kind:"patch",colour:c,mark,uv:[[0,0],[u1-u0,0],[u1-u0,v1-v0],[0,v1-v0]],dirt:0});
     // The dark foot of a wall on the pavement, and anything that stands close to it.
     F.foot=(reach=1.1)=>face(veil,[P(0,.022,0),P(L,.022,0),P(L,.022,reach),P(0,.022,reach)],[0,1,0],{kind:"shade",colour:"000000",uv:[[0,1],[1,1],[1,0],[0,0]]});
@@ -206,12 +214,12 @@ window.buildStreetFronts=function(id,eye,shown){
     pipe([f.P(.5,h,0),f.P(.5,h+.28,reach)],.035,{colour:"8d9192"});f.box(.37,.63,h+.2,h+.32,reach-.1,reach+.65,{colour:"b9bcba",kind:"metal",skip:"",small:true});if(tag)f.papers([[.44,.56,1.7,2.2,"e9e9e4",5]],.12);blot(s,d,.4);};
   S.post=(s,d,h=2.6,c="7f8486")=>{upright(s,d,h,.038,c,{cap:true});blot(s,d,.18);};
   // A plate on its own post: draw paints it, w by h metres, its foot at v.
-  S.plate=(s,d,turn,{v=2.1,w=.45,h=.45,draw,post=true,round=false,back="8b8f90"}={})=>{if(post)S.post(s,d,v+h+.05);const f=at(s,d,turn),r=paint(w,h,draw,150);stick([f.P(.5-w/2,v,.06),f.P(.5+w/2,v,.06),f.P(.5+w/2,v+h,.06),f.P(.5-w/2,v+h,.06)],f.N(0,0,1),r,0);
-    f.plane(.5-w/2,.5+w/2,v,v+h,.05,{colour:back,kind:"metal",small:true});face(small,[f.P(.5-w/2,v,.05),f.P(.5+w/2,v,.05),f.P(.5+w/2,v+h,.05),f.P(.5-w/2,v+h,.05)],f.N(0,0,-1),{colour:back,kind:"metal"});};
+  S.plate=(s,d,turn,{v=2.1,w=.45,h=.45,draw,post=true,round=false,back="8b8f90"}={})=>{if(post)S.post(s,d,v+h+.05);const f=at(s,d,turn);if(round){for(const [a,b] of [[.03,.055],[.055,.03]])pipe([f.P(.5,v+h/2,a),f.P(.5,v+h/2,b)],w/2,{colour:back,kind:"metal",sides:20,cap:true});if(!draw)return;}const r=paint(w,h,draw,150);stick([f.P(.5-w/2,v,.06),f.P(.5+w/2,v,.06),f.P(.5+w/2,v+h,.06),f.P(.5-w/2,v+h,.06)],f.N(0,0,1),r,0);
+    if(!round)f.plane(.5-w/2,.5+w/2,v,v+h,.05,{colour:back,kind:"metal",small:true});if(!round)face(small,[f.P(.5-w/2,v,.05),f.P(.5+w/2,v,.05),f.P(.5+w/2,v+h,.05),f.P(.5-w/2,v+h,.05)],f.N(0,0,-1),{colour:back,kind:"metal"});};
   S.parking=(s,d,turn)=>S.plate(s,d,turn,{v:2.1,w:.42,h:.95,draw:(c,w,h)=>{c.fillStyle="#1d5fae";c.fillRect(0,0,w,h*.5);c.strokeStyle="#fff";c.lineWidth=2;c.strokeRect(3,3,w-6,h*.5-6);letter(c,w,h,["P",.5,.265,.38,"#fff",{latin:true}]);c.fillStyle="#e2ae1f";c.fillRect(0,h*.52,w,h*.48);c.fillStyle="#2b261b";for(let i=0;i<6;i++)c.fillRect(w*.1,h*(.57+.065*i),w*(.5+.3*((i*37)%10)/10),h*.022);}});
   S.oneway=(s,d,turn)=>S.plate(s,d,turn,{v:2.1,w:.34,h:.75,draw:(c,w,h)=>{c.fillStyle="#1d5fae";c.fillRect(0,0,w,h);c.fillStyle="#fff";c.fillRect(w*.42,h*.35,w*.16,h*.5);c.beginPath();c.moveTo(w*.5,h*.1);c.lineTo(w*.82,h*.42);c.lineTo(w*.18,h*.42);c.fill();}});
   // The street name plate: white, black letters, a pointed end; the numbers of the houses on either side.
-  S.name=(s,d,turn,[english,chinese,left,right])=>{for(const k of [0,1]){const l=k?right:left,r=k?left:right;S.plate(s,d,turn+k*Math.PI,{v:2.3,w:1.25,h:.42,post:!k,draw:(c,w,h)=>{c.fillStyle="#f1f1ec";c.fillRect(0,0,w,h);c.strokeStyle="#15171a";c.lineWidth=h*.05;c.strokeRect(h*.05,h*.05,w-h*.1,h*.9);letter(c,w,h,[english,.5,.29,.32,"#15171a",{latin:true,weight:600}]);letter(c,w,h,[chinese,.5,.70,.38,"#15171a",{weight:600,gap:.13}]);letter(c,w,h,[l,.16,.72,.22,"#15171a",{latin:true,weight:600}]);letter(c,w,h,[r,.84,.72,.22,"#15171a",{latin:true,weight:600}]);}});}};
+  S.name=(s,d,turn,[english,chinese,left,right])=>{for(const k of [0,1]){const l=k?right:left,r=k?left:right;S.plate(s,d,turn+k*Math.PI,{v:2.3,w:1.25,h:.42,post:!k,draw:(c,w,h)=>{c.fillStyle="#15171a";c.fillRect(0,0,w,h);c.fillStyle="#f1f1ec";c.beginPath();for(const [x,y] of [[.02,.5],[.10,.05],[.90,.05],[.98,.5],[.90,.95],[.10,.95]])c.lineTo(w*x,h*y);c.fill();letter(c,w,h,[english,.5,.29,.32,"#15171a",{latin:true,weight:600}]);letter(c,w,h,[chinese,.5,.70,.38,"#15171a",{weight:600,gap:.13}]);letter(c,w,h,[l,.16,.72,.22,"#15171a",{latin:true,weight:600}]);letter(c,w,h,[r,.84,.72,.22,"#15171a",{latin:true,weight:600}]);}});}};
   // The orange litter bin of the Food and Environmental Hygiene Department (2018-08, 2019-03): a round drum with a
   // domed top, a steel ashtray let into it, one mouth with a black rubber edge, a raised ring at the foot. `turn` is
   // where the mouth looks; notices go under it and, at `side` radians round, on the flank.
@@ -221,7 +229,7 @@ window.buildStreetFronts=function(id,eye,shown){
       for(let i=0;i+1<list.length;i++)for(let k=0;k<n;k++){const a=first+i*(n+1)+k,b=a+n+1;small.index.push(a,a+1,b+1,a,b+1,b);}};
     turned(profile,c,"paint");turned([[.956,.144],[.968,.136],[.968,.118]],"a3a6a5","metal");turned([[.968,.118],[.930,.108],[.926,.001]],"4d4b47","metal");
     // The mouth: a dark opening bent round the drum, and its edge.
-    const wide=.66,low=.50,high=.70,steps=6,cut=.045,edge=[];
+    const wide=.80,low=.50,high=.70,steps=6,cut=.045,edge=[];
     for(let k=0;k<steps;k++){const a=-wide+2*wide*k/steps,b=a+2*wide/steps;face(small,[on(a,low+(k?0:cut*.4),R+.004),on(b,low+(k<steps-1?0:cut*.4),R+.004),on(b,high-(k<steps-1?0:cut*.4),R+.004),on(a,high-(k?0:cut*.4),R+.004)],f.N(Math.sin((a+b)/2),0,Math.cos((a+b)/2)),{colour:"0c0b0a",kind:"rubber",light:.35,dirt:0});}
     for(const [a0,v0,t0] of [[wide-cut/R,high-cut,0],[-wide+cut/R,high-cut,1],[-wide+cut/R,low+cut,2],[wide-cut/R,low+cut,3]])for(let k=0;k<=3;k++){const t=(t0+k/3)*Math.PI/2;edge.push([a0+Math.cos(t)*cut/R,v0+Math.sin(t)*cut]);}
     const ring=[];edge.concat([edge[0]]).forEach(([a,v],i,all)=>{if(i){const [p,q]=all[i-1],n=Math.ceil(Math.abs(a-p)/.25)||1;for(let k=1;k<n;k++)ring.push([p+(a-p)*k/n,q+(v-q)*k/n]);}ring.push([a,v]);});
@@ -239,7 +247,7 @@ window.buildStreetFronts=function(id,eye,shown){
   S.board=(s,d,turn,draw,{w=.6,h=1.1}={})=>{const f=at(s,d,turn),r=paint(w,h,draw,70);stick([f.P(.5-w/2,.06,.18),f.P(.5+w/2,.06,.18),f.P(.5+w/2,h,.02),f.P(.5-w/2,h,.02)],f.N(0,0,1),r,0);face(small,[f.P(.5-w/2,.06,.17),f.P(.5+w/2,.06,.17),f.P(.5+w/2,h,.01),f.P(.5-w/2,h,.01)],f.N(0,0,-1),{colour:"8b7a5c"});blot(s,d,.4);};
   // Marks on the ground, all in street metres: a line, a filled shape, an iron cover.
   const ground=(p,c,o={})=>face(VEIL.has(o.kind)?veil:big,p.map(([s,d])=>{const [x,z]=street(s,d);return [x,o.y??.014,z];}),[0,1,0],{kind:"paint",colour:c,dirt:1,...o,uv:p});
-  S.line=(s0,d0,s1,d1,c="d9d7cf",wide=.1)=>{const l=Math.hypot(s1-s0,d1-d0),n=[-(d1-d0)/l*wide/2,(s1-s0)/l*wide/2];ground([[s0+n[0],d0+n[1]],[s1+n[0],d1+n[1]],[s1-n[0],d1-n[1]],[s0-n[0],d0-n[1]]],c,{y:.019});};
+  S.line=(s0,d0,s1,d1,c="d9d7cf",wide=.1)=>{const l=Math.hypot(s1-s0,d1-d0),n=[-(d1-d0)/l*wide/2,(s1-s0)/l*wide/2];ground([[s0+n[0],d0+n[1]],[s1+n[0],d1+n[1]],[s1-n[0],d1-n[1]],[s0-n[0],d0-n[1]]],c,{y:.032});};
   S.area=ground;
   S.cover=(s,d,w=.6,l=.6)=>ground([[s-l/2,d-w/2],[s+l/2,d-w/2],[s+l/2,d+w/2],[s-l/2,d+w/2]],"4a4744",{kind:"grille",y:.018});
   S.mark=(s,d,turn,w,l,draw,c)=>{const f=at(s,d,turn),r=paint(w,l,draw,60),p=(u,k)=>{const q=f.P(.5+u,0,k);return [q[0],.021,q[2]];};stick([p(-w/2,l/2),p(w/2,l/2),p(w/2,-l/2),p(-w/2,-l/2)],[0,1,0],r,0);};
@@ -282,7 +290,7 @@ window.buildStreetFronts=function(id,eye,shown){
         else if(k<4.5){float y=p.y/.078,f=fract(y),a=fwidth(y);c*=mix(1.,.62+.62*smoothstep(0.,.35,f)*(1.-smoothstep(.72,1.,f)),smoothstep(.8,.2,a));c*=.82+.22*broad;c*=1.-dirt*(.42*smoothstep(.2,.55,run)+.30*low*fine);c=mix(c,vec3(.24,.14,.09),.45*dirt*smoothstep(.66,.8,n3(g*vec2(1.6,2.2))));rough=.55;}
         else if(k<5.5){ // glass: a dim room, and what stands across the street
           float clear=step(vInfo.z,-.5);vec3 r=normalize(refl+vec3(h1(vec2(floor(seed*99.),1.))-.5,0.,h1(vec2(floor(seed*99.),2.))-.5)*.06);
-          float who=h1(vec2(floor(seed*991.),4.));vec3 room=c*(.5+1.1*who)*mix(1.,.45,smoothstep(.2,1.4,p.y));room+=vec3(.42,.34,.20)*step(.94,who)*.7;
+          float who=h1(vec2(floor(seed*991.),4.));vec3 room=c*(.5+1.1*who)*mix(1.,.45,smoothstep(.2,1.4,p.y));room+=vec3(.42,.34,.20)*step(.94,who)*.22;
           rough=.1;hkGloss=1.;if(clear>.5){ // a shop window: seen through, so only the reflection is drawn
             hkAlpha=clamp(.13+.75*fres+.08*n1(p*2.),0.,.9);return around(r);}
           return mix(room,around(r),clamp(.20+.8*fres,0.,.85))*(.55+.45*lit)*(1.-.2*n3(p*3.));}
@@ -292,19 +300,19 @@ window.buildStreetFronts=function(id,eye,shown){
           // Bays of .9 m, each shelf of a bay with one sort of thing: cartons, jars, packets, bundles, or left half empty.
           float bay=floor(p.x/.9+seed*5.),sh=p.y/(.36+.10*h1(vec2(bay,seed*7.))),row=floor(sh),in_=fract(sh),sort_=h1(vec2(bay*3.1+seed*13.,row)),same=h1(vec2(bay+5.,row*2.3+seed*3.));
           float each=sort_<.34?.30:sort_<.58?.095:sort_<.80?.15:.45;vec2 q=vec2(p.x/each,row);float one=h1(vec2(floor(q.x),row+seed*31.)),id=mix(same,one,sort_<.34||sort_>.8?.75:.18),tall=sort_<.34?.88:sort_<.58?.62:sort_<.80?.50+.3*step(.5,one):.40+.35*one;
-          float t=fract(id*7.3+seed*3.);vec3 thing=t<.30?vec3(.30,.20,.12):t<.52?vec3(.52,.50,.45):t<.66?vec3(.10,.09,.08):t<.76?vec3(.30,.07,.05):t<.86?vec3(.33,.21,.06):t<.93?vec3(.08,.15,.11):vec3(.09,.13,.22);thing*=.75+.4*h1(vec2(floor(q.x)+9.,row));thing*=.7+.5*smoothstep(.1,.5,fract(q.x))*smoothstep(1.,.6,fract(q.x));float is=step(in_,tall)*step(h1(vec2(floor(q.x)*1.7,row)),dirt*(sort_>.8?.75:1.))*step(.05,fract(q.x));thing*=1.-.35*smoothstep(.04,.0,abs(in_-tall*.62))*step(sort_,.34);
+          float t=fract(id*7.3+seed*3.);vec3 thing=t<.30?vec3(.30,.20,.12):t<.52?vec3(.52,.50,.45):t<.66?vec3(.10,.09,.08):t<.76?vec3(.30,.07,.05):t<.86?vec3(.33,.21,.06):t<.93?vec3(.08,.15,.11):vec3(.09,.13,.22);thing*=.75+.4*h1(vec2(floor(q.x)+9.,row));thing*=.7+.5*smoothstep(.1,.5,fract(q.x))*smoothstep(1.,.6,fract(q.x));thing=mix(thing,c*dot(thing,vec3(.6)),.45);float is=step(in_,tall)*step(h1(vec2(floor(q.x)*1.7,row)),dirt*(sort_>.8?.75:1.))*step(.05,fract(q.x));thing*=1.-.35*smoothstep(.04,.0,abs(in_-tall*.62))*step(sort_,.34);
           vec3 wall=c*(.55+.3*smoothstep(0.,2.8,p.y));wall*=1.-.55*step(.93,in_);float far=smoothstep(.02,.10,px);c=mix(mix(wall,thing,is),mix(wall,vec3(.36,.32,.27),dirt*.55),far);hkGlow=c*.42*lit;}
         else if(k<9.5){vec2 q=p/vec2(1.6,.92);float j=max(line(q.x,.004,fwidth(q.x)),line(q.y,.007,fwidth(q.y)));c*=.90+.12*broad+.05*fine;c*=.95+.09*h1(floor(q+.5));c=mix(c,c*.45,j*.7);c*=1.-dirt*(.28*smoothstep(.2,.55,run)+.2*low*fine);rough=.55;hkGloss=.04;}
         else if(k<10.5){hkGlow=c*1.6;}
         else if(k<11.5){c*=.50+.22*n1(vec2(p.x*13.,p.y*.7+seed*9.))+.10*n1(vec2(p.x*31.,p.y*.4));}
         else if(k<12.5){float q=p.x/.12,f=fract(q),a=fwidth(q);c*=mix(.62,mix(.16,1.,smoothstep(.0,.08,f)*(1.-smoothstep(.58,.66,f))),smoothstep(.9,.2,a));c*=.7+.6*h1(vec2(floor(q),seed));rough=.7;}
-        else if(k<13.5){float e=n3(g*vec2(.75,.55))*.75+n1(g*4.3)*.17+n1(g*17.)*.08;hkAlpha=smoothstep(.40,.50,e)*.9;vec2 b=p/vec2(.23,.075);b.x+=.5*mod(floor(b.y),2.);float j=max(line(b.x,.03,fwidth(b.x)),line(b.y,.07,fwidth(b.y)));c*=.62+.5*fine+.2*h1(floor(b));c=mix(c,vec3(.30,.27,.23),j*.35*step(c.b*1.35,c.r));}
+        else if(k<13.5){float e=n3(g*vec2(1.0,.34))*.75+n1(g*4.3)*.17+n1(g*17.)*.08;hkAlpha=smoothstep(.34,.60,e)*.72;vec2 b=p/vec2(.23,.075);b.x+=.5*mod(floor(b.y),2.);float j=max(line(b.x,.03,fwidth(b.x)),line(b.y,.07,fwidth(b.y)));c*=.62+.5*fine+.2*h1(floor(b));c=mix(c,vec3(.30,.27,.23),j*.35*step(c.b*1.35,c.r));}
         else if(k<14.5){c*=.62+.28*n3(p*1.3)+.1*fine;hkGlow=c*.36*lit;}
         else if(k<15.5){float a=n1(p*52.)*.6+n1(p*95.)*.4;c*=mix(1.,.55+.9*a,smoothstep(.03,.006,px));c*=.86+.2*broad;c*=1.-dirt*.3*smoothstep(.15,.5,run);}
         else if(k<16.5){c*=.84+.2*broad;c*=1.-dirt*.35*smoothstep(.45,.8,n3(g*3.3));if(vOut.y>.9&&n3(g*5.)+.25*n1(g*23.)>.80)discard;rough=.7;}
         else if(k<17.5){float a=vInfo.z>.8?1.-smoothstep(.15,1.,length(p)):p.y*p.y;hkAlpha=a*.55;return vec3(.012);}
         else if(k>18.5){vec2 q=p/vec2(.56,1.93);float j=max(line(q.x,.022,fwidth(q.x)),line(q.y,.007,fwidth(q.y)));c*=.93+.08*broad+.04*fine;c*=.965+.06*h1(floor(q+.5));c=mix(c,c*vec3(.62,.58,.52),j*.75);c*=1.-dirt*(.34*smoothstep(.2,.55,run)+.15*low*fine);rough=.5;hkGloss=.03;}   // tall tiles, .56 by 1.93 m
-        else{c*=.85+.3*n3(p*1.6)+near*.35*(h1(floor(p*130.))-.5);float e=n1(p*2.3)*.6+n1(p*9.)*.4;hkAlpha=.8*smoothstep(.18,.34,e);rough=.95;}
+        else{c*=.85+.3*n3(p*1.6)+near*.35*(h1(floor(p*130.))-.5);hkAlpha=.62;rough=.95;}
         return c*vec3(1.07,1.,.89)*lit;
       }
       `+s.fragmentShader

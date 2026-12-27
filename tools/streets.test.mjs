@@ -8,7 +8,8 @@ import vm from "node:vm";
 import {atlasContext} from "./sandbox.mjs";
 import {root,source} from "./registry.mjs";
 import {flickerReport} from "./flicker.mjs";
-import {allowed,covered,doubts,inside,landmarkCover,offRoad} from "./blocks.mjs";
+import {allowed,beside,covered,doubts,inside,landmarkCover,offRoad} from "./blocks.mjs";
+import {clashes,loose} from "./walkways.mjs";
 
 const read=async name=>{const ctx=vm.createContext({});ctx.window=ctx;vm.runInContext(await readFile(path.join(source,name),"utf8"),ctx);return ctx;};
 
@@ -70,6 +71,38 @@ test("the ordinary buildings and street trees of each surface build, and leave t
     grown.userData.update(eye,true);const close=count();assert(close.triangles>far.triangles&&close.triangles<900000&&close.calls<70,JSON.stringify(close));
     grown.userData.update(eye,false);assert.deepEqual(count(),far);
   }
+});
+
+test("raised footways build, keep clear of roads and buildings, and say what each design rests on",async()=>{
+  const {HK_STREETS}=await read("districts/streets.js");
+  for(const {id,box,scripts,planting} of HK_STREETS.filter(street=>street.scripts.some(name=>name.endsWith("-walkways.js")))){
+    const ctx=await atlasContext(),T=ctx.THREE;await ctx.HK_LOADER.files([...scripts,...planting]);
+    const {bridges,stairs,lifts,landings}=ctx.HK_WALKWAYS[id],{decks,streets,columns}=ctx.buildStreetGround(id,{box}).userData,walks=ctx.buildWalkways(id,{box});
+    assert.deepEqual(clashes(bridges,decks,ctx.HK_BLOCK_DATA[id]),[]);
+    let calls=0,triangles=0;walks.traverse(o=>{if(o.isMesh){calls++;triangles+=o.geometry.index.count/3;for(const key of ["position","normal"])assert(o.geometry.attributes[key].array.every(Number.isFinite),key);}});
+    assert(calls<=2&&triangles<260000,`${calls} draw calls, ${triangles} triangles`);
+    assert(new T.Box3().setFromObject(walks).min.y>=-.01,"nothing below the street");
+    for(const b of walks.userData.bridges)for(const [x,z] of b.columns){const at=offRoad([x,z],streets);assert(at&&Math.hypot(at[0]-x,at[1]-z)<.3,`${b.name}: column on a road at ${x.toFixed(1)}, ${z.toFixed(1)}`);}
+    assert.deepEqual(loose({bridges,stairs,lifts,landings},decks,columns,ctx.HK_BLOCK_DATA[id]),[]);
+    for(const [x,z] of ctx.HK_STREET_TREES[id])assert(bridges.every(b=>beside(b,x/10,z/10)>=b.half),`tree under a bridge at ${x/10}, ${z/10}`);
+    const spec=JSON.parse(await readFile(path.join(root,`studio/districts/${id}-walkways.json`),"utf8")).bridges;
+    assert.equal(spec.map(b=>b.name).join(),bridges.map(b=>b.name).join(),"run npm run walkways again");
+    for(const kind of new Set(spec.map(b=>b.kind)))if(kind!=="plain")assert(spec.some(b=>b.kind===kind&&b.photos?.length),`${kind} has no photograph`);
+  }
+  const flat=(y,to=y)=>[{name:"a",half:3,line:[[0,y,0],[60,to,0]]}];
+  assert.equal(clashes(flat(6)).length,0);assert.equal(clashes(flat(6,14)).length,1,"too steep");
+  assert.equal(clashes(flat(6),[{half:4,trace:[[30,8,-10],[30,8,0],[30,8,10]]}]).length,1,"a road deck in the way");
+  assert.equal(clashes(flat(6),[{half:4,trace:[[30,12,-10],[30,12,0],[30,12,10]]}]).length,0,"under a road deck");
+  const stair=(top,foot)=>({name:"s",half:1,style:"plain",top,foot}),alone=(s,{lifts=[],columns=[],bridges=flat(6),landings=[]}={})=>loose({bridges,stairs:s?[s]:[],lifts,landings},[],columns).length;
+  assert.equal(alone(stair([20,6,3],[20,0,14])),0);
+  assert(alone(stair([20,6,20],[20,0,9])),"upside down, its top in the air");
+  assert(alone(stair([20,6,3],[20,0,6])),"too steep");
+  assert(alone(stair([20,6,3],[20,0,14]),{columns:[[20,9,.8]]}),"a road column in the stair");
+  assert(alone(stair([62,6,0],[73,0,0])),"two metres past the square end of the bridge");
+  assert.equal(alone(stair([62,6,0],[73,0,0]),{landings:[{y:6,ring:[[59,-1.2],[62,-1.2],[62,1.2],[59,1.2]]}]}),0,"a landing between them");
+  assert(alone(null,{lifts:[{at:[20,6,8],from:[20,6]}]}),"a lift nobody can reach");assert.equal(alone(null,{lifts:[{at:[20,6,8],from:[20,3]}]}),0);
+  const crossing=gaps=>[...flat(6),{name:"b",half:2,line:[[20,6,2],[20,6,30]],gaps}];
+  assert(alone(null,{bridges:crossing([])}),"its railing stands on the other bridge");assert.equal(alone(null,{bridges:crossing([[0,1.2,1],[0,1.2,-1]]).map(b=>b.name==="a"?{...b,gaps:[[18,22,1],[18,22,-1]]}:b)}),0);
 });
 
 test("the built site carries the street surfaces its bundle asks for",async()=>{

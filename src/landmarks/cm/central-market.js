@@ -895,10 +895,10 @@ window.buildCentralMarket=(detail="studio")=>{
     }
   }
   // The covered stair beyond the Queen's Road Central bridge comes down onto the viewer's sloping
-  // ground. The base map is flat there, so on the map it goes on down to the pavement across the road.
+  // ground. The base map is flat there, so on the map it goes on down, turned to stay on the pavement.
   {
-    const base=studio?4.83:.1,top=levels.two,run=studio?8.614:14.4,turn=.76570;
-    const t=frame(lowerContext,-71.105-(run-8.614)/2*Math.cos(turn),7.065+(run-8.614)/2*Math.sin(turn),turn);
+    const base=studio?4.83:.1,top=levels.two,run=studio?8.614:13,turn=studio?.76570:0;
+    const t=studio?frame(lowerContext,-71.105,7.065,turn):frame(lowerContext,-68-run/2,4.08,turn);
     beam(lowerContext,greyConcrete,t.at(-run/2,base-.147,0),t.at(run/2,top-.287,0),.43,2.42);
     for(const s of [-1,1]){
       const z=s*1.12;

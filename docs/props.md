@@ -266,6 +266,8 @@ aged.finish(root);
 
 第三個參數改分量，都是 0 至 1：`broad` 大片色差、`patch` 修補過的方塊、`grain` 近看的顆粒、`runs` 水痕、`foot` 牆腳、`top` 朝上的面、`salt` 鹽漬、`bleach` 木材發灰、`hold` 保持本色；`stain` 是污漬的顏色，`ground` 是牆腳的高度。
 
+另外兩樣預設是 0，照片見到才加：`mould` 是黑霉，成片散開，壓頂下面和高處最多；`peel` 是剝落的油漆，要同時給 `under`，即油漆底下的顏色，例如 `aged(gable,"plaster",{mould:.6,peel:.35,under:"#b6b1a4"})`。
+
 另外兩件事和光有關：
 
 - **背光面保持本色。** 網站的天光偏藍，灰牆一進陰影就會變藍。`hold`（預設 0.8）把它拉回材質自己的顏色。

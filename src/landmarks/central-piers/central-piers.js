@@ -273,7 +273,9 @@ window.buildCentralPiers=detail=>{
     // u runs east along the platform, v from the harbour side to the road.
     const q0=35,W=16.3;
     B(m.concrete,0,q0,9,10.2,0,7.2);B(m.concrete,q0,l,9,10.2,0,W);
-    for(const[u0,u1,v0,v1]of[[q0,l,W-.3,W],[l-.3,l,0,W],[0,q0,6.9,7.2],[26,l,0,.3]])B(m.concrete,u0,u1,10.2,11.4,v0,v1);
+    // On the map the footbridge from ifc arrives here (src/districts/ground/walkways.js), so the parapet is open for it.
+    const mouth=detail?.startsWith?.("map")?[[q0,61.4,W-.3,W],[69.4,l,W-.3,W]]:[[q0,l,W-.3,W]];
+    for(const[u0,u1,v0,v1]of[...mouth,[l-.3,l,0,W],[0,q0,6.9,7.2],[26,l,0,.3]])B(m.concrete,u0,u1,10.2,11.4,v0,v1);
     const slope=(v0,y0,v1,y1,k)=>{const p=[[-1,v0,y0],[l+3,v0,y0],[l+3,v1,y1],[-1,v1,y1]];for(const d of[0,-.35])face(bridge,k,...p.map(([u,v,y])=>{const q=at(u,v);return[q[0],y+d,q[1]];}));const e=([u,v,y])=>{const q=at(u,v);return[q[0],y-.17,q[1]];};p.forEach((_,i)=>beam(bridge,m.rim,e(p[i]),e(p[(i+1)%4]),.4,.25));};
     slope(-1,14,6.6,13.2,m.sheet);slope(6.6,13.2,9.2,13.2,m.skylight);slope(9.2,13.2,W+1,14,m.sheet);
     for(let u=3;u<l;u+=10.6)for(const v of[3,W-3.4]){if(u<q0&&v>7)continue;const q=at(u,v);tube(bridge,m.white,q[0],6.7,q[1],.42,13.2);}

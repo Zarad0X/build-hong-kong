@@ -7,6 +7,8 @@
 //   npm run street -- <views.json> --where <view> col,row …   where in the street the foot of something in a photograph is,
 //                                                  from the view's "size" [w, h] and "marks" [[s, d, height, col, row], …]
 //   npm run street -- <views.json> --answer f.json the reviewer's answer: checked, averaged, ready for the ledger
+//   npm run street -- --landmark <id> [any of the above but --where, --answer]   a landmark in its area, among its neighbours,
+//                                                  from the cameras of its own photographs (npm run match, "hint"). `fov` here is up and down; in match it is across
 //
 // The views file (studio/districts/<name>.views.json) is kept, so the same cameras measure every later version:
 //   {"district":"central-west","views":{"<name>":{"eye":[x,y,z],"to":[x,y,z],"fov":60,"file":"a.jpg","date":"2023-02","page":"https://…"}}}
@@ -108,6 +110,16 @@ export function summary(spec,answer){
   return {likeness:Math.round(seen.reduce((a,b)=>a+b,0)/seen.length*10)/10,review:Object.fromEntries(levels.map(l=>[l,found.filter(f=>f.severity===l).length])),causes:by};
 }
 
+// A landmark's photographs and their cameras (shots/<id>/match.json: its own metres, fov across the picture) as views of the area it stands in.
+export function landmarkViews(place,areas,match,index){
+  const shift=(from,to)=>[(to[0]-from[0])*111195*Math.cos(from[1]*Math.PI/180),(from[1]-to[1])*111195];
+  const area=areas.find(({coordinates,box:[w,n,e,s]})=>{const [x,z]=shift(coordinates,place.coordinates);return x>w&&x<e&&z>n&&z<s;});if(!area)return null;
+  const [x0,z0]=shift(area.coordinates,place.coordinates),t=-(place.heading??0)*Math.PI/180,c=Math.cos(t),n=Math.sin(t),at=([x,y,z])=>[x0+x*c+z*n,y,z0-x*n+z*c].map(v=>Math.round(v*100)/100);
+  const views={};for(const [file,{hint,relevant}] of Object.entries(match.photos??{}))if(relevant!==false&&hint?.at&&hint.to){
+    const p=index.find(q=>q.file===file)??{};views[file.replace(/\.\w+$/,"")]={eye:at(hint.at),to:at(hint.to),across:hint.fov??60,file,date:String(p.taken??p.date??"").slice(0,10),page:p.page??""};}
+  return {district:area.id,views};
+}
+
 async function page(spec,photos){
   const html=await readFile(new URL("./street.html",import.meta.url),"utf8"),tags=["vendor/three.min.js",...await coreScripts()].map(s=>`<script src="/${s}"></script>`).join("");
   const routes={...atlasRoutes,"/street":async()=>({type:"text/html; charset=utf-8",body:html.replace("<!--scripts-->",tags).replace("/*spec*/null",()=>JSON.stringify(spec).replaceAll("<","\\u003c"))})};
@@ -124,9 +136,15 @@ const sheet=pairs=>`(async()=>{
   return c.toDataURL("image/jpeg",.88);})()`;
 
 async function main([file,...args]){
-  assert(file,"Usage: npm run street -- <views.json> [--only a,b | --look \"x,y,z;x,y,z;fov\" … | --open [port] | --where view col,row … | --answer f.json]");
-  const spec=JSON.parse(await readFile(path.resolve(file),"utf8")),name=path.basename(file).replace(/(\.views)?\.json$/,""),out=path.join(root,"shots","street",name),photos=path.join(out,"photos");
-  const problems=viewProblems(spec),known=[...(await readFile(path.join(source,"districts/streets.js"),"utf8")).matchAll(/\bid:"([^"]+)"/g)].map(m=>m[1]);
+  assert(file,"Usage: npm run street -- <views.json | --landmark id> [--only a,b | --look \"x,y,z;x,y,z;fov\" … | --open [port] | --where view col,row … | --answer f.json]");
+  const own=file==="--landmark"?args.shift():null,shots=own&&path.join(root,"shots",own),json=async f=>JSON.parse(await readFile(f,"utf8"));let spec;
+  if(own){
+    const match=await json(path.join(shots,"match.json")).catch(()=>{throw new Error(`No shots/${own}/match.json: npm run match -- ${own} first, with a "hint" camera for its photographs.`);}),ctx=await atlasContext(),place=ctx.HK_LANDMARKS.find(l=>l.id===own);
+    assert(place,`No landmark ${own}.`);spec=landmarkViews(place,ctx.HK_STREETS,match,(await json(path.join(shots,"refs/index.json"))).photographs);
+    assert(spec,`${own} stands in no area of src/districts/streets.js.`);assert(Object.keys(spec.views).length,`No photograph of ${own} has a "hint" camera in shots/${own}/match.json.`);
+  }else spec=await json(path.resolve(file));
+  const name=own?"at-"+own:path.basename(file).replace(/(\.views)?\.json$/,""),out=path.join(root,"shots","street",name),photos=own?path.join(shots,"refs"):path.join(out,"photos");
+  const problems=own?[]:viewProblems(spec),known=[...(await readFile(path.join(source,"districts/streets.js"),"utf8")).matchAll(/\bid:"([^"]+)"/g)].map(m=>m[1]);
   if(!known.includes(spec.district))problems.push(`No area "${spec.district}" in src/districts/streets.js (there: ${known.join(", ")}). Add its place, box and scripts there first (docs/blocks.md).`);
   assert(!problems.length,problems.join("\n"));
   const mode=args[0];
@@ -136,7 +154,7 @@ async function main([file,...args]){
     assert(share<.06,"That is too much: a mark is on the wrong corner, or its height is wrong. Correct the marks before using this camera.");
     for(const t of args.slice(2)){const at=cam.ground(...t.split(",").map(Number));console.log(at?`${t}: ${at[0].toFixed(1)} m along, ${at[1].toFixed(1)} m across`:`${t}: above the horizon`);}return;
   }
-  if(mode!=="--answer"){const wrong=await areaProblems(spec,await readFile(path.join(root,`studio/districts/${spec.district}.md`),"utf8").catch(()=>""));assert(!wrong.length,"The ground does not agree with what was measured (docs/blocks.md):\n  "+wrong.join("\n  "));}
+  if(!own&&mode!=="--answer"){const wrong=await areaProblems(spec,await readFile(path.join(root,`studio/districts/${spec.district}.md`),"utf8").catch(()=>""));assert(!wrong.length,"The ground does not agree with what was measured (docs/blocks.md):\n  "+wrong.join("\n  "));}
   if(mode==="--answer"){
     const answer=JSON.parse(await readFile(path.resolve(args[1]),"utf8")),wrong=answerProblems(spec,answer);
     assert(!wrong.length,"The answer cannot be used as it is:\n  "+wrong.join("\n  "));
@@ -145,7 +163,7 @@ async function main([file,...args]){
   }
   for(const [n,v] of Object.entries(spec.views))if(v.file)await access(path.join(photos,v.file)).catch(()=>{throw new Error(`${n}: put ${v.file} (${v.page}) in shots/street/${name}/photos/.`);});
   if(mode==="--look")args.slice(1).forEach((t,i)=>{const [eye,to,fov]=t.split(";");spec.views["look-"+(i+1)]={eye:eye.split(",").map(Number),to:to.split(",").map(Number),fov:Number(fov??60)};});
-  assert(!viewProblems(spec).length,viewProblems(spec).join("\n"));
+  if(!own)assert(!viewProblems(spec).length,viewProblems(spec).join("\n"));
   const only=mode==="--only"?args[1].split(","):mode==="--look"?Object.keys(spec.views).filter(n=>n.startsWith("look-")):Object.keys(spec.views);
   const server=await serve(source,mode==="--open"?Number(args[1]??8797):0,await page(spec,photos));
   if(mode==="--open"){console.log(server.url+"street");return;}
@@ -166,7 +184,7 @@ async function main([file,...args]){
     for(let i=0;i<made.length;i+=4){const f=`${mode==="--look"?"look":"page"}-${pages.length+1}.jpg`;await writeFile(path.join(out,f),Buffer.from((await viewer.evaluate(sheet(made.slice(i,i+4)))).split(",")[1],"base64"));pages.push(f);}
     if(viewer.errors.length)console.log("Page errors:\n  "+viewer.errors.slice(0,5).join("\n  "));
     console.log(`shots/street/${name}/: ${pages.join(", ")} (${made.length} views).`);
-    if(!mode){
+    if(!mode&&!own){
       const prompt=await readFile(path.join(root,"studio/prompts/street-reviewer.md"),"utf8");
       await writeFile(path.join(out,"brief.md"),`# ${name} · 獨立複核\n\n對照頁在 \`shots/street/${name}/\`：${pages.join("、")}。機位檔：\`${path.relative(root,path.resolve(file))}\`。\n\n${prompt}\n要打分的角度：${Object.entries(spec.views).filter(([,v])=>v.file).map(([n])=>n).join("、")}\n`);
       console.log(`Look at the pages yourself first. Then give a fresh reviewer shots/street/${name}/brief.md and a path for the answer.`);

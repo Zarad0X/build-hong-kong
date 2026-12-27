@@ -43,7 +43,7 @@ npm run ground -- <id> <overpass.json> <經度> <緯度> [levels.json]
 npm run blocks -- <id> <overpass.json> <facts.json> [trees.json]
 ```
 
-範圍是 `src/districts/streets.js` 裏那一片的 `blocks`。範圍內的底圖樓會全部收起，所以每座普通樓都要在資料裏，否則會留下空地；工具會列出沒有收進去的。輪廓有超過 12% 被地標模型佔用的，當作屬於那個地標而剔除。**新地標建好後重跑一次，那座街區樓就會讓位。** 樹離地標的牆、樹和街道設施太近的會剔除，落在車道上的移到路邊或剔除。`facts.json` 和 `trees.json` 的格式寫在 `tools/blocks.mjs` 開頭。
+範圍是 `src/districts/streets.js` 裏那一片的 `blocks`。範圍內的底圖樓會全部收起，所以每座普通樓都要在資料裏，否則會留下空地；工具會列出沒有收進去的。輪廓有超過 12% 被地標模型佔用的，當作屬於那個地標而剔除。**新地標建好後重跑一次，那座街區樓就會讓位。**地標在街區裏要和鄰樓、人行道接得上：用 `npm run street -- --landmark <id>` 站在它自己照片的機位看。地圖輪廓和測量記錄不一致時，跟隔鄰用的那一份，再以同一張照片裏兩座樓的前後關係為準；街面和鄰樓由街區畫，單體檢視要地面，用只在那裏出現的 `studio_only_road_extension`。 樹離地標的牆、樹和街道設施太近的會剔除，落在車道上的移到路邊或剔除。`facts.json` 和 `trees.json` 的格式寫在 `tools/blocks.mjs` 開頭。
 
 ## 怎樣畫
 

@@ -526,6 +526,7 @@ For src/landmarks/<id>/landmark.json:
 With heading ${m.heading} the model's +X runs along the longest wall (${m.longest.toFixed(1)} m), and its sides face:
   +Z (the front, by convention)  ${facing(m.heading+180)}        -Z (the back)  ${facing(m.heading)}
   +X                             ${facing(m.heading+90)}        -X             ${facing(m.heading+270)}
+The longest wall is a guess at the street side. A shophouse is deep and narrow: when the street is on +X or -X, turn the heading by 90°, swap breadth and depth, and give X its short side.
 If the real entrance faces the other way, use heading ${round(m.heading>0?m.heading-180:m.heading+180)} instead, and turn the outline below by 180° (negate every x and z).
 The footprint is ${m.alongX.toFixed(1)} m along X and ${m.alongZ.toFixed(1)} m along Z, ${m.area.toFixed(0)} m² in plan.
 breadth above covers this one outline; widen it if the landmark includes more buildings.
@@ -652,9 +653,23 @@ The image contains someone else's photograph: keep it out of commits and pull re
 // named photographs from Wikimedia Commons, those the landmark's own notes and sources cite, and
 // facts and text from Wikidata and Wikipedia.
 // Everything is saved under shots/<id>/refs/, which is not committed.
+// A photograph found elsewhere joins refs/ under the next free number, which it keeps when the search is run again.
+const nextNumber=list=>{const used=new Set(list.map(p=>parseInt(p.file,10)));let n=1;return()=>{while(used.has(n))n++;used.add(n);return String(n).padStart(2,"0")+".jpg";};};
+async function addPhotograph(id,{add,page,date}){
+  assert(/^https?:\/\//.test(page??"")&&/^\d{4}(-\d\d){0,2}$/.test(date??""),"Give --page <web address> and --date YYYY, YYYY-MM or YYYY-MM-DD: without a page and a date it proves nothing.");
+  const data=await readFile(path.resolve(add));assert(data[0]===0xff&&data[1]===0xd8,`${add} is not a JPEG picture.`);
+  const dir=path.join(root,"shots",id,"refs"),file=path.join(dir,"index.json"),index=JSON.parse(await readFile(file,"utf8").catch(()=>`{"id":"${id}","photographs":[]}`));
+  const old=index.photographs.find(p=>p.page===page),entry=old??{file:nextNumber(index.photographs)(),title:path.basename(add),page,named:true,found:"added"};
+  entry.taken=date;if(!old)index.photographs.push(entry);
+  await mkdir(dir,{recursive:true});await writeFile(path.join(dir,entry.file),data);await writeFile(file,JSON.stringify(index,null,2)+"\n");
+  console.log(`shots/${id}/refs/${entry.file}  ${date}  ${page}`);
+}
+
 async function references(args){
   const opts=options(args),[id]=opts._;
-  assert(id,"Usage: npm run references -- <id> [--radius <metres, default 300>] [--limit <photographs, default 42>]");
+  assert(id,`Usage: npm run references -- <id> [--radius <metres, default 300>] [--limit <photographs, default 42>]
+       npm run references -- <id> --add <picture on this machine> --page <its web page> --date <YYYY[-MM[-DD]]>   a photograph you found yourself`);
+  if(opts.add)return addPhotograph(id,opts);
   const place=await placeFor(id),radius=Math.min(1500,Number(opts.radius)||300),limit=Math.min(80,Number(opts.limit)||42);
   const [lng,lat]=place.coordinates,east=111320*Math.cos(lat*Math.PI/180);
   const get=politeFetch();
@@ -751,9 +766,12 @@ async function references(args){
 
   const folder=path.join("shots",id,"refs");
   await mkdir(path.join(root,folder),{recursive:true});
+  // A photograph keeps its number from one run to the next: cameras and notes point to it.
+  const before=JSON.parse(await readFile(path.join(root,folder,"index.json"),"utf8").catch(()=>'{"photographs":[]}')).photographs??[];
+  const own=before.filter(p=>!chosen.some(q=>q.page===p.page)),free=nextNumber(before);
   let saved=0;
-  for(const [index,photo] of chosen.entries()){
-    photo.file=`${String(index+1).padStart(2,"0")}.jpg`;
+  for(const photo of chosen){
+    photo.file=before.find(p=>p.page===photo.page)?.file??free();
     try{
       const reply=await get(photo.image,osm);
       assert(reply.ok);
@@ -768,7 +786,7 @@ async function references(args){
     photo.placed=photo.distance>=12;
     photo.compare=`npm run compare -- ${id} ${folder}/${photo.file} ${photo.placed?`--from ${photo.camera.join(",")}`:"--bearing <deg> --distance <m>"} --name ${photo.file.slice(0,2)}`;
   }
-  await writeFile(path.join(root,folder,"index.json"),JSON.stringify({id,facts,articles:articles.map(({url,title})=>({url,title})),photographs:kept},null,2)+"\n");
+  await writeFile(path.join(root,folder,"index.json"),JSON.stringify({id,facts,articles:articles.map(({url,title})=>({url,title})),photographs:[...kept,...own]},null,2)+"\n");
   for(const article of articles) await writeFile(path.join(root,folder,`${new URL(article.url).host.split(".")[0]}-wikipedia.txt`),`${article.title}\n${article.url}\nText: CC BY-SA, Wikipedia contributors.\n\n${article.text}\n`);
 
   // One sheet of every photograph, so they can be surveyed in a single look.

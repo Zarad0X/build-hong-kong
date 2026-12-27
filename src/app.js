@@ -69,7 +69,7 @@
       const labels=element("span");
       labels.append(element("span","place-name",place.short||place.name),
                     element("span","place-subtitle",place.english));
-      button.append(thumbnail,labels,element("span","place-year",String(place.year)));
+      button.append(thumbnail,labels,element("span","place-year",String(place.year??"—")));
       button.addEventListener("click",()=>{
         select(place.id);
         if(!ready) openInspector(button);
@@ -126,7 +126,7 @@
     detail.hidden=!place;
     if(touched) writeLink();
     if(!place) return;
-    document.getElementById("detail-meta").textContent=`${place.district} · ${place.year}`;
+    document.getElementById("detail-meta").textContent=`${place.district} · ${place.year??"年份未核實"}`;
     document.getElementById("detail-name").textContent=place.name;
     document.getElementById("detail-shape").textContent=place.shape;
   }

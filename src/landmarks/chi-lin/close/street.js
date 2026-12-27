@@ -18,12 +18,14 @@ window.buildChiLinCloseStreet = function buildChiLinCloseStreet(k) {
       float dxE = max(0., p.x - 39.2);
       float dxW = max(0., -38.6 - p.x);
       float dzN = max(0., -79.2 - p.z);
-      float dzS = max(0., p.z - 75.4);
+      // Follows central projecting forecourt abutment (+Z = 80.0 for |X|<13) so Fung Tak Rd seats solidly under its wall foot before fading cleanly into dark basemap!
+      float southWall = 75.4 + 4.6 * (1. - smoothstep(12.6, 14.2, abs(p.x)));
+      float dzS = max(0., p.z - southWall);
       // Rounded-corner organic SDF outside the monastery podium — ZERO 90-deg slab corners or straight ruler edges!
       float fE = 1. - smoothstep(0.6, 7.2, dxE);
       float fW = 1. - smoothstep(0.4, 7.4 + wob, dxW);
       float fN = 1. - smoothstep(0.4, 6.2 + wob, dzN);
-      float fS = 1. - smoothstep(0.4, 4.3, dzS);
+      float fS = 1. - smoothstep(0.4, 4.4, dzS);
       float fCorner = 1. - smoothstep(2.2, 6.4, length(vec2(max(dxE, dxW), max(dzN, dzS))));
       return clamp(fE * fW * fN * fS * fCorner, 0., 1.);
     }
@@ -33,7 +35,8 @@ window.buildChiLinCloseStreet = function buildChiLinCloseStreet(k) {
       float fE = 1. - smoothstep(43.4, 46.9, p.x);
       float fW = smoothstep(-46.9 + wob, -41.6 + wob, p.x);
       float fN = smoothstep(-85.4 + wob, -79.6 + wob, p.z);
-      float fS = 1. - smoothstep(78.6, 79.88, p.z);
+      // Keep full Fung Tak Road asphalt solid across 210° street/near views in front of central abutment (Z=79.95..86.4) before soft fade!
+      float fS = 1. - smoothstep(86.4, 88.3, p.z);
       return clamp(fE * fW * fN * fS, 0., 1.);
     }
   `;
@@ -103,12 +106,16 @@ window.buildChiLinCloseStreet = function buildChiLinCloseStreet(k) {
   }
 
   // =========================================================================
-  // 1. FUNG TAK ROAD SOUTH FRONTAGE (Z = 74.8 .. 79.88 m, Y = 0.0..0.14 m — feathered seamlessly into basemap!)
+  // 1. FUNG TAK ROAD SOUTH FRONTAGE (continuous asphalt & kerb under Ping Qiao across full X=-46.6..+46.6 — ZERO sky gap at 210°!)
   // =========================================================================
+  layPlane(asphaltSouth, 0, 0.02, 83.05, 93.2, 10.7, -2);
+  // Narrow brick apron & granite kerb tucked cleanly against central projecting forecourt abutment (Z=79.7..80.85, X=-13.2..+13.2)
+  layPlane(hkBricks, 0, 0.14, 80.22, 26.4, 1.06, -1);
+  box(ground, kerbFadeMat, 0, 0.08, 80.80, 26.4, 0.16, 0.24);
+  r.line([[-13.1, 81.14], [13.1, 81.14]], { y: 0.026, color: "yellow", width: 0.11 });
   for (const s of [-1, 1]) {
-    layPlane(hkBricks, s * 29.8, 0.14, 76.25, 33.6, 2.9, -1);
+    layPlane(hkBricks, s * 29.8, 0.14, 75.65, 33.6, 4.1, -1);
     box(ground, kerbFadeMat, s * 29.2, 0.08, 77.78, 32.2, 0.16, 0.24);
-    layPlane(asphaltSouth, s * 29.8, 0.02, 78.84, 33.6, 2.1, -2);
     r.line([[s * 13.4, 78.16], [s * 43.2, 78.16]], { y: 0.026, color: "yellow", width: 0.11 });
 
     // Street lamps, drainage grates & utility covers along Fung Tak Road (61.jpg, 62.jpg)
@@ -127,9 +134,9 @@ window.buildChiLinCloseStreet = function buildChiLinCloseStreet(k) {
   r.bin(-27.2, 76.95, 0, { y: 0.14, color: 0x3f4b3e });
 
   // =========================================================================
-  // 2. CHI LIN DRIVE EAST FRONTAGE (X = +38.0 .. +47.0 m, Z = -82 .. +74.8 m — feathered outward into map road!)
+  // 2. CHI LIN DRIVE EAST FRONTAGE (X = +34.6 .. +47.0 m, Z = -82 .. +74.8 m — tucked inside Level 1/2/4 east wall feet!)
   // =========================================================================
-  layPlane(hkBricksTurn, 39.75, 0.14, -3.6, 3.5, 156.8, -1);
+  layPlane(hkBricksTurn, 38.05, 0.14, -3.6, 6.9, 156.8, -1);
   box(ground, kerbFadeMat, 41.62, 0.08, -3.6, 0.24, 0.16, 156.8);
   layPlane(asphaltEast, 44.35, 0.02, -3.6, 5.4, 156.8, -2);
   r.line([[42.02, -72.0], [42.02, 71.0]], { y: 0.026, color: "yellow", width: 0.10 });
@@ -160,20 +167,21 @@ window.buildChiLinCloseStreet = function buildChiLinCloseStreet(k) {
 
   // =========================================================================
   // 3. WEST SIDE WALKWAY + GENTLY SLOPING NORTH & WEST HILLSIDE LAWNS FADING INTO BASEMAP!
-  // Replaces the hard rectangular 8.8 m brick plate with a realistic narrow West Gate walk & wooded slopes (02.jpg, 40.jpg!)
+  // Tucked solidly inside ALL stepped retaining wall feet (X = -34.0, Z = -77.2) so ZERO wall-foot slit exists anywhere!
   // =========================================================================
-  layPlane(hkBricksTurn, -39.6, 0.14, 48.0, 3.8, 54.0, -1);
-  box(ground, kerbFadeMat, -37.7, 0.08, 48.0, 0.24, 0.16, 54.0);
-  // Gently sloping wooded west hillside lawn blending organically into the dark basemap along X = -37.6 .. -47.2
-  addHillSkirt(-47.2, -37.6, -85.5, 74.8, (wx, wz) => {
+  layPlane(hkBricksTurn, -38.05, 0.14, 48.0, 6.9, 55.6, -1);
+  // Outer west granite kerb bordering the brick walk cleanly against the green hillside slope (ZERO gap at 255 deg!)
+  box(ground, kerbFadeMat, -41.52, 0.08, 48.0, 0.24, 0.18, 55.6);
+  // Gently sloping wooded west hillside lawn tucked cleanly underneath EVERY west wall (Level 1 -35.0, Level 2 -37.0, Level 4 -38.0)!
+  addHillSkirt(-47.2, -34.0, -85.5, 75.4, (wx, wz) => {
     const t = Math.max(0, Math.min(1, (wx - -46.8) / (-37.6 - -46.8)));
-    // Meet West Gate brick walk flush at Y = 0.12 (zero sky gap under walk edge in 255-deg eye view!)
-    const onWalk = wz > 20.5 && wz < 74.8 && wx > -41.8;
-    return onWalk ? 0.115 : -0.02 + 0.34 * t * t;
-  }, 8, 28);
-  // Gently sloping wooded north Axe Hill lawn blending organically from north planter foot into dark basemap (Z = -78.8 .. -86.2)
-  addHillSkirt(-46.8, 41.8, -86.2, -78.8, (wx, wz) => {
-    const t = Math.max(0, Math.min(1, (wz - -85.8) / (-78.8 - -85.8)));
+    // Keep strictly beneath the West Gate brick walk (Y = 0.14) even with ±0.10 m undulation so grass never pokes through bricks!
+    if (wz > 20.0 && wz < 75.4 && wx > -41.55) return 0.01;
+    return -0.02 + 0.34 * t * t;
+  }, 10, 28);
+  // Gently sloping wooded north Axe Hill lawn tucked cleanly inside north retaining wall foot (Z = -77.2 .. -86.2)!
+  addHillSkirt(-46.8, 41.8, -86.2, -77.2, (wx, wz) => {
+    const t = Math.max(0, Math.min(1, (wz - -85.8) / (-78.6 - -85.8)));
     return -0.02 + 0.38 * t * t;
   }, 18, 6);
 

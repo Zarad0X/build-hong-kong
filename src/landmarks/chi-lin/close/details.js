@@ -119,7 +119,7 @@ window.buildChiLinCloseDetails = function buildChiLinCloseDetails(k) {
     const pitch = isSide ? 1.22 : 0.88;
     const nTiles = Math.max(5, Math.round(spanW / pitch));
     const segs = spanW > 28 ? 3 : 2;
-    for (let i = 0; i <= nTiles; i++) {
+    for (let i = 1; i < nTiles; i++) {
       const u = i / nTiles;
       for (let j = 0; j < segs; j++) {
         const a = ptFn(u, j / segs).add(v(0, 0.046, 0));
@@ -166,18 +166,18 @@ window.buildChiLinCloseDetails = function buildChiLinCloseDetails(k) {
     box(arch, m.timberDark, x, y - 0.30 * scale, z, 0.44 * scale, 0.06 * scale, 0.44 * scale);
   }
 
-  // Painted high-res Tang studded door panel in rich reddish dark chestnut with circular dark-bronze studs (門釘) & beast-mask knocker (獸面鋪首, 44.jpg, 42.jpg, 31.jpg, 52.jpg!)
+  // Painted high-res Tang studded door panel in weathered greyish dark-brown cypress (R/B ≈ 1.6×) with circular dark-bronze studs (門釘) & beast-mask knocker (獸面鋪首, 44.jpg, 42.jpg, 31.jpg, 52.jpg!)
   const doorTex = hk.canvas(256, 512, (c, w, h) => {
-    c.fillStyle = "#583325"; c.fillRect(0, 0, w, h);
+    c.fillStyle = "#4d3c36"; c.fillRect(0, 0, w, h);
     const rn = hk.rng(3198);
     for (let i = 0; i < 600; i++) {
-      c.fillStyle = i % 2 ? "rgba(42,22,15,0.24)" : "rgba(118,68,48,0.18)";
+      c.fillStyle = i % 2 ? "rgba(38,29,26,0.24)" : "rgba(104,85,78,0.18)";
       c.fillRect(rn() * w, rn() * h, 2, 24 + rn() * 80);
     }
     // Vertical plank seams & stiles
-    c.fillStyle = "#331c14";
+    c.fillStyle = "#2d231f";
     for (const px of [12, 84, 172, 244]) c.fillRect(px, 0, 3, h);
-    c.strokeStyle = "#6c3f2d"; c.lineWidth = 8; c.strokeRect(8, 8, w - 16, h - 16);
+    c.strokeStyle = "#5c4841"; c.lineWidth = 8; c.strokeRect(8, 8, w - 16, h - 16);
     // Dark bronze horizontal reinforcement straps at top & bottom (52.jpg)
     c.fillStyle = "#26211d";
     c.fillRect(10, 14, w - 20, 22);
@@ -418,7 +418,7 @@ window.buildChiLinCloseDetails = function buildChiLinCloseDetails(k) {
     box(arch, frameMat, p.x, p.y, p.z, p.w + padW, p.h + padH, depth, p.yaw);
     if (!p.blank) {
       const face = mesh(arch, buildPlaqueMat(p), new T.PlaneGeometry(p.w, p.h), false);
-      const off = depth * 0.5 + 0.01;
+      const off = depth * 0.5 + 0.032;
       face.position.set(p.x + Math.sin(p.yaw) * off, p.y, p.z + Math.cos(p.yaw) * off);
       face.rotation.y = p.yaw;
     }

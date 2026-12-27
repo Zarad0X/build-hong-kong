@@ -252,10 +252,10 @@ window.buildChiLinCloseMaterials = function buildChiLinCloseMaterials(k) {
     outgoingLight = col;
   `);
 
-  // 7. RICH REDDISH DARK BROWN TANG CYPRESS TIMBER (Zarad0X Fix #1 — 44.jpg 2016-03 & 42.jpg 2013-08!)
-  // Warm chestnut/mahogany-brown cypress wood whose lit columns, railings, doors & brackets clearly glow warm reddish-brown in sunlight!
+  // 7. WEATHERED GREYISH DARK-BROWN TANG CYPRESS TIMBER (Zarad0X final calibration — 42.jpg 2013-08 & 44.jpg 2016-03, R/B ≈ 1.6×!)
+  // Neutral shader tint keeps luminance identical while preventing warm studio key light from over-reddening wood & dougong!
   function applyTimber(matItem, key, grainMul) {
-    shade(matItem, "timber-v5-" + key, HOLD + `
+    shade(matItem, "timber-v6-" + key, HOLD + `
       vec3 n = clN, ray = hsRay();
       vec2 q = clFace(hkPos, n);
       float fw = clFine(q), near = 1.-smoothstep(.002,.016,fw);
@@ -266,9 +266,9 @@ window.buildChiLinCloseMaterials = function buildChiLinCloseMaterials(k) {
       float jointDark = 1. - .09 * (1. - smoothstep(.0, .06, abs(fract(hkPos.y / 2.2) - .5) * 2.2));
       float under = mix(1., .68, smoothstep(.15,.85,-n.y));
       vec3 sunDir = normalize(vec3(-.38, .78, .50));
-      float sunWarm = 1. + .12 * max(dot(n, sunDir), 0.);
+      float sunWarm = 1. + .11 * max(dot(n, sunDir), 0.);
       float fres = pow(1.-abs(dot(n, ray)), 3.8);
-      vec3 col = outgoingLight * vec3(1.00,.92,.86) * plank * jointDark * under * sunWarm;
+      vec3 col = outgoingLight * vec3(.96,.98,1.01) * plank * jointDark * under * sunWarm;
       col += hsSoft(hkPos, reflect(ray, n), .24) * (.010 + .034*fres) * hkStrength;
       outgoingLight = col;
     `);
@@ -424,11 +424,11 @@ window.buildChiLinCloseMaterials = function buildChiLinCloseMaterials(k) {
     float roomVar = hsHash(cell + 13.7);
     vec3 interior = mix(vec3(.016,.022,.028), vec3(.058,.048,.032), smoothstep(.62, .95, roomVar));
     vec3 glassCol = interior + mir * vec3(.58,.68,.78) * fr * hkStrength;
-    vec3 frameCol = vec3(.095,.046,.032) * (.45 + .55 * hkStrength);
+    vec3 frameCol = vec3(.062,.048,.044) * (.45 + .55 * hkStrength);
     outgoingLight = mix(glassCol, frameCol, clamp(mullion, 0., 1.));
   `);
-  // Warm indirect-lit exposed reddish-brown cypress rafter ceiling soffit inside Lotus Courtyard cloisters (50.jpg, 44.jpg!)
-  shade(m.cloisterSoffit, "cloister-soffit-v5", `
+  // Warm indirect-lit weathered greyish-brown cypress rafter ceiling soffit inside Lotus Courtyard cloisters (50.jpg, 44.jpg!)
+  shade(m.cloisterSoffit, "cloister-soffit-v6", `
     vec3 n = clN;
     vec2 p = hkPos.xz;
     bool runNS = abs(hkPos.x) > 22.0;
@@ -437,25 +437,25 @@ window.buildChiLinCloseMaterials = function buildChiLinCloseMaterials(k) {
     float rafter = .58 + .42 * smoothstep(.18, .44, abs(fract(along / .26) - .5) * 2.0);
     float purlin = 1. - .32 * (1. - smoothstep(.04, .12, abs(fract(across / 1.15) - .5) * 1.15));
     float grain = .90 + .18 * hsValue(vec2(along * 18., across * 3.5));
-    vec3 wood = vec3(.125, .064, .044) * rafter * purlin * grain * (.48 + .52 * hkStrength);
+    vec3 wood = vec3(.096, .073, .064) * rafter * purlin * grain * (.48 + .52 * hkStrength);
     outgoingLight = mix(outgoingLight * .45, wood, .82);
   `);
 
-  // 12b. SCULPTED CLOUD-PRUNED BONSAI FOLIAGE CUSHION INNER CORE (m.pineCore — 64.jpg, 65.jpg, 42.jpg!)
-  shade(m.pineCore, "pine-core-v5", HOLD + `
+  // 12b. FINE SLENDER-NEEDLE FLAT CLOUD-PAD INNER CORE (m.pineCore — 51.jpg, 64.jpg, 65.jpg, 42.jpg!)
+  shade(m.pineCore, "pine-core-v8", HOLD + `
     vec3 n = clN;
     vec3 p = hkPos;
-    float clump = hsValue(p.xz * 7.5 + p.y * 5.0) * .55 + hsValue(p.xz * 24.0 - p.y * 16.0) * .45;
-    float needles = hsHash(floor(p.xz * 95.0 + p.y * 70.0));
-    float top = smoothstep(-.35, .85, n.y);
-    vec3 deepPine = vec3(.009, .024, .008);
-    vec3 midPine  = vec3(.022, .052, .014);
-    vec3 sunTip   = vec3(.056, .105, .024);
-    vec3 c = mix(deepPine, midPine, clamp(.25 + .75 * clump, 0., 1.));
-    c = mix(c, sunTip, top * smoothstep(.42, .88, clump) * .68);
-    c *= .76 + .48 * needles;
-    float lum = dot(outgoingLight, vec3(.28,.58,.14)) / max(dot(diffuseColor.rgb, vec3(.28,.58,.14)), .01);
-    outgoingLight = c * lum * mix(.52, 1.08, top);
+    float clump = hsValue(p.xz * 14.0 + p.y * 10.0) * .55 + hsValue(p.xz * 42.0 - p.y * 28.0) * .45;
+    float needles = hsHash(floor(p.xz * 180.0 + p.y * 120.0));
+    float top = smoothstep(-.45, .75, n.y);
+    vec3 deepPine = vec3(.018, .038, .014);
+    vec3 midPine  = vec3(.034, .068, .022);
+    vec3 sunTip   = vec3(.082, .128, .038);
+    vec3 c = mix(deepPine, midPine, clamp(.28 + .72 * clump, 0., 1.));
+    c = mix(c, sunTip, top * smoothstep(.38, .84, clump) * .68);
+    c *= .80 + .42 * needles;
+    float lum = max(0.32, dot(outgoingLight, vec3(.28,.58,.14)) / max(dot(diffuseColor.rgb, vec3(.28,.58,.14)), .01));
+    outgoingLight = c * lum * mix(.72, 1.12, top);
   `);
 
   // 12c. WOODED HILLSIDE SLOPE BASE TEXTURE (m.hillSlope — north/west perimeter slopes fading into basemap!)

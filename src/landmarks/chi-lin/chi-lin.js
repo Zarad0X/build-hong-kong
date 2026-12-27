@@ -18,6 +18,8 @@ window.buildChiLin=function buildChiLin(detail){
 
   const cube=new T.BoxGeometry(1,1,1);
   const cyl=new T.CylinderGeometry(1,1,1,far?7:10);
+  // Open-ended 10-sided cylinder for timber shafts whose ends sit inside stone plinths & beams (saves 7k+ close tris!)
+  const colCyl=new T.CylinderGeometry(1,1,1,far?7:10,1,true);
   // 8-sided closed cylinder (32 tris < 48) for small medallions, lotus buds & rail caps (0% small-dense!)
   const smallCyl=new T.CylinderGeometry(1,1,1,far?5:8);
   const tileCyl=new T.CylinderGeometry(1,1,1,far?4:4,1,true);
@@ -75,12 +77,12 @@ window.buildChiLin=function buildChiLin(detail){
   }
 
   // Zarad0X-calibrated materials (44.jpg 2016-03, 42.jpg 2013-08, 64.jpg & 65.jpg 2026-08):
-  // Rich reddish dark brown Tang cypress timber, charcoal-black barrel roof tiles, weathered grey-beige granite!
+  // Weathered greyish dark-brown Tang cypress timber (subtle warm undertone, R/B ≈ 1.6×), charcoal tiles, grey-beige granite!
   const mat=(color,roughness=.84,extra={})=>new T.MeshStandardMaterial({color,roughness,...extra});
   const m={
-    timber:mat("#563426",.75),
-    timberDark:mat("#3b231a",.82),
-    timberWarm:mat("#663e2d",.72),
+    timber:mat("#503d36",.75),
+    timberDark:mat("#392c27",.82),
+    timberWarm:mat("#5d473f",.72),
     plaster:mat("#dbd5c7",.92),
     granite:mat("#958d7f",.90),
     graniteLight:mat("#a39b8c",.88),
@@ -106,8 +108,8 @@ window.buildChiLin=function buildChiLin(detail){
     glass:mat("#1e2b31",.14,{metalness:.18,transparent:true,opacity:.56,depthWrite:false}),
     // Opaque sky-reflecting dark architectural glass for white-walled annex window bands (43.jpg, 40.jpg, 41.jpg!)
     annexGlass:mat("#1b2a34",.12,{metalness:.26}),
-    // Warm indirect-lit reddish-brown cypress soffit for cloister vaulted rafter ceilings (50.jpg, 44.jpg!)
-    cloisterSoffit:mat("#583526",.80,{emissive:"#321c13",emissiveIntensity:.36}),
+    // Warm indirect-lit weathered dark-brown cypress soffit for cloister vaulted rafter ceilings (50.jpg, 44.jpg!)
+    cloisterSoffit:mat("#503d36",.80,{emissive:"#281e1a",emissiveIntensity:.36}),
     water:mat("#15251c",.14,{metalness:.22}),
     waterBed:mat("#121f18",.96),
     moss:mat("#25361c",.96),
@@ -215,7 +217,7 @@ window.buildChiLin=function buildChiLin(detail){
         emitSlope(ptFn,i%2===0?w:d,false);
         const nr=far?4:7;
         for(let j=0;j<nr;j++){
-          f.beam(matRidge,ptFn(0,j/nr).add(v(0,.10,0)),ptFn(0,(j+1)/nr).add(v(0,.10,0)),.14,.16);
+          f.beam(matRidge,ptFn(0,j/nr).add(v(0,.14,0)),ptFn(0,(j+1)/nr).add(v(0,.14,0)),.14,.16);
         }
         if(!far&&addBells){
           const cp=f.pt(x0*.96,y+flare-.34,z0*.96);
@@ -410,17 +412,17 @@ window.buildChiLin=function buildChiLin(detail){
         for(let i=0;i<=baysX;i++){
           const x=-hw+i*bw;
           f.col(m.graniteLight,x,.14,z,colR*1.38,.28);
-          f.col(m.timber,x,colH*.5+.1,z,colR,colH);
+          f.col(m.timber,x,colH*.5+.1,z,colR,colH,colCyl);
         }
         // Continuous sealed white plaster wall recessed cleanly behind columns
         f.box(m.plaster,0,h*.48,wallZ-sz*.05,w-colR*1.4,h-.24,.18);
         f.box(m.timber,0,h-.26,z,w+colR*2.4,.30,.30);
         if(h>5.6)f.box(m.timberDark,0,3.26,z-sz*.04,w+colR*1.6,.24,.26);
         for(const [wy,wh] of bands){
-          const gZ=wallZ+sz*.075;
-          f.box(m.annexGlass,0,wy,gZ,w-colR*2.2,wh,.05);
-          f.box(m.timberDark,0,wy+wh*.5,gZ+sz*.03,w-colR*1.8,.11,.10);
-          f.box(m.timberDark,0,wy-wh*.5,gZ+sz*.03,w-colR*1.8,.10,.10);
+          const gZ=wallZ+sz*.085;
+          f.box(m.annexGlass,0,wy,gZ,Math.max(1,w-.72),wh,.05);
+          f.box(m.timberDark,0,wy+wh*.5,gZ+sz*.03,Math.max(1,w-.64),.11,.10);
+          f.box(m.timberDark,0,wy-wh*.5,gZ+sz*.03,Math.max(1,w-.64),.10,.10);
           if(!far){
             const nMul=Math.max(6,Math.round(w/1.45));
             for(let k=1;k<nMul;k++){
@@ -435,16 +437,16 @@ window.buildChiLin=function buildChiLin(detail){
         for(let j=1;j<baysZ;j++){
           const z=-hd+j*bd;
           f.col(m.graniteLight,x,.14,z,colR*1.35,.28);
-          f.col(m.timber,x,colH*.5+.1,z,colR,colH);
+          f.col(m.timber,x,colH*.5+.1,z,colR,colH,colCyl);
         }
         f.box(m.plaster,wallX-sx*.05,h*.48,0,.18,h-.24,d-colR*1.4);
         f.box(m.timber,x,h-.26,0,.30,.30,d+colR*2.2);
         if(h>5.6)f.box(m.timberDark,x-sx*.04,3.26,0,.26,.24,d+colR*1.6);
         for(const [wy,wh] of bands){
-          const gX=wallX+sx*.075;
-          f.box(m.annexGlass,gX,wy,0,.05,wh,d-colR*2.2);
-          f.box(m.timberDark,gX+sx*.03,wy+wh*.5,0,.10,.11,d-colR*1.8);
-          f.box(m.timberDark,gX+sx*.03,wy-wh*.5,0,.10,.10,d-colR*1.8);
+          const gX=wallX+sx*.085;
+          f.box(m.annexGlass,gX,wy,0,.05,wh,Math.max(1,d-.72));
+          f.box(m.timberDark,gX+sx*.03,wy+wh*.5,0,.10,.11,Math.max(1,d-.64));
+          f.box(m.timberDark,gX+sx*.03,wy-wh*.5,0,.10,.10,Math.max(1,d-.64));
           if(!far){
             const nMul=Math.max(4,Math.round(d/1.45));
             for(let k=1;k<nMul;k++){
@@ -463,7 +465,7 @@ window.buildChiLin=function buildChiLin(detail){
       for(let i=0;i<=baysX;i++){
         const x=-hw+i*bw;
         f.col(m.graniteLight,x,.14,z,colR*1.42,.28);
-        f.col(m.timber,x,colH*.5+.1,z,colR,colH);
+        f.col(m.timber,x,colH*.5+.1,z,colR,colH,colCyl);
         if(addDougong&&!far){
           const wp=f.pt(x,dgBaseY,z);
           closeQueue.dougongs.push({x:wp.x,y:wp.y,z:wp.z,yaw:f.yaw+(sz<0?PI:0),scale:dougongScale});
@@ -544,7 +546,7 @@ window.buildChiLin=function buildChiLin(detail){
       for(let j=1;j<baysZ;j++){
         const z=-hd+j*bd;
         f.col(m.graniteLight,x,.14,z,colR*1.35,.28);
-        f.col(m.timber,x,colH*.5+.1,z,colR,colH);
+        f.col(m.timber,x,colH*.5+.1,z,colR,colH,colCyl);
       }
       f.box(m.timber,x,h-.28,0,.30,.32,d+colR*2.2);
       if(!cloisterInner){
@@ -615,7 +617,7 @@ window.buildChiLin=function buildChiLin(detail){
       const sz=zTop+dir*(i+.5)*stepD;
       f.box(m.steps,0,yBot+hStep*.5,sz,width,hStep,stepD+.03);
       if(!far){
-        f.box(m.graniteDark,0,topY-.035,sz+dir*(stepD*.5+.008),width,.055,.025);
+        f.box(m.graniteDark,0,topY-.035,sz+dir*(stepD*.5+.034),width,.052,.026);
       }
     }
     for(const s of [-1,1]){
@@ -629,7 +631,7 @@ window.buildChiLin=function buildChiLin(detail){
       if(railMat===m.granite){
         // Smooth sloped pierced granite balustrade & continuous stringer coping (57.jpg, 61.jpg, 02.jpg!)
         f.beam(m.graniteLight,v(sx,yTop+.92,zTop),v(sx,yBot+.92,zBot),.44,.22);
-        f.beam(m.balustrade,v(sx,yTop+.32,zTop),v(sx,yBot+.32,zBot),.38,.28);
+        f.beam(m.balustrade,v(sx,yTop+.36,zTop),v(sx,yBot+.36,zBot),.34,.28);
         for(let j=0;j<=segs;j++){
           const tz=mix(zTop,zBot,j/segs),ty=mix(yTop,yBot,j/segs);
           f.box(m.balustrade,sx,ty+.52,tz,.28,.86,.24);
@@ -710,18 +712,28 @@ window.buildChiLin=function buildChiLin(detail){
     fm.renderOrder=-2;
   }
 
-  // Front forecourt deck meeting Ping Qiao at Z = 79.95, Y = 5.34 m
-  box(arch,m.granite,0,Y_FORE*.5,73.7,26.0,Y_FORE,12.5);
-  box(arch,m.paving,0,Y_FORE-.04,73.7,25.6,.10,12.45);
-  box(arch,m.axisStrip,0,Y_FORE+.015,73.7,5.2,.04,12.4);
+  // Front forecourt deck meeting Ping Qiao at Z = 79.95, Y = 5.34 m — extends cleanly back to Z = 65.0 (seals ±10, 66.7 holes & embeds -0.18 m below Y=0!)
+  box(arch,m.granite,0,(Y_FORE-.23)*.5,72.475,26.0,Y_FORE+.13,14.95);
+  box(arch,m.paving,0,Y_FORE-.015,72.475,25.9,.05,14.90);
+  box(arch,m.axisStrip,0,Y_FORE+.025,73.7,5.2,.03,12.4);
   for(const s of [-1,1]){
-    // Clean continuous silver-grey granite Fung Tak Road retaining wall + crisp horizontal coping moldings (61.jpg, 62.jpg — NO blind recessed stairs!)
-    box(arch,m.granite,s*25.5,Y_FORE*.44,70.2,25.0,Y_FORE*.88,9.2);
-    box(arch,m.graniteLight,s*25.5,Y_FORE*.89,70.2,25.4,.24,9.5);
-    box(arch,m.graniteLight,s*25.5,Y_FORE*.48,74.85,25.2,.24,.20);
-    // Low stone parapet atop south terrace overlooking Fung Tak Road
-    stoneBalustrade(arch,s*13.4,74.6,s*37.6,74.6,Y_FORE*.90,.78,false);
-    stoneBalustrade(arch,s*12.7,67.6,s*12.7,79.6,Y_FORE,.92,false);
+    if(s>0){
+      // East Fung Tak Road retaining wall extending solidly back to Level 1 (Z = 65.0..74.8, embedded -0.18 m below Y=0!)
+      box(arch,m.granite,25.5,(Y_FORE*.88-.23)*.5,69.9,25.0,Y_FORE*.88+.13,9.8);
+      box(arch,m.graniteLight,25.5,Y_FORE*.89,69.9,25.4,.24,10.1);
+      box(arch,m.graniteLight,25.5,Y_FORE*.48,74.85,25.2,.24,.20);
+      stoneBalustrade(arch,13.4,74.6,37.6,74.6,Y_FORE*.90,.78,false);
+    }else{
+      // West Fung Tak Road retaining wall split cleanly around the Ping Qiao west-flank stair stairwell (ZERO z-fighting at Z=74.8 & ZERO gap at Z=65!)
+      box(arch,m.granite,-28.4,(Y_FORE*.88-.23)*.5,69.9,19.2,Y_FORE*.88+.13,9.8);
+      box(arch,m.graniteLight,-28.4,Y_FORE*.89,69.9,19.6,.24,10.1);
+      box(arch,m.graniteLight,-28.4,Y_FORE*.48,74.85,19.4,.24,.20);
+      // Solid granite terrace infill behind the Ping Qiao west stair landing (X = -18.8..-13.0, Z = 65.0..69.8)
+      box(arch,m.granite,-15.9,(Y_FORE*.88-.23)*.5,67.4,5.8,Y_FORE*.88+.13,4.8);
+      box(arch,m.graniteLight,-15.9,Y_FORE*.89,67.4,6.0,.24,5.0);
+      stoneBalustrade(arch,-19.0,74.6,-37.6,74.6,Y_FORE*.90,.78,false);
+    }
+    stoneBalustrade(arch,s*12.7,65.4,s*12.7,79.6,Y_FORE,.92,false);
     // Forecourt waisted grey-granite planter beds flanking central walkway (64.jpg, 51.jpg)
     for(const pz of [70.4,74.8,78.2]){
       box(arch,m.graniteDark,s*5.2,Y_FORE+.12,pz,2.78,.24,2.58);
@@ -735,8 +747,8 @@ window.buildChiLin=function buildChiLin(detail){
     if(far)col(arch,m.bronze,s*12.7,Y_FORE+2.74,79.3,.32,.86,smallCyl);
   }
   // Authentic Ping Qiao west-flank sloped granite-balustraded street staircase descending along bridge abutment (61.jpg, 57.jpg!)
-  box(arch,m.granite,-16.2,Y_FORE*.5,71.4,6.4,Y_FORE,3.2);
-  box(arch,m.paving,-16.2,Y_FORE-.04,71.4,6.2,.08,3.0);
+  box(arch,m.granite,-16.2,(Y_FORE-.23)*.5,71.4,6.4,Y_FORE+.13,3.2);
+  box(arch,m.paving,-16.2,Y_FORE-.015,71.4,6.2,.05,3.0);
   stairs(arch,-16.2,72.9,77.3,Y_FORE,.14,4.2,14,m.granite);
 
   // Photo-verified "蓮園" carved wooden board on left entrance granite pillar (66.jpg)
@@ -757,14 +769,14 @@ window.buildChiLin=function buildChiLin(detail){
   // =========================================================================
   const subH=Y_L1-.65;
   box(arch,m.granite,0,subH*.5,41.6,70.0,subH,47.2);
-  box(arch,m.graniteLight,0,Y_L1-.12,65.25,70.4,.24,.22);
-  for(const s of [-1,1])box(arch,m.graniteLight,s*35.1,Y_L1-.12,41.6,.22,.24,47.4);
+  box(arch,m.graniteLight,0,Y_L1-.08,65.31,70.4,.24,.22);
+  for(const s of [-1,1])box(arch,m.graniteLight,s*35.14,Y_L1-.08,41.6,.22,.24,47.4);
 
   const walkH=.65, walkY=subH+walkH*.5;
   box(arch,m.paving,-.1,walkY,41.6,9.6,walkH,47.2);
-  box(arch,m.axisStrip,-.1,Y_L1+.018,41.6,1.42,.036,44.4);
+  box(arch,m.axisStrip,-.1,Y_L1+.022,41.6,1.42,.034,44.4);
   box(arch,m.paving,0,walkY,41.5,70.0,walkH,5.4);
-  box(arch,m.axisStrip,0,Y_L1+.018,41.5,58.0,.036,1.22);
+  box(arch,m.axisStrip,0,Y_L1+.022,41.5,58.0,.034,1.22);
   box(arch,m.paving,0,walkY,23.9,70.0,walkH,11.8);
   box(arch,m.paving,0,walkY,59.25,70.0,walkH,11.9);
   box(arch,m.paving,-27.1,walkY,41.6,15.8,walkH,47.2);
@@ -854,8 +866,8 @@ window.buildChiLin=function buildChiLin(detail){
     closeQueue.plaques.push({x:s*32.82,y:Y_L1+3.35,z:41.5,yaw:s*PI*.5,w:1.90,h:.78,
       text:s<0?"西門":"東門",vertical:false,reverse:true,bg:"#18191b",ink:"#e8be56"});
     // Exterior granite terrace landing + smooth sloped stringer staircase (斜垂帶, 02.jpg, 03.jpg!) + solid terraced planter walls
-    box(arch,m.granite,s*36.2,Y_L1*.5,41.5,3.2,Y_L1,8.8);
-    box(arch,m.paving,s*36.2,Y_L1-.04,41.5,3.0,.08,8.6);
+    box(arch,m.granite,s*36.2,(Y_L1-.05)*.5,41.5,3.2,Y_L1-.05,8.8);
+    box(arch,m.paving,s*36.2,Y_L1-.015,41.5,3.0,.05,8.6);
     for(const dz of [-7.2,7.2]){
       box(arch,m.granite,s*37.4,1.10,41.5+dz,4.8,2.20,7.2);
       box(arch,m.graniteLight,s*37.4,2.24,41.5+dz,5.0,.14,7.4);
@@ -876,7 +888,7 @@ window.buildChiLin=function buildChiLin(detail){
           stF.box(m.granite,sx,.14+hw*.5,tz,.48,hw,(z1-z0)/(far?2:5)+.06);
         }
         stF.beam(m.graniteLight,v(sx,Y_L1+.52,z0),v(sx,.66,z1),.54,.54);
-        stF.beam(m.balustrade,v(sx,Y_L1+.18,z0),v(sx,.32,z1),.48,.44);
+        stF.beam(m.balustrade,v(sx,Y_L1+.24,z0),v(sx,.38,z1),.36,.36);
         stF.box(m.graniteLight,sx,Y_L1+.46,z0,.56,.88,.56);
         stF.box(m.graniteLight,sx,.54,z1,.56,.82,.56);
       }
@@ -895,7 +907,7 @@ window.buildChiLin=function buildChiLin(detail){
     wingF.box(m.timber,0,3.82,-3.6,10.4,.28,.30);
     for(const wx of [-4.4,0,4.4])for(const wz of [-3.4,3.4]){
       wingF.col(m.graniteLight,wx,.44,wz,.32,.24);
-      wingF.col(m.timber,wx,2.22,wz,.25,3.55);
+      wingF.col(m.timber,wx,2.22,wz,.25,3.55,colCyl);
     }
     wingF.box(m.timber,0,3.78,3.4,9.6,.34,.32);
     wingF.box(m.timberWarm,0,3.52,3.4,9.2,.14,.28);
@@ -908,11 +920,12 @@ window.buildChiLin=function buildChiLin(detail){
   // =========================================================================
   // LEVEL 2: MAIN TERRACE, HALL OF CELESTIAL KINGS (天王殿), BELL & DRUM TOWERS (Y = 8.80 m)
   // =========================================================================
-  box(arch,m.granite,0,Y_L2*.5,-3.2,74.0,Y_L2,43.0);
-  box(arch,m.graniteLight,0,Y_L2-.12,18.2,74.4,.26,.65);
-  for(const s of [-1,1])box(arch,m.graniteLight,s*37.1,Y_L2-.12,-3.2,.24,.26,43.2);
-  box(arch,m.paving,0,Y_L2-.04,-3.2,73.2,.10,42.4);
-  box(arch,m.axisStrip,0,Y_L2+.015,-9.5,1.55,.04,32.0);
+  box(arch,m.granite,0,(Y_L2-.05)*.5,-3.2,74.0,Y_L2-.05,43.0);
+  // Split Level 2 south coping around the central 16-step Tianwangdian staircase (X = -3.5..+3.5) so coping never overlaps stair treads!
+  for(const s of [-1,1])box(arch,m.graniteLight,s*20.35,Y_L2-.09,18.28,33.7,.26,.44);
+  for(const s of [-1,1])box(arch,m.graniteLight,s*37.12,Y_L2-.09,-3.2,.24,.26,43.2);
+  box(arch,m.paving,0,Y_L2-.015,-3.2,73.4,.05,42.4);
+  box(arch,m.axisStrip,0,Y_L2+.025,-9.5,1.55,.03,32.0);
   timberRail(localFrame(arch,0,Y_L2,17.85,0),-19.5,-3.7,0,0,1.02);
   timberRail(localFrame(arch,0,Y_L2,17.85,0),3.7,19.5,0,0,1.02);
 
@@ -937,7 +950,7 @@ window.buildChiLin=function buildChiLin(detail){
   porF.box(m.sanctuaryFloor,0,.04,0.4,7.4,.08,4.6);
   for(const sx of [-1,1]){
     porF.col(m.graniteLight,sx*2.65,.20,1.7,.34,.30);
-    porF.col(m.timber,sx*2.65,2.38,1.7,.25,4.55);
+    porF.col(m.timber,sx*2.65,2.38,1.7,.25,4.55,colCyl);
     if(!far){
       const wp=porF.pt(sx*2.65,3.96,1.7);
       closeQueue.dougongs.push({x:wp.x,y:wp.y,z:wp.z,yaw:0,scale:.78});
@@ -983,8 +996,8 @@ window.buildChiLin=function buildChiLin(detail){
   // =========================================================================
   // SECOND COURTYARD (中庭, Y = 8.80 m, Z = -24.5 .. 0.0 m)
   // =========================================================================
-  col(arch,m.darkSlate,0,Y_L2+.03,-10.5,2.75,.06,smallCyl);
-  col(arch,m.whiteStone,0,Y_L2+.18,-10.5,1.08,.30,smallCyl);
+  col(arch,m.darkSlate,0,Y_L2+.045,-10.5,2.75,.09,smallCyl);
+  col(arch,m.whiteStone,0,Y_L2+.21,-10.5,1.08,.30,smallCyl);
   if(far)col(arch,m.bronze,0,Y_L2+1.4,-10.5,.68,2.2);
   // Warm golden finial orb crowning the open lotus calyx of the courtyard bronze censer (19.jpg!)
   closeQueue.lanternGlows.push({x:0,y:Y_L2+3.02,z:-10.5,r:.20,h:.24,isCenserOrb:true});
@@ -1017,11 +1030,17 @@ window.buildChiLin=function buildChiLin(detail){
   }
 
   // HALL OF GUANYIN (觀音殿, West) & HALL OF MEDICINE BUDDHA (藥師殿, East) — real recessed interior cavity (42.jpg!)
+  // Seal the west side-terrace recess north of Guanyin Hall (X = -37.3..-21.7, Z = -33.6..-24.4) flush at Level 2 (ZERO background hole from west/top!)
+  box(arch,m.granite,-29.5,(Y_L2-.05)*.5,-29.0,15.6,Y_L2-.05,9.2);
+  box(arch,m.graniteLight,-37.38,Y_L2-.09,-29.0,.24,.26,9.4);
+  box(arch,m.graniteLight,-37.35,Y_L2*.48,-29.0,.22,.22,9.3);
+  box(arch,m.paving,-29.5,Y_L2-.015,-29.0,15.2,.05,9.0);
+  stoneBalustrade(arch,-37.0,-33.2,-37.0,-24.6,Y_L2,.82,false);
   for(const s of [-1,1]){
     const shF=localFrame(arch,s*24.1,Y_L2+.75,-11.8,-s*PI*.5);
-    shF.box(m.granite,0,-.38,0,20.2,.76,16.2);
-    shF.box(m.graniteLight,0,-.02,0,20.6,.14,16.6);
-    shF.box(m.sanctuaryFloor,0,.04,0,17.8,.06,13.2);
+    shF.box(m.granite,0,-.405,0,20.2,.71,16.2);
+    shF.box(m.graniteLight,0,-.04,0,20.6,.12,16.6);
+    shF.box(m.sanctuaryFloor,0,.04,0,17.8,.04,13.2);
     timberHallBody(shF,18.2,13.6,4.85,5,3,{openBays:[2],colR:.24,dougongScale:.88,curtainDoors:true,deepOpen:!far});
     // Recessed dark-timber sanctuary interior behind central doorway (replaces flat black box!)
     if(!far){
@@ -1032,8 +1051,8 @@ window.buildChiLin=function buildChiLin(detail){
       shF.col(m.gold,0,1.75,-2.2,.46,1.35,smallCyl);
     }
     tangRoof(shF,22.4,18.2,5.02,3.45,{kind:"xieshan",ridgeRatio:.58,flare:.46});
-    const stepX=s*(24.1-9.2);
-    box(arch,m.steps,stepX,Y_L2+.38,-11.8,2.2,.75,4.8);
+    const stepX=s*(24.1-9.45);
+    box(arch,m.steps,stepX,Y_L2+.36,-11.8,2.2,.72,4.8);
     if(s<0){
       closeQueue.plaques.push({x:s*(24.1-7.08),y:Y_L2+4.22,z:-11.8,yaw:-s*PI*.5,w:.92,h:1.72,
         text:"觀音殿",vertical:true,reverse:false,bg:"#18191b",ink:"#ecc25c"});
@@ -1046,9 +1065,9 @@ window.buildChiLin=function buildChiLin(detail){
   // =========================================================================
   // LEVEL 3: HALL OF SAKYAMUNI (大雄殿, Y = 10.60 m) — SINGLE-EAVE WUDIAN HIP ROOF (單檐廡殿頂)
   // =========================================================================
-  box(arch,m.granite,0,Y_L3*.5,-38.0,44.0,Y_L3,33.0);
-  box(arch,m.graniteLight,0,Y_L3-.10,-38.0,44.6,.24,33.6);
-  box(arch,m.paving,0,Y_L3-.03,-38.0,43.6,.08,32.6);
+  box(arch,m.granite,0,(Y_L3-.08)*.5,-38.0,44.0,Y_L3-.08,33.0);
+  box(arch,m.graniteLight,0,Y_L3-.15,-38.0,44.6,.24,33.6);
+  box(arch,m.paving,0,Y_L3-.005,-38.0,43.6,.04,32.6);
   timberRail(localFrame(arch,0,Y_L3,-21.75,0),-21.5,-4.2,0,0,1.02);
   timberRail(localFrame(arch,0,Y_L3,-21.75,0),4.2,21.5,0,0,1.02);
   stairs(arch,0,-21.6,-17.8,Y_L3,Y_L2,7.8,11,m.timberWarm);
@@ -1075,14 +1094,17 @@ window.buildChiLin=function buildChiLin(detail){
   // Trimmed east edge to X = +38.0 m so Chi Lin Drive brick footpath & kerb run uninterrupted along +X!
   // Horizontal stringcourses & stepped base planters break up tall north/east cliffs (Findings #16, #19, #20!)
   // =========================================================================
-  box(arch,m.granite,0,Y_L4*.5,-63.5,76.0,Y_L4,31.0);
-  box(arch,m.graniteLight,0,Y_L4-.12,-79.05,76.4,.28,.24);
+  box(arch,m.granite,0,(Y_L4-.05)*.5,-63.5,76.0,Y_L4-.05,31.0);
+  box(arch,m.graniteLight,0,Y_L4-.09,-79.12,76.4,.28,.24);
   box(arch,m.graniteLight,0,Y_L4*.66,-79.08,76.3,.22,.24);
   box(arch,m.graniteLight,0,Y_L4*.34,-79.08,76.3,.22,.24);
-  // Stepped low granite planter shelf along north cliff foot (softens 10 m cliff height, Finding #20)
-  box(arch,m.granite,0,1.15,-79.9,74.0,2.30,1.6);
-  box(arch,m.graniteLight,0,2.34,-79.9,74.4,.14,1.8);
-  box(arch,m.paving,0,Y_L4-.04,-63.5,75.0,.10,30.0);
+  // Stepped low granite planter trough along north cliff foot with raised lush mondo-grass planting bank visible from 30° street & near views (F[25]!)
+  box(arch,m.granite,0,1.08,-79.9,74.0,2.16,1.6);
+  box(arch,m.graniteLight,0,2.28,-80.66,74.4,.24,.24);
+  for(const s of [-1,1])box(arch,m.graniteLight,s*37.06,2.28,-79.9,.26,.24,1.72);
+  box(arch,m.soil,0,2.24,-79.88,73.6,.12,1.34);
+  box(arch,m.moss,0,2.40,-79.92,73.5,.22,1.28);
+  box(arch,m.paving,0,Y_L4-.015,-63.5,75.0,.05,30.0);
 
   const libF=localFrame(arch,0,Y_L4,-68.3,0);
   timberHallBody(libF,32.0,14.2,4.25,7,3,{openBays:[3],colR:.23,plasterSides:true,dougongScale:.84});
@@ -1092,7 +1114,7 @@ window.buildChiLin=function buildChiLin(detail){
 
   for(const [cz,w,d,h] of [[-41.6,15.6,15.6,4.8],[-60.8,15.6,11.6,5.2]]){
     const wf=localFrame(arch,-29.6,Y_L3,cz,0);
-    wf.box(m.granite,0,-(Y_L3*.5),0,w+1.2,Y_L3,d+1.4);
+    wf.box(m.granite,0,-(Y_L3+.05)*.5,0,w+1.2,Y_L3-.05,d+1.4);
     wf.box(m.graniteLight,0,-.12,0,w+1.6,.26,d+1.8);
     wf.box(m.graniteLight,0,-Y_L3*.48,0,w+1.5,.22,d+1.6);
     timberHallBody(wf,w-1.2,d-1.2,h,4,3,{openBays:[],colR:.20,plasterAll:true,addDougong:false});
@@ -1101,7 +1123,7 @@ window.buildChiLin=function buildChiLin(detail){
 
   // East Dormitory aligned cleanly to east podium line X = +38.0 m (exposing full Chi Lin Drive brick walk & kerb!)
   const dmF=localFrame(arch,30.2,Y_L3,-45.3,PI*.5);
-  dmF.box(m.granite,0,-(Y_L3*.5),0,43.0,Y_L3,15.6);
+  dmF.box(m.granite,0,-(Y_L3+.05)*.5,0,43.0,Y_L3-.05,15.6);
   dmF.box(m.graniteLight,0,-.12,0,43.4,.26,16.0);
   dmF.box(m.graniteLight,0,-Y_L3*.36,0,43.3,.22,15.9);
   dmF.box(m.graniteLight,0,-Y_L3*.68,0,43.3,.22,15.9);

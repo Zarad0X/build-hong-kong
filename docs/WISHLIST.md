@@ -13,7 +13,7 @@ The famous outlying landmarks are mostly built or being built (see the last sect
 
 ## Some suggestions
 
-**Central and Sheung Wan, between the existing towers** · 國際金融中心一期 One IFC · 四季酒店 Four Seasons Hotel Hong Kong · 友邦金融中心 AIA Central · 恒生銀行總行大廈 Hang Seng Bank Headquarters · 花旗銀行廣場 Citibank Plaza · 信德中心 Shun Tak Centre · 上環市政大廈 Sheung Wan Municipal Services Building · 嘉咸街街市 Graham Street Market · 砵典乍街石板街 Pottinger Street · the Des Voeux Road Central tram street between Exchange Square and Western Market
+**Central and Sheung Wan, between the existing towers** · 友邦金融中心 AIA Central · 花旗銀行廣場 Citibank Plaza · 信德中心 Shun Tak Centre · 上環市政大廈 Sheung Wan Municipal Services Building · 嘉咸街街市 Graham Street Market · 砵典乍街石板街 Pottinger Street · the Des Voeux Road Central tram street between Exchange Square and Western Market
 
 **Admiralty** · 太古廣場 Pacific Place · 遠東金融中心 Far East Finance Centre · 美國銀行中心 Bank of America Tower · 金鐘道政府合署 Queensway Government Offices · 海富中心 Admiralty Centre · 香港公園 Hong Kong Park
 
@@ -21,7 +21,7 @@ The famous outlying landmarks are mostly built or being built (see the last sect
 
 **Causeway Bay, around Victoria Park and DONKI** · 希慎廣場 Hysan Place · 利園 Lee Garden · 世貿中心 World Trade Centre · 怡和午炮 Noonday Gun · 銅鑼灣避風塘 Causeway Bay Typhoon Shelter · 銅鑼灣天后廟 Tin Hau Temple · 維多利亞公園 the rest of Victoria Park · 渣甸坊 Jardine's Crescent
 
-**Tsim Sha Tsui, around the harbourfront, the Peninsula and Chungking Mansions** · 海運大廈及海港城 Ocean Terminal and Harbour City · 香港天文台總部 Hong Kong Observatory headquarters · 聖安德烈堂 St Andrew's Church · 九龍公園 Kowloon Park · 香港歷史博物館 Hong Kong Museum of History · 美麗華廣場 Mira Place · 國際廣場 iSQUARE · 海防道臨時街市 Haiphong Road Temporary Market · a block of Nathan Road with its street wall
+**Tsim Sha Tsui, around the harbourfront, the Peninsula and Chungking Mansions** · 海港城 Harbour City · 香港天文台總部 Hong Kong Observatory headquarters · 聖安德烈堂 St Andrew's Church · 九龍公園 Kowloon Park · 香港歷史博物館 Hong Kong Museum of History · 美麗華廣場 Mira Place · 國際廣場 iSQUARE · 海防道臨時街市 Haiphong Road Temporary Market · a block of Nathan Road with its street wall
 
 **Yau Ma Tei and Mong Kok, around the Broadway Cinematheque and the old police station** · 油麻地果欄 Yau Ma Tei Fruit Market · 油麻地天后廟及榕樹頭 Tin Hau Temple and Public Square Street · 女人街（通菜街南段） Ladies' Market · 花園街 Fa Yuen Street · 西洋菜南街 Sai Yeung Choi Street South · 信和中心 Sino Centre · 花墟道 Flower Market Road · 園圃街雀鳥花園 Yuen Po Street Bird Garden
 
@@ -37,7 +37,7 @@ So that two people do not build the same place. Check the [open pull requests](h
 
 **Wan Chai, Causeway Bay and the east** · 舊灣仔郵政局 · 藍屋建築群 · 利東街 · 跑馬地馬場 · 香港中央圖書館 · 香港大球場 · 銅鑼灣崇光百貨 · 勵德邨 · 時代廣場 · 春秧街電車街市
 
-**Kowloon** · 金魚街 · 廟街牌樓 · 油麻地戲院及紅磚屋 · 香港西九龍站 · 香港科學館 · 理大賽馬會創新樓 · 九龍寨城公園 · 志蓮淨苑 · 啟德郵輪碼頭 · 獅子山 · 南山邨 · 饒宗頤文化館
+**Kowloon** · 金魚街 · 廟街牌樓 · 香港西九龍站 · 香港科學館 · 理大賽馬會創新樓 · 九龍寨城公園 · 志蓮淨苑 · 啟德郵輪碼頭 · 獅子山 · 南山邨 · 饒宗頤文化館
 
 **New Territories, the islands and the south side** · 香港科技大學 · 香港中文大學 · 香港國際機場一號客運大樓 · 沙田車公廟 · 慈山寺 · 香港科學園 · 昂坪 360 · 寶蓮禪寺 · 昂船洲大橋 · 汀九橋 · 長洲海傍 · 沙田馬場 · 萬佛寺 · 淺水灣影灣園 · 美利樓 · 海洋公園 · 鶴咀燈塔 · 伯大尼修院
 

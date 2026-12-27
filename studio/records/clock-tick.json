@@ -21,7 +21,7 @@
       "outcome": "pass",
       "result": "23 時 59 分到翌日零時三檔更新通過，沒有持續動畫。",
       "evidence": [
-        "studio/tools/trio/minute.cjs",
+        "https://github.com/Zarad0X/build-hong-kong/blob/baf7103cc0f110a4b6464b2baf06f8d2374827a9/studio/tools/trio/minute.cjs",
         "src/map-batching.js",
         "src/landmarks/clock/clock.js",
         "src/app.js"

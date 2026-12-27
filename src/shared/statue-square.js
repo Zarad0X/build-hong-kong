@@ -16,6 +16,8 @@ window.buildPedderFrontages=(kit,onMap=false)=>{
   for(const [a,b,y] of [[[80.99,300.42],[93.29,303.86],9.95],[[38.31,219.98],[32.35,241.7],6.79]]){
     gallery(g,local(a),local(b),y,4.1,stone,trim,grey);
   }
+  // On the map the district draws this walkway (src/districts/ground/walkways.js).
+  if(onMap)return;
   // Pick up the southern end of Exchange Square's existing covered span.
   // Keep its 8.2 m datum through to the Chater House portal.
   kit.walk(g,[[79.52,91.45],[71.76,103.76],[35.98,160.23],[33.42,168.36]].map(local),8.2,5,stone,iron,trim);

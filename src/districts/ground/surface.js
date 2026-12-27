@@ -5,7 +5,7 @@
 // on OpenStreetMap. Everything lies flat and is painted in order, later over earlier, by a shader that
 // works in metres: asphalt with wheel tracks and patches, slabs, brick, grass, water. Road decks above
 // the street are separate solid parts. Nothing here can be clicked.
-window.buildStreetGround=function(id,{box,fade=70,deck=6.2}={}){
+window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),deck=6.2}={}){
   const T=window.THREE,D=window.HK_GROUND_DATA[id],root=new T.Group();
   const KIND={water:0,paving:1,brick:2,grass:3,earth:4,asphalt:5,kerb:6,road:7,island:8,zebra:9};
   const sheet=()=>({pos:[],road:[],kind:[],index:[]});
@@ -86,9 +86,11 @@ window.buildStreetGround=function(id,{box,fade=70,deck=6.2}={}){
   }
   const span=c=>Math.max(...c.map(p=>p[0]))-Math.min(...c.map(p=>p[0]));
   chains.sort((a,b)=>span(b)-span(a));
-  const land=metres(chains[0].flat());land.push(new T.Vector2(land.at(-1).x,z1),new T.Vector2(land[0].x,z1));
+  // An area away from the harbour has no shore: all of it is land.
+  const land=chains.length?metres(chains[0].flat()):[new T.Vector2(x0,z0),new T.Vector2(x1,z0)];land.push(new T.Vector2(land.at(-1).x,z1),new T.Vector2(land[0].x,z1));
+  const {paving="paving"}=window.HK_STREETS?.find(s=>s.id===id)??{};
   for(const c of chains.slice(1))if(c.length>3)area(metres((c[0].join()===c.at(-1).join()?c.slice(1):c).flat()),"paving");
-  area(land,"paving");
+  area(land,paving);
   for(const want of ["earth","brick","asphalt","grass"])for(const [kind,list] of D.areas)if(kind===want&&want!=="grass")area(metres(list),kind);
   // Trees that stand close together on paving share a planted bed.
   const crowns=(window.HK_STREET_TREES?.[id]??[]).map(([x,z,r])=>[x/10,z/10,r/10]);

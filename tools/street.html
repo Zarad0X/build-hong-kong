@@ -38,10 +38,11 @@ let last=performance.now();requestAnimationFrame(function frame(now){
 });
 window.done=(async()=>{
   const failed=[],K=111195*Math.cos(street.coordinates[1]*Math.PI/180);
-  await HK_LOADER.loadProps(street.props,"close");await HK_LOADER.files([...street.scripts,...street.planting]);
-  const parts=[buildStreetGround(street.id,{box:street.box}),buildStreetBlocks(street.id),...(window.buildWalkways?[buildWalkways(street.id,{box:street.box})]:[])];
+  const planting=street.planting??[];
+  await HK_LOADER.loadProps(street.props??[],"close");await HK_LOADER.files([...street.scripts,...planting]);
+  const parts=[buildStreetGround(street.id,{box:street.box}),buildStreetBlocks(street.id),...(window.HK_WALKWAYS?.[street.id]?[buildWalkways(street.id,{box:street.box})]:[])];
   for(const o of parts){o.userData.show?.(1);if(o.userData.eye)eyes.push(o.userData.eye);scene.add(o);}
-  trees=buildStreetTrees(street.id);scene.add(trees);dirty=9;
+  if(planting.length){trees=buildStreetTrees(street.id);scene.add(trees);}dirty=9;
   // Landmarks a camera stands near come in their close form, the rest of the area in the distant one.
   const spots=names.map(n=>SPEC.views[n]).flatMap(v=>[v.eye,v.to]),[west,north,east,south]=street.box;
   for(const l of HK_LANDMARKS){

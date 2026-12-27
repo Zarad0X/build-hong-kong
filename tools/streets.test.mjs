@@ -54,6 +54,12 @@ test("the ordinary buildings and street trees of each surface build, and leave t
       const spot=(s,d)=>[own.origin[0]+s*own.along[0]+d*own.along[1],own.origin[1]+s*own.along[1]-d*own.along[0]];
       for(const [a,b,c,d] of own.cuts){const ends=[spot(a,b),spot(c,d)];assert(data.some(([,foot,,,,,,,rings])=>foot===0&&rings.some(r=>ends.every(e=>r.some((v,i)=>i%2===0&&Math.hypot(v/10-e[0],r[i+1]/10-e[1])<.2)))),`${id}: no wall from ${a}, ${b} to ${c}, ${d}`);}
       assert(new T.Box3().setFromObject(fronts).min.y>=-.01);
+      // Every sign lies on the painted sheet, and the sheet makes room for more of them at the same sharpness.
+      const signs=o=>o.children.find(m=>m.name==="street-signs").geometry.attributes.uv.array,scale=uv=>uv[2]-uv[0];
+      assert(signs(fronts).every(v=>v>=0&&v<=1));
+      const make=own.make;let first;own.make=({front})=>{const f=front(0,0,20,0);for(let i=0;i<700;i++)f.sign(0,2.4,i,i+.9,{ground:"112233"});};
+      const many=ctx.buildStreetFronts(id,new T.Vector3(),{value:1});own.make=({front})=>front(0,0,20,0).sign(0,2.4,0,.9,{ground:"112233"});first=signs(ctx.buildStreetFronts(id,new T.Vector3(),{value:1}));own.make=make;
+      assert(many.userData.sheet.height>2048&&signs(many).every(v=>v>=0&&v<=1));assert.equal(scale(signs(many)),scale(first));
     }
     const size=new T.Box3().setFromObject(city);assert(size.min.y>=-.01&&size.min.x>box[0]-40&&size.max.x<box[2]+40);
     // Every wall faces away from its building: a step along the normal leaves the outline.

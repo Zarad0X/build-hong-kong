@@ -1,0 +1,80 @@
+{
+ "status": "draft",
+ "sources": [
+  {
+   "label": "中庭仰望實景（2024）",
+   "url": "https://commons.wikimedia.org/wiki/File:Monster_Building_courtyard_upward_view_Quarry_Bay_Hong_Kong_2024_dllu.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "海山樓西庭院仰望（2024）",
+   "url": "https://commons.wikimedia.org/wiki/File:Montane_Mansion_courtyard_upward_view_Quarry_Bay_Hong_Kong_2024_dllu.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "益昌中庭平台與通風井（2018）",
+   "url": "https://commons.wikimedia.org/wiki/File:Yick_Cheong_Building_Podium_201803.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "英皇道東段與東匯坊轉角（2022）",
+   "url": "https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part1.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "英皇道西段與海景樓立面（2022）",
+   "url": "https://commons.wikimedia.org/wiki/File:Yick_Cheong_and_Yick_Fat_Building_2022_07_part2.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "中庭階梯與彩色凸窗立面（2015）",
+   "url": "https://commons.wikimedia.org/wiki/File:Yick_Cheong_Building_and_Yick_Fat_Building._Aug._2015.A.JPG",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "祐民街金峰靚靚粥麵（2024）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_03.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "祐民街街景與豐達西藥房（2024）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_04.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "祐民街凱運裝修與 New Asia Mart（2024）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_11.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "祐民街 Salon 與祐民五金漆油（2024）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_12.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "祐民街大業特色粉麵茶餐廳（2024）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E7%A5%90%E6%B0%91%E8%A1%97_Yau_Man_Street_November_2024_R12S_20.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "地政總署數碼正射影像",
+   "url": "https://portal.csdi.gov.hk/",
+   "kind": "map"
+  },
+  {
+   "label": "五座連體建築輪廓（OSM way 296725043 等）",
+   "url": "https://www.openstreetmap.org/way/296725043",
+   "kind": "map"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": [
+  "https://commons.wikimedia.org/wiki/File:%E6%80%AA%E7%8D%B8%E5%A4%A7%E5%BB%88%E5%B9%B3%E5%8F%B0,_2020.08.22.jpg",
+  "https://commons.wikimedia.org/wiki/File:Fook_Cheong_Building_201803.jpg",
+  "https://commons.wikimedia.org/wiki/File:HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E8%8B%B1%E7%9A%87%E9%81%93_King%27s_Road_building_facades_16pm_April_2020_SSG_24.jpg",
+  "https://commons.wikimedia.org/wiki/File:Yick_Cheong_Building_and_Yick_Fat_Building._Aug._2015.C.JPG",
+  "https://commons.wikimedia.org/wiki/File:Montane_Mansion_Lobby_2018.jpg",
+  "https://commons.wikimedia.org/wiki/File:Yick_Fat_Building_Lobby_2018.jpg",
+  "https://commons.wikimedia.org/wiki/File:Montane_Mansion_(Hong_Kong)_Pixel_2_Nightsight_-_Flickr_-_Studio_Incendo.jpg"
+ ]
+}

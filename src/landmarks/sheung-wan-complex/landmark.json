@@ -1,0 +1,82 @@
+{
+  "id": "sheung-wan-complex",
+  "name": "上環市政大廈",
+  "english": "Sheung Wan Municipal Services Building",
+  "district": "上環",
+  "year": 1989,
+  "builder": "buildSheungWanComplex",
+  "order": 1028,
+  "coordinates": [
+    114.1497555,
+    22.2861756
+  ],
+  "heading": 33.56,
+  "height": 80,
+  "breadth": 62,
+  "shape": "四座圓角塔夾着四面白色三角格架，格架後是深色玻璃；低層是一圈圈圓角瓷磚腰帶，掛着市政大廈、熟食中心和街市的灰色立體字。",
+  "credit": "建築署設計 · 1989 年 12 月 19 日啟用 · 皇后大道中 345 號",
+  "sources": [
+    [
+      "OpenStreetMap 輪廓（way/969249297）",
+      "https://www.openstreetmap.org/way/969249297"
+    ],
+    [
+      "地政總署建築物記錄（公開轉載）",
+      "https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71"
+    ],
+    [
+      "維基共享資源：上環市政大廈照片",
+      "https://commons.wikimedia.org/wiki/Category:Sheung_Wan_Municipal_Services_Building"
+    ],
+    [
+      "維基百科：上環市政大廈",
+      "https://zh.wikipedia.org/wiki/%E4%B8%8A%E7%92%B0%E5%B8%82%E6%94%BF%E5%A4%A7%E5%BB%88"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "整幢"
+    ],
+    [
+      "street",
+      "皇后大道中"
+    ],
+    [
+      "market",
+      "文咸東街街市門"
+    ],
+    [
+      "lattice",
+      "三角格架"
+    ],
+    [
+      "morrison",
+      "摩利臣街"
+    ],
+    [
+      "civic",
+      "文娛中心入口"
+    ],
+    [
+      "roof",
+      "屋頂"
+    ]
+  ],
+  "scenery": [],
+  "props": [
+    "weather",
+    "rooms",
+    "roadside"
+  ],
+  "shadows": true,
+  "closeUp": [
+    62,
+    34,
+    80
+  ],
+  "azimuth": 0.55,
+  "focusZoom": 17.4,
+  "pinBearing": 20,
+  "color": "#d9d4c8"
+}

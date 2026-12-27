@@ -3,8 +3,8 @@
 //
 // Each landmark is one folder, src/landmarks/<id>/:
 //   landmark.json   the register entry (name, position, views, sources, builder, ...)
-//   sources.json, sources.md, about.md   research and notes, gathered into the shared indexes by
-//                   tools/research-index.mjs; never loaded by the page
+//   sources.json, sources.md, about.md   older notes on sources, never loaded by the page; new landmarks keep
+//                   these in landmark.json and studio/landmarks/<id>.md
 //   *.js            scripts the distant map model needs; loaded when the landmark comes into view
 //   close/*.js      scripts only the close exterior and the viewer need; loaded on demand
 // Nothing outside that folder needs editing to add a landmark. The page receives the
@@ -81,16 +81,21 @@ export async function loadRegistry(){
 
 // The script the page loads as registry.js. `rewrite` lets the build swap each
 // landmark's script list for its bundled chunks; `props` does the same for the prop kinds.
-export function registryScript(places,rewrite=place=>place.scripts,props=places.props??{}){
+export function registryScript(places,rewrite=place=>place.scripts,props=places.props??{},kai=null){
   const entries=places.map(place=>({...place,scripts:rewrite(place)}));
   return `// Generated from src/landmarks/*/landmark.json. Do not edit; it is not a file in the repository.\n`+
-    `window.HK_LANDMARKS=${JSON.stringify(entries)};\nwindow.HK_PROP_SCRIPTS=${JSON.stringify(props)};\n`;
+    `window.HK_LANDMARKS=${JSON.stringify(entries)};\nwindow.HK_PROP_SCRIPTS=${JSON.stringify(props)};\n`+
+    (kai?`window.HK_KAI=${JSON.stringify(kai)};\n`:"");
 }
 
+async function devRegistry(){
+  const {kaiFile,kaiUse}=await import("./fonts.mjs"),places=await loadRegistry();
+  return registryScript(places,undefined,undefined,{url:kaiFile,ids:(await kaiUse(places)).ids});
+}
 // Extra routes for the local server: registry.js is assembled on each request,
 // so a new or edited landmark folder shows up on reload.
 export const atlasRoutes={
-  "/registry.js":async()=>({type:"text/javascript; charset=utf-8",body:registryScript(await loadRegistry())}),
+  "/registry.js":async()=>({type:"text/javascript; charset=utf-8",body:await devRegistry()}),
 };
 
 const point=value=>Array.isArray(value)&&value.length>=5&&value.length<=6&&value.every(number);
@@ -145,7 +150,7 @@ export async function lintRegistry(only){
     seen.add(id);
     if(only&&only!==id) continue;
     for(const field of ["name","english","district","shape","credit"]) if(!text(place[field])) fail(`"${field}" is missing.`);
-    if(!number(place.year)) fail(`"year" must be a number.`);
+    if(place.year!==null&&!number(place.year)) fail(`"year" must be a number, or null when no source gives it.`);
     if(!number(place.order)) fail(`"order" must be a number. It sets the place in the catalogue; npm run new picks the next free one.`);
     const [lng,lat]=Array.isArray(place.coordinates)?place.coordinates:[];
     if(!number(lng)||!number(lat)) fail(`"coordinates" must be [longitude, latitude].`);
@@ -153,6 +158,9 @@ export async function lintRegistry(only){
     for(const field of ["heading","azimuth","pinBearing"]) if(!number(place[field])) fail(`"${field}" must be a number.`);
     for(const field of ["height","breadth"]) if(!number(place[field])||place[field]<=0) fail(`"${field}" must be a positive number of metres.`);
     if(!number(place.focusZoom)||place.focusZoom<10.6||place.focusZoom>20.5) fail(`"focusZoom" must be a map zoom between 10.6 and 20.5.`);
+    const metres=(value,count)=>Array.isArray(value)&&value.length===count&&value.every(number);
+    if(place.focusFrom!==undefined&&!(metres(place.focusFrom?.eye,3)&&place.focusFrom.eye[2]>=5&&metres(place.focusFrom?.look,2)))
+      fail(`"focusFrom" must be {"eye": [x, z, height above the street, at least 5], "look": [x, z]} in the landmark's own metres.`);
     if(!Array.isArray(place.sources)||!place.sources.length) warn("no sources listed. Add links to what the model was built from.");
     else for(const entry of place.sources)
       if(!Array.isArray(entry)||!text(entry[0])||!/^https?:\/\//.test(entry[1]??"")) fail(`each source must be ["label", "https://…"].`);

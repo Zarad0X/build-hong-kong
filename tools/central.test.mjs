@@ -52,7 +52,7 @@ test("Pedder Street links line up in both frames and meet the existing Exchange 
     kit.walk=(_,path,height)=>walks.push({path,height});
     return kit;
   };
-  ctx.buildLandmark("map");
+  ctx.buildLandmark("map");const mapWalks=walks.length;
   ctx.buildExchange("map");
   for(const [i,[from,to]] of [
     [[2.82,270.31],[22.16,254.61]],[[38.89,317.3],[58,303.16]],
@@ -68,7 +68,10 @@ test("Pedder Street links line up in both frames and meet the existing Exchange 
       assert(Math.hypot(x-point[0],z-point[1])<.25,"bridge "+i+" misses facade");
     }
   }
-  const [x,z]=toDistrict(walks[0].path[0]);
+  // On the map the walkway along Connaught Place is the district's own (walkways.js); in the Central view the two halves meet.
+  assert.equal(mapWalks,0);walks.length=0;
+  ctx.buildPedderFrontages(ctx.makeLandmarkParts("landmark","district"));ctx.buildExchange("district");
+  const [x,z]=walks[0].path[0];
   assert(walks.slice(1).some(w=>w.height===walks[0].height&&w.path.some(([u,v])=>Math.hypot(x-u,z-v)<.25)));
 });
 

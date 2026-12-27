@@ -19,8 +19,6 @@
   const waterfront=window.tstSite,central=window.centralSite,districts=[waterfront,central];
   // Viewer views that show lighting rather than daylight: the stage darkens for these.
   const previewViews=["media","night","show"];
-  // Views that never cast shadows, whatever the landmark's viewerLight says.
-  const unshadowedViews=["media","arthouse","tickets","marquee","night","show","ride","portal","departure","arrival"];
     const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const element=(tag,className,text)=>{
     const node=document.createElement(tag);
@@ -52,16 +50,6 @@
   // Viewer buttons come from `views` in landmark.json (a district carries its own). Camera settings for each id come from the model's detailViews.
   const viewsOf=place=>place.views??[];
 
-  function lighting(scene) {
-    scene.add(new T.HemisphereLight(0xd8edff,0x717f86,2.45));
-    const key=new T.DirectionalLight(0xffead0,2.3);
-    key.position.set(-100,230,170);
-    const rim=new T.DirectionalLight(0xb5e1ff,1.5);
-    rim.position.set(135,190,-100);
-    scene.add(key,rim);
-    return key;
-  }
-
   function makeCatalog() {
     document.getElementById("landmark-count").textContent=`${landmarks.length} 座`;
     const list=document.getElementById("places");
@@ -81,7 +69,7 @@
       const labels=element("span");
       labels.append(element("span","place-name",place.short||place.name),
                     element("span","place-subtitle",place.english));
-      button.append(thumbnail,labels,element("span","place-year",String(place.year)));
+      button.append(thumbnail,labels,element("span","place-year",String(place.year??"—")));
       button.addEventListener("click",()=>{
         select(place.id);
         if(!ready) openInspector(button);
@@ -138,7 +126,7 @@
     detail.hidden=!place;
     if(touched) writeLink();
     if(!place) return;
-    document.getElementById("detail-meta").textContent=`${place.district} · ${place.year}`;
+    document.getElementById("detail-meta").textContent=`${place.district} · ${place.year??"年份未核實"}`;
     document.getElementById("detail-name").textContent=place.name;
     document.getElementById("detail-shape").textContent=place.shape;
   }
@@ -148,16 +136,33 @@
     showDetails(place);
     if(!ready) return;
     endTour();
+    const street=is3D&&place.focusFrom?fromStreet(place):null;
     map.flyTo({
       center:place.pinCoordinates??place.coordinates,
       zoom:smallScreen()?place.focusZoom-.34:place.focusZoom,
       pitch:is3D?(place.focusPitch??50):0,
       bearing:is3D?place.pinBearing:0,
-      offset:[0,Math.min(100,map.getContainer().clientHeight*.16)],
+      offset:street?[0,0]:[0,Math.min(100,map.getContainer().clientHeight*.16)],
       padding:{top:0,right:0,bottom:0,left:0},
       duration:duration(975),
-      essential:false
+      essential:false,
+      ...street
     });
+  }
+
+  // Metres in the landmark's own frame (x along the front, z towards the street) to a place on the map.
+  function localPoint(place,x,z){
+    const pt=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates),unit=pt.meterInMercatorCoordinateUnits();
+    const offset=vector(x,0,z).applyAxisAngle(vector(0,1,0),-T.MathUtils.degToRad(place.heading));
+    pt.x+=offset.x*unit;pt.y+=offset.z*unit;
+    return pt.toLngLat();
+  }
+  // In a narrow street the usual view from above meets the roof across the road. `focusFrom` puts the eye
+  // at a point over the street instead, and at the same point whatever the size of the screen.
+  function fromStreet(place){
+    const {eye:[x,z,height],look}=place.focusFrom,ahead=height*Math.tan(T.MathUtils.degToRad(66));
+    const reach=ahead/Math.hypot(look[0]-x,look[1]-z);
+    return map.calculateCameraOptionsFromTo(localPoint(place,x,z),height,localPoint(place,x+(look[0]-x)*reach,z+(look[1]-z)*reach),0);
   }
 
   // The overview is always the harbour: Yau Tsim Mong and the north shore of the island.
@@ -226,7 +231,7 @@
     const candidates=[];
     // Forecourts and street scenery are visible but are not building targets.
     const landscape=new Set();
-    lighting(scene);
+    window.HK_STUDIO_LIGHT.lamps(scene);
     // A landmark can also list its own non-clickable groups as `scenery` in landmark.json.
     for(const place of landmarks) for(const name of place.scenery??[]) landscape.add(name);
     const isScenery=name=>landscape.has(name);
@@ -235,7 +240,23 @@
     // How many landmarks may show their close exterior at once. Several towers fill the screen in a
     // dense district; a phone has neither the memory nor the pixels for more than two.
     const handheld=smallScreen()||matchMedia("(pointer: coarse)").matches;
-    const lods=[],cache=window.createExteriorCache(release,handheld?2:4);
+    let samples=0;
+    const lods=[],cache=window.createExteriorCache(release,handheld?2:8);
+    // Starts the shaders of a hidden model and resolves once the driver has them, at most 1.5 s later.
+    // Not compileAsync: it throws if the model is given up, and its materials disposed, while it waits.
+    function compiled(model,wanted){
+      const from=performance.now(),waiting=renderer.compile(model,camera,scene);
+      return new Promise(done=>{
+        const check=()=>{
+          if(wanted())for(const material of waiting){
+            const program=renderer.properties.get(material).currentProgram;
+            if(!program||program.isReady())waiting.delete(material);
+          }
+          if(!wanted()||!waiting.size||performance.now()-from>1500)done();else setTimeout(check,20);
+        };
+        setTimeout(check,20);
+      });
+    }
     // Parts of the distant models that would cover well under a pixel are not drawn.
     // They are switched by layer, leaving each generator's own visibility flags alone.
     // A part returns before it reaches the size at which it was dropped.
@@ -280,8 +301,13 @@
       cover(model,meshes);
       const whole=new T.Box3().setFromObject(model).getBoundingSphere(new T.Sphere());
       details.push({parts:model.userData.sizedParts,centre:whole.center,radius:whole.radius,hidden:0});
-      // Close exteriors are built once the view settles, so a zoom or flight is not interrupted.
-      const options={scene,base:model,target,isScenery,repaint:()=>map.triggerRepaint(),cache,busy:()=>map.isMoving()&&!touring};
+      // Close exteriors are built on the way in: half of them take under 50 ms, and waiting for the view to
+      // settle left the distant model filling the screen. During a gesture only those about to be needed near
+      // the middle of the view are built; the rest wait, since the slowest take a quarter of a second.
+      const options={scene,base:model,target,isScenery,repaint:()=>map.triggerRepaint(),cache,
+        busy:due=>map.isMoving()&&!touring&&!due,
+        warm:compiled,early:handheld?1:.6,
+        blend:()=>samples>1};
       // `closeUp` in landmark.json: [reference span in metres, mid pixels, close pixels].
       // A generator that has not adopted makeHKFinishes has no finished exterior to swap in.
       if(place.closeUp&&model.userData.facade)lods.push(window.createLandmarkLod(options,place.closeUp));
@@ -301,12 +327,15 @@
       const margin=6,x=model.position.x,z=model.position.z;
       const zone={x,z,cos:Math.cos(turn),sin:Math.sin(turn),
         minX:zoneBox.min.x-x-margin,maxX:zoneBox.max.x-x+margin,minZ:zoneBox.min.z-z-margin,maxZ:zoneBox.max.z-z+margin};
+      addZone(zone);
+    }
+    function addZone(zone){
       zones.push(zone);
-      // A landmark built after the city around it was raised: redo the blocks that reach it.
+      // A model built after the city around it was raised: redo the blocks that reach it.
       const reach=Math.hypot(Math.max(-zone.minX,zone.maxX),Math.max(-zone.minZ,zone.maxZ));
       for(let index=cityChunks.length-1;index>=0;index--){
         const {centre,radius}=cityChunks[index];
-        if(Math.hypot(centre.x-x,centre.z-z)<radius+reach) dropChunk(index);
+        if(Math.hypot(centre.x-zone.x,centre.z-zone.z)<radius+reach) dropChunk(index);
       }
     }
     function covered(x,z){
@@ -542,6 +571,75 @@
         map.triggerRepaint();
       },0);
     }
+    // Street surfaces between the landmarks: fetched and built when the view first comes near.
+    // `blocks` is the area whose ordinary buildings are modelled too; the plain city leaves it out.
+    const streets=window.HK_STREETS.map(({id,coordinates,box,blocks,scripts,planting=[],props=[]})=>{
+      const at=maplibregl.MercatorCoordinate.fromLngLat(coordinates),scale=at.meterInMercatorCoordinateUnits()/metre;
+      const point=vector((at.x-origin.x)/metre,.32,(at.y-origin.y)/metre);
+      return {id,box,blocks,scripts,planting,props,scale,point,bounds:new T.Box3(vector(box[0],-1,box[1]).multiplyScalar(scale).add(point),vector(box[2],blocks?250:30,box[3]).multiplyScalar(scale).add(point)),model:null,since:0,retryAt:0,replantAt:0};
+    });
+    const streetEye=vector(0,0,0);
+    function syncStreets(rise){
+      siteFrustum.setFromProjectionMatrix(camera.projectionMatrix);
+      const zoom=map.getZoom();
+      for(const street of streets){
+        const near=!alone&&siteFrustum.intersectsBox(street.bounds),wanted=is3D&&near&&zoom>=14.5;
+        if(street.model){
+          // Everything comes in over half a zoom level, the same both ways, and over a second when it arrives late.
+          const show=wanted?T.MathUtils.smoothstep(zoom,14.5,15.1)*Math.min(1,(performance.now()-street.since)/900):0;
+          if(wanted&&performance.now()-street.since<900)map.triggerRepaint();
+          street.model.visible=show>0;street.model.userData.eye.copy(siteEye);street.model.userData.show(show);
+          if(street.walks){street.walks.userData.show(show);street.walks.scale.y=street.scale*Math.max(show,.001);}
+          if(street.trees){
+            // Leaves are fetched once the view is close.
+            const close=wanted&&zoom>=16;
+            street.trees.visible=show>0;street.trees.scale.y=street.scale*Math.max(show,.001);
+            if(close&&!street.leaves){street.leaves="asked";window.HK_LOADER.loadProps(street.props,"close").then(()=>{street.leaves="here";map.triggerRepaint();}).catch(()=>{street.leaves="";});}
+            if(wanted)street.trees.userData.update(streetEye.copy(siteEye).sub(street.point).divideScalar(street.scale),close&&street.leaves==="here");
+          }
+          if(street.city){
+            // These rise with the plain city they stand in for, in its colours at first.
+            street.city.visible=near&&rise>0;street.city.scale.y=street.scale*Math.max(rise,.001);street.city.userData.eye.copy(siteEye);street.city.userData.show(show);
+          }
+        }
+        // Fetched a little before it is wanted.
+        if(!is3D||!near||zoom<14)continue;
+        const again=()=>{setTimeout(()=>map.triggerRepaint(),30100);return performance.now()+30000;};
+        if(!street.model&&!street.busy&&performance.now()>=street.retryAt){
+          street.busy=true;
+          // The planted beds of the surface come from the list of trees, if that arrives.
+          Promise.all([window.HK_LOADER.files(street.scripts,street.id),window.HK_LOADER.files(street.planting).catch(()=>{})]).then(()=>{
+            const model=street.model=window.buildStreetGround(street.id,{box:street.box});
+            model.position.copy(street.point);model.scale.setScalar(street.scale);
+            scene.add(model);model.updateMatrixWorld(true);street.since=performance.now();
+            if(window.HK_WALKWAYS?.[street.id]){
+              const walks=street.walks=window.buildWalkways(street.id,{box:street.box});
+              walks.position.copy(street.point);walks.scale.setScalar(street.scale);scene.add(walks);walks.updateMatrixWorld(true);
+            }
+            if(street.blocks){
+              const city=street.city=window.buildStreetBlocks(street.id),[minX,minZ,maxX,maxZ]=street.blocks.map(v=>v*street.scale);
+              city.position.copy(street.point);city.scale.setScalar(street.scale);scene.add(city);
+              addZone({x:street.point.x,z:street.point.z,cos:1,sin:0,minX,maxX,minZ,maxZ});
+              // The map cuts outlines a little differently: a building centred on the edge, or a tower beyond it on a podium
+              // within, would keep its plain copy. Each of these clears its own place.
+              for(const r of window.HK_BLOCK_DATA[street.id]){
+                const xs=r[8][0].filter((_,i)=>i%2===0),zs=r[8][0].filter((_,i)=>i%2),cx=(Math.min(...xs)+Math.max(...xs))/20,cz=(Math.min(...zs)+Math.max(...zs))/20,[x0,z0,x1,z1]=street.blocks,near=2*street.scale;
+                if(Math.min(cx-x0,x1-cx,cz-z0,z1-cz)<3)addZone({x:street.point.x+cx*street.scale,z:street.point.z+cz*street.scale,cos:1,sin:0,minX:-near,maxX:near,minZ:-near,maxZ:near});
+              }
+            }
+            map.triggerRepaint();
+          }).catch(error=>{console.warn("街面未能載入",error);street.retryAt=again();}).finally(()=>{street.busy=false;});
+        }
+        // The trees are extra: streets and buildings stand without them.
+        if(street.props.length&&street.model&&!street.trees&&!street.growing&&performance.now()>=street.replantAt){
+          street.growing=true;
+          Promise.all([window.HK_LOADER.loadProps(street.props,"map"),window.HK_LOADER.files(street.planting)]).then(()=>{
+            const trees=street.trees=window.buildStreetTrees(street.id);
+            trees.position.copy(street.point);trees.scale.setScalar(street.scale);scene.add(trees);trees.updateMatrixWorld(true);map.triggerRepaint();
+          }).catch(error=>{console.warn("街樹未能載入",error);street.replantAt=again();}).finally(()=>{street.growing=false;});
+        }
+      }
+    }
     let renderer;
     let rendered=false,minuteTimer;
     function pick(point,padding=0){
@@ -587,6 +685,7 @@
         renderer.outputColorSpace=T.SRGBColorSpace;
         renderer.toneMapping=T.ACESFilmicToneMapping;
         renderer.toneMappingExposure=1.12;
+        samples=gl.getParameter(gl.SAMPLES);
       },
       render(gl,matrix){
         camera.projectionMatrix.fromArray(matrix).multiply(sceneToWorld);
@@ -602,6 +701,7 @@
         const width=map.getCanvas().clientWidth;
         // The city rises as the view comes close enough for the tiles to carry heights.
         const rise=is3D?T.MathUtils.smoothstep(map.getZoom(),14,14.6):0;
+        syncStreets(rise);
         city.visible=rise>0&&!alone;
         city.scale.y=Math.max(rise,.001);
         cullDetail(camera.projectionMatrix,width);
@@ -720,10 +820,11 @@
         style:window.HK_MAP_STYLE,
         center:[114.1654,22.2895],
         zoom:13.3,pitch:basePitch,bearing:baseBearing,
-        minZoom:10.6,maxZoom:20.5,maxPitch:67,antialias:true,
+        minZoom:10.6,maxZoom:22,maxPitch:67,antialias:true,
         // Phones report a ratio of 3; drawing nine pixels per point costs more than it shows.
         pixelRatio:Math.min(window.devicePixelRatio||1,2),
-        maxBounds:[[113.79,22.16],[114.33,22.43]],
+        // Covers Hong Kong including northern New Territories and Sai Kung (matches tools/registry.mjs bounds).
+        maxBounds:[[113.79,22.14],[114.45,22.58]],
         attributionControl:false,
         locale:{
           "NavigationControl.ZoomIn":"放大","NavigationControl.ZoomOut":"縮小",
@@ -737,7 +838,7 @@
     }
     map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"top-right");
     map.addControl(new maplibregl.ScaleControl({maxWidth:105,unit:"metric"}),"bottom-left");
-    map.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-right");
+    map.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:"樓高：地政總署"}),"bottom-right");
     let vectorDataSeen=false;
     map.on("sourcedata",event=>{
       if(event.sourceId==="openmaptiles" && event.tile?.state==="loaded") vectorDataSeen=true;
@@ -778,12 +879,8 @@
         // Local X/Z offset, bearing, pitch and zoom for a 960 CSS pixel map, then the lowest zoom
         // a narrow screen may fall back to. `mapShotViews` holds variants chosen by ?view=.
         const [x,z,bearing,pitch,zoom,lowest=16.72]=place.mapShotViews?.[query.get("view")]??place.mapShot;
-        const pt=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates);
-        const offset=vector(x,0,z).applyAxisAngle(vector(0,1,0),-T.MathUtils.degToRad(place.heading));
-        const unit=pt.meterInMercatorCoordinateUnits();
-        pt.x+=offset.x*unit;pt.y+=offset.z*unit;
         const width=map.getCanvas().clientWidth;
-        map.jumpTo({center:pt.toLngLat(),bearing,pitch,zoom:T.MathUtils.clamp(zoom+Math.log2(width/960),lowest,zoom+.35)});
+        map.jumpTo({center:localPoint(place,x,z),bearing,pitch,zoom:T.MathUtils.clamp(zoom+Math.log2(width/960),lowest,zoom+.35)});
       }else if(query.get("map")==="overview"||reduceMotion) overview(false);
       else{opening=true;map.jumpTo(openingView());}
       buildAll(()=>{
@@ -827,19 +924,7 @@
     const canvas=renderer.domElement;
     canvas.setAttribute("role","img");
     camera.up.set(0,1,0);
-    const key=lighting(scene);
-    const defaultKeyPosition=key.position.clone();
-    scene.add(key.target);
-    const studioLights=scene.children.filter(node=>node.isLight);
-    const daylightIntensities=studioLights.map(node=>node.intensity);
-    Object.assign(key.shadow.camera,{left:-112,right:112,top:108,bottom:-108,near:100,far:420});
-    key.shadow.camera.updateProjectionMatrix();
-    const shadowSize=smallScreen()?1536:3072;
-    key.shadow.mapSize.set(shadowSize,shadowSize);
-    key.shadow.bias=-.00014;
-    key.shadow.normalBias=.046;
-    renderer.shadowMap.type=T.PCFSoftShadowMap;
-    renderer.shadowMap.autoUpdate=false;
+    const lights=window.HK_STUDIO_LIGHT.rig(renderer,scene,smallScreen()?1536:3072),key=lights.key;
     let model, place, phi, theta, zoom, span, target, frameWidth, distance, activeCamera, currentView;
     // How far the view may be slid: the model's bounds with a margin.
     const roam=new T.Box3();
@@ -917,7 +1002,6 @@
       }
       clearTimeout(clockTimer);
       model=models.get(spec.id);place=spec;
-      key.castShadow=renderer.shadowMap.enabled=Boolean(spec.shadows);
       model.userData.setSeparation?.(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
       scene.add(model);
@@ -960,12 +1044,8 @@
         if(angle.fieldOfView)eyeLevel.fov=angle.fieldOfView;
       }
       model.userData.setPreviewView?.(view);
-      // Lighting and shadows come from `viewerLight` (landmark.json, or the district's own spec).
-      const light=place.viewerLight??{};
-      studioLights.forEach((lamp,i)=>{lamp.intensity=daylightIntensities[i]*(documentedView?.lightScale?.[i]??light.lightScale?.[i]??1);});
       stage.classList.toggle("media-preview",previewViews.includes(view));
       modelUsage.textContent=documentedView?.note??place.viewerNote??usage;
-      renderer.toneMappingExposure=documentedView?.exposure??light.exposure??1.15;
       if(documentedView){
         const mobile=smallScreen();
         const shot=mobile&&documentedView.mobile?{...documentedView,...documentedView.mobile}:documentedView;
@@ -983,29 +1063,11 @@
           if(shot.distanceScale){distance=shot.distanceScale;camera.far=distance+4000;}
         }
       }
-      // "study": shadows on, framed on the view, except night and screen previews.
-      // Otherwise shadowViews / noShadowViews switch shadows per view, and the remaining
-      // settings apply while the entry casts them. See docs/architecture.md「單體檢視的光影」.
-      const pick=(value,fallback)=>value===undefined?fallback:typeof value==="number"?value:value[view]??value["*"]??fallback;
-      const study=Boolean(light.study)&&!unshadowedViews.includes(view);
-      const cast=light.study?study:light.shadowViews?light.shadowViews.includes(view):light.noShadowViews?!light.noShadowViews.includes(view):null;
-      if(cast!==null)key.castShadow=renderer.shadowMap.enabled=cast;
-      const own=!study&&cast!==false;
-      key.shadow.normalBias=study?.022:own?light.bias??.046:.046;
-      const reach=study?(documentedView?.distance?Math.min(67,documentedView.distance*1.3):pick(light.reach,Math.min(140,Math.max(span,frameWidth)*.68))):own?pick(light.reach,112):112;
-      const follow=own?light.follow:undefined;
-      key.target.position.set(follow?target.x:0,follow==="xyz"?target.y:0,follow?target.z:0);
-      if(study)key.target.position.copy(target);
-      key.position.copy(defaultKeyPosition);
-      if(study&&light.keyPosition)key.position.set(...light.keyPosition);
-      key.position.add(key.target.position);
-      const lit=study||own;
-      Object.assign(key.shadow.camera,{left:-reach,right:reach,top:study?reach:reach-4,bottom:study?-reach:4-reach,near:lit?pick(light.near,100):100,far:lit?pick(light.far,420):420});
-      key.shadow.camera.updateProjectionMatrix();
+      // Lighting and shadows come from `viewerLight` (landmark.json, or the district's own spec).
+      lights.aim(place,view,{shot:documentedView,target,span,frameWidth});
       for(const button of viewStrip.querySelectorAll("button"))
         button.setAttribute("aria-pressed",String(button.dataset.modelView===view));
       roam.copy(box).expandByScalar(Math.max(extent.x,extent.y,extent.z)*.12).expandByPoint(target);
-      renderer.shadowMap.needsUpdate=key.castShadow;
       draw();
       animatePreview(documentedView?.animate&&model.userData.advancePreview,documentedView?.controls);
     }

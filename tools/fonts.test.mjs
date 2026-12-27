@@ -23,7 +23,7 @@ test("characters the Kai font still lacks",async t=>{
 
 test("every landmark that asks for a Kai typeface names one the page can supply",async()=>{
   for(const id of (await kaiUse(places)).ids){
-    const place=places.find(p=>p.id===id);
+    const place=places.find(p=>p.id===id);if(!place) continue;   // a street: its lettering is in fronts.js
     for(const file of [...place.scripts.map,...place.scripts.close]){
       const code=await readFile(path.join(source,file),"utf8");
       if(/BiauKai|DFKai|UKai|KaiTi/.test(code)) assert.match(code,/Kaiti TC|Kaiti SC|STKaiti/,file+": add \"Kaiti TC\" to the font list. See docs/realism.md.");

@@ -30,6 +30,7 @@
 | `grove.js`、`grove-leaves.js` | `HK_PROPS.grove`：棕櫚、街樹、疏冠老樹、灌木叢和地被；遠景和近景都有 | 遠景層是 `grove.js`，葉片圖集在近景層 |
 | `street.js`、`street-surfaces.js` | `HK_PROPS.street`：不鏽鋼、壓型鋼板、花崗石鋪地、石塊路面、花崗石；只有近景 | 同上 |
 | `roadside.js`、`roadside-furniture.js` | `HK_PROPS.roadside`：護欄、交通燈、燈柱、投光燈、消防栓、垃圾桶、標線、渠蓋、觸覺磚、舊柏油、磚鋪行人路；只有近景 | 同上 |
+| `cladding.js` | `HK_PROPS.cladding`：反光玻璃幕牆、啞面和拉絲金屬板、肋紋金屬、紙皮石和牆磚；遠景、近景都用 | 遠景層，只有一個檔案 |
 | `weather.js`、`weather-surfaces.js` | `HK_PROPS.weather`：牆和屋頂的水痕、污漬、修補、色差，以及有蓋地方的昏暗；只有近景 | 同上 |
 | `rooms.js`、`rooms-glass.js` | `HK_PROPS.rooms`：窗後的房間、窗簾、百葉、燈和貨架；只有近景 | 同上 |
 | `bus.js` | `HK_PROPS.bus`，以及遠景車殼（Blender 寫進 `<blender map shell>` 標記之間） | 遠景層 |
@@ -212,6 +213,35 @@ r.finish("street");
 地盤邊緣不要硬切：模型的路面、廣場或牆腳停在半空時，用 `fade` 沿邊補一圈，寬 6–9 米已經夠。只補照片看得見或地圖有記錄的路面，不要為了好看加出一條路。
 
 位置、數量和消防栓的顏色要有照片或地圖記錄；歪斜、深淺和污漬由種子決定，所以兩條街不會一樣。路牌、店名和停車牌上的字不在這裏，由地標自己按照片寫。
+
+### `cladding({hk, across, roofs, seed})`
+
+玻璃幕牆、金屬板和牆磚，遠景近景同一套，不加三角面，不用貼圖。玻璃和金屬幾乎沒有自己的顏色，看到的是**對面的東西**：所以要在同一張有日期的照片上讀兩個顏色，`sky` 是映着天空的那一塊，`town` 是映着對面樓的那一塊；反射線射到哪裏，就見到哪一個。顏色沒有預設，不給會報錯。`across` 是到對面樓的距離，`roofs` 是對面樓大約多高（米，看地圖）：對面是海就填 `roofs:0`，窄街高樓就全是 `town`。
+
+```js
+const clad=window.HK_PROPS.cladding({hk,across:24,roofs:60,seed:"cosco-tower"});   // "props":["cladding"]
+clad.glass(curtain,{sky:"#b9ccd6",town:"#4a5a62",pane:[1.5,3.6],at:[.75,4.2]});
+clad.metal(panels,{sky:"#c9ccce",town:"#7d7b78",panel:[1.2,3.6],joint:15,line:"#2a2b2c"});
+clad.metal(ribbed,{sky:"#c9ccce",town:"#7d7b78",ribs:{pitch:57,width:34,depth:34}});
+clad.tile(wall,{color:"#b9b2a4",grout:"#8a867c",size:[45,45],joint:4,patches:.15});
+```
+
+| 選項 | 意思 |
+|---|---|
+| `sky`、`town`、`up` | 照片讀到的顏色；`up` 是抬頭看天頂時的顏色，不填由 `sky` 變深 |
+| `pane`、`panel`、`at` | 一塊的闊和高（米）；`at` 是其中一條縫的位置。向 ±z 的牆沿 x 量，向 ±x 的沿 z 量 |
+| `tilt`、`bow` | 每塊玻璃歪多少、鼓多少（度）：令倒影在縫上錯開、邊緣起鋸齒。舊幕牆大些 |
+| `joint`、`line` | 縫闊（毫米）和縫的顏色 |
+| `mirror` | （玻璃）正面看時有多少是反射，0–1；鏡面玻璃 0.9，看得見室內的 0.3–0.5 |
+| `finish`、`matte`、`vary` | （金屬）`satin`、`brushed` 橫向拉絲、`brushed-up` 直向、`polished`；`matte` 受日照和陰影影響多少；`vary` 每塊深淺 |
+| `ribs` | （金屬）`{pitch,width,depth,run,behind}` 毫米：肋的間距、肋闊、槽深；`run:"across"` 是橫肋；`behind` 是槽底多亮，0–1 |
+| `size`、`grout`、`bond`、`gloss` | （磚）一塊的闊高（毫米）、灰縫顏色、錯縫 0–1、釉面反光 |
+| `vary`、`patches`、`patch` | （磚）每塊深淺；補過磚的地方佔多少和補磚的顏色 |
+| `uv:true` | 用以米計的 UV 定位，給弧形的牆 |
+
+- 近景的玻璃可以先套 `rooms` 再套 `clad.glass`，`mirror` 用 0.3–0.5；遠景只套 `clad.glass`。透明材質會連透明度一起算。金屬和磚之後可以再疊 `weather`。
+- 夜景照舊改 `hk.strength.value`，反射跟着變暗，對面的窗亮燈。
+- 新地標用它代替 `hk.glass`、`hk.sky` 和 `hk.satin`；那三個留給已完成的地標。不鏽鋼柱和壓型鋼板仍用 `street`。
 
 ### `weather({hk, ground, seed})`
 

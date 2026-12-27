@@ -392,6 +392,26 @@ test("weathering lies over another surface, keeps its program apart and stays of
   assert.throws(()=>map.HK_PROPS.weather({}),/close detail only/);
 });
 
+test("cladding asks for its colours, keeps its programs apart and works on the map",async()=>{
+  const compile=m=>{const s={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <opaque_fragment>"};m.onBeforeCompile(s);assert.equal(s.fragmentShader.match(/uniform\s+mat4\s+hkLocal/g).length,1);assert(!/undefined|NaN|\[object/.test(s.fragmentShader));return s;};
+  for(const tier of ["map","close"]){
+    const ctx=await atlasContext();await ctx.HK_LOADER.loadProps(["cladding","rooms"],tier);
+    const T=ctx.THREE,hk=ctx.makeHKFinishes(new T.Group(),tier==="map"?"map":undefined),clad=ctx.HK_PROPS.cladding({hk,across:20,roofs:50,seed:"a street"}),std=(o={})=>new T.MeshStandardMaterial(o),c={sky:"#b9ccd6",town:"#4a5a62"};
+    const all=[clad.glass(std(),c),clad.glass(std({transparent:true}),c),clad.glass(std(),{...c,uv:true}),clad.metal(std(),c),clad.metal(std(),{...c,ribs:{pitch:57,width:34,depth:34}}),clad.metal(std(),{...c,ribs:{pitch:57,width:34,depth:34,run:"across"}}),clad.tile(std(),{color:"#b9b2a4",grout:"#8a867c"})];
+    if(tier==="close")all.push(clad.glass(ctx.HK_PROPS.rooms({hk})(std(),"office"),{...c,mirror:.4}));
+    all.forEach(compile);assert.equal(new Set(all.map(m=>m.customProgramCacheKey())).size,all.length,"materials that differ in code must not share a program");
+    // Sizes and colours are uniforms: two buildings share one program.
+    assert.equal(clad.glass(std(),{sky:"#e3c98e",town:"#352a18",pane:[1.2,1.8]}).customProgramCacheKey(),all[0].customProgramCacheKey());
+    assert.ok(all[0].userData.mergeable,"the map may merge panes");
+    assert.throws(()=>clad.glass(std(),{sky:"#b9ccd6"}),/give `town`/);assert.throws(()=>clad.metal(std(),{...c,pitch:3}),/no option "pitch"/);assert.throws(()=>clad.metal(std(),{...c,ribs:{pitch:30,width:34,depth:9}}),/less than the pitch/);
+    assert.throws(()=>clad.tile(std(),{color:"#b9b2a4"}),/give `grout`/);assert.throws(()=>clad.glass(all[0],c),/clad already/);
+    // The colour asked for is the colour on the screen, after the viewer's film curve.
+    const v=clad.light("#cdb083"),fit=x=>(x*(x+.0245786)-.000090537)/(x*(.983729*x+.432951)+.238081),mul=(m,[x,y,z])=>m.map(([a,b,d])=>a*x+b*y+d*z);
+    const film=mul([[1.60475,-.53108,-.07367],[-.10208,1.10813,-.00605],[-.00327,-.07276,1.07602]],mul([[.59719,.35458,.04823],[.076,.90834,.01566],[.0284,.13383,.83777]],[v.x,v.y,v.z].map(n=>n*1.15/.6)).map(fit));
+    assert.equal(new T.Color(...film).getHexString(),"cdb083");
+  }
+});
+
 test("rooms find each window, join its leaves and leave the panes light",async()=>{
   const ctx=await propsContext(),T=ctx.THREE,hk=ctx.makeHKFinishes(new T.Group(),undefined),rooms=ctx.HK_PROPS.rooms({hk});
   const sheet=(...boxes)=>{const p=[],n=[];for(const [x0,x1,y0,y1] of boxes){p.push(x0,y0,0,x1,y0,0,x1,y1,0,x0,y0,0,x1,y1,0,x0,y1,0);for(let i=0;i<6;i++)n.push(0,0,1);}

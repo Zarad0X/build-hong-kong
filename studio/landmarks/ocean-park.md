@@ -79,10 +79,11 @@
 | 夢幻水都人工湖、礁岸、珊瑚欄杆與海洋奇觀（2023-04／2025-06） | 檢視 `refs/08.jpg`、`09.jpg`、`22.jpg`、`23.jpg`、`28.jpg` 與 `match` 首輪對照圖 | 舊版湖面為平塗不透明青色、岸石像統一圓麵包、欄杆為實心藍牆、海洋奇觀蛋頂缺分帶與金鰭缺馬賽克波紋 | 以菲涅耳倒影水波著色器配斑駁淺湖底、層疊砂岩礁組、透空波浪珊瑚欄杆、多層水幕噴泉與輪胎圍環小燈塔遙控船灣重構人工湖；海洋奇觀蛋穹與金黃鰭翼展 UV 重現銀藍分帶折光與青藍馬賽克海浪帶 |
 | 海濱禮品廊、怡慶坊、老大街拱門與纜車站（2019–2025） | 檢視 `refs/04.jpg`、`10.jpg`、`24.jpg`、`26.jpg`、`27.jpg`、`30.jpg` 與 `match` 首輪至三輪對照圖 | 首輪盲測指出「酒打跌俊財張牌日」字序寫反、禮品廊缺八爪魚與室內、鐘樓方向錯位及多處量體綠化問題；次輪獲 15/21 確認修正與 33/33 字牌全數通過，餘 6 項舊差異與 5 項局部細節待精修（右側弧廊櫥窗外法線、蛋穹內芯貫穿線、左側離群米字與黃塊、電梯罩階梯接縫、遙控船台退回欄杆內、禮品廊內牆覆壁畫及 270°/0° 護坡收邊） | 三輪逐項精修完畢：重建無接縫高瘦蛋穹、流暢貼牆赭金鰭翼連右側大彎鰭並刪除左側離群米字；修復右側六間弧廊內退櫥窗與深色反光票務窗（13–16 順號）；建成連貫重疊階梯式深綠玻璃電梯罩與帶框尖頂綠鐵閘；將遙控船招牌與雙軚盤三輻不鏽鋼控制台退回欄杆內磚道、重塑多岩礁迷你燈塔島與流線快艇；禮品廊三面內牆全覆海底壁畫、藍頂燈槽與暖光蘑菇收銀台；正門雨篷截平膜下桅尾；西側花槽前補弧形三級花崗石台階，外圍改精確邊法線低矮石坡收邊並消除 0° 縫隙與 270° 遮擋 |
 | PR #55 維護者 Zarad0X 五項專項覆檢（2026-12-25） | 檢視 `refs/24.jpg`、`08.jpg`、`09.jpg`、`28.jpg`、`map.png`、`map-top.png`、`map-close.png` 與 Round 4 對照圖 | （1）纜車站中央機房開口偏窄淺、前方大片空混凝土；（2）人工湖偏淺藍平面、岸石零散；（3）海洋奇觀觸鬚因座標埋入牆內後半段突出似香蕉且蛋頂偏尖；（4）全園樹量偏少且大屋頂與地圖面單色；（5）場地外緣為厚硬切塊板在地圖上極顯眼 | 四輪專項精修完畢：（1）拓寬加深纜車站中央機房至 29.2 × 9.6 × 22.8 米深暗內腔配顯眼皇家藍桁架纜輪與 4 部進出紅綠吊廂，下方塞滿兩排八座波紋綠鐵皮大排檔、條紋布篷、帳篷紅傘與前景大樹；（2）人工湖改 0.56 米深半透明翠綠水體（低角透視斑駁翠綠湖底與水波焦散）及三層堆疊自然層岩礁岸與遙控船池岩堤；（3）Blender 重塑圓潤頂冠蛋穹（`cos^0.8` 寬肩圓帽）與五道自外牆最左緣平滑貼牆貫掃至圓穹的赭金長帶；（4）大幅加密全園與山坡邊界亞熱帶喬灌木（地圖與近景同步加密）並為所有大面屋頂與廣場加上分格舊化紋理（大面平塗降至 1.2%）；（5）徹底移除厚切擋土牆底座，降地面至 `0.92 / 0.16 m` 並於全外緣設 16 米向上法線 RGBA 頂點透明漸隱斜坡，地圖上邊緣自然淡出融入底圖 |
+| 維護者程式覆檢與最新 `main` 品質基線（2026-12-25–28） | 執行 `site`、`flicker`、`detail`、`budget`、`terrain`、`hybrid --rebuild` 與 `--look` 五項主要材料量色並比對 R5 對照頁 | （1）纜車索下方 `x -169.9, z -96.2` 存在 2.9 平方米草坡與鋪地接縫洞口；（2）11 處局部分層構件共面疊面；（3）量色發現售票館暖杏灰泥飽和度偏低（22 vs 38）、海洋奇觀抹灰與正門花崗石略偏暖鮮，且共用舊化覆蓋率為 23% | 五輪精修完畢：（1）向北延展南朗山草坡前緣並以 `zSouthPad` 於 `y = 0.00 m` 平順收進鋪地底面，達 `site` 0 洞口／0 懸空／0% 裸腳且維持 `terrain` 0/0；（2）11 處疊面全數拉開 ≥ 4 cm 進深層差，達 `flicker` 0 疊面；（3）依 `--look` 校準正門花崗石、海洋奇觀深灰褐、售票館暖杏與纜車站淡粉紅抹灰，並將 `HK_PROPS.weather` 延伸至上下層廣場鋪地（`hold: 0`）與全區外牆屋面，達 39% 共用舊化且 `inspect` 0 錯誤 0 警告 |
 
 ## 交付複核
 
-模型版本 838910b1e20bec1274cb
+模型版本 efd050d188d6cfdca2d7
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
@@ -109,23 +110,24 @@
 | 2 | Independent Photo-Match Reviewer (research subagent) | d02b25955007c8562bb3 | 街上 8、近牆 8 |
 | 3 | Independent Photo-Match Reviewer (research subagent) | fb8c7a9793cb7805482b | 街上 8、近牆 8 |
 | 4 | Ocean Park Blind Reviewer R4 (07bbb911) | 838910b1e20bec1274cb | 街上 8、近牆 8 |
+| 5 | independent-blind-reviewer-r5 | efd050d188d6cfdca2d7 | 街上 8、近牆 8 |
 
 ### 逐項結論
 
 | 標準 | 結論 | 依據 |
 |---|---|---|
-| 地圖遠看 | 合格 | [2025-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(1).jpg) 在 map.png、map-top.png、map-close.png、sheet.png 與 view-aerial.png 中，全區輪廓、主色調與明暗分塊與 01-r4.jpg 等實景高度一致：正門放射花崗石廣場與六峰白色張拉膜、透亮碧綠人工湖、深褐赭金海洋奇觀圓潤卵形藍頂、淺綠波頂海洋列車站、旋轉木馬、淡粉紅登山纜車站連密集綠頂大排檔及後方濃蔭南朗山皆一眼可辨；所有屋頂均具舊化紋理與機電／太陽能分區，外圍場地平滑羽化融入深色底圖，完全消除過往生硬邊界與亮白空坪。 |
-| 街上看 | 合格 | [2023-04-12](https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_Cable_Car_Terminus_April_2023_Px3_01.jpg) 24-r4.jpg 與 view-cablecar.png 顯示纜車站下層「酒打跌俊財張牌日」字序正確、前景密佈 8 座波紋綠鐵皮大排檔（「王茶金」清晰）配條紋布篷、市集帳篷與綠樹；08-r4.jpg 與 22-r4.jpg 遙控船招牌、雙軚盤控制台及「海洋奇觀 THE GRAND AQUARIUM」準確；10-r4.jpg 海藻拱門與帶三圖示指示橫額完整；01-r4.jpg 正門招牌、票務亭與 6 間商店街櫥窗皆無退步；eye-street-r4.jpg 八向無懸空穿牆。 |
-| 走近看 | 合格 | [2025-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(9).jpg) 09-r4.jpg、23-r4.jpg 與 view-lagoon.png 確認人工湖水改為半透明翠綠並透出池底鵝卵石／散焦光斑，岸線與分隔堤築起緊密堆疊的三層層狀海岸礁石；24-r4.jpg 大排檔波紋鐵皮、冷氣外機、排氣管與粉紅灰泥凹線清晰；01-r4.jpg 花崗石波紋與馬賽克池壁紮實；eye-near-r4.jpg 收口平齊。 |
-| 體量與比例 | 合格 | [2013-08-23](https://commons.wikimedia.org/wiki/File:Aqua_City.jpg) 08-r4.jpg、09-r4.jpg、22-r4.jpg、28-r4.jpg 與 view-aquarium.png 確認海洋奇觀穹頂已徹底消除微尖錐頂，改為流暢寬潤圓頂卵形藍玻璃穹頂，五道修長貼牆赭金波浪馬賽克鰭翼平滑掃上並環繞蛋頂；24-r4.jpg 纜車站寬高開放發車大堂、雙側樓梯與兩排大排檔量體飽滿；01-r4.jpg 六峰張拉膜與港鐵綠弧電梯罩均無退步。 |
-| 金屬 | 合格 | [2023-04-12](https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_Cable_Car_Terminus_April_2023_Px3_01.jpg) 24-r4.jpg 與 view-cablecar.png 顯示纜車站大堂內淺粉藍斜腹鋼桁架與藍色驅動龍門架、戶外 X 形斜撐鍍鋅纜塔、吊廂 C 形彎曲吊臂與防撞環，及前景大排檔波紋綠鐵皮與冷氣外機均具金屬層次；01-r4.jpg 正門空間鋼桁架、射燈與港鐵墨綠鐵花大閘皆完好無退步。 |
-| 玻璃 | 合格 | [2013-08-23](https://commons.wikimedia.org/wiki/File:Aqua_City.jpg) 28-r4.jpg、08-r4.jpg、22-r4.jpg、view-aquarium.png 與 view-night.png 確認海洋奇觀圓頂卵形藍玻璃穹頂連續平滑且具天空反光與藍透質感，兩側斜向藍玻璃電梯清晰；24-r4.jpg 纜車吊廂車窗與車站多格窗、6 間商店街反光櫥窗及票務玻璃皆無退步。 |
-| 石材磚瓦 | 合格 | [2025-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(9).jpg) 09-r4.jpg、23-r4.jpg、28-r4.jpg 與 view-lagoon.png 確認人工湖全岸與分隔堤升級為緊密堆疊三層灰褐層狀海岸礁石；08-r4.jpg 與 28-r4.jpg 海洋奇觀深朱古力褐弧面抹灰細膩；24-r4.jpg 纜車站淡粉紅灰泥凹線與石塊基座立體；全區放射花崗石與所有屋面均具舊化分縫紋理。 |
-| 標誌構件 | 合格 | [2025-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(8).jpg) 08-r4.jpg、22-r4.jpg、28-r4.jpg 與 view-aquarium.png 確認海洋奇觀以平滑圓頂卵形藍玻璃穹頂配五道貼牆赭金波浪馬賽克鰭翼呈現；01-r4.jpg 正門 3D 金邊立體「Ocean Park」與揮手威威海獅、馬賽克海魚噴泉、黃色四腳拱門、雙彩瓷海馬及港鐵綠弧電梯罩毫無退步；海藻拱門與纜車站彩色吊廂辨識度高。 |
-| 入口與地面層 | 合格 | [2025-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(1).jpg) 01-r4.jpg、viewer.png、view-entrance.png、view-plaza.png 與 map-close.png 確認正門放射花崗石、西側弧形石階、橙色「會籍申請」與深青「入場門票」票務窗、不鏽鋼閘機連紫蘭花柱及港鐵開放電梯罩與墨綠鐵閘皆完好無退步；纜車站雙側樓梯與商店街入口皆清晰可入。 |
-| 室內 | 合格 | [2023-04-12](https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_Cable_Car_Terminus_April_2023_Px3_01.jpg) 24-r4.jpg 與 view-cablecar.png 顯示纜車海濱站發車大堂升級為寬大高挑深邃暗調機械大堂，內部粉藍斜腹鋼桁架、藍色驅動龍門、安全欄杆與深入迴轉之彩色吊廂層次分明；票務窗、6 間差異化商店街與海濱禮品廊內景均無退步。 |
-| 綠植 | 合格 | [2025-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(11).jpg) 10-r4.jpg、01-r4.jpg、08-r4.jpg、09-r4.jpg、22-r4.jpg、24-r4.jpg 與 view-aerial.png 確認全園亞熱帶喬木與灌木明顯加密：海藻拱門綠蔭濃密、纜車站大排檔前庭與周圍補植豐茂樹冠、票務屋頂與噴泉花槽灌木茂盛、南朗山林木層次豐富，全場零穿牆。 |
-| 周邊 | 合格 | [2025-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(1).jpg) map.png、map-top.png、map-close.png、viewer.png 與 sheet.png 確認外圍 16 米羽化極為成功：全區平滑淡出融入深色底圖與檢視器背景，徹底消除所有厚重垂直混凝土擋土底座牆與生硬截斷薄板感；eye-street/near-r4 0°/315°/270° 昔日高聳擋土牆完全消失，南朗山緊密承接園區後緣。 |
+| 地圖遠看 | 合格 | [2025-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(1).jpg) 在 map.png、map-top.png、map-close.png、sheet.png 與 view-aerial.png 中，全區輪廓、主色調與明暗分塊與 01-r4.jpg 等實景高度一致：正門放射花崗石廣場與六峰白色張拉膜、透亮碧綠人工湖、深褐赭金海洋奇觀圓潤卵形藍頂、淺綠波頂海洋列車站、旋轉木馬、淡粉紅登山纜車站連密集綠頂大排檔及後方濃蔭南朗山皆一眼可辨；所有屋頂均具舊化紋理與機電／太陽能分區，外圍場地平滑羽化融入深色底圖，完全消除過往生硬邊界與亮白空坪。（沿用第 4 輪） |
+| 街上看 | 合格 | [2025-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(1).jpg) 正門廣場、夢幻水都、海洋奇觀及纜車站各街景與八向行人視角（eye-street-r5）整體清晰自然；售票館外牆由上輪偏淡奶黃改為準確暖杏色並配灰石壁柱與深藍腰線，視覺質感明顯提升，沿用視角（01/08/09/12/15/18/24）與總覽圖均無退步。 |
+| 走近看 | 合格 | [2025-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(8).jpg) 近距對照（08/09/12/18/24）與 3 米近看視角（eye-near-r5）均未見共面閃爍或重疊；海洋奇觀中層綠頂與深褐弧牆、售票館窗框與立柱線腳、正門噴泉溢水溝與花槽泥面、纜車站深綠多格窗與石基座，以及「夢幻水都遙控船」等招牌底板皆具明確進深分層且無懸浮構件。 |
+| 體量與比例 | 合格 | [2013-08-23](https://commons.wikimedia.org/wiki/File:Aqua_City.jpg) 08-r4.jpg、09-r4.jpg、22-r4.jpg、28-r4.jpg 與 view-aquarium.png 確認海洋奇觀穹頂已徹底消除微尖錐頂，改為流暢寬潤圓頂卵形藍玻璃穹頂，五道修長貼牆赭金波浪馬賽克鰭翼平滑掃上並環繞蛋頂；24-r4.jpg 纜車站寬高開放發車大堂、雙側樓梯與兩排大排檔量體飽滿；01-r4.jpg 六峰張拉膜與港鐵綠弧電梯罩均無退步。（沿用第 4 輪） |
+| 金屬 | 合格 | [2023-04-12](https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_Cable_Car_Terminus_April_2023_Px3_01.jpg) 24-r4.jpg 與 view-cablecar.png 顯示纜車站大堂內淺粉藍斜腹鋼桁架與藍色驅動龍門架、戶外 X 形斜撐鍍鋅纜塔、吊廂 C 形彎曲吊臂與防撞環，及前景大排檔波紋綠鐵皮與冷氣外機均具金屬層次；01-r4.jpg 正門空間鋼桁架、射燈與港鐵墨綠鐵花大閘皆完好無退步。（沿用第 4 輪） |
+| 玻璃 | 合格 | [2013-08-23](https://commons.wikimedia.org/wiki/File:Aqua_City.jpg) 28-r4.jpg、08-r4.jpg、22-r4.jpg、view-aquarium.png 與 view-night.png 確認海洋奇觀圓頂卵形藍玻璃穹頂連續平滑且具天空反光與藍透質感，兩側斜向藍玻璃電梯清晰；24-r4.jpg 纜車吊廂車窗與車站多格窗、6 間商店街反光櫥窗及票務玻璃皆無退步。（沿用第 4 輪） |
+| 石材磚瓦 | 合格 | [2024-04-11](https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_entrance_ticket_counter_April_2024_R12S_01.jpg) 主要外牆抹灰與石材鋪地量色校準準確：售票館暖杏灰泥（#a87843→#a17944）、海洋奇觀深灰褐抹灰（#555351→#524840）、正門中性暖灰放射花崗石（#aca7a2→#bdb7b0）均與實景吻合且具板塊明暗與柔和舊化起伏，波浪紅磚原色保留良好；纜車站淡粉紅灰泥（#928982→#b3a3a0）色相與柔和斑駁舊化符合實景受光面，僅細紋理與人工湖水體明度存極輕微差異，不影響整體仿真度。 |
+| 標誌構件 | 合格 | [2025-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(8).jpg) 08-r4.jpg、22-r4.jpg、28-r4.jpg 與 view-aquarium.png 確認海洋奇觀以平滑圓頂卵形藍玻璃穹頂配五道貼牆赭金波浪馬賽克鰭翼呈現；01-r4.jpg 正門 3D 金邊立體「Ocean Park」與揮手威威海獅、馬賽克海魚噴泉、黃色四腳拱門、雙彩瓷海馬及港鐵綠弧電梯罩毫無退步；海藻拱門與纜車站彩色吊廂辨識度高。（沿用第 4 輪） |
+| 入口與地面層 | 合格 | [2025-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(1).jpg) 01-r4.jpg、viewer.png、view-entrance.png、view-plaza.png 與 map-close.png 確認正門放射花崗石、西側弧形石階、橙色「會籍申請」與深青「入場門票」票務窗、不鏽鋼閘機連紫蘭花柱及港鐵開放電梯罩與墨綠鐵閘皆完好無退步；纜車站雙側樓梯與商店街入口皆清晰可入。（沿用第 4 輪） |
+| 室內 | 合格 | [2023-04-12](https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_Cable_Car_Terminus_April_2023_Px3_01.jpg) 24-r4.jpg 與 view-cablecar.png 顯示纜車海濱站發車大堂升級為寬大高挑深邃暗調機械大堂，內部粉藍斜腹鋼桁架、藍色驅動龍門、安全欄杆與深入迴轉之彩色吊廂層次分明；票務窗、6 間差異化商店街與海濱禮品廊內景均無退步。（沿用第 4 輪） |
+| 綠植 | 合格 | [2025-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(11).jpg) 10-r4.jpg、01-r4.jpg、08-r4.jpg、09-r4.jpg、22-r4.jpg、24-r4.jpg 與 view-aerial.png 確認全園亞熱帶喬木與灌木明顯加密：海藻拱門綠蔭濃密、纜車站大排檔前庭與周圍補植豐茂樹冠、票務屋頂與噴泉花槽灌木茂盛、南朗山林木層次豐富，全場零穿牆。（沿用第 4 輪） |
+| 周邊 | 合格 | [2023-04-12](https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_Cable_Car_Terminus_April_2023_Px3_01.jpg) sheet.png（Roof plan、Three-quarter view 及四向立面）、eye-street-r5／eye-near-r5 與各張地圖截圖（map/map-close/map-top/map-phone）確認纜車索道下方與南朗山草坡銜接處已完全封閉，無透見背景之地面洞口，坡腳平滑收進鋪地邊緣，無裙邊接縫、懸空或穿模穿牆問題。 |
 
 ### 差異
 
@@ -159,6 +161,9 @@
 | 正門雨篷底面兩根桅杆底尾突出及港鐵出口綠鐵閘過扁 | 金屬 | [2023-04-12](https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_main_entrance_front_square_April_2023_Px3_01.jpg) | 02.jpg 顯示雨篷鋼桅杆於膜頂節點收齊，膜下無斷頭直管下垂；21.jpg 港鐵出口為帶橫框、立柱與尖頂欄柵的墨綠鐵藝大閘。 | 17-r2.jpg 頂部仍可見兩根白色直管尾端穿過張拉膜向膜下垂露約 1 米；21-r2.jpg 新增的墨綠鐵閘為缺乏邊框與門柱的扁平波浪剪影。 | 輕微 | 截平正門雨篷伸入膜下的兩根桅杆底尾使其收於桁架節點；為港鐵出口墨綠鐵閘加上下橫框、門柱與規整菱格尖頂欄條。 | 2→3 | 複核者確認已修正 |
 | 遙控船池靠控制台一側前景礁石伸入池面及控制台頂蓋平塗 | 走近看 | [2023-04-12](https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_%E5%A4%A2%E5%B9%BB%E6%B0%B4%E9%83%BD_Aqua_City_Remote_Boat_April_2023_Px3_02.jpg) | 09/23.jpg 顯示遙控船池靠玩家欄杆側為弧形平直混凝土池壁，層狀海岸礁石主要分布於後方分隔堤與主湖岸線。 | 23-r4.jpg 岸線三層礁石有一塊較低岸石略靠近遙控船池控制台前緣，控制台水平頂蓋較素（儀表設於正面直板）。 | 輕微 | 維持連續三層海岸礁石岸線與正面控制台儀表，日後微調可再收縮單塊前景礁石。；保留原因：盲審複核判定屬不影響交付的輕微近景細節，12/12 項目全數合格。 | 4 | 保留 |
 | 移除外圍擋土牆後 eye-near-r4.jpg 0° 露出東側入口轉角背牆較素淨 | 走近看 | [2025-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(1).jpg) | 01/05.jpg 顯示正門建築立面具灰泥分縫、壁柱與線腳收口。 | 移除外圍擋土牆後 eye-near-r4.jpg 0° 轉角背牆 3 米近看較素淨（315° 外牆已有壁柱與水平線腳）。 | 輕微 | 屬轉角後勤背牆輕微細節，保留現行無穿牆收口。；保留原因：盲審複核判定屬不影響交付的輕微背牆細節，12/12 項目全數合格。 | 4 | 保留 |
+| 纜車索下方草坡與東側鋪地銜接處 2.9 平方米地面洞口（x -169.9, z -96.2） | 周邊 | [2023-04-12](https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_Cable_Car_Terminus_April_2023_Px3_01.jpg) | 24.jpg 與南朗山實景中，登山纜車索道下方的園區鋪地應與後方南朗山草坡連續銜接，從高處俯視不應出現透見背景的地面缺口。 | npm run site 檢查在 x -169.9、z -96.2（纜車索道下方、東側羽化鋪地南緣與南朗山草坡之間）測得 2.9 平方米地面洞口，從上方望下透出背景。 | 一般 | 擴大並向北延伸南朗山草坡前緣至園區南緣鋪地之下（設 zSouthPad 分段平滑坡腳於 y = 0.00 m 貼合收進鋪地底面再向南自然抬升），完全封閉纜車索下方空洞並維持 npm run site 0 holes 及 terrain 0/0。 | 4→5 | 複核者確認已修正 |
+| 局部構件共面疊面（怡慶坊門廊背板、票務／弧廊背牆飾條、海洋奇觀綠頂側壁、噴泉溢水溝、花槽泥面與標誌底板） | 走近看 | [2025-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(8).jpg) | 實景建築牆面裝飾線腳、屋頂與石溝均具明確立體進深與分層，無共面閃爍重疊。 | npm run flicker 測得 11 處共面疊面（最大 54.2 m²），主因裝飾條、背牆窗箱與地台環面距母面不足 2.5 cm。 | 輕微 | 為全部 11 處相鄰異材質面拉開至少 4 cm 進深層差（海洋奇觀中層綠頂改頂面鋪設、背牆線腳／立柱／百葉分層錯位、圓館加高 20 cm、花槽泥面與溢水溝／招牌拉開間距），達 npm run flicker 0 處疊面。 | 4→5 | 複核者確認已修正 |
+| 主要外牆抹灰與正門花崗石鋪地量色校準及共用舊化覆蓋（HK_PROPS.weather） | 石材磚瓦 | [2024-04-11](https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_entrance_ticket_counter_April_2024_R12S_01.jpg) | 01.jpg、09.jpg、18.jpg 與 24.jpg 量色顯示正門放射花崗石鋪地呈中性暖灰（#aca7a2）、海洋奇觀主牆為沉穩深灰褐（#555351）、售票館牆為較飽滿之暖杏色（#a87843）、纜車站為低飽和淡粉紅灰泥並帶熱帶雨痕舊化。 | R4 模型以 --look 量色測得售票館暖杏灰泥偏灰（飽和度 22 vs 38）、海洋奇觀抹灰與正門花崗石略偏暖鮮，且共用舊化（HK_PROPS.weather）僅覆蓋 23% 大面（未達 30% 建議線）。 | 輕微 | 依 --look 量色校準售票館暖杏灰泥（#dca86a）、海洋奇觀深灰褐抹灰（#574f4a）、纜車站淡粉紅灰泥（#d5b7af）及正門放射花崗石色域與板塊深淺起伏，並將 HK_PROPS.weather 延伸至上下層廣場鋪地（hold: 0 保留原波浪磚色）及全區主外牆屋面，共用舊化覆蓋率達 39%（0 警告）。 | 4→5 | 複核者確認已修正 |
 
 ### 招牌和文字
 
@@ -198,6 +203,16 @@
 | 國安印刷 | 照片讀得到 | [2019-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park_Cable_Car_Waterfront_Station_22-06-2019.jpg) |
 | 影留奇歷洲澳 OzPhotos | 照片讀得到 | [2019-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park_Cable_Car_Waterfront_Station_22-06-2019.jpg) |
 
+### 量色
+
+| 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
+|---|---|---|---|---|---|
+| 正門廣場花崗石鋪地 | [2025-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(1).jpg) | #aca7a2 | #bdb7b0 | 接近 | — |
+| 海洋奇觀深褐抹灰牆 | [2025-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(9).jpg) | #555351 | #524840 | 太平滑：細紋理 1.0，照片 3.5 | — |
+| 夢幻水都人工湖水體 | [2025-06-22](https://commons.wikimedia.org/wiki/File:Ocean_Park,_Hong_Kong_22-06-2025(9).jpg) | #79bda0 | #47998a | 色相差 16°，同屬偏綠；太暗：亮度 58，照片 71（先確認兩邊同是受光面或同是陰影）；太平滑：細紋理 2.9，照片 11.0 | — |
+| 售票館暖杏灰泥牆 | [2024-04-11](https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_entrance_ticket_counter_April_2024_R12S_01.jpg) | #a87843 | #a17944 | 接近 | — |
+| 纜車站淡粉紅抹灰牆 | [2023-04-12](https://commons.wikimedia.org/wiki/File:HK_%E6%B8%AF%E5%B3%B6_%E5%8D%97%E5%8D%80_Southern_District_%E9%BB%83%E7%AB%B9%E5%9D%91_Wong_Chuk_Hang_%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Ocean_Park_Cable_Car_Terminus_April_2023_Px3_01.jpg) | #928982 | #b3a3a0 | 大：太亮：亮度 68，照片 58（先確認兩邊同是受光面或同是陰影）；太乾淨：大片深淺起伏 2.4，照片 8.8，缺污漬、水痕或修補的色差；太平滑：細紋理 0.9，照片 9.2 | 24.jpg 下午 15:12 拍攝，該外牆位於懸挑屋簷陰影內且帶裝飾派水平凹線，故照片條帶亮度略低、明暗起伏較高；主色相與飽和度與模型一致 |
+
 ## 空間抽查
 
 | 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
@@ -209,7 +224,7 @@
 
 ## 現況
 
-- Round 4 專項精修完成（版本 `838910b1e20bec1274cb`）：依維護者 Zarad0X 2026-12-25 對 PR #55 的五項意見完成外科手術式修正（纜車站寬深機房連藍機械與進出紅綠吊廂及滿佈綠大排檔、半透明翠綠人工湖與三層堆疊自然岩岸、平滑圓頂蛋穹與貫通左牆貼面長帶觸鬚、全園與山坡邊界密植樹木及大屋頂舊化紋理、移除厚切塊板改全外緣 16 米 RGBA 透明漸隱融入底圖），保留原有獲讚正門張拉膜、招牌與雕塑；所有靜態與瀏覽器檢查均零錯誤零警告，並已通過獨立盲審第 4 輪複核（**12/12 項目全數合格、0 嚴重／0 一般未結項**，僅保留 2 項輕微觀感備註）。
+- Round 5 程式覆檢與量色精修並獨立盲審結案（版本 `efd050d188d6cfdca2d7`，已合併最新 `origin/main` `d5ce8bc`）：保留 R4 獨立盲審 12/12 全數合格之視覺表現，並完全修正維護者 Zarad0X 指出之纜車索下方 `2.9 m²` 地面洞口（`x -169.9, z -96.2`）及全部 11 處共面疊面，同時依 `--look` 五項材料量色校準主牆抹灰與正門花崗石鋪地並將共用舊化（`HK_PROPS.weather`）提升至 39%；`site`（0 holes / 0 floating / 0% bare foot）、`flicker`（沒有疊面）、`detail`（0.0% small dense / 1.2% bare / 39% weathered）、`budget`（26,047 tris / 123 draw calls / 66 KB / 568,393 close）、`terrain`（0/0）、`hybrid --rebuild`（10 件全數重現）、`fonts`、`links`（0 dead）、`inspect`（0 errors / 0 warnings）及四條空間抽查全數通過；第 5 輪獨立盲審評核 `street`、`near`、`masonry`、`context` 及 8 項沿用項目 12/12 全數合格（31/31 項差異全數確認結案，零退步）。
 - 尚未核實之處：海洋奇觀地下主魚缸內部結構、正門平台地下停車場及南朗山南側高峰樂園建築群（由底圖承接）；僅於本機無頭 Microsoft Edge 驗證桌面與手機模擬，未在實體手機實測。
 
 ## 學到甚麼

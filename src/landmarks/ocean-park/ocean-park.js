@@ -402,7 +402,7 @@ window.buildOceanPark = function buildOceanPark(detail) {
   const mSteelTrussBlue = mat("#86add0", 0.40, { metalness: 0.44 });
   const mSteelDark = mat("#2e3740", 0.44, { metalness: 0.58 });
   const mWavePier = mat("#ffffff", 0.46, wavePierTex ? { map: wavePierTex } : { color: "#1d5299" });
-  const mSandstone = mat("#e4c196", 0.78);        // Warm apricot stucco matching 18.jpg & 19.jpg!
+  const mSandstone = mat("#dca86a", 0.78);        // Warm apricot stucco calibrated to 18.jpg & 19.jpg!
   const mSandstoneWarm = mat("#ccae88", 0.80);
   const mOceanBlue = mat("#15589e", 0.42, { metalness: 0.14 });
   const mTealTrim = mat("#198594", 0.44, { metalness: 0.14 });
@@ -416,7 +416,7 @@ window.buildOceanPark = function buildOceanPark(detail) {
   const mTerracottaDome = mat("#ffffff", 0.72, terracottaRoofTex ? { map: terracottaRoofTex } : { color: "#bd8464" });
   const mKioskDark = mat("#343c44", 0.76);
   const mUmbrellaBlue = mat("#1550a6", 0.62, { side: T.DoubleSide });
-  const mTaupeHall = mat("#5b4c43", 0.80);        // Deep chocolate-brown fine curved stucco (08.jpg, 09.jpg, 22.jpg!)
+  const mTaupeHall = mat("#574f4a", 0.80);        // Deep warm-grey chocolate stucco calibrated to 08.jpg & 09.jpg!
   const mTaupeRoof = mat("#ffffff", 0.86, roofMembraneTex ? { map: roofMembraneTex } : { color: "#9e9991" });
   const mSolar = mat("#4e6d90", 0.34, { metalness: 0.38, ...(solarTex ? { map: solarTex } : {}) });
   // Reflective sapphire-cobalt glass egg dome (08.jpg, 22.jpg, 28.jpg)
@@ -433,7 +433,7 @@ window.buildOceanPark = function buildOceanPark(detail) {
   const mRock = mat("#7b7166", 0.92);
   const mApplauseRoof = mat("#ffffff", 0.56, { metalness: 0.24, ...(applauseRoofTex ? { map: applauseRoofTex } : { color: "#5b8d80" }) });
   const mApplauseWall = mat("#7a9f92", 0.76);
-  const mStationPink = mat("#e2c2bc", 0.76);      // Soft pastel dusty-rose pink Art Deco stucco (24.jpg!)
+  const mStationPink = mat("#d5b7af", 0.76);      // Soft pastel dusty-rose pink Art Deco stucco calibrated to 24.jpg!
   const mStationRoof = mat("#e6e3dc", 0.78, roofMembraneTex ? { map: roofMembraneTex } : { color: "#b4b0a8" });
   const mVintageGreen = mat("#1d6b4c", 0.66);
   const mClockWhite = mat("#eeede6", 0.72);
@@ -796,8 +796,8 @@ window.buildOceanPark = function buildOceanPark(detail) {
   addPoly(gArcades, mOceanBlue, polyEastArcade, Y_PLAZA + 6.4, 0.55);
   addPoly(gArcades, mTaupeRoof, polyEastArcade, Y_PLAZA + 6.95, 0.25);
 
-  addCyl(gArcades, mSandstoneWarm, sx(60.5), Y_PLAZA + 3.6, 56.2, 7.4, 7.2);
-  addCyl(gArcades, mGreenRoof, sx(60.5), Y_PLAZA + 7.35, 56.2, 7.1, 0.35);
+  addCyl(gArcades, mSandstoneWarm, sx(60.5), Y_PLAZA + 3.70, 56.2, 7.4, 7.40);
+  addCyl(gArcades, mGreenRoof, sx(60.5), Y_PLAZA + 7.58, 56.2, 7.1, 0.32);
 
   const eDome = new T.Mesh(new T.SphereGeometry(4.5, far ? 14 : 26, far ? 8 : 14, 0, PI * 2, 0, PI * 0.55), mPearlDome);
   eDome.position.set(sx(35.5), Y_PLAZA + 6.8, 43.0);
@@ -852,7 +852,8 @@ window.buildOceanPark = function buildOceanPark(detail) {
   // =========================================================================
   addPoly(gAquarium, mTaupeHall, polyAquariumHall, Y_PLAZA, 16.4);
   addPoly(gAquarium, mTaupeRoof, polyAquariumHall, Y_PLAZA + 16.4, 0.45);
-  addPoly(gAquarium, mGreenRoof, polyGrandAquarium, Y_PLAZA + 4.45, 0.25);
+  // Flat top-only green terrace shelf (no side walls coplanar with mTaupeHall -> zero z-fighting!)
+  addPolyTop(gAquarium, mGreenRoof, polyGrandAquarium, Y_PLAZA + 4.46);
 
   addBox(gAquarium, mTaupeHall, sx(76.0), Y_PLAZA + 18.0, -84.0, 24.0, 2.8, 22.0, -0.58);
   addBox(gAquarium, mSolar, sx(93.0), Y_PLAZA + 17.15, -75.0, 22.0, 0.35, 16.0, -0.58);
@@ -1122,20 +1123,32 @@ window.buildOceanPark = function buildOceanPark(detail) {
     }
   }
 
-  // Continuous grounded Nam Long Shan (Brick Hill) fore-slope rising right behind the park — VIEWER ONLY (terrain: 0/0 on map!)
-  const HILL_CX = sx(-12.0), HILL_CZ = -156.0, HILL_RX = 158.0, HILL_RZ = 68.0;
+  // Continuous grounded Nam Long Shan (Brick Hill) fore-slope rising seamlessly from the southern plaza boundary — VIEWER ONLY (terrain: 0/0 on map!)
+  // Keeps HILL_CX/HILL_RX tight to the park footprint while extending HILL_CZ/HILL_RZ north under the cable car lines (x = -169.9, z = -96.2) -> 0 holes!
+  const HILL_CX = sx(-12.0), HILL_CZ = -150.0, HILL_RX = 158.0, HILL_RZ = 78.0;
+  function zSouthPad(wx) {
+    const ox = wx - OX;
+    if (ox >= 34.0) return -116.0;
+    if (ox >= -48.0) return -116.0 + ((34.0 - ox) / 82.0) * 24.0;
+    if (ox >= -112.0) return -92.0 + ((-48.0 - ox) / 64.0) * 20.0;
+    return -72.0;
+  }
   function hillHeight(wx, wz) {
     const dx = (wx - HILL_CX) / HILL_RX;
     const dz = (wz - HILL_CZ) / HILL_RZ;
     const r2 = dx * dx + dz * dz;
     if (r2 >= 1.0) return 0.0;
-    const falloff = (1.0 - r2) ** 1.45;
+    // Keep grassy apron flat at y = 0.0 wherever it tucks under the paved plaza / buildings, then ramp smoothly up the hillside!
+    const clear = Math.max(0.0, Math.min(1.0, (zSouthPad(wx) - 2.0 - wz) / 24.0));
+    const ramp = clear * clear * (3.0 - 2.0 * clear);
+    if (ramp <= 0.0) return 0.0;
+    const falloff = (1.0 - r2) ** 1.35;
     const px = (wx - sx(-64.2)) / 42.0;
     const pz = (wz + 168.6) / 34.0;
     const pBoost = 13.5 * Math.exp(-(px * px + pz * pz));
     const ridge = 2.6 * Math.sin(wx * 0.038 + 0.4) * Math.cos(wz * 0.048) * falloff
                 + 1.3 * Math.sin(wx * 0.095 - wz * 0.075) * falloff;
-    return Math.max(0.0, (36.0 * falloff + pBoost * (1.0 - r2) + ridge));
+    return Math.max(0.0, (36.0 * falloff + pBoost * (1.0 - r2) + ridge) * ramp);
   }
 
   if (isViewer) {
@@ -1237,7 +1250,7 @@ window.buildOceanPark = function buildOceanPark(detail) {
     mEscalatorBlue, mLagoonWater, mLagoonFloor, mRock, mClockWhite, mVintageGreen, mGlassWindow,
     mGlassCanopy, mGoldTrim, mGondolaRoofs, mGreenRoof, mTrellisGreen,
     mKioskDark, mUmbrellaBlue, mStationPink, mPylonWhite, mPodiumWall, mPearlDome, mTerracottaDome,
-    mPlazaPave, mPlazaDark, mApplauseWall, mApplauseRoof, mTaupeHall,
+    mPlazaPave, mPlazaDark, mApplauseWall, mApplauseRoof, mTaupeHall, mTaupeRoof, mStationRoof,
   };
 
   const closeCtx = {
@@ -1262,6 +1275,7 @@ window.buildOceanPark = function buildOceanPark(detail) {
   }
 
   flushBatches();
+  if (typeof closeCtx.finishWeather === "function") closeCtx.finishWeather();
   hk.finish();
 
   // =========================================================================

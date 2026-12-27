@@ -46,7 +46,7 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
       float nA=hkNoise(cellA), nA2=hkNoise(cellA+31.7);
       float dJointA=min(min(fR,1.-fR)*.44,min(fA,1.-fA)*.58);
       float groutA=(1.-smoothstep(.003,.007+fw,dJointA))*min(1.,.008/fw+.14)*(1.-farFade*.62);
-      vec3 cFore=mix(vec3(.31,.23,.18),vec3(.41,.32,.25),nA)*(.92+.16*nA2);
+      vec3 cFore=mix(vec3(.24,.21,.19),vec3(.38,.35,.32),nA)*(.90+.20*nA2);
       // Two crisp flush dark-charcoal granite rings (r=15.2..17.0 & 26.6..28.5) + 12 radial spokes
       float ring1=smoothstep(15.2,15.28,r)*(1.-smoothstep(16.92,17.0,r));
       float ring2=smoothstep(26.6,26.68,r)*(1.-smoothstep(28.42,28.5,r));
@@ -462,7 +462,7 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
     const nx = sx(49.5), nz = 169.2;
     // Low grey stone planter wall sits slightly BEHIND & left of the neon sign so "公園" is 100% unobstructed (15.jpg!)
     addBox(gPodium, street.granite(), nx + 3.8, Y_PLAZA + 0.40, nz - 1.2, 9.2, 0.80, 1.35, 0.35);
-    addBox(gEntrance, mats.mKioskDark, nx, Y_PLAZA + 1.50, nz, 4.4, 2.75, 0.24, 0.35);
+    addBox(gEntrance, mats.mKioskDark, nx, Y_PLAZA + 1.50, nz, 4.4, 2.75, 0.16, 0.35);
     signPlane(gEntrance, 4.15, 2.48, nx + Math.sin(0.35) * 0.14, Y_PLAZA + 1.50, nz + Math.cos(0.35) * 0.14, 0.35, (c, w, h) => {
       c.fillStyle = "#161a1e"; c.fillRect(0, 0, w, h);
       c.strokeStyle = "#e8ecef"; c.lineWidth = 6; c.strokeRect(10, 10, w - 20, h - 20);
@@ -556,9 +556,11 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
     // Outer recessed wet dark-granite overflow moat ring (13.jpg, 14.jpg)
     const moatGeo = new T.RingGeometry(6.8, 7.35, 48);
     moatGeo.rotateX(-PI / 2);
-    const moat = new T.Mesh(moatGeo, new T.MeshStandardMaterial({ color: 0x202628, roughness: 0.22, metalness: 0.14 }));
+    const moat = new T.Mesh(moatGeo, new T.MeshStandardMaterial({
+      color: 0x202628, roughness: 0.22, metalness: 0.14, polygonOffset: true, polygonOffsetFactor: -2,
+    }));
     moat.scale.set(1.20, 1.0, 0.84);
-    moat.position.set(fx, Y_PLAZA + 0.02, fz);
+    moat.position.set(fx, Y_PLAZA + 0.04, fz);
     gEntrance.add(moat);
 
     // Oval mosaic basin wall + rounded bullnose mosaic overflow lip
@@ -721,7 +723,7 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
       }
       const m = new T.Mesh(extrudePoly(pts, Y_PLAZA, h, 0.06), mWavePlanter);
       gPodium.add(m);
-      const soil = new T.Mesh(extrudePoly(pts.map(([x, z]) => [cx + (x - cx) * 0.92, cz + (z - cz) * 0.92]), Y_PLAZA + h - 0.02, 0.08), mSoil);
+      const soil = new T.Mesh(extrudePoly(pts.map(([x, z]) => [cx + (x - cx) * 0.92, cz + (z - cz) * 0.92]), Y_PLAZA + h + 0.07, 0.05), mSoil);
       gPodium.add(soil);
       hk.contact(gPodium, cx, Y_PLAZA + 0.02, cz, rx * 2.2, rz * 2.2, 0.26);
     }
@@ -1104,7 +1106,7 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
     hood.rotation.set(0, 0.3, PI / 2);
     hood.position.set(bx, Y_PLAZA + 18.24, bz);
     gAquarium.add(hood);
-    addBox(gAquarium, mats.mPodiumWall, bx, Y_PLAZA + 17.55, bz + 0.34, 0.58, 0.96, 0.14, 0.3);
+    addBox(gAquarium, mats.mPodiumWall, bx + Math.sin(0.3) * 0.42, Y_PLAZA + 17.55, bz + Math.cos(0.3) * 0.42, 0.58, 0.96, 0.10, 0.3);
   }
 
   // =========================================================================
@@ -1478,9 +1480,9 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
       const pz = az + uz * (i * 5.1) + nz * 0.22;
       addBox(gPavCarousel, mats.mClockWhite, px, Y_WF + 4.75, pz, 0.62, 9.4, 0.55, ary);
     }
-    // Flush recessed glazed foyer bays & overhanging steel entrance canopy on NW facade
-    addBox(gPavCarousel, mats.mGlassWindow, ax + nx * 0.14, Y_WF + 2.4, az + nz * 0.14, 15.8, 4.4, 0.30, ary);
-    addBox(gPavCarousel, mWarmShop, ax - nx * 0.08, Y_WF + 2.4, az - nz * 0.08, 15.2, 4.0, 0.20, ary);
+    // Flush recessed glazed foyer bays & overhanging steel entrance canopy on NW facade (clear of wall face -> zero z-fighting!)
+    addBox(gPavCarousel, mWarmShop, ax + nx * 0.10, Y_WF + 2.4, az + nz * 0.10, 15.2, 4.0, 0.08, ary);
+    addBox(gPavCarousel, mats.mGlassWindow, ax + nx * 0.22, Y_WF + 2.4, az + nz * 0.22, 15.8, 4.4, 0.12, ary);
     addBox(gPavCarousel, mats.mSteelWhite, ax + nx * 1.45, Y_WF + 4.9, az + nz * 1.45, 17.4, 0.24, 3.1, ary);
     // Roof standing-seam arch ribs on Applause Pavilion barrel roof
     for (let k = -4; k <= 4; k++) {
@@ -1530,14 +1532,15 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
       const enx = -edz / elen, enz = edx / elen;
       const ery = Math.atan2(-edz, edx);
       const emx = (ex0 + ex1) * 0.5, emz = (ez0 + ez1) * 0.5;
-      addBox(grp, mats.mSandstoneWarm, emx + enx * 0.14, y0 + hWall * 0.72, emz + enz * 0.14, elen - 1.2, 0.38, 0.28, ery);
-      addBox(grp, mats.mPodiumWall, emx + enx * 0.14, y0 + 1.4, emz + enz * 0.14, elen - 1.2, 0.32, 0.26, ery);
+      // Distinct recessed/proud planes (>= 4cm separation front & back!) -> ZERO z-fighting with walls, pilasters or grilles!
+      addBox(grp, mats.mSandstoneWarm, emx + enx * 0.11, y0 + hWall * 0.72, emz + enz * 0.11, elen - 1.2, 0.38, 0.30, ery);
+      addBox(grp, mats.mPodiumWall, emx + enx * 0.10, y0 + 1.4, emz + enz * 0.10, elen - 1.2, 0.32, 0.28, ery);
       const nPil = Math.max(3, Math.floor(elen / 6.5));
       for (let i = 1; i < nPil; i++) {
         const f = i / nPil;
-        addBox(grp, mats.mSandstoneWarm, ex0 + edx * f + enx * 0.16, y0 + hWall * 0.5, ez0 + edz * f + enz * 0.16, 0.52, hWall - 0.6, 0.36, ery);
+        addBox(grp, mats.mSandstoneWarm, ex0 + edx * f + enx * 0.12, y0 + hWall * 0.5, ez0 + edz * f + enz * 0.12, 0.52, hWall - 0.6, 0.42, ery);
       }
-      addBox(grp, mats.mKioskDark, emx + enx * 0.16, y0 + hWall * 0.48, emz + enz * 0.16, Math.min(10.0, elen * 0.42), 2.2, 0.20, ery);
+      addBox(grp, mats.mKioskDark, emx + enx * 0.09, y0 + hWall * 0.48, emz + enz * 0.09, Math.min(10.0, elen * 0.42), 2.2, 0.10, ery);
     }
   }
 
@@ -2512,4 +2515,22 @@ window.buildOceanParkCloseDetails = function buildOceanParkCloseDetails(ctx) {
   const ptLagoon = new T.PointLight(0x36e6dc, 320, 64, 1.8);
   ptLagoon.position.set(LAGOON_X, Y_WATER + 7.5, LAGOON_Z);
   gNight.add(ptLagoon);
+
+  // Subtle shared HK_PROPS.weather tropical rain-run, patina & covered-way shade on close-tier stucco, concrete, roofs & paving
+  if (typeof P.weather === "function") {
+    const aged = P.weather({ hk });
+    for (const m of [mats.mSandstone, mats.mArcadeWall, mats.mArcadeLavender, mats.mClockWhite, mats.mApplauseWall]) {
+      aged(m, "plaster", { runs: 0.14, foot: 0.22, broad: 0.08, patch: 0.03, grain: 0.05, top: 0.28 });
+    }
+    aged(mats.mStationPink, "plaster", { runs: 0.24, foot: 0.28, broad: 0.15, patch: 0.06, grain: 0.08, top: 0.32 });
+    aged(mats.mTaupeHall, "plaster", { runs: 0.22, foot: 0.26, broad: 0.11, patch: 0.04, grain: 0.07, top: 0.28 });
+    aged(mats.mPodiumWall, "concrete", { runs: 0.20, foot: 0.28, broad: 0.08, grain: 0.06 });
+    for (const m of [mats.mTaupeRoof, mats.mStationRoof, mats.mApplauseRoof, mats.mTerracottaDome]) {
+      aged(m, "tile", { broad: 0.09, top: 0.34 });
+    }
+    for (const m of [meshes.upperDeckMesh.material, meshes.lowerDeckMesh.material]) {
+      aged(m, "stone", { hold: 0, runs: 0, foot: 0, broad: 0.16, patch: 0.06, grain: 0.10, top: 0.0 });
+    }
+    ctx.finishWeather = () => aged.finish(ctx.root);
+  }
 };

@@ -8,7 +8,7 @@ import vm from "node:vm";
 import {atlasContext} from "./sandbox.mjs";
 import {root,source} from "./registry.mjs";
 import {flickerReport} from "./flicker.mjs";
-import {allowed,covered,inside,landmarkCover} from "./blocks.mjs";
+import {allowed,covered,doubts,inside,landmarkCover,offRoad} from "./blocks.mjs";
 
 const read=async name=>{const ctx=vm.createContext({});ctx.window=ctx;vm.runInContext(await readFile(path.join(source,name),"utf8"),ctx);return ctx;};
 
@@ -42,12 +42,26 @@ test("the ordinary buildings and street trees of each surface build, and leave t
     assert(calls===1&&triangles<60000,`${calls} draw calls, ${triangles} triangles`);
     const size=new T.Box3().setFromObject(city);assert(size.min.y>=-.01&&size.min.x>box[0]-40&&size.max.x<box[2]+40);
     // Every wall faces away from its building: a step along the normal leaves the outline.
-    const [,,,,,,,,[ring]]=data.find(row=>row[8].length===1),points=ring.flatMap((v,i)=>i%2?[]:[[v/10,ring[i+1]/10]]);
-    const at=city.children[0].geometry.attributes,n=data.indexOf(data.find(row=>row[8].length===1));
-    if(n===0) for(let i=0;i<points.length*4;i+=4){
-      const x=(at.position.getX(i)+at.position.getX(i+1))/2+at.normal.getX(i)*.05,z=(at.position.getZ(i)+at.position.getZ(i+1))/2+at.normal.getZ(i)*.05;
-      assert(!inside(points,x,z),"a wall faces inwards");
+    {
+      const at=city.children[0].geometry.attributes;let walls=0;
+      for(const [key,foot,,,,,,,rings] of data){
+        const outlines=rings.map(ring=>ring.flatMap((v,i)=>i%2?[]:[[v/10,ring[i+1]/10]])),solid=(x,z)=>inside(outlines[0],x,z)&&!outlines.slice(1).some(r=>inside(r,x,z));
+        const key4=(x,y,z)=>[x,y,z].map(v=>Math.round(v*10)).join(),edges=new Map();
+        for(const r of outlines)r.forEach((p,i)=>{const q=r[(i+1)%r.length];edges.set([key4(p[0],foot,p[1]),key4(q[0],foot,q[1])].sort().join("|"),1);});
+        for(let i=0;i+3<at.position.count;i+=1){
+          if(at.look.getX(i)>5||Math.abs(at.position.getY(i)-foot)>.01||at.wall.getX(i)!==0||at.wall.getY(i)!==foot)continue;
+          const a=[0,1].map(k=>[at.position.getX(i+k),at.position.getY(i+k),at.position.getZ(i+k)]);
+          if(!edges.has(a.map(p=>key4(...p)).sort().join("|"))||Math.hypot(a[1][0]-a[0][0],a[1][2]-a[0][2])<.5)continue;
+          const edge=a.map(p=>key4(...p)).sort().join("|");walls++;if(!solid((a[0][0]+a[1][0])/2+at.normal.getX(i)*.03,(a[0][2]+a[1][2])/2+at.normal.getZ(i)*.03))edges.set(edge,2);else if(edges.get(edge)===1)edges.set(edge,0);
+        }
+        assert(![...edges.values()].includes(0),`${key}: a wall faces inwards`);   // a neighbour may share the edge
+      }
+      assert(walls>data.length*3,`${walls} walls checked`);
     }
+    // The facts agree with each other and with the road decks, and no tree stands on a carriageway.
+    const {decks,streets}=ctx.buildStreetGround(id,{box}).userData,known={540014897:"substation: tall equipment floors"};
+    assert.deepEqual(doubts(data,decks,known),[]);
+    for(const [x,z] of ctx.HK_STREET_TREES[id]){const at=offRoad([x/10,z/10],streets);assert(at&&Math.hypot(at[0]-x/10,at[1]-z/10)<.3,`tree on a road at ${x/10}, ${z/10}`);}
     const trees=ctx.HK_STREET_TREES[id];
     for(const [x,z,r] of trees) assert(within(box,x/10,z/10)&&r>10&&r<60,`tree at ${x/10}, ${z/10}`);
     const grown=ctx.buildStreetTrees(id),eye=new T.Vector3(0,60,0);
@@ -76,4 +90,15 @@ test("two surfaces in one plane are found, and hidden contacts are not",async()=
     put("#888888",10,1,10,.5);put("#cc2222",4,1,4,y);g.updateMatrixWorld(true);return g;};
   assert(flickerReport(ctx,scene(.5)).length,"tops at the same height flicker");
   assert.equal(flickerReport(ctx,scene(1.5)).length,0,"a block standing on another does not");
+});
+
+test("facts that cannot both be right are found before anything is built",()=>{
+  const ring=[0,0,200,0,200,200,0,200],row=(foot,top,floors,kind=2)=>[1,foot,top,floors,kind,"cccccc","333333","888888",[ring]],deck={half:4,trace:[[-20,12,10],[10,12,10],[40,12,10]]};
+  assert.equal(doubts([row(0,30,9)]).length,0);
+  assert.equal(doubts([row(0,14,7)]).length,1,"storeys too low");
+  assert.equal(doubts([row(20,20,1)]).length>0,true,"no height");
+  assert.equal(doubts([row(0,30,9)],[deck]).length,1,"a road deck through a building");
+  assert.equal(doubts([row(0,9.5,2)],[deck]).length,0,"a building under a deck");
+  assert.equal(offRoad([10,10],[deck]),null);assert.deepEqual(offRoad([10,30],[deck]),[10,30]);
+  assert(offRoad([10,14],[deck])[1]>=14.4,"moved to the kerb");
 });

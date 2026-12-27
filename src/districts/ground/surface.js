@@ -22,12 +22,15 @@ window.buildStreetGround=function(id,{box,fade=70,deck=6.2}={}){
   const key=p=>p.x+","+p.y,uses=new Map(),low=new Set();
   const roads=D.roads.map(([rank,width,lanes,oneway,layer,list])=>({rank,half:width/20,lanes,oneway,layer,points:metres(list)}));
   for(const r of roads)r.points.forEach((p,i)=>{const k=key(p);if(r.rank)uses.set(k,(uses.get(k)??0)+(i===0||i===r.points.length-1?1:2));if(!r.layer)low.add(k);});
-  // Height of a deck: up from its lowest ends at one in sixteen, as far as `deck` metres.
+  // Height of a deck: up from its lowest ends at one in fourteen, as far as the levels measured on decks
+  // of the same layer near by, or `deck` metres where there is none.
+  const cap=(p,layer)=>{let sum=0,weight=0;for(const [x,z,h,l] of D.levels??[]){const d=Math.hypot(x/10-p.x,z/10-p.y);if(l!==layer||d>160)continue;const w=1/(d+4)**2;sum+=h/10*w;weight+=w;}return weight?sum/weight:deck;};
+  const most=new Map();
   const height=new Map(),next=new Map(),queue=[];
-  for(const r of roads)if(r.layer)r.points.forEach((p,i)=>{const k=key(p);if(!next.has(k))next.set(k,[]);if(i){const q=r.points[i-1],d=p.distanceTo(q);next.get(k).push([key(q),d]);next.get(key(q)).push([k,d]);}});
+  for(const r of roads)if(r.layer)r.points.forEach((p,i)=>{const k=key(p);if(!next.has(k))next.set(k,[]);most.set(k,Math.min(most.get(k)??Infinity,cap(p,r.layer)));if(i){const q=r.points[i-1],d=p.distanceTo(q);next.get(k).push([key(q),d]);next.get(key(q)).push([k,d]);}});
   for(const k of next.keys())if(low.has(k)){height.set(k,0);queue.push(k);}
-  while(queue.length){queue.sort((a,b)=>height.get(a)-height.get(b));const k=queue.shift();for(const [n,d] of next.get(k)){const h=Math.min(deck,height.get(k)+d/16);if(h<(height.get(n)??Infinity)){height.set(n,h);if(h<deck)queue.push(n);}}}
-  const rise=p=>height.get(key(p))??deck;
+  while(queue.length){queue.sort((a,b)=>height.get(a)-height.get(b));const k=queue.shift();for(const [n,d] of next.get(k)){const h=Math.min(most.get(n),height.get(k)+d/14);if(h<(height.get(n)??Infinity)){height.set(n,h);if(h<most.get(n))queue.push(n);}}}
+  const rise=p=>height.get(key(p))??most.get(key(p))??deck;
 
   // A road cut into short pieces, with the direction across it at every point.
   function trace(r){
@@ -86,6 +89,14 @@ window.buildStreetGround=function(id,{box,fade=70,deck=6.2}={}){
   for(const c of chains.slice(1))if(c.length>3)area(metres((c[0].join()===c.at(-1).join()?c.slice(1):c).flat()),"paving");
   area(land,"paving");
   for(const want of ["earth","brick","asphalt","grass"])for(const [kind,list] of D.areas)if(kind===want&&want!=="grass")area(metres(list),kind);
+  // Trees that stand close together on paving share a planted bed.
+  const crowns=(window.HK_STREET_TREES?.[id]??[]).map(([x,z,r])=>[x/10,z/10,r/10]);
+  for(const [x,z,r] of crowns){
+    if(crowns.filter(([a,b])=>Math.hypot(a-x,b-z)<9).length<4)continue;
+    const c=vertex(flat,x,0,z,"grass"),first=c+1,n=12,w=Math.max(2.6,r*1.3);
+    for(let i=0;i<=n;i++)vertex(flat,x+Math.cos(i*Math.PI*2/n)*w,0,z+Math.sin(i*Math.PI*2/n)*w,"grass");
+    for(let i=0;i<n;i++)flat.index.push(c,first+i+1,first+i);
+  }
   const streets=lines.filter(r=>!r.layer).sort((a,b)=>a.rank-b.rank);
   for(const r of streets)ribbon(flat,r,r.half+.32,"kerb");
   for(const [kind,list] of D.areas)if(kind==="grass")area(metres(list),kind);
@@ -99,14 +110,17 @@ window.buildStreetGround=function(id,{box,fade=70,deck=6.2}={}){
   }
 
   // ---- One material: colour, roughness and marks by kind, all in metres. ----
-  const eye=new T.Vector3(),uniforms={hkEye:{value:eye},hkBox:{value:new T.Vector4(...box)},hkFade:{value:fade}};
+  const eye=new T.Vector3(),uniforms={hkEye:{value:eye},hkBox:{value:new T.Vector4(...box)},hkFade:{value:fade},hkIn:{value:1}};
   function material(solid){
-    const m=new T.MeshStandardMaterial({color:"#ffffff",roughness:.95,metalness:0,transparent:!solid,depthWrite:solid,side:T.DoubleSide});
+    const m=new T.MeshStandardMaterial({color:"#ffffff",roughness:.95,metalness:0,depthWrite:solid,side:T.DoubleSide,
+      // The edges fade by covering fewer samples of a pixel, not by blending: where pieces overlap, the last one
+      // drawn still hides the others. What is behind keeps its own opacity.
+      ...(solid?{}:{alphaToCoverage:true,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.ZeroFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor})});
     m.customProgramCacheKey=()=>"hk-ground-"+solid;
     m.onBeforeCompile=s=>{
       Object.assign(s.uniforms,uniforms);
       s.vertexShader="attribute vec4 road;attribute vec2 kind;varying vec4 vRoad;varying vec2 vKind;varying vec3 vAt;varying vec3 vWorld;\n"+s.vertexShader.replace("#include <project_vertex>","vRoad=road;vKind=kind;vAt=position;vWorld=(modelMatrix*vec4(position,1.)).xyz;\n#include <project_vertex>");
-      s.fragmentShader=`varying vec4 vRoad;varying vec2 vKind;varying vec3 vAt;varying vec3 vWorld;uniform vec3 hkEye;uniform vec4 hkBox;uniform float hkFade;
+      s.fragmentShader=`varying vec4 vRoad;varying vec2 vKind;varying vec3 vAt;varying vec3 vWorld;uniform vec3 hkEye;uniform vec4 hkBox;uniform float hkFade,hkIn;
         float h1(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
         float n1(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y);}
         float n3(vec2 p){return .5*n1(p)+.3*n1(p*2.7+9.)+.2*n1(p*6.1+31.);}
@@ -152,9 +166,9 @@ window.buildStreetGround=function(id,{box,fade=70,deck=6.2}={}){
           white=max(bar(edge,.05)*inside*step(fract(s/6.),.34),centre*step(fract(s/6.),.67))*show*step(1.,abs(vRoad.w)-.5);
           return mix(c,vec3(.70,.69,.65),white*(.88-.4*n3(p*2.1)));
         }
-        float hkFar(){vec2 d=min(vAt.xz-hkBox.xy,hkBox.zw-vAt.xz);return smoothstep(0.,hkFade,min(d.x,d.y));}
+        float hkFar(){vec2 d=min(vAt.xz-hkBox.xy,hkBox.zw-vAt.xz);float a=smoothstep(0.,hkFade,min(d.x,d.y))*hkIn;return a<=0.?0.:a>=1.?1.:clamp(a+(h1(gl_FragCoord.xy)-.5)*.24,0.,1.);}
         `+s.fragmentShader
-        .replace("#include <color_fragment>","#include <color_fragment>\nfloat hkRough;vec3 hkBump;diffuseColor.rgb=ground(hkRough,hkBump);"+(solid?"":"diffuseColor.a=hkFar();"))
+        .replace("#include <color_fragment>","#include <color_fragment>\nfloat hkRough;vec3 hkBump;diffuseColor.rgb=ground(hkRough,hkBump);"+(solid?"":"diffuseColor.a=hkFar();if(diffuseColor.a<.02)discard;"))
         .replace("#include <roughnessmap_fragment>","float roughnessFactor=hkRough;")
         .replace("#include <normal_fragment_maps>","normal=normalize((viewMatrix*vec4(normalize(vec3(0.,1.,0.)+hkBump),0.)).xyz);")
         .replace("#include <opaque_fragment>",`if(vKind.x<.5){ // the sky in the water
@@ -172,7 +186,7 @@ window.buildStreetGround=function(id,{box,fade=70,deck=6.2}={}){
   const floor=mesh(flat,false);floor.renderOrder=-10;floor.name="street-surface";root.add(floor);
 
   // ---- Decks: a slab, parapets and columns under the recorded line; how the columns stand is estimated. ----
-  const up=lines.filter(r=>r.layer);
+  const up=lines.filter(r=>r.layer),raisedParts=new T.Group();root.add(raisedParts);
   if(up.length){
     for(const r of up)ribbon(raised,r,r.half,"road",.02);
     const pos=[],index=[],quad=(a,b,c,d)=>{const i=pos.length/3;pos.push(...a,...b,...c,...d);index.push(i,i+1,i+2,i,i+2,i+3);};
@@ -184,9 +198,13 @@ window.buildStreetGround=function(id,{box,fade=70,deck=6.2}={}){
         clear+=b.s-a.s;if(clear>24&&b.y>3.4){clear=0;for(let j=0;j<10;j++){const p=j*Math.PI/5,q=(j+1)*Math.PI/5;quad([b.x+Math.cos(p)*.8,0,b.z+Math.sin(p)*.8],[b.x+Math.cos(q)*.8,0,b.z+Math.sin(q)*.8],[b.x+Math.cos(q)*.8,b.y-1,b.z+Math.sin(q)*.8],[b.x+Math.cos(p)*.8,b.y-1,b.z+Math.sin(p)*.8]);}}
       }}
     const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(pos,3));g.setIndex(index);const gg=g.toNonIndexed();gg.computeVertexNormals();
-    const concrete=new T.MeshStandardMaterial({color:"#a9a79f",roughness:.92,side:T.DoubleSide}),o=new T.Mesh(gg,concrete);o.castShadow=o.receiveShadow=true;o.name="street-decks";
-    root.add(o,mesh(raised,true));
+    const concrete=new T.MeshStandardMaterial({color:"#b9ab94",roughness:.92,side:T.DoubleSide}),o=new T.Mesh(gg,concrete);o.castShadow=o.receiveShadow=true;o.name="street-decks";
+    raisedParts.add(o,mesh(raised,true));
   }
+  // 0..1: how far the surface has come in; the decks rise out of it.
+  root.userData.show=t=>{uniforms.hkIn.value=t;raisedParts.scale.y=Math.max(t,.001);};
+  root.userData.streets=streets.map(r=>({half:r.half,trace:r.trace.map(({x,z})=>[x,0,z])}));
+  root.userData.decks=up.map(r=>({half:r.half,trace:r.trace.map(({x,y,z})=>[x,y,z])}));
   root.userData.eye=eye;root.userData.trees=D.trees.map(([x,z])=>[x/10,z/10]);
   return root;
 };

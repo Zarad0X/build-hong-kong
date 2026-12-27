@@ -559,45 +559,56 @@
     const streets=window.HK_STREETS.map(({id,coordinates,box,blocks,scripts,props=[]})=>{
       const at=maplibregl.MercatorCoordinate.fromLngLat(coordinates),scale=at.meterInMercatorCoordinateUnits()/metre;
       const point=vector((at.x-origin.x)/metre,.32,(at.y-origin.y)/metre);
-      return {id,box,blocks,scripts,props,scale,point,bounds:new T.Box3(vector(box[0],-1,box[1]).multiplyScalar(scale).add(point),vector(box[2],blocks?250:30,box[3]).multiplyScalar(scale).add(point)),model:null,retryAt:0};
+      return {id,box,blocks,scripts,props,scale,point,bounds:new T.Box3(vector(box[0],-1,box[1]).multiplyScalar(scale).add(point),vector(box[2],blocks?250:30,box[3]).multiplyScalar(scale).add(point)),model:null,since:0,retryAt:0,replantAt:0};
     });
     const streetEye=vector(0,0,0);
     function syncStreets(rise){
       siteFrustum.setFromProjectionMatrix(camera.projectionMatrix);
+      const zoom=map.getZoom();
       for(const street of streets){
-        const near=!alone&&siteFrustum.intersectsBox(street.bounds),wanted=is3D&&near&&map.getZoom()>=14.6;
+        const near=!alone&&siteFrustum.intersectsBox(street.bounds),wanted=is3D&&near&&zoom>=14.5;
         if(street.model){
-          street.model.visible=wanted;street.model.userData.eye.copy(siteEye);
+          // Everything comes in over half a zoom level, the same both ways, and over a second when it arrives late.
+          const show=wanted?T.MathUtils.smoothstep(zoom,14.5,15.1)*Math.min(1,(performance.now()-street.since)/900):0;
+          if(wanted&&performance.now()-street.since<900)map.triggerRepaint();
+          street.model.visible=show>0;street.model.userData.eye.copy(siteEye);street.model.userData.show(show);
           if(street.trees){
             // Leaves are fetched once the view is close.
-            const close=wanted&&map.getZoom()>=16;
-            street.trees.visible=wanted;
+            const close=wanted&&zoom>=16;
+            street.trees.visible=show>0;street.trees.scale.y=street.scale*Math.max(show,.001);
             if(close&&!street.leaves){street.leaves="asked";window.HK_LOADER.loadProps(street.props,"close").then(()=>{street.leaves="here";map.triggerRepaint();}).catch(()=>{street.leaves="";});}
             if(wanted)street.trees.userData.update(streetEye.copy(siteEye).sub(street.point).divideScalar(street.scale),close&&street.leaves==="here");
           }
           if(street.city){
-            // These rise with the plain city they stand in for.
-            street.city.visible=near&&rise>0;street.city.scale.y=street.scale*Math.max(rise,.001);street.city.userData.eye.copy(siteEye);
+            // These rise with the plain city they stand in for, in its colours at first.
+            street.city.visible=near&&rise>0;street.city.scale.y=street.scale*Math.max(rise,.001);street.city.userData.eye.copy(siteEye);street.city.userData.show(show);
           }
-          continue;
         }
-        if(!wanted||street.busy||performance.now()<street.retryAt)continue;
-        street.busy=true;
-        Promise.all([window.HK_LOADER.loadProps(street.props,"map"),window.HK_LOADER.files(street.scripts)]).then(()=>{
-          const model=street.model=window.buildStreetGround(street.id,{box:street.box});
-          model.position.copy(street.point);model.scale.setScalar(street.scale);
-          scene.add(model);model.updateMatrixWorld(true);
-          if(street.blocks){
-            const city=street.city=window.buildStreetBlocks(street.id),[minX,minZ,maxX,maxZ]=street.blocks.map(v=>v*street.scale);
-            city.position.copy(street.point);city.scale.setScalar(street.scale);scene.add(city);
-            addZone({x:street.point.x,z:street.point.z,cos:1,sin:0,minX,maxX,minZ,maxZ});
-          }
-          if(street.props.length){
+        // Fetched a little before it is wanted.
+        if(!is3D||!near||zoom<14)continue;
+        const again=()=>{setTimeout(()=>map.triggerRepaint(),30100);return performance.now()+30000;};
+        if(!street.model&&!street.busy&&performance.now()>=street.retryAt){
+          street.busy=true;
+          window.HK_LOADER.files(street.scripts).then(()=>{
+            const model=street.model=window.buildStreetGround(street.id,{box:street.box});
+            model.position.copy(street.point);model.scale.setScalar(street.scale);
+            scene.add(model);model.updateMatrixWorld(true);street.since=performance.now();
+            if(street.blocks){
+              const city=street.city=window.buildStreetBlocks(street.id),[minX,minZ,maxX,maxZ]=street.blocks.map(v=>v*street.scale);
+              city.position.copy(street.point);city.scale.setScalar(street.scale);scene.add(city);
+              addZone({x:street.point.x,z:street.point.z,cos:1,sin:0,minX,maxX,minZ,maxZ});
+            }
+            map.triggerRepaint();
+          }).catch(error=>{console.warn("街面未能載入",error);street.retryAt=again();}).finally(()=>{street.busy=false;});
+        }
+        // The trees are extra: streets and buildings stand without them.
+        if(street.props.length&&street.model&&!street.trees&&!street.planting&&performance.now()>=street.replantAt){
+          street.planting=true;
+          window.HK_LOADER.loadProps(street.props,"map").then(()=>{
             const trees=street.trees=window.buildStreetTrees(street.id);
-            trees.position.copy(street.point);trees.scale.setScalar(street.scale);scene.add(trees);trees.updateMatrixWorld(true);
-          }
-          map.triggerRepaint();
-        }).catch(error=>{console.warn("街面未能載入",error);street.retryAt=performance.now()+30000;}).finally(()=>{street.busy=false;});
+            trees.position.copy(street.point);trees.scale.setScalar(street.scale);scene.add(trees);trees.updateMatrixWorld(true);map.triggerRepaint();
+          }).catch(error=>{console.warn("街樹未能載入",error);street.replantAt=again();}).finally(()=>{street.planting=false;});
+        }
       }
     }
     let renderer;
@@ -798,7 +809,7 @@
     }
     map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"top-right");
     map.addControl(new maplibregl.ScaleControl({maxWidth:105,unit:"metric"}),"bottom-left");
-    map.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:"中環街區樓高：香港地政總署"}),"bottom-right");
+    map.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:"樓高：地政總署"}),"bottom-right");
     let vectorDataSeen=false;
     map.on("sourcedata",event=>{
       if(event.sourceId==="openmaptiles" && event.tile?.state==="loaded") vectorDataSeen=true;

@@ -1,13 +1,14 @@
 // Turns OpenStreetMap records into the data of one street surface (src/districts/ground/<id>.js).
-//   node tools/ground.mjs <id> <overpass.json> <lng> <lat>
+//   npm run ground -- <id> <overpass.json> <lng> <lat> [levels.json]
+//   levels.json  [[x, z, metres above the street, layer], ...]: measured levels of road decks
 // The JSON is an Overpass answer with geometry (`out geom`). Positions become decimetres east and south
 // of the given point. Lanes, directions, layers and outlines are kept as recorded; a road without a lane
 // count gets a width by its class, and is listed in the summary as estimated.
 import {readFile,writeFile} from "node:fs/promises";
-const [id,file,lng,lat]=process.argv.slice(2);
-if(!lat){console.log("npm run ground -- <id> <overpass.json> <lng> <lat>");process.exit(1);}
-const {elements}=JSON.parse(await readFile(file)),K=Math.cos(lat*Math.PI/180)*111320;
-const dm=p=>[Math.round((p.lon-lng)*K*10),Math.round(-(p.lat-lat)*1107000)];
+const [id,file,lng,lat,measured]=process.argv.slice(2);
+if(!lat){console.log("npm run ground -- <id> <overpass.json> <lng> <lat> [levels.json]");process.exit(1);}
+const {elements}=JSON.parse(await readFile(file)),K=Math.cos(lat*Math.PI/180)*111195;   // metres in a degree, as the map measures them
+const dm=p=>[Math.round((p.lon-lng)*K*10),Math.round(-(p.lat-lat)*1111950)];
 const DRIVE={motorway:2,trunk:2,trunk_link:1,primary:2,primary_link:1,secondary:2,secondary_link:1,tertiary:2,tertiary_link:1,unclassified:1,residential:1,service:0};
 const GROUND=t=>t.leisure==="park"||t["area:highway"]==="footway"?"brick"
   :/grass|wood|scrub/.test([t.natural,t.surface,t.landuse].join())||t.leisure==="garden"||t["area:highway"]==="verge"?"grass"
@@ -34,5 +35,7 @@ for(const e of elements){
   const kind=GROUND(t),closed=line.length>3&&line[0].join()===line.at(-1).join();
   if(kind&&closed)areas.push([kind,line.slice(0,-1).flat()]);
 }
-await writeFile(`src/districts/ground/${id}.js`,`// Streets of ${id}, from OpenStreetMap (© OpenStreetMap contributors, ODbL). Made by tools/ground.mjs; do not edit.\n(window.HK_GROUND_DATA??={})[${JSON.stringify(id)}]=${JSON.stringify({roads,areas,coast,crossings,trees})};\n`);
+const levels=measured?JSON.parse(await readFile(measured)).map(([x,z,h,layer])=>[Math.round(x*10),Math.round(z*10),Math.round(h*10),layer]):[];
+const decks=roads.filter(r=>r[4]).length;if(decks&&!levels.length)console.log(`WARNING: ${decks} road decks and no measured level: their height will be an estimate. Look for spot levels first (docs/blocks.md).`);
+await writeFile(`src/districts/ground/${id}.js`,`// Streets of ${id}, from OpenStreetMap (© OpenStreetMap contributors, ODbL). Made by tools/ground.mjs; do not edit.\n(window.HK_GROUND_DATA??={})[${JSON.stringify(id)}]=${JSON.stringify({roads,areas,coast,crossings,trees,levels})};\n`);
 console.log(roads.length,"roads,",guessed,"without a lane count;",areas.length,"areas;",crossings.length,"crossings;",trees.length,"trees;",coast.map(c=>c[0]+"→"+c.at(-1)).join(" | "));

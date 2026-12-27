@@ -61,6 +61,7 @@ Models are procedural: no imported meshes, textures drawn on canvas. The map is 
 
 - Inspired by [Building New York City with Agents](https://arxiv.org/abs/2612.07444).
 - Base map tiles by [OpenFreeMap](https://openfreemap.org/), © [OpenMapTiles](https://www.openmaptiles.org/), data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+- Heights and storey counts of the ordinary buildings around Central come from Lands Department building records (Hong Kong SAR Government), as shared by Esri China (Hong Kong). See [how these buildings are made](docs/blocks.md).
 - MapLibre GL JS 4.7.1 and Three.js 0.160.1 are vendored in `src/vendor/` under their own licences.
 - Code and models are released under the [MIT licence](LICENSE).
 - Building names, logos and signage belong to their owners and appear only to depict the places as they are. This project is not affiliated with or endorsed by any of them. Models are approximations and are not survey data.

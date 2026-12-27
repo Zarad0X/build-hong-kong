@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {statSync} from "node:fs";
+import {readFile} from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import {root} from "./registry.mjs";
@@ -39,4 +40,29 @@ test("no screenshots or oversized files are committed",t=>{
     }
   }
   assert.deepEqual(problems,[]);
+});
+
+// Every rule added on top of the others makes all of them less likely to be read. These guides were 77 KB before they
+// were merged; a new rule replaces an old one or waits.
+test("the guides every builder reads stay short",async()=>{
+  const limits={"AGENTS.md":9,"CONTRIBUTING.md":7,"studio/QUALITY.md":10,"studio/PLAYBOOK.md":16,"docs/realism.md":9,"studio/SOURCES.md":5,"docs/blocks.md":7};
+  for(const [file,kb] of Object.entries(limits)){
+    const size=(await readFile(path.join(root,file))).length/1024;
+    assert(size<=kb,`${file} is ${size.toFixed(1)} KB, over ${kb}. Take something out, or let a check say it instead.`);
+  }
+});
+
+test("links between the guides lead somewhere",async()=>{
+  const files=tracked()?.filter(f=>/^(?:[A-Z]+\.md|docs\/.*\.md|studio\/[^/]*\.md|studio\/templates\/.*\.md|\.github\/.*\.md)$/.test(f))??[],broken=[];
+  const slug=h=>h.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,"").trim().replace(/\s/g,"-");
+  for(const file of files){
+    let text;try{text=await readFile(path.join(root,file),"utf8");}catch{continue;}
+    for(const [,to] of text.replace(/```[\s\S]*?```/g,"").matchAll(/\]\(([^)\s]+)\)/g)){
+      if(/^(?:https?:|mailto:)/.test(to)||/[<{]|待填/.test(to))continue;
+      const [name,anchor]=decodeURI(to).split("#"),target=name?path.normalize(path.join(path.dirname(file),name)):file;
+      let found;try{statSync(path.join(root,target));found=target.endsWith(".md")?await readFile(path.join(root,target),"utf8"):"";}catch{broken.push(`${file}: ${to}`);continue;}
+      if(anchor&&target.endsWith(".md")&&![...found.matchAll(/^#+ (.+)$/gm)].some(m=>slug(m[1])===anchor.toLowerCase()))broken.push(`${file}: ${to} has no such heading`);
+    }
+  }
+  assert.deepEqual(broken,[]);
 });

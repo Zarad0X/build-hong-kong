@@ -21,7 +21,7 @@
       "result": "同模型生成面數由 440,220 降為 257,280，約減 41.6%。尚無正式地圖幀率數據。",
       "evidence": [
         "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/mplus-distance-study.png",
-        "studio/evidence/hk-36-audit.csv",
+        "https://github.com/Zarad0X/build-hong-kong/blob/baf7103cc0f110a4b6464b2baf06f8d2374827a9/studio/evidence/hk-36-audit.csv",
         "src/landmarks/mplus/mplus.js"
       ]
     },
@@ -31,8 +31,8 @@
       "result": "本輪遠景 161,632 面，近景 687,242 面。地圖遠近切換和單體天台視角通過。",
       "evidence": [
         "studio/landmarks/mplus.md",
-        "studio/tools/trio/atlas.cjs",
-        "studio/tools/trio/README.md",
+        "https://github.com/Zarad0X/build-hong-kong/blob/baf7103cc0f110a4b6464b2baf06f8d2374827a9/studio/tools/trio/atlas.cjs",
+        "https://github.com/Zarad0X/build-hong-kong/blob/baf7103cc0f110a4b6464b2baf06f8d2374827a9/studio/tools/trio/README.md",
         "https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/trio-before-after.png"
       ]
     }

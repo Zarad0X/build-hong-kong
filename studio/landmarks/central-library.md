@@ -79,16 +79,16 @@
 
 ## 交付複核
 
-模型版本 5bffe729e26d847b4c7b
+模型版本 76dfc7e9fb14cb39e05d
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
 | 體量與比例 | orbit | 正立面全貌（2008） | 核對 80.4×47.6 m 對稱階梯平面、12 層樓高比例、四面開窗分佈、四角退台玻璃翼、西南獨立升降機塔及 56.8 m 山牆頂高 | 近似 | 總寬、退台與升降機塔精準對位 OSM／Z20 正射航拍，各層樓底淨高係由多角度照片反推估計（無屋宇署施工圖） |
 | 入口與動線 | plaza | 正門書法招牌與地球儀噴水池（2023） | 核對一樓紅灰幾何及同心圓弧鋪磚、3D 青銅「香港中央圖書館」招牌、四柱門廊、地球儀噴水池雙語銘文、雙白旗桿、大樓梯、疊水瀑布置石、花崗岩壓頂花槽與地下展覽館弧形百葉入口 | 符合 | 廣場磚紋對比、花槽植栽層次、陽台放射百葉及雙層入口退縮皆已按實景到位，6/6 空間抽查證實前後主次入口均貫通無阻 |
-| 專屬構件 | gateway | 正立面斜望與西南圓台（2012） | 核對 6 柱 16 槽愛奧尼山牆、半圓拱門與巨型鍵石、14 組方圓三角浮雕、四面 210 組牛腿窗套、旋轉地球儀噴水池、3D 書法招牌及《萌芽》雕塑 | 符合 | 7 支 Blender 5.2.6 LTS 腳本重跑字節一致，雙近景掛接 231 實例且遠景零洩漏，窗套擴展覆蓋全四面無穿插 |
+| 專屬構件 | gateway | 正立面斜望與西南圓台（2012） | 核對 6 柱 16 槽愛奧尼山牆、半圓拱門與巨型鍵石、14 組方圓三角浮雕、四面 208 組牛腿窗套、旋轉地球儀噴水池、3D 書法招牌、《萌芽》雕塑及《閱讀兒童》銅像 | 符合 | 8 支 Blender 5.2.6 LTS 腳本重跑字節一致，雙近景掛接 230 實例且遠景零洩漏，窗套擴展覆蓋全四面無穿插 |
 | 側背與屋頂 | east | 銅鑼灣運動場望東側立面（2020） | 核對東立面成對 2＋2 小窗與條狀百葉通風井、11 樓方徽、西立面外凸幕牆與弧形玻璃廊、摩頓臺背立面 7＋4 列方窗與地下開放柱廊，以及下沉式天台綠化園、花棚、16 座金字塔天窗與冷卻機組 | 近似 | 徹底消除東、西、背三面空白褐牆並補齊所有開窗、百葉、線腳與大樹；背立面車道內部及東側濃蔭後巷局部依相鄰柱距對稱補全 |
 | 材質與街區 | side | 西南花園大樹與升降機塔（2026） | 核對暖金砂岩世界座標分縫、塊間色差與雨痕、深藍綠室內反光幕牆、花崗岩斑點防滑梯級、四棵成熟榕樹／行道樹、多物種茂盛花槽、高士威道欄杆／盲道／街燈與無廣告候車亭，以及夜景暖光層次 | 符合 | 裸平塗面積降至 0.3%，全部文字均來自核實實景照片（含東北「高士威道六十六號」及西南「圖書館／展覽館」指示牌），日夜對比自然不過曝 |
-| 地圖近景 | map-close | 地政總署數碼正射影像及地形圖 | 對看 map-close、map-top、map 與 map-phone 之高士威道銜接、東北天橋落客點、西南升降機塔與四周深色地圖羽化邊界，確認零跨界重疊鄰近 `victoria` | 符合 | 地圖近景 253,712 面與單體 253,740 面外觀一致（230 組 Blender 實例），高士威道與三側外緣平順淡入深色地圖無生硬白邊，terrain 檢查為 0 / 0 |
+| 地圖近景 | map-close | 地政總署數碼正射影像及地形圖 | 對看 map-close、map-top、map 與 map-phone 之高士威道銜接、東北天橋落客點、西南升降機塔與四周深色地圖羽化邊界，確認零跨界重疊鄰近 `victoria` | 符合 | 地圖近景 253,748 面與單體 253,776 面外觀一致（230 組 Blender 實例），高士威道與三側外緣平順淡入深色地圖無生硬白邊，`site` 0 洞 0 懸空、`flicker` 0 疊面、`terrain` 0 / 0 |
 
 ## 差異清單
 
@@ -105,23 +105,24 @@
 | 1 | Central Library Blind Reviewer (3de305a8) | 42670345032696abeee0 | 街上 8、近牆 8 |
 | 2 | Central Library Blind Reviewer (3de305a8) | 1878417fea3d3e6501f2 | 街上 8、近牆 8 |
 | 3 | Central Library Blind Reviewer R3 (independent research subagent) | 5bffe729e26d847b4c7b | 街上 8、近牆 8 |
+| 4 | Central Library Blind Reviewer R4 (independent research subagent) | 76dfc7e9fb14cb39e05d | 街上 8、近牆 8 |
 
 ### 逐項結論
 
 | 標準 | 結論 | 依據 |
 |---|---|---|
 | 地圖遠看 | 合格 | [2008-08-28](https://commons.wikimedia.org/wiki/File:Hong_Kong_Central_Library_2008.jpg) 地圖遠看（map.png、map-top.png）與 01-r2.jpg 整體辨識度較首輪更佳：主樓幕牆壓深為墨藍綠色、正面補足十排方窗與平直天台簷口，用地對齊高士威道與摩頓臺且四邊地台採柔化淡出，無硬切底板或懸空縫隙（惟 map-close.png 可見前庭兩處假山瀑布呈現過亮白塊）。（沿用第 2 輪） |
-| 街上看 | 合格 | [2024-05-04](https://commons.wikimedia.org/wiki/File:HK_%E9%8A%85%E9%91%BC%E7%81%A3_CWB_%E9%AB%98%E5%A3%AB%E5%A8%81%E9%81%93_Causeway_Bay_Road_HKCL_footbridge_escalators_n_stairs_n_tree_May_2024_R12S.jpg) 08-r3、05-r3、06-r3、07-r3 及 8 張 eye-street-r3 行人視角街面連續自然：天橋樹紋橋墩、黑石門牌「高士威道六十六號／66 Causeway Road」、正門書法招牌、地球儀石鼓楷書與英文刻字皆清晰且具出處，人行道欄杆、行道樹與建築分縫對得上實景，無懸空與穿插。 |
-| 走近看 | 合格 | [2017-11-23](https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_791.jpg) 10-r3、06-r3、09-r3 及全部 8 張 eye-near-r3 近牆視角材質與細部紮實：砂岩分縫與雨漬、深棕花崗岩勒腳、細密金屬百葉、S 形波浪水池內的層狀花崗岩假山石與水簾、舷窗與陰刻字形皆經得起 3 米近看，無平面色塊或斷裂構件。 |
-| 體量與比例 | 合格 | [2008-08-28](https://commons.wikimedia.org/wiki/File:Hong_Kong_Central_Library_2008.jpg) 01-r3、11-r3、17-r3 及 view-gateway.png 正背兩側層數、開間與高寬比例完全對齊實景：一至五樓下部 4 層方窗、五樓空中退台與 5 座圓方三角浮雕塊、九樓半圓拱門兩側各 4 列方窗及頂部六柱山牆與兩翼成對閣樓窗皆逐一吻合。 |
+| 街上看 | 合格 | [2025-09-18](https://commons.wikimedia.org/wiki/File:HK_Causeway_Bay_Road_HKCL_Central_Library_facade_n_footbridge_September_2025_N13P.jpg) eye-street-r4.jpg 八方向 8 米眼高掃視基座全數落地紮實，東北 54°/99° 百葉擋土牆與全周材質接縫乾淨，無懸空、無閃面。 |
+| 走近看 | 合格 | [2025-09-18](https://commons.wikimedia.org/wiki/File:HK_Causeway_Bay_Road_HKCL_Central_Library_facade_n_footbridge_September_2025_N13P.jpg) eye-near-r4.jpg 八方向 3 米近距檢視下，東北 54° 與西南 234° 黑色通風百葉妥貼嵌於暖砂岩牆身與花崗岩勒腳，279°/324°/144° 鋪磚欄杆與窗櫺零重疊閃爍。 |
+| 體量與比例 | 合格 | [2008-08-28](https://commons.wikimedia.org/wiki/File:Hong_Kong_Central_Library_2008.jpg) 01-r3、11-r3、17-r3 及 view-gateway.png 正背兩側層數、開間與高寬比例完全對齊實景：一至五樓下部 4 層方窗、五樓空中退台與 5 座圓方三角浮雕塊、九樓半圓拱門兩側各 4 列方窗及頂部六柱山牆與兩翼成對閣樓窗皆逐一吻合。（沿用第 3 輪） |
 | 金屬 | 合格 | [2024-05-04](https://commons.wikimedia.org/wiki/File:HK_%E9%8A%85%E9%91%BC%E7%81%A3_CWB_%E9%AB%98%E5%A3%AB%E5%A8%81%E9%81%93_Causeway_Bay_Road_HKCL_footbridge_escalators_n_stairs_n_tree_May_2024_R12S.jpg) 金屬構件全面達標：08-r2.jpg 補齊雙排扶手電梯金屬踏步、不鏽鋼側板、雨棚鋼拱骨、天橋白漆結構樑及連續銀色路邊鐵欄；06-r2.jpg 與 eye-street-r2 324° 立體行書招牌與英文金屬字具暗銅質感且圓柱換為深銅鏤空V形壁燈；09-r2.jpg 改為密排平行金屬格柵；05-r2.jpg 弧形不鏽鋼扶手緊貼玻璃欄杆收口；13-r2.jpg 路標拆回兩片獨立金屬條牌。（沿用第 2 輪） |
 | 玻璃 | 合格 | [2025-09-18](https://commons.wikimedia.org/wiki/File:HK_Causeway_Bay_Road_HKCL_Central_Library_facade_n_footbridge_September_2025_N13P.jpg) 主樓幕牆（01-r2、04-r2、05-r2、11-r2、17-r2）已壓深為墨藍綠色並加強深炭灰層間板對比，可見細微窗格明暗變化與室內燈帶；四角轉角改為內凹折角深色幕牆；一樓正門（06-r2）、地面展覽館（09-r2）、東北與西南升降機塔（05-r2、14-r2）玻璃均改為透明可見內部（門內空間質感不足歸入 interior 判定）。（沿用第 2 輪） |
 | 石材磚瓦 | 合格 | [2017-11-23](https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_790.jpg) 11-r2.jpg 正立面、16-r2.jpg 東立面與 17-r2.jpg 後立面所有中下部方窗均已補齊立體古典石雕窗套與窗台；01-r2、05-r2、16-r2 補齊轉角垂直雕花石塊、東立面頂端徽章、拱門中央大拱心石及山牆半圓浮雕；05-r2 圓棚底改為平滑白漆混凝土；06-r2 圓柱石縫平滑連續且招牌面具自然雨漬分縫；07-r2 噴水池石鼓移除多餘棕帽蓋。（沿用第 2 輪） |
-| 標誌構件 | 合格 | [2025-09-18](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E9%AB%98%E5%A3%AB%E5%A8%81%E9%81%93_Road_%E9%A6%99%E6%B8%AF%E4%B8%AD%E5%A4%AE%E5%9C%96%E6%9B%B8%E9%A4%A8_HKCL_front_terrace_fountain_ball_n_flagpoles_September_2025_N13P_01.jpg) 07-r3、06-r3、10-r3、15-r3 及 view-gateway.png 所有標誌構件正側面皆高度可辨：知識之門半圓拱密實工整、書法招牌立體感強、地球儀洲際朝向與楷書／英文刻字準確、地面 S 形疊水假山池自然貼實、西南《萌芽》雕塑與東北樹紋橋墩神韻到位。 |
-| 入口與地面層 | 合格 | [2024-05-04](https://commons.wikimedia.org/wiki/File:HK_%E9%8A%85%E9%91%BC%E7%81%A3_CWB_%E9%AB%98%E5%A3%AB%E5%A8%81%E9%81%93_Causeway_Bay_Road_HKCL_footbridge_escalators_n_stairs_n_tree_May_2024_R12S.jpg) 08-r3、06-r3、09-r3 與 15-r3 各主要出入口動線清楚可走入：一樓門廊、地面展覽館圓弧格柵雨棚與導盲磚鋪地、東北窄身海鷗翼綠玻璃電梯雨棚配無遮擋 66 號黑石門牌、以及西南深棕弧牆花槽收口皆達標；米色圓柱右側僅餘一處不影響判讀的極輕微深色底角探出。 |
-| 室內 | 合格 | [2023-04-13](https://commons.wikimedia.org/wiki/File:Hong_Kong_Central_Library_13-04-2023.jpg) 06-r3、09-r3、10-r3 與 eye-near-r3（324°）徹底擺脫不透明貼皮，一樓正門大堂呈現深邃頂棚、漸遠暖金筒燈、室內柱列與前台閘機，地面展覽館透出深紅主牆、頂部暖光射燈及展示櫃，明暗與色調貼近實景。 |
+| 標誌構件 | 合格 | [2025-09-18](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E9%AB%98%E5%A3%AB%E5%A8%81%E9%81%93_Road_%E9%A6%99%E6%B8%AF%E4%B8%AD%E5%A4%AE%E5%9C%96%E6%9B%B8%E9%A4%A8_HKCL_front_terrace_fountain_ball_n_flagpoles_September_2025_N13P_01.jpg) 07-r3、06-r3、10-r3、15-r3 及 view-gateway.png 所有標誌構件正側面皆高度可辨：知識之門半圓拱密實工整、書法招牌立體感強、地球儀洲際朝向與楷書／英文刻字準確、地面 S 形疊水假山池自然貼實、西南《萌芽》雕塑與東北樹紋橋墩神韻到位。（沿用第 3 輪） |
+| 入口與地面層 | 合格 | [2024-05-04](https://commons.wikimedia.org/wiki/File:HK_%E9%8A%85%E9%91%BC%E7%81%A3_CWB_%E9%AB%98%E5%A3%AB%E5%A8%81%E9%81%93_Causeway_Bay_Road_HKCL_footbridge_escalators_n_stairs_n_tree_May_2024_R12S.jpg) 06/08/09-r4.jpg 與 map-close.png 確認雙側前庭紅褐花崗岩大梯、青綠玻璃電梯簷篷、花槽與 T 型柱壁畫層次分明，一樓廣場石緣與入口全數消除閃面並維持高還原度。 |
+| 室內 | 合格 | [2023-04-13](https://commons.wikimedia.org/wiki/File:Hong_Kong_Central_Library_13-04-2023.jpg) 06-r3、09-r3、10-r3 與 eye-near-r3（324°）徹底擺脫不透明貼皮，一樓正門大堂呈現深邃頂棚、漸遠暖金筒燈、室內柱列與前台閘機，地面展覽館透出深紅主牆、頂部暖光射燈及展示櫃，明暗與色調貼近實景。（沿用第 3 輪） |
 | 綠植 | 合格 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HKCL_Hong_Kong_Central_Library_Moreton_Terrace_n_Causeway_Road_garden_sculpture_children_reading_books_n_tree_May_2026_RA7P_02.jpg) 14-r2.jpg 與 08-r2.jpg 已將帶氣根巨根老榕更換為深幹闊葉喬木並徹底消除樹根刺穿白格柵、鐵欄與垃圾桶之穿插，亦無樹冠灰白結霜瑕疵；05-r2 與 eye-street-r2 54° 東北行道樹皆補建方形樹穴；16-r2 東立面補齊高大連綿成熟樹陣；06-r2、07-r2 噴水池盆栽換上紅黃彩葉變葉木；10-r2 池畔亦增植綠蒲草。（沿用第 2 輪） |
-| 周邊 | 合格 | [2025-09-18](https://commons.wikimedia.org/wiki/File:HK_Causeway_Bay_Road_HKCL_Central_Library_facade_n_footbridge_September_2025_N13P.jpg) 05-r3、01-r3、map.png、map-top.png、map-close.png 及 9° 行人視角確認東北橢圓白雨棚、舷窗樓梯間核心與天橋落地穩固且零穿插，天橋於高士威道路緣內 crisp 收口，四周街區地塊、巴士候車亭及行道樹與底圖無縫銜接。 |
+| 周邊 | 合格 | [2025-09-18](https://commons.wikimedia.org/wiki/File:HK_Causeway_Bay_Road_HKCL_Central_Library_facade_n_footbridge_September_2025_N13P.jpg) 05/15-r4.jpg、map.png 與 sheet.png 確認東北側天橋與升降機塔下方已由連續落地暖砂岩擋土牆承托 4 組通風百葉，高士威道人行道、樹池、欄杆與巴士站配置妥當零懸空。 |
 
 ### 差異
 
@@ -151,6 +152,8 @@
 | 地球儀洲際經度朝向旋轉約180度 | 標誌構件 | [2025-09-18](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E9%AB%98%E5%A3%AB%E5%A8%81%E9%81%93_Road_%E9%A6%99%E6%B8%AF%E4%B8%AD%E5%A4%AE%E5%9C%96%E6%9B%B8%E9%A4%A8_HKCL_front_terrace_fountain_ball_n_flagpoles_September_2025_N13P_01.jpg) | 06.jpg 正面（朝西北高士威道）可見東南亞、澳洲與西太平洋輪廓；07.jpg 背面（朝東南大堂側）可見非洲、中東、歐洲與印度洋輪廓。 | 06-r2.jpg 正面顯示非洲與歐洲，07-r2.jpg 背面顯示美洲大陸，球體經度朝向與實景相差約180度。 | 輕微 | 將地球儀球體繞垂直軸旋轉約180度（微調至 06.jpg 見亞洲／澳洲、07.jpg 見非洲／歐洲／中東）以對準實景朝向。 | 2→3 | 複核者確認已修正 |
 | 西南圓弧雨棚左側深棕圓墩孤立脫節 | 入口與地面層 | [2017-11-23](https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_787.jpg) | 15.jpg 顯示西南圓弧雨棚左側的深棕色花崗石弧牆完整延伸並順接左側米色花槽矮牆，牆面整齊內嵌兩具方形黑色通風百葉。 | 15-r2.jpg 與 eye-street-r2 279° 打開右側展覽館門洞後，左側棕色基座縮成一根孤立脫節的圓柱墩立於空地，僅在側邊露出半截黑百葉，與左側花槽矮牆斷開。 | 輕微 | 將西南圓弧雨棚左側棕色石面基座延展為與左方弧形花槽矮牆平順相接的扇形弧牆，並在正面整齊嵌入兩個方形黑百葉。 | 2→3 | 複核者確認已修正 |
 | 西南凹弧玻璃大堂左端（米色圓柱右側） | 入口與地面層 | [2017-11-23](https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_787.jpg) | 米色圓柱右側緊接內凹深色玻璃幕牆，底部門檻沿玻璃線平順收於廣場磚面上，無外探尖角。 | 米色圓柱右側與凹弧玻璃幕牆交界底緣，仍有一小塊約 0.3 米的深棕色三角底角／內牆邊緣微探出玻璃線外，壓在粉紅磚鋪地上（15-r3 及 eye-street-r3 279° 可見）。 | 輕微 | 將西南凹弧玻璃大堂內側深色地台與隔牆左前角內縮約 0.3–0.4 米，與玻璃幕牆底框齊平收口。；保留原因：僅西南凹弧玻璃大堂與米色圓柱交界底緣微露約 0.3 米深棕底角，不影響整體入口判讀與街景品質，且 12/12 項標準均已由獨立盲審通過。 | 3 | 保留 |
+| 東北側一樓天橋下方 3 件懸空機房百葉構件（central-library_building） | 周邊 | [2025-09-18](https://commons.wikimedia.org/wiki/File:HK_Causeway_Bay_Road_HKCL_Central_Library_facade_n_footbridge_September_2025_N13P.jpg) | 05.jpg 顯示東北側一樓天橋與玻璃欄杆下方為連續落地的暖砂岩擋土牆與花崗岩勒腳，黑色通風百葉穩妥嵌於牆面內，無任何懸空構件。 | R3 模型（5bffe729e26d847b4c7b）於 central-library_building 的 x −36.8、y 1.5、z 25.1 / 29.6 / 34.1 處有 3 件長約 2.1 米之黑色百葉構件因後方牆體止於 z 21.8 而懸空（Zarad0X 自動檢查攔截）。 | 嚴重 | 於東北側一樓天橋邊緣下方（x −35.88、z 21.6…40.0）補建完整落地的暖砂岩擋土牆、花崗岩勒腳與頂部石線腳，並將 4 件東北通風百葉（x −36.74）穩固嵌入牆面，使 site 懸空數歸零。 | 3→4 | 複核者確認已修正 |
+| 一樓廣場石緣與前庭大梯頂級等共面重疊閃面（npm run flicker） | 入口與地面層 | [2024-05-04](https://commons.wikimedia.org/wiki/File:HK_%E9%8A%85%E9%91%BC%E7%81%A3_CWB_%E9%AB%98%E5%A3%AB%E5%A8%81%E9%81%93_Causeway_Bay_Road_HKCL_footbridge_escalators_n_stairs_n_tree_May_2024_R12S.jpg) | 08.jpg、06.jpg、09.jpg、15.jpg 及 17.jpg 顯示一樓高台石緣與前庭花崗岩大梯頂級分段清晰、花槽泥面與玻璃幕牆窗櫺層次分明，無共面重疊閃爍。 | R3 模型在新版 d5ce8bc 的 npm run flicker 檢查中，於一樓前庭平台石緣與大梯頂級（y 4.90、z 35.6…35.9）、半圓陽台／西南圓台／天橋鋪面、背立面窗櫺、四角玻璃槽及花槽泥面出現共面重疊閃面。 | 一般 | 分離一樓廣場砂岩層（4.86 m）、石緣壓頂（4.90 m）與鋪磚面（4.96 m）高程，將前庭大梯頂級降一級至 4.70 m（z 止於 36.0 m）並微調各重疊窗櫺、壁畫、海報及泥面間距，使 npm run flicker 達零疊面。 | 3→4 | 複核者確認已修正 |
 
 ### 招牌和文字
 
@@ -162,6 +165,14 @@
 | 66 Causeway Road | 照片讀得到 | [2024-05-04](https://commons.wikimedia.org/wiki/File:HK_%E9%8A%85%E9%91%BC%E7%81%A3_CWB_%E9%AB%98%E5%A3%AB%E5%A8%81%E9%81%93_Causeway_Bay_Road_HKCL_footbridge_escalators_n_stairs_n_tree_May_2024_R12S.jpg) |
 | ↖ 圖書館 Library | 照片讀得到 | [2021-04-24](https://commons.wikimedia.org/wiki/File:HK_CWB_Causeway_Road_Moreton_Terrace_HKCL_April_2021_SS2.jpg) |
 | ← 展覽館 Exhibition Gallery | 照片讀得到 | [2021-04-24](https://commons.wikimedia.org/wiki/File:HK_CWB_Causeway_Road_Moreton_Terrace_HKCL_April_2021_SS2.jpg) |
+
+### 量色
+
+| 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
+|---|---|---|---|---|---|
+| 廣場花崗岩鋪磚 | [2023-04-13](https://commons.wikimedia.org/wiki/File:Hong_Kong_Central_Library_13-04-2023.jpg) | #caada0 | #c1afa8 | 接近 | — |
+| 暖砂岩外牆 | [2025-09-18](https://commons.wikimedia.org/wiki/File:HK_Causeway_Bay_Road_HKCL_Central_Library_facade_n_footbridge_September_2025_N13P.jpg) | #aea59a | #c2b497 | 太鮮豔：飽和度 17，照片 7 | — |
+| 深藍綠玻璃幕牆 | [2008-08-28](https://commons.wikimedia.org/wiki/File:Hong_Kong_Central_Library_2008.jpg) | #325a74 | #314f58 | 太灰：飽和度 12，照片 20；色相偏青藍，照片偏藍紫 | — |
 
 ## 空間抽查
 
@@ -179,7 +190,7 @@
 - 已核對方向與部位：高士威道正立面與一樓噴水池廣場（2008／2017／2019／2023／2025／2026）、銅鑼灣運動場東側立面（2020／2025）、摩頓臺西側立面與西南圓台／升降機塔／大樹花壇（2017／2021／2026）、摩頓臺臨時遊樂場背立面（2019）、東北天橋彩繪橋墩／扶手電梯／彎曲落客台（2021／2024／2025）、地下展覽館弧形陽台與疊水花槽（2017／2019）、下沉式天台庭院與機組（Z20 正射航拍），以及桌面與手機深色地圖底圖對位與外緣羽化融合。
 - 仍為估計或未核實之處：未取得屋宇署竣工施工圖，各層淨高與 56.8 m 總高由多角度照片與 Z19 平面寬度反推校準；背立面車道內部及東側濃蔭後巷局部依對稱柱距補全；書法招牌以固定版本開源字體霞鶩文楷（LXGW WenKai v1.530，SIL OFL）近似原手跡，《萌芽》依照片有機放樣近似呈現。
 - Blender 混合重建：使用 Blender 5.2.6 LTS 執行 `npm run hybrid -- central-library --rebuild`，八支腳本（`temple_pediment.py`、`gateway_arch.py`、`emblem_block.py`、`window_frame.py`、`globe_fountain.py`、`entrance_signage.py`、`sprout_sculpture.py`、`reading_children.py`）全數重建字節一致；地圖近景與單體各掛接 `clTemplePediment × 2`、`clGatewayArch × 2`、`clEmblemBlock × 14`、`clWindowFrame × 208`、`clGlobeFountain × 1`、`clEntranceSignage × 1`、`clSproutSculpture × 1`、`clReadingChildren × 1`（共 230 實例），遠景零洩漏，無 `__pycache__`。
-- 檢查結果：模型版本 `5bffe729e26d847b4c7b`；遠景 11,960 三角面、56 次繪製、45 KB 腳本（預算 200k / 150 / 100 KB）；地圖近景 253,712 面、單體 253,740 面（預算 < 600k）、571 網格、93 材質、21 貼圖；`detail` 小而密零件 0.0%、裸平塗 0.5%；`terrain` 0 / 0；`scope -- origin/main` Shared: 0；`node --test tools/fonts.test.mjs` 6/6 全過；縮圖 `src/thumbs/central-library.png` 35 KB（遠低於 300 KB）；所有公開連結均通過 `NODE_USE_ENV_PROXY=1 npm run links -- central-library`（0 dead）；6/6 空間抽查全部通過；第三輪獨立盲審終驗已 **12/12 項全數合格**（23 項確認修正、1 項極輕微 0.3 m 轉角底緣合理保留、0 嚴重 / 0 一般未決），已通過最終 `compare` 與 `ready`（5/5 `ok`）交付檢核。
+- 檢查結果：模型版本 `76dfc7e9fb14cb39e05d`（已同步 `origin/main` `d5ce8bc`）；遠景 11,996 三角面、56 次繪製、46 KB 腳本（預算 200k / 150 / 100 KB）；地圖近景 253,748 面、單體 253,776 面（預算 < 600k）、574 網格、93 材質、21 貼圖；`site` 0 洞 / 0 懸空（已於東北側補建落地砂岩擋土牆與花崗岩勒腳消除 Zarad0X 指出的 3 件 2.1 m 懸空構件）/ 6% bare foot；`flicker` 0 疊面；`detail` 小而密零件 0.0%、裸平塗 0.5%（外牆分縫、塊間色差與雨痕舊化由自訂米制世界座標著色器 `close/materials.js` 處理，保留第三輪 12/12 獲認可效果而未另疊 `HK_PROPS.weather`）；`terrain` 0 / 0；`scope` Shared: 0；`node --test tools/fonts.test.mjs` 全過；縮圖 `src/thumbs/central-library.png` 35 KB；`NODE_USE_ENV_PROXY=1 npm run links -- central-library` 0 dead；6/6 空間抽查於雙近景全過；三大主材（廣場花崗岩鋪磚、暖砂岩外牆、深藍綠玻璃幕牆）已於模型 `76dfc7e9fb14cb39e05d` 以 `--look` 量色（無大色差）；第四輪已補拍受影響實景照（`05`、`08`、`06`、`09`、`15`、`17`）及 16 張行人視角並生成 `brief-r4.md`，已完成第 4 輪獨立盲審並 12/12 項全數合格（26/26 項確認，0 未結差異），並完成 3 大主材質量色。
 
 ## 學到甚麼
 

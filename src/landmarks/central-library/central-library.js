@@ -158,10 +158,14 @@
     addBox(building, 76.4, 1.15, 48.2, CX, 0.575, CZ, mats.plinthGranite);
     addBox(building, 77.2, 0.56, 49.0, CX, Y_PODIUM - 0.28, CZ, mats.stoneTrim);
 
-    // Front (+Z) 1/F Elevated Entrance Plaza Deck
-    addBox(building, 66.4, 0.62, 13.8, CX, Y_PODIUM - 0.31, 29.0, mats.stone);
-    addBox(building, 66.8, 0.16, 14.1, CX, Y_PODIUM - 0.04, 29.0, mats.stoneTrim);
-    addBox(ground, 65.8, 0.08, 13.5, CX, Y_PODIUM + 0.04, 29.0, mats.pavingPlaza);
+    // Front (+Z) 1/F Elevated Entrance Plaza Deck (stone top 4.86 < stoneTrim top 4.90 < pavingPlaza top 4.96 -> zero flicker!)
+    addBox(building, 66.4, 0.58, 13.8, CX, Y_PODIUM - 0.33, 29.0, mats.stone);
+    addBox(building, 66.8, 0.16, 14.1, CX, Y_PODIUM - 0.08, 29.0, mats.stoneTrim);
+    addBox(ground, 65.8, 0.06, 13.5, CX, Y_PODIUM + 0.03, 29.0, mats.pavingPlaza);
+    // Grounded NE podium retaining wall under 1/F footbridge edge (z = 21.6 .. 40.0, supports all 4 NE service louvers cleanly down to y=0! 05.jpg)
+    addBox(building, 1.65, Y_PODIUM - 0.56, 18.4, -35.88, (Y_PODIUM - 0.56) / 2, 30.8, mats.stone);
+    addBox(building, 1.78, 1.15, 18.6, -35.88, 0.575, 30.8, mats.plinthGranite);
+    addBox(building, 1.84, 0.52, 18.7, -35.88, Y_PODIUM - 0.30, 30.8, mats.stoneTrim);
 
     // Front G/F Exhibition Hall: flanking glazed gallery wings + sandstone piers + OPEN FLUSH CENTRAL ENTRANCE (09.jpg, 15.jpg)
     for (const side of [-1, 1]) {
@@ -195,18 +199,18 @@
 
     // Curved cantilevered 1/F semicircular balcony overhang over G/F Exhibition Gallery entrance (09.jpg!)
     const balcR = 7.4;
-    const balcCyl = new T.CylinderGeometry(balcR, balcR, 0.96, far ? 16 : 36, 1, false, -PI / 2, PI);
+    const balcCyl = new T.CylinderGeometry(balcR, balcR, 0.92, far ? 16 : 36, 1, false, -PI / 2, PI);
     const balcMesh = new T.Mesh(balcCyl, mats.stone);
-    balcMesh.position.set(CX, Y_PODIUM - 0.48, 34.4);
+    balcMesh.position.set(CX, Y_PODIUM - 0.50, 34.4);
     entrance.add(balcMesh);
     const balcTrim = new T.Mesh(new T.CylinderGeometry(balcR + 0.08, balcR + 0.08, 0.14, far ? 16 : 36, 1, false, -PI / 2, PI), mats.stoneTrim);
-    balcTrim.position.set(CX, Y_PODIUM - 0.03, 34.4);
+    balcTrim.position.set(CX, Y_PODIUM - 0.07, 34.4);
     entrance.add(balcTrim);
     const balcDisc = new T.Mesh(new T.CylinderGeometry(balcR, balcR, 0.12, far ? 16 : 36), mats.soffitMat);
     balcDisc.position.set(CX, Y_PODIUM - 0.90, 34.4);
     entrance.add(balcDisc);
-    const balcTop = new T.Mesh(new T.CylinderGeometry(balcR - 0.12, balcR - 0.12, 0.08, far ? 16 : 36), mats.pavingPlaza);
-    balcTop.position.set(CX, Y_PODIUM + 0.04, 34.4);
+    const balcTop = new T.Mesh(new T.CylinderGeometry(balcR - 0.12, balcR - 0.12, 0.06, far ? 16 : 36), mats.pavingPlaza);
+    balcTop.position.set(CX, Y_PODIUM + 0.03, 34.4);
     ground.add(balcTop);
 
     // Distant fallback for sunken waterfall basins (detailed S-wave pools, rockery & waterfall curtains built in close/details.js)
@@ -217,16 +221,16 @@
       }
     }
 
-    // Two Symmetrical Grand Monumental Staircases climbing from Causeway Rd (z=52.8) to 1/F Plaza (z=35.6)
+    // Two Symmetrical Grand Monumental Staircases climbing from Causeway Rd (z=52.8) to 1/F Plaza edge (z=36.0; top tread one riser below 4.90 coping -> zero flicker!)
     const stairW = 10.2;
     const stairSteps = far ? 8 : 24;
     for (const side of [-1, 1]) {
       const sx = CX + side * 17.75;
       for (let i = 0; i < stairSteps; i++) {
         const t = i / stairSteps;
-        const t1 = (i + 1) / stairSteps;
+        const t1 = (i + 1) / (stairSteps + 1);
         const yTop = t1 * Y_PODIUM;
-        const zSpan = 17.2;
+        const zSpan = 16.8;
         const zFront = 52.8 - t * zSpan;
         const zDepth = zSpan / stairSteps + 0.18;
         pushInst("stairs", unitBox, mats.stairGranite, entrance, sx, yTop / 2, zFront - zDepth / 2, stairW, yTop, zDepth);
@@ -274,19 +278,19 @@
     building.add(swCapMesh);
     // Slender cream round column framing right edge of open SW Exhibition Gallery entrance (15.jpg!)
     addCyl(building, 0.44, Y_PODIUM - 1.34, 29.85, (Y_PODIUM - 1.34) / 2, 36.85, mats.stoneTrim);
-    addCyl(building, rotR, 1.42, rotX, Y_PODIUM - 0.64, rotZ, mats.stone);
-    addCyl(building, rotR + 0.08, 0.14, rotX, Y_PODIUM + 0.02, rotZ, mats.stoneTrim);
-    addCyl(ground, rotR - 0.14, 0.08, rotX, Y_PODIUM + 0.08, rotZ, mats.pavingPlaza);
-    addBox(building, 7.6, 1.42, 7.2, rotX - 0.8, Y_PODIUM - 0.64, 36.2, mats.stone);
-    addBox(ground, 7.2, 0.08, 7.2, rotX - 0.8, Y_PODIUM + 0.08, 36.2, mats.pavingPlaza);
+    addCyl(building, rotR, 1.32, rotX, Y_PODIUM - 0.70, rotZ, mats.stone);
+    addCyl(building, rotR + 0.08, 0.14, rotX, Y_PODIUM - 0.07, rotZ, mats.stoneTrim);
+    addCyl(ground, rotR - 0.14, 0.06, rotX, Y_PODIUM + 0.03, rotZ, mats.pavingPlaza);
+    addBox(building, 7.6, 1.32, 7.2, rotX - 0.8, Y_PODIUM - 0.70, 36.2, mats.stone);
+    addBox(ground, 7.2, 0.06, 7.2, rotX - 0.8, Y_PODIUM + 0.03, 36.2, mats.pavingPlaza);
 
     // SW Elevated 1/F Covered Walkway & Drop-Off Bridge toward Moreton Terrace (smooth level walkway — ZERO stray grey ramp! 14.jpg, 15.jpg)
-    addBox(building, 11.4, 1.24, 6.6, 36.4, Y_PODIUM - 0.62, 19.6, mats.stone);
-    addBox(building, 11.6, 0.16, 6.8, 36.4, Y_PODIUM + 0.02, 19.6, mats.stoneTrim);
-    addBox(ground, 11.0, 0.08, 6.2, 36.4, Y_PODIUM + 0.08, 19.6, mats.pavingPlaza);
+    addBox(building, 11.4, 1.20, 6.6, 36.4, Y_PODIUM - 0.64, 19.6, mats.stone);
+    addBox(building, 11.6, 0.16, 6.8, 36.4, Y_PODIUM - 0.08, 19.6, mats.stoneTrim);
+    addBox(ground, 11.0, 0.06, 6.2, 36.4, Y_PODIUM + 0.03, 19.6, mats.pavingPlaza);
     // Clean level extension along West edge (z = 16.3 .. 27.0) connecting smoothly to the SW rotunda gallery terrace
-    addBox(building, 5.2, 1.24, 11.8, 33.4, Y_PODIUM - 0.62, 28.4, mats.stone);
-    addBox(ground, 4.8, 0.08, 11.4, 33.4, Y_PODIUM + 0.08, 28.4, mats.pavingPlaza);
+    addBox(building, 5.2, 1.20, 11.8, 33.4, Y_PODIUM - 0.64, 28.4, mats.stone);
+    addBox(ground, 4.8, 0.06, 11.4, 33.4, Y_PODIUM + 0.03, 28.4, mats.pavingPlaza);
     addCyl(building, 0.56, Y_PODIUM - 1.24, 40.8, (Y_PODIUM - 1.24) / 2, 19.6, mats.stoneWarm);
     addCyl(building, 0.50, Y_PODIUM - 1.24, 40.8, (Y_PODIUM - 1.24) / 2, 22.2, mats.stoneWarm);
     if (far) {
@@ -297,8 +301,8 @@
     // NE Covered Footbridge Corridor, Grounded Elliptical Canopy Core Wall & Glazed Lift Tower (05.jpg, 08.jpg, 19.jpg, 20.jpg; OSM lift [-38.7, 46.13])
     // Footbridge deck (x=-36.3..-31.7, z=12.6..53.6) terminates cleanly inside Causeway Rd kerb with roof & truss aligned cleanly beside elliptical canopy (ZERO piercing!)
     addBox(building, 4.6, 0.64, 41.0, -34.0, Y_PODIUM - 0.34, 33.1, mats.stone);
-    addBox(building, 4.76, 0.14, 41.2, -34.0, Y_PODIUM + 0.02, 33.1, mats.stainless);
-    addBox(building, 4.30, 0.08, 40.6, -34.0, Y_PODIUM + 0.06, 33.1, mats.bridgeDeck);
+    addBox(building, 4.76, 0.14, 41.2, -34.0, Y_PODIUM - 0.04, 33.1, mats.stainless);
+    addBox(building, 4.30, 0.06, 40.6, -34.0, Y_PODIUM + 0.07, 33.1, mats.bridgeDeck);
     // White painted footbridge roof runs cleanly to z=53.6 over T-pier without intersecting elliptical canopy at x=-39.4!
     addBox(building, 4.9, 0.24, 40.8, -34.0, Y_PODIUM + 3.60, 33.2, mats.whitePainted);
     // Clean architectural stainless & dark-glass end portal frame terminating the footbridge cleanly behind Causeway Rd kerb (z=53.6)
@@ -317,13 +321,13 @@
     ellDeck.scale.set(1.0, 1.0, 0.88);
     ellDeck.position.set(ellX, Y_PODIUM - 0.22, ellZ);
     building.add(ellDeck);
-    const ellTop = new T.Mesh(new T.CylinderGeometry(3.06, 3.06, 0.08, far ? 16 : 36), mats.bridgeDeck);
+    const ellTop = new T.Mesh(new T.CylinderGeometry(3.06, 3.06, 0.06, far ? 16 : 36), mats.bridgeDeck);
     ellTop.scale.set(1.0, 1.0, 0.88);
-    ellTop.position.set(ellX, Y_PODIUM + 0.05, ellZ);
+    ellTop.position.set(ellX, Y_PODIUM + 0.07, ellZ);
     building.add(ellTop);
     // Clean neck bridge slab connecting elliptical landing to footbridge & NE lift tower
     addBox(building, 2.8, 0.44, 3.6, -37.2, Y_PODIUM - 0.22, 49.4, mats.whitePainted);
-    addBox(building, 2.6, 0.08, 3.4, -37.2, Y_PODIUM + 0.05, 49.4, mats.bridgeDeck);
+    addBox(building, 2.6, 0.06, 3.4, -37.2, Y_PODIUM + 0.07, 49.4, mats.bridgeDeck);
     const ellRoof = new T.Mesh(new T.CylinderGeometry(3.40, 3.34, 0.22, far ? 16 : 36), mats.whitePainted);
     ellRoof.scale.set(1.0, 1.0, 0.88);
     ellRoof.position.set(ellX, Y_PODIUM + 3.62, ellZ);
@@ -357,9 +361,9 @@
       pushInst("rear_gf_col", cylGeo, mats.stone, building, px, (Y_PODIUM - 0.60) / 2, -33.8, 0.48, Y_PODIUM - 0.60, 0.48);
       pushInst("rear_gf_plinth", cylGeo, mats.plinthGranite, building, px, 0.45, -33.8, 0.56, 0.90, 0.56);
     }
-    addBox(building, 65.4, 0.62, 9.8, CX, Y_PODIUM - 0.31, -29.9, mats.stone);
-    addBox(building, 65.8, 0.16, 10.0, CX, Y_PODIUM - 0.02, -29.9, mats.stoneTrim);
-    addBox(ground, 64.6, 0.08, 9.1, CX, Y_PODIUM + 0.04, -29.9, mats.pavingPlaza);
+    addBox(building, 65.4, 0.58, 9.8, CX, Y_PODIUM - 0.33, -29.9, mats.stone);
+    addBox(building, 65.8, 0.16, 10.0, CX, Y_PODIUM - 0.08, -29.9, mats.stoneTrim);
+    addBox(ground, 64.6, 0.06, 9.1, CX, Y_PODIUM + 0.03, -29.9, mats.pavingPlaza);
     addBox(building, 5.4, Y_PODIUM, 7.6, 32.8, Y_PODIUM / 2, -29.6, mats.stone);
     addBox(building, 5.6, 1.05, 7.8, 32.8, 0.525, -29.6, mats.plinthGranite);
     addBox(building, 4.6, Y_PODIUM, 6.2, -37.2, Y_PODIUM / 2, -18.5, mats.stone);

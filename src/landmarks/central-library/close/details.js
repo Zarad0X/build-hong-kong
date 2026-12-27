@@ -400,12 +400,12 @@
       addInst("int_slab", unitBox, mats.interiorWall, building, CX, fy, 19.4, 24.6, 0.42, 3.2);
     }
 
-    // Rear (-Z) 1/F-2/F open recessed glazed colonnade mullions (17.jpg)
+    // Rear (-Z) 1/F-2/F open recessed glazed colonnade mullions (proud of -22.70 outer glass face -> zero flicker! 17.jpg)
     for (let dx = -12.0; dx <= 12.01; dx += 1.60) {
-      addInst("mull", unitBox, mats.mullion, building, CX + dx, Y_PODIUM + 5.35, -22.35, 0.08, 10.6, 0.12);
+      addInst("mull", unitBox, mats.mullion, building, CX + dx, Y_PODIUM + 5.35, -22.68, 0.08, 10.6, 0.12);
     }
-    addInst("mull", unitBox, mats.mullion, building, CX, Y_PODIUM + 2.65, -22.35, 25.0, 0.10, 0.12);
-    addInst("mull", unitBox, mats.mullion, building, CX, Y_PODIUM + 8.15, -22.35, 25.0, 0.12, 0.12);
+    addInst("mull", unitBox, mats.mullion, building, CX, Y_PODIUM + 2.65, -22.68, 25.0, 0.10, 0.12);
+    addInst("mull", unitBox, mats.mullion, building, CX, Y_PODIUM + 8.15, -22.68, 25.0, 0.12, 0.12);
     // Warm recessed ceiling downlights inside rear 1/F open colonnade
     for (let dx = -10.0; dx <= 10.01; dx += 4.0) {
       addInst("downlight", cylLow, mats.interiorGlow, building, CX + dx, Y_PODIUM + 5.08, -23.6, 0.22, 0.05, 0.22);
@@ -414,7 +414,7 @@
     // Front & Rear Upper Arch Curtain Wall Mullions (7/F-9/F) & 5/F-6/F Banded Columns
     for (const fz of [1, -1]) {
       const zFace = fz > 0 ? 22.20 : -25.40;
-      const zM = fz > 0 ? 21.25 : -24.45;
+      const zM = fz > 0 ? 21.30 : -24.50;
       for (let dx = -12.0; dx <= 12.01; dx += 1.50) {
         const hM = Math.abs(dx) < 3.68 ? 5.15 + Math.sqrt(Math.max(0, 3.68 * 3.68 - dx * dx)) : 5.15;
         addInst("mull", unitBox, mats.mullion, building, CX + dx, Y_UPPER_GLASS + hM / 2, zM, 0.08, hM, 0.14);
@@ -474,13 +474,13 @@
         const slotAng = sx * sz > 0 ? -PI / 4 : PI / 4;
         const sCx = CX + sx * 35.80, sCz = CZ + sz * 13.40;
         const tx = Math.cos(slotAng), tz = -Math.sin(slotAng);
-        for (const off of [-1.15, 0.0, 1.15]) {
-          addInst("mull", unitBox, mats.mullion, building, sCx + tx * off, 25.0, sCz + tz * off, 0.10, 39.9, 0.62, 0, slotAng, 0);
+        for (const off of [-1.20, 0.0, 1.20]) {
+          addInst("mull", unitBox, mats.mullion, building, sCx + tx * off, 25.0, sCz + tz * off, 0.12, 39.9, 0.66, 0, slotAng, 0);
         }
         // 10 horizontal dark spandrel transoms on corner slot + 10 carved square stone decorative reliefs on outer corner pier (01.jpg, 04.jpg, 05.jpg, 16.jpg!)
         for (let fl = 0; fl < 10; fl++) {
           const py = winY[fl];
-          addInst("mull", unitBox, mats.mullion, building, sCx, py - 1.95, sCz, 2.42, 0.36, 0.64, 0, slotAng, 0);
+          addInst("mull", unitBox, mats.mullion, building, sCx, py - 1.95, sCz, 2.48, 0.36, 0.68, 0, slotAng, 0);
           // Carved square decorative relief plaque on BOTH front/rear face AND outer east/west face of corner pier!
           addInst("sm_plaque", unitBox, mats.stoneTrim, building, CX + sx * 37.25, py, CZ + sz * 13.34, 0.96, 0.96, 0.18);
           addInst("sm_plaque_in", unitBox, mats.stoneWarm, building, CX + sx * 37.25, py, CZ + sz * 13.44, 0.56, 0.56, 0.08);
@@ -800,8 +800,9 @@
       addInst("side_louv", unitBox, mats.louvreDark, building, -39.98, 2.55, lz, 0.25, 2.45, 4.8);
       addInst("side_lint", unitBox, mats.stoneTrim, building, -40.06, 3.88, lz, 0.36, 0.24, 5.1);
     }
+    // Four NE ground-floor service louvers seated flush into the grounded NE retaining wall (-36.70..-35.06, z=21.6..40.0; zero floating parts! 05.jpg)
     for (const lz of [25.0, 29.5, 34.0, 38.5]) {
-      addInst("ne_vent", unitBox, mats.louvreDark, building, -36.85, 2.35, lz, 0.22, 1.85, 2.10);
+      addInst("ne_vent", unitBox, mats.louvreDark, building, -36.74, 2.35, lz, 0.22, 1.85, 2.10);
     }
     // NE Transparent Glass Elevator Tower (-38.7, 46.1) with visible interior steel rails & lift car (05.jpg!)
     const nlX = -38.7, nlZ = 46.1, nlH = Y_PODIUM + 3.4;
@@ -984,14 +985,14 @@
     muralStem.geometry.attributes.uv.setXY(1, 0.67, 0.70);
     muralStem.geometry.attributes.uv.setXY(2, 0.33, 0.0);
     muralStem.geometry.attributes.uv.setXY(3, 0.67, 0.0);
-    muralStem.position.set(-34.0, (Y_PODIUM - 1.35) / 2, 51.54);
+    muralStem.position.set(-34.0, (Y_PODIUM - 1.35) / 2, 51.565);
     building.add(muralStem);
     const muralCap = new T.Mesh(new T.PlaneGeometry(4.92, 0.94), tPierMat);
     muralCap.geometry.attributes.uv.setXY(0, 0.0, 1.0);
     muralCap.geometry.attributes.uv.setXY(1, 1.0, 1.0);
     muralCap.geometry.attributes.uv.setXY(2, 0.0, 0.70);
     muralCap.geometry.attributes.uv.setXY(3, 1.0, 0.70);
-    muralCap.position.set(-34.0, Y_PODIUM - 1.15, 51.59);
+    muralCap.position.set(-34.0, Y_PODIUM - 1.15, 51.615);
     building.add(muralCap);
 
     // Recessed Black Granite Wall flush-integrated behind the T-pier with WIDE OPEN pedestrian walkway clearance to the twin escalators (08.jpg!)
@@ -1229,7 +1230,7 @@
         addInst("planter_soil", unitBox, mats.soilMat, entrance, CX + side * 24.5, yB + 0.02, zP, 2.65, 0.06, 3.80);
       }
       addInst("tree_curb", unitBox, mats.copingGranite, entrance, CX + side * 11.6, Y_PODIUM + 0.10, 28.4, 2.35, 0.20, 2.35);
-      addInst("planter_soil", unitBox, mats.soilMat, entrance, CX + side * 11.6, Y_PODIUM + 0.16, 28.4, 1.95, 0.10, 1.95);
+      addInst("planter_soil", unitBox, mats.soilMat, entrance, CX + side * 11.6, Y_PODIUM + 0.19, 28.4, 1.95, 0.10, 1.95);
     }
     for (const rx of [CX - 18.0, CX - 6.0, CX + 6.0, CX + 18.0]) {
       addInst("planter_curb", unitBox, mats.stone, entrance, rx, Y_PODIUM + 0.34, -31.2, 4.4, 0.68, 2.2);
@@ -1339,7 +1340,7 @@
       }
     }
     addInst("roof_bed", unitBox, mats.stoneTrim, roof, CX - 2.5, Y_ROOF_DECK + 0.36, CZ + 7.2, 22.8, 0.60, 9.2);
-    addInst("roof_soil", unitBox, mats.soilMat, roof, CX - 2.5, Y_ROOF_DECK + 0.64, CZ + 7.2, 22.0, 0.08, 8.4);
+    addInst("roof_soil", unitBox, mats.soilMat, roof, CX - 2.5, Y_ROOF_DECK + 0.67, CZ + 7.2, 22.0, 0.08, 8.4);
 
     flush();
 

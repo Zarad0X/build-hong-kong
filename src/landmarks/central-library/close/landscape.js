@@ -94,7 +94,7 @@
     shBox.position.set(31.8, 1.32, 52.85);
     shelterG.add(shBox);
     const shArt = new T.Mesh(new T.PlaneGeometry(1.26, 1.65), new T.MeshStandardMaterial({ map: adTex, roughness: 0.35 }));
-    shArt.position.set(31.8, 1.32, 52.95);
+    shArt.position.set(31.8, 1.32, 52.975);
     shelterG.add(shArt);
     ground.add(shelterG);
 
@@ -146,8 +146,8 @@
       curb.position.set(x, 0.07, z);
       ground.add(curb);
       const soil = new T.Mesh(pitGeo, mats.soilMat);
-      soil.scale.set(s - 0.28, 0.16, s - 0.28);
-      soil.position.set(x, 0.08, z);
+      soil.scale.set(s - 0.28, 0.19, s - 0.28);
+      soil.position.set(x, 0.095, z);
       ground.add(soil);
     };
 

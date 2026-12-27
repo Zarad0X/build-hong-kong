@@ -22,7 +22,7 @@ make({front,street,odd,even,mid,letter,rand}){
     F.foot();for(let i=0;i<5;i++)F.box(.5+i*.62,1.0+i*.62,.02,.35+.25*rand(),.05,.5,{colour:pick(["4e7a35","b8512f","d0a53a","7b3f73"]),kind:"plaster",small:true});
   }
   { // 121–123: cream tong lau, a stair in the middle, bays from the third floor up (2023-05, 2026-12).
-    const F=front(7.4,5.7,14.5,5.1),h=25.4,wall="dcc893",o={colour:wall,dirt:.62},holes=[],lv=k=>4.55+k*2.98,frame="c5c3b8",L=F.L;
+    const F=front(7.4,5.7,14.5,5.1),h=25.4,wall="e6cfab",o={colour:wall,dirt:.62},holes=[],lv=k=>4.55+k*2.98,frame="c5c3b8",L=F.L;
     const left=F.shop(.12,2.72,{top:2.95,type:"glass",panes:2,frame:"9b7443",room:"e2c18c",goods:0,lit:1,floor:"8a7b66"}),door=F.gate(3.05,3.8,{top:2.45,colour:"232323",behind:"3a332b"}),right=F.shop(4.55,6.6,{top:2.55,type:"glass",panes:2,frame:"8a4a2c",room:"c9c6bd",goods:0,sill:.32});
     holes.push(left,door,right);
     for(let k=0;k<7;k++){
@@ -224,7 +224,7 @@ make({front,street,odd,even,mid,letter,rand}){
     for(const [u,v] of [[3.4,3.65],[4.4,3.65],[8.95,3.5],[9.75,3.5],[10.4,3.5]])F.ac(u,v,{wide:.85,drip:false});F.box(L-.7,L,4.75,15.9,0,.25,{colour:"d3cfc3",dirt:1});F.foot();
   }
   { // Sheung Wan Municipal Services Building closes the west end: three tiled bands under a white lattice (2023-05, 2024-01, 2026-07).
-    const F=front(-14.5,-12.4,-20.1,12,{out:.02}),L=F.L,tile={colour:"e8dcbf",kind:"stone",dirt:.28},top=76.7;
+    const F=front(-14.5,-12.4,-20.1,12,{out:.02}),L=F.L,tile={colour:"f0dcc2",kind:"panel",dirt:.28},top=76.7;
     const shut=F.shop(1.2,5.4,{top:4.6,type:"shutter",colour:"9a5a44"}),park=F.shop(8.8,15.4,{top:5.4,type:"open",goods:0,room:"5a554c",inside:7,lit:.45,floor:"4a4843"}),kiosk=F.shop(16.6,18.6,{top:3.4,type:"glass",panes:2,room:"d9d3c4",goods:.4,sill:1}),market=F.shop(20,24.2,{top:4.6,type:"open",goods:.7,room:"b59a78",inside:5});
     F.wall(0,L,0,8.4,[shut,park,kiosk,market],{colour:"8a6f5d",kind:"stone",dirt:.7});F.awning(.9,5.7,5.5,{reach:1.6,drop:.4,colour:"2f6b4f",scallop:false});for(const u of [8.3,15.7,19.3])F.pipe([[u,0,1.6],[u,8.4,1.6]],.42,{colour:"86695a",sides:14,kind:"stone",to:undefined});
     // Three bands of tile, the slots between them dark, with the building's own letters on each.
@@ -234,7 +234,7 @@ make({front,street,odd,even,mid,letter,rand}){
     F.plane(7.2,11.8,20.5,21.8,1.63,{colour:"4a463e",kind:"grille"});F.plane(13.4,17.6,20.5,21.8,1.63,{colour:"4a463e",kind:"grille"});band(22.38,26.2,2.0,"上環市政大廈","SHEUNG WAN MUNICIPAL SERVICES BUILDING");slot(26.38,28.4);
     for(let i=0;i<8;i++){F.pipe([[2+i*3,26.4,2.0],[2+i*3,27.6,2.4],[2+i*3,27.7,3.1]],.05,{colour:"e6e4dc"});F.box(1.75+i*3,2.25+i*3,27.55,27.7,2.8,3.3,{colour:"e6e4dc",kind:"metal",small:true,skip:""});}
     // Ten storeys of windows behind slanting white members that cross at every floor.
-    const v0=28.4,v1=72.6,n=10,each=(v1-v0)/n,cells=4,wide=L/cells,white={colour:"e8e5dc",dirt:.35};
+    const v0=28.4,v1=72.6,n=10,each=(v1-v0)/n,cells=4,wide=L/cells,white={colour:"efe6da",dirt:.35};
     F.plane(0,L,v0,v1,-.75,{colour:"191e21",kind:"room",light:1.6,dirt:.5});
     for(let k=0;k<n;k++){const v=v0+k*each;F.box(0,L,v,v+1.15,-.75,0,{...white,skip:"b"});for(let i=1;i<20;i++)F.box(i*L/20-.05,i*L/20+.05,v+.95,v+each,-.75,-.66,{colour:"43494c",kind:"metal"});F.box(0,L,v+2.5,v+2.6,-.75,-.66,{colour:"43494c",kind:"metal"});
       for(let i=0;i<cells;i++)for(const s of [0,1]){ // each member is a leaning slab

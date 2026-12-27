@@ -12,7 +12,7 @@ window.buildStreetFronts=function(id,eye,shown){
   const pick=a=>a[Math.floor(rand()*a.length)];
   const street=(s,d)=>[origin[0]+s*tx+d*tz,origin[1]+s*tz-d*tx];
   // What a surface is: the shader reads this number.
-  const KIND={plaster:0,metal:1,tile:2,cloth:3,shutter:4,glass:5,fan:6,grille:7,goods:8,stone:9,lamp:10,curtain:11,slats:12,patch:13,room:14,pebble:15,paint:16,rubber:16,shade:17,asphalt:18};
+  const KIND={plaster:0,metal:1,tile:2,cloth:3,shutter:4,glass:5,fan:6,grille:7,goods:8,stone:9,lamp:10,curtain:11,slats:12,patch:13,room:14,pebble:15,paint:16,rubber:16,shade:17,asphalt:18,panel:19};
   const sheet=()=>({pos:[],nor:[],col:[],info:[],uv:[],index:[]}),big=sheet(),small=sheet(),veil=sheet(),signs={pos:[],nor:[],uv:[],glow:[],index:[]};
   let seed=1;const rand=()=>{seed=Math.imul(seed^seed>>>15,2246822519)+0x9e3779b9|0;const v=Math.imul(seed^seed>>>13,3266489917);return ((v^v>>>16)>>>0)/4294967296;};
 
@@ -186,7 +186,7 @@ window.buildStreetFronts=function(id,eye,shown){
     p.forEach((q,i)=>{signs.pos.push(...q);signs.nor.push(...n);signs.uv.push(...[[u0,v0],[u1,v0],[u1,v1],[u0,v1]][i]);signs.glow.push(canyon(q[1]),glow);});
     signs.index.push(...(turned?[0,2,1,0,3,2]:[0,1,2,0,2,3]).map(i=>first+i));
   }
-  function pipe(points,r,{colour:c="7c7a74",sides=6,kind="metal",dirt=.6,to,cap=false}={}){to??=small;
+  function pipe(points,r,{colour:c="7c7a74",sides=6,kind="paint",dirt=.6,to,cap=false}={}){to??=small;
     for(let i=0;i+1<points.length;i++){
       const a=points[i],b=points[i+1],d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],l=Math.hypot(...d)||1,k=d.map(v=>v/l),up=Math.abs(k[1])>.9?[1,0,0]:[0,1,0];
       const p=[k[1]*up[2]-k[2]*up[1],k[2]*up[0]-k[0]*up[2],k[0]*up[1]-k[1]*up[0]],m=Math.hypot(...p),e=p.map(v=>v/m),f=[k[1]*e[2]-k[2]*e[1],k[2]*e[0]-k[0]*e[2],k[0]*e[1]-k[1]*e[0]];
@@ -303,6 +303,7 @@ window.buildStreetFronts=function(id,eye,shown){
         else if(k<15.5){float a=n1(p*52.)*.6+n1(p*95.)*.4;c*=mix(1.,.55+.9*a,smoothstep(.03,.006,px));c*=.86+.2*broad;c*=1.-dirt*.3*smoothstep(.15,.5,run);}
         else if(k<16.5){c*=.84+.2*broad;c*=1.-dirt*.35*smoothstep(.45,.8,n3(g*3.3));if(vOut.y>.9&&n3(g*5.)+.25*n1(g*23.)>.80)discard;rough=.7;}
         else if(k<17.5){float a=vInfo.z>.8?1.-smoothstep(.15,1.,length(p)):p.y*p.y;hkAlpha=a*.55;return vec3(.012);}
+        else if(k>18.5){vec2 q=p/vec2(.56,1.93);float j=max(line(q.x,.022,fwidth(q.x)),line(q.y,.007,fwidth(q.y)));c*=.93+.08*broad+.04*fine;c*=.965+.06*h1(floor(q+.5));c=mix(c,c*vec3(.62,.58,.52),j*.75);c*=1.-dirt*(.34*smoothstep(.2,.55,run)+.15*low*fine);rough=.5;hkGloss=.03;}   // tall tiles, .56 by 1.93 m
         else{c*=.85+.3*n3(p*1.6)+near*.35*(h1(floor(p*130.))-.5);float e=n1(p*2.3)*.6+n1(p*9.)*.4;hkAlpha=.8*smoothstep(.18,.34,e);rough=.95;}
         return c*vec3(1.07,1.,.89)*lit;
       }

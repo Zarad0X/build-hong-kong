@@ -2,7 +2,7 @@
 
 ## 範圍
 
-上環蘇杭街，由摩利臣街到急庇利街約 100 米，連同兩旁的樓和街口的上環市政大廈一角；急庇利街以東先做到簡化街區樓。重現 2023 至 2026 年的樣子，兩張照片不同時以較新的為準。全部是簡化街區樓；招牌只寫照片拍到的字，看不清的留空。
+上環蘇杭街，由摩利臣街到急庇利街約 100 米，連同兩旁的樓和街口的上環市政大廈一角；急庇利街以東先做到簡化街區樓。重現 2023 至 2026 年的樣子，兩張照片不同時以較新的為準。全部是簡化街區樓；招牌只寫照片拍到的字，看不清的留空。車輛和行人是另一個部分，不在這條街的範圍。
 
 ## 特徵表
 
@@ -10,7 +10,7 @@
 
 | 特徵 | 必須做到 | 出處 | 依據 | 做法 | 結果 |
 |---|---|---|---|---|---|
-| ★ 黃色唐樓（121 至 123 號） | 米黃灰泥，左右兩開間，中間一列樓梯窗和不銹鋼閘；三樓起兩邊窗台挑出成斜底的盒；每層一部窗口冷氣機；牆邊灰泥剝落 | [2023-05](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%98%87%E6%9D%AD%E8%A1%97_Jervois_Street_morning_May_2023_Px3_03.jpg)、[2026-12](https://commons.wikimedia.org/wiki/File:Jervois_Street_2026.jpg) | 照片 | 專用立面，共用窗、冷氣機、喉管 | 已做，並排看過；外牆比照片偏黃偏新 |
+| ★ 黃色唐樓（121 至 123 號） | 米黃灰泥，左右兩開間，中間一列樓梯窗和不銹鋼閘；三樓起兩邊窗台挑出成斜底的盒；每層一部窗口冷氣機；牆邊灰泥剝落 | [2023-05](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%98%87%E6%9D%AD%E8%A1%97_Jervois_Street_morning_May_2023_Px3_03.jpg)、[2026-12](https://commons.wikimedia.org/wiki/File:Jervois_Street_2026.jpg) | 照片 | 專用立面，共用窗、冷氣機、喉管 | 已做，並排看過；水漬和剝落比照片少 |
 | ★ 藍色舊樓（134 至 138 號） | 灰褐色牆、淺藍柱，每層一道深色窗簷；左邊四個窗、右邊一列闊窗；地面三間店：深藍招牌五金舖、紅色帆布篷的麵館、灰色捲閘（2023 年外牆是藍色）| [2023-05](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%98%87%E6%9D%AD%E8%A1%97_Jervois_Street_red_shop_n_blue_building_facade_morning_May_2023_Px3.jpg)、[2026-12](https://commons.wikimedia.org/wiki/File:Jervois_Street_2026.jpg) | 照片 | 專用立面，共用窗、冷氣機、帆布篷 | 已做；2026-12 已重新油漆成灰褐色配淺藍柱，照新的樣子，和 2023 年的藍色不同 |
 | ★ 119 號 | 近黑色外框，每層一排窄長窗，窗之間是紅褐色直百葉；二樓底一道深色斜面簷篷 | [2026-12](https://commons.wikimedia.org/wiki/File:Jervois_Street_2026.jpg) | 照片 | 專用立面 | 已做，並排看過 |
 | ★ 街尾的上環市政大廈 | 上層白色三角斜格框着深色玻璃；下層三道米色瓷板橫帶，轉角是圓的，帶之間是深色凹槽；地面是停車場口和棕色圓柱 | [2023-05](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%98%87%E6%9D%AD%E8%A1%97_Jervois_Street_Morrison_Street_Sheung_Wan_Municipal_Services_Building_morning_May_2023_Px3.jpg)、[2026-07](https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Queen%27s_Road_Central_08am_July_2026_N13P_07_Sheung_Wan_Manicipal_Services_Building_Morrison_Street.jpg) | 照片 | 專用立面；標明是官方大樓，日後可做成地標 | 已做臨街一面；轉角的圓角未做 |
@@ -27,4 +27,4 @@
 
 ## 現況
 
-摩利臣街到急庇利街的細節已做，獨立複核未做。沒有核實的：106 至 108 號和 99 至 101 號的正面沒有照片；街道設施的位置誤差約一兩米；急庇利街口的機位由八個樓角反算，抽走任何一點去驗證，最多差畫面闊度的 4%；急庇利街以東酒店的地面層縮入 2.5 米是估計；樓上冷氣機的位置和店內陳設是示意；街上沒有車和行人。範圍內其餘的樓只有位置、高度和層數有根據，顏色是推斷。
+摩利臣街到急庇利街的細節已做，獨立複核未做。沒有核實的：106 至 108 號和 99 至 101 號的正面沒有照片；街道設施的位置誤差約一兩米；急庇利街口的機位由八個樓角反算，抽走任何一點去驗證，最多差畫面闊度的 4%；急庇利街以東酒店的地面層縮入 2.5 米是估計；樓上冷氣機的位置和店內陳設是示意。範圍內其餘的樓只有位置、高度和層數有根據，顏色是推斷。

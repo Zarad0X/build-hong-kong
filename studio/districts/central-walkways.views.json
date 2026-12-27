@@ -1,0 +1,85 @@
+{
+ "district": "central-west",
+ "views": {
+  "環球大廈玻璃橋": {
+   "eye": [
+    44,
+    3.2,
+    366
+   ],
+   "to": [
+    84,
+    8.6,
+    384
+   ],
+   "fov": 62,
+   "file": "c-03.jpg",
+   "date": "2025-09-18",
+   "page": "https://commons.wikimedia.org/wiki/File:HK_CH_Central_%E5%B9%B2%E8%AB%BE%E9%81%93%E4%B8%AD_Connaught_Road_footbridge_September_2025_N13P_02.jpg"
+  },
+  "干諾道中主線": {
+   "eye": [
+    -214,
+    7.75,
+    31
+   ],
+   "to": [
+    -262,
+    8.0,
+    -1
+   ],
+   "fov": 66,
+   "file": "c-10.jpg",
+   "date": "2015-10-21",
+   "page": "https://commons.wikimedia.org/wiki/File:Central_Elevated_Walkway_Sheung_Wan_Section_view1_2015.jpg"
+  },
+  "交易廣場段": {
+   "eye": [
+    8,
+    3,
+    322
+   ],
+   "to": [
+    44,
+    8.4,
+    316
+   ],
+   "fov": 50,
+   "file": "d-09.jpg",
+   "date": "2016-10-07",
+   "page": "https://commons.wikimedia.org/wiki/File:HK_Central_Connaught_Road_Exchange_Square_footbridge_n_sign_October_2016_DSC.jpg"
+  },
+  "國金至碼頭": {
+   "eye": [
+    28.5,
+    11.3,
+    -95
+   ],
+   "to": [
+    24,
+    10.2,
+    -60
+   ],
+   "fov": 62,
+   "file": "c-11.jpg",
+   "date": "2015-08-23",
+   "page": "https://commons.wikimedia.org/wiki/File:Central_Elevated_Walkway_Near_ifc_2015.jpg"
+  },
+  "遮打大廈至郵政總局": {
+   "eye": [
+    102,
+    8.4,
+    407.5
+   ],
+   "to": [
+    128,
+    8.3,
+    366
+   ],
+   "fov": 62,
+   "file": "c-00.jpg",
+   "date": "2026-06-06",
+   "page": "https://commons.wikimedia.org/wiki/File:HK_Central_Connaught_Road_footbridge_interior_June_2026_N13P_01.jpg"
+  }
+ }
+}

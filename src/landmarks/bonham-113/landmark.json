@@ -1,0 +1,40 @@
+{
+  "id": "bonham-113",
+  "name": "文咸東街 113 號",
+  "english": "113 Bonham Strand",
+  "district": "上環",
+  "year": null,
+  "builder": "buildBonham113",
+  "order": 1028,
+  "coordinates": [114.150762,22.2861787],
+  "heading": 13.3,
+  "height": 19.4,
+  "breadth": 15.7,
+  "shape": "夾在大廈之間的窄身四層混凝土唐樓：二樓至四樓每層挑出一個切角的多邊形露台，不銹鋼柱之間垂着三行舊繩，後面是七扇裝了鐵枝的舊木門；頂上同形的挑簷托着半圓形山牆。",
+  "credit": "上環文咸東街 113 號 · 落成年份未核實",
+  "sources": [
+    ["東面斜看全座（2022-11）", "https://commons.wikimedia.org/wiki/File:%E9%A6%99%E6%B8%AF_Hong_Kong_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E6%9D%B1%E8%A1%97_113_%E8%99%9F_113_Bonham_Strand,_2022.jpg"],
+    ["西面看露台底和窗（2020-03）", "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_Bonham_Strand_shops_n_buildings_March_2020_SS2_03.jpg"],
+    ["急庇利街口遠看（2020-03）", "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%87%E5%92%B8%E8%A1%97_Bonham_Strand_shops_n_buildings_March_2020_SS2_11.jpg"],
+    ["地圖輪廓（OSM）", "https://www.openstreetmap.org/way/1313529242"],
+    ["建築物記錄（地政總署資料，Esri 中國（香港）轉載）", "https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71"]
+  ],
+  "views": [
+    ["orbit","整幢"],
+    ["street","對面行人路"],
+    ["balcony","露台底"],
+    ["window","舊木門"],
+    ["shop","捲閘舖面"],
+    ["gable","山牆"]
+  ],
+  "viewAngles": {"orbit": {"theta": 0.45, "phi": 1.22, "spanByHeight": 1.3}},
+  "scenery": ["bonham-113_ground"],
+  "props": ["weather","rooms"],
+  "shadows": true,
+  "viewerLight": {"study": true, "lightScale": [1.12, 0.62, 1]},
+  "closeUp": [16,30,78],
+  "azimuth": 0.45,
+  "focusZoom": 19,
+  "pinBearing": 20,
+  "focusFrom": {"eye": [25.3, 17.9, 24], "look": [-0.6, 6.8]}
+}

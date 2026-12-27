@@ -572,6 +572,7 @@
           const show=wanted?T.MathUtils.smoothstep(zoom,14.5,15.1)*Math.min(1,(performance.now()-street.since)/900):0;
           if(wanted&&performance.now()-street.since<900)map.triggerRepaint();
           street.model.visible=show>0;street.model.userData.eye.copy(siteEye);street.model.userData.show(show);
+          if(street.walks){street.walks.userData.show(show);street.walks.scale.y=street.scale*Math.max(show,.001);}
           if(street.trees){
             // Leaves are fetched once the view is close.
             const close=wanted&&zoom>=16;
@@ -594,6 +595,10 @@
             const model=street.model=window.buildStreetGround(street.id,{box:street.box});
             model.position.copy(street.point);model.scale.setScalar(street.scale);
             scene.add(model);model.updateMatrixWorld(true);street.since=performance.now();
+            if(window.HK_WALKWAYS?.[street.id]){
+              const walks=street.walks=window.buildWalkways(street.id,{box:street.box});
+              walks.position.copy(street.point);walks.scale.setScalar(street.scale);scene.add(walks);walks.updateMatrixWorld(true);
+            }
             if(street.blocks){
               const city=street.city=window.buildStreetBlocks(street.id),[minX,minZ,maxX,maxZ]=street.blocks.map(v=>v*street.scale);
               city.position.copy(street.point);city.scale.setScalar(street.scale);scene.add(city);

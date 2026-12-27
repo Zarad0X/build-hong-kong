@@ -121,13 +121,16 @@ async function main(){
   await writeFile(path.join(source,`districts/ground/${id}-blocks.js`),`// Ordinary buildings of ${id}: outlines from OpenStreetMap (© OpenStreetMap contributors, ODbL), heights and colours as\n// explained in docs/blocks.md. [osm id, foot, top, floors, kind, wall, glass, roof, outlines in decimetres]\n// Made by tools/blocks.mjs; do not edit.\n(window.HK_BLOCK_DATA??={})[${JSON.stringify(id)}]=[\n${rows.map(r=>JSON.stringify(r)).join(",\n")}\n];\n`);
   console.log(`${new Set(rows.map(r=>r[0])).size} buildings in ${rows.length} parts written; ${left.length} belong to landmarks; ${none.length} without facts or too small`);
   if(planted){
-    const near=await landmarkCover(origin,place.box,true),kept=JSON.parse(await readFile(planted)).flatMap(([x,z,...more])=>{const at=offRoad([x,z],streets);return at?[[...at,...more]]:[];}).filter(([x,z,r])=>{if(x<place.box[0]+20||x>place.box[2]-20||z<place.box[1]+20||z>place.box[3]-20)return false;const n=Math.ceil(r*.7);for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++)if(near.has(Math.floor(x+a)+","+Math.floor(z+b)))return false;return true;});
+    const near=await landmarkCover(origin,place.box,true),under=await walkways(id),kept=JSON.parse(await readFile(planted)).flatMap(([x,z,...more])=>{const at=offRoad([x,z],streets);return at?[[...at,...more]]:[];}).filter(([x,z,r])=>{if(under.some(b=>beside(b,x,z)<b.half+Math.min(2.4,r*.5)))return false;if(x<place.box[0]+20||x>place.box[2]-20||z<place.box[1]+20||z>place.box[3]-20)return false;const n=Math.ceil(r*.7);for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++)if(near.has(Math.floor(x+a)+","+Math.floor(z+b)))return false;return true;});
     kept.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
     await writeFile(path.join(source,`districts/ground/${id}-trees.js`),`// Street trees of ${id}: [x, z, crown radius in decimetres, 1 for a palm], in decimetres east and south.\n// Crowns seen on aerial pictures and trees recorded on OpenStreetMap (© OpenStreetMap contributors, ODbL); see docs/blocks.md.\n// Made by tools/blocks.mjs; do not edit.\n(window.HK_STREET_TREES??={})[${JSON.stringify(id)}]=${JSON.stringify(kept.map(([x,z,r,p])=>[Math.round(x*10),Math.round(z*10),Math.round(r*10),p]))};\n`);
     console.log(`${kept.length} trees written`);
   }
   console.log("landmarks:\n  "+left.join("\n  "));console.log("left out:\n  "+none.join("\n  "));
 }
+// Raised footways of the area, if it has any, and how far a point lies from the middle of one.
+export async function walkways(id){const c=vm.createContext({});c.window=c;try{vm.runInContext(await readFile(path.join(source,`districts/ground/${id}-walkways.js`),"utf8"),c);}catch(error){if(error.code==="ENOENT")return [];throw error;}return c.HK_WALKWAYS[id].bridges;}
+export function beside({line},x,z){return Math.min(...line.slice(1).map((q,i)=>{const p=line[i],vx=q[0]-p[0],vz=q[2]-p[2],t=Math.max(0,Math.min(1,((x-p[0])*vx+(z-p[2])*vz)/(vx*vx+vz*vz||1)));return Math.hypot(x-p[0]-vx*t,z-p[2]-vz*t);}));}
 // Pieces of a relation's outline joined end to end.
 function joined(members){
   const rest=members.map(m=>m.geometry.slice()),same=(a,b)=>a.lat===b.lat&&a.lon===b.lon,out=[];

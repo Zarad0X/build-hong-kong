@@ -195,6 +195,7 @@ window.buildStreetGround=function(id,{box,fade=70,deck=6.2}={}){
 
   // ---- Decks: a slab, parapets and columns under the recorded line; how the columns stand is estimated. ----
   const up=lines.filter(r=>r.layer&&r.trace.length>1),raisedParts=new T.Group();root.add(raisedParts);
+  const stands=root.userData.columns=[];   // where the columns of the decks stand: x, z, radius
   if(up.length){
     for(const r of up)ribbon(raised,r,o=>widthAt(r,o),"road",.02);
     const joined=(r,x,y,z)=>up.some(q=>q!==r&&q.trace.some((o,i)=>{if(!i)return false;const a=q.trace[i-1],vx=o.x-a.x,vz=o.z-a.z,t=Math.max(0,Math.min(1,((x-a.x)*vx+(z-a.z)*vz)/(vx*vx+vz*vz||1)));return Math.abs(a.y+(o.y-a.y)*t-y)<1.6&&Math.hypot(x-a.x-vx*t,z-a.z-vz*t)<widthAt(q,o)-.15;}));
@@ -207,7 +208,7 @@ window.buildStreetGround=function(id,{box,fade=70,deck=6.2}={}){
           quad(P(a,k*wa,-1.1),P(b,k*wb,-1.1),P(b,k*wb,top),P(a,k*wa,top));if(open)continue;
           quad(P(a,k*(wa-.28),0),P(b,k*(wb-.28),0),P(b,k*(wb-.28),.9),P(a,k*(wa-.28),.9));quad(P(a,k*wa,.9),P(b,k*wb,.9),P(b,k*(wb-.28),.9),P(a,k*(wa-.28),.9));}
         quad(P(a,-wa,-1.1),P(b,-wb,-1.1),P(b,wb,-1.1),P(a,wa,-1.1));
-        clear+=b.s-a.s;if(clear>24&&b.y>3.4){clear=0;for(let j=0;j<10;j++){const p=j*Math.PI/5,q=(j+1)*Math.PI/5;quad([b.x+Math.cos(p)*.8,0,b.z+Math.sin(p)*.8],[b.x+Math.cos(q)*.8,0,b.z+Math.sin(q)*.8],[b.x+Math.cos(q)*.8,b.y-1,b.z+Math.sin(q)*.8],[b.x+Math.cos(p)*.8,b.y-1,b.z+Math.sin(p)*.8]);}}
+        clear+=b.s-a.s;if(clear>24&&b.y>3.4){clear=0;stands.push([b.x,b.z,.8]);for(let j=0;j<10;j++){const p=j*Math.PI/5,q=(j+1)*Math.PI/5;quad([b.x+Math.cos(p)*.8,0,b.z+Math.sin(p)*.8],[b.x+Math.cos(q)*.8,0,b.z+Math.sin(q)*.8],[b.x+Math.cos(q)*.8,b.y-1,b.z+Math.sin(q)*.8],[b.x+Math.cos(p)*.8,b.y-1,b.z+Math.sin(p)*.8]);}}
       }}
     const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(pos,3));g.setIndex(index);const gg=g.toNonIndexed();gg.computeVertexNormals();
     const concrete=new T.MeshStandardMaterial({color:"#b9ab94",roughness:.92,side:T.DoubleSide,alphaToCoverage:true,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.ZeroFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor}),o=new T.Mesh(gg,concrete);

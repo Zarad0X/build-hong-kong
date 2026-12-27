@@ -282,9 +282,11 @@ window.buildHangSeng=detail=>{
   for(const x of [-11.8,10.4])bridge([[x,nz-bh+.1],[x,-59+bh-.1]],back);
   bridge([[14,-59],[-14.4,-59]],back);
   // Each walk ends in a rounded corner that turns into the building beside it.
+  // On the map the one towards Exchange Square stays open: the district's walkway goes on from it.
   for(const [x,z,s] of [[-14.2,nz,-1],[36.4,nz,1],[14,-59,1],[-14.4,-59,-1]]){
+    const open=x===14&&detail?.startsWith?.("map");
     const end=[[x,z+bh*s,0],...arc(x+s*.5,z+(bh-.9)*s,.9,s>0?pi/2:-pi/2,s>0?0:-pi,far?2:8),...arc(x+s*.5,z-(bh-.9)*s,.9,s>0?0:pi,s>0?-pi/2:pi/2,far?2:8),[x,z-bh*s,0]].map(([a,b])=>[a,b]);
-    sweep(bridges,white,end,[[-.35,back-1.9],[-.1,back-1.8],[.03,back-1.45],[.04,back-1.1],[.04,back+.7],[0,back+.8],[-.3,back+.8]]);
+    sweep(bridges,white,end,[[-.35,back-1.9],[-.1,back-1.8],[.03,back-1.45],[.04,back-1.1],...(open?[[.04,back-.04],[-.3,back-.04]]:[[.04,back+.7],[0,back+.8],[-.3,back+.8]])]);
     sweep(bridges,white,end,[[-.3,back+2.86],[0,back+2.9],[.04,back+3.1],[.04,back+3.9],[-.1,back+4.35],[-.4,back+4.58]]);
     for(const y of [-1.9,4.58])slab(bridges,white,end.map(([a,b])=>[x+(a-x)*.8,z+(b-z)*.94]),back+y,.06);
     slab(bridges,inner,end.map(([a,b])=>[x+(a-x)*.9,z+(b-z)*.94]),back-.05,.05);

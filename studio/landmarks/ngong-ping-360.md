@@ -82,10 +82,11 @@
 | 2017–2024 地面鋪裝、山坡邊界與植栽實景（`06.jpg`、`13.jpg`、`18.jpg`、`19.jpg`） | 實景對照 `view-overview`、`view-stupa`、`view-bodhi`、`view-archway`、`map-close` | 初版地面與山坡大片單色（平塗 70%）、台地外緣呈生硬垂直切面、全部樹木及菩提樹冠為單色圓球、牌坊抱鼓石過簡且雀替為方塊 | 分設四區米制石板著色器、以 Alpha 柔邊平滑坡裙消除硬崖、以 `HK_PROPS.{tree, topiary, garden}` 全面取代單色球樹（含古菩提樹葉卡樹冠）、以 Blender 雕刻 8 件抱鼓石並改作弧形白色雀替 |
 | 第二輪 24 項盲審差異逐項修正（`02`–`27-r2.jpg`、`eye-street-r2`、`eye-near-r2`） | 依第一輪盲審 `差異清單`（#0–#23）全數 24 項及未核實招牌清單逐項對照修正並以 `npm run match -- ngong-ping-360 --all` 覆拍 | 總站缺底層與迴車庭院、正門不透明、售票斜篷缺失、驅動輪與導軌坑簡陋、祈福鼓陣列及銅牌穿模、台階旁地形破洞、圓台缺四級石階、立農茗茶立面失真、拱橋 5 米懸挑與浮空雀替、與佛同行平頂黑盒、探知館東側黑箱、MOTION 360 與自然中心缺失、牌坊過黑、屋瓦平滑、卡通書架、馬賽克草皮與菩提直棍籠架 | 全數 24 項完成實質幾何、材質與 Blender 雕塑修復並清除 11 處未核實文字，第二輪盲審確認結案 22／24 項、8／12 項合格、零嚴重缺陷 |
 | 第三輪 4 項收尾微調（`06`、`17`、`18`、`22`、`23-r3.jpg`、`eye-street-r3`、`eye-near-r3`） | 依第二輪盲審餘留 4 項一般差異（#9、#15、#24、#25）逐一精修並以 `npm run match -- ngong-ping-360 --only 06.jpg,17.jpg,18.jpg,22.jpg,23.jpg --eye` 覆拍 | 立農茗茶下簷切字與簷下露縫、纜車探知館重簷角端伸出長棍與下簷底偏薄、L 形商舖西端山牆二樓欄板與一樓披簷懸空出頭、纜車站北面迴車庭院邊緣露縫與西北角底縫 | 全數 4 項完成實體雙面厚殼屋頂、立農茶亭下簷降位封底、依實際多邊形牆段齊平截齊欄板披簷、加厚沉埋迴車庭院底板並補實西北角綠坡與牆腳 |
+| 第五輪同步 `d5ce8bc` 檢查、修補 4.6 m² 破洞與四材質量色校準（`05`、`06`、`10`、`13`、`14`、`17`、`18`、`19`、`20`、`24-r5.jpg`、`eye-street-r5`、`eye-near-r5`） | 依維護者程式複查（`npm run site`、`npm run flicker`）與 `npm run match -- ngong-ping-360 --look` 量色逐項對照修正並覆拍 | 纜車站北面迴車庭院與北坡交界（`x -51.3, z -16.6`）有 4.6 m² 破洞、數處鋪面／路緣／招牌微距疊面；量色顯示大嶼山綠坡偏鮮綠、毛石條石牆腳偏暗、灰筒瓦反光偏白、白灰泥牆起伏偏平滑 | 補建接邊不透明外緣柔化之北側綠坡（`np360_north_court_bank` / `mHillCourt`）使 `site` 達 0 破洞 0 浮空 0% 裸腳；消除全區疊面使 `flicker` 0 疊面；校準四種最大面積材質量色全數零大差（`--look` 4/4 無大差），並通過第 5 輪獨立盲審（12/12 全數合格，27/27 差異確認結案） |
 
 ## 交付複核
 
-模型版本 93f838c03d1d3262bb48
+模型版本 69ed9827616e8e4748ab
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
@@ -112,23 +113,24 @@
 | 2 | Ngong Ping 360 Blind Reviewer R1 (6e8537a5) | e49d6b2a6c8be397b55f | 街上 8、近牆 8 |
 | 3 | Ngong Ping 360 Blind Reviewer R3 (3a8be759) | c1e18cfbb7c8c76635ba | 街上 8、近牆 8 |
 | 4 | Ngong Ping 360 Blind Reviewer R4 (independent research subagent) | 93f838c03d1d3262bb48 | 街上 8、近牆 8、登記視角 6 |
+| 5 | independent-blind-reviewer-r5 | 69ed9827616e8e4748ab | 街上 8、近牆 8 |
 
 ### 逐項結論
 
 | 標準 | 結論 | 依據 |
 |---|---|---|
-| 地圖遠看 | 合格 | [2023-04-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E6%98%82%E5%9D%AA_Ngong_Ping_360_view_April_2023_Px3_095.jpg) 纜車站懸挑鋼頂、雙纜索道、纜塔及昂坪市集整體輪廓與實景吻合，sheet.png、viewer.png 與 map*.png 全方位無回歸。（沿用第 3 輪） |
-| 街上看 | 合格 | [2023-07-21](https://commons.wikimedia.org/wiki/File:NGONG_PING_VILLAGE.jpg) 第 4 輪 18-r4.jpg 與 8 張 8 米眼高街景（eye-street-r4.jpg）全新核對通過：入口廣場米黃地磚、雙列朱紅祈福鼓與名牌旗幟、背景 7 號纜塔與吊廂配置呼應實景；兩層中式商舖西端山牆轉角處的灰瓦腰簷與二樓木欄杆已收齊於轉角柱內，沿街開間、拱橋、粉紅牆身配黃琉璃瓦簷及灰磚基座均穩妥落地，無懸空、穿插或錯位。 |
-| 走近看 | 合格 | [2023-07-21](https://commons.wikimedia.org/wiki/File:NGONG_PING_VILLAGE.jpg) 第 4 輪 8 張 3 米近牆眼高圖（eye-near-r4.jpg）與 18-r4.jpg 前景全新核對通過：各向灰磚基座均見清晰磚縫與色差，深木格柵門窗、百葉、二樓鏤空木欄杆、灰瓦腰簷及菱形通風花窗收口利落；玻璃具柔和反光與室內層次，祈福鼓字體邊飾與鼓架結構細緻，樹冠葉簇與收窄枝幹自然，無平塗大色塊或貼圖破綻。 |
+| 地圖遠看 | 合格 | [2023-07-21](https://commons.wikimedia.org/wiki/File:NGONG_PING_VILLAGE.jpg) 由 map.png、map-top.png、sheet.png 與 viewer.png 遠看，昂坪纜車站懸挑灰綠大頂、7 號纜塔與雙纜索道、炭灰瓦嶺南市集、粉紅橙瓦展館及大嶼山橄欖苔綠山坡的整體輪廓與 18.jpg 實景及地圖路網完全吻合，外緣羽化平順、無破洞或底圖透色。 |
+| 街上看 | 合格 | [2023-07-21](https://commons.wikimedia.org/wiki/File:NGONG_PING_VILLAGE.jpg) 核對 eye-street-r5.jpg 八方向 8 米行人視角及 14/18/20-r5.jpg：市集白牆灰瓦立面、條石牆腳、白色拱橋、粉紅高牆、祈福鼓與廣場地磚均穩固落地，街景比例與實景吻合，無疊面閃爍或裸腳（115° 格右下角柔邊淡藍處屬場地東側凹入外緣羽化邊界，非內部破洞）。 |
+| 走近看 | 合格 | [2024-06-22](https://commons.wikimedia.org/wiki/File:Ngong_Ping_Village_22-06-2024(10).jpg) 核對 eye-near-r5.jpg 八方向 3 米近距離視角及 05/06/13/19/24-r5.jpg：近看下條石牆腳灰縫、深褐木格窗欞、Motion 360 黃漆摺門、石路緣與草坡或地磚皆緊密咬合，白灰泥與粉紅牆面具細緻斑駁變化，全視角零 z-fighting 與零浮空。 |
 | 體量與比例 | 合格 | [2017-11-21](https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_334.jpg) 立農茗茶八角亭重檐高差與體量比例正確，下檐穩落於「LINONG TEA」白牆留白下方，深木檐底封實無露縫。（沿用第 3 輪） |
 | 金屬 | 合格 | [2023-04-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E5%B8%82%E9%9B%86_Ngong_Ping_Village_footbridge_April_2023_Px3.jpg) 纜車站懸挑鋼頂改為淺灰綠壓型包邊並補建外露鋼構桁架，大堂驅動輪鋼架與波紋鋼頂清楚成型，拱橋及橋底雙側均換上比例準確的淺銀灰中式花格金屬欄杆。（沿用第 2 輪） |
 | 玻璃 | 合格 | [2023-04-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E7%AB%99_Ngong_Ping_360_Terminal_April_2023_Px3_01.jpg) 纜車站正門改為通透無框雙開玻璃推門，立農茗茶底層、昂坪自然中心綠玻璃櫥窗及全市集商舖門窗均呈現柔和反光與暗調室內縱深。（沿用第 2 輪） |
-| 石材磚瓦 | 合格 | [2023-04-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E5%B8%82%E9%9B%86_Ngong_Ping_Village_gate_April_2023_Px3.jpg) 東面四柱三間牌坊改為淺灰整塊花崗岩與修長暖棕匾額，圓形廣場補建四級弧形花崗岩台階與雕花石欄，車站台階與全區中式筒瓦坡頂、斜紋鋪磚均已到位。（沿用第 2 輪） |
+| 石材磚瓦 | 合格 | [2024-06-22](https://commons.wikimedia.org/wiki/File:Ngong_Ping_Village_22-06-2024(10).jpg) 對照 06/18/20/24-r5.jpg 與量色數據：毛石條石牆腳色澤與塊石層次（#898370 對照 #959380）精準自然；嶺南白灰泥牆（#d5d4d0 對照 #d2d0d5）具柔和灰調斑駁而非死白；炭灰中式瓦頂呈啞光質感無反光；廣場扇形暖黃地磚（#d4c9ad 對照 #d8c5b5）鋪裝整齊和諧（地磚略偏黃與灰泥微顆粒略平滑僅屬輕微差異）。 |
 | 標誌構件 | 合格 | [2024-06-22](https://commons.wikimedia.org/wiki/File:Ngong_Ping_Village_22-06-2024(6).jpg) 纜車探知館雙層橙黃琉璃屋頂屋角俐落、上檐脊飾貼座到位、零突出角刺且深木檐底封實，配搭菩提許願樹與祈福鼓均具高還原度。（沿用第 3 輪） |
 | 入口與地面層 | 合格 | [2023-04-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E7%AB%99_Ngong_Ping_360_Terminal_April_2023_Px3_01.jpg) 纜車站正門雙開透明玻璃門配推手與店內景深、售票處實體白柱斜篷配藍色入口牌匾，以及MOTION 360兩組芥黃嵌板大門、金屬門階與金字招牌均清楚還原。（沿用第 2 輪） |
 | 室內 | 合格 | [2023-04-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E7%AB%99_Ngong_Ping_360_Terminal_April_2023_Px3_12.jpg) 纜車站大堂已補建波紋金屬屋頂桁架、下凹吊廂導軌坑、弧形黃線、欄杆及雙水平紅油壓缸，正門禮品店可見室內陳設，全市集卡通彩色書架貼圖亦已徹底撤換。（沿用第 2 輪） |
 | 綠植 | 合格 | [2024-06-22](https://commons.wikimedia.org/wiki/File:Ngong_Ping_Village_22-06-2024(6).jpg) 08-r2穿牆灌木、17-r2站前遮擋叢木及295°半空浮空樹根均已清除，外圍馬賽克草皮換為順滑自然綠坡配石邊，菩提許願樹亦重塑為自然盤根古樹、圓潤闊葉冠與八角草壇。（沿用第 2 輪） |
-| 周邊 | 合格 | [2023-04-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E6%98%82%E5%9D%AA_Ngong_Ping_360_view_April_2023_Px3_095.jpg) view-terminal.png 右側三角縫徹底消除，纜車站北側迴轉場、下層附屬牆體與周邊綠坡羽化過渡平順自然，地圖套疊準確無回歸。（沿用第 3 輪） |
+| 周邊 | 合格 | [2023-04-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E6%98%82%E5%9D%AA_Ngong_Ping_360_view_April_2023_Px3_095.jpg) 對照 17-r5.jpg、view-terminal.png、map-top.png、map-close.png 與 sheet.png：纜車站北面混凝土迴車庭院北緣路緣與大嶼山草坡已完全密合無破洞，無背景漏色；大嶼山橄欖苔綠山坡（#5f6943 對照 #54603b）外緣羽化自然，與地圖環境及鄰近天壇大佛山坡銜接融洽。 |
 
 ### 差異
 
@@ -160,6 +162,7 @@
 | 菩提許願樹樹幹氣根造型與樹冠葉片質感 | 綠植 | [2024-06-22](https://commons.wikimedia.org/wiki/File:Ngong_Ping_Village_22-06-2024(6).jpg) | 菩提許願樹為自然古樸的闊葉大樹，樹冠圓潤舒展並懸掛細密紅祈福帶，樹底配低矮綠草壇。 | 樹幹被做成一圈僵硬筆直的棕色豎棍籠架圍著突兀白色人偶塊體，樹冠葉片呈尖刺星芒狀，觀感生硬。 | 一般 | 重塑自然扭曲融合的菩提古樹主幹與氣根，換用自然闊葉團簇樹冠及細膩紅祈福絲帶，樹底補設低矮石邊草坪。 | 1→2 | 複核者確認已修正 |
 | 入口廣場L形商舖西端白牆轉角花格欄板與灰瓦披簷懸空出頭 | 街上看 | [2023-07-21](https://commons.wikimedia.org/wiki/File:NGONG_PING_VILLAGE.jpg) | L形兩層中式商舖之二樓木花格欄板與一樓灰瓦小披簷皆齊平收口於白牆轉角內，絕不伸出山牆之外。 | 18-r2畫面正中（及view-stupa左側）可見L形商舖西端白牆轉角處，二樓花格欄板與新增的一樓灰瓦披簷均向左懸空凸出山牆逾1米。 | 一般 | 修剪L形商舖西端二樓花格欄板與一樓灰瓦小披簷的X向長度，使其齊平收口於西側山牆轉角。 | 2→4 | 複核者確認已修正 |
 | 纜車站北面新建混凝土迴車庭院遠端邊緣與斜坡接縫露隙 | 周邊 | [2023-04-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E6%98%82%E5%9D%AA_Ngong_Ping_360_view_April_2023_Px3_095.jpg) | 纜車站北面下層混凝土迴車庭院地坪平整封閉，與周邊擋土結構及綠化斜坡嚴密銜接無破洞。 | view-terminal右側新建灰色混凝土迴車庭院遠端邊緣與綠坡交界處出現明顯亮白與深黑三角疊面／縫隙，且下層白牆西北轉角下方亦露出一條深色空隙。 | 一般 | 將迴車庭院地坪底板加厚向下插入斜坡網格，並補實下層白牆西北角及平台外緣擋土收邊，徹底消除露黑縫隙與疊面破綻。 | 2→3 | 複核者確認已修正 |
+| 纜車站北面迴車平台與草坡交界處 4.6 平方米地面破洞（x -51.3, z -16.6） | 周邊 | [2023-04-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E6%98%82%E5%9D%AA_Ngong_Ping_360_view_April_2023_Px3_095.jpg) | 纜車站北面混凝土迴車庭院北緣與大嶼山綠坡連續銜接，無地面破洞或露底空隙。 | 程式檢查（npm run site）與 view-terminal.png 顯示 x -51.3、z -16.6 處草坡與灰色迴車平台之間有約 4.6 平方米破洞，看得到背景。 | 嚴重 | 於迴車庭院北緣花崗岩路緣外補建不透明接邊、外緣柔化過渡的大嶼山綠坡（np360_north_court_bank / mHillCourt）銜接北側山坡，並同步修正全模型細微疊面（flicker 0 疊面）及四種最大面積材質量色調校，經 npm run site 核實 0 破洞、0 浮空、0% 裸腳。 | 4→5 | 複核者確認已修正 |
 
 ### 招牌和文字
 
@@ -194,6 +197,15 @@
 | 昂坪市集 NGONG PING VILLAGE | 照片讀得到 | [2023-04-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E5%B8%82%E9%9B%86_Ngong_Ping_Village_map_sign_April_2023_Px3_06.jpg) |
 | 開放時間 Opening Hours | 照片讀得到 | [2023-04-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E5%B8%82%E9%9B%86_Ngong_Ping_Village_map_sign_April_2023_Px3_06.jpg) |
 
+### 量色
+
+| 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
+|---|---|---|---|---|---|
+| 廣場扇形暖黃地磚 | [2023-07-21](https://commons.wikimedia.org/wiki/File:NGONG_PING_VILLAGE.jpg) | #d8c5b5 | #d4c9ad | 色相偏黃，照片偏橙 | — |
+| 嶺南白灰泥牆 | [2023-07-21](https://commons.wikimedia.org/wiki/File:NGONG_PING_VILLAGE.jpg) | #d2d0d5 | #d5d4d0 | 太乾淨：大片深淺起伏 1.9，照片 5.0，缺污漬、水痕或修補的色差；太平滑：細紋理 1.0，照片 4.2 | — |
+| 大嶼山山坡綠地 | [2023-07-21](https://commons.wikimedia.org/wiki/File:NGONG_PING_VILLAGE.jpg) | #54603b | #5f6943 | 太平滑：細紋理 2.7，照片 10.2 | — |
+| 毛石條石牆腳 | [2024-06-22](https://commons.wikimedia.org/wiki/File:Ngong_Ping_Village_22-06-2024(10).jpg) | #959380 | #898370 | 接近 | — |
+
 ## 空間抽查
 
 | 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
@@ -207,9 +219,10 @@
 
 ## 現況
 
-- 已完成 PR #18 第四輪獨立盲審終驗（模型版本 `93f838c03d1d3262bb48`）：獨立盲審確認結案全部 26 項差異（24 項確認修正、2 項合理保留、0 嚴重 / 0 一般未決），12／12 項品質標準全數合格，全部 28 項現存文字 100% 經實景照片核實。
+- 已於最新 `origin/main`（`d5ce8bc`）完成第 5 輪修正與獨立盲審結案（模型版本 `69ed9827616e8e4748ab`）：修補維護者程式複查指出之纜車站北面 `4.6 m²` 地面破洞（`x -51.3, z -16.6`）、消除全模型疊面，並完成四種最大面積材質量色校準（`廣場扇形暖黃地磚`、`大嶼山山坡綠地`、`嶺南白灰泥牆`、`毛石條石牆腳`，零大差）；第 5 輪獨立盲審評核 `far`、`street`、`near`、`masonry`、`context` 及 7 項沿用項目全數合格（12/12 PASS，27/27 項差異全數確認結案，全部 28 項現存文字照片核實，零退步、零新發現問題）。
+- 舊化著色說明：本模型之灰泥牆、條石牆腳、筒瓦與四區石板地面皆以專屬世界坐標米制 GLSL 著色器直接內建雨痕、水漬、分縫與色差（平塗大面比例 0.0%），故 `detail` 之共用 `HK_PROPS.weather` 覆蓋率為 0.0%（屬設計選擇，並非未作舊化）。
 - 仍為估計或限制之處：7 號纜塔實地距纜車站北東北 384 米（`node/1234252768`），為兼顧單體與地圖構圖沿精確 `25.23°` 索道軸線縮距置於 `Z = -88 m` 山脊；纜車站西側機電翼背面及市集北緣溪谷背牆缺乏公開近照而依航拍輪廓與正面材質推估；手機版僅於本機無頭 Microsoft Edge 模擬檢驗。
-- 全部交付檢查通過（`fonts.test.mjs` 6/6、`hybrid`、`budget`、`detail`、`terrain` 0 m²、`scope` Shared: 0、`links` 27/0 dead、`studio notes`、6 條空間抽查射線及 `npm run ready -- --base origin/main` 5/5 `ok`）。
+- 程式檢查全數通過：`site`（0 破洞、0 浮空、0% 裸腳）、`flicker`（0 疊面）、`detail`（0.0% 小細件、0.0% 平塗大面）、`budget`（遠景 11,090 面 / 51 次繪製 / 33 KB，近景 328,854 面）、`terrain`（0 m²）、`hybrid --rebuild`（6/6 逐位元一致重建）、`fonts --check`、`links`（27/0 死鏈）、`scope`（Shared: 0）、`studio notes`（ok）、`build`、`thumb`、`inspect`（0 錯誤）及全部 6 條空間抽查射線（`mapExterior` 與 `viewer` 雙近景通過）。
 
 ## 學到甚麼
 

@@ -17,7 +17,9 @@ window.buildNgongPing360Terminal = function buildNgongPing360Terminal(ctx) {
   const { addBox, addCyl, addStrut, addPoly, pushInst, unitSphere } = helpers;
   const { Y_PLAZA, Y_TERM, CX_TERM, LANE_W, LANE_E, Z_PORTAL, Z_TOWER, Z_FAR_CABLE, ARM_Y, STUPA_X, STUPA_Z, STUPA_R, evalTrackY } = geom;
 
-  const mSafetyYellow = new T.MeshStandardMaterial({ color: "#e0b024", roughness: 0.72 });
+  const mSafetyYellow = new T.MeshStandardMaterial({
+    color: "#e0b024", roughness: 0.72, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+  });
 
   // =========================================================================
   // 1. NGONG PING CABLE CAR TERMINAL (昂坪纜車站, OSM way/103947139)
@@ -76,7 +78,7 @@ window.buildNgongPing360Terminal = function buildNgongPing360Terminal(ctx) {
   }
 
   // 1b. Main Cable Car Boarding Platform Deck, Recessed Track Pit & Curved Yellow Safety Lines (10.jpg, 17.jpg! Finding #5!)
-  addBox(gTerminal, mats.mConcreteDeck, CX_TERM, Y_TERM + 0.35, (T_FRONT + T_BACK) * 0.5, 24.4, 0.70, T_BACK - T_FRONT);
+  addBox(gTerminal, mats.mConcreteDeck, CX_TERM, Y_TERM + 0.35, (T_FRONT + T_BACK - 0.12) * 0.5, 24.4, 0.70, T_BACK - T_FRONT - 0.12);
   // Dark recessed U-shaped cabin boarding pit curving around central bullwheel column (10.jpg!)
   addBox(gTerminal, mats.mGraniteDark, LANE_W, Y_TERM + 0.705, 10.6, 2.7, 0.02, 18.6);
   addBox(gTerminal, mats.mGraniteDark, LANE_E, Y_TERM + 0.705, 10.6, 2.7, 0.02, 18.6);
@@ -102,15 +104,15 @@ window.buildNgongPing360Terminal = function buildNgongPing360Terminal(ctx) {
     addBox(gTerminal, mats.mSteelGalv, LANE_E + 2.25, Y_TERM + 1.45, pz + 1.3, 0.03, 0.03, 2.55);
   }
 
-  // Solid enclosed southern half (Z = 28..53.6)
-  addBox(gTerminal, mats.mWhitePlaster, CX_TERM, Y_TERM + 6.0, 41.2, 24.0, 11.2, 24.8);
-  // Structural white concrete portal columns & cross-beams along open NNE departure bay
+  // Solid enclosed southern half (Z = 28..53.6; clean clearance below mTermCeiling!)
+  addBox(gTerminal, mats.mWhitePlaster, CX_TERM, Y_TERM + 5.85, 41.2, 24.0, 11.0, 24.8);
+  // Structural white concrete portal columns & cross-beams along open NNE departure bay (clean clearance below steel rafters & purlins!)
   for (let bz = 1.6; bz <= 28.0; bz += 6.6) {
-    addBox(gTerminal, mats.mWhitePlaster, T_LEFT + 0.55, Y_TERM + 5.8, bz, 1.1, 11.4, 1.1);
-    addBox(gTerminal, mats.mWhitePlaster, T_RIGHT - 0.55, Y_TERM + 5.8, bz, 1.1, 11.4, 1.1);
+    addBox(gTerminal, mats.mWhitePlaster, T_LEFT + 0.55, Y_TERM + 5.45, bz, 1.1, 10.90, 1.1);
+    addBox(gTerminal, mats.mWhitePlaster, T_RIGHT - 0.55, Y_TERM + 5.45, bz, 1.1, 10.90, 1.1);
   }
-  addBox(gTerminal, mats.mWhitePlaster, T_LEFT + 0.55, T_EAVE - 0.45, 14.8, 1.1, 0.9, 27.2);
-  addBox(gTerminal, mats.mWhitePlaster, T_RIGHT - 0.55, T_EAVE - 0.45, 14.8, 1.1, 0.9, 27.2);
+  addBox(gTerminal, mats.mWhitePlaster, T_LEFT + 0.55, T_EAVE - 0.84, 14.8, 1.1, 0.72, 27.2);
+  addBox(gTerminal, mats.mWhitePlaster, T_RIGHT - 0.55, T_EAVE - 0.84, 14.8, 1.1, 0.72, 27.2);
   addBox(gTerminal, mats.mWhitePlaster, T_RIGHT - 0.55, Y_TERM + 5.4, 14.8, 0.85, 0.65, 27.2);
 
   // Light-yellow open-slatted vertical bamboo louver screens filling east portal bays (03.jpg, 10.jpg! Finding #3!)
@@ -153,7 +155,7 @@ window.buildNgongPing360Terminal = function buildNgongPing360Terminal(ctx) {
     addStrut(gTerminal, mats.mSteelGalv, [CX_TERM + sx, T_EAVE - 2.6, 1.6], [CX_TERM + sx, T_EAVE - 0.15, -5.4], 0.11, true);
   }
   for (let lx = -12.0; lx <= 12.0; lx += 6.0) {
-    addBox(gTerminal, mats.mSilverMetal, CX_TERM + lx, T_EAVE - 0.22, 10.2, 0.24, 0.36, 33.5);
+    addBox(gTerminal, mats.mSilverMetal, CX_TERM + lx, T_EAVE - 0.18, 10.2, 0.24, 0.28, 33.5);
   }
 
   // 1d. Detailed Interior Leitner Bi-Cable Bullwheel Carousel & Twin Horizontal Red Hydraulic Rams (10.jpg, 17.jpg! Finding #5!)
@@ -289,7 +291,7 @@ window.buildNgongPing360Terminal = function buildNgongPing360Terminal(ctx) {
   addBox(gTerminal, mats.mTimberDark, EG_X1 + 0.62, Y_TERM + EG_H_LO - 0.14, (EG_Z0 + EG_Z1) * 0.5, 0.22, 0.24, EG_Z1 - EG_Z0 + 1.1);
   // Stepped white front gable parapet wall & dark-grey ceramic coping + crisp upturned ridge peak cap (08.jpg!)
   addBox(gTerminal, mats.mWhitePlaster, (EG_X0 + EG_X1) * 0.5, Y_TERM + (EG_H_HI + EG_H_LO) * 0.5 + 0.32, EG_Z0 + 0.18, egLen - 0.2, 0.50, 0.42, 0, 0, -egAng);
-  addBox(gTerminal, mats.mGraniteDark, (EG_X0 + EG_X1) * 0.5, Y_TERM + (EG_H_HI + EG_H_LO) * 0.5 + 0.58, EG_Z0 + 0.18, egLen - 0.1, 0.14, 0.46, 0, 0, -egAng);
+  addBox(gTerminal, mats.mGraniteDark, (EG_X0 + EG_X1) * 0.5, Y_TERM + (EG_H_HI + EG_H_LO) * 0.5 + 0.58, EG_Z0 + 0.18, egLen - 0.1, 0.14, 0.50, 0, 0, -egAng);
   addBox(gTerminal, mats.mWhitePlaster, EG_X0 - 0.05, Y_TERM + EG_H_HI + 0.42, EG_Z0 + 0.18, 0.55, 0.58, 0.46);
   addBox(gTerminal, mats.mGraniteDark, EG_X0 - 0.05, Y_TERM + EG_H_HI + 0.74, EG_Z0 + 0.18, 0.68, 0.14, 0.52);
 
@@ -385,9 +387,9 @@ window.buildNgongPing360Terminal = function buildNgongPing360Terminal(ctx) {
     const sx = -11.6 - i * 0.52;
     const treadDepth = 0.58 + (5 - i) * 0.52;
     addBox(gStupa, mats.mGranitePale, sx - treadDepth * 0.5 + 0.29, sy, STAIR_Z, treadDepth, stepH + 0.02, STAIR_W);
-    // Subtle recessed riser shadow & bright yellow non-slip nosing strip along every tread front edge (05.jpg!)
-    addBox(gStupa, mats.mGranite, sx + 0.28, sy - stepH * 0.08, STAIR_Z, 0.04, stepH * 0.88, STAIR_W);
-    addBox(gStupa, mSafetyYellow, sx + 0.26, sy + stepH * 0.49, STAIR_Z, 0.055, 0.02, STAIR_W - 0.35);
+    // Subtle recessed riser shadow & bright yellow non-slip nosing strip along every tread front edge (05.jpg; 0.033m proud -> zero z-fighting!)
+    addBox(gStupa, mats.mGranite, sx + 0.308, sy - stepH * 0.08, STAIR_Z, 0.03, stepH * 0.88, STAIR_W);
+    addBox(gStupa, mSafetyYellow, sx + 0.26, sy + stepH * 0.5 + 0.015, STAIR_Z, 0.055, 0.02, STAIR_W - 0.35);
   }
   // Carved light-grey granite cheek balustrades & lotus-bud end piers on BOTH flanks of the stairs (05.jpg!)
   for (const flankZ of [STAIR_Z - STAIR_W * 0.5 - 0.22, STAIR_Z + STAIR_W * 0.5 + 0.22]) {
@@ -425,11 +427,11 @@ window.buildNgongPing360Terminal = function buildNgongPing360Terminal(ctx) {
     const r = stupaStepR[s];
     const yMid = Y_PLAZA + 0.105 + s * 0.21;
     addCyl(gStupa, mats.mGranitePale, STUPA_X, yMid, STUPA_Z, r, 0.21, 0, 0, true);
-    // Crisp dark riser reveal line & yellow edge accent on front steps (19.jpg!)
-    addCyl(gStupa, mats.mGranite, STUPA_X, yMid - 0.075, STUPA_Z, r + 0.015, 0.06, 0, 0, true);
+    // Crisp dark riser reveal line & yellow edge accent on front steps (19.jpg; >=0.03m clear radially for zero z-fighting!)
+    addCyl(gStupa, mats.mGranite, STUPA_X, yMid - 0.075, STUPA_Z, r + 0.032, 0.06, 0, 0, true);
   }
-  // Bright pale-granite top circular podium surface
-  addCyl(gStupa, mats.mGranitePale, STUPA_X, Y_PLAZA + 0.86, STUPA_Z, STUPA_R - 0.58, 0.04, 0, 0, true);
+  // Bright pale-granite top circular podium surface (clean 0.06m lift above step 3!)
+  addCyl(gStupa, mats.mGranitePale, STUPA_X, Y_PLAZA + 0.87, STUPA_Z, STUPA_R - 0.58, 0.06, 0, 0, true);
 
   // Carved light-grey granite balustrade with sunken relief panels & lotus-bud finials around Stupa perimeter (06.jpg, 19.jpg!)
   const nBal = 15, balR = STUPA_R - 0.85;
@@ -447,8 +449,8 @@ window.buildNgongPing360Terminal = function buildNgongPing360Terminal(ctx) {
       const mz = STUPA_Z + Math.sin(am) * balR;
       const segLen = 2.0 * balR * Math.sin((a2 - a) * 0.5);
       addBox(gStupa, mats.mGranitePale, mx, Y_PLAZA + 1.32, mz, 0.16, 0.84, segLen, -am);
-      // Recessed carved relief frame inset inside each balustrade panel (06.jpg, 19.jpg!)
-      addBox(gStupa, mats.mGranite, mx, Y_PLAZA + 1.32, mz, 0.20, 0.52, segLen * 0.68, -am);
+      // Recessed carved relief frame inset inside each balustrade panel (0.035m proud per face -> zero z-fighting!)
+      addBox(gStupa, mats.mGranite, mx, Y_PLAZA + 1.32, mz, 0.23, 0.52, segLen * 0.68, -am);
       addBox(gStupa, mats.mGranitePale, mx, Y_PLAZA + 1.78, mz, 0.26, 0.11, segLen, -am);
       addBox(gStupa, mats.mGranitePale, mx, Y_PLAZA + 0.94, mz, 0.24, 0.11, segLen, -am);
     }

@@ -17,6 +17,9 @@ window.buildNgongPing360CloseDetails = function buildNgongPing360CloseDetails(ct
       depthWrite: extraMat.depthWrite !== undefined ? extraMat.depthWrite : true,
       toneMapped: false,
       side: extraMat.side || T.FrontSide,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -1,
     });
     return new T.Mesh(new T.PlaneGeometry(w, h), mat);
   }
@@ -438,7 +441,9 @@ window.buildNgongPing360CloseDetails = function buildNgongPing360CloseDetails(ct
     c.font = "bold 70px serif";
     c.fillText("昂 坪 市 集", w * 0.495, 70);
   });
-  const mArchSign = new T.MeshBasicMaterial({ map: archTex, toneMapped: false });
+  const mArchSign = new T.MeshBasicMaterial({
+    map: archTex, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
+  });
   const archGeo = new T.PlaneGeometry(5.50, 0.64);
   const sinA = Math.sin(geom.ARCH_RY), cosA = Math.cos(geom.ARCH_RY);
   for (const s of [-1, 1]) {
@@ -463,7 +468,9 @@ window.buildNgongPing360CloseDetails = function buildNgongPing360CloseDetails(ct
     c.font = "bold 32px sans-serif";
     c.fillText("LINONG TEA", w / 2, 128);
   });
-  const mLinongSign = new T.MeshBasicMaterial({ map: linongTex, toneMapped: false });
+  const mLinongSign = new T.MeshBasicMaterial({
+    map: linongTex, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
+  });
   const linGeo = new T.PlaneGeometry(2.75, 0.82);
   for (const k of [2, 3, 4]) {
     const a = (k + 0.5) * (TAU / 8);
@@ -539,7 +546,9 @@ window.buildNgongPing360CloseDetails = function buildNgongPing360CloseDetails(ct
     c.font = "bold 52px sans-serif";
     c.fillText("MOTION 360 動感影院", w / 2, h / 2);
   });
-  const mMotionSign = new T.MeshBasicMaterial({ map: motionSignTex, toneMapped: false });
+  const mMotionSign = new T.MeshBasicMaterial({
+    map: motionSignTex, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
+  });
   // shops22_24 south street edge runs from [151.03, -26.72] to [169.63, -18.68] -> angle = +0.408 rad (ry = -0.408)
   for (const [mx, mz] of [[153.9, -25.19], [161.3, -21.98]]) {
     const mm = new T.Mesh(new T.PlaneGeometry(4.15, 0.64), mMotionSign);

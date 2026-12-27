@@ -30,41 +30,41 @@ window.buildNgongPing360Terrain = function buildNgongPing360Terrain(ctx) {
       const dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz);
       if (len < 1.0) continue;
       const ry = -Math.atan2(dz, dx);
-      addBox(gTerrain, mats.mGranitePale, (a[0] + b[0]) * 0.5, yTop - 0.12, (a[1] + b[1]) * 0.5, len + 0.18, 0.34, 0.34, ry);
+      addBox(gTerrain, mats.mGranitePale, (a[0] + b[0]) * 0.5, yTop - 0.112, (a[1] + b[1]) * 0.5, len + 0.18, 0.36, 0.34, ry);
     }
   }
   buildGraniteCurbEdge(polys.villageSite, Y_PLAZA);
   buildGraniteCurbEdge(polys.termTerrace, Y_TERM);
 
-  // Zone B: Running-Bond Warm Buff Stone Setts through Arched Footbridge & West Street (11.jpg)
+  // Zone B: Running-Bond Warm Buff Stone Setts through Arched Footbridge & West Street (11.jpg; >=0.03m clear above villageSite for zero z-fighting!)
   const polyBridgeStreet = [
     [34.0, -56.0], [66.5, -52.5], [64.5, -35.5], [32.0, -40.5],
   ];
-  addPoly(gTerrain, mats.mPaveBrick, polyBridgeStreet, Y_PLAZA - 0.02, 0.04);
+  addPoly(gTerrain, mats.mPaveBrick, polyBridgeStreet, Y_PLAZA - 0.01, 0.044);
 
-  // Zone C: Weathered Cool-Grey Square Granite Setts along Central Main Street (21,22,23,24,25,27.jpg!)
+  // Zone C: Weathered Cool-Grey Square Granite Setts along Central Main Street (abuts Zone B & Zone E cleanly with zero overlap!)
   const polyMainStreetGrey = [
-    [65.0, -51.5], [142.0, -32.0], [154.0, -18.0], [126.0, -12.5], [64.0, -35.0],
+    [66.5, -52.5], [138.0, -29.5], [128.0, -11.5], [64.5, -35.5],
   ];
-  addPoly(gTerrain, mats.mPaveGrey, polyMainStreetGrey, Y_PLAZA - 0.02, 0.045);
+  addPoly(gTerrain, mats.mPaveGrey, polyMainStreetGrey, Y_PLAZA - 0.01, 0.046);
 
   // Zone E: Diagonal Herringbone Warm Buff-Grey Brick Paving along East Main Street (14.jpg! Finding #17!)
   const polyEastHerring = [
     [138.0, -29.5], [190.0, -6.0], [183.0, 14.5], [128.0, -11.5],
   ];
-  addPoly(gTerrain, mats.mPaveHerring, polyEastHerring, Y_PLAZA - 0.015, 0.048);
+  addPoly(gTerrain, mats.mPaveHerring, polyEastHerring, Y_PLAZA - 0.01, 0.046);
 
-  // Zone D: Irregular Golden-Ochre & Slate Crazy-Paving Flagstones (03.jpg, 13.jpg, 22.jpg!)
-  addPoly(gTerrain, mats.mFlagstone, polys.bodhiCourt, Y_PLAZA - 0.01, 0.055);
+  // Zone D: Irregular Golden-Ochre & Slate Crazy-Paving Flagstones (03.jpg, 13.jpg, 22.jpg; cleanly proud of street setts!)
+  addPoly(gTerrain, mats.mFlagstone, polys.bodhiCourt, Y_PLAZA + 0.005, 0.062);
   const polyTickPassage = [[-32.5, 4.0], [-27.6, 4.0], [-27.6, 42.0], [-32.5, 42.0]];
-  addPoly(gTerrain, mats.mFlagstone, polyTickPassage, Y_TERM - 0.01, 0.045);
+  addPoly(gTerrain, mats.mFlagstone, polyTickPassage, Y_TERM - 0.01, 0.046);
   const sinA = Math.sin(geom.ARCH_RY), cosA = Math.cos(geom.ARCH_RY);
   const archApron = [[-6.8, -5.0], [6.8, -5.0], [6.8, 5.2], [-6.8, 5.2]].map(([u, v]) => [
     ARCH_X + u * cosA + v * sinA, ARCH_Z - u * sinA + v * cosA,
   ]);
-  addPoly(gTerrain, mats.mFlagstone, archApron, Y_PLAZA - 0.01, 0.055);
+  addPoly(gTerrain, mats.mFlagstone, archApron, Y_PLAZA - 0.01, 0.056);
   for (const s of [-5.2, 5.4]) {
-    addBox(gTerrain, mats.mGranitePale, ARCH_X + sinA * s, Y_PLAZA + 0.025, ARCH_Z + cosA * s, 13.8, 0.06, 0.65, geom.ARCH_RY);
+    addBox(gTerrain, mats.mGranitePale, ARCH_X + sinA * s, Y_PLAZA + 0.046, ARCH_Z + cosA * s, 13.8, 0.064, 0.65, geom.ARCH_RY);
   }
 
   // D4. Terminal North Lower Concrete Turning Court & Access Forecourt (17.jpg! Findings #0, #25!)
@@ -191,6 +191,40 @@ window.buildNgongPing360Terrain = function buildNgongPing360Terrain(ctx) {
     mNW.name = "np360_nw_terrace_bank";
     mNW.renderOrder = -0.1;
     gTerrain.add(mNW);
+  }
+  // Smooth continuous green embankment closing the north rim of the concrete turning court
+  // into the north Lantau hill mounds (eliminates the 4.6 m² ground hole at x=-51.3, z=-16.6 flagged by `site`!).
+  // Uses mHillCourt so the bank is 100% opaque right up against the granite curb (zero sky bleed-through!)
+  // and feathers smoothly into the north mounds and villageSite bank at its outer edges.
+  {
+    const pos = [], idx = [], cols = 12, rows = 6;
+    const x0 = -65.2, x1 = -29.8, zStart = -14.88, zEnd = -26.5;
+    const profY = [0.16, 0.30, 0.68, 1.08, 1.24, 0.72, 0.0];
+    const zFrac = [0.0, 0.045, 0.22, 0.44, 0.66, 0.84, 1.0];
+    for (let c = 0; c <= cols; c++) {
+      const tx = c / cols, x = x0 + (x1 - x0) * tx;
+      const sideFade = Math.sin(Math.min(1, tx * 4.5) * PI * 0.5) * Math.sin(Math.min(1, (1 - tx) * 4.5) * PI * 0.5);
+      for (let r = 0; r <= rows; r++) {
+        const z = zStart + (zEnd - zStart) * zFrac[r];
+        const undul = r >= 2 && r <= 4 ? 0.14 * Math.sin(x * 0.28 + z * 0.21) : 0.0;
+        const baseY = r <= 1 ? profY[r] : (r === rows ? 0.0 : profY[r] * (0.62 + 0.38 * sideFade) + undul);
+        pos.push(x, Math.max(0.0, baseY), z);
+      }
+    }
+    for (let c = 0; c < cols; c++) {
+      for (let r = 0; r < rows; r++) {
+        const a = c * (rows + 1) + r, b = (c + 1) * (rows + 1) + r;
+        idx.push(a, b + 1, a + 1, a, b, b + 1);
+      }
+    }
+    const gNC = new T.BufferGeometry();
+    gNC.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+    gNC.setIndex(idx);
+    gNC.computeVertexNormals();
+    const mNC = new T.Mesh(gNC, mats.mHillCourt);
+    mNC.name = "np360_north_court_bank";
+    mNC.renderOrder = -0.1;
+    gTerrain.add(mNC);
   }
   buildFeatheredBank(polys.connWalk, Y_PLAZA, 9.0, 5, (a, b) => {
     const mx = (a[0] + b[0]) * 0.5, mz = (a[1] + b[1]) * 0.5;
@@ -409,12 +443,12 @@ window.buildNgongPing360Terrain = function buildNgongPing360Terrain(ctx) {
     [CX_TERM + 2.0, 0.20, -5.5, 0],
   ];
   for (const [gx, gy, gz, turn] of gullyLocs) R.grate(gx, gz, { y: gy, turn });
-  // Transverse granite drainage trench grating strip across East Main Street (14.jpg foreground!)
+  // Transverse granite drainage trench grating strip across East Main Street (14.jpg foreground; >=0.028m vertical separation for zero z-fighting!)
   {
     const dir = -0.42, cD = Math.cos(dir), sD = Math.sin(dir);
-    addBox(gTerrain, mats.mGraniteDark, 150.0, Y_PLAZA + 0.02, -14.2, 0.42, 0.04, 10.6, dir);
-    addBox(gTerrain, mats.mSteelDark, 150.0, Y_PLAZA + 0.035, -14.2, 0.26, 0.03, 10.2, dir);
-    addBox(gTerrain, mats.mGraniteDark, 150.0 + cD * 0.65, Y_PLAZA + 0.025, -14.2 - sD * 0.65, 0.62, 0.04, 10.4, dir);
+    addBox(gTerrain, mats.mGraniteDark, 150.0, Y_PLAZA + 0.048, -14.2, 0.42, 0.040, 10.6, dir);
+    addBox(gTerrain, mats.mSteelDark, 150.0, Y_PLAZA + 0.080, -14.2, 0.26, 0.036, 10.2, dir);
+    addBox(gTerrain, mats.mGraniteDark, 150.0 + cD * 0.65, Y_PLAZA + 0.048, -14.2 - sD * 0.65, 0.62, 0.040, 10.4, dir);
   }
 
   for (const [mx, my, mz] of [[8.0, Y_PLAZA, -22.0], [92.0, Y_PLAZA, -37.0], [164.0, Y_PLAZA, -8.5], [CX_TERM - 5.0, 0.20, -5.5]]) {

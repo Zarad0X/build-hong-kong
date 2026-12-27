@@ -29,15 +29,17 @@ window.buildNgongPing360Materials = function buildNgongPing360Materials(ctx) {
   // 1. WEATHERED LINGNAN PLASTER WALLS (white, cream, salmon-pink WwB)
   // -------------------------------------------------------------------------
   const PLASTER_BODY = (stainStr, warmShift) => `
-    vec3 n=npN; vec2 q=npFace(hkPos,n); float fw=npFine(q), near=1.-smoothstep(.004,.03,fw);
-    float p1=hsValue(q*.32), p2=hsValue(q*1.6+7.), p3=hsValue(q*9.5);
-    float s1=hsValue(vec2(q.x*3.6,q.y*.16+2.)), s2=hsValue(vec2(q.x*10.,q.y*.42+5.));
-    float streak=smoothstep(.50,.84,s1*.62+s2*.38);
-    vec3 tone=vec3(.93+.10*p1+.05*(p2-.5)+near*.04*(p3-.5));
-    tone=mix(tone,tone*vec3(${warmShift}),.34*smoothstep(.4,.85,p2));
+    vec3 n=npN; vec2 q=npFace(hkPos,n); float fw=npFine(q), near=1.-smoothstep(.004,.07,fw);
+    float p1=hsValue(q*.34), p2=hsValue(q*1.65+7.), p3=hsValue(q*9.5), p4=hsValue(q*22.0+3.1);
+    float s1=hsValue(vec2(q.x*3.6,q.y*.18+2.)), s2=hsValue(vec2(q.x*10.,q.y*.48+5.));
+    float streak=smoothstep(.44,.82,s1*.62+s2*.38);
+    float patchM=smoothstep(.26,.78,hsValue(q*.72+4.3));
+    vec3 tone=vec3(.88+.24*p1+.14*(p2-.5)+(.05+.07*near)*(p3-.5)+near*.06*(p4-.5));
+    tone*=1.-.12*patchM;
+    tone=mix(tone,tone*vec3(${warmShift}),.46*smoothstep(.35,.85,p2));
     if(abs(n.y)<.65){
-      tone=mix(tone,tone*vec3(.82,.80,.76),streak*${stainStr});
-      tone*=1.-.14*exp(-max(hkPos.y-3.0,0.)*2.4)*(.4+.6*s1);
+      tone=mix(tone,tone*vec3(.74,.72,.69),streak*${stainStr});
+      tone*=1.-.18*exp(-max(hkPos.y-3.0,0.)*2.4)*(.4+.6*s1);
     } else if(n.y>.65){
       tone*=vec3(.86,.85,.82)*(.88+.20*p2);
     } else {
@@ -47,14 +49,15 @@ window.buildNgongPing360Materials = function buildNgongPing360Materials(ctx) {
     if(npNight>.5) outgoingLight+=diffuseColor.rgb*vec3(.12,.09,.06);
   `;
   mats.mWhitePlaster.color.set("#eceae2");
-  shade(mats.mWhitePlaster, "plaster-w", PLASTER_BODY("0.28", "1.02,.99,.95"));
-  shade(mats.mCreamWall, "plaster-c", PLASTER_BODY("0.32", "1.04,.98,.92"));
+  shade(mats.mWhitePlaster, "plaster-w", PLASTER_BODY("0.34", "1.02,.99,.95"));
+  shade(mats.mCreamWall, "plaster-c", PLASTER_BODY("0.36", "1.04,.98,.92"));
   mats.mWwbRose.color.set("#d99a92");
-  shade(mats.mWwbRose, "plaster-wwb", PLASTER_BODY("0.26", "1.05,.92,.88"));
+  shade(mats.mWwbRose, "plaster-wwb", PLASTER_BODY("0.30", "1.05,.92,.88"));
 
   // -------------------------------------------------------------------------
-  // 2. DARK RUSTIC SPLIT-FACE STONE PLINTH & CHARCOAL ASHLAR SLATE WALLS
+  // 2. RUSTIC SPLIT-FACE STONE PLINTH (matched to 24.jpg #959380) & CHARCOAL ASHLAR SLATE WALLS
   // -------------------------------------------------------------------------
+  mats.mStonePlinth.color.set("#9e9a8d");
   shade(mats.mStonePlinth, "stone-plinth", `
     vec3 n=npN; vec2 q=npFace(hkPos,n); float fw=npFine(q), near=1.-smoothstep(.003,.024,fw);
     float rowH=.115, row=floor(q.y/rowH);
@@ -165,9 +168,9 @@ window.buildNgongPing360Materials = function buildNgongPing360Materials(ctx) {
     outgoingLight+=skyR*${gloss}*(.34+.66*fres+.45*crestSpec)*hkStrength*(1.-.85*npNight);
     if(npNight>.5) outgoingLight+=col*.08;
   `;
-  mats.mGreyTile.color.set("#484e56");
-  mats.mGreyTile.roughness = 0.56;
-  shade(mats.mGreyTile, "grey-barrel-tile", BARREL_TILE_SHADER("0.22", "0.28", "0.28", ".84,.88,.78"));
+  mats.mGreyTile.color.set("#36383a");
+  mats.mGreyTile.roughness = 0.68;
+  shade(mats.mGreyTile, "grey-barrel-tile", BARREL_TILE_SHADER("0.22", "0.28", "0.09", ".82,.84,.80"));
 
   mats.mGoldTile.color.set("#e68612");
   mats.mGoldTile.roughness = 0.28;
@@ -438,36 +441,46 @@ window.buildNgongPing360Materials = function buildNgongPing360Materials(ctx) {
 
   // -------------------------------------------------------------------------
   // 8. CRISP SMOOTH MULTI-OCTAVE LANTAU HILLSIDE SHADER (ZERO PIXELATED BLOCKS!
-  //    Removed hsHash(floor(p*16.)) that caused 6cm checkerboard squares in R1!)
+  //    Matched to sunlit Lantau slopes in 18.jpg (#54603b, muted olive-moss chroma ~22)
+  //    with organic scrub clump blotches & fine continuous foliage grain!)
   // -------------------------------------------------------------------------
-  const HILL_SHADER = (feathered, darkBias = 1.0) => `
-    vec3 n=npN; vec2 p=hkPos.xz; float fw=npFine(p), near=1.-smoothstep(.008,.08,fw);
+  const HILL_SHADER = (alphaExpr, darkBias = 1.0) => `
+    vec3 n=npN; vec2 p=hkPos.xz; float fw=npFine(p), near=1.-smoothstep(.008,.12,fw);
     float n1=hsValue(p*.065), n2=hsValue(p*.24+4.), n3=hsValue(p*.95+9.);
-    float n4=hsValue(p*3.8+2.), n5=hsValue(p*14.0+7.), blade=hsValue(p*38.0);
-    vec3 forest=vec3(.026,.070,.018);
-    vec3 meadow=vec3(.064,.118,.030);
-    vec3 olive=vec3(.108,.148,.040);
-    vec3 soil=vec3(.068,.052,.032);
-    vec3 rock=vec3(.145,.140,.128);
-    vec3 c=mix(forest,meadow,smoothstep(.22,.78,n1*.58+n2*.42));
-    c=mix(c,olive,smoothstep(.54,.88,n2*.52+n3*.48)*.55);
-    c=mix(c,soil,smoothstep(.60,.88,hsValue(p*.16+17.))*.38);
+    float n4=hsValue(p*3.4+2.), n5=hsValue(p*11.5+7.), blade=hsValue(p*28.0+1.3);
+    float tuft=hsValue(p*5.8+13.1), darkClump=smoothstep(.44,.82,hsValue(p*1.45+3.7)*0.6+n4*0.4);
+    vec3 forest=vec3(.048,.066,.032);
+    vec3 meadow=vec3(.086,.106,.048);
+    vec3 olive=vec3(.126,.132,.064);
+    vec3 soil=vec3(.088,.076,.056);
+    vec3 rock=vec3(.155,.150,.138);
+    vec3 c=mix(forest,meadow,smoothstep(.20,.80,n1*.55+n2*.45));
+    c=mix(c,olive,smoothstep(.50,.88,n2*.48+n3*.52)*.60);
+    c=mix(c,forest*.72,darkClump*.42);
+    c=mix(c,soil,smoothstep(.58,.86,hsValue(p*.18+17.))*.38);
     float slope=1.-clamp(n.y,0.,1.);
-    float rockMask=smoothstep(.18,.46,slope+.18*(n3-.45));
-    c=mix(c,rock*(.76+.44*n4),rockMask*.68);
-    // Smooth high-frequency grass blade micro-texture (zero discrete floor() grid!)
-    float micro=near*(.16*(n5-.5)+.12*(blade-.5));
-    c*=(.84+.32*n3+.14*(n4-.5)+micro)*${darkBias.toFixed(2)};
+    float rockMask=smoothstep(.20,.48,slope+.18*(n3-.45));
+    c=mix(c,rock*(.76+.44*n4),rockMask*.65);
+    // Rich continuous multi-scale foliage/scrub grain (zero discrete floor() grid!)
+    float grain=(.34*(tuft-.5)+.28*(n5-.5)+.22*(blade-.5))*(.45+.55*near);
+    c*=(.82+.36*n3+.20*(n4-.5)+grain)*${darkBias.toFixed(2)};
     float light=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
     outgoingLight=c*light;
     if(npNight>.5) outgoingLight+=c*.18;
-    ${feathered ? "diffuseColor.a *= smoothstep(0.04, 1.15, hkPos.y);" : ""}
+    ${alphaExpr}
   `;
-  mats.mHillGreen = std("#3a592a", 0.96, 0.0, { transparent: true, depthWrite: true, side: T.DoubleSide });
-  shade(mats.mHillGreen, "hill-feather", HILL_SHADER(true, 1.00));
+  mats.mHillGreen = std("#4a5836", 0.96, 0.0, { transparent: true, depthWrite: true, side: T.DoubleSide });
+  shade(mats.mHillGreen, "hill-feather", HILL_SHADER("diffuseColor.a *= smoothstep(0.04, 1.15, hkPos.y);", 1.00));
 
-  mats.mHillDark = std("#2c4720", 0.96, 0.0, { transparent: true, depthWrite: true, side: T.DoubleSide });
-  shade(mats.mHillDark, "hill-dark-feather", HILL_SHADER(true, 0.88));
+  mats.mHillDark = std("#3d4b2d", 0.96, 0.0, { transparent: true, depthWrite: true, side: T.DoubleSide });
+  shade(mats.mHillDark, "hill-dark-feather", HILL_SHADER("diffuseColor.a *= smoothstep(0.04, 1.15, hkPos.y);", 0.88));
+
+  // Opaque along the Terminal north concrete turning-court curb (z=-15.0), feathering smoothly ONLY at outer hill edges!
+  mats.mHillCourt = std("#4a5836", 0.96, 0.0, { transparent: true, depthWrite: true, side: T.DoubleSide });
+  shade(mats.mHillCourt, "hill-court-bank", HILL_SHADER(
+    "diffuseColor.a *= smoothstep(-26.5, -22.0, hkPos.z) * smoothstep(-66.0, -63.6, hkPos.x) * smoothstep(-29.5, -34.5, hkPos.x);",
+    0.96
+  ));
 
   mats.mBoulder = std("#7e7c74", 0.92);
   shade(mats.mBoulder, "boulder", `
@@ -672,6 +685,9 @@ window.buildNgongPing360Materials = function buildNgongPing360Materials(ctx) {
       emissive: new T.Color("#cfa870"),
       emissiveMap: tex,
       emissiveIntensity: 0.24,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -1,
     });
   }
   mats.mShopInterior = makeShopInteriorMat(20241, "#1e1b18", "#342d26", "#231c17", "rgba(255,232,188,0.52)", "rgba(82,68,54,0.45)");
@@ -743,7 +759,9 @@ window.buildNgongPing360Materials = function buildNgongPing360Materials(ctx) {
     c.lineWidth = 6;
     for (let x = 170; x < w; x += 170) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
   });
-  mats.mDiscPoster = new T.MeshStandardMaterial({ map: discPosterTex, roughness: 0.44 });
+  mats.mDiscPoster = new T.MeshStandardMaterial({
+    map: discPosterTex, roughness: 0.44, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
+  });
 
   // Recessed Chinese Window Lattice + Corner Fretwork Overlay (22.jpg, 24.jpg, 25.jpg!)
   const winGridTex = hk.canvas(512, 384, (c, w, h) => {

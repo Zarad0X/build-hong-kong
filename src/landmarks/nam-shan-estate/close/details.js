@@ -228,10 +228,10 @@ window.namShanEstateDetails=(kit,cfg)=>{
     box(base,mat("#d43828",0.64,0.06),-45.4,1.14,126.4,0.52,0.42,0.38,-0.1);
   }
 
-  // Linear stainless floor drain channels & yellow tactile paths across Podium Level 1 (07/08/44/55.jpg!)
-  box(base,darkMetal,-16.8,5.11,141.0,0.34,0.015,32.0);
-  box(base,darkMetal,  4.0,5.11,123.6,38.0,0.015,0.34);
-  box(base,yellowLine, 4.0,5.115,122.4,38.0,0.012,0.36);
+  // Linear stainless floor drain channels & yellow tactile paths across Podium Level 1 (07/08/44/55.jpg — raised cleanly above y=5.10 tiles!)
+  box(base,darkMetal,-16.8,5.125,141.0,0.34,0.03,32.0);
+  box(base,darkMetal,  4.0,5.125,123.6,38.0,0.03,0.34);
+  box(base,yellowLine, 4.0,5.125,122.4,38.0,0.02,0.36);
 
   // Open Market Kiosk counters & red ice-cream display freezers + authentic 09.jpg 沛華園 stainless noodle cart & sidewalk tables!
   const freezerRed=mat("#ba242a",0.42,0.16);
@@ -563,9 +563,9 @@ window.namShanEstateDetails=(kit,cfg)=>{
       if(rng()<0.20){
         const cm=clothMats[Math.floor(rng()*clothMats.length)];
         const cw=0.85+rng()*0.75, ch=0.58+rng()*0.34;
-        // Top fold resting directly ON top of the handrail (x=33.30), front drape hanging snugly flush against outer face (x=33.25)
-        box(body,cm,33.30,railTopY+0.02,z,0.10,0.07,cw);
-        box(body,cm,33.25,railTopY-ch*0.5,z,0.03,ch,cw);
+        // Top fold resting directly ON top of the handrail (x=33.30), front drape hanging cleanly 0.04 m proud of pebbleDado (ZERO flicker!)
+        box(body,cm,33.28,railTopY+0.02,z,0.12,0.07,cw);
+        box(body,cm,33.19,railTopY-ch*0.5,z,0.03,ch,cw);
       }
       if(rng()<0.16){
         box(body,faiChunRed,34.82,NL_Y0+f*NL_FLH+1.45,z-0.55,0.03,0.90,0.11);
@@ -576,8 +576,8 @@ window.namShanEstateDetails=(kit,cfg)=>{
       if(rng()<0.20){
         const cm=clothMats[Math.floor(rng()*clothMats.length)];
         const cw=0.85+rng()*0.75, ch=0.58+rng()*0.34;
-        box(body,cm,x,railTopY+0.02,156.78,cw,0.07,0.10);
-        box(body,cm,x,railTopY-ch*0.5,156.73,cw,ch,0.03);
+        box(body,cm,x,railTopY+0.02,156.76,cw,0.07,0.12);
+        box(body,cm,x,railTopY-ch*0.5,156.67,cw,ch,0.03);
       }
     }
   }

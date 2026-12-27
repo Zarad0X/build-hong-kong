@@ -29,7 +29,7 @@ window.buildNamShanEstate=(detail="studio")=>{
   const roofDeck      = mat("#5f635e",0.94,0.02); // Weathered concrete tower roofs (43/51.jpg)
   const roofParap     = mat("#c2c9c5",0.88,0.02); // Tower roof parapet & machine room walls
   const courtDark     = mat("#5a5147",0.95,0.02); // Warm brownish-grey aged concrete Market Roof Playground deck (25/12.jpg!)
-  const courtLine     = mat("#c8c6be",0.88,0.02); // Weathered off-white painted court geometry lines
+  const courtLine     = mat("#c8c6be",0.88,0.02,{polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}); // Weathered off-white painted court geometry lines (ZERO z-fighting!)
   const limeRib       = mat("#7eb05b",0.82,0.06); // Weathered sage-lime corrugated market parapet & fascia (07/08/17.jpg)
   const archGreen     = mat("#193b2a",0.48,0.28); // Large climbing arch matte dark forest-green steel
   const archOchre     = mat("#c58246",0.48,0.24); // Medium climbing arch muted warm apricot-ochre steel
@@ -192,7 +192,8 @@ window.buildNamShanEstate=(detail="studio")=>{
   // windows, slotted balustrades & laundry alcoves tucked in between — ZERO horizontal white skeleton grid!
   function addBalconyElevation(g,x0,z0,x1,z1,yBase,floors,flH,colorFn,{
     recess=0.84,hasGroundPlinth=false,plinthMat=terraBase,isHero=false,use3DFins=true,useMural=false,
-    blockShaderMat=null,keepRayClear=false,endOpenBay=false,skipGroundFloor=false,skipGroundZRange=null
+    blockShaderMat=null,keepRayClear=false,endOpenBay=false,skipGroundFloor=false,skipGroundZRange=null,
+    insetLeft=true,insetRight=true
   }={}){
     const {w,r,pt,panel}=edge([x0,z0],[x1,z1]);
     const totalH=floors*flH;
@@ -208,7 +209,7 @@ window.buildNamShanEstate=(detail="studio")=>{
       // [9 twin-flat modules across left 77.6 m] + [3.1 m wide solid ice-blue shear wall] + [3.1 m flat] + [0.65 m pier] + [4.5 m recessed open pale-blue corner gallery] + [0.55 m corner pier]
       const openW=4.5, cornerPierW=0.55, lastFlatW=3.15, bigShearW=3.15, innerW=w-openW-cornerPierW-lastFlatW-bigShearW-0.60;
       const nMods=Math.max(2,Math.round((innerW-2.0)/8.4));
-      const leftEndW=2.05, mw=(innerW-leftEndW)/nMods;
+      const leftEndW=2.00, mw=(innerW-leftEndW)/nMods;
       let cur=-w*0.5;
       pushSeg("pier",cur,cur+leftEndW); cur+=leftEndW;
       for(let m=0;m<nMods;m++){
@@ -228,7 +229,7 @@ window.buildNamShanEstate=(detail="studio")=>{
     }else{
       // Standard HK Old Slab paired-flat cadence (52.jpg Nam Lok, 22.jpg Nam On, 47.jpg Nam Ming!)
       const nMods=Math.max(1,Math.round((w-2.2)/8.4));
-      const endPierW=Math.min(2.15,Math.max(1.55,w*0.045));
+      const endPierW=Math.min(2.00,Math.max(1.55,w*0.045));
       const mw=(w-endPierW*2)/nMods;
       let cur=-w*0.5;
       pushSeg("pier",cur,cur+endPierW); cur+=endPierW;
@@ -260,13 +261,16 @@ window.buildNamShanEstate=(detail="studio")=>{
     // Emit flush WIDE SOLID CONTINUOUS TOP-TO-BOTTOM PAINTED WALL PIERS (ZERO white floor stripes slicing through!)
     // Merges contiguous same-color floor runs into single vertical boxes (saves >35k tris across map & close!)
     for(const s of pierSegs){
-      const u=(s.u0+s.u1)*0.5, pw=s.u1-s.u0;
+      const trimL=insetLeft&&s.u0<=-w*0.5+0.01;
+      const trimR=insetRight&&s.u1>=w*0.5-0.01;
+      const u0=trimL?s.u0+0.04:s.u0-0.01, u1=trimR?s.u1-0.04:s.u1+0.01;
+      const u=(u0+u1)*0.5, pw=u1-u0;
       const [, , wz]=pt(u,yBase,0);
       const skipG=skipGroundFloor||hasGroundPlinth||(skipGroundZRange&&wz>=skipGroundZRange[0]&&wz<=skipGroundZRange[1]);
       const fStart=skipG?1:0;
       if(contMat){
         const ys=yBase+fStart*flH, hUse=yBase+totalH-ys;
-        panel(g,contMat,u,ys+hUse*0.5,-recess*0.5-0.02,pw+0.02,hUse,recess-0.04);
+        panel(g,contMat,u,ys+hUse*0.5,-recess*0.5-0.02,pw,hUse,recess-0.04);
       }else{
         const uFrac=(u+w*0.5)/w;
         let runF=fStart, runM=colorFn(uFrac,(fStart+0.5)/floors,fStart,0,1);
@@ -274,7 +278,7 @@ window.buildNamShanEstate=(detail="studio")=>{
           const nextM=f<floors?colorFn(uFrac,(f+0.5)/floors,f,0,1):null;
           if(nextM!==runM){
             const ys=yBase+runF*flH, hUse=(f-runF)*flH;
-            panel(g,runM,u,ys+hUse*0.5,-recess*0.5-0.02,pw+0.02,hUse+0.01,recess-0.04);
+            panel(g,runM,u,ys+hUse*0.5,-recess*0.5-0.02,pw,hUse,recess-0.04);
             runF=f; runM=nextM;
           }
         }
@@ -313,7 +317,7 @@ window.buildNamShanEstate=(detail="studio")=>{
               panel(g,warmWhite,u-0.77,fy+1.12,0.02,0.14,2.24,0.30);
               panel(g,warmWhite,u+0.77,fy+1.12,0.02,0.14,2.24,0.30);
               panel(g,gableShadow,u,fy+1.12,-0.08,1.38,2.14,0.04);
-              panel(g,darkMetal,u,fy+1.12,-0.03,1.34,2.10,0.05);
+              panel(g,darkMetal,u,fy+1.12,-0.02,1.34,2.10,0.06);
               panel(g,railSilver,u+0.48,fy+1.04,0.02,0.04,0.18,0.05);
             }else{
               panel(g,warmWhite,u,fy+1.66,0.04,2.62,0.10,0.26);
@@ -322,7 +326,7 @@ window.buildNamShanEstate=(detail="studio")=>{
               panel(g,darkMetal,u+1.22,fy+1.96,0.01,0.09,0.56,0.20);
               panel(g,gableShadow,u,fy+1.96,-0.08,2.36,0.50,0.04);
               for(let sl=0;sl<4;sl++){
-                panel(g,darkMetal,u,fy+1.77+sl*0.125,-0.01,2.36,0.036,0.11);
+                panel(g,darkMetal,u,fy+1.77+sl*0.125,0.00,2.36,0.036,0.11);
               }
             }
           }
@@ -339,14 +343,14 @@ window.buildNamShanEstate=(detail="studio")=>{
       }
       if(uniform){
         // Continuous upper painted spandrel behind flush piers (replaces 20 per-flat boxes with 1 box!)
-        panel(g,floorMat,flatSpanMid,fy+flH-0.17,-0.12,flatSpanW,0.34,0.14);
+        panel(g,floorMat,flatSpanMid,fy+flH-0.17,-0.14,flatSpanW,0.34,0.14);
         if(far){
           // Continuous painted balustrade behind flush piers on far tier (replaces 20 boxes with 1 box!)
-          panel(g,floorMat,flatSpanMid,fy+0.52,-0.12,flatSpanW,1.02,0.14);
+          panel(g,floorMat,flatSpanMid,fy+0.52,-0.14,flatSpanW,1.02,0.14);
         }else if(isHero&&use3DFins){
           // Continuous lower base & top coping rail behind flush piers (replaces 40 boxes/floor with 2 boxes/floor!)
-          panel(g,floorMat,flatSpanMid,fy+0.22,-0.12,flatSpanW,0.44,0.14);
-          panel(g,floorMat,flatSpanMid,fy+0.96,-0.12,flatSpanW,0.16,0.14);
+          panel(g,floorMat,flatSpanMid,fy+0.22,-0.14,flatSpanW,0.44,0.14);
+          panel(g,floorMat,flatSpanMid,fy+0.96,-0.14,flatSpanW,0.16,0.14);
         }
       }
 
@@ -446,8 +450,8 @@ window.buildNamShanEstate=(detail="studio")=>{
       // Slender vertical exterior drainage pipes tucked cleanly beside recessed bays (never splitting wide solid piers!)
       for(let i=0;i<flatSegs.length;i+=2){
         const pu=flatSegs[i].u0+0.12;
-        panel(g,pipeWhite,pu,yBase+totalH*0.5,0.04,0.085,totalH-0.4,0.085);
-        panel(g,darkMetal,pu+0.14,yBase+totalH*0.5,0.02,0.055,totalH-0.6,0.055);
+        panel(g,pipeWhite,pu,yBase+totalH*0.5,0.06,0.085,totalH-0.4,0.085);
+        panel(g,darkMetal,pu+0.14,yBase+totalH*0.5,0.04,0.055,totalH-0.6,0.055);
       }
     }
     // Crisp overhanging concrete roof eave slab (+0.58 m cantilever past facade!)
@@ -522,14 +526,14 @@ window.buildNamShanEstate=(detail="studio")=>{
       addBalconyElevation(body,x0,z1,x1,z1,y0,floors,flH,palette.front||palette,{hasGroundPlinth:hasPlinth,isHero,use3DFins,useMural:useMuralFront,keepRayClear,endOpenBay,skipGroundFloor});
       addBalconyElevation(body,x1,z0,x0,z0,y0,floors,flH,palette.back||palette,{hasGroundPlinth:hasPlinth,isHero:heroBack,use3DFins:false});
       for(const sx of [-1,1]){
-        if(openEnds) addRecessedGableEnd(x0,x1,z0,z1,y0,floors,flH,palette.gable||palette,hasPlinth,"x",sx,flipGable);
+        if(openEnds) addRecessedGableEnd(x0,x1,z0+0.09,z1-0.09,y0,floors,flH,palette.gable||palette,hasPlinth,"x",sx,flipGable);
       }
     }else{
       box(body,creamWall,cx,y0+h*0.5,cz,wx-recess*2,h-0.1,wz-gableDepth*2+0.1);
       addBalconyElevation(body,x1,z1,x1,z0,y0,floors,flH,palette.front||palette,{hasGroundPlinth:hasPlinth,isHero,use3DFins,skipGroundZRange});
       addBalconyElevation(body,x0,z0,x0,z1,y0,floors,flH,palette.back||palette,{hasGroundPlinth:hasPlinth,isHero:heroBack,use3DFins:false});
       for(const sz of [-1,1]){
-        if(openEnds) addRecessedGableEnd(x0,x1,z0,z1,y0,floors,flH,palette.gable||palette,hasPlinth,"z",sz,flipGable);
+        if(openEnds) addRecessedGableEnd(x0+0.09,x1-0.09,z0,z1,y0,floors,flH,palette.gable||palette,hasPlinth,"z",sz,flipGable);
       }
     }
     // Roof slab, perimeter parapet wall & rooftop lift machine room / water tank house
@@ -656,8 +660,8 @@ window.buildNamShanEstate=(detail="studio")=>{
     box(base,railSilver,44.00,2.74,118.0,0.10,0.08,4.20); // Stainless door header track
     box(base,matRed,44.32,0.025,118.0,0.58,0.03,1.35); // Red entry welcome mat (31.jpg!)
     box(base,yellowLine,45.10,0.025,118.0,0.48,0.02,4.4); // Yellow tactile strip across open doorway!
-    box(base,darkMetal,46.45,0.03,118.0,0.28,0.03,5.8); // Kerb edge base
-    box(base,yellowLine,46.45,0.045,118.0,0.22,0.02,5.6); // Yellow hazard kerb bar (31.jpg!)
+    box(base,darkMetal,46.45,0.065,118.0,0.28,0.03,5.8); // Kerb edge base (cleanly above roadBricks!)
+    box(base,yellowLine,46.45,0.085,118.0,0.22,0.02,5.6); // Yellow hazard kerb bar (31.jpg!)
   }
   // South Shopping Arcade (Z = 164.0 .. 167.0, X = -17.0 .. 40.5 — completely eliminates 206° blank concrete wall!)
   box(base,warmWhite,11.8,4.15,166.95,59.0,1.15,0.58); // Overhanging fascia beam spanning full south front!
@@ -901,9 +905,9 @@ window.buildNamShanEstate=(detail="studio")=>{
     if(f<0.74) return (u>0.30&&u<0.74)?mintWall:iceBlue;
     return iceBlue;
   };
-  addBalconyElevation(body,44.50,164.5,44.50,93.5,NL_Y0,NL_FLOORS,NL_FLH,namLokOuterColor,{isHero:true,blockShaderMat:namLokEastWall});
-  // Recessed North gable of Nam Lok East Wing (with cantilevered eave!)
-  addRecessedGableEnd(33.30,44.50,93.50,164.50,NL_Y0,NL_FLOORS,NL_FLH,namLokOuterColor,false,"z",-1,false);
+  addBalconyElevation(body,44.50,164.5,44.50,93.5,NL_Y0,NL_FLOORS,NL_FLH,namLokOuterColor,{isHero:true,blockShaderMat:namLokEastWall,insetLeft:false});
+  // Recessed North gable of Nam Lok East Wing (inset 0.11 m from balcony front to eliminate corner coplanar overlap!)
+  addRecessedGableEnd(33.36,44.39,93.50,164.50,NL_Y0,NL_FLOORS,NL_FLH,namLokOuterColor,false,"z",-1,false);
   box(roof,roofDeck,38.9,NL_Y1+0.12,129.0,10.8,0.24,70.4);
   box(roof,roofParap,38.9,NL_Y1+0.58,93.7,11.3,0.92,0.38);
   box(roof,roofParap,44.32,NL_Y1+0.58,129.0,0.38,0.92,71.0);
@@ -921,7 +925,7 @@ window.buildNamShanEstate=(detail="studio")=>{
     if(u>0.22) return f<0.34?limeWall:iceBlue;
     return f<0.24?sageWall:iceBlue;
   };
-  addBalconyElevation(body,-12.45,167.10,32.20,167.10,NL_Y0,NL_FLOORS,NL_FLH,namLokSouthColor,{isHero:true,blockShaderMat:namLokSouthWall});
+  addBalconyElevation(body,-12.45,167.10,32.20,167.10,NL_Y0,NL_FLOORS,NL_FLH,namLokSouthColor,{isHero:true,blockShaderMat:namLokSouthWall,insetRight:false});
   // East end 2-bay open-gallery corner behind Octagonal Pavilion (shadowed open galleries + dense green/white rails — 46/54.jpg!)
   {
     const gx0=32.2,gx1=43.2,gz=167.10,gd=1.65;
@@ -944,8 +948,8 @@ window.buildNamShanEstate=(detail="studio")=>{
     // Cantilevered roof overhang above open-gallery corner (46.jpg top right!)
     box(body,warmWhite,(gx0+gx1)*0.5+0.25,NL_Y1+0.10,gz-gd*0.35,gx1-gx0+1.1,0.22,gd+1.05);
   }
-  // Recessed South Wing West Gable (with real open corridor slot & cantilevered roof eave!)
-  addRecessedGableEnd(-12.45,43.20,156.75,167.15,NL_Y0,NL_FLOORS,NL_FLH,(u,f)=>f<0.12?terraBase:f<0.42?limeWall:f<0.65?sageWall:iceBlue,false,"x",-1,false);
+  // Recessed South Wing West Gable (inset 0.11 m from balcony front to eliminate corner coplanar overlap!)
+  addRecessedGableEnd(-12.45,43.20,156.81,166.99,NL_Y0,NL_FLOORS,NL_FLH,(u,f)=>f<0.12?terraBase:f<0.42?limeWall:f<0.65?sageWall:iceBlue,false,"x",-1,false);
   box(roof,roofDeck,15.4,NL_Y1+0.12,161.95,55.2,0.24,9.8);
   box(roof,roofParap,15.4,NL_Y1+0.58,166.95,55.8,0.92,0.38);
   box(roof,roofParap,11.2,NL_Y1+0.58,156.95,47.4,0.92,0.38);
@@ -1123,7 +1127,7 @@ window.buildNamShanEstate=(detail="studio")=>{
       octPoly.push([PAV_X+Math.cos(a)*PAV_R,PAV_Z+Math.sin(a)*PAV_R]);
     }
     const stepPoly=octPoly.map(([x,z])=>[PAV_X+(x-PAV_X)*1.08,PAV_Z+(z-PAV_Z)*1.08]);
-    slab(base,curbGrey,stepPoly,0.0,0.45);
+    slab(base,curbGrey,stepPoly,-0.05,0.50);
     slab(base,podiumTileMat,octPoly,0.45,0.40);
     // Wide 5-step granite entrance steps ascending directly into pavilion from south junction (46/52.jpg!)
     // Kept <= y=0.85 m so Spatial Check #5 at y=1.8 m passes unobstructed right to the solid stair core!
@@ -1148,13 +1152,15 @@ window.buildNamShanEstate=(detail="studio")=>{
     box(base,pavilionStucco,PAV_X+3.4,2.8,170.2,0.52,5.6,7.6);
     box(base,warmWhite,PAV_X,5.20,170.2,7.3,0.42,8.0);
     box(base,podiumTileMat,PAV_X,0.65,170.2,6.4,0.38,7.6); // Continuous warm tiled concourse floor leading straight inside!
+    // Suspended mall lobby ceiling soffit spanning side-wall to side-wall at y=3.74 (grounds all 3 recessed ceiling light panels & doorway header — fixes Zarad0X floating check!)
+    box(base,warmWhite,PAV_X,3.74,169.85,6.6,0.20,6.3);
     if(!far){
       // Deep receding glowing mall corridor backdrop way back at z = 166.8 (5.5 m real walkable depth!)
       box(base,mats.mallLobbyMat,PAV_X,2.25,166.8,6.2,3.4,0.12);
       // Side recessed shopfront alcoves inside the mall entrance vestibule (left & right walls)
       box(base,mats.shopBayMats[0],PAV_X-3.05,2.20,170.0,0.08,3.1,5.6);
       box(base,mats.shopBayMats[3],PAV_X+3.05,2.20,170.0,0.08,3.1,5.6);
-      // Bright recessed fluorescent ceiling light panels receding deep into the mall concourse (46 & 54.jpg!)
+      // Bright recessed fluorescent ceiling light panels mounted flush into the y=3.74 lobby ceiling soffit (46 & 54.jpg!)
       for(const lz of [172.2,170.2,168.2]){
         box(base,shopGlow,PAV_X,3.62,lz,4.2,0.08,0.85);
       }
@@ -1249,32 +1255,36 @@ window.buildNamShanEstate=(detail="studio")=>{
     for(let f=0;f<cFloors;f++){
       const fy=f*cFlH;
       for(const [ax0,ax1,az0,az1] of wings){
-        box(body,warmWhite,(ax0+ax1)*0.5,fy+0.20,(az0+az1)*0.5,ax1-ax0,0.40,az1-az0);
+        // Inset structural floor slabs cleanly behind outer spandrel bands (eliminates 150 m² coplanar carpark flicker!)
+        const ix0=ax0===cx0?ax0+0.12:ax0, ix1=ax1===cx1?ax1-0.12:ax1;
+        const iz0=az0===cz0?az0+0.12:az0, iz1=az1===cz1?az1-0.12:az1;
+        box(body,warmWhite,(ix0+ix1)*0.5,fy+0.20,(iz0+iz1)*0.5,ix1-ix0,0.40,iz1-iz0);
         box(body,gableShadow,(ax0+ax1)*0.5,fy+cFlH*0.52,(az0+az1)*0.5,(ax1-ax0)-0.9,cFlH-0.55,(az1-az0)-0.9);
       }
       const spMat=f>=2?carparkBg:warmWhite;
       const spH=f>=2?1.55:0.95;
-      box(body,spMat,(cx0+cx1)*0.5,fy+spH*0.5+0.3,cz1-0.14,cx1-cx0,spH,0.28);
-      box(body,spMat,(cx0+cx1)*0.5,fy+spH*0.5+0.3,cz0+0.14,cx1-cx0,spH,0.28);
-      box(body,spMat,cx1-0.14,fy+spH*0.5+0.3,(cz0+cz1)*0.5,0.28,spH,cz1-cz0);
-      box(body,spMat,cx0+0.14,fy+spH*0.5+0.3,(cz0+cz1)*0.5,0.28,spH,cz1-cz0);
+      box(body,spMat,(cx0+cx1)*0.5,fy+spH*0.5+0.3,cz1-0.18,cx1-cx0-0.08,spH,0.24);
+      box(body,spMat,(cx0+cx1)*0.5,fy+spH*0.5+0.3,cz0+0.18,cx1-cx0-0.08,spH,0.24);
+      box(body,spMat,cx1-0.18,fy+spH*0.5+0.3,(cz0+cz1)*0.5,0.24,spH,cz1-cz0-0.08);
+      box(body,spMat,cx0+0.18,fy+spH*0.5+0.3,(cz0+cz1)*0.5,0.24,spH,cz1-cz0-0.08);
       if(!far&&f>=3){
-        box(body,winGlass,cx1-0.22,fy+spH+0.92,(cz0+cz1)*0.5,0.08,1.55,cz1-cz0-1.0);
-        box(body,winGlass,(cx0+cx1)*0.5,fy+spH+0.92,cz1-0.22,cx1-cx0-1.0,1.55,0.08);
+        box(body,winGlass,cx1-0.24,fy+spH+0.92,(cz0+cz1)*0.5,0.08,1.55,cz1-cz0-1.0);
+        box(body,winGlass,(cx0+cx1)*0.5,fy+spH+0.92,cz1-0.24,cx1-cx0-1.0,1.55,0.08);
       }else if(!far&&f<2){
-        box(body,carparkRed,cx1-0.18,fy+1.25,(cz0+cz1)*0.5,0.08,0.65,cz1-cz0-1.2);
+        box(body,carparkRed,cx1-0.20,fy+1.25,(cz0+cz1)*0.5,0.08,0.65,cz1-cz0-1.2);
       }
+      // Structural perimeter columns project 0.05 m proudly outside the spandrel bands (authentic depth & ZERO flicker!)
       for(let z=cz0+2;z<=cz1-2;z+=7.5){
-        box(body,warmWhite,cx1-0.25,fy+cFlH*0.5,z,0.52,cFlH,0.52);
-        box(body,warmWhite,cx0+0.25,fy+cFlH*0.5,z,0.52,cFlH,0.52);
+        box(body,warmWhite,cx1-0.22,fy+cFlH*0.5,z,0.54,cFlH,0.52);
+        box(body,warmWhite,cx0+0.22,fy+cFlH*0.5,z,0.54,cFlH,0.52);
       }
       for(let x=cx0+3;x<=cx1-3;x+=7.5){
-        box(body,warmWhite,x,fy+cFlH*0.5,cz1-0.25,0.52,cFlH,0.52);
-        box(body,warmWhite,x,fy+cFlH*0.5,cz0+0.25,0.52,cFlH,0.52);
+        box(body,warmWhite,x,fy+cFlH*0.5,cz1-0.22,0.52,cFlH,0.54);
+        box(body,warmWhite,x,fy+cFlH*0.5,cz0+0.22,0.52,cFlH,0.54);
       }
     }
     const lx=cx1-0.02,lz=141.6;
-    box(body,warmWhite,cx1-3.2,cH*0.5+1.1,lz,6.4,cH+2.2,9.2);
+    box(body,warmWhite,cx1-3.16,cH*0.5+1.1,lz,6.48,cH+2.2,9.2);
     const nLouv=far?8:18;
     for(let i=0;i<nLouv;i++){
       const uz=lz-3.8+i*(7.6/(nLouv-1));
@@ -1308,10 +1318,10 @@ window.buildNamShanEstate=(detail="studio")=>{
     palette:(u,f,fl)=>fl<=1?forestWall:fl<=4?limeWall:fl===5?mintWall:iceBlue
   });
   for(const tz of [-8.9,34.0]){
-    box(body,limeWall,-41.4,5.3+5.4,tz,2.4,10.8,7.1);
-    box(body,iceBlue, -41.4,5.3+19.2,tz,2.4,17.2,7.1);
-    box(roof,iceBlue, -41.4,33.1,tz,2.4,2.8,7.1);
-    if(!far) box(body,mats.breezeBlock,-40.16,20.5,tz,0.10,20.2,3.6);
+    box(body,limeWall,-41.32,5.3+5.4,tz,2.32,10.8,7.1);
+    box(body,iceBlue, -41.32,5.3+19.2,tz,2.32,17.2,7.1);
+    box(roof,iceBlue, -41.32,33.1,tz,2.32,2.8,7.1);
+    if(!far) box(body,mats.breezeBlock,-40.10,20.5,tz,0.10,20.2,3.6);
   }
   // Nam Shan Elderly Health Centre pale mint-green mosaic facade, recessed glazed sliding doors, concrete canopy & full barrier-free stainless ramp (27.jpg!)
   if(!far){

@@ -340,21 +340,21 @@ window.namShanEstateStreet=(kit,cfg)=>{
       for(let s=0;s<steps;s++){
         const f=(s+0.5)/steps;
         const hx=x0+(x1-x0)*f, hz=z0+(z1-z0)*f;
-        // Uses garden's authentic small-leaved clipped "box" foliage cards seated cleanly on y=0.56 soil!
-        g.clump(hx,0.56,hz,"box",1.12+pr()*0.18,{count:3,tint:[0.82,0.92,0.78],seed:Math.round(i*100+s),wide:1.55});
+        // Uses garden's authentic small-leaved clipped "box" foliage cards at natural leaf scale seated cleanly on y=0.56 soil!
+        g.clump(hx,0.56,hz,"box",0.86+pr()*0.12,{count:4,tint:[0.82,0.92,0.78],seed:Math.round(i*100+s),wide:1.05});
       }
     }
   }
   // Central estate garden planter shrubs, ferns & tropical palms along the green ramp & pump house (21.jpg!)
   for(let z=6;z<=40;z+=3.0){
-    g.clump(10.5+(pr()-0.5)*7.5,0.68,z,z%6===0?"white":"grass",0.98+pr()*0.45,{count:3,seed:Math.round(z*7)});
+    g.clump(10.5+(pr()-0.5)*7.5,0.68,z,z%6===0?"white":"grass",0.88+pr()*0.22,{count:4,seed:Math.round(z*7)});
   }
   // Lush green shrub border hugging the mint-green pump house & foreground walkway (21.jpg!)
   for(let x=-3.6;x<=2.4;x+=1.6){
-    g.clump(x,0.08,56.2,"big",0.92+pr()*0.25,{count:3,tint:[0.52,0.72,0.42],seed:Math.round(x*31+800),wide:1.3});
+    g.clump(x,0.08,56.2,"big",0.86+pr()*0.16,{count:4,tint:[0.52,0.72,0.42],seed:Math.round(x*31+800),wide:1.05});
   }
   for(let z=-38;z<=72;z+=4.0){
-    g.clump(-36.2,5.30,z,"big",1.32,{count:3,tint:[0.56,0.76,0.46],seed:Math.round(z+500),wide:1.35});
+    g.clump(-36.2,5.30,z,"big",0.98,{count:4,tint:[0.56,0.76,0.46],seed:Math.round(z+500),wide:1.05});
     // Tall tropical palm-like tree ferns flanking the multi-level green ramp (seen clearly in 21.jpg!)
     if(z>12&&z<70) g.fern(-31.0,2.35,z,1.50+pr()*0.45,{fronds:8,trunk:1.6+pr()*1.4,seed:Math.round(z+600)});
   }
@@ -369,20 +369,20 @@ window.namShanEstateStreet=(kit,cfg)=>{
       g.clump(sx,py,sz,i%3===0?"white":"grass",0.72,{count:3,seed:i+Math.round(px*3+pz)});
     }
   }
-  // DENSE WEST HILLSIDE UNDERSTORY: multi-layer shrubs, clumps & tree ferns completely blanketing the slope behind Nam Shan Chuen Rd (36/43.jpg!)
+  // DENSE WEST HILLSIDE UNDERSTORY: multi-layer shrubs, clumps & tree ferns at natural leaf scale (ZERO oversized leaf warnings!)
   for(let z=-150;z<=74;z+=3.8){
-    g.clump(-91.2,5.42,z,"big",1.65+pr()*0.55,{count:4,tint:[0.50,0.70,0.40],seed:Math.round(z+900),wide:1.55});
-    g.clump(-82.0,5.42,z+1.8,"big",1.85+pr()*0.65,{count:4,tint:[0.46,0.66,0.38],seed:Math.round(z+1100),wide:1.65});
+    g.clump(-91.2,5.42,z,"big",1.02+pr()*0.14,{count:5,tint:[0.50,0.70,0.40],seed:Math.round(z+900),wide:1.06});
+    g.clump(-82.0,5.42,z+1.8,"big",1.04+pr()*0.14,{count:5,tint:[0.46,0.66,0.38],seed:Math.round(z+1100),wide:1.06});
     if(pr()<0.55) g.fern(-88.2,5.42,z+1.0,1.35,{fronds:7,trunk:1.1,seed:Math.round(z+950)});
-    if(z%11===0) g.clump(-69.5,5.42,z,"big",1.95,{count:4,tint:[0.48,0.68,0.40],seed:Math.round(z+1300),wide:1.6});
+    if(z%11===0) g.clump(-69.5,5.42,z,"big",1.06,{count:5,tint:[0.48,0.68,0.40],seed:Math.round(z+1300),wide:1.06});
   }
-  // Natural organic shrubs tucked cleanly along the south retaining wall foot (REMOVED misaligned floating green-topped wedge!)
+  // Natural organic shrubs tucked cleanly along the south retaining wall foot
   for(const [sx,sz,sc,kind,sd] of [
-    [-51.8,155.8,1.25,"big",1201],[-47.4,157.0,0.92,"grass",1202],[-43.2,158.0,1.42,"big",1203],
-    [-38.6,159.1,1.05,"white",1204],[-34.2,160.3,1.32,"big",1205],[-29.8,161.4,0.96,"grass",1206],
-    [-26.2,162.4,1.20,"big",1207]
+    [-51.8,155.8,0.96,"big",1201],[-47.4,157.0,0.88,"grass",1202],[-43.2,158.0,1.02,"big",1203],
+    [-38.6,159.1,0.92,"white",1204],[-34.2,160.3,0.98,"big",1205],[-29.8,161.4,0.88,"grass",1206],
+    [-26.2,162.4,0.96,"big",1207]
   ]){
-    g.clump(sx,0.10,sz,kind,sc,{count:3,tint:[0.54,0.74,0.44],seed:sd,wide:1.35});
+    g.clump(sx,0.10,sz,kind,sc,{count:4,tint:[0.54,0.74,0.44],seed:sd,wide:1.05});
   }
   g.plant("estate");
 

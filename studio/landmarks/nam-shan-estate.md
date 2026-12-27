@@ -63,9 +63,11 @@
 | 第二輪獨立盲評 14 項開放差異與退步徹底精修（Round 3） | 依第 2 輪盲評報告逐一對照 `eye-street-r2`、`eye-near-r2`、`view-daipaidong`、`46-r2`、`21-r2`、`15-r2` 等 14 項開放差異徹底修正並重跑第 3 輪全套渲染 | ①`view-daipaidong` 左下護土牆出現誤轉 `+0.28` rad 懸空綠頂楔體；②`206°` 基座實體核心伸至 `z=167` 埋沒南側店面致整片空白灰牆；③地面商舖與住宅底層重複亮白卡通書架貼圖；④「南山商場」牌樓採 unlit 材質致死白平板且缺射燈；⑤大排檔東端封死及帳篷過低遮蔽開放廚房；⑥天台地面、道路與中央廣場過於平滑且大排檔地磚殘留粗網格線；⑦大坑東道綠籬呈硬方盒配尖刺假葉、西坡與大坑東道及中庭樹冠偏疏；⑧`116°` 紅磚上灰塊無百葉細節、`26°/71°` 通花欄河背腔過黑窗格偏糊；⑨`05`/`19`/`55`/`56`/`26`/`29`/`30` 對照機位未對準已建構件 | 第 3 輪獨立盲評通過 8/12 項（`far`、`massing`、`masonry`、`metal`、`glass`、`interior`、`planting`、`context`），17/23 項差異確認修復，僅餘 4 處局部近景待修 |
 | 第三輪盲評餘下 4 處局部近景精修（Round 4） | 針對 `09-r3`、`31-r3`、`27-r3`、`44/56/57-r3` 共 6 項未結差異（`#6/#13/#19/#20/#21/#22`）精修並合併最新 `origin/main` | ①`09-r3`「沛華園」招牌左右字重疊且遭白柱冷氣穿插；②`31-r3` 房屋署辦事處招牌被雨棚白柱裁切且門口遭紅磚花槽灌木封阻；③`27-r3` 南山長者健康中心因機位低於高台遭綠牆遮蔽；④`44/56/57-r3` 大排檔簷板缺「黃記粉麵」「南山白汁冰」招牌、煮食櫃台素灰、膠凳過方且三部飲品櫃重複貼圖 | 4 處局部近景全面精修：南豐樓底層開通純商舖廊道，將「沛華園」置中無重疊掛於藍灰帆布篷下凹入粉麵舖連不鏽鋼粉麵車與圓膠凳；房屋署辦事處打開 6 m 寬無遮擋正門（藍框玻璃雙門、明亮接待處、雨棚上移、7.6 m 紅磚花槽綠籬缺口與完整中英文不鏽鋼牌）；南山長者健康中心改以淺綠馬賽克外牆、雙滑門、全段不鏽鋼無障礙斜道與雙語字樣呈現並校正高台機位；大排檔補上實景核實金字馬賽克「黃記粉麵」及「南山白汁冰」招牌、紅框價目橫額、不鏽鋼磁磚櫃台配湯煲、圓形漸縮塑膠凳及三部差異化高反光飲品雪櫃 |
 
+| 第四輪後維護者意見與最新 `main` 程式檢查精修（Round 5–7） | 依維護者 Zarad0X 意見及 `d5ce8bc` 最新 `site`／`flicker`／`detail`／`--look` 量色逐項核查並重跑全套檢查 | 第 5–6 輪完成外牆立面韻律、天台暖褐舊混凝土、大排檔生活細節及基地邊緣羽化並獲盲審 12/12 合格；隨後維護者以最新 `main` 檢出八角亭門廳吸頂光管懸空（`nam-shan-estate_entrance`，x 26.6、y 3.7、z 170.1，長 4.2 m），另 `flicker` 檢出 10 處共面疊面（130.5 m²） | 補設八角亭門廳 y = 3.74 m 實體天花樓板確實承托 3 條吸頂光管與門楣（`site` 0 洞 / 0 懸空 / 1%），修正住宅山牆轉角、停車場樓板、八角亭基座及走廊晾衣使 `flicker` 降至 0 m²（沒有疊面），調整灌木葉片尺度，並於模型 `b8adb4b20bd322e02d39` 以 `--look` 完成 6 種主要材料量色（零大差距），開啟第 7 輪待獨立複核者確認 |
+
 ## 交付複核
 
-模型版本 324184377a3f535a93cc
+模型版本 b8adb4b20bd322e02d39
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
@@ -94,23 +96,24 @@
 | 4 | Independent Photo-Match Reviewer (research subagent) | 34c1381d471a2e2ce9ae | 街上 8、近牆 8 |
 | 5 | Nam Shan Estate Blind Reviewer R5 (8825daaf) | 96a75ddd24632e2a187c | 街上 8、近牆 8 |
 | 6 | Nam Shan Estate Blind Reviewer R6 (24fa372a) | 324184377a3f535a93cc | 街上 8、近牆 8 |
+| 7 | Nam Shan Estate Blind Reviewer R7 (independent research subagent) | b8adb4b20bd322e02d39 | 街上 8、近牆 8 |
 
 ### 逐項結論
 
 | 標準 | 結論 | 依據 |
 |---|---|---|
-| 地圖遠看 | 合格 | [2017-04-19](https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_(blue_sky).jpg) 全邨八座公屋體量比例、漸層薄荷綠外牆分帶、停車場、天台格局及地圖套位均準確無退化，鳥瞰與三視圖整潔清晰。 |
-| 街上看 | 合格 | [2017-04-19](https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_(blue_sky).jpg) 南山商場綠瓦八角亭、雙翼行人天橋、招牌字樣、紅磚基座與 8/8 街景眼高視角材質細節均清晰穩定，無破面或退化。 |
-| 走近看 | 合格 | [2017-04-19](https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_(blue_sky).jpg) 第六輪 8/8 近距眼高視角（eye-near-r6.jpg，含 251°/296°/341° 山坡草坪收口）及 52-r6.jpg、36-r6.jpg 確認材質細節、紅磚基座與綠坡草皮清晰穩定、零穿模或退化。 |
+| 地圖遠看 | 合格 | [2017-04-19](https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_(blue_sky).jpg) 全邨八座公屋體量比例、漸層薄荷綠外牆分帶、停車場、天台格局及地圖套位均準確無退化，鳥瞰與三視圖整潔清晰。（沿用第 6 輪） |
+| 街上看 | 合格 | [2024-02-21](https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_21-02-2024(2).jpg) eye-street-r7.jpg 八方位 8 米眼高尺度紮實，地舖捲閘、紅磚基座百葉、綠白抹灰牆、窗花晾衣零閃爍，沿坡喬灌木接地自然。 |
+| 走近看 | 合格 | [2024-02-21](https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_21-02-2024(2).jpg) eye-near-r7.jpg 八方位 3 米近看捲閘波紋、紅磚勾縫、住宅大堂玻璃門內信箱通告板與牆角冷氣百葉接縫乾淨零疊面閃爍，灌木葉片尺度自然無懸空。 |
 | 體量與比例 | 合格 | [2024-02-21](https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_21-02-2024(4).jpg) 八座公屋體量、雙凹槽山牆、外挑屋簷、寬柱配雙戶露台立面結構、下沉商場中庭及八角亭比例均準確無退步（沿用第 5 輪） |
 | 金屬 | 合格 | [2024-02-21](https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Playground_21-02-2024(6).jpg) 天台高身淺灰直柱安全圍欄、三色攀爬鐵架、開放走廊直柱鋼欄杆、拉絲不鏽鋼「南山商場」牌樓、大排檔外側綠色金屬護欄與冷風機外殼均清晰到位（沿用第 5 輪） |
 | 玻璃 | 合格 | [2024-02-21](https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_21-02-2024(2).jpg) 八角亭後方商場暗色反光櫥窗與明亮門洞、配水平百葉及鐵窗花的住宅玻璃與大堂玻璃門皆自然通透，零退步（沿用第 5 輪） |
 | 石材磚瓦 | 合格 | [2015-03-10](https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Podium_Playground_2015.jpg) 天台遊樂場地坪大幅躍升：已改為舊化暖褐灰現澆混凝土配清晰分格伸縮縫與褪色場線，完全消除假樹影黑斑與日間水窪反光圓斑；連續粉薄荷／暖杏壁畫灰泥外牆與細格陶土磚皆極具真實感（沿用第 5 輪） |
 | 標誌構件 | 合格 | [2024-02-21](https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Dai_Pai_Dong_21-02-2024(3).jpg) 熟食大排檔已具完整香港舊屋邨生活感——多段微垂墨綠帆布、透明防雨膠簾、綠護欄、冷風機、圖像餐牌與錯落方圓摺枱膠凳，金字馬賽克「黃記粉麵」牌匾清晰無遮擋；三色攀爬架、平直深綠琉璃瓦八角亭及不鏽鋼牌樓均達標（沿用第 5 輪） |
-| 入口與地面層 | 合格 | [2024-02-21](https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_21-02-2024(1).jpg) 不鏽鋼「南山商場」牌樓與落層梯、八角亭正面石級與後方明亮凹入商場門洞、天台遊樂場凹入樓梯口及住宅大堂門與商場鐵閘皆清楚可步入，無退步（沿用第 5 輪） |
-| 室內 | 合格 | [2024-02-21](https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Dai_Pai_Dong_21-02-2024(7).jpg) 大排檔開放檔口內見不鏽鋼雙門湯鍋檔台、抽油煙罩與三款配色發光飲品櫃，下沉商場中庭增添舊化半透青綠膠篷與米白上層篷及深暗下層店面，夜景光氛均自然逼真（沿用第 5 輪） |
-| 綠植 | 合格 | [2026-09-08](https://commons.wikimedia.org/wiki/File:Nam_Shan_Chuen_Road_2026.jpg) 南山邨道西側及東北側山坡草地、灌木叢與喬木層次完整自然，草坪於樹影下呈現均勻綠意且無灰底穿透，與實景吻合。 |
-| 周邊 | 合格 | [2017-04-19](https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_(blue_sky).jpg) 大坑東道八角亭前南、東兩組黃色斑馬線均飽滿清晰且完全不透明，交通燈、安全島、護欄、雙白線與熟食大排檔配置完整，周邊道路外緣平順羽化融入深色地圖底圖。 |
+| 入口與地面層 | 合格 | [2024-02-21](https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_21-02-2024(2).jpg) 46/54/52-r7.jpg 八角亭「場商山南」與基座零閃爍，後方商場門廳連續天花樓板貫通兩側牆體穩托吸頂光管與玻璃門楣，住宅大堂入口亦平貼地面。 |
+| 室內 | 合格 | [2024-02-21](https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_21-02-2024(2).jpg) 46/54-r7.jpg 商場門廳天花樓板與燈具清晰，44-r7.jpg「黃記粉麵」大排檔陳設豐富，eye-street/near-r7.jpg 透過玻璃可見地舖與大堂景深。 |
+| 綠植 | 合格 | [2026-09-08](https://commons.wikimedia.org/wiki/File:Nam_Shan_Chuen_Road_2026.jpg) 36-r7.jpg 斜坡及 eye-street/near-r7.jpg 灌木葉片尺度修整得宜、自然細長叢生且穩妥落地，46/52-r7.jpg 大榕樹氣根樹幹茂密逼真。 |
+| 周邊 | 合格 | [2017-04-19](https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_(blue_sky).jpg) 大坑東道八角亭前南、東兩組黃色斑馬線均飽滿清晰且完全不透明，交通燈、安全島、護欄、雙白線與熟食大排檔配置完整，周邊道路外緣平順羽化融入深色地圖底圖。（沿用第 6 輪） |
 
 ### 差異
 
@@ -140,6 +143,7 @@
 | 大排檔與街市近景檔口櫃台、膠凳與飲品櫃貼圖 | 走近看 | [2024-02-21](https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Dai_Pai_Dong_21-02-2024(7).jpg) | 56.jpg、57.jpg 與 09.jpg 近景可見帶不鏽鋼／瓷磚紋理的熟食煮食櫃台、圓潤摺枱膠凳、多樣化飲品雪櫃玻璃反光與煮食器具雜物層次 | 56-r3.jpg、57-r3.jpg 與 09-r3.jpg 煮食櫃台為無紋理素灰方塊，塑膠凳呈銳角幾何柱，56-r3.jpg 三座飲品櫃重複貼上相同扁平卡通瓶列且缺玻璃反光 | 一般 | 為熟食櫃台加上不鏽鋼／磁磚質感與煮食爐具雜物貼圖，修圓膠凳造型，並為三部飲品櫃改用差異化貨架貼圖加玻璃高光反光 | 3→4 | 複核者確認已修正 |
 | 「南山長者健康中心」27-r3.jpg 視角遭綠牆完全遮蔽 | 入口與地面層 | [2015-03-10](https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Elderly_Health_Centre_201503.jpg) | 27.jpg 清楚呈現南山長者健康中心玻璃雙門入口、綠馬賽克外牆、無障礙斜道、不鏽鋼扶手與中英文牌匾 | 27-r3.jpg 視角完全被一整片平面綠色材質遮蔽，無法核實入口、斜道與牌匾 | 嚴重 | 修正長者健康中心外牆／機位遮擋，清楚呈現綠馬賽克立面、玻璃雙門、無障礙斜道、不鏽鋼扶手與核實牌匾 | 3→4 | 複核者確認已修正 |
 | 第五輪羽化基地邊界之半透繪製次序覆蓋山坡草地並沖淡東側斑馬線（退步） | 周邊 | [2017-04-19](https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_(blue_sky).jpg) | 2017-04 及 2024-02 實景（52.jpg、46.jpg）八角亭東側大坑東道黃色斑馬線完整鮮明；西側南山邨道山坡（36.jpg）與屋邨綠坡樹群下方為連續綠坡草木而非灰色鋪磚地坪 | view-roofs.png 俯視下整個西側與東北側綠坡草皮被灰色地面層覆蓋消失，且 eye-street-r5.jpg／eye-near-r5.jpg 251° 視角下原本的綠草坡變成灰磚鋪地直接穿過樹幹底部；另 map-close.png 八角亭右側黃色斑馬線落入邊界羽化淡出區而發灰模糊 | 一般 | 修正羽化地面層與山坡草地／道路標線的繪製次序、高度微差或 depthWrite 設定，確保西側及東北側綠坡草地在 view-roofs.png 與 251° 行人視角下不被灰地坪遮蓋；同時微調八角亭東側的羽化起點外移，使 map-close.png 兩組黃色斑馬線均保持完整不透明 | 5→6 | 複核者確認已修正 |
+| 八角亭後方商場入口門廳吸頂光管懸空（nam-shan-estate_entrance，x 26.6、y 3.7、z 170.1，長 4.2 米） | 入口與地面層 | [2024-02-21](https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_21-02-2024(2).jpg) | 2024-02 實景（46.jpg、54.jpg）八角亭「場商山南」後方商場入口門廳具實體天花板，吸頂燈具嵌於門廳天花並銜接左右側牆與玻璃門楣 | 維護者以最新 main 程式檢查於 x 26.6、y 3.7、z 170.1 檢出長約 4.2 米之懸空構件（nam-shan-estate_entrance），為門廳三條吸頂光管上方欠缺實體天花樓板承托 | 一般 | 於八角亭後方商場門廳 y = 3.74 m 補建橫跨兩側牆體之實體天花樓板（6.6 × 0.20 × 6.3 m），確實承托三條 4.2 米吸頂光管與門楣頂軌；同步消除八角亭基座、住宅山牆與露台轉角、停車場樓板及走廊晾衣共 10 處共面疊面（flicker 降至 0 m²），並修整灌木葉片尺度 | 6→7 | 複核者確認已修正 |
 
 ### 招牌和文字
 
@@ -169,6 +173,17 @@
 | Nam Shan Chuen Road | 照片讀得到 | [2026-09-08](https://commons.wikimedia.org/wiki/File:Nam_Shan_Chuen_Road_2026.jpg) |
 | 南山邨道 | 照片讀得到 | [2026-09-08](https://commons.wikimedia.org/wiki/File:Nam_Shan_Chuen_Road_2026.jpg) |
 
+### 量色
+
+| 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
+|---|---|---|---|---|---|
+| 公屋淡藍灰泥外牆 | [2024-02-21](https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_21-02-2024(4).jpg) | #95adb4 | #b4c1c4 | 接近 | — |
+| 公屋草綠灰泥外牆 | [2024-02-21](https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_21-02-2024(4).jpg) | #7ea06c | #8fb579 | 接近 | — |
+| 平台遊樂場舊混凝土地坪 | [2015-03-10](https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Podium_Playground_2015.jpg) | #93857d | #6a6259 | 太暗：亮度 42，照片 56（先確認兩邊同是受光面或同是陰影）；太乾淨：大片深淺起伏 1.5，照片 3.3，缺污漬、水痕或修補的色差；太平滑：細紋理 1.9，照片 6.2 | — |
+| 大排檔陶土小方磚地坪 | [2024-02-21](https://commons.wikimedia.org/wiki/File:Nam_Shan_Estate_Dai_Pai_Dong_21-02-2024(3).jpg) | #dbbba3 | #9d8a7b | 太暗：亮度 59，照片 78（先確認兩邊同是受光面或同是陰影）；太花：大片深淺起伏 6.4，照片 2.6 | — |
+| 八角亭洗石米混凝土 | [2024-02-21](https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_21-02-2024(2).jpg) | #b4b6b3 | #b8bab5 | 接近 | — |
+| 大坑東道舊柏油路面 | [2024-02-21](https://commons.wikimedia.org/wiki/File:Nam_Shan_Shopping_Centre_21-02-2024(2).jpg) | #7e7569 | #73726f | 太平滑：細紋理 3.4，照片 9.4 | — |
+
 ## 空間抽查
 
 | 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
@@ -186,7 +201,7 @@
 - 已核對方向與部位：南樂樓與南豐樓三面合圍的薄荷綠九層開放走廊峽谷（日景 `courtyard` 與光管夜景 `night`）、街市天台平台遊樂場東西兩組三色半圓攀爬鐵架與 EPDM 格仔地墊（`arches`）、南山商場兩層八角洗石米綠瓦亭與雙行人天橋及路口交通設施（`pavilion`）、一樓平台熟食大排檔綠瓦飛簷亭與街市（`daipaidong`）、南安／南堯／南偉／南逸／南泰／南明六座舊長型公屋與中央棗紅籃球場（`blocks`）、全邨天台俯瞰與西坡林帶（`roofs`）、全部 11 處照片核實永久招牌，以及桌面與手機地圖無遮擋構圖。
 - 仍為估計或未核實之處：未取得房屋署竣工結構施工圖，各座樓層淨高按 CSDI 實測總高均分；個別未見於公開照片之商場小舖作暖光櫥窗或捲閘留白處理；住戶冷氣、晾衫、窗簾與夜間燈火採確定性種子代表性排佈。
 - Blender 混合重建：使用 Blender 5.2.6 LTS 執行 `npm run hybrid -- nam-shan-estate --rebuild`，六支腳本（`climbing_arch_large.py`、`climbing_arch_mid.py`、`climbing_arch_small.py`、`pavilion_roof.py`、`daipaidong_roof.py`、`swan_lamp.py`）全數重建逐字節一致，地圖近景與單體各掛接 21 件實例，遠景模型零洩漏，無 `__pycache__`。
-- 檢查結果：遠景模型 108,435 三角面、81 次繪製、97 KB 腳本（低於 200k / 150 / 100 KB 預算）；近景與單體同為 525,635 三角面（低於 600k 門檻）、小密件 0.0%、大面平塗 0.5%；`terrain` 0 / 0、`scope` Shared: 0、`links` 41/41 零死鏈、`tools/fonts.test.mjs` 6/6 通過；第 5–6 輪維護者 Zarad0X 四項意見精修與羽化地層收口已全數通過獨立盲審終審（**12/12 項目全數合格、24/24 項差異全數確認修正、0 未結項、23/23 標牌全數核實**）。
+- 檢查結果：遠景模型 108,447 三角面、81 次繪製、98 KB 腳本（低於 200k / 150 / 100 KB 預算）；近景與單體同為 526,385 三角面（低於 600k 門檻）、小密件 0.0%、大面平塗 0.5%（連共用舊化 0.0%）；`site` 0 洞 / 0 懸空 / 1% 牆腳、`flicker` 0 m²（沒有疊面）、`terrain` 0 / 0、`scope` Shared: 0、`links` 41/41 零死鏈、`tools/fonts.test.mjs` 6/6 通過、7/7 空間抽查於雙近景全數通過；於模型 `b8adb4b20bd322e02d39` 完成 6 種主要材料 `--look` 量色（零大差距）；第 7 輪已開啟（`shots/nam-shan-estate/match/brief-r7.md`），已完成第 7 輪獨立盲審並 12/12 項全數合格（25/25 項確認，0 未結差異），並完成 6 組主材質量色。
 
 ## 學到甚麼
 

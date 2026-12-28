@@ -72,7 +72,27 @@ window.HK_OCCLUSION=(()=>{
     const byte=v=>Math.max(0,Math.min(255,Math.round(v*255)));
     for(let i=0;i<full.length;i++){const k=i*4;if(near[i]<2){out[k]=out[k+1]=out[k+2]=128;out[k+3]=255;continue;}
       for(let a=0;a<3;a++)out[k+a]=byte(sums[k+a]/2+.50196);out[k+3]=byte(sums[k+3]);}
-    return {data:out,size,cell,min:lo};
+    // Indoors: how much of the outside a large cell sees, along rays that end only at a wall. Glass lets them through.
+    const sky=new Uint8Array(half.length),dirs=[],spread=26,xy=x2*y2,farthest=Math.ceil(Math.hypot(x2,y2,z2));
+    for(let i=0;i<spread;i++){const y=1-(i+.5)/spread*1.25,r=Math.sqrt(1-y*y),a=i*2.399963;dirs.push([Math.cos(a)*r,y,Math.sin(a)*r]);}
+    for(let z=0,i=0;z<z2;z++)for(let y=0;y<y2;y++)for(let x=0;x<x2;x++,i++){
+      if(half[i]>=.45)continue;
+      let free=0;
+      for(const [dx,dy,dz] of dirs){
+        let left=1;
+        for(let t=1;t<farthest;t+=t<4?.7:1.1){
+          const px=x+.5+dx*t,py=y+.5+dy*t,pz=z+.5+dz*t;
+          if(px<0||py<0||pz<0||px>=x2||py>=y2||pz>=z2)break;
+          const o=half[(px|0)+(py|0)*x2+(pz|0)*xy];
+          if(o>.05){left*=1-Math.min(1,o*2);if(left<.05){left=0;break;}}
+        }
+        free+=left;
+      }
+      sky[i]=1+Math.round(free/spread*254);
+    }
+    // A cell inside a wall has no answer (0) and takes the brightest one beside it.
+    for(let round=0;round<2;round++){const was=sky.slice();for(let i=xy;i<sky.length-xy;i++)if(!was[i])sky[i]=Math.max(was[i-1],was[i+1],was[i-x2],was[i+x2],was[i-xy],was[i+xy]);}
+    return {data:out,size,cell,min:lo,sky,skySize:[x2,y2,z2]};
   }
   // How much of the light a surface facing n gets there: 1 in the open.
   function read({data,size,cell,min},p,n){
@@ -102,7 +122,7 @@ window.HK_OCCLUSION=(()=>{
   let worker=null,jobs=new Map(),next=0;
   function behind(parts){
     if(!worker){
-      worker=new Worker(URL.createObjectURL(new Blob([`const bake=${bake};onmessage=e=>{const r=bake(e.data);postMessage({id:e.data.id,r},r?[r.data.buffer]:[]);}`],{type:"text/javascript"})));
+      worker=new Worker(URL.createObjectURL(new Blob([`const bake=${bake};onmessage=e=>{const r=bake(e.data);postMessage({id:e.data.id,r},r?[r.data.buffer,r.sky.buffer]:[]);}`],{type:"text/javascript"})));
       worker.onmessage=({data:{id,r}})=>{jobs.get(id)(r);jobs.delete(id);};
     }
     return new Promise(done=>{const id=++next;jobs.set(id,done);worker.postMessage({id,parts,most:api.most},parts.flatMap(p=>[p.position.buffer,p.matrices.buffer,...(p.index?[p.index.buffer]:[])]));});
@@ -111,23 +131,27 @@ window.HK_OCCLUSION=(()=>{
   // Lets every solid material of a finished model read the texture. The cells are filled when the first of them is
   // compiled: at once in the tools, in a worker on the site, where the shade then fades in and `repaint` is called.
   const worn=new WeakSet();
-  function apply(root,{repaint=api.repaint,strength=1}={}){
+  function apply(root,{repaint=api.repaint,strength=1,street=false}={}){
     const T=window.THREE,empty=()=>Object.assign(new T.Data3DTexture(new Uint8Array([128,128,128,255]),1,1,1),{needsUpdate:true});
-    const shade={hkOcc:{value:empty()},hkOccAt:{value:new T.Matrix4()},hkOccCell:{value:0},hkOccOn:{value:0}},swapped=new Map();
-    let begun=false,gone=false,whole=1;
+    // A cutaway takes parts away, and with them the shade they threw.
+    const shade={hkOcc:{value:empty()},hkOccAt:{value:new T.Matrix4()},hkOccCell:{value:0},hkOccOn:{get value(){return shown.every(o=>o.visible)?lit:0;}},hkOccDay:{value:empty()},hkOccDayOn:{value:street?1:2}},swapped=new Map();
+    let begun=false,gone=false,whole=1,lit=0,shown=[];
     function fill(r){
       if(!r||gone)return;
       const [x,y,z]=r.size,t=new T.Data3DTexture(r.data,x,y,z);
       t.format=T.RGBAFormat;t.minFilter=t.magFilter=T.LinearFilter;t.unpackAlignment=1;t.needsUpdate=true;
       shade.hkOcc.value.dispose();shade.hkOcc.value=t;shade.hkOccCell.value=r.cell;
+      const sky=new T.Data3DTexture(r.sky,...r.skySize);
+      sky.format=T.RedFormat;sky.minFilter=sky.magFilter=T.LinearFilter;sky.unpackAlignment=1;sky.needsUpdate=true;
+      shade.hkOccDay.value.dispose();shade.hkOccDay.value=sky;
       root.updateWorldMatrix(true,false);
       shade.hkOccAt.value.makeTranslation(-r.min[0],-r.min[1],-r.min[2]).premultiply(new T.Matrix4().makeScale(1/(x*r.cell),1/(y*r.cell),1/(z*r.cell))).multiply(root.matrixWorld.clone().invert());
-      if(!repaint){shade.hkOccOn.value=strength*whole;return;}
-      const from=performance.now(),rise=()=>{const k=Math.min(1,(performance.now()-from)/600);shade.hkOccOn.value=strength*k*whole;repaint();if(k<1&&!gone)requestAnimationFrame(rise);};rise();
+      if(!repaint){lit=strength*whole;return;}
+      const from=performance.now(),rise=()=>{const k=Math.min(1,(performance.now()-from)/600);lit=strength*k*whole;repaint();if(k<1&&!gone)requestAnimationFrame(rise);};rise();
     }
     function begin(){
       if(begun)return;begun=true;
-      const parts=collect(root);
+      const parts=collect(root);shown=root.children.filter(o=>o.visible);
       if(repaint)behind(parts).then(fill,error=>console.warn("凹處變暗未能計算",error));else fill(bake({parts}));
     }
     function wear(material){
@@ -151,7 +175,7 @@ window.HK_OCCLUSION=(()=>{
             o=instanceMatrix*o;
           #endif
           hkOccPos=(hkOccAt*modelMatrix*o).xyz;}`);
-        s.fragmentShader="uniform highp sampler3D hkOcc;uniform mat4 hkOccAt;uniform float hkOccCell,hkOccOn;varying vec3 hkOccPos;\n"+s.fragmentShader.replace("#include <aomap_fragment>",`#include <aomap_fragment>
+        s.fragmentShader="uniform highp sampler3D hkOcc;uniform mat4 hkOccAt;uniform highp sampler3D hkOccDay;uniform float hkOccCell,hkOccOn,hkOccDayOn;varying vec3 hkOccPos;\n"+s.fragmentShader.replace("#include <aomap_fragment>",`#include <aomap_fragment>
           if(hkOccOn>0.){
             // Along the face itself, not the bump on it; one cell out, past the cells the wall fills.
             vec3 wn=normalize((vec4(cross(dFdx(vViewPosition),dFdy(vViewPosition)),0.)*viewMatrix).xyz);
@@ -160,12 +184,21 @@ window.HK_OCCLUSION=(()=>{
             // Fades out over the last metres of the cells, so that a street shows no edge.
             vec3 rim=min(at,1.-at)*size;float in_=hkOccOn*smoothstep(0.,2.5,min(rim.x,rim.z))*step(0.,rim.y);
             if(in_>0.){
+              // Rooms: how little of the sky this place sees, and whether the eye stands in one too.
+              // hkOccDayOn: 1 always seen from the street, 2 ask where the eye is.
+              float room=in_*(1.-smoothstep(.02,.16,texture(hkOccDay,at+ln*hkOccCell/size).r)),within=0.;
+              if(hkOccDayOn>1.5&&room>0.){vec3 eye=(hkOccAt*vec4(cameraPosition,1.)).xyz;
+                if(all(greaterThan(eye,vec3(0.)))&&all(lessThan(eye,vec3(1.))))within=1.-smoothstep(.03,.12,texture(hkOccDay,eye).r);}
               vec4 o=texture(hkOcc,at);float open=clamp(o.a+.66667*dot((o.rgb-.50196)*2.,ln),.03,1.);
+              // Lamps and walls light a room from all sides, so its corners keep more.
+              open=mix(open,1.,.55*room*within);
               // Pale surfaces throw light into each other's corners, dark ones do not (Jimenez and others, 2016).
               vec3 a=2.0404*diffuseColor.rgb-.3324,b=-4.7951*diffuseColor.rgb+.6417,c=2.7552*diffuseColor.rgb+.6903;
               vec3 lit=mix(vec3(1.),max(vec3(open),((open*a+b)*open+c)*open),in_);
-              reflectedLight.indirectDiffuse*=lit;reflectedLight.directDiffuse*=mix(vec3(1.),lit,.6);
-              reflectedLight.indirectSpecular*=lit;reflectedLight.directSpecular*=mix(vec3(1.),lit,.8);
+              // From the street a room is far darker than the day; whoever stands in it sees it as it is.
+              float day=1.-.86*room*(1.-within);
+              reflectedLight.indirectDiffuse*=lit*day;reflectedLight.directDiffuse*=mix(vec3(1.),lit,.6)*day;
+              reflectedLight.indirectSpecular*=lit*day;reflectedLight.directSpecular*=mix(vec3(1.),lit,.8)*day;
             }
           }`);
       };
@@ -176,7 +209,7 @@ window.HK_OCCLUSION=(()=>{
     }
     root.traverse(o=>{if(o.isMesh)o.material=Array.isArray(o.material)?o.material.map(wear):wear(o.material);});
     // Parts drawn away from each other no longer shade one another: whole falls from 1 to 0.
-    root.userData.occlusion={dispose(){gone=true;shade.hkOcc.value.dispose();},apart(value){whole=Math.max(0,1-value*4);if(shade.hkOccCell.value)shade.hkOccOn.value=strength*whole;}};
+    root.userData.occlusion={dispose(){gone=true;shade.hkOcc.value.dispose();shade.hkOccDay.value.dispose();},apart(value){whole=Math.max(0,1-value*4);if(shade.hkOccCell.value)lit=strength*whole;}};
     return root;
   }
   // The page sets `repaint`; the tools leave it, and get the finished shade in their first frame.

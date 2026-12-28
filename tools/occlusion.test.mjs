@@ -14,6 +14,15 @@ test("light is lost under a canopy and at the foot of a wall, not in the open",a
   for(const [name,value] of Object.entries({under,soffit,foot})) assert(value<open-.2&&value>.15,`${name}: ${value}`);
 });
 
+test("a room is known from the street by how little of the sky it sees",async()=>{
+  const {HK_OCCLUSION:o}=await atlasContext(),P=(x,y,z)=>[x,y,z];
+  // A room of 8 by 4 by 8 m with an open front of 2 by 2.4 m.
+  const wall=(a,b)=>quad(P(a[0],0,a[1]),P(b[0],0,b[1]),P(b[0],4,b[1]),P(a[0],4,a[1])),flat=y=>quad(P(-4,y,-4),P(-4,y,4),P(4,y,4),P(4,y,-4));
+  const r=o.bake({parts:[part(flat(0),flat(4),wall([-4,-4],[4,-4]),wall([-4,-4],[-4,4]),wall([4,-4],[4,4]),wall([-4,4],[-1,4]),wall([1,4],[4,4]),quad([-1,2.4,4],[1,2.4,4],[1,4,4],[-1,4,4]))],most:4e5});
+  const sky=(x,y,z)=>{const c=[x,y,z].map((v,a)=>Math.floor((v-r.min[a])/r.cell/2));return r.sky[c[0]+c[1]*r.skySize[0]+c[2]*r.skySize[0]*r.skySize[1]]/255;};
+  assert(sky(-2.5,1.5,-2.5)<.06,`the back of the room: ${sky(-2.5,1.5,-2.5)}`);assert(sky(0,1.5,6)>.3,`in front of it: ${sky(0,1.5,6)}`);
+});
+
 test("only entries that ask for it are changed, and batching stays allowed",async()=>{
   const {HK_OCCLUSION:o,THREE:T}=await atlasContext(),root=new T.Group();
   const wall=new T.MeshStandardMaterial(),glass=new T.MeshStandardMaterial({transparent:true}),lamp=new T.MeshBasicMaterial();

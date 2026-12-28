@@ -95,7 +95,7 @@
     if(typeof build!=="function") throw new Error(`${id} 的生成器 window.${name} 不存在。`);
     const result=build(detail);
     result.name=id;
-    if(place.occlusion&&tier!=="map")window.HK_OCCLUSION.apply(result);
+    if(place.occlusion&&tier!=="map")window.HK_OCCLUSION.apply(result,{street:detail==="mapExterior"});
     return result;
   };
 })();

@@ -25,6 +25,8 @@ window.buildShatinRacecourseClose = function (ctx) {
 
   // Natural warm sandstone-cream brick pavers for Penfold Park winding trails (10.jpg! Fix #1!)
   const matParkBricks = roadPark.bricks({ from: [0.58, 0.52, 0.44], to: [0.43, 0.38, 0.32], size: [0.22, 0.11] });
+  matParkBricks.polygonOffset = true;
+  matParkBricks.polygonOffsetFactor = -1;
   for (const m of pathMeshes) m.material = matParkBricks;
 
   // High-resolution close architectural canvases & metric world-space surface shaders
@@ -47,15 +49,20 @@ window.buildShatinRacecourseClose = function (ctx) {
   `, {}, ST_NOISE);
   const turfShaderBody = `
     vec2 p=hkPos.xz;
-    float macro=0.88+0.20*stFbm(p*0.014); float drift=0.92+0.14*stFbm(p*0.048+5.3); float blades=0.94+0.12*stVal(p*3.6);
-    vec3 natTint=mix(vec3(0.88,0.94,0.86),vec3(1.05,0.99,0.85),stFbm(p*0.022+4.1));
+    float macro=0.80+0.34*stFbm(p*0.024); float drift=0.86+0.26*stFbm(p*0.095+5.3);
+    float blades=0.80+0.28*stVal(p*4.4)+0.20*stHash(floor(p*11.0));
+    vec3 natTint=mix(vec3(0.84,0.82,0.72),vec3(0.96,0.88,0.72),stFbm(p*0.030+4.1));
     outgoingLight*=macro*drift*blades*natTint;
   `;
-  hk.shader(matTurf, "st-turf-grain-v3", turfShaderBody, {}, ST_NOISE);
-  hk.shader(matTurfFade, "st-turf-grain-v3-fade", turfShaderBody, {}, ST_NOISE);
-  hk.shader(matAWT, "st-awt-grain-v3", `
-    vec2 p=hkPos.xz; float damp=0.84+0.26*stFbm(p*0.025+1.7); float drift=0.92+0.16*stFbm(p*0.09+8.1);
-    float grit=0.88+0.24*stHash(floor(p*18.0)); outgoingLight*=damp*drift*mix(1.0,grit,0.72);
+  hk.shader(matTurf, "st-turf-grain-v4", turfShaderBody, {}, ST_NOISE);
+  hk.shader(matTurfFade, "st-turf-grain-v4-fade", turfShaderBody, {}, ST_NOISE);
+  hk.shader(matAWT, "st-awt-grain-v5", `
+    vec2 p=hkPos.xz;
+    float macro=0.52+0.94*stFbm(p*0.032+1.7);
+    float patchM=0.76+0.46*stFbm(p*0.092+8.1);
+    float fine=0.86+0.18*stVal(p*3.4)+0.14*stVal(p*10.5+4.2);
+    vec3 coolShift=mix(vec3(0.95,0.95,0.99),vec3(1.03,0.99,0.95),stFbm(p*0.04+3.3));
+    outgoingLight*=macro*patchM*fine*coolShift;
   `, {}, ST_NOISE);
   const meadowShaderBody = `
     vec2 p=hkPos.xz; float patchA=stFbm(p*0.015); float patchB=stVal(p*0.072+9.3); float fine=0.92+0.15*stVal(p*2.6);
@@ -161,23 +168,26 @@ window.buildShatinRacecourseClose = function (ctx) {
   const texEndClose = texRearClose.clone(); texEndClose.needsUpdate = true; texEndClose.repeat.set(2.2, 1);
   matEndFacade.map = texEndClose; matEndFacade.needsUpdate = true;
 
-  // Tactile raked-sand bumpMap on the All-Weather Dirt Track (organic broken-up harrow texture per 16.jpg!)
+  // Tactile fine raked-sand bumpMap on the All-Weather Dirt Track (96 longitudinal harrow grooves + fine sand grain, zero blocky cells! 16.jpg!)
   const texDirtBump = hk.canvas(512, 512, (c, w, h) => {
     const r = hk.rng(20060723);
     c.fillStyle = "#808080"; c.fillRect(0, 0, w, h);
-    for (let i = 0; i < 36; i++) {
-      const g = Math.round(128 + (r() - 0.5) * 90);
-      c.fillStyle = `rgb(${g},${g},${g})`;
-      c.fillRect(0, (i / 36) * h, w, h / 36 + 1);
+    for (let i = 0; i < 96; i++) {
+      const y = (i / 96) * h;
+      const hi = Math.round(148 + r() * 48), lo = Math.round(64 + r() * 42);
+      c.fillStyle = `rgb(${hi},${hi},${hi})`;
+      c.fillRect(0, y, w, h / 96 * 0.55);
+      c.fillStyle = `rgb(${lo},${lo},${lo})`;
+      c.fillRect(0, y + h / 96 * 0.55, w, h / 96 * 0.45);
     }
-    for (let i = 0; i < 9500; i++) {
-      const g = Math.floor(55 + r() * 155);
+    for (let i = 0; i < 18000; i++) {
+      const g = Math.floor(62 + r() * 140);
       c.fillStyle = `rgb(${g},${g},${g})`;
-      c.fillRect(r() * w, r() * h, 2, 2);
+      c.fillRect(r() * w, r() * h, 1 + r() * 1.5, 1);
     }
   });
   texDirtBump.wrapS = texDirtBump.wrapT = T.RepeatWrapping;
-  if (matAWT) { matAWT.bumpMap = texDirtBump; matAWT.bumpScale = 0.16; matAWT.needsUpdate = true; }
+  if (matAWT) { matAWT.bumpMap = texDirtBump; matAWT.bumpScale = 0.22; matAWT.needsUpdate = true; }
 
   // Reusable GS2 world transform matrix (matches gs2.position & gs2.rotation.y)
   const gs2Mat = new T.Matrix4().compose(
@@ -851,14 +861,16 @@ window.buildShatinRacecourseClose = function (ctx) {
     for (let x = -40; x <= 160; x += 2.4) pushInst(promSteelMats, x, yBase + 0.80, rz, 0.07, 0.90, 0.07);
     for (let x = -38; x <= 158; x += 0.65) pushInst(promSteelMats, x, yBase + 0.76, rz, 0.028, 0.58, 0.028);
   }
-  // GS2 Public Platform: stepped white concrete curb + brushed stainless multi-rail & SW dark-bronze framed safety glass panels (15.jpg!)
-  for (const [rz, yBase] of [[49.2, 0.34], [51.6, 0.16]]) {
-    pushInst(curbMats, -124.0, yBase + 0.18, rz, 240, 0.36, 0.34, 0, 0, 0, gs2Mat);
-    pushInst(promSteelMats, -124.0, yBase + 1.24, rz, 240, 0.09, 0.14, 0, 0, 0, gs2Mat);
-    pushInst(promSteelMats, -124.0, yBase + 0.84, rz, 240, 0.06, 0.06, 0, 0, 0, gs2Mat);
-    for (let x = -242; x <= -6; x += 3.2) pushInst(promSteelMats, x, yBase + 0.80, rz, 0.07, 0.90, 0.07, 0, 0, 0, gs2Mat);
-  }
-  // Dark-bronze framed safety glass railing panels on SW Platform per 2024 Derby photo (15.jpg!)
+  // GS2 Public Platform: stepped white concrete curb + brushed stainless multi-rail & SW dark-bronze framed safety glass panels (zero overlap!)
+  pushInst(curbMats, -124.0, 0.34 + 0.18, 49.2, 240, 0.36, 0.34, 0, 0, 0, gs2Mat);
+  pushInst(promSteelMats, -124.0, 0.34 + 1.24, 49.2, 240, 0.09, 0.14, 0, 0, 0, gs2Mat);
+  pushInst(promSteelMats, -124.0, 0.34 + 0.84, 49.2, 240, 0.06, 0.06, 0, 0, 0, gs2Mat);
+  for (let x = -242; x <= -6; x += 3.2) pushInst(promSteelMats, x, 0.34 + 0.80, 49.2, 0.07, 0.90, 0.07, 0, 0, 0, gs2Mat);
+  // Front edge z=51.6: stainless on NE section (-112..-6) & dark-bronze framed safety glass panels on SW section (-239..-113, 15.jpg!)
+  pushInst(curbMats, -124.0, 0.16 + 0.18, 51.6, 240, 0.36, 0.34, 0, 0, 0, gs2Mat);
+  pushInst(promSteelMats, -58.0, 0.16 + 1.24, 51.6, 108, 0.09, 0.14, 0, 0, 0, gs2Mat);
+  pushInst(promSteelMats, -58.0, 0.16 + 0.84, 51.6, 108, 0.06, 0.06, 0, 0, 0, gs2Mat);
+  for (let x = -110; x <= -6; x += 3.2) pushInst(promSteelMats, x, 0.16 + 0.80, 51.6, 0.07, 0.90, 0.07, 0, 0, 0, gs2Mat);
   for (let x = -236; x <= -116; x += 6.0) {
     pushInst(swBronzeMats, x, 1.38, 51.6, 5.8, 0.08, 0.09, 0, 0, 0, gs2Mat);
     pushInst(swBronzeMats, x, 0.56, 51.6, 5.8, 0.08, 0.09, 0, 0, 0, gs2Mat);
@@ -904,8 +916,8 @@ window.buildShatinRacecourseClose = function (ctx) {
   swSignBoard.position.set(8.2, 8.10, 0.0);
   swSignBoard.rotation.y = Math.PI / 2;
   addBox(swSignBoard, 13.8, 3.0, 0.42, 0, 0, 0, matHkjcNavy);
-  const signF = new T.Mesh(new T.PlaneGeometry(13.6, 2.92), matExitSign); signF.position.set(0, 0, 0.23);
-  const signB = new T.Mesh(new T.PlaneGeometry(13.6, 2.92), matExitSign); signB.position.set(0, 0, -0.23); signB.rotation.y = Math.PI;
+  const signF = new T.Mesh(new T.PlaneGeometry(13.6, 2.92), matExitSign); signF.position.set(0, 0, 0.25);
+  const signB = new T.Mesh(new T.PlaneGeometry(13.6, 2.92), matExitSign); signB.position.set(0, 0, -0.25); signB.rotation.y = Math.PI;
   swSignBoard.add(signF, signB);
   gSwExit.add(swSignBoard);
   // White glazed ticketing/info kiosk booth right beside the exit bridge (15.jpg!)
@@ -946,6 +958,12 @@ window.buildShatinRacecourseClose = function (ctx) {
     addBox(gs2, 9.6, 1.2, 0.45, tx, 24.0, -71.65, matConcDark);
     addBox(gs2, 2.0, 14.5, 0.40, tx - 3.6, 24.5, -71.65, matGlass);
   }
+  // SW carpark end wall architectural articulation: floor-slab string courses, corner pilasters, ventilation louvers & stairwell glass slit (zero overlap!)
+  for (const sy of [2.55, 5.10, 7.45]) addBox(gs2, 0.22, 0.38, 11.7, -240.05, sy, -76.8, matConcWhite);
+  addBox(gs2, 0.26, 7.6, 0.88, -240.06, 3.8, -82.15, matConcMid);
+  addBox(gs2, 0.26, 7.6, 0.88, -240.06, 3.8, -71.45, matConcMid);
+  for (const ly of [1.55, 4.05, 6.35]) addBox(gs2, 0.14, 0.82, 6.4, -240.02, ly, -78.1, matConcDark);
+  addBox(gs2, 0.16, 6.8, 1.6, -240.03, 3.8, -73.2, matGlass);
   // Warm ochre-amber ceiling lighting inside ALL 3 open carpark decks & under full-length sloped canopy (03.jpg!)
   for (let lx = -232; lx <= -20; lx += 13.75) {
     pushInst(nwGlowMats, lx, 2.22, -79.2, 9.2, 0.12, 0.40, 0, 0, 0, gs2Mat);

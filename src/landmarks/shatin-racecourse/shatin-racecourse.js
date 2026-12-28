@@ -302,23 +302,23 @@ window.buildShatinRacecourse = function (detail) {
   // 1. Natural Weathered Olive-Grass Turf Track (desaturated organic subtropical grass, subtle broken-up wear)
   const texTurf = hk.canvas(512, 512, (c, w, h) => {
     const r = hk.rng(20231210);
-    c.fillStyle = "#364c26"; c.fillRect(0, 0, w, h);
+    c.fillStyle = "#404b24"; c.fillRect(0, 0, w, h);
     for (let i = 0; i < 8; i++) {
       const y0 = (i / 8) * h + (r() - 0.5) * 6, laneH = h / 8 + 4;
       const g = c.createLinearGradient(0, y0, 0, y0 + laneH);
-      const col = i % 2 === 0 ? "rgba(68,90,46,0.22)" : "rgba(32,48,22,0.20)";
-      g.addColorStop(0, "rgba(54,76,38,0)"); g.addColorStop(0.22, col); g.addColorStop(0.78, col); g.addColorStop(1, "rgba(54,76,38,0)");
+      const col = i % 2 === 0 ? "rgba(78,90,44,0.22)" : "rgba(38,48,20,0.20)";
+      g.addColorStop(0, "rgba(64,75,36,0)"); g.addColorStop(0.22, col); g.addColorStop(0.78, col); g.addColorStop(1, "rgba(64,75,36,0)");
       c.fillStyle = g; c.fillRect(0, y0, w, laneH);
     }
     for (let i = 0; i < 65; i++) {
       const gx = r() * w, gy = r() * h, rx = 28 + r() * 90, ry = 14 + r() * 34;
       const g = c.createRadialGradient(gx, gy, 2, gx, gy, rx);
-      g.addColorStop(0, r() < 0.48 ? "rgba(96,104,54,0.20)" : "rgba(28,44,18,0.22)");
-      g.addColorStop(1, "rgba(54,76,38,0)");
+      g.addColorStop(0, r() < 0.48 ? "rgba(104,104,50,0.22)" : "rgba(34,44,18,0.24)");
+      g.addColorStop(1, "rgba(64,75,36,0)");
       c.save(); c.translate(gx, gy); c.scale(1, ry / rx); c.fillStyle = g; c.fillRect(-rx, -rx, rx * 2, rx * 2); c.restore();
     }
-    for (let i = 0; i < 36; i++) { c.fillStyle = "rgba(104,96,58,0.09)"; c.fillRect(r() * w, r() * 72, 24 + r() * 68, 2 + r() * 5); }
-    for (let i = 0; i < 7500; i++) { c.fillStyle = r() < 0.45 ? "rgba(118,132,76,0.08)" : "rgba(18,30,12,0.11)"; c.fillRect(r() * w, r() * h, 2 + r() * 7, 1 + r() * 2); }
+    for (let i = 0; i < 36; i++) { c.fillStyle = "rgba(110,98,54,0.10)"; c.fillRect(r() * w, r() * 72, 24 + r() * 68, 2 + r() * 5); }
+    for (let i = 0; i < 7500; i++) { c.fillStyle = r() < 0.45 ? "rgba(124,132,72,0.10)" : "rgba(22,30,12,0.14)"; c.fillRect(r() * w, r() * h, 2 + r() * 7, 1 + r() * 2); }
   });
   texTurf.wrapS = texTurf.wrapT = T.RepeatWrapping;
   const matTurf = new T.MeshStandardMaterial({ map: texTurf, roughness: 0.93, metalness: 0.0 });
@@ -331,22 +331,41 @@ window.buildShatinRacecourse = function (detail) {
   texParadeLawn.wrapS = texParadeLawn.wrapT = T.RepeatWrapping; texParadeLawn.repeat.set(8, 5);
   const matParadeLawn = new T.MeshStandardMaterial({ map: texParadeLawn, roughness: 0.90, metalness: 0.0 });
 
-  // 2. Natural Chocolate-Earth Raked-Sand All-Weather Track (organic broken-up furrows & damp patches)
+  // 2. Natural Cool Dark Ash-Brown Raked-Sand All-Weather Track (longitudinal harrow grooves & damp/dry variation; 10.jpg, 16.jpg!)
   const texDirt = hk.canvas(512, 512, (c, w, h) => {
     const r = hk.rng(20060722);
-    c.fillStyle = "#3c2f27"; c.fillRect(0, 0, w, h);
-    for (let i = 0; i < 36; i++) {
-      const y = (i / 36) * h + (r() - 0.5) * 4, edge = Math.min(i, 35 - i) / 5, le = edge < 1 ? 10 * (1 - edge) : 0, d = (r() - 0.5) * 11;
-      c.fillStyle = `rgba(${Math.round(62 + d + le)},${Math.round(49 + d * 0.8 + le)},${Math.round(41 + d * 0.7 + le)},0.45)`;
-      c.fillRect(0, y, w, h / 36 + 3);
+    c.fillStyle = "#312e2d"; c.fillRect(0, 0, w, h);
+    // Broad longitudinal racing-lane moisture & rail-side compaction bands (darker watered middle, slightly lighter dusty margins)
+    const laneG = c.createLinearGradient(0, 0, 0, h);
+    laneG.addColorStop(0.00, "rgba(88,82,78,0.42)");
+    laneG.addColorStop(0.14, "rgba(48,45,44,0.22)");
+    laneG.addColorStop(0.42, "rgba(24,23,24,0.36)");
+    laneG.addColorStop(0.72, "rgba(42,39,38,0.24)");
+    laneG.addColorStop(0.90, "rgba(78,72,69,0.34)");
+    laneG.addColorStop(1.00, "rgba(92,86,82,0.42)");
+    c.fillStyle = laneG; c.fillRect(0, 0, w, h);
+    // Fine longitudinal harrow furrows along racing direction u (72 tracks across 22.8 m width)
+    for (let i = 0; i < 72; i++) {
+      const y = (i / 72) * h + (r() - 0.5) * 1.6;
+      const d = (r() - 0.5) * 20;
+      c.fillStyle = `rgba(${Math.round(58 + d)},${Math.round(53 + d * 0.94)},${Math.round(51 + d * 0.90)},0.40)`;
+      c.fillRect(0, y, w, h / 72 * 0.65);
+      c.fillStyle = "rgba(18,17,18,0.30)";
+      c.fillRect(0, y + h / 72 * 0.58, w, 1.4);
     }
-    for (let i = 0; i < 85; i++) {
-      const gx = r() * w, gy = r() * h, rx = 24 + r() * 84, ry = 10 + r() * 28;
+    // Elongated longitudinal damp/dry harrowing & watering streaks (gives organic macro tone variation matching 10.jpg & 16.jpg!)
+    for (let i = 0; i < 95; i++) {
+      const gx = r() * w, gy = r() * h, rx = 44 + r() * 120, ry = 5 + r() * 16;
       const g = c.createRadialGradient(gx, gy, 1, gx, gy, rx);
-      g.addColorStop(0, r() < 0.5 ? "rgba(96,78,64,0.22)" : "rgba(28,20,16,0.24)"); g.addColorStop(1, "rgba(60,47,39,0)");
+      g.addColorStop(0, r() < 0.46 ? "rgba(92,85,80,0.32)" : "rgba(14,14,16,0.40)");
+      g.addColorStop(1, "rgba(49,46,45,0)");
       c.save(); c.translate(gx, gy); c.scale(1, ry / rx); c.fillStyle = g; c.fillRect(-rx, -rx, rx * 2, rx * 2); c.restore();
     }
-    for (let i = 0; i < 11000; i++) { c.fillStyle = r() < 0.45 ? "rgba(148,128,110,0.14)" : "rgba(24,18,14,0.20)"; c.fillRect(r() * w, r() * h, 2 + r() * 4, 1 + r() * 2); }
+    // Crisp fine raked sand-pebble speckle (1-2 px, zero coarse blocks!)
+    for (let i = 0; i < 16000; i++) {
+      c.fillStyle = r() < 0.45 ? "rgba(128,120,114,0.16)" : "rgba(16,15,16,0.24)";
+      c.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 1.2);
+    }
   });
   texDirt.wrapS = texDirt.wrapT = T.RepeatWrapping;
   const matAWT = new T.MeshStandardMaterial({ map: texDirt, roughness: 0.96, metalness: 0.0 });
@@ -888,7 +907,7 @@ window.buildShatinRacecourse = function (detail) {
   const awtLoop = sampleClosedLoop(OSM_AWT, far ? 84 : 144);
   const innerLoop = sampleClosedLoop(OSM_INNER, far ? 64 : 108);
 
-  // Full oval infield base + feathered outward-sloping perimeter skirt melting smoothly into dark map (Fix #5!)
+  // Full oval infield base (solid under Penfold Park -> 0 holes in BOTH far & close, >= 0.038 m below innerLoop & >= 0.078 m below terrain -> 0 flicker!) + feathered outer skirt
   gTracks.add(makePolygonSlab(OSM_TURF, 0.02, 0.0, matInfieldLawn, 0.015));
   gTracks.add(makeFeatheredLoopSkirt(turfLoop, [
     [-14.6, 0.085, 1.0, 1.0],
@@ -896,10 +915,10 @@ window.buildShatinRacecourse = function (detail) {
     [-26.5, 0.010, 0.36, 0.84],
     [-38.0, -0.04, 0.0, 0.72],
   ], matMeadowFade, 0.015));
-  // Concentric racing tracks with clean elevation separation (zero Z-fighting)
-  gTracks.add(makeTrackRibbon(innerLoop, 5.6, 0.070, matInnerTrack));
-  gTracks.add(makeTrackRibbon(turfLoop, 15.25, 0.095, matTurf)); // 30.5 m Sha Tin Turf Course
-  gTracks.add(makeTrackRibbon(awtLoop, 11.4, 0.115, matAWT));    // 22.8 m All-Weather Sand/Dirt Track
+  // Concentric racing tracks with clean >= 0.036 m elevation separation (zero Z-fighting!)
+  gTracks.add(makeTrackRibbon(innerLoop, 5.6, 0.060, matInnerTrack));
+  gTracks.add(makeTrackRibbon(turfLoop, 15.25, 0.098, matTurf)); // 30.5 m Sha Tin Turf Course
+  gTracks.add(makeTrackRibbon(awtLoop, 11.4, 0.134, matAWT));    // 22.8 m All-Weather Sand/Dirt Track
 
   // Continuous grounded Home Straight transition sealing GS1/GS2 aprons right up to outer turf edge (0-thickness feathered verge!)
   const STRAIGHT_ROT = 0.054;
@@ -995,17 +1014,18 @@ window.buildShatinRacecourse = function (detail) {
     return inN || inS || inE;
   };
   function parkHeight(x, z) {
-    if (!pointInPoly(x, z, OSM_PENFOLD)) return 0.06;
+    const base = 0.098; // cleanly >= 0.038 m above innerLoop (0.060) & 0.078 m above OSM_TURF (0.020) -> zero flicker!
+    if (!pointInPoly(x, z, OSM_PENFOLD)) return base;
     let mask = smooth01(2.0, 14.0, distToPoly(x, z, OSM_PENFOLD));
-    if (mask <= 0.001) return 0.06;
+    if (mask <= 0.001) return base;
     // Keep all 3 lakes, all 3 Olympic arenas & SW Circular Plaza strictly level
     for (const poly of [OSM_LAKE_N, LAKE_S, LAKE_E, ...ARENAS]) {
-      if (pointInPoly(x, z, poly)) return 0.06;
+      if (pointInPoly(x, z, poly)) return base;
       mask *= smooth01(2.5, 11.5, distToPoly(x, z, poly));
     }
     mask *= smooth01(24.5, 34.0, Math.hypot(x + 228, z - 272)); // SW Circular Plaza
-    mask *= smooth01(10.0, 18.0, Math.hypot(x + 196, z - 294)); // SW red-brick feature oval
-    if (mask <= 0.001) return 0.06;
+    mask *= smooth01(10.0, 18.0, Math.hypot(x + 196, z - 294));
+    if (mask <= 0.001) return base;
     let h = 0;
     for (const [mx, mz, rx, rz, amp] of PARK_MOUNDS) {
       const q = ((x - mx) / rx) ** 2 + ((z - mz) / rz) ** 2;
@@ -1014,10 +1034,10 @@ window.buildShatinRacecourse = function (detail) {
         h = Math.max(h, amp * w);
       }
     }
-    return 0.06 + h * mask;
+    return base + h * mask;
   }
 
-  // Build subdivided 3D rolling terrain mesh clipped cleanly to OSM_PENFOLD with soft sunlit-crest / swale vertex shading
+  // Build subdivided 3D rolling terrain mesh clipped cleanly inside OSM_PENFOLD (zero overlap with innerLoop -> zero flicker!)
   function makePenfoldTerrain() {
     const nx = far ? 28 : 44, nz = far ? 14 : 22;
     const x0 = -362, x1 = 238, z0 = 140, z1 = 338;
@@ -1029,9 +1049,13 @@ window.buildShatinRacecourse = function (detail) {
         const y = parkHeight(x, z);
         pos.push(x, y, z);
         uvs.push(x * 0.015, z * 0.015);
-        const lift = Math.min(1, (y - 0.06) / 2.6);
-        // Sunlit warm-olive hill crests vs richer shaded dark-moss hollows
-        col.push(0.86 + 0.22 * lift, 0.90 + 0.14 * lift, 0.84 + 0.08 * lift);
+        const lift = Math.min(1, (y - 0.098) / 2.6);
+        const rim = smooth01(2.0, 16.0, distToPoly(x, z, OSM_PENFOLD));
+        col.push(
+          1.0 + rim * (-0.14 + 0.22 * lift),
+          1.0 + rim * (-0.10 + 0.14 * lift),
+          1.0 + rim * (-0.16 + 0.08 * lift)
+        );
         inside.push(pointInPoly(x, z, OSM_PENFOLD));
       }
     }
@@ -1039,7 +1063,7 @@ window.buildShatinRacecourse = function (detail) {
     for (let j = 0; j < nz; j++) {
       for (let i = 0; i < nx; i++) {
         const a = j * stride + i, b = a + 1, c = a + stride, d = c + 1;
-        if (inside[a] || inside[b] || inside[c] || inside[d]) {
+        if (inside[a] && inside[b] && inside[c] && inside[d]) {
           idx.push(a, c, b, b, c, d);
         }
       }
@@ -1057,22 +1081,21 @@ window.buildShatinRacecourse = function (detail) {
     }
     return new T.Mesh(g, matPenfoldTerrain);
   }
-  gPenfold.add(makePolygonSlab(OSM_PENFOLD, 0.045, 0.0, matInfieldLawn, 0.015));
   gPenfold.add(makePenfoldTerrain());
 
-  // Sloped stacked-granite rip-rap lake banks + water polygons tucked cleanly UNDER inner stone toe (ZERO leak outside concave bays & ZERO green gap!)
-  gPenfold.add(makeSlopedStoneBank(OSM_LAKE_N, -1.2, 2.5, 0.02, 0.92, matStoneBank));
-  gPenfold.add(makeSlopedStoneBank(LAKE_S, -1.2, 2.8, 0.02, 0.96, matStoneBank));
-  gPenfold.add(makeSlopedStoneBank(LAKE_E, -0.9, 2.0, 0.02, 0.78, matStoneBank));
-  gPenfold.add(makePolygonSlab(OSM_LAKE_N, 0.30, 0.0, matLakeWater, 0.05));
-  gPenfold.add(makePolygonSlab(LAKE_S, 0.30, 0.0, matLakeWater, 0.05));
-  gPenfold.add(makePolygonSlab(LAKE_E, 0.28, 0.0, matLakeWater, 0.05));
+  // Sloped stacked-granite rip-rap lake banks + water polygons tucked cleanly UNDER inner stone toe
+  gPenfold.add(makeSlopedStoneBank(OSM_LAKE_N, -1.2, 2.5, 0.05, 0.95, matStoneBank));
+  gPenfold.add(makeSlopedStoneBank(LAKE_S, -1.2, 2.8, 0.05, 0.98, matStoneBank));
+  gPenfold.add(makeSlopedStoneBank(LAKE_E, -0.9, 2.0, 0.05, 0.80, matStoneBank));
+  gPenfold.add(makePolygonSlab(OSM_LAKE_N, 0.32, 0.0, matLakeWater, 0.05));
+  gPenfold.add(makePolygonSlab(LAKE_S, 0.32, 0.0, matLakeWater, 0.05));
+  gPenfold.add(makePolygonSlab(LAKE_E, 0.30, 0.0, matLakeWater, 0.05));
   // South Lake wooded central island with sloped granite shoreline
-  gPenfold.add(makeSlopedStoneBank(LAKE_S_ISLAND, -0.8, 1.5, 0.16, 0.76, matStoneBank));
-  gPenfold.add(makePolygonSlab(LAKE_S_ISLAND, 0.78, 0.56, matInfieldLawn, 0.04));
+  gPenfold.add(makeSlopedStoneBank(LAKE_S_ISLAND, -0.8, 1.5, 0.18, 0.78, matStoneBank));
+  gPenfold.add(makePolygonSlab(LAKE_S_ISLAND, 0.80, 0.56, matInfieldLawn, 0.04));
 
-  // Olympic Equestrian Legacy Sand Arenas (exact OSM ways 1472939033/34/35) + crisp white arena fences in ALL tiers
-  for (const poly of ARENAS) gPenfold.add(makePolygonSlab(poly, 0.13, 0.0, matArenaSand, 0.04));
+  // Olympic Equestrian Legacy Sand Arenas (cleanly >= 0.036 m above awtLoop & >= 0.072 m above terrain!)
+  for (const poly of ARENAS) gPenfold.add(makePolygonSlab(poly, 0.170, 0.0, matArenaSand, 0.04));
   const arenaFenceMatsFar = [];
   const dummyF = new T.Object3D();
   for (const poly of ARENAS) {
@@ -1102,11 +1125,11 @@ window.buildShatinRacecourse = function (detail) {
   arenaFenceInst.instanceMatrix.needsUpdate = true;
   gPenfold.add(arenaFenceInst);
 
-  // Signature SW Circular Walking Plaza ([-228, 272]) & 8 Natural-Scale Curving Park Footpaths! (10.jpg, Fix #1!)
+  // Signature SW Circular Walking Plaza ([-228, 272]) & 8 Natural-Scale Curving Park Footpaths! (cleanly >= 0.035 m above arenas & >= 0.11 m above terrain!)
   const ringPlazaGeo = new T.RingGeometry(17.4, 22.8, 36);
   ringPlazaGeo.rotateX(-Math.PI / 2);
   const ringPlaza = new T.Mesh(ringPlazaGeo, matPathCream);
-  ringPlaza.position.set(-228, 0.14, 272);
+  ringPlaza.position.set(-228, 0.210, 272);
   gPenfold.add(ringPlaza);
 
   const pathSpines = [
@@ -1140,7 +1163,7 @@ window.buildShatinRacecourse = function (detail) {
       const nx = -dz / l, nz = dx / l;
       const xL = pts[i].x - nx * halfW, zL = pts[i].z - nz * halfW;
       const xR = pts[i].x + nx * halfW, zR = pts[i].z + nz * halfW;
-      pos.push(xL, parkHeight(xL, zL) + 0.09, zL, xR, parkHeight(xR, zR) + 0.09, zR);
+      pos.push(xL, parkHeight(xL, zL) + 0.145, zL, xR, parkHeight(xR, zR) + 0.145, zR);
       uvs.push(dLen * 0.22, 0, dLen * 0.22, 1);
       if (i < pts.length - 1) {
         const b = i * 2;
@@ -1288,14 +1311,14 @@ window.buildShatinRacecourse = function (detail) {
   gs1.name = "grandstand_1";
   gGrandstands.add(gs1);
 
-  // Flush 0-thickness feathered concourse tarmac + matte slate-teal trackside public apron
-  const gs1Asphalt = makeFeatheredRect(244, 82, 8, 4, 0.04, -0.02, { l: 0, r: 22, t: 0, b: 0 }, matAsphaltFade, 0.04, 0);
-  gs1Asphalt.position.set(78.0, 0, 2.0);
+  // Flush 0-thickness feathered concourse tarmac (sealing GS1-Link-GS2 seam cleanly -> zero site holes!) + matte slate-teal apron
+  const gs1Asphalt = makeFeatheredRect(264, 96, 8, 4, 0.04, -0.02, { l: 0, r: 22, t: 0, b: 0 }, matAsphaltFade, 0.04, 0);
+  gs1Asphalt.position.set(68.0, 0, 8.0);
   gs1.add(gs1Asphalt);
-  addBox(gs1, 204, 0.34, 26.5, 62.0, 0.17, 36.8, matApronTeal);
-  // NE Winners' Plaza red-brick apron & manicured Winners' Circle lawn (LandsD Z19)
-  addBox(gs1, 46, 0.36, 28.0, 184.0, 0.18, 35.5, matRedBrick);
-  addBox(gs1, 28, 0.40, 13.0, 184.0, 0.20, 36.5, matInfieldLawn);
+  addBox(gs1, 214, 0.34, 26.5, 57.0, 0.17, 36.8, matApronTeal);
+  // NE Winners' Plaza red-brick apron (starts cleanly at x=+164.0 abutting matApronTeal -> zero overlap!) & Winners' Circle lawn
+  addBox(gs1, 43, 0.36, 28.0, 185.5, 0.18, 35.5, matRedBrick);
+  addBox(gs1, 28, 0.42, 13.0, 185.5, 0.21, 36.5, matInfieldLawn);
 
   // Lower stepped open-air concrete spectator terraces (far = 7 tiers; close = 12-tier bowl!)
   if (far) {
@@ -1383,10 +1406,11 @@ window.buildShatinRacecourse = function (detail) {
   prPlaqueMesh.rotation.y = Math.PI;
   gs1.add(prPlaqueMesh);
 
-  // Members Main Entrance Barrel-Vault Canopy (NE corner, OSM way/775258662 — 0-thickness feathered tarmac!)
+  // Members Main Entrance Barrel-Vault Canopy (NE corner, OSM way/775258662 — 0-thickness feathered tarmac sealing NE pocket!)
   const gMemEnt = new T.Group();
   gMemEnt.position.set(192.0, 0, -56.0);
-  const memTarmac = makeFeatheredRect(44, 38, 6, 6, 0.04, -0.02, { l: 0, r: 16, t: 14, b: 8 }, matAsphaltFade, 0.04, 0);
+  const memTarmac = makeFeatheredRect(54, 80, 6, 6, 0.04, -0.02, { l: 0, r: 16, t: 4, b: 8 }, matAsphaltFade, 0.04, 0);
+  memTarmac.position.set(-2, 0, -18);
   gMemEnt.add(memTarmac);
   const vaultGeo = new T.CylinderGeometry(8.5, 8.5, 34, 16, 1, false, 0, Math.PI);
   vaultGeo.rotateZ(Math.PI / 2);
@@ -1418,10 +1442,10 @@ window.buildShatinRacecourse = function (detail) {
     addBox(gs2, 22.2, 0.32, 5.8, -2.0, ly - 0.52, 3.0, matDeckShadow);
   }
 
-  // Smooth matte slate-teal trackside public apron & flush 0-thickness feathered concourse tarmac
+  // Smooth matte slate-teal trackside public apron & flush 0-thickness feathered concourse tarmac (sealing full GS2 carpark & SW forecourt without touching Tai Po Rd!)
   addBox(gs2, 242, 0.34, 28.0, -124.0, 0.17, 37.8, matApronTeal);
-  const gs2Asphalt = makeFeatheredRect(268, 96.0, 8, 4, 0.04, -0.02, { l: 24, r: 0, t: 0, b: 0 }, matAsphaltFade, 0.04, 0);
-  gs2Asphalt.position.set(-132.0, 0, -18.0);
+  const gs2Asphalt = makeFeatheredRect(278, 124.0, 8, 8, 0.036, -0.02, { l: 24, r: 0, t: 6, b: 0 }, matAsphaltFade, 0.04, -1);
+  gs2Asphalt.position.set(-137.0, 0, -32.0);
   gs2.add(gs2Asphalt);
 
   // Lower stepped concrete public seating terraces
@@ -1489,7 +1513,10 @@ window.buildShatinRacecourse = function (detail) {
   gs2.add(concourseRoof);
 
   // FULL-LENGTH Iconic NW White Circular-Porthole Concourse Gallery + Open 3-Level Illuminated Carpark (03.jpg, F7!)
+  addBox(gs2, 226.4, 0.14, 11.6, -126.2, 0.07, -77.0, matConcMid); // Continuous ground-floor carpark concrete slab (full GS2 footprint -> zero sky leak under 313°!)
   addBox(gs2, 226, 7.6, 1.2, -126.0, 3.8, -71.5, matInteriorWall);
+  // SW end concrete stair/shear wall closing carpark end flush with hallCore & porthole gallery (19.jpg right! Prevents 268° camera trapping inside soffit!)
+  addBox(gs2, 1.2, 7.6, 11.6, -239.4, 3.8, -76.8, matConcLight);
   addBox(gs2, 226, 0.42, 11.2, -126.0, 2.55, -77.0, matConcLight);
   addBox(gs2, 226, 0.42, 11.2, -126.0, 5.10, -77.0, matConcLight);
   addBox(gs2, 226, 0.14, 10.6, -126.0, 2.30, -77.0, matInteriorCeil);
@@ -1519,7 +1546,10 @@ window.buildShatinRacecourse = function (detail) {
   addBox(gs2, 1.6, 8.8, 1.6, -184.0, 4.4, -101.0, matConcMid);
   addBox(gs2, 1.6, 8.8, 1.6, -184.0, 4.4, -143.0, matConcMid);
 
-  // Low 2-Storey Recessed Link Terrace between GS2 Porthole Gallery & Parade Ring (03.jpg!)
+  // Low 2-Storey Recessed Link Terrace between GS2 Porthole Gallery & Parade Ring + continuous paved rear concourse sealing all 4 site holes!
+  const rearConcoursePad = makeFeatheredRect(128, 78, 6, 4, 0.038, 0.02, { l: 10, r: 0, t: 0, b: 0 }, matAsphaltFade, 0.04, 0);
+  rearConcoursePad.position.set(0.0, 0, -64.0);
+  gGrandstands.add(rearConcoursePad);
   const lowLink = new T.Mesh(new T.BoxGeometry(34.0, 8.6, 26.0), [
     matEndFacade, matEndFacade, matConcMid, matConcDark, matEndFacade, matEndFacade,
   ]);
@@ -1607,9 +1637,9 @@ window.buildShatinRacecourse = function (detail) {
     return sh;
   }
 
-  // Flush 0-thickness feathered Parade Ring concourse deck extending NW seamlessly under pylon bases (ZERO side wall!)
-  const prDeck = makeFeatheredRect(156, 114, 8, 6, 0.08, 0.02, { l: 10, r: 22, t: 10, b: 0 }, matPromFade, 0.05, 1);
-  prDeck.position.set(4, 0, -6.0);
+  // Flush 0-thickness feathered Parade Ring concourse deck extending NW & NE seamlessly under pylon bases (sealing NE pocket!)
+  const prDeck = makeFeatheredRect(172, 114, 8, 6, 0.08, 0.02, { l: 10, r: 22, t: 10, b: 0 }, matPromFade, 0.05, 1);
+  prDeck.position.set(10, 0, -6.0);
   gParadeBase.add(prDeck);
 
   // Iconic terracotta-red rubberized horse-walking ring surrounding the emerald paddock lawn
@@ -1707,8 +1737,8 @@ window.buildShatinRacecourse = function (detail) {
   gSecBoard.rotation.y = STRAIGHT_ROT;
   addBox(gSecBoard, 48.0, 8.8, 2.8, 0, 5.7, 0, matConcWhite);
   addBox(gSecBoard, 48.4, 0.55, 3.2, 0, 10.25, 0, matConcLight);
-  // Continuous grounded base plinth + rear equipment room (ZERO floating stilts!)
-  addBox(gSecBoard, 47.6, 1.45, 3.1, 0, 0.725, 0.15, matConcMid);
+  // Continuous grounded base plinth + rear equipment room (top cleanly meets shell at y=1.30, proud front -> zero flicker!)
+  addBox(gSecBoard, 47.6, 1.30, 3.16, 0, 0.65, 0.14, matConcMid);
   addBox(gSecBoard, 36.0, 2.6, 2.2, 0, 1.3, 2.0, matConcMid);
   addBox(gSecBoard, 46.0, 0.24, 1.0, 0, 3.4, 1.85, matSteelGrey);
   addBox(gSecBoard, 46.0, 0.24, 1.0, 0, 7.0, 1.85, matSteelGrey);

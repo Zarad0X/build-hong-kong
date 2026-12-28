@@ -340,10 +340,10 @@ async function inspect(id,quick=false){
   warnings.push(...spent.warnings);errors.push(...spent.problems);
   if(detail.aged.area>200&&detail.aged.share<.3)warnings.push(`${id}: ${Math.round(detail.aged.share*100)}% of the large walls, roofs and floors (${detail.aged.area} m², glass left out) use the shared weathering. If the photographs show runs, stains or dark covered ways, lay HK_PROPS.weather over them (docs/props.md); if the building is new and clean, say so in the note.`);
   // Holes in the ground, parts that touch nothing, walls without ground (tools/site.mjs).
-  const {readSiteBaseline,siteProblems,summary}=await import("./site.mjs");
+  const {readSiteBaseline,siteProblems,siteWarnings,summary}=await import("./site.mjs");
   const site=await aside[1],found=summary(site);
   notes.push(`site    ${found.holes} holes in the ground, ${found.floating} parts that touch nothing, ${Math.round(found.barefoot*100)}% of the walls without ground beside them`);
-  errors.push(...siteProblems(id,site,await readSiteBaseline()));
+  errors.push(...siteProblems(id,site,await readSiteBaseline()));warnings.push(...siteWarnings(id,site));
   if(!quick) await writeFile(path.join(root,folder,"report.json"),JSON.stringify({id,version:reviewed,captured,stats,errors,warnings},null,2)+"\n");
 
   console.log(`\n${place.name} · ${place.english} (${id})\n`);

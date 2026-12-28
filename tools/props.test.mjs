@@ -328,9 +328,10 @@ test("roadside furniture is deterministic per seed, drawn as instances and close
   const T=ctx.THREE,far=new T.Box3().setFromObject(a.group);
   assert(far.min.y>-.05&&far.max.y<11,"everything stands on the ground");
   const keys=[a.k.asphalt(),a.k.asphalt({along:"x"}),a.k.bricks(),a.k.bricks({turn:true}),c.k.asphalt(),
+    a.k.bricks({joint:{}}),a.k.bricks({mix:[[.2,.1,.1,.6],[.1,.1,.1,.4]]}),a.k.bricks({accent:{color:[.5,.3,.2],near:[[0,0,0,0,2]]}}),
     a.k.concrete(),a.k.concrete({path:true}),a.k.concrete({slab:[6,2.4]}),a.k.concrete({patch:0}),a.k.concrete({brush:.5})].map(m=>m.customProgramCacheKey());
   assert.equal(new Set(keys).size,keys.length,"surfaces that differ in code must not share a program");
-  for(const m of [a.k.concrete(),a.k.concrete({path:true,from:[.2,.2,.2],to:[.3,.3,.3]})]){
+  for(const m of [a.k.bricks({turn:true,joint:{width:.01},mix:[[.2,.1,.1,.6],[.1,.1,.1,.4]],accent:{color:[.5,.3,.2],near:[[0,0,3,0,2],[1,1,1,1,.5]],out:1.5}}),a.k.bricks(),a.k.concrete(),a.k.concrete({path:true,from:[.2,.2,.2],to:[.3,.3,.3]})]){
     const shader={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <opaque_fragment>"};m.onBeforeCompile(shader);
     assert(!/undefined|NaN|\[object/.test(shader.fragmentShader),"every option of the concrete reaches the shader");
   }

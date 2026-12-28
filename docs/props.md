@@ -203,7 +203,7 @@ r.finish("street");
 | 方法 | 是甚麼 |
 |---|---|
 | `rail([[x,z],…],{y,height,panel,bars})` | 圓角鋼管護欄，每格約 2 米。`bars:true` 換成連續的直條欄杆。照片裏有缺口的地方分兩次放 |
-| `signal(x,z,heading,{show,pedestrian,pushButton})` | 交通燈；`show` 是亮着的燈（`red`、`amber`、`green`），行人燈相應轉換 |
+| `signal(x,z,heading,{show,pedestrian,pushButton,vehicle,height})` | 交通燈；`show` 是亮着的燈（`red`、`amber`、`green`），行人燈相應轉換；`pedestrian:{turn,scale,up}` 把行人燈轉到燈柱另一面、放大或改高度，`vehicle:false` 只留行人燈，`height` 是柱高（預設 3.5 米） |
 | `lamp(x,z,heading,{height,reach})` | 街燈柱，燈臂伸向 `heading` |
 | `floodlight(x,y,z,heading)` | 牆上的小投光燈，`heading` 是離牆的方向 |
 | `hydrant(x,z,{color})`、`bin(x,z,heading,{color})` | 消防栓（`red` 淡水、`yellow` 鹹水，或照片量到的顏色）和垃圾桶 |
@@ -212,7 +212,7 @@ r.finish("street");
 | `fade([[x,z],…],{surface,width,out,ends,side,y,closed})` | 會淡出的地面：貼着 `線` 的一邊是實的，向外 `out` 米內溶進底圖，兩端也淡出；`side` 1 在行進方向右邊，-1 在左邊；`closed:true` 繞輪廓一圈。`surface` 是 `asphalt`、`concrete`、`bricks` 或自己的材質；柏油的車轍會跟着路轉彎 |
 | `asphalt({along,tone,lane})` | 舊柏油：車轍、補過的坑、裂縫；`along` 是行車方向 |
 | `concrete({from,to,slab,patch,brush,along,path})` | 混凝土車路，逐板澆成：板與板深淺不一，順橫向掃紋，有縫、裂痕和補過的方角；`slab` 是板的長和闊（米），`patch` 是補過的板的比例。`path:true` 時按 UV 的米數鋪，縫會跟着電車軌轉彎 |
-| `bricks({from,to,size,turn})` | 磚鋪行人路：色差、香口膠、用新磚補過的一塊；`from`、`to` 是線性顏色的範圍 |
+| `bricks({from,to,size,turn,mix,joint,accent})` | 磚鋪行人路：色差、香口膠、用新磚補過的一塊；`from`、`to` 是線性顏色的範圍，或用 `mix:[[r,g,b,比例],…]` 混幾種磚；`joint:{color,width}` 令磚縫在平視時仍然清楚；`accent:{color,near:[[x,z,X,Z,半徑],…],out}` 在某處外圍鋪另一種磚，`out` 米內逐塊減少 |
 
 地盤邊緣不要硬切：模型的路面、廣場或牆腳停在半空時，用 `fade` 沿邊補一圈，寬 6–9 米已經夠。只補照片看得見或地圖有記錄的路面，不要為了好看加出一條路。
 

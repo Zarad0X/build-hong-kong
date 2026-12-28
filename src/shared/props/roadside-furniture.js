@@ -65,11 +65,12 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
 
   // ---- Traffic signal: red, amber and green, with a pedestrian head beside it. `show` is the lit lamp.
   const lens = (key, color, lit) => material(`lens-${key}-${lit}`, () => metal(lit ? color : new T.Color(color).multiplyScalar(.28), .35, .05, lit ? { emissive: color, emissiveIntensity: .9 } : {}));
-  function signal(x, z, heading = 0, { y = 0, show = "red", pedestrian = true, pushButton = true } = {}) {
+  // pedestrian: { turn, scale, up } sets the pedestrian head on another side of the post, makes it larger, or moves it to `up` metres. vehicle: false leaves it alone there.
+  function signal(x, z, heading = 0, { y = 0, show = "red", pedestrian = true, pushButton = true, vehicle = true, height = 3.5 } = {}) {
     const base = stand(x, y, z, heading, .012);
-    put("signal-pole", () => new T.CylinderGeometry(.057, .057, 3.5, 12), post(), at(base, 0, 1.75, 0));
+    put("signal-pole", () => new T.CylinderGeometry(.057, .057, 3.5, 12), post(), at(base, 0, height / 2, 0, 0, 0, 0, 1, height / 3.5, 1));
     put("signal-foot", () => new T.CylinderGeometry(.09, .11, .12, 12), post(), at(base, 0, .06, 0));
-    const head = (px, py, pz, lamps, s) => {
+    const head = (base, px, py, pz, lamps, s) => {
       put("box", box, dark(), at(base, px, py, pz, 0, 0, 0, .34 * s, (lamps.length * .31 + .06) * s, .2 * s));
       lamps.forEach((lamp, i) => {
         const yy = py + ((lamps.length - 1) / 2 - i) * .31 * s;
@@ -77,8 +78,9 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
         put("visor", () => new T.CylinderGeometry(.125, .125, .2, 14, 1, true, -PI * .62, PI * 1.24).rotateX(PI / 2), dark(), at(base, px, yy, pz + .19 * s, 0, 0, 0, s, s, s));
       });
     };
-    head(0, 3.05, .16, [["red", 0xd8261c], ["amber", 0xe09a1c], ["green", 0x1f9d63]].map(([k, c]) => lens(k, c, k === show)), 1);
-    if (pedestrian) head(.24, 2.45, -.02, [["man-red", 0xc8261c, show !== "red"], ["man-green", 0x1f9d63, show === "red"]].map(([k, c, lit]) => lens(k, c, lit)), .62);
+    if (vehicle) head(base, 0, height - .45, .16, [["red", 0xd8261c], ["amber", 0xe09a1c], ["green", 0x1f9d63]].map(([k, c]) => lens(k, c, k === show)), 1);
+    const { turn = 0, scale = .62, up = height - 1.05 } = Object(pedestrian);
+    if (pedestrian) head(turn ? at(base, 0, 0, 0, 0, turn) : base, .24 * Math.max(1, scale), up, -.02, [["man-red", 0xc8261c, show !== "red"], ["man-green", 0x1f9d63, show === "red"]].map(([k, c, lit]) => lens(k, c, lit)), scale);
     if (pushButton) put("box", box, material("yellow-box", () => metal(0xe3b221, .5, .1)), at(base, 0, 1.12, .08, 0, 0, 0, .11, .17, .08));
   }
 
@@ -221,19 +223,26 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
     return m;
   }
   // Brick pavers in running bond. from, to: the range of their colour, linear. size: along, across, in metres.
-  function bricks({ from = [.142, .116, .102], to = [.108, .094, .086], size = [.205, .103], turn = false } = {}) {
-    const m = metal(0xffffff, .92, 0), v = a => `vec3(${a.map(n => n.toFixed(3)).join(",")})`;
-    hk.shader(m, `hk-bricks-${from}-${to}-${size}-${turn}-${phase}`, HOLD + `
+  // mix: kinds of brick instead of the range, each [r, g, b, share]. joint: { color, width } of joints that stay sharp
+  // where the pavement is seen at a flat angle. accent: another brick laid beside something, one by one fewer over
+  // `out` metres: { color, near: [[x, z, X, Z, radius], ...], out }, each `near` a round-ended stretch of ground.
+  function bricks({ from = [.142, .116, .102], to = [.108, .094, .086], size = [.205, .103], turn = false, mix = null, joint = null, accent = null } = {}) {
+    const m = metal(0xffffff, .92, 0), v = a => `vec3(${a.map(n => n.toFixed(3)).join(",")})`, plain = !mix && !joint && !accent;
+    let sum = 0; const total = mix?.reduce((t, k) => t + k[3], 0), kinds = mix?.map((k, i) => (i < mix.length - 1 ? `kind<${((sum += k[3]) / total).toFixed(4)}?` : "") + v(k.slice(0, 3))).join(":");
+    const laid = accent && `vec2 on=(vec2(id.x+.5-.5*mod(row,2.),row+.5)*S)${turn ? ".yx" : ""};float off=1e3;
+      ${accent.near.map(([x, z, X, Z, wide]) => `off=min(off,hrFrom(on,${[x, z, X, Z].map(n => n.toFixed(3)).join(",")})-${wide.toFixed(3)});`).join("")}
+      if(hrH(id+60.)<.97-.97*smoothstep(0.,${(accent.out ?? 1).toFixed(3)},off))c=${v(accent.color)}*(.84+.32*hrH(id+61.))*(.90+.2*hrV(s*vec2(.7,.5)));`;
+    hk.shader(m, `hk-bricks-${from}-${to}-${size}-${turn}-${phase}${plain ? "" : "|" + JSON.stringify([mix, joint, accent])}`, HOLD + `
       vec2 S=vec2(${size.map(n => n.toFixed(3)).join(",")}),b=w${turn ? ".yx" : ""},g=b/S;float row=floor(g.y);g.x+=mod(row,2.)*.5;
       vec2 id=vec2(floor(g.x),row),f=fract(g),d=min(f,1.-f)*S,s=b+${phase};
-      vec3 c=mix(${v(from)},${v(to)},hrH(id))*(.80+.40*hrV(s*vec2(.7,.5)))*(.94+.12*hrH(id+40.));
+      ${mix ? `float kind=hrH(id);vec3 c=(${kinds})` : `vec3 c=mix(${v(from)},${v(to)},hrH(id))`}*(.80+.40*hrV(s*vec2(.7,.5)))*(.94+.12*hrH(id+40.));${accent ? "\n      " + laid : ""}
       c*=1.+near*(.30*(hrV(s*90.)-.5)+.12*(hrH(floor(s*300.))-.5));
-      c=mix(c,vec3(.10,.095,.09),hrLine(min(d.x,d.y),.006,fw)*.8);
+      ${joint ? `vec2 fb=max(fwidth(b)*.7,vec2(1e-4));c=mix(c,${v(joint.color ?? [.1, .095, .09])},max(hrLine(d.x,${(joint.width ?? .006).toFixed(4)},fb.x),hrLine(d.y,${(joint.width ?? .006).toFixed(4)},fb.y))*.85);` : "c=mix(c,vec3(.10,.095,.09),hrLine(min(d.x,d.y),.006,fw)*.8);"}
       // Old chewing gum, and trench repairs laid in newer bricks.
       c*=1.-.35*step(.986,hrH(floor(s*6.)))*(1.-smoothstep(.02,.045,length(fract(s*6.)-.5)/6.))*near;
       c=mix(c,c*vec3(1.22,.93,.86),step(.93,hrH(floor(s/vec2(2.6,1.9))+11.))*.8);
       c*=.86+.18*hrV(s*2.3+7.);
-      outgoingLight=c*lum0;`, {}, LINE);
+      outgoingLight=c*lum0;`, {}, accent ? LINE + "float hrFrom(vec2 p,float x,float z,float X,float Z){vec2 a=p-vec2(x,z),b=vec2(X-x,Z-z);return length(a-b*clamp(dot(a,b)/max(dot(b,b),1e-6),0.,1.));}" : LINE);
     return m;
   }
 

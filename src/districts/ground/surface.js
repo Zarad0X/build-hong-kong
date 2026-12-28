@@ -114,7 +114,7 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
 
   // ---- One material: colour, roughness and marks by kind, all in metres. ----
   const eye=new T.Vector3(),uniforms={hkEye:{value:eye},hkBox:{value:new T.Vector4(...box)},hkFade:{value:fade},hkIn:{value:1}};
-  const HK_FAR=`float hkFar(){vec2 d=min(vAt.xz-hkBox.xy,hkBox.zw-vAt.xz);float a=smoothstep(0.,hkFade,min(d.x,d.y))*hkIn;return a<=0.?0.:a>=1.?1.:clamp(a+(fract(52.983*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))))-.5)*.24,0.,1.);}`;
+  const HK_FAR=`float hkSea=1.;float hkFar(){vec2 d=min(vAt.xz-hkBox.xy,hkBox.zw-vAt.xz);float a=smoothstep(0.,hkFade,min(d.x,d.y))*hkIn*hkSea;return a<=0.?0.:a>=1.?1.:clamp(a+(fract(52.983*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))))-.5)*.24,0.,1.);}`;
   function material(solid){
     const m=new T.MeshStandardMaterial({color:"#ffffff",roughness:.95,metalness:0,depthWrite:solid,side:T.DoubleSide,
       // The edges fade by covering fewer samples of a pixel, not by blending: where pieces overlap, the last one
@@ -176,7 +176,7 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
         }
         ${HK_FAR}
         `+s.fragmentShader
-        .replace("#include <color_fragment>","#include <color_fragment>\nfloat hkRough;vec3 hkBump;diffuseColor.rgb=ground(hkRough,hkBump);"+"diffuseColor.a=hkFar();if(diffuseColor.a<.02)discard;")
+        .replace("#include <color_fragment>","#include <color_fragment>\nfloat hkRough;vec3 hkBump;diffuseColor.rgb=ground(hkRough,hkBump);"+"\n// Far out the harbour is the map's own water, without the edge of this surface in it.\nhkSea=vKind.x<.5?smoothstep(2.4,.7,length(fwidth(vAt.xz))):1.;diffuseColor.a=hkFar();if(diffuseColor.a<.02)discard;")
         .replace("#include <roughnessmap_fragment>","float roughnessFactor=hkRough;")
         .replace("#include <normal_fragment_maps>","normal=normalize((viewMatrix*vec4(normalize(vec3(0.,1.,0.)+hkBump),0.)).xyz);")
         .replace("#include <opaque_fragment>",`if(vKind.x<.5){ // the sky in the water

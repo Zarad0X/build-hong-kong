@@ -15,3 +15,5 @@ window.HK_STREETS=[
       "districts/ground/blocks.js","districts/ground/jervois-blocks.js",
       "districts/ground/fronts.js","districts/ground/jervois-fronts.js"]},
 ];
+// The ordinary city from afar, fetched once the opening view stands.
+window.HK_FAR_SCRIPTS=["districts/ground/far-city.js"];

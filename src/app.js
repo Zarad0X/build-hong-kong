@@ -329,10 +329,15 @@
     // A landmark stands still once it is made: where its thousands of parts are is worked out once, here, and those
     // with a `tick` (the hands of a clock) again after it, in boc-map-lod.js. When all of it is out of sight three.js
     // is not even asked to look through its parts.
-    const standing=[],sight=new T.Frustum(),hidden=[];
+    const standing=[],sight=new T.Frustum(),hidden=[],extent=new T.Box3();
     function still(model){
       model.updateMatrixWorld(true);model.matrixWorldAutoUpdate=false;
       standing.push({model,bounds:new T.Box3().setFromObject(model).expandByScalar(5)});
+      // Solid parts wholly above the ground go before the street, which then need not be worked out behind them.
+      model.traverse(part=>{
+        if(!part.isMesh||part.renderOrder||[].concat(part.material).some(m=>m.transparent||!m.depthWrite||!m.depthTest||m.blending!==T.NormalBlending))return;
+        if(extent.copy(part.boundingBox??part.geometry.boundingBox).applyMatrix4(part.matrixWorld).min.y>.4)part.userData.overGround=true;
+      });
     }
     function hideUnseen(projection){
       sight.setFromProjectionMatrix(projection);
@@ -873,9 +878,11 @@
       renderingMode:"3d",
       onAdd(host,gl){
         renderer=new T.WebGLRenderer({canvas:host.getCanvas(),context:gl,antialias:true});
-        // Solid things are drawn program by program, and then as three.js would: material by material, the nearest first.
+        // Solid things are drawn program by program, and then as three.js would: material by material, the nearest first;
+        // before them all, what stands wholly over the ground.
         const programs=[],programOf=({material})=>programs[material.id]??=renderer.properties.get(material).currentProgram?.id;
-        renderer.setOpaqueSort((a,b)=>a.groupOrder-b.groupOrder||a.renderOrder-b.renderOrder||(programOf(a)??0)-(programOf(b)??0)||a.material.id-b.material.id||a.z-b.z||a.id-b.id);
+        const low=({object})=>object.userData.overGround?0:1;
+        renderer.setOpaqueSort((a,b)=>a.groupOrder-b.groupOrder||low(a)-low(b)||a.renderOrder-b.renderOrder||(programOf(a)??0)-(programOf(b)??0)||a.material.id-b.material.id||a.z-b.z||a.id-b.id);
         renderer.autoClear=false;
         // Asking the graphics card for the log of every shader costs a third of a second. The tools and `npm start` do.
         renderer.debug.checkShaderErrors=!window.HK_PACKED;
@@ -914,6 +921,7 @@
         clearTimeout(resting);resting=setTimeout(lookAhead,500);
         rendered=true;
         renderer.resetState();
+        renderer.clearStencil();   // the map's own marks; the street makes its own (surface.js)
         upload();
         hideUnseen(camera.projectionMatrix);
         renderer.render(scene,camera);

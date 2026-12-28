@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import vm from "node:vm";
 import {atlasContext} from "./sandbox.mjs";
+import {sharedUnkept} from "./landmark-checks.mjs";
 
 const run=async code=>JSON.parse(await vm.runInContext(`(()=>{const T=THREE,none=()=>false;return JSON.stringify((()=>{${code}})());})()`,await atlasContext()));
 
@@ -36,4 +37,15 @@ test("a pane seen from both sides wears one material for each, and single and in
     return {sides:a.material.map(m=>m.side),follow:a.material.map(m=>m.opacity),groups:a.geometry.groups.length,shared:a.geometry.attributes.position===box.attributes.position,
       box:b.geometry===box&&box.groups.length,apart:b.material!==c.material,again:first[0]===a.material&&first[1]===c.material,of:HK_WEAR.of(a)===pane&&HK_WEAR.of(c)===wall};`);
   assert.deepEqual(made,{sides:[1,0],follow:[.7,.7],groups:2,shared:true,box:6,apart:true,again:true,of:true});
+});
+
+test("a picture used again by the next model has to be noted in HK_KEPT",async()=>{
+  const ctx=await atlasContext(),T=ctx.THREE;
+  const picture=()=>{const t=new T.DataTexture(new Uint8Array(4),1,1);return t;};
+  const model=map=>new T.Mesh(new T.BoxGeometry(),new T.MeshBasicMaterial({name:"sign",map}));
+  const once=picture(),twice=picture();
+  assert.deepEqual(sharedUnkept(ctx,[model(once),model(picture())]),[]);
+  assert.deepEqual(sharedUnkept(ctx,[model(twice),model(twice.clone())]),["sign"]);
+  ctx.HK_KEPT.keep(new (vm.runInContext("Map",ctx))([["sign",twice]]));
+  assert.deepEqual(sharedUnkept(ctx,[model(twice),model(twice.clone())]),[]);
 });

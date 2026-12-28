@@ -6,43 +6,44 @@
 //   -X faces 103.25° ESE (sloping Wan Chai Gap Road east flank).
 window.buildOldWanChaiPostOffice = detail => {
   const kit = window.makeLandmarkParts("old-wc-post", detail);
-  const { T, far, hk, pi, glass, metal, mat, box, tube, beam, slab, edge, tree, body, base, roof, ground, done } = kit;
+  const { T, far, hk, pi, glass, metal, mat, box, tube, beam, slab, edge, body, base, roof, ground, done } = kit;
+  const atlas = detail === "mapExterior";
 
-  // Palette calibrated to 2008–2025 AMO & Wikimedia Commons daylight photos:
-  // warm cream-white lime stucco, dark charcoal dado & gable coping, coursed grey-buff HK granite
-  // retaining plinth, heritage colonial sage/teal-green timber doors & louvered shutters,
-  // dark charcoal-brown Chinese pan-and-roll clay roof tiles, dark Chinese green-brick (青磚) garden wall.
-  const stucco = mat(0xefece4, .85, .02);
-  const stuccoTrim = mat(0xf6f3ec, .78, .02);
-  const stuccoShade = mat(0xdbd6ca, .88, .02);
-  const darkDado = mat(0x282b2e, .86, .04);
-  const copingDark = mat(0x26292c, .76, .06);
-  const graniteWall = mat(0x9b9282, .91, .02);
-  const graniteCoping = mat(0xb2aa9a, .86, .02);
-  const sageGreen = mat(0x2c7a62, .56, .08);
-  const sageRail = mat(0x3a826b, .48, .22);
-  const clayTile = mat(0x37302c, .80, .06);
-  const clayRidge = mat(0x2b2624, .76, .06);
-  const greenBrick = mat(0x4f5652, .92, .02);
-  const concreteRetain = mat(0xc4beb2, .90, .02);
-  const quarryTile = mat(0xa85f46, .82, .02);
-  const brickSidewalk = mat(0xb36c57, .90, .01);
-  const roadConcrete = mat(0x8e8d87, .92, .01);
-  const gapRoadPave = mat(0x9b9588, .92, .01);
-  const kerbStone = mat(0xa8a49a, .88, .02);
-  const darkIron = mat(0x2d3236, .52, .38);
-  const galvSteel = metal(0xb6bcc0, .42);
-  const innerTimber = mat(0x8a5832, .68, .04);
-  const innerWall = mat(0xece6d8, .88, .02);
-  const darkRafter = mat(0x1f3a2c, .78, .04);
-  const warmGlow = mat(0xfae2aa, .35, 0, { emissive: 0xf4be62, emissiveIntensity: .55 });
+  // Palette calibrated to 2019–2025 Wikimedia Commons daylight photos (56.jpg, 15.jpg, 09.jpg, 12.jpg, 46.jpg):
+  // soft weathered warm-grey lime stucco (56.jpg #aaa096), matte charcoal dado & gable coping, cool dark weathered
+  // grey-brown rough-chiselled HK ashlar granite plinth (56.jpg #685a4e), desaturated pine-green exterior shutters
+  // & softer sage courtyard doors, charcoal clay tiles, antique warm-grey Cantonese green-brick (青磚), dusty terracotta tiles.
+  const stucco = mat(0xc6c0b5, .93, .02);
+  const stuccoTrim = mat(0xd1cbc0, .88, .02);
+  const stuccoShade = mat(0xb5afa3, .92, .02);
+  const darkDado = mat(0x34383b, .87, .04);
+  const copingDark = mat(0x2d3135, .78, .06);
+  const graniteWall = mat(0x6d645b, .93, .02);
+  const graniteCoping = mat(0x787066, .88, .02);
+  const sageGreen = mat(0x3e6b5c, .56, .05);
+  const sageRail = mat(0x4b7466, .48, .20);
+  const clayTile = mat(0x32302e, .76, .08);
+  const clayRib = mat(0xffffff, .60, .10); // tinted per-instance via setColorAt to warm charcoal-umber/slate clay tiles
+  const clayRidge = mat(0x272627, .74, .08);
+  const greenBrick = mat(0x757065, .94, .02);
+  const upperTerraceStone = mat(0x525452, .92, .02);
+  const concreteRetain = mat(0xa8a397, .92, .02);
+  const quarryTile = mat(0x9f7460, .90, .01);
+  const brickSidewalk = mat(far ? 0x2c201e : 0x4e352e, .92, .01);
+  const roadConcrete = mat(far ? 0x152027 : 0x24282b, .94, .01);
+  const gapRoadPave = mat(far ? 0x19232a : 0x2b2f32, .93, .01);
+  const kerbStone = mat(far ? 0x3b4145 : 0x6d6c66, .89, .02);
+  const darkIron = mat(0x2b3034, .50, .42);
+  const galvSteel = metal(0xa8afb3, .36);
+  const innerTimber = mat(0xb2743c, .32, .04);
+  const innerWall = mat(0xece4d4, .88, .02);
+  const darkRafter = mat(0x243b30, .78, .04);
+  const warmGlow = mat(0xfae2aa, .35, 0, { emissive: 0xf4be62, emissiveIntensity: .65 });
   const nightGlowMat = mat(0xfce3a6, .35, 0, { emissive: 0xffc65c, emissiveIntensity: 0.0 });
-  const winGlass = glass("windows", 0x24343c, .18, 6, 2.5);
-  const canopyGlass = glass("canopy", 0x7ea59d, .14, 4, 2.5);
-  winGlass.transparent = true; winGlass.opacity = 0.30; winGlass.depthWrite = false;
-  canopyGlass.transparent = true; canopyGlass.opacity = 0.44; canopyGlass.depthWrite = false;
-
-  hk.masonry(graniteWall, 0.85, 0.42, 1);
+  const winGlass = glass("windows", 0x38525d, .08, 6, 2.5);
+  const canopyGlass = glass("canopy", 0x6f9d97, .08, 4, 2.5);
+  winGlass.transparent = true; winGlass.opacity = 0.44; winGlass.depthWrite = false;
+  canopyGlass.transparent = true; canopyGlass.opacity = 0.50; canopyGlass.depthWrite = false;
 
   // Calibrated vertical elevations (metres above QRE sidewalk Y = 0.00):
   const Y = {
@@ -50,8 +51,8 @@ window.buildOldWanChaiPostOffice = detail => {
     sidewalk: 0.00,
     plinthTop: 1.92,
     deck: 2.12,        // terrace deck, interior floor, courtyard quarry-tile level
-    dadoTop: 2.60,     // crisp charcoal painted dado band top
-    winSillW: 3.63,    // West Wing front shuttered window sills (calibrated to 2025 photo overlay)
+    dadoTop: 2.60,     // weathered charcoal painted dado band top
+    winSillW: 3.52,    // West Wing front shuttered window sills (calibrated to Jun 2025 56.jpg)
     winSillE: 3.12,    // East Flank tall casement window sills
     doorTop: 4.90,     // North front entrance arch crown
     eaves: 5.55,       // stucco eaves cornice base
@@ -61,10 +62,6 @@ window.buildOldWanChaiPostOffice = detail => {
   };
 
   // Exact OSM way/184798462 footprint dimensions (heading 193.25°):
-  // Long Wing (East, along Wan Chai Gap Rd): X in [-3.65, +1.95] at N gable (5.60 m),
-  //   continuing south X in [-3.65, +1.65] (5.30 m) down to Z = -10.45 (18.30 m total length).
-  // West Wing (Short, along Queen's Road East): X in [+1.95, +7.65] (5.70 m exposed),
-  //   Z in [+3.75, +7.35] (3.60 m deep, set back 0.50 m behind North Gable front Z = +7.85).
   const EX0 = -3.65, EX1_N = 1.95, EX1_S = 1.65;
   const EZ_N = 7.85, EZ_MID = 3.75, EZ_S = -10.45;
   const WX0 = 1.65, WX1 = 7.65, WZ_N = 7.35, WZ_S = 3.75;
@@ -73,19 +70,21 @@ window.buildOldWanChaiPostOffice = detail => {
   const W_CZ = (WZ_S + WZ_N) / 2;   // +5.55 (West Wing ridge centerline)
 
   // Slope of Wan Chai Gap Road rising southward along East flank (X <= -3.65):
-  // Y = 0.00 at Z >= +8.6 -> Y = 2.68 at Z = -10.8 (13.8% grade matching amo_DM040_1 & 5)
+  // Y = -0.15 at QRE junction (Z >= 9.0) rising smoothly along 13.8% grade to Y = 2.68 at Z = -10.8
   function gapY(z) {
-    if (z >= 8.6) return 0.0;
-    const t = Math.min(1.0, Math.max(0.0, (8.6 - z) / 19.4));
-    return t * 2.68;
+    if (z >= 9.0) return Y.road;
+    const t = Math.max(0.0, (9.0 - z) / 19.8);
+    return Y.road + t * (2.68 - Y.road);
   }
 
   // Close-detail helper (only mounted in mapExterior & viewer; ZERO distant leakage!)
   const fine = far ? null : window.oldWcPostDetails(kit, {
+    atlas, detail,
     stucco, stuccoTrim, stuccoShade, darkDado, copingDark, graniteWall, graniteCoping,
-    sageGreen, sageRail, clayTile, clayRidge, greenBrick, concreteRetain, quarryTile,
-    brickSidewalk, roadConcrete, gapRoadPave, kerbStone, darkIron, galvSteel,
-    innerTimber, innerWall, darkRafter, warmGlow, nightGlowMat, winGlass, canopyGlass,
+    sageGreen, sageRail, clayTile, clayRib, clayRidge, greenBrick, upperTerraceStone,
+    concreteRetain, quarryTile, brickSidewalk, roadConcrete, gapRoadPave, kerbStone,
+    darkIron, galvSteel, innerTimber, innerWall, darkRafter, warmGlow, nightGlowMat,
+    winGlass, canopyGlass,
     Y, EX0, EX1_N, EX1_S, EZ_N, EZ_MID, EZ_S, WX0, WX1, WZ_N, WZ_S, N_CX, S_CX, W_CZ, gapY
   });
 
@@ -99,65 +98,91 @@ window.buildOldWanChaiPostOffice = detail => {
       : new T.BoxGeometry(len, thick, span);
     const m = new T.Mesh(geo, material);
     m.position.set(mx, my, mz);
-    if (axis === "z") {
-      m.rotation.z = Math.atan2(dy, dx);
-    } else {
-      m.rotation.x = -Math.atan2(dy, dz);
-    }
+    if (axis === "z") m.rotation.z = Math.atan2(dy, dx);
+    else m.rotation.x = -Math.atan2(dy, dz);
     m.castShadow = m.receiveShadow = true;
     parent.add(m);
     return m;
   }
 
-  // Helper: build crisp Chinese barrel clay tile ribs along a pitched roof slope (close view)
-  function addTileRibs(parent, xEave, yEave, zEave, xRidge, yRidge, zRidge, len, axis, spacing = 0.22) {
+  // Helper: authentic weathered charcoal-umber / slate-grey Cantonese double-barrel clay tile cover ribs
+  // PLUS circular decorative eave-end tiles (瓦當) along every eaves edge (calibrated to 56.jpg, 15.jpg, 09.jpg!)
+  function addTileRibs(parent, xEave, yEave, zEave, xRidge, yRidge, zRidge, len, axis, spacing = 0.22, seed = 1915) {
     if (far) return;
     const dx = xRidge - xEave, dy = yRidge - yEave, dz = zRidge - zEave;
     const span = Math.hypot(dx, dy, dz) + 0.08;
-    const ribGeo = new T.CylinderGeometry(0.044, 0.044, span, 6, 1, false);
+    const ribGeo = new T.CylinderGeometry(0.048, 0.050, span, 6, 1, false);
     const n = Math.max(4, Math.floor(len / spacing));
-    const im = new T.InstancedMesh(ribGeo, clayTile, n + 1);
+    const im = new T.InstancedMesh(ribGeo, clayRib, n + 1);
     const dummy = new T.Object3D();
-    const mx = (xEave + xRidge) / 2, my = (yEave + yRidge) / 2 + 0.078, mz = (zEave + zRidge) / 2;
+    const c = new T.Color();
+    const r = hk.rng(seed);
+    // Authentic weathered charcoal-umber / dark brown-grey / slate Cantonese double-barrel clay tiles (56.jpg, 15.jpg, 09.jpg!)
+    const palette = [0x2e2d2d, 0x3d3632, 0x484039, 0x33363b, 0x4e453d, 0x3b3836, 0x303338, 0x544b42];
+    const mx = (xEave + xRidge) / 2, my = (yEave + yRidge) / 2 + 0.080, mz = (zEave + zRidge) / 2;
+    // Circular Cantonese eave-end medallions (瓦當) capping the outer tip of each barrel rib (56.jpg, 09.jpg!)
+    const wadangGeo = new T.CylinderGeometry(0.058, 0.058, 0.028, 8);
+    const wadangIm = new T.InstancedMesh(wadangGeo, clayRib, n + 1);
+    const eaveSlope = axis === "z" ? Math.atan2(dy, dx) : Math.atan2(dy, dz);
     for (let i = 0; i <= n; i++) {
       const off = -len / 2 + (len * i) / n;
       if (axis === "z") {
         dummy.position.set(mx, my, mz + off);
-        dummy.rotation.set(0, 0, Math.atan2(dy, dx) - pi / 2);
+        dummy.rotation.set(0, 0, eaveSlope - pi / 2);
       } else {
         dummy.position.set(mx + off, my, mz);
-        dummy.rotation.set(pi / 2 - Math.atan2(dy, dz), 0, 0);
+        dummy.rotation.set(pi / 2 - eaveSlope, 0, 0);
       }
       dummy.updateMatrix();
       im.setMatrixAt(i, dummy.matrix);
+      c.setHex(palette[Math.floor(r() * palette.length)]);
+      c.multiplyScalar(0.90 + r() * 0.24);
+      im.setColorAt(i, c);
+      // Place circular eave-end tile (瓦當) facing outward right at the eaves drip tip
+      if (axis === "z") {
+        const sgn = xEave < xRidge ? -1 : 1;
+        dummy.position.set(xEave + sgn * 0.03, yEave + 0.088, zEave + off);
+        dummy.rotation.set(0, 0, pi / 2);
+      } else {
+        const sgn = zEave < zRidge ? -1 : 1;
+        dummy.position.set(xEave + off, yEave + 0.088, zEave + sgn * 0.03);
+        dummy.rotation.set(pi / 2, 0, 0);
+      }
+      dummy.updateMatrix();
+      wadangIm.setMatrixAt(i, dummy.matrix);
+      wadangIm.setColorAt(i, c.clone().multiplyScalar(1.18));
     }
     im.castShadow = im.receiveShadow = true;
+    wadangIm.castShadow = wadangIm.receiveShadow = true;
     parent.add(im);
+    parent.add(wadangIm);
   }
 
   // ============================================================================
-  // 1. ASHLAR GRANITE RETAINING PLINTH, BLACK DADO BAND & MAIN L-SHAPED MASSING
+  // 1. ASHLAR GRANITE RETAINING PLINTH, CHARCOAL DADO BAND & MAIN L-SHAPED MASSING
   // ============================================================================
-  // L-shaped granite retaining basement (Y = -0.20..1.92) + projecting coping (1.92..2.12)
   const bldgPoly = [
     [EX0, EZ_N], [EX1_N, EZ_N], [EX1_N, WZ_N], [WX1, WZ_N],
     [WX1, WZ_S], [EX1_S, EZ_MID], [EX1_S, EZ_S], [EX0, EZ_S]
   ];
-  slab(base, graniteWall, bldgPoly, -0.20, Y.plinthTop + 0.20);
-  // Projecting dressed granite coping ledge (+0.08 m overhang on outer faces)
-  const copingPoly = [
-    [EX0 - 0.08, EZ_N + 0.08], [EX1_N + 0.08, EZ_N + 0.08], [EX1_N + 0.08, WZ_N + 0.08],
-    [WX1 + 0.08, WZ_N + 0.08], [WX1 + 0.08, WZ_S - 0.06], [EX1_S + 0.06, EZ_MID - 0.06],
-    [EX1_S + 0.06, EZ_S - 0.08], [EX0 - 0.08, EZ_S - 0.08]
+  slab(base, graniteWall, bldgPoly, -0.22, Y.plinthTop + 0.21);
+  // Two-step projecting dressed granite plinth coping cornice (Y = 1.92..2.12, matching 56.jpg & 15.jpg!)
+  const bedCopingPoly = [
+    [EX0 - 0.05, EZ_N + 0.05], [EX1_N + 0.05, EZ_N + 0.05], [EX1_N + 0.05, WZ_N + 0.05],
+    [WX1 + 0.05, WZ_N + 0.05], [WX1 + 0.05, WZ_S - 0.04], [EX1_S + 0.04, EZ_MID - 0.04],
+    [EX1_S + 0.04, EZ_S - 0.05], [EX0 - 0.05, EZ_S - 0.05]
   ];
-  slab(base, graniteCoping, copingPoly, Y.plinthTop, Y.deck - Y.plinthTop);
+  const topCopingPoly = [
+    [EX0 - 0.10, EZ_N + 0.10], [EX1_N + 0.10, EZ_N + 0.10], [EX1_N + 0.10, WZ_N + 0.10],
+    [WX1 + 0.10, WZ_N + 0.10], [WX1 + 0.10, WZ_S - 0.06], [EX1_S + 0.06, EZ_MID - 0.06],
+    [EX1_S + 0.06, EZ_S - 0.08], [EX0 - 0.10, EZ_S - 0.08]
+  ];
+  slab(base, graniteCoping, bedCopingPoly, Y.plinthTop, 0.07);
+  slab(base, graniteCoping, topCopingPoly, Y.plinthTop + 0.07, Y.deck - (Y.plinthTop + 0.07));
 
-  // Continuous dark charcoal painted dado band (Y = 2.12..2.60 m) wrapping outer walls
-  // Leave recessed door openings cut out cleanly in close mode!
   const wallT = 0.36;
-  const hMain = Y.eaves - Y.dadoTop; // 2.95 m cream-white stucco wall above dado
+  const hMain = Y.eaves - Y.dadoTop; // 2.95 m cream-white lime stucco above dado
 
-  // Helper: wall segment with dado band (2.12..2.60) + white stucco (2.60..5.55)
   function wallSeg(x0, z0, x1, z1, yBot = Y.deck, yTop = Y.eaves, thick = wallT) {
     const e = edge([x0, z0], [x1, z1]);
     if (yBot < Y.dadoTop) {
@@ -172,108 +197,92 @@ window.buildOldWanChaiPostOffice = detail => {
   }
 
   if (far) {
-    // Lightweight distant "map" shell: watertight L-shaped volume with black dado & white walls
+    // Lightweight distant "map" shell: watertight L-shaped volume with charcoal dado & warm lime stucco
     slab(body, darkDado, bldgPoly, Y.deck, Y.dadoTop - Y.deck);
     slab(body, stucco, bldgPoly, Y.dadoTop, hMain);
   } else {
     // Full hollow exterior walls with REAL recessed door & window openings so interior is visible!
-    // Interior timber floor slab (Y = 2.14 m) & interior ceiling soffit
-    slab(body, innerTimber, [
+    const innerPoly = [
       [EX0 + 0.25, EZ_N - 0.25], [EX1_N - 0.25, EZ_N - 0.25], [EX1_N - 0.25, WZ_N - 0.25],
       [WX1 - 0.25, WZ_N - 0.25], [WX1 - 0.25, WZ_S + 0.25], [EX1_S - 0.25, EZ_MID + 0.25],
       [EX1_S - 0.25, EZ_S + 0.25], [EX0 + 0.25, EZ_S + 0.25]
-    ], Y.deck - 0.04, 0.08);
+    ];
+    slab(body, innerTimber, innerPoly, Y.deck - 0.04, 0.08);
+    // Solid interior plaster ceiling at Y = 5.42 so roof/sky never creates diagonal glitches behind transoms (56.jpg!)
+    slab(body, innerWall, innerPoly, Y.eaves - 0.14, 0.12);
 
-    // --- A. NORTH GABLE FRONT WALL (Z = EZ_N = +7.85, X from EX0=-3.65 to EX1_N=+1.95) ---
-    // Entrance doorway opening: X in [-1.38, -0.32] (1.06 m wide), Y in [2.12, 4.90]
+    // --- A. NORTH GABLE FRONT WALL (Z = EZ_N = +7.85) ---
     wallSeg(EX0, EZ_N, -1.38, EZ_N);
     wallSeg(-0.32, EZ_N, EX1_N, EZ_N);
-    // Spandrel above doorway (Y = 4.90..5.55)
     box(body, stucco, N_CX, (Y.doorTop + Y.eaves) / 2, EZ_N - wallT / 2, 1.12, Y.eaves - Y.doorTop, wallT);
-    // Step-back return cheek where North Gable juts 0.50 m ahead of West Wing (X = +1.95, Z = +7.35..+7.85)
     box(body, darkDado, EX1_N - 0.14, (Y.deck + Y.dadoTop) / 2, (WZ_N + EZ_N) / 2, 0.28, Y.dadoTop - Y.deck, EZ_N - WZ_N);
     box(body, stucco, EX1_N - 0.14, (Y.dadoTop + Y.eaves) / 2, (WZ_N + EZ_N) / 2, 0.28, hMain, EZ_N - WZ_N);
 
-    // --- B. WEST WING FRONT WALL (Z = WZ_N = +7.35, X from +1.95 to +7.65) ---
-    // Two recessed shuttered windows at X = +3.08 and X = +5.86 (opening width 0.92 m, Y = 3.58..4.68)
-    // Solid continuous dado & lower wall below sills (Y = 2.12..3.58) and header above (Y = 4.68..5.55)
+    // --- B. WEST WING FRONT WALL (Z = WZ_N = +7.35, taller/wider windows calibrated to 56.jpg!) ---
     box(body, darkDado, (EX1_N + WX1) / 2, (Y.deck + Y.dadoTop) / 2, WZ_N - wallT / 2, WX1 - EX1_N, Y.dadoTop - Y.deck, wallT);
     box(body, stucco, (EX1_N + WX1) / 2, (Y.dadoTop + Y.winSillW) / 2, WZ_N - wallT / 2, WX1 - EX1_N, Y.winSillW - Y.dadoTop, wallT);
-    box(body, stucco, (EX1_N + WX1) / 2, (4.68 + Y.eaves) / 2, WZ_N - wallT / 2, WX1 - EX1_N, Y.eaves - 4.68, wallT);
-    // Piers between windows (Y = 3.58..4.68)
-    for (const [xa, xb] of [[EX1_N, 2.62], [3.54, 5.40], [6.32, WX1]]) {
-      box(body, stucco, (xa + xb) / 2, (Y.winSillW + 4.68) / 2, WZ_N - wallT / 2, xb - xa, 4.68 - Y.winSillW, wallT);
+    box(body, stucco, (EX1_N + WX1) / 2, (4.70 + Y.eaves) / 2, WZ_N - wallT / 2, WX1 - EX1_N, Y.eaves - 4.70, wallT);
+    for (const [xa, xb] of [[EX1_N, 2.56], [3.60, 5.34], [6.38, WX1]]) {
+      box(body, stucco, (xa + xb) / 2, (Y.winSillW + 4.70) / 2, WZ_N - wallT / 2, xb - xa, 4.70 - Y.winSillW, wallT);
     }
 
-    // --- C. WEST GABLE END WALL (X = WX1 = +7.65, Z from +3.75 to +7.35) ---
+    // --- C. WEST GABLE END WALL (X = WX1 = +7.65) ---
     box(body, darkDado, WX1 - wallT / 2, (Y.deck + Y.dadoTop) / 2, W_CZ, wallT, Y.dadoTop - Y.deck, WZ_N - WZ_S);
     box(body, stucco, WX1 - wallT / 2, (Y.dadoTop + Y.eaves) / 2, W_CZ, wallT, hMain, WZ_N - WZ_S);
 
-    // --- D. SOUTH COURTYARD WALL OF WEST WING (Z = WZ_S = +3.75, X from +1.65 to +7.65) ---
-    // Two Staff Only doors at X = +3.05 and X = +5.35 (opening width 0.96 m, Y = 2.12..4.34)
+    // --- D. SOUTH COURTYARD WALL OF WEST WING (Z = WZ_S = +3.75) ---
     for (const [xa, xb] of [[WX0, 2.57], [3.53, 4.87], [5.83, WX1]]) {
       box(body, darkDado, (xa + xb) / 2, (Y.deck + Y.dadoTop) / 2, WZ_S + wallT / 2, xb - xa, Y.dadoTop - Y.deck, wallT);
       box(body, stucco, (xa + xb) / 2, (Y.dadoTop + Y.eaves) / 2, WZ_S + wallT / 2, xb - xa, hMain, wallT);
     }
     box(body, stucco, (WX0 + WX1) / 2, (4.34 + Y.eaves) / 2, WZ_S + wallT / 2, WX1 - WX0, Y.eaves - 4.34, wallT);
 
-    // --- E. EAST FLANK WALL ALONG WAN CHAI GAP ROAD (X = EX0 = -3.65, Z from -10.45 to +7.85) ---
-    // Openings from North to South:
-    //   Win 1: Z in [+3.93, +4.97] (center +4.45, w=1.04, Y=3.12..4.68)
-    //   Win 2: Z in [-1.17, -0.13] (center -0.65, w=1.04, Y=3.12..4.68)
-    //   Side Trellis Door: Z in [-6.02, -4.88] (center -5.45, w=1.14, Y=2.12..4.62)
-    // Continuous dado except side door cutout:
+    // --- E. EAST FLANK WALL ALONG WAN CHAI GAP ROAD (X = EX0 = -3.65) ---
     box(body, darkDado, EX0 + wallT / 2, (Y.deck + Y.dadoTop) / 2, (-4.88 + EZ_N) / 2, wallT, Y.dadoTop - Y.deck, EZ_N - (-4.88));
     box(body, darkDado, EX0 + wallT / 2, (Y.deck + Y.dadoTop) / 2, (EZ_S + (-6.02)) / 2, wallT, Y.dadoTop - Y.deck, -6.02 - EZ_S);
-    // Lower wall under windows (Y = 2.60..3.12) north of side door:
     box(body, stucco, EX0 + wallT / 2, (Y.dadoTop + Y.winSillE) / 2, (-4.88 + EZ_N) / 2, wallT, Y.winSillE - Y.dadoTop, EZ_N - (-4.88));
-    // Full height stucco header above all openings (Y = 4.68..5.55):
     box(body, stucco, EX0 + wallT / 2, (4.68 + Y.eaves) / 2, (EZ_S + EZ_N) / 2, wallT, Y.eaves - 4.68, EZ_N - EZ_S);
-    // Full-height stucco piers between openings:
     for (const [za, zb] of [[4.97, EZ_N], [-0.13, 3.93], [-4.88, -1.17], [EZ_S, -6.02]]) {
       const y0 = za < -5.5 ? Y.dadoTop : Y.winSillE;
       box(body, stucco, EX0 + wallT / 2, (y0 + 4.68) / 2, (za + zb) / 2, wallT, 4.68 - y0, zb - za);
     }
 
-    // --- F. WEST COURTYARD WALL OF LONG WING (X = EX1_S = +1.65, Z from -10.45 to +3.75) ---
-    // Openings:
-    //   Courtyard Window: Z in [-0.02, +1.08] (center +0.53, w=1.10, Y=3.05..4.45)
-    //   Rear Public Double Entrance Door: Z in [-6.08, -4.82] (center -5.45, w=1.26, Y=2.12..4.48)
-    box(body, darkDado, EX1_S - wallT / 2, (Y.deck + Y.dadoTop) / 2, (-4.82 + EZ_MID) / 2, wallT, Y.dadoTop - Y.deck, EZ_MID - (-4.82));
-    box(body, darkDado, EX1_S - wallT / 2, (Y.deck + Y.dadoTop) / 2, (EZ_S + (-6.08)) / 2, wallT, Y.dadoTop - Y.deck, -6.08 - EZ_S);
-    box(body, stucco, EX1_S - wallT / 2, (Y.dadoTop + 3.05) / 2, (-4.82 + EZ_MID) / 2, wallT, 3.05 - Y.dadoTop, EZ_MID - (-4.82));
-    box(body, stucco, EX1_S - wallT / 2, (4.48 + Y.eaves) / 2, (EZ_S + EZ_MID) / 2, wallT, Y.eaves - 4.48, EZ_MID - EZ_S);
-    for (const [za, zb] of [[1.08, EZ_MID], [-4.82, -0.02], [EZ_S, -6.08]]) {
-      const y0 = za < -5.5 ? Y.dadoTop : 3.05;
-      box(body, stucco, EX1_S - wallT / 2, (y0 + 4.48) / 2, (za + zb) / 2, wallT, 4.48 - y0, zb - za);
+    // --- F. WEST COURTYARD WALL OF LONG WING (X = EX1_S = +1.65) ---
+    // Courtyard window opening at Z=+0.53 spans Y=2.92..4.18 so segmental arch & voussoirs clear the canopy beam cleanly (09.jpg!)
+    box(body, darkDado, EX1_S - wallT / 2, (Y.deck + Y.dadoTop) / 2, (-4.80 + EZ_MID) / 2, wallT, Y.dadoTop - Y.deck, EZ_MID - (-4.80));
+    box(body, darkDado, EX1_S - wallT / 2, (Y.deck + Y.dadoTop) / 2, (EZ_S + (-6.10)) / 2, wallT, Y.dadoTop - Y.deck, -6.10 - EZ_S);
+    box(body, stucco, EX1_S - wallT / 2, (Y.dadoTop + 2.92) / 2, (-4.80 + EZ_MID) / 2, wallT, 2.92 - Y.dadoTop, EZ_MID - (-4.80));
+    box(body, stucco, EX1_S - wallT / 2, (4.18 + Y.eaves) / 2, (-4.80 + EZ_MID) / 2, wallT, Y.eaves - 4.18, EZ_MID - (-4.80));
+    box(body, stucco, EX1_S - wallT / 2, (4.48 + Y.eaves) / 2, (EZ_S + (-4.80)) / 2, wallT, Y.eaves - 4.48, -4.80 - EZ_S);
+    for (const [za, zb] of [[1.08, EZ_MID], [-4.80, -0.02], [EZ_S, -6.10]]) {
+      const y0 = za < -5.5 ? Y.dadoTop : 2.92;
+      const y1 = za < -5.5 ? 4.48 : 4.18;
+      box(body, stucco, EX1_S - wallT / 2, (y0 + y1) / 2, (za + zb) / 2, wallT, y1 - y0, zb - za);
     }
 
-    // --- G. SOUTH GABLE UPHILL WALL (Z = EZ_S = -10.45, X from -3.65 to +1.65) ---
+    // --- G. SOUTH GABLE UPHILL WALL (Z = EZ_S = -10.45) ---
     box(body, darkDado, S_CX, (Y.deck + Y.dadoTop) / 2, EZ_S + wallT / 2, EX1_S - EX0, Y.dadoTop - Y.deck, wallT);
     box(body, stucco, S_CX, (Y.dadoTop + Y.eaves) / 2, EZ_S + wallT / 2, EX1_S - EX0, hMain, wallT);
   }
 
-  // Moulded projecting white eaves cornice running continuously along side & front eaves (Y = 5.46..5.72)
-  // West Wing front & back eaves
+  // Moulded projecting eaves cornice running continuously along side & front eaves (Y = 5.46..5.72)
   box(body, stuccoTrim, (EX1_N + WX1) / 2, Y.eaves + 0.08, WZ_N + 0.09, WX1 - EX1_N + 0.22, 0.16, 0.22);
   box(body, stuccoTrim, (EX1_N + WX1) / 2, Y.eaves - 0.04, WZ_N + 0.04, WX1 - EX1_N + 0.14, 0.08, 0.10);
   box(body, stuccoTrim, (WX0 + WX1) / 2, Y.eaves + 0.08, WZ_S - 0.09, WX1 - WX0 + 0.16, 0.16, 0.22);
-  // Long Wing east flank (Wan Chai Gap Rd) & courtyard west eaves
   box(body, stuccoTrim, EX0 - 0.09, Y.eaves + 0.08, (EZ_S + EZ_N) / 2, 0.22, 0.16, EZ_N - EZ_S + 0.12);
   box(body, stuccoTrim, EX0 - 0.04, Y.eaves - 0.04, (EZ_S + EZ_N) / 2, 0.10, 0.08, EZ_N - EZ_S + 0.06);
   box(body, stuccoTrim, EX1_S + 0.09, Y.eaves + 0.08, (EZ_S + EZ_MID) / 2, 0.22, 0.16, EZ_MID - EZ_S + 0.06);
 
   // ============================================================================
-  // 2. CHINESE DOUBLE-PITCHED DARK CLAY TILED ROOFS, VENT DORMER & THREE DUTCH GABLES
+  // 2. CHINESE DOUBLE-PITCHED CHARCOAL CLAY TILED ROOFS, CHARCOAL-HOOD VENT DORMER & GABLES
   // ============================================================================
-  // A. Long Wing pitched roof (East slope & West slope along Z = -10.35..+7.70)
   const longLen = EZ_N - EZ_S - 0.26;
   const longCZ = (EZ_N + EZ_S) / 2;
   pitchedSlope(roof, clayTile, EX0 - 0.14, Y.eavesTop, longCZ, S_CX, Y.longRidge, longCZ, longLen, "z", 0.14);
   pitchedSlope(roof, clayTile, EX1_S + 0.14, Y.eavesTop, longCZ, S_CX, Y.longRidge, longCZ, longLen, "z", 0.14);
-  // Main Long Wing ceramic ridge beam
   box(roof, clayRidge, S_CX, Y.longRidge + 0.09, longCZ, 0.24, 0.22, longLen + 0.10);
-  // Subtle gable attic triangular infill behind North & South gables so zero daylight leaks under tiles
+  box(roof, clayRidge, EX0 - 0.14, Y.eavesTop + 0.03, longCZ, 0.12, 0.10, longLen + 0.06);
+  box(roof, clayRidge, EX1_S + 0.14, Y.eavesTop + 0.03, (EZ_S + EZ_MID) / 2, 0.12, 0.10, EZ_MID - EZ_S + 0.04);
   const atticShapeL = new T.Shape();
   atticShapeL.moveTo(EX0 + 0.05, Y.eaves);
   atticShapeL.lineTo(EX1_S - 0.05, Y.eaves);
@@ -286,118 +295,108 @@ window.buildOldWanChaiPostOffice = detail => {
     m.castShadow = m.receiveShadow = true;
     roof.add(m);
   }
-  addTileRibs(roof, EX0 - 0.14, Y.eavesTop, longCZ, S_CX, Y.longRidge, longCZ, longLen, "z", 0.23);
-  addTileRibs(roof, EX1_S + 0.14, Y.eavesTop, longCZ, S_CX, Y.longRidge, longCZ, longLen, "z", 0.23);
+  addTileRibs(roof, EX0 - 0.14, Y.eavesTop, longCZ, S_CX, Y.longRidge, longCZ, longLen, "z", 0.22, 1915);
+  addTileRibs(roof, EX1_S + 0.14, Y.eavesTop, longCZ, S_CX, Y.longRidge, longCZ, longLen, "z", 0.22, 1916);
 
-  // B. West Wing pitched roof (North QRE slope & South courtyard slope, X = +1.35..+7.55)
+  // West Wing pitched roof (North QRE slope & South courtyard slope)
   const westLen = WX1 - 1.35;
   const westCX = (1.35 + WX1) / 2;
   pitchedSlope(roof, clayTile, westCX, Y.eavesTop, WZ_N + 0.14, westCX, Y.westRidge, W_CZ, westLen, "x", 0.14);
   pitchedSlope(roof, clayTile, westCX, Y.eavesTop, WZ_S - 0.14, westCX, Y.westRidge, W_CZ, westLen, "x", 0.14);
-  // West Wing ceramic ridge beam
   box(roof, clayRidge, westCX, Y.westRidge + 0.08, W_CZ, westLen + 0.08, 0.20, 0.22);
-  // Crisp overhanging ceramic drip-tile fascia bead along QRE eaves (visible in every front photo!)
   box(roof, clayRidge, (EX1_N + WX1) / 2, Y.eavesTop + 0.03, WZ_N + 0.14, WX1 - EX1_N + 0.10, 0.11, 0.12);
-  addTileRibs(roof, westCX, Y.eavesTop, WZ_N + 0.14, westCX, Y.westRidge, W_CZ, westLen - 0.2, "x", 0.21);
-  addTileRibs(roof, westCX, Y.eavesTop, WZ_S - 0.14, westCX, Y.westRidge, W_CZ, westLen - 0.2, "x", 0.21);
+  box(roof, clayRidge, westCX, Y.eavesTop + 0.03, WZ_S - 0.14, westLen + 0.04, 0.10, 0.12);
+  addTileRibs(roof, westCX, Y.eavesTop, WZ_N + 0.14, westCX, Y.westRidge, W_CZ, westLen - 0.2, "x", 0.20, 1917);
+  addTileRibs(roof, westCX, Y.eavesTop, WZ_S - 0.14, westCX, Y.westRidge, W_CZ, westLen - 0.2, "x", 0.20, 1918);
 
-  // C. Raised Sage-Green Louvered Roof Lantern / Clerestory Vent Dormer at West end of West Wing roof!
-  // Positioned right inside the West Dutch Gable (X = +5.98..+7.08, Z = +5.05..+6.05, Y = 6.38..7.18)
-  const ventX = 6.52, ventW = 1.06, ventD = 1.10;
-  box(roof, sageGreen, ventX, 6.66, W_CZ, ventW, 0.56, ventD);
+  // Compact Charcoal-Hooded Louvered Roof Vent Dormer at West end of West Wing roof (56.jpg, 15.jpg!)
+  const ventX = 6.56, ventW = 0.88, ventD = 0.90;
+  // Dark recessed inner shadow box behind muted sage-green louvers + dark charcoal side cheeks
+  box(roof, darkRafter, ventX, 6.58, W_CZ, ventW - 0.08, 0.44, ventD - 0.08);
+  box(roof, copingDark, ventX - ventW / 2 + 0.05, 6.60, W_CZ, 0.10, 0.48, ventD);
+  box(roof, copingDark, ventX + ventW / 2 - 0.05, 6.60, W_CZ, 0.10, 0.48, ventD);
   if (!far) {
-    // Crisp horizontal green timber louver slats across front (+Z), back (-Z), and east (-X) sides
     for (let k = 0; k < 5; k++) {
-      const ly = 6.46 + k * 0.092;
-      box(roof, stuccoShade, ventX, ly, W_CZ + ventD / 2 + 0.015, ventW - 0.12, 0.028, 0.05);
-      box(roof, sageGreen, ventX, ly + 0.018, W_CZ + ventD / 2 + 0.028, ventW - 0.10, 0.036, 0.055);
-      box(roof, sageGreen, ventX, ly + 0.018, W_CZ - ventD / 2 - 0.028, ventW - 0.10, 0.036, 0.055);
+      const ly = 6.42 + k * 0.072;
+      box(roof, sageGreen, ventX, ly, W_CZ + ventD / 2 - 0.01, ventW - 0.20, 0.034, 0.055);
+      box(roof, sageGreen, ventX, ly, W_CZ - ventD / 2 + 0.01, ventW - 0.20, 0.034, 0.055);
     }
-    // Corner green timber posts on roof lantern
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-      box(roof, sageGreen, ventX + sx * (ventW / 2 - 0.04), 6.66, W_CZ + sz * (ventD / 2 - 0.04), 0.10, 0.58, 0.10);
-    }
+    // Crisp dark charcoal lintel & sill framing the recessed green louvers
+    box(roof, copingDark, ventX, 6.80, W_CZ + ventD / 2, ventW, 0.06, 0.08);
+    box(roof, copingDark, ventX, 6.38, W_CZ + ventD / 2, ventW, 0.06, 0.08);
   }
-  // Miniature double-pitched dark Chinese tiled cap crowning the roof lantern
-  pitchedSlope(roof, clayTile, ventX, 6.94, W_CZ + ventD / 2 + 0.14, ventX, 7.22, W_CZ, ventW + 0.22, "x", 0.09);
-  pitchedSlope(roof, clayTile, ventX, 6.94, W_CZ - ventD / 2 - 0.14, ventX, 7.22, W_CZ, ventW + 0.22, "x", 0.09);
-  box(roof, clayRidge, ventX, 7.25, W_CZ, ventW + 0.26, 0.11, 0.14);
+  // Thick dark charcoal moulded overhanging dormer hood matching 56.jpg & 15.jpg!
+  box(roof, copingDark, ventX, 6.86, W_CZ, ventW + 0.26, 0.09, ventD + 0.26);
+  pitchedSlope(roof, clayRidge, ventX, 6.91, W_CZ + ventD / 2 + 0.16, ventX, 7.12, W_CZ, ventW + 0.26, "x", 0.10);
+  pitchedSlope(roof, clayRidge, ventX, 6.91, W_CZ - ventD / 2 - 0.16, ventX, 7.12, W_CZ, ventW + 0.26, "x", 0.10);
+  box(roof, clayRidge, ventX, 7.15, W_CZ, ventW + 0.28, 0.11, 0.16);
 
-  // D. Far-LOD simplified gable parapets & chimney (replaced by Blender sculpted meshes in close mode!)
+  // Far-LOD simplified gable parapets & chimney (replaced by Blender sculpted meshes in close mode!)
   if (far) {
-    // North Dutch Gable silhouette
     box(roof, stucco, N_CX, Y.eaves + 0.62, EZ_N - 0.16, 5.60, 1.24, 0.34);
     const crestN = new T.Mesh(new T.CylinderGeometry(0.92, 0.92, 0.36, 16), stucco);
     crestN.rotation.x = pi / 2; crestN.position.set(N_CX, 6.98, EZ_N - 0.16); roof.add(crestN);
     box(roof, copingDark, N_CX, Y.eaves + 1.26, EZ_N - 0.16, 5.68, 0.14, 0.44);
-    // West Dutch Gable silhouette
     box(roof, stucco, WX1 - 0.16, Y.eaves + 0.55, W_CZ, 0.34, 1.10, 3.60);
     const crestW = new T.Mesh(new T.CylinderGeometry(0.64, 0.64, 0.36, 14), stucco);
     crestW.rotation.z = pi / 2; crestW.position.set(WX1 - 0.16, 6.68, W_CZ); roof.add(crestW);
-    // South Dutch Gable silhouette
     box(roof, stucco, S_CX, Y.eaves + 0.58, EZ_S + 0.16, 5.30, 1.16, 0.34);
-    // Chimney silhouette
-    box(roof, stuccoTrim, 3.96, 7.05, W_CZ, 0.58, 1.00, 0.48);
-    box(roof, copingDark, 3.96, 7.62, W_CZ, 0.48, 0.14, 0.40);
+    box(roof, stuccoTrim, 3.88, 7.00, W_CZ, 0.66, 0.92, 0.54);
+    box(roof, copingDark, 3.88, 7.52, W_CZ, 0.52, 0.14, 0.44);
   }
 
   // ============================================================================
-  // 3. RAISED GRANITE CORNER ENTRANCE TERRACE, 12 GRANITE STEPS & GREEN RAILINGS
+  // 3. RAISED GRANITE CORNER ENTRANCE TERRACE, 12 GRANITE STEPS, CHEEK WALL & RAILINGS
   // ============================================================================
-  // Raised corner terrace projecting north of North Gable (Z = +7.85..+9.35, X = -3.65..+0.25)
   const terZ1 = 9.35, terX1 = 0.25;
   const terPoly = [
     [EX0, EZ_N], [terX1, EZ_N], [terX1, terZ1],
     [EX0 + 0.42, terZ1], [EX0 + 0.10, terZ1 - 0.12], [EX0, terZ1 - 0.42]
   ];
-  slab(base, graniteWall, terPoly, -0.15, Y.plinthTop + 0.15);
+  slab(base, graniteWall, terPoly, -0.22, Y.plinthTop + 0.21);
   slab(base, graniteCoping, [
-    [EX0 - 0.06, EZ_N], [terX1 + 0.06, EZ_N], [terX1 + 0.06, terZ1 + 0.06],
-    [EX0 + 0.40, terZ1 + 0.06], [EX0 + 0.05, terZ1 - 0.08], [EX0 - 0.06, terZ1 - 0.40]
+    [EX0 - 0.08, EZ_N], [terX1 + 0.08, EZ_N], [terX1 + 0.08, terZ1 + 0.08],
+    [EX0 + 0.40, terZ1 + 0.08], [EX0 + 0.05, terZ1 - 0.08], [EX0 - 0.08, terZ1 - 0.40]
   ], Y.plinthTop, Y.deck - Y.plinthTop);
 
   // Straight flight of 12 dressed granite entrance steps descending West (+X) from X=0.25 to X=3.05
-  // Step depth spans Z = +7.85..+9.07 (1.22 m wide stairs)
-  const stairX0 = terX1, stairX1 = 3.05, stairZ0 = WZ_N, stairZ1 = 9.07;
+  // + stepped rough-chiselled granite stair cheek parapet hugging the front (+Z) edge (56.jpg, 15.jpg!)
+  const stairX0 = terX1, stairX1 = 3.05, stairZ0 = WZ_N, stairZ1 = 9.05;
   const nSteps = 12;
   const stepRun = (stairX1 - stairX0) / nSteps;
   const stepRise = Y.deck / nSteps;
-  // Solid granite spandrel wall beneath stairs
   for (let i = 0; i < nSteps; i++) {
     const sx = stairX0 + (i + 0.5) * stepRun;
     const h = Y.deck - i * stepRise;
-    box(base, graniteWall, sx, h / 2 - 0.04, (stairZ0 + stairZ1) / 2, stepRun + 0.02, h + 0.08, stairZ1 - stairZ0);
-    // Crisp projecting granite stair tread slab
+    const bodyH = Math.max(0.06, h - 0.075);
+    box(base, graniteWall, sx, bodyH / 2 - 0.11, (stairZ0 + stairZ1) / 2, stepRun + 0.01, bodyH + 0.22, stairZ1 - stairZ0 - 0.02);
     box(base, graniteCoping, sx, h - 0.035, (stairZ0 + stairZ1) / 2 + 0.02, stepRun + 0.04, 0.07, stairZ1 - stairZ0 + 0.04);
+    // Stepped rough-chiselled granite outer cheek blocks shielding the step ends (Z = 9.05..9.25, 56.jpg!)
+    const cheekH = h + 0.06;
+    const cheekBodyH = Math.max(0.06, cheekH - 0.055);
+    box(base, graniteWall, sx, cheekBodyH / 2 - 0.11, stairZ1 + 0.10, stepRun + 0.01, cheekBodyH + 0.22, 0.19);
+    box(base, graniteCoping, sx, cheekH - 0.02, stairZ1 + 0.10, stepRun + 0.03, 0.06, 0.22);
   }
 
-  // Signature sage-green tubular steel terrace & stair railings (amo_DM040_6.jpg & 2025 photo)
-  const railH = 1.02;
-  function railSpan(p0, p1, y0, y1) {
+  // Signature muted sage-green tubular steel terrace & stair railings (ZERO step/cheek clipping! 56.jpg, eye-near 58°)
+  const railH = 1.00;
+  function railSpan(p0, p1, y0, y1, botOff = 0.12) {
     const [x0, z0] = p0, [x1, z1] = p1;
-    // Top rail, mid rail, and bottom rail
-    for (const dy of [railH, railH * 0.52, 0.14]) {
+    for (const dy of [railH, railH * 0.54, botOff]) {
       beam(base, sageRail, [x0, y0 + dy, z0], [x1, y1 + dy, z1], 0.024);
     }
-    // End vertical stanchions
     beam(base, sageRail, [x0, y0, z0], [x0, y0 + railH, z0], 0.024);
     beam(base, sageRail, [x1, y1, z1], [x1, y1 + railH, z1], 0.024);
-    // Fine vertical wire mesh infill bars in close mode
     if (!far) {
       const dist = Math.hypot(x1 - x0, z1 - z0);
-      const count = Math.max(2, Math.floor(dist / 0.14));
-      for (let k = 1; k < count; k++) {
-        const f = k / count;
+      const nPosts = Math.max(1, Math.round(dist / 0.95));
+      for (let k = 1; k < nPosts; k++) {
+        const f = k / nPosts;
         const rx = x0 + (x1 - x0) * f, rz = z0 + (z1 - z0) * f, ry = y0 + (y1 - y0) * f;
-        beam(base, sageRail, [rx, ry + 0.14, rz], [rx, ry + railH, rz], 0.008);
-      }
-      // Horizontal mesh wires
-      for (const frac of [0.30, 0.68, 0.84]) {
-        beam(base, sageRail, [x0, y0 + railH * frac, z0], [x1, y1 + railH * frac, z1], 0.007);
+        beam(base, sageRail, [rx, ry - 0.01, rz], [rx, ry + railH, rz], 0.018);
       }
     }
   }
-  // Curved NE corner & front of entrance terrace
   const rPts = [
     [EX0 + 0.04, EZ_N + 0.06],
     [EX0 + 0.04, terZ1 - 0.38],
@@ -405,116 +404,207 @@ window.buildOldWanChaiPostOffice = detail => {
     [EX0 + 0.38, terZ1 - 0.04],
     [terX1 - 0.02, terZ1 - 0.04]
   ];
-  for (let i = 0; i < rPts.length - 1; i++) railSpan(rPts[i], rPts[i + 1], Y.deck, Y.deck);
-  // Sloping outer stair balustrade descending from terrace down to sidewalk
-  railSpan([terX1 - 0.02, terZ1 - 0.04], [terX1 - 0.02, stairZ1 - 0.05], Y.deck, Y.deck);
-  railSpan([terX1 - 0.02, stairZ1 - 0.05], [stairX1, stairZ1 - 0.05], Y.deck, 0.02);
-  // Inner handrail anchored along West Wing front wall above stairs
-  beam(base, sageRail, [terX1 + 0.12, Y.deck + 0.96, WZ_N + 0.14], [stairX1 - 0.05, 0.96, WZ_N + 0.14], 0.022);
-
-  // ============================================================================
-  // 4. REAR COURTYARD, TERRACED HERITAGE GARDEN, SLOPING WAN CHAI GAP RD & QRE (scenery)
-  // ============================================================================
-  // A. Queen's Road East red-brick pedestrian sidewalk (Z = +7.35..+10.85, X = -4.2..+16.0)
-  slab(ground, brickSidewalk, [[-4.2, 7.25], [16.0, 7.25], [16.0, 10.85], [-4.2, 10.85]], -0.22, 0.22);
-  // Granite street kerbstone along QRE
-  box(ground, kerbStone, 5.9, -0.05, 10.92, 20.2, 0.20, 0.18);
-  // Queen's Road East concrete carriageway (Z = +10.95..+14.2, X = -8.8..+16.0)
-  slab(ground, roadConcrete, [[-8.8, 10.85], [16.0, 10.85], [16.0, 14.2], [-8.8, 14.2]], -0.35, 0.20);
-
-  // B. Sloping Wan Chai Gap Road carriageway & kerb along East flank (X = -8.8..-3.65, Z = -11.0..+10.85)
-  // Built as a smooth 12-strip ramped surface so the road rises cleanly from Y=-0.15 at QRE to Y=2.68 uphill!
-  const nRamp = 12;
-  for (let i = 0; i < nRamp; i++) {
-    const z0 = 10.85 - (21.85 * i) / nRamp;
-    const z1 = 10.85 - (21.85 * (i + 1)) / nRamp;
-    const y0 = z0 >= 9.0 ? -0.10 : gapY(z0);
-    const y1 = z1 >= 9.0 ? -0.10 : gapY(z1);
-    const dz = z0 - z1, dy = y1 - y0;
-    const sl = Math.hypot(dz, dy) + 0.04;
-    const ramp = new T.Mesh(new T.BoxGeometry(5.16, 0.36, sl), gapRoadPave);
-    ramp.position.set(-6.22, (y0 + y1) / 2 - 0.18, (z0 + z1) / 2);
-    ramp.rotation.x = Math.atan2(dy, dz);
-    ramp.receiveShadow = true;
-    ground.add(ramp);
-    // Solid sub-grade earth/retaining fill under sloping road so bottom never shows hollow
-    box(ground, graniteWall, -6.22, Math.min(y0, y1) / 2 - 0.25, (z0 + z1) / 2, 5.12, Math.max(0.3, Math.min(y0, y1) + 0.2), dz + 0.04);
+  for (let i = 0; i < rPts.length - 1; i++) railSpan(rPts[i], rPts[i + 1], Y.deck, Y.deck, 0.19);
+  railSpan([terX1 - 0.02, terZ1 - 0.04], [terX1 - 0.02, stairZ1 + 0.10], Y.deck, Y.deck + 0.06, 0.19);
+  // Sloped stair rail running strictly ABOVE the outer stepped granite cheek noses (ZERO clipping at any step!)
+  {
+    const xA = terX1 - 0.02, xB = stairX1 - 0.04, rz = stairZ1 + 0.10;
+    const yTopA = Y.deck + 0.06 + railH, yTopB = 0.28 + railH;
+    const yMidA = Y.deck + 0.56, yMidB = 0.78;
+    // Outer cheek nose line passes through (0.483, 2.21) -> (3.05, 0.27); keep bottom rail cleanly 4+ cm ABOVE every nose!
+    const yBotA = Y.deck + 0.29, yBotB = 0.36;
+    beam(base, sageRail, [xA, yTopA, rz], [xB, yTopB, rz], 0.024);
+    beam(base, sageRail, [xA, yMidA, rz], [xB, yMidB, rz], 0.018);
+    beam(base, sageRail, [xA, yBotA, rz], [xB, yBotB, rz], 0.020);
+    // Grounded vertical posts landing cleanly on flat centers of cheek stones (i = 0, 3, 6, 9, 11)
+    for (const idx of [0, 3, 6, 9, 11]) {
+      const px = idx === 0 ? xA : idx === 11 ? xB : stairX0 + (idx + 0.5) * stepRun;
+      const f = (px - xA) / (xB - xA);
+      const yTop = yTopA + (yTopB - yTopA) * f;
+      const yFoot = idx === 11 ? 0.0 : (Y.deck - idx * stepRise + 0.06);
+      beam(base, sageRail, [px, yFoot, rz], [px, yTop, rz], idx === 0 || idx === 11 ? 0.024 : 0.018);
+    }
   }
-  // Steep uphill granite-and-concrete retaining wall closing off south edge behind building (Z = -10.45..-11.2)
-  box(ground, graniteWall, 5.9, 1.35, -10.85, 20.2, 3.00, 0.70);
-  box(ground, concreteRetain, 5.9, 3.30, -10.85, 20.2, 0.90, 0.66);
-  box(ground, graniteCoping, 5.9, 3.80, -10.85, 20.3, 0.14, 0.76);
+  // Wall-mounted handrail along West Wing plinth side of the steps
+  beam(base, sageRail, [terX1 + 0.12, Y.deck + 0.94, WZ_N + 0.14], [stairX1 - 0.05, 0.94, WZ_N + 0.14], 0.022);
 
-  // C. Rear L-shaped terracotta quarry-tile heritage courtyard (Y = 2.12 m, X = +1.65..+7.65, Z = -10.45..+3.75)
-  slab(ground, quarryTile, [[EX1_S, WZ_S], [WX1, WZ_S], [WX1, EZ_S], [EX1_S, EZ_S]], -0.15, Y.deck + 0.15);
+  // ============================================================================
+  // 4. REAR COURTYARD, STEPPED UPPER HERITAGE GARDEN, RETAINING WALLS & GIANT BANYANS
+  // ============================================================================
+  // Rear L-shaped terracotta quarry-tile heritage courtyard (Y = 2.12 m, tucked cleanly inside granite terrace boundary -> ZERO flicker!)
+  slab(ground, quarryTile, [[EX1_S, WZ_S], [7.20, WZ_S], [7.20, EZ_S + 0.06], [EX1_S, EZ_S + 0.06]], -0.10, Y.deck + 0.10);
 
-  // D. Terraced Shaded Heritage Garden (way/1466443250, X = +7.1..+16.0, Z = -10.45..+7.35)
-  // QRE front retaining wall beside West Wing: lower dark Chinese green-brick (0..2.12) + upper concrete (2.12..3.90)
-  box(ground, greenBrick, 11.82, 1.06, WZ_N - 0.22, 8.36, 2.12, 0.44);
-  box(ground, concreteRetain, 11.82, 3.00, WZ_N - 0.20, 8.36, 1.80, 0.36);
-  box(ground, graniteCoping, 11.82, 3.94, WZ_N - 0.20, 8.40, 0.10, 0.42);
-  // Dark Chinese green-brick (青磚) terraced garden wall inside courtyard (X = +6.95, Z = -7.2..+3.75, Y = 2.12..3.65)
-  box(ground, greenBrick, 7.12, 2.88, -1.72, 0.42, 1.54, 10.95);
-  // Upper shaded heritage garden terrace pad (Y = 3.65 m, X = +7.30..+16.0, Z = -10.45..+7.15)
-  slab(ground, greenBrick, [[7.25, 7.15], [16.0, 7.15], [16.0, -10.45], [7.25, -10.45]], -0.15, 3.80);
+  // Stepped uphill south retaining wall behind building (starts cleanly at X = EX0 + 0.04 so ZERO granite pokes into Wan Chai Gap Rd!)
+  // Lower rustic granite base (-0.22..1.90) + recessed upper weathered concrete terrace wall (1.90..3.68)
+  box(ground, graniteWall, (EX0 + 0.04 + 15.5) / 2, 0.84, -10.65, 15.5 - (EX0 + 0.04), 2.12, 0.58);
+  box(ground, graniteCoping, (EX0 + 0.04 + 15.5) / 2, 1.95, -10.65, 15.5 - (EX0 + 0.04) + 0.06, 0.10, 0.64);
+  box(ground, concreteRetain, (EX0 + 0.04 + 14.65) / 2, 2.82, -10.12, 14.65 - (EX0 + 0.04), 1.72, 0.50);
+  box(ground, graniteCoping, (EX0 + 0.04 + 14.65) / 2, 3.70, -10.12, 14.65 - (EX0 + 0.04) + 0.06, 0.10, 0.56);
 
-  // Lush subtropical banyan/fig trees rising behind West Wing in upper heritage garden (every exterior photo!)
-  // Sized & placed so the lush canopy frames the West Wing roof & chimney while keeping courtyard camera clear!
-  tree(ground, 10.8, 3.65, 3.85, 8.4);
-  tree(ground, 13.6, 3.65, -2.10, 7.8);
-  tree(ground, 12.6, 3.65, -7.80, 6.8);
+  // Terraced Shaded Heritage Garden (way/1466443250, X = +7.1..+15.5, Z = -10.45..+7.35)
+  // QRE front retaining wall beside West Wing: lower antique grey Cantonese green-brick (-0.22..2.12) + upper weathered concrete (2.12..3.90)
+  box(ground, greenBrick, 11.59, 0.95, WZ_N - 0.22, 7.88, 2.34, 0.44);
+  box(ground, concreteRetain, 11.58, 3.00, WZ_N - 0.20, 7.86, 1.80, 0.36);
+  box(ground, graniteCoping, 11.58, 3.94, WZ_N - 0.20, 7.90, 0.10, 0.42);
+
+  // Antique Cantonese green-brick (青磚) courtyard retaining wall (X = +7.12, Z = -5.2..+3.75) with recessed millstone niche centered at Z = -1.55 (11.jpg, 12.jpg, 47.jpg!)
+  box(ground, greenBrick, 7.12, 2.88, 1.36, 0.42, 1.54, 4.78);      // north span Z = -1.03..+3.75 (front face X = 6.91)
+  box(ground, greenBrick, 7.12, 2.88, -3.65, 0.42, 1.54, 3.16);    // south span Z = -5.23..-2.07 (front face X = 6.91)
+  box(ground, greenBrick, 7.26, 2.88, -1.55, 0.28, 1.54, 1.06);    // recessed niche back wall behind millstone (front face X = 7.12!)
+  // Authentic 1.07 m upper Cantonese green-brick parapet wall behind upper bench (Z = -3.6..+0.6, Y = 3.65..4.73, 51.jpg!)
+  box(ground, greenBrick, 7.12, 4.19, -1.50, 0.36, 1.08, 4.20);
+  box(ground, graniteCoping, 7.12, 4.75, -1.50, 0.40, 0.05, 4.24);
+
+  // Two-tier stepped upper heritage garden terrace (softens sheer west/south perimeter walls in eye-street 193°/238°/283°!)
+  // Lower stepped granite base (Y = -0.22..1.91) + recessed upper cobble-sett terrace (Y = 1.92..3.65, leaving planted ledge around W & S!)
+  slab(ground, graniteWall, [[7.25, 7.15], [15.50, 7.15], [15.50, -10.45], [7.25, -10.45]], -0.22, 2.13);
+  slab(ground, graniteCoping, [[7.25, 7.15], [15.56, 7.15], [15.56, -10.50], [7.25, -10.50]], 1.92, 0.08);
+  slab(ground, upperTerraceStone, [[7.25, 7.15], [14.65, 7.15], [14.65, -9.85], [7.25, -9.85]], 2.00, 1.65);
+
+  // Distant ("map") dark-slate grounded aprons (matches dark basemap so map.png has ZERO bright patch or floating slab!)
+  if (far) {
+    slab(ground, brickSidewalk, [[-3.9, 7.25], [14.6, 7.25], [14.6, 10.65], [-3.9, 10.65]], -0.22, 0.22);
+    box(ground, kerbStone, 5.35, -0.05, 10.72, 18.5, 0.20, 0.16);
+    slab(ground, roadConcrete, [[-5.8, 10.72], [14.6, 10.72], [14.6, 11.7], [-5.8, 11.7]], -0.35, 0.20);
+    // Solid dark-slate grounded Wan Chai Gap Road wedge (closed top + east/south skirts down to Y=-0.20 so it NEVER floats!)
+    const slopeGeo = new T.BufferGeometry();
+    const xL = -5.8, xR = -3.65, zN = 10.72, zH = 9.0, zS = -10.45;
+    const yN = Y.road, yS = gapY(zS), yB = -0.20;
+    const p = [
+      // Level junction + sloped ramp top
+      xL, yN, zN,  xR, yN, zN,  xR, yN, zH,   xL, yN, zN,  xR, yN, zH,  xL, yN, zH,
+      xL, yN, zH,  xR, yN, zH,  xR, yS, zS,   xL, yN, zH,  xR, yS, zS,  xL, yS, zS,
+      // Solid grounded east skirt & south back skirt down to basemap level
+      xL, yB, zH,  xL, yN, zH,  xL, yS, zS,   xL, yB, zH,  xL, yS, zS,  xL, yB, zS,
+      xL, yB, zS,  xL, yS, zS,  xR, yS, zS,   xL, yB, zS,  xR, yS, zS,  xR, yB, zS
+    ];
+    slopeGeo.setAttribute("position", new T.Float32BufferAttribute(p, 3));
+    slopeGeo.computeVertexNormals();
+    const sm = new T.Mesh(slopeGeo, gapRoadPave);
+    sm.receiveShadow = true;
+    ground.add(sm);
+  }
+
+  // Official HK_PROPS.tree GIANT heritage banyans towering 3–4× building height (18–23 m total elevation!)
+  // - Uses upright 'column' / 'cluster' seeds (ZERO horizontal buttress roots piercing courtyard green-brick wall!)
+  // - Hides HK_PROPS.tree's giant 20 m flat contact shadow PlaneGeometry so it NEVER slices across the lower courtyard
+  // - Enriches cloned close bark material to deep rugged warm dark-brown (matching 51.jpg, 42.jpg, 14.jpg — NOT pale grey pipes!)
+  // - Calibrates cloned close crown foliage roughness & normalScale to eliminate 52-r2.jpg grazing cyan-white/black glitches!
+  const P = window.HK_PROPS;
+  const banyanGroup = new T.Group();
+  banyanGroup.name = "old-wc-post_banyans";
+  ground.add(banyanGroup);
+  const putTree = (x, y, z, opts, rotY = 0, xzScale = 1.0) => {
+    const t = P.tree({ species: "banyan", ...opts }, detail);
+    t.position.set(x, y, z);
+    t.rotation.y = rotY;
+    if (xzScale !== 1.0) t.scale.set(xzScale, 1.0, xzScale);
+    t.children.forEach(ch => {
+      if (ch.geometry && ch.geometry.type === "PlaneGeometry") { ch.visible = false; return; }
+      if (!far && ch.material) {
+        if (ch.name === "prop_banyan_trunk" || ch.name === "prop_banyan_wood") {
+          // Preserve HK_PROPS.tree's triplanar fissured bark + bump shader (Material.clone does NOT copy onBeforeCompile!)
+          const orig = ch.material;
+          const bm = orig.clone();
+          bm.onBeforeCompile = orig.onBeforeCompile;
+          bm.customProgramCacheKey = () => "hk-prop-bark-v5-owcp";
+          bm.color.setRGB(0.56, 0.42, 0.30); // authentic warm dark-brown fissured HK banyan bark (51.jpg, 42.jpg!)
+          bm.roughness = 0.96;
+          bm.metalness = 0.0;
+          ch.material = bm;
+        } else if (ch.name === "prop_banyan_crown") {
+          // Kill unshadowed cyan-blue rim specular blowout (F_Schlick when faceDirection=1.0 on backlit/underside cards)
+          // and lift crushed pure-black shadowed clumps to natural low-saturation dark olive-green old banyan foliage (52.jpg, 193°/238°!)
+          const orig = ch.material;
+          const lm = orig.clone();
+          const baseCompile = orig.onBeforeCompile;
+          lm.customProgramCacheKey = () => "hk-prop-leaf-v4-owcp";
+          lm.onBeforeCompile = (s, renderer) => {
+            if (baseCompile) baseCompile.call(lm, s, renderer);
+            s.uniforms.hkLeafStrength = hk.strength;
+            s.fragmentShader = "uniform float hkLeafStrength;\n" + s.fragmentShader
+              .replace("#include <map_fragment>", "#include <map_fragment>\ndiffuseColor.rgb/=clamp(diffuseColor.a,.25,1.);")
+              .replace("#include <lights_physical_fragment>", `#include <lights_physical_fragment>
+                float hkGloss=.04*smoothstep(.55,1.35,vColor.g);
+                material.specularColor*=hkGloss;material.specularF90*=hkGloss;`)
+              .replace("#include <opaque_fragment>", `{
+                vec3 lfAlb=diffuseColor.rgb;
+                float lfLum=dot(outgoingLight,vec3(.30,.55,.15));
+                float lfAlbLum=max(dot(lfAlb,vec3(.30,.55,.15)),.006);
+                outgoingLight=mix(outgoingLight,lfAlb*(lfLum/lfAlbLum),.80);
+                outgoingLight=max(outgoingLight,lfAlb*vec3(.36,.44,.22)*hkLeafStrength);
+              }
+              #include <opaque_fragment>`);
+          };
+          lm.roughness = 0.94;
+          lm.metalness = 0.0;
+          if (lm.normalScale) lm.normalScale.set(0.22, 0.22);
+          lm.color.setRGB(0.84, 0.90, 0.64);
+          lm.emissive = new T.Color(0x000000);
+          lm.emissiveIntensity = 0.0;
+          ch.material = lm;
+        }
+      }
+    });
+    banyanGroup.add(t);
+    return t;
+  };
+  // 1. Iconic hero banyan on FRONT-LEFT of upper courtyard bench in 51.jpg (9.55, 2.02 -> 2.4 m behind green-brick wall -> ZERO root poke in 12.jpg!)
+  putTree(9.55, 3.40, 2.02, { height: 17.8, spread: 17.0, form: "spreading", lean: 0.03, density: 0.96, aerialRoots: 0.28, seed: 1993 }, 2.35, 0.68);
+  // 2. Massive western heritage banyan behind west retaining terrace (14.jpg, 52.jpg — slenderized natural boughs!)
+  putTree(12.60, 3.40, 3.20, { height: 19.2, spread: 18.0, form: "dome", lean: 0.04, density: 0.96, aerialRoots: 0.32, seed: 1924 }, 2.75, 0.82);
+  // 3. Towering hillside banyan standing behind the blue-brick courtyard wall (right side of 47.jpg, ZERO stair blockage!)
+  putTree(9.70, 3.40, -3.55, { height: 21.2, spread: 25.5, form: "spreading", lean: 0.08, density: 0.98, aerialRoots: 0.30, seed: 1990 }, 2.25, 0.88);
+  // 4. Rear south-west hillside banyan shifted right behind the blue-brick wall (completely clearing the 47.jpg red-brick stair top landing!)
+  putTree(11.65, 3.40, -4.10, { height: 21.4, spread: 26.0, form: "spreading", lean: 0.14, density: 0.96, aerialRoots: 0.22, seed: 1915 }, 3.45, 0.86);
 
   // ============================================================================
   // 5. MOUNT CLOSE DETAILS & NIGHT LIGHTING
   // ============================================================================
   if (fine) fine.buildAll();
 
-  // Warm heritage night illumination (hidden in daytime, toggled by viewer "night" view)
   const nightGroup = new T.Group();
   nightGroup.name = "old-wc-post_night_glow";
   nightGroup.visible = false;
   body.add(nightGroup);
-  // Warm amber interior glow behind glazed front entrance door, East flank casements & courtyard openings
-  box(nightGroup, nightGlowMat, N_CX, 3.45, EZ_N - 0.24, 0.96, 2.45, 0.04);
+  box(nightGroup, nightGlowMat, N_CX, 3.45, EZ_N - 0.34, 0.96, 2.45, 0.04);
   box(nightGroup, nightGlowMat, EX0 + 0.24, 3.90, 4.45, 0.04, 1.48, 0.94);
   box(nightGroup, nightGlowMat, EX0 + 0.24, 3.90, -0.65, 0.04, 1.48, 0.94);
   box(nightGroup, nightGlowMat, EX1_S - 0.24, 3.75, 0.53, 0.04, 1.32, 1.00);
   box(nightGroup, nightGlowMat, EX1_S - 0.24, 3.30, -5.45, 0.04, 2.20, 1.15);
-  // Soft warm glow discs for porch lamp & courtyard globe wall lamps
-  const bulbGeo = new T.SphereGeometry(0.11, 10, 8);
+  const bulbGeo = new T.SphereGeometry(0.10, 6, 4);
   const porchBulb = new T.Mesh(bulbGeo, nightGlowMat);
   porchBulb.position.set(N_CX, 5.42, EZ_N + 0.22);
   nightGroup.add(porchBulb);
 
-  // Viewer preset cameras (every facade, Dutch gable, sloping road, courtyard & roof!)
   const views = {
     orbit: {
-      target: [2.2, 3.4, 0.5],
-      theta: -0.56, phi: 1.06, distance: 31, fieldOfView: 36
+      target: [2.2, 4.4, 0.5],
+      theta: -0.56, phi: 1.06, distance: 35, fieldOfView: 36
     },
     front: {
-      target: [2.0, 3.85, 7.6],
-      theta: 0.02, phi: 1.44, distance: 18.5, fieldOfView: 40
+      target: [2.0, 4.2, 7.6],
+      theta: 0.02, phi: 1.44, distance: 19.5, fieldOfView: 42
     },
     entrance: {
       target: [-0.35, 3.85, 8.0],
       theta: -0.24, phi: 1.42, distance: 12.4, fieldOfView: 42
     },
     gaproad: {
-      target: [-3.5, 3.6, -0.5],
+      target: [-3.5, 3.4, -0.5],
       theta: -1.16, phi: 1.42, distance: 19.5, fieldOfView: 42
     },
     west: {
-      target: [5.4, 4.3, 5.4],
-      theta: 0.72, phi: 1.36, distance: 15.5, fieldOfView: 42
+      target: [5.4, 4.8, 5.4],
+      theta: 0.72, phi: 1.36, distance: 17.5, fieldOfView: 44
     },
     courtyard: {
-      target: [5.1, 3.05, -0.2],
+      target: [4.8, 3.10, -0.4],
       theta: -2.84, phi: 1.44, distance: 7.5, fieldOfView: 52
     },
     roof: {
       target: [1.6, 5.4, -0.4],
-      theta: 0.48, phi: 0.68, distance: 25.5, fieldOfView: 38
+      theta: 0.48, phi: 0.68, distance: 26.0, fieldOfView: 38
     },
     night: {
       target: [1.6, 3.75, 7.6],
@@ -525,11 +615,18 @@ window.buildOldWanChaiPostOffice = detail => {
   };
 
   const root = done(views);
+  if (fine && fine.weather) {
+    // Detach airy sunlit banyan trees & clear-glass verandah frame during HK_PROPS.weather's solid-ceiling survey
+    // so the sunlit glass-roofed rear courtyard is NOT falsely blackened as an enclosed dark tunnel (12.jpg, 47.jpg, 46.jpg!)
+    ground.remove(banyanGroup);
+    fine.weather(root);
+    ground.add(banyanGroup);
+  }
   root.userData.setPreviewView = id => {
     const isNight = id === "night";
     nightGroup.visible = isNight;
     nightGlowMat.emissiveIntensity = isNight ? 0.95 : 0.0;
-    warmGlow.emissiveIntensity = isNight ? 1.25 : 0.55;
+    warmGlow.emissiveIntensity = isNight ? 1.25 : 0.65;
     if (hk.strength) hk.strength.value = isNight ? 0.16 : 1.0;
   };
   return root;

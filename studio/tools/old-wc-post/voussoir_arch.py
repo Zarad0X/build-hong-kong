@@ -32,15 +32,15 @@ for k in range(N_VOUSS):
     is_key = (k == N_VOUSS // 2)
     f0 = -1.0 + 2.0 * k / N_VOUSS
     f1 = -1.0 + 2.0 * (k + 1) / N_VOUSS
-    # Crisp 14 mm mortar reveal gap between adjacent voussoirs
-    gap = 0.016
+    # Crisp 18 mm mortar reveal gap between adjacent voussoirs & bold sculptural relief (56.jpg, 12.jpg!)
+    gap = 0.018
     a0_in = pi / 2.0 - (f1 - gap) * HALF_ANG
     a1_in = pi / 2.0 - (f0 + gap) * HALF_ANG
     a0_out = pi / 2.0 - (f1 - gap) * HALF_ANG * FLARE
     a1_out = pi / 2.0 - (f0 + gap) * HALF_ANG * FLARE
 
-    r_ext = R_OUT + (0.025 if is_key else 0.0)
-    d_proud = 0.068 if is_key else 0.052
+    r_ext = R_OUT + (0.032 if is_key else 0.0)
+    d_proud = 0.090 if is_key else 0.072
     am_in = 0.5 * (a0_in + a1_in)
     am_out = 0.5 * (a0_out + a1_out)
 

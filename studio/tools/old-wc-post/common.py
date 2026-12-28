@@ -19,32 +19,32 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from export_mesh import write_mesh
 
 
-def dutch_gable_profile(half_w=2.80, y_edge=0.64, y_shoulder=1.34, u_shoulder=1.08, r_crest=0.88, y_crest_c=1.42):
+def dutch_gable_profile(half_w=2.80, y_edge=0.62, y_shoulder=1.38, u_shoulder=1.22, r_crest=0.90, y_crest_c=1.42):
     """Return ordered (u, y) points from -half_w to +half_w along the curved Dutch gable top profile.
 
-    Calibrated directly to 2014/2025 orthographic Queen's Road East front elevations:
-    - Outer vertical pier rises to y_edge (0.64 m above eaves cornice)
-    - Concave-to-convex ogee shoulder rises gracefully to (u_shoulder, y_shoulder)
-    - Crisp Dutch-gable necking shoulder step inward to u = r_crest
-    - Semicircular central arched crest of radius r_crest centered at y_crest_c (apex ~2.30 m)
+    Calibrated directly to Feb/Jun 2025 orthographic Queen's Road East front elevations (15.jpg, 56.jpg):
+    - Outer vertical pier rises to y_edge (0.62 m above eaves cornice)
+    - Concave-to-convex Baroque ogee shoulder rises to (-u_shoulder, y_shoulder)
+    - Crisp sharp horizontal Dutch-gable shoulder step inward from -u_shoulder (-1.22) to -r_crest (-0.90)
+    - Semicircular central arched crest of radius r_crest centered at y_crest_c (apex ~2.32 m)
     """
     left = []
-    # 1. Left ogee slope from -half_w to -u_shoulder
+    # 1. Left Baroque ogee slope from -half_w to -u_shoulder
     n_slope = 14
     for i in range(n_slope + 1):
         t = i / n_slope
         u = -half_w + t * (half_w - u_shoulder)
-        # Smooth Baroque S-curve (gentle concave near outer corner, swelling smoothly up to shoulder)
         s = t * t * (3.0 - 2.0 * t)
-        y = y_edge + (y_shoulder - y_edge) * (0.28 * t + 0.72 * s) + 0.055 * sin(pi * t)
+        y = y_edge + (y_shoulder - y_edge) * (0.24 * t + 0.76 * s) + 0.045 * sin(pi * t)
         left.append((u, y))
-    # 2. Horizontal-ish Dutch necking step inward from -u_shoulder to -r_crest
-    left.append((-0.5 * (u_shoulder + r_crest), y_shoulder + 0.03))
+    # 2. Crisp flat horizontal shoulder shelf inward to the base of the semicircular crest (56.jpg!)
+    left.append((-0.5 * (u_shoulder + r_crest), y_shoulder))
+    left.append((-r_crest - 0.02, y_shoulder))
     left.append((-r_crest, y_crest_c))
 
     # 3. Semicircular central crest from pi down to 0
     crest = []
-    n_arc = 22
+    n_arc = 24
     for i in range(1, n_arc):
         a = pi - pi * i / n_arc
         crest.append((r_crest * cos(a), y_crest_c + r_crest * sin(a)))
@@ -188,4 +188,5 @@ class MeshBuilder:
             factory,
             out_path,
             f"Old Wan Chai Post Office (1912-1913). Generated from studio/tools/old-wc-post/{script_name}",
+            stable=True,
         )

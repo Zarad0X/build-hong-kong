@@ -19,7 +19,7 @@ HALF_W = 2.80
 D_BACK = -0.34
 D_FRONT = 0.0
 
-top_pts = dutch_gable_profile(HALF_W, y_edge=0.64, y_shoulder=1.34, u_shoulder=1.08, r_crest=0.88, y_crest_c=1.42)
+top_pts = dutch_gable_profile(HALF_W, y_edge=0.62, y_shoulder=1.38, u_shoulder=1.22, r_crest=0.90, y_crest_c=1.42)
 
 # 1. Main watertight Dutch gable parapet masonry wall built as vertical strips from y=0.0 up to curved top_pts
 for i in range(len(top_pts) - 1):

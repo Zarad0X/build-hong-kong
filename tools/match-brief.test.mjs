@@ -55,6 +55,7 @@ test("pictures of one round share a few pages, with the last look beside them",a
     const m=record(3,[finding({status:"addressed"})]);m.photos={};
     for(let i=1;i<=5;i++){m.photos[`0${i}.jpg`]={solved:{round:i===5?2:3}};await writeFile(path.join(dir,`0${i}-r3.jpg`),"");}
     for(const f of ["01-r1.jpg","eye-street-r3.jpg","eye-street-r2.jpg","eye-near-r3.jpg"])await writeFile(path.join(dir,f),"");
+    m.photos["06.jpg"]={solved:{round:3,beside:true}};await writeFile(path.join(dir,"06-r3.jpg"),"");   // taken again, not on a page
     const pages=await layOut(dir,m);
     assert.deepEqual(pages.map(p=>[p.file,p.kind,p.items.length]),[["page-r3-1.jpg","rows",4],["page-r3-2.jpg","eyes",2],["page-r3-3.jpg","eyes",1]]);
     assert.deepEqual([pages[0].items[0].before,pages[0].items[0].title,pages[0].items[1].before],["01-r1.jpg","01.jpg · 差異 #1",undefined]);

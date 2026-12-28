@@ -41,7 +41,7 @@ window.HK_PROPS.lib=window.HK_PROPS.lib||(()=>{
 
   // ---- Shared resources: one texture or material per key for the whole page.
   const pool=new Map();
-  const once=(key,make)=>{if(!pool.has(key))pool.set(key,make());return pool.get(key);};
+  const once=(key,make)=>{if(!pool.has(key))pool.set(key,window.HK_KEPT.keep(make()));return pool.get(key);};
   function painted(key,w,h,paint,{srgb=true,repeat=true}={}){
     return once("texture:"+key,()=>{
       const c=document.createElement("canvas");c.width=w;c.height=h;

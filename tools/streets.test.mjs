@@ -15,11 +15,19 @@ import {landmarkViews} from "./street.mjs";
 const read=async name=>{const ctx=vm.createContext({});ctx.window=ctx;vm.runInContext(await readFile(path.join(source,name),"utf8"),ctx);return ctx;};
 
 test("every street surface names the scripts that build it",async()=>{
-  const {HK_STREETS}=await read("districts/streets.js"),files=await readdir(path.join(source,"districts/ground"));
+  const {HK_STREETS,HK_FAR_SCRIPTS}=await read("districts/streets.js"),files=await readdir(path.join(source,"districts/ground"));
   assert(HK_STREETS.length);
-  const named=new Set(HK_STREETS.flatMap(street=>[...street.scripts,...street.planting??[]]));
+  const named=new Set(HK_STREETS.flatMap(street=>[...street.scripts,...street.planting??[]]).concat(HK_FAR_SCRIPTS));
   assert.deepEqual([...named].sort(),files.map(name=>"districts/ground/"+name).sort());
   for(const {box,coordinates} of HK_STREETS) assert(box[0]<box[2]&&box[1]<box[3]&&coordinates.length===2);
+});
+
+test("the shore of each surface runs across the whole of its box, so that no land is left as sea",async()=>{
+  const {HK_STREETS}=await read("districts/streets.js");
+  for(const {id,box,scripts} of HK_STREETS){
+    const ctx=await atlasContext();await ctx.HK_LOADER.files(scripts);const x=ctx.HK_GROUND_DATA[id].coast.flat().map(p=>p[0]/10);
+    if(x.length)assert(Math.min(...x)<=box[0]&&Math.max(...x)>=box[2],`${id}: the shore runs from ${Math.min(...x)} to ${Math.max(...x)}, the box from ${box[0]} to ${box[2]}`);
+  }
 });
 
 test("the ordinary buildings and street trees of each surface build, and leave the landmarks alone",async()=>{
@@ -65,7 +73,8 @@ test("the ordinary buildings and street trees of each surface build, and leave t
     // Every wall faces away from its building: a step along the normal leaves the outline.
     {
       const at=city.children[0].geometry.attributes;let walls=0;
-      for(const [key,foot,,,,,,,rings] of data){
+      for(const [key,foot,,,,,,,rings,words] of data){
+        if(words?.round||words?.cut)continue;   // its own walls start beside the corners, so only a neighbour's would be found
         const outlines=rings.map(ring=>ring.flatMap((v,i)=>i%2?[]:[[v/10,ring[i+1]/10]])),solid=(x,z)=>inside(outlines[0],x,z)&&!outlines.slice(1).some(r=>inside(r,x,z));
         const key4=(x,y,z)=>[x,y,z].map(v=>Math.round(v*10)).join(),edges=new Map();
         for(const r of outlines)r.forEach((p,i)=>{const q=r[(i+1)%r.length];edges.set([key4(p[0],foot,p[1]),key4(q[0],foot,q[1])].sort().join("|"),1);});
@@ -80,7 +89,7 @@ test("the ordinary buildings and street trees of each surface build, and leave t
       assert(walls>data.length*3,`${walls} walls checked`);
     }
     // The facts agree with each other and with the road decks, and no tree stands on a carriageway.
-    const {decks,streets}=ctx.buildStreetGround(id,{box}).userData,known={540014897:"substation: tall equipment floors"};
+    const {decks,streets}=ctx.buildStreetGround(id,{box}).userData,known={540014897:"substation: tall equipment floors",925188472:"Legislative Council: surveyed top 67.8 mPD, 10 levels on OpenStreetMap; tall chamber storeys"};
     assert.deepEqual(doubts(data,decks,known),[]);
     if(!planting.length)continue;
     for(const [x,z] of ctx.HK_STREET_TREES[id]){const at=offRoad([x/10,z/10],streets);assert(at&&Math.hypot(at[0]-x/10,at[1]-z/10)<.3,`tree on a road at ${x/10}, ${z/10}`);}
@@ -165,4 +174,9 @@ test("a landmark's photographs are seen from the same places in its street",()=>
   // Heading 90: the model's front (+Z, south when unturned) looks west. The camera stands 10 m west of it.
   assert.deepEqual(views["03"].eye,[-10,1.6,-111.2]);assert.equal(views["03"].across,50);assert.equal(views["03"].date,"2022-11-05");
   assert.equal(landmarkViews({...place,coordinates:[113,22]},areas,match,[]),null);
+});
+
+test("a landmark whose own name says plaza, street or bridge still makes the blocks give way",async()=>{
+  const cover=await landmarkCover([114.17365,22.28],[-60,-60,60,60]);
+  assert([...cover.values()].includes("plaza"));
 });

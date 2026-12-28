@@ -225,8 +225,12 @@ const waiting=(f,sheet=false)=>(f.status==="addressed"||f.status==="open"&&f.sev
 // verdict of the round that gave it ("from"). What a passer-by sees is judged every round, on
 // fresh pictures from standing height: that is where a repair that spoiled something else shows.
 const everyRound=["street","near"];
+const before=match=>match.reviews.findLast(r=>r.round<match.round);
+// What a reviewer is asked about in this round. With a feature sheet that is the severe differences, and under an item that
+// failed also the others said to be repaired: nobody else can lift the "fail", and it blocks delivery.
+export const asked=(match,f)=>waiting(f,match.sheet)||f.status==="addressed"&&before(match)?.verdicts?.[f.aspect]?.verdict==="fail";
 function carried(match){
-  const last=match.reviews.findLast(r=>r.round<match.round),again=new Set([...everyRound,...(match.findings??[]).filter(f=>waiting(f,match.sheet)).map(f=>f.aspect)]);
+  const last=before(match),again=new Set([...everyRound,...(match.findings??[]).filter(f=>asked(match,f)).map(f=>f.aspect)]);
   return Object.fromEntries(Object.entries(last?.verdicts??{}).filter(([key,v])=>!again.has(key)&&(v.verdict!=="fail"||match.sheet)).map(([key,v])=>[key,{...v,from:v.from??last.round}]));
 }
 
@@ -267,7 +271,7 @@ export function photosFor(match,names=[]){
   const files=Object.entries(match.photos??{}).filter(([,p])=>p?.relevant===true).map(([f])=>f),findings=match.findings??[];
   if(!names.length){
     if(!(match.round>1))return files;
-    const open=new Set(findings.filter(f=>waiting(f,match.sheet)).map(f=>f.photo));
+    const open=new Set(findings.filter(f=>asked(match,f)).map(f=>f.photo));
     return files.filter(f=>open.has(f));
   }
   const wanted=new Set(),reviews=match.reviews??[];
@@ -472,8 +476,8 @@ export function readDiffs(text,key,{sheet=false}={}){
   const [since,...changes]=(line("交付版本")??"").split("："),after=changes.join("：").trim();
   if(sheet&&!/^\d{4}-\d\d-\d\d，([3-9]|\d\d) 張照片：\S{6,}/.test(line("草模對照")??""))fail("no 草模對照. Compare the rough model with at least three photographs before adding detail (npm run match -- <id> --rough cams.json) and write what it changed.");
   if(sheet&&last[2]!==key){
-    if(since!==key)fail(`round ${count} reviewed model ${last[2]}, but the model is now ${key}. Say what changed since: npm run match -- <id> --note --since "#3 #7 …" (the numbers fixed), or --since "只改地圖：…".`);
-    if(!/#\d/.test(after)&&!/^只改地圖/.test(after))fail("交付版本: name the differences this fixes (#3 #7), or 只改地圖：…. Anything else needs another round.");
+    if(since!==key)fail(`round ${count} reviewed model ${last[2]}, but the model is now ${key}. Say what changed since: npm run match -- <id> --note --since "#3 #7 …" (the numbers fixed), --since "只改地圖：…" or --since "只封裂縫：…".`);
+    if(!/#\d/.test(after)&&!/^只(改地圖|封裂縫)/.test(after))fail("交付版本: name the differences this fixes (#3 #7), 只改地圖：… or 只封裂縫：…. Anything else needs another round.");
   }else if(last[2]!==key)fail(`round ${count} reviewed model ${last[2]}, but the model is now ${key}. Its scripts or placement changed after the review: set "round" to ${count+1} in match.json, run npm run match -- <id>, and have the new pictures reviewed.`);
   if(!/\d/.test(last[3]??""))fail("the last round has no picture from standing height (行人視角). Run npm run match -- <id>; where it finds no place to stand, compare a photograph with a registered view near 1.6 m (hint.view).");
   const verdictOf=new Map();

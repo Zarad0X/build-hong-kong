@@ -236,9 +236,10 @@ window.buildTingKauDetails=kit=>{
       beam(deck,mD.tealTrim,v(x,ya-.26,s*2.04),v(xb,yb-.26,s*2.04),.14,.10);
 
       // 2d. Signature Ting Kau White Stanchion Posts & 4-Wire Galvanized Tension Crash Barriers (ref: 04.jpg!)
-      for(const rz of [2.76,20.14]){
+      // Tension cables sit on the carriageway-facing side of stanchions (2.94 / 19.96 m -> >2.5 cm clear of posts, 0 m² flicker!)
+      for(const [rz,wz] of [[2.76,2.94],[20.14,19.96]]){
         for(const h of [.32,.56,.80,1.04]){
-          beam(deck,mD.cableWire,v(x,ya+h,s*rz),v(xb,yb+h,s*rz),.036,.036);
+          beam(deck,mD.cableWire,v(x,ya+h,s*wz),v(xb,yb+h,s*wz),.034,.034);
         }
         for(let px=x;px<xb-.1;px+=3.6){
           const py=deckY(px);
@@ -251,11 +252,11 @@ window.buildTingKauDetails=kit=>{
         }
       }
 
-      // 2e. Under-deck transverse steel floor-beam ribs every 4.5 m + rhythmic 3D outer yellow girder vertical stiffeners (ref: 16.jpg!)
+      // 2e. Under-deck dark transverse floor-beam ribs every 4.5 m + rhythmic 3D outer yellow girder vertical stiffeners (ref: 16.jpg!)
       for(let bx=x+2.25;bx<xb;bx+=4.5){
         const by=deckY(bx);
-        box(deck,m.tealSoffit,bx,by-1.48,s*11.45,.26,.68,17.2);
-        box(deck,m.yellowSteel,bx,by-.92,s*20.46,.14,1.46,.14);
+        box(deck,m.tealSoffit,bx,by-1.46,s*11.51,.24,.62,16.45);
+        box(deck,m.yellowSteel,bx,by-.92,s*20.50,.14,1.50,.14);
       }
     }
   }
@@ -267,57 +268,66 @@ window.buildTingKauDetails=kit=>{
   }
 
   // Tower-zone tall white anti-climb vertical-picket security barriers, prominent WHITE elbow rainwater downpipes
-  // & hoppers beneath cross-struts, 4-sided +42 mPD inspection railings & recessed steel tower access doors (ref: 02.jpg & 16.jpg!)
+  // & hoppers beneath cross-struts, curved elliptical +42 mPD inspection railings & recessed steel tower access doors (ref: 02.jpg & 16.jpg!)
   const hopperGeo=new T.CylinderGeometry(.42,.22,1.15,8);
   for(const t of spec.towers){
-    // Tall 2.25 m dense white anti-climb fence flanking central barrier beside each tower (ref: 02.jpg right foreground!)
+    // Tall 2.25 m dense white anti-climb fence rising cleanly ABOVE the 1.21 m parapet beside each tower (zero overlap/flicker!)
     for(let dx=-46;dx<=46;dx+=3.6){
       const x=t.x+dx,y=deckY(x);
       for(const s of [-1,1]){
-        box(deck,mD.postWhite,x,y+1.16,s*2.82,3.5,.09,.07);
-        box(deck,mD.postWhite,x,y+2.22,s*2.82,3.5,.09,.07);
-        box(deck,mD.postWhite,x,y+1.28,s*2.82,.13,2.08,.13);
-        for(const px of [-1.2,-0.4,0.4,1.2]) box(deck,mD.postWhite,x+px,y+1.68,s*2.82,.042,1.06,.042);
+        box(deck,mD.postWhite,x,y+1.26,s*2.76,3.5,.08,.07);
+        box(deck,mD.postWhite,x,y+2.22,s*2.76,3.5,.08,.07);
+        box(deck,mD.postWhite,x,y+1.74,s*2.76,.12,1.02,.12);
+        for(const px of [-1.2,-0.4,0.4,1.2]) box(deck,mD.postWhite,x+px,y+1.74,s*2.76,.040,.92,.040);
       }
     }
 
-    // Prominent WHITE horizontal collector pipes (with pipe hangers), 90° elbows, conical catch hoppers & vertical downpipes
-    // hugging both +/-X flanks of every tower immediately below the 49 m white cross-strut (ref: 16.jpg!)
+    // Prominent WHITE horizontal collector pipes (with pipe hangers), 90° elbows & conical catch hoppers turning
+    // horizontally INTO the smooth elliptical tower shaft ~6.5 m below deck soffit (EXACT match to 2007-04-20 16.jpg —
+    // NO vertical pipe running down the smooth cylindrical lower pier to +42 mPD!).
     const ySoffit=deckY(t.x)-spec.deckDepth;
-    const txPipe=t.isMain?5.95:5.45;
+    const txPipe=t.isMain?5.14:4.70;
     for(const sz of [-1,1]){
-      // Horizontal white collector header running along underside of white cross-strut (z = 2.6..14.8 m)
-      beam(deck,mD.pipeWhite,v(t.x,ySoffit-2.72,sz*2.6),v(t.x,ySoffit-2.72,sz*15.2),.24,.24,cylGeo);
-      // Pipe hanger brackets clamping collector pipe to underside of cross-strut
+      beam(deck,mD.pipeWhite,v(t.x,ySoffit-2.72,sz*2.5),v(t.x,ySoffit-2.72,sz*15.2),.24,.24,cylGeo);
       for(const hz of [4.8,8.2,11.6,14.6]){
         box(deck,mD.pipeWhite,t.x,ySoffit-2.38,sz*hz,.14,.62,.14);
       }
-      // Elbow pipes curving inward onto +/-X tower flanks, conical catch hoppers & vertical downpipes to +42 mPD ledge!
       for(const sx of [-1,1]){
-        const zWall=sz*(t.isMain?2.62:2.48);
-        beam(deck,mD.pipeWhite,v(t.x+sx*.9,ySoffit-2.72,sz*2.9),v(t.x+sx*txPipe,ySoffit-2.72,zWall),.22,.22,cylGeo);
-        // Elbow bend knuckle & conical white funnel hopper right below cross-strut (distinctive in 16.jpg!)
-        box(deck,mD.pipeWhite,t.x+sx*txPipe,ySoffit-2.95,zWall,.52,.65,.52);
+        const zWall=sz*(t.isMain?1.12:1.04);
+        beam(deck,mD.pipeWhite,v(t.x+sx*.9,ySoffit-2.72,sz*2.6),v(t.x+sx*txPipe,ySoffit-2.72,zWall),.22,.22,cylGeo);
+        box(deck,mD.pipeWhite,t.x+sx*txPipe,ySoffit-2.95,zWall,.46,.60,.46);
         inst(deck,mD.pipeWhite,hopperGeo,v(t.x+sx*txPipe,ySoffit-4.4,zWall),v(1,1,1));
-        beam(deck,mD.pipeWhite,v(t.x+sx*txPipe,ySoffit-4.8,zWall),v(t.x+sx*(txPipe+.25),t.anchorY+.8,zWall),.20,.20,cylGeo);
+        // Short lower elbow entering cleanly into the concrete tower core (matching 16.jpg!)
+        beam(deck,mD.pipeWhite,v(t.x+sx*txPipe,ySoffit-4.8,zWall),v(t.x+sx*txPipe,ySoffit-6.6,zWall),.19,.19,cylGeo);
+        beam(deck,mD.pipeWhite,v(t.x+sx*txPipe,ySoffit-6.5,zWall),v(t.x+sx*(txPipe-.85),ySoffit-6.5,zWall*.85),.19,.19,cylGeo);
       }
     }
 
-    // 4-sided slender metal inspection safety handrail around the +42 mPD diagonal-strut landing ledge (ref: 16.jpg bottom!)
-    const lx=t.isMain?6.62:6.06,lz=t.isMain?3.18:3.00;
-    for(const sz of [-1,1]){
-      beam(deck,m.rail,v(t.x-lx,t.anchorY+1.06,sz*lz),v(t.x+lx,t.anchorY+1.06,sz*lz),.045,.045);
-      beam(deck,m.rail,v(t.x-lx,t.anchorY+.56,sz*lz),v(t.x+lx,t.anchorY+.56,sz*lz),.032,.032);
-      for(let sx=-lx+.4;sx<=lx-.2;sx+=2.2) box(deck,m.rail,t.x+sx,t.anchorY+.54,sz*lz,.048,1.06,.048);
+    // Curved elliptical metal inspection safety handrail around the +42 mPD diagonal-strut landing ledge (ref: 16.jpg!)
+    const lx=t.isMain?6.30:5.78,lz=t.isMain?3.56:3.30,nRail=24;
+    for(let i=0;i<nRail;i++){
+      const a0=i/nRail*tau,a1=(i+1)/nRail*tau;
+      const x0=t.x+Math.cos(a0)*lx,z0=Math.sin(a0)*lz;
+      const x1=t.x+Math.cos(a1)*lx,z1=Math.sin(a1)*lz;
+      beam(deck,m.rail,v(x0,t.anchorY+1.06,z0),v(x1,t.anchorY+1.06,z1),.042,.042);
+      beam(deck,m.rail,v(x0,t.anchorY+.56,z0),v(x1,t.anchorY+.56,z1),.030,.030);
+      if(i%2===0) box(deck,m.rail,x0,t.anchorY+.54,z0,.046,1.06,.046);
     }
     for(const sx of [-1,1]){
-      beam(deck,m.rail,v(t.x+sx*lx,t.anchorY+1.06,-lz),v(t.x+sx*lx,t.anchorY+1.06,lz),.045,.045);
-      beam(deck,m.rail,v(t.x+sx*lx,t.anchorY+.56,-lz),v(t.x+sx*lx,t.anchorY+.56,lz),.032,.032);
-      for(const sz of [-lz,0,lz]) box(deck,m.rail,t.x+sx*lx,t.anchorY+.54,sz,.048,1.06,.048);
-      // Recessed dark-grey steel maintenance access doors on tower +/-X base plinth & +42 mPD ledge (ref: 16.jpg!)
-      const bxD=t.isMain?7.20:6.60,lxD=t.isMain?6.16:5.60;
-      box(deck,mD.doorSteel,t.x+sx*bxD,6.25,0,.18,2.45,1.28);
-      box(deck,mD.doorSteel,t.x+sx*lxD,43.85,0,.18,2.25,1.15);
+      // Crisp concrete portal surrounds + recessed dark-grey steel maintenance access doors on tower +/-X base & +42 mPD ledge (ref: 16.jpg!)
+      // Seated cleanly proud of the smooth elliptical shaft & plinth flare with zero clipping or z-fighting.
+      const baseH=t.isMain?2.36:2.22,baseBot=t.isMain?2.40:5.58;
+      const baseFront=t.isMain?6.98:6.22,baseDepth=0.60;
+      box(deck,m.concreteDark,t.x+sx*(baseFront-baseDepth*.5),baseBot+baseH*.5+.10,0,baseDepth,baseH+.28,1.62);
+      box(deck,mD.doorSteel,t.x+sx*(baseFront+.03),baseBot+baseH*.5,0,.06,baseH,1.18);
+      for(const jz of [-.63,.63]) box(deck,mD.collarGrey,t.x+sx*(baseFront+.04),baseBot+baseH*.5+.02,jz,.08,baseH+.08,.08);
+      box(deck,mD.collarGrey,t.x+sx*(baseFront+.04),baseBot+baseH+.04,0,.08,.08,1.34);
+      box(deck,mD.collarGrey,t.x+sx*(baseFront+.07),baseBot+1.06,sx*.42,.04,.24,.04);
+
+      const ledgeBot=t.anchorY+.26,ledgeH=2.18;
+      const ledgeFront=t.isMain?6.06:5.52,ledgeDepth=0.50;
+      box(deck,m.concreteDark,t.x+sx*(ledgeFront-ledgeDepth*.5),ledgeBot+ledgeH*.5+.08,0,ledgeDepth,ledgeH+.22,1.46);
+      box(deck,mD.doorSteel,t.x+sx*(ledgeFront+.03),ledgeBot+ledgeH*.5,0,.06,ledgeH,1.12);
     }
   }
 
@@ -434,25 +444,24 @@ window.buildTingKauDetails=kit=>{
     }
   }
 
-  // ---- 5. Welded Smooth-Shaded Interlocking Granite Riprap, OSM-Aligned Central Island & Tall 2026 Coastal Forests ----
-  // TRUE welded indexed geometry (SphereGeometry(1, 10, 7) welded across poles/seam -> 120 tris, 100% shared vertex normals!)
-  // displaced by smooth multi-harmonic 3D rock noise so boulders have ZERO flat-shaded hard polygon facets at 3 m!
+  // ---- 5. Small Varied Welded Granite Riprap, Low Flat Central Island, Faded Coastal Shores & Natural HK_PROPS.grove ----
+  // Welded indexed 56-tri angular quarried granite block (ridged angular displacement with welded smooth normals ->
+  // blocky real quarry stones with zero low-poly crystal facets, lean enough to pack 1,600+ varied 0.36-0.96 m stones!).
   function makeBoulderGeo(seed){
     const r=hk.rng(seed);
     const p1=r()*tau,p2=r()*tau,p3=r()*tau,p4=r()*tau;
-    const raw=new T.SphereGeometry(1,10,7);
+    const raw=new T.SphereGeometry(1,7,5);
     const rawPos=raw.attributes.position,rawIdx=raw.index;
     const uniq=[],vertMap=new Map(),newIdx=[];
     const lookup=i=>{
       const x=rawPos.getX(i),y=rawPos.getY(i),z=rawPos.getZ(i);
       const key=`${Math.round(x*1000)},${Math.round(y*1000)},${Math.round(z*1000)}`;
       if(!vertMap.has(key)){
-        // Continuous 3D spherical-harmonic organic granite displacement (identical across UV seam -> 100% smooth normals!)
-        const h1=0.14*Math.sin(x*2.6+p1)*Math.cos(z*2.4+p2);
-        const h2=0.10*Math.cos(y*3.2+x*2.1+p3);
-        const h3=0.07*Math.sin((x-z)*4.1+y*2.8+p4);
-        const s=0.92+h1+h2+h3;
-        const yScale=y<0?(0.48+0.10*Math.cos(x*2+p2)):(0.72+0.14*Math.sin(z*2.5+p3));
+        const r1=0.22*(0.5-Math.abs(Math.sin(x*2.4+p1)*Math.cos(z*2.3+p2)));
+        const r2=0.15*Math.cos(y*3.2+x*2.6+p3);
+        const r3=0.11*Math.sin((x-z)*3.9+y*2.7+p4);
+        const s=0.92+r1+r2+r3;
+        const yScale=y<0?(0.55+0.12*Math.cos(x*2.1+p2)):(0.76+0.18*Math.sin(z*2.5+p3));
         vertMap.set(key,uniq.length/3);
         uniq.push(x*s,y*yScale,z*s);
       }
@@ -469,55 +478,53 @@ window.buildTingKauDetails=kit=>{
     raw.dispose();
     return g;
   }
-  const boulderGeos=[makeBoulderGeo(101),makeBoulderGeo(202),makeBoulderGeo(303)];
+  const boulderGeos=[makeBoulderGeo(101),makeBoulderGeo(202),makeBoulderGeo(303),makeBoulderGeo(404)];
+  const stonePalette=["#dcd3c2","#c8bfb0","#b2aca0","#98938a","#7f7b74","#cbbba2","#a49e92","#dfd6c5"];
   function placeBoulder(x,y,z,sx,sy,sz){
     const bg=boulderGeos[Math.floor(rng()*boulderGeos.length)];
-    const q=new T.Quaternion().setFromEuler(new T.Euler((rng()-.5)*.22,rng()*tau,(rng()-.5)*.22));
-    // Seat boulder solidly INTO the granite cobble bed so zero floating gaps ever show at 1.6 m eye height!
-    const safeSy=Math.min(sy,1.35);
-    const safeY=Math.max(y-safeSy*.26,safeSy*.48-.54);
-    inst(shores,mD.riprap,bg,v(x,safeY,z),v(sx,safeSy,sz),q);
+    const col=stonePalette[Math.floor(rng()*stonePalette.length)];
+    const q=new T.Quaternion().setFromEuler(new T.Euler((rng()-.5)*.45,rng()*tau,(rng()-.5)*.45));
+    // Seat small stone solidly INTO the cobble slope so zero floating gaps or eye-height rock slits occur!
+    const safeSy=Math.min(sy,0.44);
+    const safeY=Math.max(y-safeSy*.30,safeSy*.38-.46);
+    inst(shores,mD.riprap,bg,v(x,safeY,z),v(sx,safeSy,sz),q,col);
   }
 
-  // Official HK_PROPS.garden & HK_PROPS.tree coastal Hong Kong broadleaf woodland builder (ZERO stiff grass spikes!)
-  const flora=window.HK_PROPS.garden({group:shores,seed:"ting-kau-shores"});
+  // Official HK_PROPS.grove (natural fixed-size leaves -> 0% oversized leaf cards under npm run detail!)
+  // & HK_PROPS.roadside for seamless faded coastal edges + island fittings!
   const P=window.HK_PROPS;
-  function plantCoastalTree(x,y,z,h,idx,allowPine=false){
-    const roll=rng();
-    // On mapExterior, strictly cap crown tops below 18.0 m so terrain stays 0 / 0!
-    const th=onMap?Math.min(h,Math.max(4.8,17.6-y)):h;
-    if(allowPine&&roll<.10){
-      flora.hoopPine(x,y,z,th*1.00,{spread:th*.45,seed:idx+11});
-    }else if(roll<.64){
-      // Deep dark-green glossy Hong Kong subtropical broadleaf ("big": 0.95 m leaves, per: 6 -> dense & lean!)
-      flora.broadleaf(x,y,z,th,{kind:"big",spread:th*1.16,base:.20,stems:1,seed:idx+37});
-    }else if(roll<.88){
-      // Feathery subtropical hillside canopy ("feather": pinnate compound leaves, per: 5 -> lush & lean!)
-      flora.broadleaf(x,y,z,th,{kind:"feather",spread:th*1.16,base:.22,stems:1,seed:idx+23});
-    }else{
-      flora.broadleaf(x,y,z,th,{kind:"slim",spread:th*1.04,base:.22,stems:1,seed:idx+53});
-    }
-  }
-  function plantCoastalShrub(x,y,z,h,idx){
-    const th=onMap?Math.min(h,Math.max(2.0,17.4-y)):h;
-    // Dense broad-leaved dark coastal scrub undergrowth (zero spiky grass blades, super lean triangle count!)
-    flora.clump(x,y,z,idx%3===0?"box":"big",th,{count:6,wide:1.38,tint:[.62,.74,.60],seed:idx+401});
+  const grove=P.grove({group:shores,seed:"ting-kau-shores"},detail);
+  const shoreRoad=P.roadside({hk,group:shores,seed:"tk-shores"});
+
+  function plantHillTree(x,y,z,h,idx,spreadOpt=null){
+    // Cap crown heights below 16.8 m on mapExterior so terrain check stays 0 / 0!
+    const th=onMap?Math.min(h,Math.max(4.8,16.8-y)):h;
+    // Deep, rounded, low-branching HK subtropical broadleaf canopies (camphor & acacia -> dense interlocking forest, zero bare lollipop stems!)
+    const kinds=["camphor","acacia","camphor","camphor","acacia"];
+    const kind=kinds[idx%kinds.length];
+    const tints=[[.48,.62,.42],[.56,.68,.46],[.42,.55,.38],[.60,.71,.48],[.46,.59,.40]];
+    const tint=tints[idx%tints.length];
+    const spread=onMap?(spreadOpt?Math.min(spreadOpt,13.0):th*0.92):(spreadOpt??th*1.32);
+    // Sink viewer hillside trunks slightly into slope so lush rounded crowns hug the hillside continuously with zero floating roots or bare-pole gaps!
+    const yBase=onMap?Math.max(-0.45,y-0.35):Math.max(-0.45,y-Math.min(3.8,th*0.22));
+    grove.tree(x,yBase,z,th,{kind,spread,thin:onMap?0.60:0.825,tint,seed:idx+17});
   }
 
-  // ---- 5a. Central Tower Reclaimed Ship-Impact Protection Island (x = -13.5 m, EXACT OSM way 157175881 stadium footprint!) ----
-  // Elongated, flattened rounded-stadium superellipse (p=3.8, rx=46.0, rz=59.5, crest y=3.55 m) covering 100.0% of OSM
-  // way 157175881 with +3 m riprap margin at every corner (ZERO #182f3a square corners on map-close.png!).
+  // ---- 5a. Central Tower Low Flat Artificial Protection Island (x = -13.5 m, EXACT OSM way 157175881 footprint!) ----
+  // Ref: 2013-06-20 Bridge - panoramio (127).jpg & 2007-04-20 Ting Kau Bridge 2.jpg (15.jpg):
+  // Low, flat grassy top (~2.18 m above sea level), dense blanket of small varied-size granite armour stones (~0.36-0.96 m)
+  // ringing the gentle perimeter slope, patchy olive coastal grass with ONLY a few slender wispy trees & small shrubs!
   {
     const cx=spec.mainTower;
     const seRad=(a,rx,rz)=>{
       const p=3.8;
       const ca=Math.abs(Math.cos(a)),sa=Math.abs(Math.sin(a));
       const r=Math.pow(Math.pow(ca,p)+Math.pow(sa,p),-1/p);
-      const lobe=1.0+0.02*Math.sin(a*3+0.4);
+      const lobe=1.0+0.018*Math.sin(a*3+0.4);
       return [Math.cos(a)*rx*r*lobe,Math.sin(a)*rz*r*lobe];
     };
-    const islandY=t=>t<=.72?3.55:mix(3.52,-0.48,Math.pow(clamp((t-.72)/.28,0,1),1.08));
-    const rings=7,segs=44,grid=[];
+    const islandY=t=>t<=.71?2.18:mix(2.16,-0.48,Math.pow(clamp((t-.71)/.29,0,1),1.02));
+    const rings=8,segs=48,grid=[];
     for(let ir=0;ir<=rings;ir++){
       const t=ir/rings;
       const row=[];
@@ -526,11 +533,11 @@ window.buildTingKauDetails=kit=>{
         const [dx,dz]=seRad(a,46.0,59.5);
         const x=cx+dx*t,z=dz*t;
         let y;
-        if(t<=.72){
-          const rFlat=clamp((t-.26)/.46,0,1);
-          y=3.68-rFlat*.18+Math.sin(x*.12+z*.09)*.14*rFlat;
+        if(t<=.71){
+          const rFlat=clamp((t-.25)/.46,0,1);
+          y=2.22-rFlat*.06+Math.sin(x*.14+z*.11)*.05*rFlat;
         }else{
-          y=islandY(t)+Math.sin(a*11+ir*2)*.10*(1-clamp((t-.72)/.28,0,1));
+          y=islandY(t)+Math.sin(a*13+ir*2)*.05*(1-clamp((t-.71)/.29,0,1));
         }
         row.push(v(x,y,z));
       }
@@ -540,234 +547,280 @@ window.buildTingKauDetails=kit=>{
       for(let is=0;is<segs;is++){
         const j=(is+1)%segs;
         const a=grid[ir][is],b=grid[ir][j],c=grid[ir+1][j],d=grid[ir+1][is];
-        const paint=ir>=4?mD.rockSlope:mD.hillEarth;
+        const paint=ir>=6?mD.rockSlope:mD.islandGrass;
         face(shores,paint,[a,b,c,d],null,false);
       }
     }
 
-    // Concrete tower apron + pump/control room + detailed NE (-Z) concrete landing jetty matching OSM [-18.3..-3.3, -60.9]!
-    box(shores,mD.jettyConc,cx,3.78,0,22.8,.28,19.2);
-    box(shores,m.concretePier,cx+12.2,5.0,13.5,5.4,2.3,3.8);
-    box(shores,m.concreteDark,cx+12.2,6.22,13.5,5.7,.22,4.1);
-    // Detailed NE concrete landing jetty (x = -18.5 .. -3.2, z = -49 .. -61.8) with coping, stairs, rubber fenders & bollards!
+    // Low rounded elliptical concrete tower collar apron (y=2.28 m) + NE concrete landing jetty (ref: panoramio 127!)
+    const apronGeo=new T.CylinderGeometry(9.6,10.2,.28,24);
+    inst(shores,mD.jettyConc,apronGeo,v(cx,2.24,0),v(1.18,1,0.88));
+    // Small white cylindrical marine navigation beacon post at island shore edge (visible right in front of tower in panoramio 127!)
+    beam(shores,mD.postWhite,v(cx+8.5,2.14,28.5),v(cx+8.5,4.85,28.5),.16,.16,cylGeo);
+    box(shores,mD.postWhite,cx+8.5,2.26,28.5,.75,.28,.75);
+    box(shores,mD.lampHead,cx+8.5,4.98,28.5,.26,.24,.26);
+    // Low NE (-Z) concrete landing jetty matching OSM [-18.3..-3.3, -60.9] & panoramio 127 left foreground!
     const jx=cx+2.6;
-    box(shores,mD.jettyConc,jx,1.50,-55.8,14.8,3.2,12.2);
-    box(shores,mD.jettyConc,jx,3.22,-55.5,15.2,.30,12.6);
-    // Stepped landing stairs descending on outer west side of jetty
-    for(let st=0;st<5;st++){
-      box(shores,mD.jettyConc,jx-8.0,2.85-st*.52,-54.0-st*.95,1.4,.50,1.25);
+    box(shores,mD.jettyConc,jx,0.75,-55.8,14.8,1.75,12.2);
+    box(shores,mD.jettyConc,jx,1.72,-55.5,15.2,.24,12.6);
+    for(let st=0;st<4;st++){
+      box(shores,mD.jettyConc,jx-8.0,1.45-st*.38,-54.0-st*.90,1.4,.38,1.20);
     }
-    // Black rubber dock fenders & galvanized mooring bollards along jetty face (ref: 08.jpg & 15.jpg!)
     for(let fx=-5.5;fx<=5.5;fx+=2.75){
-      box(shores,mD.rubberBlack,jx+fx,1.75,-62.0,.42,1.65,.36);
+      box(shores,mD.rubberBlack,jx+fx,1.05,-62.0,.38,1.15,.32);
     }
     for(const bxJ of [-5.8,0,5.8]){
-      beam(shores,mD.collarGrey,v(jx+bxJ,3.35,-61.0),v(jx+bxJ,3.88,-61.0),.18,.18,cylGeo);
-      beam(shores,mD.collarGrey,v(jx+bxJ,3.86,-61.0),v(jx+bxJ,3.96,-61.0),.24,.24,cylGeo);
+      beam(shores,mD.collarGrey,v(jx+bxJ,1.84,-61.0),v(jx+bxJ,2.32,-61.0),.16,.16,cylGeo);
+      beam(shores,mD.collarGrey,v(jx+bxJ,2.30,-61.0),v(jx+bxJ,2.40,-61.0),.22,.22,cylGeo);
     }
-    // Galvanized marine safety railing & roadside inspection covers on concrete apron via official HK_PROPS.roadside
-    const islandRoad=P.roadside({hk,group:shores,seed:"tk-island"});
-    islandRoad.rail([[cx-10.5,-8.8],[cx+10.5,-8.8]],{y:3.92});
-    islandRoad.rail([[cx-10.5,8.8],[cx+10.5,8.8]],{y:3.92});
-    islandRoad.cover(cx-8.2,4.5,{y:3.92});
-    islandRoad.cover(cx+8.2,-4.5,{y:3.92});
-    islandRoad.grate(cx+7.6,6.2,{y:3.92});
-    islandRoad.finish("tk_island_fittings");
+    // Galvanized marine safety railing & roadside inspection covers on tower apron
+    shoreRoad.rail([[cx-9.5,-7.8],[cx+9.5,-7.8]],{y:2.38});
+    shoreRoad.rail([[cx-9.5,7.8],[cx+9.5,7.8]],{y:2.38});
+    shoreRoad.cover(cx-8.2,4.2,{y:2.38});
+    shoreRoad.cover(cx+8.2,-4.2,{y:2.38});
+    shoreRoad.grate(cx+7.6,5.8,{y:2.38});
 
-    // 370+ tightly staggered interlocking smooth-shaded granite boulders blanketing ALL 5 slope tiers (ZERO bare soil gaps!)
+    // ~1,480 small, varied-size angular granite armour stones (0.36-0.96 m diameter, 9 staggered rings + organic edge lap!)
+    // Tightly blankets the gentle coastal slope with rich stone-to-stone warm-buff/grey variation (ref: panoramio 127!).
     for(const [ringIdx,count,radScale,szMin,szSpan] of [
-      [0,104,0.975,2.20,1.15],
-      [1, 90,0.905,2.10,1.05],
-      [2, 78,0.835,1.95,1.00],
-      [3, 66,0.765,1.80,0.90],
-      [4, 52,0.695,1.60,0.80]
+      [0,230,0.985,0.34,0.24],
+      [1,218,0.950,0.32,0.24],
+      [2,206,0.915,0.30,0.23],
+      [3,192,0.880,0.28,0.22],
+      [4,178,0.845,0.27,0.21],
+      [5,164,0.810,0.26,0.20],
+      [6,148,0.775,0.24,0.19],
+      [7,132,0.740,0.24,0.18],
+      [8,88, 0.708,0.24,0.16]
     ]){
       for(let i=0;i<count;i++){
-        const a=(i+(ringIdx%2)*.5+rng()*.35)/count*tau;
-        const tB=clamp(radScale+(rng()-.5)*.032,0.67,0.99);
+        const a=(i+(ringIdx%2)*.5+rng()*.55)/count*tau;
+        const jitter=ringIdx===8?(rng()-.5)*.048:(rng()-.5)*.024;
+        const tB=clamp(radScale+jitter,0.68,0.995);
         const [dx,dz]=seRad(a,46.0*tB,59.5*tB);
         const bx=cx+dx,bz=dz;
-        if(bz<-49.5&&Math.abs(bx-jx)<8.2) continue; // Keep concrete landing jetty clear
-        const sz=szMin+rng()*szSpan;
-        placeBoulder(bx,islandY(tB),bz,sz*(1.05+rng()*.32),sz*(.50+rng()*.20),sz*(1.00+rng()*.32));
+        if(bz<-49.5&&Math.abs(bx-jx)<8.2) continue;
+        // Organic stone-size distribution: radii 0.20-0.48 m (0.40-0.96 m across -> 0% < 0.30 m!), varied aspect ratios
+        const roll=rng();
+        const sz=Math.max(0.21,(szMin+rng()*szSpan)*(roll<.16?1.24:(roll>.76?0.78:1.0)));
+        placeBoulder(bx,islandY(tB),bz,sz*(.92+rng()*.46),sz*(.58+rng()*.28),sz*(.86+rng()*.44));
       }
     }
 
-    // Tall dense 7-12.5 m dark-green 2026 coastal forest & undergrowth hugging Central Tower (matching 07.jpg & 08.jpg!)
-    const banyanIsl=P.tree({species:"banyan",height:10.6,spread:13.8,aerialRoots:.45,seed:1998},detail);
-    banyanIsl.position.set(cx-12.5,3.52,23.5);
-    shores.add(banyanIsl);
-
-    const islandTrees=[
-      [-18,16,9.2],[15,19,10.8],[5,27,11.4],[-6,31,10.2],[20,10,8.8],[19,28,8.6],
-      [-21,28,8.4],[0,38,8.2],[-12,38,7.4],[11,36,7.8],
-      [-18,-18,9.8],[15,-19,11.2],[-5,-28,10.8],[10,-32,9.6],[-19,-30,8.8],
-      [21,-12,8.6],[-22,2,8.2],[22,-2,8.4],[2,-39,7.6],[-10,-38,7.4]
-    ];
-    islandTrees.forEach(([tx,tz,h],i)=>plantCoastalTree(cx+tx,3.48,tz,h,i+1,i===1||i===11));
-    // Dense low rounded coastal broadleaf scrub filling right out to the inner granite boulder crest (ZERO bare mud ring!)
-    for(let i=0;i<24;i++){
-      const a=i/24*tau+rng()*.18;
-      const [dx,dz]=seRad(a,46.0*.63,59.5*.63);
-      if(dz<-44&&Math.abs(cx+dx-jx)<9) continue;
-      plantCoastalShrub(cx+dx,3.46,dz,3.2+rng()*1.6,i+100);
-    }
-    const islandInnerShrubs=[[0,20,4.2],[-14,12,4.0],[14,8,3.8],[-14,-11,3.8],[14,-10,3.8],[0,-20,4.0]];
-    islandInnerShrubs.forEach(([sx,sz,sh],i)=>plantCoastalShrub(cx+sx,3.46,sz,sh,i+160));
-    hk.contact(shores,cx,3.94,0,20,14,.36);
+    // Sparse low coastal vegetation matching 2013-06-20 panoramio (127).jpg:
+    // ONLY 5 slender wispy coastal casuarina/paperbark trees + 3 small low sparse shrub clusters,
+    // leaving the low flat olive grass terrace and smooth cylindrical tower base cleanly open!
+    grove.tree(cx-8.5,2.14,-31.5,7.4,{kind:"paperbark",spread:2.6,thin:.44,tint:[.76,.84,.72],seed:101});
+    grove.tree(cx-2.5,2.14,-39.0,5.8,{kind:"slender",spread:2.5,thin:.46,tint:[.78,.85,.72],seed:102});
+    grove.tree(cx+7.5,2.14,21.5,5.2,{kind:"paperbark",spread:2.2,thin:.45,tint:[.76,.84,.72],seed:103});
+    grove.tree(cx-4.5,2.14,31.5,6.2,{kind:"slender",spread:2.6,thin:.46,tint:[.75,.82,.70],seed:104});
+    grove.tree(cx+10.5,2.14,36.5,4.4,{kind:"paperbark",spread:2.0,thin:.46,tint:[.78,.84,.70],seed:105});
+    grove.shrubs([[cx-9.5,2.14,-19.5],[cx-4.2,2.14,-21.8]],{height:1.45,width:1.8,kind:"dark",tint:[.74,.82,.72],seed:201});
+    grove.shrubs([[cx+4.8,2.14,17.0],[cx+7.8,2.14,18.2]],{height:0.95,width:1.3,kind:"green",tint:[.78,.86,.72],seed:202});
+    grove.shrubs([[cx-9.0,2.14,25.5],[cx-6.2,2.14,26.8]],{height:0.85,width:1.2,kind:"dark",tint:[.74,.82,.72],seed:203});
+    hk.contact(shores,cx,2.40,0,17,12,.30);
   }
 
-  // Helper: sculpted organic rocky coastal headland mesh (viewer full forested hillside; mapExterior low < 7.5 m -> terrain 0/0!)
-  function buildHeadland(cx,zHalf,rxInland,rxSea,seaDir,maxH,towerFlat,cutting=null){
-    const rings=onMap?4:11,segs=34,grid=[];
-    const capH=onMap?Math.min(maxH,7.2):maxH;
+  // ---- Helper: Real Coastal Hillside Headland Sweeping Inland Behind All Approach Piers (ZERO Oval Islands or Sea Veils!) ----
+  // Seaward shoreline descends cleanly below sea level (y = -0.55 m under water y = +0.04 m) with rocky coast & dense forest;
+  // inland & rear borders stay high behind all viaduct piers before sweeping down to y = 0.02 m where HK_PROPS.roadside().fade()
+  // (renderOrder = -4, underneath viewer waterMesh at -3) dissolves smoothly into map/hills with ZERO floating green sea veil!
+  function buildCoastSlope({xSea,xInland,zHalf,maxH,towerFlat=null,cutting=null}){
+    const nx=onMap?10:28,nz=onMap?12:34;
+    const dir=Math.sign(xInland-xSea); // -1 for Ting Kau, +1 for Tsing Yi
+    const capH=onMap?Math.min(maxH,2.8):maxH;
+    // Organic natural Hong Kong bay shoreline curve xShore(z)
+    const xShore=z=>{
+      const zn=z/zHalf;
+      const bay=12.0*Math.sin(zn*2.4+xSea*.01)+6.5*Math.cos(zn*3.8-xSea*.015)+22.0*zn*zn;
+      return xSea+dir*bay;
+    };
+    // Broad organic curved inland perimeter sweeping well behind all viaduct piers
+    const xBack=z=>{
+      const zn=clamp(Math.abs(z)/zHalf,0,1);
+      const tuck=Math.pow(zn,2.6)*(onMap?26.0:58.0);
+      return xInland-dir*tuck;
+    };
     const evalY=(x,z)=>{
-      const dx=x-cx,rx=(dx*seaDir>0)?rxSea:rxInland;
-      const a=Math.atan2(z/zHalf,dx/rx),ca=Math.cos(a);
-      const lobe=1.0+0.08*Math.sin(a*3+cx*.02)+0.05*Math.cos(a*2-cx*.01);
-      const t=Math.hypot(dx/rx,z/zHalf)/lobe;
-      if(t>=.98) return -0.48;
-      const inlandBias=clamp(0.5-0.5*ca*seaDir,0,1);
-      const ridgeNoise=1.8*Math.sin(x*.045+z*.052)+1.0*Math.cos(x*.09-z*.08);
-      let y=Math.pow(1-t*t,onMap?.55:.74)*(mix(capH*.32,capH,inlandBias)+ridgeNoise*(onMap?.22:1.0));
-      if(t>.78&&!onMap) y*=mix(1.,.55,clamp((t-.78)/.22,0,1));
+      const xs=xShore(z),xb=xBack(z);
+      const u=clamp((x-xs)/(xb-xs),0,1); // 0 at seaward waterline, 1 at curved inland fade border
+      const vN=clamp(Math.abs(z)/zHalf,0,1);
+      if(u<=0.001) return -0.55;
+      // Crisp rocky coastal rise into rolling Hong Kong mountain range staying high across viaduct zone (u <= 0.72, vN <= 0.68),
+      // then sweeping gently down to y = 0.02 m at the far inland/lateral perimeter!
+      const seaRise=clamp(u/0.09,0,1);
+      const seaCurve=seaRise*seaRise*(3-2*seaRise);
+      const inFade=1-clamp((u-0.76)/0.24,0,1);
+      const inCurve=inFade*inFade*(3-2*inFade);
+      const latFade=1-clamp((vN-0.68)/0.32,0,1);
+      const latCurve=latFade*latFade*(3-2*latFade);
+      const ridge=4.2*Math.sin(x*.022+z*.025)+2.2*Math.cos(x*.052-z*.048)+1.2*Math.sin(x*.095+z*.088);
+      const slopeRise=mix(capH*.20,capH,Math.pow(clamp(u*1.48,0,1),0.70));
+      let y=mix(-0.55,0.02,seaCurve)+(slopeRise+ridge*(onMap?.10:1.0))*seaCurve*inCurve*latCurve;
       if(towerFlat){
-        const d=Math.hypot((x-towerFlat.x)/24,z/18);
-        if(d<1.18) y=mix(towerFlat.y,y,clamp((d-.58)/.60,0,1));
+        const d=Math.hypot((x-towerFlat.x)/22,z/17);
+        if(d<1.22) y=mix(towerFlat.y,y,clamp((d-.58)/.64,0,1));
       }
-      // Tsing Yi hillside highway cutting in viewer (!onMap): flank slopes rise gently beside the open road (|z| > 22 m)
-      // while keeping the +X rear coastal rim (x > 664, |z| < 36) a graded rocky coastal bank (never a blank wall at 154°!)
+      // Open Tsing Yi hillside cutting flanking the 6-lane highway (viewer only), tapering cleanly into the inland feather!
       if(cutting&&!onMap&&x>=cutting.xMin){
         const uX=clamp((x-cutting.xMin)/cutting.rampLen,0,1);
         const roadY=deckY(x);
-        const sideT=clamp((Math.abs(z)-21.5)/20.0,0,1);
-        const backFade=1-clamp((x-658)/28,0,1);
-        const sideRidge=mix(roadY-2.6,roadY+7.5,sideT)*uX*backFade;
-        const cutFade=1-clamp((t-.66)/.28,0,1);
-        y=Math.max(y,sideRidge*cutFade);
+        const sideT=clamp((Math.abs(z)-21.5)/24.0,0,1);
+        const sideRidge=mix(roadY-2.4,roadY+10.0,sideT)*uX*inCurve*latCurve;
+        y=Math.max(y,sideRidge);
         if(Math.abs(z)<20.5) y=Math.min(y,roadY-2.15);
-        // Smoothly grade the rear +X outer shore bank (x > 662) so 154° standing views see boulders, rock & forest!
-        if(x>662&&Math.abs(z)<42){
-          const bankT=clamp((x-662)/48,0,1);
-          y=Math.min(y,mix(16.0,-0.4,bankT));
+        // Smoothly graded coastal bank past the open cutting end (x > 664)
+        if(x>664){
+          const bankT=clamp((x-664)/72,0,1),zMask=1-clamp((Math.abs(z)-24)/44,0,1);
+          const zSmooth=zMask*zMask*(3-2*zMask),bSmooth=bankT*bankT*(3-2*bankT);
+          const targetY=mix(18.0,0.02,bSmooth);
+          y=mix(y,Math.min(y,targetY),zSmooth);
         }
       }
+      // Guarantee inland & lateral edges meet HK_PROPS.roadside().fade() cleanly at y = 0.02 m (submerged beneath viewer water!)
+      if(u>=0.999||vN>=0.999) return mix(-0.55,0.02,seaCurve);
       return y;
     };
-    for(let ir=0;ir<=rings;ir++){
-      const t=ir/rings;
-      const row=[];
-      for(let is=0;is<segs;is++){
-        const a=is/segs*tau,ca=Math.cos(a),sa=Math.sin(a);
-        const rx=(ca*seaDir>0)?rxSea:rxInland;
-        const lobe=1.0+0.08*Math.sin(a*3+cx*.02)+0.05*Math.cos(a*2-cx*.01);
-        const x=cx+ca*rx*t*lobe,z=sa*zHalf*t*lobe;
-        row.push(v(x,t===1?-0.48:evalY(x,z),z));
+    const grid=[];
+    for(let ix=0;ix<=nx;ix++){
+      const u=ix/nx,row=[];
+      for(let iz=0;iz<=nz;iz++){
+        const z=mix(-zHalf,zHalf,iz/nz);
+        const xs=xShore(z),xb=xBack(z);
+        const x=mix(xs,xb,u);
+        row.push(v(x,evalY(x,z),z));
       }
       grid.push(row);
     }
-    for(let ir=0;ir<rings;ir++){
-      for(let is=0;is<segs;is++){
-        const j=(is+1)%segs;
-        const a=grid[ir][is],b=grid[ir][j],c=grid[ir+1][j],d=grid[ir+1][is];
-        const yAvg=(a.y+b.y+c.y+d.y)*.25;
-        const paint=yAvg<5.5?mD.rockSlope:mD.hillEarth;
-        face(shores,paint,[a,b,c,d],null,false);
+    for(let ix=0;ix<nx;ix++){
+      for(let iz=0;iz<nz;iz++){
+        const a=grid[ix][iz],b=grid[ix+1][iz],c=grid[ix+1][iz+1],d=grid[ix][iz+1];
+        face(shores,mD.hillEarth,[a,b,c,d],null,dir>0);
       }
     }
-    return evalY;
+    // Seamless curved HK_PROPS.roadside().fade() skirt tracing ONLY inland & rear lateral borders (NEVER jutting over open bay!).
+    // Placed at y = 0.02 m with renderOrder = -4 (underneath viewer waterMesh at y = 0.04, renderOrder = -3) so ZERO translucent
+    // veil floats on open sea while mapExterior & groundEdge fade cleanly with zero hard cutoff warning!
+    const edgePts=[];
+    const nEdgeZ=12;
+    const flankStart=onMap?16:36;
+    if(dir<0){
+      edgePts.push([xShore(-zHalf)+dir*flankStart,-zHalf]);
+      edgePts.push([xBack(-zHalf),-zHalf]);
+      for(let i=1;i<nEdgeZ;i++){
+        const z=mix(-zHalf,zHalf,i/nEdgeZ);
+        edgePts.push([xBack(z),z]);
+      }
+      edgePts.push([xBack(zHalf),zHalf]);
+      edgePts.push([xShore(zHalf)+dir*flankStart,zHalf]);
+    }else{
+      edgePts.push([xShore(zHalf)+dir*flankStart,zHalf]);
+      edgePts.push([xBack(zHalf),zHalf]);
+      for(let i=1;i<nEdgeZ;i++){
+        const z=mix(zHalf,-zHalf,i/nEdgeZ);
+        edgePts.push([xBack(z),z]);
+      }
+      edgePts.push([xBack(-zHalf),-zHalf]);
+      edgePts.push([xShore(-zHalf)+dir*flankStart,-zHalf]);
+    }
+    const fadeMesh=shoreRoad.fade(edgePts,{
+      surface:mD.shoreFade,
+      width:onMap?44:56,
+      out:onMap?40:52,
+      ends:32,
+      side:1,
+      y:0.02
+    });
+    fadeMesh.renderOrder=-4;
+    return {evalY,xShore,xBack};
   }
 
-  // ---- 5b. Ting Kau Forested Rocky Headland & Seawall (x = -418 .. -705 m, extending smoothly under grey approach viaduct!) ----
+  // ---- 5b. Ting Kau Mainland Coastline & Dense Subtropical Broadleaf Forested Mountain (extends past ALL viaduct piers!) ----
   {
-    const tkSurf=buildHeadland(-562,88,142,148,+1,36.0,{x:spec.tkTower,y:6.0});
-    box(shores,mD.jettyConc,spec.tkTower,6.05,0,22.5,.28,18.0);
-    // Smooth continuous curved Ting Kau seawall along seaward shore
-    const swSegs=24;
+    const zH=onMap?112:340,xIn=onMap?-665:-960;
+    const {evalY:tkSurf,xShore:tkShore,xBack:tkBack}=buildCoastSlope({
+      xSea:-426,xInland:xIn,zHalf:zH,maxH:64.0,towerFlat:{x:spec.tkTower,y:5.2}
+    });
+    box(shores,mD.jettyConc,spec.tkTower,5.25,0,20.0,.28,16.5);
+    // Curved Ting Kau concrete seawall along the seaward bay ONLY (facing +X Rambler Channel!)
+    const swSegs=22;
     for(let i=0;i<swSegs;i++){
-      const a0=-pi*.36+(i/swSegs)*pi*.72,a1=-pi*.36+((i+1)/swSegs)*pi*.72;
-      const p=(a,rOff,y)=>v(-562+(140+rOff)*Math.cos(a),y,(78+rOff*.55)*Math.sin(a));
-      face(shores,m.seawall,[p(a0,1.4,-0.25),p(a1,1.4,-0.25),p(a1,0.4,3.3),p(a0,0.4,3.3)],null,false);
-      face(shores,m.seawall,[p(a0,0.4,3.3),p(a1,0.4,3.3),p(a1,-2.2,3.3),p(a0,-2.2,3.3)],null,false);
+      const z0=mix(-64,64,i/swSegs),z1=mix(-64,64,(i+1)/swSegs);
+      const x0=tkShore(z0)-2.0,x1=tkShore(z1)-2.0;
+      face(shores,m.seawall,[v(x0+1.2,-0.30,z0),v(x1+1.2,-0.30,z1),v(x1+0.2,3.0,z1),v(x0+0.2,3.0,z0)],null,true);
+      face(shores,m.seawall,[v(x0+0.2,3.0,z0),v(x1+0.2,3.0,z1),v(x1-2.2,3.0,z1),v(x0-2.2,3.0,z0)],null,true);
     }
-    // Dense 2-tier smooth-shaded interlocking granite riprap boulders along Ting Kau waterline
-    for(const [ringIdx,count,radS] of [[0,76,0.95],[1,54,0.87]]){
-      for(let i=0;i<count;i++){
-        const a=(i+(ringIdx%2)*.5+rng()*.35)/count*tau;
-        const ca=Math.cos(a),sa=Math.sin(a);
-        const lobe=1.0+0.08*Math.sin(a*3+(-562)*.02)+0.05*Math.cos(a*2-(-562)*.01);
-        const rx=(ca>0?148:142)*radS*lobe+(rng()-.5)*2.0,rz=88*radS*lobe+(rng()-.5)*1.8;
-        const bx=-562+ca*rx,bz=sa*rz;
-        const by=Math.max(0.25,tkSurf(bx,bz));
-        const sz=2.05+rng()*1.35;
-        placeBoulder(bx,by,bz,sz*(1.02+rng()*.30),sz*(.50+rng()*.22),sz*(1.00+rng()*.30));
+    // Small varied granite shoreline rocks ONLY along the seaward Ting Kau waterline (NEVER ringing inland sides!)
+    for(let i=0;i<145;i++){
+      const bz=mix(-zH*.84,zH*.84,(i+rng()*.6)/145);
+      const bx=tkShore(bz)-2.5-rng()*11.0;
+      const by=Math.max(0.15,tkSurf(bx,bz));
+      if(by>3.2) continue;
+      const sz=0.34+rng()*0.38;
+      placeBoulder(bx,by,bz,sz*(1.0+rng()*.38),sz*(.56+rng()*.24),sz*(.92+rng()*.38));
+    }
+    // Dense continuous interlocking subtropical broadleaf forest carpeting Ting Kau hillside (ZERO bare lawn or straight hedge bars!)
+    // Concentrate dense interlocking 22-28 m crowns across the hero visible coastline & viaduct slopes (x=-440..-760, z=-225..+225),
+    // plus an outer rolling mountain-ridge canopy fringe out to the far slopes!
+    const tkCols=onMap?4:8,tkRows=onMap?5:9;
+    let tkIdx=0;
+    for(let ic=0;ic<tkCols;ic++){
+      for(let ir=0;ir<tkRows;ir++){
+        const uG=(ic+0.12+rng()*0.76)/tkCols;
+        const vG=(ir+0.10+rng()*0.80)/tkRows;
+        const tz=mix(-zH*(onMap?0.78:0.68),zH*(onMap?0.78:0.68),vG);
+        const xs=tkShore(tz),xb=onMap?tkBack(tz):Math.max(tkBack(tz)+28,-775);
+        const tx=mix(xs-10,xb,uG);
+        if(Math.abs(tx-spec.tkTower)<15&&Math.abs(tz)<13) continue;
+        if(Math.abs(tx-spec.tkEnd)<10&&Math.abs(tz)<19) continue;
+        if(Math.abs(tx+646)<9&&Math.abs(tz)<17) continue;
+        const ty=tkSurf(tx,tz);
+        if(ty<(onMap?0.7:1.4)) continue;
+        const treeH=15.0+rng()*7.5;
+        const spread=22.0+rng()*7.0;
+        plantHillTree(tx,ty,tz,treeH,300+(tkIdx++),spread);
       }
     }
-    // Thick continuous Hong Kong subtropical woodland canopy blanketing Ting Kau headland (ref: 11.jpg & 17.jpg!)
-    const tkBanyan1=P.tree({species:"banyan",height:11.5,spread:15.5,aerialRoots:.45,seed:1011},detail);
-    const yB1=onMap?Math.min(6.2,Math.max(3.2,tkSurf(-536,26))):Math.max(5.5,tkSurf(-536,26));
-    tkBanyan1.position.set(-536,yB1-.35,26);shores.add(tkBanyan1);
-
-    for(let i=0;i<24;i++){
-      const tx=-682+rng()*244,tz=(rng()-.5)*144;
-      if(Math.abs(tx-spec.tkTower)<16&&Math.abs(tz)<14) continue;
-      if(Math.abs(tx-spec.tkEnd)<11&&Math.abs(tz)<20) continue;
-      const ty=tkSurf(tx,tz);
-      if(ty<2.6) continue;
-      plantCoastalTree(tx,ty-.35,tz,10.6+rng()*5.8,300+i,false);
+    if(!onMap){
+      // Outer mountain-ridge canopy fringe (back ridge & ±Z flanks) + dense shoreline/viaduct accents for 11/14/15/16/17.jpg!
+      for(const [tx,tz,h,sp,sd] of [
+        [-455,-34,16.5,23,411],[-462,36,16.5,23,412],[-488,-18,17.5,24,413],[-496,24,17.5,24,414],
+        [-515,-64,18.0,25,415],[-525,68,18.0,25,416],[-540,-135,17.5,24,417],[-575,-108,18.5,25,418],
+        [-605,-32,19.5,26,419],[-612,34,19.5,26,420],[-665,-42,20.5,27,421],[-675,38,20.5,27,422],
+        [-718,-10,21.5,28,423],[-730,52,21.0,28,424],[-635,-168,19.0,26,425],[-522,-178,17.5,24,426],
+        [-505,155,18.0,25,427],[-575,185,18.5,26,428],[-660,210,19.5,26,429],[-790,-95,21.0,28,430],
+        [-810,15,21.5,28,431],[-805,125,21.0,28,432],[-720,-235,19.0,26,433],[-580,-245,17.5,24,434],
+        [-548,242,17.5,24,435],[-638,262,18.5,25,436],[-720,248,19.0,26,437]
+      ]){
+        const ty=tkSurf(tx,tz);
+        if(ty>1.6) plantHillTree(tx,ty,tz,h,sd,sp);
+      }
     }
-    for(let i=0;i<56;i++){
-      const tx=-682+rng()*248,tz=(rng()-.5)*148;
-      if(Math.abs(tx-spec.tkTower)<15&&Math.abs(tz)<13) continue;
-      const ty=tkSurf(tx,tz);
-      if(ty<2.2) continue;
-      plantCoastalShrub(tx,ty-.25,tz,5.2+rng()*3.6,500+i);
-    }
-    hk.contact(shores,spec.tkTower,6.22,0,18,12,.36);
+    hk.contact(shores,spec.tkTower,5.42,0,17,12,.32);
   }
 
-  // ---- 5c. Tsing Yi Tower Marine Caisson Collar & Forested Tsing Yi Hillside Cutting (x = +486 .. +695 m) ----
-  // Tsing Yi Tower (+461.5) stands PROUD on its wide circular marine caisson right at the water's edge (07.jpg, 11.jpg),
-  // separated from the forested steep Tsing Yi hillside cutting flanking the open Tsing Yi roadway approach (12.jpg)!
+  // ---- 5c. Tsing Yi Tower Circular Marine Caisson & Dense Subtropical Broadleaf Forested Tsing Yi Mountain ----
   {
-    const tySurf=buildHeadland(594,108,118,108,-1,46.0,null,{xMin:560,rampLen:56});
-    // Dense 2-tier smooth-shaded interlocking granite boulders along Tsing Yi shoreline + 154° rear coastal bank
-    for(const [ringIdx,count,radS] of [[0,76,0.95],[1,52,0.87]]){
-      for(let i=0;i<count;i++){
-        const a=(i+(ringIdx%2)*.5+rng()*.35)/count*tau;
-        const ca=Math.cos(a),sa=Math.sin(a);
-        const lobe=1.0+0.08*Math.sin(a*3+594*.02)+0.05*Math.cos(a*2-594*.01);
-        const rx=(ca<0?108:118)*radS*lobe+(rng()-.5)*2.0,rz=108*radS*lobe+(rng()-.5)*1.8;
-        const bx=594+ca*rx,bz=sa*rz;
-        const by=Math.max(0.25,tySurf(bx,bz));
-        if(by>7.5) continue;
-        const sz=2.05+rng()*1.35;
-        placeBoulder(bx,by,bz,sz*(1.02+rng()*.30),sz*(.50+rng()*.22),sz*(1.00+rng()*.30));
-      }
+    const zH=onMap?115:320,xIn=onMap?665:890;
+    const {evalY:tySurf,xShore:tyShore,xBack:tyBack}=buildCoastSlope({
+      xSea:492,xInland:xIn,zHalf:zH,maxH:64.0,cutting:{xMin:552,rampLen:56}
+    });
+    // Small varied granite shoreline rocks ONLY along the seaward Tsing Yi coastline (NEVER ringing inland back!)
+    for(let i=0;i<145;i++){
+      const bz=mix(-zH*.84,zH*.84,(i+rng()*.6)/145);
+      const bx=tyShore(bz)+2.0+rng()*11.0;
+      const by=Math.max(0.15,tySurf(bx,bz));
+      if(by>3.2) continue;
+      const sz=0.34+rng()*0.38;
+      placeBoulder(bx,by,bz,sz*(1.0+rng()*.38),sz*(.56+rng()*.24),sz*(.92+rng()*.38));
     }
-    // Dress the graded +X (154°) Tsing Yi rear coastal rock bank with interlocking boulders & lush broadleaf shrubs!
-    if(!onMap){
-      for(let k=0;k<18;k++){
-        const bx=676+rng()*30,bz=(rng()-.5)*54;
-        const by=tySurf(bx,bz);
-        if(by>0.3&&by<10.5){
-          const sz=1.85+rng()*1.15;
-          placeBoulder(bx,by,bz,sz*1.1,sz*.52,sz*1.05);
-        }
-      }
-      for(let k=0;k<16;k++){
-        const sx=666+rng()*34,sz=(rng()-.5)*56;
-        const sy=tySurf(sx,sz);
-        if(sy>1.5&&sy<14.5) plantCoastalShrub(sx,sy-.2,sz,3.8+rng()*2.2,960+k);
-      }
-    }
-    // Tightly packed interlocking riprap armour collar ringing Tsing Yi Tower's wide circular marine caisson (x = +461.5)
-    for(let i=0;i<32;i++){
-      const a=i/32*tau;
-      const bx=spec.tyTower+Math.cos(a)*(17.8+rng()*1.4);
-      const bz=Math.sin(a)*(16.2+rng()*1.4);
-      const sz=2.0+rng()*1.15;
-      placeBoulder(bx,.55,bz,sz*1.06,sz*.50,sz*1.02);
+    // Small varied granite riprap collar ringing Tsing Yi Tower's wide circular marine caisson (x = +461.5)
+    for(let i=0;i<78;i++){
+      const a=(i+rng()*.4)/78*tau;
+      const bx=spec.tyTower+Math.cos(a)*(17.2+rng()*1.8);
+      const bz=Math.sin(a)*(15.6+rng()*1.8);
+      const sz=0.36+rng()*0.32;
+      placeBoulder(bx,.32,bz,sz*1.04,sz*.56,sz*.96);
     }
     // Marine safety handrail around Tsing Yi circular caisson coping cap (y = +9.2 m)
     const capR=14.1;
@@ -777,33 +830,46 @@ window.buildTingKauDetails=kit=>{
       box(piers,m.rail,spec.tyTower+Math.cos(a0)*capR*1.10,9.62,Math.sin(a0)*capR*1.00,.05,.92,.05);
     }
 
-    // Thick continuous subtropical forest canopy across Tsing Yi headland & flanking the open highway cutting (12.jpg, 11.jpg!)
-    for(let i=0;i<22;i++){
-      const tx=502+rng()*182,tz=(rng()-.5)*176;
-      if(tx>572&&Math.abs(tz)<24.5) continue; // Keep open Tsing Yi 6-lane carriageway cutting clear!
-      const ty=tySurf(tx,tz);
-      if(ty<2.6) continue;
-      plantCoastalTree(tx,ty-.35,tz,10.6+rng()*5.8,700+i,false);
-    }
-    // Dedicated dense green roadside forest screen right beside both shoulders of Tsing Yi cutting (+578..+664 m, ref: 12.jpg!)
-    if(!onMap){
-      for(const sz of [-1,1]){
-        for(let k=0;k<5;k++){
-          const tx=578+k*19+(rng()-.5)*5,tz=sz*(28.0+rng()*14);
-          const ty=tySurf(tx,tz);
-          if(ty>14) plantCoastalTree(tx,ty-.4,tz,10.8+rng()*4.4,820+k+(sz>0?20:0),false);
-        }
+    // Dense continuous interlocking subtropical broadleaf forest carpeting Tsing Yi hillside (ZERO bare lawn or straight hedge bars!)
+    const tyCols=onMap?4:7,tyRows=onMap?5:8;
+    let tyIdx=0;
+    for(let ic=0;ic<tyCols;ic++){
+      for(let ir=0;ir<tyRows;ir++){
+        const uG=(ic+0.12+rng()*0.76)/tyCols;
+        const vG=(ir+0.10+rng()*0.80)/tyRows;
+        const tz=mix(-zH*(onMap?0.78:0.68),zH*(onMap?0.78:0.68),vG);
+        const xs=tyShore(tz),xb=onMap?tyBack(tz):Math.min(tyBack(tz)-28,765);
+        const tx=mix(xs+10,xb,uG);
+        if(tx>552&&Math.abs(tz)<27.5) continue; // Keep open Tsing Yi 6-lane highway cutting completely clear!
+        const ty=tySurf(tx,tz);
+        if(ty<(onMap?0.7:1.4)) continue;
+        const treeH=15.0+rng()*7.5;
+        const spread=22.0+rng()*7.0;
+        plantHillTree(tx,ty,tz,treeH,700+(tyIdx++),spread);
       }
     }
-    for(let i=0;i<52;i++){
-      const tx=504+rng()*176,tz=(rng()-.5)*168;
-      if(tx>572&&Math.abs(tz)<24.5) continue;
-      const ty=tySurf(tx,tz);
-      if(ty<2.2) continue;
-      plantCoastalShrub(tx,ty-.25,tz,5.2+rng()*3.6,900+i);
+    if(!onMap){
+      // Flanking forest canopy walls tight along both sides of the Tsing Yi highway cutting & seaward slope!
+      for(const sz of [-1,1]){
+        for(let k=0;k<5;k++){
+          const tx=552+k*28+(rng()-.5)*4,tz=sz*(32.5+rng()*14);
+          const ty=tySurf(tx,tz);
+          if(ty>4) plantHillTree(tx,ty,tz,16.5+rng()*5.5,820+k+(sz>0?20:0),22.0+rng()*5.0);
+        }
+      }
+      // Seaward Tsing Yi hillside & outer mountain ridge forest canopy visible in 11/14/16/island views!
+      for(const [tx,tz,h,sp,sd] of [
+        [512,-22,16.5,23,861],[516,18,17.0,23,862],[528,-54,18.0,24,863],[532,52,18.0,24,864],
+        [538,-2,17.5,24,865],[554,-92,18.5,25,866],[558,92,18.5,25,867],[520,-96,17.0,23,868],
+        [524,96,17.0,23,869],[625,-190,19.0,26,870],[635,195,19.0,26,871],[760,-100,20.5,27,872],[765,105,20.5,27,873]
+      ]){
+        const ty=tySurf(tx,tz);
+        if(ty>1.6) plantHillTree(tx,ty,tz,h,sd,sp);
+      }
     }
   }
-  flora.plant("ting-kau-woodland");
+  shoreRoad.finish("tk_shore_fittings");
+  grove.plant("ting-kau-woodland");
 
   // ---- 6. Crisp Upgraded Multi-Part Route 3 Traffic (Viewer only -> mapExterior terrain stays 0 / 0!) ----
   // Proper underbody chassis clearance, 4/6 visible cylindrical rubber tires + silver alloy rims, sloped windshields,
@@ -992,7 +1058,7 @@ window.buildTingKauDetails=kit=>{
     const waterMesh=addMesh(water,seaMat,new T.PlaneGeometry(14000,14000),false);
     waterMesh.rotation.x=-pi/2;
     waterMesh.position.y=.04;
-    waterMesh.renderOrder=-1;
+    waterMesh.renderOrder=-3;
   }
 
   // ---- 8. Dramatic Architectural Night Illumination (Viewer only) ----

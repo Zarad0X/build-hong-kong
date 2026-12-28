@@ -19,6 +19,7 @@
 - [全橋西南正立面實景（2020-10-26）](<https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2020.jpg>)
 - [青衣端橋軸正視實景（2019-11-01）](<https://commons.wikimedia.org/wiki/File:HK_%E5%9F%8E%E5%B7%B4_CityBus_962B_view_%E9%9D%92%E8%A1%A3_Tsing_Yi_Island_%E9%95%B7%E9%9D%92%E5%85%AC%E8%B7%AF_Cheung_Tsing_Highway_toward_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_November_2019_SS2_08.jpg>)
 - [雙幅橋面、縱向穩定索與中央氣隙實景（2018-11-30）](<https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_201811.jpg>)
+- [中央防撞人工島、圓柱塔身與黑底黃樑仰視實景（2013-06-20）](<https://commons.wikimedia.org/wiki/File:Bridge_-_panoramio_(127).jpg>)
 - [東北側近觀中央主塔、汀九塔與橫撐（2011-12-18）](<https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_(Hong_Kong).JPG>)
 - [中央人工島拋石護坡與青衣端斜視（2007-04-20）](<https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2.jpg>)
 - [橋塔橫撐、混凝土水漬與深藍綠橋底近景（2007-04-20）](<https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg>)

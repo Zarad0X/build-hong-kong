@@ -14,7 +14,7 @@
   "shape": "全長 1,177 米三塔四跨斜拉橋橫越藍巴勒海峽。三座單柱混凝土橋塔配金黃色塔頂索錨罩及橋底白色橫撐翼，四索面 384 條斜拉索與中央塔頂直抵兩外塔橋底的縱向穩定索構成標誌性輪廓。",
   "credit": "Schlaich Bergermann Partner · Binnie Black & Veatch · 1998 年通車 · 主橋 1,177 米",
   "builtBy": "bclz19",
-  "props": ["tree","garden","street","roadside"],
+  "props": ["grove","street","roadside","weather"],
   "sources": [
     ["路政署汀九橋技術單張","https://www.hyd.gov.hk/en/information_corner/hyd_factsheets/doc/e_Ting_Kau_Bridge.pdf"],
     ["Schlaich Bergermann Partner 設計項目頁","https://www.sbp.de/en/project/ting-kau-bridge/"],
@@ -24,6 +24,7 @@
     ["青衣側望三塔與中央人工島實景（2026）","https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_25-04-2026(2).jpg"],
     ["青衣觀景台三塔與防撞島實景（2026）","https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2026_01_part2.jpg"],
     ["橋塔橫撐與斜拉穩定索近景（2007）","https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg"],
+    ["中央人工島與橋底黃色橫樑近景（2013）","https://commons.wikimedia.org/wiki/File:Bridge_-_panoramio_(127).jpg"],
     ["雙幅橋面、縱向穩定索與中央氣隙實景（2018）","https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_201811.jpg"],
     ["地圖橋線與人工島定位","https://www.openstreetmap.org/way/157812462"]
   ],

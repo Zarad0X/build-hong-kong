@@ -152,5 +152,6 @@ write_mesh(
     obj.data,
     "makeTingKauCrossStrut",
     sys.argv[sys.argv.index("--") + 1],
-    "Ting Kau Bridge sculpted 49 m white transverse steel cross-strut wing & bolted gusset wingtips, Blender 5.2.6 LTS, 0.1 mm units."
+    "Ting Kau Bridge sculpted 49 m white transverse steel cross-strut wing & bolted gusset wingtips, Blender 5.2.6 LTS, 0.1 mm units.",
+    stable=True
 )

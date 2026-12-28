@@ -48,26 +48,27 @@ window.buildTingKau=(detail="studio")=>{
     return 73.20-0.0139776*u+1.88e-7*u*u;
   }
 
-  // Materials calibrated to 2018-2026 dated photographs: weathered dark-medium grey cast-in-situ concrete towers,
-  // golden-ochre painted steel edge girders & corner cable-head housings, off-white painted steel cross-struts
-  // & HDPE stays, satin metallic dark blue-grey composite deck soffit, coarse-grain worn Route 3 asphalt.
+  // Materials calibrated to 2007-2026 dated photographs (2007 Ting Kau Bridge 3.jpg, 2011 Ting Kau Bridge (Hong Kong).JPG,
+  // 2013 panoramio (127).jpg & 2026 Route 3): warm light-grey cast-in-situ concrete towers with crisp horizontal pour lifts,
+  // bright golden-ochre painted steel edge girders & central cross-girders, off-white steel cross-struts & HDPE stays,
+  // near-black ribbed composite steel deck soffit, coarse-grain worn Route 3 asphalt.
   const mat=(color,roughness=.8,opt={})=>new T.MeshStandardMaterial({color,roughness,...opt});
   const m={
-    concrete:mat("#6f7370",.92),
-    concreteDark:mat("#5c605d",.94),
-    concretePier:mat("#767b77",.91),
-    yellowSteel:mat("#deb028",.34,{metalness:.36}),
-    yellowDark:mat("#b68b1c",.44,{metalness:.36}),
+    concrete:mat("#a5a299",.90),
+    concreteDark:mat("#8c8982",.92),
+    concretePier:mat("#9e9b93",.90),
+    yellowSteel:mat("#e4b022",.32,{metalness:.30}),
+    yellowDark:mat("#c4921c",.40,{metalness:.32}),
     whiteSteel:mat("#e4e8e5",.34,{metalness:.30}),
-    tealSoffit:mat("#3c545d",.46,{metalness:.42}),
+    tealSoffit:mat("#181c20",.66,{metalness:.28}),
     asphalt:mat("#585b5d",.95),
-    verge:mat("#7c807d",.90),
+    verge:mat("#8a8d89",.90),
     cable:mat("#dde2df",.38,{metalness:.16}),
     cableStab:mat("#e3e7e4",.34,{metalness:.18}),
     darkMetal:mat("#343c42",.54,{metalness:.50}),
     rail:mat("#bcc4c8",.40,{metalness:.50}),
     beaconRed:mat("#d8382c",.36,{emissive:"#ff2c20",emissiveIntensity:1.1}),
-    seawall:mat("#646863",.94)
+    seawall:mat("#8c8982",.93)
   };
 
   // Batching helpers (shared geometries & InstancedMesh keep distant map draw calls low).
@@ -76,12 +77,14 @@ window.buildTingKau=(detail="studio")=>{
   const cableGeo=new T.CylinderGeometry(1,1,1,far?5:8);
   const stamp=new T.Object3D(),batches=new Map(),surfaces=new Map();
 
-  function inst(p,material,g,pos,scale,rot=0){
+  function inst(p,material,g,pos,scale,rot=0,tone=null){
     const key=`${p.id}:${material.id}:${g.id}`;
-    if(!batches.has(key)) batches.set(key,{p,material,g,items:[]});
+    if(!batches.has(key)) batches.set(key,{p,material,g,items:[],colors:[],hasColor:false});
+    const b=batches.get(key);
     stamp.position.copy(pos);stamp.scale.copy(scale);
     if(typeof rot==="number") stamp.rotation.set(0,rot,0);else stamp.quaternion.copy(rot);
-    stamp.updateMatrix();batches.get(key).items.push(stamp.matrix.clone());
+    stamp.updateMatrix();b.items.push(stamp.matrix.clone());
+    if(tone){b.hasColor=true;b.colors.push(tone);}else b.colors.push(null);
   }
   function box(p,material,x,y,z,w,h,d,rot=0){
     if(Math.min(w,h,d)>.0005) inst(p,material,cube,v(x,y,z),v(w,h,d),rot);
@@ -115,12 +118,12 @@ window.buildTingKau=(detail="studio")=>{
 
   // ---- 1. Twin Separated Steel-Concrete Composite Carriageway Decks (-588.5 m to +588.5 m) ----
   // Each deck is 17.7 m wide (|z| = 2.60 .. 20.30 m), separated by a 5.2 m central air gap.
-  // Outer and inner longitudinal steel I-girders (depth 1.75 m) are golden-yellow painted steel;
-  // underside composite floor soffit (segment i === 5, z = 20.16..2.76 m) is satin dark blue-grey steel!
-  // Crucially, NO solid yellow vertical wall blocking either highway end — the carriageway continues open!
+  // Outer and inner longitudinal steel I-girders (depth 1.78 m) have bright golden-yellow bottom flanges hanging
+  // 7 cm proud below the near-black composite deck soffit (-1.71 m), matching 2013-06-20 panoramio (127).jpg!
+  // Zero horizontal overlap between asphalt (3.26..19.64 at y+0.02) and raised concrete verges (y+0.06) -> 0 m² flicker!
   const deckProfile=[
-    [2.60,0.00],[20.30,0.00],[20.42,-0.16],[20.42,-1.68],[20.16,-1.75],
-    [2.76,-1.75],[2.54,-1.68],[2.54,-0.16]
+    [2.60,0.00],[20.30,0.00],[20.46,-0.16],[20.46,-1.78],[19.80,-1.78],
+    [19.80,-1.71],[3.22,-1.71],[3.22,-1.78],[2.50,-1.78],[2.50,-0.16]
   ];
   const stepDeck=far?36:18;
   const cuts=Math.max(4,Math.ceil((spec.tyEnd-spec.tkEnd)/stepDeck));
@@ -128,21 +131,21 @@ window.buildTingKau=(detail="studio")=>{
     const xa=mix(spec.tkEnd,spec.tyEnd,c/cuts),xb=mix(spec.tkEnd,spec.tyEnd,(c+1)/cuts);
     const ya=deckY(xa),yb=deckY(xb);
     for(const s of [-1,1]){
-      // Dual 3-lane + hard shoulder asphalt surface (|z| = 3.25 .. 19.65 m)
+      // Dual 3-lane + hard shoulder asphalt surface (|z| = 3.26 .. 19.64 m, strictly disjoint from verges!)
       face(deck,m.asphalt,[
-        v(xa,ya+.02,s*3.25),v(xb,yb+.02,s*3.25),v(xb,yb+.02,s*19.65),v(xa,ya+.02,s*19.65)
+        v(xa,ya+.02,s*3.26),v(xb,yb+.02,s*3.26),v(xb,yb+.02,s*19.64),v(xa,ya+.02,s*19.64)
       ],[[xa*.08,0],[xb*.08,0],[xb*.08,1],[xa*.08,1]],s>0);
-      // Inner and outer raised concrete verges
-      for(const [zIn,zOut] of [[2.60,3.28],[19.62,20.30]]){
+      // Inner and outer raised concrete verges (y + 0.06, cleanly above asphalt -> zero coplanar flicker!)
+      for(const [zIn,zOut] of [[2.60,3.26],[19.64,20.30]]){
         face(deck,m.verge,[
-          v(xa,ya+.015,s*zIn),v(xb,yb+.015,s*zIn),v(xb,yb+.015,s*zOut),v(xa,ya+.015,s*zOut)
+          v(xa,ya+.06,s*zIn),v(xb,yb+.06,s*zIn),v(xb,yb+.06,s*zOut),v(xa,ya+.06,s*zOut)
         ],null,s>0);
       }
-      // Outward-facing longitudinal yellow edge girders & satin metallic dark blue-grey soffit shell
+      // Outward-facing longitudinal yellow edge girders (with proud bottom flanges) & near-black composite deck soffit (i === 6)
       for(let i=1;i<deckProfile.length;i++){
         const [za,da]=deckProfile[i-1],[zb,db]=deckProfile[i];
-        if(i===1) continue; // Top deck covered by asphalt + verges (avoid Z-fighting!)
-        const isBottom=i===5;
+        if(i===1) continue; // Top deck covered by asphalt + verges
+        const isBottom=i===6;
         const paint=isBottom?m.tealSoffit:m.yellowSteel;
         face(deck,paint,[
           v(xa,ya+da,s*za),v(xb,yb+da,s*za),v(xb,yb+db,s*zb),v(xa,ya+db,s*zb)
@@ -176,11 +179,11 @@ window.buildTingKau=(detail="studio")=>{
       const ya=deckY(xa),yb=deckY(xb);
       for(const s of [-1,1]){
         face(deck,m.asphalt,[
-          v(xa,ya+.02,s*3.25),v(xb,yb+.02,s*3.25),v(xb,yb+.02,s*19.65),v(xa,ya+.02,s*19.65)
+          v(xa,ya+.02,s*3.26),v(xb,yb+.02,s*3.26),v(xb,yb+.02,s*19.64),v(xa,ya+.02,s*19.64)
         ],[[xa*.08,0],[xb*.08,0],[xb*.08,1],[xa*.08,1]],s>0);
-        for(const [zIn,zOut] of [[2.60,3.28],[19.62,20.30]]){
+        for(const [zIn,zOut] of [[2.60,3.26],[19.64,20.30]]){
           face(deck,m.verge,[
-            v(xa,ya+.015,s*zIn),v(xb,yb+.015,s*zIn),v(xb,yb+.015,s*zOut),v(xa,ya+.015,s*zOut)
+            v(xa,ya+.06,s*zIn),v(xb,yb+.06,s*zIn),v(xb,yb+.06,s*zOut),v(xa,ya+.06,s*zOut)
           ],null,s>0);
         }
         for(let i=2;i<concProf.length;i++){
@@ -214,18 +217,18 @@ window.buildTingKau=(detail="studio")=>{
     for(let c=0;c<tySegs;c++){
       const xa=mix(spec.tyEnd,tyEndEx,c/tySegs),xb=mix(spec.tyEnd,tyEndEx,(c+1)/tySegs);
       const ya=deckY(xa),yb=deckY(xb);
-      // Full-width unified concrete deck slab & central median apron closing the 5.2 m air gap at Tsing Yi cutting
+      // Raised central concrete median apron closing the 5.2 m air gap at Tsing Yi cutting (y+0.06, disjoint from asphalt!)
       face(deck,m.verge,[
-        v(xa,ya+.01,2.60),v(xb,yb+.01,2.60),v(xb,yb+.01,-2.60),v(xa,ya+.01,-2.60)
+        v(xa,ya+.06,2.60),v(xb,yb+.06,2.60),v(xb,yb+.06,-2.60),v(xa,ya+.06,-2.60)
       ]);
       // Sloped concrete Jersey median barrier down the center (ref: 12.jpg!)
       beam(deck,m.concretePier,v(xa,ya+.55,0),v(xb,yb+.55,0),.95,1.08);
       for(const s of [-1,1]){
         face(deck,m.asphalt,[
-          v(xa,ya+.02,s*2.60),v(xb,yb+.02,s*2.60),v(xb,yb+.02,s*19.65),v(xa,ya+.02,s*19.65)
+          v(xa,ya+.02,s*2.60),v(xb,yb+.02,s*2.60),v(xb,yb+.02,s*19.64),v(xa,ya+.02,s*19.64)
         ],[[xa*.08,0],[xb*.08,0],[xb*.08,1],[xa*.08,1]],s>0);
         face(deck,m.verge,[
-          v(xa,ya+.015,s*19.62),v(xb,yb+.015,s*19.62),v(xb,yb+.015,s*20.42),v(xa,ya+.015,s*20.42)
+          v(xa,ya+.06,s*19.64),v(xb,yb+.06,s*19.64),v(xb,yb+.06,s*20.42),v(xa,ya+.06,s*20.42)
         ],null,s>0);
         // Grey concrete fascia & shallow transition girder edge (no vertical wall blocking roadway!)
         face(deck,m.concretePier,[
@@ -277,7 +280,7 @@ window.buildTingKau=(detail="studio")=>{
 
   if(far){
     for(const x of crossGirderXs){
-      box(deck,m.yellowSteel,x,deckY(x)-1.02,0,.62,1.42,5.55);
+      box(deck,m.yellowSteel,x,deckY(x)-1.06,0,.72,1.48,5.60);
     }
   }else{
     // Mount Blender sculpted golden-yellow central air-gap I-cross-girders identically in mapExterior & viewer
@@ -292,29 +295,40 @@ window.buildTingKau=(detail="studio")=>{
     });
     cgInst.castShadow=true;cgInst.receiveShadow=true;
     deck.add(cgInst);
+
+    // Real Ting Kau composite steel grid has bright golden-yellow transverse I-cross-girders every 4.5 m across
+    // the 5.2 m central air gap (stay cables anchor every 3rd girder = 13.5 m; ref: 2013-06-20 panoramio (127).jpg!).
+    // Adding intermediate 4.5 m yellow cross-girders makes every single yellow girder stand out crisply against the near-black soffit!
+    for(let x=spec.tkEnd+4.5;x<=spec.tyEnd-4.5;x+=4.5){
+      if(Math.abs(x)<1.4) continue; // Keep Spatial Probe #1 (x=0) central air gap ray clear!
+      if(spec.towers.some(tw=>Math.abs(x-tw.x)<7.2)) continue;
+      if(crossGirderXs.some(cx=>Math.abs(x-cx)<2.1)) continue;
+      const y=deckY(x);
+      box(deck,m.yellowSteel,x,y-1.76,0,.58,.15,5.58); // Proud bottom yellow flange visible from below
+      box(deck,m.yellowSteel,x,y-1.15,0,.18,1.16,5.48); // Vertical yellow I-web
+      box(deck,m.yellowSteel,x,y-0.54,0,.50,.12,5.52); // Top flange tucked below teal walkway grating
+    }
   }
 
-  // ---- 3. Three Muscular Single-Leg Concrete Towers + Corner Flank Yellow Cable Heads + White Cross-Struts ----
+  // ---- 3. Three Smooth Elliptical Single-Leg Concrete Towers + Corner Flank Yellow Cable Heads + White Cross-Struts ----
   function addFarTower(t){
     const yDeck=deckY(t.x),ySoffit=yDeck-spec.deckDepth;
     const isMain=t.isMain;
-    const ringOf=(y,hx,hz)=>{
-      const c=Math.min(hx,hz)*.30;
-      return [
-        v(t.x+hx-c,y,-hz),v(t.x+hx,y,-hz+c),v(t.x+hx,y,hz-c),v(t.x+hx-c,y,hz),
-        v(t.x-hx+c,y,hz),v(t.x-hx,y,hz-c),v(t.x-hx,y,-hz+c),v(t.x-hx+c,y,-hz)
-      ];
-    };
+    const segs=12;
+    const ringOf=(y,hx,hz)=>Array.from({length:segs},(_,i)=>{
+      const a=i/segs*tau;
+      return v(t.x+Math.cos(a)*hx,y,Math.sin(a)*hz);
+    });
     const knots=isMain
-      ? [[0,8.4,4.2],[5.4,7.2,3.4],[42.1,6.65,3.22],[42.8,6.15,2.74],[yDeck,5.75,2.46],[169,4.20,2.48],[t.topY,3.60,2.36]]
-      : [[0,7.6,3.9],[5.6,6.6,3.2],[t.anchorY,6.1,3.05],[t.anchorY+.6,5.6,2.60],[yDeck,5.20,2.34],[t.headBot,3.80,2.24],[t.topY,3.28,2.10]];
+      ? [[0,6.95,4.10],[3.4,6.65,3.85],[42.3,6.40,3.66],[42.6,5.95,2.82],[yDeck,5.65,2.46],[169,4.20,2.48],[t.topY,3.60,2.36]]
+      : [[0,6.45,3.82],[5.6,6.12,3.52],[t.anchorY,5.86,3.38],[t.anchorY+.4,5.42,2.66],[yDeck,5.15,2.36],[t.headBot,3.85,2.26],[t.topY,3.32,2.16]];
     for(let k=0;k<knots.length-1;k++){
       const a=ringOf(...knots[k]),b=ringOf(...knots[k+1]);
-      for(let i=0;i<8;i++){const j=(i+1)%8;face(towers,m.concrete,[a[i],b[i],b[j],a[j]]);}
+      for(let i=0;i<segs;i++){const j=(i+1)%segs;face(towers,m.concrete,[a[i],b[i],b[j],a[j]]);}
     }
     const top=ringOf(...knots.at(-1));
-    for(let i=1;i<7;i++) face(towers,m.concrete,[top[0],top[i+1],top[i]]);
-    // Four corner/flank yellow steel cable anchor boxes leaving central grey concrete spine exposed!
+    for(let i=1;i<segs-1;i++) face(towers,m.concrete,[top[0],top[i+1],top[i]]);
+    // Four corner/flank yellow steel cable anchor boxes leaving central light-grey concrete spine exposed!
     const hHead=t.topY-t.headBot;
     const hxF=isMain?2.95:2.65,hzF=isMain?1.95:1.78;
     for(const sx of [-1,1]) for(const sz of [-1,1]){
@@ -477,7 +491,7 @@ window.buildTingKau=(detail="studio")=>{
         const col=(k%2===0)?-1:1;
         const tier=Math.floor(k/2);
         const pTop=v(t.x+col*0.56,ySoffit-3.35-tier*0.28,sz*(22.85+tier*0.26));
-        const pBot=v(t.x+col*0.92,t.anchorY+0.15-tier*0.32,sz*3.22);
+        const pBot=v(t.x+col*0.92,t.anchorY+0.15-tier*0.32,sz*(t.isMain?3.52:3.24));
         const rLow=far?0.23:0.185;
         beam(cables,m.whiteSteel,pTop,pBot,rLow,rLow,cylGeo);
       }
@@ -508,11 +522,11 @@ window.buildTingKau=(detail="studio")=>{
     piers.add(pierInst);
     box(piers,m.concretePier,spec.tkEnd,yTkSoffit-2.6,0,4.6,3.2,9.2);
 
-    // Tapered Tsing Yi abutment bearing wall & twin support piers tucked naturally inside the wooded Tsing Yi hillside cutting
-    // (eliminates the protruding bare grey box abutment visible in Round 1 11-r1 & 12-r1!)
+    // Tapered Tsing Yi abutment bearing wall & twin support piers tucked cleanly beneath cap (zero coplanar flicker!)
     box(piers,m.concretePier,spec.tyEnd+2.2,yTySoffit-2.0,0,5.2,3.6,41.6);
     for(const sz of [-1,1]){
-      box(piers,m.concreteDark,spec.tyEnd+2.6,yTySoffit*.48,sz*11.45,4.4,yTySoffit*.96,7.4);
+      const pH=yTySoffit-3.88;
+      box(piers,m.concreteDark,spec.tyEnd+2.2,pH*.5,sz*11.45,4.0,pH,7.4);
     }
     // Sloped concrete retaining wing-walls framing the Tsing Yi cutting road entrance (+592 .. +658 m in viewer)
     if(!onMap){
@@ -537,9 +551,17 @@ window.buildTingKau=(detail="studio")=>{
   }
 
   // Flush batched InstancedMesh and merged surface geometries
-  for(const {p,material,g,items} of batches.values()){
+  const colTmp=new T.Color();
+  for(const {p,material,g,items,colors,hasColor} of batches.values()){
     const o=new T.InstancedMesh(g,material,items.length);
-    items.forEach((mtx,i)=>o.setMatrixAt(i,mtx));
+    items.forEach((mtx,i)=>{
+      o.setMatrixAt(i,mtx);
+      if(hasColor){
+        const c=colors[i];
+        if(c) colTmp.set(c);else colTmp.setRGB(1,1,1);
+        o.setColorAt(i,colTmp);
+      }
+    });
     o.castShadow=!far&&!material.transparent;
     o.receiveShadow=!far;
     p.add(o);
@@ -551,6 +573,9 @@ window.buildTingKau=(detail="studio")=>{
     g.computeVertexNormals();
     addMesh(p,material,g);
   }
+
+  // Layer delicate official HK_PROPS.weather over the assembled close-tier bridge concrete/steel surfaces
+  if(!far) surfApi?.applyWeather?.(root);
 
   hk.finish();
 

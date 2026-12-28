@@ -126,5 +126,6 @@ write_mesh(
     obj.data,
     "makeTingKauCableHead",
     sys.argv[sys.argv.index("--") + 1],
-    "Ting Kau Bridge sculpted golden-yellow steel flank cable-anchor boxes (exposed concrete core), Blender 5.2.6 LTS, 0.1 mm units."
+    "Ting Kau Bridge sculpted golden-yellow steel flank cable-anchor boxes (exposed concrete core), Blender 5.2.6 LTS, 0.1 mm units.",
+    stable=True
 )

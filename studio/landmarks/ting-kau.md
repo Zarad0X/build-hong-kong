@@ -25,7 +25,8 @@
 | 全橋西南正立面實景（2020） | https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2020.jpg | 附拍攝座標（114.070517, 22.364049）西南正立面全橋比例、1.4% 連續微傾縱坡、三塔金黃塔頂與白色橫撐翼、中央人工島、汀九端墩與青衣沉箱 | 現場照片，2020-10-26 |
 | 青衣端橋軸正視實景（2019） | https://commons.wikimedia.org/wiki/File:HK_%E5%9F%8E%E5%B7%B4_CityBus_962B_view_%E9%9D%92%E8%A1%A3_Tsing_Yi_Island_%E9%95%B7%E9%9D%92%E5%85%AC%E8%B7%AF_Cheung_Tsing_Highway_toward_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_November_2019_SS2_08.jpg | 沿橋軸正視單柱塔於中央氣隙內之纖細寬度、塔頂左右金黃色索錨罩、四索面雙 V 展開與外側橫向穩定索夾角 | 現場照片，2019-11-01 |
 | 雙幅橋面、縱向穩定索與中央氣隙實景（2018） | https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_201811.jpg | 5.2 米中央開敞氣隙、內外金黃色鋼工字主樑、13.5 米間距金黃色中央工字橫樑與梯形錨座、雙排四條縱向穩定索及白色四索護欄 | 現場照片，2018-11-30 |
-| 東北側近觀中央主塔與汀九塔（2011） | https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_(Hong_Kong).JPG | 中央塔與汀九塔模板混凝土灰調、橋底白色橫撐翼與斜拉回錨桿比例、汀九海岸防波堤與坡樹 | 現場照片，2011-12-18 |
+| 東北側近觀中央主塔與汀九塔（2011） | https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_(Hong_Kong).JPG | 中央塔與汀九塔偏暖淺灰混凝土調性、極淡局部水痕與水平模板縫、橋底白色橫撐翼與斜拉回錨桿比例、汀九海岸防波堤與坡樹 | 現場照片，2011-12-18 |
+| 橋底仰視主塔、金黃橫樑與中央人工島（2013） | https://commons.wikimedia.org/wiki/File:Bridge_-_panoramio_(127).jpg | 橋面以下單柱塔柱純平滑圓柱／橢圓光影過渡、偏暖淺灰水平澆築縫混凝土、近黑色雙幅橋底襯托逐根清晰金黃中央橫樑、低平中央防撞人工島配細碎大小不一花崗岩護岸及稀疏矮草與零星纖細小樹 | 現場照片，2013-06-20 |
 | 中央人工島拋石護坡斜視（2007） | https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2.jpg | 俯視中央人工島東北登岸碼頭、全周角塊拋石護岸及青衣側跨結構 | 現場照片，2007-04-20 |
 | 橋塔橫撐與斜拉穩定索近景（2007） | https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg | 單柱混凝土塔身水平施工縫與 +42 mPD 回錨退台下方明顯垂直深色雨水漬、深藍綠鋼—混凝土橋底橫肋、金黃邊主樑與 49 米白色水平鋼箱橫撐及雙板分索頭 | 現場照片，2007-04-20 |
 | 汀九端墩與引橋銜接實景（2007） | https://commons.wikimedia.org/wiki/File:HK_Ting_Kau_Bridge_n_beach.JPG | 汀九 127 米邊跨末端金黃色主橋與灰色混凝土端墩外張帽樑造型、汀九海岸岩石與林木坡地 | 現場照片，2007-01-14 |
@@ -50,35 +51,35 @@
 
 | 構件 | 形態 | 工法 | 公開參考 | 選擇理由 | 重建腳本 | 實作檔（相對 src） | 工廠 | 視角 | 對照及限制 |
 |---|---|---|---|---|---|---|---|---|---|
-| 中央主橋塔單柱混凝土塔身（0 至 +201.55 mPD） | sculpt | blender | https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg | 圓角倒角矩形截面須由基座承台平滑收分，於 +42 mPD 成型橫向回錨退台與錨座牛腿，並纖細穿過 5.2 米中央氣隙 | studio/tools/ting-kau/tower_main.py | landmarks/ting-kau/close/tower-main.js | makeTingKauMainTower | tower | 對照實景確認圓角收分、+42 mPD 退台及雙近景一致掛載（×1），內部電梯井未刻畫 |
-| 汀九與青衣側塔單柱混凝土塔身（+173.3 / +163.3 mPD） | sculpt | blender | https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2026_01_part2.jpg | 兩座邊塔具相同圓角收分比例、+42 mPD 回錨退台與橋底排水管槽，實例化掛載兩岸並按實測塔高縮放青衣塔 | studio/tools/ting-kau/tower_flank.py | landmarks/ting-kau/close/tower-flank.js | makeTingKauFlankTower | tower | 汀九及青衣兩塔實例化（×2），與 2020 及 2026 年實景塔身比例吻合 |
+| 中央主橋塔單柱混凝土塔身（0 至 +201.55 mPD） | sculpt | blender | https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg | 橋面以下須呈 48 段純平滑橢圓圓柱曲面（零平面與硬轉折邊）、於 +42 mPD 成型橫向回錨退台與錨座牛腿，並纖細穿過 5.2 米中央氣隙 | studio/tools/ting-kau/tower_main.py | landmarks/ting-kau/close/tower-main.js | makeTingKauMainTower | tower | 對照 `16.jpg` 及 2013 照確認平滑曲面、+42 mPD 退台及雙近景一致掛載（×1），`stable=True` 逐位元組可重現 |
+| 汀九與青衣側塔單柱混凝土塔身（+173.3 / +163.3 mPD） | sculpt | blender | https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2026_01_part2.jpg | 兩座邊塔具相同 48 段平滑橢圓橋下柱身、+42 mPD 回錨退台與收分比例，實例化掛載兩岸並按實測塔高縮放青衣塔 | studio/tools/ting-kau/tower_flank.py | landmarks/ting-kau/close/tower-flank.js | makeTingKauFlankTower | tower | 汀九及青衣兩塔實例化（×2），與 2007/2013/2020/2026 實景比例吻合，`stable=True` 逐位元組可重現 |
 | 金黃色塔頂鋼索錨罩（三塔頂部 25 至 28 米） | sculpt | blender | https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2026_01_part2.jpg | 兩側斜面收分金黃鋼殼包覆 16 層斜拉索錨箱，含水平分縫肋片與兩側出索口突起，為汀九橋色彩辨識核心 | studio/tools/ting-kau/cable_head.py | landmarks/ting-kau/close/cable-head.js | makeTingKauCableHead | head | 三塔共 3 組實例，與實景塔頂金黃格柵護罩比例一致，細部螺栓未細建 |
 | 橋底 49 米白色鋼箱橫撐翼與雙板分索頭 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg | 水平鋼箱翼自塔身向雙幅橋面外側懸挑至 ±24.85 米，兩端帶雕塑狀折角雙板分索耳銜接上下橫向穩定索，須於 Blender 精建 | studio/tools/ting-kau/cross_strut.py | landmarks/ting-kau/close/cross-strut.js | makeTingKauCrossStrut | under | 三塔共 3 組實例，`16-r1` 與 `view-under` 核對翼端折角、加勁肋及下斜回錨桿夾角，銷軸細節近似 |
 | 汀九端外張帽樑混凝土過渡端墩 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_Ting_Kau_Bridge_n_beach.JPG | 倒角柱身向上流暢外張為寬闊雙翼帽樑，支托 127 米邊跨末端與引橋銜接段，須曲面放樣避免盒體生硬 | studio/tools/ting-kau/approach_pier.py | landmarks/ting-kau/close/approach-pier.js | makeTingKauApproachPier | piers | 汀九端雙幅共 2 組實例，`17-r1` 與 `view-piers` 核實外張帽樑比例，不含後續混凝土引橋 |
 | 5.2 米中央氣隙金黃色工字主橫樑與拉索錨座 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_201811.jpg | 每隔 13.5 米橫跨中央氣隙之金黃鋼工字樑連加勁肋及內外四排梯形拉索錨座，構成行車與橋底高頻視覺節奏 | studio/tools/ting-kau/deck_cross_girder.py | landmarks/ting-kau/close/deck-cross-girder.js | makeTingKauDeckCrossGirder | road | 全橋 96 組實例化，`view-road` 與 `13-r1` 清晰呈現中央開敞氣隙與四索面梯形錨座 |
 | 1,177 米雙幅橋面、384 條斜拉索、8 條縱穩索及 64 條橫穩索 | measured | parametric | https://www.hyd.gov.hk/en/information_corner/hyd_factsheets/doc/e_Ting_Kau_Bridge.pdf | 以精確公式控制 1.4% 連續坡度、40.6 米雙幅斷面及全橋 456 條各類拉索端點座標，遠景近景共用同一結構骨幹 | - | landmarks/ting-kau/ting-kau.js | - | elevation | 遠景保持 13,902 三角面與 15 次繪製，修正橋底面色索引並於近景加掛細節 |
-| 模板混凝土接縫水漬、塗漆鋼材、深藍綠橋底、輪跡瀝青與花崗岩拋石著色器 | surface | material | https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg | 以世界空間米制 GLSL 著色器繪製混凝土 4 米模板分層縫與 +42 mPD 水漬、金黃／白鋼加勁縫與菲涅耳反光、雙輪跡瀝青、碎岩護坡潮線與林地腐殖土 | - | landmarks/ting-kau/close/surfaces.js | - | island | 全橋大型表面裸色佔比 `0.0%`（303,972 m²），近景無 UV 拉伸或平塗塑膠感 |
-| 橋面標線護欄路燈、2026 方向牌龍門架、三座拋石植被塔座與無縫深海水體 | surface | material | https://commons.wikimedia.org/wiki/File:HK_TWD_%E8%8D%83%E7%81%A3%E5%8D%80_Tsuen_Wan_%E9%9D%92%E8%8D%83%E8%B7%AF_Tsing_Tsuen_Road_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_%E4%B9%9D%E5%B7%B4_KMB_tour_B10_view_November_2026_N13P_10.jpg | 搭配 `HK_PROPS.tree`、`HK_PROPS.garden`、`HK_PROPS.street` 與 `HK_PROPS.roadside` 建立真實石坡植披與橋面附屬設施，地圖端隱藏水片以免與底圖色差 | - | landmarks/ting-kau/close/ting-kau-details.js | - | road | `map` 與 `map-top` 無藍色水帶，`eye-street`/`eye-near` 零懸空石塊，`terrain` 為 `0 / 0` |
+| 模板混凝土接縫水漬、塗漆鋼材、近黑橋底、輪跡瀝青與花崗岩拋石著色器 | surface | material | https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg | 以世界空間米制 GLSL 著色器並整合 `HK_PROPS.weather`（`hold: 0`）繪製偏暖淺灰混凝土 4 米模板分層縫與極淡局部水痕、金黃／白鋼加勁縫與菲涅耳反光、近黑色橫肋橋底、雙輪跡瀝青及密石護坡潮線 | - | landmarks/ting-kau/close/surfaces.js | - | island | 全橋大型表面裸色佔比 `0.0%`（653,088 m²），共用風化覆蓋 `62%`，近景無 UV 拉伸或平塗塑膠感 |
+| 橋面標線護欄路燈、2026 方向牌龍門架、低平細石人工島、淡出海岸與無縫深海水體 | surface | material | https://commons.wikimedia.org/wiki/File:HK_TWD_%E8%8D%83%E7%81%A3%E5%8D%80_Tsuen_Wan_%E9%9D%92%E8%8D%83%E8%B7%AF_Tsing_Tsuen_Road_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_%E4%B9%9D%E5%B7%B4_KMB_tour_B10_view_November_2026_N13P_10.jpg | 搭配 `HK_PROPS.grove`（自然葉片尺寸）與 `HK_PROPS.roadside().fade()` 建造低平細碎分色花崗岩護岸人工島、向外無縫淡出之兩岸闊葉林海岸岬角及橋面附屬設施，地圖端隱藏水片以免與底圖色差 | - | landmarks/ting-kau/close/ting-kau-details.js | - | road | `map` 與 `map-top` 無藍色水帶，`edge` 僅 `29%`，`site` `0/0/0/0/0%`，`terrain` 為 `0 / 0` |
 
 ## 對照記錄
 
 | 與甚麼比、哪個方向 | 怎麼比的（命令或方法） | 發現的差異 | 處理結果 |
 |---|---|---|---|
 | 2026-12-24 維護者覆核四項意見（混凝土與鋼材無材質水漬、三座塔座平塗綠板、海面藍帶硬邊、橋面缺標線護欄路燈） | 逐項對照 17 張 2007–2026 年維基共享資源實景照片及改前 `before/` 截圖，並執行 `npm run inspect`、`npm run detail`、`npm run terrain` | 原版大型混凝土與鋼樑無接縫水漬且橋底板索引錯位誤塗金黃；三座塔座為平塗綠板配多面體樹球；海面為硬邊亮藍帶；橋面缺輪跡、四索護欄細節與實景核實之 2026 龍門架；初版 `terrain` 因車流與高樹越過 20 m 而非 `0 / 0` | 新增 `close/surfaces.js` 世界空間混凝土／鋼材／瀝青／岩石著色器並修正橋底面色；三塔座全改花崗岩嵌入拋石與 `HK_PROPS` 海岸林木；地圖模式移除水片、單體水體調和至 `#0b202e` 寬橢圓羽化；補齊輪跡標線、白色四索護欄、防風屏、直臂 LED 路燈及 2026-11-23 核實北行龍門架；壓低 `mapExterior` 岸坡樹高令 `terrain` 達 `0 / 0` |
-| 17 張實景照片對照圖（`01-r1.jpg` 至 `17-r1.jpg`）及獨立盲測第一輪 15 項差異覆核（7 項嚴重、7 項中等、1 項輕微） | `CHROME=/usr/bin/microsoft-edge NODE_USE_ENV_PROXY=1 npm run match -- ting-kau --all`（Round 1 -> Round 2） | 第一輪獨立盲測指出：青衣端黃色端牆封死路面與突出方塊橋台；塔頂黃罩掩蓋貫頂灰混凝土脊柱且避雷桿偏短；護岸塊石平著色硬稜且 `eye-near` 缺橋面登記視角；橋底偏死黑、橫撐留縫缺白排水管及邊樑加勁肋；汀九缺灰引橋過渡段、青衣塔缺臨水圓沉箱；中央島與兩岸樹冠偏低稀疏；遠景水盤截斷且 `map-close` 露出底圖 `#182f3a` 島角；橋下塔腿偏瘦缺四面圍欄與維修門；混凝土偏淺；主跨硬路肩誤用虛線且車輛簡陋；VMS 缺 80 限速圈與對向背面桁架；縱穩索無懸鏈線垂度與間隔夾；路燈臂過長水平；夜景倒影條過亮；中央島略偏短缺登岸碼頭細部 | Round 2 逐項全部重修：移除青衣端封死黃牆改建敞開六線公路、中央混凝土護欄、雙臂路燈與綠化山坡路塹；重寫 4 份 Blender 腳本還原外露灰混凝土塔頂脊柱、7.8 米避雷桅桿、寬厚圓角橋下塔柱與緊貼橋底之螺栓橫撐，補齊白色彎頭排水管、四面檢修護欄與門、立體黃邊樑加勁肋與緞面深青灰橫肋橋底；補建汀九灰色混凝土引橋與排墩及青衣臨水寬圓沉箱；改以 OSM `way 157175881` 超橢圓實形打造拉長低平中央島（附踏步護舷繫船柱碼頭）完全覆蓋底圖島角，並改用三平面高細花崗岩材質、平滑咬合塊石及 7–12 米深綠亞熱帶樹林；加大單體海面至 14 公里天際羽化並壓柔夜景波光；補齊懸鏈線縱穩索間隔夾、+7° 短上仰路燈、80 限速圈 VMS、射燈閃燈箱與對向背面鋼架、主跨連續白實線硬路肩及 `deck` 1.6 米登記視角。全部 17 組 `*-r2.jpg` 與 16 張站立視高圖已重拍就緒，待獨立盲測第二輪複核 |
+| 2026-12-25 維護者 Zarad0X 實景對照五項意見（#1 塔身混凝土偏暗與深黑直紋、#2 橋下塔柱平面硬稜、#3 中央人工島過高巨石與過密灌木、#4 橋底泛藍灰令黃橫樑不明顯、#5 兩岸呈漂浮橢圓小島） | 以維護者指定 3 組 `--look` 機位（`tower`、`pier`、`island`）對照 `14.jpg`（2011）、`16.jpg`（2007）、`15.jpg`（2007）、`11.jpg`（2020）與 `Bridge - panoramio (127).jpg`（2013），並以 `--look` 量取 5 組顏色樣本及重拍第 4 輪盲審包 | 確認舊版（`72cf459`）五處與實景落差；另檢出 `detail` 葉片大小、未接入共用風化與第 4 輪初拍 `199°` 塔底維修門遭圓弧基礎斜切問題 | 五項逐一重製：#1 調淺為偏暖淺灰（`#a5a299`）連 4 米水平澆築縫與極淡局部水痕並整合 `HK_PROPS.weather`（`62%`）；#2 於 Blender 將橋下塔柱改為 48 段純平滑橢圓柱面（全 6 份腳本啟用 `stable=True`）、依 `16.jpg` 收短白排水管至集水斗下方即橫向入柱並為塔底維修門加設齊整混凝土門套；#3 壓低中央島至 `+2.18 m`、改舖約 1,480 塊 `0.40–0.96 m` 逐塊分色花崗岩細石配密石底坡及 `HK_PROPS.grove` 稀疏 5 棵纖細樹與 3 組小灌木；#4 壓深雙橋底為近黑色（`#181c20`）令每 4.5 米金黃中央橫樑與突出 7 cm 黃底翼緣逐根清晰；#5 兩岸改為連綿深綠林木弧形海岸岬角並沿外緣鋪設 `HK_PROPS.roadside().fade()`（`edge` 降為 `29%`）。5 組量色全數 `large: false`，已產生 `brief-r4.md` 待第 4 輪獨立盲審 |
 
 ## 交付複核
 
-模型版本 707a84141f299aee558e
+模型版本 a0b6ee8aeb215efb1618
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
-| 體量與比例 | elevation | 路政署汀九橋技術單張 | 127+448+475+127 米四跨比例、+173.3/+201.55/+163.3 m 寬厚圓角單柱三塔、1.4% 連續縱坡、懸鏈線縱向穩定索及汀九灰混凝土引橋與青衣臨水圓沉箱 | 符合 | 立面與 2020 及 2026 年實景（`06-r3`、`07-r3`、`11-r3`、`14-r3`）逐塔重合，遠端接駁匝道外不在範圍內 |
+| 體量與比例 | elevation | 路政署汀九橋技術單張 | 127+448+475+127 米四跨比例、+173.3/+201.55/+163.3 m 三塔、48 段平滑橢圓橋下柱身、1.4% 連續縱坡、懸鏈線縱向穩定索及汀九灰混凝土引橋與青衣臨水圓沉箱 | 符合 | 立面與 2011、2013、2020 及 2026 年實景（`11-r4`、`14-r4`、`16-r4`、`look/sheet.jpg`）逐塔重合，橋下無平面或硬轉折邊 |
 | 入口與動線 | deck | 橋面行車、標線、護欄與路燈近景（2026） | 青衣端敞開式六線入橋與中央混凝土護欄、粗粒輪跡瀝青、主跨連續白實線硬路肩、白色四索護欄、塔旁 2.25 米防攀圍欄、+7° 短上仰路燈及 2026-11-23 北行三號幹線方向牌與 80 限速 VMS 龍門架 | 符合 | 僅繪製 2026-11-23 實景可逐字讀出之 5 組地名／出口字樣及 02.jpg 幾何 80 限速圈，對向龍門架為空白鋁板與鋼桁架、零虛構文字 |
-| 專屬構件 | head | 青衣觀景台三塔與防撞島實景（2026） | 三座塔頂貫通外露灰色混凝土脊柱、四角順橋向金黃鋼索錨箱、高挑 6.4–7.8 米避雷桅桿連橫桿與頂部圍欄，及帶阻尼間隔夾之懸鏈線縱穩索 | 符合 | 全部 6 組 Blender 構件於 `mapExterior` 與 `viewer` 實例數一致並逐位元組通過重建驗證 |
-| 側背與屋頂 | under | 橋塔橫撐與斜拉穩定索近景（2007） | 深灰風化混凝土水平滑模縫與水漬、緊貼橋底之 49 米白色鋼箱橫撐與螺栓耳板、兩側白色彎頭排水立管集水斗、+42 mPD 四面檢修護欄與門、立體垂直加勁肋黃邊樑及緞面深青灰橫肋鋼底板 | 符合 | `16-r3`、`view-under` 及六向正交圖皆無黑隙、破面或懸空，6 條空間射線雙層全數通過 |
-| 材質與街區 | island | 青衣側望三塔與中央人工島實景（2026） | 依 OSM `way 157175881` 實形打造之拉長低平中央防撞人工島連護舷踏步登岸碼頭、五層焊接平滑法線咬合花崗岩塊石與三軸混合三平面微凹凸花崗岩護坡、7–12 米深綠海岸林木、14 公里天際羽化海面及細碎夜景倒影 | 近似 | 徹底消除平著色低模晶塊、3 米像素方格、寬褐土帶與 154° 陡坡拉伸泥牆；夜景燈光色溫因缺高清夜景照仍依文獻與海事燈標推演 |
-| 地圖近景 | map-close | 地圖橋線與人工島定位 | 地圖無自帶水片自然銜接底圖深海色、中央島五層緊密咬合平滑花崗岩塊石完全覆蓋 OSM `way 157175881` 無 `#182f3a` 方角露邊、兩端敞開接駁底圖路網及點擊開啟單體 | 符合 | `map.png`、`map-top.png` 與 `map-close.png` 無硬邊藍帶、底圖方角穿幫或寬土隙，`terrain` 為 `0 / 0` 且懸停點選通過 |
+| 專屬構件 | head | 青衣觀景台三塔與防撞島實景（2026） | 三座塔頂貫通外露灰色混凝土脊柱、四角順橋向金黃鋼索錨箱、高挑 6.4–7.8 米避雷桅桿連橫桿與頂部圍欄，及帶阻尼間隔夾之懸鏈線縱穩索 | 符合 | 全部 6 組 Blender 構件（均設 `stable=True`）於 `mapExterior` 與 `viewer` 實例數一致並逐位元組通過重建驗證 |
+| 側背與屋頂 | under | 橋塔橫撐與斜拉穩定索近景（2007） | 偏暖淺灰混凝土 4 米水平滑模縫與極淡局部水痕（`HK_PROPS.weather` `62%`）、緊貼橋底之 49 米白色鋼箱橫撐、收短至集水斗下方即橫向入柱之白排水管、+42 mPD 弧形圍欄與齊整混凝土門套維修門、近黑色雙橋底襯托每 4.5 米清晰金黃中央橫樑 | 符合 | `16-r4`、`look/sheet.jpg`（`pier`、`island`）、`view-under` 及六向正交圖皆無黑隙、破面或門框裁切，6 條空間射線雙層全數通過 |
+| 材質與街區 | island | 橋底仰視主塔、金黃橫樑與中央人工島（2013） | 低平 `+2.18 m` 中央防撞人工島連護舷踏步登岸碼頭、約 1,480 塊 `0.40–0.96 m` 大小不一逐塊分色花崗岩細石與密石護坡、稀疏矮草與 5 棵纖細海岸樹及 3 組小灌木、兩岸深綠林木淡出海岸岬角、14 公里天際羽化海面及細碎夜景倒影 | 近似 | 5 組 `--look` 量色全數 `large: false`，`site` 為 `0/0/0/0/0%`、`edge` 為 `29%`；夜景燈光色溫因缺高清夜景照仍依文獻與海事燈標推演 |
+| 地圖近景 | map-close | 地圖橋線與人工島定位 | 地圖無自帶水片自然銜接底圖深海色、低平細石中央島完全覆蓋 OSM `way 157175881`、兩岸透過 `HK_PROPS.roadside().fade()` 無縫淡入底圖山海、兩端敞開接駁底圖路網及點擊開啟單體 | 符合 | `map.png`、`map-top.png` 與 `map-close.png` 無硬邊藍帶、孤島硬切邊或底圖方角穿幫，`terrain` 為 `0 / 0` 且懸停點選通過 |
 
 ## 差異清單
 
@@ -95,23 +96,25 @@
 | 1 | Ting Kau Bridge Blind Reviewer (63024d09) | cc31a636130cd1a8e7dc | 街上 8、近牆 8 |
 | 2 | Ting Kau Bridge Blind Reviewer (63024d09) | e43e2092fe220d21d097 | 街上 8、近牆 8 |
 | 3 | Ting Kau Bridge Blind Reviewer (63024d09) | 707a84141f299aee558e | 街上 8、近牆 8 |
+| 4 | blind-visual-reviewer-r4 (subagent) | 20cc606c656cd87f729e | 街上 8、近牆 8 |
+| 5 | independent-blind-reviewer-r5 | a0b6ee8aeb215efb1618 | 街上 8、近牆 8 |
 
 ### 逐項結論
 
 | 標準 | 結論 | 依據 |
 |---|---|---|
-| 地圖遠看 | 合格 | [2026-06-02](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_02-06-2026.jpg) 06-r3.jpg、11-r3.jpg、map.png、map-top.png 與 map-close.png 保持第三輪零退步：遠景海面連綿至天際線與底緣，三塔四跨輪廓、塔頂灰柱配金黃兩側索錨箱、汀九引橋與青衣圓形沉箱均與實景吻合，map-close.png 緊密塊石人工島亦自然融接深色底圖水面。 |
-| 街上看 | 合格 | [2026-11-23](https://commons.wikimedia.org/wiki/File:HK_TWD_%E8%8D%83%E7%81%A3%E5%8D%80_Tsuen_Wan_%E9%9D%92%E8%8D%83%E8%B7%AF_Tsing_Tsuen_Road_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_%E4%B9%9D%E5%B7%B4_KMB_tour_B10_view_November_2026_N13P_07.jpg) 02-r3.jpg、03-r3.jpg、05-r3.jpg、12-r3.jpg、view-deck.png 與 eye-street-r3.jpg 全面達標無退步：青衣入口暢通、資訊屏紅圈 80 及所有龍門架牌面（含已核實五句文字及 ½km、射燈、閃燈箱、對向背板）清晰準確，粗粒輪胎痕瀝青與單條實線硬路肩自然；eye-street-r3.jpg 八個方向亦已消除硬稜塊石與 154° 模糊泥坡拉伸。 |
-| 走近看 | 合格 | [2007-04-20](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2.jpg) 第三輪徹底解決第二輪遺留的近牆瑕疵：eye-near-r3.jpg 全數八向護岸塊石已由平著色多面體改為柔和雕塑感天然花崗岩塊石，3 米近看呈現細膩礦物顆粒肌理而無任何粗大方格像素；154° 原本整幅縱向拉伸模糊泥牆已徹底修正為清晰細紋石礫台地、天然塊石、綠灌叢與無拉伸紋理之坡面；map-close.png 與 view-island.png 顯示中央防撞人工島塊石緊密層疊咬合至樹冠下緣，不再露寬大裸泥帶；連同 view-deck.png 與 16-r3.jpg 橋體近景，全線近看辨材標準完全合格。 |
-| 體量與比例 | 合格 | [2007-04-20](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg) 16-r3.jpg、14-r3.jpg、11-r3.jpg 與 17-r3.jpg 確認三座主塔寬厚橋下單柱塔腿、台階圍欄與檢修門、汀九端引橋連雙柱排墩、青衣山坡承接與臨水圓形沉箱，以及拉索與路燈比例均維持準確無退步。 |
-| 金屬 | 合格 | [2007-04-20](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg) 16-r3.jpg、view-under.png 與 eye-street-r3.jpg 確認深青灰橫向肋板鋼橋底板、白色鋼橫撐連兩側白色 L 形排水立管、黃色邊樑外側垂直加勁肋，以及鍍鋅路燈與四索護欄金屬質感均保持清晰逼真。 |
-| 玻璃 | 不適用 | 汀九橋為純露天跨海公路斜拉橋，主塔、端墩及橋面皆無建築玻璃幕牆或窗戶構造，17 張實景照片亦無建築玻璃立面可資比對，此項不適用。 |
-| 石材磚瓦 | 合格 | [2026-11-23](https://commons.wikimedia.org/wiki/File:HK_TWD_%E8%8D%83%E7%81%A3%E5%8D%80_Tsuen_Wan_%E9%9D%92%E8%8D%83%E8%B7%AF_Tsing_Tsuen_Road_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_%E4%B9%9D%E5%B7%B4_KMB_tour_B10_view_November_2026_N13P_04.jpg) 02-r3.jpg 與 16-r3.jpg 主塔混凝土維持 2026 年深灰風化色澤與水平模板接縫；15-r3.jpg、view-island.png、map-close.png 與 eye-near-r3.jpg 之花崗岩塊石護岸更於本輪全面升級為緊密咬合、具細膩石粒紋理與潮間帶青苔暗邊之自然塊石砌體。 |
-| 標誌構件 | 合格 | [2011-12-18](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_(Hong_Kong).JPG) 14-r3.jpg、15-r3.jpg、16-r3.jpg 與 11-r3.jpg 確認主塔頂灰白混凝土核心配兩側金黃索錨箱、高挑避雷桅桿、成對下垂並附阻尼夾之 8 條縱向穩定索，以及橋底白鋼橫撐與斜撐均完整準確、零退步。 |
-| 入口與地面層 | 合格 | [2019-11-01](https://commons.wikimedia.org/wiki/File:HK_%E5%9F%8E%E5%B7%B4_CityBus_962B_view_%E9%9D%92%E8%A1%A3_Tsing_Yi_Island_%E9%95%B7%E9%9D%92%E5%85%AC%E8%B7%AF_Cheung_Tsing_Highway_toward_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_November_2019_SS2_08.jpg) 12-r3.jpg 青衣端六線引道配中央分隔欄與雙臂路燈平順駛入橋面，17-r3.jpg 汀九端延伸灰色混凝土引橋，16-r3.jpg 承台檢修門與 15-r3.jpg 中央島登岸碼頭俱維持完整無退步。 |
-| 室內 | 不適用 | 汀九橋為露天跨海公路斜拉橋，橋塔與鋼箱樑內部屬封閉維修結構，17 張實景照片均無可見或可進入之建築室內空間，此項不適用。 |
-| 綠植 | 合格 | [2026-04-25](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_25-04-2026(2).jpg) 07-r3.jpg、08-r3.jpg、15-r3.jpg、view-island.png、map-close.png 與 eye-near-r3.jpg 確認中央人工島及兩岸山坡覆蓋茂密深綠海岸喬灌木，且 154° 山腳亦補入自然灌叢蕨葉，近看成簇自然。 |
-| 周邊 | 合格 | [2020-10-26](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2020.jpg) 11-r3.jpg、17-r3.jpg、06-r3.jpg、07-r3.jpg、map.png、map-close.png 與 view-night.png 確認青衣臨水沉箱與山坡、汀九引橋過渡、長橢圓密石中央島、無穿幫暗底地圖融合及柔和夜景海面微光倒影全數保持高水準且無任何退步。 |
+| 地圖遠看 | 合格 | [2026-06-02](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_02-06-2026.jpg) 06-r3.jpg、11-r3.jpg、map.png、map-top.png 與 map-close.png 保持第三輪零退步：遠景海面連綿至天際線與底緣，三塔四跨輪廓、塔頂灰柱配金黃兩側索錨箱、汀九引橋與青衣圓形沉箱均與實景吻合，map-close.png 緊密塊石人工島亦自然融接深色底圖水面。（沿用第 3 輪） |
+| 街上看 | 合格 | [2026-11-23](https://commons.wikimedia.org/wiki/File:HK_TWD_%E8%8D%83%E7%81%A3%E5%8D%80_Tsuen_Wan_%E9%9D%92%E8%8D%83%E8%B7%AF_Tsing_Tsuen_Road_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_%E4%B9%9D%E5%B7%B4_KMB_tour_B10_view_November_2026_N13P_10.jpg) 對照上一輪 8 米行人視角（page-r5-2.jpg），面向橋體與人工島的 6 個方位（244°、199°、109°、64°、19°、289°）橋塔接縫、檢修門、護欄、雙幅橋底與黃色邊樑均完整清晰且無新退化；154° 與 334° 面向山坡依規則略過。 |
+| 走近看 | 合格 | [2007-04-20](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg) 對照上一輪 3 米行人視角（page-r5-3.jpg），面向橋體與人工島的 6 個方位橋塔混凝土細節、底部檢修門、護欄與島面銜接乾淨無懸空或穿插，無新退化（人工島碎石貼圖感屬未改輕微項 #18）；154° 與 334° 面向山坡依規則略過。 |
+| 體量與比例 | 合格 | [2007-04-20](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg) 16.jpg 橋面以下單柱已改為連續平滑橢圓柱面、明暗均勻過渡、無平面與硬邊，白色排水立管於集水斗下橫向入柱，+42 mPD 弧形圍欄與門洞到位，11.jpg 與 15.jpg 三塔比例亦準確。（沿用第 4 輪） |
+| 金屬 | 合格 | [2007-04-20](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg) 16.jpg 及行人視角橋底鋼底板已壓深為近黑色炭灰並見縱向軌與細橫肋，中央氣隙內 4.5 米間距金黃色橫樑與內外金黃底翼緣醒目清晰，白色鋼橫撐量色接近（#909696 對 #9aa4a0）；僅 14.jpg 與 11.jpg 受光黃漆略偏深濃（#be9d36 對 #e6cd73），屬輕微差異。（沿用第 4 輪） |
+| 玻璃 | 不適用 | 汀九橋為純露天跨海公路斜拉橋，主塔、端墩及橋面皆無建築玻璃幕牆或窗戶構造，17 張實景照片亦無建築玻璃立面可資比對，此項不適用。（沿用第 3 輪） |
+| 石材磚瓦 | 合格 | [2011-12-18](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_(Hong_Kong).JPG) 14.jpg、16.jpg 及 page-r4-3.jpg 三塔混凝土已調淺為乾淨淺灰、深黑直條完全移除、橋底與退台下水痕極淡、每 4 米水平澆築橫縫清晰；僅量色比 16.jpg 略偏暖黃灰（#7a7a73 對 #899595），不影響整體真實感。（沿用第 4 輪） |
+| 標誌構件 | 合格 | [2011-12-18](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_(Hong_Kong).JPG) 14-r3.jpg、15-r3.jpg、16-r3.jpg 與 11-r3.jpg 確認主塔頂灰白混凝土核心配兩側金黃索錨箱、高挑避雷桅桿、成對下垂並附阻尼夾之 8 條縱向穩定索，以及橋底白鋼橫撐與斜撐均完整準確、零退步。（沿用第 3 輪） |
+| 入口與地面層 | 合格 | [2019-11-01](https://commons.wikimedia.org/wiki/File:HK_%E5%9F%8E%E5%B7%B4_CityBus_962B_view_%E9%9D%92%E8%A1%A3_Tsing_Yi_Island_%E9%95%B7%E9%9D%92%E5%85%AC%E8%B7%AF_Cheung_Tsing_Highway_toward_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_November_2019_SS2_08.jpg) 12-r3.jpg 青衣端六線引道配中央分隔欄與雙臂路燈平順駛入橋面，17-r3.jpg 汀九端延伸灰色混凝土引橋，16-r3.jpg 承台檢修門與 15-r3.jpg 中央島登岸碼頭俱維持完整無退步。（沿用第 3 輪） |
+| 室內 | 不適用 | 汀九橋為露天跨海公路斜拉橋，橋塔與鋼箱樑內部屬封閉維修結構，17 張實景照片均無可見或可進入之建築室內空間，此項不適用。（沿用第 3 輪） |
+| 綠植 | 合格 | [2007-04-20](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2.jpg) 15.jpg 與 page-r4-2.jpg、page-r4-3.jpg 中央人工島已壓低開闊，舊輪過大密集灌木已改為自然葉片比例之 5 棵纖細海岸樹與小灌木，塔腳清晰外露；人工島近距石面問題輕微（#18），兩岸山坡闊葉密林覆蓋不足歸入 #20 context 處理。（沿用第 4 輪） |
+| 周邊 | 合格 | [2020-10-26](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2020.jpg) 汀九與青衣兩岸山坡已延展至畫面邊緣並完全托住所有引橋墩，17.jpg 短樹籬條與 15.jpg 左側海面半透明綠裙邊均已消除，兩岸上坡覆以深綠闊葉樹群；中下段坡面樹叢間尚餘局部草皮屬輕微差異（#20 降為 minor），不影響整體周邊判斷。 |
 
 ### 差異
 
@@ -132,6 +135,11 @@
 | 橋面路燈桿造型與懸臂傾角比例 | 街上看 | [2026-11-23](https://commons.wikimedia.org/wiki/File:HK_TWD_%E8%8D%83%E7%81%A3%E5%8D%80_Tsuen_Wan_%E9%9D%92%E8%8D%83%E8%B7%AF_Tsing_Tsuen_Road_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_%E4%B9%9D%E5%B7%B4_KMB_tour_B10_view_November_2026_N13P_10.jpg) | 03.jpg、04.jpg 與 13.jpg 顯示橋面中央氣隙兩側路燈為纖細漸細鍍鋅淺灰圓柱，單側懸臂較短且呈約 5°–10° 微微上仰，末端配小巧扁平 LED 燈具。 | 01-r1.jpg、03-r1.jpg、04-r1.jpg、13-r1.jpg 與 view-road.png 中，路燈懸臂為過長且呈生硬 90° 水平的深灰直管，外伸幾乎達半幅車道寬，比例顯得僵硬突兀。 | 一般 | 縮短路燈懸臂外伸長度並改為約 6°–8° 上仰角，採用更纖細的淺灰鍍鋅漸細圓桿與緊湊扁燈頭。 | 1→2 | 複核者確認已修正 |
 | 夜景海面燈光倒影表現 | 周邊 | [2024-10-02](https://commons.wikimedia.org/wiki/File:Sunset_with_Ting_Kau_Bridge_and_Tsing_Ma_Bridge_02-10-2024(1).jpg) | 09.jpg 黃昏及夜間實景顯示海面僅呈現自然細碎的天光與橋面燈帶微光倒影，不會出現橫跨整個海峽的巨型高光斑紋。 | view-night.png 中整個黑暗海面被多條極寬且刺眼的金黃色條狀炫光帶斜向貫穿，覆蓋大片海域，與橋體及波浪比例嚴重失調。 | 一般 | 調校夜景水面粗糙度、微細波浪法線尺度及燈光高光衰減距離，令倒影收斂為細碎自然的橋身暖白光點與柔和波光，消除橫掃海面的巨型金色光條。 | 1→2 | 複核者確認已修正 |
 | 中央防撞人工島長寬輪廓與混凝土登岸碼頭細節 | 周邊 | [2026-01-10](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2026_01_part2.jpg) | 08.jpg、15.jpg 與 07.jpg 顯示中央防撞人工島順應海峽水流方向呈低平狹長的跑道／長橢圓輪廓，東側端頭伸出邊緣清晰的淺灰混凝土登岸碼頭與台階、護舷。 | 08-r1.jpg、15-r1.jpg、view-island.png 與 map-close.png 的中央人工島略偏圓短隆起，島端水泥碼頭僅為一片全無細節的素灰平板。 | 輕微 | 順海峽流向適度拉長壓平中央人工島平面輪廓，並為混凝土登岸碼頭補加防撞護舷、繫船柱與踏步細部。 | 1→2 | 複核者確認已修正 |
+| 塔身混凝土顏色、淡化水痕與水平澆築橫縫（Zarad0X 2026-12-25 #1） | 石材磚瓦 | [2011-12-18](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_(Hong_Kong).JPG) | 2011-12-18（14.jpg）與 2013-06-20（Bridge - panoramio (127).jpg）照片顯示三座橋塔混凝土呈偏暖淺灰色，水痕非常淡，且各節 4 米滑模澆築橫縫清晰。 | 72cf459 塔身混凝土底色過暗呈深灰，並佈滿又黑又密的垂直條紋，遠看像燒焦木柱。 | 嚴重 | 調淺塔身混凝土底色至偏暖淺灰（#a5a299），移除全柱深黑直條並結合輕度 HK_PROPS.weather 與橋底／+42 mPD 退台下極淡局部水痕，保留清晰 4 米水平澆築橫縫。 | 3→4 | 複核者確認已修正 |
+| 橋面以下單柱塔柱圓柱／橢圓平滑斷面（Zarad0X 2026-12-25 #2） | 體量與比例 | [2007-04-20](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg) | 2007-04-20（16.jpg）與 2013-06-20 近照顯示橋面以下單柱塔柱為連續平滑圓柱／橢圓曲面，明暗由中間向兩側均勻過渡，無平面或硬轉折邊。 | 72cf459 橋面以下塔柱採用倒角矩形平面，表面出現明顯平板與垂直硬邊。 | 嚴重 | 於 Blender 重建 tower_main.py 與 tower_flank.py（全部 6 份腳本啟用 stable=True），將橋面以下至塔腳改為 48 段純平滑橢圓柱面（零平面、凹環與硬邊），按 16.jpg 收短白色排水立管至集水斗下方即橫向入柱，並重排 +42 mPD 弧形圍欄。 | 3→4 | 複核者確認已修正 |
+| 中央人工島低平輪廓、細碎大小不一塊石與稀疏植栽（Zarad0X 2026-12-25 #3） | 綠植 | [2007-04-20](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2.jpg) | 2013-06-20（panoramio (127).jpg）與 2007-04-20（15.jpg）顯示中央防撞人工島低平開闊，四周密舖細碎且大小不一的花崗岩石塊，島面僅見稀疏矮草及數棵纖細海岸樹與小灌木，塔腳清晰外露。 | 未改且無退化；15.jpg 中央人工島維持低平開闊輪廓與稀疏岸樹，惟 3 米行人近景（page-r5-3.jpg）護岸仍以平面多邊形石板貼圖配稀疏橢圓塊石為主，花崗岩護岸略偏暗（#6b6858 對實景 #837f71）。 | 輕微 | 若日後微調，可在中央人工島近岸與上坡過渡帶加密立體角塊碎石並略調淺花崗岩色調，減輕 3 米近距平面貼圖感。 | 3 | 未處理 |
+| 橋底近黑色鋼底板與清晰金黃色中央橫樑（Zarad0X 2026-12-25 #4） | 金屬 | [2007-04-20](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg) | 2013-06-20（panoramio (127).jpg）與 2007-04-20（16.jpg）顯示雙幅橋面底板接近黑色，中央氣隙內每隔 4.5 米一根根金黃色鋼橫樑及內外金黃底翼緣極為醒目。 | 72cf459 橋底呈現泛藍灰大平板，中央金黃色橫樑在橋底視角不明顯。 | 嚴重 | 將橋底鋼底板壓深為近黑色炭灰帶縱向軌與細橫肋（#181c20），於 Blender 加厚加寬主橫樑底翼緣並補齊全橋 4.5 米間距金黃（#e4b022）中央橫樑與突出 7 cm 之內外金黃底翼緣。 | 3→4 | 複核者確認已修正 |
+| 兩岸地面改為連續山坡海岸並向外淡出（Zarad0X 2026-12-25 #5） | 周邊 | [2020-10-26](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2020.jpg) | 11.jpg、17.jpg 與地圖顯示汀九與青衣兩端均為連續山坡與海岸線，而非浮於海面的兩座孤立橢圓小島。 | 主要問題均已修正：11.jpg、15.jpg、17.jpg 汀九與青衣兩端全部引橋墩已穩坐於延展拉高的山坡陸上，17.jpg 筆直短樹籬條已完全移除，15.jpg 左側海面半透明綠裙邊已完全消失，兩岸上坡與橋墩周邊亦已覆蓋較濃密的深綠闊葉樹冠；僅剩輕微殘餘，17.jpg 前景下坡及 14.jpg、15.jpg、16.jpg 近岸中下段坡面在樹叢之間仍露出約四至六成草坡，且兩岸山勢仍較實景背景山體略低。 | 輕微 | 若後續微調，可在 17.jpg 前景下坡與兩岸近岸中下坡補植更密實連片的深綠闊葉林冠，減少草坡間隙。 | 3 | 未處理 |
 
 ### 招牌和文字
 
@@ -142,6 +150,16 @@
 | 深井及屯門 | 照片讀得到 | [2026-11-23](https://commons.wikimedia.org/wiki/File:HK_TWD_%E8%8D%83%E7%81%A3%E5%8D%80_Tsuen_Wan_%E9%9D%92%E8%8D%83%E8%B7%AF_Tsing_Tsuen_Road_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_%E4%B9%9D%E5%B7%B4_KMB_tour_B10_view_November_2026_N13P_12.jpg) |
 | Yuen Long & Lok Ma Chau | 照片讀得到 | [2026-11-23](https://commons.wikimedia.org/wiki/File:HK_TWD_%E8%8D%83%E7%81%A3%E5%8D%80_Tsuen_Wan_%E9%9D%92%E8%8D%83%E8%B7%AF_Tsing_Tsuen_Road_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_%E4%B9%9D%E5%B7%B4_KMB_tour_B10_view_November_2026_N13P_12.jpg) |
 | 元朗及落馬洲 | 照片讀得到 | [2026-11-23](https://commons.wikimedia.org/wiki/File:HK_TWD_%E8%8D%83%E7%81%A3%E5%8D%80_Tsuen_Wan_%E9%9D%92%E8%8D%83%E8%B7%AF_Tsing_Tsuen_Road_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_%E4%B9%9D%E5%B7%B4_KMB_tour_B10_view_November_2026_N13P_12.jpg) |
+
+### 量色
+
+| 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
+|---|---|---|---|---|---|
+| 橋塔混凝土 | [2007-04-20](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg) | #899595 | #7a7a73 | 色相偏黃綠，照片偏青藍 | — |
+| 白色鋼橫撐 | [2007-04-20](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_3.jpg) | #9aa4a0 | #909696 | 接近 | — |
+| 黃色邊樑鋼漆 | [2018-11-30](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_201811.jpg) | #e6cd73 | #be9d36 | 太鮮豔：飽和度 56，照片 47；太暗：亮度 66，照片 83（先確認兩邊同是受光面或同是陰影） | — |
+| 橋面瀝青 | [2026-11-23](https://commons.wikimedia.org/wiki/File:HK_TWD_%E8%8D%83%E7%81%A3%E5%8D%80_Tsuen_Wan_%E9%9D%92%E8%8D%83%E8%B7%AF_Tsing_Tsuen_Road_%E6%B1%80%E4%B9%9D%E6%A9%8B_Ting_Kau_Bridge_%E4%B9%9D%E5%B7%B4_KMB_tour_B10_view_November_2026_N13P_10.jpg) | #6e6a64 | #7f7d79 | 接近 | — |
+| 人工島花崗岩護岸 | [2007-04-20](https://commons.wikimedia.org/wiki/File:Ting_Kau_Bridge_2.jpg) | #837f71 | #6b6858 | 接近 | — |
 
 ## 空間抽查
 
@@ -156,17 +174,20 @@
 
 ## 現況
 
-- 已按 2026-12-24 覆核意見完成全面重製，覆蓋 17 張 2007–2026 年維基共享資源實景照片：模板混凝土接縫與水漬、塗漆結構鋼質感與修正後之深藍綠組合橋底、三座花崗岩拋石護岸與 `HK_PROPS` 海岸喬灌木塔座、無硬邊深色海面及地圖無水片銜接、輪跡瀝青標線與白色四索護欄／防風屏／直臂路燈／2026 實景核實北行龍門架。
-- 仍為近似或未核實之處：維基共享資源缺少正面高清夜間全橋實景照片，夜景燈光色溫依色彩研究文獻及 OSM 海事航道燈標（node 1293079295）推演；南行龍門架因無清晰 2026 近照留白；模型止於 1,177 米主橋端墩與橋台，未延伸汀九高架引道與兩岸背景建築群。
-- 獨立盲測覆核狀態：Round 3 獨立盲審（`707a84141f299aee558e`，`Ting Kau Bridge Blind Reviewer`）已核對全部 17 組實景對照圖（`01-r3.jpg`–`17-r3.jpg`）及 16 張站立視高圖（`eye-street-r3.jpg`、`eye-near-r3.jpg`），確認全數 **15／15 項差異已修正**（含 `#2` 護岸天然花崗岩塊石與 `154°` 坡面紋理）、**10 項適用標準全數合格**（`玻璃`、`室內` 因露天公路斜拉橋不適用）、5／5 標牌文字實景核實，零未結項差異。
-- 本機檢查結果（模型版本 `707a84141f299aee558e`）：
-  - `npm run budget -- ting-kau`：遠景 `14,366` 三角面、`17` 次繪製、`28 KB` 根目錄腳本；近景 `578,684` 三角面（`< 600k` 上限），狀態 `ok`。
-  - `npm run detail -- ting-kau`：高密小件 `0.0%`，大型平面裸色 `0.0%`（共 `442,977 m²`）。
+- 已合併 `origin/main`（`f8a578e`）並按 2026-12-25 Zarad0X 覆核五項意見（差異 #16–#20）完成全面升級，同時保留已獲肯定之三塔比例、黃色塔頂、拉索、雙橋面與黃白相間欄杆：偏暖淺灰混凝土配清晰 4 米水平澆築縫與極淡局部水痕（整合 `HK_PROPS.weather` `62%`）、48 段純平滑圓柱／橢圓橋下塔柱與齊整門套、低平細碎分色花崗岩護岸與稀疏海岸植栽之中央人工島、近黑色雙橋底與逐根醒目金黃中央橫樑、以及透過 `HK_PROPS.roadside().fade()` 向外自然淡出之兩岸闊葉林海岸岬角。
+- 仍為近似或未核實之處：維基共享資源缺少正面高清夜間全橋實景照片，夜景燈光色溫依色彩研究文獻及 OSM 海事航道燈標（node 1293079295）推演；南行龍門架因無清晰 2026 近照留白；未啟用 `"occlusion": true`（因 `src/occlusion.js` 體素高度上限為 22 m，僅適用於街區建築騎樓與室內，不適用於橋面高 +66..+80 m、跨距 1.67 km 之跨海大橋）。
+- 獨立盲測覆核狀態：Round 4（`20cc606c656cd87f729e`）已通過 11／12 項適用標準（確認 #16、#17、#19，#18 降為輕微，僅 #20 `context` 需補強）。Round 5（模型版本 `a0b6ee8aeb215efb1618`）完成 #20 海岸山坡與連綿深綠闊葉密林升級（汀九山坡向內陸延伸至 `-960 m` 覆蓋全部引橋墩、移除全部筆直短樹籬條並以 `HK_PROPS.grove` 連綿覆蓋兩岸山坡、修正 `roadside().fade()` 層級與暗海調色徹底消除 `15.jpg` 半透明綠裙邊）及最終版本 5 組 `--look` 量色（全部 `large: false`），並已通過第 5 輪獨立盲測複核（**12/12 適用項目全數合格**、0 嚴重／0 一般／僅 2 項輕微未結項、16/16 行人視角無退步）。
+- 本機檢查結果（模型版本 `a0b6ee8aeb215efb1618`）：
+  - `npm run budget -- ting-kau`：遠景 `14,786` 三角面、`5` 次繪製、`30 KB` 根目錄腳本；近景 `582,920` 三角面（`< 600k` 上限），狀態 `ok`。
+  - `npm run detail -- ting-kau`：高密小件 `0.0%`，大型平面裸色 `0.0%`（共 `1,218,295 m²`），共用風化覆蓋 `69%`。
+  - `npm run site -- ting-kau`：`holes 0`、`floating 0`、`slits 0`、`no floor 0`、`bare foot 0%`。
+  - `npm run flicker -- ting-kau`：`沒有疊面`；`npm run gaps -- ting-kau`：`0 cracks from 0 places`。
   - `npm run terrain -- ting-kau`：`map: 0`、`mapExterior: 0`，狀態 `ok`。
-  - `npm run inspect -- ting-kau`：零錯誤、零警告（最低點 `y = -1.23 m`），地圖懸停與點擊開啟通過。
-  - `npm run hybrid -- ting-kau --rebuild`：全部 6 組 Blender 腳本逐位元組重建通過，遠景零洩漏且零 `__pycache__`。
-  - `npm run scope -- origin/main`：`Shared: 0`（未改動任何共用索引或清單檔）。
-  - `npm run links -- --changed origin/main`：`0 dead`（全部引用連結有效）。
+  - `npm run inspect -- ting-kau`：零錯誤、零警告（`edge: 31%`，最低點 `y = -0.88 m`，地圖懸停與點擊開啟通過）。
+  - `npm run hybrid -- ting-kau --rebuild`：全部 6 組 Blender 腳本（均含 `stable=True`）逐位元組重建通過，遠景零洩漏且零 `__pycache__`。
+  - `node --test tools/fonts.test.mjs`：`6/6 pass`。
+  - `npm run scope -- origin/main`：`Shared: 0`（僅改動 `ting-kau`）。
+  - `NODE_USE_ENV_PROXY=1 npm run links -- ting-kau`：`0 dead`（全部引用連結有效）。
 
 ## 學到甚麼
 

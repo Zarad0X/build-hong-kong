@@ -110,5 +110,6 @@ write_mesh(
     obj.data,
     "makeTingKauApproachPier",
     sys.argv[sys.argv.index("--") + 1],
-    "Ting Kau Bridge sculpted flared-capital concrete transition end pier, Blender 5.2.6 LTS, 0.1 mm units."
+    "Ting Kau Bridge sculpted flared-capital concrete transition end pier, Blender 5.2.6 LTS, 0.1 mm units.",
+    stable=True
 )

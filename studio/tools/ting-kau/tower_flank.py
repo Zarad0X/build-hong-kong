@@ -1,7 +1,8 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/ting-kau/tower_flank.py -- src/landmarks/ting-kau/close/tower-flank.js
 Sculpted Flank Concrete Monoleg Tower of Ting Kau Bridge (reference height 173.30 mPD for Ting Kau Tower;
 mounted at Ting Kau Tower at 1.0 scale and Tsing Yi Tower at 163.30/173.30 vertical scale).
-Muscular rounded-corner lower shaft matching 14.jpg, 15.jpg & 16.jpg, with exposed concrete core to crown.
+Smooth continuous elliptical/cylindrical lower pier below deck (48-segment curve, zero flat facets
+or vertical corner edges), matching 2007-04-20 Ting Kau Bridge 3.jpg & 2013-06-20 panoramio (127).jpg.
 Metres, Blender X along bridge, Y transverse (-Z in Three.js), Z up (+Y in Three.js).
 """
 import sys
@@ -16,29 +17,25 @@ from export_mesh import write_mesh
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
+N_SEG = 48
 
-def chamfer_rect_ring(hx, hy, ch, n_arc=6):
-    ch = min(ch, hx * 0.46, hy * 0.46)
-    ix = hx - ch
-    iy = hy - ch
+
+def smooth_oval_ring(hx, hy, p=2.0, n_seg=N_SEG):
     pts = []
-    corners = [
-        (ix, iy, 0.0, math.pi * 0.5),
-        (-ix, iy, math.pi * 0.5, math.pi),
-        (-ix, -iy, math.pi, math.pi * 1.5),
-        (ix, -iy, math.pi * 1.5, math.pi * 2.0),
-    ]
-    for cx, cy, a0, a1 in corners:
-        for k in range(n_arc + 1):
-            a = a0 + (a1 - a0) * (k / n_arc)
-            pts.append((cx + ch * math.cos(a), cy + ch * math.sin(a)))
+    inv_p = 2.0 / p
+    for k in range(n_seg):
+        a = (2.0 * math.pi * k) / n_seg
+        ca, sa = math.cos(a), math.sin(a)
+        x = math.copysign(hx * (abs(ca) ** inv_p), ca)
+        y = math.copysign(hy * (abs(sa) ** inv_p), sa)
+        pts.append((x, y))
     return pts
 
 
 def add_loft(bm, sections, cap_bottom=True, cap_top=True):
     rings = []
-    for z, hx, hy, ch in sections:
-        ring = [bm.verts.new((x, y, z)) for (x, y) in chamfer_rect_ring(hx, hy, ch, 6)]
+    for z, hx, hy, p in sections:
+        ring = [bm.verts.new((x, y, z)) for (x, y) in smooth_oval_ring(hx, hy, p)]
         rings.append(ring)
     n = len(rings[0])
     for k in range(len(rings) - 1):
@@ -70,83 +67,79 @@ def add_box(bm, cx, cy, cz, sx, sy, sz):
 
 bm = bmesh.new()
 
-# 1. Spread-footing coastal plinth base (Z = 0.0 to 5.6 m)
+# 1. Smooth elliptical coastal foundation collar (Z = 0.0 to 5.6 m)
 plinth = [
-    (0.0, 7.8, 4.05, 1.40),
-    (4.4, 7.7, 3.98, 1.36),
-    (5.0, 7.05, 3.55, 1.24),
-    (5.6, 6.65, 3.25, 1.18),
+    (0.0, 6.45, 3.82, 2.0),
+    (4.6, 6.40, 3.76, 2.0),
+    (5.1, 6.20, 3.60, 2.0),
+    (5.6, 6.12, 3.52, 2.0),
 ]
 add_loft(bm, plinth, cap_bottom=True, cap_top=False)
 
-# 2. Broad rounded-corner lower shaft below +42 mPD transverse anchor setback (Z = 5.6 to 42.9 m)
+# 2. Pure smooth elliptical lower pier below +42 mPD transverse anchor setback (Z = 5.6 to 42.8 m)
 lower = [
-    (5.6, 6.65, 3.25, 1.18),
-    (18.0, 6.42, 3.14, 1.14),
-    (31.0, 6.20, 3.04, 1.10),
-    (40.6, 6.02, 2.96, 1.06),
-    (41.8, 6.16, 3.10, 1.10),
-    (42.5, 6.16, 3.10, 1.10),
-    (42.9, 5.62, 2.62, 0.98),
+    (5.6, 6.12, 3.52, 2.0),
+    (18.0, 5.96, 3.42, 2.0),
+    (31.0, 5.82, 3.34, 2.0),
+    (40.8, 5.72, 3.26, 2.0),
+    (41.8, 5.86, 3.38, 2.0),
+    (42.5, 5.86, 3.38, 2.0),
+    (42.56, 5.42, 2.66, 2.0),
 ]
 add_loft(bm, lower, cap_bottom=False, cap_top=False)
 
-# 3. Middle & upper concrete monoleg shaft (Z = 42.9 to 172.3 m)
+# 3. Middle & upper concrete monoleg shaft (Z = 42.56 to 172.3 m)
 def upper_dims(z):
     if z <= 79.5:
-        t = (z - 42.9) / (79.5 - 42.9)
-        hx = 5.62 + (5.25 - 5.62) * t
-        hy = 2.62 + (2.36 - 2.62) * t
-        ch = 0.98 + (0.86 - 0.98) * t
+        t = (z - 42.56) / (79.5 - 42.56)
+        hx = 5.42 + (5.15 - 5.42) * t
+        hy = 2.66 + (2.36 - 2.66) * t
+        p = 2.0
     elif z <= 145.0:
         t = (z - 79.5) / (145.0 - 79.5)
-        hx = 5.25 + (3.85 - 5.25) * t
+        hx = 5.15 + (3.85 - 5.15) * t
         hy = 2.36 + (2.26 - 2.36) * t
-        ch = 0.86 + (0.66 - 0.86) * t
+        p = 2.0 + 0.55 * t
     else:
         t = (z - 145.0) / (172.3 - 145.0)
         hx = 3.85 + (3.32 - 3.85) * t
         hy = 2.26 + (2.16 - 2.26) * t
-        ch = 0.66 + (0.52 - 0.66) * t
-    return hx, hy, ch
+        p = 2.55 + 0.15 * t
+    return hx, hy, p
 
 
 zs = [
-    42.9, 54.0, 66.0,
-    74.8, 75.1, 75.4,
-    79.5, 92.0, 108.0, 125.0,
+    42.56, 54.0, 66.0, 79.5,
+    92.0, 108.0, 125.0,
     144.2, 144.5, 144.9,
     154.0, 163.5, 171.3, 172.3
 ]
 mid_upper = []
 for z in zs:
-    hx, hy, ch = upper_dims(z)
-    if abs(z - 75.1) < 0.05 or abs(z - 144.5) < 0.05:
-        hx -= 0.07
+    hx, hy, p = upper_dims(z)
+    if abs(z - 144.5) < 0.05:
+        hx -= 0.06
         hy -= 0.05
-    mid_upper.append((z, hx, hy, ch))
+    mid_upper.append((z, hx, hy, p))
 add_loft(bm, mid_upper, cap_bottom=False, cap_top=True)
 
 # 4. Crown cap (Z = 172.3 to 173.30 m)
 crown = [
-    (172.3, 3.42, 2.24, 0.50),
-    (172.88, 3.42, 2.24, 0.50),
-    (173.30, 3.08, 2.02, 0.44),
+    (172.3, 3.42, 2.24, 2.7),
+    (172.88, 3.42, 2.24, 2.7),
+    (173.30, 3.08, 2.02, 2.7),
 ]
 add_loft(bm, crown, cap_bottom=True, cap_top=True)
 
-# 5. Transverse lower tie-down anchor buttresses at +42 mPD
+# 5. Compact transverse lower tie-down anchor lugs at +42.3 mPD
 for sy in (-1.0, 1.0):
-    add_box(bm, 0.0, sy * 3.06, 42.3, 3.3, 0.74, 1.55)
     for sx in (-1.0, 1.0):
-        add_box(bm, sx * 1.04, sy * 3.26, 42.5, 0.66, 0.46, 0.98)
+        add_box(bm, sx * 0.88, sy * 3.16, 42.35, 0.58, 0.52, 1.05)
 
-# 6. Under-deck cross-strut concrete bearing seat & access-door frame lintels
-for sy in (-1.0, 1.0):
-    add_box(bm, 0.0, sy * 2.46, 75.5, 4.7, 0.48, 2.4)
+# 6. Access-door frame lintels on +/-X lower plinth & +42 mPD inspection landing
 for sx in (-1.0, 1.0):
-    add_box(bm, sx * 6.62, 0.0, 7.6, 0.34, 1.65, 0.30)
-    add_box(bm, sx * 5.62, 0.0, 45.2, 0.32, 1.45, 0.26)
+    add_box(bm, sx * 6.08, 0.0, 7.6, 0.28, 1.40, 0.24)
+    add_box(bm, sx * 5.42, 0.0, 45.2, 0.26, 1.32, 0.22)
 
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 
@@ -168,5 +161,6 @@ write_mesh(
     obj.data,
     "makeTingKauFlankTower",
     sys.argv[sys.argv.index("--") + 1],
-    "Ting Kau Bridge sculpted Flank Tower concrete monoleg (0..173.30 mPD ref), Blender 5.2.6 LTS, 0.1 mm units."
+    "Ting Kau Bridge smooth elliptical Flank Tower concrete monoleg (0..173.30 mPD ref), Blender 5.2.6 LTS, 0.1 mm units.",
+    stable=True
 )

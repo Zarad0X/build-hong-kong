@@ -1,8 +1,8 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/ting-kau/deck_cross_girder.py -- src/landmarks/ting-kau/close/deck-cross-girder.js
-Sculpted golden-yellow steel I-section main cross-girder with end haunches, web stiffeners, and
-stay-cable inner/outer anchor gusset brackets spanning across the 5.2 m central air gap every 13.5 m.
-Ref: File:Ting Kau Bridge 201811.jpg & File:Ting Kau Bridge 3.jpg.
-Origin (0,0,0) = bridge centerline at top-of-roadway deck elevation (Z = 0 down to -1.78 m).
+Sculpted golden-yellow steel I-section main cross-girder with deep proud bottom flange, web stiffeners,
+and stay-cable inner/outer anchor gusset brackets spanning across the 5.2 m central air gap every 13.5 m.
+Ref: File:Ting Kau Bridge 201811.jpg, File:Ting Kau Bridge 3.jpg & File:Bridge - panoramio (127).jpg (2013-06-20).
+Origin (0,0,0) = bridge centerline at top-of-roadway deck elevation (Z = 0 down to -1.86 m).
 Metres, Blender X along bridge, Y transverse (-Z in Three.js), Z up (+Y in Three.js).
 """
 import sys
@@ -36,19 +36,17 @@ def add_box(bm, cx, cy, cz, sx, sy, sz):
 
 bm = bmesh.new()
 
-# 1. Main central air-gap steel I-girder connecting the two separated decks (Y = -2.75 to +2.75 m)
-# Top flange (Z = -0.34), bottom flange (Z = -1.72), central web, and transverse vertical stiffeners!
-# Clearly visible in File:Ting Kau Bridge 201811.jpg (bright yellow steel I-beam crossing the 5.2 m gap!)
-add_box(bm, 0.0, 0.0, -0.36, 0.62, 5.56, 0.14)  # Top flange
-add_box(bm, 0.0, 0.0, -1.70, 0.62, 5.56, 0.14)  # Bottom flange
-add_box(bm, 0.0, 0.0, -1.03, 0.16, 5.48, 1.24)  # Central vertical web
+# 1. Prominent golden-yellow central air-gap steel I-girder connecting the two separated decks (Y = -2.85 to +2.85 m)
+# Bottom flange sits cleanly proud at Z = -1.78..-1.86 m against the near-black deck underside so every girder
+# pops crisply one-by-one from below (ref: 2013-06-20 Bridge - panoramio (127).jpg!).
+add_box(bm, 0.0, 0.0, -0.36, 0.72, 5.70, 0.14)  # Top flange
+add_box(bm, 0.0, 0.0, -1.78, 0.80, 5.70, 0.16)  # Bold wide bottom flange visible cleanly from below
+add_box(bm, 0.0, 0.0, -1.07, 0.22, 5.60, 1.32)  # Central vertical steel web
 for y_stiff in (-2.2, -1.1, 0.0, 1.1, 2.2):
-    add_box(bm, 0.0, y_stiff, -1.03, 0.58, 0.10, 1.24)
+    add_box(bm, 0.0, y_stiff, -1.07, 0.72, 0.12, 1.32)
 
-# 2. Twin tapered haunch brackets at the inner faces of both yellow longitudinal edge girders (Y = +/-2.55 m)
+# 2. Twin tapered haunch brackets & stay-cable anchor saddles on inner/outer yellow longitudinal girders
 for sy in (-1.0, 1.0):
-    # Inner cable-anchor triangular gusset saddle sticking up slightly above the yellow edge girder
-    # (Ref: File:Ting Kau Bridge 201811.jpg shows yellow trapezoidal cable anchor pedestals!)
     pts_xz = [
         (-0.85, -0.35),
         (0.85, -0.35),
@@ -64,8 +62,7 @@ for sy in (-1.0, 1.0):
             bm.faces.new((v0[i], v1[i], v1[j], v0[j]))
         bm.faces.new(list(reversed(v0)))
         bm.faces.new(v1)
-        # External vertical stiffener flange on edge girder web directly beneath each stay anchor
-        add_box(bm, 0.0, (y0 + y1) * 0.5, -1.03, 0.42, 0.44, 1.48)
+        add_box(bm, 0.0, (y0 + y1) * 0.5, -1.07, 0.44, 0.44, 1.56)
 
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 
@@ -87,5 +84,6 @@ write_mesh(
     obj.data,
     "makeTingKauDeckCrossGirder",
     sys.argv[sys.argv.index("--") + 1],
-    "Ting Kau Bridge sculpted yellow central air-gap I-cross-girder & stay anchor saddles, Blender 5.2.6 LTS, 0.1 mm units."
+    "Ting Kau Bridge sculpted yellow central air-gap I-cross-girder & stay anchor saddles, Blender 5.2.6 LTS, 0.1 mm units.",
+    stable=True
 )

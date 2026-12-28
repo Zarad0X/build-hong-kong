@@ -34,120 +34,123 @@ window.tingKauSurfaces=k=>{
     return material;
   };
 
-  // 1. 2026 Weathered Cast-in-Situ Concrete for the Three Monoleg Towers (Ref: 01.jpg, 02.jpg, 03.jpg, 16.jpg)
-  // Notice in 2026 photos: windward/rainward +/-X axial faces have weathered noticeably darker charcoal-grey,
-  // with crisp 4.0 m horizontal slipform pour lift joints, layer-to-layer tonal shifts, tie-rod dimples,
-  // heavy vertical rainwater streaks under deck soffit & +42 mPD step, and tidal darkening at plinth base!
+  // 1. Warm Light-Grey Cast-in-Situ Concrete for the Three Smooth Elliptical Monoleg Towers
+  // Ref: 2011-12-18 Ting Kau Bridge (Hong Kong).JPG, 2013-06-20 panoramio (127).jpg & 2007-04-20 Ting Kau Bridge 3.jpg!
+  // Clean warm light concrete grey with crisp 4.0 m horizontal slipform pour lift joints, subtle lift-to-lift shade shift,
+  // faint tie-rod dimples, and VERY FAINT localized rainwater weathering beneath deck & +42 mPD step (NO dark vertical stripes!).
   shade(m.concrete,"tower-concrete",`
-    float wrapU=hkPos.x+hkPos.z*.82;
+    float wrapU=hkPos.x+hkPos.z*.85;
     vec2 p=abs(n.y)>.68?hkPos.xz:vec2(wrapU,hkPos.y);
     float fwp=tkFine(p);
-    // Horizontal slipform pour lifts every 4.0 m x vertical formwork panels every 2.4 m
-    vec2 cell=floor(p/vec2(2.4,4.0)),f=fract(p/vec2(2.4,4.0));
+    // Crisp horizontal slipform pour lift joints every 4.0 m & faint vertical panel seams every 2.8 m
+    vec2 cell=floor(p/vec2(2.8,4.0)),f=fract(p/vec2(2.8,4.0));
     float liftId=floor(hkPos.y/4.0);
     float hLift=tkLine(min(f.y,1.-f.y)*4.0,.038,fwp);
-    float vSeam=tkLine(min(f.x,1.-f.x)*2.4,.022,fwp);
-    // Form-tie dimple rows across every lift
-    vec2 tie=(fract(p/vec2(1.2,2.0))-.5)*vec2(1.2,2.0);
-    float hole=(1.-smoothstep(.025,.048+fwp,length(tie)))*min(1.,.08/(fwp+.01));
-    // Distinct pour-lift shade variation + broad 30-year rain/carbonation weathering
-    float liftTone=.90+.18*hsHash(vec2(liftId,3.7));
-    float panelTone=.93+.14*hsHash(cell+3.1);
-    float blotch=.84+.26*hsValue(p*vec2(.12,.08)+1.7)+.12*(hsValue(p*vec2(.65,.42))-.5);
-    float grain=1.+near*.18*(hsValue(p*52.)-.5);
-    // Darker weathered charcoal tone on +/-X longitudinal faces (matching 2026-11-23 01/02/03.jpg!)
-    float axialDark=mix(1.0,.66,smoothstep(.42,.88,abs(n.x)));
-    outgoingLight*=liftTone*panelTone*blotch*grain*axialDark;
-    outgoingLight*=1.-.46*hLift*step(abs(n.y),.72)-.22*vSeam*step(abs(n.y),.72)-.28*hole*step(abs(n.y),.72);
-    // Subtle pale lime trickle directly beneath each horizontal pour lift seam
-    outgoingLight*=1.+.055*smoothstep(.91,.98,f.y)*step(abs(n.y),.72);
-    // Heavy vertical rainwater streaks & carbon grime descending beneath deck soffit, +42 mPD step & cable head
+    float vSeam=tkLine(min(f.x,1.-f.x)*2.8,.016,fwp);
+    // Subtle form-tie dimples across each pour lift
+    vec2 tie=(fract(p/vec2(1.4,2.0))-.5)*vec2(1.4,2.0);
+    float hole=(1.-smoothstep(.022,.042+fwp,length(tie)))*min(1.,.06/(fwp+.01));
+    // Warm light-grey concrete tone with gentle lift-to-lift shift & fine mineral aggregate grain
+    float liftTone=.945+.100*hsHash(vec2(liftId,3.7));
+    float panelTone=.975+.050*hsHash(cell+3.1);
+    float blotch=.935+.120*hsValue(p*vec2(.10,.07)+1.7)+.055*(hsValue(p*vec2(.55,.35))-.5);
+    float grain=1.+near*.12*(hsValue(p*52.)-.5);
+    outgoingLight*=liftTone*panelTone*blotch*grain;
+    outgoingLight*=1.-.30*hLift*step(abs(n.y),.72)-.06*vSeam*step(abs(n.y),.72)-.12*hole*step(abs(n.y),.72);
+    // Faint crisp concrete lip highlight right below each horizontal pour lift joint
+    outgoingLight*=1.+.040*smoothstep(.91,.99,f.y)*step(abs(n.y),.72);
+    // Very faint localized rainwater weathering ONLY directly beneath deck soffit, +42 mPD step & cable head (zero full-shaft dark bars!)
     float dy=tkDeckY(hkPos.x)-1.75;
-    float s1=hsValue(vec2(wrapU*1.75,hkPos.y*.04+2.3));
-    float s2=hsValue(vec2(wrapU*5.8,hkPos.y*.09+8.1));
-    float streaky=smoothstep(.28,.76,s1*.60+s2*.46);
+    float s1=hsValue(vec2(wrapU*.85,hkPos.y*.03+2.3));
+    float s2=hsValue(vec2(wrapU*2.4,hkPos.y*.06+8.1));
+    float wisp=smoothstep(.48,.88,s1*.65+s2*.35);
     float dDeck=dy-hkPos.y;
-    float underDeck=step(0.,dDeck)*(exp(-dDeck*.18)*.62+streaky*(1.-smoothstep(0.,26.*(.5+.6*s1),dDeck))*.44);
+    float underDeck=step(0.,dDeck)*(exp(-dDeck*.25)*.20+wisp*(1.-smoothstep(0.,13.*(.6+.5*s1),dDeck))*.12);
     float dStep=42.3-hkPos.y;
-    float underStep=step(0.,dStep)*(exp(-dStep*.28)*.44+streaky*(1.-smoothstep(0.,16.*(.5+.6*s1),dStep))*.36);
+    float underStep=step(0.,dStep)*(exp(-dStep*.32)*.15+wisp*(1.-smoothstep(0.,9.*(.6+.5*s1),dStep))*.09);
     float headBase=abs(hkPos.x+13.5)<40.?174.5:(hkPos.x<0.?149.2:140.8);
     float dHead=headBase-hkPos.y;
-    float underHead=step(0.,dHead)*streaky*(1.-smoothstep(0.,22.,dHead))*.34;
-    float rain=clamp((underDeck+underStep+underHead+streaky*.24)*step(abs(n.y),.72),0.,.82);
-    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.48,.49,.47),rain);
-    // Damp plinth base & dark marine salt/algae weathering near sea level (0..7 m)
-    float damp=(1.-smoothstep(0.6,6.8,hkPos.y+1.1*(s1-.5)))*step(abs(n.y),.75);
-    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.56,.58,.52),damp*.68);
-    float algae=(1.-smoothstep(.2,2.1,hkPos.y+.45*(s2-.5)));
-    outgoingLight=mix(outgoingLight,vec3(.042,.052,.038)*lum0,algae*.66);
-    // Dark weathered crown cap & horizontal ledges
-    outgoingLight*=mix(1.,.70+.20*hsValue(hkPos.xz*.5),smoothstep(.65,.95,n.y));
+    float underHead=step(0.,dHead)*wisp*(1.-smoothstep(0.,11.,dHead))*.08;
+    float rain=clamp((underDeck+underStep+underHead)*step(abs(n.y),.72),0.,.24);
+    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.80,.79,.76),rain);
+    // Subtle damp plinth base & marine waterline near sea level (0..3.4 m)
+    float damp=(1.-smoothstep(0.5,3.6,hkPos.y+.7*(s1-.5)))*step(abs(n.y),.75);
+    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.80,.80,.76),damp*.36);
+    float algae=(1.-smoothstep(.15,1.35,hkPos.y+.35*(s2-.5)));
+    outgoingLight=mix(outgoingLight,vec3(.075,.085,.068)*lum0,algae*.42);
+    // Slightly weathered horizontal ledges & crown cap
+    outgoingLight*=mix(1.,.86+.10*hsValue(hkPos.xz*.5),smoothstep(.65,.95,n.y));
   `);
 
   // 2. Ting Kau flared transition piers, approach viaduct concrete & Tsing Yi bearing cap
   shade(m.concretePier,"pier-concrete",`
     vec2 p=abs(n.y)>.68?hkPos.xz:vec2(hkPos.x+hkPos.z*.8,hkPos.y);
     float fwp=tkFine(p);
-    vec2 cell=floor(p/vec2(2.4,3.6)),f=fract(p/vec2(2.4,3.6));
-    float hLift=tkLine(min(f.y,1.-f.y)*3.6,.032,fwp);
-    float vSeam=tkLine(min(f.x,1.-f.x)*2.4,.020,fwp);
-    float s1=hsValue(vec2(p.x*1.6,p.y*.05+4.)),s2=hsValue(vec2(p.x*5.2,p.y*.12));
-    outgoingLight*=(.90+.16*hsHash(cell+5.7))*(.86+.24*hsValue(p*.18))*(1.+near*.16*(hsValue(p*48.)-.5));
-    outgoingLight*=1.-.38*hLift*step(abs(n.y),.7)-.18*vSeam*step(abs(n.y),.7);
+    vec2 cell=floor(p/vec2(2.6,3.8)),f=fract(p/vec2(2.6,3.8));
+    float hLift=tkLine(min(f.y,1.-f.y)*3.8,.028,fwp);
+    float vSeam=tkLine(min(f.x,1.-f.x)*2.6,.016,fwp);
+    float s1=hsValue(vec2(p.x*1.1,p.y*.04+4.)),s2=hsValue(vec2(p.x*3.2,p.y*.08));
+    outgoingLight*=(.95+.09*hsHash(cell+5.7))*(.93+.13*hsValue(p*.16))*(1.+near*.12*(hsValue(p*48.)-.5));
+    outgoingLight*=1.-.24*hLift*step(abs(n.y),.7)-.08*vSeam*step(abs(n.y),.7);
     float capY=hkPos.x<0.?77.5:64.8;
     float dCap=capY-hkPos.y;
-    float streaky=smoothstep(.32,.80,s1*.6+s2*.45);
-    float underCap=step(0.,dCap)*(exp(-dCap*.18)*.44+streaky*(1.-smoothstep(0.,24.*(.5+.6*s1),dCap))*.36);
-    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.52,.53,.50),clamp((underCap+streaky*.15)*step(abs(n.y),.72),0.,.74));
-    float baseDamp=(1.-smoothstep(1.5,12.0,hkPos.y+3.*(s1-.5)));
-    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.62,.65,.56),baseDamp*.48);
+    float wisp=smoothstep(.45,.86,s1*.65+s2*.35);
+    float underCap=step(0.,dCap)*(exp(-dCap*.22)*.20+wisp*(1.-smoothstep(0.,14.*(.6+.5*s1),dCap))*.12);
+    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.78,.77,.74),clamp(underCap*step(abs(n.y),.72),0.,.26));
+    float baseDamp=(1.-smoothstep(1.2,7.5,hkPos.y+2.*(s1-.5)));
+    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.82,.83,.78),baseDamp*.28);
   `);
 
   // 3. Marine protection concrete caisson (Tsing Yi wide circular pier) & abutment cutting walls
   shade(m.concreteDark,"marine-concrete",`
     vec2 p=abs(n.y)>.68?hkPos.xz:vec2(hkPos.x+hkPos.z*.9,hkPos.y);
     float fwp=tkFine(p);
-    vec2 f=fract(p/vec2(3.0,2.6));
-    float joint=max(tkLine(min(f.x,1.-f.x)*3.0,.028,fwp),tkLine(min(f.y,1.-f.y)*2.6,.032,fwp));
-    float a=hsValue(p*.35),b=hsValue(p*2.6),st=hsValue(vec2(p.x*2.4,p.y*.12));
-    outgoingLight*=(.84+.26*a+.12*(b-.5))*(1.+near*.20*(hsValue(p*55.)-.5));
-    outgoingLight*=1.-.42*joint*step(abs(n.y),.72);
-    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.54,.55,.51),smoothstep(.48,.84,st)*.42*step(abs(n.y),.72));
-    // Crisp dark wet marine algae/barnacle tidal line (0..2.4 m) + salt-crusted splash zone (2.4..4.2 m)
-    float tide=1.-smoothstep(.4,2.35,hkPos.y+.50*(a-.5));
+    vec2 f=fract(p/vec2(3.0,2.8));
+    float joint=max(tkLine(min(f.x,1.-f.x)*3.0,.024,fwp),tkLine(min(f.y,1.-f.y)*2.8,.028,fwp));
+    float a=hsValue(p*.32),b=hsValue(p*2.6),st=hsValue(vec2(p.x*1.8,p.y*.10));
+    outgoingLight*=(.91+.16*a+.08*(b-.5))*(1.+near*.15*(hsValue(p*55.)-.5));
+    outgoingLight*=1.-.28*joint*step(abs(n.y),.72);
+    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.76,.76,.72),smoothstep(.52,.86,st)*.24*step(abs(n.y),.72));
+    // Crisp dark wet marine algae/barnacle tidal line (0..2.1 m) + salt-crusted splash zone (2.1..3.8 m)
+    float tide=1.-smoothstep(.35,2.15,hkPos.y+.45*(a-.5));
     float barn=smoothstep(.42,.74,b*.6+hsValue(p*14.)*.4)*smoothstep(.4,1.3,hkPos.y)*(1.-smoothstep(1.8,3.2,hkPos.y));
-    outgoingLight=mix(outgoingLight,vec3(.032,.044,.032)*lum0*(.55+.85*b),tide*.86);
-    outgoingLight=mix(outgoingLight,vec3(.24,.23,.20)*lum0,barn*.38);
-    outgoingLight*=mix(1.,.76+.18*a,smoothstep(.65,.95,n.y));
+    outgoingLight=mix(outgoingLight,vec3(.045,.055,.045)*lum0*(.60+.75*b),tide*.80);
+    outgoingLight=mix(outgoingLight,vec3(.28,.27,.24)*lum0,barn*.30);
+    outgoingLight*=mix(1.,.86+.12*a,smoothstep(.65,.95,n.y));
   `);
 
-  // 4. Golden-yellow painted structural steel (edge I-girders, central cross-girders, corner cable-head housings)
-  // Ref: 16.jpg, 04.jpg, 13.jpg — bold rhythmic 2.25 m vertical stiffener/splice ribs, rain drips & painted-steel Fresnel sheen!
+  // 4. Bright Golden-Yellow Painted Structural Steel (edge I-girders, central cross-girders, corner cable-head housings)
+  // Ref: 2013-06-20 panoramio (127).jpg, 16.jpg, 04.jpg, 13.jpg — crisp bright golden-yellow cross-girders & flanges
+  // standing out clearly against the near-black deck underside!
   for(const [matRef,key] of [[m.yellowSteel,"yellow-steel"],[m.yellowDark,"yellow-dark"]]){
     shade(matRef,key,`
       vec3 ray=hsRay(),r=reflect(ray,n);
       float fres=pow(1.-abs(dot(n,ray)),3.0);
       float skyMix=smoothstep(-.18,.52,r.y);
-      vec3 env=mix(vec3(.12,.18,.22),vec3(.92,.96,1.0),skyMix);
+      vec3 env=mix(vec3(.14,.18,.20),vec3(.92,.96,1.0),skyMix);
       float along=abs(n.z)>.55?hkPos.x:(abs(n.x)>.55?hkPos.z:hkPos.x);
       float fx=max(fwidth(along),1e-4);
       float onHead=step(132.,hkPos.y);
       float bay=fract(along/2.25);
-      float vRib=tkLine(min(bay,1.-bay)*2.25,.055,fx)*(1.-onHead)*step(abs(n.y),.75);
-      float vHi=tkLine(abs(bay-.04)*2.25,.045,fx)*(1.-onHead)*step(abs(n.y),.75);
-      float spliceBand=tkLine(abs(fract(along/13.5)-.5)*13.5,.42,fx)*(1.-onHead)*step(abs(n.y),.75);
+      float vRib=tkLine(min(bay,1.-bay)*2.25,.052,fx)*(1.-onHead)*step(abs(n.y),.75);
+      float vHi=tkLine(abs(bay-.04)*2.25,.042,fx)*(1.-onHead)*step(abs(n.y),.75);
+      float spliceBand=tkLine(abs(fract(along/13.5)-.5)*13.5,.40,fx)*(1.-onHead)*step(abs(n.y),.75);
       float headTier=fract(hkPos.y/1.65);
       float hRib=tkLine(min(headTier,1.-headTier)*1.65,.042,fw)*onHead*step(abs(n.y),.75);
-      float panelTone=.93+.14*hsHash(vec2(floor(along/13.5),floor(hkPos.y/2.)));
+      float panelTone=.94+.12*hsHash(vec2(floor(along/13.5),floor(hkPos.y/2.)));
       float grime=hsValue(vec2(along*.85,hkPos.y*.65+2.))+hsValue(vec2(along*3.8,hkPos.y*.3))*.45;
-      float drip=smoothstep(.60,1.12,grime)*step(abs(n.y),.75);
-      outgoingLight*=panelTone*(.92+.14*hsValue(q*.55));
-      outgoingLight*=1.-.38*vRib-.14*spliceBand-.36*hRib;
+      float drip=smoothstep(.66,1.15,grime)*step(abs(n.y),.75);
+      outgoingLight*=panelTone*(.94+.12*hsValue(q*.55));
+      outgoingLight*=1.-.32*vRib-.12*spliceBand-.32*hRib;
       outgoingLight*=1.+.10*vHi;
-      outgoingLight=mix(outgoingLight,outgoingLight*vec3(.60,.52,.40),drip*.38);
-      // Crisp satin painted-steel specular bounce & sky/sea Fresnel highlight
-      outgoingLight=mix(outgoingLight,outgoingLight*(.72+.58*env)+env*vec3(.28,.24,.11)*(.30+.70*fres),(.30+.38*fres)*hkStrength);
-      outgoingLight*=mix(1.,.74,smoothstep(.4,.95,-n.y));
+      outgoingLight=mix(outgoingLight,outgoingLight*vec3(.70,.60,.45),drip*.28);
+      // Warm sunlit bounce floor on shaded/under-deck yellow cross-girders so every girder pops crisply against black soffit!
+      float underMask=step(hkPos.y,90.)*(1.-onHead);
+      vec3 warmMin=vec3(.26,.165,.018)*max(.25,1.-tkNight*.82);
+      outgoingLight=max(outgoingLight,warmMin*underMask);
+      // Crisp satin painted-steel specular bounce & Fresnel sheen
+      outgoingLight=mix(outgoingLight,outgoingLight*(.76+.52*env)+env*vec3(.26,.22,.09)*(.28+.68*fres),(.26+.34*fres)*hkStrength);
+      outgoingLight*=mix(1.,.90,smoothstep(.4,.95,-n.y));
     `);
   }
 
@@ -160,35 +163,34 @@ window.tingKauSurfaces=k=>{
     float fz=max(fwidth(hkPos.z),1e-4);
     float splice=tkLine(min(seamZ,1.-seamZ)*2.8,.032,fz)*step(abs(n.y),.78);
     float dirt=hsValue(q*vec2(.9,.6)+3.1);
-    float streak=smoothstep(.56,.90,hsValue(vec2(q.x*3.4,q.y*.45))*.7+dirt*.4)*step(abs(n.y),.72);
-    outgoingLight*=(.92+.14*dirt)*(1.-.30*splice);
-    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.66,.65,.60),streak*.36);
-    outgoingLight=mix(outgoingLight,outgoingLight*(.78+.48*env)+env*.14*(.28+.72*fres),(.26+.34*fres)*hkStrength);
-    outgoingLight*=mix(1.,.78,smoothstep(.4,.95,-n.y));
+    float streak=smoothstep(.58,.92,hsValue(vec2(q.x*3.4,q.y*.45))*.7+dirt*.4)*step(abs(n.y),.72);
+    outgoingLight*=(.93+.13*dirt)*(1.-.26*splice);
+    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.72,.71,.68),streak*.26);
+    outgoingLight=mix(outgoingLight,outgoingLight*(.80+.44*env)+env*.14*(.28+.72*fres),(.24+.32*fres)*hkStrength);
+    outgoingLight*=mix(1.,.82,smoothstep(.4,.95,-n.y));
   `);
 
-  // 6. Satin Metallic Dark Blue-Grey Composite Deck Soffit (Ref: 16.jpg — NEVER dead black!)
-  // Lifted ambient marine bounce + crisp 4.5 m transverse floor-beam ribs, longitudinal panel seams & gantry rails!
+  // 6. Near-Black Ribbed Composite Steel Deck Soffit (Ref: 2013-06-20 panoramio (127).jpg & 2007-04-20 Ting Kau Bridge 3.jpg!)
+  // Deep near-black shaded steel underside with crisp longitudinal stringer seams, 4.5 m transverse floor-beam shadow ribs
+  // & maintenance inspection tracks — NEVER a pale blue-grey flat slab, so the bright yellow central cross-girders pop!
   shade(m.tealSoffit,"teal-soffit",`
     vec3 ray=hsRay(),r=reflect(ray,n);
-    float fres=pow(1.-abs(dot(n,ray)),2.6);
+    float fres=pow(1.-abs(dot(n,ray)),3.2);
     float fx=max(fwidth(hkPos.x),1e-4),fz=max(fwidth(hkPos.z),1e-4);
-    // Transverse composite deck floor-beam ribs every 4.5 m (shadow groove + lit steel flange edge!)
-    float bayX=fract(hkPos.x/4.5),bayZ=fract(hkPos.z/2.8);
-    float rib=tkLine(min(bayX,1.-bayX)*4.5,.24,fx);
+    float bayX=fract(hkPos.x/4.5),bayZ=fract(hkPos.z/2.2);
+    float rib=tkLine(min(bayX,1.-bayX)*4.5,.28,fx);
     float ribHi=tkLine(abs(bayX-.06)*4.5,.14,fx);
-    float seam=tkLine(min(bayZ,1.-bayZ)*2.8,.045,fz);
-    // Twin under-deck steel maintenance inspection gantry tracks along each carriageway (|z| ~ 5.4 & 17.5 m)
+    float stringer=tkLine(min(bayZ,1.-bayZ)*2.2,.08,fz);
     float zAbs=abs(hkPos.z);
-    float track=max(tkLine(abs(zAbs-5.4),.22,fz),tkLine(abs(zAbs-17.5),.22,fz));
-    float blotch=.86+.26*hsValue(hkPos.xz*vec2(.14,.22)+4.)+.10*(hsValue(hkPos.xz*1.4)-.5);
-    // Ensure shaded underside receives realistic marine sky/water bounce: dark blue-grey steel (ref: 16.jpg), never black or pale!
-    vec3 seaBounce=vec3(.048,.072,.086)*blotch;
-    vec3 steelCol=max(outgoingLight*1.16,seaBounce*max(.55,1.-tkNight*.75));
-    steelCol*=1.-.45*rib-.22*seam;
-    steelCol*=1.+.16*ribHi+.22*track;
-    // Satin painted-steel marine sky/water Fresnel reflection
-    steelCol+=mix(vec3(.03,.06,.08),vec3(.13,.19,.23),smoothstep(-.3,.5,r.y))*(.18+.30*fres)*hkStrength;
+    float track=max(tkLine(abs(zAbs-5.6),.24,fz),tkLine(abs(zAbs-17.2),.24,fz));
+    float blotch=.84+.28*hsValue(hkPos.xz*vec2(.16,.24)+4.)+.12*(hsValue(hkPos.xz*1.6)-.5);
+    // Deep near-black charcoal steel underside (suppresses pale sky-blue hemisphere wash while retaining dark structural ribs!)
+    vec3 baseDark=vec3(.013,.016,.020)*blotch*max(.35,1.-tkNight*.75);
+    vec3 steelCol=mix(baseDark,outgoingLight*.38,.36);
+    steelCol*=1.-.55*rib-.38*stringer;
+    steelCol*=1.+.48*ribHi+.60*track;
+    // Subtle dark-charcoal grazing sheen on inspection tracks & stringer webs (never pale blue-grey!)
+    steelCol+=mix(vec3(.004,.005,.007),vec3(.028,.031,.035),smoothstep(-.3,.5,r.y))*(.14+.30*fres)*hkStrength;
     outgoingLight=steelCol;
   `);
 
@@ -279,7 +281,7 @@ window.tingKauSurfaces=k=>{
       lampHead:std("#fff3d6",.38,{emissive:"#ffdf9a",emissiveIntensity:.58}),
       expJoint:std("#383d41",.52,{metalness:.58}),
       pipeWhite:std("#dce1de",.40,{metalness:.26}),
-      doorSteel:std("#3e454a",.58,{metalness:.45}),
+      doorSteel:std("#6c7377",.56,{metalness:.42}),
       rubberBlack:std("#1d2022",.92),
       // Night emitters
       nightWarm:new T.MeshBasicMaterial({color:"#ffe8b0"}),
@@ -287,11 +289,13 @@ window.tingKauSurfaces=k=>{
       nightWhite:new T.MeshBasicMaterial({color:"#f5f9ff"}),
       nightBeacon:new T.MeshBasicMaterial({color:"#ff3424"}),
       nightNavGreen:new T.MeshBasicMaterial({color:"#36f082"}),
-      // Coastal granite riprap, rocky scree slope, wild dark subtropical scrub floor & marine concrete
-      riprap:std("#68655e",.94),
-      rockSlope:std("#54524c",.96),
-      hillEarth:std("#273220",.96),
-      jettyConc:std("#7a7e78",.92),
+      // Coastal granite riprap, rocky scree slope, coastal scrub/grass floor, faded coast skirt & marine concrete
+      riprap:std("#aba395",.93),
+      rockSlope:std("#8a8376",.95),
+      hillEarth:std(k.onMap?"#182a2e":"#1d3017",.96),
+      islandGrass:std("#4c5a2c",.95),
+      shoreFade:std(k.onMap?"#13242b":"#0e2430",.96),
+      jettyConc:std("#9e9b94",.91),
       // Upgraded multi-part viewer-only traffic materials
       cars:["#d8d9d4","#59646f","#7f8a8e","#9f4638","#37424c","#c2b37c"].map(c=>std(c,.38,{metalness:.34})),
       taxiRed:std("#b53126",.36,{metalness:.30}),
@@ -350,86 +354,136 @@ window.tingKauSurfaces=k=>{
     shade(d.matrixBox,"matrix-box",`outgoingLight*=.86+.22*hsValue(q*4.);`);
     shade(d.rubberBlack,"rubber-fender",`outgoingLight*=.85+.22*hsValue(q*9.);`);
 
-    // ---- High-Detail Interlocking Hong Kong Granite Riprap Boulders (Ref: 15.jpg, 08.jpg, 07.jpg, eye-near!) ----
-    // True 3-axis blended triplanar multi-octave smooth fBm + screen-space micro-bump relief lighting:
-    // ZERO square floor() texel blocks at 3 m, ZERO UV stretching, crisp mineral granite texture & dark wet tidal line!
+    // ---- High-Detail Small Varied Hong Kong Granite Riprap Stones (Ref: 2013-06-20 panoramio (127).jpg & 15.jpg!) ----
+    // Works with per-instance stone colours (setColorAt) + crisp fractured granite micro-grain & dark crevice undersides!
     shade(d.riprap,"granite-riprap",`
       vec3 wp=hkPos,bw=tkTriW(n);
-      float chunk=tkTri(wp,bw,.24,7.3);
-      float big=tkTri(wp,bw,.42,1.2);
-      float med=tkTri(wp,bw,1.85,5.4);
-      float fine=tkTri(wp,bw,6.8,11.3);
-      float micro=tkTri(wp,bw,22.0,19.7);
-      float ultra=tkTri(wp,bw,58.0,31.1);
-      // Organic quartz/feldspar/biotite granite crystal variation & smooth fracture veins (no square pixelation!)
-      float fbm=med*.46+fine*.32+micro*.15+ultra*.07;
-      float vein=1.-smoothstep(.0,.09,abs(tkTri(wp+vec3(med*.35),bw,1.3,41.2)-.5));
-      // Crisp pixel-resolution screen-space micro-bump shading giving realistic 3D rough stone surface relief at 3 m!
-      float hBump=fine*.48+micro*.34+ultra*.18;
-      float dScale=min(1.,.14/(fw+.015));
-      float bump=clamp(1.+(dFdx(hBump)*2.4-dFdy(hBump)*2.1)*dScale,.72,1.32);
-      vec3 rockCol=mix(vec3(.52,.51,.48),vec3(1.12,1.06,.96),chunk*.54+big*.46);
-      rockCol*=mix(.76,1.16,fbm)*bump*(1.-.22*vein);
-      // Warm-cool granite mineral flecking (biotite dark flecks + quartz light glints)
-      float glint=smoothstep(.68,.92,micro*.55+ultra*.45)*near;
+      float chunk=tkTri(wp,bw,1.35,7.3);
+      float big=tkTri(wp,bw,2.80,1.2);
+      float med=tkTri(wp,bw,5.8,5.4);
+      float fine=tkTri(wp,bw,15.0,11.3);
+      float micro=tkTri(wp,bw,34.0,19.7);
+      float fbm=med*.42+fine*.36+micro*.22;
+      float vein=1.-smoothstep(.0,.085,abs(tkTri(wp+vec3(med*.22),bw,2.6,41.2)-.5));
+      float hBump=fine*.52+micro*.48;
+      float dScale=min(1.,.15/(fw+.014));
+      float bump=clamp(1.+(dFdx(hBump)*2.8-dFdy(hBump)*2.4)*dScale,.68,1.36);
+      vec3 rockCol=mix(vec3(.62,.60,.56),vec3(1.18,1.13,1.04),chunk*.52+big*.48);
+      rockCol*=mix(.72,1.16,fbm)*bump*(1.-.22*vein);
+      float glint=smoothstep(.66,.92,micro)*near;
       rockCol+=vec3(.12,.11,.09)*glint;
-      // Deep crevice ambient occlusion toward boulder base & joints
-      rockCol*=mix(.48,1.08,smoothstep(-.28,.76,n.y));
-      // Sharp dark wet marine algae & tidal saturation line (0..1.75 m) + salt spray band
-      float tide=1.-smoothstep(.35,1.80,wp.y+.45*(big-.5));
-      float splash=smoothstep(1.35,2.45,wp.y)*(1.-smoothstep(2.45,3.7,wp.y));
+      rockCol*=mix(.42,1.12,smoothstep(-.22,.72,n.y));
+      // Crisp dark wet marine waterline (0..0.95 m) + bright dry granite above
+      float tide=1.-smoothstep(.12,1.00,wp.y+.28*(big-.5));
       outgoingLight*=rockCol;
-      outgoingLight=mix(outgoingLight,vec3(.024,.034,.025)*lum0*(.52+.86*med),tide*.90);
-      outgoingLight*=1.+.09*splash*(.5+.5*med);
-      float moss=smoothstep(2.3,3.6,wp.y)*smoothstep(.50,.85,n.y)*smoothstep(.46,.80,big*.55+med*.45);
-      outgoingLight=mix(outgoingLight,vec3(.044,.064,.030)*lum0,moss*.50);
+      outgoingLight=mix(outgoingLight,vec3(.032,.040,.034)*lum0*(.55+.80*med),tide*.86);
     `);
 
-    // ---- True 3-Axis Blended Triplanar Interlocked Granite Cobble Bed & Stratified Coastal Rock-Cut (ZERO stretch or blocks!) ----
+    // ---- True 3-Axis Blended Triplanar Packed Granite Cobble Bed & Stratified Coastal Rock-Cut ----
+    // Cellular stone-packing relief + dark shadowy crevices so the slope between 3D armour stones reads as dense crushed riprap!
     shade(d.rockSlope,"rock-slope",`
       vec3 wp=hkPos,bw=tkTriW(n);
-      float s1=tkTri(wp,bw,.26,2.1),s2=tkTri(wp,bw,1.25,7.8);
-      float s3=tkTri(wp,bw,4.8,15.3),s4=tkTri(wp,bw,16.5,24.7),s5=tkTri(wp,bw,48.0,37.2);
-      // Steep slopes (>30 deg) show crisp horizontal weathered Hong Kong granite rock-cut strata & fissures (fixes 154°!);
-      // flatter shore skirts show cool grey-buff crushed granite cobble stone bed matching the interlocking boulders (no mud!)
+      float s1=tkTri(wp,bw,.75,2.1),s2=tkTri(wp,bw,2.6,7.8);
+      float s3=tkTri(wp,bw,7.2,15.3),s4=tkTri(wp,bw,20.0,24.7),s5=tkTri(wp,bw,52.0,37.2);
+      // Organic angular cobble cells (~0.45 m stone scale) with crisp dark stone-gap crevices!
+      vec2 cg=wp.xz*2.15+vec2(s2,s1)*.65;
+      vec2 ci=floor(cg),cf=fract(cg);
+      float dMin=1.0,d2nd=1.0;vec2 bestId=ci;
+      for(int dy=-1;dy<=1;dy++)for(int dx=-1;dx<=1;dx++){
+        vec2 nb=ci+vec2(float(dx),float(dy));
+        vec2 pt=vec2(hsHash(nb+1.3),hsHash(nb+9.7))*.72+.14;
+        float dist=length(vec2(float(dx),float(dy))+pt-cf);
+        if(dist<dMin){d2nd=dMin;dMin=dist;bestId=nb;}else if(dist<d2nd){d2nd=dist;}
+      }
+      float crevice=1.-smoothstep(.02,.16,d2nd-dMin);
+      float cellTone=mix(.60,1.22,hsHash(bestId+4.1));
+      float cellWarm=hsHash(bestId+13.7);
+      vec3 cellCol=mix(vec3(.78,.77,.74),vec3(1.12,1.04,.92),cellWarm)*cellTone;
       float steep=1.-smoothstep(.42,.82,n.y);
-      float strata=hsValue(vec2((wp.x+wp.z)*.45+s2*1.4,wp.y*1.9+s1*1.1));
-      float fissure=1.-smoothstep(.0,.085,abs(hsValue(vec2((wp.x+wp.z)*.6+s2*.9,wp.y*1.15+s1*.8))-.5));
-      float cobble=s2*.42+s3*.34+s4*.16+s5*.08;
-      float hBump=s3*.44+s4*.36+s5*.20;
-      float bump=clamp(1.+(dFdx(hBump)*2.6-dFdy(hBump)*2.3)*min(1.,.16/(fw+.015)),.70,1.34);
-      vec3 stoneBed=mix(vec3(.44,.43,.40),vec3(.96,.92,.84),s1*.42+cobble*.58)*bump;
-      vec3 rockCut=mix(vec3(.36,.37,.35),vec3(.88,.84,.76),strata*.65+s2*.35)*bump*(1.-.34*fissure);
+      float strata=hsValue(vec2((wp.x+wp.z)*.45+s2*1.2,wp.y*1.9+s1*1.1));
+      float fissure=1.-smoothstep(.0,.085,abs(hsValue(vec2((wp.x+wp.z)*.6+s2*.8,wp.y*1.15+s1*.8))-.5));
+      float cobble=s2*.38+s3*.36+s4*.18+s5*.08;
+      float hBump=s3*.44+s4*.36+s5*.20-crevice*.45;
+      float bump=clamp(1.+(dFdx(hBump)*2.8-dFdy(hBump)*2.4)*min(1.,.18/(fw+.015)),.65,1.38);
+      vec3 stoneBed=cellCol*mix(.66,1.10,cobble)*bump*(1.-.46*crevice);
+      vec3 rockCut=mix(vec3(.42,.42,.39),vec3(.92,.88,.80),strata*.65+s2*.35)*bump*(1.-.32*fissure);
       vec3 granite=mix(stoneBed,rockCut,steep);
       outgoingLight*=granite;
-      // Wet tidal rock belt at water level (0..1.85 m)
-      float tide=1.-smoothstep(.25,1.85,wp.y+.45*(s1-.5));
-      outgoingLight=mix(outgoingLight,vec3(.022,.032,.024)*lum0*(.52+.80*s2),tide*.92);
-      // Dark coastal moss & wild scrub crevices above 3.0 m
-      float veg=smoothstep(2.9,5.4,wp.y)*smoothstep(.52,.86,n.y)*smoothstep(.40,.78,s1*.55+s2*.45);
-      outgoingLight=mix(outgoingLight,vec3(.032,.050,.024)*lum0*(.68+.62*s3),veg*.68);
+      float tide=1.-smoothstep(.12,1.02,wp.y+.30*(s1-.5));
+      outgoingLight=mix(outgoingLight,vec3(.030,.038,.032)*lum0*(.55+.75*s2),tide*.88);
     `);
 
-    // ---- Wild Dark Hong Kong Coastal Scrub, Leaf Litter & Stratified Granite Hillside (True 3-Axis Blended Triplanar!) ----
-    shade(d.hillEarth,"hill-earth",`
+    // ---- Low Patchy Coastal Grass Top for Central Island (Ref: 2013-06-20 panoramio (127).jpg!) ----
+    // Organic noisy stone-and-gravel border transition around the perimeter so zero geometric oval ring shows!
+    shade(d.islandGrass,"island-grass",`
       vec3 wp=hkPos,bw=tkTriW(n);
-      float macro=tkTri(wp,bw,.08,1.3),mid=tkTri(wp,bw,.45,4.7),det=tkTri(wp,bw,2.6,12.1);
-      float fine=tkTri(wp,bw,11.0,21.5),ultra=tkTri(wp,bw,36.0,33.9);
-      float hBump=det*.35+fine*.42+ultra*.23;
-      float bump=clamp(1.+(dFdx(hBump)*2.2-dFdy(hBump)*1.9)*min(1.,.14/(fw+.015)),.76,1.26);
-      vec3 earth=vec3(.082,.074,.058)*lum0*(.72+.52*mid)*bump;
+      float macro=tkTri(wp,bw,.12,2.1),mid=tkTri(wp,bw,.65,7.3),det=tkTri(wp,bw,3.4,14.2),fine=tkTri(wp,bw,14.0,23.5);
+      float hBump=det*.42+fine*.58;
+      float bump=clamp(1.+(dFdx(hBump)*2.0-dFdy(hBump)*1.8)*min(1.,.14/(fw+.015)),.78,1.24);
+      vec3 grassLush=vec3(.062,.088,.026)*lum0;
+      vec3 grassDry=vec3(.112,.112,.054)*lum0;
+      vec3 sandy=vec3(.148,.138,.112)*lum0;
+      vec3 col=mix(grassLush,grassDry,smoothstep(.30,.78,macro*.58+mid*.42));
+      float earthPatch=smoothstep(.54,.84,tkTri(wp,bw,.26,11.4));
+      col=mix(col,sandy,earthPatch*.48);
+      // Soft organic feathered cobble-gravel blend right at the island's outer rock border (superellipse radius ~0.68..0.74)
+      vec2 rel=abs(vec2((wp.x+13.5)/46.0,wp.z/59.5));
+      float rSE=pow(pow(rel.x,3.8)+pow(rel.y,3.8),1./3.8);
+      float edgeNoise=(mid-.5)*.09+(det-.5)*.04;
+      float borderMix=smoothstep(.62,.73,rSE+edgeNoise);
+      vec3 gravel=mix(vec3(.135,.128,.116),vec3(.215,.202,.180),det*.6+fine*.4)*lum0;
+      col=mix(col,gravel,borderMix*.88);
+      col*=(.74+.48*det)*bump;
+      outgoingLight=col;
+    `);
+
+    // ---- Dense Hong Kong Subtropical Hillside Forest Canopy Understorey & Coastal Rock (True 3-Axis Blended Triplanar!) ----
+    // Deep, richly dappled dark-emerald/olive subtropical forest floor & canopy shadow texture (NOT bright golf-course grass!)
+    // matching 11.jpg, 14.jpg, 15.jpg & 17.jpg; blends smoothly into dark harbour slate near waterline with ZERO green halo!
+    shade(d.hillEarth,"hill-earth",k.onMap?`
+      vec3 wp=hkPos,bw=tkTriW(n);
+      float macro=tkTri(wp,bw,.06,1.3),mid=tkTri(wp,bw,.35,4.7),det=tkTri(wp,bw,2.2,12.1);
+      vec3 mapLand=mix(vec3(.013,.026,.028),vec3(.024,.044,.032),macro*.6+mid*.4)*lum0*(.82+.34*det);
+      outgoingLight=mapLand;
+    `:`
+      vec3 wp=hkPos,bw=tkTriW(n);
+      float macro=tkTri(wp,bw,.045,1.3),clump=tkTri(wp,bw,.14,5.9),mid=tkTri(wp,bw,.42,4.7),det=tkTri(wp,bw,2.4,12.1);
+      float fine=tkTri(wp,bw,10.0,21.5),ultra=tkTri(wp,bw,32.0,33.9);
+      float hBump=clump*.30+det*.30+fine*.26+ultra*.14;
+      float bump=clamp(1.+(dFdx(hBump)*2.6-dFdy(hBump)*2.2)*min(1.,.18/(fw+.015)),.72,1.32);
+      // Deep shadowed subtropical broadleaf forest floor & understorey foliage pockets (dark emerald/olive, zero lawn look!)
+      vec3 forestDeep=vec3(.009,.022,.009)*lum0;
+      vec3 forestMid=vec3(.020,.038,.014)*lum0;
+      vec3 forestSun=vec3(.032,.050,.018)*lum0;
+      float canopyPatch=smoothstep(.24,.80,macro*.45+clump*.55);
+      vec3 scrub=mix(forestDeep,forestMid,canopyPatch);
+      scrub=mix(scrub,forestSun,smoothstep(.55,.88,clump*.55+mid*.45)*.62);
+      scrub*=(.66+.64*(mid*.45+det*.55))*bump;
+      vec3 earth=vec3(.036,.034,.026)*lum0*(.72+.50*mid)*bump;
       float strata=hsValue(vec2((wp.x+wp.z)*.42+mid*1.2,wp.y*1.6+macro));
-      vec3 rock=vec3(.118,.116,.108)*lum0*(.62+.68*(det*.55+strata*.45))*bump;
-      vec3 scrub=mix(vec3(.024,.044,.020),vec3(.048,.068,.030),macro*.55+mid*.45)*lum0*(.68+.60*det)*bump;
-      float steep=1.-smoothstep(.40,.76,n.y);
-      float coastalRock=1.-smoothstep(8.,28.,wp.y);
-      float rockMask=clamp((steep*.78*coastalRock+steep*.42)+smoothstep(.68,.92,mid*.55+det*.45)*.30,0.,1.);
-      float earthMask=smoothstep(.48,.84,tkTri(wp,bw,.24,9.2))*(1.-rockMask)*.32;
+      vec3 rock=vec3(.082,.082,.078)*lum0*(.62+.60*(det*.55+strata*.45))*bump;
+      float steep=1.-smoothstep(.34,.68,n.y);
+      float coastalRock=1.-smoothstep(4.,18.,wp.y);
+      float rockMask=clamp((steep*.70*coastalRock+steep*.34)+smoothstep(.76,.94,mid*.55+det*.45)*.16,0.,1.);
+      float earthMask=smoothstep(.60,.88,tkTri(wp,bw,.24,9.2))*(1.-rockMask)*.18;
       vec3 col=mix(scrub,earth,earthMask);
       col=mix(col,rock,rockMask);
-      float tide=1.-smoothstep(.2,2.1,wp.y+.5*(mid-.5));
-      col=mix(col,vec3(.024,.034,.026)*lum0,tide*.90);
+      // Dark wet granite shoreline & shadowed ocean-level foot (y <= 1.2 m) so land meets sea crisply with ZERO green veil!
+      float tide=1.-smoothstep(.08,1.35,wp.y+.36*(mid-.5));
+      col=mix(col,vec3(.014,.024,.026)*lum0,tide*.86);
       outgoingLight=col;
+    `);
+
+    // ---- Seamless Faded Coastal Skirt Material (used with HK_PROPS.roadside().fade() on inland/rear borders ONLY!) ----
+    // Matches dark harbour slate & basemap sea tone identically so ZERO translucent green veil ever floats over dark ocean!
+    shade(d.shoreFade,"shore-fade",k.onMap?`
+      vec3 wp=hkPos,bw=tkTriW(n);
+      float macro=tkTri(wp,bw,.06,1.3),mid=tkTri(wp,bw,.35,4.7);
+      outgoingLight=mix(vec3(.010,.022,.028),vec3(.016,.032,.034),macro*.6+mid*.4)*lum0;
+    `:`
+      vec3 wp=hkPos,bw=tkTriW(n);
+      float macro=tkTri(wp,bw,.05,1.3),mid=tkTri(wp,bw,.35,4.7);
+      outgoingLight=mix(vec3(.008,.024,.034),vec3(.014,.034,.042),macro*.55+mid*.45)*lum0;
     `);
 
     // ---- Concrete Marine Jetty, Service Apron & Seawall Coping ----
@@ -461,8 +515,33 @@ window.tingKauSurfaces=k=>{
     `);
     shade(d.tyre,"tyre",`outgoingLight*=.86+.22*hsValue(q*10.);`);
 
+    detailMats=d;
     return d;
   }
 
-  return {street,night,makeDetailMaterials,DECL,HOLD,shade};
+  let detailMats=null;
+  // Delicate official HK_PROPS.weather pass layered over assembled concrete/steel/seawall surfaces (hold:0 keeps custom joints!).
+  function applyWeather(root){
+    if(!window.HK_PROPS?.weather) return;
+    const aged=window.HK_PROPS.weather({hk,ground:0,seed:"ting-kau"});
+    aged(m.concrete,"concrete",{hold:0,runs:.14,broad:.06,patch:.02,grain:.04,foot:.18,top:.24,salt:.03});
+    aged(m.concretePier,"concrete",{hold:0,runs:.14,broad:.06,patch:.02,grain:.04,foot:.20,top:.24,salt:.03});
+    aged(m.concreteDark,"concrete",{hold:0,runs:.18,broad:.07,patch:.02,grain:.04,foot:.26,top:.22,salt:.05});
+    aged(m.seawall,"stone",{hold:0,runs:.14,broad:.07,grain:.05,foot:.28,top:.22,salt:.05});
+    aged(m.yellowSteel,"paint",{hold:0,runs:.06,broad:.03,patch:0,grain:.01,foot:0,top:.12});
+    aged(m.yellowDark,"paint",{hold:0,runs:.06,broad:.03,patch:0,grain:.01,foot:0,top:.12});
+    aged(m.whiteSteel,"paint",{hold:0,runs:.08,broad:.03,patch:0,grain:.01,foot:0,top:.14});
+    aged(m.tealSoffit,"shade");
+    aged(m.asphalt,"concrete",{hold:0,runs:0,broad:.05,patch:.02,grain:.04,foot:0,top:.12,salt:0});
+    aged(m.verge,"concrete",{hold:0,runs:0,broad:.05,patch:.02,grain:.04,foot:0,top:.18,salt:0});
+    if(detailMats){
+      aged(detailMats.jettyConc,"concrete",{hold:0,runs:0,broad:.06,patch:.02,grain:.04,foot:.24,top:.25,salt:.05});
+      aged(detailMats.rockSlope,"stone",{hold:0,runs:0,broad:.05,grain:.04,foot:.18,top:.14,salt:.04});
+      aged(detailMats.hillEarth,"stone",{hold:0,runs:0,broad:.05,grain:.03,foot:.08,top:.08,salt:0});
+      aged(detailMats.islandGrass,"stone",{hold:0,runs:0,broad:.05,grain:.03,foot:0,top:.06,salt:0});
+    }
+    aged.finish(root);
+  }
+
+  return {street,night,makeDetailMaterials,applyWeather,DECL,HOLD,shade};
 };

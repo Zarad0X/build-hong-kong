@@ -41,6 +41,9 @@ export function briefText({place,match,prompt,standard,pages}){
   else out.push("嚴重度："+section(prompt,"### 第一輪").match(/`severe`[^\n]*[\s\S]*?`minor`[^\n]*/)[0].replace(/\n\s*- /g,"；"),"");
   if(wait.length)out.push("### 要核對的差異","","| 編號 | 項目 | 部位 | 照片 | 實景 | 要求的改法 |","|---|---|---|---|---|---|",
     ...wait.map(f=>`| ${f.n}${f.status==="open"?"（未改）":""} | ${f.aspect} | ${f.part} | ${f.photo} | ${f.real} | ${f.fix??""} |`),"");
+  else if(!first)out.push("### 要核對的差異","","這一輪沒有。模型大改過，請把下面的項目當作第一次看，`confirmed` 和 `open` 留空。","");
+  const later=Object.entries(match.photos??{}).filter(([,p])=>p.relevant&&p.changed);
+  if(later.length)out.push("### 照片拍到、後來已改的部分","","建模者的說法，請用較新的照片核實；屬實就不算差異。","",...later.map(([f,p])=>`- ${f}：${p.changed}`),"");
   // Cameras to start from, so that nobody has to look for them in the record.
   const cameras=[...new Set(wait.map(f=>f.photo))].map(f=>[f,match.photos?.[f]?.hint]).filter(([,h])=>h?.at&&h.to);
   if(cameras.length)out.push("### 換角度用的機位（模型座標，米）","",...cameras.map(([f,h])=>`- ${f}：${JSON.stringify({at:h.at.map(v=>Math.round(v*10)/10),to:h.to.map(v=>Math.round(v*10)/10),fov:Math.round(h.fov??60)})}`),
@@ -72,7 +75,7 @@ export function applyAnswer(match,answer,key){
   assert(review.model===key,"The model has changed since these pictures were taken, so the answer describes an older one. Run npm run match again and have the changed parts looked at.");
   if(!answer.reviewer?.trim())wrong.push("reviewer: who looked.");
   if(answer.likeness===undefined?next.sheet:!(answer.likeness>=1&&answer.likeness<=5))wrong.push("likeness: 1 (a different place) to 5 (hard to tell from the photograph).");
-  else if(answer.likeness)review.likeness=answer.likeness;
+  else if(answer.likeness){review.likeness=answer.likeness;if(answer.likenessWhy)review.likenessWhy=String(answer.likenessWhy);}
   for(const [file,v] of flat(answer.photos,"relevant","irrelevant")){
     if(!next.photos[file]){wrong.push(`photos: there is no ${file}.`);continue;}
     Object.assign(next.photos[file],typeof v==="boolean"?{relevant:v}:{relevant:v.relevant,...(v.why?{why:v.why}:{})});

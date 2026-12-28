@@ -171,7 +171,7 @@ export async function lintRegistry(only){
     if(place.closeUp!==undefined&&!(Array.isArray(place.closeUp)&&place.closeUp.length===3&&place.closeUp.every(number)&&place.closeUp[1]<place.closeUp[2]))
       fail(`"closeUp" must be [span in metres, mid pixels, close pixels], for example [50, 30, 78].`);
     if(place.scenery!==undefined&&!(Array.isArray(place.scenery)&&place.scenery.every(text))) fail(`"scenery" must be a list of group names.`);
-    if(place.shadows!==undefined&&typeof place.shadows!=="boolean") fail(`"shadows" must be true or false.`);
+    for(const flag of ["shadows","occlusion"]) if(place[flag]!==undefined&&typeof place[flag]!=="boolean") fail(`"${flag}" must be true or false.`);
     if(place.mapShot!==undefined&&!point(place.mapShot)) fail(`"mapShot" must be [x, z, bearing, pitch, zoom] with an optional minimum zoom.`);
     if(place.mapShotViews!==undefined&&!(place.mapShotViews&&typeof place.mapShotViews==="object"&&Object.values(place.mapShotViews).every(point)))
       fail(`"mapShotViews" must map a view id to [x, z, bearing, pitch, zoom].`);

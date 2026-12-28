@@ -216,7 +216,9 @@ window.makeHKFinishes=function(root,detail){
     if(far||atlas)return;
     root.traverse(o=>{
       if(!o.isMesh)return;
-      o.castShadow=o.receiveShadow=![].concat(o.material).some(m=>m.transparent||m.isMeshBasicMaterial);
+      const clear=[].concat(o.material).some(m=>m.transparent||m.isMeshBasicMaterial);
+      // Ground that fades out at its rim takes the same shadow as the road beside it.
+      o.castShadow=!clear;o.receiveShadow=!clear||o.userData.ground===true;
     });
   }
   return {far,atlas,toLocal,strength,view:{eye,onMap},shader,glass,sky,satin,lettering,masonry,tiles,weathered,contact,spray,canvas,rng,finish};

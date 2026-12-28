@@ -62,7 +62,7 @@ Lining a camera up exactly, only when fine proportions or the place of a part ar
   --answer f.json  put a reviewer's answer into match.json; says what it left out
   --rough cams.json  the same for the rough model, before any detail: at least three cameras with a photograph.
                    Then write in match.json, rough.changed, what the comparison made you change
-  --since "#3 #7"  with --note, after the last review: the differences fixed since, or "只改地圖：…"
+  --since "#3 #7"  with --note, after the last review: the differences fixed since, "只改地圖：…" or "只封裂縫：…"
   --note           write the findings in shots/<id>/match.json to the 差異清單 of studio/landmarks/<id>.md`;
 
 // An automatic camera counts as a proposal only when its edges agree this well and the model
@@ -111,6 +111,8 @@ const setup=(id,photo)=>`
         const at=[text,...rest.slice(0,2),...["a","b","c","d","e","f"].map(k=>this.getTransform()[k])].join();if(kept.word!==at)kept.words.push([sheets.get(this.canvas),String(text)]);kept.word=at;return own[name].call(this,text,...rest);
       };
     }
+    // No later frame is taken here, so the shade of the recesses has to be there in the first.
+    if(window.HK_OCCLUSION)window.HK_OCCLUSION.repaint=null;
     try{return window.buildHongKongLandmark(${JSON.stringify(id)});}finally{Object.assign(pen,own);}
   })();
   const box=new T.Box3();model.updateMatrixWorld(true);
@@ -549,9 +551,9 @@ async function main(args){
       if(/^只改地圖/.test(opts.since))assert(last.viewer&&last.viewer===await viewerPrint(place),"The model in the viewer is not the one that was reviewed, so this is more than a change on the map. Name the differences fixed (#3 #7), or have it reviewed again.");
       else{
         const named=[...opts.since.matchAll(/#(\d+)/g)].map(m=>Number(m[1])),wrong=named.filter(n=>match.findings[n-1]?.status!=="addressed"),now=(await viewerState(place)).size;
-        assert(named.length,'Name the differences fixed since the review: --since "#3 #7".');
+        assert(named.length||/^只封裂縫：\S{6}/.test(opts.since),'Name the differences fixed since the review: --since "#3 #7", or the cracks npm run gaps found: --since "只封裂縫：…".');
         assert(!wrong.length,`Not marked addressed in match.json: ${wrong.map(n=>"#"+n).join(", ")}. A difference that was kept or already confirmed does not explain a changed model.`);
-        assert(!resized(last.size,now)||named.some(n=>match.findings[n-1].aspect==="massing"),`The model was ${last.size?.join(" × ")} m when it was reviewed and is ${now.join(" × ")} m now, and none of these differences is about its size. Have it reviewed again.`);
+        assert(!resized(last.size,now)||named.some(n=>match.findings[n-1].aspect==="massing"),`The model was ${last.size?.join(" × ")} m when it was reviewed and is ${now.join(" × ")} m now, and nothing named here is about its size. Have it reviewed again.`);
       }
       match.delivered={model:key,why:opts.since};await writeFile(matchFile,JSON.stringify(match,null,2)+"\n");
     }

@@ -1,7 +1,7 @@
 // What modern fronts are clad in: HK_PROPS.cladding({hk, across, roofs, seed}), near and on the map. Needs core.js.
 //   glass  coated curtain wall, mirror glass and shop windows; also over HK_PROPS.rooms
 //   metal  satin or brushed sheets with joints, flat or ribbed
-//   tile   mosaic and wall tile with joints, uneven firing and patches that were tiled again
+//   tile   mosaic, wall tile, brick and jointed stone, uneven firing and patches made good; `relief` sinks the joints
 // Glass and metal have hardly a colour of their own: they show what stands opposite. So each asks for the colours
 // read off a dated photograph where it mirrors open sky and where it mirrors the houses across the street, and
 // the reflected ray decides which of the two is seen. No picture is used and no triangle added. Sizes are metres,
@@ -79,9 +79,30 @@ window.HK_PROPS.cladding = function({ hk, across = 18, roofs = 40, seed = 1, exp
       float exact=deep<cRib.z?mix(.62,.30,deep/cRib.z):cRib.w;
       back*=mix(1.,mix(mix(shade,cRib.w,open),exact,1.-smoothstep(.08,.25,w)),cover);}` : ""}
     back=mix(back,cLine*cDay*min(1.,lit+.2),${JOINTS});outgoingLight=mix(outgoingLight,back,cMix.x);`;
-  const TILE = `
+  // Sunk joints. Height is averaged over the pixel before its slope is taken, so relief fades out as a joint gets finer than one.
+  // No course is laid quite true and no edge is quite straight; the paint or the cutting leaves each face a little askew.
+  const LAID = `
+    uniform vec2 cDeep;vec3 cFlat;
+    vec2 cLaid(vec2 p,vec2 px){float row=floor(p.y/cSize.y),fine=1.-smoothstep(.12,.45,px.y/cSize.y);
+      return p+fine*vec2((cHash(vec2(row,3.7))-.5)*.10*cSize.x+(cWave(vec2(p.x*2.3,row*5.3))-.5)*.07*cSize.x+(cWave(p*vec2(3.,38.)+row)-.5)*.5*cSize.z,cSize.z*((cWave(vec2(p.x*1.3/cSize.y,row*7.3))-.5)*.6+(cWave(p*75.)-.5)*.35*(1.-smoothstep(.004,.012,px.y))));}
+    float cRise(float x,float P,float w){float a=smoothstep(.3*cSize.z,.5*cSize.z+cDeep.y,abs(fract((x+.5*w)/P+.5)-.5)*P),b=smoothstep(.3*cSize.z,.5*cSize.z+cDeep.y,abs(fract((x-.5*w)/P+.5)-.5)*P);return cDeep.x*(a-b)/w*(1.-smoothstep(.35,.8,w/P));}`;
+  const COURSES = english => english ? "float head=mod(floor(bp.y/cSize.y),2.);vec2 S=vec2(cSize.x*(1.-.5*head),cSize.y),q=bp/S;q.x+=.5*head;vec2 n=floor(q),mid=(n+.5-vec2(.5*head,0.))*S,f=fract(q)*S;"
+    : "vec2 S=cSize.xy,q=bp/S;q.x+=cRib.w*mod(floor(q.y),2.);vec2 n=floor(q),mid=(n+.5)*S,f=fract(q)*S;";
+  // One corner in some twenty is knocked off, and some of the upright joints are nearly filled.
+  const WORN = "float filled=mix(.65,mix(.3,1.,cHash(vec2(floor(q.x+.5),n.y)+5.1)),1.-smoothstep(.2,.6,px.y/cSize.y)),chip=step(.93,cHash(n+71.))*(1.-smoothstep(.7,1.,length((f-S*step(.5,vec2(cHash(n+81.),cHash(n+83.))))/(min(cSize.y,.09)*(cSize.y>.1?.45+.9*cHash(n+85.):1.)*vec2(.55,.32)))+.7*(cWave(bp*160.)-.5)))*(1.-smoothstep(.1,.4,px.y/cSize.y));";
+  // A pattern laid by the UV may run any way over the wall, round an arch for one: its directions are read off the surface.
+  const ROUND = uv => uv ? "{vec3 a=dFdx(hkPos),b=dFdy(hkPos);vec2 c=dFdx(vUv),d=dFdy(vUv);float k=c.x*d.y-c.y*d.x<0.?-1.:1.;tt=normalize((a*d.y-b*c.y)*k+1e-9);tu=normalize((b*c.x-a*d.x)*k+1e-9);}" : "";
+  const SUNK = (uv, english) => `{${VIEW(uv)}${ROUND(uv)}
+    bp=cLaid(bp,px);${COURSES(english)}${WORN}
+    vec2 w=max(px*1.2,vec2(.001)),slope=vec2(cRise(q.x*S.x,S.x,w.x)*filled,cRise(bp.y,S.y,w.y));
+    float sharp=1.-smoothstep(.25,.8,max(px.x/S.x,px.y/S.y)),fine=1.-smoothstep(.003,.012,px.y);
+    slope+=(vec2(cHash(n+11.),cHash(n+29.))-.5)*vec2(.03,.05)*sharp+(vec2(cWave(bp*vec2(31.,37.)),cWave(bp*vec2(23.,41.)+9.))-.5)*.12*fine+(vec2(cWave(bp*390.),cWave(bp*430.+9.))-.5)*.30*(1.-smoothstep(.0006,.0022,px.y))+chip*(vec2(cWave(bp*210.),cWave(bp*190.+3.))-.5)*1.2;
+    cFlat=normal;normal=normalize((viewMatrix*vec4((sn-tt*slope.x-tu*slope.y)*mat3(hkLocal),0.)).xyz);}`;
+  const TILE = (relief, english, uv) => (relief ? `${ROUND(uv)}
+    bp=cLaid(bp,px);${COURSES(english)}${WORN}
+    float sharp=1.-smoothstep(.25,.8,max(px.x/S.x,px.y/S.y)),one=cHash(n+cSide.z),two=cHash(n+57.3);` : `
     float bond=cRib.w;vec2 q=bp/cSize.xy;q.x+=bond*mod(floor(q.y),2.);vec2 n=floor(q),mid=(n+.5)*cSize.xy,f=vec2(fract(q.x),fract(q.y))*cSize.xy;
-    float sharp=1.-smoothstep(.25,.8,max(px.x/cSize.x,px.y/cSize.y)),one=cHash(n+cSide.z),two=cHash(n+57.3);
+    float sharp=1.-smoothstep(.25,.8,max(px.x/cSize.x,px.y/cSize.y)),one=cHash(n+cSide.z),two=cHash(n+57.3);`) + `
     // The firing: tile by tile close by, and slow drifts that remain from afar.
     float tone=1.+cMix.x*((one-.5)*2.*sharp+1.1*(cWave(mid*.45+cSide.z)-.5)+.8*(cWave(mid*1.9+7.)-.5));
     vec3 hue=(1.+cMix.x*.5*(two-.5)*sharp*vec3(1.,.1,-1.))*mix(vec3(1.),cRib.xyz,mix(cMix.w,step(1.-cMix.w,cHash(n+113.)),sharp));
@@ -89,16 +110,19 @@ window.HK_PROPS.cladding = function({ hk, across = 18, roofs = 40, seed = 1, exp
     vec2 bay=vec2(2.9,2.3),b=floor(mid/bay),c0=(vec2(cHash(b+3.1),cHash(b+8.7))*.5+.25)*bay,half_=vec2(.20,.17)+vec2(.52,.40)*vec2(cHash(b+13.3),cHash(b+21.9));
     vec2 e=step(abs(mid-b*bay-c0),half_);float patch_=e.x*e.y*step(1.-cMix.y,cHash(b+31.7+cSide.z));patch_=mix(patch_,cMix.y*.11,smoothstep(.15,.5,max(px.x,px.y)));
     hue*=mix(vec3(1.),cUp*(.94+.12*cHash(b+37.)),patch_);
-    float joint=1.-(1.-cRule(q.x*cSize.x,cSize.x,cSize.z,px.x))*(1.-cRule(bp.y,cSize.y,cSize.z,px.y));
+    float joint=1.-(1.-cRule(q.x*${relief ? "S.x,S.x" : "cSize.x,cSize.x"},cSize.z,px.x)${relief ? "*filled" : ""})*(1.-cRule(bp.y,cSize.y,cSize.z,px.y));
     float lit=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
-    vec3 body=mix(outgoingLight*tone*hue,cLine*lit*mix(1.,1.25,patch_),joint);
+    vec3 body=mix(outgoingLight*tone*hue,cLine*lit*mix(1.,1.25,patch_),joint);${relief ? `
+    // A sunk joint sees less of the sky, and its upper part lies in the shade of the course above.
+    float lid=min(cDeep.x,.75*cSize.z);body=mix(body,body*cRib.xyz,chip*.8)*(1.-.22*joint)*(1.-.42*${uv ? "abs(tu.y)*" : ""}cRule(bp.y-.7*cSize.z+.5*lid,cSize.y,lid,px.y))${uv ? "*(1.-.42*abs(tt.y)*cRule(q.x*S.x,S.x,cSize.z,px.x))" : ""}*(1.-.12*chip);` : ""}
     // Glaze: every tile lies a little askew, so the sheen breaks up tile by tile.
-    if(cMix.z>0.){vec2 tip=(vec2(one,two)-.5)*.05*sharp+(vec2(cWave(bp*vec2(2.3,.9)),cWave(bp*vec2(3.1,1.2)+40.))-.5)*.10;
-      vec3 r=reflect(sv,normalize(sn+tt*tip.x+tu*tip.y));float k=cMix.z*(.35+.65*pow(1.-facing,3.))*(1.-joint);body=mix(body,cWorld(hkPos,sn,r,px,dist,vec2(.12)),k);}
+    if(cMix.z>0.){// Seen along the wall a wave is squeezed into teeth, so there the stone lies flat and the picture in it blurs.
+      float flat_=smoothstep(.15,.7,facing);vec2 tip=((vec2(one,two)-.5)*.05*sharp+(vec2(cWave(bp*vec2(2.3,.9)),cWave(bp*vec2(3.1,1.2)+40.))-.5)*.10)*mix(.02,1.,flat_);
+      vec3 r=reflect(sv,normalize(sn+tt*tip.x+tu*tip.y));float k=cMix.z*(.35+.65*pow(1.-facing,3.))*(1.-joint);body=mix(body,cWorld(hkPos,sn,r,px,dist,vec2(mix(.3,.12,flat_))),k);}
     outgoingLight=body;`;
 
   // Laid over what the material has already: rooms behind the pane, or nothing.
-  function lay(material, key, body, own) {
+  function lay(material, key, body, own, relief) {
     if (!material?.isMeshStandardMaterial) throw new Error("HK_PROPS.cladding: the material must be a MeshStandardMaterial.");
     if (laid.has(material)) throw new Error("HK_PROPS.cladding: this material is clad already."); laid.add(material);
     const has = Object.hasOwn(material, "onBeforeCompile"), under = has ? material.customProgramCacheKey() : "", merge = !has || material.userData.mergeable;
@@ -110,7 +134,8 @@ window.HK_PROPS.cladding = function({ hk, across = 18, roofs = 40, seed = 1, exp
       base.call(material, s, renderer);
       if (!s.vertexShader.includes("hkPos")) throw new Error("HK_PROPS.cladding: the material's own shader must come from hk.shader.");
       Object.assign(s.uniforms, { cEye: { value: hk.view.eye }, cAtlas: hk.view.onMap, cDay: hk.strength }, own);
-      s.fragmentShader = (/uniform\s+mat4\s+hkLocal/.test(s.fragmentShader) ? "" : "uniform mat4 hkLocal;\n") + DECL + s.fragmentShader.replace("#include <opaque_fragment>", `{${body}}\n#include <opaque_fragment>`);
+      if (relief && !hk.far) { s.fragmentShader = s.fragmentShader.replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${relief}`); }
+      s.fragmentShader = (/uniform\s+mat4\s+hkLocal/.test(s.fragmentShader) ? "" : "uniform mat4 hkLocal;\n") + DECL + (own.cDeep ? LAID : "") + s.fragmentShader.replace("#include <opaque_fragment>", `{${relief && !hk.far ? "normal=cFlat;" : ""}${body}}\n#include <opaque_fragment>`);
     };
     return material;
   }
@@ -145,10 +170,12 @@ window.HK_PROPS.cladding = function({ hk, across = 18, roofs = 40, seed = 1, exp
   }
   // The sheen of a glaze is clear: it gives back the sky and the street in their own colours.
   function tile(material, options = {}) {
-    const o = read("tile", options, ["color", "grout"], { size: [45, 45], joint: 4, at: [0, 0], vary: .06, patches: 0, patch: null, second: null, share: .4, gloss: .12, bond: 0, uv: false, across, roofs }), c = new T.Color(o.color), p = o.patch ? new T.Color(o.patch) : c.clone().multiplyScalar(.86), g = new T.Color(o.grout), q = o.second ? new T.Color(o.second) : c;
+    const o = read("tile", options, ["color", "grout"], { size: [45, 45], joint: 4, at: [0, 0], vary: .06, patches: 0, patch: null, second: null, share: .4, gloss: .12, bond: 0, relief: 0, uv: false, across, roofs }), c = new T.Color(o.color), p = o.patch ? new T.Color(o.patch) : c.clone().multiplyScalar(.86), g = new T.Color(o.grout), q = o.second ? new T.Color(o.second) : c, english = o.bond === "english";
+    if (!(o.relief >= 0) || (o.relief && !o.joint)) throw new Error("HK_PROPS.cladding.tile: `relief` is how deep the joints lie, in millimetres, and needs a `joint`.");
+    if (english && !o.relief) throw new Error("HK_PROPS.cladding.tile: English bond is brickwork; give its `relief` too.");
     material.color.copy(c);
-    lay(material, `tile${o.uv ? "-uv" : ""}`, VIEW(o.uv) + TILE, { ...common({ ...o, sky: "#c9d3d8", town: "#6b6c69" }, [1.5, 1.5], new T.Vector3(g.r, g.g, g.b)), cUp: { value: new T.Vector3(p.r / Math.max(c.r, .01), p.g / Math.max(c.g, .01), p.b / Math.max(c.b, .01)) },
-      cLean: v4(0, 0, 0, 0), cMix: v4(o.vary, o.patches, o.gloss, o.second ? o.share : 0), cSize: { value: new T.Vector3(o.size[0] * mm, o.size[1] * mm, o.joint * mm) }, cRib: v4(q.r / Math.max(c.r, .01), q.g / Math.max(c.g, .01), q.b / Math.max(c.b, .01), o.bond) });
+    lay(material, `tile${o.uv ? "-uv" : ""}${o.relief ? "-relief" : ""}${english ? "-english" : ""}`, VIEW(o.uv) + TILE(o.relief, english, o.uv), { ...common({ ...o, sky: "#c9d3d8", town: "#6b6c69" }, [1.5, 1.5], new T.Vector3(g.r, g.g, g.b)), cUp: { value: new T.Vector3(p.r / Math.max(c.r, .01), p.g / Math.max(c.g, .01), p.b / Math.max(c.b, .01)) },
+      cLean: v4(0, 0, 0, 0), cMix: v4(o.vary, o.patches, o.gloss, o.second ? o.share : 0), cSize: { value: new T.Vector3(o.size[0] * mm, o.size[1] * mm, o.joint * mm) }, cRib: v4(q.r / Math.max(c.r, .01), q.g / Math.max(c.g, .01), q.b / Math.max(c.b, .01), english ? 0 : o.bond), ...(o.relief && { cDeep: { value: new T.Vector2(o.relief * mm, Math.min(6, .07 * o.size[1]) * mm) } }) }, o.relief && SUNK(o.uv, english));
     mapped(material, o.uv); return material;
   }
   return { glass, metal, tile, light };

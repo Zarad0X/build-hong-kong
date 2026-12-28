@@ -78,7 +78,8 @@
 ```json
 {
   "reviewer": "你的名字，或子代理的名稱和模型",
-  "likeness": 3,
+  "likeness": "1 至 5",
+  "likenessWhy": "為甚麼沒有高一分：最先令你覺得是模型的一至三樣東西，寫明在哪張照片",
   "photos": {"relevant": ["03.jpg", "26.jpg"], "irrelevant": ["21.jpg"]},
   "signs": {"seen": {"25.jpg": ["四季冰室"]}, "unseen": {"百年粥店": "31.jpg 裏這個位置是另一間粥麵店"}},
   "confirmed": [1, 4],

@@ -225,8 +225,12 @@ const waiting=(f,sheet=false)=>(f.status==="addressed"||f.status==="open"&&f.sev
 // verdict of the round that gave it ("from"). What a passer-by sees is judged every round, on
 // fresh pictures from standing height: that is where a repair that spoiled something else shows.
 const everyRound=["street","near"];
+const before=match=>match.reviews.findLast(r=>r.round<match.round);
+// What a reviewer is asked about in this round. With a feature sheet that is the severe differences, and under an item that
+// failed also the others said to be repaired: nobody else can lift the "fail", and it blocks delivery.
+export const asked=(match,f)=>waiting(f,match.sheet)||f.status==="addressed"&&before(match)?.verdicts?.[f.aspect]?.verdict==="fail";
 function carried(match){
-  const last=match.reviews.findLast(r=>r.round<match.round),again=new Set([...everyRound,...(match.findings??[]).filter(f=>waiting(f,match.sheet)).map(f=>f.aspect)]);
+  const last=before(match),again=new Set([...everyRound,...(match.findings??[]).filter(f=>asked(match,f)).map(f=>f.aspect)]);
   return Object.fromEntries(Object.entries(last?.verdicts??{}).filter(([key,v])=>!again.has(key)&&(v.verdict!=="fail"||match.sheet)).map(([key,v])=>[key,{...v,from:v.from??last.round}]));
 }
 
@@ -267,7 +271,7 @@ export function photosFor(match,names=[]){
   const files=Object.entries(match.photos??{}).filter(([,p])=>p?.relevant===true).map(([f])=>f),findings=match.findings??[];
   if(!names.length){
     if(!(match.round>1))return files;
-    const open=new Set(findings.filter(f=>waiting(f,match.sheet)).map(f=>f.photo));
+    const open=new Set(findings.filter(f=>asked(match,f)).map(f=>f.photo));
     return files.filter(f=>open.has(f));
   }
   const wanted=new Set(),reviews=match.reviews??[];

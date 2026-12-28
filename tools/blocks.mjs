@@ -33,7 +33,7 @@ export async function landmarkCover(origin,[x0,z0,x1,z1],all=false){
     const ctx=await atlasContext(),T=ctx.THREE;await ctx.HK_LOADER.load(place.id,"map");
     const model=ctx.buildHongKongLandmark(place.id,"map");model.position.set(X,0,Z);model.rotation.y=-(place.heading??0)*Math.PI/180;model.updateMatrixWorld(true);
     const scenery=new Set(place.scenery??[]),m=new T.Matrix4(),p=[new T.Vector3(),new T.Vector3(),new T.Vector3()];
-    const low=all?1.5:5,skip=o=>{if(all)return false;for(let q=o;q;q=q.parent)if(scenery.has(q.name)||/tree|street|road|ground|plaza|scenery|landscape|planting|people|lamp|bridge|canopy/i.test(q.name))return true;return false;};
+    const low=all?1.5:5,skip=o=>{if(all)return false;for(let q=o;q&&q!==model;q=q.parent)if(scenery.has(q.name)||/tree|street|road|ground|plaza|scenery|landscape|planting|people|lamp|bridge|canopy/i.test(q.name)&&new T.Box3().setFromObject(q).max.y<30)return true;return false;}; // "plaza_building", 280 m high, is a building
     model.traverseVisible(o=>{
       if(!o.isMesh||skip(o))return;const g=o.geometry,at=g.attributes.position,ix=g.index,n=ix?ix.count:at.count;
       for(let k=0;k<(o.isInstancedMesh?o.count:1);k++){

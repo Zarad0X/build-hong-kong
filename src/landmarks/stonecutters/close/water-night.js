@@ -76,8 +76,8 @@ window.stonecuttersWaterAndNight = kit => {
         float portEdge = (exp(-pow((p.x + 485.0) / 65.0, 2.)) + exp(-pow((p.x - 495.0) / 65.0, 2.))) * exp(-pow((p.y - 60.0) / 120.0, 2.));
         late += portEdge * shimmer * vec3(.09, .055, .018);
 
-        float r = length(p / vec2(2150.0, 1380.0));
-        float fade = 1.0 - smoothstep(.28, .96, r);
+        float r = length(p / vec2(2480.0, 1580.0));
+        float fade = 1.0 - smoothstep(.32, .97, r);
         gl_FragColor = vec4(mix(day, late, night), fade * .98);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -86,10 +86,11 @@ window.stonecuttersWaterAndNight = kit => {
   });
 
   if (!onMap) {
-    const waterMesh = addMesh(water, seaMat, new T.PlaneGeometry(4600, 3000), false);
+    const waterMesh = addMesh(water, seaMat, new T.PlaneGeometry(5200, 3400), false);
     waterMesh.rotation.x = -pi / 2;
     waterMesh.position.y = 0.02;
-    waterMesh.renderOrder = -1;
+    // Render water BEFORE HK_PROPS.roadside().fade() strips (renderOrder = -2) so inland fades blend over sea cleanly!
+    waterMesh.renderOrder = -5;
   }
 
   // ---- 2. Dramatic Architectural Night Illumination (Ref: 12.jpg & 16.jpg) ----

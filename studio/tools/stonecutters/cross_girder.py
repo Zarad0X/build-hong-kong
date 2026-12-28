@@ -1,7 +1,9 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/stonecutters/cross_girder.py -- src/landmarks/stonecutters/close/cross-girder.js
-Flush trapezoidal-haunched transverse steel cross-girder connecting the twin separated box decks
-across the 14.3 m central air gap (ref: 07.jpg — matte dark charcoal steel, flat soffit flush
-with twin box undersides at Z = -3.90 m, crisp linear trapezoidal flared corner haunches).
+Flush streamlined transverse steel cross-girder connecting the twin separated box decks across the
+14.3 m central air gap (ref: 07.jpg — deep slate blue-grey steel, flat soffit strictly flush with
+twin box undersides at Z = -3.90 m, slim mid-span width preserving clean square ventilation openings,
+crisp linear 45-degree corner haunches extending into |y| = 12.6 m inside both twin box soffits so
+there are zero hanging ends or protruding dog-bone lumps).
 Origin at center of cross-girder at road surface datum (Z = 0 -> road level, soffit Z = -3.90 m).
 """
 import sys
@@ -18,32 +20,34 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 
 bm = bmesh.new()
 
-# Stations along Y (transverse across the 14.3 m central gap, -7.85..+7.85 m embedding cleanly into inner box webs).
-# Crisp straight 45-degree trapezoidal corner haunches from |y| = 4.85 m to 7.20 m (ref: 07.jpg!),
-# completely flush flat soffit at Z = -3.90 m (zero downward dog-bone bulge!).
+# Stations along Y (transverse across the 14.3 m gap and extending cleanly into both twin box
+# soffits |y| in [11.9, 20.6] at Z = -3.90 m so zero ends hang below the sloped inner webs!).
+# Crisp 45-degree trapezoidal corner haunches from |y| = 5.35 m to 7.45 m match refs/07.jpg.
 stations = [
-    (-7.85, 2.05),
-    (-7.18, 1.98),
-    (-6.05, 1.48),
-    (-4.85, 1.00),
-    (0.00,  1.00),
-    (4.85,  1.00),
-    (6.05,  1.48),
-    (7.18,  1.98),
-    (7.85,  2.05),
+    (-12.60, 1.78),
+    (-7.45,  1.72),
+    (-6.35,  1.34),
+    (-5.35,  1.00),
+    (0.00,   1.00),
+    (5.35,   1.00),
+    (6.35,   1.34),
+    (7.45,   1.72),
+    (12.60,  1.78),
 ]
 
-# Crisp trapezoidal wind-tunnel cross-section (x_half, z) at scale 1.0:
-# Flat bottom soffit strictly at Z = -3.90 m flush with twin box soffits; crisp chamfered aerodynamic flanks.
+# Sleek streamlined wind-tunnel cross-section (x_half, z) at scale 1.0:
+# Slim 1.70 m mid-span soffit (x_half = 0.85 m) keeps ventilation slots cleanly square (ref: 07.jpg),
+# flat bottom strictly at Z = -3.90 m flush with twin box undersides, top strictly at Z = -1.32 m
+# below the inner fairing lip (-1.26 m) so nothing pokes above the deck!
 base_profile = [
-    (-1.18, -0.52),
-    (1.18,  -0.52),
-    (1.62,  -1.48),
-    (1.62,  -1.72),
-    (1.24,  -3.90),
-    (-1.24, -3.90),
-    (-1.62, -1.72),
-    (-1.62, -1.48),
+    (-0.78, -1.32),
+    (0.78,  -1.32),
+    (1.04,  -2.20),
+    (1.04,  -2.46),
+    (0.85,  -3.90),
+    (-0.85, -3.90),
+    (-1.04, -2.46),
+    (-1.04, -2.20),
 ]
 
 rings = []
@@ -80,6 +84,6 @@ write_mesh(
     obj.data,
     "makeStonecuttersCrossGirder",
     sys.argv[sys.argv.index("--") + 1],
-    "Stonecutters Bridge flush trapezoidal-haunched steel cross-girder (14.3 m span, soffit -3.90 m), Blender 5.2.6 LTS.",
+    "Stonecutters Bridge flush streamlined steel cross-girder (spans into |y|=12.6 m, soffit -3.90 m), Blender 5.2.6 LTS.",
     stable=True,
 )

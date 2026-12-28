@@ -106,11 +106,12 @@ window.stonecuttersDeckDetails = kit => {
       }
 
       if (isBackConcrete) {
-        // Back spans (ref: 06.jpg!): solid sloped concrete New Jersey crash wall (~0.95 m) + twin steel top rails!
+        // Back spans (ref: 06.jpg!): solid sloped concrete New Jersey crash wall (~0.97 m) + twin steel top rails!
+        // Note: beam along +X maps rx -> vertical height (Y) and rz -> transverse width (Z); base extends
+        // from ya - 0.04 to ya + 0.40 so it clears both verge (ya + 0.02) & deck top (ya - 0.08) -> zero flicker!
         for (const rz of [7.98, 25.28]) {
-          // Wide sloped base toe (0.56 m thick, y = 0..0.34 m) + tapered upper wall (0.28 m thick, y = 0.34..0.96 m)
-          beam(deck, m.concreteDeck, v(x, ya + 0.18, s * rz), v(xb, yb + 0.18, s * rz), 0.56, 0.36);
-          beam(deck, m.concreteDeck, v(x, ya + 0.65, s * rz), v(xb, yb + 0.65, s * rz), 0.30, 0.62);
+          beam(deck, m.concreteDeck, v(x, ya + 0.18, s * rz), v(xb, yb + 0.18, s * rz), 0.44, 0.56);
+          beam(deck, m.concreteDeck, v(x, ya + 0.68, s * rz), v(xb, yb + 0.68, s * rz), 0.58, 0.28);
           // Twin galvanized steel rails atop the New Jersey wall (h = 1.18 & 1.44 m)
           for (const h of [1.18, 1.44]) {
             beam(deck, m.rail, v(x, ya + h, s * rz), v(xb, yb + h, s * rz), 0.085, 0.075);
@@ -122,7 +123,7 @@ window.stonecuttersDeckDetails = kit => {
       } else {
         // Main steel span (ref: 08.jpg & 15.jpg): concrete kerb + 4-rail open galvanized steel aerodynamic parapet
         for (const rz of [7.88, 25.38]) {
-          beam(deck, m.verge, v(x, ya + 0.14, s * rz), v(xb, yb + 0.14, s * rz), 0.34, 0.32);
+          beam(deck, m.verge, v(x, ya + 0.18, s * rz), v(xb, yb + 0.18, s * rz), 0.34, 0.32);
           for (const h of [0.42, 0.72, 1.02, 1.32]) {
             beam(deck, m.rail, v(x, ya + h, s * rz), v(xb, yb + h, s * rz), 0.09, 0.075);
           }
@@ -131,7 +132,7 @@ window.stonecuttersDeckDetails = kit => {
           }
         }
       }
-      box(deck, mDeck.expSteel, x + 9.0, deckY(x + 9.0) + 0.032, s * 24.55, 0.72, 0.03, 0.42);
+      box(deck, mDeck.expSteel, x + 9.0, deckY(x + 9.0) + 0.048, s * 24.55, 0.72, 0.046, 0.42);
     }
   }
 
@@ -139,24 +140,24 @@ window.stonecuttersDeckDetails = kit => {
   for (const ex of [spec.westEnd + 0.8, -558.75, spec.westTower, spec.eastTower, 558.75, spec.eastEnd - 0.8]) {
     const ey = deckY(ex);
     for (const s of [-1, 1]) {
-      box(deck, mDeck.expSteel, ex, ey + 0.035, s * 16.55, 0.92, 0.04, 16.25);
+      box(deck, mDeck.expSteel, ex, ey + 0.052, s * 16.55, 0.92, 0.052, 16.25);
     }
   }
 
-  // ---- 3. Inner-Edge Tapered Highway Street Lamps (Ref: 06.jpg & 15.jpg) ----
+  // ---- 3. Slim Tapered Inner-Edge Highway Street Lamps (Ref: 06.jpg & 15.jpg) ----
   const lampXs = [];
   for (let x = spec.westEnd + 18; x <= spec.eastEnd - 18; x += 32) {
     if (Math.abs(Math.abs(x) - spec.eastTower) < 15) continue;
     lampXs.push(x);
     const y = deckY(x);
     for (const s of [-1, 1]) {
-      const z0 = s * 8.05, zOut = s * 11.15;
-      box(deck, m.verge, x, y + 0.28, z0, 0.48, 0.56, 0.48);
-      box(deck, mDeck.gantry, x, y + 0.58, z0, 0.36, 0.06, 0.36);
-      beam(deck, mDeck.lampPole, v(x, y + 0.58, z0), v(x, y + 11.25, z0), 0.115, 0.115, cylGeo);
-      beam(deck, mDeck.lampPole, v(x, y + 11.12, z0), v(x, y + 11.55, zOut), 0.072, 0.072, cylGeo);
-      box(deck, mDeck.lampPole, x, y + 11.60, zOut, 0.42, 0.15, 0.94);
-      box(deck, mDeck.lampHead, x, y + 11.49, zOut, 0.34, 0.06, 0.78);
+      const z0 = s * 8.05, zOut = s * 10.75;
+      box(deck, m.verge, x, y + 0.24, z0, 0.34, 0.48, 0.34);
+      box(deck, mDeck.gantry, x, y + 0.50, z0, 0.26, 0.05, 0.26);
+      beam(deck, mDeck.lampPole, v(x, y + 0.50, z0), v(x, y + 11.15, z0), 0.068, 0.068, cylGeo);
+      beam(deck, mDeck.lampPole, v(x, y + 11.06, z0), v(x, y + 11.45, zOut), 0.044, 0.044, cylGeo);
+      box(deck, mDeck.lampPole, x, y + 11.49, zOut, 0.22, 0.075, 0.60);
+      box(deck, mDeck.lampHead, x, y + 11.43, zOut, 0.18, 0.04, 0.50);
     }
   }
 
@@ -232,10 +233,10 @@ window.stonecuttersDeckDetails = kit => {
     // Main sculpted lower body + slightly lower front hood
     box(traffic, bodyMat, x - travel * 0.15, y + 0.66, z, 4.10, 0.54, 1.82);
     box(traffic, bodyMat, x + travel * 1.48, y + 0.62, z, 1.38, 0.46, 1.78);
-    // Recessed cabin greenhouse with tinted glass, A/B/C pillars & painted roof cap
-    box(traffic, mDeck.carGlass, x - travel * 0.22, y + 1.14, z, 2.38, 0.50, 1.54);
-    box(traffic, roofMat, x - travel * 0.24, y + 1.40, z, 1.82, 0.09, 1.50);
-    for (const px of [-0.95, 0.0, 0.85]) box(traffic, roofMat, x + travel * (px - 0.22), y + 1.15, z, 0.10, 0.52, 1.56);
+    // Recessed cabin greenhouse with tinted glass, A/B/C pillars & painted roof cap (offset >= 0.05 m -> zero flicker)
+    box(traffic, mDeck.carGlass, x - travel * 0.22, y + 1.14, z, 2.38, 0.50, 1.50);
+    box(traffic, roofMat, x - travel * 0.24, y + 1.43, z, 1.82, 0.09, 1.58);
+    for (const px of [-0.95, 0.0, 0.85]) box(traffic, roofMat, x + travel * (px - 0.22), y + 1.15, z, 0.10, 0.52, 1.60);
     // Twin separate headlights & twin separate red taillights (NOT one giant orange bar!)
     for (const lz of [-0.62, 0.62]) {
       box(traffic, mDeck.headlight, x + travel * 2.25, y + 0.64, z + lz, 0.08, 0.16, 0.34);
@@ -244,32 +245,35 @@ window.stonecuttersDeckDetails = kit => {
   }
 
   function addContainerTruck(x, y, z, travel, contMat) {
-    // 5 axles (10 rubber wheels touching asphalt)
+    // 5 axles (10 rubber wheels with alloy hubs touching asphalt)
     for (const wx of [4.85, 2.45, 1.35, -3.55, -4.85]) {
-      for (const wz of [-1.10, 1.10]) addWheel(x + travel * wx, y, z + wz, 0.48, 0.28);
+      for (const wz of [-1.08, 1.08]) addWheel(x + travel * wx, y, z + wz, 0.46, 0.26);
     }
-    // Skeletal dark steel trailer chassis + rear underrun bumper
-    box(traffic, mDeck.bumper, x - travel * 0.45, y + 0.96, z, 11.4, 0.28, 2.15);
-    box(traffic, mDeck.bumper, x + travel * 4.55, y + 0.66, z, 2.65, 0.44, 2.38);
-    // Detailed tractor cab: front grille, bumper, windshield, side cab windows, mirrors & aerodynamic wind deflector
-    box(traffic, mDeck.cabWhite, x + travel * 4.55, y + 1.88, z, 2.42, 2.02, 2.36);
-    box(traffic, mDeck.bumper, x + travel * 5.76, y + 1.28, z, 0.08, 0.68, 1.88);
-    box(traffic, mDeck.carGlass, x + travel * 5.75, y + 2.18, z, 0.08, 0.86, 2.14);
-    box(traffic, mDeck.carGlass, x + travel * 4.80, y + 2.18, z, 1.25, 0.82, 2.40);
-    box(traffic, mDeck.cabWhite, x + travel * 4.15, y + 3.12, z, 1.65, 0.54, 2.20);
-    // Weathered corrugated 40 ft shipping container seated cleanly on trailer flatbed!
-    box(traffic, contMat, x - travel * 1.40, y + 2.40, z, 9.8, 2.58, 2.44);
+    // Skeletal dark steel trailer chassis, side fuel tanks & rear underrun bumper
+    box(traffic, mDeck.bumper, x - travel * 0.45, y + 0.94, z, 11.4, 0.24, 2.08);
+    box(traffic, mDeck.bumper, x + travel * 4.55, y + 0.60, z, 2.55, 0.38, 2.30);
+    for (const sz of [-1.02, 1.02]) box(traffic, mDeck.gantry, x + travel * 3.35, y + 0.64, z + sz, 1.15, 0.42, 0.32);
+    // Detailed HK tractor cab: lower bumper, dark grille slats, recessed tinted windshield & tapered roof aero fairing
+    box(traffic, mDeck.cabWhite, x + travel * 4.58, y + 1.76, z, 2.28, 1.88, 2.26);
+    box(traffic, mDeck.bumper, x + travel * 5.74, y + 1.16, z, 0.08, 0.62, 1.86);
+    box(traffic, mDeck.carGlass, x + travel * 5.74, y + 2.08, z, 0.08, 0.80, 2.06);
+    box(traffic, mDeck.carGlass, x + travel * 4.82, y + 2.08, z, 1.18, 0.76, 2.36);
+    box(traffic, mDeck.cabWhite, x + travel * 4.18, y + 2.94, z, 1.52, 0.48, 2.12);
+    box(traffic, mDeck.cabWhite, x + travel * 3.85, y + 3.24, z, 0.95, 0.36, 2.04);
+    // Weathered corrugated 40 ft shipping container seated cleanly on trailer flatbed
+    box(traffic, contMat, x - travel * 1.40, y + 2.36, z, 9.8, 2.56, 2.42);
     // Twin separate headlights & taillights
-    for (const lz of [-0.82, 0.82]) {
-      box(traffic, mDeck.headlight, x + travel * 5.82, y + 0.78, z + lz, 0.08, 0.20, 0.36);
-      box(traffic, mDeck.taillight, x - travel * 6.22, y + 0.94, z + lz, 0.08, 0.18, 0.34);
+    for (const lz of [-0.80, 0.80]) {
+      box(traffic, mDeck.headlight, x + travel * 5.76, y + 0.74, z + lz, 0.08, 0.18, 0.34);
+      box(traffic, mDeck.taillight, x - travel * 6.22, y + 0.92, z + lz, 0.08, 0.16, 0.32);
     }
   }
 
   // Place 2 official HK_PROPS.bus double-deckers (ad: 0, empty route/dest/plate -> ZERO unverified text in signs!)
+  // Positioned naturally down the carriageway matching refs/15.jpg (NOT looming right in front of road camera!)
   if (P?.bus) {
     const busPlacements = [
-      { x: -340, s: 1, lane: 1, livery: "kmb-red", seed: 11 },
+      { x: -424, s: 1, lane: 1, livery: "kmb-red", seed: 11 },
       { x: 465, s: -1, lane: 1, livery: "citybus", seed: 29 }
     ];
     for (const bp of busPlacements) {

@@ -55,20 +55,20 @@ window.buildStonecutters=(detail="studio")=>{
     return 178.5+(290.5-178.5)*(0.94*u+0.06*(u**0.72));
   }
 
-  // Materials: neutral cool-grey cast-in-situ concrete (0..+175 m) vs cool silver-grey brushed
-  // duplex stainless steel (+175..+293 m); uniform matte dark-charcoal steel soffits & cross-girders.
+  // Materials: warm weathered cast-in-situ concrete (0..+175 m, matching 14.jpg & 06.jpg) vs cool
+  // silver-grey brushed duplex stainless steel (+175..+293 m); uniform matte dark-charcoal steel soffits.
   const mat=(color,roughness=.8,opt={})=>new T.MeshStandardMaterial({color,roughness,...opt});
   const m={
-    concrete:mat("#919598",.96),
-    concreteDark:mat("#73787c",.96),
-    concreteDeck:mat("#969a9d",.95),
-    concretePier:mat("#929699",.95),
-    stainless:mat("#c4cdd5",.36,{metalness:.38}),
-    stainlessTrim:mat("#b8c2cb",.36,{metalness:.42}),
-    steelDeck:mat("#5c666f",.58,{metalness:.30}),
-    steelSoffit:mat("#414a52",.66,{metalness:.26}),
-    steelCross:mat("#414a52",.66,{metalness:.26}),
-    asphalt:mat("#3b3e42",.96),
+    concrete:mat("#beb9ae",.96),
+    concreteDark:mat("#848078",.96),
+    concreteDeck:mat("#aaa59c",.95),
+    concretePier:mat("#aba69c",.95),
+    stainless:mat("#a8a49e",.44,{metalness:.36}),
+    stainlessTrim:mat("#9b9791",.44,{metalness:.38}),
+    steelDeck:mat("#5c6a78",.56,{metalness:.28}),
+    steelSoffit:mat("#4a5a6c",.58,{metalness:.24}),
+    steelCross:mat("#4a5a6c",.58,{metalness:.24}),
+    asphalt:mat("#62645a",.96),
     verge:mat("#8c9092",.92),
     cable:mat("#dfe5e9",.44,{metalness:.22}),
     darkMetal:mat("#2d343b",.60,{metalness:.42}),
@@ -123,7 +123,9 @@ window.buildStonecutters=(detail="studio")=>{
   const surf=!far?window.stonecuttersSurfaces({T,hk,detail,m,mat}):null;
 
   // ---- 1. Twin Separated Aerodynamic Box-Girder Decks (-798 m to +798 m) ----
-  const steelLimit=spec.eastTower+spec.steelBack; // 558.75 m
+  // Central main span (|x| <= 509 m) is slate blue-grey steel box girder (07.jpg);
+  // BOTH side spans outward from the main towers (|x| >= 509 m) are light-medium weathered concrete box girders (03.jpg & 04.jpg)!
+  const steelLimit=spec.eastTower; // 509.0 m
   const profileBase=[
     [7.75,-.08],[25.55,-.08],[26.65,-1.22],[26.65,-1.38],[20.6,-3.90],[11.9,-3.90],[7.15,-1.26],[7.15,-1.10]
   ];
@@ -141,8 +143,8 @@ window.buildStonecutters=(detail="studio")=>{
       for(const s of [-1,1]){
         const a0=v(xa,ya+.02,s*8.45),a1=v(xb,yb+.02,s*8.45),a2=v(xb,yb+.02,s*24.65),a3=v(xa,ya+.02,s*24.65);
         face(deck,m.asphalt,[a0,a1,a2,a3],[[xa*.08,0],[xb*.08,0],[xb*.08,1],[xa*.08,1]],s>0);
-        for(const [zIn,zOut] of [[7.75,8.48],[24.62,25.55]]){
-          face(deck,m.verge,[v(xa,ya+.01,s*zIn),v(xb,yb+.01,s*zIn),v(xb,yb+.01,s*zOut),v(xa,ya+.01,s*zOut)],null,s>0);
+        for(const [zIn,zOut] of [[7.75,8.45],[24.65,25.55]]){
+          face(deck,m.verge,[v(xa,ya+.02,s*zIn),v(xb,yb+.02,s*zIn),v(xb,yb+.02,s*zOut),v(xa,ya+.02,s*zOut)],null,s>0);
         }
         for(let i=1;i<profileBase.length;i++){
           const [za,da]=profileBase[i-1],[zb,db]=profileBase[i];
@@ -158,15 +160,145 @@ window.buildStonecutters=(detail="studio")=>{
       }
     }
   }
-  for(const endX of [spec.westEnd,spec.eastEnd]){
-    const y=deckY(endX),flip=endX<0;
-    for(const s of [-1,1]){
-      const pts=profileBase.map(([z,d])=>new T.Vector2(s*z,d));
-      for(const tri of T.ShapeUtils.triangulateShape(pts,[])){
-        const ps=tri.map(i=>v(endX,y+profileBase[i][1],s*profileBase[i][0]));
-        const n=ps[1].clone().sub(ps[0]).cross(ps[2].clone().sub(ps[0]));
-        face(deck,m.concreteDark,ps,null,flip?n.x>0:n.x<0);
+  // ---- 1b. Smoothly Curving & Fading Approach Viaduct Extensions Past +/-798 m ----
+  // Follows exact OSM Route 8 Tsing Sha Highway alignment (West: straight NW toward Nam Wan Tunnel;
+  // East: smooth R = 390 m left curve toward West Kowloon Highway) and dissolves smoothly via vertex alpha!
+  {
+    const extLen=190.0,cuts=far?7:15,eastR=390.0;
+    const yEnd=deckY(spec.eastEnd),gEnd=-0.05157;
+    const approachAt=(side,u)=>{
+      const cy=yEnd+gEnd*u+0.000065*u*u;
+      if(side>0){
+        const ang=u/eastR;
+        return {cx:spec.eastEnd+eastR*Math.sin(ang),cy,cz:-eastR*(1-Math.cos(ang)),nx:Math.sin(ang),nz:Math.cos(ang),ang};
       }
+      return {cx:spec.westEnd-u,cy,cz:0,nx:0,nz:1,ang:0};
+    };
+    const fadeAt=u=>{
+      const s=clamp(1-u/extLen,0,1);
+      return Math.pow(s*s*(3-2*s),1.35);
+    };
+    const fadeBuckets=new Map();
+    const fadeQuad=(parent,material,order,ps,as,uvs=null,flip=false)=>{
+      const key=`${parent.id}:${material.id}:${order}`;
+      if(!fadeBuckets.has(key)) fadeBuckets.set(key,{parent,material,order,xyz:[],col:[],uv:[]});
+      const b=fadeBuckets.get(key),ord=ps.length===3?[0,1,2]:[0,1,2,0,2,3];
+      if(flip) ord.reverse();
+      for(const i of ord){
+        const q=ps[i];
+        b.xyz.push(q.x,q.y,q.z);
+        b.col.push(1,1,1,as[i]);
+        b.uv.push(...(uvs?.[i]??[q.x*.12+q.z*.12,q.y*.12]));
+      }
+    };
+    const farFadeOpt={vertexColors:true,transparent:true,depthWrite:false};
+    const fMat=far?{
+      concreteDeck:mat("#a19b91",.95,farFadeOpt),
+      concretePier:mat("#a19b90",.95,farFadeOpt),
+      asphalt:mat("#3b3e42",.96,farFadeOpt),
+      verge:mat("#8c9092",.92,farFadeOpt),
+      rail:mat("#bcc4ca",.42,{metalness:.50,...farFadeOpt}),
+      stripe:null
+    }:surf.approachFade;
+    const pt=(fr,zOff,yOff)=>v(fr.cx+fr.nx*zOff,fr.cy+yOff,fr.cz+fr.nz*zOff);
+
+    // Helper: add an oriented vertex-alpha rectangular prism segment between two approach frames
+    const fadePrism=(parent,material,order,fa,fb,aa,ab,z0,z1,y0,y1,s)=>{
+      const za=s*z0,zb=s*z1,zLo=Math.min(za,zb),zHi=Math.max(za,zb);
+      const A0=pt(fa,zLo,y0),A1=pt(fa,zHi,y0),A2=pt(fa,zHi,y1),A3=pt(fa,zLo,y1);
+      const B0=pt(fb,zLo,y0),B1=pt(fb,zHi,y0),B2=pt(fb,zHi,y1),B3=pt(fb,zLo,y1);
+      // Outward normals consistent for both West (-X) and East (+X) extrusion directions
+      const fl=fb.cx<fa.cx;
+      fadeQuad(parent,material,order,[A3,B3,B2,A2],[aa,ab,ab,aa],null,!fl); // top
+      fadeQuad(parent,material,order,[A0,A1,B1,B0],[aa,aa,ab,ab],null,!fl); // bottom
+      fadeQuad(parent,material,order,[A0,B0,B3,A3],[aa,ab,ab,aa],null,fl);  // zLo side
+      fadeQuad(parent,material,order,[A1,A2,B2,B1],[aa,aa,ab,ab],null,fl);  // zHi side
+    };
+
+    for(const side of [-1,1]){
+      for(let c=0;c<cuts;c++){
+        const ua=extLen*c/cuts,ub=extLen*(c+1)/cuts;
+        const fa=approachAt(side,ua),fb=approachAt(side,ub);
+        const aa=fadeAt(ua),ab=fadeAt(ub);
+        // Orientation flag so FrontSide normals always face outward for both +X (East) and -X (West)
+        const dirSign=side>0?1:-1;
+        for(const s of [-1,1]){
+          const topFlip=(s*dirSign)>0;
+          // 1) Twin concrete box girders (FrontSide closed profile, renderOrder=2 -> zero self-bleed!)
+          for(let i=1;i<profileBase.length;i++){
+            const [za,da]=profileBase[i-1],[zb,db]=profileBase[i];
+            fadeQuad(deck,fMat.concreteDeck,2,[pt(fa,s*za,da),pt(fb,s*za,da),pt(fb,s*zb,db),pt(fa,s*zb,db)],[aa,ab,ab,aa],null,topFlip);
+          }
+          const [zL,dL]=profileBase.at(-1),[zF,dF]=profileBase[0];
+          fadeQuad(deck,fMat.concreteDeck,2,[pt(fa,s*zL,dL),pt(fb,s*zL,dL),pt(fb,s*zF,dF),pt(fa,s*zF,dF)],[aa,ab,ab,aa],null,topFlip);
+
+          // 2) Weathered asphalt & verges (renderOrder=3, strictly non-overlapping!)
+          fadeQuad(deck,fMat.asphalt,3,
+            [pt(fa,s*8.45,.02),pt(fb,s*8.45,.02),pt(fb,s*24.65,.02),pt(fa,s*24.65,.02)],
+            [aa,ab,ab,aa],[[ua*.08,0],[ub*.08,0],[ub*.08,1],[ua*.08,1]],topFlip);
+          for(const [zIn,zOut] of [[7.75,8.45],[24.65,25.55]]){
+            fadeQuad(deck,fMat.verge,3,[pt(fa,s*zIn,.02),pt(fb,s*zIn,.02),pt(fb,s*zOut,.02),pt(fa,s*zOut,.02)],[aa,ab,ab,aa],null,topFlip);
+          }
+
+          // 3) Concrete New Jersey crash barriers, top rails & road markings (renderOrder=4)
+          if(!far){
+            for(const rz of [7.98,25.28]){
+              fadePrism(deck,fMat.concreteDeck,4,fa,fb,aa,ab,rz-.28,rz+.28,-.04,.40,s);
+              fadePrism(deck,fMat.concreteDeck,4,fa,fb,aa,ab,rz-.14,rz+.14,.39,.97,s);
+              for(const h of [1.18,1.44]) fadePrism(deck,fMat.rail,4,fa,fb,aa,ab,rz-.04,rz+.04,h-.04,h+.04,s);
+            }
+            for(const lz of [8.95,24.25]){
+              fadeQuad(deck,fMat.stripe,4,
+                [pt(fa,s*(lz-.11),.04),pt(fb,s*(lz-.11),.04),pt(fb,s*(lz+.11),.04),pt(fa,s*(lz+.11),.04)],
+                [aa,ab,ab,aa],null,topFlip);
+            }
+            if(c%2===0){
+              for(const lz of [13.25,17.55]){
+                fadeQuad(deck,fMat.stripe,4,
+                  [pt(fa,s*(lz-.09),.04),pt(fb,s*(lz-.09),.04),pt(fb,s*(lz+.09),.04),pt(fa,s*(lz+.09),.04)],
+                  [aa,ab,ab,aa],null,topFlip);
+              }
+            }
+          }else{
+            for(const rz of [7.92,25.32]) fadePrism(deck,fMat.rail,4,fa,fb,aa,ab,rz-.14,rz+.14,.55,.88,s);
+          }
+        }
+      }
+
+      // 4) Grounded twin-column fading approach piers standing 100% ON SOLID SHORE LAND (u=52 -> +-850 m, u=104 -> +-902 m!)
+      const pierUs=far?[68]:[52,104];
+      const colSegs=far?8:20;
+      for(const u of pierUs){
+        const fr=approachAt(side,u),al=fadeAt(u),soffit=fr.cy-spec.deckDepth;
+        const pRing=(cx0,cz0,y,r)=>{
+          const arr=[];
+          for(let i=0;i<colSegs;i++){const a=tau*i/colSegs;arr.push(v(cx0+r*Math.cos(a),y,cz0+r*Math.sin(a)));}
+          return arr;
+        };
+        for(const s of [-1,1]){
+          const pcx=fr.cx+fr.nx*(s*15.2),pcz=fr.cz+fr.nz*(s*15.2);
+          const bot=pRing(pcx,pcz,2.15,2.95),top=pRing(pcx,pcz,soffit-2.0,2.55);
+          for(let i=0;i<colSegs;i++){
+            const j=(i+1)%colSegs;
+            fadeQuad(piers,fMat.concretePier,1,[bot[i],top[i],top[j],bot[j]],[al,al,al,al]);
+          }
+        }
+        // Recessed cross-beam strictly inside |z| <= 16.4 m
+        const faB=approachAt(side,Math.max(0,u-2.4)),fbB=approachAt(side,Math.min(extLen,u+2.4));
+        fadePrism(piers,fMat.concretePier,1,faB,fbB,al,al,-16.4,16.4,-spec.deckDepth-3.6,-spec.deckDepth-.2,1);
+      }
+    }
+
+    for(const {parent,material,order,xyz,col,uv} of fadeBuckets.values()){
+      const g=new T.BufferGeometry();
+      g.setAttribute("position",new T.Float32BufferAttribute(xyz,3));
+      g.setAttribute("color",new T.Float32BufferAttribute(col,4));
+      g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
+      g.computeVertexNormals();
+      const mesh=addMesh(parent,material,g,false);
+      mesh.renderOrder=order;
+      // Receive shadows seamlessly across the +/-798 m transition into the fading viaduct deck!
+      if(order>=2) mesh.userData.ground=true;
     }
   }
 
@@ -178,7 +310,7 @@ window.buildStonecutters=(detail="studio")=>{
   }
   mainCrossXs.sort((a,b)=>a-b);
   if(far){
-    for(const x of mainCrossXs) box(deck,m.steelCross,x,deckY(x)-2.22,0,2.8,3.35,15.6);
+    for(const x of mainCrossXs) box(deck,m.steelCross,x,deckY(x)-2.28,0,2.8,3.10,25.0);
   }else{
     const crossGeo=window.makeStonecuttersCrossGirder(T);
     const crossInst=new T.InstancedMesh(crossGeo,m.steelCross,mainCrossXs.length);
@@ -189,16 +321,16 @@ window.buildStonecutters=(detail="studio")=>{
     crossInst.castShadow=true;crossInst.receiveShadow=true;
     deck.add(crossInst);
   }
-  // Back-span recessed cross-beams: steel section near towers + deep recessed concrete diaphragms only
-  // at pier stations (handled by piers) & mid-span bays — matches open sky gap in 06.jpg (no staircase ledges!).
+  // Back-span recessed concrete cross-beams outward from both main towers (|x| >= 509 m -> m.concreteDeck, ref: 03.jpg & 04.jpg!).
+  // Span |z| <= 12.8 m (strictly inside twin box soffits |z| in [11.9, 20.6] at y = -3.83 m) so ends embed cleanly.
   for(const side of [-1,1]){
     for(const d of [18.0,36.0]){
       const x=side*(spec.eastTower+d);
-      box(deck,m.steelCross,x,deckY(x)-2.35,0,2.4,3.10,15.4);
+      box(deck,m.concreteDeck,x,deckY(x)-2.35,0,2.4,2.96,25.6);
     }
     for(const midOff of [114.75,184.75,254.5]){
       const x=side*(spec.eastTower+midOff);
-      box(deck,m.concreteDark,x,deckY(x)-2.95,0,2.6,1.95,15.2);
+      box(deck,m.concreteDeck,x,deckY(x)-2.88,0,2.6,1.90,25.6);
     }
   }
 
@@ -353,7 +485,7 @@ window.buildStonecutters=(detail="studio")=>{
   }
 
   // ---- 6. Modular Close-Up Details, East/West Shores, Dark Water & Night Lighting (!far) ----
-  let waterNight=null;
+  let waterNight=null,quayMats=[];
   if(!far){
     const kit={
       T,root,hk,detail,onMap,spec,deckY,towerRadius,stayAnchorY,stayRecords,surf,
@@ -361,8 +493,9 @@ window.buildStonecutters=(detail="studio")=>{
       m,mat,v,up,pi,tau,mix,clamp,cube,cylGeo,cableGeo,box,beam,face,inst,addMesh
     };
     const {lampXs}=window.stonecuttersDeckDetails(kit);
-    const {mastPts}=window.stonecuttersShores(kit);
-    waterNight=window.stonecuttersWaterAndNight({...kit,lampXs,mastPts});
+    const shoreOut=window.stonecuttersShores(kit);
+    quayMats=shoreOut.quayMats??[];
+    waterNight=window.stonecuttersWaterAndNight({...kit,lampXs,mastPts:shoreOut.mastPts});
   }
 
   // Flush batched InstancedMesh and merged surface geometries
@@ -379,6 +512,26 @@ window.buildStonecutters=(detail="studio")=>{
     g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
     g.computeVertexNormals();
     addMesh(p,material,g);
+  }
+
+  // Shared HK_PROPS.weather over cast-in-situ concrete, seawalls, port quays, steel girders & oil tanks (!far).
+  // Uses hold: 0 because our shaders already preserve daylight hue & nighttime electric cyan-blue wash!
+  if(!far&&window.HK_PROPS?.weather){
+    const aged=window.HK_PROPS.weather({hk,ground:2.35,seed:"stonecutters"});
+    aged(m.concrete,"concrete",{broad:.07,patch:.04,grain:.05,runs:.24,foot:.24,top:.18,salt:.10,hold:0,ground:2.35});
+    aged(m.concretePier,"concrete",{broad:.07,patch:.04,grain:.05,runs:.28,foot:.28,top:.20,salt:.10,hold:0,ground:2.35});
+    aged(m.concreteDeck,"concrete",{broad:.05,patch:.03,grain:.04,runs:.20,foot:0,top:.18,salt:.06,hold:0});
+    aged(m.concreteDark,"concrete",{broad:.06,patch:.03,grain:.04,runs:.18,foot:.20,top:.18,salt:.05,hold:0,ground:2.35});
+    aged(m.seawall,"stone",{broad:.08,patch:0,grain:.05,runs:.32,foot:.38,top:.18,salt:.08,hold:0,ground:0});
+    aged(m.verge,"concrete",{broad:.05,patch:.02,grain:.04,runs:0,foot:0,top:.16,hold:0});
+    aged(m.steelDeck,"paint",{broad:.04,patch:0,grain:.02,runs:.10,foot:0,top:.12,hold:0});
+    aged(m.steelSoffit,"paint",{broad:.04,patch:0,grain:.02,runs:.10,foot:0,top:0,hold:0});
+    aged(m.steelCross,"paint",{broad:.04,patch:0,grain:.02,runs:.10,foot:0,top:0,hold:0});
+    aged(surf.oilTankMat,"paint",{broad:.06,patch:.02,grain:.03,runs:.32,foot:.20,top:.22,hold:0,ground:2.35});
+    aged(surf.oilTankDarkMat,"paint",{broad:.06,patch:.02,grain:.03,runs:.36,foot:.24,top:.26,hold:0,ground:2.35});
+    aged(surf.controlWhite,"paint",{broad:.05,patch:.02,grain:.03,runs:.22,foot:.16,top:.18,hold:0,ground:2.35});
+    for(const qm of quayMats) aged(qm,"concrete",{broad:.05,patch:.03,grain:.04,runs:0,foot:0,top:.12,salt:0,hold:0,ground:2.35});
+    aged.finish(root);
   }
 
   hk.finish();
@@ -409,7 +562,7 @@ window.buildStonecutters=(detail="studio")=>{
 
   lights.visible=false;
   water.visible=false;
-  if(far) root.userData.lodPath=[[-798,0],[-509,0],[0,0],[509,0],[798,0]];
+  if(far) root.userData.lodPath=[[-960,0],[-798,0],[-509,0],[0,0],[509,0],[798,0],[955,-32]];
   root.userData.setPreviewView=id=>{
     const isNight=id==="night";
     lights.visible=!onMap&&isNight;

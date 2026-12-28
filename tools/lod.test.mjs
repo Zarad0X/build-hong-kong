@@ -108,3 +108,24 @@ test("light close models stay built, heavy ones out of use make way",async()=>{
     return JSON.stringify(out);
   })()`,ctx),JSON.stringify([true,true,true,"",true,"a,c",true,"a,c,d"]));
 });
+
+test("long work goes in steps: the same result, a slice a frame, and two models are never made in turns",async()=>{
+  const ctx=await atlasContext();
+  const out=JSON.parse(await vm.runInContext(`(async()=>{
+    const said=[],kept=performance.now;let clock=0;performance.now=()=>clock;
+    const build=window.inSteps(function*(name,n){for(let i=0;i<n;i++){clock+=4;said.push(name+i);yield;}return n*2;});
+    const whole=build("w",3),alone=said.splice(0).join();
+    const frames=[];let run;const work=window.createWorkQueue(later=>later?5:10,f=>{run=f;}),frame=()=>{const go=run;run=null;go();frames.push(said.splice(0).join());};
+    const later=work.add(window.stepsOf(build,"later",4),true);
+    frame();                                                 // the later one is begun …
+    const made=work.add(window.stepsOf(build,"a",4));
+    const dropped=work.add(window.stepsOf(build,"x",50));dropped.cancel();
+    const bad=work.add((function*(){throw new Error("no");})()).catch(e=>e.message);
+    frame();frame();                                         // … and finished first, now at full speed
+    window.settleWork();frames.push(said.splice(0).join());  // the viewer wants the kits to itself
+    while(run)frame();
+    performance.now=kept;
+    return JSON.stringify({whole,alone,frames,later:await later,made:await made,bad:await bad,busy:work.busy(),plain:[...(function*(){said.push(yield* window.stepsOf(x=>x+1,4));})()].length+said.pop()});
+  })()`,ctx));
+  assert.deepEqual(out,{whole:6,alone:"w0,w1,w2",frames:["later0,later1","later2,later3,a0","a1,a2,a3","",""],later:8,made:8,bad:"no",busy:false,plain:5});
+});

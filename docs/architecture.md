@@ -1,6 +1,6 @@
 # 程式結構
 
-`src/` 是手寫源碼，開發時沒有建置步驟：`npm start` 直接提供 `src/`，只有 `registry.js` 由開發伺服器從各地標資料夾即時拼出。`npm run build` 把共用腳本合成一個檔，每個地標另成一兩個檔，供發佈用的 `site/`。
+`src/` 是手寫源碼，開發時沒有建置步驟：`npm start` 直接提供 `src/`，只有 `registry.js` 由開發伺服器從各地標資料夾即時拼出。`npm run build` 把共用腳本合成一個檔，每個地標另成一兩個檔，供發佈用的 `site/`。打包版另有 [`src/sw.js`](../src/sw.js)：檔名帶雜湊的檔案看過一次就留在訪客的裝置上，下次打開不用再下載；頁面本身永遠向網絡取，所以更新照常即時生效。縮圖打包時轉成索引色（[`tools/thumbs.mjs`](../tools/thumbs.mjs)），原檔不變。
 
 ## 一個地標由甚麼組成
 
@@ -20,7 +20,7 @@
 | 位置 | 內容 |
 |---|---|
 | `src/app.js`、`src/loader.js` | 地圖、單體檢視和按需載入 |
-| `src/architectural-finishes.js`、`src/landmark-parts.js`、`src/map-batching.js`、`src/boc-map-lod.js` | 共用表面、構件、合批和近景切換 |
+| `src/architectural-finishes.js`、`src/landmark-parts.js`、`src/map-batching.js`、`src/boc-map-lod.js`、`src/steps.js` | 共用表面、構件、合批、近景切換和分段建造 |
 | `src/shared/` | 幾個地標共用的輔助函數，例如九龍的街道構件、反光水面；`props/` 是樹和巴士等[共用街道道具](props.md)，按需載入，不在共用包裏 |
 | `src/districts/` | 中環和尖沙咀兩個街區，由成員地標組成 |
 | `src/districts/ground/`、`streets.js` | 地標之間的街面：瀝青、行車線、安全島、鋪地和海水。開場的地標建好後就下載，任何縮放級都在，見[街面](#街面) |
@@ -199,10 +199,12 @@
 [`src/app.js`](../src/app.js) 的 `landmarkLayer` 是一個 MapLibre 自訂圖層，內含一個 Three.js 場景。
 
 1. 每個地標先由 `src/loader.js` 下載資料夾根的腳本，再用 `"map"` 參數生成一次，按經緯度換算成場景座標，再按 `heading` 旋轉。
-2. [`src/map-batching.js`](../src/map-batching.js) 把同幾何同材質的網格合併，並按尺寸分級。
+2. [`src/map-batching.js`](../src/map-batching.js) 把同幾何同材質的網格合併，並按尺寸分級。只差顏色的材質（素色的還可以差粗糙度和金屬度）也合成一次繪製，差別寫進頂點；自訂着色器要經 `hk.shader`，合批才認得出哪些相同，直接寫 `onBeforeCompile` 的會逐件畫。建好的樓不再移動，位置只算一次；會動的部件用 `userData.tick`。
 3. 每幀按投影大小隱藏不足半個像素的小部件。
-4. 有 `closeUp` 的地標在拉近時換上完整外觀，由 [`src/boc-map-lod.js`](../src/boc-map-lod.js) 管理：先下載 `close/` 的腳本再建，電腦同時最多保留四份，手機兩份。名額按畫面上的大小和離畫面中心的遠近分配；高樓由樓腳到樓頂都算，看著樓頂時不會因為樓腳在畫面外而落選。
+4. 有 `closeUp` 的地標在拉近時換上完整外觀，由 [`src/boc-map-lod.js`](../src/boc-map-lod.js) 管理：先下載 `close/` 的腳本再建。電腦最多同時顯示四份，手機兩份；用過的在記憶體額度內留着。名額按畫面上的大小和離畫面中心的遠近分配；高樓由樓腳到樓頂都算，看著樓頂時不會因為樓腳在畫面外而落選。
 5. 周圍的城市體塊由底圖圖磚裏的建築輪廓和高度即時拉伸而成。地標「可點選網格」的包圍盒（套用朝向前量度）向外加 6 米的範圍內，原有輪廓會被略去。所以模型裏放了哪些可點選的東西，決定了哪些真實鄰居會消失：只建主樓，鄰樓仍以灰色體塊出現；把鄰樓也建進去，它們的灰色體塊就會讓位。列在 `scenery` 的群組不計入這個範圍。
+
+**建造不佔幀。** 建一座樓可以要半秒，所以遠景、近景、街面和着色器編譯都排在同一條隊（[`src/steps.js`](../src/steps.js)），每幀之後只做幾毫秒。生成器照平常寫，不用理會：打包時 [`tools/pauses.mjs`](../tools/pauses.mjs) 給每個長函數加一個可以中途停下的版本。訪客停下時，附近的近景模型先悄悄建好，下一次拖動就不用等。`npm start` 用沒有打包的腳本，會一次建完；要量流暢度，先 `npm run build`。
 
 點選靠射線與非 `scenery` 的網格相交。`?map=<id>` 用登記欄位 `mapShot` 的鏡頭打開地圖特寫。地址列的 `#<id>` 會選中該地標，`#<id>@經度,緯度,縮放,方位,俯仰` 另外還原鏡頭。`?building=<id>&view=<視角>` 直接打開單體檢視。
 

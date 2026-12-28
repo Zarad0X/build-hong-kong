@@ -1030,6 +1030,24 @@
     });
   }
 
+  // MapLibre calls its labels out of date whenever it draws within a third of a second of placing them, even if nothing
+  // has moved, and then draws for a third of a second more: twenty pictures for the one a finished model asks for. Where
+  // the view and the labels are those that were placed, they are up to date.
+  function calmLabels(){
+    const {style}=map,index=style?.crossTileSymbolIndex;
+    if(!style?._updatePlacement||!index?.addLayer)return;
+    const {addLayer}=index,place=style._updatePlacement;let changed=false;
+    index.addLayer=function(...given){const new_=addLayer.apply(this,given);changed||=new_;return new_;};
+    style._updatePlacement=function(view,...given){
+      const {placement:before}=this,known=before&&!before.stale;changed=false;
+      const dirty=place.call(this,view,...given),{placement}=this,placed=placement?.transform?.mercatorMatrix;
+      if(!dirty||changed||!known||placement!==before||!placement.stale||!placed||!this.pauseablePlacement?.isDone())return dirty;
+      if(!view.mercatorMatrix.every((v,i)=>v===placed[i]))return dirty;
+      placement.stale=false;
+      return placement.hasTransitions(performance.now());
+    };
+  }
+
   function startMap() {
     Object.assign(window.HK_OCCLUSION,{repaint(){studio?.draw();map?.triggerRepaint();},most:smallScreen()?1.2e6:3.6e6,workers:!smallScreen()&&navigator.hardwareConcurrency>=6?2:1});
     try {
@@ -1089,7 +1107,7 @@
         if(touring) touring=false;
         else if(touched) writeLink();
       });
-      addMapRotation();keepUp();
+      addMapRotation();keepUp();calmLabels();
       let opening=false;
       // A link that names a place or a camera counts as the visitor's own choice.
       if(followLink()) touched=true;

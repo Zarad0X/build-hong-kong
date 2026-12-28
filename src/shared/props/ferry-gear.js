@@ -1,8 +1,8 @@
 // What a ferry carries, for the close model: rails, tyres on chains, masts, radar, horns, life rings, bitts.
 // One mesh with vertex colours per boat. Positions read off the photographs listed in docs/props.md.
-window.HK_PROPS.ferryGear = window.HK_PROPS.ferryGear || (({ T, PI, boat, model, L, once, env, sheer, mix }) => {
+window.HK_PROPS.ferryGear = window.HK_PROPS.ferryGear || (({ T, PI, boat, model, L, once, env, sheer, mix, paint }) => {
   const C = { white: "#e4e6e2", steel: "#b4b9b8", black: "#1b1b1b", rubber: "#191919", red: "#a02a22", ring: "#d8482c", lamp: "#e9e4cf", yellow: "#d8c727", grey: "#7d8483", rust: "#6b4a37", green: "#2f6a50", blue: "#2c6f9e", rope: "#b8ab8e", orange: "#d2612d", dark: "#0f1518", mint: "#a9c9b0", wood: "#6a5b4b" };
-  const geometry = once("ferry-gear/" + model, () => {
+  const geometry = once("ferry-gear/" + model + (paint ? "/" + paint.key : ""), () => {
     const list = [], M = new T.Matrix4(), up = new T.Vector3(0, 1, 0), A = new T.Vector3(), B = new T.Vector3(), Q = new T.Quaternion();
     const put = (g, colour) => { const e = g.index ? g.toNonIndexed() : g, c = new T.Color(C[colour] ?? colour), n = e.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); e.setAttribute("color", new T.BufferAttribute(a, 3)); e.translate(-L / 2, 0, 0); list.push(e); };
     const box = (colour, s, y, z, l, h, w, turn = 0, tip = 0) => put(new T.BoxGeometry(l, h, w).applyMatrix4(M.makeRotationFromEuler(new T.Euler(0, turn, tip))).translate(s, y, z), colour);
@@ -79,6 +79,27 @@ window.HK_PROPS.ferryGear = window.HK_PROPS.ferryGear || (({ T, PI, boat, model,
       // Mast: a short tapered post with two broad radar scanners at an angle, lamps on brackets (2023 and 2024 photographs).
       put(new T.CylinderGeometry(.14, .34, 3, 10).translate(44.2, 14.5, 0), "white"); for (const [y, w] of [[13.9, 1.5], [15.1, 1.9]]) { box("white", 44.5, y, 0, 1, .07, w); for (const z of [w * .44, -w * .44]) box("dark", 44.7, y + .2, z, .2, .3, .2); } radar(45, 14.2, 0, 3); radar(44.9, 15.4, 0, 3.4); rod("white", [43.6, 15.7, -1.5], [43.6, 15.7, 1.5], .04); rod("white", [44.2, 16, 0], [44.2, 17, 0], .06); for (const z of [-.22, .22]) box("dark", 44.2, 16.6, z, .22, .34, .18); box("dark", 44.2, 17, 0, .2, .26, .2); dome(41.8, 13.4, 2, .3); horn(47, 13.4, .6);
       box("grey", 33.5, 10.35, 0, 3, .6, 2.4); box("white", 18.5, 10.5, 1.5, 1.6, .9, 1.6);
+    }
+    if (model === "jet") {
+      const deck = s => 2.12 + 1.15 * (t => t * t * (3 - 2 * t))(Math.max(0, Math.min(1, (s - 26) / 21.5))), hull = paint.hull, mast = paint.mast, pale = paint.bar ? "white" : "steel";
+      mirror(z => {
+        // Rubbing strakes, ribs on the quarter, rails of the after deck, the crew's boxes.
+        rod(pale, [1.4, 2.12, z * 5.94], [16.5, 2.12, z * 5.95], .06, 6); rod(pale, [16.5, 2.12, z * 5.95], [33, 2.2, z * 5.9], .06, 6); rod(pale, [33, 2.2, z * 5.9], [40, 2.55, z * 5.5], .06, 6); rod(pale, [.6, .55, z * 5.72], [17.5, .75, z * 5.75], .05, 5); rod(pale, [16.5, 1.55, z * 5.9], [20, 1.55, z * 5.9], .05, 5);
+        for (const s of [2.3, 4.2, 6.1]) rod(pale, [s, .6, z * 5.72], [s + 1.4, 2.05, z * 5.92], .045, 5);
+        fence([[1.5, 2.14, z * .9], [1.5, 2.14, z * 5.6], [12.2, 2.14, z * 5.6]], 1.05, 1.3, [1, .55], pale, .025); box(hull, 4.8, 2.85, z * 5.25, 1.5, 1.4, .6); box("white", 4.8, 3.2, z * 5.57, .3, .2, .03); bitts(2.6, 2.14, z * 4.4); bitts(10, 2.14, z * 5.2); ring(8, 2.9, z * 5.55); coil(3.4, 2.14, z * 3);
+        // Two water jets in each transom, with their steering buckets.
+        for (const w of [3.4, 5]) { rod("dark", [.04, .1, z * w], [.5, .1, z * w], .46, 14); rod("steel", [-.1, .1, z * w], [.1, .1, z * w], .5, 14, .42); box("grey", .02, .62, z * w, .2, .12, .8); }
+        // Foredeck: rails, yellow bitts and rollers, wing doors, floodlights on the brow.
+        for (const s of [42.2, 43.6, 45]) { rod("yellow", [s, deck(s), z * 3], [s, deck(s) + .55, z * 3], .11, 8); rod("yellow", [s, deck(s), z * 2.5], [s, deck(s) + .55, z * 2.5], .11, 8); } box("yellow", 43, deck(43) + .12, z * 1.4, 1.2, .24, .5); coil(44, deck(44), z * 1.2); box(hull, 41.2, deck(41) + .75, z * 4.75, 1.4, 1.5, .5); box("white", 41.3, deck(41) + 1.1, z * 5.02, .35, .25, .03);
+        const y = deck(45) + (paint.bar ? 1.05 : .5); fence([[43.2, y - .15, z * 4.7], [45, y, z * 4.4], [46.7, y + .05, z * 4.15]], .6, 1, [1, .5], paint.bar ? hull : "steel", .024); box("lamp", 41.3, 5.35, z * 3.6, .3, .3, .45); box("steel", 41.2, 5.2, z * 3.6, .1, .3, .1);
+        // Lamps and cameras along the roof, boxes of rafts, wing mirrors of the bridge.
+        box("dark", 24.4, 7.35, z * 5.5, .35, .45, .16); for (const s of [21, 22.6]) rod("white", [s, 7.85, z * 3.4], [s + 1.2, 7.85, z * 3.4], .32, 12); vent(18.4, 7.5, z * 3, hull); rod("steel", [20.6, 7.5, z * 4.6], [20.6, 9.8, z * 4.6], .012, 3); box("dark", 31.7, 8.6, z * 2.2, .1, .1, .7);
+      });
+      fence([[1.5, 2.14, -.9], [1.5, 2.14, .9]], 1.05, .9, [1, .55], pale, .025); winch(42.6, deck(42.6), 0, 1.4); box("grey", 14.6, 7.75, 0, 3, .5, 2.6); box("grey", 18.5, 7.7, .8, 1.4, .4, 1.4); box(hull, 40.8, deck(41) + .45, 0, .7, .9, 2.2);
+      for (const z of [-1.9, -.65, .65, 1.9]) line("black", [[30.7, 8.72, z], [31.9, 7.95, z + .2]], .02, 4);
+      // Mast raked aft with cross arms, two radars, horns, searchlights.
+      const top = [24.9, 12, 0]; box(mast, 26, 9.55, 0, 1.1, 1.9, .5, 0, .28); rod(mast, [25.8, 10.2, 0], top, .13, 7); for (const [y, w, s] of [[10.6, 1.6, 25.5], [11.3, 1.1, 25.2]]) { rod(mast, [s, y, -w], [s, y, w], .05, 5); for (const q of [-w, w]) box("dark", s, y + .2, q, .16, .26, .16); } box(mast, 26.7, 9.9, 0, 1.6, .08, .8); radar(27.1, 9.95, 0, 1.8); box(mast, 27.9, 9, 0, .5, .6, .5); radar(27.9, 9.3, 0, 2.4); box("red", top[0], 12.1, 0, .16, .26, .16);
+      for (const z of [-1.4, 1.5]) { rod("white", [29.3, 8.9, z], [29.3, 9.15, z], .05); put(new T.CylinderGeometry(.24, .2, .4, 12).rotateZ(-PI / 2).translate(29.4, 9.35, z), z < 0 ? "white" : "dark"); } dome(26.4, 8.9, 2, .22); horn(28.6, 8.9, -2.2); for (const z of [-2.6, 2.6]) rod("steel", [25.6, 8.8, z], [25.6, 11.6, z], .014, 3);
     }
     const total = list.reduce((n, g) => n + g.attributes.position.count, 0), out = new T.BufferGeometry(); for (const n of ["position", "normal", "color"]) { const a = new Float32Array(total * 3); let o = 0; for (const g of list) { a.set(g.attributes[n].array, o); o += g.attributes[n].array.length; } out.setAttribute(n, new T.BufferAttribute(a, 3)); } return out;
   });

@@ -44,3 +44,16 @@ test("only entries that ask for it are changed, and batching stays allowed",asyn
   const other=new T.Group();other.add(new T.Mesh(new T.BoxGeometry(2,2,2),wall));o.apply(other);
   assert.notEqual(other.children[0].material,wall);
 });
+
+test("the shade can be sent to the card again after one of its wearers is given up",async()=>{
+  const page=await atlasContext(),{HK_OCCLUSION:o,THREE:T}=page,sent=[];
+  page.requestAnimationFrame=()=>{};page.URL={createObjectURL:()=>""};page.Blob=class{};
+  page.Worker=class{postMessage(job){queueMicrotask(()=>this.onmessage({data:o.bake(job)}));}};
+  o.upload=async cells=>{sent.push(cells);};
+  const root=new T.Group(),wall=new T.MeshStandardMaterial();root.add(new T.Mesh(new T.BoxGeometry(2,2,2),wall));
+  o.apply(root,{repaint(){}});
+  const shader={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <aomap_fragment>"};
+  wall.onBeforeCompile(shader,{});await new Promise(done=>setTimeout(done,20));
+  assert.equal(sent.length,2);
+  for(const name of ["hkOcc","hkOccDay"]){const cells=shader.uniforms[name].value;assert(sent.includes(cells));cells.onUpdate?.(cells);assert(cells.image.data?.length>1,`${name} has lost its numbers`);}
+});

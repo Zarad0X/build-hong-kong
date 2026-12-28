@@ -229,13 +229,13 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
   // mix: kinds of brick instead of the range, each [r, g, b, share]. joint: { color, width } of joints that stay sharp
   // where the pavement is seen at a flat angle. accent: another brick laid beside something, one by one fewer over
   // `out` metres: { color, near: [[x, z, X, Z, radius], ...], out }, each `near` a round-ended stretch of ground.
-  function bricks({ from = [.142, .116, .102], to = [.108, .094, .086], size = [.205, .103], turn = false, mix = null, joint = null, accent = null } = {}) {
+  function bricks({ from = [.142, .116, .102], to = [.108, .094, .086], size = [.205, .103], turn = false, mix = null, joint = null, accent = null, patch = .07 } = {}) {
     const m = metal(0xffffff, .92, 0), v = a => `vec3(${a.map(n => n.toFixed(3)).join(",")})`, plain = !mix && !joint && !accent;
     let sum = 0; const total = mix?.reduce((t, k) => t + k[3], 0), kinds = mix?.map((k, i) => (i < mix.length - 1 ? `kind<${((sum += k[3]) / total).toFixed(4)}?` : "") + v(k.slice(0, 3))).join(":");
     const laid = accent && `vec2 on=(vec2(id.x+.5-.5*mod(row,2.),row+.5)*S)${turn ? ".yx" : ""};float off=1e3;
       ${accent.near.map(([x, z, X, Z, wide]) => `off=min(off,hrFrom(on,${[x, z, X, Z].map(n => n.toFixed(3)).join(",")})-${wide.toFixed(3)});`).join("")}
       if(hrH(id+60.)<.97-.97*smoothstep(0.,${(accent.out ?? 1).toFixed(3)},off))c=${v(accent.color)}*(.84+.32*hrH(id+61.))*(.90+.2*hrV(s*vec2(.7,.5)));`;
-    hk.shader(m, `hk-bricks-${from}-${to}-${size}-${turn}-${phase}${plain ? "" : "|" + JSON.stringify([mix, joint, accent])}`, HOLD + `
+    hk.shader(m, `hk-bricks-${from}-${to}-${size}-${turn}-${phase}${patch === .07 ? "" : `-${patch}`}${plain ? "" : "|" + JSON.stringify([mix, joint, accent])}`, HOLD + `
       vec2 S=vec2(${size.map(n => n.toFixed(3)).join(",")}),b=w${turn ? ".yx" : ""},g=b/S;float row=floor(g.y);g.x+=mod(row,2.)*.5;
       vec2 id=vec2(floor(g.x),row),f=fract(g),d=min(f,1.-f)*S,s=b+${phase};
       ${mix ? `float kind=hrH(id);vec3 c=(${kinds})` : `vec3 c=mix(${v(from)},${v(to)},hrH(id))`}*(.80+.40*hrV(s*vec2(.7,.5)))*(.94+.12*hrH(id+40.));${accent ? "\n      " + laid : ""}
@@ -243,7 +243,7 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
       ${joint ? `vec2 fb=max(fwidth(b)*.7,vec2(1e-4));c=mix(c,${v(joint.color ?? [.1, .095, .09])},max(hrLine(d.x,${(joint.width ?? .006).toFixed(4)},fb.x),hrLine(d.y,${(joint.width ?? .006).toFixed(4)},fb.y))*.85);` : "c=mix(c,vec3(.10,.095,.09),hrLine(min(d.x,d.y),.006,fw)*.8);"}
       // Old chewing gum, and trench repairs laid in newer bricks.
       c*=1.-.35*step(.986,hrH(floor(s*6.)))*(1.-smoothstep(.02,.045,length(fract(s*6.)-.5)/6.))*near;
-      c=mix(c,c*vec3(1.22,.93,.86),step(.93,hrH(floor(s/vec2(2.6,1.9))+11.))*.8);
+      c=mix(c,c*vec3(1.22,.93,.86),step(${(1 - patch).toFixed(3)},hrH(floor(s/vec2(2.6,1.9))+11.))*${patch ? ".8" : "0."});
       c*=.86+.18*hrV(s*2.3+7.);
       outgoingLight=c*lum0;`, {}, accent ? LINE + "float hrFrom(vec2 p,float x,float z,float X,float Z){vec2 a=p-vec2(x,z),b=vec2(X-x,Z-z);return length(a-b*clamp(dot(a,b)/max(dot(b,b),1e-6),0.,1.));}" : LINE);
     return m;

@@ -28,8 +28,9 @@ test("a tower keeps small cells for its lower floors, and a long thin bar costs 
   const tower=o.bake({parts:[box(30,180,20)],most:4e5}),shed=o.bake({parts:[box(6,8,6)],most:4e5});
   assert(tower.cut>5&&tower.size[1]*tower.cell<40,`${tower.size[1]*tower.cell} m of the tower`);assert.equal(shed.cut,0);
   const bars={position:new Float32Array(quad([0,0,0],[.05,0,0],[.05,170,0],[0,170,0])),index:null,matrices:new Float32Array(Array.from({length:400},(_,i)=>one.with(12,i%20).with(14,i/20|0)).flat())};
-  const from=performance.now();o.bake({parts:[box(12,20,12),bars],most:4e5});
-  assert(performance.now()-from<4000,`${Math.round(performance.now()-from)} ms`);
+  // Against the same block without bars, so that a busy computer does not fail it.
+  const time=parts=>{const from=performance.now();o.bake({parts,most:4e5});return performance.now()-from;},tall=box(12,171,12);
+  const without=time([tall]),within=time([tall,bars]);assert(within<without*12+500,`${Math.round(within)} ms, ${Math.round(without)} without bars`);
 });
 
 test("only entries that ask for it are changed, and batching stays allowed",async()=>{

@@ -212,7 +212,7 @@ r.finish("street");
 | `fade([[x,z],…],{surface,width,out,ends,side,y,closed})` | 會淡出的地面：貼着 `線` 的一邊是實的，向外 `out` 米內溶進底圖，兩端也淡出；`side` 1 在行進方向右邊，-1 在左邊；`closed:true` 繞輪廓一圈。`surface` 是 `asphalt`、`concrete`、`bricks` 或自己的材質；柏油的車轍會跟着路轉彎 |
 | `asphalt({along,tone,lane,wear})` | 舊柏油：車轍、補過的坑、裂縫；`along` 是行車方向；`wear` 由 1（預設，舊橫街）到近 0（新鋪的主幹道），多數大路 0.3 左右 |
 | `concrete({from,to,slab,patch,brush,along,path})` | 混凝土車路，逐板澆成：板與板深淺不一，順橫向掃紋，有縫、裂痕和補過的方角；`slab` 是板的長和闊（米），`patch` 是補過的板的比例。`path:true` 時按 UV 的米數鋪，縫會跟着電車軌轉彎 |
-| `bricks({from,to,size,turn,mix,joint,accent})` | 磚鋪行人路：色差、香口膠、用新磚補過的一塊；`from`、`to` 是線性顏色的範圍，或用 `mix:[[r,g,b,比例],…]` 混幾種磚；`joint:{color,width}` 令磚縫在平視時仍然清楚；`accent:{color,near:[[x,z,X,Z,半徑],…],out}` 在某處外圍鋪另一種磚，`out` 米內逐塊減少 |
+| `bricks({from,to,size,turn,mix,joint,accent,patch})` | 磚鋪行人路：色差、香口膠、用偏紅的新磚補過的一塊塊（`patch` 是比例，灰磚或石板用 0）；`from`、`to` 是線性顏色的範圍，或用 `mix:[[r,g,b,比例],…]` 混幾種磚；`joint:{color,width}` 令磚縫在平視時仍然清楚；`accent:{color,near:[[x,z,X,Z,半徑],…],out}` 在某處外圍鋪另一種磚，`out` 米內逐塊減少 |
 
 地盤邊緣不要硬切：模型的路面、廣場或牆腳停在半空時，用 `fade` 沿邊補一圈，寬 6–9 米已經夠。只補照片看得見或地圖有記錄的路面，不要為了好看加出一條路。
 

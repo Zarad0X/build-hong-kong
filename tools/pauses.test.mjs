@@ -41,6 +41,25 @@ test("shader hooks, methods with a this of their own and one-line helpers stay a
   assert(out.includes("m.onBeforeCompile=s=>{for(")&&out.includes("m.go=function(){for(")&&out.includes("const one=x=>x+1"),out);
 });
 
+test("a function that is sent to a worker as text stays as written",()=>{
+  const body="function bake(list){const each=f=>{for(const x of list)f(x);};let s=0;each(x=>{for(let i=0;i<x;i++)s+=Math.sqrt(i);});return s;}";
+  const out=addPauses(`(()=>{${body}window.go=l=>{const all=[];for(const x of l)all.push(bake(x));return [all,new Worker(\`const bake=\${bake};\`)];};})();`,"t.js");
+  assert(out.count>0&&out.code.includes(body),out.code);
+});
+test("the shade of the corners is worked out by code that runs on its own",async()=>{
+  const code=addPauses(await readFile(path.join(source,"occlusion.js"),"utf8"),"occlusion.js").code,sent=[];
+  const ctx=page("");Object.assign(ctx,{console,Blob:class{constructor(parts){sent.push(parts.join(""));}},URL:{createObjectURL:()=>""},Worker:class{postMessage(){}}});
+  vm.runInContext(code,ctx);
+  const THREE=(await atlasContext()).THREE;ctx.THREE=THREE;
+  const root=new THREE.Group(),material=new THREE.MeshStandardMaterial();root.add(new THREE.Mesh(new THREE.BoxGeometry(4,4,4),material));
+  ctx.HK_OCCLUSION.apply(root,{repaint(){}});
+  root.children[0].material.onBeforeCompile({fragmentShader:"",vertexShader:"",uniforms:{}});
+  const worker=vm.createContext({});let answer;worker.postMessage=r=>{answer=r;};
+  vm.runInContext(sent[0],worker);
+  worker.onmessage({data:{id:1,parts:ctx.HK_OCCLUSION.collect(root),most:1e5}});
+  assert(answer.r.data.length>0);
+});
+
 // The whole atlas is packed this way: each script must still parse, and a real building must come out the same.
 test("every script can be given pauses, and a building made in steps is the building",async()=>{
   const places=await loadRegistry(),files=places.flatMap(place=>[...place.scripts.map,...place.scripts.close]);

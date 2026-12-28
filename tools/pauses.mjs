@@ -68,11 +68,23 @@ export function addPauses(code,name="script"){
   })(tree,null,null,null);
   const meaning=id=>{for(let s=scopeOf.get(id);s;s=s.parent)if(s.names.has(id.name))return s.names.get(id.name);return null;};
 
+  // `${bake}`, bake.toString(), String(bake): what is sent elsewhere as text (occlusion.js gives it to a worker) finds
+  // none of our helpers there, so it and everything in it stays as written.
+  const texts=new Set();
+  const text=e=>{const f=e?.type==="Identifier"&&meaning(e)?.fn;if(f)texts.add(f);};
+  (function look(n){
+    if(n.type==="TemplateLiteral")n.expressions.forEach(text);
+    if(n.type==="CallExpression"&&n.callee.type==="MemberExpression"&&n.callee.property.name==="toString")text(n.callee.object);
+    if(n.type==="CallExpression"&&n.callee.type==="Identifier"&&n.callee.name==="String")text(n.arguments[0]);
+    children(n).forEach(look);
+  })(tree);
+  const sent=f=>{for(let g=f;g;g=own.get(g))if(texts.has(g))return true;return false;};
+
   // ---- Which functions can stop? ----
   const taken=new Map();      // `this`, `arguments`, its own name
   const plain=f=>{
     if(!taken.has(f)){
-      let ok=!f.async;
+      let ok=!f.async&&!sent(f);
       const look=(n,top)=>{
         if(!ok)return;
         if(n.type==="ThisExpression"||n.type==="Super"||n.type==="MetaProperty"||n.type==="Identifier"&&n.name==="arguments")ok=false;

@@ -328,9 +328,10 @@
       model.position.set((here.x-origin.x)/metre,.7+datum*ratio,(here.y-origin.y)/metre);
       model.rotation.y=-T.MathUtils.degToRad(place.heading);
       model.scale.multiplyScalar(ratio);
-      scene.add(model);
       // Nothing in a map model moves after this point, so its meshes can share draw calls.
       const meshes=yield* window.stepsOf(window.batchLandmarkForMap,model,isScenery);
+      // Only now: frames are drawn in between, and the shade in its corners is worked out from what the first one sees.
+      scene.add(model);
       const bounds=new T.Box3();
       for(const mesh of meshes) bounds.expandByObject(mesh);
       const target={place,meshes,bounds,center:bounds.getCenter(vector())};

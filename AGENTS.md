@@ -47,7 +47,7 @@
 | 找資料 | `references`、`outline`、`context`、`aerial`（砌牆之前先看：地圖輪廓常常畫在騎樓裏面那道牆） |
 | 起步 | `new`、`plan` |
 | 和照片比 | `match`（地標）、`street`（街區；`--open` 可以在本機走進去看）、`compare`（單張照片疊合） |
-| 量一座 | `inspect`（`--quick` 約 5 秒）、`detail`、`site`、`flicker`、`gaps`、`budget`、`terrain`、`hybrid`（Blender 件） |
+| 量一座 | `inspect`（`--quick` 約 5 秒）、`detail`、`site`、`flicker`、`gaps`、`budget`、`perf`（整區的速度和份量，可和 `main` 對照）、`terrain`、`hybrid`（Blender 件） |
 | 街區資料 | `ground`、`blocks`、`walkways`、`props` |
 | 交付 | `thumb`、`links`、`ready`、`scope`、`ledger` |
 | 維護 | `pulls`、`fonts`、`studio -- find／notes／review／check`、`build`、`pages:sync` |

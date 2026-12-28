@@ -169,6 +169,8 @@ window.HK_OCCLUSION=(()=>{
       const sky=new T.Data3DTexture(r.sky,...r.skySize);
       sky.format=T.RedFormat;sky.minFilter=sky.magFilter=T.LinearFilter;sky.unpackAlignment=1;sky.needsUpdate=true;
       shade.hkOccDay.value.dispose();shade.hkOccDay.value=sky;
+      // The card has its own copy from then on. The tools may draw one model with several renderers.
+      if(repaint)for(const cells of [t,sky])cells.onUpdate=()=>{cells.image.data=null;};
       root.updateWorldMatrix(true,false);
       shade.hkOccAt.value.makeTranslation(-r.min[0],-r.min[1],-r.min[2]).premultiply(new T.Matrix4().makeScale(1/(x*r.cell),1/(y*r.cell),1/(z*r.cell))).multiply(root.matrixWorld.clone().invert());
       if(!repaint){lit=strength*whole;return;}

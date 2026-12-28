@@ -23,7 +23,7 @@ test("a function gets a form that can stop, and gives the same in one go and in 
     const KINDS={square:n=>{const out=[];for(let i=0;i<n;i++)out.push(i*i);return out;},pair(n){let s=0;for(const k of [n,n])s+=k;return s;}};
     const kit={once:new Map(),keep(key,make){if(!this.once.has(key))this.once.set(key,make());return this.once.get(key);}};
     function sum(list){let s=0;list.forEach((v,i)=>{for(let k=0;k<v;k++)s+=i;});return s;}
-    const pick=(kind,{size=3}={})=>{const make=KINDS[kind];return make(size);};
+    const pick=(kind,{size=3}={})=>{const make=Object.hasOwn(KINDS,kind)&&KINDS[kind];return make(size);};
     window.buildIt=(size)=>{
       const seen=[],early=n=>{for(let i=0;i<9;i++)if(i===n)return i;return -1;};
       for(const kind in KINDS){if(kind==="none")continue;seen.push(pick(kind,{size}));}
@@ -35,6 +35,7 @@ test("a function gets a form that can stop, and gives the same in one go and in 
   const whole=JSON.parse(vm.runInContext("JSON.stringify(buildIt(5))",ctx)),[made,stops]=await stopped(ctx,"stepsOf(buildIt,5)");
   assert.deepEqual(whole,[[0,1,4,9,16],10,4,4,[0,1,3],1225,"none"]);
   assert.deepEqual(made,whole);
+  assert(addPauses("window.f=(o,k)=>{const make=k in o&&o[k];return make(1);};","t.js").code.includes("make.steps"));
   assert(stops>10,`only ${stops} stops`);
 });
 
@@ -60,6 +61,16 @@ test("the shade of the corners is worked out by code that runs on its own",async
   vm.runInContext(sent[0],worker);
   worker.onmessage({data:{parts:ctx.HK_OCCLUSION.collect(root),most:1e5}});
   assert(answer.data.length>0);
+});
+
+test("a small function called in one go runs as written, and a call that can stop does not go through a helper",async()=>{
+  const code=`(()=>{const kit={sum(l){let s=0;for(const x of l)s+=x;return s;},at:n=>{let i=0;while(i<n)i++;return i;}};window.go=(list,other)=>{const out=[];for(const l of list){out.push(kit.sum(l));out.push(other(l.length));}return [out,kit.at(7),kit.sum([4,5])];};})();`;
+  const {code:out}=addPauses(code,"t.js"),ctx=page(code);
+  assert(out.includes(",function(l){let s=0;for(const x of l)s+=x;return s;})")&&out.includes(",n=>{let i=0;while(i<n)i++;return i;})"),out);
+  assert(!out.includes("HK_STEPS.of(")&&!out.includes("stepsOf("),out);
+  const wanted=[[3,2,3,1],7,9];
+  assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(go([[1,2],[3]],n=>n))",ctx)),wanted);
+  assert.deepEqual((await stopped(ctx,"stepsOf(go,[[1,2],[3]],n=>n)"))[0],wanted);
 });
 
 // The whole atlas is packed this way: each script must still parse, and a real building must come out the same.

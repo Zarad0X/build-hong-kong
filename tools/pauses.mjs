@@ -38,6 +38,8 @@ export function addPauses(code,name="script"){
   const tree=parse(code,{ecmaVersion:"latest"}),up=new Map(),own=new Map(),scopeOf=new Map(),fns=[],calls=[];
 
   // ---- Names: which declaration does an identifier mean? ----
+  // KINDS[kind], has(kind)&&KINDS[kind], KINDS[kind]??other
+  const chosen=e=>e?.type==="LogicalExpression"?chosen(e.right)||e.operator!=="&&"&&chosen(e.left):e?.type==="ConditionalExpression"?chosen(e.consequent)||chosen(e.alternate):e?.type==="MemberExpression"&&e.computed;
   const scope=(node,parent)=>({node,parent,names:new Map()});
   const bind=(s,pattern,what)=>{
     if(!pattern)return;
@@ -59,7 +61,7 @@ export function addPauses(code,name="script"){
     }
     if(n.type==="VariableDeclaration"){
       let to=s;if(n.kind==="var")while(to.parent&&!isFn(to.node))to=to.parent;
-      for(const d of n.declarations)bind(to,d.id,n.kind==="const"&&d.id.type==="Identifier"&&d.init&&isFn(d.init)?{fn:d.init}:{param:n.kind==="const"&&d.init?.type==="MemberExpression"&&d.init.computed});   // const make=KINDS[kind]
+      for(const d of n.declarations)bind(to,d.id,n.kind==="const"&&d.id.type==="Identifier"&&d.init&&isFn(d.init)?{fn:d.init}:{param:n.kind==="const"&&chosen(d.init)});   // const make=KINDS[kind]
     }
     if(n.type==="ClassDeclaration")bind(s,n.id,{});
     if(n.type==="CallExpression")calls.push(n);
@@ -143,7 +145,13 @@ export function addPauses(code,name="script"){
     const to=call.callee.type==="Identifier"&&meaning(call.callee)?.fn,name=to&&to.params[call.arguments.indexOf(f)];
     if(name?.type!=="Identifier")return false;
     const at=calls.filter(c=>c.callee.type==="Identifier"&&c.callee.name===name.name&&meaning(c.callee)?.param===to);
-    return at.length>0&&at.every(c=>depth(c)>0||own.get(c)!==to);
+    // Handed on, `page=paint=>sprite(w,h,c=>{…;paint(c);})`, it is called as often as what it is handed on in.
+    const once=c=>{
+      const g=own.get(c);if(depth(c)>0||!g)return false;if(g===to)return true;
+      const p=up.get(g);
+      return p?.type==="CallExpression"&&p.callee.type==="Identifier"&&p.callee!==g&&meaning(p.callee)?.fn&&meaning(p.callee).fn!==to&&!perItem(p,g)&&once(p);
+    };
+    return at.length>0&&!at.some(once);
   };
   const isWindow=f=>{const p=up.get(f);return p?.type==="AssignmentExpression"&&p.operator==="="&&p.right===f&&windowName(p.left)&&!known.test(windowName(p.left));};
   const left=/^on[A-Z]|CacheKey$/;
@@ -214,7 +222,9 @@ export function addPauses(code,name="script"){
     const f=own.get(n),sure=runs(f)&&!(isFn(up.get(n))&&up.get(n).params.includes(n));
     if(isFn(n)&&can.has(n)){
       if(n.type==="FunctionDeclaration")return `function ${n.id.name}(...given){return HK_STEPS.all(${steps(n)}(...given));}function* ${steps(n)}(${params(n)})${body(n)}`;
-      return `window.inSteps(${star(n)})`;
+      // A small one is called at once a hundred thousand times over: for that it stays as written.
+      const plain=code.slice(n.start,n.end);
+      return `window.inSteps(${star(n)}${plain.length<300?`,${up.get(n).method?"function":""}${plain}`:""})`;
     }
     if(n.type==="Property"&&n.method&&can.has(n.value))return `${code.slice(n.key.start,n.key.end)}:${emit(n.value)}`;
     if(n.type==="Program"||n.type==="BlockStatement")return list(n,n.body,n.type==="BlockStatement"&&(isFn(up.get(n))?runs(up.get(n)):sure));
@@ -226,8 +236,13 @@ export function addPauses(code,name="script"){
       if(may&&n.optional){          // k.age?.(): the ChainExpression around it holds nothing else
         const whole=up.get(n).type==="ChainExpression";
         if(whole)return `(${emit(n.callee)}==null?undefined:${may==="name"?`yield* stepsOf(${[n.callee,...n.arguments].map(emit).join(",")})`:`yield* HK_STEPS.of(${member(n)})`})`;
-      }else if(may==="name")return `(yield* stepsOf(${[n.callee,...n.arguments].map(emit).join(",")}))`;
-      else if(may==="member")return `(yield* HK_STEPS.of(${member(n)}))`;
+      }else if(may){
+        // Written out where that is short: going through stepsOf costs more than many of these functions do themselves.
+        const c=n.callee,direct=c.type==="Identifier"||c.type==="MemberExpression"&&!c.computed&&c.object.type==="Identifier";
+        const given=n.arguments.map(emit).join(",");
+        if(direct&&given.length<240&&!/yield|=>|function/.test(given)){const f=code.slice(c.start,c.end);if(c.type==="Identifier"&&can.has(meaning(c)?.fn))return `(yield* ${f}.steps(${given}))`;return `(${f}.steps?yield* ${f}.steps(${given}):${f}(${given}))`;}
+        return may==="name"?`(yield* stepsOf(${emit(c)}${given&&","+given}))`:`(yield* HK_STEPS.of(${[emit(c.object),c.computed?emit(c.property):JSON.stringify(c.property.name)].join(",")}${given&&","+given}))`;
+      }
     }
     // A loop with a single statement gets a look at the clock too.
     if(sure&&isLoop(n)&&n.body.type!=="BlockStatement"&&n.body.type!=="EmptyStatement"&&(depth(n.body)<2||busy(n.body))){

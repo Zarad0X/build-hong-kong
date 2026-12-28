@@ -451,6 +451,12 @@ test("cladding asks for its colours, keeps its programs apart and works on the m
     assert.ok(all[0].userData.mergeable,"the map may merge panes");
     const mixed=compile(clad.tile(std(),{color:"#808080",second:"#404040",share:.3,grout:"#a3a5a2",size:[20,20]})).uniforms;
     assert.equal(mixed.cMix.value.w,.3);assert(mixed.cRib.value.x<.3,"the second colour of a mosaic is kept as a share of the first");
+    // Sunk joints bend the normal before the lights and hand the flat one back; on the map only their shade is kept.
+    const both=m=>{const s={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <normal_fragment_maps>\n#include <opaque_fragment>"};m.onBeforeCompile(s);assert(!/undefined|NaN|\[object/.test(s.fragmentShader));return s;},brick={color:"#97685e",grout:"#7f5148",size:[235,76],joint:5};
+    const flat=clad.tile(std(),brick),sunk=clad.tile(std(),{...brick,relief:3.5}),english=clad.tile(std(),{...brick,relief:3.5,bond:"english"});
+    assert.equal(new Set([flat,sunk,english].map(m=>m.customProgramCacheKey())).size,3);assert.doesNotMatch(both(flat).fragmentShader,/cDeep|cFlat/,"without relief the shader is the old one");
+    for(const m of [sunk,english]){const s=both(m),near=tier==="close";assert.equal(s.uniforms.cDeep.value.x,.0035);assert.equal(s.fragmentShader.includes("cFlat=normal"),near);assert.equal(s.fragmentShader.includes("{normal=cFlat;"),near);}
+    assert.throws(()=>clad.tile(std(),{...brick,relief:-1}),/`relief`/);assert.throws(()=>clad.tile(std(),{...brick,joint:0,relief:3}),/needs a `joint`/);assert.throws(()=>clad.tile(std(),{...brick,bond:"english"}),/`relief` too/);
     assert.throws(()=>clad.glass(std(),{sky:"#b9ccd6"}),/give `town`/);assert.throws(()=>clad.metal(std(),{...c,pitch:3}),/no option "pitch"/);assert.throws(()=>clad.metal(std(),{...c,ribs:{pitch:30,width:34,depth:9}}),/less than the pitch/);
     assert.throws(()=>clad.tile(std(),{color:"#b9b2a4"}),/give `grout`/);assert.throws(()=>clad.glass(all[0],c),/clad already/);
     // The colour asked for is the colour on the screen, after the viewer's film curve.

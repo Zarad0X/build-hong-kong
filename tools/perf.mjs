@@ -5,6 +5,10 @@
 //   npm run perf -- --views central,tst       only these; also a landmark id, or a camera 114.1575,22.283,16.6,40,60
 //   npm run perf -- --rounds 3                the middle one of three (times vary by a tenth from run to run)
 //   npm run perf -- --phone                   390 points wide, sharp, a processor four times slower
+//   npm run perf -- --tour                    two laps through six places, about a minute: does the map stay sound
+//
+// The tour finds what one place cannot: models are given up and built again on the way. It fails when the graphics
+// card refuses a call, when the first place does not look as it did at the start, or when the second lap leaves more behind.
 //
 // scripts hold: lists and objects left once the garbage is gone. Lists already copied into a mesh are to be emptied
 // (list.length=0) when a function that stays, such as onBeforeCompile, was made next to them: it keeps them all alive.
@@ -102,6 +106,45 @@ async function measure(dir,camera,phone){
   }finally{await page.close();await server.close();}
 }
 
+// Six places far enough apart for models to be given up, and the first again.
+const lap=[districts.tst,districts.admiralty,districts["sheung-wan"],"114.1935,22.3420,16.5,0,60","114.1090,22.2470,15.5,0,55",districts.central];
+const noted=`{const P=WebGL2RenderingContext.prototype,{createTexture,deleteTexture}=P,live=new Set();window.HK_TOUR={count:()=>live.size,
+error(){const gl=document.querySelector("canvas.maplibregl-canvas").getContext("webgl2");let first=0,one;while((one=gl.getError())&&one!==37442)first||=one;return first;}};
+P.createTexture=function(){const one=createTexture.call(this);live.add(one);return one;};P.deleteTexture=function(one){live.delete(one);return deleteTexture.call(this,one);};}`;
+// The share of the picture, in per cent, that differs by more than 10 of 255 levels.
+const apart=async(a,b)=>{
+  const [one,two]=await Promise.all([a,b].map(async data=>{const image=new Image();image.src=`data:image/png;base64,${data}`;await image.decode();
+    const {width,height}=image,ink=Object.assign(document.createElement("canvas"),{width,height}).getContext("2d");ink.drawImage(image,0,0);return ink.getImageData(0,0,width,height).data;}));
+  let n=0;for(let i=0;i<one.length;i+=4)if(Math.max(...[0,1,2].map(k=>Math.abs(one[i+k]-two[i+k])))>10)n++;
+  return n/one.length*400;
+};
+async function tour(dir){
+  const server=await serve(dir),page=await openPage({width:1300,height:820}),faults=[];
+  const shot=async()=>{await page.settled(1500,9000);return (await page.send("Page.captureScreenshot",{format:"png"})).data;};
+  const left=async()=>{await page.send("HeapProfiler.collectGarbage");return {textures:await page.evaluate("HK_TOUR.count()"),scripts:(await page.send("Runtime.getHeapUsage")).usedSize/1e6};};
+  try{
+    await page.send("Page.addScriptToEvaluateOnNewDocument",{source:noted});
+    await page.goto(`${server.url}#@${districts.central}`);
+    if(!await page.waitFor(`document.getElementById("map")?.dataset.ready`,60000))throw new Error("The map did not get ready.");
+    await page.sleep(10000);
+    const first=await shot(),laps=[];
+    for(let i=0;i<2;i++){
+      for(const camera of lap){
+        await page.evaluate(`location.hash="#@${camera}"`);await page.sleep(5000);
+        const error=await page.evaluate("HK_TOUR.error()");if(error)faults.push(`lap ${i+1}, ${camera}: the graphics card refused a call (${error})`);
+      }
+      laps.push(await left());
+    }
+    const last=await shot(),share=await page.evaluate(`(${apart})(${JSON.stringify(first)},${JSON.stringify(last)})`);
+    if(share>.1)faults.push(`the first place looks different after the tour: ${share.toFixed(2)}% of the picture`);
+    for(const key of ["textures","scripts"])if(laps[1][key]>laps[0][key]*1.12)faults.push(`${key} grow with every lap: ${laps.map(one=>one[key].toFixed(0)).join(" → ")}`);
+    faults.push(...page.errors.slice(0,3).map(text=>`page error: ${text}`));
+    console.log(`  picture ${share.toFixed(3)}% apart; textures ${laps.map(one=>one.textures).join(" → ")}; scripts hold ${laps.map(one=>one.scripts.toFixed(0)).join(" → ")} MB`);
+    for(const fault of faults)console.log(`  FAIL ${fault}`);
+    return faults.length;
+  }finally{await page.close();await server.close();}
+}
+
 const run=(command,args,cwd)=>{const done=spawnSync(command,args,{cwd,encoding:"utf8",maxBuffer:1<<28});if(done.status!==0)throw new Error(`${command} ${args.join(" ")}\n${done.stderr}`);return done.stdout.trim();};
 async function main(args){
   const value=name=>args.includes(name)?args[args.indexOf(name)+1]:null;
@@ -123,6 +166,10 @@ async function main(args){
       await symlink(path.join(root,"node_modules"),path.join(tree,"node_modules"));
       run("node",["tools/build-site.mjs",path.join(work,"before")],tree);
       versions.unshift([against,path.join(work,"before")]);
+    }
+    if(args.includes("--tour")){
+      for(const [name,dir] of versions){console.log(`\ntour, ${name}`);const faults=await tour(dir);if(name==="now"&&faults)process.exitCode=1;}
+      return;
     }
     let worse=0;
     for(const [name,camera] of cameras){

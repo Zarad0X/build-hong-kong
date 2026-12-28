@@ -870,6 +870,9 @@
       renderingMode:"3d",
       onAdd(host,gl){
         renderer=new T.WebGLRenderer({canvas:host.getCanvas(),context:gl,antialias:true});
+        // Solid things are drawn program by program, and then as three.js would: material by material, the nearest first.
+        const programs=[],programOf=({material})=>programs[material.id]??=renderer.properties.get(material).currentProgram?.id;
+        renderer.setOpaqueSort((a,b)=>a.groupOrder-b.groupOrder||a.renderOrder-b.renderOrder||(programOf(a)??0)-(programOf(b)??0)||a.material.id-b.material.id||a.z-b.z||a.id-b.id);
         renderer.autoClear=false;
         // Asking the graphics card for the log of every shader costs a third of a second. The tools and `npm start` do.
         renderer.debug.checkShaderErrors=!window.HK_PACKED;

@@ -82,7 +82,7 @@
   // The same material under another name, for a mesh that needs something set differently: what is not set here is read
   // from the first, also later. Three.js keeps its programs apart.
   function twin(material,changes){
-    const other=Object.create(material,{uuid:{value:T.MathUtils.generateUUID(),enumerable:true},_listeners:{value:undefined,writable:true,enumerable:true}});
+    const {uuid,id}=new T.Material(),other=Object.create(material,{uuid:{value:uuid,enumerable:true},id:{value:id},_listeners:{value:undefined,writable:true,enumerable:true}});
     for(const key in changes)Object.defineProperty(other,key,{value:changes[key],writable:true,enumerable:true,configurable:true});
     return other;
   }
@@ -235,7 +235,20 @@
   //   - a material worn by single and by instanced meshes is two programs, and each change between them a search for
   //     the right one, so each kind of mesh wears its own twin;
   //   - panes seen from both sides are drawn back first, then front, by changing their material in between. They wear
-  //     two materials instead, one for each side.
+  //     two materials instead, one for each side;
+  //   - where the numbers of a mesh lie on the card is remembered for each geometry. Two instanced meshes with one
+  //     geometry would write it down again for every draw, so each has a description of its own.
+  const taken=new WeakMap();
+  // A second description of the same numbers, which are kept only once.
+  function again(geometry){
+    const other=new T.BufferGeometry();
+    other.setIndex(geometry.index);for(const name in geometry.attributes)other.setAttribute(name,geometry.attributes[name]);
+    if(!geometry.boundingSphere)geometry.computeBoundingSphere();
+    other.boundingSphere=geometry.boundingSphere;other.boundingBox=geometry.boundingBox;other.drawRange=geometry.drawRange;
+    for(const {start,count,materialIndex} of geometry.groups)other.addGroup(start,count,materialIndex);
+    Object.assign(other.userData,geometry.userData);
+    return other;
+  }
   const closet=new WeakMap(),worn=new WeakMap(),halves=new WeakMap();
   const of=mesh=>{const own=worn.get(mesh);return own&&own.as===mesh.material?own.material:mesh.material;};
   function dress(mesh,material=of(mesh)){
@@ -247,16 +260,18 @@
     const kinds=closet.get(material);
     if(!kinds.has(kind))kinds.set(kind,pane?[twin(material,{side:T.BackSide}),twin(material,{side:T.FrontSide})]:kinds.size?twin(material,{}):material);
     mesh.material=kinds.get(kind);worn.set(mesh,{material,as:mesh.material});
-    if(!pane||geometry.userData.halves)return;
-    // Both sides are all of the geometry: a second description of the same numbers, which are kept only once.
-    if(!halves.has(geometry)){
-      const both=new T.BufferGeometry();
-      both.setIndex(geometry.index);for(const name in geometry.attributes)both.setAttribute(name,geometry.attributes[name]);
-      if(!geometry.boundingSphere)geometry.computeBoundingSphere();
-      both.boundingSphere=geometry.boundingSphere;both.boundingBox=geometry.boundingBox;both.drawRange=geometry.drawRange;
-      both.addGroup(0,Infinity,0);both.addGroup(0,Infinity,1);both.userData.halves=true;halves.set(geometry,both);
+    if(pane&&!geometry.userData.halves){
+      // Both sides are all of the geometry.
+      if(!halves.has(geometry)){
+        const both=again(geometry);both.clearGroups();
+        both.addGroup(0,Infinity,0);both.addGroup(0,Infinity,1);both.userData.halves=true;halves.set(geometry,both);
+      }
+      mesh.geometry=halves.get(geometry);
     }
-    mesh.geometry=halves.get(geometry);
+    if(!mesh.isInstancedMesh||geometry.isInstancedBufferGeometry||Object.keys(geometry.morphAttributes).length)return;
+    const user=taken.get(mesh.geometry);
+    if(user&&user!==mesh)mesh.geometry=again(mesh.geometry);
+    taken.set(mesh.geometry,mesh);
   }
   window.HK_WEAR={dress,of,all(model){model.traverse(mesh=>{if(mesh.isMesh)dress(mesh);});}};
 

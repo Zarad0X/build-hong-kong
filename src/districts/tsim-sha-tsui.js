@@ -541,6 +541,8 @@ window.buildTstGround=function(atlas){
       fragmentShader:`varying vec2 p;void main(){
         float f=(1.-smoothstep(452.,612.,abs(p.x)))*(1.-smoothstep(161.,319.,abs(p.y)));
         f*=smoothstep(-85.,-47.,p.y+clamp((p.x-280.)*1.48,0.,278.));
+        // Far out the harbour is the map's own water.
+        f*=smoothstep(2.4,.7,length(fwidth(p)));
         float a=sin(p.y*4.6+sin(p.x*.52+p.y*.9))*cos(p.y*2.1-p.x*.24);
         float rip=pow(abs(a),6.)*(1.-smoothstep(.45,2.5,fwidth(p.y)));
         float haze=.5+.5*sin(p.x*.054+cos(p.y*.044)+p.y*.047);

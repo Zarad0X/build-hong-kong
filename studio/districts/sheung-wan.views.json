@@ -1,0 +1,308 @@
+{
+ "district": "sheung-wan",
+ "measured": {
+  "origin": [
+   59,
+   -55
+  ],
+  "along": [
+   0.9645,
+   0.2641
+  ],
+  "ways": [
+   319674133,
+   526329771,
+   1205891494,
+   151226287,
+   882796880,
+   28069950,
+   322844634,
+   89141490,
+   89141466
+  ],
+  "across": [
+   [
+    -26,
+    null,
+    4.5,
+    -11.5,
+    null,
+    "牆：地政總署建築物記錄；路邊：Esri World Imagery Wayback 衛星圖上黃格路口的南北界，約準至 0.5 米"
+   ],
+   [
+    -8,
+    12.2,
+    4.5,
+    -11.5,
+    -15.3,
+    "牆：地政總署建築物記錄；路邊：Esri World Imagery Wayback 衛星圖上黃格路口的南北界，約準至 0.5 米"
+   ],
+   [
+    10,
+    12.2,
+    4.5,
+    -11.5,
+    -16.9,
+    "牆：地政總署建築物記錄；路邊：Esri World Imagery Wayback 衛星圖上黃格路口的南北界，約準至 0.5 米"
+   ],
+   [
+    30,
+    9.2,
+    4.5,
+    -11.5,
+    -16.7,
+    "牆：地政總署建築物記錄；路邊：Esri World Imagery Wayback 衛星圖上黃格路口的南北界，約準至 0.5 米"
+   ],
+   [
+    50,
+    9.1,
+    4.5,
+    -11.5,
+    -16.5,
+    "牆：地政總署建築物記錄；路邊：Esri World Imagery Wayback 衛星圖上黃格路口的南北界，約準至 0.5 米"
+   ],
+   [
+    72,
+    9.3,
+    4.5,
+    -11.5,
+    null,
+    "牆：地政總署建築物記錄；路邊：Esri World Imagery Wayback 衛星圖上黃格路口的南北界，約準至 0.5 米"
+   ],
+   [
+    95,
+    9.3,
+    4.5,
+    -11.5,
+    null,
+    "牆：地政總署建築物記錄；路邊：Esri World Imagery Wayback 衛星圖上黃格路口的南北界，約準至 0.5 米"
+   ],
+   [
+    118,
+    9.3,
+    4.5,
+    -11.5,
+    -15.8,
+    "牆：地政總署建築物記錄；路邊：Esri World Imagery Wayback 衛星圖上黃格路口的南北界，約準至 0.5 米"
+   ],
+   [
+    139,
+    null,
+    4.5,
+    -11.5,
+    null,
+    "牆：地政總署建築物記錄；路邊：Esri World Imagery Wayback 衛星圖上黃格路口的南北界，約準至 0.5 米"
+   ],
+   [
+    160,
+    9.3,
+    4.5,
+    -11.5,
+    -14.1,
+    "牆：地政總署建築物記錄；路邊：Esri World Imagery Wayback 衛星圖上黃格路口的南北界，約準至 0.5 米"
+   ],
+   [
+    184,
+    null,
+    4.5,
+    -11.5,
+    -14.1,
+    "牆：地政總署建築物記錄；路邊：Esri World Imagery Wayback 衛星圖上黃格路口的南北界，約準至 0.5 米"
+   ],
+   [
+    205,
+    10.2,
+    4.5,
+    -11.5,
+    null,
+    "牆：地政總署建築物記錄；路邊：Esri World Imagery Wayback 衛星圖上黃格路口的南北界，約準至 0.5 米"
+   ],
+   [
+    228,
+    10.5,
+    4.5,
+    -11.5,
+    null,
+    "牆：地政總署建築物記錄；路邊：Esri World Imagery Wayback 衛星圖上黃格路口的南北界，約準至 0.5 米"
+   ],
+   [
+    250,
+    10.8,
+    4.5,
+    -11.5,
+    null,
+    "牆：地政總署建築物記錄；路邊：Esri World Imagery Wayback 衛星圖上黃格路口的南北界，約準至 0.5 米"
+   ],
+   [
+    270,
+    null,
+    4.5,
+    -11.5,
+    null,
+    "牆：地政總署建築物記錄；路邊：Esri World Imagery Wayback 衛星圖上黃格路口的南北界，約準至 0.5 米"
+   ]
+  ]
+ },
+ "views": {
+  "干諾道西望向海怡商業一帶": {
+   "eye": [
+    -188.3,
+    13.1,
+    -227.3
+   ],
+   "to": [
+    -195.3,
+    29.3,
+    -203.1
+   ],
+   "fov": 74.2,
+   "file": "A24.jpg",
+   "date": "2024-06-30",
+   "page": "https://commons.wikimedia.org/wiki/File:HK_SYP_Sai_Ying_Pun_bus_view_%E5%B9%B2%E8%AB%BE%E9%81%93%E8%A5%BF_Connaught_Road_West_buildings_facades_June_2024_R12S_06.jpg"
+  },
+  "干諾道西望向維德商業大廈": {
+   "eye": [
+    -107.7,
+    15.4,
+    -217.5
+   ],
+   "to": [
+    -111.3,
+    27.1,
+    -190.1
+   ],
+   "fov": 72.8,
+   "file": "A26.jpg",
+   "date": "2024-06-30",
+   "page": "https://commons.wikimedia.org/wiki/File:HK_SYP_Sai_Ying_Pun_bus_view_%E5%B9%B2%E8%AB%BE%E9%81%93%E8%A5%BF_Connaught_Road_West_buildings_facades_June_2024_R12S_08.jpg"
+  },
+  "干諾道中轉角的珠江船務大廈": {
+   "eye": [
+    118.1,
+    4.1,
+    -118.3
+   ],
+   "to": [
+    141,
+    13.5,
+    -87.6
+   ],
+   "fov": 69.4,
+   "file": "A28.jpg",
+   "date": "2024-04-06",
+   "page": "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Connaught_Road_Central_tram_tour_view_April_2024_R12S_07.jpg"
+  },
+  "德輔道中望向招商局廣場": {
+   "eye": [
+    82.6,
+    2,
+    -32.4
+   ],
+   "to": [
+    80.9,
+    21.6,
+    -67
+   ],
+   "fov": 80,
+   "file": "B07.jpg",
+   "date": "2026-03-06",
+   "page": "https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Des_Voeux_Road_Central_tram_stop_Guangdong_Investment_Tower_March_2026_N13P_02.jpg"
+  },
+  "東慶里天橋側面": {
+   "eye": [
+    -113.5,
+    3.7,
+    -177
+   ],
+   "to": [
+    -131,
+    6.6,
+    -169.5
+   ],
+   "fov": 67,
+   "file": "W00.jpg",
+   "date": "2020-02-29",
+   "page": "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%B9%B2%E8%AB%BE%E9%81%93%E8%A5%BF_Connaught_Road_West_footbridge_February_2020_SS2_03.jpg"
+  },
+  "皇后大道中的中遠大廈平台": {
+   "eye": [
+    288,
+    1.9,
+    160.5
+   ],
+   "to": [
+    273.2,
+    10.2,
+    135.8
+   ],
+   "fov": 69.4,
+   "file": "D12.jpg",
+   "date": "2024-09-26",
+   "page": "https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Bonham_Strand_Queen's_Road_Central_COSCO_Tower_September_2024_R12S_02.jpg"
+  },
+  "荷李活道中心": {
+   "eye": [
+    -248,
+    2.2,
+    98.8
+   ],
+   "to": [
+    -210.3,
+    15.5,
+    97.3
+   ],
+   "fov": 69.4,
+   "file": "C04.jpg",
+   "date": "2025-05-05",
+   "page": "https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93_190_Hollywood_Road_green_facade_Hollywood_Building_n_Possession_Street_May_2025_R12S_02.jpg"
+  },
+  "皇后大道西的雅賢中心": {
+   "eye": [
+    -122,
+    1.7,
+    30
+   ],
+   "to": [
+    -176,
+    29,
+    25
+   ],
+   "fov": 56,
+   "file": "N07.jpg",
+   "date": "2025-08-09",
+   "page": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_Queen's_Road_Central_Possession_Street_Arion_Commercial_Centre_facade_August_2025_N13P_09.jpg"
+  },
+  "德輔道西的京都商業中心": {
+   "eye": [
+    -313.3,
+    1.9,
+    -151.0
+   ],
+   "to": [
+    -298.8,
+    21.1,
+    -121
+   ],
+   "fov": 55,
+   "file": "C26.jpg",
+   "date": "2022-10-08",
+   "page": "https://commons.wikimedia.org/wiki/File:HK_SYP_%E8%A5%BF%E7%87%9F%E7%9B%A4_Sai_Ying_Pun_%E5%BE%B7%E8%BC%94%E9%81%93%E8%A5%BF_Des_Voeux_Road_West_Kingdom_Power_Commercial_Building_n_Queen_Street_October_2022_Px3_02.jpg"
+  },
+  "摩利臣街天橋樓梯": {
+   "eye": [
+    10.5,
+    7.3,
+    -146.2
+   ],
+   "to": [
+    1,
+    1.5,
+    -149
+   ],
+   "fov": 67,
+   "file": "W03.jpg",
+   "date": "2022-11-06",
+   "page": "https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_%E5%B9%B2%E8%AB%BE%E9%81%93%E8%A5%BF_Connaught_Road_West_footbridge_stairs_November_2022_Px3.jpg"
+  }
+ }
+}

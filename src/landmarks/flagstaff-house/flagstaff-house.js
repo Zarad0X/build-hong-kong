@@ -21,7 +21,7 @@ window.buildFlagstaffHouse=detail=>{
   const graniteCol=mat(0xaba08c,.90,.02);
   const northStoneMat=mat(0xb8b3a8,.88,.02);
   const darkWood=mat(0x28201a,.66,.05);
-  const woodArch=mat(0x523927,.62,.05);
+  const woodArch=mat(0x523927,.88,.01);
   const doorTimber=mat(0x462d1e,.54,.06);
   const warmTimber=mat(0x5d3920,.58,.05);
   const louverWhite=mat(0xe0dbd0,.84,.02);
@@ -48,6 +48,7 @@ window.buildFlagstaffHouse=detail=>{
   const skylightGlass=glass("skylight",0x587282,.28,8,2.2);
   const innerDark=mat(0x1b2024,.94,.02);
   const ksLobbyWarm=mat(0xe6c388,.84,.02,{emissive:0x9c6220,emissiveIntensity:.72});
+  const ksUpperBack=mat(0x3a2e22,.90,.02,{emissive:0x3b240c,emissiveIntensity:.22});
   const warmGlow=mat(0xf2d494,.42,0,{emissive:0xeeb858,emissiveIntensity:.58});
   const nightGlowHi=mat(0xf7d894,.38,0,{emissive:0xffbe55,emissiveIntensity:0.0});
   const nightGlowLo=mat(0xd8b878,.42,0,{emissive:0xd49642,emissiveIntensity:0.0});
@@ -56,8 +57,10 @@ window.buildFlagstaffHouse=detail=>{
   skylightGlass.transparent=true;skylightGlass.opacity=0.62;skylightGlass.depthWrite=false;
 
   // Calibrated vertical elevations (metres above South forecourt paving Y = 0.00):
-  // Outer flat veranda deck at Y.eaves + 0.06 (11.21) inside raised parapet (11.60);
-  // Inset double-ridge tile roof sits lower (11.26..12.62) so street-level views hide tiles behind parapet (52.jpg, 40.jpg)!
+  // Measured directly on 40.jpg (Flagstaff_House_2015_2_straighten.jpg): narrow white cornice above 1/F louvers
+  // (0.42 m) directly topped by the dark brown roof gutter at Y.eaves = 10.56 (ZERO tall blank parapet band!).
+  // Wide flat pale-white perimeter veranda roof deck sits tucked flush inside the dark gutter rim (52.jpg);
+  // inset double-ridge tile roof sits lower (10.50..11.72) so street-level views hide tiles behind the gutter!
   const Y={
     deck:0.28,
     plinthTop:0.96,
@@ -65,9 +68,9 @@ window.buildFlagstaffHouse=detail=>{
     f1Floor:5.82,
     balTop:6.94,
     f1Soffit:9.88,
-    eaves:11.15,
-    parapet:11.60,
-    ridge:12.62
+    eaves:10.56,
+    parapet:10.60,
+    ridge:11.72
   };
 
   // Main Flagstaff House OSM footprint (way/42255475): 34.47 m × 23.00 m
@@ -161,9 +164,9 @@ window.buildFlagstaffHouse=detail=>{
     }
   }
 
-  // Helper: 1/F horizontal white timber louver transom frieze (3 framed panels with GLSL slats)
+  // Helper: 1/F horizontal white timber louver transom frieze (3 framed panels with GLSL slats, measured ~0.84 m on 40.jpg)
   function transomLouvers(parent,e,u,span){
-    const y0=Y.f1Soffit-0.96,y1=Y.f1Soffit-0.02,h=y1-y0,yc=(y0+y1)/2;
+    const y0=Y.f1Soffit-0.86,y1=Y.f1Soffit-0.02,h=y1-y0,yc=(y0+y1)/2;
     e.panel(parent,transomLouverMat,u,yc,0.0,span-0.04,h-0.04,0.06);
     e.panel(parent,trim,u,y0+0.035,0.0,span,0.07,0.14);
     e.panel(parent,trim,u,y1-0.035,0.0,span,0.07,0.14);
@@ -174,7 +177,7 @@ window.buildFlagstaffHouse=detail=>{
 
   // Helper: West & East 1/F enclosed veranda screens — 3 vertical dark-wood frames holding BRIGHT WHITE horizontal louvers (58.jpg, 11.jpg!)
   function enclosedLouverBay(parent,e,u,span){
-    const y0=Y.balTop+0.02,y1=Y.f1Soffit-0.96,h=y1-y0,yc=(y0+y1)/2;
+    const y0=Y.balTop+0.02,y1=Y.f1Soffit-0.86,h=y1-y0,yc=(y0+y1)/2;
     const bh=Y.balTop-Y.f1Floor;
     e.panel(parent,trim,u,Y.f1Floor+bh/2,0.0,span,bh,0.22);
     e.panel(parent,trim,u,Y.balTop-0.04,0.0,span+0.08,0.10,0.34);
@@ -264,48 +267,54 @@ window.buildFlagstaffHouse=detail=>{
   // Solid core behind recessed entrance vestibule (back at coreZ1 - 2.78) + upper spandrel wall above arch
   box(body,stucco,entCX,(Y.deck+Y.f1Floor)/2,(mainZ0+coreZ1-2.78)/2,entHalfW*2,Y.f1Floor-Y.deck,mainD-2.78);
   box(body,stucco,entCX,(Y.deck+4.46+Y.f1Floor)/2,coreZ1-1.39,entHalfW*2,Y.f1Floor-(Y.deck+4.46),2.78);
-  box(body,stucco,coreXC,(Y.f1Floor+Y.eaves)/2,mainZC,coreW,Y.eaves-Y.f1Floor,mainD);
+  box(body,stucco,coreXC,(Y.f1Floor+Y.eaves-0.08)/2,mainZC,coreW,Y.eaves-0.08-Y.f1Floor,mainD);
 
-  // NW & NE protruding 2-bay North wings
+  // NW & NE protruding 2-bay North wings (top tucked 8 cm below flatRoofDeck to avoid coplanar roof flicker)
   const wingD=nWallZ-coreZ0,wingZC=(coreZ0+nWallZ)/2;
-  box(body,stucco,coreX0+nWingW/2,(Y.deck+Y.eaves)/2,wingZC,nWingW,Y.eaves-Y.deck,wingD);
-  box(body,stucco,coreX1-nWingW/2,(Y.deck+Y.eaves)/2,wingZC,nWingW,Y.eaves-Y.deck,wingD);
+  box(body,stucco,coreX0+nWingW/2,(Y.deck+Y.eaves-0.08)/2,wingZC,nWingW,Y.eaves-0.08-Y.deck,wingD);
+  box(body,stucco,coreX1-nWingW/2,(Y.deck+Y.eaves-0.08)/2,wingZC,nWingW,Y.eaves-0.08-Y.deck,wingD);
 
   // (c) Veranda floor slabs, entablatures, cornices & dark brown gutter fascias
-  box(body,trim,MX,(Y.gfSoffit+Y.f1Floor-0.18)/2,Z1-verS/2,W,Y.f1Floor-0.18-Y.gfSoffit,verS+0.16);
+  //     Veranda trim soffit slabs stop cleanly behind outer stucco architraves (ZERO coplanar overlap!)
+  box(body,trim,MX,(Y.gfSoffit+Y.f1Floor-0.18)/2,Z1-verS/2-0.14,W-0.30,Y.f1Floor-0.18-Y.gfSoffit,verS-0.04);
   box(body,stucco,MX,Y.gfSoffit+0.36,Z1+0.02,W+0.20,0.72,0.30);
   box(body,trim,MX,Y.f1Floor-0.22,Z1+0.10,W+0.36,0.16,0.44);
   box(body,fasciaDark,MX,Y.f1Floor-0.06,Z1+0.16,W+0.44,0.18,0.52);
   for(const [sx,vx,vd] of [[-1,X0+verW/2,verW],[1,X1-verE/2,verE]]){
     const ex=sx<0?X0:X1;
-    box(body,trim,vx,(Y.gfSoffit+Y.f1Floor-0.18)/2,MZ,vd+0.16,Y.f1Floor-0.18-Y.gfSoffit,D);
+    box(body,trim,vx-sx*0.14,(Y.gfSoffit+Y.f1Floor-0.18)/2,MZ,vd-0.04,Y.f1Floor-0.18-Y.gfSoffit,D-0.30);
     box(body,stucco,ex+sx*0.02,Y.gfSoffit+0.36,MZ,0.30,0.72,D+0.20);
     box(body,trim,ex+sx*0.10,Y.f1Floor-0.22,MZ,0.44,0.16,D+0.36);
     box(body,fasciaDark,ex+sx*0.16,Y.f1Floor-0.06,MZ,0.52,0.18,D+0.44);
   }
-  box(body,trim,MX,(Y.gfSoffit+Y.f1Floor-0.14)/2,(Z0+nWallZ)/2,nRecX1-nRecX0+0.2,Y.f1Floor-0.14-Y.gfSoffit,nWallZ-Z0);
+  box(body,trim,MX,(Y.gfSoffit+Y.f1Floor-0.14)/2,(Z0+0.14+nWallZ)/2,nRecX1-nRecX0-0.08,Y.f1Floor-0.14-Y.gfSoffit,nWallZ-Z0-0.14);
   box(body,trim,MX,Y.f1Floor-0.20,Z0-0.06,W+0.36,0.18,0.36);
   box(body,fasciaDark,MX,Y.f1Floor-0.05,Z0+0.18,nRecX1-nRecX0+0.3,0.16,0.52);
   for(const wx of [coreX0+nWingW/2,coreX1-nWingW/2]){
     box(body,trim,wx,Y.f1Floor-0.14,Z0-0.10,nWingW+0.16,0.22,0.26);
   }
 
-  // Upper roof entablature, projecting classical cornice, dark drip fascia, RAISED PARAPET & WIDE FLAT WHITE PERIMETER VERANDA ROOF DECK (52.jpg!)
-  const entH=Y.eaves-Y.f1Soffit;
-  box(roof,stucco,MX,Y.f1Soffit+entH*0.38,Z1-verS/2,W,entH*0.76,verS+0.16);
-  box(roof,stucco,X0+verW/2,Y.f1Soffit+entH*0.38,MZ,verW+0.16,entH*0.76,D);
-  box(roof,stucco,X1-verE/2,Y.f1Soffit+entH*0.38,MZ,verE+0.16,entH*0.76,D);
-  box(roof,stucco,MX,Y.f1Soffit+entH*0.38,(Z0+nWallZ)/2,W,entH*0.76,nWallZ-Z0+0.1);
-  box(roof,trim,MX,Y.eaves-0.36,MZ,W+0.44,0.20,D+0.44);
-  box(roof,trim,MX,Y.eaves-0.18,MZ,W+0.68,0.18,D+0.68);
-  box(roof,fasciaDark,MX,Y.eaves-0.02,MZ,W+0.78,0.18,D+0.78);
-  // Crisp raised white parapet walls & coping around outer veranda perimeter (52.jpg, 40.jpg!)
-  box(roof,trim,MX,Y.parapet-0.20,Z1-0.22,W-0.06,0.44,0.44);
-  box(roof,trim,MX,Y.parapet-0.20,Z0+0.22,W-0.06,0.44,0.44);
-  box(roof,trim,X0+0.22,Y.parapet-0.20,MZ,0.44,0.44,D-0.06);
-  box(roof,trim,X1-0.22,Y.parapet-0.20,MZ,0.44,0.44,D-0.06);
-  // WIDE FLAT WHITE / PALE-GREY VERANDA PERIMETER ROOF DECK inside the parapet (52.jpg!)
-  box(roof,flatRoofDeck,MX,Y.eaves+0.06,MZ,W-0.56,0.14,D-0.56);
+  // Narrow upper entablature above 1/F louvers (0.42 m slim white architrave + stepped cornice, measured on 40.jpg!)
+  // directly topped by the dark brown roof gutter at the top facade edge; wide flat pale-white veranda roof deck sits flush inside (52.jpg!)
+  box(roof,stucco,MX,Y.f1Soffit+0.19,Z1-verS/2,W,0.38,verS+0.16);
+  box(roof,stucco,X0+verW/2,Y.f1Soffit+0.19,MZ,verW+0.16,0.38,D);
+  box(roof,stucco,X1-verE/2,Y.f1Soffit+0.19,MZ,verE+0.16,0.38,D);
+  box(roof,stucco,MX,Y.f1Soffit+0.19,(Z0+nWallZ)/2,W,0.38,nWallZ-Z0+0.1);
+  box(roof,trim,MX,Y.f1Soffit+0.34,MZ,W+0.36,0.12,D+0.36);
+  box(roof,trim,MX,Y.f1Soffit+0.44,MZ,W+0.58,0.12,D+0.58);
+  // Dark brown overhanging roof gutter & fascia ONLY along the 4 OUTER PERIMETER EDGES (never covering the flat white roof deck! 40.jpg + 52.jpg!)
+  const gRim=0.40;
+  box(roof,fasciaDark,MX,Y.eaves-0.02,Z1+0.16,W+0.70,0.22,gRim);
+  box(roof,fasciaDark,MX,Y.eaves-0.02,Z0-0.16,W+0.70,0.22,gRim);
+  box(roof,fasciaDark,X0-0.16,Y.eaves-0.02,MZ,gRim,0.22,D+0.70);
+  box(roof,fasciaDark,X1+0.16,Y.eaves-0.02,MZ,gRim,0.22,D+0.70);
+  // Crisp white interior parapet curb tucked FLUSH inside the dark outer gutter (bright white frame in 52.jpg aerial, hidden behind gutter from street!)
+  box(roof,trim,MX,Y.eaves-0.02,Z1-0.22,W-0.08,0.18,0.38);
+  box(roof,trim,MX,Y.eaves-0.02,Z0+0.22,W-0.08,0.18,0.38);
+  box(roof,trim,X0+0.22,Y.eaves-0.02,MZ,0.38,0.18,D-0.08);
+  box(roof,trim,X1-0.22,Y.eaves-0.02,MZ,0.38,0.18,D-0.08);
+  // WIDE FLAT WHITE / PALE-GREY VERANDA PERIMETER ROOF DECK inside the gutter rim (clearly visible bright pale white in 52.jpg!)
+  box(roof,flatRoofDeck,MX,Y.eaves-0.08,MZ,W-0.44,0.16,D-0.44);
 
   // (d) SOUTH FACADE — EXACT 11 BAYS (12 COLUMNS), MAIN DARK-TIMBER ARCHED ENTRANCE IN BAY 6 (11.jpg, 44.jpg, 46.jpg, 40.jpg!)
   const southWallEdge=edge([X0,coreZ1],[X1,coreZ1]);
@@ -425,20 +434,20 @@ window.buildFlagstaffHouse=detail=>{
   //     Strictly inset over inner core -> wide flat white veranda roof deck wraps all 4 sides!
   const rx0=coreX0+0.25,rx1=coreX1-0.25,rz0=Z0+3.10,rz1=coreZ1;
   const rMidZ=(rz0+rz1)/2;
-  // Subtle white roof curb ring supporting the inset double-ridge pitched roof
-  box(roof,trim,(rx0+rx1)/2,Y.eaves+0.15,rMidZ,rx1-rx0+0.22,0.16,rz1-rz0+0.22);
-  hippedRoof(roof,rx0,rx1,rz0,rMidZ,Y.eaves+0.14,Y.ridge,terracotta,ridgeCream,3.9,null);
-  hippedRoof(roof,rx0,rx1,rMidZ,rz1,Y.eaves+0.14,Y.ridge,terracotta,ridgeCream,3.9,null);
+  // Subtle white roof curb ring supporting the inset double-ridge pitched roof (proud by 5 cm of flatRoofDeck)
+  box(roof,trim,(rx0+rx1)/2,Y.eaves-0.03,rMidZ,rx1-rx0+0.22,0.16,rz1-rz0+0.22);
+  hippedRoof(roof,rx0,rx1,rz0,rMidZ,Y.eaves-0.06,Y.ridge,terracotta,ridgeCream,3.9,null);
+  hippedRoof(roof,rx0,rx1,rMidZ,rz1,Y.eaves-0.06,Y.ridge,terracotta,ridgeCream,3.9,null);
   const crX=2.20,crW=1.55;
-  face(roof,terracotta,[crX,Y.ridge,rz0+(rMidZ-rz0)/2],[crX,Y.ridge,rMidZ+(rz1-rMidZ)/2],[crX-crW,Y.eaves+0.14,rMidZ]);
-  face(roof,terracotta,[crX,Y.ridge,rMidZ+(rz1-rMidZ)/2],[crX,Y.ridge,rz0+(rMidZ-rz0)/2],[crX+crW,Y.eaves+0.14,rMidZ]);
+  face(roof,terracotta,[crX,Y.ridge,rz0+(rMidZ-rz0)/2],[crX,Y.ridge,rMidZ+(rz1-rMidZ)/2],[crX-crW,Y.eaves-0.06,rMidZ]);
+  face(roof,terracotta,[crX,Y.ridge,rMidZ+(rz1-rMidZ)/2],[crX,Y.ridge,rz0+(rMidZ-rz0)/2],[crX+crW,Y.eaves-0.06,rMidZ]);
   beam(roof,ridgeCream,[crX,Y.ridge+0.01,rz0+(rMidZ-rz0)/2],[crX,Y.ridge+0.01,rMidZ+(rz1-rMidZ)/2],0.18,0.16);
-  // 4 tall sculptural neoclassical stucco chimneys rising cleanly ~2.9 m above parapet (40.jpg, 52.jpg!)
+  // 4 tall sculptural neoclassical stucco chimneys rising cleanly ~2.8 m above the dark gutter (40.jpg, 52.jpg!)
   const chimneyPos=[
-    [-11.8,Y.eaves+0.30,-18.75],
-    [  3.6,Y.eaves+0.30,-18.75],
-    [ -9.4,Y.eaves+0.30,-10.35],
-    [  3.4,Y.eaves+0.30,-10.35]
+    [-11.8,Y.eaves-0.16,-18.75],
+    [  3.6,Y.eaves-0.16,-18.75],
+    [ -9.4,Y.eaves-0.16,-10.35],
+    [  3.4,Y.eaves-0.16,-10.35]
   ];
   if(fine) fine.addChimneys(chimneyPos);
   else{
@@ -459,9 +468,11 @@ window.buildFlagstaffHouse=detail=>{
   box(base,northStoneMat,cwX1+0.24,0.03,cwZC,0.42,0.06,cwL);
   hippedRoof(roof,cwX0-0.45,cwX1+0.45,cwZ0-0.25,cwZ1+0.35,3.06,4.22,terracotta,ridgeTerra,null,1.8);
   const cwWestE=edge([cwX0,cwZ0],[cwX0,cwZ1]);
-  // Narrow white service door right beside wheelchair ramp (40.jpg!)
-  cwWestE.panel(body,darkWood,-cwL/2+1.65,1.20,0.02,0.98,2.38,0.06);
-  cwWestE.panel(body,trim,-cwL/2+1.65,1.20,0.04,0.88,2.28,0.05);
+  // Narrow white service door right beside wheelchair ramp (40.jpg!) — perimeter dark frame, zero backing overlap
+  cwWestE.panel(body,trim,-cwL/2+1.65,1.20,0.035,0.88,2.28,0.05);
+  cwWestE.panel(body,darkWood,-cwL/2+1.65-0.465,1.20,0.04,0.055,2.38,0.07);
+  cwWestE.panel(body,darkWood,-cwL/2+1.65+0.465,1.20,0.04,0.055,2.38,0.07);
+  cwWestE.panel(body,darkWood,-cwL/2+1.65,2.365,0.04,0.985,0.055,0.07);
   // Tall vertical rectangular recessed white louver windows along Corridor West wall (40.jpg, 11.jpg — crisp white slats inside slim dark frame!)
   for(const zWin of [1.4,5.4,10.0,14.8,19.6,24.4]){
     const u=zWin-cwZC;
@@ -482,8 +493,11 @@ window.buildFlagstaffHouse=detail=>{
   hippedRoof(roof,7.40,16.25,6.65,14.25,3.06,4.42,terracotta,ridgeTerra,2.6,null);
   const twEastE=edge([15.8,13.8],[15.8,7.1]);
   for(const u of [-1.6,1.6]){
-    twEastE.panel(body,darkWood,u,1.86,0.03,0.92,1.38,0.07);
-    twEastE.panel(body,louverWhite,u,1.86,0.05,0.80,1.26,0.035);
+    twEastE.panel(body,louverWhite,u,1.86,0.040,0.80,1.26,0.035);
+    twEastE.panel(body,darkWood,u-0.43,1.86,0.045,0.06,1.38,0.07);
+    twEastE.panel(body,darkWood,u+0.43,1.86,0.045,0.06,1.38,0.07);
+    twEastE.panel(body,darkWood,u,2.52,0.045,0.92,0.06,0.07);
+    twEastE.panel(body,darkWood,u,1.20,0.045,0.92,0.06,0.07);
     twEastE.panel(body,trim,u,1.14,0.08,1.04,0.08,0.16);
   }
 
@@ -494,7 +508,7 @@ window.buildFlagstaffHouse=detail=>{
   const pvCoreXC=(pvCoreX0+pvX1)/2,pvCoreZC=(pvZ0+pvCoreZ1)/2;
   // Near-flush pale warm-grey concrete veranda slab meeting brick paving seamlessly (NO thick dark stepped plinth!)
   box(base,northStoneMat,(pvX0+pvX1)/2,0.028,(pvZ0+pvZ1)/2,pvX1-pvX0+0.3,0.056,pvZ1-pvZ0+0.3);
-  box(body,stucco,pvCoreXC,1.84,pvCoreZC,pvCoreW,3.68,pvCoreD);
+  box(body,stucco,pvCoreXC,1.79,pvCoreZC,pvCoreW,3.58,pvCoreD);
   // Subtle stucco plinth skirting on East & North rear walls of Pavilion (Finding #15!)
   box(base,stuccoShade,pvX1+0.03,0.19,pvCoreZC,0.08,0.38,pvCoreD);
   box(body,trim,pvCoreXC,3.62,pvCoreZC,pvCoreW+0.24,0.14,pvCoreD+0.24);
@@ -524,12 +538,14 @@ window.buildFlagstaffHouse=detail=>{
   const pvSouthE=edge([pvCoreX0,pvCoreZ1],[pvX1,pvCoreZ1]);
   // West wall: 3 deep-framed white-louvered windows + SW corner recessed WHITE PANELED COLONIAL DOOR (13.jpg, 42.jpg!)
   for(const wu of [-3.3,-1.2,0.9]) frenchWin(body,pvWestE,wu,0.72,1.12,1.76,0.0,false,false);
-  pvWestE.panel(body,darkWood,3.1,1.28,0.025,1.24,2.42,0.08);
-  pvWestE.panel(body,trim,3.1,1.26,0.050,1.08,2.30,0.055);
+  pvWestE.panel(body,trim,3.1,1.26,0.040,1.08,2.30,0.050);
+  pvWestE.panel(body,darkWood,3.1-0.58,1.28,0.045,0.08,2.42,0.08);
+  pvWestE.panel(body,darkWood,3.1+0.58,1.28,0.045,0.08,2.42,0.08);
+  pvWestE.panel(body,darkWood,3.1,2.45,0.045,1.24,0.08,0.08);
   if(!far){
     // Crisp recessed door panels & stile relief on white colonial corner door (13.jpg!)
-    pvWestE.panel(body,stuccoShade,3.1,1.72,0.072,0.72,0.88,0.02);
-    pvWestE.panel(body,stuccoShade,3.1,0.74,0.072,0.72,0.76,0.02);
+    pvWestE.panel(body,stuccoShade,3.1,1.72,0.092,0.72,0.88,0.014);
+    pvWestE.panel(body,stuccoShade,3.1,0.74,0.092,0.72,0.76,0.014);
   }
   // South wall: 3 deep-framed white-louvered windows centered across the 3 compact SW bays (13.jpg, 53.jpg!)
   for(const su of [-3.4,0.1,3.5]) frenchWin(body,pvSouthE,su,0.72,1.12,1.76,0.0,false,false);
@@ -538,7 +554,7 @@ window.buildFlagstaffHouse=detail=>{
   // 3. THE K.S. LO GALLERY (羅桂祥茶藝館, OSM way/114734096; 12.jpg, 41.jpg, 53.jpg, 56.jpg — Finding #5 & #7!)
   // ============================================================================
   const ksH=9.85,ksF1=4.55;
-  ksEdge.panel(body,stucco,0,ksH/2,-ksDepth/2,ksEdge.w,ksH,ksDepth);
+  ksEdge.panel(body,stucco,0,(ksH-0.12)/2,-ksDepth/2,ksEdge.w,ksH-0.12,ksDepth);
   // Bold 2-stepped projecting horizontal stringcourses & upper classical cornices wrapping the entire gallery (12.jpg, 56.jpg!)
   ksEdge.panel(body,trim,0,ksF1-0.08,-ksDepth/2,ksEdge.w+0.36,0.18,ksDepth+0.36);
   ksEdge.panel(body,trim,0,ksF1+0.08,-ksDepth/2,ksEdge.w+0.56,0.20,ksDepth+0.56);
@@ -553,9 +569,9 @@ window.buildFlagstaffHouse=detail=>{
 
   // Central projecting neoclassical portico with bold stepped mouldings (12.jpg, 41.jpg, 56.jpg)
   const pW=5.20,pD=1.20;
-  ksEdge.panel(body,stucco,-1.88,ksF1/2,pD/2,1.44,ksF1,pD);
-  ksEdge.panel(body,stucco, 1.88,ksF1/2,pD/2,1.44,ksF1,pD);
-  ksEdge.panel(body,stucco, 0.0, 3.88,  pD/2,pW,1.36,pD);
+  ksEdge.panel(body,stucco,-1.88,(ksF1-0.08)/2,pD/2,1.44,ksF1-0.08,pD);
+  ksEdge.panel(body,stucco, 1.88,(ksF1-0.08)/2,pD/2,1.44,ksF1-0.08,pD);
+  ksEdge.panel(body,stucco, 0.0, 3.84,  pD/2,pW,1.28,pD);
   ksEdge.panel(body,trim,0,3.46,pD+0.36,3.55,0.24,0.86);
   ksEdge.panel(body,trim,0,ksF1-0.06,pD/2+0.12,pW+0.38,0.18,pD+0.38);
   ksEdge.panel(body,trim,0,ksF1+0.10,pD/2+0.18,pW+0.62,0.22,pD+0.54);
@@ -588,17 +604,16 @@ window.buildFlagstaffHouse=detail=>{
   ksEdge.panel(body,stucco,0,ksH-0.78,pD/2,pW+0.16,1.52,pD+0.12);
   ksEdge.panel(body,trim,0,ksH-0.58,pD/2+0.18,pW+0.64,0.26,pD+0.52);
   ksEdge.panel(body,trim,0,ksH-0.08,pD/2+0.10,pW+0.36,0.26,pD+0.34);
-  // Rectangular lower half + seamless semicircular upper half backed with solid dark interior (ZERO pale-grey gap!)
-  ksEdge.panel(body,innerDark,0,6.32,0.015,1.90,2.24,0.08);
-  ksEdge.panel(body,ksLobbyWarm,0,6.32,0.030,1.72,2.08,0.02);
-  ksEdge.panel(body,winGlass,0,6.32,0.075,1.76,2.14,0.025);
+  // Rectangular lower half + seamless semicircular upper half backed with unified warm-dark interior (12.jpg, 56.jpg — ZERO split, ZERO flicker!)
+  ksEdge.panel(body,ksUpperBack,0,6.32,0.025,1.88,2.22,0.03);
+  ksEdge.panel(body,winGlass,0,6.32,0.075,1.76,2.14,0.020);
   ksEdge.panel(body,darkWood,-0.92,6.32,0.08,0.09,2.22,0.10);
   ksEdge.panel(body,darkWood, 0.92,6.32,0.08,0.09,2.22,0.10);
   ksEdge.panel(body,darkWood, 0.00,5.24,0.08,1.92,0.09,0.10);
   ksEdge.panel(body,darkWood, 0.00,7.42,0.085,1.88,0.075,0.09);
-  for(const fx of [-0.46,0,0.46]) ksEdge.panel(body,darkWood,fx,6.32,0.085,0.045,2.16,0.06);
-  for(const fy of [5.80,6.36,6.92]) ksEdge.panel(body,darkWood,0,fy,0.085,1.80,0.045,0.06);
-  // Complete semicircular radiating arched top (solid innerDark backing + warm tint + glass + outer/inner dark rings + 5 spokes!)
+  for(const fx of [-0.46,0,0.46]) ksEdge.panel(body,darkWood,fx,6.32,0.088,0.045,2.16,0.04);
+  for(const fy of [5.80,6.36,6.92]) ksEdge.panel(body,darkWood,0,fy,0.088,1.80,0.045,0.04);
+  // Complete semicircular radiating arched top matching lower warm-dark interior seamlessly
   const ksArchY=7.42;
   const addKsArch=(geo,material,dz)=>{
     const pt=ksEdge.pt(0,ksArchY,dz);
@@ -607,7 +622,7 @@ window.buildFlagstaffHouse=detail=>{
     m.rotation.y=ksAngle;
     body.add(m);
   };
-  addKsArch(new T.CircleGeometry(0.94,20,0,pi),innerDark,0.03);
+  addKsArch(new T.CircleGeometry(0.94,20,0,pi),ksUpperBack,0.04);
   addKsArch(new T.CircleGeometry(0.90,20,0,pi),winGlass,0.075);
   addKsArch(new T.RingGeometry(0.86,0.97,20,1,0,pi),darkWood,0.09);
   addKsArch(new T.RingGeometry(0.42,0.47,16,1,0,pi),darkWood,0.09);
@@ -640,7 +655,7 @@ window.buildFlagstaffHouse=detail=>{
   // NW Octagonal 2-Storey Corner Gallery Bay of K.S. Lo (12.jpg, 53.jpg, 56.jpg!)
   // Bold stepped mouldings, transparent warm-lit gallery windows, and glazed pyramidal skylight lantern peeking cleanly above parapet!
   const octX=23.7,octZ=36.9,octR=3.95,octH=9.25;
-  tube(body,stucco,octX,octH/2,octZ,octR,octH,octR,8);
+  tube(body,stucco,octX,(octH-0.12)/2,octZ,octR,octH-0.12,octR,8);
   tube(body,trim,octX,ksF1-0.06,octZ,octR+0.14,0.16,octR+0.14,8);
   tube(body,trim,octX,ksF1+0.09,octZ,octR+0.24,0.20,octR+0.24,8);
   tube(body,trim,octX,octH-0.55,octZ,octR+0.24,0.22,octR+0.24,8);
@@ -655,20 +670,26 @@ window.buildFlagstaffHouse=detail=>{
       beam(roof,trim,[octX+Math.cos(a)*(octR-1.18),octH+0.22,octZ+Math.sin(a)*(octR-1.18)],[octX,octH+1.18,octZ],0.045);
     }
   }
-  ksEdge.panel(body,stucco,-6.4,octH/2,-2.2,3.4,octH,4.4);
+  ksEdge.panel(body,stucco,-6.4,(octH-0.12)/2,-2.2,3.4,octH-0.12,4.4);
   for(let f=0;f<5;f++){
     const a=pi*0.72+f*pi/4;
-    const fx=octX+Math.cos(a)*(octR-0.12),fz=octZ+Math.sin(a)*(octR-0.12);
-    const rot=Math.atan2(Math.cos(a),Math.sin(a));
+    const nx=Math.cos(a),nz=Math.sin(a);
+    const tx=-nz,tz=nx;
+    const fx=octX+nx*(octR-0.08),fz=octZ+nz*(octR-0.08);
+    const rot=Math.atan2(nx,nz);
     for(const [wy,wh] of [[2.45,2.75],[6.70,2.70]]){
-      // Warm-lit gallery interior glimpsed through clear reflective octagonal windows (56.jpg left!)
-      box(body,darkWood,fx,wy,fz,1.16,wh,0.12,rot);
-      box(body,ksLobbyWarm,fx+Math.cos(a)*0.035,wy,fz+Math.sin(a)*0.035,0.98,wh-0.18,0.03,rot);
-      box(body,winGlass,fx+Math.cos(a)*0.075,wy,fz+Math.sin(a)*0.075,1.00,wh-0.16,0.025,rot);
+      // Warm-dark gallery interior glimpsed through clear reflective octagonal windows + 4 perimeter dark frame bars (56.jpg, 12.jpg — ZERO overlap!)
+      box(body,ksUpperBack,fx,wy,fz,1.02,wh-0.12,0.02,rot);
+      box(body,winGlass,fx+nx*0.035,wy,fz+nz*0.035,1.00,wh-0.14,0.02,rot);
+      // 4 crisp dark outer perimeter jamb/sill/head bars cleanly proud of the angled octagon wall
+      box(body,darkWood,fx+nx*0.04+tx*0.54,wy,fz+nz*0.04+tz*0.54,0.08,wh,0.08,rot);
+      box(body,darkWood,fx+nx*0.04-tx*0.54,wy,fz+nz*0.04-tz*0.54,0.08,wh,0.08,rot);
+      box(body,darkWood,fx+nx*0.04,wy+wh/2-0.04,fz+nz*0.04,1.16,0.08,0.08,rot);
+      box(body,darkWood,fx+nx*0.04,wy-wh/2+0.04,fz+nz*0.04,1.16,0.08,0.08,rot);
       if(!far){
-        box(body,darkWood,fx+Math.cos(a)*0.084,wy,fz+Math.sin(a)*0.084,0.055,wh-0.10,0.03,rot);
+        box(body,darkWood,fx+nx*0.05,wy,fz+nz*0.05,0.055,wh-0.10,0.03,rot);
         for(const dy of [-0.62,0,0.62])
-          box(body,darkWood,fx+Math.cos(a)*0.084,wy+dy,fz+Math.sin(a)*0.084,1.02,0.048,0.03,rot);
+          box(body,darkWood,fx+nx*0.05,wy+dy,fz+nz*0.05,1.04,0.048,0.03,rot);
       }
     }
   }
@@ -763,7 +784,7 @@ window.buildFlagstaffHouse=detail=>{
 
   // ============================================================================
   // 5. OFFICIAL SHARED HONG KONG PARK TREES (HK_PROPS.tree + close HK_PROPS.garden)
-  //    Towering 20 m giant banyan between compact Pavilion & K.S. Lo + lush perimeter canopy (52.jpg, 13.jpg, 53.jpg!)
+  //    Monumental 25 m multi-tiered canopy behind red-tile annex merging into connected park forest (53.jpg, 13.jpg, 52.jpg!)
   // ============================================================================
   const putTree=(opts,x,z,rot=0)=>{
     const t=P.tree(opts,detail);
@@ -771,21 +792,24 @@ window.buildFlagstaffHouse=detail=>{
     t.rotation.y=rot;
     ground.add(t);
   };
-  // 5 monumental mature HK_PROPS.tree banyans (ZERO floating twigs on North flank 38.jpg & towering 20 m tree in 13.jpg/53.jpg!)
-  putTree({species:"banyan",height:19.6,spread:20.6,form:"spreading",aerialRoots:.18,seed:1846}, 14.8, 36.2, 1.05);
-  putTree({species:"banyan",height:13.2,spread:15.2,form:"dome",aerialRoots:.28,seed:1984},      22.8, 11.5, 2.1);
-  putTree({species:"banyan",height:12.6,spread:14.6,form:"lopsided",aerialRoots:.26,seed:1995}, -23.8, 27.0, 4.2);
-  putTree({species:"banyan",height:12.4,spread:12.8,form:"dome",aerialRoots:.14,seed:1844},     -27.2,-28.4, 0.4);
-  putTree({species:"banyan",height:12.8,spread:13.4,form:"dome",aerialRoots:.16,seed:1989},      17.4,-27.4, 3.1);
+  // 5 monumental full-density HK_PROPS.tree banyans (incl. 25.2 m tiered giant directly behind Red-Tile Pavilion!)
+  // paired with lush connected HK_PROPS.garden canopy groves so crowns merge continuously while keeping close tris ~265k!
+  putTree({species:"banyan",height:25.2,spread:26.0,form:"tiered",density:.95,aerialRoots:.24,seed:1846},    12.8, 35.6, 1.15);
+  putTree({species:"banyan",height:19.6,spread:21.0,form:"spreading",density:.90,aerialRoots:.20,seed:1984}, 17.2, 20.5, 2.20);
+  putTree({species:"banyan",height:21.2,spread:22.0,form:"dome",density:.90,aerialRoots:.18,seed:2026},     30.3, 34.5, 0.70);
+  putTree({species:"banyan",height:17.2,spread:17.6,form:"spreading",density:.88,aerialRoots:.18,seed:1995},-26.6, 23.5, 2.35);
+  putTree({species:"banyan",height:15.8,spread:16.8,form:"dome",density:.86,aerialRoots:.16,seed:1844},    -27.6,-28.4, 0.40);
 
   if(far){
-    // Distant map tier matches 52.jpg dense Hong Kong Park canopy using ultra-light ~434-tri HK_PROPS.tree domes!
+    // Distant map tier matches 52.jpg continuous Hong Kong Park canopy blanket using ultra-light ~434-tri HK_PROPS.tree domes!
     const farCanopy=[
-      [ 18.8,-15.8,12.2,10.8,23],[ 20.0, -4.2,11.4,10.2,29],[ 22.2, 22.8,11.8,10.6,37],
-      [-24.4, 12.2,10.8, 9.6,43],[-22.2, 37.5,11.0, 9.8,47],
-      [-15.4, 12.8, 7.6, 6.2,51],[-13.4, 21.2, 8.2, 6.8,57],[ -8.0, 17.2,10.6, 9.0,71],
-      [ -1.6, 23.2, 9.8, 8.4,79],[ 29.8, 31.0,12.0,11.0,83],
-      [ 35.2, 55.8,11.6,10.4,89],[ 24.2, 60.6,11.0, 9.8,97]
+      [ 18.2,-27.4,16.2,17.2,19],[ 22.8,  4.5,17.0,18.5,21],
+      [ 19.6,-17.5,16.5,14.2,23],[ 20.8, -7.0,16.2,14.0,29],[ 24.5, 14.0,16.8,14.4,37],[ 23.5, 25.5,17.0,14.5,41],
+      [ -3.2, 27.6,15.8,12.6,43],[  2.8, 28.2,18.2,14.5,47],[  9.8, 31.8,20.8,16.2,51],[ 16.8, 35.2,18.8,15.2,53],
+      [ 12.2, 23.5,16.5,13.8,57],[ 26.5, 25.0,17.5,14.5,59],[ 34.5, 44.5,19.2,15.8,61],[ 33.2, 55.2,18.6,15.4,67],
+      [ 24.5, 61.0,17.8,15.0,71],[ 15.2, 60.2,15.2,12.6,73],[-26.8, 12.8,15.5,13.5,79],[-22.8, 35.8,16.2,14.2,83],
+      [-17.8, 43.2,14.8,12.8,89],[-27.8, -1.5,14.2,11.8,97],[-14.5, 12.8, 8.6, 6.6,101],[-11.5, 21.2, 9.2, 7.0,103],
+      [ -8.8, 21.8,13.8,10.6,107],[ -5.2, 24.8,13.2,10.8,109],[ -1.4, 22.6,12.6,10.2,113]
     ];
     for(const [tx,tz,th,ts,sd] of farCanopy) putTree({species:"banyan",height:th,spread:ts,seed:sd},tx,tz,sd*0.6);
   }else{

@@ -54,7 +54,7 @@ window.flagstaffHouseMaterials=(kit,ctx)=>{
     // Metres recessed inside a covered colonnade or veranda (negative in open air).
     float fhCover(vec3 p){
       float d=-1.;
-      if(p.y>0.05&&p.y<10.75&&p.x>(-21.6)&&p.x<13.1&&p.z>(-26.1)&&p.z<(-2.85)){
+      if(p.y>0.05&&p.y<10.15&&p.x>(-21.6)&&p.x<13.1&&p.z>(-26.1)&&p.z<(-2.85)){
         if(p.z>(-6.25)&&p.z<(-2.90)){
           float into=min((-3.00)-p.z,min(p.x-(-21.48),12.99-p.x));
           d=max(d,into);
@@ -129,26 +129,31 @@ window.flagstaffHouseMaterials=(kit,ctx)=>{
       return g;
     }
 
-    // Tree canopy shadow pools matching actual HK_PROPS.tree & garden tree placements
+    // Tree canopy shadow pools matching expanded connected Hong Kong Park canopy (52.jpg, 53.jpg, 54.jpg!)
     float fhCanopyShade(vec2 p){
       float s=0.;
-      s=max(s,exp(-dot(p-vec2(14.8,36.2),p-vec2(14.8,36.2))/115.)*.58);
-      s=max(s,exp(-dot(p-vec2(22.8,11.5),p-vec2(22.8,11.5))/70.)*.48);
-      s=max(s,exp(-dot(p-vec2(-23.8,27.0),p-vec2(-23.8,27.0))/62.)*.48);
-      s=max(s,exp(-dot(p-vec2(-27.2,-28.4),p-vec2(-27.2,-28.4))/56.)*.44);
-      s=max(s,exp(-dot(p-vec2(17.4,-27.4),p-vec2(17.4,-27.4))/56.)*.44);
-      s=max(s,exp(-dot(p-vec2(18.8,-15.8),p-vec2(18.8,-15.8))/46.)*.40);
-      s=max(s,exp(-dot(p-vec2(20.0,-4.2),p-vec2(20.0,-4.2))/44.)*.40);
-      // 5 curving South lawn row trees + leaning tree beside boulder (54.jpg)
-      s=max(s,exp(-dot(p-vec2(-15.8,8.6),p-vec2(-15.8,8.6))/16.)*.36);
-      s=max(s,exp(-dot(p-vec2(-15.4,12.8),p-vec2(-15.4,12.8))/16.)*.36);
-      s=max(s,exp(-dot(p-vec2(-14.6,17.0),p-vec2(-14.6,17.0))/16.)*.36);
-      s=max(s,exp(-dot(p-vec2(-13.4,21.2),p-vec2(-13.4,21.2))/16.)*.36);
-      s=max(s,exp(-dot(p-vec2(-11.8,25.2),p-vec2(-11.8,25.2))/16.)*.36);
-      s=max(s,exp(-dot(p-vec2(-8.8,21.8),p-vec2(-8.8,21.8))/30.)*.40);
-      s=max(s,exp(-dot(p-vec2(35.2,55.8),p-vec2(35.2,55.8))/48.)*.42);
-      s=max(s,exp(-dot(p-vec2(24.2,60.6),p-vec2(24.2,60.6))/42.)*.40);
-      return clamp(s,0.,.64);
+      s=max(s,exp(-dot(p-vec2(12.8,35.6),p-vec2(12.8,35.6))/165.)*.62);
+      s=max(s,exp(-dot(p-vec2(17.2,20.5),p-vec2(17.2,20.5))/110.)*.54);
+      s=max(s,exp(-dot(p-vec2(29.2,34.5),p-vec2(29.2,34.5))/125.)*.56);
+      s=max(s,exp(-dot(p-vec2(22.8,4.5),p-vec2(22.8,4.5))/90.)*.50);
+      s=max(s,exp(-dot(p-vec2(-26.6,23.5),p-vec2(-26.6,23.5))/92.)*.52);
+      s=max(s,exp(-dot(p-vec2(-27.6,-28.4),p-vec2(-27.6,-28.4))/72.)*.46);
+      s=max(s,exp(-dot(p-vec2(18.2,-27.4),p-vec2(18.2,-27.4))/74.)*.46);
+      s=max(s,exp(-dot(p-vec2(19.6,-17.5),p-vec2(19.6,-17.5))/64.)*.44);
+      s=max(s,exp(-dot(p-vec2(20.8,-7.0),p-vec2(20.8,-7.0))/62.)*.44);
+      s=max(s,exp(-dot(p-vec2(2.8,28.2),p-vec2(2.8,28.2))/68.)*.48);
+      s=max(s,exp(-dot(p-vec2(-3.2,27.6),p-vec2(-3.2,27.6))/58.)*.44);
+      // 5 connected curving South lawn arcade trees (planted cleanly inside lawn behind wooden kerb & rope, 54.jpg!)
+      s=max(s,exp(-dot(p-vec2(-15.3,8.6),p-vec2(-15.3,8.6))/24.)*.40);
+      s=max(s,exp(-dot(p-vec2(-14.5,12.8),p-vec2(-14.5,12.8))/24.)*.40);
+      s=max(s,exp(-dot(p-vec2(-13.3,17.0),p-vec2(-13.3,17.0))/24.)*.40);
+      s=max(s,exp(-dot(p-vec2(-11.5,21.2),p-vec2(-11.5,21.2))/24.)*.40);
+      s=max(s,exp(-dot(p-vec2(-9.2,25.2),p-vec2(-9.2,25.2))/24.)*.40);
+      s=max(s,exp(-dot(p-vec2(-8.8,21.8),p-vec2(-8.8,21.8))/42.)*.44);
+      s=max(s,exp(-dot(p-vec2(34.5,44.5),p-vec2(34.5,44.5))/78.)*.46);
+      s=max(s,exp(-dot(p-vec2(33.2,55.2),p-vec2(33.2,55.2))/72.)*.44);
+      s=max(s,exp(-dot(p-vec2(24.5,61.0),p-vec2(24.5,61.0))/64.)*.42);
+      return clamp(s,0.,.66);
     }
   `;
   const uniforms=()=>({...street.uniforms(),fhNight:night});
@@ -162,7 +167,7 @@ window.flagstaffHouseMaterials=(kit,ctx)=>{
   const STUCCO_LEDGE=`
     float fhDrips(vec3 p,vec2 q){
       float e[9];
-      e[0]=11.15;e[1]=6.94;e[2]=5.82;e[3]=9.15;e[4]=4.55;e[5]=3.06;e[6]=6.52;e[7]=1.08;e[8]=3.64;
+      e[0]=10.56;e[1]=6.94;e[2]=5.82;e[3]=9.15;e[4]=4.55;e[5]=3.06;e[6]=6.52;e[7]=1.08;e[8]=3.64;
       float c1=hsValue(vec2(q.x*4.8,p.y*.06+1.7));
       float c2=hsValue(vec2(q.x*1.35,7.3));
       float c3=hsValue(vec2(q.x*16.5,p.y*.38));
@@ -243,7 +248,7 @@ window.flagstaffHouseMaterials=(kit,ctx)=>{
     float streak=hsValue(vec2(p.x*2.4,p.y*.22+3.7));
     vec3 wear=mix(vec3(.80,.77,.75),vec3(1.08,1.04,1.02),cloud);
     wear=mix(wear,wear*vec3(.72,.69,.66),smoothstep(.54,.86,streak)*.46);
-    float valley=exp(-pow(hkPos.z-(-14.50),2.)*.48)*step(hkPos.z,(-5.5))*step((-23.5),hkPos.z)*step(10.5,hkPos.y);
+    float valley=exp(-pow(hkPos.z-(-14.50),2.)*.48)*step(hkPos.z,(-5.5))*step((-23.5),hkPos.z)*step(9.9,hkPos.y);
     float pavEave=(1.-smoothstep(2.60,3.25,hkPos.y))*step(27.0,hkPos.z)*step(hkPos.y,5.8);
     float soot=clamp(valley*.52+pavEave*.22,0.,.50);
     wear=mix(wear,wear*vec3(.62,.60,.57),soot*(.55+.45*hsValue(hkPos.xz*1.8)));
@@ -312,21 +317,28 @@ window.flagstaffHouseMaterials=(kit,ctx)=>{
     `);
   }
 
-  // Two-tone Entrance Portal shader: corbels protrude past z > (coreZ1 + 0.145) below y < (Y.deck + 3.01) -> pale weathered greyish-taupe wood (07.jpg!)
-  const corbelZ=(ctx.Z1-3.15+0.145).toFixed(3);
+  // Two-tone Entrance Portal shader: dark varnished walnut door frame & cornice vs
+  // weathered BROWN-GREY carved timber on all 4 S-scroll acanthus brackets with deep crevice AO (07.jpg!)
+  const corbelZ0=(ctx.Z1-3.15).toFixed(3);
   const corbelY=(ctx.Y.deck+3.01).toFixed(3);
   shade(woodArch,"warch-twotone",`
     vec3 n=fhN;vec2 q=fhFace(hkPos,n);float fw=fhFine(q),near=1.-smoothstep(.003,.02,fw);
-    float g1=hsValue(vec2(q.x*32.,q.y*3.2));
-    float g2=hsValue(q*5.5+4.);
-    float isCorbel=smoothstep(${corbelZ}-.015,${corbelZ}+.025,hkPos.z)*(1.-smoothstep(${corbelY}-.03,${corbelY}+.015,hkPos.y));
+    float g1=hsValue(vec2(q.x*36.,q.y*3.8));
+    float g2=hsValue(q*6.2+4.);
+    float g3=hsValue(vec2(q.x*14.,q.y*12.)+11.3);
+    float dz=hkPos.z-(${corbelZ0});
+    float isCorbel=smoothstep(.085,.105,dz)*(1.-smoothstep(${corbelY}-.025,${corbelY}+.010,hkPos.y));
     float lum0=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
     vec3 darkCol=diffuseColor.rgb*lum0*vec3(.78,.72,.66)*(.88+.22*g2+near*.20*(g1-.5));
-    // Authentic warm weathered light brown-taupe carved timber on all 4 S-scroll acanthus corbels (04.jpg, 07.jpg!)
-    float fluteRelief=smoothstep(.12,.88,abs(n.z));
-    vec3 grooveTint=mix(vec3(.66,.57,.46),vec3(1.06,1.02,.96),fluteRelief);
-    vec3 paleCol=vec3(.50,.41,.30)*lum0*(.86+.22*g2+near*.24*(g1-.5))*grooveTint;
-    outgoingLight=mix(darkCol,paleCol,isCorbel)*fhShade(hkPos,n);
+    // Authentic dry matte weathered BROWN-GREY carved timber (07.jpg — earthy olive-taupe wood, NOT cream or metallic grey!):
+    // deep dark umber crevice AO in leaf gaps & recessed backing bed, warm weathered brown-grey on proud carving!
+    float depthAO=smoothstep(.095,.235,dz);
+    float fluteRelief=smoothstep(.06,.88,abs(n.z));
+    float underShade=mix(.50,1.0,smoothstep(-.55,.22,n.y));
+    vec3 creviceCol=vec3(.078,.060,.045);
+    vec3 woodGreyBrown=vec3(.305,.258,.202)*(.84+.26*g2+.15*(g3-.5)+near*.26*(g1-.5));
+    vec3 carvedCol=mix(creviceCol,woodGreyBrown,clamp(depthAO*.76+fluteRelief*.28,0.,1.))*underShade*lum0;
+    outgoingLight=mix(darkCol,carvedCol,isCorbel)*fhShade(hkPos,n);
     ${NIGHT}
   `);
 

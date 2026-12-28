@@ -290,9 +290,9 @@ window.flagstaffHouseDetails=(kit,ctx)=>{
   function addChimneys(positions){
     for(const [cx,cy,cz] of positions){
       emit(roof,stucco,chimneyGeo,cx,cy,cz,1,1,1,0);
-      // Weathered dusty-rose terracotta flared hood cap & crown band (52.jpg, 40.jpg)
-      box(roof,chimneyCapMat,cx,cy+2.81,cz,1.88,0.14,1.30);
-      box(roof,chimneyCapMat,cx,cy+2.95,cz,1.60,0.10,1.02);
+      // Weathered dusty-rose terracotta flared hood cap & crown band proud >= 4 cm of stucco chimney shoulders (52.jpg, 40.jpg)
+      box(roof,chimneyCapMat,cx,cy+2.835,cz,1.94,0.19,1.36);
+      box(roof,chimneyCapMat,cx,cy+2.975,cz,1.64,0.13,1.06);
     }
   }
 
@@ -447,13 +447,20 @@ window.flagstaffHouseDetails=(kit,ctx)=>{
     }
 
     // (e) Enlarged human-height Green LCSD 4-Frame Exhibition Board right at Pavilion SE corner brick path edge (53.jpg, 13.jpg!)
+    //     Backing plate recessed 4.5 cm behind sign face + 4 perimeter border rails -> ZERO coplanar flicker!
     const ibX=12.8,ibZ=42.4,ibR=-0.26;
+    const ibNX=Math.sin(ibR),ibNZ=Math.cos(ibR),ibTX=Math.cos(ibR),ibTZ=-Math.sin(ibR);
     for(const s of [-1.05,0.0,1.05]){
-      const px=ibX+Math.cos(ibR)*s,pz=ibZ-Math.sin(ibR)*s;
+      const px=ibX+ibTX*s,pz=ibZ+ibTZ*s;
       box(ground,parkWood,px,0.98,pz,0.11,1.96,0.11,ibR);
     }
-    box(ground,lcsdFrame,ibX,1.50,ibZ,2.72,1.34,0.08,ibR);
-    signPlate(ground,ibX,1.50,ibZ,ibR,2.64,1.26,(c,W,H)=>{
+    box(ground,lcsdFrame,ibX-ibNX*0.032,1.50,ibZ-ibNZ*0.032,2.72,1.34,0.056,ibR);
+    // 4 outer green border rails framing the recessed poster face cleanly
+    box(ground,lcsdFrame,ibX,1.50+0.65,ibZ,2.72,0.045,0.10,ibR);
+    box(ground,lcsdFrame,ibX,1.50-0.65,ibZ,2.72,0.045,0.10,ibR);
+    box(ground,lcsdFrame,ibX-ibTX*1.34,1.50,ibZ-ibTZ*1.34,0.045,1.34,0.10,ibR);
+    box(ground,lcsdFrame,ibX+ibTX*1.34,1.50,ibZ+ibTZ*1.34,0.045,1.34,0.10,ibR);
+    signPlate(ground,ibX,1.50,ibZ,ibR,2.63,1.25,(c,W,H)=>{
       c.fillStyle="#1f6835";c.fillRect(0,0,W,H);
       c.fillStyle="#f2efe5";c.font="bold 30px sans-serif";c.textAlign="left";
       c.fillText("茶具文物館 MUSEUM OF TEA WARE",W*0.035,H*0.125);
@@ -470,15 +477,15 @@ window.flagstaffHouseDetails=(kit,ctx)=>{
 
     // (f) Iconic white Flagstaff mounted directly on OUTER FACE of North central cornice (Bay 3, 38.jpg, 58.jpg!)
     const fx=MX,fz=Z0-0.26;
-    tube(roof,trim,fx,13.40,fz,0.058,7.2,0.032,8);
-    // Twin horizontal metal wall mounting brackets & collar clamps bolted onto North 1/F entablature & parapet (38.jpg!)
-    for(const by of [10.02,10.82,11.46]){
+    tube(roof,trim,fx,12.95,fz,0.058,6.6,0.032,8);
+    // Twin horizontal metal wall mounting brackets & collar clamps bolted onto narrowed North 1/F cornice (38.jpg!)
+    for(const by of [Y.f1Soffit+0.12,Y.eaves-0.16,Y.eaves+0.02]){
       box(roof,trim,fx,by,fz+0.15,0.18,0.075,0.34);
       tube(roof,trim,fx,by,fz,0.082,0.10,0.082,8);
-      box(roof,trim,fx,by,Z0-0.02,0.28,0.22,0.04);
+      box(roof,trim,fx,by,Z0-0.02,0.28,0.20,0.04);
     }
     const finial=new T.Mesh(new T.SphereGeometry(0.11,6,4),brassMetal);
-    finial.position.set(fx,17.02,fz);
+    finial.position.set(fx,16.28,fz);
     roof.add(finial);
 
     // (g) Low white wooden picket fence bordering North lawn (38.jpg, 58.jpg — tight to facade width!)
@@ -512,13 +519,14 @@ window.flagstaffHouseDetails=(kit,ctx)=>{
         le.panel(ground,logRollMat,0,0.12,0.08,le.w,0.24,0.11);
       }
     }
-    // Dark recessed surface drainage gutter along foot of red-tiled corridor West wall (40.jpg, 11.jpg)
-    box(ground,slateDeck,cwX0-0.18,0.025,(cwZ0+cwZ1)/2,0.36,0.05,cwZ1-cwZ0);
-    box(ground,innerDark,cwX0-0.18,0.052,(cwZ0+cwZ1)/2,0.14,0.012,cwZ1-cwZ0);
+    // Dark recessed surface drainage gutter along foot of red-tiled corridor West wall (40.jpg, 11.jpg — split flanking curbs, ZERO overlap!)
+    box(ground,slateDeck,cwX0-0.305,0.025,(cwZ0+cwZ1)/2,0.11,0.05,cwZ1-cwZ0);
+    box(ground,slateDeck,cwX0-0.055,0.025,(cwZ0+cwZ1)/2,0.11,0.05,cwZ1-cwZ0);
+    box(ground,innerDark,cwX0-0.18,0.022,(cwZ0+cwZ1)/2,0.14,0.044,cwZ1-cwZ0);
 
     // (i) White rainwater downpipes along inner veranda walls & Corridor East rear wall (11.jpg, 38.jpg, 40.jpg)
     for(const [dx,dz] of [[X0+3.35,Z1-3.20],[X0+12.2,Z1-3.20],[X1-3.35,Z1-3.20],[-12.6,Z0+0.15],[4.1,Z0+0.15]]){
-      tube(body,trim,dx,5.4,dz,0.055,10.4,0.055,8);
+      tube(body,trim,dx,4.95,dz,0.055,9.7,0.055,8);
     }
     for(const dz of [2.5,16.5,26.5]) tube(body,trim,cwX0+3.38,1.55,dz,0.045,3.05,0.045,8);
 

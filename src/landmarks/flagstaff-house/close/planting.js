@@ -1,17 +1,19 @@
-// Flagstaff House Museum of Tea Ware — close-tier Hong Kong Park planting using HK_PROPS.garden (Round 2).
-// ZERO polyhedral/blob trees, ZERO sphere shrubs, ZERO detached floating canopy leaves!
+// Flagstaff House Museum of Tea Ware — close-tier Hong Kong Park planting using HK_PROPS.grove + HK_PROPS.garden.
+// ZERO polyhedral/blob trees, ZERO oversized leaf cards (100% natural-scale leaves), ZERO detached floating leaves!
 // Matched to 2006–2026 dated Hong Kong Park photos (02.jpg, 11.jpg, 12.jpg, 13.jpg, 40.jpg, 44.jpg, 52.jpg, 53.jpg, 54.jpg, 56.jpg):
-//   - 5 dense straight-trunk evergreen park trees curving along the South lawn walkway (54.jpg, 02.jpg)
-//   - Iconic leaning feathery park tree beside the '茶具文物館' boulder (54.jpg)
+//   - Connected Hong Kong Park subtropical evergreen forest (HK_PROPS.grove) merging with 5 monumental HK_PROPS.tree banyans
+//   - 5 dense straight-trunk evergreen park trees cleanly INSIDE the South lawn ~1.4 m behind wooden kerb & rope guardrail (54.jpg, 02.jpg)
+//   - Sweeping feathery park tree beside '茶具文物館' boulder + tall slender HK Park feather palms (54.jpg)
 //   - Lush flowering camellia shrub bed on South forecourt left (40.jpg, 46.jpg)
 //   - Tightly packed concentric chartreuse-lime & deep plum-purple clipped floral collar around '茶具文物館' boulder (02.jpg, 54.jpg)
 //   - Lush tropical understory behind Pavilion & green LCSD board + tight clipped hedges around K.S. Lo boulder (12.jpg, 53.jpg)
-//   - Full arching multi-frond parlor palms in terracotta pots flanking the main entrance (44.jpg, 46.jpg)
+//   - Full arching multi-frond parlor palms in terracotta pots flanking Columns 6 & 7 cleanly clear of plinths (44.jpg, 46.jpg)
 window.flagstaffHousePlanting=(kit,ctx)=>{
   const {T,hk,pi,mat,box,ground}=kit;
   const {Y,ksEdge}=ctx;
   const P=window.HK_PROPS;
   const V=(x,y,z)=>new T.Vector3(x,y,z);
+  const g=P.grove({group:ground,seed:"flagstaff-house"},"close");
   const k=P.garden({group:ground,seed:"flagstaff-house"});
   const r=hk.rng(1846);
 
@@ -19,67 +21,7 @@ window.flagstaffHousePlanting=(kit,ctx)=>{
   const leafCore=mat(0x1f2e18,.96,.01);
   hk.shader(leafCore,"fh-leafcore",`outgoingLight*=.62+.50*hkNoise(floor(hkPos.xz*24.));`);
 
-  // Helper: tightly bound organic broadleaf tree using stout k.limb branches + clustered k.card crowns
-  //         hugging every branch end tightly (GUARANTEED ZERO floating detached canopy leaves!)
-  function parkTree(cx,cz,height,spread,opts={}){
-    const leanX=opts.leanX??0,leanZ=opts.leanZ??0;
-    const baseFrac=opts.base??0.38;
-    const cell=opts.cell??"olive";
-    const cardSize=opts.cardSize??0.74;
-    const tint=opts.tint??[.68,.80,.62];
-    const branches=opts.branches??7;
-    const tr0=Math.max(0.11,height*0.020),tr1=tr0*0.42;
-    const yFork=height*baseFrac;
-    const yTop=height*0.86;
-    // Sturdy slightly curving trunk
-    const trunkPts=[0,.28,.58,.82,1].map(t=>V(
-      cx+leanX*t*t+(r()-.5)*.08*t,
-      -0.12+yTop*t,
-      cz+leanZ*t*t+(r()-.5)*.08*t
-    ));
-    k.limb(trunkPts,tr0,tr1,7,[.34,.30,.25]);
-    const mid=V(cx+leanX*.72,yFork+(height-yFork)*.52,cz+leanZ*.72);
-    const R=spread*0.5,Ry=(height-yFork)*0.52;
-    const crownCenters=[trunkPts[4].clone()];
-    // Visible primary limbs ascending strictly inside the leafy crown dome (ZERO protruding bare horizontal sticks!)
-    for(let i=0;i<branches;i++){
-      const t=0.56+0.36*(i/Math.max(branches-1,1));
-      const a=i*2.39996+r()*.5;
-      const start=V(cx+leanX*t*t,yTop*t,cz+leanZ*t*t);
-      const reach=R*(0.34+0.28*Math.sin(t*pi))*(0.85+0.20*r());
-      const rise=Ry*(0.38+0.36*r());
-      const end=start.clone().add(V(Math.cos(a)*reach,rise,Math.sin(a)*reach));
-      const midB=start.clone().lerp(end,.5).add(V(0,reach*.14,0));
-      k.limb([start,midB,end],tr0*.44,tr0*.14,5,[.36,.32,.26]);
-      // Clothe every branch end with a tight cluster of 4 leaf cards so zero bare wood pokes out
-      for(let c=0;c<4;c++){
-        const off=V((r()-.5)*cardSize*.7,(r()-.3)*cardSize*.6,(r()-.5)*cardSize*.7);
-        const out=V(Math.cos(a),.45,Math.sin(a)).normalize();
-        const lit=(0.56+0.42*r());
-        k.card(end.clone().add(off),out.clone().add(V((r()-.5)*.8,(r()-.5)*.5,(r()-.5)*.8)).normalize(),V((r()-.5)*.4,1,(r()-.5)*.4).normalize(),cardSize*1.05,cardSize*1.05,cell,out,[tint[0]*lit,tint[1]*lit,tint[2]*lit],r);
-      }
-      crownCenters.push(midB,end);
-    }
-    // Dense layered foliage cards tightly packed inside the connected crown envelope (ZERO stray outer specks!)
-    const nCards=Math.round((opts.density??26)*(R*R+R*Ry));
-    for(let i=0;i<nCards;i++){
-      const a=i*2.39996+r()*.4;
-      const yy=1-2*(i+.5)/nCards;
-      const rr=Math.sqrt(Math.max(0,1-yy*yy));
-      // Organic lobing strictly clamped <= 1.02 so every leaf stays attached to the dense crown
-      const lobe=0.72+0.28*Math.sin(a*3+yy*4+cx)+0.10*(r()-.5);
-      const q=Math.min(1.0,lobe*(0.55+0.48*Math.sqrt(r())));
-      const p=V(mid.x+Math.cos(a)*rr*R*q,mid.y+yy*Ry*q,mid.z+Math.sin(a)*rr*R*q);
-      const out=V(Math.cos(a)*rr,yy,Math.sin(a)*rr).normalize();
-      const lit=(0.48+0.58*(out.y*.5+.5))*(0.80+0.36*r());
-      const f=out.clone().add(V((r()-.5)*.9,(r()-.5)*.6,(r()-.5)*.9)).normalize();
-      const u=V((r()-.5)*.5,1,(r()-.5)*.5).normalize();
-      const cs=cardSize*(0.80+0.42*r());
-      k.card(p,f,u,cs,cs,cell,out,[tint[0]*lit,tint[1]*lit,tint[2]*lit],r);
-    }
-  }
-
-  // Helper: natural leafy mound (dense leaf cards covering a small recessed dark core — ZERO exposed boxes!)
+  // Helper: natural leafy mound (dense natural-scale leaf cards covering a small recessed dark core — ZERO exposed boxes!)
   function bushMound(cx,y0,cz,rx,ry,rz,tint,cell="big",cardSize=0.50,density=34){
     box(ground,leafCore,cx,y0+ry*.32,cz,rx*.54,ry*.48,rz*.54,r()*pi);
     const n=Math.max(16,Math.round(density*(rx*rz+.6*ry*(rx+rz))));
@@ -128,15 +70,6 @@ window.flagstaffHousePlanting=(kit,ctx)=>{
     }
   }
 
-  // Helper: tall slender Hong Kong Park feather palm (54.jpg, 11.jpg)
-  function parkPalm(x,y0,z,h,leanX=0.35,leanZ=0.25,seed=1){
-    const pts=[0,.3,.65,1].map(t=>V(x+leanX*t*t,y0+h*t,z+leanZ*t*t));
-    k.limb(pts,.125,.070,7,[.56,.52,.45]);
-    const top=pts[3];
-    k.limb([top.clone().add(V(0,-.35,0)),top.clone().add(V(0,.55,0))],.080,.064,6,[.36,.52,.26]);
-    k.fern(top.x,top.y+.48,top.z,2.85,{fronds:14,seed});
-  }
-
   function plantBatch(name,tint){
     k.plant(name);
     ground.traverse(o=>{
@@ -151,46 +84,65 @@ window.flagstaffHousePlanting=(kit,ctx)=>{
   }
 
   // ============================================================================
-  // 1. HONG KONG PARK MIXED SUBTROPICAL TREES (ZERO floating leaves!)
-  //    (5 monumental HK_PROPS.tree banyans stand at [14.8,36.2] (20 m giant!),
-  //     [-25.4,-27.2], [17.4,-27.4], [22.8,11.5], and [-23.8,27.0] in flagstaff-house.js!)
+  // 1. CONNECTED HONG KONG PARK SUBTROPICAL FOREST CANOPY via HK_PROPS.grove
+  //    (100% natural-scale 6–11 cm leaves on multi-lobed canopies, ZERO oversized leaf cards, ZERO floating slivers!
+  //     Paired with 5 monumental HK_PROPS.tree banyans at [12.8,35.6] (25.2 m tiered giant!),
+  //     [17.2,20.5], [30.3,34.5], [-26.6,23.5], and [-27.6,-28.4] in flagstaff-house.js!)
   // ============================================================================
+  const deepPark=[.70,.78,.68];
+  const midPark=[.76,.84,.72];
+  const warmPark=[.80,.88,.72];
 
-  // (a) East park slope lush canopy behind East colonnade & corridor (52.jpg — dense attached crowns!)
-  parkTree(18.8,-15.8,12.2,9.2,{cell:"big",cardSize:1.05,tint:[.66,.80,.56],density:16});
-  parkTree(20.0, -4.2,11.4,8.6,{cell:"olive",cardSize:.82,tint:[.68,.82,.58],density:20});
-  parkTree(22.2, 22.8,11.8,9.0,{cell:"pinnate",cardSize:1.02,tint:[.72,.84,.60],density:16});
+  // (a) Continuous dense forest backdrop directly behind Red-Tile Pavilion & Corridor (53.jpg, 13.jpg, 52.jpg!)
+  g.tree( -3.2,0, 27.6,15.8,{kind:"camphor",spread:12.6,lean:.03,tint:deepPark,seed:11});
+  g.tree(  2.8,0, 28.2,18.2,{kind:"camphor",spread:14.5,lean:.03,tint:midPark,seed:13});
+  g.tree(  9.8,0, 31.4,20.4,{kind:"camphor",spread:15.8,lean:.02,tint:deepPark,seed:17});
+  g.tree( 17.6,0, 30.8,18.2,{kind:"acacia", spread:14.4,lean:.03,tint:midPark,seed:19});
+  g.tree( 12.2,0, 23.5,16.5,{kind:"flame",  spread:13.8,lean:.03,tint:warmPark,seed:23});
 
-  // (b) SW Cotton Tree Drive hillside canopy framing outer walkway (54.jpg left, keeping West facade clear!)
-  parkTree(-24.4, 12.2,10.8,8.4,{cell:"big",cardSize:1.00,tint:[.62,.76,.54],density:16});
-  parkTree(-22.2, 37.5,11.0,8.6,{cell:"olive",cardSize:.84,tint:[.64,.78,.56],density:18});
+  // (b) East park slope & NE corner continuous canopy behind East colonnade & corridor (52.jpg!)
+  g.tree( 18.2,0,-27.4,16.2,{kind:"camphor",spread:15.4,lean:.03,tint:deepPark,seed:29});
+  g.tree( 19.6,0,-17.5,16.5,{kind:"camphor",spread:14.4,lean:.03,tint:midPark,seed:31});
+  g.tree( 20.8,0, -7.0,16.2,{kind:"acacia", spread:14.2,lean:.03,tint:midPark,seed:37});
+  g.tree( 22.8,0,  4.5,17.0,{kind:"camphor",spread:15.8,lean:.03,tint:deepPark,seed:41});
+  g.tree( 24.5,0, 14.0,16.8,{kind:"camphor",spread:14.4,lean:.03,tint:midPark,seed:43});
+  g.tree( 23.5,0, 25.5,17.0,{kind:"flame",  spread:14.5,lean:.03,tint:warmPark,seed:47});
 
-  // (c) Iconic curving row of 5 dense straight-trunk evergreen park trees along South lawn border (54.jpg, 02.jpg!)
-  //     Closely spaced dark-green crowns hugging the curved timber-post walkway; South facade remains cleanly visible!
-  parkTree(-15.8, 8.6, 6.8, 3.8,{base:.44,cell:"olive",cardSize:.58,tint:[.56,.72,.48],branches:6,density:32});
-  parkTree(-15.4,12.8, 7.2, 4.0,{base:.43,cell:"olive",cardSize:.60,tint:[.58,.74,.50],branches:6,density:32});
-  parkTree(-14.6,17.0, 7.6, 4.2,{base:.43,cell:"olive",cardSize:.60,tint:[.55,.71,.48],branches:6,density:32});
-  parkTree(-13.4,21.2, 7.8, 4.3,{base:.42,cell:"olive",cardSize:.62,tint:[.58,.74,.50],branches:6,density:32});
-  parkTree(-11.8,25.2, 8.2, 4.6,{base:.42,cell:"olive",cardSize:.62,tint:[.60,.76,.52],branches:6,density:32});
+  // (c) Connected tall canopy framing back & South-East of K.S. Lo Gallery (53.jpg right, 13.jpg right, 12.jpg, 52.jpg!)
+  g.tree( 26.5,0, 25.0,17.5,{kind:"camphor",spread:14.5,lean:.03,tint:deepPark,seed:53});
+  g.tree( 33.8,0, 43.0,19.8,{kind:"camphor",spread:16.0,lean:.03,tint:deepPark,seed:59});
+  g.tree( 33.2,0, 54.5,19.2,{kind:"acacia", spread:15.6,lean:.03,tint:deepPark,seed:61});
+  g.tree( 24.5,0, 61.0,18.2,{kind:"camphor",spread:15.2,lean:.03,tint:midPark,seed:67});
+  g.tree( 15.2,0, 60.2,15.4,{kind:"acacia", spread:12.6,lean:.03,tint:midPark,seed:71});
 
-  // (d) Iconic leaning feathery subtropical tree arching beside the '茶具文物館' boulder (54.jpg right-foreground, clear of view-south!)
-  parkTree( -8.8,21.8,10.6, 7.2,{leanX:-1.8,leanZ:1.2,base:.42,cell:"pinnate",cardSize:.92,tint:[.74,.86,.60],branches:7,density:20});
-  parkTree( -1.6,23.2, 9.6, 6.8,{leanX: 0.8,leanZ:0.6,base:.40,cell:"olive",cardSize:.76,tint:[.66,.80,.56],branches:6,density:22});
+  // (d) SW Cotton Tree Drive hillside overhanging canopy framing outer walkway (54.jpg left — keeping West facade & 11.jpg camera clear!)
+  g.tree(-26.8,0, 12.8,15.5,{kind:"camphor",spread:13.5,lean:.04,tint:deepPark,seed:73});
+  g.tree(-22.8,0, 35.8,16.2,{kind:"acacia", spread:14.2,lean:.04,tint:deepPark,seed:79});
+  g.tree(-17.8,0, 43.2,14.8,{kind:"camphor",spread:12.8,lean:.03,tint:midPark,seed:83});
+  g.tree(-27.8,0, -1.5,14.2,{kind:"acacia", spread:11.8,lean:.03,tint:deepPark,seed:89});
 
-  // (e) K.S. Lo Gallery surrounding dense Hong Kong Park canopy (12.jpg, 53.jpg, 52.jpg)
-  parkTree( 29.8,31.0,12.0,9.4,{cell:"big",cardSize:1.05,tint:[.64,.78,.54],density:16});
-  parkTree( 35.2,55.8,11.6,9.0,{cell:"big",cardSize:1.05,tint:[.62,.76,.52],density:16});
-  parkTree( 24.2,60.6,11.0,8.6,{cell:"olive",cardSize:.86,tint:[.66,.80,.56],density:18});
+  // (e) Connected curving row of 5 dense evergreen park trees along South lawn — ALL trunks planted ~1.4 m
+  //     cleanly INSIDE the green lawn behind wooden kerb & rope guardrail (ZERO trunks on bricks/kerb/rope! 54.jpg, 02.jpg!)
+  g.tree(-15.3,0, 8.6, 8.0,{kind:"camphor",spread:5.8,lean:.01,tint:deepPark,seed:101});
+  g.tree(-14.5,0,12.8, 8.6,{kind:"camphor",spread:6.2,lean:.01,tint:midPark,seed:103});
+  g.tree(-13.3,0,17.0, 9.0,{kind:"camphor",spread:6.4,lean:.01,tint:deepPark,seed:107});
+  g.tree(-11.5,0,21.2, 9.4,{kind:"camphor",spread:6.6,lean:.01,tint:midPark,seed:109});
+  g.tree( -9.2,0,25.2, 9.8,{kind:"camphor",spread:6.8,lean:.01,tint:midPark,seed:113});
 
-  // (f) Tall slender Hong Kong Park feather palms rising behind the South lawn garden (54.jpg, 11.jpg)
-  parkPalm( -4.2,0, 24.5, 9.6, 0.55,-0.20, 101);
-  parkPalm( -1.5,0, 25.6, 8.6,-0.35, 0.30, 107);
-  parkPalm( 14.2,0, 18.0, 9.2, 0.40, 0.25, 113);
+  // (f) Sweeping feathery tree beside '茶具文物館' boulder + connected mid-lawn park canopy linking back to pavilion (54.jpg, 52.jpg!)
+  g.tree( -8.8,0,21.8,13.6,{kind:"flame",  spread:11.2,lean:.08,tint:warmPark,seed:127});
+  g.tree( -5.2,0,24.8,13.2,{kind:"camphor",spread:10.8,lean:.03,tint:deepPark,seed:131});
+  g.tree( -1.4,0,22.6,12.6,{kind:"acacia", spread:10.2,lean:.03,tint:midPark,seed:137});
 
-  plantBatch("trees",[.84,.90,.78]);
+  // (g) Tall slender Hong Kong Park feather palms rising behind the South lawn garden (54.jpg, 11.jpg)
+  g.palm( -4.2,0, 24.5,10.2,{kind:"royal",reach:3.2,lean:.03,tint:midPark,seed:149});
+  g.palm( -1.5,0, 25.6, 9.2,{kind:"royal",reach:3.0,lean:.03,tint:midPark,seed:151});
+  g.palm( 14.2,0, 18.0,10.0,{kind:"royal",reach:3.2,lean:.03,tint:midPark,seed:157});
+
+  g.plant("hkpark");
 
   // ============================================================================
-  // 2. FLOWERING SHRUB BEDS, TIGHT BOULDER COLLAR, CLIPPED HEDGES & POTTED PALMS
+  // 2. FLOWERING SHRUB BEDS, TIGHT BOULDER COLLAR, CLIPPED HEDGES & POTTED PALMS (HK_PROPS.garden)
   // ============================================================================
 
   // (a) Lush fuller South forecourt flowering camellia & evergreen shrub bed (40.jpg, 46.jpg!)

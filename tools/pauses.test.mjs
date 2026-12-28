@@ -1,0 +1,59 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import path from "node:path";
+import vm from "node:vm";
+import {addPauses} from "./pauses.mjs";
+import {atlasContext,measure} from "./sandbox.mjs";
+import {loadRegistry,source} from "./registry.mjs";
+
+const steps=await readFile(path.join(source,"steps.js"),"utf8");
+function page(code){
+  const ctx=vm.createContext({performance});ctx.window=ctx;
+  vm.runInContext(steps,ctx);vm.runInContext(addPauses(code,"t.js").code,ctx);
+  return ctx;
+}
+// Runs steps to the end with a clock that is always up, and counts the stops.
+const stopped=(ctx,call)=>vm.runInContext(`(async()=>{let n=0,run;const q=createWorkQueue(()=>1e-9,f=>{run=f;}),p=q.add(${call});while(run){const go=run;run=null;go();n++;}return JSON.stringify([await p,n]);})()`,ctx).then(JSON.parse);
+
+test("a function gets a form that can stop, and gives the same in one go and in steps",async()=>{
+  const ctx=page(`(()=>{
+    const KINDS={square:n=>{const out=[];for(let i=0;i<n;i++)out.push(i*i);return out;},pair(n){let s=0;for(const k of [n,n])s+=k;return s;}};
+    const kit={once:new Map(),keep(key,make){if(!this.once.has(key))this.once.set(key,make());return this.once.get(key);}};
+    function sum(list){let s=0;list.forEach((v,i)=>{for(let k=0;k<v;k++)s+=i;});return s;}
+    const pick=(kind,{size=3}={})=>{const make=KINDS[kind];return make(size);};
+    window.buildIt=(size)=>{
+      const seen=[],early=n=>{for(let i=0;i<9;i++)if(i===n)return i;return -1;};
+      for(const kind in KINDS){if(kind==="none")continue;seen.push(pick(kind,{size}));}
+      const lists=[3,4].map(n=>{const l=[];for(let i=0;i<n;i++)l.push(Math.sqrt(i*n));return l;}),grid=Array.from({length:3},(_,i)=>{let t=0;for(let k=0;k<=i;k++)t+=k;return t;});
+      seen.push(sum(lists.map(l=>l.length)),early(4),grid,kit.keep("a",()=>{let t=0;for(let i=0;i<50;i++)t+=i;return t;}),window.missing?.(1)??"none");
+      return seen;
+    };
+  })();`);
+  const whole=JSON.parse(vm.runInContext("JSON.stringify(buildIt(5))",ctx)),[made,stops]=await stopped(ctx,"stepsOf(buildIt,5)");
+  assert.deepEqual(whole,[[0,1,4,9,16],10,4,4,[0,1,3],1225,"none"]);
+  assert.deepEqual(made,whole);
+  assert(stops>10,`only ${stops} stops`);
+});
+
+test("shader hooks, methods with a this of their own and one-line helpers stay as written",()=>{
+  const code=`window.f=m=>{m.onBeforeCompile=s=>{for(const k of s.list)s.n+=k;};m.go=function(){for(const k of this.list)this.n+=k;};const one=x=>x+1;return one(m.n);};`,out=addPauses(code,"t.js").code;
+  assert(out.includes("m.onBeforeCompile=s=>{for(")&&out.includes("m.go=function(){for(")&&out.includes("const one=x=>x+1"),out);
+});
+
+// The whole atlas is packed this way: each script must still parse, and a real building must come out the same.
+test("every script can be given pauses, and a building made in steps is the building",async()=>{
+  const places=await loadRegistry(),files=places.flatMap(place=>[...place.scripts.map,...place.scripts.close]);
+  let functions=0;for(const file of files)functions+=addPauses(await readFile(path.join(source,file),"utf8"),file).count;
+  assert(functions>1500,`only ${functions} functions can stop`);
+  const plain=await atlasContext(),paused=await atlasContext();
+  for(const ctx of [plain,paused])await ctx.HK_LOADER.load("western","close");
+  const place=places.find(p=>p.id==="western");
+  for(const file of [...place.props.flatMap(kind=>[...places.props[kind].map,...places.props[kind].close]),...place.scripts.map,...place.scripts.close])
+    if(!file.endsWith("core.js"))vm.runInContext(addPauses(await readFile(path.join(source,file),"utf8"),file).code,paused,{filename:file});
+  const a=plain.buildHongKongLandmark("western","mapExterior");
+  const b=await vm.runInContext(`new Promise((done,fail)=>createWorkQueue(()=>2,f=>setTimeout(f)).add(stepsOf(window[HK_LANDMARKS.find(p=>p.id==="western").builder],"mapExterior")).then(done,fail))`,paused);
+  const [p,q]=[measure(plain,a),measure(paused,b)];
+  assert.equal(q.vertices,p.vertices);assert.equal(q.meshes,p.meshes);
+  assert.deepEqual([...b.children].map(c=>c.name),[...a.children].map(c=>c.name));
+});

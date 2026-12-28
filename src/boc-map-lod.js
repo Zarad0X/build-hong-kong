@@ -1,6 +1,8 @@
 // One lazy, static exterior per map. The middle level borrows its glazing,
 // keeping the coarse mesh and pick list until thin metalwork is resolvable.
-window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,busy,warm,blend,early=1},[span,...sizes]){
+// Without a queue a model is made in one go.
+const atOnce=async steps=>{while(!steps.next().done);};
+window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,busy,warm,blend,early=1,work=atOnce},[span,...sizes]){
   const T=window.THREE,[mid,close]=sizes.map(size=>size*early);
   const coarse={meshes:target.meshes,bounds:target.bounds,center:target.center};
   const original=base.userData.facade;
@@ -12,7 +14,7 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
   const frustum=new T.Frustum(),clip=new T.Vector4();
   const idle=window.requestIdleCallback?.bind(window)??(fn=>setTimeout(fn,16));
   const cancel=window.cancelIdleCallback?.bind(window)??clearTimeout;
-  let enhanced,level=0,pending=null,failed=false,loading=false,retryAt=0;
+  let enhanced,making=null,level=0,pending=null,failed=false,loading=false,retryAt=0;
   // How much of the close model is showing, 0 to 1. It moves over FADE ms, so nothing changes in one frame.
   const FADE=380;
   let mix=0,stepped=0;
@@ -32,27 +34,31 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
     // One at a time: several built in the same moment would add up to a visible halt.
     if(!cache.turn()){setTimeout(repaint,cache.gap);return;}
     if(!cache.reserve(api))return;
-    try{
-      const model=window.buildHongKongLandmark(target.place.id,"mapExterior");
-      model.position.copy(base.position);
-      model.quaternion.copy(base.quaternion);
-      model.scale.copy(base.scale);
-      const meshes=window.batchLandmarkForMap(model,isScenery);
-      const bounds=new T.Box3();
-      for(const mesh of meshes)bounds.expandByObject(mesh);
-      const facade=model.userData.facade;
-      facade.view.toLocal.copy(model.matrixWorld).invert();
-      model.visible=false;
-      const built=enhanced={model,facade,ready:!warm,pick:{meshes,bounds,center:bounds.getCenter(new T.Vector3())}};
-      scene.add(model);cache.weigh(api,window.modelBytes(model));
-      dissolve(meshes,()=>mix,false);
-      // Its shaders are compiled before it is first drawn, or that frame would stall.
-      if(warm)warm(model,()=>built===enhanced).then(()=>{built.ready=true;repaint();});
-      else repaint();
-    }catch(error){
-      cache.discard(api);failed=true;
+    const mine=making=work(make());
+    mine.then(()=>{if(making===mine)making=null;},error=>{
+      if(making!==mine)return;
+      making=null;cache.discard(api);failed=true;
       console.warn(target.place.name+"保留遠景模型",error);
-    }
+    });
+  }
+  // The close model, a few milliseconds of it a frame (src/steps.js).
+  function* make(){
+    const model=yield* window.stepsOf(window.buildHongKongLandmark,target.place.id,"mapExterior");
+    model.position.copy(base.position);
+    model.quaternion.copy(base.quaternion);
+    model.scale.copy(base.scale);
+    const meshes=yield* window.stepsOf(window.batchLandmarkForMap,model,isScenery);
+    const bounds=new T.Box3();
+    for(const mesh of meshes)bounds.expandByObject(mesh);
+    const facade=model.userData.facade;
+    facade.view.toLocal.copy(model.matrixWorld).invert();
+    model.visible=false;
+    const built=enhanced={model,facade,ready:!warm,pick:{meshes,bounds,center:bounds.getCenter(new T.Vector3())}};
+    scene.add(model);cache.weigh(api,window.modelBytes(model));
+    dissolve(meshes,()=>mix,false);
+    // Its shaders are compiled before it is first drawn, or that frame would stall.
+    if(warm)warm(model,()=>built===enhanced).then(()=>{built.ready=true;repaint();});
+    else repaint();
   }
 
   // Draws a mesh on a share of the samples of each pixel, and the other model on the rest. The materials
@@ -99,7 +105,7 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
     for(const {mesh,key} of surfaces)mesh.material=finish[key]??own[key];
   }
 
-  let pixels=0,focus=1;
+  let pixels=0,focus=1,nearby=0;
   const top=new T.Vector4();
   // The point between two projected ones that is nearest the centre of the screen, and how far off it is.
   function nearest(p,q){
@@ -110,6 +116,9 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
   }
   function measure(projection,width,is3D){
     pixels=0;
+    // What it would measure if it were in view, for getting ready what the next turn or drag brings.
+    const m=projection.elements;
+    nearby=is3D?span*.5*base.scale.x*width*Math.hypot(m[0],m[8])/Math.hypot(m[3],m[7],m[11])/Math.max(1,base.position.distanceTo(cache.eye)):0;
     if(is3D&&frustum.setFromProjectionMatrix(projection).intersectsBox(coarse.bounds)){
       // Horizontal span in CSS pixels at the part of the building that is being looked at.
       const e=projection.elements;
@@ -148,6 +157,7 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
     // Scripts come down well before they are needed, also while the map is moving.
     if(!enhanced&&!loading&&!failed&&pixels>=mid*.35&&performance.now()>=retryAt&&!window.HK_LOADER.ready(target.place.id,"close"))fetchClose();
     if(!enhanced){
+      if(making)return;
       if(pixels>=mid*.70&&!failed&&!loading&&performance.now()>=retryAt&&pending===null&&cache.available()&&!busy?.(pixels*focus>=close*.75))pending=idle(prepare,{timeout:220});
       if(pixels<mid*.60)stop();
       return;
@@ -168,10 +178,15 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
     if(pending!==null)cancel(pending);
     pending=null;
   }
-  const api={measure,priority:()=>pixels*focus/close*(level?1.12:1),
+  const api={measure,
+    // Out of sight but near enough to be wanted at once when the view turns.
+    wants:()=>!enhanced&&!making&&!failed&&!loading&&pending===null&&performance.now()>=retryAt&&nearby>=mid*.7?nearby/close:0,
+    ahead(){if(pending===null)prepare();},
+    priority:()=>pixels*focus/close*(level?1.12:1),
     clockVisible:()=>!!base.userData.tick&&pixels>3,
     update,stop,inactive:()=>level===0&&mix===0,away:()=>base.position.distanceTo(cache.eye)/span,evict(){
     stop();
+    if(making){making.cancel?.();making=null;}
     if(!enhanced)return;
     change(0);mix=0;show();scene.remove(enhanced.model);
     cache.release(enhanced.model);enhanced=null;
@@ -203,7 +218,7 @@ window.createExteriorCache=function(release,limit=2,room=0){
     touch(model,bytes);
     while(models.size>limit&&weight()>room&&drop(spare(model)));
   }
-  return {limit,gap,eye:new window.THREE.Vector3(),turn,available,reserve,weigh,release,touch,discard:model=>models.delete(model),
+  return {limit,gap,roomy:()=>weight()<room*.6,eye:new window.THREE.Vector3(),turn,available,reserve,weigh,release,touch,discard:model=>models.delete(model),
     clear(){for(const model of models.keys())model.evict();models.clear()}};
 };
 

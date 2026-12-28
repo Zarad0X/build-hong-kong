@@ -177,6 +177,16 @@ test("a later round looks again only at what changed",()=>{
   }
 });
 
+test("with a feature sheet a failed item is judged again as soon as its repair is claimed",()=>{
+  const m={...record([finding({aspect:"glass",photo:"01.jpg",status:"addressed"}),finding({aspect:"metal",photo:"02.jpg",status:"open"}),finding({aspect:"masonry",photo:"03.jpg",status:"addressed"})]),sheet:true};
+  for(const item of ["glass","metal"])m.reviews[0].verdicts[item]={verdict:"fail",why:"像實牆"};
+  for(const f of files)m.photos[f].relevant=true;
+  m.round=2;
+  assert.deepEqual(photosFor(m),["01.jpg"]);
+  const {verdicts:v}=openRound(m,older,{street:8});
+  assert.deepEqual(Object.keys(aspects).filter(a=>!v[a]).sort(),["glass","near","street"]);
+});
+
 test("each item of the standard needs a verdict, and one that fails blocks delivery",()=>{
   const with_=over=>record([finding({severity:"minor"})],1,{reviews:[review(1,{verdicts:judged(over)})]});
   assert.deepEqual(read(with_({})).unknown,["綠植"]);

@@ -29,7 +29,7 @@
 | `garden.js`、`garden-plants.js` | `HK_PROPS.garden`：松、喬木、灌木、花、蕨和修剪綠球；只有近景 | 遠景層只有一行提示，植物在近景層 |
 | `grove.js`、`grove-leaves.js` | `HK_PROPS.grove`：棕櫚、街樹、疏冠老樹、灌木叢和地被；遠景和近景都有 | 遠景層是 `grove.js`，葉片圖集在近景層 |
 | `street.js`、`street-surfaces.js` | `HK_PROPS.street`：不鏽鋼、壓型鋼板、花崗石鋪地、石塊路面、花崗石；只有近景 | 同上 |
-| `roadside.js`、`roadside-furniture.js` | `HK_PROPS.roadside`：護欄、交通燈、燈柱、投光燈、消防栓、垃圾桶、標線、渠蓋、觸覺磚、舊柏油、磚鋪行人路；只有近景 | 同上 |
+| `roadside.js`、`roadside-furniture.js` | `HK_PROPS.roadside`：護欄、交通燈、燈柱、投光燈、消防栓、垃圾桶、標線、渠蓋、觸覺磚、舊柏油、混凝土車路、磚鋪行人路；只有近景 | 同上 |
 | `escalator.js`、`escalator-parts.js` | `HK_PROPS.escalator({hk,rise,angle,step,flights,gap,directions,balustrade,light,…})`：扶手電梯，原點在下層梳齒正中，+X 向上；長度由升高和角度得出，不合理的數值會報錯。要同時列出 `street`；尺寸出處和估計部分寫在檔案開頭 | 遠景層只有 `HK_PROPS.escalator.plan({rise,…})`：長度、上層樓板由哪裏開始、淨空和樓板開口；模型在近景層 |
 | `cladding.js` | `HK_PROPS.cladding`：反光玻璃幕牆、啞面和拉絲金屬板、肋紋金屬、紙皮石和牆磚；遠景、近景都用 | 遠景層，只有一個檔案 |
 | `weather.js`、`weather-surfaces.js` | `HK_PROPS.weather`：牆和屋頂的水痕、污漬、修補、色差，以及有蓋地方的昏暗；只有近景 | 同上 |
@@ -206,11 +206,12 @@ r.finish("street");
 | `signal(x,z,heading,{show,pedestrian,pushButton})` | 交通燈；`show` 是亮着的燈（`red`、`amber`、`green`），行人燈相應轉換 |
 | `lamp(x,z,heading,{height,reach})` | 街燈柱，燈臂伸向 `heading` |
 | `floodlight(x,y,z,heading)` | 牆上的小投光燈，`heading` 是離牆的方向 |
-| `hydrant(x,z,{color})`、`bin(x,z,heading,{color})` | 消防栓（`red` 淡水、`yellow` 鹹水）和垃圾桶 |
-| `line([[x,z],…],{color,width,dash,gap})` | 磨損的路面標線，`white` 或 `yellow` |
+| `hydrant(x,z,{color})`、`bin(x,z,heading,{color})` | 消防栓（`red` 淡水、`yellow` 鹹水，或照片量到的顏色）和垃圾桶 |
+| `line([[x,z],…],{color,width,dash,gap,wear})` | 磨損的路面標線，`white` 或 `yellow`；`wear` 由 0（新髹）到 1（預設，舊街） |
 | `cover(x,z,{size,turn})`、`grate(x,z,{turn})`、`tactile(x,z,{count,turn})` | 渠蓋、集水溝格柵、一排黃色觸覺磚 |
-| `fade([[x,z],…],{surface,width,out,ends,side,y,closed})` | 會淡出的地面：貼着 `線` 的一邊是實的，向外 `out` 米內溶進底圖，兩端也淡出；`side` 1 在行進方向右邊，-1 在左邊；`closed:true` 繞輪廓一圈。`surface` 是 `asphalt`、`bricks` 或自己的材質；柏油的車轍會跟着路轉彎 |
+| `fade([[x,z],…],{surface,width,out,ends,side,y,closed})` | 會淡出的地面：貼着 `線` 的一邊是實的，向外 `out` 米內溶進底圖，兩端也淡出；`side` 1 在行進方向右邊，-1 在左邊；`closed:true` 繞輪廓一圈。`surface` 是 `asphalt`、`concrete`、`bricks` 或自己的材質；柏油的車轍會跟着路轉彎 |
 | `asphalt({along,tone,lane})` | 舊柏油：車轍、補過的坑、裂縫；`along` 是行車方向 |
+| `concrete({from,to,slab,patch,brush,along,path})` | 混凝土車路，逐板澆成：板與板深淺不一，順橫向掃紋，有縫、裂痕和補過的方角；`slab` 是板的長和闊（米），`patch` 是補過的板的比例。`path:true` 時按 UV 的米數鋪，縫會跟着電車軌轉彎 |
 | `bricks({from,to,size,turn})` | 磚鋪行人路：色差、香口膠、用新磚補過的一塊；`from`、`to` 是線性顏色的範圍 |
 
 地盤邊緣不要硬切：模型的路面、廣場或牆腳停在半空時，用 `fade` 沿邊補一圈，寬 6–9 米已經夠。只補照片看得見或地圖有記錄的路面，不要為了好看加出一條路。

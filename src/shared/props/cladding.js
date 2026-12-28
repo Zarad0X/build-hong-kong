@@ -89,7 +89,7 @@ window.HK_PROPS.cladding = function({ hk, across = 18, roofs = 40, seed = 1, exp
   const COURSES = english => english ? "float head=mod(floor(bp.y/cSize.y),2.);vec2 S=vec2(cSize.x*(1.-.5*head),cSize.y),q=bp/S;q.x+=.5*head;vec2 n=floor(q),mid=(n+.5-vec2(.5*head,0.))*S,f=fract(q)*S;"
     : "vec2 S=cSize.xy,q=bp/S;q.x+=cRib.w*mod(floor(q.y),2.);vec2 n=floor(q),mid=(n+.5)*S,f=fract(q)*S;";
   // One corner in some twenty is knocked off, and some of the upright joints are nearly filled.
-  const WORN = "float filled=mix(.65,mix(.3,1.,cHash(vec2(floor(q.x+.5),n.y)+5.1)),1.-smoothstep(.2,.6,px.y/cSize.y)),chip=step(.93,cHash(n+71.))*(1.-smoothstep(.7,1.,length((f-S*step(.5,vec2(cHash(n+81.),cHash(n+83.))))/(cSize.y*vec2(.55,.32)))+.7*(cWave(bp*160.)-.5)))*(1.-smoothstep(.1,.4,px.y/cSize.y));";
+  const WORN = "float filled=mix(.65,mix(.3,1.,cHash(vec2(floor(q.x+.5),n.y)+5.1)),1.-smoothstep(.2,.6,px.y/cSize.y)),chip=step(.93,cHash(n+71.))*(1.-smoothstep(.7,1.,length((f-S*step(.5,vec2(cHash(n+81.),cHash(n+83.))))/(min(cSize.y,.09)*(cSize.y>.1?.45+.9*cHash(n+85.):1.)*vec2(.55,.32)))+.7*(cWave(bp*160.)-.5)))*(1.-smoothstep(.1,.4,px.y/cSize.y));";
   // A pattern laid by the UV may run any way over the wall, round an arch for one: its directions are read off the surface.
   const ROUND = uv => uv ? "{vec3 a=dFdx(hkPos),b=dFdy(hkPos);vec2 c=dFdx(vUv),d=dFdy(vUv);float k=c.x*d.y-c.y*d.x<0.?-1.:1.;tt=normalize((a*d.y-b*c.y)*k+1e-9);tu=normalize((b*c.x-a*d.x)*k+1e-9);}" : "";
   const SUNK = (uv, english) => `{${VIEW(uv)}${ROUND(uv)}

@@ -1,7 +1,7 @@
 // Roadside furniture, close tier: HK_PROPS.roadside({hk, group, seed}). Needs core.js and roadside.js.
 //   rail, signal, lamp, floodlight, hydrant, bin   things that stand up
 //   line, cover, grate, tactile                    things that lie in the road or the pavement
-//   asphalt, bricks                                worn surfaces, worked out in the shader from metres
+//   asphalt, concrete, bricks                      worn surfaces, worked out in the shader from metres
 //   fade                                           ground beside a line that dissolves into the map
 // Place everything first, then call finish(): each kind of part becomes one instanced mesh, however many
 // there are. The seed decides lean, tone and dirt, so that two streets do not match; positions are yours
@@ -105,9 +105,9 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
     put("floodlight", make, dark(), at(stand(x, y, z, heading, .05), 0, 0, 0, 0, 0, 0, scale, scale, scale));
   }
 
-  // ---- Fire hydrant: barrel, bonnet, two capped outlets. Red for fresh water, yellow for salt water.
+  // ---- Fire hydrant: barrel, bonnet, two capped outlets. Red for fresh water, yellow for salt water, or a paint of its own.
   function hydrant(x, z, { y = 0, heading = r() * PI, color = "red" } = {}) {
-    const paint = material("hydrant-" + color, () => metal(color === "yellow" ? 0xd0a21c : 0xa81f1c, .42, .15)), base = stand(x, y, z, heading, .03), tone = .85 + .2 * r();
+    const paint = material("hydrant-" + color, () => metal(color === "yellow" ? 0xd0a21c : color === "red" ? 0xa81f1c : color, .42, .15)), base = stand(x, y, z, heading, .03), tone = .85 + .2 * r();
     const profile = [[0, 0], [.17, 0], [.17, .05], [.12, .07], [.115, .52], [.15, .54], [.15, .6], [.125, .62], [.11, .72], [.06, .78], [.045, .86], [0, .86]];
     put("hydrant", () => new T.LatheGeometry(profile.map(p => new T.Vector2(...p)), 16), paint, base, tone);
     for (const s of [-1, 1]) {
@@ -149,22 +149,23 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
     for (let i = 0; i < count; i++) lay(mat, x + Math.cos(turn) * i * size, z - Math.sin(turn) * i * size, size, size, turn, y);
   };
 
-  // ---- Worn paint, 20 mm over the road: a line through [x, z] points, dashed when dash and gap are given.
+  // ---- Worn paint, 20 mm over the road: a line through [x, z] points, dashed when dash and gap are given. wear 0 is
+  // fresh paint, 1 (the default) an old street's.
   const NOISE = `
     float hrH(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
     float hrV(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hrH(i),hrH(i+vec2(1.,0.)),f.x),mix(hrH(i+vec2(0.,1.)),hrH(i+vec2(1.,1.)),f.x),f.y);}`;
   const strips = new Map();
-  const paint = color => material("paint-" + color, () => {
+  const paint = (color, wear) => material(`paint-${color}-${wear}`, () => {
     const m = metal(color === "yellow" ? 0xb98a2a : 0xb9b8b1, .9, 0, { side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-    hk.shader(m, "hk-road-paint-" + color + phase, `
-      vec2 w=hkPos.xz+${phase};float a=hrV(w*7.)*.5+hrV(w*31.)*.32+hrV(w*2.1)*.35,gone=smoothstep(${color === "yellow" ? ".72,.88" : ".68,.84"},a);
+    hk.shader(m, `hk-road-paint-${color}${phase}${wear === 1 ? "" : "|" + wear}`, `
+      vec2 w=hkPos.xz+${phase};float a=hrV(w*7.)*.5+hrV(w*31.)*.32+hrV(w*2.1)*.35,gone=smoothstep(${color === "yellow" ? ".72,.88" : ".68,.84"},a${wear === 1 ? "" : `-${((1 - wear) * .3).toFixed(3)}`});
       outgoingLight*=.86+.16*hrV(w*3.);
       outgoingLight=mix(outgoingLight,vec3(.13,.128,.122)*dot(outgoingLight,vec3(.5)),gone*.85);`, {}, NOISE);
     return m;
   });
-  function line(points, { y = 0, color = "white", width = .1, dash = 0, gap = 0 } = {}) {
-    if (!strips.has(color)) strips.set(color, { p: [], i: [] });
-    const s = strips.get(color);
+  function line(points, { y = 0, color = "white", width = .1, dash = 0, gap = 0, wear = 1 } = {}) {
+    const id = `${color}|${wear}`; if (!strips.has(id)) strips.set(id, { p: [], i: [], color, wear });
+    const s = strips.get(id);
     for (let k = 0; k + 1 < points.length; k++) {
       const [ax, az] = points[k], [bx, bz] = points[k + 1], length = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / length, uz = (bz - az) / length;
       const step = dash > 0 ? dash + gap : length, long = dash > 0 ? dash : length;
@@ -194,6 +195,28 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
       float edge=min(min(abs(q.x-.12),abs(q.x-far-.05))*11.,min(abs(q.y-.14),abs(q.y-.86))*2.7);
       c*=1.-.5*hrLine(edge,.03,fw)*has*step(.115,q.x)*step(q.x,far+.055)*step(.13,q.y)*step(q.y,.87);
       float crack=abs(hrV(s*vec2(.8,.55)+hrV(s*3.)*.35)-.5);c*=1.-.42*near*(1.-smoothstep(.002,.007+fw*.5,crack))*smoothstep(.5,.7,hrV(s*.2+20.));
+      outgoingLight=c*lum0;`, {}, LINE);
+    return m;
+  }
+  // Concrete carriageway, cast in bays: `slab` is their length and width, with a bay's edge down the middle of
+  // the strip. Each bay is its own grey, brushed across the way the traffic runs, with open joints, a few
+  // reinstated patches (`patch`, the share of bays) and cracks. from, to: the range of its colour, linear.
+  // path as in asphalt(): the uv holds metres along and across.
+  function concrete({ from = [.165, .156, .146], to = [.225, .212, .197], slab = [6, 3.4], along = "z", patch = .16, brush = 1, path = false } = {}) {
+    const m = metal(0xffffff, .93, 0), v = a => `vec3(${a.map(n => n.toFixed(3)).join(",")})`; if (path) { along = "x"; m.defines = { ...m.defines, USE_UV: "" }; }
+    hk.shader(m, `hk-concrete-${from}-${to}-${slab}-${along}-${patch}-${brush}-${phase}${path ? "-path" : ""}`, (path ? HOLD.replace("vec2 w=hkPos.xz", "vec2 w=vUv") : HOLD) + `
+      vec2 a=${along === "x" ? "w" : "w.yx"},s=a+${phase},S=vec2(${slab.map(n => n.toFixed(3)).join(",")}),g=a/S;g.x+=hrH(vec2(floor(g.y),3.))*.6;
+      vec2 id=floor(g),q=fract(g),e=min(q,1.-q)*S;float ragged=(hrV(s*7.)-.5)*.03;
+      vec3 c=mix(${v(from)},${v(to)},hrH(id+2.)*.6+hrV(s*.45)*.4);
+      c*=1.+near*(${(.29 * brush).toFixed(3)}*(hrV(vec2(s.x*56.+.4*hrV(s*3.),s.y*1.9))+hrV(vec2(s.x*118.,s.y*3.7))-1.)+.30*(hrV(s*52.)-.5))+.14*(hrV(s*vec2(.5,2.2))-.5)+.10*(hrV(s*6.)-.5);
+      c*=1.-.16*smoothstep(.55,.85,hrV(vec2(s.x*.22,s.y*1.9)+31.));
+      // A bay's reinstated corner: a square cut, filled with darker asphalt or with newer concrete.
+      vec2 r=vec2(.22+.45*hrH(id+5.),.3+.5*hrH(id+6.)),t=abs(q-.5-(.5-r*.5)*sign(hrH(id+8.)-.5))-r*.5;float has=step(hrH(id+7.),${patch.toFixed(3)}),cut=max(t.x*S.x,t.y*S.y)+ragged*.7;
+      float fill=has*(1.-smoothstep(-fw,fw,cut)),tar=step(.45,hrH(id+9.));
+      c=mix(c,mix(${v(to)}*1.08,vec3(.125,.120,.112)*(1.+near*.7*(hrV(s*42.)-.45)),tar),fill);c*=1.-.45*has*hrLine(abs(cut),.022,fw);
+      // Joints between the bays, with grit in them, and the cracks that start from them.
+      c*=1.-.62*hrLine(abs(min(e.x,e.y)+ragged*.25),.016,fw)*(.55+.45*hrV(s*3.));
+      float crack=abs(hrV(s*vec2(.42,.3)+.34*hrV(s*2.6)+.10*hrV(s*11.)+.035*hrV(s*31.))-.5);c*=1.-.45*near*(1.-fill)*(1.-smoothstep(.001,.003+fw*.35,crack))*smoothstep(.5,.62,hrV(s*.17+20.));
       outgoingLight=c*lum0;`, {}, LINE);
     return m;
   }
@@ -245,7 +268,7 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
     });
     const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new T.Float32BufferAttribute(col, 4));
     g.setAttribute("normal", new T.Float32BufferAttribute(pos.map((_, k) => k % 3 === 1 ? 1 : 0), 3)); g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2)); g.setIndex(ix);
-    const m = surface === "bricks" ? bricks(look) : surface === "asphalt" ? asphalt({ path: true, ...look }) : own(surface);
+    const m = surface === "concrete" ? concrete({ path: true, ...look }) : surface === "bricks" ? bricks(look) : surface === "asphalt" ? asphalt({ path: true, ...look }) : own(surface);
     m.vertexColors = m.transparent = true; m.depthWrite = false; Object.assign(m, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
     const mesh = new T.Mesh(g, m); mesh.receiveShadow = true; mesh.renderOrder = -2; fading.push(mesh); return mesh;
   }
@@ -258,15 +281,15 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
       list.forEach((matrix, i) => { m.setMatrixAt(i, matrix); m.setColorAt(i, tint.setScalar(tones[i])); });
       m.computeBoundingBox(); m.computeBoundingSphere(); m.castShadow = m.receiveShadow = true; m.name = name; made.push(m);
     }
-    for (const [color, { p, i }] of strips) {
+    for (const { p, i, color, wear } of strips.values()) {
       const g = new T.BufferGeometry();
       g.setAttribute("position", new T.Float32BufferAttribute(p, 3)); g.setAttribute("normal", new T.Float32BufferAttribute(p.map((_, k) => k % 3 === 1 ? 1 : 0), 3)); g.setIndex(i);
-      const m = new T.Mesh(g, paint(color)); m.receiveShadow = true; m.name = name + "_paint"; made.push(m);
+      const m = new T.Mesh(g, paint(color, wear)); m.receiveShadow = true; m.name = name + "_paint"; made.push(m);
     }
     for (const m of fading.splice(0)) { m.name = name + "_fade"; made.push(m); }
     parts.clear(); strips.clear();
     if (made.length) group.add(...made);
     return made;
   }
-  return { rail, signal, lamp, floodlight, hydrant, bin, line, cover, grate, tactile, asphalt, bricks, fade, finish };
+  return { rail, signal, lamp, floodlight, hydrant, bin, line, cover, grate, tactile, asphalt, concrete, bricks, fade, finish };
 };

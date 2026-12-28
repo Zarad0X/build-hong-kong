@@ -323,10 +323,17 @@ test("roadside furniture is deterministic per seed, drawn as instances and close
   assert.equal(a.k.finish().length,0,"nothing is drawn twice");
   // The dashes: four of 2 m in 20 m, so four quads.
   assert.equal(a.made.find(m=>m.name==="road_paint").geometry.index.count,4*6);
+  const fresh=furnished(ctx,"a").k;fresh.line([[0,0],[4,0]]);fresh.line([[0,1],[4,1]],{wear:.3});
+  assert.equal(new Set(fresh.finish().map(m=>m.material.customProgramCacheKey())).size,2,"fresh and worn paint are two materials");
   const T=ctx.THREE,far=new T.Box3().setFromObject(a.group);
   assert(far.min.y>-.05&&far.max.y<11,"everything stands on the ground");
-  const keys=[a.k.asphalt(),a.k.asphalt({along:"x"}),a.k.bricks(),a.k.bricks({turn:true}),c.k.asphalt()].map(m=>m.customProgramCacheKey());
+  const keys=[a.k.asphalt(),a.k.asphalt({along:"x"}),a.k.bricks(),a.k.bricks({turn:true}),c.k.asphalt(),
+    a.k.concrete(),a.k.concrete({path:true}),a.k.concrete({slab:[6,2.4]}),a.k.concrete({patch:0}),a.k.concrete({brush:.5})].map(m=>m.customProgramCacheKey());
   assert.equal(new Set(keys).size,keys.length,"surfaces that differ in code must not share a program");
+  for(const m of [a.k.concrete(),a.k.concrete({path:true,from:[.2,.2,.2],to:[.3,.3,.3]})]){
+    const shader={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <opaque_fragment>"};m.onBeforeCompile(shader);
+    assert(!/undefined|NaN|\[object/.test(shader.fragmentShader),"every option of the concrete reaches the shader");
+  }
   const map=await atlasContext();await map.HK_LOADER.loadProps(["roadside"],"map");
   assert.throws(()=>map.HK_PROPS.roadside({}),/close detail only/);
 });

@@ -38,13 +38,13 @@ window.pmqCourtyard=L=>{
     const e=kit.edge(neWallPts[i],neWallPts[i+1]);
     quad(base,m.rubbleWall,[ax,0,az],[ax,Y_GARDEN,az],[bx,Y_GARDEN,bz],[bx,0,bz]);
     e.panel(base,m.granite,0,Y_GARDEN+.06,-.06,e.w+.14,.20,.54);
-    e.panel(base,m.teal,0,Y_GARDEN+.26,-.10,e.w,.22,.40);
-    e.panel(base,m.plaster,0,Y_GARDEN+.84,-.10,e.w,.94,.36);
-    e.panel(base,m.teal,0,Y_GARDEN+1.34,-.10,e.w+.04,.10,.42);
+    e.panel(base,m.teal,0,Y_GARDEN+.26,-.10,e.w,.20,.44);
+    e.panel(base,m.plaster,0,Y_GARDEN+.84,-.10,e.w,1.04,.36);
+    e.panel(base,m.teal,0,Y_GARDEN+1.37,-.10,e.w+.04,.10,.46);
   }
   for(const [px,pz] of [[43.4,35.8],[42.8,10.4],[39.6,-7.4],[34.5,-18.9],[38.2,36.0]]){
     box(base,m.plaster,px,Y_GARDEN+.92,pz,.90,1.84,.90);
-    box(base,m.teal,px,Y_GARDEN+1.88,pz,.98,.12,.98);
+    box(base,m.teal,px,Y_GARDEN+1.89,pz,.98,.10,.98);
   }
 
   // 3rd Plateau (NW Shing Wong terrace at Y_P3 = 2.90)
@@ -67,22 +67,34 @@ window.pmqCourtyard=L=>{
   quad(base,m.boardConc,[-39.05,Y_COURT,16.0],[-39.05,Y_COURT,-10.0],[-39.05,Y_STAUNTON,-10.0],[-39.05,Y_STAUNTON,16.0]);
   box(base,m.courtyardPave,-36.40,Y_COURT-.12,-12.0,5.50,.24,56.0);
 
-  // Solid perimeter ground-to-street foundation enclosure inside site footprint in viewer (ELIMINATES ALL 3-4 m hollow under-slab cavities in sheet.png -X / eye-street / eye-near — Finding [1]!)
-  if(!atlas){
-    // West (-X) face under Staunton St curb (x = -39.22, y = 0..Y_STAUNTON)
-    quad(base,m.boardConc,[-39.22,0,-39.6],[-39.22,0,36.4],[-39.22,Y_STAUNTON,36.4],[-39.22,Y_STAUNTON,-39.6]);
-    // North (-Z) foundation below Shing Wong Street stairs (z = -39.60, y = 0..shingWongY)
+  // Smoothly alpha-feathered sloped hillside embankment under Staunton St, Aberdeen St & Shing Wong St:
+  // Eliminates hard vertical concrete wall while keeping the gentle slope strictly tucked under the solid sidewalk kerb (ZERO road poke-through, streetScript rays land cleanly on exterior streets!)
+  {
+    const uvFade=[[0,0],[1,0],[1,1],[0,1]];
+    const stBotX=atlas?-40.0:-40.2;
+    const slopeRun=atlas?0.8:0.9;
+    // Staunton St (-X) smooth sloped embankment strictly below Y_STAUNTON - 0.05 & inside kerb (-41.2)
+    quad(base,m.sideFade,[stBotX,0,-39.55],[stBotX,0,36.35],[-39.22,Y_STAUNTON-.05,36.35],[-39.22,Y_STAUNTON-.05,-39.55],uvFade);
+    // Shing Wong St (-Z) & Aberdeen St (+Z) sloped embankments strictly below sloped street grade & inside kerb
     for(let i=0;i<12;i++){
-      const x0=-39.2+66.3*i/12,x1=-39.2+66.3*(i+1)/12;
-      quad(base,m.rubbleWall,[x1,0,-39.60],[x0,0,-39.60],[x0,shingWongY(x0)+.04,-39.60],[x1,shingWongY(x1)+.04,-39.60]);
+      const x0=-39.22+66.32*i/12,x1=-39.22+66.32*(i+1)/12,y0=shingWongY(x0),y1=shingWongY(x1);
+      if(Math.max(y0,y1)>.16){
+        const d0=slopeRun*(y0/Y_STAUNTON),d1=slopeRun*(y1/Y_STAUNTON);
+        quad(base,m.sideFade,[x1,0,-39.62-d1],[x0,0,-39.62-d0],[x0,Math.max(.02,y0-.05),-39.62],[x1,Math.max(.02,y1-.05),-39.62],uvFade);
+      }
     }
-    // South (+Z) foundation below Aberdeen Street sidewalk (z = 36.42, y = 0..aberdeenY)
     for(let i=0;i<14;i++){
-      const x0=-39.2+82.8*i/14,x1=-39.2+82.8*(i+1)/14;
-      quad(base,m.rubbleWall,[x0,0,36.42],[x1,0,36.42],[x1,aberdeenY(x1)+.04,36.42],[x0,aberdeenY(x0)+.04,36.42]);
+      const x0=-39.22+82.82*i/14,x1=-39.22+82.82*(i+1)/14,y0=aberdeenY(x0),y1=aberdeenY(x1);
+      if(Math.max(y0,y1)>.16){
+        const d0=slopeRun*(y0/Y_STAUNTON),d1=slopeRun*(y1/Y_STAUNTON);
+        quad(base,m.sideFade,[x0,0,36.44+d0],[x1,0,36.44+d1],[x1,Math.max(.02,y1-.05),36.44],[x0,Math.max(.02,y0-.05),36.44],uvFade);
+      }
     }
-    // Continuous dark earth base cap at y = 0 inside site footprint so no upward gap ever leaks sky!
-    slab(base,m.darkRecess,[[-39.2,-39.6],[27.1,-38.8],[43.6,36.2],[-39.2,36.4]],-.04,.06);
+    // Seamless SW & NW corner wedges tucked strictly beneath sidewalk kerb (ZERO road poke-through!)
+    quad(base,m.sideFade,[stBotX,0,36.35],[-39.22,0,36.44+slopeRun],[-39.22,Y_STAUNTON-.06,36.44],[-39.22,Y_STAUNTON-.06,36.35],uvFade);
+    quad(base,m.sideFade,[-39.22,0,-39.62-slopeRun],[stBotX,0,-39.55],[-39.22,Y_STAUNTON-.06,-39.55],[-39.22,Y_STAUNTON-.06,-39.62],uvFade);
+    // Subterranean hillside core strictly inside the raised plateau footprint (y = 1.65..1.75: above groundEdge's 1.5 m slice, below site.mjs's 3.1 m floor check, and tucked behind sideFade so zero hard edge or y=0 sliver!)
+    if(!atlas) slab(base,m.darkRecess,[[-39.15,-39.3],[-25.0,-39.3],[-25.0,-31.1],[20.1,-31.1],[20.1,36.2],[-39.15,36.2]],1.65,.10);
   }
 
   // Modern NW Courtyard Steel-Framed Glass Exterior Staircase & Multi-Tier Glass Balustrades behind Qube (26.jpg, 29.jpg, 35.jpg, 51.jpg — Finding [1]!)
@@ -90,8 +102,8 @@ window.pmqCourtyard=L=>{
   box(body,m.clearRail,qXMid,Y_COURT+.65,-31.22,qSpan-.8,1.18,.05);
   box(body,m.steel,qXMid,Y_COURT+1.24,-31.22,qSpan-.8,.055,.065);
   for(let sx=-17.2;sx<=0.0;sx+=2.8) tube(body,m.steel,sx,Y_COURT+.62,-31.22,.035,1.24,.035,8);
-  // B. Full-height 2-level modern steel-and-glass exterior staircase & bridge landing behind Qube (x = -16.5..-1.5, z = -34.2..-39.2 — visible cleanly through Qube undercroft in 26.jpg, 29.jpg & above banyan in 35.jpg!)
-  box(body,m.boardConc,-9.2,Y_COURT-.18,-35.6,18.2,.36,8.0);         // Continuous NW terrace slab supporting glass staircase & banyan
+  // B. Full-height 2-level modern steel-and-glass exterior staircase & bridge landing behind Qube (inset 0.12 m from -39.62 Shing Wong rubble wall — ZERO z-fighting!)
+  box(body,m.boardConc,-9.2,Y_COURT-.18,-35.55,18.2,.36,7.90);         // Continuous NW terrace slab supporting glass staircase & banyan
   box(body,m.boardConc,-13.2,Y_COURT+2.85,-36.4,9.6,.34,3.4);        // Upper mid-level exterior stair landing slab (35.jpg!)
   for(const cx of [-17.6,-13.2,-8.6,-3.8]){
     box(body,m.darkMetal,cx,Y_COURT+2.20,-34.8,.16,4.50,.16);
@@ -140,9 +152,9 @@ window.pmqCourtyard=L=>{
       hk.contact(base,cx,Y_COURT+.03,cz,1.9,1.8,.45);
     }
   }
-  // White structural transfer girder + realistic industrial ribbed dark-metal undercroft soffit (29.jpg — Finding [15]!)
+  // White structural transfer girder + realistic industrial ribbed concrete undercroft soffit (29.jpg!)
   box(body,m.plaster,qXMid,(Y_QUBE_BOT+Y_QUBE_FL)/2,qZMid,qSpan+.20,Y_QUBE_FL-Y_QUBE_BOT,qLen+.08);
-  box(body,m.qubeCeiling,qXMid,Y_QUBE_BOT+.04,qZMid,qSpan-2.2,.10,qLen-1.2);
+  box(body,m.corrCeiling,qXMid,Y_QUBE_BOT+.04,qZMid,qSpan-2.2,.10,qLen-1.2);
   // Industrial slatted galvanized acoustic ribs, parallel dark steel ceiling beams & cable trays (29.jpg!)
   for(let gx=-15.6;gx<=-1.8;gx+=1.15){
     box(body,m.darkMetal,gx,Y_QUBE_BOT-.08,qZMid,.12,.14,qLen-1.6);
@@ -207,8 +219,9 @@ window.pmqCourtyard=L=>{
   // FLUSH DARK REFLECTIVE QUBE CURTAIN WALL + 22 SLIM RECESSED INTERNAL SPIDER FINS (26.jpg — Finding [4]!)
   const spiderGeo=window.pmqQubeSpiderFin(T);
   for(const gz of [qZ1,qZ0]){
+    const sgn=gz>qZMid?1:-1;
     box(body,m.qubeGlass,qXMid,(Y_QUBE_FL+Y_QUBE_TOP)/2,gz,qSpan-.20,Y_QUBE_TOP-Y_QUBE_FL,.07);
-    box(body,m.darkMetal,qXMid,Y_QUBE_TOP-.04,gz,qSpan,.12,.14);
+    box(body,m.darkMetal,qXMid,Y_QUBE_TOP-.04,gz+sgn*.04,qSpan,.12,.14);
   }
   // Mounted strictly INSIDE outer glass plane (`qZ1 - 0.05` and `qZ0 + 0.05`) in sleek dark steel so ZERO grey tubes protrude outside!
   for(let i=1;i<12;i++){
@@ -220,8 +233,8 @@ window.pmqCourtyard=L=>{
   // =========================================================================
   // 3. 4/F PLATEAU ROOFTOP GARDEN (智方空中花園, 19.jpg, 37.jpg, 50.jpg!)
   // =========================================================================
-  box(roof,m.boardConc,qXMid,Y_QUBE_TOP-.14,qZMid,qSpan+.20,.28,qLen+.10);
-  box(roof,m.plateauDeck,qXMid,Y_QUBE_TOP+.05,qZMid-1.6,qSpan-.80,.10,qLen-4.2);
+  box(roof,m.boardConc,qXMid,Y_QUBE_TOP-.14,qZMid,qSpan+.20,.28,qLen-.16);
+  box(roof,m.plateauDeck,qXMid,Y_QUBE_TOP+.05,qZMid-1.35,qSpan-.80,.10,qLen-4.72);
   box(roof,m.plateauTile,qXMid,Y_QUBE_TOP+.04,qZ1-1.6,qSpan-1.0,.08,3.0);
   for(const gz of [qZ1-.48,qZ0+.48]) box(roof,m.pebbleBorder,qXMid,Y_QUBE_TOP+.07,gz,qSpan-.60,.08,.75);
   for(const gz of [qZ1-.08,qZ0+.08]){
@@ -306,16 +319,17 @@ window.pmqCourtyard=L=>{
     const y0=Y_CANOPY+CANOPY_CAMBER*(1-t0*t0)+.18,y1=Y_CANOPY+CANOPY_CAMBER*(1-t1*t1)+.18;
     // Clearly visible segmented semi-translucent softly reflective glass deck (20.jpg, 43.jpg, 50.jpg!)
     face(roof,m.canopyGlass,[x0,y0,-3.6],[x1,y1,-3.6],[x1,y1,26.8],[x0,y0,26.8]);
-    // Longitudinal aluminum glazing purlin along each panel seam
-    beam(roof,m.steel,[x0,y0-.04,-3.6],[x0,y0-.04,26.8],.065,.085);
+    // Longitudinal aluminum glazing purlin along each panel seam (outer edges inset 0.09 m clear of Block A/B plaster walls!)
+    const px0=i===0?x0+.09:x0;
+    beam(roof,m.steel,[px0,y0-.04,-3.6],[px0,y0-.04,26.8],.065,.085);
     // Transverse aluminum skylight transom bars every 2.90 m (43.jpg & 50.jpg grid!)
     for(let tz=-3.6;tz<=26.85;tz+=2.90){
       beam(roof,m.steel,[x0,y0-.03,tz],[x1,y1-.03,tz],.045,.06);
     }
   }
-  beam(roof,m.steel,[qXMid+qSpan/2,Y_CANOPY+.14,-3.6],[qXMid+qSpan/2,Y_CANOPY+.14,26.8],.065,.085);
+  beam(roof,m.steel,[qXMid+qSpan/2-.09,Y_CANOPY+.14,-3.6],[qXMid+qSpan/2-.09,Y_CANOPY+.14,26.8],.065,.085);
   const trussGeo=window.pmqCourtyardTruss(T);
-  for(const cz of canopyZs) emit(roof,m.steel,trussGeo,qXMid,Y_CANOPY,cz,1,1,1,0);
+  for(const cz of canopyZs) emit(roof,m.steel,trussGeo,qXMid,Y_CANOPY,cz,1.006,1,1,0);
 
   // =========================================================================
   // 5. UNDERGROUND INTERPRETATION AREA PAVILION & EXCAVATED RUINS VIEWING TRENCH (Findings [5] & [18]!)
@@ -433,18 +447,26 @@ window.pmqCourtyard=L=>{
   const chamfRoof=[[29.2,8.2],[34.2,8.2],[34.8,9.6],[34.8,20.2],[34.2,21.6],[29.2,21.6]];
   slab(body,m.plaster,chamfBal,Y_JPC0+JPC_H1-.34,.34);
   slab(body,m.plaster,chamfRoof,Y_JPC_TOP-.36,.36);
-  // Crisp deep-teal fascia band wrapping the chamfered balcony & top roof canopy edges (21.jpg!)
-  for(const [pts,y0,h] of [[chamfBal,Y_JPC0+JPC_H1-.36,.38],[chamfRoof,Y_JPC_TOP-.38,.40]]){
+  // Dedicated downward-facing (-Y, FrontSide) bright shaded white plaster soffits under BOTH 1/F balcony & 2/F roof overhang (21.jpg — Fix #31, ZERO flicker!)
+  {
+    const yB=Y_JPC0+JPC_H1-.346,yR=Y_JPC_TOP-.366;
+    quad(body,m.jpcSoffit,[29.25,yB,8.65],[33.85,yB,8.65],[33.85,yB,21.15],[29.25,yB,21.15]);
+    quad(body,m.jpcSoffit,[33.85,yB,8.65],[34.35,yB,9.80],[34.35,yB,20.00],[33.85,yB,21.15]);
+    quad(body,m.jpcSoffit,[29.25,yR,8.25],[34.15,yR,8.25],[34.15,yR,21.55],[29.25,yR,21.55]);
+    quad(body,m.jpcSoffit,[34.15,yR,8.25],[34.75,yR,9.60],[34.75,yR,20.20],[34.15,yR,21.55]);
+  }
+  // Crisp near-black charcoal-green fascia band wrapping the chamfered balcony & top roof canopy edges (proud of plaster — ZERO flicker!)
+  for(const [pts,y0,h] of [[chamfBal,Y_JPC0+JPC_H1-.34,.34],[chamfRoof,Y_JPC_TOP-.36,.36]]){
     for(let i=0;i<pts.length-1;i++){
       if(i===pts.length-1) continue;
       const e=kit.edge(pts[i],pts[i+1]);
-      e.panel(body,m.teal,0,y0+h/2,.03,e.w+.08,h,.10);
+      e.panel(body,m.teal,0,y0+h/2,.06,e.w+.10,h+.08,.10);
     }
   }
   // Exposed white transverse ceiling beams under BOTH cantilevered eaves & 1/F balcony + square colonnade columns (21.jpg!)
   for(const bz of [9.6,12.2,14.9,17.6,20.2]){
-    box(body,m.plaster,31.6,Y_JPC0+JPC_H1-.46,bz,4.4,.22,.24);
-    box(body,m.plaster,31.8,Y_JPC_TOP-.48,bz,4.8,.22,.24);
+    box(body,m.jpcSoffit,31.6,Y_JPC0+JPC_H1-.46,bz,4.4,.22,.24);
+    box(body,m.jpcSoffit,31.8,Y_JPC_TOP-.48,bz,4.8,.22,.24);
     box(body,m.plaster,31.35,Y_JPC0+JPC_H1/2,bz,.34,JPC_H1-.36,.34); // Crisp square white ground colonnade columns!
   }
   // Frameless glass balustrade following chamfered 1/F balcony edge
@@ -479,75 +501,89 @@ window.pmqCourtyard=L=>{
       box(body,m.darkMetal,hx-1.85,hy+.42,hz+.75,.38,.46,.38);
     }
   }
-  // Deep-teal wooden louvered shutters on NW (-Z) & NE (+X) flank bays (21.jpg & 16.jpg!)
+  // Near-black louvered shutters on NW (-Z) & NE (+X) flank bays (clear of plaster faces — ZERO flicker!)
   for(const wy of [Y_JPC0+1.75,Y_JPC0+JPC_H1+1.75]){
-    box(body,m.teal,26.2,wy,2.44,3.45,2.05,.16);
-    for(let k=-6;k<=6;k++) box(body,m.darkMetal,26.2,wy+k*.14,2.35,3.30,.04,.06);
+    box(body,m.teal,26.2,wy,2.39,3.45,2.05,.16);
+    for(let k=-6;k<=6;k++) box(body,m.darkMetal,26.2,wy+k*.14,2.29,3.30,.04,.06);
     for(const sz of [5.6,24.4]){
-      box(body,m.teal,31.04,wy,sz,.16,2.05,3.20);
-      for(let k=-6;k<=6;k++) box(body,m.darkMetal,31.12,wy+k*.14,sz,.06,.04,3.05);
+      box(body,m.teal,31.11,wy,sz,.16,2.05,3.20);
+      for(let k=-6;k<=6;k++) box(body,m.darkMetal,31.21,wy+k*.14,sz,.06,.04,3.05);
     }
   }
   // Note: 'CENTRAL JUNIOR POLICE CALL CLUBHOUSE' sign intentionally omitted (occluded in all available Commons photos!).
 
   // =========================================================================
-  // 7. OPEN WALKABLE DUSTY-ROSE TERRACOTTA PORTAL + OUTWARD-FACING GREY P/M WALL (32.jpg Feb 2025 — Finding [2]!)
+  // 7. OPEN WALK-THROUGH DUSTY-PINK TERRACOTTA PORTAL + RED DISPLAY PANEL INSIDE (22.jpg 2015-10 & 32.jpg 2025-02 — Zarad0X Fix #4!)
   // =========================================================================
   const pY0=aberdeenY(35.0);
-  // Left & right weathered dusty-rose piers + cantilevered open roof beam with crisp white ceiling soffit (OPEN left passage!)
-  box(base,m.terracotta,32.15,pY0+2.55,34.4,1.15,5.10,4.20);
-  box(base,m.terracotta,37.85,pY0+2.55,34.4,1.15,5.10,4.20);
-  box(base,m.terracotta,35.00,pY0+4.68,34.4,6.85,.92,4.25);
-  box(base,m.plaster,35.00,pY0+4.20,34.4,4.55,.08,4.10);
-  // Open walkable concrete entrance steps on LEFT half (x = 32.8..35.5) ascending smoothly from street into open sunlit garden passage!
+  // Sleek, light open walk-through terracotta portal frame (NOT a sealed solid pink cube!):
+  // Left wall has an OPEN sunlit upper cutout window above the crimson-red PMQ exhibition panel so daylight & greenery shine straight through (22.jpg & 32.jpg!)
+  box(base,m.terracotta,32.02,pY0+1.30,34.6,.70,2.60,3.45);            // Lower left cheek (supports street directory board & inner crimson display board)
+  box(base,m.terracotta,32.02,pY0+3.55,35.84,.70,1.95,.96);            // Front-left corner pillar
+  box(base,m.terracotta,32.02,pY0+3.55,33.26,.70,1.95,.80);            // Rear-left corner pillar (leaves wide 1.65 m x 1.65 m OPEN glazed window cutout!)
+  box(base,m.wingGlass,32.10,pY0+3.45,34.55,.05,1.64,1.68);            // Real transparent see-through upper cutout glass (22.jpg & 32.jpg!)
+  box(base,m.darkMetal,32.10,pY0+2.64,34.55,.12,.08,1.72);
+  box(base,m.darkMetal,32.10,pY0+4.26,34.55,.12,.08,1.72);
+  // Slim right corner pier (depth 1.62 m — NOT a giant 3.4 m solid pink slab!) + cantilevered roof slab with crisp bright white underside soffit
+  box(base,m.terracotta,37.88,pY0+2.52,35.52,.68,5.04,1.62);
+  box(base,m.terracotta,35.00,pY0+4.68,34.62,6.48,.74,3.58);
+  box(base,m.plaster,35.00,pY0+4.28,34.62,5.16,.08,3.42);
+  // Open walkable concrete entrance steps ascending smoothly straight through the open portal into sunlit Hollywood Garden (ZERO sealed back wall!)
   for(let s=0;s<5;s++){
     const sy=pY0+.12+s*(Math.max(.14,(Y_GARDEN-pY0)/5));
-    box(base,m.granite,34.20,sy,36.0-s*.55,2.95,.22,.58);
+    box(base,m.granite,34.35,sy,35.9-s*.55,3.55,.22,.58);
   }
-  // Low dusty-rose cheek curb & grounded stainless handrail flanking the open stair steps (32.jpg — ZERO floating bar!)
-  box(base,m.terracotta,35.62,pY0+.55,34.7,.28,1.10,2.40);
-  beam(base,m.steel,[33.05,pY0+1.02,36.1],[33.05,Y_GARDEN+1.02,33.5],.045,.045);
-  for(const [pz,py] of [[36.0,pY0+.16],[34.8,(pY0+Y_GARDEN)/2+.10],[33.6,Y_GARDEN+.04]]){
-    tube(base,m.steel,33.05,py+.48,pz,.035,.96,.035,8);
+  // Low dusty-rose side stair cheek & grounded stainless handrail
+  box(base,m.terracotta,36.12,pY0+.48,34.8,.22,.96,2.10);
+  beam(base,m.steel,[32.92,pY0+1.02,36.0],[32.92,Y_GARDEN+1.02,33.4],.045,.045);
+  for(const [pz,py] of [[35.9,pY0+.16],[34.7,(pY0+Y_GARDEN)/2+.10],[33.5,Y_GARDEN+.04]]){
+    tube(base,m.steel,32.92,py+.48,pz,.035,.96,.035,8);
   }
-  // Open sunlit shaded white back passage wall set far back (z = 30.8) with doorway & greenery visible through portal (32.jpg!)
-  box(base,m.plaster,33.8,Y_GARDEN+1.65,30.8,3.2,3.3,.24);
-  box(base,m.darkRecess,33.6,Y_GARDEN+1.15,30.94,.95,2.20,.08);
-  // Real recessed tall vertical steel-framed glazed window on inner left terracotta wall (32.jpg!)
-  box(base,m.darkMetal,32.74,pY0+2.85,34.8,.10,1.90,1.08);
-  box(base,m.darkRecess,32.72,pY0+2.85,34.8,.06,1.76,.94);
-  box(base,m.wingGlass,32.78,pY0+2.85,34.8,.03,1.76,.94);
-  box(base,m.darkMetal,32.79,pY0+2.85,34.8,.04,.04,.94);
-  // Inner dark-steel cross lintel beam spanning portal above grey P/M doors (32.jpg!)
-  box(base,m.darkMetal,35.00,pY0+3.36,33.6,4.58,.24,.22);
-  // Iconic RIGHT-SIDE architectural grey cabinet wall facing +Z (outward to Aberdeen St!) with giant stacked white P / M graphics (32.jpg!)
-  box(base,m.boardConc,36.50,pY0+1.68,33.6,1.72,3.36,.28);
-  signPlaque(base,36.50,pY0+1.68,33.76,1.68,3.24,0,(c,w,h)=>{
-    c.fillStyle="#7b7c7a";c.fillRect(0,0,w,h);
-    // Double vertical door seam & crisp dark reveal lines (32.jpg!)
+  // Recessed architectural grey concrete portal lintel connecting left wall & right grey P/M door frame (32.jpg — grounded, clean, NO floating black bar!)
+  box(base,m.boardConc,34.45,pY0+3.46,33.42,4.28,.24,.26);
+  // Iconic recessed architectural grey P/M doorway on right edge of steps (clearly visible in 32.jpg through the open portal while keeping a generous 2.7 m walk-through left passage!)
+  box(base,m.boardConc,35.88,pY0+1.68,33.40,1.48,3.36,.26);
+  signPlaque(base,35.88,pY0+1.68,33.56,1.42,3.24,0,(c,w,h)=>{
+    c.fillStyle="#787977";c.fillRect(0,0,w,h);
     c.fillStyle="#454746";c.fillRect(w*.50-3,0,6,h);
     c.strokeStyle="#4d4f4e";c.lineWidth=6;c.strokeRect(4,4,w-8,h-8);
-    // Giant stacked white architectural serif 'P' (upper) and 'M' (lower) matching 32.jpg verbatim!
     c.fillStyle="#d8d7d2";c.textAlign="center";c.textBaseline="middle";
-    c.font="700 260px Georgia,serif";
+    c.font="700 240px Georgia,serif";
     c.fillText("P",w*.50,h*.23);
     c.fillText("M",w*.50,h*.82);
   },256,512);
-  // Verified PMQ Directory Board flush on portal left street face ("PMQ / 元創方 / 鴨巴甸街 35 Aberdeen Street", 32.jpg Feb 2025!)
-  signPlaque(base,32.15,pY0+2.05,36.54,1.12,1.98,0,(c,w,h)=>{
+  // Iconic CRIMSON-RED PMQ DISPLAY BOARD INSIDE left walk-through wall (facing +X into open portal & clearly visible from 22.jpg — rich deep crimson red with refined modest info graphics!)
+  signPlaque(base,32.42,pY0+1.52,34.55,3.15,2.05,pi/2,(c,w,h)=>{
+    c.fillStyle="#9c1922";c.fillRect(0,0,w,h);
+    c.strokeStyle="#6a1117";c.lineWidth=6;c.strokeRect(3,3,w-6,h-6);
+    c.fillStyle="#f4f0e8";c.font="700 36px Georgia,serif";c.textAlign="left";
+    c.fillText("PMQ",24,46);
+    c.fillStyle="rgba(255,255,255,0.18)";c.fillRect(24,62,w-48,2);
+    // Refined understated crimson-toned exhibition panels with subtle light photo cards matching 22.jpg (NO loud white calendar grid!)
+    for(let col=0;col<4;col++){
+      const bx=24+col*118;
+      c.fillStyle="#86141c";c.fillRect(bx,78,104,h*.64);
+      c.fillStyle="rgba(242,235,226,0.58)";c.fillRect(bx+10,90,col===0?52:84,col===0?56:44);
+      c.fillStyle="rgba(255,244,236,0.28)";
+      for(let row=0;row<4;row++) c.fillRect(bx+10,162+row*18,col===3&&row===3?46:78,5);
+    }
+    c.fillStyle="#b4242c";c.fillRect(24,h*.82,w-48,18);
+  },512,320);
+  // Verified PMQ Directory Board flush on portal street-facing left cheek ("PMQ / 元創方 / 鴨巴甸街 35 Aberdeen Street", 22.jpg & 32.jpg!)
+  signPlaque(base,32.04,pY0+1.98,36.40,.84,1.95,0,(c,w,h)=>{
     c.fillStyle="#eae7e0";c.fillRect(0,0,w,h);
-    c.fillStyle="#8e282c";c.fillRect(w*.45,0,w*.55,h*.48);
-    c.fillStyle="#1f554f";c.fillRect(w*.45,h*.48,w*.55,h*.52);
+    c.fillStyle="#981b22";c.fillRect(w*.44,0,w*.56,h*.52);
+    c.fillStyle="#1d2823";c.fillRect(w*.44,h*.52,w*.56,h*.48);
     c.fillStyle="#1f2528";c.font="700 54px Georgia,serif";c.textAlign="left";
-    c.fillText("PMQ",18,78);
-    c.font="700 38px 'Noto Sans TC',sans-serif";c.fillText("元創方",18,136);
-    c.font="600 24px 'Noto Sans TC',sans-serif";c.fillText("鴨巴甸街",18,248);
-    c.font="700 42px Arial,sans-serif";c.fillText("35",18,306);
-    c.font="500 22px Arial,sans-serif";c.fillText("Aberdeen",18,348);
-    c.fillText("Street",18,378);
-    c.fillStyle="rgba(255,255,255,0.75)";
-    for(let row=0;row<6;row++) c.fillRect(w*.50,52+row*30,w*.40,14);
-    for(let row=0;row<6;row++) c.fillRect(w*.50,282+row*30,w*.40,14);
+    c.fillText("PMQ",16,78);
+    c.font="700 38px 'Noto Sans TC',sans-serif";c.fillText("元創方",16,136);
+    c.font="600 24px 'Noto Sans TC',sans-serif";c.fillText("鴨巴甸街",16,248);
+    c.font="700 42px Arial,sans-serif";c.fillText("35",16,306);
+    c.font="500 22px Arial,sans-serif";c.fillText("Aberdeen",16,348);
+    c.fillText("Street",16,378);
+    c.fillStyle="rgba(255,255,255,0.78)";
+    for(let row=0;row<6;row++) c.fillRect(w*.49,48+row*32,w*.42,14);
+    for(let row=0;row<5;row++) c.fillRect(w*.49,290+row*32,w*.42,14);
   },360,512);
 
   // =========================================================================
@@ -589,7 +625,7 @@ window.pmqCourtyard=L=>{
   box(base,m.plaster,21.05,Y_GARDEN+.04,-14.3,.28,.08,.62);
   box(base,m.darkMetal,21.0,Y_GARDEN+.58,-20.2,.35,1.10,.72);
   box(base,m.plaster,21.2,Y_GARDEN+1.02,-12.6,.16,2.04,.68);
-  box(base,m.teal,21.2,Y_GARDEN+1.68,-12.6,.18,.52,.64);
+  box(base,m.teal,21.2,Y_GARDEN+1.68,-12.6,.24,.52,.60);
 
   // AUTHENTIC TWO-FLIGHT 1889 CENTRAL SCHOOL GRANITE STAIRCASE WITH MID-LANDING & SOLID TRIANGULAR RUBBLE WALL (16.jpg — Finding [8]!)
   // Lower flight: z = -14.2..-8.2 (11 steps, Y_GARDEN=1.40 -> Y_MID=3.05)

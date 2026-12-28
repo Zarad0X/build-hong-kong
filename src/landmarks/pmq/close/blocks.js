@@ -34,13 +34,13 @@ window.pmqBlocks=L=>{
     const coreBackIn=coreIn+sOut*.58;
     const coreBackOut=coreOut+sIn*.42;
     const solidMid=(coreBackIn+coreBackOut)/2,solidW=Math.abs(coreBackOut-coreBackIn);
-    box(body,m.plasterShade,solidMid,(Y_COURT+yWhiteTop)/2,(z0+z1)/2,solidW,yWhiteTop-Y_COURT,mainLen-.12);
+    box(body,m.plasterShade,solidMid,(Y_COURT+yWhiteTop-.08)/2,(z0+z1)/2,solidW,yWhiteTop-Y_COURT-.08,mainLen-.28);
 
     // --- B. GROUND FLOOR (G/F) COURTYARD SHOPFRONT COLONNADE ---
     box(body,m.plaster,xIn+sOut*.28,yGTop-.26,(z0+z1)/2,.58,.52,mainLen+.10);
     box(body,m.teal,xIn+sOut*.02,yGTop-.52,(z0+z1)/2,.14,.10,mainLen+.14);
-    box(body,m.plasterShade,xIn+sOut*1.18,yGTop-.08,(z0+z1)/2,2.30,.16,mainLen);
-    box(body,m.courtyardPave,xIn+sOut*1.18,Y_COURT-.06,(z0+z1)/2,2.36,.12,mainLen);
+    box(body,m.plasterShade,xIn+sOut*1.48,yGTop-.14,(z0+z1)/2,1.72,.14,mainLen-.28);
+    box(body,m.courtyardPave,xIn+sOut*1.18,Y_COURT-.06,(z0+z1)/2,2.36,.12,mainLen-.20);
 
     for(let i=0;i<=N_BAYS*2;i++){
       const pz=z0+i*(pitch/2);
@@ -163,36 +163,39 @@ window.pmqBlocks=L=>{
     for(let f=0;f<stdUpper;f++){
       const yFl=yGTop+f*FL_H;
       const ySlabTop=yFl+FL_H;
-      // Structural core floor slab (recessed slightly from corridor edge so terrazzo corridor slab shows cleanly!)
-      box(body,m.plasterShade,xMid+sOut*1.10,yFl+.12,(z0+z1)/2,depth-2.25,.24,mainLen);
+      // Structural core floor slab (inset cleanly clear of outer white plaster spandrel & end wings — ZERO z-fighting!)
+      const slabX0=xIn+sOut*2.36,slabX1=xOut+sIn*.42;
+      box(body,m.plasterShade,(slabX0+slabX1)/2,yFl+.14,(z0+z1)/2,Math.abs(slabX1-slabX0),.18,mainLen-.28);
       // 1) POLISHED GREY TERRAZZO OPEN-AIR CORRIDOR WALKWAY + TACTILE GUIDE STRIPS (28.jpg, 47.jpg, 48.jpg — Finding [15]!)
-      box(body,m.corridorFloor,xIn+sOut*1.20,yFl+.13,(z0+z1)/2,2.32,.24,mainLen);
+      box(body,m.corridorFloor,xIn+sOut*1.32,yFl+.14,(z0+z1)/2,2.02,.20,mainLen-.18);
 
-      // Crisp weathered white concrete parapet spandrel band + signature top & bottom deep-teal trim
+      // Crisp weathered white concrete parapet spandrel band + signature top & bottom near-black charcoal-green trim
       box(body,m.plaster,xIn+sOut*.14,yFl+.46,(z0+z1)/2,.28,.92,mainLen+.06);
       box(body,m.teal,xIn-sOut*.02,yFl+.93,(z0+z1)/2,.16,.11,mainLen+.12);
       box(body,m.teal,xIn-sOut*.02,yFl-.02,(z0+z1)/2,.14,.10,mainLen+.12);
       box(body,m.plaster,xIn+sOut*.22,ySlabTop-.16,(z0+z1)/2,.44,.32,mainLen+.04);
 
-      // Exposed corridor ceiling longitudinal batten slats & slim twin conduits/cable trays (28.jpg, 47.jpg — Finding [15]!)
+      // Exposed medium-grey concrete corridor ceiling soffit, dark metal battens, twin conduits & galvanized ducts (11.jpg, 28.jpg, 34.jpg, 47.jpg!)
+      box(body,m.corrCeiling,xIn+sOut*1.40,ySlabTop-.23,(z0+z1)/2,1.90,.06,mainLen-.30);
       for(const cxOff of [.68,1.02,1.36,1.70]){
-        box(body,m.darkMetal,xIn+sOut*cxOff,ySlabTop-.27,(z0+z1)/2,.045,.07,mainLen-1.0);
+        box(body,m.darkMetal,xIn+sOut*cxOff,ySlabTop-.30,(z0+z1)/2,.055,.09,mainLen-1.0);
       }
-      box(body,m.galv,xIn+sOut*1.86,ySlabTop-.32,(z0+z1)/2,.36,.055,mainLen-1.2);
-      box(body,m.redPipe,xIn+sOut*.46,ySlabTop-.30,(z0+z1)/2,.032,.032,mainLen-1.2); // Slim realistic fire sprinkler pipe!
+      box(body,m.galv,xIn+sOut*1.82,ySlabTop-.36,(z0+z1)/2,.40,.075,mainLen-1.2);
+      box(body,m.darkMetal,xIn+sOut*1.44,ySlabTop-.40,(z0+z1)/2,.16,.11,mainLen-1.2); // Overhead HVAC/electrical conduit run
+      box(body,m.redPipe,xIn+sOut*.58,ySlabTop-.33,(z0+z1)/2,.038,.038,mainLen-1.2);
 
-      // 14 Individual Warm-Lit Designer Studio Units along recessed corridor back wall (`coreIn`)
+      // 14 Individual Warm-Lit Designer Studio Units along deeply shadowed corridor back wall (`coreIn`)
       for(let u=0;u<N_BAYS*2;u++){
         const uz0=z0+u*unitW,uzMid=uz0+unitW/2;
         const seedIdx=(isStaunton?17:53)+f*29+u*7;
-        const isClosed=(f>=4&&seedIdx%3!==0)||(seedIdx%11<4);
+        const isClosed=(f>=4&&seedIdx%3===0)||(seedIdx%17===0);
         const stVariant=isClosed?(6+(seedIdx%2)):(seedIdx%6);
         const stMat=m.studios[stVariant];
         // Deep recessed illuminated studio interior backdrop (0.36 m behind display glass!)
         emit(body,stMat,planeGeo,coreIn+sOut*.36,yFl+1.82,uzMid-.36,2.52,1.82,1,sIn>0?pi/2:-pi/2);
-        // White plastered knee wall below studio showcase window
-        box(body,m.plaster,coreIn-sOut*.02,yFl+.52,uzMid-.36,.16,.86,2.62);
-        // Multi-pane deep-teal steel studio showcase window + clear glass (4x3 grid per 34.jpg & 48.jpg!)
+        // Deeply shadowed plastered knee wall below studio showcase window (recedes into dark corridor per 11.jpg!)
+        box(body,m.plasterShade,coreIn-sOut*.02,yFl+.52,uzMid-.36,.16,.86,2.62);
+        // Multi-pane near-black charcoal-green steel studio showcase window + clear glass
         box(body,m.studioGlass,coreIn-sOut*.04,yFl+1.82,uzMid-.36,.04,1.76,2.46);
         box(body,m.teal,coreIn-sOut*.05,yFl+2.72,uzMid-.36,.10,.08,2.56);
         box(body,m.teal,coreIn-sOut*.05,yFl+.96,uzMid-.36,.10,.07,2.56);
@@ -202,23 +205,24 @@ window.pmqBlocks=L=>{
         }
         box(body,m.teal,coreIn-sOut*.05,yFl+1.84,uzMid-.36,.06,.045,2.48);
         box(body,m.teal,coreIn-sOut*.05,yFl+2.30,uzMid-.36,.06,.045,2.48);
-        // Deep-teal studio entrance door with upper vision glass pane & brushed handle (34.jpg, 47.jpg, 48.jpg!)
+        // Near-black studio entrance door with upper vision glass pane & brushed handle
         const doorZ=uzMid+1.42;
         box(body,m.teal,coreIn+sOut*.06,yFl+1.25,doorZ,.12,2.14,.92);
         box(body,m.studioGlass,coreIn+sOut*.03,yFl+1.72,doorZ,.04,.74,.56);
         box(body,m.steel,coreIn-sOut*.02,yFl+1.12,doorZ-.32,.04,.22,.03);
-        // White unit-number pilaster & compact backlit unit box
-        box(body,m.plaster,coreIn-sOut*.04,yFl+1.52,uzMid+.90,.18,2.80,.28);
+        // Shadowed unit-number pilaster & compact backlit unit box
+        box(body,m.plasterShade,coreIn-sOut*.04,yFl+1.52,uzMid+.90,.18,2.80,.28);
         box(body,m.darkMetal,coreIn-sOut*.14,yFl+2.05,uzMid+.90,.10,.14,.18);
-        // Overhead corridor tube light outside studio door
-        box(body,m.corrTube,xIn+sOut*1.92,ySlabTop-.30,uzMid,.09,.045,1.15);
+        // Warm glowing overhead corridor linear tube light & recessed studio glow strip (11.jpg & 34.jpg!)
+        box(body,isClosed?m.corrTube:m.warmLamp,xIn+sOut*1.88,ySlabTop-.31,uzMid,.10,.05,1.25);
+        if(!isClosed) box(body,m.warmLamp,coreIn+sOut*.22,yFl+2.58,uzMid-.36,.08,.06,2.10);
       }
 
       // 7 Structural Bays: paired projecting multi-pane teal kitchen-window booths + open balustrade + slim ACs & fans
       for(let b=0;b<N_BAYS;b++){
         const bz0=z0+b*pitch;
         const winZ=bz0+1.95;
-        box(body,m.plaster,xIn+sOut*.18,yFl+1.95,winZ,.36,2.08,.24);
+        box(body,m.plaster,xIn+sOut*.18,yFl+1.95,winZ,.34,2.00,.24);
         for(const sw of [-1,1]){
           const wz=winZ+sw*.86;
           box(body,m.teal,xIn+sOut*.10,yFl+2.94,wz,.14,.10,1.48);
@@ -230,7 +234,9 @@ window.pmqBlocks=L=>{
           box(body,m.teal,xIn+sOut*.11,yFl+1.96,wz,.06,.045,1.34);
           for(const dy of [-.48,.48]) box(body,m.teal,xIn+sOut*.11,yFl+1.96+dy,wz,.05,.035,1.34);
           for(const dz of [-.34,.34]) box(body,m.teal,xIn+sOut*.11,yFl+1.96,wz+dz,.05,1.86,.035);
-          box(body,m.plaster,xIn+sOut*.56,yFl+1.56,winZ+sw*1.58,.96,2.92,.16);
+          // Crisp outer white booth fin + full-height grounded inner cheek wall reaching corridor floor (28.jpg, 47.jpg — Fix #30, zero flicker!)
+          box(body,m.plaster,xIn+sOut*.16,yFl+1.96,winZ+sw*1.58,.24,1.98,.16);
+          box(body,m.plasterShade,xIn+sOut*.66,yFl+1.59,winZ+sw*1.58,.76,2.74,.15);
         }
         const openZ=bz0+pitch*.65,openLen=pitch-3.25;
         box(body,m.teal,xIn+sOut*.04,yFl+1.34,openZ,.060,.060,openLen);
@@ -251,9 +257,10 @@ window.pmqBlocks=L=>{
           const ang=bl*(2*pi/3)+(f+b)*.5;
           box(body,m.darkMetal,xIn+sOut*1.12+Math.cos(ang)*.34,ySlabTop-.57,fanZ+Math.sin(ang)*.34,.56,.02,.09,-ang);
         }
-        // Overhead corridor linear LED tube fixture
-        box(body,m.steel,xIn+sOut*.88,ySlabTop-.29,openZ+openLen*.02,.12,.04,1.35);
-        box(body,m.corrTube,xIn+sOut*.88,ySlabTop-.32,openZ+openLen*.02,.08,.03,1.28);
+        // Overhead corridor warm linear LED tube fixture (pops clearly out of shadowed soffit per 11.jpg & 34.jpg!)
+        box(body,m.steel,xIn+sOut*.88,ySlabTop-.32,openZ+openLen*.02,.13,.04,1.62);
+        box(body,m.warmLamp,xIn+sOut*.88,ySlabTop-.37,openZ+openLen*.02,.10,.055,1.56);
+        box(body,m.warmLamp,xIn+sOut*1.56,ySlabTop-.37,openZ-openLen*.18,.08,.045,1.10);
         // Subtle corridor display rack / wooden bench tucked cleanly against studio wall (clear of stainless tactile strip in 47.jpg!)
         if((f*7+b*3)%3===0){
           box(body,m.birch,xIn+sOut*1.92,yFl+.48,openZ-.4,.36,.52,1.05);
@@ -280,10 +287,10 @@ window.pmqBlocks=L=>{
         // Wide crisp white utility pier between balcony pairs with RECESSED dark twin vertical louvre vent slots (12.jpg, 25.jpg!)
         box(body,m.plaster,xOut+sIn*.78,yFl+1.96,pierZ,1.56,2.14,1.72);
         for(const dv of [-.40,.40]){
-          // Recessed dark vertical slot set back cleanly into white pier face (not protruding green frame!)
+          // Recessed dark vertical slot set back cleanly into white pier face (clear of teal jambs — zero flicker!)
           box(body,m.darkRecess,xOut+sOut*.01,yFl+1.52,pierZ+dv,.05,.96,.24);
-          box(body,m.teal,xOut+sOut*.02,yFl+1.52,pierZ+dv-.13,.04,1.00,.035);
-          box(body,m.teal,xOut+sOut*.02,yFl+1.52,pierZ+dv+.13,.04,1.00,.035);
+          box(body,m.teal,xOut+sOut*.055,yFl+1.52,pierZ+dv-.14,.04,1.00,.035);
+          box(body,m.teal,xOut+sOut*.055,yFl+1.52,pierZ+dv+.14,.04,1.00,.035);
         }
         // Central white shear divider wall between the pair of deep recessed balconies
         const midDivZ=bz0+1.72+(pitch-1.72)/2;
@@ -319,20 +326,21 @@ window.pmqBlocks=L=>{
     // --- D. HOLLYWOOD BLOCK 6/F CONTEMPORARY DARK CHARCOAL ROOFTOP PAVILION (22.jpg, 24.jpg, 20.jpg) ---
     if(hasDarkTopPav){
       const yP0=yWhiteTop,hP=3.50;
-      box(body,m.slatePav,xMid,yP0+hP/2,(z0+z1)/2,depth-.30,hP,mainLen+.10);
+      box(body,m.slatePav,xMid+.22,yP0+hP/2,(z0+z1)/2,depth-.78,hP-.04,mainLen-.16);
       box(body,m.darkRecess,xOut-sOut*.35,yP0+1.70,(z0+z1)/2,.14,2.15,mainLen-1.6);
       box(body,m.qubeGlass,xOut-sOut*.08,yP0+1.70,(z0+z1)/2,.08,2.25,mainLen-.8);
-      box(body,m.slatePav,xOut-sOut*.06,yP0+3.18,(z0+z1)/2,.24,.64,mainLen+.16);
-      box(body,m.slatePav,xOut-sOut*.06,yP0+.28,(z0+z1)/2,.24,.56,mainLen+.16);
+      box(body,m.slatePav,xOut-sOut*.06,yP0+3.18,(z0+z1)/2,.24,.60,mainLen-.06);
+      box(body,m.slatePav,xOut-sOut*.06,yP0+.28,(z0+z1)/2,.24,.52,mainLen-.06);
       for(let z=z0+1.5;z<=z1-1.0;z+=3.2) box(body,m.darkMetal,xOut-sOut*.05,yP0+1.70,z,.08,2.30,.08);
-      box(body,m.plaster,xIn+sOut*.18,yP0+hP/2,(z0+z1)/2,.36,hP,mainLen+.06);
+      box(body,m.plaster,xIn+sOut*.18,yP0+hP/2,(z0+z1)/2,.36,hP-.04,mainLen+.06);
       emit(body,m.studios[2],planeGeo,xIn+sOut*.45,yP0+1.75,(z0+z1)/2,mainLen-2.0,2.00,1,-pi/2);
       box(body,m.studioGlass,xIn+sOut*.08,yP0+1.75,(z0+z1)/2,.06,2.10,mainLen-1.0);
       for(let z=z0+1.5;z<=z1-1.0;z+=2.9) box(body,m.steel,xIn+sOut*.05,yP0+1.75,z,.08,2.15,.08);
-      // Dark charcoal SE end penthouse box (22.jpg, 24.jpg, 20.jpg!)
-      box(body,m.slatePav,(3.30+13.87)/2,yP0+hP/2,(27.20+35.03)/2,10.58,hP,7.84);
-      box(body,m.qubeGlass,13.90,yP0+1.75,31.12,.08,2.10,7.20);
-      box(body,m.qubeGlass,8.58,yP0+1.75,35.06,9.80,2.10,.08);
+      // Dark charcoal SE end penthouse box sitting cleanly on SE end wing (22.jpg, 24.jpg, 20.jpg — zero overlap with white parapet!)
+      box(body,m.slatePav,(3.30+13.87)/2,yP0+hP/2,(27.28+35.03)/2,10.58,hP,7.75);
+      box(roof,m.roofConc,(3.30+13.87)/2,yRoofTop+.06,(27.28+35.03)/2,10.10,.12,7.30);
+      box(body,m.qubeGlass,13.90,yP0+1.75,31.16,.08,2.10,7.10);
+      box(body,m.qubeGlass,8.58,yP0+1.75,35.07,9.80,2.10,.08);
     }
 
     // --- E. STEPPED SE & NW END WINGS + 4 PORTHOLE STAIR TOWERS (22 BLENDER PORTHOLES!) ---
@@ -347,14 +355,16 @@ window.pmqBlocks=L=>{
       const ewXMid=(ewXOut+ewXIn)/2,ewXW=Math.abs(ewXOut-ewXIn);
       const wingH=yWhiteTop-Y_COURT;
       box(body,m.plaster,ewXMid,Y_COURT+wingH/2,ewZMid,ewXW,wingH,ewZLen);
-      box(roof,m.roofConc,ewXMid,yWhiteTop+.06,ewZMid,ewXW-.32,.14,ewZLen-.32);
-      const pw=.34,ph=.84;
-      for(const sx of [-1,1]){
-        box(roof,m.plaster,ewXMid+sx*(ewXW/2-pw/2),yWhiteTop+ph/2,ewZMid,pw,ph,ewZLen);
-        box(roof,m.teal,ewXMid+sx*(ewXW/2-pw/2),yWhiteTop+ph+.05,ewZMid,pw+.06,.10,ewZLen+.06);
+      if(!(hasDarkTopPav&&ew.dirZ>0)){
+        box(roof,m.roofConc,ewXMid,yWhiteTop+.06,ewZMid,ewXW-.32,.14,ewZLen-.32);
+        const pw=.34,ph=.84;
+        for(const sx of [-1,1]){
+          box(roof,m.plaster,ewXMid+sx*(ewXW/2-pw/2),yWhiteTop+ph/2,ewZMid,pw,ph,ewZLen);
+          box(roof,m.teal,ewXMid+sx*(ewXW/2-pw/2),yWhiteTop+ph+.05,ewZMid,pw+.08,.10,ewZLen+.08);
+        }
+        box(roof,m.plaster,ewXMid,yWhiteTop+ph/2,ew.zEnd-ew.dirZ*(pw/2),ewXW-.70,ph,pw);
+        box(roof,m.teal,ewXMid,yWhiteTop+ph+.05,ew.zEnd-ew.dirZ*(pw/2),ewXW+.08,.10,pw+.08);
       }
-      box(roof,m.plaster,ewXMid,yWhiteTop+ph/2,ew.zEnd-ew.dirZ*(pw/2),ewXW,ph,pw);
-      box(roof,m.teal,ewXMid,yWhiteTop+ph+.05,ew.zEnd-ew.dirZ*(pw/2),ewXW+.06,.10,pw+.06);
 
       // Stepped inner courtyard-corner porthole stair tower (20.jpg, 13.jpg)
       const pZMid=(ew.zStart+ew.zStep)/2,pZLen=Math.abs(ew.zStep-ew.zStart);
@@ -415,13 +425,14 @@ window.pmqBlocks=L=>{
           box(body,m.teal,ewXMid,wy,endZ+.06,.05,1.22,.05);
           box(body,m.teal,ewXMid,wy,endZ+.06,1.22,.05,.05);
         }else{
-          box(body,m.plaster,ewXMid,wy+.88,ew.zEnd+ew.dirZ*.30,ewXW-.90,.14,.62);
-          box(body,m.teal,ewXMid,wy+.96,ew.zEnd+ew.dirZ*.32,ewXW-.86,.06,.64);
+          box(body,m.plaster,ewXMid,wy+.88,ew.zEnd+ew.dirZ*.30,ewXW-.90,.14,.60);
+          box(body,m.teal,ewXMid,wy+.98,ew.zEnd+ew.dirZ*.34,ewXW-.82,.06,.68);
           for(const uOff of [-3.1,0.0,3.1]){
             for(const sPair of [-.52,.52]){
-              box(body,m.teal,ewXMid+uOff+sPair,wy,endZ,.62,1.38,.12);
-              box(body,m.darkRecess,ewXMid+uOff+sPair,wy,endZ+ew.dirZ*.01,.48,1.22,.06);
-              box(body,m.wingGlass,ewXMid+uOff+sPair,wy,endZ+ew.dirZ*.04,.48,1.22,.03);
+              // Separated frame & recessed dark glass plane (>= 0.033 m gap — ZERO z-fighting!)
+              box(body,m.teal,ewXMid+uOff+sPair,wy,endZ,.62,1.38,.08);
+              box(body,m.darkRecess,ewXMid+uOff+sPair,wy,endZ+ew.dirZ*.058,.48,1.22,.03);
+              box(body,m.wingGlass,ewXMid+uOff+sPair,wy,endZ+ew.dirZ*.085,.48,1.22,.02);
             }
           }
         }
@@ -429,16 +440,21 @@ window.pmqBlocks=L=>{
     }
 
     // --- F. WEATHERED FLAT CONCRETE ROOF DECK & ROOFTOP MEP ---
-    box(roof,m.roofConc,xMid,yRoofTop+.08,(z0+z1)/2,depth-.20,.18,mainLen-.10);
-    for(let b=1;b<N_BAYS;b++) box(roof,m.boardConc,xMid,yRoofTop+.20,z0+b*pitch,depth-.90,.06,.16);
-    box(roof,m.concreteDark,xMid+(isStaunton?4.4:-4.4),yRoofTop+.19,(z0+z1)/2,1.15,.04,mainLen-4.2);
-    for(const px of [-2.4,-1.0,1.4,2.1]) box(roof,m.galv,xMid+px,yRoofTop+.34,(z0+z1)/2,.10,.10,mainLen-3.6);
-    for(let pz=z0+4.0;pz<=z1-4.0;pz+=5.8) box(roof,m.boardConc,xMid-.2,yRoofTop+.24,pz,5.2,.14,.22);
+    box(roof,m.roofConc,xMid,yRoofTop+.06,(z0+z1)/2,depth-.20,.14,mainLen-.10);
+    for(let b=1;b<N_BAYS;b++) box(roof,m.boardConc,xMid,yRoofTop+.15,z0+b*pitch,depth-.90,.04,.16);
+    box(roof,m.concreteDark,xMid+(isStaunton?4.4:-4.4),yRoofTop+.22,(z0+z1)/2,1.15,.04,mainLen-4.2);
+    for(const px of [-2.4,-1.0,1.4,2.1]) box(roof,m.galv,xMid+px,yRoofTop+.36,(z0+z1)/2,.10,.10,mainLen-3.6);
+    for(let pz=z0+4.0;pz<=z1-4.0;pz+=5.8) box(roof,m.boardConc,xMid-.2,yRoofTop+.25,pz,5.2,.12,.22);
     const paraH=0.88;
-    box(roof,m.plaster,xIn+sOut*.18,yRoofTop+paraH/2,(z0+z1)/2,.36,paraH,mainLen+.08);
-    box(roof,m.teal,xIn+sOut*.18,yRoofTop+paraH+.05,(z0+z1)/2,.42,.10,mainLen+.14);
-    box(roof,m.plaster,xOut+sIn*.18,yRoofTop+paraH/2,(z0+z1)/2,.36,paraH,mainLen+.08);
-    box(roof,m.teal,xOut+sIn*.18,yRoofTop+paraH+.05,(z0+z1)/2,.42,.10,mainLen+.14);
+    box(roof,m.plaster,xIn+sOut*.18,yRoofTop+paraH/2+.02,(z0+z1)/2,.36,paraH-.04,mainLen+.08);
+    box(roof,m.teal,xIn+sOut*.18,yRoofTop+paraH+.05,(z0+z1)/2,.44,.10,mainLen+.14);
+    if(!hasDarkTopPav){
+      box(roof,m.plaster,xOut+sIn*.18,yRoofTop+paraH/2+.02,(z0+z1)/2,.36,paraH-.04,mainLen+.08);
+      box(roof,m.teal,xOut+sIn*.18,yRoofTop+paraH+.05,(z0+z1)/2,.44,.10,mainLen+.14);
+    }else{
+      box(roof,m.slatePav,xOut+sIn*.18,yRoofTop+paraH/2+.02,(z0+z1)/2,.36,paraH-.04,mainLen+.08);
+      box(roof,m.teal,xOut+sIn*.18,yRoofTop+paraH+.05,(z0+z1)/2,.44,.10,mainLen+.14);
+    }
 
     if(isStaunton){
       for(const rz of [29.8,-32.5]){
@@ -498,22 +514,22 @@ window.pmqBlocks=L=>{
   box(body,m.teal,-39.10,Y_STAUNTON+subH+.50,26.2,.32,.07,20.48);
   // Vertical architectural pilaster reveals flanking the steel doors (38.jpg!)
   for(const pz of [19.4,24.0,28.8,34.4]) box(body,m.plaster,-39.24,Y_STAUNTON+subH/2,pz,.14,subH,.48);
-  // Detailed dark-grey double steel substation doors: recessed jambs, center stile, handles, ventilation louvres & drip hoods (38.jpg!)
+  // Detailed weathered brownish-grey double steel substation doors: recessed jambs, center stile, handles, ventilation louvres & drip hoods (12.jpg & 38.jpg!)
   for(const [dz,dw,dh,dbl] of [[20.8,1.20,2.75,false],[26.0,2.55,3.35,true],[32.0,3.15,3.45,true]]){
-    // Recessed steel outer jamb & header frame
-    box(body,m.darkMetal,-39.22,Y_STAUNTON+dh/2+.05,dz,.14,dh+.10,dw+.16);
-    // Door leaves set slightly inward with crisp center seam
-    box(body,m.concreteDark,-39.19,Y_STAUNTON+dh/2+.05,dz,.10,dh-.06,dw-.06);
+    // Recessed steel outer jamb & header frame (clean depth stepping — ZERO z-fighting!)
+    box(body,m.darkMetal,-39.18,Y_STAUNTON+dh/2+.05,dz,.10,dh+.10,dw+.16);
+    // Door leaves proud of outer frame jamb in authentic weathered steel grey (`m.concreteDark`)
+    box(body,m.concreteDark,-39.24,Y_STAUNTON+dh/2+.05,dz,.08,dh-.06,dw-.06);
     if(dbl){
-      box(body,m.darkMetal,-39.26,Y_STAUNTON+dh/2+.05,dz,.05,dh-.04,.06); // Meeting stile seam
-      for(const sh of [-.14,.14]) box(body,m.steel,-39.29,Y_STAUNTON+1.15,dz+sh,.05,.24,.035); // Twin steel handles
-      // Recessed upper & lower louvered grille panels on each steel leaf
+      box(body,m.darkMetal,-39.305,Y_STAUNTON+dh/2+.05,dz,.04,dh-.04,.055); // Meeting stile seam
+      for(const sh of [-.14,.14]) box(body,m.steel,-39.345,Y_STAUNTON+1.15,dz+sh,.05,.24,.035); // Twin steel handles
+      // Subtle recessed upper & lower louvered vents
       for(const sl of [-dw*.24,dw*.24]){
-        box(body,m.darkRecess,-39.25,Y_STAUNTON+dh*.72,dz+sl,.04,.62,dw*.34);
-        box(body,m.darkRecess,-39.25,Y_STAUNTON+dh*.24,dz+sl,.04,.56,dw*.34);
+        box(body,m.darkMetal,-39.315,Y_STAUNTON+dh*.72,dz+sl,.03,.54,dw*.32);
+        box(body,m.darkMetal,-39.315,Y_STAUNTON+dh*.24,dz+sl,.03,.48,dw*.32);
       }
     }else{
-      box(body,m.steel,-39.29,Y_STAUNTON+1.15,dz+.38,.05,.22,.035);
+      box(body,m.steel,-39.345,Y_STAUNTON+1.15,dz+.38,.05,.22,.035);
     }
     // Projecting concrete/steel rain drip lintel & large upper intake louvre bank
     box(body,m.steel,-39.30,Y_STAUNTON+dh+.12,dz,.20,.12,dw+.28);

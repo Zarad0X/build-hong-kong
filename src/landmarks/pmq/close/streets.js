@@ -19,14 +19,14 @@ window.pmqStreets=L=>{
   // Low white/teal Staunton boundary walls flanking the OPEN granite pillar passage (z = -15.10..-10.05 completely open!)
   for(const [z0,z1] of [[-38.5,-15.5],[-9.6,15.8]]){
     const len=z1-z0,zc=(z0+z1)/2;
-    box(base,m.plaster,-39.25,Y_STAUNTON+.52,zc,.34,1.04,len);
-    box(base,m.teal,-39.25,Y_STAUNTON+1.06,zc,.40,.08,len+.04);
+    box(base,m.plaster,-39.25,Y_STAUNTON+.50,zc,.34,1.00,len);
+    box(base,m.teal,-39.25,Y_STAUNTON+1.05,zc,.44,.08,len+.04);
     box(base,m.clearRail,-39.25,Y_STAUNTON+1.52,zc,.05,.86,len-.4);
     const np=Math.max(2,Math.round(len/6.5));
     for(let i=0;i<=np;i++){
       const pz=z0+len*i/np;
-      box(base,m.plaster,-39.25,Y_STAUNTON+.92,pz,.56,1.84,.56);
-      box(base,m.teal,-39.25,Y_STAUNTON+1.88,pz,.64,.10,.64);
+      box(base,m.plaster,-39.25,Y_STAUNTON+.92,pz,.60,1.84,.60);
+      box(base,m.teal,-39.25,Y_STAUNTON+1.89,pz,.68,.10,.68);
     }
   }
   // Open walkable timber threshold deck & 8 dressed granite steps descending cleanly from Y_STAUNTON (5.85) to Y_COURT (4.70) (17.jpg!)
@@ -96,24 +96,26 @@ window.pmqStreets=L=>{
   // =========================================================================
   for(let s=0;s<6;s++){
     const sx=-37.5+s*3.2,sy=aberdeenY(sx);
-    box(base,m.plaster,sx,sy+.78,36.8,3.15,1.56,.40);
-    box(base,m.teal,sx,sy+1.58,36.8,3.22,.10,.46);
-    box(base,m.teal,sx,sy+.14,36.8,3.18,.24,.44);
+    // Cleanly embedded vertical transitions + full footing down to courtyard slab (seals under-wall gap, ZERO flicker!)
+    const yFoot=Math.min(sy,Y_COURT-.12),hPlinth=sy+.24-yFoot;
+    box(base,m.teal,sx,yFoot+hPlinth/2,36.8,3.18,hPlinth,.46);
+    box(base,m.plaster,sx,sy+.90,36.8,3.14,1.40,.40);
+    box(base,m.teal,sx,sy+1.61,36.8,3.22,.10,.48);
   }
   for(let s=0;s<5;s++){
     const sx=4.0+s*5.2,sy=aberdeenY(sx);
     const yBase=sy-.15,hRubble=Math.max(.2,Y_COURT-yBase-3.2);
     if(sx>22.0) box(base,m.rubbleWall,sx,yBase+hRubble/2,36.6,5.16,hRubble,.46);
-    box(base,m.plaster,sx,sy+.78,36.6,5.10,1.56,.40);
-    box(base,m.teal,sx,sy+1.58,36.6,5.16,.10,.46);
-    box(base,m.teal,sx,sy+.14,36.6,5.14,.22,.44);
+    box(base,m.teal,sx,sy+.12,36.6,5.14,.24,.46);
+    box(base,m.plaster,sx,sy+.90,36.6,5.10,1.40,.40);
+    box(base,m.teal,sx,sy+1.61,36.6,5.16,.10,.48);
   }
   // Lower Aberdeen St 1889 granite rubble retaining wall solidly supporting white garden entrance wall right of terracotta portal (32.jpg — Finding [2]!)
   quad(base,m.rubbleWall,[38.2,aberdeenY(38.2)-.06,36.33],[43.6,0,36.33],[43.6,Y_GARDEN,36.33],[38.2,Y_GARDEN,36.33]);
-  box(base,m.granite,40.9,Y_GARDEN+.06,36.12,5.5,.22,.56);
-  box(base,m.teal,40.9,Y_GARDEN+.28,36.12,5.3,.22,.42);
-  box(base,m.plaster,40.9,Y_GARDEN+.88,36.12,5.3,1.02,.38);
-  box(base,m.teal,40.9,Y_GARDEN+1.42,36.12,5.4,.10,.44);
+  box(base,m.granite,40.9,Y_GARDEN+.06,36.12,5.5,.20,.56);
+  box(base,m.teal,40.9,Y_GARDEN+.27,36.12,5.3,.22,.46);
+  box(base,m.plaster,40.9,Y_GARDEN+.88,36.12,5.3,1.08,.38);
+  box(base,m.teal,40.9,Y_GARDEN+1.43,36.12,5.4,.10,.48);
 
   // Authentic STAGGERED-DEPTH brushed-aluminum vertical-slat gates at 35 Aberdeen St (13.jpg & 42.jpg — Finding [18]!)
   for(const [gx,gw,nHalf] of [[-14.90,4.60,9],[-2.20,3.80,7]]){
@@ -160,8 +162,8 @@ window.pmqStreets=L=>{
     c.fillText("35, Aberdeen Street",w/2,h*.70);
   },512,288);
 
-  // B. Compact traditional right-to-left "ABERDEEN STREET / 街 甸 巴 鴨" HK street plate (32.jpg Feb 2025 — Finding [14]!)
-  signPlaque(base,41.6,Y_GARDEN+1.16,36.33,1.16,.34,0,(c,w,h)=>{
+  // B. Compact traditional right-to-left "ABERDEEN STREET / 街 甸 巴 鴨" HK street plate (proud of floral mural — ZERO clipping!)
+  signPlaque(base,41.6,Y_GARDEN+1.16,36.365,1.16,.34,0,(c,w,h)=>{
     c.fillStyle="#f0eee6";c.fillRect(0,0,w,h);
     c.strokeStyle="#1b1d1e";c.lineWidth=8;c.strokeRect(8,8,w-16,h-16);
     c.fillStyle="#181a1b";c.textAlign="center";c.textBaseline="middle";
@@ -169,34 +171,34 @@ window.pmqStreets=L=>{
     c.font="700 44px 'Noto Sans TC',sans-serif";c.fillText("街 甸 巴 鴨",w/2,h*.73);
   },512,160);
 
-  // C. Detailed 2025 Large Pink Peony & Dark-Teal Botanical Mural painted on white garden entrance wall (32.jpg Feb 2025 — Finding [14]!)
-  signPlaque(base,40.9,Y_GARDEN+.86,36.32,4.85,.92,0,(c,w,h)=>{
+  // C. Detailed 2025 Large Pink Peony & Dark-Teal Botanical Mural filling the white garden entrance wall richly (32.jpg Feb 2025!)
+  signPlaque(base,40.9,Y_GARDEN+.88,36.335,5.15,1.04,0,(c,w,h)=>{
     c.clearRect(0,0,w,h);
-    // Soft pink botanical circle accent on the right half (matching 32.jpg!)
-    c.fillStyle="rgba(228,142,165,0.84)";
-    c.beginPath();c.arc(w*.75,h*.56,h*.42,0,Math.PI*2);c.fill();
-    // Sweeping dark-teal veined botanical leaves flanking the centerpiece peony (32.jpg!)
-    const leaves=[[65,112,-.5,52,18],[115,44,.4,48,16],[298,42,-.3,54,18],[346,118,.5,58,20],[435,98,-.6,48,16],[525,46,.3,56,18],[572,118,-.4,54,18],[472,38,.7,44,15]];
+    // Soft pale-pink botanical circle on the right half (matching 32.jpg!)
+    c.fillStyle="rgba(232,152,174,0.86)";
+    c.beginPath();c.arc(w*.74,h*.62,h*.48,0,Math.PI*2);c.fill();
+    // Large sweeping dark-teal veined botanical leaves flanking the oversized peony blossom (32.jpg!)
+    const leaves=[[52,124,-.65,78,28],[98,38,.45,74,26],[286,34,-.35,80,26],[344,132,.52,86,28],[432,118,-.58,76,26],[534,42,.38,84,26],[596,124,-.48,80,26],[468,36,.68,68,24],[145,142,-.25,68,24]];
     for(const [lx,ly,rot,rx,ry] of leaves){
       c.save();c.translate(lx,ly);c.rotate(rot);
       c.fillStyle="#1f5852";c.beginPath();c.ellipse(0,0,rx,ry,0,0,Math.PI*2);c.fill();
-      c.strokeStyle="#eef2ee";c.lineWidth=2;
-      c.beginPath();c.moveTo(-rx*.8,0);c.lineTo(rx*.8,0);c.stroke();
-      for(let v=-2;v<=2;v++){c.beginPath();c.moveTo(v*rx*.28,0);c.lineTo(v*rx*.28+10,ry*.7);c.moveTo(v*rx*.28,0);c.lineTo(v*rx*.28+10,-ry*.7);c.stroke();}
+      c.strokeStyle="#eef2ee";c.lineWidth=2.4;
+      c.beginPath();c.moveTo(-rx*.82,0);c.lineTo(rx*.82,0);c.stroke();
+      for(let v=-2;v<=2;v++){c.beginPath();c.moveTo(v*rx*.28,0);c.lineTo(v*rx*.28+14,ry*.74);c.moveTo(v*rx*.28,0);c.lineTo(v*rx*.28+14,-ry*.74);c.stroke();}
       c.restore();
     }
-    // Iconic large layered hand-outlined pink & white peony blossom centered on left-mid wall (32.jpg!)
-    const cx=205,cy=82;
-    const rings=[[66,9,"#f4e5ea","#243030"],[50,8,"#e688a2","#243030"],[34,7,"#d96284","#243030"],[18,6,"#f3a6bc","#243030"]];
+    // Iconic oversized lush layered pink & white peony blossom spanning nearly full wall height (32.jpg!)
+    const cx=196,cy=86;
+    const rings=[[96,10,"#f5e4ea","#263030"],[74,9,"#ea95ae","#263030"],[52,8,"#de6c8e","#263030"],[30,7,"#f4a8be","#263030"]];
     for(const [rad,nP,fill,stk] of rings){
       for(let p=0;p<nP;p++){
-        const a=p*(Math.PI*2/nP)+(rad*.04);
-        c.fillStyle=fill;c.strokeStyle=stk;c.lineWidth=2.2;
-        c.beginPath();c.ellipse(cx+Math.cos(a)*rad*.52,cy+Math.sin(a)*rad*.52,rad*.44,rad*.30,a,0,Math.PI*2);c.fill();c.stroke();
+        const a=p*(Math.PI*2/nP)+(rad*.03);
+        c.fillStyle=fill;c.strokeStyle=stk;c.lineWidth=2.4;
+        c.beginPath();c.ellipse(cx+Math.cos(a)*rad*.46,cy+Math.sin(a)*rad*.46,rad*.44,rad*.32,a,0,Math.PI*2);c.fill();c.stroke();
       }
     }
-    c.fillStyle="#f5d57a";c.beginPath();c.arc(cx,cy,10,0,Math.PI*2);c.fill();
-  },640,160,{transparent:true});
+    c.fillStyle="#f4d06e";c.beginPath();c.arc(cx,cy,12,0,Math.PI*2);c.fill();
+  },640,176,{transparent:true});
 
   // D. "Shing Wong Street / 城皇街 2-14" chevron street sign on twin rear poles (39.jpg, sw2024_1.jpg!)
   const swAng=-pi*.75,swCx=Math.cos(swAng),swSz=-Math.sin(swAng),swBx=-Math.sin(swAng),swBz=-Math.cos(swAng);
@@ -211,28 +213,36 @@ window.pmqStreets=L=>{
   },512,180);
 
   // =========================================================================
-  // 4. NATURAL 4-SIDE ALPHA-FEATHERED STREETS & STEPPED GRANITE STAIRS (ZERO HARD PLINTH!)
+  // 4. NATURAL 4-SIDE ALPHA-FEATHERED STREETS & STEPPED GRANITE STAIRS (ZERO HARD PLINTH, ZERO CORNER OVERLAP!)
   // =========================================================================
-  const abOutZ=atlas?42.4:46.8;
-  const stOutX=atlas?-44.6:-49.0;
-  const swOutZ=atlas?-44.2:-47.2;
-  const hwOutOff=atlas?5.4:11.0;
+  const abOutZ=atlas?42.6:48.2;
+  const stOutX=atlas?-46.0:-54.0;
+  const swOutZ=atlas?-44.6:-48.2;
+  const hwOutOff=atlas?6.0:12.6;
+  const uvFade=[[0,0],[1,0],[1,1],[0,1]];
 
-  // --- A. Sloped 鴨巴甸街 Aberdeen Street (+Z front) ---
-  const N_AB=16,abX0=stOutX,abX1=43.8+hwOutOff;
-  for(let i=0;i<N_AB;i++){
-    const x0=abX0+(abX1-abX0)*i/N_AB,x1=abX0+(abX1-abX0)*(i+1)/N_AB;
+  // --- A. Sloped 鴨巴甸街 Aberdeen Street (+Z front) — exact vertex break at x = 43.6 (where aberdeenY reaches 0.00) so ZERO wedge gap at Hollywood Rd junction! ---
+  const abXs=[];
+  for(let i=0;i<=15;i++) abXs.push(stOutX+(43.6-stOutX)*i/15);
+  abXs.push(45.9,43.7+hwOutOff);
+  for(let i=0;i<abXs.length-1;i++){
+    const x0=abXs[i],x1=abXs[i+1];
     const y0=aberdeenY(x0),y1=aberdeenY(x1);
-    if(x1>-41.2){
-      const sx0=Math.max(-41.2,x0),sy0=aberdeenY(sx0);
-      quad(ground,m.walkFade,[sx0,sy0+.14,38.6],[x1,y1+.14,38.6],[x1,y1+.14,36.4],[sx0,sy0+.14,36.4]);
-      quad(ground,m.granite,[sx0,sy0,38.6],[x1,y1,38.6],[x1,y1+.14,38.6],[sx0,sy0+.14,38.6]);
+    if(x1>-41.2&&x0<43.7){
+      const sx0=Math.max(-41.2,x0),sx1=Math.min(43.7,x1),sy0=aberdeenY(sx0),sy1=aberdeenY(sx1);
+      const sy0Top=Math.min(5.94,sy0+.14),sy1Top=Math.min(5.94,sy1+.14);
+      quad(ground,m.walkFade,[sx0,sy0Top,38.6],[sx1,sy1Top,38.6],[sx1,sy1Top,36.4],[sx0,sy0Top,36.4]);
+    }
+    if(x1>-41.2&&x0<45.9){
+      const kx0=Math.max(-41.2,x0),kx1=Math.min(45.9,x1),ky0=aberdeenY(kx0),ky1=aberdeenY(kx1);
+      const ky0Top=Math.min(5.94,ky0+.14),ky1Top=Math.min(5.94,ky1+.14);
+      quad(ground,m.granite,[kx0,ky0,38.6],[kx1,ky1,38.6],[kx1,ky1Top,38.6],[kx0,ky0Top,38.6]);
     }
     quad(ground,m.roadFade,[x0,y0,abOutZ],[x1,y1,abOutZ],[x1,y1,38.6],[x0,y0,38.6]);
-    if(x1>-41.2){
-      const lx0=Math.max(-41.2,x0),ly0=aberdeenY(lx0);
+    if(x1>-41.2&&x0<45.9){
+      const lx0=Math.max(-41.2,x0),lx1=Math.min(45.9,x1),ly0=aberdeenY(lx0),ly1=aberdeenY(lx1);
       for(const yz of [38.92,39.14]){
-        quad(ground,m.yellowLine,[lx0,ly0+.02,yz+.045],[x1,y1+.02,yz+.045],[x1,y1+.02,yz-.045],[lx0,ly0+.02,yz-.045]);
+        quad(ground,m.yellowLine,[lx0,ly0+.02,yz+.045],[lx1,ly1+.02,yz+.045],[lx1,ly1+.02,yz-.045],[lx0,ly0+.02,yz-.045]);
       }
     }
     if(i%2===0&&x0>-38&&x1<42){
@@ -257,11 +267,11 @@ window.pmqStreets=L=>{
     ground.add(mesh);
   }
 
-  // --- B. Level Hilltop 士丹頓街 Staunton Street (-X left, Y = 5.85 <= 6.0 m!) ---
-  const stZ0=-41.5,stZ1=38.6;
-  quad(ground,m.walkFade,[-41.2,Y_STAUNTON+.14,stZ1],[-39.2,Y_STAUNTON+.14,stZ1],[-39.2,Y_STAUNTON+.14,stZ0],[-41.2,Y_STAUNTON+.14,stZ0]);
-  quad(ground,m.granite,[-41.2,Y_STAUNTON,stZ0],[-41.2,Y_STAUNTON,stZ1],[-41.2,Y_STAUNTON+.14,stZ1],[-41.2,Y_STAUNTON+.14,stZ0]);
-  quad(ground,m.roadFade,[stOutX,Y_STAUNTON,abOutZ],[-41.2,Y_STAUNTON,abOutZ],[-41.2,Y_STAUNTON,swOutZ],[stOutX,Y_STAUNTON,swOutZ]);
+  // --- B. Level Hilltop 士丹頓街 Staunton Street (-X left, Y = 5.85 — opaque full carriageway + silky outward alpha-fade, ZERO corner overlap!) ---
+  const stZ0=-39.6,stZ1=36.4;
+  quad(ground,m.walkFade,[-41.2,Y_STAUNTON+.09,stZ1],[-39.2,Y_STAUNTON+.09,stZ1],[-39.2,Y_STAUNTON+.09,stZ0],[-41.2,Y_STAUNTON+.09,stZ0]);
+  quad(ground,m.granite,[-41.2,Y_STAUNTON,stZ0],[-41.2,Y_STAUNTON,38.6],[-41.2,Y_STAUNTON+.09,38.6],[-41.2,Y_STAUNTON+.09,stZ0]);
+  quad(ground,m.roadFade,[stOutX,Y_STAUNTON,38.6],[-41.2,Y_STAUNTON,38.6],[-41.2,Y_STAUNTON,swOutZ],[stOutX,Y_STAUNTON,swOutZ]);
   for(const yx of [-41.52,-41.74]){
     quad(ground,m.yellowLine,[yx-.045,Y_STAUNTON+.02,38.0],[yx+.045,Y_STAUNTON+.02,38.0],[yx+.045,Y_STAUNTON+.02,-39.5],[yx-.045,Y_STAUNTON+.02,-39.5]);
   }
@@ -269,18 +279,22 @@ window.pmqStreets=L=>{
     quad(ground,m.whiteLine,[-44.2,Y_STAUNTON+.02,z+2.6],[-44.08,Y_STAUNTON+.02,z+2.6],[-44.08,Y_STAUNTON+.02,z],[-44.2,Y_STAUNTON+.02,z]);
   }
 
-  // --- C. Curving 荷李活道 Hollywood Road (+X right, Y = 0.0) + Crisp Corner Yellow-Box Junction (46.jpg — Finding [20]!) ---
-  const hwPts=[[27.0,-40.0],...neWallPts,[43.8,abOutZ]];
+  // --- C. Curving 荷李活道 Hollywood Road (+X right, Y = 0.0) + Outward-Facing Kerb + Smooth NE Corner Continuation + Corner Yellow-Box Junction (46.jpg!) ---
+  const hwPts=[[27.1,-39.6],...neWallPts,[43.7,38.6]];
   for(let i=0;i<hwPts.length-1;i++){
     const [x0,z0]=hwPts[i],[x1,z1]=hwPts[i+1];
     const w0=x0+2.2,w1=x1+2.2,r0=x0+hwOutOff,r1=x1+hwOutOff;
     quad(ground,m.walkFade,[x0,.14,z0],[x1,.14,z1],[w1,.14,z1],[w0,.14,z0]);
-    quad(ground,m.granite,[w0,0,z0],[w1,0,z1],[w1,.14,z1],[w0,.14,z0]);
+    // Outward (+X) facing granite kerb (closes sky-through level crack along Hollywood Rd!)
+    quad(ground,m.granite,[w1,0,z1],[w0,0,z0],[w0,.14,z0],[w1,.14,z1]);
     quad(ground,m.roadFade,[w0,0,z0],[w1,0,z1],[r1,0,z1],[r0,0,z0]);
     for(const dy of [.30,.52]){
       quad(ground,m.yellowLine,[w0+dy,.02,z0],[w1+dy,.02,z1],[w1+dy+.09,.02,z1],[w0+dy+.09,.02,z0]);
     }
   }
+  // Smooth NE corner Hollywood Rd / Shing Wong junction continuation out to swOutZ (eliminates sharp NE cut in view-hollywood.png & seals kerb end!)
+  quad(ground,m.granite,[29.3,0,-39.6],[27.1,0,-39.6],[27.1,.14,-39.6],[29.3,.14,-39.6]);
+  quad(ground,m.roadFade,[27.1,0,swOutZ],[27.1,0,-39.6],[27.1+hwOutOff,0,-39.6],[27.1+hwOutOff,0,swOutZ]);
   // Crisp Hollywood Rd / Aberdeen St corner yellow-box junction perimeter + hatched cross grid (46.jpg!)
   {
     const bx0=46.1,bx1=51.8,bz0=33.5,bz1=42.8;
@@ -307,20 +321,22 @@ window.pmqStreets=L=>{
       box(base,m.granite,xm,yTop+.10,-39.50,x1-x0+.10,.22,.62);
     }
   }
-  box(base,m.plaster,-31.8,Y_STAUNTON+.72,-39.48,14.6,1.65,.38);
-  box(base,m.teal,-31.8,Y_STAUNTON+1.58,-39.48,14.7,.12,.44);
+  box(base,m.plaster,-31.8,Y_STAUNTON+.72,-39.48,14.6,1.64,.38);
+  box(base,m.teal,-31.8,Y_STAUNTON+1.60,-39.48,14.7,.12,.48);
 
-  // Multi-flight stepped granite treads & landings along Shing Wong Street — UPWARD (+Y) normal winding so groundAt() ALWAYS places 268° pedestrian camera ON TOP of the stairs!
+  // Multi-flight stepped granite treads & landings along Shing Wong Street — UPWARD (+Y) tread normal & OUTWARD (+X) riser normal, ZERO corner overlap!
   const N_SW=34;
+  // Bottom step outward (+X) closure riser at x = 27.1 meeting Hollywood Rd cleanly at y = 0 (closes 9 cm bottom stair crack!)
+  quad(ground,m.stepFade,[27.1,0,swOutZ],[27.1,.08,swOutZ],[27.1,.08,-39.6],[27.1,0,-39.6]);
   for(let i=0;i<N_SW;i++){
-    const x0=27.5-68.7*i/N_SW,x1=27.5-68.7*(i+1)/N_SW;
+    const x0=27.1-68.3*i/N_SW,x1=27.1-68.3*(i+1)/N_SW;
     const isLanding=(i%7===3);
     const y0=shingWongY(x0);
     const y1=isLanding?y0:shingWongY(x1);
     const stepTop=Math.max(.08,(y0+y1)/2);
-    // Upward-facing tread (+Y normal!) + vertical granite riser
+    // Upward-facing tread (+Y normal!) + outward-facing (+X) vertical granite riser
     quad(ground,m.stepFade,[x0,stepTop,swOutZ],[x1,stepTop,swOutZ],[x1,stepTop,-39.6],[x0,stepTop,-39.6]);
-    if(!isLanding) quad(ground,m.stepFade,[x1,y0,-39.6],[x1,stepTop,-39.6],[x1,stepTop,swOutZ],[x1,y0,swOutZ]);
+    if(!isLanding) quad(ground,m.stepFade,[x1,y0,swOutZ],[x1,stepTop,swOutZ],[x1,stepTop,-39.6],[x1,y0,-39.6]);
   }
   // Authentic Shing Wong St black vertical-picket handrails with RED vertical posts placed cleanly along outer stair edge (z = -43.4)
   const redPost=m.redPipe;
@@ -355,8 +371,8 @@ window.pmqStreets=L=>{
   // 5. OFFICIAL HK_PROPS.roadside STREET FURNITURE + AUTHENTIC RED & BLUE TWIN HYDRANTS (Finding [20]!)
   // =========================================================================
   const r=window.HK_PROPS.roadside({hk,group:ground,seed:"pmq-central"});
-  r.lamp(-40.8,10.2,pi/2,{y:Y_STAUNTON+.14,height:7.6,reach:1.4});
-  r.lamp(-40.8,-22.5,pi/2,{y:Y_STAUNTON+.14,height:7.6,reach:1.4});
+  r.lamp(-40.8,10.2,pi/2,{y:Y_STAUNTON+.09,height:7.6,reach:1.4});
+  r.lamp(-40.8,-22.5,pi/2,{y:Y_STAUNTON+.09,height:7.6,reach:1.4});
   r.lamp(-23.8,38.1,0,{y:aberdeenY(-23.8)+.14,height:7.4,reach:1.3});
   r.lamp(0.2,38.1,0,{y:aberdeenY(0.2)+.14,height:7.4,reach:1.3});
   r.lamp(29.8,38.0,0,{y:aberdeenY(29.8)+.14,height:7.2,reach:1.2});
@@ -379,11 +395,11 @@ window.pmqStreets=L=>{
     ground.add(bh);
   }
 
-  r.rail([[-40.95,12.0],[-40.95,17.5]],{y:Y_STAUNTON+.14});
-  r.rail([[-40.95,-35.0],[-40.95,-20.0]],{y:Y_STAUNTON+.14});
+  r.rail([[-40.95,12.0],[-40.95,17.5]],{y:Y_STAUNTON+.09});
+  r.rail([[-40.95,-35.0],[-40.95,-20.0]],{y:Y_STAUNTON+.09});
 
   for(const [mx,mz] of [[39.8,39.5],[36.2,39.2],[-12.0,39.6],[45.0,18.0],[-40.2,6.0]]){
-    const my=mz>36?aberdeenY(mx):mx<-38?Y_STAUNTON+.14:.14;
+    const my=mz>36?aberdeenY(mx):mx<-38?Y_STAUNTON+.09:.14;
     r.cover(mx,mz,{y:my,size:.68});
   }
   for(const gx of [38.0,40.4,20.0,-14.0]) r.grate(gx,38.8,{y:aberdeenY(gx),turn:0});

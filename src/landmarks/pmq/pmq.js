@@ -35,7 +35,7 @@ window.buildPmq=detail=>{
     if(x<=-16.0) return S.Y_STAUNTON+(S.Y_COURT-S.Y_STAUNTON)*((x+39.0)/23.0);
     if(x<=6.0)   return S.Y_COURT-0.55*((x+16.0)/22.0);
     if(x<=36.0)  return 4.15+(S.Y_GARDEN+0.15-4.15)*((x-6.0)/30.0);
-    if(x<=44.5)  return (S.Y_GARDEN+0.15)*(1-(x-36.0)/8.5);
+    if(x<=43.6)  return (S.Y_GARDEN+0.15)*(1-(x-36.0)/7.6);
     return 0.0;
   };
   // Authentic two-grade profile along Shing Wong Street (-Z) descending from Staunton St (-X) to Hollywood Rd (+X):
@@ -75,7 +75,10 @@ window.buildPmq=detail=>{
       if(uv) geo.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
       geo.setIndex(idx);
       geo.computeVertexNormals();
-      g.add(new T.Mesh(geo,m));
+      const mesh=new T.Mesh(geo,m);
+      if(m.userData?.renderOrder!==undefined) mesh.renderOrder=m.userData.renderOrder;
+      if(m.userData?.ground) mesh.userData.ground=true;
+      g.add(mesh);
     }
     quads.clear();
   }
@@ -91,6 +94,7 @@ window.buildPmq=detail=>{
     window.pmqStreets(L);
     window.pmqPlanting(L);
     flushQuads();
+    matApi.finishWeather(root);
     setNightFn=on=>{
       matApi.setNight(on);
       for(const fn of L.setNightFns) fn(on);
@@ -103,17 +107,17 @@ window.buildPmq=detail=>{
   // =========================================================================
   function buildDistant(){
     const P=window.HK_PROPS;
-    const plaster=mat(0xd4d2cc,.86,.02);       // Crisp weathered heritage white (matches close tier!)
-    const plasterShade=mat(0xa8a6a0,.90,.02);  // Recessed shaded corridors & balconies
-    const teal=mat(0x1f524d,.48,.12);          // Signature 1951 deep teal metal & trim
+    const plaster=mat(0xd8d6d0,.86,.02);       // Crisp weathered heritage white (matches close tier!)
+    const plasterShade=mat(0xb8b5ac,.90,.02);  // Natural shaded off-white recessed corridors & balconies
+    const teal=mat(0x21322e,.54,.14);          // Near-black deep slate charcoal-green frames & trim (11.jpg!)
     const concrete=mat(0x747169,.92,.02);      // Board-formed concrete piers
-    const concreteDark=mat(0x464542,.92,.02);  // Service doors & dark recesses
+    const concreteDark=mat(0x646058,.86,.06);  // Weathered steel service doors & dark recesses
     const granite=mat(0x888277,.90,.02);       // Dressed 1889 granite coping & steps
     const rubble=mat(0x5b574f,.94,.02);        // 1889 Central School grey-brown granite rubble walls
     const roofConc=mat(0x727068,.93,.02);      // Weathered dark-grey flat concrete roofs
     const paving=mat(0x86847d,.92,.01);        // Courtyard paving
     const gardenPave=mat(0x9a8f85,.92,.01);    // Hollywood Garden warm powdery granite pavers
-    const terracotta=mat(0x946b62,.88,.02);    // Weathered dusty-rose lower Aberdeen portal
+    const terracotta=mat(0x9b7a74,.88,.02);    // Weathered dusty-rose lower Aberdeen portal
     const slatePav=mat(0x2e3942,.46,.28);      // Hollywood Block 6/F dark slate penthouse
     const steel=mat(0x767e83,.42,.45);         // Brushed steel canopy trusses & frames
     const timber=mat(0x745c47,.84,.02);        // 4/F Plateau weathered timber deck
@@ -265,9 +269,11 @@ window.buildPmq=detail=>{
     box(body,plaster,32.45,Y_GARDEN+7.02,14.9,3.05,.32,11.2);
     box(body,teal,33.96,Y_GARDEN+7.04,14.9,.14,.36,11.28);
     const pY0=aberdeenY(35.0);
-    box(base,terracotta,32.3,pY0+2.50,34.4,1.10,5.00,4.20);
-    box(base,terracotta,37.8,pY0+2.50,34.4,1.10,5.00,4.20);
-    box(base,terracotta,35.05,pY0+4.65,34.4,6.60,.85,4.25);
+    // Open walk-through dusty-pink terracotta portal with visible crimson display board inside (22.jpg!)
+    box(base,terracotta,32.02,pY0+2.50,34.6,.70,5.00,3.40);
+    box(base,terracotta,37.88,pY0+2.50,35.6,.70,5.00,1.40);
+    box(base,terracotta,35.00,pY0+4.68,34.6,6.45,.72,3.55);
+    box(base,mat(0x9e2026,.82,.02),32.42,pY0+1.52,34.55,.08,2.00,3.00);
     beam(base,granite,[22.15,Y_GARDEN+.4,-13.7],[22.15,Y_COURT+.4,-1.7],3.20,.85);
     box(body,qubeGlass,22.80,Y_GARDEN+6.4,-22.90,3.30,12.80,3.25);
     box(body,plaster,22.80,Y_GARDEN+13.0,-22.90,3.45,.40,3.40);
@@ -290,19 +296,39 @@ window.buildPmq=detail=>{
       face(ground,mapApron,[x0,0,-47.2],[x1,0,-47.2],[x1,y1+.06,-43.4],[x0,y0+.06,-43.4]);
     }
 
-    // 6. Official HK_PROPS.tree distant banyans
+    // 6. Official HK_PROPS.tree & HK_PROPS.grove distant canopy (tall lighter-green sunlit Hollywood Rd trees rising above lower 3+ storeys per 22.jpg!)
     const trees=[
-      [-12.6,Y_COURT+.35,30.8,14.5,14.0,1951],
-      [39.5,Y_GARDEN+.05,16.5,11.5,13.5,2015],
-      [36.5,Y_GARDEN+.05,-6.5,10.8,12.8,2016],
-      [-12.5,Y_COURT+.05,-38.8,11.2,13.5,2017],
-      [-26.5,Y_COURT+.05,-38.8,10.4,12.2,2018],
+      [-12.6,Y_COURT+.35,30.8,15.0,14.2,1951,"summer"],
+      [40.6,Y_GARDEN+.05,16.0,14.8,15.4,2015,"spring"],
+      [37.2,Y_GARDEN+.05,-9.5,14.2,14.8,2016,"spring"],
+      [-12.5,Y_COURT+.05,-38.8,11.6,13.8,2017,"summer"],
+      [-25.5,Y_COURT+.05,-38.8,10.6,12.4,2018,"summer"],
     ];
-    for(const [tx,ty,tz,th,ts,sd] of trees){
-      const tr=P.tree({species:"banyan",height:th,spread:ts,seed:sd},detail);
+    for(const [tx,ty,tz,th,ts,sd,seas] of trees){
+      const tr=P.tree({species:"banyan",height:th,spread:ts,seed:sd,season:seas},detail);
+      if(seas==="spring"){
+        tr.traverse(o=>{
+          const col=o.isMesh&&!o.name.includes("wood")&&!o.name.includes("root")&&o.geometry?.attributes?.color;
+          if(col){
+            for(let i=0;i<col.count;i++){
+              col.setXYZ(i,Math.min(3.5,col.getX(i)*2.70+.64),Math.min(3.5,col.getY(i)*2.45+.56),Math.min(2.2,col.getZ(i)*1.65+.28));
+            }
+            col.needsUpdate=true;
+          }
+        });
+      }
       tr.position.set(tx,ty,tz);
       ground.add(tr);
     }
+    const gr=P.grove({group:ground,seed:"pmq-hollywood-grove"},detail);
+    gr.tree(30.2,Y_GARDEN+.05,32.6,18.0,{kind:"camphor",spread:14.2,tint:[1.48,1.34,.86],seed:401});
+    gr.tree(38.6,Y_GARDEN+.05,26.8,19.8,{kind:"acacia", spread:16.4,tint:[1.56,1.40,.88],seed:402});
+    gr.tree(38.4,Y_GARDEN+.05,4.2, 20.6,{kind:"camphor",spread:17.2,tint:[1.50,1.36,.86],seed:403});
+    gr.tree(34.2,Y_GARDEN+.05,-21.2,19.2,{kind:"acacia", spread:15.8,tint:[1.62,1.44,.86],seed:404});
+    gr.tree(29.8,Y_GARDEN+.05,-31.8,17.4,{kind:"acacia", spread:14.2,tint:[1.56,1.40,.86],seed:405});
+    gr.tree(40.8,Y_GARDEN+.05,21.0,12.2,{kind:"camphor",spread:11.4,tint:[1.52,1.38,.86],seed:406});
+    gr.tree(39.4,Y_GARDEN+.05,10.5,11.8,{kind:"acacia", spread:11.0,tint:[1.58,1.42,.88],seed:407});
+    gr.plant("pmq_hollywood_far");
   }
 
   // =========================================================================

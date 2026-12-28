@@ -18,51 +18,69 @@ window.pmqMaterials=L=>{
     #define pmqN pmqNormal(inverseTransformDirection(normal,viewMatrix))
     vec2 pmqFace(vec3 p,vec3 n){return abs(n.y)>.68?p.xz:abs(n.x)>abs(n.z)?vec2(-sign(n.x)*p.z,p.y):vec2(sign(n.z)*p.x,p.y);}
     float pmqFine(vec2 p){return max(length(fwidth(p)),1e-4);}
-    // Distance inside open verandah corridors, outer balconies, or Qube undercroft (metres; <0 in open sun)
+    // Monotonic inward penetration depth inside open verandah corridors, outer balconies, or Qube undercroft (metres; <0 in open sun)
     float pmqIn(vec3 p){
       float d=-1.;
       if(p.z>-31.1&&p.z<27.3&&p.y>${(S.Y_COURT-.1).toFixed(2)}&&p.y<${(S.Y_COURT+23.2).toFixed(2)}){
-        if(p.x<-18.02&&p.x>-20.55) d=max(d,min((-18.04)-p.x,p.x-(-20.6)));
-        if(p.x>0.56&&p.x<3.10) d=max(d,min(p.x-0.58,3.15-p.x));
-        if(p.x<-32.0&&p.x>-33.68&&p.y>${yGTop}) d=max(d,min(p.x-(-33.65),(-31.95)-p.x));
-        if(p.x>14.55&&p.x<16.22&&p.y>${yGTop}&&p.y<${(S.Y_COURT+20.0).toFixed(2)}) d=max(d,min(16.19-p.x,p.x-14.5));
+        // Courtyard verandah corridors: monotonically deeper from balustrade (d=0) to recessed shopfront rear wall (d=2.6m) (11.jpg!)
+        if(p.x<-18.02&&p.x>-21.40) d=max(d,(-18.04)-p.x);
+        if(p.x>0.56&&p.x<3.95)     d=max(d,p.x-0.58);
+        // Outer balconies: monotonically deeper from outer rail (d=0) to back door wall (d=1.8m)
+        if(p.x<-31.6&&p.x>-33.68&&p.y>${yGTop}) d=max(d,p.x-(-33.65));
+        if(p.x>14.1&&p.x<16.22&&p.y>${yGTop}&&p.y<${(S.Y_COURT+20.0).toFixed(2)}) d=max(d,16.19-p.x);
       }
       if(p.y>${(S.Y_COURT-.1).toFixed(2)}&&p.y<${(S.Y_QUBE_BOT+.1).toFixed(2)}&&p.x>-18.1&&p.x<0.65&&p.z>-31.6&&p.z<-3.8){
-        d=max(d,min(min(p.z-(-31.55),(-3.83)-p.z),4.5));
-      }
-      if(p.y>${yg}&&p.y<${(S.Y_GARDEN+7.3).toFixed(2)}&&p.x>28.5&&p.x<34.2&&p.z>8.8&&p.z<21.0){
-        d=max(d,min(34.0-p.x,3.0));
+        d=max(d,min(min(p.z-(-31.55),(-3.83)-p.z),5.0));
       }
       return d;
     }
     float pmqInside(){return smoothstep(-1.2,1.6,pmqIn((hkLocal*vec4(cameraPosition,1.)).xyz));}
     float pmqDay(vec3 p,vec3 n){
       float d=pmqIn(p);
-      if(d<-.15) return 1.;
+      if(d<-.10) return 1.;
       float in1=pmqInside();
-      float shade1=mix(mix(.85,.42,smoothstep(0.,2.1,d)),mix(.94,.68,smoothstep(0.,2.2,d)),in1);
+      // Gentle corridor recess tint working in harmony with automatic HK_OCCLUSION (never double-darkening white walls to black! 11.jpg, 28.jpg, 34.jpg, 48.jpg!)
+      float shade1=mix(mix(.92,.62,smoothstep(0.,1.8,d)),mix(.98,.88,smoothstep(0.,2.2,d)),in1);
+      if(n.y<-.45&&d>.05) shade1*=mix(.82,.92,in1);
       if(p.y<${(S.Y_QUBE_BOT+.1).toFixed(2)}&&p.x>-18.0&&p.x<0.6&&p.z>-31.5&&p.z<-3.8){
-        float uc=mix(mix(.80,.52,smoothstep(0.,5.5,d)),mix(.94,.76,smoothstep(0.,6.,d)),in1);
+        float uc=mix(mix(.88,.72,smoothstep(0.,5.5,d)),mix(.96,.88,smoothstep(0.,6.,d)),in1);
         shade1=min(shade1,uc);
       }
-      return mix(1.,shade1,smoothstep(-.15,.45,d));
+      return mix(1.,shade1,smoothstep(-.10,.30,d));
+    }
+    // Warm daytime interior glow washing shadowed corridor ceilings & recessed studio bays (11.jpg & 34.jpg!)
+    vec3 pmqDayWarm(vec3 p,vec3 n){
+      if(pmqNight>.5) return vec3(0.);
+      bool inSt=p.x<-18.35&&p.x>-21.25&&p.z>-31.0&&p.z<27.2&&p.y>${(S.Y_COURT-.05).toFixed(2)}&&p.y<${(S.Y_COURT+23.0).toFixed(2)};
+      bool inHl=p.x>0.88&&p.x<3.80&&p.z>-31.0&&p.z<27.2&&p.y>${(S.Y_COURT-.05).toFixed(2)}&&p.y<${(S.Y_COURT+19.8).toFixed(2)};
+      if(!inSt&&!inHl) return vec3(0.);
+      float d=inSt?((-18.04)-p.x):(p.x-0.58);
+      float bay=fract((p.z+31.0)/4.157),bd=(bay-.5)*2.4;
+      float lampPool=exp(-bd*bd);
+      float fl=floor(max(0.,p.y-${yGTop})/3.2);
+      float h=hsHash(vec2(floor((p.z+31.0)/4.157),fl+(inSt?3.:17.)));
+      float litBay=step(.20,h);
+      float wash=(n.y<-.45?.34:n.y>.45?.10:.16)*smoothstep(.45,1.65,d)*(.45+.55*lampPool)*litBay;
+      return vec3(1.0,.68,.26)*wash;
     }
     vec3 pmqNightGlow(vec3 p,vec3 n){
       vec3 g=vec3(0.);
-      bool inStCorr=p.x<-18.22&&p.x>-20.55&&p.z>-31.0&&p.z<27.2&&p.y>${yGTop}&&p.y<${(S.Y_COURT+23.2).toFixed(2)};
-      bool inHlCorr=p.x>0.76&&p.x<3.05&&p.z>-31.0&&p.z<27.2&&p.y>${yGTop}&&p.y<${(S.Y_COURT+20.0).toFixed(2)};
+      bool inStCorr=p.x<-18.55&&p.x>-20.65&&p.z>-31.0&&p.z<27.2&&p.y>${yGTop}&&p.y<${(S.Y_COURT+23.2).toFixed(2)};
+      bool inHlCorr=p.x>1.08&&p.x<3.15&&p.z>-31.0&&p.z<27.2&&p.y>${yGTop}&&p.y<${(S.Y_COURT+20.0).toFixed(2)};
       if(inStCorr||inHlCorr){
+        float d=inStCorr?((-18.04)-p.x):(p.x-0.58);
+        float deepMask=smoothstep(.45,1.25,d);
         float fl=floor((p.y-${yGTop})/3.2),fy=fract((p.y-${yGTop})/3.2);
         float bay=floor((p.z+31.0)/8.314),bz=fract((p.z+31.0)/8.314);
         float h=hsHash(vec2(bay*2.+step(.5,bz),fl+(inStCorr?1.:13.)));
         float openBay=smoothstep(.26,.38,bz)*(1.-smoothstep(.92,1.,bz));
         float soffit=smoothstep(.45,.95,-n.y)*smoothstep(.58,.98,fy);
-        float wallWash=(1.-abs(n.y))*smoothstep(.12,.95,fy);
-        float flScale=(fl>=4.)?.24:1.0;
-        g+=vec3(.96,.94,.86)*(.62*soffit+.24*wallWash)*(.55+.45*openBay)*flScale;
-        if(h>.34&&fl<5.){
-          vec3 tint=h>.66?vec3(1.0,.80,.48):vec3(.95,.93,.86);
-          g+=tint*(.58*wallWash+.36*soffit)*(.55+.45*h);
+        float wallWash=(1.-abs(n.y))*smoothstep(.12,.95,fy)*deepMask;
+        float flScale=(fl>=4.)?.34:1.18;
+        g+=vec3(1.0,.86,.62)*(.58*soffit+.28*wallWash)*(.55+.45*openBay)*flScale;
+        if(h>.30&&fl<5.){
+          vec3 tint=h>.64?vec3(1.0,.78,.42):vec3(1.0,.88,.68);
+          g+=tint*(.54*wallWash+.36*soffit)*(.55+.45*h)*1.15;
         }
       }
       if(p.y>=${(S.Y_COURT-.15).toFixed(2)}&&p.y<${(S.Y_COURT+3.85).toFixed(2)}&&p.z>-31.2&&p.z<29.0&&p.x>-20.6&&p.x<3.1){
@@ -70,11 +88,11 @@ window.pmqMaterials=L=>{
         float nearHl=exp(-max(0.58-p.x,0.)*.26)*step(p.x,3.1);
         float edge=max(nearSt,nearHl);
         float pulse=.68+.32*sin(p.z*.72);
-        g+=vec3(1.0,.78,.42)*edge*(.85*pulse)*(n.y>.5?.78:1.1);
+        g+=vec3(1.0,.78,.42)*edge*(1.15*pulse)*(n.y>.5?.92:1.30);
       }
       if(p.y>=${(S.Y_COURT-.15).toFixed(2)}&&p.y<${(S.Y_QUBE_BOT+.1).toFixed(2)}&&p.x>-18.0&&p.x<0.6&&p.z>-31.5&&p.z<-3.8){
         float c=smoothstep(-31.6,-29.,p.z)*(1.-smoothstep(-6.,-3.7,p.z));
-        g+=vec3(.96,.82,.58)*c*(n.y<-.5?.48:n.y>.5?.38:.24);
+        g+=vec3(.96,.82,.58)*c*(n.y<-.5?.68:n.y>.5?.55:.36);
       }
       if(p.x>28.5&&p.x<34.2&&p.z>8.8&&p.z<21.0&&p.y>${yg}&&p.y<${(S.Y_GARDEN+7.3).toFixed(2)}){
         g+=vec3(1.0,.74,.38)*(.68*(1.-.35*abs(n.y)));
@@ -93,57 +111,55 @@ window.pmqMaterials=L=>{
 
   const uniforms=()=>({...street.uniforms(),pmqNight:night});
   const HOLD="float lum0=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);outgoingLight=mix(outgoingLight,diffuseColor.rgb*lum0,.80);";
-  const NIGHT="if(pmqNight>.5)outgoingLight+=diffuseColor.rgb*(pmqNightGlow(hkPos,n)+vec3(.014,.018,.026));";
-  const shade=(x,key,body,extra="",more={})=>hk.shader(x,"pmq-"+key,body,{...uniforms(),...more},DECL+extra);
+  const NIGHT="if(pmqNight>.5)outgoingLight+=diffuseColor.rgb*(pmqNightGlow(hkPos,n)+vec3(.014,.018,.026));else outgoingLight+=diffuseColor.rgb*pmqDayWarm(hkPos,n);";
+  const shade=(x,key,body,extra="",more={})=>hk.shader(x,"pmq-"+(atlas?"a-":"v-")+key,body,{...uniforms(),...more},DECL+extra);
   const std=(color,roughness=.86,metalness=.02,extra={})=>new T.MeshStandardMaterial({color,roughness,metalness,...extra});
 
-  // ---- 1. CRISP NATURAL WEATHERED HERITAGE WHITE STUCCO (12.jpg, 22.jpg, 34.jpg, 43.jpg — fresh white with subtle fine plaster grain & delicate rain patina, ZERO muddy yellow-green streaks!)
+  // ---- 1. CRISP NATURAL WEATHERED HERITAGE WHITE STUCCO (12.jpg, 22.jpg, 34.jpg, 43.jpg — crisp plaster joints + shared HK_PROPS.weather runs, patches & foot splashback!)
   const PLASTER=`
     vec3 n=pmqN;vec2 q=pmqFace(hkPos,n);float fw=pmqFine(q),near=1.-smoothstep(.004,.026,fw);
     float y=hkPos.y;
     float m1=hsValue(q*.22+3.1),m2=hsValue(q*1.15+7.7),grain=hsValue(q*46.)*.6+hsHash(floor(q*150.))*.4;
-    vec3 tone=vec3(.955+.065*(m1-.5)+.042*(m2-.5)+near*.072*(grain-.5));
-    // Subtle natural cool-warm repaint variation without yellowing
-    tone*=mix(vec3(.985,.988,.990),vec3(1.012,1.008,.996),hsValue(q*.11+11.));
+    vec3 tone=vec3(.965+.050*(m1-.5)+.032*(m2-.5)+near*.055*(grain-.5));
+    tone*=mix(vec3(.988,.990,.992),vec3(1.010,1.006,.995),hsValue(q*.11+11.));
     if(abs(n.y)<.65){
-      // Delicate non-repetitive drip weathering right beneath roof parapets & window eyebrows
-      float c1=hsValue(vec2(q.x*3.4,y*.08+2.1)),c2=hsValue(vec2(q.x*.75,9.3)),c3=hsValue(vec2(q.x*11.,y*.35));
-      float streak=smoothstep(.56,.88,c1*.45+c2*.30+c3*.25);
-      float modFl=fract((y-${yGTop})/3.20);
-      float dropFromCoping=(1.-modFl)*3.20;
-      float underLedge=step(${yc},y)*step(y,30.5)*(1.-smoothstep(.0,.22+.65*c2,dropFromCoping));
-      tone=mix(tone,tone*vec3(.86,.86,.84),clamp(streak*(.34*underLedge)+.08*exp(-dropFromCoping*10.),0.,.38));
-      // Subtle plaster expansion/control joints (fine crisp architectural lines, not heavy dark grids)
+      // Subtle plaster expansion/control joints (fine crisp architectural lines; ledge runs & splashback handled by HK_PROPS.weather!)
       float hSeam=abs(fract((y-${yc})/3.20)-.5)*3.20;
       float vSeam=abs(fract((q.x+31.0)/8.314)-.5)*8.314;
       float seam=max(1.-smoothstep(.005,.014+fw,hSeam),1.-smoothstep(.005,.014+fw,vSeam)*.70);
-      tone*=1.-.13*seam*min(1.,.025/fw+.10);
-      // Light ground splashback right along wall base
-      float footD=min(min(abs(y-${yc}),abs(y-${ys})),abs(y-${yg}));
-      tone*=1.-.14*exp(-footD*3.2)*(.5+.5*c1)*step(${(S.Y_GARDEN-.05).toFixed(2)},y);
+      tone*=1.-.12*seam*min(1.,.025/fw+.10);
     }else if(n.y>.65){
-      tone*=vec3(.88,.88,.86)*(.90+.18*m2);
+      tone*=vec3(.90,.90,.88)*(.92+.14*m2);
     }else{
       tone*=vec3(.97,.96,.94)*(.94+.10*m2);
     }
     ${HOLD}outgoingLight*=tone*pmqDay(hkPos,n);${NIGHT}`;
-  shade(m.plaster=std(0xe1dfd9,.88,.02),"plaster",PLASTER);
-  shade(m.plasterShade=std(0xcfcdc6,.90,.02),"plaster-shade",PLASTER);
+  shade(m.plaster=std(0xe6e4de,.88,.02),"plaster",PLASTER);
+  shade(m.plasterShade=std(0xdcdad3,.90,.02),"plaster-shade",PLASTER);
+  // Bright shaded exterior white plaster soffit for Former JPC Clubhouse cantilevered 1/F & 2/F overhangs (21.jpg — Fix #31: skips wCover double-darkening & adds realistic sunlit terrace upward bounce while preserving natural HK_OCCLUSION gradient!)
+  shade(m.jpcSoffit=std(0xf2f0ea,.86,.02),"jpc-soffit",`
+    vec3 n=pmqN;vec2 q=pmqFace(hkPos,n);float fw=pmqFine(q),near=1.-smoothstep(.004,.026,fw);
+    float m1=hsValue(q*.22+3.1),m2=hsValue(q*1.15+7.7),grain=hsValue(q*46.)*.6+hsHash(floor(q*150.))*.4;
+    vec3 tone=vec3(.97+.04*(m1-.5)+.025*(m2-.5)+near*.04*(grain-.5));
+    if(n.y>.65) tone*=vec3(.90,.90,.88)*(.92+.14*m2);
+    ${HOLD}outgoingLight*=tone;
+    if(n.y<-.65&&pmqNight<.5) outgoingLight=outgoingLight*1.35+diffuseColor.rgb*.30;
+    ${NIGHT}`);
 
-  // ---- 2. SIGNATURE 1951 DEEP TEAL-GREEN PAINTED STEEL & COPING TRIM
-  shade(m.teal=std(0x20524c,.46,.16),"teal",`
+  // ---- 2. NEAR-BLACK DEEP SLATE CHARCOAL-GREEN STEEL FRAMES, RAILINGS & DOORS (11.jpg 2022-05 & 34.jpg 2026-01 — reads near-black at distance, muted heritage slate-teal close up!)
+  shade(m.teal=std(0x21322e,.52,.14),"teal",`
     vec3 n=pmqN,ray=hsRay();vec2 q=pmqFace(hkPos,n);float fw=pmqFine(q),near=1.-smoothstep(.004,.02,fw);
     float a=hsValue(q*1.6+4.),b=hsValue(vec2(q.x*9.,q.y*.7));
-    vec3 tone=vec3(.92+.14*a+near*.07*(hsValue(q*55.)-.5));
-    if(n.y>.65) tone=mix(tone,vec3(1.14,1.16,1.12),.26*smoothstep(.4,.85,a));
-    else tone=mix(tone,tone*vec3(1.20,1.18,1.14),smoothstep(.74,.92,b)*.22);
+    vec3 tone=vec3(.90+.14*a+near*.07*(hsValue(q*55.)-.5));
+    if(n.y>.65) tone=mix(tone,vec3(1.12,1.14,1.10),.22*smoothstep(.4,.85,a));
+    else tone=mix(tone,tone*vec3(1.14,1.12,1.08),smoothstep(.76,.94,b)*.16);
     ${HOLD}outgoingLight*=tone*pmqDay(hkPos,n);
-    outgoingLight+=hsSoft(hkPos,reflect(ray,n),.18)*(.04+.16*pow(1.-abs(dot(n,ray)),3.))*hkStrength*(1.-.85*pmqNight);
+    outgoingLight+=hsSoft(hkPos,reflect(ray,n),.22)*(.025+.11*pow(1.-abs(dot(n,ray)),3.))*hkStrength*(1.-.85*pmqNight);
     ${NIGHT}`);
-  shade(m.tealBright=std(0x2c6e68,.42,.18),"teal-bright",`
+  shade(m.tealBright=std(0x2a615c,.44,.16),"teal-bright",`
     vec3 n=pmqN,ray=hsRay();vec2 q=pmqFace(hkPos,n);
     outgoingLight*=.92+.14*hsValue(q*2.2);
-    outgoingLight+=hsSoft(hkPos,reflect(ray,n),.14)*(.05+.22*pow(1.-abs(dot(n,ray)),3.))*hkStrength*(1.-.85*pmqNight);
+    outgoingLight+=hsSoft(hkPos,reflect(ray,n),.16)*(.04+.18*pow(1.-abs(dot(n,ray)),3.))*hkStrength*(1.-.85*pmqNight);
     ${NIGHT}`);
 
   // ---- 3. REALISTIC 1889 CENTRAL SCHOOL ROUGH GREY-BROWN GRANITE RUBBLE MASONRY (15.jpg, 16.jpg, 22.jpg, 35.jpg — NO cartoon Voronoi black outlines!)
@@ -196,8 +212,8 @@ window.pmqMaterials=L=>{
     else tone=mix(tone,tone*vec3(.72,.71,.66),.34*smoothstep(.54,.88,hsValue(vec2(q.x*3.2,q.y*.55))));
     ${HOLD}outgoingLight*=tone*pmqDay(hkPos,n);${NIGHT}`);
 
-  // ---- 5. VERIFIED DUSTY-ROSE TERRACOTTA PORTAL PLASTER (32.jpg Feb 2025)
-  shade(m.terracotta=std(0xa4786e,.89,.02),"terracotta",`
+  // ---- 5. VERIFIED DUSTY-ROSE TERRACOTTA PORTAL PLASTER (32.jpg Feb 2025 & 22.jpg Oct 2015 — muted weathered dusty rose-taupe!)
+  shade(m.terracotta=std(0x9b7a74,.89,.02),"terracotta",`
     vec3 n=pmqN;vec2 q=pmqFace(hkPos,n);float fw=pmqFine(q),near=1.-smoothstep(.004,.02,fw);
     float a=hsValue(q*.9+5.),b=hsValue(q*4.5),c=hsHash(floor(q*110.));
     vec3 tone=vec3(.90+.20*a+.10*(b-.5)+near*.16*(c-.5));
@@ -217,7 +233,7 @@ window.pmqMaterials=L=>{
     ${HOLD}outgoingLight*=tone;${NIGHT}`);
 
   // ---- 7. FAIR-FACED ARCHITECTURAL CONCRETE (Qube piers, undercroft & columns — 26.jpg, 29.jpg, NO horizontal stone-block seams!)
-  shade(m.boardConc=std(0x8a8780,.88,.02),"boardconc",`
+  shade(m.boardConc=std(0x9c9991,.88,.02),"boardconc",`
     vec3 n=pmqN;vec2 q=pmqFace(hkPos,n);float fw=pmqFine(q),near=1.-smoothstep(.003,.02,fw);
     float a=hsValue(q*.65+2.),b=hsValue(q*3.8),c=hsValue(q*18.);
     vec3 tone=vec3(.88+.18*a+.09*(b-.5)+.05*(c-.5)+near*.14*(hsHash(floor(q*140.))-.5));
@@ -329,7 +345,7 @@ window.pmqMaterials=L=>{
     vec3 n=pmqN,ray=hsRay();vec2 q=pmqFace(hkPos,n);
     outgoingLight*=.86+.22*hsValue(q*3.5);
     outgoingLight+=hsSoft(hkPos,reflect(ray,n),.20)*(.03+.14*pow(1.-abs(dot(n,ray)),3.))*hkStrength*(1.-.85*pmqNight);`);
-  shade(m.concreteDark=std(0x5c5852,.72,.18),"concdark",`
+  shade(m.concreteDark=std(0x68635a,.66,.22),"concdark",`
     vec3 n=pmqN;vec2 q=pmqFace(hkPos,n);float fw=pmqFine(q);
     float louv=fract(q.y/.055);
     outgoingLight*=(.88+.20*hsValue(q*2.2))*mix(1.,.78+.34*louv,1.-smoothstep(.01,.05,fw));
@@ -361,6 +377,11 @@ window.pmqMaterials=L=>{
     vec2 q=hkPos.xz;float rib=1.-smoothstep(.02,.06,abs(fract(q.x/.55)-.5)*.55);
     outgoingLight*=(.84+.24*hsValue(q*2.2))*(1.-.18*rib);
     if(pmqNight>.5)outgoingLight+=vec3(.22,.20,.18);`);
+  // Medium-grey exposed concrete corridor & Qube undercroft soffit so dark conduits, ducts & warm LEDs read crisply (28.jpg, 29.jpg, 34.jpg, 47.jpg!)
+  shade(m.corrCeiling=std(0x909290,.90,.02),"corrceil",`
+    vec3 n=pmqN;vec2 q=hkPos.xz;float rib=1.-smoothstep(.02,.06,abs(fract(q.x/.60)-.5)*.60);
+    vec3 tone=vec3(.88+.18*hsValue(q*1.8))*(1.-.12*rib);
+    ${HOLD}outgoingLight*=tone*pmqDay(hkPos,n);${NIGHT}`);
   // Subtle blueprint architectural graphic board texture inside Qube (49.jpg — clean geometric diagrams, zero fake words!)
   {
     const qTex=hk.canvas(512,256,(c,w,h)=>{
@@ -457,105 +478,104 @@ window.pmqMaterials=L=>{
   m.clearRail=std(0x95aeb2,.18,.08,{transparent:true,opacity:.26,side:T.DoubleSide,depthWrite:false});
   m.frostedGreen=std(0x6b8c86,.30,.06,{transparent:true,opacity:.42,side:T.DoubleSide,depthWrite:false});
 
-  // ---- 16. LAYERED NIGHT LAMPS
+  // ---- 16. LAYERED DAY + NIGHT LAMPS (warm glowing corridor & boutique lights pop out of deeply shaded corridors in 11.jpg & 34.jpg!)
   const makeLamp=(dayCol,nightCol)=>{
     const x=new T.MeshBasicMaterial();
     x.userData.levels=[new T.Color(...dayCol),new T.Color(...nightCol)];
     x.color.copy(x.userData.levels[0]);
     return x;
   };
-  m.corrTube=makeLamp([.88,.88,.84],[2.35,2.28,2.02]);
-  m.warmLamp=makeLamp([.88,.80,.66],[2.65,1.90,1.02]);
-  m.qubeLed=makeLamp([.96,.96,.94],[2.85,2.78,2.55]);
-  m.streetLamp=makeLamp([.78,.76,.70],[2.35,1.82,1.06]);
+  m.corrTube=makeLamp([1.55,1.18,.62],[2.35,2.24,1.92]);
+  m.warmLamp=makeLamp([1.82,1.26,.52],[2.65,1.90,1.02]);
+  m.qubeLed=makeLamp([1.05,1.04,.98],[2.85,2.78,2.55]);
+  m.streetLamp=makeLamp([.82,.78,.72],[2.35,1.82,1.06]);
   const lampList=[m.corrTube,m.warmLamp,m.qubeLed,m.streetLamp];
 
-  // ---- 17. RICH WARM-LIT PROCEDURAL DESIGNER STUDIO INTERIORS (34.jpg, 47.jpg, 48.jpg — deep warm boutiques, ZERO pale flat strips!)
+  // ---- 17. WARM-LIT PROCEDURAL DESIGNER STUDIO INTERIORS (11.jpg, 34.jpg, 47.jpg, 48.jpg — cozy amber-lit craft shops & boutiques readable both from courtyard & close up!)
   function makeStudioMat(variant){
     const tex=hk.canvas(512,256,(c,w,h)=>{
       const r=hk.rng(7001+variant*137);
       const palettes=[
-        ["#d9c9b2","#8a6342","#2a221c","#c8683c"], // 0: Warm ceramics & craft workshop
-        ["#dbd6cc","#584c42","#222629","#3b7a75"], // 1: Warm-lit fashion boutique (34.jpg!)
-        ["#d4c2a5","#6e4c30","#241e18","#b8843e"], // 2: Woodwork & leather showroom
-        ["#d8d4ca","#4f5c52","#232a26","#a64a3b"], // 3: Design print & stationery gallery
-        ["#c9bba6","#4a3c30","#1b1917","#c8964c"], // 4: Cozy warm studio / café
-        ["#d4cfc5","#3c4954","#1e2428","#b8603c"], // 5: Apparel rail boutique (34.jpg!)
-        ["#24282c","#1a1d20","#121416","#343a40"], // 6: Dim closed studio
-        ["#1e2226","#15181b","#0e1012","#2a3036"], // 7: Dark closed studio
+        ["#544230","#33271c","#1e1711","#c87c3e"], // 0: Warm ceramics & craft workshop (48.jpg!)
+        ["#48463e","#2b2b27","#18191b","#4e746c"], // 1: Warm fashion boutique with lit garment racks (34.jpg!)
+        ["#58432d","#35281a","#1d1610","#cc8e42"], // 2: Woodwork & leather showroom
+        ["#464c48","#292f2c","#171b19","#b45d42"], // 3: Design print & stationery gallery
+        ["#5c462e","#38291b","#1e1610","#d89c46"], // 4: Warm amber studio / café
+        ["#444b52","#282e34","#161a1e","#b86c42"], // 5: Apparel rail boutique (34.jpg!)
+        ["#1c2024","#101316","#0a0c0e","#242a30"], // 6: Dim closed studio
+        ["#171a1e","#0e1013","#080a0c","#1e2328"], // 7: Dark closed studio
       ];
       const pal=palettes[variant%palettes.length];
-      // Rich interior perspective gradient (darker recessed ceiling & corners for real depth!)
       const bg=c.createLinearGradient(0,0,0,h);
-      bg.addColorStop(0,"#2a2c2e");bg.addColorStop(.18,pal[0]);bg.addColorStop(.74,pal[0]);bg.addColorStop(1,pal[1]);
+      bg.addColorStop(0,"#1c1b19");bg.addColorStop(.22,pal[0]);bg.addColorStop(.78,pal[1]);bg.addColorStop(1,"#181512");
       c.fillStyle=bg;c.fillRect(0,0,w,h);
-      // Warm glowing interior spotlights casting cones onto displays
       if(variant<6){
-        for(let i=0;i<5;i++){
-          const lx=w*(.12+i*.19);
-          const g=c.createRadialGradient(lx,h*.16,3,lx,h*.48,h*.52);
-          g.addColorStop(0,variant%2===0?"rgba(255,222,158,0.68)":"rgba(255,240,210,0.58)");
-          g.addColorStop(1,"rgba(255,220,160,0)");
-          c.fillStyle=g;c.fillRect(lx-h*.52,h*.12,h*1.04,h*.82);
+        for(let i=0;i<3;i++){
+          const lx=w*(.20+i*.30);
+          const g=c.createRadialGradient(lx,h*.18,6,lx,h*.52,h*.56);
+          g.addColorStop(0,variant%2===0?"rgba(255,212,120,0.96)":"rgba(255,224,148,0.88)");
+          g.addColorStop(.42,variant%2===0?"rgba(232,158,64,0.52)":"rgba(214,168,94,0.42)");
+          g.addColorStop(1,"rgba(140,86,32,0)");
+          c.fillStyle=g;c.fillRect(lx-h*.56,h*.06,h*1.12,h*.88);
         }
-        c.fillStyle="#242729";c.fillRect(0,h*.14,w,5);
-        for(let i=0;i<5;i++){c.fillStyle="#fff0cc";c.fillRect(w*(.10+i*.19),h*.14,22,7);}
+        c.fillStyle="#181a1c";c.fillRect(0,h*.11,w,7);
+        for(let i=0;i<3;i++){
+          c.fillStyle="#ffe49e";c.fillRect(w*(.15+i*.30),h*.12,44,8);
+        }
       }
-      // Interior shelving, clothing racks, framed art, display counters (34.jpg, 47.jpg, 48.jpg!)
       const kind=variant%6;
       if(kind===0||kind===2){
         for(let row=0;row<3;row++){
-          const sy=h*(.35+row*.15);
+          const sy=h*(.38+row*.16);
           c.fillStyle=pal[2];c.fillRect(w*.06,sy,w*.88,6);
           for(let x=w*.10;x<w*.90;x+=20+r()*20){
             const oh=12+r()*18,ow=9+r()*14;
-            c.fillStyle=r()<.35?pal[3]:r()<.65?"#ede6d8":pal[1];
+            c.fillStyle=r()<.35?pal[3]:r()<.70?"#d8b88a":"#765c42";
             c.fillRect(x,sy-oh,ow,oh);
           }
         }
-        c.fillStyle=pal[1];c.fillRect(w*.12,h*.78,w*.76,h*.22);
+        c.fillStyle="#523d28";c.fillRect(w*.12,h*.78,w*.76,h*.22);
       }else if(kind===1||kind===5){
-        c.fillStyle="#1f2326";c.fillRect(w*.08,h*.34,w*.84,5);
-        c.fillRect(w*.08,h*.34,5,h*.52);c.fillRect(w*.92,h*.34,5,h*.52);
-        const clothCols=["#ece8df","#262c32","#52645e","#b87e58","#324254","#cbbca4","#7c3430","#3a3a36"];
+        c.fillStyle="#1c2024";c.fillRect(w*.08,h*.36,w*.84,5);
+        c.fillRect(w*.08,h*.36,5,h*.52);c.fillRect(w*.92,h*.36,5,h*.52);
+        const clothCols=["#dfd0b4","#2c333c","#465e56","#c28246","#364a60","#baa280","#883b32","#45413c"];
         for(let x=w*.11;x<w*.88;x+=11+r()*7){
           c.fillStyle=clothCols[Math.floor(r()*clothCols.length)];
-          c.fillRect(x,h*.36,8+r()*6,h*(.30+r()*.16));
+          c.fillRect(x,h*.38,8+r()*6,h*(.30+r()*.16));
         }
       }else if(kind===3){
         for(let i=0;i<4;i++){
-          const fx=w*(.08+i*.22),fy=h*.26,fw=w*.16,fh=h*.38;
+          const fx=w*(.08+i*.22),fy=h*.28,fw=w*.16,fh=h*.38;
           c.fillStyle=pal[2];c.fillRect(fx,fy,fw,fh);
-          c.fillStyle="#efeae0";c.fillRect(fx+4,fy+4,fw-8,fh-8);
-          c.fillStyle=i%2?pal[3]:pal[1];c.fillRect(fx+9,fy+12,fw-18,fh*.56);
+          c.fillStyle="#d8cab0";c.fillRect(fx+4,fy+4,fw-8,fh-8);
+          c.fillStyle=i%2?pal[3]:"#48625a";c.fillRect(fx+9,fy+12,fw-18,fh*.56);
         }
-        c.fillStyle="#5a4534";c.fillRect(w*.18,h*.72,w*.64,h*.14);
+        c.fillStyle="#4e3b29";c.fillRect(w*.18,h*.72,w*.64,h*.14);
       }else{
-        c.fillStyle=pal[2];c.fillRect(w*.06,h*.56,w*.88,h*.32);
-        c.fillStyle="#c99c62";c.fillRect(w*.06,h*.54,w*.88,7);
+        c.fillStyle=pal[2];c.fillRect(w*.06,h*.58,w*.88,h*.32);
+        c.fillStyle="#c49458";c.fillRect(w*.06,h*.56,w*.88,7);
         for(let i=0;i<3;i++){
           const px=w*(.22+i*.28);
-          c.fillStyle="#1e1e1e";c.fillRect(px-1.5,0,3,h*.36);
-          c.fillStyle=pal[3];c.beginPath();c.arc(px,h*.38,16,Math.PI,0);c.fill();
-          c.fillStyle="#ffebb8";c.beginPath();c.arc(px,h*.40,7,0,Math.PI*2);c.fill();
+          c.fillStyle="#181818";c.fillRect(px-1.5,0,3,h*.34);
+          c.fillStyle=pal[3];c.beginPath();c.arc(px,h*.36,16,Math.PI,0);c.fill();
+          c.fillStyle="#ffeaab";c.beginPath();c.arc(px,h*.39,10,0,Math.PI*2);c.fill();
         }
       }
-      // Deep vignette framing interior sides & floor for authentic 3D room depth!
       const vig=c.createLinearGradient(0,0,0,h);
-      vig.addColorStop(0,"rgba(14,16,18,0.46)");vig.addColorStop(.45,"rgba(0,0,0,0.06)");vig.addColorStop(1,"rgba(14,16,18,0.44)");
+      vig.addColorStop(0,"rgba(8,9,10,0.46)");vig.addColorStop(.45,"rgba(0,0,0,0.04)");vig.addColorStop(1,"rgba(8,9,10,0.48)");
       c.fillStyle=vig;c.fillRect(0,0,w,h);
       const sideVig=c.createLinearGradient(0,0,w,0);
-      sideVig.addColorStop(0,"rgba(14,16,18,0.42)");sideVig.addColorStop(.16,"rgba(0,0,0,0)");sideVig.addColorStop(.84,"rgba(0,0,0,0)");sideVig.addColorStop(1,"rgba(14,16,18,0.42)");
+      sideVig.addColorStop(0,"rgba(8,9,10,0.44)");sideVig.addColorStop(.16,"rgba(0,0,0,0)");sideVig.addColorStop(.84,"rgba(0,0,0,0)");sideVig.addColorStop(1,"rgba(8,9,10,0.44)");
       c.fillStyle=sideVig;c.fillRect(0,0,w,h);
     });
     tex.wrapS=tex.wrapT=T.ClampToEdgeWrapping;
     const isDark=variant>=6;
     const isWarm=variant===0||variant===2||variant===4;
-    const dayEm=isDark?0.02:0.32;
-    const nightEm=isDark?0.02:(variant===0||variant===4?2.15:variant===2?1.55:variant===1?1.80:1.15);
+    const dayEm=isDark?0.04:(isWarm?0.86:0.68);
+    const nightEm=isDark?0.04:(variant===0||variant===4?2.55:variant===2?2.15:variant===1?2.10:1.65);
     const matObj=new T.MeshStandardMaterial({
-      map:tex,roughness:.76,metalness:.02,
-      emissive:new T.Color(isWarm?0xffd088:0xfff4de),
+      map:tex,roughness:.78,metalness:.02,
+      emissive:new T.Color(isWarm?0xffb24c:0xffd288),
       emissiveMap:tex,
       emissiveIntensity:dayEm,
     });
@@ -576,10 +596,10 @@ window.pmqMaterials=L=>{
     }
     float pmqEdge(vec3 p){
       float wx=pmqWallX(p.z);
-      float aW=smoothstep(${atlas?"-44.6,-41.4":"-49.2,-45.2"},p.x);
-      float aE=1.-smoothstep(wx+${atlas?"2.4":"5.8"},wx+${atlas?"5.2":"10.8"},p.x);
-      float aS=1.-smoothstep(${atlas?"39.2,42.2":"42.4,46.6"},p.z);
-      float aN=smoothstep(${atlas?"-44.0,-41.2":"-47.2,-43.4"},p.z);
+      float aW=smoothstep(${atlas?"-45.8,-41.6":"-53.8,-47.2"},p.x);
+      float aE=1.-smoothstep(wx+${atlas?"2.6":"6.4"},wx+${atlas?"5.8":"12.2"},p.x);
+      float aS=1.-smoothstep(${atlas?"39.2,42.4":"42.4,48.0"},p.z);
+      float aN=smoothstep(${atlas?"-44.4,-41.2":"-48.0,-43.5"},p.z);
       return aW*aE*aS*aN;
     }`;
   const DUSK=atlas?`
@@ -588,7 +608,7 @@ window.pmqMaterials=L=>{
       max(smoothstep(37.4,41.2,hkPos.z),1.-smoothstep(-43.4,-40.0,hkPos.z)));
     outgoingLight=mix(outgoingLight,vec3(.014,.032,.041),clamp(duskM*.96,0.,1.));`:"";
   const fadeStreet=(matObj,key,body)=>{
-    matObj.transparent=true;matObj.depthWrite=false;matObj.side=T.DoubleSide;
+    matObj.transparent=true;matObj.depthWrite=false;matObj.side=T.FrontSide;
     shade(matObj,key,body+DUSK+"diffuseColor.a=pmqEdge(hkPos);",EDGE_DECL);
     return matObj;
   };
@@ -632,6 +652,64 @@ window.pmqMaterials=L=>{
   m.whiteLine=fadeStreet(std(0xc8c6be,.88,0,{polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}),"wline",`
     vec2 q=hkPos.xz;float wear=smoothstep(.64,.88,hsValue(q*5.)*.6+hsValue(q*18.)*.4);
     outgoingLight*=(.88+.18*hsValue(q*2.2))*(1.-.50*wear);`);
+  m.roadFade.userData.renderOrder=1;m.roadFade.userData.ground=true;
+  m.walkFade.userData.renderOrder=1;m.walkFade.userData.ground=true;
+  m.stepFade.userData.renderOrder=1;m.stepFade.userData.ground=true;
+  m.yellowLine.userData.renderOrder=2;
+  m.whiteLine.userData.renderOrder=2;
+
+  // Smoothly alpha-feathered hillside underside / street side veil (pure world-space hkPos.y fade + horizontal pmqEdge — ZERO hard vertical concrete wall, ZERO exposed under-slab lightwell cavity!)
+  const SIDE_DECL=EDGE_DECL+`
+    float pmqStreetTop(vec2 p){
+      if(p.x<=-39.0) return ${ys};
+      if(p.y>35.0){
+        if(p.x<=-16.0) return mix(${ys},${yc},clamp((p.x+39.0)/23.0,0.,1.));
+        if(p.x<=6.0)   return ${yc}-0.55*clamp((p.x+16.0)/22.0,0.,1.);
+        if(p.x<=36.0)  return mix(4.15,${(S.Y_GARDEN+0.15).toFixed(2)},clamp((p.x-6.0)/30.0,0.,1.));
+        return ${(S.Y_GARDEN+0.15).toFixed(2)}*(1.-clamp((p.x-36.0)/7.6,0.,1.));
+      }
+      if(p.x>=27.5)  return 0.0;
+      if(p.x>=-20.0) return 1.10*clamp((27.5-p.x)/47.5,0.,1.);
+      return mix(1.10,${ys},clamp((-20.0-p.x)/19.5,0.,1.));
+    }`;
+  // Smoothly alpha-feathered sloped hillside street embankment:
+  // depthWrite: true keeps streetScript rays anchored to the true outer site boundary while dissolving seamlessly downward & outward into dark basemap tone (ZERO vertical concrete wall!)
+  m.sideFade=std(0x1b262e,.96,0,{transparent:true,depthWrite:true,side:T.FrontSide});
+  m.sideFade.userData.renderOrder=-1;
+  shade(m.sideFade,"sidefade",`
+    vec2 q=hkPos.xz;
+    float topY=max(.25,pmqStreetTop(q));
+    float hNorm=clamp(hkPos.y/topY,0.,1.);
+    // Smooth full-height downward dissolve from road kerb to datum (NO hard horizontal band or bleed-through!)
+    float vFade=pow(smoothstep(.08,.96,hNorm),1.45);
+    float edge=pmqEdge(hkPos);
+    float a=vFade*edge;
+    if(a<.012) discard;
+    vec3 c=mix(vec3(.020,.034,.044),vec3(.058,.062,.066),smoothstep(.15,.95,hNorm))*(.92+.14*hsValue(q*.35));
+    float light=dot(outgoingLight,vec3(.333))/max(dot(diffuseColor.rgb,vec3(.333)),.01);
+    outgoingLight=c*mix(.66,light*.78,hNorm);
+    ${DUSK}
+    diffuseColor.a=a;`,SIDE_DECL);
+
+  // ---- 19. SHARED HK_PROPS.weather LAYERED OVER ALL MAJOR OPAQUE ARCHITECTURAL SURFACES ----
+  // Authentic geometry-derived rain streaks below sills/copings, foot splashback, roof patina & covered-way darkening!
+  const aged=window.HK_PROPS.weather({hk,ground:S.Y_COURT,seed:1951});
+  aged(m.plaster,"plaster",{runs:.44,foot:.30,broad:.09,patch:.05,grain:.05,top:.45,hold:.82,ground:S.Y_COURT});
+  aged(m.plasterShade,"plaster",{runs:.14,foot:.32,broad:.10,patch:.06,grain:.05,top:.30,hold:.85,ground:S.Y_COURT});
+  aged(m.rubbleWall,"stone",{runs:.32,foot:.34,broad:.11,grain:.05,top:.40,ground:0});
+  aged(m.granite,"stone",{runs:.24,foot:.28,broad:.08,grain:.05,top:.45,ground:0});
+  aged(m.terracotta,"plaster",{runs:.46,foot:.34,broad:.13,patch:.06,grain:.05,top:.50,ground:0});
+  aged(m.boardConc,"concrete",{runs:.36,foot:.30,broad:.10,patch:.04,salt:.04,ground:S.Y_COURT});
+  aged(m.roofConc,"tile",{broad:.16,top:.66,ground:S.Y_COURT});
+  aged(m.pebbleWall,"stone",{runs:.28,foot:.32,broad:.10,ground:S.Y_STAUNTON});
+  aged(m.plateauDeck,"timber",{bleach:.34,runs:.10,broad:.12,ground:S.Y_QUBE_TOP});
+  aged(m.teal,"paint",{runs:.16,foot:.18,broad:.05,ground:S.Y_COURT});
+  aged(m.slatePav,"paint",{runs:.22,broad:.06,top:.35,ground:S.Y_COURT});
+  aged(m.concreteDark,"paint",{runs:.24,foot:.34,broad:.08,ground:S.Y_STAUNTON});
+  aged(m.darkMetal,"paint",{runs:.12,broad:.04,ground:S.Y_COURT});
+  for(const sm of [m.courtyardPave,m.corridorFloor,m.qubeFloor,m.qubeCeiling,m.corrCeiling]) aged(sm,"shade",{ground:S.Y_COURT});
+  aged(m.gardenPave,"shade",{ground:S.Y_GARDEN});
+  aged(m.plateauTile,"shade",{ground:S.Y_QUBE_TOP});
 
   // Helper for crisp canvas signage plaques (supports transparent decals painted directly onto stone/walls!)
   L.signPlaque=(parent,x,y,z,w,h,rotY,drawFn,wPx=512,hPx=256,{glow=0,after=glow,rough=.58,transparent=false}={})=>{
@@ -652,6 +730,7 @@ window.pmqMaterials=L=>{
   };
 
   return {
+    finishWeather(root){aged.finish(root);},
     setNight(on){
       night.value=on?1:0;
       for(const lp of lampList) lp.color.copy(lp.userData.levels[on?1:0]);

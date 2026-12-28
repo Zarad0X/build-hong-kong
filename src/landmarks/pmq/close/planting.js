@@ -14,25 +14,49 @@ window.pmqPlanting=L=>{
   const r=hk.rng(195188);
 
   // =========================================================================
-  // 1. FOUR MATURE STONE-WALL BANYANS VIA OFFICIAL HK_PROPS.tree (BLENDER TRUNKS!)
+  // 1. MATURE STONE-WALL BANYANS (HK_PROPS.tree) + TALL SUNLIT HOLLYWOOD RD CANOPY (HK_PROPS.grove) — 22.jpg, 46.jpg, 52.jpg (Zarad0X Fix #5!)
   // =========================================================================
   const banyans=[
-    // Hollywood Road 1889 granite retaining wall Stone-Wall Banyans (石牆樹, 22.jpg, 46.jpg, hw2020.jpg!)
-    {x:39.8, y:Y_GARDEN+.05,z:16.8,height:11.8,spread:14.0,form:"spreading",lean:.11,aerialRoots:.82,seed:2015,rot:1.1},
-    {x:36.8, y:Y_GARDEN+.05,z:-6.2,height:11.2,spread:13.2,form:"lopsided", lean:.10,aerialRoots:.78,seed:2016,rot:2.3},
+    // Hollywood Road 1889 granite retaining wall Stone-Wall Banyans: authentic trunk scale tucked along the retaining wall, sunlit lighter-green crowns!
+    {x:40.6, y:Y_GARDEN+.05,z:16.0, height:14.8,spread:15.4,form:"spreading",lean:.10,aerialRoots:.82,seed:2015,rot:1.1,season:"spring",sunlit:true},
+    {x:37.2, y:Y_GARDEN+.05,z:-9.5, height:14.2,spread:14.8,form:"lopsided", lean:.10,aerialRoots:.78,seed:2016,rot:2.3,season:"spring",sunlit:true},
     // Shing Wong Street 1889 granite retaining wall Stone-Wall Banyans perched atop the 3.9 m granite cliff (35.jpg & 51.jpg!)
-    {x:-12.5,y:Y_COURT+.05, z:-38.8,height:11.8,spread:14.2,form:"lopsided",lean:.12,aerialRoots:.90,seed:2017,rot:3.4},
-    {x:-24.5,y:Y_COURT+.05, z:-38.8,height:10.8,spread:12.6,form:"dome",    lean:.09,aerialRoots:.84,seed:2018,rot:.9},
+    {x:-12.5,y:Y_COURT+.05, z:-38.8,height:11.8,spread:14.2,form:"lopsided", lean:.12,aerialRoots:.90,seed:2017,rot:3.4,season:"summer",sunlit:false},
+    {x:-24.5,y:Y_COURT+.05, z:-38.8,height:10.8,spread:12.6,form:"dome",     lean:.09,aerialRoots:.84,seed:2018,rot:.9, season:"summer",sunlit:false},
   ];
   for(const b of banyans){
     const tr=P.tree({
       species:"banyan",height:b.height,spread:b.spread,form:b.form,
-      lean:b.lean,aerialRoots:b.aerialRoots,seed:b.seed
+      lean:b.lean,aerialRoots:b.aerialRoots,seed:b.seed,season:b.season
     },tier);
+    if(b.sunlit){
+      // Warm sunlit olive yellow-green canopy matching 22.jpg (#414823, natural muted chroma ~21) via per-tree vertex color lift (keeps shared HK_PROPS material intact!)
+      tr.traverse(o=>{
+        const col=o.isMesh&&o.name==="prop_banyan_crown"&&o.geometry?.attributes?.color;
+        if(col){
+          for(let i=0;i<col.count;i++){
+            col.setXYZ(i,Math.min(4.2,col.getX(i)*2.95+.82),Math.min(4.2,col.getY(i)*2.70+.74),Math.min(2.6,col.getZ(i)*1.85+.40));
+          }
+          col.needsUpdate=true;
+        }
+      });
+    }
     tr.position.set(b.x,b.y,b.z);
     tr.rotation.y=b.rot;
     ground.add(tr);
   }
+  // Multi-layered lush sunlit warm olive-green broadleaf canopy rising above lower 3+ storeys & starting low behind the Hollywood Rd wall (22.jpg, 46.jpg, 52.jpg!)
+  const gr=P.grove({group:ground,seed:"pmq-hollywood-grove"},tier);
+  gr.tree(30.2,Y_GARDEN+.05,32.6,18.0,{kind:"camphor",spread:14.2,lean:.06,tint:[1.48,1.34,.86],seed:401}); // Screens upper-left behind pink portal (22.jpg!)
+  gr.tree(38.6,Y_GARDEN+.05,26.8,19.8,{kind:"acacia", spread:16.4,lean:.08,tint:[1.56,1.40,.88],seed:402}); // Towering bright sunlit corner canopy (22.jpg & 46.jpg!)
+  gr.tree(38.4,Y_GARDEN+.05,4.2, 20.6,{kind:"camphor",spread:17.2,lean:.09,tint:[1.50,1.36,.86],seed:403}); // Dense sunlit canopy above 3rd storey screening JPC/Block B
+  gr.tree(34.2,Y_GARDEN+.05,-21.2,19.2,{kind:"acacia", spread:15.8,lean:.08,tint:[1.62,1.44,.86],seed:404}); // Bright warm yellow-green tree on right of 22.jpg!
+  gr.tree(29.8,Y_GARDEN+.05,-31.8,17.4,{kind:"acacia", spread:14.2,lean:.07,tint:[1.56,1.40,.86],seed:405}); // Northern Hollywood Rd sunlit tree
+  // Lower-branching mid-story sunlit canopies right inside the Hollywood Rd wall hiding bare trunks & filling lower 1–2 storeys (22.jpg & 46.jpg!)
+  gr.tree(40.8,Y_GARDEN+.05,21.0,12.2,{kind:"camphor",spread:11.4,lean:.10,tint:[1.52,1.38,.86],seed:406});
+  gr.tree(39.4,Y_GARDEN+.05,10.5,11.8,{kind:"acacia", spread:11.0,lean:.09,tint:[1.58,1.42,.88],seed:407});
+  gr.tree(35.8,Y_GARDEN+.05,-14.5,11.4,{kind:"camphor",spread:10.6,lean:.08,tint:[1.50,1.36,.86],seed:408});
+  gr.plant("pmq_hollywood");
 
   // =========================================================================
   // 2. SITE GARDENS, INTERWOVEN STONE-WALL ROOT WEBS, TALL ENTRANCE TREE & ATTACHED VINES
@@ -68,22 +92,23 @@ window.pmqPlanting=L=>{
         const sp0=p1.clone().lerp(p2,s*.42);
         const sp1=V(tx+Math.cos(sa)*sr,sy+1.1+r()*.8,tz+Math.sin(sa)*sr);
         g.limb([sp0,sp1],.09,.032,5,bark);
-        for(let f=0;f<5;f++){
-          const fa=r()*2*pi,fd=.35+r()*1.35;
-          const fp=V(sp1.x+Math.cos(fa)*fd,sp1.y+(r()-.35)*1.1,sp1.z+Math.sin(fa)*fd);
+        for(let f=0;f<10;f++){
+          const fa=r()*2*pi,fd=.28+r()*1.55;
+          const fp=V(sp1.x+Math.cos(fa)*fd,sp1.y+(r()-.35)*1.15,sp1.z+Math.sin(fa)*fd);
           const dir=V(Math.cos(fa),.45+r()*.5,Math.sin(fa)).normalize();
           const right=V(-Math.sin(fa),0,Math.cos(fa));
-          g.card(fp,right,dir,1.65+r()*.55,1.55+r()*.55,"lance",dir,[.90,1.16,.52],r);
+          // Natural-sized lance cards (<= 1.08 m — zero oversized-leaf warnings in `detail`!)
+          g.card(fp,right,dir,.84+r()*.22,.82+r()*.22,"lance",dir,[.90,1.16,.52],r);
         }
       }
     }
-    // Crown apex airy foliage clusters (h = 12..15.4 m)
-    for(let c=0;c<28;c++){
-      const ca=c*2.39996,cr=1.1+Math.sqrt(c/28)*5.2;
-      const fp=V(tx+Math.cos(ca)*cr,ty+11.2+Math.cos(cr*.32)*3.0+(r()-.5)*1.4,tz+Math.sin(ca)*cr);
+    // Crown apex airy foliage clusters (h = 12..15.4 m, natural <= 1.08 m cards!)
+    for(let c=0;c<58;c++){
+      const ca=c*2.39996,cr=.8+Math.sqrt(c/58)*5.4;
+      const fp=V(tx+Math.cos(ca)*cr,ty+11.2+Math.cos(cr*.32)*3.0+(r()-.5)*1.5,tz+Math.sin(ca)*cr);
       const dir=V(Math.cos(ca)*.4,.85,Math.sin(ca)*.4).normalize();
       const right=V(-Math.sin(ca),0,Math.cos(ca));
-      g.card(fp,right,dir,1.75+r()*.65,1.65+r()*.65,"lance",dir,[.92,1.18,.54],r);
+      g.card(fp,right,dir,.86+r()*.22,.84+r()*.22,"lance",dir,[.92,1.18,.54],r);
     }
   }
 
@@ -98,11 +123,11 @@ window.pmqPlanting=L=>{
       const tx=-nz,tz=nx; // Tangent along wall
       const yB=yBotFn(cx+tx*lat2);
       const pts=[
-        V(cx+tx*lat0,yTop+.45,cz+tz*lat0),
-        V(cx+nx*.16+tx*(lat0*.5+lat1*.5),yTop-.15-r()*.25,cz+nz*.16+tz*(lat0*.5+lat1*.5)),
-        V(cx+nx*.14+tx*lat1,yTop-(yTop-yB)*.38+(r()-.5)*.22,cz+nz*.14+tz*lat1),
-        V(cx+nx*.12+tx*(lat1*.4+lat2*.6),yTop-(yTop-yB)*.72+(r()-.5)*.20,cz+nz*.12+tz*(lat1*.4+lat2*.6)),
-        V(cx+nx*.10+tx*lat2,yB+.05,cz+nz*.10+tz*lat2)
+        V(cx+tx*lat0,yTop-.02,cz+tz*lat0),
+        V(cx+nx*.11+tx*(lat0*.5+lat1*.5),yTop-.32-r()*.30,cz+nz*.11+tz*(lat0*.5+lat1*.5)),
+        V(cx+nx*.12+tx*lat1+tx*Math.sin(i*1.7)*.22,yTop-(yTop-yB)*.38+(r()-.5)*.28,cz+nz*.12+tz*lat1+tz*Math.sin(i*1.7)*.22),
+        V(cx+nx*.11+tx*(lat1*.35+lat2*.65)+tx*Math.cos(i*2.1)*.24,yTop-(yTop-yB)*.72+(r()-.5)*.24,cz+nz*.11+tz*(lat1*.35+lat2*.65)+tz*Math.cos(i*2.1)*.24),
+        V(cx+nx*.09+tx*lat2,yB+.05,cz+nz*.09+tz*lat2)
       ];
       g.limb(pts,.12+r()*.06,.028+r()*.018,6,rootBark);
       anchors.push(pts);
@@ -135,12 +160,9 @@ window.pmqPlanting=L=>{
   denseWallRootWeb(43.2,Y_GARDEN+.08,28.8,1,0,()=>0.0,10,4.8);
   denseWallRootWeb(39.6,Y_GARDEN+.08,-6.2,1,0,()=>0.0,11,5.2);
 
-  // C. Secondary Broadleaf Trees in Hollywood Garden & Shing Wong Corner
-  g.broadleaf(38.6,Y_GARDEN,27.0,8.8,{kind:"big",  spread:7.2,base:.32,seed:301});
-  g.broadleaf(31.8,Y_GARDEN,-25.0,9.4,{kind:"airy", spread:8.4,base:.38,seed:302});
-  g.broadleaf(28.6,Y_GARDEN,-33.4,8.6,{kind:"big",  spread:7.8,base:.36,seed:303});
-  g.broadleaf(25.2,Y_GARDEN,-4.2, 5.4,{kind:"airy", spread:4.2,base:.42,seed:304});
-  g.broadleaf(25.8,Y_GARDEN,-1.0, 4.8,{kind:"airy", spread:3.6,base:.42,seed:305});
+  // C. Compact Airy Garden & Staunton Accent Trees (main tall Hollywood Rd canopy handled cleanly by HK_PROPS.tree banyans above — zero floating twigs!)
+  g.broadleaf(25.2,Y_GARDEN,-4.2, 6.2,{kind:"airy", spread:4.8,base:.40,seed:304});
+  g.broadleaf(25.8,Y_GARDEN,-1.0, 5.4,{kind:"airy", spread:4.2,base:.40,seed:305});
   g.broadleaf(-36.5,Y_STAUNTON,-36.2,7.2,{kind:"airy",spread:6.2,base:.40,seed:306});
 
   // D. Dense Continuous Clipped Green Dwarf Hedge Ring inside Expanded 3.70 m Courtyard Tree Planter (42.jpg, 02.jpg!)
@@ -172,64 +194,100 @@ window.pmqPlanting=L=>{
     g.clump(27.5+(r()-.5)*4.5,Y_GARDEN+.08,z,"big",.78+r()*.26,{count:6,seed:700+(z*10|0),tint:[.72,.88,.50]});
   }
 
-  // F. Dense Cascading Boston Ivy Blanketing the Dusty-Rose Terracotta Portal (32.jpg Feb 2025!)
+  // F. Authentic Organic Trailing Boston Ivy Draping from TOP EDGE & RIGHT CORNER of the Open Pink Portal (22.jpg & 32.jpg — Zarad0X Fix #4!)
+  // Thick billowing russet-bronze/olive parapet cushion + natural ragged front overhang + dense continuous tangled cascade down right corner & pier (ZERO spaced icicles, ZERO vertical barcode stripes!)
   const pY0=aberdeenY(35.0);
-  for(let k=0;k<12;k++){
-    const ix=31.8+k*.62;
-    g.clump(ix,pY0+5.05,36.55+(r()-.5)*.22,"box",.74+r()*.24,{count:6,seed:740+k,tint:[.56,.62,.40]});
-    if(k%2===0) g.clump(ix,pY0+4.58,36.62,"box",.62+r()*.18,{count:5,seed:760+k,tint:[.54,.52,.36]});
+  const ivyTint=(k)=>k%4===0?[.72,.44,.32]:k%4===1?[.64,.40,.28]:k%4===2?[.68,.54,.34]:[.58,.66,.36];
+  // 1. Thick irregular billowing ivy cap carpeting the top roof edge & softening the front lip (fuller toward right per 22.jpg & 32.jpg!)
+  for(let k=0;k<36;k++){
+    const t=k/35,ix=31.78+t*6.52;
+    const thick=.36+t*.32+Math.sin(t*13.0)*.08;
+    const dropLip=t<.42?(.06+r()*.14):(.12+(t-.42)*.75+r()*.22);
+    g.clump(ix,pY0+5.06-dropLip*.25,36.26+(r()-.5)*.28,"box",thick,{count:5,seed:740+k,tint:ivyTint(k)});
+    g.clump(ix,pY0+4.92-dropLip,36.44+(r()-.5)*.10,"box",.26+t*.24+r()*.10,{count:4,seed:780+k,tint:ivyTint(k+1)});
+    if(k%2===0) g.clump(ix,pY0+5.12,35.65-(r()*2.1),"box",.38+r()*.18,{count:4,seed:820+k,tint:ivyTint(k+2)});
   }
-  for(let row=0;row<6;row++){
-    const iy=pY0+1.40+row*.68;
-    for(const fx of [37.55,38.15,38.48]) g.clump(fx,iy,36.64+(r()-.5)*.14,"box",.66+r()*.20,{count:6,seed:780+row*7+(fx*10|0),tint:[.52,.48,.34]});
-    for(const rz of [33.2,34.4,35.6]) g.clump(38.54+(r()-.5)*.12,iy,rz,"box",.68+r()*.20,{count:6,seed:840+row*7+(rz*10|0),tint:[.54,.52,.36]});
+  // 2. Natural asymmetric delicate tendrils trailing gracefully below the front lip on the right half (no regular spacing!)
+  const frontDrapes=[
+    [34.10,.38],[34.48,.28],[35.68,.55],[36.05,.72],[36.35,.95],
+    [36.70,1.15],[37.02,1.65],[37.24,2.10],[37.46,2.85],[37.65,3.40]
+  ];
+  for(let s=0;s<frontDrapes.length;s++){
+    const [sx,drop]=frontDrapes[s];
+    const segs=Math.max(4,Math.round(drop*3.8)),pts=[];
+    for(let k=0;k<=segs;k++){
+      const t=k/segs;
+      pts.push(V(sx+Math.sin(t*5.4+s*2.3)*.18+(r()-.5)*.06,pY0+4.95-t*drop,36.46+Math.sin(t*3.1+s)*.04));
+    }
+    g.limb(pts,.016,.005,4,[.34,.22,.16]);
+    for(let k=0;k<segs;k++){
+      const p=pts[k].clone().lerp(pts[k+1],.5);
+      const tap=1-.38*(k/segs);
+      if(k%2===0||drop>1.0) g.clump(p.x,p.y,p.z+.03,"box",(.22+r()*.10)*tap,{count:3,seed:860+s*17+k,tint:ivyTint(s+k)});
+    }
   }
-  for(let i=0;i<240;i++){
-    const onFrontPier=i<95,onRightSide=i>=95&&i<165;
-    let ix,iy,iz,nrm;
-    if(onFrontPier){ix=37.25+r()*1.35;iy=pY0+1.25+r()*4.00;iz=36.56+r()*.24;nrm=V(0,.15,1).normalize();}
-    else if(onRightSide){ix=38.46+r()*.24;iy=pY0+1.25+r()*4.00;iz=32.45+r()*4.15;nrm=V(1,.15,0).normalize();}
-    else{ix=31.7+r()*6.8;iy=pY0+4.25+r()*.95;iz=36.55+r()*.22;nrm=V(0,.35,1).normalize();}
-    g.clip(V(ix,iy,iz),nrm,.42+r()*.20,.48+.42*r(),r,r()<.24?.45:0);
+  // 3. Continuous billowing tangled Boston ivy mantle engulfing the right corner & right face (organic random scatter + crisscrossing woody stems — ZERO parallel stripes!)
+  for(let s=0;s<14;s++){
+    const onFront=s<5;
+    const sx=onFront?(37.42+r()*.82):38.26;
+    const sz=onFront?36.42:(34.72+r()*1.72);
+    const drop=2.4+r()*2.1;
+    const pts=[];
+    let cx=sx,cz=sz;
+    for(let k=0;k<=8;k++){
+      const t=k/8;
+      pts.push(V(cx,pY0+5.05-t*drop,cz));
+      cx+=onFront?(r()-.5)*.22:(r()-.5)*.04;
+      cz+=onFront?(r()-.5)*.04:(r()-.5)*.28;
+      cx=Math.max(37.38,Math.min(38.30,cx));
+      cz=Math.max(34.68,Math.min(36.46,cz));
+    }
+    g.limb(pts,.020,.007,4,[.34,.22,.16]);
+  }
+  for(let m=0;m<92;m++){
+    const u=r(),v=r();
+    const wrap=u<.42; // Front corner vs +X side face
+    const mx=wrap?(37.38+r()*.92):(38.28+r()*.08);
+    const mz=wrap?(36.42+r()*.08):(34.68+r()*1.78);
+    const maxDrop=wrap?(2.2+(mx-37.38)*2.6):(3.4+Math.sin((mz-34.68)*2.0)*.8);
+    const my=pY0+5.04-v*maxDrop;
+    const sz=(.30+r()*.22)*(1-.28*v);
+    g.clump(mx,my,mz,"box",sz,{count:4,seed:940+m,tint:ivyTint(m)});
   }
 
-  // G. CONTINUOUS ATTACHED CLIMBING VINES ON STAUNTON ST SUBSTATION WALL (38.jpg, 12.jpg — Finding [10]: ZERO floating leaf chunks!)
-  // Thick branching woody stems flush OUTSIDE pilaster face (x = -39.32), clustered organically around the center-right pilaster & top parapet drape matching 12.jpg & 38.jpg!
-  function attachedWallVine(zBase,hMax,zDrift,nStems){
-    for(let s=0;s<nStems;s++){
-      const z0=zBase+(s-(nStems-1)/2)*.22;
-      const pts=[];
-      const segs=8;
+  // G. DELICATE CLINGING IVY & NATURAL LOW FOOT PLANTINGS ON STAUNTON ST SUBSTATION WALL (12.jpg & 38.jpg — organic wispy tendrils, ZERO stiff cactus pillars or fake white planter boxes!)
+  {
+    // Subtle draping ivy crest right over the pilaster slot at z ~ 28.0..29.6 & slender trailing stems descending to foot (12.jpg!)
+    for(let s=0;s<6;s++){
+      const z0=27.9+s*.30+(r()-.5)*.14;
+      const drop=1.4+r()*3.4;
+      const segs=7,pts=[];
       for(let k=0;k<=segs;k++){
         const t=k/segs;
-        const wy=Y_STAUNTON+.48+t*hMax;
-        const wz=z0+Math.sin(t*4.5+s*1.9)*.18+zDrift*t;
-        pts.push(V(-39.32,wy,wz));
+        pts.push(V(-39.27,Y_STAUNTON+4.85-t*drop,z0+Math.sin(t*4.2+s*1.7)*.18));
       }
-      g.limb(pts,.036,.014,5,[.24,.30,.16]);
-      // Dense continuous foliage anchored right along every stem segment (ZERO gaps or floating pieces!)
+      g.limb(pts,.016,.006,4,[.26,.28,.16]);
       for(let k=0;k<segs;k++){
-        for(let sub=0;sub<3;sub++){
-          const p=pts[k].clone().lerp(pts[k+1],sub/3);
-          g.clump(p.x-.04,p.y,p.z,"box",.24+r()*.08,{count:3,seed:(s*97+k*13+sub*5+(zBase*10|0)),tint:[.42,.56,.30]});
-        }
+        const p=pts[k].clone().lerp(pts[k+1],.5);
+        g.clump(p.x-.03,p.y,p.z,"box",.16+r()*.08,{count:3,seed:710+s*11+k,tint:[.40,.54,.28]});
+      }
+    }
+    // Delicate sparse climbing shoots at z = 23.8..24.4 & organic low potted shrubs tucked along the wall base (12.jpg & 38.jpg!)
+    for(let k=0;k<8;k++){
+      g.clump(-39.29,Y_STAUNTON+4.82+(r()-.5)*.18,28.1+k*.22,"box",.20+r()*.08,{count:3,seed:760+k,tint:[.44,.58,.30]});
+    }
+    for(const [pz,pl] of [[24.2,1.6],[29.0,1.8],[35.0,1.8]]){
+      for(let k=0;k<4;k++){
+        g.fern(-39.42,Y_STAUNTON+.06,pz+(k-1.5)*(pl/4),.52+r()*.16,{fronds:6,seed:820+k+(pz|0)});
+        g.clump(-39.42,Y_STAUNTON+.24,pz+(k-1.5)*(pl/4),"box",.36+r()*.12,{count:4,seed:850+k+(pz|0),tint:[.44,.58,.32]});
       }
     }
   }
-  // Natural dense vine cluster clinging to pilaster right of center door & arching over top pilaster slot (12.jpg & 38.jpg!)
-  attachedWallVine(28.5,5.3,.10,4);
-  attachedWallVine(28.0,4.8,-.35,3);
-  attachedWallVine(24.0,3.2,.08,2);
-
-  // Stepped mosaic planter greenery + low Staunton substation foot planters (38.jpg, 12.jpg!)
+  // Stepped mosaic planter greenery (38.jpg, 12.jpg!)
   for(const [pz,pl,py] of [[17.6,2.2,Y_STAUNTON+1.38],[19.6,1.4,Y_STAUNTON+.98],[21.2,1.2,Y_STAUNTON+.65]]){
     for(let k=0;k<3;k++){
       g.fern(-39.55,py,pz+(k-1)*(pl/3),.58+r()*.14,{fronds:6,seed:800+k+(pz*10|0)});
     }
-  }
-  for(const [pz,pl] of [[28.4,3.2],[34.8,2.4]]){
-    box(base,m.plaster,-39.55,Y_STAUNTON+.28,pz,.65,.56,pl);
-    for(let k=0;k<5;k++) g.clump(-39.55,Y_STAUNTON+.54,pz+(k-2)*(pl/5),"box",.50+r()*.14,{count:6,seed:820+k+(pz|0),tint:[.68,.86,.48]});
   }
 
   // H. Potted Lush Tropical Ferns & Palms flanking Courtyard G/F cafés & 1..12 Wall (43.jpg, 11.jpg, 15.jpg — NO cross-card sphere blobs!)

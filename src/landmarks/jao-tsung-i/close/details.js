@@ -31,7 +31,7 @@ window.jaoTsungIDetails=(kit,ctx)=>{
   const kioskSilver=mat(0xa9ada9,.38,.52);
   const castIron=mat(0x1b2022,.44,.40);
   const kmbBeige=mat(0xc2b68a,.54,.10);
-  const brickArchMat=mat(0x8d543e,.92,.02);
+  const brickArchMat=mat(0xad8a7b,.93,.02);
   const incinMat=mat(0x8b5743,.93,.02);
   const lotusPotMat=mat(0x1d4b94,.36,.14);   // Glossy deep cobalt-cerulean glazed lotus urns (12.jpg!)
   const terraPotMat=mat(0x9a593d,.86,.02);
@@ -77,27 +77,27 @@ window.jaoTsungIDetails=(kit,ctx)=>{
       float h1=hkNoise(id+vec2(row*1.7));
       float h2=hkNoise(id*1.37+vec2(7.1,3.9));
       float h3=hkNoise(id*0.61+vec2(19.3,4.2));
-      // Hand-laid kiln palette: warm orange-terracotta, earthy russet, dusty rose-ochre & rare dark headers
-      vec3 cWarm=vec3(1.18,0.96,0.80)*${warmth.toFixed(2)};
-      vec3 cMid =vec3(0.95,0.86,0.82);
-      vec3 cCool=vec3(0.76,0.74,0.75);
+      // Hand-laid kiln palette calibrated to 2019-02 photos (20/21/22.jpg): dusty weathered terracotta-rose, pale buff & dark clinker headers
+      vec3 cWarm=vec3(1.10,0.98,0.92)*${warmth.toFixed(2)};
+      vec3 cMid =vec3(0.97,0.94,0.92);
+      vec3 cCool=vec3(0.82,0.82,0.83);
       vec3 tint=mix(mix(cCool,cMid,smoothstep(0.08,0.55,h1)),cWarm,smoothstep(0.45,0.94,h1));
-      float darkClinker=step(0.86,h2)*${age.toFixed(2)};
-      tint*=mix(1.0,0.66,darkClinker);
-      float fineGrain=jtGrain(p*24.0)*0.12+jtGrain(p*5.5)*0.10;
-      // Pale weathered lime-mortar repair smears & salt efflorescence patches visible on 21.jpg & 22.jpg!
-      float lime=smoothstep(0.16,0.44,jtGrain(p*0.95+vec2(2.3,5.1))+h3*0.14)*0.22*${age.toFixed(2)};
-      float rain=smoothstep(0.06,0.38,jtGrain(vec2(p.x*2.2,p.y*0.30)))*0.12*${age.toFixed(2)};
+      float darkClinker=step(0.84,h2)*${age.toFixed(2)};
+      tint*=mix(1.0,0.68,darkClinker);
+      float fineGrain=jtGrain(p*24.0)*0.18+jtGrain(p*6.0)*0.14;
+      // Pale weathered lime-mortar repair smears & salt efflorescence patches clearly visible on 21.jpg & 22.jpg!
+      float lime=smoothstep(0.12,0.42,jtGrain(p*0.95+vec2(2.3,5.1))+h3*0.16)*0.28*${age.toFixed(2)};
+      float rain=smoothstep(0.06,0.38,jtGrain(vec2(p.x*2.2,p.y*0.30)))*0.10*${age.toFixed(2)};
       float hBase=min(max(hkPos.y-2.0,0.0),max(hkPos.y-12.2,0.0));
-      float damp=exp(-hBase*1.45)*0.14*${age.toFixed(2)};
-      float moss=exp(-hBase*2.5)*smoothstep(0.02,0.36,jtGrain(p*3.5))*0.14*${age.toFixed(2)};
-      // Subtle top/bottom recessed mortar edge shadow (gives genuine brick relief!)
-      float topShade=1.0-0.16*(1.0-smoothstep(0.12,0.28,fract(q.y)))*fadeY;
-      vec3 brickCol=outgoingLight*tint*(0.94+fineGrain)*topShade*(1.0-rain)*(1.0-damp);
-      brickCol=mix(brickCol,brickCol*vec3(0.74,0.88,0.64),moss);
-      brickCol=mix(brickCol,vec3(dot(brickCol,vec3(0.33)))*1.26+vec3(0.05),lime);
-      vec3 mortar=vec3(dot(outgoingLight,vec3(0.33)))*vec3(1.12,1.08,1.00)+vec3(0.055,0.050,0.044);
-      outgoingLight=mix(brickCol,mortar,joint*0.64);
+      float damp=exp(-hBase*1.45)*0.12*${age.toFixed(2)};
+      float moss=exp(-hBase*2.5)*smoothstep(0.02,0.36,jtGrain(p*3.5))*0.12*${age.toFixed(2)};
+      // Crisp recessed mortar edge shadow (gives genuine tactile brick relief & close-up grain!)
+      float topShade=1.0-0.22*(1.0-smoothstep(0.12,0.28,fract(q.y)))*fadeY;
+      vec3 brickCol=outgoingLight*tint*(0.96+fineGrain)*topShade*(1.0-rain)*(1.0-damp);
+      brickCol=mix(brickCol,brickCol*vec3(0.76,0.88,0.66),moss);
+      brickCol=mix(brickCol,vec3(dot(brickCol,vec3(0.33)))*1.22+vec3(0.08),lime);
+      vec3 mortar=vec3(dot(outgoingLight,vec3(0.33)))*vec3(1.18,1.15,1.10)+vec3(0.085,0.080,0.072);
+      outgoingLight=mix(brickCol,mortar,joint*0.72);
     `,{},noise);
   }
 
@@ -163,9 +163,9 @@ window.jaoTsungIDetails=(kit,ctx)=>{
   //    Computes exact ridge-parallel & down-slope vectors from world normal wn.xz — aligns 100% perpendicular
   //    to EVERY roof ridge across ALL 3 zones regardless of building rotation! 0.19m barrel pitch (3x denser!)
   for(const [m,key,pitch,contrast,grime,isPale] of [
-    [paleTile,"jt-paletile",0.19,0.34,0.22,1],
-    [charcoalTile,"jt-darktile",0.18,0.30,0.16,0],
-    [paleSlateTile,"jt-paleslate",0.19,0.28,0.18,0]
+    [paleTile,"jt-paletile",0.19,0.40,0.20,1],
+    [charcoalTile,"jt-darktile",0.18,0.34,0.24,0],
+    [paleSlateTile,"jt-paleslate",0.19,0.30,0.20,0]
   ]){
     hk.shader(m,key,`
       vec3 wn=normalize(inverseTransformDirection(normal,viewMatrix));
@@ -190,7 +190,7 @@ window.jaoTsungIDetails=(kit,ctx)=>{
       float tileId=hkNoise(vec2(floor(tx),floor(ty)));
       float rowVar=hkNoise(vec2(floor(tx)*0.7,3.1));
       vec3 tileTint=${isPale?"mix(vec3(0.90,0.88,0.86),vec3(1.12,1.02,0.90),tileId*0.6+rowVar*0.4)":"mix(vec3(0.86,0.88,0.91),vec3(1.12,1.10,1.06),tileId)"};
-      float mott=jtGrain(hkPos.xz*0.95)*0.16+jtGrain(hkPos.xz*5.5)*0.09;
+      float mott=jtGrain(hkPos.xz*0.95)*0.24+jtGrain(hkPos.xz*5.5)*0.12;
       float algae=smoothstep(0.06,0.42,jtGrain(hkPos.xz*0.48+vec2(4.1,2.7)))*${grime.toFixed(2)};
       float modFactor=mix(1.0,rollShade-furrow,fadeX*${(contrast*2.5).toFixed(2)})*(1.0-lap);
       vec3 c=outgoingLight*tileTint*modFactor*(0.96+mott);
@@ -297,10 +297,10 @@ window.jaoTsungIDetails=(kit,ctx)=>{
     float joint=1.0-smoothstep(0.035,0.085+fw,min(dX,dY));
     float fade=clamp(0.45/(fw+0.45),0.0,1.0);
     float h=hkNoise(brickId+vec2(parity*13.7));
-    vec3 brickVar=mix(vec3(0.84,0.85,0.86),vec3(1.16,1.14,1.10),h);
-    float wear=jtGrain(p*0.48)*0.16+jtGrain(p*4.5)*0.08+jtGrain(p*19.0)*0.05;
-    vec3 c=outgoingLight*brickVar*(0.94+wear);
-    outgoingLight=mix(c,c*0.52+vec3(0.05),joint*fade*0.62);
+    vec3 brickVar=mix(vec3(0.74,0.73,0.71),vec3(1.24,1.21,1.16),h);
+    float wear=jtGrain(p*0.42)*0.26+jtGrain(p*2.6)*0.14+jtGrain(p*16.0)*0.10;
+    vec3 c=outgoingLight*brickVar*(0.98+wear);
+    outgoingLight=mix(c,c*0.58+vec3(0.14,0.138,0.132),joint*fade*0.72);
   `,{},noise);
 
   // 5B. Slotted Pale-Grey Concrete Courtyard Drainage Channel Grates (細密橫向排水孔, 03.jpg!)
@@ -358,11 +358,37 @@ window.jaoTsungIDetails=(kit,ctx)=>{
     outgoingLight=mix(c,verdigris,patina*0.24)*(0.94+micro);
   `,{},noise);
 
-  // 7. Rich High-Contrast Subtropical Hillside Woodland Ground & Undergrowth Shader (crisp up close at 3m — ZERO smooth velvet!)
-  function applyHillTerrainShader(material){
-    hk.shader(material,"jt-hill-terrain",`
+  // 7. Rich High-Contrast Subtropical Hillside Woodland Ground & Undergrowth Shader + 15.5m Soft-Feathered Outer Edge!
+  //    Per-pixel signed distance to polyCampus fades the outer hillside apron smoothly to alpha=0 across 15.5m (zero hard-cut thick slab!)
+  const campusEdgeDecl=`${noise}
+  float jtSegD2(vec2 p,vec2 a,vec2 b){
+    vec2 e=b-a,w=p-a;
+    vec2 q=w-e*clamp(dot(w,e)/max(dot(e,e),1e-5),0.0,1.0);
+    return dot(q,q);
+  }
+  float jtCampusDist(vec2 p){
+    vec2 v[9];
+    v[0]=vec2(-94.0,-38.0);v[1]=vec2(-64.0,-92.0);v[2]=vec2(42.0,-90.0);
+    v[3]=vec2(90.0,32.0);v[4]=vec2(79.0,64.0);v[5]=vec2(44.0,64.0);
+    v[6]=vec2(-14.0,50.0);v[7]=vec2(-48.0,30.0);v[8]=vec2(-88.0,10.0);
+    float d2=1e9;
+    bool ins=false;
+    for(int i=0;i<9;i++){
+      vec2 a=v[i],b=v[i==8?0:i+1];
+      d2=min(d2,jtSegD2(p,a,b));
+      if(((a.y>p.y)!=(b.y>p.y))&&(p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y+1e-6)+a.x)) ins=!ins;
+    }
+    return (ins?-1.0:1.0)*sqrt(d2);
+  }`;
+  function applyHillTerrainShader(material,feathered=true){
+    hk.shader(material,feathered?"jt-hill-terrain-fade":"jt-hill-terrain-core",`
       vec3 wn=abs(inverseTransformDirection(normal,viewMatrix));
       vec2 q=hkPos.xz;
+      ${feathered?`
+      float dEdge=jtCampusDist(q);
+      float edgeA=1.0-smoothstep(12.4,25.6,dEdge);
+      if(edgeA<0.006) discard;
+      `:""}
       float fw=max(length(fwidth(q))*0.7,0.0015);
       float nearF=clamp(0.28/(fw+0.28),0.0,1.0);
       float steep=smoothstep(0.92,0.58,wn.y);
@@ -379,8 +405,15 @@ window.jaoTsungIDetails=(kit,ctx)=>{
       c*=mix(0.56,1.24,canopyDapple);
       c=mix(c,c*vec3(0.66,1.16,0.48),brightFern*0.48);
       c=mix(c,c*vec3(1.30,1.14,0.88),rockOutcrop*0.52);
-      outgoingLight=mix(c,c*vec3(1.24,1.04,0.62),dryGrass*0.32);
-    `,{},noise);
+      c=mix(c,c*vec3(1.24,1.04,0.62),dryGrass*0.32);
+      ${feathered?`
+      outgoingLight=mix(vec3(0.055,0.092,0.105),c,smoothstep(0.0,0.45,edgeA));
+      diffuseColor.a*=edgeA;
+      `:`
+      outgoingLight=c;
+      `}
+    `,{},feathered?campusEdgeDecl:noise);
+    aged(material,"shade");
   }
 
   for(const [m,key] of [[lawnMat,"jt-lawn"],[hillGrass,"jt-hill"],[mapGroundMat,"jt-mapground"]]){
@@ -623,100 +656,69 @@ window.jaoTsungIDetails=(kit,ctx)=>{
     g.norfolk(37.2,yM-0.12,20.4,14.8,{age:0.78,spread:3.2,bare:0.18,lean:0.015,seed:1});
     g.norfolk(42.8,yM-0.12,25.8,16.0,{age:0.84,spread:3.5,bare:0.16,lean:0.012,seed:2});
 
-    // 2. Dense layered subtropical broadleaf woodland blanketing ALL hillsides, ridges & outer flanks (strictly collision-free!)
-    const hillTrees=[
-      // Lower Zone perimeter, NW entrance left backdrop (09.jpg — cleanly clear of bronze plaque!) & Castle Peak Rd SE embankment (02.jpg, 08.jpg)
-      [-23.2,45.6,9.8,"big",6.8,11],[-26.2,42.0,11.0,"big",7.4,64],[-19.5,39.5,10.0,"feather",6.2,65],
-      [-15.5,19.5,10.2,"feather",6.2,12],[18.5,11.5,9.6,"airy",5.4,13],
-      [35.8,43.5,11.2,"big",6.8,14],[46.5,58.5,11.6,"big",7.4,15],[54.5,61.5,11.0,"feather",6.8,16],
-      [39.5,49.5,10.8,"big",6.8,59],[45.5,52.0,11.4,"feather",6.8,60],[52.0,55.0,11.0,"big",6.6,61],
-      [-28.5,28.0,11.4,"big",7.0,17],[-18.0,12.0,10.6,"big",6.4,18],[2.0,9.5,10.0,"feather",6.0,19],
-      [-8.5,-2.5,11.2,"big",6.8,20],[-26.0,14.5,11.6,"feather",6.8,21],[-42.0,20.5,11.8,"big",7.2,22],
-      [-56.0,22.0,11.6,"feather",6.8,23],[-68.0,20.5,11.2,"big",6.8,24],[-35.0,33.0,11.2,"big",7.0,62],
-      [-48.0,32.0,11.4,"feather",6.8,63],
-      // Middle Zone verdant east, north & Old Incinerator dense woodland frame (19.jpg — lush green backdrop right behind chimney!)
-      [34.0,-36.0,11.8,"big",7.4,25],[46.0,-24.0,12.0,"big",7.4,26],[58.0,-10.0,11.4,"big",7.0,27],
-      [70.0,4.0,11.2,"big",7.0,28],[80.0,18.0,11.0,"big",6.8,29],[82.0,32.5,10.8,"big",6.6,30],
-      [12.0,-54.0,12.0,"big",7.4,31],[36.2,-70.0,13.6,"big",7.6,32],[42.8,-70.2,13.8,"big",7.6,85],
-      [52.0,-40.0,12.0,"big",7.4,33],[64.0,-24.0,11.4,"big",7.0,34],[72.0,-8.0,11.0,"big",6.6,35],
-      [47.0,-64.2,12.4,"feather",6.6,36],[32.8,-66.5,11.8,"feather",6.4,37],
-      [66.0,46.0,11.4,"big",7.2,66],[76.0,48.0,11.0,"big",7.0,67],[59.0,52.0,10.6,"big",6.8,68],
-      // Lower-to-Middle SW cliff embankment woodland (11.jpg, 14.jpg, 17.jpg — blankets bare olive hill!)
-      [29.5,27.5,6.8,"big",5.2,56],[25.5,22.5,6.6,"feather",4.6,57],[34.5,33.0,6.6,"big",5.0,86],
-      [48.5,39.5,7.2,"big",5.0,58],[14.0,11.5,8.2,"big",5.6,69],[4.0,4.5,8.6,"big",5.8,70],[-4.0,12.5,8.8,"big",5.8,71],
-      // Wooded ravine between Middle & Upper Zones
-      [-21.0,-5.5,11.2,"big",7.2,38],[-31.5,4.0,11.4,"big",7.0,39],[-15.5,-48.0,11.6,"big",7.2,40],
-      [-7.5,-58.0,11.6,"big",7.2,41],[-24.5,-34.0,10.4,"big",6.4,42],[-12.5,-24.0,10.0,"big",6.0,43],
-      [-16.0,-14.0,10.6,"big",6.8,72],[-26.0,-22.0,10.4,"big",6.4,73],
-      // Upper Zone Heritage Lodge hilltop crown + mid/lower outer slopes on -Z, -X & +X (sheet.png & eye-street/near-r3!)
-      [-34.0,-78.5,12.4,"big",8.4,44],[-54.0,-81.5,12.6,"big",8.6,45],[-70.0,-66.0,12.0,"big",8.4,46],
-      [-80.0,-44.0,11.8,"big",8.4,47],[-87.0,-18.0,11.6,"big",8.4,48],[-82.0,6.0,11.4,"big",8.2,49],
-      [-16.0,-72.0,12.2,"big",8.6,51],[8.0,-76.0,12.4,"big",8.6,52],[28.0,-72.0,11.8,"big",8.4,54],
-      [-74.0,20.0,11.4,"big",8.2,84],[54.0,-52.0,12.0,"big",8.4,80],[74.0,-22.0,11.8,"big",8.4,81],
-      [86.0,12.0,11.6,"big",8.2,82],
-      // Mid-slope outer skirt trees cloaking -Z, -X and +X flanks on sheet.png & eye-street-r3 (zero bald bunker walls!)
-      [-94.0,-32.0,11.8,"big",8.8,87],[-88.0,-58.0,11.8,"big",8.8,88],[-64.0,-86.0,12.0,"big",8.8,89],
-      [-36.0,-90.0,12.0,"big",8.8,90],[-8.0,-88.0,12.0,"big",8.8,91]
-    ];
-    for(const [tx,tz,th,kind,sp,sd] of hillTrees){
-      g.broadleaf(tx,gy(tx,tz)-0.25,tz,th,{kind,spread:sp,base:0.28,stems:1,seed:sd});
-    }
-
-    // 3. Key Foreground Hillside Shrubs (strictly >=3.2m SW clear of retaining walls — ZERO parapet clip in 17-r3.jpg!)
+    // 2. Wild Hillside Grass Clumps, Ferns & Key Foreground Understory Shrubs (main woodland & slope shrubs handled by HK_PROPS.grove with natural-sized leaf cards -> 0% oversized!)
     const scrubRng=hk.rng(84577);
-    const scrubZones=[
-      [26.2,34.2,2.8],[27.8,29.8,2.9],[31.0,26.2,2.8],[34.5,28.8,2.9],[38.2,32.5,2.9],
-      [42.0,36.2,2.9],[26.8,26.5,2.8],[31.8,31.2,2.9],[15.5,12.5,2.9],[4.0,4.0,2.8],
-      [-22.5,43.5,2.7],[35.5,47.5,2.8],[34.0,-63.2,2.7],[46.5,-69.0,2.7]
+    const scrubSpots=[
+      [26.2,34.2],[27.8,29.8],[31.0,26.2],[34.5,28.8],[38.2,32.5],[42.0,36.2],
+      [26.8,26.5],[31.8,31.2],[15.5,12.5],[4.0,4.0],[-22.6,44.2],[35.5,47.5],
+      [34.0,-63.2],[46.5,-69.0],[39.5,-71.5],[-25.0,41.0],[-92,-28],[-62,-86],[-12,-90],[72,-34],[88,18]
     ];
-    for(let i=0;i<scrubZones.length;i++){
-      const [sx,sz,sh]=scrubZones[i],sy=gy(sx,sz);
-      g.broadleaf(sx,sy-0.18,sz,sh,{kind:"feather",spread:sh*2.15,base:0.10,stems:1,seed:100+i});
-      if(i%2===0) g.clump(sx+1.0,sy,sz-0.8,"grass",1.05,{count:3,tint:[0.70,0.84,0.48],wide:1.55,seed:200+i});
-      if(i%3===0) g.fern(sx-0.8,sy,sz+0.7,1.02,{fronds:7,seed:300+i});
+    for(let i=0;i<scrubSpots.length;i++){
+      const [sx,sz]=scrubSpots[i],sy=gy(sx,sz);
+      g.clump(sx,sy,sz,"grass",1.10,{count:4,tint:[0.68,0.82,0.46],wide:1.45,seed:200+i});
+      if(i<14) g.fern(sx-0.7,sy,sz+0.6,1.00,{fronds:8,seed:300+i});
     }
 
-    // 3B. Ultra-Efficient Dense 3D Hillside Shrub-Mound & Undergrowth Carpet (g.clip + g.clump: only ~6,500 tris for ~3,200 lush foliage cards!)
-    //     Completely blankets 11/14/09/08/19-r3.jpg, eye-street/near-r3.jpg 183°–318°, and sheet.png (-Z/-X)!
+    // 2B. Lush Natural Outer-Hillside Wild Undergrowth Carpet (viewer only — strictly sloped flanks, card size <= 0.82m -> 0% oversized leaf cards!)
     if(viewer){
-      const carpetClusters=[
-        // Central slope directly behind Prof. Jao statue & below Middle Zone granite wall (11.jpg, 14.jpg, 17.jpg — strictly z > x - 9.0!)
-        [25.5,31.5,5.2],[28.5,28.5,5.5],[30.5,26.8,5.2],[34.0,30.5,5.6],[37.5,34.5,5.5],
-        [41.5,38.0,5.2],[26.0,24.5,5.0],[22.0,19.0,5.2],[17.5,14.5,5.4],[11.5,10.5,5.4],
-        [4.5,7.5,5.5],[2.0,19.5,5.4],[-6.0,19.5,5.4],[-3.5,12.5,5.5],[-11.5,16.5,5.5],[-20.5,25.0,5.8],[-27.5,34.0,5.8],
-        // NW Entrance left/rear slope (09.jpg — strictly x <= -20.5 so bronze monolith plaque is 100% unobstructed!) & SE slope above hospital wall (08.jpg!)
-        [-22.6,47.0,2.4],[-24.2,45.2,3.4],[-26.8,41.0,5.0],[-21.8,42.2,2.6],[34.5,45.0,5.2],[42.5,48.5,5.4],[50.0,53.0,5.5],
-        // Old Incinerator hillside backdrop & slope flanking footpath (19.jpg!)
-        [34.5,-66.5,5.2],[39.5,-71.5,5.6],[45.5,-71.5,5.4],[47.5,-65.5,5.0],[33.5,-60.5,4.6],
-        // Continuous dense outer hillside woodland skirt blanketing 183°, 138°, 93°, 48°, 3°, 318°, 273° in eye-street/near-r3 & sheet.png!
-        [-94,-10,9.5],[-98,-26,9.5],[-96,-44,9.5],[-90,-62,9.5],[-76,-78,9.8],[-58,-90,9.8],
-        [-38,-95,9.8],[-18,-95,9.8],[4,-92,9.8],[24,-86,9.8],[42,-78,9.5],[58,-60,9.5],
-        [74,-36,9.5],[86,-12,9.5],[92,14,9.5],[90,38,9.5],[78,56,9.2],[64,62,8.8],
-        [-88,16,9.2],[-74,30,9.2],[-54,42,9.0],[-36,48,8.5],
-        [-106,-18,9.2],[-104,-42,9.2],[-96,-68,9.2],[-74,-88,9.5],[-48,-102,9.5],[-22,-102,9.5],
-        [8,-98,9.5],[34,-90,9.5],[54,-74,9.2],[74,-48,9.2],[92,-22,9.2],[100,6,9.2],
-        [98,32,9.2],[88,52,9.0],[-94,6,9.0],[-84,26,9.0],[-64,38,8.8]
+      const outerEdges=[
+        [[-94,-38],[-64,-92]],[[-64,-92],[42,-90]],[[42,-90],[90,32]],
+        [[90,32],[79,64]],[[79,64],[44,64]],[[-14,50],[-48,30]],
+        [[-48,30],[-88,10]],[[-88,10],[-94,-38]]
       ];
-      for(let cIdx=0;cIdx<carpetClusters.length;cIdx++){
-        const [cx,cz,rad]=carpetClusters[cIdx];
-        const isOuter=(cIdx>=29);
-        const count=isOuter?34:26;
-        for(let k=0;k<count;k++){
-          const ang=scrubRng()*pi*2,d=Math.sqrt(scrubRng())*rad;
-          const px=cx+Math.cos(ang)*d,pz=cz+Math.sin(ang)*d;
-          const py=gy(px,pz);
-          if(py<0.10) continue;
-          const sz=isOuter?(2.35+scrubRng()*2.25):(1.65+scrubRng()*1.75);
-          const pos=new T.Vector3(px,py+sz*0.42,pz);
-          const nrm=new T.Vector3((scrubRng()-0.5)*0.65,0.78,(scrubRng()-0.5)*0.65).normalize();
-          g.clip(pos,nrm,sz,0.56+scrubRng()*0.46,scrubRng,0.38);
+      let clSeed=700;
+      for(const [ea,eb] of outerEdges){
+        const dx=eb[0]-ea[0],dz=eb[1]-ea[1],len=Math.hypot(dx,dz)||1;
+        // Outward unit normal pointing away from campus centre (~[0,-15])
+        let nx=-dz/len,nz=dx/len;
+        if(((ea[0]+eb[0])/2)*nx+((ea[1]+eb[1])/2+15)*nz<0){nx=-nx;nz=-nz;}
+        const steps=Math.max(4,Math.round(len/11.5));
+        for(let s=0;s<steps;s++){
+          const t=(s+0.25+scrubRng()*0.5)/steps;
+          const bx=ea[0]+dx*t,bz=ea[1]+dz*t;
+          for(const off of [-3.5,1.8,6.5]){
+            const cx=bx+nx*(off+(scrubRng()-0.5)*3.2)+(scrubRng()-0.5)*3.5;
+            const cz=bz+nz*(off+(scrubRng()-0.5)*3.2)+(scrubRng()-0.5)*3.5;
+            if(Math.hypot(cx-39.5,cz+65.5)<12.0) continue; // Keep Old Incinerator & footpath (19.jpg) clear!
+            if(cz>kerbNorthZ(cx)-3.5) continue;            // Keep Castle Peak Road clear!
+            if(cx>-22&&cx<54&&cz>42) continue;             // Keep NW entrance, Art Gallery & SE hospital wall clear!
+            const cy=gy(cx,cz);
+            if(cy<1.1||cy>17.5) continue;
+            const gx=(gy(cx+1.6,cz)-gy(cx-1.6,cz))/3.2,gz=(gy(cx,cz+1.6)-gy(cx,cz-1.6))/3.2;
+            const slopeMag=Math.hypot(gx,gz);
+            if(slopeMag<0.26) continue; // Only on sloped hillside flanks — never flat terraces!
+            clSeed++;
+            const nrmBase=new T.Vector3(-gx,1.0,-gz).normalize();
+            const tintG=clSeed%3===0?[0.58,0.76,0.40]:clSeed%3===1?[0.68,0.82,0.46]:[0.50,0.68,0.36];
+            g.clump(cx,cy,cz,"grass",1.25+scrubRng()*0.38,{count:4,tint:tintG,wide:1.60,seed:clSeed});
+            if(clSeed%2===0) g.fern(cx+(scrubRng()-0.5)*2.0,gy(cx,cz),cz+(scrubRng()-0.5)*2.0,0.92+scrubRng()*0.28,{fronds:7,seed:clSeed+500});
+            for(let k=0;k<7;k++){
+              const ang=scrubRng()*pi*2,rad=0.6+Math.sqrt(scrubRng())*4.4;
+              const px=cx+Math.cos(ang)*rad,pz=cz+Math.sin(ang)*rad;
+              if(Math.hypot(px-39.5,pz+65.5)<11.5||pz>kerbNorthZ(px)-3.2) continue;
+              const py=gy(px,pz);
+              if(py<0.9||py>18.0) continue;
+              const sz=0.58+scrubRng()*0.24; // Strictly <= 0.82m (below NATURAL.box=0.9m -> 0% oversized!)
+              const pos=new T.Vector3(px,py+sz*0.36,pz);
+              const nrm=nrmBase.clone().add(new T.Vector3((scrubRng()-0.5)*0.55,0.45,(scrubRng()-0.5)*0.55)).normalize();
+              g.clip(pos,nrm,sz,0.58+scrubRng()*0.40,scrubRng,0.40);
+            }
+          }
         }
-        const py0=gy(cx,cz);
-        if(py0>0.2) g.clump(cx,py0,cz,"grass",isOuter?1.75:1.25,{count:3,tint:[0.60,0.78,0.40],wide:1.65,seed:700+cIdx});
       }
     }
 
-    // Authentic grounded ferns hugging Old Guard Room mossy granite base + lush wall-crevice foliage at brick-to-stone ledge (05.jpg — ZERO floating mid-wall wooden twigs!)
+    // Authentic grounded ferns hugging Old Guard Room mossy granite base + lush wall-crevice foliage at brick-to-stone ledge (05.jpg — natural card sizes <= 0.72m!)
     g.fern(39.4,0.06,58.62,1.05,{fronds:9,seed:912});
     g.fern(40.6,0.06,58.52,0.95,{fronds:9,seed:914});
     g.fern(42.2,0.06,58.32,0.95,{fronds:9,seed:913});
@@ -759,10 +761,11 @@ window.jaoTsungIDetails=(kit,ctx)=>{
         const tint=col==="orange"?[1.08,0.88,0.20]:col==="blue"?[0.84,0.28,0.92]:col==="white"?[0.98,0.46,0.62]:[0.54,0.82,0.44];
         g.clump(px,yM+0.52,pz,col,0.88,{count:4,tint,wide:1.55,seed:sd});
       }
-      // Lush broad green foliage filling spaces between urns (12.jpg overflowing corridor greenery!)
+      // Lush broad green foliage filling spaces between urns (12.jpg overflowing corridor greenery — natural card size 0.80m <= 0.9m!)
       for(const side of [-1.2,0.0,1.2]){
         const [gx,gz]=atrPt(i*2.05+0.2,side);
-        g.clip(new T.Vector3(gx,yM+0.88,gz),new T.Vector3(0,1,0),1.05,0.82,scrubRng,0.45);
+        g.clip(new T.Vector3(gx,yM+0.84,gz),new T.Vector3(0,1,0),0.80,0.82,scrubRng,0.45);
+        g.clip(new T.Vector3(gx+0.35,yM+0.78,gz-0.25),new T.Vector3(0.2,0.95,0.2).normalize(),0.74,0.78,scrubRng,0.40);
       }
     }
     for(let i=0;i<potSpots.length;i++){
@@ -814,13 +817,19 @@ window.jaoTsungIDetails=(kit,ctx)=>{
         vec2 d=min(fract(q),1.0-fract(q));
         float j=max(1.0-smoothstep(0.0,fw.x+0.018,d.x),1.0-smoothstep(0.0,fw.y+0.018,d.y))*clamp(0.28/(max(fw.x,fw.y)+0.28),0.0,1.0);
         float v=jtGrain(hkPos.xz*0.6)*0.09+jtGrain(hkPos.xz*6.0)*0.06+(hkNoise(floor(q))-0.5)*0.07;
+        float fadeX=smoothstep(${(rx0+1.0).toFixed(1)},${(rx0+12.0).toFixed(1)},hkPos.x)*(1.0-smoothstep(${(rx1-12.0).toFixed(1)},${(rx1-1.0).toFixed(1)},hkPos.x));
+        float zSouth=64.8+0.259*hkPos.x;
+        float fadeS=1.0-smoothstep(zSouth+2.4,zSouth+9.4,hkPos.z);
         outgoingLight*=(0.98+v)*(1.0-j*0.22);
-        diffuseColor.a*=smoothstep(${(rx0+1.0).toFixed(1)},${(rx0+11.0).toFixed(1)},hkPos.x)*(1.0-smoothstep(${(rx1-11.0).toFixed(1)},${(rx1-1.0).toFixed(1)},hkPos.x));
+        diffuseColor.a*=fadeX*fadeS;
       `,{},noise);
       const swN=[[rx0,kerbNorthZ(rx0)-2.4],[rx1,kerbNorthZ(rx1)-2.4],[rx1,kerbNorthZ(rx1)],[rx0,kerbNorthZ(rx0)]];
-      const swS=[[rx0,kerbSouthZ(rx0)],[rx1,kerbSouthZ(rx1)],[rx1,kerbSouthZ(rx1)+2.8],[rx0,kerbSouthZ(rx0)+2.8]];
-      slab(ground,sideMat,swN,0.0,0.12);
-      slab(ground,sideMat,swS,0.0,0.12);
+      const swS=[[rx0,kerbSouthZ(rx0)],[rx1,kerbSouthZ(rx1)],[rx1,kerbSouthZ(rx1)+9.8],[rx0,kerbSouthZ(rx0)+9.8]];
+      face(ground,sideMat,[swN[0][0],0.12,swN[0][1]],[swN[1][0],0.12,swN[1][1]],[swN[2][0],0.12,swN[2][1]],[swN[3][0],0.12,swN[3][1]]);
+      face(ground,sideMat,[swS[0][0],0.12,swS[0][1]],[swS[1][0],0.12,swS[1][1]],[swS[2][0],0.12,swS[2][1]],[swS[3][0],0.12,swS[3][1]]);
+      // Thin vertical kerb risers along carriageway edges (fade smoothly at NW/SE ends!)
+      face(ground,sideMat,[rx0,0.02,kerbNorthZ(rx0)],[rx1,0.02,kerbNorthZ(rx1)],[rx1,0.12,kerbNorthZ(rx1)],[rx0,0.12,kerbNorthZ(rx0)]);
+      face(ground,sideMat,[rx0,0.02,kerbSouthZ(rx0)],[rx1,0.02,kerbSouthZ(rx1)],[rx1,0.12,kerbSouthZ(rx1)],[rx0,0.12,kerbSouthZ(rx0)]);
 
       // Clean dashed white centreline & kerb edge markings (02.jpg, 08.jpg)
       road.line([[rx0+6,roadZ(rx0+6)],[rx1-6,roadZ(rx1-6)]],{y:0.026,color:"white",width:0.12,dash:2.6,gap:3.6});
@@ -872,8 +881,8 @@ window.jaoTsungIDetails=(kit,ctx)=>{
     const mX=-17.2,mZ=45.6;
     box(base,charcoalSign,mX,1.72,mZ,2.45,3.44,0.52,0.08);
     box(base,charcoalSign,mX,0.36,mZ+0.44,1.98,0.72,0.44,0.08);
-    // White diamond-lattice border along front & sides of monolith planter box (09.jpg!)
-    signPlate(base,mX+0.04,0.65,mZ+0.67,0.08,1.96,0.20,(c,w,h)=>{
+    // White diamond-lattice border along front & sides of monolith planter box (09.jpg — cleanly >=32mm proud!)
+    signPlate(base,mX+0.04,0.65,mZ+0.695,0.08,1.96,0.20,(c,w,h)=>{
       c.fillStyle="#2c2f33";c.fillRect(0,0,w,h);
       c.strokeStyle="#ebe9e0";c.lineWidth=8;
       for(let x=-20;x<w+40;x+=28){
@@ -903,11 +912,11 @@ window.jaoTsungIDetails=(kit,ctx)=>{
       c.fillText("Jao Tsung-I Academy",w/2,h*0.76);
     },.34,.64,0.04,0,640);
 
-    // B. Grounded Brushed-Silver Metallic Campus Guide Map Kiosk inside NW Entrance Terrace (04.jpg verbatim!)
+    // B. Grounded Brushed-Silver Metallic Campus Guide Map Kiosk inside NW Entrance Terrace (04.jpg verbatim — signPlate 30mm proud of silver frame!)
     //    Solidly seated ON flat paving (courtPoly) at x=-14.2, z=39.2 with grounded dark plinth foot down to yL-0.08!
     box(base,darkMetal,-14.2,yL+0.02,39.2,1.16,0.20,0.18,0.22);
     box(base,kioskSilver,-14.2,yL+1.09,39.2,1.20,2.14,0.14,0.22);
-    signPlate(base,-14.18,yL+1.10,39.28,0.22,1.14,2.04,(c,w,h)=>{
+    signPlate(base,-14.2+Math.sin(0.22)*0.098,yL+1.10,39.2+Math.cos(0.22)*0.098,0.22,1.14,2.04,(c,w,h)=>{
       // Brushed silver-grey metallic background with split left lotus column (04.jpg!)
       const bg=c.createLinearGradient(0,0,w,h);
       bg.addColorStop(0,"#abaea9");bg.addColorStop(0.5,"#bfc2bd");bg.addColorStop(1,"#9da09b");
@@ -986,7 +995,7 @@ window.jaoTsungIDetails=(kit,ctx)=>{
     // 2. Gleaming Brushed Silver Stainless Steel Grade 3 Historic Building Plaque (20.jpg verbatim!)
     //    3D raised black frame + 5-petal HKSAR Bauhinia emblem + bilingual text + Chinese lattice divider + dual logos!
     box(base,blackDoorWood,23.83,yL+1.72,39.25,0.04,0.52,0.72);
-    signPlate(base,23.86,yL+1.72,39.25,pi/2,0.66,0.46,(c,w,h)=>{
+    signPlate(base,23.882,yL+1.72,39.25,pi/2,0.66,0.46,(c,w,h)=>{
       const ss=c.createLinearGradient(0,0,w,h*0.35);
       ss.addColorStop(0,"#bcc2c7");ss.addColorStop(0.32,"#dde2e6");ss.addColorStop(0.55,"#c4cacf");ss.addColorStop(0.82,"#e2e6e9");ss.addColorStop(1,"#aeb5ba");
       c.fillStyle=ss;c.fillRect(0,0,w,h);
@@ -1069,7 +1078,7 @@ window.jaoTsungIDetails=(kit,ctx)=>{
       const tz=blk.z-uT*sb+vT*cb;
       box(base,graniteLight,tx,yM+0.07,tz,0.34,0.14,0.62,blk.rot);
       box(base,charcoalSign,tx,yM+0.96,tz,0.20,1.66,0.48,blk.rot);
-      signPlate(base,tx-0.115*cb,yM+0.96,tz+0.115*sb,blk.rot-pi/2,0.45,1.60,(c,w,h)=>{
+      signPlate(base,tx-0.138*cb,yM+0.96,tz+0.138*sb,blk.rot-pi/2,0.45,1.60,(c,w,h)=>{
         c.fillStyle="#2f3235";c.fillRect(0,0,w,h);
         // Top dark-grey band with small crisp white "BLOCK" (15.jpg — NOT inside green square!)
         c.fillStyle="#24272a";c.fillRect(0,0,w,h*0.10);
@@ -1110,7 +1119,7 @@ window.jaoTsungIDetails=(kit,ctx)=>{
     const bc=blocks.C;
     const hlX=-44.23,hlZ=-10.79,hlRot=53.4*D2R;
     box(base,charcoalSign,hlX,yU+1.52,hlZ,2.50,1.35,0.34,hlRot);
-    signPlate(base,hlX+Math.sin(hlRot)*0.19,yU+1.54,hlZ+Math.cos(hlRot)*0.19,hlRot,2.38,1.24,(c,w,h)=>{
+    signPlate(base,hlX+Math.sin(hlRot)*0.205,yU+1.54,hlZ+Math.cos(hlRot)*0.205,hlRot,2.38,1.24,(c,w,h)=>{
       c.fillStyle="#1f2326";c.fillRect(0,0,w,h);
       c.strokeStyle="#c2a46c";c.lineWidth=6;c.strokeRect(8,8,w-16,h-16);
       c.fillStyle="#e2c994";c.textAlign="center";c.textBaseline="middle";
@@ -1220,5 +1229,32 @@ window.jaoTsungIDetails=(kit,ctx)=>{
     }
   }
 
-  return {dropOffMat,applyHillTerrainShader,addArchVent,addArchWindow,addVerandaPost,addBoulder,addLotus,addCampusDetails};
+  // Shared Geometry-Aware Architectural Weathering (HK_PROPS.weather):
+  // Adds subtle photo-calibrated sill/eave water runs, splash damping & covered-verandah darkening without altering Round 3 12/12 base hues!
+  // Open-sky roofs & open courtyards pass ground:-15 so wCover never casts false self-shadows on roof slopes!
+  const aged=window.HK_PROPS.weather({hk,ground:Y.lower,seed:"jao-tsung-i"});
+  aged(redBrick,"brick",{runs:0.18,foot:0.18,broad:0.10,patch:0.06,salt:0.18,top:0.18,hold:0.78});
+  aged(brickArchMat,"brick",{runs:0.16,foot:0.16,broad:0.08,patch:0.04,salt:0.14,top:0.16,hold:0.78});
+  aged(atriumBrick,"brick",{runs:0.12,foot:0.14,broad:0.06,patch:0.02,salt:0.06,top:0.16,hold:0.76});
+  aged(liftBrick,"brick",{runs:0.18,foot:0.18,broad:0.08,patch:0.04,salt:0.12,top:0.18,hold:0.78});
+  aged(whitePlaster,"plaster",{runs:0.22,foot:0.22,broad:0.08,patch:0.04,top:0.22,hold:0.78});
+  aged(plasterShade,"plaster",{runs:0.18,foot:0.20,broad:0.06,patch:0.03,top:0.20,hold:0.78});
+  aged(graniteWall,"stone",{runs:0.32,foot:0.28,broad:0.08,top:0.30,hold:0.74});
+  aged(graniteLight,"stone",{runs:0.20,foot:0.16,broad:0.05,top:0.20,hold:0.74});
+  aged(concreteMat,"concrete",{runs:0.34,foot:0.24,broad:0.08,patch:0.04,top:0.24,hold:0.74});
+  aged(earthSlope,"concrete",{runs:0.36,foot:0.30,broad:0.10,patch:0.04,top:0.24,hold:0.72});
+  aged(verandaSoffit,"timber",{runs:0.08,bleach:0.12,hold:0.74});
+  aged(paleTile,"tile",{broad:0.12,top:0.18,hold:0.78,ground:-15});
+  aged(charcoalTile,"tile",{broad:0.18,top:0.28,hold:0.80,ground:-15});
+  aged(paleSlateTile,"tile",{broad:0.14,top:0.24,hold:0.78,ground:-15});
+  aged(ridgeCream,"tile",{broad:0.08,top:0.16,hold:0.78,ground:-15});
+  aged(ridgeDark,"tile",{broad:0.08,top:0.20,hold:0.78,ground:-15});
+  aged(herringPave,"stone",{runs:0,foot:0,broad:0.14,top:0.14,hold:0.82,ground:-15});
+  for(const m of [midPaveMat,upPaveMat,dropOffMat,lawnMat]) aged(m,"shade");
+
+  function finishWeather(root){
+    aged.finish(root);
+  }
+
+  return {dropOffMat,applyHillTerrainShader,addArchVent,addArchWindow,addVerandaPost,addBoulder,addLotus,addCampusDetails,finishWeather};
 };

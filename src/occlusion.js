@@ -133,6 +133,8 @@ window.HK_OCCLUSION=(()=>{
   function behind(parts){
     if(!worker){
       worker=new Worker(URL.createObjectURL(new Blob([`const bake=${bake};onmessage=e=>{const r=bake(e.data);postMessage({id:e.data.id,r},r?[r.data.buffer,r.sky.buffer]:[]);}`],{type:"text/javascript"})));
+      // Nothing may fail unseen: without this the shade would only be missing.
+      worker.onerror=error=>{console.warn("凹處變暗未能計算",error.message);jobs.clear();};
       worker.onmessage=({data:{id,r}})=>{jobs.get(id)(r);jobs.delete(id);};
     }
     return new Promise(done=>{const id=++next;jobs.set(id,done);worker.postMessage({id,parts,most:api.most},parts.flatMap(p=>[p.position.buffer,p.matrices.buffer,...(p.index?[p.index.buffer]:[])]));});

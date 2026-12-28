@@ -1,0 +1,181 @@
+{
+  "id": "shun-tak",
+  "name": "信德中心 · 港澳碼頭",
+  "english": "Shun Tak Centre & Hong Kong–Macau Ferry Terminal",
+  "district": "上環",
+  "year": 1986,
+  "builder": "buildShunTak",
+  "order": 1038,
+  "coordinates": [
+    114.15185,
+    22.28805
+  ],
+  "heading": 15,
+  "height": 158,
+  "breadth": 240,
+  "shape": "兩座玻璃塔的底、腰、頂各箍一圈帶斜撐的紅鋼框，站在同一個長基座上；三條玻璃橋伸到海中兩座樁台碼頭，內碼頭頂着綠色直升機坪，外碼頭立着一座白綠相間的塔。",
+  "credit": "馬海建築師事務所 · 1984–1986",
+  "builtBy": "Zarad0X",
+  "sources": [
+    [
+      "地政總署建築物記錄（輪廓與頂高）",
+      "https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71"
+    ],
+    [
+      "地圖：中港道",
+      "https://www.openstreetmap.org/way/26305540"
+    ],
+    [
+      "地圖：基座至內碼頭東橋",
+      "https://www.openstreetmap.org/way/1117392678"
+    ],
+    [
+      "地圖：至外碼頭的橋",
+      "https://www.openstreetmap.org/way/1117392676"
+    ],
+    [
+      "維基百科：信德中心",
+      "https://zh.wikipedia.org/wiki/%E4%BF%A1%E5%BE%B7%E4%B8%AD%E5%BF%83"
+    ],
+    [
+      "維基百科：Shun Tak Centre",
+      "https://en.wikipedia.org/wiki/Shun_Tak_Centre"
+    ],
+    [
+      "北面俯瞰全座（2011-05）",
+      "https://commons.wikimedia.org/wiki/File:Shun_Tak_Centre_Overview_201105.jpg"
+    ],
+    [
+      "西塔西面與石牆招牌（2013-04）",
+      "https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_%E4%BF%A1%E5%BE%B7%E4%B8%AD%E5%BF%83_Shun_Tak_Centre_facade_April_2013.JPG"
+    ],
+    [
+      "內碼頭與直升機坪（2024-06）",
+      "https://commons.wikimedia.org/wiki/File:Hong_Kong_-_Macau_Ferry_Terminal_and_Shun_Tak_Heliport_07-06-2024.jpg"
+    ],
+    [
+      "兩座碼頭東端（2024-11）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_%E7%B6%AD%E5%A4%9A%E5%88%A9%E4%BA%9E%E6%B8%AF_Victoria_Harbour_%E5%8E%BB%E6%BE%B3%E9%96%80%E8%88%B9_Macau_Ferry_tour_view_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E4%BF%A1%E5%BE%B7%E4%B8%AD%E5%BF%83_Shun_Tak_Centre_n_Piers_November_2024_R12S_01.jpg"
+    ],
+    [
+      "外碼頭北面（2024-11）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_%E7%B6%AD%E5%A4%9A%E5%88%A9%E4%BA%9E%E6%B8%AF_Victoria_Harbour_%E5%8E%BB%E6%BE%B3%E9%96%80%E8%88%B9_Macau_Ferry_tour_view_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E4%BF%A1%E5%BE%B7%E4%B8%AD%E5%BF%83_Shun_Tak_Centre_n_Piers_November_2024_R12S_08.jpg"
+    ],
+    [
+      "外碼頭東端與東塔（2025-03）",
+      "https://commons.wikimedia.org/wiki/File:HK_%E7%B6%AD%E6%B8%AF_Victoria_Harbour_%E9%87%91%E5%85%89%E9%A3%9B%E8%88%AA_Cotai_Water_Jet_view_%E9%A6%99%E6%B8%AF%E5%B3%B6%E5%8C%97_hk_island_north_March_2025_R12S_34.jpg"
+    ],
+    [
+      "內碼頭東面（2017-11）",
+      "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,183.jpg"
+    ],
+    [
+      "內碼頭西面（2017-11）",
+      "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_644.jpg"
+    ],
+    [
+      "外碼頭塔南面與連接橋（2019-11）",
+      "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_Sheung_Wan_%E4%BF%A1%E5%BE%B7%E4%B8%AD%E5%BF%83_Shun_Tak_Centre_%E6%B8%AF%E6%BE%B3%E7%A2%BC%E9%A0%AD_Hong_Kong-Macau_Ferry_Piers_November_2019_SS2_02.jpg"
+    ],
+    [
+      "基座南面東段（2020-06）",
+      "https://commons.wikimedia.org/wiki/File:HK_Citybus_619_view_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%B9%B2%E8%AB%BE%E9%81%93%E4%B8%AD_Connaught_Road_Central_%E4%BF%A1%E5%BE%B7%E4%B8%AD%E5%BF%83_Shun_Tak_Centre_June_2020_SS2_16.jpg"
+    ],
+    [
+      "基座南面入口（2021-07）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Connaught_Road_Central_Shun_Tak_Centre_July_2021_SS2_01.jpg"
+    ],
+    [
+      "內碼頭西南面（2026-11）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_%E4%B8%8A%E7%92%B0%E6%B8%AF%E6%BE%B3%E7%A2%BC%E9%A0%AD%E5%B7%B4%E5%A3%AB%E7%B8%BD%E7%AB%99_Central_Macau_Ferry_Bus_Terminus_November_2026_N13P_15.jpg"
+    ],
+    [
+      "中港道入口（2026-11）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_%E4%B8%8A%E7%92%B0%E6%B8%AF%E6%BE%B3%E7%A2%BC%E9%A0%AD%E5%B7%B4%E5%A3%AB%E7%B8%BD%E7%AB%99_Central_Macau_Ferry_Bus_Terminus_November_2026_N13P_16.jpg"
+    ],
+    [
+      "西面石牆與樓梯（2026-11）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_%E4%B8%8A%E7%92%B0%E6%B8%AF%E6%BE%B3%E7%A2%BC%E9%A0%AD%E5%B7%B4%E5%A3%AB%E7%B8%BD%E7%AB%99_Central_Macau_Ferry_Bus_Terminus_November_2026_N13P_08.jpg"
+    ],
+    [
+      "西南角與天橋（2022-01）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Connaught_Road_Central_January_2022_Px3_05.jpg"
+    ],
+    [
+      "紅鋼天橋（2026-11）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_%E4%B8%8A%E7%92%B0%E6%B8%AF%E6%BE%B3%E7%A2%BC%E9%A0%AD%E5%B7%B4%E5%A3%AB%E7%B8%BD%E7%AB%99_Central_Macau_Ferry_Bus_Terminus_November_2026_N13P_13.jpg"
+    ],
+    [
+      "的士站，夜間（2020-01）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E4%BF%A1%E5%BE%B7%E4%B8%AD%E5%BF%83_Shun_Tak_Centre_%E5%B9%B2%E8%AB%BE%E9%81%93%E4%B8%AD%E5%B7%B4%E5%A3%AB%E7%AB%99_bus_stop_n_taxi_stand_night_January_2020_SS2_03.jpg"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "塔樓與兩座碼頭"
+    ],
+    [
+      "towers",
+      "西塔與紅鋼框"
+    ],
+    [
+      "west",
+      "西面入口"
+    ],
+    [
+      "entrance",
+      "南面入口"
+    ],
+    [
+      "terminal",
+      "內碼頭"
+    ],
+    [
+      "heliport",
+      "直升機坪"
+    ],
+    [
+      "outer",
+      "外碼頭與塔"
+    ],
+    [
+      "berths",
+      "泊位與樁台"
+    ],
+    [
+      "roof",
+      "西塔塔頂"
+    ],
+    [
+      "night",
+      "夜間西面車道"
+    ]
+  ],
+  "scenery": [
+    "shun-tak_ground",
+    "shun-tak_sea",
+    "shun-tak_green"
+  ],
+  "occlusion": true,
+  "props": [
+    "cladding",
+    "ferry",
+    "grove",
+    "roadside",
+    "rooms",
+    "taxi",
+    "weather"
+  ],
+  "shadows": true,
+  "closeUp": [
+    60,
+    44,
+    110
+  ],
+  "azimuth": 2.6,
+  "focusZoom": 16.6,
+  "pinBearing": 20,
+  "short": "信德中心",
+  "mapDatum": 0
+}

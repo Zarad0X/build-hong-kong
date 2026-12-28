@@ -22,6 +22,14 @@ test("every street surface names the scripts that build it",async()=>{
   for(const {box,coordinates} of HK_STREETS) assert(box[0]<box[2]&&box[1]<box[3]&&coordinates.length===2);
 });
 
+test("the shore of each surface runs across the whole of its box, so that no land is left as sea",async()=>{
+  const {HK_STREETS}=await read("districts/streets.js");
+  for(const {id,box,scripts} of HK_STREETS){
+    const ctx=await atlasContext();await ctx.HK_LOADER.files(scripts);const x=ctx.HK_GROUND_DATA[id].coast.flat().map(p=>p[0]/10);
+    if(x.length)assert(Math.min(...x)<=box[0]&&Math.max(...x)>=box[2],`${id}: the shore runs from ${Math.min(...x)} to ${Math.max(...x)}, the box from ${box[0]} to ${box[2]}`);
+  }
+});
+
 test("the ordinary buildings and street trees of each surface build, and leave the landmarks alone",async()=>{
   const {HK_STREETS}=await read("districts/streets.js");
   for(const {id,coordinates,box,blocks,scripts,planting=[],props=[]} of HK_STREETS.filter(street=>street.blocks)){
@@ -65,7 +73,8 @@ test("the ordinary buildings and street trees of each surface build, and leave t
     // Every wall faces away from its building: a step along the normal leaves the outline.
     {
       const at=city.children[0].geometry.attributes;let walls=0;
-      for(const [key,foot,,,,,,,rings] of data){
+      for(const [key,foot,,,,,,,rings,words] of data){
+        if(words?.round||words?.cut)continue;   // its own walls start beside the corners, so only a neighbour's would be found
         const outlines=rings.map(ring=>ring.flatMap((v,i)=>i%2?[]:[[v/10,ring[i+1]/10]])),solid=(x,z)=>inside(outlines[0],x,z)&&!outlines.slice(1).some(r=>inside(r,x,z));
         const key4=(x,y,z)=>[x,y,z].map(v=>Math.round(v*10)).join(),edges=new Map();
         for(const r of outlines)r.forEach((p,i)=>{const q=r[(i+1)%r.length];edges.set([key4(p[0],foot,p[1]),key4(q[0],foot,q[1])].sort().join("|"),1);});
@@ -80,7 +89,7 @@ test("the ordinary buildings and street trees of each surface build, and leave t
       assert(walls>data.length*3,`${walls} walls checked`);
     }
     // The facts agree with each other and with the road decks, and no tree stands on a carriageway.
-    const {decks,streets}=ctx.buildStreetGround(id,{box}).userData,known={540014897:"substation: tall equipment floors"};
+    const {decks,streets}=ctx.buildStreetGround(id,{box}).userData,known={540014897:"substation: tall equipment floors",925188472:"Legislative Council: surveyed top 67.8 mPD, 10 levels on OpenStreetMap; tall chamber storeys"};
     assert.deepEqual(doubts(data,decks,known),[]);
     if(!planting.length)continue;
     for(const [x,z] of ctx.HK_STREET_TREES[id]){const at=offRoad([x/10,z/10],streets);assert(at&&Math.hypot(at[0]-x/10,at[1]-z/10)<.3,`tree on a road at ${x/10}, ${z/10}`);}

@@ -127,16 +127,17 @@ window.HK_PROPS.cladding = function({ hk, across = 18, roofs = 40, seed = 1, exp
     if (laid.has(material)) throw new Error("HK_PROPS.cladding: this material is clad already."); laid.add(material);
     const has = Object.hasOwn(material, "onBeforeCompile"), under = has ? material.customProgramCacheKey() : "", merge = !has || material.userData.mergeable;
     if (!has) hk.shader(material, "", "");
-    const base = material.onBeforeCompile;
+    const base = material.onBeforeCompile, look = window.HK_LOOK.of(material), { eye, onMap } = hk.view;
     material.customProgramCacheKey = () => `hk-cladding-${ROWS}-${key}|${under}`;
     material.userData.mergeable = merge;
     material.onBeforeCompile = (s, renderer) => {
       base.call(material, s, renderer);
       if (!s.vertexShader.includes("hkPos")) throw new Error("HK_PROPS.cladding: the material's own shader must come from hk.shader.");
-      Object.assign(s.uniforms, { cEye: { value: hk.view.eye }, cAtlas: hk.view.onMap, cDay: hk.strength }, own);
+      Object.assign(s.uniforms, { cEye: { value: eye }, cAtlas: onMap, cDay: hk.strength }, own);
       if (relief && !hk.far) { s.fragmentShader = s.fragmentShader.replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${relief}`); }
       s.fragmentShader = (/uniform\s+mat4\s+hkLocal/.test(s.fragmentShader) ? "" : "uniform mat4 hkLocal;\n") + DECL + (own.cDeep ? LAID : "") + s.fragmentShader.replace("#include <opaque_fragment>", `{${relief && !hk.far ? "normal=cFlat;" : ""}${body}}\n#include <opaque_fragment>`);
     };
+    window.HK_LOOK.set(material, own, { cEye: { value: eye }, cAtlas: onMap, cDay: hk.strength }, look);
     return material;
   }
   // Colours are facts of the building: none is assumed. A misspelt option is an error too.

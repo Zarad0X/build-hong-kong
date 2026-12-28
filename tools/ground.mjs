@@ -40,7 +40,7 @@ if(survey){
 }
 // Bars or dotted lines are drawn only where the map says there is paint: a bare "crossing" is a place to cross.
 const painted=t=>t.crossing==="traffic_signals"||t["crossing:markings"]!=="no"&&(/^(zebra|marked|uncontrolled)$/.test(t.crossing??"")||!!t["crossing:markings"]);
-const roads=[],areas=[],coast=[],crossings=[],trees=[];let guessed=0;
+const roads=[],rails=[],areas=[],coast=[],crossings=[],trees=[];let guessed=0;
 for(const e of elements){
   const t=e.tags??{};
   if(e.type==="node"){
@@ -59,10 +59,11 @@ for(const e of elements){
     roads.push([DRIVE[t.highway],Math.round(width*10),lanes||1,t.oneway==="yes"?1:0,t.bridge?Math.max(1,layer):0,line.flat()]);
     continue;
   }
+  if(t.railway==="tram"){rails.push(line.flat());continue;}
   const kind=GROUND(t),closed=line.length>3&&line[0].join()===line.at(-1).join();
   if(kind&&closed)areas.push([kind,line.slice(0,-1).flat()]);
 }
 const levels=measured?JSON.parse(await readFile(measured)).map(([x,z,h,layer])=>[Math.round(x*10),Math.round(z*10),Math.round(h*10),layer]):[];
 const decks=roads.filter(r=>r[4]).length;if(decks&&!levels.length)console.log(`WARNING: ${decks} road decks and no measured level: their height will be an estimate. Look for spot levels first (docs/blocks.md).`);
-await writeFile(`src/districts/ground/${id}.js`,`// Streets of ${id}, from OpenStreetMap (© OpenStreetMap contributors, ODbL). Made by tools/ground.mjs; do not edit.\n(window.HK_GROUND_DATA??={})[${JSON.stringify(id)}]=${JSON.stringify({roads,areas,coast,crossings,trees,levels,...(survey?{kerbs}:{})})};\n`);
+await writeFile(`src/districts/ground/${id}.js`,`// Streets of ${id}, from OpenStreetMap (© OpenStreetMap contributors, ODbL). Made by tools/ground.mjs; do not edit.\n(window.HK_GROUND_DATA??={})[${JSON.stringify(id)}]=${JSON.stringify({roads,areas,coast,crossings,trees,levels,...(rails.length?{rails}:{}),...(survey?{kerbs}:{})})};\n`);
 console.log(roads.length,"roads,",guessed,"without a lane count;",areas.length,"areas;",crossings.length,"crossings;",trees.length,"trees;",coast.map(c=>c[0]+"→"+c.at(-1)).join(" | "));

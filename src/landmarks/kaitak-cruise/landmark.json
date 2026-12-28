@@ -33,7 +33,7 @@
     ["garden","中央草坪與花棚"],
     ["night","黃昏及夜間燈光"]
   ],
-  "props": ["garden", "street", "roadside"],
+  "props": ["garden", "grove", "street", "roadside", "cladding", "weather", "rooms"],
   "scenery": ["kaitak-cruise_apron","kaitak-cruise_landscaping","kaitak-cruise_roundabout"],
   "shadows": true,
   "closeUp": [90,30,78],

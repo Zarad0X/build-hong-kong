@@ -7,7 +7,7 @@ window.buildKaitakCruiseEntrance = function(ctx, helpers) {
   const { T, hk, groups, mats, consts, nightGroup, streetProps } = ctx;
   const { podium, roof, landscaping, roundabout } = groups;
   const {
-    darkPodiumMat, darkTrimMat, corniceSilverMat,
+    darkPodiumMat, nwDarkCharcoalMat, darkTrimMat, corniceSilverMat,
     pergolaGlassMat, balustradeGlassMat, concreteMat, lawnMat,
   } = mats;
   const { Z_MID, Y_L1, Y_L2 } = consts;
@@ -25,12 +25,12 @@ window.buildKaitakCruiseEntrance = function(ctx, helpers) {
   // =========================================================================
   const whiteInteriorTex = hk.canvas(512, 256, (c, w, h) => {
     const g = c.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0.0, "#f2eee4");
-    g.addColorStop(0.60, "#e4e1d8");
-    g.addColorStop(1.0, "#cdcac2");
+    g.addColorStop(0.0, "#cdc7ba");
+    g.addColorStop(0.60, "#beb8aa");
+    g.addColorStop(1.0, "#a49e92");
     c.fillStyle = g;
     c.fillRect(0, 0, w, h);
-    c.strokeStyle = "rgba(86,84,78,0.30)";
+    c.strokeStyle = "rgba(68,64,58,0.34)";
     c.lineWidth = 2;
     for (let x = 0; x < w; x += 64) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
     for (let y = 0; y < h; y += 64) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
@@ -41,34 +41,34 @@ window.buildKaitakCruiseEntrance = function(ctx, helpers) {
   const warmWallMat = new T.MeshStandardMaterial({
     color: 0xffffff,
     map: whiteInteriorTex,
-    emissive: new T.Color(0xffe0a6),
-    emissiveIntensity: 0.24,
-    roughness: 0.56,
-    metalness: 0.06,
-  });
-
-  const warmConcreteColMat = new T.MeshStandardMaterial({
-    color: 0xbcb8ae,
-    emissive: new T.Color(0xffdfa2),
-    emissiveIntensity: 0.14,
-    roughness: 0.78,
+    emissive: new T.Color(0xffd28a),
+    emissiveIntensity: 0.08,
+    roughness: 0.72,
     metalness: 0.04,
   });
-  hk.weathered(warmConcreteColMat, 1.0, 2.8);
 
-  // Ribbed precast concrete ceiling soffit texture (30.jpg top — SOLID, zero dark sky gap!)
+  // Moody rough warm-grey weathered concrete for drop-off hall columns, girders & ramp (30.jpg — NOT bright cartoonish white!)
+  const warmConcreteColMat = new T.MeshStandardMaterial({
+    color: 0x7a756b,
+    emissive: new T.Color(0xffc978),
+    emissiveIntensity: 0.03,
+    roughness: 0.90,
+    metalness: 0.03,
+  });
+  hk.weathered(warmConcreteColMat, 1.3, 3.2);
+
+  // Dark rough ribbed precast concrete ceiling soffit texture (30.jpg top — authentic shadowed industrial concrete!)
   const precastCeilTex = hk.canvas(512, 512, (c, w, h) => {
-    c.fillStyle = "#6e6960";
+    c.fillStyle = "#48443d";
     c.fillRect(0, 0, w, h);
-    // Transverse closely-spaced precast concrete coffer ribs
+    // Transverse closely-spaced rough precast concrete coffer ribs
     for (let x = 0; x < w; x += 16) {
-      c.fillStyle = "#8a857b";
+      c.fillStyle = "#625d54";
       c.fillRect(x, 0, 7, h);
-      c.fillStyle = "#48443e";
+      c.fillStyle = "#2c2924";
       c.fillRect(x + 7, 0, 9, h);
     }
-    // Longitudinal joint grooves & conduit runs
-    c.strokeStyle = "rgba(32,30,28,0.55)";
+    c.strokeStyle = "rgba(22,20,18,0.65)";
     c.lineWidth = 4;
     for (let y = 0; y <= h; y += 128) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
   });
@@ -77,77 +77,73 @@ window.buildKaitakCruiseEntrance = function(ctx, helpers) {
   const precastCeilMat = new T.MeshStandardMaterial({
     color: 0xffffff,
     map: precastCeilTex,
-    emissive: new T.Color(0xffd792),
-    emissiveIntensity: 0.16,
-    roughness: 0.86,
+    emissive: new T.Color(0xffc872),
+    emissiveIntensity: 0.03,
+    roughness: 0.92,
     metalness: 0.04,
   });
 
-  // High-res brushed concrete Coach Drop-Off Hall roadway floor with dashed lanes, yellow coach bays & iron drain grate (30.jpg!)
+  // High-res warm weathered brushed concrete Coach Drop-Off Hall roadway floor (30.jpg!)
   const hallRoadTex = hk.canvas(1024, 512, (c, w, h) => {
-    // Warm brushed concrete roadway base (X along u: -254 -> -212; Z along v: -33.2 -> -10.8!)
-    c.fillStyle = "#9c978c";
+    c.fillStyle = "#766f62";
     c.fillRect(0, 0, w, h);
     const r = hk.rng(3030);
-    // Brushed concrete slabs with fine broom grain
     const cols = 8, rows = 4;
     const sw = w / cols, sh = h / rows;
     for (let j = 0; j < rows; j++) {
       for (let i = 0; i < cols; i++) {
-        const v = 148 + Math.floor((r() - 0.5) * 16);
-        c.fillStyle = `rgb(${v + 4},${v + 1},${v - 6})`;
+        const v = 112 + Math.floor((r() - 0.5) * 18);
+        c.fillStyle = `rgb(${v + 8},${v + 2},${v - 10})`;
         c.fillRect(i * sw + 2, j * sh + 2, sw - 4, sh - 4);
       }
     }
-    for (let k = 0; k < 1800; k++) {
-      c.fillStyle = r() > 0.5 ? "rgba(210,206,196,0.08)" : "rgba(62,58,52,0.09)";
-      c.fillRect(r() * w, r() * h, 18 + r() * 44, 2);
+    for (let k = 0; k < 2800; k++) {
+      c.fillStyle = r() > 0.5 ? "rgba(190,180,162,0.09)" : "rgba(42,38,32,0.12)";
+      c.fillRect(r() * w, r() * h, 14 + r() * 40, 2);
     }
-    // Concrete expansion joints
-    c.strokeStyle = "rgba(56,54,48,0.52)";
+    c.strokeStyle = "rgba(42,38,32,0.58)";
     c.lineWidth = 3;
     for (let i = 0; i <= cols; i++) { c.beginPath(); c.moveTo(i * sw, 0); c.lineTo(i * sw, h); c.stroke(); }
     for (let j = 0; j <= rows; j++) { c.beginPath(); c.moveTo(0, j * sh); c.lineTo(w, j * sh); c.stroke(); }
 
-    // Tire wear tracks down center lanes
+    // Tire wear & warm garage oil stain bands down lanes
     for (const vy of [0.36, 0.50, 0.64]) {
-      const g = c.createLinearGradient(0, (vy - 0.05) * h, 0, (vy + 0.05) * h);
-      g.addColorStop(0, "rgba(52,50,46,0)");
-      g.addColorStop(0.5, "rgba(52,50,46,0.16)");
-      g.addColorStop(1, "rgba(52,50,46,0)");
+      const g = c.createLinearGradient(0, (vy - 0.06) * h, 0, (vy + 0.06) * h);
+      g.addColorStop(0, "rgba(38,34,28,0)");
+      g.addColorStop(0.5, "rgba(38,34,28,0.24)");
+      g.addColorStop(1, "rgba(38,34,28,0)");
       c.fillStyle = g;
-      c.fillRect(0, (vy - 0.05) * h, w, 0.10 * h);
+      c.fillRect(0, (vy - 0.06) * h, w, 0.12 * h);
     }
-    // Crisp white dashed drive-lane centerline (v=0.49 -> z~-22.2, 30.jpg center!)
-    c.fillStyle = "rgba(236,232,222,0.82)";
-    for (let x = 28; x < w - 20; x += 84) c.fillRect(x, Math.round(h * 0.486), 44, 7);
+    // Weathered white dashed drive-lane centerline (v=0.49 -> z~-22.2, 30.jpg center!)
+    c.fillStyle = "rgba(210,204,190,0.72)";
+    for (let x = 28; x < w - 20; x += 84) c.fillRect(x, Math.round(h * 0.486), 44, 6);
 
     // Yellow coach drop-off parking bays along LEFT (-Z, top v=0.14..0.34, 30.jpg left!)
-    c.strokeStyle = "#e0af2c";
-    c.lineWidth = 6;
+    c.strokeStyle = "#cf9d24";
+    c.lineWidth = 5;
     for (let bx = 48; bx < w - 80; bx += 150) {
       c.strokeRect(bx, Math.round(h * 0.13), 126, Math.round(h * 0.16));
     }
-    // Curved white merge line near ramp on right
-    c.strokeStyle = "rgba(232,228,218,0.68)";
-    c.lineWidth = 5;
+    c.strokeStyle = "rgba(204,198,186,0.58)";
+    c.lineWidth = 4;
     c.beginPath();
     c.moveTo(0, h * 0.64);
     c.quadraticCurveTo(w * 0.42, h * 0.64, w * 0.65, h * 0.54);
     c.stroke();
 
-    // Large square galvanized/cast-iron drainage grate in foreground (exact 30.jpg bottom-left landmark!)
+    // Realistic weathered concrete-inlaid square steel drainage access plate (matches 30.jpg bottom-left subtly!)
     const gx = 92, gy = Math.round(h * 0.36), gw = 98, gh = 84;
-    c.fillStyle = "#5c6064";
+    c.fillStyle = "#6c685e";
     c.fillRect(gx, gy, gw, gh);
-    c.strokeStyle = "#2e3236";
-    c.lineWidth = 4;
+    c.strokeStyle = "#3c3a34";
+    c.lineWidth = 3;
     c.strokeRect(gx, gy, gw, gh);
-    c.lineWidth = 2;
-    for (let x = gx + 12; x < gx + gw; x += 12) { c.beginPath(); c.moveTo(x, gy); c.lineTo(x, gy + gh); c.stroke(); }
-    for (let y = gy + 12; y < gy + gh; y += 12) { c.beginPath(); c.moveTo(gx, y); c.lineTo(gx + gw, y); c.stroke(); }
+    c.lineWidth = 1.5;
+    for (let x = gx + 24; x < gx + gw; x += 24) { c.beginPath(); c.moveTo(x, gy); c.lineTo(x, gy + gh); c.stroke(); }
+    for (let y = gy + 21; y < gy + gh; y += 21) { c.beginPath(); c.moveTo(gx, y); c.lineTo(gx + gw, y); c.stroke(); }
   });
-  const hallRoadMat = new T.MeshStandardMaterial({ color: 0xffffff, map: hallRoadTex, roughness: 0.86, metalness: 0.05 });
+  const hallRoadMat = new T.MeshStandardMaterial({ color: 0xffffff, map: hallRoadTex, roughness: 0.90, metalness: 0.04 });
 
   // Brushed concrete roadway floor inside drop-off hall (x=-254..-210, z=-33.2..-10.8)
   const tunnelFloor = new T.Mesh(new T.BoxGeometry(44.0, 0.16, 22.8), [
@@ -276,6 +272,21 @@ window.buildKaitakCruiseEntrance = function(ctx, helpers) {
   addInst(podium, new T.CylinderGeometry(0.5, 0.5, 1, 6), darkTrimMat, pendantStemList, false);
   addInst(podium, new T.CylinderGeometry(0.5, 0.4, 1, 8), warmLampMat, pendantGlowList, false);
 
+  // Two exposed galvanized-grey cylindrical HVAC ventilation ducts tucked cleanly HIGH between precast ceiling girders (above hanging signs -> 30.jpg top!)
+  const garageDuctMat = new T.MeshStandardMaterial({ color: 0x7c7870, roughness: 0.50, metalness: 0.38 });
+  hk.weathered(garageDuctMat, 0.8, 2.2);
+  const ductRingList = [];
+  for (const dz of [-26.6, -17.4]) {
+    const duct = new T.Mesh(new T.CylinderGeometry(0.36, 0.36, 41.0, 10), garageDuctMat);
+    duct.rotation.z = Math.PI / 2;
+    duct.position.set(-232.2, 5.26, dz);
+    podium.add(duct);
+    for (let dx = -250; dx <= -214; dx += 4.5) {
+      ductRingList.push({ x: dx, y: 5.26, z: dz, rz: Math.PI / 2, sx: 0.78, sy: 0.08, sz: 0.78 });
+    }
+  }
+  addInst(podium, new T.CylinderGeometry(0.5, 0.5, 1, 8), darkTrimMat, ductRingList, false);
+
   // CENTER-RIGHT Safety-Yellow Railed Vehicle Ramp rising to L1 carpark (z=-18.6..-15.2, x=-234..-213, 30.jpg center-right!)
   // Stays strictly clear of z=-22.0 Spatial Probe #1!
   const rampDeck = new T.Mesh(new T.BoxGeometry(21.0, 0.42, 3.4), warmConcreteColMat);
@@ -331,44 +342,31 @@ window.buildKaitakCruiseEntrance = function(ctx, helpers) {
     c.fillText("P", w - 50, h * 0.53);
   });
   const leftSignTex = hk.canvas(512, 144, (c, w, h) => {
-    c.fillStyle = "#ce441c";
+    // Clean backlit orange directional sign with upper-left arrow ONLY (no fake white text-bars, no invented unverified wording!)
+    c.fillStyle = "#c8421c";
     c.fillRect(0, 0, w, h);
     c.fillStyle = "#22262a";
     c.fillRect(0, 0, w, 12);
     c.fillRect(0, h - 12, w, 12);
-    // Crisp white upper-left arrow icon + clean graphic lines (no unverified text!)
     c.fillStyle = "#ffffff";
-    c.save(); c.translate(52, 72); c.rotate(-Math.PI * 0.25);
+    c.save(); c.translate(w * 0.5, h * 0.5); c.rotate(-Math.PI * 0.25);
     c.beginPath();
     c.moveTo(0, -34); c.lineTo(24, -6); c.lineTo(9, -6); c.lineTo(9, 32);
     c.lineTo(-9, 32); c.lineTo(-9, -6); c.lineTo(-24, -6); c.closePath();
     c.fill(); c.restore();
-    // Stylized bus pictogram + visual legend bars
-    c.fillStyle = "rgba(255,255,255,0.88)";
-    c.fillRect(118, 42, 260, 22);
-    c.fillStyle = "rgba(255,255,255,0.72)";
-    c.fillRect(118, 80, 210, 14);
   });
   const rightSignTex = hk.canvas(512, 144, (c, w, h) => {
-    c.fillStyle = "#ce441c";
+    // Clean backlit orange directional sign with up-arrow ONLY (no fake white placeholder bars!)
+    c.fillStyle = "#c8421c";
     c.fillRect(0, 0, w, h);
     c.fillStyle = "#22262a";
     c.fillRect(0, 0, w, 12);
     c.fillRect(0, h - 12, w, 12);
     c.fillStyle = "#ffffff";
     c.beginPath();
-    c.moveTo(46, 34); c.lineTo(74, 66); c.lineTo(56, 66); c.lineTo(56, 108);
-    c.lineTo(36, 108); c.lineTo(36, 66); c.lineTo(18, 66); c.closePath();
+    c.moveTo(w * 0.5, 34); c.lineTo(w * 0.5 + 28, 66); c.lineTo(w * 0.5 + 10, 66); c.lineTo(w * 0.5 + 10, 108);
+    c.lineTo(w * 0.5 - 10, 108); c.lineTo(w * 0.5 - 10, 66); c.lineTo(w * 0.5 - 28, 66); c.closePath();
     c.fill();
-    // White taxi/car pictogram block + clean graphic bars (no unverified text!)
-    c.fillStyle = "#ffffff";
-    c.fillRect(98, 46, 52, 48);
-    c.fillStyle = "#22262a";
-    c.fillRect(108, 58, 32, 14);
-    c.fillStyle = "rgba(255,255,255,0.88)";
-    c.fillRect(172, 44, 240, 20);
-    c.fillStyle = "rgba(255,255,255,0.72)";
-    c.fillRect(172, 80, 190, 14);
   });
 
   const signSpecs = [
@@ -384,14 +382,14 @@ window.buildKaitakCruiseEntrance = function(ctx, helpers) {
       emissiveIntensity: 0.58,
       roughness: 0.35,
     });
-    const box = new T.Mesh(new T.BoxGeometry(0.22, 0.86, sw), [
+    const box = new T.Mesh(new T.BoxGeometry(0.22, 0.80, sw), [
       sm, sm, darkTrimMat, darkTrimMat, darkTrimMat, darkTrimMat,
     ]);
-    box.position.set(ox, 4.46, oz);
+    box.position.set(ox, 4.18, oz);
     podium.add(box);
     for (const dz of [-sw * 0.36, sw * 0.36]) {
-      const rod = new T.Mesh(new T.BoxGeometry(0.06, 0.95, 0.06), darkTrimMat);
-      rod.position.set(ox, 5.20, oz + dz);
+      const rod = new T.Mesh(new T.BoxGeometry(0.06, 1.05, 0.06), darkTrimMat);
+      rod.position.set(ox, 5.05, oz + dz);
       podium.add(rod);
     }
   }
@@ -437,24 +435,37 @@ window.buildKaitakCruiseEntrance = function(ctx, helpers) {
   signWall.position.set(-252.60, 2.8, -3.65);
   podium.add(signWall);
 
-  // Sleek curved light-silver architectural fascia wrapping smoothly across NW frontage & over open loading bay (03.jpg & 05.jpg!)
-  const nwHeroFascia = new T.Mesh(new T.BoxGeometry(0.75, 1.72, 71.2), corniceSilverMat);
-  nwHeroFascia.position.set(-252.78, 6.46, Z_MID);
-  // Smooth dark-charcoal middle architectural wall band (y=7.32..11.4, exact match to 05.jpg!)
-  const nwDarkMidBand = new T.Mesh(new T.BoxGeometry(0.60, 4.10, 70.6), darkPodiumMat);
-  nwDarkMidBand.position.set(-252.55, 9.36, Z_MID);
-  // Crisp thin light-silver L2 North Terrace deck fascia + smoky glass safety balustrade with dark posts (05.jpg!)
-  const nwL2Edge = new T.Mesh(new T.BoxGeometry(0.85, 0.56, 69.8), corniceSilverMat);
-  nwL2Edge.position.set(-252.75, Y_L2 + 0.08, Z_MID);
-  const nwFasciaGlass = new T.Mesh(new T.BoxGeometry(0.08, 1.24, 68.8), balustradeGlassMat);
-  nwFasciaGlass.position.set(-253.02, Y_L2 + 0.96, Z_MID);
-  const nwFasciaRail = new T.Mesh(new T.BoxGeometry(0.12, 0.09, 69.0), steelPostMat);
-  nwFasciaRail.position.set(-253.02, Y_L2 + 1.60, Z_MID);
-  podium.add(nwHeroFascia, nwDarkMidBand, nwL2Edge, nwFasciaGlass, nwFasciaRail);
+  // TWO broad sweeping smooth light-grey curved horizontal architectural fascia bands framing a recessed dark-charcoal metal wall (05.jpg & 03.jpg!)
+  const nwLightFasciaMat = new T.MeshStandardMaterial({
+    color: 0xb6b9bc,
+    roughness: 0.36,
+    metalness: 0.24,
+  });
+  hk.satin(nwLightFasciaMat, 0.22);
+
+  // Lower broad sweeping light-grey fascia band (y=5.45..8.15, 2.70m tall — runs continuously across portal, sign wall & open right vehicle bay!)
+  const nwHeroFascia = new T.Mesh(new T.BoxGeometry(0.95, 2.70, 71.2), nwLightFasciaMat);
+  nwHeroFascia.position.set(-252.88, 6.80, Z_MID);
+  const nwHeroReveal = new T.Mesh(new T.BoxGeometry(0.18, 0.16, 71.4), darkTrimMat);
+  nwHeroReveal.position.set(-253.30, 5.56, Z_MID);
+  // Smooth recessed matte DARK CHARCOAL metal middle wall band (y=8.15..11.45, exact 05.jpg — ZERO bright blue glass grid!)
+  const nwDarkMidBand = new T.Mesh(new T.BoxGeometry(0.65, 3.35, 70.6), nwDarkCharcoalMat);
+  nwDarkMidBand.position.set(-252.52, 9.80, Z_MID);
+  // Upper broad sweeping light-grey L2 North Terrace fascia band (y=11.45..13.55, 2.10m tall, exact 05.jpg!)
+  const nwL2Edge = new T.Mesh(new T.BoxGeometry(1.05, 2.10, 70.4), nwLightFasciaMat);
+  nwL2Edge.position.set(-252.92, Y_L2 + 0.90, Z_MID);
+  const nwL2Groove = new T.Mesh(new T.BoxGeometry(0.18, 0.14, 70.6), darkTrimMat);
+  nwL2Groove.position.set(-253.38, Y_L2 + 0.88, Z_MID);
+  // Smoked glass safety balustrade with dark posts riding atop the upper sweeping fascia (y=13.55..14.80, 05.jpg!)
+  const nwFasciaGlass = new T.Mesh(new T.BoxGeometry(0.08, 1.20, 69.2), balustradeGlassMat);
+  nwFasciaGlass.position.set(-253.24, Y_L2 + 2.55, Z_MID);
+  const nwFasciaRail = new T.Mesh(new T.BoxGeometry(0.12, 0.09, 69.4), steelPostMat);
+  nwFasciaRail.position.set(-253.24, Y_L2 + 3.18, Z_MID);
+  podium.add(nwHeroFascia, nwHeroReveal, nwDarkMidBand, nwL2Edge, nwL2Groove, nwFasciaGlass, nwFasciaRail);
 
   const nwRailPosts = [];
   for (let z = -36; z <= 31; z += 3.2) {
-    nwRailPosts.push({ x: -253.02, y: Y_L2 + 0.96, z, sx: 0.09, sy: 1.32, sz: 0.09 });
+    nwRailPosts.push({ x: -253.24, y: Y_L2 + 2.55, z, sx: 0.09, sy: 1.28, sz: 0.09 });
   }
   addInst(podium, new T.BoxGeometry(1, 1, 1), steelPostMat, nwRailPosts, false);
 
@@ -555,81 +566,93 @@ window.buildKaitakCruiseEntrance = function(ctx, helpers) {
   nightGroup.add(signHalo);
 
   // =========================================================================
-  // 3. SLOPED COVERED OUTDOOR ESCALATOR BRIDGE (03.jpg upper-left & 05.jpg right!)
-  //    Crisp bright-white solid side cladding guards + continuous translucent glass canopy roof!
+  // 3. SOLIDLY-GROUNDED SLOPED COVERED OUTDOOR ESCALATOR (03.jpg upper-left & 05.jpg right!)
+  //    - Climbs tight against NW facade (x=-254.2) from solidly-seated L1 fascia landing (y=8.2, z=+13.8)
+  //      straight into solidly-anchored L2 terrace landing (y=12.8, z=-0.8) — ZERO floating platform, ZERO stray diagonal fin!
+  //    - Continuous unbroken inclined steel-framed glass canopy roof + solid light-grey side balustrades!
   // =========================================================================
   const escWhiteCladMat = new T.MeshStandardMaterial({
-    color: 0xe0e2e4,
+    color: 0xd0d3d6,
     roughness: 0.36,
-    metalness: 0.18,
+    metalness: 0.20,
   });
   hk.satin(escWhiteCladMat, 0.20);
 
   const escGlassRoofMat = new T.MeshStandardMaterial({
-    color: 0x9cb4c2,
+    color: 0x6e8494,
     roughness: 0.16,
-    metalness: 0.18,
+    metalness: 0.22,
     transparent: true,
-    opacity: 0.64,
+    opacity: 0.56,
     side: T.DoubleSide,
   });
 
   const escGrp = new T.Group();
-  escGrp.position.set(-252.9, 11.2, 8.2);
+  // Anchored cleanly proud of NW facade (x=-254.55 -> 15cm clear of nwDarkMidBand -252.85, ZERO flicker!), centered between lower & upper landings!
+  escGrp.position.set(-254.55, 10.50, 6.50);
   escGrp.rotation.y = Math.PI / 2;
-  const escSlope = 0.35; // climbs smoothly UP to the left (-Z world) into L2 North Terrace!
-  const escLen = 21.4;
-  // Crisp white solid architectural sloped truss enclosure & waist-height solid white side cladding guards (03.jpg!)
-  const escBody = new T.Mesh(new T.BoxGeometry(escLen, 1.55, 3.35), escWhiteCladMat);
+  const escDx = 14.6, escDy = 4.6;
+  const escSlope = Math.atan2(escDy, escDx); // 0.305 rad climbing smoothly up-left (-Z world) into L2 terrace!
+  const escLen = Math.hypot(escDx, escDy);   // 15.31 m
+  // Crisp solid sloped truss enclosure & waist-height solid light-grey side guards (03.jpg upper-left!)
+  const escBody = new T.Mesh(new T.BoxGeometry(escLen, 1.30, 3.10), escWhiteCladMat);
   escBody.rotation.z = escSlope;
-  const escGuardL = new T.Mesh(new T.BoxGeometry(escLen, 1.05, 0.14), escWhiteCladMat);
-  escGuardL.position.set(0, 1.18, 1.62);
+  const escGuardL = new T.Mesh(new T.BoxGeometry(escLen, 1.02, 0.14), escWhiteCladMat);
+  escGuardL.position.set(0, 1.08, 1.48);
   escGuardL.rotation.z = escSlope;
   const escGuardR = escGuardL.clone();
-  escGuardR.position.z = -1.62;
-  // Grounded lower & upper horizontal landing collars
-  const escBotLanding = new T.Mesh(new T.BoxGeometry(3.8, 1.55, 3.4), escWhiteCladMat);
-  escBotLanding.position.set(-10.6, -3.75, 0);
-  const escTopLanding = new T.Mesh(new T.BoxGeometry(4.2, 1.55, 3.4), escWhiteCladMat);
-  escTopLanding.position.set(10.6, 3.75, 0);
-  const escBridgeDeck = new T.Mesh(new T.BoxGeometry(3.8, 1.45, 7.6), escWhiteCladMat);
-  escBridgeDeck.position.set(10.6, 3.75, 3.8);
-  const escBridgeRoof = new T.Mesh(new T.BoxGeometry(4.0, 0.14, 7.8), escGlassRoofMat);
-  escBridgeRoof.position.set(10.6, 7.05, 3.8);
-  // Continuous translucent glass sloped canopy roof + dark-gunmetal portal ribs & purlins (03.jpg!)
-  const escCanopy = new T.Mesh(new T.BoxGeometry(escLen + 1.0, 0.14, 3.9), escGlassRoofMat);
-  escCanopy.position.set(0, 3.38, 0);
+  escGuardR.position.z = -1.48;
+  // Grounded lower landing collar resting SOLIDLY on nwHeroFascia (world y=8.15, z=+14.4)
+  const escBotLanding = new T.Mesh(new T.BoxGeometry(3.2, 1.30, 3.80), escWhiteCladMat);
+  escBotLanding.position.set(-escDx * 0.5 - 1.2, -escDy * 0.5, 0.35);
+  // Solid upper L2 terrace landing penetrating cleanly into L2 deck & nwL2Edge (world x=-254.55..-251.5, y=12.8, z=-1.6 — ZERO floating!)
+  const escTopLanding = new T.Mesh(new T.BoxGeometry(3.6, 1.35, 5.60), escWhiteCladMat);
+  escTopLanding.position.set(escDx * 0.5 + 1.4, escDy * 0.5, 1.35);
+  // Structural vertical gunmetal support piers seated strictly atop lower fascia (world y=8.15..12.8 -> ZERO overhang!)
+  const escPierA = new T.Mesh(new T.BoxGeometry(0.36, 4.10, 0.36), steelPostMat);
+  escPierA.position.set(escDx * 0.5 + 0.6, -0.30, 0.85);
+  const escPierB = new T.Mesh(new T.BoxGeometry(0.36, 4.10, 0.36), steelPostMat);
+  escPierB.position.set(escDx * 0.5 + 2.2, -0.30, 0.85);
+  // Continuous unbroken inclined glass canopy roof + cleanly-mitered horizontal top & bottom canopy collars (ZERO stray floating fin!)
+  const escCanopy = new T.Mesh(new T.BoxGeometry(escLen + 0.4, 0.12, 3.60), escGlassRoofMat);
+  escCanopy.position.set(0, 3.22, 0);
   escCanopy.rotation.z = escSlope;
-  const escTopCanopy = new T.Mesh(new T.BoxGeometry(4.4, 0.14, 3.9), escGlassRoofMat);
-  escTopCanopy.position.set(10.6, 7.05, 0);
-  const escBotCanopy = new T.Mesh(new T.BoxGeometry(4.0, 0.14, 3.9), escGlassRoofMat);
-  escBotCanopy.position.set(-10.6, -0.35, 0);
-  escGrp.add(escBody, escGuardL, escGuardR, escBotLanding, escTopLanding, escBridgeDeck, escBridgeRoof, escCanopy, escTopCanopy, escBotCanopy);
+  const escTopCanopy = new T.Mesh(new T.BoxGeometry(3.8, 0.12, 5.60), escGlassRoofMat);
+  escTopCanopy.position.set(escDx * 0.5 + 1.5, escDy * 0.5 + 3.22, 1.15);
+  const escBotCanopy = new T.Mesh(new T.BoxGeometry(3.4, 0.12, 3.80), escGlassRoofMat);
+  escBotCanopy.position.set(-escDx * 0.5 - 1.3, -escDy * 0.5 + 3.22, 0.35);
+  escGrp.add(escBody, escGuardL, escGuardR, escBotLanding, escTopLanding, escPierA, escPierB, escCanopy, escTopCanopy, escBotCanopy);
 
-  for (const pz of [-1.62, 0, 1.62]) {
-    const purlin = new T.Mesh(new T.BoxGeometry(escLen + 0.8, 0.14, 0.14), steelPostMat);
-    purlin.position.set(0, 3.26, pz);
+  for (const pz of [-1.52, 0, 1.52]) {
+    const purlin = new T.Mesh(new T.BoxGeometry(escLen + 0.4, 0.12, 0.12), steelPostMat);
+    purlin.position.set(0, 3.12, pz);
     purlin.rotation.z = escSlope;
     escGrp.add(purlin);
   }
-  for (let s = -9.0; s <= 9.0; s += 3.0) {
+  for (let s = -6.6; s <= 6.6; s += 2.64) {
     const sy = s * Math.tan(escSlope);
-    for (const pz of [-1.58, 1.58]) {
-      const post = new T.Mesh(new T.BoxGeometry(0.14, 3.42, 0.14), steelPostMat);
-      post.position.set(s, sy + 1.70, pz);
+    for (const pz of [-1.48, 1.48]) {
+      const post = new T.Mesh(new T.BoxGeometry(0.13, 3.20, 0.13), steelPostMat);
+      post.position.set(s, sy + 1.58, pz);
       escGrp.add(post);
     }
-    const cross = new T.Mesh(new T.BoxGeometry(0.14, 0.18, 3.76), steelPostMat);
-    cross.position.set(s, sy + 3.28, 0);
+    const cross = new T.Mesh(new T.BoxGeometry(0.13, 0.16, 3.50), steelPostMat);
+    cross.position.set(s, sy + 3.14, 0);
     escGrp.add(cross);
+  }
+  // Vertical portal posts at top landing framing the glass canopy cleanly down into the landing collar
+  for (const pz of [-1.48, 1.48]) {
+    const tp = new T.Mesh(new T.BoxGeometry(0.14, 3.20, 0.14), steelPostMat);
+    tp.position.set(escDx * 0.5 + 2.8, escDy * 0.5 + 1.60, pz);
+    escGrp.add(tp);
   }
   podium.add(escGrp);
 
-  // NW Wing NE rooftop terraced white-concrete planter walls
+  // NW Wing NE rooftop terraced white-concrete planter walls (strictly west of x=-290, aligned to z=14.9..18.7!)
   const nwPlanterCurbList = [];
-  for (let x = -464; x <= -290; x += 14.0) {
-    nwPlanterCurbList.push({ x, y: 10.18, z: 4.7, sx: 11.5, sy: 0.65, sz: 0.35 });
-    nwPlanterCurbList.push({ x, y: 10.18, z: 12.0, sx: 11.5, sy: 0.65, sz: 0.35 });
+  for (let x = -464; x <= -296; x += 14.0) {
+    nwPlanterCurbList.push({ x, y: 10.18, z: 14.9, sx: 11.5, sy: 0.65, sz: 0.35 });
+    nwPlanterCurbList.push({ x, y: 10.18, z: 18.7, sx: 11.5, sy: 0.65, sz: 0.35 });
   }
   addInst(roof, new T.BoxGeometry(1, 1, 1), stoneCurbMat, nwPlanterCurbList, false);
 
@@ -917,15 +940,15 @@ window.buildKaitakCruiseEntrance = function(ctx, helpers) {
   groundShrubMound(-258.4, 0.28, -17.6, 1.2, 1.0, 0.72, [1.22, 0.54, 0.36], 302);
   gGround.clump(-256.2, 0.28, -17.6, "white", 0.76, { count: 3, wide: 1.2, seed: 303 });
 
-  // Lush rooftop planter row along western NW wing terrace (y=10.0m, x=-460..-292)
-  for (let x = -460; x <= -292; x += 14.0) {
-    gGround.broadleaf(x, 10.0, 8.4, 3.8 + rngG() * 1.1, {
-      kind: (Math.abs(x) % 28 < 14) ? "airy" : "olive",
-      spread: 3.0 + rngG() * 0.8,
+  // Lush rooftop planter row strictly along western enclosed NW wing terrace (y=10.0m, x=-460..-298, z=16.8!)
+  for (let x = -460; x <= -298; x += 16.0) {
+    gGround.broadleaf(x, 10.0, 16.8, 3.8 + rngG() * 1.1, {
+      kind: (Math.abs(x) % 32 < 16) ? "airy" : "olive",
+      spread: 2.8 + rngG() * 0.7,
       base: 0.28,
       seed: Math.round(Math.abs(x)),
     });
-    groundShrubMound(x, 10.0, 8.4, 4.2, 2.6, 0.85, [0.90, 1.08, 0.82], 500 + Math.round(Math.abs(x)));
+    groundShrubMound(x, 10.0, 16.8, 3.0, 1.5, 0.80, [0.90, 1.08, 0.82], 500 + Math.round(Math.abs(x)));
   }
   gGround.plant("entrance_and_nw");
 };

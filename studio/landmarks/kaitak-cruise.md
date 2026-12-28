@@ -95,23 +95,27 @@
 | 3 | Independent Photo-Match Reviewer (research subagent) | 9026027642addd030e11 | 街上 8、近牆 8 |
 | 4 | Kai Tak Cruise Blind Reviewer R4 (e1762b89) | 43c634c90bec3e83cadf | 街上 6、近牆 6 |
 | 5 | Kai Tak Cruise Blind Reviewer R5 (e1136e26) | ad544c8ddf9a0930d98b | 街上 6、近牆 6 |
+| 6 | independent-blind-reviewer-r6 | 00ba2dc4b0c573f4e6be | 街上 6、近牆 6 |
+| 7 | independent-blind-reviewer-r7 | aa929720fb031ae08a4e | 街上 6、近牆 6 |
+| 8 | independent R8 blind reviewer subagent | 5cf13bb7b330263c37a5 | 街上 6、近牆 6 |
+| 9 | independent R9 blind reviewer subagent (Gemini) | e8929b7b6dd19821dc99 | 街上 6、近牆 6 |
 
 ### 逐項結論
 
 | 標準 | 結論 | 依據 |
 |---|---|---|
-| 地圖遠看 | 合格 | [2016-12-03](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_viewed_from_Kwun_Tong_Typhoon_Shelter.jpg) 850 米修長銀殼輪廓、三角拱孔、蛋形雷達塔及天台綠化比例準確；東北內凹下層柱廊樑柱已自然壓暗入陰影，與遠景舊照明暗結構一致。 |
-| 街上看 | 合格 | [2013-11-05](https://commons.wikimedia.org/wiki/File:HK_%E5%95%9F%E5%BE%B7%E9%83%B5%E8%BC%AA%E7%A2%BC%E9%A0%AD_Kai_Tak_Cruise_Terminal_night_%E6%89%BF%E8%B1%90%E9%81%93_Shing_Fung_Road_ground_floor_carpark_entrance_roundabout_Nov-2013.JPG) 第五輪 05-r5.jpg、view-entrance.png 與 6 幀街景眼高環拍（eye-street-r5.jpg）確認前庭瀝青路面細膩均勻無方塊網格瑕疵、標線清晰、8/8 常設招牌與深藍灰立面零退步、零懸空穿插。 |
-| 走近看 | 合格 | [2013-11-05](https://commons.wikimedia.org/wiki/File:HK_%E5%95%9F%E5%BE%B7%E9%83%B5%E8%BC%AA%E7%A2%BC%E9%A0%AD_Kai_Tak_Cruise_Terminal_night_%E6%89%BF%E8%B1%90%E9%81%93_Shing_Fung_Road_ground_floor_carpark_entrance_roundabout_Nov-2013.JPG) 第五輪 6 幀 3 米近景眼高環拍（eye-near-r5.jpg）與 05-r5.jpg、33-r5.jpg 確認牆面金屬扣板、百葉、捲閘接縫、瀝青質感與天台白石路緣綠籬收口皆嚴密紮實、零穿模或退步。 |
-| 體量與比例 | 合格 | [2020-12](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_Park_Aerial_view_202012.jpg) 三層退台體量、天台公園三座玻璃天窗亭與水景草坪軸線、一號泊位西北延伸廊道、東南退台玻璃盒與挑空拱鼻，以及西北端高挑寬敞、內腹弧面流暢並透出天空的馬蹄形大拱環（05.jpg），層數、開間節奏與整體比例皆與實景吻合。（沿用第 4 輪） |
-| 金屬 | 合格 | [2014-11-01](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_east_side.JPG) 三類金屬質感分明：屋頂外殼與拱鼻呈拉絲銀鋁光澤及清晰板縫；東側與下層立面已改為貼近實景的深石板藍灰塗裝金屬板並帶立體分格與細微明暗變化（14.jpg、29.jpg）；深炭灰百葉、波紋捲閘與五座淺灰鋼桁架登船橋質感真實。（沿用第 4 輪） |
-| 玻璃 | 合格 | [2014-06-28](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_in_June_2014.jpg) 二樓圓角三角拱廊玻璃具自然反光並隱約透出室內天花結構與窗框；天台三座玻璃天窗亭與露台玻璃欄杆清透度恰當；一、二樓通長幕牆窗格齊整且無泛白或繪製次序錯誤。（沿用第 4 輪） |
-| 石材磚瓦 | 合格 | [2013-11-05](https://commons.wikimedia.org/wiki/File:HK_%E5%95%9F%E5%BE%B7%E9%83%B5%E8%BC%AA%E7%A2%BC%E9%A0%AD_Kai_Tak_Cruise_Terminal_night_%E6%89%BF%E8%B1%90%E9%81%93_Shing_Fung_Road_ground_floor_carpark_entrance_roundabout_Nov-2013.JPG) 西北入口深色飾面板拼縫俐落，前庭瀝青路面細膩均勻無方塊網格瑕疵，近距離人眼檢視牆面、百葉與捲閘接縫皆無穿模。 |
-| 標誌構件 | 合格 | [2014-06-28](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_in_June_2014.jpg) 所有核心標誌構件正側面皆清晰可辨且未見退步：白色傾斜蛋形海事雷達塔與環形檢修平台、東南挑空銀鋁拱鼻、西北高挑馬蹄形入口大拱環、兩側連續圓角三角拱廊、五座伸縮登船橋及西北入口「啟德郵輪碼頭」黑中紅英立體招牌。（沿用第 4 輪） |
-| 入口與地面層 | 合格 | [2013-11-05](https://commons.wikimedia.org/wiki/File:HK_%E5%95%9F%E5%BE%B7%E9%83%B5%E8%BC%AA%E7%A2%BC%E9%A0%AD_Kai_Tak_Cruise_Terminal_night_%E6%89%BF%E8%B1%90%E9%81%93_Shing_Fung_Road_ground_floor_carpark_entrance_roundabout_Nov-2013.JPG) 西北承豐道入口具真實進深的有蓋落客車道洞口，內部可見柱列、黃線落客區、暖色頂燈、橙紅懸掛指示牌、排水鐵箅與花槽島藍色「Cruise Terminal 郵輪碼頭」指示牌，配以斑馬線、入口常設招牌、斜向有蓋扶手電梯及上空高挑拱環，動線明確可進。（沿用第 4 輪） |
-| 室內 | 合格 | [2016-06-24](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_dusk_view_by_Bellergy_RC_201606.png) 夜間東南拱鼻與西南側一、二樓幕牆呈現明暗有致的室內燈光與樓層進深，上方屋頂脊線藍紫光帶集中清晰，符合黃昏夜景照的燈光分層。 |
-| 綠植 | 合格 | [2016-06-27](https://commons.wikimedia.org/wiki/File:The_Kai_Tak_Cruise_Terminal_Park_Amphitheatre_Steps_2016.jpg) 天台公園步道右側擋景高樹已移除，直視雷達塔視野開闊；右側連續濃密綠籬遮覆草邊與柱腳，左側白石路緣連續伸展且植栽不越界。 |
-| 周邊 | 合格 | [2014-06-28](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_in_June_2014.jpg) 東南拱鼻右側東北地坪與服務道路邊界柔和羽化無生硬截斷邊，地圖視角與啟德舊跑道半島輪廓及周邊環境銜接自然。 |
+| 地圖遠看 | 合格 | [2016-12-03](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_viewed_from_Kwun_Tong_Typhoon_Shelter.jpg) 地圖遠景（map.png、map-top.png）與觀塘避風塘遠望（36-r6.jpg）下，850 米流線長條體量準確貼合舊啟德跑道岸線，東南挑空拱鼻、白色蛋形雷達塔、三組屋頂側翼、圓角三角拱孔列與天台綠帶輪廓清晰易辨。（沿用第 6 輪） |
+| 街上看 | 合格 | [2014-11-01](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_east_side.JPG) 承豐道入口挑簷、架空車道、斑馬線與「啟德郵輪碼頭」招牌（03.jpg、05.jpg）及東面藍灰金屬板、百葉窗、圍欄與街燈（14.jpg）皆與實景一致；8 米行人視角六面沿街巡檢構件齊整，較上一輪無退步。 |
+| 走近看 | 合格 | [2014-11-01](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_name_sign.JPG) 入口立體中英文招牌（31.jpg）、二樓圓角三角拱廊與灰石地磚內牆（32.jpg）及天台花棚、導覽牌與弧形步道（06.jpg、28.jpg、33.jpg，無天台穿頂）均與實景相符；3 米行人近景六面捲閘摺紋、鐵絲網格與百葉細節清晰，較上一輪無退步。 |
+| 體量與比例 | 合格 | [2020-12](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_Park_Aerial_view_202012.jpg) 850 米長條建築長寬高比例、兩端挑空拱環、三組採光中庭及六片弧形側翼、水園至中央草坪至升旗廣場軸線序列、雷達塔高度與西南泊位尺度，皆與航拍（02.jpg）及海面全景（29.jpg、37.jpg）吻合。（沿用第 6 輪） |
+| 金屬 | 合格 | [2016-06-27](https://commons.wikimedia.org/wiki/File:The_Kai_Tak_Cruise_Terminal_Park_Amphitheatre_Steps_2016.jpg) #35 已修正：33.jpg、06.jpg、12.jpg 銀鋁屋頂內側弧面及 01.jpg、04.jpg、29.jpg 頂緣脊線與外殼肩部鋁板接縫皆已平直均勻，波浪菱形扭曲完全消除，跨幅具備自然微幅深淺風化色差；14.jpg 東面藍灰金屬板與 32.jpg 拱廊鋁板亦無退步（沿用第 8 輪） |
+| 玻璃 | 合格 | [2014-06-28](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_in_June_2014.jpg) 29-r7.jpg、37-r7.jpg 與 view-prow.png 東南端已改為具反光與微透內構層次的深藍灰玻璃幕牆配清晰銀灰豎框，中層補回明顯突出的淺灰銀色水平腰帶，頂部具淺灰女兒牆與玻璃欄杆，銀殼端面順接不再見黑色 C 形缺口；view-night.png 夜景透出柔和室內暖光，天台花棚與中庭玻璃均無退步。（沿用第 7 輪） |
+| 石材磚瓦 | 合格 | [2016-06-27](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_Level_2_outside_access_201606.jpg) 二樓走廊深灰花崗石地磚（32-r6.jpg，#454950→#46484c）色澤拼縫準確，承豐道與東北空地舊混凝土裂紋及淺色路緣（14-r6.jpg，#acadbf→#bdc4cb）、西南碼頭混凝土分格與標線（view-quay.png）及天台公園鋪石步階（06-r6.jpg、08-r6.jpg）皆自然貼合。（沿用第 6 輪） |
+| 標誌構件 | 合格 | [2013-11-05](https://commons.wikimedia.org/wiki/File:HK_%E5%95%9F%E5%BE%B7%E9%83%B5%E8%BC%AA%E7%A2%BC%E9%A0%AD_Kai_Tak_Cruise_Terminal_Park_roof_visitors_n_flagpoles_view_Lei_Yue_Mun_Nov-2013.JPG) 東南挑空銀鋁拱鼻、白色蛋形海事雷達塔、升旗廣場國旗與區旗桿（08-r6.jpg、29-r6.jpg）、兩側圓角三角形拱廊開孔列（32-r6.jpg、view-quay.png）、五座登船橋與天台公園水園／中央草坪軸線（02-r6.jpg）等核心標誌構件造型鮮明準確。（沿用第 6 輪） |
+| 入口與地面層 | 合格 | [2013-11-05](https://commons.wikimedia.org/wiki/File:HK_%E5%95%9F%E5%BE%B7%E9%83%B5%E8%BC%AA%E7%A2%BC%E9%A0%AD_Kai_Tak_Cruise_Terminal_night_%E6%89%BF%E8%B1%90%E9%81%93_Shing_Fung_Road_ground_floor_carpark_entrance_roundabout_Nov-2013.JPG) 05-r7.jpg、03-r7.jpg 與 view-entrance.png 已將西北入口上方亮藍玻璃盒改回深炭灰霧面實牆，由上下兩道寬闊淺灰水平腰帶夾框；外置扶手電梯以兩柱實撐於下腰帶並實接入二樓平台，覆蓋連續斜向深框玻璃雨棚，浮空斜片完全消失。（沿用第 7 輪） |
+| 室內 | 合格 | [2020-12](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_Waiting_Hall_B_202012.jpg) 二樓 B 區候船大堂（17.jpg）#33 的高弧肋拱順接橫樑、細密藍色格柵、環縫圓筒風管、花崗石紋理地磚、收窄左側走道與流線弧背椅均已到位，僅餘風管金屬光澤與深石倒影等照片對照細節（降為 minor）；底層行車裝卸區（30.jpg）樑柱、紅底指示牌與黃色斜道維持準確無退步。 |
+| 綠植 | 合格 | [2016-06-27](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_Park_Event_Lawn_2016.jpg) 天台公園植栽大為精進（34-r6.jpg、33-r6.jpg、06-r6.jpg、02-r6.jpg）：喬木改為高挑細幹自然樹冠，完全避開花棚與步道無穿模碰撞；花槽具暗紫紅花繼木、綠白斑葉灌木與翠綠灌叢分層；中央草坪具橄欖綠草葉質感（#7d9d4b→#94af63），貼近實景。（沿用第 6 輪） |
+| 周邊 | 合格 | [2014-11-01](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_east_side.JPG) 東北承豐道改為風化裂紋淺灰混凝土路面與淺色路緣，向舊跑道空地過渡平順（14-r6.jpg）；東北荒地呈現斑駁混凝土格網與不規則叢生野生灌木林（02-r6.jpg、23-r6.jpg）；西南維港泊位、護舷、繫船柱與架空樁柱岸壁完整紮實（view-quay.png、map-close.png），與地圖底圖銜接平順。（沿用第 6 輪） |
 
 ### 差異
 
@@ -146,6 +150,14 @@
 | 西北承豐道入口迴旋處前庭路面與入口下層主立面（05.jpg、03.jpg 與 view-entrance.png） | 石材磚瓦 | [2013-11-05](https://commons.wikimedia.org/wiki/File:HK_%E5%95%9F%E5%BE%B7%E9%83%B5%E8%BC%AA%E7%A2%BC%E9%A0%AD_Kai_Tak_Cruise_Terminal_night_%E6%89%BF%E8%B1%90%E9%81%93_Shing_Fung_Road_ground_floor_carpark_entrance_roundabout_Nov-2013.JPG) | 入口前庭車道為細顆粒深灰瀝青路面，無大塊方格拼縫。 | 道路標線與斑馬線清晰，但底層瀝青紋理呈現略明顯的大尺度灰暗方格塊感。 | 輕微 | 將入口前庭路面改用細顆粒深色瀝青材質以消除方格塊感。 | 4→5 | 複核者確認已修正 |
 | 單體觀景器東南端東北側道路收口（29.jpg 與 view-prow.png） | 周邊 | [2014-06-28](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_in_June_2014.jpg) | 東南跑道端路面自然延續。 | 在單體觀景器 view-prow.png 中右緣可見東北側深灰服務道路在羽化混凝土與草地邊界內以一條平直深邊突然截斷（地圖模式無此問題）。 | 輕微 | 為單體觀景器東南端東北側道路末端加入與周邊停機坪一致的平滑透明羽化。 | 4→5 | 複核者確認已修正 |
 | 東北側隔海遠望立面（36.jpg 對照圖） | 地圖遠看 | [2016-12-03](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_viewed_from_Kwun_Tong_Typhoon_Shelter.jpg) | 東北下層內凹廊道在陰影中偏暗沉。 | 東北下層內凹開間的白色管狀廊樑與方柱在遠景中亮度對比偏高，形成顯眼白色橫豎格線。 | 輕微 | 略為調低東北側內凹管狀廊樑與立柱之反照率以貼合陰影層次。 | 4→5 | 複核者確認已修正 |
+| 東南端深色玻璃幕牆、中層腰帶與銀殼接縫 | 玻璃 | [2014-06-28](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_in_June_2014.jpg) | 深藍灰具反射與透光層次的玻璃幕牆（清晰豎框、夜景透暖光），中層有明顯突出的淺灰銀色水平層間腰帶，頂緣為淺灰女兒牆配玻璃欄杆，銀殼平順匯入端面（亦見 37.jpg） | 東南端呈過暗啞黑棕實心方盒（大片深淺起伏 1.4 vs 照片 4.2、細紋理 1.9 vs 照片 6.4），幾乎無玻璃反光與室內透光（view-night.png 亦近乎全黑），腰帶過細，且銀殼於側面交接處留出黑色 C 形缺口 | 嚴重 | 提升東南端幕牆玻璃反光與半透明質感、加強灰銀豎框與室內暖光透出，於中層補回明顯突出的淺灰銀色水平挑簷腰帶與頂部淺灰女兒牆，並順接銀殼端面消除黑色缺口 | 6→7 | 複核者確認已修正 |
+| 西北主入口上方立面與外置扶手電梯 | 入口與地面層 | [2013-11-05](https://commons.wikimedia.org/wiki/File:HK_%E5%95%9F%E5%BE%B7%E9%83%B5%E8%BC%AA%E7%A2%BC%E9%A0%AD_Kai_Tak_Cruise_Terminal_night_%E6%89%BF%E8%B1%90%E9%81%93_Shing_Fung_Road_ground_floor_carpark_entrance_roundabout_Nov-2013.JPG) | 地面車道與招牌上方為深炭灰實金屬牆夾兩道寬闊流線淺灰平滑大弧形腰帶；外置扶手電梯緊貼立面並以連續斜向鋼構玻璃棚覆蓋，頂端實接二樓平台 | 一至二樓西北面全改為平直亮淺藍格網玻璃盒；右側外置扶手電梯頂部白色平台在空中懸空無支撐，上方僅蓋一小片平板且右側多出一塊浮空斜片（view-entrance.png） | 嚴重 | 將西北入口上方亮藍玻璃盒改回深炭灰實牆配兩道寬闊流線淺灰弧形挑簷腰帶；把外置扶手電梯頂端實接入二樓平台、補回連續斜向玻璃雨棚並移除浮空斜片 | 6→7 | 複核者確認已修正 |
+| 西北承豐道沿街右側高架橋與入口立面銜接 | 街上看 | [2014-11-01](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_vehicle_entrance.JPG) | 「啟德郵輪碼頭」招牌右側緊接第二組地面行車通道口，立面與上方淺灰流線腰帶連貫延伸，無獨立草頂行車橋橫切前景 | 承豐道入口視角（03-r6.jpg、view-entrance.png）前景右側多出一座厚重灰白草頂高架橋架於圓柱之上，遮擋右側立面，與實景沿街配置不符 | 一般 | 移除或重整前景右側厚重草頂高架橋，使招牌右側平順銜接地面車道口與上方連貫淺灰弧形腰帶（對照 03.jpg） | 6→7 | 複核者確認已修正 |
+| 二樓 B 區登船候船大堂 | 室內 | [2020-12](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_Waiting_Hall_B_202012.jpg) | 大跨度弧形肋拱天花配藍色彎曲格柵、天窗與金屬圓弧中央風管，左側為通高透明玻璃幕牆望見外側圓角三角拱廊，地面為拋光深炭灰配淺灰麻石，擺放密集多排流線銀架深棕候船椅 | 天花弧形肋拱已拉高並順接左側幕牆橫樑（無懸空斷口，天台草坪無穿頂）；藍色弧形格柵已改密且散射光柔和（無斑馬紋）；中央圓筒風管具環向接縫；右側淺灰紫地台具花崗石顆粒紋理與石磚分縫；左側深炭灰走道略為收窄並見窗光反射帶；候船椅已改為微弧深棕靠背配銀灰扶手與外張支架。但對照 17.jpg 可見中央風管仍偏啞光淺灰白、欠金屬高光，左側走道偏中灰、欠鏡面倒影，藍色格柵偏淺且前景椅架略粗。 | 輕微 | 主要結構、空間比例與材質分區皆已到位，僅屬對照照片才見的細部質感差距：若日後微調可增加中央風管金屬光澤、壓暗並提高左側走道鏡面反射及加深藍色格柵天窗對比；毋須為此再開一輪。 | 6 | 未處理 |
+| 地面旅遊巴落客區室內與橙色吊牌 | 室內 | [2014-07-28](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_Coach_Drop_off_area_201407.jpg) | 偏暗暖調粗獷混凝土結構樑肋配大型外露灰色圓筒通風管，暖灰風化水泥路面，三塊橙色吊牌均印有清晰完整中英文指示字樣 | 室內過度亮白偏卡通，樑間為淺棕平板欠缺外露圓筒風管，前景深灰方格板過於生硬，且左右兩塊橙色指示吊牌僅為白橫條佔位 | 一般 | 壓低落客區環境亮度並改用粗獷暖灰混凝土材質，於天花補加外露圓筒通風管，並依實景照片為橙色指示吊牌補齊可辨識字樣（讀不到則留空不放白條佔位） | 6→7 | 複核者確認已修正 |
+| 銀鋁屋頂外殼天台公園內側弧面及頂緣鋁板接縫 | 金屬 | [2016-06-27](https://commons.wikimedia.org/wiki/File:The_Kai_Tak_Cruise_Terminal_Park_Amphitheatre_Steps_2016.jpg) | 銀鋁屋頂內外弧面鋁板接縫平直均勻，無扭曲變形（亦見 06.jpg、12.jpg） | 天台公園一側的銀殼弧面底緣與頂緣（33-r6.jpg 右側、06-r6.jpg 左側、12-r6.jpg 左側、view-garden.png 右側）鋁板接縫出現明顯波浪與菱形扭曲 | 一般 | 按弧長與縱向座標重新展開銀殼內側弧面及頂緣 UV，消除開孔網格造成的波浪菱形接縫扭曲，並增加跨幅深淺風化色差（改善 29.jpg 銀殼過於乾淨問題） | 6→8 | 複核者確認已修正 |
+| 天台三組共六片弧形金屬側翼顏色 | 金屬 | [2020-12](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_Park_Aerial_view_202012.jpg) | 夾於三座玻璃中庭兩側的六片弧形金屬側翼為亮銀白色鋁板，與主屋頂外殼同屬淺亮銀色並具清晰縱向接縫 | 六片弧形側翼呈明顯深炭灰色（02-r6.jpg、view-park.png），與周邊亮銀主殼反差過重 | 一般 | 將六片弧形金屬側翼改為與主屋頂外殼協調的亮銀白鋁板材質，保留清晰縱向接縫 | 6→7 | 複核者確認已修正 |
+| 東北 3 米近景鐵絲網、機房門洞與天台中庭樓梯井 | 走近看 | [2014-11-01](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_east_side.JPG) | 細密銀灰菱形鐵絲網圍欄，後方立面為帶框內凹金屬門；天台中庭樓梯井為深炭灰鋼構配煙燻玻璃幕牆及玻璃欄杆（見 11.jpg） | 東北 3 米近景（eye-near-r6.jpg 89°）鐵絲網格線模糊粗厚，後方門洞僅為無框純黑片；中庭樓梯井（11-r6.jpg）呈亮米白封閉方井且上層樓梯扶手銜接顯得鬆散 | 一般 | 提高鐵絲網貼圖銳利度與細絲質感，為東北地面機房門補加門框與內凹門扇細節，並將天台中庭樓梯井內壁及樓梯欄杆改為深炭灰鋼構配煙燻玻璃（對照 11.jpg） | 6→7 | 複核者確認已修正 |
 
 ### 招牌和文字
 
@@ -160,6 +172,18 @@
 | 啟德郵輪碼頭公園 | 照片讀得到 | [2013-11-05](https://commons.wikimedia.org/wiki/File:HK_%E5%95%9F%E5%BE%B7%E9%83%B5%E8%BC%AA%E7%A2%BC%E9%A0%AD_Kai_Tak_Cruise_Terminal_Park_roof_map_sign_LCSD_Nov-2013_floorplan.JPG) |
 | Kai Tak Cruise Terminal Park | 照片讀得到 | [2013-11-05](https://commons.wikimedia.org/wiki/File:HK_%E5%95%9F%E5%BE%B7%E9%83%B5%E8%BC%AA%E7%A2%BC%E9%A0%AD_Kai_Tak_Cruise_Terminal_Park_roof_map_sign_LCSD_Nov-2013_floorplan.JPG) |
 
+### 量色
+
+| 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
+|---|---|---|---|---|---|
+| 屋頂銀殼 | [2014-06-28](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_in_June_2014.jpg) | #8c7f7f | #908d88 | 大：太乾淨：大片深淺起伏 4.2，照片 13.5，缺污漬、水痕或修補的色差 | 29.jpg 為黃昏低角夕陽斜射，銀鋁殼反射暖橙餘暉；模型為白天正光，呈中性銀灰色。 |
+| 東南端深色玻璃 | [2014-06-28](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_in_June_2014.jpg) | #1b1d1d | #465053 | 大：太亮：亮度 33，照片 11（先確認兩邊同是受光面或同是陰影） | 29.jpg 攝於日落背光陰影，東南端玻璃極暗；模型為日間受光，深色玻璃幕牆映出維港天光與銀灰豎框。 |
+| 東面藍灰金屬板 | [2014-11-01](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_east_side.JPG) | #7395b4 | #5f83a3 | 接近 | — |
+| 東北空地舊混凝土 | [2014-11-01](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_east_side.JPG) | #acadbf | #bdc4cb | 接近 | — |
+| 天台中央草坪 | [2016-06-27](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_Park_Event_Lawn_2016.jpg) | #7d9d4b | #94af63 | 接近 | — |
+| 二樓走廊內牆 | [2016-06-27](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_Level_2_outside_access_201606.jpg) | #a4a19b | #9c9c98 | 接近 | — |
+| 二樓走廊地磚 | [2016-06-27](https://commons.wikimedia.org/wiki/File:Kai_Tak_Cruise_Terminal_Level_2_outside_access_201606.jpg) | #454950 | #46484c | 接近 | — |
+
 ## 空間抽查
 
 | 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
@@ -173,13 +197,13 @@
 
 ## 現況
 
-- 已核對方向與部位：西南維港主泊位立面與 5 座淺灰伸縮登船橋、架空樁柱岸壁、東南大幅上揚銀鋁拱鼻與開敞升旗廣場（2 支掛旗旗桿）、VTS 蛋形雷達塔（通透護欄＋微波碟）、東北觀塘側深凹兩層車道通廊與舊跑道陸地、西北承豐道迴旋處車道入口、密肋混凝土頂板旅遊巴落客區與 3D 立體常設雙語招牌、二樓開敞圓角三角拱廊與登船大堂 B 白色弧肋內景、天台 2.3 公頃啟德郵輪碼頭公園全區（六座流線銀鋁側翼、四座開洞下沉式百葉玻璃中庭、水園 X 橋、開闊中央草坪、柔緩斜坡舞台台階、公園／嬉水廣場、槍灰鋼構花棚與闊葉／斑葉／紫紅植栽）、黃昏藍紫洗牆夜間燈光，以及地圖遠近切換與點擊拾取。
-- 仍為近似或未核實：無官方施工剖面詳圖，各層淨高及登船橋伸縮斜廊細部由法定 35 mPD 規劃限高、Z18 航拍與實景照片比例推算；二樓室內候船大堂 B 已補建白色弧肋、深藍百葉天花、水磨石地坪與候船椅排，不含出入境櫃檯細部；未於實體手機測試（僅以 390×844 無頭模擬驗證）。
-- 本機檢查結果（Round 5 — 精修第 4 輪獨立盲審最後 5 項細目，Blender 5.2.6 LTS、Node 22.24.0、Microsoft Edge 無頭瀏覽器）：
-  - `npm run hybrid -- kaitak-cruise --rebuild` 通過，5 項 Blender 腳本位元組一致重建（含厚深管狀西北大拱環 `nw_prow_loop.py`，零 `__pycache__`），地圖近景與單體均為 `ktctSeProwArch` × 1、`ktctNwProwLoop` × 1、`ktctRadarTower` × 1、`ktctFacadeRibBay` × 78、`ktctBoardingGangway` × 5（合計 86 實例），遠景零洩漏。
-  - `npm run budget -- kaitak-cruise` 通過：遠景 11,202 三角面、40 draw calls、82 KB（上限 200,000 / 150 / 100 KB），近景 567,067 三角面（低於 600,000 建議上限）。
-  - `npm run detail -- kaitak-cruise` 通過：0.0% 小密件、2.4% 大面單色；`npm run terrain -- kaitak-cruise` 通過（0 / 0）；`npm run scope -- origin/main` 通過（Shared: 0）；`npm run links -- kaitak-cruise` 通過（0 dead）；`node --test tools/fonts.test.mjs` 通過（6/6）。
-  - 第 5 輪 5 項精修要點已全數通過獨立盲審終審（**12/12 項目全數合格、29/29 項差異全數確認修正、0 未結項、8/8 標牌全數核實**）：1）移除 33.jpg 步道右側前景高大喬木以還原雷達塔通透視廊，右側改密植低矮修剪綠籬貼緊路緣，左側補全連續白石路緣與綠地收口並收回花葉枝條（`33-r5.jpg`）；2）夜間幕牆貼圖補上分區明暗、熄燈開間與室內天花燈條，收斂東南端亮度並將藍紫洗牆收緊至頂緣弧脊（`view-night.png`）；3）承豐道入口前庭改用細顆粒深灰瀝青（消除大塊方格拼縫，`05-r5.jpg`、`view-entrance.png`）；4）單體觀景器東南端東北側道路與行人道提前平滑淡出，消除平直深邊截斷（`29-r5.jpg`、`view-prow.png`）；5）調低東北下層內凹管狀廊樑與方柱反照率以融入遠景陰影（`36-r5.jpg`）。
+- 已核對方向與部位：西南維港主泊位立面與 5 座淺灰伸縮登船橋、架空樁柱岸壁、東南大幅上揚銀鋁拱鼻、深藍灰反光幕牆（連中層淺銀腰帶、頂部淺灰女兒牆與玻璃欄杆）及開敞升旗廣場（2 支掛旗旗桿）、VTS 蛋形雷達塔（通透護欄＋微波碟）、東北觀塘側深凹兩層車道通廊、銳利細密菱形鐵絲網與帶框機房雙開門及舊跑道荒地植栽、西北承豐道迴旋處深炭灰實牆夾雙道淺灰腰帶主入口、實撐連續玻璃雨棚外置扶手梯、開敞柱列右側車道與粗獷混凝土外露風管旅遊巴落客區、二樓開敞圓角三角拱廊與登船大堂 B 雙跨高拱天窗及弧形椅排內景、天台 2.3 公頃啟德郵輪碼頭公園全區（六座亮銀白弧形側翼、四座深炭灰煙燻玻璃下沉式採光中庭、水園 X 橋、開闊中央草坪、柔緩斜坡舞台台階、公園／嬉水廣場、槍灰鋼構花棚與高挑樹冠／多層灌叢）、黃昏藍紫洗牆與東南幕牆暖光夜景，以及地圖遠近切換與點擊拾取。
+- 仍為近似或未核實：無官方施工剖面詳圖，各層淨高及登船橋伸縮斜廊細部由法定 35 mPD 規劃限高、Z18 航拍與實景照片比例推算；二樓室內候船大堂 B 已重構雙跨高拱預製肋拱、細密柔藍格柵漫射天窗、拉絲銀鋁環縫中央圓筒風管、拋光深炭灰走道與花崗石斑點磚縫候船地台、弧背帶扶手銀架候船椅排與遠端登船閘口島台，不含出入境查驗櫃檯細部；未於實體手機測試（僅以 390×844 無頭模擬驗證）。
+- 本機檢查結果（Round 9 — 已通過第 9 輪獨立盲測 **12/12 全項合格**、`likeness: 4`、0 嚴重／0 一般差異；Blender 5.2.6 LTS、Node 22.24.0、Microsoft Edge 無頭瀏覽器）：
+  - `npm run hybrid -- kaitak-cruise --rebuild` 通過，5 項 Blender 腳本位元組一致重建（含第 8 輪重寫之純圓柱等 `v` 上部屋脊弧肩 `facade_rib_bay.py`，零 `__pycache__`），地圖近景與單體均為 `ktctSeProwArch` × 1、`ktctNwProwLoop` × 1、`ktctRadarTower` × 1、`ktctFacadeRibBay` × 78、`ktctBoardingGangway` × 5（合計 86 實例），遠景零洩漏。
+  - `npm run budget -- kaitak-cruise` 通過：遠景 11,798 三角面、44 draw calls、99 KB（上限 200,000 / 150 / 100 KB），近景 596,487 三角面（`ok`，低於 600,000 建議上限）。
+  - `npm run site -- kaitak-cruise` 通過（`holes 0 / floating 0 / slits 0 / no floor 0 / bare foot 0%`）；`npm run flicker -- kaitak-cruise` 通過（`沒有疊面`）；`npm run gaps -- kaitak-cruise` 通過（`0 cracks from 70 places`）；`npm run detail -- kaitak-cruise` 通過（0.0% 小密件、2.0% 大面單色、34% 共用舊化）；`npm run terrain -- kaitak-cruise` 通過（0 / 0）；`npm run scope -- origin/main` 通過（Shared: 0）；`npm run links -- kaitak-cruise` 通過（0 dead）；`node --test tools/fonts.test.mjs` 通過（6/6）；7 組 `--look` 量色零未說明大差。
+  - 第 6–9 輪已全數通過獨立盲審 **12/12 全項合格**（`likeness: 4`、`#30–#32` 與 `#34–#37` 全數確認修正，`#33` 降級為 `minor` 毋須再開一輪）：第 9 輪精修 `#33`（`17-r9.jpg`）將候船大堂改為高聳雙跨弧形肋拱天花（最高 17.80 米，安全低於天台底板 17.88 米零穿出），左端實接玻璃幕牆連續過樑與結構直柱、中段實接中央縱向大樑；細化柔化天窗鋼藍格柵與漫射採光並補上肋邊天窗帶與拉絲銀鋁環縫中央圓筒風管連吊桿；右側淺灰紫麻石地台補上花崗石顆粒與石磚分縫，左側深炭灰拋光走道收窄並提亮日光倒影；前景候船椅升級為微弧雙段銀背靠殼、深棕座墊、弧形銀鋁扶手與外撇 Y 字銀腳（`budget` 維持 596,487 `ok`）。
 
 ## 學到甚麼
 

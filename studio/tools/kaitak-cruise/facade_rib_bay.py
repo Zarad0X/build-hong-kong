@@ -91,20 +91,39 @@ def build_rounded_triangle_loop():
 inner_uv = build_rounded_triangle_loop()
 N_ANG = len(inner_uv)
 
-# Map each inner point radially from centroid (0, 0.20) to outer bay rectangle u in [-1, 1], v in [0, 1]
+# Map each inner point radially from centroid (0, 0.20) to lower bay rectangle u in [-1, 1], v in [0, V_SPLIT],
+# snapping the 4 exact corners so adjacent bays meet watertight with zero corner notches!
+V_SPLIT = 0.52
 outer_uv = []
 uc, vc = 0.0, 0.20
 for (u0, v0) in inner_uv:
     du = u0 - uc
     dv = v0 - vc
     tx = ((1.0 - uc) / du) if du > 1e-6 else (((-1.0 - uc) / du) if du < -1e-6 else 1e9)
-    ty = ((1.0 - vc) / dv) if dv > 1e-6 else (((0.0 - vc) / dv) if dv < -1e-6 else 1e9)
+    ty = ((V_SPLIT - vc) / dv) if dv > 1e-6 else (((0.0 - vc) / dv) if dv < -1e-6 else 1e9)
     d = min(tx, ty)
     u1 = max(-1.0, min(1.0, uc + du * d))
-    v1 = max(0.0, min(1.0, vc + dv * d))
-    outer_uv.append((u1, v1))
+    v1 = max(0.0, min(V_SPLIT, vc + dv * d))
+    outer_uv.append([u1, v1])
 
-N_RAD = 5
+# Snap the nearest ray to each of the 4 lower-rectangle corners so the boundary is 100% exact [-1,1] x [0,V_SPLIT]
+for (cu, cv) in [(1.0, 0.0), (1.0, V_SPLIT), (-1.0, V_SPLIT), (-1.0, 0.0)]:
+    best_ia = min(range(N_ANG), key=lambda i: (outer_uv[i][0] - cu) ** 2 + ((outer_uv[i][1] - cv) / V_SPLIT) ** 2)
+    outer_uv[best_ia] = [cu, cv]
+
+# Identify contiguous top-edge indices along v == V_SPLIT ordered from u = +1.0 to u = -1.0
+i_tr = next(i for i, (u, v) in enumerate(outer_uv) if abs(u - 1.0) < 1e-6 and abs(v - V_SPLIT) < 1e-6)
+i_tl = next(i for i, (u, v) in enumerate(outer_uv) if abs(u + 1.0) < 1e-6 and abs(v - V_SPLIT) < 1e-6)
+top_idxs = []
+idx_cur = i_tr
+while True:
+    top_idxs.append(idx_cur)
+    if idx_cur == i_tl:
+        break
+    idx_cur = (idx_cur + 1) % N_ANG
+top_edge_set = {(top_idxs[k], top_idxs[k + 1]) for k in range(len(top_idxs) - 1)}
+
+N_RAD = 3
 out_rings = []
 in_rings = []
 for ir in range(N_RAD + 1):
@@ -129,6 +148,31 @@ for ir in range(N_RAD):
         ian = (ia + 1) % N_ANG
         bm.faces.new((out_rings[ir][ia], out_rings[ir+1][ia], out_rings[ir+1][ian], out_rings[ir][ian]))
         bm.faces.new((in_rings[ir][ia], in_rings[ir][ian], in_rings[ir+1][ian], in_rings[ir+1][ia]))
+
+# Pure cylindrical constant-v upper curved roof shoulder (v in [V_SPLIT .. 1.00]):
+# ZERO diagonal valleys, ZERO bay-boundary chord sag, razor-straight aluminum panel seams!
+N_TOP = 6
+top_out_rings = [[out_rings[N_RAD][ia] for ia in top_idxs]]
+top_in_rings = [[in_rings[N_RAD][ia] for ia in top_idxs]]
+for it in range(1, N_TOP + 1):
+    v = V_SPLIT + (1.0 - V_SPLIT) * (it / N_TOP)
+    o_row, i_row = [], []
+    for ia in top_idxs:
+        u = outer_uv[ia][0]
+        p, nrm = surf_pt(u, v)
+        th = THICK * (0.76 + 0.24 * math.sin(max(0.05, min(0.95, v)) * math.pi))
+        po = p + nrm * (th * 0.5)
+        pi = p - nrm * (th * 0.5)
+        o_row.append(bm.verts.new(to_bl(po.x, po.y, po.z)))
+        i_row.append(bm.verts.new(to_bl(pi.x, pi.y, pi.z)))
+    top_out_rings.append(o_row)
+    top_in_rings.append(i_row)
+
+M_TOP = len(top_idxs)
+for it in range(N_TOP):
+    for k in range(M_TOP - 1):
+        bm.faces.new((top_out_rings[it][k], top_out_rings[it+1][k], top_out_rings[it+1][k+1], top_out_rings[it][k+1]))
+        bm.faces.new((top_in_rings[it][k], top_in_rings[it][k+1], top_in_rings[it+1][k+1], top_in_rings[it+1][k]))
 
 # Silky 6-step rounded reveal lip around the rounded-triangle opening (32.jpg!)
 N_BEV = 6
@@ -156,10 +200,17 @@ for ib in range(N_BEV):
         ian = (ia + 1) % N_ANG
         bm.faces.new((bev_rings[ib][ia], bev_rings[ib][ian], bev_rings[ib+1][ian], bev_rings[ib+1][ia]))
 
-# Close outer rectangle rim cleanly
+# Close outer bay perimeter rim cleanly (lower sides + bottom, upper left/right sides, and top v=1 rim)
 for ia in range(N_ANG):
     ian = (ia + 1) % N_ANG
+    if (ia, ian) in top_edge_set:
+        continue
     bm.faces.new((out_rings[N_RAD][ia], in_rings[N_RAD][ia], in_rings[N_RAD][ian], out_rings[N_RAD][ian]))
+for it in range(N_TOP):
+    bm.faces.new((top_out_rings[it][0], top_in_rings[it][0], top_in_rings[it+1][0], top_out_rings[it+1][0]))
+    bm.faces.new((top_out_rings[it][-1], top_out_rings[it+1][-1], top_in_rings[it+1][-1], top_in_rings[it][-1]))
+for k in range(M_TOP - 1):
+    bm.faces.new((top_out_rings[N_TOP][k], top_in_rings[N_TOP][k], top_in_rings[N_TOP][k+1], top_out_rings[N_TOP][k+1]))
 
 # Sleek rounded aluminum roof coping bullnose tube along top edge (v=1, z=-12.6, y=10.6)
 R_TUBE = 0.32

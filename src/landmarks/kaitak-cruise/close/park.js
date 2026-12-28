@@ -13,7 +13,7 @@
 //      clear low sea balustrade looking straight through soaring SE prow arch (08.jpg, 29.jpg, 37.jpg!)
 // ALL rooftop geometry & greenery sit inside roof / parkGarden (never in scenery -> terrain 0/0!).
 window.buildKaitakCruisePark = function(ctx, helpers) {
-  const { T, hk, groups, mats, consts } = ctx;
+  const { T, hk, detail, groups, mats, consts } = ctx;
   const { roof, parkGarden } = groups;
   const {
     darkPodiumMat, darkTrimMat, corniceSilverMat, orangeAccentMat,
@@ -259,8 +259,8 @@ window.buildKaitakCruisePark = function(ctx, helpers) {
     }
   }
   // Smooth flush cream-stone walkway edge kerb running CONTINUOUSLY from left foreground (x=10) through amphitheatre edge (x=72) (exact 33.jpg left!)
-  // Fill continuous olive-green garden turf directly behind the west approach kerb so granite paving stays strictly on the walkway side!
-  makePlanMesh([[9.5, Z_MID + 9.5], [33.5, Z_MID + 10.5], [32.2, Z_MID + 15.6], [9.5, Z_MID + 14.8]], Y_ROOF + 0.02, 0.22, lawnMat, parkGarden);
+  // Fill continuous olive-green garden turf directly behind & cleanly below the west approach kerb (zero overlap with leadCurb -> zero flicker!)
+  makePlanMesh([[9.5, Z_MID + 9.5], [33.5, Z_MID + 10.5], [32.0, Z_MID + 15.38], [9.5, Z_MID + 14.58]], Y_ROOF + 0.02, 0.15, lawnMat, parkGarden);
   for (let i = 0; i < 10; i++) {
     const f0 = i / 10, f1 = (i + 1) / 10;
     const x0 = 10.0 + f0 * 21.7, x1 = 10.0 + f1 * 21.7;
@@ -286,10 +286,15 @@ window.buildKaitakCruisePark = function(ctx, helpers) {
   }
 
   // =========================================================================
-  // 4. COURT C: PARK PLAZA & RAIN PLAZA (x=+142..+250, 02.jpg upper!)
+  // 4. COURT C: PARK PLAZA, RAIN PLAZA & FLANKING PLANTED GARDEN BEDS (x=+142..+250, 02.jpg upper!)
   // =========================================================================
   makePlanMesh(lenticularPts(196.5, Z_MID, 46.5, 14.0, 28), Y_ROOF, 0.22, stoneCurbMat, roof);
   makePlanMesh(lenticularPts(196.5, Z_MID, 45.6, 13.2, 28), Y_ROOF + 0.04, 0.22, parkPaveMat, roof);
+  // Lush curved green garden beds flanking Rain Plaza on west & east sides of Court C (breaks up bare concrete in 02.jpg aerial!)
+  for (const bx of [166.5, 226.5]) {
+    makePlanMesh(lenticularPts(bx, Z_MID, 15.8, 10.6, 22), Y_ROOF + 0.24, 0.26, stoneCurbMat, roof);
+    makePlanMesh(lenticularPts(bx, Z_MID, 15.1, 9.9, 22), Y_ROOF + 0.28, 0.26, lawnMat, parkGarden);
+  }
   const rainCurb = new T.Mesh(new T.BoxGeometry(22.4, 0.30, 15.2), stoneCurbMat);
   rainCurb.position.set(196.5, Y_ROOF + 0.20, Z_MID);
   const rainPool = new T.Mesh(new T.BoxGeometry(21.2, 0.18, 14.0), waterPoolMat);
@@ -419,55 +424,58 @@ window.buildKaitakCruisePark = function(ctx, helpers) {
   //    GLASS ESCALATORS, CROSS-BRACED LIFT SHAFTS & GLAZED SERVICE PAVILIONS (06/09/10/11/12/35.jpg!)
   // =========================================================================
   const frostedGlassMat = new T.MeshStandardMaterial({
-    color: 0xb6ccd4, roughness: 0.22, metalness: 0.14, transparent: true, opacity: 0.62, side: T.DoubleSide,
+    color: 0x7da2b0, roughness: 0.18, metalness: 0.18, transparent: true, opacity: 0.68, side: T.DoubleSide,
   });
   const wellCorridorTex = hk.canvas(512, 256, (c, w, h) => {
-    // Illuminated lower-level L2 corridor curtain walls visible inside sunken atrium well (11.jpg!)
-    c.fillStyle = "#3a4248";
+    // Dark charcoal steel framing + deep smoked blue-grey reflective curtain glass inside sunken atrium well (exact 11.jpg!)
+    c.fillStyle = "#1b242c";
     c.fillRect(0, 0, w, h);
-    // Warm-lit lower glazed corridor lobby bays
-    for (let x = 8; x < w; x += 64) {
-      const g = c.createLinearGradient(0, 32, 0, h - 18);
-      g.addColorStop(0.0, "#d4c8ae");
-      g.addColorStop(0.35, "#8a989e");
-      g.addColorStop(0.75, "#5c6870");
-      g.addColorStop(1.0, "#464e54");
+    // Deep smoked reflective blue-grey curtain glass bays with subtle warm lower concourse glow
+    for (let x = 6; x < w; x += 64) {
+      const g = c.createLinearGradient(0, 26, 0, h - 16);
+      g.addColorStop(0.0, "#243540");
+      g.addColorStop(0.45, "#2f4450");
+      g.addColorStop(0.75, "#1f2e36");
+      g.addColorStop(1.0, "#3a3832");
       c.fillStyle = g;
-      c.fillRect(x, 28, 56, h - 42);
-      // Warm interior lobby ceiling light strip
-      c.fillStyle = "#fff1cc";
-      c.fillRect(x + 8, 38, 40, 6);
+      c.fillRect(x, 24, 52, h - 38);
+      // Subtle diagonal sky reflection sheen on smoked glass panes
+      c.fillStyle = "rgba(148,186,204,0.14)";
+      c.fillRect(x + 4, 28, 22, h - 98);
+      // Subtle recessed warm interior lobby ceiling light deep behind lower glazing
+      c.fillStyle = "rgba(255,222,158,0.45)";
+      c.fillRect(x + 12, Math.round(h * 0.56), 28, 5);
     }
-    // Dark structural slab fascia & gunmetal mullions (11.jpg!)
-    c.fillStyle = "#485058";
+    // Bold dark-charcoal structural steel floor fascia bands & vertical curtain-wall mullions (11.jpg!)
+    c.fillStyle = "#363e46";
     c.fillRect(0, 0, w, 24);
     c.fillRect(0, h - 16, w, 16);
-    c.fillRect(0, Math.round(h * 0.48), w, 12);
-    for (let x = 0; x <= w; x += 64) c.fillRect(x - 3, 0, 6, h);
+    c.fillRect(0, Math.round(h * 0.46), w, 14);
+    for (let x = 0; x <= w; x += 64) c.fillRect(x - 4, 0, 8, h);
   });
   wellCorridorTex.wrapS = wellCorridorTex.wrapT = T.RepeatWrapping;
   wellCorridorTex.repeat.set(2, 1);
   const wellWallMat = new T.MeshStandardMaterial({
     color: 0xffffff,
     map: wellCorridorTex,
-    emissive: new T.Color(0xffe0a8),
-    emissiveIntensity: 0.22,
-    roughness: 0.34,
-    metalness: 0.22,
+    emissive: new T.Color(0x283842),
+    emissiveIntensity: 0.14,
+    roughness: 0.24,
+    metalness: 0.36,
   });
   const wellFloorTex = hk.canvas(256, 256, (c, w, h) => {
-    // Warm light-beige/grey terrazzo lower concourse floor (11.jpg bottom-right!)
-    c.fillStyle = "#c2bab0";
+    // Muted warm weathered concrete/terrazzo lower concourse floor (11.jpg bottom-right!)
+    c.fillStyle = "#9c9488";
     c.fillRect(0, 0, w, h);
     const r = hk.rng(1111);
     for (let y = 0; y < h; y += 32) {
       for (let x = 0; x < w; x += 32) {
         const d = Math.floor((r() - 0.5) * 14);
-        c.fillStyle = `rgb(${194 + d},${186 + d},${174 + d})`;
+        c.fillStyle = `rgb(${156 + d},${148 + d},${136 + d})`;
         c.fillRect(x + 1, y + 1, 30, 30);
       }
     }
-    c.strokeStyle = "rgba(88,82,74,0.34)";
+    c.strokeStyle = "rgba(62,58,52,0.40)";
     c.lineWidth = 2;
     for (let i = 0; i <= w; i += 32) {
       c.beginPath(); c.moveTo(i, 0); c.lineTo(i, h); c.stroke();
@@ -477,11 +485,12 @@ window.buildKaitakCruisePark = function(ctx, helpers) {
   wellFloorTex.wrapS = wellFloorTex.wrapT = T.RepeatWrapping;
   wellFloorTex.repeat.set(4, 3);
   const wellFloorMat = new T.MeshStandardMaterial({
-    color: 0xffffff, map: wellFloorTex, emissive: new T.Color(0xffe4b8), emissiveIntensity: 0.26, roughness: 0.52,
+    color: 0xffffff, map: wellFloorTex, emissive: new T.Color(0xffdfa8), emissiveIntensity: 0.10, roughness: 0.62,
   });
-  const liftDoorMat = new T.MeshStandardMaterial({ color: 0xc2c8ce, roughness: 0.26, metalness: 0.65 });
+  const liftDoorMat = new T.MeshStandardMaterial({ color: 0x9aa4ac, roughness: 0.28, metalness: 0.62 });
   const rubberHandrailMat = new T.MeshStandardMaterial({ color: 0x1c2024, roughness: 0.55, metalness: 0.15 });
-  const stairTreadMat = new T.MeshStandardMaterial({ color: 0x9aa0a6, roughness: 0.68, metalness: 0.22 });
+  const stairTreadMat = new T.MeshStandardMaterial({ color: 0x464e56, roughness: 0.64, metalness: 0.30 });
+  const stairSteelMat = new T.MeshStandardMaterial({ color: 0x3b434b, roughness: 0.40, metalness: 0.48 });
   const pavInteriorMat = new T.MeshStandardMaterial({
     color: 0xe6dfd0, emissive: new T.Color(0xffe4b0), emissiveIntensity: 0.42, roughness: 0.65,
   });
@@ -525,23 +534,27 @@ window.buildKaitakCruisePark = function(ctx, helpers) {
     const slope = Math.atan2(dy, dx);
     const mx = (xTop + xBot) * 0.5, my = (yTop + yBot) * 0.5;
 
-    // Continuous solid stair soffit slab + twin gunmetal side stringer beams (ZERO floating gaps!)
-    const soffit = new T.Mesh(new T.BoxGeometry(diag + 0.2, 0.32, width), steelPostMat);
+    // Continuous solid dark charcoal steel stair soffit + twin side stringer beams (exact 11.jpg!)
+    const soffit = new T.Mesh(new T.BoxGeometry(diag + 0.2, 0.32, width), stairSteelMat);
     soffit.position.set(mx, my - 0.22, zCenter);
     soffit.rotation.z = slope;
     roof.add(soffit);
     for (const sz of [-width * 0.5, width * 0.5]) {
-      const stringer = new T.Mesh(new T.BoxGeometry(diag + 0.25, 0.44, 0.14), steelPostMat);
+      const stringer = new T.Mesh(new T.BoxGeometry(diag + 0.25, 0.44, 0.14), stairSteelMat);
       stringer.position.set(mx, my - 0.10, zCenter + sz);
       stringer.rotation.z = slope;
-      // Frosted-glass balustrade & brushed-stainless top handrail flush with flight slope (stays cleanly inside well!)
-      const glass = new T.Mesh(new T.BoxGeometry(diag, 0.92, 0.05), frostedGlassMat);
-      glass.position.set(mx, my + 0.54, zCenter + sz);
+      // Cool blue-grey frosted-glass balustrade & crisp dark-steel framed handrail with grounded top/bottom newel posts (11.jpg!)
+      const glass = new T.Mesh(new T.BoxGeometry(diag, 0.94, 0.05), frostedGlassMat);
+      glass.position.set(mx, my + 0.56, zCenter + sz);
       glass.rotation.z = slope;
-      const rail = new T.Mesh(new T.BoxGeometry(diag + 0.1, 0.07, 0.09), corniceSilverMat);
-      rail.position.set(mx, my + 1.02, zCenter + sz);
+      const rail = new T.Mesh(new T.BoxGeometry(diag + 0.12, 0.08, 0.10), stairSteelMat);
+      rail.position.set(mx, my + 1.04, zCenter + sz);
       rail.rotation.z = slope;
-      roof.add(stringer, glass, rail);
+      const topPost = new T.Mesh(new T.BoxGeometry(0.10, 1.12, 0.10), stairSteelMat);
+      topPost.position.set(xTop, yTop + 0.56, zCenter + sz);
+      const botPost = new T.Mesh(new T.BoxGeometry(0.10, 1.12, 0.10), stairSteelMat);
+      botPost.position.set(xBot, yBot + 0.56, zCenter + sz);
+      roof.add(stringer, glass, rail, topPost, botPost);
     }
     // Solid closed treads + risers resting cleanly atop the continuous soffit slab!
     const stepW = horiz / nSteps;
@@ -565,10 +578,11 @@ window.buildKaitakCruisePark = function(ctx, helpers) {
     wf.position.set(ax, Y_L2 + 0.25, Z_MID);
     roof.add(wf);
     for (const sgn of [-1, 1]) {
-      const wSide = new T.Mesh(new T.BoxGeometry(wellW, 6.8, 0.26), wellWallMat);
-      wSide.position.set(ax, Y_L2 + 3.5, Z_MID + sgn * (wellD * 0.5 + 0.13));
-      const wEnd = new T.Mesh(new T.BoxGeometry(0.26, 6.8, wellD), wellWallMat);
-      wEnd.position.set(ax + sgn * (wellW * 0.5 + 0.13), Y_L2 + 3.5, Z_MID);
+      // Capped strictly below deckSegs bottom (17.88m) & shifted outside cut edge -> ZERO z-fighting with roof deck!
+      const wSide = new T.Mesh(new T.BoxGeometry(wellW, 6.08, 0.26), wellWallMat);
+      wSide.position.set(ax, Y_L2 + 3.16, Z_MID + sgn * (wellD * 0.5 + 0.18));
+      const wEnd = new T.Mesh(new T.BoxGeometry(0.26, 6.08, wellD), wellWallMat);
+      wEnd.position.set(ax + sgn * (wellW * 0.5 + 0.18), Y_L2 + 3.16, Z_MID);
       // Exposed gunmetal structural horizontal bridge tie-beam & grounded piers supporting it cleanly from below (11.jpg center!)
       const tieBeam = new T.Mesh(new T.BoxGeometry(wellW, 0.42, 0.36), steelPostMat);
       tieBeam.position.set(ax, Y_L2 + 4.95, Z_MID + sgn * 4.4);
@@ -583,43 +597,47 @@ window.buildKaitakCruisePark = function(ctx, helpers) {
     const yMid = (Y_ROOF + Y_L2 + 0.35) * 0.5; // 15.28m
     // Upper flight: roof entry (ax - 7.4, y = 18.6) -> mid-level landing (ax - 0.6, y = 15.28) along z = Z_MID - 3.2
     addGroundedStairFlight(ax - 7.4, Y_ROOF - 0.05, ax - 0.6, yMid, Z_MID - 3.2, 2.05, 11);
-    // Intermediate cantilevered steel & terrazzo landing deck + frosted glass U-guard (11.jpg center!)
-    const landDeck = new T.Mesh(new T.BoxGeometry(2.6, 0.36, 4.7), steelPostMat);
+    // Intermediate cantilevered dark-charcoal steel landing deck + framed blue-grey frosted glass U-guard (11.jpg center!)
+    const landDeck = new T.Mesh(new T.BoxGeometry(2.6, 0.36, 4.7), stairSteelMat);
     landDeck.position.set(ax + 0.7, yMid - 0.18, Z_MID - 2.0);
-    const landTop = new T.Mesh(new T.BoxGeometry(2.45, 0.06, 4.55), wellFloorMat);
+    const landTop = new T.Mesh(new T.BoxGeometry(2.45, 0.06, 4.55), stairTreadMat);
     landTop.position.set(ax + 0.7, yMid + 0.02, Z_MID - 2.0);
-    const landGlassE = new T.Mesh(new T.BoxGeometry(0.06, 1.02, 4.6), frostedGlassMat);
-    landGlassE.position.set(ax + 1.98, yMid + 0.52, Z_MID - 2.0);
-    const landRailE = new T.Mesh(new T.BoxGeometry(0.10, 0.08, 4.7), corniceSilverMat);
-    landRailE.position.set(ax + 1.98, yMid + 1.04, Z_MID - 2.0);
-    const landGlassS = new T.Mesh(new T.BoxGeometry(2.6, 1.02, 0.06), frostedGlassMat);
-    landGlassS.position.set(ax + 0.7, yMid + 0.52, Z_MID + 0.32);
+    const landGlassE = new T.Mesh(new T.BoxGeometry(0.06, 1.04, 4.6), frostedGlassMat);
+    landGlassE.position.set(ax + 1.98, yMid + 0.54, Z_MID - 2.0);
+    const landRailE = new T.Mesh(new T.BoxGeometry(0.10, 0.09, 4.72), stairSteelMat);
+    landRailE.position.set(ax + 1.98, yMid + 1.06, Z_MID - 2.0);
+    const landGlassS = new T.Mesh(new T.BoxGeometry(2.6, 1.04, 0.06), frostedGlassMat);
+    landGlassS.position.set(ax + 0.7, yMid + 0.54, Z_MID + 0.32);
+    const landRailS = new T.Mesh(new T.BoxGeometry(2.66, 0.09, 0.10), stairSteelMat);
+    landRailS.position.set(ax + 0.7, yMid + 1.06, Z_MID + 0.32);
     const landGlassN = landGlassS.clone();
     landGlassN.position.z = Z_MID - 4.32;
-    const landCol = new T.Mesh(new T.BoxGeometry(0.28, 3.6, 0.28), steelPostMat);
+    const landRailN = landRailS.clone();
+    landRailN.position.z = Z_MID - 4.32;
+    const landCol = new T.Mesh(new T.BoxGeometry(0.32, 3.6, 0.32), stairSteelMat);
     landCol.position.set(ax + 1.85, Y_L2 + 1.9, Z_MID - 2.0);
-    roof.add(landDeck, landTop, landGlassE, landRailE, landGlassS, landGlassN, landCol);
+    roof.add(landDeck, landTop, landGlassE, landRailE, landGlassS, landRailS, landGlassN, landRailN, landCol);
     // Lower flight: mid-landing (ax - 0.6, y = 15.28) -> L2 concourse floor (ax - 7.0, y = 11.98) along z = Z_MID - 0.8
     addGroundedStairFlight(ax - 0.6, yMid, ax - 7.0, Y_L2 + 0.38, Z_MID - 0.8, 2.05, 11);
 
-    // C. Clean Grounded Glass-Sided Escalator (z = Z_MID + 3.2, anchored smoothly with horizontal entry/exit plates — ZERO poking flaps!)
+    // C. Clean Grounded Dark-Steel Glass-Sided Escalator (z = Z_MID + 3.2, anchored smoothly with horizontal entry/exit plates!)
     const escXTop = ax + 5.8, escXBot = ax - 4.6;
     const escYTop = Y_ROOF - 0.02, escYBot = Y_L2 + 0.38;
     const escDx = escXBot - escXTop, escDy = escYBot - escYTop;
     const escDiag = Math.hypot(escDx, escDy);
     const escSlope = Math.atan2(escDy, escDx);
     const escMx = (escXTop + escXBot) * 0.5, escMy = (escYTop + escYBot) * 0.5;
-    // Brushed stainless steel escalator truss body + dark recessed step channel
-    const escTruss = new T.Mesh(new T.BoxGeometry(escDiag, 0.88, 1.85), corniceSilverMat);
-    escTruss.position.set(escMx, escMy - 0.44, Z_MID + 3.2);
+    // Dark charcoal steel escalator truss body + dark recessed step channel (matches 11.jpg!)
+    const escTruss = new T.Mesh(new T.BoxGeometry(escDiag, 0.84, 1.85), stairSteelMat);
+    escTruss.position.set(escMx, escMy - 0.48, Z_MID + 3.2);
     escTruss.rotation.z = escSlope;
-    const escSteps = new T.Mesh(new T.BoxGeometry(escDiag - 0.2, 0.14, 1.38), stairTreadMat);
-    escSteps.position.set(escMx, escMy + 0.02, Z_MID + 3.2);
+    const escSteps = new T.Mesh(new T.BoxGeometry(escDiag - 0.2, 0.10, 1.38), stairTreadMat);
+    escSteps.position.set(escMx, escMy + 0.12, Z_MID + 3.2);
     escSteps.rotation.z = escSlope;
     // Horizontal top & bottom comb landing plates seated cleanly flush with deck & lower floor!
-    const escTopPlate = new T.Mesh(new T.BoxGeometry(1.9, 0.36, 1.85), corniceSilverMat);
+    const escTopPlate = new T.Mesh(new T.BoxGeometry(1.9, 0.36, 1.85), stairSteelMat);
     escTopPlate.position.set(ax + 6.7, Y_ROOF - 0.18, Z_MID + 3.2);
-    const escBotPlate = new T.Mesh(new T.BoxGeometry(1.9, 0.36, 1.85), corniceSilverMat);
+    const escBotPlate = new T.Mesh(new T.BoxGeometry(1.9, 0.36, 1.85), stairSteelMat);
     escBotPlate.position.set(ax - 5.5, Y_L2 + 0.38, Z_MID + 3.2);
     roof.add(escTruss, escSteps, escTopPlate, escBotPlate);
     // Clean glass side balustrades + black rubber moving handrails strictly following escalator slope (capped at Y_ROOF + 0.92!)
@@ -940,240 +958,212 @@ window.buildKaitakCruisePark = function(ctx, helpers) {
   addInst(roof, new T.BoxGeometry(1, 1, 1), binGreenMat, parkBinList, false);
 
   // =========================================================================
-  // 9. LUSH BOTANICAL PLANTING VIA HK_PROPS.garden (02.jpg, 06.jpg, 33.jpg, 34.jpg!)
-  //    - ZERO spiky dead-brown grass clumps! Uses lush broadleaf "box" rosettes for rich green,
-  //      green-white variegated, and deep burgundy-plum Loropetalum shrub cushions!
-  //    - Denser tropical broadleaf tree canopies matching 02.jpg (2020-12)!
-  //    - Strictly inset inside planter beds & >= 2.5m clear of pergola beams (ZERO branch/leaf clipping!)
-  //    - All inside parkGarden (child of roof -> terrain 0/0, only 2 draw calls!)
+  // 9. LUSH BOTANICAL PLANTING: HK_PROPS.garden (tall slender bare-trunk trees) +
+  //    HK_PROPS.grove (wall-to-wall velvety purple Loropetalum, bright light-green & spiky striped variegated shrub beds!)
+  //    Verified against 02.jpg (2020-12 aerial), 34.jpg (2016-06 Event Lawn), 33.jpg (steps) & 06.jpg (walkway)!
+  //    - Tall slender tropical trees ("airy", "feather", "slim" — ZERO bulky dark "big" or brown "olive" balls!)
+  //      with clearly visible tall slender pale bare trunks (base 0.56..0.64) & narrow airy fresh sunlit green crowns!
+  //    - Wall-to-wall dense shrub beds via grove.cover + grove.shrubs filling NW corners, Water Garden island,
+  //      ALL 6 perimeter berms, Central Event Lawn borders, and Court C Park Plaza beds -> ZERO bare planter slabs!
   // =========================================================================
   const g = window.HK_PROPS.garden({ group: parkGarden, seed: "kaitak-cruise-rooftop-park" });
+  const gr = window.HK_PROPS.grove({ group: parkGarden, seed: "kaitak-cruise-park-shrubs" }, detail);
   const rng = hk.rng(20130612);
-  const treeKinds = ["olive", "big", "feather", "airy", "olive"];
+  const treeKinds = ["airy", "airy", "feather", "airy", "slim"];
   let treeIdx = 0;
 
-  function plantParkTree(x, y, z, h, spread) {
+  function plantParkTree(x, y, z, h, spread, baseOverride) {
     const kind = treeKinds[treeIdx++ % treeKinds.length];
     g.broadleaf(x, y, z, h, {
       kind,
-      spread: spread ?? h * (0.76 + rng() * 0.22),
-      base: 0.28 + rng() * 0.08,
-      stems: rng() > 0.65 ? 2 : 1,
-      seed: 1000 + treeIdx * 13,
+      spread: spread ?? h * (0.34 + rng() * 0.08),
+      base: baseOverride ?? (0.56 + rng() * 0.08),
+      stems: 1,
+      seed: 1000 + treeIdx * 17,
     });
   }
 
-  // Lush dense rounded waist-high broadleaf shrub mounds using "box" foliage cards (NO spiky brown grass!)
-  // Styles: "green" (emerald broadleaf), "lime" (bright fresh green), "variegated" (green-white foliage),
-  //         "burgundy" (rich deep plum-burgundy Loropetalum per 34.jpg!), "flowers" (white/blue blooming drift)
-  function plantMound(x, y, z, rx, rz, h, style = "green", seed = 1) {
-    const r = g.near("mound-" + seed);
-    if (style === "flowers") {
-      for (let i = 0; i < Math.max(4, Math.round(rx * 2.2)); i++) {
-        const a = r() * Math.PI * 2, d = Math.sqrt(r());
-        g.clump(x + Math.cos(a) * rx * d * 0.72, y, z + Math.sin(a) * rz * d * 0.72, i % 2 === 0 ? "white" : "blue", h * (0.78 + r() * 0.28), {
-          count: 3, wide: 1.25, tint: [1.04, 1.04, 1.08], seed: seed * 41 + i,
-        });
-      }
-      return;
-    }
-    const palette = {
-      green:      [0.82, 1.08, 0.74],
-      lime:       [1.06, 1.24, 0.74],
-      variegated: [2.05, 1.85, 2.35],  // bright silvery-cream & light-green variegated border foliage (33.jpg & 34.jpg!)
-      burgundy:   [2.25, 0.36, 1.85],  // rich luminous plum-burgundy Loropetalum cushion (紅繼木, 34.jpg!)
-    }[style] || [0.88, 1.08, 0.78];
-
-    // Dense plump multi-layer foliage dome (34-44 cards) so waist-high shrub banks read lush & continuous!
-    const nCards = Math.min(44, Math.max(20, Math.round(rx * rz * 7.8)));
-    for (let i = 0; i < nCards; i++) {
-      const a = r() * Math.PI * 2, d = Math.pow(r(), 0.58);
-      const px = Math.cos(a) * rx * 0.84 * d, pz = Math.sin(a) * rz * 0.84 * d;
-      const py = h * Math.sqrt(Math.max(0.06, 1 - d * d * 0.82)) * (0.65 + 0.42 * r());
-      const nrm = new T.Vector3(px / Math.max(0.3, rx), 0.74 + 0.48 * (1 - d), pz / Math.max(0.3, rz)).normalize();
-      const jit = new T.Vector3(r() - 0.5, r() - 0.5, r() - 0.5);
-      const face = nrm.clone().addScaledVector(jit, 0.82).normalize();
-      const up = new T.Vector3(r() - 0.5, 1.0, r() - 0.5).cross(face).normalize();
-      const k = (0.74 + 0.36 * (1 - d * 0.40)) * (0.88 + r() * 0.24);
-      const isWhiteAccent = (style === "variegated" && i % 4 === 0);
-      const col = isWhiteAccent ? [1.26 * k, 1.28 * k, 1.22 * k] : [palette[0] * k, palette[1] * k, palette[2] * k];
-      g.card(
-        new T.Vector3(x + px, y + py, z + pz), face, up,
-        0.64 + r() * 0.34, 0.64 + r() * 0.34, isWhiteAccent ? "white" : "box", nrm,
-        col, r
-      );
-    }
+  // Helper: map style names to authentic HK_PROPS.grove kinds & subtle photo-matched tints
+  // (deep velvety plum Loropetalum "purple", bright sunlit "light", spiky green-white "striped", lush "green")
+  const SHRUB_STYLE = {
+    burgundy:   { kind: "purple",  tint: [0.92, 0.84, 0.86] },
+    lime:       { kind: "light",   tint: [1.06, 1.10, 0.88] },
+    variegated: { kind: "striped", tint: [1.08, 1.08, 1.02] },
+    green:      { kind: "green",   tint: [0.96, 1.04, 0.88] },
+  };
+  function plantBank(pts, height, width, style, seed) {
+    const s = SHRUB_STYLE[style] || SHRUB_STYLE.green;
+    gr.shrubs(pts, { height, width, kind: s.kind, tint: s.tint, seed });
+  }
+  function plantCover(polyXZ, y, height, style, density, seed) {
+    const s = SHRUB_STYLE[style] || SHRUB_STYLE.green;
+    gr.cover(polyXZ, { y, height, kind: s.kind, density, tint: s.tint, seed });
   }
 
-  // A. Dense mature tropical tree groves & lush broadleaf understorey across all 3 Courts (02.jpg density, ZERO pergola clipping!)
+  // A. Dense tall slender tropical tree groves & wall-to-wall purple + bright light-green shrub beds across ALL 3 Courts (02.jpg!)
+  // Every plantCover sits >= 0.04m above underlying lawnMat top (soil at +0.055m > 0.025m flicker gap -> ZERO flicker!),
+  // and lean densities keep total close model cleanly below 600k triangles!
   let mSeed = 1;
   for (const [x0, x1] of courtSpans) {
     const isCentral = (x0 > -10 && x0 < 10);
-    for (let x = x0 + 6; x <= x1 - 6; x += 6.8) {
-      // NE lush canopy grove (safe > 3.2m outside pergola edge!)
-      plantParkTree(x + (rng() - 0.5) * 1.4, Y_ROOF + 0.50, Z_MID - 21.8 + (rng() - 0.5) * 0.8, 5.0 + rng() * 1.8, 4.3 + rng() * 1.2);
-      // SW canopy grove: keep ENTIRE Court B harbour-side walkway (33.jpg right!) 100% OPEN TO RADAR TOWER & HARBOUR VIEW (NO foreground tall trees!)
-      if (!isCentral) {
-        plantParkTree(x + (rng() - 0.5) * 1.4, Y_ROOF + 0.48, Z_MID + 21.6 + (rng() - 0.5) * 0.8, 4.6 + rng() * 1.8, 4.0 + rng() * 1.1);
-      } else if (x > 90) {
-        plantParkTree(x, Y_ROOF + 0.48, Z_MID + 21.6, 5.2 + rng() * 1.0, 4.2);
-      }
+    const cx = (x0 + x1) * 0.5;
+    const rx = (x1 - x0) * 0.44;
+    // NE berm lawnMat top = Y_ROOF + 0.56 -> cover y = Y_ROOF + 0.60 (soil at +0.615, gap=5.5cm!)
+    plantCover(lenticularPts(cx, Z_MID - 21.4, rx - 0.8, 3.4, 18, 0.72), Y_ROOF + 0.60, 0.64, "lime", 0.07, 10 + mSeed++);
+    plantBank([[x0 + 10, Y_ROOF + 0.56, Z_MID - 20.9], [cx - 14, Y_ROOF + 0.56, Z_MID - 21.0]], 1.18, 1.50, "burgundy", 20 + mSeed++);
+    plantBank([[cx - 10, Y_ROOF + 0.56, Z_MID - 21.2], [cx + 12, Y_ROOF + 0.56, Z_MID - 21.2]], 1.22, 1.50, "green", 30 + mSeed++);
+    plantBank([[cx + 16, Y_ROOF + 0.56, Z_MID - 21.0], [x1 - 10, Y_ROOF + 0.56, Z_MID - 20.9]], 1.15, 1.50, "burgundy", 40 + mSeed++);
+    for (let x = x0 + 9.0; x <= x1 - 9.0; x += 11.2) {
+      const hNe = 6.2 + rng() * 1.9;
+      plantParkTree(x + (rng() - 0.5) * 1.4, Y_ROOF + 0.56, Z_MID - 21.8 + (rng() - 0.5) * 0.7, hNe, hNe * (0.36 + rng() * 0.06), 0.58 + rng() * 0.06);
     }
 
-    // Continuous dense lush broadleaf shrub borders strictly INSIDE planter berms (zero spilling onto granite paths!)
-    for (let x = x0 + 5; x <= x1 - 5; x += 4.2) {
-      const styleNE = (mSeed % 4 === 0) ? "burgundy" : (mSeed % 4 === 1) ? "variegated" : (mSeed % 4 === 2) ? "green" : "lime";
-      plantMound(x, Y_ROOF + 0.50, Z_MID - 21.2, 2.3, 1.5, 1.08 + rng() * 0.28, styleNE, mSeed++);
-      if (!isCentral) {
-        const styleSW = (mSeed % 4 === 0) ? "burgundy" : (mSeed % 4 === 1) ? "variegated" : "green";
-        plantMound(x, Y_ROOF + 0.46, Z_MID + 21.2, 2.2, 1.2, 0.96 + rng() * 0.26, styleSW, mSeed++);
+    // SW berm lawnMat top = Y_ROOF + 0.52 -> cover y = Y_ROOF + 0.56 (soil at +0.575, gap=5.5cm!)
+    if (!isCentral) {
+      plantCover(lenticularPts(cx, Z_MID + 21.2, rx - 0.8, 3.1, 18, 0.72), Y_ROOF + 0.56, 0.58, "green", 0.07, 60 + mSeed++);
+      plantBank([[x0 + 10, Y_ROOF + 0.52, Z_MID + 20.8], [cx - 8, Y_ROOF + 0.52, Z_MID + 21.0]], 1.08, 1.50, "lime", 70 + mSeed++);
+      plantBank([[cx - 4, Y_ROOF + 0.52, Z_MID + 21.2], [x1 - 10, Y_ROOF + 0.52, Z_MID + 20.8]], 1.12, 1.50, "burgundy", 75 + mSeed++);
+      for (let x = x0 + 9.5; x <= x1 - 9.5; x += 11.6) {
+        const hSw = 6.0 + rng() * 1.8;
+        plantParkTree(x + (rng() - 0.5) * 1.4, Y_ROOF + 0.52, Z_MID + 21.6 + (rng() - 0.5) * 0.6, hSw, hSw * (0.36 + rng() * 0.06), 0.58 + rng() * 0.06);
       }
-      if (mSeed % 3 === 0) {
-        g.fern(x + 1.2, Y_ROOF + 0.50, Z_MID - 22.0, 0.92 + rng() * 0.30, { fronds: 8, seed: mSeed });
-      }
+    } else {
+      plantParkTree(97.0, Y_ROOF + 0.52, Z_MID + 21.6, 6.2, 2.4, 0.58);
     }
   }
 
-  // Lush continuous waist-high emerald + variegated planter hedge directly lining the NE covered walkway in 06.jpg!
-  // Raised granite planter curb + dense double-row broadleaf hedge filling the full bed width (x=80..105, z=Z_MID-19.6..-16.0)
+  // Lush continuous waist-high planter bed lining NE covered walkway in 06.jpg (lawnMat top = Y_ROOF + 0.36 -> cover y = Y_ROOF + 0.40!)
   makePlanMesh([[80.0, Z_MID - 19.6], [105.0, Z_MID - 19.6], [105.0, Z_MID - 16.0], [80.0, Z_MID - 16.0]], Y_ROOF, 0.32, stoneCurbMat, roof);
   makePlanMesh([[80.5, Z_MID - 19.2], [104.5, Z_MID - 19.2], [104.5, Z_MID - 16.4], [80.5, Z_MID - 16.4]], Y_ROOF + 0.04, 0.32, lawnMat, parkGarden);
-  for (let x = 81.5; x <= 104.0; x += 2.6) {
-    const idx = Math.round(x);
-    const stBack = (idx % 3 === 0) ? "variegated" : (idx % 3 === 1 ? "green" : "lime");
-    plantMound(x, Y_ROOF + 0.36, Z_MID - 18.2, 1.85, 1.25, 1.12, stBack, 820 + idx);
-    const stFront = (idx % 2 === 0) ? "lime" : "green";
-    plantMound(x + 0.8, Y_ROOF + 0.36, Z_MID - 16.9, 1.65, 0.95, 0.78, stFront, 860 + idx);
-  }
-  plantMound(93.0, Y_ROOF + 0.36, Z_MID - 18.5, 2.2, 1.1, 1.15, "burgundy", 888);
+  plantCover([[81.0, Z_MID - 19.0], [104.0, Z_MID - 19.0], [104.0, Z_MID - 16.7], [81.0, Z_MID - 16.7]], Y_ROOF + 0.40, 0.58, "lime", 0.16, 810);
+  plantBank([[81.5, Y_ROOF + 0.38, Z_MID - 18.3], [91.5, Y_ROOF + 0.38, Z_MID - 18.3]], 1.05, 1.45, "green", 820);
+  plantBank([[92.0, Y_ROOF + 0.38, Z_MID - 18.3], [96.5, Y_ROOF + 0.38, Z_MID - 18.3]], 1.12, 1.45, "burgundy", 825);
+  plantBank([[97.0, Y_ROOF + 0.38, Z_MID - 18.3], [103.5, Y_ROOF + 0.38, Z_MID - 18.3]], 1.02, 1.45, "lime", 830);
+  plantBank([[81.5, Y_ROOF + 0.38, Z_MID - 17.0], [103.5, Y_ROOF + 0.38, Z_MID - 17.0]], 0.72, 1.05, "variegated", 840);
 
-  // B. Court A (Water Garden) lush lenticular island botanical borders & fuller canopy trees (02.jpg!)
-  for (let i = 0; i < 24; i++) {
-    const a = (i / 24) * Math.PI * 2;
-    const ix = -93.5 + Math.cos(a) * 36.0;
-    const iz = Z_MID + Math.sin(a) * 10.8;
-    if (Math.abs(ix + 93.5) < 23 && Math.abs(iz - Z_MID) < 9.5) continue;
-    const st = i % 4 === 0 ? "burgundy" : i % 4 === 1 ? "variegated" : i % 4 === 2 ? "flowers" : "green";
-    plantMound(ix, Y_ROOF + 0.38, iz, 2.4, 1.4, 0.94, st, 400 + i);
-    if (i % 2 === 0) {
-      plantParkTree(ix, Y_ROOF + 0.38, iz, 4.4 + rng() * 1.4, 3.6);
-    }
-  }
-
-  // C. Court B (Central Event Lawn): DENSE 3-TIER MULTI-HEIGHT PLANTING WALLS matching 34.jpg (2016-06) & 01.jpg!
-  //    Tier 1 (0.50-0.85m): continuous lush variegated + emerald edging ribbon hugging grass directly (zero bare gaps!)
-  //    Tier 2 (1.25-1.85m): billowing waist-to-chest-high plum-burgundy (紅繼木) & bright broadleaf dome cushions
-  //    Tier 3 (4.2-7.4m):   dense staggered tropical broadleaf tree grove closing left pergola, right border & far curve!
-  for (let i = 0; i < 48; i++) {
-    const a = (i / 48) * Math.PI * 2;
-    const lx = 51.5 + Math.cos(a) * 43.2;
-    const lz = Z_MID - 0.8 + Math.sin(a) * 12.0;
-    if (lz > Z_MID + 7.2 && Math.abs(lx - 51.5) < 26) continue;
-    if (lx < 15.0) continue; // keep west meadow approach clean of stray scraps in 01.jpg!
-    const stMid = (i % 3 === 0) ? "burgundy" : (i % 3 === 1) ? "green" : "lime";
-    const stLow = (i % 2 === 0) ? "variegated" : "green";
-    // Tier 2: thick billowing mid-height cushion
-    plantMound(lx, Y_ROOF + 0.34, lz, 2.8, 1.75, 1.32 + (i % 3) * 0.18, stMid, 500 + i);
-    // Tier 1: low variegated/emerald front edging tucked cleanly inward beside grass
-    const inX = 51.5 + Math.cos(a) * 41.2;
-    const inZ = Z_MID - 0.8 + Math.sin(a) * 10.4;
-    plantMound(inX, Y_ROOF + 0.34, inZ, 2.2, 1.35, 0.68 + (i % 2) * 0.14, stLow, 520 + i);
-    // Tier 3: dense varied-height trees wrapping the entire NE & far SE curve of the Event Lawn (34.jpg backdrop!)
-    if ((i % 2 === 0 && lz < Z_MID - 5.0) || (lx > 78.0 && i % 2 === 0)) {
-      g.broadleaf(lx, Y_ROOF + 0.34, lz, 4.4 + (i % 4) * 0.85, {
-        kind: treeKinds[treeIdx++ % treeKinds.length],
-        spread: 3.6 + (i % 3) * 0.65,
-        base: 0.30,
-        stems: 1,
-        seed: 2500 + i * 19,
-      });
-    }
-  }
-
-  // SIGNATURE 34.jpg LEFT (NE) MULTI-TIER PLANTING WALL & TREE ALLEE (x=15.5..88, hugging NE pergola edge!)
-  for (let x = 15.5; x <= 86.0; x += 2.3) {
-    const t = Math.min(1.0, (x - 15.5) / 52.0);
-    const idx = Math.round(x * 10);
-    const zL = Z_MID - 5.0 - 5.6 * Math.sin(t * Math.PI * 0.68);
-    // Tier 1 (low foreground variegated & strappy green edging right at lawn border, h=0.62m)
-    plantMound(x, Y_ROOF + 0.34, zL + 1.35, 2.0, 1.35, 0.64 + (idx % 3) * 0.08, (idx % 3 === 0) ? "green" : "variegated", 545 + idx);
-    // Tier 2 (dense chest-high billowing broadleaf & plum-burgundy wall hiding lower pergola posts, h=1.35-1.65m!)
-    const stL2 = (x > 29 && x < 41) ? "burgundy" : (idx % 3 === 0 ? "lime" : (idx % 3 === 1 ? "variegated" : "green"));
-    plantMound(x + 0.5, Y_ROOF + 0.34, zL - 0.35, 2.5, 1.85, 1.38 + (idx % 4) * 0.12, stL2, 560 + idx);
-  }
-  // Dense rhythmic staggered multi-height tree allee marching directly behind the left shrub wall (exact 34.jpg left & center!)
-  for (let x = 18.0; x <= 88.0; x += 5.4) {
-    const t = Math.min(1.0, (x - 15.5) / 52.0);
-    const zTree = Z_MID - 6.8 - 5.6 * Math.sin(t * Math.PI * 0.68);
-    const hTree = 4.6 + ((Math.round(x) * 7) % 5) * 0.62; // varied heights 4.6m..7.1m!
-    g.broadleaf(x, Y_ROOF + 0.34, zTree, hTree, {
-      kind: treeKinds[treeIdx++ % treeKinds.length],
-      spread: hTree * 0.72,
-      base: 0.32,
-      stems: 1,
-      seed: 2800 + Math.round(x * 13),
-    });
-  }
-
-  // SIGNATURE 34.jpg RIGHT (SW) MASSIVE BILLOWING PLUM-BURGUNDY & VARIEGATED BANK + FRAMING TREES!
-  // Sits cleanly at x=15.5..26.5 (100% BEHIND garden camera at x=27.7 so 01.jpg meadow stays wide open!)
-  // while filling the immediate right foreground of 34.jpg with billowing plum-burgundy & variegated foliage!
-  for (let x = 15.5; x <= 26.8; x += 1.6) {
-    const t = (x - 15.5) / 11.3;
-    const zR = Z_MID + 1.5 + 4.8 * t;
-    const idx = Math.round(x * 10);
-    // Tier 1 (front edge directly beside olive-green lawn: dense cream-variegated & burgundy edging, h=0.68-0.95m!)
-    plantMound(x - 0.3, Y_ROOF + 0.34, zR - 1.15, 2.0, 1.35, 0.72 + (idx % 3) * 0.10, (idx % 2 === 0) ? "variegated" : "burgundy", 575 + idx);
-    // Tier 2 (huge dense billowing deep plum-burgundy Loropetalum pillow crest, h=1.48-1.78m — exact 34.jpg mid-right!)
-    plantMound(x, Y_ROOF + 0.34, zR + 0.55, 2.6, 2.05, 1.52 + (idx % 3) * 0.14, "burgundy", 570 + idx);
-    // Tier 2B (back-layer tall emerald shrub wall supporting the trees, h=1.65m!)
-    plantMound(x + 0.4, Y_ROOF + 0.34, zR + 2.25, 2.5, 1.85, 1.68, (idx % 3 === 0) ? "lime" : "green", 578 + idx);
-  }
-  // Framing multi-height trees strictly BEHIND garden camera (x<=26.0) + far SE backdrop (x>=78) so 01.jpg has ZERO foreground blockage!
-  for (const [tx, tz, th] of [
-    [19.5, Z_MID + 7.4, 5.6], [23.5, Z_MID + 9.2, 6.6], [25.8, Z_MID + 12.8, 5.8],
-    [78.0, Z_MID + 9.4, 5.4], [84.5, Z_MID + 7.0, 6.4], [89.5, Z_MID + 3.2, 5.6],
-  ]) {
-    g.broadleaf(tx, Y_ROOF + 0.34, tz, th, {
-      kind: treeKinds[treeIdx++ % treeKinds.length],
-      spread: th * 0.76,
-      base: 0.30,
-      stems: 1,
-      seed: 3100 + Math.round(tx * 11),
-    });
-  }
-
-  // Dense multi-height variegated & emerald bank tucked cleanly BEHIND the continuous left concrete kerb (outer edge <= Z_MID+14.5 -> ZERO overhang in 33.jpg!)
-  for (let x = 11.5; x <= 31.5; x += 2.0) {
-    const idx = Math.round(x * 10);
-    plantMound(x, Y_ROOF + 0.26, Z_MID + 13.5, 1.85, 0.88, 0.72, (idx % 2 === 0) ? "variegated" : "green", 580 + idx);
-    plantMound(x, Y_ROOF + 0.32, Z_MID + 11.6, 2.2, 1.35, 1.24, (idx % 3 === 0) ? "lime" : "green", 585 + idx);
-  }
-  // Dense continuous trimmed low green hedge tightly hugging the RIGHT (harbour) verge kerb of the stepped lawn path (exact 33.jpg right!)
-  // Snug against the granite kerb edge so ZERO bare green grass strip or bollard base is exposed, with ZERO tall trees blocking the radar tower!
-  for (let x = 6.0; x <= 98.0; x += 1.8) {
-    const idx = Math.round(x * 10);
-    plantMound(x, Y_ROOF + 0.40, Z_MID + 19.35, 1.75, 1.15, 0.84 + (idx % 3) * 0.05, (idx % 3 === 0) ? "lime" : "green", 592 + idx);
-    plantMound(x + 0.8, Y_ROOF + 0.44, Z_MID + 21.0, 1.85, 1.35, 0.96 + (idx % 2) * 0.06, "green", 602 + idx);
-  }
-
-  // D. North Terrace (02.jpg foreground): fuller lush trees & broadleaf shrub hedges (trimmed to x=-226 for NW arch clearance!)
-  for (let x = -226; x <= -199; x += 6.8) {
-    plantParkTree(x, Y_ROOF + 0.48, Z_MID - 20.2, 4.8 + rng() * 1.3, 3.9);
-    plantParkTree(x, Y_ROOF + 0.48, Z_MID + 20.0, 4.6 + rng() * 1.2, 3.8);
-    plantMound(x + 2.0, Y_ROOF + 0.48, Z_MID - 19.6, 2.2, 1.3, 0.96, "variegated", 620 + Math.round(Math.abs(x)));
-    plantMound(x + 2.0, Y_ROOF + 0.48, Z_MID + 19.6, 2.2, 1.3, 0.96, "green", 660 + Math.round(Math.abs(x)));
-  }
-
-  // E. Court C (Park Plaza) fuller framing tree clusters & burgundy/green shrub drifts (02.jpg upper!)
+  // B. Court A (Water Garden — lawnMat top = Y_ROOF + 0.39, wgRim spans z=Z_MID±8.9 top=Y_ROOF+0.43 -> start covers cleanly outside z=Z_MID±9.05 -> ZERO flicker!)
+  plantCover([[-131, Z_MID - 12.6], [-56, Z_MID - 12.6], [-62, Z_MID - 9.05], [-125, Z_MID - 9.05]], Y_ROOF + 0.43, 0.65, "lime", 0.10, 401);
+  plantCover([[-131, Z_MID + 9.05], [-56, Z_MID + 9.05], [-62, Z_MID + 12.6], [-125, Z_MID + 12.6]], Y_ROOF + 0.43, 0.65, "green", 0.10, 402);
+  plantCover([[-139, Z_MID - 7.8], [-131.6, Z_MID - 10.2], [-131.6, Z_MID + 10.2], [-139, Z_MID + 7.8]], Y_ROOF + 0.43, 0.68, "burgundy", 0.11, 403);
+  plantCover([[-55.4, Z_MID - 10.2], [-48, Z_MID - 7.8], [-48, Z_MID + 7.8], [-55.4, Z_MID + 10.2]], Y_ROOF + 0.43, 0.68, "lime", 0.11, 404);
+  plantCover([[-131.5, Z_MID - 9.0], [-116.5, Z_MID - 9.0], [-116.5, Z_MID - 5.5], [-131.5, Z_MID - 5.5]], Y_ROOF + 0.43, 0.56, "green", 0.10, 405);
+  plantCover([[-131.5, Z_MID + 5.5], [-116.5, Z_MID + 5.5], [-116.5, Z_MID + 9.0], [-131.5, Z_MID + 9.0]], Y_ROOF + 0.43, 0.56, "lime", 0.10, 406);
+  plantCover([[-70.5, Z_MID - 9.0], [-55.5, Z_MID - 9.0], [-55.5, Z_MID - 5.5], [-70.5, Z_MID - 5.5]], Y_ROOF + 0.43, 0.56, "burgundy", 0.10, 407);
+  plantCover([[-70.5, Z_MID + 5.5], [-55.5, Z_MID + 5.5], [-55.5, Z_MID + 9.0], [-70.5, Z_MID + 9.0]], Y_ROOF + 0.43, 0.56, "green", 0.10, 408);
+  plantBank([[-133, Y_ROOF + 0.40, Z_MID - 8.2], [-115, Y_ROOF + 0.40, Z_MID - 11.4], [-93.5, Y_ROOF + 0.40, Z_MID - 12.2], [-72, Y_ROOF + 0.40, Z_MID - 11.4], [-54, Y_ROOF + 0.40, Z_MID - 8.2]], 1.08, 1.50, "lime", 410);
+  plantBank([[-116, Y_ROOF + 0.40, Z_MID - 10.6], [-94, Y_ROOF + 0.40, Z_MID - 11.2]], 1.15, 1.48, "burgundy", 412);
+  plantBank([[-133, Y_ROOF + 0.40, Z_MID + 8.2], [-115, Y_ROOF + 0.40, Z_MID + 11.4], [-93.5, Y_ROOF + 0.40, Z_MID + 12.2], [-72, Y_ROOF + 0.40, Z_MID + 11.4], [-54, Y_ROOF + 0.40, Z_MID + 8.2]], 1.08, 1.50, "green", 416);
+  plantBank([[-112, Y_ROOF + 0.40, Z_MID + 10.6], [-88, Y_ROOF + 0.40, Z_MID + 11.4]], 1.14, 1.48, "burgundy", 418);
   for (const [tx, tz] of [
-    [152, -11.5], [164, -12.2], [176, -12.0], [216, -12.0], [228, -11.8], [240, -11.2],
-    [152, 11.5],  [164, 12.2],  [176, 12.0],  [216, 12.0],  [228, 11.8],  [240, 11.2],
+    [-133, -7.8], [-112, -11.4], [-90, -12.0], [-68, -11.0],
+    [-133,  7.8], [-110,  11.4], [-86,  12.0], [-64,  10.8],
   ]) {
-    plantParkTree(tx, Y_ROOF + 0.28, Z_MID + tz, 4.8 + rng() * 1.3, 3.9);
-    plantMound(tx, Y_ROOF + 0.28, Z_MID + tz, 2.4, 1.4, 0.92, (tx % 4 === 0) ? "burgundy" : "green", 700 + tx);
+    const th = 5.8 + rng() * 1.6;
+    plantParkTree(tx, Y_ROOF + 0.40, Z_MID + tz, th, th * 0.36, 0.56);
   }
 
-  // Bake all rooftop park greenery into just 2 batched draw calls (leaves + wood)!
+  // C. Court B (Central Event Lawn — EXACT 34.jpg, 33.jpg & 02.jpg!):
+  const neLawnLow = [], neLawnMid = [], neLawnPurpA = [], neLawnPurpB = [];
+  for (let x = 15.5; x <= 93.0; x += 2.8) {
+    const t = Math.min(1.0, (x - 15.5) / 56.0);
+    const zL = Z_MID - 5.0 - 5.4 * Math.sin(t * Math.PI * 0.72);
+    neLawnLow.push([x, Y_ROOF + 0.34, zL + 1.25]);
+    neLawnMid.push([x, Y_ROOF + 0.34, zL - 0.35]);
+    if (x >= 28 && x <= 42) neLawnPurpA.push([x, Y_ROOF + 0.34, zL - 0.25]);
+    if (x >= 63 && x <= 77) neLawnPurpB.push([x, Y_ROOF + 0.34, zL - 0.15]);
+  }
+  plantBank(neLawnLow, 0.68, 1.45, "variegated", 545);
+  plantBank(neLawnMid, 1.28, 1.55, "lime", 560);
+  if (neLawnPurpA.length > 1) plantBank(neLawnPurpA, 1.36, 1.48, "burgundy", 562);
+  if (neLawnPurpB.length > 1) plantBank(neLawnPurpB, 1.32, 1.48, "burgundy", 564);
+
+  for (let x = 18.0; x <= 81.5; x += 5.8) {
+    const t = Math.min(1.0, (x - 15.5) / 56.0);
+    const zTreeRaw = Z_MID - 7.3 - 5.4 * Math.sin(t * Math.PI * 0.72);
+    // Keep strictly inside lenticular lawn bed & >= 2.6m clear of the curved NE pergola canopy (06.jpg!)
+    const zPergClear = Z_MID - 6.8 - 11.4 * Math.sin(((x + 2.0) / 107.0) * Math.PI) + 2.8;
+    const uLawn = (x - 51.5) / 46.5;
+    const zLawnClear = Z_MID - 0.8 - Math.sqrt(Math.max(0.04, 1 - uLawn * uLawn)) * 12.6 + 1.2;
+    const zTree = Math.max(zTreeRaw, zPergClear, zLawnClear);
+    const hTree = 6.4 + ((Math.round(x) * 7) % 5) * 0.45;
+    plantParkTree(x, Y_ROOF + 0.34, zTree, hTree, hTree * 0.34, 0.60);
+  }
+
+  const swCrestPurp = [], swCrestEdge = [];
+  for (let x = 53.5; x <= 95.5; x += 2.5) {
+    const t = Math.max(0, (x - 53.5) / 42.0);
+    const zCrest = Z_MID + 8.4 - 4.2 * t * t;
+    swCrestEdge.push([x, Y_ROOF + 0.34, zCrest - 1.50]);
+    swCrestPurp.push([x, Y_ROOF + 0.34, zCrest + 0.15]);
+  }
+  plantBank(swCrestEdge, 0.74, 1.45, "variegated", 940);
+  plantBank(swCrestPurp, 1.48, 1.75, "burgundy", 910);
+  plantBank([[91.5, Y_ROOF + 0.34, Z_MID - 6.8], [94.8, Y_ROOF + 0.34, Z_MID - 2.6], [95.2, Y_ROOF + 0.34, Z_MID + 1.2], [93.8, Y_ROOF + 0.34, Z_MID + 4.8]], 1.26, 1.50, "lime", 975);
+  plantBank([[90.5, Y_ROOF + 0.34, Z_MID - 4.5], [93.6, Y_ROOF + 0.34, Z_MID - 0.5], [93.0, Y_ROOF + 0.34, Z_MID + 3.0]], 0.78, 1.45, "variegated", 978);
+
+  for (const [tx, tz, th] of [
+    [66.5, Z_MID + 9.4, 6.8], [73.0, Z_MID + 9.2, 7.4], [79.5, Z_MID + 8.4, 6.8],
+    [85.5, Z_MID + 6.4, 7.6], [90.5, Z_MID + 3.2, 7.0], [94.8, Z_MID - 0.4, 7.4], [95.0, Z_MID - 4.0, 6.8],
+  ]) {
+    plantParkTree(tx, Y_ROOF + 0.34, tz, th, th * 0.34, 0.62);
+  }
+
+  const fgEdge = [], fgPurp = [];
+  for (let x = 15.5; x <= 27.0; x += 2.4) {
+    const t = (x - 15.5) / 11.5;
+    const zR = Z_MID + 1.5 + 4.8 * t;
+    fgEdge.push([x, Y_ROOF + 0.34, zR - 1.15]);
+    fgPurp.push([x, Y_ROOF + 0.34, zR + 0.65]);
+  }
+  plantBank(fgEdge, 0.74, 1.45, "variegated", 575);
+  plantBank(fgPurp, 1.48, 1.65, "burgundy", 570);
+  for (const [tx, tz, th] of [
+    [19.5, Z_MID + 7.4, 6.6], [23.5, Z_MID + 9.2, 7.4], [25.8, Z_MID + 12.6, 6.8],
+  ]) {
+    plantParkTree(tx, Y_ROOF + 0.34, tz, th, th * 0.36, 0.60);
+  }
+
+  // 3) 33.jpg Amphitheatre Steps left variegated border & right continuous trimmed low green hedge
+  plantBank([[11.5, Y_ROOF + 0.24, Z_MID + 13.4], [21.5, Y_ROOF + 0.24, Z_MID + 13.6], [31.5, Y_ROOF + 0.24, Z_MID + 13.8]], 0.70, 1.45, "variegated", 580);
+  plantBank([[11.5, Y_ROOF + 0.30, Z_MID + 11.8], [21.5, Y_ROOF + 0.30, Z_MID + 11.8], [31.5, Y_ROOF + 0.30, Z_MID + 12.0]], 1.18, 1.48, "lime", 585);
+  plantBank([[6.0, Y_ROOF + 0.40, Z_MID + 19.45], [52.0, Y_ROOF + 0.40, Z_MID + 19.45], [98.0, Y_ROOF + 0.40, Z_MID + 19.45]], 0.80, 1.50, "green", 592);
+  plantBank([[6.0, Y_ROOF + 0.44, Z_MID + 21.15], [52.0, Y_ROOF + 0.44, Z_MID + 21.15], [98.0, Y_ROOF + 0.44, Z_MID + 21.15]], 0.90, 1.50, "lime", 602);
+
+  // D. North Terrace (lawnMat top = Y_ROOF + 0.52 -> cover y = Y_ROOF + 0.56, gap=5.5cm -> ZERO flicker!)
+  plantCover([[-228.0, Z_MID - 22.0], [-197.0, Z_MID - 22.0], [-197.0, Z_MID - 18.8], [-228.0, Z_MID - 17.3]], Y_ROOF + 0.56, 0.62, "lime", 0.08, 615);
+  plantCover([[-228.0, Z_MID + 17.3], [-197.0, Z_MID + 18.8], [-197.0, Z_MID + 21.8], [-228.0, Z_MID + 21.8]], Y_ROOF + 0.56, 0.62, "green", 0.08, 616);
+  plantBank([[-227, Y_ROOF + 0.52, Z_MID - 19.8], [-198, Y_ROOF + 0.52, Z_MID - 20.2]], 1.12, 1.50, "lime", 620);
+  plantBank([[-227, Y_ROOF + 0.52, Z_MID + 19.8], [-198, Y_ROOF + 0.52, Z_MID + 20.2]], 1.12, 1.50, "burgundy", 660);
+  for (let x = -225; x <= -200; x += 10.5) {
+    plantParkTree(x, Y_ROOF + 0.52, Z_MID - 20.0, 5.8 + rng() * 1.4, 2.2, 0.58);
+    plantParkTree(x, Y_ROOF + 0.52, Z_MID + 20.0, 5.6 + rng() * 1.4, 2.2, 0.58);
+  }
+
+  // E. Court C (Park Plaza — lawnMat top = Y_ROOF + 0.54 -> cover y = Y_ROOF + 0.58, gap=5.5cm -> ZERO flicker!)
+  for (const bx of [166.5, 226.5]) {
+    plantCover(lenticularPts(bx, Z_MID, 14.6, 9.4, 18), Y_ROOF + 0.58, 0.65, bx < 200 ? "lime" : "green", 0.08, 700 + Math.round(bx));
+    plantBank([[bx - 11, Y_ROOF + 0.55, Z_MID - 5.5], [bx, Y_ROOF + 0.55, Z_MID - 7.0], [bx + 11, Y_ROOF + 0.55, Z_MID - 5.5]], 1.15, 1.50, "burgundy", 710 + Math.round(bx));
+    plantBank([[bx - 11, Y_ROOF + 0.55, Z_MID + 5.5], [bx, Y_ROOF + 0.55, Z_MID + 7.0], [bx + 11, Y_ROOF + 0.55, Z_MID + 5.5]], 1.12, 1.50, "lime", 720 + Math.round(bx));
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI * 2 + 0.4;
+      const sx = bx + Math.cos(a) * 9.2;
+      const sz = Z_MID + Math.sin(a) * 5.6;
+      const th = 5.8 + rng() * 1.6;
+      plantParkTree(sx, Y_ROOF + 0.55, sz, th, th * 0.36, 0.56);
+    }
+  }
+  for (const [tx, tz] of [
+    [154, -11.5], [178, -12.0], [216, -12.0], [240, -11.2],
+    [154, 11.5],  [178, 12.0],  [216, 12.0],  [240, 11.2],
+  ]) {
+    plantParkTree(tx, Y_ROOF + 0.28, Z_MID + tz, 5.8 + rng() * 1.4, 2.2, 0.58);
+  }
+  plantBank([[150, Y_ROOF + 0.28, Z_MID - 12.0], [180, Y_ROOF + 0.28, Z_MID - 12.0]], 1.02, 1.50, "lime", 791);
+  plantBank([[212, Y_ROOF + 0.28, Z_MID - 12.0], [242, Y_ROOF + 0.28, Z_MID - 12.0]], 1.02, 1.50, "green", 792);
+  plantBank([[150, Y_ROOF + 0.28, Z_MID + 12.0], [180, Y_ROOF + 0.28, Z_MID + 12.0]], 1.02, 1.50, "green", 793);
+  plantBank([[212, Y_ROOF + 0.28, Z_MID + 12.0], [242, Y_ROOF + 0.28, Z_MID + 12.0]], 1.02, 1.50, "burgundy", 794);
+
+  // Bake all rooftop park greenery (trees via garden, dense wall-to-wall shrub carpets via grove)!
   g.plant("rooftop_park");
+  gr.plant("rooftop_park_shrubs");
 };

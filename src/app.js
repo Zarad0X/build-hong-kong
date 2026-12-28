@@ -64,6 +64,7 @@
       img.alt="";
       img.loading="lazy";
       img.decoding="async";
+      img.fetchPriority="low";
       img.width=img.height=52;
       thumbnail.append(img);
       const labels=element("span");
@@ -379,7 +380,9 @@
       // `closeUp` in landmark.json: [reference span in metres, mid pixels, close pixels].
       // A generator that has not adopted makeHKFinishes has no finished exterior to swap in.
       if(place.closeUp&&model.userData.facade)lods.push(window.createLandmarkLod(options,place.closeUp));
-      compiled(model,()=>true,true);
+      // It is shown once its shaders are there. Drawn before that, the page would stand still and wait for them.
+      model.visible=false;
+      return compiled(model).then(()=>{model.visible=true;map.triggerRepaint();});
     }
     // The surrounding city is extruded here from the map's own building outlines, one
     // outline at a time, so that any outline standing where a model stands can be left out.
@@ -830,6 +833,8 @@
       onAdd(host,gl){
         renderer=new T.WebGLRenderer({canvas:host.getCanvas(),context:gl,antialias:true});
         renderer.autoClear=false;
+        // Asking the graphics card for the log of every shader costs a third of a second. The tools and `npm start` do.
+        renderer.debug.checkShaderErrors=!window.HK_PACKED;
         renderer.outputColorSpace=T.SRGBColorSpace;
         renderer.toneMapping=T.ACESFilmicToneMapping;
         renderer.toneMappingExposure=1.12;

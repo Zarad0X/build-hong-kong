@@ -185,13 +185,18 @@
         const source=geometry.attributes[name],size=source.itemSize,target=targets[name];
         target.set(source.array.subarray(0,count*size),vertexOffset*size);
         if(name==="position"){
-          for(let i=0;i<count;i++){
-            a.fromArray(target,(vertexOffset+i)*3).applyMatrix4(matrix).toArray(target,(vertexOffset+i)*3);
+          // Written out, as a district has a million of these; Vector3 does the same sums in the same order.
+          const e=matrix.elements;
+          for(let i=vertexOffset*3,end=i+count*3;i<end;i+=3){
+            const x=target[i],y=target[i+1],z=target[i+2],w=1/(e[3]*x+e[7]*y+e[11]*z+e[15]);
+            target[i]=(e[0]*x+e[4]*y+e[8]*z+e[12])*w;target[i+1]=(e[1]*x+e[5]*y+e[9]*z+e[13])*w;target[i+2]=(e[2]*x+e[6]*y+e[10]*z+e[14])*w;
           }
         } else if(name==="normal"){
           normalMatrix.getNormalMatrix(matrix);
-          for(let i=0;i<count;i++){
-            a.fromArray(target,(vertexOffset+i)*3).applyMatrix3(normalMatrix).normalize().toArray(target,(vertexOffset+i)*3);
+          const e=normalMatrix.elements;
+          for(let i=vertexOffset*3,end=i+count*3;i<end;i+=3){
+            const x=target[i],y=target[i+1],z=target[i+2],nx=e[0]*x+e[3]*y+e[6]*z,ny=e[1]*x+e[4]*y+e[7]*z,nz=e[2]*x+e[5]*y+e[8]*z,one=1/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);
+            target[i]=nx*one;target[i+1]=ny*one;target[i+2]=nz*one;
           }
         }
       }

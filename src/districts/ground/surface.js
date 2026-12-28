@@ -208,7 +208,12 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
     for(const k in s)s[k].length=0;   // copied into the mesh; the materials would keep these alive
     const o=new T.Mesh(g,material(solid));o.receiveShadow=true;return o;
   }
-  const floor=mesh(flat,false);floor.renderOrder=-10-Math.max(0,turn)/100;floor.name="street-surface";root.add(floor);
+  // It lies in many layers: paving, asphalt, lanes, lines. Drawn from the last to the first, with a mark in the stencil
+  // where one has been, each is worked out only where it shows, and the picture is the same. A page that draws this
+  // needs a stencil buffer, cleared for every frame.
+  const list=flat.index;for(let i=0,j=list.length-3;i<j;i+=3,j-=3)for(let k=0;k<3;k++)[list[i+k],list[j+k]]=[list[j+k],list[i+k]];
+  const floor=mesh(flat,false);floor.renderOrder=-10+Math.max(0,turn)/100;
+  Object.assign(floor.material,{stencilWrite:true,stencilRef:128,stencilFuncMask:128,stencilWriteMask:128,stencilFunc:T.NotEqualStencilFunc,stencilZPass:T.ReplaceStencilOp});floor.name="street-surface";root.add(floor);
 
   // Decks end with the surface, and where two of them meet end to end their widths run into each other;
   // at a fork the widest narrows to the next.

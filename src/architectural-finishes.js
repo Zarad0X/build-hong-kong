@@ -148,11 +148,14 @@ window.makeHKFinishes=function(root,detail){
     `,{hkWeight:{value:weight},hkEye:{value:eye},hkAtlas:{value:atlas}},
     "uniform float hkWeight;uniform vec3 hkEye;uniform bool hkAtlas;");
   }
+  // The same words on several sides are one picture.
+  const plates=new Map();
   function lettering(group,text,w,h,x,y,z,angle,color="#f8dfa0",font="Georgia"){
-    const map=canvas(1536,160,(ctx,W,H)=>{
+    const key=[text,color,font].join("\n"),map=plates.get(key)??canvas(1536,160,(ctx,W,H)=>{
       ctx.font='bold 112px '+font+',serif';ctx.textAlign="center";ctx.textBaseline="middle";
       ctx.fillStyle=color;ctx.fillText(text,W/2,H*.54,W*.985);
     });
+    plates.set(key,map);
     const label=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,toneMapped:false}));
     label.position.set(x,y,z);label.rotation.y=angle;group.add(label);return label;
   }

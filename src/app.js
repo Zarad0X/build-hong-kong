@@ -405,7 +405,16 @@
     // The surrounding city is extruded here from the map's own building outlines, one
     // outline at a time, so that any outline standing where a model stands can be left out.
     // The tiles merge unrelated buildings into one feature, which rules out a style layer.
-    const zones=[],zoneBox=new T.Box3();
+    // Asked of every corner of every building around, so the zones are kept by the 128 m squares they touch.
+    const zones=new Map(),zoneBox=new T.Box3(),square=v=>Math.floor(v/128),squareOf=(i,j)=>(i+4096)*8192+j+4096;
+    function putZone(zone){
+      const xs=[],zs=[];
+      for(const lx of [zone.minX,zone.maxX])for(const lz of [zone.minZ,zone.maxZ]){xs.push(zone.x+lx*zone.cos+lz*zone.sin);zs.push(zone.z-lx*zone.sin+lz*zone.cos);}
+      for(let i=square(Math.min(...xs));i<=square(Math.max(...xs));i++)for(let j=square(Math.min(...zs));j<=square(Math.max(...zs));j++){
+        const key=squareOf(i,j);
+        if(zones.has(key))zones.get(key).push(zone);else zones.set(key,[zone]);
+      }
+    }
     function cover(model,meshes){
       // Measured with the heading taken off, so the box stays tight to the building.
       const turn=model.rotation.y;
@@ -420,7 +429,7 @@
       addZone(zone);
     }
     function addZone(zone){
-      zones.push(zone);
+      putZone(zone);
       // A model built after the city around it was raised: redo the blocks that reach it.
       const reach=Math.hypot(Math.max(-zone.minX,zone.maxX),Math.max(-zone.minZ,zone.maxZ));
       for(let index=cityChunks.length-1;index>=0;index--){
@@ -441,7 +450,8 @@
       return inside?near:-near;
     }
     function covered(x,z){
-      for(const zone of zones){
+      const near=zones.get(squareOf(square(x),square(z)));
+      if(near)for(const zone of near){
         const dx=x-zone.x,dz=z-zone.z;
         const lx=dx*zone.cos-dz*zone.sin,lz=dx*zone.sin+dz*zone.cos;
         if(lx>=zone.minX&&lx<=zone.maxX&&lz>=zone.minZ&&lz<=zone.maxZ&&(!zone.ring||depth(zone.ring,lx,lz)>=0)) return true;
@@ -695,7 +705,7 @@
     const siteBounds=new T.Box3(sitePoint.clone().add(vector(-246,-4,-268)),sitePoint.clone().add(vector(679,282,111)));
     const siteFrustum=new T.Frustum(),siteEye=new T.Vector4();
     // The waterfront street model has its own paving and minor buildings.
-    zones.push({x:sitePoint.x,z:sitePoint.z,cos:1,sin:0,minX:-246,maxX:679,minZ:-268,maxZ:111});
+    putZone({x:sitePoint.x,z:sitePoint.z,cos:1,sin:0,minX:-246,maxX:679,minZ:-268,maxZ:111});
     // After a failed download the street layer waits before trying again, instead of every frame.
     let ground,pending,retire,needed=false,groundRetryAt=0;
     function syncGround(){

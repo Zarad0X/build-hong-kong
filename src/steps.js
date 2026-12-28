@@ -16,12 +16,13 @@
   };
   // Is it time to give way? Asked between the statements of a long function (tools/pauses.mjs). Reading the clock costs
   // more than most statements, so every place where it is asked keeps, in `wait` and `every`, how often it is worth
-  // it: half as often as before if the clock was read a moment ago, down to one in 32; every time if it was not.
+  // it: half as often as before if the clock was read a moment ago, down to one in 32, or one in 256 where even that
+  // many pass in a hundredth of a millisecond; every time if it was not.
   window.HK_DUE=(wait,every,i)=>{
     if(until===Infinity)return false;
     if(wait[i]){wait[i]--;return false;}
     const now=performance.now(),since=now-read;read=now;
-    every[i]=since>.5?0:since<.05?Math.min(31,every[i]*2+1):every[i]>>1;
+    every[i]=since>.5?0:since<.05?Math.min(since<.01?255:31,every[i]*2+1):every[i]>>1;
     wait[i]=every[i];
     return now>until;
   };
@@ -43,7 +44,8 @@
   // owner.name(…), when that may be a function that can stop.
   const of=(owner,name,...given)=>owner[name].steps?owner[name].steps(...given):ready(owner[name](...given));
   window.HK_STEPS={all,each,map,from,of};
-  window.inSteps=make=>Object.assign((...given)=>all(make(...given)),{steps:make});
+  // `plain` is the same function as it was written, for a small one.
+  window.inSteps=(make,plain=(...given)=>all(make(...given)))=>Object.assign(plain,{steps:make});
   // Called as `yield* stepsOf(…)`: a function without steps has run when it returns, and only hands over its value.
   const done={value:undefined,[Symbol.iterator](){return this;},next(){const {value}=this;this.value=undefined;return {done:true,value};}};
   const ready=value=>{done.value=value;return done;};

@@ -62,6 +62,16 @@ test("the shade of the corners is worked out by code that runs on its own",async
   assert(answer.data.length>0);
 });
 
+test("a small function called in one go runs as written, and a call that can stop does not go through a helper",async()=>{
+  const code=`(()=>{const kit={sum(l){let s=0;for(const x of l)s+=x;return s;},at:n=>{let i=0;while(i<n)i++;return i;}};window.go=(list,other)=>{const out=[];for(const l of list){out.push(kit.sum(l));out.push(other(l.length));}return [out,kit.at(7),kit.sum([4,5])];};})();`;
+  const {code:out}=addPauses(code,"t.js"),ctx=page(code);
+  assert(out.includes(",function(l){let s=0;for(const x of l)s+=x;return s;})")&&out.includes(",n=>{let i=0;while(i<n)i++;return i;})"),out);
+  assert(!out.includes("HK_STEPS.of(")&&!out.includes("stepsOf("),out);
+  const wanted=[[3,2,3,1],7,9];
+  assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(go([[1,2],[3]],n=>n))",ctx)),wanted);
+  assert.deepEqual((await stopped(ctx,"stepsOf(go,[[1,2],[3]],n=>n)"))[0],wanted);
+});
+
 // The whole atlas is packed this way: each script must still parse, and a real building must come out the same.
 test("every script can be given pauses, and a building made in steps is the building",async()=>{
   const places=await loadRegistry(),files=places.flatMap(place=>[...place.scripts.map,...place.scripts.close]);

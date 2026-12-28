@@ -1,0 +1,185 @@
+// Where little light reaches: under eaves and arches, in corners, behind columns, at the foot of a wall.
+// The model is cut into small cells once; from each cell beside a surface, rays look for what stands within a few
+// metres. The answer is kept as a 3D texture that every material of the model reads once per pixel. It follows the
+// geometry by itself: nothing is painted, stored or downloaded, and it works with shadows off.
+// Switched on by "occlusion": true in landmark.json. See docs/architecture.md「凹處變暗」.
+window.HK_OCCLUSION=(()=>{
+  "use strict";
+  // Runs in a worker as well, so it uses nothing from outside. parts: [{position, index, matrices}], matrices column-major,
+  // sixteen numbers a copy, already in the model's own metres.
+  function bake({parts,cell=.25,most=3.6e6,reach=7}){
+    const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+    const each=(part,use)=>{
+      const {position:p,index:ix,matrices:M}=part,n=ix?ix.length:p.length/3,q=new Float64Array(9);
+      for(let m=0;m<M.length;m+=16)for(let i=0;i<n;i+=3){
+        for(let k=0;k<3;k++){const v=(ix?ix[i+k]:i+k)*3,x=p[v],y=p[v+1],z=p[v+2];
+          q[k*3]=M[m]*x+M[m+4]*y+M[m+8]*z+M[m+12];q[k*3+1]=M[m+1]*x+M[m+5]*y+M[m+9]*z+M[m+13];q[k*3+2]=M[m+2]*x+M[m+6]*y+M[m+10]*z+M[m+14];}
+        use(q);
+      }
+    };
+    // The box of what stands up; streets that run far out do not widen it.
+    let floor=0;
+    for(const part of parts)each(part,q=>{for(let k=0;k<9;k+=3){floor=Math.min(floor,q[k+1]);if(q[k+1]>.8)for(let a=0;a<3;a++){lo[a]=Math.min(lo[a],q[k+a]);hi[a]=Math.max(hi[a],q[k+a]);}}});
+    if(!(hi[0]>lo[0]))return null;
+    lo[1]=Math.max(floor,-4);for(let a=0;a<3;a++){const free=a===1?1.5:3.5;lo[a]-=free;hi[a]+=free;}
+    const wide=a=>hi[a]-lo[a];
+    cell=Math.max(cell,Math.cbrt(wide(0)*wide(1)*wide(2)/most));
+    const size=[0,1,2].map(a=>2*Math.ceil(wide(a)/cell/2)),[X,Y,Z]=size,XY=X*Y,area=new Float32Array(X*Y*Z);
+    // Every triangle leaves its area in the cells it passes, so a wire darkens far less than a wall.
+    for(const part of parts)each(part,q=>{
+      const ax=q[3]-q[0],ay=q[4]-q[1],az=q[5]-q[2],bx=q[6]-q[0],by=q[7]-q[1],bz=q[8]-q[2];
+      const cx=ay*bz-az*by,cy=az*bx-ax*bz,cz=ax*by-ay*bx,whole=Math.sqrt(cx*cx+cy*cy+cz*cz)/2;
+      if(!(whole>1e-7))return;
+      const long=Math.sqrt(Math.max(ax*ax+ay*ay+az*az,bx*bx+by*by+bz*bz,(ax-bx)**2+(ay-by)**2+(az-bz)**2)),n=Math.max(1,Math.ceil(long/cell/.7)),share=whole/(n*n)/(cell*cell);
+      for(let i=0;i<n;i++)for(let j=0;j<n-i;j++)for(let up=0;up<(j<n-i-1?2:1);up++){
+        const u=(i+(up?2:1)/3)/n,v=(j+(up?2:1)/3)/n;
+        const x=Math.floor((q[0]+ax*u+bx*v-lo[0])/cell),y=Math.floor((q[1]+ay*u+by*v-lo[1])/cell),z=Math.floor((q[2]+az*u+bz*v-lo[2])/cell);
+        if(x>=0&&y>=0&&z>=0&&x<X&&y<Y&&z<Z)area[x+y*X+z*XY]+=share;
+      }
+    });
+    // Both faces of a thin sheet count, hence .6. The coarse grid serves the far part of each ray.
+    const x2=X/2,y2=Y/2,z2=Z/2,full=new Float32Array(area.length),half=new Float32Array(x2*y2*z2);
+    for(let z=0,i=0;z<Z;z++)for(let y=0;y<Y;y++)for(let x=0;x<X;x++,i++){full[i]=Math.min(1,area[i]*.6);half[(x>>1)+(y>>1)*x2+(z>>1)*x2*y2]+=area[i]*.15;}
+    for(let i=0;i<half.length;i++)half[i]=Math.min(1,half[i]);
+    const rays=[],many=40,far=reach/cell,steps=[1,2,3,4,5,6.2,7.6,9];
+    for(let t=11;t<far;t+=2)steps.push(t);
+    for(let i=0;i<many;i++){const y=1-(2*i+1)/many,r=Math.sqrt(1-y*y),a=i*2.399963;rays.push([Math.cos(a)*r,y,Math.sin(a)*r]);}
+    const near=new Uint8Array(full.length),sums=new Float32Array(full.length*4),out=new Uint8Array(full.length*4);
+    for(let z=2;z<Z-2;z++)for(let y=2;y<Y-2;y++)for(let x=2;x<X-2;x++){const i=x+y*X+z*XY;if(full[i]>.2)for(let c=-2;c<3;c++)for(let b=-2;b<3;b++)for(let a=-2;a<3;a++)near[i+a+b*X+c*XY]=1;}
+    for(let z=0;z<Z;z++)for(let y=0;y<Y;y++)for(let x=0;x<X;x++){
+      const i=x+y*X+z*XY;if(!near[i]||full[i]>=.5)continue;
+      let c0=0,c1=0,c2=0,c3=0;
+      for(const [dx,dy,dz] of rays){
+        let left=1,seen=1;
+        for(const t of steps){
+          const px=x+.5+dx*t,py=y+.5+dy*t,pz=z+.5+dz*t;
+          if(px<0||py<0||pz<0||px>=X||py>=Y||pz>=Z)break;
+          const o=t<10?full[(px|0)+(py|0)*X+(pz|0)*XY]:half[(px>>1)+(py>>1)*x2+(pz>>1)*x2*y2];
+          if(o>.02){const hit=left*o;seen-=hit*(1-(t/far)**2);left-=hit;if(left<.03)break;}
+        }
+        c0+=seen;c1+=seen*dx;c2+=seen*dy;c3+=seen*dz;
+      }
+      sums[i*4]=c1*3/many;sums[i*4+1]=c2*3/many;sums[i*4+2]=c3*3/many;sums[i*4+3]=c0/many;near[i]=2;
+    }
+    // Cells inside a wall take over from the open cells beside them, so that reading between cells does not dip.
+    const beside=[1,-1,X,-X,XY,-XY];
+    for(let round=3;round<5;round++)for(let i=XY;i<full.length-XY;i++){
+      if(near[i]!==1)continue;
+      let n=0,a=0,b=0,c=0,d=0;
+      for(const s of beside){const j=i+s;if(near[j]>=2&&near[j]<round){n++;a+=sums[j*4];b+=sums[j*4+1];c+=sums[j*4+2];d+=sums[j*4+3];}}
+      if(n){sums[i*4]=a/n;sums[i*4+1]=b/n;sums[i*4+2]=c/n;sums[i*4+3]=d/n;near[i]=round;}
+    }
+    const byte=v=>Math.max(0,Math.min(255,Math.round(v*255)));
+    for(let i=0;i<full.length;i++){const k=i*4;if(near[i]<2){out[k]=out[k+1]=out[k+2]=128;out[k+3]=255;continue;}
+      for(let a=0;a<3;a++)out[k+a]=byte(sums[k+a]/2+.50196);out[k+3]=byte(sums[k+3]);}
+    return {data:out,size,cell,min:lo};
+  }
+  // How much of the light a surface facing n gets there: 1 in the open.
+  function read({data,size,cell,min},p,n){
+    const at=p.map((v,a)=>Math.max(0,Math.min(size[a]-1,Math.floor((v+n[a]*cell-min[a])/cell)))),k=(at[0]+at[1]*size[0]+at[2]*size[0]*size[1])*4;
+    return Math.max(0,Math.min(1,data[k+3]/255+2/3*n.reduce((s,v,a)=>s+v*(data[k+a]/255-.50196)*2,0)));
+  }
+
+  const solid=m=>m&&m.visible!==false&&!m.transparent&&!(m.alphaTest>0)&&m.colorWrite!==false&&!(m.opacity<1);
+  function collect(root){
+    const T=window.THREE,back=new T.Matrix4(),one=new T.Matrix4(),copy=new T.Matrix4(),parts=[];
+    root.updateWorldMatrix(true,true);back.copy(root.matrixWorld).invert();
+    root.traverse(o=>{
+      if(!o.isMesh||![].concat(o.material).some(solid))return;
+      for(let up=o;up&&up!==root;up=up.parent)if(!up.visible)return;
+      const at=o.geometry.attributes.position,many=o.isInstancedMesh?o.count:1,matrices=new Float32Array(many*16);
+      if(!at||!many)return;
+      one.multiplyMatrices(back,o.matrixWorld);
+      for(let i=0;i<many;i++){copy.copy(one);if(o.isInstancedMesh){o.getMatrixAt(i,copy);copy.premultiply(one);}copy.toArray(matrices,i*16);}
+      let position=at.array;
+      if(at.isInterleavedBufferAttribute||at.itemSize!==3){position=new Float32Array(at.count*3);for(let i=0;i<at.count;i++){position[i*3]=at.getX(i);position[i*3+1]=at.getY(i);position[i*3+2]=at.getZ(i);}}
+      else position=position.slice(0,at.count*3);
+      parts.push({position,index:o.geometry.index?o.geometry.index.array.slice():null,matrices});
+    });
+    return parts;
+  }
+
+  let worker=null,jobs=new Map(),next=0;
+  function behind(parts){
+    if(!worker){
+      worker=new Worker(URL.createObjectURL(new Blob([`const bake=${bake};onmessage=e=>{const r=bake(e.data);postMessage({id:e.data.id,r},r?[r.data.buffer]:[]);}`],{type:"text/javascript"})));
+      worker.onmessage=({data:{id,r}})=>{jobs.get(id)(r);jobs.delete(id);};
+    }
+    return new Promise(done=>{const id=++next;jobs.set(id,done);worker.postMessage({id,parts,most:api.most},parts.flatMap(p=>[p.position.buffer,p.matrices.buffer,...(p.index?[p.index.buffer]:[])]));});
+  }
+
+  // Lets every solid material of a finished model read the texture. The cells are filled when the first of them is
+  // compiled: at once in the tools, in a worker on the site, where the shade then fades in and `repaint` is called.
+  const worn=new WeakSet();
+  function apply(root,{repaint=api.repaint,strength=1}={}){
+    const T=window.THREE,empty=()=>Object.assign(new T.Data3DTexture(new Uint8Array([128,128,128,255]),1,1,1),{needsUpdate:true});
+    const shade={hkOcc:{value:empty()},hkOccAt:{value:new T.Matrix4()},hkOccCell:{value:0},hkOccOn:{value:0}},swapped=new Map();
+    let begun=false,gone=false,whole=1;
+    function fill(r){
+      if(!r||gone)return;
+      const [x,y,z]=r.size,t=new T.Data3DTexture(r.data,x,y,z);
+      t.format=T.RGBAFormat;t.minFilter=t.magFilter=T.LinearFilter;t.unpackAlignment=1;t.needsUpdate=true;
+      shade.hkOcc.value.dispose();shade.hkOcc.value=t;shade.hkOccCell.value=r.cell;
+      root.updateWorldMatrix(true,false);
+      shade.hkOccAt.value.makeTranslation(-r.min[0],-r.min[1],-r.min[2]).premultiply(new T.Matrix4().makeScale(1/(x*r.cell),1/(y*r.cell),1/(z*r.cell))).multiply(root.matrixWorld.clone().invert());
+      if(!repaint){shade.hkOccOn.value=strength*whole;return;}
+      const from=performance.now(),rise=()=>{const k=Math.min(1,(performance.now()-from)/600);shade.hkOccOn.value=strength*k*whole;repaint();if(k<1&&!gone)requestAnimationFrame(rise);};rise();
+    }
+    function begin(){
+      if(begun)return;begun=true;
+      const parts=collect(root);
+      if(repaint)behind(parts).then(fill,error=>console.warn("凹處變暗未能計算",error));else fill(bake({parts}));
+    }
+    function wear(material){
+      if(!solid(material)||!(material.isMeshStandardMaterial||material.isMeshLambertMaterial||material.isMeshPhongMaterial))return material;
+      if(swapped.has(material))return swapped.get(material);
+      let m=material;
+      // A material shared with another model gets a twin here: each model has its own cells.
+      if(worn.has(material)){m=material.clone();if(Object.hasOwn(material,"onBeforeCompile")){m.onBeforeCompile=material.userData.hkBare?.[0]??material.onBeforeCompile;m.customProgramCacheKey=material.userData.hkBare?.[1]??material.customProgramCacheKey;}}
+      swapped.set(material,m);swapped.set(m,m);worn.add(m);
+      const own=Object.hasOwn(m,"onBeforeCompile"),before=own?m.onBeforeCompile:null,named=own||Object.hasOwn(m,"customProgramCacheKey")?m.customProgramCacheKey:null;
+      const key=named?named.call(m):"";
+      Object.defineProperty(m.userData,"hkBare",{value:[before??(()=>{}),()=>key],enumerable:false,configurable:true});
+      m.customProgramCacheKey=()=>`hk-occlusion|${named?named.call(m):""}`;
+      m.onBeforeCompile=function(s,renderer){
+        before?.call(m,s,renderer);begin();
+        if(!s.fragmentShader.includes("#include <aomap_fragment>"))return;
+        Object.assign(s.uniforms,shade);
+        s.vertexShader="uniform mat4 hkOccAt;varying vec3 hkOccPos;\n"+s.vertexShader.replace("#include <project_vertex>",`#include <project_vertex>
+          {vec4 o=vec4(transformed,1.);
+          #ifdef USE_INSTANCING
+            o=instanceMatrix*o;
+          #endif
+          hkOccPos=(hkOccAt*modelMatrix*o).xyz;}`);
+        s.fragmentShader="uniform highp sampler3D hkOcc;uniform mat4 hkOccAt;uniform float hkOccCell,hkOccOn;varying vec3 hkOccPos;\n"+s.fragmentShader.replace("#include <aomap_fragment>",`#include <aomap_fragment>
+          if(hkOccOn>0.){
+            // Along the face itself, not the bump on it; one cell out, past the cells the wall fills.
+            vec3 wn=normalize((vec4(cross(dFdx(vViewPosition),dFdy(vViewPosition)),0.)*viewMatrix).xyz);
+            if(dot(wn,(vec4(normal,0.)*viewMatrix).xyz)<0.)wn=-wn;
+            vec3 size=vec3(textureSize(hkOcc,0))*hkOccCell,ln=normalize((hkOccAt*vec4(wn,0.)).xyz*size),at=hkOccPos+ln*hkOccCell/size;
+            // Fades out over the last metres of the cells, so that a street shows no edge.
+            vec3 rim=min(at,1.-at)*size;float in_=hkOccOn*smoothstep(0.,2.5,min(rim.x,rim.z))*step(0.,rim.y);
+            if(in_>0.){
+              vec4 o=texture(hkOcc,at);float open=clamp(o.a+.66667*dot((o.rgb-.50196)*2.,ln),.03,1.);
+              // Pale surfaces throw light into each other's corners, dark ones do not (Jimenez and others, 2016).
+              vec3 a=2.0404*diffuseColor.rgb-.3324,b=-4.7951*diffuseColor.rgb+.6417,c=2.7552*diffuseColor.rgb+.6903;
+              vec3 lit=mix(vec3(1.),max(vec3(open),((open*a+b)*open+c)*open),in_);
+              reflectedLight.indirectDiffuse*=lit;reflectedLight.directDiffuse*=mix(vec3(1.),lit,.6);
+              reflectedLight.indirectSpecular*=lit;reflectedLight.directSpecular*=mix(vec3(1.),lit,.8);
+            }
+          }`);
+      };
+      // It goes by the position in the world, so meshes may still be merged for the map.
+      if(!own&&!named)m.userData.mergeable=true;
+      m.needsUpdate=true;
+      return m;
+    }
+    root.traverse(o=>{if(o.isMesh)o.material=Array.isArray(o.material)?o.material.map(wear):wear(o.material);});
+    // Parts drawn away from each other no longer shade one another: whole falls from 1 to 0.
+    root.userData.occlusion={dispose(){gone=true;shade.hkOcc.value.dispose();},apart(value){whole=Math.max(0,1-value*4);if(shade.hkOccCell.value)shade.hkOccOn.value=strength*whole;}};
+    return root;
+  }
+  // The page sets `repaint`; the tools leave it, and get the finished shade in their first frame.
+  const api={apply,bake,collect,read,repaint:null,most:3.6e6};
+  return api;
+})();

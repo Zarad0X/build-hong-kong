@@ -1,0 +1,27 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {atlasContext} from "./sandbox.mjs";
+
+const one=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],quad=(a,b,c,d)=>[...a,...b,...c,...a,...c,...d];
+const part=(...quads)=>({position:new Float32Array(quads.flat()),index:null,matrices:new Float32Array(one)});
+// Open ground, a wall 10 m high along z = 0, and a canopy 2 m deep at a height of 4 m.
+const street=()=>part(quad([-20,0,-20],[-20,0,20],[20,0,20],[20,0,-20]),quad([-10,0,0],[10,0,0],[10,10,0],[-10,10,0]),quad([-10,4,0],[10,4,0],[10,4,2],[-10,4,2]));
+
+test("light is lost under a canopy and at the foot of a wall, not in the open",async()=>{
+  const {HK_OCCLUSION:o}=await atlasContext(),r=o.bake({parts:[street()],most:4e5}),at=(p,n)=>o.read(r,p,n);
+  const open=at([0,8.5,0],[0,0,1]),under=at([0,3.5,0],[0,0,1]),soffit=at([0,4,1],[0,-1,0]),foot=at([0,0,.4],[0,1,0]);
+  assert(open>.85,`a wall in the open keeps its light: ${open}`);
+  for(const [name,value] of Object.entries({under,soffit,foot})) assert(value<open-.2&&value>.15,`${name}: ${value}`);
+});
+
+test("only entries that ask for it are changed, and batching stays allowed",async()=>{
+  const {HK_OCCLUSION:o,THREE:T}=await atlasContext(),root=new T.Group();
+  const wall=new T.MeshStandardMaterial(),glass=new T.MeshStandardMaterial({transparent:true}),lamp=new T.MeshBasicMaterial();
+  for(const m of [wall,glass,lamp]) root.add(new T.Mesh(new T.BoxGeometry(2,2,2),m));
+  o.apply(root);
+  assert(Object.hasOwn(wall,"onBeforeCompile")&&wall.userData.mergeable);
+  for(const m of [glass,lamp]) assert(!Object.hasOwn(m,"onBeforeCompile"));
+  // The same material in a second model needs cells of its own.
+  const other=new T.Group();other.add(new T.Mesh(new T.BoxGeometry(2,2,2),wall));o.apply(other);
+  assert.notEqual(other.children[0].material,wall);
+});

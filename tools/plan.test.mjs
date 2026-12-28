@@ -5,7 +5,7 @@ import {readFile,readdir} from "node:fs/promises";
 import {ledgerProblems} from "./ledger.mjs";
 import {oldForm} from "./notes.mjs";
 import {hasSheet,needsBlender,readSheet,sheetProblems} from "./plan.mjs";
-import {answerProblems,areaProblems,groundProblems,solveCamera,summary,viewProblems} from "./street.mjs";
+import {answerProblems,areaProblems,groundProblems,indoors,solveCamera,summary,viewProblems} from "./street.mjs";
 
 const at=file=>readFile(new URL("../"+file,import.meta.url),"utf8"),read=at,photo=n=>`[202${n}-05](https://example.org/${n})`;
 const row=(...c)=>`| ${c.join(" | ")} |`;
@@ -63,6 +63,8 @@ test("a street agrees with what was measured, and nothing stands in the road",as
   assert.match(groundProblems({across:across.map(r=>r.with(2,2.2))},site([]),note).join(),/odd kerb is at 3\.0, measured 2\.2/);
   assert.match(groundProblems({across:across.map(r=>r.with(1,9))},site([]),note).join(),/odd wall is not at 9\.0/);
   assert.match(groundProblems(undefined,site([]),note).join(),/measure the street first/);
+  const house=[[7,0,20,6,0,"","","",[[0,0,100,0,100,100,0,100]]]],eye=p=>indoors({a:{eye:p}},house).length;
+  assert.deepEqual([eye([5,1.6,5]),eye([5,25,5]),eye([5,1.6,9.8]),eye([5,1.6,12])],[1,0,0,0],"cameras in, over, at the wall of and beside a house");
   for(const f of (await readdir(new URL("../studio/districts/",import.meta.url))).filter(f=>f.endsWith(".views.json"))){const spec=JSON.parse(await read("studio/districts/"+f));assert.deepEqual(await areaProblems(spec,await read(`studio/districts/${spec.district}.md`).catch(()=>"")),[],f);}
 });
 test("a camera is solved from marks and tells when one of them is wrong",()=>{

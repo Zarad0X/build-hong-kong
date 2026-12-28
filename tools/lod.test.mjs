@@ -96,3 +96,15 @@ test("close models are built one at a time",async()=>{
   const ctx=await atlasContext();
   assert.deepEqual([...vm.runInContext("(()=>{const c=window.createExteriorCache(()=>{},8);return [c.turn(),c.turn()];})()",ctx)],[true,false]);
 });
+
+test("light close models stay built, heavy ones out of use make way",async()=>{
+  const ctx=await atlasContext();
+  assert.equal(vm.runInContext(`(()=>{
+    const gone=[],model=(name,busy)=>({inactive:()=>!busy,away:()=>({a:9,c:5,d:1})[name]??0,evict:()=>gone.push(name)}),c=window.createExteriorCache(()=>{},2,100),out=[];
+    const add=(name,bytes,busy)=>{const m=model(name,busy);out.push(c.available()&&c.reserve(m));c.weigh(m,bytes);};
+    add("a",10);add("b",10,true);add("c",10);out.push(gone.join());   // three light ones, though two may show
+    add("d",95);out.push(gone.join());                                // the farthest go, never one in use
+    add("e",10,true);out.push(gone.join());
+    return JSON.stringify(out);
+  })()`,ctx),JSON.stringify([true,true,true,"",true,"a,c",true,"a,c,d"]));
+});

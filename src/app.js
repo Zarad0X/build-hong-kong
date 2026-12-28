@@ -201,6 +201,7 @@
   }
 
   function release(old){
+    old.userData.occlusion?.dispose();
     const seen=new Set();
     old.traverse(part=>{
       if(!part.isMesh&&!part.isPoints&&!part.isLine) return;
@@ -241,7 +242,16 @@
     // dense district; a phone has neither the memory nor the pixels for more than two.
     const handheld=smallScreen()||matchMedia("(pointer: coarse)").matches;
     let samples=0;
-    const lods=[],cache=window.createExteriorCache(release,handheld?2:8);
+    const lods=[],cache=window.createExteriorCache(old=>{keepShaders(old);release(old);},handheld?2:8,handheld?0:(navigator.deviceMemory??8)>=8?1e9:4e8);
+    // Three.js deletes a shader with the last material that uses it, and compiling it again for the next model halts
+    // the drawing. One use too many keeps it; there are a few hundred at most, whatever is built and given up.
+    const kept=new Set();
+    function keepShaders(old){
+      old.traverse(part=>{
+        for(const material of part.material?[].concat(part.material):[])
+          for(const program of renderer.properties.get(material).programs?.values()??[])if(!kept.has(program)){kept.add(program);program.usedTimes++;}
+      });
+    }
     // Starts the shaders of a hidden model and resolves once the driver has them, at most 1.5 s later.
     // Not compileAsync: it throws if the model is given up, and its materials disposed, while it waits.
     function compiled(model,wanted){
@@ -337,12 +347,24 @@
         const {centre,radius}=cityChunks[index];
         if(Math.hypot(centre.x-zone.x,centre.z-zone.z)<radius+reach) dropChunk(index);
       }
+      for(const cell of farCells.values())if(Math.hypot(cell.x-zone.x,cell.z-zone.z)<cell.radius+reach)farQueue.add(cell);
+      if(farQueue.size)map.triggerRepaint();
+    }
+    // How far a point lies inside an outline; less than nothing outside it.
+    function depth(ring,x,z){
+      let near=Infinity,inside=false;
+      for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+        const [ax,az]=ring[j],[bx,bz]=ring[i],vx=bx-ax,vz=bz-az,t=Math.max(0,Math.min(1,((x-ax)*vx+(z-az)*vz)/(vx*vx+vz*vz||1)));
+        near=Math.min(near,Math.hypot(x-ax-vx*t,z-az-vz*t));
+        if((az>z)!==(bz>z)&&x<(ax-bx)*(z-bz)/(az-bz)+bx) inside=!inside;
+      }
+      return inside?near:-near;
     }
     function covered(x,z){
       for(const zone of zones){
         const dx=x-zone.x,dz=z-zone.z;
         const lx=dx*zone.cos-dz*zone.sin,lz=dx*zone.sin+dz*zone.cos;
-        if(lx>=zone.minX&&lx<=zone.maxX&&lz>=zone.minZ&&lz<=zone.maxZ) return true;
+        if(lx>=zone.minX&&lx<=zone.maxX&&lz>=zone.minZ&&lz<=zone.maxZ&&(!zone.ring||depth(zone.ring,lx,lz)>=0)) return true;
       }
       return false;
     }
@@ -358,7 +380,61 @@
     const cityKeys=new Set(),cityQueue=[],cityChunks=[];
     const cityBudget=2200000;
     let cityOn=false,cityStale=true,cityFrame=0,cityTimer=0,cityTriangles=0,batch=null;
-    function extrude(polygon,height,base,key){
+    // The same city from afar: a box for each building (tools/far-city.mjs), always there. The boxes of a tile give way
+    // to its outlines once those stand, and stand in again when the view draws back or the outlines are let go.
+    const farCells=new Map(),farQueue=new Set(),cityCells=new Set(),farGroup=new T.Group(),farBox=new T.BoxGeometry(1,1,1).translate(0,.5,0);
+    scene.add(farGroup);
+    const farMaterial=new T.MeshBasicMaterial({toneMapped:false});
+    farMaterial.onBeforeCompile=shader=>{
+      // Shaded like the walls and roofs of extrude().
+      shader.vertexShader=shader.vertexShader.replace("#include <color_vertex>",`#include <color_vertex>
+        vec3 farOut=normalize((instanceMatrix*vec4(normal,0.)).xyz);
+        vColor.xyz*=normal.y>.5?1.2:(.86-.11*farOut.x-.166*farOut.z)*mix(.74,1.,position.y);`);
+    };
+    const cellOf=(lng,lat)=>{const n=2**14;return `${Math.floor((lng+180)/360*n)}/${Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n)}`;};
+    function raiseFar(){
+      const size=1/2**14/metre;
+      for(const [x,y,text] of window.HK_FAR_CITY){
+        const bytes=Uint8Array.from(atob(text),c=>c.charCodeAt(0)),list=[];
+        for(let i=0;i<bytes.length;i+=7){
+          const [a,b,c,wide,deep,turn,high]=bytes.subarray(i,i+7);
+          list.push({x:(x+((a<<4)+(b>>4)+.5)/4096)*size-origin.x/metre,z:(y+(((b&15)<<8)+c+.5)/4096)*size-origin.y/metre,wide,deep,turn:turn/256*Math.PI,high:high*2});
+        }
+        const cell={x:(x+.5)*size-origin.x/metre,z:(y+.5)*size-origin.y/metre,radius:size,list,mesh:null,near:false};
+        farCells.set(`${x}/${y}`,cell);farQueue.add(cell);
+      }
+      window.HK_FAR_CITY=null;
+      map.triggerRepaint();
+    }
+    // A few tiles in a frame: those nearest to the view first on arrival, later those a new model has touched.
+    function syncFar(close){
+      const started=performance.now(),turn=new T.Quaternion(),up=vector(0,1,0),at=vector(),wide=vector(),matrix=new T.Matrix4();
+      for(const cell of farQueue){
+        if(performance.now()-started>5){map.triggerRepaint();break;}
+        farQueue.delete(cell);
+        cell.mesh??=new T.InstancedMesh(farBox,farMaterial,cell.list.length);
+        let n=0,top=0;
+        for(const b of cell.list){
+          const c=Math.cos(b.turn),s=Math.sin(b.turn);
+          let inside=covered(b.x,b.z)?2:0;
+          for(const [u,v] of [[1,1],[1,-1],[-1,1],[-1,-1]])if(inside<2&&covered(b.x+(u*b.wide*c-v*b.deep*s)*.45,b.z+(u*b.wide*s+v*b.deep*c)*.45))inside++;
+          if(inside>1)continue;
+          cell.mesh.setMatrixAt(n,matrix.compose(at.set(b.x,0,b.z),turn.setFromAxisAngle(up,-b.turn),wide.set(b.wide,b.high,b.deep)));
+          cell.mesh.setColorAt(n++,cityTint.copy(cityLow).lerp(cityHigh,Math.min(1,b.high/260)));
+          top=Math.max(top,b.high);
+        }
+        cell.mesh.count=n;cell.mesh.instanceMatrix.needsUpdate=true;if(n)cell.mesh.instanceColor.needsUpdate=true;
+        cell.mesh.boundingSphere=new T.Sphere(vector(cell.x,top/2,cell.z),Math.hypot(cell.radius*.75,top/2));
+        if(!cell.mesh.parent)farGroup.add(cell.mesh);
+      }
+      for(const cell of farCells.values())if(cell.mesh)cell.mesh.visible=cell.mesh.count>0&&!(close&&cell.near);
+    }
+    // Every outline seen in these tiles stands now.
+    function settleCells(){
+      for(const key of cityCells){const cell=farCells.get(key);if(cell)cell.near=true;}
+      cityCells.clear();map.triggerRepaint();
+    }
+    function extrude(polygon,height,base,key,cell){
       const rings=[];
       for(const ring of polygon){
         const points=[];
@@ -377,9 +453,9 @@
         minX=Math.min(minX,point.x);maxX=Math.max(maxX,point.x);minZ=Math.min(minZ,point.y);maxZ=Math.max(maxZ,point.y);
       }
       if(inside*2>=outer.length||covered((minX+maxX)/2,(minZ+maxZ)/2)) return;
-      batch||={positions:[],colours:[],indices:[],keys:[]};
+      batch||={positions:[],colours:[],indices:[],keys:[],cells:new Set()};
       const {positions,colours,indices}=batch;
-      batch.keys.push(key);
+      batch.keys.push(key);batch.cells.add(cell);
       cityTint.copy(cityLow).lerp(cityHigh,Math.min(1,height/260));
       const push=(x,y,z,shade)=>{positions.push(x,y,z);colours.push(cityTint.r*shade,cityTint.g*shade,cityTint.b*shade);};
       for(const points of rings){
@@ -404,6 +480,7 @@
       const [gone]=cityChunks.splice(index,1);
       city.remove(gone.mesh);gone.mesh.geometry.dispose();
       for(const key of gone.keys) cityKeys.delete(key);
+      for(const key of gone.cells){const cell=farCells.get(key);if(cell)cell.near=false;}
       cityTriangles-=gone.triangles;
       cityStale=true;
       clearTimeout(cityTimer);
@@ -419,7 +496,7 @@
       const mesh=new T.Mesh(geometry,cityMaterial);
       city.add(mesh);
       const triangles=batch.indices.length/3;
-      cityChunks.push({mesh,keys:batch.keys,triangles,centre:geometry.boundingSphere.center,radius:geometry.boundingSphere.radius});
+      cityChunks.push({mesh,keys:batch.keys,cells:batch.cells,triangles,centre:geometry.boundingSphere.center,radius:geometry.boundingSphere.radius});
       cityTriangles+=triangles;
       batch=null;
       // Far districts are let go once the total grows; they are rebuilt when revisited.
@@ -443,24 +520,26 @@
         if(batch&&batch.positions.length>150000) finishBatch();
       }
       if(cityQueue.length) cityFrame=requestAnimationFrame(cityStep);
-      else finishBatch();
+      else{finishBatch();settleCells();}
     }
     function scanCity(){
       if(!cityOn||!cityStale||!is3D||map.getZoom()<14) return;
       cityStale=false;
       for(const feature of map.querySourceFeatures("openmaptiles",{sourceLayer:"building"})){
         const {render_height:height,render_min_height:base=0,hide_3d:outline}=feature.properties;
-        if(!(height>0)||outline) continue;
+        // Tiles of a lower zoom, towards the horizon, hold the same buildings merged and cut down: the boxes do better.
+        if(!(height>0)||outline||(feature._vectorTileFeature?._z??14)<14) continue;
         const polygons=feature.geometry.type==="Polygon"?[feature.geometry.coordinates]:feature.geometry.coordinates;
         for(const polygon of polygons){
           const ring=polygon[0];
-          const key=`${ring[0][0]},${ring[0][1]},${ring.length},${height}`;
+          const key=`${ring[0][0]},${ring[0][1]},${ring.length},${height}`,cell=cellOf(...ring[0]);
+          cityCells.add(cell);
           if(cityKeys.has(key)) continue;
           cityKeys.add(key);
-          cityQueue.push([polygon,height,Math.min(base,height),key]);
+          cityQueue.push([polygon,height,Math.min(base,height),key,cell]);
         }
       }
-      if(cityQueue.length&&!cityFrame) cityFrame=requestAnimationFrame(cityStep);
+      if(!cityFrame){if(cityQueue.length) cityFrame=requestAnimationFrame(cityStep);else settleCells();}
     }
     function startCity(){
       cityOn=true;
@@ -472,6 +551,7 @@
       });
       map.on("moveend",scanCity);
       scanCity();
+      window.HK_LOADER.files(window.HK_FAR_SCRIPTS).then(raiseFar).catch(error=>console.warn("遠處的城市未能載入",error));
     }
     // Landmarks in or near the view are built first, a few per frame, and `done` runs when
     // they stand. The rest follow one at a time while the page is idle, nearest first, so
@@ -545,11 +625,12 @@
     // After a failed download the street layer waits before trying again, instead of every frame.
     let ground,pending,retire,needed=false,groundRetryAt=0;
     function syncGround(){
-      needed=is3D&&map.getZoom()>=(ground?.visible?14.48:14.67)&&siteFrustum.setFromProjectionMatrix(camera.projectionMatrix).intersectsBox(siteBounds);
+      // It stays however far the view draws back; only a phone lets it go, once it is out of sight.
+      needed=is3D&&(cityOn||map.getZoom()>=14.67)&&siteFrustum.setFromProjectionMatrix(camera.projectionMatrix).intersectsBox(siteBounds);
       if(ground){
         ground.visible=needed;
         if(needed&&retire){clearTimeout(retire);retire=null;}
-        if(!needed&&!retire)retire=setTimeout(()=>{
+        if(!needed&&!retire&&handheld)retire=setTimeout(()=>{
           if(!needed&&ground){scene.remove(ground);release(ground);ground=null;}
           retire=null;
         },24000);
@@ -566,6 +647,8 @@
         // Paving, kerbs, street furniture and trees: several hundred static meshes that
         // share a few dozen materials. None of it is clickable.
         window.batchLandmarkForMap(ground,()=>true);
+        const whole=new T.Box3().setFromObject(ground).getBoundingSphere(new T.Sphere());
+        details.push({parts:ground.userData.sizedParts,centre:whole.center,radius:whole.radius,hidden:0});
         ground.userData.facade.view.toLocal.copy(ground.matrixWorld).invert();
         ground.userData.alignStreet();
         map.triggerRepaint();
@@ -573,20 +656,20 @@
     }
     // Street surfaces between the landmarks: fetched and built when the view first comes near.
     // `blocks` is the area whose ordinary buildings are modelled too; the plain city leaves it out.
-    const streets=window.HK_STREETS.map(({id,coordinates,box,blocks,scripts,planting=[],props=[]})=>{
+    const streets=window.HK_STREETS.map(({id,coordinates,box,blocks,within,scripts,planting=[],props=[]})=>{
       const at=maplibregl.MercatorCoordinate.fromLngLat(coordinates),scale=at.meterInMercatorCoordinateUnits()/metre;
       const point=vector((at.x-origin.x)/metre,.32,(at.y-origin.y)/metre);
-      return {id,box,blocks,scripts,planting,props,scale,point,bounds:new T.Box3(vector(box[0],-1,box[1]).multiplyScalar(scale).add(point),vector(box[2],blocks?250:30,box[3]).multiplyScalar(scale).add(point)),model:null,since:0,retryAt:0,replantAt:0};
+      return {id,box,blocks,within,scripts,planting,props,scale,point,bounds:new T.Box3(vector(box[0],-1,box[1]).multiplyScalar(scale).add(point),vector(box[2],blocks?250:30,box[3]).multiplyScalar(scale).add(point)),model:null,since:0,retryAt:0,replantAt:0};
     });
     const streetEye=vector(0,0,0);
-    function syncStreets(rise){
+    function syncStreets(){
       siteFrustum.setFromProjectionMatrix(camera.projectionMatrix);
       const zoom=map.getZoom();
       for(const street of streets){
-        const near=!alone&&siteFrustum.intersectsBox(street.bounds),wanted=is3D&&near&&zoom>=14.5;
+        const near=!alone&&siteFrustum.intersectsBox(street.bounds),wanted=is3D&&near;
         if(street.model){
-          // Everything comes in over half a zoom level, the same both ways, and over a second when it arrives late.
-          const show=wanted?T.MathUtils.smoothstep(zoom,14.5,15.1)*Math.min(1,(performance.now()-street.since)/900):0;
+          // Everything stays at every zoom and comes in over a second when it arrives.
+          const show=wanted?Math.min(1,(performance.now()-street.since)/900):0;
           if(wanted&&performance.now()-street.since<900)map.triggerRepaint();
           street.model.visible=show>0;street.model.userData.eye.copy(siteEye);street.model.userData.show(show);
           if(street.walks){street.walks.userData.show(show);street.walks.scale.y=street.scale*Math.max(show,.001);}
@@ -598,12 +681,12 @@
             if(wanted)street.trees.userData.update(streetEye.copy(siteEye).sub(street.point).divideScalar(street.scale),close&&street.leaves==="here");
           }
           if(street.city){
-            // These rise with the plain city they stand in for, in its colours at first.
-            street.city.visible=near&&rise>0;street.city.scale.y=street.scale*Math.max(rise,.001);street.city.userData.eye.copy(siteEye);street.city.userData.show(show);
+            // These stand at once in the colours of the plain city and take on their own.
+            street.city.visible=wanted;street.city.userData.eye.copy(siteEye);street.city.userData.show(show);
           }
         }
-        // Fetched a little before it is wanted.
-        if(!is3D||!near||zoom<14)continue;
+        // From afar these wait until the landmarks of the opening view stand.
+        if(!wanted||zoom<14&&!cityOn)continue;
         const again=()=>{setTimeout(()=>map.triggerRepaint(),30100);return performance.now()+30000;};
         if(!street.model&&!street.busy&&performance.now()>=street.retryAt){
           street.busy=true;
@@ -619,12 +702,13 @@
             if(street.blocks){
               const city=street.city=window.buildStreetBlocks(street.id),[minX,minZ,maxX,maxZ]=street.blocks.map(v=>v*street.scale);
               city.position.copy(street.point);city.scale.setScalar(street.scale);scene.add(city);
-              addZone({x:street.point.x,z:street.point.z,cos:1,sin:0,minX,maxX,minZ,maxZ});
+              addZone({x:street.point.x,z:street.point.z,cos:1,sin:0,minX,maxX,minZ,maxZ,ring:street.within?.map(p=>p.map(v=>v*street.scale))});
               // The map cuts outlines a little differently: a building centred on the edge, or a tower beyond it on a podium
               // within, would keep its plain copy. Each of these clears its own place.
+              const [x0,z0,x1,z1]=street.blocks,rim=street.within??[[x0,z0],[x1,z0],[x1,z1],[x0,z1]];
               for(const r of window.HK_BLOCK_DATA[street.id]){
-                const xs=r[8][0].filter((_,i)=>i%2===0),zs=r[8][0].filter((_,i)=>i%2),cx=(Math.min(...xs)+Math.max(...xs))/20,cz=(Math.min(...zs)+Math.max(...zs))/20,[x0,z0,x1,z1]=street.blocks,near=2*street.scale;
-                if(Math.min(cx-x0,x1-cx,cz-z0,z1-cz)<3)addZone({x:street.point.x+cx*street.scale,z:street.point.z+cz*street.scale,cos:1,sin:0,minX:-near,maxX:near,minZ:-near,maxZ:near});
+                const xs=r[8][0].filter((_,i)=>i%2===0),zs=r[8][0].filter((_,i)=>i%2),cx=(Math.min(...xs)+Math.max(...xs))/20,cz=(Math.min(...zs)+Math.max(...zs))/20,near=2*street.scale;
+                if(depth(rim,cx,cz)<3)addZone({x:street.point.x+cx*street.scale,z:street.point.z+cz*street.scale,cos:1,sin:0,minX:-near,maxX:near,minZ:-near,maxZ:near});
               }
             }
             map.triggerRepaint();
@@ -694,16 +778,17 @@
         syncGround();
         siteEye.set(0,0,1,0).applyMatrix4(inverseProjection).divideScalar(siteEye.w);
         for(const view of glazed) view.eye.copy(siteEye);
+        cache.eye.copy(siteEye);
         if(ground?.visible){
           ground.userData.facade.view.eye.copy(siteEye);
           ground.userData.streetEye.copy(ground.userData.facade.view.eye);
         }
         const width=map.getCanvas().clientWidth;
-        // The city rises as the view comes close enough for the tiles to carry heights.
-        const rise=is3D?T.MathUtils.smoothstep(map.getZoom(),14,14.6):0;
-        syncStreets(rise);
-        city.visible=rise>0&&!alone;
-        city.scale.y=Math.max(rise,.001);
+        syncStreets();
+        // Drawn back to where a small house is under a pixel, the boxes alone are the city.
+        const close=map.getZoom()>=13.3;
+        city.visible=is3D&&close&&!alone;farGroup.visible=is3D&&!alone;
+        if(farGroup.visible)syncFar(close);
         cullDetail(camera.projectionMatrix,width);
         // Three Central towers can be in view at once. Rank first to avoid
         // loading and evicting the same hidden mid-distance glazing in a loop.
@@ -814,6 +899,7 @@
   }
 
   function startMap() {
+    Object.assign(window.HK_OCCLUSION,{repaint(){studio?.draw();map?.triggerRepaint();},most:smallScreen()?1.2e6:3.6e6});
     try {
       map=new maplibregl.Map({
         container:"map",
@@ -1002,7 +1088,7 @@
       }
       clearTimeout(clockTimer);
       model=models.get(spec.id);place=spec;
-      model.userData.setSeparation?.(0);
+      model.userData.setSeparation?.(0);model.userData.occlusion?.apart(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
       scene.add(model);
       const views=viewsOf(spec);
@@ -1210,8 +1296,9 @@
     });
     return {
       open,
+      draw,
       setView,
-      setSeparation(value){model?.userData.setSeparation?.(value);renderer.shadowMap.needsUpdate=key.castShadow;draw();}
+      setSeparation(value){model?.userData.setSeparation?.(value);model?.userData.occlusion?.apart(value);renderer.shadowMap.needsUpdate=key.castShadow;draw();}
     };
   }
 

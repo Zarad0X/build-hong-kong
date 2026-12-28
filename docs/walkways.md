@@ -1,6 +1,6 @@
 # 行人天橋
 
-香港的行人天橋是街道的一部分。它們和[街區樓](blocks.md)一樣屬於一整片，不列入地標目錄，不能點開。現在有 `central-west` 一片：中環至上環的行人天橋系統，17 段、約 1.5 公里，8 道樓梯、3 道扶手電梯，2 部升降機。
+香港的行人天橋是街道的一部分。它們和[街區樓](blocks.md)一樣屬於一整片，不列入地標目錄，不能點開。現在有三片：`central-west`，中環至上環的行人天橋系統，17 段、約 1.5 公里，8 道樓梯、3 道扶手電梯，2 部升降機；`sheung-wan`，3 道橋、約 260 米、6 道樓梯；`admiralty`，11 段橋，接起太古廣場、海富中心、政府總部、中信大廈和琳寳徑。橋頭接地標時在 `joins` 寫明那一端，接街區樓時在 `doors` 開門。
 
 ## 共用的和專屬的
 
@@ -17,6 +17,8 @@
 | 遮打大廈至郵政總局 | 實心矮牆、上闊下窄的斜柱；窗洞上方一列屏幕（只畫空白屏幕）；有折角的金屬天花、一條長燈帶、牆腳暖光；黑色圓點膠地面 | [照片 1](https://commons.wikimedia.org/wiki/File:HK_Central_Connaught_Road_footbridge_interior_June_2026_N13P_01.jpg)、[照片 2](https://commons.wikimedia.org/wiki/File:HK_Central_Connaught_Road_footbridge_interior_June_2026_N13P_02.jpg)、[照片 3](https://commons.wikimedia.org/wiki/File:HK_Central_footbridge_to_Charter_House_December_2025_N13P.jpg) |
 | 四季酒店接駁橋 | 闊約 15 米，兩個平行的頂蓋，中間露天，合共四排圓柱；頂底有弧形橫肋，邊緣有圓管；金屬板橋邊，欄外有帶狀葉和修剪成球的紫紅灌木 | [照片 1](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E5%B9%B2%E8%AB%BE%E9%81%93%E4%B8%AD_Connaught_Road_%E8%A1%8C%E4%BA%BA%E5%A4%A9%E6%A9%8B_footbridge_view_Four_Seasons_Hotel_passageway_%E5%90%B8%E7%85%99%E5%8D%80_October_2022_Px3.jpg) |
 | 郵政總局至國金商場 | 兩排白圓柱；灰色頂板向中間彎起，托着一條玻璃天窗；柱外是木格柵；玻璃欄和修剪過的灌木；郵政總局一端有一段闊梯級 | [照片 1](https://commons.wikimedia.org/wiki/File:HK_Central_Man_Yiu_Street_n_Harbour_View_Street_footbridge_stairs_to_IFC_Mall_March_2026_N13P_01.jpg)、[照片 2](https://commons.wikimedia.org/wiki/File:HK_Central_Man_Yiu_Street_footbridge_n_construction_site_in_progress_December_2025_N13P.jpg) |
+| 東慶里（干諾道西） | 淺色浪板拱頂，藍色圓柱，淺綠欄杆、深綠扶手，橋面兩旁有花盆 | [照片](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%B9%B2%E8%AB%BE%E9%81%93%E8%A5%BF_Connaught_Road_West_footbridge_February_2020_SS2_03.jpg)（2020-02） |
+| 摩利臣街 | 同樣的拱頂，朱紅柱、深藍欄杆、米色扶手；樓梯分三段，斜拱頂 | [照片](https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_%E5%B9%B2%E8%AB%BE%E9%81%93%E8%A5%BF_Connaught_Road_West_footbridge_stairs_November_2022_Px3.jpg)（2022-11） |
 | 其餘短接駁 | 沒有照片。只有橋板、平頂和欄杆，屬推斷 | 無 |
 
 信德方向支線、南豐大廈支線和交易廣場過街支線接着干諾道中主線，用同一種設計；它們各自沒有近看的照片，屬推斷。

@@ -93,7 +93,7 @@ async function main(){
     let line=cut(join(b.ways),...b.trim??[]);if(b.smooth)line=smooth(line);
     const L=length(line),along=reach(line),levels=b.levels.length===1?[[0,b.levels[0]],[1,b.levels[0]]]:b.levels.map((v,i,all)=>Array.isArray(v)?v:[i/(all.length-1),v]);
     line=line.map((p,i)=>{const t=along[i]/L,j=Math.max(1,levels.findIndex(l=>l[0]>=t-1e-9)),[a,b]=[levels[j-1],levels[j]];return [p[0],a[1]+(b[1]-a[1])*Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0]))),p[2]];});
-    const {name,kind,width,ways,levels:_,trim,smooth:__,photos,columns,...own}=b;return {name,kind,half:width/2,line,every:columns??15,...own,gaps:[]};
+    const {name,kind,width,ways,levels:_,trim,smooth:__,photos,columns,...own}=b;return {name,kind,half:width/2,line,every:columns??15,...own,gaps:[...b.gaps??[]]}; // `gaps` in the list: where a landmark's own stair or door meets it
   });
   // A bridge that runs into another ends at its edge, a little inside so that a slanting end leaves no hole, and at its
   // level. The later one in the list gives way. Two that meet end to end in one direction are one walk.

@@ -110,13 +110,18 @@ test("the tram keeps its measured size, its facts and its wire",async()=>{
 
 test("ferries keep their size, their name and the water line",async()=>{
   const ctx=await propsContext(),P=ctx.HK_PROPS,T=ctx.THREE;
-  for(const [model,length,beam] of [["lamma",28,8],["bay",35,10],["swift",30,8.6],["triple",65,14]])for(const detail of ["map",undefined]){
+  for(const [model,length,beam] of [["lamma",28,8],["bay",35,10],["swift",30,8.6],["triple",65,14],["jet",47.5,11.8]])for(const detail of ["map",undefined]){
     const boat=P.ferry({model,name:"TEST",seed:1},detail),box=new T.Box3().setFromObject(boat),size=box.getSize(new T.Vector3()),name=`${model} ${detail??"close"}`;
     assert(Math.abs(size.x-length)<.3&&size.z>=beam-.05&&size.z<beam+.9,`${name}: ${size.toArray().map(v=>v.toFixed(2))}`);
     assert(box.min.y<-.4&&box.min.y>-1,`${name}: the hull starts ${box.min.y.toFixed(2)} m from the water`);
     assert.deepEqual([boat.userData.prop.name,boat.userData.prop.length],["TEST",length]);
   }
   assert.throws(()=>P.ferry({model:"junk"}),/lamma, bay, swift, triple/);
+  // The jet takes its colours from the caller, shares its shape, and never comes up unasked.
+  const jets=["red","blue","white"].map(hull=>P.ferry({model:"jet",hull,seed:1}).getObjectByName("prop_ferry_body"));
+  assert(new Set(jets.map(j=>j.material)).size===3&&jets[1].geometry===jets[2].geometry);
+  assert.throws(()=>P.ferry({model:"jet",hull:"pink"}),/red, blue, white/);
+  for(let seed=0;seed<40;seed++)assert.notEqual(P.ferry({seed},"map").userData.prop.model,"jet");
   assert.equal(P.ferry({seed:4}).userData.prop.dirt,P.ferry({seed:4,name:"TEST"}).userData.prop.dirt);
 });
 
@@ -324,6 +329,44 @@ test("roadside furniture is deterministic per seed, drawn as instances and close
   assert.equal(new Set(keys).size,keys.length,"surfaces that differ in code must not share a program");
   const map=await atlasContext();await map.HK_LOADER.loadProps(["roadside"],"map");
   assert.throws(()=>map.HK_PROPS.roadside({}),/close detail only/);
+});
+
+test("escalators refuse what no escalator can be",async()=>{
+  const ctx=await propsContext(),{escalator}=ctx.HK_PROPS,bad=[[{},/height between the two floors/],[{rise:.4},/1 to 50/],[{rise:5,angle:32},/30 or 35/],[{rise:7,angle:35},/6 m only/],[{rise:5,step:.9},/0.6 or 0.8 or 1/],
+    [{rise:8,flat:2},/3 to 4/],[{rise:5,flights:2,directions:"up"},/one for each/],[{rise:5,gap:-1},/clear distance/],[{rise:5,balustrade:"mesh"},/glass/],[{rise:5,light:"blue"},/handrail/],[{rise:5,handrail:"black"},/colour/],[{rise:5,length:9},/follows from rise and angle/]];
+  for(const [o,why] of bad)assert.throws(()=>escalator.plan(o),why,JSON.stringify(o));
+  const map=await atlasContext();await map.HK_LOADER.loadProps(["escalator"],"map");
+  assert.throws(()=>map.HK_PROPS.escalator({rise:5}),/close detail only/);assert(map.HK_PROPS.escalator.plan({rise:5}).length>10,"the map model can ask for the plan");
+});
+
+test("escalators meet both floors, carry the handrail on the balustrade and stay light",async()=>{
+  const ctx=await propsContext(),P=ctx.HK_PROPS,T=ctx.THREE,hk=ctx.makeHKFinishes(new T.Group(),undefined);
+  const hit=(g,from,to)=>new T.Raycaster(new T.Vector3(...from),new T.Vector3(...to)).intersectObject(g,true)[0];
+  for(const balustrade of ["glass","panel"])for(const angle of [30,35])for(const [rise,step] of [[1,.6],[3.37,.8],[5,1],[6,1]]){
+    const g=P.escalator({hk,rise,angle,step,balustrade,light:"skirt",directions:"up"}),f=g.userData.prop,plan=P.escalator.plan({rise,angle,step,balustrade}),name=`${balustrade} ${angle} degrees, ${rise} m`;
+    g.updateMatrixWorld(true);
+    for(const [x,y] of [[f.start+.3,0],[f.length+.6,rise]])assert(Math.abs(hit(g,[x,y+2,0],[0,-1,0]).point.y-y)<1e-6,`${name}: the plate at ${x.toFixed(2)} lies in its floor`);
+    let last=-1;
+    for(let x=.02;x<f.length;x+=.03){
+      const y=hit(g,[x,rise+3,0],[0,-1,0]).point.y;assert(y>=last-1e-6,`${name}: steps only rise`);assert(y-last<.25||last<0,`${name}: no riser above 24 cm`);last=y;
+      assert(y-plan.y(x)<.01&&plan.y(x)-y<.24,`${name}: a step ${(y-plan.y(x)).toFixed(3)} m off its line`);
+    }
+    // From the middle outwards: the balustrade below, the handrail above it, on both sides and round the newels.
+    for(const side of [-1,1])for(const x of [-.55,.2,f.length/2,f.length-.2,f.length+.55]){
+      const y=plan.y(x),panel=hit(g,[x,y+.6,0],[0,0,side]),rail=hit(g,[x,rise+3,side*(step/2+.18)],[0,-1,0]);
+      assert(panel&&Math.abs(panel.point.z)>step/2&&Math.abs(panel.point.z)<=step/2+.18,`${name}: a balustrade stands at ${x.toFixed(2)}`);
+      const height=rail.point.y-y;assert(Math.abs(x)<f.length&&x>0?Math.abs(height-1)<.004:height>.85&&height<1,`${name}: handrail at ${height.toFixed(3)} m, x ${x.toFixed(2)}`);
+      const edge=hit(g,[x,rail.point.y-.018,0],[0,0,side]);assert(Math.abs(Math.abs(edge.point.z)-step/2-.14)<.012,`${name}: the handrail lies over its balustrade`);
+    }
+    let bad=0;g.traverse(o=>{if(o.isMesh)for(const a of Object.values(o.geometry.attributes))for(const v of a.array)bad+=!Number.isFinite(v);});
+    assert.equal(bad,0);assert(P.triangles(g)<=6000&&g.children.length<=4,`${name}: ${P.triangles(g)} triangles, ${g.children.length} draws`);
+  }
+  const two=P.escalator({hk,rise:5,flights:2,gap:.4,directions:["up","down"],seed:"a"}),same=P.escalator({hk,rise:5,flights:2,gap:.4,directions:["up","down"],seed:"a"}),other=P.escalator({hk,rise:5,flights:2,gap:.4,directions:["up","down"],seed:"b"});
+  assert.equal(fingerprint(two),fingerprint(same));assert.notEqual(fingerprint(two),fingerprint(other));
+  assert(two.children.length<=4&&Math.abs(new T.Box3().setFromObject(two).getSize(new T.Vector3()).z-3.7)<1e-4,"two flights and their gap, in the same draws");
+  // Against a manufacturer's table (TK Elevator, page 10: 2 level steps, 30 degrees): 2.21 and 2.49 m beyond the slope's own length.
+  const p=P.escalator.plan({rise:5});assert(Math.abs(p.overall-5*Math.sqrt(3)-4.7)<.12,`${p.overall.toFixed(2)} m over all`);
+  const [from]=p.opening(.3);assert(p.y(from)+2.3<=4.71&&p.y(from+.05)+2.3>4.7,"the upper floor opens where the headroom ends");
 });
 
 test("street materials get their own shader for every set of options",async()=>{

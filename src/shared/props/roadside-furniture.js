@@ -282,7 +282,7 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
     g.setAttribute("normal", new T.Float32BufferAttribute(pos.map((_, k) => k % 3 === 1 ? 1 : 0), 3)); g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2)); g.setIndex(ix);
     const m = surface === "concrete" ? concrete({ path: true, ...look }) : surface === "bricks" ? bricks(look) : surface === "asphalt" ? asphalt({ path: true, ...look }) : own(surface);
     m.vertexColors = m.transparent = true; m.depthWrite = false; Object.assign(m, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
-    const mesh = new T.Mesh(g, m); mesh.receiveShadow = true; mesh.renderOrder = -2; fading.push(mesh); return mesh;
+    const mesh = new T.Mesh(g, m); mesh.receiveShadow = mesh.userData.ground = true; mesh.renderOrder = -2; fading.push(mesh); return mesh;
   }
 
   // Turns everything placed since the last call into meshes under `group`.

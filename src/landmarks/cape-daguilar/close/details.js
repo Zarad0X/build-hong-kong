@@ -45,44 +45,121 @@ window.cdCloseDetails=(kit,cfg)=>{
     return geo;
   }
 
-  // ---------------------------------------------------------------------------
-  // 1. CLEAN THICK WHITEWASHED LIME-PLASTER SHAFT & CORNICE (01.jpg, 02.jpg, 14.jpg, 15.jpg, 16.jpg)
-  //    ZERO dark masonry grid lines & ZERO heavy black rain ring under cornice!
-  //    Underlying 1875 dressed granite courses telegraph ONLY as subtle white-on-white raking-light
-  //    bump relief under thick hand-troweled ivory-white limewash with gentle realistic coastal patina!
-  // ---------------------------------------------------------------------------
-  const limeBump=makeTex(1024,1024,(ctx,w,h)=>{
-    ctx.fillStyle="#c8c8c8";ctx.fillRect(0,0,w,h);
-    const rb=hk.rng(18752);
-    // Very gentle, soft-edged underlying stone course relief (purely geometric bump under thick paint — 01.jpg, 16.jpg!)
-    const rows=20,cols=10,rh=h/rows,cw=w/cols;
-    for(let r=0;r<rows;r++){
-      const off=(r%2)*0.5;
-      for(let c=-1;c<=cols;c++){
-        const x=(c+off)*cw,y=r*rh;
-        const v=194+Math.floor((rb()-0.5)*20);
-        ctx.fillStyle=`rgb(${v},${v},${v})`;
-        ctx.fillRect(x+4,y+4,cw-8,rh-8);
-        // Soft wide feathered mortar indentation (light grey #9a9a9a, NOT dark harsh lines!)
-        ctx.strokeStyle="rgba(148,148,148,0.45)";ctx.lineWidth=6.5;
-        ctx.strokeRect(x+2,y+2,cw-4,rh-4);
+  // Seamless tileable heightfield -> tangent-space normal map (crisp physical raking-light relief!)
+  function makeNormalMap(w,h,fillH,sx,sy,rx=1,ry=1){
+    const H=new Float32Array(w*h);
+    fillH(H,w,h);
+    const data=new Uint8Array(w*h*4);
+    for(let y=0;y<h;y++){
+      const ym=(y-1+h)%h, yp=(y+1)%h;
+      for(let x=0;x<w;x++){
+        const xm=(x-1+w)%w, xp=(x+1)%w;
+        const gx=(H[y*w+xp]-H[y*w+xm])*sx;
+        const gy=(H[yp*w+x]-H[ym*w+x])*sy;
+        let nx=-gx, ny=-gy, nz=1.0;
+        const inv=1/Math.hypot(nx,ny,nz);
+        nx*=inv; ny*=inv; nz*=inv;
+        const i=(y*w+x)*4;
+        data[i  ]=Math.max(0,Math.min(255,Math.round((nx*0.5+0.5)*255)));
+        data[i+1]=Math.max(0,Math.min(255,Math.round((ny*0.5+0.5)*255)));
+        data[i+2]=Math.max(0,Math.min(255,Math.round((nz*0.5+0.5)*255)));
+        data[i+3]=255;
       }
     }
-    // Broad uneven hand-troweled limewash plaster undulations (raking sunlight texture in 01.jpg & 16.jpg!)
-    for(let i=0;i<1100;i++){
-      const v=128+Math.floor((rb()-0.5)*110);
-      ctx.fillStyle=`rgba(${v},${v},${v},0.16)`;
-      ctx.beginPath();
-      ctx.ellipse(rb()*w,rb()*h,9+rb()*30,6+rb()*20,rb()*Math.PI,0,Math.PI*2);
-      ctx.fill();
+    const tex=new T.DataTexture(data,w,h,T.RGBAFormat);
+    tex.wrapS=tex.wrapT=T.RepeatWrapping;
+    tex.repeat.set(rx,ry);
+    tex.anisotropy=8;
+    tex.colorSpace=T.NoColorSpace;
+    tex.generateMipmaps=true;
+    tex.minFilter=T.LinearMipmapLinearFilter;
+    tex.magFilter=T.LinearFilter;
+    tex.needsUpdate=true;
+    return tex;
+  }
+
+  // Deterministic tileable smooth 2D value noise over integer periods (px, py)
+  function tileNoise(u,v,px,py,seed){
+    const x=u*px, y=v*py;
+    const x0=Math.floor(x), y0=Math.floor(y);
+    const fx=x-x0, fy=y-y0;
+    const sx=fx*fx*(3-2*fx), sy=fy*fy*(3-2*fy);
+    const h=(ix,iy)=>{
+      const ax=((ix%px)+px)%px, ay=((iy%py)+py)%py;
+      const n=Math.sin(ax*127.1+ay*311.7+seed*74.7)*43758.5453;
+      return n-Math.floor(n);
+    };
+    const a=h(x0,y0), b=h(x0+1,y0), c=h(x0,y0+1), d=h(x0+1,y0+1);
+    return a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 1. WEATHERED WHITEWASHED LIME-PLASTER SHAFT & CORNICE (08.jpg, 01.jpg, 03.jpg, 16.jpg)
+  //    Continuous 21 horizontal ashlar stone courses & staggered vertical joints telegraphing
+  //    through thick uneven hand-troweled rough coastal whitewash + subtle rain runoff streaks!
+  //    UV mapping on tower shaft: u = 0..2 around 360 deg (8.15 m/tile), v = 0..1 over 7.0 m height!
+  // ---------------------------------------------------------------------------
+  const limeNormal=makeNormalMap(1024,1024,(H,w,h)=>{
+    const rows=21, cols=11; // 21 horizontal courses over 7.0 m (~33.3 cm each), 22 blocks around tower
+    const blockOff=new Float32Array(rows*cols);
+    const rb=hk.rng(18752);
+    for(let i=0;i<blockOff.length;i++) blockOff[i]=(rb()-0.5)*0.22;
+    const smooth=(a,b,t)=>{const k=Math.max(0,Math.min(1,(t-a)/(b-a)));return k*k*(3-2*k);};
+    for(let py=0;py<h;py++){
+      const v=py/h;
+      for(let px=0;px<w;px++){
+        const u=px/w;
+        // Organic hand-laid course bed waviness (breaks rigid CAD lines!)
+        const wavY=0.0024*Math.sin(u*Math.PI*6+v*11.0)+0.0014*Math.cos(u*Math.PI*14-v*23.0);
+        const vr=(v+wavY)*rows;
+        const rIdx=((Math.floor(vr)%rows)+rows)%rows;
+        const fy=vr-Math.floor(vr); // 0..1 within horizontal stone course
+        const stag=(rIdx%2)*0.5+0.04*Math.sin(rIdx*4.7);
+        const ur=(u*cols+stag);
+        const cIdx=((Math.floor(ur)%cols)+cols)%cols;
+        const fx=ur-Math.floor(ur); // 0..1 within individual stone block
+
+        // 1a. Shallow continuous horizontal bed joints under thick limewash (淺淺的橫縫 — 08.jpg, 01.jpg, 16.jpg!)
+        //     Modulated organically so thick hand-troweled whitewash fills some stretches softer than others!
+        const patchFill=0.45+0.55*tileNoise(u,v,5,4,131);
+        const dH=Math.min(fy,1-fy);
+        const hGroove=(1-smooth(0.014,0.105,dH))*patchFill;
+        // 1b. Softer staggered vertical head joints (~55% as deep as horizontal courses)
+        const dV=Math.min(fx,1-fx);
+        const vGroove=(1-smooth(0.010,0.062,dV))*patchFill;
+        // Subtle convex stone pillow + slight block-to-block proudness under render
+        const blockCrown=Math.sin(fy*Math.PI)*Math.sin(fx*Math.PI);
+        const stoneH=0.52+blockOff[rIdx*cols+cIdx]*0.28+0.045*blockCrown-0.145*hGroove-0.080*vGroove;
+
+        // 1c. Broad uneven hand-troweled lime plaster undulations (起伏 — 03.jpg, 08.jpg!)
+        const undul=(tileNoise(u,v,6,5,11)-0.5)*0.30
+                   +(tileNoise(u,v,13,11,23)-0.5)*0.22
+                   +(tileNoise(u,v,27,23,37)-0.5)*0.15;
+
+        // 1d. Coarse rough-cast coastal limewash stipple & brush texture (粗糙的凹凸 — 01.jpg, 03.jpg!)
+        const rough=(tileNoise(u,v,64,56,53)-0.5)*0.16
+                   +(tileNoise(u,v,144,128,71)-0.5)*0.12
+                   +(tileNoise(u,v,256,256,97)-0.5)*0.08;
+
+        H[py*w+px]=stoneH+undul+rough;
+      }
     }
-    // Fine stippled limewash plaster orange-peel brush grit
-    for(let i=0;i<46000;i++){
-      const v=rb()>0.5?240:122;
-      ctx.fillStyle=`rgba(${v},${v},${v},0.26)`;
-      ctx.fillRect(rb()*w,rb()*h,1+rb()*2.5,1+rb()*2.5);
+  },1.95,2.05,1,1);
+
+  // Rough hand-plastered limewash normal map (NO block grid) for classical turned cornice mouldings (03.jpg, 16.jpg)
+  const plasterNormal=makeNormalMap(512,512,(H,w,h)=>{
+    for(let py=0;py<h;py++){
+      const v=py/h;
+      for(let px=0;px<w;px++){
+        const u=px/w;
+        H[py*w+px]=0.5
+          +(tileNoise(u,v,8,8,19)-0.5)*0.32
+          +(tileNoise(u,v,22,22,41)-0.5)*0.22
+          +(tileNoise(u,v,64,64,67)-0.5)*0.16
+          +(tileNoise(u,v,148,148,89)-0.5)*0.11;
+      }
     }
-  },3,2,false);
+  },2.4,2.4,2,2);
 
   const LIME_SHADER=`
     vec3 n=cdN;
@@ -92,45 +169,57 @@ window.cdCloseDetails=(kit,cfg)=>{
     vec2 uCyl=vec2(dir.x*3.6+dir.y*1.9, ty);
     vec2 vCyl=vec2(dir.y*3.6-dir.x*1.9, ty);
     vec2 pFlat=cdFace(hkPos,n);
-    float fw=cdFine(pFlat), near=1.-smoothstep(.003,.024,fw);
+    float fw=cdFine(pFlat), near=1.-smoothstep(.003,.028,fw);
 
-    // Clean thick warm ivory-white limewash (01.jpg, 14.jpg, 15.jpg, 16.jpg) with subtle trowel variation & fine grit
+    // Textured warm coastal whitewash with subtle plaster mottling, trowel patches & fine rough grit (01.jpg, 03.jpg, 08.jpg)
     float patch1=hsValue(uCyl*.55+vCyl*.32);
     float patch2=hsValue(uCyl*1.8-vCyl*1.1+4.3);
-    float stucco=hsValue(uCyl*9.5+vCyl*7.2+9.1)*.6+hsValue(uCyl*24.+vCyl*21.)*.4;
+    float stucco=hsValue(uCyl*9.5+vCyl*7.2+9.1)*.58+hsValue(uCyl*26.+vCyl*22.)*.42;
     float grit=(hsHash(floor(pFlat*155.))-.5)*near;
 
-    vec3 tone=vec3(.98,.97,.945)*(.95+.055*patch1+.038*(patch2-.5)+.042*(stucco-.5)+.055*grit);
-    tone=mix(tone,tone*vec3(.95,.94,.91),smoothstep(.48,.88,patch2)*.30);
+    vec3 tone=vec3(.975,.968,.946)*(.935+.075*patch1+.052*(patch2-.5)+.065*(stucco-.5)+.065*grit);
+    tone=mix(tone,tone*vec3(.935,.925,.895),smoothstep(.44,.86,patch2)*.38);
 
-    // Gentle, realistic, non-uniform coastal water streaks (subtle 2021-11 weathered limewash, ZERO black ring!)
-    float sA=hsValue(vec2(dir.x*11.+dir.y*7., ty*.22+1.3));
-    float sB=hsValue(vec2(dir.x*27.-dir.y*19., ty*.45+5.1));
-    float sC=hsValue(vec2(dir.x*53.+dir.y*37., ty*1.1+9.7));
-    float streak=smoothstep(.48,.86,sA*.45+sB*.35+sC*.25);
+    // Extremely subtle warm-ivory micro-shadow inside the 21 underlying horizontal stone courses (NEVER dark brick lines!)
+    // Matches exact vertical course rhythm of limeNormal so shallow courses read softly even in flat frontal light!
+    float onShaft=step(1.48,ty)*step(ty,8.48)*(1.-step(.65,abs(n.y)));
+    float wavC=.0024*sin(ang*3.+ty*1.57)+.0014*cos(ang*7.-ty*3.28);
+    float cy=fract(((ty-1.48)/7.0+wavC)*21.0);
+    float cDist=min(cy,1.-cy);
+    float hSeam=(1.-smoothstep(.010,.085,cDist))*onShaft;
+    tone*=1.-.022*hSeam*(.55+.65*patch2);
 
-    // Soft patchy warmth/shadow tucked under cornice curves (never dark black band!)
-    float underCornice=1.-smoothstep(.0,1.15+1.10*sA,max(0.,8.50-ty));
-    float corniceRun=step(ty,8.55)*step(6.0,ty)*underCornice*streak;
-    tone=mix(tone,tone*vec3(.86,.85,.82),clamp(corniceRun*.38,0.,.22));
+    // Subtle organic wavering vertical coastal water streaks (少量水漬 — 01.jpg, 03.jpg, 08.jpg, 16.jpg)
+    float sway=hsValue(vec2(dir.x*4.5+dir.y*3.1, ty*.35))*.26;
+    float sA=hsValue(vec2(dir.x*9.+dir.y*6.+sway, ty*.18+1.3));
+    float sB=hsValue(vec2(dir.x*24.-dir.y*18.+sway*2.2, ty*.38+5.1));
+    float sC=hsValue(vec2(dir.x*52.+dir.y*36., ty*.95+9.7));
+    float streak=smoothstep(.40,.82,sA*.42+sB*.36+sC*.26);
+    float clump=smoothstep(.28,.76,hsValue(vec2(dir.x*3.4-dir.y*2.8, ty*.12+7.)));
 
-    // Gentle sunlit limewash warmth on the 3 rounded cornice rings (16.jpg)
+    // Patchy uneven coastal water runs below the cornice overhang (ty = 5.8..8.52 m, varying around circumference!)
+    float underCornice=1.-smoothstep(.0,1.45+1.50*sA*clump,max(0.,8.50-ty));
+    float corniceRun=step(ty,8.55)*step(5.5,ty)*underCornice*streak*(.42+.58*clump);
+    tone=mix(tone,tone*vec3(.78,.77,.72),clamp(corniceRun*.62,0.,.30));
+
+    // Gentle sunlit limewash patina & recess shade on the 3 rounded cornice rings (03.jpg, 16.jpg)
     float onCornice=step(8.42,ty)*step(ty,9.72)*(1.-step(.72,n.y));
-    float coveSoft=smoothstep(.05,-.65,n.y);
-    tone=mix(tone,tone*vec3(.85,.84,.80),onCornice*clamp(.22*coveSoft+.14*streak,0.,.28));
+    float coveSoft=smoothstep(.08,-.65,n.y);
+    tone=mix(tone,tone*vec3(.80,.79,.74),onCornice*clamp(.30*coveSoft+.20*streak,0.,.34));
 
-    // Subtle localized rain runoff streaks directly beneath lower corners of "158" window sill (01.jpg, 16.jpg)
-    float winCorner=exp(-pow((abs(ang)-.115)/.055,2.));
-    float belowWin=step(ty,6.98)*step(5.0,ty)*(1.-smoothstep(.0,1.45+.65*sB,max(0.,6.96-ty)));
-    tone=mix(tone,tone*vec3(.82,.81,.78),clamp(winCorner*belowWin*(.38+.62*streak)*.48,0.,.28));
+    // Localized rainwater drip streaks beneath lower corners of "158" recessed window (01.jpg, 03.jpg, 16.jpg)
+    float winCorner=exp(-pow((abs(ang)-.115)/.062,2.));
+    float belowWin=step(ty,6.98)*step(4.6,ty)*(1.-smoothstep(.0,1.80+.80*sB,max(0.,6.96-ty)));
+    tone=mix(tone,tone*vec3(.76,.75,.70),clamp(winCorner*belowWin*(.45+.55*streak)*.64,0.,.34));
 
-    // Subtle rain drip flanking outer Gibbs granite arch quoins (01.jpg, 03.jpg)
-    float doorFlank=smoothstep(.56,.25,abs(ang))*step(1.48,ty)*step(ty,5.10);
-    tone=mix(tone,tone*vec3(.87,.86,.82),clamp(doorFlank*streak*.28,0.,.20));
+    // Subtle rain runoff streaks flanking & just above the outer Gibbs granite arch quoins (03.jpg!)
+    float doorFlank=smoothstep(.64,.24,abs(ang))*step(1.48,ty)*step(ty,5.45);
+    float quoinDrip=smoothstep(.42,.80,hsValue(vec2(ang*28.,ty*.35+3.)))*doorFlank;
+    tone=mix(tone,tone*vec3(.79,.78,.73),clamp((doorFlank*streak*.40+quoinDrip*.42),0.,.26));
 
-    // Gentle coastal dampness directly above granite base plinth coping (ty = 1.48..2.25 m)
-    float plinthDamp=step(1.44,ty)*(1.-smoothstep(.0,.72+.35*sA,max(0.,ty-1.48)));
-    tone=mix(tone,tone*vec3(.86,.85,.80),plinthDamp*(.30+.70*patch2)*.34);
+    // Subtle damp splash & weathering directly above granite base plinth coping (ty = 1.48..2.35 m)
+    float plinthDamp=step(1.44,ty)*(1.-smoothstep(.0,.85+.45*sA,max(0.,ty-1.48)));
+    tone=mix(tone,tone*vec3(.80,.79,.74),plinthDamp*(.36+.64*patch2)*.42);
 
     // Gallery waterproofed white roof deck (17.jpg: clean bright off-white with subtle edge wear)
     if(n.y>.72&&ty>9.55){
@@ -141,34 +230,48 @@ window.cdCloseDetails=(kit,cfg)=>{
       tone=mix(tone,vec3(.78,.77,.73),clamp(rimDirt*(.32+.50*damp),0.,.32));
     }
 
-    // Keep doorway recessed plaster lunette warm & sunlit-bounced (ZERO dark void behind fanlight!)
     ${HOLD}
     outgoingLight*=tone;
   `;
 
-  mats.lime.bumpMap=limeBump;mats.lime.bumpScale=0.044;mats.lime.roughness=0.87;mats.lime.needsUpdate=true;
-  mats.corniceWhite.bumpMap=limeBump;mats.corniceWhite.bumpScale=0.020;mats.corniceWhite.roughness=0.84;mats.corniceWhite.needsUpdate=true;
+  mats.lime.normalMap=limeNormal;mats.lime.normalScale=new T.Vector2(0.96,0.96);mats.lime.roughness=0.89;mats.lime.needsUpdate=true;
+  mats.corniceWhite.normalMap=plasterNormal;mats.corniceWhite.normalScale=new T.Vector2(0.42,0.42);mats.corniceWhite.roughness=0.85;mats.corniceWhite.needsUpdate=true;
   shade(mats.lime,"lime",LIME_SHADER);
   shade(mats.corniceWhite,"cornice",LIME_SHADER);
 
   // ---------------------------------------------------------------------------
   // 2. ROUGH-HEWN CHISELED HONG KONG GRANITE (BASE PLINTH & GIBBS ARCH: 01.jpg, 02.jpg, 03.jpg, 11.jpg)
-  //    Rugged quarry-chiseled rock bump, warm grey-brown per-block stone variation,
-  //    coarse biotite/quartz mineral grain, dark recessed mortar & subtle coastal moss patina!
+  //    Authentic weathered GREY-TAUPE (灰褐色) HK granite (NOT warm orange-brown!),
+  //    sharp quarry-split rock normal map, cleaner chisel-tooled perimeter drafted margins,
+  //    coarse salt-and-pepper biotite/quartz crystal speckles & dark recessed mortar joints!
   // ---------------------------------------------------------------------------
+  const graniteNormal=makeNormalMap(512,512,(H,w,h)=>{
+    const rb=hk.rng(18754);
+    // Broad quarry-chiseled rocky cleavage planes + chisel point marks + coarse crystal grain
+    for(let py=0;py<h;py++){
+      const v=py/h;
+      for(let px=0;px<w;px++){
+        const u=px/w;
+        // Sharp ridged cleavage planes (abs(noise-0.5) creates crisp angular rock facets!)
+        const f1=1-Math.abs(tileNoise(u,v,7,7,13)-0.5)*2;
+        const f2=1-Math.abs(tileNoise(u,v,17,17,29)-0.5)*2;
+        const chisel=(tileNoise(u,v,44,44,47)-0.5)*0.30;
+        const grain=(tileNoise(u,v,112,112,79)-0.5)*0.22+(rb()-0.5)*0.12;
+        H[py*w+px]=0.45*f1+0.28*f2+chisel+grain;
+      }
+    }
+  },3.2,3.2,1,1);
+
   const graniteBump=makeTex(512,512,(ctx,w,h)=>{
     ctx.fillStyle="#808080";ctx.fillRect(0,0,w,h);
     const rb=hk.rng(18754);
-    // Broad quarry-chiseled rocky facets & clefts
     for(let i=0;i<900;i++){
       const v=56+Math.floor(rb()*155);
       ctx.fillStyle=`rgba(${v},${v},${v},0.28)`;
       ctx.beginPath();
-      const cx=rb()*w,cy=rb()*h,rx=7+rb()*22,ry=5+rb()*16;
-      ctx.ellipse(cx,cy,rx,ry,rb()*Math.PI,0,Math.PI*2);
+      ctx.ellipse(rb()*w,rb()*h,7+rb()*22,5+rb()*16,rb()*Math.PI,0,Math.PI*2);
       ctx.fill();
     }
-    // Crisp sharp chisel marks & coarse crystal grain
     for(let i=0;i<36000;i++){
       const v=rb()>0.5?236:38;
       ctx.fillStyle=`rgba(${v},${v},${v},0.42)`;
@@ -176,40 +279,51 @@ window.cdCloseDetails=(kit,cfg)=>{
     }
   },1,1,false);
 
-  mats.granite.color.setHex(0x8a8072);
-  mats.granite.bumpMap=graniteBump;mats.granite.bumpScale=0.095;mats.granite.roughness=0.93;mats.granite.needsUpdate=true;
+  mats.granite.color.setHex(0x8c857a);
+  mats.granite.normalMap=graniteNormal;mats.granite.normalScale=new T.Vector2(1.36,1.36);mats.granite.roughness=0.94;mats.granite.needsUpdate=true;
   shade(mats.granite,"granite",`
-    vec3 n=cdN; vec2 q=cdFace(hkPos,n); float fw=cdFine(q), near=1.-smoothstep(.002,.018,fw);
+    vec3 n=cdN; vec2 q=cdFace(hkPos,n); float fw=cdFine(q), near=1.-smoothstep(.002,.020,fw);
     float ty=hkPos.y-(${Y0.toFixed(2)});
     float ang=atan(hkPos.x,hkPos.z);
 
-    // Block-to-block Hong Kong granite mineral color variation (warm ochre-brown vs cool weathered grey! 01.jpg, 02.jpg)
-    vec2 blkId=ty<1.52 ? vec2(floor((ang+3.1416)*3.3), floor(ty*2.45))
+    // Block-to-block weathered HK granite mineral variation: authentic GREY-BROWN (灰褐色, 02.jpg, 03.jpg)!
+    vec2 blkId=ty<1.52 ? vec2(floor((ang+3.1416)*3.2), floor(ty*2.45))
                        : vec2(floor(hkPos.x*2.1+3.0), floor(ty*3.1));
     float blkVar=hsHash(blkId+vec2(4.2,1.9));
     float blkWarm=hsHash(blkId+vec2(11.7,6.3));
 
-    // Coarse rock-chisel mottling & sharp Hong Kong biotite/quartz crystalline speckles
-    float chiseled=hsValue(q*4.5+2.1)*.55+hsValue(q*13.5+7.3)*.45;
-    float sp1=hsHash(floor(q*170.)), sp2=hsHash(floor(q*68.+11.));
-    vec3 coolGran=vec3(.74,.74,.72);
-    vec3 warmGran=vec3(.95,.82,.66);
-    vec3 ironGran=vec3(.88,.72,.52);
-    vec3 g=mix(coolGran,warmGran,smoothstep(.20,.82,blkWarm*.65+hsValue(q*2.2+5.)*.35));
-    g=mix(g,ironGran,smoothstep(.58,.90,blkVar)*.45);
-    g*=.78+.38*chiseled+near*(.28*(sp1-.5)+.16*(sp2-.5)-.22*step(.86,sp1));
+    // Coarse rock-chisel mottling + dense black-biotite / white-quartz crystalline granite speckles
+    float chiseled=hsValue(q*4.8+2.1)*.52+hsValue(q*15.5+7.3)*.48;
+    float sp1=hsHash(floor(q*175.)), sp2=hsHash(floor(q*72.+11.));
+    vec3 coolGran=vec3(.75,.74,.72);    // weathered warm-neutral grey granite
+    vec3 taupeGran=vec3(.86,.79,.70);   // authentic HK grey-brown (灰褐)
+    vec3 ironGran=vec3(.88,.76,.64);    // subtle warm brownish mineral patches on sunlit blocks
+    vec3 g=mix(coolGran,taupeGran,smoothstep(.18,.80,blkWarm*.62+hsValue(q*2.2+5.)*.38));
+    g=mix(g,ironGran,smoothstep(.58,.92,blkVar)*.38);
+    g*=.80+.36*chiseled+near*(.32*(sp1-.5)+.18*(sp2-.5)-.26*step(.84,sp1)+.14*step(.90,sp2));
 
-    // Dark rainwater patina, charcoal lichen & moss on upward-facing bevels & top coping ledges (01.jpg, 02.jpg)
+    // Distinguish crisp flat chisel-tooled drafted perimeter margin (修平的邊) vs protruding rock-faced boss vs recessed mortar!
+    float rHor=length(hkPos.xz);
+    float rMarginPlinth=ty<.53?3.08:ty<.94?3.13:3.05;
+    float rShaftEst=2.835-.480*clamp((ty-1.48)/6.97,0.,1.);
+    float mDelta=ty<1.52 ? (rHor-rMarginPlinth) : ((rHor-rShaftEst)-.145);
+    float inPlinthMortar=step(ty,1.52)*(1.-smoothstep(-.022,-.004,mDelta));
+    float inArchMortar=step(1.44,ty)*step(ty,4.95)*(1.-smoothstep(-.022,-.005,mDelta))*step(.08,abs(hkPos.x)-.56);
+    float onDraftMargin=(1.-smoothstep(.005,.020,abs(mDelta)))*(1.-clamp(inPlinthMortar+inArchMortar,0.,1.));
+    float pitchStep=smoothstep(.005,.014,mDelta)*(1.-smoothstep(.016,.028,mDelta));
+    float onRockBoss=smoothstep(.018,.042,mDelta);
+    // Clean lighter chisel-dressed drafted border, crisp quarry-pitched shoulder shadow, rugged rock-split central boss & dark mortar!
+    g*=mix(1.,1.11,onDraftMargin*.88);
+    g*=1.-.22*pitchStep;
+    g*=mix(1.,.86+.28*chiseled,onRockBoss*.78);
+    g*=1.-.48*clamp(inPlinthMortar+inArchMortar,0.,1.);
+
+    // Dark charcoal rainwater patina & coastal lichen on upward-facing bevels & top coping ledges (02.jpg, 03.jpg)
     float topWet=smoothstep(.22,.76,n.y);
     float mossN=hsValue(q*3.8+12.);
-    g=mix(g,g*vec3(.48,.49,.42),topWet*(.45+.45*mossN));
-    // Subtle dark recessed mortar shadow behind projecting stone faces (plinth & Gibbs arch!)
-    float rHor=length(hkPos.xz);
-    float inPlinthMortar=step(ty,1.52)*(1.-smoothstep(2.98,3.11,rHor));
-    float inArchMortar=step(1.44,ty)*step(ty,4.90)*(1.-smoothstep(2.68,2.80,rHor))*step(.12,abs(hkPos.x)-.52);
-    g*=1.-.46*clamp(inPlinthMortar+inArchMortar,0.,1.);
-    // Deep damp earth splash along lowest granite course (02.jpg)
-    g*=mix(.62,1.,smoothstep(.0,.48,ty));
+    g=mix(g,g*vec3(.50,.50,.46),topWet*(.45+.42*mossN));
+    // Damp darkened lower granite course near soil (02.jpg)
+    g*=mix(.66,1.,smoothstep(.0,.50,ty));
     ${HOLD}
     outgoingLight*=g;
   `);
@@ -391,30 +505,38 @@ window.cdCloseDetails=(kit,cfg)=>{
   `);
 
   // Weathered cracked concrete for small entrance apron, SW rubble coping & wind turbine plinth (06.jpg, 15.jpg)
-  mats.concrete.color.setHex(0x9a9486);mats.concrete.bumpMap=graniteBump;mats.concrete.bumpScale=0.028;mats.concrete.roughness=0.93;mats.concrete.needsUpdate=true;
+  mats.concrete.color.setHex(0x9a9486);mats.concrete.normalMap=plasterNormal;mats.concrete.normalScale=new T.Vector2(0.75,0.75);mats.concrete.roughness=0.94;mats.concrete.needsUpdate=true;
   shade(mats.concrete,"concrete",`
-    vec3 n=cdN; vec2 q=cdFace(hkPos,n); float fw=cdFine(q), near=1.-smoothstep(.003,.02,fw);
-    float a=hsValue(q*.85+2.), b=hsValue(q*3.8+8.), grit=(hsHash(floor(q*135.))-.5)*near;
-    // Irregular organic surface cracks on the small old concrete entrance apron & coping (06.jpg!)
-    float crk=1.-smoothstep(.0,.032+fw*.6,abs(hsValue(q*1.65+b*.35)-.5));
-    vec3 tone=vec3(.88,.85,.79)*(.80+.26*a+.14*(b-.5)+.18*grit)*(1.-.38*crk);
-    // Coastal dark olive-brown algae, soil wash & weathered patina (06.jpg, 15.jpg)
-    tone=mix(tone,tone*vec3(.60,.61,.48),smoothstep(.48,.82,hsValue(q*1.3+19.))*.62);
+    vec3 n=cdN; vec2 q=cdFace(hkPos,n); float fw=cdFine(q), near=1.-smoothstep(.003,.022,fw);
+    float a=hsValue(q*.85+2.), b=hsValue(q*3.8+8.), c=hsValue(q*11.5+4.), grit=(hsHash(floor(q*135.))-.5)*near;
+    // Fine subtle weathered concrete craze cracks (natural hairline, NOT cartoonish dark contour!)
+    float crk=1.-smoothstep(.0,.014+fw*.45,abs(hsValue(q*1.85+b*.42)-.5));
+    vec3 tone=vec3(.88,.85,.78)*(.78+.28*a+.14*(b-.5)+.10*(c-.5)+.18*grit)*(1.-.18*crk);
+    // Coastal dark olive-brown algae, laterite soil dust & damp patina near edges (06.jpg, 15.jpg)
+    float edgeDust=smoothstep(.42,.82,hsValue(q*1.4+19.));
+    tone=mix(tone,tone*vec3(.66,.63,.52),edgeDust*.58);
     ${HOLD}
     outgoingLight*=tone;
   `);
 
-  // Rough weathered warm cream-ochre stone/concrete 7 front steps with worn treads & damp moss (02.jpg, 06.jpg)
-  mats.stepStone.color.setHex(0xb8af9d);mats.stepStone.bumpMap=graniteBump;mats.stepStone.bumpScale=0.042;mats.stepStone.roughness=0.92;mats.stepStone.needsUpdate=true;
+  // Rough weathered old warm buff-grey stone/lime-cement 7 front steps with pitted wear, damp riser creases & moss (02.jpg, 06.jpg)
+  mats.stepStone.color.setHex(0xafa48e);mats.stepStone.normalMap=graniteNormal;mats.stepStone.normalScale=new T.Vector2(1.02,1.02);mats.stepStone.roughness=0.95;mats.stepStone.needsUpdate=true;
   shade(mats.stepStone,"steps",`
-    vec3 n=cdN; vec2 q=cdFace(hkPos,n); float fw=cdFine(q), near=1.-smoothstep(.003,.02,fw);
-    float a=hsValue(q*1.6+4.), b=hsValue(q*6.2+1.), grit=(hsHash(floor(q*145.))-.5)*near;
-    vec3 tone=vec3(.96,.92,.83)*(.80+.28*a+.14*(b-.5)+.20*grit);
-    float edgeWear=smoothstep(.28,.78,abs(hkPos.x));
-    float moss=smoothstep(.42,.78,hsValue(q*2.8+9.))*(.36+.56*edgeWear);
-    tone=mix(tone,tone*vec3(.58,.58,.44),moss*.68);
-    // Warm sunlit foot-worn nosings vs slightly shadowed vertical risers
-    tone*=mix(.82,1.,smoothstep(.15,.75,n.y));
+    vec3 n=cdN; vec2 q=cdFace(hkPos,n); float fw=cdFine(q), near=1.-smoothstep(.003,.022,fw);
+    float ty=hkPos.y-(${Y0.toFixed(2)});
+    float a=hsValue(q*1.5+4.), b=hsValue(q*5.8+1.), c=hsValue(q*16.0+6.), grit=(hsHash(floor(q*150.))-.5)*near;
+    // Aged warm buff-ochre & weathered stone/concrete base with mottled coastal wear (02.jpg, 06.jpg)
+    vec3 tone=vec3(.96,.90,.78)*(.74+.32*a+.16*(b-.5)+.14*(c-.5)+.24*grit);
+    // Worn paler foot-polished central walkway vs heavily weathered darkened outer edges & mossy corners
+    float footPath=1.-smoothstep(.20,.78,abs(hkPos.x));
+    float moss=smoothstep(.32,.74,hsValue(q*2.6+9.)*.65+b*.35)*(.40+.60*(1.-footPath));
+    tone=mix(tone,tone*vec3(.54,.54,.42),moss*.74);
+    // Vertical coastal rain streaks & damp darkening tucked along the lower crease of every thick riser (02.jpg!)
+    float riserDamp=1.-smoothstep(.08,.55,n.y);
+    float stepRun=smoothstep(.40,.80,hsValue(vec2(hkPos.x*7.5,ty*1.6+3.))*.6+b*.4);
+    tone=mix(tone,tone*vec3(.70,.67,.58),riserDamp*(.30+.55*stepRun)*.70);
+    // Sunlit worn bullnose highlights vs shadowed thick risers
+    tone*=mix(.80,1.02,smoothstep(.12,.80,n.y));
     ${HOLD}
     outgoingLight*=tone;
   `);
@@ -576,5 +698,20 @@ window.cdCloseDetails=(kit,cfg)=>{
   voltPlaque.position.set(0.28,Y0+3.00,2.214);
   base.add(voltPlaque);
 
-  return headland;
+  // Shared weathering (HK_PROPS.weather) layered cleanly after all geometry stands in root:
+  // subtle coastal plaster/stone patina, doorway recess dusk shading, and rubble/step runs!
+  function weather(root){
+    if(!window.HK_PROPS?.weather) return;
+    const aged=window.HK_PROPS.weather({hk,ground:Y0,seed:"cape-daguilar"});
+    aged(mats.lime,"plaster",{runs:.18,foot:.16,broad:.07,patch:.04,grain:.08,top:.26,mould:.06,ground:Y0+1.48});
+    aged(mats.corniceWhite,"plaster",{runs:.14,foot:0,broad:.06,patch:.02,grain:.06,top:.32,mould:.05,ground:Y0+8.45});
+    aged(mats.granite,"stone",{runs:.16,foot:.30,broad:.08,grain:.07,top:.38,mould:.07,ground:Y0});
+    aged(mats.rubble,"stone",{runs:.32,foot:.38,broad:.10,grain:.06,top:.40,mould:.10,ground:.35});
+    aged(mats.concrete,"concrete",{runs:.18,foot:.22,broad:.11,grain:.08,top:.42,ground:Y0-.06});
+    aged(mats.stepStone,"concrete",{runs:.22,foot:.26,broad:.12,grain:.09,top:.46,mould:.07,ground:Y0});
+    aged(mats.doorPaint,"shade");
+    aged.finish(root);
+  }
+
+  return {headland,weather};
 };

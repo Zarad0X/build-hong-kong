@@ -16,14 +16,14 @@ window.buildCapeDaguilar=detail=>{
   const shaftR=y=>2.835-(2.835-2.355)*(y-1.48)/(8.45-1.48);
 
   // Palette calibrated to latest 2021-11 & 2020 AMO photos:
-  // luminous warm whitewashed limewash, rough warm grey-brown HK granite, irregular white-pointed rubble
-  const lime=mat(far?0xeae7df:0xeeece4,.86,.02,{side:T.DoubleSide});
-  const corniceWhite=mat(far?0xece9e1:0xf0eee6,.83,.02,{side:T.DoubleSide});
+  // textured warm whitewashed limewash, weathered grey-taupe HK granite, irregular white-pointed rubble
+  const lime=mat(far?0xeae7df:0xe7e4dc,.89,.02,{side:T.DoubleSide});
+  const corniceWhite=mat(far?0xece9e1:0xeae7df,.85,.02,{side:T.DoubleSide});
   const lanternWhite=mat(0xf0efe9,.40,.14);
-  const granite=mat(0x8c8376,.90,.02);
+  const granite=mat(0x888681,.93,.02);
   const rubble=mat(0x9c9282,.92,.02);
-  const concrete=mat(0x9a9588,.92,.01);
-  const stepStone=mat(0xb8b0a0,.90,.01);
+  const concrete=mat(0x9a9588,.93,.01);
+  const stepStone=mat(0xbdb6a6,.92,.01);
   const doorPaint=mat(0xe3e2da,.58,.14);
   const fanlightIron=mat(0xe1ded5,.54,.18); // painted warm off-white matching door (02.jpg, 14.jpg)
   const steelPipe=metal(0xb2b6b8,.24);      // sky-reflective weathered galvanized/stainless railing
@@ -79,34 +79,109 @@ window.buildCapeDaguilar=detail=>{
     return g;
   }
 
-  // Helper: softly beveled stone entrance step (rounded worn nosing, zero razor-sharp box corners!)
-  function addBeveledStep(parent,material,cx,yBot,zBack,zFront,w,h){
-    const bevel=0.022;
-    const hw=w/2;
-    const d=zFront-zBack;
+  // Helper: thick weathered stone/lime-cement entrance step with generous bullnose-rounded worn nosing,
+  // rounded weathered end corners, foot-traffic center saddle wear & organic non-straight hand-laid edges (02.jpg, 06.jpg)
+  function addWornStep(parent,material,yBot,yTop,zBack,zFront,w,seed){
+    const h=yTop-yBot, d=zFront-zBack;
     if(far||d<0.08||h<0.06){
-      box(parent,material,cx,yBot+h/2,(zBack+zFront)/2,w,h,d);
+      box(parent,material,0,yBot+h/2,(zBack+zFront)/2,w,h,d);
       return;
     }
-    const shape=new T.Shape();
-    shape.moveTo(zBack,0);
-    shape.lineTo(zFront,0);
-    shape.lineTo(zFront,h-bevel);
-    shape.quadraticCurveTo(zFront,h,zFront-bevel,h);
-    shape.lineTo(zBack,h);
-    shape.closePath();
-    const g=new T.ExtrudeGeometry(shape,{depth:w,bevelEnabled:false,curveSegments:4});
-    // ExtrudeGeometry extrudes along +Z from (x=z, y=h); rotate so shape-X -> +Z, shape-Y -> +Y, extrude-Z -> X
-    g.rotateY(-pi/2);
-    g.translate(cx+hw,yBot,0);
+    const R=Math.min(0.054,h*0.30,d*0.24); // generous ~5.2 cm worn bullnose nosing radius!
+    const hw=w*0.5;
+    // Non-uniform X stations concentrated near rounded ends so end bevels & organic contour are smooth
+    const ts=[0,0.012,0.036,0.08,0.15,0.23,0.32,0.41,0.50,0.59,0.68,0.77,0.85,0.92,0.964,0.988,1];
+    const nX=ts.length;
+    const zMid=zBack+(zFront-zBack-R)*0.52;
+    const yMid=yBot+(yTop-R-yBot)*0.52;
+    // Closed 11-point cross-section profile (z, y, zone: 0=back/bot, 1=tread, 2=nose, 3=riser)
+    const profBase=[
+      [zBack, yBot, 0],
+      [zBack, yTop, 0],
+      [zMid,  yTop, 1],
+      [zFront-R, yTop, 2],
+      [zFront-R+R*Math.sin(0.32), yTop-R+R*Math.cos(0.32), 2],
+      [zFront-R+R*Math.sin(0.68), yTop-R+R*Math.cos(0.68), 2],
+      [zFront-R+R*Math.sin(1.05), yTop-R+R*Math.cos(1.05), 2],
+      [zFront-R+R*Math.sin(1.36), yTop-R+R*Math.cos(1.36), 2],
+      [zFront, yTop-R, 2],
+      [zFront+0.008, yMid, 3],
+      [zFront+0.015, yBot, 0],
+    ];
+    const nP=profBase.length;
+    const pos=[],uv=[],idx=[];
+    // Loft stations from x = -hw to +hw
+    for(let ix=0;ix<nX;ix++){
+      const t=ts[ix];
+      const uS=2*t-1; // -1..+1
+      const endDist=Math.min(t,1-t);
+      const endRound=Math.max(0,1-endDist/0.055); // smoothly rolls off outer ends
+      const endSoft=endRound*endRound;
+      // Hand-laid irregular stone/render waviness along X (breaks ruler-straight edges!)
+      const waveZ=(0.012*Math.sin(t*9.2+seed*1.7)+0.0065*Math.cos(t*21.3+seed*3.1)+0.0035*Math.sin(t*37.0+seed*5.3))*(1-0.45*endSoft);
+      const waveY=(0.006*Math.cos(t*10.8+seed*2.3)+0.0032*Math.sin(t*24.7+seed*4.1))*(1-0.4*endSoft);
+      // Central foot-traffic saddle wear dipping ~1.1 cm in the middle of the step!
+      const wearY=-0.011*Math.exp(-Math.pow((t-0.5)/0.30,2));
+      // Slight organic bulge/taper on outer end walls
+      const xRaw=uS*hw+(uS<0?-1:1)*0.005*Math.sin(seed*4.1+t*12.0)*endRound;
+      for(let ip=0;ip<nP;ip++){
+        const [pz0,py0,zone]=profBase[ip];
+        let x=xRaw, y=py0, z=pz0;
+        if(zone===1){
+          y+=wearY+waveY*0.7-0.014*endSoft;
+        }else if(zone===2){
+          y+=wearY*0.85+waveY-0.020*endSoft;
+          z+=waveZ-0.028*endSoft;
+        }else if(zone===3){
+          z+=waveZ*0.75-0.016*endSoft;
+        }else if(ip===1){
+          y-=0.010*endSoft;
+        }
+        // Subtle inward bevel on extreme end-cap ring for softly worn side edges
+        if(ix===0||ix===nX-1){
+          x-=(ix===0?-1:1)*0.012*(zone===2?1.2:0.5);
+        }
+        pos.push(x,y,z);
+        uv.push(x*0.72,(z+y)*0.72);
+      }
+    }
+    // Side/tread/riser/bottom quads around the closed profile loop
+    for(let ix=0;ix<nX-1;ix++){
+      const a0=ix*nP, b0=(ix+1)*nP;
+      for(let ip=0;ip<nP;ip++){
+        const ip2=(ip+1)%nP;
+        // Outward winding: moving +X (a->b) crossed with profile +P (ip->ip2) points outward!
+        idx.push(a0+ip,a0+ip2,b0+ip2, a0+ip,b0+ip2,b0+ip);
+      }
+    }
+    // Solid end-cap fans at left (ix=0) and right (ix=nX-1)
+    for(const [ix,flip] of [[0,true],[nX-1,false]]){
+      const baseV=ix*nP;
+      let cx=0,cy=0,cz=0;
+      for(let ip=0;ip<nP;ip++){cx+=pos[(baseV+ip)*3];cy+=pos[(baseV+ip)*3+1];cz+=pos[(baseV+ip)*3+2];}
+      cx/=nP;cy/=nP;cz/=nP;
+      const cIdx=pos.length/3;
+      pos.push(cx,cy,cz);
+      uv.push(cz*0.72,cy*0.72);
+      for(let ip=0;ip<nP;ip++){
+        const ip2=(ip+1)%nP;
+        if(flip) idx.push(cIdx,baseV+ip2,baseV+ip);
+        else idx.push(cIdx,baseV+ip,baseV+ip2);
+      }
+    }
+    const g=new T.BufferGeometry();
+    g.setAttribute("position",new T.Float32BufferAttribute(pos,3));
+    g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
+    g.setIndex(idx);
     g.computeVertexNormals();
     parent.add(new T.Mesh(g,material));
   }
 
   // ---------------------------------------------------------------------------
   // 1. TOWER SHAFT (y_loc = 1.48..8.48 m above Y0) — real open recesses at doorway & "158" window
+  //    Watertight shared angular ring stations & continuous metric cylindrical UVs across ALL 4 bands!
   // ---------------------------------------------------------------------------
-  const segs=far?20:56;
+  const segs=far?20:64;
   function cylBand(parent,material,yA,yB,rA,rB,thetaStart=0,thetaLen=2*pi,openEnded=false){
     const g=new T.CylinderGeometry(rB,rA,yB-yA,segs,1,openEnded,thetaStart,thetaLen);
     const m=new T.Mesh(g,material);
@@ -115,22 +190,67 @@ window.buildCapeDaguilar=detail=>{
     return m;
   }
 
-  // Band 1 (y_loc = 1.48..4.14): open along +Z doorway (±0.232 rad), openEnded=true for zero horizontal cap seams!
+  // Seamless watertight tapered shaft band with continuous cylindrical UVs (u: 0..2 around circle, v: 0..1 over 7m height)
+  // and exact shared base angles so Band 1/2/3/4 join with ZERO 1 mm chord pinholes and ZERO normal creases!
+  function shaftBand(yA,yB,gap=0){
+    const angs=[];
+    const dTh=2*pi/segs;
+    if(gap<=0){
+      for(let i=0;i<=segs;i++) angs.push(i*dTh);
+    }else{
+      angs.push(gap);
+      for(let i=1;i<segs;i++){
+        const a=i*dTh;
+        if(a>gap+1e-4&&a<2*pi-gap-1e-4) angs.push(a);
+      }
+      angs.push(2*pi-gap);
+    }
+    const ny=far?1:Math.max(2,Math.round((yB-yA)/0.55));
+    const nA=angs.length;
+    const dr=shaftR(1.48)-shaftR(8.48), dh=8.48-1.48, sl=Math.hypot(dr,dh);
+    const cosS=dh/sl, sinS=dr/sl; // exact analytical outward slope normal of tapered tower
+    const pos=[],norm=[],uv=[],idx=[];
+    for(let iy=0;iy<=ny;iy++){
+      const fy=iy/ny, yLoc=yA+(yB-yA)*fy, r=shaftR(yLoc), v=(yLoc-1.48)/7.0;
+      for(let ia=0;ia<nA;ia++){
+        const a=angs[ia], sa=Math.sin(a), ca=Math.cos(a);
+        pos.push(r*sa,Y0+yLoc,r*ca);
+        norm.push(sa*cosS,sinS,ca*cosS);
+        uv.push((a/(2*pi))*2.0,v);
+      }
+    }
+    for(let iy=0;iy<ny;iy++){
+      const row0=iy*nA, row1=(iy+1)*nA;
+      for(let ia=0;ia<nA-1;ia++){
+        idx.push(row0+ia,row0+ia+1,row1+ia+1, row0+ia,row1+ia+1,row1+ia);
+      }
+    }
+    const g=new T.BufferGeometry();
+    g.setAttribute("position",new T.Float32BufferAttribute(pos,3));
+    g.setAttribute("normal",new T.Float32BufferAttribute(norm,3));
+    g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
+    g.setIndex(idx);
+    const m=new T.Mesh(g,lime);
+    body.add(m);
+    return m;
+  }
+
+  // Band 1 (y_loc = 1.48..4.14): open along +Z doorway (±0.232 rad)
   const doorGap=0.232;
-  cylBand(body,lime,1.48,4.14,shaftR(1.48),shaftR(4.14),doorGap,2*pi-2*doorGap,true);
+  shaftBand(1.48,4.14,doorGap);
   // Spandrel infill wall cleanly tucked behind outer granite arch voussoirs (y_loc = 3.55..4.26, clear of fanlight crown!)
   for(const s of [-1,1]) box(body,lime,s*0.66,Y0+3.86,2.40,0.34,0.62,0.44);
   box(body,lime,0,Y0+4.23,2.44,1.62,0.16,0.42);
 
   // Band 2 (y_loc = 4.14..6.96): continuous battered shaft carrying "158" stencil
-  cylBand(body,lime,4.14,6.96,shaftR(4.14),shaftR(6.96),0,2*pi,true);
+  shaftBand(4.14,6.96,0);
 
   // Band 3 (y_loc = 6.96..7.52): open along +Z upper "158" window (±0.122 rad -> 0.59 m wide real flush recess!)
   const winGap=0.122;
-  cylBand(body,lime,6.96,7.52,shaftR(6.96),shaftR(7.52),winGap,2*pi-2*winGap,true);
+  shaftBand(6.96,7.52,winGap);
 
   // Band 4 (y_loc = 7.52..8.48): continuous upper shaft neck meeting the softened 3-stepped cornice
-  cylBand(body,lime,7.52,8.48,shaftR(7.52),shaftR(8.48),0,2*pi,true);
+  shaftBand(7.52,8.48,0);
 
   // ---------------------------------------------------------------------------
   // 2. RUSTICATED BASE PLINTH, GIBBS ARCHED DOORWAY, IRON DOUBLE DOOR, CONDUIT & 7 STEPS
@@ -143,13 +263,13 @@ window.buildCapeDaguilar=detail=>{
     cylBand(roof,corniceWhite,9.16,9.70,2.86,2.86);
   }
 
-  // Deep arched entrance tunnel lining (snug plastered arch meeting fanlight 100% FLUSH with ZERO corner blocks!)
-  box(base,lime,0,Y0+2.84,2.14,1.50,2.92,0.08);
-  for(const s of [-1,1]) box(base,lime,s*0.652,Y0+2.46,2.39,0.062,2.10,0.48);
+  // Deep arched entrance tunnel lining (snug smooth-plastered arch meeting fanlight 100% FLUSH!)
+  box(base,corniceWhite,0,Y0+2.84,2.14,1.50,2.92,0.08);
+  for(const s of [-1,1]) box(base,corniceWhite,s*0.652,Y0+2.46,2.39,0.062,2.10,0.48);
   // Upward-curving plastered barrel-vault soffit hugging fanlight top curve (y_loc = 3.51 + 0.612 = 4.122 m!)
   const vaultGeo=upperArchGeo(0.622,0.48,far?10:28);
   vaultGeo.scale(1.0,0.612/0.622,1.0);
-  const vault=new T.Mesh(vaultGeo,lime);
+  const vault=new T.Mesh(vaultGeo,corniceWhite);
   vault.position.set(0,Y0+3.510,2.40);
   base.add(vault);
 
@@ -182,19 +302,20 @@ window.buildCapeDaguilar=detail=>{
     tube(base,pvcWhite,0.580,Y0+2.56,2.245,0.022,1.92,0.022,8);
   }
 
-  // Seven open-sided weathered stone/concrete front entrance steps with softly worn beveled nosings (02.jpg, 06.jpg):
-  // Lower 4 wider steps (w = 1.56 m) rising to mid-landing, then 3 narrower steps (w = 1.28 m) tucked between granite cheeks
+  // Seven thick, weathered, bullnose-rounded entrance steps progressively widening toward the bottom (02.jpg, 06.jpg):
+  // Lower 4 steps flare progressively wider (1.54 -> 1.68 -> 1.80 -> 1.94 m) cleanly in front of the right PVC pipe;
+  // Upper 3 steps (1.34..1.36 m) tuck solidly between the rough-hewn granite plinth cheek piers.
   const stepSpecs=[
-    [0.00,0.205,2.50,4.58,1.58],
-    [0.205,0.410,2.50,4.24,1.58],
-    [0.410,0.615,2.50,3.90,1.58],
-    [0.615,0.820,2.50,3.56,1.58], // step 4 wider mid-landing tread (02.jpg)
-    [0.820,1.020,2.20,3.12,1.28],
-    [1.020,1.220,2.20,2.80,1.28],
-    [1.220,1.425,2.20,2.48,1.28],
+    [-0.06,0.215,4.22,4.68,1.94,11], // Step 1 (bottom): widest, thick chunky tread with rounded worn edges
+    [-0.06,0.425,3.86,4.30,1.80,23], // Step 2: visibly wider than upper steps
+    [-0.06,0.630,3.50,3.94,1.68,37], // Step 3: flared wider toward bottom
+    [-0.06,0.835,2.98,3.58,1.54,49], // Step 4: wider mid-landing cleanly clear of right PVC pipe (x=0.89)
+    [-0.06,1.030,2.72,3.12,1.36,61], // Step 5: upper 1 between granite plinth cheeks
+    [-0.06,1.225,2.42,2.80,1.34,73], // Step 6: upper 2
+    [-0.06,1.425,2.18,2.50,1.34,89], // Step 7: top door threshold landing
   ];
-  for(const [yA,yB,zB,zF,w] of stepSpecs){
-    addBeveledStep(base,stepStone,0,Y0+yA,zB,zF,w,yB-yA);
+  for(const [yA,yB,zB,zF,w,sd] of stepSpecs){
+    addWornStep(base,stepStone,Y0+yA,Y0+yB,zB,zF,w,sd);
   }
 
   // Right-side rigid white PVC electrical conduit cleanly exiting inner right doorway jamb,
@@ -504,9 +625,9 @@ window.buildCapeDaguilar=detail=>{
   // ---------------------------------------------------------------------------
   // 5a. Small irregular cracked weathered concrete entrance pad at foot of 7 front steps (06.jpg, 02.jpg)
   const apronPoly=[
-    [-1.42,4.35],[1.38,4.38],[1.56,5.55],[0.95,6.12],[-0.35,6.05],[-1.28,6.22],[-1.58,5.32]
+    [-1.50,4.28],[1.48,4.32],[1.58,5.55],[0.95,6.12],[-0.35,6.05],[-1.28,6.22],[-1.58,5.32]
   ];
-  slab(ground,concrete,apronPoly,Y0-0.05,0.085);
+  slab(ground,concrete,apronPoly,Y0-0.06,0.08);
 
   // 5b. Compact SW polygonal white-pointed rubble-stone retaining wall (wrapping ONLY SW wind turbine terrace: 15.jpg, 13.jpg!)
   const swWallPts=[
@@ -670,9 +791,9 @@ window.buildCapeDaguilar=detail=>{
   // ---------------------------------------------------------------------------
   // 8. ATTACH CLOSE-ONLY BLENDER SCULPTS, WEATHERED SHADERS, SIGNAGE & HK_PROPS.garden
   // ---------------------------------------------------------------------------
-  let headlandMesh=null;
+  let closeRes=null;
   if(!far&&window.cdCloseDetails){
-    headlandMesh=window.cdCloseDetails(kit,{
+    closeRes=window.cdCloseDetails(kit,{
       Y0,
       detail,
       mats:{
@@ -681,6 +802,7 @@ window.buildCapeDaguilar=detail=>{
       }
     });
   }
+  const headlandMesh=closeRes?.headland??closeRes;
   if(!far&&window.cdClosePlanting){
     window.cdClosePlanting(kit,{Y0,detail,headlandMesh,swWallPts});
   }
@@ -726,6 +848,7 @@ window.buildCapeDaguilar=detail=>{
   };
 
   const out=done(views);
+  if(closeRes?.weather) closeRes.weather(out);
   if(headlandMesh&&detail!=="mapExterior"&&!far){
     headlandMesh.receiveShadow=true;
   }

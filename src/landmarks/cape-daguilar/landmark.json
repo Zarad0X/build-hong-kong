@@ -15,7 +15,7 @@
   "shape": "1875 年建於港島東南岬角的 9.7 米白色圓筒花崗石燈塔，配粗琢花崗石底座與拱形吉布斯門框、幾何鐵花門楣、三層出挑古典石簷口、自動化海事 158 號燈具、白縫毛石護土石台及海岸灌叢岬角。",
   "credit": "香港現存最古老燈塔 · 法定古蹟 · 1875 年啟用",
   "builtBy": "bclz19",
-  "props": ["garden","street"],
+  "props": ["garden","street","weather"],
   "sources": [
     ["古蹟辦法定古蹟檔案","https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_80/index.html"],
     ["古蹟辦界線圖則（HKM7688）","https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_80.pdf"],

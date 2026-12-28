@@ -1,9 +1,10 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/cape-daguilar/base_plinth.py -- src/landmarks/cape-daguilar/close/base-plinth.js
 1875 Cape D'Aguilar Lighthouse three-course rough-hewn Hong Kong granite circular base plinth.
-Rock-faced chiseled outer surfaces, accentuated 3-tier stepped courses (bold projecting middle
-course + thick sloped top coping bevel), tight dark mortar joints over a solid recessed core.
+Authentic Victorian rusticated ashlar: EVERY granite block features a neatly chisel-tooled
+perimeter drafted margin framing a boldly bulging, craggy quarry-split rock-faced central
+pillow boss with irregular hand-cut edges (01.jpg, 02.jpg, 03.jpg).
 Origin at tower center on ground datum (y=0 -> Y0); rises y = -0.14..1.52 m, cleanly cut open
-at the +Z (East) entrance doorway steps (width 1.36 m, +-0.228 rad).
+at the +Z (East) entrance doorway steps (width 1.36 m, +-0.226 rad).
 """
 import sys
 
@@ -41,66 +42,97 @@ def add_curved_ring(a0, a1, profile_yr, segs=48):
     kit.loft(rows, closed=False, cap_ends=True)
 
 
-def add_rock_cyl_block(a0, a1, y0, y1, r_in, r_out, chamfer, seed_id, bulge=0.022):
-    """Curved rock-faced chiseled Hong Kong granite plinth block with subdivided outer boss face."""
-    c = min(chamfer, (y1 - y0) * 0.28, abs(a1 - a0) * r_out * 0.22)
-    da = c / max(r_out, 0.5)
-    r_mid = r_out - c * 0.90
-    segs_a = 3
-    angs = [a0]
-    for k in range(segs_a + 1):
-        t = k / segs_a
-        angs.append(a0 + da + (a1 - a0 - 2.0 * da) * t)
-    angs.append(a1)
+def add_rusticated_cyl_block(a0, a1, y0, y1, r_in, r_margin, boss_h, seed_id):
+    """Curved Victorian rusticated Hong Kong granite plinth block:
+    1. Recessed tight mortar edge -> crisp flat chisel-tooled perimeter drafted margin (~3.6 cm wide)
+    2. Hand-pitched quarry shoulder stepping proudly outward (+boss_h) onto a strictly-convex,
+       boldly bulging, craggy rock-faced central pillow boss with organic hand-cut edge jitter!
+    """
+    h = y1 - y0
+    span_a = a1 - a0
+    arc_len = span_a * r_margin
+    m_y = min(0.036, h * 0.20)
+    m_a = min(0.036, arc_len * 0.16) / max(r_margin, 0.5)
+    p_y = min(0.014, h * 0.06)   # pitched quarry transition shoulder
+    p_a = min(0.016, arc_len * 0.06) / max(r_margin, 0.5)
+    r_joint = r_margin - 0.024   # recessed dark mortar edge behind drafted margin
 
-    y_mid = 0.5 * (y0 + y1)
+    a_boss0 = a0 + m_a + p_a
+    a_boss1 = a1 - m_a - p_a
+    angs_u = [
+        (a0, 0, 0.0),
+        (a0 + m_a, 2, 0.0),
+        (a_boss0, 3, 0.0),
+        (a_boss0 + (a_boss1 - a_boss0) * 0.33, 4, 0.33),
+        (a_boss0 + (a_boss1 - a_boss0) * 0.67, 4, 0.67),
+        (a_boss1, 3, 1.0),
+        (a1 - m_a, 2, 0.0),
+        (a1, 0, 0.0),
+    ]
+
+    y_boss0 = y0 + m_y + p_y
+    y_boss1 = y1 - m_y - p_y
+    ys_v = [
+        (y0, 0, 0.0),
+        (y0 + m_y, 2, 0.0),
+        (y_boss0, 3, 0.0),
+        (y_boss0 + (y_boss1 - y_boss0) * 0.50, 4, 0.50),
+        (y_boss1, 3, 1.0),
+        (y1 - m_y, 2, 0.0),
+        (y1, 0, 0.0),
+    ]
+
+    u_peak = 0.35 + 0.30 * (0.5 + 0.5 * hash2(seed_id, 2.3))
+    v_peak = 0.35 + 0.30 * (0.5 + 0.5 * hash2(seed_id, 6.1))
+
     rows = []
-    for idx, a in enumerate(angs):
-        is_end = idx == 0 or idx == len(angs) - 1
-        u_frac = 0.0 if is_end else sin(pi * (idx - 1) / segs_a)
-        sa, ca = sin(a), cos(a)
-        if is_end:
-            pts = [
-                (r_in * sa, y0 + c * 0.22, r_in * ca),
-                (r_mid * sa, y0 + c * 0.22, r_mid * ca),
-                (r_mid * sa, y0 + c, r_mid * ca),
-                (r_mid * sa, y_mid, r_mid * ca),
-                (r_mid * sa, y1 - c, r_mid * ca),
-                (r_mid * sa, y1 - c * 0.22, r_mid * ca),
-                (r_in * sa, y1 - c * 0.22, r_in * ca),
-            ]
-        else:
-            # Deterministic quarry-chisel boss relief on the 3 vertical face stations
-            n0 = hash2(seed_id * 7.3 + idx * 1.9, 1.1)
-            n1 = hash2(seed_id * 7.3 + idx * 1.9, 2.7)
-            n2 = hash2(seed_id * 7.3 + idx * 1.9, 4.3)
-            r_lo = r_out + bulge * (0.45 + 0.55 * u_frac) + 0.011 * n0
-            r_ce = r_out + bulge * (0.85 + 0.65 * u_frac) + 0.015 * n1
-            r_hi = r_out + bulge * (0.45 + 0.55 * u_frac) + 0.011 * n2
-            dy_lo = 0.005 * hash2(seed_id + idx, 5.1)
-            dy_hi = 0.005 * hash2(seed_id + idx, 6.7)
-            pts = [
-                (r_in * sa, y0, r_in * ca),
-                (r_mid * sa, y0, r_mid * ca),
-                (r_lo * sa, y0 + c + dy_lo, r_lo * ca),
-                (r_ce * sa, y_mid + 0.006 * n1, r_ce * ca),
-                (r_hi * sa, y1 - c + dy_hi, r_hi * ca),
-                (r_mid * sa, y1, r_mid * ca),
-                (r_in * sa, y1, r_in * ca),
-            ]
+    for iu, (a_base, u_zone, u_t) in enumerate(angs_u):
+        u_arch = sin(pi * u_t) if u_zone >= 3 else 0.0
+        pts = []
+        sa0, ca0 = sin(a_base), cos(a_base)
+        pts.append((r_in * sa0, y0, r_in * ca0))
+        for iv, (y_base, v_zone, v_t) in enumerate(ys_v):
+            min_z = min(u_zone, v_zone)
+            n_r = hash2(seed_id * 11.3 + iu * 2.7, iv * 3.9 + 1.1)
+            n_y = hash2(seed_id * 7.1 + iu * 3.1, iv * 2.3 + 5.7)
+            n_a = hash2(seed_id * 5.3 + iu * 1.9, iv * 4.1 + 8.3)
+
+            a = a_base
+            y = y_base
+            if min_z == 0:
+                r = r_joint
+            elif min_z <= 2:
+                # Crisp flat chisel-tooled drafted perimeter margin (~3.6 cm border all around!)
+                r = r_margin + 0.0018 * n_r
+                if min_z == 2:
+                    y += 0.003 * n_y if v_zone == 2 else 0.0
+                    a += (0.0035 * n_a) / max(r_margin, 0.5) if u_zone == 2 else 0.0
+            else:
+                # Strictly-convex, boldly bulging, craggy quarry-split central pillow boss!
+                v_arch = sin(pi * v_t)
+                du = u_t - u_peak
+                dv = v_t - v_peak
+                crown = max(0.0, 1.0 - 1.35 * (du * du + dv * dv))
+                pillow = (0.48 + 0.34 * u_arch) * (0.50 + 0.34 * v_arch) + 0.32 * crown
+                ridge = 0.0055 * sin(u_t * 6.8 + v_t * 4.5 + seed_id) + 0.0045 * n_r
+                r = r_margin + max(0.018, boss_h * pillow + ridge)
+                y += 0.006 * n_y
+                a += (0.006 * n_a) / max(r_margin, 0.5)
+            sa, ca = sin(a), cos(a)
+            pts.append((r * sa, y, r * ca))
+        pts.append((r_in * sa0, y1, r_in * ca0))
         rows.append(kit.row(pts))
     kit.loft(rows, closed=False, cap_ends=True)
 
 
 # 1. Recessed granite mortar-joint core drum + battered footing + BOLD thick sloped top coping bevel
-#    Verified from 01.jpg, 02.jpg, 06.jpg: prominent sloped beveled granite water-table crowning Course 3!
 add_curved_ring(
     ARC_START,
     ARC_END,
     [
         (-0.14, 2.70),
-        (-0.14, 3.24),
-        (0.10, 3.21),   # sturdy projecting ground footing ledge
+        (-0.14, 3.22),
+        (0.10, 3.19),   # sturdy projecting ground footing ledge
         (0.15, 3.04),
         (1.32, 2.97),
         (1.34, 3.12),   # crisp underside drip of thick top coping bevel
@@ -111,19 +143,17 @@ add_curved_ring(
     segs=48,
 )
 
-# 2. Three distinct stepped courses of rough-hewn rock-faced Hong Kong granite blocks (01.jpg, 02.jpg, 06.jpg)
-#    - Course 1 (y=0.11..0.52): sturdy lower ashlar course
-#    - Course 2 (y=0.54..0.93): BOLD proud projecting beveled middle torus band (r = 3.20 m!)
-#    - Course 3 (y=0.95..1.33): stepped-back upper ashlar course beneath the thick sloped coping bevel
+# 2. Three distinct stepped courses of drafted-margin, rock-faced Hong Kong granite blocks (01.jpg, 02.jpg, 03.jpg)
+#    Max outer boss radius stays <= 3.22 m (keeping Round 3 right-PVC pipe clearance 100% intact!)
 courses = [
-    # (y0, y1, r_out, n_blocks, stagger_half, chamfer, base_bulge)
-    (0.11, 0.52, 3.14, 20, False, 0.036, 0.022),
-    (0.54, 0.93, 3.20, 20, True, 0.044, 0.024),
-    (0.95, 1.33, 3.10, 20, False, 0.036, 0.022),
+    # (y0, y1, r_margin, boss_h, n_blocks, stagger_half)
+    (0.11, 0.52, 3.08, 0.056, 20, False),  # Course 1: sturdy lower ashlar
+    (0.54, 0.93, 3.13, 0.062, 20, True),   # Course 2: BOLD projecting middle rusticated band!
+    (0.95, 1.33, 3.05, 0.054, 20, False),  # Course 3: upper ashlar beneath sloped coping bevel
 ]
 
-gap_rad = 0.005  # tight ~15 mm recessed vertical mortar joint over dark core
-for c_idx, (y0, y1, r_out, n_blocks, stagger, ch, bulge) in enumerate(courses):
+gap_rad = 0.0045
+for c_idx, (y0, y1, r_margin, boss_h, n_blocks, stagger) in enumerate(courses):
     step = ARC_SPAN / n_blocks
     if stagger:
         edges = [ARC_START, ARC_START + step * 0.5]
@@ -140,14 +170,14 @@ for c_idx, (y0, y1, r_out, n_blocks, stagger, ch, bulge) in enumerate(courses):
             continue
         seed = c_idx * 43 + j * 17 + 5
         h_seed = 0.5 + 0.5 * hash2(seed, 0.3)
-        b = bulge * (0.72 + 0.58 * h_seed)
-        r_var = r_out + (h_seed - 0.5) * 0.016
-        add_rock_cyl_block(a0, a1, y0, y1, 2.74, r_var, ch, seed, bulge=b)
+        bh = boss_h * (0.82 + 0.36 * h_seed)
+        rm = r_margin + (h_seed - 0.5) * 0.010
+        add_rusticated_cyl_block(a0, a1, y0, y1, 2.74, rm, bh, seed)
 
 # 3. Solid granite return cheek piers flanking the 3 upper entrance steps inside the plinth opening
 for side in (-1.0, 1.0):
     u_face = side * 0.68
-    u_out = side * 0.96
-    kit.box((u_face + u_out) * 0.5, 0.72, 2.66, abs(u_out - u_face), 1.56, 0.72)
+    u_out = side * 0.95
+    kit.box((u_face + u_out) * 0.5, 0.72, 2.66, abs(u_out - u_face), 1.56, 0.68)
 
-kit.export("CapeDaguilarBasePlinth", "cdBasePlinth", bevel=0.0, split_angle=0.58)
+kit.export("CapeDaguilarBasePlinth", "cdBasePlinth", bevel=0.0, split_angle=0.82)

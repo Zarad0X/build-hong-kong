@@ -23,6 +23,15 @@ test("a room is known from the street by how little of the sky it sees",async()=
   assert(sky(-2.5,1.5,-2.5)<.06,`the back of the room: ${sky(-2.5,1.5,-2.5)}`);assert(sky(0,1.5,6)>.3,`in front of it: ${sky(0,1.5,6)}`);
 });
 
+test("a tower keeps small cells for its lower floors, and a long thin bar costs little",async()=>{
+  const {HK_OCCLUSION:o}=await atlasContext(),box=(w,h,d)=>part(quad([-w,0,d],[w,0,d],[w,h,d],[-w,h,d]),quad([-w,0,-d],[-w,h,-d],[w,h,-d],[w,0,-d]));
+  const tower=o.bake({parts:[box(30,180,20)],most:4e5}),shed=o.bake({parts:[box(6,8,6)],most:4e5});
+  assert(tower.cut>5&&tower.size[1]*tower.cell<40,`${tower.size[1]*tower.cell} m of the tower`);assert.equal(shed.cut,0);
+  const bars={position:new Float32Array(quad([0,0,0],[.05,0,0],[.05,170,0],[0,170,0])),index:null,matrices:new Float32Array(Array.from({length:400},(_,i)=>one.with(12,i%20).with(14,i/20|0)).flat())};
+  const from=performance.now();o.bake({parts:[box(12,20,12),bars],most:4e5});
+  assert(performance.now()-from<4000,`${Math.round(performance.now()-from)} ms`);
+});
+
 test("only entries that ask for it are changed, and batching stays allowed",async()=>{
   const {HK_OCCLUSION:o,THREE:T}=await atlasContext(),root=new T.Group();
   const wall=new T.MeshStandardMaterial(),glass=new T.MeshStandardMaterial({transparent:true}),lamp=new T.MeshBasicMaterial();

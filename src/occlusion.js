@@ -22,19 +22,29 @@ window.HK_OCCLUSION=(()=>{
     for(const part of parts)each(part,q=>{for(let k=0;k<9;k+=3){floor=Math.min(floor,q[k+1]);if(q[k+1]>.8)for(let a=0;a<3;a++){lo[a]=Math.min(lo[a],q[k+a]);hi[a]=Math.max(hi[a],q[k+a]);}}});
     if(!(hi[0]>lo[0]))return null;
     lo[1]=Math.max(floor,-4);for(let a=0;a<3;a++){const free=a===1?1.5:3.5;lo[a]-=free;hi[a]+=free;}
-    const wide=a=>hi[a]-lo[a];
-    cell=Math.max(cell,Math.cbrt(wide(0)*wide(1)*wide(2)/most));
+    const wide=a=>hi[a]-lo[a],fit=()=>Math.max(cell,Math.cbrt(wide(0)*wide(1)*wide(2)/most));
+    // A tower or a wide podium would get cells too large to hold a doorway. It keeps its lower floors, where people
+    // stand near it, and the shade fades out towards the top of them.
+    let cut=0;
+    if(fit()>.4){const tall=Math.max(22,most*.4**3/(wide(0)*wide(2)));if(tall<wide(1)){hi[1]=lo[1]+tall;cut=tall*.35;}}
+    cell=fit();
     const size=[0,1,2].map(a=>2*Math.ceil(wide(a)/cell/2)),[X,Y,Z]=size,XY=X*Y,area=new Float32Array(X*Y*Z);
     // Every triangle leaves its area in the cells it passes, so a wire darkens far less than a wall.
     for(const part of parts)each(part,q=>{
-      const ax=q[3]-q[0],ay=q[4]-q[1],az=q[5]-q[2],bx=q[6]-q[0],by=q[7]-q[1],bz=q[8]-q[2];
-      const cx=ay*bz-az*by,cy=az*bx-ax*bz,cz=ax*by-ay*bx,whole=Math.sqrt(cx*cx+cy*cy+cz*cz)/2;
+      for(let a=0;a<3;a++)if(Math.min(q[a],q[a+3],q[a+6])>hi[a]||Math.max(q[a],q[a+3],q[a+6])<lo[a])return;
+      // Rows along the longest edge, so that a long thin bar takes a line of samples and not a square of them.
+      const e=[0,3,6].map(k=>{const n=(k+3)%9;return Math.hypot(q[n]-q[k],q[n+1]-q[k+1],q[n+2]-q[k+2]);}),k=e[0]>=e[1]&&e[0]>=e[2]?0:e[1]>=e[2]?3:6,b=(k+3)%9,c=(k+6)%9;
+      const ax=q[b]-q[k],ay=q[b+1]-q[k+1],az=q[b+2]-q[k+2],bx=q[c]-q[k],by=q[c+1]-q[k+1],bz=q[c+2]-q[k+2];
+      const whole=Math.hypot(ay*bz-az*by,az*bx-ax*bz,ax*by-ay*bx)/2;
       if(!(whole>1e-7))return;
-      const long=Math.sqrt(Math.max(ax*ax+ay*ay+az*az,bx*bx+by*by+bz*bz,(ax-bx)**2+(ay-by)**2+(az-bz)**2)),n=Math.max(1,Math.ceil(long/cell/.7)),share=whole/(n*n)/(cell*cell);
-      for(let i=0;i<n;i++)for(let j=0;j<n-i;j++)for(let up=0;up<(j<n-i-1?2:1);up++){
-        const u=(i+(up?2:1)/3)/n,v=(j+(up?2:1)/3)/n;
-        const x=Math.floor((q[0]+ax*u+bx*v-lo[0])/cell),y=Math.floor((q[1]+ay*u+by*v-lo[1])/cell),z=Math.floor((q[2]+az*u+bz*v-lo[2])/cell);
-        if(x>=0&&y>=0&&z>=0&&x<X&&y<Y&&z<Z)area[x+y*X+z*XY]+=share;
+      const long=e[k/3],rows=Math.max(1,Math.ceil(2*whole/long/cell/.7)),along=long/cell/.7;
+      for(let r=0;r<rows;r++){
+        const v=(r+.5)/rows,n=Math.max(1,Math.ceil(along*(1-v))),share=whole*(2*rows-2*r-1)/(rows*rows)/n/(cell*cell);
+        for(let i=0;i<n;i++){
+          const u=(i+.5)/n*(1-v);
+          const x=Math.floor((q[k]+ax*u+bx*v-lo[0])/cell),y=Math.floor((q[k+1]+ay*u+by*v-lo[1])/cell),z=Math.floor((q[k+2]+az*u+bz*v-lo[2])/cell);
+          if(x>=0&&y>=0&&z>=0&&x<X&&y<Y&&z<Z)area[x+y*X+z*XY]+=share;
+        }
       }
     });
     // Both faces of a thin sheet count, hence .6. The coarse grid serves the far part of each ray.
@@ -92,7 +102,7 @@ window.HK_OCCLUSION=(()=>{
     }
     // A cell inside a wall has no answer (0) and takes the brightest one beside it.
     for(let round=0;round<2;round++){const was=sky.slice();for(let i=xy;i<sky.length-xy;i++)if(!was[i])sky[i]=Math.max(was[i-1],was[i+1],was[i-x2],was[i+x2],was[i-xy],was[i+xy]);}
-    return {data:out,size,cell,min:lo,sky,skySize:[x2,y2,z2]};
+    return {data:out,size,cell,cut,min:lo,sky,skySize:[x2,y2,z2]};
   }
   // How much of the light a surface facing n gets there: 1 in the open.
   function read({data,size,cell,min},p,n){
@@ -134,13 +144,13 @@ window.HK_OCCLUSION=(()=>{
   function apply(root,{repaint=api.repaint,strength=1,street=false}={}){
     const T=window.THREE,empty=()=>Object.assign(new T.Data3DTexture(new Uint8Array([128,128,128,255]),1,1,1),{needsUpdate:true});
     // A cutaway takes parts away, and with them the shade they threw.
-    const shade={hkOcc:{value:empty()},hkOccAt:{value:new T.Matrix4()},hkOccCell:{value:0},hkOccOn:{get value(){return shown.every(o=>o.visible)?lit:0;}},hkOccDay:{value:empty()},hkOccDayOn:{value:street?1:2}},swapped=new Map();
+    const shade={hkOcc:{value:empty()},hkOccAt:{value:new T.Matrix4()},hkOccCell:{value:0},hkOccCut:{value:0},hkOccOn:{get value(){return shown.every(o=>o.visible)?lit:0;}},hkOccDay:{value:empty()},hkOccDayOn:{value:street?1:2}},swapped=new Map();
     let begun=false,gone=false,whole=1,lit=0,shown=[];
     function fill(r){
       if(!r||gone)return;
       const [x,y,z]=r.size,t=new T.Data3DTexture(r.data,x,y,z);
       t.format=T.RGBAFormat;t.minFilter=t.magFilter=T.LinearFilter;t.unpackAlignment=1;t.needsUpdate=true;
-      shade.hkOcc.value.dispose();shade.hkOcc.value=t;shade.hkOccCell.value=r.cell;
+      shade.hkOcc.value.dispose();shade.hkOcc.value=t;shade.hkOccCell.value=r.cell;shade.hkOccCut.value=r.cut;
       const sky=new T.Data3DTexture(r.sky,...r.skySize);
       sky.format=T.RedFormat;sky.minFilter=sky.magFilter=T.LinearFilter;sky.unpackAlignment=1;sky.needsUpdate=true;
       shade.hkOccDay.value.dispose();shade.hkOccDay.value=sky;
@@ -175,7 +185,7 @@ window.HK_OCCLUSION=(()=>{
             o=instanceMatrix*o;
           #endif
           hkOccPos=(hkOccAt*modelMatrix*o).xyz;}`);
-        s.fragmentShader="uniform highp sampler3D hkOcc;uniform mat4 hkOccAt;uniform highp sampler3D hkOccDay;uniform float hkOccCell,hkOccOn,hkOccDayOn;varying vec3 hkOccPos;\n"+s.fragmentShader.replace("#include <aomap_fragment>",`#include <aomap_fragment>
+        s.fragmentShader="uniform highp sampler3D hkOcc;uniform mat4 hkOccAt;uniform highp sampler3D hkOccDay;uniform float hkOccCell,hkOccCut,hkOccOn,hkOccDayOn;varying vec3 hkOccPos;\n"+s.fragmentShader.replace("#include <aomap_fragment>",`#include <aomap_fragment>
           if(hkOccOn>0.){
             // Along the face itself, not the bump on it; one cell out, past the cells the wall fills.
             vec3 wn=normalize((vec4(cross(dFdx(vViewPosition),dFdy(vViewPosition)),0.)*viewMatrix).xyz);
@@ -183,6 +193,7 @@ window.HK_OCCLUSION=(()=>{
             vec3 size=vec3(textureSize(hkOcc,0))*hkOccCell,ln=normalize((hkOccAt*vec4(wn,0.)).xyz*size),at=hkOccPos+ln*hkOccCell/size;
             // Fades out over the last metres of the cells, so that a street shows no edge.
             vec3 rim=min(at,1.-at)*size;float in_=hkOccOn*smoothstep(0.,2.5,min(rim.x,rim.z))*step(0.,rim.y);
+            if(hkOccCut>0.)in_*=smoothstep(0.,hkOccCut,(1.-at.y)*size.y);
             if(in_>0.){
               // Rooms: how little of the sky this place sees, and whether the eye stands in one too.
               // hkOccDayOn: 1 always seen from the street, 2 ask where the eye is.

@@ -94,10 +94,11 @@ window.buildCwbSogo=detail=>{
     const frpGrey=mat(0xbcc2c8,.64,.06);
     const chillerGreen=mat(0x2d8a62,.50,.10);
     const mtrRed=mat(0x9b1b32,.46,.08);
-    const sogoBlue=mat(0x0b46b2,.28,.18,{emissive:0x105ee0,emissiveIntensity:0.32});
+    const sogoBlue=mat(0x2472bc,.36,.06,{emissive:0x2a7cc8,emissiveIntensity:0.06});
     const ledFarMat=mat(0x183c78,.32,.05,{emissive:0x2466c4,emissiveIntensity:0.52});
-    const towerGlass=glass("tower_glass",0x243f5a,.36,88,1.7);
-    const seamGlass=glass("seam_glass",0x1c344c,.40,86,1.6);
+    const cladFar=window.HK_PROPS.cladding({hk,across:26,roofs:52,seed:"cwb-sogo"});
+    const towerGlass=cladFar.glass(mat(0x0f1318,.08,.18),{sky:"#b2bec8",town:"#32363b",up:"#64727e",mirror:.80,pane:[1.45,3.06],at:[0,41.0],joint:24,line:"#0c1015",tilt:.42,bow:.60});
+    const seamGlass=cladFar.glass(mat(0x0c1015,.08,.18),{sky:"#a2b0bc",town:"#282d33",up:"#586672",mirror:.78,pane:[1.35,3.06],at:[0,41.0],joint:28,line:"#0a0d11",tilt:.32,bow:.45});
     const walkFar=mat(0x7c6258,.92,.02);
     const roadFar=mat(0x16222a,.95,.01);
     const yellowStripe=mat(0xd4a424,.85,.02);
@@ -147,19 +148,15 @@ window.buildCwbSogo=detail=>{
     }
     box(body,alumWhite,4.4,3.66,0.88,-0.8,85.67,17.28);
 
-    // Crisp horizontal ribbon spandrels (slim mullions on Old Wing!)
-    const farClad=(p0,p1,y0,nF,fH,sH,pierStep)=>{
+    // Crisp continuous horizontal ribbon spandrels wrapping unbroken around corners (NO pale vertical grid!)
+    const farClad=(p0,p1,y0,nF,fH,sH)=>{
       const e=edge(p0,p1);
-      for(let f=0;f<=nF;f++) e.panel(body,alumWhite,0,y0+f*fH,0.10,e.w+0.24,sH,0.20);
-      if(pierStep>0){
-        const nB=Math.max(1,Math.round(e.w/pierStep)),st=e.w/nB;
-        for(let i=0;i<=nB;i++) e.panel(body,alumWhite,-e.w*0.5+i*st,y0+nF*fH*0.5,0.10,0.22,nF*fH+sH,0.20);
-      }
+      for(let f=0;f<=nF;f++) e.panel(body,alumWhite,0,y0+f*fH,0.08,e.w+0.20,sH,0.16);
     };
-    for(let i=0;i<EW_POLY.length;i++) farClad(EW_POLY[i],EW_POLY[(i+1)%EW_POLY.length],41.0,14,3.06,1.02,2.15);
-    for(let i=1;i<EW_ANNEX_POLY.length;i++) farClad(EW_ANNEX_POLY[i],EW_ANNEX_POLY[(i+1)%EW_ANNEX_POLY.length],21.0,8,3.25,1.05,2.15);
-    for(let i=0;i<WW_POLY.length;i++) farClad(WW_POLY[i],WW_POLY[(i+1)%WW_POLY.length],41.0,14,3.06,1.08,0);
-    for(let i=1;i<WW_NORTH_POLY.length;i++) farClad(WW_NORTH_POLY[i],WW_NORTH_POLY[(i+1)%WW_NORTH_POLY.length],14.0,8,3.0,1.12,0);
+    for(let i=0;i<EW_POLY.length;i++) farClad(EW_POLY[i],EW_POLY[(i+1)%EW_POLY.length],41.0,14,3.06,1.22);
+    for(let i=1;i<EW_ANNEX_POLY.length;i++) farClad(EW_ANNEX_POLY[i],EW_ANNEX_POLY[(i+1)%EW_ANNEX_POLY.length],21.0,8,3.25,1.22);
+    for(let i=0;i<WW_POLY.length;i++) farClad(WW_POLY[i],WW_POLY[(i+1)%WW_POLY.length],41.0,14,3.06,1.24);
+    for(let i=1;i<WW_NORTH_POLY.length;i++) farClad(WW_NORTH_POLY[i],WW_NORTH_POLY[(i+1)%WW_NORTH_POLY.length],14.0,8,3.0,1.22);
 
     // SE double-height canopy & SOGO blue signs
     const eH_SE=edge([39.69,17.92],[49.57,17.97]);
@@ -209,6 +206,12 @@ window.buildCwbSogo=detail=>{
     window.cwbSogoStorefronts(S);
     window.cwbSogoStreet(S);
     setNight=S.setNight;
+    // Run shared HK_PROPS.rooms & HK_PROPS.weather finish passes right after done(views) builds instanced/sheet meshes!
+    const origFinish=hk.finish;
+    hk.finish=()=>{
+      S.finishPost?.(root);
+      origFinish();
+    };
   }
 
   // =========================================================================
@@ -247,7 +250,7 @@ window.buildCwbSogo=detail=>{
       theta:0.50, phi:1.22, distance:144, fieldOfView:48, target:[6,36,12],
       exposure:1.18,
       lightScale:[0.18,0.22,0.34],
-      note:"銅鑼灣夜景：巨型 LED 光幕、暖白背光深藍 SOGO 標誌、雙層玻璃大堂燈火、路燈與寫字樓夜窗"
+      note:"銅鑼灣夜景：巨型 LED 光幕、發亮天藍背光 SOGO 標誌、雙層玻璃大堂燈火、路燈與寫字樓夜窗"
     }
   };
 

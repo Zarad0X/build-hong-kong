@@ -29,31 +29,36 @@ NX = 14
 def V(x, y_three, z_three):
     return bm.verts.new((x, -z_three, y_three))
 
-# Smooth aerodynamic curved brushed stainless-steel wing hood matching 06.jpg (no blocky underside ribs!)
+# Smooth aerodynamic curved brushed stainless-steel wing hood matching 06.jpg with sculpted thick rounded bullnose lip!
 def wing_y_top(u):
-    # Convex downward-sweeping stainless hood from back (0.56 m) curving gracefully down to rounded bullnose (0.14 m)
-    return 0.56 - 0.42 * (u ** 1.75) + 0.07 * sin(pi * u)
+    # Convex downward-sweeping stainless hood from back (0.60 m) curving gracefully down to thick sculpted bullnose (0.20 m)
+    return 0.60 - 0.40 * (u ** 1.72) + 0.08 * sin(pi * u)
 
 def wing_y_bot(u):
-    # Clean smooth curved soffit arch (0.04 m back -> 0.14 m front)
-    return 0.04 + 0.09 * (u ** 0.90) + 0.05 * sin(pi * u)
+    # Clean smooth curved soffit arch (0.04 m back -> 0.07 m front, giving a sturdy 13 cm rounded stainless front lip!)
+    return 0.04 + 0.03 * (u ** 0.90) + 0.06 * sin(pi * u)
 
 top_grid = []
 bot_grid = []
+nose_top = []
+nose_bot = []
 for ix in range(NX + 1):
     s = -1.0 + 2.0 * ix / NX
     x = s * HALF_W
-    crown = 0.05 * (1.0 - s * s)
+    crown = 0.055 * (1.0 - s * s)
     t_row, b_row = [], []
     for iz in range(N_Z + 1):
         u = iz / N_Z
         z = DEPTH_B + (DEPTH_F - DEPTH_B) * u
-        yt = wing_y_top(u) + crown * (1.0 - 0.5 * u)
-        yb = wing_y_bot(u) + crown * 0.4 * (1.0 - 0.5 * u)
+        yt = wing_y_top(u) + crown * (1.0 - 0.45 * u)
+        yb = wing_y_bot(u) + crown * 0.35 * (1.0 - 0.45 * u)
         if iz == N_Z:
             ym = 0.5 * (yt + yb)
-            t_row.append(V(x, ym + 0.032, z))
-            b_row.append(V(x, ym - 0.032, z))
+            t_row.append(V(x, ym + 0.068, z))
+            b_row.append(V(x, ym - 0.068, z))
+            # Rounded front bullnose extension catching metallic specular highlights across the curved lip (06.jpg!)
+            nose_top.append(V(x, ym + 0.044, z + 0.048))
+            nose_bot.append(V(x, ym - 0.044, z + 0.048))
         else:
             t_row.append(V(x, yt, z))
             b_row.append(V(x, yb, z))
@@ -66,15 +71,19 @@ for ix in range(NX):
         bm.faces.new((top_grid[ix][iz], top_grid[ix + 1][iz], top_grid[ix + 1][iz + 1], top_grid[ix][iz + 1]))
         bm.faces.new((bot_grid[ix][iz], bot_grid[ix][iz + 1], bot_grid[ix + 1][iz + 1], bot_grid[ix + 1][iz]))
 
-# Rounded front bullnose lip & back seal
+# Sculpted 3-facet rounded front bullnose lip & back seal
 for ix in range(NX):
-    bm.faces.new((top_grid[ix][N_Z], top_grid[ix + 1][N_Z], bot_grid[ix + 1][N_Z], bot_grid[ix][N_Z]))
+    bm.faces.new((top_grid[ix][N_Z], top_grid[ix + 1][N_Z], nose_top[ix + 1], nose_top[ix]))
+    bm.faces.new((nose_top[ix], nose_top[ix + 1], nose_bot[ix + 1], nose_bot[ix]))
+    bm.faces.new((nose_bot[ix], nose_bot[ix + 1], bot_grid[ix + 1][N_Z], bot_grid[ix][N_Z]))
     bm.faces.new((bot_grid[ix][0], bot_grid[ix + 1][0], top_grid[ix + 1][0], top_grid[ix][0]))
 
-# Side cheek caps
+# Side cheek caps (including rounded nose cap!)
 for iz in range(N_Z):
     bm.faces.new((bot_grid[0][iz], top_grid[0][iz], top_grid[0][iz + 1], bot_grid[0][iz + 1]))
     bm.faces.new((top_grid[NX][iz], bot_grid[NX][iz], bot_grid[NX][iz + 1], top_grid[NX][iz + 1]))
+bm.faces.new((bot_grid[0][N_Z], top_grid[0][N_Z], nose_top[0], nose_bot[0]))
+bm.faces.new((top_grid[NX][N_Z], bot_grid[NX][N_Z], nose_bot[NX], nose_top[NX]))
 
 # Sleek slim longitudinal seam lines along curved underside (flush architectural joints, matching 06.jpg!)
 for rx in (-1.55, 0.0, 1.55):

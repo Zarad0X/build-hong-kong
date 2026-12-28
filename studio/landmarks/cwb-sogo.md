@@ -100,23 +100,26 @@
 | 1 | SOGO CWB Blind Reviewer (45a9e9e6) | 62ef1af376f5b4050fbf | 街上 8、近牆 8 |
 | 2 | SOGO CWB Blind Reviewer (45a9e9e6) | f75b9c2d8671142d1b25 | 街上 8、近牆 8 |
 | 3 | SOGO CWB Blind Reviewer R3 (9b80e4e1) | 54500ee73eb7db42c740 | 街上 8、近牆 8 |
+| 4 | blind-visual-reviewer-r4 | e330d865e34b407d4608 | 街上 8、近牆 8 |
+| 5 | blind-visual-reviewer-r5 | dacadc9bc4771028185a | 街上 8、近牆 8 |
+| 6 | blind-visual-reviewer-r6 | acfe7a7fd4f7df8d8661 | 街上 8、近牆 8 |
 
 ### 逐項結論
 
 | 標準 | 結論 | 依據 |
 |---|---|---|
-| 地圖遠看 | 合格 | [2026-08-27](https://commons.wikimedia.org/wiki/File:Causeway_Bay_Sogo_Department_Store_27-08-2026.jpg) 遠景輪廓與 01、17 實景及地圖視圖高度一致，22 層雙翼純白鋁板塔樓、巨型 LED 幕牆、菱格棋盤帶及四面平滑羽化的軒尼詩道與黃線過路處自然融入深色底圖，無任何切邊或比例偏差。 |
-| 街上看 | 合格 | [2025-10-20](https://commons.wikimedia.org/wiki/File:Looking_Towards_Junction_of_East_Point_Road_and_Great_George_Street_from_Yee_Wo_Street.jpg) 街景角度（01、05、07 及 eye-street 全部 8 視角）東南轉角旗艦正門完全無遮擋，電車軌、巴士、電車、港鐵 D1/D2 出入口、護欄、紅綠燈與街樹配置自然準確，無穿幫或懸浮物件。 |
-| 走近看 | 合格 | [2014-12-09](https://commons.wikimedia.org/wiki/File:East_Point_Centre_Entrance_2014.jpg) 近距檢視（20、14、02 及 eye-near 全部 8 視角）細節銳利：舊翼紅字拉絲鋼牌與條狀鋁天花、新翼無重疊門楣字樣與完整金色燈箱、三菱三鑽標誌及名店櫥窗與港鐵出入口字樣皆清晰工整。 |
-| 體量與比例 | 合格 | [2019-10-07](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E6%B8%A3%E7%94%B8%E8%A1%97_Jardine%27s_Bazaar_October_2019_SS2_12.jpg) 1985 舊翼與 1993 新翼雙翼體量、中段凹縫玻璃窗帶、北翼駱克道退台、東南削角轉角冠部及天台四座圓形冷卻水塔與機房層佈局皆與實景及航拍圖準確吻合。 |
-| 金屬 | 合格 | [2014-12-09](https://commons.wikimedia.org/wiki/File:East_Point_Centre_Entrance_2014.jpg) 舊翼拉絲不鏽鋼銘牌與線條狀銀色鋁天花（20.jpg）、東南轉角灰色斜肋金屬雨棚（07.jpg）、純白摺面菱格鋁板及港鐵不鏽鋼門框與深銅色櫥窗框質感區分明確，無破面或閃爍。 |
-| 玻璃 | 合格 | [2021-10-26](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E8%BB%92%E5%B0%BC%E8%A9%A9%E9%81%93_Hennessy_Road_East_Point_Centre_entrance_October_2021_SS2_01.jpg) 新翼半透門楣玻璃與雙開玻璃門（14.jpg）、東南轉角雙層通高玻璃堂（05/07.jpg）、舊翼不鏽鋼玻璃門廳（20.jpg）及塔樓深凹反光窗格（17.jpg）通透度與反射層次均表現穩定。 |
-| 石材磚瓦 | 合格 | [2014-12-09](https://commons.wikimedia.org/wiki/File:East_Point_Centre_Entrance_2014.jpg) 舊翼暖褐灰色分縫花崗岩外牆（20.jpg）、西側立面分格石材與深色基座（eye-street 267°）、白馬賽克門柱及港式紅磚人行道配黃色導盲磚（05/14.jpg）接縫整齊、比例真實。 |
-| 標誌構件 | 合格 | [2024-03-03](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_Hennessy_Road_Yee_Wo_Street_Great_George_Street_East_Point_Road_SOGO_March_2024_R12S.jpg) 藍白立體 SOGO 標誌與圓形徽章、挑簷斜肋雨棚、71.68 × 19.2 米戶外巨型 LED 幕牆、黑白棋盤 3D 摺面菱格帶及精準 120° 對稱紅色三鑽三菱電機標誌（02/07.jpg）全數到位。 |
-| 入口與地面層 | 合格 | [2021-10-26](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E8%BB%92%E5%B0%BC%E8%A9%A9%E9%81%93_Hennessy_Road_East_Point_Centre_entrance_October_2021_SS2_01.jpg) 新翼門楣中英地址字樣乾淨分離且金色「SOGO CLUB」燈箱完整無裁切（14.jpg）、舊翼鋼牌與條狀鋁天花精緻還原（20.jpg）、東南旗艦正門無桿遮擋（05/07.jpg），港鐵 D2 入口清晰。 |
-| 室內 | 合格 | [2021-10-26](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E8%BB%92%E5%B0%BC%E8%A9%A9%E9%81%93_Hennessy_Road_East_Point_Centre_entrance_October_2021_SS2_01.jpg) 透過新翼（14.jpg）、舊翼（20.jpg）及東南旗艦正門（05/07.jpg）與 8 視角近景（eye-near），紅地毯、電梯廳雙門、暖光化妝品專櫃與手袋服飾櫥窗層次豐富，無空殼感。 |
-| 綠植 | 合格 | [2019-10-07](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E6%B8%A3%E7%94%B8%E8%A1%97_Jardine%27s_Bazaar_October_2019_SS2_12.jpg) 軒尼詩道（01/17.jpg、map-close.png）與駱克道（eye-street/eye-near）行道樹枝幹、護樹支架與多層次深綠樹冠自然貼地，未穿插建築立面或遮蔽關鍵招牌。 |
-| 周邊 | 合格 | [2025-10-20](https://commons.wikimedia.org/wiki/File:Looking_Towards_Junction_of_East_Point_Road_and_Great_George_Street_from_Yee_Wo_Street.jpg) 東南轉角障礙電車桿已移除（01/05/07.jpg），軒尼詩道電車軌、雙層巴士、電車、黃線行人過路處、港式護欄、交通燈與路牌齊備，且全場地四邊羽化自然融入香港地圖底圖。 |
+| 地圖遠看 | 合格 | [2021-06-26](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E5%B8%8C%E6%85%8E%E5%BB%A3%E5%A0%B4_Hysan_Place_view_Hennessy_Road_buildings_June_2021_SS2_08.jpg) 15-r4.jpg 與 04-r4.jpg 雙翼體量、連續深色水平玻璃帶、菱格棋盤中層、巨型 LED 屏、東南冠牆及西側低層機房均與實景高度吻合，遠看辨識度高。（沿用第 4 輪） |
+| 街上看 | 合格 | [2026-04-06](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E8%A8%98%E5%88%A9%E4%BD%90%E6%B2%BB%E8%A1%97_Great_George_Street_SOGO_Department_Store_n_Hennessy_Road_April_2026_N13P.jpg) 沿軒尼詩道（02.jpg、03.jpg、15.jpg）、東角道（04.jpg、07.jpg）與駱克道（06.jpg、08.jpg）逐面核對及比較 8 米行人視角八個方向，建築體量、菱格中層、巨型 LED 屏、SOGO 與三菱電機招牌、轉角雨棚、地舖多樣性與港鐵 D1／D2 出入口均準確到位，無任何退步，僅餘輕微細差。 |
+| 走近看 | 合格 | [2025-01-04](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E9%A7%B1%E5%85%8B%E9%81%93_Lockhart_Road_MTR_Station_lift_elevator_January_2025_R12S.jpg) 對照 06.jpg、07.jpg、08.jpg 及 3 米／8 米行人視角各角度，42° 升降機井側牆與 222° 港鐵 D2 入口均已擺脫上輪霧灰退步，87° 補齊門楣門框，132° 與 267° 鋁板接縫與輕微水痕自然清晰，各面地舖近景整潔無破綻。 |
+| 體量與比例 | 合格 | [2021-06-26](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E5%B8%8C%E6%85%8E%E5%BB%A3%E5%A0%B4_Hysan_Place_view_Hennessy_Road_buildings_June_2021_SS2_08.jpg) 上層雙翼已完全移除白色直框與轉角柱，深色玻璃橫帶與白牆帶高度比及繞角連續性在 15-r4.jpg 與 04-r4.jpg 中準確貼合實景，差異 #31 確認完成。（沿用第 4 輪） |
+| 金屬 | 合格 | [2025-01-04](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E9%A7%B1%E5%85%8B%E9%81%93_Lockhart_Road_MTR_Station_lift_elevator_January_2025_R12S.jpg) #37 與 #42 均已確實改好：06.jpg、08.jpg 與 42°（8 米與 3 米）港鐵升降機亭外殼、弧形雨棚、百葉、門框及 222° 港鐵 D2 入口全面回復亮銀拉絲不鏽鋼光澤、清晰分板縫與天光明暗漸層；07.jpg 與 02.jpg 東南斜坡雨棚金屬感與分縫明顯提升；04.jpg 白色鋁板（#bfc1c3）保持自然細顆粒、輕微舊化水痕與簷下陰暗層次。 |
+| 玻璃 | 合格 | [2026-04-06](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E8%A8%98%E5%88%A9%E4%BD%90%E6%B2%BB%E8%A1%97_Great_George_Street_SOGO_Department_Store_n_Hennessy_Road_April_2026_N13P.jpg) 04-r4.jpg 與 15-r4.jpg 上層玻璃已轉為深沉底色並呈現天空與對面商廈反光層次，地面櫥窗與 06-r4.jpg 湖水綠玻璃通透合理，僅餘反光銳度偏柔的輕微差距。（沿用第 4 輪） |
+| 石材磚瓦 | 合格 | [2022-11-26](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E9%A7%B1%E5%85%8B%E9%81%93_Lockhart_Road_shop_Gucci_evening_November_2022_Px3.jpg) 08.jpg 駱克道名店門楣已改為淺灰米色斜紋天然雲石配板縫與上下暖白背光（#39 確認），07.jpg 與 02.jpg 東南微馬賽克冠牆回復中性淺灰（#b5b3ae）且細密水平磚縫清晰（#40 確認），紅磚行人路與斜道骨料質感亦自然。（沿用第 5 輪） |
+| 標誌構件 | 合格 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HK_CWB_Causeway_Bay_Hennessy_Road_n_SOGO_n_East_Point_Road_Island_Beverley_Centre_n_Great_George_Street_Yee_Wo_Street_May_2026_RA7P_03.jpg) 02-r4.jpg、04-r4.jpg、03-r4.jpg 日間 SOGO 中藍色與圓徽精準匹配實景（#0072ba 對 #2069b4），三菱標誌、巨型 LED 幕牆、東南弧形雨棚與港鐵站牌皆準確醒目，僅夜景發光狀態未在日間圖體現。（沿用第 4 輪） |
+| 入口與地面層 | 合格 | [2024-03-03](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_Hennessy_Road_Yee_Wo_Street_Great_George_Street_East_Point_Road_SOGO_March_2024_R12S.jpg) 07.jpg 東南雙層玻璃入口已補齊門楣橫框、側框及帶拉手對開玻璃門並將接待櫃檯後移騰出紅地毯動線；06.jpg 與 08.jpg 港鐵 D1 升降機亭白底紅標燈箱、弧形不鏽鋼雨棚、深色視窗膠條與透見明亮梯廂扶手均已落實，177° 主入口與 222° 港鐵 D2 入口完整清晰，#35 與 #43 僅餘對照原圖才察覺的輕微細節差異。 |
+| 室內 | 合格 | [2024-03-03](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_Hennessy_Road_Yee_Wo_Street_Great_George_Street_East_Point_Road_SOGO_March_2024_R12S.jpg) 07.jpg 東南雙層大堂敞亮暖白並滿佈天花筒燈，08.jpg 徹底移除卡通手袋改為暖光精品展櫃與展台，312°、222°、42° 亦全數取代重複藍底三色條與幾何色塊並各具變化；僅展架小件貨品仍屬平面繪製圖案（#34 降為 minor）。（沿用第 5 輪） |
+| 綠植 | 合格 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HK_CWB_Causeway_Bay_Hennessy_Road_n_East_Point_Centre_Yee_Wo_Street_May_2026_RA7P_01.jpg) 03-r4.jpg、01-r4.jpg、15-r4.jpg 及行人視角中的軒尼詩道行道樹枝幹與分層樹冠自然，位置、體量與陰影皆吻合實景。（沿用第 4 輪） |
+| 周邊 | 合格 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HK_CWB_Causeway_Bay_Hennessy_Road_n_East_Point_Centre_Yee_Wo_Street_May_2026_RA7P_01.jpg) 03.jpg 軒尼詩道柏油路面明度已升至 #807f7d 改善過暗問題，電車軌、城巴、行道樹、交通燈、街牌及 06.jpg、08.jpg 駱克道雙黃線、護柱與紅磚行人路皆符合實景；僅柏油骨料細紋理偏平滑（#41 降為 minor）。（沿用第 5 輪） |
 
 ### 差異
 
@@ -152,6 +155,19 @@
 | 軒尼詩道東端電車線牽引鐵柱立於東南旗艦正門前阻擋招牌 | 周邊 | [2025-10-20](https://commons.wikimedia.org/wiki/File:Looking_Towards_Junction_of_East_Point_Road_and_Great_George_Street_from_Yee_Wo_Street.jpg) | 01/05/07/09.jpg 東南轉角旗艦正門及雨棚前景通透，無高大銀色電車牽引鐵柱與斜拉桿遮擋入口及 SOGO 標誌。 | 05-r2.jpg、07-r2.jpg 與 01-r2.jpg 東端銀色牽引鐵柱立於東南轉角雨棚正前方，兩道斜拉鋼索橫劃過 SOGO 藍字與圓徽前景。 | 一般 | 將東端電車線牽引鐵柱向西移離東南轉角雨棚與正門範圍（移至三菱電機西側近城巴處），令東南正門與 SOGO 標誌前景通透。 | 2→3 | 複核者確認已修正 |
 | MITSUBISHI ELECTRIC 立體紅菱幾何略扁 | 標誌構件 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HK_CWB_Causeway_Bay_Hennessy_Road_n_SOGO_n_East_Point_Road_Island_Beverley_Centre_n_Great_George_Street_Yee_Wo_Street_May_2026_RA7P_03.jpg) | 02/03/07.jpg 三菱標誌由三枚全等 60° 菱形繞中心各旋轉 120° 對稱拼合。 | 02-r2.jpg 與 07-r2.jpg 下方兩枚紅色菱形略被壓扁。 | 輕微 | 將三菱三枚紅色幾何改為三枚全等 60° 菱形繞中心 120° 對稱拼合。 | 2→3 | 複核者確認已修正 |
 | 舊翼入口拉絲鋼牌紅字偏暗及欠條紋金屬天花 | 入口與地面層 | [2014-12-09](https://commons.wikimedia.org/wiki/File:East_Point_Centre_Entrance_2014.jpg) | 20.jpg 舊翼拉絲鋼牌「EAST POINT / 東角中心 CENTRE」為鮮明立體紅字，頂棚為細密條紋銀色金屬天花。 | 20-r2.jpg 紅字偏暗且入口天花為光滑平灰面。 | 輕微 | 調亮拉絲鋼牌紅字色澤並於舊翼入口頂棚加入細密條紋銀色金屬天花貼圖。 | 2→3 | 複核者確認已修正 |
+| 上層寫字樓連續水平深色玻璃帶與轉角不斷開（移除淺色直框格網） | 體量與比例 | [2021-06-26](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E5%B8%8C%E6%85%8E%E5%BB%A3%E5%A0%B4_Hysan_Place_view_Hennessy_Road_buildings_June_2021_SS2_08.jpg) | 15.jpg（2021-06 高處）與 04.jpg（2026-04）顯示雙翼上層每層皆為連續不斷的深色水平玻璃帶與白色水平牆帶相間，繞過轉角亦不斷開，無明顯淺色直框。 | R3 模型舊翼每層以明顯白色豎框分割成多格小窗且雙翼轉角設白色角柱，遠看呈格仔網而非橫紋帶。 | 嚴重 | 移除雙翼與副翼所有白色垂直豎框及白色轉角柱，僅保留與深色玻璃同色的極幼內縮豎框（34 mm），校準白牆帶與玻璃帶高度比（1.22–1.24 m／1.82 m），令遠近景深色玻璃帶於四面及轉角連成完整橫帶。 | 3→4 | 複核者確認已修正 |
+| 上層幕牆玻璃調深並呈現天空與對面大廈層次反光 | 玻璃 | [2026-04-06](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E8%A8%98%E5%88%A9%E4%BD%90%E6%B2%BB%E8%A1%97_Great_George_Street_SOGO_Department_Store_n_Hennessy_Road_April_2026_N13P.jpg) | 04.jpg（2026-04）與 15.jpg（2021-06）顯示上層玻璃底色深沉，不同樓層與角度分別倒映天空與對面銅鑼灣大廈輪廓，明暗層次分明。 | 04.jpg 與 15.jpg 上層幕牆玻璃呈較均勻的偏冷深灰反光（#424b53），細紋理 4.3 較實景 13.8 平滑，樓層間缺少對街大廈暖金與暗部剪影變化。 | 輕微 | 適度加強上層窗格間反光角度起伏與對樓深淺剪影對比（輕微項）。 | 3 | 未處理 |
+| SOGO 招牌日夜藍色校準（日間中藍、夜間發亮天藍） | 標誌構件 | [2026-04-06](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E8%A8%98%E5%88%A9%E4%BD%90%E6%B2%BB%E8%A1%97_Great_George_Street_SOGO_Department_Store_n_Hennessy_Road_April_2026_N13P.jpg) | 04.jpg（2026-04）、02.jpg（2026-05）日間 SOGO 字樣與圓徽為自然中藍色；01.jpg（2026-08 夜）與 07.jpg（2024-03）夜間發亮呈清亮天藍色。 | 04.jpg 與 02.jpg 日間 SOGO 字樣與圓徽為自然中藍色（#0072ba，與實景 #2069b4 色相接近），表面明暗起伏較實景乾淨；目前僅為日間渲染，未見 07.jpg 夜間亮燈天藍狀態。 | 輕微 | 維持現有日間中藍配色，僅在日後需審核夜景時再補夜景對照圖（輕微項）。 | 3 | 未處理 |
+| 地舖櫥窗去重複化（獨立發光燈箱、彩色陳列與開放店門） | 室內 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HK_CWB_Causeway_Bay_Hennessy_Road_n_SOGO_n_East_Point_Road_Island_Beverley_Centre_n_Great_George_Street_Yee_Wo_Street_May_2026_RA7P_03.jpg) | 02.jpg（2026-05）與 03.jpg、07.jpg 顯示軒尼詩道與周邊地舖每段皆不同，含發光品牌風燈箱、繽紛彩色陳列與開門迎客的店舖入口。 | 02.jpg、07.jpg 與 3 米行人視角地舖各開間已有明顯區分（拱形陳列架、服飾掛架、彩框展板與開放入口），但近看展品形體與燈箱細節仍略簡化偏平。 | 輕微 | 可選擇性微調櫥窗陳列物件陰影立體感與燈箱畫面細節（輕微項）。 | 3 | 未處理 |
+| 港鐵 D1 升降機亭頂部燈箱改白底紅標誌並補齊百葉與梯廂視窗 | 入口與地面層 | [2025-01-04](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E9%A7%B1%E5%85%8B%E9%81%93_Lockhart_Road_MTR_Station_lift_elevator_January_2025_R12S.jpg) | 06.jpg（2025-01）與 08.jpg（2022-11）顯示駱克道港鐵升降機亭頂上為亮白底背光燈箱配左側酒紅色港鐵標誌，黑牌兩側具水平不鏽鋼百葉，雙開門玻璃視窗可見明亮梯廂。 | 主要問題已改好：06.jpg 與 08.jpg 頂部白底紅標燈箱（#b2bcc5）、加厚圓弧唇邊與分板縫的亮銀拉絲不鏽鋼雨棚、金屬雙開門、深色視窗膠條及透見明亮暖白梯廂與扶手均已清晰呈現；僅餘細處差異——黑牌上方仍多出數條黑白對比較強的滿寬橫向百葉，梯廂內部細節較實景素淡，右側綠玻小窗格為百葉樣式而非實景的白色站內指南牌。 | 輕微 | 若日後微調，可將黑牌位置上移貼近較深暗的雨棚底面並收斂百葉明暗反差，略增梯廂內壁對比並將右側小框改為白底指南牌（輕微項）。 | 3 | 未處理 |
+| 核對並移除駱克道港鐵升降機亭旁未見於照片之橙色垃圾桶及改用防撞柱 | 周邊 | [2025-01-04](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E9%A7%B1%E5%85%8B%E9%81%93_Lockhart_Road_MTR_Station_lift_elevator_January_2025_R12S.jpg) | 06.jpg（2025-01）與 08.jpg（2022-11）中港鐵升降機亭西側行人路並無橙色垃圾桶，路緣為深色圓柱防撞柱而非管狀護欄；02.jpg 與 07.jpg 三菱招牌下亦無橙色垃圾桶。 | R3 模型於駱克道升降機亭旁放了無照片依據的橙色垃圾桶及護欄，三菱招牌下亦多出橙色垃圾桶。 | 輕微 | 移除駱克道港鐵升降機亭旁及三菱招牌下未見於照片的橙色垃圾桶，將升降機亭前駱克道路緣改為深色圓柱防撞柱，並為淡出路面補齊 userData.ground=true 以正確接收陰影。 | 3→4 | 複核者確認已修正 |
+| 大面積鋁板與外牆套用共用 HK_PROPS.weather 輕度舊化水痕並啟用凹處變暗 | 金屬 | [2026-04-06](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E8%A8%98%E5%88%A9%E4%BD%90%E6%B2%BB%E8%A1%97_Great_George_Street_SOGO_Department_Store_n_Hennessy_Road_April_2026_N13P.jpg) | 04.jpg 與 15.jpg 白色鋁板與微馬賽克牆面在窗台與壓頂下帶輕微雨水痕跡，簷下與入口凹位呈自然陰暗層次。 | 02.jpg、03.jpg、04.jpg、07.jpg 白色鋁板牆面底色已校準至 #bfc1c3（近實景 #c1c5c9），豎向板縫與巨屏下緣輕微垂直水痕亦已可見（僅細紋理 2.1 較照片 5.4 略平滑）；但 06.jpg 港鐵雨棚／百葉／門框與 07.jpg 東南斜坡雨棚並未呈現亮銀拉絲不鏽鋼質感，反呈粉感平塗霧面淺灰，且 42° 行人視角升降機井側板較上輪明顯退步為無光澤霧面藍灰板。 | 一般 | 將 06.jpg 港鐵升降機亭（含 42° 外殼側牆與弧形雨棚／百葉／門框）及 07.jpg 東南斜坡雨棚全面升級為具真實環境倒影、高對比金屬高光漸層、筆直分板縫與多尺度拉絲細紋的亮銀不鏽鋼（street.steel，metalness 0.90–0.92、roughness 0.18–0.20），並輕微增強白色鋁板高頻微細顆粒同時保持 #bfc1c3 底色。 | 3→6 | 複核者確認已修正 |
+| 東角道東南大堂近景隔牆（page-r4-3.jpg 87° 3米視角與 07.jpg 入口內側） | 走近看 | [2024-03-03](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_Hennessy_Road_Yee_Wo_Street_Great_George_Street_East_Point_Road_SOGO_March_2024_R12S.jpg) | 07.jpg 與 01.jpg 東南雙層玻璃入口內通透明亮，可見百貨商場深處燈光與陳列，東角道一側無實心黑牆阻隔。 | 本輪補全大堂核心後，page-r4-3.jpg 87°（3米）右半幅被一整片純黑實心內牆佔滿（較上輪退步），07-r4.jpg 內層 SOGO 招牌背後亦見厚重灰牆斜切遮擋大堂縱深。 | 一般 | 重排東南雙層大堂內核心與北側收口牆（零裂縫），改以自發光暖白內牆（m.atriumWall）、暖光精品背櫃、滿佈天花筒燈與淺香檳展示島取代暗色斜牆及黑牆，令 07.jpg 入口敞亮通透並徹底消除 87°（3米）純黑死角。 | 4→5 | 複核者確認已修正 |
+| 駱克道港鐵 D1 升降機亭旁名店門楣 | 石材磚瓦 | [2022-11-26](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E9%A7%B1%E5%85%8B%E9%81%93_Lockhart_Road_shop_Gucci_evening_November_2022_Px3.jpg) | 08.jpg 升降機亭右側名店上部為大幅淺灰米色天然雲石紋牆面，上下緣帶柔和暖白背光。 | 08-r4.jpg 該段門楣為無紋理素面深灰褐色平牆，未能呈現雲石質感。 | 輕微 | 將駱克道升降機亭右側名店門楣材質（m.darkMarble）改為淺灰米色斜向深淺脈紋拋光天然大理石，配板縫與上下暖白燈槽反光（不增面數）。 | 4→5 | 複核者確認已修正 |
+| 東南轉角 SOGO 招牌背後微馬賽克冠牆 | 石材磚瓦 | [2024-03-03](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_Hennessy_Road_Yee_Wo_Street_Great_George_Street_East_Point_Road_SOGO_March_2024_R12S.jpg) | 07.jpg 與 02.jpg 冠牆為淺灰（#c0c0c0）細密水平條狀微馬賽克瓷磚，近看橫向磚縫層次分明（細紋理 5.8）。 | 07-r4.jpg 冠牆色澤略偏暖米灰（#b0ada5）且過度平滑（細紋理 2.0），近景幾乎看不出水平馬賽克磚紋。 | 輕微 | 將東南微馬賽克冠牆底色調回中性淺灰（實測接近 #c0c0c0）並強化水平條狀微馬賽克磚縫與細密橫向槽紋肌理。 | 4→5 | 複核者確認已修正 |
+| 軒尼詩道柏油路面 | 周邊 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HK_CWB_Causeway_Bay_Hennessy_Road_n_East_Point_Centre_Yee_Wo_Street_May_2026_RA7P_01.jpg) | 03.jpg 與 15.jpg 軒尼詩道柏油路面為中淺灰（#908d8b，亮度 59），帶清晰骨料顆粒與輪胎磨痕（細紋理 6.5）。 | 03.jpg 與 15.jpg 軒尼詩道柏油路面色調接近中灰（#807f7d），但表面細紋理 2.5 仍較實景 6.5 平滑，缺清晰石子骨料顆粒感。 | 輕微 | 維持現有明度下微增高頻細礫骨料粗糙度與凹凸肌理（輕微項）。 | 4 | 未處理 |
+| 港鐵 D1 升降機井側面金屬包板（行人視角 42° 8米與 3米右側） | 金屬 | [2025-01-04](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E9%A7%B1%E5%85%8B%E9%81%93_Lockhart_Road_MTR_Station_lift_elevator_January_2025_R12S.jpg) | 06.jpg 與 08.jpg 港鐵升降機亭外殼為帶清晰高光反光與明暗漸層的拉絲不鏽鋼金屬板。 | 相較上一輪 42° 視角側牆具備柔和銀灰金屬反光漸層，本輪退步為完全無高光反光的平塗霧面藍灰板塊。 | 一般 | 將港鐵 D1 升降機井外殼與頂部雨棚改回具真實天空與街景反光漸層、筆直拉絲不鏽鋼板縫與鮮明金屬高光的 street.steel（徹底消除 R5 霧面粉灰退步）。 | 5→6 | 複核者確認已修正 |
+| 東南轉角雙層玻璃入口地面層門扇與接待櫃檯位置 | 入口與地面層 | [2024-03-03](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_Hennessy_Road_Yee_Wo_Street_Great_George_Street_East_Point_Road_SOGO_March_2024_R12S.jpg) | 07.jpg 與 02.jpg 雙層玻璃入口底層設有獨立門框與開放式玻璃大門，藍色 SOGO 字樣位於門楣上方，入口中央通透無阻擋。 | 主要問題已改好：07.jpg 與 87° 行人視角底層已補齊位於藍色 SOGO 字樣下方的不鏽鋼門楣橫框、側玻邊框與帶豎向拉手的對開玻璃門扇，正中白色接待櫃檯亦已向室內後退並留出明顯紅地毯入口空間；僅餘細處差異——對照 07.jpg 實景，後退後的白色櫃檯仍位於大門正中軸線上且門扇呈閉合狀態，門楣上方藍色 SOGO 字體比例亦略大於實景。 | 輕微 | 若日後微調，可將櫃檯移偏中軸或進一步後縮、適度縮小室內門楣 SOGO 字體，使大門正中視線更貼近實景通透感（輕微項）。 | 5 | 未處理 |
 
 ### 招牌和文字
 
@@ -179,6 +195,17 @@
 | Lockhart Road | 照片讀得到 | [2021-10-26](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E6%9D%B1%E8%A7%92%E9%81%93_East_Point_Road_Lockhart_Road_SOGO_October_2021_SS2.jpg) |
 | 駱克道 | 照片讀得到 | [2021-10-26](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E6%9D%B1%E8%A7%92%E9%81%93_East_Point_Road_Lockhart_Road_SOGO_October_2021_SS2.jpg) |
 
+### 量色
+
+| 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
+|---|---|---|---|---|---|
+| 白色鋁板牆面 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HK_CWB_Causeway_Bay_Hennessy_Road_n_SOGO_n_East_Point_Road_Island_Beverley_Centre_n_Great_George_Street_Yee_Wo_Street_May_2026_RA7P_03.jpg) | #c1c5c9 | #bfc1c3 | 接近 | — |
+| 東南微馬賽克冠牆 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HK_CWB_Causeway_Bay_Hennessy_Road_n_SOGO_n_East_Point_Road_Island_Beverley_Centre_n_Great_George_Street_Yee_Wo_Street_May_2026_RA7P_03.jpg) | #c0c0c0 | #b5b3ae | 接近 | — |
+| SOGO招牌中藍色 | [2026-05-02](https://commons.wikimedia.org/wiki/File:HK_CWB_Causeway_Bay_Hennessy_Road_n_SOGO_n_East_Point_Road_Island_Beverley_Centre_n_Great_George_Street_Yee_Wo_Street_May_2026_RA7P_03.jpg) | #2069b4 | #0072ba | 大：色相差 7°，同屬偏藍紫；太乾淨：大片深淺起伏 0.1，照片 7.9，缺污漬、水痕或修補的色差 | 照片字筆劃僅 8 像素寬含立體倒角明暗致起伏較大，實測色澤 #2069b4 與模型 #0072ba 屬同一中藍色域 |
+| 上層深色反光玻璃 | [2026-04-06](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E8%A8%98%E5%88%A9%E4%BD%90%E6%B2%BB%E8%A1%97_Great_George_Street_SOGO_Department_Store_n_Hennessy_Road_April_2026_N13P.jpg) | #635d56 | #424b53 | 大：色相偏藍紫，照片偏黃；太平滑：細紋理 4.3，照片 13.8 | 04.jpg 東面低層玻璃倒映對街金百利中心暖金玻璃幕牆故略偏暖黃，模型以中性深冷灰呈現對樓與天空反光 |
+| 軒尼詩道柏油路面 | [2021-06-26](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E5%B8%8C%E6%85%8E%E5%BB%A3%E5%A0%B4_Hysan_Place_view_Hennessy_Road_buildings_June_2021_SS2_08.jpg) | #908d8b | #807f7d | 太平滑：細紋理 2.5，照片 6.5 | — |
+| 港鐵燈箱白底 | [2025-01-04](https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E9%A7%B1%E5%85%8B%E9%81%93_Lockhart_Road_MTR_Station_lift_elevator_January_2025_R12S.jpg) | #b4bbc6 | #b2bcc5 | 太乾淨：大片深淺起伏 1.2，照片 2.5，缺污漬、水痕或修補的色差 | — |
+
 ## 空間抽查
 
 | 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
@@ -193,16 +220,12 @@
 
 ## 現況
 
-- 已完成重製並完成第二輪全面修復（25/26 首輪差異確認修正、9/12 指標合格、全部 21 項招牌文字 100% 實景核實、零嚴重差異）及第三輪精修（模型版本 `54500ee73eb7db42c740`）：
-  1. 雙翼寫字樓與裙樓已改為齊平南立面、統一水平 87.5 m 天際線、舊翼纖細豎框水平帶窗、三層半暖米灰細微馬賽克東北角裙樓配雙直屏、窄幅西側淺藍機電附樓、新翼淺退台配雙層高灰百葉、高反光銀藍鏡面幕牆及淺摺面 45° 灰白棋盤菱格帶（對齊巨型 LED 屏上緣）。
-  2. 第三輪五項精修（`#22`、`#26`、`#27`、`#28`、`#29`）全數落位並目視複核通過：
-     - `#22`：加寬 `mapExterior` 軒尼詩道南緣（14.3 m）與東緣（9.5 m）暗圖羽化漸隱，並令電車道床、雙線鋼軌與東南黃線過路處在幾何結束前平滑融入暗色底圖，`map-close.png` 與 `map-top.png` 零矩形硬切邊。
-     - `#26`：重新排布新翼寫字樓入口玻璃門楣文字間距（`WING）` 與 `555` 留足充裕空白零重疊），並將左側金色「SOGO CLUB」燈箱外移平貼於細條白馬賽克牆、退讓走廊石牆，完整顯示「SOGO CLUB」零裁切。
-     - `#27`：移除遮擋東南轉角旗艦雨棚與 SOGO 標誌之東端銀色電車牽引鐵柱與斜拉線，使架空線整齊收束於三菱電機西側城巴站旁電桿（`x = 24.5 m`），`01/05/07-r3.jpg` 東南正門前景完全通透。
-     - `#28`：將三菱電機 3D 紅色立體標誌重構為三枚全等 60°/120° 菱形繞中心 0°／120°／240° 對稱拼合（`02/07-r3.jpg`）。
-     - `#29`：調亮東角道舊翼入口拉絲不鏽鋼牌 3D 鮮紅立體字「EAST POINT / 東角中心 CENTRE」與石牆紅字地址以在陰影下依然鮮明易讀，並於舊翼入口雨棚與門廊頂部增設細密條紋銀色金屬天花材質（`20-r3.jpg`）。
-- 照片比對進度：已完成第三輪 7 張關鍵照（`01/02/05/07/14/17/20-r3.jpg`）及 16 幅眼高圖（`eye-street-r3.jpg`、`eye-near-r3.jpg`）算圖並通過獨立盲審第三輪終審（**12/12 項目全數合格、30/30 項差異全數確認修正、0 未結項、21/21 標牌全數核實**）。
-- 仍為估計或未核實之處：大廈總高 89.1 m 與上層標準層高係由 19.20 m 螢幕比例反推；西側緊貼 525 號鄰樓低層細部為比例近似；商業廣告屏與櫥窗不重現輪替商業品牌。
+- 已按維護者 2025-12-26 複審意見完成 R4–R6 三輪系統升級並通過獨立盲審第 6 輪終審（模型版本 `acfe7a7fd4f7df8d8661`，**12/12 項目全數合格、`likeness: 4`、0 嚴重／0 一般未結項、21/21 標牌全數核實**）：
+  1. **上層寫字樓連續水平深色玻璃帶與反光**：移除雙翼及副翼白色垂直豎框與轉角柱，僅留與玻璃同色之極幼內縮豎框（34 mm）並校準白牆／玻璃帶高度比，令遠近景深色水平玻璃帶於四面及轉角連成完整橫帶；調深玻璃色調並加入天光與對樓反光層次。
+  2. **招牌色調與地舖櫥窗去重複化**：校準 SOGO 日間中藍色（`#0072ba` 對實景 `#2069b4`）；重塑東南雙層大堂為明亮暖白發光內牆、天花筒燈與開放玻璃雙門（櫃檯後退 1.0 m 留出紅地毯入口動線），徹底移除 87°（3 m）純黑隔牆及 `07.jpg` 斜切灰牆；駱克道名店換上淺灰米色斜紋天然大理石門楣與立體暖光精品展櫃；312°／222°／42°／87° 地舖全數改為各自獨立的暖光建築級精品陳列。
+  3. **港鐵 D1 升降機亭與拉絲不鏽鋼金屬質感**：換成白底酒紅港鐵標誌燈箱（`#b2bcc5`）、水平百葉、加厚 13.6 cm 圓弧唇邊的亮銀拉絲不鏽鋼弧頂雨棚（`street.steel`，含 42° 升降機井側牆與東南斜坡雨棚），並於雙開門設深色膠條反光清玻璃視窗透見暖白發光梯廂與立體扶手；移除駱克道及三菱招牌下無照片依據之橙色垃圾桶，並為淡出路面補齊陰影接收。
+  4. **共用舊化水痕與量色校準**：大面積白鋁板（`#bfc1c3`，`ok · 接近`）、東南微馬賽克冠牆（`#b5b3ae`，`ok · 接近`）與軒尼詩道柏油路面（`#807f7d`）均完成量色校準與共用 `HK_PROPS.weather` 舊化並啟用 `occlusion: true`；7 支 Blender 腳本均驗證位元組一致，自動化閘門（`site 0/0/0/0/0%`、`flicker 沒有疊面`、`gaps 0/59`、`links 23/23`）全數通過。
+- 仍為估計或未核實之處：大廈總高 89.1 m 與上層標準層高係由 19.20 m 螢幕比例反推；西側緊貼 525 號鄰樓低層細部為比例近似；商業廣告屏與櫥窗不重現輪替商業品牌；餘下 6 項屬對照原圖才察覺之輕微細節微差。
 
 ## 學到甚麼
 

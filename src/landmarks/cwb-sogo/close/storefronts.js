@@ -26,10 +26,11 @@ window.cwbSogoStorefronts=(S)=>{
   // 1. PODIUM CORE (DEEP RECESSED INTERIOR FOR ALL 4 SIDES + CLEAN INDOOR STONE FLOORS!)
   // =========================================================================
   // Deep recessed ground core (inset 5..6 m on entrances so lobbies & double-height atrium have REAL depth!)
+  // Starts cleanly at y = 0.146 above indoorStone floor slab (0..0.145) -> ZERO coplanar bottom z-fighting!
   const POD_CORE_POLY=[
     [-41.80,11.60],[41.50,11.60],[44.00,8.20],[37.50,-14.60],[-42.10,-14.60],[-42.10,-2.28],[-41.80,-2.34]
   ];
-  slab(base,m.innerDark,POD_CORE_POLY,0.0,6.20);
+  slab(base,m.innerDark,POD_CORE_POLY,0.146,6.20-0.146);
   // Polished pale interior stone floor spanning the entire building footprint at y = 0.14 (matches sidewalk height,
   // while sidewalk has LOT_POLY punched out -> ZERO outdoor red bricks ever bleed indoors! Finding #15!)
   slab(base,m.indoorStone,LOT_POLY,0.0,0.145);
@@ -284,9 +285,9 @@ window.cwbSogoStorefronts=(S)=>{
   box(base,m.ledStrip,15.8,0.07,0.12,lex,ley,lez,eEP1.r);
 
   // =========================================================================
-  // 4. VARIED ARCHITECTURAL LUXURY 3D STOREFRONT INTERIORS (FINDINGS #14 & #15!)
-  //    Zero cartoon pastel stripes, zero cone-sphere mannequins, zero bare stick counters!
-  //    Clean polished pale interior stone floor (y=0.15) + brushed aluminum threshold strip!
+  // 4. BESPOKE VARIED LUXURY 3D STOREFRONT INTERIORS, GLOWING LIGHTBOXES & OPEN BOUTIQUE DOORS (Zarad0X #4!)
+  //    Every bay gets its own distinct non-repeating visual composition (ZERO invented text!):
+  //    glowing editorial brand-style lightboxes, colorful sculptural displays, open shop doors & lit boutiques!
   // =========================================================================
   const shopMats={
     cream:std(0xebe5da,.48,.04),
@@ -294,105 +295,406 @@ window.cwbSogoStorefronts=(S)=>{
     charcoal:std(0x26282e,.48,.08),
     brass:std(0xc2a266,.26,.72),
     shutter:std(0x6e7378,.54,.36),
-    fabric:[0x252e3d,0x7d3632,0xc5b8a4,0x3a493e,0x1f2126,0x9e8b74].map(c=>std(c,.84,.02)),
+    fabric:[0x252e3d,0x9e2836,0xd49a42,0x1f5c4e,0x2a4578,0xc86452,0x6e3a6c,0xe0d2bc].map(c=>std(c,.78,.04)),
   };
   S.shade(shopMats.shutter,"shutter",`float k=fract(hkPos.y/.085);outgoingLight*=mix(.55+.6*smoothstep(0.,.5,k)*(1.-smoothstep(.6,1.,k)),.85,smoothstep(.02,.08,fwidth(hkPos.y)));`);
 
-  const shopWall=(seed,paint,dayG=.55,nightG=1.42)=>canvasMat(512,320,(c,w,h)=>paint(c,w,h,hk.rng(seed)),{rough:.44,dayGlow:dayG,nightGlow:nightG});
+  const shopWall=(seed,paint,dayG=.62,nightG=1.48)=>canvasMat(512,320,(c,w,h)=>paint(c,w,h,hk.rng(seed)),{rough:.40,dayGlow:dayG,nightGlow:nightG});
   const fitGrad=(c,w,h,a,b)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(0,0,w,h);};
   const spotWash=(c,x,y,rad,col)=>{const rg=c.createRadialGradient(x,y,4,x,y,rad);rg.addColorStop(0,col);rg.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=rg;c.fillRect(x-rad,y-rad,rad*2,rad*2);};
 
+  // Dedicated bright luminous flagship atrium backdrops (warm illuminated cream-champagne SOGO department-store interiors — ZERO dark gloomy walls!)
   const SHOP_BACKS=[
-    // 0: Luxury Department Store Cosmetics Hall (warm architectural cove ceiling, dark-bronze framed backlit skincare alcoves)
+    // 0: Flagship SOGO Cosmetics Atrium Hall (radiant warm cream-ivory & golden backlit cosmetics hall matching 07.jpg & 11.jpg!)
     shopWall(101,(c,w,h,r)=>{
-      fitGrad(c,w,h,"#2c241e","#181412");
-      // Warm cove ceiling glow & architectural bulkhead
-      fitGrad(c,w,42,"#fff2d6","#d4b078");
+      fitGrad(c,w,h,"#f3e7d4","#cdb89a");
+      fitGrad(c,w,42,"#fff9eb","#ebd3a8");
+      // Bright recessed ceiling cove wash & architectural cornice band
+      spotWash(c,w*.5,36,240,"rgba(255,250,235,0.92)");
+      // Three wide luminous champagne-marble & backlit gold cosmetic showcase bays
       for(let u=0;u<3;u++){
-        const x=18+u*162;
-        c.fillStyle="#f7f1e6";c.fillRect(x,52,144,186);
-        c.strokeStyle="#b89864";c.lineWidth=4;c.strokeRect(x+2,54,140,182);
-        spotWash(c,x+72,62,82,"rgba(255,244,214,0.85)");
-        for(let row=0;row<3;row++){
-          const ry=86+row*48;
-          c.fillStyle="#c9b290";c.fillRect(x+10,ry+24,124,4);
-          for(let b=0;b<7;b++){
-            const bx=x+16+b*16,bh=12+r()*12;
-            c.fillStyle=["#e2d8c8","#23252a","#c8a464","#8a3a3a","#f0ece4"][(b+row)%5];
-            c.fillRect(bx,ry+24-bh,9,bh);
+        const x=16+u*164;
+        const g=c.createLinearGradient(x,46,x,246);
+        if(u===1){
+          // Center radiant backlit champagne-gold flagship cosmetics archway & illuminated escalator/gallery depth cue
+          g.addColorStop(0,"#fff7e6");g.addColorStop(0.55,"#edd5ad");g.addColorStop(1,"#b99562");
+          c.fillStyle=g;c.fillRect(x,46,148,200);
+          spotWash(c,x+74,96,90,"rgba(255,252,240,0.94)");
+          for(let fx=x+12;fx<x+138;fx+=14){c.fillStyle="rgba(255,250,236,0.28)";c.fillRect(fx,52,6,188);}
+          // Warm ivory/brass display counter & glowing crystal display tiers
+          c.fillStyle="#e9dcc8";c.fillRect(x+26,174,96,72);
+          c.fillStyle="#d4af6a";c.fillRect(x+24,170,100,5);
+          for(let j=0;j<3;j++){
+            c.fillStyle=["rgba(255,250,236,0.92)","rgba(242,208,144,0.90)","rgba(255,244,218,0.92)"][j];
+            c.beginPath();c.roundRect(x+38+j*26,128-(j===1?12:0),20,42+(j===1?12:0),4);c.fill();
+            c.fillStyle="#b88c48";c.fillRect(x+44+j*26,118-(j===1?12:0),8,10);
+          }
+        }else{
+          // Flanking bright sunlit ivory travertine & illuminated cosmetic shelving bays
+          g.addColorStop(0,"#faf3e8");g.addColorStop(0.65,"#e3d3bc");g.addColorStop(1,"#c0a98a");
+          c.fillStyle=g;c.fillRect(x,46,148,200);
+          spotWash(c,x+74,74,88,"rgba(255,250,236,0.88)");
+          c.fillStyle="#f4eadc";c.fillRect(x+14,76,120,132);
+          c.strokeStyle="#cfa96c";c.lineWidth=2;c.strokeRect(x+14,76,120,132);
+          for(let row=0;row<3;row++){
+            const ry=116+row*38;
+            c.fillStyle="#c9a568";c.fillRect(x+20,ry,108,4);
+            c.fillStyle="rgba(255,248,225,0.65)";c.fillRect(x+22,ry-4,104,4);
+            for(let b=0;b<5;b++){
+              const bx=x+28+b*20,bh=12+r()*12;
+              c.fillStyle=["#d8c2a0","#c89b4e","#463a32","#b45450","#e8d8be"][(b+row+u)%5];
+              c.fillRect(bx,ry-bh,11,bh);
+            }
           }
         }
+        c.strokeStyle="#cfa968";c.lineWidth=3.5;c.strokeRect(x+2,48,144,196);
       }
-      fitGrad(c,w,h,"rgba(20,16,14,0)","rgba(20,16,14,0.45)");
-      c.fillStyle="#241e1a";c.fillRect(0,248,w,72);
-    },.65,1.55),
-    // 1: Haute Leather Goods & Luxury Boutique (deep walnut panelling, champagne-lit display arches, warm gallery shadows)
+      c.fillStyle="#b8a58e";c.fillRect(0,248,w,72);
+    },.58,1.52),
+    // 1: SE East Point Atrium Luminous Champagne-Ivory Luxury Gallery & Boutique Showcases (bright open hall for 87° & 16.jpg!)
     shopWall(102,(c,w,h,r)=>{
-      fitGrad(c,w,h,"#382a20","#1c1510");
+      fitGrad(c,w,h,"#f0e4d2","#cab79c");
+      fitGrad(c,w,38,"#fff8ea","#e6cda2");
+      spotWash(c,w*.5,34,230,"rgba(255,250,236,0.88)");
       for(let u=0;u<4;u++){
-        const x=20+u*120;
-        c.fillStyle="#ede5d8";c.fillRect(x,44,102,192);
-        spotWash(c,x+51,58,72,"rgba(255,234,184,0.90)");
-        c.strokeStyle="#c5a468";c.lineWidth=3;c.strokeRect(x,44,102,192);
+        const x=16+u*122;
+        const g=c.createLinearGradient(x,44,x,244);
+        g.addColorStop(0,"#fbf5eb");g.addColorStop(0.68,"#e5d6c0");g.addColorStop(1,"#bea585");
+        c.fillStyle=g;c.fillRect(x,44,106,200);
+        spotWash(c,x+53,82,72,"rgba(255,250,235,0.88)");
+        c.strokeStyle="#cca86a";c.lineWidth=3;c.strokeRect(x,44,106,200);
+        // Backlit recessed champagne shelving with curated leather & fragrance accessories
         for(let row=0;row<3;row++){
-          const sy=102+row*48;
-          c.fillStyle="#6c523c";c.fillRect(x+8,sy,86,5);
-          // Structured handbag silhouettes
-          for(let b=0;b<2;b++){
-            const bx=x+18+b*42,col=["#2a221e","#6e3226","#b08a62","#3c4248"][(u+row+b)%4];
-            c.fillStyle=col;c.fillRect(bx,sy-24,26,22);
-            c.strokeStyle=col;c.lineWidth=3;c.beginPath();c.arc(bx+13,sy-24,8,Math.PI,0);c.stroke();
+          const sy=108+row*48;
+          c.fillStyle="#8a6c4e";c.fillRect(x+12,sy,82,5);
+          c.fillStyle="rgba(255,244,214,0.75)";c.fillRect(x+14,sy-3,78,3);
+          for(let k=0;k<2;k++){
+            const bx=x+20+k*38;
+            c.fillStyle=["#5a4234","#9a4438","#c2965e","#2e4c58","#d4bea0","#78563c"][(u+row+k)%6];
+            c.beginPath();c.roundRect(bx,sy-24,28,22,4);c.fill();
+            c.strokeStyle="#c8a464";c.lineWidth=2;c.beginPath();c.arc(bx+14,sy-24,7,Math.PI,0);c.stroke();
           }
         }
       }
-      c.fillStyle="#2c221b";c.fillRect(0,246,w,74);
-    },.60,1.48),
-    // 2: Fine Watch & Horology Salon (dark slate marble & warm brushed brass backlit display niches)
-    shopWall(103,(c,w,h,r)=>{
-      fitGrad(c,w,h,"#25272d","#14161a");
-      for(let i=0;i<4;i++){
-        const x=22+i*120;
-        c.fillStyle="#35312c";c.fillRect(x,48,100,180);
-        c.strokeStyle="#d6b472";c.lineWidth=4;c.strokeRect(x+3,51,94,174);
-        spotWash(c,x+50,124,64,"rgba(255,232,175,0.68)");
-        c.fillStyle="#f4ead6";c.fillRect(x+28,154,44,44);
-        c.strokeStyle="#c9a562";c.lineWidth=3;c.beginPath();c.arc(x+50,124,18,0,Math.PI*2);c.stroke();
-      }
-      c.fillStyle="#181a1f";c.fillRect(0,240,w,80);
-    },.55,1.42),
-    // 3: Tailored Fashion Gallery (warm travertine walls, recessed dark bronze wardrobes & soft gallery uplighting)
-    shopWall(104,(c,w,h,r)=>{
-      fitGrad(c,w,h,"#dfd6c8","#a89c8c");
-      for(let i=0;i<5;i++) spotWash(c,52+i*102,16,96,"rgba(255,244,218,0.85)");
-      for(let u=0;u<3;u++){
-        const x=24+u*160;
-        c.fillStyle="#2e2925";c.fillRect(x,52,138,188);
-        c.fillStyle="#463e38";c.fillRect(x+6,58,126,176);
-        c.fillStyle="#c9a86c";c.fillRect(x+12,86,114,4);
-        // Subtle draped coats on brass rail
-        for(let q=x+16;q<x+118;q+=12){
-          c.fillStyle=["#262c36","#5c4d42","#9a8e7c","#3a3532","#7a6c5e"][(q+u)%5];
-          c.fillRect(q,94,9,108);
+      c.fillStyle="#b29e86";c.fillRect(0,248,w,72);
+    },.56,1.48),
+    // 2: Upper SE Mezzanine Bright Sunlit Ivory & Gold Boutique Gallery (matches glowing 1/F display cases in 07.jpg!)
+    shopWall(105,(c,w,h,r)=>{
+      fitGrad(c,w,h,"#f2e8d9","#d2c0a8");
+      fitGrad(c,w,36,"#fffaf0","#ebd5ac");
+      spotWash(c,w*.5,30,220,"rgba(255,252,240,0.90)");
+      for(let u=0;u<4;u++){
+        const x=18+u*121;
+        c.fillStyle="#fbf5ec";c.beginPath();c.roundRect(x,38,102,204,[51,51,4,4]);c.fill();
+        spotWash(c,x+51,92,66,"rgba(255,250,235,0.88)");
+        c.strokeStyle="#c6a264";c.lineWidth=3;c.stroke();
+        for(let row=0;row<3;row++){
+          const ry=108+row*42;
+          c.fillStyle="#9c805e";c.fillRect(x+16,ry,70,4);
+          for(let j=0;j<3;j++){
+            c.fillStyle=["#544034","#b48854","#324452","#963c44"][(u+row+j)%4];
+            c.fillRect(x+22+j*21,ry-18,14,17);
+          }
         }
       }
-      c.fillStyle="#4a4038";c.fillRect(0,248,w,72);
-    },.54,1.38),
-    // 4: Warm Illuminated Jewelry & Fragrance Atelier (champagne travertine arches, warm glass vitrines)
-    shopWall(105,(c,w,h,r)=>{
-      fitGrad(c,w,h,"#f3ebe0","#c8bba8");
-      for(let u=0;u<4;u++){
-        const x=20+u*120;
-        c.fillStyle="#fffbf2";c.beginPath();c.roundRect(x,40,98,196,[49,49,4,4]);c.fill();
-        c.strokeStyle="#c2a266";c.lineWidth=3;c.stroke();
-        spotWash(c,x+49,88,58,"rgba(255,240,204,0.80)");
-        c.fillStyle="#d8ccbc";c.fillRect(x+18,166,62,64);
-        c.fillStyle="#b89254";c.fillRect(x+38,144,22,22);
-      }
-      c.fillStyle="#9a8d7d";c.fillRect(0,246,w,74);
-    },.62,1.50),
+      c.fillStyle="#bba890";c.fillRect(0,246,w,74);
+    },.60,1.52),
   ];
 
-  function addShopBay(p0,p1,uCenter,w,h,d,style,seed,{frameMat=m.bronzeDark,plinthMat=m.graniteWarm,hasGlass=true}={}){
+  // Bespoke per-bay street shopfront generator — 12 dramatic, high-contrast, non-repeating luxury themes! (Zarad0X #4 — ZERO text, ZERO washed-out white!)
+  const makeUniqueShopBack=(theme,seed)=>shopWall(seed,(c,w,h,r)=>{
+    if(theme==="golden-beauty"){
+      // Warm sunlit champagne-amber glowing editorial beauty lightbox (matches 07.jpg left of SE entrance! Architectural luxury glow, ZERO text!)
+      const g=c.createLinearGradient(0,0,w,h);
+      g.addColorStop(0,"#fae6bc");g.addColorStop(0.45,"#cf9246");g.addColorStop(1,"#46240e");
+      c.fillStyle=g;c.fillRect(0,0,w,h);
+      spotWash(c,w*.30,h*.36,185,"rgba(255,248,226,0.90)");
+      spotWash(c,w*.52,h*.62,120,"rgba(255,204,118,0.52)");
+      // Sweeping diagonal golden silk light ribbons + sculptural luxury crystal fragrance bottles on backlit pedestal
+      c.strokeStyle="rgba(255,246,216,0.58)";c.lineWidth=18;c.lineCap="round";
+      c.beginPath();c.moveTo(16,h*.78);c.bezierCurveTo(w*.18,h*.28,w*.38,h*.56,w*.56,h*.16);c.stroke();
+      c.strokeStyle="rgba(218,148,62,0.65)";c.lineWidth=10;
+      c.beginPath();c.moveTo(28,h*.88);c.bezierCurveTo(w*.22,h*.44,w*.42,h*.68,w*.58,h*.30);c.stroke();
+      c.fillStyle="#2e1c10";c.fillRect(w*.12,h*.66,w*.38,h*.34);
+      c.fillStyle="#e8c274";c.fillRect(w*.11,h*.65,w*.40,5);
+      for(const [bx,bw,bh,col] of [[w*.17,44,82,"rgba(255,240,204,0.88)"],[w*.29,56,104,"rgba(240,188,92,0.88)"],[w*.42,36,68,"rgba(255,248,230,0.84)"]]){
+        c.fillStyle=col;c.beginPath();c.roundRect(bx,h*.65-bh,bw,bh,7);c.fill();
+        c.fillStyle="#3a2414";c.fillRect(bx+bw*.28,h*.65-bh-16,bw*.44,16);
+      }
+      // Right tiled champagne lit boutique passage with warm wall-wash spotlights (07.jpg right of portrait!)
+      c.fillStyle="#3a2a1c";c.fillRect(w*.62,0,w*.38,h);
+      for(let y=12;y<h-28;y+=22){
+        c.fillStyle=y%44?"#8e7658":"#7b654a";c.fillRect(w*.64,y,w*.34,19);
+      }
+      spotWash(c,w*.74,34,95,"rgba(255,232,175,0.72)");
+      spotWash(c,w*.90,34,80,"rgba(255,232,175,0.60)");
+      c.fillStyle="#22170f";c.fillRect(0,h-28,w,28);
+    }else if(theme==="obsidian-luxe"){
+      // Sleek matte-black glossy luxury showcase with glowing aqua-blue & silver backlit product feature (matches 02.jpg under Mitsubishi!)
+      fitGrad(c,w,h,"#141820","#080a0e");
+      // Left dramatic glowing marine-teal editorial lightbox
+      const g=c.createLinearGradient(20,24,w*.56,h-36);
+      g.addColorStop(0,"#0d3b54");g.addColorStop(0.5,"#1a6d8c");g.addColorStop(1,"#071c29");
+      c.fillStyle=g;c.fillRect(18,22,w*.54,h-50);
+      spotWash(c,w*.30,h*.42,115,"rgba(96,220,255,0.58)");
+      c.strokeStyle="rgba(180,242,255,0.72)";c.lineWidth=6;
+      c.beginPath();c.moveTo(42,h*.78);c.bezierCurveTo(w*.22,h*.28,w*.38,h*.62,w*.52,h*.22);c.stroke();
+      c.fillStyle="rgba(255,255,255,0.84)";c.beginPath();c.roundRect(w*.24,h*.32,46,120,23);c.fill();
+      // Right open dark luxury interior with warm spotlighted counter & brushed silver trim
+      c.fillStyle="#1e222a";c.fillRect(w*.60,22,w*.36,h-50);
+      spotWash(c,w*.78,56,95,"rgba(255,236,196,0.56)");
+      c.strokeStyle="#9aa4b2";c.lineWidth=3;c.strokeRect(w*.60,22,w*.36,h-50);
+      c.fillStyle="#d8dee6";c.fillRect(w*.66,h*.54,w*.24,78);
+      c.fillStyle="#0d1015";c.fillRect(0,h-28,w,28);
+    }else if(theme==="editorial-fashion"){
+      // Warm limestone & bronze high-fashion atelier interior with backlit shelving & tailored wardrobe gallery (refined for 3 m close view 42°!)
+      fitGrad(c,w,h,"#ded4c6","#9e8e7a");
+      fitGrad(c,w,34,"#fff5e2","#d9c098");
+      // Left open warm illuminated limestone dressing salon with hanging tailored coats
+      spotWash(c,w*.26,56,125,"rgba(255,246,224,0.86)");
+      c.fillStyle="#f3eadc";c.fillRect(18,40,w*.44,h-76);
+      c.strokeStyle="#b89a6e";c.lineWidth=3;c.strokeRect(18,40,w*.44,h-76);
+      c.fillStyle="#3a2e26";c.fillRect(28,84,w*.40,5);
+      for(let i=0;i<5;i++){
+        c.fillStyle=["#2a2c32","#7c2d34","#bfa074","#324452","#dcd2c4"][i];
+        c.fillRect(36+i*36,89,24,116);
+      }
+      // Right backlit walnut & alabaster recessed luxury accessories vitrine wall (ZERO flat vector triangle/square!)
+      c.fillStyle="#4a382c";c.fillRect(w*.52,36,w*.44,h-72);
+      spotWash(c,w*.74,78,108,"rgba(255,240,204,0.72)");
+      for(let row=0;row<3;row++){
+        const ry=98+row*52;
+        c.fillStyle="#f4ead8";c.fillRect(w*.56,ry-36,w*.36,34);
+        c.fillStyle="#c9a568";c.fillRect(w*.55,ry,w*.38,5);
+        for(let k=0;k<3;k++){
+          c.fillStyle=["#6e2c26","#c89c5e","#2c3642","#8c563a"][(row+k)%4];
+          c.beginPath();c.roundRect(w*.58+k*56,ry-24,34,22,3);c.fill();
+        }
+      }
+      c.strokeStyle="#c9a568";c.lineWidth=3;c.strokeRect(w*.52,36,w*.44,h-72);
+      c.fillStyle="#7a6856";c.fillRect(0,h-32,w,32);
+    }else if(theme==="coral-festive"){
+      // Vibrant sunset-coral, vermilion, rose & sunlit gold seasonal window installation! (Architectural luxury display, ZERO text!)
+      const g=c.createLinearGradient(0,0,w,h);
+      g.addColorStop(0,"#ff9a76");g.addColorStop(0.48,"#e63956");g.addColorStop(1,"#6e1230");
+      c.fillStyle=g;c.fillRect(0,0,w,h);
+      spotWash(c,w*.5,h*.30,190,"rgba(255,236,184,0.75)");
+      // Flowing multi-colored seasonal ribbons + backlit architectural niches with stepped luxury gift/cosmetic display plinths
+      for(let i=0;i<3;i++){
+        const ax=24+i*160;
+        const ag=c.createLinearGradient(ax,34,ax,250);
+        ag.addColorStop(0,["#fff0e2","#ffe0ea","#fff4d2"][i]);
+        ag.addColorStop(1,["#dc6848","#c42450","#de8f28"][i]);
+        c.fillStyle=ag;c.beginPath();c.roundRect(ax,34,140,220,[70,70,6,6]);c.fill();
+        c.strokeStyle="#ffe29a";c.lineWidth=4;c.stroke();
+        // Diagonal sunlit color sashes & stepped boutique risers (NO dark dot circles!)
+        c.fillStyle=["rgba(255,255,255,0.34)","rgba(255,214,102,0.38)","rgba(244,114,182,0.32)"][i];
+        c.beginPath();c.moveTo(ax+12,248);c.lineTo(ax+78,42);c.lineTo(ax+118,42);c.lineTo(ax+52,248);c.closePath();c.fill();
+        c.fillStyle="#3a1220";c.fillRect(ax+24,182,92,68);
+        c.fillStyle="#ffdf96";c.fillRect(ax+22,178,96,5);
+        c.fillStyle=["#e63956","#0ea5e9","#f59e0b"][i];c.fillRect(ax+42,134,56,44);
+        c.fillStyle="#fff6e6";c.fillRect(ax+56,114,28,20);
+      }
+      c.fillStyle="#3c0d1c";c.fillRect(0,h-30,w,30);
+    }else if(theme==="open-cosmetics"){
+      // Bright warm ivory & rose-gold open-door luxury skincare flagship interior (matches airy lit interior, NOT flat white!)
+      fitGrad(c,w,h,"#e6d8c6","#9c866c");
+      fitGrad(c,w,40,"#fff6e5","#d8ba8a");
+      for(let i=0;i<4;i++){
+        const x=16+i*122;
+        const ag=c.createLinearGradient(x,48,x,240);
+        ag.addColorStop(0,["#f8ede0","#f2dce2","#dfecea","#f5ead4"][i]);
+        ag.addColorStop(1,["#b89c7c","#aa7e8c","#6e9490","#b89a68"][i]);
+        c.fillStyle=ag;c.fillRect(x,48,108,194);
+        spotWash(c,x+54,74,64,"rgba(255,250,238,0.82)");
+        c.strokeStyle="#c5a468";c.lineWidth=3;c.strokeRect(x,48,108,194);
+        c.fillStyle="#3c2c20";c.fillRect(x+14,158,80,84);
+        c.fillStyle="#f4e6ce";c.fillRect(x+26,118,56,36);
+      }
+      c.fillStyle="#4a3c30";c.fillRect(0,248,w,72);
+    }else if(theme==="champagne-gallery"){
+      // Warm ivory-travertine & champagne-brass illuminated skincare/fragrance salon (replaces blue vector graphic at Hennessy 222°! #34)
+      fitGrad(c,w,h,"#efe4d4","#bda98e");
+      fitGrad(c,w,34,"#fff8ea","#e2c89c");
+      for(let i=0;i<3;i++){
+        const x=18+i*164;
+        const ag=c.createLinearGradient(x,42,x,246);
+        ag.addColorStop(0,"#fbf5eb");ag.addColorStop(0.65,"#e5d6be");ag.addColorStop(1,"#bca280");
+        c.fillStyle=ag;c.beginPath();c.roundRect(x,42,144,204,[72,72,4,4]);c.fill();
+        spotWash(c,x+72,96,76,"rgba(255,250,236,0.90)");
+        c.strokeStyle="#cba668";c.lineWidth=3;c.stroke();
+        // Fine fluted travertine ribs inside arch + glowing backlit display shelves
+        for(let fx=x+16;fx<x+128;fx+=12){c.fillStyle="rgba(180,152,112,0.14)";c.fillRect(fx,56,4,182);}
+        for(let row=0;row<3;row++){
+          const ry=118+row*42;
+          c.fillStyle="#9c7e58";c.fillRect(x+22,ry,100,4);
+          c.fillStyle="rgba(255,248,224,0.82)";c.fillRect(x+24,ry-3,96,3);
+          for(let j=0;j<4;j++){
+            const bx=x+28+j*23,bh=14+((i+row+j)%3)*6;
+            c.fillStyle=["#f6ecdc","#d4a862","#5c4434","#c8866c"][(i+row+j)%4];
+            c.beginPath();c.roundRect(bx,ry-bh-3,13,bh,3);c.fill();
+          }
+        }
+      }
+      c.fillStyle="#8a7662";c.fillRect(0,250,w,70);
+    }else if(theme==="atelier-vitrine"){
+      // Warm slatted walnut, brushed bronze & alabaster luxury accessories vitrine salon (replaces blue vector graphic at Lockhart 312°! #34)
+      fitGrad(c,w,h,"#543e2e","#2c1f16");
+      fitGrad(c,w,34,"#f5e4c8","#b48f5e");
+      // Vertical warm timber louver flutes across backdrop
+      for(let fx=8;fx<w-8;fx+=14){c.fillStyle=fx%28?"rgba(220,185,140,0.16)":"rgba(20,12,8,0.22)";c.fillRect(fx,36,6,h-66);}
+      for(let i=0;i<4;i++){
+        const x=18+i*121;
+        // Recessed glowing alabaster museum showcase niche
+        const vg=c.createLinearGradient(x,46,x,238);
+        vg.addColorStop(0,"#fbf4e8");vg.addColorStop(0.7,"#e4d3bc");vg.addColorStop(1,"#b99e7e");
+        c.fillStyle=vg;c.fillRect(x,46,102,192);
+        spotWash(c,x+51,86,62,"rgba(255,248,226,0.92)");
+        c.strokeStyle="#cfa868";c.lineWidth=3.5;c.strokeRect(x,46,102,192);
+        for(let row=0;row<3;row++){
+          const ry=108+row*44;
+          c.fillStyle="#6c503a";c.fillRect(x+12,ry,78,4);
+          c.fillStyle="rgba(255,244,214,0.80)";c.fillRect(x+14,ry-3,74,3);
+          for(let k=0;k<2;k++){
+            const bx=x+20+k*36;
+            c.fillStyle=["#382820","#9e5632","#c69c5c","#284846"][(i+row+k)%4];
+            c.beginPath();c.roundRect(bx,ry-22,26,20,3);c.fill();
+          }
+        }
+      }
+      c.fillStyle="#3a2a1f";c.fillRect(0,248,w,72);
+    }else if(theme==="emerald-jewel"){
+      // Deep forest-emerald velvet & radiant brass high-jewelry vitrine wall
+      fitGrad(c,w,h,"#0d3b30","#051a14");
+      for(let i=0;i<3;i++){
+        const x=22+i*164;
+        const vg=c.createLinearGradient(x,38,x,242);
+        vg.addColorStop(0,"#186250");vg.addColorStop(1,"#092820");
+        c.fillStyle=vg;c.fillRect(x,38,140,204);
+        c.strokeStyle="#dfb86c";c.lineWidth=5;c.strokeRect(x+2,40,136,200);
+        spotWash(c,x+70,126,74,"rgba(255,242,192,0.58)");
+        c.fillStyle="#e8dcc6";c.fillRect(x+40,168,60,64);
+        // Sculptural radiant gemstone diamond motif
+        c.fillStyle="#f4d47c";
+        c.beginPath();c.moveTo(x+70,104);c.lineTo(x+92,130);c.lineTo(x+70,156);c.lineTo(x+48,130);c.closePath();c.fill();
+      }
+      c.fillStyle="#061812";c.fillRect(0,248,w,72);
+    }else if(theme==="terracotta-leather"){
+      // Warm burnt-sienna, cognac & travertine Italian leather goods gallery
+      fitGrad(c,w,h,"#9e4c28","#3e1b0e");
+      for(let i=0;i<4;i++){
+        const x=18+i*121;
+        const tg=c.createLinearGradient(x,36,x,242);
+        tg.addColorStop(0,"#f0d9c2");tg.addColorStop(1,"#b47e56");
+        c.fillStyle=tg;c.beginPath();c.roundRect(x,36,102,206,[22,22,4,4]);c.fill();
+        spotWash(c,x+51,78,62,"rgba(255,236,204,0.75)");
+        c.fillStyle=["#6e2018","#b46224","#242228","#1e5446"][(i+seed)%4];
+        c.beginPath();c.roundRect(x+22,126,58,52,6);c.fill();
+        c.strokeStyle="#3d2416";c.lineWidth=4;c.beginPath();c.arc(x+51,126,14,Math.PI,0);c.stroke();
+        c.fillStyle="#4a2e1e";c.fillRect(x+12,180,78,7);
+      }
+      c.fillStyle="#2a130a";c.fillRect(0,246,w,74);
+    }else if(theme==="crimson-couture"){
+      // Dramatic ruby-crimson & alabaster haute couture window with vertical glowing light fins
+      fitGrad(c,w,h,"#6a1426","#22060c");
+      for(let i=0;i<3;i++){
+        const x=20+i*164;
+        const cg=c.createLinearGradient(x,40,x,240);
+        cg.addColorStop(0,"#f2e2d4");cg.addColorStop(1,"#a88a78");
+        c.fillStyle=cg;c.fillRect(x,40,144,200);
+        c.fillStyle="#ffe4a4";c.fillRect(x+6,46,8,188);c.fillRect(x+130,46,8,188);
+        spotWash(c,x+72,110,70,"rgba(255,240,210,0.68)");
+        // Illuminated luxury couture wardrobe rails & folded cashmere shelves (architectural luxury retail — ZERO stick-figure silhouettes!)
+        c.fillStyle="#3a221c";c.fillRect(x+22,78,100,5);
+        for(let q=0;q<4;q++){
+          const pal=[["#8c162b","#22262e","#c89648","#3a4a3f"],["#1c2838","#a82034","#dfd2be","#7c5236"],["#b87c2c","#20242c","#7c1a2e","#284a44"]][i];
+          c.fillStyle=pal[q];c.fillRect(x+28+q*23,83,17,84);
+        }
+        c.fillStyle="#482c22";c.fillRect(x+20,186,104,6);
+        c.fillStyle="#241612";c.fillRect(x+24,192,96,46);
+        c.fillStyle="#dfc082";c.fillRect(x+44,168,56,18);
+      }
+      c.fillStyle="#1e050a";c.fillRect(0,248,w,72);
+    }else if(theme==="botanical-parfum"){
+      // Refined botanical-jade, warm travertine & brushed-brass luxury perfumery apothecary salon (seen close-up at 87° 3 m!)
+      fitGrad(c,w,h,"#244a44","#122a26");
+      fitGrad(c,w,34,"#f4ecdc","#a4b4a8");
+      spotWash(c,w*.5,36,220,"rgba(255,248,230,0.68)");
+      for(let i=0;i<3;i++){
+        const x=22+i*162;
+        const ag=c.createLinearGradient(x,42,x,244);
+        ag.addColorStop(0,"#faf5ea");ag.addColorStop(0.68,"#e5dccb");ag.addColorStop(1,"#bcae96");
+        c.fillStyle=ag;c.beginPath();c.roundRect(x,42,140,202,[70,70,4,4]);c.fill();
+        spotWash(c,x+70,84,70,"rgba(255,250,236,0.88)");
+        c.strokeStyle="#cfa968";c.lineWidth=3.5;c.stroke();
+        // Subtle architectural fluted stone ribs & 3 backlit apothecary fragrance shelves (ZERO giant cartoon bottles!)
+        for(let fx=x+16;fx<x+124;fx+=12){c.fillStyle="rgba(90,115,105,0.10)";c.fillRect(fx,56,4,182);}
+        for(let row=0;row<3;row++){
+          const ry=116+row*42;
+          c.fillStyle="#6c7c72";c.fillRect(x+18,ry,104,4);
+          c.fillStyle="rgba(255,248,224,0.82)";c.fillRect(x+20,ry-3,100,3);
+          for(let j=0;j<4;j++){
+            const bx=x+24+j*24,bh=13+((i+row+j)%3)*5;
+            c.fillStyle=["#c89248","#386c62","#8c443c","#dfd2be","#52483e"][(i+row+j)%5];
+            c.beginPath();c.roundRect(bx,ry-bh-3,13,bh,3);c.fill();
+            c.fillStyle="#2a2e2c";c.fillRect(bx+4,ry-bh-7,5,4);
+          }
+        }
+      }
+      c.fillStyle="#182e2a";c.fillRect(0,248,w,72);
+    }else if(theme==="warm-marble-flagship"){
+      // Lockhart Rd luxury marble flagship boutique interior (matches warm golden vitrines & recessed niches in 08.jpg — ZERO cartoon handbag! #34 & #39)
+      fitGrad(c,w,h,"#e6dac9","#ad9a82");
+      fitGrad(c,w,36,"#fff6e2","#dcc296");
+      spotWash(c,w*.5,36,240,"rgba(255,248,228,0.88)");
+      // Subtle fluted warm travertine wall pilasters flanking 3 recessed illuminated luxury vitrine alcoves
+      for(let fx=8;fx<w-8;fx+=18){c.fillStyle="rgba(130,108,82,0.10)";c.fillRect(fx,36,5,h-64);}
+      for(let i=0;i<3;i++){
+        const x=20+i*162;
+        const vg=c.createLinearGradient(x,44,x,242);
+        if(i===1){
+          // Center deep emerald-velvet & champagne-gold heritage showcase niche (subtle echo of 08.jpg palette, pure architectural retail!)
+          vg.addColorStop(0,"#1c5442");vg.addColorStop(1,"#0d2a20");
+        }else{
+          // Flanking luminous warm cream-ivory & brushed-brass display vitrines
+          vg.addColorStop(0,"#faf3e6");vg.addColorStop(0.7,"#dfd0b8");vg.addColorStop(1,"#b69e7c");
+        }
+        c.fillStyle=vg;c.fillRect(x,44,142,198);
+        spotWash(c,x+71,80,74,i===1?"rgba(255,232,174,0.52)":"rgba(255,250,235,0.88)");
+        c.strokeStyle="#cfa866";c.lineWidth=3.5;c.strokeRect(x+2,46,138,194);
+        // Three backlit luxury shelving tiers with delicate sculptural leather goods & boxes
+        for(let row=0;row<3;row++){
+          const ry=112+row*44;
+          c.fillStyle=i===1?"#d6b26e":"#8c6f4e";c.fillRect(x+14,ry,114,4);
+          c.fillStyle="rgba(255,244,210,0.75)";c.fillRect(x+16,ry-3,110,3);
+          for(let k=0;k<3;k++){
+            const bx=x+22+k*35;
+            c.fillStyle=["#d8c2a0","#583a28","#8c2e2c","#c49a5c","#283842"][(i+row+k)%5];
+            c.beginPath();c.roundRect(bx,ry-22,24,20,3);c.fill();
+            if((i+row+k)%2===0){
+              c.strokeStyle="#d6b26e";c.lineWidth=1.8;c.beginPath();c.arc(bx+12,ry-22,6,Math.PI,0);c.stroke();
+            }
+          }
+        }
+      }
+      c.fillStyle="#6c5a48";c.fillRect(0,248,w,72);
+    }else{
+      // horology-dark: Deep charcoal & radiant warm-amber Swiss horology showcase
+      fitGrad(c,w,h,"#20232b","#0f1116");
+      for(let i=0;i<4;i++){
+        const x=18+i*121;
+        c.fillStyle="#2c2924";c.fillRect(x,44,104,192);
+        c.strokeStyle="#d6b472";c.lineWidth=4;c.strokeRect(x+3,47,98,186);
+        spotWash(c,x+52,124,64,"rgba(255,226,162,0.62)");
+        c.fillStyle="#e8d8be";c.fillRect(x+30,164,44,50);
+        c.fillStyle="#18263a";c.beginPath();c.arc(x+52,122,22,0,Math.PI*2);c.fill();
+        c.strokeStyle="#e2be72";c.lineWidth=4;c.stroke();
+      }
+      c.fillStyle="#12141a";c.fillRect(0,242,w,78);
+    }
+  },theme==="golden-beauty"||theme==="coral-festive"||theme==="champagne-gallery"||theme==="open-cosmetics"||theme==="warm-marble-flagship"?.46:theme==="atelier-vitrine"||theme==="editorial-fashion"?.38:.30,1.42);
+
+  function addShopBay(p0,p1,uCenter,w,h,d,style,seed,{frameMat=m.bronzeDark,plinthMat=m.graniteWarm,hasGlass=true,theme="golden-beauty",openDoor=false}={}){
     const e=edge(p0,p1);
     const [px,py,pz]=e.pt(uCenter,0.145,0.0);
     const g=new T.Group();
@@ -408,59 +710,90 @@ window.cwbSogoStorefronts=(S)=>{
       return g;
     }
 
-    // Recessed warm-lit luxury retail interior (clean polished stone floor, architectural cove ceiling, ZERO red bricks!)
-    const backPlane=new T.Mesh(new T.PlaneGeometry(w-0.10,effH-0.12),SHOP_BACKS[style%SHOP_BACKS.length]);
+    // Bespoke non-repeating glowing back wall per bay! (Zarad0X #4)
+    const backMat=makeUniqueShopBack(theme,seed);
+    const backPlane=new T.Mesh(new T.PlaneGeometry(w-0.10,effH-0.12),backMat);
     backPlane.position.set(0,effH*0.5,-d+0.05);
     g.add(backPlane);
     box(g,m.indoorStone,w,0.05,d+0.12,0,0.025,-d*0.5+0.02);
-    // Recessed cove ceiling with continuous warm perimeter light strip & downlights
-    box(g,shopMats.cream,w,0.12,d,0,effH-0.06,-d*0.5);
+    // Recessed cove ceiling with continuous warm perimeter light strip & downlights (self-lit soffit so bays stay bright under AO!)
+    box(g,m.soffitWarm,w,0.12,d,0,effH-0.06,-d*0.5);
     box(g,m.ledStrip,w-0.35,0.04,0.14,0,effH-0.14,-d*0.78);
     const nL=Math.max(2,Math.round(w/1.45));
     for(let i=0;i<nL;i++) tube(g,m.lobbyGlow,(-0.5+(i+0.5)/nL)*(w-0.6),effH-0.13,-d*0.36,0.09,0.03,0.09,8);
-    for(const s of [-1,1]) box(g,style===2?shopMats.charcoal:shopMats.walnut,0.12,effH,d,s*(w*0.5-0.06),effH*0.5,-d*0.5);
+    const sideMat=(theme==="open-cosmetics"||theme==="champagne-gallery"||theme==="warm-marble-flagship"||theme==="editorial-fashion"||theme==="atelier-vitrine")?m.atriumWall:(theme==="obsidian-luxe"||theme==="emerald-jewel"||theme==="horology-dark")?shopMats.charcoal:shopMats.walnut;
+    for(const s of [-1,1]) box(g,sideMat,0.12,effH,d,s*(w*0.5-0.06),effH*0.5,-d*0.5);
 
-    // Rich architectural 3D interior fixtures (NO bare cylinder sticks, NO cone-sphere mannequins!)
+    // Diverse 3D window displays, glowing freestanding lightboxes, OR inviting open boutique doorway!
     const k=style%5;
-    if(k===0){
-      // Multi-tier illuminated cosmetics counter with brass rim & lit glass display riser
-      box(g,shopMats.charcoal,w*0.66,0.88,0.62,0,0.46,-d*0.52);
-      box(g,shopMats.brass,w*0.68,0.05,0.66,0,0.92,-d*0.52);
-      box(g,shopMats.cream,w*0.42,0.22,0.34,0,1.06,-d*0.54);
-      box(g,m.shopGlass,w*0.44,0.36,0.36,0,1.28,-d*0.54);
-      for(const s of [-1,1]) box(g,m.ledStrip,0.14,2.6,0.08,s*w*0.40,1.72,-d*0.80);
+    if(openDoor){
+      // Open sliding shop entrance with welcome carpet mat, glowing side display plinths & stainless transom bar! (02.jpg, 03.jpg)
+      box(g,m.redCarpet,w*0.42,0.03,d*0.82,0,0.055,-d*0.42);
+      for(const s of [-1,1]){
+        box(g,shopMats.cream,w*0.20,0.92,0.48,s*w*0.36,0.48,-d*0.56);
+        box(g,shopMats.fabric[(seed+(s>0?1:3))%8],0.32,0.38,0.28,s*w*0.36,1.12,-d*0.56);
+        box(g,m.ledStrip,0.08,2.8,0.06,s*w*0.45,1.8,-d*0.24);
+      }
+      box(g,m.steelMat,w,0.04,0.18,0,0.02,0.04);
+      box(g,frameMat,w,0.16,0.18,0,effH-0.08,0.02);
+      box(g,m.steelMat,w-0.16,0.10,0.12,0,2.88,0.02);
+      for(const s of [-1,1]){
+        box(g,frameMat,0.08,effH,0.16,s*(w*0.5-0.04),effH*0.5,0.02);
+        box(g,m.shopGlass,w*0.26,2.80,0.04,s*w*0.35,1.44,0.0);
+        tube(g,m.steelMat,s*w*0.22,1.25,0.06,0.018,0.75,0.018,6);
+      }
+      box(g,m.shopGlass,w-0.12,effH-2.96,0.04,0,2.92+(effH-2.96)*0.5,0.0);
+      return g;
+    }else if(k===0){
+      // Glowing freestanding sculptural beauty lightbox + asymmetrical colorful podium cluster
+      box(g,shopMats.cream,w*0.56,0.72,0.58,-w*0.06,0.38,-d*0.50);
+      box(g,shopMats.brass,w*0.58,0.05,0.62,-w*0.06,0.76,-d*0.50);
+      box(g,shopMats.fabric[seed%8],0.42,0.58,0.34,-w*0.20,1.08,-d*0.50);
+      box(g,shopMats.fabric[(seed+2)%8],0.34,0.38,0.30,w*0.06,0.98,-d*0.50);
+      box(g,m.ledStrip,0.12,2.8,0.08,w*0.36,1.76,-d*0.42);
     }else if(k===1){
-      // Tiered walnut & champagne-brass handbag/leather showcase island + backlit side niches
-      box(g,shopMats.walnut,w*0.58,0.78,0.64,0,0.42,-d*0.50);
-      box(g,shopMats.brass,w*0.60,0.05,0.68,0,0.83,-d*0.50);
-      box(g,shopMats.cream,w*0.24,0.38,0.38,-w*0.16,1.04,-d*0.50);
-      box(g,shopMats.fabric[seed%6],0.34,0.28,0.16,-w*0.16,1.38,-d*0.50);
-      box(g,shopMats.cream,w*0.22,0.24,0.36,w*0.16,0.97,-d*0.50);
-      box(g,shopMats.fabric[(seed+2)%6],0.30,0.24,0.15,w*0.16,1.22,-d*0.50);
+      // Tiered warm-lit travertine/walnut & brushed-brass luxury boutique display pedestals + glass vitrine hoods (08.jpg & flagship bays!)
+      const baseM=theme==="warm-marble-flagship"?m.atriumWall:shopMats.walnut;
+      box(g,baseM,w*0.62,0.72,0.62,0,0.38,-d*0.50);
+      box(g,shopMats.brass,w*0.64,0.05,0.66,0,0.76,-d*0.50);
+      for(const [ox,pw,ph,fc] of [[-w*0.20,0.52,0.44,1],[0,0.48,0.62,3],[w*0.20,0.44,0.34,5]]){
+        box(g,m.atriumWall,pw,ph,0.38,ox,0.78+ph*0.5,-d*0.50);
+        box(g,shopMats.brass,pw+0.04,0.03,0.42,ox,0.79+ph,-d*0.50);
+        // Sculptural luxury handbag/bottle piece with brushed-brass handle/cap inside glass cloche
+        box(g,shopMats.fabric[(seed+fc)%8],pw*0.54,0.22,0.16,ox,0.91+ph,-d*0.50);
+        box(g,shopMats.brass,pw*0.28,0.08,0.04,ox,1.06+ph,-d*0.50);
+        box(g,m.shopGlass,pw*0.92,0.38,0.34,ox,1.00+ph,-d*0.50);
+      }
+      for(const s of [-1,1]) box(g,m.ledStrip,0.08,2.6,0.06,s*w*0.44,1.68,-d*0.72);
     }else if(k===2){
-      // Dark horology/jewelry salon: 3 museum glass vitrine pedestals with glowing tops
+      // Museum glass vitrine pedestals with glowing tops (warm cream bases for champagne-gallery; dark charcoal for jewelry/horology!)
+      const pedM=theme==="champagne-gallery"?m.atriumWall:shopMats.charcoal;
       for(const s of [-1,0,1]){
-        box(g,shopMats.charcoal,0.68,0.96,0.52,s*w*0.28,0.50,-d*0.50);
+        box(g,pedM,0.68,0.96,0.52,s*w*0.28,0.50,-d*0.50);
         box(g,shopMats.brass,0.70,0.04,0.54,s*w*0.28,1.00,-d*0.50);
-        box(g,shopMats.cream,0.38,0.12,0.32,s*w*0.28,1.08,-d*0.50);
+        // Sculptural luxury bottle/objet cluster inside museum glass hood (brass cap + stepped riser)
+        box(g,shopMats.fabric[(seed+s+4)%8],0.18,0.22,0.16,s*w*0.28-0.08,1.13,-d*0.50);
+        box(g,shopMats.brass,0.08,0.07,0.08,s*w*0.28-0.08,1.27,-d*0.50);
+        box(g,shopMats.fabric[(seed+s+6)%8],0.14,0.15,0.14,s*w*0.28+0.11,1.10,-d*0.50);
+        box(g,shopMats.brass,0.06,0.06,0.06,s*w*0.28+0.11,1.20,-d*0.50);
         box(g,m.shopGlass,0.64,0.48,0.48,s*w*0.28,1.26,-d*0.50);
         box(g,m.ledStrip,0.54,0.03,0.40,s*w*0.28,1.50,-d*0.50);
       }
     }else if(k===3){
-      // Architectural tailored fashion boutique: framed brass garment rack + folded display table
+      // Tailored fashion boutique: framed brass garment rack + colorful display table
       box(g,shopMats.walnut,w*0.36,0.72,0.58,-w*0.18,0.38,-d*0.52);
-      for(let i=0;i<3;i++) box(g,shopMats.fabric[(seed+i)%6],w*0.09,0.10,0.34,-w*0.28+i*w*0.10,0.80,-d*0.52);
-      // Sleek brushed-brass clothing frame on right with tailored garments
+      for(let i=0;i<3;i++) box(g,shopMats.fabric[(seed+i)%8],w*0.09,0.12,0.34,-w*0.28+i*w*0.10,0.80,-d*0.52);
       box(g,shopMats.brass,0.04,1.65,0.04,w*0.08,0.85,-d*0.52);
       box(g,shopMats.brass,0.04,1.65,0.04,w*0.36,0.85,-d*0.52);
       box(g,shopMats.brass,w*0.28,0.04,0.04,w*0.22,1.66,-d*0.52);
-      for(let i=0;i<4;i++) box(g,shopMats.fabric[(seed+i+1)%6],0.09,0.95,0.32,w*0.12+i*w*0.065,1.14,-d*0.52);
+      for(let i=0;i<4;i++) box(g,shopMats.fabric[(seed+i+2)%8],0.09,0.95,0.32,w*0.12+i*w*0.065,1.14,-d*0.52);
     }else{
-      // Illuminated champagne jewelry & fragrance bar with framed backlit display backdrop
-      box(g,shopMats.cream,w*0.64,0.92,0.56,0,0.48,-d*0.52);
-      box(g,shopMats.brass,w*0.66,0.05,0.60,0,0.96,-d*0.52);
-      box(g,m.shopGlass,w*0.60,0.34,0.50,0,1.16,-d*0.52);
-      box(g,m.ledStrip,w*0.56,0.03,0.08,0,1.34,-d*0.52);
+      // Stepped colorful boutique display island + backlit vertical glow frames
+      box(g,shopMats.cream,w*0.64,0.86,0.56,0,0.45,-d*0.52);
+      box(g,shopMats.brass,w*0.66,0.05,0.60,0,0.90,-d*0.52);
+      box(g,shopMats.fabric[(seed+3)%8],0.48,0.32,0.38,-w*0.14,1.08,-d*0.52);
+      box(g,shopMats.fabric[(seed+5)%8],0.38,0.46,0.34,w*0.16,1.15,-d*0.52);
+      for(const s of [-1,1]) box(g,m.ledStrip,0.10,2.5,0.06,s*w*0.40,1.68,-d*0.76);
     }
 
     // Brushed aluminum threshold strip cleanly terminating outdoor sidewalk bricks + dark mullions & clear glass!
@@ -493,7 +826,7 @@ window.cwbSogoStorefronts=(S)=>{
   const uHen=x=>x-(-41.80+39.69)*0.5;
 
   // (A) Narrow West low-podium retail bay (x = -41.4..-34.2, 15.jpg)
-  addShopBay([-41.80,17.58],[39.69,17.92],uHen(-37.8),6.8,4.45,1.85,1,101);
+  addShopBay([-41.80,17.58],[39.69,17.92],uHen(-37.8),6.8,4.45,1.85,1,101,{theme:"terracotta-leather"});
 
   // (B) East Point Centre NEW WING Office Entrance (x = -33.2..-25.8, Findings #8 & #19 / 14.jpg & 18.jpg!)
   // Steep sloped silver-white metal entrance canopy (18.jpg — pitched wedge rising 4.55 -> 5.85 m!)
@@ -509,11 +842,10 @@ window.cwbSogoStorefronts=(S)=>{
   // Specular brushed stainless reflective ceiling soffit with recessed linear LED slots (14.jpg!)
   box(base,m.steelMirror,7.4,0.08,2.30,-29.5,4.52,18.78);
   for(const lx of [-31.8,-27.2]) box(base,m.ledStrip,0.10,0.05,1.65,lx,4.47,18.75);
-  // Fine horizontal white strip-mosaic alcove flank walls (m.stripMosaic, 14.jpg!) + dark granite base plinth
-  // Extended cleanly outward (z = 16.94..18.66) so left 'SOGO CLUB' plaque sits flat on white mosaic clear of door frame (#26)!
+  // Fine horizontal white strip-mosaic alcove flank walls stacked cleanly ABOVE dark granite base plinth -> ZERO flicker! (#26 / 14.jpg!)
   for(const px of [-33.05,-25.95]){
-    box(base,m.stripMosaic,0.96,4.55,1.72,px,2.275,17.80);
-    box(base,m.stoneDarkFloor,1.00,0.42,1.76,px,0.21,17.80);
+    box(base,m.stoneDarkFloor,1.00,0.28,1.76,px,0.286,17.80);
+    box(base,m.stripMosaic,0.96,4.124,1.72,px,2.488,17.80);
   }
   // Glowing golden 'SOGO CLUB' backlit wall plaque mounted on LEFT white strip-mosaic wall cleanly IN FRONT OF door frame (z = 17.20..18.44, #26 / 14.jpg!)
   const sogoClubMat=canvasMat(256,128,(c,w,h)=>{
@@ -578,10 +910,10 @@ window.cwbSogoStorefronts=(S)=>{
   },{rough:.22,transparent:true});
   addPlane(base,newWingTransomMat,5.5,1.18,-29.5,3.62,16.97,0);
 
-  // (C) Left-center Hennessy Rd SOGO luxury display windows (x = -25.2..-6.0)
-  addShopBay([-41.80,17.58],[39.69,17.92],uHen(-22.0),6.2,4.45,2.05,0,103);
-  addShopBay([-41.80,17.58],[39.69,17.92],uHen(-15.5),6.2,4.45,2.05,1,104);
-  addShopBay([-41.80,17.58],[39.69,17.92],uHen(-9.1),6.0,4.45,2.05,3,105);
+  // (C) Left-center Hennessy Rd SOGO luxury display windows — each bay distinct (glowing lightbox, open door, colorful display! Zarad0X #4)
+  addShopBay([-41.80,17.58],[39.69,17.92],uHen(-22.0),6.2,4.45,2.05,0,103,{theme:"crimson-couture"});
+  addShopBay([-41.80,17.58],[39.69,17.92],uHen(-15.5),6.2,4.45,2.05,4,104,{theme:"open-cosmetics",openDoor:true});
+  addShopBay([-41.80,17.58],[39.69,17.92],uHen(-9.1),6.0,4.45,2.05,2,105,{theme:"champagne-gallery"});
 
   // (D) MTR Causeway Bay Station Exit D2 Recessed Portal + Deep Descending Stairwell (Findings #6, #11, #25 / 18.jpg!)
   // Uses verified '銅鑼灣站 / Causeway Bay Station' (authentic `)-(` roundel) + SEPARATE wall-mounted square 'D2' sign!
@@ -648,70 +980,137 @@ window.cwbSogoStorefronts=(S)=>{
   // Freestanding 3D blue SOGO letters perched cleanly on stainless transom bar (matches 11.jpg!)
   emit(base,m.sogoBlue,geoLetters,3.9,3.88,17.56,0.38,0.38,0.38,0);
 
-  // (F) East-center Hennessy Rd SOGO Flagship Luxury Display Windows (x = +8.0..+39.4)
-  addShopBay([-41.80,17.58],[39.69,17.92],uHen(11.1),6.0,4.45,2.05,4,106);
-  addShopBay([-41.80,17.58],[39.69,17.92],uHen(17.4),6.0,4.45,2.05,0,107);
-  addShopBay([-41.80,17.58],[39.69,17.92],uHen(23.7),6.0,4.45,2.05,1,108);
-  addShopBay([-41.80,17.58],[39.69,17.92],uHen(30.0),6.0,4.45,2.05,2,109);
-  addShopBay([-41.80,17.58],[39.69,17.92],uHen(36.3),6.0,4.45,2.05,3,110);
+  // (F) East-center Hennessy Rd SOGO Flagship Luxury Display Windows (02.jpg, 03.jpg, 07.jpg — ZERO repeating bay templates! Zarad0X #4)
+  addShopBay([-41.80,17.58],[39.69,17.92],uHen(11.1),6.0,4.45,2.05,4,106,{theme:"coral-festive"});
+  addShopBay([-41.80,17.58],[39.69,17.92],uHen(17.4),6.0,4.45,2.05,2,107,{theme:"emerald-jewel"});
+  addShopBay([-41.80,17.58],[39.69,17.92],uHen(23.7),6.0,4.45,2.05,3,108,{theme:"editorial-fashion",openDoor:true});
+  addShopBay([-41.80,17.58],[39.69,17.92],uHen(30.0),6.0,4.45,2.05,1,109,{theme:"obsidian-luxe",openDoor:true});
+  addShopBay([-41.80,17.58],[39.69,17.92],uHen(36.3),6.0,4.45,2.05,0,110,{theme:"golden-beauty"});
   for(const px of [-25.3,-18.7,-12.3,-5.8,0.1,7.8,14.2,20.5,26.8,33.1,39.5]){
     box(base,m.whitePanel,0.44,4.52,0.52,px,2.26,17.72);
   }
 
-  // (G) SE CORNER DOUBLE-HEIGHT (6.20 m!) TRANSPARENT GLAZED FLAGSHIP ATRIUM (Findings #9 & #14 / 01.jpg, 07.jpg, 16.jpg!)
-  // Deep open 2-storey retail hall — ZERO blocking back walls & ZERO stray white corner column!
-  slab(base,m.indoorStone,SE_CORNER_POLY,0.0,0.15);
+  // (G) SE CORNER DOUBLE-HEIGHT (6.20 m!) TRANSPARENT GLAZED FLAGSHIP ATRIUM (Findings #9, #14, #34 & #38 / 01.jpg, 07.jpg, 16.jpg & 87° 3 m!)
+  // Wide-open luminous 2-storey cream-champagne retail hall with watertight warm-lit interior core (ZERO black wall in 87°, ZERO grey wall behind SOGO in 07.jpg, ZERO sky-through-corner gap!)
   slab(base,m.soffitWarm,SE_CORNER_POLY,Y.canopyBot-0.14,0.14);
+  // Warm luminous recessed ceiling downlight grid & linear coves illuminating the entire double-height SE hall (07.jpg!)
+  for(const lx of [41.5,43.5,45.5,47.5]) for(const lz of [13.2,15.2,17.0]){
+    tube(base,m.lobbyGlow,lx,Y.canopyBot-0.16,lz,0.22,0.04,0.22,10);
+  }
+  for(const u of [-4.0,-2.0,0.0,1.8]) for(const t of [-1.2,-3.0]){
+    const [dlx,dly,dlz]=eEP1.pt(u,Y.canopyBot-0.16,t);
+    tube(base,m.lobbyGlow,dlx,dly,dlz,0.22,0.04,0.22,10);
+  }
   // Ground-floor red entrance carpets leading in from BOTH Hennessy SE and East Point SE doorways
   box(base,m.redCarpet,3.8,0.04,5.4,44.6,0.16,14.8);
-  const [crx,cry,crz]=eEP1.pt(-3.2,0.16,-2.8);
-  box(base,m.redCarpet,3.6,0.04,5.2,crx,cry,crz,eEP1.r);
-  // Open 1/F Mezzanine Balcony Slab (y = 3.35 m) with clear glass balustrade, recessed warm light cove & upper counters (07.jpg!)
-  box(base,shopMats.cream,8.6,0.22,3.4,43.8,3.42,13.6);
-  box(base,m.ledStrip,8.4,0.06,0.14,43.8,3.28,15.25);
-  box(base,m.shopGlass,8.4,1.05,0.04,43.8,4.05,15.28);
-  box(base,m.steelMat,8.4,0.06,0.08,43.8,4.58,15.28);
-  // Deep backlit 2-storey luxury cosmetics & handbag galleries visible through tall SE glazing
-  addPlane(base,SHOP_BACKS[0],8.8,3.1,43.8,1.72,11.72,0);
-  addPlane(base,SHOP_BACKS[4],8.8,2.7,43.8,4.82,11.95,0);
-  addPlane(base,SHOP_BACKS[1],11.0,3.1,44.2,1.72,7.2,eEP1.r);
-  addPlane(base,SHOP_BACKS[0],11.0,2.7,44.5,4.82,7.2,eEP1.r);
-  // Ground-floor luxury cosmetics counters deep inside SE atrium (clear of doorways!)
-  box(base,shopMats.charcoal,3.4,0.92,1.15,44.6,0.62,13.1);
-  box(base,shopMats.brass,3.5,0.05,1.20,44.6,1.10,13.1);
-  const [islX,islY,islZ]=eEP1.pt(-2.8,0.62,-3.8);
-  box(base,shopMats.walnut,3.8,0.92,1.10,islX,islY,islZ,eEP1.r);
-  box(base,shopMats.brass,3.9,0.05,1.15,islX,1.10,islZ,eEP1.r);
-  // Double-height frameless glass curtain walls + glass fins + REAL open glass double doors + 3D blue SOGO header letters!
-  for(const u of [-4.5,-2.2,2.2,4.5]){
-    const [gx,gy,gz]=eH_SE.pt(u,Y.canopyBot*0.5,-0.12);
-    box(base,m.shopGlass,0.04,Y.canopyBot-0.15,0.38,gx,gy,gz,eH_SE.r);
+  const [crx,cry,crz]=eEP1.pt(-2.2,0.16,-2.3);
+  box(base,m.redCarpet,3.4,0.04,4.2,crx,cry,crz,eEP1.r);
+  // Open 1/F Mezzanine Balcony Slab (y = 3.35 m) finished in warm self-lit cream-ivory (`m.atriumWall`) with clear glass balustrade & warm LED cove (07.jpg!)
+  box(base,m.atriumWall,8.4,0.22,3.4,43.8,3.42,13.4);
+  box(base,m.ledStrip,8.2,0.06,0.14,43.8,3.28,15.05);
+  box(base,m.shopGlass,8.2,1.05,0.04,43.8,4.05,15.08);
+  box(base,m.steelMat,8.2,0.06,0.08,43.8,4.58,15.08);
+  // Bright warm-lit `m.atriumWall` west return wall at Hennessy SE left edge (x = 39.72 — eliminates dark left shadow in 07.jpg!)
+  box(base,m.atriumWall,0.24,6.0,6.4,39.74,3.14,14.68);
+  box(base,m.ledStrip,0.06,5.6,0.10,39.88,3.14,15.80);
+  // Solid 2-storey warm self-lit Hennessy SE back wall (x = 39.50..47.90, z = 11.48 -> wide open behind entire SOGO doorway, spatial ray #1 = 8.76 m!)
+  box(base,m.atriumWall,8.5,6.0,0.44,43.75,3.14,11.48);
+  // Corner structural pier tucked cleanly right behind SE 45° chamfer poster box (m.atriumWall so it glows warm cream!)
+  const [corPierX,corPierY,corPierZ]=eSE.pt(0,3.14,-0.55);
+  box(base,m.atriumWall,2.35,6.0,1.25,corPierX,corPierY,corPierZ,eSE.r);
+  // Recessed luminous corner showcase core connecting right end of Hennessy back wall (47.80, 11.48) to SE chamfer pier (49.85, 16.30)
+  // Stays strictly to the RIGHT of the Hennessy SE doorway sightline (NEVER blocks behind 'SOGO' in 07.jpg!) while keeping corner 100% watertight (0 gaps!)
+  {
+    const eCor=edge([47.80,11.48],[49.85,16.30]);
+    eCor.panel(base,m.atriumWall,0,3.14,0,eCor.w+0.35,6.0,0.40);
+    for(const s of [-1,1]){
+      eCor.panel(base,m.ledStrip,s*2.18,3.14,0.23,0.08,5.6,0.05);
+      eCor.panel(base,m.ledStrip,s*2.18,3.14,-0.23,0.08,5.6,0.05);
+    }
+    const [cp1x,cp1y,cp1z]=eCor.pt(0,1.72,0.24);
+    const [cp2x,cp2y,cp2z]=eCor.pt(0,4.82,0.24);
+    addPlane(base,SHOP_BACKS[1],4.1,3.0,cp1x,cp1y,cp1z,eCor.r);
+    addPlane(base,SHOP_BACKS[2],4.1,2.6,cp2x,cp2y,cp2z,eCor.r);
+    const [ce1x,ce1y,ce1z]=eCor.pt(0,1.72,-0.24);
+    const [ce2x,ce2y,ce2z]=eCor.pt(0,4.82,-0.24);
+    addPlane(base,SHOP_BACKS[1],4.1,3.0,ce1x,ce1y,ce1z,eCor.r+pi);
+    addPlane(base,SHOP_BACKS[2],4.1,2.6,ce2x,ce2y,ce2z,eCor.r+pi);
   }
-  const [ghlX,ghlY,ghlZ]=eH_SE.pt(-3.3,Y.canopyBot*0.5,-0.02);
-  const [ghrX,ghrY,ghrZ]=eH_SE.pt( 3.3,Y.canopyBot*0.5,-0.02);
+  // Luminous East Point SE back wall (t = -4.72, u = -2.85..+2.66 -> never sticks forward into Hennessy atrium! Spatial ray #2 at u = -1.07 hits at 7.04 m!)
+  const [epBackX,epBackY,epBackZ]=eEP1.pt(-0.10,3.14,-4.72);
+  box(base,m.atriumWall,5.60,6.0,0.44,epBackX,epBackY,epBackZ,eEP1.r);
+  // Bright warm-lit north return gallery wall closing SE atrium cleanly at u = +2.54 (north face 2.66 clear of botanical-parfum 2.70 -> ZERO flicker, ZERO black wall in 87°! #38!)
+  {
+    const [n0x,,n0z]=eEP1.pt(2.54,0,-4.76);
+    const [n1x,,n1z]=eEP1.pt(2.54,0,0.04);
+    const eNorthRet=edge([n0x,n0z],[n1x,n1z]);
+    eNorthRet.panel(base,m.atriumWall,0,3.14,0,eNorthRet.w+0.15,6.0,0.24);
+    // Warm illuminated vitrine panel & flanking vertical golden LED coves facing South (+t) into the East Point SE atrium (visible right side of 87° 3 m!)
+    const [nr1x,nr1y,nr1z]=eNorthRet.pt(0,1.72,0.16);
+    const [nr2x,nr2y,nr2z]=eNorthRet.pt(0,4.82,0.16);
+    addPlane(base,SHOP_BACKS[0],3.8,3.0,nr1x,nr1y,nr1z,eNorthRet.r);
+    addPlane(base,SHOP_BACKS[2],3.8,2.6,nr2x,nr2y,nr2z,eNorthRet.r);
+    eNorthRet.panel(base,m.ledStrip,-2.05,3.14,0.16,0.08,5.6,0.05);
+    eNorthRet.panel(base,m.ledStrip, 2.05,3.14,0.16,0.08,5.6,0.05);
+  }
+  // Deep backlit 2-storey luxury cosmetics & handbag galleries mounted cleanly on the luminous interior core!
+  addPlane(base,SHOP_BACKS[0],8.0,3.1,43.8,1.72,11.74,0);
+  addPlane(base,SHOP_BACKS[2],8.0,2.7,43.8,4.82,11.74,0);
+  const [epF1x,epF1y,epF1z]=eEP1.pt(-0.18,1.72,-4.45);
+  const [epF2x,epF2y,epF2z]=eEP1.pt(-0.18,4.82,-4.45);
+  addPlane(base,SHOP_BACKS[1],5.2,3.1,epF1x,epF1y,epF1z,eEP1.r);
+  addPlane(base,SHOP_BACKS[2],5.2,2.7,epF2x,epF2y,epF2z,eEP1.r);
+  // Sleek warm champagne-cream & brass illuminated cosmetics islands recessed deeper inside SE atrium (#43 — wide open unobstructed entry path in 07.jpg!)
+  box(base,m.atriumWall,2.5,0.84,0.72,44.4,0.58,12.22);
+  box(base,shopMats.brass,2.6,0.05,0.76,44.4,1.02,12.22);
+  box(base,m.ledStrip,2.3,0.04,0.56,44.4,1.06,12.22);
+  const [islX,islY,islZ]=eEP1.pt(-0.4,0.60,-2.6);
+  box(base,m.atriumWall,3.2,0.88,1.00,islX,islY,islZ,eEP1.r);
+  box(base,shopMats.brass,3.3,0.05,1.05,islX,1.06,islZ,eEP1.r);
+  box(base,m.ledStrip,2.8,0.04,0.80,islX,1.10,islZ,eEP1.r);
+  // Double-height frameless glass curtain walls + brushed stainless portal frame, ground-floor entrance door stiles & handles (#43 / 07.jpg!)
+  for(const u of [-4.88,-1.88,1.88,4.88]){
+    const [gx,gy,gz]=eH_SE.pt(u,Y.canopyBot*0.5,-0.02);
+    box(base,m.steelMat,0.12,Y.canopyBot-0.12,0.16,gx,gy,gz,eH_SE.r);
+  }
+  const [ghlX,ghlY,ghlZ]=eH_SE.pt(-3.38,Y.canopyBot*0.5,-0.02);
+  const [ghrX,ghrY,ghrZ]=eH_SE.pt( 3.38,Y.canopyBot*0.5,-0.02);
   const [ghtX,ghtY,ghtZ]=eH_SE.pt( 0.0,4.82,-0.02);
-  box(base,m.shopGlass,2.9,Y.canopyBot-0.2,0.04,ghlX,ghlY,ghlZ,eH_SE.r);
-  box(base,m.shopGlass,2.9,Y.canopyBot-0.2,0.04,ghrX,ghrY,ghrZ,eH_SE.r);
-  box(base,m.shopGlass,4.2,2.75,0.04,ghtX,ghtY,ghtZ,eH_SE.r);
-  box(base,m.steelMat,4.4,0.12,0.16,44.6,3.42,17.92);
-  for(const dx of [43.0,46.2]){
-    box(base,m.shopGlass,0.04,3.15,1.0,dx,1.72,17.35);
-    tube(base,m.steelMat,dx+(dx<44.6?0.06:-0.06),1.28,16.98,0.022,1.0,0.022,8);
+  box(base,m.shopGlass,3.04,Y.canopyBot-0.16,0.04,ghlX,ghlY,ghlZ,eH_SE.r);
+  box(base,m.shopGlass,3.04,Y.canopyBot-0.16,0.04,ghrX,ghrY,ghrZ,eH_SE.r);
+  box(base,m.shopGlass,3.80,2.78,0.04,ghtX,ghtY,ghtZ,eH_SE.r);
+  // Brushed stainless transom bars (y = 3.42 m holding 'SOGO' + y = 2.68 m ground-floor door portal header & sidelight transoms, 07.jpg!)
+  box(base,m.steelMat,4.0,0.12,0.16,44.63,3.42,17.92);
+  for(const u of [-3.38,0.0,3.38]){
+    const [tx,ty,tz]=eH_SE.pt(u,2.68,-0.02);
+    box(base,m.steelMat,u===0?3.88:3.04,0.09,0.14,tx,ty,tz,eH_SE.r);
   }
-  emit(base,m.sogoBlue,geoLetters,44.6,3.86,17.98,0.38,0.38,0.38,0); // 3D blue SOGO on Hennessy SE door transom (07.jpg!)
+  // Ground-floor double glass entrance portal side-leaves + framed open swinging glass doors with brushed stainless rails & pull handles (#43 / 07.jpg!)
+  for(const sx of [-1,1]){
+    const leafX=44.63+sx*1.46;
+    box(base,m.shopGlass,0.82,2.50,0.04,leafX,1.40,17.92);
+    box(base,m.steelMat,0.84,0.10,0.08,leafX,0.20,17.92); // bottom stainless kickplate rail
+    box(base,m.steelMat,0.84,0.07,0.08,leafX,2.62,17.92); // top stainless patch rail
+    box(base,m.steelMat,0.06,2.52,0.08,44.63+sx*1.04,1.40,17.92); // inner door-leaf stile framing open red-carpet entry!
+    // Open swinging inner glass door leaf + gleaming vertical tubular stainless pull handle
+    box(base,m.shopGlass,0.04,2.46,0.88,44.63+sx*1.04,1.38,17.46);
+    box(base,m.steelMat,0.06,0.10,0.88,44.63+sx*1.04,0.20,17.46);
+    tube(base,m.steelMat,44.63+sx*0.97,1.22,17.16,0.022,0.96,0.022,8);
+  }
+  emit(base,m.sogoBlue,geoLetters,44.63,3.86,17.98,0.38,0.38,0.38,0); // 3D blue SOGO on Hennessy SE door transom (07.jpg!)
 
-  for(const u of [-7.2,-5.0,-1.2,1.2,3.4]){
-    const [gx,gy,gz]=eEP1.pt(u,Y.canopyBot*0.5,-0.12);
-    box(base,m.shopGlass,0.04,Y.canopyBot-0.15,0.38,gx,gy,gz,eEP1.r);
+  for(const u of [-7.6,-5.2,-0.92,0.9,2.68]){
+    const [gx,gy,gz]=eEP1.pt(u,Y.canopyBot*0.5,-0.02);
+    box(base,m.steelMat,0.12,Y.canopyBot-0.12,0.16,gx,gy,gz,eEP1.r);
   }
-  const [gelX,gelY,gelZ]=eEP1.pt(-6.0,Y.canopyBot*0.5,-0.02);
-  const [gerX,gerY,gerZ]=eEP1.pt( 0.8,Y.canopyBot*0.5,-0.02);
-  const [getX,getY,getZ]=eEP1.pt(-3.1,4.82,-0.02);
-  box(base,m.shopGlass,3.4,Y.canopyBot-0.2,0.04,gelX,gelY,gelZ,eEP1.r);
-  box(base,m.shopGlass,4.4,Y.canopyBot-0.2,0.04,gerX,gerY,gerZ,eEP1.r);
-  box(base,m.shopGlass,4.2,2.75,0.04,getX,getY,getZ,eEP1.r);
+  const [gelX,gelY,gelZ]=eEP1.pt(-6.40,Y.canopyBot*0.5,-0.02);
+  const [gerX,gerY,gerZ]=eEP1.pt( 0.88,Y.canopyBot*0.5,-0.02);
+  const [getX,getY,getZ]=eEP1.pt(-3.06,4.82,-0.02);
+  box(base,m.shopGlass,2.5,Y.canopyBot-0.16,0.04,gelX,gelY,gelZ,eEP1.r);
+  box(base,m.shopGlass,3.62,Y.canopyBot-0.16,0.04,gerX,gerY,gerZ,eEP1.r);
+  box(base,m.shopGlass,4.35,2.78,0.04,getX,getY,getZ,eEP1.r);
   const [etbX,etbY,etbZ]=eEP1.pt(-3.1,3.42,-0.02);
-  box(base,m.steelMat,4.4,0.12,0.16,etbX,etbY,etbZ,eEP1.r);
+  box(base,m.steelMat,4.2,0.12,0.16,etbX,etbY,etbZ,eEP1.r);
   const [eslX,eslY,eslZ]=eEP1.pt(-3.1,3.86,0.06);
   emit(base,m.sogoBlue,geoLetters,eslX,eslY,eslZ,0.38,0.38,0.38,eEP1.r); // 3D blue SOGO on East Point SE transom (16.jpg!)
 
@@ -719,7 +1118,7 @@ window.cwbSogoStorefronts=(S)=>{
   // 7. EAST POINT ROAD (+X) GROUND ENTRANCES & NE 1.5-STOREY BLACK GRANITE BOUTIQUE (Findings #3, #7, #21)
   // =========================================================================
   // (A) Recessed boutique bay immediately north of SE entrance (below micro-mosaic wall & 2 subtle reveals)
-  addShopBay([51.38,15.51],[46.65,-0.50],5.4,5.4,4.45,2.0,1,201,{frameMat:m.bronzeDark,plinthMat:m.graniteWarm});
+  addShopBay([51.38,15.51],[46.65,-0.50],5.4,5.4,4.45,2.0,1,201,{frameMat:m.bronzeDark,plinthMat:m.graniteWarm,theme:"botanical-parfum"});
 
   // (B) East Point Centre OLD WING Open Office Entrance (Finding #7 & #21 / 20.jpg!)
   // Fine-speckled warm brown granite portal + deep open brushed-stainless framed double glass doors,
@@ -814,8 +1213,8 @@ window.cwbSogoStorefronts=(S)=>{
     const [px,py,pz]=eEP2.pt(uP,2.14,0.06);
     box(base,m.graniteBlack,wP,4.28,0.46,px,py,pz,eEP2.r);
   }
-  addShopBay([46.65,-0.50],[41.50,-17.97],2.45,3.85,4.24,1.90,2,203,{frameMat:m.bronzeDark,plinthMat:m.graniteBlack});
-  addShopBay([46.65,-0.50],[41.50,-17.97],6.95,3.75,4.24,1.90,1,204,{frameMat:m.bronzeDark,plinthMat:m.graniteBlack});
+  addShopBay([46.65,-0.50],[41.50,-17.97],2.45,3.85,4.24,1.90,2,203,{frameMat:m.bronzeDark,plinthMat:m.graniteBlack,theme:"horology-dark"});
+  addShopBay([46.65,-0.50],[41.50,-17.97],6.95,3.75,4.24,1.90,1,204,{frameMat:m.bronzeDark,plinthMat:m.graniteBlack,theme:"terracotta-leather"});
 
   // =========================================================================
   // 8. LOCKHART ROAD (-Z) NORTH ELEVATION & ENCLOSED WEST-FACING MTR EXIT D1 LIFT PAVILION
@@ -826,15 +1225,15 @@ window.cwbSogoStorefronts=(S)=>{
   // (A) NE Black Granite 1.5-Storey Boutique return onto Lockhart Rd (y = 0..6.20 m ONLY, 12.jpg — ZERO fake 2/F windows!)
   box(base,m.graniteBlack,11.2,1.95,0.44,36.0,5.25,-18.06);
   for(const [px,pw] of [[41.1,0.95],[36.1,0.55],[31.0,0.85]]) box(base,m.graniteBlack,pw,4.28,0.46,px,2.14,-18.06);
-  addShopBay([41.50,-17.97],[-42.10,-18.24],uLoc(38.6),4.3,4.24,1.90,2,301,{frameMat:m.bronzeDark,plinthMat:m.graniteBlack});
-  addShopBay([41.50,-17.97],[-42.10,-18.24],uLoc(33.6),4.3,4.24,1.90,1,310,{frameMat:m.bronzeDark,plinthMat:m.graniteBlack});
+  addShopBay([41.50,-17.97],[-42.10,-18.24],uLoc(38.6),4.3,4.24,1.90,2,301,{frameMat:m.bronzeDark,plinthMat:m.graniteBlack,theme:"emerald-jewel"});
+  addShopBay([41.50,-17.97],[-42.10,-18.24],uLoc(33.6),4.3,4.24,1.90,0,310,{frameMat:m.bronzeDark,plinthMat:m.graniteBlack,theme:"editorial-fashion"});
 
   // (B) Deep Dark Warm-Grey Veined Polished Marble Luxury Flagship Storefront (x = +11.6..+21.5, Finding #21 / 08.jpg!)
   box(base,m.darkMarble,10.2,1.45,0.44,16.5,4.58,-18.14);
   box(base,m.ledStrip,9.8,0.08,0.14,16.5,5.32,-18.38);
   box(base,m.ledStrip,9.6,0.07,0.14,16.5,3.86,-18.38);
   for(const px of [11.9,21.1]) box(base,m.darkMarble,0.95,3.88,0.46,px,1.94,-18.14);
-  addShopBay([41.50,-17.97],[-42.10,-18.24],uLoc(16.5),8.2,3.84,2.10,1,302,{frameMat:m.bronzeDark,plinthMat:m.darkMarble});
+  addShopBay([41.50,-17.97],[-42.10,-18.24],uLoc(16.5),8.2,3.84,2.10,1,302,{frameMat:m.bronzeDark,plinthMat:m.darkMarble,theme:"warm-marble-flagship"});
 
   // (C) SOGO Lockhart Rd Central Entrance (x = -4.5..+1.5) — DELETED fabricated '銅鑼灣站 D1' sign (Finding #11 / 13.jpg!)
   box(base,m.soffitWarm,5.8,0.12,4.2,-1.5,4.35,-16.2);
@@ -844,11 +1243,11 @@ window.cwbSogoStorefronts=(S)=>{
   for(const gx of [-3.6,0.6]) box(base,m.shopGlass,1.4,3.45,0.04,gx,1.88,-18.16);
 
   // (D) Remaining Lockhart Rd Varied Luxury Storefronts, Fire Escape & Service Shutters
-  addShopBay([41.50,-17.97],[-42.10,-18.24],uLoc(28.0),4.6,4.28,1.90,4,303);
-  addShopBay([41.50,-17.97],[-42.10,-18.24],uLoc(6.5),8.6,4.28,1.95,3,304);
-  addShopBay([41.50,-17.97],[-42.10,-18.24],uLoc(-9.2),8.4,4.28,1.95,0,305);
-  addShopBay([41.50,-17.97],[-42.10,-18.24],uLoc(-18.2),8.2,4.28,1.95,4,306);
-  addShopBay([41.50,-17.97],[-42.10,-18.24],uLoc(-26.6),7.2,4.28,1.95,2,307);
+  addShopBay([41.50,-17.97],[-42.10,-18.24],uLoc(28.0),4.6,4.28,1.90,4,303,{theme:"coral-festive"});
+  addShopBay([41.50,-17.97],[-42.10,-18.24],uLoc(6.5),8.6,4.28,1.95,3,304,{theme:"crimson-couture"});
+  addShopBay([41.50,-17.97],[-42.10,-18.24],uLoc(-9.2),8.4,4.28,1.95,0,305,{theme:"open-cosmetics",openDoor:true});
+  addShopBay([41.50,-17.97],[-42.10,-18.24],uLoc(-18.2),8.2,4.28,1.95,4,306,{theme:"atelier-vitrine"});
+  addShopBay([41.50,-17.97],[-42.10,-18.24],uLoc(-26.6),7.2,4.28,1.95,2,307,{theme:"botanical-parfum"});
   box(base,m.graniteWarm,4.6,4.52,0.45,-32.8,2.26,-18.18);
   box(base,m.bronzeDark,2.0,2.55,0.12,-32.8,1.38,-18.42);
   box(base,m.louverDark,3.8,1.30,0.16,-32.8,3.45,-18.42);
@@ -878,22 +1277,69 @@ window.cwbSogoStorefronts=(S)=>{
   box(base,m.tealGlass,0.08,2.82,0.72,Lx0+0.02,1.56,Lz0-0.42);
   box(base,m.steelMat,0.10,2.85,0.06,Lx0+0.02,1.56,Lz1+0.78);
   box(base,m.steelMat,0.10,2.85,0.06,Lx0+0.02,1.56,Lz0-0.78);
-  // Warm brightly lit lift interior behind glass viewing windows (06.jpg!)
-  box(base,m.steelMirror,2.10,3.20,1.90,Lcx+0.25,1.88,Lcz);
-  box(base,m.lobbyGlow,1.85,0.10,1.65,Lcx+0.25,3.36,Lcz);
-  addPlane(base,SHOP_BACKS[4],1.85,2.6,Lx1-0.20,1.65,Lcz,-pi*0.5);
-  // Brushed stainless twin lift doors with clear tall glass viewing windows revealing warm lift cabin! (06.jpg!)
+  // Open-front warmly lit lift cabin chamber cleanly visible THROUGH BOTH twin clear lift door windows! (x = 22.06..23.18 -> realistic 1.12 m cabin depth matching 06.jpg & spatial ray 6.68 m!)
+  box(base,m.steelMat,0.10,3.20,1.68,Lx0+1.22,1.84,Lcz);
+  for(const sz of [Lcz-0.84,Lcz+0.84]) box(base,m.steelMirror,1.15,3.20,0.08,Lx0+0.64,1.84,sz);
+  box(base,m.lobbyGlow,1.10,0.10,1.62,Lx0+0.64,3.30,Lcz);
+  // Bright warm-white illuminated MTR lift cabin interior clearly visible through glossy dark-framed twin door windows! (#35 / 06.jpg & 08.jpg)
+  // Warm ceiling downlight panel inside cabin + 3D tubular stainless handrail (y = 1.04, well below spatial ray #6 at y = 1.40!)
+  box(base,m.ledStrip,0.92,0.08,1.38,Lx0+0.62,2.42,Lcz);
+  beam(base,m.steelMat,[Lx0+0.92,1.04,Lcz-0.64],[Lx0+0.92,1.04,Lcz+0.64],0.032);
+  for(const hz of [Lcz-0.52,Lcz+0.52]) box(base,m.steelMat,0.22,0.03,0.03,Lx0+1.03,1.04,hz);
+  const liftInteriorMat=canvasMat(256,256,(c,w,h)=>{
+    // Luminous warm champagne-white backlit cabin depth contrasting sharply against the cool silver stainless exterior doors!
+    fitGrad(c,w,h,"#fff9ea","#c8b9a4");
+    spotWash(c,w*.5,32,145,"rgba(255,253,242,0.98)");
+    // Brilliant glowing recessed warm-white cabin ceiling light fixture at top
+    c.fillStyle="#ffffff";c.fillRect(16,6,w-32,26);
+    c.fillStyle="#fff2cc";c.fillRect(12,32,w-24,10);
+    // Warm cream-champagne illuminated brushed stainless cabin back panels with crisp dark architectural seams & recessed alcove depth
+    for(const sx of [78,178]){
+      c.fillStyle="rgba(48,40,34,0.62)";c.fillRect(sx,38,4,h-76);
+      c.fillStyle="rgba(255,250,238,0.65)";c.fillRect(sx+4,38,2,h-76);
+    }
+    // Center glossy mirror-panel reflection strip & subtle illuminated amber floor indicator above rear transom
+    const mg=c.createLinearGradient(84,48,174,178);
+    mg.addColorStop(0,"rgba(255,248,228,0.72)");mg.addColorStop(0.5,"rgba(218,200,172,0.38)");mg.addColorStop(1,"rgba(255,246,220,0.64)");
+    c.fillStyle=mg;c.fillRect(86,46,86,122);
+    c.strokeStyle="rgba(82,70,58,0.45)";c.lineWidth=2;c.strokeRect(86,46,86,122);
+    // Subtle brushed stainless side panel & slender control-strip recess with fine LED indicator line (no big cartoon dots!)
+    c.fillStyle="#70747a";c.fillRect(198,84,18,100);
+    c.fillStyle="#c8ccd2";c.fillRect(201,88,12,92);
+    c.fillStyle="#ffd87a";c.fillRect(204,96,6,8);
+    // Deep dark cabin floor recess & baseboard shadow for unmistakable interior depth behind clear glass
+    c.fillStyle="#242830";c.fillRect(0,214,w,42);
+    c.fillStyle="#4e545e";c.fillRect(0,208,w,6);
+  },{rough:.24,metal:.12,dayGlow:.92,nightGlow:1.55});
+  addPlane(base,liftInteriorMat,1.58,2.85,Lx0+1.14,1.68,Lcz,-pi*0.5);
+  // Brushed stainless twin lift doors with dark-gasketed clear reflective glass viewing windows revealing luminous warm lift cabin! (#35 / 06.jpg!)
   for(const dz of [-0.34,0.34]){
     // Top, bottom & vertical stainless door stiles framing clear glass viewing window
     box(base,m.steelMat,0.08,0.86,0.56,Lx0+0.06,0.62,Lcz+dz);
-    box(base,m.steelMat,0.08,0.34,0.56,Lx0+0.06,2.42,Lcz+dz);
-    box(base,m.steelMat,0.08,1.25,0.11,Lx0+0.06,1.65,Lcz+dz-0.23);
-    box(base,m.steelMat,0.08,1.25,0.11,Lx0+0.06,1.65,Lcz+dz+0.23);
-    box(base,m.shopGlass,0.04,1.24,0.34,Lx0+0.06,1.65,Lcz+dz);
+    box(base,m.steelMat,0.08,0.30,0.56,Lx0+0.06,2.44,Lcz+dz);
+    box(base,m.steelMat,0.08,1.28,0.09,Lx0+0.06,1.66,Lcz+dz-0.235);
+    box(base,m.steelMat,0.08,1.28,0.09,Lx0+0.06,1.66,Lcz+dz+0.235);
+    // Crisp dark anodized rubber window gasket frame separating clear glass pane from brushed stainless door stiles!
+    box(base,m.bronzeDark,0.092,0.032,0.40,Lx0+0.056,2.285,Lcz+dz);
+    box(base,m.bronzeDark,0.092,0.032,0.40,Lx0+0.056,1.035,Lcz+dz);
+    box(base,m.bronzeDark,0.092,1.28,0.028,Lx0+0.056,1.66,Lcz+dz-0.186);
+    box(base,m.bronzeDark,0.092,1.28,0.028,Lx0+0.056,1.66,Lcz+dz+0.186);
+    // Glossy clear reflective tempered window pane (`m.liftWindowGlass` with diagonal sky reflection streaks!)
+    box(base,m.liftWindowGlass,0.025,1.22,0.345,Lx0+0.058,1.66,Lcz+dz);
   }
-  box(base,m.bronzeDark,0.10,2.40,0.03,Lx0+0.03,1.40,Lcz);
-  // Upper specular brushed stainless steel fascia box around top of lift shaft
+  box(base,m.bronzeDark,0.10,2.42,0.03,Lx0+0.03,1.42,Lcz);
+  // Horizontal brushed-stainless ventilation louver bars flanking the black '銅鑼灣站' bar under canopy (06.jpg & 08.jpg!)
+  for(const lz of [Lz1+0.42,Lz0-0.42]){
+    box(base,m.innerDark,0.06,1.02,0.72,Lx0+0.04,3.34,lz);
+    for(let row=0;row<6;row++){
+      box(base,m.steelMat,0.10,0.08,0.72,Lx0+0.01,2.92+row*0.165,lz);
+    }
+  }
+  // Upper brushed stainless steel fascia box & horizontal louver transom right above curved canopy (06.jpg!)
   box(base,m.steelMat,3.52,1.50,2.82,Lcx,4.68,Lcz);
+  for(let row=0;row<3;row++){
+    box(base,m.bronzeDark,0.05,0.035,2.62,Lx0-0.02,3.98+row*0.12,Lcz);
+  }
 
   // Rebuilt smooth curved brushed-stainless canopy with integrated horizontal louvers (sogoMtrLiftCanopy)
   const geoMtrCanopy=window.sogoMtrLiftCanopy(T);
@@ -903,17 +1349,16 @@ window.cwbSogoStorefronts=(S)=>{
   mtrCanopyMesh.scale.set(0.60,1.0,1.0);
   base.add(mtrCanopyMesh);
 
-  // Authentic HK MTR `)-(` roundel on LEFT of framed brushed stainless header (06.jpg — NO invented text!)
+  // Zarad0X #5: Crisp glossy WHITE backlit acrylic lightbox with burgundy-red HK MTR `)-(` roundel on left (06.jpg 2025-01 & 08.jpg!)
   const mtrRoundelPlateMat=canvasMat(256,112,(c,w,h)=>{
-    const g=c.createLinearGradient(0,0,w,h);
-    g.addColorStop(0,"#c7cdd4");g.addColorStop(0.45,"#e4e9ee");g.addColorStop(1,"#bac1c9");
+    const g=c.createLinearGradient(0,0,0,h);
+    g.addColorStop(0,"#e2e6ec");g.addColorStop(0.5,"#eef1f5");g.addColorStop(1,"#d8dde4");
     c.fillStyle=g;c.fillRect(0,0,w,h);
-    c.strokeStyle="#58606a";c.lineWidth=4;c.strokeRect(3,3,w-6,h-6);
-    c.strokeStyle="#8e96a0";c.lineWidth=2;c.beginPath();c.moveTo(w*.38,4);c.lineTo(w*.38,h-4);c.stroke();
-    drawMtrRoundel(c,w*.19,h*.50,34);
-  },{rough:.24,metal:.70});
-  addSign(base,mtrRoundelPlateMat,2.62,1.14,Lx0-0.06,4.90,Lcz,-pi*0.5,0.06);
-  addSign(base,mtrRoundelPlateMat,3.12,1.14,Lcx,4.90,Lz1-0.06,pi,0.06);
+    c.strokeStyle="#7c848e";c.lineWidth=5;c.strokeRect(2,2,w-4,h-4);
+    drawMtrRoundel(c,w*.20,h*.50,37);
+  },{rough:.22,metal:.06,dayGlow:.14,nightGlow:1.20});
+  addSign(base,mtrRoundelPlateMat,2.62,1.10,Lx0-0.06,4.92,Lcz,-pi*0.5,0.06);
+  addSign(base,mtrRoundelPlateMat,3.12,1.10,Lcx,4.92,Lz1-0.06,pi,0.06);
 
   // Black station fascia '銅鑼灣站 / Causeway Bay Station' — NO extra left logo (Finding #6 / 06.jpg!)
   addSign(base,mtrNoLogoMat,1.58,0.68,Lx0-0.04,2.98,Lcz,-pi*0.5,0.06);

@@ -26,61 +26,51 @@ window.cwbSogoArchitecture=(S)=>{
   // Recessed lower north wall glazing on East Wing between Annex & central expansion seam (y = 11.7..41.0 m)
   box(body,m.towerGlass,15.6,29.5,0.4,8.9,26.35,-4.45);
 
-  // Sleek curtain-wall ribbon cladding generator:
-  // East Wing (Old Wing): shallow 0.18 m reveal + SLIM white vertical mullions (0.20 m wide @ 2.15 m bay -> ~78% glass!)
-  // West Wing (New Wing): continuous crisp white horizontal spandrels + slim dark vertical ribbon mullions (15.jpg!)
-  function cladRibbon(p0,p1,y0,nF,fH,sH,mullW,mullStep,isWhiteMull){
+  // Continuous horizontal curtain-wall ribbon cladding generator (Zarad0X #1 — 04.jpg, 15.jpg, 17.jpg!):
+  // Every storey on BOTH Old Wing and New Wing reads as ONE continuous unbroken dark reflective glass ribbon
+  // alternating with crisp white horizontal spandrel bands, wrapping seamlessly around EVERY chamfer & corner!
+  // Zero pale vertical mullions and zero white corner pilasters — only ultra-slim dark glass-matched recessed mullions!
+  function cladRibbon(p0,p1,y0,nF,fH,sH,mullStep){
     const e=edge(p0,p1);
     const totalH=nF*fH;
-    const revD=isWhiteMull?0.18:0.22;
+    const revD=0.16;
     for(let f=0;f<=nF;f++){
       const sy=y0+f*fH;
+      // Continuous white horizontal aluminum spandrel band extending past edge corners so corners wrap cleanly
       e.panel(body,m.alumWhite,0,sy,revD*0.5,e.w+revD,sH,revD);
-      if(f<nF) e.panel(body,m.alumDark,0,sy+sH*0.5+0.028,revD*0.32,e.w+0.04,0.055,revD*0.64);
-      if(f>0)  e.panel(body,m.alumDark,0,sy-sH*0.5-0.028,revD*0.32,e.w+0.04,0.055,revD*0.64);
+      // Slim dark glass-matched window head/sill trim recessed under/over each white spandrel
+      if(f<nF) e.panel(body,m.glassMullion,0,sy+sH*0.5+0.018,revD*0.24,e.w+0.02,0.036,revD*0.48);
+      if(f>0)  e.panel(body,m.glassMullion,0,sy-sH*0.5-0.018,revD*0.24,e.w+0.02,0.036,revD*0.48);
     }
+    // Ultra-slim 34 mm dark glass-matched vertical curtain-wall mullions recessed flush against glass (NEVER at corners!)
     const nB=Math.max(1,Math.round(e.w/mullStep)),st=e.w/nB;
-    if(isWhiteMull){
-      // Slim crisp white curtain-wall vertical mullions (Finding #2: NEVER chunky thick piers! 04.jpg, 13.jpg, 17.jpg)
-      for(let i=0;i<=nB;i++){
-        const u=-e.w*0.5+i*st;
-        const w=(i===0||i===nB)?0.36:mullW;
-        e.panel(body,m.alumWhite,u,y0+totalH*0.5,revD*0.46,w,totalH+sH,revD*0.92);
-        if(i<nB) e.panel(body,m.alumDark,u+st*0.5,y0+totalH*0.5,0.045,0.05,totalH,0.09);
-      }
-    }else{
-      // West Wing continuous ribbon windows with slim dark mullions + crisp white corner pilasters (15.jpg!)
-      e.panel(body,m.alumWhite,-e.w*0.5,y0+totalH*0.5,revD*0.5,0.42,totalH+sH,revD);
-      e.panel(body,m.alumWhite, e.w*0.5,y0+totalH*0.5,revD*0.5,0.42,totalH+sH,revD);
-      for(let i=1;i<nB;i++){
-        e.panel(body,m.alumDark,-e.w*0.5+i*st,y0+totalH*0.5,0.055,0.08,totalH,0.11);
-      }
+    for(let i=1;i<nB;i++){
+      e.panel(body,m.glassMullion,-e.w*0.5+i*st,y0+totalH*0.5,0.014,0.034,totalH,0.028);
     }
   }
 
-  // East Wing (Old Wing): 14 upper storeys (y = 41.0..83.84 m, fH = 3.06 m, slim 0.20 m white mullions!)
+  // East Wing (Old Wing): 14 upper storeys (y = 41.0..83.84 m, fH = 3.06 m — continuous dark ribbon bands wrapping 45° corners! 04.jpg)
   // Skip edge 5 (west inner face [1.2,-4.5]->[1.2,17.64]) which joins flush to central glazed strip!
   for(let i=0;i<EW_POLY.length-1;i++){
-    cladRibbon(EW_POLY[i],EW_POLY[i+1],41.0,14,3.06,1.02,0.20,2.15,true);
+    cladRibbon(EW_POLY[i],EW_POLY[i+1],41.0,14,3.06,1.22,1.55);
   }
   // East Wing lower North recessed back wall between Annex & central expansion seam (y = 11.7..41.0 m)
-  cladRibbon([16.5,-4.5],[1.2,-4.5],11.75,9,3.25,1.02,0.20,2.15,true);
+  cladRibbon([16.5,-4.5],[1.2,-4.5],11.75,9,3.25,1.22,1.55);
 
-  // East Wing 12-storey projecting North Annex (y = 21.0..47.0 m, 8 storeys, slim white mullions, 13.jpg!)
+  // East Wing 12-storey projecting North Annex (y = 21.0..47.0 m, 8 continuous ribbon storeys wrapping chamfers, 13.jpg!)
   for(let i=1;i<EW_ANNEX_POLY.length;i++){
-    cladRibbon(EW_ANNEX_POLY[i],EW_ANNEX_POLY[(i+1)%EW_ANNEX_POLY.length],21.0,8,3.25,1.02,0.20,2.15,true);
+    cladRibbon(EW_ANNEX_POLY[i],EW_ANNEX_POLY[(i+1)%EW_ANNEX_POLY.length],21.0,8,3.25,1.22,1.55);
   }
 
-  // West Wing (New Wing): 14 storeys on South (+Z), North (-Z, lower 12 storeys below 2-storey MEP louver belt!),
-  // and full West (-X) face! Skip east inner face [-2.8,17.62]->[-2.8,-8.5] joining flush central glass strip!
-  cladRibbon(WW_POLY[0],WW_POLY[1],41.0,14,3.06,1.08,0,1.45,false); // South Hennessy Rd
-  cladRibbon(WW_POLY[3],WW_POLY[0],41.0,14,3.06,1.08,0,1.45,false); // West (-X) face (15.jpg!)
-  // North (-Z) face of West Wing: 12 office storeys (y = 41.0..77.72 m) topped by prominent 2-storey grey vertical louver belt! (19.jpg!)
-  cladRibbon(WW_POLY[2],WW_POLY[3],41.0,12,3.06,1.08,0,1.45,false);
+  // West Wing (New Wing): 14 continuous ribbon storeys on South (+Z) & full West (-X) wrapping unbroken around SW corner (15.jpg!),
+  // and 12 storeys on North (-Z) below prominent 2-storey grey vertical MEP louver belt (19.jpg!)
+  cladRibbon(WW_POLY[0],WW_POLY[1],41.0,14,3.06,1.24,1.45); // South Hennessy Rd
+  cladRibbon(WW_POLY[3],WW_POLY[0],41.0,14,3.06,1.24,1.45); // West (-X) face (15.jpg!)
+  cladRibbon(WW_POLY[2],WW_POLY[3],41.0,12,3.06,1.24,1.45); // North (-Z) face
 
   // West Wing shallow 9-storey North Setback (y = 14.0..38.0 m, 8 ribbon storeys across full New Wing width, 19.jpg!)
   for(let i=1;i<WW_NORTH_POLY.length;i++){
-    cladRibbon(WW_NORTH_POLY[i],WW_NORTH_POLY[(i+1)%WW_NORTH_POLY.length],14.0,8,3.00,1.10,0,1.50,false);
+    cladRibbon(WW_NORTH_POLY[i],WW_NORTH_POLY[(i+1)%WW_NORTH_POLY.length],14.0,8,3.00,1.22,1.50);
   }
 
   // =========================================================================

@@ -51,14 +51,15 @@ window.cwbSogoStreet=(S)=>{
     return mat;
   };
 
-  // Worn asphalt carriageway with smooth perimeter fade (padded past fade-out bounds in atlas so alpha hits 0 before edge!)
-  const asphaltMat=applyRoadFade(R.asphalt({along:"x",tone:1.05,lane:3.4}),"asphalt");
+  // Worn asphalt carriageway with smooth perimeter fade (padded past fade-out bounds in atlas so alpha hits 0 before edge! #41 lighter HK grey asphalt)
+  const asphaltMat=applyRoadFade(R.asphalt({along:"x",tone:1.30,lane:3.4}),"asphalt");
   const roadPad=atlas?1.2:0.0;
   const roadW=(edgeBounds.x3-edgeBounds.x0)+roadPad*2, roadCx=(edgeBounds.x0+edgeBounds.x3)*0.5;
   const roadD=(edgeBounds.z3-edgeBounds.z0)+roadPad*2, roadCz=(edgeBounds.z0+edgeBounds.z3)*0.5;
   const roadPlane=new T.Mesh(new T.PlaneGeometry(roadW,roadD).rotateX(-pi/2),asphaltMat);
   roadPlane.position.set(roadCx,-0.14,roadCz);
-  roadPlane.receiveShadow=true;
+  roadPlane.receiveShadow=roadPlane.userData.ground=true;
+  roadPlane.renderOrder=-2;
   ground.add(roadPlane);
 
   // Raised terracotta-brick sidewalk RING (WALK_POLY with LOT_POLY cleanly punched out as a hole! Finding #15!)
@@ -88,7 +89,7 @@ window.cwbSogoStreet=(S)=>{
     geo.rotateX(-pi/2);
     geo.translate(0,-0.14,0);
     const walkMesh=new T.Mesh(geo,brickMat);
-    walkMesh.receiveShadow=true;
+    walkMesh.receiveShadow=walkMesh.userData.ground=true;
     ground.add(walkMesh);
   }
 
@@ -113,16 +114,19 @@ window.cwbSogoStreet=(S)=>{
     diffuseColor.a*=smoothstep(29.46,30.25,hkPos.z)*(1.-smoothstep(34.05,34.90,hkPos.z));`),"trambed");
   const bedPlane=new T.Mesh(new T.PlaneGeometry(railLen,5.45).rotateX(-pi/2),trackBedMat);
   bedPlane.position.set(railCx,-0.132,32.18);
-  bedPlane.receiveShadow=true;
+  bedPlane.receiveShadow=bedPlane.userData.ground=true;
+  bedPlane.renderOrder=-1;
   ground.add(bedPlane);
 
   const railMat=applyRoadFade(shade(std(0x525860,.28,.82),"tram-rail",`
     outgoingLight*=.84+.28*hsValue(hkPos.xz*6.);`),"rail");
   const grooveMat=applyRoadFade(shade(std(0x161a20,.92,.04),"tram-groove",`outgoingLight*=.9;`),"groove");
   for(const rz of [30.00,31.07,33.30,34.37]){
-    box(ground,railMat,railLen,0.032,0.068,railCx,-0.122,rz);
+    const rMesh=box(ground,railMat,railLen,0.032,0.068,railCx,-0.122,rz);
+    if(rMesh) rMesh.userData.ground=true;
     const grooveZ=rz+(rz===30.00||rz===33.30?0.048:-0.048);
-    box(ground,grooveMat,railLen,0.022,0.034,railCx,-0.126,grooveZ);
+    const gMesh=box(ground,grooveMat,railLen,0.022,0.034,railCx,-0.126,grooveZ);
+    if(gMesh) gMesh.userData.ground=true;
   }
 
   // Cleanly supported HK Tramways overhead wires spanning strictly from mast x = -41.5 to mast x = +24.5!
@@ -203,10 +207,9 @@ window.cwbSogoStreet=(S)=>{
   R.rail([[-8.4,21.65],[-5.6,21.65]],{y:sy});
   R.rail([[9.0,21.65],[11.8,21.65]],{y:sy});
   R.rail([[30.2,21.65],[36.2,21.65]],{y:sy});
-  // Lockhart Rd guard rails (open at central entrance, MTR D1 ramp & NE corner bollards!)
+  // Lockhart Rd guard rails (west end only; kerb in front of MTR D1 lift pavilion has freestanding bollards per 06.jpg & 08.jpg!)
   R.rail([[-42.0,-21.65],[-22.5,-21.65]],{y:sy});
   R.rail([[-16.5,-21.65],[-5.5,-21.65]],{y:sy});
-  R.rail([[3.0,-21.65],[15.5,-21.65]],{y:sy});
   // NOTE: Removed East Point Rd kerb railing in front of Old Wing entrance (Finding #7 / 20.jpg!)
   // and replaced NE corner railing with freestanding stainless-topped bollards (Finding #24 / 12.jpg!)
 
@@ -219,12 +222,10 @@ window.cwbSogoStreet=(S)=>{
   // Classic HK red fire hydrant at NE corner East Point Rd x Lockhart Rd (12.jpg!)
   R.hydrant(44.2,-19.8,{y:sy,color:"red",heading:0.6});
 
-  // HK litter bins
+  // HK litter bins (removed unverified Lockhart Rd bin beside MTR D1 lift & Hennessy SE bin per 06.jpg/07.jpg/02.jpg!)
   R.bin(-25.8,21.1,0,{y:sy,color:0xc4622a});
   R.bin(9.4,21.1,0,{y:sy,color:0x4a3b63});
-  R.bin(37.2,21.1,0,{y:sy,color:0xc4622a});
   R.bin(51.4,4.2,1.85,{y:sy,color:0x4a3b63});
-  R.bin(13.2,-21.1,pi,{y:sy,color:0xc4622a});
 
   // Flush iron utility covers, kerb gully grates & studded yellow tactile paving
   for(const [cx,cz] of [[-32.0,19.8],[-8.0,19.9],[18.5,20.2],[45.5,20.4],[50.4,8.5],[28.0,-20.2],[-12.0,-20.1]]){
@@ -247,7 +248,10 @@ window.cwbSogoStreet=(S)=>{
   // Smoothly fade ALL road paint strips at the outer edge (including SE yellow scramble crossing south edge! Finding #23!)
   const madeRoadside=R.finish("cwb_roadside");
   for(const mesh of madeRoadside){
-    if(mesh.name==="cwb_roadside_paint"&&mesh.material) applyRoadFade(mesh.material,"paint-"+mesh.material.uuid.slice(0,6));
+    if(mesh.name==="cwb_roadside_paint"&&mesh.material){
+      applyRoadFade(mesh.material,"paint-"+mesh.material.uuid.slice(0,6));
+      mesh.receiveShadow=mesh.userData.ground=true;
+    }
   }
 
   // =========================================================================
@@ -442,8 +446,11 @@ window.cwbSogoStreet=(S)=>{
   for(const [bx,bz] of [[46.8,-13.5],[46.1,-16.5],[45.4,-19.4],[44.5,-21.4],[42.2,-21.7],[39.6,-21.7],[37.0,-21.7],[34.4,-21.7],[31.8,-21.7],[29.2,-21.7]]){
     addBollard(bx,bz);
   }
-  for(let lx=-38;lx<=14;lx+=5.2){
-    if(Math.abs(lx+1.5)<4.0) continue;
+  // Lockhart Rd bollards along kerb past MTR D1 lift pavilion & marble boutique (06.jpg & 08.jpg!)
+  for(const lx of [26.6,24.0,21.4,18.8,16.2,13.6,11.0,8.4,5.8,3.2]){
+    addBollard(lx,-21.72);
+  }
+  for(let lx=-38;lx<=-4;lx+=5.2){
     addBollard(lx,-21.72);
   }
   for(const [bx,bz] of [[53.8,14.2],[52.6,9.4]]) addBollard(bx,bz);

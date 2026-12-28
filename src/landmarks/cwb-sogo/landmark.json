@@ -40,9 +40,10 @@
     ["roof", "雙翼天台與水塔"],
     ["night", "銅鑼灣夜景"]
   ],
-  "props": ["street", "roadside", "garden", "bus"],
+  "props": ["street", "roadside", "garden", "bus", "cladding", "weather", "rooms"],
   "scenery": ["cwb-sogo_ground"],
   "shadows": true,
+  "occlusion": true,
   "closeUp": [60, 30, 78],
   "azimuth": 0.56,
   "focusZoom": 16.55,

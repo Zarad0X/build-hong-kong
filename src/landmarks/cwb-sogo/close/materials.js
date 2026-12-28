@@ -40,24 +40,27 @@ window.cwbSogoMaterials=(S)=>{
   const glows=[];
   const regGlow=(mat,day,after)=>{glows.push([mat,day,after]);return mat;};
 
-  // 1. Tower Pearl-White Composite Aluminum Cladding (spandrels, slim mullions, unified crown parapet)
-  m.alumWhite=shade(std(0xedf0f3,.44,.16),"alum-white",`
-    vec3 n=csN,ray=hsRay();vec2 q=csFace(hkPos,n);float fw=csFine(q),near=1.-smoothstep(.004,.03,fw);
-    vec2 sz=abs(n.y)>.68?vec2(1.4,1.4):vec2(2.15,1.02);
+  // 1. Tower Pearl-White Composite Aluminum Cladding (spandrels, unified crown parapet — calibrated anodized sheen, crisp joints & subtle streaks)
+  m.alumWhite=shade(std(0xdce0e4,.38,.22),"alum-white-r5",`
+    vec3 n=csN,ray=hsRay();vec2 q=csFace(hkPos,n);float fw=csFine(q),near=1.-smoothstep(.003,.04,fw);
+    vec2 sz=abs(n.y)>.68?vec2(1.4,1.4):vec2(2.05,1.22);
     vec2 g=q/sz,id=floor(g),f=fract(g),d=min(f,1.-f)*sz;
     float h=hsHash(id+floor(n.xz*5.)*7.);
-    float j=max(csLine(d.x,.014,fw),csLine(d.y,.012,fw));
+    float j=max(csLine(d.x,.016,fw),csLine(d.y,.012,fw));
     vec3 r=reflect(ray,n);
-    float sheen=.92+.14*smoothstep(-.2,.7,r.y);
-    float c1=hsValue(vec2(q.x*3.2,2.)),c2=hsValue(vec2(q.x*9.5,q.y*.22));
-    float streak=smoothstep(.58,.86,c1*.55+c2*.45)*step(abs(n.y),.6);
-    float soffitDark=mix(1.,.74,smoothstep(.25,.85,-n.y));
-    float topCapDark=mix(1.,.82,smoothstep(.45,.90,n.y));
-    vec3 tone=vec3(.975+.040*(h-.5))*sheen*soffitDark*topCapDark;
-    tone*=1.-.05*streak*(.4+.6*hsValue(q*.18+3.));
-    tone*=1.-.42*j;
-    tone*=1.+near*.025*(hsValue(q*45.)-.5);
+    float fres=pow(1.-abs(dot(n,ray)),3.2);
+    float sheen=.90+.18*smoothstep(-.2,.7,r.y);
+    float c1=hsValue(vec2(q.x*3.6,2.)),c2=hsValue(vec2(q.x*11.5,q.y*.26));
+    float streak=smoothstep(.50,.84,c1*.55+c2*.45)*step(abs(n.y),.6);
+    float soffitDark=mix(1.,.78,smoothstep(.25,.85,-n.y));
+    float topCapDark=mix(1.,.84,smoothstep(.45,.90,n.y));
+    float micro=(hsValue(q*vec2(14.,90.))-.5)*.085+(hsHash(floor(q*60.))-.5)*.055;
+    vec3 tone=vec3(.965+.065*(h-.5))*sheen*soffitDark*topCapDark;
+    tone*=1.-.10*streak*(.45+.55*hsValue(q*.22+3.));
+    tone*=1.-.52*j;
+    tone*=1.+mix(.30,1.,near)*micro;
     ${HOLD}outgoingLight*=tone;
+    outgoingLight+=hsSoft(hkPos,r,.18)*(.03+.14*fres)*hkStrength*(1.-.80*csNight);
     if(csNight>.5)outgoingLight+=diffuseColor.rgb*vec3(.12,.14,.18)*(.4+.6*max(n.y*.5+.5,0.));`);
 
   // 2. Slim Dark Anodized Window Reveal / Trim
@@ -68,44 +71,58 @@ window.cwbSogoMaterials=(S)=>{
     outgoingLight*=(.88+.16*hsValue(q*2.5))*(1.-.38*j);
     outgoingLight+=hsSoft(hkPos,r,.12)*(.06+.24*fres)*hkStrength*(1.-.82*csNight);`);
 
-  // 3. Hennessy Road Pure-White Tall Vertical Aluminum Panels (VERTICAL seams ONLY — NO horizontal dark grid! 02.jpg, 03.jpg, 07.jpg)
-  m.whitePanel=shade(std(0xf2f4f6,.42,.12),"white-panel",`
-    vec3 n=csN,ray=hsRay();vec2 q=csFace(hkPos,n);float fw=csFine(q),near=1.-smoothstep(.003,.02,fw);
-    float pw=2.18,gx=q.x/pw,id=floor(gx),fx=fract(gx),dx=min(fx,1.-fx)*pw;
-    float h=hsHash(vec2(id,13.));
-    // ONLY subtle crisp vertical panel joint (zero dark horizontal lines per 03.jpg!)
-    float jv=csLine(dx,.014,fw);
-    float topShadow=mix(.84,1.,smoothstep(10.58,9.85,hkPos.y));
-    vec3 tone=vec3(.985+.025*(h-.5))*topShadow;
-    tone*=1.-.36*jv;
-    tone*=1.+near*.018*(hsValue(q*55.)-.5);
+  // 3. Hennessy Road Anodized White Aluminum Cladding Panels (calibrated #c1c5c9 albedo, crisp vertical panel seams, fine anodized micro-grain & rainwater streaks below LED! #37 / 02.jpg, 03.jpg, 07.jpg)
+  m.whitePanel=shade(std(0xd8dde2,.36,.20),"white-panel-r5b",`
+    vec3 n=csN,ray=hsRay();vec2 q=csFace(hkPos,n);float fw=csFine(q),near=1.-smoothstep(.003,.055,fw);
+    vec2 sz=vec2(2.05,2.95),g=q/sz,id=floor(g),f=fract(g),d=min(f,1.-f)*sz;
+    float h=hsHash(id+vec2(13.,7.)),h2=hsHash(vec2(id.x,29.));
+    // Crisp architectural vertical shadow joint + subtle hairline horizontal sub-panel seam
+    float jv=csLine(d.x,.020,fw),jh=csLine(d.y,.009,fw);
+    // Delicate rainwater streaking descending from giant LED screen bottom (y = 10.6 m) & Mitsubishi sign brackets
+    float dripZone=smoothstep(4.6,10.55,hkPos.y);
+    float s1=hsValue(vec2(q.x*3.4,1.7)),s2=hsValue(vec2(q.x*11.0,q.y*.38)),s3=hsValue(vec2(q.x*24.0,q.y*.9));
+    float streak=smoothstep(.44,.80,s1*.44+s2*.36+s3*.20)*(.38+.62*dripZone);
+    // Multi-scale anodized brushed-metal micro-grain readable at both 3 m and 18 m street distance (02.jpg, 03.jpg, 132°)
+    float grain=(hsValue(q*vec2(10.,28.))-.5)*.18+(hsValue(q*vec2(24.,24.)+3.1)-.5)*.15+(hsValue(q*vec2(18.,95.))-.5)*.11+(hsHash(floor(q*45.))-.5)*.08;
+    float topShadow=mix(.85,1.,smoothstep(10.60,9.55,hkPos.y));
+    vec3 r=reflect(ray,n);
+    float fres=pow(1.-abs(dot(n,ray)),3.2);
+    float oilCan=.96+.075*hsValue(q*.9+h2*5.);
+    vec3 tone=vec3(.975+.075*(h-.5))*topShadow*oilCan;
+    tone*=1.-.12*streak;
+    tone*=1.-.62*jv-.20*jh;
+    tone*=1.+mix(.62,1.,near)*grain;
     ${HOLD}outgoingLight*=tone;
+    outgoingLight+=hsSoft(hkPos,r,.16)*(.035+.16*fres)*hkStrength*(1.-.80*csNight);
     if(csNight>.5)outgoingLight+=diffuseColor.rgb*vec3(.22,.24,.28);`);
 
-  // 4. Warm Buff-Grey Fine 28 mm Micro-Mosaic Tiles (SE SOGO Crown Wall, East Point Rd & NE 3.5-Storey Podium! 01, 04, 07, 09, 12, 16)
-  // Distinct warm buff-grey tone (#c7c0b4) & fine micro-mosaic grid contrasting sharply against pure-white Hennessy panels!
-  m.mosaicBuff=shade(std(0xc8c1b5,.56,.06),"mosaic-buff",`
-    vec3 n=csN,ray=hsRay();vec2 q=csFace(hkPos,n);float fw=csFine(q),near=1.-smoothstep(.0015,.022,fw);
-    // Crisp 32 mm micro-mosaic square tile grid with fine dark grout & subtle per-tile ceramic sheen
-    vec2 g=q/.034,id=floor(g),f=fract(g),d=min(f,1.-f)*.034;
-    float h=hsHash(id),h2=hsHash(id+37.);
-    float grout=csLine(min(d.x,d.y),.0045,fw);
-    // Subtle secondary expansion joint every 3.2 m + warm weathering near cornice
+  // 4. Neutral Light Grey-Stone Fine Horizontal Fluted Micro-Mosaic Tiles (SE SOGO Crown Wall, East Point Rd & NE 3.5-Storey Podium! #40 / 01, 02, 04, 07, 09, 12, 16)
+  m.mosaicBuff=shade(std(0xdad8d4,.48,.08),"mosaic-buff-r5b",`
+    vec3 n=csN,ray=hsRay();vec2 q=csFace(hkPos,n);float fw=csFine(q),near=1.-smoothstep(.0015,.055,fw);
+    // Crisp horizontal-course 56 x 24 mm micro-mosaic strip tiles + readable 88 mm architectural horizontal course ribbing (matches 07.jpg & 02.jpg!)
+    vec2 sz=vec2(.056,.024),g=q/sz,id=floor(g),f=fract(g),d=min(f,1.-f)*sz;
+    float h=hsHash(id),h2=hsHash(id+37.),rowVar=hsHash(vec2(id.y,11.));
+    float groutH=csLine(d.y,.0055,fw),groutV=csLine(d.x,.0040,fw);
+    float grout=max(groutH,groutV*.72);
+    // Rhythmic horizontal micro-mosaic banding visible cleanly at 18 m street distance (02.jpg & 07.jpg horizontal lines behind SOGO!)
+    float bandF=fract(hkPos.y/.086),bandId=floor(hkPos.y/.086);
+    float bandGroove=csLine(min(bandF,1.-bandF)*.086,.014,fw);
+    float bandTone=(hsHash(vec2(bandId,19.))-.5)*.028+sin(bandF*6.28318)*.052;
+    float tileMid=(hsValue(q*vec2(18.,38.))-.5)*.075;
+    // Subtle architectural expansion joints & light weathering streaks
     float bigJ=csLine(min(fract(q.x/3.2),1.-fract(q.x/3.2))*3.2,.010,fw);
-    float streak=smoothstep(.54,.84,hsValue(vec2(q.x*4.2,q.y*.20))*.6+hsValue(vec2(q.x*12.,q.y*.55))*.4);
-    float bevel=mix(.93,1.06,smoothstep(.15,.85,f.y));
-    vec3 tone=vec3(.96+.06*(hsValue(q*.55)-.5));
-    // Visible fine mosaic shimmer & grout even at medium street range
-    float mosaicVis=mix(.28,1.0,near);
-    tone*=1.+mosaicVis*(.11*(h-.5)-.24*grout)*bevel;
-    tone*=1.-.14*bigJ-.06*streak;
-    tone*=mix(1.,.78,smoothstep(.3,.9,-n.y));
-    // Subtle ceramic glaze catchlight
+    float streak=smoothstep(.54,.86,hsValue(vec2(q.x*4.4,q.y*.22))*.58+hsValue(vec2(q.x*13.,q.y*.60))*.42);
+    float bevel=mix(.88,1.10,smoothstep(.15,.85,f.y));
+    vec3 tone=vec3(.97+.025*(hsValue(q*.65)-.5)+.025*(rowVar-.5));
+    float mosaicVis=mix(.55,1.0,near);
+    tone*=1.+mosaicVis*(.16*(h-.5)-.34*grout)*bevel+bandTone-.20*bandGroove+tileMid;
+    tone*=1.-.10*bigJ-.05*streak;
+    tone*=mix(1.,.80,smoothstep(.3,.9,-n.y));
     vec3 r=reflect(ray,n);
-    float glaze=.03+.08*pow(1.-abs(dot(n,ray)),3.)*(.7+.5*h2);
+    float glaze=.035+.11*pow(1.-abs(dot(n,ray)),3.)*(.7+.5*h2);
     ${HOLD}outgoingLight*=tone;
-    outgoingLight+=hsSoft(hkPos,r,.24)*glaze*hkStrength*(1.-.75*csNight);
-    if(csNight>.5)outgoingLight+=diffuseColor.rgb*vec3(.30,.27,.22);`);
+    outgoingLight+=hsSoft(hkPos,r,.20)*glaze*hkStrength*(1.-.75*csNight);
+    if(csNight>.5)outgoingLight+=diffuseColor.rgb*vec3(.30,.28,.24);`);
 
   // 5. Fine Horizontal White Strip Ceramic Mosaic (Hennessy 555 New Wing Office Entrance Alcove! 14.jpg)
   m.stripMosaic=shade(std(0xeae9e4,.46,.06),"strip-mosaic",`
@@ -156,70 +173,41 @@ window.cwbSogoMaterials=(S)=>{
     m.diamondMat.customProgramCacheKey=()=>prevKey+"-tileuv-r2";
   }
 
-  // 7. HIGH-REFLECTANCE SILVER-BLUE MIRROR CURTAIN-WALL TOWER GLAZING (04.jpg, 13.jpg, 15.jpg, 17.jpg!)
-  // Low roughness, strong crisp silver-blue sky/cloud/Causeway Bay horizon reflection, per-pane slight tilt
-  // & reflectance variation so upper curtain walls gleam like real mirrored glass instead of matte dead grey!
-  m.towerGlass=shade(std(0x28435c,.06,.24),"tower-glass-mirror",`
-    vec3 n=csN,ray=hsRay();vec2 q=csFace(hkPos,n);float fw=csFine(q);
-    float floorH=3.06;
-    float paneW=hkPos.x<0.?1.28:1.08;
-    vec2 cell=floor(vec2(q.x/paneW,(hkPos.y-14.0)/floorH));
-    vec2 f=fract(vec2(q.x/paneW,(hkPos.y-14.0)/floorH));
-    float s1=hsHash(cell+floor(n.xz*4.)*11.),s2=hsHash(cell*vec2(1.,2.)+19.),s3=hsHash(cell+53.);
-    // Realistic subtle glass pane bow/tilt so adjacent curtain-wall panes catch shifting sky & building reflections!
-    vec3 pn=normalize(n+(vec3(s1-.5,(s2-.5)*.8,s3-.5))*.055);
-    vec3 refl=reflect(ray,pn);
-    // Crisp high-reflectance silver-blue Hong Kong sky, soft clouds & Causeway Bay skyline band
-    float skyH=clamp(refl.y*.5+.5,0.,1.);
-    float clouds=smoothstep(.42,.78,hsValue(refl.xz*2.6+vec2(1.4,3.1))*.62+hsValue(refl.xz*6.8+vec2(7.,2.))*.38);
-    vec3 skyMir=mix(vec3(.52,.66,.80),vec3(.78,.87,.95),smoothstep(.48,.88,skyH));
-    skyMir=mix(skyMir,vec3(.92,.95,.98),clouds*.42*smoothstep(.46,.72,skyH));
-    // Lower horizon Causeway Bay mirrored tower silhouettes
-    float cityBand=smoothstep(.54,.36,skyH);
-    float bldCol=hsHash(vec2(floor(atan(refl.z,refl.x)*14.),1.));
-    float bldWin=step(.45,fract(refl.y*28.))*step(.35,fract(atan(refl.z,refl.x)*42.));
-    vec3 cityMir=mix(vec3(.14,.20,.28),vec3(.34,.43,.54),bldCol)*(.85+.30*bldWin);
-    vec3 envMir=mix(skyMir,cityMir,cityBand*.78);
-    vec3 env=mix(hsStreet(hkPos,refl)*vec3(.88,.96,1.08),envMir,.62);
-    float fres=.34+.62*pow(1.-abs(dot(pn,ray)),2.6);
-    float mull=csLine(min(f.x,1.-f.x)*paneW,.036,fw);
-    // Subtle dark office interior & blinds glimpsed behind reflective silver-blue mirror coating
-    float blindDrop=.20+.52*hsHash(cell+47.);
-    float hasBlind=step(1.-blindDrop,f.y);
-    float blindSlat=.82+.18*sin(f.y*54.);
-    vec3 interiorDay=mix(vec3(.04,.065,.095),vec3(.18,.20,.22)*blindSlat,hasBlind*.38);
-    // Realistic night office lighting
-    float roomLit=step(.50,hsHash(vec2(floor(q.x/4.2),cell.y)+floor(n.xz*3.)*17.));
-    vec3 officeGlow=mix(vec3(1.12,.97,.74),vec3(.90,.96,1.06),s3*.35)*(.68+.32*smoothstep(.25,.85,f.y));
-    officeGlow*=mix(1.,.42,hasBlind*.72);
-    // Distinct per-pane reflectance variance (04.jpg, 13.jpg, 15.jpg)
-    float paneShine=.82+.34*s1;
-    vec3 dayCol=mix(interiorDay,env*paneShine,clamp(fres*.92,.32,.93));
-    float revealAO=mix(.74,1.,smoothstep(0.,.14,1.-f.y))*mix(.86,1.,smoothstep(0.,.10,f.y));
-    dayCol*=revealAO;
-    vec3 nightCol=mix(vec3(.03,.045,.068)+env*.08,officeGlow*1.15,roomLit)*revealAO;
-    vec3 finalCol=mix(dayCol,nightCol,csNight);
-    finalCol=mix(finalCol,vec3(.09,.11,.14),mull*.86);
-    outgoingLight=finalCol;`);
+  // 7. DEEP DARK REFLECTIVE RIBBON CURTAIN-WALL GLAZING (HK_PROPS.rooms + HK_PROPS.cladding! Zarad0X #1 & #2)
+  //    Calibrated against 2021-06 high view (15.jpg) & 2026-04 corner view (04.jpg):
+  //    Deep dark tinted ribbon glass mirroring opposing Causeway Bay towers (#26323f, ~40-65 m tall across 26 m streets)
+  //    on lower/mid bands and luminous cool overcast sky (#acc2d4) on upper/angled bands, with razor-thin dark 22 mm
+  //    glass-matched joints, realistic per-pane tilt/bow steps & real office interiors/blinds lighting up at night!
+  const rooms=window.HK_PROPS.rooms({hk,seed:"cwb-sogo"});
+  const clad=window.HK_PROPS.cladding({hk,across:26,roofs:52,seed:"cwb-sogo"});
+  const aged=window.HK_PROPS.weather({hk,ground:0.14,seed:"cwb-sogo"});
 
-  // 8. Flush Central Vertical Glazed Strip (dark reflective silver-blue curtain wall with internal stairs, 15.jpg & 17.jpg)
-  m.seamGlass=shade(std(0x1e364e,.06,.24),"seam-glass-r2",`
-    vec3 n=csN,ray=hsRay();vec2 q=csFace(hkPos,n);float fw=csFine(q);
-    vec2 cell=floor(vec2(q.x/1.35,hkPos.y/3.06)),f=fract(vec2(q.x/1.35,hkPos.y/3.06));
-    float s1=hsHash(cell+23.);
-    vec3 pn=normalize(n+(vec3(s1-.5,hsHash(cell+7.)-.5,0.))*.04);
-    vec3 refl=reflect(ray,pn);
-    float skyH=clamp(refl.y*.5+.5,0.,1.);
-    vec3 skyMir=mix(vec3(.38,.52,.68),vec3(.74,.85,.95),smoothstep(.42,.88,skyH));
-    vec3 env=mix(hsStreet(hkPos,refl),skyMir,.58);
-    float fres=.28+.68*pow(1.-abs(dot(pn,ray)),2.8);
-    float st=abs(f.y-abs(fract(q.x/4.2+cell.y*.5)-.5)*1.65);
-    float stairBeam=1.-smoothstep(.08,.15,st);
-    float grid=max(csLine(min(f.x,1.-f.x)*1.35,.055,fw),csLine(min(f.y,1.-f.y)*3.06,.075,fw));
-    vec3 inside=mix(vec3(.04,.06,.09),vec3(.22,.24,.26),stairBeam*.62);
-    vec3 dayC=mix(inside,env*(.86+.24*s1),clamp(fres*.88,.26,.88));
-    vec3 nightC=mix(vec3(.03,.04,.065),vec3(.58,.54,.46),stairBeam*.45+.16);
-    outgoingLight=mix(mix(dayC,nightC,csNight),vec3(.08,.09,.11),grid*.90);`);
+  m.towerGlass=std(0x0f1318,.08,.18);
+  rooms(m.towerGlass,"office",{
+    lit:.08,power:1.05,depth:7.5,mirror:0.0,cell:[2.4,3.06],
+    wall:[.34,.36,.38],floor:[.14,.16,.19],glass:[.20,.23,.26],lamp:[1.0,.90,.74]
+  });
+  clad.glass(m.towerGlass,{
+    sky:"#b2bec8",town:"#32363b",up:"#64727e",mirror:.78,
+    pane:[1.45,3.06],at:[0,41.0],joint:22,line:"#0c1015",tilt:.45,bow:.65,across:26,roofs:52
+  });
+
+  // 8. Flush Central Vertical Glazed Strip (dark reflective curtain wall connecting both wings, 15.jpg & 17.jpg)
+  m.seamGlass=std(0x0c1015,.08,.18);
+  rooms(m.seamGlass,"hall",{
+    lit:.14,power:.85,depth:6.0,mirror:0.0,cell:[2.0,3.06],
+    wall:[.26,.28,.31],floor:[.13,.15,.18],glass:[.18,.21,.24],lamp:[.96,.86,.70]
+  });
+  clad.glass(m.seamGlass,{
+    sky:"#a2b0bc",town:"#282d33",up:"#586672",mirror:.78,
+    pane:[1.35,3.06],at:[0,41.0],joint:26,line:"#0a0d11",tilt:.32,bow:.45,across:26,roofs:52
+  });
+
+  // Ultra-slim dark glass-matched recessed ribbon mullions (blends seamlessly into dark glass ribbon! Zarad0X #1)
+  m.glassMullion=shade(std(0x131b24,.24,.30),"glass-mullion-r5",`
+    vec3 n=csN,ray=hsRay();float fres=pow(1.-abs(dot(n,ray)),3.);
+    outgoingLight*=.90+.12*hsValue(hkPos.xy*2.);
+    outgoingLight+=hsSoft(hkPos,reflect(ray,n),.12)*(.05+.20*fres)*hkStrength*(1.-.85*csNight);`);
 
   // 9. Ground-Floor Crystal Clear Storefront & Flagship Atrium Glazing
   m.shopGlass=new T.MeshStandardMaterial({color:0x1b2c38,roughness:.05,metalness:.08,transparent:true,opacity:.28,depthWrite:false});
@@ -229,6 +217,21 @@ window.cwbSogoMaterials=(S)=>{
     vec3 env=hsStreet(hkPos,reflect(ray,n));
     outgoingLight=env*fres*hkStrength*(1.-.78*csNight)+vec3(.025,.035,.045);
     diffuseColor.a=clamp(fres*.74+.10,.12,.78);
+    outgoingLight/=diffuseColor.a;`);
+
+  // 9b. Crystal-Clear Reflective Tempered Viewing Window Glass (MTR Exit D1 twin lift doors! #35 / 06.jpg & 08.jpg)
+  m.liftWindowGlass=new T.MeshStandardMaterial({color:0x102430,roughness:.04,metalness:.14,transparent:true,opacity:.36,depthWrite:false});
+  shade(m.liftWindowGlass,"lift-window-glass-r6b",`
+    vec3 n=csN,ray=hsRay();vec2 q=csFace(hkPos,n);
+    float fres=.16+.72*pow(1.-abs(dot(n,ray)),2.6);
+    vec3 env=hsStreet(hkPos,reflect(ray,n));
+    // Crisp glossy diagonal sky/building specular reflection sheen across twin tempered lift window panes (06.jpg!)
+    float diag=q.x*0.92+q.y*0.58;
+    float s1=smoothstep(.54,.78,sin(diag*5.8)*0.5+0.5)*0.52;
+    float s2=smoothstep(.74,.90,sin(diag*14.0+1.1)*0.5+0.5)*0.34;
+    float glare=(s1+s2)*(1.-.65*csNight);
+    outgoingLight=(env*fres*1.25+vec3(.86,.93,1.0)*glare)*hkStrength+vec3(.02,.04,.05);
+    diffuseColor.a=clamp(fres*.52+glare*.42+.14,.22,.64);
     outgoingLight/=diffuseColor.a;`);
 
   // 10. Translucent Teal-Green Frosted Glass (MTR Exit D1 enclosed lift pavilion wing walls! 06.jpg)
@@ -243,10 +246,44 @@ window.cwbSogoMaterials=(S)=>{
     ${HOLD}outgoingLight=mix(outgoingLight*frost*(1.-.35*seam),env*vec3(.78,.94,.92),fres*.45);
     if(csNight>.5)outgoingLight+=baseC*.32;`);
 
-  // 11. Specular Brushed Stainless Steel, Reflective Metal Ceilings & Smooth SE Canopy Metal (HK_PROPS.street!)
-  m.steelMat=street.steel(std(0xc8ced6,.24,.82),{tint:[.74,.77,.80],blur:.08,wave:.02,grain:.55,key:"cwb-steel-r2"});
-  m.steelMirror=street.steel(std(0x9ea5ae,.16,.88),{tint:[.62,.65,.69],blur:.06,wave:.015,grain:.40,key:"cwb-mirror-r2"});
-  m.canopyMetal=street.steel(std(0xc9cfd6,.28,.70),{tint:[.72,.75,.78],blur:.11,wave:.02,grain:.42,key:"cwb-canopy-r2"});
+  // 11. Specular Bright Brushed Architectural Stainless Steel & SE Canopy Metal (street.steel real hsSoft reflection + razor-straight panel joints + rich pewter-to-chrome metallic contrast! #37, #42 & #35 / 06.jpg, 07.jpg & 42°)
+  m.steelMat=street.steel(std(0xb8c0c9,.18,.92),{
+    tint:[.70,.73,.76],blur:.038,wave:.020,grain:.85,key:"cwb-steel-r6b",
+    body:`
+      // Axis-aligned un-wobbled surface coordinates so architectural stainless panel joints stay razor-straight!
+      vec2 axSp=abs(mn.y)>.68?hkPos.xz:(abs(mn.x)>abs(mn.z)?vec2(hkPos.z,hkPos.y):vec2(hkPos.x,hkPos.y));
+      float b1=hsValue(vec2(axSp.x*3.5,axSp.y*135.));
+      float b2=hsValue(vec2(axSp.x*1.5,axSp.y*46.));
+      mir*=.90+.22*(b1*.6+b2*.4);
+      vec2 sg=axSp/vec2(1.28,1.45),sid=floor(sg),sf=fract(sg),sd=min(sf,1.-sf)*vec2(1.28,1.45);
+      float sfw=max(length(fwidth(axSp)),1e-4);
+      mir*=.92+.16*hsHash(sid+vec2(11.,23.));
+      hsJoint(min(sd.x,sd.y),.008,sfw)
+      // High-contrast metallic horizon chrome band & warm dark-pewter curved soffit reflection (matches 06.jpg curved hood & 42° shaft!)
+      vec3 rr=reflect(ray,mn);
+      float hiBand=pow(max(0.,1.-abs(rr.y-.20)*3.2),2.8);
+      mir+=vec3(.48,.51,.55)*hiBand;
+      float lowBounce=smoothstep(.10,-.58,rr.y);
+      mir=mix(mir,mir*vec3(.52,.47,.44)+vec3(.04,.035,.032),lowBounce*.62);`
+  });
+  m.steelMirror=street.steel(std(0x9ea5ae,.14,.90),{tint:[.58,.62,.66],blur:.04,wave:.02,grain:.45,key:"cwb-mirror-r5"});
+  m.canopyMetal=street.steel(std(0xc2c8d0,.20,.90),{
+    tint:[.74,.77,.80],blur:.048,wave:.018,grain:.80,key:"cwb-canopy-r6b",
+    body:`
+      vec2 axSp=abs(mn.y)>.62?hkPos.xz:(abs(mn.x)>abs(mn.z)?vec2(hkPos.z,hkPos.y):vec2(hkPos.x,hkPos.y));
+      float b1=hsValue(vec2(axSp.x*3.5,axSp.y*120.));
+      float b2=hsValue(vec2(axSp.x*1.6,axSp.y*40.));
+      mir*=.91+.20*(b1*.6+b2*.4);
+      float rib=abs(fract(axSp.x/1.05+.5)-.5)*1.05;
+      float sfw=max(length(fwidth(axSp)),1e-4);
+      mir*=.92+.16*hsHash(vec2(floor(axSp.x/1.05),7.));
+      hsJoint(rib,.012,sfw)
+      vec3 rr=reflect(ray,mn);
+      float hiBand=pow(max(0.,1.-abs(rr.y-.26)*2.8),2.6);
+      mir+=vec3(.42,.45,.48)*hiBand;
+      float lowBounce=smoothstep(.08,-.55,rr.y);
+      mir=mix(mir,mir*vec3(.64,.60,.57)+vec3(.06,.055,.05),lowBounce*.48);`
+  });
   m.bronzeDark=street.steel(std(0x202329,.34,.52),{tint:[.15,.16,.18],blur:.16,wave:.02,grain:.25,key:"cwb-bronze-r2"});
   // Fine linear-strip silver aluminum slat ceiling under Old Wing entrance canopy & soffit (Finding #29 / 20.jpg!)
   m.stripMetalCeiling=shade(std(0xd8dde3,.28,.34),"strip-metal-ceiling-r3",`
@@ -291,22 +328,29 @@ window.cwbSogoMaterials=(S)=>{
     vec3 base=diffuseColor.rgb*(.82+.28*h+near*.16*(hsHash(floor(q*180.))-.5))*(1.-.50*j);
     outgoingLight=base*(dot(outgoingLight,vec3(.333))/max(dot(diffuseColor.rgb,vec3(.333)),.01))+hsSoft(hkPos,reflect(ray,n),.10)*(.04+.32*fres)*hkStrength*(1.-.75*csNight);`);
 
-  // Deep Dark Warm-Grey Veined Polished Marble (Lockhart Rd flagship boutique! 08.jpg!)
-  m.darkMarble=shade(std(0x5c5956,.20,.08),"dark-marble",`
+  // Light Grey-Beige Diagonally-Veined Natural Polished Marble Frieze (Lockhart Rd flagship boutique next to MTR D1! #39 & #34 / 08.jpg!)
+  m.darkMarble=shade(std(0xc4beb4,.22,.06),"light-veined-marble-r5",`
     vec3 n=csN,ray=hsRay();vec2 q=csFace(hkPos,n);float fw=csFine(q);
-    vec2 sz=vec2(1.45,1.45),g=q/sz,id=floor(g),f=fract(g),d=min(f,1.-f)*sz;
-    float h=hsHash(id+7.),ang=.52+(h-.5)*.95;
-    vec2 v=mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*(q+h*17.);
-    v.x+=.24*hsValue(v*2.0+h*9.);
-    float w1=hsValue(v*vec2(3.4,.52)),veinLight=pow(1.-abs(2.*w1-1.),9.);
-    float w2=hsValue(v*vec2(5.2,.80)+4.1),veinDark=pow(1.-abs(2.*w2-1.),7.);
-    float j=csLine(min(d.x,d.y),.006,fw);
-    vec3 c=mix(vec3(.84,.81,.77),vec3(1.36,1.32,1.26),veinLight*.72);
-    c=mix(c,vec3(.42,.40,.39),veinDark*.48)*(.94+.10*(h-.5))*(1.-.38*j);
-    float fres=pow(1.-abs(dot(n,ray)),3.2);
+    vec2 sz=vec2(1.25,1.25),g=q/sz,id=floor(g),f=fract(g),d=min(f,1.-f)*sz;
+    float h=hsHash(id+7.),ang=.68+(h-.5)*.28;
+    vec2 v=mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*(q+h*7.3);
+    v.x+=.34*hsValue(v*1.7+h*5.)+.12*hsValue(v*4.8);
+    // Bold crisp diagonal dark-grey charcoal & pale-ivory Calacatta/Arabescato marble veins clearly readable on shaded -Z facade!
+    float w1=hsValue(v*vec2(2.6,.48)),veinDark=pow(1.-abs(2.*w1-1.),4.2);
+    float w2=hsValue(v*vec2(4.4,.75)+3.7),veinFine=pow(1.-abs(2.*w2-1.),5.5);
+    float w3=hsValue(v*vec2(1.9,.38)+8.2),veinLight=pow(1.-abs(2.*w3-1.),5.0);
+    float j=csLine(min(d.x,d.y),.008,fw);
+    vec3 c=mix(vec3(.96,.94,.90),vec3(1.14,1.12,1.08),veinLight*.65);
+    c=mix(c,vec3(.50,.48,.46),veinDark*.56);
+    c=mix(c,vec3(.64,.62,.59),veinFine*.38);
+    c*=(.95+.10*(h-.5))*(1.-.42*j);
+    // Warm-white architectural top & bottom perimeter cove light wash reflected across the marble slabs (08.jpg!)
+    float coveGlow=smoothstep(.65,.0,abs(hkPos.y-5.25))+smoothstep(.65,.0,abs(hkPos.y-3.90));
+    float fres=pow(1.-abs(dot(n,ray)),3.0);
     ${HOLD}outgoingLight*=c;
-    outgoingLight+=hsSoft(hkPos,reflect(ray,n),.09)*(.04+.28*fres)*hkStrength*(1.-.70*csNight);
-    if(csNight>.5)outgoingLight+=diffuseColor.rgb*vec3(.36,.32,.26);`);
+    outgoingLight+=diffuseColor.rgb*c*vec3(.34,.32,.28)*(.52+.55*coveGlow);
+    outgoingLight+=hsSoft(hkPos,reflect(ray,n),.08)*(.06+.32*fres)*hkStrength*(1.-.65*csNight);
+    if(csNight>.5)outgoingLight+=diffuseColor.rgb*c*vec3(.44,.40,.34);`);
 
   // Polished Pale Interior Marble / Stone Floor (clean indoor floor — ZERO outdoor red bricks inside!)
   m.indoorStone=shade(std(0xe4ddd2,.28,.05),"indoor-stone",`
@@ -391,11 +435,13 @@ window.cwbSogoMaterials=(S)=>{
   // 14. Brand, MTR & Warm Interior Emissive Materials
   m.mtrRed=shade(std(0xa6192e,.42,.10),"mtr-red",`outgoingLight*=.92+.12*hsValue(hkPos.xy*4.);`);
   m.mitsuRed=shade(std(0xd81e26,.34,.12),"mitsu-red",`outgoingLight*=.94+.10*hsValue(hkPos.xy*5.);`);
-  // Deep rich royal-navy by day (04.jpg, 09.jpg), vibrant cobalt with strong warm wall glow by night (01.jpg, 07.jpg)!
-  m.sogoBlue=regGlow(std(0x0b43a8,.26,.16,{emissive:0x1064e8,emissiveIntensity:0.20}),0.20,2.10);
-  m.whiteRingBack=regGlow(std(0xfaf8f2,.30,.02,{emissive:0xfff6e0,emissiveIntensity:0.35}),0.35,1.45);
+  // Zarad0X #3: Calibrated medium cerulean blue by day (02.jpg, 03.jpg, 04.jpg), glowing luminous sky-blue by night (01.jpg, 07.jpg)!
+  m.sogoBlue=std(0x2472bc,.36,.06,{emissive:0x2a7cc8,emissiveIntensity:0.06});
+  m.whiteRingBack=regGlow(std(0xfaf8f2,.30,.02,{emissive:0xfff6e0,emissiveIntensity:0.28}),0.28,1.40);
   m.lobbyGlow=regGlow(std(0xfff0d2,.36,.02,{emissive:0xf8cf82,emissiveIntensity:0.86}),0.86,1.90);
-  m.soffitWarm=regGlow(std(0xe8d8be,.48,.10,{emissive:0xffcf78,emissiveIntensity:0.46}),0.46,1.72);
+  // Warm self-illuminated cream-ivory interior mall wall & ceiling material for double-height SE atrium (NEVER turns pitch-black under AO! #38 & #34)
+  m.atriumWall=regGlow(std(0xf6efe2,.42,.04,{emissive:0xffecd0,emissiveIntensity:0.46}),0.46,1.15);
+  m.soffitWarm=regGlow(std(0xf2e4cc,.44,.08,{emissive:0xffdfa6,emissiveIntensity:0.64}),0.64,1.72);
   m.ledStrip=regGlow(std(0xfff4d8,.22,.02,{emissive:0xffdf96,emissiveIntensity:0.82}),0.82,2.30);
   m.redCarpet=shade(std(0x981c24,.92,.01),"red-carpet",`outgoingLight*=.86+.22*hsValue(hkPos.xz*12.);`);
   m.innerDark=shade(std(0x1b1e24,.90,.04),"inner-dark",`outgoingLight*=.86+.2*hsValue(hkPos.xy*3.);`);
@@ -412,8 +458,8 @@ window.cwbSogoMaterials=(S)=>{
     c.fillStyle=g;c.fillRect(0,0,w,h);
   });
   haloTex.colorSpace=T.SRGBColorSpace;
-  m.haloGlow=new T.MeshBasicMaterial({map:haloTex,transparent:true,opacity:0.48,depthWrite:false,side:T.DoubleSide});
-  glows.push([{get emissiveIntensity(){return m.haloGlow.opacity;},set emissiveIntensity(v){m.haloGlow.opacity=v;}},0.48,0.98]);
+  m.haloGlow=new T.MeshBasicMaterial({map:haloTex,transparent:true,opacity:0.32,depthWrite:false,side:T.DoubleSide});
+  glows.push([{get emissiveIntensity(){return m.haloGlow.opacity;},set emissiveIntensity(v){m.haloGlow.opacity=v;}},0.32,0.85]);
 
   const canvasMat=(w,h,paint,{rough=.42,metal=.04,dayGlow=0,nightGlow=0,emissiveColor=0xffffff,transparent=false,alphaTest=0}={})=>{
     const tex=hk.canvas(w,h,paint);
@@ -428,6 +474,19 @@ window.cwbSogoMaterials=(S)=>{
     return mat;
   };
 
+  // 15. Shared HK_PROPS.weather — photo-calibrated rain streaks & micro-weathering on exterior cladding & brushed metal!
+  //     Note: Covered-way/interior darkening is handled automatically by "occlusion": true (never double-darken!).
+  aged(m.alumWhite,"paint",{runs:0.22,broad:0.05,patch:0.01,grain:0.06,foot:0.10,top:0.26,hold:0.45});
+  aged(m.alumDark,"paint",{runs:0.10,broad:0.02,patch:0.0,grain:0.02,foot:0.05,top:0.12,hold:0.40});
+  aged(m.whitePanel,"paint",{runs:0.24,broad:0.06,patch:0.02,grain:0.08,foot:0.12,top:0.18,hold:0.45});
+  aged(m.mosaicBuff,"plaster",{runs:0.10,broad:0.02,patch:0.01,grain:0.04,foot:0.10,top:0.12,hold:0.50});
+  aged(m.westConcrete,"concrete",{runs:0.36,broad:0.08,patch:0.04,foot:0.24,top:0.25,hold:0.60});
+  aged(m.graniteWarm,"stone",{runs:0.12,broad:0.04,foot:0.16,top:0.15,hold:0.50});
+  aged(m.graniteBlack,"stone",{runs:0.08,broad:0.02,foot:0.10,top:0.10,hold:0.45});
+  aged(m.darkMarble,"stone",{runs:0.05,broad:0.02,foot:0.06,top:0.06,hold:0.45});
+  aged(m.roofDeck,"tile",{broad:0.14,top:0.55,hold:0.40});
+  aged(m.roofLight,"paint",{runs:0.22,broad:0.06,top:0.32,hold:0.50});
+
   S.m=m;
   S.street=street;
   S.shade=shade;
@@ -436,8 +495,22 @@ window.cwbSogoMaterials=(S)=>{
   S.HOLD=HOLD;
   S.regGlow=regGlow;
   S.canvasMat=canvasMat;
+  S.finishPost=root=>{
+    rooms.finish(root);
+    aged.finish(root);
+  };
   S.setNight=on=>{
     night.value=on?1:0;
+    rooms.night.value=on?1:0;
+    if(on){
+      m.sogoBlue.color.setHex(0x1ea8ff);
+      m.sogoBlue.emissive.setHex(0x0e94f8);
+      m.sogoBlue.emissiveIntensity=1.45;
+    }else{
+      m.sogoBlue.color.setHex(0x2472bc);
+      m.sogoBlue.emissive.setHex(0x2a7cc8);
+      m.sogoBlue.emissiveIntensity=0.06;
+    }
     for(const [mat,d,n] of glows) mat.emissiveIntensity=on?n:d;
   };
   return S;

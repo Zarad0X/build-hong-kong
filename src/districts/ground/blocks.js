@@ -290,6 +290,7 @@ window.buildStreetBlocks=function(id){
   };
   const g=new T.BufferGeometry(),put=(name,list,size)=>g.setAttribute(name,new T.Float32BufferAttribute(list,size));
   put("position",pos,3);put("normal",nor,3);put("wall",wall,4);put("look",look,4);put("tint",tint,3);put("pane",glass,4);put("said",said,1);g.setIndex(index);
+  for(const list of [pos,nor,wall,look,tint,glass,said,index])list.length=0;   // copied into the mesh; the material would keep these alive
   const o=new T.Mesh(g,m);o.name="street-blocks";o.castShadow=o.receiveShadow=true;root.add(o);root.userData.eye=eye;root.userData.show=t=>{shown.value=t;};
   if(fronts)root.add(window.buildStreetFronts(id,eye,shown));
   return root;

@@ -148,12 +148,12 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
     const tops = [], overhead = [], undersides = new Map(), walls = [], box = new T.Box3();
     let work = 0;
     const meshes = []; root.traverse(o => { if (o.isMesh && o.geometry?.attributes?.position) meshes.push(o); });
-    meshes.forEach(o => {
+    for (const o of meshes) {
       const list = [].concat(o.material);
-      if (list.some(x => x.transparent || x.alphaTest > 0 || x.isMeshBasicMaterial)) return;
+      if (list.some(x => x.transparent || x.alphaTest > 0 || x.isMeshBasicMaterial)) continue;
       const p = o.geometry.attributes.position, index = o.geometry.index, count = index ? index.count : p.count, copies = o.isInstancedMesh ? o.count : 1;
       const mine = list.some(x => materials.has(x));
-      if (count / 3 > 60000 || (work += copies * count / 3) > 1.5e6) return;
+      if (count / 3 > 60000 || (work += copies * count / 3) > 1.5e6) continue;
       const w = new Float32Array(p.count * 3);
       for (let i = 0; i < copies; i++) {
         m.multiplyMatrices(back, o.matrixWorld);
@@ -176,7 +176,7 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
           }
         }
       }
-    });
+    }
     return { tops, overhead, undersides, walls, box };
   }
 
@@ -312,15 +312,15 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
     };
     const clip = (c, l, draw) => { c.save(); c.beginPath(); c.rect(l.ox, l.oy, W, H); c.clip(); draw(l.ox + l.u, l.oy + l.v); c.restore(); };
     // Depth in two bytes, on whole pixels: a blended edge would read as a depth of its own.
-    chart.depth.value = page(.25, c => { c.setTransform(1, 0, 0, 1, 0, 0); drips.forEach(l => {
+    chart.depth.value = page(.25, c => { c.setTransform(1, 0, 0, 1, 0, 0); for (const l of drips) {
       const n = Math.round(65535 * Math.min(1, Math.max(0, l.d))), x = Math.floor((l.ox + l.u - .1 * l.sx) / 4), y = Math.floor((l.oy + l.v) / 4), foot = Math.floor((l.oy + H) / 4);
       c.fillStyle = `rgb(${n >> 8},${n & 255},0)`;
       const left = Math.max(x, Math.ceil(l.ox / 4)), right = Math.min(Math.ceil((l.ox + l.u + l.w + .1 * l.sx) / 4), Math.floor((l.ox + W) / 4));
       c.fillRect(left, y, Math.max(1, right - left), Math.min(Math.ceil(4 * l.sy / 4), foot - y));
-    }); }, T.NearestFilter);
+    } }, T.NearestFilter);
     chart.runs.value = page(1, c => {
       c.globalCompositeOperation = "lighter";
-      drips.forEach(l => clip(c, l, (x, y) => {
+      for (const l of drips) clip(c, l, (x, y) => {
         c.globalAlpha = .8; c.drawImage(shade, x, y, l.w, .55 * l.sy);
         const drop = (at, strength, broad = 1) => {
           const w = (.09 + .34 * r() * r()) * broad * l.sx, h = (.4 + 3.4 * r() * r() * r()) * Math.min(1.2, .6 + l.short) * l.sy;
@@ -335,7 +335,7 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
           at += stretch;
         }
         if (l.long < 4) { drop(.02, 1); drop(.98, 1); }
-      }));
+      });
     }, T.LinearFilter);
     // As properties of the material, so that the viewer frees them with it.
     for (const m of materials) { m.weatherRuns = chart.runs.value; m.weatherDepth = chart.depth.value; }

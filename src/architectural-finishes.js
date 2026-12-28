@@ -1,3 +1,15 @@
+// Once a picture is on the graphics card, app.js empties the canvas it was painted on: a district holds a gigabyte of
+// them. Not those of a page-wide pool, which the next model may need again: whatever goes into one is noted here.
+window.HK_KEPT=(()=>{
+  const sources=new WeakSet();
+  const keep=(value,deep=2)=>{
+    if(value?.isTexture)sources.add(value.source);
+    else if(value?.isMaterial){for(const key in value)if(value[key]?.isTexture)sources.add(value[key].source);const look=window.HK_LOOK.of(value);for(const set of [look?.fixed,look?.uniforms])for(const key in set)keep(set[key].value,0);}
+    else if(value&&deep&&!value.isBufferGeometry&&(Array.isArray(value)||value.constructor===Object||value instanceof Map))for(const one of value instanceof Map?value.values():Object.values(value))keep(one,deep-1);
+    return value;
+  };
+  return {keep,has:texture=>sources.has(texture.source)};
+})();
 // What a shader of our own depends on, so that map-batching.js can tell which materials are alike and draw them as
 // one: its key and its inputs. `fixed` never change once the model stands; of the others it matters which object it is.
 // Whoever puts a layer over a shader takes `under=HK_LOOK.of(material)` before, and gives it to `set` after.
@@ -79,7 +91,7 @@ window.makeHKFinishes=function(root,detail){
   function glass(name,material,amount=.55,height=100,pitch=1.55){
     surfaces[name]=material;
     // The distant model reflects too. Without a sky to mirror, dark glazing reads as a black hole.
-    const skyline=window.HK_SKYLINE??=canvas(1536,512,city);
+    const skyline=window.HK_SKYLINE??=window.HK_KEPT.keep(canvas(1536,512,city));
     shader(material,"hk-glass-v2",`
       vec3 n=inverseTransformDirection(normal,viewMatrix);
       vec3 incident=isOrthographic?-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(hkWorld-(hkAtlas?hkEye:cameraPosition));

@@ -10,6 +10,7 @@
 // - The viewer model has no holes in its ground and no parts in the air (tools/site.mjs).
 // - A revised model has a current visual review, and its spatial checks hold (tools/quality.mjs).
 // - A revised model has a method plan, and its Blender parts are in both close models (tools/hybrid.mjs).
+// - A picture that more than one model uses is noted in HK_KEPT: the map empties the others once they are on the card.
 // - Every map-tier script must be needed by the distant model. A script only the close models
 //   use (an interior, a statue, a large table of data) belongs in close/, where a visitor who
 //   never comes near does not download it.
@@ -40,6 +41,21 @@ const detailBaseline=await readDetailBaseline(),siteBaseline=await readSiteBasel
 
 const finite=({box})=>!box.isEmpty()&&[...box.min.toArray(),...box.max.toArray()].every(Number.isFinite);
 const same=(a,b)=>a.vertices===b.vertices&&a.meshes===b.meshes;
+// The pictures of a model, its shaders' own included.
+export function picturesOf(ctx,model){
+  const found=new Map();
+  model.traverse(part=>{for(const material of part.material?[].concat(part.material):[]){
+    const look=ctx.HK_LOOK.of(material);
+    for(const value of [...Object.values(material),...[look?.fixed,look?.uniforms].flatMap(set=>Object.values(set??{}).map(one=>one.value))])
+      if(value?.isTexture&&value.image)found.set(value.source,{picture:value,name:material.name||part.name||"unnamed"});
+  }});
+  return found;
+}
+export function sharedUnkept(ctx,models){
+  const seen=new Set(),bad=new Set();
+  for(const model of models)for(const [source,{picture,name}] of picturesOf(ctx,model)){if(seen.has(source)&&!ctx.HK_KEPT.has(picture))bad.add(name);seen.add(source);}
+  return [...bad];
+}
 
 
 export function checkLandmarks(shard){
@@ -50,7 +66,7 @@ export function checkLandmarks(shard){
       const loader=ctx.HK_LOADER;
       await loader.load(place.id,"map");
       if(place.scripts.close.length) assert(!loader.ready(place.id,"close"),"the close scripts were fetched with the map model");
-      const distant=measure(ctx,ctx.buildHongKongLandmark(place.id,"map"));
+      const first=ctx.buildHongKongLandmark(place.id,"map"),distant=measure(ctx,first);
       assert(finite(distant),"the distant model is empty or has non-finite bounds");
 
       // A map-tier script the distant model can do without belongs in close/. Each is checked in a
@@ -77,6 +93,8 @@ export function checkLandmarks(shard){
       // Building them is most of the work, so every check below looks at the same two models.
       const models=["mapExterior",undefined].map(detail=>ctx.buildHongKongLandmark(place.id,detail)),viewer=models[1];
       for(const [i,name] of ["mapExterior","viewer"].entries()) assert(finite(measure(ctx,models[i])),`the ${name} model is empty or has non-finite bounds`);
+      const shared=sharedUnkept(ctx,[first,...models,ctx.buildHongKongLandmark(place.id,"mapExterior")]);
+      assert.deepEqual(shared,[],`${shared.join(", ")}: a picture kept for the next model must come from window.HK_PROPS or go through window.HK_KEPT.keep(); the map empties its canvas otherwise`);
       for(const line of closeWarnings(place.id,closeCost(ctx,place,models))) t.diagnostic(line);
       // Triangles go to forms people see, not to tiny parts (tools/detail.mjs, docs/realism.md).
       const {problems:waste,warnings}=detailProblems(place.id,analyse(ctx,viewer),detailBaseline);

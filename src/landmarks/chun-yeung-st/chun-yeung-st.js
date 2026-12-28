@@ -113,7 +113,7 @@ window.buildChunYeungSt=detail=>{
   // 1. EXACT OSM TRAMWAY TRACK CURVE (1,067 mm gauge, extended cleanly along Tong Shui Rd!)
   // ============================================================================
   const tramPath=[
-    [3.58,-44.5],[3.58,-34.0],[3.58,-22.0],[3.58,-10.0],[3.58,2.0],[3.58,14.0],[3.58,23.30],
+    [3.58,-41.5],[3.58,-34.0],[3.58,-22.0],[3.58,-10.0],[3.58,2.0],[3.58,14.0],[3.58,23.30],
     [3.46,24.55],[3.22,25.85],[2.78,27.25],[2.20,28.65],[1.42,30.15],
     [0.45,31.55],[-0.62,32.90],[-1.85,34.18],[-3.25,35.32],[-4.82,36.28],
     [-6.55,37.08],[-8.38,37.62],[-10.25,37.88],[-16.0,37.89],[-24.0,37.89],[-35.8,37.89]
@@ -137,11 +137,11 @@ window.buildChunYeungSt=detail=>{
 
   const trackPts=far?tramPath.slice(1,-1):tramPath;
   if(far) addPolylineRibbon(ground,tramBed,trackPts,0,1.94,0.008,0.016);
-  addPolylineRibbon(ground,railSteel,trackPts,-HALF_G,0.068,0.022,0.020);
-  addPolylineRibbon(ground,railSteel,trackPts, HALF_G,0.068,0.022,0.020);
+  addPolylineRibbon(ground,railSteel,trackPts,-HALF_G,0.068,0.026,0.020);
+  addPolylineRibbon(ground,railSteel,trackPts, HALF_G,0.068,0.026,0.020);
   if(!far){
-    addPolylineRibbon(ground,darkSteel,trackPts,-HALF_G+0.044,0.026,0.018,0.012);
-    addPolylineRibbon(ground,darkSteel,trackPts, HALF_G-0.044,0.026,0.018,0.012);
+    addPolylineRibbon(ground,darkSteel,trackPts,-HALF_G+0.044,0.026,0.022,0.014);
+    addPolylineRibbon(ground,darkSteel,trackPts, HALF_G-0.044,0.026,0.022,0.014);
   }
   // Overhead catenary contact wire (y = 5.65 m) directly above tram rail centerline
   for(let i=0;i<trackPts.length-1;i++){
@@ -181,12 +181,13 @@ window.buildChunYeungSt=detail=>{
     const dep=info.dep||3.30,openH=info.openH||3.18,pierW=info.pierW??0.36;
     const clearW=bayW-pierW;
     // Recessed wet-market tiled floor & interior ceiling strictly inside [-dep, 0]
-    e.panel(ground,shopFloor,uCenter,0.14,-dep/2,bayW,0.16,dep+0.20);
-    e.panel(body,shopDark,uCenter,openH+0.14,-dep/2,bayW,0.24,dep);
-    e.panel(body,shopDark,uCenter,gfH/2,-dep-0.14,bayW,gfH,0.28);
+    e.panel(ground,shopFloor,uCenter,0.14,-dep/2,clearW,0.16,dep+0.16);
+    e.panel(body,shopDark,uCenter,openH+0.14,-dep/2,clearW,0.24,dep-0.06);
+    e.panel(body,shopDark,uCenter,gfH/2,-dep-0.14,clearW,gfH-0.04,0.22);
     if(pierW>0.05){
+      const hw=pierW*0.46;
       for(const s of [-1,1]){
-        e.panel(body,info.pierMat||mingWall,uCenter+s*(bayW/2),gfH/2,-dep/2,pierW,gfH,dep);
+        e.panel(body,info.pierMat||mingWall,uCenter+s*(bayW/2-hw/2-0.015),gfH/2,-dep/2,hw,gfH-0.04,dep-0.04);
       }
     }
     e.panel(body,info.pierMat||mingWall,uCenter,(openH+gfH)/2,-0.16,bayW,gfH-openH,0.34);
@@ -239,23 +240,23 @@ window.buildChunYeungSt=detail=>{
       const uc=u0+(i+0.5)*bw;
       const mode=(seed+i)%3;
       if(mode===0){
-        // Recessed rolled-steel back-street shop shutter
-        e.panel(body,darkSteel,uc,1.52,0.03,Math.min(2.6,bw*0.64),2.45,0.07);
-        e.panel(body,shutterGrey,uc,1.48,0.05,Math.min(2.44,bw*0.60),2.30,0.06);
-        e.panel(body,darkSteel,uc,2.78,0.08,Math.min(2.65,bw*0.66),0.22,0.14);
+        // Recessed rolled-steel back-street shop shutter (clear > 0.03 m step between frame and shutter: zero flicker!)
+        e.panel(body,darkSteel,uc,1.52,0.03,Math.min(2.6,bw*0.64),2.45,0.06);
+        e.panel(body,shutterGrey,uc,1.48,0.068,Math.min(2.44,bw*0.60),2.30,0.06);
+        e.panel(body,darkSteel,uc,2.78,0.09,Math.min(2.65,bw*0.66),0.22,0.14);
       }else if(mode===1){
         // Twin metal back-alley service doors + high louvered vent grille
-        e.panel(body,darkSteel,uc-0.55,1.32,0.04,1.02,2.14,0.07);
-        e.panel(body,shutterGrey,uc-0.55,1.32,0.06,0.92,2.04,0.05);
-        e.panel(body,darkSteel,uc+0.78,2.62,0.04,1.15,0.72,0.07);
+        e.panel(body,darkSteel,uc-0.55,1.32,0.03,1.02,2.14,0.06);
+        e.panel(body,shutterGrey,uc-0.55,1.32,0.068,0.92,2.04,0.06);
+        e.panel(body,darkSteel,uc+0.78,2.62,0.035,1.15,0.72,0.06);
         if(!far){
-          for(let k=0;k<4;k++) e.panel(body,galvSteel,uc+0.78,2.38+k*0.16,0.08,1.05,0.04,0.04);
+          for(let k=0;k<4;k++) e.panel(body,galvSteel,uc+0.78,2.38+k*0.16,0.09,1.05,0.04,0.04);
         }
       }else{
         // Wide dark louvered plant/transformer room grille
-        e.panel(body,darkSteel,uc,1.95,0.04,Math.min(2.2,bw*0.56),1.65,0.07);
+        e.panel(body,darkSteel,uc,1.95,0.035,Math.min(2.2,bw*0.56),1.65,0.06);
         if(!far){
-          for(let k=0;k<7;k++) e.panel(body,galvSteel,uc,1.25+k*0.23,0.08,Math.min(2.08,bw*0.52),0.045,0.05);
+          for(let k=0;k<7;k++) e.panel(body,galvSteel,uc,1.25+k*0.23,0.09,Math.min(2.08,bw*0.52),0.045,0.04);
         }
       }
     }
@@ -271,11 +272,12 @@ window.buildChunYeungSt=detail=>{
     const isDense=Boolean(opts.dense);
     const recess=opts.recess??0.0;
 
-    e.panel(body,trimMat,(u0+u1)/2,yBot+0.08,ledgeProj/2+0.02,span+0.08,0.16,ledgeProj+0.12);
+    e.panel(body,trimMat,(u0+u1)/2,yBot+0.08,ledgeProj/2+0.02,span-0.06,0.16,ledgeProj+0.12);
     if(finProj>0.05){
       for(let i=0;i<=nBays;i++){
-        const uf=u0+i*bw;
-        e.panel(body,wallMat,uf,yBot+flH/2,finProj/2,0.28,flH,finProj+0.08);
+        // Inset boundary fins slightly inward so adjacent differently-coloured building bays never coplanar-overlap!
+        const uf=i===0?(u0+0.16):(i===nBays?(u1-0.16):(u0+i*bw));
+        e.panel(body,wallMat,uf,yBot+flH/2,finProj/2,0.26,flH-0.02,finProj+0.08);
       }
     }
     for(let i=0;i<nBays;i++){
@@ -291,7 +293,7 @@ window.buildChunYeungSt=detail=>{
       if(opts.eyebrow&&!far){
         e.panel(body,trimMat,uc,yWin+winH+0.06,recess+0.20,winW+0.22,0.09,0.34);
       }
-      addWindow(e,uc,yWin,winW,winH,recess+0.02,{kind:"tenement",seed:seed0+i*13+Math.round(yBot*3)});
+      addWindow(e,uc,yWin,winW,winH,recess+0.04,{kind:"tenement",seed:seed0+i*13+Math.round(yBot*3)});
 
       if(!far){
         // Protruding 3D galvanized metal window cages (花籠) — dense per 13.jpg & 29.jpg!
@@ -356,14 +358,14 @@ window.buildChunYeungSt=detail=>{
       const uc=u0+(i+0.5)*bw;
       const winW=Math.min(1.55,bw*0.48),winH=1.28,yWin=yBot+0.92;
       e.panel(body,trimMat,uc,yWin-0.04,0.07,winW+0.14,0.08,0.15);
-      addWindow(e,uc,yWin,winW,winH,0.025,{kind:"rear",seed:seed0+i*17+Math.round(yBot)});
+      addWindow(e,uc,yWin,winW,winH,0.04,{kind:"rear",seed:seed0+i*17+Math.round(yBot)});
     }
   }
 
   function buildRoof(x0,x1,z0,z1,topY,wallMat,trimMat,opts={}){
     const cx=(x0+x1)/2,cz=(z0+z1)/2,w=x1-x0,d=z1-z0;
     const pH=opts.parapet||1.05,pT=0.28;
-    box(roof,roofDeck,cx,topY-0.06,cz,w-0.1,0.16,d-0.1);
+    box(roof,roofDeck,cx,topY+0.02,cz,w-0.1,0.16,d-0.1);
     box(roof,wallMat,cx,topY+pH/2,z0+pT/2,w,pH,pT);
     box(roof,wallMat,cx,topY+pH/2,z1-pT/2,w,pH,pT);
     box(roof,wallMat,x0+pT/2,topY+pH/2,cz,pT,pH,d);
@@ -430,8 +432,8 @@ window.buildChunYeungSt=detail=>{
     buildOuterGroundAlley(rGfEdge,-span/2,span/2,gfH,seed);
     for(let fl=1;fl<floors;fl++){
       const yb=gfH+(fl-1)*flH,yt=yb+flH;
-      buildTenementFloor(fEdgeW,-(lwZ0-z0)/2,(lwZ0-z0)/2,yb,yt,mingWall,mingTrim,{bays:2,seed:seed+fl*3,dense:true,eyebrow:true,finProj:0.34,ledgeProj:0.30});
-      buildTenementFloor(fEdgeE,-(z1-lwZ1)/2,(z1-lwZ1)/2,yb,yt,mingWall,mingTrim,{bays:2,seed:seed+fl*3+7,dense:true,eyebrow:true,finProj:0.34,ledgeProj:0.30});
+      buildTenementFloor(fEdgeW,-(lwZ0-z0)/2,(lwZ0-z0)/2,yb,yt,mingWall,mingTrim,{bays:2,seed:seed+fl*3,dense:true,eyebrow:true,finProj:0.36,ledgeProj:0.24});
+      buildTenementFloor(fEdgeE,-(z1-lwZ1)/2,(z1-lwZ1)/2,yb,yt,mingWall,mingTrim,{bays:2,seed:seed+fl*3+7,dense:true,eyebrow:true,finProj:0.36,ledgeProj:0.24});
       buildRearFloor(rEdge,-4.1,4.1,yb,yt,mingTrim,{bays:3,seed:seed+fl*5});
     }
     if(!far){
@@ -527,36 +529,36 @@ window.buildChunYeungSt=detail=>{
       beam(body,firePipeRed,[7.12,3.76,z0+0.25],[7.12,3.76,z1-0.25],0.056);
     }
 
-    // UNIFIED 17-STOREY FRONT CANTILEVERED BLOCK (x = 6.55 .. 16.40) + REAR WINGS TO xB = 23.90 (ZERO 5F setback tower, Finding #8!)
+    // UNIFIED 17-STOREY FRONT CANTILEVERED BLOCK (x = 6.55 .. 16.40) + REAR WINGS TO xB = 23.90 (ZERO 5F setback tower, ZERO coplanar overlap!)
     const segs=[
       [z0,-2.8,yenBeige],
       [-2.8,7.4,yenMint],
       [7.4,17.2,yenRose],
       [17.2,26.8,yenBeige],
-      [26.8,z1,yenMint]
+      [26.8,z1-0.06,yenMint]
     ];
     for(let si=0;si<segs.length;si++){
       const [sz0,sz1,wm]=segs[si];
-      box(body,wm,(xRec+16.40)/2,(gfH+topY)/2,(sz0+sz1)/2,16.40-xRec,topY-gfH,sz1-sz0);
+      box(body,wm,(xRec+16.40)/2,(gfH+topY)/2,(sz0+sz1)/2,16.40-xRec,topY-gfH,sz1-sz0-0.04);
       const se=edge([xRec,sz0],[xRec,sz1]); // outward -X (cantilevered verandah face!)
       const sw=sz1-sz0,nb=Math.max(3,Math.round(sw/3.30));
       for(let fl=1;fl<floors;fl++){
         const yb=gfH+(fl-1)*flH;
         const floorMat=(si===4&&fl%5===2)?yenRose:((si===2&&fl%4===1)?yenBeige:wm);
-        buildTenementFloor(se,-sw/2,sw/2,yb,yb+flH,floorMat,mingTrim,{bays:nb,seed:300+si*41+fl*7,dense:true,finProj:0.38,ledgeProj:0.32});
+        buildTenementFloor(se,-sw/2,sw/2,yb,yb+flH,floorMat,mingTrim,{bays:nb,seed:300+si*41+fl*7,dense:true,finProj:0.38,ledgeProj:0.26});
       }
       if(!far&&si>0) pipeSpecs.push([xRec-0.22,gfH+0.4,topY-0.4,sz0,0.065]);
     }
 
     // Articulated ground-floor rear alley directly on the TRUE outer rear wall x = xB (23.90) spanning z0..z1 (fixes 347° blank wall & 32° louver clearance!)
     buildOuterGroundAlley(edge([xB,z1],[xB,z0]),-span/2,span/2,gfH,415);
-    // Rear wings carrying full unified 17F roof height with 2 real rear lightwells
+    // Rear wings carrying full unified 17F roof height with 2 real rear lightwells (start cleanly at x=16.44, stop before east cladding z=36.06!)
     for(const [wz0,wz1,wx1,wm] of [
       [-12.75,3.42,23.20,yenBeige],
       [8.43,16.65,21.40,yenMint],
-      [21.52,36.15,xB,yenSalmon]
+      [21.52,36.04,xB,yenSalmon]
     ]){
-      box(body,wm,(16.30+wx1)/2,(gfH+topY)/2,(wz0+wz1)/2,wx1-16.30,topY-gfH,wz1-wz0);
+      box(body,wm,(16.44+wx1)/2,(gfH+topY)/2,(wz0+wz1)/2,wx1-16.44,topY-gfH,wz1-wz0);
       const rEdge=edge([wx1,wz1],[wx1,wz0]); // outward +X
       const rw=wz1-wz0;
       for(let fl=1;fl<floors;fl++){
@@ -571,17 +573,17 @@ window.buildChunYeungSt=detail=>{
     }
 
     // EAST TONG SHUI ROAD FACADE of 仁德大廈 (z = +36.15 m, unified 17F flat-topped silhouette calibrated to 07.jpg!)
-    // Wide salmon-peach left/center block (x = 6.55..17.60) + broad right-hand mint/pink tile wing (x = 17.60..23.90)!
-    box(body,yenSalmon,(xRec+17.60)/2,(gfH+topY)/2,34.72,17.60-xRec,topY-gfH,2.86);
-    box(body,yenMint,(17.60+xB)/2,(gfH+topY)/2,34.86,xB-17.60,topY-gfH,3.14);
-    const eastMainEdge=edge([xRec,z1],[17.60,z1]);        // outward +Z
-    const eastWingEdge=edge([17.60,z1+0.28],[xB,z1+0.28]); // projecting broad NE wing outward +Z (07.jpg!)
+    // Non-overlapping exterior east facade skin: salmon-peach main block (x=6.55..17.56, z=36.08..36.22) + projecting mint/pink NE wing (x=17.60..23.90, z=36.08..36.44)!
+    box(body,yenSalmon,(xRec+17.56)/2,(gfH+topY)/2,36.15,17.56-xRec,topY-gfH,0.14);
+    box(body,yenMint,(17.60+xB)/2,(gfH+topY)/2,36.26,xB-17.60,topY-gfH,0.36);
+    const eastMainEdge=edge([xRec,z1+0.07],[17.56,z1+0.07]); // outward +Z
+    const eastWingEdge=edge([17.60,z1+0.29],[xB,z1+0.29]);   // projecting broad NE wing outward +Z (07.jpg!)
     for(let fl=1;fl<floors;fl++){
       const yb=gfH+(fl-1)*flH;
-      buildTenementFloor(eastMainEdge,-5.52,5.52,yb,yb+flH,yenSalmon,mingTrim,{bays:4,seed:510+fl*3,dense:true,finProj:0.26,ledgeProj:0.24});
+      buildTenementFloor(eastMainEdge,-5.48,5.48,yb,yb+flH,yenSalmon,mingTrim,{bays:4,seed:510+fl*3,dense:true,finProj:0.28,ledgeProj:0.20});
       // Broad pale mint-green & dusty-pink horizontal tile zones on right NE wing matching 07.jpg!
       const wingMat=(fl<=3||(fl>=7&&fl<=9)||fl>=14)?yenMint:((fl===4||fl===5||fl===10||fl===11)?yenRose:yenBeige);
-      buildTenementFloor(eastWingEdge,-3.15,3.15,yb,yb+flH,wingMat,mingTrim,{bays:2,seed:550+fl*5,dense:false,finProj:0.22,ledgeProj:0.26});
+      buildTenementFloor(eastWingEdge,-3.12,3.12,yb,yb+flH,wingMat,mingTrim,{bays:2,seed:550+fl*5,dense:false,finProj:0.26,ledgeProj:0.18});
     }
     // Dense vertical dark cast-iron plumbing/soil pipe clusters climbing the salmon-peach east facade (07.jpg!)
     if(!far){
@@ -768,7 +770,7 @@ window.buildChunYeungSt=detail=>{
     // 2/F open white pergola beam + terracotta terrace parapet
     box(body,gloryTrim,xF+0.34,11.35,(z0+z1)/2,0.78,0.46,span+0.24);
     box(body,gloryPeach,xF-0.08,9.08,(z0+z1)/2,0.92,0.96,span-0.3);
-    box(body,planterSoil,xF-0.65,9.52,(z0+z1)/2,1.10,0.12,span-1.4);
+    box(body,planterSoil,xF-0.96,9.46,(z0+z1)/2,0.82,0.10,span-1.4);
     if(!far){
       for(let k=0;k<5;k++) acSpecs.push({e:fEdge,u:3.4+k*1.12,y:5.18,t:0.28});
     }
@@ -871,7 +873,7 @@ window.buildChunYeungSt=detail=>{
     for(const u of [-6.0,-2.6,0.8,4.2]){
       addWindow(fullTsEdge,u,4.62,0.92,0.88,0.03,{kind:"rear",seed:961+Math.round(u*10)});
     }
-    box(roof,roofDeck,(xF+xSet)/2,podH+0.02,(z0+z1)/2,Math.abs(xSet-xF),0.14,span);
+    box(roof,roofDeck,(xF+xSet)/2,podH+0.05,(z0+z1)/2,Math.abs(xSet-xF),0.14,span);
     if(far) box(body,mapShrub,xF-1.2,podH+0.58,28.2,1.4,1.0,8.5);
 
     // 25F ARTICULATED TOWER: aged warm cream concrete with horizontal dusty-pink bands every 3 floors (20.jpg, 22.jpg!)
@@ -911,7 +913,7 @@ window.buildChunYeungSt=detail=>{
   // ============================================================================
   {
     const shZ=40.85,shX0=-34.8,shX1=-10.2,shLen=shX1-shX0,shCx=(shX0+shX1)/2;
-    box(ground,walkConc,shCx,0.10,shZ+0.3,shLen+1.8,0.20,4.20);
+    box(ground,walkConc,shCx,0.08,shZ+0.48,shLen+1.8,0.16,3.84);
     box(ground,kerbGrey,shCx,0.11,39.18,shLen+1.8,0.22,0.22);
 
     // 2025 Refurbished White Steel Flat-Roofed Platform Canopy with exposed underside I-beam ribs & bolted gussets (12.jpg! Finding #16 & #20)
@@ -959,8 +961,8 @@ window.buildChunYeungSt=detail=>{
       for(let k=0;k<6;k++) box(body,regSlat,-31.88,1.46+k*0.18,42.98,0.05,0.044,1.44);
       // Brushed stainless steel service door + frame + lever handle on RIGHT side of SOUTH face (z = 44.32, 12.jpg!)
       box(body,darkSteel,-31.82,1.24,44.32,0.06,2.14,0.92);
-      box(body,galvSteel,-31.84,1.24,44.32,0.04,2.04,0.84);
-      box(body,darkSteel,-31.88,1.14,44.02,0.05,0.04,0.16);        // Stainless door lever handle
+      box(body,galvSteel,-31.86,1.24,44.32,0.04,2.04,0.84);
+      box(body,darkSteel,-31.90,1.14,44.02,0.05,0.04,0.16);        // Stainless door lever handle
       // Small wall-mounted CCTV dome camera & white junction box on SOUTH facade (12.jpg!)
       tube(body,darkSteel,-31.84,2.78,42.38,0.09,0.08,0.09,10);
       box(body,canopyWhite,-31.84,2.62,43.88,0.06,0.12,0.12);

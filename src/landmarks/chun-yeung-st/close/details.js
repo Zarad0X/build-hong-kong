@@ -8,8 +8,11 @@ window.chunYeungDetails=(kit,ctx)=>{
   const {T,hk,pi,mat,metal,box,tube,beam,body,base,ground}=kit;
   const {
     tramGreen,tramCream,tramTeak,tramSteel,railSteel,wireSteel,
-    mingTrim,darkConcrete,darkSteel,galvSteel,shutterGrey,shopDark,blackGranite,
-    tarmac,tramBed,walkConc,kerbGrey,yellowPaint,whitePaint,
+    mingWall,mingTrim,yenMint,yenBeige,yenRose,yenSalmon,
+    pinkTong,s1Slate,m1Ochre,m1MintCap,m1Grey,towerWhite,s3Spandrel,
+    gloryPeach,gloryTrim,cornerGrey,cornerPink,darkConcrete,
+    flyoverWall,roofDeck,roofPent,darkSteel,galvSteel,shutterGrey,shopDark,blackGranite,
+    tarmac,tramBed,walkConc,kerbGrey,laneConc,yellowPaint,whitePaint,
     canopyWhite,warmShop,butcherGlow,fluoroTube,tramGlow,lampRed,
     awningMats,umbrellaMats,tramPath,TRAM_X,TRAM_Z,
     northShopSpecs,southShopSpecs,cornerShopSpecs,signSpecs,nightWindows,atlas
@@ -113,55 +116,46 @@ window.chunYeungDetails=(kit,ctx)=>{
   `);
 
   // ============================================================================
-  // 3. ALPHA-FEATHERED & DUSK-BLENDED ROADS, GROOVED PALE CONCRETE TRAMBED,
-  //    DARK ASPHALT, TWO-TONE HERRINGBONE TERMINUS & RED-BRICK KING'S RD CORNER (Findings #16, #18, #22!)
+  // 3. OPAQUE CORE ROADS, GROOVED PALE CONCRETE TRAMBED, SIDEWALKS, BACK ALLEYS,
+  //    TWO-TONE HERRINGBONE TERMINUS & RED-BRICK KING'S RD CORNER (0 holes / 0% bare foot!)
+  //    Outer site perimeter fades smoothly outward via official HK_PROPS.roadside.fade()!
   // ============================================================================
   {
-    const xLo=atlas?-37.5:-45.0, xLoIn=atlas?-32.5:-37.0;
-    const xHi=atlas?28.5:31.0,   xHiIn=atlas?23.5:24.5;
-    const zLo=atlas?-44.5:-53.5, zLoIn=atlas?-39.5:-42.5;
-    const zHi=atlas?54.0:56.0,   zHiIn=atlas?49.5:51.5;
-
-    const EDGE=`float hkNoise(vec2 p);
+    const GRAIN=`float hkNoise(vec2 p);
     float cyG(vec2 p){
       vec2 i=floor(p),a=fract(p);a=a*a*(3.-2.*a);
       return mix(mix(hkNoise(i),hkNoise(i+vec2(1.,0.)),a.x),
                  mix(hkNoise(i+vec2(0.,1.)),hkNoise(i+vec2(1.,1.)),a.x),a.y)-.5;
-    }
-    float cyEdge(vec3 p){
-      float ax=smoothstep((${xLo.toFixed(1)}),(${xLoIn.toFixed(1)}),p.x)*(1.-smoothstep((${xHiIn.toFixed(1)}),(${xHi.toFixed(1)}),p.x));
-      float az=smoothstep((${zLo.toFixed(1)}),(${zLoIn.toFixed(1)}),p.z)*(1.-smoothstep((${zHiIn.toFixed(1)}),(${zHi.toFixed(1)}),p.z));
-      return ax*az;
     }`;
-    const DUSK=atlas?`
-      float cyFade=1.-cyEdge(hkPos);
-      outgoingLight=mix(outgoingLight,vec3(.014,.032,.041),smoothstep(0.,.62,cyFade)*.98);
-    `:"";
 
-    const makeFadeMat=(hex,rough,key,bodyGlsl)=>{
-      const m=new T.MeshStandardMaterial({color:hex,roughness:rough,metalness:0.01,transparent:true,depthWrite:false});
-      hk.shader(m,"cy-fade-"+key+(atlas?"-m":"-v"),bodyGlsl+DUSK+"diffuseColor.a*=cyEdge(hkPos);",{},EDGE);
+    const makeGroundMat=(hex,rough,key,bodyGlsl,extra={})=>{
+      const m=new T.MeshStandardMaterial({color:hex,roughness:rough,metalness:0.01,...extra});
+      hk.shader(m,"cy-solid-"+key,bodyGlsl,{},GRAIN);
       return m;
     };
 
-    // Darker worn damp market asphalt clearly distinct from pale concrete tramway trackbed (13/16.jpg! Finding #22)
-    const roadFade=makeFadeMat(0x373a3f,0.95,"asphalt-r2",`
+    // Darker worn damp market asphalt clearly distinct from pale concrete tramway trackbed (OPAQUE core!)
+    const roadSolid=makeGroundMat(0x373a3f,0.95,"asphalt-r4",`
       vec2 q=hkPos.xz;
       float agg=cyG(q*38.)*.18+cyG(q*2.6)*.12+cyG(q*.55)*.10;
       float damp=smoothstep(.08,.56,cyG(q*.75))*.20;
       float track=exp(-pow(abs(q.x+.8)*1.1,2.))*.11;
       outgoingLight*=.94+agg-damp-track;
     `);
-    // Pale-grey grooved concrete tramway trackbed with transverse expansion joints & rail grease (13/16.jpg!)
-    const bedFade=makeFadeMat(0x8e908c,0.90,"trambed-r2",`
+    // Warm pale weathered concrete tramway trackbed with transverse expansion joints, tire/oil wear & patch variation (13/16.jpg!)
+    const bedSolid=makeGroundMat(0xa8a193,0.91,"trambed-r4",`
       vec2 q=hkPos.xz;
+      float lum0=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
       float groove=sin((q.x*64.+q.y*12.))*.045;
-      float brushed=cyG(vec2(q.x*18.,q.y*3.4))*.12+cyG(q*30.)*.09;
+      float brushed=cyG(vec2(q.x*18.,q.y*3.4))*.13+cyG(q*30.)*.09;
+      float blotch=cyG(q*.55)*.30+cyG(q*1.65)*.18;
       float joint=1.-smoothstep(.008,.026,abs(fract((q.y+q.x*.3)/4.2)-.5)*4.2);
-      float oil=exp(-pow(abs(q.x-3.58)*2.2,2.))*.13;
-      outgoingLight*=.99+groove+brushed-oil-joint*.18;
-    `);
-    const walkFade=makeFadeMat(0x86847e,0.92,"walk-r2",`
+      float oil=exp(-pow(abs(q.x-3.58)*2.0,2.))*.16;
+      vec3 baseCol=mix(vec3(.35,.32,.28),vec3(.48,.45,.40),clamp(.54+blotch,0.,1.));
+      baseCol*=1.+groove+brushed-oil-joint*.20;
+      outgoingLight=mix(outgoingLight,baseCol*lum0,.80);
+    `,{polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+    const walkSolid=makeGroundMat(0x86847e,0.92,"walk-r4",`
       vec2 q=hkPos.xz;
       vec2 g=q/.60;vec2 d=min(fract(g),1.-fract(g))*.60;
       float seam=1.-smoothstep(.005,.015,min(d.x,d.y));
@@ -169,7 +163,7 @@ window.chunYeungDetails=(kit,ctx)=>{
       float grime=smoothstep(.20,.72,.5+cyG(q*1.4))*.20;
       outgoingLight*=1.+vary-seam*.24-grime;
     `);
-    const laneFade=makeFadeMat(0x646769,0.93,"lane-r2",`
+    const laneSolid=makeGroundMat(0x4a4d52,0.93,"lane-r4",`
       vec2 q=hkPos.xz;
       float agg=cyG(q*18.)*.14+cyG(q*1.8)*.10;
       outgoingLight*=.95+agg;
@@ -200,44 +194,45 @@ window.chunYeungDetails=(kit,ctx)=>{
       outgoingLight*=1.+v-grout*.28;
     `,{},`float hkNoise(vec2 p);`);
 
-    const putSheet=(m,x0,x1,z0,z1,y,isExt=false,order=-0.1)=>{
+    const putSheet=(m,x0,x1,z0,z1,y,isExt=false)=>{
       const o=new T.Mesh(new T.PlaneGeometry(x1-x0,z1-z0).rotateX(-pi/2),m);
       o.position.set((x0+x1)/2,y,(z0+z1)/2);
       o.receiveShadow=true;
-      o.renderOrder=order;
       if(isExt) o.name="studio_only_road_extension";
       ground.add(o);
       return o;
     };
 
-    putSheet(roadFade,-4.95,5.65,zLo,36.2,0.0,true,-0.25);
-    putSheet(roadFade,xLo,xHi,35.8,zHi,0.0,true,-0.25);
-    putSheet(laneFade,8.0,25.0,-40.5,36.5,0.0,false,-0.30);
-    putSheet(laneFade,-24.0,-6.6,-40.5,35.0,0.0,false,-0.30);
+    // Non-overlapping OPAQUE street & back-alley ground covering 100% of interior road & >=1.4 m past every outer wall!
+    putSheet(roadSolid,-4.95,5.65,-41.6,36.2,0.0,false);          // Chun Yeung Street carriageway
+    putSheet(roadSolid,-37.0,25.4,36.2,52.4,0.0,false);           // Tong Shui Road carriageway & flyover base
+    putSheet(laneSolid,5.65,25.4,-41.6,36.2,0.0,false);           // North block footprint + Java Rd rear alley
+    putSheet(laneSolid,-24.6,-4.95,-41.6,36.2,0.0,false);         // South block footprint + Marble Rd rear alley
+    putSheet(laneSolid,-37.0,-24.6,34.4,36.2,0.0,false);          // Terminus south-west footpath base
+    if(!atlas) putSheet(laneSolid,-37.0,-24.6,24.2,34.4,0.0,true); // Opaque viewer-only ground under DBS block
 
-    putSheet(walkFade,5.58,8.35,zLo,36.4,0.14,true,-0.15);
-    putSheet(walkFade,-6.82,-4.88,zLo,34.8,0.14,true,-0.15);
-    putSheet(walkFade,xLo,-4.88,34.4,36.38,0.14,true,-0.15);
-    putSheet(walkFade,-9.8,xHi,39.2,45.4,0.14,true,-0.15);
-    // 2025 Renovated Terminus herringbone concrete block boarding platform (12.jpg!)
-    putSheet(herringMat,-32.5,-9.4,39.22,44.7,0.205,false,-0.10);
-    // King's Road corner red-brick paving at south terminus exit (32.jpg! Finding #18)
-    putSheet(redBrickWalk,-37.2,-32.5,39.22,44.7,0.205,false,-0.10);
+    // Non-overlapping raised sidewalks (y = 0.14 m, > 0.025 m above 0.0 -> zero flicker!)
+    putSheet(walkSolid,5.58,8.35,-41.6,36.4,0.14,false);          // North wet-market sidewalk
+    putSheet(walkSolid,-6.82,-4.88,-41.6,34.4,0.14,false);        // South hawker sidewalk
+    putSheet(walkSolid,-37.0,-4.88,34.4,36.38,0.14,false);        // Tong Shui Rd west sidewalk
+    putSheet(walkSolid,-9.4,25.4,39.2,45.4,0.14,false);           // Tong Shui Rd east & flyover-side sidewalk
+    // 2025 Renovated Terminus herringbone platform & King's Rd red-brick exit (y = 0.205, 0.045 m above 0.16 base slab!)
+    putSheet(herringMat,-32.5,-9.4,39.22,44.7,0.205,false);
+    putSheet(redBrickWalk,-37.0,-32.5,39.22,44.7,0.205,false);
 
-    box(ground,kerbGranite,5.58,0.08,-2.2,0.20,0.18,77.2);
-    box(ground,kerbGranite,-4.88,0.08,-3.2,0.20,0.18,75.4);
-    box(ground,kerbGranite,-20.2,0.08,36.38,30.6,0.18,0.20);
-    box(ground,kerbGranite,-1.0,0.08,39.18,17.5,0.18,0.22);
+    box(ground,kerbGranite,5.58,0.09,-2.6,0.20,0.16,78.0);
+    box(ground,kerbGranite,-4.88,0.09,-3.6,0.20,0.16,76.0);
+    box(ground,kerbGranite,-20.9,0.09,36.38,32.0,0.16,0.20);
+    box(ground,kerbGranite,-1.0,0.09,39.18,17.5,0.16,0.22);
 
-    // Pale-grey grooved concrete tramway trackbed ribbon
+    // Pale-grey grooved concrete tramway trackbed ribbon (OPAQUE + polygonOffset -> zero flicker & solid ground!)
     for(let i=0;i<tramPath.length-1;i++){
       const [x0,z0]=tramPath[i],[x1,z1]=tramPath[i+1];
       const dx=x1-x0,dz=z1-z0,len=Math.hypot(dx,dz);
       if(len<1e-4)continue;
-      const m=new T.Mesh(new T.PlaneGeometry(2.04,len+0.65).rotateX(-pi/2),bedFade);
-      m.position.set((x0+x1)/2,0.014,(z0+z1)/2);
+      const m=new T.Mesh(new T.PlaneGeometry(2.04,len+0.65).rotateX(-pi/2),bedSolid);
+      m.position.set((x0+x1)/2,0.018,(z0+z1)/2);
       m.rotation.y=Math.atan2(dx,dz);
-      m.renderOrder=-0.12;
       ground.add(m);
     }
 
@@ -607,7 +602,8 @@ window.chunYeungDetails=(kit,ctx)=>{
       }
     });
     const m=new T.MeshStandardMaterial({
-      map:tex,emissiveMap:tex,emissive:new T.Color(0xffffff),emissiveIntensity:zh?0.24:0.05,roughness:zh?0.44:0.80
+      map:tex,emissiveMap:tex,emissive:new T.Color(0xffffff),emissiveIntensity:zh?0.24:0.05,roughness:zh?0.44:0.80,
+      polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1
     });
     if(zh) glowSignMats.push({m,day:0.24,night:1.15});
     return m;
@@ -978,7 +974,7 @@ window.chunYeungDetails=(kit,ctx)=>{
         c.fillStyle="#78281c";c.textAlign="center";c.textBaseline="middle";
         fitText(c,"行 興 德",W/2,H*0.52,W-40,78,"bold","serif");
       });
-      const thMat=new T.MeshStandardMaterial({map:thTex,roughness:0.68});
+      const thMat=new T.MeshStandardMaterial({map:thTex,roughness:0.68,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
       const thPos=e.pt(uCenter,2.56,0.72);
       box(base,darkSteel,thPos[0],thPos[1],thPos[2],0.06,0.68,1.58);
       for(const du of [-0.52,0.52]){
@@ -1245,7 +1241,8 @@ window.chunYeungDetails=(kit,ctx)=>{
     });
     const sm=new T.MeshStandardMaterial({
       map:tex,emissiveMap:tex,emissive:new T.Color(0xffffff),emissiveIntensity:s.pawn?0.58:0.30,
-      transparent:Boolean(s.pawn),alphaTest:s.pawn?0.35:0,roughness:0.36
+      transparent:Boolean(s.pawn),alphaTest:s.pawn?0.35:0,roughness:0.36,
+      polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1
     });
     glowSignMats.push({m:sm,day:s.pawn?0.58:0.30,night:s.pawn?1.90:1.45});
     const dMid=0.18+s.w/2;
@@ -1294,7 +1291,7 @@ window.chunYeungDetails=(kit,ctx)=>{
         fitText(c,numStr,34,H*0.73,118,30,"bold","sans-serif");
       }
     });
-    return new T.MeshStandardMaterial({map:tex,roughness:0.38,metalness:0.06});
+    return new T.MeshStandardMaterial({map:tex,roughness:0.38,metalness:0.06,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
   }
   function makeHexStreetSign(en,zh){
     const tex=hk.canvas(512,180,(c,W,H)=>{
@@ -1307,7 +1304,7 @@ window.chunYeungDetails=(kit,ctx)=>{
       fitText(c,en,W/2,H*0.33,W-130,44,"bold","sans-serif");
       fitText(c,zh,W/2,H*0.72,W-130,56,"bold","serif");
     });
-    return new T.MeshStandardMaterial({map:tex,roughness:0.38,metalness:0.06});
+    return new T.MeshStandardMaterial({map:tex,roughness:0.38,metalness:0.06,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
   }
 
   // A. Iconic Twin-Post "Chun Yeung Street 55-113 春秧街" ORIENTED PARALLEL TO NORTH SIDEWALK (35.jpg! ZERO red awning clip!)
@@ -1393,7 +1390,7 @@ window.chunYeungDetails=(kit,ctx)=>{
       fitText(c,"西行",W-26,H*0.77,140,38,"bold","serif");
       fitText(c,"Westbound",W-26,H*0.89,180,30,"bold","sans-serif");
     });
-    const termMat=new T.MeshStandardMaterial({map:termTex,emissiveMap:termTex,emissive:new T.Color(0xffffff),emissiveIntensity:0.24,roughness:0.40});
+    const termMat=new T.MeshStandardMaterial({map:termTex,emissiveMap:termTex,emissive:new T.Color(0xffffff),emissiveIntensity:0.24,roughness:0.40,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
     glowSignMats.push({m:termMat,day:0.24,night:1.25});
     box(body,darkSteel,-15.8,2.68,39.62,0.06,0.74,0.74);
     for(const dz of [-0.24,0.24]) tube(body,galvSteel,-15.8,3.16,39.62+dz,0.016,0.24,0.016,6);
@@ -1409,7 +1406,7 @@ window.chunYeungDetails=(kit,ctx)=>{
       c.fillStyle="#b8f0c2";c.textAlign="center";c.textBaseline="middle";
       fitText(c,"去",W/2,H/2+4,72,62,"bold","serif");
     });
-    const goMat=new T.MeshStandardMaterial({map:goTex,emissiveMap:goTex,emissive:new T.Color(0x98ffaa),emissiveIntensity:0.55,roughness:0.30});
+    const goMat=new T.MeshStandardMaterial({map:goTex,emissiveMap:goTex,emissive:new T.Color(0x98ffaa),emissiveIntensity:0.55,roughness:0.30,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
     glowSignMats.push({m:goMat,day:0.55,night:1.70});
     box(body,darkSteel,-26.4,3.72,34.62,0.22,0.42,0.42);
     const gp=new T.Mesh(new T.PlaneGeometry(0.38,0.38),goMat);
@@ -1509,16 +1506,21 @@ window.chunYeungDetails=(kit,ctx)=>{
       const pts=tramPath.slice(0,15).map(([x,z])=>[x-ox,z]);
       r.line(pts,{y:0.0,color:"yellow",width:0.10});
     }
-    r.line([[4.90,-42.0],[4.90,25.5]],{y:0.0,color:"white",width:0.12,dash:2.4,gap:2.8});
+    r.line([[4.90,-41.2],[4.90,25.5]],{y:0.0,color:"white",width:0.12,dash:2.4,gap:2.8});
     for(const [cx,cz] of [[6.4,24.0],[6.4,8.0],[6.4,-16.0],[-5.7,12.0],[-14.0,35.4],[-26.0,35.4],[1.5,41.2]]){
       r.cover(cx,cz,{y:0.14,size:0.65});
     }
     for(const [gx,gz,tr] of [[5.15,20.0,pi/2],[5.15,-6.0,pi/2],[-4.55,14.0,pi/2],[-12.0,36.65,0],[-24.0,36.65,0]]){
       r.grate(gx,gz,{y:0.0,turn:tr});
     }
-    r.tactile(-33.4,39.55,{y:0.20,count:5,turn:0});
-    r.tactile(-10.8,39.55,{y:0.20,count:4,turn:0});
+    r.tactile(-33.4,39.55,{y:0.205,count:5,turn:0});
+    r.tactile(-10.8,39.55,{y:0.205,count:4,turn:0});
     r.tactile(-33.6,35.95,{y:0.14,count:4,turn:0});
+    // Smooth outward-faded site perimeter skirt past the opaque core ground (PLAYBOOK「地盤邊緣」-> 0% hard edge!)
+    const fadePoly=atlas
+      ?[[-24.6,-41.6],[25.4,-41.6],[25.4,52.4],[-37.0,52.4],[-37.0,34.4],[-24.6,34.4]]
+      :[[-24.6,-41.6],[25.4,-41.6],[25.4,52.4],[-37.0,52.4],[-37.0,24.2],[-24.6,24.2]];
+    r.fade(fadePoly,{surface:"asphalt",tone:0.44,width:5.2,out:5.0,side:-1,y:0.0,closed:true});
     r.finish("roadside");
   }
 
@@ -1598,6 +1600,25 @@ window.chunYeungDetails=(kit,ctx)=>{
   for(let zz=-36;zz<=32;zz+=8){
     hk.contact(ground,7.6,0.145,zz,1.4,7.6,0.24);
     hk.contact(ground,-5.8,0.145,zz,1.4,7.6,0.22);
+  }
+
+  // Official HK_PROPS.weather shared surface weathering & covered-way colonnade darkening (close tiers only!)
+  {
+    const aged=window.HK_PROPS.weather({hk,seed:"chun-yeung-st"});
+    for(const m of [mingWall,mingTrim,pinkTong,roofPent,m1MintCap,cornerGrey,cornerPink]){
+      aged(m,"plaster",{runs:0.30,foot:0.26,broad:0.06,patch:0.03,top:0.30});
+    }
+    for(const m of [yenMint,yenBeige,yenRose,yenSalmon,towerWhite,gloryPeach,gloryTrim]){
+      aged(m,"plaster",{runs:0.26,foot:0.24,broad:0.05,patch:0.02,top:0.26});
+    }
+    for(const m of [darkConcrete,flyoverWall,laneConc]){
+      aged(m,"concrete",{runs:0.38,foot:0.30,broad:0.08,patch:0.03,top:0.32});
+    }
+    for(const m of [m1Grey,m1Ochre,s3Spandrel,s1Slate]){
+      aged(m,"stone",{runs:0.22,foot:0.20,broad:0.05,patch:0.02,top:0.25});
+    }
+    aged(roofDeck,"tile",{broad:0.10,patch:0.04,top:0.40});
+    aged.finish(kit.root);
   }
 
   return {

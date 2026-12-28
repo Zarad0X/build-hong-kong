@@ -16,7 +16,7 @@
   "shape": "北角「小福建」春秧街東段至糖水道北角電車總站轉彎處的經典電車街市，120號墨綠米白懷舊雙層「叮叮」沿單軌鋼軌與架空電纜穿梭狹窄唐樓峽谷，兩側仁德大廈、明秀大廈、M1酒店雛菊壁畫、港逸軒與街邊菜肉海味檔篷緊夾路軌，街尾銜接糖水道翻新電車總站與天橋斜牆。",
   "credit": "北角春秧街 91E–138 號及糖水道北角電車總站 · 1933 年命名、1964–1965 年代舊樓成市",
   "builtBy": "bclz19",
-  "props": ["garden", "street", "roadside"],
+  "props": ["garden", "street", "roadside", "weather"],
   "sources": [
     ["維基百科：春秧街", "https://zh.wikipedia.org/wiki/%E6%98%A5%E7%A7%A7%E8%A1%97"],
     ["120號懷舊綠電車駛入春秧街轉彎（2018）", "https://commons.wikimedia.org/wiki/File:HK_Tramways_120_at_Chun_Yeung_Street_(20181215091123).jpg"],

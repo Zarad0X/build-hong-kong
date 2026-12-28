@@ -205,7 +205,8 @@ window.chunYeungFacades=(kit,ctx)=>{
       c.fillStyle=sg;c.fillRect(0,0,W,28);
     });
     return new T.MeshStandardMaterial({
-      map:tex,roughness:isBay?0.16:0.24,metalness:isBay?0.34:0.24
+      map:tex,roughness:isBay?0.16:0.24,metalness:isBay?0.34:0.24,
+      polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1
     });
   }
 
@@ -423,9 +424,12 @@ window.chunYeungFacades=(kit,ctx)=>{
         c.restore();
       }
     });
-    const daisyMat=new T.MeshStandardMaterial({map:daisyTex,roughness:0.86,metalness:0.02});
+    const daisyMat=new T.MeshStandardMaterial({
+      map:daisyTex,roughness:0.86,metalness:0.02,
+      polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1
+    });
     const dm=new T.Mesh(new T.PlaneGeometry(5.16,66.8),daisyMat);
-    dm.position.set(-10.0,38.4,-15.96);
+    dm.position.set(-10.0,38.4,-15.93);
     body.add(dm);
   }
 
@@ -531,7 +535,7 @@ window.chunYeungFacades=(kit,ctx)=>{
       c.fillStyle="#c99e2e";c.font="bold 66px serif";c.textAlign="center";c.textBaseline="middle";
       c.fillText("仁 德 大 廈",W/2,H*0.52);
     });
-    const lm=new T.Mesh(new T.PlaneGeometry(2.38,0.56),new T.MeshStandardMaterial({map:lintelTex,roughness:0.86}));
+    const lm=new T.Mesh(new T.PlaneGeometry(2.38,0.56),new T.MeshStandardMaterial({map:lintelTex,roughness:0.86,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
     lm.position.set(gx,3.74,gz+0.12);
     base.add(lm);
 
@@ -643,7 +647,7 @@ window.chunYeungFacades=(kit,ctx)=>{
         c.fillRect(W-64,ry,32,8);
       }
     });
-    const mm=new T.Mesh(new T.PlaneGeometry(1.18,2.52),new T.MeshStandardMaterial({map:menuTex,roughness:0.42}));
+    const mm=new T.Mesh(new T.PlaneGeometry(1.18,2.52),new T.MeshStandardMaterial({map:menuTex,roughness:0.42,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
     mm.position.set(15.46,1.52,gz+0.12);
     base.add(mm);
 
@@ -659,7 +663,7 @@ window.chunYeungFacades=(kit,ctx)=>{
       c.font="bold 11px sans-serif";c.fillText("TONG SHUI ROAD",W-73,H-56);
       c.font="bold 34px sans-serif";c.fillText("7A",W-73,H-28);
     });
-    const s7a=new T.Mesh(new T.PlaneGeometry(3.25,0.98),new T.MeshStandardMaterial({map:sign7ATex,roughness:0.44}));
+    const s7a=new T.Mesh(new T.PlaneGeometry(3.25,0.98),new T.MeshStandardMaterial({map:sign7ATex,roughness:0.44,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
     s7a.position.set(14.42,3.44,gz+0.15);
     base.add(s7a);
     // Horizontal dark metallic shopfront conduit pipes along 富輝燒臘 underside (06.jpg!)

@@ -181,20 +181,21 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
 
 // Only inactive models may be displaced. A hidden model can still own a
 // material borrowed by the middle tier, so visibility alone is insufficient.
-window.createExteriorCache=function(release,limit=2){
+// `limit` may show at once; `keep` stay built, so that turning round and back does not build them again.
+window.createExteriorCache=function(release,limit=2,keep=limit){
   const models=new Set(),gap=200;
   let built=-Infinity;
   function turn(){const now=performance.now();if(now-built<gap)return false;built=now;return true;}
-  const available=()=>models.size<limit||[...models].some(model=>model.inactive());
+  const available=()=>models.size<keep||[...models].some(model=>model.inactive());
   function touch(model){models.delete(model);models.add(model)}
   function reserve(model){
-    if(models.size>=limit){
+    if(models.size>=keep){
       const old=[...models].find(m=>m.inactive());
       if(!old)return false;
       old.evict();models.delete(old);
     }
     touch(model);return true;
   }
-  return {limit,gap,turn,available,reserve,release,touch,discard:model=>models.delete(model),
+  return {limit,keep,gap,turn,available,reserve,release,touch,discard:model=>models.delete(model),
     clear(){for(const model of models)model.evict();models.clear()}};
 };

@@ -11,7 +11,7 @@
   "height": 18.4,
   "breadth": 53,
   "closeUp": [53,30,78],
-  "thumbnailVersion": 2,
+  "thumbnailVersion": 4,
   "color": "#9e5d4e",
   "shape": "前上環街市北座的四座紅磚角塔圍住中式筒瓦屋頂。德輔道中的電車沿東側轉彎。室內依翻修前照片重建布藝商場與架在桁架下的大舞臺。",
   "credit": "1906 年落成 · 法定古蹟 · 模型取材自 2025 年翻修前資料",
@@ -25,12 +25,14 @@
   "azimuth": 0.56,
   "focusZoom": 18.05,
   "pinBearing": 6,
+  "focusFrom": {"eye": [14, -70, 50], "look": [0, -8]},
   "views": [
     ["front","西港城全景"],
     ["entrance","干諾道石拱"],
     ["tram","電車街角"],
     ["arcade","側牆紅白拱券"],
     ["stairs","角塔石樓梯"],
+    ["atrium","地面層中庭"],
     ["cloth","布藝商場"],
     ["hall","大舞臺"],
     ["trusses","桁架與天窗"],
@@ -38,6 +40,8 @@
     ["cutaway","室內剖看"],
     ["night","夜間街景"]
   ],
+  "props": ["cladding","weather","rooms","roadside"],
   "scenery": ["studio_only_road_extension","western_street_context","western_lighting"],
-  "shadows": true
+  "shadows": true,
+  "occlusion": true
 }

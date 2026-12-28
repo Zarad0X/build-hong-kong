@@ -1,3 +1,14 @@
+// What a shader of our own depends on, so that map-batching.js can tell which materials are alike and draw them as
+// one: its key and its inputs. `fixed` never change once the model stands; of the others it matters which object it is.
+// Whoever puts a layer over a shader takes `under=HK_LOOK.of(material)` before, and gives it to `set` after.
+window.HK_LOOK={
+  of:material=>{const own=Object.hasOwn(material,"onBeforeCompile"),{look}=material.userData;return own?look?.compile===material.onBeforeCompile?look:null:{fixed:{},uniforms:{}};},
+  // Out of sight of clone(), which would write it out as text.
+  set(material,fixed,uniforms,under={fixed:{},uniforms:{}}){
+    const value=under&&{key:material.customProgramCacheKey(),compile:material.onBeforeCompile,fixed:{...under.fixed,...fixed},uniforms:{...under.uniforms,...uniforms}};
+    Object.defineProperty(material.userData,"look",{value,configurable:true});
+  },
+};
 // Procedural surfaces in metres. Each model owns its textures, also on the map.
 window.makeHKFinishes=function(root,detail){
   const T=window.THREE,far=detail==="map",atlas=detail==="mapExterior";
@@ -63,6 +74,7 @@ window.makeHKFinishes=function(root,detail){
         float hkNoise(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
       `+s.fragmentShader.replace("#include <opaque_fragment>",body+"\n#include <opaque_fragment>");
     };
+    window.HK_LOOK.set(material,{},uniforms);
   }
   function glass(name,material,amount=.55,height=100,pitch=1.55){
     surfaces[name]=material;
@@ -216,7 +228,9 @@ window.makeHKFinishes=function(root,detail){
     if(far||atlas)return;
     root.traverse(o=>{
       if(!o.isMesh)return;
-      o.castShadow=o.receiveShadow=![].concat(o.material).some(m=>m.transparent||m.isMeshBasicMaterial);
+      const clear=[].concat(o.material).some(m=>m.transparent||m.isMeshBasicMaterial);
+      // Ground that fades out at its rim takes the same shadow as the road beside it.
+      o.castShadow=!clear;o.receiveShadow=!clear||o.userData.ground===true;
     });
   }
   return {far,atlas,toLocal,strength,view:{eye,onMap},shader,glass,sky,satin,lettering,masonry,tiles,weathered,contact,spray,canvas,rng,finish};

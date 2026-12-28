@@ -1,5 +1,6 @@
-// 2024 measured footprint and pre-renovation URA/AMO photography.
-// Local +Z is the main entrance. Local +X is the David Street tram side.
+// Western Market as it stood in 2022 to 2025. Plan: Lands Department building record. Storey heights, openings and
+// the wide side bays are measured on photographs whose cameras were solved (studio/landmarks/western.md).
+// Local +Z is Des Voeux Road, +X Morrison Street, -Z Connaught Road.
 // detail: "map" is the light, distant model. "mapExterior" replaces it when the map comes
 // close: the viewer's exterior, street level and the rooms seen through glass, without the
 // upper-floor fittings, night lighting and studio-only roads. Anything else is the viewer.
@@ -16,8 +17,8 @@ window.buildWesternMarket=(detail="studio")=>{
   const floor={street:.18,cloth:4.16,hall:8.26,gallery:11.42,eave:12.93,ridge:18.33};
   const v=(x,y,z)=>new T.Vector3(x,y,z),up=v(0,1,0),tau=2*Math.PI;
   const cube=new T.BoxGeometry(1,1,1),cylinder=new T.CylinderGeometry(1,1,1,map?10:24);
-  const globe=new T.SphereGeometry(1,map?9:16,map?6:12),q=new T.Object3D();
-  const instances=new Map(),surfaces=new Map(),signs=new Map();
+  const globe=new T.SphereGeometry(1,map?9:16,map?6:12),bead=new T.SphereGeometry(1,7,5),rod=new T.CylinderGeometry(1,1,1,map?6:9),q=new T.Object3D();
+  const instances=new Map(),surfaces=new Map();
   const seg=map?10:24;
   function random(seed){
     return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
@@ -28,28 +29,6 @@ window.buildWesternMarket=(detail="studio")=>{
     const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=map?2:8;return t;
   }
   const mat=(color,roughness=.8,options={})=>new T.MeshStandardMaterial({color,roughness,...options});
-  function brickMap(bump){
-    return tile(512,320,(g,w,h)=>{
-      const r=random(4421),rows=10,cols=4,dw=w/cols,dh=h/rows;
-      const colors=["#663b39","#744342","#754744","#7a4642","#694043","#7e4844","#683e3d","#744746"];
-      g.fillStyle=bump?"#3c3c3c":"#817168";g.fillRect(0,0,w,h);
-      for(let row=0;row<rows;row++)for(let column=-1;column<cols;column++){
-        const stretcher=(row%4!==3);
-        const x=(column+(row%2)*.5)*dw,y=row*dh;
-        g.fillStyle=bump?"#b8b8b8":colors[Math.floor(r()*colors.length)];
-        if(bump)r();
-        g.fillRect(x+2,y+2,dw-4,dh-4);
-        if(!stretcher){
-          g.fillStyle=bump?"#454545":"#7b6960";g.fillRect(x+dw/2-1,y+2,2,dh-4);
-        }
-        g.fillStyle=bump?"#d6d6d6":"#b684742c";g.fillRect(x+3,y+2,dw-6,2);
-        g.fillStyle=bump?"#7f7f7f":"#381d185d";g.fillRect(x+4,y+dh-4,dw-8,1.8);
-      }
-      for(let i=0;i<9000;i++){
-        g.fillStyle=i%2?"#e7d9c222":"#37252427";g.fillRect(r()*w,r()*h,.5+r()*2,r()*1.8+.3);
-      }
-    });
-  }
   function grain(base,colors,seed,stretch=1){
     return tile(256,256,(g,w,h)=>{
       const r=random(seed);g.fillStyle=base;g.fillRect(0,0,w,h);
@@ -58,28 +37,11 @@ window.buildWesternMarket=(detail="studio")=>{
       }
     });
   }
-  const brick=brickMap(false),brickBump=brickMap(true);
-  const rank=(map,bumpMap=map,bumpScale=.035)=>({map,bumpMap,bumpScale});
+  // The old brick and the boards indoors are drawn only near by.
+  const {brick,brickBump,wood}=map?{}:window.makeWesternMarketTextures(tile,random);
+  const rank=(map,bumpMap=map,bumpScale=.035)=>map?{map,bumpMap,bumpScale}:{};
   const granite=grain("#beb5a9",["#433f3875","#8b817a83","#e6dcd499","#74736f6c"],117);
-  const cream=grain("#dfd0b8",["#78634a53","#a5957b63","#f0e5cf9b","#b9b09c6c"],881);
-  const wood=tile(512,512,(g,w,h)=>{
-    const r=random(232),planks=["#967459","#856149","#8e6b51","#967052","#9b7758","#87684e"];
-    for(let row=0;row<12;row++){
-      const y=row*h/12,step=h/12;
-      g.fillStyle=planks[Math.floor(r()*planks.length)];g.fillRect(0,y,w,step);
-      for(let j=0;j<400;j++){
-        g.fillStyle=j%2?"#503a2f36":"#d8ab7a29";g.fillRect(r()*w,y+r()*step,9+r()*94,.43+r()*.5);
-      }
-      g.fillStyle="#48342785";g.fillRect(0,y,w,.85);
-      g.fillStyle="#d1a4814a";g.fillRect(0,y+1,w,.60);
-      const join=r()*w;
-      g.fillStyle="#4e382a85";g.fillRect(join,y,1.1,step);
-      if(row%3===0){
-        g.strokeStyle="#62453255";
-        for(let j=0;j<3;j++){g.beginPath();g.ellipse(join*.78,y+step/2,9+j*6,1.1+j*1.5,0,0,tau);g.stroke();}
-      }
-    }
-  });
+  const cream=grain("#f2efe8",["#8a80700d","#ffffff18","#c9c0ae12","#a59b8a10"],881);
   const road=grain("#73746e",["#48484065","#20232724","#aaa99b54","#59544968"],432);
   const tiles=tile(384,384,(g,w,h)=>{
     const r=random(1989);g.fillStyle="#454440";g.fillRect(0,0,w,h);
@@ -98,32 +60,56 @@ window.buildWesternMarket=(detail="studio")=>{
       g.fillStyle=i%2?"#b6afa244":"#2428205e";g.fillRect(r()*w,r()*h,.5+r()*2,1+r()*2.1);
     }
   });
+  // Louvred shutters: slats with a dark gap above each, 5.5 cm apart.
+  const slats=(slat,gap,seed)=>tile(64,256,(g,w,h)=>{
+    const r=random(seed);g.fillStyle=gap;g.fillRect(0,0,w,h);
+    for(let i=0;i<8;i++){
+      const y=i*32;g.fillStyle=slat;g.fillRect(0,y+12,w,17);
+      g.fillStyle="#ffffff2e";g.fillRect(0,y+12,w,3);g.fillStyle="#0000003d";g.fillRect(0,y+25,w,4);
+      for(let k=0;k<26;k++){g.fillStyle=k%2?"#ffffff16":"#0000001c";g.fillRect(r()*w,y+12+r()*15,4+r()*22,1);}
+    }
+  });
+  const shut=(slat,gap,seed)=>{const t=slats(slat,gap,seed);return mat("#ffffff",.78,{map:t,bumpMap:t,bumpScale:.03});};
   const m={
-    brick:mat("#fff2ed",.93,rank(brick,brickBump,.046)), innerBrick:mat("#dec6b6",.95,rank(brick,brickBump,.037)),
-    mortar:mat("#725954"), granite:mat("#e3dfd5",.9,rank(granite)), joint:mat("#79746b",.95),
-    cream:mat("#f1e5cf",.85,rank(cream,cream,.018)), buff:mat("#d6cab5",.89,rank(cream,cream,.02)),
-    terra:mat("#f1dfd0",.94,rank(brick,brickBump,.025)), frame:mat("#654143",.64),
-    shadow:mat("#292322",.94), oak:mat("#b38258",.63,rank(wood,wood,.019)), wood:mat("#72534b",.59,rank(wood,wood,.019)),
-    red:mat("#b34936",.72,{bumpMap:wood,bumpScale:.011}),
+    brick:mat("#8b5148",.93),innerBrick:mat("#dec6b6",.95,rank(brick,brickBump,.037)),
+    reveal:mat("#785052",.96),dusky:mat("#7a4f4a",.93),stepping:mat("#7f7b73",.95),inside:mat("#6a3a32",.6),diamond:mat("#b0837a",.9),granite:mat("#c9b9a3",.9),ashlar:mat("#c9b9a3",.9),
+    cream:mat("#efe2b8",.72,rank(cream,cream,.004)),pale:mat("#f6ebd0",.76,rank(cream,cream,.004)),buff:mat("#e4d8bb",.8,rank(cream,cream,.006)),walk:mat("#a4705f",.95),
+    // Dark timber, the mauve sashes of the north front, the shutters of the south.
+    dark:mat("#2f3238",.66),mauve:mat("#cdb0b9",.62),sash:mat("#4e5763",.66),plum:mat("#8d6f82",.68),teak:mat("#5d4742",.66),
+    door:mat("#9c4a3d",.66),salmon:mat("#9a5c54",.64),rose:mat("#bd8694",.62),coral:mat("#b87a6e",.62),maroon:mat("#4b2f2e",.62),fascia:mat("#4d3f41",.6),
+    shutMauve:shut("#ad8a99","#3a2830",5),shutPlum:shut("#75566a","#2b2229",6),shutRed:shut("#a04c3f","#4a211c",7),shutTeak:shut("#6a5550","#2a2221",8),
+    magenta:mat("#a8487a",.42,{emissive:"#7a1c4a",emissiveIntensity:.12}),
+    amber:mat("#d59a3c",.4,{emissive:"#c87a1c",emissiveIntensity:.32}),
+    stainGreen:mat("#5f6f45",.35,{emissive:"#5a7a2c",emissiveIntensity:.14}),stainBlue:mat("#3a607f",.35,{emissive:"#1a5f9c",emissiveIntensity:.16}),
+    stainRed:mat("#7d3a63",.35,{emissive:"#8e1f68",emissiveIntensity:.16}),stainLime:mat("#8d8a52",.35,{emissive:"#8f8b32",emissiveIntensity:.16}),stainTeal:mat("#3f9088",.35,{emissive:"#1f7068",emissiveIntensity:.16}),ruby:mat("#8a2f3c",.35,{emissive:"#6a1420",emissiveIntensity:.08}),signRed:mat("#b8404a",.7),
+    lightbox:mat("#e9e9e4",.5,{emissive:"#d8dcda",emissiveIntensity:.35}),canvas:mat("#2c2f34",.9),
+    ply:mat("#b39a6c",.9),poster:mat("#7d2a2c",.7),pipe:mat("#26282b",.6,{metalness:.2}),white:mat("#c9cbca",.6),
+    frame:mat("#654143",.64),
+    shadow:mat("#292322",.94), oak:mat("#968b7d",.75,rank(wood,wood,.019)), wood:mat("#72534b",.59,rank(wood,wood,.019)),
+    red:mat("#b34936",.72),terra:mat("#9a5f4a",.9),
     slate:mat("#f4f2ee",.96,rank(tiles,tiles,.067)), ridge:mat("#52524c",.92,rank(road,road,.022)),
-    grey:mat("#8a8a80",.84,rank(granite)), steel:mat("#474849",.55,{metalness:.33}),
+    grey:mat("#8a8a80",.84,rank(granite)), steel:mat("#474849",.55,{metalness:.33}),joint:mat("#79746b",.95),mortar:mat("#8f8778",.95),ring:map?null:mat("#916665",.93),
     iron:mat("#292c29",.63,{metalness:.34}), zinc:mat("#9b9d96",.61,{metalness:.22}), brass:mat("#c29b57",.4,{metalness:.52}),
-    glass:mat("#55707c",.25,{metalness:.37}),
     skylight:mat("#718996",.32,{metalness:.24,transparent:!map,opacity:.72,depthWrite:map,side:T.DoubleSide}),
-    clear:mat("#7e9ba4",.23,{metalness:.10,transparent:!map,opacity:.29,depthWrite:map,side:T.DoubleSide}),
+    clear:mat("#59605e",.2,{metalness:.05,transparent:!map,opacity:.16,depthWrite:map,side:T.DoubleSide}),
     glow:mat("#fff0c3",.38,{emissive:"#ffba64",emissiveIntensity:1.10}),
     fabric:mat("#d7c8aa",.94), asphalt:mat("#b3b0a5",.98,rank(road,road,.019)),
-    sidewalk:mat("#d7d0c2",.94,rank(granite)), paint:mat("#d2a64e",.91), green:mat("#386044",.66)
+    paint:mat("#d2a64e",.91), green:mat("#386044",.66),
+    pane:mat("#343a3e",.3,{metalness:.1}),gloom:mat("#33363a",.35,{metalness:.1}),shop:mat("#55524e",.3,{metalness:.05})
   };
-  const stoneTint=["#ede0c9","#d9c9ad","#e3d0b6","#e6d7c0","#cebea4"].map(c=>mat(c,.88,rank(cream)));
-  m.panes=["#49545b","#59666a","#6d7980","#39474d","#738286","#4e5f65"].map(c=>mat(c,.36,{metalness:.24}));
-  // Glazing carries the same names in all three details, so the map can borrow the
-  // reflective version at middle distance. The brick, tile and stone keep their own textures.
-  m.panes.forEach((pane,i)=>hk.glass(`western_windows_${i}`,pane,.16,floor.ridge,1.1));
-  hk.glass("western_entrance_glazing",m.glass,.18,floor.ridge,1.1);
+  m.panes=[m.pane];if(!map){m.fan=mat("#d59a3c",.4);m.clamp=m.pipe.clone();}
+  // The same names in all three details, so the map can borrow the reflective version at middle distance.
+  if(map){hk.glass("western_windows",m.pane,.16,floor.ridge,1.1);hk.glass("western_windows_dark",m.gloom,.14,floor.ridge,1.1);}
   hk.glass("western_skylight",m.skylight,.22,floor.ridge,2.13);
   hk.satin(m.zinc,.2);hk.satin(m.steel,.2);hk.satin(m.brass,.3);
+  // Bricks 235 x 76 mm with their joints; granite blocks 1.2 x 0.42 m.
+  const clad=window.HK_PROPS.cladding({hk,across:16,roofs:60,seed:"western"});
+  clad.tile(m.brick,{color:"#916665",grout:"#7a4f4e",size:[235,76],joint:5,bond:"english",relief:3.5,vary:.02,second:"#a8694c",share:.006,gloss:0});
+  if(!map)clad.tile(m.ring,{color:"#916665",grout:"#7a4f4e",size:[76,115],joint:5,bond:.5,relief:3.5,vary:.02,gloss:0,uv:true});
+  clad.tile(m.dusky,{color:"#785054",grout:"#64423c",size:[235,76],joint:5,bond:"english",relief:3.5,vary:.03,gloss:0});
+  clad.tile(m.ashlar,{color:"#cab49c",grout:"#8d7b69",size:[1180,415],joint:6,bond:.5,relief:3,vary:.07,second:"#cbb097",share:.12,gloss:0});
   function instance(p,g,material,point,scale,rotate=0){
+    if(g===cylinder&&Math.max(scale.x,scale.z)<.13)g=rod;
     const key=`${p.id}:${g.id}:${material.id}`;
     if(!instances.has(key))instances.set(key,{p,g,material,items:[]});
     q.position.copy(point);q.scale.copy(scale);
@@ -134,7 +120,7 @@ window.buildWesternMarket=(detail="studio")=>{
     if(Math.min(w,h,d)>.001)instance(p,cube,m,v(x,y,z),v(w,h,d),rot);
   }
   function cyl(p,m,x,y,z,r,h){instance(p,cylinder,m,v(x,y,z),v(r,h,r));}
-  function sphere(p,m,x,y,z,r,h=r){instance(p,globe,m,v(x,y,z),v(r,h,r));}
+  function sphere(p,m,x,y,z,r,h=r){instance(p,Math.max(r,h)<.13?bead:globe,m,v(x,y,z),v(r,h,r));}
   function beam(p,m,a,b,w,d=w,g=cube){
     const delta=b.clone().sub(a),length=delta.length();
     if(length>.002)instance(p,g,m,a.clone().lerp(b,.5),v(w,length,d),new T.Quaternion().setFromUnitVectors(up,delta.divideScalar(length)));
@@ -173,325 +159,473 @@ window.buildWesternMarket=(detail="studio")=>{
     if(unlit)return;
     const l=new T.PointLight(color,power,distance,2);l.position.set(x,y,z);p.add(l);
   }
-  function label(f,u,y,d,w,h,words,{color="#eee1c9",bg=null,font="600 57px sans-serif"}={}){
-    if(map)return;
-    const key=JSON.stringify([words,color,bg,font,w,h]);
-    if(!signs.has(key))signs.set(key,tile(512,Math.max(80,Math.ceil(512*h/w)),(g,W,H)=>{
-      if(bg){g.fillStyle=bg;g.fillRect(0,0,W,H);}
-      g.textAlign="center";g.textBaseline="middle";g.fillStyle=color;g.font=font;
-      g.fillText(words,W/2,H*.54,W*.95);
-    }));
-    const o=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:signs.get(key),transparent:!bg,depthWrite:!!bg,polygonOffset:true,polygonOffsetFactor:-1}));
-    o.position.copy(f.at(u,y,d));o.rotation.y=f.a;f.p.add(o);
+  const label=map?()=>{}:window.makeWesternMarketLabels({T,tile}),shops=map?null:window.makeWesternMarketShops({tile,random,mat,T});
+  // A point of the arch, t from 0 to 1, pushed out by `off`. A flat arch is a piece of a circle, any other half an ellipse.
+  function arc(a,t,off=0){
+    if(!a.flat){const k=Math.PI*t;return [a.u-(a.w/2+off)*Math.cos(k),a.spring+(a.r+off)*Math.sin(k)];}
+    const h=a.w/2,R=(h*h+a.r*a.r)/(2*a.r),k=(2*t-1)*Math.asin(Math.min(1,h/R));
+    return [a.u+(R+off)*Math.sin(k),a.spring+a.r-R+(R+off)*Math.cos(k)];
   }
-  function curve(a,i,n=seg){
-    const t=Math.PI*i/n;
-    return [a.u-a.w*.5*Math.cos(t),a.spring+a.r*Math.sin(t)];
+  const curve=(a,i,n=seg)=>arc(a,i/n);
+  function crown(a,x,inset=0){
+    const h=a.w/2,dx=Math.min(h,Math.abs(x-a.u));
+    if(!a.flat)return a.spring+Math.max(0,a.r-inset)*Math.sqrt(Math.max(0,1-(dx/h)**2));
+    const R=(h*h+a.r*a.r)/(2*a.r);return a.spring+a.r-R+Math.sqrt(Math.max(0,(R-inset)**2-dx*dx));
   }
-  function wallRun(f,left,right,low,high,openings=[]){
-    const depth=.55;
-    [-depth,0].forEach((d,index)=>{
-      const inside=index===0,material=inside?m.innerBrick:m.brick;
+  function wallRun(f,left,right,low,high,openings=[],{at=0,depth=.55,back=true,skin=m.brick}={}){
+    (back?[at-depth,at]:[at]).forEach(d=>{
+      const inside=d!==at,material=inside?m.innerBrick:skin;
       let edge=left;
       for(const a of openings){
-        const half=a.w*.5;
-        panel(f,material,edge,a.u-half,low,high,d,inside);
+        // `rings` of bricks on end, flush with the wall.
+        const half=a.w*.5,R=map||inside?0:(a.rings??0)*.115,wide=a.u-arc(a,0,R)[0];
+        panel(f,material,edge,a.u-wide,low,high,d,inside);
         panel(f,material,a.u-half,a.u+half,low,a.y,d,inside);
+        if(R)for(const l of [a.u-wide,a.u+half])panel(f,material,l,l+wide-half,low,a.spring,d);
         for(let i=0;i<seg;i++){
-          const [x,y]=curve(a,i),[X,Y]=curve(a,i+1);
+          const [x,y]=arc(a,i/seg,R),[X,Y]=arc(a,(i+1)/seg,R);
           front(f,material,[[x,y,d],[X,Y,d],[X,high,d],[x,high,d]],inside);
         }
-        edge=a.u+half;
+        edge=a.u+wide;
       }
       panel(f,material,edge,right,low,high,d,inside);
     });
     for(const a of openings){
-      const rim=a.kind==="main"?m.granite:a.kind==="store"?m.terra:m.brick;
-      for(let i=0;i<seg;i++){
-        const [x,y]=curve(a,i),[X,Y]=curve(a,i+1);
-        front(f,rim,[[X,Y,0],[X,Y,-depth],[x,y,-depth],[x,y,0]]);
+      const D=at-depth,rim=a.kind==="main"?m.granite:skin,x=a.u-a.w/2,X=a.u+a.w/2;
+      if(!map&&rim===m.brick)window.turnWesternMarketArch({m,arc,face,seg},f,a,at,D);
+      else for(let i=0;i<seg;i++){
+        const [x,y]=arc(a,i/seg,.012),[X,Y]=arc(a,(i+1)/seg,.012);
+        front(f,rim===m.brick?m.reveal:rim,[[x,y,at],[x,y,D],[X,Y,D],[X,Y,at]]);
       }
-      const x=a.u-a.w/2,X=a.u+a.w/2;
-      front(f,rim,[[x,a.y,0],[x,a.y,-depth],[x,a.spring,-depth],[x,a.spring,0]]);
-      front(f,rim,[[X,a.y,-depth],[X,a.y,0],[X,a.spring,0],[X,a.spring,-depth]]);
+      // The jambs are granite as high as the base.
+      for(const [lo,hi,k] of a.stone>a.y?[[a.y,a.stone,m.granite],[a.stone,a.spring,rim]]:[[a.y,a.spring,rim]]){
+        front(f,k,[[x,lo,at],[x,lo,D],[x,hi,D],[x,hi,at]]);
+        front(f,k,[[X,lo,D],[X,lo,at],[X,hi,at],[X,hi,D]]);
+      }
     }
   }
-  function trim(f,a,thickness,{d=.023,lift=.12,joints=13,keystone=false,palette=stoneTint,squareTop=0,straight=0}={}){
+  // Stones fanned round an arch, from `from` to `from`+thickness off its edge; gaps are open joints over a dark bed.
+  function trim(f,a,thickness,{from=0,d=.023,lift=.12,joints=13,palette=[m.granite],squareTop=0,tall=0,rise=null,up=null}={}){
+    const gap=map?0:.010,high=rise??thickness;
+    const lifted=(t,k)=>{const p=arc({...a,w:a.w+2*k*up},t);return [p[0],p[1]+k];};
+    const out=(t,k)=>{
+      if(up!==null)return lifted(t,from+k);
+      if(!squareTop)return a.flat||rise===null?arc(a,t,from+k):arc({...a,w:a.w+2*(from+k),r:a.r+(from+k)*high/thickness},t);
+      const c=-Math.cos(t*Math.PI),s=Math.sin(t*Math.PI),n=Math.min((a.w/2+k)/Math.max(.001,Math.abs(c)),(squareTop-a.spring)/Math.max(.001,s));
+      return [a.u+c*n,a.spring+s*n];
+    };
+    const edge=t=>up!==null?lifted(t,from):from?(rise===null?arc(a,t,from):arc({...a,w:a.w+2*from,r:a.r+from*high/thickness},t)):arc(a,t);
     for(let i=0;i<joints;i++){
-      const cuts=map?2:4;
-      const ra=(i+(map?0:.036))/joints,rb=(i+1-(map?0:.036))/joints;
-      const wedge=palette[i%palette.length];
+      const cuts=map?Math.max(2,Math.ceil(8/joints)):squareTop?5:Math.max(3,Math.ceil(14/joints)),g=gap/joints*8,ra=(i+g)/joints,rb=(i+1-g)/joints,wedge=palette[i%palette.length],T_=thickness+(i%2===0?tall:0),D=d+(tall&&i%2===0?.03:0);
       for(let j=0;j<cuts;j++){
-        const p=[ra+(rb-ra)*j/cuts,ra+(rb-ra)*(j+1)/cuts];
-        const inner=p.map(t=>curve(a,t,1));
-        const outer=p.map(t=>{
-          const c=-Math.cos(t*Math.PI),s=Math.sin(t*Math.PI);
-          if(squareTop){
-            const limit=Math.min((a.w/2+thickness)/Math.max(.001,Math.abs(c)),(squareTop-a.spring)/Math.max(.001,s));
-            return [a.u+c*limit,a.spring+s*limit];
-          }
-          return [a.u+(a.w/2+thickness)*c,a.spring+(a.r+thickness*.77)*s];
-        });
-        const [[x,y],[X,Y]]=inner,[[bx,by],[BX,BY]]=outer;
-        front(f,wedge,[[x,y,d],[X,Y,d],[BX,BY,d],[bx,by,d]]);
-        front(f,wedge,[[bx,by,d],[BX,BY,d],[BX,BY,d-lift],[bx,by,d-lift]]);
-        front(f,i%3===0?m.buff:wedge,[[X,Y,d],[x,y,d],[x,y,d-lift],[X,Y,d-lift]]);
+        const p=[ra+(rb-ra)*j/cuts,ra+(rb-ra)*(j+1)/cuts],[[x,y],[X,Y]]=p.map(edge),[[bx,by],[BX,BY]]=p.map(t=>out(t,T_));
+        front(f,wedge,[[x,y,D],[X,Y,D],[BX,BY,D],[bx,by,D]]);
+        if(!squareTop)front(f,wedge,[[bx,by,D],[BX,BY,D],[BX,BY,D-lift],[bx,by,D-lift]]);
+        front(f,wedge,[[X,Y,D],[x,y,D],[x,y,D-lift],[X,Y,D-lift]]);
+      }
+      if(!map&&!squareTop&&i){const t=[(i-2*g)/joints,(i+2*g)/joints];window.pointWesternMarketArch({m,front},f,wedge,t.map(edge),t.map(t=>out(t,thickness-.01)),d,D-lift);}
+      if(!squareTop)for(const [t,turn] of [[ra,1],[rb,0]]){
+        if(!tall&&i!==(turn?0:joints-1))continue;
+        const [x,y]=edge(t),[bx,by]=out(t,T_),q=[[x,y,D],[bx,by,D],[bx,by,D-lift],[x,y,D-lift]];
+        front(f,wedge,turn?q:q.toReversed());
       }
     }
-    if(keystone)f.box(m.cream,a.u,a.spring+a.r+thickness*.72,d+.07,thickness*1.37,thickness*1.34,.19);
-    if(straight>0)for(const s of [-1,1]){
-      const h=a.spring-a.y,n=Math.ceil(h/straight);
+  }
+  const ringed=(f,a,d,up)=>map?trim(f,a,.5,{d,lift:.24,joints:9,up}):window.mouldWesternMarketArch({m,front,arc},f,a,d,up);
+  // A keystone, wider at the top.
+  let trimmed=m.pale; // the towers' stucco is near white, the centrepiece's cream yellow
+  function key(f,u,bottom,top,w,W,d,t=.2){
+    const a=[[u-w/2,bottom],[u+w/2,bottom],[u+W/2,top],[u-W/2,top]];
+    front(f,trimmed,a.map(p=>[...p,d]));
+    for(let i=0;i<4;i++){const p=a[i],q=a[(i+1)%4];front(f,trimmed,[[...p,d-t],[...q,d-t],[...q,d],[...p,d]]);}
+  }
+  // One leaf of a window or a door: a timber edge and, set in it, glass or slats; the top follows the arch when `top` is left out.
+  function leaf(f,a,l,r,bottom,top,d,edge,fill,{rows=0,cols=0,rim=.05,flip=false,inset=.055,bar=.026,clip=false}={}){
+    const n=top==null||clip?(map?2:5):1,up=(x,k)=>top==null?crown(a,x,inset+k):clip?Math.min(top-k,crown(a,x,inset+k)):top-k;
+    const strip=(L,R,low,high_,D,M,unit)=>{
       for(let i=0;i<n;i++){
-        const width=thickness;
-        f.box(palette[i%palette.length],a.u+s*(a.w/2+width*.5),a.y+(i+.5)*h/n,d-lift*.39,width,h/n-.022,lift);
+        const x=L+(R-L)*i/n,X=L+(R-L)*(i+1)/n,y=high_(x),Y=high_(X),b=low(x),B=low(X);
+        if(y-b<.01&&Y-B<.01)continue;
+        front(f,M,[[x,Math.min(b,y),D],[X,Math.min(B,Y),D],[X,Y,D],[x,y,D]],flip,unit);
       }
-    }
-  }
-  function fillArch(f,a,bottom,d,material){
-    panel(f,material,a.u-a.w/2,a.u+a.w/2,bottom,a.spring,d);
-    for(let i=0;i<seg;i++){
-      const [x,y]=curve(a,i),[X,Y]=curve(a,i+1);
-      front(f,material,[[a.u,a.spring,d],[X,Y,d],[x,y,d]]);
-    }
-  }
-  function windowFrame(f,a,{d=-.39,glass=m.panes,finish=m.frame,bars=4,shade=false,louver=false,fan=false}={}){
-    const p=.056,wide=a.kind==="gallery"?.092:.065,mid=a.y+(a.spring-a.y)*.57;
-    const height=a.spring-a.y,step=a.w/bars;
-    for(let i=0;i<bars;i++){
-      const x=a.u+(i+.5-bars/2)*step;
-      panel(f,shade?m.shadow:glass[(i+Math.floor(Math.abs(a.u)))%glass.length],x-step/2,x+step/2,a.y,a.spring,d);
-      if(!map&&!shade)f.box(m.panes[(i+2)%glass.length],x,mid-.19,d-.001,step*.98,.33,.008);
-    }
-    for(let i=0;i<seg;i++){
-      const [x,y]=curve(a,i),[X,Y]=curve(a,i+1);
-      front(f,shade?m.shadow:glass[1%glass.length],[[a.u,a.spring,d],[X,Y,d],[x,y,d]]);
-      line(f,finish,[x,y,d+.026],[X,Y,d+.026],wide,wide);
-    }
-    for(let i=0;i<=bars;i++){
-      const x=a.u-a.w/2+i*step;
-      const y=fan?a.spring:a.spring+Math.sqrt(Math.max(0,1-((x-a.u)/(a.w*.5))**2))*a.r;
-      f.box(finish,x,(a.y+y)/2,d+.025,i===0||i===bars?wide:p,y-a.y,.069);
-    }
-    for(const y of [a.y,mid,a.spring])f.box(finish,a.u,y,d+.035,a.w+.037,wide,.09);
+    };
+    const slat=fill.userData?.slat?[1.6,1/.44]:null,foot=()=>bottom+rim;
+    // The timber is a ring; the glass or the slats lie 3 cm behind it.
     if(!map){
-      if(!fan&&!louver){
-        f.box(finish,a.u,a.y+height*.26,d+.035,a.w,.037,.048);
-        const r=a.r*.43,row=a.spring+r,extent=Math.sqrt(1-(r/a.r)**2)*a.w;
-        if(a.r>.36)f.box(finish,a.u,row,d+.034,extent,.036,.052);
-      }
-      if(fan)for(let i=1;i<5;i++){
-        const [x,y]=curve(a,i,5);
-        line(f,finish,[a.u,a.spring,d+.041],[x,y,d+.041],.038,.052);
-      }
-      if(louver){
-        for(let y=a.y+.10;y<a.spring-.06;y+=.105)f.box(m.steel,a.u,y,d+.039,a.w-.096,.028,.075);
-      }
+      const side=x=>front(f,edge,[[x,bottom,d],[x+rim,bottom,d],[x+rim,Math.max(bottom,up(x+rim,0)),d],[x,Math.max(bottom,up(x,0)),d]],flip);
+      side(l);side(r-rim);panel(f,edge,l+rim,r-rim,bottom,bottom+rim,d,flip);
+      strip(l+rim,r-rim,x=>Math.max(foot(),up(x,rim)),x=>Math.max(foot(),up(x,0)),d,edge);
     }
-  }
-  const aperture=(u,y,spring,r,w,kind)=>({u,y,spring,r,w,kind});
-  const main=frame(south,0,bounds.end),back=frame(north,0,-bounds.end,Math.PI);
-  const storeNames=["西港城","HANDMADE DESSERT","上環西港城","WESTERN MARKET","布藝・手作"];
-  const counts={towerWindows:0,streetBays:0,towerParapets:0,roofBands:0};
-  function plinth(f,left,right,openings=[]){
-    const top=1.65;
-    panel(f,m.joint,left,right,0,top,.060);
-    for(let row=0;row<4;row++){
-      const h=top/4,y=(row+.5)*h;
-      for(let start=left-(row%2)*.60;start<right;start+=1.22){
-        const a=Math.max(left,start+.018),b=Math.min(right,start+1.201);
-        if(openings.some(o=>y>=o.y-.02&&a<o.u+o.w/2&&b>o.u-o.w/2))continue;
-        f.box(m.granite,(a+b)/2,y,.049,b-a,h-.021,.091);
-      }
-    }
-  }
-  function cornice(f,left,right,y,d=.09,dentil=false){
-    for(const [rise,height,projection,material] of [[-.14,.12,.14,m.buff],[-.027,.084,.22,m.cream],[.045,.053,.32,m.cream],[.125,.095,.39,m.cream],[.185,.043,.24,m.buff]]){
-      f.box(material,(left+right)/2,y+rise,d,right-left,height,projection);
-    }
-    if(dentil&&!map)for(let x=left+.18;x<right-.07;x+=.27)f.box(m.buff,x,y-.205,d+.070,.097,.089,.124);
-  }
-  function piping(f,u,bottom,top,d=.15){
-    line(f,m.iron,[u,bottom,d],[u,top,d],.052,.052,cylinder);
+    strip(l+rim,r-rim,foot,x=>Math.max(foot(),up(x,rim)),d+(map?0:flip?.03:-.03),fill,slat);
     if(map)return;
+    for(let i=1;i<cols;i++){
+      const x=l+rim+(r-l-2*rim)*i/cols,y=up(x,rim);if(y>bottom+rim+.03)f.box(edge,x,(bottom+rim+y)/2,d+(flip?.012:-.012),bar,y-bottom-rim,.03);
+    }
+    const high=Math.max(up(l+rim,rim),up((l+r)/2,rim),up(r-rim,rim));
+    for(let i=1;i<rows;i++){
+      const y=bottom+rim+(high-bottom-rim)*i/rows;let L=l+rim,R=r-rim;
+      if(top==null){while(L<R&&up(L,rim)<y)L+=.02;while(R>L&&up(R,rim)<y)R-=.02;}
+      if(R-L>.05)f.box(edge,(L+R)/2,y,d+(flip?.012:-.012),R-L,bar,.03);
+    }
+  }
+  // A casement, shut or swung out about its outer edge (`open` is the side of the hinge).
+  function hung(f,a,l,r,bottom,top,d,edge,fill,opts,open){
+    if(!open)return leaf(f,a,l,r,bottom,top,d,edge,fill,opts);
+    const h=open>0?r:l,p=f.at(h,0,d),A=f.a+open*1.15,w=frame(f.p,p.x-Math.cos(A)*h,p.z+Math.sin(A)*h,A);
+    for(const flip of [false,true])leaf(w,a,l,r,bottom,top,flip?-.02:.02,edge,fill,{...opts,flip});
+    panel(f,m.pane,l,r,bottom,top,d-.06);
+  }
+  for(const k of ["shutMauve","shutPlum","shutRed","shutTeak"])m[k].userData.slat=true;
+  // The dark frame of an arched window: round the arch, the mullions at `cols` and the transoms.
+  function casing(f,a,d,cols,transoms,M=m.dark,w=.085,bottom=a.y,open=false){
+    for(let i=0;i<seg;i++){const [x,y]=curve(a,i),[X,Y]=curve(a,i+1);line(f,M,[x,y,d],[X,Y,d],w,.1);}
+    for(const s of [-1,1])f.box(M,a.u+s*(a.w/2-w/4),(bottom+a.spring)/2,d,w,a.spring-bottom,.1);
+    for(const x of cols){const y=crown(a,x);f.box(M,x,(bottom+y)/2,d,w*.8,y-bottom,.085);}
+    for(const y of transoms)f.box(M,a.u,y,d,a.w,w*.85,.09);
+    seal(f,a,d-(open?.045:.11),open?.17:9);
+  }
+  const seal=(...a)=>{if(!map)window.sealWesternMarketArch({m,seg,curve,front,panel},...a);};
+  const aperture=(u,y,spring,r,w,kind)=>({u,y,spring,r,w,kind});
+  const flat=(u,y,spring,r,w,more)=>({u,y,spring,r,w,flat:true,...more});
+  const main=frame(south,0,bounds.end),back=frame(north,0,-bounds.end,Math.PI);
+  const counts={towerWindows:0,streetBays:0,towerParapets:0,roofBands:0};
+  // The granite base: jointed blocks on a skin 5 cm proud of the brick.
+  function plinth(f,left,right,top,openings=[]){
+    let edge=left;
+    const run=(a,b)=>{if(b-a<.02)return;panel(f,m.ashlar,a,b,0,top,.05);front(f,m.ashlar,[[a,top,.05],[b,top,.05],[b,top,0],[a,top,0]]);
+      front(f,m.ashlar,[[a,0,0],[a,0,.05],[a,top,.05],[a,top,0]]);front(f,m.ashlar,[[b,0,.05],[b,0,0],[b,top,0],[b,top,.05]]);};
+    for(const o of openings.filter(o=>o.y<top-.05)){run(edge,o.u-o.w/2);edge=o.u+o.w/2;}
+    run(edge,right);
+  }
+  // A cornice or string course; its real profile is cut near by. `corner` 1 mitres the ends, `from` 7 leaves the lower cove out.
+  const stone={from:7,low:m.granite,top:m.granite};
+  function cornice(f,left,right,y,d,{corner=0,k=1,from=0,low=m.cream,top=m.pale}={}){
+    if(!map)return window.cutWesternMarketCornice(front,f,left,right,y,d,{corner,k,from,low,top});
+    const x=(left+right)/2,w=right-left+corner*.4,h=from?.1*k:.33*k;
+    f.box(low,x,y-h/2,d/2,w,h,d+.16*k);f.box(top,x,y+.1*k,d/2,w+corner*.2,.21*k,d+.46*k);
+  }
+  function piping(f,u,bottom,top,d=.15,arms=[],hopper=true){
+    line(f,m.pipe,[u,bottom,d],[u,top,d],.052,.052,cylinder);
+    for(const [y,to,rise=0] of arms)line(f,m.pipe,[u,y,d],[to,y+rise,d],.055,.055,cylinder);
+    if(map)return;
+    if(hopper)f.box(m.pipe,u,top+.06,d,.2,.2,.17);
     for(let y=bottom+.36;y<top;y+=1.92){
-      line(f,m.steel,[u,y,d],[u,y+.043,d],.067,.067,cylinder);
-      f.box(m.iron,u,y,d*.46,.071,.057,d);
+      line(f,m.clamp,[u,y,d],[u,y+.09,d],.07,.07,cylinder);
+      f.box(m.clamp,u,y+.05,d*.46,.17,.035,d);
     }
+    for(const [y,to,rise=0] of arms){const e=.1*Math.sign(u-to);line(f,m.pipe,[to+e,y+rise,d],[to,y+rise,d],.072,.072,cylinder);}
   }
-  function sill(f,a,large=false){
-    f.box(m.cream,a.u,a.y-.056,.090,a.w+(large?.34:.18),large?.137:.099,large?.32:.20);
-    if(!map)f.box(m.buff,a.u,a.y-.127,.058,a.w+.127,.037,.15);
+  function sill(f,a,d=.09,h=.13,over=.09){
+    f.box(m.buff,a.u,a.y-h/2,d,a.w+over*2,h,.24);
   }
-  function towerSet(f,u,frontFace){
-    const bottom=[{y:1.67,spring:2.67,r:.60,w:2.30},{y:5.43,spring:6.64,r:1.05,w:2.30},{y:9.29,spring:10.54,r:1.03,w:2.30}];
-    const rooms=frontFace?bottom.flatMap(a=>[-1.86,1.86].map(s=>({u:u+s,...a}))):
-      [aperture(u-1.63,1.66,2.49,.64,1.48),aperture(u+1.47,1.66,2.49,.64,1.48)];
-    let low=0;
-    const left=u-4.76,right=u+4.76;
-    for(const high of [4.91,8.84,12.59]){
-      wallRun(f,left,right,low,high,rooms.filter(a=>a.y>=low&&a.spring+a.r<high));
-      low=high;
+  const booth=(...a)=>{if(!map)window.buildWesternMarketBooth({m,panel,front},...a);};
+  // Ground-floor openings of the towers, by what the photographs show in each.
+  function doorway(f,a,kind,d){
+    const l=a.u-a.w/2,r=a.u+a.w/2,q=a.w/4,door=a.y+.06,rail=2.42,over=2.95;
+    if(kind==="window"){
+      // Connaught Road: four mauve casements of two by three panes and two louvred lights in the arch.
+      casing(f,a,d,[a.u],[a.spring-.02],map?m.dark:m.sash,.05);
+      for(let i=0;i<4;i++)leaf(f,a,l+.03+i*(a.w-.06)/4,l+.03+(i+1)*(a.w-.06)/4,a.y+.03,a.spring-.04,d+.03,m.mauve,m.pane,{rows:3,cols:2,rim:.075,bar:.046});
+      for(const s of [0,1])leaf(f,a,s?a.u+.05:l+.09,s?r-.09:a.u-.05,a.spring+.04,null,d+.02,m.mauve,m.shutMauve);
+      return;
     }
-    plinth(f,left,right);
-    for(const a of rooms){
-      const isLow=a.y<2;
-      trim(f,a,isLow?.34:.176,{joints:isLow?11:13,keystone:!isLow,palette:isLow?[m.buff,m.terra,m.cream,m.terra]:[m.terra,m.terra,m.terra,m.buff]});
-      if(!isLow){
-        f.box(m.cream,a.u,a.spring+a.r+.78,.054,a.w+.34,.094,.166);
-        f.box(m.cream,a.u,a.spring+a.r+.41,.12,.28,.69,.25);
+    if(kind==="red"){
+      // South-west, 2025: a pair of louvred doors between two fixed leaves, plain panels, louvres in the arch.
+      casing(f,a,d,[],[rail,over]);for(const x of [l+q,r-q])f.box(m.dark,x,(a.y+over)/2,d,.09,over-a.y,.09);f.box(m.dark,a.u,(over+a.spring+a.r)/2,d,.1,a.spring+a.r-over,.09);
+      for(const [x,X] of [[l+.05,l+q-.045],[l+q+.045,a.u-.006],[a.u+.006,r-q-.045],[r-q+.045,r-.05]]){
+        for(const [b,t] of [[door,1.12],[1.12,rail-.05]])leaf(f,a,x,X,b,t,d+.02,m.door,m.shutRed,{rim:.1});
       }
-      windowFrame(f,a,{bars:4,fan:false,finish:a.y>4?m.zinc:m.frame});
-      sill(f,a);
-      if(isLow)counts.towerWindows++;
+      for(let i=0;i<4;i++)leaf(f,a,l+.06+i*q,l+(i+1)*q-.05,rail+.05,over-.05,d+.02,m.door,m.door);
+      for(const s of [0,1])leaf(f,a,s?a.u+.05:l+.1,s?r-.1:a.u-.05,over+.05,null,d+.02,m.door,m.shutRed,{rim:.07});
+      if(!map)for(const s of [-1,1])f.box(m.pipe,a.u+s*.06,1.13,d+.05,.05,.13,.05);
+      return;
     }
-    cornice(f,left-.16,right+.16,12.62,.12,true);
-    const topWindows=frontFace?[-2.70,-.90,.90,2.70].map(k=>aperture(u+k,13.34,14.70,.61,1.27)):[];
-    wallRun(f,left,right,12.69,15.79,topWindows);
-    for(const a of topWindows){
-      trim(f,a,.139,{joints:10,palette:[m.terra,m.terra,m.buff,m.terra]});
-      windowFrame(f,a,{bars:2,louver:true,finish:m.zinc,shade:true});
-      sill(f,a);f.box(m.cream,a.u,15.44,.11,.27,.58,.28);
+    // Shops: dark timber, a fascia or an awning, glass with the shop behind it.
+    const sign=kind==="stage"||kind==="gallery",wood=kind==="tailor"?m.door:m.dark;
+    casing(f,a,d,kind==="gallery"?[]:[a.u],[over],wood,.085,a.y,kind==="gallery");if(kind==="gallery")seal(f,{...a,y:rail},d-.08,9);
+    for(const s of [0,1])leaf(f,a,s?a.u+.05:l+.09,s?r-.09:a.u-.05,over+.04,null,d+.02,wood,sign?m.shutTeak:m.gloom);
+    f.box(kind==="stage"?m.signRed:sign?m.dark:m.fascia,a.u,(rail+over)/2+.03,d+.07,a.w-.02,over-rail+.02,.12);
+    if(kind==="stage")label(f,a.u,(rail+over)/2+.03,d+.137,a.w-.2,.42, "大舞臺",{color:"#1c1213",font:"700 104px 'Kaiti TC','STKaiti','BiauKai','DFKai-SB','KaiTi',serif"});
+    if(kind==="stage"&&!map){f.box(m.canvas,a.u,rail-.10,d+.07,a.w-.02,.2,.12);label(f,a.u,rail-.10,d+.137,a.w-.5,.15,"THE GRAND STAGE",{color:"#d9cfc2",font:"600 34px Georgia, serif"});}
+    if(kind==="awning"){
+      f.box(m.white,a.u,over-.03,d+.1,a.w,.06,.22);f.box(m.white,a.u,over-.17,d+.2,a.w-.06,.13,.14);
+      front(f,m.canvas,[[l,2.5,d+.38],[r,2.5,d+.38],[r,2.72,d+.27],[l,2.72,d+.27]]);
+      if(!map)for(let i=0;i<9;i++)f.box(m.canvas,l+(i+.5)*a.w/9,2.44-(i%2)*.025,d+.385,a.w/9,.16,.012);
+      // 2025-08: a white aluminium door, and plywood with a wire lattice beside it.
+      f.box(m.white,a.u-.05,(door+rail)/2,d+.02,.09,rail-door,.07);f.box(m.white,l+.12,(door+rail)/2,d+.02,.09,rail-door,.07);
+      f.box(m.white,(a.u+l)/2+.03,door+.12,d+.02,a.u-l-.2,.24,.06);f.box(m.white,(a.u+l)/2+.03,rail-.06,d+.02,a.u-l-.2,.1,.06);
+      panel(f,m.gloom,l+.16,a.u-.09,door+.24,rail-.1,d);
+      panel(f,m.shadow,a.u,r-.04,a.y,rail,d-.12);panel(f,m.ply,a.u+.05,r-.12,a.y+.12,1.55,d-.05);
+      if(!map)window.wireWesternMarketDoor({m,line},f,a,r,d);
+      return;
+    }
+    if(kind==="porchdoor"&&!map)f.box(m.zinc,a.u,over,d+.5,a.w+.1,.07,.95);
+    if(kind==="stage"||kind==="closed"||kind==="porchdoor"){
+      // Morrison Street 2022, and south-east 2025: panelled leaves with two columns of red panes.
+      for(let i=0;i<4;i++){
+        const x=l+.06+i*(a.w-.12)/4,X=x+(a.w-.12)/4-.012;
+        leaf(f,a,x,X,door,1.15,d+.02,m.maroon,m.maroon,{rim:.09});leaf(f,a,x,X,1.15,rail-.02,d+.02,m.maroon,kind==="stage"?m.ruby:m.gloom,{rim:.09,rows:3});
+      }
+      if(!map)f.box(m.brass,a.u+.07,1.1,d+.05,.05,.14,.05);
+      return;
+    }
+    // The shop window at the north end of Morrison Street.
+    if(map)panel(f,m.gloom,l+.05,r-.05,door+.2,rail,d);else window.dressWesternMarketGallery({T,m,shops,mat,tile,random,front,panel,label,booth},f,a,rail,over,d);
+    f.box(wood,a.u,door+.1,d,a.w-.06,.2,.09);
+  }
+  // A tower front: three storeys in two tall recesses that end in an arch, under the arcaded top floor.
+  const baseTop={south:1.68,north:1.95,side:1.80};
+  function towerFront(f,u,street){
+    const bays=[-1.82,1.82].map(s=>u+s),B=baseTop[street],left=u-4.76,right=u+4.76,deep=.22,d=-.45,isSouth=street==="south";
+    wallRun(f,left,right,0,12.59,bays.map(x=>({...aperture(x,0,10.62,1.14,2.46),stone:B,rings:5})),{depth:deep,back:false});
+    const holes=bays.map(x=>[flat(x,isSouth?.10:B+.02,2.95,.57,2.36,{stone:B}),flat(x,5.79,7.05,.68,2.46,{rings:4}),{...aperture(x,9.66,10.62,1.14,2.46),rings:0}]);
+    let low=0;
+    for(const [k,high] of [4.9,8.84,12.55].entries()){wallRun(f,left,right,low,high,holes.map(h=>h[k]),{at:-deep,depth:.4});low=high;}
+    // The base also steps back into the recesses.
+    plinth(f,left,right,B,bays.map(x=>aperture(x,0,0,0,2.46)));
+    if(!isSouth)for(const x of bays)panel(f,m.ashlar,x-1.23,x+1.23,0,B,-deep+.03);
+    for(const [i,[g,a,b]] of holes.entries()){
+      const x=bays[i];
+      // Three stepped rings of pale granite over the ground floor.
+      ringed(f,g,.06,.10);
+      const kind=isSouth?(u<0?["red","awning"]:["porchdoor","closed"])[i]:"window";
+      doorway(f,g,kind,isSouth?-.62:-.5);
+      if(!isSouth)sill(f,g,-.1,.1,.03);else f.box(m.granite,x,.05,-.3,2.4,.1,.75);
+      // First floor.
+      const four=k=>[1,2,3].map(j=>k.u-k.w/2+j*k.w/4),edge=isSouth?m.plum:m.mauve,fill=isSouth?m.shutPlum:m.pane,C=isSouth||map?m.dark:m.sash,wide=isSouth?0:.02;
+      for(const [n,[k,cut]] of [[a,isSouth?a.y+.72:a.spring-.08],[b,b.spring]].entries()){
+        casing(f,k,d,isSouth?four(k):n?[]:[k.u],[k.y+.03,cut],C,isSouth?.085:.055);
+        // North: a pair of casements between two single ones above, two pairs below; four panes high, one light each side of the arch.
+        if(!isSouth&&n){for(const s of [-1,1])f.box(C,k.u+s*k.w/4,(k.y+cut)/2,d,.05,cut-k.y,.085);f.box(C,k.u,cut+k.r/2,d,.05,k.r,.085);}
+        for(let j=0;j<4;j++){
+          const l=k.u-k.w/2+j*k.w/4+.045-wide,r=l+k.w/4-.09+2*wide,side=!map&&(j===0||j===3),east=u<0?1:0;
+          // A few casements stand open, as in the photographs of 2022 and 2025.
+          const A=side&&(i*3+j+east+(isSouth?1:0))%4===0,ajar=n?!A&&side&&(i+j+east)%5===1:A;
+          hung(f,k,l,r,k.y+.08-wide,cut-.045+wide,d+.02,edge,fill,isSouth?{}:{rows:4,rim:.085,bar:.05},ajar&&(j?1:-1));
+          if(isSouth)leaf(f,k,l,r,cut+.045,null,d+.02,edge,fill);
+          else if(j<2)leaf(f,k,j?k.u+.02:k.u-k.w/2+.03,j?k.u+k.w/2-.03:k.u-.02,cut+.025,null,d+.02,edge,fill,{rim:.075});
+        }
+      }
+      sill(f,a,-.08);sill(f,b,-.08);
+      f.box(m.pale,x,8.46,-.06,2.6,.12,.36);f.box(m.pale,x,8.33,-.09,2.46,.16,.28);
+      key(f,x,7.66,8.27,.3,.5,.03,.3);key(f,x,11.45,12.7,.36,.6,.21,.45);
+      if(!map&&isSouth)for(const k of [-.44,0,.44]){const o=[[x+k,8.93],[x+k+.21,9.14],[x+k,9.35],[x+k-.21,9.14]];front(f,m.diamond,o.map(p=>[...p,-deep+.012]));}
+      counts.towerWindows+=isSouth?2:3;
+    }
+    cornice(f,left-.005,right+.005,12.73,.12,{corner:1});
+    // The top floor: four arches between brick strips. South, an open loggia with low casements behind; north, shutters under a flat canopy.
+    const top=[-2.69,-.9,.9,2.69].map(k=>aperture(u+k,13.62,14.92,.64,1.24));
+    wallRun(f,left,right,12.80,16.45,top,{depth:.42});
+    for(const a of top){
+      const l=a.u-a.w/2,r=a.u+a.w/2;
+      trim(f,a,map?.24:.12,{d:.05,lift:.09,joints:map?5:1,palette:[m.pale]});if(!map)trim(f,a,.13,{from:.12,d:.10,lift:.14,joints:1,palette:[m.pale]});
+      key(f,a.u,15.44,16.08,.17,.36,.16,.2);sill(f,a,.05,.1,.07);
+      if(isSouth){
+        if(!map)window.backWesternMarketLoggia({m,panel,front},f,l,r);
+        else panel(f,m.shadow,l,r,13.62,15.6,-.4);
+        // The dark casements reach a third of the way up.
+        const k={...a};f.box(m.dark,a.u,14.42,-.36,a.w,.07,.07);
+        for(const s of [0,1])leaf(f,k,l+.05+s*(a.w-.1)/2,l+.05+(s+1)*(a.w-.1)/2-.02,13.66,14.38,-.36,m.plum,m.shadow,{rim:.07,rows:2});
+      }else{
+        casing(f,a,-.2,[a.u],[a.spring-.1],m.mauve,.06);
+        for(const s of [0,1]){const x=s?a.u+.02:l+.04,X=s?r-.04:a.u-.02;for(const [b,t] of [[13.66,14.24],[14.24,14.78]])leaf(f,a,x,X,b,t,-.18,m.mauve,m.shutMauve,{rim:.06});leaf(f,a,x,X,14.86,null,-.18,m.mauve,m.pane,{rim:.04});}
+      }
       counts.towerWindows++;
     }
-    cornice(f,left+.45,right-.45,15.76,.15,frontFace);
-    for(const s of [-1,1]){
-      const x=u+s*4.44;
-      f.box(m.terra,x,14.97,.17,.89,4.47,.61);
-      for(let k=0;k<8;k++)f.box(m.cream,x,12.99+k*.54,.192,.908,.158,.67);
-      f.box(m.buff,x,17.24,.176,1.00,.24,.70);f.box(m.cream,x,17.41,.188,1.18,.12,.85);
+    for(const k of [-3.6,-1.795,0,1.795,3.6]){f.box(m.brick,u+k,14.85,.05,.34,3.95,.2);f.box(m.buff,u+k,16.86,.07,.44,.09,.3);}
+    for(const k of [-2.69,-.9,.9,2.69])f.box(m.pale,u+k,16.12,.06,1.44,.12,.26);
+    if(!isSouth){
+      f.box(m.pale,u,16.24,.52,8.1,.09,1.0);f.box(m.buff,u,16.19,1.0,8.1,.14,.06);
+      for(const k of [-3.6,-1.795,0,1.795,3.6])for(let i=0;i<(map?1:4);i++){const t=i*Math.PI/8,T_=(i+1)*Math.PI/8,q=x=>[u+k,15.62+.56*Math.sin(x),.94-.80*Math.cos(x)+.0];line(f,m.pale,q(t),q(map?Math.PI/2:T_),.1,.09);}
     }
-    const crest=[[-4.12,16.92],[-3.91,16.76],[-3.72,16.29],[-3.40,16.18],[-3.03,16.31],[-2.81,16.75],
-      [-2.46,16.80],[-2.45,17.02],[-1.82,17.24],[-1.10,17.41],[0,17.50],[1.10,17.41],[1.82,17.24],
-      [2.45,17.02],[2.46,16.80],[2.81,16.75],[3.03,16.31],[3.40,16.18],[3.72,16.29],[3.91,16.76],[4.12,16.92]];
-    for(let i=1;i<crest.length;i++){
-      const [x,y]=crest[i-1],[a,b]=crest[i],leftX=u+x,rightX=u+a;
-      if(rightX-leftX<.004)continue;
-      front(f,m.brick,[[leftX,15.69,.020],[rightX,15.69,.020],[rightX,b,.020],[leftX,y,.020]]);
-      front(f,m.brick,[[leftX,15.69,-.41],[rightX,15.69,-.41],[rightX,b,-.41],[leftX,y,-.41]],true);
-      for(const shift of [0,-.118])line(f,shift===0?m.cream:m.buff,[leftX,y+shift,-.13],[rightX,b+shift,-.13],shift===0?.115:.068,.525);
-    }
+    crest(f,u);
     counts.towerParapets++;
-    if(frontFace)piping(f,u-.02,1.61,12.46,.11);
+    piping(f,u-.02,.12,12.2,.13,[[8.36,u-.95],[4.55,u+.72,.08]]);
+  }
+  // The line of a parapet: a low curved scoop beside each corner pier, shoulders, and a flat arch between them.
+  function crest(f,u,plain=false){
+    const half=plain?[[4,17.0],[3.85,16.84],[3.5,16.66],[3.1,16.72],[2.75,17.02],[2.45,17.42],[2.4,17.6],[1.0,17.66],[0,17.66]]
+      :[[4,17.0],[3.85,16.78],[3.5,16.6],[3.1,16.66],[2.75,16.92],[2.42,17.18],[2.38,17.3],[1.7,17.54],[.9,17.7],[0,17.76]];
+    const points=[...half.map(([x,y])=>[-x,y]),...half.slice(0,-1).reverse()];
+    for(let i=1;i<points.length;i++){
+      const [x,y]=points[i-1],[X,Y]=points[i],L=u+x,R=u+X;
+      front(f,m.brick,[[L,16.45,0],[R,16.45,0],[R,Y,0],[L,y,0]]);
+      front(f,m.brick,[[L,16.45,-.42],[R,16.45,-.42],[R,Y,-.42],[L,y,-.42]],true);
+      line(f,m.pale,[L,y+.03,-.2],[R,Y+.03,-.2],.1,.56);if(!map)line(f,m.buff,[L,y-.07,-.2],[R,Y-.07,-.2],Math.abs(Math.sin(f.a))>.5?.04:.07,.48);
+    }
+    if(!plain)f.box(m.buff,u,17.1,.03,4.5,.1,.2);
+  }
+  // The long flank of a tower: blind brick, a flue breast on a stone corbel, and two arches at the street.
+  function towerFlank(f,out,open,street=false){
+    const left=-4.675,right=4.675,holes=open?[flat(out*1.70,.1,2.9,.6,2.13,{stone:baseTop.side}),flat(-out*2.23,.1,2.9,.6,1.83,{stone:baseTop.side})].sort((a,b)=>a.u-b.u):[];
+    wallRun(f,left,right,0,12.7,holes);wallRun(f,left,right,12.7,16.45);
+    plinth(f,left,right,baseTop.side,holes);
+    for(const a of holes){
+      ringed(f,a,.1,.45);
+      doorway(f,a,!street?"closed":a.u*out>0?"stage":"gallery",-.42);counts.towerWindows++;
+    }
+    if(open)f.box(m.brick,0,11.75,.03,1.96,13.9,.1);
+    if(open){for(const [y,h,w,k] of [[4.72,.14,2.24,.34],[4.58,.14,2.1,.26],[4.47,.08,1.98,.18]])f.box(y>4.6?m.buff:m.granite,0,y,.05,w,h,k);}
+    cornice(f,left,right,12.73,.12,{corner:1});
+    crest(f,0,open);
+    // The flue stack above the parapet, with its corbelled cap.
+    if(open){f.box(m.brick,0,18.0,-.2,1.96,1.2,.6);for(const [y,w,k] of [[18.5,2.08,.72],[18.64,2.24,.86],[18.78,2.36,.98]])f.box(y>18.7?m.buff:m.brick,0,y,-.2,w,.14,k);
+      if(!map)f.box(m.shadow,0,18.12,.104,.7,.07,.02);}
+  }
+  function pier(x,z){
+    for(let k=0;k<6;k++)box(towers,m.brick,x,13.195+k*.78,z,.98,.39,.98);
+    for(let k=0;k<5;k++)box(towers,m.pale,x,13.585+k*.78,z,1.0,.39,1.0);
+    box(towers,m.buff,x,17.24,z,1.1,.16,1.1);box(towers,m.brick,x,17.38,z,1.04,.12,1.04);box(towers,m.buff,x,17.54,z,1.24,.2,1.24);
   }
   const u=(bounds.side+3.62)/2;
-  for(const f of [main,back])for(const s of [-1,1])towerSet(f,s*u,true);
+  for(const [f,street] of [[main,"south"],[back,"north"]])for(const s of [-1,1])towerFront(f,s*u,street);
   for(const x of [-1,1])for(const z of [-1,1]){
-    const f=frame(towers,x*bounds.side,z*(bounds.end+bounds.wing)*.5,x*Math.PI/2);
-    towerSet(f,0,false);
-    const inner=frame(towers,x*3.63,z*(bounds.end+bounds.wing)*.5,-x*Math.PI/2);
-    towerSet(inner,0,false);
-    const cap=frame(towers,x*u,z*bounds.wing,z<0?0:Math.PI);
-    const returnSide=-x*z;
-    const n0=Math.min(returnSide*3.38,returnSide*4.76),n1=Math.max(returnSide*3.38,returnSide*4.76);
+    const mid=z*(bounds.end+bounds.wing)*.5;
+    towerFlank(frame(towers,x*bounds.side,mid,x*Math.PI/2),-x*z,true,x>0&&z<0);
+    towerFlank(frame(towers,x*3.63,mid,-x*Math.PI/2),0,false);
+    for(const px of [x*(bounds.side-.43),x*(3.63+.43)])for(const pz of [z*(bounds.end-.43),z*(bounds.wing+.43)])pier(px,pz);
+    const cap=frame(towers,x*u,z*bounds.wing,z<0?0:Math.PI),returnSide=-x*z*(z<0?1:1);
+    const outer=z<0?x:-x,n0=Math.min(outer*3.38,outer*4.76),n1=Math.max(outer*3.38,outer*4.76);
     wallRun(cap,n0,n1,0,12.65);
-    plinth(cap,n0,n1);
-    cornice(cap,-4.72,4.72,12.62,.12,true);
-    const two=[aperture(-1.64,13.31,14.26,.55,1.16),aperture(1.64,13.31,14.26,.55,1.16)];
-    wallRun(cap,-4.67,4.67,12.66,16.30,two);
-    for(const a of two){windowFrame(cap,a,{bars:2,louver:true,finish:m.zinc});sill(cap,a);}
-    for(let k=0;k<11;k++)f.box(m.granite,z===x?4.63:-4.63,2.15+k*.77,.10,.31,.095,.13);
+    plinth(cap,n0,n1,baseTop.side);
+    cornice(cap,-4.765,4.765,12.73,.12,{corner:1});
+    const two=[aperture(-1.64,13.51,14.46,.55,1.16),aperture(1.64,13.51,14.46,.55,1.16)];
+    wallRun(cap,-4.67,4.67,12.66,16.45,two);crest(cap,0);
+    for(const a of two){casing(cap,a,-.3,[a.u],[a.spring],m.mauve,.06);for(const s of [0,1]){leaf(cap,a,s?a.u+.02:a.u-.54,s?a.u+.54:a.u-.02,a.y+.05,a.spring-.04,-.28,m.mauve,m.shutMauve);leaf(cap,a,s?a.u+.02:a.u-.54,s?a.u+.54:a.u-.02,a.spring+.04,null,-.28,m.mauve,m.pane);}sill(cap,a);}
   }
 
-  const mainArch=aperture(0,.20,2.62,2.63,6.65,"main");
-  const gallery=[-2.21,0,2.21].map(k=>aperture(k,8.20,10.45,.93,1.75,"gallery"));
-  // Both ends of the building carry the same centrepiece: the three-ring granite arch, the
-  // lettered frieze and the columned gallery. Photographs of the Connaught Road West side
-  // (2017, 2019, 2021) show it there as on Des Voeux Road Central.
-  const entryGlass=[m.glass,m.panes[3]];
+  if(!map){const f=frame(towers,bounds.side,-19.7,Math.PI/2);f.box(m.fabric,3.85,3.35,.07,1.15,.26,.03);label(f,3.85,3.41,.09,1.1,.10,"Morrison Street",{color:"#26282a",font:"600 58px sans-serif"});label(f,3.85,3.29,.09,1.0,.11,"摩利臣街",{color:"#26282a",font:"600 62px sans-serif"});}
+  trimmed=m.cream;
+  // The centrepiece, alike at both ends: the three-ring granite arch, the lettered frieze and the columned gallery.
+  const mainArch=aperture(0,.05,2.73,2.15,5.9,"main");
+  const gallery=[-2.2,0,2.2].map(k=>aperture(k,7.90,10.06,.6,1.24,"gallery"));
   for(const [f,part] of [[main,south],[back,north]]){
-    wallRun(f,-3.66,3.66,0,7.96,[mainArch]);
-    wallRun(f,-3.66,3.66,7.96,12.66,gallery);
-    for(let i=0;i<3;i++){
-      const off=i*.208;
-      trim(f,{...mainArch,w:mainArch.w+off*2,r:mainArch.r+off*.77},.215,{d:.32-i*.080,lift:.31,joints:27,straight:.40});
-    }
-    if(!map)for(let ring=0;ring<3;ring++){
-      const off=ring*.208;
-      const a={...mainArch,w:mainArch.w+off*2,r:mainArch.r+off*.77};
-      for(let i=0;i<48;i++){
-        const [x,y]=curve(a,i,48),[X,Y]=curve(a,i+1,48);
-        line(f,m.buff,[x,y,.313-ring*.08],[X,Y,.313-ring*.08],.057,.065,cylinder);
+    const isSouth=f===main,B=isSouth?baseTop.south:baseTop.north,step=isSouth?.10:.45,arch={...mainArch,stone:B};
+    wallRun(f,-3.66,3.66,0,7.96,[arch]);
+    wallRun(f,-3.66,3.66,7.96,12.9,gallery);
+    plinth(f,-3.66,3.66,B,[arch]);
+    for(const [i,[from,wide,D]] of (map?[[0,.45,.2]]:[[0,.13,.02],[.13,.14,.12],[.27,.12,.22],[.39,.06,.29]]).entries())
+      trim(f,arch,wide,{from,d:D,lift:.3,joints:i===3?21:25,palette:[m.granite],rise:wide*2.4});
+    cornice(f,-3.62,3.62,6.82,.15,{k:.93,...stone});f.box(m.granite,0,6.63,.04,7.24,.22,.28);
+    f.box(m.cream,0,7.36,.10,7.24,.72,.17);f.box(m.buff,0,7.78,.17,7.28,.14,.36);
+    label(f,0,7.36,.192,4.9,.62,"WESTERN MARKET",{color:"#4a4334",font:"400 52px 'Times New Roman', Times, serif",spacing:"7px",cut:true});
+    for(const a of gallery){
+      trim(f,a,.24,{d:.08,lift:.2,joints:1,palette:[m.cream]});if(!map)trim(f,a,.1,{from:.16,d:.13,lift:.1,joints:1,palette:[m.cream]});
+      for(const s of [-1,1]){f.box(m.cream,a.u+s*(a.w/2+.13),9.98,.05,.32,.14,.22);}
+      key(f,a.u,10.72,11.62,.2,.4,.2,.22);
+      const edge=isSouth?m.plum:m.mauve,fill=isSouth?m.shutPlum:m.pane;
+      casing(f,a,-.44,[a.u],[8.86,a.spring-.02],isSouth?m.dark:m.mauve,.07);
+      for(const s of [0,1]){
+        const l=s?a.u+.03:a.u-a.w/2+.05,r=s?a.u+a.w/2-.05:a.u-.03;
+        leaf(f,a,l,r,7.95,8.83,-.42,edge,fill,{rows:isSouth?0:3,cols:isSouth?0:2,bar:.04});leaf(f,a,l,r,8.9,a.spring-.06,-.42,edge,fill,{rows:isSouth?0:4,cols:isSouth?0:2,bar:.04});leaf(f,a,l,r,a.spring+.02,null,-.42,edge,fill);
       }
     }
-    f.box(m.granite,0,6.90,.118,7.29,.28,.40);
-    f.box(m.buff,0,7.33,.112,7.22,.65,.19);
-    cornice(f,-3.66,3.66,7.75,.10,true);
-    label(f,0,7.34,.223,6.48,.62,"WESTERN MARKET",{color:"#282a27",font:"500 44px Georgia, serif"});
-    for(const a of gallery){trim(f,a,.21,{d:.12,keystone:true});windowFrame(f,a,{bars:3,fan:true,d:-.49});}
-    for(const x of [-3.24,-1.105,1.105,3.24]){
-      const shaft=f.at(x,9.71,.17);cyl(part,m.cream,shaft.x,9.71,shaft.z,.157,3.80);
-      for(const [y,w,h] of [[7.89,.50,.225],[8.04,.393,.112],[11.61,.39,.20],[11.74,.51,.12]]){
-        f.box(m.buff,x,y,.164,w,h,w*.86);
-      }
+    for(const x of [-3.36,-1.1,1.1,3.36]){
+      const shaft=f.at(x,9.71,.2);cyl(part,m.cream,shaft.x,9.76,shaft.z,.195,3.36);
+      for(const [y,w,h] of [[7.93,.50,.16],[8.06,.42,.10],[11.44,.40,.08],[11.53,.46,.1],[11.62,.52,.08]])f.box(m.cream,x,y,.2,w,h,w*.86);
     }
-    cornice(f,-3.72,3.72,11.83,.14,true);
-    cornice(f,-3.72,3.72,12.49,.142);
-    for(const s of [-1,0,1])f.box(m.cream,s*2.42,12.59,.16,.365,.15,.35);
-    const entryF=frame(part,0,(f===main?1:-1)*(bounds.end-1.90),f.a);
+    f.box(m.cream,0,11.86,.14,7.3,.4,.34);f.box(m.cream,0,12.26,.09,7.24,.42,.22);
+    cornice(f,-3.6,3.6,12.62,.142);
+    // The brick parapet, raised a little at both ends.
+    f.box(m.brick,0,13.18,-.12,7.2,.86,.36);f.box(m.buff,0,13.66,-.12,7.2,.1,.48);
+    for(const s of [-1,1]){f.box(m.brick,s*1.9,13.72,-.12,.62,.3,.4);f.box(m.buff,s*1.9,13.9,-.12,.74,.08,.5);}
+    if(!map)for(const s of [-1,1]){line(f,m.white,[s*1.75,7.95,.3],[s*2.35,9.7,2.3],.03,.03,cylinder);const b=f.at(s*2.35,9.72,2.32);sphere(part,m.white,b.x,b.y,b.z,.09);}
+    // The porch: brick side walls, a pale panelled ceiling, and a brick screen with two arched doorways.
+    const board=map?m.buff:mat("#d6d5cd",.9,{emissive:"#8d8b82",emissiveIntensity:.3}),dusky=m.dusky,deep=1.90,porch=frame(part,0,(isSouth?1:-1)*(bounds.end-deep),f.a),H=5.0;
     for(const s of [-1,1]){
-      const a=aperture(s*1.52,2.63,3.77,1.19,2.96);
-      windowFrame(entryF,a,{d:0,glass:entryGlass,bars:5,finish:m.frame});
-      entryF.box(m.frame,s*2.67,2.47,.013,.49,2.53,.17);
+      const x=s*3.02,q=[[x,0,0-.5],[x,0,-deep],[x,H,-deep],[x,H,-.5]];front(f,dusky,s<0?q:q.toReversed());
     }
-    entryF.box(m.terra,0,2.43,.013,5.98,.28,.17);
-    for(const x of [-2.84,-1.46,0,1.46,2.84])entryF.box(m.wood,x,1.36,-.03,.134,2.29,.23);
-    for(const x of [-2.37,2.37]){
-      entryF.box(m.clear,x,1.33,-.03,.82,2.06,.031);
-      entryF.box(m.frame,x,.56,.02,.85,.41,.08);
+    front(f,board,[[-3.05,H,-deep],[3.05,H,-deep],[3.05,H,-.3],[-3.05,H,-.3]]);
+    if(!map){for(let i=-4;i<=4;i++)f.box(m.zinc,i*.67,H-.005,-1.1,.02,.02,1.55);for(const z of [-.65,-1.3])f.box(m.zinc,0,H-.005,z,6.0,.02,.02);}
+    const doors=[-1.5,1.5].map(x=>aperture(x,step,3.42,1.24,2.52));
+    wallRun(porch,-3.05,3.05,0,H,doors,{depth:.3,skin:dusky});
+    if(!map)window.finishWesternMarketPorch({porch,part,doors,step,isSouth,m,frame,leaf,casing,crown,label});
+    else for(const a of doors){
+      const l=a.u-a.w/2,r=a.u+a.w/2,head=step+2.08,sash=head+.44,q=a.w/4,edge=isSouth?m.coral:m.rose;
+      porch.box(m.maroon,a.u,(head+sash)/2,-.02,a.w,sash-head,.28);casing(porch,a,-.12,[l+q,a.u,r-q],[sash+.52],m.dark,.07,sash);
+      for(let k=0;k<4;k++)leaf(porch,a,l+k*q+.04,l+(k+1)*q-.04,sash+.05,null,-.1,edge,k%3?m.stainGreen:m.stainRed);
+      for(const x of [l+q/2,r-q/2])porch.box(edge,x,(step+head)/2,-.12,q,head-step,.06);
+      panel(porch,m.shadow,l+q,r-q,step,head,-.2);
     }
-    if(f===main)label(entryF,0,2.44,.102,3.34,.23,"上環西港城",{color:"#ddb882",font:"600 34px sans-serif"});
-    for(let i=0;i<3;i++)f.box(m.granite,0,.06+i*.056,.43-i*.32,6.94,.10,.83);
+    // Three steps up on Connaught Road; level with the pavement on Des Voeux Road.
+    if(isSouth)f.box(m.stepping,0,.05,-.8,5.9,.1,2.3);
+    else{f.box(m.stepping,0,step/2,-.98,5.9,step,1.9);for(let i=0;i<2;i++)f.box(m.stepping,0,(i+1)*.075,.25-i*.31+.31,6.5,(i+1)*.15,.33);}
   }
 
+  // Shop windows of Morrison Street, 2022-09: dark cafes, a counter, and gowns with two figures at the north end.
   for(const s of [-1,1]){
     const f=frame(sides,s*bounds.body,0,s*Math.PI/2),half=bounds.wing,n=5,bay=half*2/n;
+    // Names over the shops of Morrison Street as photographed on 2022-09-24; the south bay cannot be read.
+    const names=s===1?["","HONEYMOON DESSERT","滿記甜品","西貢滿記出品","Journal de Chic"]:[];
     const openings=[],uppers=[];
     for(let i=0;i<n;i++){
       const x=-half+(i+.5)*bay;
-      openings.push(aperture(x,s===1?.20:1.63,3.86,1.86,3.42,"store"));
-      uppers.push(aperture(x,7.47,9.68,.95,3.36));
+      openings.push(aperture(x,s===1?.12:1.55,3.25,1.80,3.5,"store"));
+      uppers.push(flat(x,7.52,9.62,.66,3.45));
     }
     wallRun(f,-half,half,0,6.96,openings);
-    wallRun(f,-half,half,6.96,12.78,uppers);
+    wallRun(f,-half,half,6.96,12.3,uppers);
+    const bands=[m.granite,m.brick];
     for(const [i,a] of openings.entries()){
-      trim(f,a,bay*.50-a.w*.5-.021,{joints:14,palette:[m.terra,m.buff],d:.034,lift:.26,squareTop:6.67,straight:.59});
-      const y=(s===1?2.64:2.93);
-      fillArch(f,a,y,-.33,m.red);
-      if(!map){
-        for(const t of [-1,1])for(let z=y+.09;z<4.66;z+=.085){
-          const extent=a.w/2*Math.sqrt(Math.max(0,1-((Math.max(z,a.spring)-a.spring)/a.r)**2));
-          if(extent>.99)f.box(m.wood,a.u+t*(extent+.99)/2,z,-.294,extent-.99,.024,.057);
-        }
+      const edge=bay*.5-a.w*.5,l=a.u-a.w/2,r=a.u+a.w/2;
+      trim(f,a,edge,{joints:15,palette:[m.brick,m.granite],d:.05,lift:.4,squareTop:6.12});
+      // The piers: solid granite below, then courses of brick and stone up to the springing.
+      for(const t of [-1,1]){
+        const x=a.u+t*(a.w/2+edge/2);if(s===1)f.box(m.granite,x,.76,-.18,edge+.06,1.52,.5);
+        for(let k=0;k<4;k++)f.box(bands[(k+1)%2],x,1.52+(k+.5)*.4325,-.17,edge+(k%2?.06:.056),.4325,.44);
+        if(!map&&s===1)for(const y of [.5,1.0])f.box(m.joint,x,y,.071,edge,.014,.004);
       }
-      label(f,a.u,3.80,-.308,1.51,.22,"WESTERN MARKET",{font:"600 35px Georgia, serif"});
-      f.box(m.shadow,a.u,y-.085,-.244,3.36,.390,.29);
-      label(f,a.u,y-.074,-.094,2.80,.31,storeNames[i],{font:"600 32px sans-serif"});
-      if(s===1){
-        for(const t of [-1,1]){
-          f.box(m.clear,a.u+t*.801,1.35,-.404,.86,2.20,.021);
-          f.box(m.wood,a.u+t*1.24,1.35,-.313,.09,2.21,.13);
-          f.box(m.wood,a.u+t*.37,1.35,-.313,.09,2.21,.13);
-          f.box(m.wood,a.u+t*.81,.37,-.306,.84,.23,.12);
-        }
+      const d=-.30,signY=2.48;
+      f.box(m.fascia,a.u,signY,d+.12,a.w-.02,.62,.26);if(!map){f.box(m.dark,a.u,signY,d+.262,a.w-.7,.36,.03);f.box(m.fascia,a.u,signY+.33,d+.16,a.w,.07,.38);}
+      if(names[i])label(f,a.u,signY,d+.284,2.3,.3,names[i],{color:"#e4ded6",font:/[A-Z]/.test(names[i])?"500 46px sans-serif":"500 54px sans-serif"});
+      const arch={...a,y:2.86,w:a.w-.04,r:a.r-.02},q=(arch.w-.1)/4,L=arch.u-arch.w/2+.05,lit=s===1&&i===4;
+      casing(f,arch,d,lit||s===-1?[a.u-q,a.u,a.u+q]:[a.u-q*1.08,a.u+q*1.08],[arch.y+.04],m.dark,.09);
+      if(lit||s===-1){
+        for(let j=0;j<4;j++)leaf(f,arch,L+j*q+.04,L+(j+1)*q-.04,3.2,null,d+.02,m.salmon,lit?m.fan??m.amber:m.gloom,{rows:4,cols:2});
+        panel(f,m.salmon,L+q,L+3*q,2.92,3.18,d+.02);
       }else{
-        for(let k=-2;k<=2;k++){
-          f.box(m.panes[(i+3)%m.panes.length],a.u+k*.61,2.18,-.37,.55,1.17,.045);
-          f.box(m.frame,a.u+k*.61+.29,2.18,-.33,.06,1.19,.081);
-        }
-        f.box(m.granite,a.u,1.53,.054,3.60,.17,.19);
+        leaf(f,arch,L,a.u-q*1.08-.04,2.92,null,d+.02,m.salmon,m.shutRed);leaf(f,arch,a.u+q*1.08+.04,L+4*q,2.92,null,d+.02,m.salmon,m.shutRed);
+        leaf(f,arch,a.u-q*1.08+.04,a.u+q*1.08-.04,2.92,null,d+.03,m.dark,map?m.poster:shops.poster[i%2]);
+      }
+      if(s===1){
+        booth(f,a,d-.06,1.5,2.2);if(map)panel(f,m.shop,l+.05,r-.05,.30,2.18,d);else window.showWesternMarketShop({m,shops,front,face,sphere,cyl,box,T},f,i,l+.05,r-.05,d);
+        f.box(m.dark,a.u,.22,d,a.w-.06,.18,.1);f.box(m.dark,a.u,2.16,d,a.w-.06,.07,.1);
+        for(const x of i===4?[l+.06,a.u,r-.06]:[l+.06,l+1.15,r-1.15,r-.06])f.box(m.dark,x,1.18,d+.01,.07,1.98,.1);
+        f.box(m.granite,a.u,.1,-.05,a.w,.12,.5);
+      }else{
+        for(let k=0;k<4;k++)leaf(f,a,l+.06+k*(a.w-.12)/4,l+.06+(k+1)*(a.w-.12)/4,1.6,2.16,d+.02,m.salmon,m.pane,{cols:2});
+        f.box(m.granite,a.u,1.5,.03,a.w,.14,.26);
       }
       counts.streetBays++;
     }
-    for(const a of uppers){
-      trim(f,a,.33,{d:.15,joints:13,keystone:true});windowFrame(f,a,{bars:3,glass:[m.panes[1],m.panes[3]],louver:true});sill(f,a,true);
+    for(const [i,a] of uppers.entries()){
+      trim(f,a,.44,{from:.10,d:.16,lift:.3,joints:9,tall:.16,palette:[m.cream]});
+      const d=-.42,q=(a.w-.08)/4,L=a.u-a.w/2+.04,T_=9.1;
+      casing(f,a,d,[a.u-q,a.u,a.u+q],[],m.teak,.08);
+      // Louvres below a transom that rises over the middle pair, small magenta panes above.
+      for(let j=0;j<4;j++){
+        const l=L+j*q+.03,r=L+(j+1)*q-.03,mid=j===1||j===2,t=mid?T_+.2:T_;
+        leaf(f,a,l,r,a.y+.05,t-.04,d+.02,m.teak,m.shutTeak,{rim:.04});f.box(m.teak,(l+r)/2,t,d+.02,q,.07,.1);
+        const slatted=mid&&(i===1||i===2||i===3);leaf(f,a,l,r,t+.05,null,d+.02,slatted?m.buff:m.teak,slatted?m.shutTeak:m.magenta,{rows:slatted?0:2,cols:slatted?0:2,rim:slatted?.09:.045});
+      }
     }
+    const sillBand={k:.6,from:7,low:m.buff};
     for(let i=0;i<=n;i++){
-      const x=-half+i*bay;
-      f.box(m.terra,x,9.14,.027,.48,4.22,.24);f.box(m.cream,x,7.12,.087,.55,.10,.30);
-      f.box(m.terra,x,12.92,.038,.75,.59,.31);piping(f,x-.22,.23,12.52,.15);
+      const x=-half+i*bay,w=i===0||i===n?.5:.95;
+      f.box(m.brick,x,9.4,.06,w,5.4,.2);cornice(f,x-w/2-.05,x+w/2+.05,7.386,.16,sillBand);
+      cornice(f,x-w/2-.06,x+w/2+.06,11.656,.24,{k:1.6,from:7});f.box(m.cream,x,11.28,.1,w+.04,.34,.2);f.box(m.brick,x,12.75,-.02,w*.8,1.1,.44);
+      // A small round-headed stone crowns each pier.
+      if(i>0&&i<n){line(f,m.buff,[x,13.32,-.26],[x,13.32,.22],.3,.3,cylinder);f.box(m.buff,x,13.24,-.02,.86,.1,.5);}
+      const X=x+(i===0?.3:i===n?-.3:0),through=i>0&&i<n;piping(f,X,.12,through?6.0:6.05,.16,[],!through&&i===n);
+      if(through){piping(f,X,6.85,11.42,.345,[],false);for(const [a,b] of [[[X,6.0,.16],[X,6.12,.37]],[[X,6.12,.37],[X,6.7,.37]],[[X,6.7,.37],[X,6.85,.345]]])line(f,m.pipe,a,b,.055,.055,cylinder);}
     }
-    cornice(f,-half,half,6.73,.08,true);cornice(f,-half,half,12.58,.11,true);
-    if(s===-1)plinth(f,-half,half);
+    // Stone string course, sill band, the ornamented cornice and the parapet.
+    cornice(f,-half,half,6.437,.08,{k:.9,...stone});f.box(m.granite,0,6.25,.02,half*2,.22,.2);
+    cornice(f,-half,half,7.386,.06,sillBand);
+    f.box(m.cream,0,11.28,.04,half*2,.34,.2);if(!map)for(let x=-half+.6;x<half-.5;x+=.17){const c=Math.abs((x+half)/bay-Math.round((x+half)/bay))*bay;if(c>.55)f.box(m.buff,x,11.30,.155,.095,.2,.05);}
+    cornice(f,-half,half,11.656,.12,{k:1.6,from:7});
+    f.box(m.brick,0,12.45,-.1,half*2,.9,.4);f.box(m.buff,0,12.94,-.1,half*2,.1,.52);
+    if(s===-1)plinth(f,-half,half,1.5);
   }
 
   const roofX=11.43,ridgeHalf=2.13,roofEnds=[-15.56,15.56],slope=(floor.ridge-floor.eave)/roofX;
@@ -537,22 +671,32 @@ window.buildWesternMarket=(detail="studio")=>{
   for(const s of [-1,1]){
     const f=frame(roof,0,s*15.55,s===1?0:Math.PI);
     const a=aperture(0,13.07,15.47,.63,1.07);
-    const b=[-1.24,0,1.24].map((x,i)=>i===1?a:aperture(x,13.07,14.53,.38,1.11));
+    const b=[-1.24,0,1.24].map((x,i)=>i===1?a:flat(x,13.07,14.80,.03,1.0));
     wallRun(f,-3.29,3.29,12.69,16.35,b);
     front(f,m.brick,[[-roofX,12.73,-.08],[-3.26,12.73,-.08],[-3.26,16.64,-.08]]);
     front(f,m.brick,[[3.26,12.73,-.08],[roofX,12.73,-.08],[3.26,16.64,-.08]]);
     front(f,m.brick,[[-3.28,16.34,-.07],[3.28,16.34,-.07],[0,18.29,-.07]]);
     front(f,m.innerBrick,[[-roofX,12.73,-.20],[roofX,12.73,-.20],[0,18.21,-.20]],true);
     for(const w of b){
-      trim(f,w,.17,{keystone:w===a});windowFrame(f,w,{bars:3,finish:m.zinc});sill(f,w);
+      trim(f,w,.17,{d:.05,palette:[m.cream],joints:w===a?1:7});casing(f,w,-.3,[w.u-w.w/6,w.u+w.w/6],[w.spring-.02],m.mauve,.05);
+      for(let k=0;k<3;k++){const l=w.u-w.w/2+k*w.w/3+.02,r=l+w.w/3-.04;leaf(f,w,l,r,w.y+.04,w.spring-.05,-.28,m.mauve,m.pane,{rows:3,rim:.03});leaf(f,w,l,r,w.spring+.02,null,-.28,m.mauve,m.pane,{rim:.03});}sill(f,w);
     }
     cornice(f,-2.03,2.03,13.04,.08);
+    // Coping over the tiles, a white entablature on small pilasters, and a keystone.
+    for(const t of [-1,1]){
+      const lo=[t*roofX,floor.eave+.06],hi=[0,floor.ridge+.10];front(f,m.brick,[[lo[0],lo[1]-.42,.24],[hi[0],hi[1]-.42,.24],[hi[0],hi[1]+.20,.24],[lo[0],lo[1]+.20,.24]],t>0);front(f,m.brick,[[lo[0],lo[1]-.32,-.42],[hi[0],hi[1]-.32,-.42],[hi[0],hi[1]+.20,-.42],[lo[0],lo[1]+.20,-.42]],t<0);
+      line(f,m.pale,[lo[0],lo[1]+.22,-.08],[hi[0],hi[1]+.22,-.08],.1,.8);line(f,m.brick,[lo[0],lo[1]-.42,.12],[hi[0],hi[1]-.42,.12],.05,.24);
+      f.box(m.pale,t*1.24,14.98,.05,1.34,.22,.2);f.box(m.buff,t*1.24,15.12,.07,1.42,.07,.26);
+      for(const x of [.62,1.82])f.box(m.pale,t*x,13.94,.04,.15,1.74,.14);
+      if(!map)window.hangWesternMarketLamp({m,line,box,roof},f,t);
+    }
+    key(f,0,15.98,16.42,.16,.32,.12,.14);
     for(const x of [-1,1]){
       const pos=x*u,z=s*(bounds.wing+bounds.end)/2;
-      box(roof,m.grey,pos,15.29,z,8.82,.26,8.53);
+      box(roof,m.grey,pos,15.29,z-(s>0?.62:0),8.82,.26,s>0?7.29:8.53);if(s>0)box(roof,m.grey,pos,15.82,bounds.end-1.0,8.82,.12,1.24);
       for(let k=-4;k<=4;k++){
-        box(roof,m.joint,pos+k*.947,15.424,z,.026,.023,8.38);
-        box(roof,m.joint,pos,15.424,z+k*.914,8.42,.023,.028);
+        box(roof,m.joint,pos+k*.947,15.424,z-(s>0?.62:0),.026,.023,s>0?7.2:8.38);
+        if(s<0||k<3)box(roof,m.joint,pos,15.424,z+k*.914,8.42,.023,.028);
       }
       const eq=roofEquipment[`${x},${s}`],ux=pos+eq.x,uz=z+eq.z;
       box(roof,m.grey,ux,15.776,uz,eq.w,.64,eq.d);
@@ -588,12 +732,12 @@ window.buildWesternMarket=(detail="studio")=>{
   }
 
   const kit={T,hk,map,atlas,root,base,streets,interior,lighting,group,m,floor,bounds,random,mat,tile,v,box,cyl,sphere,beam,frame,face,front,panel,
-    polygon,label,point,line,instance,cylinder,globe,tau};
+    polygon,label,point,line,instance,cylinder,globe,tau,shade:[],wallRun,aperture,flat};
   if(!map){
     window.buildWesternMarketInterior(kit);
     window.buildWesternMarketStreets(kit);
   }else{
-    box(base,m.sidewalk,0,-.05,0,28.72,.15,50.85);
+    box(base,m.walk,0,-.05,0,28.72,.15,50.85);
   }
   window.buildWesternMarketVent(kit);
   for(const {p,g,material,items} of instances.values()){
@@ -610,31 +754,11 @@ window.buildWesternMarket=(detail="studio")=>{
     const batch=new T.Mesh(g,m);batch.castShadow=!unlit&&!m.transparent;batch.receiveShadow=!unlit;p.add(batch);
   }
 
-  const day=[.75,.83,.72],indoor=[.47,.35,.35];
+  // Rooms behind the panes and the marks of rain, only in the two near models.
+  if(!map)window.ageWesternMarket({hk,m,root,shade:kit.shade});
+
   root.userData.westernSpec={bounds,floor,counts};
-  root.userData.detailViews={
-    front:{target:[0,7.78,0.85],theta:.56,phi:1.26,span:44,frameWidth:66,lightScale:day,
-      mobile:{target:[.2,7.8,2.4],theta:.53,phi:1.19,span:38,frameWidth:56}},
-    // The ventilation shaft stands in front of the Des Voeux Road arch, so the arch is shown
-    // from Connaught Road West, where the same centrepiece is unobstructed.
-    entrance:{target:[0,5.91,-24.44],theta:Math.PI+.08,phi:1.72,distance:16.3,fieldOfView:49,lightScale:day,
-      mobile:{target:[0,5.20,-24.22],distance:18.1,fieldOfView:56}},
-    tram:{target:[5.5,7.20,.5],theta:1.23,phi:1.24,span:35,frameWidth:66,lightScale:day,
-      mobile:{theta:1.07,phi:1.17,span:30,frameWidth:51}},
-    arcade:{target:[11.79,5.3,2.90],theta:1.30,phi:1.83,distance:13.2,fieldOfView:52,lightScale:day,
-      mobile:{theta:1.36,phi:1.81,distance:16.6,fieldOfView:57}},
-    stairs:{target:[-7.22,2.08,19.36],theta:-.69,phi:.82,distance:3.55,fieldOfView:72,lightScale:indoor,exposure:1.46},
-    cloth:{target:[-5.0,5.50,-3.9],theta:.04,phi:1.55,distance:13.4,fieldOfView:64,lightScale:indoor,exposure:1.30,
-      mobile:{target:[-5.0,5.50,-4.3],fieldOfView:71}},
-    hall:{target:[0,11.65,-9.72],theta:.01,phi:1.62,distance:23.82,fieldOfView:55,lightScale:indoor,exposure:1.31},
-    trusses:{target:[.1,15.25,-6.6],theta:-.10,phi:1.77,distance:18.9,fieldOfView:59,lightScale:indoor,exposure:1.25},
-    roof:{target:[0,10.2,-.45],theta:.46,phi:.51,span:63,frameWidth:65,lightScale:day,
-      mobile:{theta:.25,phi:.47,span:61,frameWidth:45}},
-    cutaway:{target:[.3,13.6,.45],theta:1.14,phi:1.14,span:45,frameWidth:67,lightScale:[.95,.74,.69],
-      mobile:{theta:1.00,phi:1.12,span:57,frameWidth:52}},
-    night:{target:[-.1,7.2,5.8],theta:.48,phi:1.28,span:37,frameWidth:60,lightScale:[.19,.11,.27],exposure:1.19,
-      mobile:{span:32,frameWidth:43,theta:.53}}
-  };
+  if(!map)root.userData.detailViews=window.westernMarketViews();
   const parts=Object.fromEntries(interior.children.map(p=>[p.name,p]));
   const streetLights=lighting.getObjectByName("western_street_lamps");
   root.userData.setPreviewView=id=>{
@@ -647,7 +771,7 @@ window.buildWesternMarket=(detail="studio")=>{
       const p=parts[`western_${name}`];
       if(p)p.position.y=cut?(name==="cloth_floor"?5.4:10.8):0;
     }
-    if(parts.western_tower_stairs)parts.western_tower_stairs.visible=!cut;
+    for(const name of ["tower_stairs","ceilings","lobbies","escalators"])if(parts[`western_${name}`])parts[`western_${name}`].visible=!cut;
   };
   return root;
 };

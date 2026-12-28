@@ -36,7 +36,7 @@
     ["night", "園林夜景"]
   ],
   "scenery": ["kwc_park_ground", "kwc_park_planting", "kwc_park_night_lights"],
-  "props": ["tree", "topiary", "garden", "street", "roadside"],
+  "props": ["tree", "topiary", "garden", "grove", "street", "roadside"],
   "shadows": true,
   "closeUp": [68, 34, 86],
   "azimuth": -0.45,

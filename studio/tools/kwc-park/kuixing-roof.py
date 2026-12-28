@@ -1,8 +1,9 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/kwc-park/kuixing-roof.py -- src/landmarks/kwc-park/close/kuixing-roof.js
 Soaring Jiangnan crescent-wing flying-eave roof of Kuixing Half-Pavilion (魁星半亭飛簷翹角屋頂),
-leaning against the stepped moon-gate wall and curving dramatically upward like swallow wings.
+widened to ~3x moon-gate diameter (~7.4 m body, ~10.8 m wingtip-to-wingtip) with 34 sculpted
+individual rows of half-round cylindrical clay barrel tiles (筒瓦) & scalloped eaves drip tiles (瓦當).
 Metres, origin at eave beam level against the backing wall (X=0 back wall, X<0 projects west;
-Y=north/south along the wall, spanning ~8.2 m tip-to-tip; Z=up).
+Y=north/south along the wall; Z=up).
 Ref: Fui Sing Pavilion, Kowloon Walled City Park (Hong Kong).jpg (47.jpg).
 """
 import sys
@@ -24,34 +25,43 @@ def roof_surface(u, v):
     """
     u in [-1, 1]: span along wall (Blender Y -> Three.js -Z).
     v in [0, 1]: 0 at outer projecting eave (X < 0), 1 at upper ridge against wall (X = 0).
-    True crescent swallow-tail silhouette matching 47.jpg: gentle flat-crested central bay,
-    flaring outward and soaring dramatically skyward (~3.1 m lift) at both slender wing tips!
+    Graceful symmetric crescent swallow-tail silhouette matching 47.jpg (~7.2 m body, ~9.5 m tip-to-tip),
+    sweeping gracefully upward without overshooting the stepped horse-head wall behind it.
     """
     au = abs(u)
-    # Bold crescent wing span: ~2.95 m at back wall widening to ~4.15 m at outer wingtips
-    half_len = 2.85 + (1.0 - v) * 1.25 * (0.65 + 0.35 * (au ** 1.2))
+    # Graceful crescent width: ~7.24 m at wall flaring gently to ~9.45 m at upturned wingtips
+    # Subtle inward curl near outer tips (au > 0.78) gives authentic swallow-tail crescent profile (47.jpg!)
+    curl_in = 0.24 * (max(0.0, (au - 0.76) / 0.24) ** 2.2) * (1.0 - v)
+    half_len = 3.62 + (1.0 - v) * 1.15 * (0.62 + 0.38 * (au ** 1.15)) - curl_in
     y = u * half_len
-    # Deeper projecting eave at outer upturned wings
-    depth = 2.45 + 0.72 * (max(0.0, (au - 0.38) / 0.62) ** 1.35)
+    depth = 2.68 + 0.56 * (max(0.0, (au - 0.34) / 0.66) ** 1.45)
     x = -(1.0 - v) * depth
 
-    # Steeply curved Jiangnan roof slope rising cleanly from eave (v=0) to wall ridge (v=1)
-    base_z = 1.68 * (v ** 1.28)
-    # Subtle stepped central pavilion bay crown (au <= 0.30), NO sagging dip!
-    center_step = 0.22 * (1.0 - min(1.0, max(0.0, (au - 0.24) / 0.14))) * (v ** 0.85)
-    # Iconic soaring crescent swallow-tail wing lift matching 47.jpg (up to +2.85 m at outer tips!)
+    base_z = 1.62 * (v ** 1.24)
+    # Crisp stepped raised central bay crest directly above the Moon Gate (47.jpg!)
+    center_step = 0.38 * (1.0 - min(1.0, max(0.0, (au - 0.22) / 0.10))) * (0.28 + 0.72 * v)
+    # Graceful symmetric crescent upturn (+2.18 m at outer tips, curving sharply near the horn tips!)
     wing_t = max(0.0, (au - 0.26) / 0.74)
-    wing_soar = 2.85 * (wing_t ** 2.45) * (1.0 - 0.52 * v)
-    # Bold sculptural half-round barrel tile corrugations running downslope (v direction)
-    tile_ripple = 0.036 * (0.5 + 0.5 * math.cos(u * 34.0 * math.pi)) * (1.0 - 0.20 * v)
-    z = base_z + center_step + wing_soar + tile_ripple
+    wing_soar = 2.18 * (wing_t ** 2.55) * (1.0 - 0.42 * v)
+    z = base_z + center_step + wing_soar
     return Vector((x, y, z))
 
 
-nu, nv = 56, 12
-thick = 0.15
-top_grid = []
-bot_grid = []
+def surf_normal(u, v):
+    du = 0.01
+    dv = 0.02
+    pu = roof_surface(min(1.0, u + du), v) - roof_surface(max(-1.0, u - du), v)
+    pv = roof_surface(u, min(1.0, v + dv)) - roof_surface(u, max(0.0, v - dv))
+    n = pu.cross(pv)
+    if n.z < 0:
+        n = -n
+    return n.normalized()
+
+
+# 1. Curved tile-pan base shell + soffit underside
+nu, nv = 48, 8
+thick = 0.14
+top_grid, bot_grid = [], []
 for iu in range(nu + 1):
     u = -1.0 + 2.0 * iu / nu
     t_row, b_row = [], []
@@ -76,7 +86,38 @@ for iv in range(nv):
     bm.faces.new((bot_grid[nu][iv], bot_grid[nu][iv + 1], top_grid[nu][iv + 1], top_grid[nu][iv]))
 
 
-def add_ridge_strip(pts, w0=0.18, h0=0.26, taper_ends=False):
+# 2. 38 DISTINCT SCULPTED HALF-ROUND CYLINDRICAL BARREL-TILE RIBS (筒瓦) + EAVE DRIP CAPS (瓦當)
+#    Every column of tiles stands ~7.8 cm proud of the concave pan so individual rows catch sunlight clearly!
+n_ribs = 38
+rib_v_steps = 7
+rib_r = 0.072
+for r_idx in range(n_ribs):
+    u = -0.95 + 1.90 * (r_idx / (n_ribs - 1))
+    au = abs(u)
+    v_max = 1.0 if au <= 0.28 else max(0.24, 1.0 - ((au - 0.28) / 0.72) ** 0.88)
+    rings = []
+    for iv in range(rib_v_steps + 1):
+        v = (iv / rib_v_steps) * v_max
+        p = roof_surface(u, v)
+        n = surf_normal(u, v)
+        t_v = (roof_surface(u, min(1.0, v + 0.03)) - roof_surface(u, max(0.0, v - 0.03))).normalized()
+        side = t_v.cross(n).normalized()
+        # 5-point bold half-round barrel-tile arch profile sitting cleanly on top of the curved pan
+        ring = []
+        for k in range(5):
+            ang = math.pi * (k / 4.0)
+            off = side * (-math.cos(ang) * rib_r) + n * (math.sin(ang) * rib_r * 1.24 - 0.008)
+            ring.append(bm.verts.new(p + off))
+        rings.append(ring)
+    for iv in range(rib_v_steps):
+        for k in range(4):
+            bm.faces.new((rings[iv][k], rings[iv][k + 1], rings[iv + 1][k + 1], rings[iv + 1][k]))
+    # Front circular eave drip-tile cap (瓦當) closing the front mouth of each barrel-tile row!
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+
+
+def add_ridge_strip(pts, w0=0.20, h0=0.28, taper_ends=False):
     rings = []
     n = len(pts)
     for i, p in enumerate(pts):
@@ -89,7 +130,7 @@ def add_ridge_strip(pts, w0=0.18, h0=0.26, taper_ends=False):
         if up.z < 0:
             up = -up
         t_end = abs(2.0 * i / max(1, n - 1) - 1.0)
-        sc = (1.0 - 0.58 * (t_end ** 2)) if taper_ends else 1.0
+        sc = (1.0 - 0.56 * (t_end ** 2)) if taper_ends else 1.0
         w, h = w0 * sc, h0 * sc
         ring = [
             bm.verts.new(p - side * (w * 0.5)),
@@ -106,26 +147,24 @@ def add_ridge_strip(pts, w0=0.18, h0=0.26, taper_ends=False):
     bm.faces.new(rings[-1])
 
 
-# Continuous sweeping crescent hip/wing ridge (戧脊 + 正脊) soaring into delicate tapered horns!
+# Continuous sweeping crescent hip/wing ridge (戧脊 + 正脊) soaring into slender tapered horns!
 ridge_pts = []
 for iu in range(nu + 1):
     u = -1.0 + 2.0 * iu / nu
     au = abs(u)
-    v_ridge = 1.0 if au <= 0.25 else max(0.0, 1.0 - ((au - 0.25) / 0.75) ** 0.78)
-    p = roof_surface(u, v_ridge) + Vector((0.0, 0.0, 0.04))
+    v_ridge = 1.0 if au <= 0.24 else max(0.0, 1.0 - ((au - 0.24) / 0.76) ** 0.78)
+    p = roof_surface(u, v_ridge) + Vector((0.0, 0.0, 0.05))
     ridge_pts.append(p)
-add_ridge_strip(ridge_pts, w0=0.20, h0=0.30, taper_ends=True)
+add_ridge_strip(ridge_pts, w0=0.22, h0=0.34, taper_ends=True)
 
-# Moulded curved eave fascia ridge along front upturned lip (v = 0)
-eave_pts = [roof_surface(-1.0 + 2.0 * iu / nu, 0.0) + Vector((-0.02, 0.0, 0.02)) for iu in range(nu + 1)]
-add_ridge_strip(eave_pts, w0=0.14, h0=0.16, taper_ends=True)
-
-# Upper backing ridge along the wall (v = 1)
+# Moulded curved eave fascia strip & upper backing ridge along the wall
+eave_pts = [roof_surface(-1.0 + 2.0 * iu / nu, 0.0) + Vector((-0.02, 0.0, -0.04)) for iu in range(nu + 1)]
+add_ridge_strip(eave_pts, w0=0.14, h0=0.14, taper_ends=True)
 back_pts = [roof_surface(-1.0 + 2.0 * iu / nu, 1.0) + Vector((0.02, 0.0, 0.02)) for iu in range(nu + 1)]
-add_ridge_strip(back_pts, w0=0.16, h0=0.20, taper_ends=False)
+add_ridge_strip(back_pts, w0=0.18, h0=0.22, taper_ends=False)
 
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-sharp = [e for e in bm.edges if len(e.link_faces) == 2 and e.calc_face_angle(0.0) > 0.78]
+sharp = [e for e in bm.edges if len(e.link_faces) == 2 and e.calc_face_angle(0.0) > 0.72]
 if sharp:
     bmesh.ops.split_edges(bm, edges=sharp)
 
@@ -134,4 +173,5 @@ bm.to_mesh(mesh)
 bm.free()
 
 write_mesh(mesh, "kwcParkKuixingRoof", sys.argv[sys.argv.index("--") + 1],
-           "Kowloon Walled City Park Kuixing Half-Pavilion soaring crescent flying-eave roof, Blender 5.2.6 LTS, 0.1 mm units.")
+           "Kowloon Walled City Park Kuixing Half-Pavilion wide crescent roof with 36 sculpted barrel-tile ribs, Blender 5.2.6 LTS, 0.1 mm units.",
+           stable=True)

@@ -53,7 +53,7 @@ window.buildKwcParkCloseDetails=function buildKwcParkCloseDetails(k){
   // (3) 1:200 Cast Bronze Scale Model of Kowloon Walled City + Engraved Street Baseplate (43.jpg/48.jpg!)
   if(typeof window.kwcParkBronzeModel==="function"){
     const modelMesh=mesh(arch,m.bronze,window.kwcParkBronzeModel(T),true);
-    modelMesh.position.set(19.74,Y_PLAZA+.99,48.50);
+    modelMesh.position.set(19.74,Y_PLAZA+1.022,48.50);
     modelMesh.rotation.y=-.06;
     // Engraved bronze/pewter street-relief baseplate naming "東頭村道" & "TUNG TAU TSUEN ROAD" (verified verbatim in 43.jpg!)
     const baseTex=hk.canvas(768,512,(c,w,h)=>{
@@ -76,15 +76,15 @@ window.buildKwcParkCloseDetails=function buildKwcParkCloseDetails(k){
     baseTex.wrapS=T.ClampToEdgeWrapping;baseTex.wrapT=T.ClampToEdgeWrapping;
     const fMod=localFrame(arch,19.74,Y_PLAZA,48.50,-.06);
     const bp=mesh(arch,new T.MeshStandardMaterial({map:baseTex,roughness:.52,metalness:.32}),new T.PlaneGeometry(2.58,1.86),false);
-    const bwp=fMod.toW(0,.986,0);
+    const bwp=fMod.toW(0,1.018,0);
     // Rotate 180 deg so curved "東頭村道 TUNG TAU TSUEN ROAD" sits along the NORTH viewing edge (43.jpg!)
     bp.position.copy(bwp);bp.rotation.set(-PI*.5,0,PI-.06,"YXZ");
   }
 
-  // (4) Kuixing Half-Pavilion Soaring Crescent Flying-Eave Roof (魁星半亭飛簷翹角屋頂 × 1, 47.jpg)
+  // (4) Kuixing Half-Pavilion Wide Crescent Flying-Eave Roof with 36 Sculpted Barrel-Tile Ribs (魁星半亭飛簷翹角屋頂 × 1, 47.jpg)
   if(typeof window.kwcParkKuixingRoof==="function"){
     const kRoof=mesh(arch,m.tile,window.kwcParkKuixingRoof(T),true);
-    kRoof.position.set(1.22,Y_PLAZA+3.36,45.20);
+    kRoof.position.set(1.22,Y_PLAZA+3.46,45.20);
   }
 
   // (5) Guibi Taihu Scholar's Rock Monolith (歸璧石太湖石峯 × 1, 32.jpg — offset cleanly to south-side garden mound!)
@@ -197,7 +197,7 @@ window.buildKwcParkCloseDetails=function buildKwcParkCloseDetails(k){
     });
     steleTex.wrapS=T.ClampToEdgeWrapping;steleTex.wrapT=T.ClampToEdgeWrapping;
     const sFace=mesh(arch,new T.MeshStandardMaterial({map:steleTex,roughness:.40,metalness:.08}),new T.PlaneGeometry(5.2,2.14),false);
-    const sp=fStele.toW(0,1.76,.46);
+    const sp=fStele.toW(0,1.76,.488);
     sFace.position.copy(sp);sFace.rotation.y=-.06;
 
     // North Face: Ultra-Dense Fine Silver-White-on-Black Kowloon Walled City Cross-Section Architectural Drawing + Glass Cover (48.jpg!)
@@ -250,11 +250,11 @@ window.buildKwcParkCloseDetails=function buildKwcParkCloseDetails(k){
     });
     muralTex.wrapS=T.ClampToEdgeWrapping;muralTex.wrapT=T.ClampToEdgeWrapping;
     const nFace=mesh(arch,new T.MeshStandardMaterial({map:muralTex,roughness:.24,metalness:.14}),new T.PlaneGeometry(6.38,2.08),false);
-    const np=fStele.toW(0,1.98,-.46);
+    const np=fStele.toW(0,1.98,-.488);
     nFace.position.copy(np);nFace.rotation.y=PI-.06;
     // Protective glass cover pane with subtle grazing sheen (48.jpg!)
     const nGlass=mesh(arch,m.exhibitGlass,new T.PlaneGeometry(6.40,2.10),false);
-    const ngp=fStele.toW(0,1.98,-.49);
+    const ngp=fStele.toW(0,1.98,-.525);
     nGlass.position.copy(ngp);nGlass.rotation.y=PI-.06;
   }
 
@@ -330,19 +330,26 @@ window.buildKwcParkCloseDetails=function buildKwcParkCloseDetails(k){
         }
       });
       tex.wrapS=T.ClampToEdgeWrapping;tex.wrapT=T.ClampToEdgeWrapping;
-      // Thick rough-hewn antique granite slab (0.24 m thick, beveled stepped rim, subtly tilted into the mossy turf — 44.jpg!)
+      // Thick rough-hewn antique granite slab (0.22 m thick, cleanly separated top face & carved border rim — ZERO coplanar flicker!)
       const wp0=fRuins.toW(cx,.11,cz);
       const grp=new T.Group();
       grp.position.set(wp0.x,Y_RUINS+.10,wp0.z);
       grp.rotation.set(tiltX,.08+yaw,tiltZ,"YXZ");
-      const base=new T.Mesh(new T.BoxGeometry(pw*1.04,.22,pd*1.03),m.pitCoping);
-      base.castShadow=true;base.receiveShadow=true;
+      const base=new T.Mesh(new T.BoxGeometry(pw*1.04,.18,pd*1.03),m.pitCoping);
+      base.position.y=-.01;base.castShadow=true;base.receiveShadow=true;
       grp.add(base);
-      const cap=new T.Mesh(new T.BoxGeometry(pw*.96,.05,pd*.96),m.graniteDark);
-      cap.position.y=.105;cap.receiveShadow=true;
-      grp.add(cap);
-      const top=new T.Mesh(new T.PlaneGeometry(pw*.94,pd*.94),new T.MeshStandardMaterial({map:tex,roughness:.94,metalness:0}));
-      top.position.y=.133;top.rotation.x=-PI*.5;top.receiveShadow=true;
+      // 4 carved stone perimeter bevel bars framing the slightly proud engraved tablet top (0.036 m above base)
+      const rimH=.036,rimT=.055;
+      for(const sz of [-1,1]){
+        const bar=new T.Mesh(new T.BoxGeometry(pw*1.02,rimH,rimT),m.pitCoping);
+        bar.position.set(0,.098,sz*(pd*.48));grp.add(bar);
+      }
+      for(const sx of [-1,1]){
+        const bar=new T.Mesh(new T.BoxGeometry(rimT,rimH,pd*.92),m.pitCoping);
+        bar.position.set(sx*(pw*.48),.098,0);grp.add(bar);
+      }
+      const top=new T.Mesh(new T.PlaneGeometry(pw*.92,pd*.92),new T.MeshStandardMaterial({map:tex,roughness:.94,metalness:0}));
+      top.position.y=.116;top.rotation.x=-PI*.5;top.receiveShadow=true;
       grp.add(top);
       arch.add(grp);
     }
@@ -434,11 +441,54 @@ window.buildKwcParkCloseDetails=function buildKwcParkCloseDetails(k){
   // =========================================================================
   const plaqueCache=new Map();
   function buildPlaqueMat(p){
-    const key=[p.text,p.vertical,p.reverse,p.bg,p.ink,p.latin,p.stone,!!p.fan].join("|");
+    const key=[p.text,p.vertical,p.reverse,p.bg,p.ink,p.latin,p.stone,!!p.fan,!!p.gateStone].join("|");
     if(plaqueCache.has(key))return plaqueCache.get(key);
     const W=p.vertical?180:520,H=p.vertical?640:(p.fan?260:200);
     const tex=hk.canvas(W,H,(c,w,h)=>{
       const r=hk.rng(p.text.length*313+W);
+      if(p.gateStone){
+        // Weathered mid-grey mottled Hong Kong granite gate pier tablets with tone-on-tone incised calligraphy (36.jpg / 28.jpg!)
+        c.fillStyle="#7b7973";c.fillRect(0,0,w,h);
+        // Natural weathered grey stone mottling & subtle charcoal lichen patches (NO harsh green tint!)
+        for(let i=0;i<68;i++){
+          const x=r()*w,y=r()*h,rad=12+r()*36;
+          c.fillStyle=i%3===0?"rgba(68,67,63,.22)":(i%3===1?"rgba(146,144,136,.18)":"rgba(52,52,48,.16)");
+          c.beginPath();c.arc(x,y,rad,0,TAU);c.fill();
+        }
+        // Subtle vertical rainwater soot streaking near top & sides matching 36.jpg
+        for(let i=0;i<18;i++){
+          const sx=r()*w,sw=4+r()*12;
+          const gr=c.createLinearGradient(sx,0,sx,h);
+          gr.addColorStop(0,"rgba(54,53,49,.26)");
+          gr.addColorStop(.55,"rgba(66,65,61,.10)");
+          gr.addColorStop(1,"rgba(58,58,52,.22)");
+          c.fillStyle=gr;c.fillRect(sx,0,sw,h);
+        }
+        // Fine mineral granite speckle grain
+        for(let i=0;i<2600;i++){
+          c.fillStyle=i%2?"rgba(46,45,42,.18)":"rgba(168,165,156,.16)";
+          c.fillRect(r()*w,r()*h,2,2);
+        }
+        // Authentic 3-block horizontal ashlar granite joints seen on South Gate tablets in 36.jpg
+        c.fillStyle="rgba(48,47,44,.44)";
+        c.fillRect(0,Math.round(h*.33),w,3);
+        c.fillRect(0,Math.round(h*.67),w,3);
+        // Subtle weathered recessed border bevel
+        c.strokeStyle="rgba(56,55,51,.62)";c.lineWidth=10;c.strokeRect(5,5,w-10,h-10);
+        c.strokeStyle="rgba(148,146,138,.36)";c.lineWidth=3;c.strokeRect(12,12,w-24,h-24);
+        // Tone-on-tone recessed carved stone calligraphy: close to the weathered granite tone (NOT black ink!)
+        c.textAlign="center";c.textBaseline="middle";
+        const chars=Array.from(p.text);
+        const step=(h-56)/chars.length;
+        const fsz=Math.min(Math.round(step*.80),82);
+        c.font=`700 ${fsz}px 'STKaiti','KaiTi','Noto Serif CJK TC','Songti TC',serif`;
+        c.shadowColor="rgba(156,154,146,.58)";
+        c.shadowOffsetX=2.2;c.shadowOffsetY=2.2;c.shadowBlur=1.2;
+        c.fillStyle="#4c4a46";
+        chars.forEach((ch,i)=>c.fillText(ch,w*.5,30+step*(i+.5),w-28));
+        c.shadowColor="transparent";c.shadowOffsetX=0;c.shadowOffsetY=0;c.shadowBlur=0;
+        return;
+      }
       if(p.fan){
         // Authentic curved fan-shaped stone tablet ("星魁", 29.jpg!) with transparent outer corners
         c.clearRect(0,0,w,h);
@@ -492,7 +542,7 @@ window.buildKwcParkCloseDetails=function buildKwcParkCloseDetails(k){
     });
     tex.wrapS=T.ClampToEdgeWrapping;tex.wrapT=T.ClampToEdgeWrapping;
     const pm=new T.MeshStandardMaterial({
-      map:tex,roughness:p.stone?.88:.68,metalness:.03,
+      map:tex,roughness:p.gateStone?.94:(p.stone?.88:.68),metalness:.03,
       ...(p.fan?{alphaTest:.45}:{})
     });
     plaqueCache.set(key,pm);
@@ -501,7 +551,7 @@ window.buildKwcParkCloseDetails=function buildKwcParkCloseDetails(k){
   for(const p of closeQueue.plaques){
     if(!p.latin&&!p.stone)box(arch,m.timberDark,p.x,p.y,p.z,p.w+.14,p.h+.14,.10,p.yaw);
     const face=mesh(arch,buildPlaqueMat(p),new T.PlaneGeometry(p.w,p.h),false);
-    const off=p.latin||p.stone?.02:.058;
+    const off=p.latin||p.stone?.038:.086;
     face.position.set(p.x+Math.sin(p.yaw)*off,p.y,p.z+Math.cos(p.yaw)*off);
     if(p.pitch)face.rotation.set(p.pitch,p.yaw,0,"YXZ");
     else face.rotation.y=p.yaw;
@@ -540,10 +590,12 @@ window.buildKwcParkCloseDetails=function buildKwcParkCloseDetails(k){
     const chessMat=new T.MeshStandardMaterial({map:chessTex,roughness:.90});
     const fCh=localFrame(arch,42.6,3.50,-50.1,-.38);
     for(const cx of [-3.9,3.9])for(const cz of [-2.8,2.8]){
-      // Flush directly on seamless charcoal pebble court (ZERO white concrete curb!)
+      // Proud by 0.038 m above chessBase top (0.08) + slim dark stone edge kerbs (ZERO coplanar flicker!)
       const b=mesh(ground,chessMat,new T.PlaneGeometry(5.15,3.70),false);
-      const wp=fCh.toW(cx,.106,cz);
+      const wp=fCh.toW(cx,.118,cz);
       b.position.copy(wp);b.rotation.set(-PI*.5,0,-.38,"YXZ");
+      for(const sz of [-1,1])fCh.box(m.graniteDark,cx,.098,cz+sz*1.87,5.23,.042,.05);
+      for(const sx of [-1,1])fCh.box(m.graniteDark,cx+sx*2.59,.098,cz,.05,.042,3.70);
     }
   }
 

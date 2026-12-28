@@ -58,13 +58,13 @@
 | 嘉慶七年清代古炮炮身 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Cannon_in_front_of_the_Yamen_building.JPG | 炮身五道凸箍環、漸細炮膛、喇叭形炮口內凹、炮耳與尾鈕為連續異形迴轉與交貫鑄件 | studio/tools/kwc-park/cannon.py | landmarks/kwc-park/close/cannon.js | kwcParkCannon | yamen | 雙近景各 2 尊置於衙門前庭雙木炮架，對照近照還原箍環節奏與炮耳比例，炮身鑄銘文字未雕刻 |
 | 衙門嶺南灰塑船脊 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_front_view,_Kowloon_Walled_City_Park_(Hong_Kong).jpg | 凹弧船脊剖面、兩端螺旋翻捲博古翹頭與中央寶珠曲面無法以規則方體構成 | studio/tools/kwc-park/yamen-ridge.py | landmarks/kwc-park/close/yamen-ridge.js | kwcParkYamenRidge | yamen | 雙近景各 3 組冠於前殿、中進與後進屋脊，對照正面實景曲線貼合，細微灰塑花紋簡化 |
 | 1:200 銅鑄九龍寨城模型 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Statue.jpg | 逾八十座高低錯落密集樓宇、東頭村道弧線邊界、天台棚屋與中央凹空衙門需整體鑄件立體微縮 | studio/tools/kwc-park/walled-city-model.py | landmarks/kwc-park/close/walled-city-model.js | kwcParkBronzeModel | southgate | 雙近景各 1 座置於影壁北側斜邊石台，還原整體密集天際線與中央衙門天井，單戶窗格簡化 |
-| 魁星半亭飛簷翹角屋頂 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Fui_Sing_Pavilion,_Kowloon_Walled_City_Park_(Hong_Kong).jpg | 單側倚牆雙向反宇起翹燕尾翼面與貼合瓦肋波紋屬自由曲面 | studio/tools/kwc-park/kuixing-roof.py | landmarks/kwc-park/close/kuixing-roof.js | kwcParkKuixingRoof | kuixing | 雙近景各 1 座覆於魁星半亭木構之上，對照正西實景還原高聳雙翼弧度與背脊走勢 |
+| 魁星半亭飛簷翹角屋頂 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Fui_Sing_Pavilion,_Kowloon_Walled_City_Park_(Hong_Kong).jpg | 單側倚牆雙向反宇起翹燕尾翼面與 38 行立體半圓筒瓦及瓦當屬自由曲面 | studio/tools/kwc-park/kuixing-roof.py | landmarks/kwc-park/close/kuixing-roof.js | kwcParkKuixingRoof | kuixing | 雙近景各 1 座覆於拓闊至 7.2 米之魁星半亭木構之上，對照 47.jpg 實景還原對稱彎月弧度、38 行立體筒瓦、瓦當與背脊走勢 |
 | 歸璧石多孔太湖石峯 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Guibi_Rock.jpg | 瘦皺漏透喀斯特天然奇石造型及五處真實貫穿布林孔洞必須三維雕刻 | studio/tools/kwc-park/guibi-rock.py | landmarks/kwc-park/close/guibi-rock.js | kwcParkGuibiRock | kuixing | 雙近景各 1 座立於魁星半亭西南側花木泥丘（保持月洞門視線暢通），採平滑著色與 `stable=True` 確保位元組級穩定重建，徹底消除折紙硬棱 |
-| 江南太湖疊石群 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Mountain_View_Pavilion.jpg | 邀山樓基座大型多層堆疊太湖石山、瀑布池岸、司令石黃石疊山及南門遺址覆苔石基等不規則溶蝕石塊屬有機雕刻形 | studio/tools/kwc-park/taihu-rock.py | landmarks/kwc-park/close/taihu-rock.js | kwcParkTaihuRock | mountain | 雙近景各 67 組實例分佈全園（48 組太湖疊石含邀山樓 34 組多層疊石、7 組司令石暖褐黃石與 12 組南門遺址覆苔石基），平滑無折紙硬棱 |
+| 江南太湖疊石群 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Mountain_View_Pavilion.jpg | 邀山樓基座大型多層堆疊太湖石山、魁星半亭兩側疊石、瀑布池岸、司令石黃石疊山及南門遺址覆苔石基等具稜角與孔洞之溶蝕石塊屬有機雕刻形 | studio/tools/kwc-park/taihu-rock.py | landmarks/kwc-park/close/taihu-rock.js | kwcParkTaihuRock | mountain | 雙近景各 75 組實例分佈全園（56 組太湖疊石含邀山樓 36 組多層疊石與魁星半亭左右 6 組、7 組司令石暖褐黃石與 12 組南門遺址覆苔石基），具銳利石灰岩斷面與 3 處布林實穿孔洞 |
 | 江南亭頂寶瓶尖頂屋剎 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Mountain_View_Pavilion.jpg | 八角座、仰蓮瓣、寶瓶腰線與細長尖剎複合迴轉輪廓 | studio/tools/kwc-park/pavilion-finial.py | landmarks/kwc-park/close/pavilion-finial.js | kwcParkPavilionFinial | mountain | 雙近景各 7 件冠於邀山樓、龍南榭、山頂亭、橘中秘亭、溪堂、玉堂亭與龍津亭頂尖 |
-| 園區地形、圍牆、衙門柱網、江南歇山頂與周邊街景 | measured | parametric | https://www.openstreetmap.org/relation/1650915 | 園區邊界、三進衙門尺寸、兩水池輪廓、曲廊路徑、下沉坑、無縫歇山頂、真實喬木竹林灌木與周邊道路街具按米制座標組裝 | - | landmarks/kwc-park/kwc-park.js | - | overview | 結合 `close/planting.js` 全面替換多面體樹團為官方 `HK_PROPS.garden`/`tree`/`topiary`/`roadside`，低矮青磚牆配通透黑鐵欄，加設外圍羽化邊坡與門前斜坡廣場 |
-| 常設古蹟牌匾、楹聯、碑記與九龍寨城剖面圖壁 | graphic | vector | https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_Main_Entrance_Exhibit.jpg | ALMSHOUSE、南門、東正門、九龍寨城、九龍寨城公園碑記、南門懷古、星魁、東頭村道／TUNG TAU TSUEN ROAD、墨緣、導賞團、實景楹聯、象棋盤與剖面圖壁均屬平面字畫 | - | landmarks/kwc-park/close/details.js | - | southgate | 全數轉用 `MeshStandardMaterial`，逐字核對實景相片零杜撰（移除未獲清晰證實之亮金「軒桐竹」牌匾，改作舊化深木板） |
-| 實景尺度青磚、筒瓦、古木、草地、花街鋪地與蓮池水著色 | surface | material | https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_front_view,_Kowloon_Walled_City_Park_(Hong_Kong).jpg | 按米校準之炭黑水磨青磚、不重複雨水苔漬舊青磚、風化白粉牆、層疊筒瓦與灰塑脊、舊木紋室外反光、深綠草坪泥土、深青灰 Voronoi 石板、高對比八角卵石花街鋪地、深墨綠柔波反光蓮池與透雕屏門 | - | landmarks/kwc-park/close/materials.js | - | yamen | 基於 `hk.patch` 與共享 `hsValue`/`hsSoft` 環境反射，近景大面積純色壓至 1.0%，自然風化與水色屬程序模擬 |
+| 園區地形、圍牆、衙門柱網、江南歇山頂與周邊街景 | measured | parametric | https://www.openstreetmap.org/relation/1650915 | 園區邊界、三進衙門尺寸、兩水池輪廓、曲廊路徑、下沉坑、邀山樓正面波浪形山牆、無縫歇山頂、真實喬木竹林灌木與周邊道路街具按米制座標組裝 | - | landmarks/kwc-park/kwc-park.js | - | overview | 結合 `close/planting.js` 全面採用官方 `HK_PROPS.grove`/`garden`/`tree`/`topiary`/`roadside` 細葉樹海與灌叢，低矮青磚牆配通透黑鐵欄，南門與東正門無縫銜接羽化外坡（`site` 0 洞 0 懸空、`flicker` 沒有疊面） |
+| 常設古蹟牌匾、楹聯、碑記與九龍寨城剖面圖壁 | graphic | vector | https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_Main_Entrance_Exhibit.jpg | ALMSHOUSE、南門、東正門、九龍寨城、九龍寨城公園碑記、南門懷古、星魁、東頭村道／TUNG TAU TSUEN ROAD、墨緣、導賞團、實景楹聯、象棋盤與剖面圖壁均屬平面字畫 | - | landmarks/kwc-park/close/details.js | - | southgate | 全數轉用 `MeshStandardMaterial`，逐字核對實景相片零杜撰（南門與東正門石額按 36.jpg 改為舊化中灰花崗石同色系陰刻字） |
+| 實景尺度青磚、筒瓦、古木、草地、花街鋪地與蓮池水著色 | surface | material | https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_front_view,_Kowloon_Walled_City_Park_(Hong_Kong).jpg | 按米校準之炭黑水磨青磚、不重複雨水苔漬舊青磚、風化白粉牆、層疊筒瓦與灰塑脊、舊木紋室外反光、深綠草坪泥土、南門懷古枯黃露土草地、深青灰 Voronoi 石板、高對比八角卵石花街鋪地、深墨綠柔波反光蓮池與透雕屏門 | - | landmarks/kwc-park/close/materials.js | - | yamen | 基於 `hk.patch` 與共享 `hsValue`/`hsSoft` 環境反射，已對 99.4% 大面積外牆／屋頂／鋪地施作專屬米制舊化著色（故未另外疊加 `HK_PROPS.weather`），近景大面積純色僅 `0.6%` |
 
 ## 對照記錄
 
@@ -77,19 +77,20 @@
 | 龍南榭蓮池、白牆瀑布、竹桐軒與邀山樓（08/34/35/46.jpg） | `npm run match -- kwc-park`（指定機位並排核對） | 舊版池水偏簡陋且初改波紋呈規則條紋、亭台缺回紋掛落與反光長窗 | 改寫多階旋轉分形微浪橄欖褐反射池水與瀑布水幕、增設全部亭廊鏤空回紋掛落、邀山樓二樓七開間暖灰反光長窗與竹桐軒正面八柱舊木板 |
 | 第 3 輪行人眼高外緣、樹冠細部與衙門石板接縫（eye-street/near、06/10/16/30/31/32/36/40/44.jpg） | `npm run match -- kwc-park --only 06,09,10,16,30,31,32,36,40,44` 與 16 張眼高街景逐格覆查 | 第 2 輪因網格地形邊界呈鋸齒空隙致 120°/165°/210°/300° 行人視角看穿地面見藍天與基坑懸空；寬冠 `broadleaf` 枝條超出葉包絡產生光枝針與浮葉；衙門前坪與中庭首級台階下微露細綠線 | 將所有貼邊網格頂點精確吸附至 `PARK_POLY` 並加設 Y=0 封底土層與雙面擋土牆至 Y=-0.05 徹底杜絕穿底見天；南門影壁與歸璧石改用 7 株 `HK_PROPS.tree` 圓冠大樹、其餘林木收斂至 `spread <= height*0.43` 消除光枝針與浮葉；前坪 `z=34.5` 加設麻石收邊石階並下壓中庭下層地形消除細綠縫 |
 | 第 4 輪維護者園林與邊界五項精修（08/09/19/20/44.jpg、map-close/map-top/viewer/view-mountain） | `npm run match -- kwc-park --only 05,08,09,15,19,20,28,30,32,36,44` 與全套 `inspect` 視角比對 | 舊版樹冠覆蓋不足且單調、草地過暗過平、邀山樓太湖石偏疏、南門遺址坑偏淺偏新且石額過白、衙門後院磚色偏勻且前院東廂牆面過白無舊痕、場地外緣仍見硬切側面 | 以 `HK_PROPS.garden` `limb+card` 重建 6 種多葉團亞熱帶樹種逾 220 株（遠近同構覆蓋率逾 80%、枝條內收零光枝針）；提亮草地層次並加入灌木／蕨類／腐殖土及邀山樓 34 組堆疊太湖石與花木；加深南門坑至 Y=0.18 m 配四面 24° 內斜覆苔舊磚壁、粗琢麻石壓頂、深暗覆苔古石基及厚身風化陰刻花崗石額；衙門後院改用多色差深淺舊青磚配木百葉窗／石修補塊／深綠布簾／磚壁柱與深暗地坪（並保留前院東廂實景 05.jpg 舊化白粉牆與露磚角柱）；移除外露垂直擋土側面，改為 12.4 m 寬雙帶植栽斜坡與 Alpha 羽化草木路面自然融入深色底圖 |
+| 第 5 輪維護者覆檢六項與全套自動驗證精修（08/09/28/34/36/44/47.jpg、量色與 `site`/`flicker`） | `npm run match -- kwc-park --only 08,09,28,34,36,44,47`、`--look` 量色（5 種主要材料）及 `site`/`flicker`/`budget` 全檢 | 第 4 輪在南門外 x 17.9、z 72.9 遺留約 7 m² 破洞；近看樹葉過大偏鮮綠；邀山樓底層被石山遮擋、缺正面波浪形山牆、六角花窗旋轉錯向且太湖石偏圓滑；魁星半亭僅兩倍闊、缺柱間矮白牆與兩旁疊石及清晰筒瓦行次；南門石額過淺配黑字、左柱腳多出卵石地台且閘軌浮起；南門遺址草地偏螢光黃綠；石欄與廂房門窗存在局部疊面 | 重建南門紅陶磚斜坡與兩側無縫草坡肩部並封合東正門邊界（`site` 0 洞 0 懸空、`edge` 0% 硬切）；全園喬灌木改用 `HK_PROPS.grove` 真實尺度細葉並按量色壓低樹冠飽和度（#32472b→#364a1f）同時維持逾八成鳥瞰樹海；邀山樓抬高底層柱網並修正正面六角花窗、補建面向正面的波浪形白山牆與尖高飛簷、重塑具銳利稜角與 3 處貫穿孔洞的 Blender 太湖石；魁星半亭拓闊至 7.2 米補齊矮白牆、左右多孔疊石與 38 行立體筒瓦彎月屋頂；南門移除多餘地台、拉平標高令弧形閘軌貼地、門柱換舊青磚配同色系低對比花崗石額；調暗南門遺址草地並加入枯黃與露土顆粒；分離全部共面疊面達成 `flicker 沒有疊面` |
 
 ## 交付複核
 
-模型版本 f132709c9970fcca24a9
+模型版本 1e09f696aba2c7960004
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
-| 體量與比例 | overview | OpenStreetMap 九龍寨城公園及各亭台平面 | 全園 260 × 200 m 圍牆輪廓、三進衙門低平屋面與 12 燈籠、魁星半亭彎月飛簷與雙排對柱、竹桐軒正面八柱六燈籠與三段屋頂、邀山樓與龍南榭飛簷及 80%+ 連續多樹種冠層 | 符合 | 遠景與近景同步擴充至逾 220 株 6 種多葉團亞熱帶喬木加 6 株老榕，僅露屋頂、廣場、水池與小徑，全園外緣以雙帶緩坡羽化邊坡融入底圖，地形異常 `0/0` |
-| 入口與動線 | courtyard | Wikimedia Commons · 衙門前院與中進屏門 | 南門與東正門通透黑鐵雙開閘及弧形地面鐵軌、東正門平順冰裂紋石板林蔭道連資訊亭、衙門雙面麻石門框與無障礙不鏽鋼斜道、前院（05.jpg 西青磚／東舊化白粉牆）與後院（19.jpg 兩側多色差舊青磚、木百葉窗、石補丁與深綠布簾）、雙面鏤空屏門與暢通曲廊 | 符合 | 前院東廂強化舊化白粉牆與南端露磚角柱、修復門洞凹深；後院兩廂全面換用深淺變化明顯的舊青磚並補齊 19.jpg 實景細部；5 條空間射線抽查於雙近景全數命中 |
-| 專屬構件 | yamen | Wikimedia Commons · 嘉慶古炮木架細部 | 對稱外八字雙嘉慶古炮與斜梁螺栓木架、三進細緻灰塑船脊、1:200 帶天井與東頭村道底座之青銅寨城模型、魁星半亭高聳彎月屋頂、平滑多孔歸璧石、67 組太湖／黃石／遺址疊石（含邀山樓 34 組多層疊石）與 7 件亭頂寶瓶屋剎 | 符合 | 全部 7 款 Blender 5.2.6 LTS 構件通過 `--rebuild` 位元組級一致驗證（零 `__pycache__`），雙近景實例數完全一致 |
-| 側背與屋頂 | pond | Wikimedia Commons · 龍南榭與曲橋全景 | 六向正交圖、龍南榭飛簷與回紋欄杆及蓮花望柱、絲滑深墨綠反光蓮池與濕苔石瀑、邀山樓 34 組堆疊太湖石與 32 叢花木灌叢、南門懷古深坑 24° 內斜覆苔舊壁及全園羽化緩坡外緣 | 近似 | 16 張行人眼高圖全部實地銜接無穿底見天與光枝針；北側東頭村道背側圍牆與公廁背面因缺地面近照採對稱推定 |
-| 材質與街區 | southgate | Wikimedia Commons · 南門懷古下沉遺址與石額 | 炭黑細縫水磨青磚、後院深淺多變舊青磚、深暗覆苔南門斜坑壁與粗琢麻石壓頂、厚身風化陰刻花崗石額（非白紙）、自然深淺公園草坪與腐殖土、16/16 實景銘文與無硬切直邊羽化邊界 | 符合 | 大面積純色壓至 `0.4%`，小型過密件 `0.0%`，所有 16 處銘文保留實景出處無杜撰 |
-| 地圖近景 | map-close | Wikimedia Commons · 公園鳥瞰全景 | 對照 map-close、map-top、map 與 viewer 之連續多樹種冠層、柔和提亮草地灌叢、漸變羽化植栽邊坡與入口斜坡、南門下沉坑、邀山樓疊石與龍南榭，另查點擊拾取 | 符合 | mapExterior 與 viewer 均為 574,788 面（低於 600,000 手機上限，`budget: ok`），遠景 67,937 面 / 102 draws / 94 KB，`inspect` 零警告零錯誤 |
+| 體量與比例 | overview | OpenStreetMap 九龍寨城公園及各亭台平面 | 全園 260 × 200 m 圍牆輪廓、三進衙門、拓闊至三倍月洞門闊度之魁星半亭、邀山樓高挑底層與正面波浪形山牆及 80%+ 連續多樹種細葉冠層 | 符合 | 遠近同步改用 `HK_PROPS.grove` 真實尺度細葉喬木與開敞老樹，外緣雙帶緩坡無縫羽化（`edge 0%`、`site` 0 洞 0 懸空），地形異常 `5 / 3 ok` |
+| 入口與動線 | courtyard | Wikimedia Commons · 衙門前院與中進屏門 | 南門與東正門通透黑鐵雙開閘及完全貼地弧形閘軌、東正門冰裂紋石板林蔭道連資訊亭、衙門雙面麻石門框與無障礙斜道、前院與後院舊青磚廂房及雙面鏤空屏門 | 符合 | 修平南門廣場標高令弧形閘軌貼地平齊並移除左柱腳多餘地台；5 條空間射線抽查於雙近景全數通過（25.11、10.58、15.87、4.61、12.29 m） |
+| 專屬構件 | yamen | Wikimedia Commons · 嘉慶古炮木架細部 | 對稱外八字雙嘉慶古炮、三進細緻灰塑船脊、1:200 青銅寨城模型、魁星半亭 38 行立體筒瓦彎月飛簷屋頂、多孔歸璧石、75 組稜角實穿孔太湖／黃石／遺址疊石與 7 件亭頂寶瓶屋剎 | 符合 | 全部 7 款 Blender 5.2.6 LTS 構件通過 `--rebuild` 位元組級一致驗證（零 `__pycache__`），雙近景實例數完全一致 |
+| 側背與屋頂 | pond | Wikimedia Commons · 龍南榭與曲橋全景 | 六向正交圖、龍南榭飛簷與回紋欄杆及蓮花望柱、絲滑深墨綠反光蓮池與濕苔石瀑、邀山樓正面波浪形山牆與 36 組稜角太湖石及南門懷古內斜深坑 | 近似 | 16 張第 5 輪行人眼高圖全數實地銜接、細葉透枝見天無穿底露空；北側東頭村道背側圍牆與公廁背面因缺地面近照採對稱推定 |
+| 材質與街區 | southgate | Wikimedia Commons · 南門懷古下沉遺址與石額 | 炭黑水磨青磚、舊化灰青磚南門柱配同色系低對比陰刻花崗石額、深暗覆苔南門斜坑壁與枯黃露土草地、量色校準之樹冠／鋪地／白粉牆／筒瓦與 16/16 實景銘文 | 符合 | 完成 5 種主要材料實景量色（無未解釋大色差）；大面積純色 `0.6%`、小型過密件 `0.0%`、`flicker 沒有疊面` |
+| 地圖近景 | map-close | Wikimedia Commons · 公園鳥瞰全景 | 對照 map-close、map-top、map 與 viewer 之連續多樹種細葉冠層、南門紅陶磚與兩側草坡無縫羽化、下沉遺址坑、邀山樓疊石與龍南榭，另查點擊拾取 | 符合 | mapExterior 與 viewer 均為 `583,265` 面（低於 600,000 手機上限，`budget: ok`），遠景 `86,171` 面 / `102` draws / `94 KB`，`inspect` 零錯誤 |
 
 ## 差異清單
 
@@ -107,23 +108,24 @@
 | 2 | Independent Photo-Match Reviewer (research subagent) | a0b1f893f4a430318727 | 街上 8、近牆 8 |
 | 3 | KWC Park R3 Sign-Off Reviewer (ab6c6c7c) | 22c3aac23c05d93bedbf | 街上 8、近牆 8 |
 | 4 | KWC Park Blind Reviewer R4 (0ceb5b5f) | f132709c9970fcca24a9 | 街上 8、近牆 8 |
+| 5 | independent-blind-reviewer-r5 | 1e09f696aba2c7960004 | 街上 8、近牆 8 |
 
 ### 逐項結論
 
 | 標準 | 結論 | 依據 |
 |---|---|---|
-| 地圖遠看 | 合格 | [2018-07-27](https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_Overview_201807.jpg) 對照 2018-07 俯瞰照 09-r4.jpg、map.png、map-top.png、map-close.png、viewer.png 與 sheet.png，全園已由第三輪的稀疏窄樹大幅提升為逾八成覆蓋、層次豐富的多樹種深淺綠冠海，草地提亮為自然晴日園林綠調，中央三進衙門、南門廣場、下沉南門懷古坑、六藝台、龍南榭池水與東坡邀山樓輪廓清晰，外緣植栽緩坡與南門鋪地自然羽化融入深色底圖，遠看色塊與比例高度吻合實景 |
-| 街上看 | 合格 | [2025-06-19](https://commons.wikimedia.org/wiki/File:HK_KCD_%E4%B9%9D%E9%BE%8D%E5%9F%8E_Kln_City_%E4%B9%9D%E9%BE%8D%E5%AF%A8%E5%9F%8E%E5%85%AC%E5%9C%92_Kowloon_Walled_City_Park_n_%E8%B3%88%E7%82%B3%E9%81%94%E9%81%93%E5%85%AC%E5%9C%92_Carpenter_Road_Park_June_2025_R12S_106.jpg) 2025-06 最新實景 36-r4.jpg 與 30-r4.jpg 顯示南門四座疊級舊青磚柱、「南門」與「九龍寨城」石額、敞開通透黑鐵閘、弧形閘軌與「九龍寨城公園碑記」瓦簷影壁及背後濃密樹冠皆與實景吻合；28-r4.jpg 東正門門柱、「東正門／九龍寨城」石額、通透鐵閘與林蔭石板入園道清晰暢通；eye-street-r4.jpg 全部 8 個方向均已移除第三輪高聳垂直灰磚擋土崖牆，改為自然起伏的綠化植栽外坡銜接低矮黛瓦青磚圍牆與黑鐵欄，零露底與懸空。全部 16 句模型文字均具實景照片佐證且完好。 |
-| 走近看 | 合格 | [2014-08-04](https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_rear_courtyard,_Kowloon_Walled_City_Park_(Hong_Kong).jpg) 近景材質與收口顯著升級：衙門後院（19-r4.jpg、20-r4.jpg）改用高色差舊化廣式青磚、溫潤灰褐地坪配花崗石邊條、外露簷椽、深綠門簾、木告示架與百葉窗；前庭（05-r4.jpg、15-r4.jpg、view-courtyard.png）東廂為帶細微舊痕的暖白灰泥牆配簷下灰磚帶與木椽，西廂為舊化青灰磚牆，石階與鋪地嚴絲合縫無草縫；南門懷古坑（44-r4.jpg）深邃斜壁煙苔舊磚、粗石壓頂、鏽鐵排水格柵與厚身斜邊米黃花崗石斷碑質感真實；邀山樓疊石（08-r4.jpg）與歸壁石（32-r4.jpg）收口自然；eye-near-r4.jpg 全部 8 向草坡、樹幹與低磚牆落地穩固，無浮葉、無穿出天空的光枝針及無地形破洞 |
-| 體量與比例 | 合格 | [2015-03-14](https://commons.wikimedia.org/wiki/File:Mountain_View_Pavilion.jpg) 全園山坡起伏、中央三進兩院衙門屋頂曲線與開間（05-r4.jpg、15-r4.jpg、19-r4.jpg、20-r4.jpg、view-yamen.png）、邀山樓重簷飛角與七格二層樓閣配相連長廊（08-r4.jpg、view-mountain.png）、加深至約 2.1 米且四壁內斜的南門懷古遺跡坑（44-r4.jpg、view-southgate.png）、南門與東正門疊級門柱及碑記影壁（28-r4.jpg、30-r4.jpg、36-r4.jpg），以及魁星半亭彎月飛簷雙對柱（view-kuixing.png）、竹桐軒八柱三段瓦頂（view-sixarts.png）與龍南榭曲橋（view-pond.png）體量與比例均與實景相符 |
-| 金屬 | 合格 | [2025-06-19](https://commons.wikimedia.org/wiki/File:HK_KCD_%E4%B9%9D%E9%BE%8D%E5%9F%8E_Kln_City_%E4%B9%9D%E9%BE%8D%E5%AF%A8%E5%9F%8E%E5%85%AC%E5%9C%92_Kowloon_Walled_City_Park_n_%E8%B3%88%E7%82%B3%E9%81%94%E9%81%93%E5%85%AC%E5%9C%92_Carpenter_Road_Park_June_2025_R12S_106.jpg) 南門與東正門敞開通透黑鐵閘、細鐵欄與弧形地面閘軌（36-r4.jpg、30-r4.jpg、28-r4.jpg）、南門懷古坑底四周深暗鏽鐵排水格柵（44-r4.jpg）、外圍低磚牆頂黑鐵欄杆（eye-street-r4.jpg、eye-near-r4.jpg），以及衙門前啞光粗糙深炭灰清代古炮與不鏽鋼無障礙斜道護欄（view-yamen.png）均保持準確金屬質感與細節 |
-| 玻璃 | 合格 | [2015-03-14](https://commons.wikimedia.org/wiki/File:Mountain_View_Pavilion.jpg) 本輪 08-r4.jpg 與 view-mountain.png 直接呈現邀山樓二層七格深紅木細框長窗，玻璃呈低飽和柔和灰藍天空微反光，與木欞分界清晰且無鮮藍現代幕牆感，與 2015-03 實景照 08.jpg 一致 |
-| 石材磚瓦 | 合格 | [2014-08-04](https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_rear_courtyard,_Kowloon_Walled_City_Park_(Hong_Kong).jpg) 本輪石材磚瓦質感大幅提升：衙門後院（19-r4.jpg、20-r4.jpg）呈深炭灰、青藍、赭褐與苔痕交錯的豐富廣式舊青磚牆與舊化暖灰地坪配花崗石緣石；前庭（05-r4.jpg、15-r4.jpg、view-courtyard.png）東廂為舊化暖白灰泥牆配簷下磚帶與灰磚壁柱、西廂為舊化青磚；南門懷古坑（44-r4.jpg）四壁為煙漬苔痕內斜舊磚石壁配粗琢深色花崗石壓頂、深暗覆苔殘破牆基與厚身斜邊舊化米黃花崗石額；邀山樓基座（08-r4.jpg、view-mountain.png）改為緊密層疊的粗獷深灰太湖石假山直抵欄杆，南門及東正門舊青磚柱（28-r4.jpg、36-r4.jpg）與衙門正牆炭黑水磨青磚藍綠琉璃簷（view-yamen.png）亦保持完好 |
-| 標誌構件 | 合格 | [2014-08-04](https://commons.wikimedia.org/wiki/File:Remnants_of_the_South_Gate_of_Kowloon_Walled_City,_South_Gate_and_Kowloon_Walled_City_stone_plaques,_Kowloon_City_(Hong_Kong).jpg) 南門懷古遺跡（44-r4.jpg、view-southgate.png）已升級為深約 2.1 米的內斜舊磚石坑、粗石壓頂、鏽鐵排水格柵、深色覆苔殘牆基、四塊牆面小碑及厚身斜邊舊化赭黃花崗石「南門」與分斷兩截的「九龍寨」「城」古石額，徹底擺脫平板白紙感；邀山樓疊石假山與重簷樓閣（08-r4.jpg、view-mountain.png）、歸壁石多孔太湖石（32-r4.jpg）、南門碑記影壁（36-r4.jpg）、衙門正立面古炮與雙面透雕紅木屏門（view-yamen.png、20-r4.jpg）、魁星半亭彎月飛簷（view-kuixing.png）與龍南榭水景曲橋（view-pond.png）均完整保留且還原度高 |
-| 入口與地面層 | 合格 | [2011-12-11](https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_01.JPG) 東正門（28-r4.jpg）門柱石額清晰、黑鐵閘敞開通透，步入後為寬闊連貫的冰裂紋石板林蔭通道與木頂資訊告示亭；南門（30-r4.jpg、36-r4.jpg）四磚柱、敞開鐵閘、地面弧軌與碑記影壁無遮擋且銜接陶磚前坪；衙門正門（05-r4.jpg、view-yamen.png）花崗石門框、ALMSHOUSE 石額、對聯、無障礙金屬斜道與中軸通透視線均完整保持 |
-| 室內 | 合格 | [2014-08-04](https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_rear_block_and_the_back_of_the_middle_hall,_Kowloon_Walled_City_Park_(Hong_Kong).jpg) 衙門前庭（05-r4.jpg、15-r4.jpg、view-courtyard.png）暖白舊化灰泥東廂、三上窗青磚西廂、深灰地磚、石級、中進紅燈籠、木公案、石獅、「墨緣」低位石碑與正面鏤空透雕紅木屏門完整清晰；後院（19-r4.jpg、20-r4.jpg）升級為高色差舊青磚兩廂、溫潤舊化灰褐地坪配花崗石緣石、簷下木椽、深綠摺皺布簾、木告示座、木百葉窗與清晰透光的中進透雕屏門背面，空間氛圍高度接近 2014-08 實景照 |
-| 綠植 | 合格 | [2018-07-27](https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_Overview_201807.jpg) 全園樹冠由稀疏窄樹徹底升級為覆蓋逾八成、高低錯落且多樹種交織的茂密樹海（09-r4.jpg、map.png、map-top.png、map-close.png、viewer.png），與 2018-07 俯瞰實景高度一致；草皮由第三輪過暗近黑提亮為自然晴日香港公園草綠並帶細微明暗肌理（09-r4.jpg、28-r4.jpg、32-r4.jpg、44-r4.jpg、eye-near-r4.jpg）；邀山樓疊石假山石縫自然叢生劍葉蕨類與白藍小花灌木（08-r4.jpg、view-mountain.png）；全部 16 向行人視角與近景照中樹幹落地穩固、75° 步道暢通，無裸露刺天光枝針與懸空浮葉片 |
-| 周邊 | 合格 | [2018-07-27](https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_Overview_201807.jpg) 園區外緣徹底消除第三輪的垂直灰磚擋土高崖與硬切板邊，改為起伏流暢的綠化植栽緩坡上接低矮黛瓦青磚園牆與黑鐵欄，並在 map.png、map-top.png、map-close.png、viewer.png 與 sheet.png 中自然羽化融入深色城市底圖（南門前坪亦平順接續賈炳達道公園步行徑）；16 向行人視角與 28-r4.jpg、30-r4.jpg、36-r4.jpg 全數嚴實落地無任何穿底露空，園內龍南榭荷花池反光水面、濕石瀑布與九曲橋（view-pond.png）亦保持完好 |
+| 地圖遠看 | 合格 | [2018-07-27](https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_Overview_201807.jpg) 對照 2018-07 俯瞰照 09-r4.jpg、map.png、map-top.png、map-close.png、viewer.png 與 sheet.png，全園已由第三輪的稀疏窄樹大幅提升為逾八成覆蓋、層次豐富的多樹種深淺綠冠海，草地提亮為自然晴日園林綠調，中央三進衙門、南門廣場、下沉南門懷古坑、六藝台、龍南榭池水與東坡邀山樓輪廓清晰，外緣植栽緩坡與南門鋪地自然羽化融入深色底圖，遠看色塊與比例高度吻合實景（沿用第 4 輪） |
+| 街上看 | 合格 | [2025-06-19](https://commons.wikimedia.org/wiki/File:HK_KCD_%E4%B9%9D%E9%BE%8D%E5%9F%8E_Kln_City_%E4%B9%9D%E9%BE%8D%E5%AF%A8%E5%9F%8E%E5%85%AC%E5%9C%92_Kowloon_Walled_City_Park_n_%E8%B3%88%E7%82%B3%E9%81%94%E9%81%93%E5%85%AC%E5%9C%92_Carpenter_Road_Park_June_2025_R12S_106.jpg) 南門（36.jpg）與東正門（28.jpg）入口街景鋪地平順貼地，八向 8 米行人視角（eye-street-r5）全線無破洞、無浮空、無重面閃爍，改用細葉真實尺度樹種後外圍園牆與林蔭街景自然度較上輪大幅提升。 |
+| 走近看 | 合格 | [2014-08-04](https://commons.wikimedia.org/wiki/File:Remnants_of_the_South_Gate_of_Kowloon_Walled_City,_South_Gate_and_Kowloon_Walled_City_stone_plaques,_Kowloon_City_(Hong_Kong).jpg) 南門懷古下沉坑草地（#31）已由螢光黃綠壓低為自然橄欖綠並加入枯黃草斑與泥土邊緣（量色 #777c44）；八向 3 米近距視角（eye-near-r5）磚牆、柱礎、掛落與欄杆銜接紮實，無穿模或浮空。 |
+| 體量與比例 | 合格 | [2015-03-14](https://commons.wikimedia.org/wiki/File:Mountain_View_Pavilion.jpg) 邀山樓（#28）底層高度與露出度回復準確，紅柱、鏤空掛落與青磚六角花窗清晰呈現，下層左開間補建面向正面的波浪形白山牆與高尖飛簷，基座重塑為有稜角與暗洞陰影的疊砌太湖石群，整體體量比例貼合實景。 |
+| 金屬 | 合格 | [2025-06-19](https://commons.wikimedia.org/wiki/File:HK_KCD_%E4%B9%9D%E9%BE%8D%E5%9F%8E_Kln_City_%E4%B9%9D%E9%BE%8D%E5%AF%A8%E5%9F%8E%E5%85%AC%E5%9C%92_Kowloon_Walled_City_Park_n_%E8%B3%88%E7%82%B3%E9%81%94%E9%81%93%E5%85%AC%E5%9C%92_Carpenter_Road_Park_June_2025_R12S_106.jpg) 南門與東正門敞開通透黑鐵閘、細鐵欄與弧形地面閘軌（36-r4.jpg、30-r4.jpg、28-r4.jpg）、南門懷古坑底四周深暗鏽鐵排水格柵（44-r4.jpg）、外圍低磚牆頂黑鐵欄杆（eye-street-r4.jpg、eye-near-r4.jpg），以及衙門前啞光粗糙深炭灰清代古炮與不鏽鋼無障礙斜道護欄（view-yamen.png）均保持準確金屬質感與細節（沿用第 4 輪） |
+| 玻璃 | 合格 | [2015-03-14](https://commons.wikimedia.org/wiki/File:Mountain_View_Pavilion.jpg) 本輪 08-r4.jpg 與 view-mountain.png 直接呈現邀山樓二層七格深紅木細框長窗，玻璃呈低飽和柔和灰藍天空微反光，與木欞分界清晰且無鮮藍現代幕牆感，與 2015-03 實景照 08.jpg 一致（沿用第 4 輪） |
+| 石材磚瓦 | 合格 | [2025-06-19](https://commons.wikimedia.org/wiki/File:HK_KCD_%E4%B9%9D%E9%BE%8D%E5%9F%8E_Kln_City_%E4%B9%9D%E9%BE%8D%E5%AF%A8%E5%9F%8E%E5%85%AC%E5%9C%92_Kowloon_Walled_City_Park_n_%E8%B3%88%E7%82%B3%E9%81%94%E9%81%93%E5%85%AC%E5%9C%92_Carpenter_Road_Park_June_2025_R12S_106.jpg) 南門四座門柱（#30）換成風化深灰舊青磚並移除左柱腳多餘卵石地台，三段舊化中灰花崗石額搭配同色系低對比陰刻「南門」「九龍寨城」字樣高度吻合 2025-06 實景，弧形閘軌完全貼地平齊；廣場花崗石鋪地量色（#a6a4a9 → #9a9d9c）接近實景（白粉牆微偏暖淨屬極輕微細節）。 |
+| 標誌構件 | 合格 | [2012-05-16](https://commons.wikimedia.org/wiki/File:Fui_Sing_Pavilion,_Kowloon_Walled_City_Park_(Hong_Kong).jpg) 魁星半亭（#29）已拓闊至近月洞門三倍闊度，補建內外柱間矮白牆與內側美人靠、後方階梯高牆、左側花窗及兩旁多孔太湖石與右盆栽，彎月屋面清晰呈現多行立體半圓筒瓦、瓦當與上揚飛簷，標誌特徵完整。 |
+| 入口與地面層 | 合格 | [2011-12-11](https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_01.JPG) 東正門（28-r4.jpg）門柱石額清晰、黑鐵閘敞開通透，步入後為寬闊連貫的冰裂紋石板林蔭通道與木頂資訊告示亭；南門（30-r4.jpg、36-r4.jpg）四磚柱、敞開鐵閘、地面弧軌與碑記影壁無遮擋且銜接陶磚前坪；衙門正門（05-r4.jpg、view-yamen.png）花崗石門框、ALMSHOUSE 石額、對聯、無障礙金屬斜道與中軸通透視線均完整保持（沿用第 4 輪） |
+| 室內 | 合格 | [2014-08-04](https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_rear_block_and_the_back_of_the_middle_hall,_Kowloon_Walled_City_Park_(Hong_Kong).jpg) 衙門前庭（05-r4.jpg、15-r4.jpg、view-courtyard.png）暖白舊化灰泥東廂、三上窗青磚西廂、深灰地磚、石級、中進紅燈籠、木公案、石獅、「墨緣」低位石碑與正面鏤空透雕紅木屏門完整清晰；後院（19-r4.jpg、20-r4.jpg）升級為高色差舊青磚兩廂、溫潤舊化灰褐地坪配花崗石緣石、簷下木椽、深綠摺皺布簾、木告示座、木百葉窗與清晰透光的中進透雕屏門背面，空間氛圍高度接近 2014-08 實景照（沿用第 4 輪） |
+| 綠植 | 合格 | [2015-03-14](https://commons.wikimedia.org/wiki/File:Lung_Nam_Pavilion.jpg) 近景（08.jpg、34.jpg、28.jpg）與行人視角全面換成細密真實尺度枝葉並透出枝幹與天空，樹葉色調壓低至深林綠與橄欖綠（量色 #32472b → #364a1f），同時在鳥瞰圖（09.jpg、map-top、sheet）完整維持茂密樹海覆蓋。 |
+| 周邊 | 合格 | [2025-06-19](https://commons.wikimedia.org/wiki/File:HK_KCD_%E4%B9%9D%E9%BE%8D%E5%9F%8E_Kln_City_%E4%B9%9D%E9%BE%8D%E5%AF%A8%E5%9F%8E%E5%85%AC%E5%9C%92_Kowloon_Walled_City_Park_n_%E8%B3%88%E7%82%B3%E9%81%94%E9%81%93%E5%85%AC%E5%9C%92_Carpenter_Road_Park_June_2025_R12S_106.jpg) 南門外紅陶磚斜坡與兩側草坡肩部（#26）完全無縫銜接並沿統一淡出邊界平順過渡至地圖底圖，經 09-r5、36-r5、map-close、map-top、sheet 及 view-southgate 交叉確認 0 破洞、0 懸空且門柱後方無多餘草縫。 |
 
 ### 差異
 
@@ -154,6 +156,12 @@
 | 紫薇徑月洞門白牆、香花徑卵石小徑與花街鋪地 | 周邊 | [2015-03-14](https://commons.wikimedia.org/wiki/File:Common_Crepe_Myrtle_Path.jpg) | 41.jpg 紫薇徑具起伏黛瓦白牆、月洞門、漏窗、紅印小匾、石階假山與深色八角卵石花徑；31.jpg 香花徑為磚邊彎曲八角卵石小徑配八徑異趣說明牌與坡上深木敞廊；26.jpg 具精緻松鶴蝙蝠卵石花街 | 41-r1.jpg 該處不見月洞門白牆、漏窗與石階，只見大片淺灰六角鋪地與草坡；31-r1.jpg 鏡頭正貼空白白牆不見彎曲卵石小徑與高架敞廊；全園花街鋪地過白缺乏卵石顆粒對比 | 一般 | 補建紫薇徑月洞門白牆、中式漏窗與上坡石階，調整香花徑彎曲磚邊卵石小徑、說明牌與高架深木敞廊的空間關係；調深並強化全園卵石花街鋪地的深淺顆粒對比（可於主要節點補松鶴花街貼圖） | 1→2 | 複核者確認已修正 |
 | 南側、東南側與西南側地盤裙邊缺失導致行人視角看穿地形底面及基坑懸空 | 周邊 | [2025-06-19](https://commons.wikimedia.org/wiki/File:HK_KCD_%E4%B9%9D%E9%BE%8D%E5%9F%8E_Kln_City_%E4%B9%9D%E9%BE%8D%E5%AF%A8%E5%9F%8E%E5%85%AC%E5%9C%92_Kowloon_Walled_City_Park_n_%E8%B3%88%E7%82%B3%E9%81%94%E9%81%93%E5%85%AC%E5%9C%92_Carpenter_Road_Park_June_2025_R12S_106.jpg) | 36.jpg 與 09.jpg 顯示公園南、東南、西南外緣緊貼地面自然銜接周邊公園與行人路，無任何地下結構外露懸空或地面缺口 | 第二輪行人視角出現明顯退步：eye-near-r2.jpg（120°）下半畫面整片露空見藍天，可從抬高地形下方直接看到南門懷古下沉基坑的灰磚外壁懸空吊在半空；eye-street-r2.jpg（165°、210°）園區外緣與大榕樹根下方亦被水平切斷露出一整條空白天空藍 | 嚴重 | 沿公園所有抬高邊緣（特別是 120°、165°、210° 南／東南／西南凹折段）將外圍擋土牆與地形封邊裙面連續向下延伸至 y = 0 以下並封閉抬高草坡底緣，確保任何 1.6 米行人視角皆不會看穿地形背面或露出懸空基坑牆底 | 2→3 | 複核者確認已修正 |
 | 衙門前坪石板接縫與中庭台階底微露綠草細縫 | 石材磚瓦 | [2014-08-04](https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_Kowloon_Walled_City_Park_(Hong_Kong).jpg) | 10.jpg 與 06.jpg 顯示衙門前坪與中庭台階石板緊密相接，無草地從石板縫隙透出 | 10-r2.jpg 前景橫向穿過整片冰裂紋石板廣場出現一條細長深綠草地接縫線；06-r2.jpg 與 16-r2.jpg 門洞內中庭台階最底一級下方亦微露一條細綠線 | 輕微 | 微調相鄰廣場石板與中庭台階底緣重疊量或下壓局部地形高度，消除石面間透出的深綠細縫 | 2→3 | 複核者確認已修正 |
+| 南門外地面破洞與路面草坡淡出銜接 | 周邊 | [2025-06-19](https://commons.wikimedia.org/wiki/File:HK_KCD_%E4%B9%9D%E9%BE%8D%E5%9F%8E_Kln_City_%E4%B9%9D%E9%BE%8D%E5%AF%A8%E5%9F%8E%E5%85%AC%E5%9C%92_Kowloon_Walled_City_Park_n_%E8%B3%88%E7%82%B3%E9%81%94%E9%81%93%E5%85%AC%E5%9C%92_Carpenter_Road_Park_June_2025_R12S_106.jpg) | 36.jpg 與 09.jpg 顯示南門外紅陶磚廣場與兩側綠化草坡完整無縫相接並平順過渡至賈炳達道公園 | 第 4 輪南門外路面向外淡出收成尖角，在 x 17.9、z 72.9 與兩側草坡之間露出約 7 平方米破洞（npm run site 檢出） | 嚴重 | 重建南門紅陶磚斜坡與兩側草坡肩部，調整南門凹角外坡方向並統一淡出線，令路面與草坡無縫相接再一併淡出（npm run site 0 洞 0 懸空） | 4→5 | 複核者確認已修正 |
+| 近景樹葉過大且偏鮮綠（邀山樓與龍南榭） | 綠植 | [2015-03-14](https://commons.wikimedia.org/wiki/File:Lung_Nam_Pavilion.jpg) | 08.jpg 與 34.jpg 的園林樹葉細密成簇、混入深綠與偏黃橄欖綠，並可透過枝葉看見枝幹與天空 | 第 4 輪在邀山樓與龍南榭近景中單片葉卡與窗戶相若，顯得扁平鮮綠且難以透過樹冠看見枝幹與天空 | 嚴重 | 全面改用官方 HK_PROPS.grove 真實尺度細葉樹種與灌木（近景保留開敞枝幹透天老樹），並按實景量色壓低飽和度、混入深林綠與偏黃橄欖綠 | 4→5 | 複核者確認已修正 |
+| 邀山樓底層露出度、下層波浪形山牆與太湖石稜角孔洞 | 體量與比例 | [2015-03-14](https://commons.wikimedia.org/wiki/File:Mountain_View_Pavilion.jpg) | 08.jpg 邀山樓地下一層高挑、紅柱與掛落及青磚六角花窗完全露出，下層左開間屋頂具面向前方的波浪形山牆與高尖飛簷角，基座為有稜角與孔洞的疊砌太湖石 | 第 4 輪石山遮去底層大半，下層屋頂欠缺波浪形山牆且簷角偏平，太湖石表面偏圓滑成團且六角花窗轉角錯向 | 嚴重 | 抬高底層紅柱與掛落並修正正面六角花窗、於下層左開間補建面向正面的波浪形白山牆（帶灰塑雲紋與尖高飛簷），重塑具銳利岩面與三個實穿孔洞的 Blender 太湖石群 | 4→5 | 複核者確認已修正 |
+| 魁星半亭寬度比例、柱間矮白牆、兩旁疊石與屋面筒瓦行次 | 標誌構件 | [2012-05-16](https://commons.wikimedia.org/wiki/File:Fui_Sing_Pavilion,_Kowloon_Walled_City_Park_(Hong_Kong).jpg) | 47.jpg 魁星半亭闊約月洞門直徑三倍，內外柱間設白粉矮牆與美人靠，兩旁堆疊多孔太湖石，彎月屋面清晰可見一行行立體筒瓦與瓦當 | 第 4 輪亭身僅約月洞門兩倍闊、木柱擠在一起、欠柱間矮白牆、兩旁僅有灌木且瓦面筒瓦不夠清晰 | 嚴重 | 拓闊亭身至約 7.2 米（近月洞門三倍闊）、補建柱間矮白牆與外側美人靠、於左右兩旁疊置多孔太湖石與右盆栽，並以 Blender 精塑 38 行立體半圓筒瓦與瓦當及優雅彎月飛簷 | 4→5 | 複核者確認已修正 |
+| 南門舊青磚柱石額對比度、左柱腳多餘卵石地台與弧形閘軌 | 石材磚瓦 | [2025-06-19](https://commons.wikimedia.org/wiki/File:HK_KCD_%E4%B9%9D%E9%BE%8D%E5%9F%8E_Kln_City_%E4%B9%9D%E9%BE%8D%E5%AF%A8%E5%9F%8E%E5%85%AC%E5%9C%92_Kowloon_Walled_City_Park_n_%E8%B3%88%E7%82%B3%E9%81%94%E9%81%93%E5%85%AC%E5%9C%92_Carpenter_Road_Park_June_2025_R12S_106.jpg) | 36.jpg（2025-06）南門四座門柱為風化深灰舊青磚配舊化中灰花崗石額，陰刻「南門」「九龍寨城」字色與石面相近，左柱腳無突出卵石地台，弧形閘軌貼地平齊 | 第 4 輪石額為乾淨淺灰配深黑字反差過強，左柱腳凸出一塊鵝卵石花紋地台，且弧形閘軌因標高差微浮於廣場之上 | 一般 | 移除左柱腳多餘地台並修平南門廣場標高令弧形閘軌完全貼地，門柱換風化深灰舊青磚並將石額改為三段舊化中灰花崗石配同色系低對比陰刻字 | 4→5 | 複核者確認已修正 |
+| 南門懷古下沉坑底草地偏螢光黃綠 | 走近看 | [2014-08-04](https://commons.wikimedia.org/wiki/File:Remnants_of_the_South_Gate_of_Kowloon_Walled_City,_South_Gate_and_Kowloon_Walled_City_stone_plaques,_Kowloon_City_(Hong_Kong).jpg) | 44.jpg（2014-08）南門懷古下沉坑草地呈現自然草綠並混入枯黃草邊與露土質感 | 第 4 輪坑底草地呈偏螢光的亮黃綠色，缺乏枯黃乾草與泥土肌理 | 一般 | 調暗南門懷古坑底草地明度與飽和度，加入枯黃草斑、濕潤泥土邊緣與更細密的草葉顆粒紋理 | 4→5 | 複核者確認已修正 |
 
 ### 招牌和文字
 
@@ -176,6 +184,16 @@
 | 星魁 | 照片讀得到 | [2011-12-11](https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_03.JPG) |
 | 墨緣 | 照片讀得到 | [2014-08-04](https://commons.wikimedia.org/wiki/File:Former_Yamen_Building_of_Kowloon_Walled_City,_middle_hall,_Kowloon_Walled_City_Park_(Hong_Kong).jpg) |
 
+### 量色
+
+| 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
+|---|---|---|---|---|---|
+| 公園樹冠綠植 | [2018-07-27](https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_Overview_201807.jpg) | #32472b | #364a1f | 太鮮豔：飽和度 27，照片 19；太乾淨：大片深淺起伏 4.9，照片 10.2，缺污漬、水痕或修補的色差 | — |
+| 南門遺址草地 | [2014-08-04](https://commons.wikimedia.org/wiki/File:Remnants_of_the_South_Gate_of_Kowloon_Walled_City,_South_Gate_and_Kowloon_Walled_City_stone_plaques,_Kowloon_City_(Hong_Kong).jpg) | #788310 | #777c44 | 大：太灰：飽和度 32，照片 56 | 2014-08 原照色溫與飽和度偏鮮亮螢光，按維護者覆檢意見刻意調暗草色並加入枯黃與泥土紋理 |
+| 廣場花崗石鋪地 | [2025-06-19](https://commons.wikimedia.org/wiki/File:HK_KCD_%E4%B9%9D%E9%BE%8D%E5%9F%8E_Kln_City_%E4%B9%9D%E9%BE%8D%E5%AF%A8%E5%9F%8E%E5%85%AC%E5%9C%92_Kowloon_Walled_City_Park_n_%E8%B3%88%E7%82%B3%E9%81%94%E9%81%93%E5%85%AC%E5%9C%92_Carpenter_Road_Park_June_2025_R12S_106.jpg) | #a6a4a9 | #9a9d9c | 接近 | — |
+| 園林白粉牆 | [2012-05-16](https://commons.wikimedia.org/wiki/File:Fui_Sing_Pavilion,_Kowloon_Walled_City_Park_(Hong_Kong).jpg) | #879597 | #bebbb5 | 大：色相偏黃，照片偏青藍；太亮：亮度 76，照片 60（先確認兩邊同是受光面或同是陰影）；太乾淨：大片深淺起伏 1.1，照片 12.6，缺污漬、水痕或修補的色差；太平滑：細紋理 0.4，照片 7.4 | 47.jpg 拍攝於陰天樹蔭下，白粉牆受冷藍天光與樹影覆蓋；模型採晴日日光照明，故白粉牆較亮且偏暖白 |
+| 江南筒瓦屋面 | [2012-05-16](https://commons.wikimedia.org/wiki/File:Fui_Sing_Pavilion,_Kowloon_Walled_City_Park_(Hong_Kong).jpg) | #535456 | #4d514f | 太平滑：細紋理 6.6，照片 17.1；太花：大片深淺起伏 11.6，照片 4.3 | — |
+
 ## 空間抽查
 
 | 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
@@ -188,18 +206,20 @@
 
 ## 現況
 
-- 已按維護者 2026-12-25 園林與邊界五項意見完成第 4 輪精修（模型版本 `f132709c9970fcca24a9`），並通過獨立盲審第 4 輪複核（**12/12 項目全數合格、0 嚴重／0 一般未結項**，全園 16/16 字牌均具實景佐證）。
-- 仍為近似或未核實之處：十二生肖雕塑未逐尊雕刻動物寫實細部而以白石基座雕塑體塊示意；東北及西南公廁、北門無字石框與北段東頭村道背側圍牆依 OSM 輪廓對稱推定；衙門展廳內部除中進可見案桌、太師椅、石獅、透雕屏門與「墨緣」石拓外未作全部展館陳列室室內裝修。
+- 已按維護者 2026-12-25 覆檢六項意見完成第 5 輪精修並通過獨立盲審（模型版本 `1e09f696aba2c7960004`，已同步最新 `origin/main` `23316c2`），完成 5 種主要材料實景量色，第 5 輪獨立盲審評核全數 12/12 合格（31/31 項差異全數確認結案，零退步）。
+- 仍為近似或未核實之處：十二生肖雕塑未逐尊雕刻動物寫實細部而以白石基座雕塑體塊示意；東北及西南公廁、北門無字石框與北段東頭村道背側圍牆依 OSM 輪廓對稱推定；衙門展廳內部除中進可見案桌、太師椅、石獅、透雕屏門與「墨緣」石拓外未作全部展館陳列室室內裝修；所有大面積磚石瓦牆與鋪地均已由 `close/materials.js` 自訂世界米制 GLSL 著色提供水漬、青苔與色差舊化（大面積純色 `0.6%`），故未另行疊加 `HK_PROPS.weather`。
 - 未測實體手機，僅檢視 390 × 844 模擬截圖 `map-phone.png` 與 `viewer-phone.png`。
 - 驗證結果：
-  - `npm run budget -- kwc-park`：遠景 `67,937` 三角面 / `102` 繪製次數 / `94 KB` 根目錄腳本；近景 `574,788` 三角面（`< 600,000` 手機上限），狀態 `ok`。
-  - `npm run detail -- kwc-park`：小型過密件 `0.0%`，大面積純色 `0.4%`（431,955 m²）。
-  - `npm run terrain -- kwc-park`：`0 / 0`，狀態 `ok`。
+  - `npm run site -- kwc-park`：`holes 0`、`floating 0`、`bare foot 3%`，狀態 `ok`。
+  - `npm run flicker -- kwc-park`：`kwc-park 沒有疊面`（0 m²）。
+  - `npm run budget -- kwc-park`：遠景 `86,171` 三角面 / `102` 繪製次數 / `94 KB` 根目錄腳本；近景 `583,265` 三角面（`< 600,000` 手機上限），狀態 `ok`。
+  - `npm run detail -- kwc-park`：小型過密件 `0.0%`，大面積純色 `0.6%`（272,132 m²）。
+  - `npm run terrain -- kwc-park`：`map 5 / mapExterior 3`，狀態 `ok`。
   - `npm run scope -- origin/main`：`Landmarks: kwc-park`，`Shared: 0`。
-  - `npm run hybrid -- kwc-park --rebuild`：Blender 5.2.6 LTS 全部 7 款構件位元組級重建一致（`kwcParkCannon` × 2、`kwcParkYamenRidge` × 3、`kwcParkBronzeModel` × 1、`kwcParkKuixingRoof` × 1、`kwcParkGuibiRock` × 1、`kwcParkTaihuRock` × 67、`kwcParkPavilionFinial` × 7），遠景零洩漏，雙近景實例數完全一致，零 `__pycache__`。
-  - `npm run links -- --changed origin/main`：全數 26 個來源連結可達（0 dead）。
+  - `npm run hybrid -- kwc-park --rebuild`：Blender 5.2.6 LTS 全部 7 款構件位元組級重建一致（`kwcParkCannon` × 2、`kwcParkYamenRidge` × 3、`kwcParkBronzeModel` × 1、`kwcParkKuixingRoof` × 1、`kwcParkGuibiRock` × 1、`kwcParkTaihuRock` × 75、`kwcParkPavilionFinial` × 7），遠景零洩漏，雙近景實例數完全一致，零 `__pycache__`。
+  - `npm run studio -- notes kwc-park`：`kwc-park: ok`；5 條空間抽查於 `mapExterior` 與 `viewer` 全數通過（`25.11`、`10.58`、`15.87`、`4.61`、`12.29` m）。
   - `npm run thumb -- kwc-park`：`src/thumbs/kwc-park.png`（低於 300 KB 上限）。
-  - `npm run inspect -- kwc-park` 全數通過零警告，5 條空間抽查於雙近景全數通過。
+  - `npm run inspect -- kwc-park`：零錯誤（外緣硬切 `0%`，點擊拾取正常，近景與檢視器三角面完全一致）。
 
 ## 學到甚麼
 

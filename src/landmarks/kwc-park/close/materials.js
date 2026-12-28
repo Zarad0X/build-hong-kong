@@ -43,7 +43,7 @@ window.buildKwcParkMaterials=function buildKwcParkMaterials({T,hk,detail,m}){
   };
 
   for(const k of ["qingBrick","qingBrickDark","qingBrickCourtyard","qingBrickRear","plaster","plasterWarm","plasterCourtyard",
-    "granite","graniteLight","graniteDark","whiteStone","paving","pavingDark","pebblePath",
+    "granite","graniteLight","graniteDark","whiteStone","paving","pavingDark","pebblePath","southRamp",
     "courtyardFloor","rearCourtFloor","timber","timberRed","timberDark","timberWarm","tile","tileYamen",
     "tileRidge","ground","moss","soil","taihuRock","ruinRock","pitWall","pitCoping","cannonIron","bronze","darkMetal"]){
     if(m[k]){m[k].map=null;m[k].bumpMap=null;m[k].needsUpdate=true;}
@@ -172,20 +172,22 @@ window.buildKwcParkMaterials=function buildKwcParkMaterials({T,hk,detail,m}){
       vec2 S=vec2(${wTile.toFixed(3)},${cTile.toFixed(3)}),q=p/S,id=floor(q),f=fract(q);
       float fw=kwcFine(p),near=1.-smoothstep(.012,.085,fw);
       float barrel=sin(3.14159*f.x);
-      float groove=smoothstep(.05,.18,f.x)*(1.-smoothstep(.82,.95,f.x));
-      float rib=mix(.52,1.16,pow(max(barrel,0.),.72)*groove);
-      float lap=1.-.46*smoothstep(.72,.98,f.y);
+      float groove=smoothstep(.04,.16,f.x)*(1.-smoothstep(.84,.96,f.x));
+      float rib=mix(.38,1.32,pow(max(barrel,0.),.68)*groove);
+      float lap=1.-.48*smoothstep(.72,.98,f.y);
       float tileTone=.80+.34*hsHash(id)+.10*(hsValue(p*.65)-.5);
-      vec3 clay=diffuseColor.rgb*tileTone*mix(1.,rib*lap,.74+.24*near);
+      vec3 clay=diffuseColor.rgb*tileTone*mix(1.,rib*lap,.78+.22*near);
       clay*=mix(vec3(1.),vec3(1.16,.97,.86),${warmth.toFixed(2)}*hsHash(id+19.));
       float moss=smoothstep(.48,.86,hsValue(hkPos.xz*.38+3.)*.6+hsValue(hkPos.xz*1.9)*.4);
       clay=mix(clay,vec3(.095,.115,.068),moss*${mossAmt.toFixed(2)}*(1.-.4*barrel));
       vec3 r=reflect(ray,n);
-      float fres=pow(1.-abs(dot(n,ray)),3.);
-      vec3 skySpec=hsSoft(hkPos,r,.24)*(.03+.09*fres)*max(barrel,.2)*hkStrength*(1.-kwcNight*.7);
+      float fres=pow(1.-abs(dot(n,ray)),2.6);
+      // Crisp sky-catchlight along cylindrical barrel-tile ridges (47.jpg!)
+      float geomRidge=pow(max(0.,dot(n,normalize(vec3(-.35,.88,.30)))),2.0);
+      vec3 skySpec=hsSoft(hkPos,r,.22)*(.04+.11*fres)*mix(.28,1.25,max(barrel,geomRidge))*hkStrength*(1.-kwcNight*.7);
       outgoingLight=clay*lum0+skySpec;`);
   };
-  makeTileShader(m.tile,"tile-pavilion","#2d2d2c",.190,.240,.28,.30);
+  makeTileShader(m.tile,"tile-pavilion","#343433",.185,.235,.26,.28);
   if(m.tileYamen)makeTileShader(m.tileYamen,"tile-yamen","#37332f",.205,.250,.55,.24);
 
   // 6. WEATHERED LIME-PLASTER ROOF RIDGES & BOAT RIDGES (灰塑脊, 07.jpg/10.jpg/47.jpg)
@@ -226,8 +228,8 @@ window.buildKwcParkMaterials=function buildKwcParkMaterials({T,hk,detail,m}){
     float mid=hsValue(p*1.15+3.1)*.52+hsValue(p*3.8+12.2)*.48;
     float clump=hsValue(p*9.2+2.1);
     float blades=near*(.38*(hsValue(p*28.)-.5)+.28*(hsHash(floor(p*84.))-.5));
-    // Natural sunlit HK park turf -> shaded canopy moss -> warm humus soil (varied & never neon or pitch-black!)
-    vec3 shadeTint=vec3(.56,.70,.46),sunTint=vec3(1.02,1.02,.66);
+    // Natural sunlit HK park turf -> shaded canopy moss -> warm humus soil (calm natural saturation matching 09.jpg!)
+    vec3 shadeTint=vec3(.58,.64,.54),sunTint=vec3(.96,.90,.74);
     vec3 lush=diffuseColor.rgb*mix(shadeTint,sunTint,broad);
     lush*=.78+.38*mid+.22*(clump-.5)+blades;
     // Exposed warm humus earth & leaf litter on steeper slopes, rockery bases and under dense canopies
@@ -265,22 +267,52 @@ window.buildKwcParkMaterials=function buildKwcParkMaterials({T,hk,detail,m}){
       diffuseColor.a=clamp(smoothstep(.04,.94,diffuseColor.a+edgeNoise)*smoothstep(.005,.32,hkPos.y),0.,1.);`);
   }
 
-  // South Gate Remnants sunken pit natural rich sunlit grass with golden dry corner edges & fine blades (44.jpg!)
-  m.moss.color.set("#3f6a16");m.moss.roughness=.96;
+  // South Gate Remnants sunken pit natural muted dark grass mixed with dry straw-yellow & bare brown earth (44.jpg!)
+  m.moss.color.set("#364a20");m.moss.roughness=.97;
   shade(m.moss,"pit-lawn",HOLD+`
     vec2 p=hkPos.xz;float fw=kwcFine(p),near=1.-smoothstep(.003,.085,fw);
-    float p1=hsValue(p*.36+2.1),p2=hsValue(p*1.9+7.4),p3=hsValue(p*7.2+1.3);
-    vec3 turf=mix(vec3(.078,.168,.018),vec3(.188,.310,.032),p1*.50+p2*.32+p3*.18);
-    // Authentic golden-brown dry grass & fallen pine-needle corner patch seen in 44.jpg foreground corner!
-    float cornerDry=exp(-length(p-vec2(45.0,58.2))*.34);
-    float edgeDark=smoothstep(4.2,5.3,max(abs(p.x-44.75),abs(p.y-53.50)));
-    float dry=smoothstep(.52,.84,hsValue(p*.48+19.)*.60+hsValue(p*2.6)*.40)+cornerDry*.95;
-    turf=mix(turf,vec3(.24,.155,.042),clamp(dry*.72,0.,.86));
-    turf*=1.-.26*edgeDark;
-    // Crisp high-frequency grass blade grain visible from pit rim (44.jpg!)
-    float tuft=(hsValue(p*18.)-.5)*.32+(hsValue(p*46.)-.5)*.24+(hsHash(floor(p*108.))-.5)*.20;
-    turf*=1.+mix(.42,1.,near)*tuft;
+    float p1=hsValue(p*.34+2.1),p2=hsValue(p*1.8+7.4),p3=hsValue(p*6.8+1.3);
+    // Darker, natural low-saturation Hong Kong grass (ZERO neon lime!)
+    vec3 turf=mix(vec3(.036,.070,.022),vec3(.092,.128,.034),p1*.48+p2*.34+p3*.18);
+    // Generous dry golden-straw patches & damp bare brown soil around ruins, corners & fallen plaques (44.jpg!)
+    float cornerDry=exp(-length(p-vec2(45.2,58.0))*.32)+.75*exp(-length(p-vec2(42.5,56.2))*.45);
+    float dryMask=smoothstep(.44,.80,hsValue(p*.42+19.)*.58+hsValue(p*2.4+3.)*.42)+cornerDry*.85;
+    float soilMask=smoothstep(.54,.84,hsValue(p*.58+31.2)*.55+hsValue(p*3.1+9.4)*.45);
+    float edgeDark=smoothstep(3.9,5.2,max(abs(p.x-44.75),abs(p.y-53.50)));
+    vec3 straw=vec3(.148,.114,.048)*(.82+.34*hsValue(p*5.4));
+    vec3 bareSoil=vec3(.082,.060,.038)*(.76+.44*hsValue(p*7.8));
+    turf=mix(turf,straw,clamp(dryMask*.68,0.,.82));
+    turf=mix(turf,bareSoil,clamp(soilMask*.74+edgeDark*.42,0.,.78));
+    // Crisp high-frequency grass blade & soil grain visible from pit rim (44.jpg!)
+    float tuft=(hsValue(p*18.)-.5)*.54+(hsValue(p*48.)-.5)*.40+(hsHash(floor(p*110.))-.5)*.32;
+    turf*=1.+mix(.56,1.,near)*tuft;
     outgoingLight=turf*lum0;`);
+
+  // Weathered terracotta square-tile South Gate approach apron (36.jpg) & feathered outer blend!
+  if(m.southRamp){
+    m.southRamp.color.set("#5c443c");m.southRamp.roughness=.90;
+    shade(m.southRamp,"south-ramp",HOLD+`
+      vec2 p=hkPos.xz;float fw=kwcFine(p),near=1.-smoothstep(.003,.042,fw);
+      vec2 S=vec2(.34,.34),g=p/S;vec2 id=floor(g),f=fract(g),d=min(f,1.-f)*S;
+      float jw=.008,joint=(1.-smoothstep(jw*.35,jw+fw*.9,min(d.x,d.y)))*min(1.,(jw*1.4)/(fw+.004));
+      float h=hsHash(id),broad=.84+.28*hsValue(p*.22+3.1);
+      vec3 tile=mix(vec3(.145,.108,.094),vec3(.215,.152,.128),h)*broad;
+      tile*=1.+near*(.20*(hsValue(p*38.)-.5)+.12*(hsHash(floor(p*140.))-.5));
+      vec3 c=mix(tile,vec3(.072,.062,.056),joint*.76);
+      outgoingLight=c*lum0;`);
+  }
+  if(m.southRampFade){
+    m.southRampFade.color.set("#5c443c");m.southRampFade.roughness=.90;
+    shade(m.southRampFade,"south-ramp-fade",HOLD+`
+      vec2 p=hkPos.xz;
+      vec2 S=vec2(.34,.34),g=p/S;vec2 id=floor(g),f=fract(g),d=min(f,1.-f)*S;
+      float joint=1.-smoothstep(.004,.014,min(d.x,d.y));
+      vec3 tile=mix(vec3(.135,.102,.088),vec3(.195,.142,.120),hsHash(id))*(.84+.26*hsValue(p*.22+3.1));
+      vec3 c=mix(tile,vec3(.068,.060,.054),joint*.72);
+      float edgeNoise=(hsValue(p*.18+2.1)*.6+hsValue(p*.55+7.2)*.4-.5)*.22;
+      outgoingLight=c*lum0;
+      diffuseColor.a=clamp(smoothstep(.04,.94,diffuseColor.a+edgeNoise),0.,1.);`);
+  }
 
   m.soil.color.set("#4c3c2d");m.soil.roughness=.98;
   shade(m.soil,"soil",HOLD+`
@@ -463,21 +495,25 @@ window.buildKwcParkMaterials=function buildKwcParkMaterials({T,hk,detail,m}){
     float sheen=pow(1.-abs(dot(n,ray)),3.);
     outgoingLight=rock*lum0+hsSoft(hkPos,reflect(ray,n),.14)*(.08+.24*sheen)*hkStrength*(1.-kwcNight*.7);`);
 
-  // 16. POROUS 3D-MOTTLED TAIHU LIMESTONE, WARM YELLOW ROCKERY (司令石, 40.jpg), SLOPED PIT WALLS & MOSSY RUINS (44.jpg)
-  //     Pure 3D world-space mottling (ZERO striped contours!)
-  m.taihuRock.color.set("#72766f");m.taihuRock.roughness=.93;
+  // 16. CRISP FACETED TAIHU LIMESTONE, WARM YELLOW ROCKERY (司令石, 40.jpg), SLOPED PIT WALLS & MOSSY RUINS (44.jpg)
+  //     Weathered ash-grey mottled limestone facets with crisp mineral crevices & dark lichen streaks (08.jpg/47.jpg!)
+  m.taihuRock.color.set("#72766f");m.taihuRock.roughness=.94;
   shade(m.taihuRock,"taihu-karst",HOLD+`
     vec3 n=kwcN;vec3 wp=hkPos;float fw=kwcFine(wp.xz),near=1.-smoothstep(.003,.032,fw);
-    float k1=hsValue(wp.xz*1.9+wp.y*1.6+1.1);
-    float k2=hsValue(wp.xy*5.0-wp.z*4.5+5.3);
-    float k3=hsValue(wp.yz*12.5+wp.x*10.4+2.4);
-    float pit=smoothstep(.30,.74,k1*.46+k2*.36+k3*.18);
-    // Crisp weathered pale-grey Taihu limestone ridges vs deep eroded charcoal crevices (08.jpg/32.jpg!)
-    vec3 dark=vec3(.048,.053,.050),pale=vec3(.345,.352,.332);
-    vec3 c=mix(dark,pale,pit*.76+.24*smoothstep(-.2,.78,n.y));
-    float moss=smoothstep(.35,.86,n.y)*smoothstep(.46,.82,hsValue(wp.xz*3.3+7.2));
-    c=mix(c,vec3(.085,.132,.050),moss*.44);
-    c*=1.+near*(.34*(k3-.5)+.16*(hsHash(floor((wp.x+wp.y+wp.z)*88.+wp.xz*68.))-.5));
+    float k1=hsValue(wp.xz*3.6+wp.y*3.2+1.1);
+    float k2=hsValue(wp.xy*10.5-wp.z*9.8+5.3);
+    float k3=hsValue(wp.yz*26.0+wp.x*22.0+2.4);
+    float strata=abs(hsValue(vec2(wp.x*2.1+wp.z*1.9,wp.y*8.6+k1*1.4))-.5)*2.;
+    // Mottled weathered pale-ash limestone facets vs deep eroded charcoal pockets & rainwater streaks
+    float facetLight=clamp(.34+.34*smoothstep(-.25,.82,n.y)+.24*(k1-.48)+.18*strata,0.,1.);
+    vec3 dark=vec3(.062,.066,.062),pale=vec3(.330,.334,.314);
+    vec3 c=mix(dark,pale,facetLight);
+    float pit=smoothstep(.54,.88,k2*.62+k3*.38);
+    float streak=smoothstep(.52,.86,hsValue(vec2(wp.x*3.2+wp.z*2.8,wp.y*.9+3.4)));
+    c*=1.-clamp(pit*.32+streak*.24,0.,.48);
+    float moss=smoothstep(.46,.88,n.y)*smoothstep(.52,.84,hsValue(wp.xz*4.2+7.2));
+    c=mix(c,vec3(.076,.098,.044),moss*.38);
+    c*=1.+near*(.36*(k3-.5)+.24*(hsHash(floor((wp.x+wp.y+wp.z)*116.+wp.xz*90.))-.5));
     outgoingLight=c*lum0;`);
 
   // Warm reddish-brown / ochre layered Huangshi rockery for Commander Rock (司令石, 40.jpg!)

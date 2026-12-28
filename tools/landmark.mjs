@@ -252,6 +252,9 @@ async function inspect(id,quick=false){
     await writeFile(path.join(root,folder,"sheet.png"),png(await page.evaluate(sheet(id,place.azimuth,place.heading))));
 
     if(quick) return;
+    // Cracks one sees the sky through, from standing height all round (tools/gaps.mjs).
+    const {gapScript,gapWarnings}=await import("./gaps.mjs"),cracks=await page.evaluate(gapScript(id));
+    notes.push(`gaps    ${cracks.found.length} cracks seen from ${cracks.stands} places on the pavement`);warnings.push(...gapWarnings(id,cracks));
     const views=(place.views??[]).map(view=>view[0]);
     async function viewer(name,phone){
       await page.resize(phone?390:1280,phone?844:800,phone?2:1,phone);

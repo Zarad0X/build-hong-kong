@@ -37,28 +37,28 @@ window.buildPolyuJcitInterior = function(ctx, M) {
   // 1. INTERIOR MATERIALS
   // =========================================================================
   const studioFloorMat = new T.MeshStandardMaterial({ color: 0x1e252c, roughness: 0.90, metalness: 0.04 });
-  hk.weathered(studioFloorMat, 0.6, 3.0);
+  if (M.aged) M.aged(studioFloorMat, "concrete", { broad: 0.08, patch: 0.0, grain: 0.04, runs: 0.0, foot: 0.0, top: 0.0, hold: 0.72 });
 
   const studioCeilingMat = new T.MeshStandardMaterial({
     color: 0x869098, roughness: 0.76, metalness: 0.02,
     emissive: new T.Color(0xffe6ba), emissiveIntensity: 0.16,
   });
-  hk.weathered(studioCeilingMat, 0.5, 2.8);
+  if (M.aged) M.aged(studioCeilingMat, "plaster", { broad: 0.06, patch: 0.0, grain: 0.03, runs: 0.0, foot: 0.0, top: 0.0, hold: 0.72 });
 
   const studioCoreMat = new T.MeshStandardMaterial({
     color: 0x1c242b, roughness: 0.92, metalness: 0.04,
     emissive: new T.Color(0xffe0a6), emissiveIntensity: 0.0,
   });
-  hk.weathered(studioCoreMat, 1.0, 3.2);
+  if (M.aged) M.aged(studioCoreMat, "concrete", { broad: 0.10, patch: 0.0, grain: 0.04, runs: 0.0, foot: 0.0, top: 0.0, hold: 0.72 });
 
   const intColumnMat = new T.MeshStandardMaterial({ color: 0x465058, roughness: 0.60, metalness: 0.18 });
-  hk.weathered(intColumnMat, 0.5, 2.0);
+  if (M.aged) M.aged(intColumnMat, "concrete", { broad: 0.06, patch: 0.0, grain: 0.03, runs: 0.0, foot: 0.0, top: 0.0, hold: 0.72 });
 
   const blindMat = new T.MeshStandardMaterial({
     color: 0x566470, roughness: 0.86, metalness: 0.02,
     emissive: new T.Color(0xffdfa2), emissiveIntensity: 0.0, side: T.DoubleSide,
   });
-  hk.weathered(blindMat, 0.4, 1.6);
+  if (M.aged) M.aged(blindMat, "plaster", { broad: 0.06, patch: 0.0, grain: 0.02, runs: 0.0, foot: 0.0, top: 0.0, hold: 0.72 });
 
   const ceilingStripMat = new T.MeshStandardMaterial({
     color: 0xfcf6e8, roughness: 0.25,
@@ -257,19 +257,25 @@ window.buildPolyuJcitInterior = function(ctx, M) {
 
   const rInt = hk.rng(2019);
   const colInst = [], lightInst = [], blindInst = [];
-  function populatePerimeterInteriors(xyFn, roofFn, ys, floorH, nCols, skipEastTip = false) {
+  function populatePerimeterInteriors(xyFn, roofFn, ys, floorH, nCols, skipEastTip = false, skipLvls = null) {
     for (let lvl = 0; lvl < ys.length - 1; lvl++) {
+      if (skipLvls && skipLvls.has(lvl)) continue;
       const y0 = ys[lvl], yMid = y0 + floorH * 0.5;
       for (let k = 0; k < nCols; k++) {
         const u = (k + 0.5) / nCols;
         if (skipEastTip && (u < 0.12 || u > 0.88)) continue;
         const [x, z] = xyFn(u, yMid, -2.35);
         if (y0 + floorH > roofFn(x, z) - 1.2) continue;
+        // Skip the 15.jpg double-height upper atrium void & sightline across its diagonal glass mullions!
+        if (yMid > 18.0 && yMid < 29.5 && x > -27 && x < -4 && z > -7 && z < 13) continue;
         const [x1, z1] = xyFn((u + 0.01) % 1, yMid, -2.35);
         const ry = -Math.atan2(z1 - z, x1 - x);
         colInst.push({ x, y: yMid, z, ry, sx: 0.28, sy: floorH * 0.92, sz: 0.34 });
         const [xl, zl] = xyFn(u, y0 + floorH - 0.60, -2.45);
-        lightInst.push({ x: xl, y: y0 + floorH - 0.60, z: zl, ry, sx: 2.2, sy: 0.08, sz: 0.24 });
+        const yL = y0 + floorH - 0.60;
+        if (!(yL > 18.0 && yL < 29.5 && xl > -27 && xl < -4 && zl > -7 && zl < 13)) {
+          lightInst.push({ x: xl, y: yL, z: zl, ry, sx: 2.2, sy: 0.08, sz: 0.24 });
+        }
         if (rInt() < 0.38) {
           const drop = 0.65 + rInt() * 1.40;
           const [xb, zb] = xyFn(u, y0 + floorH - 0.38 - drop * 0.5, -1.35);
@@ -279,7 +285,7 @@ window.buildPolyuJcitInterior = function(ctx, M) {
     }
   }
   populatePerimeterInteriors(northLobeXY, northRoofY, NORTH_RIBBON_YS.slice(0, 11), 4.05, 22, false);
-  populatePerimeterInteriors(southLobeXY, southRoofY, SOUTH_RIBBON_YS.slice(0, 9), 4.00, 18, true);
+  populatePerimeterInteriors(southLobeXY, southRoofY, SOUTH_RIBBON_YS.slice(0, 9), 4.00, 18, true, new Set([2, 3]));
 
   const unitBox = new T.BoxGeometry(1, 1, 1);
   addInst(tower, unitBox, intColumnMat, colInst, false);
@@ -380,15 +386,17 @@ window.buildPolyuJcitInterior = function(ctx, M) {
     }
   }
 
-  // Terrazzo entrance atrium floor & recessed automatic glass doors at d = -0.2 (recessed NW side of South deck!)
+  // Terrazzo entrance atrium floor & full-height recessed automatic glass doors at d = -0.2 (recessed NW side of South deck!)
   addFoyerBox(0.0, 4.46, 8.5, 8.6, 0.24, 17.6, foyerFloorMat);
-  addFoyerBox(0.0, 6.00, -0.2, 7.6, 3.05, 0.08, M.podiumGlassMat);
-  for (const u of [-3.8, -2.5, -1.25, 0.0, 1.25, 2.5, 3.8]) addFoyerBox(u, 6.00, -0.2, 0.08, 3.05, 0.14, darkMullionMat);
-  addFoyerBox(0.0, 7.45, -0.2, 7.7, 0.16, 0.18, darkMullionMat);
+  addFoyerBox(0.0, 6.60, -0.2, 7.6, 4.24, 0.08, M.podiumGlassMat);
+  for (const u of [-3.8, -2.5, -1.25, 0.0, 1.25, 2.5, 3.8]) addFoyerBox(u, 6.60, -0.2, 0.08, 4.24, 0.14, darkMullionMat);
+  addFoyerBox(0.0, 7.45, -0.2, 7.7, 0.14, 0.18, darkMullionMat);
+  addFoyerBox(0.0, 8.66, -0.2, 7.8, 0.18, 0.22, darkMullionMat);
 
   // Sloped white sculptural atrium side walls canted gently outward + angled sky-blue daylight skylight windows (14.jpg!)
-  addFoyerBox(-4.35, 7.7, 8.5, 0.30, 6.8, 17.8, atriumWallMat, 0, -0.14);
-  addFoyerBox( 4.35, 7.7, 8.5, 0.30, 6.8, 17.8, atriumWallMat, 0,  0.14);
+  // Start cleanly at d = 0.2 (strictly behind recessed glass entrance portal — zero wall stubs poking out under canopy!)
+  addFoyerBox(-4.35, 7.7, 8.8, 0.30, 6.8, 17.2, atriumWallMat, 0, -0.14);
+  addFoyerBox( 4.35, 7.7, 8.8, 0.30, 6.8, 17.2, atriumWallMat, 0,  0.14);
   // Sloped diagonal sky-blue daylight skylight windows cutting down both left & right atrium side walls (14.jpg!)
   for (const [dS, yS, lenS] of [[4.2, 7.4, 2.6], [8.2, 8.0, 2.2], [11.8, 8.6, 1.8]]) {
     addFoyerBox(-4.08, yS, dS, 0.12, 0.72, lenS, skylightGlowMat, 0.28, -0.14);
@@ -488,14 +496,14 @@ window.buildPolyuJcitInterior = function(ctx, M) {
     aGrp.rotation.y = 0.52; // +Z faces WSW toward sunlit exterior glazing, -X is inner corridor!
     tower.add(aGrp);
 
-    // Lower atrium floor & sweeping sculpted curved white balcony parapet (15.jpg bottom-left!)
-    const lowerFlr = new T.Mesh(new T.BoxGeometry(11.0, 0.34, 10.5), foyerFloorMat);
-    lowerFlr.position.set(-2.0, -0.17, -1.0);
+    // Lower atrium floor & sweeping sculpted curved white balcony parapet (strictly east of x=-22.5 behind West glass wall!)
+    const lowerFlr = new T.Mesh(new T.BoxGeometry(6.4, 0.34, 8.2), foyerFloorMat);
+    lowerFlr.position.set(0.3, -0.17, 0.8);
     aGrp.add(lowerFlr);
 
     // Flowing organic curved white balcony parapet wrapping the atrium void (15.jpg foreground!)
     const balcPts = [
-      [-5.5, -5.2], [-2.5, -4.6], [0.2, -3.2], [1.8, -0.5], [1.6, 2.8], [0.2, 4.8], [-3.2, 5.2],
+      [-2.6, -2.8], [-1.6, -2.6], [0.2, -2.2], [1.8, -0.5], [1.6, 2.8], [0.2, 4.8], [-2.6, 5.0],
     ];
     for (let i = 0; i < balcPts.length - 1; i++) {
       const [x0, z0] = balcPts[i], [x1, z1] = balcPts[i + 1];
@@ -528,48 +536,48 @@ window.buildPolyuJcitInterior = function(ctx, M) {
     windowLedge.position.set(3.2, 0.42, 0.0);
     aGrp.add(windowLedge);
 
-    // Upper overhanging sculpted curved white mezzanine balcony & linear warm LED lighting slot (15.jpg top-left!)
-    const upperDeck = new T.Mesh(new T.BoxGeometry(8.2, 0.44, 11.2), atriumWallMat);
-    upperDeck.position.set(-3.0, 4.15, -0.5);
+    // Upper overhanging sculpted curved white mezzanine balcony & linear warm LED lighting slot (strictly behind West cleft glass!)
+    const upperDeck = new T.Mesh(new T.BoxGeometry(3.8, 0.44, 7.8), atriumWallMat);
+    upperDeck.position.set(-0.8, 4.15, 0.9);
     aGrp.add(upperDeck);
-    const upperFascia = new T.Mesh(new T.BoxGeometry(0.45, 1.38, 10.6), atriumWallMat);
-    upperFascia.position.set(0.95, 4.82, -0.4);
+    const upperFascia = new T.Mesh(new T.BoxGeometry(0.45, 1.38, 7.8), atriumWallMat);
+    upperFascia.position.set(0.95, 4.82, 0.9);
     upperFascia.rotation.y = -0.18;
     aGrp.add(upperFascia);
-    const upperGlass = new T.Mesh(new T.BoxGeometry(0.05, 0.55, 10.4), M.railGlassMat);
-    upperGlass.position.set(1.00, 5.75, -0.4);
+    const upperGlass = new T.Mesh(new T.BoxGeometry(0.05, 0.55, 7.6), M.railGlassMat);
+    upperGlass.position.set(1.00, 5.75, 0.9);
     upperGlass.rotation.y = -0.18;
     aGrp.add(upperGlass);
     // Continuous recessed warm-white linear ceiling light strips along upper & lower soffits (15.jpg!)
-    const led1 = new T.Mesh(new T.BoxGeometry(0.18, 0.08, 10.2), ceilingStripMat);
-    led1.position.set(0.10, 3.92, -0.4);
+    const led1 = new T.Mesh(new T.BoxGeometry(0.18, 0.08, 7.4), ceilingStripMat);
+    led1.position.set(0.10, 3.92, 0.9);
     led1.rotation.y = -0.18;
     aGrp.add(led1);
-    const led2 = new T.Mesh(new T.BoxGeometry(0.18, 0.08, 9.6), ceilingStripMat);
-    led2.position.set(-1.6, 3.92, -0.4);
+    const led2 = new T.Mesh(new T.BoxGeometry(0.18, 0.08, 7.0), ceilingStripMat);
+    led2.position.set(-1.3, 3.92, 0.9);
     aGrp.add(led2);
 
-    // High double-height white ceiling slab with dark ventilation diffuser grille (15.jpg top-right!)
-    const highCeil = new T.Mesh(new T.BoxGeometry(11.0, 0.35, 12.6), atriumWallMat);
-    highCeil.position.set(-0.5, 7.65, 0.0);
+    // High double-height white ceiling slab with dark ventilation diffuser grille (strictly behind West cleft glass!)
+    const highCeil = new T.Mesh(new T.BoxGeometry(7.2, 0.35, 8.6), atriumWallMat);
+    highCeil.position.set(1.0, 7.65, 1.0);
     aGrp.add(highCeil);
     const diffuser = new T.Mesh(new T.BoxGeometry(1.4, 0.06, 1.4), darkMullionMat);
     diffuser.position.set(2.0, 7.46, 0.6);
     aGrp.add(diffuser);
 
-    // Warm recessed back corridor alcove, white structural columns & study table (15.jpg left-center!)
-    const backCorridor = new T.Mesh(new T.BoxGeometry(0.32, 4.4, 11.4), atriumWarmBackMat);
-    backCorridor.position.set(-6.8, 2.1, -0.5);
+    // Warm recessed back corridor alcove, white structural columns & study table (strictly behind West cleft glass!)
+    const backCorridor = new T.Mesh(new T.BoxGeometry(0.32, 4.4, 7.8), atriumWarmBackMat);
+    backCorridor.position.set(-2.7, 2.1, 0.9);
     aGrp.add(backCorridor);
     const pilaster = new T.Mesh(new T.BoxGeometry(0.95, 7.6, 0.95), atriumWallMat);
-    pilaster.position.set(2.4, 3.8, -4.6);
+    pilaster.position.set(2.4, 3.8, -2.6);
     aGrp.add(pilaster);
     // Minimal architectural study table & chairs on mezzanine walkway (15.jpg!)
     const tbl = new T.Mesh(new T.BoxGeometry(1.3, 0.08, 0.8), atriumWallMat);
-    tbl.position.set(-1.8, 0.76, -3.2);
+    tbl.position.set(-1.2, 0.76, -1.6);
     aGrp.add(tbl);
     const tblLeg = new T.Mesh(new T.CylinderGeometry(0.08, 0.16, 0.74, 8), darkMullionMat);
-    tblLeg.position.set(-1.8, 0.37, -3.2);
+    tblLeg.position.set(-1.2, 0.37, -1.6);
     aGrp.add(tblLeg);
 
     // Chunky RAKED (~16-deg slanted) silver-grey structural steel curtain-wall mullions + transoms + clear daylight glass (15.jpg right!)
@@ -589,12 +597,14 @@ window.buildPolyuJcitInterior = function(ctx, M) {
     }
   }
 
-  // West Atrium Cleft Multi-Level Curved Mezzanine Bridges visible through exterior West cleft glass (11.jpg!)
+  // West Atrium Cleft Multi-Level Curved Mezzanine Bridges tucked cleanly INSIDE behind West cleft glass,
+  // skipping the double-height 15.jpg upper public atrium void (i=2 y=21.8m & i=3 y=26.6m -> ZERO floating white bars in 15.jpg!)
   for (let i = 0; i < 6; i++) {
+    if (i === 2 || i === 3) continue;
     const y = 12.2 + i * 4.8;
     const [xnW, znW] = northLobeXY(0.615, y, -0.15);
     const [xsW, zsW] = southLobeXY(0.285, y, -0.15);
-    const mx = (xnW + xsW) * 0.5 + 4.8, mz = (znW + zsW) * 0.5;
+    const mx = (xnW + xsW) * 0.5 + 8.6, mz = (znW + zsW) * 0.5;
     const span = Math.hypot(xsW - xnW, zsW - znW);
     const ang = -Math.atan2(zsW - znW, xsW - xnW);
 

@@ -1,7 +1,7 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/polyu-jcit/roof_cowls.py -- src/landmarks/polyu-jcit/close/roof-cowls.js
-Sculpted slimmed-down aerodynamic white aluminum roof cowls, smooth S-curve North West shoulder,
-refined East rooftop mechanical parapet rim, and COMPLETE continuous canted-parapet + overhead-soffit
-semi-outdoor sky lawn terrace (13.jpg, 12.jpg, 09.jpg) — ZERO broken jagged parapet shards!
+Sculpted broad continuous white aluminum roof cowls (with sweeping white wrap-down over North West/South crown
+and South lobe crown — Fix #3, 08.jpg, 09.jpg, 12.jpg!), clean merged East South-cowl termination (zero thin protruding spike!),
+and complete continuous semi-outdoor sky lawn terrace canopy/parapets (13.jpg untouched!).
 Exports window.jcitRoofCowls(T) in Three.js local metres.
 """
 import sys
@@ -27,7 +27,6 @@ def to_bl(tx, ty, tz):
 
 
 def add_lofted_shell_with_cutout(grid_top, grid_bot, hole_fn=None):
-    """Build a watertight sleek roof shell with optional clean cutout."""
     nr = len(grid_top)
     nc = len(grid_top[0])
     vt = [[bm.verts.new(to_bl(*p)) for p in row] for row in grid_top]
@@ -69,8 +68,8 @@ def add_lofted_shell_with_cutout(grid_top, grid_bot, hole_fn=None):
             bm.faces.new((vt[nr - 1][c], vt[nr - 1][c + 1], vb[nr - 1][c + 1], vb[nr - 1][c]))
 
 
-def sample_lobe_cross_section(xy_fn, y_ref, x_val, n_scan=180):
-    pts = [xy_fn(i / n_scan, y_ref, 0.30) for i in range(n_scan)]
+def sample_lobe_cross_section(xy_fn, y_ref, x_val, n_scan=240, outset=0.30):
+    pts = [xy_fn(i / n_scan, y_ref, outset) for i in range(n_scan)]
     zs = []
     for i in range(n_scan):
         x0, z0 = pts[i]
@@ -87,11 +86,12 @@ def sample_lobe_cross_section(xy_fn, y_ref, x_val, n_scan=180):
 
 
 # =============================================================================
-# 1. NORTH LOBE SLEEK WEST SWEPT-BACK WHITE ROOF COWL (x = -33.2 .. +12.5)
-# Smooth S-curve shoulder (ZERO sharp corner!), slimmed aerodynamic profile, open skylight well!
+# 1. NORTH LOBE BROAD SWEEPING WHITE CROWN SHELL (x = -33.2 .. +26.0, Fix #3!)
+# Extends cleanly across West & mid-crown with broad luminous white wrap-over eaves
+# seamlessly connecting into the broad crown louvers (08.jpg top-right, 09.jpg top!)
 # =============================================================================
 def build_north_west_cowl():
-    xs = [-33.0 + i * (45.5 / 28.0) for i in range(29)]
+    xs = [-33.0 + i * (55.0 / 30.0) for i in range(31)]
     nc = 13
     grid_t, grid_b = [], []
     for x in xs:
@@ -99,17 +99,19 @@ def build_north_west_cowl():
         if not span:
             continue
         z0, z1 = span
-        z0 -= 0.72
-        z1 += 0.62
+        z0 -= 0.92
+        z1 += 0.92
         row_t, row_b = [], []
         for j in range(nc):
             v = j / (nc - 1)
             z = z0 + (z1 - z0) * v
             y_base = M.north_roof_y(x, z)
-            arch = 0.55 * math.sin(math.pi * v)
-            flute = 0.16 * math.sin(max(0.0, (12.0 - x) * 1.15)) * math.sin(math.pi * v)
-            yt = y_base + arch + flute + 0.42
-            thick = 0.56 + 0.20 * math.sin(math.pi * v)
+            arch = 0.72 * math.sin(math.pi * v)
+            flute = 0.14 * math.sin(max(0.0, (16.0 - x) * 0.95)) * math.sin(math.pi * v)
+            yt = y_base + arch + flute + 0.52
+            # Thicker sculpted outer fascia rim on South-facing & West crown edge (08.jpg top-right!)
+            edge_drop = 1.65 * (M.smoothstep(0.75, 1.0, v) + 0.65 * (1.0 - M.smoothstep(0.0, 0.25, v))) * (1.0 - M.smoothstep(14.0, 22.0, x))
+            thick = 0.72 + 0.24 * math.sin(math.pi * v) + edge_drop
             row_t.append((x, yt, z))
             row_b.append((x, yt - thick, z))
         grid_t.append(row_t)
@@ -122,25 +124,25 @@ def build_north_west_cowl():
 
 
 # =============================================================================
-# 2. NORTH LOBE EAST PROW ROOFTOP PARAPET RIM (x = +10.5 .. +60.5)
-# Sleek crisp rim framing the louvered mechanical roof deck (12.jpg, 09.jpg!)
+# 2. NORTH LOBE EAST PROW BROAD WHITE ROOFTOP PARAPET RIM (x = +12.0 .. +60.6, Fix #3!)
+# Broad bright-white sculpted parapet cap flowing smoothly from West crown all the way to East prow!
 # =============================================================================
 def build_north_east_parapet():
     n_u = 84
     outer_pts = []
     for i in range(n_u):
         u = i / n_u
-        x, z = M.north_lobe_xy(u, 76.0, 0.85)
-        if x >= 10.0:
+        x, z = M.north_lobe_xy(u, 76.0, 1.05)
+        if x >= 12.0:
             outer_pts.append((u, x, z))
     outer_pts.sort(key=lambda item: item[0] if item[0] > 0.5 else item[0] + 1.0)
 
     ring_ot, ring_ob, ring_it, ring_ib = [], [], [], []
     for (u, xo, zo) in outer_pts:
         nx, nz = M.north_lobe_normal(u, 76.0)
-        xi, zi = xo - nx * 2.2, zo - nz * 2.2
-        yt = M.north_roof_y(xo, zo) + 0.65
-        yb = 73.6
+        xi, zi = xo - nx * 2.8, zo - nz * 2.8
+        yt = M.north_roof_y(xo, zo) + 0.85
+        yb = 73.4
         ring_ot.append(bm.verts.new(to_bl(xo, yt, zo)))
         ring_ob.append(bm.verts.new(to_bl(xo, yb, zo)))
         ring_it.append(bm.verts.new(to_bl(xi, yt - 0.14, zi)))
@@ -157,36 +159,50 @@ def build_north_east_parapet():
 
 
 # =============================================================================
-# 3. SLEEK AERODYNAMIC SOUTH ROOF COWL (slimmed low-profile, ZERO bloated dome!)
-#    with clean open cutout for the rebuilt semi-outdoor sky lawn terrace (13.jpg!)
+# 3. BROAD FLOWING WHITE SOUTH ROOF COWL (Fix #3 — 08.jpg top-center, 06.jpg, 12.jpg!)
+# Sweeps seamlessly out of upper South louvers as a generous bright white architectural canopy
+# wrapping down over the South crown crest, cleanly trimmed at x <= 32.0 (eliminates protruding thin East spike!)
+# while keeping the panoramic cutout for the rebuilt semi-outdoor sky lawn terrace (13.jpg) untouched!
 # =============================================================================
 def build_south_wave_cowl():
-    xs = [-35.5 + i * (77.0 / 32.0) for i in range(33)]
+    # Dense X sampling across the rounded West tip (out to x=-37.25) so the white dome nose
+    # completely caps the South lobe West rim with ZERO exposed dark crescent in roof plan or -X view!
+    xs = [-37.25, -37.05, -36.70, -36.20, -35.55, -34.70, -33.65, -32.40] + [
+        -31.0 + i * (63.0 / 26.0) for i in range(27)
+    ]  # Ends cleanly at x=+32.0 tucked into North tower!
     nc = 13
     grid_t, grid_b = [], []
     for x in xs:
-        span = sample_lobe_cross_section(M.south_lobe_xy, 46.5, x)
+        y_ref = max(35.6, min(46.5, M.south_roof_y(x, 12.0)))
+        west_out = 0.30 + 0.68 * (1.0 - M.smoothstep(-37.3, -27.0, x))
+        span = sample_lobe_cross_section(M.south_lobe_xy, y_ref, x, outset=west_out)
         if not span:
             continue
         z0, z1 = span
-        z0 -= 0.42
-        z1 += 0.65
+        # Taper lateral margin near the rounded West tip so the dome nose follows the elliptical rim smoothly
+        nose_lat = M.smoothstep(-37.3, -34.0, x)
+        z0 -= 0.16 + 0.30 * nose_lat
+        z1 += 0.24 + 0.72 * nose_lat
         row_t, row_b = [], []
         for j in range(nc):
             v = j / (nc - 1)
             z = z0 + (z1 - z0) * v
             y_base = M.south_roof_y(x, z)
-            # Sleek slim aerodynamic camber (0.50m instead of bloated 1.35m plastic helmet!)
-            camber = 0.50 * math.sin(math.pi * v)
-            flute = 0.12 * math.sin((x + 36.0) * 0.95) * math.sin(math.pi * v)
-            yt = y_base + camber + flute + 0.34
-            thick = 0.48 * (0.65 + 0.35 * math.sin(math.pi * v))
+            camber = (0.35 + 0.50 * nose_lat) * math.sin(math.pi * v)
+            flute = 0.14 * nose_lat * math.sin((x + 36.0) * 0.85) * math.sin(math.pi * v)
+            yt = y_base + camber + flute + 0.72
+            # Wrap-down white sculptural crown eave along South/SW crest (08.jpg top-center!),
+            # staying clear of the sky terrace cutout (x in -5..+9, z in -2..+14)
+            terrace_clr = M.smoothstep(3.5, 9.5, abs(x - 1.2))
+            south_wrap = 1.95 * M.smoothstep(0.68, 1.0, v) * (0.35 + 0.65 * terrace_clr)
+            # Extend West nose lower lip cleanly down into top South glass & louver line (closes black crescent gap!)
+            west_nose = 1.0 - M.smoothstep(-36.5, -24.0, x)
+            thick = 0.68 * (0.68 + 0.32 * math.sin(math.pi * v)) + south_wrap + 2.35 * west_nose
             row_t.append((x, yt, z))
             row_b.append((x, yt - thick, z))
         grid_t.append(row_t)
         grid_b.append(row_b)
 
-    # Clean panoramic cutout framing the rebuilt semi-outdoor sky lawn terrace (13.jpg — clear open sky in front!)
     def south_lawn_hole(cx, cz):
         dx = cx - 1.2
         dz = cz - 5.2
@@ -198,15 +214,9 @@ def build_south_wave_cowl():
 
 
 # =============================================================================
-# 4. COMPLETE CONTINUOUS SEMI-OUTDOOR SKY LAWN TERRACE PARAPETS & OVERHEAD SOFFIT (13.jpg!)
-# Continuous smooth outward-canted white paneled U-shaped parapet walls (ZERO jagged shards/gaps!)
-# + wide flat rectangular-jointed silver-white aluminum overhead canopy soffit on the entry side!
+# 4. COMPLETE CONTINUOUS SEMI-OUTDOOR SKY LAWN TERRACE PARAPETS & OVERHEAD SOFFIT (13.jpg untouched!)
 # =============================================================================
 def build_sky_terrace_enclosure():
-    # Local terrace coordinate frame matching south_lawn_hole:
-    # origin = (1.2, 5.2), y_floor = 45.4m (comfortably recessed under the 48.5m South roofline!)
-    # fwd = (+0.52, +0.854) pointing SSE out over Kowloon/Harbour skyline (13.jpg!)
-    # lat = (-0.854, +0.52) pointing left-to-right across the terrace
     ox, oz = 1.2, 5.2
     fx, fz = 0.52, 0.854
     lx, lz = -0.854, 0.52
@@ -215,37 +225,30 @@ def build_sky_terrace_enclosure():
     def pt(lat, fwd, y):
         return (ox + lx * lat + fx * fwd, y, oz + lz * lat + fz * fwd)
 
-    # Continuous U-shaped canted parapet wall: left flank (lat=-5.8, fwd=-5.5..+6.4),
-    # curved front balcony parapet (lat=-5.8..+5.8, fwd=+6.4), right flank (lat=+5.8, fwd=+6.4..-5.5)!
-    # Height smoothly sweeps down from 48.85m under the overhead soffit (fwd=-5.5) to 46.72m low panoramic front rail (fwd=+6.4, 13.jpg!)
     path = []
-    # Left wall running forward
     for k in range(10):
         t = k / 9.0
         fwd = -5.4 + t * 11.4
         h = 3.45 * (1.0 - M.smoothstep(0.05, 0.88, t)) + 1.28 * M.smoothstep(0.05, 0.88, t)
         path.append((-5.6, fwd, h, -1.0, 0.0))
-    # Rounded front-left corner -> curved front parapet -> front-right corner
     for k in range(1, 13):
         t = k / 12.0
-        ang = math.pi * (1.0 - t)  # pi (left) -> 0 (right)
+        ang = math.pi * (1.0 - t)
         lat = 5.6 * math.cos(ang)
         fwd = 6.0 + 0.95 * math.sin(ang)
         h = 1.28
         nx = math.cos(ang)
         nf = math.sin(ang)
         path.append((lat, fwd, h, nx, nf))
-    # Right wall running backward
     for k in range(1, 10):
         t = k / 9.0
         fwd = 6.0 - t * 11.4
         h = 1.28 * (1.0 - M.smoothstep(0.12, 0.95, t)) + 3.45 * M.smoothstep(0.12, 0.95, t)
         path.append((5.6, fwd, h, 1.0, 0.0))
 
-    # Build thick watertight outward-canted (12-deg lean!) parapet ribbon around the entire continuous path
     rings = []
     for (lat, fwd, h, ol, of) in path:
-        cant = h * 0.20  # Graceful outward cant matching 13.jpg!
+        cant = h * 0.20
         thick = 0.44
         prof = [
             pt(lat, fwd, yf - 0.35),
@@ -261,8 +264,6 @@ def build_sky_terrace_enclosure():
     bm.faces.new(list(reversed(rings[0])))
     bm.faces.new(rings[-1])
 
-    # Large flat rectangular-jointed silver-white aluminum OVERHEAD CANTILEVERED SOFFIT canopy (13.jpg top 30%!)
-    # Spans fwd = -6.6 .. +1.8, lat = -6.4 .. +6.4, clean flat underside at y = 48.18m, top at y = 48.68m
     c_bot = [
         bm.verts.new(to_bl(*pt(-6.4, -6.6, 48.18))),
         bm.verts.new(to_bl(*pt( 6.4, -6.6, 48.18))),
@@ -306,5 +307,5 @@ write_mesh(
     obj.data,
     "jcitRoofCowls",
     out_path,
-    "Original Blender 5.2.6 sculpted PolyU JCIT slim aerodynamic roof cowls and continuous semi-outdoor sky terrace canopy/parapets.",
+    "Original Blender 5.2.6 sculpted PolyU JCIT broad white aluminum roof cowls and continuous semi-outdoor sky terrace canopy/parapets.",
 )

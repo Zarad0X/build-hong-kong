@@ -70,7 +70,7 @@
 
 ## 交付複核
 
-模型版本 1277746848e70e36a7e7
+模型版本 268469011380db15cc6f
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
@@ -95,23 +95,26 @@
 |---|---|---|---|
 | 1 | Independent Photo-Match Reviewer (research subagent) | 6e314bb951eeb4f1f549 | 街上 8、近牆 8 |
 | 2 | PolyU JCIT Blind Reviewer (f4da1ae0) | 1277746848e70e36a7e7 | 街上 8、近牆 8 |
+| 3 | blind-r3 | 268469011380db15cc6f | 街上 8、近牆 8 |
+| 4 | independent-blind-reviewer-r4 | af33da6935a330fcdf3f | 街上 8、近牆 8 |
+| 5 | independent-blind-reviewer-r5 | d984e3d9ee3c60191149 | 街上 8、近牆 8 |
 
 ### 逐項結論
 
 | 標準 | 結論 | 依據 |
 |---|---|---|
-| 地圖遠看 | 合格 | [2016-07-23](https://commons.wikimedia.org/wiki/File:HKPU_Campus_Overview_201607.jpg) 12-r2.jpg、01-r2.jpg、map.png、map-top.png 與 map-phone.png 遠景及街區地圖全覽中，建築呈現鮮明緊湊的黑白橫向波浪條紋與一體流線雙瓣體量，北塔屋頂玩具化白方塊已改為低調深色金屬百葉機房格柵，屋頂白殼補上菱格分縫，地圖底裙生硬光暈與西側斷頭斜道皆已消除，遠望辨識度與 12.jpg 及 01.jpg 一致。 |
-| 街上看 | 合格 | [2018-10-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_campus_morning_October_2018_SSG_03.jpg) 02-r2.jpg–04-r2.jpg、06-r2.jpg–11-r2.jpg、16-r2.jpg 與 eye-street-r2.jpg 八方向街景全面到位：各面波浪漸變白色百葉、密排豎斜結構立挺、菱格白鋁船體與厚實南翼均與實景相符；育才道深褐橫條百葉牆、路緣與紅色導視牌位置合理（03-r2.jpg、eye-street-r2.jpg 115°）；西南紅磚花槽移至正確校園側（08-r2.jpg）；205°/250° 擋牆 UV 拉伸與 295° 死黑塊完全消除；唯一標牌「Jockey Club Innovation Tower」已於 09-r2.jpg/07-r2.jpg 對照 09.jpg 逐字核實且全模型未新增任何無出處文字。 |
-| 走近看 | 合格 | [2014-03-23](https://commons.wikimedia.org/wiki/File:HKPU_Innovation_TowerOutdoor_Podium_201403.jpg) eye-near-r2.jpg 八方向 3 米近牆與 05-r2.jpg、11-r2.jpg、13-r2.jpg、14-r2.jpg 皆呈現清楚可辨的真實材質與接縫：205°/250°/340°/25° 清水混凝土模板縫、凹孔與雨痕銳利自然；115°/70° 深褐金屬橫條百葉具真實反光層次且首輪 70° 斜插黑條與陽台假草穿插已完全清除；160° 玻璃入口亭通透見混凝土核心與綠化緣石；340°/295° 葉簇成團收窄且樹幹穩固落地；13-r2.jpg 空中草坪平台補齊分縫鋁板吊頂、連續外傾白鋁護牆、自然草皮、石材步道、排水格柵與矮圓筒地燈，首輪破面完全修復；11-r2.jpg 弧形百葉平滑且底面具深色金屬檢修格柵。 |
-| 體量與比例 | 合格 | [2013-08-07](https://commons.wikimedia.org/wiki/File:Innovation_Tower.jpg) 16-r2.jpg、08-r2.jpg–10-r2.jpg、07-r2.jpg、12-r2.jpg 與 sheet.png 顯示整體體量已徹底重塑：東與東南下中段約 10 層連續橫掃匯入約 40° 傾斜混凝土船首並順滑融入高聳北塔（16-r2.jpg），消除首輪南瓣東端突兀直縫；西南面南瓣逐層清晰退台收分（08-r2.jpg、10-r2.jpg）；北冠改為等距細密白百葉並修順西肩 S 形緩降弧線（09-r2.jpg、07-r2.jpg）；南翼恢復厚重雕塑體量（06-r2.jpg、08-r2.jpg）；北塔屋頂改為隱蔽百葉機槽（map-top.png、view-terrace.png）。僅南瓣屋頂東端尖舌在 sheet.png +Z 面略顯細尖（輕微）。 |
-| 金屬 | 合格 | [2016-11-17](https://commons.wikimedia.org/wiki/File:HK_PolyU_Jockey_Club_Innovation_Tower_(30912525212).jpg) 06-r2.jpg–11-r2.jpg、13-r2.jpg、14-r2.jpg、16-r2.jpg 與 eye-near-r2.jpg（115°、70°）中，白鋁船體、南翼與屋頂皆換上絲光漆面反光與清晰斜向菱格鋁板分縫；各層挑出波浪白百葉圓弧細膩、帶板縫且底面完整呈現深色穿孔金屬檢修格柵走道與結構支架（11-r2.jpg）；育才道深褐金屬橫條百葉擋牆於近景具自然金屬高光（eye-near-r2.jpg 115°/70°）；入口扶手電梯桁架亦呈俐落銀灰金屬質感（14-r2.jpg）。 |
-| 玻璃 | 合格 | [2018-09-11](https://commons.wikimedia.org/wiki/File:PolyU_Jockey_Club_Innovation_Tower_(20180911175650).jpg) 01-r2.jpg–12-r2.jpg、15-r2.jpg、16-r2.jpg 與 eye-street-r2.jpg（160°）徹底移除首輪刺眼的黑色假摩天樓反射貼圖，改為深藍灰通透建築玻璃，自然映出柔和天光並隱約顯露室內樓板深度；全棟立面補齊密排豎向與斜向（raked）結構立挺及橫梁；地面大堂、玻璃入口亭與南翼凹入咖啡廳皆具真實通透感（eye-street-r2.jpg 160°、06-r2.jpg、view-entrance.png）；西端中庭縫玻璃色調深邃俐落（11-r2.jpg）。 |
-| 石材磚瓦 | 合格 | [2019-05-08](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_Jockey_Club_Innovation_Tower_May_2019_SSG_01.jpg) eye-street-r2.jpg 與 eye-near-r2.jpg（205°、250°、340°、25°）以及 05-r2.jpg、08-r2.jpg、10-r2.jpg、16-r2.jpg 中，首輪西南弧形清水混凝土擋牆的嚴重 UV 拉伸已徹底修復，各處混凝土牆體與 40° 東船首基座皆呈現規整模板分縫、凹陷螺栓孔與自然垂直雨漬風化色差；05-r2.jpg 南入口斜牆與深灰花崗岩踏級質感真實沉穩，並配單管不鏽鋼牆側扶手與底端黃色盲道條（view-entrance.png）。 |
-| 標誌構件 | 合格 | [2018-09-11](https://commons.wikimedia.org/wiki/File:PolyU_Jockey_Club_Innovation_Tower_(20180911175650).jpg) 扎哈·哈迪德四大核心標誌特徵已全數準確到位：（一）各立面均建出鮮明厚薄漸變與對角 S 形波浪錯落的白色水平百葉（09-r2.jpg、06-r2.jpg、08-r2.jpg、11-r2.jpg、16-r2.jpg）；（二）東端 40° 傾斜混凝土基座、菱格白鋁船腹與一體上聳船首輪廓吻合（16-r2.jpg）；（三）南翼為厚實菱格白鋁雕塑體量並具右側三道斜長開窗與左側橫縫（06-r2.jpg、08-r2.jpg）；（四）北冠「◆ Jockey Club Innovation Tower」字樣與理大菱形標誌已放大提亮並順應冠部微弧（09-r2.jpg、07-r2.jpg），經 09.jpg 核實逐字準確且無任何新增未核實文字。 |
-| 入口與地面層 | 合格 | [2019-05-08](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_Jockey_Club_Innovation_Tower_May_2019_SSG_01.jpg) 05-r2.jpg 與 view-entrance.png 已拆除堵死南側石階頂端的假玻璃盒，打通厚白分縫挑棚（含圓形筒燈）下方的開放高架平台動線，並將真實玻璃出入口退縮於平台內側；東南入口（02-r2.jpg、03-r2.jpg、view-seplaza.png、eye-street-r2.jpg 160°/115°）補齊寬闊深灰花崗岩主階梯、左側斜向玻璃混凝土入口亭與右側長條深褐金屬百葉擋牆；06-r2.jpg 南翼下方亦補建帶斜立挺的內凹玻璃咖啡廳區域。 |
-| 室內 | 合格 | [2014-03-23](https://commons.wikimedia.org/wiki/File:HKPU_Innovation_Tower_Entrance_Void_2014.jpg) 14-r2.jpg 入口中庭已重建多層圓角退進白色吊頂、暖白燈槽與 3×4 圓形吸頂燈（首輪前景深灰破洞已修補），扶手電梯改為深灰細紋踏級、弧形玻璃護欄、圓頭黑扶手與銀灰側桁架，地面補齊不鏽鋼盲道點陣與彩線、左側補齊彩色展覽海報牆；15-r2.jpg 上層中庭已完整實建雙層斜立挺幕牆、流線白挑台、玻璃欄河與天花線燈；外圍地面大堂透過玻璃亦可見室內深度（eye-street-r2.jpg 160°、view-entrance.png）。僅 14-r2.jpg 斜牆未開側天窗及 15-r2.jpg 有一小段燈條略逼近幕牆（輕微）。 |
-| 綠植 | 合格 | [2019-06-14](https://commons.wikimedia.org/wiki/File:Innovation_Tower,_HK_PolyU_in_2019_(3).jpg) 02-r2.jpg–04-r2.jpg、07-r2.jpg、09-r2.jpg、13-r2.jpg、eye-street-r2.jpg 與 eye-near-r2.jpg 顯示首輪綠植硬傷已全面改善：東南廣場移除裸地水泥圓圈，改為連片石緣綠化草坡花床與紅橙花卉；3 米近看（eye-near-r2.jpg 160°/340°/295°）樹葉自然成簇、枝幹連續收窄，告別平面紙片葉；北側樹帶顯著增高加密直抵白鋁船腹下緣並植於連續石緣綠化帶內，所有裸地孤立假草與懸浮氣根全數清除；13-r2.jpg 空中草坪改用細緻自然草皮。僅東南樹冠形略偏圓及北側樹槽草皮近看偏平綠（輕微）。 |
-| 周邊 | 合格 | [2019-06-27](https://commons.wikimedia.org/wiki/File:Innovation_Tower,_HK_PolyU_in_2019_(2).jpg) map-top.png、map-close.png、03-r2.jpg、08-r2.jpg、12-r2.jpg、16-r2.jpg、view-cleft.png 與 eye-street-r2.jpg（295°、250°、115°）確認周邊邊界收口大幅改善：map-top.png 西側突兀斷頭斜道完全移除並順貼基座收口；map-close.png 凌空黃線與發光硬直多邊形地裙已消除柔化；西中庭底（eye-street-r2.jpg 295°、12-r2.jpg）與東船首底（16-r2.jpg）死黑塊全改為真實清水混凝土與玻璃大堂；育才道街邊路緣、護欄與紅柱配置自然（03-r2.jpg）。僅 02-r2.jpg 右下花槽角略伸短緣石及 map-close.png 西南紅磚花槽略偏出擋牆邊（輕微）。 |
+| 地圖遠看 | 合格 | [2016-07-23](https://commons.wikimedia.org/wiki/File:HKPU_Campus_Overview_201607.jpg) 12-r2.jpg、01-r2.jpg、map.png、map-top.png 與 map-phone.png 遠景及街區地圖全覽中，建築呈現鮮明緊湊的黑白橫向波浪條紋與一體流線雙瓣體量，北塔屋頂玩具化白方塊已改為低調深色金屬百葉機房格柵，屋頂白殼補上菱格分縫，地圖底裙生硬光暈與西側斷頭斜道皆已消除，遠望辨識度與 12.jpg 及 01.jpg 一致。（沿用第 2 輪） |
+| 街上看 | 合格 | [2019-06-27](https://commons.wikimedia.org/wiki/File:Innovation_Tower,_HK_PolyU_in_2019_(2).jpg) 環繞八向行人視角（eye-street-r5.jpg）逐一核查均接地自然且無退化：115° 與 160° 完整呈現東南深色橫向百葉基座、理大酒紅色指示柱、玻璃電梯亭、花崗岩大階與綠植，上方南瓣 L2–L10 已恢復厚實亮白百葉（較第 4 輪顯著改善）；205° 紅磚校園與清水混凝土擋牆上方可見流暢白色南翼挑棚及清晰深色錯落斜縫；250° 西端中庭縫雙瓣弧體與玻璃幕牆收口俐落；25°、70°、295°、340° 船首 40° 斜牆入口與漆咸道北行道樹護欄均完整，與 03.jpg、08.jpg、16.jpg 實景高度吻合。 |
+| 走近看 | 合格 | [2019-05-08](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_Jockey_Club_Innovation_Tower_facade_May_2019_SSG_03.jpg) 近看八向視角（eye-near-r5.jpg）與近景對照圖（05-r5.jpg、06-r5.jpg、11-r5.jpg）細節紮實：06-r5.jpg 南面白色菱格鋁板屋脊已平滑自然、徹底消除第 4 輪尖突凸包，斜面上多道深色錯落斜縫與右側三道楔形斜窗銳利可讀，下方凹入玻璃大堂隱約可見室內扶手梯；05-r5.jpg 入口花崗岩石階、不鏽鋼扶手、板模清水混凝土斜牆與挑棚淨空完全無退化；11-r5.jpg 仰視雙瓣厚白百葉與後方穿孔檢修格柵層次分明；各向清水混凝土孔洞水痕與玻璃欄河均無破面或懸空件。 |
+| 體量與比例 | 合格 | [2018-09-11](https://commons.wikimedia.org/wiki/File:PolyU_Jockey_Club_Innovation_Tower_(20180911175650).jpg) 整體 76 米 15 層雙瓣退台體量、40° 傾斜東端懸挑船首、北塔頂冠弧線降坡、空中草坪凹口及南面平台體量比例與 09.jpg、08.jpg、12.jpg 及 16.jpg 高度吻合，各方位輪廓比例準確無退化。（沿用第 4 輪） |
+| 金屬 | 合格 | [2016-11-17](https://commons.wikimedia.org/wiki/File:HK_PolyU_Jockey_Club_Innovation_Tower_(30912525212).jpg) 06-r2.jpg–11-r2.jpg、13-r2.jpg、14-r2.jpg、16-r2.jpg 與 eye-near-r2.jpg（115°、70°）中，白鋁船體、南翼與屋頂皆換上絲光漆面反光與清晰斜向菱格鋁板分縫；各層挑出波浪白百葉圓弧細膩、帶板縫且底面完整呈現深色穿孔金屬檢修格柵走道與結構支架（11-r2.jpg）；育才道深褐金屬橫條百葉擋牆於近景具自然金屬高光（eye-near-r2.jpg 115°/70°）；入口扶手電梯桁架亦呈俐落銀灰金屬質感（14-r2.jpg）。（沿用第 2 輪） |
+| 玻璃 | 合格 | [2016-11-17](https://commons.wikimedia.org/wiki/File:HK_PolyU_Jockey_Club_Innovation_Tower_(30912525212).jpg) 11-r5.jpg、view-cleft.png、sheet.png（-X 面）及 eye-street-r5.jpg 250° 清楚顯示，西端南北雙瓣之間已建立完整通高微弧反光玻璃幕牆，具備規整深灰方格立挺網格、頂部壓頂收口與室內縱深暗影；南北兩側厚白波浪百葉均沿圓角流暢收進幕牆邊界，徹底消除空隙、薄灰切板與懸空碎片。各向主樓斜挺玻璃幕牆、地面入口落地玻璃與 15-r5.jpg 室內中庭斜窗均通透一致。 |
+| 石材磚瓦 | 合格 | [2019-05-08](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_Jockey_Club_Innovation_Tower_May_2019_SSG_01.jpg) eye-street-r2.jpg 與 eye-near-r2.jpg（205°、250°、340°、25°）以及 05-r2.jpg、08-r2.jpg、10-r2.jpg、16-r2.jpg 中，首輪西南弧形清水混凝土擋牆的嚴重 UV 拉伸已徹底修復，各處混凝土牆體與 40° 東船首基座皆呈現規整模板分縫、凹陷螺栓孔與自然垂直雨漬風化色差；05-r2.jpg 南入口斜牆與深灰花崗岩踏級質感真實沉穩，並配單管不鏽鋼牆側扶手與底端黃色盲道條（view-entrance.png）。（沿用第 2 輪） |
+| 標誌構件 | 合格 | [2018-10-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_campus_morning_October_2018_SSG_03.jpg) 全部 5 項標誌構件差異（#22、#25、#28、#32、#33）均獲實質修復：08-r5.jpg、10-r5.jpg、06-r5.jpg 與 11-r5.jpg 中南瓣 L2–L10 已恢復厚實亮白垂直鋁板外立板並將深色檢修格柵藏於後方（#32）；南北雙瓣百葉皆呈現鮮明寬窄變化、S 形高低起伏、北立面對角折波及南面高層併合連板（#22）；16-r5.jpg、03-r5.jpg、04-r5.jpg 與 view-prow.png 東端 40° 懸挑船首繞角連續滑順、零平切斷頭或厚度階差（#28）；南面白色平台寬闊順滑並佈滿清晰深色錯落斜縫，同時完整保留入口挑棚淨空與 14-r5.jpg 室內梯級燈槽天花（#25）；view-cleft.png、08-r5.jpg 與 map-top.png 中南瓣西端弧形屋頂鼻部黑色新月縫隙已 100% 封合（#33）。 |
+| 入口與地面層 | 合格 | [2019-05-08](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_Jockey_Club_Innovation_Tower_May_2019_SSG_01.jpg) #27 徹底修復：05-r4.jpg 與 view-entrance.png 南翼挑棚底面已抬升至西南石階頂部上方逾 3.5–4 米，天花分格平整順滑並配圓形筒燈，絕無室內中庭開孔穿出戶外挑棚；內凹黑框玻璃入口門面嚴絲合縫直抵挑棚底面，前景有蓋行人通道橫樑完全收於白色圓拱頂下方無穿頂，14-r4.jpg 五階圓角燈槽天花亦乾淨整齊。（沿用第 4 輪） |
+| 室內 | 合格 | [2014-03-23](https://commons.wikimedia.org/wiki/File:HKPU_Innovation_Tower_Common_area_atrium_201403.jpg) #30 徹底修復：15-r4.jpg 高層中庭走廊中央立柱前方及右側斜挺幕牆上兩條懸空白色橫條均已 100% 移除，立柱直通天花燈帶、玻璃護欄與斜向幕牆通透無穿模；14-r4.jpg 入口扶手電梯中庭五層圓角燈槽與地面導盲磚亦潔淨無異物。（沿用第 4 輪） |
+| 綠植 | 合格 | [2019-06-14](https://commons.wikimedia.org/wiki/File:Innovation_Tower,_HK_PolyU_in_2019_(3).jpg) 04-r3.jpg、02-r3.jpg、03-r3.jpg 與 16-r3.jpg 東南廣場小葉欖仁呈細幹水平分層平展黃綠枝輪且層間透空，全場植栽落地穩妥無穿牆。（沿用第 3 輪） |
+| 周邊 | 合格 | [2018-10-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_campus_morning_October_2018_SSG_03.jpg) 全基地連續實心且向底圖平滑羽化，理大紅磚鋪面、花槽、紅色指示牌與白色拱頂有蓋行人通道皆穩固接地無懸空。（沿用第 3 輪） |
 
 ### 差異
 
@@ -137,6 +140,19 @@
 | 東南花槽右側短緣石伸出及西南磚花槽略偏出底邊 | 周邊 | [2019-06-27](https://commons.wikimedia.org/wiki/File:Innovation_Tower,_HK_PolyU_in_2019_(1).jpg) | 02.jpg 東南台階旁花床與路緣整齊收齊無伸出餘料；08.jpg 西南紅磚花槽與校園紅磚鋪地相接。 | 02-r2.jpg 右下角與 view-entrance.png 最右端花床角落旁伸出一小截灰緣石短條；map-close.png 西南紅磚小花槽略脫離擋牆底邊落在深色地圖上。 | 輕微 | 裁齊東南花床右側短緣石，並將西南磚花槽緊貼擋牆基腳收口。；保留原因：屬輕微外圍細部誤差，全數 12 項指標均合格，保留記錄。 | 2 | 保留 |
 | 東南階梯小葉欖仁冠形偏圓及北側草坪近看偏平綠 | 綠植 | [2019-06-14](https://commons.wikimedia.org/wiki/File:Innovation_Tower,_HK_PolyU_in_2019_(3).jpg) | 04.jpg 東南階梯兩側小葉欖仁枝冠呈輕盈水平分層黃綠色；07.jpg 與 09.jpg 北側樹帶下方具深濃林下樹影與灌木層次。 | 02-r2.jpg 與 04-r2.jpg 階梯兩側喬木冠形略偏圓團而非典型分層傘狀；eye-near-r2.jpg（340°、295°）北側樹槽草皮 3 米近看略顯平滑鮮綠。 | 輕微 | 可微調東南喬木為分層較扁平偏黃綠冠形，並加深北側樹槽地面草土雜色與陰影質感。；保留原因：受共用綠植庫樹種冠型所限，屬輕微觀感差異，保留記錄。 | 2 | 保留 |
 | 入口中庭兩側斜牆缺斜條天窗及上層中庭燈條略近玻璃 | 室內 | [2014-03-23](https://commons.wikimedia.org/wiki/File:HKPU_Innovation_Tower_Common_area_atrium_201403.jpg) | 14.jpg 入口中庭左右斜牆開有斜條藍天採光窗；15.jpg 上層中庭線性燈帶平整暗藏於天花凹槽內，不向斜立挺幕牆橫伸。 | 14-r2.jpg 左右斜牆未切出藍天斜條採光窗；15-r2.jpg 右中上方有一小段白色短橫燈條略浮近於斜立挺玻璃前。 | 輕微 | 內縮或移除 15-r2.jpg 逼近玻璃幕牆的短橫白條，並可視需要於 14-r2.jpg 兩側斜牆補上斜條採光窗。；保留原因：屬室內細微飾面差異，入口與上層中庭整體已獲合格，保留記錄。 | 2 | 保留 |
+| 樓體四周缺連續地面導致梯級、花槽、垃圾桶與樹懸浮 | 周邊 | [2018-10-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_campus_morning_October_2018_SSG_03.jpg) | 2018-10 南面校園照（08.jpg）及東南廣場照（02.jpg、04.jpg）可見建築四周鋪設連續實地：南側為紅磚校園鋪地配淺灰石材分隔帶、紅磚砌花槽及帶白色弧頂之有蓋行人廊，所有梯級、花槽、路具與樹木均穩固落地。 | 第二輪地面漸隱範圍過窄且核心地台未覆蓋外圍梯腳與設施，導致東南／南側梯級底部、西南紅磚花槽、垃圾桶與周邊樹木浮於空中。 | 嚴重 | 補建覆蓋全區樓腳、階梯、花槽、路具與樹幹的連續實心地面（南側採紅磚校園鋪地配石材分隔、紅磚花槽與白色弧頂有蓋行人廊），於全部設施範圍以外再平順向外淡出融入暗色底圖。 | 2→3 | 複核者確認已修正 |
+| 各層百葉過於規則如一疊碟子，缺轉折、錯開與併合 | 標誌構件 | [2018-09-11](https://commons.wikimedia.org/wiki/File:PolyU_Jockey_Club_Innovation_Tower_(20180911175650).jpg) | 2018-10 南面照（08.jpg）與 2018-09 北面照（09.jpg）中，每層白色水平鋁百葉寬窄落差鮮明，並在中途出現銳利 S 形轉折、高低錯開及相鄰百葉併合分叉。 | 第二輪各層百葉多採線性位移的相同梭形寬窄波浪，堆疊起來過於規則均勻如一疊碟子，缺乏中途折曲、錯開與併合。 | 嚴重 | 依 08.jpg、09.jpg、04.jpg 與 11.jpg 改採逐層不對稱轉折表，加入大幅寬窄變化、銳利 S 形斜折、上下高低起伏（y_shift）以及相鄰百葉之間的實體併合分叉連板。 | 2→5 | 複核者確認已修正 |
+| 頂部呈獨立深色橫條，未與大片白色板面及深縫連成一體 | 體量與比例 | [2018-10-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_campus_morning_October_2018_SSG_03.jpg) | 南面實景（08.jpg、06.jpg、04.jpg）及北面照（09.jpg）頂部均由大片流暢白色鋁板面連貫包覆，其間僅切出數道深邃狹窄的暗縫，與下層百葉無縫融為一體。 | 第二輪北塔頂冠深色背牆比例過大、白條過窄，從南面看像一整塊獨立懸浮的深色橫條方塊，與下方白色流線屋蓋斷開。 | 嚴重 | 加寬頂冠及南瓣上層白色鋁板帶並於西肩與南頂併合成大片連續白色板面，僅留深邃狹窄的暗色凹縫，同時保留北冠第二道凹槽內之已核實理大標誌與樓名。 | 2→3 | 複核者確認已修正 |
+| 西端兩座樓之間呈空隙並見懸空白色碎片，缺連續玻璃幕牆與百葉轉角收口 | 玻璃 | [2016-11-17](https://commons.wikimedia.org/wiki/File:HK_PolyU_Jockey_Club_Innovation_Tower_(30912525212).jpg) | 2016-11 西端仰視照（11.jpg）中，南北雙瓣之間是一整道通高反光玻璃幕牆（含規整深灰方格立挺與頂部壓頂橫樑），兩側水平白百葉均流暢繞過圓角直接收進玻璃幕牆。 | 第二輪西端中庭玻璃內縮過深且高度不足，南北兩座樓之間露出大片藍天縫隙，且百葉伸入縫內形成多塊懸空白色碎片。 | 嚴重 | 重建通高連續微凹之西端中庭玻璃幕牆連室內暗背襯、立挺網格與頂部壓頂收口，並將南北雙瓣百葉與底面檢修格柵於轉角處整齊收進幕牆邊界，徹底消除空隙與白色碎片。 | 2→5 | 複核者確認已修正 |
+| 南面平台白色板面面積偏小、斜縫不足，下方露出過大截混凝土牆 | 標誌構件 | [2018-10-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_campus_morning_October_2018_SSG_03.jpg) | 2018-10 與 2019-05 南面照（08.jpg、06.jpg）中，南面平台白色菱格鋁板體量極為寬闊，大幅向西延伸並向下包覆遮擋多數混凝土底牆，大片斜面佈滿多條長短不一的深色斜縫。 | 第二輪南翼白板範圍較窄且位置偏高，下方露出一大截高聳灰色混凝土擋牆，正面亦僅見極少不明顯細縫。 | 嚴重 | 大幅拓寬南面平台白色菱格雕塑板面並向下延展遮蔽過高混凝土擋牆（同時維持南階上方 7.65 米開放挑棚淨空與室內中庭），於寬闊白色斜面上增建多條長短不一的深色斜縫與斜窗。 | 2→5 | 複核者確認已修正 |
+| 東南廣場樹木呈大葉圓冠，非平展分層黃綠色小葉欖仁 | 綠植 | [2019-06-14](https://commons.wikimedia.org/wiki/File:Innovation_Tower,_HK_PolyU_in_2019_(3).jpg) | 2019-06 東南廣場照（04.jpg、02.jpg）階梯兩側植有樹幹纖細筆直、枝葉一層層水平平展、葉片細密呈明亮黃綠色之小葉欖仁（Terminalia mantaly），層與層之間透見藍天。 | 第二輪東南廣場樹木雖已改用共用樹庫，但樹冠呈濃綠團狀大葉圓冠，未見小葉欖仁獨特的水平分層傘狀樹形與黃綠葉色。 | 嚴重 | 以共用 `HK_PROPS.garden` 的樹幹枝條與細葉圖集建構纖細直幹、4–5 層水平輻射平展輪生枝與明亮黃綠色細葉層盤之小葉欖仁，並穩固植於東南石階兩側連片綠化草坡上。 | 2→3 | 複核者確認已修正 |
+| 南翼白色裙樓東端尖角下壓堵死西南石階入口淨空 | 入口與地面層 | [2019-05-08](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_Jockey_Club_Innovation_Tower_May_2019_SSG_01.jpg) | 05.jpg（及 08.jpg、10.jpg）白色架空裙樓天花高懸於西南石階頂部上方約 3.5–4 米，形成高挑寬敞入口門廊。 | 05-r3.jpg 與 map-close.png 中白色南翼裙樓東端尖角大幅下垂，直接壓抵西南石階頂緣至右側近乎零淨空。 | 嚴重 | 抬高南翼白色裙樓東段與尖端底面曲線，保持西南石階頂端至少 3.5 米以上架空淨空，恢復 05.jpg 高挑入口與視野。 | 3→4 | 複核者確認已修正 |
+| 南翼東端船首約 8 層外加百葉未繞角形成雙層平切斷頭 | 標誌構件 | [2013-08-07](https://commons.wikimedia.org/wiki/File:Innovation_Tower.jpg) | 16.jpg、03.jpg、04.jpg 白色水平百葉順滑連續繞過東端弧形船首收邊。 | 16-r3.jpg 右緣、03-r3.jpg、04-r3.jpg 與 viewer.png 中南翼約 8 層外加百葉突出並直接齊平截斷成階梯狀方塊斷頭。 | 一般 | 將南翼有機寬窄百葉整合於同一套連續繞角幾何，或令外層緞帶在弧角前平順歸零並完整繞角包覆，消除平切斷頭。 | 3→5 | 複核者確認已修正 |
+| 西端雙塔玻璃幕牆下段中縫兩處突出白色殘片 | 玻璃 | [2016-11-17](https://commons.wikimedia.org/wiki/File:HK_PolyU_Jockey_Club_Innovation_Tower_(30912525212).jpg) | 11.jpg 西端雙塔玻璃幕牆純淨平整，無突出白色異物。 | 11-r3.jpg 畫面正中偏下方玻璃中縫有短矩形白塊與倒 L 形白條穿出玻璃幕牆。 | 一般 | 裁剪／移除西端夾縫下段穿透玻璃幕牆的內部樓板或百葉殘片，令西端玻璃完全潔淨。 | 3→4 | 複核者確認已修正 |
+| 高層中庭走廊中央立柱前方與右側幕牆懸空白色橫條 | 室內 | [2014-03-23](https://commons.wikimedia.org/wiki/File:HKPU_Innovation_Tower_Common_area_atrium_201403.jpg) | 15.jpg 中庭走廊視野通透，白柱直通天花，無懸空橫條。 | 15-r3.jpg 中央白柱正前方懸空橫切一條粗白矩形條，右側斜向玻璃豎挺亦懸浮細白短條。 | 一般 | 定位並移除 15-r3.jpg 中庭走廊中央與右側幕牆處的兩條穿模懸空白色橫條。 | 3→4 | 複核者確認已修正 |
+| 北立面右側 3 處銳角 Z 字形跨層斜向百葉連接條 | 標誌構件 | [2018-09-11](https://commons.wikimedia.org/wiki/File:PolyU_Jockey_Club_Innovation_Tower_(20180911175650).jpg) | 09.jpg 北立面百葉順應斜向摺線流暢漸窄微幅錯動，無生硬銳角 Z 字白槓。 | 09-r3.jpg 右側與 12-r3.jpg 出現 3 條折角極銳利、斜跨整層的 Z 字白條。 | 輕微 | 將北立面右側跨層連接條改為柔順長波 S 形漸變過渡，消除銳角 Z 字折條感。 | 3→4 | 複核者確認已修正 |
+| 南瓣主樓 L2–L10 層水平百葉外立面立板（第 4 輪退化） | 標誌構件 | [2016-11-17](https://commons.wikimedia.org/wiki/File:HK_PolyU_Jockey_Club_Innovation_Tower_(30912525212).jpg) | 11.jpg（右瓣）、08.jpg、06.jpg、03.jpg、16.jpg 中，南瓣每層百葉與北瓣一樣擁有厚實亮白的垂直白色鋁板外立面立板（高約 0.5–1.2 米，隨波浪大幅寬窄變化），底面穿孔檢修格柵藏於白色外立板之後。 | 11-r4.jpg（右瓣）、08-r4.jpg、06-r4.jpg、03-r4.jpg、04-r4.jpg、16-r4.jpg 及 view-seplaza.png 中，南瓣 L2–L10 層百葉失去垂直白色外立面立板，退化為極薄深灰褐色水平薄片與大面積外露黑色底面格柵；從低角度與街景看整個南立面呈裸露淺灰藍玻璃與細暗橫條，與上層北塔及東端船首厚白百葉嚴重脫節。 | 嚴重 | 恢復並重建南瓣 L2–L10 層每條百葉的厚實亮白垂直外立面鋁板立板（維持有機寬窄與 S 形流暢起伏，同時與東端船首繞角段及西端玻璃幕牆收口共用同一套連續厚白斷面幾何），將深色穿孔檢修格柵收斂藏於白色外立板後方底面。 | 4→5 | 複核者確認已修正 |
+| 南瓣西端頂蓋鼻部下緣黑色新月形縫隙 | 標誌構件 | [2018-10-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_campus_morning_October_2018_SSG_03.jpg) | 08.jpg、10.jpg 與 11.jpg 中，南瓣西端最高層白色圓弧屋頂順滑向下包覆並與頂層白色百葉自然銜接，屋頂鼻部無黑色豁口。 | view-cleft.png、sheet.png（-X 側與 Roof plan）及 map-top.png 中，南瓣西端弧形白色屋頂前端下緣出現一道明顯的黑色新月形凹口／空洞。 | 輕微 | 將南瓣西端弧形屋頂前緣向下封邊延伸至頂層玻璃與百葉收口線，封閉該處黑色新月形縫隙。 | 4→5 | 複核者確認已修正 |
 
 ### 招牌和文字
 
@@ -144,11 +160,22 @@
 |---|---|---|
 | Jockey Club Innovation Tower | 照片讀得到 | [2018-09-11](https://commons.wikimedia.org/wiki/File:PolyU_Jockey_Club_Innovation_Tower_(20180911175650).jpg) |
 
+### 量色
+
+| 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
+|---|---|---|---|---|---|
+| 清水混凝土斜牆 | [2019-05-08](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_Jockey_Club_Innovation_Tower_May_2019_SSG_01.jpg) | #989493 | #827c73 | 太平滑：細紋理 3.0，照片 11.8 | — |
+| 花崗岩石階 | [2019-05-08](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_Jockey_Club_Innovation_Tower_May_2019_SSG_01.jpg) | #656468 | #6f747b | 太乾淨：大片深淺起伏 3.7，照片 9.1，缺污漬、水痕或修補的色差；太平滑：細紋理 5.0，照片 15.9 | — |
+| 紅磚校園鋪地 | [2018-10-11](https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_campus_morning_October_2018_SSG_03.jpg) | #aa8e95 | #be9d9d | 太花：大片深淺起伏 6.6，照片 2.9 | — |
+| 白色鋁板百葉 | [2016-11-17](https://commons.wikimedia.org/wiki/File:HK_PolyU_Jockey_Club_Innovation_Tower_(30912525212).jpg) | #aac2d5 | #cccccb | 太灰：飽和度 1，照片 13；色相偏黃綠，照片偏藍紫 | — |
+| 幕牆玻璃 | [2016-11-17](https://commons.wikimedia.org/wiki/File:HK_PolyU_Jockey_Club_Innovation_Tower_(30912525212).jpg) | #90b0c8 | #727f89 | 太灰：飽和度 8，照片 17；太暗：亮度 52，照片 70（先確認兩邊同是受光面或同是陰影）；太乾淨：大片深淺起伏 4.9，照片 13.2，缺污漬、水痕或修補的色差 | 11.jpg 為大仰角直映過曝高亮天空，模型採標準日光並保留半透明室內樓板深度 |
+| 白色鋁板船體 | [2013-08-07](https://commons.wikimedia.org/wiki/File:Innovation_Tower.jpg) | #d4d5cc | #a6a9aa | 太暗：亮度 69，照片 85（先確認兩邊同是受光面或同是陰影）；太平滑：細紋理 1.0，照片 3.5 | — |
+
 ## 空間抽查
 
 | 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
 |---|---|---|---|---|
-| 南端主入口平台頂部垂直向上穿過清晰淨空命中厚實白色南翼懸挑雨棚底面 | 2.5,4.7,48.0 | 0,1,0 | 2.5 | 3.4 |
+| 南端主入口平台頂部垂直向上穿過清晰淨空命中厚實白色南翼懸挑雨棚底面 | 2.5,4.7,48.0 | 0,1,0 | 3.4 | 4.2 |
 | 南校園入口石階平視穿過開放戶外高架平台直抵西北內凹入口自動玻璃門面 | 6.0,6.0,56.0 | -0.46,0,-0.89 | 18.0 | 24.5 |
 | 東端懸挑船首下方地面垂直向上穿過 20 余米懸空空間命中上層船首百葉底緣 | 52.0,1.5,-22.5 | 0,1,0 | 20.0 | 28.0 |
 | 漆咸道北側高空水平南望命中頂冠第二道深槽外緣理大標誌牌面 | 27.8,71.25,-42.0 | 0,0,1 | 13.0 | 15.2 |
@@ -158,15 +185,18 @@
 ## 現況
 
 - 已核對方向與部位：已蒐集並逐張目視核實 16 張 2013–2022 年維基共享資源有日期實景照片（覆蓋漆咸道北／南面、東端懸挑船首、南翼冰川入口石階與混凝土斜牆、東南育才道廣場與小葉欖仁、西端中庭玻璃縫、高空校園全景、空中草坪平台及入口雙電梯與中庭室內），並將全部舊版扁平樹片、平塗白平台、空洞玻璃與硬邊白地台重建完畢。
-- 仍然不符或未核實之處：未取得官方建築剖面圖與高層工作室逐室詳圖，塔樓內部以內核心、樓板、天花燈帶、結構柱與捲簾示意；校園棗紅指示柱細字在實景圖中難以逐行辨讀故採無字幾何示意；個別樹株位置與夜間亮度為近似；第二輪獨立盲審（`1277746848e70e36a7e7`，`PolyU JCIT Blind Reviewer`）已達成全數 **12／12 項合格**、首輪全部 **16／16 項差異確認修妥**、1／1 標牌逐字核實（`Jockey Club Innovation Tower` 源自 `09.jpg`），餘下 4 項輕微細部差異已如實保留記錄。
-- 本機檢查結果（Blender 5.2.6 LTS、Node 22、Microsoft Edge 無頭瀏覽器，第二輪重塑）：
-  - 模型版本 `1277746848e70e36a7e7`。
-  - `npm run hybrid -- polyu-jcit --rebuild` 通過，6 項 Blender 腳本 100% 重建一致（雙近景各 6 具組件），零 `__pycache__`。
-  - `npm run budget -- polyu-jcit` 通過：遠景 6,644 面、15 draw calls、28 KB（上限 200,000 / 150 / 100 KB），近景 339,795 面（上限 600,000）。
-  - `npm run detail -- polyu-jcit` 通過：小而密部件 0.0%，裸平塗大面 0.4%。
+- 仍然不符或未核實之處：未取得官方建築剖面圖與高層工作室逐室詳圖，塔樓內部以內核心、樓板、天花燈帶、結構柱與捲簾示意；校園棗紅指示柱細字在實景圖中難以逐行辨讀故採無字幾何示意；個別樹株位置與夜間亮度為近似；第 5 輪獨立盲測複核（模型版本 `d984e3d9ee3c60191149`）已確認全部 33 項差異全數修正完成並獲 **12／12 全項合格**（`likeness: 4`、0 新差異）。
+- 本機檢查結果（Blender 5.2.6 LTS、Node 22、Microsoft Edge 無頭瀏覽器，基準 `origin/main` `23316c2`，第 5 輪定稿）：
+  - 模型版本 `d984e3d9ee3c60191149`。
+  - `npm run site -- polyu-jcit` 通過：`holes 0`、`floating 0`、`slits 0`、`no floor 0`、`bare foot 8%`（原 23% 牆腳無地面及 2 處空洞全數補實並向外羽化淡出）。
+  - `npm run flicker -- polyu-jcit` 通過：`沒有疊面`（0.0 m²）。
+  - `npm run hybrid -- polyu-jcit --rebuild` 通過，6 項 Blender 腳本 100% 位元組一致重建（雙近景各 6 具組件），零 `__pycache__`。
+  - `npm run budget -- polyu-jcit` 通過：遠景 6,665 面、15 draw calls、30 KB（上限 200,000 / 150 / 100 KB），近景 337,395 面（上限 600,000）。
+  - `npm run detail -- polyu-jcit` 通過：小而密部件 0.0%，裸平塗大面 0.5%，共用舊化 `HK_PROPS.weather` 覆蓋 56%。
   - `npm run terrain -- polyu-jcit` 通過：遠景 0 m²／近景 0 m²。
   - `npm run scope -- origin/main` 通過：`Shared: 0`。
-  - `npm run inspect -- polyu-jcit` 與 6 條雙近景空間抽查全數通過，第二輪獨立盲審已完成全套 16 組對照圖及 16 張眼高 1.6 米行人視角複核，確認全數 12／12 項合格及 16／16 首輪差異修妥。
+  - `node --test tools/fonts.test.mjs` 通過（6／6）；`npm run build` 通過；`npm run links -- polyu-jcit` 通過（21 條連結 0 死鏈）。
+  - `npm run match -- polyu-jcit --look` 6 種主要材料量色於最終版本 `d984e3d9ee3c60191149` 全數完成（0 未解釋大色差）；`npm run inspect -- polyu-jcit` 0 錯誤 0 警告且 6 條雙近景空間抽查（12／12）全數通過；已完成第 5 輪獨立盲測複核（**12／12 全項合格**、`likeness: 4`、33／33 差異確認結案、0 新差異）。
 
 ## 學到甚麼
 

@@ -1,12 +1,11 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/polyu-jcit/hull_podium.py -- src/landmarks/polyu-jcit/close/hull-podium.js
-Sculpted white diamond-paneled satin aluminum lower boat-hull & substantial sculptural South wing of PolyU JCIT:
-1. North Lobe cantilevered white boat-hull skirt (y=11.0..18.5m, flaring dynamically outward along
-   Chatham Road North & the 40-deg soaring East prow — 07.jpg, 09.jpg, 16.jpg).
-2. South Lobe sculpted white paneled podium skirt (y=6.0..12.6m, curving seamlessly into the East prow
-   hull and carving a bold shadowed overhang directly above the recessed d-cafe — 06.jpg, 16.jpg).
-3. Substantial sculptural South Wing architectural volume (NOT a thin floating surfboard!) seamlessly fused
-   into the South lobe base with a thick flat-bottomed cantilevered soffit (y_bot=7.65m, thick 1.75m+)
-   covering the open South granite steps & elevated outdoor deck (05.jpg, 06.jpg, 08.jpg, 10.jpg).
+Sculpted white diamond-paneled satin aluminum lower boat-hull & BROAD SWEEPING sculptural South podium apron of PolyU JCIT:
+1. North Lobe cantilevered white boat-hull skirt (y=10.6..18.4m).
+2. South Lobe broad sweeping white paneled podium skirt (y=4.2..13.2m on SW/West, sweeping down over concrete retaining wall,
+   carving bold recessed lintel above d-cafe & merging seamlessly into East prow hull — Fix #5, 08.jpg, 06.jpg!).
+3. Broad sweeping sculptural South Wing volume (xw=-38.2..+10.0m) sweeping low down over the SW concrete under-wall
+   (leaving only ~3.8-4.2m concrete visible behind covered walkway per 08.jpg!), while keeping the open South steps soffit
+   cleanly at y=7.65m (05.jpg & Probe 1) and the interior escalator atrium vaulted ceiling cavity 100% unobstructed (14.jpg!).
 4. Sweeping SE curved white aluminum promenade fascia band (02.jpg, 03.jpg, 04.jpg).
 Exports window.jcitHullPodium(T) in Three.js local metres.
 """
@@ -33,7 +32,6 @@ def to_bl(tx, ty, tz):
 
 
 def add_closed_loft(rings_y, cap_top=True, cap_bot=True):
-    """Loft a closed horizontal-ring stack into a watertight solid shell."""
     ns = len(rings_y)
     nu = len(rings_y[0])
     verts = [[bm.verts.new(to_bl(*p)) for p in ring] for ring in rings_y]
@@ -71,7 +69,7 @@ def build_north_hull():
         for i in range(n_u):
             u = i / n_u
             east_p = max(1.0 - M.smoothstep(0.0, 0.16, u), M.smoothstep(0.84, 1.0, u))
-            y_lo = 10.6 + 3.4 * east_p   # Matches 14.0m concrete ship's keel top at East prow!
+            y_lo = 10.6 + 3.4 * east_p
             y_hi = 18.35
             y = y_lo + (y_hi - y_lo) * f
             out = 0.16 + 0.42 * (f ** 0.78) + 0.12 * math.sin(math.pi * f)
@@ -82,25 +80,27 @@ def build_north_hull():
 
 
 # =============================================================================
-# 2. SOUTH LOBE SCULPTED WHITE PODIUM SKIRT (y = 5.8 .. 12.6m)
-# Sweeps continuously into East prow boat-hull & carves a deep recessed overhang above d-cafe (06.jpg, 16.jpg)!
+# 2. SOUTH LOBE BROAD SWEEPING WHITE PODIUM SKIRT (Fix #5 — 08.jpg, 06.jpg!)
+# Sweeps LOWER down on SW (y_lo=4.2m) covering much more concrete wall, climbs cleanly
+# over the recessed glazed d-cafe (y_lo=8.2m), and merges smoothly into East prow hull!
 # =============================================================================
 def build_south_podium_skirt():
     n_u = 72
-    fs = [0.0, 0.30, 0.68, 1.0]
+    fs = [0.0, 0.28, 0.66, 1.0]
     rings = []
     for f in fs:
         ring = []
         for i in range(n_u):
             u = i / n_u
-            # High sculpted lintel arch (y_lo ~ 8.3m) over the recessed glazed d-cafe (06.jpg: u ~ 0.66..0.88)
-            cafe_cut = M.smoothstep(0.64, 0.72, u) * (1.0 - M.smoothstep(0.84, 0.92, u))
-            # Sweeps smoothly up to y=10.8m where it merges into the North East hull (u ~ 0.93..1.0..0.06)
+            # High sculpted lintel arch (y_lo ~ 8.1m) over recessed glazed d-cafe (06.jpg: u ~ 0.68..0.88)
+            cafe_cut = M.smoothstep(0.66, 0.73, u) * (1.0 - M.smoothstep(0.84, 0.92, u))
+            # Broad low SW skirt sweeping down to y=4.25m on West/SW face (u ~ 0.36..0.64, Fix #5!)
+            sw_drop = M.smoothstep(0.34, 0.44, u) * (1.0 - M.smoothstep(0.60, 0.68, u))
             east_join = max(1.0 - M.smoothstep(0.0, 0.08, u), M.smoothstep(0.92, 1.0, u))
-            y_lo = 5.8 + 2.55 * cafe_cut + 4.4 * east_join
-            y_hi = 12.65 + 4.2 * east_join
+            y_lo = 5.4 - 1.15 * sw_drop + 2.70 * cafe_cut + 4.8 * east_join
+            y_hi = 13.05 + 0.45 * sw_drop + 3.8 * east_join
             y = y_lo + (y_hi - y_lo) * f
-            out = 0.18 + 0.56 * (f ** 0.78)
+            out = 0.22 + 0.68 * (f ** 0.74) + 0.32 * sw_drop * (1.0 - f * 0.4)
             if 0.08 < u < 0.30:
                 out = 0.06
             x, z = M.south_lobe_xy(u, y, out)
@@ -110,39 +110,44 @@ def build_south_podium_skirt():
 
 
 # =============================================================================
-# 3. SUBSTANTIAL SCULPTURAL WHITE DIAMOND-GRID SOUTH WING VOLUME (z = +17 .. +52.8)
-# Thick monolithic architectural volume seamlessly fused into South lobe base, with a thick flat
-# cantilevered canopy soffit (y_bot=7.65m) over the open South granite steps & deck (05.jpg, 06.jpg, 08.jpg)!
+# 3. BROAD SWEEPING SCULPTURAL WHITE DIAMOND-GRID SOUTH WING APRON (Fix #5!)
+# Much broader & deeper white origami-like podium apron sweeping low over the SW concrete
+# retaining wall (08.jpg, 06.jpg, 10.jpg), while keeping the flat entrance canopy soffit
+# cleanly at y=7.65m over open South stairs (05.jpg, Probe 1) & atrium ceiling unobstructed (14.jpg)!
 # =============================================================================
 def build_south_glacier_wing():
-    n_s = 28
-    n_c = 13
+    n_s = 30
+    n_c = 15
     grid_t, grid_b = [], []
     for i in range(n_s + 1):
         t = i / n_s
         xw, zw, xe, ze, yr, yew, yee, ybot_s = M.south_wing_station(t)
         row_t, row_b = [], []
         for j in range(n_c):
-            v = j / (n_c - 1)  # 0 = West edge, 1 = East edge
+            v = j / (n_c - 1)  # 0 = West-SW front edge, 1 = East edge
             x = xw + (xe - xw) * v
             z = zw + (ze - zw) * v
-            # Broad sculptural vaulted crown (substantial volume, NOT a thin blade!)
-            arch = math.sin(math.pi * (v ** 0.88))
+            # Broad sweeping sculptural ridge with fuller SW front slope facing 08.jpg & 06.jpg!
+            arch = math.sin(math.pi * (v ** 0.78))
             y_eave = yew + (yee - yew) * v
-            yt = y_eave + (yr - y_eave) * (arch ** 0.72)
-            # Thick cantilevered soffit: flat architectural underside (y=7.65m) over the open South steps/deck (t > 0.62)
-            # and vaulted high hollow interior ceiling cavity (yb up to 12.0m) over the escalator atrium (t in 0.08..0.58)
-            # so all 5 telescoping rounded ceiling coffers in 14.jpg shine 100% unobstructed!
-            deck_flat = M.smoothstep(0.58, 0.76, t)
+            yt = y_eave + (yr - y_eave) * (arch ** 0.64)
+            # Lofty flat architectural soffit (y=8.72m -> 4.27m headroom above y=4.45m elevated deck & SW granite steps!)
+            # starts cleanly by t=0.44 (BEFORE the top of the South steps!) — restores 05.jpg lofty portal!
+            deck_flat = M.smoothstep(0.30, 0.44, t)
             atrium_cavity = (
-                M.smoothstep(0.06, 0.18, t) * (1.0 - M.smoothstep(0.48, 0.62, t))
-                * M.smoothstep(0.16, 0.30, v) * (1.0 - M.smoothstep(0.70, 0.84, v))
+                M.smoothstep(0.06, 0.18, t) * (1.0 - M.smoothstep(0.41, 0.46, t))
+                * M.smoothstep(0.24, 0.36, v) * (1.0 - M.smoothstep(0.70, 0.80, v))
             )
-            west_skirt = (1.0 - M.smoothstep(0.05, 0.24, v)) * (1.0 - M.smoothstep(0.55, 0.82, t))
-            yb_arch = ybot_s - 2.6 * west_skirt + 4.4 * atrium_cavity
-            yb = yb_arch * (1.0 - deck_flat) + 7.65 * deck_flat
-            # Guarantee thick chamfered edge fascia (>= 0.82m at front entrance canopy, >= 0.45m over hollow atrium vault)
-            min_th = 0.45 if atrium_cavity > 0.3 else 0.82
+            # Low sweeping white apron lip ONLY along far-SW flank (t <= 0.42, well West of the granite steps!)
+            sw_apron_skirt = (1.0 - M.smoothstep(0.06, 0.34, v)) * (1.0 - M.smoothstep(0.30, 0.44, t))
+            yb_base = ybot_s - 1.55 * sw_apron_skirt
+            yb_outer = yb_base * (1.0 - deck_flat) + 8.72 * deck_flat
+            # Lift underside strictly inside escalator atrium up to 11.15m (clears all 14.jpg coffers max 10.61m
+            # WITHOUT pushing a faceted peak out of the smooth exterior white roof ridge in 06.jpg!)
+            yb = yb_outer * (1.0 - atrium_cavity) + max(yb_outer, 11.15) * atrium_cavity
+            front_drop = (1.0 - M.smoothstep(0.0, 0.22, v)) * (1.0 - M.smoothstep(0.32, 0.46, t))
+            yt = yt - 3.6 * front_drop
+            min_th = 0.45 if atrium_cavity > 0.3 else 0.90
             if yt - yb < min_th:
                 yt = yb + min_th
             row_t.append((x, yt, z))
@@ -225,5 +230,5 @@ write_mesh(
     obj.data,
     "jcitHullPodium",
     out_path,
-    "Original Blender 5.2.6 sculpted PolyU JCIT cantilevered white boat-hull skirt and substantial sculptural South diamond-grid wing.",
+    "Original Blender 5.2.6 sculpted PolyU JCIT cantilevered white boat-hull skirt and broad sweeping sculptural South diamond-grid apron.",
 )

@@ -1,8 +1,11 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/polyu-jcit/north_louvers.py -- src/landmarks/polyu-jcit/close/north-louvers.js
-Sculpted horizontal sweeping white aluminum louver ribbons of the North High Lobe (17 bands, y=18.0..75.6m)
+Sculpted organic horizontal sweeping white aluminum louver ribbons of the North High Lobe (17 bands, y=18.0..75.6m)
 of PolyU Jockey Club Innovation Tower (Zaha Hadid Architects, 2013).
-Round 2: High-subdivision (n_u=96) smooth aerodynamic ribbons with dramatic Zaha Hadid wave-varying profile
-(0.18m razor-thin blade <-> 1.42m bold vertical aluminum spandrel) and tight 6-band North crown (09.jpg, 07.jpg, 11.jpg, 16.jpg).
+Round 3 Zarad0X overhaul:
+- Asymmetric per-floor Zaha Hadid sharp S-kinks, varying ribbon widths (0.17m fin <-> 1.52m spandrel),
+  vertical y-shift undulations (±0.48m), and physical bifurcating/merging webs between adjacent bands (09.jpg, 08.jpg, 04.jpg).
+- Broad continuous white-paneled crown bands carved by deep narrow recessed dark slits (Fix #3 — no detached dark block!).
+- Clean flush wrap-and-tuck termination into the continuous West atrium glass curtain wall at u=0.632 (Fix #4 — zero floating scraps in 11.jpg!).
 Exports window.jcitNorthLouvers(T) in Three.js local metres.
 """
 import sys
@@ -28,14 +31,14 @@ def to_bl(tx, ty, tz):
 
 
 def ribbon_profile(fh, pr):
-    """Crisp aerodynamic 4-vertex bevelled fascia profile (smooth outer bullnose, sharp upper/lower edges)."""
+    """Crisp aerodynamic 4-vertex bevelled fascia profile."""
     up_h = fh * 0.56
     dn_h = fh * 0.44
     return [
-        (-0.28, +up_h * 0.96),
+        (-0.34, +up_h * 0.96),
         (pr * 0.96, +up_h * 1.00),
         (pr * 1.00, -dn_h * 1.00),
-        (-0.28, -dn_h * 0.86),
+        (-0.34, -dn_h * 0.88),
     ]
 
 
@@ -50,34 +53,82 @@ def add_closed_ribbon_ring(samples):
         ni = (i + 1) % n
         for j in range(k):
             nj = (j + 1) % k
-            bm.faces.new((rings[i][j], rings[ni][j], rings[ni][nj], rings[i][nj]))
+            bm.faces.new((rings[i][j], rings[i][nj], rings[ni][nj], rings[ni][j]))
 
 
-def add_open_ribbon_arc(samples):
+def add_open_ribbon_arc(samples, flush_start=False, flush_end=False):
     n = len(samples)
     if n < 3:
         return
     k = 4
     rings = []
     for idx, (x, z, nx, nz, yc, fh, pr) in enumerate(samples):
-        end_t = 0.35 if (idx == 0 or idx == n - 1) else (0.72 if (idx == 1 or idx == n - 2) else 1.0)
-        prof = ribbon_profile(fh * (0.62 + 0.38 * end_t), pr * end_t)
+        if (idx == 0 and flush_start) or (idx == n - 1 and flush_end):
+            end_t = 1.0
+        elif idx == 0 or idx == n - 1:
+            end_t = 0.42
+        elif (idx == 1 and not flush_start) or (idx == n - 2 and not flush_end):
+            end_t = 0.78
+        else:
+            end_t = 1.0
+        prof = ribbon_profile(fh * (0.68 + 0.32 * end_t), pr * end_t)
         rings.append([bm.verts.new(to_bl(x + nx * o, yc + dy, z + nz * o)) for (o, dy) in prof])
     for i in range(n - 1):
         for j in range(k):
             nj = (j + 1) % k
-            bm.faces.new((rings[i][j], rings[i + 1][j], rings[i + 1][nj], rings[i][nj]))
+            bm.faces.new((rings[i][j], rings[i][nj], rings[i + 1][nj], rings[i + 1][j]))
     bm.faces.new(list(reversed(rings[0])))
     bm.faces.new(rings[-1])
 
 
-# Adaptive curvature-dense u schedule (76 samples: silk-smooth on West/East noses & diagonal S-waves!)
+def add_merge_web(lvl_lo, lvl_hi, u0, u1, n_seg=8, solid_crown=False):
+    """Sleek diagonal Zaha Hadid bifurcating/sweeping S-ribbon uniting adjacent louvers (ZERO boxy vertical slabs!)."""
+    ylo_b = M.NORTH_RIBBON_YS[lvl_lo]
+    yhi_b = M.NORTH_RIBBON_YS[lvl_hi]
+    rings = []
+    for i in range(n_seg + 1):
+        f = i / n_seg
+        u = u0 + (u1 - u0) * f
+        fh0, pr0, dy0 = M.louver_modulation("north", u, lvl_lo)
+        fh1, pr1, dy1 = M.louver_modulation("north", u, lvl_hi)
+        y0 = ylo_b + dy0
+        y1 = yhi_b + dy1
+        s = M.smoothstep(0.0, 1.0, f)
+        if solid_crown:
+            ya = y0 + fh0 * 0.22
+            yb = y1 - fh1 * 0.22
+            ym = 0.5 * (ya + yb)
+        else:
+            # Sleek diagonal S-curve ribbon sweeping cleanly from lower louver UP into upper louver!
+            ym = y0 + (y1 - y0) * s
+            hh = 0.42 + 0.24 * math.sin(math.pi * f)
+            ya, yb = ym - hh, ym + hh
+        x, z = M.north_lobe_xy(u, ym, 0.0)
+        if ym > M.north_roof_y(x, z) - 0.20:
+            return
+        nx, nz = M.north_lobe_normal(u, ym)
+        pr = (pr0 * (1.0 - s) + pr1 * s) * (0.94 + 0.06 * math.sin(math.pi * f))
+        prof = [
+            (-0.22, yb),
+            (pr * 0.96, yb),
+            (pr * 0.98, ya),
+            (-0.22, ya),
+        ]
+        rings.append([bm.verts.new(to_bl(x + nx * o, yv, z + nz * o)) for (o, yv) in prof])
+    for i in range(len(rings) - 1):
+        for j in range(4):
+            nj = (j + 1) % 4
+            bm.faces.new((rings[i][j], rings[i][nj], rings[i + 1][nj], rings[i + 1][j]))
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+
+
+# Adaptive curvature-dense u schedule (76 samples: silk-smooth on West/East noses & crisp S-kinks!)
 def make_u_samples():
     us = []
     for i in range(64):
         u = i / 64.0
         us.append(u)
-        # Double resolution at tight East prow (u<0.08 or u>0.92) & West curved nose (0.48..0.64)
         if u < 0.08 or u >= 0.92 or (0.48 <= u < 0.64):
             us.append((i + 0.5) / 64.0)
     us.sort()
@@ -85,39 +136,69 @@ def make_u_samples():
 
 
 U_SAMPLES = make_u_samples()
-n_u = len(U_SAMPLES)
-for lvl_idx, y in enumerate(M.NORTH_RIBBON_YS):
+
+for lvl_idx, y_base in enumerate(M.NORTH_RIBBON_YS):
+    u_join = M.south_east_join_u(lvl_idx) if lvl_idx <= 7 else None
+    u_list = sorted(set(U_SAMPLES + ([u_join] if u_join is not None else [])))
+    n_u = len(u_list)
     pts = []
     active = []
-    for u in U_SAMPLES:
+    is_cleft_cut = []
+    for u in u_list:
+        fh, pr, dy = M.louver_modulation("north", u, lvl_idx)
+        y = y_base + dy
         x, z = M.north_lobe_xy(u, y, 0.0)
         nx, nz = M.north_lobe_normal(u, y)
         ry = M.north_roof_y(x, z)
-        fh, pr = M.louver_modulation("north", u, lvl_idx)
-        ok = (y <= ry + 0.18)
-        # Recess softly along interior atrium cleft between lobes (y < 49m)
-        if y < 49.0 and 0.60 < u < 0.88:
-            cleft_s = M.smoothstep(0.60, 0.67, u) * (1.0 - M.smoothstep(0.81, 0.88, u))
-            pr = pr * (1.0 - 0.66 * cleft_s)
-            fh = fh * (1.0 - 0.50 * cleft_s)
+        # West cleft (11.jpg): wrap around West nose and tuck smoothly into West glass wall (u=0.625).
+        # East prow (16.jpg, 03.jpg, 04.jpg): for lvl_idx 0..7 (y <= 46.35m), omit the hidden South-overlap arc
+        # and start flush at EXACT u = u_join where South louver (lvl_idx + 1) joins vertex-for-vertex!
+        in_cleft = (u_join is not None and 0.625 < u < u_join - 1e-6)
+        ok = (y_base <= ry + 0.25) and (not in_cleft)
+        if y_base <= 44.2 and 0.578 <= u <= 0.625:
+            tuck = M.smoothstep(0.578, 0.625, u)
+            pr = pr * (1.0 - 0.82 * tuck)
+        # Above bridge roof (y > 46.5m), softly tuck inside South-roof intersection zone (u in 0.64..0.82)
+        if y_base > 46.5 and y_base < 51.5 and 0.64 < u < 0.82:
+            s_tuck = M.smoothstep(0.64, 0.69, u) * (1.0 - M.smoothstep(0.77, 0.82, u))
+            pr = pr * (1.0 - 0.42 * s_tuck)
         pts.append((x, z, nx, nz, y, fh, pr))
         active.append(ok)
+        is_cleft_cut.append(in_cleft)
 
     if all(active):
         add_closed_ribbon_ring(pts)
     elif any(active):
         first_false = active.index(False)
         run = []
+        run_idxs = []
         for step in range(n_u):
             idx = (first_false + step) % n_u
             if active[idx]:
                 run.append(pts[idx])
+                run_idxs.append(idx)
             else:
                 if len(run) >= 3:
-                    add_open_ribbon_arc(run)
+                    prev_i = (run_idxs[0] - 1) % n_u
+                    next_i = (run_idxs[-1] + 1) % n_u
+                    add_open_ribbon_arc(run, flush_start=is_cleft_cut[prev_i], flush_end=is_cleft_cut[next_i])
                 run = []
+                run_idxs = []
         if len(run) >= 3:
-            add_open_ribbon_arc(run)
+            prev_i = (run_idxs[0] - 1) % n_u
+            next_i = (run_idxs[-1] + 1) % n_u
+            add_open_ribbon_arc(run, flush_start=is_cleft_cut[prev_i], flush_end=is_cleft_cut[next_i])
+
+# Smooth continuous crown-sheet merges ONLY (removed the 3 sharp Z-kink cross-floor diagonal bars on North right per R3 09.jpg!)
+NORTH_MERGE_WEBS = [
+    (10, 11, 0.28, 0.40, True),  # Seamlessly bridges glazed top into white West crown sheet (09.jpg!)
+    (11, 12, 0.32, 0.44, True),  # Continuous West-shoulder white crown panel (09.jpg!)
+    (14, 15, 0.30, 0.44, True),  # Upper West-shoulder continuous white crown (09.jpg!)
+    (14, 15, 0.58, 0.70, True),  # Top-left South-side continuous white crown crest (leaving East prow crisp slits open in 08.jpg/04.jpg!)
+    (15, 16, 0.56, 0.72, True),  # Broad white crown cap crest (08.jpg top-right!)
+]
+for (lo, hi, u0, u1, sc) in NORTH_MERGE_WEBS:
+    add_merge_web(lo, hi, u0, u1, n_seg=7, solid_crown=sc)
 
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 mesh = bpy.data.meshes.new("JCITNorthLouvers")
@@ -138,5 +219,5 @@ write_mesh(
     obj.data,
     "jcitNorthLouvers",
     out_path,
-    "Original Blender 5.2.6 sculpted PolyU JCIT North High Lobe wave-varying white aluminum louver ribbons (17 bands, n_u=96).",
+    "Original Blender 5.2.6 sculpted PolyU JCIT North High Lobe organic S-kinked, merging white aluminum louvers & broad white-slit crown.",
 )

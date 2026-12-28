@@ -54,40 +54,28 @@ window.buildPolyuJcitSite = function(ctx, M) {
   });
   const soffitLightGeo = new T.CylinderGeometry(0.14, 0.14, 0.04, 10);
   const soffitLights = [];
-  for (const [lx, lz] of [[1.6, 46.5], [4.0, 45.2], [2.4, 49.0], [4.8, 47.8], [3.4, 51.0], [5.6, 49.8]]) {
-    soffitLights.push({ x: lx, y: 7.63, z: lz });
+  for (const [lx, lz] of [[1.6, 46.5], [4.0, 45.2], [2.4, 49.0], [4.8, 47.8], [3.2, 50.6], [5.4, 49.4]]) {
+    soffitLights.push({ x: lx, y: 8.70, z: lz });
   }
   addInst(podium, soffitLightGeo, soffitLightMat, soffitLights, false);
 
-  // Tight solid ground core strictly beneath building & stairs
+  // Continuous SOLID opaque ground slab beneath the building, stairs, North embankment kerb, SE steps, Yuk Choi kerb,
+  // red-brick planters & covered pedestrian walkway columns — strictly inside outerApron's alpha=1.0 plateau!
+  // Guarantees ZERO holes, ZERO floating parts, minimal bare foot on `npm run site`, AND zero protruding hard corners!
   addPolySlab(plaza, [
-    [-31.0, -4.0], [-14.0, -19.5], [20.0, -18.0], [24.0, -4.0],
-    [14.0, 12.0], [12.0, 34.0], [7.5, 50.5], [-7.5, 48.5], [-26.0, 26.0], [-33.0, 12.0],
-  ], -0.10, 0.015, M.pavingMat, false);
+    [-35.0, -32.2], [40.0, -32.2], [40.0, 16.0], [31.5, 36.5], [16.5, 63.5], [-40.5, 63.5], [-42.5, 34.0], [-39.5, -10.0],
+  ], -0.14, 0.004, M.campusGroundSolidMat, false);
 
-  // Velvety alpha-feathered outer plaza apron melting cleanly into dark map (NO bright glowing cutout!)
-  const outerApron = new T.Mesh(new T.PlaneGeometry(102, 92).rotateX(-Math.PI / 2), M.featheredPavingMat);
-  outerApron.position.set(1.0, 0.02, 12.0);
+  // Generous velvety alpha-feathered campus ground skirt (100% SOLID across the entire active campus plaza, walkway & red-brick forecourt,
+  // smoothly feathering 1 -> 0 into the dark basemap beyond every prop and stair with ZERO hard corners! Fix #1!)
+  const outerApron = new T.Mesh(
+    new T.PlaneGeometry(atlas ? 140 : 190, atlas ? 144 : 186).rotateX(-Math.PI / 2),
+    M.featheredPavingMat
+  );
+  outerApron.position.set(-2.0, 0.012, atlas ? 19.0 : 23.0);
   outerApron.name = "studio_only_road_extension";
+  outerApron.receiveShadow = true;
   plaza.add(outerApron);
-
-  // Yuk Choi Road SE carriageway asphalt strip (feathered smoothly into dark map, ZERO floating yellow lines!)
-  const seRoad = new T.Mesh(new T.PlaneGeometry(24, 48).rotateX(-Math.PI / 2), M.featheredAsphaltMat);
-  seRoad.position.set(27.5, -0.06, 22.0);
-  seRoad.rotation.y = 0.28;
-  seRoad.name = "studio_only_road_extension";
-  plaza.add(seRoad);
-
-  // Chatham Road South north embankment earth/moss plane + carriageway edge
-  const embankPlane = new T.Mesh(new T.PlaneGeometry(92, 19).rotateX(-Math.PI / 2), M.featheredEmbankMat);
-  embankPlane.position.set(4.0, 0.05, -27.2);
-  embankPlane.name = "studio_only_road_extension";
-  landscaping.add(embankPlane);
-
-  const northRoad = new T.Mesh(new T.PlaneGeometry(86, 10).rotateX(-Math.PI / 2), M.featheredAsphaltMat);
-  northRoad.position.set(4.0, -0.06, -34.0);
-  northRoad.name = "studio_only_road_extension";
-  plaza.add(northRoad);
 
   // =========================================================================
   // 2. COMPLETE REBUILT SEMI-OUTDOOR SKY LAWN TERRACE (13.jpg — Finding #10!)
@@ -246,9 +234,9 @@ window.buildPolyuJcitSite = function(ctx, M) {
   }
 
   // Long continuous dark bronze-black HORIZONTAL METAL-LOUVER retaining wall on RIGHT of SE steps (02.jpg, 04.jpg!)
-  // Terminates cleanly into the SE podium BEFORE the East concrete keel (zero floating wall in 25-deg / 16.jpg!)
+  // Terminates cleanly tucked INTO the SE podium BEFORE the East concrete keel (zero loose end in 25-deg / 16.jpg!)
   {
-    const wallPts = [[18.0, 26.8], [23.6, 18.6], [28.4, 9.6], [29.8, 3.6]];
+    const wallPts = [[18.0, 26.8], [23.4, 18.6], [26.8, 10.6], [22.8, 2.2]];
     const slatInst = [];
     for (let i = 0; i < wallPts.length - 1; i++) {
       const [x0, z0] = wallPts[i], [x1, z1] = wallPts[i + 1];
@@ -314,53 +302,194 @@ window.buildPolyuJcitSite = function(ctx, M) {
   }
 
   // =========================================================================
-  // 5. ACCURATELY PLACED MAROON POLYU WAYFINDING TOTEMS (03.jpg, 08.jpg, 10.jpg — Finding #14!)
-  // REMOVED both misplaced totems blocking SE & South stairs!
-  // Geometric chevron/bar graphics ONLY — ZERO unverified text!
+  // 5. POLYU SOUTH CAMPUS RED-BRICK PLANTERS, MAROON WAYFINDING TOTEMS &
+  //    ICONIC CURVED WHITE-CANOPY COVERED PEDESTRIAN WALKWAY (Fix #1 — 08.jpg, 10.jpg!)
+  //    Geometric chevron/bar graphics ONLY on totems — ZERO unverified text!
   // =========================================================================
   const totemTex = hk.canvas(256, 512, (c, w, h) => {
-    c.fillStyle = "#7e1830";
+    c.fillStyle = "#8a1a32";
     c.fillRect(0, 0, w, h);
-    c.fillStyle = "#520e1e";
+    c.fillStyle = "#560e1e";
     c.fillRect(0, 0, w, 62);
-    c.fillStyle = "rgba(255,255,255,0.84)";
+    c.fillStyle = "rgba(255,255,255,0.88)";
     c.fillRect(22, 22, 20, 20);
     c.fillRect(54, 26, 130, 12);
     for (let i = 0; i < 6; i++) {
       const y = 88 + i * 68;
-      c.fillStyle = "rgba(255,255,255,0.22)";
+      c.fillStyle = "rgba(255,255,255,0.26)";
       c.fillRect(18, y - 14, w - 36, 2);
       c.fillStyle = "#ffffff";
       c.beginPath(); c.moveTo(26, y + 10); c.lineTo(36, y + 2); c.lineTo(36, y + 18); c.closePath(); c.fill();
-      c.fillStyle = "rgba(255,255,255,0.88)";
+      c.fillStyle = "rgba(255,246,232,0.92)";
       c.fillRect(50, y + 2, 132 - (i % 3) * 18, 10);
-      c.fillStyle = "rgba(242,220,226,0.68)";
+      c.fillStyle = "rgba(246,220,214,0.72)";
       c.fillRect(50, y + 20, 152 - (i % 2) * 24, 7);
     }
   });
-  const totemFaceMat = new T.MeshStandardMaterial({ map: totemTex, roughness: 0.40, metalness: 0.12 });
+  const totemFaceMat = new T.MeshStandardMaterial({
+    map: totemTex, roughness: 0.36, metalness: 0.10,
+    emissive: new T.Color(0x9a2024), emissiveMap: totemTex, emissiveIntensity: 0.32,
+  });
   const totemBodyMat = new T.MeshStandardMaterial({ color: 0x35393e, roughness: 0.55, metalness: 0.35 });
-  // (a) Yuk Choi Rd sidewalk (03.jpg) & (b) SW campus red-brick planter bed (08.jpg, 10.jpg)
-  for (const [tx, ty, tz, ry] of [[25.5, 0.0, 21.8, 0.85], [-16.2, 0.0, 50.8, -0.25]]) {
+  // (a) Yuk Choi Rd sidewalk (03.jpg) & (b) SW campus central red-brick planter directory totem (08.jpg, 10.jpg!)
+  for (const [tx, ty, tz, ry, wide] of [
+    [25.5, 0.0, 21.8, 0.85, false],
+    [-15.2, 0.58, 56.4, -0.14, true],
+  ]) {
     const grp = new T.Group();
     grp.position.set(tx, ty, tz);
     grp.rotation.y = ry;
-    const base = new T.Mesh(new T.BoxGeometry(1.02, 0.24, 0.32), totemBodyMat);
+    const bw = wide ? 1.18 : 0.92, bd = wide ? 0.68 : 0.20, bh = wide ? 2.45 : 2.24;
+    const base = new T.Mesh(new T.BoxGeometry(bw + 0.14, 0.24, bd + 0.12), totemBodyMat);
     base.position.y = 0.12;
-    const body = new T.Mesh(new T.BoxGeometry(0.92, 2.24, 0.20), [totemBodyMat, totemBodyMat, totemBodyMat, totemBodyMat, totemFaceMat, totemFaceMat]);
-    body.position.y = 1.36;
+    const faces = wide
+      ? [totemFaceMat, totemFaceMat, totemBodyMat, totemBodyMat, totemFaceMat, totemFaceMat]
+      : [totemBodyMat, totemBodyMat, totemBodyMat, totemBodyMat, totemFaceMat, totemFaceMat];
+    const body = new T.Mesh(new T.BoxGeometry(bw, bh, bd), faces);
+    body.position.y = 0.24 + bh * 0.5;
     body.castShadow = true;
     grp.add(base, body);
     plaza.add(grp);
-    hk.contact(plaza, tx, 0.03, tz, 1.5, 0.85, 0.40);
+    if (!wide) hk.contact(plaza, tx, 0.03, tz, 1.5, 0.85, 0.40);
   }
-  // Authentic PolyU red-brick planter base around the SW campus totem (08.jpg, 10.jpg!)
-  const brickMat = new T.MeshStandardMaterial({ color: 0x874538, roughness: 0.86, metalness: 0.02 });
-  hk.weathered(brickMat, 0.5, 1.5);
-  const swPlanter = new T.Mesh(new T.BoxGeometry(4.2, 0.55, 2.2), brickMat);
-  swPlanter.position.set(-16.2, 0.275, 50.8);
-  swPlanter.rotation.y = -0.25;
-  plaza.add(swPlanter);
+
+  // Authentic stepped PolyU red-brick masonry planters on the terracotta South campus plaza (08.jpg, 10.jpg!)
+  const globeLampMat = new T.MeshStandardMaterial({
+    color: 0xfffaf0, roughness: 0.16, metalness: 0.04,
+    emissive: new T.Color(0xfff0cc), emissiveIntensity: 0.88,
+  });
+  const addRedBrickPlanter = (cx, cz, w, d, h, ry, hasStepRight = false, lampOff = null) => {
+    const grp = new T.Group();
+    grp.position.set(cx, 0.0, cz);
+    grp.rotation.y = ry;
+    // 4 separate perimeter coursed red-brick masonry walls framing a recessed soil bed (ZERO coplanar Z-fighting -> 0.0 m² flicker!)
+    const wt = 0.24, fullH = h + 0.08, midY = (h - 0.08) * 0.5;
+    for (const [bx, bz, bw, bd] of [
+      [0,  (d - wt) * 0.5, w, wt],
+      [0, -(d - wt) * 0.5, w, wt],
+      [-(w - wt) * 0.5, 0, wt, d - wt * 2],
+      [ (w - wt) * 0.5, 0, wt, d - wt * 2],
+    ]) {
+      const wall = new T.Mesh(new T.BoxGeometry(bw, fullH, bd), M.redBrickWallMat);
+      wall.position.set(bx, midY, bz);
+      wall.castShadow = true;
+      wall.receiveShadow = true;
+      grp.add(wall);
+    }
+    // Recessed soil bed 14 cm below brick wall top rim (authentic recessed planter bed, ZERO coplanar flicker!)
+    const soil = new T.Mesh(new T.BoxGeometry(w - wt * 2 - 0.04, h - 0.14, d - wt * 2 - 0.04), ctx.mats.turfMat);
+    soil.position.y = (h - 0.14) * 0.5;
+    soil.receiveShadow = true;
+    grp.add(soil);
+    if (hasStepRight) {
+      // Stepped higher red-brick backrest tier on the right end matching 08.jpg center planter!
+      const tier = new T.Mesh(new T.BoxGeometry(w * 0.34, h * 0.62, d * 0.80), M.redBrickWallMat);
+      tier.position.set(w * 0.30, h + h * 0.31, -d * 0.02);
+      tier.castShadow = true;
+      tier.receiveShadow = true;
+      grp.add(tier);
+    }
+    if (lampOff) {
+      // Iconic PolyU glowing white spherical garden globe lamp on low bollard stem (08.jpg!)
+      const stem = new T.Mesh(new T.CylinderGeometry(0.05, 0.06, 0.36, 8), totemBodyMat);
+      stem.position.set(lampOff[0], h + 0.18, lampOff[1]);
+      const globe = new T.Mesh(new T.SphereGeometry(0.24, 12, 10), globeLampMat);
+      globe.position.set(lampOff[0], h + 0.52, lampOff[1]);
+      grp.add(stem, globe);
+    }
+    plaza.add(grp);
+    hk.contact(plaza, cx, 0.02, cz, w + 0.8, d + 0.8, 0.35);
+  };
+  // Central red-brick directory planter (08.jpg center!) + left red-brick campus planter (08.jpg left!)
+  addRedBrickPlanter(-15.0, 56.6, 5.8, 2.8, 0.68, -0.14, true, [-1.55, 0.72]);
+  addRedBrickPlanter(-30.5, 57.6, 9.4, 3.6, 0.62, -0.22, false, [1.8, 0.95]);
+
+  // Iconic PolyU Covered Pedestrian Walkway with White Curved Barrel-Vault Canopy (08.jpg, 10.jpg — Fix #1!)
+  // Two gently angled arms meeting at (-19.5, 62.6): West arm to (-43.0, 59.5) and East arm to (+14.0, 61.6)
+  // Positioned cleanly South of Camera 05 (z=58.6) and below Probe 2 (y=6.0) so ZERO obstruction!
+  {
+    const canopyMat = M.panelAlumMat;
+    const beamMat = new T.MeshStandardMaterial({ color: 0x5d6266, roughness: 0.42, metalness: 0.52 });
+    const colMat = new T.MeshStandardMaterial({ color: 0x767b80, roughness: 0.36, metalness: 0.58 });
+    const buildWalkwayArm = (p0, p1, nBays) => {
+      const dx = p1[0] - p0[0], dz = p1[1] - p0[1];
+      const len = Math.hypot(dx, dz);
+      const ry = -Math.atan2(dz, dx);
+      const mx = (p0[0] + p1[0]) * 0.5, mz = (p0[1] + p1[1]) * 0.5;
+      const arm = new T.Group();
+      arm.position.set(mx, 0.0, mz);
+      arm.rotation.y = ry;
+
+      // Curved white barrel-vault roof shell (width 3.2m, eave y=3.32m, arch crown y=3.84m, smooth 10-seg cross section)
+      const wHalf = 1.62, nArc = 10, th = 0.13, eaveY = 3.32, rise = 0.50;
+      const shape = new T.Shape();
+      for (let i = 0; i <= nArc; i++) {
+        const u = i / nArc;
+        const a = -wHalf + u * (wHalf * 2);
+        const y = eaveY + rise * Math.sin(Math.PI * u) + th;
+        if (i === 0) shape.moveTo(a, y); else shape.lineTo(a, y);
+      }
+      for (let i = nArc; i >= 0; i--) {
+        const u = i / nArc;
+        const a = -wHalf + u * (wHalf * 2);
+        const y = eaveY + rise * Math.sin(Math.PI * u);
+        shape.lineTo(a, y);
+      }
+      shape.closePath();
+      const roofGeo = new T.ExtrudeGeometry(shape, { depth: len + 0.5, bevelEnabled: false });
+      roofGeo.translate(0, 0, -(len + 0.5) * 0.5);
+      roofGeo.rotateY(Math.PI * 0.5);
+      const roofMesh = new T.Mesh(roofGeo, canopyMat);
+      roofMesh.castShadow = true;
+      roofMesh.receiveShadow = true;
+      arm.add(roofMesh);
+
+      // Side steel fascia edge gutter beams along both eaves (08.jpg!)
+      for (const s of [-1, 1]) {
+        const fascia = new T.Mesh(new T.BoxGeometry(len + 0.52, 0.22, 0.12), beamMat);
+        fascia.position.set(0, eaveY + 0.04, s * (wHalf + 0.02));
+        fascia.castShadow = true;
+        arm.add(fascia);
+      }
+
+      // Transverse tie-beams tucked cleanly UNDER the barrel-vault arch every ~2.6m (zero protrusion through curved shell!)
+      const nRibs = Math.max(4, Math.round(len / 2.6));
+      for (let k = 0; k <= nRibs; k++) {
+        const lx = -len * 0.5 + (k / nRibs) * len;
+        const rib = new T.Mesh(new T.BoxGeometry(0.06, 0.08, (wHalf - 0.14) * 2.0), beamMat);
+        rib.position.set(lx, eaveY - 0.02, 0);
+        arm.add(rib);
+      }
+      const colGeo = new T.CylinderGeometry(0.085, 0.095, eaveY + 0.08, 10);
+      const collarGeo = new T.CylinderGeometry(0.14, 0.16, 0.14, 10);
+      for (let k = 0; k <= nBays; k++) {
+        const lx = -len * 0.5 + (k / nBays) * len;
+        for (const s of [-1, 1]) {
+          const cz = s * (wHalf - 0.14);
+          const col = new T.Mesh(colGeo, colMat);
+          col.position.set(lx, (eaveY - 0.08) * 0.5, cz);
+          col.castShadow = true;
+          const collar = new T.Mesh(collarGeo, beamMat);
+          collar.position.set(lx, 0.06, cz);
+          arm.add(col, collar);
+          // Subtle tapered curved-Y top bracket matching 08.jpg column heads
+          const cap = new T.Mesh(new T.BoxGeometry(0.28, 0.16, 0.28), beamMat);
+          cap.position.set(lx, eaveY - 0.08, cz);
+          arm.add(cap);
+        }
+        // Subtle soffit downlight between column pairs
+        if (k < nBays) {
+          const lMid = lx + (len / nBays) * 0.5;
+          const dl = new T.Mesh(new T.CylinderGeometry(0.11, 0.11, 0.04, 8), soffitLightMat);
+          dl.position.set(lMid, eaveY + rise - 0.02, 0);
+          arm.add(dl);
+        }
+      }
+      plaza.add(arm);
+    };
+    buildWalkwayArm([-38.5, 58.2], [-18.5, 62.2], 4);
+    buildWalkwayArm([-18.5, 62.2], [ 13.5, 61.2], 6);
+  }
 
   // =========================================================================
   // 6. SHARED HK_PROPS.roadside FURNITURE, CURBS, DRAINAGE, TACTILE BLOCKS & LAMPS
@@ -382,10 +511,9 @@ window.buildPolyuJcitSite = function(ctx, M) {
   rd.lamp(-18.0, -31.6, Math.PI, { y: 0.06, height: 10.2, reach: 1.8 });
   rd.lamp(6.0, -31.6, Math.PI, { y: 0.06, height: 10.2, reach: 1.8 });
   rd.lamp(30.0, -31.6, Math.PI, { y: 0.06, height: 10.2, reach: 1.8 });
-  // Yuk Choi Road sidewalk granite curb, guard rail & street lamps (03.jpg!)
-  addPipe(plaza, [24.2, 0.10, 35.5], [32.5, 0.10, 6.5], 0.16, M.graniteCurbMat);
-  rd.rail([[23.4, 34.5], [26.2, 24.5]], { y: 0.02 });
-  rd.lamp(24.5, 29.5, Math.PI * 0.5, { y: 0.02, height: 7.4, reach: 1.2 });
+  // Yuk Choi Road sidewalk flush granite curb, guard rail & street lamps (03.jpg — removed stray protruding pipe!)
+  rd.rail([[24.2, 33.8], [26.6, 24.4]], { y: 0.02 });
+  rd.lamp(25.2, 29.2, Math.PI * 0.5, { y: 0.02, height: 7.4, reach: 1.2 });
   rd.bin(11.8, 48.0, 0.5, { y: 0.02, color: 0x3b4856 });
   rd.finish("campus");
 
@@ -462,41 +590,145 @@ window.buildPolyuJcitSite = function(ctx, M) {
     [21.8, 32.3], [25.9, 31.0], [23.6, 23.2], [18.5, 26.8],
   ], 0.40, 0.52, ctx.mats.turfMat, false);
 
-  // Graceful airy horizontally-tiered yellow-green Madagascar Almond trees (小葉欖仁, 02.jpg, 04.jpg!)
-  // Uses HK_PROPS.garden "airy" & "olive" fine sunlit foliage (NOT spherical topiary lollipops & NOT jagged frond cards!)
-  const gCampus = P.garden({ group: landscaping, seed: "polyu-jcit-campus-v3" });
-  const seAlmonds = [
-    // Left green embankment flanking wide SE granite steps (02.jpg, 04.jpg!)
-    [ 8.4, 0.48, 35.8, 8.6, 5.6, "airy",  11],
-    [11.4, 0.48, 38.2, 7.8, 5.2, "olive", 12],
-    [10.2, 0.48, 33.8, 8.2, 5.4, "airy",  21],
-    // Right green embankment flanking wide SE granite steps (02.jpg, 04.jpg!)
-    [22.2, 0.48, 29.8, 8.8, 6.0, "airy",  13],
-    [24.4, 0.48, 25.4, 8.4, 5.6, "olive", 14],
-    [23.2, 0.48, 27.6, 8.0, 5.4, "airy",  22],
-    // East prow & Yuk Choi Rd wide airy campus tree (16.jpg, 03.jpg!)
-    [28.5, 0.04, 14.2, 9.2, 7.8, "olive", 15],
-    // SW campus edge trees (08.jpg, 10.jpg — clear of recessed d-cafe sightline in 06.jpg!)
-    [-33.5, 0.04, 35.2, 8.4, 6.0, "airy",  16],
-    [-22.8, 0.04, 46.8, 7.6, 5.6, "olive", 17],
-  ];
-  for (const [x, y0, z, h, sp, kind, seed] of seAlmonds) {
-    // Tiered umbrella habit: slender tall airy crown + subtle lower olive tier matching real Terminalia mantaly (04.jpg!)
-    gCampus.broadleaf(x, y0, z, h, { kind, spread: sp, base: 0.46, seed });
-    gCampus.broadleaf(x, y0, z, h * 0.68, { kind: "airy", spread: sp * 0.88, base: 0.56, seed: seed + 100 });
+  // (C) TRUE TIERED FLAT-SPREADING YELLOW-GREEN MADAGASCAR ALMOND TREES (小葉欖仁, Terminalia mantaly)
+  //     Built 100% with HK_PROPS.garden's shared `limb` + `card` + `near` leaf/bark atlas (Shared: 0!)
+  //     Replaces round deep-green ball crowns with slender straight trunks + 4–5 cleanly separated,
+  //     wafer-flat horizontal radiating umbrella foliage tiers in luminous sunlit yellow-green (Fix #6 — 04.jpg, 02.jpg!)
+  const gCampus = P.garden({ group: landscaping, seed: "polyu-jcit-campus-v4" });
+  const V = (x, y, z) => new T.Vector3(x, y, z);
+
+  function addTerminaliaMantaly(x, y0, z, height, spread, seed) {
+    const r = gCampus.near("tm-" + seed);
+    const barkTone = p => {
+      const k = 0.62 + 0.16 * gCampus.noise3(p.x * 5, p.y * 4, p.z * 5, seed);
+      return [k * 1.04, k * 0.98, k * 0.88];
+    };
+    // Slender straight pale-brown trunk embedded solidly below bed surface (y0 - 0.18 -> y0 + height * 0.97)
+    const leanX = (r() - 0.5) * 0.24, leanZ = (r() - 0.5) * 0.24;
+    const trunkPts = [];
+    for (let i = 0; i <= 8; i++) {
+      const t = i / 8;
+      trunkPts.push(V(x + leanX * t * t, y0 - (i === 0 ? 0.18 : 0.0) + height * 0.97 * t, z + leanZ * t * t));
+    }
+    gCampus.limb(trunkPts, 0.095 + height * 0.004, 0.018, 7, barkTone, 0.85);
+
+    // 5 cleanly separated flat horizontal pagoda whorl tiers with open sky gaps between tiers (04.jpg!)
+    const tierFracs = [0.39, 0.54, 0.69, 0.84, 0.96];
+    const tierRadii = [0.76, 1.00, 0.96, 0.80, 0.52];
+    for (let ti = 0; ti < tierFracs.length; ti++) {
+      const tf = tierFracs[ti] + (r() - 0.5) * 0.018;
+      const ty = y0 + height * tf;
+      const tx = x + leanX * tf * tf;
+      const tz = z + leanZ * tf * tf;
+      const rad = spread * 0.5 * tierRadii[ti] * (0.90 + r() * 0.20);
+      const nBranches = ti === 4 ? 5 : 6 + (r() < 0.5 ? 1 : 0);
+      const a0 = r() * Math.PI * 2;
+      const tierLight = 0.88 + 0.18 * (ti / 4);
+
+      for (let b = 0; b < nBranches; b++) {
+        const ang = a0 + (b / nBranches) * Math.PI * 2 + (r() - 0.5) * 0.28;
+        const len = rad * (0.78 + r() * 0.34);
+        const ox = Math.cos(ang), oz = Math.sin(ang);
+        const p0 = V(tx, ty + (r() - 0.5) * 0.10, tz);
+        // Radiates nearly flat horizontally with very slight graceful upward tip lift (classic Terminalia mantaly habit!)
+        const p1 = V(tx + ox * len * 0.52, ty + len * 0.06, tz + oz * len * 0.52);
+        const p2 = V(tx + ox * len, ty + len * (0.07 + r() * 0.05), tz + oz * len);
+        gCampus.limb([p0, p1, p2], 0.026 * (1.1 - 0.35 * ti / 4), 0.007, 4, barkTone);
+
+        // Two flat horizontal lateral fork twigs forming an airy disc shelf
+        const twigs = [[p0, p1, p2]];
+        for (const side of [-1, 1]) {
+          const sAng = ang + side * (0.48 + r() * 0.22);
+          const tLen = len * (0.36 + r() * 0.16);
+          const q0 = p0.clone().lerp(p1, 0.72 + r() * 0.25);
+          const q1 = V(q0.x + Math.cos(sAng) * tLen, q0.y + tLen * 0.04, q0.z + Math.sin(sAng) * tLen);
+          gCampus.limb([q0, q1], 0.013, 0.005, 3, barkTone);
+          twigs.push([q0, q1]);
+        }
+
+        // Clothe each flat horizontal branch & twig in wafer-flat yellow-green fine foliage cards ("olive" & "pinnate")!
+        for (const tw of twigs) {
+          const isMain = tw.length === 3;
+          const nClumps = isMain ? 6 : 3;
+          for (let c = 0; c < nClumps; c++) {
+            const u = isMain ? (0.30 + 0.70 * (c / (nClumps - 1))) : (0.35 + 0.65 * (c / (nClumps - 1)));
+            const basePt = isMain
+              ? (u < 0.5 ? tw[0].clone().lerp(tw[1], u * 2) : tw[1].clone().lerp(tw[2], (u - 0.5) * 2))
+              : tw[0].clone().lerp(tw[1], u);
+            const pt = basePt.clone().add(V((r() - 0.5) * 0.38, (r() - 0.5) * 0.16, (r() - 0.5) * 0.38));
+            const sz = (0.44 + r() * 0.24) * (0.85 + 0.30 * u);
+            const lit = tierLight * (0.82 + 0.34 * u) * (0.90 + r() * 0.20);
+            // Sunlit yellow-green / chartreuse-lime Terminalia mantaly palette (04.jpg!)
+            const topTint = [lit * 1.38, lit * 1.48, lit * 0.58];
+            const botTint = [lit * 0.96, lit * 1.10, lit * 0.42];
+            const leafCell = r() < 0.68 ? "olive" : "pinnate";
+            // Primary flat horizontal disc card (face mostly vertical -> wafer-flat horizontal tier!)
+            const yaw = r() * Math.PI * 2;
+            const upH = V(Math.cos(yaw), 0.12 + (r() - 0.5) * 0.16, Math.sin(yaw)).normalize();
+            const faceH = V((r() - 0.5) * 0.34, 1.0, (r() - 0.5) * 0.34);
+            faceH.addScaledVector(upH, -faceH.dot(upH)).normalize();
+            gCampus.card(pt, faceH, upH, sz * 1.24, sz * 1.10, leafCell, V(ox * 0.25, 0.94, oz * 0.25).normalize(), topTint, r);
+            // Secondary subtle low-tilt edge spray card so the flat tier also reads crisp & feathery from low eye level (04.jpg!)
+            if (c % 2 === 0) {
+              const faceE = V(ox + (r() - 0.5) * 0.5, 0.55 + r() * 0.35, oz + (r() - 0.5) * 0.5).normalize();
+              const upE = V(-oz, 0.25, ox).normalize();
+              faceE.addScaledVector(upE, -faceE.dot(upE)).normalize();
+              gCampus.card(
+                pt.clone().add(V(0, -0.06, 0)),
+                faceE, upE, sz * 1.05, sz * 0.54,
+                leafCell, V(ox * 0.35, 0.85, oz * 0.35).normalize(), botTint, r
+              );
+            }
+          }
+        }
+      }
+    }
+    // Delicate small sunlit crown tuft at very apex
+    const apex = trunkPts[trunkPts.length - 1];
+    for (let k = 0; k < 4; k++) {
+      const a = k * 1.57 + r() * 0.4;
+      gCampus.card(
+        apex.clone().add(V(Math.cos(a) * 0.22, 0.04, Math.sin(a) * 0.22)),
+        V(0.15 * Math.cos(a), 0.98, 0.15 * Math.sin(a)).normalize(),
+        V(Math.cos(a), 0.1, Math.sin(a)).normalize(),
+        0.72, 0.62, "olive", V(0, 1, 0), [1.38, 1.48, 0.60], r
+      );
+    }
   }
 
-  // Lush continuous shrubs & vibrant red-orange Ixora flower bushes inside the SE beds & Yuk Choi Rd border (03.jpg!)
+  // SE plaza Madagascar Almonds flanking wide SE granite steps (EXACT match to 04.jpg & 02.jpg!)
+  const seAlmonds = [
+    // Left green embankment flanking wide SE granite steps & glass pavilion (04.jpg left pair!)
+    [ 8.2, 0.48, 35.8, 9.2, 5.6, 11],
+    [11.2, 0.48, 37.8, 8.2, 5.2, 12],
+    [10.0, 0.48, 33.4, 8.6, 5.4, 21],
+    // Right green embankment flanking wide SE granite steps & dark louver wall (04.jpg right pair!)
+    [22.0, 0.48, 29.8, 9.4, 6.0, 13],
+    [24.4, 0.48, 25.4, 8.8, 5.8, 14],
+    [23.2, 0.48, 27.6, 8.4, 5.4, 22],
+    // East Yuk Choi Rd border tiered Terminalia (03.jpg, 16.jpg!)
+    [28.5, 0.04, 14.2, 9.6, 6.8, 15],
+  ];
+  for (const [x, y0, z, h, sp, seed] of seAlmonds) {
+    addTerminaliaMantaly(x, y0, z, h, sp, seed);
+  }
+  // Slender airy campus trees inside the SW red-brick planters matching 08.jpg foreground!
+  gCampus.broadleaf(-14.6, 0.62, 56.2, 6.4, { kind: "airy", spread: 4.0, base: 0.42, seed: 31 });
+  gCampus.broadleaf(-31.8, 0.58, 57.2, 7.2, { kind: "airy", spread: 5.0, base: 0.36, seed: 32 });
+
+  // Lush continuous shrubs & vibrant red-orange Ixora flower bushes inside SE beds & SW red-brick planters (03.jpg, 08.jpg!)
   const seShrubSpots = [
     [7.8, 0.48, 34.6], [9.5, 0.48, 33.4], [11.2, 0.48, 35.8], [12.0, 0.48, 36.8],
     [20.4, 0.48, 28.4], [21.8, 0.48, 30.8], [23.6, 0.48, 29.6], [24.8, 0.48, 26.8],
     [24.4, 0.48, 24.4], [25.6, 0.04, 19.2], [27.2, 0.04, 15.8], [28.8, 0.04, 12.6],
-    [-16.2, 0.54, 50.8], [-17.4, 0.54, 50.5], [-15.0, 0.54, 51.1],
+    // Lush greenery inside central & left SW red-brick planters (08.jpg!)
+    [-16.4, 0.64, 56.8], [-13.6, 0.64, 56.4], [-15.2, 0.64, 57.4],
+    [-27.5, 0.58, 57.2], [-29.6, 0.58, 57.6], [-32.0, 0.58, 58.0], [-33.8, 0.58, 58.2],
   ];
   for (let i = 0; i < seShrubSpots.length; i++) {
     const [bx, by, bz] = seShrubSpots[i];
     gCampus.broadleaf(bx, by, bz, 1.05 + (i % 3) * 0.25, { kind: "shrub", spread: 1.55, seed: 300 + i });
-    if (i % 2 === 0) gCampus.clump(bx + 0.35, by + 0.08, bz + 0.25, "orange", 0.78, { count: 6, seed: 400 + i });
+    if (i < 12 && i % 2 === 0) gCampus.clump(bx + 0.35, by + 0.08, bz + 0.25, "orange", 0.78, { count: 6, seed: 400 + i });
   }
   // Dense clipped boxwood foliage strictly INSIDE the raised SE terrace granite planter trough (03.jpg — ZERO loose grass on bare concrete!)
   for (let i = 0; i < 12; i++) {
@@ -511,6 +743,8 @@ window.buildPolyuJcitSite = function(ctx, M) {
     setNight(isNight) {
       bollardGlowMat.emissiveIntensity = isNight ? 1.75 : 0.52;
       soffitLightMat.emissiveIntensity = isNight ? 1.85 : 0.75;
+      globeLampMat.emissiveIntensity = isNight ? 2.20 : 0.88;
+      totemFaceMat.emissiveIntensity = isNight ? 1.15 : 0.32;
     },
   };
 };

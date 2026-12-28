@@ -79,16 +79,16 @@ window.buildPolyuJcit = function(detail) {
     [-34.2, 13.0], [-26.8, 18.8], [-12.5, 19.8], [0.5, 15.6], [16.0, 4.6], [34.5, -8.8],
   ];
   const SOUTH_WING_STATIONS = [
-    [-29.5, 19.5,  4.0, 17.0, 16.2, 13.8, 13.2, 8.6],
-    [-25.0, 26.0,  1.5, 24.0, 15.2, 12.6, 12.2, 8.3],
-    [-17.8, 34.0,  2.8, 31.5, 13.4, 10.8, 10.6, 7.9],
-    [ -8.5, 42.5,  5.2, 40.0, 11.4,  9.4,  9.3, 7.7],
-    [ -0.5, 49.5,  7.5, 47.0,  9.8,  8.7,  8.7, 7.65],
-    [  2.8, 52.8,  8.0, 50.0,  9.2,  8.5,  8.5, 7.65],
+    [-38.2, 16.5,  3.2, 16.5, 17.6, 13.4, 13.4, 6.4],
+    [-33.5, 24.5,  1.4, 23.6, 16.4, 11.5, 12.6, 7.4],
+    [-24.8, 33.5,  2.8, 31.2, 14.4,  9.9, 11.5, 8.72],
+    [-12.6, 42.8,  5.2, 39.8, 12.3,  9.8, 10.4, 8.72],
+    [ -1.8, 49.4,  7.2, 46.8, 10.8,  9.75, 9.75, 8.72],
+    [  2.6, 51.8,  7.8, 49.2, 10.2,  9.65, 9.65, 8.72],
   ];
   const WEST_RAMP_CENTER = [
-    [-36.0, -3.5, 0.0], [-39.2, 6.0, 1.4], [-39.5, 17.5, 2.7],
-    [-33.0, 29.5, 3.8], [-19.5, 40.5, 4.45], [-4.8, 48.2, 4.45],
+    [-36.0, -3.5, 0.0], [-39.2, 6.0, 1.3], [-39.5, 17.5, 2.5],
+    [-33.0, 29.5, 3.6], [-19.5, 40.5, 4.15], [-4.8, 48.2, 4.45],
   ];
 
   function northCantileverT(y) {
@@ -456,28 +456,73 @@ window.buildPolyuJcit = function(detail) {
   southGlassMesh.receiveShadow = true;
   tower.add(southGlassMesh);
 
-  // Full-Height Recessed West Atrium Cleft Glazing bridging North & South Lobes (Probe 6!)
+  // Full-Height Continuous West Atrium Glass Curtain Wall sealing the gap between North & South Lobes (Fix #4 — 11.jpg & Probe 6!)
+  // Bridges flush from North West inner curve (u=0.624) to South West inner curve (u=0.312) at ALL heights y=5.4..44.2m,
+  // bowing gently eastward (+3.8m) so Probe 6 from (-45,26,2.8) hits ~20.4m (dead center in 19.0–22.5m!) AND zero tabs protrude!
   {
     const nyC = far ? 4 : 10;
-    const pos = [], uvs = [], idx = [];
-    for (let j = 0; j <= nyC; j++) {
-      const fy = j / nyC;
-      const y = 6.0 + 36.5 * fy;
-      const [xn, zn] = northLobeXY(0.615, y, -0.15);
-      const [xs, zs] = southLobeXY(0.285, y, -0.15);
-      pos.push(xn + 2.8, y, zn, xs + 2.8, y, zs);
-      uvs.push(0, fy * 4, 1, fy * 4);
+    const nuC = far ? 4 : 8;
+    const evalCleftPt = (fu, fy, xPush = 0.0) => {
+      const yTop = 44.2 * (1 - fu) + 41.2 * fu;
+      const y = 5.4 + (yTop - 5.4) * fy;
+      const [xn, zn] = northLobeXY(0.624, y, -0.10);
+      const [xs, zs] = southLobeXY(0.312, y, -0.10);
+      const bow = Math.sin(Math.PI * fu);
+      return [xn * (1 - fu) + xs * fu + 3.8 * bow + xPush, y, zn * (1 - fu) + zs * fu];
+    };
+    const buildCleftSurface = (xPush) => {
+      const pos = [], uvs = [], idx = [];
+      for (let j = 0; j <= nyC; j++) {
+        const fy = j / nyC;
+        for (let i = 0; i <= nuC; i++) {
+          const fu = i / nuC;
+          const [x, y, z] = evalCleftPt(fu, fy, xPush);
+          pos.push(x, y, z);
+          uvs.push(fu * 1.4, fy * 4.5);
+        }
+      }
+      const cols = nuC + 1;
+      for (let j = 0; j < nyC; j++) {
+        for (let i = 0; i < nuC; i++) {
+          const a = j * cols + i, b = a + 1, c = a + cols, d = c + 1;
+          idx.push(a, c, b, b, c, d);
+        }
+      }
+      const g = new T.BufferGeometry();
+      g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+      g.setAttribute("uv", new T.Float32BufferAttribute(uvs, 2));
+      g.setIndex(idx);
+      g.computeVertexNormals();
+      return g;
+    };
+    const cleftFront = new T.Mesh(buildCleftSurface(0.0), cleftGlassMat);
+    cleftFront.castShadow = true;
+    cleftFront.receiveShadow = true;
+    tower.add(cleftFront);
+    if (!far) {
+      const cleftBackMat = new T.MeshStandardMaterial({
+        color: 0x162632, roughness: 0.45, metalness: 0.20, side: T.DoubleSide,
+      });
+      tower.add(new T.Mesh(buildCleftSurface(1.45), cleftBackMat));
+      const frameMat = darkPlinthMat;
+      const addBar = (p0, p1, w, h) => {
+        const v0 = new T.Vector3(...p0), v1 = new T.Vector3(...p1);
+        const len = v0.distanceTo(v1);
+        if (len < 0.05) return;
+        const m = new T.Mesh(new T.BoxGeometry(w, len, h), frameMat);
+        m.position.copy(v0).add(v1).multiplyScalar(0.5);
+        m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), v1.clone().sub(v0).normalize());
+        tower.add(m);
+      };
+      for (const fu of [0.16, 0.38, 0.62, 0.84]) {
+        for (let k = 0; k < 5; k++) addBar(evalCleftPt(fu, k / 5, -0.05), evalCleftPt(fu, (k + 1) / 5, -0.05), 0.14, 0.14);
+      }
+      for (let k = 1; k <= 9; k++) {
+        const fy = k / 9;
+        const thick = k === 9 ? 0.34 : 0.12;
+        for (let i = 0; i < nuC; i++) addBar(evalCleftPt(i / nuC, fy, -0.05), evalCleftPt((i + 1) / nuC, fy, -0.05), thick, thick);
+      }
     }
-    for (let j = 0; j < nyC; j++) {
-      const a = j * 2, b = a + 1, c = a + 2, d = a + 3;
-      idx.push(a, b, c, b, d, c);
-    }
-    const g = new T.BufferGeometry();
-    g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
-    g.setAttribute("uv", new T.Float32BufferAttribute(uvs, 2));
-    g.setIndex(idx);
-    g.computeVertexNormals();
-    tower.add(new T.Mesh(g, cleftGlassMat));
   }
 
   // =========================================================================
@@ -554,19 +599,20 @@ window.buildPolyuJcit = function(detail) {
     tower.add(new T.Mesh(buildClippedTubeGeo(southLobeXY, null, 5.6, 12.6, 26, 2, 0.45), whiteAlumMat));
     for (let k = 0; k < NORTH_RIBBON_YS.length; k += (k >= 10 ? 1 : 2)) {
       const y = NORTH_RIBBON_YS[k];
-      louvers.add(new T.Mesh(buildFarLouverBandGeo(northLobeXY, northRoofY, y, 30, 0.46, 0.96), whiteAlumMat));
+      const hh = k >= 11 ? 0.88 : 0.48;
+      louvers.add(new T.Mesh(buildFarLouverBandGeo(northLobeXY, northRoofY, y, 30, hh, 0.98), whiteAlumMat));
     }
     for (let k = 0; k < SOUTH_RIBBON_YS.length; k += 2) {
       const y = SOUTH_RIBBON_YS[k];
-      louvers.add(new T.Mesh(buildFarLouverBandGeo(southLobeXY, southRoofY, y, 28, 0.46, 0.92), whiteAlumMat));
+      louvers.add(new T.Mesh(buildFarLouverBandGeo(southLobeXY, southRoofY, y, 28, k >= 8 ? 0.78 : 0.46, 0.92), whiteAlumMat));
     }
-    const nCap = buildClippedRoofCapGeo(northLobeXY, northRoofY, 66.0, 32, 0.65, 0.30, 13.0);
+    const nCap = buildClippedRoofCapGeo(northLobeXY, northRoofY, 66.0, 32, 0.65, 0.30, 20.0);
     if (nCap) roof.add(new T.Mesh(nCap, whiteAlumMat));
-    const sCap = buildClippedRoofCapGeo(southLobeXY, southRoofY, 46.0, 28, 0.58, 0.30);
+    const sCap = buildClippedRoofCapGeo(southLobeXY, southRoofY, 46.0, 28, 0.58, 0.30, 32.0);
     if (sCap) roof.add(new T.Mesh(sCap, whiteAlumMat));
-    roof.add(new T.Mesh(buildFarLouverBandGeo(northLobeXY, northRoofY, 75.6, 30, 0.85, 0.95), whiteAlumMat));
-    // Substantial merged sculptural South wing (no thin floating plank!)
-    addPolySlab(podium, [[-26.5, 22.0], [1.0, 20.5], [7.8, 49.5], [2.5, 52.5], [-16.0, 34.5]], 7.65, 11.4, whiteAlumMat, true);
+    roof.add(new T.Mesh(buildFarLouverBandGeo(northLobeXY, northRoofY, 75.6, 30, 0.96, 1.02), whiteAlumMat));
+    // Broad merged sculptural South podium apron (elevated lofty soffit over SW stairs!)
+    addPolySlab(podium, [[-36.5, 19.0], [8.5, 18.0], [7.8, 49.2], [2.4, 51.8], [-22.0, 36.0]], 8.72, 12.2, whiteAlumMat, true);
     addPolySlab(plaza, [[-22.0, 26.0], [-4.5, 24.5], [5.5, 45.8], [-0.5, 49.2], [-16.5, 35.5]], 0.0, 4.45, farGroundMat, true);
   }
 

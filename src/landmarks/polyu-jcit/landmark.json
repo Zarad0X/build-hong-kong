@@ -27,7 +27,7 @@
     ["Zaha Hadid Architects 官方項目頁", "https://www.zaha-hadid.com/architecture/jockey-club-innovation-tower/"],
     ["地圖輪廓", "https://www.openstreetmap.org/way/232267287"]
   ],
-  "props": ["tree", "garden", "street", "roadside"],
+  "props": ["tree", "garden", "street", "roadside", "weather"],
   "views": [
     ["prow", "東端懸挑船首"],
     ["north", "漆咸道北立面"],

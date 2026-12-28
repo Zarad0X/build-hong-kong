@@ -1,11 +1,10 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/polyu-jcit/concrete_keel.py -- src/landmarks/polyu-jcit/close/concrete-keel.js
 Sculpted raw board-formed architectural concrete substructure of PolyU JCIT:
 1. Dramatic ~40-deg outward-cantilevering East ship's keel wall supporting the North High Lobe (y=0..14.1m, 16.jpg!).
-2. Sculpted fair-faced concrete South Lobe podium base (recessed cleanly under d-cafe & South wing, 06.jpg)
-   plus solid fair-faced concrete West atrium ground wall (eliminating dead-black base blocks!).
+2. Sculpted fair-faced concrete South Lobe podium base (lowered cleanly on SW to y=4.4m behind the broad white
+   South podium apron per Fix #5 / 08.jpg, recessed under d-cafe per 06.jpg, tucked behind East keel per 16.jpg!).
 3. Angled sloped concrete cheek wall flanking the main South granite entry steps (05.jpg!).
-4. Trimmed West Zaha Hadid folded concrete pedestrian ramp cleanly meeting ground grade within the site lot
-   (ZERO hanging cliff or protruding ramp tongue in map-top.png / view-cleft.png!).
+4. Trimmed West Zaha Hadid folded concrete pedestrian ramp cleanly meeting ground grade within the site lot.
 Exports window.jcitConcreteKeel(T) in Three.js local metres.
 """
 import sys
@@ -48,9 +47,6 @@ def add_closed_loft(rings_y):
             bm.faces.new((ring_v[ni], ring_v[i], vc) if flip else (ring_v[i], ring_v[ni], vc))
 
 
-# =============================================================================
-# 1. NORTH LOBE DRAMATIC ~40-DEG CANTED RAW CONCRETE SHIP'S KEEL (y = 0.0 .. 14.1m, 16.jpg!)
-# =============================================================================
 def build_north_concrete_keel():
     n_u = 64
     fs = [0.0, 0.25, 0.55, 0.82, 1.0]
@@ -68,11 +64,6 @@ def build_north_concrete_keel():
     add_closed_loft(rings)
 
 
-# =============================================================================
-# 2. SOUTH LOBE FAIR-FACED CONCRETE PODIUM BASE (y = 0.0 .. 6.2m, 06.jpg!)
-# Recessed slightly beneath the white glacier skirt & glazed d-cafe overhang,
-# and wrapping cleanly around the West atrium base (ZERO dead-black blocks!).
-# =============================================================================
 def build_south_concrete_base():
     n_u = 56
     fs = [0.0, 0.5, 1.0]
@@ -81,11 +72,11 @@ def build_south_concrete_base():
         ring = []
         for i in range(n_u):
             u = i / n_u
-            # Inset along SE cafe zone (u in 0.64..0.88) so the recessed glazed d-cafe sits cleanly in front of it!
-            cafe_in = M.smoothstep(0.62, 0.70, u) * (1.0 - M.smoothstep(0.84, 0.92, u))
-            # Pull East end strictly BEHIND the 40-deg North concrete ship's keel so ZERO extra wall pokes out in 16.jpg / 25-deg!
+            cafe_in = M.smoothstep(0.64, 0.72, u) * (1.0 - M.smoothstep(0.84, 0.92, u))
+            sw_low = M.smoothstep(0.36, 0.44, u) * (1.0 - M.smoothstep(0.60, 0.68, u))
             east_tuck = max(1.0 - M.smoothstep(0.0, 0.16, u), M.smoothstep(0.84, 1.0, u))
-            y_hi = 6.15 - 0.65 * cafe_in
+            # Lowered to ~4.4m on SW face so the broad white sculptural South apron dominates (Fix #5 / 08.jpg!)
+            y_hi = 5.6 - 1.15 * sw_low - 0.55 * cafe_in
             y = y_hi * f
             out = -0.50 - 2.4 * cafe_in
             x, z = M.south_lobe_xy(u, y, out)
@@ -96,9 +87,6 @@ def build_south_concrete_base():
     add_closed_loft(rings)
 
 
-# =============================================================================
-# 3. ANGLED SCULPTED CONCRETE CHEEK WALL AT MAIN SOUTH STEPS & PODIUM RETAINING WALLS (05.jpg, 06.jpg!)
-# =============================================================================
 def add_sloped_wall(pts_bot, pts_top):
     vb = [bm.verts.new(to_bl(*p)) for p in pts_bot]
     vt = [bm.verts.new(to_bl(*p)) for p in pts_top]
@@ -112,31 +100,27 @@ def add_sloped_wall(pts_bot, pts_top):
 
 def build_entrance_cheek_walls():
     # Iconic sloped weathered concrete cheek wall directly left of main South granite steps (05.jpg!)
-    # Sweeps cleanly along the left side of the stair run with a smooth slanted outer plane!
     add_sloped_wall(
         [(-5.6, 0.0, 50.2), (1.8, 0.0, 55.5), (3.1, 0.0, 54.4), (-3.2, 0.0, 48.6)],
         [(-5.0, 5.2, 49.8), (1.4, 0.95, 54.9), (2.6, 0.95, 53.9), (-2.8, 5.2, 48.8)],
     )
-    # Fair-faced concrete retaining podium base underneath recessed d-cafe & South wing (06.jpg!)
+    # Fair-faced concrete retaining podium base underneath the broad white South apron (trimmed to 4.15m per Fix #5 / 08.jpg!)
     add_sloped_wall(
-        [(-23.5, 0.0, 27.2), (-5.2, 0.0, 48.6), (-3.0, 0.0, 47.2), (-20.8, 0.0, 25.8)],
-        [(-22.8, 4.9, 27.0), (-5.0, 4.9, 48.3), (-3.2, 4.9, 47.0), (-20.2, 4.9, 26.0)],
+        [(-24.0, 0.0, 27.2), (-5.2, 0.0, 48.6), (-3.0, 0.0, 47.2), (-20.8, 0.0, 25.8)],
+        [(-23.4, 4.15, 27.0), (-5.0, 4.35, 48.3), (-3.2, 4.35, 47.0), (-20.2, 4.15, 26.0)],
     )
     # Fair-faced concrete podium base wall beneath East side of South wing & d-cafe (06.jpg!)
     add_sloped_wall(
         [(-18.5, 0.0, 24.5), (-4.0, 0.0, 24.2), (5.0, 0.0, 44.2), (3.2, 0.0, 45.2), (-5.5, 0.0, 26.2), (-18.5, 0.0, 26.5)],
-        [(-18.5, 5.1, 24.5), (-4.0, 5.1, 24.2), (4.8, 5.1, 44.0), (3.2, 5.1, 44.8), (-5.4, 5.1, 26.0), (-18.5, 5.1, 26.2)],
+        [(-18.5, 4.7, 24.5), (-4.0, 4.7, 24.2), (4.8, 4.7, 44.0), (3.2, 4.7, 44.8), (-5.4, 4.7, 26.0), (-18.5, 4.7, 26.2)],
     )
-    # Fair-faced concrete West atrium ground plinth connecting North & South lobes (replaces dead-black box in 295-deg / 12.jpg!)
+    # Fair-faced concrete West atrium ground plinth connecting North & South lobes (cleanly beneath West glass bridge!)
     add_sloped_wall(
         [(-34.0, 0.0, -2.0), (-24.0, 0.0, -6.0), (-22.0, 0.0, 12.0), (-36.5, 0.0, 12.5)],
-        [(-33.5, 6.2, -1.8), (-24.0, 6.2, -5.8), (-22.0, 6.2, 11.8), (-36.0, 6.2, 12.2)],
+        [(-33.5, 5.8, -1.8), (-24.0, 5.8, -5.8), (-22.0, 5.8, 11.8), (-36.0, 5.8, 12.2)],
     )
 
 
-# =============================================================================
-# 4. TRIMMED WEST SCULPTED PEDESTRIAN RAMP (cleanly descends to grade within lot — ZERO hanging cliff!)
-# =============================================================================
 def build_west_sculpted_ramp():
     n_s = 24
     rings = []
@@ -148,11 +132,10 @@ def build_west_sculpted_ramp():
         tx, tz = x1 - x0, z1 - z0
         ln = math.hypot(tx, tz) or 1.0
         nx, nz = tz / ln, -tx / ln
-        # Taper smoothly into the ground at t=0 (y=0) and merge solidly into the South deck at t=1 (y=4.45)!
         start_fade = M.smoothstep(0.0, 0.14, t)
-        hw_in = 2.6 + 2.2 * math.sin(math.pi * t)
-        hw_out = 1.6 + 0.9 * start_fade
-        curb = 0.28 * start_fade
+        hw_in = 2.6 + 2.0 * math.sin(math.pi * t)
+        hw_out = 1.4 + 0.8 * start_fade
+        curb = 0.24 * start_fade
         y_deck = max(0.08, yc)
         prof = [
             (xc - nx * (hw_out + 0.35), 0.0, zc - nz * (hw_out + 0.35)),

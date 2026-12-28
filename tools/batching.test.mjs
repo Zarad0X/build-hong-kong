@@ -75,3 +75,11 @@ test("putting copies in order of size loses none and moves none",async()=>{
     return {same:lists.every(Boolean),ordered:ordered>40};`);
   assert.deepEqual(made,{same:true,ordered:true});
 });
+test("instanced meshes of one shape each have a description of their own, with the same numbers",async()=>{
+  const made=await run(`
+    const root=new T.Group(),shape=new T.IcosahedronGeometry(1,3),m=new T.Matrix4();
+    for(const colour of [0xff0000,0x00ff00]){const many=new T.InstancedMesh(shape,new T.MeshStandardMaterial({color:colour,roughness:colour?.3:.9}),40);for(let i=0;i<40;i++)many.setMatrixAt(i,m.makeTranslation(i,colour/1e6,0));many.renderOrder=colour;root.add(many);}
+    batchLandmarkForMap(root,none);const [a,b]=root.children;HK_WEAR.all(root);HK_WEAR.all(root);
+    return {two:root.children.length===2,own:a.geometry!==b.geometry,same:a.geometry.attributes.position===b.geometry.attributes.position,stays:a.geometry===root.children[0].geometry,ids:a.material.id!==b.material.id};`);
+  assert.deepEqual(made,{two:true,own:true,same:true,stays:true,ids:true});
+});

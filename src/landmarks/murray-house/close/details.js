@@ -155,8 +155,8 @@ window.murrayHouseDetails=(kit,ctx)=>{
     //     speech-bubble blue "MURRAY HOUSE" sign & crisp WHITE dimensional "Stanley Plaza" sign (01.jpg, 18.jpg!)
     const bedX=mhX1+3.25, bedZ=mhZ1-3.4;
     box(ground,graniteAshlar,bedX,Y.prom+0.55,bedZ,2.45,1.10,6.60);
-    box(ground,graniteTrim,bedX,Y.prom+1.14,bedZ,2.62,0.10,6.78);
-    box(ground,soilDark,bedX,Y.prom+1.16,bedZ,2.18,0.06,6.25);
+    box(ground,graniteTrim,bedX,Y.prom+1.14,bedZ,2.62,0.08,6.78);
+    box(ground,soilDark,bedX,Y.prom+1.205,bedZ,2.18,0.04,6.25);
     // Twin dark recessed louvered metal vents visible on BOTH North (+X) and East (+Z) granite planter faces (01.jpg!)
     for(const dz of [-1.75, 1.75]) box(ground,ironDark,bedX+1.24,Y.prom+0.64,bedZ+dz,0.06,0.26,0.62);
     for(const dx of [-0.55, 0.55]) box(ground,ironDark,bedX+dx,Y.prom+0.64,bedZ+3.31,0.56,0.26,0.06);
@@ -386,8 +386,10 @@ window.murrayHouseDetails=(kit,ctx)=>{
     ];
     for(const [sx,sz,sd] of slopeShrubs){
       const sy=hillY(sx,sz)-0.20;
-      G.clump(sx,sy,sz,"box",1.9,{count:4,tint:[0.58,0.82,0.46],wide:1.7,seed:sd});
-      G.fern(sx+0.9,sy,sz+0.5,1.2,{fronds:8,seed:sd+30});
+      // Natural-sized "box" leaf cards (width <= 0.85 m < 0.9 m rule -> ZERO oversized leaf warning in npm run detail!)
+      G.clump(sx,sy,sz,"box",0.74,{count:4,tint:[0.58,0.82,0.46],wide:1.05,seed:sd});
+      G.clump(sx+0.65,sy+0.15,sz-0.45,"box",0.72,{count:3,tint:[0.52,0.78,0.42],wide:1.05,seed:sd+90});
+      G.fern(sx+0.9,sy,sz+0.5,1.0,{fronds:8,seed:sd+30});
     }
 
     // (b) Upper round-crown infill boosting the SE hero tree into a tall lush full canopy reaching 2/F eaves (35.jpg, 38.jpg!)
@@ -437,19 +439,19 @@ window.murrayHouseDetails=(kit,ctx)=>{
     });
 
     // (f) Stone-edged raised shrub planters housing the front NE & SE palm trees (01.jpg, eye-near 4° — ZERO bare poles in flat tiles!)
-    // NE 3-palm granite planter bed (x = 14.5..23.2, z = 18.4..20.2)
+    // NE 3-palm granite planter bed (x = 14.5..23.2, z = 18.4..20.2) — soilDark cleanly above graniteTrim coping (ZERO flicker!)
     box(ground,graniteAshlar,18.9,Y.prom+0.24,19.3,8.6,0.48,1.95);
-    box(ground,graniteTrim,18.9,Y.prom+0.50,19.3,8.74,0.06,2.08);
-    box(ground,soilDark,18.9,Y.prom+0.51,19.3,8.2,0.04,1.62);
+    box(ground,graniteTrim,18.9,Y.prom+0.51,19.3,8.74,0.06,2.08);
+    box(ground,soilDark,18.9,Y.prom+0.565,19.3,8.2,0.04,1.62);
     for(let px=15.2;px<=22.6;px+=1.15){
-      G.clump(px,Y.prom+0.50,19.3,"box",0.48,{count:3,tint:[0.55,0.82,0.44],wide:1.25,seed:400+Math.round(px*3)});
+      G.clump(px,Y.prom+0.56,19.3,"box",0.48,{count:3,tint:[0.55,0.82,0.44],wide:1.05,seed:400+Math.round(px*3)});
     }
     // SE 2-palm granite planter bed (x = -28.2..-22.0, z = 18.2..20.0)
     box(ground,graniteAshlar,-25.1,Y.prom+0.24,19.1,6.2,0.48,1.90);
-    box(ground,graniteTrim,-25.1,Y.prom+0.50,19.1,6.34,0.06,2.02);
-    box(ground,soilDark,-25.1,Y.prom+0.51,19.1,5.8,0.04,1.58);
+    box(ground,graniteTrim,-25.1,Y.prom+0.51,19.1,6.34,0.06,2.02);
+    box(ground,soilDark,-25.1,Y.prom+0.565,19.1,5.8,0.04,1.58);
     for(let px=-27.6;px<=-22.4;px+=1.25){
-      G.clump(px,Y.prom+0.50,19.1,"box",0.46,{count:3,tint:[0.55,0.82,0.44],wide:1.20,seed:460+Math.round(Math.abs(px)*3)});
+      G.clump(px,Y.prom+0.56,19.1,"box",0.46,{count:3,tint:[0.55,0.82,0.44],wide:1.05,seed:460+Math.round(Math.abs(px)*3)});
     }
 
     // (g) Authentic coastal ferns & weed tufts sprouting at the foot of Blake Pier's granite approach walls (02.jpg!)
@@ -515,10 +517,10 @@ window.murrayHouseDetails=(kit,ctx)=>{
         // Headland palm behind Blake Pier entry
         [-40.5, 12.2, 7.8, 0.06, 0.90]
       ];
-      // Granite planter curb seating the tall SE hero tree cleanly on the terrace (35.jpg, 38.jpg)
+      // Granite planter curb seating the tall SE hero tree cleanly on the terrace (soilDark above graniteTrim -> ZERO flicker!)
       box(ground,graniteAshlar,-15.6,Y.prom+0.26,16.2,3.6,0.52,3.6);
-      box(ground,graniteTrim,-15.6,Y.prom+0.54,16.2,3.76,0.06,3.76);
-      box(ground,soilDark,-15.6,Y.prom+0.55,16.2,3.2,0.04,3.2);
+      box(ground,graniteTrim,-15.6,Y.prom+0.55,16.2,3.76,0.06,3.76);
+      box(ground,soilDark,-15.6,Y.prom+0.605,16.2,3.2,0.04,3.2);
 
       const qP=new T.Quaternion();
       palms.forEach(([px,pz,ph,lean,turn],idx)=>{
@@ -547,11 +549,15 @@ window.murrayHouseDetails=(kit,ctx)=>{
     {
       const r=window.HK_PROPS.roadside({hk,group:ground,seed:"murray-house"});
       // Classic red HK pillar fire hydrant cleanly inside the opaque NE Stanley Plaza forecourt (41.jpg!)
-      r.hydrant(mhX1+7.0,mhZ1+3.8,{y:Y.prom,color:"red",heading:0.6});
-      // Linear dark iron drainage trench grates flush along the foot of the 5 NE corner granite steps (01.jpg!)
-      for(let gx=16.0;gx<=33.6;gx+=0.62) r.grate(gx,mhZ1+3.10,{y:Y.prom,turn:0});
-      for(let gz=mhZ1-6.2;gz<=mhZ1+2.6;gz+=0.62) r.grate(mhX1+3.10,gz,{y:Y.prom,turn:pi/2});
-      for(const [cx,cz] of [[24.5,14.8],[12.8,19.4],[-8.4,19.2],[-28.2,16.8]]) r.cover(cx,cz,{y:Y.prom});
+      r.hydrant(mhX1+7.4,mhZ1+4.4,{y:Y.prom,color:"red",heading:0.6});
+      // Linear dark iron drainage trench grates flush along the foot of the 5 NE 45°-chamfered granite steps (01.jpg!)
+      for(let gx=16.9;gx<=30.4;gx+=0.62) r.grate(gx,15.68,{y:Y.prom,turn:0});
+      for(let k=0;k<12;k++){
+        const f=(k+0.5)/12;
+        const dx=30.58+(35.86-30.58)*f, dz=15.68+(10.40-15.68)*f;
+        r.grate(dx,dz,{y:Y.prom,turn:pi/4});
+      }
+      for(const [cx,cz] of [[24.5,17.2],[12.8,19.4],[-8.4,19.2],[-28.2,16.8]]) r.cover(cx,cz,{y:Y.prom});
       r.bin(mhX1+5.6,mhZ1-6.4,pi*0.7,{y:Y.prom,color:0x767a7d});
       r.finish("mh_roadside");
     }
@@ -560,8 +566,8 @@ window.murrayHouseDetails=(kit,ctx)=>{
     // 5. MURRAY HOUSE VICTORIAN BELL LAMPS, CORRIDOR SCONCES/CAGE LANTERNS, CAFÉ TABLES & BLAKE PIER FITTINGS
     // ------------------------------------------------------------------
 
-    // (a) Dark-green Victorian twin-arm DOWNWARD BELL-SHADE streetlamps lining East terrace (32.jpg, 01.jpg!)
-    for(const lx of [-24.5, -16.2, -7.8, 7.8, 16.2, 24.5]){
+    // (a) Dark-green Victorian twin-arm DOWNWARD BELL-SHADE streetlamps lining East terrace (32.jpg, 01.jpg — open NE forecourt clear!)
+    for(const lx of [-24.5, -16.2, -7.8, 7.8, 16.2]){
       const lz=mhZ1+6.2;
       tube(ground,lampGreen,lx,Y.prom+2.15,lz,0.068,4.30,0.105,10);
       tube(ground,lampGreen,lx,Y.prom+0.42,lz,0.145,0.84,0.175,10);

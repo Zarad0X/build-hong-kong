@@ -8,10 +8,10 @@
 window.murrayHouseSurfaces=(kit,ctx)=>{
   const {hk}=kit;
   const {
-    onMap,atlas,graniteAshlar,graniteCol,graniteTrim,graniteDark,plasterWall,plasterVault,
-    mahogany,ironDark,tileRoof,tileHip,ridgeBuff,promPave,promFade,promDark,checkerFloor,concreteDark,
+    onMap,atlas,graniteAshlar,graniteCol,graniteTrim,graniteDark,plasterWall,plasterVault,verandaSoffit,
+    mahogany,frameBrown,ironDark,tileRoof,tileHip,ridgeBuff,promPave,promFade,promDark,checkerFloor,concreteDark,
     steelLight,bpIron,bpSteel,bpRoofMat,bpGableLight,bpCeiling,bpDeck,bpFender,bpGranite,
-    bpCorridorWall,winGlass,hillGreen,hillSkirt,rockBedMat,rockMats
+    bpCorridorWall,winGlass,curtainMat,hillGreen,hillSkirt,rockBedMat,rockBedFade,rockMats
   }=ctx;
 
   const street=window.HK_PROPS.street({hk,detail:atlas?"mapExterior":"viewer"});
@@ -152,48 +152,76 @@ window.murrayHouseSurfaces=(kit,ctx)=>{
     outgoingLight+=diffuseColor.rgb*mhNightWash(hkPos,n)*.65;
   `);
 
-  shade(plasterVault,"vault-v3",`
-    // Bright warm daylight bounce illuminating G/F & 1/F white groin/barrel-vaulted veranda ceilings (30.jpg, 29.jpg!)
+  shade(plasterVault,"vault-v4",`
+    // Soft warm daylight bounce strictly inside G/F white groin/barrel-vaulted corridor (30.jpg — never glaring outside!)
     float rib=smoothstep(.45,.92,abs(sin(hkPos.x*0.875)));
     float mottle=(mhVal(hkPos.xz*1.4)-.5)*.06;
-    float bounce=mix(0.30,0.16,mhNight)*step(n.y,0.35);
-    outgoingLight=outgoingLight*(.96+.08*rib+mottle)+diffuseColor.rgb*bounce*vec3(1.0,.98,.93);
+    float bounce=mix(0.14,0.10,mhNight)*step(n.y,0.35);
+    outgoingLight=outgoingLight*(.94+.07*rib+mottle)+diffuseColor.rgb*bounce*vec3(1.0,.97,.92);
     outgoingLight+=diffuseColor.rgb*mhNightWash(hkPos,n)*.55;
   `);
 
-  // 4. CONTINUOUS REFLECTIVE 1/F & 2/F VERANDA GLAZING uses kit.glass("windows", ..., 0.58) skyline reflection directly!
+  // Authentic deeply shadowed warm-grey 1/F & 2/F veranda ceiling soffit (01.jpg — ZERO blinding white ceiling!)
+  if(verandaSoffit){
+    shade(verandaSoffit,"soffit-v4",`
+      float mottle=(mhVal(hkPos.xz*1.6)-.5)*.08;
+      float damp=smoothstep(.42,.82,mhVal(hkPos.xz*.6+3.))*.16;
+      outgoingLight*=(.72+mottle-damp);
+      outgoingLight+=diffuseColor.rgb*mhNightWash(hkPos,n)*.48;
+    `);
+  }
 
-  // 5. BLAKE PIER ENTRANCE MONOLITH WALLS (02.jpg, 2024-04-28): COARSE GRANITE SPECKLE & HEAVY VERTICAL RAIN STREAKS!
-  shade(bpGranite,"bp-monolith-v3",`
+  // 4. SOFT LIGHT-COLORED PLEATED VERANDA SHEER CURTAINS & RICH DARK-BROWN WINDOW TIMBER FRAMES (01.jpg 2025-02!)
+  if(curtainMat){
+    shade(curtainMat,"curtain-v6",`
+      float pleat=0.76+0.24*sin(q.x*38.0+mhVal(vec2(q.x*1.5,hkPos.y*.3))*4.5);
+      float bayVar=0.78+0.26*mhHash(vec2(floor(q.x/3.6),floor(hkPos.y/4.8)));
+      float foldAO=0.86+0.14*sin(q.x*11.0);
+      // Softly shadowed pale-cream pleated sheer fabric visible behind sky-reflecting French glass in daylight (01.jpg!)
+      vec3 dayLift=diffuseColor.rgb*pleat*bayVar*foldAO*mix(0.10,0.01,mhNight);
+      outgoingLight=outgoingLight*pleat*bayVar*foldAO*mix(0.84,0.35,mhNight)+dayLift;
+    `);
+  }
+  if(frameBrown){
+    shade(frameBrown,"frame-brown-v5",`
+      float grain=.88+.22*mhVal(vec2(q.x*5.,q.y*24.));
+      outgoingLight=outgoingLight*grain+diffuseColor.rgb*mix(0.03,0.01,mhNight);
+    `);
+  }
+
+  // 5. BLAKE PIER ENTRANCE MONOLITH WALLS (02.jpg, 2024-04-28): WARM BEIGE GRANITE, CRISP HAIRLINE JOINTS & SPECKLE!
+  shade(bpGranite,"bp-monolith-v6",`
     float cH=0.38,cW=0.92;
     float row=floor((q.y-3.20)/cH),col=floor((q.x+mod(row,2.)*0.46)/cW);
     vec2 f=vec2(fract((q.x+mod(row,2.)*0.46)/cW),fract((q.y-3.20)/cH));
-    float joint=mhJoint(min(f,1.-f)*vec2(cW,cH),.014,fw);
+    vec2 jd=min(f,1.-f)*vec2(cW,cH);
+    // Crisp hairline ashlar joints readable at 15 m without thick black grooves (02.jpg!)
+    float joint=(1.-smoothstep(.0035,.0085+fw*.85,min(jd.x,jd.y)))*min(1.,.022/(fw+.006));
     float h1=mhHash(vec2(col,row));
-    vec3 blk=mix(vec3(.90,.89,.86),vec3(1.08,1.04,.96),h1);
-    float speck=(mhHash(floor(q*170.))-.5)*.38+(mhVal(q*52.)-.5)*.22;
-    // Heavy olive-brown vertical rainwater staining & algae streaking down below the granite coping (02.jpg!)
-    float streak=smoothstep(.30,.78,mhVal(vec2(q.x*1.6,q.y*.18+3.))*.62+mhVal(vec2(q.x*6.2,q.y*.42))*.48);
-    float footDamp=1.-smoothstep(4.05,5.35,hkPos.y);
-    float underCap=exp(-max(6.95-hkPos.y,0.)*2.0)*(.45+.55*mhVal(vec2(q.x*3.4,1.)));
+    vec3 blk=mix(vec3(.93,.91,.86),vec3(1.07,1.04,.96),h1);
+    float speck=(mhHash(floor(q*175.))-.5)*.38+(mhVal(q*54.)-.5)*.20;
+    // Authentic warm olive-brown rainwater staining concentrated near lower wall & coping (02.jpg!)
+    float streak=smoothstep(.32,.80,mhVal(vec2(q.x*1.5,q.y*.16+3.))*.60+mhVal(vec2(q.x*5.8,q.y*.40))*.46);
+    float footDamp=1.-smoothstep(4.05,5.45,hkPos.y);
+    float underCap=exp(-max(6.95-hkPos.y,0.)*2.2)*(.42+.52*mhVal(vec2(q.x*3.4,1.)));
     outgoingLight*=blk*(1.+near*speck);
-    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.24,.23,.20),clamp(joint*.82,0.,1.));
-    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.42,.41,.33),clamp((streak*.58+footDamp*.46+underCap*.44)*step(abs(n.y),.65),0.,.82));
+    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.44,.42,.38),clamp(joint*.54,0.,1.));
+    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.47,.45,.36),clamp((streak*.52+footDamp*.44+underCap*.38)*step(abs(n.y),.65),0.,.76));
   `);
 
-  // 6. BLAKE PIER CORRIDOR FLANK PARAPET WALLS (02.jpg, 38.jpg): FINE 0.16 m HORIZONTAL STRIP COURSES!
-  shade(bpCorridorWall,"bp-corridor-v3",`
+  // 6. BLAKE PIER CORRIDOR FLANK PARAPET WALLS (02.jpg, 38.jpg): WARM BEIGE FINE 0.16 m HORIZONTAL STRIP COURSES!
+  shade(bpCorridorWall,"bp-corridor-v4",`
     float cH=0.16,cW=1.22;
     float row=floor(q.y/cH),col=floor((q.x+mod(row,2.)*0.52)/cW);
     vec2 f=vec2(fract((q.x+mod(row,2.)*0.52)/cW),fract(q.y/cH));
-    float joint=mhJoint(min(f,1.-f)*vec2(cW,cH),.012,fw);
+    float joint=mhJoint(min(f,1.-f)*vec2(cW,cH),.007,fw);
     float h1=mhHash(vec2(col,row));
-    float speck=(mhHash(floor(q*160.))-.5)*.28+(mhVal(q*40.)-.5)*.16;
-    float streak=smoothstep(.40,.84,mhVal(vec2(q.x*2.2,q.y*.25)))*.42;
-    float tide=smoothstep(1.35,0.10,hkPos.y)*.55;
-    outgoingLight*=(.90+.18*h1+near*speck);
-    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.24,.23,.21),clamp(joint*.84,0.,1.));
-    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.44,.43,.36),clamp((streak+tide)*step(abs(n.y),.65),0.,.80));
+    float speck=(mhHash(floor(q*165.))-.5)*.26+(mhVal(q*42.)-.5)*.14;
+    float streak=smoothstep(.42,.85,mhVal(vec2(q.x*2.2,q.y*.25)))*.34;
+    float tide=smoothstep(1.35,0.10,hkPos.y)*.52;
+    outgoingLight*=(.94+.14*h1+near*speck);
+    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.44,.42,.38),clamp(joint*.56,0.,1.));
+    outgoingLight=mix(outgoingLight,outgoingLight*vec3(.52,.50,.42),clamp((streak+tide)*step(abs(n.y),.65),0.,.72));
   `);
 
   // 7. POLISHED GLOSSY DARK CHARCOAL-BLACK & MID-GREY DIAMOND GRANITE VERANDA FLOOR (30.jpg, 29.jpg!)
@@ -408,18 +436,32 @@ window.murrayHouseSurfaces=(kit,ctx)=>{
       // Deep wet dark yellow-brown splash rim right at sea level (y < 0.72 m)
       float wet=smoothstep(0.76,0.02,hkPos.y);
       outgoingLight=mix(outgoingLight,vec3(.10,.062,.020)*max(lum0,.50),wet*.80);
+      // Soft North-tail blend into dark sea tone past x = 40.5 so coastal rocks fade organically into Stanley Bay!
+      float northFade=smoothstep(40.5,46.2,hkPos.x);
+      outgoingLight=mix(outgoingLight,vec3(.008,.026,.038),northFade*.62);
       ${onMap?"outgoingLight=mix(outgoingLight,vec3(.004,.016,.028),smoothstep(0.16,-0.25,hkPos.y)*.88);":""}
     `);
   });
 
-  // Solid granite rubble embankment backing under riprap boulders (3D triplanar dark warm cobble shadow — ZERO flat mud!)
-  shade(rockBedMat,"rockbed-v4",`
+  // Solid granite rubble embankment backing under riprap boulders + seamlessly alpha-fading North nose into Stanley Bay!
+  const ROCKBED_CODE=`
     float cob=mhTriVal(hkPos,n,2.4),fine=mhTriVal(hkPos,n,11.0),sp=mhTriHash(hkPos,n,68.)-.5;
     float crev=smoothstep(.25,.75,cob);
     float wet=smoothstep(1.40,.15,hkPos.y);
     outgoingLight*=(.50+.56*crev+.22*(fine-.5)+near*.26*sp)*(1.-.56*wet);
+  `;
+  shade(rockBedMat,"rockbed-v6",ROCKBED_CODE+`
     ${onMap?"outgoingLight=mix(outgoingLight,vec3(.004,.016,.028),smoothstep(0.15,-0.30,hkPos.y)*.90);":""}
   `);
+  if(rockBedFade){
+    shade(rockBedFade,"rockbed-fade-v6",ROCKBED_CODE+`
+      float fx=1.-smoothstep(39.4,44.8,hkPos.x);
+      float fy=smoothstep(-0.30,0.65,hkPos.y);
+      float fa=fx*fy;
+      outgoingLight=mix(outgoingLight,vec3(.006,.022,.034),(1.-fa)*.85);
+      diffuseColor.a*=fa;
+    `);
+  }
 
   // 17. SATIN SKY-REFLECTING BLAKE PIER CAST IRON, WALKWAY STEEL I-BEAMS, MAHOGANY & STAINLESS RAILINGS (39.jpg, 40.jpg, 21.jpg!)
   shade(bpIron,"bp-iron-v3",`

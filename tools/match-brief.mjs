@@ -72,7 +72,7 @@ export function applyAnswer(match,answer,key){
   assert(review.model===key,"The model has changed since these pictures were taken, so the answer describes an older one. Run npm run match again and have the changed parts looked at.");
   if(!answer.reviewer?.trim())wrong.push("reviewer: who looked.");
   if(answer.likeness===undefined?next.sheet:!(answer.likeness>=1&&answer.likeness<=5))wrong.push("likeness: 1 (a different place) to 5 (hard to tell from the photograph).");
-  else if(answer.likeness)review.likeness=answer.likeness;
+  else if(answer.likeness){review.likeness=answer.likeness;if(answer.likenessWhy)review.likenessWhy=String(answer.likenessWhy);}
   for(const [file,v] of flat(answer.photos,"relevant","irrelevant")){
     if(!next.photos[file]){wrong.push(`photos: there is no ${file}.`);continue;}
     Object.assign(next.photos[file],typeof v==="boolean"?{relevant:v}:{relevant:v.relevant,...(v.why?{why:v.why}:{})});

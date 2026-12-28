@@ -166,7 +166,7 @@ window.bethanieDetails=(kit,ctx)=>{
     const slabH=1.64;
     const slabM=new T.Mesh(new T.BoxGeometry(1.58,slabH,0.14),stoneG);
     slabM.position.set(0,0.48+slabH/2,0);slabM.castShadow=true;slabM.receiveShadow=true;g.add(slabM);
-    const facePl=new T.Mesh(new T.PlaneGeometry(1.54,slabH-0.04),new T.MeshStandardMaterial({map:tex,roughness:0.78,metalness:0.03}));
+    const facePl=new T.Mesh(new T.PlaneGeometry(1.54,slabH-0.04),new T.MeshStandardMaterial({map:tex,roughness:0.78,metalness:0.03,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
     facePl.position.set(0,0.48+slabH/2,0.074);g.add(facePl);
     body.add(g);
   }
@@ -489,7 +489,7 @@ window.bethanieDetails=(kit,ctx)=>{
     signWall.position.set(-5.0,1.375,0);signWall.castShadow=true;signWall.receiveShadow=true;g.add(signWall);
     const signCap=new T.Mesh(new T.BoxGeometry(6.32,0.12,0.78),buffAshlar);
     signCap.position.set(-5.0,2.78,0);g.add(signCap);
-    const signFace=new T.Mesh(new T.PlaneGeometry(6.0,2.62),new T.MeshStandardMaterial({map:signTex,roughness:0.86,metalness:0.04}));
+    const signFace=new T.Mesh(new T.PlaneGeometry(6.0,2.62),new T.MeshStandardMaterial({map:signTex,roughness:0.86,metalness:0.04,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
     signFace.position.set(-5.0,1.40,0.346);g.add(signFace);
 
     // 2026-04 Stepped Concrete Drainage Channel & Grassy Soil Verge in front of sign wall (01, 03 — replaces removed 2017 hedge!)

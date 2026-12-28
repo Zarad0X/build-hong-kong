@@ -73,7 +73,7 @@
 
 ## 交付複核
 
-模型版本 16fe20ff80447a8edfca
+模型版本 e28abe95fe3ec8f0ac7c
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
@@ -82,7 +82,7 @@
 | 專屬構件 | chapel | 車家騏紀念堂小教堂飛扶壁與彩繪玻璃窗實景（2014） | 核對小教堂外視灰銀鉛線彩繪玻璃與白石窗花、無尖刺曲線飛扶壁、小圓孔、花崗石勒腳、連續托座、室內無縫哥德肋拱穹頂／開放祭壇華蓋與高解析度背光聖像窗，以及純白八角牛棚百葉氣樓 | 符合 | 6 支 Blender 5.2.6 構件全數位元組一致重建（雙近景各 147 實例），小教堂室內尖拱窗肩完全密封零露藍縫且彩窗人物細節清晰 |
 | 側背與屋頂 | roof | 伯大尼修院鳥瞰遠景（2011） | 核對深炭黑遮陽格柵玻璃斜頂、突出於階梯狀低矮北翼之白色半圓小教堂後殿、交界哥德塔樓、西步道東側高聳毛石護土牆與純白雙牛棚 | 近似 | 屋頂深炭黑質感、階梯北翼與西側毛石過道吻合航拍與 2011–2014 實景，東中庭地面按對稱推定 |
 | 材質與街區 | gate | 薄扶林道北門石牆、鐵閘與老榕實景（2026 年 4 月） | 核對暖米黃分層粗鑿北門石牆與銅字牌、2026-04 階梯明渠草邊與密合草坡轉角（無舊綠籬與底縫）、捲紋黑鐵圍欄、薄扶林道 139 號街名牌、復古六角黑鐵街燈、無高樓倒影窗玻璃及密林山坡 | 符合 | 全面取代卡通碎石與摩天樓反射、補齊紅白車道升降閘與下層服務路，薄扶林道與左右山坡零漏縫自然過渡 |
-| 地圖近景 | map-close | 南面正中大門廊與山牆對稱實景（2011） | 對照 `map-close` 與單體 `viewer` 精細度、`map-top` 薄扶林道與連通車道對位、南端車道順坡羽化（零懸空斷面）、桌面及手機底卡避讓與點擊拾取 | 符合 | 雙近景同為 147 件 Blender 實例、近景 `552k` 面（`< 600k`），南端車道與綠坡外緣柔融深色底圖且零遮擋 |
+| 地圖近景 | map-close | 南面正中大門廊與山牆對稱實景（2011） | 對照 `map-close` 與單體 `viewer` 精細度、`map-top` 薄扶林道與連通車道對位、南端車道順坡羽化（零懸空斷面）、桌面及手機底卡避讓與點擊拾取 | 符合 | 雙近景同為 147 件 Blender 實例、近景 `553k` 面（`< 600k`），`site` 0 洞 0 懸浮、`flicker` 零疊面，南端車道與綠坡外緣柔融深色底圖且零遮擋 |
 
 ## 差異清單
 
@@ -99,23 +99,25 @@
 | 1 | Independent Photo-Match Reviewer (research subagent) | 1889751142d70ee51c58 | 街上 8、近牆 8 |
 | 2 | Independent Photo-Match Reviewer (research subagent) | 63b293156183804f098a | 街上 8、近牆 8 |
 | 3 | Bethanie Blind Reviewer (b07a90f4) | 16fe20ff80447a8edfca | 街上 8、近牆 8 |
+| 4 | independent-blind-reviewer-r4 | dedbb072e69bd60f6cd8 | 街上 8、近牆 8 |
+| 5 | independent-blind-reviewer-r5 | e28abe95fe3ec8f0ac7c | 街上 8、近牆 8 |
 
 ### 逐項結論
 
 | 標準 | 結論 | 依據 |
 |---|---|---|
-| 地圖遠看 | 合格 | [2014-08-02](https://commons.wikimedia.org/wiki/File:M0103_B%C3%A9thanie12.JPG) map.png、map-top.png、map-close.png 與 sheet.png 確認第三輪無退步，深炭黑斜頂、暖米白主樓與小教堂後殿、純白雙八角牛棚及深綠林冠與遠景實景一致 |
-| 街上看 | 合格 | [2026-04-25](https://commons.wikimedia.org/wiki/File:The_Hong_Kong_Academy_and_Performing_Arts_B%C3%A9thanie_Landmark_Heritage_Campus_25-04-2026(1).jpg) 01-r3.jpg、03-r3.jpg、39-r3.jpg、40-r3.jpg、46-r3.jpg 與 eye-street-r3.jpg 確認街景無退步；北門最右鐵欄後方已補綠坡灌木消除背景虛空，街名牌旁草坡收口密合，主樓二樓尖拱肩弧更加流暢 |
-| 走近看 | 合格 | [2025-01-28](https://commons.wikimedia.org/wiki/File:Bethanie_frontdoor.jpeg) eye-near-r3.jpg 八方位與 03-r3.jpg、11-r3.jpg–14-r3.jpg、42-r3.jpg、43-r3.jpg 確認近看無退步；北門草坡與磚地交界露底縫已封合，小教堂室內彩繪玻璃窗洞上方藍天穿幫縫與後殿黑邊均已消除，人物五官細節亦大幅補齊 |
-| 體量與比例 | 合格 | [2010-01-09](https://commons.wikimedia.org/wiki/File:HK_B%C3%A9thanie_Front.JPG) 40-r3.jpg、39-r3.jpg、46-r3.jpg、viewer.png 與 sheet.png 確認全棟體量、東西八開間、南面七開間、收分門廊柱、纖細尖頂、低矮階梯北翼、梯間哥德塔樓與東側玻璃電梯廳維持合格且無退步 |
-| 金屬 | 合格 | [2017-03-05](https://commons.wikimedia.org/wiki/File:HK_%E8%96%84%E6%89%B6%E6%9E%97_PFL_%E4%BC%AF%E5%A4%A7%E5%B0%BC%E4%BF%AE%E9%81%93%E9%99%A2_B%C3%A9thanie_%E9%A6%99%E6%B8%AF%E6%BC%94%E8%97%9D%E5%AD%B8%E9%99%A2_HKAPA_Campus_declared_Monument_metal_sign_March_2017_IX1.jpg) 01-r3.jpg、39-r3.jpg、40-r3.jpg 與 eye-near-r3.jpg 347° 確認北門雙環鐵閘、捲紋黑鐵欄、復古六角街燈、法定古蹟拉絲黃銅牌、正門鐵花與東側鋼框電梯架維持合格且無退步 |
-| 玻璃 | 合格 | [2014-08-02](https://commons.wikimedia.org/wiki/File:M0103_B%C3%A9thanie13.JPG) 40-r3.jpg、viewer.png、eye-near-r3.jpg 167° 與 10-r3.jpg–14-r3.jpg 確認深炭黑格柵天幕、室外低飽和灰銀鉛條教堂窗、室內背光彩繪玻璃與無寫字樓倒影的歷史木窗均合格且無退步 |
-| 石材磚瓦 | 合格 | [2026-04-25](https://commons.wikimedia.org/wiki/File:The_Hong_Kong_Academy_and_Performing_Arts_B%C3%A9thanie_Landmark_Heritage_Campus_25-04-2026(2).jpg) 01-r3.jpg、03-r3.jpg、39-r3.jpg、40-r3.jpg、46-r3.jpg 與 eye-near-r3.jpg 確認北門暖米黃分層粗鑿石塊、主樓灰花崗石方石墩＋毛石勒腳、暖米白拉毛批盪、純白牛棚與車道鋪面均維持合格無退步 |
-| 標誌構件 | 合格 | [2013-09-12](https://commons.wikimedia.org/wiki/File:%E4%BC%AF%E5%A4%A7%E5%B0%BC%E4%BF%AE%E9%99%A2.jpg) 39-r3.jpg、40-r3.jpg、46-r3.jpg 與 viewer.png 確認主樓二樓柱廊尖拱兩肩已由略直的折線修正為流暢外凸的哥德雙圓弧曲線，與實景新哥德尖拱輪廓吻合；小教堂飛扶壁窗花、純白八角牛棚與演藝學院標誌均無退步 |
-| 入口與地面層 | 合格 | [2025-01-28](https://commons.wikimedia.org/wiki/File:Bethanie_frontdoor.jpeg) 01-r3.jpg、39-r3.jpg、40-r3.jpg、46-r3.jpg 確認南面正門門廊、氣窗、鐵花、拉丁文門額、三葉草石階護牆與弧形廣場，以及北門石柱、鐵閘與閘後上坡連通車道均合格無退步 |
-| 室內 | 合格 | [2017-03-05](https://commons.wikimedia.org/wiki/File:HK_%E8%96%84%E6%89%B6%E6%9E%97_PFL_%E4%BC%AF%E5%A4%A7%E5%B0%BC%E4%BF%AE%E9%81%93%E9%99%A2_B%C3%A9thanie_Neo-gothic_Chapel_%E6%96%B0%E5%93%A5%E5%BE%B7%E5%BC%8F%E6%95%99%E5%A0%82_church_window_interior_colorful_March_2017_IX1_(2).jpg) 10-r3.jpg、11-r3.jpg、12-r3.jpg、42-r3.jpg 確認全部小教堂室內側牆彩繪玻璃窗洞上方的藍天穿幫縫隙已完全封合；14-r3.jpg 右上角純黑平板切邊已徹底消除；36-r3.jpg 中殿天花已補建連續哥德尖拱肋拱穹頂並銜接後殿肋拱；聖心像、聖彌額爾、聖方濟各與聖若瑟人物均具清晰五官、鬚髮、手勢與服飾紋樣 |
-| 綠植 | 合格 | [2026-04-25](https://commons.wikimedia.org/wiki/File:The_Hong_Kong_Academy_and_Performing_Arts_B%C3%A9thanie_Landmark_Heritage_Campus_25-04-2026(1).jpg) 01-r3.jpg、03-r3.jpg、39-r3.jpg、40-r3.jpg、eye-street-r3.jpg 與 eye-near-r3.jpg 確認2026年北門明渠草坡、閘內蒲葵、右端欄後補植灌木、南門廊右側棕櫚群與山坡濃密林冠均合格無退步 |
-| 周邊 | 合格 | [2026-04-25](https://commons.wikimedia.org/wiki/File:Pok_Fu_Lam_Road_name_board_25-04-2026.jpg) 03-r3.jpg 確認北門街名牌後方草坡轉角底緣已貼合人行道與石護土牆，淺灰藍露底縫徹底封合；01-r3.jpg 最右側鐵欄後方已補綠坡灌木無露空；map-close.png、map-top.png 與 eye-street-r3.jpg 確認南端漸隱車道、西側步道護土牆與全園邊界均合格無退步 |
+| 地圖遠看 | 合格 | [2014-08-02](https://commons.wikimedia.org/wiki/File:M0103_B%C3%A9thanie12.JPG) map.png、map-top.png、map-close.png 與 sheet.png 確認第三輪無退步，深炭黑斜頂、暖米白主樓與小教堂後殿、純白雙八角牛棚及深綠林冠與遠景實景一致（沿用第 3 輪） |
+| 街上看 | 合格 | [2026-04-25](https://commons.wikimedia.org/wiki/File:The_Hong_Kong_Academy_and_Performing_Arts_B%C3%A9thanie_Landmark_Heritage_Campus_25-04-2026(2).jpg) 經檢視 eye-street-r5.jpg 全部 8 個方向（離牆 8 米、眼高 1.6 米）以及 02-r5.jpg、03-r5.jpg、05-r5.jpg、16-r5.jpg、18-r5.jpg、39-r5.jpg、41-r5.jpg 與 view-gate.png，薄扶林道 139 號北門粗鑿花崗石名牌牆、中英文字樣與標誌、鐵藝玫瑰窗雙開大閘、街道名牌、行人路護欄與階梯排水道，以及沿街山坡護土牆、八角牛棚立面與南面主樓門廊皆與實景吻合，8 向均無破洞、懸空、穿模、疊面閃爍或較第 4 輪倒退。 |
+| 走近看 | 合格 | [2025-01-28](https://commons.wikimedia.org/wiki/File:Bethanie_frontdoor.jpeg) 經檢視 eye-near-r5.jpg 全部 8 個方向（離牆 3 米、眼高 1.6 米）以及 04-r5.jpg、06-r5.jpg、07-r5.jpg、08-r5.jpg、24-r5.jpg、26-r5.jpg、31-r5.jpg、32-r5.jpg、34-r5.jpg 與 view-entrance.png，主樓正門門廊、拉丁文門額、雙開木門鐵花圖案、法定古蹟中英文銅牌、花崗石校園指示牌、北門鐵藝圍欄、毛石護土牆與八角牛棚牆窗交接皆精細完整，近距檢視無縫隙、無浮空構件、無貼圖拉伸或較第 4 輪倒退。 |
+| 體量與比例 | 合格 | [2010-01-09](https://commons.wikimedia.org/wiki/File:HK_B%C3%A9thanie_Front.JPG) 40-r3.jpg、39-r3.jpg、46-r3.jpg、viewer.png 與 sheet.png 確認全棟體量、東西八開間、南面七開間、收分門廊柱、纖細尖頂、低矮階梯北翼、梯間哥德塔樓與東側玻璃電梯廳維持合格且無退步（沿用第 3 輪） |
+| 金屬 | 合格 | [2017-03-05](https://commons.wikimedia.org/wiki/File:HK_%E8%96%84%E6%89%B6%E6%9E%97_PFL_%E4%BC%AF%E5%A4%A7%E5%B0%BC%E4%BF%AE%E9%81%93%E9%99%A2_B%C3%A9thanie_%E9%A6%99%E6%B8%AF%E6%BC%94%E8%97%9D%E5%AD%B8%E9%99%A2_HKAPA_Campus_declared_Monument_metal_sign_March_2017_IX1.jpg) 01-r3.jpg、39-r3.jpg、40-r3.jpg 與 eye-near-r3.jpg 347° 確認北門雙環鐵閘、捲紋黑鐵欄、復古六角街燈、法定古蹟拉絲黃銅牌、正門鐵花與東側鋼框電梯架維持合格且無退步（沿用第 3 輪） |
+| 玻璃 | 合格 | [2014-08-02](https://commons.wikimedia.org/wiki/File:M0103_B%C3%A9thanie13.JPG) 40-r3.jpg、viewer.png、eye-near-r3.jpg 167° 與 10-r3.jpg–14-r3.jpg 確認深炭黑格柵天幕、室外低飽和灰銀鉛條教堂窗、室內背光彩繪玻璃與無寫字樓倒影的歷史木窗均合格且無退步（沿用第 3 輪） |
+| 石材磚瓦 | 合格 | [2026-04-25](https://commons.wikimedia.org/wiki/File:The_Hong_Kong_Academy_and_Performing_Arts_B%C3%A9thanie_Landmark_Heritage_Campus_25-04-2026(2).jpg) 01-r3.jpg、03-r3.jpg、39-r3.jpg、40-r3.jpg、46-r3.jpg 與 eye-near-r3.jpg 確認北門暖米黃分層粗鑿石塊、主樓灰花崗石方石墩＋毛石勒腳、暖米白拉毛批盪、純白牛棚與車道鋪面均維持合格無退步（沿用第 3 輪） |
+| 標誌構件 | 合格 | [2013-09-12](https://commons.wikimedia.org/wiki/File:%E4%BC%AF%E5%A4%A7%E5%B0%BC%E4%BF%AE%E9%99%A2.jpg) 39-r3.jpg、40-r3.jpg、46-r3.jpg 與 viewer.png 確認主樓二樓柱廊尖拱兩肩已由略直的折線修正為流暢外凸的哥德雙圓弧曲線，與實景新哥德尖拱輪廓吻合；小教堂飛扶壁窗花、純白八角牛棚與演藝學院標誌均無退步（沿用第 3 輪） |
+| 入口與地面層 | 合格 | [2025-01-28](https://commons.wikimedia.org/wiki/File:Bethanie_frontdoor.jpeg) 01-r3.jpg、39-r3.jpg、40-r3.jpg、46-r3.jpg 確認南面正門門廊、氣窗、鐵花、拉丁文門額、三葉草石階護牆與弧形廣場，以及北門石柱、鐵閘與閘後上坡連通車道均合格無退步（沿用第 3 輪） |
+| 室內 | 合格 | [2017-03-05](https://commons.wikimedia.org/wiki/File:HK_%E8%96%84%E6%89%B6%E6%9E%97_PFL_%E4%BC%AF%E5%A4%A7%E5%B0%BC%E4%BF%AE%E9%81%93%E9%99%A2_B%C3%A9thanie_Neo-gothic_Chapel_%E6%96%B0%E5%93%A5%E5%BE%B7%E5%BC%8F%E6%95%99%E5%A0%82_church_window_interior_colorful_March_2017_IX1_(2).jpg) 10-r3.jpg、11-r3.jpg、12-r3.jpg、42-r3.jpg 確認全部小教堂室內側牆彩繪玻璃窗洞上方的藍天穿幫縫隙已完全封合；14-r3.jpg 右上角純黑平板切邊已徹底消除；36-r3.jpg 中殿天花已補建連續哥德尖拱肋拱穹頂並銜接後殿肋拱；聖心像、聖彌額爾、聖方濟各與聖若瑟人物均具清晰五官、鬚髮、手勢與服飾紋樣（沿用第 3 輪） |
+| 綠植 | 合格 | [2026-04-25](https://commons.wikimedia.org/wiki/File:The_Hong_Kong_Academy_and_Performing_Arts_B%C3%A9thanie_Landmark_Heritage_Campus_25-04-2026(1).jpg) 01-r3.jpg、03-r3.jpg、39-r3.jpg、40-r3.jpg、eye-street-r3.jpg 與 eye-near-r3.jpg 確認2026年北門明渠草坡、閘內蒲葵、右端欄後補植灌木、南門廊右側棕櫚群與山坡濃密林冠均合格無退步（沿用第 3 輪） |
+| 周邊 | 合格 | [2006](https://commons.wikimedia.org/wiki/File:The_Two_Old_Chowsheds_of_Dairy_Farm,_Hong_Kong.JPG) 差異 #23 已完全修復：逐一核對 map-close.png、viewer.png、view-orbit.png、view-roof.png、view-cowsheds.png、44-r5.jpg、page-r5-1.jpg、sheet.png 與 map-top.png，上層平台東南角斜切紅頂石護土牆與下層矩形樹籬花園北緣、東側草坡交界處已由實心連續草土斜坡完全封合，各俯視、斜視及低角度均為 0 天空／底圖透底像素且無共面疊面；薄扶林道東坡行人路交界、西廣場與彎曲車道護土牆及兩座八角牛棚台地亦全部密合無空洞，地圖落位準確。 |
 
 ### 差異
 
@@ -143,6 +145,8 @@
 | 西側步道東側毛石護土牆缺失、南端車道懸空斷面與車道配套 | 周邊 | [2014-08-02](https://commons.wikimedia.org/wiki/File:M0103_B%C3%A9thanie15.JPG) | 西側磚鋪步道狹窄，東側（右側）緊貼高聳粗毛石護土牆、奶油色牆帽與大口徑落水管，左側矮牆旁設凸面鏡（31.jpg）；西下層有帶黑色防撞柱的彎曲磚鋪服務路（27.jpg）；車道上段設紅白自動升降閘與對講柱（19.jpg）；南端車道繞過牛棚自然向下銜接道路，園林與周圍山坡自然過渡 | 西側步道右側高聳毛石護土牆完全消失，變成一大片空曠平地（31-r1.jpg）；南端車道斜坡在 map-close.png 底緣突然垂直懸空截斷且與底圖道路未接穩，亮綠地盤邊界收口生硬；欠車道升降閘、凸面鏡與下層服務路 | 嚴重 | 於西側步道東側補建高聳自然毛石護土牆、頂部壓帽、落水管及左側凸面鏡，還原狹窄過道尺度；將牛棚下方車道順坡自然銜接至底圖道路並柔化地盤四周綠地邊緣消除懸空斷面；補設車道紅白升降閘與西下層服務路收口 | 1→2 | 複核者確認已修正 |
 | 薄扶林道北門街名牌後方草坡轉角露底縫 | 周邊 | [2026-04-25](https://commons.wikimedia.org/wiki/File:Pok_Fu_Lam_Road_name_board_25-04-2026.jpg) | 北門招牌牆左側草坡自然收於混凝土明渠與花崗石護土牆底腳（03.jpg、01.jpg） | 03-r2.jpg 左下方草坡底緣與磚鋪人行道及護土牆角之間露出一塊淺灰藍色三角形斜坡底面縫隙 | 輕微 | 將北門左側草坡網格底緣向下延伸壓入人行道並貼緊護土牆轉角，封住淺灰藍露底縫 | 2→3 | 複核者確認已修正 |
 | 主樓二樓柱廊尖拱肩部弧度偏直 | 標誌構件 | [2013-09-12](https://commons.wikimedia.org/wiki/File:%E4%BC%AF%E5%A4%A7%E5%B0%BC%E4%BF%AE%E9%99%A2.jpg) | 主樓二樓柱廊尖拱兩肩呈流暢外凸的哥德雙圓弧曲線（39.jpg、40.jpg、46.jpg） | 39-r2.jpg、40-r2.jpg、46-r2.jpg 二樓柱廊尖拱兩側斜肩線條略偏直，近看稍帶倒V三角形折線感 | 輕微 | 為二樓尖拱兩肩弧線增加外凸圓弧弧度與平滑細分（每側4–5段弧），使哥德尖拱輪廓更柔順 | 2→3 | 複核者確認已修正 |
+| 場地地面五處空洞（薄扶林道東坡與行人路交界、西廣場與車道間及東南護土牆轉角三角形破洞） | 周邊 | [2006](https://commons.wikimedia.org/wiki/File:The_Two_Old_Chowsheds_of_Dairy_Farm,_Hong_Kong.JPG) | 薄扶林道行人路、東側草坡、南廣場、彎曲車道、上層護土牆東南轉角與下層樹籬花園東北緣之間地面與斜坡連續密合，無空洞缺口或透底縫隙（01.jpg、16.jpg、18.jpg、39.jpg、40.jpg、44.jpg） | Round 4 已封合薄扶林道行人路、西廣場車道間及東南外角，但南前庭護土牆東南轉角（upperPoly 斜角、下層樹籬花園東北緣 midTerrace 與東側草坡 eastIn 交界處）仍遺留一處三角形凹坑與浮空草坡底縫，於 map-close.png、viewer.png、view-orbit.png、sheet.png、view-cowsheds.png 及 44-r4.jpg 斜視角透出底圖／天空背景色 | 一般 | 將東側草坡內緣 eastIn 補齊 [19.5, 49.0, 3.60] 緊貼上層護土牆東南角，並於 upperPoly 斜牆、midTerrace 樹籬花園北石緣與東坡之間加建實心不透明斜坡草土楔體（底裙延伸至 y=0.02 並內縮壓入東坡下緣），完全封合所有斜視／仰視角之三角形透底缺口且保持 0 地面空洞、0 共面疊面 | 3→5 | 複核者確認已修正 |
+| 地面板、牛棚窗框、迴廊樓板、門廊露台、屋頂桁架與指示牌九處共面疊面 | 走近看 | [2006](https://commons.wikimedia.org/wiki/File:The_Two_Old_Chowsheds_of_Dairy_Farm,_Hong_Kong.JPG) | 鋪地接縫、牛棚木窗內凹玻璃、迴廊地磚、門廊露台與牌面均乾淨俐落無閃爍疊面（01.jpg、06.jpg、24.jpg、34.jpg、40.jpg、44.jpg） | 最新 main `flicker` 檢查測出 9 處共面疊面（北門石牆與上層平台底面 75 m²、東西磚道與南廣場重疊 26.1 m²、北門草坡與磚道重疊 15.1 m²、北門招牌 15 m²、牛棚窗框與玻璃 12 m²、一樓迴廊地磚 6 m²、門廊露台 3.5 m²、屋頂端桁 3.2 m² 及指示牌面 2.7 m²） | 輕微 | 切齊各鋪地與北門綠地接縫至行人路內緣（零重疊）、牛棚木窗改四邊框包夾內凹玻璃、內縮迴廊與門廊露台花磚、移除與山牆重疊之屋頂端桁並於招牌／指示牌面啟用 polygonOffset，使 `npm run flicker -- bethanie` 零疊面 | 3→4 | 複核者確認已修正 |
 
 ### 招牌和文字
 
@@ -202,6 +206,17 @@
 | Pok Fu Lam Road | 照片讀得到 | [2026-04-25](https://commons.wikimedia.org/wiki/File:Pok_Fu_Lam_Road_name_board_25-04-2026.jpg) |
 | 薄扶林道 | 照片讀得到 | [2026-04-25](https://commons.wikimedia.org/wiki/File:Pok_Fu_Lam_Road_name_board_25-04-2026.jpg) |
 
+### 量色
+
+| 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
+|---|---|---|---|---|---|
+| 主樓暖米白批盪 | [2010-01-09](https://commons.wikimedia.org/wiki/File:HK_B%C3%A9thanie_Front.JPG) | #f4f8f4 | #d3cdc0 | 太暗：亮度 83，照片 97（先確認兩邊同是受光面或同是陰影）；太乾淨：大片深淺起伏 0.2，照片 4.3，缺污漬、水痕或修補的色差；太平滑：細紋理 0.3，照片 3.1 | — |
+| 南前庭細磚鋪地 | [2010-01-09](https://commons.wikimedia.org/wiki/File:HK_B%C3%A9thanie_Front.JPG) | #7c7577 | #90877b | 色相偏黃，照片偏紅；太花：大片深淺起伏 5.4，照片 0.5 | — |
+| 八角牛棚純白抹灰牆 | [2006](https://commons.wikimedia.org/wiki/File:The_Two_Old_Chowsheds_of_Dairy_Farm,_Hong_Kong.JPG) | #ecece6 | #d2d1cf | 接近 | — |
+| 八角牛棚炭灰坡頂 | [2006](https://commons.wikimedia.org/wiki/File:The_Two_Old_Chowsheds_of_Dairy_Farm,_Hong_Kong.JPG) | #3f4448 | #303840 | 接近 | — |
+| 西側毛石護土牆 | [2014-08-02](https://commons.wikimedia.org/wiki/File:M0103_B%C3%A9thanie15.JPG) | #c5a27a | #685b4a | 大：太灰：飽和度 12，照片 27；太暗：亮度 39，照片 69（先確認兩邊同是受光面或同是陰影）；太乾淨：大片深淺起伏 2.5，照片 6.7，缺污漬、水痕或修補的色差；太平滑：細紋理 2.4，照片 10.1 | 31.jpg 為低角度西斜夕陽直射西向毛石護土牆，模型固定日照來自東南致該西向牆處於背光陰影面 |
+| 北門粗鑿花崗石牆 | [2026-04-25](https://commons.wikimedia.org/wiki/File:The_Hong_Kong_Academy_and_Performing_Arts_B%C3%A9thanie_Landmark_Heritage_Campus_25-04-2026(2).jpg) | #ab9379 | #97865f | 色相偏黃，照片偏橙；太乾淨：大片深淺起伏 3.9，照片 7.8，缺污漬、水痕或修補的色差 | — |
+
 ## 空間抽查
 
 | 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
@@ -215,10 +230,10 @@
 
 ## 現況
 
-- 已核對方向與部位：已完成第 2–3 輪全面精修與獨立盲審複核（模型版本 `16fe20ff80447a8edfca`，`Bethanie Blind Reviewer`），全數 **12／12 項合格**、全部 **22／22 項差異確認已修正**、**53／53 標牌文字實景核實**，涵蓋深炭黑遮陽格柵玻璃屋頂、東西立面 8 開間哥德雙圓弧尖拱、階梯狀低矮北翼（顯露白色教堂後殿）與藍綠鋼框 X 撐玻璃電梯廳、無摩天樓倒影山林天空窗玻璃、小教堂空心室內（密合尖拱窗框無藍天漏光、連續中殿與後殿哥德肋拱穹頂、束柱、深木祭壇華蓋、長椅及具人物五官細節之背光彩繪玻璃）與外視灰銀鉛線白石窗花、無尖刺曲線飛扶壁與小圓孔、純白雙八角牛棚與無白脊炭灰頂、暖米黃弧形橫拱迴廊天花與 45° 六瓣星花磚及開放端頭、正門無破面三格氣窗／乳白階梯鐵花 MEP 雙門／拉絲黃銅全文古蹟牌、兩座花崗石指引碑與薄扶林道 139 號街名牌、薄扶林道北門連通上坡磚車道與 2026-04 明渠草坡灌木無露縫、四款分區真實石砌、西步道東側高聳毛石護土牆與下層服務路、真鏤穿三葉草車道矮牆／薄紅磚壓頂／紅白升降閘／復古六角街燈，以及南端車道順坡羽化收口與濃密薄扶林密林山坡。
-- 仍為估計或未核實之處：各樓層精確竣工標高據古蹟辦 1:1000 圖則（HKM9387a）與 2010–2026 現場照片比例校準；小教堂正北後殿底層及東僱工區中庭缺乏地面近照，按航拍與西側對稱推定；東雙折側梯大型花崗石碑字跡於現有公開照片不可辨而留白；牛棚缺乏 2006 年後新照；不重現可更換之活動海報、節慶盆栽與工程圍欄。
+- 已核對方向與部位：第 2–3 輪獨立盲審複核（模型版本 `16fe20ff80447a8edfca`，`Bethanie Blind Reviewer`）已獲 **12／12 項合格**、全部 **22／22 項差異確認已修正**、**53／53 標牌文字實景核實**；第 4 輪獨立盲審複核（模型版本 `dedbb072e69bd60f6cd8`，`independent-blind-reviewer-r4`）通過 **11／12 項**並確認差異 `#24`（全部 9 處共面疊面、迴廊花磚與牛棚四邊窗框）完全修正，僅餘 `#23`（`context`，一般）南前庭護土牆東南轉角處一塊斜視三角形破洞。第 5 輪（模型版本 `e28abe95fe3ec8f0ac7c`）於 `eastIn` 補齊 `[19.5, 49.0, 3.60]` 緊貼上層護土牆東南角，並在 `upperPoly` 斜牆、`midTerrace` 樹籬花園北石緣與東坡之間加建實心不透明斜坡草土楔體（底裙落至 `y = 0.02` 並內縮壓入東坡下緣），於 `map-close.png`、`viewer.png`、`view-orbit.png`、`sheet.png`、`view-cowsheds.png` 及 `44-r5.jpg` 逐像素驗證零底圖／天空色穿漏，於最終版本重測 6 種主要材料 `--look` 色值（零未解釋大色差），並已通過第 5 輪獨立盲審複核（**12／12 全項合格**、`likeness: 4`、全部 **24／24 項差異確認已修正**、0 新差異）。
+- 仍為估計或未核實之處：各樓層精確竣工標高據古蹟辦 1:1000 圖則（HKM9387a）與 2010–2026 現場照片比例校準；小教堂正北後殿底層及東僱工區中庭缺乏地面近照，按航拍與西側對稱推定；東雙折側梯大型花崗石碑字跡於現有公開照片不可辨而留白；牛棚缺乏 2006 年後新照；不重現可更換之活動海報、節慶盆栽與工程圍欄。主樓、小教堂、牛棚與石牆已於 `close/materials.js` 內建專屬世界空間批盪水漬、簷口垂痕、迴廊頂陰影與毛石風化著色器（未另疊共用 `HK_PROPS.weather`）；`site` 提示之 `slits 1`（`x -6.5, z 80.5`）為車道三葉草鏤空欄杆實體透孔、`no floor 1`（`x 19.9, z -11.2`）為戶外濃密林冠下方具邊緣羽化透明材質之東坡草地，均屬戶外景觀正常構造。
 - Blender 混合重建：使用 Blender 5.2.6 LTS 執行 `npm run hybrid -- bethanie --rebuild`（`stable=True`），6 支腳本（`balustrade.py`、`parapet_frieze.py`、`pinnacle.py`、`chapel_window.py`、`flying_buttress.py`、`cupola.py`）全數位元組一致重建，零 `__pycache__`，遠景零洩漏；地圖近景與單體各掛接 `bethanieBalustrade × 78`、`bethanieParapetFrieze × 31`、`bethaniePinnacle × 22`、`bethanieChapelWindow × 6`、`bethanieFlyingButtress × 8`、`bethanieCupola × 2`（共 147 實例）。
-- 檢查結果：模型版本 `16fe20ff80447a8edfca`，遠景預算（`29,681` 面／`78` draw／`84 KB`）、近景預算（`552,236` 面，`< 600k`）、`detail`（細密件 `0.1%`、平色面 `0.9%`）、`terrain`（`0 / 0`）、`scope`（`Shared: 0`）、`links`（35 條 `0 dead`）、`thumb`、`inspect`、6/6 空間抽查及第 3 輪獨立盲審（45 張實景對照＋16 張行人視角，12/12 項合格、22/22 差異確認修妥）全數通過；尚未於實體手機實測。
+- 檢查結果：模型版本 `e28abe95fe3ec8f0ac7c`（基準 `origin/main` `23316c2`），`site`（`0 holes`、`0 floating`、`1% bare foot`、`no floor 1`）、`flicker`（零疊面）、遠景預算（`30,587` 面／`79` draw／`86 KB`）、近景預算（`553,172` 面，`< 600k`）、`detail`（細密件 `0.1%`、平色面 `0.9%`）、`terrain`（`0 / 0`）、`scope`（`Shared: 0`）、`links`（35 條 `0 dead`）、`fonts.test.mjs`（6/6 通過）、`thumb`、`build`、`inspect`（0 errors）、6/6 空間抽查（雙近景通過）、6 種主要材料 `--look` 量色及第 5 輪獨立盲審複核（12/12 合格、24/24 差異結案）全數通過，尚未於實體手機實測。
 
 ## 學到甚麼
 

@@ -5,22 +5,26 @@ window.bethanieStreet=(kit,ctx)=>{
   const {PFL_KERB,mats}=ctx;
   const atlas=hk.atlas;
 
-  function buildRibbon(pts,d0,d1,y0,y1,mat,name=""){
+  function buildRibbon(pts,d0,d1,y0,y1,mat,name="",i0=0,i1=pts.length-1,shared=null){
     const pos=[],uv=[],idx=[];
-    const norms=[],sLen=[0];
-    for(let i=1;i<pts.length;i++)sLen.push(sLen[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
-    for(let i=0;i<pts.length;i++){
-      const p0=pts[Math.max(0,i-1)],p1=pts[Math.min(pts.length-1,i+1)];
-      const dx=p1[0]-p0[0],dz=p1[1]-p0[1],dl=Math.hypot(dx,dz)||1;
-      norms.push([-dz/dl,dx/dl]);
+    let norms,sLen,totalLen;
+    if(shared){({norms,sLen,totalLen}=shared);}
+    else{
+      norms=[];sLen=[0];
+      for(let i=1;i<pts.length;i++)sLen.push(sLen[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+      for(let i=0;i<pts.length;i++){
+        const p0=pts[Math.max(0,i-1)],p1=pts[Math.min(pts.length-1,i+1)];
+        const dx=p1[0]-p0[0],dz=p1[1]-p0[1],dl=Math.hypot(dx,dz)||1;
+        norms.push([-dz/dl,dx/dl]);
+      }
+      totalLen=sLen[sLen.length-1]||1;
     }
-    const totalLen=sLen[sLen.length-1]||1;
-    for(let i=0;i<pts.length;i++){
+    for(let i=i0;i<=i1;i++){
       const [px,pz]=pts[i],[nx,nz]=norms[i],u=sLen[i]/totalLen;
       pos.push(px+nx*d0,y0,pz+nz*d0);uv.push(u,0);
       pos.push(px+nx*d1,y1,pz+nz*d1);uv.push(u,1);
-      if(i>0){
-        const k=(i-1)*2;
+      if(i>i0){
+        const k=(i-i0-1)*2;
         idx.push(k,k+3,k+2,k,k+1,k+3);
       }
     }
@@ -38,10 +42,8 @@ window.bethanieStreet=(kit,ctx)=>{
   const whiteTex=mats.street.white;
   const DUSK=atlas?`outgoingLight=mix(outgoingLight,vec3(.014,.032,.041),(1.-fade)*.96);`:"";
 
-  // 1. Interlocking Grey Brick Footway along Pok Fu Lam Road
-  const footMat=new T.MeshStandardMaterial({color:0x86817a,map:whiteTex,roughness:0.94,transparent:true,depthWrite:false,side:T.DoubleSide});
-  footMat.userData.quiet="studio_only_road_extension";
-  mats.shade(footMat,"pfl-footway",`
+  // 1. Interlocking Grey Brick Footway along Pok Fu Lam Road (opaque middle frontage so site ground is watertight; only outer ends fade!)
+  const FOOT_SHADER=`
     vec2 q=hkPos.xz,s=vec2(.22,.11),g=q/s;g.x+=mod(floor(g.y),2.)*.5;
     vec2 id=floor(g),r=min(fract(g),1.-fract(g))*s;
     float fw=btFine(q),near=1.-smoothstep(.003,.016,fw);
@@ -53,19 +55,33 @@ window.bethanieStreet=(kit,ctx)=>{
     float light=dot(outgoingLight,vec3(.333))/max(dot(diffuseColor.rgb,vec3(.333)),.01);
     outgoingLight=c*light*${atlas?".68":".86"};
     if(btNight>.5)outgoingLight+=c*.24;
+  `;
+  const footMatSolid=new T.MeshStandardMaterial({color:0x86817a,map:whiteTex,roughness:0.94,transparent:false,depthWrite:true,side:T.DoubleSide});
+  footMatSolid.userData.quiet="studio_only_road_extension";
+  mats.shade(footMatSolid,"pfl-footway-solid",FOOT_SHADER);
+
+  const footMat=new T.MeshStandardMaterial({color:0x86817a,map:whiteTex,roughness:0.94,transparent:true,depthWrite:false,side:T.DoubleSide});
+  footMat.userData.quiet="studio_only_road_extension";
+  mats.shade(footMat,"pfl-footway",FOOT_SHADER+`
     float fade=smoothstep(0.,.12,vMapUv.x)*(1.-smoothstep(.88,1.,vMapUv.x));
     ${DUSK}
     diffuseColor.a=fade;
   `);
 
-  // 2. Granite Kerb along Pok Fu Lam Road
-  const kerbMat=new T.MeshStandardMaterial({color:atlas?0x68655e:0x969188,map:whiteTex,roughness:0.90,transparent:true,depthWrite:false,side:T.DoubleSide});
-  kerbMat.userData.quiet="studio_only_road_extension";
-  mats.shade(kerbMat,"pfl-kerb",`
+  // 2. Granite Kerb along Pok Fu Lam Road (opaque middle frontage; only outer ends fade!)
+  const KERB_SHADER=`
     vec2 q=hkPos.xz;float fw=btFine(q);
     float seg=abs(fract(vMapUv.x*160.)-.5);
     outgoingLight*=.76+.22*hsHash(vec2(floor(vMapUv.x*160.),3.))+.12*(hsValue(q*18.)-.5);
     outgoingLight*=1.-.40*smoothstep(.44,.49,seg)*min(1.,.02/fw);
+  `;
+  const kerbMatSolid=new T.MeshStandardMaterial({color:atlas?0x68655e:0x969188,map:whiteTex,roughness:0.90,transparent:false,depthWrite:true,side:T.DoubleSide});
+  kerbMatSolid.userData.quiet="studio_only_road_extension";
+  mats.shade(kerbMatSolid,"pfl-kerb-solid",KERB_SHADER);
+
+  const kerbMat=new T.MeshStandardMaterial({color:atlas?0x68655e:0x969188,map:whiteTex,roughness:0.90,transparent:true,depthWrite:false,side:T.DoubleSide});
+  kerbMat.userData.quiet="studio_only_road_extension";
+  mats.shade(kerbMat,"pfl-kerb",KERB_SHADER+`
     float fade=smoothstep(0.,.12,vMapUv.x)*(1.-smoothstep(.88,1.,vMapUv.x))${atlas?"*(1.-vMapUv.y*.32)":""};
     ${DUSK}
     diffuseColor.a=fade;
@@ -101,10 +117,17 @@ window.bethanieStreet=(kit,ctx)=>{
     diffuseColor.a=fade;
   `);
 
-  const rib=buildRibbon(PFL_KERB,-2.6,0.0,0.14,0.14,footMat,"studio_only_road_extension");
-  buildRibbon(PFL_KERB,0.0,0.24,0.14,0.14,kerbMat,"studio_only_road_extension");
-  buildRibbon(PFL_KERB,0.24,0.28,0.14,0.01,kerbMat,"studio_only_road_extension");
-  buildRibbon(PFL_KERB,0.24,0.24+roadW,0.01,0.01,roadMat,"studio_only_road_extension");
+  // Split Pok Fu Lam Road footway & kerb into opaque middle frontage (1..9) + fading outer ends (0..1, 9..10)
+  const rib=buildRibbon(PFL_KERB,-2.6,0.0,0.14,0.14,footMat,"studio_only_road_extension",0,1);
+  buildRibbon(PFL_KERB,-2.6,0.0,0.14,0.14,footMatSolid,"studio_only_road_extension",1,9,rib);
+  buildRibbon(PFL_KERB,-2.6,0.0,0.14,0.14,footMat,"studio_only_road_extension",9,10,rib);
+  buildRibbon(PFL_KERB,0.0,0.24,0.14,0.14,kerbMat,"studio_only_road_extension",0,1,rib);
+  buildRibbon(PFL_KERB,0.0,0.24,0.14,0.14,kerbMatSolid,"studio_only_road_extension",1,9,rib);
+  buildRibbon(PFL_KERB,0.0,0.24,0.14,0.14,kerbMat,"studio_only_road_extension",9,10,rib);
+  buildRibbon(PFL_KERB,0.24,0.28,0.14,0.01,kerbMat,"studio_only_road_extension",0,1,rib);
+  buildRibbon(PFL_KERB,0.24,0.28,0.14,0.01,kerbMatSolid,"studio_only_road_extension",1,9,rib);
+  buildRibbon(PFL_KERB,0.24,0.28,0.14,0.01,kerbMat,"studio_only_road_extension",9,10,rib);
+  buildRibbon(PFL_KERB,0.24,0.24+roadW,0.01,0.01,roadMat,"studio_only_road_extension",0,10,rib);
 
   // 4. Official HK_PROPS.roadside Furniture along Pok Fu Lam Road
   const r=window.HK_PROPS.roadside({hk,group:ground,seed:"bethanie"});

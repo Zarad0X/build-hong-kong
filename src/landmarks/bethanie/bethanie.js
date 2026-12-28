@@ -358,11 +358,12 @@ window.buildBethanie=detail=>{
     }
   }
 
-  // Veranda floor slabs (45° star tiles on top, warm cream soffits below) + 1/F horizontal trim kept below floor deck!
-  box(body,verandaTile,MX,Y.gfFloor+0.04,MZ,X1-X0-0.08,0.08,Z1-Z0-0.08);
-  box(body,verandaTile,MX,Y.f1Floor-0.14,MZ,X1-X0-0.10,0.28,Z1-Z0-0.10);
+  // Veranda floor slabs (45° star tiles extend cleanly under balustrades to colonnade centerline, avoiding any exposed edge strip or coplanar flicker)
+  box(body,verandaTile,MX,Y.gfFloor+0.04,MZ,X1-X0-0.50,0.06,Z1-Z0-0.50);
+  box(body,stucco,MX,Y.f1Floor-0.16,MZ,X1-X0-0.10,0.24,Z1-Z0-0.10);
+  box(body,verandaTile,MX,Y.f1Floor-0.015,MZ,X1-X0-0.50,0.05,Z1-Z0-0.50);
   box(body,stucco,MX,Y.cornice-0.16,MZ,X1-X0-0.10,0.32,Z1-Z0-0.10);
-  box(body,trim,MX,Y.f1Floor-0.14,MZ,X1-X0+0.34,0.18,Z1-Z0+0.34);
+  box(body,trim,MX,Y.f1Floor-0.16,MZ,X1-X0+0.34,0.18,Z1-Z0+0.34);
   box(body,trim,MX,Y.cornice-0.02,MZ,X1-X0+0.44,0.26,Z1-Z0+0.44);
 
   // Shaded Inner Masonry Sanatorium Core Walls + Grey Granite Skirting (24, 25, 45!)
@@ -496,11 +497,11 @@ window.buildBethanie=detail=>{
   const pcArchSpring=Y.plaza+2.45;  // lowered springing + tall sharp pointed rise (39, 40, 46!)
 
   const pcFront=edge([pcX0,pcZ1-0.30],[pcX1,pcZ1-0.30]);
-  buildArchBay(base,pcFront,-pcW/2,pcW/2,Y.plaza,pcArchSpring,pcTop,3.65,true,0.62,1.12);
+  buildArchBay(base,pcFront,-pcW/2,pcW/2,Y.plaza,pcArchSpring,pcTop-0.05,3.65,true,0.62,1.12);
   const pcEast=edge([pcX1-0.30,pcZ1],[pcX1-0.30,pcZ0]);
   const pcWest=edge([pcX0+0.30,pcZ0],[pcX0+0.30,pcZ1]);
-  buildArchBay(base,pcEast,-pcProj/2,pcProj/2,Y.plaza,pcArchSpring+0.08,pcTop,3.55,true,0.58,1.42);
-  buildArchBay(base,pcWest,-pcProj/2,pcProj/2,Y.plaza,pcArchSpring+0.08,pcTop,3.55,true,0.58,1.42);
+  buildArchBay(base,pcEast,-pcProj/2,pcProj/2,Y.plaza,pcArchSpring+0.08,pcTop-0.05,3.55,true,0.58,1.42);
+  buildArchBay(base,pcWest,-pcProj/2,pcProj/2,Y.plaza,pcArchSpring+0.08,pcTop-0.05,3.55,true,0.58,1.42);
 
   // Two-stage stepped corner Gothic buttresses on ALL 4 corners + grey granite boots + white downspouts (39, 40, 46!)
   for(const sx of [-1,1]){
@@ -518,10 +519,11 @@ window.buildBethanie=detail=>{
     box(base,stucco,bx+sx*0.30,Y.plaza+5.42,pcZ1-0.18,0.26,2.40,0.62);
     // Rear corner piers + granite boots
     box(base,graniteAshlar,bx,Y.plaza+0.42,pcZ0+0.44,1.00,0.84,1.00);
-    box(base,trim,bx,pcTop+0.52,(pcZ0+pcZ1)/2,0.38,1.04,pcProj);
+    box(base,trim,bx,pcTop+0.49,(pcZ0+pcZ1)/2,0.38,1.10,pcProj);
   }
-  box(base,verandaTile,MX,pcTop-0.16,(pcZ0+pcZ1)/2,pcW-0.12,0.32,pcProj);
-  box(base,trim,MX,pcTop+0.53,pcZ1-0.18,pcW+0.16,1.06,0.38);
+  box(base,stucco,MX,pcTop-0.18,(pcZ0+pcZ1)/2,pcW-0.12,0.28,pcProj);
+  box(base,verandaTile,MX,pcTop+0.005,(pcZ0+pcZ1)/2-0.14,pcW-0.46,0.05,pcProj-0.36);
+  box(base,trim,MX,pcTop+0.50,pcZ1-0.18,pcW+0.16,1.12,0.38);
   box(base,trim,MX,pcPara+0.04,pcZ1-0.18,pcW+0.28,0.12,0.48);
   if(!far){
     box(base,railGlass,MX,pcPara+0.24,pcZ1-0.18,pcW-0.28,0.34,0.03);
@@ -638,7 +640,7 @@ window.buildBethanie=detail=>{
     face(roof,nightStudioCeil,[xEave,Y.studioEaves-0.14,stZ0+0.15],[xEave,Y.studioEaves-0.14,stZ1-0.15],[MX,Y.ridge-0.14,stZ1-0.15],[MX,Y.ridge-0.14,stZ0+0.15]);
     face(roof,studioGlass,[xEave,Y.studioEaves,stZ0+0.10],[xEave,Y.studioEaves,stZ1-0.10],[MX,Y.ridge,stZ1-0.10],[MX,Y.ridge,stZ0+0.10]);
     const nRafters=far?6:13;
-    for(let i=0;i<=nRafters;i++){
+    for(let i=1;i<nRafters;i++){
       const rz=stZ0+0.15+(stLen-0.30)*i/nRafters;
       beam(roof,studioFrame,[xEave,Y.studioEaves+0.05,rz],[MX,Y.ridge+0.05,rz],0.11,0.11);
     }
@@ -646,7 +648,7 @@ window.buildBethanie=detail=>{
     for(let p=1;p<nPurlins;p++){
       const f=p/nPurlins;
       const px=xEave+(MX-xEave)*f,py=Y.studioEaves+(Y.ridge-Y.studioEaves)*f+0.07;
-      box(roof,studioFrame,px,py,stMZ,0.07,0.09,stLen-0.25);
+      box(roof,studioFrame,px,py,stMZ,0.07,0.09,stLen-0.62);
     }
   }
   box(roof,darkCharcoal,MX,Y.ridge+0.10,stMZ,0.28,0.22,stLen+0.20);
@@ -1212,24 +1214,30 @@ window.buildBethanie=detail=>{
       const fe=edge(pB,pA);
       fe.panel(body,cowshedStucco,0,y0+3.35,0.04,fe.w-0.95,0.14,0.10);
       if(k%2===0){
-        // 2×2 four-pane square deep teak-brown window (exact 44.jpg!)
-        const wy=y0+2.20,ww=1.68,wh=1.64;
+        // 2×2 four-pane square deep teak-brown window (4-bar outer frame around recessed glass -> zero coplanar flicker!)
+        const wy=y0+2.20,ww=1.68,wh=1.64,fw=0.09;
         fe.panel(body,cowshedStucco,0,wy-wh/2-0.08,0.08,ww+0.28,0.12,0.18);
-        fe.panel(body,teakWood,0,wy,0.04,ww,wh,0.10);
-        fe.panel(body,winGlass,0,wy,0.075,ww-0.18,wh-0.18,0.05);
+        fe.panel(body,winGlass,0,wy,0.055,ww-fw*2+0.02,wh-fw*2+0.02,0.04);
+        fe.panel(body,teakWood,0,wy+wh/2-fw/2,0.05,ww,fw,0.10);
+        fe.panel(body,teakWood,0,wy-wh/2+fw/2,0.05,ww,fw,0.10);
+        fe.panel(body,teakWood,-ww/2+fw/2,wy,0.05,fw,wh-fw*2,0.10);
+        fe.panel(body,teakWood,ww/2-fw/2,wy,0.05,fw,wh-fw*2,0.10);
         if(!far){
-          fe.panel(body,teakWood,0,wy,0.098,0.065,wh-0.12,0.03);
-          fe.panel(body,teakWood,0,wy,0.098,ww-0.12,0.065,0.03);
+          fe.panel(body,teakWood,0,wy,0.092,0.065,wh-fw*2,0.028);
+          fe.panel(body,teakWood,0,wy,0.092,ww-fw*2,0.065,0.028);
         }
       }else{
-        // Paired narrow deep teak-brown timber windows (exact 44.jpg!)
-        const wy=y0+2.10,ww=0.70,wh=1.56;
+        // Paired narrow deep teak-brown timber windows (4-bar outer frame around recessed glass -> zero coplanar flicker!)
+        const wy=y0+2.10,ww=0.70,wh=1.56,fw=0.07;
         for(const s of [-1,1]){
           const u=s*0.46;
           fe.panel(body,cowshedStucco,u,wy-wh/2-0.07,0.08,ww+0.18,0.11,0.16);
-          fe.panel(body,teakWood,u,wy,0.04,ww,wh,0.10);
-          fe.panel(body,winGlass,u,wy,0.075,ww-0.14,wh-0.14,0.05);
-          if(!far)fe.panel(body,teakWood,u,wy,0.098,ww-0.10,0.055,0.03);
+          fe.panel(body,winGlass,u,wy,0.055,ww-fw*2+0.02,wh-fw*2+0.02,0.04);
+          fe.panel(body,teakWood,u,wy+wh/2-fw/2,0.05,ww,fw,0.10);
+          fe.panel(body,teakWood,u,wy-wh/2+fw/2,0.05,ww,fw,0.10);
+          fe.panel(body,teakWood,u-ww/2+fw/2,wy,0.05,fw,wh-fw*2,0.10);
+          fe.panel(body,teakWood,u+ww/2-fw/2,wy,0.05,fw,wh-fw*2,0.10);
+          if(!far)fe.panel(body,teakWood,u,wy,0.092,ww-fw*2,0.055,0.028);
         }
       }
       if(!far)fe.panel(body,innerDark,0,y0+0.55,0.03,0.18,0.18,0.06);
@@ -1303,13 +1311,14 @@ window.buildBethanie=detail=>{
     ground.add(m);
   }
 
-  // 5a. East Pok Fu Lam Road Hillside Bank (north end tucked solidly into retaining wall & footpath — ZERO gap in 03.jpg!)
+  // 5a. East Pok Fu Lam Road Hillside Bank (aligned to PFL_KERB bends & tucked under opaque footway — ZERO seam holes!)
   const eastIn=[
     [39.4,91.0,0.40],[39.6,76.0,0.42],[37.5,66.0,0.75],[25.4,63.2,2.15],
-    [23.2,53.2,2.40],[20.0,47.5,3.80],[19.6,24.0,3.85],[19.2,2.0,3.85],
-    [18.8,-16.0,3.70],[16.0,-33.8,3.45],[12.5,-39.5,1.65],[10.6,-42.6,0.12]
+    [23.2,53.2,2.40],[19.5,49.0,3.60],[19.5,47.5,3.80],[19.8,42.0,3.82],[19.6,24.0,3.85],[19.5,18.0,3.85],
+    [19.2,2.0,3.85],[19.1,-2.0,3.82],[18.8,-16.0,3.70],[18.6,-18.5,3.68],[16.0,-34.0,3.45],
+    [12.5,-39.5,1.65],[10.6,-42.6,0.12]
   ];
-  const eastOut=eastIn.map(([ix,iz])=>[pflInnerX(iz)+(iz<-36?0.45:0.0),iz,iz<-36?0.12:0.14]);
+  const eastOut=eastIn.map(([ix,iz])=>[pflInnerX(iz)+0.55,iz,0.10]);
   buildBank(eastIn,eastOut,far?3:6);
 
   // 5b. West Coastal Hillside Bank
@@ -1339,8 +1348,8 @@ window.buildBethanie=detail=>{
   ];
   buildBank(northIn,northOut,far?3:6);
 
-  // 5e. Interior Landscaped Ground Fill plugging between ramp, mid-terrace & lower cowshed plaza
-  slab(ground,lawnMat,[[-12.0,52.5],[24.5,52.5],[39.8,64.0],[39.8,91.0],[5.0,91.0],[-4.0,81.5],[-10.8,69.0]],0.02,0.08);
+  // 5e. Interior Landscaped Ground Fill sealing seamlessly between upper plateau, west slope, ramp, mid-terrace & lower cowshed plaza (ZERO holes at x -13.5,z 56 & x 19.8,z 51.1!)
+  slab(ground,lawnMat,[[-16.2,52.2],[17.0,52.2],[17.0,47.2],[21.2,47.2],[24.8,52.8],[39.8,64.0],[39.8,91.0],[5.0,91.0],[-4.0,81.5],[-13.8,69.0],[-14.4,61.6]],0.00,0.08);
 
   // Lower Wellcome Theatre Pale Sandy-Beige Courtyard & Pure-White Perimeter Wall (44.jpg!)
   slab(ground,checkerPlaza,[[-3,66],[16,65],[22,86],[11,91.4],[-2,84]],0.04,0.10);
@@ -1354,11 +1363,11 @@ window.buildBethanie=detail=>{
   // Upper Béthanie Hilltop Stone-Retained Plateau (natural HK split-granite rubble retaining walls, 31.jpg!)
   const upperPoly=[[-18.8,-34.5],[17.6,-34.5],[20.0,49.0],[15.2,53.2],[-15.5,53.2],[-18.8,36.5]];
   slab(ground,westRubble,upperPoly,0.06,Y.plaza-0.18);
-  // Radial curved pale-grey bands + dark grey-brown bricks across South forecourt (39, 40, 41 — Finding #12!)
-  slab(ground,pavePlaza,[[-16.5,33.5],[19.5,33.5],[19.8,48.8],[14.8,52.8],[-14.2,52.8],[-16.5,37.0]],Y.plaza-0.12,0.12);
-  // West narrow brick promenade walkway, East side brick walkway & Chapel brick courtyard
-  slab(ground,paveBrick,[[-18.6,-33.5],[-13.9,-33.5],[-13.9,36.0],[-18.6,36.0]],Y.plaza-0.12,0.12);
-  slab(ground,paveBrick,[[11.5,-24.0],[19.6,-24.0],[19.6,36.0],[11.5,36.0]],Y.plaza-0.12,0.12);
+  // Radial curved pale-grey bands + dark grey-brown bricks across South forecourt (starts at south facade line Z=34.4 -> zero overlap & clear of Z=33.5 camera plane!)
+  slab(ground,pavePlaza,[[-18.6,34.4],[19.6,34.4],[19.8,48.8],[14.8,52.8],[-14.2,52.8],[-18.6,36.5]],Y.plaza-0.12,0.12);
+  // West narrow brick promenade walkway, East side brick walkway & Chapel brick courtyard (stop cleanly at z=34.4 -> zero coplanar overlap w/ pavePlaza!)
+  slab(ground,paveBrick,[[-18.6,-33.5],[-13.9,-33.5],[-13.9,34.4],[-18.6,34.4]],Y.plaza-0.12,0.12);
+  slab(ground,paveBrick,[[11.5,-24.0],[19.6,-24.0],[19.6,34.4],[11.5,34.4]],Y.plaza-0.12,0.12);
   slab(ground,paveBrick,[[-14.2,-23.5],[11.8,-23.5],[11.8,5.5],[-14.2,5.5]],Y.plaza-0.12,0.12);
 
   // TALL ROUGH RUBBLE-GRANITE RETAINING WALL IMMEDIATELY EAST OF WEST WALKWAY (exact 31.jpg, Finding #20!)
@@ -1397,6 +1406,28 @@ window.buildBethanie=detail=>{
   // Mid landscaped stone-retained garden terrace between Béthanie forecourt & Wellcome Theatre
   slab(ground,westRubble,[[-2.0,53.2],[23.5,53.2],[25.8,63.5],[-2.0,63.5]],0.06,Y.midTerrace);
   slab(ground,lawnMat,[[-1.4,53.8],[23.0,53.8],[25.2,63.0],[-1.4,63.0]],Y.midTerrace+0.04,0.10);
+  // Solid sloped earth-grass embankment closing the SE retaining-wall corner cleanly between upperPoly, midTerrace & East hillside (Finding #23!)
+  {
+    const seTop=[
+      [14.8,2.36,53.28],[23.2,2.36,53.28],[19.5,3.56,49.0],
+      [24.4,2.08,53.5],[23.0,3.10,46.4],[19.4,3.58,46.4]
+    ];
+    const sePos=[],seIdx=[];
+    for(const p of seTop)sePos.push(p[0],p[1],p[2]);
+    for(const p of seTop)sePos.push(p[0],0.02,p[2]);
+    seIdx.push(0,1,2, 1,3,2, 2,3,4, 2,4,5);
+    const ring=[0,1,3,4,5,2];
+    for(let i=0;i<ring.length;i++){
+      const a=ring[i],b=ring[(i+1)%ring.length],ab=a+6,bb=b+6;
+      seIdx.push(ab,bb,b, ab,b,a);
+    }
+    const seGeo=new T.BufferGeometry();
+    seGeo.setAttribute("position",new T.Float32BufferAttribute(sePos,3));
+    seGeo.setIndex(seIdx);seGeo.computeVertexNormals();
+    const seMesh=new T.Mesh(seGeo,lawnMat);
+    seMesh.receiveShadow=true;
+    ground.add(seMesh);
+  }
   for(const [a,b] of [[[-2.2,52.8],[15.2,52.8]],[[15.2,52.8],[19.8,48.8]],[[19.8,48.8],[19.4,24.0]]]){
     const fe=edge(a,b);
     fe.panel(ground,stucco,0,Y.plaza+0.55,0,fe.w,1.10,0.26);
@@ -1448,14 +1479,14 @@ window.buildBethanie=detail=>{
   }
 
   // 5f. CONNECTED NORTH GATE UPHILL BRICK DRIVEWAY & WARM BUFF-GRANITE TIERED RETAINING WALLS (exact 01, 02, 05, 16! Finding #13!)
-  // Upper tiered buff-granite retaining wall supporting North Wing + connected curving brick driveway ascending behind the North Gate!
-  slab(ground,buffAshlar,[[-14.5,-32.0],[16.8,-32.0],[12.0,-42.0],[-8.5,-42.0]],0.06,Y.plaza-0.45);
-  // Lower gatehouse entrance apron + continuous curving brick uphill driveway sweeping SW from North Gate piers up to West terrace!
-  slab(ground,paveBrick,[[-6.5,-42.0],[10.5,-42.0],[7.4,-45.2],[6.0,-50.1],[1.3,-54.6],[-1.2,-52.2],[-6.8,-46.8]],0.04,0.10);
-  // Grass & soil verge plugging the triangular verge directly in front of North Gate sign wall, retaining-wall toe & concrete drainage channel (01, 03!)
-  slab(ground,lawnMat,[[11.8,-38.5],[14.8,-41.8],[13.2,-44.2],[9.6,-48.8],[6.2,-47.8],[7.4,-44.2]],0.04,0.095);
+  // Upper tiered buff-granite retaining wall supporting North Wing (abuts upperPoly cleanly at z=-34.5 with offset bottom y=0.01 -> zero coplanar flicker!)
+  slab(ground,buffAshlar,[[-14.5,-34.4],[16.8,-34.4],[12.0,-42.0],[-8.5,-42.0]],0.01,Y.plaza-0.40);
+  // Lower gatehouse entrance apron + non-overlapping landscaped verges snapped exactly to footMatSolid inner kerb edge (zero flicker, zero holes!)
+  slab(ground,paveBrick,[[-6.8,-46.8],[-6.5,-42.0],[7.5,-42.0],[5.2,-47.3],[6.50,-48.95],[5.58,-50.04],[0.60,-55.02],[-1.2,-52.2]],0.04,0.10);
+  // Grass & soil verge directly in front of North Gate sign wall, retaining-wall toe & concrete drainage channel (01, 03!)
+  slab(ground,lawnMat,[[7.5,-42.0],[11.8,-38.5],[14.45,-39.20],[12.46,-41.89],[6.50,-48.95],[5.2,-47.3]],0.00,0.135);
   // Landscaped woodland verge behind & directly beneath North Gate right-hand wrought-iron fence wing (eliminates sky void on far right of 01.jpg!)
-  slab(ground,lawnMat,[[1.8,-54.2],[-2.5,-58.8],[-11.0,-53.5],[-7.0,-46.0],[-0.4,-51.2]],0.04,0.095);
+  slab(ground,lawnMat,[[-6.8,-46.8],[-1.2,-52.2],[0.60,-55.02],[-1.38,-57.00],[-11.0,-53.5]],0.00,0.135);
   const northDrivePts=[
     [1.8,-50.5,0.15],[-2.5,-47.8,0.52],[-7.2,-45.5,1.25],[-11.8,-43.2,2.15],[-15.2,-39.5,3.15],[-16.6,-34.2,4.15],[-16.4,-30.5,4.48]
   ];

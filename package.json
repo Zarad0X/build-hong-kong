@@ -43,6 +43,7 @@
     "ground": "node tools/ground.mjs",
     "blocks": "node tools/blocks.mjs",
     "walkways": "node tools/walkways.mjs",
+    "far-city": "node tools/far-city.mjs",
     "ready": "node tools/ready.mjs",
     "build": "node tools/build-site.mjs",
     "pages:sync": "node tools/fonts.mjs --check && npm run build && node tools/pages.mjs sync",

@@ -15,9 +15,9 @@ import {landmarkViews} from "./street.mjs";
 const read=async name=>{const ctx=vm.createContext({});ctx.window=ctx;vm.runInContext(await readFile(path.join(source,name),"utf8"),ctx);return ctx;};
 
 test("every street surface names the scripts that build it",async()=>{
-  const {HK_STREETS}=await read("districts/streets.js"),files=await readdir(path.join(source,"districts/ground"));
+  const {HK_STREETS,HK_FAR_SCRIPTS}=await read("districts/streets.js"),files=await readdir(path.join(source,"districts/ground"));
   assert(HK_STREETS.length);
-  const named=new Set(HK_STREETS.flatMap(street=>[...street.scripts,...street.planting??[]]));
+  const named=new Set(HK_STREETS.flatMap(street=>[...street.scripts,...street.planting??[]]).concat(HK_FAR_SCRIPTS));
   assert.deepEqual([...named].sort(),files.map(name=>"districts/ground/"+name).sort());
   for(const {box,coordinates} of HK_STREETS) assert(box[0]<box[2]&&box[1]<box[3]&&coordinates.length===2);
 });
@@ -165,4 +165,9 @@ test("a landmark's photographs are seen from the same places in its street",()=>
   // Heading 90: the model's front (+Z, south when unturned) looks west. The camera stands 10 m west of it.
   assert.deepEqual(views["03"].eye,[-10,1.6,-111.2]);assert.equal(views["03"].across,50);assert.equal(views["03"].date,"2022-11-05");
   assert.equal(landmarkViews({...place,coordinates:[113,22]},areas,match,[]),null);
+});
+
+test("a landmark whose own name says plaza, street or bridge still makes the blocks give way",async()=>{
+  const cover=await landmarkCover([114.17365,22.28],[-60,-60,60,60]);
+  assert([...cover.values()].includes("plaza"));
 });

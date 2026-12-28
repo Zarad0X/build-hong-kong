@@ -209,7 +209,7 @@
       seen.add(part.geometry);
       for(const material of [].concat(part.material)){
         seen.add(material);
-        for(const value of Object.values(material)) if(value?.isTexture&&!value.isRenderTargetTexture) seen.add(value);
+        for(const key in material) if(material[key]?.isTexture&&!material[key].isRenderTargetTexture) seen.add(material[key]);
       }
     });
     for(const resource of seen) resource?.dispose?.();
@@ -224,6 +224,8 @@
       .scale(vector(metre,-metre,metre))
       .multiply(new T.Matrix4().makeRotationX(Math.PI/2));
     const scene=new T.Scene();
+    // Nothing moves the scene itself; were it worked out anew each frame, so would be everything in it.
+    scene.matrixAutoUpdate=false;
     const camera=new T.Camera();
     const raycaster=new T.Raycaster();
     const inverseProjection=new T.Matrix4();
@@ -255,8 +257,10 @@
     // Starts the shaders of a hidden model and resolves once the driver has them, at most 1.5 s later.
     // Not compileAsync: it throws if the model is given up, and its materials disposed, while it waits.
     // A few at a time (src/steps.js), and then each is asked for its inputs, which waits for the graphics card.
+    // What has been made comes before what is still to be made, so models appear one after another and not all at the end.
     async function compiled(model,wanted=()=>true,later=false){
       if(!renderer)return;
+      const rank=later?1:-.5;
       const parts=[],worn=new Set(),programs=new Set(),pause=ms=>new Promise(done=>setTimeout(done,ms));
       model.traverse(part=>{if(part.material)parts.push(part);});
       await work.add((function*(){
@@ -265,28 +269,30 @@
           for(const material of renderer.compile({traverse:see=>few.forEach(see),traverseVisible(){}},camera,scene))worn.add(material);
           yield;
         }
-      })(),later);
+      })(),rank);
       if(wanted())for(const material of worn)for(const program of renderer.properties.get(material).programs?.values()??[])programs.add(program);
       const from=performance.now();
       while(wanted()&&performance.now()-from<1500&&[...programs].some(program=>!program.isReady()))await pause(20);
-      await work.add((function*(){for(const program of programs){if(!wanted())return;if(program.isReady()){program.getUniforms();yield;}}})(),later);
+      await work.add((function*(){for(const program of programs){if(!wanted())return;if(program.isReady()){program.getUniforms();yield;}}})(),rank);
       if(later)return;
       // Its pictures go to the card during the next few frames, not all in the one that first shows it.
       const mine=new Set();
-      if(wanted())for(const material of worn)for(const value of [...Object.values(material),...Object.values(renderer.properties.get(material).uniforms??{}).map(u=>u?.value)])
+      if(wanted())for(const material of worn)for(const value of [...picturesOf(material),...Object.values(renderer.properties.get(material).uniforms??{}).map(u=>u?.value)])
         if(value?.isTexture&&value.version>0&&value.image&&!value.isRenderTargetTexture){mine.add(value);uploads.add(value);}
       const since=performance.now();
       while(wanted()&&performance.now()-since<1500&&[...mine].some(picture=>uploads.has(picture))){map.triggerRepaint();await pause(20);}
       for(const picture of mine)uploads.delete(picture);
     }
+    let moved=false;
     const uploads=new Set();
+    // A twin (map-batching.js) reads its pictures from the first.
+    const picturesOf=material=>{const list=[];for(const key in material)if(material[key]?.isTexture)list.push(material[key]);return list;};
     function upload(){
       const from=performance.now();
-      for(const picture of uploads){if(performance.now()-from>3)return;uploads.delete(picture);renderer.initTexture(picture);}
+      for(const picture of uploads){if(performance.now()-from>(moved?3:12))return;uploads.delete(picture);renderer.initTexture(picture);}
     }
     // Everything that takes long is done here, in the pauses between frames: little of it while the map moves.
     // Until the visitor first moves it, the opening view is to be complete soon, and nothing else is begun.
-    let moved=false;
     map.on("movestart",event=>{if(event.originalEvent)moved=true;});
     const laying=()=>streets.some(street=>street.busy||street.growing);
     const work=window.createWorkQueue(later=>later&&(map.isMoving()||laying())?0:map.isMoving()?5:moved?16:40);
@@ -301,6 +307,23 @@
       for(const lod of lods){const wish=lod.wants();if(wish>most){most=wish;next=lod;}}
       if(next){next.ahead();map.triggerRepaint();}
     }
+    // A landmark stands still once it is made: where its thousands of parts are is worked out once, here, and those
+    // with a `tick` (the hands of a clock) again after it, in boc-map-lod.js. When all of it is out of sight three.js
+    // is not even asked to look through its parts.
+    const standing=[],sight=new T.Frustum(),hidden=[];
+    function still(model){
+      model.updateMatrixWorld(true);model.matrixWorldAutoUpdate=false;
+      standing.push({model,bounds:new T.Box3().setFromObject(model).expandByScalar(5)});
+    }
+    function hideUnseen(projection){
+      sight.setFromProjectionMatrix(projection);
+      for(let i=standing.length-1;i>=0;i--){
+        const {model,bounds}=standing[i];
+        if(!model.parent)standing.splice(i,1);
+        else if(model.visible&&!sight.intersectsBox(bounds)){model.visible=false;hidden.push(model);}
+      }
+    }
+    function showAgain(){for(const model of hidden)model.visible=true;hidden.length=0;}
     // Parts of the distant models that would cover well under a pixel are not drawn.
     // They are switched by layer, leaving each generator's own visibility flags alone.
     // A part returns before it reaches the size at which it was dropped.
@@ -343,7 +366,7 @@
         view.onMap.value=true;
         glazed.push(view);
       }
-      cover(model,meshes);
+      cover(model,meshes);still(model);
       const whole=new T.Box3().setFromObject(model).getBoundingSphere(new T.Sphere());
       details.push({parts:model.userData.sizedParts,centre:whole.center,radius:whole.radius,hidden:0});
       // Close exteriors are built on the way in: half of them take under 50 ms, and waiting for the view to
@@ -351,7 +374,7 @@
       // the middle of the view are built; the rest wait, since the slowest take a quarter of a second.
       const options={scene,base:model,target,isScenery,repaint:()=>map.triggerRepaint(),cache,
         busy:due=>map.isMoving()&&!touring&&!due,
-        warm:compiled,work:steps=>work.add(steps),early:handheld?1:.6,
+        still,warm:compiled,work:steps=>work.add(steps),early:handheld?1:.6,
         blend:()=>samples>1};
       // `closeUp` in landmark.json: [reference span in metres, mid pixels, close pixels].
       // A generator that has not adopted makeHKFinishes has no finished exterior to swap in.
@@ -728,7 +751,7 @@
               parts.push(street.blocks&&(yield* window.stepsOf(window.buildStreetBlocks,street.id)));
               return parts;
             })(),-1);
-          }).then(async parts=>{if(moved)await Promise.all(parts.filter(Boolean).map(part=>compiled(part)));return parts;}).then(([model,walks,city])=>{
+          }).then(async parts=>{for(const part of parts)if(part)window.HK_WEAR.all(part);if(moved)await Promise.all(parts.filter(Boolean).map(part=>compiled(part)));return parts;}).then(([model,walks,city])=>{
             street.model=model;
             model.position.copy(street.point);model.scale.setScalar(street.scale);
             scene.add(model);model.updateMatrixWorld(true);street.since=performance.now();
@@ -843,7 +866,9 @@
         rendered=true;
         renderer.resetState();
         upload();
+        hideUnseen(camera.projectionMatrix);
         renderer.render(scene,camera);
+        showAgain();
       },
       onRemove(){clearTimeout(cityTimer);cancelAnimationFrame(cityFrame);clearTimeout(pending);clearTimeout(retire);if(ground)release(ground);clearTimeout(minuteTimer);clearTimeout(resting);work.clear();for(const lod of lods)lod.stop();cache.clear();renderer?.dispose();}
     };
@@ -942,7 +967,7 @@
   }
 
   function startMap() {
-    Object.assign(window.HK_OCCLUSION,{repaint(){studio?.draw();map?.triggerRepaint();},most:smallScreen()?1.2e6:3.6e6});
+    Object.assign(window.HK_OCCLUSION,{repaint(){studio?.draw();map?.triggerRepaint();},most:smallScreen()?1.2e6:3.6e6,workers:!smallScreen()&&navigator.hardwareConcurrency>=6?2:1});
     try {
       map=new maplibregl.Map({
         container:"map",

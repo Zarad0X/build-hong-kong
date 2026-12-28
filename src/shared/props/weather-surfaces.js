@@ -124,7 +124,7 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
     // Laid over the material's own surface: hk.masonry, hk.tiles, a painted map or a shader of its own.
     const layered = before && before.length > 0;
     if (!layered) hk.shader(material, "hk-weather", "");
-    const base = material.onBeforeCompile;
+    const base = material.onBeforeCompile, look = window.HK_LOOK.of(material);
     material.customProgramCacheKey = () => "hk-weather|" + key;
     material.userData.mergeable = true;
     material.onBeforeCompile = (s, renderer) => {
@@ -134,6 +134,8 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
       const local = /uniform\s+mat4\s+hkLocal/.test(s.fragmentShader) ? "" : "uniform mat4 hkLocal;\n";
       s.fragmentShader = local + DECL + s.fragmentShader.replace("#include <opaque_fragment>", BODY + "\n#include <opaque_fragment>");
     };
+    const { wTone, wDirt, wMore, wPeel, wStain, ...later } = own;
+    window.HK_LOOK.set(material, { wTone, wDirt, wMore, wPeel, wStain }, later, look);
     materials.add(material);
     return material;
   }

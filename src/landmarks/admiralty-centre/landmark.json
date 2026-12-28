@@ -1,0 +1,135 @@
+{
+  "id": "admiralty-centre",
+  "name": "海富中心",
+  "english": "Admiralty Centre",
+  "district": "金鐘",
+  "year": 1980,
+  "builder": "buildAdmiraltyCentre",
+  "order": 1038,
+  "coordinates": [
+    114.165116,
+    22.279353
+  ],
+  "heading": 33.95,
+  "height": 125.7,
+  "breadth": 124.6,
+  "shape": "兩座切角的深色玻璃方塔，一高一矮，站在同一個石面平台上；平台頂有暗紅粗帶，牆身藍灰與米灰相間，三面各有一個拱形石環圍着紅色菱形。",
+  "credit": "1980 年落成 · 王歐陽建築師事務所",
+  "sources": [
+    [
+      "地政總署建築物記錄（經 Esri 中國（香港）轉載）",
+      "https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71"
+    ],
+    [
+      "維基百科：落成年份、建築師、樓層",
+      "https://zh.wikipedia.org/wiki/%E6%B5%B7%E5%AF%8C%E4%B8%AD%E5%BF%83"
+    ],
+    [
+      "維基共享：東面和前庭（2025-05）",
+      "https://commons.wikimedia.org/wiki/File:HK_Admiralty_Rodney_Street_footbridge_view_bus_stop_near_Admiralty_Centre_n_MTR_station_E_exit_and_entrance_May_2025_R12S.jpg"
+    ],
+    [
+      "維基共享：東面（2006-05）",
+      "https://commons.wikimedia.org/wiki/File:HK_QWB_Admiralty_Centre_n.jpg"
+    ],
+    [
+      "維基共享：夏慤道（2023-05）",
+      "https://commons.wikimedia.org/wiki/File:Harcourt_Road_in_Admiralty_2023_05_part2.jpg"
+    ],
+    [
+      "維基共享：北面平台和樓梯槽（2020-01）",
+      "https://commons.wikimedia.org/wiki/File:HK_%E9%87%91%E9%90%98_Admiralty_Centre_%E5%A4%8F%E6%85%A4%E9%81%93_Harcourt_Road_footbridge_view_January_2020_SS2_02.jpg"
+    ],
+    [
+      "維基共享：添馬看兩座塔（2013-08）",
+      "https://commons.wikimedia.org/wiki/File:Admiralty_Centre_2013.jpg"
+    ],
+    [
+      "維基共享：二座切角（2011-11）",
+      "https://commons.wikimedia.org/wiki/File:Admiralty_Centre_Tower_2.jpg"
+    ],
+    [
+      "維基共享：一座西南面（2025-05）",
+      "https://commons.wikimedia.org/wiki/File:HK_Admiralty_footbridge_view_office_buildings_facade_May_2025_R12S_01.jpg"
+    ],
+    [
+      "維基共享：德立街騎樓（2021-06）",
+      "https://commons.wikimedia.org/wiki/File:Admiralty_Centre_entry_12-06-2021.jpg"
+    ],
+    [
+      "維基共享：德立街石級（2023-01）",
+      "https://commons.wikimedia.org/wiki/File:Admiralty_Centre_12-01-2023.jpg"
+    ],
+    [
+      "維基共享：大堂內的車站入口（2022-05）",
+      "https://commons.wikimedia.org/wiki/File:Admiralty_Station_Exit_A_2022_05_part1.jpg"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "整幢"
+    ],
+    [
+      "street",
+      "夏慤道"
+    ],
+    [
+      "rodney",
+      "樂禮街"
+    ],
+    [
+      "escalator",
+      "夏慤道扶手電梯"
+    ],
+    [
+      "arcade",
+      "德立街騎樓"
+    ],
+    [
+      "name",
+      "樓名與標誌"
+    ],
+    [
+      "bridge",
+      "行人天橋"
+    ],
+    [
+      "harbour",
+      "海港一面"
+    ],
+    [
+      "glass",
+      "玻璃"
+    ],
+    [
+      "roof",
+      "屋頂"
+    ]
+  ],
+  "scenery": [
+    "admiralty-centre_ground",
+    "admiralty-centre_opposite"
+  ],
+  "occlusion": true,
+  "props": [
+    "cladding",
+    "rooms",
+    "weather",
+    "roadside",
+    "grove"
+  ],
+  "shadows": true,
+  "closeUp": [
+    90,
+    30,
+    78
+  ],
+  "azimuth": 2.6,
+  "focusZoom": 17.2,
+  "pinBearing": 140,
+  "color": "#3f6470",
+  "viewerLight": {
+    "study": true
+  }
+}

@@ -11,7 +11,7 @@
 // (transparent or custom-shader materials, render hooks, sheared transforms)
 // is left exactly where the generator put it.
 // Batches are also split by part size, and each model lists them smallest first
-// in userData.sizedParts, so the map can skip parts far below one pixel.
+// in userData.sizedParts, and those of the copies in one draw in userData.copySizes, so the map can skip parts far below one pixel.
 (() => {
   "use strict";
   const T=window.THREE;
@@ -260,6 +260,43 @@
   }
   window.HK_WEAR={dress,of,all(model){model.traverse(mesh=>{if(mesh.isMesh)dress(mesh);});}};
 
+  // The copies of an instanced mesh, largest first, with the size of each: seen from afar app.js draws only as many as
+  // are large enough to see. In one draw there may be one long rail and a thousand bolts.
+  function bySize(mesh,local){
+    const n=mesh.count,{instanceMatrix:places,instanceColor:colours}=mesh,sizes=new Float32Array(n);
+    if(!mesh.geometry.boundingSphere)mesh.geometry.computeBoundingSphere();
+    if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox();
+    // Written out on the arrays: a map holds a hundred thousand copies.
+    const {center,radius}=mesh.geometry.boundingSphere,edges=mesh.geometry.boundingBox.getSize(extent).toArray(),m=places.array,l=local.elements,low=[Infinity,Infinity,Infinity],high=[-Infinity,-Infinity,-Infinity];
+    let least=Infinity,most=0,scale=0;
+    for(let i=0;i<n;i++){
+      const at=i*16;let long=0;
+      for(let k=0;k<3;k++){
+        const x=m[at+k*4],y=m[at+k*4+1],z=m[at+k*4+2],own=x*x+y*y+z*z;if(own>scale)scale=own;
+        const u=l[0]*x+l[4]*y+l[8]*z,v=l[1]*x+l[5]*y+l[9]*z,w=l[2]*x+l[6]*y+l[10]*z,edge=edges[k]*edges[k]*(u*u+v*v+w*w);if(edge>long)long=edge;
+        const middle=m[at+k]*center.x+m[at+4+k]*center.y+m[at+8+k]*center.z+m[at+12+k];if(middle<low[k])low[k]=middle;if(middle>high[k])high[k]=middle;
+      }
+      // Read back: it is a little rounded in the array, and none may come out larger than the largest.
+      sizes[i]=Math.sqrt(long);const size=sizes[i];if(size<least)least=size;if(size>most)most=size;
+    }
+    if(!(least<most*.8))return;      // all alike, or all shrunk to nothing: they go together (sizedParts)
+    // Sorted as numbers, which is ten times as fast: how much smaller than the largest, in thousandths, then its place.
+    const order=new Float64Array(n);
+    for(let i=0;i<n;i++)order[i]=Math.floor((1-sizes[i]/most)*1000)*n+i;
+    order.sort();for(let i=0;i<n;i++)order[i]%=n;
+    // Round all the copies, before some are left out; three.js would go through every one of them again, more slowly.
+    const [x,y,z]=low.map((v,k)=>(v+high[k])/2);
+    mesh.boundingSphere=new T.Sphere(new T.Vector3(x,y,z),Math.hypot(high[0]-x,high[1]-y,high[2]-z)+radius*Math.sqrt(scale));
+    for(const list of [places,colours])if(list){
+      const {array,itemSize}=list,old=array.slice(0,n*itemSize);
+      order.forEach((from,to)=>{for(let k=0;k<itemSize;k++)array[to*itemSize+k]=old[from*itemSize+k];});
+      list.needsUpdate=true;
+    }
+    // Within a thousandth the order is as it was: each size is taken as the largest that follows.
+    const sorted=mesh.userData.copySizes=Float32Array.from(order,i=>sizes[i]);
+    for(let i=n-2;i>=0;i--)if(sorted[i]<sorted[i+1])sorted[i]=sorted[i+1];
+  }
+
   // Returns the meshes that count as the building itself for picking.
   window.batchLandmarkForMap=(model,isScenery)=>{
     model.updateMatrixWorld(true);
@@ -267,7 +304,7 @@
     const shared=new Map();
     const pickable=[];
     const sized=[];
-    const keep=(mesh,size)=>{sized.push({mesh,size});};
+    const keep=(mesh,size)=>{sized.push({mesh,size});},alive=new Set();
     const split=[];
 
     function visit(node,scenery,ordered){
@@ -306,6 +343,7 @@
           return;
         }
         if(!scenery) pickable.push(node);
+        if(ordered)alive.add(node);
         if(!node.children.length&&node.layers.mask===1&&node.geometry?.attributes?.position&&!node.isSkinnedMesh)
           keep(node,featureSize(node,new T.Matrix4().multiplyMatrices(toLocal,node.matrixWorld)));
       }
@@ -446,6 +484,8 @@
     }
     window.HK_WEAR.all(model);
     model.updateMatrixWorld(true);
+    for(const {mesh} of sized)
+      if(mesh.isInstancedMesh&&mesh.count>8&&!alive.has(mesh)&&![].concat(mesh.material).some(material=>material.transparent))bySize(mesh,new T.Matrix4().multiplyMatrices(toLocal,mesh.matrixWorld));
     // Smallest first, so a single cursor can hide and restore parts as the view changes.
     model.userData.sizedParts=sized.sort((a,b)=>a.size-b.size);
     return pickable;

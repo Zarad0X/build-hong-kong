@@ -23,7 +23,7 @@ test("a function gets a form that can stop, and gives the same in one go and in 
     const KINDS={square:n=>{const out=[];for(let i=0;i<n;i++)out.push(i*i);return out;},pair(n){let s=0;for(const k of [n,n])s+=k;return s;}};
     const kit={once:new Map(),keep(key,make){if(!this.once.has(key))this.once.set(key,make());return this.once.get(key);}};
     function sum(list){let s=0;list.forEach((v,i)=>{for(let k=0;k<v;k++)s+=i;});return s;}
-    const pick=(kind,{size=3}={})=>{const make=KINDS[kind];return make(size);};
+    const pick=(kind,{size=3}={})=>{const make=Object.hasOwn(KINDS,kind)&&KINDS[kind];return make(size);};
     window.buildIt=(size)=>{
       const seen=[],early=n=>{for(let i=0;i<9;i++)if(i===n)return i;return -1;};
       for(const kind in KINDS){if(kind==="none")continue;seen.push(pick(kind,{size}));}
@@ -35,6 +35,7 @@ test("a function gets a form that can stop, and gives the same in one go and in 
   const whole=JSON.parse(vm.runInContext("JSON.stringify(buildIt(5))",ctx)),[made,stops]=await stopped(ctx,"stepsOf(buildIt,5)");
   assert.deepEqual(whole,[[0,1,4,9,16],10,4,4,[0,1,3],1225,"none"]);
   assert.deepEqual(made,whole);
+  assert(addPauses("window.f=(o,k)=>{const make=k in o&&o[k];return make(1);};","t.js").code.includes("make.steps"));
   assert(stops>10,`only ${stops} stops`);
 });
 

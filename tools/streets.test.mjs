@@ -166,3 +166,8 @@ test("a landmark's photographs are seen from the same places in its street",()=>
   assert.deepEqual(views["03"].eye,[-10,1.6,-111.2]);assert.equal(views["03"].across,50);assert.equal(views["03"].date,"2022-11-05");
   assert.equal(landmarkViews({...place,coordinates:[113,22]},areas,match,[]),null);
 });
+
+test("a landmark whose own name says plaza, street or bridge still makes the blocks give way",async()=>{
+  const cover=await landmarkCover([114.17365,22.28],[-60,-60,60,60]);
+  assert([...cover.values()].includes("plaza"));
+});

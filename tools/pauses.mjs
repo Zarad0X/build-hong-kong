@@ -214,7 +214,9 @@ export function addPauses(code,name="script"){
     const f=own.get(n),sure=runs(f)&&!(isFn(up.get(n))&&up.get(n).params.includes(n));
     if(isFn(n)&&can.has(n)){
       if(n.type==="FunctionDeclaration")return `function ${n.id.name}(...given){return HK_STEPS.all(${steps(n)}(...given));}function* ${steps(n)}(${params(n)})${body(n)}`;
-      return `window.inSteps(${star(n)})`;
+      // A small one is called at once a hundred thousand times over: for that it stays as written.
+      const plain=code.slice(n.start,n.end);
+      return `window.inSteps(${star(n)}${plain.length<300?`,${up.get(n).method?"function":""}${plain}`:""})`;
     }
     if(n.type==="Property"&&n.method&&can.has(n.value))return `${code.slice(n.key.start,n.key.end)}:${emit(n.value)}`;
     if(n.type==="Program"||n.type==="BlockStatement")return list(n,n.body,n.type==="BlockStatement"&&(isFn(up.get(n))?runs(up.get(n)):sure));
@@ -226,8 +228,13 @@ export function addPauses(code,name="script"){
       if(may&&n.optional){          // k.age?.(): the ChainExpression around it holds nothing else
         const whole=up.get(n).type==="ChainExpression";
         if(whole)return `(${emit(n.callee)}==null?undefined:${may==="name"?`yield* stepsOf(${[n.callee,...n.arguments].map(emit).join(",")})`:`yield* HK_STEPS.of(${member(n)})`})`;
-      }else if(may==="name")return `(yield* stepsOf(${[n.callee,...n.arguments].map(emit).join(",")}))`;
-      else if(may==="member")return `(yield* HK_STEPS.of(${member(n)}))`;
+      }else if(may){
+        // Written out where that is short: going through stepsOf costs more than many of these functions do themselves.
+        const c=n.callee,direct=c.type==="Identifier"||c.type==="MemberExpression"&&!c.computed&&c.object.type==="Identifier";
+        const given=n.arguments.map(emit).join(",");
+        if(direct&&given.length<240&&!/yield|=>|function/.test(given)){const f=code.slice(c.start,c.end);if(c.type==="Identifier"&&can.has(meaning(c)?.fn))return `(yield* ${f}.steps(${given}))`;return `(${f}.steps?yield* ${f}.steps(${given}):${f}(${given}))`;}
+        return may==="name"?`(yield* stepsOf(${emit(c)}${given&&","+given}))`:`(yield* HK_STEPS.of(${[emit(c.object),c.computed?emit(c.property):JSON.stringify(c.property.name)].join(",")}${given&&","+given}))`;
+      }
     }
     // A loop with a single statement gets a look at the clock too.
     if(sure&&isLoop(n)&&n.body.type!=="BlockStatement"&&n.body.type!=="EmptyStatement"&&(depth(n.body)<2||busy(n.body))){

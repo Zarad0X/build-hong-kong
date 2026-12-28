@@ -6,6 +6,8 @@
 //   npm run perf -- --rounds 3                the middle one of three (times vary by a tenth from run to run)
 //   npm run perf -- --phone                   390 points wide, sharp, a processor four times slower
 //
+// scripts hold: lists and objects left once the garbage is gone. Lists already copied into a mesh are to be emptied
+// (list.length=0) when a function that stays, such as onBeforeCompile, was made next to them: it keeps them all alive.
 // halts: what long tasks take beyond 50 ms. per frame: work of the page for one frame while the view turns.
 // Requests, KB, draws, triangles, shaders and MB hardly change from run to run or between computers; the times are those
 // of this computer. A slower time is worth a look when it is worse in every round. Run nothing else meanwhile.
@@ -25,7 +27,7 @@ const districts={
 };
 // name, unit, how much worse is worth a mark, and from how much on
 const columns=[["requests","",.1,5],["KB","KB",.05,40],["ready","ms",.15,300],["script","ms",.1,250],["halts","ms",.25,150],["draws","",.05,30],["triangles","k",.05,60],
-  ["shaders","",.1,30],["geometry","MB",.05,8],["pictures","MB",.05,15],["per frame","ms",.1,.6],["slow frame","ms",.3,8]];
+  ["shaders","",.1,30],["geometry","MB",.05,8],["pictures","MB",.05,15],["scripts hold","MB",.08,8],["per frame","ms",.1,.6],["slow frame","ms",.3,8]];
 
 const inside=()=>{
   const seen=window.HK_PERF={ready:0,halts:0,gaps:[]};let three;
@@ -94,8 +96,9 @@ async function measure(dir,camera,phone){
     const script=await spent("ScriptDuration"),{files,...now}=await page.evaluate(`(${standing})()`);
     const weights=await Promise.all(files.map(async name=>{const file=path.join(dir,decodeURIComponent(new URL(name).pathname));try{return gzipSync(await readFile(file)).length;}catch{return 0;}}));
     if(page.errors.length)console.error(`  page errors: ${page.errors.slice(0,3).join(" | ")}`);
-    const before=await spent("TaskDuration"),turned=await page.evaluate(`(${turn})()`);
-    return {requests:files.length,KB:weights.reduce((a,b)=>a+b,0)/1024,script,...now,"per frame":(await spent("TaskDuration")-before)/turned.frames,...turned};
+    const before=await spent("TaskDuration"),turned=await page.evaluate(`(${turn})()`),after=await spent("TaskDuration");
+    await page.send("HeapProfiler.collectGarbage");
+    return {"scripts hold":(await page.send("Runtime.getHeapUsage")).usedSize/1e6,requests:files.length,KB:weights.reduce((a,b)=>a+b,0)/1024,script,...now,"per frame":(after-before)/turned.frames,...turned};
   }finally{await page.close();await server.close();}
 }
 
@@ -130,7 +133,7 @@ async function main(args){
       for(const [key,unit,share,least] of columns){
         const now=middle.at(-1)[key],before=against?middle[0][key]:null,show=n=>n.toFixed(key.includes("frame")?1:0).padStart(8);
         const more=before===null?0:now-before,mark=more>least&&more>before*share;if(mark)worse++;
-        console.log(`  ${key.padEnd(11)}${before===null?"":show(before)+" →"}${show(now)} ${unit}${mark?"   ← worse":""}`);
+        console.log(`  ${key.padEnd(13)}${before===null?"":show(before)+" →"}${show(now)} ${unit}${mark?"   ← worse":""}`);
       }
     }
     if(against)console.log(worse?`\n${worse} worse. If the change is worth it, say so in the pull request.`:"\nNothing is worse.");

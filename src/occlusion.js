@@ -171,8 +171,8 @@ window.HK_OCCLUSION=(()=>{
       if(repaint&&api.upload){await Promise.all([t,sky].map(cells=>api.upload(cells,by)));if(gone){t.dispose();sky.dispose();return;}}
       shade.hkOcc.value.dispose();shade.hkOcc.value=t;shade.hkOccCell.value=r.cell;shade.hkOccCut.value=r.cut;
       shade.hkOccDay.value.dispose();shade.hkOccDay.value=sky;
-      // The card has its own copy from then on. The tools may draw one model with several renderers.
-      if(repaint)for(const cells of [t,sky])cells.onUpdate=()=>{cells.image.data=null;};
+      // The numbers are kept: a prop of the pool is worn by several models, and when one of them is given up and its
+      // textures with it, the next to be drawn sends them to the card again.
       root.updateWorldMatrix(true,false);
       shade.hkOccAt.value.makeTranslation(-r.min[0],-r.min[1],-r.min[2]).premultiply(new T.Matrix4().makeScale(1/(x*r.cell),1/(y*r.cell),1/(z*r.cell))).multiply(root.matrixWorld.clone().invert());
       if(!repaint){lit=strength*whole;return;}

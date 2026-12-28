@@ -326,7 +326,7 @@
       // From here on three.js takes it for one of its own.
       Object.assign(renderer.properties.get(cells),{__webglTexture:block.made,__webglInit:true,__version:cells.version});
       cells.addEventListener("dispose",()=>{gl.deleteTexture(block.made);renderer.properties.remove(cells);});
-      image.data=null;block.done();
+      block.done();
       return true;
     }
     function upload(){

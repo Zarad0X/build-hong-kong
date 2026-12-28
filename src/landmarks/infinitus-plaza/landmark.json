@@ -1,0 +1,147 @@
+{
+  "id": "infinitus-plaza",
+  "name": "無限極廣場",
+  "english": "Infinitus Plaza",
+  "district": "上環",
+  "year": 1988,
+  "builder": "buildInfinitusPlaza",
+  "order": 1038,
+  "coordinates": [
+    114.15368,
+    22.28641
+  ],
+  "heading": 32,
+  "height": 118.1,
+  "breadth": 64,
+  "shape": "一幢藍綠色鏡面玻璃的扁長六角高樓，西北長面有一條深色凹槽由上直落；腳下的商場平台包着印滿白色扇葉花的玻璃屏。",
+  "credit": "1988 年落成 · 伍振民建築師事務所",
+  "builtBy": "",
+  "sources": [
+    [
+      "地政總署建築物記錄（經 Esri 中國（香港）轉載）",
+      "https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71"
+    ],
+    [
+      "地圖輪廓、門口和天橋",
+      "https://www.openstreetmap.org/way/158306315"
+    ],
+    [
+      "維基百科：落成年份、建築師、改名",
+      "https://zh.wikipedia.org/wiki/%E7%84%A1%E9%99%90%E6%A5%B5%E5%BB%A3%E5%A0%B4_(%E9%A6%99%E6%B8%AF)"
+    ],
+    [
+      "維基共享：德輔道中正面（2020-01）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_Lee_Kum_Kee_Infinitus_Plaza_January_2020_SSG_02.jpg"
+    ],
+    [
+      "維基共享：西南角全幢（2020-01）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_211_Des_Voeux_Road_Central_Wing_On_Centre_Rumsey_Street_Infinitus_Plaza_January_2020_SSG.jpg"
+    ],
+    [
+      "維基共享：林士街（2024-04）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Wing_On_Centre_Rumsey_Street_Infinitus_Plaza_Lee_Kum_Kee_April_2024_R12S.jpg"
+    ],
+    [
+      "維基共享：干諾道中高架橋（2024-06）",
+      "https://commons.wikimedia.org/wiki/File:HK_Central_bus_view_%E5%B9%B2%E8%AB%BE%E9%81%93%E4%B8%AD_Connaught_Road_buildings_facades_June_2024_R12S_03.jpg"
+    ],
+    [
+      "維基共享：干諾道中晴天（2013-04）",
+      "https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_Connaught_Road_Central_office_building_facades_%E7%84%A1%E9%99%90%E6%A5%B5%E5%BB%A3%E5%A0%B4_Infinitus_Plaza_n_Road_bridge_n_COSCO_Tower_April_2013.JPG"
+    ],
+    [
+      "維基共享：北面平台（2019-07）",
+      "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_Central_footbridge_Connaught_Road_%E7%84%A1%E9%99%90%E6%A5%B5%E5%BB%A3%E5%A0%B4_Infinitus_Plaza_July_2019_SSG_01.jpg"
+    ],
+    [
+      "維基共享：東南面（2022-11）",
+      "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_Li_Po_Chun_Chambers_Wing_On_Centre_November_2022_Px3_03.jpg"
+    ],
+    [
+      "維基共享：正門（2022-10）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_%E7%84%A1%E9%99%90%E6%A5%B5%E5%BB%A3%E5%A0%B4_Infinitus_Plaza_office_building_October_2022_Px3_01.jpg"
+    ],
+    [
+      "維基共享：大堂（2022-10）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_%E7%84%A1%E9%99%90%E6%A5%B5%E5%BB%A3%E5%A0%B4_Infinitus_Plaza_office_building_October_2022_Px3_03.jpg"
+    ]
+  ],
+  "focusFrom": {
+    "eye": [
+      -30,
+      -130,
+      85
+    ],
+    "look": [
+      -5,
+      0
+    ]
+  },
+  "views": [
+    [
+      "orbit",
+      "整幢"
+    ],
+    [
+      "street",
+      "德輔道中"
+    ],
+    [
+      "entrance",
+      "正門"
+    ],
+    [
+      "lobby",
+      "大堂"
+    ],
+    [
+      "rumsey",
+      "林士街"
+    ],
+    [
+      "connaught",
+      "干諾道中"
+    ],
+    [
+      "bridge",
+      "天橋接口"
+    ],
+    [
+      "slot",
+      "長面凹槽"
+    ],
+    [
+      "podium",
+      "扇葉玻璃"
+    ],
+    [
+      "roof",
+      "屋頂"
+    ]
+  ],
+  "scenery": [
+    "infinitus_ground"
+  ],
+  "occlusion": true,
+  "props": [
+    "cladding",
+    "rooms",
+    "weather",
+    "roadside",
+    "grove"
+  ],
+  "shadows": true,
+  "closeUp": [
+    70,
+    30,
+    78
+  ],
+  "azimuth": 0.6,
+  "focusZoom": 17.2,
+  "pinBearing": 330,
+  "short": "無限極",
+  "color": "#6f8f99",
+  "viewerLight": {
+    "study": true
+  }
+}

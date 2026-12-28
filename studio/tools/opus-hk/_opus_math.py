@@ -225,6 +225,70 @@ def petal_prow_quad(petal, k):
     return [il, ol, or_, ir]
 
 
+def _seg_inter_2d(a, b, c, d):
+    """Exact 2D segment-segment intersection between a->b and c->d; returns (t, u, x, z) or None."""
+    ax, az = a
+    bx, bz = b
+    cx, cz = c
+    dx, dz = d
+    rx, rz = bx - ax, bz - az
+    sx, sz = dx - cx, dz - cz
+    den = rx * sz - rz * sx
+    if abs(den) < 1e-12:
+        return None
+    t = ((cx - ax) * sz - (cz - az) * sx) / den
+    u = ((cx - ax) * rz - (cz - az) * rx) / den
+    if -1e-6 <= t <= 1.0 + 1e-6 and -1e-6 <= u <= 1.0 + 1e-6:
+        return (t, u, ax + t * rx, az + t * rz)
+    return None
+
+
+def petal_balcony_perimeter(petal, k, arc_off=-0.05, prow_inset=0.08):
+    """Return the SINGLE clean, non-self-intersecting outer balcony perimeter polyline for storey k.
+    Traces curved arc (0..uL) -> prow left -> prow front -> prow right -> curved arc (uR..1),
+    eliminating ALL internal handrail X-crossings and overlapping glass balustrade panels!
+    """
+    if not (1 <= k <= N_STOREYS - 1):
+        n_u = 14
+        return [petal_arc_pt(petal, i / n_u, k, arc_off) for i in range(n_u + 1)]
+    q = petal_prow_quad(petal, k)
+    if not q:
+        n_u = 14
+        return [petal_arc_pt(petal, i / n_u, k, arc_off) for i in range(n_u + 1)]
+    il, ol, or_, ir = q
+    nx, nz = ol[0] - il[0], ol[1] - il[1]
+    nl = math.hypot(nx, nz) or 1.0
+    nx, nz = nx / nl, nz / nl
+    tx, tz = or_[0] - ol[0], or_[1] - ol[1]
+    tl = math.hypot(tx, tz) or 1.0
+    tx, tz = tx / tl, tz / tl
+    il_i = (il[0] + tx * prow_inset, il[1] + tz * prow_inset)
+    ol_i = (ol[0] + tx * prow_inset - nx * prow_inset, ol[1] + tz * prow_inset - nz * prow_inset)
+    or_i = (or_[0] - tx * prow_inset - nx * prow_inset, or_[1] - tz * prow_inset - nz * prow_inset)
+    ir_i = (ir[0] - tx * prow_inset, ir[1] - tz * prow_inset)
+
+    n_dense = 128
+    dense = [petal_arc_pt(petal, i / n_dense, k, arc_off) for i in range(n_dense + 1)]
+    u_l = u_r = p_l = p_r = None
+    for i in range(n_dense):
+        if u_l is None:
+            h = _seg_inter_2d(dense[i], dense[i + 1], il_i, ol_i)
+            if h:
+                u_l, p_l = (i + h[0]) / n_dense, (h[2], h[3])
+        if u_r is None:
+            h = _seg_inter_2d(dense[i], dense[i + 1], or_i, ir_i)
+            if h:
+                u_r, p_r = (i + h[0]) / n_dense, (h[2], h[3])
+    if u_l is None or u_r is None or u_l >= u_r:
+        n_u = 14
+        return [petal_arc_pt(petal, i / n_u, k, arc_off) for i in range(n_u + 1)]
+    n1 = max(2, round(14 * u_l))
+    n2 = max(2, round(14 * (1.0 - u_r)))
+    arc1 = [petal_arc_pt(petal, (u_l * i) / n1, k, arc_off) for i in range(n1)] + [p_l]
+    arc2 = [p_r] + [petal_arc_pt(petal, u_r + (1.0 - u_r) * i / n2, k, arc_off) for i in range(1, n2 + 1)]
+    return arc1 + [ol_i, or_i] + arc2
+
+
 def reed_column_pt(petal, reed_spec, t):
     """3D point (x, y, z) along one swaying external reed column for t in [0, 1].
     Sweeps helically WITH the petal storeys (kf) cleanly outside every curved and boat-deck balcony!

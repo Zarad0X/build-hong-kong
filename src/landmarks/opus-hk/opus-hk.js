@@ -183,6 +183,66 @@ window.buildOpusHk = function(detail) {
     ];
   }
 
+  function segInter2D(a, b, c, d) {
+    const rx = b[0] - a[0], rz = b[1] - a[1];
+    const sx = d[0] - c[0], sz = d[1] - c[1];
+    const den = rx * sz - rz * sx;
+    if (Math.abs(den) < 1e-12) return null;
+    const t = ((c[0] - a[0]) * sz - (c[1] - a[1]) * sx) / den;
+    const u = ((c[0] - a[0]) * rz - (c[1] - a[1]) * rx) / den;
+    if (t >= -1e-6 && t <= 1 + 1e-6 && u >= -1e-6 && u <= 1 + 1e-6) {
+      return [t, u, a[0] + t * rx, a[1] + t * rz];
+    }
+    return null;
+  }
+
+  // Exact 1:1 mirror of _opus_math.py petal_balcony_perimeter: single clean non-self-intersecting
+  // outer perimeter tracing arc(0..uL) -> prow left -> prow front -> prow right -> arc(uR..1).
+  function petalBalconyPerimeter(p, k, arcOff = -0.05, prowInset = 0.08) {
+    const plainArc = () => {
+      const nU = 14, pts = [];
+      for (let i = 0; i <= nU; i++) pts.push(petalArcPt(p, i / nU, k, arcOff));
+      return { pts, segs: [pts], prow: null };
+    };
+    if (k < 1 || k >= N_STOREYS) return plainArc();
+    const q = petalProwQuad(p, k);
+    if (!q) return plainArc();
+    const [il, ol, or_, ir] = q;
+    let nx = ol[0] - il[0], nz = ol[1] - il[1];
+    const nl = Math.hypot(nx, nz) || 1; nx /= nl; nz /= nl;
+    let tx = or_[0] - ol[0], tz = or_[1] - ol[1];
+    const tl = Math.hypot(tx, tz) || 1; tx /= tl; tz /= tl;
+    const ilI = [il[0] + tx * prowInset, il[1] + tz * prowInset];
+    const olI = [ol[0] + tx * prowInset - nx * prowInset, ol[1] + tz * prowInset - nz * prowInset];
+    const orI = [or_[0] - tx * prowInset - nx * prowInset, or_[1] - tz * prowInset - nz * prowInset];
+    const irI = [ir[0] - tx * prowInset, ir[1] - tz * prowInset];
+
+    const nDense = 128, dense = [];
+    for (let i = 0; i <= nDense; i++) dense.push(petalArcPt(p, i / nDense, k, arcOff));
+    let uL = null, uR = null, pL = null, pR = null;
+    for (let i = 0; i < nDense; i++) {
+      if (uL === null) {
+        const h = segInter2D(dense[i], dense[i + 1], ilI, olI);
+        if (h) { uL = (i + h[0]) / nDense; pL = [h[2], h[3]]; }
+      }
+      if (uR === null) {
+        const h = segInter2D(dense[i], dense[i + 1], orI, irI);
+        if (h) { uR = (i + h[0]) / nDense; pR = [h[2], h[3]]; }
+      }
+    }
+    if (uL === null || uR === null || uL >= uR) return plainArc();
+    const n1 = Math.max(2, Math.round(14 * uL));
+    const n2 = Math.max(2, Math.round(14 * (1 - uR)));
+    const arc1 = [];
+    for (let i = 0; i < n1; i++) arc1.push(petalArcPt(p, (uL * i) / n1, k, arcOff));
+    arc1.push(pL);
+    const arc2 = [pR];
+    for (let i = 1; i <= n2; i++) arc2.push(petalArcPt(p, uR + ((1 - uR) * i) / n2, k, arcOff));
+    const pts = [...arc1, olI, orI, ...arc2];
+    const segs = [arc1, [pL, olI], [olI, orI], [orI, pR], arc2];
+    return { pts, segs, prow: { q, pL, olI, orI, pR, uL, uR } };
+  }
+
   function reedColumnPt(p, r, t) {
     const [aBot, aTop, swayAmp, topExt] = r;
     const y0 = levelY(p.startK) - (p.startK === 2 ? 0.35 : 0.25);
@@ -224,11 +284,11 @@ window.buildOpusHk = function(detail) {
   const alumMat = new T.MeshStandardMaterial({ color: 0xdce0e2, roughness: 0.24, metalness: 0.74 });
   const ivoryConcreteMat = new T.MeshStandardMaterial({ color: 0xeee8dc, roughness: 0.68, metalness: 0.02 });
   const teakRailMat = new T.MeshStandardMaterial({ color: 0x4c2818, roughness: 0.32, metalness: 0.06 });
-  // Muted grey-beige / pale limestone-taupe stone matching 2015-04 Opus_Hong_Kong_(full_view).JPG & 2011-09 model!
-  const amberStoneMat = new T.MeshStandardMaterial({ color: 0xb2a89a, roughness: 0.80, metalness: 0.02 });
-  const quarryStoneMat = new T.MeshStandardMaterial({ color: 0xbab0a1, roughness: 0.80, metalness: 0.02 });
+  // Deeper warm Spanish sandstone tan-brown calibrated to backlit 2015-04 (07.jpg) & sunlit 2012 (02.jpg, Designboom)!
+  const amberStoneMat = new T.MeshStandardMaterial({ color: 0xa8865f, roughness: 0.80, metalness: 0.02 });
+  const quarryStoneMat = new T.MeshStandardMaterial({ color: 0xb19068, roughness: 0.80, metalness: 0.02 });
   const slateRoofMat = new T.MeshStandardMaterial({ color: 0x2b4b48, roughness: 0.74, metalness: 0.06 });
-  const poolWaterMat = new T.MeshStandardMaterial({ color: 0x1c657c, roughness: 0.04, metalness: 0.16 });
+  const poolWaterMat = new T.MeshStandardMaterial({ color: 0x1b2938, roughness: 0.04, metalness: 0.18 });
   const hillMat = new T.MeshStandardMaterial({ color: 0x2a4020, roughness: 0.96, metalness: 0.0 });
 
   if (far) {
@@ -381,9 +441,12 @@ window.buildOpusHk = function(detail) {
       GARDEN_Y, FLOOR_H, N_STOREYS, ROOF_Y, levelY, deg, clamp,
       PETALS, STONE_SHAFTS, CORE_BULKHEADS, SITE_POLY, DRIVEWAY_PTS, STUBBS_ROAD_PTS, EAST_POOL_POLY, WEST_POOL_POLY,
       HILLSIDE_BANYANS,
-      petalArcPt, petalProwQuad, reedColumnPt, stoneShaftBox, makePolyShape, addPolyDeck, addBox,
+      petalArcPt, petalProwQuad, petalBalconyPerimeter, reedColumnPt, stoneShaftBox, makePolyShape, addPolyDeck, addBox,
       mats: allMats,
     });
+    if (closeMaterials && closeMaterials.rooms) {
+      closeMaterials.rooms.finish(root, { join: 0.14 });
+    }
   }
 
   // =========================================================================
@@ -426,6 +489,7 @@ window.buildOpusHk = function(detail) {
     nightGroup.visible = isNight;
     if (closeMaterials) {
       closeMaterials.night.value = isNight ? 1.0 : 0.0;
+      if (closeMaterials.rooms) closeMaterials.rooms.night.value = isNight ? 1.0 : 0.0;
       closeMaterials.soffitLampMat.color.setHex(isNight ? 0xffe29b : 0xeae2cc);
     }
     if (hk.strength) hk.strength.value = isNight ? 0.14 : 1.0;

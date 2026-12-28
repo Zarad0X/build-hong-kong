@@ -15,7 +15,7 @@ window.buildOpusHkDetails = function(T, ctx) {
     GARDEN_Y, FLOOR_H, N_STOREYS, ROOF_Y, levelY, deg,
     PETALS, STONE_SHAFTS, DRIVEWAY_PTS, STUBBS_ROAD_PTS, EAST_POOL_POLY, WEST_POOL_POLY,
     HILLSIDE_BANYANS,
-    petalArcPt, petalProwQuad, reedColumnPt, stoneShaftBox, makePolyShape, addPolyDeck, addBox,
+    petalArcPt, petalProwQuad, petalBalconyPerimeter, reedColumnPt, stoneShaftBox, makePolyShape, addPolyDeck, addBox,
     mats,
   } = ctx;
 
@@ -60,14 +60,31 @@ window.buildOpusHkDetails = function(T, ctx) {
     for (let i = 0; i < n; i++) {
       const [x, z] = pts[i];
       if (i > 0) acc += Math.hypot(x - pts[i - 1][0], z - pts[i - 1][1]);
-      const pPrev = pts[Math.max(0, i - 1)], pNext = pts[Math.min(n - 1, i + 1)];
-      const tx = pNext[0] - pPrev[0], tz = pNext[1] - pPrev[1], tl = Math.hypot(tx, tz) || 1;
-      const nx = -tz / tl, nz = tx / tl;
+      let nx, nz, miter = 1;
+      if (i === 0) {
+        const tx = pts[1][0] - x, tz = pts[1][1] - z, tl = Math.hypot(tx, tz) || 1;
+        nx = -tz / tl; nz = tx / tl;
+      } else if (i === n - 1) {
+        const tx = x - pts[i - 1][0], tz = z - pts[i - 1][1], tl = Math.hypot(tx, tz) || 1;
+        nx = -tz / tl; nz = tx / tl;
+      } else {
+        const t0x = x - pts[i - 1][0], t0z = z - pts[i - 1][1], l0 = Math.hypot(t0x, t0z) || 1;
+        const t1x = pts[i + 1][0] - x, t1z = pts[i + 1][1] - z, l1 = Math.hypot(t1x, t1z) || 1;
+        const n0x = -t0z / l0, n0z = t0x / l0;
+        const n1x = -t1z / l1, n1z = t1x / l1;
+        const bx = n0x + n1x, bz = n0z + n1z, bl = Math.hypot(bx, bz);
+        if (bl < 1e-5) { nx = n0x; nz = n0z; }
+        else {
+          nx = bx / bl; nz = bz / bl;
+          miter = Math.min(1.85, 1 / Math.max(0.50, nx * n0x + nz * n0z));
+        }
+      }
+      const mw = hw * miter;
       rings.push([
-        [x - nx * hw, yMid - hh, z - nz * hw],
-        [x + nx * hw, yMid - hh, z + nz * hw],
-        [x + nx * hw, yMid + hh, z + nz * hw],
-        [x - nx * hw, yMid + hh, z - nz * hw],
+        [x - nx * mw, yMid - hh, z - nz * mw],
+        [x + nx * mw, yMid - hh, z + nz * mw],
+        [x + nx * mw, yMid + hh, z + nz * mw],
+        [x - nx * mw, yMid + hh, z - nz * mw],
       ]);
       for (let k = 0; k < 4; k++) {
         pos.push(...rings[i][k]);
@@ -239,11 +256,17 @@ window.buildOpusHkDetails = function(T, ctx) {
       interiorCoveGeos.push(buildStripBeam(covePts.slice(1, -1), yTop - 0.13, 0.28, 0.085));
 
       glassWallGeos.push(buildRibbonGeo(wallPts, yBot, yTop));
-      balcGlassGeos.push(buildRibbonGeo(balcPts, ySlab + 0.07, ySlab + 1.05));
+
+      // Single clean non-self-intersecting outer balcony perimeter (curved arcs joined flush to boat-deck prow!)
+      // Eliminates ALL overlapping glass balustrade panels and crossing shoe channels!
+      const perim = petalBalconyPerimeter(p, k, -0.05, 0.08);
+      for (const seg of perim.segs) {
+        balcGlassGeos.push(buildRibbonGeo(seg, ySlab + 0.07, ySlab + 1.05));
+      }
 
       mullionGeos.push(buildStripBeam(wallPts, yBot + 0.04, 0.11, 0.08));
       mullionGeos.push(buildStripBeam(wallPts, yTop - 0.04, 0.11, 0.08));
-      stainlessGeos.push(buildStripBeam(balcPts, ySlab + 0.046, 0.092, 0.078));
+      stainlessGeos.push(buildStripBeam(perim.pts, ySlab + 0.046, 0.092, 0.078));
 
       for (let i = 0; i <= nU; i += 2) {
         const [mx, mz] = wallPts[i];
@@ -252,11 +275,37 @@ window.buildOpusHkDetails = function(T, ctx) {
         pushBoxGeo(mullionGeos, mx, (yBot + yTop) * 0.5, mz, 0.062, yTop - yBot, 0.11, angY);
       }
 
-      for (const idx of [0, 5, 9, 14]) {
-        const [bx, bz] = balcPts[idx];
-        const pPrev = balcPts[Math.max(0, idx - 1)], pNext = balcPts[Math.min(nU, idx + 1)];
-        const angY = -Math.atan2(pNext[1] - pPrev[1], pNext[0] - pPrev[0]);
-        pushBalustradeClamp(bx, bz, ySlab, ySlab + 1.06, angY);
+      if (perim.prow) {
+        const [arc1, , , , arc2] = perim.segs;
+        const { pL, olI, orI, pR, q } = perim.prow;
+        const clampOn = (arr, idx) => {
+          const [bx, bz] = arr[idx];
+          const p0 = arr[Math.max(0, idx - 1)], p1 = arr[Math.min(arr.length - 1, idx + 1)];
+          pushBalustradeClamp(bx, bz, ySlab, ySlab + 1.06, -Math.atan2(p1[1] - p0[1], p1[0] - p0[0]));
+        };
+        clampOn(arc1, 0);
+        if (arc1.length > 2) clampOn(arc1, arc1.length >> 1);
+        clampOn(arc1, arc1.length - 1);
+        const midFront = [(olI[0] + orI[0]) * 0.5, (olI[1] + orI[1]) * 0.5];
+        const angFront = -Math.atan2(orI[1] - olI[1], orI[0] - olI[0]);
+        for (const [px, pz] of [olI, midFront, orI]) {
+          pushBalustradeClamp(px, pz, ySlab, ySlab + 1.06, angFront);
+        }
+        clampOn(arc2, 0);
+        if (arc2.length > 2) clampOn(arc2, arc2.length >> 1);
+        clampOn(arc2, arc2.length - 1);
+        const qcx = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) * 0.25;
+        const qcz = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) * 0.25;
+        const blg = new T.CylinderGeometry(0.095, 0.095, 0.028, 6);
+        blg.translate(qcx, ySlab - 0.705, qcz);
+        soffitLampGeos.push(blg);
+      } else {
+        for (const idx of [0, 5, 9, 14]) {
+          const [bx, bz] = balcPts[idx];
+          const pPrev = balcPts[Math.max(0, idx - 1)], pNext = balcPts[Math.min(nU, idx + 1)];
+          const angY = -Math.atan2(pNext[1] - pPrev[1], pNext[0] - pPrev[0]);
+          pushBalustradeClamp(bx, bz, ySlab, ySlab + 1.06, angY);
+        }
       }
 
       const ySoffit = levelY(k + 1) - 0.842;
@@ -267,44 +316,14 @@ window.buildOpusHkDetails = function(T, ctx) {
         soffitLampGeos.push(lg);
       }
 
-      const deckStrip = [];
-      for (let i = 0; i <= nU; i++) deckStrip.push(petalArcPt(p, i / nU, k, -0.15));
+      // Single clean non-overlapping teak deck polygon raised 4.0cm above concrete slab (ZERO coplanar flicker!)
+      const deckOuter = petalBalconyPerimeter(p, k, -0.15, 0.14).pts;
+      const deckStrip = [...deckOuter];
       for (let i = nU; i >= 0; i--) deckStrip.push(petalArcPt(p, i / nU, k, -(p.balcPad + 0.05)));
       const dGeo = new T.ShapeGeometry(makePolyShape(deckStrip));
       dGeo.rotateX(-Math.PI / 2);
-      dGeo.translate(0, ySlab + 0.015, 0);
+      dGeo.translate(0, ySlab + 0.04, 0);
       teakFloorGeos.push(dGeo);
-
-      if (k >= 1) {
-        const q = petalProwQuad(p, k);
-        if (q) {
-          const qcx = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) * 0.25;
-          const qcz = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) * 0.25;
-          const qi = q.map(([x, z]) => {
-            const vx = x - qcx, vz = z - qcz, vl = Math.hypot(vx, vz) || 1;
-            return [x - (vx / vl) * 0.08, z - (vz / vl) * 0.08];
-          });
-          const qDeck = q.map(([x, z]) => {
-            const vx = x - qcx, vz = z - qcz, vl = Math.hypot(vx, vz) || 1;
-            return [x - (vx / vl) * 0.14, z - (vz / vl) * 0.14];
-          });
-          const prowRail = [qi[0], qi[1], qi[2], qi[3]];
-          balcGlassGeos.push(buildRibbonGeo(prowRail, ySlab + 0.07, ySlab + 1.05));
-          stainlessGeos.push(buildStripBeam(prowRail, ySlab + 0.046, 0.092, 0.078));
-          const midFront = [(qi[1][0] + qi[2][0]) * 0.5, (qi[1][1] + qi[2][1]) * 0.5];
-          const angFront = -Math.atan2(qi[2][1] - qi[1][1], qi[2][0] - qi[1][0]);
-          for (const [px, pz] of [qi[1], midFront, qi[2]]) {
-            pushBalustradeClamp(px, pz, ySlab, ySlab + 1.06, angFront);
-          }
-          const pGeo = new T.ShapeGeometry(makePolyShape(qDeck));
-          pGeo.rotateX(-Math.PI / 2);
-          pGeo.translate(0, ySlab + 0.018, 0);
-          teakFloorGeos.push(pGeo);
-          const blg = new T.CylinderGeometry(0.095, 0.095, 0.028, 6);
-          blg.translate(qcx, ySlab - 0.705, qcz);
-          soffitLampGeos.push(blg);
-        }
-      }
     }
 
     const roofArc = [];
@@ -324,10 +343,12 @@ window.buildOpusHkDetails = function(T, ctx) {
     addPolyDeck(tower, roofPoly, ROOF_Y - 0.84, ROOF_Y + 0.01, ivoryConcreteMat);
     addPolyDeck(roof, roofPoly, ROOF_Y + 0.01, ROOF_Y + 0.09, slateRoofMat);
 
-    const coreFill = [];
-    for (let i = 0; i <= 10; i++) coreFill.push(petalArcPt(p, i / 10, p.startK, -(p.balcPad + 0.45)));
-    for (const pt of p.innerRoot) coreFill.push(pt);
-    addPolyDeck(tower, coreFill, levelY(p.startK) - 0.84, levelY(p.startK) - 0.02, ivoryConcreteMat);
+    if (p.startK > 0) {
+      const coreFill = [];
+      for (let i = 0; i <= 10; i++) coreFill.push(petalArcPt(p, i / 10, p.startK, -(p.balcPad + 0.45)));
+      for (const pt of p.innerRoot) coreFill.push(pt);
+      addPolyDeck(tower, coreFill, levelY(p.startK) - 0.84, levelY(p.startK) - 0.05, ivoryConcreteMat);
+    }
   }
 
   // =========================================================================
@@ -480,8 +501,9 @@ window.buildOpusHkDetails = function(T, ctx) {
     rev.translate(0, 0, 0.04);
     rev.applyMatrix4(m4);
     winRevealGeos.push(rev);
-    const gg = new T.BoxGeometry(winW - 0.06, winH - 0.06, 0.06);
-    gg.translate(0, 0, 0.12);
+    // Outward-facing single window plane cleanly 3.5cm ahead of reveal backing for HK_PROPS.rooms parallax interiors!
+    const gg = new T.PlaneGeometry(winW - 0.06, winH - 0.06);
+    gg.translate(0, 0, 0.145);
     gg.applyMatrix4(m4);
     winGlassGeos.push(gg);
   }
@@ -556,9 +578,10 @@ window.buildOpusHkDetails = function(T, ctx) {
   const skyDeckPoly = [[-7.6, -5.0], [7.2, -4.8], [7.4, 2.4], [2.0, 3.8], [-3.0, 3.8], [-7.6, 2.0]];
   addPolyDeck(tower, skyDeckPoly, ROOF_Y - 0.84, ROOF_Y + 0.01, ivoryConcreteMat);
   addPolyDeck(roof, skyDeckPoly, ROOF_Y + 0.01, ROOF_Y + 0.12, teakDeckMat);
-  addBox(roof, -6.2, 46.12, -1.8, 4.4, 0.65, 3.4, louverMat, -deg(21));
-  addBox(roof,  3.4, 46.62, -1.6, 3.8, 0.62, 3.0, louverMat, -deg(18));
-  addBox(roof, -1.2, 44.32, -1.0, 4.2, 0.52, 2.8, alumMat, -deg(19));
+  // Rooftop mechanical louvers seated cleanly atop stone parapet crowns (ZERO coplanar overlap with stone_towers!)
+  addBox(roof, -6.4, 46.57, -2.2, 4.2, 0.64, 3.0, louverMat, -deg(21));
+  addBox(roof,  3.5, 46.95, -1.7, 3.8, 0.60, 3.0, louverMat, -deg(18));
+  addBox(roof, -1.4, 44.30, -0.6, 4.2, 0.56, 2.8, alumMat, -deg(19));
   const roofPlanters = [
     [-5.0,  9.2, 3.4, 1.1, deg(12)],
     [ 6.4,  8.0, 3.4, 1.1, deg(-10)],
@@ -609,7 +632,7 @@ window.buildOpusHkDetails = function(T, ctx) {
   const eastLawn = [[-10.2, 11.4], [-5.2, 13.4], [-6.8, 17.4], [-13.6, 17.6]];
   const swGardenLawn = [[14.5, -13.2], [23.5, -13.5], [20.5, -10.0], [14.0, -10.5]];
   for (const poly of [westLawn, eastLawn, swGardenLawn]) {
-    addPolyDeck(podium, poly, GARDEN_Y - 0.02, GARDEN_Y + 0.08, lawnMat);
+    addPolyDeck(podium, poly, GARDEN_Y - 0.08, GARDEN_Y + 0.08, lawnMat);
   }
   for (const [x, z, w, d, ry] of [
     [-2.5, 15.6, 6.2, 1.3, deg(3)],
@@ -617,7 +640,7 @@ window.buildOpusHkDetails = function(T, ctx) {
     [-19.2, 7.6, 1.4, 5.4, deg(14)],
     [ 29.5, 8.2, 1.4, 5.0, deg(-16)],
   ]) {
-    addBox(podium, x, GARDEN_Y + 0.34, z, w, 0.68, d, poolCopingMat, ry);
+    addBox(podium, x, GARDEN_Y + 0.30, z, w, 0.72, d, poolCopingMat, ry);
   }
 
   addBox(podium, 17.5, 6.2, -2.5, 4.0, 3.8, 4.9, interiorRoomMat, -deg(12));
@@ -716,12 +739,65 @@ window.buildOpusHkDetails = function(T, ctx) {
     g.computeVertexNormals();
     return g;
   }
+  // Non-overlapping side granite curb strips flanking the driveway ([-outerHW..-innerHW] and [+innerHW..+outerHW])
+  // Eliminates 100% of drivewayMat | curbMat coplanar Z-fighting!
+  function buildSplitDrivewayCurbs(pts, innerHW, outerHW, yTopOff, yBotOff) {
+    const pos = [], uv = [];
+    const n = pts.length;
+    const dists = [];
+    let dist = 0;
+    const sides = [[-outerHW, -innerHW], [innerHW, outerHW]];
+    const pushQuad = (a, b, c, d, u0, u1, v0, v1) => {
+      pos.push(...a, ...b, ...c, ...a, ...c, ...d);
+      uv.push(u0, v0, u1, v0, u1, v1, u0, v0, u1, v1, u0, v1);
+    };
+    for (let i = 0; i < n; i++) {
+      if (i > 0) dist += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      dists.push(dist);
+    }
+    for (const [loBase, hiBase] of sides) {
+      const Ltop = [], Rtop = [], Lbot = [], Rbot = [];
+      for (let i = 0; i < n; i++) {
+        const [x, z, y] = pts[i];
+        const [x0, z0] = pts[Math.max(0, i - 1)];
+        const [x1, z1] = pts[Math.min(n - 1, i + 1)];
+        const tx = x1 - x0, tz = z1 - z0, tl = Math.hypot(tx, tz) || 1;
+        const nx = -tz / tl, nz = tx / tl;
+        const flare = i === 0 ? 1.05 : (i === 1 ? 0.25 : 0);
+        const sgn = loBase < 0 ? -1 : 1;
+        const lo = loBase + sgn * flare;
+        const hi = hiBase + sgn * flare;
+        const mouthScale = i === 0 ? 0.12 : (i === 1 ? 0.65 : 1.0);
+        const yt = y + yTopOff * mouthScale;
+        const yb = y + yBotOff;
+        Ltop.push([x + nx * lo, yt, z + nz * lo]);
+        Rtop.push([x + nx * hi, yt, z + nz * hi]);
+        Lbot.push([x + nx * lo, yb, z + nz * lo]);
+        Rbot.push([x + nx * hi, yb, z + nz * hi]);
+      }
+      for (let i = 0; i < n - 1; i++) {
+        const d0 = dists[i] * 0.5, d1 = dists[i + 1] * 0.5;
+        pushQuad(Ltop[i], Rtop[i], Rtop[i + 1], Ltop[i + 1], 0, 0.32, d0, d1);
+        pushQuad(Lbot[i], Ltop[i], Ltop[i + 1], Lbot[i + 1], d0, d1, 0, 1);
+        pushQuad(Rtop[i], Rbot[i], Rbot[i + 1], Rtop[i + 1], d0, d1, 0, 1);
+      }
+      pushQuad(Lbot[0], Rbot[0], Rtop[0], Ltop[0], 0, 1, 0, 1);
+      pushQuad(Rbot[n - 1], Lbot[n - 1], Ltop[n - 1], Rtop[n - 1], 0, 1, 0, 1);
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+    g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+    g.computeVertexNormals();
+    return g;
+  }
   // Inner elevated driveway retaining wall (starts cleanly behind gate, NOT hanging out over Stubbs Road!)
   const innerDrivePts = DRIVEWAY_PTS.slice(4);
   terrain.add(new T.Mesh(buildSplitDrivewayRibbon(innerDrivePts, 3.22, -0.02, 0, -0.30), quarryStoneMat));
-  // Continuous flush granite curb & flamed-granite driveway surface running ALL THE WAY from gate to Stubbs Rd junction!
-  terrain.add(new T.Mesh(buildSplitDrivewayRibbon(DRIVEWAY_PTS, 3.28, 0.12, -0.04, null), curbMat));
-  terrain.add(new T.Mesh(buildSplitDrivewayRibbon(DRIVEWAY_PTS, 2.98, 0.14, 0.01, null), drivewayMat));
+  // Flamed-granite driveway surface starting flush at the back edge of the Stubbs Rd granite crossover (DRIVEWAY_PTS[1]!)
+  const driveSurfPts = DRIVEWAY_PTS.slice(1);
+  terrain.add(new T.Mesh(buildSplitDrivewayRibbon(driveSurfPts, 2.98, 0.14, -0.04, null), drivewayMat));
+  // Non-overlapping flush left & right granite curb strips framing the driveway up to the SSE arrival court
+  terrain.add(new T.Mesh(buildSplitDrivewayCurbs(DRIVEWAY_PTS.slice(1, -4), 2.99, 3.30, 0.16, -0.04), curbMat));
 
   // Helper to build a smooth, flat ground-hugging ribbon along any 2D polyline with metric arc-length UVs (u=metres, v=0..1)
   // For Stubbs Road walking N -> S, normal (tz/tl, -tx/tl) points INWARD toward Opus (-X, -Z)!
@@ -1051,8 +1127,13 @@ window.buildOpusHkDetails = function(T, ctx) {
     [ 44.4, -3.2, 1.5, 2.4, 0],
   ];
   for (const [px, pz, pw, pd, ry] of vergeTreePits) {
-    addBox(terrain, px, 0.22, pz, pw + 0.24, 0.28, pd + 0.24, curbMat, ry);
-    addBox(terrain, px, 0.25, pz, pw,        0.26, pd,        hillMat, ry);
+    // 4-sided hollow granite curb surround enclosing recessed soil bed (ZERO hillMat | curbMat overlap!)
+    const t = 0.14;
+    addBox(terrain, px, 0.22, pz - (pd + t) * 0.5, pw + t * 2, 0.30, t, curbMat, ry);
+    addBox(terrain, px, 0.22, pz + (pd + t) * 0.5, pw + t * 2, 0.30, t, curbMat, ry);
+    addBox(terrain, px - (pw + t) * 0.5, 0.22, pz, t, 0.30, pd, curbMat, ry);
+    addBox(terrain, px + (pw + t) * 0.5, 0.22, pz, t, 0.30, pd, curbMat, ry);
+    addBox(terrain, px, 0.19, pz, pw - 0.02, 0.22, pd - 0.02, hillMat, ry);
   }
 
   // 7C. DENSE 360° Mid-Levels Subtropical Forest enveloping the entire tower base (matches 07.jpg!)
@@ -1221,7 +1302,7 @@ window.buildOpusHkDetails = function(T, ctx) {
 
   g.plant("hillside");
 
-  hk.contact(podium, 5.4, GARDEN_Y + 0.02, 6.2, 4.4, 4.4, 0.46);
+  hk.contact(podium, 5.4, GARDEN_Y - 0.04, 6.2, 4.4, 4.4, 0.46);
   hk.contact(podium, 0.4, 3.38, -12.8, 9.8, 4.8, 0.42);
 
   // =========================================================================
@@ -1237,7 +1318,7 @@ window.buildOpusHkDetails = function(T, ctx) {
     color: 0xe6e8dc, transparent: true, opacity: 0.20, side: T.DoubleSide, depthWrite: false, toneMapped: false,
   });
   const poolGlowMat = new T.MeshBasicMaterial({
-    color: 0x3ad5e6, transparent: true, opacity: 0.50, depthWrite: false, toneMapped: false,
+    color: 0x3b677c, transparent: true, opacity: 0.24, depthWrite: false, toneMapped: false,
   });
 
   const nightReedGeos = [];
@@ -1251,8 +1332,18 @@ window.buildOpusHkDetails = function(T, ctx) {
   }
   if (nightReedGeos.length) nightGroup.add(new T.Mesh(mergeGeos(nightReedGeos), reedGlowMat));
 
+  // Subtle understated underwater edge light band hugging inner pool walls (dark reflective pools at night!)
   for (const poly of [EAST_POOL_POLY, WEST_POOL_POLY]) {
-    addPolyDeck(nightGroup, poly, GARDEN_Y + 0.48, GARDEN_Y + 0.52, poolGlowMat);
+    const pcx = poly.reduce((s, q) => s + q[0], 0) / poly.length;
+    const pcz = poly.reduce((s, q) => s + q[1], 0) / poly.length;
+    const innerRim = poly.map(([x, z]) => {
+      const vx = x - pcx, vz = z - pcz, vl = Math.hypot(vx, vz) || 1;
+      return [x - (vx / vl) * 0.34, z - (vz / vl) * 0.34];
+    });
+    for (let i = 0; i < poly.length; i++) {
+      const ni = (i + 1) % poly.length;
+      addPolyDeck(nightGroup, [poly[i], poly[ni], innerRim[ni], innerRim[i]], GARDEN_Y + 0.34, GARDEN_Y + 0.42, poolGlowMat);
+    }
   }
   addBox(nightGroup, 0.4, 5.45, -10.4, 7.6, 3.8, 1.8, softAmberMat);
   addBox(nightGroup, 3.8, 6.80,  2.8, 5.0, 4.4, 0.8, warmGlowMat, deg(8));

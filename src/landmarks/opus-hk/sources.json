@@ -7,9 +7,14 @@
       "kind": "page"
     },
     {
-      "label": "Designboom 建築圖說與樓層平面",
+      "label": "Designboom 建築圖說與實景照片（2012-05-15，含順光正面、背面石樓、無邊際泳池與航拍）",
       "url": "https://www.designboom.com/architecture/frank-gehry-opus-hong-kong/",
-      "kind": "page"
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "Archilovers 項目檔案與完工實景圖庫",
+      "url": "https://www.archilovers.com/projects/58101/opus-hong-kong.html",
+      "kind": "photo_or_gallery"
     },
     {
       "label": "地政總署航空照片",

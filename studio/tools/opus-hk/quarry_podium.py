@@ -104,7 +104,7 @@ def add_cylinder(cx, cz, r_bot, r_top, y0, y1, n_seg=20):
 
 
 # =============================================================================
-# 1. MAIN GARDEN DUPLEX PODIUM DECK (y = -0.6 .. 4.20m)
+# 1. MAIN GARDEN DUPLEX PODIUM DECK (y = -0.6 .. 4.14m — 6cm cleanly below G/F ivory balcony slab y=4.20m!)
 # Solid terraced Spanish-stone bedrock anchoring the 12-storey tower into the hillside
 # =============================================================================
 main_podium_poly = [
@@ -112,7 +112,7 @@ main_podium_poly = [
     (34.0, 9.0), (33.5, -8.5), (27.5, -14.5), (14.5, -14.8), (0.0, -14.5),
     (-16.5, -14.2), (-23.0, -7.5), (-23.5, 6.0),
 ]
-add_poly_prism(main_podium_poly, -0.6, M.GARDEN_Y)
+add_poly_prism(main_podium_poly, -0.6, M.GARDEN_Y - 0.06)
 
 # =============================================================================
 # 2. STAGGERED CUBIST "STONE QUARRY" PLANTER & RETAINING BLOCKS (opus01a, opus12, opus02a!)
@@ -163,18 +163,18 @@ for cx, cz, w, d, ang, y0, y1 in quarry_blocks:
 # =============================================================================
 sw_wing_blocks = [
     # Lower front stepped stone terrace box
-    (25.2,  0.2, 7.6, 6.2, -16.0, 4.15,  9.45),
+    (25.2,  0.2, 7.6, 6.2, -16.0, 4.10,  9.45),
     # Mid stepping box slightly shifted & rotated (opus08.jpg overhang!)
-    (22.6, -7.8, 7.0, 7.2, -22.0, 4.15, 11.20),
+    (22.6, -7.8, 7.0, 7.2, -22.0, 4.10, 11.20),
     # Tallest SW stone quarry pavilion box
-    (28.2, -6.2, 6.8, 7.4, -14.0, 4.15, 13.10),
+    (28.2, -6.2, 6.8, 7.4, -14.0, 4.10, 13.10),
     # Sculpted overhanging upper dormer block (matches opus08.jpg!)
     (24.6, -4.4, 5.4, 5.0, -19.0, 8.80, 12.10),
     # Rear linking stone terrace into hillside
-    (18.6, -9.6, 5.8, 5.6, -12.0, 4.15,  8.40),
+    (18.6, -9.6, 5.8, 5.6, -12.0, 4.10,  8.40),
     # Stepped low garden planter boxes descending from SW wing toward West pool
-    (29.8,  4.4, 5.6, 5.2, -20.0, 4.15,  6.85),
-    (20.4,  4.6, 5.2, 4.4, -10.0, 4.15,  5.75),
+    (29.8,  4.4, 5.6, 5.2, -20.0, 4.10,  6.85),
+    (20.4,  4.6, 5.2, 4.4, -10.0, 4.10,  5.75),
 ]
 for cx, cz, w, d, ang, y0, y1 in sw_wing_blocks:
     add_stone_block(cx, cz, w, d, ang, y0, y1, bev=0.06)

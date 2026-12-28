@@ -75,9 +75,11 @@ window.opusHkMaterials = function(T, hk, detail, mats) {
   const baseUniforms = () => ({ ...street.uniforms(), opNight: night });
 
   // =========================================================================
-  // 1. MUTED GREY-BEIGE SPANISH LIMESTONE/SANDSTONE ASHLAR (0.45m courses!)
-  // Calibrated directly to 2015-04 Opus_Hong_Kong_(full_view).JPG (灰米色) and
-  // 2011-09 Opus_Hong_Kong.jpg model (淡褐色) — ZERO saturated yellow/orange!
+  // 1. WARM DEEP SANDSTONE-BROWN SPANISH ASHLAR (0.45m courses!)
+  // Calibrated jointly to backlit 2015-04 Opus_Hong_Kong_(full_view).JPG (07.jpg) AND
+  // sunlit 2012 photos (OPUS-9894.jpg / Designboom opus01a, opus04, opus08, opus10):
+  // clearly deeper, warmer earthy tan-brown than pale grey so stone contrasts crisply
+  // against the off-white balconies without turning garish yellow/orange!
   // =========================================================================
   const stoneShader = (cellW, cellH, isPodium) => `
     vec3 n=opN;
@@ -96,38 +98,39 @@ window.opusHkMaterials = function(T, hk, detail, mats) {
     float jw=.009;
     vec2 jLine=(1.-smoothstep(vec2(jw*.32),vec2(jw)+fw*1.05,d))*min(vec2(1.),vec2(jw*1.4)/(fw*.8+vec2(jw*.38)));
     float joint=max(jLine.x,jLine.y);
-    // Muted warm grey-beige (灰米色) on towers & light tan-beige (淡褐色) on quarry base (ZERO yellow/orange!)
+    // Warm deeper earthy sandstone-tan (暖褐色西班牙砂岩) with authentic sedimentary block variation!
+    // Calibrated jointly to sunlit 16.jpg (opus10.jpg), 02.jpg (OPUS-9894.jpg) & backlit 07.jpg (2015-04-14)
     float h1=hsHash(cell+1.3),h2=hsHash(cell+17.9),h3=hsHash(cell+41.2);
-    vec3 pale=${isPodium ? "vec3(.48,.44,.37)" : "vec3(.45,.41,.35)"};
-    vec3 warm=${isPodium ? "vec3(.42,.38,.31)" : "vec3(.39,.35,.30)"};
-    vec3 deep=${isPodium ? "vec3(.35,.31,.25)" : "vec3(.33,.29,.24)"};
-    vec3 blockCol=mix(mix(pale,warm,h1),deep,smoothstep(.58,.96,h2)*.34);
-    // Gentle regional stone tone drift across multi-block courses
-    blockCol*=.94+.12*hsValue(q*.18+2.1);
+    vec3 pale=${isPodium ? "vec3(.60,.455,.29)" : "vec3(.56,.42,.265)"};
+    vec3 warm=${isPodium ? "vec3(.45,.33,.21)" : "vec3(.42,.305,.19)"};
+    vec3 deep=${isPodium ? "vec3(.30,.21,.13)" : "vec3(.275,.19,.115)"};
+    vec3 blockCol=mix(mix(pale,warm,h1),deep,smoothstep(.42,.94,h2)*.60);
+    // Natural multi-block tonal drift across courses (matches Spanish sandstone mottling in opus10 & opus12!)
+    blockCol*=.85+.30*hsValue(q*.22+2.1);
     // Natural sedimentary limestone horizontal veining & mineral clouding per slab
     vec2 vp=q*vec2(1.1,5.4)+vec2(h1*9.,h2*6.);
     float vein=hsValue(vp+hsValue(vp*1.9)*.85)*.62+hsValue(vp*3.6+5.)*.38;
-    blockCol*=.90+.20*vein;
+    blockCol*=.82+.36*vein;
     // Fine natural porous limestone micro-grain close up (3m inspection!)
     float grain=hsValue(q*48.+h3*19.)*.55+hsValue(q*135.+h1*7.)*.25+hsHash(floor(q*240.))*.20;
-    blockCol*=1.+near*(grain-.5)*.14;
+    blockCol*=1.+near*(grain-.5)*.16;
     // Delicate upper-edge catchlight & recessed stone joint shadow
     float topEdge=smoothstep(.032,0.,(1.-f.y)*sz.y)*near*(1.-topFace);
-    blockCol*=(1.+.05*topEdge)*(1.-.45*joint);
-    // Subtle rainwater streaking beneath stepped floor ledges & wall copings
+    blockCol*=(1.+.06*topEdge)*(1.-.50*joint);
+    // Rainwater streaking beneath stepped floor ledges & wall copings
     float flrFrac=fract((hkPos.y-4.20)/3.20);
-    float underStep=(1.-smoothstep(0.,.52,1.-flrFrac))*step(4.2,hkPos.y)*(1.-topFace);
+    float underStep=(1.-smoothstep(0.,.56,1.-flrFrac))*step(4.2,hkPos.y)*(1.-topFace);
     float streak=hsValue(vec2(q.x*3.4,hkPos.y*.24))*.65+hsValue(vec2(q.x*10.,hkPos.y*.58))*.35;
-    blockCol*=1.-.14*underStep*smoothstep(.38,.84,streak);
+    blockCol*=1.-.22*underStep*smoothstep(.34,.82,streak);
     // Subtle organic damp patina near hillside ground & base of retaining walls
-    float baseDamp=(1.-smoothstep(0.,1.15,hkPos.y))*${isPodium ? "1." : ".45"};
-    blockCol*=1.-.18*baseDamp*(.55+.45*hsValue(q*2.6));
-    // Honed limestone coping tops & podium travertine terrace paving (muted warm grey-beige!)
+    float baseDamp=(1.-smoothstep(0.,1.25,hkPos.y))*${isPodium ? "1." : ".45"};
+    blockCol*=1.-.22*baseDamp*(.55+.45*hsValue(q*2.6));
+    // Honed limestone coping tops & podium travertine terrace paving (warm earthy sandstone!)
     if(topFace>.5){
-      vec3 deckCol=mix(vec3(.47,.44,.38),vec3(.53,.50,.44),hsHash(cell+5.1));
-      deckCol*=.93+.14*hsValue(q*.52);
+      vec3 deckCol=mix(vec3(.42,.335,.24),vec3(.50,.41,.30),hsHash(cell+5.1));
+      deckCol*=.90+.20*hsValue(q*.52);
       blockCol=mix(blockCol,deckCol,${isPodium ? ".74" : ".48"});
-      blockCol*=1.-.34*joint;
+      blockCol*=1.-.36*joint;
     }
     float lum=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
     vec3 lit=blockCol*lum*mix(vec3(1.),vec3(.74,.72,.70),smoothstep(.35,.95,-n.y));
@@ -138,8 +141,8 @@ window.opusHkMaterials = function(T, hk, detail, mats) {
     outgoingLight=lit;
   `;
 
-  hk.shader(mats.amberStoneMat, "opus-amber-stone-v4", stoneShader(0.94, 0.45, false), baseUniforms(), ENV);
-  hk.shader(mats.quarryStoneMat, "opus-quarry-stone-v4", stoneShader(0.92, 0.45, true), baseUniforms(), ENV);
+  hk.shader(mats.amberStoneMat, "opus-amber-stone-v5", stoneShader(0.94, 0.45, false), baseUniforms(), ENV);
+  hk.shader(mats.quarryStoneMat, "opus-quarry-stone-v5", stoneShader(0.92, 0.45, true), baseUniforms(), ENV);
 
   // =========================================================================
   // 2. SEMI-TRANSPARENT CURVED CURTAIN-WALL GLASS (04.jpg, db_05_opus05.jpg!)
@@ -264,14 +267,15 @@ window.opusHkMaterials = function(T, hk, detail, mats) {
     float seg=1.95;
     float fx=fract(q.x/seg),dx=min(fx,1.-fx)*seg;
     float seam=(1.-smoothstep(.004,.010+fw,dx))*min(1.,.015/(fw+.005))*(1.-smoothstep(.65,.9,abs(n.y)));
-    float panelVar=.97+.05*hsHash(vec2(floor(q.x/seg),floor(hkPos.y/3.2)));
-    float grain=1.+near*(hsValue(q*42.)-.5)*.06;
+    float panelVar=.94+.10*hsHash(vec2(floor(q.x/seg),floor(hkPos.y/3.2)));
+    float weather=.94+.12*hsValue(q*.55+4.1);
+    float grain=1.+near*(hsValue(q*42.)-.5)*.08;
     float soffit=smoothstep(.20,.88,-n.y);
     float topSurf=smoothstep(.65,.95,n.y);
-    // Warm cream-white limestone/GRC tone in true linear RGB (never sterile dead white!)
-    vec3 creamBase=vec3(.74,.70,.61);
+    // Crisp warm cream-white GRC fascia contrasting cleanly against deeper warm sandstone towers!
+    vec3 creamBase=vec3(.78,.75,.67);
     float lum=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
-    vec3 lit=creamBase*lum*panelVar*grain*(1.-.26*seam);
+    vec3 lit=creamBase*lum*panelVar*weather*grain*(1.-.28*seam);
     // Rich shadowed stepped soffit overhang contrast (matches 03.jpg, 04.jpg & db_05!)
     lit*=mix(vec3(1.),vec3(.56,.54,.50),soffit);
     lit*=mix(vec3(1.),vec3(.88,.85,.80),topSurf*.38);
@@ -427,19 +431,30 @@ window.opusHkMaterials = function(T, hk, detail, mats) {
     outgoingLight=mix(cDay,cNight,opNight);
   `, baseUniforms(), ENV);
 
-  // Projecting stone-tower window glass: deep dark reflective glazing mirroring pure sky & clouds (02.jpg, db_08!)
-  const stoneWinGlassMat = new T.MeshStandardMaterial({ color: 0x0e1c26, roughness: 0.05, metalness: 0.20 });
-  hk.shader(stoneWinGlassMat, "opus-stone-win-v3", `
-    vec3 n=opN,ray=hsRay();
-    if(dot(n,ray)>0.)n=-n;
-    vec2 id=floor(vec2(hkPos.x*.35+hkPos.z*.35,hkPos.y/3.2));
-    float sd=hsHash(id+5.);
-    vec3 refl=reflect(ray,normalize(n+vec3((sd-.5)*.018,.12,(hsHash(id+13.)-.5)*.018)));
-    vec3 mir=opEnv(hkPos,refl,.015)*vec3(.88,.96,1.06);
-    float fres=pow(1.-abs(dot(n,ray)),2.4);
-    vec3 room=mix(vec3(.012,.018,.024),vec3(.85,.58,.26)*step(.52,sd),opNight);
-    outgoingLight=mix(room,mir,mix(.38+.52*fres,.08+.18*fres,opNight));
-  `, baseUniforms(), ENV);
+  // Projecting stone-tower & rear window glass: HK_PROPS.rooms deep dark tinted architectural glazing
+  // with subtle sky reflection, crisp parallax room interiors, varied curtains/sheers/blinds & per-pane tilt
+  // (matches OPUS-9894.jpg, Designboom opus04.jpg, opus08.jpg & opus10.jpg — ZERO flat blue stickers!)
+  const rooms = window.HK_PROPS.rooms({ hk, seed: "opus-hk" });
+  const stoneWinGlassMat = new T.MeshStandardMaterial({ color: 0x0b1218, roughness: 0.08, metalness: 0.0 });
+  rooms(stoneWinGlassMat, "home", {
+    glass: [0.58, 0.66, 0.72],
+    mirror: 0.045,
+    depth: 4.0,
+    cell: [2.2, 2.2],
+    hang: [0.42, 0.10, 0.30, 0.08],
+    slats: 0.60,
+    lit: 0.14,
+    power: 0.42,
+    fill: 0.90,
+    wall: [0.22, 0.20, 0.18],
+    floor: [0.12, 0.09, 0.07],
+    cloth: [
+      [0.82, 0.78, 0.70],
+      [0.64, 0.60, 0.54],
+      [0.48, 0.40, 0.32],
+      [0.36, 0.42, 0.48],
+    ],
+  });
 
   // Transparent glossy architectural lobby glass doors for SSE porte-cochere drop-off (revealing lit foyer inside!)
   const lobbyGlassMat = new T.MeshStandardMaterial({
@@ -455,45 +470,60 @@ window.opusHkMaterials = function(T, hk, detail, mats) {
     diffuseColor.a=mix(clamp(.26+.54*fres,.24,.82),clamp(.14+.24*fres,.14,.42),opNight);
   `, baseUniforms(), ENV);
 
-  // Luminous deep blue-teal tiled pool floor & sky-reflecting infinity pool water (opus06.jpg!)
-  const poolSlateMat = new T.MeshStandardMaterial({ color: 0x164a5c, roughness: 0.42, metalness: 0.08 });
-  hk.shader(poolSlateMat, "opus-pool-slate-v3", `
+  // Deep honed charcoal-slate tiled pool floor & dark mirror ink blue-grey infinity pool water (Designboom opus06.jpg!)
+  const poolSlateMat = new T.MeshStandardMaterial({ color: 0x16202a, roughness: 0.44, metalness: 0.08 });
+  hk.shader(poolSlateMat, "opus-pool-slate-v6", `
     vec2 p=hkPos.xz,sz=vec2(.48,.24);
     vec2 g=p/sz; g.x+=mod(floor(g.y),2.)*.5;
     vec2 id=floor(g),f=fract(g),d=min(f,1.-f)*sz;
     float fw=max(length(fwidth(p)),1e-4);
     float j=(1.-smoothstep(.003,.008+fw,min(d.x,d.y)))*min(1.,.012/(fw+.004));
-    vec3 tile=mix(vec3(.042,.175,.245),vec3(.065,.235,.315),hsHash(id))*(1.-.38*j);
+    vec3 tile=mix(vec3(.0045,.0075,.012),vec3(.008,.0125,.019),hsHash(id))*(1.-.36*j);
     float lum=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
     outgoingLight=tile*lum;
   `, baseUniforms(), ENV);
 
-  const poolCopingMat = street.granite().clone();
-  poolCopingMat.color.setHex(0x6b6a67);
-  poolCopingMat.roughness = 0.62;
+  // Deep honed charcoal-black basalt infinity pool coping & garden planter coping (#252426-#383638, opus06.jpg!)
+  const poolCopingMat = new T.MeshStandardMaterial({ color: 0x222123, roughness: 0.40, metalness: 0.08 });
+  hk.shader(poolCopingMat, "opus-basalt-coping-v3", `
+    vec3 n=opN,ray=hsRay();
+    vec2 q=opFace(hkPos,n);
+    float fw=max(length(fwidth(q)),1e-4);
+    vec2 sz=vec2(.85,.42),g=q/sz,id=floor(g),f=fract(g),d=min(f,1.-f)*sz;
+    float j=(1.-smoothstep(.004,.010+fw,min(d.x,d.y)))*min(1.,.015/(fw+.004));
+    float gr=hsValue(q*28.)*.6+hsValue(q*90.)*.4;
+    vec3 base=mix(vec3(.0075,.0072,.0078),vec3(.0115,.011,.0118),hsHash(id+3.1))*(.88+.24*gr)*(1.-.36*j);
+    float lum=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
+    float sheen=pow(1.-abs(dot(n,ray)),3.4)*mix(.008,.003,opNight);
+    outgoingLight=base*lum+vec3(sheen);
+  `, baseUniforms(), ENV);
 
-  mats.poolWaterMat.color.setHex(0x1f6e86);
-  mats.poolWaterMat.roughness = 0.04;
-  mats.poolWaterMat.metalness = 0.14;
+  mats.poolWaterMat.color.setHex(0x1b2938);
+  mats.poolWaterMat.roughness = 0.03;
+  mats.poolWaterMat.metalness = 0.16;
   mats.poolWaterMat.transparent = true;
-  mats.poolWaterMat.opacity = 0.86;
-  hk.shader(mats.poolWaterMat, "opus-pool-water-v3", `
+  mats.poolWaterMat.opacity = 0.92;
+  hk.shader(mats.poolWaterMat, "opus-pool-water-v7", `
     vec3 n=opN,ray=hsRay();
     vec2 p=hkPos.xz;
-    float rip=(hsValue(p*2.6)-.5)*.024+(hsValue(p*6.8+3.)-.5)*.012;
+    float rip=(hsValue(p*2.4)-.5)*.010+(hsValue(p*6.2+3.)-.5)*.005;
     vec3 rn=normalize(n+vec3(rip,0.,rip*.85));
-    vec3 mir=opEnv(hkPos,reflect(ray,rn),.02);
-    float fres=pow(1.-abs(dot(rn,ray)),2.2);
-    // Crisp submerged blue-teal ceramic mosaic tiles glowing softly beneath sky-reflecting water!
-    vec2 tg=p/vec2(.52,.26); tg.x+=mod(floor(tg.y),2.)*.5;
-    vec2 tf=fract(tg),td=min(tf,1.-tf)*vec2(.52,.26);
-    float grout=1.-smoothstep(.005,.014,min(td.x,td.y));
-    float caustic=.86+.28*hsValue(p*3.2+vec2(1.4,2.8));
-    vec3 tileCol=vec3(.055,.24,.34)*(.86+.24*hsHash(floor(tg)))*caustic*(1.-.35*grout);
-    tileCol+=vec3(.12,.58,.72)*opNight*.95;
-    float reflMix=mix(clamp(.34+.54*fres,.30,.88),clamp(.12+.25*fres,.12,.42),opNight);
-    outgoingLight=mix(tileCol,mir*vec3(.82,.96,1.08),reflMix);
-    diffuseColor.a=clamp(.78+.18*fres,0.,.95);
+    vec3 mir=opEnv(hkPos,reflect(ray,rn),.015);
+    float ndv=abs(dot(rn,ray));
+    float fres=pow(1.-ndv,3.4);
+    // Deep reflective charcoal-ink basalt pool tiles under dark mirror water (#182534-#28394c, opus06.jpg & opus02a.jpg!)
+    vec2 tg=p/vec2(.48,.24); tg.x+=mod(floor(tg.y),2.)*.5;
+    vec2 tf=fract(tg),td=min(tf,1.-tf)*vec2(.48,.24);
+    float fw=max(length(fwidth(p)),1e-4);
+    float grout=(1.-smoothstep(.003,.009+fw,min(td.x,td.y)))*min(1.,.014/(fw+.004));
+    float caustic=.92+.14*hsValue(p*2.8+vec2(1.4,2.8));
+    vec3 tileDay=mix(vec3(.0075,.014,.023),vec3(.0135,.023,.037),hsHash(floor(tg)))*caustic*(1.-.38*grout);
+    vec3 tileNight=mix(vec3(.003,.007,.013),vec3(.006,.012,.021),hsHash(floor(tg)))*(1.-.35*grout);
+    vec3 tileCol=mix(tileDay,tileNight,opNight);
+    vec3 reflCol=mir*mix(vec3(.14,.18,.25),vec3(.028,.042,.062),opNight);
+    float reflMix=mix(clamp(.06+.58*fres,.06,.64),clamp(.06+.30*fres,.06,.36),opNight);
+    outgoingLight=mix(tileCol,reflCol,reflMix);
+    diffuseColor.a=clamp(.88+.10*fres,0.,.97);
   `, baseUniforms(), ENV);
 
   // Architectural teal-slate waterproof roof membrane with panel seams (opus02a.jpg!)
@@ -671,6 +701,7 @@ window.opusHkMaterials = function(T, hk, detail, mats) {
   return {
     street,
     night,
+    rooms,
     stainlessMat,
     hoodAlumMat,
     bronzeMat,

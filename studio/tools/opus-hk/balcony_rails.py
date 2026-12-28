@@ -27,7 +27,9 @@ def to_bl(tx, ty, tz):
 
 
 def add_rail_strip(pts_xz, y_rail, hw=0.056, hh=0.042):
-    """Sweep a smooth 6-sided rounded mahogany/teak top handrail along 2D points at elevation y_rail."""
+    """Sweep a smooth 6-sided mitered rounded mahogany/teak top handrail along 2D points at elevation y_rail.
+    Uses exact corner miter bisectors so 90° boat-deck turns keep crisp constant hardwood width with zero twisting.
+    """
     n = len(pts_xz)
     if n < 2:
         return
@@ -36,20 +38,36 @@ def add_rail_strip(pts_xz, y_rail, hw=0.056, hh=0.042):
         x, z = pts_xz[i]
         if i == 0:
             tx, tz = pts_xz[1][0] - x, pts_xz[1][1] - z
+            tl = math.hypot(tx, tz) or 1.0
+            nx, nz, miter = -tz / tl, tx / tl, 1.0
         elif i == n - 1:
             tx, tz = x - pts_xz[i - 1][0], z - pts_xz[i - 1][1]
+            tl = math.hypot(tx, tz) or 1.0
+            nx, nz, miter = -tz / tl, tx / tl, 1.0
         else:
-            tx, tz = pts_xz[i + 1][0] - pts_xz[i - 1][0], pts_xz[i + 1][1] - pts_xz[i - 1][1]
-        tl = math.hypot(tx, tz) or 1.0
-        nx, nz = -tz / tl, tx / tl
-        # Smooth oval-crowned hardwood profile matching opus03a, opus06 & OPUS-9980
+            t0x, t0z = x - pts_xz[i - 1][0], z - pts_xz[i - 1][1]
+            t1x, t1z = pts_xz[i + 1][0] - x, pts_xz[i + 1][1] - z
+            l0 = math.hypot(t0x, t0z) or 1.0
+            l1 = math.hypot(t1x, t1z) or 1.0
+            n0x, n0z = -t0z / l0, t0x / l0
+            n1x, n1z = -t1z / l1, t1x / l1
+            bx, bz = n0x + n1x, n0z + n1z
+            bl = math.hypot(bx, bz)
+            if bl < 1e-5:
+                nx, nz, miter = n0x, n0z, 1.0
+            else:
+                nx, nz = bx / bl, bz / bl
+                dot = max(0.50, nx * n0x + nz * n0z)
+                miter = min(1.85, 1.0 / dot)
+        mw = hw * miter
+        # Smooth oval-crowned hardwood profile matching opus03a, opus06, opus16b & OPUS-9980
         prof = [
-            (x - nx * hw * 0.72, y_rail - hh,        z - nz * hw * 0.72),
-            (x + nx * hw * 0.72, y_rail - hh,        z + nz * hw * 0.72),
-            (x + nx * hw,        y_rail + hh * 0.10, z + nz * hw),
-            (x + nx * hw * 0.56, y_rail + hh,        z + nz * hw * 0.56),
-            (x - nx * hw * 0.56, y_rail + hh,        z - nz * hw * 0.56),
-            (x - nx * hw,        y_rail + hh * 0.10, z - nz * hw),
+            (x - nx * mw * 0.72, y_rail - hh,        z - nz * mw * 0.72),
+            (x + nx * mw * 0.72, y_rail - hh,        z + nz * mw * 0.72),
+            (x + nx * mw,        y_rail + hh * 0.10, z + nz * mw),
+            (x + nx * mw * 0.56, y_rail + hh,        z + nz * mw * 0.56),
+            (x - nx * mw * 0.56, y_rail + hh,        z - nz * mw * 0.56),
+            (x - nx * mw,        y_rail + hh * 0.10, z - nz * mw),
         ]
         rings.append([bm.verts.new(to_bl(*p)) for p in prof])
     nv = 6
@@ -67,21 +85,8 @@ for petal in M.PETALS:
     for k in range(petal["start_k"], M.N_STOREYS + 1):
         y_slab = M.level_y(k)
         y_rail = y_slab + RAIL_H
-        n_u = 14
-        arc = [M.petal_arc_pt(petal, i / n_u, k, -0.05) for i in range(n_u + 1)]
-        add_rail_strip(arc, y_rail, hw=0.048, hh=0.036)
-
-        if 1 <= k <= M.N_STOREYS - 1:
-            q = M.petal_prow_quad(petal, k)
-            if q:
-                cx = sum(p[0] for p in q) / 4.0
-                cz = sum(p[1] for p in q) / 4.0
-                qi = []
-                for x, z in q:
-                    vx, vz = x - cx, z - cz
-                    vl = math.hypot(vx, vz) or 1.0
-                    qi.append((x - (vx / vl) * 0.08, z - (vz / vl) * 0.08))
-                add_rail_strip([qi[0], qi[1], qi[2], qi[3]], y_rail, hw=0.048, hh=0.036)
+        perim = M.petal_balcony_perimeter(petal, k, arc_off=-0.05, prow_inset=0.08)
+        add_rail_strip(perim, y_rail, hw=0.048, hh=0.036)
 
 # Garden pool infinity edge teak rails (opus06.jpg!) — stainless posts built separately in details.js
 for pool in (M.EAST_POOL_POLY, M.WEST_POOL_POLY):
